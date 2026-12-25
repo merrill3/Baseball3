@@ -110,7 +110,7 @@ function flightPart(B3, real) {
   for (const b of real) {
     if (b.la < 10 || b.la >= 70 || b.ev < 70 || Math.abs(b.sp) > 45) continue;
     // R2.3c3: no carry draws (spinZ, airZ 0): a real ball flies at the spread's middle, so the replay is the same every run.
-    const f = B3.ball.flight({ ev: b.ev, la: b.la, sp: b.sp, pull: b.stand === 'R' ? -b.sp : b.sp, spinZ: 0, airZ: 0 });
+    const f = B3.ball.flight({ ev: b.ev, la: b.la, sp: b.sp, pull: b.stand === 'R' ? -b.sp : b.sp, L: b.stand === 'L', spinZ: 0, airZ: 0 });
     let i = 0; while (b.ev >= EV[i + 1]) i++;
     let j = 0; while (b.la >= LA[j + 1]) j++;
     const c = cells[i][j];

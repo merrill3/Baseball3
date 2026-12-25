@@ -56,16 +56,18 @@ module.exports = (t) => {
 
   t.test('the engine with a park: no park is the standard park; walls, fences and thin air change where a ball ends', () => {
     const B3 = loadCore();
-    const std = { fence: [[-45, 330], [-25, 375], [0, 400], [25, 375], [45, 330]], wall: 8, elevation: B3.tune.BALL.air.ref };
+    const F = B3.data.FIELD.fence, std = { fence: F.slice(1).reverse().map((p) => [-p[0], p[1]]).concat(F), wall: 8, elevation: B3.tune.BALL.air.ref };
     for (const c of [{ ev: 104, la: 27, sp: 10 }, { ev: 95, la: 15, sp: -30 }, { ev: 88, la: 5, sp: 20 }]) {
-      same(B3.ball.flight(c, std), B3.ball.flight(c), 'a standard park as a park plays as no park');
+      same(Object.assign(B3.ball.flight(c, std), { park: undefined }), B3.ball.flight(c), 'a standard park as a park plays as no park');
     }
-    // The Corner Lot: a short right field behind a 30-ft wall. A line drive that clears 8 ft at 330 hits that wall.
+    // The Corner Lot: a short right field behind a 30-ft wall. A drive that clears 8 ft there hits that wall.
+    // (Since state.md 513 on a 25-degree drive at 35 degrees, was a 17-degree one at 40: the standard fence is 11 ft deeper there and liners
+    // carry less, so no 17-degree ball under 112 mph clears it.)
     const lot = B3.teams.park('NYB');
     assert.ok(B3.data.wallAt(40, lot) >= 25 && B3.data.fenceAt(40, lot) < 320);
     let found = false;
     for (let ev = 95; ev <= 112 && !found; ev++) {
-      const c = { ev: ev, la: 17, sp: 40 };
+      const c = { ev: ev, la: 25, sp: 35, pull: 35 };
       const a = B3.ball.flight(c), b = B3.ball.flight(c, lot);
       if (a.hr && !b.hr && b.wall) found = true;
     }

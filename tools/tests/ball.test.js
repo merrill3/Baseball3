@@ -68,14 +68,18 @@ const isHit = (x) => HITS.indexOf(x.p.code) >= 0;
 const atPos = (POS, k) => { const o = {}; for (const pos in POS) o[pos] = { [k]: POS[pos] }; return o; };
 
 module.exports = function (t) {
-  t.test('flight: 100 mph at 28 degrees carries about 383 ft (Session 23: Statcast 2024, 30 balls at 98.5-101.5 mph and 26-30 degrees within 15 degrees of center: 382.6 ft); carry grows with exit speed; a low pulled liner dives', () => {
+  t.test('flight: 100 mph at 28 degrees carries about 383 ft (Session 23: Statcast 2024, 30 balls at 98.5-101.5 mph and 26-30 degrees within 15 degrees of center: 382.6 ft); carry grows with exit speed; the spin bends a ball to the side it goes', () => {
     const B3 = loadCore();
     B3.tune.BALL.live = 1; // 2024's ball, the one fitted (Session 22: the league's ball is livelier, BALL.live)
     near(B3.ball.flight({ ev: 100, la: 28, sp: 0 }).land.r, 383, 8, '100 mph at 28 degrees');
-    // Hook spin (Session 23): a low liner pulled hard lands well short of the same ball to the opposite field; a high fly ball doesn't.
-    const fl = (la, pull) => B3.ball.flight({ ev: 95, la: la, sp: -pull, pull: pull }).land.r;
-    assert.ok(fl(14, 30) < fl(14, -20) - 25, 'a pulled 14-degree liner dives: ' + fl(14, 30).toFixed(0) + ' against ' + fl(14, -20).toFixed(0));
-    assert.ok(Math.abs(fl(32, 30) - fl(32, 0)) < 3, 'no hook at 32 degrees');
+    // The bend (R2.4's joint build, state.md 507 and 512; it replaces Session 23's hook, which made low pulled liners drop 25+ ft sooner
+    // and left high ones alone): spin leans with the direction, so a ball to either side curves toward its own line and carries less than
+    // one hit a little to the pull side, and one the other way loses more than one pulled.
+    const fl = (la, pull) => B3.ball.flight({ ev: 95, la: la, sp: -pull, pull: pull }), way = (p) => Math.atan2(p.land.x, p.land.y) / D2R;
+    for (const la of [14, 28]) {
+      assert.ok(fl(la, 12).land.r > fl(la, 40).land.r + 8 && fl(la, 40).land.r > fl(la, -40).land.r + 8, la + ' degrees: straight, pulled, the other way ' + [12, 40, -40].map((p) => fl(la, p).land.r.toFixed(0)));
+      assert.ok(way(fl(la, 40)) < -41 && way(fl(la, -30)) > 32, la + ' degrees: a pulled ball hooks and one the other way slices: ' + way(fl(la, 40)).toFixed(1) + ', ' + way(fl(la, -30)).toFixed(1));
+    }
     // Session 64 (owner's choice, reversing Session 22's livelier ball): the league's ball is 2024's, so it carries the same.
     const L = loadCore();
     assert.strictEqual(L.tune.BALL.live, 1, 'the league plays 2024\'s ball');
@@ -102,13 +106,14 @@ module.exports = function (t) {
       for (let la = 12; la <= 46; la += 2) {
         for (let sp = -44; sp <= 44; sp += 8) {
           const p = B3.ball.flight({ ev: ev, la: la, sp: sp });
-          const fence = B3.data.fenceAt(sp);
           if (p.hr) {
             hrs++;
             assert.ok(p.hr.h > F.wall, 'a home run clears the wall: ' + ev + '/' + la + '/' + sp);
             assert.ok(!p.wall, 'a home run never hits the wall');
           } else {
-            for (const q of p.pts) assert.ok(q[4] <= fence + 0.5, 'in play inside the fence: ' + ev + '/' + la + '/' + sp + ' at ' + q[4].toFixed(1) + ' ft');
+            // (The fence where the ball is: since state.md 513 a ball bends, so it isn't the fence it started toward. Fair balls: a foul
+            // one is dead in the stands.)
+            if (p.fair) for (const q of p.pts) assert.ok(q[4] <= B3.data.fenceAt(Math.atan2(q[1], q[2]) / D2R) + 0.5, 'in play inside the fence: ' + ev + '/' + la + '/' + sp + ' at ' + q[4].toFixed(1) + ' ft');
             // Off the wall below its top, or after a bounce (no ground-rule doubles in M1).
             if (p.wall) { walls++; assert.ok(p.wall.h <= F.wall + 1e-9 || (p.land && p.land.t <= p.wall.t), 'a ball off the wall is under its top'); }
           }
@@ -125,6 +130,24 @@ module.exports = function (t) {
     }
   });
 
+  t.test('the flight is the one the joint build measured: 400 balls with their own draws, four parks (state.md 512, 513)', () => {
+    // fixtures/flight-q3.json was made on the build's own copy (tools/lib/audit/r24-04jb/arms/q3.json).
+    const B3 = loadCore(), r6 = (x) => (x === null || x === undefined ? null : x);
+    const eq = (a, b, m) => { if (a === null || b === null) assert.strictEqual(a, b, m); else assert.ok(Math.abs(a - b) < 2e-4, m + ': ' + a + ' for ' + b); };
+    let fair = 0;
+    for (const [c, pk, e] of require('./fixtures/flight-q3.json')) {
+      const f = B3.ball.flight(c, pk ? B3.teams.park(pk) : undefined), q = f.pts[f.pts.length - 1], m = JSON.stringify(c) + ' ' + pk;
+      eq(f.land ? f.land.t : null, e.land ? e.land[0] : null, m); eq(f.land ? f.land.r : null, e.land ? e.land[1] : null, m);
+      for (const k of ['hr', 'wall', 'stop']) eq(r6(f[k] && f[k].t), e[k], k + ' ' + m);
+      assert.strictEqual(f.fair, e.fair, m); eq(q[1], e.end[0], m); eq(q[2], e.end[1], m);
+      if (e.fair) fair++;
+    }
+    assert.ok(fair > 150 && fair < 350, 'fair and foul both: ' + fair);
+    // Each draw moves the ball; without draws it flies at z = 0.
+    const land = (o) => { const p = B3.ball.flight(Object.assign({ ev: 100, la: 28, sp: 10, pull: -10, L: false, aa: 12 }, o)).land; return [p.x, p.y].join(); };
+    for (const k of ['spinZ', 'cutZ', 'dragZ', 'airZ']) { assert.notStrictEqual(land({ [k]: 1 }), land({}), k); assert.strictEqual(land({ [k]: 0 }), land({}), k + ' at 0'); }
+  });
+
   t.test('foul flies are caught only in foul ground, fair balls only in fair ground', () => {
     const env = setup({}, 'foul flies');
     const r = env.g.rng;
@@ -133,17 +156,24 @@ module.exports = function (t) {
       const side = r.chance(0.5) ? 1 : -1;
       list.push({ ev: r.range(55, 95), la: r.range(15, 80), sp: side * r.range(46, 140) });
     }
-    let caught = 0;
+    let caught = 0, inFoul = 0, back = 0;
     for (const x of plays(env, list)) {
       if (x.p.foul) continue;
+      // One that bends back over the line and lands fair is an ordinary fair ball (state.md 513), so it can be a hit.
+      if (env.B3.ball.flight(x.c).fair) { back++; assert.ok(Math.abs(x.c.sp) <= 57 || x.c.la > 70, 'back over the line from near it: ' + x.c.sp); continue; }
       caught++;
       assert.ok(['FO', 'PO', 'LO', 'E'].indexOf(x.p.code) >= 0, 'a foul ball in play is a catch or a drop: ' + x.p.code);
       if (x.p.code === 'E') continue;
       const at = x.p.meta.catchAt;
       const off = Math.abs(Math.atan2(at[0], at[1])) / D2R;
-      assert.ok(off > 45 || at[1] < 0, 'caught in foul ground: ' + JSON.stringify(at));
+      if (off > 45 || at[1] < 0) { inFoul++; continue; }
+      // Since state.md 513 a ball bends: one that starts foul can come back over the line and be caught fair, from no more than 12 degrees
+      // out, or a pop-up by the plate from any side.
+      assert.ok(Math.abs(x.c.sp) <= 57 || Math.hypot(at[0], at[1]) < 40, 'caught in fair ground, it started near the line: ' + x.c.sp + ' at ' + JSON.stringify(at));
     }
     assert.ok(caught > 150 && caught < 2400, 'some foul flies are caught, not all: ' + caught);
+    assert.ok(inFoul > 0.9 * caught, 'nearly all of them in foul ground: ' + inFoul + ' of ' + caught);
+    assert.ok(back < 0.05 * list.length, 'few come back fair: ' + back);
     // Fair by direction and by where it comes down: a pop-up straight up can drift back behind the plate
     // on its backspin, and lands foul (step 1.4).
     const env2 = setup();
@@ -152,7 +182,9 @@ module.exports = function (t) {
       const at = x.p.meta.catchAt;
       // Within 0.2 ft of the lines counts (Session 22: with the livelier ball a pop-up straight up was caught 0.3 inches behind
       // the point of the plate; Session 37, with the ball's drag x 0.964, one at 85.7 degrees 1.5 inches behind it).
-      assert.ok((Math.abs(at[0]) - at[1]) / Math.SQRT2 <= 0.2, 'a fair ball is caught in fair ground: ' + JSON.stringify(x.c) + ' at ' + JSON.stringify(at));
+      // state.md 513: backspin now bends a pop-up more, so one by the plate can be caught up to a foot and a half behind the lines on its way
+      // back to a fair landing (80 degrees, 79 mph: 0.9 ft). Within 5 ft of the plate only; 0.2 ft still holds everywhere else.
+      assert.ok((Math.abs(at[0]) - at[1]) / Math.SQRT2 <= (Math.hypot(at[0], at[1]) < 5 ? 1.5 : 0.2), 'a fair ball is caught in fair ground: ' + JSON.stringify(x.c) + ' at ' + JSON.stringify(at));
     }
   });
 

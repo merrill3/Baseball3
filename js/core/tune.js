@@ -47,12 +47,10 @@
                        // late (a soft step, TIMING.lateSoft)
     batSpeed: 71.7,    // Raw Power: average bat speed in mph (Savant's bat tracking: the sweet spot's speed at
                        // contact; step 1.5, real units, was 90.3 in the engine's own); each swing varies by SWING.batSd
-    launchK: 22.267,   // R2.3d2 (the architect's ruling, state.md 219): launch shift share 0.5, halfway from R2.2d2's 15 to R2.3d1's re-fit at share 1 (29.53; tools/lib/audit/d1/shift.json). Launch: degrees of launch angle per inch of *where* error near the bat's center (lower is a
-                       // tighter band); it bends steeper toward the bat's edge (SWING.launchCurve; step 1.5, was 22)
-    launchSd: 11.235,  // R2.3d2 (the architect's ruling, state.md 219): launch shift share 0.5, halfway from R2.2d2's 16 to R2.3d1's re-fit at share 1 (6.47; tools/lib/audit/d1/shift.json). Launch: extra launch-angle noise in degrees (the swing's own plane; step 1.5, was 15; Session 22, was 12:
-                       // the level fit, SWING.attack; Session 23, was 13.9: with SWING.launchBase, less on squared-up balls)
-    sprayNoise: 23,    // Launch: spray-direction noise in degrees (spray control), on a mishit at the glancing edge
-                       // (SWING.sprayBase; step 1.5, was 20 on every ball; Session 22, was 29: the spray fit, SWING.pullAt0)
+    launchK: 19.6582,  // Launch: how far off center he meets the balls he hits, against the average hitter's (this number): the spread
+                       // SWING.hit.s x his / this (R2.4 step 4b15e, state.md 511; it was degrees an inch until then)
+    launchSd: 3.645,   // Launch: the bat's climb from swing to swing, degrees (511, 512)
+    sprayNoise: 32.8,  // Launch: spray control: his direction's noise x his / this (SWING.dir has the sizes; 510)
     recognition: 0.8,  // Vision (Recognition until R2.0b): the chance he picks up a pitch (its movement and speed change), 0 to 1; one read per
                        // pitch (step 1.5 task 4, Session 12: was a share of every pitch, 0.75)
     breakRead: 1,      // Vision: multiplier on the late break (TYPE bite) of an off-speed pitch he swings at (below 1:
@@ -68,7 +66,11 @@
                        // 0.45: MLB hitters chase fastballs off the plate 24.8% of the time)
     judgeLean: 0.1,    // Discipline: feet he leans toward seeing a ball as a strike (the CPU's swing choice)
     aggressiveness: 0, // tendency (from R2.2e SDs from 50, Patient below 0, Aggressive above; R2.0b-R2.2d the bucket -1 / 0 / 1): the CPU's swing choice
-    swingPath: 0       // tendency (from R2.2e SDs from 50, Ground-ball below 0, Lift above; owner's choice, Session 11; R2.0b-R2.2d the bucket): his swing's tilt
+    swingPath: 0,      // tendency (from R2.2e SDs from 50, Ground-ball below 0, Lift above; owner's choice, Session 11; R2.0b-R2.2d the bucket): his swing's tilt
+    // Hidden (R2.4 steps 4b14, 4b18b and 4b19): SDs from a z off his id (B3.ratings); 0 without an id. Never saved, shown or in the overall.
+    steady: 0,         // how much his bat speed varies from swing to swing (SWING.slow.own)
+    loft: 0,           // how much he lofts the ball (SWING.loft)
+    highLow: 0         // a high-ball hitter below 0, a low-ball hitter above (SWING.highLow)
   };
 
   // Pitching. Grades and shapes are per pitch type: { FF: 1.1, SL: 0.9 }; a missing type is average.
@@ -133,9 +135,10 @@
   // was 0.36), fitted with the corner infielders' spots (B3.data.FIELD) on the engine's own balls by type: they caught too many
   // fly balls and cut off too many balls in the gaps (doubles 1.24 a team-game between generated teams, now 1.51; fly balls'
   // doubles 2.6% [MLB 2024 4.7], now 3.2; line drives' 16.6% [18.3], now 18.5).
+  // R2.4 (state.md 498 and 512): the reads refitted on MLB's own balls: infielders .04 s sooner, outfielders .165 s later.
   const POS = {
-    P: [0.55, 80, 0.75], C: [0.45, 80, 0.72], '1B': [0.32, 74.7, 0.65], '2B': [0.28, 78, 0.6],
-    '3B': [0.28, 84, 0.75], SS: [0.26, 83.5, 0.67], LF: [0.52, 86.6, 0.95], CF: [0.46, 87, 0.9], RF: [0.52, 89, 0.95],
+    P: [0.51, 80, 0.75], C: [0.41, 80, 0.72], '1B': [0.28, 74.7, 0.65], '2B': [0.24, 78, 0.6],
+    '3B': [0.24, 84, 0.75], SS: [0.22, 83.5, 0.67], LF: [0.685, 86.6, 0.95], CF: [0.625, 87, 0.9], RF: [0.685, 89, 0.95],
     DH: [0.4, 80, 0.8]
   };
 
@@ -639,8 +642,6 @@
   // How each pitch type plays (on top of its speed and movement in B3.data.PITCH).
   //   bite      extra *where* spread (inches): late, hard-to-track movement
   //   surprise  share of the unread movement (inches) that becomes *where* error
-  //   lift      degrees added to the launch angle: the type's usual tilt (sinkers and splitters on the
-  //             ground, four-seamers in the air)
   //   miss      MLB's whiff % per swing for the type (Savant 2024 pitch-arsenal leaderboard; sliders with sweepers):
   //             only for breaking a tie for the put-away pitch (B3.ratings.putAway)
   // The release point from Extension and Arm Slot (R2.1b; PITCH.release): { ext ft, armAngle deg, relZ ft up, relX ft to his arm
@@ -686,291 +687,171 @@
     // surprise 0.15 (an unread pitch now carries the whole surprise, a read one none), so the whiffs by type and zone
     // follow MLB's. Session 13 (the grades' reach): the curve's surprise 0.085 (was 0.15: its drop against a fastball is
     // 26 in, so an unread curve was nearly always missed; MLB's curve whiff at an average grade, 32.8%).
-    // R2.4 step 4b5: every reach again (4b2's, x 0.99), since where each type lands changes how often it is missed: whiffs by type and the league's
-    // strikeouts at MLB's (were FF 1.039, SI 1.303, FC 1.083, SL 1.01, ST 1.165, CU 1.044, CH 1.022, FS 0.951).
-    // R2.4 step 4b8: every reach again (4b5's, x 0.97 to 1.05), since hitters now swing at each type where MLB's do. Was FF 1.0504, SI 1.3196,
-    // FC 1.1059, SL 0.9861, ST 1.1009, CU 1.0395, CH 1.0593, FS 0.9949.
-    FF: { bite: 0.65, surprise: 0.12, lift: 6, miss: 21.9, chase: 0.7, moveSd: [0.3, 0.8], reach: 1.0264 },
-    SI: { bite: 0.15, surprise: 0.12, lift: -6, miss: 13.5, chase: 0.7, moveSd: [0.15, 0.3], reach: 1.2846 },
-    FC: { bite: 1.05, surprise: 0.12, lift: 1, miss: 23.7, chase: 0.7, reach: 1.109 },
-    SL: { bite: 0.64, surprise: 0.15, lift: 0, miss: 33.8, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 0.9891 },
+    // Every reach, and sinkers' and cutters' chase (off the plate they are missed as slow pitches are), are R2.4's at the bat (step 4b21,
+    // state.md 505), with the pitch's nearness to each type on top (SWING.near).
+    FF: { bite: 0.65, surprise: 0.12, miss: 21.9, chase: 0.7, moveSd: [0.3, 0.8], reach: 1.1918 },
+    SI: { bite: 0.15, surprise: 0.12, miss: 13.5, chase: 1.999, moveSd: [0.15, 0.3], reach: 1.2474 },
+    FC: { bite: 1.05, surprise: 0.12, miss: 23.7, chase: 3.383, reach: 1.1403 },
+    SL: { bite: 0.64, surprise: 0.15, miss: 33.8, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 0.9172 },
     // R2.4b: the sweeper is the slider's row with its own whiffs (reach) and platoon edge (side: x both PLATOON numbers, 1 for a type
     // without one; MLB 2025's whiffs a swing, same side less opposite: sweepers 6.5 points, sliders 3.3).
-    ST: { bite: 0.64, surprise: 0.15, lift: 0, miss: 31.9, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.137, side: 2.05 },
-    CU: { bite: 0.52, surprise: 0.085, lift: -1, miss: 33.0, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.0917 },
+    ST: { bite: 0.64, surprise: 0.15, miss: 31.9, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.0066, side: 2.05 },
+    CU: { bite: 0.52, surprise: 0.085, miss: 33.0, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 0.955 },
     // Session 34 (step 2.1e item 8, owner's choice: the change-up's speed gap as a new job): gapDrop 1.16 (an unread change-up ends
     // that many inches lower a mph of gap beyond 8.1, before the surprise's share), surprise 0.15 -> 0.22 and gradeStep 1.174 -> 1.06
     // (its level and ladder with the smaller, MLB-sized gap: 10.9 mph under an average fastball before, 8.1 now). Whiff +1.17 a mph
     // of gap at the same fastball [MLB +1.16] (was +0.20); the league's change-up whiff 17.2-48.8, median 30.4 [18.1-46.4, 31.4].
-    CH: { bite: 0.6, surprise: 0.22, lift: -4, miss: 31.9, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0], gapDrop: 1.16, reach: 1.0756 },
-    FS: { bite: 0.6, surprise: 0.15, lift: -8, miss: 35.1, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0], reach: 1.0198 }
+    CH: { bite: 0.6, surprise: 0.22, miss: 31.9, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0], gapDrop: 1.16, reach: 0.9817 },
+    FS: { bite: 0.6, surprise: 0.15, miss: 35.1, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0], reach: 0.9455 }
   };
 
+  // The swing and the contact. R2.4 rebuilt it from MLB's bat tracking and every tracked ball (state.md 495 to 512; the joint build's
+  // point q3, tools/lib/audit/r24-04jb/arms/q3.json; built in 04jb packet 2, 513). Each number says what it does and the step that
+  // measured it; older keys' histories are in git and docs/archive.
   const SWING = {
     radius: 2.75,      // bat radius plus ball radius, inches: a bigger *where* error misses
-    foulBack: 0.575,   // R2.2b (Claude's default): 0.575, was 0.545: with effort gone hard swings foul where they whiffed, so pitches per PA
-                       // rose 3.83 -> 3.95 on gametest's teams [MLB about 3.89], now 3.90. The share of radius past which contact is a glancing foul (tipped back; step 1.5, was 0.52: about
-                       // half of all bat contact is foul, as in MLB; Session 12, 0.45; Session 22, was 0.42: with the wider
-                       // spray more fouls come from balls hit outside the lines, so fewer are tipped back; 0.445 in the spray
-                       // fit, 0.463 in the level fit; Session 23, 0.465 in the spray refit, 0.495 for strikeouts 22.7% and 3.89 pitches per PA on the target table;
-                       // Session 25, was 0.495: with timeFoul's fouls, for strikeouts and pitches per PA again), for a pitch at foulRef mph ...
-    foulRef: 88,       // ... and it narrows as (foulRef / pitch speed)^foulPow (step 1.5 task 4: a faster pitch is fouled
-    foulPow: 2.5,      // back more often; MLB 2024: 43% of swings at fastballs are fouls, 32% at off-speed pitches)
-    foulSpeedShare: 0, // share of this pitch's own speed in that (Session 13; the rest is the type's typical speed, PIT.velo x
-                       // its share): 0 keeps the fastball/off-speed split without tying a pitcher's velocity to his BABIP (with
-                       // 1, from 50 to 20 Velocity his BABIP fell .290 to .258 and pop-ups rose 9.5 to 15.2%).
-                       // Session 30 (M2 step 2.1a task 4, the owner's Velocity top-up, stopped under the owner's rule): 1 gave per mph
-                       // of fastball K% +1.70 [MLB the same pitcher year to year +1.69] with whiffs +0.99 [across pitchers +0.93]
-                       // (paired replays, 116,000 PA; with 0, +1.28 and +1.00) and BABIP stayed flat, but fouls rose 1.0 per swing per
-                       // mph [MLB about +0.05 across 249 pitchers], and the generated starters' strikeouts spread past MLB's: K% as far
-                       // above the median as MLB's top 5%, 9.4% of starters (0.5: 8.6%; 0: 7.5%) [5], the population's K% 13.2-32.5
-                       // [15.6-31.7]. MLB's K per mph across pitchers is +0.99, and the population is across pitchers.
     missMs: 80,        // a *when* error past this many ms misses the ball
     timeRadius: 0.7,   // share of the bat's reach (radius) lost at missMs; scales with the square of the *when*
                        // error (step 1.3: so velocity and Timing move whiffs, not only exit speed)
-    timeFoul: 0.6,     // share of the fair core (foulBack) lost at missMs, with the square of the *when* error: a mistimed swing that
-                       // reaches the ball is fouled away more often (Session 25, owner's choice to fix Velocity's exit-speed miss; Claude's
-                       // default for the mechanism). Per mph of fastball the engine's exit speed against fell 0.39 mph and hard-hit % 0.81
-                       // points (MLB +0.05 / +0.15): a harder thrower's late swings were weak balls in play, through the bar's timing part
-                       // (about 0.28 mph) and timeLoss (about 0.21). With this, TIMING.sdPow 3 and SWING.bar refitted: -0.05 / -0.09 on
-                       // three seeds' average, whiff +0.93 [+0.93], K% +1.38 (was 1.36) [+1.69]
-                       // R2.1b (Claude's default): 0.6, was 1.5, with veloSd 2.7: mistimed contact fouled less, so a hard thrower's
-                       // strikeouts grow less than his whiffs (across pitchers K% was 1.4 x whiffs a mph, MLB 1.1 x)
-    // Location: pitches far from the middle are harder to square up (inches of extra spread per foot).
-    edgeFrom: 0.8,     // feet inside the zone's edge from which location starts to matter (step 1.4: from near the
-                       // middle, so a pitch down the middle is the easiest to hit; it was 0.4)
-    edgeSd: 2.4,       // per foot from edgeFrom inside the edge outward
-    chaseSd: 3.0,      // per foot outside the zone, on top of edgeSd
-    veloSd: 2.7,       // the whole spread x (his fastball / PIT.velo)^veloSd (Session 13: Velocity brings whiffs, not weak
-                       // contact; real per mph, the same pitcher year to year: whiff +1.65, K% +1.69, exit speed -0.16).
-                       // Session 31 (owner's choice: MLB's year-to-year numbers; the size Claude's default), was 2.5: paired
-                       // replays per mph K +1.79, whiffs +1.52 (were +1.33, +1.03); one knob moves both, K a little faster.
-                       // Session 36 (step 2.1g item 2): 3.7, was 4.2, for the rushed hitter's extra chases (CPU.swing.rush):
-                       // K +1.81 [+1.69], whiffs +1.51 [+1.65]
-                       // R2.1b (Claude's default): 2.7, was 3.7, with timeFoul 0.6, for MLB's across-pitcher slopes (whiff 0.86
-                       // [0.68, 1.06], K% 0.94 [0.75, 1.13] a mph; were 1.01 and 1.32 over three seasons). The same pitcher's
-                       // year-to-year slopes (tools/velo.js) fall to about K +1.4, whiffs +1.2, under MLB's +1.69 / +1.65: the two
-                       // can't both hold while the generator ties stuff to velocity (R2.4's joint)
-    todaySd: 0.012,    // R2.1b (Claude's default): the spread also x exp(todaySd x his speed today over his usual), so the day's
-                       // fastball counts more than veloSd alone gives it (G-SEP, MLB +0.017 [0.013, 0.022] whiff a mph; 0.013 without)
-    chaseMove: true,   // an off-speed pitch's extra spread off the plate (TYPE.chase above 1) scales with its move (Session 13; was chaseGrade)
-    locLoss: 0,        // share of exit speed lost per foot from edgeFrom inside the edge outward (step 1.3; step 1.5,
-                       // was 0.08; Session 23, was 0.04: the bar's location part, SWING.bar, carries it)
-    chaseOff: 1.9,     // an off-center hit's loss (offLoss) grows by this share per foot outside the zone (Session 21, Claude's
-                       // default: a chased pitch is mostly met weakly, a squared-up one still hard; Statcast 2024, 54,043 pitches:
-                       // 82.5 / 78.8 / 74.3 mph at 0-0.2 / 0.2-0.4 / 0.4-0.7 ft off the zone, the engine's 86.3 / 85.8 / 82.6, now
-                       // about 86 / 80 / 74)
-    collision: 0.2277, // R2.3d2 (the fallback of the architect's pre-set rule, state.md 219; R2.3d1's hold, state.md 218: the squared-up exit-speed lever holds the runs at launch share 0.5 with PIT.soft 0.89 kept, 0.2277 by a line through seeds 1-3; was 0.23). exit speed = collision x pitch speed at the plate + (1 + collision) x bat speed, for a
-                       // squared-up ball (step 1.5: Savant's 0.23 with bat speed in real units; step 1.4 had 0.12)
-    contactAll: 1,     // Contact's reach (step 1.5 task 4): the location and movement parts of the *where* spread are
-                       // multiplied by (his Contact spread / an average hitter's) to this power (0: Contact moves only its
-                       // own part, as in steps 1.2-1.5 task 3; 1: the whole spread)
-    costLA: 0.12,      // R2.2b (Claude's default, the plan's split): the launch angle reads the *where* error / cost^costLA, so a faster
-                       // bat's extra spread moves contact and misses more than the launch angle's spread: LA spread across hitters
-                       // +0.07 a mph, attack angle held [MLB +0.09, 0.01-0.17] (0: +0.30; 1: -1.45). B3.pitch.resolve.
-    speedCost: 0.035,  // R2.2b (Claude's default, B3, links off): 0.035, was 0.04, with effort near 0 (whose removal steepened zone contact
-                       // per mph): across hitters whiff +1.28 a mph [MLB +1.37, 1.18-1.57], zone contact -1.12 [-1.00, -1.15 to -0.83].
-                       // A faster bat costs accuracy (step 1.5, owner's choice, Session 10): the *where* spread is
-                       // multiplied by e^(speedCost x mph of his average bat speed above BAT.batSpeed), tuned so each mph
-                       // moves whiffs, squared-up % and average exit speed as across real hitters (tools/ratingstats.js)
-    barrelCost: 0.003, // R2.2b (Claude's default, B3, links off): 0.003, was 0.0035, with effortBar: mean exit speed +0.71 a mph [MLB 0.645,
-                       // 0.58-0.72], its 90th percentile +0.83 [0.854, 0.80-0.90] (at 0.0035 +0.67 and +0.78). And along the bat (the same choice): exit speed is multiplied by e^(-barrelCost x those mph), so
-                       // each mph of average bat speed adds about as much exit speed as across real hitters (0.57 mph
-                       // on average, 0.83 at the top) instead of the squared-up formula's 1.23
-    effort: 0.005,     // R2.2b (Claude's default, B3): 0.005, was 0.5 (+11.2 whiff points per SD of a swing's own bat speed against MLB's
-                       // +0.48 [0.20, 0.76]; at 0 the engine gives about +0.44, at 0.01 +0.70, so nearly all of it is gone). The
-                       // share of the *where* spread added per standard deviation of a swing's bat speed above his own
-                       // average (taken off below it): a harder swing than his usual is less accurate (step 1.5)
-    effortBar: 0.2,    // R2.2b (Claude's default, B3's effort): the bar's noise (bar.sd) x (1 + effortBar x z) for a swing z SDs over his
-                       // own average, so a harder swing gains less exit speed than its bat speed gives: within a hitter +0.64 mph a mph
-                       // [MLB +0.62, 0.59-0.65] (0: +0.84), while its whiffs barely move (effort). B3.pitch.resolve.
-    batSd: 3.8,        // mph: one swing's bat speed against his average (step 1.5: Savant's fast-swing rate, 75+ mph,
-                       // is about 19% of swings at a 71.7 average)
-    batCap: 2.5,       // R2.2b (Claude's default, B3): 2.5, was 1.3, toward MLB's swing-z tail (p99 2.45; the engine's was 1.75, max
-                       // 1.9); the exit speed's 90th percentile and blasts stay in their ladders.
-                       // His hardest swing: batSd x this above his average (step 1.5: Raw Power is a ceiling; Statcast's
-                       // hardest-hit balls stop near 110 mph for an average bat)
-    plateShare: 0.9,   // pitch speed at the plate as a share of release speed
-    offLoss: 0.34,     // R2.3f2 (the architect's ruling, state.md 212): back to 0.34, c3's hold undone. R2.3c3 (the architect's named hold, temporary: R2.3d re-levels; 0.30 Claude's default): 0.30, was 0.34, after the new
-                       // flight (seeds 1-3 4.25 / 4.30 / 4.21 -> 4.34 / 4.43 / 4.37; 0.28 gave 4.40 on seed 1). R2.2e (Claude's default, the runs hold): 0.34, was 0.36 (the contact,barrel link at -0.1 took about 0.07 runs; seeds 1-3 4.28-4.33 -> 4.35-4.39). R2.2b: 0.36, was 0.37, with bar.loss 0.135. Exit speed lost at the glancing edge (scales with the *where* error to offPow; step 1.5, was 0.42
-                       // with a square; Session 22, was 0.45: with foulBack's wider fair core; Session 23, was 0.485: with SWING.bar)
-    offPow: 2.25,      // R2.2d (Claude's default, the architect's targets: home runs 1.07-1.21 a team-game, average near .245): 2.25, was
-                       // 2.5, with offUnder 1.0: a ball met a little off center keeps less of its exit speed, so fewer near-misses carry out
-                       // (seed 1, one season, with the launch fit: HR 1.35 -> 1.19, average .237 -> .247, runs 4.43 -> 4.49). The power: a near-center hit loses little, a mishit near the edge a lot (step 1.5)
-    // Contact quality from Contact to Timing (Session 37, step 2.1h item 3, H-a; the size Claude's default): offLoss x (his Contact's
-    // spread / the average's)^-(contactLoss x offPow) (B3.pitch.resolve), with Timing's square table wider (RATE.bat.square 0.9 ->
-    // 0.87 a step). Generated hitters, at the same bat speed, per point of zone contact (Savant 2024-2026, 951 hitter-seasons):
-    // squared-up % 0.508 -> 0.261 [0.226], exit speed +0.085 -> -0.031 [-0.041], hard-hit % +0.285 -> +0.026 [-0.175]; at 0.5 squared-up
-    // fell to 0.113. Timing's squared-up ladder 20 -> 99 23.1 points wide [MLB 26.7; about 0.7x before]; Contact's zone contact and
-    // whiffs unchanged; the hitters' wOBA spread .264-.392 [.265-.373] (was .269-.398).
-    qualityBand: 'band', // R2.2s (plan check item 1): 'band' maps the quality offset inside the band the ball landed in (fair stays fair);
-                       // 'contact' maps it inside the whole reach, so it decides foul or fair too (the variant; pitch.js resolve).
-    foulLoss: 0.55, // R2.2e (Claude's default, the architect's R2.2s tails): a foul's off-center exit-speed loss x this (fouls are counted,
-                    // never played), so fouls are squared up at MLB's share of fair balls' rate (24.4 % against 65.4 %, ratio 0.37). One season:
-                    // 1 / 0.9 / 0.8 / 0.65 / 0.5 / 0.4 gave 0.28 / 0.29 / 0.29 / 0.32 / 0.39 / 0.48; the games are the same (no draws).
-    contactLoss: 0, // R2.2s: retired (the quality offset carries Contact out of the contact quality); was 0.28.
-    // (R2.2b note) R2.2b (Claude's default): 0.28, was 0.35: with effort gone a good-contact hitter's balls came off 1.9 mph softer than a
-                       // poor one's (pitch.test.js, Contact 70 against 45 at the same timing; it was 1.0 before R2.2b), now about 1.0 again.
-    offUnder: 1,       // R2.3j3b (C3, j3c): 1, was 0.7922. R2.3d2 (the architect's ruling, state.md 219): launch shift share 0.5, halfway from R2.2d2's 0.8 to R2.3d1's re-fit at share 1 (0.784; tools/lib/audit/d1/shift.json). R2.2d2 (Claude's default, the architect's review of R2.2d: exit speed by batted-ball type): 0.8, was 1.0: a ball met
-                       // under the center loses less than one met over it again, so fly balls and pop-ups come off harder than grounders (seeds
-                       // 1-3, every ball in play, by launch-angle band under 10 / 10-25 / 25-50 / over 50: 87.3 / 92.1 / 89.6 / 77.7 -> about
-                       // 88.1 / 92.5 / 91.1 / 80.5 mph [MLB 2024-2026 86.5 / 93.4 / 90.0 / 82.0]), the home runs held on the launch side
-                       // (attack), not by flattening exit speed. R2.2d: 1.0, was 0.855: under the ball loses as much as over it; fly balls still come
-                       // off harder than grounders (89.6 against 87.3 mph; they were 92.4 against 87.8). Share of that loss when the bat passes under the ball (step 1.5: Statcast's fly balls come off
-                       // harder than its ground balls)
-    timeLoss: 0.245,   // exit speed lost at missMs (scales with the square of the *when* error; step 1.5, was 0.45)
-    lateLoss: 0,       // R2.3j3b (point G, j3a): 0, was 0.47: the depth's own loss (depthLoss) carries it. Was: a late swing loses this share more than an early one (step 1.5: the bat isn't up to speed yet;
-                       // Statcast's opposite-field balls come off slower than pulled ones; Session 22, was 0.75: the engine's
-                       // opposite-field fly balls came off 9.7 mph slower than its pulled ones, MLB's 6.6, now about 8)
-    bar: {             // Along the bat (Session 23, owner's choice: a ball met off the wrong part of the bat, jammed or off the end,
-                       // set by the pitch's side-to-side location and the swing's timing plus noise; it costs exit speed, keeps the
-                       // launch angle; Timing makes it smaller and Deception larger). The error: inches from the barrel's sweet spot
-                       // toward the handle (jammed, above 0) ...
-      perFt: 11,       // ... per foot the pitch is inside (toward the batter; Session 25, was 9.1: with the larger noise, so pitches 0.7+ ft
-                       // inside are still met under 80 mph about 45% of the time [53], as before)
-      perMs: 0.18,     // ... per ms the swing is late (early: toward the end; Session 25, was 0.235: a harder thrower's later swings
-                       // jammed him too much, so his exit speed against fell where MLB's doesn't)
-      sd: 4.1,         // ... and its noise, inches (Session 25, was 2.3: it keeps the soft contact that the timing part and timeFoul's
-                       // fouls took away; rated teams' exit speed 88.9 [89.2], grounders under 80 mph 10.8% of balls in play, was 11.4)
-      loss: 0.135,     // R2.2b (Claude's default, the runs hold): 0.135, was 0.11, with offLoss 0.36: the top of the exit speeds back
-                       // toward MLB's after effort's removal (90th percentile and max(EV, 88) a touch over MLB's medians). The share of exit speed lost 10 inches from the sweet spot (to the power pow), x jam when jammed
-      pow: 1.8,
-      jam: 1.35
-      // Fitted (Session 23, two Nelder-Mead fits with offLoss, offUnder, timeLoss, locLoss, launchBase, BAT.launchSd and launchK)
-      // on rated test teams against the 12 Wednesdays of 2024: balls in play by exit speed x launch angle (64 cells), their worth at
-      // Statcast's expected BA and wOBA by exit speed x launch angle, squared-up efficiency (exit speed / (1.23 bat speed + 0.23
-      // pitch speed)) and the share under 80 mph by the pitch's side-to-side location, the share at 0.8 or more, exit speed's
-      // percentiles and by direction. Soft (under 85 mph) balls at 18-25 degrees 2.4% of balls in play [2.4], was 1.3; at 10-18
-      // degrees 2.4 [2.4], was 1.6; pitches 0.7+ ft inside under 80 mph about 47% [53], was 29; xBA / xwOBA on contact .316 / .367
-      // [.316 / .367], was .309 / .355 after the first fit
-    },
-    evSd: 2.5,         // exit-speed noise, mph (step 1.5, was 2.5: a swing's own bat speed carries most of the spread; Session 21: 2.5
-                       // again, with chaseOff the exit speeds' 10th-90th percentiles 68 / 82 / 93 / 99 / 103.5 [69 / 80.5 / 91.5 / 99 / 104.5])
-    attack: 10.35,     // R2.3j3b (point G, j3a's fit for the mean LA with the depth terms): 10.35, was 14.076. R2.3d2 (the architect's ruling, state.md 219): launch shift share 0.5, halfway from R2.2d2's 12.25 to R2.3d1's re-fit at share 1 (15.90; tools/lib/audit/d1/shift.json). R2.2d2 (Claude's default with offUnder; the architect's review: home runs near 1.15): 12.25, was 14.5: the plane
-                       // lower holds the home runs once fly balls come off harder (seeds 1-3 about 1.17 a team-game with launchCurveUnder and
-                       // PIT.soft [1.07-1.21]); the league's median launch angle 13.0 -> about 11.6 [MLB 2024 13] and ground balls 44.8 ->
-                       // about 47.1% of balls in play [MLB 2024-2026 43.8]. R2.2d (Claude's default, with launchCurve and heightLA): 14.5, was 15.8: the hitters' mean launch angle 13.9 -> about 12.8
-                       // [MLB 13.4] and the hardest balls' 15.0 -> about 12.9 deg, so fewer reach the home-run band; launch angle of a dead-center hit at the middle of the zone, degrees (step 1.5, was 13.5; Session 12,
-                       // 19.5: with one read per pitch fewer swings roll over an unread pitch; Session 22, was 17.5: the level fit
-                       // (a Nelder-Mead with BAT.launchSd, foulBack, BAT.contactSd, offLoss and the two-strike takes, CPU.swing.take,
-                       // on rated test teams against MLB 2024: launch angles by band and percentile, strikeouts and the share
-                       // looking, whiffs, fouls, pitches per plate appearance, chase, with the spray kept). Launch angles are now
-                       // compared by band, as the engine sorts its balls (12 Wednesdays of 2024, all balls in play: under 10
-                       // degrees 44.6%, 10-25 22.3, 25-50 22.3, over 50 10.8; 10th / 50th / 90th percentiles -22 / 13 / 51): the
-                       // engine's had 41.2 / 23.8 / 25.2 / 9.8, too few ground balls and too many fly balls, now 44.4 / 22.3 / 22.9 /
-                       // 10.4
-    launchCurveUnder: 0.166, // R2.3j3b (C3, j3c's lever, state.md 265 and 270): 0.166, was 0.6082 (R2.3d1's re-fit at share 1): fewer pop-ups. R2.3d2 (the architect's ruling, state.md 219): launch shift share 0.5, halfway from R2.2d2's 1.05 to R2.3d1's re-fit at share 1 (0.166; tools/lib/audit/d1/shift.json). R2.2d2 (Claude's default, the architect's review: an asymmetric curve): the curve for a ball met under the
-                       // center (offLA < 0) in place of launchCurve; see launchCurve. Unset, launchCurve serves both sides.
-    launchBase: 0.709, // R2.3d2 (the architect's ruling, state.md 219): launch shift share 0.5, halfway from R2.2d2's 0.75 to R2.3d1's re-fit at share 1 (0.668; tools/lib/audit/d1/shift.json). share of the hitter's launch noise (BAT.launchSd) on a dead-center hit, growing to all of it at the glancing
-                       // edge (Session 23, with SWING.bar: MLB 2024's best-squared balls leave at 10.4 degrees with a spread of 15.5,
-                       // the engine's had 14.7 / 18.8, so its hardest balls flew too high and too low)
-    launchCurve: 0.1756, // R2.3d2 (the architect's ruling, state.md 219): launch shift share 0.5, halfway from R2.2d2's 0.3 to R2.3d1's re-fit at share 1 (0.051; tools/lib/audit/d1/shift.json). R2.2d2 (Claude's default; the architect's ruling: the pop-up target is the over-50 deg share, MLB 10.4%): 0.3 over the
-                       // ball with launchCurveUnder 1.05 under it, was 0.75 both ways. One curve can't raise the over-50 share without widening
-                       // each hitter's launch-angle spread (1.0 both ways: over 50 deg about 9.5% but spread 28 -> 30.8 deg [MLB median 28.45],
-                       // a target R2.2d set and R2.2d2 holds); a flatter chop over the ball makes room for the pop-ups under it: over 50 deg
-                       // 8.2 -> about 9.3%, the 90th percentile 46.3 -> about 48 deg [51], spread about 27.3. The pop-ups are outs, so the
-                       // runs came back with PIT.soft (seeds 1-3). Under 1.2 gives about 10.3% but runs 4.23-4.36 at the same soft.
-                       // R2.2d (Claude's default, B1's ladders): 0.75, was 1.5: each hitter's launch-angle spread 36.7 -> about 28 deg [MLB
-                       // median 28.45], the league's 10th / 50th / 90th percentiles -31 / 14 / 62 -> about -22 / 13 / 46 [MLB 2024 -22 / 13 /
-                       // 51], over 50 deg 14.0 -> about 8.2% of balls in play. At 1.5 an inch and a half off center gave about 100 deg. Per square inch: the *where* error's launch angle grows as off x (1 + launchCurve x off^2), so
-                       // a ball hit far under the center pops up and one far over it is chopped (step 1.5)
-    heightLA: 10,      // R2.2d (Claude's default): 10, was 13.5: four-seamers up popped up 22.7% of balls in play (over 50 deg), now about
-                       // 14.4 [X3: 10.8-14.5], and the league's spread narrows with it. Degrees of launch angle per foot the pitch is above the middle of the zone (2.55 ft; step 1.5,
-                       // was 7)
-    // Session 23 (Claude's default): the spray refitted (sprayTop, pullAt0, sprayLA, insidePull, sprayBase, BAT.sprayNoise; a
-    // Nelder-Mead with foulBack, on the same 12 Wednesdays) with ground balls' recorded angles x 0.95 instead of 0.75 (the squeeze
-    // was wrong: tools/replay.js) and with who fields MLB's grounders and air balls (Statcast's hit_location): the engine's
-    // pull-side corner infielder fielded 17.9% of its grounders [26.8], now 22-23; hits per ball in play on 2024's ball .316
-    // [.320], was .309; grounders' bins weighted 0.2 (Statcast's coordinates for grounders cluster where the fielders stand).
-    // The spray (Session 22, step 1.5 task 6, Claude's defaults: a Nelder-Mead fit with foulBack and offLoss on 12 Wednesdays of
-    // 2024, 9,374 balls in play and 54,043 pitches: the spray's bins by type, fouls and foul outs, exit speed's percentiles and by
-    // direction; DESIGN.md section 10, "The spray"). The tilted bat carries most of it: a ball hit under the center rises and
-    // drifts the other way, one hit over it is driven down and pulled.
-    pullAt0: -17,      // spray of a perfectly timed swing, degrees toward the pull side (minus is pull; step 1.5, was -6;
-                       // Session 12, -7.5: fewer swings are early on an unread pitch, and more pitches are fastballs; Session 22, -16)
-    sprayPerMs: 1.05,  // degrees of spray per ms of *when* error (early pulls, late goes the other way; Session 22, was 1.0)
-    insidePull: 19.4,  // degrees toward the pull side per foot the pitch is inside (Session 22, was 12: the measured slope,
-                       // diluted by the noise, now near MLB's 11-12 for air balls)
-    sprayBase: 0.78,   // share of the batter's spray noise on a dead-center hit, growing to all of it at the glancing edge
-                       // (step 1.5: a squared-up ball goes where the bat points; a mishit squirts; Session 22, was 0.35: hard-hit
-                       // balls went too often to the pull side, MLB's go everywhere)
-    sprayLA: 0.66,     // R2.3j3b (point G, j3a): 0.66, was 2.25 (the depth curve, depthPull, carries the opposite-field push). Was: degrees toward the opposite field per degree of launch angle he gets from hitting under the
-                       // ball's center (step 1.5: a ball hit under slices the other way; Statcast 2024: 27% of fly balls
-                       // are pulled and 57% of pop-ups go the other way, against 49% of ground balls pulled; Session 22, was 1.4)
-    sprayTop: 0.41,    // degrees toward the pull side per degree of launch angle he loses hitting over the ball (Session 21 hook;
-                       // Session 22, was 0)
-    sprayCap: 34,      // degrees of lift (either way) past which sprayLA and sprayTop add no more (Session 21 hook; Session 22, was
-                       // 99: a pop-up drifts the other way no further than a high fly ball, so fewer slice foul)
-    sprayAng: 0,       // degrees toward the opposite field per degree of launch angle above sprayMid (toward the pull side below it,
-    sprayMid: 15,      // within 30 degrees either way; Session 21 hook, at no effect: the Session 22 fit found 0.04)
-    // R2.4 step 4b8 (Claude's default): misses by strikes. Ours missed 2.5 points of swings too seldom with no strikes and 0.9 and 0.75 too often
-    // with one and two [MLB 2024-2025, at like places]; now -0.5, -0.1 and +0.3.
-    noStrike: 1.062,   // x his *where* spread with no strikes (was 1): he swings freely
-    oneStrike: 0.971,  // the same with one strike (was 1)
-    twoStrike: [0.7825, 1], // R2.4 step 4b8: the share 0.7825, was 0.80 (above). R2.2b (Claude's default, B3): the mph 1, was 2 (adjusted two-strike bat speed -2.00 against MLB's -1.03
-                       // [-1.13, -0.92], now about -1.00); the spread share stays (whiffs -6.0 points [-5.92]). With two strikes a hitter shortens up (step 1.4; Session 12, was 0.64: MLB 2024 whiffs 25.9% of
-                       // swings before two strikes and 24.5% with two): [share of his *where* spread, mph of bat
-                       // speed he gives up (step 1.5; it was 4% of exit speed)]. Session 65 (Claude's default): 0.80, was 0.75,
-                       // for the league's strikeouts: K 21.2% [MLB 2022-2026 22.1-22.7], now 22.5 (starters 22.0 [21.6-22.1],
-                       // relievers 23.1 [22.4-23.6]); two-strike whiffs were 21.8% of swings [24.5]. The bat speed stays 2: at 1
-                       // the runs came back through home runs (1.28 a team-game [1.07-1.21]), as with a livelier ball
+
+    // --- How far the bat misses the ball's height (B3.pitch.expect): the *where* error's middle ...
     // R2.1d (X3, B1; Claude's sizes): the approach angle. A hitter expects a fastball to come in at the angle its type's norm would
     // at that speed and spot (the median release, the norm's break): one flatter by dvaa degrees ends higher than his bat, so the
     // *where* error's mean moves vaa.in inches under the ball a degree (more whiffs up and more pop-ups and fly balls; a steeper
     // one, more ground balls). Additive only (X3: no approach x attack-angle interaction). types: the fastballs.
-    vaa: { in: 0.45, types: { FF: 1, SI: 1, FC: 1 } }, // in: X3's four-seamers-up pop-up gap, flat minus steep 3.7 points (one season: 0 gives -0.1, 0.25 1.6, 0.5 4.7, 1.0 6.0; three seasons: 0.4 2.3, 0.5 5.1, 1.0 7.2)
-    shapeSd: [0.09, 0], // R2.1d: 0.12 -> 0.09 with the tilt's 8 -> 6 degrees (scaled alike, so it stays about value-neutral). The shape's counterweight (step 1.4, owner's choice: value-neutral): share of the
-                       // *where* spread taken off per unit of ground-ball shape (easier to square up), and
-                       // added per unit of fly-ball shape (harder). Session 19, with the 8-degree shape: refitted (was
-                       // [0.112, 0.09], which on Session 18's code cost +0.29 runs a team-game at +1 and saved 0.27 at -1); the
-                       // value bends (a big tilt either way moves hitters off their best launch angle), so +-0.5 and +-1 are
-                       // balanced within about +-0.1 runs. Session 24 (step 1.5 task 7): refitted again (was [0.137, 0.065]:
-                       // after Session 23's flight, a fly-ball shape at -1 saved 0.24 runs; a larger fly-ball share saves
-                       // more, as a harder-to-square ball is weak contact): over seeds 1-3, +0.5 / -0.5 / +1 / -1 cost
-                       // +0.05 / +0.09 / -0.03 / -0.02 runs a team-game. Session 25 (with Velocity's fix, SWING.timeFoul): was
-                       // [0.125, 0.015], -1 saved 0.13 over seeds 1-3; now +0.06 / +0.09 / -0.00 / -0.07
-    // Swing path (owner's choice, Session 11: a hitter's own shape; the sizes are Claude's defaults): per unit of
-    // R2.3j3a / j3b (Gate 1's depth link, point G, state.md 259 and 266; C3, 265; K1, 298; the architect's named settings):
-    // depthMap: the swing's *when* error (ms, tm) to MLB's contact depth (inches, out front above 0), the engine's and MLB's balls-in-play
-    // quantiles; depthPull: degrees toward the opposite field by depth (in place of sprayPerMs x tm); depthLoss: the exit speed kept by
-    // depth; depthLA: degrees added to the launch angle by depth (C3: MLB's launch angle by depth fifth). Knots ascending, straight
-    // lines between, flat past the ends (pitch.js knots).
+    vaa: { in: 0.45, types: { FF: 1, SI: 1, FC: 1 } },
+    // The bat comes through on one path (4b9b, 493): at inches over the ball's middle on a pitch 2.55 ft up, height inches lower against
+    // the ball a foot up, rise inches lower an inch of the pitch's upward break past 8.
+    meet: { at: -0.9385, height: 1.1792, rise: 0.0374 },
+    // ... and its spread. Location: inches of extra spread a foot.
+    edgeFrom: 0.8,     // feet inside the zone's edge from which location starts to matter (step 1.4)
+    edgeSd: 2.4,       // per foot from edgeFrom inside the edge outward
+    chaseSd: 3.0,      // per foot outside the zone, on top of edgeSd
+    chaseMove: true,   // an off-speed pitch's extra spread off the plate (TYPE.chase above 1) scales with its move (Session 13; was chaseGrade)
+    // Each edge moved outward by its own feet (below 0: a bat reaches that side better than the box says) and the corners rounded to
+    // `round` feet, so misses sit where MLB's do by side and height (4b9, 490 and 492).
+    missAt: { inside: -0.9622, outside: -0.6484, up: -0.5483, low: -0.3647, round: 2.5179 },
+    noStrike: 1.0338,  // x his *where* spread with no strikes: he swings freely (4b8, 487; refit 505)
+    oneStrike: 0.9013, // ... with one strike
+    twoStrike: 0.6459, // ... with two: he shortens up (step 1.4). The bat speed it costs is slow.two
+    veloSd: 3.6,       // the whole spread x (his fastball / PIT.velo)^veloSd (Session 13: Velocity brings whiffs, not weak contact;
+                       // 4b20, state.md 500: strikeouts +1.29 a mph)
+    todaySd: 0.012,    // R2.1b (Claude's default): the spread also x exp(todaySd x his speed today over his usual), so the day's
+                       // fastball counts more than veloSd alone gives it (G-SEP, MLB +0.017 [0.013, 0.022] whiff a mph; 0.013 without)
+    shapeSd: [0.09, 0], // R2.1d: the shape's counterweight (step 1.4, owner's choice: value-neutral): share of the *where* spread taken
+                       // off per unit of ground-ball shape (easier to square up), and added per unit of fly-ball shape (harder)
+    contactAll: 1.9,   // Contact's reach: the location and movement parts of the spread x (his Contact spread / an average hitter's) to
+                       // this power (step 1.5 task 4; 495)
+    speedCost: 0.046,  // a faster bat costs accuracy (step 1.5, owner's choice, Session 10): the spread x e^(speedCost x mph of his
+                       // average bat speed above BAT.batSpeed), so Raw Power brings whiffs as across real hitters (496)
+    effort: 0.005,     // R2.2b: the share of the spread added per SD of a swing's own bat speed above his average
+    // Hitters' own holes (4b14, 500). A steep swing crosses the pitch's line instead of travelling along it: the spread's share added
+    // a SD of Swing Path, by the pitch's height in feet (straight lines between), for fastballs and for slow pitches.
+    pathMiss: { at: [1.75, 2.5, 3.2], fast: [0.0497, 0.049, 0.1584], slow: [0.204, 0.096, 0.1] },
+    // High-ball and low-ball hitters (499, 500): the share added a foot above mid (at most `most` ft either way) x a hidden number from
+    // the player's id (bat.highLow, B3.ratings).
+    highLow: { sd: 0.334, mid: 2.42, most: 1.5 },
+    evenH: 0.2561,     // holds the league's misses with those two: a wider spread costs a little more than a tighter one saves
+    // What a pitch is at the bat, by nearness and not by name (4b21, 505): each of eight types' usual speed gap under the fastball (mph),
+    // upward and arm-side break (inches) in `at`; a pitch is a share of each, a bell over `sd` x tau. `by`: what each type adds.
+    //   mid, slope   inches to the *where* error's middle, and inches a foot of height (with meet)
+    //   up, low, inside, outside   feet that edge moves (with missAt)
+    //   off          added to TYPE.chase: how much more it is missed off the plate
+    //   reach        the bat's reach x e^this (with TYPE.reach)
+    //   aim          inches added to the usual miss of a ball that is hit, on MLB's own scale (4b15e, 511; with hit.c1)
+    near: {
+      tau: 0.8, sd: [1.642, 4.199, 3.701],
+      at: { FF: [-0.002, 15.777, -8.215], SI: [0.652, 8.024, -14.93], FC: [4.672, 7.199, 2.458], SL: [7.928, 1.39, 4.63], ST: [11.815, 0.238, 14.147], CU: [14.502, -9.292, 10.439], CH: [8.05, 5.15, -14.137], FS: [9.395, 3.002, -10.522] },
+      by: {
+        mid: { FF: -0.4731, SI: -0.1126, FC: -0.083, SL: 0.0316, ST: -0.1447, CU: -0.1506, CH: 0.6667, FS: 0.4654 },
+        slope: { FF: 0.1728, SI: 0.5665, FC: 0.7797, SL: 0.5112, ST: 0.1793, CU: 0.4033, CH: -0.23, FS: -0.1789 },
+        up: { FF: -0.4788, SI: -0.9762, FC: -0.6341, SL: -0.6946, ST: -0.7919, CU: -0.4488, CH: -0.1211, FS: -0.4899 },
+        low: { FF: -1.1678, SI: -0.1485, FC: 0.0342, SL: -0.1301, ST: -0.2106, CU: -0.259, CH: 0.2717, FS: 0.165 },
+        inside: { FF: -0.4562, SI: 0.2344, FC: -0.1677, SL: -0.2776, ST: 0.0412, CU: 0.2906, CH: -0.7339, FS: 0.6148 },
+        outside: { FF: 1.0787, SI: -0.0179, FC: 0.0593, SL: -0.0228, ST: -0.0426, CU: -0.3911, CH: -0.7575, FS: -1.4253 },
+        off: { FF: -2.4301, SI: 2.8129, FC: 2.2011, SL: 10.1959, ST: 5.7456, CU: 5.5906, CH: -1.7049, FS: 4.1329 },
+        reach: { FF: 0.2124, SI: -0.0069, FC: 0.0558, SL: 0.0298, ST: -0.0352, CU: 0.0852, CH: -0.2198, FS: 0.081 },
+        aim: { FF: -0.646, SI: 0.053, FC: -0.276, SL: -0.38, ST: -0.551, CU: 0.2, CH: -0.203, FS: 0.046 }
+      }
+    },
+
+    // --- The bat's speed (B3.pitch.resolve)
+    batSd: 3.4824,     // mph: one swing's bat speed against his average (step 1.5; 502)
+    batCap: 2.5,       // his hardest swing: batSd x this above his average (step 1.5; R2.2b: MLB's 99th percentile 2.45 SDs)
+    // Slow swings (4b19, 502 and 504): one sum, mph lost, of how badly the hitter was fooled.
+    slow: {
+      up: 2.4984,      // mph his untroubled swing is over his average, so the average stays the average
+      late: [0.0998, 0.0998], from: [-5.0054, -21.224], // mph a ms later than `from` [fastballs, slow pitches] ...
+      soft: 10,        // ... which starts softly, over about this many ms
+      early: 0.0091, back: -20, // mph a ms earlier than `back` ms before `from`
+      reach: 4.1403, near: 0.1728, pow: 0.6974, // reaching: mph x (feet outside the zone, plus near)^pow
+      two: 1.2487,     // mph with two strikes
+      tip: 3.0219, tail: 0.0917, bend: 1.922, // a swing slowed past tip mph is slowed more still: tail x (mph past it)^bend
+      own: 0.1,        // hitters differ in how much their swings vary: x e^(own x a hidden number from the id, bat.steady)
+      unit: 3.8        // mph that count as one SD of a harder swing (effortBar)
+    },
+    // The *when* error (ms) to how far out front the ball is met (inches, out front above 0), the engine's and MLB's quantiles
+    // (R2.3j3a, state.md 259). Knots ascending, straight lines between, flat past the ends (pitch.js knots).
     depthMap: {
       tm: [-76, -29, -23, -19, -15, -12, -10, -7, -5, -3, -1, 2, 4, 6, 9, 12, 15, 19, 24, 31, 78],
       depth: [71.59, 43.08, 40.09, 38.12, 36.58, 35.25, 34.04, 32.95, 31.92, 30.92, 29.94, 28.96, 27.98, 26.97, 25.92, 24.77, 23.51, 22.05, 20.2, 17.43, -5]
     },
-    depthPull: { at: [-1.73, 25.62, 29.3, 32.78, 37.1, 67.59], deg: [75.69, 32.61, 4.39, -0.99, -29.36, -86.96] },
-    // depthLoss: C3's + t x (E1's - C3's), knot by knot (tools/lib/audit/r23j3b/blend.js), t the one fitted lever (runs at 4.45 on
-    // seeds 1-2, t in 0-1): t = 0, the bound (seeds 1-2 4.50 / 4.46 at t = 0), so C3's table (j3c).
-    depthLoss: { at: [-1.73, 25.62, 29.3, 32.78, 37.1, 67.59], mul: [1.2439, 0.9208, 0.992, 0.9876, 1.0794, 1.0552] },
-    // R2.3j3b2 (the architect's named lever, phase2-r23.md 6.3 item 1l; fitted to the opposite fly balls' 100+ mph share, MLB 8.0 %):
-    // the exit speed kept at depthLoss's deepest knot, in place of its mul[0] (C3's 1.2439, kept above for the record; pitch.js).
-    // 0.975, was C3's 1.2439: fitted on seeds 4-7 (7.99 % there).
-    // R2.3j3b3 (the architect's named lever, 6.3 item 1q): 1.04, was 0.975 (j3b2), refitted on seeds 1-6 to the opposite fly balls'
-    // 100+ mph share (MLB 7.96 %, cache v2 2024-26): 8.21 % there.
-    depthDeep: 1.04,
-    depthLA: { at: [-5, 23.51, 27.98, 31.92, 36.58, 71.59], deg: [-21.36, -3.77, 8.69, 9.87, 4.38, -2.46] },
-    // swingPath (+1 Lift, -1 Ground-ball), degrees added to his launch angle (real: the 15th and 85th percentiles of
-    // hitters' average launch angle sit about 4.5 degrees from the median), degrees of spray toward his pull side
-    // (real: +0.8 pull points per degree of launch angle), and the share of his *where* spread added (taken off for
-    // Ground-ball): the counterweight that keeps it about value-neutral (real: +0.19 whiff points per degree).
-    // R2.2e (continuous, per SD of Swing Path from 50; owner's choice Dec 11: "Lift slightly better", sized to MLB; the sizes
-    // Claude's defaults): the bridge was the buckets' sizes / THIRDS (3.7 -> 2.87, pull 5 -> 3.88, pathSd [0.0271, 0.0155]), which
-    // played as the buckets did but made +1 SD of mean LA worth only 0.35 runs a degree [B4 about 0.81: +3.8 runs per 600 PA per
-    // SD of mean LA]. Fit by paired replays (tools/swingpath.js, 1500 games): pathSd [0, 0] 0.70 a degree; [0, -0.02] 0.82 (Lift
-    // would need a smaller *where* spread than Balanced to reach B4, so no real whiff cost); 3.2 with [0, 0.005]: Lift +1 SD
-    // +1.57 runs (+4.2 deg), Ground-ball -1 SD -4.23 runs (-4.4 deg), about 0.67 a degree, 3.1 runs per MLB SD [3.79, CI
-    // 1.86-5.81]; the hitters' mean LA 5th-95th 6.8-20.8 deg [B1 5.6-21.0]. Lift keeps a whiff cost (smaller than MLB's
-    // +0.19 points a degree) and its pop-ups. pathPull stays at the bridge: 7.75 or 11.6 turned Lift's worth negative (pulled
-    // grounders go foul, strikeouts rise), so the pull ladder's width stays a miss for a later packet.
-    pathLA: 3.2,
-    // R2.3j3b (K1, state.md 298; owner's choice, Dec 18): pathPull halved, 5 / THIRDS (3.88) -> 1.938 degrees a SD; Lift still pulls more.
-    pathPull: 1.938,
-    // R2.3j3b (K1's M3, j3d; the architect's named setting): inches of contact depth (out front above 0) a SD of Swing Path, for the
-    // depth's own terms only (depthLoss, depthLA, depthPull, the recorded depth): MLB's lifters meet the ball further out front.
-    pathDepth: 0.5,
-    pathSd: [0, 0.005], // [share taken off per SD of Ground-ball, share added per SD of Lift]
-    foulLine: 45       // the foul lines, degrees from straightaway center
+
+    // --- One collision of a round bat and a round ball gives launch and exit speed together (4b15c, 509; 4b15e, 511; 04jb, 512)
+    hit: {
+      // How far off center a ball that is hit is met: MLB's own miss (Savant's, square to the line bat and ball close on), a bell with its
+      // middle c1 x (the swing's usual miss + near.aim) and spread s inches (x his launchK / the average's), cut at R inches.
+      c1: 0.8, s: 1.3313, R: 2.7,
+      // The bounce: q (and qs a mph slower than 160) the speed given back along the line of centers; grip: the share of the slip between
+      // bat and ball the bat takes away, at most fric x the push; spin: mph of the ball's surface speed an inch of upward break.
+      q: 0.2242, qs: 0.00091, grip: 0.2857, fric: 0.3, spin: 1.25,
+      // The bat's climb, degrees: `at` on a ball met 30 inches out front, 2.55 ft up; per inch farther out; up a foot higher; own a mph
+      // of this swing over his usual.
+      at: 9.03, per: 0.806, up: 1.58, own: 0.127,
+      // Inches our contact reads farther out front than MLB's: for every ball, and a foot higher up by type (4b15d, 510).
+      back: 1.6, deep: { FF: 2.8, SI: 2.9, FC: 5.2, SL: 6.3, ST: 5.2, CU: 8.7, CH: 3.4, FS: 4.3 },
+      // Of the balls met x inches off, the share that stays in front: 1 / (1 + |(x - keep[0]) / keep[1]|^keep[2]); the rest are fouls back
+      // or away (511).
+      keep: [-0.2772, 1.6728, 4.4925],
+      // Exit speed (512): top x the most the swing can give, less off x (the share the collision loses)^lose, and on a ball met on its
+      // upper half over x inches^pow more, at most `most`.
+      top: 0.9969, off: 0.7728, edge: { lose: 0.7706, over: 0.0629, pow: 2.0903, most: 0.3415 }
+    },
+    pathLA: 3.35,      // degrees added to the bat's climb a SD of Swing Path (R2.2e; 504)
+    loft: 1.2,         // degrees of climb a SD of a hidden number from the id (bat.loft): some hitters loft the ball more (4b18b, 504)
+
+    // --- What else costs exit speed
+    collision: 0.2242, // the most a swing can give is (1 + this) x bat speed + this x pitch speed at the plate (Savant's squared-up rule, 0.23)
+    plateShare: 0.9,   // pitch speed at the plate as a share of release speed
+    barrelCost: 0.003, // R2.2b (step 1.5, owner's choice): exit speed x e^(-barrelCost x mph of his average bat speed above BAT.batSpeed):
+                       // across hitters mean exit speed +0.71 a mph [MLB 0.645, 0.58-0.72], its 90th percentile +0.83 [0.854]
+    timeLoss: 0.0106,  // share of exit speed lost at missMs, with the square of the *when* error (nearly gone: slow swings carry it, 502)
+    lateLoss: -0.8009, // a late swing loses this share more (below 0: less) of that
+    earlyFree: 22.6,   // ms a swing can be early at no cost: the bat is still coming through (4b12, 494)
+    bar: {             // Along the bat (Session 23, owner's choice: a ball met off the wrong part of the bat, jammed or off the end; Timing
+                       // makes it smaller). The error: inches from the barrel's sweet spot toward the handle (jammed, above 0) ...
+      perFt: 11.4479,  // ... per foot the pitch is inside (toward the batter)
+      perMs: 0.0715,   // ... per ms the swing is late (early: toward the end)
+      sd: 3.9471,      // ... and its noise, inches
+      loss: 0.1389,    // the share of exit speed lost 10 inches from the sweet spot (to the power pow), x jam when jammed
+      pow: 1.819,
+      jam: 1.35        // (496, 502)
+    },
+    effortBar: 0.6385, // the bar's noise x (1 + this x SDs of a harder swing): it gains less exit speed than its bat speed gives (R2.2b; 502)
+    evSd: 0.5,         // exit-speed noise, mph: a small debt, no cause known (502, 505)
+
+    // --- Which way the ball goes (4b15d, 510; MLB's own bat angles): degrees toward the pull side
+    dir: {
+      A: 14.578,       // a ball met square, `at` inches out front, in the middle
+      bat: 1.3, per: 1.15, at: 28.8, foot: 3.1, mean: 0.2, // where the bat points: bat x (per an inch farther out front + foot a foot inside + mean)
+      in: 7.7,         // ... and the pitch's own push, a foot inside
+      batSd: 6,        // the bat's own noise, degrees
+      sd: 6.07, wide: 4.32, soft: 12.3, // the ball's: sd + wide x (lift / 31.6)^2, x (1 + soft x the square of the speed it lost)
+      tilt: [33.2, 7, 5.5] // the barrel hangs below the hands: degrees on a pitch 2.25 ft up, fewer a foot higher, and its spread. A ball met
+                       // under its center goes the other way, a topped one to the pull side
+    },
+    pathPull: 1.938,   // R2.3j3b (K1, state.md 298; owner's choice, Dec 18): degrees toward the pull side a SD of Swing Path; Lift pulls more
+    foulLine: 90       // degrees from center past which a beaten-down ball is a foul at once; the real lines are B3.ball's (508)
   };
 
   const TIMING = {
@@ -1013,18 +894,9 @@
   //   mishitMid, mishitTop   are read by nothing that matters while mishitBox is 0
   //   contact.mis            worked out on every contact (pitch.js) for mishitBox; nothing reads it while mishitBox is 0
   const BALL = {
-    // Session 21 (step 1.5 task 6, Claude's default): drag, dragPow, lift and liftFull refitted on 4,296 real air balls (Statcast,
-    // 12 Wednesdays of 2024, 10-70 degrees and 70+ mph, each one's own exit speed, launch angle and spray through this flight):
-    // the gap to Statcast's distance falls from 30 to 23 ft rms, and the home runs (367 against MLB's 369) peak at 25-35 degrees
-    // as MLB's do. Before, balls at 20-30 degrees fell 10-16 ft short and those at 35+ carried 20-60 ft too far (at 100-105 mph
-    // and 35-40 degrees, 61% home runs against MLB's 26%), so high fly balls fell in and left the park too often.
-    // R2.3c3 (the architect's choice, state.md 202; fitted in R2.3c2, start A, on every 2024-2026 air ball in audit-cache-v2 with
-    // the carry spread below in, Denver left out, hookFrom held at 13): drag 0.00158 -> 0.001706, dragPow 0.77 -> 0.542, lift
-    // 0.00123 -> 0.001667, liftFull 29 -> 43.3, sliceLift 0.016 -> 0.0100, hookLift 0.025 -> 0.0161, hookTo 27 -> 25.6. The
-    // distance gap's cell rms 8.91 -> 7.28 ft, home runs +8.2% -> +1.7% of MLB's (tools/carryfit.js, carryfit-r23c2.json).
-    drag: 0.001706,    // R2.3c3 (was 0.00158). Air drag per foot for 2024's ball (step 1.5: 0.00165; before that 0.0018; Session 21: 0.00161; Session 23: refitted
-                       // with the hook spin below, on the same air balls from 6 degrees: the distance gap by launch angle x direction
-                       // 18.7 -> 5.4 ft, home runs 369 [369])
+    // The flight (R2.4's joint build, state.md 507 and 512): drag, lift and the spin's bend fitted together on MLB's own air balls, a
+    // caught ball read 5 ft up, where it was caught. Before: R2.3c3's drag, lift, slice and hook by direction (git, state.md 202).
+    drag: 0.001337,    // air drag per foot for 2024's ball, the same at every speed (a drag that grew as the ball slowed fitted no better)
     live: 1.0,         // the league's ball: its drag is drag x live. Session 64 (owner's choice: the run level of MLB 2022-2026, reversing
                        // Session 22's livelier ball): 1, MLB 2024's own ball. The league as played (tools/eraspread.js, 8 seasons) scores
                        // about 4.4 runs a team-game [MLB 2022-2026 4.28-4.62], .243 / .317 / .394, 1.2 home runs. Before:
@@ -1042,42 +914,25 @@
                        // 4.57, AVG .251 / .245, OBP .322 / .319, SLG .418 / .408, home runs 1.36 / 1.34. Rated teams (everyone 60,
                        // the calibration's context) now play below the band: the league's 60 is the active players' average, and
                        // the depth that also plays is below it.
-    dragRef: 140,      // ft/s (95 mph) at which the first flight's drag is `drag` ...
-    dragPow: 0.542,    // R2.3c3 (was 0.77) ... and it grows as (dragRef / speed) to this power below it, falls above it (step 1.5: 0.3): the drag
-                       // crisis, so a high fly ball slows and dies near its peak
-    lift: 0.001667,    // R2.3c3 (was 0.00123): backspin lift per foot on balls hit in the air (step 1.5: 0.00065, before that 0.0009; Session 21: 0.00117)
-    sliceLift: 0.0100, // R2.3c3 (was 0.016): share of that lift lost per degree a ball goes toward the opposite field (step 1.5: it leaves with
-                       // slice spin; Statcast 2024 fly balls carry 338 ft pulled, 326 to center, 285 the other way)
-    hookLift: 0.0161,  // R2.3c3 (was 0.025). Session 23 (hook spin, Claude's default): share of full lift taken off per degree a low ball goes toward the pull
-    hookFrom: 13,      // side past hookFrom degrees short of straightaway, ...
-    hookTo: 25.6,      // R2.3c3 (was 27) ... fading to none at hookTo degrees of launch angle (it may push the ball down: topspin). Real pulled line
-                       // drives come off a topped swing and dive: on Statcast 2024's air balls at 10-14 degrees pulled 30+, 183 ft [the
-                       // engine's had 234], at 18-22 degrees 9 home runs [27]; now 176 ft and 12
-    liftFull: 43.3,    // degrees of launch angle at which backspin (and lift) is full; less below it (Session 21: was 35; R2.3c3: was 29)
-    // The carry spread (R2.3c3, the architect's choice, state.md 202; sized in R2.3c2 from the real distances' split into park,
-    // game and ball parts, on 25-50 degree balls, where the home runs are): spinSd, a per-ball draw of backspin made with the
-    // contact (B3.pitch: contact.spinZ), the ball's lift x max(0, 1 + spinSd z), so no draw turns backspin into topspin; airSd,
-    // a per-game draw of the day's air made at the game's start (B3.game: g.airZ, carried in each contact as contact.airZ), the
-    // air's density (so drag and lift both) x (1 + airSd z), on the batted ball's flight only (the pitches' break doesn't read
-    // it: under a tenth of an inch). About 9.8 and 4.9 ft of carry at 25-50 degrees; real 100 mph, 28 degree balls spread 17.1
-    // ft, the engine's 16.3 (8.0 without). A contact without the draws (tools/replay.js, tools/flightfit.js) flies at z = 0.
-    spinSd: 0.386,
+    dragRef: 140,      // ft/s (95 mph): the speed at which `lift` is the lift
+    lift: 0.002169,    // full backspin's lift per foot at dragRef, growing as the square root of dragRef / speed as the ball slows
+    // Its spin, from how the bat met it (507), in degrees. Backspin: the launch past u0, less a x the bat's own climb past 9. Sidespin: k x
+    // the direction toward the pull side past `at`. Lift, turn and drag grow with them and level off at W; drag: what full spin adds to
+    // the drag; sd: the ball's own draws of both (spinZ, cutZ).
+    bend: { W: 29.18, u0: 10.47, at: 11.79, k: 0.78, a: 0.636, drag: 1.063, sd: 2.5 },
+    dragSd: 0.055,     // the ball's own draw of drag (dragZ): seams and spin axis (512: carry's spread by speed)
+    // airSd: a per-game draw of the day's air made at the game's start (B3.game: g.airZ, carried in each contact as contact.airZ), the
+    // air's density (so drag and lift both) x (1 + airSd z), on the batted ball's flight only (the pitches' break doesn't read it: under
+    // a tenth of an inch). R2.3c3, state.md 202. A contact without the draws (tools/replay.js) flies at z = 0.
     airSd: 0.0359,
     dt: 0.02,          // integration step in the air, seconds
-    sample: 0.1,       // the ball's path is kept every this many seconds (fielding and the play script)
+    sample: 0.05,      // the ball's path is kept every this many seconds (fielding and the play script): at 0.1 it slipped past gloves (498)
     startHeight: 3,    // feet: the ball's height at contact
-    bounceUp: 0.42,    // share of the downward speed kept on a bounce
-    // R2.3j3b (s2 / n1, state.md 247 and 257; the architect's named settings): an air ball's first bounce on the outfield grass
-    // (launched at 10+ degrees, landing grassFrom ft or more from home) keeps grassOn of its forward speed (ball.js).
-    // R2.3j3b2 (the architect's named lever, 6.3 item 1l): grassOn 1.0, was 0.6 (j3b), fitted on seeds 4-7 to MLB's doubles (1.61 a
-    // team-game; 1.610 there), at its physical ceiling (no forward speed lost on that bounce).
-    grassOn: 1.0,
+    bounceUp: 0.33,    // share of the downward speed kept on a bounce (498: a chop came up too high)
+    // An air ball's first bounce on the outfield grass (launched at 10+ degrees, landing grassFrom ft or more from home) keeps grassOn of
+    // its forward speed (R2.3j3b, state.md 247 and 257; 498: .68, liners into the gaps kept too much).
+    grassOn: 0.68,
     grassFrom: 150,
-    // R2.3j3b2 (the architect's named lever, phase2-r23.md 6.3 item 1l; fitted in 0-15 to the low power tercile's bloops' hit rate,
-    // MLB .669): feet the outfielders play deeper along their own angles than B3.data.FIELD.pos. 15, the range's top: the bloops stay
-    // under MLB's there (.633 on seeds 4-7), and deeper lets more drop (j3f: .575 at 0).
-    // R2.3j3b3 (6.3 item 1q, the range 0-15 ft, fix (b)): refitted to the bloops on seeds 1-6, still at the top: .639 there at 15 ft.
-    ofDeep: 15,
     bounceOn: 0.72,    // share of the forward speed kept on a bounce (step 1.5, was 0.78: hard grounders reach fielders
                        // as often as Statcast's do)
     bounceFric: 1.07,  // friction on a bounce (Session 21, Claude's default): the forward speed lost is bounceFric x (1 + bounceUp) x
@@ -1089,13 +944,13 @@
                        // Savant's own pull shares say; tools/replay.js): hits .318 of them [.317], total bases .499 [.507], the
                        // error by exit speed and launch angle about half what it was
     rolling: 4,        // ft/s of bounce below which the ball rolls (slowing at a steady rate)
-    rollDecel: 9.2,    // ft/s per second a rolling ball slows (grass). R2.3j3b3 (the architect's named lever, 6.3 item 1q): 9.2, was 9, fitted on
-                       // seeds 1-6 to doubles (MLB 1.579 a team-game, j3b2's measure on cache v2): 1.575 there
+    rollDecel: 17,     // ft/s per second a rolling ball slows (grass; 508, was 9.2: slow balls stop, and triples came down to MLB's)
     wallBack: 0.1,     // share of speed a ball keeps bouncing off the wall. R2.3j3b3 (the architect's named setting, 6.3 item 1q; j3t's, state.md 324): 0.1, was 0.2
     maxTime: 12,       // seconds: a guard
     reach: 8.3,        // feet: a fielder can catch a ball this high (with a reach or jump; Session 21: was 8)
     glove: 4.4,        // feet: a fielder gets a ball this far from where he stands (arm, glove, lean; Session 21: was 4)
     diveReach: 4,      // feet a dive (a diving stop or catch) reaches past the glove
+    jumpReach: { reach: 10, from: 60 }, // feet: an infielder leaps this high for a ball in the air `from` ft or more from home (498)
     wallReach: 10.5,   // feet: a leap at the wall
     // Parks (M2 step 2.1b, Session 31; Claude's defaults): a park's air density is exp(-k x (elevation - ref) / height) of the
     // standard park's (height: the air's scale height, density -3.6% a 1,000 ft; ref: the league's mean elevation, so the
@@ -1106,7 +961,11 @@
     air: { height: 27500, ref: 806, k: 0.08 },
     parkDepth: 0.5,
     parkDepthMax: 20,
-    fieldHeight: 3.5,  // feet: a bouncing ball this low can be fielded
+    fieldHeight: 5,    // feet: a bouncing ball this low can be fielded (498, was 3.5)
+    // A hard ball isn't always handled (508, Statcast's hit_location and hits by speed): the chance `hot` at 80 mph over the ground at the
+    // glove, growing with the speed's square; hotPast: the share of those that get by, the rest are knocked down.
+    hot: 0.285,
+    hotPast: 0.5,
     catchSd: 0.09,     // seconds: how sharply a catch's chance falls off with the margin
     catchAt: 0.045,    // seconds of margin for an even chance at a running or diving catch (Session 21: was 0.05)
     diveLoss: 0.6,     // seconds a diving stop adds before the throw
@@ -1139,14 +998,9 @@
     mishitTop: 106,    // ... mph: a real ball's exit speed maps to its loss as 1 - ev / mishitTop (the engine's mean top over its balls in play, 105.9)
     pivot: 0.63,       // R2.3j3b3 (the architect's named lever, 6.3 item 1q): 0.63, fitted on seeds 1-6 to GIDP (MLB 0.650, j3b2's measure): 0.653.
                        // R2.3j3b (s2, state.md 257; the architect's named setting): 0.65, was 0.45. Seconds for the pivot man to catch and throw on a double play
-    onRun: 0.036,      // R2.3f2 (the architect's named lever, state.md 212; the value Claude's default, fitted): 0.036, was 0.02 (x1.80):
-                       // fitted on tools/replay.js's soft grounders (under 90 mph, under 10 degrees; every 2024-2026 ball in
-                       // audit-cache-v2, Denver out, each with its batter's side, common random numbers) to MLB's in-park hits
-                       // (the group's gap -.0125 -> 0 with BALL.lefty 0.12). Session 20:
-                       // seconds an infielder adds to his catch-to-throw per foot he ran to a ground ball (Session 20, Claude's
-                       // default: he sets his feet before he throws), fitted with the catch-to-throw in POS so infield hits
-                       // (FanGraphs 2024-2025: 0.71-0.72 a team-game, bunt hits included) and grounded-into double plays
-                       // (0.64-0.67) come out as MLB's
+    onRun: 0.0165,     // seconds an infielder adds to his catch-to-throw per foot he ran to a ground ball (Session 20: he sets his feet
+                       // before he throws), refitted with POS on MLB's own balls (498, 512)
+    inBack: 0.015,     // seconds a foot an infielder loses going back under a ball in the air, his back to it (498: soft flies fell in)
     onRunFree: 8,      // ... past this many feet (a ball hit near him is fielded set)
     onRunCap: 1000,    // R2.3f4 (state.md 216, the architect's ruling): ... and at most this many feet past it (the cost of an
                        // off-balance throw is mostly fixed; the run itself already costs time through his speed). 1000 = no cap
@@ -1169,17 +1023,37 @@
     // R2.3j3b3 (the architect's named lever, phase2-r23.md 6.3 item 1q; j3t's scratch key, state.md 324, made real): seconds of margin
     // the batter-runner wants before stretching to third only (ball.js hit(): the stretch to second keeps BALL.dare). A league setting,
     // not a rating hook. At BALL.dare's 0.08 it plays as before.
-    // Fitted on seeds 1-6 to triples (MLB 0.137 a team-game, cache v2 2024-26): -0.395 (0.140 there). A negative margin: the batter goes
-    // for third on a ball the throw beats by up to about 0.4 s, never thrown out stretching (M1's rule).
+    // A negative margin: the batter goes for third on a ball the throw beats by a little, never thrown out stretching (M1's rule).
     // R2.3j3s (6.3 item 1v): moved here from RUN.dareBat3, so it stays out of every player's run inputs (ratings copy RUN's keys).
-    dareBat3: -0.395,
+    // Refitted in 512 with the slower grass: -0.17 (triples .136).
+    dareBat3: -0.17,
     // Break-even chance of being safe for taking third (3) or home (4) on a hit, by outs (0, 1, 2), from a
     // run-expectancy table: an out at third or home costs a lot with nobody out, little with two out
     // (Session 7; the rule by base and outs is the owner's choice, Session 8; the rates are Claude's default).
     // Still one rule for every runner, not a player trait.
     breakEven: { 3: [0.73, 0.73, 0.9], 4: [0.93, 0.75, 0.42] },
     dareShift: 0,      // seconds added to every break-even margin (a calibration knob)
-    ofIn: 12,          // feet outfielders play in with a runner on second (Session 7, provisional)
+    // Where the fielders stand (507, MLB's average spots, home plate mended in 507c; 512: outfielders 6 ft deeper, corner outfielders 1
+    // degree toward center, fitted on MLB's own balls): [feet from home, degrees from center, plus toward right field] by the batter's
+    // side, with nobody on, a runner on first only, and any other runners.
+    spots: {
+      empty: {
+        L: { '1B': [124.6, 37.89], '2B': [148, 19.59], '3B': [124, -24.12], CF: [328.7, -1.67], LF: [297.5, -27.39], RF: [306.9, 25.27], SS: [152.9, -4.72] },
+        R: { '1B': [113.6, 29.62], '2B': [153, 10], '3B': [122.1, -36.63], CF: [329, 1.51], LF: [308.5, -25.2], RF: [297.3, 26.93], SS: [148.2, -18.51] }
+      },
+      first: {
+        L: { '1B': [89.3, 40.99], '2B': [143.4, 19.87], '3B': [121.6, -24.14], CF: [329, -1.57], LF: [298.2, -27.36], RF: [306.6, 25.4], SS: [149.8, -4.39] },
+        R: { '1B': [87.8, 40.56], '2B': [149.1, 10], '3B': [119, -36.68], CF: [329.2, 1.47], LF: [308.6, -25.25], RF: [297.4, 27.05], SS: [144.9, -17.54] }
+      },
+      other: {
+        L: { '1B': [116.5, 37.92], '2B': [142.7, 19.23], '3B': [109.9, -30.44], CF: [326.4, -1.62], LF: [295.9, -27.18], RF: [304.9, 25.28], SS: [146.7, -4.9] },
+        R: { '1B': [108.1, 30.5], '2B': [146.5, 10], '3B': [116.7, -36.66], CF: [326.6, 1.43], LF: [306.1, -25.19], RF: [295.8, 26.89], SS: [143.1, -18.01] }
+      }
+    },
+    // They lean toward a Lift hitter's pull side too (507): inf and of, the infield's and the outfield's share of the degrees a SD of his
+    // Swing Path pulls his grounders (gb) and his balls in the air (air).
+    own: { inf: 0.2, of: 0.2, gb: 1.94, air: 1.94 },
+    spot: { of: 17, inf: 7.5 }, // feet, one SD each way: where he happens to stand on this pitch (498)
     ofEffort: 0.55,    // share of an outfielder's top arm speed on a short throw after a hit, rising to all of it by
                        // throwFar (Statcast arm strength is his hardest throws; Session 7, provisional)
     halfway: 0.45,     // share of the way a runner goes on a fly ball that may be caught

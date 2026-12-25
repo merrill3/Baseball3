@@ -65,7 +65,7 @@ const LIVE_NOW = (k) => ['R2.0b', 'R2.1b', 'R2.1c', 'R2.3m'].indexOf(CONTRACT[k]
 const BY_ID = ['relX', 'resid', 'scat'];
 // R2.2c: a hitter's hidden timing (bat.timingLean, bat.timingCons) comes from his id too (B3.ratings.timingOf), so it is left out
 // of the placeholder comparisons and checked on its own below.
-const BAT_BY_ID = ['timingLean', 'timingCons'];
+const BAT_BY_ID = ['timingLean', 'timingCons', 'steady', 'loft', 'highLow']; // (the last three: hidden draws of the swing, state.md 513)
 const noId = (bat) => { const o = Object.assign({}, bat); for (const k of BAT_BY_ID) delete o[k]; return o; };
 // A side's hooks flattened, one level of objects deep ('pit.q.SL'), so a per-type hook is checked type by type.
 const flat = (inp, sides) => {

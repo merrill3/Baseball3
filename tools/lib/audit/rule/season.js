@@ -37,13 +37,15 @@ function prepare(copy, from) {
   const f = path.join(copy, 'js/core/ratings.js'), s = fs.readFileSync(f, 'utf8'); let n = 0;
   const out = s.replace(/\{ id: String\(id\) \+ '\|' \+ type/, () => { n++; return "{ id: (B3.SALT || '') + String(id) + '|' + type"; });
   if (n !== 1) stop('ratings.js\'s residOf is not where the salt goes: look at r24a2/salted.sh');
-  fs.writeFileSync(f, out);
+  // Hitters' hidden draws too (04jb packet 2, state.md 513), where the engine has them.
+  if (s.includes('function hiddenZ')) { if (out.split('idZ({ id: String(id) }').length !== 2) stop('ratings.js\'s hiddenZ is not where the salt goes'); }
+  fs.writeFileSync(f, out.replace('idZ({ id: String(id) }', "idZ({ id: (B3.SALT || '') + String(id) }"));
   console.log('a salted copy in ' + copy + ', engine ' + engineOf(copy));
 }
 // The rules' and formulas' fingerprint: every file of js/core, the salt line aside.
 function engineOf(root) {
   const h = crypto.createHash('sha256'), d = path.join(root, 'js/core');
-  for (const f of fs.readdirSync(d).sort()) h.update(f + '\n' + fs.readFileSync(path.join(d, f), 'utf8').replace("(B3.SALT || '') + ", ''));
+  for (const f of fs.readdirSync(d).sort()) h.update(f + '\n' + fs.readFileSync(path.join(d, f), 'utf8').split("(B3.SALT || '') + ").join(''));
   return h.digest('hex').slice(0, 12);
 }
 

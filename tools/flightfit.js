@@ -19,6 +19,9 @@
 //   itself, before (tune.js today) and after (the proposed constants, rounded as tune.js would hold them).
 // The search uses airFlight, a copy of B3.ball.flight's first flight to the first landing (the same steps in the same order,
 //   at the league's mean park); tools/tests/flightfit.test.js checks it against B3.ball.flight ball by ball.
+// Retired with the flight it fits (R2.4 04jb packet 2, state.md 513): js/ now flies the joint build's ball (spin from how the bat met it),
+// fitted by tools/lib/audit/r24-04jb/. The old flight and its constants (R2.3c3's, OLD below) stay here for the tools that compare with
+// it; tools/tests/flightfit.test.js holds it to what the old engine gave. Run on its own, this tool stops (its search and report are in git, before 513).
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -89,6 +92,10 @@ function airFlight(b, P, air, spin) {
   return { r: r, hr: hr };
 }
 
+// R2.3c3's constants, as tune.js held them, and today's BALL with them put back.
+const OLD = { drag: 0.001706, dragPow: 0.542, lift: 0.001667, liftFull: 43.3, sliceLift: 0.0100, hookLift: 0.0161, hookFrom: 13, hookTo: 25.6, spinSd: 0.386 };
+function oldBall(B3) { return Object.assign({}, B3.tune.BALL, OLD); }
+
 const ncell = (EVC.length - 1) * (LAC.length - 1) * 3;
 // The objective's parts on a set of balls under constants P: { J, cellRms, ballRms, hr, rhr, cells }.
 function score(balls, P, fly) {
@@ -153,113 +160,5 @@ function rounded(P) {
   return o;
 }
 
-// The tables through B3.ball.flight itself (the engine's function, the report's source): per cell and per exit speed x launch angle.
-function engineTables(B3, balls, P) {
-  const saved = {}; for (const k of KEYS) { saved[k] = B3.tune.BALL[k]; B3.tune.BALL[k] = P[k]; }
-  const savedLive = B3.tune.BALL.live; B3.tune.BALL.live = 1;
-  const cells = Array.from({ length: ncell }, () => ({ n: 0, real: 0, eng: 0, hr: 0, ehr: 0 }));
-  const evla = Array.from({ length: (EVC.length - 1) * (LAC.length - 1) }, () => ({ n: 0, hr: 0, ehr: 0, real: 0, eng: 0 }));
-  const parts = { train: { n: 0, sq: 0, hr: 0, rhr: 0 }, held: { n: 0, sq: 0, hr: 0, rhr: 0 } };
-  const years = {};
-  // R2.3c3: no carry draws (spinZ, airZ 0), as airFlight's air 1 and spin 1.
-  const fly = (b) => { const f = B3.ball.flight({ ev: b.ev, la: b.la, sp: b.sp, pull: b.pull, spinZ: 0, airZ: 0 }); return { r: f.land ? f.land.r : NaN, hr: !!f.hr }; };
-  let mismatch = 0;
-  try {
-    for (const b of balls) {
-      const f = fly(b);
-      if (!Number.isFinite(f.r)) { mismatch++; continue; }
-      const d = f.r - b.dist, c = cells[b.cell], e = evla[b.evi * (LAC.length - 1) + b.lai], p = parts[b.held ? 'held' : 'train'];
-      const y = years[b.year] = years[b.year] || { n: 0, sq: 0, hr: 0, rhr: 0, gap: 0 };
-      for (const x of [c, e]) { x.n++; x.real += b.dist; x.eng += f.r; if (b.res === 'home_run') x.hr++; if (f.hr) x.ehr++; }
-      for (const x of [p, y]) { x.n++; x.sq += d * d; if (f.hr) x.hr++; if (b.res === 'home_run') x.rhr++; }
-      y.gap += d;
-    }
-  } finally { for (const k of KEYS) B3.tune.BALL[k] = saved[k]; B3.tune.BALL.live = savedLive; }
-  const cellRms = (pick) => { let s = 0, n = 0; cells.forEach((c, i) => { if (c.n >= MIN_N && pick(i)) { const m = (c.eng - c.real) / c.n; s += m * m; n++; } }); return { rms: Math.sqrt(s / Math.max(1, n)), cells: n }; };
-  return {
-    cells, evla, mismatch,
-    train: { n: parts.train.n, rms: Math.sqrt(parts.train.sq / parts.train.n), hr: parts.train.hr, rhr: parts.train.rhr },
-    held: { n: parts.held.n, rms: Math.sqrt(parts.held.sq / parts.held.n), hr: parts.held.hr, rhr: parts.held.rhr },
-    years: Object.fromEntries(Object.keys(years).map((y) => [y, { n: years[y].n, rms: Math.sqrt(years[y].sq / years[y].n), meanGap: years[y].gap / years[y].n, hr: years[y].hr, rhr: years[y].rhr }])),
-    cellRms: cellRms(() => true)
-  };
-}
-
-function cellsHeld(B3, balls, P) { return engineTables(B3, balls.filter((b) => b.held), P).cellRms; }
-
-async function main() {
-  const argv = process.argv.slice(2);
-  const opt = (k, d) => { const x = argv.find((s) => s.startsWith('--' + k + '=')); return x ? x.slice(k.length + 3) : d; };
-  const quick = argv.includes('--quick');
-  const dir = opt('cache', null);
-  if (!dir) { console.error('usage: node tools/flightfit.js --cache=V2 [--sample=30000] [--evals=600] [--polish=250] [--json=FILE] [--quick]'); process.exit(2); }
-  const t0 = Date.now(), say = (s) => console.log('[' + Math.round((Date.now() - t0) / 1000) + ' s] ' + s);
-  const B3 = loadCore();
-  B3.tune.BALL.live = 1; // real balls with 2024's ball, as replay.js
-  const before = Object.assign({}, B3.tune.BALL);
-  const { balls, drop } = await readBalls(dir, B3, { years: [2024, 2025, 2026] });
-  const train = balls.filter((b) => !b.held), held = balls.filter((b) => b.held);
-  const byYear = (y) => train.filter((b) => b.year === y);
-  say('air balls ' + balls.length + ' (train ' + train.length + ', held out ' + held.length + '); left out: ' + JSON.stringify(drop) +
-    '; by season ' + [2024, 2025, 2026].map((y) => y + ' ' + balls.filter((b) => b.year === y).length).join(', '));
-  // A fixed sample for the first search (every k-th train ball, so the seasons and cells keep their shares).
-  const nSample = quick ? 4000 : +opt('sample', '30000'), stepK = Math.max(1, Math.floor(train.length / nSample));
-  const sample = train.filter((_, i) => i % stepK === 0);
-  const evals = quick ? 120 : +opt('evals', '600'), polish = quick ? 40 : +opt('polish', '250');
-  const s0 = score(train, before);
-  say('before (tune.js today), train: cell rms ' + s0.cellRms.toFixed(2) + ' ft over ' + s0.cells + ' cells, ball rms ' + s0.ballRms.toFixed(1) + ' ft, home runs ' + s0.hr + ' [' + s0.rhr + ']');
-  const x0 = KEYS.map(() => 0), step = KEYS.map((k) => (ADD[k] ? 4 : 0.15));
-  let fs1 = 0;
-  const f1 = (x) => { fs1++; return score(sample, toP(before, x)).J; };
-  const r1 = nelderMead(f1, x0, step, evals);
-  say('stage 1a (sample of ' + sample.length + '): J ' + f1(x0).toFixed(1) + ' -> ' + r1.f.toFixed(1) + ' in ' + r1.evals + ' evaluations');
-  const f2 = (x) => score(train, toP(before, x)).J;
-  const r2 = nelderMead(f2, r1.x, step.map((s) => s / 4), polish);
-  let shape = toP(before, r2.x);
-  say('stage 1b (every train ball): J ' + f2(r1.x).toFixed(1) + ' -> ' + r2.f.toFixed(1) + ' in ' + r2.evals + ' evaluations');
-  // Stage 2: drag on 2024's train balls, the shape held.
-  const fitDrag = (set, P) => golden((d) => score(set, Object.assign({}, P, { drag: d })).J, P.drag * 0.8, P.drag * 1.25, P.drag * 1e-4);
-  const d24 = fitDrag(byYear(2024), shape);
-  const after = rounded(Object.assign({}, shape, { drag: d24 }));
-  const d25 = fitDrag(byYear(2025), after), d26 = fitDrag(byYear(2026), after);
-  const dAll = fitDrag(train, after);
-  say('stage 2: drag on 2024 ' + d24.toPrecision(4) + ' (all three seasons ' + dAll.toPrecision(4) + '); 2025 x' + (d25 / after.drag).toFixed(3) + ', 2026 x' + (d26 / after.drag).toFixed(3));
-  // Stage 4: the report through B3.ball.flight.
-  const T0 = engineTables(B3, balls, before), T1 = engineTables(B3, balls, after);
-  const H0 = cellsHeld(B3, balls, before), H1 = cellsHeld(B3, balls, after);
-  say('report: ball rms train ' + T0.train.rms.toFixed(1) + ' -> ' + T1.train.rms.toFixed(1) + ' ft, held out ' + T0.held.rms.toFixed(1) + ' -> ' + T1.held.rms.toFixed(1) +
-    '; cell rms ' + T0.cellRms.rms.toFixed(2) + ' -> ' + T1.cellRms.rms.toFixed(2) + ' (held out ' + H0.rms.toFixed(2) + ' -> ' + H1.rms.toFixed(2) + '); home runs ' +
-    (T0.train.hr + T0.held.hr) + ' -> ' + (T1.train.hr + T1.held.hr) + ' [' + (T1.train.rhr + T1.held.rhr) + ']' + (T1.mismatch ? '; ' + T1.mismatch + ' balls never landed' : ''));
-  const res = {
-    tool: 'flightfit', built: new Date().toISOString().slice(0, 10), cache: cache.manifestHash(dir), quick,
-    balls: { all: balls.length, train: train.length, held: held.length, dropped: drop, byYear: Object.fromEntries([2024, 2025, 2026].map((y) => [y, balls.filter((b) => b.year === y).length])) },
-    rule: { cells: { ev: EVC, la: LAC, spray: SPRAY, minN: MIN_N }, hrWeight: HR_W, held: 'game_pk % 5 == 0', sample: sample.length, evals: [r1.evals, r2.evals] },
-    before: Object.fromEntries(KEYS.concat(['dragRef']).map((k) => [k, before[k]])),
-    proposed: Object.fromEntries(KEYS.concat(['dragRef']).map((k) => [k, after[k]])),
-    drag: { y2024: after.drag, allSeasons: +dAll.toPrecision(4), factor2025: +(d25 / after.drag).toFixed(4), factor2026: +(d26 / after.drag).toFixed(4) },
-    report: {
-      before: { train: T0.train, held: T0.held, cellRms: T0.cellRms, heldCellRms: H0, years: T0.years },
-      after: { train: T1.train, held: T1.held, cellRms: T1.cellRms, heldCellRms: H1, years: T1.years }
-    },
-    cells: T0.cells.map((c, i) => ({ ev: EVC[Math.floor(i / 3 / (LAC.length - 1))], la: LAC[Math.floor(i / 3) % (LAC.length - 1)], spray: SPRAY[i % 3], n: c.n,
-      real: c.n ? +(c.real / c.n).toFixed(1) : null, before: c.n ? +(c.eng / c.n).toFixed(1) : null, after: T1.cells[i].n ? +(T1.cells[i].eng / T1.cells[i].n).toFixed(1) : null,
-      hr: c.hr, hrBefore: c.ehr, hrAfter: T1.cells[i].ehr })),
-    hr: T0.evla.map((c, i) => ({ ev: EVC[Math.floor(i / (LAC.length - 1))], la: LAC[i % (LAC.length - 1)], n: c.n, real: c.hr, before: c.ehr, after: T1.evla[i].ehr,
-      dist: { real: c.n ? +(c.real / c.n).toFixed(1) : null, before: c.n ? +(c.eng / c.n).toFixed(1) : null, after: T1.evla[i].n ? +(T1.evla[i].eng / T1.evla[i].n).toFixed(1) : null } }))
-  };
-  console.log('\nproposed (not applied): ' + KEYS.map((k) => k + ' ' + before[k] + ' -> ' + after[k]).join(', '));
-  console.log('\nhome runs by exit speed x launch angle, real / before / after (all balls); columns from ' + LAC.slice(0, -1).join(', ') + ' degrees');
-  for (let i = 0; i < EVC.length - 1; i++) console.log(String(EVC[i]).padStart(4) + ' ' + res.hr.slice(i * (LAC.length - 1), (i + 1) * (LAC.length - 1)).map((c) => (c.real + '/' + c.before + '/' + c.after).padStart(15)).join(''));
-  console.log('\ndistance gap (engine - real, ft) by cell, before -> after; rows exit speed, columns launch angle, three lines a row (pulled / center / opposite)');
-  for (let i = 0; i < EVC.length - 1; i++) for (let k = 0; k < 3; k++) {
-    console.log((k ? '    ' : String(EVC[i]).padStart(4)) + ' ' + SPRAY[k].padEnd(8) + LAC.slice(0, -1).map((_, j) => {
-      const c = res.cells[(i * (LAC.length - 1) + j) * 3 + k];
-      return c.n >= MIN_N ? ((c.before - c.real).toFixed(0) + '>' + (c.after - c.real).toFixed(0)).padStart(10) : ('(' + c.n + ')').padStart(10);
-    }).join(''));
-  }
-  if (opt('json', null)) fs.writeFileSync(opt('json', null), JSON.stringify(res, null, 1) + '\n');
-  say('done');
-}
-
-if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { airFlight, score, nelderMead, golden, rounded, readBalls, KEYS };
+if (require.main === module) { console.error('flightfit.js is retired: js/ no longer flies the ball it fits (state.md 513). See tools/lib/audit/r24-04jb/.'); process.exit(2); }
+module.exports = { OLD, oldBall, airFlight, score, nelderMead, golden, rounded, readBalls, KEYS };
