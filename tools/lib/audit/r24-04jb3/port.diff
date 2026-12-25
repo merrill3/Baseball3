@@ -1,0 +1,99 @@
+--- a/js/core/ball.js
++++ b/js/core/ball.js
+@@ -694,7 +694,8 @@
+       if (!rn) { runners[i] = null; continue; }
+       // R2.3n1 (measuring only, off: BALL.ldLean is absent from tune.js): on a caught line drive a runner who isn't going has
+       // leaned BALL.ldLean ft past his secondary lead by the catch and must get back against a throw, as a going runner does.
+-      const lean = !rn.going && B.ldLean !== undefined && bb === 'line';
++      const FZ = !rn.going && B.freeze && bb === 'line' && !OUTF[fd.pos] ? B.freeze : null, lean = !rn.going && (B.ldLean !== undefined || !!FZ) && bb === 'line' && (!B.freeze || !!FZ);
++      const tOff = FZ ? Math.min(tc, Math.max(0.15, FZ.at[rn.from - 1] + FZ.sd * Math.max(-2.5, Math.min(2.5, g.rng.normal(0, 1))))) : tc; // when the runner turns back
+       if (!rn.going && !lean) {
+         runners[i] = i + 1;
+         // Back to the bag to tag (runTrack stops his shuffle and runs him back; never before the catch).
+@@ -705,33 +706,34 @@
+         continue;
+       }
+       // He sees the catch, stops and turns back.
+-      const sAt = lean ? rn.s0 + B.ldLean : Math.min(rn.s0 + rn.run.speed * Math.max(0, tc - rn.run.read), 88);
+-      const tBack = lean ? tc + backTime(rn, sAt, rn.v0) : tc + 0.3 + runTime(sAt, rn.run.speed, 0);
++      const sAt = lean ? rn.s0 + (FZ ? 0 : B.ldLean) : Math.min(rn.s0 + rn.run.speed * Math.max(0, tc - rn.run.read), 88);
++      const tBack = lean ? tOff + backTime(rn, sAt, rn.v0) : tc + 0.3 + runTime(sAt, rn.run.speed, 0);
+       back[i] = tBack;
+       const tr = S.runner(rn, pathPt(rn.from, rn.s0));
+-      S.put(tr.path, tc, pathPt(rn.from, sAt));
++      S.put(tr.path, tOff, pathPt(rn.from, sAt));
+       if (outs < 3) {
+         const thrower = D[free.pos], tRel = free.t + thrower.xfer;
+         const cv = cover(D, rn.from, [fd.pos, free.pos]);
+-        const tBall = Math.max(tRel + throwTime(dist(free.at, base(rn.from)), thrower.arm), cv.t);
++        const tSelf = FZ ? free.t + 0.1 + runTime(Math.max(0, dist(free.at, base(rn.from)) - 2), thrower.speed, 0) : Infinity, tThrow = Math.max(tRel + throwTime(dist(free.at, base(rn.from)), thrower.arm), cv.t), self = tSelf < tThrow, tBall = self ? tSelf : tThrow; if (self) cv.fd = thrower;
+         if (tBall < tBack + 0.6 && !safeBy(g, tBall + B.tag - tBack)) {
+           runners[i] = 0;
+           outs++;
+-          const sOut = Math.max(1.5, sAt - runDist(tBall + B.tag - tc - 0.3, rn.run.speed, 0));
+-          S.put(tr.path, tc + 0.3, pathPt(rn.from, sAt));
++          const sOut = Math.max(1.5, sAt - runDist(tBall + B.tag - tOff - 0.3, rn.run.speed, 0));
++          S.put(tr.path, tOff + 0.3, pathPt(rn.from, sAt));
+           S.put(tr.path, tBall + B.tag, pathPt(rn.from, Math.min(sAt, sOut)));
+           tr.end = 0;
++          if (self) { S.ballAt(free.t, free.at, 4); S.throwTo(tBall, base(rn.from), 3); S.fielder(thrower.pos, tBall, base(rn.from)); } else {
+           S.ballAt(tRel, free.at, 6);
+           S.event(tRel, 'throw', { pos: thrower.pos, base: rn.from });
+           S.throwTo(tBall, base(rn.from));
+-          coverAt(S, cv, rn.from, tBall + B.tag);
++          coverAt(S, cv, rn.from, tBall + B.tag); }
+           S.event(tBall + B.tag, 'out', { id: rn.id, base: rn.from, by: cv.fd.pos });
+           free = { t: tBall + B.tag, at: base(rn.from), pos: cv.fd.pos };
+           continue;
+         }
+       }
+       runners[i] = i + 1;
+-      S.put(tr.path, tc + 0.3, pathPt(rn.from, sAt));
++      S.put(tr.path, tOff + 0.3, pathPt(rn.from, sAt));
+       S.put(tr.path, tBack, base(rn.from));
+       tr.end = rn.from;
+     }
+@@ -796,10 +798,11 @@
+     // (a slow roller he charges, a ball deep in the hole), BALL.onRun seconds a foot past BALL.onRunFree, for at most
+     // BALL.onRunCap feet (R2.3f4: an off-balance throw costs mostly a fixed amount).
+     const ready = up + fd.xfer + B.onRun * Math.min(B.onRunCap, Math.max(0, dist(fd.at, Q0) - B.onRunFree));
++    const TW = B.two, runs = B.onRun * Math.min(B.onRunCap, Math.max(0, dist(fd.at, Q0) - B.onRunFree)), readyAt = (b) => (TW && b === 2 ? up + Math.max(0.3, fd.xfer - TW.feed) + TW.run * runs : ready); // the feed to second
+     // When the ball can be at base b: thrown, or carried if he is close to the bag (he runs it there).
+     const carries = (b) => dist(P0, base(b)) < 22;
+     const ballAt = (b, seen) => (carries(b) ? up + runTime(dist(Q0, base(b)), fd.speed, 0) :
+-      Math.max(ready - (b === 1 ? hurry : 0) + throwTime(dist(P0, base(b)), seen ? fd.armSeen : fd.arm), cover(D, b, [fd.pos]).t));
++      Math.max(readyAt(b) - (b === 1 ? hurry : 0) + throwTime(dist(P0, base(b)), seen ? fd.armSeen : fd.arm), cover(D, b, [fd.pos]).t));
+     // Runners: forced runners go on contact; the rest go only if they can beat a throw.
+     const tGo = (rn) => (rn.going ? 0 : rn.run.read);
+     const runT = (rn, b) => arrive(rn, b, tGo(rn), rn.s0, rn.v0);
+@@ -837,8 +840,8 @@
+     // A wild throw: the out isn't made and everyone moves up.
+     const throwD = dist(P0, base(choice.b));
+     if (!carries(choice.b) && g.rng.chance(E.throw * fd.hands * throwD / 100 * (stop.dive ? E.hard : 1))) {
+-      S.event(ready, 'throw', { pos: fd.pos, base: choice.b });
+-      S.ballAt(ready, P0, 4);
++      S.event(readyAt(choice.b), 'throw', { pos: fd.pos, base: choice.b });
++      S.ballAt(readyAt(choice.b), P0, 4);
+       coverAt(S, cover(D, choice.b, [fd.pos]), choice.b, choice.tBall);
+       S.event(choice.tBall, 'error', { pos: fd.pos });
+       return errorPlay(g, c, D, off, S, fd, choice.tBall, base(choice.b), bb, 1);
+@@ -851,8 +854,8 @@
+       S.throwTo(choice.tBall, base(choice.b), 3);
+       S.fielder(fd.pos, choice.tBall, base(choice.b));
+     } else {
+-      S.event(ready, 'throw', { pos: fd.pos, base: choice.b });
+-      S.ballAt(ready, P0, 4);
++      S.event(readyAt(choice.b), 'throw', { pos: fd.pos, base: choice.b });
++      S.ballAt(readyAt(choice.b), P0, 4);
+       S.throwTo(choice.tBall, base(choice.b));
+       coverAt(S, cover(D, choice.b, [fd.pos]), choice.b, choice.tBall);
+     }
+@@ -864,7 +867,7 @@
+       // A relay to first for a double play (or a triple-play-free second out).
+       if (choice !== first && g.outs + 1 < 3) {
+         const piv = carries(choice.b) ? fd : cover(D, choice.b, [fd.pos]).fd;
+-        const release = choice.tBall + Math.max(0.2, B.pivot - piv.release - hurry); // the pivot hurries too
++        const release = choice.tBall + Math.max(0.2, (TW ? TW.pivot + TW.wide * Math.max(0, dist(P0, base(choice.b)) - 40) + TW.sd * Math.max(-2.5, Math.min(2.5, g.rng.normal(0, 1))) : B.pivot) - piv.release - (TW ? TW.hurry : 1) * hurry); // the pivot hurries too
+         const cv1 = cover(D, 1, [fd.pos, piv.pos]);
+         const t1b = Math.max(release + throwTime(dist(base(choice.b), base(1)), piv.arm), cv1.t);
+         relay = { t: t1b, release: release, piv: piv, cv1: cv1 };

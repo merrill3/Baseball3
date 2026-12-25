@@ -1,6 +1,6 @@
 # Do our balls hang as long as MLB's? Savant's seconds from the pitch's release to the catch (or the ground, for hits), less the pitch's own flight, beside our flight's hang for the same exit speed, launch and direction.   SCR=.. python3 hang.py   (match.pkl, match.out)
 import os,numpy as np,pandas as pd; S=os.environ['SCR']; m=pd.read_pickle(S+'/m/match.pkl').reset_index(drop=True); o=np.fromfile(S+'/match.out','<f4').reshape(-1,6); m['r'],m['h'],m['h5'],m['r5']=o[:,:4].T
-m['lr']=np.hypot(m.lx,m.ly); m['fl']=53./(m.release_speed*1.4667*.955)   # the pitch's flight, release to bat
+m=m.dropna(subset=['release_speed']); m['lr']=np.hypot(m.lx,m.ly); m['fl']=53./(m.release_speed*1.4667*.955)   # the pitch's flight, release to bat
 m['g']=m.t-m.fl-np.where(m.out==1,m.h5,m.h); m['x']=m.hit_distance_sc-np.where(m.out==1,m.r5,m.r)
 E=[10,14,18,22,26,30,35,40,45,50,60]
 print('launch       balls | MLB hang less ours, s: as it is (middle, spread) | at our distance (the balls that go as far as ours say) | feet MLB less ours | seconds a 10 ft longer')
