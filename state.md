@@ -14840,7 +14840,7 @@ The verdicts: `out/gates-n11-497-504.txt`, `out/judge-n11-497-504.txt`, `out/big
 
 **Fouls show what the fair balls hide.** MLB gives most fouls a launch and an exit speed. A ball at 90+ mph and -10 to 35 degrees can only have gone foul to the side: MLB 14.8 % of them, `n11` 25.1, **`r11` 18.1.** About 12 % of MLB's fouls have no launch, so its true share is perhaps 15 to 17 (*arithmetic*). Ours were spread too wide, and the lines cut it off where nobody looked.
 
-**Hitters' own habits** (385 hitters of 300+ balls; halves of their games against each other)
+**Hitters' own habits** (385 hitters of 300+ balls; halves of their balls against each other)
 
 | Part | League, degrees | Hitters differ, one SD | Halves agree, r | What that SD is worth |
 |---|---|---|---|---|
