@@ -1,0 +1,58 @@
+EXIT SPEED OR HOW MUCH IS LOST? (depth and place in every line)
+  launch, exit speed                 one -46.63 depth +2.03 inn +13.24 lm -0.57 e +3.73   explains 52 %, left 18.9, n 339853
+  launch, share lost                 one -41.21 depth +2.07 inn +13.68 lm -0.56 lost -38.50   explains 51 %, left 19.0, n 339853
+  launch, lost, bat speed            one -39.11 depth +2.00 inn +13.41 lm -0.57 lost -39.02 bs +4.02   explains 51 %, left 18.9, n 339853
+  all three                          one -51.34 depth +2.04 inn +13.10 lm -0.57 e +6.09 lost +25.48 bs -2.29   explains 52 %, left 18.9, n 339853
+LAUNCH OR MEETING IT OFF CENTRE? off: launch less the bat's own upward angle
+  launch                             one -46.63 depth +2.03 inn +13.24 e +3.73 lm -0.57   explains 52 %, left 18.9, n 339853
+  launch, attack angle               one -34.39 depth +1.37 inn +14.84 e +3.57 lm -0.61 aa +0.96   explains 56 %, left 18.0, n 339853
+  off centre                         one -40.27 depth +1.66 inn +14.47 e +3.78 off -0.60   explains 56 %, left 18.0, n 339853
+  off centre x tilt                  one -40.37 depth +1.67 inn +14.83 e +3.78 off -0.62 tl -0.36 offtl -0.14   explains 57 %, left 17.8, n 339853
+SHAPES: what is left after depth, place, exit speed (and launch), by launch and by exit speed
+  launch  -90 to -60  left over   20.1  | in this band: a degree an inch 0.18, a foot in 1.5, 10 mph 3.3; spread left 29.4
+  launch  -60 to -40  left over   23.2  | in this band: a degree an inch 0.38, a foot in 3.0, 10 mph 4.9; spread left 26.9
+  launch  -40 to -30  left over   21.4  | in this band: a degree an inch 0.96, a foot in 7.6, 10 mph 5.3; spread left 22.9
+  launch  -30 to -20  left over   18.5  | in this band: a degree an inch 1.38, a foot in 9.9, 10 mph 4.0; spread left 19.6
+  launch  -20 to -10  left over   15.2  | in this band: a degree an inch 1.74, a foot in 11.8, 10 mph 2.5; spread left 17.1
+  launch  -10 to 0    left over   11.1  | in this band: a degree an inch 1.99, a foot in 12.5, 10 mph 2.5; spread left 16.6
+  launch    0 to 10   left over    6.1  | in this band: a degree an inch 2.26, a foot in 13.5, 10 mph 2.5; spread left 16.2
+  launch   10 to 20   left over    0.3  | in this band: a degree an inch 2.46, a foot in 13.6, 10 mph 2.7; spread left 16.0
+  launch   20 to 30   left over   -5.8  | in this band: a degree an inch 2.50, a foot in 13.6, 10 mph 2.6; spread left 16.2
+  launch   30 to 40   left over  -11.1  | in this band: a degree an inch 2.48, a foot in 14.6, 10 mph 2.6; spread left 17.1
+  launch   40 to 50   left over  -17.4  | in this band: a degree an inch 2.50, a foot in 15.1, 10 mph 2.6; spread left 18.7
+  launch   50 to 60   left over  -22.7  | in this band: a degree an inch 2.49, a foot in 16.0, 10 mph 3.0; spread left 21.3
+  launch   60 to 70   left over  -26.8  | in this band: a degree an inch 2.36, a foot in 16.5, 10 mph 3.6; spread left 25.5
+  launch   70 to 91   left over  -28.8  | in this band: a degree an inch 1.39, a foot in 12.7, 10 mph 2.7; spread left 31.5
+exit speed (mean left over after depth, place, launch; spread; and for launch under 10, 10 to 25, 25 to 50)
+    0.00 to 50.00   -30.6  49.8   -43.2   -9.0    0.7  3136
+   50.00 to 60.00   -16.2  35.0   -20.7   -7.8   -6.9  7937
+   60.00 to 70.00    -9.2  26.3    -9.6   -9.3   -7.7  22083
+   70.00 to 80.00    -2.0  20.1    -0.2   -2.2   -2.9  45818
+   80.00 to 85.00    -0.4  18.6     3.5    1.2   -2.9  32504
+   85.00 to 90.00    -0.4  18.1     3.6    1.0   -3.4  41117
+   90.00 to 95.00     0.4  17.0     3.3    0.6   -2.7  50733
+   95.00 to 100.00    2.2  15.8     3.3    1.4    0.5  55698
+   100.00 to 105.00    4.2  14.6     3.3    3.9    5.5  49995
+   105.00 to 110.00    6.1  13.9     3.1    7.0   10.5  25753
+   110.00 to 125.00    7.2  13.0     2.6    9.2   13.2  5079
+share lost (mean left over after depth, place, launch; spread; and for launch under 10, 10 to 25, 25 to 50)
+   -0.10 to 0.03      2.4  15.2    -0.9    4.7    8.0  31020
+    0.03 to 0.06      3.6  14.9     2.0    3.8    6.3  37155
+    0.06 to 0.10      3.1  15.4     3.5    2.1    2.9  52431
+    0.10 to 0.15      1.7  16.5     4.4    1.4   -1.5  58194
+    0.15 to 0.20      0.4  17.8     4.3    2.2   -3.3  47252
+    0.20 to 0.30     -0.1  19.0     3.7    1.8   -2.2  64226
+    0.30 to 0.40     -6.0  23.2    -5.4   -7.4   -5.8  34462
+    0.40 to 0.50    -14.3  32.8   -17.9   -7.5   -7.2  11006
+    0.50 to 0.80    -29.8  48.7   -41.9   -8.0    1.8  4093
+depth (mean left over after depth, place, launch; spread; and for launch under 10, 10 to 25, 25 to 50)
+    0.00 to 14.00    -7.6  16.9    -8.2   -3.9    3.1  5944
+   14.00 to 18.00    -6.4  17.1    -6.1   -8.3   -3.8  13446
+   18.00 to 22.00    -3.8  17.1    -1.1   -8.0   -7.1  30778
+   22.00 to 26.00    -1.2  17.1     3.5   -3.6   -6.8  53284
+   26.00 to 30.00     1.5  17.3     6.3    2.3   -3.5  68122
+   30.00 to 34.00     3.4  17.4     6.2    7.0    0.9  66458
+   34.00 to 38.00     4.3  17.9     3.2    9.2    5.1  50251
+   38.00 to 42.00     2.3  20.1    -3.9    7.9    6.9  30122
+   42.00 to 46.00    -5.4  26.2   -18.5    1.7    4.5  13739
+   46.00 to 60.00   -29.2  37.8   -48.9  -16.2   -6.3  7636
