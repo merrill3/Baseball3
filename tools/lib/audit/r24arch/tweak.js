@@ -1,1 +1,5 @@
-module.exports=function(B3){const l=JSON.parse(process.env.LEVERS||'{}');for(const k in l){const p=k.split('.'),z=p.pop();let o=B3.tune;for(const x of p)o=o&&o[x];if(!o||typeof o!=='object')throw new Error('no lever '+k);o[z]=l[k];}if(B3.tune.moveClear)B3.tune.moveClear();};
+// Levers for a scratch copy of the engine: LEVERS='{"SWING.x":1}' B3_TWEAK=<this file> node tools/audit.js engine-cache .. (run in the copy; tools/lib/load.js).
+// A lever's last name must appear in the copy's js/ or in a hook loaded with -r: an unknown one stops the run, where the engine would silently ignore it (state.md 496l).
+const fs=require('fs'),path=require('path'); let text='';
+function known(n){ if(!text){const d=path.join(process.cwd(),'js/core'); for(const f of fs.readdirSync(d)) text+=fs.readFileSync(path.join(d,f),'utf8'); for(const f of Object.keys(require.cache)) if(/[\\/]r24-[^\\/]+[\\/][^\\/]+\.js$/.test(f)) text+=fs.readFileSync(f,'utf8');} return new RegExp('\\b'+n+'\\b').test(text); }
+module.exports=function(B3){const l=JSON.parse(process.env.LEVERS||'{}');for(const k in l){const p=k.split('.'),z=p.pop();let o=B3.tune;for(const x of p)o=o&&o[x];if(!o||typeof o!=='object'||!known(z))throw new Error('no lever '+k);o[z]=l[k];}if(B3.tune.moveClear)B3.tune.moveClear();};

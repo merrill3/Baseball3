@@ -13304,9 +13304,9 @@ Step 4b13 froze a point for swing, ball and field by arithmetic. It expects line
 |---|---|
 | today's engine | 59 |
 | `k4`, the new swing | 50 |
-| `p1`, swing, ball and field (4b13's first point) | 45 |
+| `p1`, swing, ball and field (4b13's first point) | 36 (first read as 45: 496l) |
 
-- **`p1` breaks places that were in or close:** balls at 50 degrees and up 7.6 % (MLB 10.4, `k4` 11.6); flies at 75 to 90 mph fall in 10.0 % (6.3); soft liners 42 % (51); soft grounders 11.2 % of balls (10.0). The class averages hid it. Sent to 4b13's chat as a reading: its gates stand, a second setting is fitted on these places, and `p1` isn't frozen before the architect rules.
+- **`p1` breaks places that were in or close:** flies at 75 to 90 mph fall in 9.9 % (MLB 6.3); soft liners 41 % (51); soft grounders 11.1 % of balls (10.0). The class averages hid it. Sent to 4b13's chat as a reading: its gates stand, a second setting is fitted on these places, and `p1` isn't frozen before the architect rules.
 - **Farthest from MLB and in no step yet:** a hitter's own slow swings. Next: which way grounders go (4b15).
 - **Fine already:** games (shutouts, big scores, strikeouts), half-innings, and nearly all the player spreads.
 - Played with `tweak.js`, 4b13's levers and hooks; the players are not salted, so they are not its own seasons.
@@ -13317,3 +13317,6 @@ Step 4b13 froze a point for swing, ball and field by arithmetic. It expects line
 **Its new cause for soft flies and pop-ups:** our infielders run back under a ball as fast as they run in. MLB's soft high flies fall in 46 to 51 % of the time, in our field 27 to 29. It adds a cost for turning and running back (`inBack`); on MLB's own balls pop-ups are then 15 in 1,000 (MLB 16). That corrects 496i, which blamed direction.
 
 **The architect's ruling:** the lever goes in, checked on balls it wasn't fitted on; **pop-ups' gate is back here** (4 in 1,000 or more, aim 7.5), flies keep .244. The setting is fitted on 496j's six places too, and its expected numbers come to the architect before a season is played.
+
+### 496l. The architect's reading of `p1` was partly wrong (Dec 25, 2026, Korean time)
+The first reading said `p1` hit too few balls at 50 degrees and up. **It was the architect's fault, not the setting's:** the copy came from an earlier push and lacked `launchPow`, and the engine ignores a lever it doesn't know. 4b13's chat found it. Replayed right: **36 places out,** the launch's shares inside. `tweak.js` now stops on an unknown lever. What stays real, in both sets of seasons, is in 496j.
