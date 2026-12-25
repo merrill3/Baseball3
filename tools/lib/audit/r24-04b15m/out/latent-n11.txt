@@ -1,0 +1,9 @@
+90+ mph, -10 to 35 degrees; fouled: MLB 15.0 %, ours 25.2 %
+  MLB nothing            one +18.39 lm -0.41   spread 30.6   n 168540
+  MLB no depth           one +10.91 lm -0.48 e +6.69 v9 -1.41 inn +34.08 z0 -2.74   spread 24.6   n 168540
+  MLB depth              one +18.17 d0 +3.04 lm -0.71 e +2.62 v9 +0.04 inn +14.87 z0 +3.34   spread 14.9   n 168540
+  MLB depth, spread      one +18.07 d0 +3.03 lm -0.70 e +2.57 v9 +0.04 inn +14.93 z0 +3.33   spread 16.3 x e^(-0.078 e)   n 168540
+  ours nothing           one -1.48 lm +0.52   spread 38.9   n 129106
+  ours no depth          one -9.97 lm +0.40 e +6.05 v9 -2.07 inn +21.30 z0 -6.66   spread 36.0   n 129106
+  ours depth             one +7.49 d0 +3.88 lm -0.28 e +1.63 v9 -0.21 inn +19.28 z0 -0.46   spread 21.7   n 129106
+  ours depth, spread     one +7.50 d0 +3.88 lm -0.27 e +1.57 v9 -0.21 inn +19.28 z0 -0.44   spread 22.7 x e^(-0.037 e)   n 129106

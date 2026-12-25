@@ -1,0 +1,9 @@
+as it is: misfit 1155.9, by table [137.8 128.9 157.8 128.5  42.7], fouls 560.2
+all eight              c 9.078 D 2.405 I 33.201 Z 1.444 L 1.075 E 2.381 P 1.938 N 34.491 B 0.251   misfit 352.9
+no height              c 10.463 D 2.237 I 32.328 Z 0.000 L 1.046 E 1.460 P 1.938 N 39.953 B 0.177   misfit 338.5
+no exit speed          c 11.031 D 2.127 I 34.296 Z 1.653 L 1.052 E 0.000 P 1.938 N 40.459 B 0.201   misfit 340.9
+even spread            c 10.960 D 2.366 I 32.202 Z 5.060 L 0.969 E 1.193 P 1.938 N 18.446 B 1.000   misfit 422.6
+launch held to 30      c 9.197 D 2.328 I 32.830 Z 0.543 L 1.182 E 2.042 P 1.938 N 36.757 B 0.214   misfit 385.9
+launch -30 to 60       c 10.275 D 2.413 I 33.544 Z 0.505 L 1.043 E 1.482 P 1.938 N 38.503 B 0.134   misfit 356.0
+launch -60 to 45       c 9.242 D 2.235 I 34.466 Z 2.152 L 1.039 E 2.106 P 1.938 N 39.295 B 0.186   misfit 342.2
+launch only as spread  c 10.434 D 1.369 I 37.560 Z 0.449 L 0.000 E 1.818 P 1.938 N 58.601 B 0.142   misfit 790.1
