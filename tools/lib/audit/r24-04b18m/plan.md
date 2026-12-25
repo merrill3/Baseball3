@@ -27,3 +27,14 @@ The same 160,000 balls `r11`'s bats met fair in leagues 901 to 904, with their d
 
 ## Read (after the test; `out/cells.txt`)
 All three: 29.6, 26.2, 11.2. Bend and lines 21.0, 36.8, 4.8. Spots and lines 24.1, 30.4, 7.0. *Right:* lines alone change nothing; the spots do more for the middle; all three near MLB's; fouls and homers move. *Wrong:* "the bend does more than the spots for the lines": of the two lines' missing 18.5, the spots alone give 12.9 and the bend alone 7.6 (together 22.6). "Bend only" can't be read: without the real lines, balls that land foul count as fair (110 doubles in 1,000). Fouls rose 8 points of the balls met, not 3.
+
+## The eight cells again, with MLB's tracked spots (written before running, 14:15 UTC)
+All seven fielders where MLB's stand by batter's side (506b; `spots.json`), not fitted; `ofDeep` 0, `ofIn` 2. The cells above used corner outfielders guessed from who catches what (28, shade 1.5) and today's depth; they stay as a variant. M = the seven spots, O = the outfield's three only, FLM = all with the tilted-spin flight (`flight.json`).
+| Doubles in 1,000 | Pull | Middle | Other | Sure |
+|---|---|---|---|---|
+| M | 30 | 33 | 8 | 55 % |
+| O | 30 | 33 | 8 (within 1 of M) | 75 % |
+| BLM | 35 | 28 | 13 | 50 % |
+- **Bend and spots together put too many down the lines** (over 40, MLB 36.7): 65 %.
+- Hits on grounders fall with the seven spots, .264 to about .255, out of the range (60 %): the infield's angles favour the pull side, where grounders go.
+- Hits on hard grounders don't rise to MLB's .455 (80 %).
