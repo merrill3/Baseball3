@@ -1,0 +1,41 @@
+1. drop over the last D ft (gravity and spin), less the four-seamer's, beside how much lower swings centre; feet
+                 FF     SI     FC     SL     ST     CU     CH     FS
+  swings lower, 0 strikes    0.00   0.28   0.38   0.65   0.60   0.93   0.61   0.72
+  swings lower, 1 strike     0.00   0.26   0.36   0.58   0.51   0.83   0.55   0.62
+  swings lower, 2 strikes    0.00   0.30   0.31   0.47   0.48   0.70   0.52   0.66
+  told, D = 24.0 ft           0.00   0.17   0.21   0.38   0.49   0.75   0.35   0.35 | average miss 0.14
+  told, D = 29.0 ft           0.00   0.25   0.30   0.56   0.71   1.09   0.50   0.51 | average miss 0.09
+2. the arc: launch less the bat's angle by depth, every tracked ball hit, by type; told: the bat's rise less the ball's, from the depth where they rise alike, 25 degrees an inch of miss
+   FF level at 25 in | MLB   28   27   27   24   20   17   10 | told   19   27   28   23   12   -5  -32
+   SI level at 27 in | MLB   12   10    7    5    1   -4  -10 | told  -11    2    7    5   -3  -17  -40
+   FC level at 26 in | MLB   22   21   16   13    7    2   -5 | told    2   13   16   13    5  -10  -34
+   SL level at 29 in | MLB   19   17   13    9    4   -3  -11 | told   -9    5   11   12    7   -3  -23
+   ST level at 29 in | MLB   21   20   17   14   10    6   -1 | told   -4   10   15   16   12    2  -16
+   CU level at 32 in | MLB   10    6    5   -1   -5   -9  -16 | told  -27  -10   -1    4    3   -2  -16
+   CH level at 27 in | MLB    8    7    4   -0   -3   -8  -13 | told   -9   -0    3    1   -6  -18  -38
+   FS level at 27 in | MLB    9    2   -2   -4   -8  -11  -15 | told  -17   -5   -2   -3  -10  -21  -41
+3. exit speed left over (launch, bat speed, depth, pitch speed out) by the last 24 ft's sideways break toward the body, inches; by where it crosses (feet inside)
+p             (-1.2, -0.7]  (-0.7, -0.4]  (-0.4, -0.1]  (-0.1, 0.2]  (0.2, 0.5]  (0.5, 1.2]
+b                                                                                          
+(-9.0, -4.0]          -5.4          -1.2           1.5          2.4         2.7        -1.3
+(-4.0, -2.5]          -3.6           0.6           2.6          3.6         1.7        -3.2
+(-2.5, -1.0]          -2.3           1.7           3.6          2.9         0.7        -6.3
+(-1.0, 1.0]           -4.6           0.3           2.7          2.4        -0.0        -6.4
+(1.0, 2.5]            -1.2           2.1           3.8          3.5         1.0        -4.4
+(2.5, 4.0]             0.7           2.6           3.3          2.6         0.1        -8.1
+(4.0, 9.0]            -0.8           2.3           3.8          2.5        -0.8        -8.7
+p             (-1.2, -0.7]  (-0.7, -0.4]  (-0.4, -0.1]  (-0.1, 0.2]  (0.2, 0.5]  (0.5, 1.2]
+b                                                                                          
+(-9.0, -4.0]          1801          1922          2180         1653        1004         445
+(-4.0, -2.5]          3834          4640          5185         4331        2702        1646
+(-2.5, -1.0]          2076          3216          4425         4367        3345        2592
+(-1.0, 1.0]           2478          3936          5621         5840        4560        3535
+(1.0, 2.5]            1031          1990          3016         3374        2546        2012
+(2.5, 4.0]             603          1453          2729         3609        3510        3883
+(4.0, 9.0]             171           512          1102         1659        1817        2273
+  what a type still has after that table: {'FF': np.float64(0.4), 'SI': np.float64(-0.1), 'FC': np.float64(-1.1), 'SL': np.float64(-0.1), 'ST': np.float64(-0.2), 'CU': np.float64(1.2), 'CH': np.float64(-0.3), 'FS': np.float64(-0.4)} before it: {'FF': np.float64(0.8), 'SI': np.float64(-1.3), 'FC': np.float64(-1.6), 'SL': np.float64(0.2), 'ST': np.float64(0.1), 'CU': np.float64(2.3), 'CH': np.float64(-0.7), 'FS': np.float64(-0.0)}
+  average size over type and place: before 2.27, after 0.97
+  left over type and place, by place            average size 1.12, worst 3.1 | by type {'FF': np.float64(0.7), 'SI': np.float64(-0.7), 'FC': np.float64(-1.4), 'SL': np.float64(-0.2), 'ST': np.float64(0.0), 'CU': np.float64(1.7), 'CH': np.float64(-0.5), 'FS': np.float64(-0.2)}
+  left over type and place, by break            average size 2.21, worst -5.3 | by type {'FF': np.float64(0.4), 'SI': np.float64(-0.5), 'FC': np.float64(-1.5), 'SL': np.float64(0.1), 'ST': np.float64(-0.0), 'CU': np.float64(2.0), 'CH': np.float64(-0.6), 'FS': np.float64(-0.3)}
+  left over type and place, by place and break  average size 0.97, worst 2.8 | by type {'FF': np.float64(0.3), 'SI': np.float64(-0.2), 'FC': np.float64(-1.2), 'SL': np.float64(-0.1), 'ST': np.float64(-0.2), 'CU': np.float64(1.3), 'CH': np.float64(-0.3), 'FS': np.float64(-0.3)}
+  left over type and place, by place and type   average size 0.20, worst -0.7 | by type {'FF': np.float64(0.0), 'SI': np.float64(-0.0), 'FC': np.float64(-0.0), 'SL': np.float64(-0.0), 'ST': np.float64(0.0), 'CU': np.float64(0.0), 'CH': np.float64(0.0), 'FS': np.float64(-0.0)}

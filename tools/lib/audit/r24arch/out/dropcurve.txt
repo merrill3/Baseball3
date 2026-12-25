@@ -1,0 +1,2 @@
+fitted 2025: a 1.06 b 0.60 | read on 2026, 40 cells: average miss 0.069 ft, worst 0.18 | one number a type instead (8 numbers) 0.084, worst 0.22 | by type FF +0.01 SI -0.00 FC -0.03 SL +0.05 ST -0.11 CU +0.02 CH +0.06 FS +0.15
+fitted 2026: a 1.09 b 0.61 | read on 2025, 40 cells: average miss 0.065 ft, worst 0.18 | one number a type instead (8 numbers) 0.084, worst -0.24 | by type FF +0.01 SI -0.02 FC -0.03 SL +0.01 ST -0.14 CU -0.01 CH +0.04 FS +0.13

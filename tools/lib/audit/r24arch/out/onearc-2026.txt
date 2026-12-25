@@ -1,0 +1,25 @@
+2026 222041 balls hit; launch less the bat's angle by inches out front [8, 14, 18, 22, 26, 30, 34, 38, 42, 46, 54]
+one side: -c x (inches past d0)^2      [ 0.0268 13.587 ] average miss a cell 1.87, weighted 1.17, worst -6.7
+both sides: -c x (inches from d0)^2    [ 0.0268 13.5595] average miss a cell 1.87, weighted 1.17, worst -6.8
+straight line                          [0.8738] average miss a cell 2.44, weighted 2.29, worst 9.8
+  FF  MLB   28   28   28   28   26   23   18   14    7    2 | told   31   30   29   28   25   22   17   12    6   -1 | before the arc 30.5
+  SI  MLB   14   13   12    9    7    3   -1   -6   -9  -13 | told   13   12   11   10    7    4   -1   -6  -11  -19 | before the arc 12.7
+  FC  MLB   24   25   22   20   16   11    5   -1   -9  -12 | told   21   20   19   18   15   12    7    2   -4  -12 | before the arc 20.7
+  SL  MLB   22   18   18   15   11    6    1   -6  -10  -19 | told   15   15   14   12   10    6    2   -3   -9  -18 | before the arc 15.5
+  ST  MLB   22   19   17   17   17   13    9    3   -3  -11 | told   22   21   20   19   16   12    8    3   -3  -12 | before the arc 21.6
+  CU  MLB   12   10   11    8    2   -2   -7  -13  -15  -23 | told    8    8    7    5    2   -1   -5  -10  -16  -26 | before the arc 8.2
+  CH  MLB   15   11    8    6    2   -0   -5   -9  -16  -21 | told    9    9    8    6    3   -0   -4   -9  -15  -24 | before the arc 9.1
+  FS  MLB   13   13    8    2   -0   -2   -8  -11  -16  -21 | told    7    7    6    4    2   -2   -6  -11  -17  -26 | before the arc 7.3
+spread by depth (type taken out): 10 25 50 75 90
+   0.10  0.25  0.50  0.75  0.90
+q                              
+0   -30    -7    12    24    35
+1   -30    -9    11    26    37
+2   -32   -11    10    27    39
+3   -36   -14     8    27    41
+4   -41   -18     5    27    43
+5   -44   -22     1    25    43
+6   -50   -28    -3    21    43
+7   -54   -34    -8    17    40
+8   -58   -40   -13    12    36
+9   -64   -46   -19     7    30

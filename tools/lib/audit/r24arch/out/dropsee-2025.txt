@@ -1,0 +1,10 @@
+2025 | by fifths of its own late drop: told lower than an average four-seamer (ft) / how much lower swings centre
+   FF -0.13/-0.08 -0.06/-0.05 -0.01/ 0.00  0.04/ 0.02  0.15/ 0.10 | feet lower for each foot of drop, inside the type: 0.65 +- 0.05
+   SI  0.04/ 0.09  0.16/ 0.24  0.24/ 0.35  0.32/ 0.44  0.50/ 0.52 | feet lower for each foot of drop, inside the type: 0.94 +- 0.04
+   FC  0.10/ 0.18  0.23/ 0.30  0.30/ 0.38  0.38/ 0.43  0.51/ 0.59 | feet lower for each foot of drop, inside the type: 0.98 +- 0.08
+   SL  0.36/ 0.52  0.48/ 0.62  0.56/ 0.66  0.64/ 0.70  0.80/ 0.77 | feet lower for each foot of drop, inside the type: 0.55 +- 0.06
+   ST  0.52/ 0.46  0.64/ 0.59  0.72/ 0.62  0.79/ 0.64  0.93/ 0.74 | feet lower for each foot of drop, inside the type: 0.64 +- 0.07
+   CU  0.79/ 0.81  0.99/ 0.83  1.10/ 0.95  1.22/ 0.95  1.42/ 0.91 | feet lower for each foot of drop, inside the type: 0.22 +- 0.04
+   CH  0.30/ 0.50  0.42/ 0.56  0.50/ 0.61  0.58/ 0.73  0.73/ 0.81 | feet lower for each foot of drop, inside the type: 0.81 +- 0.07
+   FS  0.30/ 0.56  0.43/ 0.69  0.51/ 0.75  0.59/ 0.79  0.74/ 0.88 | feet lower for each foot of drop, inside the type: 0.79 +- 0.10
+   all types, inside the type: 0.63 +- 0.02 (1 = the drop is all of it, 0 = only the name)
