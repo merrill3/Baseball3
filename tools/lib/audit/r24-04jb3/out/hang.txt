@@ -1,0 +1,27 @@
+launch       balls | MLB hang less ours, s: as it is (middle, spread) | at our distance (the balls that go as far as ours say) | feet MLB less ours | seconds a 10 ft longer
+10 to 14        13 | +0.38 0.23 | +0.103 (0.018) | +24.9 | +0.105
+14 to 18       329 | +0.33 0.29 | +0.114 (0.007) | +16.9 | +0.127
+18 to 22       747 | +0.26 0.30 | +0.103 (0.005) | +11.1 | +0.143
+22 to 26       854 | +0.15 0.27 | +0.084 (0.006) | +3.8 | +0.144
+26 to 30       975 | +0.07 0.22 | +0.055 (0.006) | +0.1 | +0.075
+30 to 35      1126 | -0.03 0.17 | -0.034 (0.005) | -1.8 | +0.012
+35 to 40       996 | -0.11 0.16 | -0.116 (0.004) | -3.3 | +0.008
+40 to 45       834 | -0.15 0.16 | -0.164 (0.005) | -0.2 | +0.004
+45 to 50       599 | -0.19 0.17 | -0.202 (0.006) | +5.3 | -0.012
+50 to 60       724 | -0.18 0.18 | -0.186 (0.006) | +14.2 | -0.003
+to the ground, hits and outs apart, at our distance (balls)
+10 to 14  hits    -           | outs    -          
+14 to 18  hits +0.113 (  79, +7 ft) | outs +0.114 ( 316, +12 ft)
+18 to 22  hits +0.075 ( 119, +5 ft) | outs +0.097 ( 617, +2 ft)
+22 to 26  hits +0.008 ( 129, -4 ft) | outs +0.060 ( 718, -4 ft)
+26 to 30  hits -0.107 ( 106, -7 ft) | outs -0.031 ( 851, -6 ft)
+30 to 35  hits -0.239 (  70, -5 ft) | outs -0.147 (1041, -7 ft)
+35 to 40  hits -0.284 (  50, -6 ft) | outs -0.225 ( 924, -8 ft)
+40 to 45  hits    -           | outs -0.274 ( 798, -4 ft)
+45 to 50  hits    -           | outs -0.311 ( 579, +2 ft)
+50 to 60  hits    -           | outs -0.285 ( 718, +12 ft)
+does the clock start at the release? seconds more for each second the pitch is in the air: -0.11 +- 0.06 (1: at the release, 0: at contact)
+all 6876 slope 1.03 +- 0.08, spread 0.188
+90+ mph 3702 slope 7.11 +- 0.10, spread 0.203
+under 90 3251 slope 0.45 +- 0.16, spread 0.181
+outs 6373 slope 0.93 +- 0.09, spread 0.187
