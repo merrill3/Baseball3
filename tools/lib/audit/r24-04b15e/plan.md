@@ -76,3 +76,5 @@ MLB's own balls through our field give .241 on grounders (MLB .267 to .269), so 
 | Hits on grounders (.2633 to .2741) | .262 to .272 | 60 % |
 | Doubles | 1.36 to 1.43: out | 85 % |
 No drag refit follows: MLB's balls already give MLB's homers in our air (510), so it would hide a launch fault.
+
+**Read (`p3`, 901 to 904):** as expected, two misses. In: strikeouts -.20, fair 50+ 8.11, all 10.52, grounders .2676 with every speed band, triples. Out: homers 1.067 and doubles 1.399 (both told out). **Missed:** splitters' launch by height -3.7 (told in; -2.6 in `p2`), hard flies pulled 40.0 % (39 allowed). Balls under 60 mph 5.9 %: still out. The contact doesn't hold on every gate, so 905 to 908 stay unplayed and drag alone.
