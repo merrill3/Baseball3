@@ -2,14 +2,15 @@
 //
 //   B3.ball.inPlay(g, contact, steal)  a play for B3.game (shape in game.js "Balls in play") plus
 //                                      script, or { foul: true, script } for a foul nobody caught.
-//                                      contact is { ev, la, sp, pull } from B3.pitch; steal lists the runners
+//                                      contact is { ev, la, sp, pull, L, aa, mis, the four draws } from B3.pitch; steal lists the runners
 //                                      who were going on the pitch ([{ from, runner }] or null).
 //   B3.ball.steal(g, from, pitch)      true if the runner stealing from base `from` (1 or 2) is safe
 //   B3.ball.stealOdds(g, from, err)    his chance before the pitch (err: his misjudgment, s), for the CPU (step 1.4)
 //   B3.ball.tagup(g, play, from)       true if the runner tagging from `from` is safe; adds to the script
 //   B3.ball.tagupOdds(g, play, from, err)  his chance (err: his judgment's error, s), for the CPU (step 1.4)
 //   B3.ball.flight(contact, park)      the ball's path: { pts: [[t, x, y, z]], land, hr, wall, stop } (park optional)
-//                                      (contact.spinZ, contact.airZ: the carry draws, R2.3c3; 0 when absent)
+//                                      (its bend comes from aa, the bat's climb, and pull; L: a left-handed batter; spinZ, cutZ, dragZ and
+//                                      airZ are the ball's draws of backspin, sidespin, drag and the day's air: 0 when absent)
 //
 // Every rating hook it uses is an input from B3.ratings.inputs (B3.tune.inputs): fielders' Range (react, route), Hands
 // (hands, release), Arm (arm) and catchers' arm and release on steals; runners' Speed (speed) and
