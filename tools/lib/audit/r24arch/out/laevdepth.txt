@@ -1,0 +1,39 @@
+launch shares, %: under -10, to 0, 10, 20, 30, 40, 50, up
+MLB  all      18.5 11.1 13.8 14.7 14.1 10.7  6.6 10.6 | fast 17.6 10.8 13.6 14.9 14.4 10.6  6.7 11.3 | breaking 17.7 10.7 13.6 14.4 14.2 11.7  7.3 10.5 | slow 23.6 12.9 14.5 14.2 12.8  9.0  5.0  8.0
+js   all      19.1 10.8 13.3 14.5 13.6 11.1  7.7  9.9 | fast 18.4 10.2 12.9 14.4 13.7 11.3  8.0 11.2 | breaking 17.9 10.9 13.4 14.5 14.0 11.8  8.1  9.4 | slow 24.4 12.9 14.7 14.7 12.5  9.2  5.8  5.9
+fast     MLB  fifth 1 | launch 33.9 14.6 16.9 15.6 10.5  4.9  2.1  1.6 | median   0 | exit speed 10 50 90:  63  90 103 | at 10 to 30 deg:  92 | pulled past 15: 11 %
+fast     MLB  fifth 2 | launch 19.1 11.6 14.1 16.5 15.6 10.6  6.1  6.3 | median  13 | exit speed 10 50 90:  67  91 104 | at 10 to 30 deg:  94 | pulled past 15: 23 %
+fast     MLB  fifth 3 | launch 14.5 10.3 12.9 14.8 15.9 12.3  7.9 11.4 | median  18 | exit speed 10 50 90:  71  92 105 | at 10 to 30 deg:  97 | pulled past 15: 34 %
+fast     MLB  fifth 4 | launch 11.4  9.0 12.5 14.1 15.4 12.7  8.7 16.2 | median  21 | exit speed 10 50 90:  75  94 106 | at 10 to 30 deg:  99 | pulled past 15: 47 %
+fast     MLB  tenth 9 | launch  9.5  8.8 11.9 13.8 15.2 12.8  8.6 19.4 | median  24 | exit speed 10 50 90:  78  96 107 | at 10 to 30 deg: 101 | pulled past 15: 60 %
+fast     MLB  tenth 10 | launch  9.0  8.0 11.6 13.2 14.4 12.5  8.7 22.6 | median  25 | exit speed 10 50 90:  74  94 107 | at 10 to 30 deg: 100 | pulled past 15: 71 %
+fast     js   fifth 1 | launch 31.1 13.6 15.3 14.1  9.8  6.3  3.6  6.2 | median   4 | exit speed 10 50 90:  68  90 102 | at 10 to 30 deg:  90 | pulled past 15: 14 %
+fast     js   fifth 2 | launch 21.5 11.3 14.1 15.3 13.8  9.9  6.0  8.1 | median  12 | exit speed 10 50 90:  72  92 104 | at 10 to 30 deg:  94 | pulled past 15: 22 %
+fast     js   fifth 3 | launch 17.3 10.5 13.3 15.0 14.6 11.5  7.9  9.8 | median  16 | exit speed 10 50 90:  73  93 105 | at 10 to 30 deg:  96 | pulled past 15: 31 %
+fast     js   fifth 4 | launch 13.3  9.2 12.5 14.9 15.3 13.3  9.4 12.0 | median  20 | exit speed 10 50 90:  74  94 106 | at 10 to 30 deg:  98 | pulled past 15: 41 %
+fast     js   tenth 9 | launch 10.3  7.6 10.9 13.7 15.9 14.7 11.4 15.5 | median  25 | exit speed 10 50 90:  74  95 106 | at 10 to 30 deg:  99 | pulled past 15: 51 %
+fast     js   tenth 10 | launch  7.1  5.5  8.4 11.5 13.9 16.0 14.0 23.6 | median  32 | exit speed 10 50 90:  73  95 107 | at 10 to 30 deg: 100 | pulled past 15: 62 %
+breaking MLB  fifth 1 | launch 27.5 12.7 14.6 15.2 13.6  8.8  4.3  3.3 | median   6 | exit speed 10 50 90:  64  88 102 | at 10 to 30 deg:  92 | pulled past 15: 21 %
+breaking MLB  fifth 2 | launch 17.4 11.1 13.6 14.7 15.1 12.2  7.4  8.5 | median  15 | exit speed 10 50 90:  70  91 104 | at 10 to 30 deg:  96 | pulled past 15: 40 %
+breaking MLB  fifth 3 | launch 14.1 10.6 13.2 14.9 14.7 12.4  8.2 11.8 | median  18 | exit speed 10 50 90:  72  92 104 | at 10 to 30 deg:  97 | pulled past 15: 54 %
+breaking MLB  fifth 4 | launch 12.1  9.8 13.9 14.3 14.7 12.9  8.4 13.9 | median  19 | exit speed 10 50 90:  71  91 105 | at 10 to 30 deg:  97 | pulled past 15: 66 %
+breaking MLB  tenth 9 | launch 12.5  8.8 12.8 13.8 14.5 13.5  9.3 14.8 | median  21 | exit speed 10 50 90:  68  88 104 | at 10 to 30 deg:  94 | pulled past 15: 74 %
+breaking MLB  tenth 10 | launch 21.7  9.4 11.9 11.9 11.7 10.8  7.5 15.0 | median  15 | exit speed 10 50 90:  56  77  99 | at 10 to 30 deg:  82 | pulled past 15: 69 %
+breaking js   fifth 1 | launch 27.3 13.7 15.6 15.0 12.0  7.7  4.4  4.4 | median   6 | exit speed 10 50 90:  70  90 101 | at 10 to 30 deg:  92 | pulled past 15: 33 %
+breaking js   fifth 2 | launch 19.6 12.5 15.1 15.3 13.6 10.5  6.7  6.7 | median  12 | exit speed 10 50 90:  70  91 102 | at 10 to 30 deg:  94 | pulled past 15: 44 %
+breaking js   fifth 3 | launch 16.5 11.3 14.0 15.4 14.9 12.1  7.9  7.9 | median  15 | exit speed 10 50 90:  70  92 103 | at 10 to 30 deg:  96 | pulled past 15: 52 %
+breaking js   fifth 4 | launch 13.3  9.8 12.6 14.8 15.8 13.8  9.5 10.4 | median  20 | exit speed 10 50 90:  70  92 104 | at 10 to 30 deg:  97 | pulled past 15: 59 %
+breaking js   tenth 9 | launch 12.5  8.0 11.3 13.3 15.1 15.2 11.1 13.5 | median  23 | exit speed 10 50 90:  68  92 105 | at 10 to 30 deg:  97 | pulled past 15: 65 %
+breaking js   tenth 10 | launch 13.1  6.6  9.1 10.6 12.6 13.7 13.1 21.1 | median  28 | exit speed 10 50 90:  59  90 104 | at 10 to 30 deg:  95 | pulled past 15: 72 %
+slow     MLB  fifth 1 | launch 34.7 14.0 15.1 14.6 11.2  5.9  2.7  1.8 | median   0 | exit speed 10 50 90:  65  89 103 | at 10 to 30 deg:  93 | pulled past 15: 24 %
+slow     MLB  fifth 2 | launch 23.8 13.8 14.7 14.8 13.6  8.9  4.9  5.4 | median   8 | exit speed 10 50 90:  70  91 104 | at 10 to 30 deg:  96 | pulled past 15: 44 %
+slow     MLB  fifth 3 | launch 20.2 13.9 14.8 14.1 13.8  9.4  5.3  8.5 | median  10 | exit speed 10 50 90:  70  91 104 | at 10 to 30 deg:  97 | pulled past 15: 58 %
+slow     MLB  fifth 4 | launch 17.0 11.9 15.0 14.7 13.4 10.6  6.2 11.2 | median  14 | exit speed 10 50 90:  69  89 104 | at 10 to 30 deg:  95 | pulled past 15: 69 %
+slow     MLB  tenth 9 | launch 18.1 10.9 12.9 13.8 13.5 11.1  6.6 13.0 | median  15 | exit speed 10 50 90:  65  84 102 | at 10 to 30 deg:  90 | pulled past 15: 73 %
+slow     MLB  tenth 10 | launch 26.0 11.3 13.2 11.8 10.1  8.9  5.4 13.3 | median   9 | exit speed 10 50 90:  55  76  97 | at 10 to 30 deg:  81 | pulled past 15: 66 %
+slow     js   fifth 1 | launch 35.6 15.3 15.6 13.5  9.1  5.6  2.7  2.5 | median  -1 | exit speed 10 50 90:  69  89 101 | at 10 to 30 deg:  91 | pulled past 15: 31 %
+slow     js   fifth 2 | launch 27.8 14.5 15.5 14.8 11.9  7.7  4.2  3.6 | median   5 | exit speed 10 50 90:  70  90 102 | at 10 to 30 deg:  94 | pulled past 15: 43 %
+slow     js   fifth 3 | launch 23.3 13.8 15.4 14.9 13.0  9.1  5.5  5.1 | median   8 | exit speed 10 50 90:  69  91 103 | at 10 to 30 deg:  96 | pulled past 15: 53 %
+slow     js   fifth 4 | launch 18.7 11.9 14.7 15.8 14.9 10.6  6.9  6.4 | median  13 | exit speed 10 50 90:  69  92 104 | at 10 to 30 deg:  97 | pulled past 15: 61 %
+slow     js   tenth 9 | launch 17.1  9.6 13.7 15.9 14.9 12.0  8.5  8.4 | median  16 | exit speed 10 50 90:  67  92 104 | at 10 to 30 deg:  96 | pulled past 15: 67 %
+slow     js   tenth 10 | launch 15.4  8.0 10.7 13.0 12.6 14.4 10.6 15.3 | median  23 | exit speed 10 50 90:  61  90 104 | at 10 to 30 deg:  96 | pulled past 15: 73 %
