@@ -14798,3 +14798,14 @@ The verdicts: `out/gates-n11-497-504.txt`, `out/judge-n11-497-504.txt`, `out/big
 **So three separate things:** hitters' choice to chase the changeup, the softest contact off both, and the curve's own flight (8.7 in of drop against 10.0, 1.4 mph slow). Misses rise about 1.3 points once the places are right: step 5 and 6 must hold them.
 **Also:** within one pitcher a pitch that rises more doesn't land higher in ours (0.00; MLB .11 and .14). Small, for step 5.
 **Order unchanged** (Claude's default). `map.md` section 3 has each one's home.
+
+### 505d. How balls roll, and why our doubles go to the gaps (the owner's question, Dec 25, 2026, Korean time)
+**Owner's choice:** "I think we should go easy on babip for now. Some of it are the problems with changeups curves sweepers splitters. The sinker and double issues are legit." So BABIP under .287 stops no step for now; it is shown by kind.
+
+**How it works today:** a ball goes straight, bounces (keeps a third of its height speed in `n11`; loses more forward speed the steeper it comes down; an air ball's first bounce on the outfield keeps at least 68 %), then rolls and slows 9.2 ft/s each second, alike on dirt, grass and turf. No sideways curve, no bad hops.
+**Against MLB** (`r24arch/roll.py`: where hits were picked up; `n11`, 104 and 105): singles roll on right (45 ft, MLB 48 to 51; higher ones 19, MLB 20). Grounders through for hits are picked up deeper (hard ones 276 to 288 ft, MLB 248 to 253).
+
+**The find:** of grounder hits 12 to 25 degrees off the middle, 44 % were doubles; MLB 3 %. Where all doubles go: the lines 28 % (MLB 55), 12 to 25 degrees 52 % (MLB 27).
+**Tried** (one season each, `n11`): outfield grass that slows 8 or 16 ft/s a second more: 46, 40 %. Outfielders 9 ft nearer: 47 %. **Neither is the cause** (my first guess was the grass). Corner outfielders at 27.5 degrees, not 31 (two seasons): **26 %; lines 50 %, 12 to 25 degrees 32 %.** Doubles 1.57 to 1.64, triples .128 to .106 (floor .117), BABIP .289 to .285, hits on grounders unchanged.
+**Why 31:** Session 23 fitted it on hits by place, with balls that can't curve; the spots likely stood in for the missing curve (a guess, to be tested in 4b18).
+**Not verified:** MLB's own spots; fitting them with the new directions (`r11`). Tools: `pickup.js`, `roll.py`; outputs `out/roll-n11.txt`, `out/roll-a27.txt`.
