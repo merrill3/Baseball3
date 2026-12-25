@@ -15585,48 +15585,52 @@ Reads: `sum18b.py` (one screen), `bydir.py`, `triples.py`, `pull.py`, `foulshare
 **Open and kept in the map:** outfielders' 17 ft random spot and `dareBat3` are still part patches; Hands should move `hot` (step 11).
 - **Pop-ups:** balls at 50+ degrees are 10.5 % on `g7` (901 and 905), MLB 2025 10.3. The number is right; they come off the wrong pitches (507e). Under 60 mph 6.6 % (MLB 2025 3.7).
 
-## 509. DRAFT: one collision gives launch, soft contact, pop-ups and spin together; fouls can't follow until topped balls stop leaving too far to the pull side
-*4b15c, measuring, Dec 25, 2026; a cloud session on `claude/r24-04b15c-1`; for the architect. Nothing in `js/` changed. MLB is 2024 to 2026 unless marked. **Not finished: it waits on one ruling (part 3); the last fit and the unseen seasons are not played.***
+## 509. One collision eases soft contact, pop-ups and launch by height, but on MLB's directions homers, doubles, strikeouts and grounders' hits all fall out of their gates: not ready for the joint build
+*4b15c, measuring, Dec 25, 2026; a cloud session on `claude/r24-04b15c-1`; for the architect. Nothing in `js/` changed. MLB is 2024 to 2026 unless marked. Every number is measured unless marked.*
 
-### 1. Verdict so far
-**Yes for launch, exit speed off the centre, spin and pop-ups. No for fouls, while the direction rule stays as it is.** One place on the bat, one collision and one chance of staying fair take the place of 80 numbers with 47. Two arms, 901 and 902 only (two seasons each, so small misses may be chance):
+### 1. Verdict
+**The answer to the brief's question is yes for launch, exit speed off the centre, spin and pop-ups, and yes for fouls once topped balls aren't turned to the pull side. But the arm as a whole fails:** `d0` misses six of 508's gates that `g7` holds, the same on four unseen leagues. 47 numbers do the work of 80. **`g7` stays the best arm for the game's lines; `d0` is the start for 4b15d,** since what is left is mostly direction.
 
-| | Gate | `g7` | `c0`: direction rule as it is | `c1`: pull on topped balls eased |
+| | Gate | `g7` 905-908 | `d0` 901-904 | **`d0` 905-908 (unseen)** |
 |---|---|---|---|---|
-| Launch by height, degrees a foot off MLB, worst type | 3 | curves +22 | **cutters +4.8; four-seamers +3.1 out** | **cutters +4.7; four-seamers +3.4 out** |
-| Curves: launch by height (MLB 6.8) | 3.8 to 9.8 | 28.9 | **10.0 out** | 9.0 |
-| Balls at 50+ degrees, % | 9.8 to 10.8 | 10.2 | 9.9 | 10.4 |
-| Fair balls under 60 mph, % | under 5.0 | 6.6 out | 4.6 | 4.6 |
-| Side fouled, off MLB | under 8.0 | 7.5 | **8.5 out** | 3.7 |
-| Strikeouts in pairs with `r11` | within .3 | -.25 | **+.41 out** | **-.69 out** |
-| Homers; doubles; triples | as 508 | 1.127; 1.622; .146 | 1.176; **1.689 out**; .150 | 1.138; 1.611; .149 |
-| Hits on grounders | .2633 to .2741 | .268 | .267 | **.260 out** (100 to 105 mph .044 low, out) |
-| Doubles by line | 15 % | in (-15 % on 901 to 903, on the edge) | **other line +21 %** | other line +12 % |
-| Whole launch curve, average gap at the 10 25 50 75 90th | | 4.4 2.6 2.4 3.4 3.8 | 3.8 2.4 2.0 1.4 2.4 | **2.5 1.9 1.7 1.0 2.0** |
+| Side fouled, off MLB | under 8.0 | 7.5 | 5.1 | **5.0** |
+| Balls at 50+ degrees, % | 9.8 to 10.8 | 10.3 | 10.6 | **10.8, on the edge** |
+| Fair balls under 60 mph, % | under 5.0 | 6.6 out | 5.1 out | **5.2 out** |
+| Launch by height: types more than 3 off | none | all 8, worst curves +21 | FF +3.6, FC +5.5, CU +3.2 | **FF +3.9, FC +5.5, CU +3.2 out** |
+| 50+ % by height (24 places) within 5 points | all | 3 out, worst +16.5 | 4 out | **4 out, worst +8** |
+| Exit speed, average | 86.9 to 92.3 | 88.1 | 89.1 | **89.1** |
+| Strikeouts in pairs with `r11` | within .3 | -.16 | -.90 out | **-.93 out** |
+| Homers | 1.104 to 1.185 | 1.141 | .975 out | **.977 out** |
+| Doubles | 1.516 to 1.642 | 1.599 | 1.448 out | **1.432 out** |
+| Triples | .1225 to .1513 | .142 | .129 | **.127** |
+| Hits on grounders | .2633 to .2741 | .269 | .254 out | **.254 out** |
+| Worst of seven speed bands | .04 | .022 | .045 out (100 to 105 mph) | **.048 out** (the same) |
+| Doubles by line | 15 % | -4, +3, -14 | -16 out, -13, +2 | **-18 out, -14, +2** |
 
-`g7`'s column is 901 to 903 for launch, contact and the side; 901 and 902 for the rest.
+*Shown, as you asked:* 95+ mph 41.9 % (`g7` 40.0, MLB 39.6); curves' average launch 13.1 (`g7` 9.6, MLB 10.0). Runs 4.02 a team-game (`g7` 4.49).
 
-### 2. What failed or doesn't fit
-1. **High curves still pop up too often:** 50+ degrees at 3.2 to 3.6 ft 17 to 18 % (MLB 10; `g7` 29), over it 25 to 27 (16). Four-seamers and sliders over 3.6 ft are 7 to 8 points too high in `c1`, high changeups 5 too low at one height.
-2. **Cutters' launch by height** is 15 degrees a foot (MLB 10.4) in every fit.
-3. **Exit speed by type can't be held without `near.loss`** (eight numbers, cutters most). Without it four-seamers are 1.3 mph low and cutters 1.5 high. It stays.
-4. **Mean launch of curves** 14.7 (MLB 10.0; `g7` 9.0). The aim by type was fitted at 1.5 to 3.6 ft; low curves, which MLB hits down, are where it shows.
-5. **Fouls of contact by type and height** are 2.9 (`c1`) and 5.0 (`c0`) points off, `g7` 1.6 and the guard 1.2. Curves are fouled too often (52 to 55 %, MLB 49).
-6. **Expected numbers that were wrong:** most of `a1` (two faults in my lever), and item 6 (part 5).
+**The whole launch curve,** average gap by type and height at the 10 25 50 75 90th, degrees: `g7` 4.6 2.4 2.2 3.3 3.9; `d0` **2.7 1.6 2.6 2.0 2.4**. The middle got worse, the ends much better. Slow pitches' spread is now too narrow (25 to 26, MLB 28 to 29).
 
-### 3. The two targets that can't both hold: for you to rule on
-**The side fouled and the number of fouls** (so strikeouts). Of our topped balls (20 to 30 degrees under the bat's path) **70 % leave past the foul line, the middle one 55 degrees to the pull side.** MLB's fair ones centre on 25, and 64 to 79 % of all of them are in play. A chance-of-fair rule can only take balls away. The cause is `SWING.sprayTop`, 1.51.
+### 2. What failed, and why
+1. **Homers .977** (I expected 1.10 to 1.20). Fewer balls at 20 to 40 degrees (21.7 % of balls in play, `g7` 23.2, MLB 25.6), fewer of those hit 95+ (44 %, 47, 49), and of the hard ones only 28 % go to the pull side (`g7` and MLB 37), where homers are cheap. The same rule that no longer turns topped balls still sends balls hit under the centre to the other side by `sprayLA`, and the collision's angle off the bat's path is wider than the old one (*the last part is inferred, not separated*). Fits doubles by line too.
+2. **Hits on grounders .254:** fewer are pulled down the line. The infielders' spots and `hot`, `onRun` were set on the old directions.
+3. **Strikeouts -.93:** fouls are 1.1 to 1.3 points of contact short (49.6 to 49.8, MLB 50.8). 508's order sets that share last, after directions.
+4. **Launch by height:** cutters 15.9 a foot (MLB 10.4) in every fit; four-seamers 13.7 (9.8); curves 10.0 (6.8), from `g7`'s 27.6.
+5. **High pop-ups:** curves at 3.2 to 3.6 ft 16 to 18 % (MLB 10, `g7` 27); four-seamers over 3.6 ft 32 (24); changeups at 2.9 ft 9 to 10 (15).
+6. **Exit speed by type** is out for six of eight by about 1 to 2 mph (four-seamers low, cutters low, slow pitches high) though the sum had them right.
+7. **Fouls by type and height** 2.3 points off (`g7` 1.6, the guard 1.2).
 
-| Arithmetic (`out/fits/v-*.txt`) | Fouls less MLB's, points | Side fouled, off MLB |
-|---|---|---|
-| 1.51, fouls put first | 0 | 9.9 |
-| 1.51, side put first | +4 to +6 | 6.4 to 5.5 |
-| 1.28 | +.1 | 5.2 |
-| 1.03 | -.3 | 5.0 |
+### 3. `sprayTop`: MLB's own directions say 0, not 1.28
+**The clash I stopped on:** with 1.51, 70 % of balls hit 20 to 30 degrees under the bat's path left past the line; MLB has 64 to 79 % of all of them in play. In the sum, fouls at MLB's level put the side fouled 9.9 off, and the side mended cost 4 to 6 points of fouls.
+**Set as you ruled** (launch under 0, MLB 2025, average and five percentiles; `top15c.py`): the gap is 10.1 degrees at 1.5, 9.6 at 1.28, 8.8 at 1.03, 4.4 at .2 and **3.7 at .04; 3.8 at 0**. Both arms' balls say the same, and the method told `c0`'s played table from `c1`'s balls to .1. I took 0, which is one number less. Played: 3.4 (`g7` 4.0).
+**What 0 can't do:** balls just under level (-10 to 0) still go 3 degrees too far to the pull side and spread too little; the rest is the direction rule's own middle.
 
-Direction and weak grounders are 4b15d's by the brief, so I stopped fitting and wrote to you. *My pick:* let this step set `sprayTop` near 1.28, refit once, then play 901 to 904 and 905 to 908. It lies between `c0` and `c1`, whose misses are on opposite sides. The other way: 4b15d takes the arm and the number together.
+### 4. For you to rule on
+1. **Where `d0` goes.** *My pick:* 4b15d starts from `d0` and refits directions whole (`sprayLA`, `sprayCap`, `pullAt0`, `sprayNoise` with `sprayTop` at 0), as the infield, homers and doubles by line all hang on it. Then the levels, in 508's order: fouls, infield, drag. If homers aren't back by then, keep `g7`'s contact.
+2. **`c1`** (`sprayTop` 1.03, 901 and 902 only) held homers, doubles, triples, soft contact and the side, with strikeouts -.69 and grounders .260 out. It looks better on the lines and is wrong on MLB's directions (gap 8.8). *My pick:* don't use it.
+3. **Swings by height** need a step of their own (part 6).
 
-### 4. The collision against MLB (parts 1 to 3 of the brief)
+### 5. The collision against MLB (parts 1 to 3 of the brief)
 - **Exit speed by launch less the bat's angle:** .021 of the best off MLB's 90th percentile, nothing fitted. Past 50 to 60 degrees MLB keeps more. A free size for the loss fitted at .97 to 1.05, so it is left alone.
 - **Published:** the 2/7 of sliding removed, ball and bat 2.70 in, the exit formula. **From memory, not checked:** the bounce rising .00091 a mph less, 1.25 mph of surface spin an inch of ride. **Measured from MLB:** the bat's angle (9.0 at 30 in out front, .81 an inch, 1.6 a foot of height, .13 a mph of own effort; one line for all types) and how much deeper high pitches are met (2.8 to 8.7 in a foot).
 - **Spin agrees with 507's fitted rule** (r .96): 157 rpm a degree, zero 8.8 degrees up (507: 12.7), the bat's angle weighing .80 (507: .44). The arm still flies on 507's rule; the collision's own spin is recorded, not flown.
@@ -15634,21 +15638,28 @@ Direction and weak grounders are 4b15d's by the brief, so I stopped fitting and 
 - **Fault found in `r24arch/offset.py`:** at glancing hits the angle wraps round, and balls hit over the top read as the farthest over. Its spreads and its "-14.5 mph" are wrong. Savant's page numbers in 507f stand.
 - **MLB's drift by type:** for all eight types it makes misses by height worse (2.3 to 2.8 points). For curves alone it mends the top (3.2 to 3.6 ft 27 % to 20, MLB 14) and takes too many off the bottom (43 to 33, MLB 43).
 
-### 5. Item 6, swings at high curves: 61 % of the gap, and not one number
+### 6. Item 6, swings at high curves: 61 % of the gap, and not one number
 Off high curves we make 4.1 times MLB's 50+ balls: swings x2.4 (61 % of it), launch x2.6 (67 %), fewer in play (-19 %). *Which* of them are swung at hardly matters.
 **It isn't only curves:** every slow pitch is swung at too often up and too rarely down, as if hitters judged it at the wrong height by .19 ft for each degree it falls steeper than 6.1. That one number takes swings by height from 6.4 points off MLB to 2.5. **Played (`g7s`), it fails:** high curves go to 22 % (MLB 20) as expected, but hitters chase at both ends: strikeouts +3.9, walks 8.4 to 5.2. I expected +.3 to +1.2 and no change. **It needs a step of its own:** the shift, then the line and the takes by count fitted again.
 
-### 6. My defaults
-- Curves' `reach` .9999 to .955: fewer curves were missed low after the drift changed.
-- Misses are drawn as before; only a swing that meets the ball is placed anew. It keeps 505's gates apart from the contact.
-- A ball past the bat's edge is a tip, foul.
-- The bat's angle by height and depth is MLB's own, not fitted.
-- The variant with `sprayTop` eased was played before asking, to be sure the clash was real.
+### 7. My defaults
+- `sprayTop` 0 rather than .04. The scale of exit speed `top` .995 and `bar.loss` .17, lifted a little from the refit (.989, .178) for homers; it wasn't enough and I did not tune again.
+- Curves' `reach` .9999 to .955: fewer were missed low after their drift changed.
+- Misses are drawn as before; only a swing that meets the ball is placed anew. Past the bat's edge it is a tip, foul.
+- The bat's angle by height and depth is MLB's own, not fitted. `near.loss` stays (eight numbers, cutters most).
+- `c1`, with `sprayTop` eased, was played before I asked, to be sure the clash was real.
 
-### 7. Not verified
-- Every arm is two seasons. **905 to 908 are not played with any arm of this step.** Nothing on 903 and 904 but `a1` on 903.
-- The two constants from memory. Game time. Ratings' worth. Which way weak grounders go.
+**Numbers, before and after** (`count15c.py`): `g7` 80; the arm 47: 30 in `SWING.hit` (10 fitted, 14 MLB's own or set beside it, 6 physics), aim by type 8, `near.loss` 8, `launchK` 1 (only as the Launch rating's lever). `sprayTop` is one less besides.
+
+### 8. Not verified
+- Two constants from memory (part 5). Game time. The ratings' worth. The big test's lines and 489 to 496: not run.
+- 505's gates for misses were read only by type and height (1.36 off, `g7` 1.31; the limit is 1.15, both out), not by place.
 - 12 % of MLB's fouls have no launch angle; the most glancing ones are probably among them (*a guess*).
+- `offset.py`'s fault (part 5) is reported, not mended.
 
-### 8. Tools (`tools/lib/audit/r24-04b15c/`)
-`lever15c.py` (the lever; off, a season is `g7`'s ball for ball), `mk15c.py` (arm from a fit), `sim15c.py` (the rule by arithmetic, 15 s a fit), `play.sh`, `score15c.py` (this step's gates), `fairtype.py`, `dirlift.py` (part 3), `evtype.py`, `spin15c.py`, `highswing.py`, `swingshift.py` (item 6), `count15c.py`. Expected numbers before each play: `plan.md`.
+**Checks:** with the lever off, 901 is `g7`'s season ball for ball. `node tools/test.js`: all tests passed (359). `gametest.js 1000 7`: all checks passed. The page check passed. The owner has nothing new to try: the game is unchanged.
+
+### 9. Tools (`tools/lib/audit/r24-04b15c/`), and the next session
+`lever15c.py` (on a copy of `g7`), `mk15c.py` (arm from a fit), `sim15c.py` (the rule by arithmetic, 15 s a fit), `play.sh`, `score15c.py` (this step's gates), `top15c.py`, `dirlift.py`, `fairtype.py`, `evtype.py`, `homers15c.py`, `spin15c.py`, `highswing.py`, `swingshift.py`, `count15c.py`. Arms in `arms/`, results in `out/`, expected numbers before each play in `plan.md`.
+
+**Prompt for the next session (4b15d, once you have ruled):** "Read `state.md` 509 and the architect's ruling under it, then do 4b15d: which way balls go off the bat, weak grounders first (report 510). Start from `tools/lib/audit/r24-04b15c/arms/d0.json` with `lever15c.py` on a copy of `g7`. Refit directions whole on MLB's direction by launch and exit speed, then fouls, infield and drag in 508's order. Loose leagues 901 and up; nothing in `js/`. If homers can't come back to 1.104, say so early."
