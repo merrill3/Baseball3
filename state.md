@@ -14429,3 +14429,21 @@ python3 tools/lib/audit/r24-04b21/score21.py v1
 
 **The owner said yes** (Dec 25: "Sure", to going ahead with the pop-up fix now and moving the two targets to the direction step). Ruled as picked above. The whole plan is rehearsed on `v2`'s stored seasons first (`map.md`'s rule); if the second setting fails on 104 to 106, the step stops and waits for 4b15.
 
+### 503b. What hitters expect: the owner's choice, and a first look at MLB (Dec 25, 2026, Korean time)
+**Owner's choice** (Dec 25: "mix, count, and what they've just seen. I wonder how we can apply that when we have no data, though"): hitters guess from the pitcher's usual mix, the count, and what they've just seen. Guessing as a style (option C) isn't in.
+
+**What MLB can show:** nobody records a guess, but its traces are in every pitch: swings, misses, and how early the bat meets the ball. *Measured* (`r24arch/expect.py`, 2024-26; same pitcher, type and count, place and hitter held; error):
+
+| The pitch before was the same type | Swings | Misses | Met farther in front | Exit speed |
+|---|---|---|---|---|
+| Fastballs | -1.6 (.1) | **+1.3** (.2) | -.5 in (.03) | -.2 |
+| Breaking balls | +0.9 (.2) | **+1.2** (.2) | +.8 (.05) | -.3 |
+| Changeups, splitters | +2.2 (.2) | **+1.1** (.3) | +.8 (.06) | +.2 |
+
+- **Against what the architect expected: seeing a pitch once doesn't help a hitter on the next one. They miss it about a point more.** It holds after taken pitches only (changeups' +0.6 is then within error, .4). Fastballs are met late and slow pitches early, as if hitters look for something else after a pitch (*hypothesis*).
+- **A third in a row:** fastballs are missed a little less (-0.5, error .3; after taken pitches -1.0, .4). Slow pitches show no clear change.
+- **How usual a pitch is in the count** shows no clear effect on misses.
+- **Limits:** pitchers choose what to repeat (a good feel that day, a hitter's weakness that day), and that can hide a hitter's learning. MLB's pitchers hardly ever throw one slow pitch many times over, so MLB can't say what the sixth in a row would do.
+
+**So (Claude's defaults):** sized to MLB, and measured properly before it's built, with the adjusting steps; not in the contact work now. **Open, the owner's:** what happens when somebody calls one pitch far more than any MLB club would. *Suggested:* a guard of our own that starts only past MLB's range.
+

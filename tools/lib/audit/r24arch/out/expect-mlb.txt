@@ -1,0 +1,35 @@
+front: inches in front of the hitter the bat meets the ball (more = earlier); each line: effect (error)
+
+=== EVERY PITCH, the hitter held
+
+the pitch before was the same type (against another type)
+  fast  swings % -1.60 (0.12) | misses % +1.30 (0.15) | front in -0.48 (0.03) | exit mph -0.18 (0.09)  n 728450
+  brk   swings % +0.90 (0.15) | misses % +1.17 (0.21) | front in +0.82 (0.05) | exit mph -0.27 (0.14)  n 481832
+  off   swings % +2.16 (0.21) | misses % +1.05 (0.31) | front in +0.80 (0.06) | exit mph +0.20 (0.22)  n 246588
+
+two before were too (against one)
+  fast  swings % +0.61 (0.21) | misses % -0.51 (0.29) | front in +0.70 (0.06) | exit mph +0.25 (0.20)  n 195618
+  brk   swings % -1.03 (0.33) | misses % +0.54 (0.47) | front in +0.02 (0.11) | exit mph +0.62 (0.33)  n 101699
+  off   swings % -0.22 (0.49) | misses % -0.17 (0.75) | front in +0.21 (0.15) | exit mph +1.25 (0.79)  n 49908
+
+the pitch is 50 points more usual for this pitcher in this count
+  fast  swings % -0.02 (0.62) | misses % -0.60 (0.53) | front in -0.42 (0.12) | exit mph +0.53 (0.26)  n 600576
+  brk   swings % +1.22 (0.73) | misses % +0.23 (0.68) | front in +0.11 (0.20) | exit mph -0.16 (0.42)  n 392056
+  off   swings % -0.64 (0.73) | misses % +0.81 (1.10) | front in +0.42 (0.21) | exit mph -0.68 (0.62)  n 191230
+
+=== ONLY when the pitch before was taken (its result tells the pitcher less)
+
+the pitch before was the same type (against another type)
+  fast  swings % -2.01 (0.15) | misses % +1.77 (0.20) | front in -0.82 (0.04) | exit mph -0.25 (0.11)  n 488720
+  brk   swings % +0.43 (0.19) | misses % +1.17 (0.28) | front in +0.95 (0.07) | exit mph -0.42 (0.21)  n 297812
+  off   swings % +2.64 (0.26) | misses % +0.63 (0.43) | front in +0.97 (0.09) | exit mph +0.01 (0.32)  n 153629
+
+two before were too (against one)
+  fast  swings % +0.82 (0.28) | misses % -1.03 (0.43) | front in +0.63 (0.08) | exit mph -0.02 (0.29)  n 117340
+  brk   swings % +0.33 (0.48) | misses % +0.46 (0.72) | front in +0.13 (0.15) | exit mph +0.11 (0.51)  n 59459
+  off   swings % -0.44 (0.76) | misses % +0.00 (1.24) | front in +0.12 (0.21) | exit mph +2.55 (1.24)  n 28698
+
+the pitch is 50 points more usual for this pitcher in this count
+  fast  swings % +0.46 (0.84) | misses % -1.71 (0.74) | front in -0.16 (0.16) | exit mph +0.24 (0.36)  n 214266
+  brk   swings % +4.74 (0.88) | misses % +1.12 (1.04) | front in +0.24 (0.26) | exit mph -0.15 (0.70)  n 145481
+  off   swings % +0.02 (0.97) | misses % +2.26 (1.55) | front in +0.83 (0.28) | exit mph -0.93 (0.93)  n 91984
