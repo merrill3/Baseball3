@@ -1,0 +1,12 @@
+000 {}
+L {"BALL.lines":true,"SWING.foulLine":90}
+S {"BALL.corner":28,"BALL.shade2":-1.5}
+LS {"BALL.lines":true,"SWING.foulLine":90,"BALL.corner":28,"BALL.shade2":-1.5}
+B {"BALL.bend":{"w":27.5,"at":10,"hop":0}}
+BL {"BALL.bend":{"w":27.5,"at":10,"hop":0},"BALL.lines":true,"SWING.foulLine":90}
+BS {"BALL.bend":{"w":27.5,"at":10,"hop":0},"BALL.corner":28,"BALL.shade2":-1.5}
+BLS {"BALL.bend":{"w":27.5,"at":10,"hop":0},"BALL.lines":true,"SWING.foulLine":90,"BALL.corner":28,"BALL.shade2":-1.5}
+hBL {"BALL.bend":{"w":55,"at":10,"hop":0},"BALL.lines":true,"SWING.foulLine":90}
+hBLS {"BALL.bend":{"w":55,"at":10,"hop":0},"BALL.lines":true,"SWING.foulLine":90,"BALL.corner":28,"BALL.shade2":-1.5}
+uBL {"BALL.bend":{"w":27.5,"at":10,"hop":0},"BALL.lines":true,"SWING.foulLine":90,"BALL.unbend":true}
+uBLS {"BALL.bend":{"w":27.5,"at":10,"hop":0},"BALL.lines":true,"SWING.foulLine":90,"BALL.corner":28,"BALL.shade2":-1.5,"BALL.unbend":true}

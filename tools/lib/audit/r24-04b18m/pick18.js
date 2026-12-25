@@ -1,0 +1,8 @@
+// Where the outfield picks up grounders that got through: tossed balls. node pick18.js COPY(+got18) ARM.json CELL.json BALLS OUT.csv STEP    rows: ev, la, pull, feet, seconds, bases
+'use strict'; const fs = require('fs'), path = require('path'), [copy, arm, cell, inn, out, step] = process.argv.slice(2);
+process.env.BIP = '/dev/null'; const { loadCore } = require(path.resolve(copy, 'tools/lib/load.js')), { gameAt } = require(path.resolve(copy, 'tools/replay.js')), B3 = loadCore(), L = Object.assign({}, JSON.parse(fs.readFileSync(arm)), JSON.parse(cell), { 'BALL.fielded': true });
+for (const k in L) { const p = k.split('.'), last = p.pop(); let o = B3.tune; for (const x of p) o = o[x]; o[last] = L[k]; }
+const G = [gameAt(B3, 'R', 'toss'), gameAt(B3, 'L', 'toss-L')], b = fs.readFileSync(inn), X = new Float32Array(b.buffer, b.byteOffset, b.length / 4), A = fs.readFileSync(inn + '.aa'), W = [], own = !!(B3.tune.BALL.bend && B3.tune.BALL.bend.W), bip = globalThis.__bip;
+for (let i = 0; i < X.length / 4; i += +step) { const [ev, la, sp, l] = X.subarray(4 * i, 4 * i + 4); if (la >= 10 || (!B3.tune.BALL.lines && Math.abs(sp) > 45)) continue; const g = G[l]; g.bases = [null, null, null]; g.outs = 0; g.rng = B3.rng.create('t' + i); bip.length = 0; B3.got18 = null;
+  const p = B3.ball.inPlay(g, { ev, la, sp, pull: l ? sp : -sp, spinZ: 0, airZ: 0, ...(own ? { aa: A.readFloatLE(4 * i), cutZ: 0 } : {}) }, null); if (p.foul || !B3.got18) continue; const q = B3.got18, c = bip[5]; if (c < 8) continue; W.push([ev, la, l ? bip[2] : -bip[2], Math.hypot(q[0], q[1]), q[2], c - 7].map((v) => +v.toFixed(2)).join(',')); }
+fs.writeFileSync(out, W.join('\n')); globalThis.__bip.length = 0;

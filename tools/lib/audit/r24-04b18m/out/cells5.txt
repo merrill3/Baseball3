@@ -1,0 +1,41 @@
+                                       MLB      G9     G14    G14L    G20L
+(noise of one cell on 114,000 balls: doubles .7 in all, .4 a third; the same balls in every cell, so changes are surer)
+fouled past the lines, % of met               34.6    34.7    34.7    34.7
+doubles in 1,000, all                 63.3    65.3    59.0    60.7    53.4
+   pull line                          26.3    25.8    24.3    25.5    22.7
+   middle                             26.6    27.3    24.1    24.5    21.3
+   other line                         10.4    12.1    10.7    10.7     9.4
+doubles in 1,000, grounders           11.4    19.5    14.6    16.3    10.3
+   pull line                           7.4     9.0     7.9     9.1     7.0
+   middle                              1.6     6.5     3.7     4.2     1.4
+   other line                          2.3     4.0     3.0     3.0     1.9
+doubles in 1,000, liners              41.2    39.9    38.5    38.5    37.2
+   pull line                          16.7    15.5    15.0    15.0    14.3
+   middle                             19.6    17.8    17.4    17.4    16.9
+   other line                          4.9     6.6     6.1     6.1     5.9
+doubles in 1,000, flies               10.2     5.8     5.8     5.9     5.9
+   pull line                           2.2     1.4     1.4     1.4     1.4
+   middle                              5.2     3.0     3.0     3.0     3.0
+   other line                          2.8     1.5     1.5     1.6     1.6
+triples in 1,000, all                  5.5     0.1     0.1     0.1     0.1
+   pull line                           1.6     0.0     0.0     0.0     0.0
+   middle                              3.1     0.0     0.0     0.0     0.0
+   other line                          0.8     0.0     0.0     0.0     0.0
+grounder hits 12-25 off middle, % 2B     1.8    20.6    12.1    12.1     4.6
+homers in 1,000                       45.6    39.0    39.0    39.0    39.0
+   pulled 15+                         31.3    22.8    22.8    22.8    22.8
+   other way 15+                       5.3     7.9     7.9     7.9     7.9
+   within 10 of a pole                13.7    13.6    13.6    13.7    13.7
+hits in 1,000, all                   327.7   303.5   308.0   324.9   331.6
+hits in 1,000, grounders             266.5   266.0   275.0   305.8   319.6
+hits in 1,000, liners                642.3   628.3   629.5   639.0   639.4
+hits in 1,000, flies                 257.9   224.5   224.6   227.1   227.6
+hits in 1,000, pop-ups                18.7     3.8     3.8     3.6     3.8
+grounders 100+ mph, hits             454.7   385.2   379.1   429.5   421.1
+BABIP                               0.2956  0.2752  0.2799  0.2975  0.3044
+mean direction, grounders             14.8    15.2    15.2    15.1    15.1
+   % within 10 of a line              27.8    23.9    23.9    23.9    23.9
+mean direction, liners                 5.8     3.4     3.4     3.3     3.3
+   % within 10 of a line              22.0    22.1    22.1    22.1    22.1
+mean direction, flies                 -2.3    -4.2    -4.2    -4.3    -4.3
+   % within 10 of a line              21.1    21.9    21.9    21.9    21.9

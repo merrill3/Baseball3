@@ -1,0 +1,9 @@
+outfield liners, 230-330 ft
+  MLB  R bats   LF  -27.2 (0.2) top 0.57 | CF    3.5 (0.2) top 0.51 | RF   31.5 (0.2) top 0.78  n 19094
+  MLB  L bats   LF  -30.8 (0.3) top 0.75 | CF   -2.5 (0.1) top 0.51 | RF   28.0 (0.2) top 0.56  n 15756
+outfield, 25-35 degrees
+  MLB  R bats   LF  -26.0 (0.2) top 0.93 | CF    3.0 (0.7) top 0.89 | RF   28.2 (0.3) top 0.97  n 11671
+  MLB  L bats   LF  -28.2 (1.0) top 0.97 | CF   -3.0 (1.7) top 0.90 | RF   26.0 (0.2) top 0.95  n 9822
+grounders 90+ mph
+  MLB  R bats   3B  -38.0 (0.1) top 0.83 | SS  -17.2 (0.0) top 0.88 | 2B   12.8 (0.3) top 0.86 | 1B   23.2 (0.1) top 0.64  n 32027
+  MLB  L bats   3B  -29.0 (0.3) top 0.62 | SS   -8.0 (0.3) top 0.86 | 2B   20.5 (0.2) top 0.86 | 1B   26.0 (0.1) top 0.86  n 25118

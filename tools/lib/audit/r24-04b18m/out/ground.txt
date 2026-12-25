@@ -1,0 +1,37 @@
+['on_1b']
+hits in 1,000 grounders by exit speed [0, 60, 75, 85, 90, 95, 100, 105, 130]; share % below
+MLB      210    113    135    188    251    324    413    500
+         6.3   15.1   15.9   10.3   13.0   15.3   14.8    9.2
+000      176    105    145    224    268    334    392    454
+        11.8   11.7   13.6   10.4   13.3   15.8   14.1    9.3
+M        267    177    140    190    235    302    352    411
+        11.8   11.7   13.6   10.4   13.3   15.8   14.1    9.3
+SLM      284    201    147    199    245    309    358    417
+        12.3   12.1   13.6   10.2   13.1   15.6   13.9    9.2
+SLM05    287    209    162    219    268    332    390    443
+        12.3   12.0   13.6   10.2   13.1   15.7   13.9    9.2
+SLM10    292    218    179    241    292    360    415    474
+        12.3   12.0   13.6   10.2   13.1   15.7   13.9    9.2
+95+ mph, by direction, other line to pull line [-50, -35, -25, -15, -5, 5, 15, 25, 35, 50]
+MLB      584    537    449    241    605    590    209    405    325
+         3.0    5.4    7.5    7.3    8.9   11.5   17.8   19.8   18.2
+000      833    469    561    148    622    343    183    427    428
+         1.9    3.1    5.3    8.9   12.3   16.7   18.5   17.8   15.5
+M        839    596    723    257    305    489    115    391    259
+         1.9    3.1    5.3    8.9   12.3   16.7   18.5   17.8   15.5
+SLM      859    626    727    190    296    471    109    386    294
+         2.8    3.7    6.2    8.4   12.2   15.5   17.4   17.5   16.4
+SLM05    876    652    757    219    323    501    123    423    323
+         2.8    3.7    6.2    8.3   12.2   15.5   17.4   17.5   16.4
+SLM10    894    669    781    247    351    537    139    456    352
+         2.8    3.7    6.2    8.3   12.2   15.4   17.3   17.5   16.4
+000   95+ within 5 of the middle   outs by fielder code: 0 30% 3 37% 5 33%  of 2429 balls 38% out
+000   under 75, all                outs by fielder code: 0 31% 1 10% 2 20% 3 5% 4 28% 5 5%  of 11822 balls 86% out
+M     95+ within 5 of the middle   outs by fielder code: 0 15% 3 50% 5 35%  of 2429 balls 69% out
+M     under 75, all                outs by fielder code: 0 35% 1 11% 2 19% 3 7% 4 21% 5 6%  of 11822 balls 78% out
+SLM   95+ within 5 of the middle   outs by fielder code: 0 16% 3 50% 5 35%  of 2297 balls 70% out
+SLM   under 75, all                outs by fielder code: 0 36% 1 12% 2 20% 3 7% 4 21% 5 6%  of 11863 balls 76% out
+SLM05 95+ within 5 of the middle   outs by fielder code: 0 16% 3 49% 5 35%  of 2297 balls 68% out
+SLM05 under 75, all                outs by fielder code: 0 36% 1 12% 2 19% 3 7% 4 20% 5 6%  of 11842 balls 75% out
+SLM10 95+ within 5 of the middle   outs by fielder code: 0 17% 3 49% 5 34%  of 2295 balls 65% out
+SLM10 under 75, all                outs by fielder code: 0 36% 1 12% 2 19% 3 7% 4 20% 5 6%  of 11831 balls 74% out

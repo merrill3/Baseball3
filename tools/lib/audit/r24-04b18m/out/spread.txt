@@ -1,0 +1,10 @@
+feet by which balls of one speed, launch and direction differ
+launch                                                5 to 10 10 to 15 15 to 20 20 to 25 25 to 32
+MLB, all causes                                          19.9     23.6     25.1     17.4     13.1
+our spin from the contact, no random part                 9.4     12.9     13.3      7.9      3.2
+MLB, left once the contact is known                      19.1     22.6     22.9     16.0     12.9
+our spin from the contact and a random 1.5 degrees       11.2     15.4     15.7      9.4      3.7
+our spin from the contact and a random 2.5 degrees       13.7     18.7     19.2     12.0      4.5
+our spin from the contact and a random 3.5 degrees       16.7     23.0     23.8     15.0      5.8
+our spin from the contact and a random 5 degrees         21.8     29.4     29.6     19.6      7.7
+SD of the bat's path at one launch 5.0 degrees, of its direction at one direction 4.9
