@@ -13087,6 +13087,23 @@ Errors match: 2.0 % on both sides. We also have a few more such balls than MLB (
 - **The slow ones (under 60 mph) don't answer to the bounce.** They hang on the cost of a throw on the run (`onRun`, `onRunCap`), which is a little too high there. Taking it away altogether goes far past MLB.
 - *Not settled:* this is one lever at a time on one seed, with cells of 1,000 to 2,000 balls; how it moves sinkers' run value, doubles and balls to the outfield was not measured. `bounceUp` works on every bounce, the outfield's too.
 
+### 4b. Grounders, liners, flies and pop-ups
+By launch alone: under 10 degrees, to 25, to 50, 50 and up. Bunts out, homers counted as hits. Today four seasons, `k4` twelve (`ball/classes.py`; every type in `ball/out/classes.txt`). Errors: shares 0.1 or less (today's grounders 0.2), hits .001 to .003.
+
+| | Grounders | Liners | Flies | Pop-ups |
+|---|---|---|---|---|
+| Share, %: MLB | 43.8 | 22.0 | 23.8 | 10.4 |
+| Today | 43.2 | 21.0 | 24.4 | 11.3 |
+| **`k4`** | 43.6 | **20.4** | 24.9 | 11.2 |
+| Hits a ball: MLB | .266 | .642 | .259 | .015 |
+| Today | .289 | .676 | .222 | .003 |
+| **`k4`** | **.314** | .664 | **.204** | .001 |
+
+- **The shares are close,** but `k4` is 1.6 points short of liners, today 1.0. No line of the rule holds liners against flies.
+- **The hits are not close, and they cancel in the total:** grounders +48 points, liners +22, flies -55, pop-ups -14. Today's engine leans the same way; `k4` is farther off on grounders and flies.
+- **By type, the largest gaps past noise:** liners off four-seamers 20.2 (MLB 23.3; today 24.3), off sinkers 18.2 (20.8; 17.9) and off cutters 20.2 (22.3; 20.3); flies off changeups 22.4 (20.0; 21.0) and off splitters 21.3 (18.8; 18.5). Four-seamers' lost liners are new with `k4`.
+- Curves and sweepers are much nearer MLB in every share than today's.
+
 ### 5. Predictions
 | | Odds I gave | |
 |---|---|---|
