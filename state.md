@@ -12915,3 +12915,8 @@ Packet 2 priced both on MLB, 2024 to 2026 (`tools/lib/audit/r24-04b9j/ball/` on 
 "Montreal looks good, although we shouldn't use it for engine tests bc its weird shape", to: is this the look for all 30 parks?
 - **The look is approved** (the stadium's second round, `claude/graphics-09-stadium`). Graphics stays paused; nothing starts from this by itself.
 - **No engine test uses the giant wall.** Today none does: in `js/core/teams.js` Montreal is still a plain 330/375/400/375/330 park with an 8 ft wall. *Claude's default for how:* when the new shapes come in (step 12c), tuning seasons keep Montreal plain, and the wall is measured by itself.
+
+### 495g. The owner: modeling MLB comes first, also for what ratings are worth (Dec 25, 2026, Korean time)
+- **The owner:** "Why are we trying for equality between ratings all of a sudden? You know modeling mlb comes first, right?" Nobody aims at equal ratings, but the guards did hold their worth near *today's* engine, which isn't MLB either.
+- **So:** where MLB can price a rating, MLB's price is the limit. Velocity and Raw Power already go by it (495d). **Contact and Barrel get priced the same way** in packet 2; today's worth is only the fallback where MLB has no steady answer. The same holds for the worth guards of later steps.
+- **Graphics:** "I think the batters and pitchers look pretty darn good" (the batters' new finish, the six pitchers). Still paused.
