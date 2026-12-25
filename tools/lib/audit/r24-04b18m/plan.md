@@ -1,0 +1,26 @@
+# 4b18, first half: the plan and the numbers I expect
+*Dec 25, 2026; Claude's defaults. Read before this page: MLB's own tables (`out/spots-mlb.txt`, `out/bend-mlb.txt`), where `r11`'s fielders really stand, and `line15.py` on `r11`, loose leagues 901 to 904. Not run yet: any ball that bends.*
+
+## The bend tried
+The heading turns, for each foot flown, by `BALL.lift` x q / sqrt(1 + q^2), q = (degrees to the pull side - 10) / w. One number is fitted (w), one is published (10: the direction where a ball neither hooks nor slices).
+- **w = 27.5 (middle):** a ball at 105 mph and 20 degrees, straight away, comes down 6.3 degrees to the opposite side; published 6 to 7 (Nathan, FanGraphs 2016, hard-hit balls of 2015). **w = 55 (low):** about half.
+- The ball stops curving at its first bounce (nothing published found; a lower bound).
+
+## The spots tried
+Corner outfielders 28 degrees out, shade 1.5 (read from who catches what: 27 to 29.5; MLB's glossary zone is centred at 27). Same depth.
+
+## The test
+The same 160,000 balls `r11`'s bats met fair in leagues 901 to 904, with their directions off the bat, those past the lines too, tossed through the field, bases empty: bend off, on; real lines off, on; corners at 31 and 28. Then the full change with half the bend, and with each ball coming down where it did before (the bend's heading alone).
+
+## Expected (doubles in 1,000 balls in play: pull line, middle, other line; MLB 26.3, 26.6, 10.4)
+| Cell | Pull | Middle | Other | Sure of it |
+|---|---|---|---|---|
+| nothing | 15.6 | 43.5 | 3.1 | |
+| lines only | same | same | same | 95 % |
+| spots only | 20 | 32 | 5 | 70 % |
+| bend only | 24 | 36 | 8 | 55 % |
+| bend and lines | 21 | 37 | 7 | 55 % |
+| all three | 26 | 26 | 10 | 45 % |
+- **The bend does more than the spots for the lines** (pull and other together): 60 %. **The spots do more for the middle:** 75 %.
+- Fouls, share of balls met inside the fair core: bend and lines +3 points; strikeouts up .3 to .8 (60 %), so `fairShare` or the directions must be refitted.
+- Homers fall 5 to 10 % with bend and lines (55 %). Triples down with the spots, up with the bend (55 %).

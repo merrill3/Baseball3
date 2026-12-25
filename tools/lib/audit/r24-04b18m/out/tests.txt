@@ -1,0 +1,19 @@
+    odd 0, worst 0.001
+ok  a straight ball inside the lines flies, bounces, rolls and ends as before, to an inch or two
+ok  a bend of no size changes nothing
+    straight away at 105 mph, 20 degrees: 6.3 degrees toward the opposite field (published 6 to 7)
+ok  it bends the right way for both sides, as a mirror
+ok  a fly that starts fair and comes down foul past the base is foul
+    directions that do so: 45 of 400
+ok  a ball that lands fair past the base and then runs into foul ground is fair
+    323 before, 128 after
+ok  a grounder that crosses the line before the base is foul, one that crosses after it is fair
+    317 back in time, 493 not
+ok  a grounder that starts foul and comes back fair before the base is fair, after the base foul
+ok  a dribbler that stops short of the base is judged where it stops
+    would come back: 6 touched foul, 361 fielded fair
+ok  touched over foul ground before the base: foul, though it would have come back
+    274 homers, 227 curl foul
+ok  a homer is judged at the pole: past it and fair, or round it and foul
+ok  hit straight up and drifting back behind the plate is foul
+    half within 0.05, 95 % within 3.79, worst 17.2 degrees

@@ -1,0 +1,15 @@
+outfield liners, 230-330 ft
+  MLB  R bats   LF  -27.2 (0.2) top 0.57 | CF    3.5 (0.2) top 0.51 | RF   31.5 (0.2) top 0.78  n 19094
+  MLB  L bats   LF  -30.8 (0.3) top 0.75 | CF   -2.5 (0.1) top 0.51 | RF   28.0 (0.2) top 0.56  n 15756
+  r11  R bats   LF  -28.8 (0.1) top 0.69 | CF    1.8 (0.2) top 0.43 | RF   33.2 (0.2) top 0.72  n 32221
+  r11  L bats   LF  -33.0 (0.2) top 0.74 | CF   -2.2 (0.2) top 0.46 | RF   29.0 (0.2) top 0.70  n 20491
+outfield, 25-35 degrees
+  MLB  R bats   LF  -26.0 (0.2) top 0.93 | CF    3.0 (0.7) top 0.89 | RF   28.2 (0.3) top 0.97  n 11671
+  MLB  L bats   LF  -28.2 (1.0) top 0.97 | CF   -3.0 (1.7) top 0.90 | RF   26.0 (0.2) top 0.95  n 9822
+  r11  R bats   LF  -28.5 (0.2) top 0.97 | CF    1.2 (0.2) top 0.88 | RF   32.8 (0.2) top 0.96  n 16622
+  r11  L bats   LF  -32.8 (0.2) top 0.97 | CF   -0.8 (0.3) top 0.89 | RF   29.2 (0.2) top 0.97  n 10629
+grounders 90+ mph
+  MLB  R bats   3B  -38.0 (0.1) top 0.83 | SS  -17.2 (0.0) top 0.88 | 2B   12.8 (0.3) top 0.86 | 1B   23.2 (0.1) top 0.64  n 32027
+  MLB  L bats   3B  -29.0 (0.3) top 0.62 | SS   -8.0 (0.3) top 0.86 | 2B   20.5 (0.2) top 0.86 | 1B   26.0 (0.1) top 0.86  n 25118
+  r11  R bats   3B  -35.0 (0.1) top 0.81 | SS  -16.0 (0.1) top 0.95 | 2B   11.0 (0.1) top 0.95 | 1B   29.5 (0.1) top 0.60  n 40000
+  r11  L bats   3B  -28.8 (0.3) top 0.76 | SS   -9.8 (0.1) top 0.94 | 2B   17.2 (0.1) top 0.95 | 1B   23.0 (0.1) top 0.83  n 28624
