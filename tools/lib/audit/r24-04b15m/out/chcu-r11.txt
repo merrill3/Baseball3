@@ -1,0 +1,11 @@
+                                     zone  chase   miss    wOBA contact  <60mph
+CH MLB                               39.3   33.7   31.0   0.288   0.345     5.4
+CH ours                              42.7   31.1   30.8   0.300   0.364    10.1
+CH ours, at MLB's places             39.7   30.1   32.3   0.296   0.360    10.2
+   MLB rise 4.6 side 14.2 speed 85.8 arm 36 | corr rise with height 0.14, within a pitcher 0.11 | CH 100% 4.6/14.2 85.8mph
+   ours rise 5.8 side 13.8 speed 85.0 arm nan | corr rise with height 0.00, within a pitcher 0.00 | CH 100% 5.8/13.8 85.0mph
+CU MLB                               43.4   29.5   31.7   0.289   0.386     4.8
+CU ours                              45.6   28.4   31.5   0.272   0.374    10.8
+CU ours, at MLB's places             43.7   26.9   32.9   0.272   0.371    10.6
+   MLB rise -10.0 side -8.7 speed 80.3 arm 43 | corr rise with height 0.07, within a pitcher 0.14 | CS 0% -0.7/-10.3 66.9mph CU 77% -10.1/-9.1 79.7mph KC 21% -9.9/-7.1 82.3mph
+   ours rise -8.8 side -10.1 speed 78.7 arm nan | corr rise with height 0.00, within a pitcher -0.00 | CU 100% -8.8/-10.1 78.7mph
