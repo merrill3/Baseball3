@@ -14774,3 +14774,13 @@ The verdicts: `out/gates-n11-497-504.txt`, `out/judge-n11-497-504.txt`, `out/big
 
 **Direction, a first look** (`r24arch/direction.py`, `dirfit.py`): MLB's direction follows the bat's direction, the launch (-.5 degrees a degree), the exit speed (+4 for 10 mph) and the place. Ours has almost no launch part: grounders average 0 degrees, MLB 17. Three levers that already exist reach most of it (`direction-trials.txt`), and MLB's doubles trap didn't spring on one season (1.565 to 1.601). The new trap is fouls: direction decides them, so strikeouts moved 1.3 points.
 **The brief is `04b15-direction.md`:** the first half, measuring (report 506). The slice, curve and foul rules (4b18) are measured next, then one build.
+
+### 505b. Does every pitch fit MLB from end to end? (the owner's question, Dec 25, 2026, Korean time)
+**No: 74 % of places fit.** Eight types, 13 measures, the mean and seven places each (5th to 95th), 832 in all (`r24arch/bypitch.py`, output `out/bypitch-n11.txt`; `n11` on 104 to 106; MLB 2024-26). 220 are past the allowance, 54 past twice it. The allowance is Claude's default: 2.5 of the change between MLB's own seasons, never under a floor nobody would feel (half a mph, .7 in, 1.5 points, .012 wOBA).
+
+**Fits:** rise and side movement of four-seamers, cutters and sweepers; side to side at the plate; whiffs; exit speed from the 20th up; wOBA on contact except changeups (+.014).
+**Doesn't:** speed (45 of 64 places); the lowest slow pitches; curves' movement; chases on sinkers, changeups and splitters; the softest contact off slow pitches. Each has a home in `map.md`, section 3. Curves, changeups and splitters are worst (about 40 places each of 104), four-seamers and cutters best (17 and 18).
+
+**What we did wrong:** earlier steps held these by type at the mean, so a tail could miss for months. Our season files also never stored the break: the first run printed "0 out" for it from blank columns. `bypitch.py` now stops on a blank column.
+
+**Limits:** 104 to 106 are the seeds that read low on doubles; the zone here is a fixed box; per-pitcher rows use 100+ pitches of the type; choice of allowance moves the 74 %. No setting was changed.

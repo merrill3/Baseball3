@@ -20,6 +20,8 @@
 
 **From the wide look (504b), for every step from 4b21 on** (Claude's defaults): the ruling opens with `r24arch/wide.py`'s table and a rehearsal of the big test; trial settings play 489 to 496 in pairs with `w2` (104 to 106 read low on doubles and BABIP); a step that adds numbers tests them on MLB years it wasn't fitted to. If checkpoints and guards out aren't both under 25 after direction, we stop and look again before Velocity.
 
+**Every pitch type, whole spread** (505b; the owner asked, Dec 25): from here each ruling also reads `r24arch/bypitch.py`: eight types, 13 measures, at the mean, 5th, 20th, 40th, 50th, 60th, 80th and 95th. Play its season with `r24arch/move.js`, or the break is blank.
+
 **A brief's gate is never looser than the big test's** (`rule2-1.json`), or it names the step that closes the rest (504e).
 
 **The season review** (504c; the owner: reviews come from simmed seasons, not games by hand): at the contact build, at 7c and at R's end, 32 fresh seasons in the real game are read as a fan reads them, beside MLB's: leaders and last places, spreads, no-hitters, blowouts, streaks, best and worst games. **With seven checks of its own (504d, the owner's yes):** silly clubs and tactics, skill or luck, situations, matchups, luck in the standings, real or fake; the 20-year run only at R's end.
@@ -208,6 +210,10 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | A game takes 15 to 25 % longer on `p2c` (at most 10 % when built) | 498, 498a | the build after packet 3 |
 | Liners at 90-100 mph too many (8.1 %, MLB 6.8), flies at 100-105 mph and 25-35 degrees too few | 498a | 4b19 |
 | The bounce (.33) is under published figures (.38 to .48 on grass); it may stand in for infielders charging | 498, 498a | R2.5 |
+| **Slow pitches in the dirt are missing:** the lowest twentieth of sliders, sweepers, curves, changeups and splitters sits .24 to .32 ft too high; the wildest twentieth of changeup pitchers throws 35 % in the zone (MLB 26) | 505b | 5 (measured with where flat pitches land), 6 |
+| **Hitters chase sinkers, changeups and splitters 2 to 3 points too little,** 4 on the pitchers who get the most chases | 505b | 4b20 (read with the strikeout level; mended there only if it can hold it) |
+| Curves drop 1.3 in too little and move 1.4 in too much to the side; every type's speed 0.3 to 2.3 mph slow, the fast ends most (splitters' fastest twentieth 87.6, MLB 92.7) | 505b | 7 |
+| The softest twentieth off sweepers, curves, changeups and splitters is 5 to 7 mph too soft | 505b | read again after 4b15, with the next line |
 | Off-speed missed low off the plate 45.8 % (MLB 42.8); changeups' softest tenth 62.3 mph (66.4); launch spread within a type 1.5 to 2.5 degrees too wide; four-seamers' and sinkers' pop-ups | 505 | read again after 4b15 |
 | Contact and a pitch's grade move misses 15 to 20 % less than in `w2` | 505 | recorded against MLB at 4b20's end; a step of its own if outside |
 | Double plays 14 % short (.626 a team-game, MLB .725) | 501d | read after 4b15 |
