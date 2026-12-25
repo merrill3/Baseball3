@@ -13821,6 +13821,120 @@ The review: `docs/overhaul/r24/plan-review.md`. *Checked by the architect:* the 
 - **The owner's hypothesis:** "Im pretty sure no ball curving is the reason we lack double and triples down the line." **To test, not assumed.** Doubles a team-game (498, part 5): pull line MLB .67, ours .34, ours with MLB's directions .58; other line .26, .13, .12. So where balls are hit covers about .24 of the pull line's .33, and nothing of the other line's .13. *Two cautions:* MLB's directions are read from where a ball was fielded, so they already hold some curve; and curve also takes balls foul. Triples in all are right (.140, MLB .137); by line they are unread.
 - **The test:** the same balls with curve off and on, directions fixed at the bat, doubles and triples by line, before anything is fitted. The foul share is a guard. Split the step in two if it is too much for one packet (rules and curve first, then direction and spots).
 
+## 502. A hitter's own slow swings: they now come where MLB's do, with MLB's soft, low contact; but doubles miss their gate on the eight fresh seasons (Dec 25, 2026; a cloud session on `claude/r24-04b19-1`)
+**Verdict: the slow swings are done, by a cause and not by odds. The point as a whole misses one gate: doubles 1.621 a team-game, ceiling 1.618.** The point is `tools/lib/audit/r24-04b19/arms/v2.json`, the second of the two settings allowed. 481 to 488 were played once, with the expected numbers pushed first.
+
+🚩 **Not good, or for the architect to rule:**
+1. **Doubles: 1.6213 (.0107) against 1.618, and it is this step's doing.** The miss is a third of an error, but in 18,000 paired games of average teams `v2` hits **.045 more doubles than `u1` (.011)**, .033 more homers (.013) and scores .072 more runs (.019). On 104 to 106 only +.007 showed. All eleven seasons together: 1.614, so the gate is a coin toss with this point. Both settings are spent, so I didn't tune it away. MLB has 1.578.
+2. **Grounders .2844 (to .285) and pitch lines, 8 out of 8 allowed, hold with nothing to spare.** On 104 to 106 they were .2811 and 7.
+3. **A new checkpoint break: too few soft grounders** (under 75 mph): 9.1 % of balls, MLB 10.0, `u1` 9.8; -0.4 to -3.0 allowances.
+4. **Our hitters' ties are a little easier to tell from MLB's:** spot the fake 0.703 to 0.724 (pitchers 0.700 to 0.693). Pairs past five errors stay at 32. New on the list: our hitters who miss more get fewer hits on flies (r -.2, MLB +.1).
+5. **The brief's 9.9 % and 30 to 50 % hold half swings.** Without them MLB's are **7.3 %** and **22 %** (half a foot off on). The gates were read against these.
+6. **The first setting failed** (homers 1.181, 12 pitch lines out). It is why launch by type is now set by hand (part 3).
+
+*Measured* unless marked *arithmetic* or *guess*. `js/` is unchanged.
+
+### 1. The gates
+| | MLB | `u1`, 104-106 | `v2`, 104-106 | **`v2`, 481-488** (error) | Gate |
+|---|---|---|---|---|---|
+| Swings 8+ mph under | 7.3 % | 1.8 | **7.9** | not readable* | a fifth: yes |
+| The same, .5 ft off the zone on | 22.4 % | 2.0 | **20.4** | * | a fifth: yes |
+| Own bat speed, 1st; 10th in 100, allowances out | | 14.6; 6.3 | **1.0; .9** (25th, 75th at MLB's) | * | 2: yes |
+| Misses held, 12-16; 8-12 under | 22.1; 20.2 % | 22.8; 24.9 | **27.6; 26.3** | * | a third: yes, 8-12 just |
+| Launch held, the same | 1.6; 4.6 | 15.1; 14.3 | **2.0; 5.7** | * | a third: yes |
+| Mean exit speed | 88.38 | 87.85 | **88.41** | * | no farther: yes |
+| 95+; 110+ mph, % | 39.6; 1.55 | 38.0; 2.30 | **38.7; 1.87** | * | no farther: yes |
+| **Doubles** | 1.578 | 1.588 | 1.595 | **1.621** (.011) | 1.538 to 1.618: **NO** |
+| Triples | .137 | .137 | .140 | .145 (.003) | .117 to .157 |
+| Flies' hits | .254 | .243 | .240 | .2419 (.0014) | .239 on |
+| Grounders; liners | .269; .643 | .279; .643 | .281; .644 | .2844; .645 | to .285; .633 to .653 |
+| Pop-ups; choppers | .015; .136 | .005; .154 | .005; .160 | .005; .163 | .004 on; to .170 |
+| BABIP | .2907 | .2897 | .2901 | .2933 (.0007) | .287 to .295 |
+| Homers; runs | 1.14; 4.45 | 1.174; 4.49 | 1.170; 4.48 | 1.164; 4.49 | 1.10 to 1.18; 4.35 to 4.55 |
+| Misses, one SD of Swing Path | 2.2 to 2.5 | 2.19 | +2.24 (.12) | +2.32 (.07) | 2.1 to 2.9 |
+| Homers, one SD (6,000 paired games) | +.22 | +.219 | +.221 (.008) | | .17 to .27 |
+| Gap up less down | 9.4 to 9.8 | 10.0 | 9.9 | 10.1 | 8 to 11 |
+| Pitch lines out of 490 | | 6 | 7 | **8** | 8 at most |
+
+\* The seasons recorded for the rule write a bat speed only when the ball is met, so the slow swings are read from 104 to 106, played a second way. **The slow-swing gates have not been checked on fresh seasons.**
+
+**The eight lines, none past half its band:** curves' value -.40 (.35), cutters' launch 15.36 (15.37 on), splitters' launch 8.00 (7.74), curves' fouls in the zone 1.41 (1.29), four-seamers off the plate in play 1.68 (1.59), two-strike misses by place .73 (.64), sinkers' misses 14.15 (14.13), hitters' strikeout spread 6.41 (6.26).
+
+### 2. What MLB does (2024 to 2026, 892,000 swings)
+- **Half swings are a heap of their own,** 20 to 45 mph under the usual; the two heaps meet at about 50 mph. They are 2.6 % of tracked swings and three in four miss. Our game has them as ordinary full misses, so it isn't short of swings.
+- **A slow swing has three causes:** a reach off the plate, two strikes, and being late. A fastball met deepest: 33 % are slow; met out front: 0.3 %.
+- **Slowness does NOT cause misses.** Raw, slow swings miss more (33 %, 24 at the usual); on the same pitches they miss a little less (22, 26). What it gives is fouls (61 % of contact, 47), launch 14 degrees lower and exit speed 10 mph lower.
+
+| 8+ mph under, % | In the zone | to .25 ft off | to .5 | to 1 | farther | Before two strikes; with two | Hitters' 10th, 50th, 90th |
+|---|---|---|---|---|---|---|---|
+| MLB | 4.2 | 9.9 | 14.4 | 20.8 | 31.2 | 4.8; 11.5 | 4.8, 7.2, 10.1 |
+| `u1` | 1.7 | 1.8 | 1.9 | 2.0 | 2.0 | 1.3; 2.5 | 1.2, 1.8, 2.4 |
+| **`v2`** | **5.0** | **9.3** | **13.8** | **18.8** | **27.0** | **5.5; 11.7** | **5.5, 7.8, 10.2** |
+
+- **Still off:** slow swings on the same pitches aren't fouled more in ours (51 %, MLB 60), and they miss 5 to 6 points too often. Fastballs a foot off: 31 % slow, MLB 40.
+
+### 3. The levers
+| Lever | `u1` | `v2` | In plain words |
+|---|---|---|---|
+| `SWING.slow` | none | lateness + reach + two strikes | One sum of how badly the hitter was fooled slows the bat. No odds by place, no new random number |
+| its `climb` | | .45 degrees a mph | A slow bat is caught before it climbs |
+| its `own` | | .10 | How much a hitter's own swings differ (hidden, from the id) |
+| `SWING.chaseOff`; `lateLoss`; `timeLoss` | 1.9; .6; .15 | .04; -.80; .01 | **Stand-ins for slow bats, now nearly gone:** the game had made chased and late balls weak by hand |
+| `SWING.effortBar`; `evSd`; `bar.*`; `offLoss` | .2; 2.5; | .64; .5; refitted | Exit speed now comes from the swing and less from a die |
+| Launch by type | | SI -.3, FC -.4, ST +.5, CU +1.0, CH +1.4, FS +1.5 | Set by hand to hold homers by type |
+
+- **What pays for the slow swings: the usual swing is .5 mph slower** (it holds homers). The brief expected it faster. League bat speeds stay on MLB's (10th 63.6, MLB 63.8; 90th 77.3, 77.5), so it isn't a debt.
+- **Checked:** with the levers off, season 104 is `u1`'s pitch for pitch; each of the 20 levers moves something.
+
+**Proposed rows for the debt list** (`map.md` left to the architect):
+| Lever | MLB's | Ours | What it saves | Who pays |
+|---|---|---|---|---|
+| `TYPE.*.lift`, slow pitches | launch by type, as `u1` had it | +.5 to +1.5 degrees | homers off slow pitches: at MLB's exit speed ours are too few. *Guess:* they are pulled too seldom | 4b15 |
+| `SWING.evSd` | not measured | .5 | the top exit speeds | 4b21 |
+
+### 4. Checkpoints, steep swings, worths
+- **33 of 114 checkpoints out, `u1` 36** (an MLB season 2 to 6), 104 to 106, older ruler. Mended: own bat speed, 1st and 10th in 100, and the slowest swings (3.6 to .2). One new break, item 3 above.
+- **`steep.py` barely moves:** steepest less flattest, wOBA -10 to -5 points (MLB +17), 95+ mph +.4 to +.2 (MLB +5.4). One SD of Swing Path is worth -.014 runs (.020), `u1` -.029 (.022). 4b22's, as planned.
+- **Recorded:** soft flies (60 to 75 mph) fall in .434 (MLB .524, `u1` .450). Flies at 100 to 105 mph and 25 to 35 degrees: 1.96 % of balls (MLB 2.45, `u1` 1.92), .551 homers (.538). Liners at 90 to 100 mph: 8.2 % (MLB 7.4, `u1` 8.3).
+
+*Ten points of a rating, `u1` and `v2` on the same games: still playing; added next.*
+
+### 5. Predictions
+**Right:** two heaps, half swings 2.5 to 4.5 % (75 %); 8+ under 6 to 7.5 % without them (65 %); a slow swing misses under 8 points more, held (65 %); the total and the rise off the zone together (70 %); homers rise and must be paid (60 %); flies hold on the fresh seasons (65 %); pitch lines hold (70 %).
+**Wrong:** the usual swing must rise .3 to .8 mph (65 %; it fell .5); the low launch halves once place is held (55 %; it hardly moves). I gave every gate on the fresh seasons 45 %; one failed. I expected BABIP .2915, homers 1.135 and doubles 1.595; they came at .2933, 1.164 and 1.621.
+**Not settled:** place explains more than timing (70 %; never put side by side). The hitters' spread without a number of their own (45 %; I gave them one).
+
+### 6. My defaults, to keep or change
+- **Half swings: under 50 mph, left out on both sides,** and not built. A half swing the player sees would be a feature of its own.
+- **Slow swings change contact, launch and exit speed, not misses,** since MLB's don't miss more.
+- **Launch by type set by hand** in the second setting, rather than letting homers by type fail.
+- **I played the one read** though I had feared flies would fail: every gate held on 104 to 106, which is the brief's rule.
+- **Today's engine played on 481 to 488 too,** as in 500.
+- **An ordering mistake of mine:** I listed 481 to 488 as spent before playing them, so the tool refused all of them before a pitch was thrown. I took the entry out, played them once, and put it back. The commits show it.
+- **`docs/plan.md` and `map.md` left to the architect,** as other sessions work beside this one.
+
+### 7. Not verified
+- The slow-swing gates on fresh seasons (part 1's note).
+- Which lever brings the doubles.
+- `u1` wasn't played on 481 to 488, so the fresh numbers have no pair.
+- `test.js`, `gametest.js`, the page, and game time: not run, as `js/` is unchanged.
+
+### 8. How to play `v2`, and what's next
+From the repo's root; numpy, pandas and scipy outside the repo, on `PYTHONPATH`.
+```
+sh tools/lib/audit/r24-04b19/copy.sh COPY
+echo "v2 tools/lib/audit/r24-04b19/arms/v2.json 104" | sh tools/lib/audit/r24-04b19/play.sh $SCR/pit COPY
+echo "v2 tools/lib/audit/r24-04b19/arms/v2.json 104" | sh tools/lib/audit/r24-04b19/cache.sh $SCR/ca COPY
+python3 tools/lib/audit/r24-04b19/read19.py $SCR/ca/v2-104        # the slow swings; needs prep19.py and when19.py once for "mlb"
+```
+**The architect's choice, my pick first:**
+1. **Take `v2`, and carry doubles as a named miss into the next step that moves exit speed or the outfield** (4b22 or 4b15). The slow swings are right, and the miss is .003 with a known cause.
+2. A third setting for doubles only, on 104 to 106 and new seeds.
+3. Stay on `u1`.
+
+**Prompt for the next session, if 1:** "Read `state.md` 502 and the architect's ruling under it. Start from `tools/lib/audit/r24-04b19/arms/v2.json` (part 8 has the commands). Do the step the architect names, and bring doubles back under 1.618: `v2` adds .045 a team-game to `u1` in paired games."
+
+
 ## 501. The big test's rule, rewritten: MLB's numbers pass it, all five planted faults fail it, and `p2c` fails it too (Dec 25, 2026; a cloud session on `claude/r24-rule-1`)
 **Verdict: a rule that passes both trials exists and is frozen:** `tools/lib/audit/r24-rule2/rule2.json` (commit `2c05073`, before `p2c` was read; no limit has moved since). **`p2c` fails it: 8 of 28 gates are out, 37 guards (13 allowed), and the widest guard by 6.1 allowances (1.7 allowed).** No game was played, nothing went into `js/`, and the old rule is untouched.
 
