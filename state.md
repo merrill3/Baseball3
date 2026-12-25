@@ -12894,3 +12894,15 @@ Launch is some 4 degrees too high for every fastball, so `lift` moves first; gro
 - **Strikeouts have little room** (22.10 as a difference from today, `j3` 22.21; line about 21.9). Packet 2 aims for 22.2 or more, but not by two-strike misses past MLB's.
 - 🚩 **Raw Power doubles (+105 %) and Velocity halves (-47 %).** Both break their guards, and a player would feel it. **It is packet 2's first question,** before the ball is fitted: which part of the change does it, and what is each worth in MLB? If MLB's data can price them, MLB decides; if not, today's worth is held, within a quarter for Velocity and a third for Raw Power.
 - If no point holds both the swing and the ratings' worth, packet 2 stops and it goes to the owner: what a rating is worth is their design.
+
+### 495d. The architect's ruling: what Velocity and Raw Power are worth (Dec 25, 2026, Korean time; before packet 2's fit)
+Packet 2 priced both on MLB, 2024 to 2026 (`tools/lib/audit/r24-04b9j/ball/` on `claude/r24-04b9j-2`; the report will be 496). Runs a team-game for one mph, the same regression on both sides:
+
+| | MLB, between players | MLB, same player a year apart | Today | `j4` |
+|---|---|---|---|---|
+| Own fastball | -0.138 | -0.235 | -0.142 | -0.114 |
+| Bat speed | +0.168 | +0.307 | **+0.061** | +0.120 |
+
+- **Velocity goes back:** `SWING.veloSd` is freed (it follows the path as `contactAll` does). Ten points -0.24 to -0.35 runs in paired games.
+- **Raw Power may rise:** today's engine underprices it. The limit is +0.29 to +0.42 for ten points, the lower half of MLB's bracket, in place of "within a third of today" (495c). *Said plainly:* this was ruled after the table was seen, and the packet's own steadiness test failed for bat speed (the two MLB ways differ by 3.5 errors). The direction is the same in both; only the size isn't steady.
+- **For the map, later:** a faster MLB pitcher gives up fewer homers (-0.056 a game a mph); ours don't.
