@@ -13897,7 +13897,16 @@ The review: `docs/overhaul/r24/plan-review.md`. *Checked by the architect:* the 
 - **`steep.py` barely moves:** steepest less flattest, wOBA -10 to -5 points (MLB +17), 95+ mph +.4 to +.2 (MLB +5.4). One SD of Swing Path is worth -.014 runs (.020), `u1` -.029 (.022). 4b22's, as planned.
 - **Recorded:** soft flies (60 to 75 mph) fall in .434 (MLB .524, `u1` .450). Flies at 100 to 105 mph and 25 to 35 degrees: 1.96 % of balls (MLB 2.45, `u1` 1.92), .551 homers (.538). Liners at 90 to 100 mph: 8.2 % (MLB 7.4, `u1` 8.3).
 
-*Ten points of a rating, `u1` and `v2` on the same games: still playing; added next.*
+**Ten points of a rating,** runs a team-game, `u1` and `v2` on the same games (24 runs of 600 paired games; `u1` gives 500's numbers to the last digit):
+| | MLB | `u1` | **`v2`** | `v2` less `u1` | Homers: MLB, `u1`, `v2` | Strikeouts, points: MLB, `u1`, `v2` |
+|---|---|---|---|---|---|---|
+| Contact | +.19 to +.28 | +.269 | **+.229** (.018) | -.039 (.037) | about 0, +.052, +.043 | -3.0, -2.76, -2.70 |
+| Velocity | -.21 to -.35 | -.247 | **-.246** (.024) | +.002 (.023) | -.084, -.036, -.053 | +1.4, +2.44, +2.45 |
+| Raw Power | +.29 to +.42 | +.359 | **+.306** (.023) | -.053 (.036) | +.19, +.241, +.213 | +1.8, +1.38, +1.48 |
+| Barrel | +.17 to +.25 | +.117 | **+.112** (.021) | -.005 (.032) | none found, +.054, +.059 | none found, -.08, .00 |
+
+- **No worth moved past 1.5 errors.** Contact, Velocity and Raw Power sit in MLB's range. **Barrel is still too low** (2.8 errors), as in 500; 4b21 looks for the cause.
+- Velocity's and Raw Power's homers and Raw Power's strikeouts all came a little nearer to MLB's, but each by about two errors or less.
 
 ### 5. Predictions
 **Right:** two heaps, half swings 2.5 to 4.5 % (75 %); 8+ under 6 to 7.5 % without them (65 %); a slow swing misses under 8 points more, held (65 %); the total and the rise off the zone together (70 %); homers rise and must be paid (60 %); flies hold on the fresh seasons (65 %); pitch lines hold (70 %).
