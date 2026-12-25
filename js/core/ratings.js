@@ -189,6 +189,9 @@
     return rubberZ({ id: String(id) + '|' + tag }, true);
   }
 
+  // The same for a hitter's hidden ways of hitting (hooks), its id apart so that a loose league can salt it (tools/lib/audit/rule/season.js).
+  function hiddenZ(id, tag) { return id === undefined || id === null ? 0 : idZ({ id: String(id) }, tag); }
+
   function masteryOf(player, type) {
     const a = player.arsenal || {};
     if (!has(a, type)) return AVG;
@@ -297,6 +300,9 @@
     const tz = timingOf(player);
     bat.timingLean = T.TIMING.lean * tz.l;
     bat.timingCons = Math.exp(T.TIMING.cons * tz.c);
+    // Hidden ways of hitting (R2.4 steps 4b14, 4b18b and 4b19; as his timing, from his id): how much his swings vary, whether he lofts the
+    // ball, whether he is a high-ball or a low-ball hitter (B3.tune.BAT and SWING).
+    for (const k of ['steady', 'loft', 'highLow']) bat[k] = hiddenZ(player.id, k);
     bat.aggressiveness = tendZ(tendencyOf(player, 'aggressiveness'));
     bat.swingPath = tendZ(tendencyOf(player, 'swingPath'));
     for (const k of PITCHER_TEND) tendencyOf(player, k); // checked

@@ -44,27 +44,17 @@
   function polar(r, sp) { return [r * Math.sin(sp * D2R), r * Math.cos(sp * D2R)]; }
   const FIELD = {
     bases: [[0, 0], [63.64, 63.64], [0, 127.28], [-63.64, 63.64]], // home, first, second, third
-    fence: [[0, 400], [25, 375], [45, 330]], // [degrees from center, feet], straight lines between
+    // [degrees from center, feet], straight lines between: 400 to center, 375 at 25 degrees and 330 down the lines, with MLB's own nearer
+    // alleys and deeper center worked in (state.md 511c)
+    fence: [[0, 402], [12, 388], [25, 368.5], [26, 365.75], [38, 345.75], [45, 330]],
     wall: 8, // feet
-    // Where fielders stand for an average batter (spray in degrees, plus toward right field; feet from home).
+    // Where fielders stand for no one in particular (spray in degrees, plus toward right field; feet from home). In play only the pitcher and the
+    // catcher stand here: the other seven stand where MLB's do, by the batter's side and the runners (B3.tune.BALL.spots).
     pos: {
       P: [0, 56], C: [0, -3],
       '1B': polar(104, 33), '2B': polar(148, 14), SS: polar(148, -13), '3B': polar(104, -32),
-      // R2.3j3b2: the outfielders' depth offset is BALL.ofDeep (feet along their own angles, B3.ball defense), so these are the
-      // Session 23 spots again (j3b had moved them 15 ft deeper here).
       LF: polar(282, -31), CF: polar(325, 0), RF: polar(282, 31)
-    },
-    // Degrees fielders shift toward a batter's pull side. Session 23 (Claude's default): the outfield refitted on Statcast 2024's
-    // air balls (10-50 degrees, not home runs, 12 Wednesdays), on hits and total bases by direction x distance, on who fielded them
-    // (hit_location) and on all balls' hits, total bases and doubles by exit speed x launch angle: the corners 31 degrees out at
-    // 282 ft and center field at 325 (were 27 at 290 and 318), shaded 2 degrees the other way (was 4 toward the pull side). Before,
-    // the opposite-field corner stood too near center (he fielded 35.6% of MLB's air balls against 28.3%) and left the line open.
-    // The infield keeps 3 (owner's choice, Session 23).
-    // Session 66 (Claude's default, the doubles session): the corner infielders 4 degrees farther from the lines (were 37 and -36),
-    // fitted on the engine's own balls by type (singles and doubles per ground ball, line drive and fly ball against Statcast 2024's
-    // 12 Wednesdays) with the outfielders' read (B3.tune.POS): grounders down the lines get by for doubles, as MLB's (2.4% of
-    // grounders [2.87], were 1.3), and the pull-side corner fields 23.7% of grounders [26.8], was 20.5.
-    shade: { infield: 3, outfield: -2 }
+    }
   };
   // The fence's distance at a spray angle: the standard park's (symmetric), or a park's own (M2 step 2.1b, Session 31:
   // park.fence lists [spray, feet] from the left-field line, -45, to the right-field line, 45; straight lines between).
