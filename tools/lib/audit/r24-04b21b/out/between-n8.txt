@@ -1,0 +1,40 @@
+CH > FS   misses %    called CH   38.9  39.4  39.1  39.8  41.9   called FS   41.9  41.0  39.4  39.3  40.4   jump at the middle 0.3
+CH > FS   fouls %     called CH   58.4  58.4  58.5  58.8  59.2   called FS   61.0  61.0  60.7  61.1  61.1   jump at the middle 2.2
+CH > FS   exit speed  called CH   82.4  82.8  83.6  84.6  85.1   called FS   82.6  82.9  83.5  84.6  84.9   jump at the middle -0.1
+CH > FS   launch      called CH    9.8   9.3   8.3   7.6   6.7   called FS    8.9   8.7   7.6   6.5   5.7   jump at the middle -0.7
+CH > FF   misses %    called CH   38.9  29.4  17.2  13.6  17.7   called FF   13.3  13.2  12.7   9.6  10.6   jump at the middle -4.4
+CH > FF   fouls %     called CH   58.4  51.7  37.4  27.6  28.0   called FF   56.2  52.0  45.7  37.4  38.1   jump at the middle 8.3
+CH > FF   exit speed  called CH   82.4  82.8  86.8  86.8  86.0   called FF   85.4  85.1  87.4  87.1  86.8   jump at the middle 0.6
+CH > FF   launch      called CH    9.8   8.1   8.5   8.2   8.5   called FF   22.5  21.7  19.8  18.1  15.2   jump at the middle 11.2
+CH > SI   misses %    called CH   38.9  31.4  23.1  23.6  25.5   called SI   14.2  13.6  14.1  14.4  14.5   jump at the middle -8.9
+CH > SI   fouls %     called CH   58.4  53.1  40.3  35.2  33.9   called SI   60.4  55.9  46.0  42.0  40.4   jump at the middle 5.7
+CH > SI   exit speed  called CH   82.4  82.7  86.7  87.1  87.0   called SI   84.3  84.1  87.4  87.7  87.8   jump at the middle 0.7
+CH > SI   launch      called CH    9.8   7.8   8.2   7.4   6.3   called SI    9.8   7.8   7.4   4.1   0.5   jump at the middle -0.8
+SL > ST   misses %    called SL   34.7  35.4  35.5  36.3  37.3   called ST   32.7  33.5  33.6  34.4  35.4   jump at the middle -1.9
+SL > ST   fouls %     called SL   56.6  58.8  60.5  62.4  63.7   called ST   55.1  57.2  59.0  60.8  61.9   jump at the middle -1.5
+SL > ST   exit speed  called SL   85.2  85.1  84.7  84.6  84.6   called ST   84.4  84.4  84.3  84.2  84.1   jump at the middle -0.5
+SL > ST   launch      called SL   13.2  14.1  14.6  14.4  14.9   called ST   14.9  16.2  16.5  16.5  16.9   jump at the middle 2.0
+SL > CU   misses %    called SL   34.7  37.0  39.1  41.7  44.4   called CU   29.9  32.3  34.0  37.2  40.2   jump at the middle -5.1
+SL > CU   fouls %     called SL   56.6  60.5  62.3  63.2  65.0   called CU   53.8  58.1  60.7  61.5  63.6   jump at the middle -1.6
+SL > CU   exit speed  called SL   85.2  85.2  84.8  88.2  88.2   called CU   84.6  84.4  84.3  87.4  87.5   jump at the middle -0.5
+SL > CU   launch      called SL   13.2  14.5  14.4  14.8  15.0   called CU   12.3  14.0  14.0  13.9  14.1   jump at the middle -0.4
+ST > CU   misses %    called ST   35.4  37.0  38.6  40.6  42.4   called CU   32.5  34.1  35.8  38.4  40.2   jump at the middle -2.8
+ST > CU   fouls %     called ST   61.9  62.9  62.7  62.6  63.6   called CU   61.2  62.4  62.8  62.8  63.6   jump at the middle 0.1
+ST > CU   exit speed  called ST   84.1  84.3  86.0  87.8  87.7   called CU   84.0  84.1  85.9  87.5  87.5   jump at the middle -0.1
+ST > CU   launch      called ST   16.9  17.3  17.7  17.4  17.2   called CU   14.8  15.0  14.9  14.2  14.1   jump at the middle -2.8
+FC > SL   misses %    called FC   19.4  19.5  19.5  18.2  18.3   called SL   30.8  31.7  32.8  33.6  34.7   jump at the middle 13.3
+FC > SL   fouls %     called FC   46.0  48.1  50.4  53.5  56.6   called SL   44.7  46.9  49.7  53.8  56.6   jump at the middle -0.7
+FC > SL   exit speed  called FC   86.7  86.7  86.6  86.4  86.6   called SL   84.9  84.9  85.0  85.3  85.2   jump at the middle -1.6
+FC > SL   launch      called FC   13.1  14.1  15.0  15.7  16.3   called SL    8.5   9.5  10.7  12.0  13.2   jump at the middle -4.3
+FF > FC   misses %    called FF   10.6   9.7   9.0  16.2  16.2   called FC   12.3  11.7  11.9  19.4  19.4   jump at the middle 3.0
+FF > FC   fouls %     called FF   38.1  36.9  38.5  46.9  48.3   called FC   31.4  31.6  34.9  43.3  46.0   jump at the middle -3.6
+FF > FC   exit speed  called FF   86.8  87.0  87.1  87.0  86.8   called FC   87.0  87.3  87.3  86.9  86.7   jump at the middle 0.2
+FF > FC   launch      called FF   15.2  16.7  17.5  18.3  19.4   called FC    5.7   7.2   9.1  11.7  13.1   jump at the middle -8.4
+FF > SI   misses %    called FF   10.6  10.0   9.7  16.0  18.0   called SI    6.2   5.9   6.7  12.5  14.5   jump at the middle -2.9
+FF > SI   fouls %     called FF   38.1  37.5  38.6  44.6  45.1   called SI   31.3  31.0  32.9  38.9  40.4   jump at the middle -5.7
+FF > SI   exit speed  called FF   86.8  86.8  86.8  87.3  87.6   called SI   87.3  87.3  87.3  87.6  87.8   jump at the middle 0.5
+FF > SI   launch      called FF   15.2  14.8  13.9  13.6  13.3   called SI    0.8   0.2  -0.2   0.5   0.5   jump at the middle -14.2
+mean jump, misses % 4.75
+mean jump, fouls % 3.27
+mean jump, exit speed 0.54
+mean jump, launch 4.97

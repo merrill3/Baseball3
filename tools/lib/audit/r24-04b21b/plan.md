@@ -36,3 +36,6 @@
 | At least one gate of the brief can't be met or read as written | 65 % |
 | Every gate on 104 to 106, first setting | 15 %; second 30 % |
 | Every gate on 497 to 504 | 20 % |
+
+## 3. Changed on the way (before any trial season)
+- *Dec 25, 10:14 UTC, the architect:* the trial settings (two at most) are played on **489 to 496**, not 104 to 106: `w2`, `v2` and today's engine are stored there, and 104 to 106 read .002 to .003 low on BABIP. Tools that only know 104 to 106 are read only beside `w2` on the same three. If misses by height, strikeouts and sinkers' homers can't all hold: send the trade, don't keep refitting.
