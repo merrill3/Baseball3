@@ -12,3 +12,7 @@ Told on 48,000 of MLB's own balls in the air, for 100: singles 20.5 (MLB 21.3), 
 | Double plays | .648 | .64 to .66 | .70-.78 | 3 % |
 | Runs (read, not aimed at) | 4.28 | 4.30 to 4.45 | | |
 If doubles or homers leave their gates while MLB's own balls are told right, the cause is our batted balls (contact), and I say so rather than bend the field.
+
+## `h1` played, then before `h2`
+`h1`, 901 to 904: homers 1.156, triples .142 in; **doubles 1.401, hits on grounders .2628, double plays .628 out**; runs 4.13. Only doubles were expected out. `balls.py`: MLB's own hitters would get 5.28 doubles for 100 fair balls on our balls (theirs 5.94), so the short part is our balls. Pop-ups staying fair rose to 9.0 for 100 (MLB 8.1): side spin levelled off on high balls.
+`h2` = `h1` with levelling on lift alone (`pops.json`, "side unlevelled"). Expected, 901 to 904: fair pop-ups 8.4 to 8.8, doubles 1.40 to 1.46 (out), homers 1.13 to 1.18, hits on grounders .262 to .266, runs 4.13 to 4.22.
