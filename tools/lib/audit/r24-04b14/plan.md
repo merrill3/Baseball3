@@ -83,3 +83,6 @@ Every gate holds, so there is no second setting. `u1` is frozen (`arms/u1.json`)
 - **How A's gate is read, fixed now:** the seasons' own number (hitters of 400 swings, Contact held). The paired games stand beside it.
 - **Most likely to fail:** doubles or homers by chance (homers are .006 inside on 104-106), and one pitch line. Odds that all gates hold: 60 %.
 - `rule14.json` is `rulej.json` with this step's seeds; no line or band differs. Today's engine is played on the same eight for the rule's lines.
+
+## 6. After
+473 to 480: every gate holds, 5 of 490 pitch lines out. The report is `state.md` 500.
