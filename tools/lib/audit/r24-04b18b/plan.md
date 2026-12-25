@@ -59,3 +59,4 @@ Home plate at the ruled (126.0, 205.0), 2.375 from here on (`mlbg.py`). The seco
 
 ## `g7`, the point for the joint build (written before playing): `g6` + second baseman at 10 against right-handers, `hot` .20 (pays the hits back), path points every .05 s (saves about 4 ms a game). Loose leagues 901 to 908 only: 489 to 496 are spent on `g6`
 Expected: every gate holds on both fours (65 %): grounders .268, strikeouts -.15, doubles 1.60, triples .138, homers 1.147, doubles by line on 507c's home -5, +5, -13 %.
+**Read, `g7`:** every gate holds on both fours (`out/gates-g7.txt`); all eight: strikeouts -.22 (.07). Time a game: today 16.3 ms, `r11` 23.2, `g7` 24.6 (`out/time.txt`).

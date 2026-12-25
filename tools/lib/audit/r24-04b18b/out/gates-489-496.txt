@@ -6,5 +6,5 @@ g6
   triples                            0.1490 in  (0.1225 to 0.1513)
   hits on grounders                  0.2665 in  (0.2633 to 0.2741)
    by speed (MLB) 0.147(0.166) 0.114(0.112) 0.132(0.140) 0.241(0.235) 0.348(0.336) 0.418(0.424) 0.493(0.505)
-   doubles by line against 24.8 27.4 9.0: 24.3 -2% 28.3 +3% 8.8 -2% | home moved 25.9 -6% 27.1 +4% 10.2 -14%
+   doubles by line (MLB, home at the point 507c ruled; the gate): 24.3(25.9) -6% 28.3(27.1) +5% 8.8(10.2) -14% | against the brief, 24.8 27.4 9.0: -2% +3% -2%
    shown: runs 4.406, average 0.2423, walks 8.28, errors 0.435 | BABIP by kind (grounders, liners, flies, pop-ups): 267(265) 619(627) 109(129) 5(17)

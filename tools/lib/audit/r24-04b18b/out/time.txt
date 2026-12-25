@@ -12,3 +12,6 @@ today        16.54 ms a game    0.0 %  balls in play 7.17 ms, 60.4 balls  rounds
 g6s5         26.12 ms a game   57.9 %  balls in play 14.23 ms, 68.8 balls  rounds 31.3 29.8 28.6 26.1 30.1 28.0 29.7
 g6cut        24.44 ms a game   47.8 %  balls in play 12.81 ms, 68.8 balls  rounds 24.7 28.1 28.9 26.3 28.9 28.9 24.4
 g6s10        22.39 ms a game   35.4 %  balls in play 10.84 ms, 68.2 balls  rounds 22.4 24.0 23.2 25.3 25.6 22.7 25.7
+today        16.30 ms a game    0.0 %  balls in play 7.06 ms, 60.4 balls  rounds 18.6 16.3 17.0 18.5 18.6
+r11          23.19 ms a game   42.2 %  balls in play 11.54 ms, 61.9 balls  rounds 24.1 23.2 25.4 26.0 25.0
+g7           24.61 ms a game   50.9 %  balls in play 12.66 ms, 68.4 balls  rounds 26.4 26.0 24.6 26.9 29.6

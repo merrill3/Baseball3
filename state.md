@@ -15465,3 +15465,111 @@ The owner brought Gemini's answer to 507e's question. Its best gift is a source:
 - **Also from Gemini, checked:** the collision formula matches Nathan's four published points within .8 degrees and 2 mph (*the four points are as Gemini quotes them*). High curves by strikes: no two groups, only a little lower with two (median 17 against 22 degrees). Being early on a high curve does not flip the miss to under. Attack angle on *balls in play* hardly moves with height (curves 11 to 10); 507e's 16 to 6 was all swings.
 - **Still ours to mend:** we swing at 46 % of curves at 3.2 to 3.6 ft (MLB 20).
 **Ruled** (Claude's default; replaces 507e's): 4b15c starts from (1) MLB's drift by type from this page, (2) one collision for launch, speed and spin (506g), (3) a chance of fair that fades with the distance off the centre. Three causes in place of `launchK`, the launch curves, `heightLA` and much of `near`.
+
+## 508. Fielders: hard balls not held, slow balls that stop, and slower grass bring grounders, doubles and triples to MLB's; every gate of the step holds, on 489 to 496 too, but the big test still fails and a game takes half again as long
+*4b18b, measuring, Dec 25, 2026; a cloud session on `claude/r24-04b18b-1`; for the architect. Nothing in `js/` changed. MLB is 2024 to 2026. Every number is measured unless marked.*
+
+### 1. Verdict
+**All gates of the step hold together for the first time**: on the four leagues I tuned on, on four never looked at, and on 489 to 496 (played once, `g6`). After reading them I merged your 507b to 507f and moved the second baseman. That arm, **`g7`, is my pick for the joint build**. It holds every gate on 901 to 908 but **was not played on 489 to 496**.
+
+| A team-game | Gate | `r11` 901-904 | `f3` 901-904 | `g6` 905-908 (unseen) | **`g6` 489-496** | `g7` 901-904; 905-908 |
+|---|---|---|---|---|---|---|
+| Strikeouts, change in pairs | within .3 | | -.295 | -.20 | **-.14 (.05)** | -.27; -.16 |
+| Homers | 1.104 to 1.185 | 1.155 | 1.153 | 1.144 | **1.126** | 1.139; 1.141 |
+| Doubles | 1.516 to 1.642 | 1.603 | **1.777 out** | 1.572 | **1.593** | 1.614; 1.599 |
+| Triples | .1225 to .1513 | .133 | **.101 out** | .144 | **.149** | .142; .142 |
+| Hits on grounders | .2633 to .2741 | **.2632 out** | .273 | .267 | **.2665** | .268; .269 |
+| Worst of seven speed bands | .04 | **.047 out** | **.19 out** | .021 | **.019** | .013; .015 |
+| Doubles by line, off MLB (507c's home) | 15 % | **-38, +59, -70 out** | *+5, +15, -2 (1)* | -8, +4, -13 | **-6, +5, -14** | -6, +6, -13; -6, +5, -13 |
+
+*(1) read with my first home plate, a degree or less from yours.* Shown only: runs 4.41 (`g6`), 4.48 (`g7`). BABIP by kind, `g7` (MLB): grounders 268 (265), liners 624 (627), flies 112 (129), pop-ups 5 (17).
+
+**The wide look** (`wide.py`, 489 to 491, both arms)
+
+| | `r11` | **`g6`** |
+|---|---|---|
+| Checkpoints out of 114 | 35 | **33** |
+| more than 2 times the limit; 4 times | 12; 2 | **11; 2** |
+| distance past the limit, summed | 34.9 | **35.4** |
+| `bypitch.py`: places out of 832; past twice | 226; 61 | **228; 56** |
+
+**The big test, rehearsed** (`rule2-1.json`, 489 to 496): **it fails.**
+
+| | `r11` | **`g6`** |
+|---|---|---|
+| Gates out of 24 | 2 | **4**: four-seamers at the bottom 11.54, misses by height 1.37 (both out before); misses just off the top -.84 and just off the bottom 1.70 (`r11` sat on both limits, x 1.0) |
+| Guards out of 261 (13 allowed) | 36, widest 5.2 | **39**, widest 5.1 |
+| Hits on flies (gate in no file) | .241 out | **.238 out** (floor .2483) |
+
+This step changes no miss; the two new gates out are balls fouled more or less often and chance, I think (*not separated*). Of the step before: pitch lines 8 out (8 allowed; `r11` 7), sinkers' homers 2.68 (floor 2.742, `r11` out too), run value of changeups .26 (.25), strikeouts 21.99 (floor of that file 22.0).
+
+### 2. What the causes were
+1. **Hard balls: reached, not held** (`BALL.hot` .20). An infielder who gets to a hard grounder or liner doesn't always handle it: the chance is .20 at 80 mph at the glove and grows with the ball's energy; half are knocked down (an infield hit), half go by. **Your 507d found the same from MLB's descriptions, separately.** Infield hits at 95+ mph go from 10 to 20 in 1,000 to 53 (MLB 52 to 60).
+2. **Slow balls: a hole in the engine** (`BALL.still`). A grounder that stops in the infield before a fielder reaches it was *always* a hit; nobody was sent for it. With that mended, `onRun` .0265 to .0125 brings 60 to 75 mph from .210 to .114 (MLB .112).
+3. **Deep pick-ups: the ball ran too fast on the grass** (`BALL.rollDecel` 13 to 17 ft/s a second). Our outfielders already meet a grounder at the earliest point they can, so the choice of where to cut it off isn't it. Doubles off grounders 15.9 to 12.4 in 1,000 balls (MLB 11.4). *17 is fitted; I have no published figure for it.* It was closed before because slower grass made dribblers hits; that was cause 2.
+4. **Strikeouts: home plate again.** Directions refitted to the right home spread less, so fewer balls went foul (49.5 % of contact; MLB 50.8) and strikeouts fell .9. The fair core x .974 for all types, sized on MLB's foul share and not on strikeouts, brings both back.
+5. **Triples: the runner's choice at third** (`BALL.dareBat3` .18 to -.28), as 507's part 9 proposed, now that the pick-ups are mended. By direction, kind and exit speed they fall about where MLB's do (`out/triples.txt`). **It is still partly a patch:** the engine never throws a batter out at third, and -.28 lets one go who should lose by a quarter second.
+6. **The second baseman against right-handers: 10 degrees, not 11.** Checked on three years as you asked (`out/liners.txt`): hard liners caught, median 9.4, 10.7, 8.7; by share caught 10.4, 11.3, 9.9. Yours came from 2025, the highest. Tossed, the gap to MLB by direction at 85+ mph goes 93 to 57 in 1,000 (55 at 11).
+
+**The settled things alone** (part 1 of the brief: who covers first, the first baseman holding, shading, and one refit of directions; `g2`): grounders .273 to .262, infield hits 1.32 to 1.17 a team-game, slow and hard bands hardly moved (.347 under 60, .419 at 105+). So they were not the cause.
+
+### 3. What failed or doesn't fit
+1. **Game time.** Whole CPU games, alone on the machine: today 16.3 ms, `r11` 23.2, `g7` 24.6: **+51 %, where 10 % is allowed.** Nearly all of it is `r11`'s (+42 %); the bend, lines and fielders add 6 % to that. See part 5.
+2. **Infield hits 1.14 a team-game, bunts out (MLB .97).** The rate on each speed is right or a little high at 60 to 75; ours also has more slow balls (4b15c's).
+3. **Grounders hit toward the other line** (30 to 45 degrees) are hits .60 of the time (MLB .50), and those just off the middle to the other side .34 (.40). Hits 10+ degrees from anyone at 95+ mph .73 (MLB .67): far balls still get through too often, as I expected.
+4. **Who fields them** hardly moved: shortstop 24 % (MLB 27), second baseman 20 (26), pitcher 13 (8), catcher 3 (.7).
+5. **Slow grounders are still pulled far too much:** under 75 mph mean 20.1 degrees, MLB 10.7. All grounders are 15.5 against 13.2. That is weak contact, 4b15c's.
+6. **Double plays .642 a team-game** (MLB .725; `r11` .661). Of grounders that could be one, 30.6 % are (MLB 30.1); there are too few of them.
+7. **Outfielders' 17 ft of random spot stays, a patch** (MLB 8 to 11 ft). At 10 ft almost no triples are left (.3 in 1,000 tossed, from 1.6).
+8. **Doubles to the other line are 13 to 14 % short** on your home plate, near the 15 % edge. The refit aimed at the older reading of home, a degree off.
+9. **My expected numbers that were wrong:** strikeouts on `g4` (I gave 90 %, they were .79 down); `g5`'s triples; checkpoints 29 (33); gates out 2 (4).
+
+### 4. For you to rule on
+1. **The game-time limit.** 10 % can't be met with this bat. *My pick:* judge the build on a whole season against its own cap, and give the bat one speed step of its own before the build is judged.
+2. **`g7` without 489 to 496.** *My pick:* start the build from it; its own fresh seasons judge it.
+3. **The big test's `hits on flies`** needs an owner: neither this step nor 4b15c has it.
+4. **Doubles by line:** refit directions once more inside the build, on your home plate and after 4b15c.
+
+### 5. The joint build's plan (replaces 507's part 8)
+**Order:** ball (spin, lines), spots with runners, `coverFirst`, `still`, `hot`, `onRun`, `rollDecel`, then 4b15c's contact, then directions once, the fair core on MLB's foul share, drag for homers, `dareBat3` for triples last.
+
+| Gate | Set at | `g6` on 489-496; `g7` on 901-908 | Odds on 48 seasons (*judgment*) |
+|---|---|---|---|
+| Doubles; triples | 1.5157 to 1.6415; .1225 to .1513 | in; in (`g6` near the top) | 85; 75 % |
+| Doubles by line | 15 %, 507c's home | in; in | 65 % |
+| Hits on grounders; each speed band | .2633 to .2741; .04 | in; in | 80; 95 % |
+| Strikeouts in pairs with `r11` | within .3 | in; in | 75 % |
+| Homers | 1.104 to 1.185 | in; in | 85 % |
+| Mean gap of direction, ten tables | 2.5 | *not read on the new home* | 50 % |
+| Pitch lines out | 8 | 8; *not read* | 50 % |
+| Game time | 10 % | +51 % (`g7`) | under 5 % |
+
+All but time together: about 20 % (*judgment*), before 4b15c changes the contact under it.
+**Cutting time,** measured: path points kept every .05 s in place of .025 save about 4 ms and change .6 % of balls (in `g7`); the fence isn't looked up until a ball is near one, and the heading turns by a short formula, 1 to 3 ms together (*noisy*), no ball changed (`time-cuts.diff`, in `g7`'s copy). **Not worth it:** a doubled step (.04 s) takes 5 homers in 1,000 away and saves nothing I can measure; points every .1 s save 2 ms more but lift grounders .008. What is left is the bat (*where in it, not profiled*).
+
+### 6. My defaults
+- Half of the balls not held are knocked down, half go by: read from MLB's deflections, not fitted. Energy (speed squared) for the growth.
+- Pitchers fall under `hot`, catchers and outfielders don't. The catcher only fetches a stopped ball within 40 ft.
+- `hot` was sized before I saw 507d, on hits by speed; I did not refit it to 507d's table.
+- Second baseman at 10 with every runner state, though the liners were read with nobody on.
+- `g7` after the spent seasons, on loose leagues only.
+- `r11` replayed on 489 to 491 for the wide look, as its season files weren't kept.
+
+### 7. Not verified
+- `g7` on 489 to 496, by pitch type, on the checkpoints; ratings' worth on either arm (`hot` doesn't read Hands yet: a rating should move it).
+- Throwing errors apart from fielding ones. Together: 17.7 in 1,000 grounders (MLB 17.2).
+- Whether 17 ft/s a second is what real grass does. Pick-ups are still 0 to 24 ft deeper than MLB's.
+- `gametest.js`, the page, a timed season: not run, as `js/` is unchanged.
+- `move.js` left 3,100 to 4,900 pitches a season without a break, on both arms.
+**Checked:** `node tools/test.js`: `all tests passed (359)`; the 12 edge cases of the lines pass on `g3`, `g6` and `g7`.
+
+### 8. How to replay
+```
+sh tools/lib/audit/r24-04b22/copy.sh COPY && python3 tools/lib/audit/r24-04b21b/lever21b.py COPY && python3 tools/lib/audit/r24-04b15m/lever15.py COPY && python3 tools/lib/audit/r24-04b18m/lever18.py COPY && python3 tools/lib/audit/r24-04b18b/lever18b.py COPY
+patch COPY/js/core/ball.js tools/lib/audit/r24-04b18b/time-cuts.diff
+echo "g7 $PWD/tools/lib/audit/r24-04b18b/arms/g7.json 901" | sh tools/lib/audit/r24-04b15m/play.sh $SCR/pit COPY
+SCR=$SCR python3 tools/lib/audit/r24-04b18b/gates18b.py g7 901-908        # needs r11's seasons beside it, and mlbg.py's table
+```
+Reads: `sum18b.py` (one screen), `bydir.py`, `triples.py`, `pull.py`, `foulshare.py`, `time18b.js`. Expected numbers, all written before each run: `plan.md`. All in `tools/lib/audit/r24-04b18b/`.
+
+**Prompt for the next session:** "Read `state.md` 508 and the architect's ruling under it, then do 4b15c, weak contact (report 509; 507e and 507f have its cause). Start from `tools/lib/audit/r24-04b18b/arms/g7.json` (508 part 8 has the commands), not from `r11`. Under 75 mph our grounders are pulled 20.1 degrees on average (MLB 10.7) and we have too many of them; the fix must keep 508's gates (`gates18b.py`), and directions are refitted once at the end on 507c's home plate. Loose leagues only until all of them hold."
