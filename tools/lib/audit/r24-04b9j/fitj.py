@@ -1,7 +1,7 @@
 # The swing by arithmetic, both steps' gates in one fit: 4b9's (misses by place, fouls and balls in play by type and by strikes, at like places) and 4b9b's (misses, fouls, balls in play and the side fouled by height and type, beside MLB's own table). Swing by swing on an arm's recorded swings; the arithmetic gives the change, the arm's own seasons say where it stands.
 #   SCR=.. ARM=mend SEEDS=104,105 [THIN=8] python3 fitj.py OUT.json VARIANT ..        a variant: full, or full less some numbers: full-side-lowFast-round-chase-types-off-one-rise  (types: one foul number for every type; types2: four-seamers and the rest)
 #   CALL=1.75: Contact's reach (SWING.contactAll) held there. WM, WF: weights on misses and fouls by height. ROOM: points wanted under each of 4b9's averages.
-#   CAP=2: the most TYPE.SI.chase and TYPE.FC.chase may be.  FAR=w: weight on misses by distance off the plate, sinkers and cutters, each direction apart (far.py's bins; 0: off).
+#   CAP=2: the most TYPE.SI.chase and TYPE.FC.chase may be (CAP=2,3.4: each its own).  FAR=w: weight on misses by distance off the plate, sinkers and cutters, each direction apart (far.py's bins; 0: off).
 #   INIT=POINT.json: start there. HOLD=k:v,..: the gap wanted in misses by strikes. levers in: arms/ARM.json or the known points. Writes the point as levers and prints every gate.
 import sys, os, json, time; HJ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HJ + '/../r24-04b9b', HJ + '/../r24-04b9']
 os.environ.setdefault('PIT', os.environ['SCR'] + '/pit'); from lib9b import *; import lib9; from lib9 import want9, places; from scipy.optimize import least_squares; from scipy.special import ndtr
@@ -76,7 +76,7 @@ def fit(var, x0):
         else: raise SystemExit('? ' + o)
     free = [k for k in PN if k not in same]
     def full(x): p = dict(zip(free, x)); p.update({k: v for k, v in same.items() if not isinstance(v, str)}); p.update({k: p[v] for k, v in same.items() if isinstance(v, str)}); return p
-    sc = np.array([{'round': .5, 'xSI': .4, 'xFC': .4, 'rise': .03, 'height': .5, 'at': .3}.get(k, .1) for k in free]); CAP = float(E_('CAP', 'inf')); hi = np.array([CAP if k in ('xSI', 'xFC') else np.inf for k in free]); r = least_squares(lambda x: res(full(x)), np.minimum([p0[k] for k in free], hi - 1e-3), bounds=(-np.inf, hi), x_scale=sc, diff_step=1e-3, max_nfev=int(E_('NF', 14))); return full(r.x), len(free), 2 * r.cost
+    sc = np.array([{'round': .5, 'xSI': .4, 'xFC': .4, 'rise': .03, 'height': .5, 'at': .3}.get(k, .1) for k in free]); CAP = [float(x) for x in E_('CAP', 'inf').split(',')]; hi = np.array([CAP[0] if k == 'xSI' else CAP[-1] if k == 'xFC' else np.inf for k in free]); r = least_squares(lambda x: res(full(x)), np.minimum([p0[k] for k in free], hi - 1e-3), bounds=(-np.inf, hi), x_scale=sc, diff_step=1e-3, max_nfev=int(E_('NF', 14))); return full(r.x), len(free), 2 * r.cost
 NC = np.bincount(CC, minlength=128); HI = lambda A: [((A['miss'] - TM['miss'])[i] @ NC[i]) / NC[i].sum() for i in (np.arange(8) * 8 + 1, np.arange(8) * 8 + 2)]   # the high edge at our mix of types
 def tell(p, n=''):
     A, B, w = state(p); g = gap4(A); s = share(B); near = sorted(((l - abs(B[k][j][i])) / e, nm, abs(B[k][j][i]), l) for nm, k, j, i, l, e in LL); hi = [B['place'][0][NZ['place']['names'].index(k)] for k in ('high, just off', 'high, just in', 'low, just in', 'low, just off')]
