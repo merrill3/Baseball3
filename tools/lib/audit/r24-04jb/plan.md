@@ -74,3 +74,5 @@ Fitted on MLB's own balls: 6 ft deeper than MLB's measured spots, read .17 to .2
 | Average; runs | .233 to .237; 4.27 to 4.38 | 30 % in |
 | Whole curves: typical; over 4x | 2.1 to 2.3; 11 to 13 | 35 % in |
 | Hitters' average | 3 to 4x | 10 % in |
+
+**Read (`q3`):** 901 to 904, then 905 to 908: homers 1.143, 1.127; doubles 1.551, 1.546; triples .136, .136; grounders .2685, .2693: in, as expected. Runs 4.33, 4.30 (average .2335, .2331): out, inside my range. Whole curves: typical 2.3x (out), 12 over 4x (in), hitters' average 4.5x (I said 3 to 4: wrong). Last arm.

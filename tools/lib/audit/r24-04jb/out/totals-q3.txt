@@ -1,0 +1,10 @@
+['league.runs', 'league.avg', 'league.obp', 'league.slg', 'league.k_pct', 'league.bb_pct', 'league.hbp_pct', 'league.hr', 'league.doubles', 'league.triples', 'league.sb', 'league.cs', 'league.errors', 'league.era', 'league.era_sd_starters', 'league.era_sd_qualified', 'league.pitches', 'league.pitches_per_pa', 'league.starter_ip_per_start', 'league.starter_ip_share', 'league.starter_pitches_per_start', 'league.slg600']
+league.runs 4.3321 4.3038
+league.avg 0.2335 0.2331
+league.k_pct 22.3172 22.4091
+league.bb_pct 8.6342 8.6937
+league.doubles 1.5506 1.5463
+league.triples 0.1357 0.1361
+homers 1.1425 1.1274 runs each [4.39, 4.34, 4.3, 4.29, 4.41, 4.25, 4.29, 4.26]
+hits on grounders 0.2685 50+ all 9.89
+hits on grounders 0.2693 50+ all 9.90
