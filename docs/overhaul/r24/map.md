@@ -8,7 +8,7 @@
 ## The rest of R on one page (Dec 25, 2026; the rows below have the details)
 | Part | Steps, in order | In plain words |
 |---|---|---|
-| **1. Contact** (now) | 4b22 (done) · **4b21** · 4b20 · 4b15 with 4b18, split · the big test · the build | steep swings, pitch types, Velocity, which way the ball goes; then all of it into the game at once |
+| **1. Contact** (now) | 4b22 (done) · **4b21** · 4b15 with 4b18, split · 4b20 · the big test · the build | steep swings, pitch types, which way the ball goes, Velocity; then all of it into the game at once |
 | **2. Places and home** | 4b10 · 4c · 4d | inside pitches, left against right, the home edge |
 | **3. Pitches** | 5 and 6 · 7 · 7b · 7c | hanging pitches, movement's last try, spin efficiency, a whole-league check |
 | **4. Adjusting and mind games** | 8 · 9 · 10 · **10b · 10c** | players change; hitters guess; pitchers throw to weak spots |
@@ -17,6 +17,8 @@
 | *After R* | setting pitches up, the tunnel, Game Calling; umpires and challenges; injuries and bullpens | |
 
 **Nothing new starts early.** A new idea gets its place here and waits for its turn.
+
+**From the wide look (504b), for every step from 4b21 on** (Claude's defaults): the ruling opens with `r24arch/wide.py`'s table and a rehearsal of the big test; trial settings play 489 to 496 in pairs with `w2` (104 to 106 read low on doubles and BABIP); a step that adds numbers tests them on MLB years it wasn't fitted to. If checkpoints and guards out aren't both under 25 after direction, we stop and look again before Velocity.
 
 ## 1. The steps, in order
 | # | Step | The one question | Kind | Old name | Status |
@@ -46,7 +48,7 @@
 | 4b19 | **A hitter's own slow swings** | Do hitters take slow, off-balance swings as often as MLB's (1 in 100 is 16 mph under the usual; ours 9), on the same pitches and counts, with the same soft contact? | measure first, then ship on the joint point | 496f, 496g, 496r | **done as a starting point:** `v2` (502, 502a); doubles 1.621 against 1.618, an open miss for 4b15 |
 | 4b22 | **What a steep swing does to the ball** | Does a steep swing tilt well-met balls by MLB's 3.5 degrees and mishits hardly at all, with harder contact in the air, and is Lift slightly better again? (ours 4 degrees, no harder, and too many pop-ups) | ship, on the joint point | 500 part 5, 500a | **done as a starting point:** `w2` (504, 504a); pitch lines 10 of 490 against 8, an open miss for 4b21 |
 | 4b21 | **Each pitch type at the bat** | Is each type hit as hard and as high, missed and fouled where MLB's is, all from causes? (exit speed: four-seamers +1.2 over the average, MLB +2.3; changeups -0.4, MLB -2.7) | measure first (one step or two?), then ship on the joint point | 501, 501a | first half **done** (503, 503a); **the build is out** (`04b21-build.md`, report 505); 0 of 2; must bring pitch lines back to 8 |
-| 4b20 | **Velocity's two parts** | Does a faster pitcher get MLB's extra strikeouts (+0.95 points a mph, ours +1.29) and give up fewer homers (-.056 a game, ours -.008)? | reach check, then ship on the joint point; two numbers fitted to both parts | 496 part 3, 496v; `plan-review.md` 1.3 | 0 of 2; after 4b19, before 4b15 |
+| 4b20 | **Velocity's two parts** | Does a faster pitcher get MLB's extra strikeouts (+0.95 points a mph, ours +1.29) and give up fewer homers (-.056 a game, ours -.008)? | reach check, then ship on the joint point; two numbers fitted to both parts | 496 part 3, 496v; `plan-review.md` 1.3 | 0 of 2; **after 4b15** (moved, 504b) |
 | 4b15 | **Which way the ball goes: pulled grounders, and hard flies pulled more than soft ones** (at 105+ mph 59 % pulled in MLB, ours 40; pop-ups' sides read beside it) | Are grounders pulled as often as MLB's (past 20 degrees 51 %, ours 31), more so when hit hard, and do pop-ups land to the sides as MLB's do, with fouls and hits still right? The last gates for hits on grounders (496i) and flies are here. **Trap: MLB's directions add .16 doubles a team-game (496o)**; pop-ups' went back to 4b13 (496k) (goal B, reopened by the owner: 496f) | measure first, then ship | 409, 496e, 496f | 0 of 2; after 4b20, before the big test; **4b18 joined to it** (496v), with the outfielders' sideways spots. **Its bill (502a): doubles (1.621, ceiling 1.618; MLB's directions add .16 more), BABIP +.004 (503a), hits on grounders, flies .241, soft grounders, side fouled, double plays, 95+ mph in the air for steep swings (+1.9 to +3.5 points an SD, 502b), their exit speed at 20 to 40 degrees (+.95) and the launch of their worst-met balls, with the foul line (502c). Split it before briefing** |
 | 4b18 | **The slice** | Do balls hit to the opposite field lose as much carry as MLB's, high flies and liners both, with homers held? (the owner asked: 496q) | measure and fit on MLB's own balls, then ship on the joint point | 496q; `r24arch/airtest.js`, `slicetest.js` | **joined to 4b15** (496v); **sideways curve and the real fair and foul rules join it (the owner, 496w)**, with their test: does curve give the missing doubles down the lines? |
 | 4b16 | **Holes of one's own** | How much of a hitter's weakness, and a pitcher's strength, belongs to a place or a pitch in MLB? | measured | 499, 499a | **done:** 5.0 points of misses in MLB, ours 1.8; most of it is high against low |

@@ -1,0 +1,55 @@
+arm         out  over 2x  over 4x  typical x     far part
+today        58       34       14       1.02        133.1
+p2c          34       19        9       0.49         86.6
+u1           36       20        8       0.51         87.8
+v2           33       17        6       0.56         68.5
+w2           36       18        6       0.63         67.8
+
+MENDED since today: 22
+  grounders under 10, 0 to 75 mph, hits %          7.8   -0.2    0.1    0.4    0.2   MLB 14.43 ours 14.62
+  swing, bat speed less own usual, 10th            6.3    6.3    6.3   -0.9   -0.8   MLB -6.80 ours -7.03
+  misses, fastballs high, %                       -6.0    0.1    0.2    0.1    0.4   MLB 30.45 ours 30.83
+  grounders under 10, 75 to 90 mph, % of balls     4.7    0.3    0.2    0.6    0.8   MLB 11.35 ours 12.05
+  grounders under 10, 100 to 130 mph, hits %       4.4    0.2    0.4    1.0    0.4   MLB 45.50 ours 46.00
+  misses, breaking balls low, %                   -3.7   -0.8   -0.9   -0.8   -0.9   MLB 47.30 ours 45.98
+  swing, bat speed, 1th                            3.6    3.6    3.6    0.2    0.2   MLB 54.87 ours 55.17
+  liners 10 to 25, 75 to 90 mph, hits %            3.3   -0.2   -0.0    0.2   -0.0   MLB 69.69 ours 69.68
+  misses, fastballs middle, %                      2.9   -1.0   -0.6   -0.5   -0.3   MLB 13.67 ours 13.47
+  grounders under 10, 100 to 130 mph, % of balls  -2.4   -0.6   -0.6   -0.4   -0.4   MLB 10.28 ours 9.57
+  misses, offspeed low, %                         -2.3    0.5    0.3    0.4    0.2   MLB 42.76 ours 43.05
+  flies 25 to 50, 90 to 100 mph, % of balls       -2.1    0.1    0.1   -0.7   -0.8   MLB 8.75 ours 8.47
+  flies 25 to 50, 0 to 75 mph, % of balls          2.1   -0.1   -0.0   -0.5   -0.6   MLB 2.79 ours 2.60
+  liners 10 to 25, 100 to 130 mph, % of balls     -2.0   -0.9   -0.9   -0.5   -0.6   MLB 8.14 ours 7.37
+  liners 10 to 25, 75 to 90 mph, % of balls        1.8   -0.1   -0.2   -0.7   -0.6   MLB 4.99 ours 4.80
+  ball, launch, 75th                               1.8    1.0    1.0    1.0    0.8   MLB 31.33 ours 32.60
+  hits at 10 to 25, %                              1.7   -0.3   -0.1    0.1    0.1   MLB 64.23 ours 64.36
+  balls at 50 to 91, %                             1.6    0.4    0.4    0.5    0.1   MLB 10.40 ours 10.48
+  balls at 0 to 10, %                             -1.6    0.3    0.5    0.2    0.4   MLB 13.89 ours 14.06
+  hits at 25 to 35, %                             -1.6    0.1   -0.2   -0.0   -0.2   MLB 38.45 ours 38.21
+  balls at 10 to 25, %                            -1.6    0.4    0.2    0.1   -0.3   MLB 22.00 ours 21.84
+  flies 25 to 50, 90 to 100 mph, hits %           -1.3    0.4    0.4    0.3    0.3   MLB 13.44 ours 14.10
+
+NEW since today: 2
+  hits at -20 to 0, %                             -0.3    3.6    3.2    3.8    3.5   MLB 19.53 ours 22.42
+  grounders under 10, 90 to 100 mph, % of balls   -0.5    0.3    0.4    1.1    1.5   MLB 12.21 ours 13.07
+
+STILL OUT, over 1.5: 19
+  grounders pushed 15+ deg, %                     10.5   14.0   14.0   14.5   14.4   MLB 17.06 ours 28.90
+  grounders pulled 15+ deg, %                    -12.3  -13.6  -13.6  -14.0  -13.9   MLB 59.75 ours 34.77
+  flies 25 to 50, 0 to 75 mph, hits %             -8.8   -4.9   -5.1   -5.2   -4.9   MLB 46.73 ours 36.11
+  misses, offspeed high, %                         5.1    7.1    7.7    7.7    7.5   MLB 18.91 ours 36.62
+  misses, breaking balls middle, %                 6.2    4.0    4.2    4.3    4.4   MLB 16.22 ours 22.73
+  misses, offspeed middle, %                       4.4    1.8    1.7    1.7    2.0   MLB 18.41 ours 20.49
+  misses, fastballs low, %                         4.4    4.6    4.1    4.1    4.3   MLB 20.63 ours 23.89
+  grounders under 10, 75 to 90 mph, hits %         3.7    4.0    3.6    3.4    2.7   MLB 16.31 ours 18.66
+  liners 10 to 25, 90 to 100 mph, hits %           3.7    2.1    2.3    2.3    2.3   MLB 55.85 ours 60.74
+  grounders under 10, 90 to 100 mph, hits %        3.5    1.8    1.9    1.7    1.8   MLB 30.31 ours 32.92
+  balls at 35 to 50, %                             3.4    2.3    2.3    2.1    2.0   MLB 11.17 ours 12.06
+  misses, breaking balls high, %                   2.6    3.0    3.2    3.2    2.9   MLB 26.11 ours 32.75
+  hits at 50 to 91, %                             -2.8   -2.2   -2.3   -2.3   -2.3   MLB 1.54 ours 0.51
+  flies 25 to 50, 75 to 90 mph, hits %             2.7    2.5    2.4    2.5    2.5   MLB 6.34 ours 8.38
+  grounders under 10, 0 to 75 mph, % of balls     -2.1   -1.0   -0.4   -3.0   -2.6   MLB 9.97 ours 9.18
+  flies pulled 15+ deg, %                          2.1    2.2    2.3    2.3    2.4   MLB 28.67 ours 34.12
+  liners 10 to 25, 90 to 100 mph, % of balls       1.5    2.6    2.6    2.4    2.2   MLB 6.83 ours 7.93
+  chases, pitcher even, %                         -2.0   -1.9   -2.0   -2.0   -2.1   MLB 25.27 ours 23.38
+  balls at 25 to 35, %                            -1.8   -1.5   -1.7   -1.9   -2.0   MLB 12.61 ours 11.74

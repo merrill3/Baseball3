@@ -14567,3 +14567,30 @@ Method, every expected number and the three stops: `tools/lib/audit/r24-04b22/pl
 
 **Next: 4b21, the build** (`04b21-build.md`, report 505, fresh seeds 497 to 504), rehearsed to the end before anything is built.
 
+
+### 504b. A look at everything from a distance: what is better, and what we did wrong (Dec 25, 2026, Korean time)
+The owner: "I want you to take a wide-view look and check for anything we've done wrong". Tool: `r24arch/wide.py`; results in `r24arch/out/`: `wide-w2.txt`, `seeds-104-106.txt`, `bigtest-w2.txt`.
+
+**What is truly better** (the same three seasons and the same 114 checkpoints for every arm; one real MLB season is itself 2 to 6 out)
+
+| | today's game | `p2c` | `u1` | `v2` | `w2` |
+|---|---|---|---|---|---|
+| Checkpoints out | 58 | 34 | 36 | 33 | 36 |
+| more than 4 times the limit | 14 | 9 | 8 | 6 | 6 |
+| distance past the limit, summed | 133 | 87 | 88 | 69 | 68 |
+| Big test: gates out of 24 | 13 | 5 | not read | 5 | 4 |
+| Big test: guards out of 261 (13 allowed) | 72 | 39 | not read | 38 | 39 |
+
+22 checkpoints that were out by more than 1.5 times are mended since today's game, 2 are new. The engine in `js/` still passes `gametest.js` (checksum 2f46565d) and the page check.
+
+**What we did wrong, the largest first** (every "Now" is Claude's default)
+1. **Direction was left to near the end of contact, and it is the biggest gap there is.** Grounders pulled 15+ degrees: 35 %, MLB 60 (14 times the limit; the next is off-speed missed high, 7.5). Doubles, hits on grounders, flies and a steep swing's worth wait on it, and 4b22 stopped against it. The reason for Velocity first (late swings go the other way, 496v) was thin. **Now: 4b21, then 4b15 with 4b18, then 4b20.** Split in two at least: measured first, then built.
+2. **Our three trial seasons mislead.** 104 to 106 read BABIP about .003 low in nearly every arm, and today's engine's doubles .036 low (2.2 errors, against 57 other seasons). Trials looked safe there and came out higher on fresh seasons. **Now: trial settings play 489 to 496, in pairs with `w2`;** 104 to 106 only side by side, never as a level. Told to 4b21's session. The gates don't move.
+3. **Since `p2c` the count of misses is flat** (34, 36, 33, 36), though the far ones shrank by a fifth. Each step mended its own cause and pushed small things out elsewhere. **Now: every step's ruling opens with this table;** if 4b21 and direction don't bring checkpoints and guards out both under 25, we stop and look again before Velocity.
+4. **The big test was only going to be read at the end.** `w2` has 39 guards out where 13 may be. Most belong to 4b21 (by pitch type) or direction (sides fouled, double plays), the rest to 4b10, 4d and 4c. **Now: it is rehearsed after every step.**
+5. **Nobody has played any of this.** `js/` still holds 4b8's engine; `main` is from Dec 14. No number says whether it is fun. **Proposed: once the contact build is in, the owner plays a few games before part 2 starts.**
+6. **The trial engine is about a quarter slower** (200 games: 4.8 s, today's 3.9; hooks and all). Known since 498 and put off; at most 10 % is allowed. **Now: winning it back is its own task in the build's brief.**
+7. **154 fitted numbers; `p2c` had 112.** More numbers fit the past better by themselves. **Now: every step that adds numbers tests them on MLB years they weren't fitted to,** as 4b21 does, and at the build a number that moves nothing past its error goes out.
+8. **The architect's own planning.** Several briefs had a wrong lever or a gate that couldn't be met there (4b8, 4b9, 4b14, 4b22 twice). Trying the lever on real seasons before a brief goes out caught the last ones; that stays.
+
+**Found on the way:** 4b21's session hit the 5-hour usage limit at 09:07 UTC and stood still for an hour; nothing was lost, woken at 10:13. **Now: no commit for 40 minutes means the architect looks at the session.**
