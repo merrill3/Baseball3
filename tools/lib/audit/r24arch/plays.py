@@ -1,0 +1,12 @@
+# MLB 2025, every ball in play by its written description: who covers first, how often the pitcher fields, long chains (rundowns) (state.md 506h).   python3 -I plays.py 'bip-*.csv'
+import pandas as pd,glob,sys,re
+d=pd.concat([pd.read_csv(f,usecols=['game_pk','events','des','hit_location','bb_type','on_1b','on_2b','on_3b','stand','launch_speed','at_bat_number']) for f in sorted(glob.glob(sys.argv[1]))]).drop_duplicates(['game_pk','at_bat_number']); G=d.game_pk.nunique()*2; d['des']=d.des.fillna('')
+P={'pitcher':'P','catcher':'C','first baseman':'1B','second baseman':'2B','third baseman':'3B','shortstop':'SS','left fielder':'LF','center fielder':'CF','right fielder':'RF'}; K=re.compile('|'.join(P))
+print(len(d),'balls in play,',G,'team-games'); g=d[(d.bb_type=='ground_ball')&~d.des.str.contains('bunt')]; L=g.hit_location.map({1:'P',2:'C',3:'1B',4:'2B',5:'3B',6:'SS'}); i=g[L.notna()]; L=L.dropna()
+print('infield grounders a team-game %.2f'%(len(i)/G),(100*L.value_counts(normalize=True)).round(1).to_dict()); print('singles on them, %:',{k:round(100*(i[L==k].events=='single').mean(),1) for k in P.values() if (L==k).any()})
+f=i[L=='1B']; first=f.des.str.split(r'\. ',n=1,regex=True).str[0]; c=first.map(lambda s:[P[x] for x in K.findall(s)]); o=c[f.events.eq('field_out')&c.map(lambda x:x[:1]==['1B'])]
+print('first baseman fields, batter out at first:',len(o),{k:'%.1f%%'%(100*v) for k,v in o.map(lambda x:'himself' if len(x)==1 else 'to '+x[1] if len(x)==2 else 'longer').value_counts(normalize=True).items()},'| to a cover a team-game %.3f'%((o.map(len)>1).sum()/G))
+p=i[L=='P']; print('pitcher fields: outs %.0f%%, singles %.0f%%, errors %.0f%%'%tuple(100*p.events.isin(e).mean() for e in(['field_out','force_out','fielders_choice_out','grounded_into_double_play'],['single'],['field_error'])))
+S=d.des.map(lambda s:[[P[x] for x in K.findall(q)] for q in re.split(r'\. +',s)]); long=S.map(lambda q:max((len(x) if len(x)>1 else 0) for x in q)); rep=S.map(lambda q:any(len(x)!=len(set(x)) for x in q))
+r=d[rep]; print('a fielder touches the ball twice on one out: %d, one in %.0f team-games; chains of 4 or more %d'%(len(r),G/max(len(r),1),(long>=4).sum())); [print('   ',s[:230]) for s in r.des.sample(5,random_state=1)]
+t=d[d.des.str.contains('throwing error',case=False)]; print('throwing errors on balls in play a team-game %.3f; all errors %.3f'%(len(t)/G,d.des.str.contains(' error',case=False).sum()/G)); print(t.des.sample(3,random_state=2).str[:230].tolist())

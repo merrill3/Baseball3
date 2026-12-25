@@ -1,0 +1,22 @@
+2024 | all grounders: pulled 60%, other way 17%, ratio 3.5; hits 0.208 pulled, 0.335 middle, 0.374 other way
+      under 75 mph: pulled 55%, other way 24%, ratio 2.3; hits 0.127 pulled, 0.090 middle, 0.228 other way
+2025 | all grounders: pulled 59%, other way 17%, ratio 3.4; hits 0.209 pulled, 0.342 middle, 0.367 other way
+      under 75 mph: pulled 56%, other way 24%, ratio 2.3; hits 0.129 pulled, 0.097 middle, 0.215 other way
+2026 | all grounders: pulled 60%, other way 17%, ratio 3.6; hits 0.205 pulled, 0.340 middle, 0.382 other way
+      under 75 mph: pulled 56%, other way 24%, ratio 2.3; hits 0.127 pulled, 0.090 middle, 0.240 other way
+MLB | all grounders: pulled 60%, other way 17%, ratio 3.5; hits 0.207 pulled, 0.339 middle, 0.374 other way
+      under 75 mph: pulled 56%, other way 24%, ratio 2.3; hits 0.127 pulled, 0.092 middle, 0.228 other way
+ours | all grounders: pulled 34%, other way 30%, ratio 1.2; hits 0.223 pulled, 0.244 middle, 0.397 other way
+      under 75 mph: pulled 52%, other way 16%, ratio 3.2; hits 0.141 pulled, 0.146 middle, 0.166 other way
+MLB grounders by where the ball is met, deepest fifth to farthest out front: exit speed, share of the most, pull
+   0 17 in  86.7 mph  0.88  -9.5 deg
+   1 24 in  88.5 mph  0.87  +10.7 deg
+   2 28 in  90.3 mph  0.88  +21.6 deg
+   3 33 in  90.3 mph  0.87  +28.2 deg
+   4 41 in  81.4 mph  0.77  +27.1 deg
+MLB, pull by how squarely it was hit (columns: share of the most under .5, .5-.7, .7-.85, .85+), inside, middle, away, each at the same depth (middle three fifths)
+   inside .4 ft+ +10.1 (1076)  +19.3 (5746)  +22.1 (8638)  +23.9 (10396) | depth held:  +34.0  +31.8  +31.3  +27.9
+   middle -8.8 (1175)  +21.2 (7980)  +24.4 (19555)  +15.1 (47596) | depth held:  +41.4  +32.5  +28.2  +19.8
+   away .4 ft+ +2.0 (921)  +11.7 (11248)  +16.1 (14442)  +2.6 (20808) | depth held:  +16.0  +13.9  +17.5  +11.6
+of grounders under 75 mph, share met in each fifth, bat speed: 21% (65 mph) 17% (68 mph) 14% (69 mph) 14% (70 mph) 34% (71 mph)
+how soft (under 75 mph) by fifth:  22% 18% 15% 15% 36% | and pull of the soft ones  +1 +19 +23 +20 +12 | of the rest  -12 +9 +21 +30 +36

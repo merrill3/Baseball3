@@ -1,0 +1,13 @@
+124899 balls in play, 4860 team-games
+infield grounders a team-game 8.84 {'SS': 27.2, '2B': 25.9, '3B': 23.1, '1B': 14.6, 'P': 8.3, 'C': 0.9}
+singles on them, %: {'P': np.float64(13.2), 'C': np.float64(10.4), '1B': np.float64(4.7), '2B': np.float64(6.4), '3B': np.float64(11.8), 'SS': np.float64(8.8)}
+first baseman fields, batter out at first: 5023 {'himself': '61.4%', 'to P': '38.3%', 'longer': '0.3%', 'to 2B': '0.1%'} | to a cover a team-game 0.399
+pitcher fields: outs 83%, singles 13%, errors 2%
+a fielder touches the ball twice on one out: 126, one in 39 team-games; chains of 4 or more 63
+    Vladimir Guerrero Jr. grounds into a double play, first baseman Bob Seymour to second baseman Brandon Lowe to first baseman Bob Seymour. Nathan Lukes out at 2nd. Vladimir Guerrero Jr. out at 1st.
+    Jeff McNeil grounds into a double play, first baseman Freddie Freeman to shortstop Mookie Betts to first baseman Freddie Freeman. Pete Alonso out at 2nd. Jeff McNeil out at 1st.
+    Nick Gonzales grounds into a double play, first baseman Ezequiel Duran to shortstop Corey Seager to first baseman Ezequiel Duran. Spencer Horwitz out at 2nd. Nick Gonzales out at 1st.
+    Austin Wells grounds out, first baseman Bryce Harper to second baseman Bryson Stott to first baseman Bryce Harper.
+    Riley Greene grounds into a double play, first baseman Mickey Gasper to shortstop Ryan Fitzgerald to first baseman Mickey Gasper. Kerry Carpenter out at 2nd. Riley Greene out at 1st.
+throwing errors on balls in play a team-game 0.195; all errors 0.408
+['Jorge Alfaro doubles (2) on a sharp line drive to left fielder Brandon Nimmo. Daylen Lile scores. Throwing error by shortstop Francisco Lindor.', 'CJ Abrams singles on a ground ball to second baseman Colt Keith. CJ Abrams to 2nd. CJ Abrams advances to 2nd, on a throwing error by second baseman Colt Keith.', "Christian Walker reaches on a fielder's choice. Jose Altuve scores. Isaac Paredes to 2nd. Throwing error by pitcher Tobias Myers."]
