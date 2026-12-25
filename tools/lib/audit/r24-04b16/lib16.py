@@ -12,7 +12,7 @@ def load(src, cols, yrs=None):
     L = []; a, b = map(int, yrs.split('-')) if yrs else (0, 9999)
     for y in (MLB if src == 'mlb' else OURS):
         if not a <= y <= b: continue
-        d = pd.read_parquet(f'{T}/{"mlb" if src == "mlb" else "our"}{y}.parquet', columns=sorted(set(cols + ['half', 'swing'])))
+        d = pd.read_parquet(f'{T}/{src}{y}.parquet', columns=sorted(set(cols + ['half', 'swing'])))
         d['y'] = y; L.append(d)
     d = pd.concat(L, ignore_index=True)
     if src != 'mlb': # the three seasons are three leagues: ids kept apart

@@ -1,0 +1,8 @@
+== mlb pitcher: skill 2.05, holes 3.11 points of misses, 2010 seasons
+   steady a year apart 0.85
+   share of the holes, one after the other: height 47 %, type 26 %, height differs by type 10 %, side 5 %, side differs by type 3 %, side differs by height 3 %, middle 1 %
+   share of the holes, one after the other: type 52 %, height 20 %
+   by season: 2021 3.29, 2022 3.19, 2023 3.08, 2024 3.19, 2025 2.98, 2026 2.82
+   on the logit scale: skill 0.133, holes 0.201, ratio 1.51; leans [1.02 0.88 1.03 1.01 1.04 0.89 0.59 0.57 0.72 1.01 1.08 1.19]
+   opposite hand only: holes 3.43, height 39 %
+   same hand only: holes 2.94, height 43 %
