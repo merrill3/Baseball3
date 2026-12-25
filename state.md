@@ -14611,3 +14611,14 @@ Beside 504c's list (leaders and last places, spreads, no-hitters, blowouts, stre
 7. **Real or fake:** nameless stat lines, half MLB's and half ours; the owner picks the fakes.
 
 **When:** 1 to 5 and 7 at the contact build, at 7c and at R's end; 6 only at R's end, since aging and clubs aren't finished before. MLB can't answer 1: whatever it finds goes to the owner if the fix isn't plain (rule 7b).
+
+### 504e. 4b21 asks before it plays: misses by height against strikeouts (Dec 25, 2026, Korean time)
+The session wrote before any season: mending misses by height uncovers that strikeouts were right partly by a fault (swings miss too often with two strikes, and that hides too few called third strikes). Its halfway point (`n8`, `n9`): misses by height about 1.23 (gate 1.3; `w2` 2.9), strikeouts about .3 lower.
+
+**Where the missing called third strikes are** (`r24arch/looking.py`, `lookrings.py`, `out/looking-w2.txt`; on each batter's own zone, `w2` on 104 to 106): ours 4.72 % of batters, MLB 2025 5.15. The umpire .11, places thrown .16, takes .13, pitches seen .04. One clear spot: **with two strikes, just inside the zone's edge, ours calls 68 of 100 takes, MLB 73 to 77.** So 491 holds: the umpire is a part, not the cause.
+
+**Ruled** (Claude's defaults):
+1. **The right misses win.** All strikeouts are recorded in this step and owned by **4b20** with the umpire's edge; both come before the big test, whose floor is 21.90 (the older 22.0 is dropped). Strikeouts swinging stay a gate. Stop at .45 under `w2`.
+2. **The level is read as `w2`'s 20 seasons (22.22) plus the paired change,** not from eight seasons alone.
+3. **The three all-strikeouts lines count as one** in the pitch lines; 8 stays. The plain count is printed beside it. 🚩 This loosens a gate, before any season was played.
+4. **My mistake:** the brief's gates were looser than the big test's: misses by height 1.3 against 1.15, four-seamers at the bottom 12.0 against 11.04. From now on a brief's gate is never looser than the big test's, or says who closes the rest. Here: 4b20, after direction.
