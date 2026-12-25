@@ -15432,3 +15432,20 @@ Gemini's suggestion (brought by the owner): split MLB's play descriptions by fie
 - **Balls through** are 3 to 9 too few within 4 degrees and 8 too many at 8 to 10. Letting spots vary by 12 ft overshoots near a fielder (24 to 28), so if spots vary more, it is by less than that.
 - *Not separated:* a play knocked down and one simply beaten out by the runner; deflections off the pitcher.
 **Ruled** (Claude's default): 4b18b tries a chance to reach but not hold that grows with the ball's speed, sized to this table, **before** any wider spots.
+
+### 507e. High curves' pop-ups are one end of a wider fault: our launch angle follows the ball's height too steeply (the architect, Dec 25, 2026)
+The owner asked for a question for Gemini on high curves; this came out of measuring for it. `n11`, 104 to 106, beside MLB (`r24arch/highcurve.py`, `heightslope.py`). Balls in play, 1.5 to 3.6 ft.
+
+| Launch angle, degrees a foot of height | Curve | Sweeper | Slider | Cutter | Sinker | Changeup | Splitter | Four-seamer |
+|---|---|---|---|---|---|---|---|---|
+| MLB | 6.8 | 9.1 | 11.6 | 10.4 | 12.5 | 9.4 | 8.7 | 9.8 |
+| ours | **33.3** | 22.0 | 22.6 | 21.1 | 21.9 | 16.1 | 15.8 | 15.1 |
+| MLB, 95+ mph; under 80 mph | 5.8; 9.4 | 6.7; 8.7 | 7.9; 15.4 | 7.9; 15.1 | 9.5; 22.2 | 7.5; 5.6 | 6.8; 10.1 | 7.2; 14.8 |
+| ours, 95+; under 80 | 19.9; 45.1 | 10.6; 39.9 | 10.9; 39.8 | 9.8; 40.4 | 10.6; 41.9 | 8.5; 26.6 | 8.2; 24.2 | 8.8; 25.7 |
+
+- **It corrects 506e part 1:** not only pop-ups. High curves (3.2 to 3.6 ft) are hit into the ground 4 % of the time (MLB 24) and popped up 36 % (10); low ones (1.5 to 2 ft) the other way, 55 % into the ground (MLB 34). Every type shares it; curves are worst. Within the same hitters MLB's slope is the same (7.0 on curves).
+- **Best-hit balls are nearly right but for curves; mishits are 2 to 5 times too steep.** In MLB a mishit on a high ball can go over or under it; ours goes under.
+- **Which rule** (*read from the code, not yet switched off to prove it*): `SWING.meet.height` passes the bat under a high ball and over a low one (1.18 in a foot), and `near.slope` adds 1.08 on curves, the most of any type. 4b21 fitted both to **misses** by height. So one number is made to do misses and launch, and can't do both.
+- **Also ours, not MLB's, on curves of 2.9 to 3.2 ft:** swings 56 % (34), at 3.2 to 3.6 ft 46 % (20); the bat stays at 72 mph (69).
+- **MLB's swings do change with height:** on curves from 1.5 to 3.6 ft the tilt goes 34 to 27 degrees, the attack angle 16 to 6, the contact point 40 to 28 in out front, and whiffs' miss distance 2.7 to 1.1 in.
+**Ruled** (Claude's default): 4b15c opens here. It proves the cause by turning `near.slope` and `meet.height` down, then looks for what makes misses by height without steering launch. The big test gets launch by height and type as a line.
