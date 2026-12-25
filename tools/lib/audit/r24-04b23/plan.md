@@ -10,3 +10,20 @@
 - **Fastballs differ only because the pitch is nearer the body and met less far out,** as the brief asks.
 - The place: 36.3 + .63 x (depth - 30) - 9.5 x feet inside - .8 x feet above 2.4, left spread 6.0 in (`curve.py`). The same within .07 an inch for each kind.
 - **Our depths are already MLB's in inches, type by type** (middles within 1 in, `depths.py`). So nothing about what hitters expect is needed.
+
+## Part 2, what the build needed beyond the place (all measured on MLB's balls)
+- **A low or inside pitch is met farther out front:** MLB 4 to 7 in for each foot lower, 2 to 5 for each foot farther inside (all swings); ours 0. So our far tenth held high pitches, which we loft, and MLB's holds low ones (`cells.py`).
+- **At the bat's end the ball stops following the bat:** its direction keeps .96, .78, .49, .20, -.03 of what the bat tells at 40, 44, 48, 52 and 56 in. The same curve, middle and width as the exit speed lost there (`yield.py`).
+- **Past about 42 in out front the bat has begun to climb over the ball,** at any place along it (`own.py`'s last lines).
+
+## Arm a1 (fit h1), told before playing (`sim23.py`, on h2's swings of 901 and 902)
+| | h2 told | h2 played | a1 told | I expect played |
+|---|---|---|---|---|
+| Depth gates out, of 90 | 27 | | 10 | 10 to 18 |
+| MLB's hitters on our balls (MLB 32.44) | 30.67 | 31.04 | 31.96 | 32.2 |
+| Homers | 4.42 in 100 | 1.159 a game | 4.54 | 1.15 |
+| Doubles | 4.91 | 1.416 | 5.41 | 1.52 |
+| Triples | .46 | .142 | .46 | .14 |
+| Fouls, % of balls hit | 53.1 | | 54.6 | 54.5 |
+| Hits on grounders | | .2634 | | .262 (not told) |
+| Launch bands, most off | 1.2 | | 1.1 | 1.2: out |
