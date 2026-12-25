@@ -1,0 +1,46 @@
+# Where balls land, packet A: method and predictions, written before any count or game of mine
+
+*Dec 25, 2026 (UTC). Brief: `docs/overhaul/r24/04b13-landing.md`. Known to me when I wrote this: `state.md` 211 to 216, 398, 496 to 496b with their stored outputs (`ball/out/bands-k4.txt`, `classes.txt`, `choppers.txt`, `choptrace.txt`), `js/core/ball.js` and `BALL` in `tune.js`. No MLB pitch counted, no game played by me.*
+
+## 1. Two questions kept apart
+For each launch band: hits less MLB's = **the balls** (how many, how hard, which way: ours priced at MLB's own rate for a ball of that speed, launch and direction) + **the field** (what our air, ground and fielders make of a ball MLB hit).
+- **The field** is read by sending MLB's own balls through our flight and fielding (`tools/replay.js`'s way: every ball of 2024 to 2026 with its speed, launch, direction and side; Denver out, bases empty, average fielders, the same random numbers for each setting). Limits: bases empty, no carry draw unless I give it one, and direction from the hit's own spot on the field.
+- **The balls** are read from `k4`'s and today's replayed seasons (seeds already played: today 116 to 119, `k4` 116 to 119; not counted as new).
+- Bunts out. Hits, singles, doubles, triples, homers, errors by 12 launch bands and by exit speed.
+
+## 2. Causes I will test, each a thing on the field, not a class
+| | Cause (*hypotheses, from reading the code*) | Lever |
+|---|---|---|
+| a | **A hop can be fielded only at 3.5 ft or lower.** An infielder gloves one at the chest or over the head, though the same fielder catches a liner at 8.3 ft. So a chopper must come down before anyone may touch it: it is fielded late, or goes over | `BALL.fieldHeight` |
+| b | The ball comes up too high off the ground, and just as much from a hard blow as from a soft one | `BALL.bounceUp`; a share that falls with the blow's speed |
+| c | The throw on the run costs too much under 60 mph | `onRun`, `onRunCap` |
+| d | **The ball's path is read ten times a second.** A liner goes 14 ft between two looks, so one hit past a glove's reach can slip between them | `BALL.sample` |
+| e | Every fielder gets the same perfect jump on every ball, so flies near the edge are all caught or all lost; MLB's jumps differ from ball to ball | a spread of the jump, ball by ball |
+| f | High flies leave too hard and hang too long | the ball's `offUnder`; the flight |
+| g | Pop-ups: two fielders under one ball always agree, and wind never takes it | read where MLB's fall first, then say if a cause exists |
+| h | Liners: caught too seldom low and short (d), and too often fall in front of or behind outfielders | outfielders' spots, `POS` read, `ofDeep` |
+| i | **The missing liners** went to both ends: our launch spreads too wide around its middle (choppers +1.3 points, 35 to 55 degrees +2.8) | launch per inch off centre (`SWING`), the mean kept |
+
+## 3. The point
+Each lever alone on the replay, then the few that are causes, fitted together by arithmetic on all bands, doubles, triples and errors; then the swing's launch spread by arithmetic on `k4`'s recorded balls; then paired games (600 to 1,500) for runs, double plays, ratings' worth. The game's own balls are checked in games before any season. Seasons only on 104 to 127, 12 at most, two settings, after the gates are ruled.
+
+**Noise for the gates:** seasons apart from one another (`k4` 12, today 24 stored) for BABIP, homers, runs, doubles, triples, errors; for hits by class between seasons, with MLB's own year-to-year spread beside it.
+
+## 4. Shares or BABIP? My answer before counting
+MLB's hits a ball are .321 with homers in, and MLB's own shares and rates must give MLB's own BABIP (near .290). So if the liners come back, BABIP ends about .289 to .291, inside. If they don't, it ends near .282, outside. **Hence lever i is needed, not optional.**
+
+## 5. Predictions
+| | Odds |
+|---|---|
+| MLB's own choppers (under -20) sent through our field are hits 24 % or more: the field, not the balls | 85 % |
+| Lever a (hops fielded higher) takes them halfway to MLB or more by itself | 65 % |
+| Lever a leaves hits from -5 to 25 degrees within .005 | 70 % |
+| Lever d (a finer path) moves short liners' hits by .03 or more | 55 % |
+| Flies' missing hits are more the field's than the balls' (outside homers) | 70 % |
+| Lever e gives flies half their missing hits | 50 % |
+| Pop-ups: most of MLB's 1.5 % are soft and shallow (under 200 ft), and a spread of jumps gives less than half | 65 % |
+| Narrowing launch brings a point or more of liners with every launch line of the rule still in | 50 % |
+| Sinkers' run value inside 0.35 once choppers are at 17 % or less | 70 % |
+| Doubles end no farther from MLB than today | 45 % |
+| One joint point meets every gate by arithmetic | 40 % |
+| It holds in play | 25 % |
