@@ -1,0 +1,4 @@
+r17 {"BALL.rollDecel":17}
+r21 {"BALL.rollDecel":21}
+o10 {"BALL.spot":{"of":10,"inf":7.5}}
+t20 {"BALL.dareBat3":-0.2}

@@ -17,3 +17,13 @@
 **Expected** with about .13 of the hard ones not handled, hits in 1,000 at 95+ mph by degrees from the nearest fielder: 230, 280, 370, 490, 605, 740 (MLB 231, 287, 404, 479, 545, 672). So near and middle right (75 %), and far ones .06 too many (70 %): what is left there is range or dives.
 Infield hits at 95+ about .055 (70 %). All grounders +.03 before `onRun` is lowered (65 %).
 **`onRun`:** .010 to .014 puts 60 to 85 mph right (70 %); under 60 mph stays .03 to .06 too high (65 %).
+
+## The outfield test (written before running; bases empty, on `arms/g3.json`)
+Read first: our outfielders already meet a grounder at the earliest point they can, so choosing where to cut it off can't bring pick-ups in. What is left: a ball too fast in the grass, or spots that vary too much (17 ft; MLB 8 to 11).
+- **`rollDecel` 13 to 17 and 21** (possible now that a ball that stops in the infield is played): pick-ups in by about 7 and 13 ft (65 %), doubles off grounders 15 to 13 and 11 in 1,000 balls (60 %), slow grounders within .02 of before (70 %), hard ones within .01 (75 %).
+- **Spots at 10 ft instead of 17:** pick-ups in by under 5 ft (60 %), fewer doubles off grounders in the gaps (55 %), triples down by a third or more (75 %), hits on flies and liners down (60 %).
+- **`dareBat3` .18 to -.20:** triples up by half (65 %), doubles down by as many (80 %).
+**Read** (`out/of1.txt`): slower grass did all I expected (17: 11.8 doubles off grounders, MLB 11.4; pick-ups in by 1 to 23 ft); spots at 10 ft leave almost no triples (.3), so 17 stays, a patch; `dareBat3` gives +2.2 triples in 1,000.
+
+## The arm `g4` (written before playing): `g3` with `rollDecel` 17, `hot` .22 (pays back the hits the grass takes) and `dareBat3` -.10
+Expected, a team-game: doubles 1.62 (70 % inside the gate), triples .135 (60 % inside), homers 1.16 (85 %); hits on grounders .266 (75 % inside), every band within .04 (80 %); doubles by line 25, 30, 9.3 (each within 15 % of the gate's old-home numbers: 80 %); strikeouts within .3 of `r11` (90 %).

@@ -1,0 +1,34 @@
+hits in 1,000 grounders by speed 20-60-75-85-95-100-105+, all
+  MLB        166    112    140    235    336    424    505    265
+  g3         157    106    133    244    345    412    486    266
+  infield hits alone
+  MLB        161     89     69     60     59     60     52     71
+  g3         157     99     58     47     49     49     49     67
+hits by degrees from the nearest spot 0-2-4-6-8-10+, 60 to 75 mph
+  MLB         82     89    102    114    127    234
+  g3          78     78     89     94     96    280
+hits by degrees from the nearest spot 0-2-4-6-8-10+, 75 to 95 mph
+  MLB        106    129    181    220    269    474
+  g3         100    120    157    213    301    505
+hits by degrees from the nearest spot 0-2-4-6-8-10+, 95 to 130 mph
+  MLB        231    287    404    479    545    672
+  g3         201    259    345    474    591    739
+by side: other 45-30-15-5, middle, 5-15-30-45 pulled
+  MLB        514    364    163    401    315    184    242
+  g3         611    460    179    249    330    177    238
+grounders infielders reached, % by SS 2B 3B 1B P C
+  MLB       26.9   25.8   22.9   15.4    8.4    0.7
+  g3        23.3   20.9   25.0   15.1   12.8    2.8
+outfield pick-ups of grounders 85+: median feet, other line to pull line
+  MLB        251    247    251    267    262    256    247    268
+  g3        nan    nan    nan    nan    nan    nan    nan    nan 
+   % of them doubles or triples
+  MLB       45.1    1.5    3.3    1.8    2.8    5.2    1.8   66.9
+  g3        33.2    1.5   13.9    3.5   12.0   20.2    2.7   58.4
+doubles in 1,000 balls: pull line, middle, other line, all; triples; of doubles, grounders, liners, flies; homers
+  MLB       25.9   27.1   10.2   63.2    5.5   11.4   41.1   10.8   45.5
+  g3        26.2   32.1    9.7   68.0    3.7   15.9   43.8    8.2   44.4
+errors in 1,000 grounders; infield hits in 1,000 balls; a team-game
+  MLB       17.2   38.9
+  g3        17.3   39.7
+   ['MLB 0.969', 'g3 1.041']
