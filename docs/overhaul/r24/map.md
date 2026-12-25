@@ -8,7 +8,7 @@
 ## The rest of R on one page (Dec 25, 2026; the rows below have the details)
 | Part | Steps, in order | In plain words |
 |---|---|---|
-| **1. Contact** (now) | 4b22, 4b21 (done) · 4b15 measured (506) · 4b18 measured (507) · 4b18b fielders measured (508) · **4b15c** balls met off the centre (509, now) · 4b15d weak grounders' direction (510) · 4b15 and 4b18 built together · 4b20 · the big test · the build | steep swings, pitch types, which way the ball goes, Velocity; then all of it into the game at once |
+| **1. Contact** (now) | 4b22, 4b21 (done) · 4b15 measured (506) · 4b18 measured (507) · 4b18b fielders measured (508) · 4b15c balls met off the centre measured (509) · **4b15d** direction from MLB's own bats, weak grounders with it (510, now) · 4b15 and 4b18 built together · 4b20 · the big test · the build | steep swings, pitch types, which way the ball goes, Velocity; then all of it into the game at once |
 | **2. Places and home** | 4b10 · 4c · 4d | inside pitches, left against right, the home edge |
 | **3. Pitches** | 5 and 6 · 7 · 7b · 7c | hanging pitches, movement's last try, spin efficiency, a whole-league check |
 | **4. Adjusting and mind games** | 8 · 9 · 10 · **10b · 10c** | players change; hitters guess; pitchers throw to weak spots |
@@ -224,6 +224,9 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | **The pitcher never covers first** unless two others are busy; the second baseman gets there late 89 % of the time: whoever arrives first should cover | 506g | the joint build |
 | **Exit speed, launch and spin from one collision** in place of a percentage; curves' patch hides offsets that are too wide | 506g | 4b15c opens with it |
 | **Outfielders pick grounders up 20 to 75 ft too deep** (doubles 1.78, triples .101 on `f3`); infielders too sure on hard grounders, and pay too much for throwing on the run on slow ones | 507, 507a, 508 | mended on `g7` (doubles 1.61, triples .142); pick-ups still 0 to 24 ft deep; 17 ft spots and `dareBat3` part patches: **the joint build** |
+| **Swings by height:** slow pitches swung at too often up, too rarely down (6.4 points off; high curves 46 %, MLB 20) | 509 part 6, 509a | **4b20b**, a step of its own beside 4b20 |
+| **Exit speed by type** needs eight patches (`near.loss`); MLB's sideways movers lose 1 to 3 mph past pitch speed, bat speed, launch and depth | 509a | 4b20, after Gemini's answer |
+| **Launch by height,** cutters 15.9 a foot (MLB 10.4), four-seamers 13.7 (9.8) | 509 | read again at the big test |
 | **Hits on flies** .238 (floor .2483), in no step | 508, 508a | the joint build, read after 4b15c |
 | **Game time** +51 % on `g7`, most of it the ball's flight; the build aims at 25 %, never over 50 | 508a | the build's speed task |
 | **Hands should move how often a hard grounder is held** (`BALL.hot`) | 508 | step 11 |

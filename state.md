@@ -15663,3 +15663,26 @@ Off high curves we make 4.1 times MLB's 50+ balls: swings x2.4 (61 % of it), lau
 `lever15c.py` (on a copy of `g7`), `mk15c.py` (arm from a fit), `sim15c.py` (the rule by arithmetic, 15 s a fit), `play.sh`, `score15c.py` (this step's gates), `top15c.py`, `dirlift.py`, `fairtype.py`, `evtype.py`, `homers15c.py`, `spin15c.py`, `highswing.py`, `swingshift.py`, `count15c.py`. Arms in `arms/`, results in `out/`, expected numbers before each play in `plan.md`.
 
 **Prompt for the next session (4b15d, once you have ruled):** "Read `state.md` 509 and the architect's ruling under it, then do 4b15d: which way balls go off the bat, weak grounders first (report 510). Start from `tools/lib/audit/r24-04b15c/arms/d0.json` with `lever15c.py` on a copy of `g7`. Refit directions whole on MLB's direction by launch and exit speed, then fouls, infield and drag in 508's order. Loose leagues 901 and up; nothing in `js/`. If homers can't come back to 1.104, say so early."
+
+### 509a. The architect on 509: keep the collision, and take direction from MLB's own bats (Dec 25, 2026)
+**Checked:** the merge brings no `js/` change; the numbers in part 1 against the session's tables. A replay of `d0` on 905 is under way beside this.
+**Ruled** (Claude's defaults):
+1. **`d0` is the start for 4b15d; `g7` stays the best arm.** If 4b15d can't bring homers, doubles, strikeouts and grounders back, the joint build takes `g7`'s contact.
+2. **`c1` isn't used.** Better lines on directions we know are wrong is what the owner warned of (canceling errors).
+3. **My order in the brief was wrong.** I had `sprayTop` set on *fair* balls' averages. The foul lines cut that table, so it reads too small, and 0 is too low. See below.
+4. **Swings by height are a step of their own, 4b20b,** in 4b20's place in the order, after the joint build: 6.4 points off MLB by height, high curves swung at 46 % (MLB 20).
+5. `r24arch/offset.py`'s wrap at glancing hits is my fault; its spreads aren't to be used. `coll.py` replaces it.
+
+**New, measured by the architect** (`r24arch/batdir.py`, `out/batdir.txt`; 118,000 fair balls of 2025; fitted on half, told on the other half): Savant gives where the bat points at contact. A bell whose centre is A + B times that direction, *before the foul lines cut it*, tells the fair balls' five percentiles within 1 to 6 degrees:
+
+| Launch less the bat's angle | -40 to -25 | -25 to -15 | -15 to -5 | -5 to 5 | 5 to 15 | 15 to 25 | 25 to 40 |
+|---|---|---|---|---|---|---|---|
+| Centre, bat straight (A, degrees to the pull side) | 35 | 26 | 22 | 17 | 8 | -2 | -15 |
+| A degree of bat direction (B) | 1.1 | 1.25 | 1.5 | 1.7 | 1.8 | 1.9 | 2.2 |
+| Spread | 21 | 16 | 14 | 13 | 12 | 13 | 17 |
+| Share kept fair by the lines | .66 | .82 | .86 | .90 | .94 | .93 | .84 |
+
+- **Topped balls do go on turning to the pull side,** about .55 a degree; balls hit under turn the other way by about 1.0. The levelling in the fair table is the lines' doing. The shares kept agree with 509's .64 to .79 for badly topped ones, which this didn't use.
+- Past -40 and +40 the fit leans on the cut and isn't to be trusted (spread 40 and 28).
+- The bat points 1.28 degrees more to the pull side an inch further out front, spread 7.0 besides.
+- **Exit speed by type** (`out/bytype.txt`): bats are as fast on every type (70.8 to 72.2 mph). At equal launch, bat speed and depth, sinkers, cutters, sweepers, changeups and splitters still come off 2.8 to 3.6 mph slower than four-seamers; pitch speed alone explains .1 to 2.5. Curves need nothing more (-2.1, pitch speed -3.0). *Guess:* pitches that move sideways are met off the sweet spot along the bat. Asked of Gemini.
