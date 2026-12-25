@@ -2,9 +2,9 @@
 from fit15 import *; from scipy.special import ndtr; import time
 KEY.extend('SCVA'); START.update(S=0,C=45,V=0,Z=0,A=0)
 def mean(d,q,cap):
-    la=d['la0']-14.85-3.35*d['path']; w=1-q['W']*np.clip((10-la-14.85)/40,0,1); return q['c']+w*(q['D']*np.clip(d['depth']-30,-q['K'],q['K'])+q['I']*d['inn'])+q['Z']*(d['z']-2.55)-q['L']*np.clip(la,-cap[0],cap[1])+q['E']*(d['ev']-88)/10+q['P']*d['path']-q['M']*np.maximum(0,(75-d['ev'])/10)-q['S']*np.clip(d['lift'],-q['C'],q['C'])+q['V']*(d['v']-90), q['N']*(q['B']+(1-q['B'])*np.minimum(1,np.abs(d['u'])))*d['own']
+    la=d['la0']-14.85-3.35*d['path']; w=1-q['W']*np.clip((10-la-14.85)/40,0,1); return q['c']+w*(q['D']*np.clip(d['depth']-30,-q['K'],q['K'])+q['I']*d['inn'])+q['Z']*(d['z']-2.55)-q['L']*np.clip(la,-cap[0],cap[1])+q['E']*(d['ev']-88)/10+q['P']*d['path']-q['M']*np.maximum(0,(75-d['ev'])/10)-q['S']*np.clip(d['lift'],-q['C'],q['C'])*np.where(d['lift']<0,1+q['A'],1)+q['V']*(d['v']-90), q['N']*(q['B']+(1-q['B'])*np.minimum(1,np.abs(d['u'])))*d['own']
 def prep(d): C=cells(d); H=hard(d); return {k:d[k].values.astype(float) for k in 'la0 path depth inn z ev u own lift v'.split()},C,H
-REF=None; RW=float(os.environ.get('RW','2'))
+EW=float(os.environ.get('EW','0')); EVT=np.array([90.6,89.1,87.8,87.3,85.6,87.3,85.9,86.6]); REF=None; RW=float(os.environ.get('RW','2'))
 def shr(c,w,m): ok=c>=0; h=np.bincount(c[ok],w[ok],minlength=m); return h/w.sum()
 def parts2(P,q,T,cap=(45,45)):
     d,C,H=P; mu,s=mean(d,q,cap); F=ndtr((G[:,None]-mu)/s); B=np.diff(F,axis=0); r=[]
@@ -12,8 +12,9 @@ def parts2(P,q,T,cap=(45,45)):
         ok=c>=0; h=np.array([np.bincount(c[ok],B[k][ok],minlength=m) for k in range(9)]).T; h/=np.maximum(1e-9,h.sum(1,keepdims=True)); w=np.sqrt(np.minimum(n,3*n.mean())/n.sum())[:,None]*(.6 if nm=='type' else 1); r.append(((h-t)*w/.01).ravel())
     f=fouls(H,1-(F[-1]-F[0])); fa=F[-1]-F[0]
     if REF is not None: r.append(np.concatenate([RW*(shr(c,fa,m)-t)/.01 for (nm,c,m),t in zip(C[:2],REF)]))
+    if EW: tc=C[4][1]%8; mt=np.bincount(tc,fa*d['ev'],8)/np.bincount(tc,fa,8); r.append(EW*(mt-EVT)*np.sqrt(np.bincount(tc,fa,8)/fa.sum()*8))
     r.append(1.5*(f-T[2]*1.05)/.01/np.sqrt(13)); return r
-SC=dict(c=5,D=1,I=10,Z=5,L=.3,E=2,P=2,A=5,N=8,B=.3,W=.5,M=3,K=10,S=.3,C=15,V=.5)
+SC=dict(c=5,D=1,I=10,Z=5,L=.3,E=2,P=2,A=.3,N=8,B=.3,W=.5,M=3,K=10,S=.3,C=15,V=.5)
 def solve2(P,T,free,start,cap=(45,45),n=60):
     g=lambda x:dict(start,**{k:v*SC[k] for k,v in zip(free,x)}); q=least_squares(lambda x:np.concatenate(parts2(P,g(x),T,cap)),[start[k]/SC[k] for k in free],diff_step=1e-4,max_nfev=n); q=g(q.x); r=parts2(P,q,T,cap); return q,[float((x**2).sum()) for x in r]
 def job2(a): n,free,start,cap=a; q,x=solve2(PP,TT,free,start,cap); return n,q,x
