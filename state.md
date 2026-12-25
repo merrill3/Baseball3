@@ -13489,4 +13489,4 @@ The high-low kind should go with attack angle (steeper: worse up high on fastbal
 2. **The size is set on that point,** by 499's gates (holes 4 to 5.5, height the first kind, middle with low slow under +0.65), and by `highlow.py`: 9 to 10 points. On `p1` hitters who miss more also miss less up high (r -0.42; MLB +0.15 to +0.21): the step looks at that before it fits.
 3. **`k4`'s hitters lie too far apart in general misses** (6.63, MLB 5.38): step 11, with Contact's links.
 4. **Pitchers' holes** (3.1 points, ours 0.8): read again after step 7.
-5. **For the owner:** how much of it is seen; whether a hitter can work on it (step 10's talk); whether the computer's pitchers learn it over a season. None of them holds up the step.
+5. **How it is seen: a zone map from real results that clears up over time, with the coach's words** (owner's choice, Dec 25: "B"; `docs/gameplay/decisions.md`). **Still for the owner:** whether a hitter can work on it (step 10's talk); whether the computer's pitchers learn it over a season. None of them holds up the step.

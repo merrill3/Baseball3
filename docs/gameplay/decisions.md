@@ -27,6 +27,8 @@
 - **The Lab's pass rule** (Dec 20, set before playing): **the story test**: "After three winters I can tell the story of one player's career, and it turned on a choice I made." Open for later sessions: a pitch's summary number (show one or not), the shared-league line, and the three proposals above.
 - **The order from here** (Dec 20): finishing milestone R is the current priority; then design and gameplay (the Player Development planning resumes there).
 
+- **How you find out a hitter's weakness** (owner's choice, Dec 25, 2026: "B"): a zone map built from the hitter's real results, blurry early in the season and clearer over time, and the coach's words for it, which may be unsure at first. The hidden number behind it is never shown. *Claude's defaults, to settle when the screen is designed:* where the map stands, how blur is drawn, whether last season's results count, and how good a coach must be to be sure. The engine's side is step 4b17 (`state.md` 499a).
+
 ## Parked
 - **A scorebook style** (Dec 20): pencil on graph paper with box-score marks, as a later fourth Home style.
 - **"Where the scout sits":** choosing which club or series your advance scout watches. It could become its own tab once minor and foreign leagues exist. That would make a fourth tab.
