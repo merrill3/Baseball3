@@ -13285,3 +13285,8 @@ Step 4b13's chat split each gap between MLB's hits and ours into the balls and t
 
 ### 496g. The slow swings aren't the main cause (Dec 25, 2026, Korean time)
 Step 4b13's chat checked 496f's hypothesis by arithmetic: a hitter's own slow swings explain 27 % of the missing soft flies (20 to 35 degrees, under 75 mph) and 1 % of those at 75 to 88. The main cause is the launch, too wide (37 % too many balls of 88 mph and up under -20 degrees, 44 % too many over 50). So it goes on to the launch, as ruled in 496e. **The field is ready on MLB's own balls** (every class within .009 of MLB's hits) and gives BABIP .278 on `k4`'s balls, so it waits for them. The spread of a hitter's own swings stays on the map, for the full gap scan.
+
+### 496h. What runs beside the engine work (the owner's question, Dec 25, 2026, Korean time)
+- **The owner:** "don't trim anything, keep going. Anything we can run simultaneously with little to no deterioration? Be honest."
+- **Yes for steps that only measure MLB, no for anything that changes the engine:** those all move the same hits. Out now beside 4b13: **4b16, holes of one's own** (499). Next in line, one at a time: MLB's side of pulled grounders (4b15), the aging table (12b), and how a changed pitch is located for a while (before step 9).
+- **The one big test** (425 to 472, then 377 to 400; report 497) moves to after 4b14 and 4b15, since all of them move the same hits (Claude's default).
