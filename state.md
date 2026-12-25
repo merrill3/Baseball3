@@ -16361,3 +16361,106 @@ On grounders with a runner on first and under two out, MLB 2024 to 2026 beside `
 **In MLB a hitter who is out in front of a slow pitch hits it 10 to 16 mph softer, with the bat as fast as ever. Ours hits it as hard as any.** Each type's average is right, because everything else is a little too soft to pay for it. So the averages hid it. *The two measures aren't the same: MLB's is inches from the hitter's body, ours the swing's time. A gap this size is not that.*
 - **Why it matters:** it is what a changeup is for, and what mind games (10b) would be paid in. It may also be part of the soft balls we lack (airsplit's .50 singles) and of the low hits on slow pitches (505d). *Not tested.*
 - **Ruled** (Claude's default): its own small contact step, **4b23, "out in front"**, right after the first season review, so whatever else the review finds in contact can be mended with it. It must be in before 10b.
+
+## 515. One flight now matches MLB's distance and time, and MLB's own outfielders fit it with no patch; but played games fall short of doubles and average, mostly because of our batted balls (Dec 25, 2026)
+*Same session and branch (`claude/r24-04jb-3`), brief `04jb-hang.md`. On the copy only: nothing in `js/` changed. Scripts, arms and results: `tools/lib/audit/r24-04jb4/`.*
+
+**Verdict**
+- **The question is answered: yes.** One law matches MLB's carry and time in the air. With MLB's spots and legs in and 512's patch out, MLB's own balls give MLB's homers, doubles and nearly its singles.
+- 🚩 **Arm `h2` fails as a build.** Played, doubles are 1.40 to 1.42 (gate 1.516), the average falls to .227 (`w1` .233), and five whole curves get worse than `q3` by more than .5 x.
+- **Why:** mostly our batted balls. MLB's hitters would get 31.0 hits for 100 fair balls on **our** balls and 32.5 on their own; ours get 30.0. `w1` met the doubles gate only because its fielders gave some away.
+- **My advice: don't port `h2` alone.** Refit contact's launch and direction on this flight first, then port both. *Contact was not mine to touch.*
+
+## 1. The clock starts at the pitch's release (settled)
+Savant's page says so. The new test: fit flight and clock together and let the balls choose. Under five laws the start comes out **.08 s before to .07 s after release**; contact would be .4 s away, and forcing it there fits far worse. *This replaces 514's doubt. The pitch-speed test was the wrong tool.*
+
+## 2. The flight
+Three changes, three new numbers (`sat`, `m`, `airPow`):
+- **Lift levels off** the farther under the ball it is hit. This is what lets high balls come down in time.
+- **Drag and lift share one power of speed** (.125), and side spin drags more than back spin.
+- **The game's own step** lost 2.5 ft and .03 s on every fly. Mended at no cost in time.
+
+| Gate | Result |
+|---|---|
+| Time within .05 s, every 5 degrees from 15 to 60 | **in:** -.03 to +.05 |
+| Distance within 3 ft, the same cells | **in:** -1.2 to +1.8 |
+| Carry on five sides within 1.5 ft, other line to pull line | +1.7, +.1, .0, +.4, **-3.2: two out** |
+| A middle ball's bend (published 6.5 to 8 degrees) | 6.8, held there |
+
+Fitted on two years and read on the third (the sister law, all three ways): time within .05 s; distance up to 3.6 ft off, which is the ball changing from year to year.
+
+## 3. The outfielders, and where the doubles were
+MLB's own 48,000 balls in the air, for 100:
+
+| | MLB | `h2` | `w1` |
+|---|---|---|---|
+| Singles | 21.3 | 20.5 | 20.7 |
+| Doubles | 8.95 | 9.10 | 9.84 |
+| Triples | .80 | .70 | .59 |
+| Homers | 8.06 | 8.10 | 7.75 |
+| Caught by infielders | 13.2 | 13.5 | 15.4 |
+| Caught by outfielders | 45.2 | 46.7 | 44.3 |
+
+**Catches by time and distance: 32 of 36 big cells are within 3 points** (before: 11 of 20, on half as many balls).
+- **The wall was the missing doubles.** At like chances MLB's outfielders catch 86 of 100 in the open and 69 at the wall. Ours didn't notice the wall. Now they slow over the last 15 ft.
+- **Balls rolling to the lines** were picked up and thrown too fast: `BALL.gather` .25 to .5 s, and a warier stretch for third (`dareBat3` .35).
+- **Infielders** now lose .3 s turning for a ball over their heads.
+
+## 4. Played
+
+| A team and game | Gate | `h2` 901-904 | `h2` 905-908 (seen by `q3`, `w1`) |
+|---|---|---|---|
+| Homers | 1.104-1.185 | 1.159 | 1.146 |
+| **Doubles** | 1.516-1.642 | 1.416 **out** | 1.396 **out** |
+| Triples | .1225-.1513 | .142 | .146 |
+| Hits on grounders | .2633-.2741 | .2634 (just) | .2653 |
+| **Double plays** | .70-.78 | .649 **out** | .633 **out** |
+| Runs (read, not aimed at) | | 4.18 | 4.17 |
+
+**Whole curves (104 to 106):** typical 2.6 x (`q3` 2.3 to 2.4), 12 over 4 x. Worse than `q3` by more than .5 x: launch (5.5), hits a team (2.8), runs a half-inning (1.5), hitters' averages (5.7), hits on balls in play (3.4; pitchers' 2.9).
+
+**Where the hits go, for 100 fair balls** (`balls.py`):
+
+| Hits short of MLB's | `w1` | `h2` |
+|---|---|---|
+| Our balls | -.9 | **-1.5** |
+| Our field | -.4 | **-1.0** |
+
+- **Our balls:** too few at 0 to 30 degrees (41.4, MLB 44.1), too many at 35 and up (22.0 against 19.5). *The new flight made this worse with the same contact: contact's directions were fitted to the old flight.*
+- **Our field:** about .6 on balls under 10 degrees, the rest on flies. Not mended.
+
+## What failed
+- **Arm `h1`:** side spin that levelled off too left 9.0 fair pop-ups for 100 (MLB 8.1). `h2` levels lift alone: 8.5.
+- **More side spin** (`k` free) fitted better but bent balls 15 degrees.
+- **Homers by launch:** 13.6 at 20 to 25 degrees (MLB 11.9), 10.3 at 35 to 40 (11.8). The total is right; the 5 % gate by launch is not met. Doubles are 10.0 at 8 to 14 (11.2) and 22.8 at 14 to 20 (19.1).
+- **Time by side:** other-field line flies hang about .18 s too long. Open.
+
+## Leads
+- Outfielders come in about .1 s later on balls under 76 mph (`read.py`); ours don't. It fits two of the four cells still out (flies 220 to 280 ft, 3 to 3.5 s up); the other two are low liners just past the infielders.
+- Double plays fell on 905 to 908 as in 514; nothing new there.
+
+## For the port, once contact is refitted
+`port.diff` (`js/core/ball.js` only; it holds 514's two mends too), or `lever15port.py` then `lever06.py` on 512's copy; numbers in `arms/h2.json`. **Checked on season 901:** levers off, the copy plays `w1` ball for ball; the patch with `h2` plays `h2` ball for ball. Game time 39 ms against 37 for `w1`.
+
+## Claude's defaults
+- **Scope-shaping: I kept the field honest and let doubles fail,** rather than slow the fielders until the total fits.
+- Levelling on lift alone, chosen by MLB's share of fair pop-ups; both forms pass the same flight gates.
+- The wall's slowing: .5 s, over 15 ft (a warning track). Pick-up, stretch and turn: fitted by eye on tosses, not by a search.
+- The bend held at 6.75 degrees; hard flies weighed double in the fit.
+
+## What isn't verified
+- That the contact refit brings doubles and averages back: *inferred from MLB's hitters on our balls, not tested.*
+- Runners' extra bases with the slower pick-up; ratings' worth; the big test.
+- Fits and tosses share the same MLB years; only the flight was read on a year held out.
+
+**Checks:** `test.js --jobs=2` all 359 passed, `gametest.js 1000 7` all checks passed, `boot-check.js` passed. The copy with `h2` on passes `gametest.js 300 7` and the ball, script and earned-run tests. The owner has nothing new to try: the game is unchanged.
+
+**Prompt for the next session (once you have ruled):** "Read `CLAUDE.md`, `state.md` 512, 514, 515 and the architect's ruling under it. On the copy with `tools/lib/audit/r24-04jb4/arms/h2.json` (`lever05.py`, then `lever06.py`), refit contact's launch and direction on the new flight so that `balls.py` gives MLB's hits on our balls; leave flight and field alone. Then 901 to 904 and the whole curves. Nothing in `js/`; push only to your branch."
+
+### 515a. The architect on 515: the flight and the outfielders are right; the balls are next, and they and 4b23 have one cause (Dec 25, 2026)
+*Read, not replayed; the second port replays it. No `js/` change; merged.*
+1. **Accepted: the flight, the clock and MLB's outfielders.** Fitted on two years and read on the third; MLB's own balls give 8.10 homers and 9.10 doubles for 100 in the air (MLB 8.06, 8.95). **The field and the flight are now judged by MLB's balls and closed:** later steps may not move them to reach a total. *Named and open:* other-field liners hang .18 s too long, pull-line carry 3.2 ft short, homers by launch.
+2. **`h2` is not ported alone,** as it advises. The game keeps `q3` until the balls are mended, so that it never gets worse in between.
+3. 🚩 **512 and `w1` met the doubles gate by two faults that hid each other** (balls that hang too long, fielders too deep and slow). Season totals said yes. Only MLB's own balls through our field showed it. **So the rule from now on:** a field or flight change is judged on MLB's balls, a contact change by what MLB's hitters get on ours, and season totals come last.
+4. **The balls' fault has an address** (`r24arch/laevdepth.py`). We have too many balls at 30 to 50 degrees and too few at 0 to 30. They come mostly from hitters who are early: farthest out front, our median launch is 28 on breaking pitches and 23 on slow ones, MLB's 15 and 9. **That is 4b23's gap again** (513a: hit as hard as any, where MLB's are 10 to 16 mph softer). So 4b23 comes forward and is done once with the refit 515 asks for: `04b23-front.md`, report 516. *One cause for both is my reading, not tested.*
+5. **Then** the second port (517: 514, 515, 516, park effects), then the first season review.
