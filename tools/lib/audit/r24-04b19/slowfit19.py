@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/user/Baseball3/tools/lib/audit/r24-04b19'); from lib19 import *; from scipy.optimize import least_squares
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); from lib19 import *; from scipy.optimize import least_squares
 m=pd.read_pickle('/root/b3-audit/mlb50.pkl'); m['ob']=pd.cut(m.off,OB,labels=False); m=m[m.dy.notna()&m.ob.notna()].copy(); m["ob"]=m.ob.astype(int)
 R=[0,.05,.1,.25,.5,.75,.9,.95,1]
 def rk(d,y,g): return pd.cut(pd.Series(y).groupby(g).rank(pct=True),R,labels=False).values

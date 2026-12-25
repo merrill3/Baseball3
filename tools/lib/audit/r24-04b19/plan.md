@@ -72,3 +72,6 @@ Every gate holds; 7 pitch lines out, 33 of 114 checkpoints (`u1` 36). `v2` is fr
 - **Flies are the likeliest to fail:** `u1` had .2393 on 473 to 480. The drop from .2426 is 1.3 errors of a difference (2.0 in 1,000), and the balls' own speed, launch and side say 0 (`out/flies-u1-v2.txt`), so I take it as mostly chance. Odds flies hold: 65 %; pitch lines 70 %; every gate: 45 %.
 - Slow swings can't be read from these seasons (the recorder writes bat speed only for balls that are met); they are read from the 104 to 106 caches.
 - **An ordering mistake, mine:** I wrote 481 to 488 into the spent list before playing them, so `season.js` refused all of them at its first check; not one pitch was thrown. I took the line out again, and it goes back in with the results.
+
+## 7. 481 to 488, played once
+**One gate fails: doubles 1.6213 (.0107), ceiling 1.618.** Flies hold (.2419), grounders just (.2844, to .285), 8 pitch lines out of 8 allowed, none past half its band. Nothing is retuned after this.
