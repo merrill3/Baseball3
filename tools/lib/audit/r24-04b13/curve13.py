@@ -1,0 +1,5 @@
+# The catch curve: caught, %, by the seconds to spare that TODAY's fielders have on the ball (base toss), MLB's and each setting's, on the same balls kept in the park.   SCR=.. python3 curve13.py BASE.bip,.. DIR NAME ..
+from lib13 import *; M = pd.read_pickle(S + '/mlb.pkl'); K = M.events.map(EV).fillna(0).astype(int).values; b = pd.concat([toss(x) for x in sys.argv[1].split(',')]); b = b[(b.la >= 10) & (b.k != 4)]; b['mk'] = K[b.i]; b = b[b.mk != 4].set_index('i'); Q = [-99, -8, 0, .2, .5, 1, 1.5, 2, 3, 9]; print('%-22s' % 'seconds to spare' + ' '.join('%6s' % x for x in ['none'] + Q[1:-1]))
+for t, z in (('liners', (b.la < 25)), ('flies', (b.la >= 25) & (b.la <= 50)), ('pop-ups', b.la > 50)):
+    q = b[z]; c = cuts(q.am, Q); f = lambda k, c: ' '.join('%6.1f' % (100 * (~k[c == i].between(1, 3)).mean() if (c == i).sum() > 30 else np.nan) for i in range(9)); print('%-22s' % (t + ' MLB') + f(q.mk, c)); print('%-22s' % '  today' + f(q.k, c))
+    for n in sys.argv[3:]: d = toss(f'{sys.argv[2]}/{n}.bip').set_index('i'); d = d[d.k != 4]; j = q.index.intersection(d.index); print('%-22s' % ('  ' + n) + f(d.k[j], cuts(q.am[j], Q)))
