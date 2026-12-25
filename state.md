@@ -15911,7 +15911,7 @@ Told from our own field for 100 fair balls: MLB's balls give 4.56, `e3`'s 4.03 (
 **Three things it led to, for the joint build's flight part (510a point 4):**
 1. **A mile an hour is worth too much because our drag falls too fast with speed** (`dragPow` .542) and our lift grows with speed squared. Refitted on 192 cells of MLB flies, today's law gives 5.2 ft a mph and misses by 7.1 ft; drag power .3 with lift power .5 (one new number) gives 4.7 and 6.7. MLB, same launch, 4.5 to 5.0 by side. So about .3 to .4.
 2. **The spread of like balls is the ball's own, and ours has the wrong shape.** MLB's 14.1 ft: park 3.4, the game 4.8 (ours 4.9, right), the ball 12.8. The ball's part grows with exit speed (11.3, 12.2, 13.6, 15.5 from 88 up by sixes) and toward the pull line (11 to 15). Ours, from backspin alone, is 12.2, 12.7, 12.1, 11.1 at 28 degrees: it *shrinks*. A draw on the ball's own drag grows with speed (`out/flightlaw.txt`, last line), so part of the spread belongs there.
-3. **MLB's pull gap carries 13 ft past center (393, 380), ours the same as center.** `BALL.bend` in the trial settings was not read here; check it with that in.
+3. ~~MLB's pull gap carries 13 ft past center.~~ **Wrong, corrected Dec 25 after the joint build's session caught it:** I read it off a loose fit through a few cells. Counted straight, balls at 98 to 102 mph and 26 to 30 degrees carry (other line to pull line) 352, 367, 384, 387, 374 ft: the pull gap is level with center, the pull line about 11 short.
 **Kept for after R (dirt, grass, turf),** its surface numbers, unchecked: bounce kept .45 dirt, .41 turf, .35 infield grass, .33 outfield; friction .65, .72, .78, .80; rolling .12, .16, .22, .30.
 
 ### 510c. Contact goes into the game after the joint build; hitters' behavior waits for mind games; every step reads whole curves (Dec 25, 2026)
@@ -15944,81 +15944,99 @@ Told from our own field for 100 fair balls: MLB's balls give 4.56, `e3`'s 4.03 (
 - It is judged on seasons not used before. The three seeds above rank arms; they never set a level.
 
 ## 511. R2.4 step 4b15e: how far over or under the ball the bat passes, from MLB's own measure (Dec 25, 2026)
-*Branch `claude/r24-04b15e-1`, brief `docs/overhaul/r24/04b15e-miss.md`. Seasons 901 to 904, loose leagues. Expected numbers were written before each arm (`tools/lib/audit/r24-04b15e/plan.md`).*
+*Branch `claude/r24-04b15e-1`, brief `docs/overhaul/r24/04b15e-miss.md` with its day-one additions. Seasons 901 to 904, loose leagues; whole curves on 104 to 106. Expected numbers were written before each arm (`tools/lib/audit/r24-04b15e/plan.md`).*
 
 ### 1. Verdict
-**Half yes. The miss is now MLB's, and strikeouts and grounders come back. Homers come most of the way (1.014 to 1.067 a team-game, the gate starts at 1.104). Doubles don't come back.** No stop fired: Savant's miss and the launch angles agree, and homers told were 4.46 for 100 fair balls (4.35 needed). 905 to 908 were not played, because the contact doesn't hold on every gate. Nothing in `js/` changed.
+**On the averages, nearly yes. On whole curves, not better than `g7`.** The miss is now MLB's. In the best arm, `p4`, strikeouts, grounders, pop-up shares and direction are in, and homers end a hair short (1.097, the gate starts at 1.104). Doubles don't come back (1.408). But `p4` has 16 curves over 4 x where `g7` has 12, so **by 510c's marks `p4` would fail the joint build and `g7`'s contact would not.** The new foul gate fails too. No stop fired (homers told 4.44 to 4.46 for 100 fair balls, 4.35 needed). 905 to 908 were not played. Nothing in `js/` changed.
 
-| 901 to 904 | Gate | `e3` | `p0` | `p2` | **`p3`** |
+| 901 to 904 | Gate | `e3` | `p0` | `p5` | **`p4`** |
 |---|---|---|---|---|---|
-| The miss, each inch, most off, points | 2 | - | .9 | .8 | **.8** |
-| By type: middle within .15 in, spread within .1 | all 8 | - | in | in | **in** |
-| Strikeouts in pairs with `r11` | within .3 | -1.76 out | **-.29** | -.54 out | **-.20** |
-| Homers | 1.104 to 1.185 | 1.014 out | **1.127** | 1.083 out | 1.067 **out** |
-| Doubles | 1.516 to 1.642 | 1.429 out | 1.382 out | 1.388 out | 1.399 **out** |
-| Triples | .1225 to .1513 | .131 | .125 | .127 | **.127** |
-| Hits on grounders | .2633 to .2741 | .246 out | .248 out | .253 out | **.268** |
-| Speed bands within .04 | all 7 | 2 out | 1 out | 1 out | **all in** |
-| Fair balls at 50+ degrees, % | 7.8 to 8.7 | 5.8 out | 7.1 out | 8.4 | **8.1** |
-| All balls in play at 50+, % | 9.8 to 10.8 | 7.5 out | 8.9 out | 10.9 out | **10.5** |
-| Launch by height: types more than 3 off | none | none | 4 | none | 1 **out** (splitters -3.7) |
-| Fair balls under 60 mph, % | under 5.0 | 4.6 | 4.8 | 5.7 out | 5.9 **out** |
-| Direction by launch, gap | under 2.5 | 2.19 | 2.04 | 2.02 | **2.02** |
-| 95+ mph at 20 to 40 pulled 15 or more, % | 35 to 39 | 36.1 | 37.6 | 39.1 out | 40.0 **out** |
-| Side fouled; exit speed | under 8; 86.9 to 92.3 | 4.8; 89.3 | 5.0; 89.1 | 4.0; 88.5 | **4.2; 88.4** |
-| 50+ by height, 24 places within 5 | all | 9 out | 8 out | 2 out | 3 **out** |
-| Doubles by line (pull, middle, other) | 15 % | -18, -3, -37 | -26, +3, -35 | -25, +2, -34 | **-25 out, +4, -35 out** |
-| *Shown:* fouls, % of contact (MLB 50.8) | | - | 51.0 | 50.7 | 51.1 |
+| The miss, each inch, most off; by type | 2 points; .15 and .1 in | - | .9; in | .8; in | **.9; in** |
+| Homers | 1.104 to 1.185 | 1.014 out | 1.127 | 1.069 out | 1.097 **out** |
+| Doubles | 1.516 to 1.642 | 1.429 out | 1.382 out | 1.385 out | 1.408 **out** |
+| Triples | .1225 to .1513 | .131 | .125 | .129 | **.133** |
+| Hits on grounders; speed bands out | .2633 to .2741; none | .246 out; 2 | .248 out; 1 | .267; none | **.269; none** |
+| Fair balls at 50+ degrees, % | 7.8 to 8.7 | 5.8 out | 7.1 out | 8.4 | **8.3** |
+| All balls in play at 50+, % | 9.8 to 10.8 | 7.5 out | 8.9 out | 10.9 out | **10.2** |
+| Launch by height: types more than 3 off | none | none | 4 out | none | 1 **out** (changeups -3.1; splitters at -3.0) |
+| 50+ by height, 24 places within 5 | all | 9 out | 8 out | 5 out | 6 **out** |
+| Fair balls under 60 mph, % | under 5.0 | 4.6 | 4.8 | 5.7 out | 5.6 **out** |
+| Direction by launch, gap | under 2.5 | 2.19 | 2.04 | 2.03 | **2.43** |
+| 95+ mph at 20 to 40 pulled 15 or more, % | 35 to 39 | 36.1 | 37.6 | 38.8 | **38.3** |
+| Side fouled; exit speed | under 8; 86.9 to 92.3 | 4.8; 89.3 | 5.0; 89.1 | 4.0; 88.5 | **4.1; 88.6** |
+| Doubles by line (pull, middle, other) | 15 % | -18, -3, -37 | -26, +3, -35 | -25, +2, -36 | **-27 out, +6, -33 out** |
+| *Shown:* strikeouts in pairs with `r11` | within .3 | -1.76 | -.29 | -.50 | **-.16** |
+| *Shown:* fouls, % of contact (MLB 50.8) | | - | 51.0 | 50.6 | 51.2 |
 
-`p0` is the first fit. `p1` and `p2` widen the chance to stay in play and put the level of fouls back (`p1`, read in `plan.md`, had fouls short and strikeouts -.95). `p3` sits between them and has the infield refitted too.
+- `p0`: the first fit. `p2`: the foul level put back. **`p5`: `p2`'s contact as it is, plus the infield refit** (your steer). **`p4`: `p5` with the tilt's turn** in place of `rule8`, the chance refitted under it.
+- `p1` (fouls short) and `p3` (between `p0` and `p2`, played before your steer arrived; homers 1.067) are in `plan.md`. Neither is my pick.
 
-**Shown, homers for 100 balls at 20 to 35 degrees** (other side, center, pull 15 to 25, pull past 25): MLB 7.5 10.8 31.2 42.5; `p3` **7.5 11.6 25.8 41.6**; `e3` 10.0 12.6 23.9 36.4; `g7` 12.8 13.3 26.9 39.8. Three of the four are inside your 15 %; the soft pulled side is 17 % short.
+**Shown, homers for 100 balls at 20 to 35 degrees** (other side, center, pull 15 to 25, pull past 25): MLB 7.5 10.8 31.2 42.5; **`p4` 8.1 11.9 26.1 42.6**; `g7` 12.8 13.3 26.9 39.8. All but the third are within 15 % (it is 16 % short).
 
-### 2. What can't all hold
-- **Homers, strikeouts and fair balls at 50+ don't fit together with this contact.** `p0` has the first two, `p2` and `p3` the third. Told with fouls and 50+ held on MLB's, homers stop at 4.36 to 4.40 for 100 fair balls (`p0` 4.54, on the same tables). I bent no gate.
-- **Homers now lack balls, not distance:** fair balls at 20 to 35 degrees are 19.6 %, MLB 21.0. Of those we have, about MLB's share goes out.
-- **Doubles are the same gap, lower down.** MLB's own balls through our field and our direction tables give 5.58 for 100, ours 4.99. Missing are liners at 10 to 25 degrees pulled 30 or more: 3.4 % of fair balls, MLB 4.3.
-- **One told gate failed before play:** balls hit at 10 to 20 degrees, fouls too, 9.0 % against 11.4 (2 points allowed). MLB's own misses with MLB's own bats give only 9.1 to 9.6 there. *Inferred:* the missing ones are fouls that go nearly straight back, which our collision sends higher.
+### 2. Whole curves (`whole.py`, 104 to 106; `out/whole-p5.txt`)
+| | Today's game | `g7` | `e3` | `p5` | **`p4`** |
+|---|---|---|---|---|---|
+| Typical x | 3.1 | **2.1** | 2.7 | 2.5 | 2.6 |
+| Curves over 2 x; over 4 x | 44; 27 | **35; 12** | 45; 18 | 42; 15 | 41; 16 |
+| Pop-ups' exit speed | 7.3 | **4.0** | 9.5 | 12.5 | 13.1 |
+| All balls' launch | 5.1 | **4.3** | 7.5 | 4.9 | 4.7 |
+| Pitches a plate appearance | 3.2 | **2.2** | 7.4 | 3.3 | 2.8 |
+| Homers' direction | 4.3 | 4.6 | 4.5 | 2.7 | **2.6** |
 
-### 3. The ruler, and what changed
-- **Savant's miss is measured square to the way bat and ball close on each other, not up and down.** Read so, the launch of fair balls gives back MLB's middle within .05 in for every type and its spread within .07, with nothing fitted. Read up and down it is .3 in off. *This is my reading of the numbers; Savant doesn't say so that I found.*
-- **One bell, one spread for every type.** Before the cut at the edge the spread is 1.35. Four-seamers' 1.18 comes from the cut, so they need no number of their own.
-- **Fouls by place:** one curve of three numbers; the lines do the rest.
-- **The swing's own part (`c1`) went .37 to .78,** as the new bell is wider. On fair balls its size stays near `e3`'s (.22 in against .20). *Whether each rating is worth the same is not measured.*
-- **Two things could not go:** topped balls' extra loss (`over`, 1.22 to .67) and the types' own exit loss (`near.loss`; curves come out 3 mph too soft without it). No tie to the bat's rise and no arc was needed.
-- **The infield's part was the field's fault:** MLB's own balls through our field gave .241 on grounders. `onRun` .0125 to .0145 and `hot` .20 to .24 mend it in one refit.
-- **Numbers:** the contact's own go 25 to 22 (`c0`, `skew`, `mu`, `fu`, `w`, `hv` out; three for the curve in). Sixteen of the 22 are one a type (aim, loss). By 510's wider count that is 47 to 44. *I took 3 off that count, I didn't rerun it.*
-- **One miss for every swing, whiffs too:** MLB's middle is .42 in, spread 2.15, and past 4 inches nearly every swing is a whiff. But about 3 whiffs in 10 pass within 2 inches of the ball's center line (14 % of swings at 1 inch over miss, 31 % at 2). So it takes a second miss, along the bat or in time, not only a wider bell, and `swing`'s whiffs would all be refitted. Not before the joint build.
+- **Better than `e3`** on your fair launch and pitches a plate appearance, and better than `g7` on where homers go. **Worse than `e3` on pop-ups' exit speed.**
+- **`p4` is worse than today's game by more than 1 x on five curves** (`g7` on none): pop-ups' exit speed, changeups' exit speed, hitters' averages, hitters' hits on balls in play, pitchers' extra-base power allowed. The averages are mostly the level: we hit .235, too low.
 
-### 4. For you to rule on
-1. **The joint build's contact.** *My pick:* `p3`, not `g7`'s. It has MLB's miss, homers in the right places, strikeouts, 50+ and grounders. It is short 3 % on homers and 8 % on doubles, from too few balls at 10 to 35 degrees. The carry you already plan to mend (soft pulled flies go out 4 in 100, MLB 11) should give homers back; *not tested*. The other choice is `p0`: homers in, but too few pop-ups and launch by height out for four types.
-2. **Drag:** I left it alone, though the brief lists it, by your ruling under 510. *My pick:* keep it so until the carry is mended.
-3. **Balls under 60 mph** (5.9 %, gate 5.0) and **hard flies pulled** (40.0 %, gate 39). *My pick:* read them again in the joint build; neither is worth a contact step.
+### 3. Fouls by exit speed: out, and why
+| 20 to 35 degrees, % foul | 60 to 75 mph | 75 to 85 | 85 to 92 | 92 to 98 | 98+ |
+|---|---|---|---|---|---|
+| MLB | 79 | 64 | 31 | 19 | 13 |
+| `p4`, told | 62 out | 37 out | 30 | 22 | 22 out |
+| No chance at all | 53 | 23 | 17 | 12 | 16 |
 
-### 5. What I got wrong, and mended
-- 4b15d's map of fouls by the lines (`bendmap.py`) counts caught fouls as fair. It told 1.5 points too many fair balls at 50+, and `p0` was fitted on it. `bend15e.py` replaces it.
-- The arithmetic held a pitch's descent the same at every height; 1.1 degrees a foot is in now. That is why `p0` missed launch by height.
-- The arithmetic still tells 2 to 2.7 points more fouls than are played. I aimed past it instead of finding out why.
+- **The good flies are mostly given back:** 98+ mph from `e3`'s 49 % foul to 22. Of those, 16 are past a line and 6 are the chance.
+- **The chance can't go.** Without it 39 % of balls hit go foul; these tables need 53. It is now one curve of the miss, so it no longer takes balls at random.
+- 🚩 **What is missing is soft glancing balls.** MLB's extra fouls leave at .70 to .86 of the pitch's speed, at 10 to 50 degrees. Our glancing balls leave under .70 and mostly at 50 to 90. So **in our collision a glancing ball loses too much speed and turns too far.** *Inferred, not tested:* the same fault makes pop-ups too soft (x 13) and leaves the chance its work.
+- These shares are told, not played: a played foul's speed is still recorded without the loss along the bat.
 
-### 6. Decisions I made (each Claude's default)
+### 4. The rest
+- **The ruler holds.** Savant's miss is square to the way bat and ball close on each other, not up and down. Read so, fair balls' launch gives back MLB's middle within .05 in for every type and its spread within .07, nothing fitted. *This is my reading of the numbers; I found no page of Savant's that says it.*
+- **One bell, one spread (1.34 in before the cut) for every type.** Four-seamers' 1.18 comes from the cut.
+- **The tilt's turn is worth taking with this contact:** direction holds (2.43, thinner than `rule8`'s 2.03) with two fewer numbers, fewer fouls are caught (3.65 %, MLB 3.5; `p5` 4.46) and homers rise .03. Without the chance refitted it told 4.27 homers and 9.6 % at 50+.
+- **Doubles** are short for want of hard liners pulled down the line: MLB's own balls through our field give 5.58 for 100, ours told 5.0. Liners at 10 to 25 degrees pulled 30 or more are 3.4 % of fair balls, MLB 4.3.
+- **The infield's part was the field's fault** (MLB's own balls gave .241 on grounders): `onRun` .0125 to .0145 and `hot` .20 to .24.
+- **Two things could not go:** topped balls' extra loss (`over`, 1.22 to .70) and the types' own exit loss (`near.loss`). No arc was needed.
+- **Numbers:** the contact's own 25 to 22 (three for the curve in, six out), direction's fitted 8 to 6. On 510's wider count that is 47 to 44 and 12 to 10, *worked out from the change, not recounted*. The tilt's three are MLB's own.
+- **One miss for every swing, whiffs too:** MLB's middle is .42 in, spread 2.15, and past 4 inches nearly every swing is a whiff. But about 3 whiffs in 10 pass within 2.5 inches of the ball's center line. So it takes a second miss, along the bat or in time, and `swing`'s whiffs would all be refitted.
+
+### 5. For you to rule on
+1. **The joint build's contact.** *My pick:* **`g7`'s, with its own directions,** by your marks in 510c. *This changes what I sent you before your notes came (`p3`).* `p4` is better on the miss, launch, homers' places and MLB's direction, but it isn't better where the build will be judged.
+2. **Whether `p4` gets one check by arithmetic, no games:** let a glancing ball keep more of its speed, and see whether pop-ups' exit speed, the soft fouls and the chance mend together. You ruled out another contact step, so it is yours to say. *My pick:* yes, but beside the joint build and not before it.
+3. **Drag:** left alone by your own ruling under 510a, though your later note allows a refit. MLB's balls already give MLB's homers in our air, and the build refits the flight anyway.
+
+### 6. What I got wrong, and mended
+- **I finished before your three notes were read.** `p3` and the first form of this report came from the old brief.
+- 4b15d's map of fouls by the lines (`bendmap.py`) counts caught fouls as fair: `p0` was told 1.5 points too many fair balls at 50+. `bend15e.py` replaces it.
+- The arithmetic held a pitch's descent the same at every height; 1.1 degrees a foot is in now.
+- The arithmetic still tells about 2 to 2.7 points more fouls than are played. I aimed past it and did not find out why.
+
+### 7. Decisions I made (each Claude's default)
 - The miss square to the closing path; .5 in of blur when ours is read beside Savant's.
-- One spread for all types, not a separate one for four-seamers.
-- A third contact fit after `p0` and `p1`, counted as step 5's foul level, and `p3` as the last. The foul level was therefore set twice, not once.
-- The infield refitted though the contact missed gates, as MLB's own balls show the same fault. In the same arm as the last contact fit, so its effect is read against `p2`, not alone.
-- `onRun` and `hot`, not a later first step (507's table 6c calls that the wrong shape).
-- `docs/plan.md` untouched (the architect keeps its **Stopped at:** line).
+- One spread for all types.
+- The infield refitted although homers and doubles were out: MLB's own balls show the same fault. `onRun` and `hot`, not a later first step (507's table 6c).
+- The foul level set twice, and the chance once more under the tilt: more than the brief's one refit.
+- The tilt's six numbers as 510 part 1a printed them (three digits); the table to refit them isn't in this container.
+- 905 to 908 left unplayed.
 
-### 7. Not verified
-- `p3` on unseen leagues (905 to 908), on the two settings, and its game time.
-- The ratings' worth on the new contact.
-- Doubles' other line (-35 %) and splitters by height.
+### 8. Not verified
+- `p4` on unseen leagues, its game time, and the ratings' worth on it.
+- The glancing-ball cause (part 3).
 
-**Checks:** with the lever off, 901 is `e3`'s season ball for ball. `node tools/test.js --jobs=4`: all tests passed (359). `gametest.js 1000 7`: all checks passed. The page check passed. The owner has nothing new to try: the game is unchanged.
+**Checks:** with the lever off, 901 is `e3`'s season ball for ball (checked again with both new levers in). `node tools/test.js --jobs=4`: all tests passed (359). `gametest.js 1000 7`: all checks passed. The page check passed. The owner has nothing new to try: the game is unchanged.
 
-### 8. Tools (`tools/lib/audit/r24-04b15e/`) and the next prompt
-`lever15e.py` (on 4b15d's copy, after `lever15d.py`), `sim15e.py` (fits; needs `bend15e.py`'s table), `mk15e.py` (arm from a fit), `gates.sh ARM 901-904` (every gate in one go), `miss15e.py` (the new gate), `field15e.py` (MLB's own balls through our field), `ruler15e.py`, `inv15e.py` and `bell15e.py` (part 3). Arms `arms/p0.json` to `p3.json`, expected numbers `plan.md`, results `out/`.
+### 9. Tools (`tools/lib/audit/r24-04b15e/`) and the next prompt
+`lever15e.py`, then `lever15f.py` (the tilt), on 4b15d's copy; `sim15e.py` (fits; needs `bend15e.py`'s table), `mk15e.py` (arm from a fit), `gates.sh ARM 901-904` (every gate in one go), `miss15e.py`, `foulev15e.py` (fouls by exit speed), `soft15e.py` (fouls over the pitch's speed), `field15e.py` (MLB's own balls through our field), `ruler15e.py`, `inv15e.py`, `bell15e.py`. Arms `arms/p0.json` to `p5.json`, the tilt's rule `arms/tilt6.json`, results `out/`.
 
-**Prompt for the next session (once you have ruled):** "Read `state.md` 511 and the architect's ruling under it. Do the joint build's first part on a copy: `tools/lib/audit/r24-04b15e/arms/p3.json` with the ball's flight mended as 510a point 4 says (like-hit balls land 12 to 17 ft apart, a mile an hour worth 4.6 to 4.8 ft to center and pull, the other line 8 ft shorter), drag untouched. Write expected numbers first. Does it bring homers to 1.104 or more, with homers for 100 balls at 20 to 35 degrees within 15 % of MLB on all four sides? Loose leagues 901 to 904 to fit, 905 to 908 once; nothing in `js/`."
+**Prompt for the next session (once you have ruled):** "Read `state.md` 511 and the architect's ruling under it, then 510a point 4, 510b and 510c. Do the joint build on a copy with the contact the ruling names (`g7`'s with its own directions, or `tools/lib/audit/r24-04b15e/arms/p4.json`). Mend the ball's flight on MLB's own flies first, then judge by 510c's marks: `whole.py --where` beside today's game, homers by side within 15 %, the big test's gates, and game time. Write expected numbers before each played arm. Loose leagues 901 to 904 to fit, 905 to 908 once."
 
 ### 511a. The architect on 511: the right cause, with one fault the averages hid; the joint build starts from `p3` (Dec 25, 2026)
 *Checked: no `js/` change, no stray files. I played `p0` and `p3` on 104 to 106 and read them with `whole.py` (`out/whole-p3.txt`) and the new `evbylaunch.py` (`out/evbylaunch.txt`).*
@@ -16044,3 +16062,26 @@ Told from our own field for 100 fair balls: MLB's balls give 4.56, `e3`'s 4.03 (
 2. **Then the ball's flight** (510a point 4, 510b). Drag's *level* moves only as part of the new law fitted on MLB's own flies, never to buy homers.
 3. **Balls under 60 mph and hard flies pulled:** read again there, as its pick says.
 4. **Grounders' direction** (x 13 to 14 in every arm): MLB's have a second hump on the other side (16 to 32 degrees: 10.9 %, ours 6.7) and a dip through the middle (0 to 8: 7.7, ours 11.6). Savant marks where a ball was picked up, not where it left the bat, so part may be the marking; hitters who differ more in how they pull (steps 11 and 12) are the other part. *Not separated; no lever now.*
+
+### 511b. `p4`, not `p3` (the architect, Dec 25, 2026)
+*511 above is the rewritten report; 511a answered its first form, whose best arm was `p3`.*
+1. **The joint build starts from `p4`:** same miss, homers 1.097 against 1.067, soft pulled flies and strikeouts as good, and two fewer fitted numbers for direction. It had played nothing yet, so nothing is lost.
+2. **Not `g7`'s contact, against 511's pick.** Its reason is the whole curves (16 over 4 x against 12), and the largest is the fault the joint build mends first (511a). `g7` stays the fallback, judged after that mend and not before it.
+3. **Part 3's finding widens the first task:** glancing balls lose too much speed *and* turn too far. MLB's soft fouls at 10 to 50 degrees leave at .70 to .86 of the pitch's speed; ours under .70 and mostly at 50 to 90. One mend should help pop-ups' speed, soft fouls and the chance together. *Still inferred.* That is its arithmetic check, done inside the build.
+4. **Foul gate by exit speed:** read, not a gate, in the joint build.
+
+### 511c. The parks' gaps are 6 to 7 ft too deep, and the parks too alike (the architect, Dec 25, 2026)
+*From the joint build's session: MLB's own balls through our flight and field give 4.25 homers for 100 (MLB 4.53), though they land where MLB's do. I checked it my own way (`r24arch/parkhalf.py`, `parkours.js`): the distance a fly must reach to leave, 29 parks each, without Coors, Denver and Montreal. Ours is counted as fence plus wall, for a ball falling at about 45 degrees.*
+
+| Degrees from left field to right | -45 to -38 | -38 to -30 | -30 to -20 | -20 to -8 | center | 8 to 20 | 20 to 30 | 30 to 38 | 38 to 45 |
+|---|---|---|---|---|---|---|---|---|---|
+| MLB, mean | 351 | 362 | **375** | 396 | 408 | 396 | **375** | 359 | 346 |
+| Ours, mean | 346 | 363 | **381** | 395 | 406 | 396 | **382** | 362 | 345 |
+| MLB, spread between parks | 8.0 | 9.3 | 9.5 | 8.6 | 6.3 | 8.6 | 8.5 | 8.8 | 8.0 |
+| Ours, spread | 2.1 | 2.6 | 4.0 | 2.6 | 5.3 | 5.0 | 6.9 | 3.4 | 2.8 |
+
+*MLB's spread holds a few feet of measuring noise, not taken out.* **Ruled** (Claude's defaults):
+1. **The average moves now, in the joint build:** the gaps come in about 7 ft at 26 degrees, easing to nothing by 12 and 38; the center about 2 ft out. Each park keeps its own shape around that. Otherwise contact would be bent to pay for fences. *It is inside the owner's limits (320 to 345 down the lines, 395 to 410 to center).* It reaches the game with packet 2, and the owner can say no before then.
+2. **The spread between parks stays with 12c,** with the owner; the table above is its target. MLB's short porches also give homers that even parks can't.
+3. **Homers by side are judged against MLB's own balls through the same field,** within 15 %, with MLB's own numbers shown beside them. *That changes 510c's gate: a side that even MLB's balls can't reach in our parks is the parks' and not the contact's.* The season's homers and the whole curves don't move.
+4. **Doubles:** the same balls give 4.7 of MLB's 5.9, so the outfielders are the place to look, after the fences.
