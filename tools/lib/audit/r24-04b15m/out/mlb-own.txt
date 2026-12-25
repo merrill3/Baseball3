@@ -1,0 +1,13 @@
+['game_pk', 'batter', 'pitcher', 'stand', 'p_throws', 'balls', 'strikes', 'outs_when_up', 'on_1b', 't', 'v', 'z', 'sz_top', 'sz_bot', 'description', 'bb_type', 'events', 'ev', 'la', 'dist', 'bat_speed', 'aa', 'bd', 'tilt', 'dx', 'depth', 'whiff', 'foul', 'inplay', 'pull', 'inn', 'yr', 'mo', 'fb', 'lm', 'e', 'v9', 'el', 'bl']
+launch, exit speed, place, pitch speed: 385 hitters of 300 balls or more; the league's size, hitters' true spread (one SD), halves agree (r), the spread in degrees of direction one SD of that part makes
+  centre           +5.82     4.97   r +0.94    4.97
+  la               -0.34     0.06   r +0.64    1.69
+  ev10             +3.29     1.03   r +0.56    1.48
+  inn             +13.36     2.88   r +0.59    1.49
+  v                -0.99     0.28   r +0.59    1.72
+with depth: 374 hitters of 300 balls or more; the league's size, hitters' true spread (one SD), halves agree (r), the spread in degrees of direction one SD of that part makes
+  centre           +5.97     8.09   r +0.98    8.09
+  depth            +1.93     0.24   r +0.56    1.86
+  la               -0.49     0.09   r +0.72    2.36
+  ev10             +3.53     0.98   r +0.50    1.31
+  inn             +12.28     2.82   r +0.68    1.45

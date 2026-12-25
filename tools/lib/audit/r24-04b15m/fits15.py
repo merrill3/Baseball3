@@ -4,16 +4,20 @@ KEY.extend('SCV'); START.update(S=0,C=45,V=0,Z=0)
 def mean(d,q,cap):
     la=d['la0']-14.85-3.35*d['path']; w=1-q['W']*np.clip((10-la-14.85)/40,0,1); return q['c']+w*(q['D']*np.clip(d['depth']-30,-q['K'],q['K'])+q['I']*d['inn'])+q['Z']*(d['z']-2.55)-q['L']*np.clip(la,-cap[0],cap[1])+q['E']*(d['ev']-88)/10+q['P']*d['path']-q['M']*np.maximum(0,(75-d['ev'])/10)-q['S']*np.clip(d['lift'],-q['C'],q['C'])+q['V']*(d['v']-90), q['N']*(q['B']+(1-q['B'])*np.minimum(1,np.abs(d['u'])))*d['own']
 def prep(d): C=cells(d); H=hard(d); return {k:d[k].values.astype(float) for k in 'la0 path depth inn z ev u own lift v'.split()},C,H
+REF=None
+def shr(c,w,m): ok=c>=0; h=np.bincount(c[ok],w[ok],minlength=m); return h/w.sum()
 def parts2(P,q,T,cap=(45,45)):
     d,C,H=P; mu,s=mean(d,q,cap); F=ndtr((G[:,None]-mu)/s); B=np.diff(F,axis=0); r=[]
     for (nm,c,m),t,n in zip(C,T[0],T[1]):
         ok=c>=0; h=np.array([np.bincount(c[ok],B[k][ok],minlength=m) for k in range(9)]).T; h/=np.maximum(1e-9,h.sum(1,keepdims=True)); w=np.sqrt(np.minimum(n,3*n.mean())/n.sum())[:,None]*(.6 if nm=='type' else 1); r.append(((h-t)*w/.01).ravel())
-    f=fouls(H,1-(F[-1]-F[0])); r.append(1.5*(f-T[2]*1.05)/.01/np.sqrt(13)); return r
+    f=fouls(H,1-(F[-1]-F[0])); fa=F[-1]-F[0]
+    if REF is not None: r.append(np.concatenate([2*(shr(c,fa,m)-t)/.01 for (nm,c,m),t in zip(C[:2],REF)]))
+    r.append(1.5*(f-T[2]*1.05)/.01/np.sqrt(13)); return r
 SC=dict(c=5,D=1,I=10,Z=5,L=.3,E=2,P=2,N=8,B=.3,W=.5,M=3,K=10,S=.3,C=15,V=.5)
 def solve2(P,T,free,start,cap=(45,45),n=60):
     g=lambda x:dict(start,**{k:v*SC[k] for k,v in zip(free,x)}); q=least_squares(lambda x:np.concatenate(parts2(P,g(x),T,cap)),[start[k]/SC[k] for k in free],diff_step=1e-4,max_nfev=n); q=g(q.x); r=parts2(P,q,T,cap); return q,[float((x**2).sum()) for x in r]
 def job2(a): n,free,start,cap=a; q,x=solve2(PP,TT,free,start,cap); return n,q,x
-def init(names,k): global PP,TT; TT=target(); PP=prep(ready(names).iloc[::k])
+def init(names,k): global PP,TT,REF; TT=target(); O=ready(names).iloc[::k]; PP=prep(O); f=(np.abs(O.pull.values)<=45).astype(float); REF=[shr(c,f,m) for _,c,m in PP[1][:2]] if os.environ.get('SHARE','1')=='1' else None
 def show2(n,q,x): print('%-20s'%n,' '.join('%s %.2f'%(k,q[k]) for k in KEY if not(k in 'WMZELSV' and q[k]==0) and not(k=='C' and q['S']==0) and not(k=='K' and q[k]>90)),'  misfit %.0f |'%sum(x),' '.join('%.0f'%v for v in x),flush=True)
 if __name__=='__main__':
     names=sys.argv[1].split(','); A='c D I Z L E N B'.split(); c=(45,45); Q=lambda **k:dict(START,**k); no=lambda A,*z:[k for k in A if k not in z]; W=A+['W']; K=W+['K']
