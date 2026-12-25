@@ -519,7 +519,7 @@ module.exports = function (t) {
     assert.strictEqual(JSON.stringify(g.rng.save()), st, 'no random numbers');
     // Contact decides whether he reaches the ball, not how well he meets it: the places spread alike for a tight and a wide *where* error.
     const spread = (sd0) => { const r = B3.rng.create('place'), xs = []; while (xs.length < 4000) { const o = r.normal(0, sd0); if (Math.abs(o) < 2.7) xs.push(at(o, 0, sd0, 2.7) * H.R); } return sd(xs); };
-    near(spread(1), spread(1.6), 0.04, 'the same spread'); near(spread(1), H.s, 0.12, 'hit.s inches, a little less for the ends');
+    near(spread(1), spread(1.6), 0.04, 'the same spread'); near(spread(1), 0.885 * H.s, 0.05, 'hit.s inches, cut at the ends of the bat (a bell cut at 2.03 of its SDs keeps 0.885)');
     // A better Launch rating meets it tighter.
     const tight = B3.pitch.who(setup({ bat: { launchK: B3.tune.BAT.launchK * 0.8 } }).g);
     assert.ok(Math.abs(B3.pitch.place(tight, p, 1.2, 0, 1.3, 2.7) - at(0, 0, 1.3, 2.7)) < Math.abs(at(1.2, 0, 1.3, 2.7) - at(0, 0, 1.3, 2.7)), 'Launch tightens it');

@@ -182,7 +182,9 @@ module.exports = function (t) {
       const at = x.p.meta.catchAt;
       // Within 0.2 ft of the lines counts (Session 22: with the livelier ball a pop-up straight up was caught 0.3 inches behind
       // the point of the plate; Session 37, with the ball's drag x 0.964, one at 85.7 degrees 1.5 inches behind it).
-      assert.ok((Math.abs(at[0]) - at[1]) / Math.SQRT2 <= 0.2, 'a fair ball is caught in fair ground: ' + JSON.stringify(x.c) + ' at ' + JSON.stringify(at));
+      // state.md 513: backspin now bends a pop-up more, so one by the plate can be caught up to a foot and a half behind the lines on its way
+      // back to a fair landing (80 degrees, 79 mph: 0.9 ft). Within 5 ft of the plate only; 0.2 ft still holds everywhere else.
+      assert.ok((Math.abs(at[0]) - at[1]) / Math.SQRT2 <= (Math.hypot(at[0], at[1]) < 5 ? 1.5 : 0.2), 'a fair ball is caught in fair ground: ' + JSON.stringify(x.c) + ' at ' + JSON.stringify(at));
     }
   });
 
