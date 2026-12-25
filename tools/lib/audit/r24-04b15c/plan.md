@@ -23,3 +23,17 @@
 | Side fouled, off MLB | 8.0 | 5 | 60 % |
 | One set of numbers for all types does it (fouls by type within 2 points) | | yes | 40 % |
 | Exit speed by type inside its guards without `near.loss` | in | not all | 65 % that one or more is out |
+
+## What the arithmetic gave, and what I expect of the first play (written before it)
+Fits kept in `out/fits/`. One set of numbers for all types, plus eight inches of aim by type (they put each type's mean launch at MLB's).
+
+| | `g7` | Arithmetic (`q0`) | Expected in play (`a1`, 901 to 904) |
+|---|---|---|---|
+| Launch by height, worst type off MLB | 26 | 3.6 (curves) | curves 3 to 6 out; the rest under 3 |
+| 50+ degrees, % | 10.5 | 9.65 | 9.2 to 10.3 |
+| Under 60 mph, % | 6.6 | 3.7 | 3.3 to 4.3 (in) |
+| Side fouled, off MLB, by my reading | | 9.6 | 7 to 11: likely out |
+| Fouls of contact by type | | within 2 points for five of eight; curves +6.6 | the same; strikeouts move with it |
+| Strikeouts, % in pairs with `r11` | -.02 | not in the sum | -.8 to +.4: likely out at first, more fouls raise them, fewer curve misses lower them |
+| Homers, doubles | in | not in the sum | out at first; `top` and `bar` tune them |
+| Lever off | | | the same season as `g7`, ball for ball |
