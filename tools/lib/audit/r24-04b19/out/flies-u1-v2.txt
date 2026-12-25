@@ -1,0 +1,26 @@
+u1: hits 242.6, homers 143.8, the rest 115.4
+  exit speed       share   3.4   4.1   3.8   6.3  10.3  14.8  18.1  18.2  13.0   8.0
+                   hits    148   469   442   200    73    42    67   218   473   773
+  launch           share  16.2  15.2  18.0  19.7  16.9  14.1
+                   hits    461   404   314   178    68    28
+  side, pull last  share  18.0  18.8  20.5  21.4  21.3
+                   hits    249   238   136   246   340
+v2: hits 239.9, homers 143.3, the rest 112.8
+  exit speed       share   3.0   4.0   4.1   6.7  10.6  15.0  17.8  17.6  13.3   7.9
+                   hits    156   438   423   186    72    41    73   212   473   773
+  launch           share  16.1  15.1  17.9  19.9  16.7  14.2
+                   hits    465   399   310   171    65    27
+  side, pull last  share  17.4  18.7  20.4  21.6  21.9
+                   hits    222   230   130   251   354
+MLB: hits 254.1, homers 145.7, the rest 126.9
+  exit speed       share   2.3   4.5   4.9   7.1   9.9  13.6  17.8  19.0  14.2   6.7
+                   hits    186   589   470   149    46    28    56   203   524   869
+  launch           share  17.1  15.9  18.9  19.3  15.0  13.8
+                   hits    462   397   305   186    85    41
+  side, pull last  share  23.5  20.1  20.1  18.0  18.3
+                   hits    190   159   143   309   509
+  u1 to v2 from shares by speed           +0.6 in 1,000
+  u1 to v2 from shares by launch          -0.2 in 1,000
+  u1 to v2 from shares by side            +0.7 in 1,000
+  u1 to v2 from shares by speed x launch  +0.9 in 1,000
+  u1 to v2 from shares by all three       +0.1 in 1,000

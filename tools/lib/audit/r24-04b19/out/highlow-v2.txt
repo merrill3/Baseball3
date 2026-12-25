@@ -1,0 +1,8 @@
+-audit/cache/pitches-2024-*.tsv.gz high less low, true spread 9.7 points, halves r 0.76, hitters 351, with general misses r 0.19
+-audit/cache/pitches-2025-*.tsv.gz high less low, true spread 9.8 points, halves r 0.76, hitters 331, with general misses r 0.21
+-audit/cache/pitches-2026-*.tsv.gz high less low, true spread 9.4 points, halves r 0.76, hitters 347, with general misses r 0.15
+atchpad/ca/v2-104/pitches-*.tsv.gz high less low, true spread 10.0 points, halves r 0.80, hitters 340, with general misses r -0.12
+atchpad/ca/v2-105/pitches-*.tsv.gz high less low, true spread 9.8 points, halves r 0.80, hitters 324, with general misses r -0.15
+atchpad/ca/v2-106/pitches-*.tsv.gz high less low, true spread 10.0 points, halves r 0.81, hitters 326, with general misses r -0.18
+a year apart: r 0.76, noise out 0.88 (250 hitters)
+a year apart: r 0.64, noise out 0.74 (249 hitters)

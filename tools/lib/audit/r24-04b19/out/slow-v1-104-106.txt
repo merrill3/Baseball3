@@ -1,0 +1,17 @@
+
+v1-104 v1-105 v1-106: 1005632 swings; own speed 1 5 10 25 75 90 99: [-15.3  -9.8  -7.1  -3.2   2.6   5.    8.9]  8+ under 7.83, 12+ 2.71, 16+ 0.78 %, sd 4.88
+  8+ under by feet off (0, .25, .5, 1, on):   5.0   9.3  13.8  18.6  27.3 | fast 5.4 10.1 14.8 20.9 30.7 | slow 4.2 8.4 12.9 17.5 26.8
+  .5 ft off on: 20.4; by strikes   5.3   5.7  11.6; before two, with two: 5.5 11.6
+  hitters 10th 50th 90th, share 8+ under: 5.7 7.7 10.2; sd of own swings 4.3 4.8 5.5
+b                       16+ under  12-16  8-12   4-8  0-4 under  0-4 over  4+ over
+share %                       0.8    2.0   5.2  12.9       29.6      34.6     14.8
+misses, raw                  39.9   35.5  32.5  28.9       25.6      22.9     21.4
+misses, held                 30.3   26.9  26.2  25.1       24.8      24.9     25.5
+fouls of contact, raw        56.8   56.2  53.8  51.5       50.6      50.4     51.5
+fouls of contact, held       52.5   52.5  51.3  50.0       50.2      51.2     53.0
+exit speed, raw              69.0   73.5  78.8  84.3       89.2      91.5     91.4
+exit speed, held             74.3   78.3  82.1  86.0       89.6      90.7     89.6
+launch, raw                  -2.6   -0.4   3.4   7.6       11.9      15.7     19.6
+launch, held                 -0.6    1.7   4.8   8.3       12.0      15.3     18.9
+hits, raw                    24.8   28.1  28.8  29.7       31.6      33.7     36.3
+hits, held                   27.2   30.4  30.3  30.5       31.8      33.3     35.5

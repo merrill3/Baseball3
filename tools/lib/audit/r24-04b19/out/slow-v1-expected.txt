@@ -1,0 +1,17 @@
+
+u1 104,105,106 arms/v1.json: 1004336 swings; own speed 1 5 10 25 75 90 99: [nan nan nan nan nan nan nan]  8+ under 7.79, 12+ 2.68, 16+ 0.76 %, sd 4.86
+  8+ under by feet off (0, .25, .5, 1, on):   4.9   9.5  13.6  18.7  27.4 | fast 5.4 10.2 14.7 20.9 32.0 | slow 4.1 8.6 12.6 17.6 26.7
+  .5 ft off on: 20.5; by strikes   5.3   5.7  11.5; before two, with two: 5.5 11.5
+  hitters 10th 50th 90th, share 8+ under: 5.3 7.7 10.3; sd of own swings 4.3 4.8 5.4
+b                       16+ under  12-16  8-12   4-8  0-4 under  0-4 over  4+ over
+share %                       0.8    1.9   5.1  12.8       29.4      35.0     15.0
+misses, raw                  39.8   35.7  32.3  29.2       25.8      23.1     21.4
+misses, held                 29.6   27.1  26.0  25.3       25.0      25.1     25.6
+fouls of contact, raw        57.1   55.2  53.4  51.6       50.3      50.4     51.8
+fouls of contact, held       52.6   51.5  50.8  50.0       50.0      51.2     53.4
+exit speed, raw              72.2   75.3  78.7  82.3       86.3      90.4     94.5
+exit speed, held             79.1   80.6  82.3  84.4       86.7      89.5     92.5
+launch, raw                  -3.4    0.3   3.4   7.8       12.0      15.9     19.8
+launch, held                 -0.6    2.2   4.8   8.5       12.2      15.6     19.2
+hits, raw                    27.4   28.1  28.5  29.1       30.4      33.2     37.8
+hits, held                   29.8   30.1  29.8  29.8       30.6      32.9     37.1

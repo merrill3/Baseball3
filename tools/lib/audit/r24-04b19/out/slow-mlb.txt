@@ -1,0 +1,17 @@
+
+MLB 2024-26: 892035 swings; own speed 1 5 10 25 75 90 99: [-15.9  -9.5  -6.8  -3.2   2.6   4.8   9.7]  8+ under 7.33, 12+ 2.65, 16+ 0.96 %, sd 4.91
+  8+ under by feet off (0, .25, .5, 1, on):   4.2   9.9  14.4  20.8  31.2 | fast 4.0 11.2 16.8 26.3 40.3 | slow 4.6 8.6 12.6 18.6 30.1
+  .5 ft off on: 22.4; by strikes   3.9   5.6  11.5; before two, with two: 4.8 11.5
+  hitters 10th 50th 90th, share 8+ under: 4.8 7.2 10.1; sd of own swings 4.3 4.9 5.5
+b                       16+ under  12-16  8-12   4-8  0-4 under  0-4 over  4+ over
+share %                       1.0    1.7   4.8  13.2       29.8      35.5     14.0
+misses, raw                  48.9   32.5  27.3  25.0       23.8      23.8     20.5
+misses, held                 33.2   22.1  20.2  21.2       23.3      26.1     24.3
+fouls of contact, raw        67.0   64.4  63.0  60.2       54.1      46.0     43.4
+fouls of contact, held       63.3   61.0  59.9  58.1       53.6      47.2     45.0
+exit speed, raw              67.2   73.5  77.3  82.2       87.6      91.7     93.1
+exit speed, held             76.1   80.4  82.7  85.2       88.2      90.5     91.3
+launch, raw                  -7.7   -0.1   3.8   8.0       12.6      16.1     18.2
+launch, held                 -5.2    1.6   4.6   8.0       12.5      16.0     18.2
+hits, raw                    25.5   26.5  27.3  28.5       30.5      33.3     35.3
+hits, held                   29.7   30.1  30.1  30.4       31.1      32.6     33.9
