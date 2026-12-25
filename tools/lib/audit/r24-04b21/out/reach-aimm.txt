@@ -1,0 +1,76 @@
+                                           MLB     base       mA       mB
+exit speed, mph                           89.54    88.49    88.58    88.59
+ground balls %                            43.88    43.98    43.87    43.76
+pop-ups %                                  9.88    10.26    10.33    10.30
+95+ %                                     39.56    37.58    38.00    38.08
+110+ %                                     1.56     2.18     2.25     2.31
+homers a 100 balls                         4.45     4.28     4.18     4.37
+hits a ball in play                           -    0.291    0.293    0.291
+value a ball, runs x100                       -     5.07     5.03     5.22
+misses %                                  25.31    25.59    25.27    25.33
+fouls of contact %                        50.82    51.63    52.03    51.69
+misses by height and type, gap                0     2.75     1.64     1.62
+side fouled, gap                              0     9.23     6.10     6.58
+four-seamers at the bottom, missed %          -    17.30    11.76    11.76
+slow, just inside the top, less MLB           0     5.50   -0.206    -2.66
+slow, just over the top, less MLB             0     5.27    -5.44    -8.59
+missed inside, just in                        0     2.90     2.57     2.56
+missed inside, just off                       0     2.46     1.02     1.04
+missed outside, just off                      0     1.04   -0.887   -0.915
+missed outside, just in                       0    -1.07    -2.93    -2.81
+missed far low                                0    -5.90    -1.16   -0.261
+fouled inside, just off                       0    -3.62    -3.36    -3.63
+fouled far inside                             0    -7.60    -7.22    -7.32
+fouled outside, just off                      0     4.37     4.78     3.90
+misses by type, gap (gate)                    0     2.10     1.76     2.06
+fouls by type, gap (gate)                     0     1.46     2.09     2.04
+
+exit by type                    FF     SI     FC     SL     ST     CU     CH     FS   gap
+  MLB                         2.35   0.61  -0.68  -0.96  -2.58  -1.01  -2.72  -2.07
+  base                        1.30  -0.14   1.09  -0.47  -2.35  -2.09  -0.19  -1.68   1.04
+  mA                          2.22   0.53  -0.73  -1.04  -2.66  -1.09  -2.80  -2.14   0.08
+  mB                          2.22   0.52  -0.74  -1.04  -2.67  -1.10  -2.81  -2.16   0.09
+
+launch by type                  FF     SI     FC     SL     ST     CU     CH     FS   gap
+  MLB                        19.64   4.71  15.84  13.58  18.71  10.13   8.61   6.51
+  base                       19.32   4.41  15.16  13.36  18.21  10.75   8.41   5.76   0.45
+  mA                         19.64   4.71  15.84  13.58  18.71  10.13   8.61   6.54   0.00
+  mB                         19.64   4.70  15.84  13.58  18.71  10.13   8.60   6.50   0.00
+
+launch spread by type           FF     SI     FC     SL     ST     CU     CH     FS   gap
+  MLB                        27.60  28.12  28.57  29.02  28.88  27.98  29.34  28.91
+  base                       28.98  29.43  30.44  28.35  29.12  30.03  28.39  29.42   1.12
+  mA                         28.14  28.76  30.40  28.97  29.43  30.29  28.06  28.91   0.90
+  mB                         28.14  29.16  30.91  29.39  29.22  30.40  28.32  29.62   1.10
+
+best tenth's launch by type     FF     SI     FC     SL     ST     CU     CH     FS   gap
+  MLB                        13.07   6.28  12.93  12.92  16.49  13.40  11.06   9.72
+  base                       15.88   4.59  13.06  15.27  17.67  13.45   7.33   7.56   1.76
+  mA                         13.58   5.98  12.17  13.97  17.47  13.26   8.71   8.64   0.89
+  mB                         13.58   7.47  13.47  15.69  18.94  14.35  12.27   8.13   1.40
+
+pop-ups by type %               FF     SI     FC     SL     ST     CU     CH     FS   gap
+  MLB                        13.65   5.44  11.40   9.90  12.96   6.47   7.82   6.42
+  base                       14.24   6.05  12.36   9.28  12.26   8.66   6.51   5.38   1.00
+  mA                         14.03   5.80  12.88   9.62  13.24   8.20   6.66   5.41   0.83
+  mB                         14.03   5.72  13.17   9.85  13.12   8.02   6.18   5.81   0.80
+
+homers by type                  FF     SI     FC     SL     ST     CU     CH     FS   gap
+  MLB                         5.39   3.07   4.93   4.83   4.84   4.52   3.58   3.55
+  base                        5.49   3.15   4.36   4.48   4.73   3.69   2.95   2.53   0.46
+  mA                          5.34   3.36   3.93   4.46   4.47   3.52   2.64   2.41   0.65
+  mB                          5.34   3.56   4.05   4.60   4.79   3.88   3.19   2.89   0.42
+
+misses in the zone by type      FF     SI     FC     SL     ST     CU     CH     FS   gap
+  base                       -0.51  -2.21  -1.32   2.98   3.02   4.23  -1.06  -0.90   2.03
+  mA                         -0.66  -1.66  -1.35   0.50   1.60   2.48  -0.61  -0.07   1.12
+  mB                         -0.66  -2.32  -1.96   0.48   1.91   3.03   0.10   1.87   1.54
+
+misses off it by type           FF     SI     FC     SL     ST     CU     CH     FS   gap
+  base                        1.01  -3.48  -2.91  -3.78  -1.84   1.09   3.17  -0.13   2.18
+  mA                         -3.47   0.94   3.37  -2.21  -2.84   0.11   3.60   2.67   2.40
+  mB                         -3.47   0.69   2.68  -2.19  -2.63   0.52   4.59   3.85   2.58
+
+run value a 100 swings, change from the base (arithmetic)
+  mA                         +0.28  +0.13  -0.42  -0.30  -0.32  -0.29  -0.14  -0.21
+  mB                         +0.28  +0.37  -0.35  -0.33  -0.17  -0.21  +0.01  -0.43

@@ -1,0 +1,9 @@
+u1 hits in 1,000, homers counted: grounders 276 liners 643 flies 247 pop-ups 6 | BABIP 0.2936
+   misses for one SD of Swing Path: fast high +2.90, fast middle +1.34, fast low +1.56, slow high +2.16, slow middle +2.09, slow low +3.53, all +2.40
+   swings 799804
+pmC hits in 1,000, homers counted: grounders 282 liners 642 flies 247 pop-ups 6 | BABIP 0.2978
+   misses for one SD of Swing Path: fast high +2.67, fast middle +1.53, fast low +1.33, slow high +2.04, slow middle +1.68, slow low +3.21, all +2.22
+   swings 791041
+pmE hits in 1,000, homers counted: grounders 284 liners 639 flies 248 pop-ups 5 | BABIP 0.2982
+   misses for one SD of Swing Path: fast high +2.30, fast middle +1.52, fast low +1.41, slow high +2.03, slow middle +1.81, slow low +3.27, all +2.19
+   swings 283045

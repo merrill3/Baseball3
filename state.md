@@ -14127,3 +14127,154 @@ Then `sums.sh` and `judge14.sh` for the rule's lines, `cache.sh` for `highlow.py
 - **New step 4d, the home edge** (Claude's default, by the owner's "match mlb"; 0 of 2): after 4c. Its cause goes into how well a hitter reads and judges a pitch at home, and a hair of the umpire's zone; the league's numbers held.
 - **Double plays, 14 % short:** read again after 4b15 (pulled grounders reach the middle infielders otherwise), then an owner of its own if still short.
 - **Out now:** 4b21's first half (report 503), beside 4b19.
+
+## 503. Each pitch type at the bat, first half: the bat's middle and the launch have to be set apart by type, then how much a mishit costs. One step can do it, not two. What fails: hits on balls in play go over their gate, and changeups' worst balls come out too soft (Dec 25, 2026; a cloud session on `claude/r24-04b21m-1`)
+**Verdict: build it as ONE step, eight gates, from `v1` (`tools/lib/audit/r24-04b21/arms/v1.json`), after 4b19 and 4b22.** In loose games `v1` brings exit speed by type from 1.03 mph off to 0.26, misses by height and type from 2.7 points off to 1.25, misses by type from 2.0 to 0.6, four-seamers at the bottom from 17.0 to 11.1 % (MLB 9.7), and changeups keep their homers. No season was played; `js/` is unchanged.
+
+🚩 **Not good, or for the architect to rule:**
+1. **BABIP goes over.** `v1` adds .004 in loose games (.2936 to .2978), so a season would read about **.297 against a gate of .296** (*arithmetic*). Grounders' hits rise 6 in 1,000 and they are already out (281, gate 274). No lever of mine takes it back without homers.
+2. **Changeups' average is right, but partly for the wrong reason.** MLB's changeups are softer through the middle of the curve. `v1`'s 10th in 100 is **58.7 mph (MLB 66.4)** and its median is right (88.8, 88.1). A loss that spreads evenly mends half of that and takes the homers away (part 4, pair 1).
+3. **It is a table by type.** 8 types times a middle, a slope, a low edge, a chase, a reach, a fair core, a launch and a loss: about 64 numbers in place of 32, fitted to MLB's averages. I found no single rule that gives them (part 1). Sweepers' and sinkers' `chase` come out very large (14, 9.5), and that lever also scales with a pitch's grade, so **what a good pitch is worth must be read before it ships.**
+4. **Which side of the ball is fouled stays out:** 9.3 to 6.1 (allowed 1.55). Even with every number free by type, arithmetic stops at about 4.3.
+5. **Fouls inside don't move at all:** just off the inside edge -3.9 to -5.1, far inside -7.7 to -8.9. No lever here reaches them.
+6. **110+ mph gets a little worse:** 2.34 to 2.45 % (MLB 1.56), already out.
+7. **A mistake of mine, mended:** my loose games first gave every hitter in a league one id, so "the same hitter" wasn't held on our side. `u1`'s tables, the one-lever tables, `v1`'s games and Barrel are redone; most numbers moved by under .1. `out/reach-aimm`, `-aim2`, `-early`, `-h` and `-bat.txt` are from before the mend: read their best-contact launch with care.
+
+*Measured* unless marked *arithmetic* or *guess*. "Loose games" are mine: 8 made-up leagues, 700 games each, no season's seed. They give `u1`'s stored exit speeds back within .3 mph, but run .1 to .2 runs and .6 points of walks under its seasons, so read the **change**, not the level.
+
+### 1. The causes
+**a. Exit speed by type** (less the average; the swing's most is 1.23 bat + .23 pitch)
+
+| | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| MLB | +2.4 | +0.6 | -0.7 | -1.0 | -2.6 | -1.0 | -2.7 | -2.1 |
+| `u1` | +1.3 | -0.1 | +0.7 | -0.3 | -2.3 | -1.9 | -0.5 | -1.0 |
+| **`v1`** | **+2.3** | **+0.7** | **-0.9** | **-0.9** | **-2.3** | **-0.6** | **-3.2** | **-2.6** |
+| Under the swing's most, MLB | 18.2 | 20.2 | 21.1 | 20.0 | 20.2 | 18.3 | 21.7 | 21.0 |
+| Under the swing's most, `u1` | 20.0 | 21.2 | 19.4 | 19.6 | 20.6 | 19.6 | 19.7 | 20.0 |
+
+- **How cleanly the ball is met is the whole gap.** Our off-centre loss takes 5.3 to 6.0 % from every type, because it is counted in shares of each type's own fair core. MLB's types differ by 3.5 mph there.
+- **The pitch's own speed is right:** it gives four-seamers 2.0 of their 5.1 mph over changeups, in both.
+- **Early or late is a real part in MLB:** holding depth takes 1.6 of the 4.2 that are left once place, count and bat speed are held. Ours meet too few slow pitches far in front (over 42 inches: MLB 13 to 17 % of sweepers, curves and changeups; ours 6 to 9).
+- **Slow, fooled swings aren't it.** Without swings 8+ mph under the usual, MLB's changeups are still -2.75 (all balls -2.57).
+- **Who stays fair:** of four-seamers met at 65 to 80 % of the most, MLB keeps 24 % fair, ours 43 %. `v1` doesn't mend it (44).
+
+**b. Misses by height: the bat's middle has one line for every type, and MLB's types each have their own.** Fouls hit under the ball, just inside the top and bottom: MLB's sliders 92 and 25 %, ours 64 and 33; changeups 83 and 24, ours 70 and 39. One steeper line for all makes it worse (slow pitches just inside the top go from +6 to +14 points too many).
+
+**c. How wide the bat's error is:** four-seamers are too wide at the bottom, slow pitches too wide at the top. These need their own edges, not a steeper line.
+
+**d. Launch:** four-seamers' best contact goes too high and changeups' too low because the type's launch does the job the bat's middle should. Set the middle, then the launch: best contact by type 1.9 degrees off to 1.0.
+
+**e. Barrel.** One point more of squared-up balls, bat speed held (error):
+
+| | MLB, between hitters | `u1`, between hitters | `u1`, same swings | `v1`, same swings |
+|---|---|---|---|---|
+| Runs a 100 balls | **+.24** (.03) | +.26 (.06) | **+.16** | **+.24** |
+| Homers a 100 balls | +.16 (.02) | +.10 (.03) | +.09 | +.11 |
+| Exit speed, 10th | +.49 (.02) | +.83 (.07) | +.79 | +.80 |
+| Exit speed, 90th | +.13 (.01) | +.11 (.02) | +.10 | +.10 |
+| Squared up at 8 to 32 degrees | +.49 | +.37 | +.27 | +.33 |
+
+- **The cause:** our Barrel only makes bad contact less bad. MLB's better hitters also meet the ball nearer the bat's middle, so it leaves on a better line. **The brief's "half" is about two thirds a ball**; the rest is that our hitters differ less (3.5 points between hitters, MLB 5.2).
+- **The lever:** `SWING.squareOff` .22 brings a fair ball nearer the middle for a high-Barrel hitter. Ten percent of `bat.square` pays about 1.9 times as much, so ten points of Barrel would be worth about **+.22 (MLB +.17 to +.25)**: *arithmetic* from 500's +.117. The league's exit speed moves by about .05 mph.
+
+### 2. Whole shapes by type (ours less MLB, each less its own average, mph)
+| | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| 10th, `v1` | +1.3 | +0.9 | -0.4 | +0.2 | -1.5 | -0.2 | **-5.2** | **-3.3** |
+| 50th, `v1` | -0.5 | -0.3 | -0.2 | +0.2 | +1.4 | +0.6 | +0.8 | -0.2 |
+| 90th, `v1` | +0.4 | -0.1 | -0.4 | -0.2 | +0.2 | -0.2 | -0.1 | -0.1 |
+
+- In `u1` changeups were +1.6, +2.8 and +0.5: too hard everywhere but the top.
+- Launch by type is within 2.1 degrees of MLB at the 10th and 1.3 at the 50th in `v1`. The very bottom (1st in 100) is too low for cutters, curves and splitters (10 to 15 degrees).
+
+### 3. Which lever reaches which line (one at a time, the same swings)
+| Lever | Reaches | Pushes out |
+|---|---|---|
+| Middle and slope by type, with the launch by type | misses by height, side fouled, best contact's launch, changeups' homers | nothing by itself; without the launch four-seamers' pop-ups go from 14 to 18 % |
+| Low, high, inside and outside edges by type | four-seamers at the bottom, slow pitches high, far low | foul shares (the fair core takes it back) |
+| `TYPE.X.loss` | exit speed by type; nothing else but homers | changeups' homers, 2.9 to 2.4, **if it goes alone** |
+| `TIMING.readShare` up, `early` on | slow pitches met in front | misses +1.5 points, curves' and changeups' homers: **no** |
+| `offInches`, `foulPow`, `collision`, `offUnder`, `depthBat`, `timeLoss`, `sdPow` | none of the types' order (gap stays 1.0 or grows) | exit speed's level, 95+, homers |
+| `rollOver` twice as strong | four-seamers +2.1, but curves -3.2 | grounders |
+| `surprise` halved | off-speed misses | strikeouts, all types too low |
+
+### 4. What can't both hold
+1. **Changeups' soft bottom and their homers.** With the loss growing as today the 10th is 5.2 mph too low and homers are 3.2 a 100 balls (MLB 3.6). With a straight-line loss it is 2.7 too low and homers fall to 2.7. Half and half: 4.0 and 3.0. **I'd keep the homers** (they are played; the 10th in 100 is an out either way).
+2. **Side fouled and misses by height**, with one straight line for the middle and one round error. Every fit that brought the side closer made slow pitches high worse.
+3. **More slow pitches met early, and misses.** In our engine being early also costs reach.
+4. **Changeups' exit speed alone and their homers:** only with the launch moved too. This is why it is one step: the bat half alone would lift changeups' value by about .35 runs a 100 pitches, the loss alone takes their homers.
+
+### 5. The plan: one step, after 4b19 and 4b22
+**Order inside it:** (1) middle, slope, edges, chase and reach by type, by arithmetic (`fit21b.py`, seconds); (2) fair core; (3) launch, then loss, aimed in loose games (`aim21.py`, 1 minute); (4) `squareOff`; (5) the big test, once.
+
+| Gate (season) | Now, `u1` | Aim | MLB's number | What MLB trades for it, or its parts | The later step that moves it |
+|---|---|---|---|---|---|
+| Exit speed by type, all 8 in the rule's bands | 8 of 8 out | 1 out at most | the table in 1a | how cleanly met; the pitch's speed; early or late | none (4b19 comes first) |
+| Misses by height and type | 3.03 | 1.15 | 0 | all misses | 11 (hitters' spread) |
+| Four-seamers at the bottom | 17.9 % | 11.5 | 9.8 | their launch; misses far low | none |
+| Fouls by type, average | 1.36 | 1.29 | 0 | balls in play, strikeouts | 11 |
+| Homers: changeups, splitters, curves, sinkers | 2.9, 2.6, 3.8, 2.9 (sinkers: loose games) | in their bands | 3.6, 3.5, 4.5, 3.1 | launch; exit speed at the top | 4b15 (pulled flies) |
+| Run value by type, worst | .33 | .25 | 0 | use, homers by type | 4b20 |
+| Barrel, ten points | +.12 | +.17 to +.25 | the same | squared-up share; homers; launch | 11 (the links) |
+| BABIP | .2926 | .284 to .296 | .290 | grounders, liners, doubles | 4b15 (grounders) |
+
+- **Guards to watch:** 110+, sinkers' homers (3.6 in `v1`, band to 3.4), doubles (+.05), strikeouts (+.1), curves' best launch (16.1, band to 16.3), 4b14's steep-swing cost (all misses 2.40 to 2.22 points an SD, gate 2.1 on), what a pitch's grade is worth.
+- **Odds** (*guess*): exit speed 75 %, misses by height 50 %, four-seamers at the bottom 60 %, fouls 55 %, homers 50 %, run value 65 %, Barrel 65 %, **BABIP 35 %.** All eight on the first setting 10 %; on the second 35 %; with BABIP's gate read after 4b15, 50 %.
+- **For the architect:** let 4b15 own BABIP's extra .004 (grounders' hits), or name a lever for it now. I'd do the first.
+
+### 6. What 4b19 (and 4b22) could move under this
+- **4b19:** the 10th of exit speed, most on changeups, splitters and sweepers; so their `loss` should come out smaller (1.44 for changeups is an upper end). Exit speed's level, 95+ and 110+; soft flies. It shouldn't move misses by height, the bat's middle or the edges.
+- **4b22:** pop-ups and the launch spread by type; the launches by type need one more aim.
+- Refit steps 3 and 4 of part 5 after both. Steps 1 and 2 should stand.
+
+### 7. Predictions, scored
+| | Odds | |
+|---|---|---|
+| Loose games within .3 mph | 85 % | right |
+| Four-seamers 3+ mph over changeups, held | 85 % | right (4.2) |
+| The pitch's speed gives a third to a half | 60 % | right (2.0 of 5.1) |
+| Slow swings give a quarter or more | 45 % | **wrong** (none) |
+| Off centre takes the same share from every type | 70 % | right (within .7 points) |
+| Changeups lose more at the bottom than the top | 65 % | right |
+| Launch too wide at both ends, fastballs | 75 % | half: the spread is, the 10th and 90th mostly aren't |
+| A second slope brings four-seamers under 13 % | 65 % | **wrong:** the slope does nothing, the edge does it all |
+| The same lever, off-speed high under 30 % | 35 % | wrong with it (right to bet low); the edges reach 20 |
+| The width by height is needed too | 70 % | right |
+| Exit speed and misses move apart | 60 % | right |
+| Under .6 mph without a table by type | 45 % | **wrong** |
+| Curves' value and changeups' exit speed both hold | 60 % | right, *arithmetic* only |
+| Homers by type need launch to move | 65 % | right |
+| Barrel: mishits lose too little at the bottom | 45 % | **wrong:** they lose too much there; launch is what's missing |
+| A Barrel lever reaches MLB, league still | 55 % | right, *arithmetic* only |
+| Two steps | 60 % | **wrong:** one |
+| Something in the brief is off | 40 % | right: Barrel's "half" |
+
+### 8. Claude's defaults
+- Three years of MLB (2024 to 2026) on the older ruler; fouls and misses against MLB's hitters at our own swings' places, counts and types.
+- Hits and homers of a lever priced from `u1`'s own balls by speed, launch and direction.
+- Homers before the changeup's 10th (pair 1). BABIP to 4b15.
+- `v1` is a start, not a point to play from.
+- New levers live only in the copy: `meet.by`, `missAt.by`, `TYPE.X.loss`, `.dull`, `.early`, `SWING.squareOff`. Off, the copy plays the same games to the byte.
+
+**Checked:** each lever moves something (a dead one stops the run); the copy with all levers off equals `u1`; the MLB cache's hashes; the split of `v1` read once on four new leagues (exit speed .30 off, misses by height 1.29, changeups' homers 3.45). **Not checked:** any season; ratings' worth in games; pitch grades' worth; pitchers' and hitters' spreads; spot the fake; `test.js`, `gametest.js` and boot-check (`js/` unchanged). `u1`'s 28 gates were judged from stored sums (`out/rule-u1.txt`: 8 out).
+
+### 9. How to test, and next
+From the repo's root, with `SCR` holding `s12.npz` (`r24-04b12/read12.py` on the ruled cache) and numpy, pandas, scipy on `PYTHONPATH`:
+```
+sh tools/lib/audit/r24-04b21/copy.sh $SCR/copy21
+BASE=tools/lib/audit/r24-04b21/arms/v1.json COPY=$SCR/copy21 sh tools/lib/audit/r24-04b21/run21.sh v1 none 700 a b c d
+python3 tools/lib/audit/r24-04b21/score21.py v1
+```
+**Next prompt:** "Read `state.md` 503 and `docs/overhaul/r24/map.md`. Rule on 503's flags 1 to 3 and pair 1, then write 4b21's build brief as one step after 4b19 and 4b22, starting from `v1`." Branch: `claude/r24-04b21m-1`.
+
+### 503a. The architect takes 503, and what hitters expect (Dec 25, 2026, Korean time)
+**Ruled (Claude's defaults):** 4b21 is built as **one step, eight gates, from `v1`,** after 4b19 and 4b22.
+1. **BABIP's extra .004** comes from grounders, so 4b15 owns it. 4b21 records it with a stop at .300.
+2. **Changeups keep their homers;** their 10th in 100 is recorded. 4b19's slow swings are read first, since they move exactly that end.
+3. **The table by type is allowed, and is a debt.** MLB's types do differ, but 64 numbers fitted to averages by type can hide a cause. So the build (i) reads what a good pitch is worth before it ships, (ii) checks that a pitch *between* two types (a hard changeup, a slurve) lands between them and doesn't jump, since adjusting will make such pitches, and (iii) reads `v1` on MLB seasons it wasn't fitted on.
+4. **Which side is fouled and fouls inside:** 4b15, with direction and curve.
+5. **Barrel:** `SWING.squareOff`, as proposed. The cause has a name now: better hitters meet the ball nearer the bat's middle.
+
+**What hitters expect** (the owner asked, Dec 25: "do we currently have players adapting and waiting for a certain pitch, or getting fooled by their expectations?"). *Read in the code:* a hitter who doesn't read a pitch always takes it for this pitcher's fastball (`cpuTiming`, `expect`); a few types are let go by more often, the same for every pitcher (`CPU.swing.type.take`); each time through helps a little (`PITCH.familiar`). Nothing knows the pitcher's mix, what a count calls for, or what was just thrown. **So one slow pitch over and over fools as well the tenth time as the first.** The owner has been asked which they mean: the scouting report (mix and count), that plus what was just seen, or that plus guessing as a style. MLB is measured before anything is sized (461a: a new pitch gave the old ones no boost).
+

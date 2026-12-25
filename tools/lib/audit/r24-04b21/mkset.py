@@ -1,0 +1,9 @@
+# fit21b.py's numbers (build) as the engine's levers, with a loss and a lift by type on top.   python3 mkset.py FIT.json OUT.json NAME [LOSS8,.. LIFT8,.. [EXTRA.json]]
+import sys, json, os; H = os.path.dirname(os.path.abspath(__file__)); T = ['FF', 'SI', 'FC', 'SL', 'ST', 'CU', 'CH', 'FS']; q = json.load(open(sys.argv[1])); u = json.load(open(H + '/../r24-04b14/arms/u1.json')); r = lambda x: round(float(x), 4); B = dict(inside=-.9622, outside=-.6484, up=-.5483, low=-.3647)
+CH = dict(FF=.7, SI=1.999, FC=3.383, SL=2.3, ST=2.3, CU=2.3, CH=2.3, FS=2.3); RE = dict(FF=1.1918, SI=1.2474, FC=1.1403, SL=.9172, ST=1.0066, CU=.9999, CH=.9817, FS=.9455); FS = dict(FF=1.077, SI=1.1503, FC=1.0986, SL=1.2084, ST=1.0986, CU=1.0866, CH=1.2084, FS=1.0986); LI = dict(FF=-3.71, SI=-12.82, FC=-6.54, SL=-5.7, ST=-3.95, CU=-7.33, CH=-12.14, FS=-13.6)
+F = lambda k, i: q[k][i] if len(q[k]) == 8 else q[k][0 if i < 3 else 1]; s = {'SWING.meet': dict(at=-.9385, height=1.1792, rise=.0374, by={t: dict(at=r(F('at', i)), height=r(F('ht', i))) for i, t in enumerate(T)}), 'SWING.missAt.by': {t: {k: r(F({'inside': 'inn', 'outside': 'out'}.get(k, k), i) - B[k]) for k in B} for i, t in enumerate(T)}, 'SWING.fairShare': dict({t: r(FS[t] * q['core'][i]) for i, t in enumerate(T)}, two=1, one=1, off=.171)}
+for i, t in enumerate(T): s[f'TYPE.{t}.chase'] = r(1 + (CH[t] - 1) * 1 if len(q['chase']) != 8 else CH[t] * q['chase'][i]); s[f'TYPE.{t}.reach'] = r(RE[t] * q['reach'][i])
+if len(sys.argv) > 4:
+    for i, t in enumerate(T): s[f'TYPE.{t}.' + os.environ.get('LOSS', 'loss')] = float(sys.argv[4].split(',')[i]); s[f'TYPE.{t}.lift'] = r(LI[t] + float(sys.argv[5].split(',')[i]))
+if len(sys.argv) > 6: s.update(json.load(open(sys.argv[6])))
+o = json.load(open(sys.argv[2])) if os.path.exists(sys.argv[2]) else {}; o[sys.argv[3]] = s; json.dump(o, open(sys.argv[2], 'w'), indent=1)
