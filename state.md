@@ -15583,3 +15583,4 @@ Reads: `sum18b.py` (one screen), `bydir.py`, `triples.py`, `pull.py`, `foulshare
 4. **Directions are refitted once more in the joint build**, on 507c's home plate.
 5. **Weak contact is split in two,** so neither is overloaded: **4b15c** (report 509): far-off contact, one collision, what goes foul; **4b15d** (report 510): weak grounders' direction and number. Then the joint build.
 **Open and kept in the map:** outfielders' 17 ft random spot and `dareBat3` are still part patches; Hands should move `hot` (step 11).
+- **Pop-ups:** balls at 50+ degrees are 10.5 % on `g7` (901 and 905), MLB 2025 10.3. The number is right; they come off the wrong pitches (507e). Under 60 mph 6.6 % (MLB 2025 3.7).
