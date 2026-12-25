@@ -1,0 +1,16 @@
+carry in ft at 100 mph and 28 degrees, a mph, spread of like balls | the distance where half leave the park, and how gradual (10 to 90 %)
+  other line MLB   350.3  4.5   12.9 |    359    35 | balls 1305, homers 15.5 %
+  other line g7    358.6  4.8    8.5 |    356    23 | balls 1419, homers 34.4 %
+  other line e3    358.8  4.7    8.8 |    356    22 | balls 1200, homers 28.8 %
+  other gap  MLB   367.1  4.6   12.4 |    383    35 | balls 2379, homers 14.4 %
+  other gap  g7    371.8  5.0    9.0 |    384    17 | balls 2040, homers 17.4 %
+  other gap  e3    373.2  5.0    8.7 |    385    17 | balls 2123, homers 15.1 %
+  center     MLB   383.8  4.8   13.8 |    405    26 | balls 6238, homers 15.9 %
+  center     g7    386.4  5.4    9.7 |    402    12 | balls 5057, homers 18.2 %
+  center     e3    387.1  5.4    9.0 |    401    12 | balls 5215, homers 18.6 %
+  pull gap   MLB   386.9  4.8   16.0 |    380    31 | balls 2872, homers 49.8 %
+  pull gap   g7    385.0  5.4   11.2 |    384    14 | balls 2683, homers 39.5 %
+  pull gap   e3    385.7  5.5   10.1 |    384    17 | balls 2611, homers 36.2 %
+  pull line  MLB   373.1  4.6   17.4 |    356    31 | balls 2352, homers 62.8 %
+  pull line  g7    371.2  5.2   12.7 |    356    20 | balls 2172, homers 56.1 %
+  pull line  e3    372.7  5.2   11.0 |    355    21 | balls 2030, homers 57.7 %
