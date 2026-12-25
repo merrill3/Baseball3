@@ -1,0 +1,20 @@
+platoon, left              31.645   21.254   22.559   24.367   31.760   25.064  chance 6.812 5.986 4.334 6.276 3.966 5.448
+platoon, right             21.130   13.869   17.545   14.124    6.231   11.635  chance 3.306 3.796 4.197 2.628 3.574 3.821
+starter, 2nd time          14.104   11.541    7.779   11.620    6.815   13.263  chance 4.113 3.326 4.015 3.631 4.793 3.799
+starter, 3rd time           7.469   15.642   10.171    8.289    6.393    0.404  chance 4.363 5.575 3.413 4.509 6.331 6.247
+four-seamer speed          10.782    9.930   10.006   10.738    9.491   11.573  chance 0.749 0.544 0.794 0.661 0.607 0.607
+misses, same less opposite hand    1.950    1.790    1.779    1.338    1.402    1.131  chance 0.111 0.262 0.141 0.146 0.156 0.198
+starter, 3rd less 1st      21.572   27.183   17.950   19.910   13.208   13.668  chance 6.033 4.935 3.947 4.608 3.714 6.613
+double plays                0.761    0.777    0.791    0.733    0.718    0.725  chance 0.009 0.011 0.010 0.009 0.010 0.010
+reached on errors           0.256    0.234    0.219    0.229    0.208    0.214  chance 0.008 0.008 0.007 0.006 0.006 0.005
+home edge                  12.607    9.191    8.771    6.466    8.103    8.765  chance 1.876 2.059 2.417 2.282 2.356 1.174
+platoon, left            hand    23.77 time    17.03 speed    25.11
+platoon, right           hand     8.43 time    12.09 speed     6.05
+starter, 2nd time        hand     6.60 time     2.09 speed     7.04
+starter, 3rd time        hand    10.02 time     3.33 speed     9.57
+four-seamer speed        hand     9.49 time     9.49 speed     1.53
+misses, same less opposite hand hand    -0.11 time     1.40 speed     1.40
+starter, 3rd less 1st    hand    16.63 time     5.42 speed    16.62
+double plays             hand     0.72 time     0.72 speed     0.72
+reached on errors        hand     0.21 time     0.21 speed     0.21
+home edge                hand     4.28 time     1.62 speed     0.96

@@ -1,0 +1,23 @@
+hits by kind read for ['today-116', 'today-117', 'k4-116', 'k4-117', 'k4-118', 'k4-119']
+A, MLB's numbers               no fault                     passes 1.000  (gates 1.00, guards out 1.00, widest 1.00)  {}
+A, MLB's numbers               grounders of today           passes 0.000  (gates 0.00, guards out 1.00, widest 0.00)  {'hits on grounders': 1.0}
+A, MLB's numbers               k4's flies                   passes 0.000  (gates 0.00, guards out 1.00, widest 1.00)  {'hits on flies': 1.0}
+A, MLB's numbers               misses by height of today    passes 0.000  (gates 0.00, guards out 1.00, widest 0.00)  {'misses high, just off': 1.0, 'misses high, just in': 1.0, 'four-seamers at the bottom': 1.0, 'misses by height and type': 1.0, 'misses low, just off': 0.93}
+A, MLB's numbers               strikeouts +1 point          passes 0.000  (gates 0.00, guards out 1.00, widest 1.00)  {'strikeouts': 1.0}
+A, MLB's numbers               homers +8 %                  passes 0.000  (gates 0.00, guards out 1.00, widest 1.00)  {'homers': 1.0}
+A, MLB's numbers               walks +1 point               passes 0.000  (gates 0.00, guards out 1.00, widest 1.00)  {'walks': 1.0}
+A, MLB's numbers               runs +5 %                    passes 0.000  (gates 0.00, guards out 1.00, widest 1.00)  {'runs': 1.0}
+A, MLB's numbers               reader: hand                 passes 0.000  (gates 0.00, guards out 1.00, widest 1.00)  {'misses, same less opposite hand': 1.0}
+A, MLB's numbers               reader: time                 passes 0.023  (gates 0.03, guards out 1.00, widest 0.84)  {'platoon, left': 0.97}
+A, MLB's numbers               reader: speed                passes 0.000  (gates 1.00, guards out 1.00, widest 0.00)  {}
+B, drifting as a season does   no fault                     passes 0.804  (gates 0.82, guards out 0.85, widest 0.86)  {'strikeouts': 0.07, 'hits on flies': 0.07, 'misses high, just off': 0.07, 'misses by type, average': 0.07, 'swings in the zone by type, average': 0.07}
+B, drifting as a season does   grounders of today           passes 0.000  (gates 0.00, guards out 0.85, widest 0.00)  {'hits on grounders': 1.0, 'strikeouts': 0.07, 'hits on flies': 0.07, 'misses high, just off': 0.07, 'misses by type, average': 0.07}
+B, drifting as a season does   k4's flies                   passes 0.000  (gates 0.00, guards out 0.85, widest 0.86)  {'hits on flies': 1.0, 'strikeouts': 0.07, 'misses high, just off': 0.07, 'misses by type, average': 0.07, 'swings in the zone by type, average': 0.07}
+B, drifting as a season does   misses by height of today    passes 0.000  (gates 0.00, guards out 0.85, widest 0.32)  {'misses high, just off': 1.0, 'misses high, just in': 1.0, 'four-seamers at the bottom': 1.0, 'misses by height and type': 1.0, 'misses low, just off': 0.57}
+B, drifting as a season does   strikeouts +1 point          passes 0.000  (gates 0.00, guards out 0.85, widest 0.86)  {'strikeouts': 0.98, 'hits on flies': 0.07, 'misses high, just off': 0.07, 'misses by type, average': 0.07, 'swings in the zone by type, average': 0.07}
+B, drifting as a season does   homers +8 %                  passes 0.000  (gates 0.00, guards out 0.85, widest 0.86)  {'homers': 0.99, 'strikeouts': 0.07, 'hits on flies': 0.07, 'misses high, just off': 0.07, 'misses by type, average': 0.07}
+B, drifting as a season does   walks +1 point               passes 0.000  (gates 0.00, guards out 0.85, widest 0.86)  {'walks': 1.0, 'strikeouts': 0.07, 'hits on flies': 0.07, 'misses high, just off': 0.07, 'misses by type, average': 0.07}
+B, drifting as a season does   runs +5 %                    passes 0.000  (gates 0.00, guards out 0.85, widest 0.86)  {'runs': 0.99, 'strikeouts': 0.07, 'hits on flies': 0.07, 'misses high, just off': 0.07, 'misses by type, average': 0.07}
+B, drifting as a season does   reader: hand                 passes 0.000  (gates 0.00, guards out 0.85, widest 0.86)  {'misses, same less opposite hand': 1.0, 'platoon, left': 0.09, 'strikeouts': 0.07, 'hits on flies': 0.07, 'misses high, just off': 0.07}
+B, drifting as a season does   reader: time                 passes 0.234  (gates 0.29, guards out 0.83, widest 0.69)  {'platoon, left': 0.63, 'platoon, right': 0.14, 'strikeouts': 0.07, 'hits on flies': 0.07, 'misses high, just off': 0.07}
+B, drifting as a season does   reader: speed                passes 0.000  (gates 0.80, guards out 0.83, widest 0.00)  {'strikeouts': 0.07, 'hits on flies': 0.07, 'misses high, just off': 0.07, 'misses by type, average': 0.07, 'swings in the zone by type, average': 0.07}
