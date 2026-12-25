@@ -1,19 +1,19 @@
 A TRIAL on j2 against today, seasons 108-111: not a verdict
 
-j misses | 2.69 | head 5.89 | [0.00, 3.00] | pass
-j fouls | 2.24 | head 5.09 | [0.00, 3.40] | pass
-j side fouled | 8.52 | head 28.97 | [0.00, 13.00] | pass
-j FF bottom in | 16.80 | head 23.57 | [, 18.00] | pass
-j high in | 0.02 | head -6.66 | [-2.00, 2.00] | pass
-j high off | 0.81 | head -4.33 | [-2.00, 2.00] | pass
-j rise top, errors | 11.24 | head -5.97 | [3.00, ] | pass
-j rise bottom, errors | -8.62 | head -6.72 | [, -3.00] | pass
+j misses | 2.69 | head 5.84 | [0.00, 3.00] | pass
+j fouls | 2.24 | head 5.19 | [0.00, 3.40] | pass
+j side fouled | 8.52 | head 28.90 | [0.00, 13.00] | pass
+j FF bottom in | 16.80 | head 22.88 | [, 18.00] | pass
+j high in | 0.02 | head -6.56 | [-2.00, 2.00] | pass
+j high off | 0.81 | head -3.95 | [-2.00, 2.00] | pass
+j rise top, errors | 11.24 | head -6.15 | [3.00, ] | pass
+j rise bottom, errors | -8.62 | head -6.97 | [, -3.00] | pass
 j strikeouts | 21.92 | head 22.33 | [22.00, 22.80] | MISS
-j exit gap | 1.21 | head 2.31 | [0.00, 1.20] | MISS
-j order | 0.83 | head -0.38 | [0.75, ] | pass
-j FF on top | 0.27 | head -1.78 | [0.00, ] | pass
-j FF over CH | 1.01 | head -1.05 | [1.30, ] | MISS
-j best FF launch | 18.47 | head 24.98 | [, 18.00] | MISS
+j exit gap | 1.21 | head 2.29 | [0.00, 1.20] | MISS
+j order | 0.83 | head -0.45 | [0.75, ] | pass
+j FF on top | 0.27 | head -1.85 | [0.00, ] | pass
+j FF over CH | 1.01 | head -0.93 | [1.30, ] | MISS
+j best FF launch | 18.47 | head 25.00 | [, 18.00] | MISS
 j value mean | 0.17 | head 0.18 | [0.00, 0.20] | pass
 j value FF | -0.01 | head 0.22 | [-0.35, 0.35] | pass
 j value SI | 0.42 | head 0.09 | [-0.35, 0.35] | MISS
@@ -23,70 +23,70 @@ j value ST | -0.44 | head -0.20 | [-0.35, 0.35] | MISS
 j value CU | -0.50 | head -0.38 | [-0.35, 0.35] | MISS
 j value CH | 0.03 | head 0.02 | [-0.35, 0.35] | pass
 j value FS | -0.02 | head 0.02 | [-0.35, 0.35] | pass
-j 110+ | 2.24 | head 2.61 | [, 2.60] | pass
-j launch FF | 25.08 | head 20.34 | [19.26, 21.26] | MISS
-j launch SI | 10.16 | head 4.97 | [4.17, 6.17] | MISS
-j launch FC | 20.67 | head 17.05 | [15.31, 17.43] | MISS
-j launch SL | 15.75 | head 14.61 | [12.97, 14.97] | MISS
-j launch ST | 21.38 | head 17.40 | [17.06, 20.97] | MISS
-j launch CU | 11.08 | head 17.03 | [3.27, 17.40] | pass
-j launch CH | 11.36 | head 10.41 | [7.22, 10.58] | MISS
-j launch FS | 10.43 | head 6.82 | [5.74, 7.74] | MISS
-j exit FF | 0.61 | head -0.49 | [-0.55, 5.22] | pass
+j 110+ | 2.24 | head 2.62 | [, 2.60] | pass
+j launch FF | 25.08 | head 20.16 | [19.26, 21.26] | MISS
+j launch SI | 10.16 | head 4.61 | [4.17, 6.17] | MISS
+j launch FC | 20.67 | head 17.19 | [15.17, 17.57] | MISS
+j launch SL | 15.75 | head 14.16 | [12.97, 14.97] | MISS
+j launch ST | 21.38 | head 17.11 | [16.77, 21.26] | MISS
+j launch CU | 11.08 | head 17.43 | [2.87, 17.79] | pass
+j launch CH | 11.36 | head 10.19 | [7.44, 10.36] | MISS
+j launch FS | 10.43 | head 7.05 | [5.74, 7.74] | MISS
+j exit FF | 0.61 | head -0.46 | [-0.52, 5.18] | pass
 j exit SI | 0.22 | head -0.93 | [-1.03, 2.39] | pass
-j exit FC | 0.34 | head 0.57 | [-2.08, 0.71] | pass
-j exit SL | 0.13 | head 0.70 | [-2.77, 0.81] | pass
-j exit ST | -2.14 | head 0.07 | [-5.45, 0.21] | pass
-j exit CU | -0.66 | head 1.29 | [-3.48, 1.42] | pass
-j exit CH | -0.40 | head 0.56 | [-6.15, 0.68] | pass
-j exit FS | -0.86 | head 0.73 | [-5.06, 0.94] | pass
-j homers FF | 5.90 | head 5.37 | [4.69, 6.09] | pass
-j homers SI | 3.14 | head 2.81 | [2.36, 3.76] | pass
-j homers FC | 4.95 | head 5.23 | [4.23, 5.63] | pass
-j homers SL | 4.02 | head 4.88 | [4.13, 5.53] | MISS
-j homers ST | 3.91 | head 4.99 | [4.07, 5.47] | MISS
+j exit FC | 0.34 | head 0.43 | [-1.94, 0.57] | pass
+j exit SL | 0.13 | head 0.63 | [-2.69, 0.74] | pass
+j exit ST | -2.14 | head 0.31 | [-5.69, 0.45] | pass
+j exit CU | -0.66 | head 1.40 | [-3.59, 1.53] | pass
+j exit CH | -0.40 | head 0.47 | [-6.07, 0.60] | pass
+j exit FS | -0.86 | head 0.60 | [-4.93, 0.81] | pass
+j homers FF | 5.90 | head 5.39 | [4.69, 6.09] | pass
+j homers SI | 3.14 | head 2.80 | [2.36, 3.76] | pass
+j homers FC | 4.95 | head 5.25 | [4.23, 5.63] | pass
+j homers SL | 4.02 | head 4.54 | [4.13, 5.53] | MISS
+j homers ST | 3.91 | head 4.91 | [4.07, 5.47] | MISS
 j homers CU | 2.85 | head 4.78 | [3.78, 5.18] | MISS
-j homers CH | 2.22 | head 3.56 | [2.86, 4.26] | MISS
+j homers CH | 2.22 | head 3.51 | [2.86, 4.26] | MISS
 j homers FS | 2.05 | head 2.79 | [2.49, 4.54] | MISS
-j homers mean gap | 0.65 | head 0.15 | [0.00, 0.45] | MISS
-j pop-ups mean gap | 3.06 | head 2.67 | [-2.74, 2.74] | MISS
-j in play | 2.36 | head 5.69 | [, ] | pass (read only)
-j rise top | 2.00 | head -0.92 | [, ] | pass (read only)
-j rise bottom | -1.07 | head -0.80 | [, ] | pass (read only)
+j homers mean gap | 0.65 | head 0.18 | [0.00, 0.45] | MISS
+j pop-ups FF | 17.69 | head 10.94 | [10.72, 17.07] | MISS
+j pop-ups SI | 8.15 | head 6.77 | [4.07, 7.00] | MISS
+j pop-ups FC | 14.99 | head 13.36 | [9.57, 13.74] | MISS
+j pop-ups SL | 7.81 | head 9.84 | [9.59, 10.56] | MISS
+j pop-ups ST | 16.88 | head 17.06 | [10.82, 15.56] | MISS
+j pop-ups CU | 12.20 | head 18.22 | [0.74, 12.36] | pass
+j pop-ups CH | 6.54 | head 9.39 | [6.30, 9.63] | pass
+j pop-ups FS | 6.17 | head 7.35 | [5.39, 7.71] | pass
+j in play | 2.36 | head 5.72 | [, ] | pass (read only)
+j rise top | 2.00 | head -0.96 | [, ] | pass (read only)
+j rise bottom | -1.07 | head -0.81 | [, ] | pass (read only)
 j slope inside FF | -0.03 | head -0.12 | [, ] | pass (read only)
-j exit | 87.99 | head 87.60 | [, ] | pass (read only)
-j launch | 17.41 | head 14.71 | [, ] | pass (read only)
-j pop-ups | 12.31 | head 11.21 | [, ] | pass (read only)
-j ground | 38.64 | head 42.79 | [, ] | pass (read only)
+j exit | 87.99 | head 87.63 | [, ] | pass (read only)
+j launch | 17.41 | head 14.47 | [, ] | pass (read only)
+j pop-ups | 12.31 | head 11.01 | [, ] | pass (read only)
+j ground | 38.64 | head 43.19 | [, ] | pass (read only)
 j value worst | 0.50 | head 0.38 | [, ] | pass (read only)
-j launch mean gap | 3.63 | head 0.98 | [, ] | pass (read only)
-j ground mean gap | 4.45 | head 1.46 | [, ] | pass (read only)
-j spread mean gap | 2.04 | head 2.72 | [, ] | pass (read only)
-j best launch mean gap | 2.87 | head 5.10 | [, ] | pass (read only)
-j pop-ups FF | 17.69 | head 11.12 | [, ] | pass (read only)
-j pop-ups SI | 8.15 | head 7.06 | [, ] | pass (read only)
-j pop-ups FC | 14.99 | head 13.34 | [, ] | pass (read only)
-j pop-ups SL | 7.81 | head 10.14 | [, ] | pass (read only)
-j pop-ups ST | 16.88 | head 17.93 | [, ] | pass (read only)
-j pop-ups CU | 12.20 | head 18.17 | [, ] | pass (read only)
-j pop-ups CH | 6.54 | head 9.71 | [, ] | pass (read only)
-j pop-ups FS | 6.17 | head 7.40 | [, ] | pass (read only)
-j spread FF | 26.04 | head 23.75 | [, ] | pass (read only)
-j spread SI | 28.16 | head 29.50 | [, ] | pass (read only)
-j spread FC | 27.76 | head 29.05 | [, ] | pass (read only)
-j spread SL | 24.13 | head 27.71 | [, ] | pass (read only)
-j spread ST | 29.65 | head 35.21 | [, ] | pass (read only)
-j spread CU | 33.69 | head 36.47 | [, ] | pass (read only)
-j spread CH | 25.82 | head 30.08 | [, ] | pass (read only)
-j spread FS | 25.85 | head 29.65 | [, ] | pass (read only)
-j best launch FF | 18.47 | head 24.98 | [, ] | pass (read only)
-j best launch SI | 7.90 | head 10.72 | [, ] | pass (read only)
-j best launch FC | 16.01 | head 18.12 | [, ] | pass (read only)
-j best launch SL | 13.80 | head 15.19 | [, ] | pass (read only)
-j best launch ST | 16.07 | head 16.61 | [, ] | pass (read only)
-j best launch CU | 10.20 | head 15.03 | [, ] | pass (read only)
-j best launch CH | 7.31 | head 10.73 | [, ] | pass (read only)
-j best launch FS | 7.84 | head 6.84 | [, ] | pass (read only)
+j launch mean gap | 3.63 | head 1.03 | [, ] | pass (read only)
+j ground mean gap | 4.45 | head 1.75 | [, ] | pass (read only)
+j spread mean gap | 2.04 | head 2.65 | [, ] | pass (read only)
+j best launch mean gap | 2.87 | head 5.11 | [, ] | pass (read only)
+j spread FF | 26.04 | head 23.65 | [, ] | pass (read only)
+j spread SI | 28.16 | head 29.32 | [, ] | pass (read only)
+j spread FC | 27.76 | head 28.82 | [, ] | pass (read only)
+j spread SL | 24.13 | head 27.39 | [, ] | pass (read only)
+j spread ST | 29.65 | head 34.81 | [, ] | pass (read only)
+j spread CU | 33.69 | head 35.88 | [, ] | pass (read only)
+j spread CH | 25.82 | head 29.98 | [, ] | pass (read only)
+j spread FS | 25.85 | head 29.35 | [, ] | pass (read only)
+j best launch FF | 18.47 | head 25.00 | [, ] | pass (read only)
+j best launch SI | 7.90 | head 10.61 | [, ] | pass (read only)
+j best launch FC | 16.01 | head 18.70 | [, ] | pass (read only)
+j best launch SL | 13.80 | head 14.74 | [, ] | pass (read only)
+j best launch ST | 16.07 | head 16.02 | [, ] | pass (read only)
+j best launch CU | 10.20 | head 14.94 | [, ] | pass (read only)
+j best launch CH | 7.31 | head 10.76 | [, ] | pass (read only)
+j best launch FS | 7.84 | head 6.80 | [, ] | pass (read only)
+j pop-ups mean gap | 3.06 | head 2.59 | [, ] | pass (read only)
 1 miss mean | 27.04 | head 100.00 | [0.00, 50.00] | pass
 1 miss inside, just off | 1.08 | head 15.49 | [-16.11, 16.11] | pass
 1 miss inside, just in | 1.71 | head 8.43 | [-8.84, 8.84] | pass
@@ -491,5 +491,5 @@ r r9 miss CU off, signed | 0.69 | head 4.40 | [, ] | pass (read only)
 r r9 miss CH off, signed | 3.96 | head 5.55 | [, ] | pass (read only)
 r r9 miss FS off, signed | 1.46 | head 2.85 | [, ] | pass (read only)
 
-4 seasons 108-111, 490 lines. MISSED: j strikeouts; j exit gap; j FF over CH; j best FF launch; j value SI; j value ST; j value CU; j launch FF; j launch SI; j launch FC; j launch SL; j launch ST; j launch CH; j launch FS; j homers SL; j homers ST; j homers CU; j homers CH; j homers FS; j homers mean gap; j pop-ups mean gap; 1 miss low, just off; 1 off SI; k together; 6 ground FF; 6 ground SI; 6 ground FC; 6 ground SL; 6 ground CH; 6 ground FS; 6 ground mean; 6 ground mean six; g whiff FC; g whiff CU
+4 seasons 108-111, 490 lines. MISSED: j strikeouts; j exit gap; j FF over CH; j best FF launch; j value SI; j value ST; j value CU; j launch FF; j launch SI; j launch FC; j launch SL; j launch ST; j launch CH; j launch FS; j homers SL; j homers ST; j homers CU; j homers CH; j homers FS; j homers mean gap; j pop-ups FF; j pop-ups SI; j pop-ups FC; j pop-ups SL; j pop-ups ST; 1 miss low, just off; 1 off SI; k together; 6 ground FF; 6 ground SI; 6 ground FC; 6 ground SL; 6 ground CH; 6 ground FS; 6 ground mean; 6 ground mean six; g whiff FC; g whiff CU
 Still to run, not read from seasons: j worth (`sh tools/lib/audit/r24-04b9j/worthj.sh $HEAD . POINT.json OUT 900 11,12,13`); g worth (`tools/lib/audit/r24-04/worthrun.sh $HS $BS build OUT; tools/lib/audit/r24-04/worthrun.sh $HS $HS head OUT; python3 tools/lib/audit/r24-03/worth.py OUT head build 104-115 ($HS, $BS: salted copies of $HEAD and the build)`); g ladders (`tools/lib/audit/r24-04/ladders.sh . OUT; node tools/lib/audit/r24-04b8/build/ladders.js OUT`); g time (`sh tools/lib/audit/r24-04b5/build/time.sh $HEAD . FOLDER 16 12`); g save (`node tools/lib/audit/r24-04/oldsave.js $HEAD .`); g tests (`node tools/test.js --jobs=4`); g gametest (`node tools/gametest.js 1000 7`); g seasontest (`node tools/seasontest.js`); g boot-check (`node tools/e2e/boot-check.js`)

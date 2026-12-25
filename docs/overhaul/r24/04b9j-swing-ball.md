@@ -16,8 +16,27 @@
 
 **Packet 1's own gates:** misses by height and type at most 3.0 off MLB on average (the point 4.4); fouls 3.4; the side of the ball 13; four-seamers just inside the bottom at most 18 %; 4b9's place, foul and strike gates; strikeouts 22.0 to 22.8. If they don't hold, stop and say which.
 
-## Packet 2: the ball (report **496**; dispatched after 495 is ruled)
-The depth loss off, the bat faster in front, launch by depth and height, `lift`, the off-centre loss partly in inches, balls met far in front, then the level. Aim for homers of **1.10 to 1.18**, BABIP and walks off their edges. The swing may be nudged, not remade. Fit on 104 to 127 and 329 to 352.
+## Packet 2: the ball (branch `claude/r24-04b9j-2`, report **496**)
+**Read first:** `state.md` 492b to 495c, `tools/lib/audit/r24-04b9j/` (plan, tools, `rulej.json`, `arms/j4.json`). `js/` stays unchanged.
+
+1. **What are the ratings worth, and why did it move?** Before any fit.
+   - Ten points, runs a game (6,000 paired games): Raw Power +105 % on today, Velocity -47 %, Contact +13 %, Barrel -23 %. Contact and Barrel hold.
+   - **Take the change apart:** the path, the edges, `contactAll`, the depth change, launch up. Which one moves Velocity, which one Raw Power? Use games, not seasons; pair the seeds.
+   - **MLB's price, if it can be had:** a mph of a pitcher's own fastball in run value (between pitchers with shape and place held, and the same pitcher a year apart); a mph of a hitter's bat speed or best exit speed in run value. Put ours on the same measure, in mph and not in points. Say if it is steady enough to use.
+   - **Send the architect this table** before the fit. MLB's price decides where it is steady. Otherwise: Velocity at least three quarters of today's, Raw Power within a third.
+2. **The swing's small refit:** cutters' `chase` free up to 3.4, sinkers' at 2.0. Strikeouts at 22.2 or more as a difference from today on 22.23.
+3. **The ball,** by arithmetic first, in this order, because each moves the next:
+   - launch counted in shares of the core (MLB agrees clearly, 495): the spread of launch, so pop-ups and grounders both;
+   - early swings: a smaller loss on flies that starts later (MLB falls off past 42 inches), **more** loss on front grounders;
+   - `lift` by type, `heightLA`, `depthLA`: launch is about 4 degrees too high on every fastball;
+   - the depth change and the off-centre part in inches, refitted;
+   - the level (`collision`, `attack`) last.
+4. **Play it:** fit on 104 to 127 and 329 to 352. **At most 24 seasons in all, at most four settings.** The last setting gets at least 8.
+5. **Limits set from play, not after it:** once early flies are mended, send the architect homers by type; 0.7 a type and 0.45 on average are provisional. Then the final fit.
+
+**Gates:** `rulej.json`, all of it, with 495b's changes. Aim inside, not at the edge: homers **1.10 to 1.18**, BABIP .289 to .295, walks under 8.7, runs 4.35 to 4.55. Run value by type 0.20 on average, 0.35 for one type.
+**Stop and report** if two lines can't both hold, if the worth of a rating can't be kept, or after the fourth setting.
+**Hand over:** one frozen setting for packet 3, the tool's chance on the seasons played, the lines nearest their limits.
 
 ## Packet 3: the check and the read (report **497**)
 One frozen point. The check: **48 fresh seasons, 425 to 472**: no line missed, and 75 % or more by the tool. Then the read, once, on **377 to 400**. The build's judge keeps **353 to 376**. Guards rehearsed on a pass: tests, both ladders, worth of the ratings (velocity at least three quarters of today's), old save, season time.
