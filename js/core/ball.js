@@ -546,8 +546,8 @@
     fieldAt(S, fd, at, p[0]);
     S.event(p[0], 'field', { pos: fd.pos, dive: reachT(fd, at) > p[0] });
     S.dir = dirOf(p[1], p[2]);
-    const play = errorPlay(g, c, D, off, S, fd, p[0] + 1, at, bbType(c.la), 1);
-    play.code = '1B'; play.batter = 1;
+    const play = errorPlay(g, c, D, off, S, fd, p[0] + 1, at, bbType(c.la), 1, true);
+    play.code = '1B';
     return play;
   }
   // A grounder an infielder can get to before it leaves the infield: { fd, t, p, k, dive } or null. not: a fielder it already got by.
@@ -915,7 +915,7 @@
 
   // An error: the batter is safe at first (or second), and runners move up `extra` bases past where they
   // were.
-  function errorPlay(g, c, D, off, S, fd, t, at, bb, extra) {
+  function errorPlay(g, c, D, off, S, fd, t, at, bb, extra, single) {
     const runners = [null, null, null];
     let last = 5;
     for (let i = 2; i >= 0; i--) {
@@ -928,7 +928,7 @@
       runTrack(S, rn, t0, (b) => arrive(rn, b, t0, rn.s0, rn.v0), to, null);
     }
     let bTo = g.rng.chance(0.25) ? 2 : 1;
-    if (bTo >= last) bTo = 1;
+    if (single || bTo >= last) bTo = 1; // a knocked-down ball (knocked) is a single
     const bt = off.batter;
     runTrack(S, bt, bt.box, (b) => arrive(bt, b, bt.box, 0, 0), bTo, null);
     S.ballAt(t + 0.8, [at[0] + 15, at[1] + 10], 0);
@@ -1188,7 +1188,8 @@
     const m = play.meta;
     const rn = g.bases[from - 1];
     const run = g.teams[g.half].inp[rn.id].run;
-    const D = defense(g, 'R');
+    const D = defense(g, 'R'), spots = play.script && play.script.fielders;
+    if (spots) for (const pos in D) D[pos].at = spots[pos][0].slice(1); // where each stood on this play
     const free = m.free || { t: m.catchT, at: m.catchAt, pos: m.fielder };
     const fd = D[free.pos];
     const leave = Math.max(m.catchT, m.back[from - 1] || 0) + run.read * 0.5;
