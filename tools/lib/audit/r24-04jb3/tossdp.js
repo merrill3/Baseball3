@@ -1,0 +1,14 @@
+// MLB's own grounders with a runner on first and under two out, through an arm's field, the same runners on.   node tossdp.js COPY ARM.json CELL.json BALLS.f32 (ev la sp L, .aa; .sit: bases, outs, the batter's and the runner's speed) OUT.f32 [PART PARTS]
+//   OUT rows of 22: index, foul, code, who, T0, ready, ball at second, cover there, runner there, ball at first, batter at first, base chosen, relay at first, feet run, feet to second, who covers, feet of the cover's way, margin at second, bases, outs, runners out, 0
+'use strict'; const fs = require('fs'), path = require('path'), [copy, arm, cell, inn, out, part, parts] = process.argv.slice(2), PO = ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF'], CODE = ['x', 'GO', 'FO', 'LO', 'PO', 'DP', 'FC', 'E', '1B', '2B', '3B', 'HR'];
+process.env.BIP = '/dev/null'; globalThis.__bip = []; const { loadCore } = require(path.resolve(copy, 'tools/lib/load.js')), { gameAt } = require(path.resolve(copy, 'tools/replay.js')), B3 = loadCore(), L0 = Object.assign({}, JSON.parse(fs.readFileSync(arm, 'utf8')), JSON.parse(fs.existsSync(cell) ? fs.readFileSync(cell, 'utf8') : cell), { 'BALL.fielded': true });
+for (const k in L0) { const p = k.split('.'), last = p.pop(); let o = B3.tune; for (const x of p) o = o[x]; o[last] = L0[k]; }
+const G = [gameAt(B3, 'R', 'toss'), gameAt(B3, 'L', 'toss-L')], f32 = (f) => { const b = fs.readFileSync(f); return new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); }, X = f32(inn), A = f32(inn + '.aa'), Q = f32(inn + '.sit'), n = X.length / 4, P = +(parts || 1), p0 = +(part || 0), W = 22, O = new Float32Array(Math.ceil((n - p0) / P) * W); let j = 0;
+for (let i = p0; i < n; i += P, j++) {
+  const [ev, la, sp, l] = X.subarray(4 * i, 4 * i + 4), [on, outs, vb, vr] = Q.subarray(4 * i, 4 * i + 4), g = G[l], bt = g.teams[g.half], me = bt.lineup[bt.spot], ids = bt.lineup.filter((x) => x !== me); g.park = B3.teams.list[i % 30].park;
+  g.bases = [0, 1, 2].map((k) => (on >> k & 1 ? { id: ids[k], resp: g.teams[1 - g.half].pitcher, earned: true } : null)); g.outs = outs; g.rng = B3.rng.create('t' + i);
+  const S0 = bt.inp[me].run.speed, S1 = bt.inp[ids[0]].run.speed; bt.inp[me].run.speed = vb; bt.inp[ids[0]].run.speed = vr; B3.dp5 = null;
+  const c = { dragZ: B3.rng.create('d' + i).normal(0, 1), ev, la, sp, pull: l ? sp : -sp, L: !!l, spinZ: g.rng.normal(0, 1), airZ: g.rng.normal(0, 1), aa: A[i], cutZ: B3.rng.create('c' + i).normal(0, 1) }, p = B3.ball.inPlay(g, c, null), d = B3.dp5 || [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  bt.inp[me].run.speed = S0; bt.inp[ids[0]].run.speed = S1; globalThis.__bip.length = 0; O.set([i, p.foul ? 1 : 0, CODE.indexOf(p.code), PO.indexOf(p.fielder), ...d, on, outs, p.foul ? 0 : p.runners.filter((x) => x === 0).length, 0], W * j);
+}
+fs.writeFileSync(out, Buffer.from(O.buffer)); globalThis.__bip.length = 0;

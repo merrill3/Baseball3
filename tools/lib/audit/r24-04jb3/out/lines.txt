@@ -1,0 +1,2 @@
+w1 901,902,903,904 | homers 1.1414 doubles 1.5401 triples 0.1325 hits on grounders 0.2688 | double plays 0.6479 OUT: grounders 0.590, doubled off 0.058 | runs 4.281 average 0.2333 K 22.38 errors 0.415
+w1 905,906,907,908 | homers 1.1115 doubles 1.5293 triples 0.1359 hits on grounders 0.2687 | double plays 0.6353 OUT: grounders 0.578, doubled off 0.057 | runs 4.245 average 0.2319 K 22.42 errors 0.426

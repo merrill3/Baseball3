@@ -16210,3 +16210,82 @@ All 66 are in `out/whole-q3.txt`. The other curves over 4 x: grounders' directio
 *From the fielders' session (branch `claude/r24-04jb-3`), halfway through 514. I read its tables and scripts; I have not replayed it.*
 **512a said .37 of the missing singles were the fielders'. That was a step short:** they catch those balls because our flies hang too long. Ours beside MLB's at the same distance: about .1 s too short at 14 to 22 degrees, .03 to .12 too long at 30 to 40, .16 to .2 at 40 to 60. MLB's outfielders are *faster* than ours (top 28.1 ft a second against 25.2) and stand nearer. **We had fitted distance and never time.** That is the kind of gap a table of totals can't show.
 **Ruled** (Claude's defaults): the flight is refitted on distance and time together, with MLB's spots and legs in and 512's patch out (`04jb-hang.md`, report 515, the same session after double plays). The port (513) goes on, since the code stays and only numbers and a term or two change. The season review waits for 515.
+
+## 514. Double plays rise a tenth and still miss the gate; the missing singles on flies are the ball's time in the air, so no fielder was mended (Dec 25, 2026)
+*A cloud session on `claude/r24-04jb-3`, brief `04jb-field.md`. On the copy only: nothing in `js/` changed. Scripts, arm and results: `tools/lib/audit/r24-04jb3/`.*
+
+**Verdict**
+- **Double plays: a real mend, short of the gate.** .57-.59 a team and game to **.64-.65** (gate .70 to .78, MLB .739). With runners thrown out tagging up, which MLB counts and our count missed, about .66. On MLB's own grounders our fielders now match MLB; in played games they still turn fewer, and I haven't found why.
+- **Flies: stopped and written to you, as the brief says** (your 512b). The patch in `q3` (6 ft deeper, .2 s slower) stays until the flight is refitted (515).
+- **My advice: take the two double-play levers into the port.** They break nothing I measured.
+
+🚩 **A correction to what I sent you:** I said Savant's clock starts at the pitch's release, and gave the gaps in seconds as measured. Savant's page does say release, but **my own tests don't confirm it**: "seconds more for each second the pitch flies" comes out anywhere from -.1 to 1.1 by how I ask (1: release, 0: contact). So trust the *shape* (low balls down too soon, high ones too late, about .3 s from end to end), not the level. If the clock started at contact, every gap would be about .4 s larger. The clock comes first in 515.
+
+## Double plays: what was wrong
+On grounders with a runner on first and under two out, MLB 2024 to 2026 beside `q3`:
+1. **The choice.** Ours tried second on 63 % of fielded balls (MLB 78): the short feed cost as much time as a long throw.
+2. **The turn.** Once tried, ours got both out 68 % of the time (MLB 55), whoever was running.
+3. **Liners.** A runner who wasn't stealing was never doubled off (MLB .05 a team and game).
+
+**The mends:** `BALL.two` (a quicker feed, a slower turn that varies) and `BALL.freeze` (on a liner an infielder catches, the runner turns back late and can be doubled off; the fielder may step on the base alone).
+
+| On MLB's own balls | MLB | `q3` | `w1` |
+|---|---|---|---|
+| Double plays for 100 chances | 30.6 | 30.7 | 30.3 |
+| Tried at second, for 100 | 56.0 | 45.2 | 56.3 |
+| Both out, of those tried, % | 54.6 | 68.0 | 53.8 |
+| Doubled off on infielders' catches, % | 17.2 | 0 | 19.0 |
+
+| Played, a team and game | MLB or gate | `q3` 901-904 | `w1` 901-904 | `w1` 905-908 (seen by `q3`) |
+|---|---|---|---|---|
+| **Double plays** | .70-.78 | .586 **out** | .648 **out** | .635 **out** |
+| Homers | 1.104-1.185 | 1.143 | 1.141 | 1.112 |
+| Doubles | 1.516-1.642 | 1.551 | 1.540 | 1.529 |
+| Triples | .1225-.1513 | .136 | .133 | .136 |
+| Hits on grounders | .2633-.2741 | .269 | .269 | .269 |
+| Runs (read, not aimed at) | | 4.33 | 4.28 | 4.25 (`q3` 4.30) |
+
+**Why still short, on grounders** (.58 against .65), by arithmetic:
+- About .02 is fewer chances: 2.04 a team and game, MLB 2.09.
+- **About .04 is fewer turned, and it is open.** For 100 chances the played games give 28.6; MLB's own balls sent through the same fielders gave 30.3 (MLB 30.4 to 30.6). `q3` had the same gap (29.2 against 30.7), so the mend didn't make it.
+- *It isn't mainly which grounders we hit:* with MLB's mix of speed, launch, direction and side, ours would still turn 28.9 (`remix.py`). Not tested: the played games' own fielders and runners, against the average ones in the tosses.
+
+**Whole curves (104 to 106):** typical 2.4 x (`q3` 2.3 to 2.4); 13 curves over 4 x (`q3` 12 to 13). None is worse than `q3` by more than .3 x. Hitters' averages 4.1 x (4.5), hits on balls in play 2.2 x (2.4). **Both still miss "today's game + 1 x"** (2.8 and 1.7). That is the singles, so 515.
+
+## Flies
+- **MLB's outfielders are faster than ours,** not slower: top 28.0 ft a second against 25.2 (from 40,605 near chances). Ours catch too much because our high flies stay up too long.
+- **The catch gate fails, unmended:** 9 of 20 cells of 300+ balls are more than 3 points off. Balls 120 to 220 ft out that are down in under 2.5 s get caught too often, by 5 or 6; those 220 to 310 ft out and down in 2 to 3.5 s too seldom, by 5 to 10.
+- **Infielders catch too many at 140 to 200 ft** (60 for 100 against 51, 44 against 33) and outfielders too few. That one may be the fielders'. I left it for 515, once the flight is right.
+
+## What failed
+- **The old lever `BALL.ldLean`** doubled off 75 to 96 % of runners; `freeze` replaces it.
+- **Two of my written expectations missed:** doubled off .058 (I wrote .03 to .05), and grounders .578 on 905 to 908 (.58 to .62).
+- **Uneven turns:** first basemen try second too often (80 for 100 on MLB's own balls, MLB 68), third basemen finish too few (45, MLB 53). Right-handed batters hit into 28 double plays for 100 chances (MLB 34), left-handed 29 (25).
+- **Runners off second are doubled off too often** (20 %, MLB 9), off first too seldom (13, MLB 19); outfielders never double one off a base (MLB 2 %).
+
+## For the port
+`r24-04jb3/port.diff` (99 lines, `js/core/ball.js` only), or `lever14.py` on a copy; numbers in `arms/w1.json`, `BALL.two` and `BALL.freeze`. Off until set. **Checked on season 901:** off, it is `q3` ball for ball; on, it is `w1` ball for ball. *It was cut from the copy, so lines may need moving by hand in 513's code.*
+
+## Claude's defaults
+- **Scope-shaping: I didn't chase the gate.** Making the turn better than MLB's might reach .70, but it would hide a cause nobody has found.
+- **Two levers for double plays, not one:** the grounder and the liner are different plays.
+- The turn no longer hurries for a fast batter: MLB's shows almost none.
+- `w1` keeps `q3`'s outfielder patch.
+- Runners thrown out tagging up are reported beside the total, not in it.
+
+## What isn't verified
+- Tag-up double plays: 600 games of average teams, not a season.
+- The fly tables rest on about 23,000 of MLB's balls, not all of them.
+- Ratings' worth of the infield and speed with these levers; game time; the big test.
+- Doubles in the air fall short (8.0 for 100, MLB 8.7) once MLB's legs, spots and hang are all in: open, in 515's brief.
+
+**Checks:** `test.js --jobs=3` all 359 passed, `gametest.js 1000 7` all checks passed, `boot-check.js` passed. The copy with `w1` on also passes `gametest.js 300 7` and the ball, script and earned-run tests. The owner has nothing new to try: the game is unchanged.
+
+**Prompt for the next session:** "Read `CLAUDE.md`, `state.md` 512b and 514, then `docs/overhaul/r24/04jb-hang.md`, and do that brief on `claude/r24-04jb-3`. Start from `tools/lib/audit/r24-04jb3/arms/w1.json` on the copy (`lever05.py` after 512's levers). Settle Savant's clock first. Nothing in `js/`; push only to your branch; report 515."
+
+### 514a. The architect on 514: both double-play mends are taken; what is left is named, not forced (Dec 25, 2026)
+*Read, not replayed. No `js/` change; merged.*
+1. **`BALL.two` and `BALL.freeze` go into the game,** but with 515's flight and outfielders in one second port, not now: 513 is still moving its tests, and moving them twice buys nothing.
+2. **The gate (.70 to .78) stays failed.** .64 to .65, or about .66 counted as MLB counts (runners out tagging up), against .739. It was right not to force it. **Open, for part 2 (places) or R2.5:** played games turn 28.6 of 100 chances where MLB's own balls give 30.3; right-handed batters hit into too few, left-handed too many. *My guess, not tested:* where each hitter's grounders go, which is also the widest curve we have left (grounders' direction, 13 x).
+3. **Savant's clock:** its own page says from the pitch's release, and that is the default for 515, to be tested by physics (512b's times are right in shape; the level is not sure).
+4. **Infielders catch too many at 140 to 200 ft:** read again once the flight is right (515).

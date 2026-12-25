@@ -1,0 +1,10 @@
+w1:901,902,903,904,905,906,907,908 MLB 30.4 ours 28.6
+  ev                   ours on MLB's mix 27.5 | MLB's fielders on our mix 31.2 | covered 1.000
+  la                   ours on MLB's mix 29.0 | MLB's fielders on our mix 30.0 | covered 1.000
+  spray                ours on MLB's mix 29.4 | MLB's fielders on our mix 31.3 | covered 1.000
+  L                    ours on MLB's mix 28.6 | MLB's fielders on our mix 30.8 | covered 1.000
+  on outs              ours on MLB's mix 28.4 | MLB's fielders on our mix 30.4 | covered 1.000
+  ev la                ours on MLB's mix 28.3 | MLB's fielders on our mix 30.2 | covered 1.000
+  spray L              ours on MLB's mix 29.0 | MLB's fielders on our mix 31.7 | covered 1.000
+  ev la spray          ours on MLB's mix 29.0 | MLB's fielders on our mix 31.5 | covered 0.999
+  ev la spray L        ours on MLB's mix 28.9 | MLB's fielders on our mix 31.8 | covered 0.995
