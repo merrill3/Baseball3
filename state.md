@@ -12907,7 +12907,7 @@ Packet 2 priced both on MLB, 2024 to 2026 (`tools/lib/audit/r24-04b9j/ball/` on 
 - **Raw Power may rise:** today's engine underprices it. The limit is +0.29 to +0.42 for ten points, the lower half of MLB's bracket, in place of "within a third of today" (495c). *Said plainly:* this was ruled after the table was seen, and the packet's own steadiness test failed for bat speed (the two MLB ways differ by 3.5 errors). The direction is the same in both; only the size isn't steady.
 - **For the map, later:** a faster MLB pitcher gives up fewer homers (-0.056 a game a mph); ours don't.
 
-## 496. DRAFT. The swing and the ball, packet 2: the ball is found but for two lines. Homers, hits, runs and the ratings' worth hold; sinkers' run value can't be won here, because our field turns twice as many choppers into hits as MLB's (Dec 25, 2026; a cloud session on `claude/r24-04b9j-2`)
+## 496. The swing and the ball, packet 2: the ball is found but for two lines. Homers, hits, runs and the ratings' worth hold; sinkers' run value can't be won here, because our field turns twice as many choppers into hits as MLB's (Dec 25, 2026; a cloud session on `claude/r24-04b9j-2`)
 **Verdict: stopped after the fourth setting, as the brief asks. `k4` is frozen (`tools/lib/audit/r24-04b9j/ball/arms/k4.json`), but the rule isn't met.** Over 12 seasons (116 to 127) it misses **7 of 490 lines**. Two are real, five sit on their limit.
 
 *Measured* unless marked *arithmetic*, *hypothesis* or *judgment*. `js/` is unchanged. No season on 353 to 400 or 425 to 472. No limit was loosened.
@@ -12990,9 +12990,9 @@ Runs a team-game, paired games. `k4`: 8 seeds of 1,500 games; today: 4. Linear w
 | **Velocity** | -0.32 | -0.17 | **-0.23** (.03) | -0.24 to -0.35 | +2.59, +2.45 |
 | **Raw Power** | +0.20 | +0.41 | **+0.33** (.03) | +0.29 to +0.42 | +1.65, +1.45 |
 | **Contact** | +0.26 | +0.30 | **+0.29** (.02) | no farther from MLB's +0.14 to +0.19 than today, beyond noise | -3.00, -2.76 |
-| **Barrel** | +0.16 | +0.13 | **+0.15 (.03)** | no farther from MLB's +0.17 to +0.25 than today, beyond noise | 0 |
+| **Barrel** (48 seeds each) | +0.13 | +0.13 (4 seeds) | **+0.13 (.01)** | no farther from MLB's +0.17 to +0.25 than today, beyond noise | 0 |
 
-**Barrel is being checked** against today's engine on 48 shared seeds; the answer replaces this line.
+**Barrel: the drop isn't real.** On the same 48 seeds of 1,500 games (the number was set beforehand), ten points are worth +0.134 today and +0.125 in `k4`: **0.010 less, with an error of 0.014.** Linear weights say the same (0.010 less, 0.012). The +0.16 against +0.12 seen before was the noise of four seeds. Both engines are under MLB's +0.17 to +0.25, by the same amount. So no lever is named; `ball/barrel.py`.
 
 **Why they had moved:** the swing took Velocity down (today's engine with only the new path and edges: -0.16 to -0.18). With the bat's path a miss hangs less on the hitter's scatter, and both ratings work through scatter: 1 % more of it adds 0.24 points of misses, 0.32 today. Raw Power rose from the swing (fewer misses for a fast bat) and from the depth change (+0.2 alone; the two overlap).
 
