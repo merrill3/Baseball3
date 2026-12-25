@@ -61,3 +61,25 @@ Misses at a flat (10th), a middle and a steep (90th) hitter:
 The gap up less down at a low-ball, a middle and a high-ball hitter: about +12, 0, -12 (10th, 50th, 90th).
 
 **The league:** misses +0.15 of a point over `p2c` on these three seasons (their leagues hold a few more Lift hitters than usual, +0.06 SD, which is chance: 40 other leagues average 0.00). Homers 1.15 to 1.17, runs 4.45 to 4.50, strikeouts +0.1 of a point, flies .240, doubles 1.58, the rest as `p2c`. Pitch lines out: 5 to 7.
+
+## 5. The first setting on 104 to 106, and what I expect on 473 to 480 (written before they are played)
+Every gate holds, so there is no second setting. `u1` is frozen (`arms/u1.json`).
+
+| | Gate | `p2c`, 104-106 | `u1`, 104-106 | Expected, 473-480 |
+|---|---|---|---|---|
+| Misses, one SD of Swing Path | 2.1 to 2.9 | 0.0 (.12) | +2.19 (.11); paired games +2.23 (.07) | +2.25 |
+| Fastballs high, middle, low | half of +2.71, +1.11, +1.34 | 0 | +2.65, +1.27, +0.96 | +2.65, +1.2, +1.25 |
+| Slow high, middle, low | half of +2.14, +1.78, +3.55 | 0 | +1.89, +2.03, +3.28 | +2.0, +2.0, +3.4 |
+| Homers, one SD (paired games) | .17 to .27 | +.25 | +.215 (.010) | not read from seasons |
+| Gap up less down | 8 to 11 | 2.7 | 10.0 | 9.7 |
+| Flies' hits | 239 on | 241.2 | 242.6 | 241.5 |
+| Grounders, liners | to 285; 633 to 653 | 281, 639 | 279, 643 | 280, 641 |
+| Pop-ups, choppers | 4 on; to 170 | 4.9, 160 | 5.2, 154 | 5, 157 |
+| BABIP | .287 to .295 | .2903 | .2897 | .291 |
+| Doubles, triples | 1.538 to 1.618; .117 to .157 | 1.587, .140 | 1.588, .137 | 1.587, .138 |
+| Homers, runs | 1.10 to 1.18; 4.35 to 4.55 | 1.171, 4.49 | 1.174, 4.49 | 1.150, 4.43 |
+| Pitch lines out of 490 | 8 at most, none by over half its band | 6 | 6 | 5 to 8 |
+
+- **How A's gate is read, fixed now:** the seasons' own number (hitters of 400 swings, Contact held). The paired games stand beside it.
+- **Most likely to fail:** doubles or homers by chance (homers are .006 inside on 104-106), and one pitch line. Odds that all gates hold: 60 %.
+- `rule14.json` is `rulej.json` with this step's seeds; no line or band differs. Today's engine is played on the same eight for the rule's lines.

@@ -11,4 +11,5 @@ def ours(arm, seeds):
     d = pd.concat(L, ignore_index=True); d['fast'] = d.t < 3; d['h'] = (d.z - ZB) / (ZT - ZB); d['pl'] = np.where(d.h > .66, 0, np.where(d.h >= .33, 1, 2)) + np.where(d.fast, 0, 3); return d
 def pm(d, mul=1.): s = d.sd.values * mul; return 100 * np.where(d.R > 0, 1 - (ndtr((d.R - d['mean']) / s) - ndtr((-d.R - d['mean']) / s)), 1.)
 def wls(X, y, w, i):
+    X, y, w = [np.asarray(v, float) for v in X], np.asarray(y, float), np.asarray(w, float)
     X = np.column_stack([np.ones(len(y))] + X); A = np.linalg.inv(X.T @ (X * w[:, None])); b = A @ (X.T @ (w * y)); e = y - X @ b; U = pd.DataFrame(X * (w * e)[:, None]).groupby(i).sum().values; return b, np.sqrt(np.diag(A @ (U.T @ U) @ A))
