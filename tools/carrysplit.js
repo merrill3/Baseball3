@@ -5,7 +5,7 @@
 // Usage: node tools/carrysplit.js --cache=V2 [--consts=c1|today|FILE.json] [--json=FILE]
 //   --consts: c1 (default: R2.3c1's proposed constants, tools/lib/audit/v2/flightfit-r23c1.json, as the plan says "after
 //   c1's model"), today (tune.js), or a JSON file whose `proposed` (or top level) holds the eight flight constants.
-// The engine's carry: flightfit.js's airFlight with no fence (the ball's first landing at the league's mean park, air 1).
+// The engine's carry (the old flight's, before state.md 513): flightfit.js's airFlight with no fence (the ball's first landing at the league's mean park, air 1).
 // The set split (Claude's defaults): balls whose engine carry falls 40+ ft short of the fence at their direction, so a wall
 //   neither stops the real ball nor bounces the engine's (selected on the engine's carry, not on the real distance, so the
 //   residual isn't cut); the deeper balls are reported apart (their real distance is cut by the wall unless they left).
@@ -16,14 +16,14 @@ const fs = require('fs');
 const path = require('path');
 const { loadCore } = require('./lib/load');
 const cache = require('./lib/audit/cache');
-const { airFlight, readBalls, KEYS } = require('./flightfit');
+const { airFlight, readBalls, oldBall, KEYS } = require('./flightfit');
 const C = require('./lib/audit/carry/split');
 
 const MARGIN = 40;
 const LA_BANDS = [6, 15, 25, 35, 50, 70], CARRY_BANDS = [0, 200, 250, 300, 350, 1e9];
 
 function constsOf(arg, B3) {
-  const today = Object.assign({}, B3.tune.BALL);
+  const today = oldBall(B3);
   if (arg === 'today') return today;
   const f = arg === 'c1' || !arg ? path.join(__dirname, 'lib/audit/v2/flightfit-r23c1.json') : arg;
   const j = JSON.parse(fs.readFileSync(f, 'utf8')), src = j.proposed || j;

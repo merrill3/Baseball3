@@ -15,7 +15,7 @@
 //   --keep   keeps the scratch cache in DIR (default: a temporary folder, removed after); --cache=DIR reads a kept one, no play
 //   --json   writes the table as JSON (to FILE, or to stdout in place of the text table)
 // The engine's MLB-named columns (Claude's defaults, R2.2a; each row that uses one says so):
-//   attack_angle  the engine's swing plane, SWING.attack + pathLA x the hitter's Swing Path ("engine plane": one per hitter)
+//   attack_angle  the engine's swing plane, SWING.hit.at + pathLA x the hitter's Swing Path ("engine plane": one per hitter)
 //   intercept_ball_minus_batter_pos_y_inches  contact depth: MLB's median depth (29.2 in, L1.timing.depth_mean) less the swing's
 //                 timing (ms, early below 0) x the pitch's plate speed (release x SWING.plateShare, in a ms); so the league's
 //                 level is MLB's by construction and the rows measure the spread across and within hitters
@@ -79,7 +79,7 @@ function hook(linksOff, bad) {
       const side = g.teams[g.half], id = side.lineup[side.spot], b = side.inp[id];
       const rec = { b: id, hx: pitch.hx, vz: pitch.vz };
       if (swing.swing) {
-        rec.plane = Sw.attack + Sw.pathLA * (b.bat.swingPath || 0);
+        rec.plane = Sw.hit.at + Sw.pathLA * (b.bat.swingPath || 0);
         rec.depth = DEPTH0 - swing.timing * pitch.speed * Sw.plateShare * MPH_IN_MS;
       }
       buf.push(rec);
@@ -235,7 +235,7 @@ function swpath(V4, speed, rng) {
 
 function ladders(M, MO) {
   const out = [], sec = (t) => out.push({ section: t }), rng = M.rng, b1 = M.b1, B1J = OUT('B1').metrics, B2J = OUT('B2'), B4J = OUT('B4');
-  const plane = 'engine plane: SWING.attack + pathLA x Swing Path, one per hitter', depth = 'engine depth: 29.2 in less timing ms x plate speed';
+  const plane = 'engine plane: SWING.hit.at + pathLA x Swing Path, one per hitter', depth = 'engine depth: 29.2 in less timing ms x plate speed';
   sec('B1: the batter ladders (batter-seasons, B1\'s filter: 250+ PA or 300+ competitive swings)');
   out.push(ladder('L1.contact.zone_contact', 'zone contact, %', col(b1, 'zone_contact')));
   out.push(ladder('L1.contact.whiff', 'whiffs per swing, %', col(b1, 'whiff')));

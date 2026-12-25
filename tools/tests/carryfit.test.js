@@ -11,7 +11,7 @@ function ballAt(ev, la, fence) { return { ev, la, pull: 0, fence, wallH: 8 }; }
 
 module.exports = function (t) {
   t.test('no spread is the plain flight; a spread makes the home run a share near the fence', () => {
-    const B3 = loadCore(), P = Object.assign({}, B3.tune.BALL, { live: 1 });
+    const B3 = loadCore(), P = Object.assign(F.oldBall(B3), { live: 1 });
     const b = ballAt(100, 20, 1e9), plain = F.airFlight(b, P);
     const z = CF.spread(b, P, { spin: 0, air: 0 }, CF.GH3, CF.GH3);
     assert.ok(Math.abs(z.r - plain.r) < 1e-9 && z.v < 1e-9, 'no spread: ' + z.r + ' vs ' + plain.r);
@@ -22,7 +22,7 @@ module.exports = function (t) {
     assert.ok(p[0] > p[2] + 0.2 && p[4] < p[2] - 0.2, 'more and less likely 30 ft either side: ' + p.join(', '));
   });
   t.test('the quadrature spread matches sampled draws', () => {
-    const B3 = loadCore(), P = Object.assign({}, B3.tune.BALL, { live: 1 }), b = ballAt(102, 30, 1e9), sig = { spin: 0.35, air: 0.03 };
+    const B3 = loadCore(), P = Object.assign(F.oldBall(B3), { live: 1 }), b = ballAt(102, 30, 1e9), sig = { spin: 0.35, air: 0.03 };
     const q = CF.spread(b, P, sig, CF.GH5, CF.GH3);
     let s = 1, n = 6000, m = 0, m2 = 0;
     const u = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };

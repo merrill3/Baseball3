@@ -112,7 +112,7 @@ async function load(dir, B3) {
 }
 
 function startConsts(which, B3) {
-  const today = Object.assign({}, B3.tune.BALL), c1 = CS.constsOf('c1', B3);
+  const today = Object.assign(F.oldBall(B3)), c1 = CS.constsOf('c1', B3);
   if (which === 'A') return Object.assign({}, c1, { hookFrom: HOOK_FROM });
   if (which === 'B') return Object.assign({}, today, { hookFrom: HOOK_FROM });
   if (which === 'C') { const P = Object.assign({}, today); for (const k of KEYS) P[k] = Math.sqrt(today[k] * c1[k]); P.hookFrom = HOOK_FROM; return P; }
@@ -198,10 +198,10 @@ async function main() {
   const P_T = pool(train, threads);
   const J = async (P, sig, five) => scoreOf(await P_T.eval(P, sig, five));
   const rows = [];
-  for (const s of starts) { const r = await J(Object.assign({}, B3.tune.BALL, s.consts), sig0); rows.push({ start: s.start, sampleJ: s.J, trainJ: r.J, cellRms: r.cellRms, hrGap: r.hrGap, ballRms: r.ballRms, consts: s.consts, from: s.from }); }
+  for (const s of starts) { const r = await J(Object.assign(F.oldBall(B3), s.consts), sig0); rows.push({ start: s.start, sampleJ: s.J, trainJ: r.J, cellRms: r.cellRms, hrGap: r.hrGap, ballRms: r.ballRms, consts: s.consts, from: s.from }); }
   rows.sort((a, b) => a.trainJ - b.trainJ);
   say('starts on every train ball: ' + rows.map((r) => r.start + ' J ' + r.trainJ.toFixed(2) + ' (cell rms ' + r.cellRms.toFixed(2) + ', HR ' + (100 * r.hrGap).toFixed(1) + '%)').join('; '));
-  const best = Object.assign({}, B3.tune.BALL, rows[0].consts);
+  const best = Object.assign(F.oldBall(B3), rows[0].consts);
   const fit = async (Pstart, sig, evals) => {
     const r = await nmAsync(async (x) => (await J(toP(Pstart, x), sig)).J, KEYS.map(() => 0), KEYS.map(() => 0.04), evals);
     return toP(Pstart, r.x);
@@ -228,7 +228,7 @@ async function main() {
   say('drag on 2024 ' + d24.toPrecision(4) + '; 2025 x' + (d25 / after.drag).toFixed(3) + ', 2026 x' + (d26 / after.drag).toFixed(3));
   // The report (5 x 3 nodes): train, held out, by season, the cells, home runs by exit speed x launch angle; beside the same
   // constants with no spread, R2.3c1's proposal and today's.
-  const today = Object.assign({}, B3.tune.BALL), c1 = CS.constsOf('c1', B3);
+  const today = Object.assign(F.oldBall(B3)), c1 = CS.constsOf('c1', B3);
   const table = async (P, sig) => {
     const per = await Promise.all([train, held].map(async (set) => { const pl = pool(set, threads); try { return scoreOf(await pl.eval(P, sig, true)); } finally { pl.close(); } }));
     const years = {};
@@ -283,5 +283,5 @@ async function main() {
 if (!isMainThread) {
   const balls = workerData.balls;
   parentPort.on('message', (m) => parentPort.postMessage(sums(balls, m.P, m.sig, m.five ? GH5 : GH3, GH3)));
-} else if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
+} else if (require.main === module) { console.error('carryfit.js is retired with the flight it fits (state.md 513; tools/flightfit.js says more).'); process.exit(2); }
 module.exports = { spread, sums, scoreOf, sigmaOf, startConsts, GH3, GH5, KEYS, HOOK_FROM, BAND };

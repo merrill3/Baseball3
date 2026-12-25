@@ -193,9 +193,8 @@ function liners(real, lever) {
   const lin = real.filter((b) => b.la >= 10 && b.la < 25);
   const cell = () => ({ n: 0, rh: 0, eh: 0, r2: 0, e2: 0, rd: 0, ed: 0, dn: 0, cOF: 0, cIF: 0 });
   const byD = DBN.map(cell), byRel = RBN.map(cell), byRelE = RBN.map(cell), all = cell();
-  const F = B3.data.FIELD;
-  // The outfielders' spot for a batter of this side (shaded 2 degrees to the opposite field, B3.data.FIELD.shade).
-  const ofSpot = (bats) => OUTF.map((p) => { const a = F.pos[p], r = Math.hypot(a[0], a[1]); const ang = Math.atan2(a[0], a[1]) * 180 / Math.PI + F.shade.outfield * (bats === 'L' ? 1 : -1); return [r, ang]; });
+  // The outfielders' spots for a batter of this side, [feet, degrees] (B3.tune.BALL.spots, nobody on).
+  const ofSpot = (bats) => OUTF.map((p) => B3.tune.BALL.spots.empty[bats === 'L' ? 'L' : 'R'][p]);
   // The depth of the nearest outfielder's spot along the ball's line (the spot whose angle is nearest the ball's).
   const depthAt = (sp, bats) => { let best = null; for (const s of ofSpot(bats)) if (!best || Math.abs(s[1] - sp) < Math.abs(best[1] - sp)) best = s; return best[0]; };
   R.field(B3, lin, 1, { side: 'batter', crn: true, prep: prep, onPlay: (b, play, c) => {

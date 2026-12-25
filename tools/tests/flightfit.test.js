@@ -1,52 +1,47 @@
-// The flight fit (R2.3c1, tools/flightfit.js): its fast copy of the first flight matches B3.ball.flight ball by ball, under
-// today's constants and under others; the minimizers find a known minimum.
+// The old flight (R2.3c1, tools/flightfit.js), kept for the tools that compare with it: it lands every ball where the engine before
+// state.md 513 did, under its own constants and under others (fixtures/flight-r23c3.json, made on that engine); the minimizers find a
+// known minimum. Until 513 this held airFlight to B3.ball.flight itself; the engine now flies the joint build's ball
+// (ball.test.js holds that one to fixtures/flight-q3.json).
 'use strict';
 const assert = require('assert');
 const { loadCore } = require('../lib/load');
 const F = require('../flightfit');
+const OLD = require('./fixtures/flight-r23c3.json');
+const near6 = (a, b, m) => assert.ok(Math.abs(a - b) < 2e-6, m + ': ' + a + ' for ' + b);
+// The standard park's fence then: 400, 375 at 25 degrees, 330 down the lines.
+const fence = (sp) => { const a = Math.min(45, Math.abs(sp)); return a <= 25 ? 400 - a : 375 - 45 * (a - 25) / 20; };
 
 module.exports = function (t) {
-  t.test('airFlight lands where B3.ball.flight does, home runs and wall balls included, under several sets of constants', () => {
+  t.test('airFlight lands where the engine before 513 did, home runs included, under several sets of constants', () => {
     const B3 = loadCore(), rng = B3.rng.create('flightfit test');
     const sets = [{}, { drag: 0.0015, dragPow: 0.6, lift: 0.0013, liftFull: 25, sliceLift: 0.02, hookLift: 0.03, hookFrom: 8, hookTo: 30 }];
-    const saved = Object.assign({}, B3.tune.BALL);
-    let hr = 0, wall = 0;
-    try {
-      for (const s of sets) {
-        Object.assign(B3.tune.BALL, saved, s);
-        const P = Object.assign({}, B3.tune.BALL);
-        for (let i = 0; i < 400; i++) {
-          const ev = 70 + 50 * rng.next(), la = 6 + 64 * rng.next(), sp = -45 + 90 * rng.next(), stand = rng.next() < 0.5 ? 'R' : 'L';
-          const b = { ev, la, sp, stand, pull: stand === 'R' ? -sp : sp, fence: B3.data.fenceAt(sp), wallH: B3.data.wallAt(sp) };
-          const a = F.airFlight(b, P), e = B3.ball.flight({ ev, la, sp, pull: b.pull, spinZ: 0, airZ: 0 });
-          assert.strictEqual(a.r, e.land.r, JSON.stringify(b));
-          assert.strictEqual(a.hr, !!e.hr, JSON.stringify(b));
-          if (e.hr) hr++; if (e.wall) wall++;
-        }
+    let hr = 0, wall = 0, k = 0;
+    for (const s of sets) {
+      const P = Object.assign(F.oldBall(B3), s);
+      for (let i = 0; i < 400; i++) {
+        const ev = 70 + 50 * rng.next(), la = 6 + 64 * rng.next(), sp = -45 + 90 * rng.next(), stand = rng.next() < 0.5 ? 'R' : 'L';
+        const b = { ev, la, sp, stand, pull: stand === 'R' ? -sp : sp, fence: fence(sp), wallH: 8 }, a = F.airFlight(b, P), e = OLD.plain[k++];
+        near6(a.r, e[0], JSON.stringify(b));
+        assert.strictEqual(a.hr, !!e[1], JSON.stringify(b));
+        hr += e[1]; wall += e[2];
       }
-    } finally { Object.assign(B3.tune.BALL, saved); }
+    }
     assert.ok(hr > 20 && wall > 20, hr + ' home runs, ' + wall + ' wall balls');
   });
 
-  t.test('R2.3c3: a contact\'s carry draws fly as airFlight\'s air and spin multipliers; no draw is z = 0; the spin floor is 0', () => {
-    const B3 = loadCore(), rng = B3.rng.create('flightfit draws test'), B = B3.tune.BALL, P = Object.assign({}, B);
+  t.test('R2.3c3: a contact\'s carry draws fly as airFlight\'s air and spin multipliers', () => {
+    const B3 = loadCore(), rng = B3.rng.create('flightfit draws test'), P = F.oldBall(B3);
     let moved = 0;
     for (let i = 0; i < 300; i++) {
       const ev = 70 + 50 * rng.next(), la = 6 + 64 * rng.next(), sp = -45 + 90 * rng.next(), pull = rng.next() < 0.5 ? -sp : sp;
       const spinZ = Math.round(rng.normal(0, 1.5) * 1000) / 1000, airZ = Math.round(rng.normal(0, 1.5) * 1000) / 1000;
-      const b = { ev, la, sp, pull, fence: B3.data.fenceAt(sp), wallH: B3.data.wallAt(sp) };
-      const e = B3.ball.flight({ ev, la, sp, pull, spinZ, airZ });
-      const a = F.airFlight(b, P, 1 + B.airSd * airZ, Math.max(0, 1 + B.spinSd * spinZ));
-      assert.strictEqual(a.r, e.land.r, JSON.stringify([b, spinZ, airZ]));
-      assert.strictEqual(a.hr, !!e.hr, JSON.stringify([b, spinZ, airZ]));
-      assert.strictEqual(B3.ball.flight({ ev, la, sp, pull }).land.r, F.airFlight(b, P).r, 'a contact with no draws flies at z = 0');
-      if (e.land.r !== F.airFlight(b, P).r) moved++;
+      const b = { ev, la, sp, pull, fence: fence(sp), wallH: 8 };
+      const a = F.airFlight(b, P, 1 + P.airSd * airZ, Math.max(0, 1 + P.spinSd * spinZ)), e = OLD.draws[i];
+      near6(a.r, e[0], JSON.stringify([b, spinZ, airZ]));
+      assert.strictEqual(a.hr, !!e[1], JSON.stringify([b, spinZ, airZ]));
+      if (a.r !== F.airFlight(b, P).r) moved++;
     }
     assert.ok(moved > 250, moved + ' of 300 balls moved by their draws');
-    // A spin draw past -1 / spinSd is no lift at all (no topspin from the draw): every such z lands the same.
-    const deep = (z) => B3.ball.flight({ ev: 100, la: 30, sp: 0, pull: 0, spinZ: z }).land.r;
-    assert.strictEqual(deep(-3), deep(-5));
-    assert.ok(deep(-3) < deep(0) && deep(0) < deep(1), [deep(-3), deep(0), deep(1)].join(' '));
   });
 
   t.test('nelderMead and golden find a known minimum; rounded keeps tune.js-style precision', () => {
