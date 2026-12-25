@@ -33,3 +33,20 @@
 **What the fits said.** Four parts are enough: how far out front the ball is met (a straight line in place of twelve numbers), place, how far under or over the ball the bat meets it, and exit speed; plus one number for choppers, which hardly follow the bat (`SWING.topLoose`). Launch itself needs no lever of its own (`sprayAng` stays 0): the part is the off-centre meeting, so a steeper swing isn't robbed of its pull.
 **r1 to r9** (loose leagues 901 to 904): r1 the rule alone (fouls fell 1.7 points of contact, strikeouts .8); r2 a narrower fair core; r3 fouls by type; r4, r5 with `topLoose`; r6 fewer off-plate numbers and exit speed by type (fouls overshot); r7, r8 corrected; r9 small steps.
 **r9 is held out on 905 to 908, never used to fit.** Expected there, against `n11` on the same leagues: strikeouts within .3 (75 %), pitch lines 8 or fewer out (45 %), hits on grounders .260 to .268 (80 %), doubles 1.58 to 1.65 (75 %), homers 1.10 to 1.18 (75 %), BABIP .283 to .289 (70 %), exit speed by type 1 out at most (55 %).
+
+**r9 read on 905 to 908:** all seven expected numbers right (6 pitch lines, 1 type out in exit speed, strikeouts +.12, grounders .264, doubles 1.599, homers 1.158, BABIP .286). Still out there: sinkers' homers 2.46 (2.74), curves' 5.09 (5.035), changeups' run value .30 (.25), BABIP .286 (.287). Swing Path in paired games holds.
+**The first setting: `r11`** (r10 with the fair core .7 % wider and three small loss numbers). Frozen here, before 489 to 496.
+
+Expected on 489 to 496 (`n11` there in brackets):
+| | Expected | Odds the gate holds |
+|---|---|---|
+| Strikeouts, change from `n11` | +.1 (within .3) | 80 % |
+| Exit speed by type, types out | 1 (0) | 75 % |
+| Pitch lines out | 6 (4) | 75 % |
+| Four-seamers at the bottom | 11.7 (11.73) | 70 % |
+| Homers: changeups; splitters; curves; sinkers | 3.40; 3.10; 4.90; 2.70 (3.22; 3.05; 4.58; 2.81) | 80; 85; 70; 40 % |
+| Run value by type, worst | .24 (.24) | 50 % |
+| BABIP | .2873 (.2921) | 55 % |
+| Homers; doubles; runs | 1.140; 1.595; 4.36 (1.141; 1.603; 4.42) | 90; 95; 60 % |
+| Hits on grounders; liners; flies | .264; .645; .241 (.284; .644; .244) | 95; 90; 80 % |
+| Every gate of 505 together | | 10 % |
