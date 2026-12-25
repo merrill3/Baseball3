@@ -1,8 +1,10 @@
 # 4b18's trial levers on 4b15m's copy, off until set (state.md 507).   python3 lever18.py COPY      (after r24-04b15m/lever15.py)
 #   BALL.bend { w, at, hop }: the sideways curve. The ball's heading turns by lift x q / sqrt(1 + q^2) for each foot flown (BALL.lift is the most any spin gives), q = (degrees toward the pull side - at) / w: a hook past `at`, a slice short of it. hop: the share that goes on between bounces (0). tilt 1: one spin, so its upright share lifts and its sideways share bends. drag: how much more a ball with all its spin sideways drags.
+#     With W: the spin comes from the contact (spin18.py) and liftFull, sliceLift, hookLift, hookFrom, hookTo and spinSd rest: { W, u0, at, k, a, drag, sd, hop }. under = launch - u0 - a x (launch less the off-centre part - 9), cut = k x (degrees to the pull side - at), sd: random degrees of each.
 #   BALL.lines true: fair and foul by the rules, from the ball's own place. Set SWING.foulLine 90 with it, or low balls are called at the bat.
 #   BALL.corner: null, or the degrees the corner outfielders stand from the middle (before the shade). BALL.shade2: null, or the outfield's shade.
 #   BALL.spots: null, or { R: { LF: [feet, degrees toward right field], .. }, L: {..} } (spots.json, mlbspots.py): where a fielder stands, by batter's side, in place of data.js's spot and shade. Set BALL.ofDeep 0 and BALL.ofIn 2 with it.
+#   BALL.infLate (a probe): seconds later that infielders start.
 #   BALL.unbend true (a test only): the ball is sent off so that it comes down in the direction the bat gave it (the same place, another heading).
 #   BALL.fielded true: after the play contact.sp and pull are where the ball was fielded, as Savant has it; lsp keeps the direction off the bat.
 import sys
@@ -27,15 +29,19 @@ ed("  function flight(c, park) {\n    const B = T().BALL;","""  function inFair(
     const side = c.pull !== undefined ? c.pull : -(c.slice || 0);
     const back = Math.min(1, c.la / B.liftFull) * Math.max(0, 1 - B.sliceLift * Math.max(0, -side)) * (B.steepLoss && c.la > B.steepLoss.from ? 1 : 1);
     const hook = (B.hookLift || 0) * Math.max(0, side + B.hookFrom) * Math.max(0, 1 - c.la / B.hookTo);
-    const q = V ? (side - V.at) / V.w : 0, share = q / Math.sqrt(1 + q * q), turn = (c.L ? 1 : -1) * B.lift * air * spin * share;
-    const lift = c.la > 0 ? B.lift * air * spin * (back - hook) * (V && V.tilt ? Math.sqrt(1 - share * share) : 1) : 0, more = 1 + ((V && V.drag) || 0) * Math.abs(share);
+    const q = V ? (side - V.at) / V.w : 0, share = q / Math.sqrt(1 + q * q); let turn = (c.L ? 1 : -1) * B.lift * air * spin * share;
+    let lift = c.la > 0 ? B.lift * air * spin * (back - hook) * (V && V.tilt ? Math.sqrt(1 - share * share) : 1) : 0, more = 1 + ((V && V.drag) || 0) * Math.abs(share);
+    if (V && V.W) { // the spin the contact gave (spin18.py)
+      const u = c.la - V.u0 - V.a * ((c.aa === undefined ? 4 + 0.3 * c.la : c.aa) - 9) + (V.sd || 0) * (c.spinZ || 0), z = V.k * (side - V.at + (V.sd || 0) * (c.cutZ || 0)), S = Math.sqrt(u * u + z * z), g = Math.sqrt(S * S + V.W * V.W);
+      lift = c.la > 0 ? B.lift * air * u / g : 0; turn = (c.L ? 1 : -1) * B.lift * air * z / g; more = 1 + V.drag * S / g;
+    }
     let vr = v * Math.cos(la), vh = v * Math.sin(la), h = B.startHeight, t = 0;
     let fair = B.lines ? null : Math.abs(c.sp) <= 45, short = false, decided = null, land = null, hr = null, wall = null, stop = null, dead = false;
     const pts = [[0, 0, 0, h, 0]], dt = B.dt, every = B.lineSample && c.la < 25 ? B.lineSample : B.sample; let next = every;
     const keep = () => pts.push([t, x, y, h, len(x, y)]), rule = () => { if (fair === null && land && pastBase(x, y)) { fair = inFair(x, y); decided = t; if (!fair) dead = true; } };
     const sideWall = () => land && fair && !inFair(x, y) && (Math.abs(x) - y) / Math.SQRT2 > B.foulRoom; // the stands beside the line
     while (t < B.maxTime) {
-      const s = Math.sqrt(vr * vr + vh * vh), up = land ? 0 : lift, base = B.drag * air * (B.live === undefined ? 1 : B.live), drag = land ? base : base * more * Math.pow(B.dragRef / Math.max(s, 20), B.dragPow);
+      const s = Math.sqrt(vr * vr + vh * vh), up = land ? 0 : lift, base = B.drag * air * (B.live === undefined ? 1 : B.live), drag = land ? (V && V.W ? base * more : base) : base * more * Math.pow(B.dragRef / Math.max(s, 20), B.dragPow);
       vr += (-drag * s * vr - up * s * vh) * dt; vh += (-drag * s * vh + up * s * vr - G) * dt;
       if (!wall) psi += turn * (land ? (V && V.hop) || 0 : 1) * s * dt;
       x += vr * Math.sin(psi) * dt; y += vr * Math.cos(psi) * dt; h += vh * dt; t += dt;
@@ -98,6 +104,7 @@ ed("B3.__am === undefined ? NaN : B3.__am); }\n    return p;","B3.__am === undef
 ed("        const d = own * pull +","        const cr = pos === 'LF' || pos === 'RF' ? T().BALL.corner : null; if (cr) at = B3.data.polar(len(at[0], at[1]), pos === 'LF' ? -cr : cr);\n        const d = own * pull +")
 ed("(B3.data.OUTFIELD.indexOf(pos) >= 0 ? F.shade.outfield : F.shade.infield) * pull;\n        let r","(B3.data.OUTFIELD.indexOf(pos) >= 0 ? (T().BALL.shade2 !== null && T().BALL.shade2 !== undefined ? T().BALL.shade2 : F.shade.outfield) : F.shade.infield) * pull;\n        let r")
 ed("        if (B3.data.OUTFIELD.indexOf(pos) >= 0 && T().BALL.ofDeep) r +=","        const sp = T().BALL.spots && T().BALL.spots[bats === 'L' ? 'L' : 'R'][pos]; if (sp) { r = sp[0]; a = sp[1]; }\n        if (B3.data.OUTFIELD.indexOf(pos) >= 0 && T().BALL.ofDeep) r +=")
+ed("        react: (isNum(inp.fld.react)","        react: (pos !== 'P' && pos !== 'C' && B3.data.OUTFIELD.indexOf(pos) < 0 ? T().BALL.infLate || 0 : 0) + (isNum(inp.fld.react)")
 ed("        const a = Math.atan2(at[0], at[1]) / D2R + d;","        let a = Math.atan2(at[0], at[1]) / D2R + d;")
 j=j.replace(" * (B.steepLoss && c.la > B.steepLoss.from ? 1 : 1)","")
-open(p,'w').write(j); t=f'{C}/js/core/tune.js'; s=open(t).read(); a="    dt: 0.02,          // integration step"; assert s.count(a)==1; open(t,'w').write(s.replace(a,"    bend: null, lines: false, corner: null, shade2: null, unbend: false, spots: null, fielded: false, // 4b18\n"+a))
+open(p,'w').write(j); t0=f'{C}/js/core/pitch.js'; u=open(t0).read(); a='airZ: g.airZ || 0 };'; assert u.count(a)==1; open(t0,'w').write(u.replace(a,'airZ: g.airZ || 0 };\n    if (T().BALL.bend && T().BALL.bend.W) { out.contact.aa = Math.round((la - lift) * 10) / 10; out.contact.cutZ = Math.round(r.normal(0, 1) * 1000) / 1000; }')); t=f'{C}/js/core/tune.js'; s=open(t).read(); a="    dt: 0.02,          // integration step"; assert s.count(a)==1; open(t,'w').write(s.replace(a,"    bend: null, lines: false, corner: null, shade2: null, unbend: false, spots: null, infLate: 0, fielded: false, // 4b18\n"+a))

@@ -5,6 +5,7 @@ def heading(ev,la,s,q):   # where a ball is fielded: a ball in the air where it 
     R,A=SL.fly(ev,la,s,q); e=1.; R2,A2=SL.fly(ev,la,s,dict(q,cut=1)) if 0 else (R,A); return R,A
 EG=np.arange(20,121,10.); LG=np.array([-90,-10,0,5,10,14,18,22,26,30,35,40,50,60,75,90.]); SG=np.arange(-100,101,4.)
 def edges(q):
+    if 'W' in q: import spin18 as SP; SL.fly=lambda ev,la,s,q: SP.fly1(ev,la,s,4+.3*la,np.zeros(len(ev)),q)   # the spin from the contact: the bat's path at its mean for that launch
     e,l,s=np.meshgrid(EG,LG,SG,indexing='ij'); f=(l>-10)&(l<76); A=s.copy(); R,a=SL.fly(e[f],np.minimum(75,l[f]),s[f],q); lo=(l[f]<10); w=np.where(lo&(R<120),R/120*.5+.5*0+(1-R/120)*1.,.5); A[f]=np.where(lo&(R<120),s[f]+(a-s[f])*(2-R/120),a)   # after the first bounce it keeps its last heading: twice the angle so far, seen from home
     A=np.maximum.accumulate(A,axis=2)+1e-6*np.arange(len(SG)); I=np.empty(e.shape[:2]+(10,))
     for i in range(len(EG)):

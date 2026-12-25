@@ -37,7 +37,7 @@ FN=np.array(json.load(open(S+'/fence.json'))).T
 def rate(e,q,z=3.,w=5.):   # homers our fences would give MLB's own balls, by side, against the ones hit: weather w ft, random spin z degrees
     rng=np.random.default_rng(1); v=V(e); L=len(e); _,s=land1(*v,q); wh=np.interp(v[2],FN[0],FN[2]); R,A=fly1(v[0],v[1],s,v[3],v[4],q,rng.normal(0,1,L)*z,.06,rng.normal(0,1,L)*z,wh); A=A*np.where(e.stand=='L',1,-1); return (abs(A)<45)&(R+rng.normal(0,1,L)*w>np.interp(A,FN[0],FN[1]))
 ALL=['drag','lift','W','u0','sdrag','a','b']; PB=dict(a=.5,b=.5,k=.78,p0=10.)
-J=[('published ratios, catch read at the ground',ALL,dict(PB,hc=0.)),('published ratios, catch at 5 ft',ALL,dict(PB,hc=5.)),('published ratios, catch height free',ALL+['hc'],PB),('ratios free, catch at 5 ft',ALL+['k','p0'],dict(PB,hc=5.))]
+J=[('published ratios, catch at 5 ft, no bat direction',[x for x in ALL if x!='b'],dict(PB,hc=5.,b=0.)),('published ratios, catch read at the ground',ALL,dict(PB,hc=0.)),('published ratios, catch at 5 ft',ALL,dict(PB,hc=5.)),('published ratios, catch height free',ALL+['hc'],PB),('ratios free, catch at 5 ft',ALL+['k','p0'],dict(PB,hc=5.))]
 if __name__=='__main__':
     e=load((2026,),14000); v=V(e); ou=OUT(e); hr=(e.events=='home_run').values; one=[np.array([x]) for x in(105.,20.,0.)]; out={}
     print('2026: spread of single balls, gap by cell (rms); at 95+ mph, launch 5-10 10-15 15-20 20-25 25-32 32-45 mean gap/spread; bend; then homers our fences give MLB\'s balls of 95+ mph, 20 to 40 degrees, by side (hit: '+' '.join('%.0f%%'%(100*hr[((e.ev>=95)&(e.la>=20)&(e.la<40)&(e.pull>=a)&(e.pull<b)).values].mean()) for a,b in((-46,-25),(-25,-10),(-10,10),(10,25),(25,46)))+')')

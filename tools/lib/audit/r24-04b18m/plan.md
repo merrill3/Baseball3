@@ -38,3 +38,16 @@ All seven fielders where MLB's stand by batter's side (506b; `spots.json`), not 
 - **Bend and spots together put too many down the lines** (over 40, MLB 36.7): 65 %.
 - Hits on grounders fall with the seven spots, .264 to about .255, out of the range (60 %): the infield's angles favour the pull side, where grounders go.
 - Hits on hard grounders don't rise to MLB's .455 (80 %).
+
+## Read (`out/cells2.txt`): MLB's seven spots
+| Doubles in 1,000 | Pull | Middle | Other |
+|---|---|---|---|
+| MLB | 26.3 | 26.6 | 10.4 |
+| nothing | 15.6 | 42.4 | 2.6 |
+| O (outfield's three alone) | 24.1 | 26.2 | 9.6 |
+| M (all seven) | 19.5 | 29.1 | 9.4 |
+| BLM | 24.9 | 25.9 | 14.9 |
+*Right:* too many down the lines with everything (39.8 against 36.7); grounders' hits fall out of the range (.2579 with M). *Wrong:* O and M differ by 5 on the pull line (the deeper third baseman stops grounders there); M gives less than I expected on the pull line (19.5, not 30).
+
+## The spin from the contact, tossed (written before running)
+The rule of `out/spin.json` (`spin-flight.json`) in place of the bend and of today's lift, with the lines and the seven spots, unrefitted directions: doubles 25, 27, 14 (55 %). Homers between 42 and 47 in 1,000 (65 %), the other way's still too many (12+), as directions aren't refitted. Infielders .1 s later give hard grounders back about .03 of their .08 (50 %).
