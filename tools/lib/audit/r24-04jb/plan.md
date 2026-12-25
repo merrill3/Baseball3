@@ -21,3 +21,27 @@
 | Direction gap under 2.5 | 1.9 to 2.4 | 75 % |
 | Homers by four sides within 15 % | center in, other -20 %, pull past 25 -15 % | 55 % |
 | Strikeouts against `p3` | -.3 to +.3 | 70 % |
+
+**`q0` was never played** (the session limit stopped it, and the architect's 511b and 511c came first). The copy with every new lever off replays `p3`'s 901 ball for ball: checked.
+
+# Second start: from `p4`, fences in (511b, 511c), the field refitted on MLB's own balls first
+- **Glancing balls turn too far? By arithmetic, no one mend does it** (`out/glance.txt`). Less grip (.3 to .15) gives fouls straight back MLB's speed (.78 to .86 of the pitch's), but more balls go up past 70 degrees (11.3 to 13.3 %, MLB 4.0 and 6.2 with no launch). So only the speed curve is mended.
+- **Flight and fences:** MLB's own balls give homers 4.52 for 100 (MLB 4.53); by side 5.9 12.2 31.3 41.8 (7.3 10.8 30.9 42.1).
+- **Why MLB's grounders gave .224:** not lost levers. The same balls give .234 in `p4`'s flight, .225 in the new one; and MLB's own grounders give 19 in 1,000 fewer than our contact's (.243).
+- **The field** (`arms/field-1.json`): corner outfielders 1 degree toward center, all outfielders' read .17 s later, `hot` .24 to .27, `onRun` .0145 to .0155. MLB's own balls then give doubles 5.93 (MLB 5.92), by line 23 29 7 (23 27 9), triples .50 (.53). `dareBat3` goes from -.28 to `dare`'s own .08, as played seasons give nearly twice the told triples: one number fewer.
+- **Contact** (fit `u0`, on `p4`): homers told 4.55, doubles 5.8, hits on grounders .252 (played runs about .017 higher).
+
+## Before arm `q1` is played (901 to 904)
+| | Expected | Odds |
+|---|---|---|
+| The miss by inch and type | in | 80 % |
+| Homers (1.104 to 1.185) | 1.08 to 1.16 | 65 % in |
+| Doubles (1.516 to 1.642) | 1.55 to 1.68 | 60 % in |
+| Triples (.1225 to .1513) | .11 to .15 | 60 % in |
+| Hits on grounders (.2633 to .2741) | .264 to .275 | 65 % in |
+| Runs (4.35 to 4.54) | 4.40 to 4.65 | 55 % in |
+| 50+ fair (7.8 to 8.7); all (9.8 to 10.8) | 7.8 to 8.7; 9.7 to 10.8 | 65 % |
+| Exit speed by launch past 50 degrees within 3 mph of MLB | yes | 75 % |
+| Fair balls under 60 mph under 5 % | 4.6 to 5.5 | 45 % in |
+| Direction gap under 2.5 | 1.9 to 2.4 | 75 % |
+| Homers by side against MLB's own balls (5.9 12.2 31.3 41.8), 15 % | other side out (8.5), three in | 60 % |
