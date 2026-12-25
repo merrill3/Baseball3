@@ -1,6 +1,7 @@
 # 04jb3's levers on the joint build's copy (after lever04jb.py), off until set (state.md 514).   python3 lever05.py COPY
 #   BALL.hangAdd: [[launch, seconds], ..]: a measuring lever: the ball's time to the ground is this much longer, the path the same.
 #   BALL.legs: { react, top, accel, back, backPow, in, inPow }: outfielders' legs in place of POS, RUN.speed x route and BALL.accel: start, top speed, feet a second a second, and the seconds more for a way straight back or straight in (x the share of the way^pow).
+#   BALL.two: { feed, run, pivot, wide, sd, hurry }: a play at second. The feed's catch-to-throw is `feed` s shorter (at least .3 left), the run's cost x run; the relay's pivot in place of BALL.pivot; `wide` s more for each foot of the feed past 40; `sd` the turn's own spread, s; the pivot makes up only `hurry` of what the fielder at the ball does for the batter's speed (now all).
 import sys
 C=sys.argv[1]
 def f(n,E):
@@ -17,4 +18,11 @@ f('ball',[
  ("    return Math.max(0, dist(fd.at, pt) - T().BALL.glove - runDist(t - fd.react, fd.speed, 0));","    return Math.max(0, dist(fd.at, pt) - T().BALL.glove - runDist(t - fd.react - wayT(fd, pt), fd.speed, 0, fd.acc));"),
  ("Math.min(Math.max(0, d - T().BALL.glove), runDist(t - fd.react, fd.speed, 0));","Math.min(Math.max(0, d - T().BALL.glove), runDist(t - fd.react - wayT(fd, pt), fd.speed, 0, fd.acc));"),
  ("        hands: inp.fld.hands\n      };","        hands: inp.fld.hands\n      };\n      const W = T().BALL.legs; if (W && OUTF[pos]) { const o = out[pos], F0 = T().FLD.route; o.legs = W; o.acc = W.accel; o.react = W.react * (isNum(inp.fld.first) ? inp.fld.first : 1) + (pos === 'CF' ? W.cf || 0 : 0); o.speed = W.top * o.speed / (T().RUN.speed * F0); }"),
+ ("    // A wild throw: the out isn't made and everyone moves up.\n","    if (REC) { const o2 = options.find((x) => x.i === 0), cv = cover(D, 2, [fd.pos]); B3.dp5 = [T0, ready, o2 ? o2.tBall : 0, cv.t, o2 ? runT(o2.rn, 2) : 0, t1, tb, choice.b, 0, dist(fd.at, Q0), dist(P0, base(2)), PO.indexOf(cv.fd.pos), dist(cv.fd.at, base(2)), choice.b === 2 ? choice.margin : 0]; }\n    // A wild throw: the out isn't made and everyone moves up.\n"),
+ ("        relay = { t: t1b, release: release, piv: piv, cv1: cv1 };","        relay = { t: t1b, release: release, piv: piv, cv1: cv1 }; if (REC) B3.dp5[8] = t1b;"),
+ ("    // When the ball can be at base b: thrown","    const TW = B.two, runs = B.onRun * Math.min(B.onRunCap, Math.max(0, dist(fd.at, Q0) - B.onRunFree)), readyAt = (b) => (TW && b === 2 ? up + Math.max(0.3, fd.xfer - TW.feed) + TW.run * runs : ready); // the feed to second\n    // When the ball can be at base b: thrown"),
+ ("Math.max(ready - (b === 1 ? hurry : 0) + throwTime(","Math.max(readyAt(b) - (b === 1 ? hurry : 0) + throwTime("),
+ ("      S.event(ready, 'throw', { pos: fd.pos, base: choice.b });\n      S.ballAt(ready, P0, 4);\n      coverAt(S, cover(D, choice.b, [fd.pos]), choice.b, choice.tBall);\n      S.event(choice.tBall, 'error'","      S.event(readyAt(choice.b), 'throw', { pos: fd.pos, base: choice.b });\n      S.ballAt(readyAt(choice.b), P0, 4);\n      coverAt(S, cover(D, choice.b, [fd.pos]), choice.b, choice.tBall);\n      S.event(choice.tBall, 'error'"),
+ ("      S.event(ready, 'throw', { pos: fd.pos, base: choice.b });\n      S.ballAt(ready, P0, 4);\n      S.throwTo(","      S.event(readyAt(choice.b), 'throw', { pos: fd.pos, base: choice.b });\n      S.ballAt(readyAt(choice.b), P0, 4);\n      S.throwTo("),
+ ("Math.max(0.2, B.pivot - piv.release - hurry);","Math.max(0.2, (TW ? TW.pivot + TW.wide * Math.max(0, dist(P0, base(choice.b)) - 40) + TW.sd * Math.max(-2.5, Math.min(2.5, g.rng.normal(0, 1))) : B.pivot) - piv.release - (TW ? TW.hurry : 1) * hurry);"),
 ])
