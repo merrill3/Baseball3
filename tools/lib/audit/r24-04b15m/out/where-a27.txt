@@ -1,0 +1,5 @@
+doubles per 1,000 balls in play: by direction and kind; grounder hits 12-25 off the middle that are doubles
+MLB      pull line 30+  24.8  middle  27.4  other line   9.0 | of doubles: 25+ 58.9 %, 12-25 28.7 %, 0-12 12.4 % | grounder hits 12-25 doubles  1.8 %
+n11      pull line 30+  12.8  middle  43.5  other line   5.6 | of doubles: 25+ 34.1 %, 12-25 52.3 %, 0-12 13.6 % | grounder hits 12-25 doubles 35.8 %
+r11      pull line 30+  15.6  middle  43.5  other line   3.1 | of doubles: 25+ 34.2 %, 12-25 50.8 %, 0-12 15.1 % | grounder hits 12-25 doubles 28.8 %
+r11a27   pull line 30+  27.1  middle  30.8  other line   7.3 | of doubles: 25+ 55.6 %, 12-25 31.1 %, 0-12 13.2 % | grounder hits 12-25 doubles 14.6 %

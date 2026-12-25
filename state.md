@@ -14835,8 +14835,8 @@ The verdicts: `out/gates-n11-497-504.txt`, `out/judge-n11-497-504.txt`, `out/big
 2. **504b's stop rule fires as it stands:** 32 checkpoints and 36 guards, both had to be under 25. Of the 12 guards new since `n11`, eight are launch, exit speed, pop-ups or homers by type and four are fouls or misses by place; ten of the 12 sit within 1.5 allowances. Five of `n11`'s went away. *My suggestion:* read the rule after the build's second half (4b18), as you wrote "after direction", and refit launch by type there.
 3. **Sinkers' homers 2.68 a 100 balls (gate 2.74, `n11` 2.81), against sinkers' exit speed** (1.10; at most 1.01, the one type out that the gate allows). Harder contact mends the homers and pushes the exit speed further out: `r12` did that (2.82 and 1.28) on loose leagues.
 4. **Changeups' run value +.27 (gate .25, `n11` +.15).** Every arm gave .24 to .30 on loose leagues, whatever I did to their loss.
-5. **BABIP .2871, a hair over 505's floor of .287** (`n11` .2921, MLB .2907), and **.285 to .286 on the loose leagues, just under it.** Right grounders uncover that flies and pop-ups fall for too few hits (.241 and .006; MLB .258 and .019). The big test's own floor is .2844. Whoever owns flies and pop-ups has to give back about 4 points.
-6. **Doubles are as many as MLB's, but in the wrong places.** Of 1,000 balls in play, down the pull line 15.6 (MLB 26.3), the middle 43.5 (26.6), the other line 3.1 (10.4). Right directions hardly moved it (`n11` 12.8, 43.6, 5.7). It needs 4b18 and the outfielders (part 3).
+5. **BABIP .2871, a hair over 505's floor of .287** (`n11` .2921, MLB .2907), and **.285 to .286 on the loose leagues, just under it.** Right grounders uncover that flies and pop-ups fall for too few hits (.241 and .006; MLB .258 and .019). The big test's own floor is .2844. Whoever owns flies and pop-ups has to give back about 4 points. *(The owner has since eased BABIP, 505d; by kind in 506d.)*
+6. **Doubles are as many as MLB's, but in the wrong places.** Of 1,000 balls in play, down the pull line 15.6 (MLB 26.3), the middle 43.5 (26.6), the other line 3.1 (10.4). Right directions hardly moved it (`n11` 12.8, 43.6, 5.7). **506d: the outfielders' spots are most of it.**
 7. **"Which side of the ball is fouled" isn't direction's.** It means under or over the ball, not left or right. It went from 7.0 to 8.0 (allowed 1.55). It needs another owner; the map hands it to 4b15.
 8. **Weak grounders are still pulled too much:** 20 degrees under 75 mph (MLB 11; `n11` had 12). MLB's pushed grounders are its softest (80 mph), ours aren't. A number for it ("a mishit slides off") was fitted and came out with the wrong sign, so I left it out.
 9. **Fixes by type grew:** curves' off-centre loss is now x.16 (505 had x.39 as a debt). It is a patch.
@@ -14851,7 +14851,7 @@ The verdicts: `out/gates-n11-497-504.txt`, `out/judge-n11-497-504.txt`, `out/big
 
 **Fouls show what the fair balls hide.** MLB gives most fouls a launch and an exit speed. A ball at 90+ mph and -10 to 35 degrees can only have gone foul to the side: MLB 14.8 % of them, `n11` 25.1, **`r11` 18.1.** About 12 % of MLB's fouls have no launch, so its true share is perhaps 15 to 17 (*arithmetic*). Ours were spread too wide, and the lines cut it off where nobody looked.
 
-**Hitters' own habits** (385 hitters of 300+ balls; halves of their games against each other)
+**Hitters' own habits** (385 hitters of 300+ balls; halves of their balls against each other)
 
 | Part | League, degrees | Hitters differ, one SD | Halves agree, r | What that SD is worth |
 |---|---|---|---|---|
@@ -14914,7 +14914,7 @@ MLB here is 2024 to 2026 pooled; the big test's own numbers differ by up to .004
 - **Grounders:** `n11`'s balls gave 20 too many and its field 7 too few. `r11`: **balls +8, field -11.** The balls are nearly mended. Our infielders reach too many hard ones: at 90 to 100 mph field -17, at 100+ -20 (hits .419, MLB .455; a new checkpoint out).
 - **Flies:** balls -16, field 0, but that zero hides two faults: at 75 to 90 mph our field lets 31 too many fall, at 100+ 31 too few. *Hard flies* are also too rarely pulled.
 - **Doubles:** a liner within 5 degrees of the pull line is a double 43 % of the time (MLB 61), and we have fewer of them; one hit 10 to 20 degrees to the pull side 38 % (MLB 27) (loose leagues). So our outfielders leave the gaps open and guard the lines, or our balls don't bend toward the lines.
-- **Where MLB's fielders stand, I can't say:** our cache only has the alignment's name, no spots. It takes Savant's fielder positions (*not tried*).
+- **Where MLB's fielders stand:** our cache has no spots, but 506d reads the outfielders' from where balls die.
 - **Double plays:** .645 to .664 a team-game (MLB .725, allowed .024 off). With a man on first and under two out, 31.5 % of grounders become one (MLB 30.1); we have 5 % fewer such grounders.
 - **Steep swings:** the steepest fifth of hitters less the flattest went from -3 to **+9 points of wOBA** (MLB +17), homers +1.6 points (MLB +2.1). Of all their balls, 95+ mph is still +.4 points (MLB +5.4). I didn't read 95+ in the air alone.
 - **Homers by type:** changeups 3.41, splitters 3.20, curves 4.93 in; sinkers 2.68 out.
@@ -15011,3 +15011,120 @@ Then 505's `judge.sh` and `gates.py`; `r24arch/bypitch.py` on seasons played wit
 7. **My numbers in the brief were wrong in two places:** the bat's direction is worth 1.37 degrees a degree, not .9 (faulty tracking rows), and the launch part is where on the ball the bat meets it. `dirfit.py`'s output is replaced by 506, part 1.
 
 **Next: 4b18, first half** (`04b18-flight.md`, report 507): the bend, the real foul lines and the fielders' spots, tested apart in eight cells.
+
+### 506b. Where MLB's fielders stand, and ours don't (the architect, Dec 25, 2026, Korean time)
+From Savant's positioning page, 2024 to 2026, about 540,000 plate appearances (`r24arch/data/mlb-spots.csv`, `spots.sh`). The owner allowed the host that names the address. Feet from home / degrees (+ right field); ours is `n11`'s and `r11`'s, shade in:
+
+| | Right-handed batter: MLB | ours | Left-handed batter: MLB | ours |
+|---|---|---|---|---|
+| LF | 302 / -26.2 | 291 / -29 | 291 / -28.3 | 291 / -33 |
+| CF | 322 / +1.5 | 334 / +2 | 322 / -1.6 | 334 / -2 |
+| RF | 291 / +27.9 | 291 / +33 | 300 / +26.3 | 291 / +29 |
+| 1B | 107 / 31.5 | 104 / 30 | 116 / 38.3 | 104 / 36 |
+| 2B | 151 / 6.2 | 148 / 11 | 146 / 19.6 | 148 / 17 |
+| SS | 146 / -18.2 | 148 / -16 | 151 / -4.7 | 148 / -10 |
+| 3B | 120 / -36.6 | 104 / -35 | 120 / -25.4 | 104 / -29 |
+
+- **Corner outfielders:** 27 degrees out, not 31, as 505d's test guessed. The pull side also plays 9 to 11 ft deeper.
+- **Center fielder:** 12 ft too deep. Likely why grounders through the middle are picked up 35 ft deeper than MLB's (505d; *not tested*).
+- **Infield:** the third baseman 16 ft too shallow; the middle infielders shade toward the pull side by 5 degrees more than ours.
+- **A runner on second:** MLB's outfielders move in about 2 ft (*all states but none and first only*), ours 12 (`ofIn`).
+*Limits:* fielders with 10 or more plate appearances in a cell; "other" runners aren't split further.
+**Ruled:** 4b18 uses these spots as given, by batter's side, not as levers to fit.
+
+### 506c. The owner's five ideas, measured: rolling, spin, weather, fielders by hitter, and curves nobody expects (Dec 25, 2026, Korean time)
+**1. Rolling slows a ball:** already in (9.2 ft/s each second once it rolls, some at each bounce). Slowing outfield grass more changed little (505d), and our hard grounders already get through too rarely (.419 at 100+ mph, MLB .455: 506), so no more drag. **Balls that don't roll straight:** missing; in 4b18's brief as far as it can be sized.
+
+**2. The spin of batted balls.** MLB doesn't publish it, so it is read from carry: 40,000 of MLB's own hits (2024 to 2026, Denver out) flown by our physics at their speed, launch and direction (`r24arch/fly.py`, `fly.js`, `flyread.py`).
+- **On average our balls land right,** within 5 ft in every band. (A first look that compared our hits with MLB's said 10 to 17 ft too far on low liners; that was which balls get caught, and it is withdrawn.)
+- **Like balls are too alike:** at 95+ mph, a ball's own spread is 17 to 27 ft for liners in MLB, 7 to 14 in ours. Our backspin draw scales a lift that is near nothing at low launch and never turns into topspin (`spinSd`, `liftFull`). So MLB likely has **both** more topspin and more backspin on liners, not simply more of one. *Limits:* some of MLB's spread is tracking error; its size isn't known.
+- **By direction (85+ mph):** high liners and flies on the pull line go 18 ft too far in ours, low liners to the other side 6 to 12 too far. Pulled ones should dive (hook, topspin).
+
+**3. Weather:** what every ball of a game shares (wind, heat, humidity, park) is 3 to 7 ft of that spread, so it isn't the cause. The game draws the day's air density already (`airSd`: heat and humidity); **wind is missing.** It stays after R.
+
+**4. Fielders by hitter: yes, MLB's do it, ours don't.** Savant shades 51 % of plate appearances by left-handed hitters and 8 % by right-handed ones (2025). For 60 hitters (nobody on), a fielder's spot differs 1 to 2 degrees from hitter to hitter and follows how much he pulls (r .7 to .9 for all but first base against right-handers): about .2 degrees a degree. Depth differs 3 to 6 ft in the outfield. Ours look only at the batter's side. *Not read:* by pitcher (the page timed out).
+
+**5. Curves and expectation** (the owner: "If batters always expect the pitch to be a fourseamer, that'd explain why curves are better"). **The owner is right about the engine:** a pitch a hitter doesn't read is taken for a fastball, whatever the count, the mix or the pitch before (`pitch.js`, `expect`, `readChance`). **It explains part:**
+
+| Curves, wOBA | MLB | ours | on contact: MLB | ours |
+|---|---|---|---|---|
+| First pitch | .425 | .371 | **.415** | **.362** |
+| After a fastball | .285 | .271 | .381 | .378 |
+| After a curve | .261 | .249 | .382 | .373 |
+| Two strikes | .220 | .204 | .364 | .361 |
+| Pitchers who throw it under 10 % | **.324** | **.271** | .422 | .350 |
+| over 25 % | .271 | .258 | .376 | .365 |
+
+- **For it:** the gap is widest on the first pitch, where MLB's hitters do more damage and miss more (34.1 %, ours 29.8). That is what waiting for a pitch looks like: right, hit hard; wrong, miss (*judgment*).
+- **Against it:** after a fastball, where the surprise should be greatest, contact is right. And in MLB the rare curve is the *worst* one, as poor curves are thrown rarely; ours aren't. So part belongs to how much a pitcher throws what is good.
+(`r24arch/curveguess.py`)
+**Ruled** (Claude's defaults): step 7 doesn't force curves down to MLB's wOBA by itself; it may not push them lower. What is left is 10b's (hitters guess), with this table as its target, and step 6's for the rare, poor curve.
+
+
+### 506d. The architect's five questions, and the outfielders (same session, Dec 25, 2026)
+**The doubles' cause is found: our corner outfielders stand about 3 degrees too near the lines.** With them at 27.5 degrees (yours from 505d) and `r11`'s directions, doubles fall almost where MLB's do. Four loose leagues in pairs; the copy's `data.js` only.
+
+| Doubles in 1,000 balls in play | Pull line (30+) | Middle | Other line |
+|---|---|---|---|
+| MLB | 24.8 | 27.4 | 9.0 |
+| `r11`, corners at 31 | 15.6 | 43.5 | 3.1 |
+| **`r11`, corners at 27.5** | **27.1** | **30.8** | **7.3** |
+
+(MLB is 1.5 lower at the lines than in part 3: balls past 48 degrees are left out here.)
+
+**What it costs:** doubles 1.60 to **1.67** (over 1.65), triples .133 to **.109** (floor .117), BABIP .286 to .282, liners' hits .647 to .633, flies' .242 to .232, runs -.07 (.03). Grounders' hits don't move. Grounder hits 12 to 25 degrees off the middle that become doubles: 28.8 to 14.6 % (MLB 1.8). So angle alone overshoots the totals; fit it with depth and 4b18's flight.
+
+**Where MLB's outfielders stand** (`valley15.py`; *inferred* from where liners at 88 to 100 mph die, not from tracked spots; degrees off the middle)
+
+| Batter | | Left | Centre | Right |
+|---|---|---|---|---|
+| Left-handed | MLB; ours | 29.8; 32.2 | 3.0; 2.5 to left | 25.9; 28.0 |
+| Right-handed | MLB; ours | 25.3; 28.2 | 2.4; 2.5 to right | 31.3; 32.3 |
+
+**Corners average 28.1 in MLB, 30.2 in ours.** The shade toward the other field is right in both. Flies say the same, more strongly (27.4 against 31.2). The method reads our own fielders at 27.5 (plus shade) as 26.9, so MLB's true angle is nearer **28 to 28.5** (*arithmetic*). A ball's bend can shift this by a little.
+
+**1. BABIP by kind** (489 to 496; on balls with a launch and exit speed, where MLB reads .2956)
+
+| | Share, MLB; ours, % | Hits in 1,000, MLB; ours | Gap from share | from hit rate |
+|---|---|---|---|---|
+| Grounders | 46.5; 45.2 | 266; 264 | +.4 | -1.2 |
+| Liners | 22.6; 22.5 | 626; 628 | -.5 | +.5 |
+| Flies | 21.8; 21.5 | 129; 120 | +.4 | -2.0 |
+| **Pop-ups** | 9.1; **10.7** | 19; 6 | **-4.7** | -1.3 |
+
+`r11` is 8.4 points under MLB; **7.6 of them are flies and pop-ups,** and most is that we hit too many pop-ups. `n11`'s smaller gap (3.5) came from grounders falling 8 points too easily.
+
+**2. Sinkers' homers: not a direction fault.** (104 to 106; 100 balls in play)
+- Hard sinkers in the air are pulled as often as MLB's: 2.44 balls (MLB 2.40). **There are too few hard ones:** 95+ at 20 to 40 degrees is 7.4 (MLB 8.9), and all of the lack is up the middle and the other way.
+- `n11` made up for it with cheap homers: hard ones pushed the other way left the park 38 % of the time (MLB 21; `r11` 32), and at 95 to 100 mph 12.0 % (MLB 9.3; `r11` 9.4). `r11` lost only those.
+- **Price:** hold the exit speed and homers stay at about 2.65; bring homers in by harder contact and the exit speed goes to 1.28 (band to 1.01). I kept the exit speed, as you ruled. *The better mend* is more hard sinkers in the air without raising the mean: the spread of launch and exit speed together, 4b20's.
+
+**3. Under or over the ball on fouls** (7.0 to 7.9 on average by height and type). Of fouls with a side, MLB hits 66.3 % under the ball, `n11` 65.1, `r11` 62.2.
+- **Yes, the launch part moves it.** A ball hit over its top now goes to the pull side, so more of those go foul. With the old launch part back (`r11s`, not refitted) it reads 6.3, but fouls fall 7 points of contact and strikeouts 3.3, so it isn't a way out.
+- **The older, larger cause is low pitches:** at the lowest two heights we foul 25 to 30 % under the ball, MLB 17 to 19. Direction doesn't touch that. *Its owner should be the swing by height* (*judgment*).
+
+**4. Doubles by line, whole shapes:** `out/lines-r11.txt` (twelve directions, by kind) and `out/where-a27.txt`.
+
+**5. Faulty tracking rows:** drop the bat's readings (direction, angle, tilt, depth) when bat speed is under 50 mph or missing, or the bat's direction is past 60 degrees either way. Keep the ball itself. It is in `lib15.py`, `mlb()`.
+
+**The new reading (505b)** is in 506, point 1, and `out/bypitch-r11.txt`, `out/chcu-r11.txt`.
+
+**What this changes in the build's plan:** the corner outfielders' angle is a lever, fitted with direction and 4b18. Gate 4 (doubles; BABIP) then needs doubles by line beside it: pull line, middle and other line in 1,000 balls (MLB 24.8, 27.4, 9.0). BABIP is shown, not a stop (the owner, 505d).
+**Not verified:** 27.5 on 489 to 496 (not played, as you asked); the outfielders' depth with the new directions; `r11s` refitted.
+**To replay:** copy COPY, set `FIELD.pos` LF and RF to 27.5 in its `data.js`, play `r11.json` on 901 to 904. Then `where15.py`, `valley15.py`, `babip15.py`, `sink15.py`, `under15.py`.
+
+**The architect (Dec 25, 2026):** this section was 506b in its session; renumbered. MLB's tracked spots (506b) replace part 2's guess of 28 to 28.5 degrees. Sinkers' homers (too few hard ones in the air) go to 4b20; fouls under the ball on low pitches go to 4b15c; too many pop-ups (10.7 % of balls, MLB 9.1) go to 4b15c too, as mishits.
+
+### 506e. What we can't explain yet (the owner asked, Dec 25, 2026, Korean time)
+**Owner's choice:** batted-ball spin comes from the contact, with a small random part kept ("Yup, keep the small random part").
+**Measured on `n11`, 104 to 106** (`r24arch/medium.py`):
+1. **High curves are popped up:** at 2.9 to 3.2 ft 28 % of balls in play (MLB 12), at 3.2 to 3.6 ft 36 % (10). Low ones are right or under. An unread curve should be hit on its top, so this isn't expectation as the engine has it. Cause unknown.
+2. **Changeups' damage sits in medium contact:** at 85 to 95 mph wOBA .300 (MLB .236); harder and softer balls are near MLB's. All slow pitches share it (sliders .260 and .226, sweepers .271 and .229, curves .280 and .242, splitters .285 and .226; four-seamers .217 and .206). Two parts: too many liners there (22 to 25 % of balls, MLB 19 to 20) and flies of 25 to 40 degrees that fall too often (.11 to .17, MLB .09 to .11). Why slow pitches: unknown.
+3. **Curves need almost no off-centre loss** (x.39, `r11` x.16) to be hit as hard as MLB's. A patch, no cause.
+4. **Weak contact** (under 60 mph 5.7 %, `r11` 7.1, MLB 4.3): `r11`'s part has a cause (mishits that stay fair), `n11`'s doesn't.
+5. **Weak grounders are pulled too much** (`r11`: 20 degrees under 75 mph, MLB 11). "A mishit slides off" was fitted and came out with the wrong sign (506).
+6. **Hitters chase changeups too little** (31.2 %, MLB 33.7), not because of where they land (505c).
+**Where they go:** 1, 2, 3, 4 and 5 are read together at the start of 4b15c (how slow pitches are mishit, *a guess that they share a cause*); 6 stays with 4b20.
+
+### 506f. The pitch's own spin on the batted ball: real, too small to build (the owner's idea, Dec 25, 2026, Korean time)
+MLB 2024 to 2026 (`r24arch/pitchspin.py`): balls of the same exit speed, launch and direction, by pitch type. Off curves, hard flies near homer distance go 1.5 ft farther than average and off four-seamers .8 shorter: the direction physics gives (a curve already turns the way backspin does), 2 ft in all. Liners off curves fall 3 to 4 ft short, the other way. **The pitch's type explains .2 to .4 % of the 15 to 24 ft by which like balls differ;** inside a type, its spin rate moves carry by less than 1 ft an SD. **Not built** (Claude's default). It reads carry only; what the pitch does to launch and exit speed is already fitted by type. For 4b15c.

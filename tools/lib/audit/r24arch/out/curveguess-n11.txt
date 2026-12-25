@@ -1,0 +1,26 @@
+CU MLB   K 30.8 BB  6.8 in play 62.4 of PA ended | wOBA 0.289, on contact 0.387 | swing 41.9 miss 31.7
+CU ours  K 32.6 BB  5.9 in play 61.4 of PA ended | wOBA 0.269, on contact 0.370 | swing 42.7 miss 31.8
+CH MLB   K 22.9 BB  6.0 in play 71.1 of PA ended | wOBA 0.288, on contact 0.346 | swing 50.3 miss 31.0
+CH ours  K 24.3 BB  6.3 in play 69.3 of PA ended | wOBA 0.294, on contact 0.360 | swing 50.1 miss 31.1
+SL MLB   K 27.5 BB  7.4 in play 65.1 of PA ended | wOBA 0.298, on contact 0.377 | swing 48.9 miss 33.4
+SL ours  K 29.0 BB  7.1 in play 63.9 of PA ended | wOBA 0.285, on contact 0.368 | swing 49.8 miss 33.6
+FF MLB   K 22.4 BB 12.1 in play 65.5 of PA ended | wOBA 0.341, on contact 0.391 | swing 49.0 miss 21.8
+FF ours  K 20.7 BB 12.3 in play 67.0 of PA ended | wOBA 0.343, on contact 0.383 | swing 48.9 miss 22.1
+
+curves, by what came before and how often he throws it (the expected against the unexpected)
+first pitch            MLB    50506 K  0.0 BB  3.5 in play 96.5 of PA ended | wOBA 0.425, on contact 0.415 | swing 23.2 miss 34.1
+first pitch            ours   51121 K  0.0 BB  2.3 in play 97.6 of PA ended | wOBA 0.371, on contact 0.362 | swing 21.9 miss 29.8
+after a fastball       MLB    67350 K 31.6 BB  7.5 in play 60.9 of PA ended | wOBA 0.285, on contact 0.381 | swing 49.1 miss 29.7
+after a fastball       ours   63309 K 34.3 BB  7.1 in play 58.6 of PA ended | wOBA 0.271, on contact 0.378 | swing 50.3 miss 31.8
+after a curve          MLB    29747 K 37.1 BB  6.3 in play 56.6 of PA ended | wOBA 0.261, on contact 0.382 | swing 50.1 miss 33.7
+after a curve          ours   28607 K 38.1 BB  5.4 in play 56.4 of PA ended | wOBA 0.249, on contact 0.373 | swing 50.9 miss 32.9
+two strikes            MLB    61322 K 46.5 BB  7.5 in play 46.0 of PA ended | wOBA 0.220, on contact 0.364 | swing 56.4 miss 29.8
+two strikes            ours   63804 K 49.6 BB  6.6 in play 43.8 of PA ended | wOBA 0.204, on contact 0.361 | swing 58.9 miss 33.3
+under two              MLB   112649 K  0.0 BB  5.3 in play 94.6 of PA ended | wOBA 0.425, on contact 0.410 | swing 33.9 miss 33.4
+under two              ours  117606 K  0.0 BB  4.7 in play 95.2 of PA ended | wOBA 0.393, on contact 0.378 | swing 33.8 miss 30.3
+rare, use under 10 %   MLB    28166 K 26.6 BB  5.4 in play 68.0 of PA ended | wOBA 0.324, on contact 0.422 | swing 37.0 miss 27.8
+rare, use under 10 %   ours   24766 K 28.6 BB  6.1 in play 65.3 of PA ended | wOBA 0.271, on contact 0.350 | swing 41.2 miss 28.6
+use 10 to 25 %         MLB    99152 K 29.8 BB  6.5 in play 63.7 of PA ended | wOBA 0.290, on contact 0.383 | swing 41.3 miss 30.4
+use 10 to 25 %         ours  107456 K 32.2 BB  5.7 in play 62.0 of PA ended | wOBA 0.274, on contact 0.376 | swing 42.6 miss 31.4
+use over 25 %          MLB    46653 K 34.9 BB  7.9 in play 57.2 of PA ended | wOBA 0.271, on contact 0.376 | swing 45.9 miss 36.0
+use over 25 %          ours   49188 K 35.2 BB  6.4 in play 58.3 of PA ended | wOBA 0.258, on contact 0.365 | swing 43.6 miss 34.1
