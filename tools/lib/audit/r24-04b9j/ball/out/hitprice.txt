@@ -1,0 +1,87 @@
+
+MLB 2024 to 2026: 718 hitter-seasons of 528 plate appearances; misses 24.3 (spread 6.05), squared up 42.8 of contact (5.62), 62.6 of balls in play (5.79); misses with squared up r -0.57, with bat speed +0.64
+  a point of misses a swing
+    x, runs             squared up, bat speed, chases held -0.0331 (0.0068); and launch, flies held -0.0503 (0.0062); bat speed held -0.0478 (0.0085); nothing held +0.0210 (0.0077); the same hitter a year apart -0.0334 (0.0113); [24-25 -0.0309 (0.0081)]; [26 -0.0371 (0.0100)]
+    as scored, runs     squared up, bat speed, chases held -0.0322 (0.0073); and launch, flies held -0.0454 (0.0071); bat speed held -0.0438 (0.0081); nothing held +0.0083 (0.0075); the same hitter a year apart -0.0013 (0.0174); [24-25 -0.0340 (0.0090)]; [26 -0.0273 (0.0116)]
+    strikeouts, points  squared up, bat speed, chases held +0.9490 (0.0214); and launch, flies held +0.9367 (0.0211); bat speed held +0.8722 (0.0254); nothing held +0.8560 (0.0189); the same hitter a year apart +0.8790 (0.0410); [24-25 +0.9476 (0.0235)]; [26 +0.9497 (0.0322)]
+    homers a game       squared up, bat speed, chases held +0.0222 (0.0042); and launch, flies held +0.0119 (0.0033); bat speed held +0.0177 (0.0044); nothing held +0.0449 (0.0038); the same hitter a year apart +0.0144 (0.0084); [24-25 +0.0219 (0.0051)]; [26 +0.0239 (0.0061)]
+  a point of squared-up contact
+    x, runs             misses, bat speed, chases held +0.1082 (0.0097); bat speed held +0.1220 (0.0112); nothing held -0.0045 (0.0079); the same hitter a year apart +0.0847 (0.0146); [24-25 +0.1119 (0.0116)]; [26 +0.0989 (0.0112)]
+    as scored, runs     misses, bat speed, chases held +0.0858 (0.0091); bat speed held +0.0974 (0.0098); nothing held +0.0028 (0.0068); the same hitter a year apart +0.0635 (0.0176); [24-25 +0.0863 (0.0117)]; [26 +0.0801 (0.0114)]
+    strikeouts, points  misses, bat speed, chases held -0.1989 (0.0244); bat speed held -0.3484 (0.0630); nothing held -0.5853 (0.0405); the same hitter a year apart -0.1897 (0.0403); [24-25 -0.2115 (0.0284)]; [26 -0.1727 (0.0345)]
+    homers a game       misses, bat speed, chases held +0.0462 (0.0049); bat speed held +0.0385 (0.0051); nothing held -0.0249 (0.0043); the same hitter a year apart +0.0214 (0.0089); [24-25 +0.0477 (0.0061)]; [26 +0.0420 (0.0062)]
+  a point of squared-up balls in play
+    x, runs             misses, bat speed, chases held +0.0978 (0.0078); and launch, flies held +0.0869 (0.0071); the same hitter a year apart +0.0604 (0.0095); [24-25 +0.0987 (0.0098)]; [26 +0.0937 (0.0087)]
+    as scored, runs     misses, bat speed, chases held +0.0727 (0.0084); and launch, flies held +0.0649 (0.0079); the same hitter a year apart +0.0470 (0.0106); [24-25 +0.0715 (0.0106)]; [26 +0.0697 (0.0111)]
+    strikeouts, points  misses, bat speed, chases held -0.0487 (0.0222); and launch, flies held -0.0529 (0.0223); the same hitter a year apart +0.0107 (0.0301); [24-25 -0.0558 (0.0256)]; [26 -0.0316 (0.0295)]
+    homers a game       misses, bat speed, chases held +0.0362 (0.0038); and launch, flies held +0.0318 (0.0033); the same hitter a year apart +0.0119 (0.0060); [24-25 +0.0370 (0.0048)]; [26 +0.0329 (0.0054)]
+
+today:116,117,118,119: 1082 hitter-seasons of 571 plate appearances; misses 24.6 (spread 6.25), squared up 58.9 of contact (4.40), 58.9 of balls in play (4.40); misses with squared up r -0.28, with bat speed +0.67
+  a point of misses a swing
+    x, runs             squared up, bat speed, chases held -0.1048 (0.0036); and launch, flies held -0.1028 (0.0028); bat speed held -0.1141 (0.0037); nothing held -0.0454 (0.0040)
+    as scored, runs     squared up, bat speed, chases held -0.0940 (0.0050); and launch, flies held -0.0913 (0.0044); bat speed held -0.1042 (0.0049); nothing held -0.0434 (0.0044)
+    strikeouts, points  squared up, bat speed, chases held +0.9684 (0.0116); and launch, flies held +0.9770 (0.0111); bat speed held +0.9607 (0.0148); nothing held +0.9463 (0.0117)
+    homers a game       squared up, bat speed, chases held -0.0212 (0.0023); and launch, flies held -0.0154 (0.0017); bat speed held -0.0187 (0.0022); nothing held +0.0126 (0.0021)
+  a point of squared-up contact
+    x, runs             misses, bat speed, chases held +0.0484 (0.0045); bat speed held +0.0583 (0.0065); nothing held +0.0330 (0.0062)
+    as scored, runs     misses, bat speed, chases held +0.0490 (0.0064); bat speed held +0.0595 (0.0075); nothing held +0.0371 (0.0070)
+    strikeouts, points  misses, bat speed, chases held +0.0313 (0.0135); bat speed held +0.0017 (0.0409); nothing held -0.3699 (0.0456)
+    homers a game       misses, bat speed, chases held +0.0216 (0.0027); bat speed held +0.0204 (0.0028); nothing held -0.0034 (0.0033)
+  a point of squared-up balls in play
+    x, runs             misses, bat speed, chases held +0.0484 (0.0045); and launch, flies held +0.0446 (0.0036)
+    as scored, runs     misses, bat speed, chases held +0.0490 (0.0064); and launch, flies held +0.0449 (0.0058)
+    strikeouts, points  misses, bat speed, chases held +0.0313 (0.0135); and launch, flies held +0.0294 (0.0131)
+    homers a game       misses, bat speed, chases held +0.0216 (0.0027); and launch, flies held +0.0184 (0.0021)
+
+k3:112,113,114,115: 1072 hitter-seasons of 573 plate appearances; misses 25.3 (spread 6.51), squared up 67.8 of contact (4.27), 67.8 of balls in play (4.27); misses with squared up r -0.27, with bat speed +0.68
+  a point of misses a swing
+    x, runs             squared up, bat speed, chases held -0.0974 (0.0037); and launch, flies held -0.0947 (0.0025); bat speed held -0.0991 (0.0046); nothing held -0.0275 (0.0042)
+    as scored, runs     squared up, bat speed, chases held -0.0913 (0.0047); and launch, flies held -0.0886 (0.0041); bat speed held -0.0930 (0.0053); nothing held -0.0230 (0.0049)
+    strikeouts, points  squared up, bat speed, chases held +0.8643 (0.0116); and launch, flies held +0.8571 (0.0105); bat speed held +0.8565 (0.0157); nothing held +0.8284 (0.0110)
+    homers a game       squared up, bat speed, chases held -0.0146 (0.0021); and launch, flies held -0.0175 (0.0018); bat speed held -0.0120 (0.0022); nothing held +0.0217 (0.0021)
+  a point of squared-up contact
+    x, runs             misses, bat speed, chases held +0.0461 (0.0044); bat speed held +0.0582 (0.0065); nothing held +0.0202 (0.0064)
+    as scored, runs     misses, bat speed, chases held +0.0455 (0.0066); bat speed held +0.0577 (0.0077); nothing held +0.0185 (0.0076)
+    strikeouts, points  misses, bat speed, chases held +0.0008 (0.0143); bat speed held +0.0288 (0.0415); nothing held -0.3527 (0.0441)
+    homers a game       misses, bat speed, chases held +0.0246 (0.0030); bat speed held +0.0199 (0.0031); nothing held -0.0128 (0.0036)
+  a point of squared-up balls in play
+    x, runs             misses, bat speed, chases held +0.0461 (0.0044); and launch, flies held +0.0466 (0.0033)
+    as scored, runs     misses, bat speed, chases held +0.0455 (0.0066); and launch, flies held +0.0458 (0.0061)
+    strikeouts, points  misses, bat speed, chases held +0.0008 (0.0143); and launch, flies held -0.0056 (0.0135)
+    homers a game       misses, bat speed, chases held +0.0246 (0.0030); and launch, flies held +0.0201 (0.0024)
+
+== hitter-seasons of 150 plate appearances or more
+
+MLB 2024 to 2026: 1206 hitter-seasons of 413 plate appearances; misses 25.1 (spread 6.24), squared up 42.4 of contact (5.81), 61.9 of balls in play (6.28); misses with squared up r -0.53, with bat speed +0.56
+  a point of misses a swing
+    x, runs             squared up, bat speed, chases held -0.0435 (0.0057); and launch, flies held -0.0594 (0.0050); bat speed held -0.0605 (0.0069); nothing held +0.0051 (0.0067); the same hitter a year apart -0.0521 (0.0089); [24-25 -0.0447 (0.0066)]; [26 -0.0415 (0.0081)]
+    as scored, runs     squared up, bat speed, chases held -0.0429 (0.0062); and launch, flies held -0.0563 (0.0058); bat speed held -0.0571 (0.0066); nothing held -0.0052 (0.0065); the same hitter a year apart -0.0278 (0.0135); [24-25 -0.0454 (0.0074)]; [26 -0.0377 (0.0095)]
+    strikeouts, points  squared up, bat speed, chases held +0.9523 (0.0168); and launch, flies held +0.9404 (0.0168); bat speed held +0.8970 (0.0198); nothing held +0.8716 (0.0156); the same hitter a year apart +0.9055 (0.0324); [24-25 +0.9525 (0.0184)]; [26 +0.9488 (0.0252)]
+    homers a game       squared up, bat speed, chases held +0.0164 (0.0033); and launch, flies held +0.0071 (0.0026); bat speed held +0.0109 (0.0035); nothing held +0.0385 (0.0033); the same hitter a year apart +0.0104 (0.0065); [24-25 +0.0140 (0.0039)]; [26 +0.0215 (0.0046)]
+  a point of squared-up contact
+    x, runs             misses, bat speed, chases held +0.1093 (0.0078); bat speed held +0.1274 (0.0089); nothing held +0.0069 (0.0069); the same hitter a year apart +0.0885 (0.0098); [24-25 +0.1112 (0.0091)]; [26 +0.1032 (0.0093)]
+    as scored, runs     misses, bat speed, chases held +0.0909 (0.0076); bat speed held +0.1072 (0.0081); nothing held +0.0128 (0.0062); the same hitter a year apart +0.0849 (0.0133); [24-25 +0.0932 (0.0095)]; [26 +0.0824 (0.0099)]
+    strikeouts, points  misses, bat speed, chases held -0.2131 (0.0194); bat speed held -0.4080 (0.0501); nothing held -0.5829 (0.0341); the same hitter a year apart -0.1979 (0.0290); [24-25 -0.2260 (0.0222)]; [26 -0.1836 (0.0276)]
+    homers a game       misses, bat speed, chases held +0.0442 (0.0039); bat speed held +0.0377 (0.0041); nothing held -0.0218 (0.0036); the same hitter a year apart +0.0292 (0.0061); [24-25 +0.0443 (0.0048)]; [26 +0.0429 (0.0050)]
+  a point of squared-up balls in play
+    x, runs             misses, bat speed, chases held +0.0962 (0.0061); and launch, flies held +0.0841 (0.0055); the same hitter a year apart +0.0647 (0.0069); [24-25 +0.0950 (0.0074)]; [26 +0.0964 (0.0069)]
+    as scored, runs     misses, bat speed, chases held +0.0751 (0.0065); and launch, flies held +0.0650 (0.0062); the same hitter a year apart +0.0582 (0.0088); [24-25 +0.0753 (0.0080)]; [26 +0.0707 (0.0087)]
+    strikeouts, points  misses, bat speed, chases held -0.0507 (0.0169); and launch, flies held -0.0560 (0.0169); the same hitter a year apart +0.0067 (0.0232); [24-25 -0.0609 (0.0196)]; [26 -0.0269 (0.0225)]
+    homers a game       misses, bat speed, chases held +0.0342 (0.0030); and launch, flies held +0.0290 (0.0026); the same hitter a year apart +0.0196 (0.0042); [24-25 +0.0345 (0.0038)]; [26 +0.0324 (0.0042)]
+
+k3:112,113,114,115: 1450 hitter-seasons of 487 plate appearances; misses 25.4 (spread 6.44), squared up 67.5 of contact (4.63), 67.5 of balls in play (4.63); misses with squared up r -0.27, with bat speed +0.65
+  a point of misses a swing
+    x, runs             squared up, bat speed, chases held -0.0971 (0.0033); and launch, flies held -0.0930 (0.0023); bat speed held -0.1029 (0.0042); nothing held -0.0287 (0.0039)
+    as scored, runs     squared up, bat speed, chases held -0.0937 (0.0043); and launch, flies held -0.0896 (0.0039); bat speed held -0.0994 (0.0050); nothing held -0.0256 (0.0046)
+    strikeouts, points  squared up, bat speed, chases held +0.8636 (0.0104); and launch, flies held +0.8547 (0.0096); bat speed held +0.8637 (0.0141); nothing held +0.8345 (0.0102)
+    homers a game       squared up, bat speed, chases held -0.0138 (0.0019); and launch, flies held -0.0170 (0.0016); bat speed held -0.0118 (0.0020); nothing held +0.0219 (0.0019)
+  a point of squared-up contact
+    x, runs             misses, bat speed, chases held +0.0434 (0.0038); bat speed held +0.0615 (0.0055); nothing held +0.0238 (0.0055)
+    as scored, runs     misses, bat speed, chases held +0.0426 (0.0056); bat speed held +0.0607 (0.0066); nothing held +0.0220 (0.0066)
+    strikeouts, points  misses, bat speed, chases held +0.0099 (0.0124); bat speed held -0.0088 (0.0350); nothing held -0.3365 (0.0372)
+    homers a game       misses, bat speed, chases held +0.0220 (0.0025); bat speed held +0.0185 (0.0026); nothing held -0.0114 (0.0031)
+  a point of squared-up balls in play
+    x, runs             misses, bat speed, chases held +0.0434 (0.0038); and launch, flies held +0.0425 (0.0031)
+    as scored, runs     misses, bat speed, chases held +0.0426 (0.0056); and launch, flies held +0.0416 (0.0054)
+    strikeouts, points  misses, bat speed, chases held +0.0099 (0.0124); and launch, flies held +0.0059 (0.0119)
+    homers a game       misses, bat speed, chases held +0.0220 (0.0025); and launch, flies held +0.0178 (0.0021)
