@@ -1,0 +1,433 @@
+{
+ "id": "ATL",
+ "city": "Atlanta",
+ "club": "Hammers",
+ "park": "The Railyard",
+ "colors": [
+  "#6B1F2E",
+  "#B9C0C6"
+ ],
+ "visitors": {
+  "id": "VA",
+  "club": "Foxhounds",
+  "city": "Virginia",
+  "colors": [
+   "#C8272D",
+   "#C9A56B"
+  ]
+ },
+ "seed": 21,
+ "cheer": "LET'S GO HAMMERS",
+ "pad": "#351019",
+ "marks": [
+  -43,
+  -24,
+  -8,
+  12,
+  43
+ ],
+ "signs_at": [
+  [
+   -33,
+   34
+  ],
+  [
+   -15,
+   30
+  ],
+  [
+   25,
+   36
+  ],
+  [
+   38,
+   28
+  ]
+ ],
+ "front": {
+  "note": "the seats' front line: [feet along the foul line from home, feet outside the line]; left side, then behind home as [x, y], then right side",
+  "left": [
+   [
+    288,
+    20
+   ],
+   [
+    225,
+    31
+   ],
+   [
+    150,
+    47
+   ],
+   [
+    95,
+    54
+   ],
+   [
+    52,
+    55
+   ]
+  ],
+  "back": [
+   [
+    -24,
+    -56
+   ],
+   [
+    0,
+    -59
+   ],
+   [
+    26,
+    -57
+   ]
+  ],
+  "right": [
+   [
+    50,
+    56
+   ],
+   [
+    90,
+    58
+   ],
+   [
+    140,
+    52
+   ],
+   [
+    205,
+    36
+   ],
+   [
+    265,
+    21
+   ],
+   [
+    316,
+    13
+   ]
+  ]
+ },
+ "decks": [
+  {
+   "name": "lower",
+   "from": 0,
+   "to": 1,
+   "d0": 0,
+   "z0": 3.2,
+   "rows": 27,
+   "tread": 2.75,
+   "rise": [
+    0.72,
+    1.25
+   ],
+   "seat": "#6B1F2E",
+   "fill": 0.93,
+   "vom": [
+    13,
+    17
+   ],
+   "aisle": 34
+  },
+  {
+   "name": "oldupper",
+   "from": 0.3,
+   "to": 0.58,
+   "d0": 50,
+   "z0": 43,
+   "rows": 17,
+   "tread": 2.7,
+   "rise": [
+    1.45,
+    1.8
+   ],
+   "seat": "#3a4a52",
+   "fill": 0.88,
+   "vom": [
+    6,
+    9
+   ],
+   "aisle": 31,
+   "steel": true,
+   "roof": {
+    "front": 14,
+    "back": 50,
+    "z": 88,
+    "drop": 7,
+    "posts": 24
+   }
+  },
+  {
+   "name": "newupper",
+   "from": 0.6,
+   "to": 0.93,
+   "d0": 58,
+   "z0": 40,
+   "rows": 22,
+   "tread": 2.8,
+   "rise": [
+    1.3,
+    1.75
+   ],
+   "seat": "#6B1F2E",
+   "fill": 0.82,
+   "vom": [
+    7,
+    10
+   ],
+   "aisle": 36,
+   "steel": false
+  },
+  {
+   "name": "leftupper",
+   "from": 0.05,
+   "to": 0.285,
+   "d0": 58,
+   "z0": 40,
+   "rows": 22,
+   "tread": 2.8,
+   "rise": [
+    1.3,
+    1.75
+   ],
+   "seat": "#6B1F2E",
+   "fill": 0.82,
+   "vom": [
+    7,
+    10
+   ],
+   "aisle": 36,
+   "steel": false
+  }
+ ],
+ "suites": {
+  "from": 0.31,
+  "to": 0.57,
+  "d": 76,
+  "z": [
+   31,
+   40
+  ]
+ },
+ "press": {
+  "from": 0.42,
+  "to": 0.53,
+  "d": 96,
+  "z": [
+   78,
+   87
+  ]
+ },
+ "outfield": [
+  {
+   "name": "leftseats",
+   "spray": [
+    -43,
+    -9
+   ],
+   "d0": 3,
+   "z0": 7.4,
+   "rows": 20,
+   "tread": 2.7,
+   "rise": [
+    0.8,
+    1.2
+   ],
+   "seat": "#6B1F2E",
+   "fill": 0.92,
+   "vom": [
+    9,
+    12
+   ],
+   "aisle": 32
+  }
+ ],
+ "dugouts": {
+  "left": [
+   48,
+   112
+  ],
+  "right": [
+   50,
+   116
+  ]
+ },
+ "eye": {
+  "spray": [
+   -6,
+   4
+  ],
+  "back": 16,
+  "h": 34
+ },
+ "board": {
+  "spray": -24,
+  "back": 92,
+  "w": 96,
+  "h": 46,
+  "z": 44
+ },
+ "lights": [
+  {
+   "on": "ground",
+   "p": [
+    -20,
+    545
+   ],
+   "z": 128,
+   "w": 8,
+   "h": 5
+  },
+  {
+   "on": "ground",
+   "p": [
+    268,
+    402
+   ],
+   "z": 138,
+   "w": 9,
+   "h": 5
+  },
+  {
+   "on": "ground",
+   "p": [
+    352,
+    176
+   ],
+   "z": 142,
+   "w": 8,
+   "h": 6
+  },
+  {
+   "on": "roof",
+   "t": 0.505,
+   "z": 97,
+   "w": 14,
+   "h": 2
+  },
+  {
+   "on": "roof",
+   "t": 0.33,
+   "z": 97,
+   "w": 12,
+   "h": 2
+  },
+  {
+   "on": "ground",
+   "p": [
+    -303,
+    96
+   ],
+   "z": 132,
+   "w": 7,
+   "h": 6
+  },
+  {
+   "on": "ground",
+   "p": [
+    -330,
+    330
+   ],
+   "z": 128,
+   "w": 8,
+   "h": 5
+  }
+ ],
+ "signs": [
+  "PEACH CITY PAINT",
+  "SUNRISE BISCUITS",
+  "IRON HORSE LOCKS",
+  "BLUE HERON TIRES",
+  "MAPLE STREET BANK",
+  "TIN ROOF RADIO",
+  "GOOD LUCK SODA",
+  "RED DOOR BOOKS"
+ ],
+ "around": {
+  "kind": "rail",
+  "rail": [
+   -9,
+   33
+  ],
+  "hill": {
+   "at": [
+    -900,
+    7200
+   ],
+   "w": 6000,
+   "h": 260
+  },
+  "towers": {
+   "at": 500,
+   "spread": 900,
+   "h": 600
+  }
+ },
+ "sun": {
+  "az": 184,
+  "el": 47
+ },
+ "mow": {
+  "angle": 14,
+  "width": 21
+ },
+ "views": {
+  "high": {
+   "loc": [
+    -40,
+    -156,
+    156
+   ],
+   "at": [
+    14,
+    200,
+    30
+   ],
+   "lens": 19.5
+  },
+  "home": {
+   "loc": [
+    12,
+    -84,
+    15.5
+   ],
+   "at": [
+    -22,
+    190,
+    25
+   ],
+   "lens": 23,
+   "phone": {
+    "at": [
+     -72,
+     190,
+     34
+    ],
+    "lens": 32
+   }
+  },
+  "outfield": {
+   "loc": [
+    191,
+    331,
+    21.4
+   ],
+   "at": [
+    -178,
+    212,
+    36
+   ],
+   "lens": 23,
+   "phone": {
+    "at": [
+     -182,
+     220,
+     40
+    ],
+    "lens": 33
+   }
+  }
+ },
+ "note": "a trial of the kit, not a design: it proves that a second park builds from shapes.json"
+}
