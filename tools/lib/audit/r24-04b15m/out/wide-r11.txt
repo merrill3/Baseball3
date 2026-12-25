@@ -1,0 +1,33 @@
+arm         out  over 2x  over 4x  typical x     far part
+n11          40       16        3       0.64         61.5
+r11          32       12        2       0.59         30.4
+
+MENDED since n11: 8
+  hits at -20 to 0, %                              3.9    0.9   MLB 19.53 ours 20.24
+  grounders under 10, 0 to 75 mph, % of balls     -2.2    0.9   MLB 9.97 ours 10.23
+  balls at -20 to 0, %                            -1.9   -0.9   MLB 18.83 ours 18.33
+  balls at -91 to -20, %                           1.7   -0.8   MLB 11.09 ours 10.72
+  grounders under 10, 90 to 100 mph, hits %        1.6    0.0   MLB 30.31 ours 30.33
+  flies 25 to 50, 90 to 100 mph, % of balls       -1.6   -0.8   MLB 8.75 ours 8.47
+  hits at -91 to -20, %                            1.4    0.5   MLB 13.23 ours 14.32
+  misses, four-seamers 92 to 95 mph, %             1.3    0.9   MLB 20.46 ours 21.43
+
+NEW since n11: 2
+  grounders under 10, 100 to 130 mph, hits %       0.3   -2.7   MLB 45.50 ours 41.83
+  hits at 0 to 10, %                              -0.8   -2.0   MLB 46.96 ours 43.06
+
+STILL OUT, over 1.5: 14
+  grounders pushed 15+ deg, %                     15.1   -7.4   MLB 17.06 ours 10.91
+  grounders pulled 15+ deg, %                    -14.1   -1.8   MLB 59.75 ours 56.58
+  flies 25 to 50, 0 to 75 mph, hits %             -5.1   -4.6   MLB 46.73 ours 36.70
+  flies 25 to 50, 75 to 90 mph, hits %             3.0    2.8   MLB 6.34 ours 8.64
+  misses, breaking balls middle, %                 2.9    2.8   MLB 16.22 ours 20.36
+  balls at 25 to 35, %                            -2.5   -1.6   MLB 12.61 ours 11.92
+  liners 10 to 25, 90 to 100 mph, % of balls       1.9    2.5   MLB 6.83 ours 8.07
+  misses, breaking balls high, %                   2.4    2.2   MLB 26.11 ours 31.20
+  misses, offspeed low, %                          2.3    2.2   MLB 42.76 ours 45.61
+  liners 10 to 25, 90 to 100 mph, hits %           2.3    2.2   MLB 55.85 ours 60.53
+  hits at 50 to 91, %                             -2.3   -2.2   MLB 1.54 ours 0.57
+  misses, offspeed high, %                         2.1    1.8   MLB 18.91 ours 23.10
+  chases, pitcher even, %                         -1.9   -2.0   MLB 25.27 ours 23.44
+  misses, four-seamers 0 to 92 mph, %              2.0    1.9   MLB 17.17 ours 18.70
