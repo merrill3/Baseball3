@@ -1,0 +1,3 @@
+# A played arm from a fit of simjb.py: the flight's arm with the contact, its losses and the directions changed.   python3 mkjb.py FIT.json FLIGHT.json OUT.json
+import sys,json; p=json.load(open(sys.argv[1])); R=json.load(open(sys.argv[1]+'.rule')); a=json.load(open(sys.argv[2])); h=a['SWING.hit']; h.update(keep=[p['b0'],p['bw'],p['bp4']],top=p['tl'],off=p['lk'],over=0,s=p['sb'],c1=p['c1'],edge=dict(over=p['eo'],pow=p['ep'],most=p['em'],lose=p['lp']))
+a['SWING.near']['by']['loss']={t:0 for t in a['SWING.near']['by']['loss']}; a['SWING.bar.loss']=p['bl']; a['SWING.bar.pow']=p['bp']; a['SWING.dir'].update(A=R['A'],turn=-R['gl'],curve=R['gq']); json.dump(a,open(sys.argv[3],'w'),indent=0); print(h,a['SWING.dir'],a['SWING.near']['by']['aim'])
