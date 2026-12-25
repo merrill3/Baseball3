@@ -1,0 +1,3 @@
+#!/bin/sh
+# Seasons in the MLB cache's columns, for highlow.py, checkpoints.py, spotfake.py.   cache.sh OUT_DIR COPY < lines of ARM LEVERS.json SEED     4 at a time; seeds 104 to 106
+export R=$PWD O=$1 C=$2; mkdir -p $O; xargs -P ${JOBS:-4} -L1 sh -c 'd=$O/$0-$2; [ -e $d.ok ] && exit 0; case $2 in 104|105|106) ;; *) exit 255;; esac; D=$R/tools/lib/audit; cd $C && LEVERS="$(cat $R/$1)" B3_TWEAK=$D/r24arch/tweak.js node -r $D/r24-04b9/hook9.js -r $D/r24-04b9b/ext.js -r $D/r24-04b12/ext12.js -r $D/r24-04b14/hook14.js tools/audit.js engine-cache --seasons=1 --seed=$2 --out=$d > $d.log 2>&1 && touch $d.ok || { echo FAILED $0 $2; tail -3 $d.log; }'

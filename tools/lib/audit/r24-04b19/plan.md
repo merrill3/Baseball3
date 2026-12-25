@@ -23,3 +23,27 @@
 | Homers rise when it does, and have to be paid somewhere | 60 % |
 | 104 to 106: every gate holds on the first setting | 25 % |
 | 481 to 488: every gate holds | 30 % |
+
+## 3. Half swings settled, and the reach check (before any season of the new point): it can be done
+*MLB: measured. Ours: arithmetic on `u1`'s 1.03 million recorded swings of 104 to 106.*
+- **Half swings are a heap of their own** 20 to 45 mph under the usual; the two heaps meet at about 50 mph. 2.6 % of tracked swings are under 50 mph (2.85 with 2,212 unflagged bunts put in play), and about three in four of them miss. **Without them 7.3 % of MLB's swings are 8+ under, not 9.9; 1.0 % are 16+, not 3.9; off the zone by half a foot or more 21 to 31 %, not 30 to 50.** Our game has them as ordinary full misses (its swing and miss totals were fitted to MLB's, which hold them), so it is not short of swings; only the bat speed it writes down differs. Every reading here is on swings of 50 mph on, both sides.
+- **What brings a slow swing:** the reach off the plate, two strikes, and being late. A fastball met deepest: 33 % are 8+ under in the zone, met out front 0.3 %.
+- **What slowness gives, place, type and strikes held:** NOT more misses (22 % at 12 to 16 under, 26 at the usual); more fouls (61, 47 of contact), launch 14 degrees lower, exit speed 10 mph lower.
+- **One sum of lateness, reach and two strikes** (`SWING.slow`) gives MLB's share in 20 cells and by lateness, with no list by place.
+- **The engine already had stand-ins for slow bats:** `chaseOff` (chased balls weak), `lateLoss` (late ones weak), a jam by lateness. With real slow swings the fit takes them nearly away, and exit speed by place and depth gets closer to MLB than either alone.
+
+## 4. Expected on 104 to 106 (`arms/v1.json`), written before it is played
+| | MLB | `u1` | Expected | Gate |
+|---|---|---|---|---|
+| 8+ under, all | 7.3 | 1.9 | 7.8 | 5.9 to 8.8 |
+| 8+ under by feet off (0, .25, .5, 1, on) | 4.2, 9.9, 14.4, 20.8, 31.2 | 2 everywhere | 4.9, 9.5, 13.6, 18.7, 27.4 | .5 ft on within a fifth |
+| Own bat speed, 1st, 10th, 25th, 75th | -15.9, -6.8, -3.2, 2.6 | -8.9, -4.9, -2.6, 2.6 | -15.4, -7.0, -3.2, 2.5 | 2 allowances |
+| Hitters' 10th, 50th, 90th, share 8+ under | 4.8, 7.2, 10.1 | 1.3, 1.9, 2.5 | 5.3, 7.7, 10.3 | |
+| Misses held, 12-16, 8-12 under | 22, 20 | 27, 25 | 27, 26 | a third |
+| Launch held, 12-16, 8-12 under | 1.6, 4.6 | 14, 14 | 2.2, 4.8 | a third |
+| Exit speed: mean, 95+, 110+ | 88.7, 39.8, 1.56 | 87.9, 38.0, 2.29 | 88.4, 38.5, 1.7 | no farther than `u1` |
+| Homers; runs | 1.14; 4.45 | 1.174; 4.49 | 1.186; 4.50 | 1.10 to 1.18; 4.35 to 4.55 (on eight) |
+| BABIP; doubles; grounders; liners; flies | | .2897; 1.588; .279; .643; .243 | .290; 1.59; .279; .645; .247 | 4b14's |
+| Pitch lines out | | 6 | 6 | 8 |
+
+Pitch lines, misses, fouls, uppercut and gap: as `u1` (no lever touches whether a ball is met). **The number that pays:** the usual swing, .7 mph slower (homers). Odds the gates hold on this setting: 60 %.
