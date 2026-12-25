@@ -51,6 +51,7 @@
 | 8 | Saved adjustments | Can a player carry a change that is saved, and nothing moves when there is none? (Also: new leagues get their own hidden draws) | ship | R2.4e | 0 of 2 |
 | 9 | Pitch adjustments | Does a changed spin, axis, grip or pitch mix do what MLB's does, at a cost? | ship | R2.4e | 0 of 2 |
 | 10 | Swing adjustments | The same for stance, swing path and aggressiveness, as far as MLB has data | ship | R2.4e | 0 of 2 |
+| 10b | **What hitters expect** | Do hitters guess from the pitcher's mix, the count and what they've just seen, by MLB's small sizes, and catch on once one pitch is called more than any MLB club would? (the owner, Dec 25) | measure first (sizes; where MLB's range ends), then ship | 503b; `r24arch/expect.py` | 0 of 2 |
 | | **E. The players** | | | | |
 | 11 | Hitters' ties | Are Contact, power, Vision and Discipline tied as weakly as MLB's? | ship | R2.4c | 0 of 2 |
 | 12 | Stars and clubs | Are there enough stars, hitters and pitchers, and are clubs as far apart as MLB's? | ship | R2.4c | 0 of 2 |
