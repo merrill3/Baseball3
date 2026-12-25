@@ -14799,6 +14799,17 @@ The verdicts: `out/gates-n11-497-504.txt`, `out/judge-n11-497-504.txt`, `out/big
 **Also:** within one pitcher a pitch that rises more doesn't land higher in ours (0.00; MLB .11 and .14). Small, for step 5.
 **Order unchanged** (Claude's default). `map.md` section 3 has each one's home.
 
+### 505d. How balls roll, and why our doubles go to the gaps (the owner's question, Dec 25, 2026, Korean time)
+**Owner's choice:** "I think we should go easy on babip for now. Some of it are the problems with changeups curves sweepers splitters. The sinker and double issues are legit." So BABIP under .287 stops no step for now; it is shown by kind.
+
+**How it works today:** a ball goes straight, bounces (keeps a third of its height speed in `n11`; loses more forward speed the steeper it comes down; an air ball's first bounce on the outfield keeps at least 68 %), then rolls and slows 9.2 ft/s each second, alike on dirt, grass and turf. No sideways curve, no bad hops.
+**Against MLB** (`r24arch/roll.py`: where hits were picked up; `n11`, 104 and 105): singles roll on right (45 ft, MLB 48 to 51; higher ones 19, MLB 20). Grounders through for hits are picked up deeper (hard ones 276 to 288 ft, MLB 248 to 253).
+
+**The find:** of grounder hits 12 to 25 degrees off the middle, 44 % were doubles; MLB 3 %. Where all doubles go: the lines 28 % (MLB 55), 12 to 25 degrees 52 % (MLB 27).
+**Tried** (one season each, `n11`): outfield grass that slows 8 or 16 ft/s a second more: 46, 40 %. Outfielders 9 ft nearer: 47 %. **Neither is the cause** (my first guess was the grass). Corner outfielders at 27.5 degrees, not 31 (two seasons): **26 %; lines 50 %, 12 to 25 degrees 32 %.** Doubles 1.57 to 1.64, triples .128 to .106 (floor .117), BABIP .289 to .285, hits on grounders unchanged.
+**Why 31:** Session 23 fitted it on hits by place, with balls that can't curve; the spots likely stood in for the missing curve (a guess, to be tested in 4b18).
+**Not verified:** MLB's own spots; fitting them with the new directions (`r11`). Tools: `pickup.js`, `roll.py`; outputs `out/roll-n11.txt`, `out/roll-a27.txt`.
+
 ## 506. Which way the ball goes, first half: one rule with 8 numbers in place of 19 sends our balls where MLB's go, and strikeouts, homers and doubles hold; but weak contact gets weaker, two of 505's gates miss, and doubles down the lines need the curve (Dec 25, 2026; a cloud session on `claude/r24-04b15m-1`)
 **Verdict: yes, our swing can do it, but `r11` isn't ready to build as it is.** The rule for direction is right; what it leaves in play is too soft (point 1 below). The direction of a ball in play was 7.1 degrees off MLB on average, over ten tables; it is now 1.8, and just as good on MLB's 2021 to 2023, never fitted (one MLB period is .75 from the other on launch, the only table I compared). The point is `tools/lib/audit/r24-04b15m/arms/r11.json`, **one setting of the two allowed**, frozen and with its expected numbers pushed before 489 to 496. Nothing in `js/` changed.
 
