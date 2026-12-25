@@ -15154,4 +15154,4 @@ MLB 2024 to 2026 (`r24arch/weakgb.py`); sides are past 15 degrees.
 - **Also seen:** grounders up the middle (within 15 degrees) are hits .339 in MLB, .244 in `n11`. The infielders' spots and reach (507).
 
 ### 506j. What Raw Power is made of (the owner opened it, Dec 25, 2026, Korean time)
-Logged in `docs/gameplay/adjusting.md`, last part, with swing length measured (`r24arch/swinglen.py`). Open: which of three shapes. Work only at steps 10 to 12.
+Logged in `docs/gameplay/adjusting.md`, last part, with swing length measured (`r24arch/swinglen.py`). **Owner's choice: A** ("Lets go with A"): one rating on screen, three hidden parts (strength, snap, mechanics) that decide how it grows and fades. Work only at steps 10 to 12.

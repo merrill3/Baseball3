@@ -223,6 +223,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | **Soft grounders drift to the middle** from both sides in MLB (table by depth); ours don't. Grounders up the middle fall .244 (MLB .339) | 506i | 4b15c; the joint build (infield) |
 | **The pitcher never covers first** unless two others are busy; the second baseman gets there late 89 % of the time: whoever arrives first should cover | 506g | the joint build |
 | **Exit speed, launch and spin from one collision** in place of a percentage; curves' patch hides offsets that are too wide | 506g | 4b15c opens with it |
+| **Raw Power's three hidden parts** (owner's choice A): strength, snap, mechanics decide how it grows and fades, never a game's result | 506j, `adjusting.md` | 10 (swing length), 11 and 12 (who starts with what, aging) |
 | **Rundowns, backing up throws** | 506g | after R |
 | **No cause yet:** high curves popped up 28 to 36 % (MLB 10 to 12); slow pitches hit at 85 to 95 mph do too much damage (changeups .300, MLB .236); weak grounders pulled too much | 506e | 4b15c opens with them, as one question: how are slow pitches mishit? |
 | **Sinkers' homers** 2.68 (gate 2.74, MLB 3.06): too few hard ones in the air, 7.4 of 100 balls at 95+ mph and 20 to 40 degrees (8.9); not direction | 506d | 4b20 |
