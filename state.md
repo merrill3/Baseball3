@@ -13530,3 +13530,13 @@ On 104 to 106 `p2c` has every gate in: grounders .281, liners .639, flies .241, 
 - **The balls:** ours has more flies at 85 to 95 mph (33.4 %, MLB 31.2), where 3 to 7 % fall in, and fewer at 65 to 75 (6.2, MLB 7.8), where about half do, and at 100 to 105 (12.8, MLB 14.3).
 - **Under the total, errors that cancel:** flies at 105 mph and up leave too seldom (76 %, MLB 85) and at 100 to 105 (41, 45): the flight, or how high they are hit inside a band; at 75 to 85 too many fall in (20 and 8 %, MLB 15 and 5): the outfield; at 60 to 70 too few (33 and 57, MLB 47 and 68).
 - **Spin is in the flight** (backspin's lift, drawn ball by ball, and slice), and the outfielders' misreads are a random spread of spots, not tied to the ball's spin. Tying them is an idea, not a cause found here.
+
+### 496q. The air is right on average and wrong by side; the hardest flies go the wrong way (the owner's question, Dec 25, 2026, Korean time)
+**The owner:** "test the air resistance thing ... The slice thing could matter, right? Like statcast tracks launch angle and ev, but the distance depends drastically on atmosphere, wind, ball spin etc." Tested by sending 76,152 of MLB's fly balls (25 to 50 degrees, 70 mph and up, Denver out) through our flight (`r24arch/airtest.js`, `slicetest.js`).
+- **Air resistance is right on the whole:** distance 327 ft (MLB 326), at 105 mph and up 409 (408); homers 15.7 % (15.7), at 105 and up 84.0 (83.3). Like balls land 12.3 ft apart (12.8), so backspin's draw and the day's air do their work.
+- **By side it isn't, and the errors cancel:** balls to the opposite field carry 10 to 12 ft too far (95 to 100 mph: 349 ft, MLB 338; homers 15.7 %, MLB 7.4), pulled ones 1 to 4 ft too short (homers 26.7 %, MLB 35.1). Slices also land too close together (9.6 to 11.3 ft, MLB 12.3 to 13.8).
+- **More of today's slice (`sliceLift`) doesn't mend it:** high opposite flies stay 8 to 15 ft long while low ones fall 10 to 19 ft short. It needs a term of its own on high flies, likely more drag from the tilted spin (*hypothesis*).
+- **Why our 105+ mph flies leave less often** (496p): in games 19 % of them go to the opposite field (MLB 5) and 40 % are pulled (59), and they are hit higher (33 degrees, MLB 31). Over all flies ours are pulled too often. **So pulling must depend on how well the ball is hit.**
+- **Not in the game:** a ball doesn't curve sideways in flight, and wind has no direction. MLB's direction of landing is what we match. No cause found there.
+
+**Placed:** the slice is step 4b18, just before 4b15; hard flies' direction joins 4b15's question (Claude's defaults).
