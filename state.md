@@ -16205,3 +16205,53 @@ All 66 are in `out/whole-q3.txt`. The other curves over 4 x: grounders' directio
 - **Half my glancing-ball idea was wrong** (the turn). MLB's soft low fouls stay unexplained: a named gap.
 - **`whole.py` counted a runner who stole on two bases:** mended; the two run curves read .8 and .9 x for `q3`.
 - **512's prompt is split in two,** so neither is overloaded: `04jb-port.md` (513, the only build in `js/`) and `04jb-field.md` (514, measured on the copy beside it). The first season review waits for both.
+
+## 513. The joint build is in the game, ball for ball the measured copy, at 1.15 times today's game in time (Dec 25, 2026)
+*A cloud session on `claude/r24-04jb-2`, the only one that changed `js/`. Tools and outputs: `tools/lib/audit/r24-04jb2/`.*
+
+**Verdict: `q3` is in `js/` as real code, and every gate of the brief holds.** 512's misses came with it, as ruled in 512a: runs a hair short, hitters' averages too low.
+
+| Gate | Asked | Got |
+|---|---|---|
+| Ball for ball | 901 and 104 | **same:** 2,431 and 2,430 games, 161,535 and 160,239 balls hit |
+| Game time | 1.5 x at most, aim 1.25 | **1.15 x** (15.7 to 16.1 ms a game before, 17.9 to 18.8 now; the copy 26.0) |
+| `test.js` | pass | all 360 passed |
+| `gametest.js 1000 7` | pass | all checks passed (checksum `102349c6`) |
+| `boot-check.js`, `seasontest.js` | pass | passed; all checks passed |
+| Ratings' worth | recorded | still running at this commit |
+
+**No piece of the model was trimmed to save time.** The time came from the flight's square roots, fences looked up only near the wall, nine fielders sharing one list of the ball's catchable points, and bounces no fielder could reach being skipped.
+
+## For you to know first
+1. 🚩 **A real season has no .300 hitter.** League 1's season (`seasontest.js`), before and now: league average .246, .233; batting champions .303 and .320, .284 and .288; .300 hitters 4, 0; runs 4.47, 4.28. One season, but it is 512a's level seen from the owner's side. **The season review should wait for 515, as you ruled.**
+2. **The copy logged a wrong direction** for a hard ball a fielder knocks down (the play before's), in 1,302 of season 104's 2,430 games. `js/` logs the right one. *It changed no play, but every table of direction read from the log had it:* part of 512's direction misses may be this. Not measured.
+3. **An early swing no longer costs exit speed down the middle.** A fastball there, 40 ms early, on time, 40 late: 95.1, 91.5, 84.2 mph (before 90.6, 91.4, 79.4). MLB's balls met farthest out front leave 2.4 mph softer than its best fifth. *The pitch mix may explain it; I didn't test that.*
+4. **The parks' run effects are old** (`B3.stats.PARK_RUNS`, used in OPS+ and WAR and shown on the team page). They were measured on the old ball and fences. Run `tools/parks.js` after 515.
+
+## Tests that moved, and why
+**None was skipped. 21 of 359 failed at first.** One (`script`) had found real faults in my port, in the drawing data only: a diver left standing, throws to the wrong spot. I mended those. The other 20 held the old ball's or contact's own numbers:
+- **Ball (3):** *the hook* (low pulled liners dive) is now the bend: longest a little to the pull side, less to both sides, least the other way. *The fence* is read where the ball is, since it no longer keeps its first direction. *Foul flies* may curve back fair, from near the line or as a pop-up by the plate; a fair pop-up may be caught up to 1.5 ft behind the plate's lines (.2 before, still .2 beyond 5 ft).
+- **New:** 400 flights in four parks held to the copy's.
+- **Bridge (1), looser on purpose:** it checked a pitch at its norm against the code of R2.1c, number for number. Speed, spot, read, move, miss, timing, look, call and bat speed still match. Exit speed, launch, direction and foul or fair can't, so they are left out.
+- **Pitch (10):** hand-made pitches now carry their movement (2); two strikes are one number, not two; *when* error: early swings, point 3 above; Vision and the slider's surprise are read over where the bat passes (2); a foul back draws four random numbers, not two; every contact draws its sidespin and drag; the depth link has no "off". The quality offset's test went with the offset; `place`, which does its job, has its own.
+- **League (1):** the tall wall is shown with a 25-degree drive: no 17-degree one under 112 mph clears the standard fence now. **Ratings (1):** the three hidden draws are left out, like the timing ones.
+- **`flightfit` (2) and `carryfit` (2):** they fitted the flight that is gone. The tools are retired, and their arithmetic is held to numbers the old engine gave.
+
+## Parks and old saves
+- **Three parks looked at, both sizes** (the Corner Lot, the Ravine, the Prairie): the team page shows the engine's own fences to the foot, and no drawing shows a distance. **Nothing disagrees.** The skyline is a scene of the city, not a field to scale. The page draws no ball flight.
+- **A league started before keeps its old fences,** on its page and in its games, with the new ball. It loads and plays. I left it so.
+
+## My defaults
+- Every park's fence is written as its own points, the odd five's too. | *You ruled 511c's shift; this is it worked in.*
+- `tools/launchfit.js` and `tools/lib/d1point.js` are deleted; `flightfit.js`, `carryfit.js` and `carrysplit.js` kept but retired. | *They tune numbers that no longer exist; both are in git.*
+- 514's `BALL.two` and `BALL.freeze` are not in, as 514a says.
+
+## What isn't verified
+- Whole curves were not replayed: the balls are the copy's, so 512's stand.
+- The old audit scripts in `tools/lib/audit/` that set numbers now gone need the code of their day to run; I did not go through them.
+- Time on a phone. It was measured on this machine only.
+- Points 2 and 3 above.
+
+**Numbers in and out:** in: `SWING.hit`, `dir`, `near`, `meet`, `missAt`, `slow`, `pathMiss`, `highLow`, `loft`; `BALL.bend`, `dragSd`, `spots`, `hot`, `jumpReach`; `BAT.steady`, `loft`, `highLow`. Out: `SWING.foulBack`, `offLoss`, `attack`, `launchCurve`, `heightLA`, `depthPull`, `depthLoss`, `depthLA`, the spray's eight; `TYPE.lift`; `BALL.dragPow`, `sliceLift`, `hookLift`, `liftFull`, `spinSd`; `FIELD.shade`.
+
+**Prompt for the next session (after 515):** "Read `CLAUDE.md`, `state.md` 513, 514a and 515, then `docs/overhaul/r24/04jb-port.md`. Put 515's flight and outfielders and 514's two double-play mends (`BALL.two`, `BALL.freeze`; `r24-04jb3/port.diff`) into `js/` on a new branch from the architect's. First show that seasons 901 and 104 are the copy's ball for ball (`tools/lib/audit/r24-04jb2/proof.js`). Then re-measure the parks' run effects (`tools/parks.js`), run every test, push to your branch only, and report 516."
