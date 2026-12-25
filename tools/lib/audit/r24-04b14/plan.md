@@ -30,3 +30,34 @@
 | Misses on high breaking balls (a checkpoint, 32.9, MLB 26.9) mended by this | 10 % |
 | 104 to 106: every gate holds on the first setting | 45 % |
 | 473 to 480: every gate holds | 40 % |
+
+## 3. The reach check (Dec 25, before any season of the new point): it can be done
+*By arithmetic on `p2c`'s 1.03 million swings of 104 to 106 (`out/reach-p2c.txt`, `out/fit-u1.txt`) and by 2,000 paired games (`out/path-loose-u1.txt`).*
+- **A trap found on the way:** the hidden number came out 0 for every hitter. `tune.js`'s `merge` drops any name `BAT` doesn't list, without a word. A row in `BAT` mends it; `reach.py` prints the number's spread, so it shows.
+- **The shape needs four numbers, not one:** fastballs .045 up to 2.5 ft, rising to .142 at 3.2 ft; slow pitches .080 from 2.5 ft up, rising to .154 at 1.75 ft. One number for all places gives low fastballs +2.8 and high ones +2.1, against MLB's order.
+- MLB's cost is taken 5 % up (+0.72 a degree), the middle of +0.69 (between hitters) and +0.75 (the same hitter a year apart).
+- **`t` is .286 a foot for one SD**, counted from 2.42 ft, the middle of the pitches swung at, and at most 1.5 ft either way.
+- **Centring:** a wider spread costs a bit more than a tighter one saves (+0.25 of a point for both levers together), so the two count as x - .256 x squared.
+- **Why our hitters who miss more miss less up (499a.2):** not Contact alone (r -0.33). A point of general misses costs +1.18 down and only +0.90 up, because our bat's fixed place (`SWING.meet`) puts it well under high fastballs (1.9 inches): there a miss comes from where the bat is, and a hitter's own spread matters less. `t` doesn't mend it but drowns it: r -0.60 to about -0.2 (*arithmetic*; MLB +0.15 to +0.21).
+
+## 4. Expected on 104 to 106 (`arms/u1.json`), written before it is played
+| | MLB | `p2c` | Expected | Gate |
+|---|---|---|---|---|
+| Misses, one SD of Swing Path | +2.2 to 2.5 | +0.1 | +2.3 | 2.1 to 2.9 |
+| Fastballs high, middle, low | +2.7, +1.1, +1.3 | 0 | +2.7, +1.2, +1.3 | within half, high the most |
+| Slow high, middle, low | +2.1, +1.8, +3.6 | 0 | +2.1, +2.0, +3.5 | within half, low the most |
+| Homers, one SD | +.22 | +.25 | +.215 | .17 to .27 |
+| Runs, one SD (recorded) | +.05 | +.21 | -.02 | |
+| Gap up less down (`highlow.py`) | 9.4 to 9.8 | about 3 | 9.6 | 8 to 11 |
+
+Misses at a flat (10th), a middle and a steep (90th) hitter:
+
+| | Fast high | Fast middle | Fast low | Slow high | Slow middle | Slow low |
+|---|---|---|---|---|---|---|
+| Flat | 23.2 | 10.5 | 17.3 | 26.7 | 17.3 | 34.0 |
+| Middle | 26.7 | 12.1 | 18.9 | 29.4 | 19.8 | 38.7 |
+| Steep | 30.2 | 13.8 | 20.6 | 32.0 | 22.5 | 43.4 |
+
+The gap up less down at a low-ball, a middle and a high-ball hitter: about +12, 0, -12 (10th, 50th, 90th).
+
+**The league:** misses +0.15 of a point over `p2c` on these three seasons (their leagues hold a few more Lift hitters than usual, +0.06 SD, which is chance: 40 other leagues average 0.00). Homers 1.15 to 1.17, runs 4.45 to 4.50, strikeouts +0.1 of a point, flies .240, doubles 1.58, the rest as `p2c`. Pitch lines out: 5 to 7.

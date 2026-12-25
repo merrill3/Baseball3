@@ -1,0 +1,10 @@
+uppercut: fast 0.0450, high 0.1421; slow 0.0795, low 0.1542
+high-low 0.00 a foot: league misses +0.090, even 0.337; gap spread 2.90, a SD of t -0.11; r with general misses -0.59; general spread 6.87, a SD of t moves it +0.07
+high-low 0.22 a foot: league misses +0.190, even 0.265; gap spread 7.67, a SD of t 7.12; r with general misses -0.24; general spread 6.83, a SD of t moves it -0.19
+high-low 0.27 a foot: league misses +0.239, even 0.257; gap spread 9.14, a SD of t 8.69; r with general misses -0.21; general spread 6.81, a SD of t moves it -0.24
+high-low 0.32 a foot: league misses +0.298, even 0.254; gap spread 10.59, a SD of t 10.21; r with general misses -0.19; general spread 6.79, a SD of t moves it -0.27
+size 0.286, even 0.2561
+the league, by place, less p2c: fast high +0.01 fast mid +0.05 fast low +0.03 slow high -0.05 slow mid +0.08 slow low -0.08
+expected misses, flat (10th), middle, steep (90th): fast high 23.2 26.7 30.2 (MLB steps +3.7); fast mid 10.5 12.1 13.8 (MLB steps +1.5); fast low 17.3 18.9 20.6 (MLB steps +1.8); slow high 26.7 29.4 32.0 (MLB steps +2.9); slow mid 17.3 19.8 22.5 (MLB steps +2.4); slow low 34.0 38.7 43.4 (MLB steps +4.8)
+an SD, by place: fast high +2.73 (MLB +2.85) fast mid +1.28 (MLB +1.16) fast low +1.30 (MLB +1.41) slow high +2.06 (MLB +2.25) slow mid +2.02 (MLB +1.86) slow low +3.67 (MLB +3.73); all +2.37
+{"SWING.pathSd": [0, 0], "SWING.pathMiss": {"at": [1.75, 2.5, 3.2], "fast": [0.045, 0.045, 0.1421], "slow": [0.1542, 0.0795, 0.0795]}, "SWING.highLow": {"sd": 0.2859, "mid": 2.42, "most": 1.5}, "SWING.evenH": 0.2561}
