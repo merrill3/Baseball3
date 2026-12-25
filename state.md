@@ -16557,6 +16557,6 @@ MLB's own 48,000 balls in the air, for 100:
 - What ratings are worth now, and the big test.
 - That 10b's fooled hitters will look right through it: *inferred, since it reads only timing.*
 
-**Checks:** TESTLINE The copy with `a3` on passes `gametest.js 300 7`. The owner has nothing new to try: the game is unchanged.
+**Checks:** `test.js --jobs=4` all tests passed (360), `gametest.js 1000 7` all checks passed, `boot-check.js` passed. The copy with `a3` on passes `gametest.js 300 7`. The owner has nothing new to try: the game is unchanged.
 
 **Next: the second port (517), once you have ruled on the misses.** Prompt: "Read `CLAUDE.md`, `state.md` 514, 515, 515a, 516 and the architect's ruling under it. Port 514, 515 and 516 into `js/` as real code: `tools/lib/audit/r24-04jb4/port.diff` (`ball.js`) and `tools/lib/audit/r24-04b23/port.diff` (`pitch.js`), with the numbers of `r24-04b23/arms/a3.json`, plus park effects as ruled. Drop what `SWING.along` replaces. Prove it ball for ball against the copy with `r24-04jb2/proof.js` on season 901, then replay 104 to 106 and the totals. Change no numbers. Push only to your branch."
