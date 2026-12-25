@@ -28,3 +28,8 @@
 | Checkpoints out go from 40 to under 32 | 60 %; under 25: 20 % |
 | All pitch lines 8 or fewer after direction with no refit of the swing | 40 % |
 | Some gate the build should have can't be met without 4b18 | 60 % |
+
+## After the first fits (written before any season; Dec 25, 2026)
+**What the fits said.** Four parts are enough: how far out front the ball is met (a straight line in place of twelve numbers), place, how far under or over the ball the bat meets it, and exit speed; plus one number for choppers, which hardly follow the bat (`SWING.topLoose`). Launch itself needs no lever of its own (`sprayAng` stays 0): the part is the off-centre meeting, so a steeper swing isn't robbed of its pull.
+**r1 to r9** (loose leagues 901 to 904): r1 the rule alone (fouls fell 1.7 points of contact, strikeouts .8); r2 a narrower fair core; r3 fouls by type; r4, r5 with `topLoose`; r6 fewer off-plate numbers and exit speed by type (fouls overshot); r7, r8 corrected; r9 small steps.
+**r9 is held out on 905 to 908, never used to fit.** Expected there, against `n11` on the same leagues: strikeouts within .3 (75 %), pitch lines 8 or fewer out (45 %), hits on grounders .260 to .268 (80 %), doubles 1.58 to 1.65 (75 %), homers 1.10 to 1.18 (75 %), BABIP .283 to .289 (70 %), exit speed by type 1 out at most (55 %).
