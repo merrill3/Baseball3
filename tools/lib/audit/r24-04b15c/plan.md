@@ -37,3 +37,16 @@ Fits kept in `out/fits/`. One set of numbers for all types, plus eight inches of
 | Strikeouts, % in pairs with `r11` | -.02 | not in the sum | -.8 to +.4: likely out at first, more fouls raise them, fewer curve misses lower them |
 | Homers, doubles | in | not in the sum | out at first; `top` and `bar` tune them |
 | Lever off | | | the same season as `g7`, ball for ball |
+
+## After the first play (`a1`, 901 to 903), before the second
+- `a1` missed: 50+ degrees 12.3 %, side fouled 11.5, strikeouts -1.06 %, homers 1.036. Two causes, both the lever's: a tip past the bat's edge stayed a ball in play (the sum called it foul), and the depth by height was one number for all breaking balls (MLB's own by type is 8.7 inches a foot for curves, 5.2 for cutters).
+- **Found: topped balls leave too far to the pull side.** At 20 to 30 degrees under the bat's path 70 % of ours pass the line (middle one 55 degrees to the pull side); MLB's fair ones centre on 25, and 64 to 79 % of all are in play. No chance-of-fair rule can put that back. It is the direction rule (`sprayTop`), 4b15d's. So two arms: `b0` leaves it (1.51), `b1` eases it (1.06, fitted).
+
+| | `b0` expected | `b1` expected |
+|---|---|---|
+| Launch by height | all within 3 but cutters (+4) | the same |
+| 50+, % | 9.6 to 10.8 | 10 to 11.2 |
+| Under 60 mph, % | 4.5 to 5.2 | the same |
+| Side fouled | 8 to 9.5 (out) | 4.5 to 6 (in) |
+| Strikeouts against `r11` | -.8 to 0 (out; fewer curve misses) | the same or lower |
+| Homers | 1.07 to 1.16 | the same |
