@@ -17,3 +17,10 @@
 **Not here:** swings by height (4b20b), launch by height for cutters and four-seamers, exit speed by type, game time.
 **Seasons:** loose leagues 901 up. 353 to 400, 425 to 472 and 505 up stay unplayed. Never Montreal's park.
 **The report** as before: verdict first, what failed, defaults, what isn't verified, the next prompt. No model names.
+
+## Added while it ran (Dec 25, 2026; the architect; Claude's default): the turn is the bat's tilt
+State.md 509c, `r24arch/tilt.py`: how far a ball turns for each degree off the bat's angle is 1.15 x tan(tilt) in every band of tilt, in 2025 and 2026 (.42 at 22 degrees, 1.17 at 42). MLB's tilt falls about 7 degrees a foot of height (38.6 at 1.0 to 1.5 ft, 20.0 at 3.6 to 4.2), spread 5.5. One slope for all swings is wrong by up to half.
+1. Put it beside your rule **by arithmetic first**: tilt from the pitch's height with its spread, the turn from the tilt, in place of your slopes. Take it if it tells the other half's balls at least as well with no more numbers *fitted* (MLB's own don't count as fitted; list them apart).
+2. If your arm is already played, don't play again for this: report the arithmetic, and the joint build takes it.
+3. `attack_direction` is the way the sweet spot travels, not the way the barrel faces. Right words in the report, please.
+4. Hitters' own tilt (by the Swing Path rating) is not for this step; note what it would need.

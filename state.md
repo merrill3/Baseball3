@@ -15704,3 +15704,22 @@ A pitch that breaks *toward* an edge loses 3 to 8 mph there; one that breaks awa
 **Bat speed's low end: refuted.** The 10th percentile is 64.1 to 65.8 mph for all eight types.
 **Swings by height: both causes are real, but it had the sizes wrong.** It expected the shift to shrink once the count is held. It doesn't. Middle of the swing zone in feet, four-seamers / changeups / curves: 0-0 2.79 / 2.16 / 1.86; one strike 2.78 / 2.23 / 1.96; two strikes 2.80 / 2.30 / 2.11. So curves are swung at .7 to .9 ft lower in every count. Its second cause holds: at 0-0 the most any height of curve is swung at is 41 % (four-seamers 58, changeups 61); with two strikes 92 % (95, 96). **4b20b gets both:** a shift by type at every count, and curves let go early.
 **Not checked:** the vision study it cites (PMC11843826; the page asks for a human), with pitches of 53 to 77 mph. Its curve figures (29.4 % of curves at 0-0, 24.4 in high; 14.4 in at 0-2) are near ours (28.8 %, 25.5, 15.3).
+
+### 509c. Gemini on the direction rule and high curves, checked (Dec 25, 2026)
+*Tools: `r24arch/tilt.py`, `dirtests.py`, results in `out/`. Fair balls of 2025 (75,669) and 2026 (75,202), launch within 25 degrees of the bat's angle.*
+**A word to correct in 509a:** Savant's attack direction is the way the sweet spot *travels* at contact, not the way the barrel faces. The fit stands; the words "where the bat points" don't.
+**Confirmed: the turn is the bat's tilt.** How far a ball turns for each degree it leaves over or under the bat's angle, fitted by itself in each band:
+
+| Tilt | 0-24 | 24-28 | 28-32 | 32-36 | 36-40 | 40-60 |
+|---|---|---|---|---|---|---|
+| Turn, 2025 | .42 | .56 | .68 | .78 | .95 | 1.17 |
+| Turn, 2026 | .43 | .57 | .67 | .77 | .93 | 1.16 |
+| tan(tilt) | .38 | .49 | .58 | .67 | .78 | .95 |
+
+It is about 1.15 x tan(tilt) in every band, so one slope for all swings is wrong by up to half. With tan(tilt) and *nothing* fitted for the turn, balls of the other half are told better than with a fitted slope, both years. **MLB's tilt by height:** 38.6 degrees at 1.0 to 1.5 ft, 33.2 at 2.0 to 2.5, 27.5 at 2.9 to 3.2, 20.0 at 3.6 to 4.2 (about 7 a foot; spread 5.5 at every height; 2026 the same within .3). So low pitches topped are pulled hard, and high ones aren't.
+**Confirmed: the bat's share, 1.7,** is what a collision gives (1.58 rolling to 1.81 without friction, by its arithmetic, which I followed). Every tilt band gives 1.65 to 1.72.
+**Refuted: that my correction for the foul lines pushes the centre up.** Its own test: bat within 2 degrees of straight, contact within 3 of square, nothing corrected: 17.6 to the pull side (1,268 balls; inside 23.5, middle 19.0, away 11.6). The rule says 17. *Its reason, not checked:* the barrel faces some 6 to 10 degrees further round than it travels.
+**Refuted: that hitters swing over high curves.** Savant, 2025: on high curves 30 % of swings are too far under and 3 % over. That is much less under than on high four-seamers (64 %), but it isn't over.
+**Refuted: that two-strike swings make high curves' topped balls.** 3.1 to 3.8 ft, launch at the 10/25/50/75/90th: 0 or 1 strike -22/-1/14/35/54 (99 balls), two strikes -24/-1/18/33/49 (146). The same. *Still open:* why high curves are topped as often as they are.
+**Fair remark, known:** cutters' weak balls are a fault of our own (8.8 % under 60 mph on `d0`, MLB 5.1). 4b20 owns it.
+**Not used:** its two outside data sets (cage swings; 906 fouls sorted by zone). MLB's own fouls carry bat tracking and 4b15d reads them.

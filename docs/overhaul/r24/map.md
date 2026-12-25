@@ -225,6 +225,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | **Exit speed, launch and spin from one collision** in place of a percentage; curves' patch hides offsets that are too wide | 506g | 4b15c opens with it |
 | **Outfielders pick grounders up 20 to 75 ft too deep** (doubles 1.78, triples .101 on `f3`); infielders too sure on hard grounders, and pay too much for throwing on the run on slow ones | 507, 507a, 508 | mended on `g7` (doubles 1.61, triples .142); pick-ups still 0 to 24 ft deep; 17 ft spots and `dareBat3` part patches: **the joint build** |
 | **Swings by height:** slow pitches swung at too often up, too rarely down (6.4 points off; high curves 46 %, MLB 20) | 509 part 6, 509a, 509b | **4b20b**, a step of its own beside 4b20: a shift by type in every count, and curves let go early |
+| **The bat's tilt** decides how far a ball turns off it (1.15 x tan(tilt)); it falls 7 degrees a foot of height. Ours has no tilt; hitters' own differ | 509c | 4b15d or the joint build; hitters' own tilt with Swing Path, steps 10 to 12 |
 | **Exit speed by type** needs eight patches (`near.loss`). MLB's loss comes at the edge a pitch breaks *toward* (same side's sinkers in -8.0 mph); ours goes by place only | 509a, 509b | **4b20:** the miss along the bat drawn from place and break; then read the platoon edge again |
 | **Launch by height,** cutters 15.9 a foot (MLB 10.4), four-seamers 13.7 (9.8) | 509 | read again at the big test |
 | **Hits on flies** .238 (floor .2483), in no step | 508, 508a | the joint build, read after 4b15c |
