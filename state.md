@@ -14162,7 +14162,7 @@ Then `sums.sh` and `judge14.sh` for the rule's lines, `cache.sh` for `highlow.py
 | Misses by height and type | 3.03 | 1.15 | 0 | all misses | 11 (hitters' spread) |
 | Four-seamers at the bottom | 17.9 % | 11.5 | 9.8 | their launch; misses far low | none |
 | Fouls by type, average | 1.36 | 1.29 | 0 | balls in play, strikeouts | 11 |
-| Homers: changeups, splitters, curves, sinkers | 2.9, 2.6, 3.8, 3.2 | in their bands | 3.6, 3.5, 4.5, 3.1 | launch; exit speed at the top | 4b15 (pulled flies) |
+| Homers: changeups, splitters, curves, sinkers | 2.9, 2.6, 3.8, 2.9 (sinkers: loose games) | in their bands | 3.6, 3.5, 4.5, 3.1 | launch; exit speed at the top | 4b15 (pulled flies) |
 | Run value by type, worst | .33 | .25 | 0 | use, homers by type | 4b20 |
 | Barrel, ten points | +.12 | +.17 to +.25 | the same | squared-up share; homers; launch | 11 (the links) |
 | BABIP | .2926 | .284 to .296 | .290 | grounders, liners, doubles | 4b15 (grounders) |
