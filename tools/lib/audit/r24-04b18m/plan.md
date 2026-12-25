@@ -51,3 +51,8 @@ All seven fielders where MLB's stand by batter's side (506b; `spots.json`), not 
 
 ## The spin from the contact, tossed (written before running)
 The rule of `out/spin.json` (`spin-flight.json`) in place of the bend and of today's lift, with the lines and the seven spots, unrefitted directions: doubles 25, 27, 14 (55 %). Homers between 42 and 47 in 1,000 (65 %), the other way's still too many (12+), as directions aren't refitted. Infielders .1 s later give hard grounders back about .03 of their .08 (50 %).
+
+## `cells3.txt`, read, and arm `f2` (written before it plays, 901 to 904)
+Tossed: 26.1, 30.5, 14.0; homers 40.2 in 1,000 (I said 42 to 47: *wrong*, too few pulled), the other way's right (8.0; the curve on today's lift made 14). Infielders .1 s later give hard grounders .057 back, but all grounders go to .307: the fault is in hard ones only.
+`f2` = `r11` + the contact's spin, lines, seven spots, directions refitted (`out/refit2.txt`, misfit 244; without the exit-speed part 319).
+**Expected against `r11`:** homers 1.02 (.95 to 1.09; under the guard, 75 %); doubles 1.75, by line 29, 29, 9; triples .105; grounders' hits .268; 100+ mph grounders .38; strikeouts -.5; runs -.25; BABIP .283.
