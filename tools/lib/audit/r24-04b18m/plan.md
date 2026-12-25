@@ -56,3 +56,10 @@ The rule of `out/spin.json` (`spin-flight.json`) in place of the bend and of tod
 Tossed: 26.1, 30.5, 14.0; homers 40.2 in 1,000 (I said 42 to 47: *wrong*, too few pulled), the other way's right (8.0; the curve on today's lift made 14). Infielders .1 s later give hard grounders .057 back, but all grounders go to .307: the fault is in hard ones only.
 `f2` = `r11` + the contact's spin, lines, seven spots, directions refitted (`out/refit2.txt`, misfit 244; without the exit-speed part 319).
 **Expected against `r11`:** homers 1.02 (.95 to 1.09; under the guard, 75 %); doubles 1.75, by line 29, 29, 9; triples .105; grounders' hits .268; 100+ mph grounders .38; strikeouts -.5; runs -.25; BABIP .283.
+
+## `f2`, read (901 to 904 against `r11`)
+Doubles by line 28.3, 32.3, 10.7 (I said 29, 29, 9); homers 1.080 (1.02); strikeouts -.24 (-.5); doubles 1.84 (1.75); triples .109 (.105); grounders .2626 (.268); 100+ mph stay low; runs -.05 (-.25: *wrong*). Too many doubles, all on grounders: they are picked up 25 to 70 ft deeper than MLB's in the gaps and on the lines (`out/pick.txt`).
+Tossed after it (`out/cells5.txt`): grass that slows a rolling ball by 14 ft/s each second (9.2 today) brings 24.3, 24.1, 10.7. Outfielders' random spot of 8 ft in place of 17 leaves almost no triples, so the 17 is what makes triples today.
+
+## Arm `f3` (written before it plays): `f2` with `rollDecel` 13 and drag .00130 (.001316)
+**Expected against `r11`:** doubles 1.70, by line 26, 28, 10; triples .10; homers 1.11; grounders' hits .270; strikeouts -.25; runs -.05.
