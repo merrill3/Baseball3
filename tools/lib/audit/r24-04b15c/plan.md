@@ -50,3 +50,7 @@ Fits kept in `out/fits/`. One set of numbers for all types, plus eight inches of
 | Side fouled | 8 to 9.5 (out) | 4.5 to 6 (in) |
 | Strikeouts against `r11` | -.8 to 0 (out; fewer curve misses) | the same or lower |
 | Homers | 1.07 to 1.16 | the same |
+
+## Third play: `c0` (direction rule as it is) and `c1` (eased), 901 and 902
+Changed: loss by type put back (`near.loss`, eight numbers; exit speed by type can't be held without it), curves' reach .955 (their low misses fell to 33 % against 43), most exit speed .991, `bar.loss` .148. A free size for the off-centre loss fitted at .97 to 1.05, so it stays at the collision's own.
+Expected: strikeouts `c0` +.3 to +.9, `c1` -.7 to -.1; homers 1.10 to 1.18 both; under 60 mph 4.8 to 5.2; exit by type within .5 of MLB; side fouled `c0` 7 to 9, `c1` 3 to 5; curves' misses 31 to 32.5 %.
