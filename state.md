@@ -15687,7 +15687,7 @@ Off high curves we make 4.1 times MLB's 50+ balls: swings x2.4 (61 % of it), lau
 - The bat points 1.28 degrees more to the pull side an inch further out front, spread 7.0 besides.
 - **Exit speed by type** (`out/bytype.txt`): bats are as fast on every type (70.8 to 72.2 mph). At equal launch, bat speed and depth, sinkers, cutters, sweepers, changeups and splitters still come off 2.8 to 3.6 mph slower than four-seamers; pitch speed alone explains .1 to 2.5. Curves need nothing more (-2.1, pitch speed -3.0). *Guess:* pitches that move sideways are met off the sweet spot along the bat. Asked of Gemini.
 
-## 510. DRAFT. One direction rule from MLB's own bats puts directions on MLB's in the played game, weak grounders too, but homers stop at 1.01: what is short is balls hit in the air at 20 to 40 degrees, not direction (Dec 25, 2026; a cloud session on `claude/r24-04b15d-1`)
+## 510. One direction rule from MLB's own bats puts directions on MLB's in the played game, weak grounders too, but homers stop at 1.01: what is short is balls hit in the air at 20 to 40 degrees, not direction (Dec 25, 2026; a cloud session on `claude/r24-04b15d-1`)
 
 ### 1. Verdict
 **The answer to the brief's question is no.** The rule does its own job: every direction gate holds. It doesn't bring homers, doubles, strikeouts and grounders back. **I stopped where the brief says to stop** (homers can't reach 1.104 with directions on MLB's), so fouls, infield and drag were not refitted and 905 to 908 were not played with an arm. **`g7` stays the best arm for the game's lines;** `e3` is the better start for contact and direction. Nothing in `js/` changed.
@@ -15746,7 +15746,7 @@ Told from our own field for 100 fair balls: MLB's balls give 4.56, `e3`'s 4.03 (
 - `e3` on unseen leagues; whether fouls, infield and drag could bring the lines back; the ratings' worth (Launch's part in direction above all); game time; doubles' other line (-37 %).
 - The chance still does the work of balls gone straight back: MLB doesn't publish which way a foul went.
 
-**Checks:** with the lever off, 901 is `d0`'s season ball for ball. Tests are still running. The owner has nothing new to try: the game is unchanged.
+**Checks:** with the lever off, 901 is `d0`'s season ball for ball. `node tools/test.js --jobs=4`: all tests passed (359). `gametest.js 1000 7`: all checks passed. The page check passed. The owner has nothing new to try: the game is unchanged.
 
 ### 8. Tools (`tools/lib/audit/r24-04b15d/`) and the next prompt
 `lever15d.py` (on 4b15c's copy, after `lever15c.py`), `mk15d.py` (arm from a fit), `sim15d.py` (needs `fairset.py`'s tables: SCR=../fo), `gate15d.py` (direction gates), `match15d.py`, `short15d.py`, `keep15d.py`, `roll15d.py`, `dir15d.py`, `rule15d.py`, `slide15d.py`. The rule is `arms/rule8.json`, the arms `arms/e0` to `e3.json`, expected numbers `plan.md`, results `out/`.
