@@ -27,3 +27,8 @@ Read first: our outfielders already meet a grounder at the earliest point they c
 
 ## The arm `g4` (written before playing): `g3` with `rollDecel` 17, `hot` .22 (pays back the hits the grass takes) and `dareBat3` -.10
 Expected, a team-game: doubles 1.62 (70 % inside the gate), triples .135 (60 % inside), homers 1.16 (85 %); hits on grounders .266 (75 % inside), every band within .04 (80 %); doubles by line 25, 30, 9.3 (each within 15 % of the gate's old-home numbers: 80 %); strikeouts within .3 of `r11` (90 %).
+**Read, `g4`:** every gate holds but strikeouts (-.79; limit .3). Doubles 1.636, triples .124 (both by a hair), homers 1.170, grounders .267, lines -1, +6, -2 %.
+**Cause:** directions refitted to the right home spread less, so fewer balls go foul: 49.5 % of contact (MLB 50.8, `r11` 50.8, `f3` 50.6). `foulshare.py`.
+
+## `g5` (written before playing): `g4` with the fair core x .974 for all eight types (`SWING.fairShare`), sized on MLB's foul share, never on strikeouts; `dareBat3` -.10 to -.16, as fewer balls in play take 1 % off triples
+Expected: fouls 50.7 % (80 %); strikeouts -.25 (inside .3: 60 %); doubles 1.615, triples .129 (75 % both inside); homers 1.155; grounders .267.

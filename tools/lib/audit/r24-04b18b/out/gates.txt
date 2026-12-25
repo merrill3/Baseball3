@@ -1,0 +1,30 @@
+f3
+  strikeouts, % change in pairs      -0.295 in  (-0.3 to 0.3)
+     its error 0.060
+  homers a team-game                 1.1525 in  (1.104 to 1.185)
+  doubles                            1.7767 OUT (1.516 to 1.642)
+  triples                            0.1008 OUT (0.1225 to 0.1513)
+  hits on grounders                  0.2728 in  (0.2633 to 0.2741)
+   by speed (MLB) 0.356(0.166) OUT 0.210(0.112) OUT 0.153(0.140) 0.217(0.235) 0.299(0.336) 0.351(0.424) OUT 0.422(0.505) OUT
+   doubles by line against 24.8 27.4 9.0: 27.1 +9% 31.3 +14% 10.0 +12% | home moved 25.9 +5% 27.1 +15% 10.2 -2%
+   shown: runs 4.443, average 0.2431, walks 8.43, errors 0.443 | BABIP by kind (grounders, liners, flies, pop-ups): 273(265) 614(627) 110(129) 5(17)
+g3
+  strikeouts, % change in pairs      -0.904 OUT (-0.3 to 0.3)
+     its error 0.070
+  homers a team-game                 1.1661 in  (1.104 to 1.185)
+  doubles                            1.7821 OUT (1.516 to 1.642)
+  triples                            0.0959 OUT (0.1225 to 0.1513)
+  hits on grounders                  0.2664 in  (0.2633 to 0.2741)
+   by speed (MLB) 0.157(0.166) 0.106(0.112) 0.133(0.140) 0.244(0.235) 0.345(0.336) 0.412(0.424) 0.486(0.505)
+   doubles by line against 24.8 27.4 9.0: 26.2 +6% 32.1 +17% OUT 9.7 +7% | home moved 25.9 +1% 27.1 +18% 10.2 -5%
+   shown: runs 4.510, average 0.2448, walks 8.26, errors 0.437 | BABIP by kind (grounders, liners, flies, pop-ups): 266(265) 619(627) 110(129) 5(17)
+g4
+  strikeouts, % change in pairs      -0.788 OUT (-0.3 to 0.3)
+     its error 0.075
+  homers a team-game                 1.1699 in  (1.104 to 1.185)
+  doubles                            1.6357 in  (1.516 to 1.642)
+  triples                            0.1240 in  (0.1225 to 0.1513)
+  hits on grounders                  0.2668 in  (0.2633 to 0.2741)
+   by speed (MLB) 0.150(0.166) 0.115(0.112) 0.130(0.140) 0.243(0.235) 0.341(0.336) 0.412(0.424) 0.497(0.505)
+   doubles by line against 24.8 27.4 9.0: 24.5 -1% 29.2 +6% 8.8 -2% | home moved 25.9 -5% 27.1 +7% 10.2 -13%
+   shown: runs 4.474, average 0.2440, walks 8.38, errors 0.424 | BABIP by kind (grounders, liners, flies, pop-ups): 267(265) 617(627) 111(129) 5(17)
