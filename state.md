@@ -12869,7 +12869,15 @@ Launch is some 4 degrees too high for every fastball, so `lift` moves first; gro
 **Claude's defaults here:** the cap on both types, as asked; the weights on misses by height (twice) and far off; misses with two strikes held a little high, to keep strikeouts; cutters' `reach` +0.4 % by hand; `j4` over `j3` as the start, because `j3`'s sinkers went wrong outside.
 **Not verified:** nothing on 24 seasons; `j4`'s sweeper line; the last part of `j2`'s strikeouts; sinkers capped alone was not fitted. **A slip:** for about 20 seconds five jobs ran, limit four. `js/` is unchanged, so `test.js`, `gametest` and `boot-check` were not run.
 **Tools:** `far.py`, `two.py`, `who.py`; `fitj.py` has `CAP` and `FAR`; `plan.md` part 7 was pushed before `j4` was played.
-**Next:** the architect rules on the two flags, then packet 2 (report 496).
+**Ruled by the architect after `j3`** (these settle part one's flags; the rule holds them):
+1. Sinkers stay at 0.35.
+2. `contactAll` stays near 2, judged by misses; strikeouts' spread keeps 4b8's guard.
+3. Homers by type: 0.7 a type and 0.45 on average, **provisional for packet 2.** The limit is set once early flies are mended by play, before the final fit.
+4. Pop-ups: 1 point off MLB is allowed for every type that sits within 1 point today. That is sliders and splitters.
+5. 493's guard on four-seamers' and changeups' run value stays out.
+6. `j3` counts as having met packet 1's gates; balls in play by strikes is watched at 24 seasons and up.
+
+**Next:** the architect rules on the two flags above, then packet 2 (report 496).
 
 ### 495a. The architect's ruling: finish the swing before the ball (Dec 25, 2026, Korean time)
 - **Packet 2 doesn't start from an unplayed setting.** Strikeouts have stopped this step twice; `j3` is played first, on 112 to 115 beside today's engine. The same session finishes packet 1 ("495, continued"); if `j3` misses a gate, one more setting on 116 to 119, then a stop.
@@ -12886,3 +12894,15 @@ Launch is some 4 degrees too high for every fastball, so `lift` moves first; gro
 - **Strikeouts have little room** (22.10 as a difference from today, `j3` 22.21; line about 21.9). Packet 2 aims for 22.2 or more, but not by two-strike misses past MLB's.
 - 🚩 **Raw Power doubles (+105 %) and Velocity halves (-47 %).** Both break their guards, and a player would feel it. **It is packet 2's first question,** before the ball is fitted: which part of the change does it, and what is each worth in MLB? If MLB's data can price them, MLB decides; if not, today's worth is held, within a quarter for Velocity and a third for Raw Power.
 - If no point holds both the swing and the ratings' worth, packet 2 stops and it goes to the owner: what a rating is worth is their design.
+
+### 495d. The architect's ruling: what Velocity and Raw Power are worth (Dec 25, 2026, Korean time; before packet 2's fit)
+Packet 2 priced both on MLB, 2024 to 2026 (`tools/lib/audit/r24-04b9j/ball/` on `claude/r24-04b9j-2`; the report will be 496). Runs a team-game for one mph, the same regression on both sides:
+
+| | MLB, between players | MLB, same player a year apart | Today | `j4` |
+|---|---|---|---|---|
+| Own fastball | -0.138 | -0.235 | -0.142 | -0.114 |
+| Bat speed | +0.168 | +0.307 | **+0.061** | +0.120 |
+
+- **Velocity goes back:** `SWING.veloSd` is freed (it follows the path as `contactAll` does). Ten points -0.24 to -0.35 runs in paired games.
+- **Raw Power may rise:** today's engine underprices it. The limit is +0.29 to +0.42 for ten points, the lower half of MLB's bracket, in place of "within a third of today" (495c). *Said plainly:* this was ruled after the table was seen, and the packet's own steadiness test failed for bat speed (the two MLB ways differ by 3.5 errors). The direction is the same in both; only the size isn't steady.
+- **For the map, later:** a faster MLB pitcher gives up fewer homers (-0.056 a game a mph); ours don't.

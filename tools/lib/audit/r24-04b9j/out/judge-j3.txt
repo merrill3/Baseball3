@@ -52,11 +52,11 @@ j homers mean gap | 0.72 | head 0.17 | [0.00, 0.45] | MISS
 j pop-ups FF | 17.81 | head 10.85 | [10.63, 17.16] | MISS
 j pop-ups SI | 8.51 | head 6.97 | [3.87, 7.20] | MISS
 j pop-ups FC | 16.31 | head 13.35 | [9.57, 13.73] | MISS
-j pop-ups SL | 8.11 | head 9.97 | [9.72, 10.43] | MISS
+j pop-ups SL | 8.11 | head 9.97 | [9.07, 11.07] | MISS
 j pop-ups ST | 17.38 | head 17.29 | [10.82, 15.56] | MISS
 j pop-ups CU | 12.22 | head 18.26 | [0.74, 12.36] | pass
 j pop-ups CH | 7.34 | head 9.30 | [6.40, 9.53] | pass
-j pop-ups FS | 6.33 | head 6.96 | [5.79, 7.32] | pass
+j pop-ups FS | 6.33 | head 6.96 | [5.55, 7.55] | pass
 j in play | 2.22 | head 5.69 | [, ] | pass (read only)
 j rise top | 2.02 | head -0.76 | [, ] | pass (read only)
 j rise bottom | -0.76 | head -0.81 | [, ] | pass (read only)
