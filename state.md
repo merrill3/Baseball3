@@ -13490,3 +13490,17 @@ The high-low kind should go with attack angle (steeper: worse up high on fastbal
 3. **`k4`'s hitters lie too far apart in general misses** (6.63, MLB 5.38): step 11, with Contact's links.
 4. **Pitchers' holes** (3.1 points, ours 0.8): read again after step 7.
 5. **How it is seen: a zone map from real results that clears up over time, with the coach's words** (owner's choice, Dec 25: "B"; `docs/gameplay/decisions.md`). **Still for the owner:** whether a hitter can work on it (step 10's talk); whether the computer's pitchers learn it over a season. None of them holds up the step.
+
+### 496m. The second setting isn't played yet: too many homers and runs (Dec 25, 2026, Korean time)
+4b13's chat froze `p2` and asked for 108 to 115. The architect first played it on used seeds (104 to 106), paired with `p1`:
+
+| | `p1` | `p2` | likely in the chat's seasons | gate |
+|---|---|---|---|---|
+| homers | 1.154 | 1.185 | 1.19 | to 1.18 |
+| runs | 4.31 | 4.44 | 4.57 | to 4.55 |
+| flies | .233 | .243 | .245 | .244 |
+| pop-ups | .002 | .0055 | .005 | .004 |
+
+Places out: 39 (`p1` 36); soft flies, soft liners and soft grounders much nearer MLB. **Its loose games showed only +.006 homers;** seasons are the bigger sample.
+
+**The architect's rulings, before any fresh season:** (1) `p2` is trimmed first, to an expected 1.14 to 1.165 homers and 4.40 to 4.50 runs; it is still the second setting, since nothing was played on fresh seeds. (2) **Flies pass here from .239** if MLB's directions by arithmetic bring them to .244 or more; the last gate goes to 4b15, as grounders' did (the chat's arithmetic: +.006). (3) If homers and flies can't both be met, homers and runs win. (4) The trimmed point is played on 104 to 106 first. **Kept as a habit:** the last setting of any step is tried on used seeds before fresh ones are spent.
