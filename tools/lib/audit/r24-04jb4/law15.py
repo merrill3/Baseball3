@@ -2,10 +2,10 @@
 #   As r24-04jb/law.py (512), plus: `c0`, seconds Savant's time runs beyond the pitch's own flight and ours (0: the clock starts at release; -.42: at contact); `dec`, the share of spin lost a second; `sat`, how the lift levels off with undercut.
 import os,sys,json,numpy as np,pandas as pd; from scipy.optimize import least_squares; from multiprocessing import Pool
 S=os.environ['SCR']; TW,FW,BW=[float(os.environ.get(k,v)) for k,v in(('TW',1),('FW',2),('BW',150))]; O=lambda v:np.array([float(v)])   # weights: times, hard flies at 20 to 40 degrees, the bend (a ball hit 105 at 20 straight away: 6.75 degrees, published 6.5 to 8)
-Q0=dict(drag=.001337,lift=.002169,W=29.18,u0=10.47,a=.636,sdrag=1.063,at=11.79,k=.78,dp=0.,lp=.5,dec=0.,sat=0.,su=0.,m=1.,sl=0.,c0=0.); SC=dict(drag=.0002,lift=.0005,W=10,u0=5,a=.2,sdrag=.2,at=5,dp=.2,lp=.3,dec=.05,sat=.3,su=5,m=.5,sl=.3,c0=.1)
+Q0=dict(drag=.001337,lift=.002169,W=29.18,u0=10.47,a=.636,sdrag=1.063,at=11.79,k=.78,dp=0.,lp=.5,dec=0.,sat=0.,su=0.,m=1.,ad=None,sl=0.,c0=0.); SC=dict(drag=.0002,lift=.0005,W=10,u0=5,a=.2,sdrag=.2,at=5,dp=.2,lp=.3,dec=.05,sat=.3,su=5,m=.5,ad=5,sl=.3,c0=.1)
 def fly(ev,la0,p0,aa,q,dt=.05):   # to 5 ft and to the ground: feet, direction, seconds
     la=np.radians(la0); v=ev*5280/3600; vr=v*np.cos(la); vh=v*np.sin(la); psi=np.radians(p0); x=0*v; y=0*v; h=x+3.; o=np.zeros((2,3,len(v))); on=np.ones((2,len(v)),bool)
-    u=la0-q['u0']-q['a']*(aa-9); c=q['k']*(p0-q['at']); g=np.sqrt(u*u+c*c+q['W']**2); f0=1/np.sqrt(1+(q['sat']*np.maximum(u-q['su'],0)/30)**2); L=q['lift']*u/g*f0; C=q['lift']*c/g*(f0 if q['sl'] else 1); D=q['drag']*(1+q['sdrag']*np.sqrt(u*u+(q['m']*c)**2)/g)
+    u=la0-q['u0']-q['a']*(aa-9); c=q['k']*(p0-q['at']); g=np.sqrt(u*u+c*c+q['W']**2); f0=1/np.sqrt(1+(q['sat']*np.maximum(u-q['su'],0)/30)**2); L=q['lift']*u/g*f0; C=q['lift']*c/g*(f0 if q['sl'] else 1); D=q['drag']*(1+q['sdrag']*np.sqrt(u*u+(q['m']*(c if q['ad'] is None else q['k']*(p0-q['ad'])))**2)/g)
     def acc(vr,vh,t): s=np.hypot(vr,vh); f=140/np.maximum(s,20); d=D*f**q['dp']; m=f**q['lp']*np.exp(-q['dec']*t); return -d*s*vr-m*L*s*vh,-d*s*vh+m*L*s*vr-32.174,m*C*s
     for i in range(int(10/dt)):
         t=i*dt; a,b,w=acc(vr,vh,t); a,b,w=acc(vr+a*dt/2,vh+b*dt/2,t+dt/2); vm=vr+a*dt/2; hm=vh+b*dt/2; pm=psi+w*dt/2; x1=x+vm*np.sin(pm)*dt; y1=y+vm*np.cos(pm)*dt; h1=h+hm*dt
@@ -33,12 +33,12 @@ def cells(d,pw,nmin):
 SL=lambda la:np.interp(la,[12,16,20,24,28,32.5,37.5,42.5],[.0106,.0128,.0145,.0154,.008,.0018,.0012,.0007])   # seconds a foot longer, at like speed and launch (r24-04jb3/hang.py)
 def tres(c,q): R,T=model(c,q); return T+q['c0']-(c.t.values-SL(c.la.values)*(c.dist.values-R))
 def fit(a):
-    n,free,st,sel=a; d,t=D; d,t=[x[x.y.isin(sel['yr'])&x.ev.between(*sel.get('ev',(0,200)))&x.la.between(*sel.get('la',(0,90)))] for x in(d,t)]; c=cells(d,18.01,25); e=cells(t,30.01,15); q0=dict(Q0,**st); w=np.sqrt(c.n)/np.sqrt(c.sd**2/9+c.n)*np.where((c.la>20)&(c.la<40)&(c.ev>88),FW,1); u=np.sqrt(e.n)/np.sqrt(e.st**2/.03**2+e.n)
+    n,free,st,sel=a; d,t=D; d,t=[x[x.y.isin(sel['yr'])&x.ev.between(*sel.get('ev',(0,200)))&x.la.between(*sel.get('la',(0,90)))] for x in(d,t)]; c=cells(d,18.01,25); e=cells(t,30.01,15); q0=dict(Q0,**st); w=np.sqrt(c.n)/np.sqrt(c.sd**2/9+c.n)*np.where((c.la>20)&(c.la<40)&(c.ev>88)&(c.ev<112),sel.get('fw',FW),1); u=np.sqrt(e.n)/np.sqrt(e.st**2/.03**2+e.n)
     mk=lambda x:dict(q0,**{k:q0[k]+z*SC[k] for k,z in zip(free,x)}); f=lambda x:np.concatenate([(model(c,mk(x))[0]-c.dist.values)*w/3,TW*tres(e,mk(x))*u/.03,[BW*(fly(O(105),O(20),O(0),O(9),mk(x))[1,1][0]+6.75)]])
     s=least_squares(f,np.zeros(len(free)),diff_step=.02,max_nfev=20,loss='soft_l1'); q=mk(s.x); J=np.linalg.pinv(s.jac.T@s.jac)*2*s.cost/max(1,len(s.fun)-len(free)); return (n,sel.get('read',(2025,) if sel['yr']==(2024,2026) else sel['yr'])),q,{k:float(np.sqrt(J[i,i])*SC[k]) for i,k in enumerate(free)},s.cost
 def say(n,q,yr,se={},cost=0):
     d,t=[x[x.y.isin(yr)] for x in D]; c=cells(d,18.01,20); e=cells(t,30.01,10); r=model(c,q)[0]-c.dist.values; z=tres(e,q); B=[10,15,20,25,30,35,40,45,50,55,65]; av=lambda v,la,k,a,b:np.average(v[(la>=a)&(la<b)],weights=k[(la>=a)&(la<b)])
-    print(n,'| cost %.0f |'%cost,' '.join('%s %.4g%s'%(k,v,'(%.2g)'%se[k] if k in se else '') for k,v in q.items())); print('   launch    ',' '.join('%6d'%b for b in B[:-1])); print('   feet, ours less MLB ',' '.join('%+6.1f'%av(r,c.la.values,c.n.values,a,b) for a,b in zip(B,B[1:])),'| cells %.1f'%np.sqrt(np.average(r**2,weights=c.n))); print('   seconds, the same   ',' '.join('%+6.3f'%av(z,e.la.values,e.n.values,a,b) for a,b in zip(B,B[1:])),'| cells %.3f'%np.sqrt(np.average(z**2,weights=e.n)),flush=True)
+    print(n,'| cost %.0f |'%cost,' '.join('%s %.4g%s'%(k,v if v is not None else np.nan,'(%.2g)'%se[k] if k in se else '') for k,v in q.items())); print('   launch    ',' '.join('%6d'%b for b in B[:-1])); print('   feet, ours less MLB ',' '.join('%+6.1f'%av(r,c.la.values,c.n.values,a,b) for a,b in zip(B,B[1:])),'| cells %.1f'%np.sqrt(np.average(r**2,weights=c.n))); print('   seconds, the same   ',' '.join('%+6.3f'%av(z,e.la.values,e.n.values,a,b) for a,b in zip(B,B[1:])),'| cells %.3f'%np.sqrt(np.average(z**2,weights=e.n)),flush=True)
 P=['drag','lift','W','u0','a','sdrag','at']; ALL=dict(yr=(2024,2026))
 JOBS=dict(
  clock=[('as q3',[],{},ALL)]+[(f'{n}, clock free',f+['c0'],{},s) for n,f,s in(('law as it is',P,ALL),('+ powers',P+['dp','lp'],ALL),('+ powers, spin lost, levelling',P+['dp','lp','dec','sat'],ALL),('slow and high only',['drag','lift','sdrag','u0'],dict(yr=(2024,2025,2026),ev=(64,86),la=(35,65))),('hard only',P+['dp','lp','sat'],dict(yr=(2024,2025,2026),ev=(95,114))))]+[('law + powers, levelling, clock at contact',P+['dp','lp','dec','sat'],dict(c0=-.40),ALL),('the same, clock at release',P+['dp','lp','dec','sat'],{},ALL)])
@@ -50,6 +50,7 @@ JOBS['bend'][0][2]['k']=.78
 JOBS['held']=[(n,f,dict(dict(ST,k=.6,at=12.),**st),ALL) for n,f,st in(('levelling',P+['dp','lp','sat','k'],{}),('levelling, m',P+['dp','lp','sat','k','m'],{}),('both ways, m',P+['dp','lp','sat','k','m'],dict(sl=1.)),('both ways',P+['dp','lp','sat','k'],dict(sl=1.)),('both ways, m, lp .5',P+['dp','sat','k','m'],dict(sl=1.,lp=.5)),('both ways, m, dp 0 lp .5',P+['sat','k','m'],dict(sl=1.,dp=0.,lp=.5)),('both ways, m, dp .2 = lp',P+['sat','k','m'],dict(sl=1.,dp=.25,lp=.25)),('m, no levelling',P+['dp','lp','k','m'],dict(sat=0.)))]
 AY=dict(yr=(2024,2025,2026)); F9=P+['sat','k','m']; B9=dict(ST,k=.6,at=12.,sl=1.,dp=.25,lp=.25)
 JOBS['final']=[('one power',F9,B9,AY)]+[('one power, fit without %d'%y,F9,B9,dict(yr=tuple(z for z in(2024,2025,2026) if z!=y),read=(y,))) for y in(2024,2025,2026)]
+JOBS['side']=[(n,f,dict(B9,**st),dict(AY,fw=w)) for n,f,st,w in(('as final, sides weighed',F9,{},4),('own centre for drag',F9+['ad'],dict(ad=8.),2),('own centre, weighed',F9+['ad'],dict(ad=8.),4),('m 1, own centre',P+['sat','k','ad'],dict(ad=8.),4))]
 D=data()
 if __name__=='__main__':
     print(len(D[0]),'balls with a distance,',len(D[1]),'with a time'); out={}
