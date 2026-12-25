@@ -12906,3 +12906,192 @@ Packet 2 priced both on MLB, 2024 to 2026 (`tools/lib/audit/r24-04b9j/ball/` on 
 - **Velocity goes back:** `SWING.veloSd` is freed (it follows the path as `contactAll` does). Ten points -0.24 to -0.35 runs in paired games.
 - **Raw Power may rise:** today's engine underprices it. The limit is +0.29 to +0.42 for ten points, the lower half of MLB's bracket, in place of "within a third of today" (495c). *Said plainly:* this was ruled after the table was seen, and the packet's own steadiness test failed for bat speed (the two MLB ways differ by 3.5 errors). The direction is the same in both; only the size isn't steady.
 - **For the map, later:** a faster MLB pitcher gives up fewer homers (-0.056 a game a mph); ours don't.
+
+## 496. DRAFT. The swing and the ball, packet 2: the ball is found but for two lines. Homers, hits, runs and the ratings' worth hold; sinkers' run value can't be won here, because our field turns twice as many choppers into hits as MLB's (Dec 25, 2026; a cloud session on `claude/r24-04b9j-2`)
+**Verdict: stopped after the fourth setting, as the brief asks. `k4` is frozen (`tools/lib/audit/r24-04b9j/ball/arms/k4.json`), but the rule isn't met.** Over 12 seasons (116 to 127) it misses **7 of 490 lines**. Two are real, five sit on their limit.
+
+*Measured* unless marked *arithmetic*, *hypothesis* or *judgment*. `js/` is unchanged. No season on 353 to 400 or 425 to 472. No limit was loosened.
+
+**The two real misses**
+1. **Sinkers' run value: +0.41 for the hitter, limit 0.35.** It isn't the swing or the ball. **Balls hit steeply down (under -20 degrees) become hits 28 % of the time in our game and 13 % in MLB; today's engine has 26 %.** Sinkers get the most of them, and that alone is +0.32 of their 0.41 (part 4). No lever of this packet reaches it.
+2. **Splitters' launch: 8.35 degrees, limit 7.74.** My own slip: I raised their `lift` by a degree by hand to win homers, and play gave two. By arithmetic, one degree back brings it inside and costs 0.14 of their homers (2.82, floor 2.50).
+
+🚩 **To rule:**
+1. **Sinkers.** My pick: leave the ball as it is and mend the choppers in their own step, before the ball is called done. **Mending them costs hits:** they are 12 % of balls in play, so MLB's rate would take about .019 off BABIP (*arithmetic*), and that has to come back elsewhere: our high flies and pop-ups fall in too rarely (part 4).
+2. **Splitters.** My pick: packet 3 starts from `k4` with `TYPE.FS.lift` -13.7 for -12.7 (`k3`'s value, which played 6.29, inside). That is one number, but it makes a fifth setting, so it is yours to allow.
+3. **Velocity** is worth -0.23 (0.02 to 0.03) for ten points: a hair under your -0.24, inside the error. My pick: leave it. Between pitchers a mph is worth -0.129, MLB's -0.138.
+4. **My three levers the brief doesn't name:** `SWING.offUnder` (you agreed), `SWING.lateLoss`, `SWING.speedCost` (you agreed at 0.5 and 0.042; `k4` has 0.6 and 0.046).
+
+### 1. The frozen setting's gates
+Seasons 116 to 127, 12 for each. "Moved": the difference from today put on today's 24-season mean.
+
+| | MLB | Today | `k4` | Moved | Aim | |
+|---|---|---|---|---|---|---|
+| Homers a team-game | | 1.145 | 1.137 | **1.144** | 1.10 to 1.18 | in |
+| BABIP | | .2912 | .2920 | **.2921** | .289 to .295 | in |
+| Runs | | 4.43 | 4.50 | **4.52** | 4.35 to 4.55 | in, near the top |
+| Walks, % | | 8.42 | 8.40 | **8.42** | under 8.7 | in |
+| **Strikeouts, %** | 22.4 | 22.20 | 22.17 | **22.20** (error 0.04) | 22.2 or more | on the line |
+| Misses by height and type | 0 | 5.88 | **2.81** | | 3.0 | in |
+| Exit speed by type, mean gap | 0 | 2.32 | **1.10** | | 1.2 | in |
+| Four-seamers over changeups, mph | 5.1 | -1.01 | **+1.51** | | 1.3 or more | in |
+| Best-hit four-seamers' launch | 13.6 | 25.0 | **17.1** | | 18 | in |
+| 110+ mph, % | 1.55 | 2.61 | **2.14** | | 2.6 | in |
+| Run value by type, mean gap | 0 | 0.16 | 0.17 | | 0.20 | in |
+| **Run value, worst type** | 0 | 0.36 | **0.41** (sinkers) | | 0.35 | **miss** |
+| Homers by type, mean gap | 0 | 0.21 | **0.19** | | 0.45 | in |
+| Homers by type, worst | 0 | | 0.70 (splitters) | | 0.7 or their noise | in |
+| **Launch by type** | | | 7 of 8 in | | | **splitters miss** |
+| Pop-ups by type | | | 8 of 8 in | | | in |
+
+Homers for 100 balls in play, `k4` and MLB: four-seamers 5.55 and 5.40, sinkers 2.99 and 3.06, cutters 4.92 and 4.93, sliders 4.59 and 4.83, sweepers 4.64 and 4.77, curves 3.87 and 4.48, changeups 3.33 and 3.56, splitters 2.82 and 3.52.
+
+**The other five misses, each on its limit:**
+
+| Line | `k4` | Limit | Chance alone at 24 seasons |
+|---|---|---|---|
+| Curves off the zone, in play | 1.32 | 1.31 | 48 % |
+| Misses with two strikes | 0.60 | 0.59 | 39 % |
+| Strikeouts looking, % | 4.75 | 4.75 (a hair under) | 39 % |
+| Splitters' ground balls, % | 51.34 | 51.38 | 39 % (goes in with their launch) |
+| Whiffs on curves, % | 32.34 | 32.32 | 62 % |
+
+**The tool's chance on the seasons played: 0 % at 6, 12 and 24,** held there by sinkers' value and splitters' launch (`ball/out/chance-k4.txt`, 2,000 trials, `--quick`). Next nearest: cutters' exit speed 76 % (0.59 of 0.64), whiffs on cutters 76 %, order of exit speed 80 %, sinkers' misses off the zone 82 %, curves in the zone fouled 83 %, strikeouts 86 %, homers off curves 91 %, curves' run value 91 %. Every other line of the rule is at 88 % or more.
+
+### 2. The four settings
+| | `k1` | `k2` | `k3` | **`k4`** |
+|---|---|---|---|---|
+| Seasons | 104 to 107 | 108 to 111 | 112 to 115 | 116 to 127 |
+| Lines missed of 490 | 19 | 17 | 10 | **7** |
+| Homers, less today | -.047 | -.057 | -.021 | -.008 |
+| BABIP, less today | +.0039 | +.0004 | +.0014 | +.0007 |
+| Runs, less today | 0.00 | -0.04 | +0.05 | +0.07 |
+| Strikeouts, less today | +0.36 | +0.32 | +0.14 | -0.03 |
+| Sinkers' run value | 0.39 | 0.35 | 0.39 | 0.41 |
+| Velocity, ten points | -0.16 | -0.22 | -0.28 | -0.23 |
+| Raw Power, ten points | +0.46 | +0.44 | +0.40 | +0.33 |
+
+24 seasons in all, the most allowed. `k1` to `k3` had four each, so their count of misses is noisier.
+
+**What the ball needed** (levers in the copy only; unset, the copy plays as packet 1's to the last value on 60 games):
+- **Launch counted in shares of the core** (`SWING.offCore`, share 0.80).
+- **An early swing costs nothing for its first 23 ms** (`SWING.early`), and **a bat over a ball met out in front loses more** (`SWING.rollOver`).
+- **`SWING.offUnder` 0.58, 1 today:** `k1`'s balls at 45 degrees and higher left 3 to 5 mph softer than MLB's.
+- **`SWING.lateLoss` 0.6, 0 today:** it was set to 0 when the depth table took over the cost of a late swing. The new ball has no such table.
+- **Needless, and out:** `depthLoss`, `depthBat`, `offInches`, and the two numbers for what an early swing costs in its first 23 ms (both came out at zero).
+
+**Exit speed by launch, `k4` less MLB, mph** (four seasons): 25 to 30 degrees +0.4, 30 to 35 +0.7, 35 to 45 +1.4, 45 to 55 +2.3, over 55 +3.7. So the highest balls are now somewhat too hard, where they had been too soft; it isn't paid at 25 to 35. With the bat over the ball, 15 degrees and higher are 3.5 mph or more too hard (few balls, and today's engine too). MLB's side is read from the swing's angle, ours from the recorded offset, so the split by side is rough.
+
+### 3. What ten points of a rating are worth
+Runs a team-game, paired games. `k4`: 8 seeds of 1,500 games; today: 4. Linear weights agree (-0.24, +0.36, +0.29).
+
+| | Today | `j4` | **`k4`** (error) | Limit | Strikeouts, points: today, `k4` |
+|---|---|---|---|---|---|
+| **Velocity** | -0.32 | -0.17 | **-0.23** (.03) | -0.24 to -0.35 | +2.59, +2.45 |
+| **Raw Power** | +0.20 | +0.41 | **+0.33** (.03) | +0.29 to +0.42 | +1.65, +1.45 |
+| **Contact** | +0.26 | +0.30 | **+0.29** (.02) | no farther from MLB's +0.14 to +0.19 than today, beyond noise | -3.00, -2.76 |
+| **Barrel** | +0.16 | +0.13 | **+0.15 (.03)** | no farther from MLB's +0.17 to +0.25 than today, beyond noise | 0 |
+
+**Barrel is being checked** against today's engine on 48 shared seeds; the answer replaces this line.
+
+**Why they had moved:** the swing took Velocity down (today's engine with only the new path and edges: -0.16 to -0.18). With the bat's path a miss hangs less on the hitter's scatter, and both ratings work through scatter: 1 % more of it adds 0.24 points of misses, 0.32 today. Raw Power rose from the swing (fewer misses for a fast bat) and from the depth change (+0.2 alone; the two overlap).
+
+**Where Raw Power's runs come from,** for one mph of bat speed (price weights in `split.py`):
+
+| | Homers | Strikeouts | Walks | Other hits and outs | All |
+|---|---|---|---|---|---|
+| MLB, between hitters | +0.163 | -0.099 | +0.018 | +0.087 | **+0.168** |
+| Today, paired | +0.157 | -0.085 | +0.017 | +0.028 | **+0.117** |
+| `j4`, paired | +0.204 | -0.051 | 0.000 | +0.088 | **+0.241** |
+| **`k4`, paired** | +0.192 | -0.074 | +0.002 | +0.081 | **+0.201** |
+
+So the rise is mostly other hits, then homers, then fewer misses. **It isn't power without strikeouts:** a mph of bat speed goes with +1.52 points of strikeouts between `k4`'s hitters, MLB's +1.12. `speedCost` is the number that brought them back.
+
+**Between players, the same regression on both sides** (`k4`, four seasons):
+
+| One mph | MLB | Today | `k4` |
+|---|---|---|---|
+| Own fastball, runs | -0.138 (.015) | -0.141 | **-0.129** (.008) |
+| Own fastball, strikeouts | +0.95 | +1.36 | +1.29 |
+| **Own fastball, homers a game** | **-0.056** | -0.009 | **-0.008** |
+| Bat speed, runs (limit +0.19) | +0.168 (.019) | +0.065 | **+0.108** (.011) |
+
+**Said plainly about Raw Power's limit:** my own steadiness test **failed** for it. MLB's two ways, between hitters and the same hitter a year apart, are 3.5 errors apart (Velocity's are 2.0). The architect ruled MLB in place of "within a third of today" after the table was seen. The reason: on the same regression today is +0.06, `j4` +0.12 and MLB +0.17.
+
+**The slowest and hardest throwers,** misses a swing, all pitches, %:
+
+| Own fastball, mph | under 90.5 | to 92 | to 93.5 | to 95 | to 96.5 | to 98 | 98 and up |
+|---|---|---|---|---|---|---|---|
+| MLB | 21.6 | 23.3 | 23.6 | 25.1 | 26.6 | 28.6 | 30.4 |
+| Today | 20.1 | 22.4 | 24.4 | 26.2 | 28.1 | 29.9 | 33.9 |
+| **`k4`** | 20.5 | 22.3 | 24.6 | 26.3 | 28.4 | 29.9 | 34.2 |
+
+`k4` is as today at both ends. **Both climb too steeply:** 1 point too few at the bottom, 4 too many at the top (errors 0.4 and 1.0). It was there before.
+
+**Contact and Barrel against MLB** (hitters of 350 plate appearances or more; bat speed, chases, launch and flies held, and each other; runs a team-game for one point):
+
+| | MLB | Same hitter a year apart | Today | `k3` |
+|---|---|---|---|---|
+| A point of misses a swing | **-0.050** (.006) | -0.033 (.011) | -0.103 | -0.095 |
+| A point of squared-up balls in play | **+0.087** (.007) | +0.060 (.010) | +0.045 | +0.047 |
+
+- **A miss costs our hitters about twice MLB's, and squaring up pays about half.** Today's engine has it too.
+- **For Contact it is how our hitters are drawn, not the physics** (*judgment on measured numbers*). A point of misses costs 0.95 points of strikeouts in MLB, which is 0.084 runs by itself, and that is our price in paired games too (-0.09). MLB's hitters get about half of it back: those who miss more hit more homers at the same bat speed, squared-up share and launch (+0.012 a game a point); ours hit fewer (-0.018).
+- For Barrel I can't say which it is.
+- **Not run:** the test with the hitters' links off. It needs new seasons, and all 24 were played.
+
+### 4. Why sinkers can't be won here
+Runs for the hitter on balls in play, in 100 pitches, beside the other types and MLB (`ball/grounders.py`; our balls priced once by our own results and once by MLB's at the same speed and launch):
+
+| | Sinkers, today | Sinkers, `k4` |
+|---|---|---|
+| What our field and air make of a like ball | +0.25 | **+0.42** |
+| of it, launch under -20 degrees | +0.21 | **+0.32** |
+
+Hits in 1,000 balls in play, by launch:
+
+| Degrees | under -20 | to -5 | to 5 | to 15 | to 25 | to 35 | to 50 | over 50 |
+|---|---|---|---|---|---|---|---|---|
+| MLB | **132** | 158 | 342 | 652 | 579 | 384 | 116 | 15 |
+| Today | **263** | 143 | 324 | 685 | 596 | 363 | 91 | 3 |
+| `k4` | **283** | 166 | 356 | 713 | 569 | 351 | 76 | 1 |
+
+- **Lift isn't the way.** By arithmetic, lifting sinkers 0.9 degrees makes them better for the hitter, by 0.02.
+- **My slip on the way:** I read the run value's sign backwards after `k3` (it counts for the hitter) and gave sinkers and curves their own places in `SWING.fairShare` to bring their value down. It put sinkers' fouls and balls in play right (in the zone 2.63 off MLB before, 0.61 now), so it stays, but it couldn't lower their value and didn't.
+
+### 5. Predictions
+| | Odds I gave | |
+|---|---|---|
+| Velocity's loss is mostly the swing's | 70 % | right |
+| Of the two, the path more than the edges | 60 % | right, narrowly |
+| MLB's price for Velocity steady enough | 55 % | right, just (2.0 errors) |
+| Nearer today's than `j4`'s | 75 % | right |
+| MLB's price for bat speed steady enough | 40 % | it isn't |
+| Sinkers inside 0.35 | 40, 50, 70 and 60 % for the four settings | **no, four times** |
+| Homers by type 0.45 or less on average | 40 % | right |
+| Homers inside, by setting | 55, 80, 90, 95 % | `k1` 1.105 and `k2` 1.095 at the edge, `k3` and `k4` right |
+| `contactAll` moves neither rating by more than 0.03 | 85 % | not settled (errors 0.05) |
+| Raw Power's gain is mostly fewer misses | 45 % | wrong: other hits, then homers |
+| Launch by type all inside, `k2` and `k3` | 70, 75 % | `k3` right, `k2` wrong |
+| Strikeouts of `k4` 22.2 or more | 60 % | on the line, 22.197 |
+| Launch by type all inside, `k4` | 80 % | **wrong**, splitters |
+| Every gate | 15 to 25 % | no |
+
+The rest, and the arithmetic for each setting, is in `ball/plan.md`, written before each was played.
+
+### 6. My defaults, to keep or change
+- `offUnder`, `lateLoss` and `speedCost` freed, though the brief doesn't name them: each mends something measured.
+- Sinkers' and curves' own places in `fairShare`: the lever had them, my fit had tied five types together.
+- 1 % more scatter in `k2`, then blends and small moves by hand in the swing: a full refit took misses by place past 3.
+- `k4` got all 12 seasons left rather than 8, to know its lines better.
+- Not taken, for the map: `TIMING.latePerMph` 8 for 6 gives a faster pitcher MLB's homers (-0.057 a mph, paired), but puts Velocity's strikeouts at +3.1.
+
+### 7. Not verified
+- The rule's own `j worth` script wasn't run; the architect's limits took its place.
+- `test.js`, `gametest.js` and the page: not run, as `js/` is unchanged.
+- The tool's "other way" (a bad build passing) was left out (`--quick`).
+- That mending choppers would bring sinkers inside: *arithmetic*, on four seasons.
+- One slip of order: I tried the ball's fit on one season (`j4`, 116) before the ratings' table went out. Nothing from it was used.
+- `today`'s replays differ from its stored seasons from the 35th character of the file on. I took it for a label and didn't check.
+
+**Next:** the architect rules on the flags; then packet 3 (report 497).

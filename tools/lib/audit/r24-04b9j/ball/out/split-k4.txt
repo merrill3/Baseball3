@@ -1,0 +1,10 @@
+velocity, runs a team-game for a mph
+  MLB        total -0.138 = homers -0.077, strikeouts -0.084, walks +0.014, the rest +0.009   (homers a game -0.056, strikeouts +0.95 points)
+  today      total -0.210 = homers -0.042, strikeouts -0.153, walks +0.008, the rest -0.024   (homers a game -0.030, strikeouts +1.73 points)
+  k3         total -0.167 = homers -0.030, strikeouts -0.147, walks +0.006, the rest +0.004   (homers a game -0.022, strikeouts +1.66 points)
+  k4         total -0.156 = homers -0.031, strikeouts -0.144, walks +0.001, the rest +0.019   (homers a game -0.022, strikeouts +1.63 points)
+rawPower, runs a team-game for a mph
+  MLB        total +0.168 = homers +0.163, strikeouts -0.099, walks +0.018, the rest +0.087   (homers a game +0.118, strikeouts +1.12 points)
+  today      total +0.117 = homers +0.157, strikeouts -0.085, walks +0.017, the rest +0.028   (homers a game +0.114, strikeouts +0.96 points)
+  k3         total +0.242 = homers +0.213, strikeouts -0.072, walks -0.002, the rest +0.104   (homers a game +0.154, strikeouts +0.81 points)
+  k4         total +0.201 = homers +0.192, strikeouts -0.074, walks +0.002, the rest +0.081   (homers a game +0.139, strikeouts +0.84 points)
