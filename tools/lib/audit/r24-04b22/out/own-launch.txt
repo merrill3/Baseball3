@@ -1,0 +1,9 @@
+1009 hitter seasons, one SD 3.44 degrees
+degrees between hitters, angle and bat speed out     met 1 .. 5, all
+MLB                                6.36  5.10  3.49  2.25  1.86  3.34
+v2                                 2.94  2.54  1.99  1.35  0.98  1.79
+v2 with the fade                   2.96  2.56  1.99  1.34  0.98  1.79
+missing (squares)                  5.63  4.41  2.87  1.80  1.58  2.81
+
+the rest, the same hitter a year apart: r 0.70 (489 pairs); mean launch itself r 0.77
+with it go: exit speed r -0.05, share of the most -0.08, misses -0.14

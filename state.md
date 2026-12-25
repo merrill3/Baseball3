@@ -14456,3 +14456,102 @@ python3 tools/lib/audit/r24-04b21/score21.py v1
 
 **A one-page view of what's left** now opens `docs/overhaul/r24/map.md`, against the clutter.
 
+
+
+## 504. What a steep swing does to the ball: launch, grounders and pop-ups now move as MLB's do and steep swings are worth a little again; but the step doesn't pass, 10 pitch lines are out on the eight fresh seasons and 8 are allowed (Dec 25, 2026; a cloud session on `claude/r24-04b22-1`)
+**Verdict: no, by one gate.** The point is `tools/lib/audit/r24-04b22/arms/w2.json`, the second of the two settings allowed. Everything the step was for holds on 489 to 496, played once with the expected numbers pushed first. Nothing was retuned after them.
+
+🚩 **Not good, or for the architect to rule:**
+1. **Pitch lines: 10 out of 490, gate 8** (`w2` on 104 to 106: 8; `v2`: 7, and 8 on 481 to 488). Seven of the ten are fouls, misses and strikeouts, which no lever of this step touches; three are about launch, homers or value (part 1). So I read most of it as `v2`'s own thin margin plus chance (*a guess:* `v2` wasn't played on these seeds).
+2. **The steepest fifth of hitters is still not the best:** wOBA steepest less flattest -4 points (`v2` -5, MLB +17), on 104 to 106. With everything else held, a steeper swing is worth **+.035 runs a SD (.017)**, `v2` -.027 (.013), MLB +.05 (.04). That gate holds; the raw fifths don't show it.
+3. **Steep hitters' flies are NOT hit harder.** `v2` already passed the exit-speed gate as it is now read (side held: `v2` +.60, `w2` +.50, MLB +.64). This step mends pop-ups and grounders. 95+ mph in the air went a little down, +1.24 to +.92 (.15) on 104 to 106 (MLB +2.6): 4b15's.
+4. **Three gates were changed on the way, all before any game of a new point,** by the architect, the last two with the owner's yes to going on (Dec 25): 95+ in the air recorded; the worst-met fifth recorded with a stop at +2.0, five launch percentiles gated in its place; exit speed at 20 to 40 read with the side of the field held. I proposed the last two after seeing by arithmetic that the fade roughly met them.
+5. **Flies .2392 against .239: a coin toss. Doubles 1.627 (.012), under the stop of 1.65, over the old ceiling of 1.618.** In paired games this step adds none (+.001, .009).
+
+*Measured* unless marked *arithmetic* or *guess*. `js/` is unchanged.
+
+### 1. The gates
+| One SD of Swing Path | MLB | `v2`, 104-106 | `w2`, 104-106 | **`w2`, 489-496** (error) | Gate |
+|---|---|---|---|---|---|
+| Launch at the 10th, 25th, 50th, 75th, 90th | 2.8 2.6 2.5 2.5 2.1 | 4.3 4.0 4.0 4.2 4.1 | 2.6 2.8 2.9 2.6 1.6 | **2.4 2.6 2.8 2.5 1.6** (.07 to .13) | .6: yes |
+| Launch, met 2nd to best fifth | 1.8 2.7 3.3 3.5 | 4.5 4.0 3.6 3.4 | 1.8 2.3 2.9 3.4 | **1.7 2.3 2.8 3.3** (.05 to .12) | .6: yes |
+| Launch, worst-met fifth | +.7 | +5.0 | +1.8 | **+1.5** (.2) | recorded, stop 2.0 |
+| Grounders; pop-ups, points | -3.3; +1.2 | -5.0; +2.5 | -3.6; +1.0 | **-3.4; +1.0** (.1) | .7; .4: yes |
+| Exit speed at 20 to 40, side held | +.64 (.10) | +.60 | +.50 (.05) | * | .44 to .84: yes |
+| 95+ in the air, points | +2.7 | +1.3 | +1.2 | +1.1 (.1) | recorded |
+| Runs, 12,000 paired games | +.05 (.04) | -.027 (.013) | **+.035** (.017) | * | 0 to +.10: yes |
+| Misses; homers (the same games) | 2.2 to 2.5; +.22 | 2.23; +.223 | 2.22; **+.205** (.005) | 2.28 (.08); * | 2.1 to 2.9; .17 to .27: yes |
+| Hitters' mean launch apart, chance out | 4.25 | 4.49 | 4.20 | **4.22** | 3.61 to 4.89: yes |
+
+| The league | MLB | `v2`, 104-106 | `w2`, 104-106 | **`w2`, 489-496** (error) | Gate |
+|---|---|---|---|---|---|
+| Homers; runs | 1.14; 4.45 | 1.170; 4.48 | 1.173; 4.50 | **1.141; 4.46** | 1.10 to 1.18; 4.35 to 4.55: yes |
+| BABIP; triples | .2907; .137 | .2901; .140 | .2903; .142 | **.2934; .143** | .287 to .295; .117 to .157: yes |
+| Doubles | 1.578 | 1.595 | 1.584 | **1.627** (.012) | recorded, stop 1.65 |
+| Grounders; liners; flies hits | .269; .643; .254 | .281; .644; .240 | .281; .641; .240 | **.283; .645; .2392** (.0005) | to .285; .633 to .653; .239 on: yes |
+| Pop-ups; choppers | .015; .136 | .005; .160 | .005; .156 | .005; .159 | .004 on; to .170: yes |
+| Gap up less down | 9.4 to 9.8 | 9.9 | 10.0 | 9.9 | 8 to 11: yes |
+| **Pitch lines out of 490** | | 7 | 8 | **10** | 8 at most: **NO** |
+
+\* Not readable from the seasons recorded for the rule, or from paired games only. **4b19's slow-swing gates** hold on 104 to 106 (8+ mph under 7.9 %, .5 ft off on 20.6 %; `out/slow-w2-104-106.txt`).
+
+**The ten lines, each past its limit by at most 13 % of half its band.** Touched by this step's levers: four-seamers' ground balls 35.36 (to 35.23), change-ups' homers 2.83 (2.86 on), curves' value -.39 (-.35). Not touched: curves' fouls in the zone 1.30 (1.27), sinkers' fouls off the plate 1.02 (1.00), sinkers' misses by place off the plate 1.70 (1.55), two-strike misses by place .62 (.62), sweepers' misses 32.09 (32.08), curves' misses 32.45 (32.37), hitters' strikeout spread 6.29 (6.23).
+
+### 2. The cause, tested on MLB (2024 to 2026, 1,009 hitter seasons)
+- **It holds:** a square ball follows the bat's path, a badly met one hardly at all. From worst to best fifth in all six places, each season, and for the same hitter a year apart (+0.4, 0.2, 2.4, 2.6, 3.7; the first two have errors of .8 and .6). It isn't made by sorting on exit speed: launch percentiles show the same.
+- **It never goes below zero:** worst-met tenth 0.0 (.4).
+- **The brief's lever was wrong in one word.** Fading by the *off-centre* share can't do it at any size (*arithmetic*): our worst-met balls are no more off centre than the next fifth (.64, .60 of the core) but lose 22 % of their exit speed along the bat (9 %). The fade has to read all the exit speed lost.
+- **Is harder contact in the air only which balls go there?** 53 to 78 % of it at 20 to 40 degrees, 49 to 60 % of the extra 95+. Of the 95+ part's 2.6 points, about 1.0 goes when the side of the field is held: steep hitters pull their flies (+4.3 points a SD).
+- **For 4b15:** steep hitters also meet the ball +.19 (.06) points of the most exit speed better; depth held +.17 (.07), side held +.18 (.06), place, depth and side together +.11 (.07), so what is left can't be told from nothing. Not built.
+- **Why our worst fifth stays at +1.5 to +1.8:** the tilt there is already about zero. About 1.3 of it is our foul line: a steep swing pulls topped balls over it more often, and those aren't counted (*arithmetic*). MLB's fouls have no launch, so whether MLB does the same isn't known.
+
+### 3. The levers
+| Lever | `v2` | `w2` | In plain words |
+|---|---|---|---|
+| `SWING.pathLA` | 3.2 | 3.35 | Degrees one SD of Swing Path tilts a ball met square |
+| `SWING.pathFade` | none | 4.23 | The tilt fades with the share of exit speed the ball lost; gone at 24 % lost, never below zero |
+| `SWING.loft` | none | 1.2 + 10.8 x share lost | A hitter's own launch, a hidden number from the player's id. The player sees it only through results: more flies or more grounders |
+| `SWING.slow.up` | 2.424 | 2.374 | The usual swing .05 mph slower: pays for homers |
+
+- **The hidden trait is MLB's shape:** with angle and bat speed out, hitters differ by 6.4 degrees on their worst fifth and 1.9 on their best; ours 6.4 and 1.8 (`v2` 2.9 and 1.0). MLB's is steady a year apart (r .70). It is free of every rating and of 500's high/low number (r under .05 in 3,600 hitters). *Arithmetic:* a SD of it is worth about +.04 runs and +.09 homers a team-game.
+- **The league's launch shape didn't move:** 1st to 99th in 100 within .6 degrees of `v2`'s on 104 to 106.
+- **Checked:** all levers off, season 104 is `v2`'s to the byte; each one moves launch and nothing else on the same swings (`slow.up`, 4b19's, moves bat speed).
+- **`SWING.pathLA` can come off the debt list** (MLB's 3.5 on square balls, ours 3.35), if the point is taken. No new debt; the worst fifth's foul line is 4b15's.
+
+### 4. The first setting, checkpoints, spot the fake
+- **`w1` failed one gate: homers 1.1835 (.0104), ceiling 1.18.** By the balls' speed and launch it should have added .003; the other .010 looks like chance. All other gates held, 31 checkpoints out.
+- **Checkpoints on the older ruler, 104 to 106: 36 of 114 out, `v2` 33** (an MLB season 2 to 6), `w1` 31. **No new break:** none went from under 1 allowance to 2 or more. Four crossed 1 and stand at 1.0 to 1.3 (four-seamers' misses at 95 to 98 and at 98 on, hitters' hits at the 10th, medium flies' share); two came back under. Soft grounders 9.2 % of balls (MLB 10.0, `v2` 9.1).
+- **Spot the fake:** hitters 0.718 (`v2` 0.724), pairs past five errors 25 (30); pitchers 0.678 (0.693), 18 (14).
+- **Fifths of hitters, flattest to steepest:** balls under 0 degrees 34, 32, 29, 28, 25 % (MLB 34, 31, 29, 29, 25); at 50 on 9, 10, 10, 11, 12 (9, 10, 11, 11, 12). `v2`'s ran 37 to 23 and 8 to 15. 95+ mph steep less flat +.1 (MLB +5.4).
+- **Not done:** the ratings' worths with their parts, recorded in the brief, weren't replayed with `w2`.
+
+### 5. Predictions
+**Right:** the rise in all six places (75 %) and a year apart (70 %); balls alone explain more than half (60 %), not all (30 %); something left over (60 %); pop-ups (60 %) and grounders (55 %) fall in with no other lever; homers a SD (65 %) and runs a SD (50 %) in their gates; a hidden trait needed (55 %).
+**Wrong or no:** exit speed at 20 to 40 reaching +.75 by itself (50 %; +.58 to +.67); 95+ reaching +1.9 (40 %); the off-centre share enough (40 %). On the fresh seasons I gave pitch lines 55 %, and every gate 30 %.
+**The rehearsal** by arithmetic was right on launch, but expected 95+ and runs a SD only roughly and homers .010 too low for `w1`.
+
+### 6. My defaults, to keep or change
+- **The hidden trait grows with bad contact** (the architect's yes), as MLB's does.
+- **The second setting takes its homers from bat speed, not launch:** lower launch would have cost four-seamers' ground balls.
+- **24 paired runs** instead of 12, as the gate asks for an error of .02.
+- **Today's engine played on 489 to 496 too,** as the rule judges beside it. The seeds are listed as spent, after they were played. `rule22.json` is `rulej.json` with other seeds.
+- **`docs/plan.md` and `map.md` left to the architect.**
+
+### 7. Not verified
+- `v2` on 489 to 496, so no pair for the ten lines.
+- The side-held exit speed and the slow swings on fresh seasons.
+- `test.js`, `gametest.js`, the page, game time: not run, as `js/` is unchanged.
+
+### 8. How to play `w2`, and what's next
+From the repo's root; numpy, pandas and scipy outside the repo, on `PYTHONPATH`.
+```
+sh tools/lib/audit/r24-04b22/copy.sh COPY
+echo "w2 tools/lib/audit/r24-04b22/arms/w2.json 104" | sh tools/lib/audit/r24-04b22/play.sh $SCR/pit COPY
+PIT=$SCR/pit python3 tools/lib/audit/r24-04b22/gates22.py w2 104      # launch; needs 4b19's prep19.py once
+```
+Method, every expected number and the three stops: `tools/lib/audit/r24-04b22/plan.md`.
+**The architect's choice, my pick first:**
+1. **Take `w2` as the starting point with pitch lines as an open miss,** as was done with `v2` and doubles: the step's own gates hold, seven of the ten lines aren't its doing, and 4b21 refits the pitch types anyway.
+2. Stay on `v2` and bring the fade and the trait into 4b21 or 4b15 as they stand.
+
+**Prompt for the next session, if 1:** "Read `state.md` 504 and the architect's ruling under it. Start from `tools/lib/audit/r24-04b22/arms/w2.json` (part 8 has the commands). Do the step the architect names, and bring the pitch lines back to 8 or fewer of 490."

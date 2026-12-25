@@ -1,0 +1,11 @@
+         sp   pull    L
+mean   -0.2    2.2  0.4
+std    25.3   25.2  0.5
+min  -135.4 -135.4  0.0
+max   127.4  126.6  1.0
+v2 104: balls 125554; homers a team-game: played 1.175; by speed and launch 1.164; and pull 1.165
+v2 105: balls 124853; homers a team-game: played 1.162; by speed and launch 1.161; and pull 1.154
+v2 106: balls 127919; homers a team-game: played 1.173; by speed and launch 1.171; and pull 1.168
+w1 104: balls 125462; homers a team-game: played 1.184; by speed and launch 1.168; and pull 1.177
+w1 105: balls 126093; homers a team-game: played 1.201; by speed and launch 1.184; and pull 1.184
+w1 106: balls 127503; homers a team-game: played 1.165; by speed and launch 1.152; and pull 1.145

@@ -1,0 +1,10 @@
+   middle of the side, balls under 0 degrees (pulled above 0): 22.6
+MLB 1010 hitter seasons
+   fouls of contact, points: all +1.23 (0.17); high -0.17 (0.31), middle +1.33 (0.20), low +2.36 (0.17)
+   exit speed at 20 to 40: +0.91 (0.09), side held +0.64 (0.10); 95+ in the air +2.62 (0.27), side held +1.65 (0.29); pulled 15+ at 20 to 40 +4.29 (0.31)
+   worst-met pulled grounders: balls in play under 0 degrees pulled 30+, % of balls in play: level 10.6, a SD +0.16 (0.13)
+   middle of the side, balls under 0 degrees (pulled above 0): 1.5
+ours: v2-104 v2-105 v2-106 980 hitter seasons
+   fouls of contact, points: all +0.83 (0.10); high -0.78 (0.14), middle +0.82 (0.13), low +2.04 (0.14)
+   exit speed at 20 to 40: +0.68 (0.06), side held +0.60 (0.06); 95+ in the air +1.46 (0.16), side held +1.25 (0.16); pulled 15+ at 20 to 40 +2.97 (0.19)
+   worst-met pulled grounders: balls in play under 0 degrees pulled 30+, % of balls in play: level 4.9, a SD -0.49 (0.04)
