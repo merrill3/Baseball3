@@ -24,7 +24,7 @@ ed("  function flight(c, park) {\n    const B = T().BALL;","""  function inFair(
       for (let i = 0; i < 7; i++) { const f = flight2(cp(s), park), e = f.hr ? [f.hr.x, f.hr.y] : f.land ? [f.land.x, f.land.y] : null; if (!e || e[1] <= 0) return flight2(cp(c.sp), park); s += 0.62 * (c.sp - dirOf(e[0], e[1])); }
       return flight2(cp(s), park);
     }
-    const v = c.ev * MPH, la = c.la * D2R; let psi = c.sp * D2R, x = 0, y = 0;
+    const v = c.ev * MPH, la = c.la * D2R; let psi = c.sp * D2R, sn = Math.sin(psi), cs = Math.cos(psi), x = 0, y = 0;
     const air = (park ? airOf(park) : 1) * (1 + (B.airSd || 0) * (c.airZ || 0)), spin = Math.max(0, 1 + (B.spinSd || 0) * (c.spinZ || 0));
     const side = c.pull !== undefined ? c.pull : -(c.slice || 0);
     const back = Math.min(1, c.la / B.liftFull) * Math.max(0, 1 - B.sliceLift * Math.max(0, -side)) * (B.steepLoss && c.la > B.steepLoss.from ? 1 : 1);
@@ -43,10 +43,10 @@ ed("  function flight(c, park) {\n    const B = T().BALL;","""  function inFair(
     while (t < B.maxTime) {
       const s = Math.sqrt(vr * vr + vh * vh), up = land ? 0 : lift, base = B.drag * air * (B.live === undefined ? 1 : B.live), drag = land ? (V && V.W ? base * more : base) : base * more * Math.pow(B.dragRef / Math.max(s, 20), B.dragPow);
       vr += (-drag * s * vr - up * s * vh) * dt; vh += (-drag * s * vh + up * s * vr - G) * dt;
-      if (!wall) psi += turn * (land ? (V && V.hop) || 0 : 1) * s * dt;
-      x += vr * Math.sin(psi) * dt; y += vr * Math.cos(psi) * dt; h += vh * dt; t += dt;
+      if (!wall && (!land || (V && V.hop))) { psi += turn * (land ? V.hop : 1) * s * dt; sn = Math.sin(psi); cs = Math.cos(psi); }
+      x += vr * sn * dt; y += vr * cs * dt; h += vh * dt; t += dt;
       if (!hr && !wall && y > 0 && (fair || (fair === null && inFair(x, y)))) {
-        const dg = dirOf(x, y), fence = B3.data.fenceAt(dg, park), r = len(x, y);
+        const r = len(x, y), dg = r > B.fenceNear ? dirOf(x, y) : 0, fence = r > B.fenceNear ? B3.data.fenceAt(dg, park) : Infinity; // no fence is nearer
         if (r >= fence) {
           if (h > B3.data.wallAt(dg, park) && !land) { hr = { t: t, h: h, x: x, y: y }; fair = true; decided = t; }
           else { if (fair === null) { fair = true; decided = t; } wall = { t: t, h: h }; x *= fence / r; y *= fence / r; vr = -Math.abs(vr) * B.wallBack; vh = Math.min(vh, 0); }
@@ -70,7 +70,7 @@ ed("  function flight(c, park) {\n    const B = T().BALL;","""  function inFair(
     }
     if (!dead && !hr) {
       const a = B.rollDecel, v0 = Math.abs(vr), sg = vr < 0 ? -1 : 1, x0 = x, y0 = y, t0 = t, tStop = v0 / a, sx = sg * Math.sin(psi), sy = sg * Math.cos(psi);
-      const put = (u) => { const d = v0 * u - a * u * u / 2; x = x0 + d * sx; y = y0 + d * sy; t = t0 + u; }, hits = () => (y > 0 && len(x, y) > B3.data.fenceAt(dirOf(x, y), park) + 1e-6) || sideWall();
+      const put = (u) => { const d = v0 * u - a * u * u / 2; x = x0 + d * sx; y = y0 + d * sy; t = t0 + u; }, hits = () => (y > 0 && len(x, y) > B.fenceNear && len(x, y) > B3.data.fenceAt(dirOf(x, y), park) + 1e-6) || sideWall();
       h = 0; let u = 0, done = false;
       while (!done) {
         const lastU = u; u = Math.min(tStop, next - t0); done = u >= tStop - 1e-9; put(u);
@@ -103,8 +103,8 @@ ed("    if (REC && !p.foul) { const f = flight(contact, g.park); REC.push(contac
 ed("B3.__am === undefined ? NaN : B3.__am); }\n    return p;","B3.__am === undefined ? NaN : B3.__am); }\n    B3.fx18 = FX; if (own) { contact.lsp = contact.sp; contact.sp = Math.round(FX * 10) / 10; contact.pull = contact.L ? contact.sp : -contact.sp; }\n    return p;")
 ed("        const d = own * pull +","        const cr = pos === 'LF' || pos === 'RF' ? T().BALL.corner : null; if (cr) at = B3.data.polar(len(at[0], at[1]), pos === 'LF' ? -cr : cr);\n        const d = own * pull +")
 ed("(B3.data.OUTFIELD.indexOf(pos) >= 0 ? F.shade.outfield : F.shade.infield) * pull;\n        let r","(B3.data.OUTFIELD.indexOf(pos) >= 0 ? (T().BALL.shade2 !== null && T().BALL.shade2 !== undefined ? T().BALL.shade2 : F.shade.outfield) : F.shade.infield) * pull;\n        let r")
-ed("        if (B3.data.OUTFIELD.indexOf(pos) >= 0 && T().BALL.ofDeep) r +=","        const sp = T().BALL.spots && T().BALL.spots[bats === 'L' ? 'L' : 'R'][pos]; if (sp) { r = sp[0]; a = sp[1]; }\n        if (B3.data.OUTFIELD.indexOf(pos) >= 0 && T().BALL.ofDeep) r +=")
+ed("        if (B3.data.OUTFIELD.indexOf(pos) >= 0 && T().BALL.ofDeep) r +=","        const sp = T().BALL.spots && T().BALL.spots[bats === 'L' ? 'L' : 'R'][pos]; if (sp) { r = sp[0]; a = sp[1] + own * pull; }\n        if (B3.data.OUTFIELD.indexOf(pos) >= 0 && T().BALL.ofDeep) r +=")
 ed("        react: (isNum(inp.fld.react)","        react: (pos !== 'P' && pos !== 'C' && B3.data.OUTFIELD.indexOf(pos) < 0 ? T().BALL.infLate || 0 : 0) + (isNum(inp.fld.react)")
 ed("        const a = Math.atan2(at[0], at[1]) / D2R + d;","        let a = Math.atan2(at[0], at[1]) / D2R + d;")
 j=j.replace(" * (B.steepLoss && c.la > B.steepLoss.from ? 1 : 1)","")
-open(p,'w').write(j); t0=f'{C}/js/core/pitch.js'; u=open(t0).read(); a='airZ: g.airZ || 0 };'; assert u.count(a)==1; open(t0,'w').write(u.replace(a,'airZ: g.airZ || 0 };\n    if (T().BALL.bend && T().BALL.bend.W) { out.contact.aa = Math.round((la - lift) * 10) / 10; out.contact.cutZ = Math.round(r.normal(0, 1) * 1000) / 1000; }')); t=f'{C}/js/core/tune.js'; s=open(t).read(); a="    dt: 0.02,          // integration step"; assert s.count(a)==1; open(t,'w').write(s.replace(a,"    bend: null, lines: false, corner: null, shade2: null, unbend: false, spots: null, infLate: 0, fielded: false, // 4b18\n"+a))
+open(p,'w').write(j); t0=f'{C}/js/core/pitch.js'; u=open(t0).read(); a='airZ: g.airZ || 0 };'; assert u.count(a)==1; open(t0,'w').write(u.replace(a,'airZ: g.airZ || 0 };\n    if (T().BALL.bend && T().BALL.bend.W) { out.contact.aa = Math.round((la - lift) * 10) / 10; out.contact.cutZ = Math.round(r.normal(0, 1) * 1000) / 1000; }')); t=f'{C}/js/core/tune.js'; s=open(t).read(); a="    dt: 0.02,          // integration step"; assert s.count(a)==1; open(t,'w').write(s.replace(a,"    bend: null, lines: false, corner: null, shade2: null, unbend: false, spots: null, infLate: 0, fenceNear: 270, fielded: false, // 4b18\n"+a))

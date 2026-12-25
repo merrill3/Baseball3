@@ -15128,3 +15128,156 @@ From Savant's positioning page, 2024 to 2026, about 540,000 plate appearances (`
 
 ### 506f. The pitch's own spin on the batted ball: real, too small to build (the owner's idea, Dec 25, 2026, Korean time)
 MLB 2024 to 2026 (`r24arch/pitchspin.py`): balls of the same exit speed, launch and direction, by pitch type. Off curves, hard flies near homer distance go 1.5 ft farther than average and off four-seamers .8 shorter: the direction physics gives (a curve already turns the way backspin does), 2 ft in all. Liners off curves fall 3 to 4 ft short, the other way. **The pitch's type explains .2 to .4 % of the 15 to 24 ft by which like balls differ;** inside a type, its spin rate moves carry by less than 1 ft an SD. **Not built** (Claude's default). It reads carry only; what the pitch does to launch and exit speed is already fitted by type. For 4b15c.
+
+## 507. How the ball bends, the real lines and where fielders stand: the spots do more than the bend, and one cause gives bend, slice and hook
+*4b18, first half (measuring), Dec 25, 2026; branch `claude/r24-04b18m-1`; for the architect. Nothing in `js/` changed. No setting was played on 489 to 496, so there is no `wide.py` table, big-test rehearsal or `bypitch.py` count: the best point here still misses doubles and triples (part 7), so I kept the seeds. Every number is measured unless marked.*
+
+### 1. Verdict
+- **The owner's question** ("Im pretty sure no ball curving is the reason we lack double and triples down the line"): **partly right.** Of the 18.5 doubles in 1,000 balls the two lines lack, the bend with real lines gives back 7.6 (41 %) and the outfielders' spots alone 15.5 (84 %). Together they overshoot (27.4; 21.6 with the infield moved too). For triples the bend helps a little and the spots cost some; neither mends them.
+- **One cause works.** Spin taken from the contact (how far under or over the ball, and the direction) replaces five numbers (`liftFull`, `sliceLift`, `hookLift`, `hookFrom`, `hookTo`) with four, and halves the carry error by direction on a season it never saw (7.7 to 3.8 ft). The bend was not fitted and comes out at 6.0 degrees (published 6 to 7).
+- **But contact is the smaller part of why like balls land apart.** It explains the averages. Of the spread on hard liners it explains 8 to 17 % of the variance, so the random part can't shrink to a remnant. **The owner should know this:** the choice was contact plus a *small* random part.
+- **With all of it in (`f3`, four loose leagues) the three guards hold:** strikeouts -.295 (limit .3, so barely), homers 1.152, hits on grounders .2727. Doubles by line are 27.1, 31.3, 10.0 (MLB 24.8, 27.4, 9.0; `r11` 16.0, 43.2, 3.0).
+
+### 2. What failed or doesn't fit
+1. **Doubles 1.78 (top 1.6415) and triples .101 (floor .1225).** The extra doubles are nearly all grounders: ours are picked up 20 to 75 ft deeper than MLB's in the gaps and on the pull line (part 6).
+2. **MLB's infield spots expose our infielders.** Hard grounders (100+ mph) fall for hits .376 to .381 (MLB .455, `r11` .417), soft ones too often (under 60 mph .284, MLB .210; 60 to 75: .201, .113). One reach number can't mend both: starting infielders .1 s later brings the hard ones to .438 but all grounders to .307. This sharpens what I wrote you earlier ("infield reach as a number"): it takes two, one for hard balls and one for charging soft ones.
+3. **Homers come too steeply by exit speed.** At 95 to 98 mph 5.0 % of balls of 20 to 40 degrees leave (MLB 8.7), at 107+ 91 (81.6). Our flies are too alike: MLB's own balls through our fences need about 16 to 20 ft of random carry to look like MLB's (`out/flies.txt`). Contact gives 3 ft of it. Parks, wind and tracking error are in that figure and I can't split them.
+4. **Hard flies to the other line still leave too often:** 37 % (MLB 20.5; `r11` 45.6).
+5. **Sinkers' homers don't move** (2.79 in 100; MLB 3.13; `r11` 2.80, by this reader). The slice isn't their cause.
+6. **A flight I refitted first was wrong.** Fitted on every ball's distance, caught flies too, it cost .22 homers (`f1`). It is dropped. Reading caught flies at 5 ft up instead gives MLB's homers, but **the 5 ft is my assumption and the distances alone don't support it** (left free, that height comes out at -3.8 ft).
+
+### 3. The eight cells
+The same 160,000 balls off `r11`'s bats, bases empty, average fielders; spots as given (506b), `ofDeep` 0, `ofIn` 2. Noise about .4 a third.
+
+| Doubles in 1,000 balls in play | Pull line | Middle | Other line | All | Triples | Hits on grounders |
+|---|---|---|---|---|---|---|
+| **MLB** | **26.3** | **26.6** | **10.4** | **63.3** | **5.5** | **.2665** |
+| today | 15.6 | 42.4 | 2.6 | 60.6 | 2.5 | .262 |
+| lines only | 15.6 | 42.4 | 2.6 | 60.6 | 2.5 | .262 |
+| spots, all seven | 19.5 | 29.1 | 9.4 | 58.0 | 1.3 | .258 |
+| spots and lines | 19.4 | 29.0 | 9.4 | 57.8 | 1.3 | .261 |
+| bend and lines | 21.0 | 36.8 | 4.8 | 62.7 | 2.2 | .268 |
+| all three | 24.9 | 25.9 | 14.9 | 65.7 | 1.7 | .265 |
+| *outfield's spots alone (your extra)* | 24.1 | 26.2 | 9.6 | 59.9 | 1.3 | .262 |
+| *outfield's spots, bend and lines* | 30.5 | 22.6 | 15.1 | 68.3 | 1.8 | .268 |
+
+- **Bend without lines** (the last two cells) can't be read: balls that land foul count as fair.
+- **Triples** are only good for comparing cells (nobody on, average runners).
+- **The third baseman** at 120 ft takes 4 to 5 doubles in 1,000 off the pull line. MLB's grounders there: 7.4; all seven spots 6.4; outfield alone 10.7.
+- **To the side:** bend and lines raise balls fouled past the lines from 26.8 to 34.4 % of those met. Homers to the other side go from 7.9 to 14.0 (MLB 5.3) with the bend on today's lift, and stay at 8.0 with the contact's spin.
+- By kind (grounders, liners, flies), and with half the bend: `out/cells2.txt`, `out/cells3.txt`. My first round, with spots guessed from who catches what (28 degrees), is in `out/cells.txt`.
+- **Strikeouts** can't be read from tossed balls; they are in part 7.
+
+### 4. How much balls bend
+| Source | What it says | Kind |
+|---|---|---|
+| Nathan, FanGraphs 2016 ("Spinning Out of Control") | 100 to 110 mph, 15 to 25 degrees, straight away: 6 to 7 degrees toward the other field; no bend about 10 degrees to the pull side; slices bigger than hooks | published |
+| MLB carry by direction, fitted on 2024-25, read on 2026 | best with 7 to 9 degrees; error 3.3 to 3.5 ft for anything between 5 and 11 | measured, indirect |
+| The contact's spin | 6.0 degrees; 11.1 if the side-to-back ratio is left free, with no better error | arithmetic from the fit |
+
+**Range: 5 to 9 degrees; I use 6.** MLB's data can't show the bend itself.
+
+### 5. The spin from the contact (`spin18.py`)
+`under` = launch - 12.7 - .44 x (attack angle - 9); `cut` = .78 x (degrees to the pull side - 10). The ball turns by `lift` x spin / sqrt(spin^2 + 30.2^2), upward by `under`'s share, sideways by `cut`'s; spin also adds up to 54 % drag.
+**Four fitted** (12.7, .44, 30.2, .54), with `drag` and `lift` refitted beside them. **Two taken as published:** the 10 degrees (above) and .78, *which I have from memory and could not check*. The bat's direction added nothing, so it is out.
+
+| Read on 2026 (14,000 balls) | Error by launch and direction | Homers on MLB's balls of 95+ mph, other line to pull line |
+|---|---|---|
+| MLB | | 27, 21, 20, 48, 75 % |
+| `r11`'s flight | 7.7 ft | *not run* |
+| one tilted spin, hook kept | 3.8 | *not run* |
+| **the contact's spin** | **3.8** | **31, 21, 25, 48, 73 %; all homers 1.004 of those hit** |
+
+Homers weren't used in the fit. The slice (part 5 of the brief) is in `out/slice.txt`: today's balls to the other field fly 10 ft too far; with one spin, about 2.
+
+**How far like balls land apart** (feet, 95+ mph, by launch):
+
+| | 5 to 10 | 10 to 15 | 15 to 20 | 20 to 25 | 25 to 32 |
+|---|---|---|---|---|---|
+| MLB, all causes | 19.9 | 23.6 | 25.1 | 17.4 | 13.1 |
+| MLB once the contact is known | 19.1 | 22.6 | 22.9 | 16.0 | 12.9 |
+| ours, contact only | 9.4 | 12.9 | 13.3 | 7.9 | 3.2 |
+| ours, contact and a random 3.5 degrees | 16.7 | 23.0 | 23.8 | 15.0 | 5.8 |
+
+I set the random part at 3 degrees, below what would fill the gap, to leave room for weather and tracking error (*judgment*). Savant's bat readings have their own error, so contact's true share is somewhat larger than 8 to 17 %.
+**The first hop:** not tested. Curving stops at the first bounce, and spin doesn't change the hop.
+**In our engine** the bat's path is launch less the off-centre part. By launch its mean is near Savant's (8.6 and 8.6 at 15 to 25 degrees; 11.7 and 10.0 at 25 to 35) but it varies more (10.4 against 7.4), so its weight is .32 there, not .44.
+
+### 6. Why grounders become doubles
+Hits on grounders of 85+ mph, median feet from home where the outfield picks them up, and % that are doubles:
+
+| | other line | | gap | middle | middle | gap | | pull line |
+|---|---|---|---|---|---|---|---|---|
+| MLB | 246; 27 | 246; 1 | 250; 4 | 262; 2 | 257; 2 | 253; 6 | 242; 2 | 257; 40 |
+| today | 260; 9 | 257; 3 | 322; 45 | 283; 1 | 292; 11 | 264; 16 | 251; 0 | 278; 40 |
+| spin, lines, seven spots | 301; 48 | 254; 0 | 271; 19 | 284; 8 | 290; 18 | 284; 31 | 263; 3 | 331; 70 |
+
+- **The centre fielder's depth was not the cause** of the deep pickups (506b's guess): at MLB's 322 ft they stay 22 to 33 ft too deep through the middle.
+- **Grass that slows a rolling ball more helps once the spots are right:** 14 ft/s each second in place of 9.2 (and outfielders' random spot at 8 ft) tosses 24.3, 24.1, 10.7. 505d found it did little, but on the old spots. It also makes dribblers hits (.283 to .366 under 60 mph), so it needs the infield's mend beside it.
+- **Outfielders' random spot of 17 ft makes most of our triples.** At 8 ft they all but vanish. Don't lower it alone.
+
+### 7. The arms (901 to 904, in pairs with `r11`)
+`f2` = `r11` + the contact's spin, the lines, the seven spots, directions refitted on where balls are *fielded*. `f3` = `f2` with `rollDecel` 13 and `drag` .00130.
+
+| | MLB; range | `r11` | `f2` | `f3` |
+|---|---|---|---|---|
+| Strikeouts, change | within .3 | | -.240 (.059) | -.295 (.060) |
+| Homers | 1.104 to 1.185 | 1.155 | 1.080 | 1.152 |
+| Hits on grounders | .2633 to .2741 | .2632 | .2626 | .2727 |
+| **Doubles** | 1.516 to 1.642 | 1.603 | **1.839** | **1.777** |
+| **Triples** | .1225 to .1513 | .133 | **.109** | **.101** |
+| Doubles by line (MLB 24.8, 27.4, 9.0) | | 16.0, 43.2, 3.0 | 28.3, 32.3, 10.7 | 27.1, 31.3, 10.0 |
+| Grounder hits 12 to 25 degrees off the middle, % doubles | 1.8 | 27.4 | 18.8 | 13.7 |
+| Runs | 4.350 to 4.539 | 4.363 | 4.309 | 4.443 |
+| BABIP (shown) | .2902 | .2859 | .2836 | .2883 |
+
+**BABIP by kind,** hits in 1,000 (MLB; `r11`; `f3`): grounders 266, 263, 273; liners 626, 629, 614; flies 129, 119, 110; pop-ups 19, 6, 5. **Weak contact is untouched:** fair balls under 60 mph 7.0 % and 6.9 % (league 901 only; MLB 4.3).
+**Directions refitted:** `pullAt0` -19.46, `depthLine` 1.27, `insidePull` 23.54, `evPull` 3.65, `sprayLA` 1.59, `sprayCap` 22.4, `sprayNoise` 30. `topLoose` earns nothing now (misfit 242 with it, 244 without) and is out: seven numbers. The exit-speed part stays (319 without).
+
+### 8. The joint build's plan
+**Order:** the spin, lines and spots together; then the infield's two numbers; then the rolling ball; then directions refitted once more; drag last, for homers. Shading by hitter goes on top as one number, .2 degrees a degree (`BALL.own` exists and is added to the spots). *Not tested.*
+
+| Gate | Set at | `f3` | Odds on 48 seasons (*judgment*) |
+|---|---|---|---|
+| 1. Mean gap of direction, ten tables | 2.5 at most | *not read* | 80 % |
+| 2. Doubles; triples | 1.5157 to 1.6415; .1225 to .1513 | out; out | 50 %; 35 % |
+| 3. Doubles by line | each within 15 % of MLB's | in, in (+14 %), in (+11 %) | 65 % |
+| 4. Hits on grounders; at 100+ mph | .2633 to .2741; .43 or more | in; out | 50 % |
+| 5. Strikeouts in pairs | within .3 | -.295 | 65 % |
+| 6. Homers | 1.104 to 1.185 | in | 80 % |
+| 7. Pitch lines out; types out in exit speed | 8; 1 | *not read* | 55 % |
+| 8. Game time | yours to set | see below | |
+
+None is looser than `rule2-1.json`. **All together: about 5 to 10 %** as things stand; triples and hard grounders are the weak ones. Two of the build's causes (why outfielders pick grounders up deep, why infielders reach hard ones) are still unknown, so I'd size them before the build.
+**Game time:** a ball met costs about .15 to .25 ms more; I estimate 10 to 15 ms a game on about 20 to 27 today (*arithmetic from tossed balls, not a timed season*). That is a lot, and most of it is the curve's small steps.
+
+### 9. For you to rule on
+1. **Spin's random part.** It has to stay large (3 degrees or more). The owner chose a small one. *My pick:* keep 3, tell the owner why.
+2. **Triples.** They rest on the outfielders' 17 ft of random spot, a patch. *My pick:* leave it, and give triples to the runners' choices at third.
+3. **The infield** needs two numbers before the joint point can hold. *My pick:* a short measuring step of its own.
+
+### 10. My defaults
+- Bend 6 degrees, published ratios over the free fit (same error, and the free fit bends 11).
+- Curving stops at the first bounce (no source found).
+- Spots averaged over runner states, so the first baseman doesn't hold a runner closer. Savant has 88 ft with a runner on first; this is one more table for the build.
+- Caught flies read at 5 ft (point 6 of part 2).
+- `f1`'s inferred spots dropped for the tracked ones; no seasons spent on `f3`.
+- Two extra arms on loose leagues, not on real seeds.
+
+### 11. Not verified
+- `f3` on any league it wasn't tuned beside; anything on 489 to 496; pitch lines; checkpoints; ratings' worth.
+- The .78 ratio's source. `baseball.physics.illinois.edu` and `statsapi.mlb.com` are closed to this session.
+- Shading by hitter; the first hop; wind; the first baseman holding runners.
+- Homers through `r11`'s flight on MLB's own balls, so "better on homers" is said only of the new one.
+- `gametest.js` at its full 1,000 games, the page and a timed season: not run, as `js/` is unchanged.
+**Checked:** 12 edge cases of the foul rules pass (a ball crossing the line both ways, before and after the base; touched over foul ground; homers at the pole). With the levers off, 15,000 balls come out the same as in the copy. `node tools/test.js` on the repo: `all tests passed (359)`.
+
+### 12. How to replay
+```
+sh tools/lib/audit/r24-04b22/copy.sh COPY && python3 tools/lib/audit/r24-04b21b/lever21b.py COPY && python3 tools/lib/audit/r24-04b15m/lever15.py COPY && python3 tools/lib/audit/r24-04b18m/lever18.py COPY
+node tools/lib/audit/r24-04b18m/test18.js COPY tools/lib/audit/r24-04b15m/arms/r11.json
+echo "f3 tools/lib/audit/r24-04b18m/arms/f3.json 901" | sh tools/lib/audit/r24-04b15m/play.sh $SCR/pit COPY
+```
+Tossed cells: `balls18.py`, `toss.sh` with `cells.txt`, `cells2.txt`, `cells3.txt`, `cells5.txt`, then `read18.py`. The spin: `contact18.py`, `spin18.py`, `spread18.py`, `fly18.py`. The field: `ground18.py`, `pick18.js` with `pick18.py`. Arms: `homer18.py`, `types18.py`, and 4b15m's readers. Plan, expected numbers and which were wrong: `plan.md`. All in `tools/lib/audit/r24-04b18m/`.
+
+**Prompt for the next session:** "Read `state.md` 507 and the architect's ruling under it. Before the joint build, find two causes on `f3` (`tools/lib/audit/r24-04b18m/arms/f3.json`; part 12 has the commands): (1) why our infielders at MLB's spots turn hard grounders into outs too often (100+ mph .38 for hits, MLB .455) and soft ones too rarely (under 75 mph .24, MLB .14); (2) why our outfielders pick grounders up 20 to 75 ft deeper than MLB's. Mend each with one number that has a cause, then refit directions once. Doubles must come to 1.516 to 1.642 and triples to .1225 or more, with strikeouts within .3 of `r11` in pairs, homers 1.104 to 1.185 and hits on grounders .2633 to .2741. Loose leagues only until all of them hold."

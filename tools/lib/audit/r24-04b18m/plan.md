@@ -63,3 +63,6 @@ Tossed after it (`out/cells5.txt`): grass that slows a rolling ball by 14 ft/s e
 
 ## Arm `f3` (written before it plays): `f2` with `rollDecel` 13 and drag .00130 (.001316)
 **Expected against `r11`:** doubles 1.70, by line 26, 28, 10; triples .10; homers 1.11; grounders' hits .270; strikeouts -.25; runs -.05.
+
+## `f3`, read (901 to 904 against `r11`)
+Doubles 1.777 (I said 1.70: *wrong*), by line 27.1, 31.3, 10.0 (26, 28, 10); triples .101 (.10); homers 1.152 (1.11); grounders .2727 (.270); strikeouts -.295 (-.25); runs +.08 (-.05: *wrong*).

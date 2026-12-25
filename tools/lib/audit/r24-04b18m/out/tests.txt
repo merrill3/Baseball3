@@ -19,3 +19,5 @@ ok  hit straight up and drifting back behind the plate is foul
     half within 0.00, 95 % within 0.00, worst 0.2 degrees
 ok  unbend: it comes down in the direction the bat gave it
 all 12 passed
+levers off against the copy: balls that differ (all but the fielded direction) 0 of 15000
+f3, own in place: same as before True
