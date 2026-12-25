@@ -13310,3 +13310,10 @@ Step 4b13 froze a point for swing, ball and field by arithmetic. It expects line
 - **Farthest from MLB and in no step yet:** a hitter's own slow swings. Next: which way grounders go (4b15).
 - **Fine already:** games (shutouts, big scores, strikeouts), half-innings, and nearly all the player spreads.
 - Played with `tweak.js`, 4b13's levers and hooks; the players are not salted, so they are not its own seasons.
+
+### 496k. The first joint point played, and the second and last setting (Dec 25, 2026, Korean time)
+**Four seasons (104 to 107), by its chat:** grounders .281, liners .637, choppers 15.5 % (their share that falls in), BABIP .2887, doubles 1.607, triples .133, homers 1.159, runs 4.45: inside. Flies .235: out, as it expected. Pitch lines are still being judged.
+
+**Its new cause for soft flies and pop-ups:** our infielders run back under a ball as fast as they run in. MLB's soft high flies fall in 46 to 51 % of the time, in our field 27 to 29. It adds a cost for turning and running back (`inBack`); on MLB's own balls pop-ups are then 15 in 1,000 (MLB 16). That corrects 496i, which blamed direction.
+
+**The architect's ruling:** the lever goes in, checked on balls it wasn't fitted on; **pop-ups' gate is back here** (4 in 1,000 or more, aim 7.5), flies keep .244. The setting is fitted on 496j's six places too, and its expected numbers come to the architect before a season is played.
