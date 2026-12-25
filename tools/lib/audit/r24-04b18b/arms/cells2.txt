@@ -1,0 +1,4 @@
+h15 {"BALL.hot":0.15,"BALL.onRun":0.0125}
+h20 {"BALL.hot":0.20,"BALL.onRun":0.0125}
+h15d {"BALL.hot":0.15,"BALL.onRun":0.0125,"BALL.dive2":{"at":0.2,"sd":0.12},"BALL.diveReach":7}
+h15c {"BALL.hot":0.15,"BALL.onRun":0.0265,"BALL.onRunCap":14}

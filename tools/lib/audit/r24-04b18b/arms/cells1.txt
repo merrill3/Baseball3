@@ -1,0 +1,6 @@
+base {}
+hot5 {"BALL.hot":0.05}
+hot8 {"BALL.hot":0.08}
+hot8d {"BALL.hot":0.08,"BALL.dive2":{"at":0.12,"sd":0.12}}
+run0 {"BALL.hot":0.05,"BALL.onRun":0.015}
+run1 {"BALL.hot":0.05,"BALL.onRun":0.008}

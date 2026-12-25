@@ -1,0 +1,16 @@
+deflect 2827
+dive 0
+diving 0
+knock 0
+off the 0
+['Matt Chapman singles on a sharp line drive to left fielder Jurickson Profar, deflected by third baseman Eguy Rosario. Jorge Soler to 3rd. Austin Slater to 2nd.', 'Michael Massey singles on a ground ball to right fielder Matt Wallner, deflected by second baseman Willi Castro.', 'Luis Robert Jr. singles on a ground ball to center fielder Jake Mangum, deflected by second baseman Brandon Lowe. Bo Bichette scores.', 'Luis García Jr. singles on a ground ball to right fielder Andy Pages, deflected by first baseman Freddie Freeman. Jesse Winker to 3rd.', 'Corey Seager singles on a ground ball to shortstop Masyn Winn, deflected by third baseman Nolan Arenado.', 'Yohel Pozo singles on a ground ball to left fielder James Wood, deflected by shortstop CJ Abrams. Lars Nootbaar scores. Nolan Arenado to 3rd. Nolan Gorman to 2nd.', 'Randy Arozarena singles on a ground ball to center fielder Michael Siani, deflected by second baseman José Fermín. Cal Raleigh to 3rd.', 'Connor Norby singles on a line drive to center fielder Cedric Mullins, deflected by pitcher Luis Torrens.']
+                  n  deflected  defl_hit_infield  defl_hit_outfield  defl_out     ih
+e                                                                                   
+[20, 60)     9435.0        8.2               8.2                0.0       0.0  161.5
+[60, 75)    24585.0        9.5               9.5                0.0       0.0   89.3
+[75, 85)    25709.0       12.6              12.6                0.0       0.0   69.0
+[85, 95)    37398.0       17.0              16.9                0.1       0.0   59.9
+[95, 100)   24628.0       22.6              22.5                0.1       0.0   59.0
+[100, 105)  23615.0       26.1              26.0                0.1       0.0   60.6
+[105, 125)  14669.0       26.0              25.8                0.3       0.0   51.7
+{'third baseman': 648, 'second baseman': 509, 'first baseman': 427, 'shortstop Zach': 28, 'shortstop Anthony': 21, 'shortstop CJ': 19, 'shortstop Dansby': 17, 'shortstop Trea': 17, 'shortstop Gunnar': 17, 'pitcher Tyler': 17, 'shortstop Masyn': 16, 'pitcher Ryan': 14}

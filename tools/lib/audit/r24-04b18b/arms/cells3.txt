@@ -1,0 +1,4 @@
+s20 {"BALL.still":true,"BALL.hot":0.20,"BALL.onRun":0.0125}
+s20a {"BALL.still":true,"BALL.hot":0.20,"BALL.onRun":0.018}
+s23b {"BALL.still":true,"BALL.hot":0.23,"BALL.onRun":0.0265}
+s0 {"BALL.still":true}

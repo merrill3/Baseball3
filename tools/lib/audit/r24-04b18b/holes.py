@@ -12,7 +12,7 @@ def ours(q,byrun=False):   # q: ball.js's recorder rows
 import re; C=json.loads(re.search(r"CODE = (\[[^\]]*\])",open(S+'/c2/js/core/ball.js').read())[1].replace("'",'"')); ERR=C.index('E')
 def load(a):
     n,_,r=a.partition(':'); byrun=n.startswith('+'); n=n.lstrip('+')
-    if n=='cell': x=np.fromfile(f'{S}/toss/{r}.bip','<f4').reshape(-1,18); return r,ours(x[x[:,0]==0,1:]),None
+    if n=='cell': x=np.fromfile(f'{S}/toss/{r}.bip','<f4').reshape(-1,23); x=x[x[:,0]==0]; q=ours(x[:,1:],True); q['r']=x[:,18]; q['t']=x[:,19]; q['dive']=x[:,21]==2; return r,q,None
     f,t=map(int,r.split('-')); return n,ours(np.concatenate([np.fromfile(f'{S}/pit/{n}-{k}.bip','<f4').reshape(-1,17) for k in range(f,t+1)]),byrun),(t-f+1)*4860
 def cut(d): d['e']=pd.cut(d.ev,[0,60,75,85,95,100,105,130],right=False); d['l']=pd.cut(d.la,[-91,-20,-5,0,5,10],right=False); d['o']=pd.cut(d.off,[0,2,4,6,8,10,100],right=False); return d[d.la<10]
 if __name__=='__main__':
