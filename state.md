@@ -12920,3 +12920,8 @@ Packet 2 priced both on MLB, 2024 to 2026 (`tools/lib/audit/r24-04b9j/ball/` on 
 - **The owner:** "Why are we trying for equality between ratings all of a sudden? You know modeling mlb comes first, right?" Nobody aims at equal ratings, but the guards did hold their worth near *today's* engine, which isn't MLB either.
 - **So:** where MLB can price a rating, MLB's price is the limit. Velocity and Raw Power already go by it (495d). **Contact and Barrel get priced the same way** in packet 2; today's worth is only the fallback where MLB has no steady answer. The same holds for the worth guards of later steps.
 - **Graphics:** "I think the batters and pitchers look pretty darn good" (the batters' new finish, the six pitchers). Still paused.
+
+### 495h. The owner: ratings may be made fairer by who does which job (Dec 25, 2026, Korean time)
+- **The owner:** "we could still go for rating fairness by distributing jobs. Still modeling mlb tho".
+- **What it means:** MLB fixes how much each skill is worth and how far players are apart in it. Which rating carries which skill is ours. So a weak rating may be given a true, measured skill that belongs to it; no skill's worth is bent, and a rating may stay weak if MLB has nothing to give it.
+- *Claude's defaults:* it is done once, at the influence map (R2.5c), when every rating is priced on the finished engine, and before the final levels are set (R2.5b), since moving a job can move them. Jobs aren't moved during R2.4. Each move is brought to the owner first: a rating's job is their design. A move keeps the interview's rule that each rating has its own job.
