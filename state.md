@@ -13266,3 +13266,9 @@ Merged. I checked MLB's choppers on the cache (13.3 % hits under -20 degrees; 13
   - Pitchers: sinkers and four-seamers' kinds aren't as sharp: grounders with pop-ups −0.82 / −0.62.
 - 45 of 276 pairs for hitters and 23 of 300 for pitchers are past five errors. *This is today's engine; `k4` and 4b13 may move some.* The liners' line went to 4b13's chat.
 - **Where they go:** the full scan on 4b13's point sorts them. The owner's rule for big things MLB can't answer stands.
+
+### 496e. The architect's ruling: where balls land, the gates (Dec 25, 2026, Korean time)
+Step 4b13's chat split each gap between MLB's hits and ours into the balls and the field (report 498 will hold it). *Measured by it:* the field gives 16 hits in 1,000 balls too many, the balls 15 too few; they cancel. Causes: a hop can be taken only at 3.5 ft or lower; the ball's path is looked at 10 times a second, so liners slip past gloves; low balls into the gaps keep all their speed on the grass; a catch is all or nothing; every fielder starts on the same spot for every hitter; our launch is spread too wide.
+- **Hits by class** within .010. **Pop-ups** 4 in 1,000 or more (aim 7.5). **Doubles** 1.578 ± .04 and **triples** .137 ± .02 a team-game, on MLB (my "no farther than today" loosened: today was the wrong ruler). **BABIP** .287 to .295 (MLB .2907).
+- **Free to move:** the glove's height, the bounce, the grass, the path's sampling, the fielders' read, glove and spots (by who bats first), and last the launch per inch, with every line of the swing held.
+- 🚩 **Grounders' pull** (past 20 degrees to the pull side 31 %, MLB 51 %; +18 hits in 1,000 grounders): not here. The owner closed that goal in R2.3 (409), so reopening is theirs.
