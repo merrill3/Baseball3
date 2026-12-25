@@ -11,7 +11,7 @@ def ours(arm, seeds, batsd=3.8, two=1.):
         d = d.assign(seed=s, t=r['t'].astype(int), k=r['s'].astype(int), balls=r['b'].astype(int), pid=r['pid'], id=q[:, 0].astype(int) + 100000 * s, px=r['px'].astype(float), z=r['z'].astype(float), L=r['sl'] == 1, whiff=(r['f'] & 2) > 0, inplay=(r['f'] & 4) > 0, ev=r['ev'].astype(float), la=r['la'].astype(float), evt=r['evt'].astype(int), tm=a[:, 10].astype(float) * 80, v=a[:, 13].astype(float), u=(a[:, 8].astype(float) - 1) / .005, sp=q[:, 1].astype(float), con=q[:, 3].astype(float)); d['foul'] = ~d.whiff & ~d.inplay; L.append(d)
     d = pd.concat(L, ignore_index=True); d['two'] = d.k == 2; d['fast'] = d.t < 3; d['h'] = (d.z - ZB) / (ZT - ZB); d['ins'] = np.where(d.L, 1, -1) * d.px; d['off'] = np.maximum(d.px.abs() - .83, np.maximum(-d.h * 2, (d.h - 1) * 2)).clip(lower=0); d['edge'] = np.maximum(d.px.abs() - .83, np.maximum(1.6 - d.z, d.z - 3.5)).clip(lower=0)
     d['ob'] = pd.cut(d.off, OB, labels=False); d['x'] = batsd * d.u - two * d.two; return d
-def own(x, i): return x - pd.Series(x).groupby(i).transform('median').values
+def own(x, i): return x - pd.Series(np.asarray(x)).groupby(np.asarray(i)).transform('median').values
 def cells(d): return d.fast.astype(int).values * 0 + (~d.fast).astype(int).values * 10 + d.two.astype(int).values * 5 + d.ob.values   # 20 cells
 CUT = [-16, -12, -8, -4, 0, 4]
 def curve(b, g, n): N = np.maximum(np.bincount(g, minlength=n), 1); return np.column_stack([np.bincount(g, b < c, minlength=n) / N for c in CUT])

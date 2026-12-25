@@ -47,3 +47,10 @@
 | Pitch lines out | | 6 | 6 | 8 |
 
 Pitch lines, misses, fouls, uppercut and gap: as `u1` (no lever touches whether a ball is met). **The number that pays:** the usual swing, .7 mph slower (homers). Odds the gates hold on this setting: 60 %.
+
+## 5. The first setting on 104 to 106, and the second (written before the second is played)
+- **Right:** slow swings by place, strikes and hitter as expected (8+ under 7.8 %; launch held 1.7 and 4.8 degrees, MLB 1.6 and 4.6). All field gates hold but homers (1.181, gate 1.18).
+- **Not good:** 12 pitch lines out (8 at most, `u1` 6). Five are homers by type (four-seamers 6.15, limit 6.09; curves, change-ups, splitters a hair under their floors; the average gap .52, limit .45), one four-seamers' ground balls (35.48, limit 35.35). *Cause:* balls off fastballs came off .9 mph too soft in `u1` and slow pitches' .8 too hard (MLB, in the zone); that error hid that our slow pitches make too few homers at MLB's exit speed (balls pulled too seldom: 4b15). Soft grounders, too, are fewer (a new break: -0.4 to -4.0 allowances).
+- **The second setting (`arms/v2.json`):** the same slow swings; the losses refitted with soft and hard shares by launch in the fit, homers a little lower, and launch by type set by hand (curves +1.0 degrees, change-ups +1.4, splitters +1.5, sweepers +.5, cutters -.4, sinkers -.3).
+
+**Expected on 104 to 106:** slow swings as before; exit speed 88.1 to 88.2, 95+ 37.8, 110+ 1.8; homers 1.17, BABIP .290, doubles 1.59, grounders .281, liners .645, flies .243; soft grounders' share (10.0 in MLB) 9.7; homers by type four-seamers 6.04, curves 4.0, change-ups 2.92, splitters 2.64; four-seamers' ground balls 34.9, change-ups' 48.0. Pitch lines out: 6 to 8. Odds every gate holds: 55 %.

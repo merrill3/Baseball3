@@ -1,4 +1,4 @@
-# Slow swings on one side, read the same way: how many, where, and what they give with place (90 cells), type and strikes held.   PIT=.. python3 read19.py mlb | ARM SEED,SEED .. [LEVERS.json: u1's swings with this slowdown, by arithmetic]
+# Slow swings on one side, read the same way: how many, where, and what they give with place (90 cells), type and strikes held.   PIT=.. python3 read19.py mlb | SEASONDIR/ .. (cache.sh) | ARM SEED,SEED .. [LEVERS.json: u1's swings with this slowdown, by arithmetic]
 #   Swings of 50 mph on (state.md 502, part 1: what is slower is mostly half swings), hitters of 200 swings; own speed: less the hitter's own median.
 import sys, json; from lib19 import *
 def slow(d, L):   # the engine's own sum (lever19.py), on recorded swings
@@ -10,6 +10,13 @@ def mlb():
     m = pd.read_pickle('/root/b3-audit/mlb50.pkl'); m = m[m.off.notna()].copy(); m['ev'] = m.launch_speed; m['la'] = m.launch_angle; m['id'] = m.batter * 10 + m.y - 2020; m['dep'] = m.iy; m['ob'] = pd.cut(m.off, OB, labels=False); m['ty'] = m.pitch_type.astype(str); m['k'] = m.strikes; m['foul'] = m.foul == 1; m['whiff'] = m.whiff == 1; m['inplay'] = m.inplay == 1; m['hit'] = m.events.isin(['single', 'double', 'triple', 'home_run']); return m
 def mine(arm, seeds, L=None):
     d = ours(arm, seeds); sp = d.bat - d.x if L is None else 0; x = d.x.values if L is None else slow(d, L); hb = getattr(d, 'bat'); d['b0'] = x; d['ty'] = d.t.astype(str); d['hit'] = d.evt.isin([4, 5, 6, 7]); d['la'] = d.la + (L['SWING.slow'].get('climb', 0) * np.clip(x, -16, 8) if L else 0); d['bsp'] = d.id.map((d.bat - d.x).groupby(d.id).mean()) + x; d = d[d.bsp >= 50].copy(); d['b'] = own(d.b0.values, d.id); return d
+def cached(dirs):   # seasons in the cache's columns (cache.sh): every swing's bat speed as the game writes it
+    import glob; L = []
+    for p in dirs:
+        for f in sorted(glob.glob(p + '/pitches-*.tsv.gz')): t = pd.read_csv(f, sep='\t', low_memory=False, usecols='batter plate_x plate_z sz_top sz_bot stand strikes pitch_type swing whiff foul inplay bunt bat_speed launch_speed launch_angle events'.split()); L.append(t[(t.swing == 1) & (t.bunt != 1)].assign(se=p))
+    d = pd.concat(L, ignore_index=True); d['bat_speed'] = pd.to_numeric(d.bat_speed, errors='coerce'); d = d[d.bat_speed >= 50].copy(); d['id'] = d.groupby(['se', 'batter']).ngroup(); d['b'] = own(d.bat_speed.values, d.id); d['h'] = (d.plate_z - d.sz_bot) / (d.sz_top - d.sz_bot); d['ins'] = np.where(d.stand == 'R', -1, 1) * d.plate_x; d['off'] = np.maximum(d.plate_x.abs() - .83, np.maximum(-d.h * 2, (d.h - 1) * 2)).clip(lower=0); d['ob'] = pd.cut(d.off, OB, labels=False); d['fast'] = d.pitch_type.isin(['FF', 'SI', 'FC']); d['ty'] = d.pitch_type; d['k'] = d.strikes; d['two'] = d.k == 2; d['ev'] = pd.to_numeric(d.launch_speed, errors='coerce'); d['la'] = pd.to_numeric(d.launch_angle, errors='coerce'); d['hit'] = d.events.isin(['single', 'double', 'triple', 'home_run'])
+    for c in ('whiff', 'foul', 'inplay'): d[c] = d[c] == 1
+    return d
 def show(d, n):
     d = d[d.groupby('id').b.transform('size') >= 200]; print('\n%s: %d swings; own speed 1 5 10 25 75 90 99:' % (n, len(d)), np.percentile(d.b, [1, 5, 10, 25, 75, 90, 99]).round(1), ' 8+ under %.2f, 12+ %.2f, 16+ %.2f %%, sd %.2f' % (*[100 * (d.b < -c).mean() for c in (8, 12, 16)], d.b.std()))
     d = d.assign(sl=d.b < -8); P = lambda g: ' '.join('%5.1f' % v for v in 100 * d.groupby(g).sl.mean()); print('  8+ under by feet off (0, .25, .5, 1, on): %s | fast %s | slow %s' % (P('ob'), *[' '.join('%.1f' % v for v in 100 * d[d.fast == f].groupby('ob').sl.mean()) for f in (True, False)])); print('  .5 ft off on: %.1f; by strikes %s; before two, with two: %.1f %.1f' % (100 * d.sl[d.ob >= 3].mean(), P('k'), 100 * d.sl[~d.two].mean(), 100 * d.sl[d.two].mean()))
@@ -21,4 +28,5 @@ def show(d, n):
 if __name__ == '__main__':
     pd.set_option('display.width', 200)
     if sys.argv[1] == 'mlb': show(mlb(), 'MLB 2024-26')
+    elif '/' in sys.argv[1]: show(cached(sys.argv[1:]), ' '.join(os.path.basename(x) for x in sys.argv[1:]))
     else: show(mine(sys.argv[1], [int(x) for x in sys.argv[2].split(',')], json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None), ' '.join(sys.argv[1:]))
