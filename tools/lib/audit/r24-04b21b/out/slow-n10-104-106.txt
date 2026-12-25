@@ -1,0 +1,26 @@
+
+ours 1002414
+ own-speed percentiles 1 5 10 25 50 75 90 99: [-16.5 -10.   -7.2  -3.2   0.    2.6   5.    9. ]  8+ under 8.13 %, 16+ under 1.12 %
+  8+ under by off the zone, ft {Interval(-1.0, 0.0, closed='right'): 5.1, Interval(0.0, 0.25, closed='right'): 9.7, Interval(0.25, 0.5, closed='right'): 14.2, Interval(0.5, 1.0, closed='right'): 19.6,
+  8+ under by two strikes {False: 5.6, True: 12.3}   mean {False: 0.1, True: -1.9}
+  8+ under by type {'fast': 7.9, 'slow': 8.5}   mean {'fast': -0.6, 'slow': -0.8}
+b      (-99, -16]  (-16, -12]  (-12, -8]  (-8, -4]  (-4, 0]  (0, 4]  (4, 99]
+share         1.1         2.0        5.2      12.9     29.4    34.5     14.9
+miss         40.8        36.1       32.3      29.0     25.5    22.9     21.5
+foul         35.0        35.1       36.4      36.6     37.2    38.4     40.1
+ev           65.7        73.2       78.3      83.6     88.4    90.6     91.1
+la           -1.5         0.4        4.2       7.9     12.2    16.1     20.0
+  hitters, share of swings 8+ under: 10th 5.9 50th 8.1 90th 10.6
+
+MLB 922492
+ own-speed percentiles 1 5 10 25 50 75 90 99: [-38.  -13.   -8.   -3.4   0.    2.7   4.9   9.8]  8+ under 9.87 %, 16+ under 3.93 %
+  8+ under by off the zone, ft {Interval(-1.0, 0.0, closed='right'): 5.0, Interval(0.0, 0.25, closed='right'): 12.7, Interval(0.25, 0.5, closed='right'): 19.8, Interval(0.5, 1.0, closed='right'): 30.3
+  8+ under by two strikes {False: 7.7, True: 13.5}   mean {False: -0.8, True: -2.6}
+  8+ under by type {'fast': 8.6, 'slow': 11.4}   mean {'fast': -1.2, 'slow': -1.9}
+b      (-99, -16]  (-16, -12]  (-12, -8]  (-8, -4]  (-4, 0]  (0, 4]  (4, 99]
+share         3.9         1.6        4.4      12.3     28.2    34.9     14.6
+miss         61.2        32.9       27.5      25.0     23.9    23.8     20.7
+foul         25.4        43.5       45.8      45.3     41.4    35.3     34.4
+ev           47.7        73.3       77.2      82.0     87.4    91.6     93.1
+la          -12.7        -0.2        3.6       7.9     12.4    16.0     18.2
+  hitters, share of swings 8+ under: 10th 7.0 50th 9.8 90th 12.8
