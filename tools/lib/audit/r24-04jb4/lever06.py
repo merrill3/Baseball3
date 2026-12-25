@@ -2,6 +2,8 @@
 #   BALL.bend.sat: how the spin levels off with undercut (degrees under the ball / 30): 1 / sqrt(1 + (sat x under / 30)^2), on lift and side turn alike.
 #   BALL.bend.m: how much more side spin counts toward the drag than back spin.
 #   BALL.airPow: one power of (dragRef / speed) for drag and lift both, in place of dragPow and liftPow (.125: three square roots, cheap).
+#   BALL.legs.wall, .near: seconds more for an outfielder to a ball at the fence, less the farther from it, none `near` feet away.
+#   BALL.inTurn: seconds an infielder loses turning for a ball over the head, whole from 10 ft back (BALL.inBack is by the foot).
 #   With airPow set a step uses its middle speed and the last step's push too (Adams-Bashforth): the old way lost 2.5 ft and .03 s on a fly.
 import sys
 C=sys.argv[1]; p=f'{C}/js/core/ball.js'; j=open(p).read()
@@ -14,5 +16,10 @@ for a,b in [
  ("x += vr * sn * dt; y += vr * cs * dt; h += vh * dt; t += dt;","x += mr * sn * dt; y += mr * cs * dt; h += mh * dt; t += dt;"),
  ("    while (t < B.maxTime) {\n      const s = Math.sqrt(vr * vr + vh * vh), slow","    let pr = null, ph = 0; // the last step's push\n    while (t < B.maxTime) {\n      const s = Math.sqrt(vr * vr + vh * vh), slow"),
  ("      if (h <= 0) {\n        h = 0; const first = !land, r = len(x, y);","      if (h <= 0) {\n        h = 0; pr = null; const first = !land, r = len(x, y);"),
+ ("const W = fd.legs; if (!W) return 0;\n","const W = fd.legs; if (!W) return 0;\n    const rp = W.wall ? len(pt[0], pt[1]) : 0, room = rp > T().BALL.fenceNear - W.near ? B3.data.fenceAt(dirOf(pt[0], pt[1]), fd.park) - rp : W.near, atWall = W.wall && room < W.near ? W.wall * Math.min(1, 1 - room / W.near) : 0; // slowing for the fence\n"),
+ ("if (d < 1) return 0;\n    const c = (x *","if (d < 1) return atWall;\n    const c = (x *"),
+ ("return far * (c > 0 ? W.back","return atWall + far * (c > 0 ? W.back"),
+ ("o.legs = W; o.acc","o.legs = W; o.park = g.park; o.acc"),
+ ("const turn = B.inBack && !OUTF[pos] && pos !== 'C' ? B.inBack * Math.max(0, p[4] - len(fd.at[0], fd.at[1])) : 0;","const over = B.inBack && !OUTF[pos] && pos !== 'C' ? Math.max(0, p[4] - len(fd.at[0], fd.at[1])) : 0, turn = over ? B.inBack * over + (B.inTurn || 0) * Math.min(1, over / 10) : 0;"),
 ]: assert j.count(a)==1,(j.count(a),a[:80]); j=j.replace(a,b)
 open(p,'w').write(j)
