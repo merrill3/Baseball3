@@ -14999,3 +14999,15 @@ echo "r11 tools/lib/audit/r24-04b15m/arms/r11.json 489" | SUMS=1 SUMDIR=$SCR/ls 
 Then 505's `judge.sh` and `gates.py`; `r24arch/bypitch.py` on seasons played with `move.js`. Soft contact: `soft15.py`. MLB's tables: `prep15.py` first, then `mlb15.py`, `foul15.py`, `own15.py`, `path15.py`. Ours against MLB: `look15.py`, `field15.py`, `line15.py`, `held15.py`. The fit: `fits15.py`, `try15.py`. All in `tools/lib/audit/r24-04b15m/`; outputs in `out/`, plan and expected numbers in `plan.md`.
 
 **Prompt for the next session:** "Read `state.md` 506 and the architect's ruling under it. Do 4b18's measuring half: how much MLB's balls bend sideways, by direction and launch, and what the real fair and foul rules do. Start from `tools/lib/audit/r24-04b15m/arms/r11.json` (part 10 has the commands). First question: with the bend in, do liners near the lines and doubles down the lines come right (MLB 26.3 and 10.4 in 1,000 balls; ours 15.6 and 3.1)? Then refit the eight numbers of direction, and mend soft contact with one change for all types (fair balls under 60 mph: MLB 4.3 %, `n11` 5.7, `r11` 7.1). Hold strikeouts within .3 in pairs and hits on grounders at .2633 to .2741."
+
+### 506a. The architect takes direction's rule, not yet the point (Dec 25, 2026, Korean time)
+**Ruled** (Claude's defaults unless marked):
+1. **The rule for direction is accepted:** 8 numbers for 19, direction 7.1 to 1.8 degrees off, hits on grounders .264, checkpoints 40 to 32. `r11` starts the next measure. It isn't a joint point: soft contact, sinkers' homers (2.68, gate 2.74) and changeups' value (+.27, gate .25) are out.
+2. **Soft contact gets a step of its own, 4b15c** (report 508): fair balls under 60 mph 7.1 %, MLB 4.3. Measured first, one cause for all types, after the flight measure and before the joint build. **The "under or over the ball" fouls (8.0, allowed 1.55) go with it:** both are mishits (*a guess, for it to test*). Curves' loss at x.16 is on the debt list and must come out there.
+3. **504b's stop rule** (checkpoints and guards both under 25 "after direction"): 32 and 36, so it isn't met. Direction is only half done, so it is read once more after the joint build with the bend, the lines and the spots. **If it isn't met then, we stop; it isn't moved again.**
+4. **`pathPull` stays 1.94,** as the owner chose. With everything held it reads right (1.83, MLB 2.12, error .36), so there is nothing to ask.
+5. **BABIP** doesn't stop a step for now (owner's choice, 505d).
+6. **Infielders reach too many hard grounders:** their spots join 4b18's. **Hitters pull too much alike** (2.8 degrees, MLB 4.7): steps 11 and 12.
+7. **My numbers in the brief were wrong in two places:** the bat's direction is worth 1.37 degrees a degree, not .9 (faulty tracking rows), and the launch part is where on the ball the bat meets it. `dirfit.py`'s output is replaced by 506, part 1.
+
+**Next: 4b18, first half** (`04b18-flight.md`, report 507): the bend, the real foul lines and the fielders' spots, tested apart in eight cells.
