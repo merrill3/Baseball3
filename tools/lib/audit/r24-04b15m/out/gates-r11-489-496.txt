@@ -1,0 +1,41 @@
+r11 489-496 
+EXIT SPEED BY TYPE (rule 2.1's bands; 1 out at most)
+  FF                                 MLB    2.33  ours    2.47 (0.03)  [2.0872, 2.5724]   holds
+  SI                                 MLB    0.69  ours    1.10 (0.04)  [0.3709, 1.0081]   OUT
+  FC                                 MLB   -0.67  ours   -0.83 (0.07)  [-1.1658, -0.1834] holds
+  SL                                 MLB   -0.98  ours   -1.30 (0.06)  [-1.4979, -0.4697] holds
+  ST                                 MLB   -2.63  ours   -2.98 (0.07)  [-3.071, -2.1932]  holds
+  CU                                 MLB   -1.03  ours   -1.48 (0.08)  [-1.5172, -0.55]   holds
+  CH                                 MLB   -2.73  ours   -2.86 (0.05)  [-3.1306, -2.3322] holds
+  FS                                 MLB   -2.06  ours   -1.95 (0.08)  [-2.7673, -1.3561] holds
+  -> 1 out: holds
+THE STEP'S GATES
+  misses by height and type          MLB       0  ours    1.32 (0.05)  [, 1.3]            OUT
+  four-seamers at the bottom         MLB    9.76  ours   11.55 (0.16)  [, 12]             holds
+  homers CH                          MLB    3.57  ours    3.41 (0.04)  [3.2258, 3.906]    holds
+  homers FS                          MLB    3.51  ours    3.20 (0.14)  [2.8216, 4.1934]   holds
+  homers CU                          MLB    4.48  ours    4.93 (0.09)  [3.9254, 5.035]    holds
+  homers SI                          MLB    3.06  ours    2.68 (0.06)  [2.7423, 3.3727]   OUT
+  homers FF                          MLB    5.39  ours    5.47 (0.03)  recorded           holds
+  homers FC                          MLB    4.93  ours    4.89 (0.08)  recorded           holds
+  homers SL                          MLB    4.83  ours    4.59 (0.05)  recorded           holds
+  homers ST                          MLB    4.76  ours    4.82 (0.04)  recorded           holds
+  run value by type: FF -0.03 SI +0.04 FC +0.01 SL -0.11 ST -0.11 CU -0.07 CH +0.27 FS +0.01; worst 0.27 (.25) OUT
+THE LEAGUE
+  homers                             MLB    1.14  ours   1.138 (0.010)  [1.1, 1.18]        holds
+  runs                               MLB    4.45  ours   4.360 (0.025)  [4.35, 4.55]       holds
+  BABIP (stop)                       MLB  0.2907  ours  0.2871 (0.0003)  [0.287, 0.3]       holds
+  doubles (stop)                     MLB   1.578  ours   1.608 (0.010)  [1.538, 1.65]      holds
+  triples                            MLB   0.137  ours   0.143 (0.002)  [0.117, 0.157]     holds
+  strikeouts %                       MLB   22.36  ours  22.132 (0.113)  [22.0, 22.8]       holds
+  walks %                            MLB    8.11  ours   8.360 (0.061)  recorded           holds
+  grounders' hits                    MLB   0.269  ours  0.2639 (0.0009)  [, 0.285]          holds
+  liners'                            MLB   0.643  ours  0.6463 (0.0010)  [0.633, 0.653]     holds
+  flies'                             MLB   0.254  ours  0.2414 (0.0009)  [0.239, ]          holds
+  pop-ups'                           MLB   0.015  ours  0.0056 (0.0002)  [0.004, ]          holds
+  choppers'                          MLB   0.136  ours  0.1393 (0.0014)  [, 0.17]           holds
+  95+ mph %                          MLB    39.6  ours   40.25 (0.12)  recorded           holds
+  110+ mph %                         MLB    1.55  ours    1.96 (0.03)  recorded           holds
+  mean exit speed                    MLB   88.38  ours   88.03 (0.05)  recorded           holds
+PITCH LINES OUT: 7 (8) holds: j launch SI; j pop-ups SL; j pop-ups CH; j pop-ups FS; 2 play CU off; 6 ground SL; g whiff SI
+gates read here: 20, out 3
