@@ -21,3 +21,19 @@ The place on the bat becomes: middle by type less c1 x what the swing says (`mea
 | Balls at 20 to 40 degrees 25 % or more | yes | 60 % |
 | The topped side's extra loss (`over`) can go, as the old zero was .35 in off | yes | 50 % |
 | `near.loss` can go | no | 70 % |
+
+**Read (fits a0 to k0):** one bell and one spread fit every type; four-seamers' 1.18 comes from the cut (`bell15e.py`: spread 1.5, blur .4 to .6, all steps within 1.2 points). Homers told 4.46 (with nothing for topped balls 4.21), balls at 20 to 40 25.0 % (MLB 25.0 without caught fouls), fouls 51.6 % of hit balls (51.5). `over` (topped balls' extra loss) is needed, 1.0; `near.loss` is needed (curves 3 mph too soft without). A tie of the miss to the bat's rise fits to nothing: out. c1 .74 keeps e3's size on balls in play (.213, e3 .207).
+**One told gate fails:** balls hit at 10 to 20 degrees, fouls too: 9.0 %, MLB 11.4 (2.4 short, 2 allowed); fair ones 14.5 (15.0). MLB's own misses with MLB's own bats give 9.1 to 9.6 there: it is fouls that go nearly straight back, not the fit.
+
+## Before arm `p0` is played (fit k0, 901 to 904)
+| | Expected | Odds |
+|---|---|---|
+| Lever off (`e3` on the new copy): 901 the same, ball for ball | yes | 97 % |
+| The miss, each inch within 2 points; by type middle within .15, spread within .1 (read with Savant's blur, .5) | yes | 75 % |
+| Homers a team-game (1.104 to 1.185) | 1.08 to 1.17 | 65 % |
+| Doubles (1.516 to 1.642) | 1.36 to 1.46: fails | 75 % |
+| Hits on grounders (.2633 to .2741) | .243 to .255: fails (infield is step 5) | 80 % |
+| Strikeouts against `r11` (within .3) | -.6 to +.3 | 65 % |
+| Fair balls at 50+ (7.8 to 8.7) and all in play (9.8 to 10.8) | 8.2 to 8.9; 10 to 11.2 | 60 % |
+| Direction gap under 2.5, hard flies pulled 35 to 39 | both in | 80 % |
+| Launch by height within 3, all types | yes | 65 % |

@@ -1,0 +1,21 @@
+cost 197.1 {'bl': 0.1354, 'bp': 1.5742, 'tl': 0.9949, 'b0': -0.2853, 'bw': 1.677, 'bp4': 4.7685, 'over': 1.3021, 'md': [2.068, 0.54, 0.811, 0.198, 0.468, -0.485, -0.06, -0.346], 'sb': 1.3914, 'c1': 0.7, 'ls': [0.262, 0.327, 0.694, 0.317, 0.333, -0.184, 0.252, 0.033]}
+the miss, -3 to 3 in, all balls hit (types weighted by MLB's hit balls)
+  MLB              1.4   7.8  14.4  22.6  24.9  21.0   7.5
+  ours             1.7   7.5  14.5  21.8  25.4  22.0   6.8
+  in play, MLB     2.1  12.0  58.8  82.9  65.9  17.2   2.3
+  in play, ours    7.8  25.9  62.0  81.1  59.0  19.7   4.1
+  lines alone     15.1  32.6  64.0  84.2  79.4  49.6  18.5
+  by type, middle MLB/ours, spread MLB/ours: FF 1.31/1.31 1.18/1.15 SI 0.36/0.36 1.41/1.40 FC 0.56/0.56 1.39/1.38 SL 0.14/0.14 1.40/1.42 ST 0.35/0.35 1.39/1.39 CU -0.35/-0.35 1.36/1.42 CH -0.04/-0.04 1.37/1.39 FS -0.21/-0.21 1.38/1.41
+launch from              -91   -40   -20   -10     0    10    20    30    40    50    60    70 | hit balls with no launch, MLB 6.2 %
+  all hit, MLB           4.7   8.8   5.7   6.8   8.8  11.4  11.5  10.4   8.9   7.4   5.4   4.0
+  all hit, ours          7.4   7.8   5.5   6.9   8.2   8.9   9.6   9.5   9.2   8.4   7.3  11.3
+  fair, MLB              4.2   7.3   8.0  11.4  14.2  15.0  14.3  10.7   6.5   4.2   2.6   1.2
+  fair, ours             2.7   8.4   8.1  11.5  13.9  14.3  13.7  11.1   7.7   4.5   2.3   1.8
+Traceback (most recent call last):
+  File "/home/user/Baseball3/tools/lib/audit/r24-04b15e/sim15e.py", line 61, in <module>
+    v=prep(c); solve(v,p,R); json.dump(p,open(sys.argv[2],'w'),indent=0); print('cost %.1f'%b,{k:p[k] for k in F+['md','sb','c1','ls']}); o=play(v,p,R); missrows(o,p); short(o); show(o,M)
+                                                                                                                                                                        ~~~~~^^^
+  File "/home/user/Baseball3/tools/lib/audit/r24-04b15e/sim15e.py", line 39, in short
+    a,b,m,q,r=bands(o); P=lambda n,x:print('  %-20s'%n,' '.join('%5.1f'%(100*y) for y in x)); print('launch from           ',' '.join('%5d'%x for x in LE[:-1]),'| hit balls with no launch, MLB %.1f %%'%(100*m)); P('all hit, MLB',a); P('all hit, ours',q); P('fair, MLB',b); P('fair, ours',r); h,d,s=tellhr(o); print('fouls, % of hit: ours %.1f, MLB %.1f'%(100*(1-o['fair'].mean()),100*SO.sum()/(SF+SO).sum())); print('HOMERS TOLD %.2f (4.35), doubles %.2f, balls at 20 to 40 %.1f (25), 50+ of fair %.2f'%(h,d,s,100*(o['fair']*(o['la']>=50)).sum()/o['fair'].sum()))
+                                                                                                                                                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: %o format: an integer is required, not numpy.float64

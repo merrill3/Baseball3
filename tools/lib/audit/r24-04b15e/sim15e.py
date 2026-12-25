@@ -6,9 +6,9 @@ def sav(c,t,y=(2025,2026)): o=np.zeros(9); [o.__setitem__(int(np.clip(r['bin']+4
 SF=np.array([sav(2,t) for t in T]); SO=np.array([sav(4,t) for t in T]); SH=(SF+SO)/(SF+SO).sum(1,keepdims=True); SI_=(SF.sum(0)/(SF+SO).sum(0))
 E0=dict(D15.P0); E0.update(json.load(open(H+'/../r24-04b15d/out/fits/r0.json'))); E0.update(c1=.3653,sb=1.7,md=[1.8,.5,.8,.2,.5,-.5,0,-.3],over=0.,ls=[0]*8,lk=1.,b0=.2,bw=1.6,bp4=4.,ct=1.,blur=.2,tie=0.)
 def pz(v,p):   # the miss, inches, + under
-    t=v['t']; m=np.array(p['md'])[t]-p['c1']*(v['mean']-MB(v)[t])-p['tie']*p['asd']*v['za']; a,b=cdf((-v['rad']-v['mean'])/v['sd']),cdf((v['rad']-v['mean'])/v['sd']); q=1-np.clip((cdf((v['raw']-v['mean'])/v['sd'])-a)/np.maximum(b-a,1e-9),0,1); s=p['sb']; R_=p['rr']; A,B=cdf((-R_-m)/s),cdf((R_-m)/s); return np.clip(m+s*inv(A+q*(B-A)),-.9995*R_,.9995*R_)
+    t=v['t']; m=np.array(p['md'])[t]-p['c1']*(v['mean']+.68*(t==5)*(v['z']-2.4)-MB(v)[t])-p['tie']*p['asd']*v['za']; a,b=cdf((-v['rad']-v['mean'])/v['sd']),cdf((v['rad']-v['mean'])/v['sd']); q=1-np.clip((cdf((v['raw']-v['mean'])/v['sd'])-a)/np.maximum(b-a,1e-9),0,1); s=p['sb']; R_=p['rr']; A,B=cdf((-R_-m)/s),cdf((R_-m)/s); return np.clip(m+s*inv(A+q*(B-A)),-.9995*R_,.9995*R_)
 def MB(v):
-    if 'mb' not in v: v['mb']=np.bincount(v['t'],v['mean'],8)/np.bincount(v['t'],minlength=8)
+    if 'mb' not in v: v['mb']=np.bincount(v['t'],v['mean']+.68*(v['t']==5)*(v['z']-2.4),8)/np.bincount(v['t'],minlength=8)
     return v['mb']
 def closing(vb,va,g,p): g,p=np.radians(g),np.radians(p); return np.arctan2(vb*np.sin(g)+va*np.sin(p),vb*np.cos(g)+va*np.cos(p))
 def chance(b,p,v): return p['ct']/(1+(abs(b+p['hv']*(v['vb']/.915-88)/10*0-p['b0'])/p['bw'])**p['bp4'])
@@ -36,7 +36,7 @@ def bands(o):   # launch of every ball hit, 10 degrees at a time; MLB's from tho
     a,b,m=pd.read_pickle(f); return a,b,m,np.histogram(np.clip(o['el'],-90,90),LE)[0]/len(o['el']),np.histogram(o['la'],LE,weights=o['fair'])[0]/o['fair'].sum()
 def tellhr(o): h,d,g=lines(o); w=o['fair']; la=o['la']; return h,d,100*(w*((la>=20)&(la<40))).sum()/w.sum()
 def short(o):
-    a,b,m,q,r=bands(o); P=lambda n,x:print('  %-20s'%n,' '.join('%5.1f'%(100*y) for y in x)); print('launch from           ',' '.join('%5d'%x for x in LE[:-1]),'| hit balls with no launch, MLB %.1f %%'%(100*m)); P('all hit, MLB',a); P('all hit, ours',q); P('fair, MLB',b); P('fair, ours',r); h,d,s=tellhr(o); print('HOMERS TOLD %.2f (4.35), doubles %.2f, balls at 20 to 40 %.1f (25), 50+ of fair %.2f'%(h,d,s,100*(o['fair']*(o['la']>=50)).sum()/o['fair'].sum()))
+    a,b,m,q,r=bands(o); P=lambda n,x:print('  %-20s'%n,' '.join('%5.1f'%(100*y) for y in x)); print('launch from           ',' '.join('%5d'%x for x in LE[:-1]),'| hit balls with no launch, MLB %.1f %%'%(100*m)); P('all hit, MLB',a); P('all hit, ours',q); P('fair, MLB',b); P('fair, ours',r); h,d,s=tellhr(o); print('fouls, %% of hit: ours %.1f, MLB %.1f'%(100*(1-o['fair'].mean()),100*SO.sum()/(SF+SO).sum())); print('HOMERS TOLD %.2f (4.35), doubles %.2f, balls at 20 to 40 %.1f (25), 50+ of fair %.2f'%(h,d,s,100*(o['fair']*(o['la']>=50)).sum()/o['fair'].sum()))
 def cost(o,M):
     c=D15.C.score({**o,'la':np.where(o['fair']>0,o['la'],o['el'])},M)['cost']; a,b=ocurves(o),curves(); return c+HW*((a[0]-b[0])**2).sum()*1e4+EW*((a[2]-b[2])**2*b[0]).sum()+EW*((a[3]-b[3])**2*b[0]).sum()*1e4*.1+QW*(D15.C.score(o,M)['eq'][5:]**2).sum()+PC*1e4*pcurve(o)
 PC=float(os.environ.get('PC',.6))
