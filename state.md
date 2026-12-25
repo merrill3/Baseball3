@@ -13288,5 +13288,5 @@ Step 4b13's chat checked 496f's hypothesis by arithmetic: a hitter's own slow sw
 
 ### 496h. What runs beside the engine work (the owner's question, Dec 25, 2026, Korean time)
 - **The owner:** "don't trim anything, keep going. Anything we can run simultaneously with little to no deterioration? Be honest."
-- **Yes for steps that only measure MLB, no for anything that changes the engine:** those all move the same hits. Out now beside 4b13: **4b16, holes of one's own** (499). Next in line, one at a time: MLB's side of pulled grounders (4b15), the aging table (12b), and how a changed pitch is located for a while (before step 9).
+- **Yes for steps that only measure MLB, no for anything that changes the engine:** those all move the same hits. Out now beside 4b13: **4b16, holes of one's own** (499). Next in line, one at a time: MLB's side of pulled grounders (4b15), the aging table (12b), and how a changed pitch is located for a while (before step 9). **Held by the owner** ("let's not start those yet", the same day): these three don't start as side studies until the owner says so; 4b16, already out, goes on.
 - **The one big test** (425 to 472, then 377 to 400; report 497) moves to after 4b14 and 4b15, since all of them move the same hits (Claude's default).
