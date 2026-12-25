@@ -16302,7 +16302,7 @@ On grounders with a runner on first and under two out, MLB 2024 to 2026 beside `
 | `test.js` | pass | all 360 passed |
 | `gametest.js 1000 7` | pass | all checks passed (checksum `102349c6`) |
 | `boot-check.js`, `seasontest.js` | pass | passed; all checks passed |
-| Ratings' worth | recorded | still running at this commit |
+| Ratings' worth | recorded | +10 from 50 for a whole lineup or staff, runs a game: Vision .43, Mastery .35, Raw Power .34, Command .30, Discipline .27, Contact .16, Launch .12, Velocity .10, Barrel .06 (all but Launch and Command within about .05). **Barrel and Launch are worth least** (.05 to .11 and .02 to .12 across the levels). No run on the game before to compare with. All of it: `out/calibrate.txt` |
 
 **No piece of the model was trimmed to save time.** The time came from the flight's square roots, fences looked up only near the wall, nine fielders sharing one list of the ball's catchable points, and bounces no fielder could reach being skipped.
 
