@@ -15573,3 +15573,13 @@ SCR=$SCR python3 tools/lib/audit/r24-04b18b/gates18b.py g7 901-908        # need
 Reads: `sum18b.py` (one screen), `bydir.py`, `triples.py`, `pull.py`, `foulshare.py`, `time18b.js`. Expected numbers, all written before each run: `plan.md`. All in `tools/lib/audit/r24-04b18b/`.
 
 **Prompt for the next session:** "Read `state.md` 508 and the architect's ruling under it, then do 4b15c, weak contact (report 509; 507e and 507f have its cause). Start from `tools/lib/audit/r24-04b18b/arms/g7.json` (508 part 8 has the commands), not from `r11`. Under 75 mph our grounders are pulled 20.1 degrees on average (MLB 10.7) and we have too many of them; the fix must keep 508's gates (`gates18b.py`), and directions are refitted once at the end on 507c's home plate. Loose leagues only until all of them hold."
+
+### 508a. The architect takes 508: `g7` is the new starting point (Dec 25, 2026)
+**Checked:** the merge brings no `js/` change. I rebuilt the copy and replayed `g7` on 901 and 905: strikeouts 22.50 and 22.49 %, homers 1.163 and 1.152, doubles 1.643 and 1.618, triples .145 and .160, hits on grounders .2705 over both, speed bands within .02 of the report's. In line with its eight-season averages; two of mine sit at the edge of a gate (doubles 1.643 of 1.642, triples .160 of .151), as single seasons will. Not replayed: `g6` on 489 to 496, the big test's rehearsal.
+**Ruled** (Claude's defaults):
+1. **`g7` replaces `r11` and `f3`** for every step until the joint build. Its own fresh seasons judge it there; 489 to 496 are spent for it.
+2. **Game time: the 10 % was my own limit and is dropped.** The owner doesn't want the engine kept simple for the web (Dec 23). New: the build aims at 25 % over today and may not pass 50 %. **508's reason is corrected:** profiled side by side, the bat adds about 2 ms a game and the ball's flight about 8 (`flight2` 4.0, `skip` 2.5, `fenceAt` 1.3, distances 1.2). So the build's speed task goes to the flight. Tidying `near()` into arrays plays 40 identical games and saves nothing.
+3. **Hits on flies** (.238, floor .2483) belong to the joint build, read after 4b15c, as contact changes which flies there are.
+4. **Directions are refitted once more in the joint build**, on 507c's home plate.
+5. **Weak contact is split in two,** so neither is overloaded: **4b15c** (report 509): far-off contact, one collision, what goes foul; **4b15d** (report 510): weak grounders' direction and number. Then the joint build.
+**Open and kept in the map:** outfielders' 17 ft random spot and `dareBat3` are still part patches; Hands should move `hot` (step 11).
