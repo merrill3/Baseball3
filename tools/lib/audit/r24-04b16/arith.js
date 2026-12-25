@@ -5,7 +5,7 @@
 const path = require('path'), fs = require('fs');
 const [root, lev, seed, out] = process.argv.slice(2);
 const engine = require(path.join(path.resolve(root), 'tools/lib/audit/engine'));
-const DEL = [-1, -0.5, -0.25, 0, 0.25, 0.5, 1], cells = Array.from({ length: 12 }, () => ({ n: 0, p: DEL.map(() => 0), fair: DEL.map(() => 0), lift: DEL.map(() => 0), slope: DEL.map(() => 0) }));
+const DEL = [-1, -0.5, -0.25, 0, 0.25, 0.5, 1], TIL = [-0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6], Z0 = 2.35, cells = Array.from({ length: 12 }, () => ({ n: 0, p: DEL.map(() => 0), fair: DEL.map(() => 0), lift: DEL.map(() => 0), slope: DEL.map(() => 0), spread: TIL.map(() => 0), fairT: TIL.map(() => 0) }));
 let bad = 0;
 function hook(B3) {
   if (lev !== 'none') for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync(lev)))) { const p = k.split('.'); let o = B3.tune; while (p.length > 1) o = o[p.shift()]; o[p[0]] = v; }
@@ -22,6 +22,8 @@ function hook(B3) {
       const slow = !['FF', 'SI', 'FC'].includes(pitch.type), c = cells[(slow ? 6 : 0) + (h > 0.66 ? 0 : h >= 0.33 ? 2 : 4) + (inn ? 0 : 1)], K = side.inp[id].bat.launchK, F = R * 0.5;
       c.n++;
       const prob = (m) => (Math.abs(v) > 1 ? 1 : 1 - (N((R - m) / sd) - N((-R - m) / sd)));
+      // the other way: the *where* spread x e^(t x feet above Z0), so wider up and tighter down, the league's middle left alone
+      TIL.forEach((t, i) => { const k = sd * Math.exp(t * (pitch.z - Z0)); c.spread[i] += Math.abs(v) > 1 ? 1 : 1 - (N((R - e.mean) / k) - N((-R - e.mean) / k)); c.fairT[i] += N((F - e.mean) / k) - N((-F - e.mean) / k); });
       DEL.forEach((d, i) => {
         const m = e.mean + d, a = (-F - m) / sd, b = (F - m) / sd, w = N(b) - N(a);
         c.p[i] += prob(m); c.slope[i] += prob(e.mean + d * (pitch.z - 2.55)); c.fair[i] += w; c.lift[i] += -K * (m * w + sd * (dens(a) - dens(b)));
@@ -34,5 +36,5 @@ function hook(B3) {
   return (e) => { let j = at; while (j < buf.length && !(buf[j].b === e.b && buf[j].v === e.v)) j++; if (j >= buf.length || j - at > 5) { bad++; return {}; } at = j + 1; return { pfx_x: buf[j].hx / 12, pfx_z: buf[j].vz / 12 }; };
 }
 engine.exportSeasons({ seasons: 1, seed, out, say: console.log, hook });
-fs.writeFileSync(path.join(out, 'arith.json'), JSON.stringify({ seed, lev: path.basename(lev), DEL, cells, bad }));
+fs.writeFileSync(path.join(out, 'arith.json'), JSON.stringify({ seed, lev: path.basename(lev), DEL, TIL, cells, bad }));
 console.log('unmatched ' + bad);

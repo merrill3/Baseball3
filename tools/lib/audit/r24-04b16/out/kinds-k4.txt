@@ -1,0 +1,14 @@
+== k4 batter: skill 6.63, holes 1.92 points of misses, 995 seasons
+   share of the holes, one after the other: height 10 %, type 69 %, height differs by type -4 %, side 5 %, side differs by type -1 %, side differs by height 5 %, middle 8 %
+   share of the holes, one after the other: type 79 %, height 0 %
+   on the logit scale: skill 0.446, holes 0.127, ratio 0.28; leans [0.76 0.79 1.27 1.27 1.4  1.4  0.7  0.82 0.8  0.87 0.83 0.91]
+   opposite hand only: holes 1.68, height 5 %
+   same hand only: holes 2.13, height 11 %
+   the high-low number (above 0: misses more up, less down), noise out, r with:
+      chases over less chases under: +1.00
+      chases inside less outside: -0.52
+      chases: -0.42
+      damage up less damage down: +0.08
+      mean launch: +0.08
+      misses (skill): -0.02
+   true spread of the high-low number: misses on high pitches less low ones 1.5 points a SD
