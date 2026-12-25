@@ -99,3 +99,6 @@ Every gate holds on 104 to 106, 8 pitch lines out of 8 allowed. `w2` is frozen (
 - `v2` on 481 to 488 read higher than on 104 to 106 in BABIP, doubles and grounders' hits, so I expect the same of `w2` on eight seasons.
 - **Not readable from these seasons:** exit speed at 20 to 40 with the side held, the slow swings (the recorder writes no bat speed or side for every swing in this form), runs and homers a SD (paired games).
 - **The likeliest to fail:** pitch lines, grounders' hits. Odds: pitch lines 55 %, grounders 60 %, flies 85 %, homers 85 %, the launch gates 85 %; every gate 30 %.
+
+## 8. 489 to 496, played once
+**One gate fails: 10 pitch lines out, 8 allowed.** Every other gate holds; doubles 1.627, recorded, under the stop. Nothing is retuned after this. The report is `state.md` 504.
