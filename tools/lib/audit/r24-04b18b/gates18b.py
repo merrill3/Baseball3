@@ -11,5 +11,5 @@ for n in a.split(','):
     say('homers a team-game',M('league.hr'),1.104,1.185); say('doubles',M('league.doubles'),1.516,1.642); say('triples',M('league.triples'),.1225,.1513)
     say('hits on grounders',gb(f).hit.mean(),.2633,.2741); bb=band(f)
     print('   by speed (MLB)',' '.join('%.3f(%.3f)%s'%(u,v,'' if abs(u-v)<=.04 else ' OUT') for u,v in zip(bb,MB)))
-    q=line(f); print('   doubles by line against 24.8 27.4 9.0:',' '.join('%.1f %+.0f%%%s'%(u,100*(u/v-1),'' if abs(u/v-1)<=.15 else ' OUT') for u,v in zip(q,[24.8,27.4,9.0])),'| home moved',' '.join('%.1f %+.0f%%'%(v,100*(u/v-1)) for u,v in zip(q,ML)))
+    q=line(f); print('   doubles by line (MLB, home at 507c's point; the gate):',' '.join('%.1f(%.1f) %+.0f%%%s'%(u,v,100*(u/v-1),'' if abs(u/v-1)<=.15 else ' OUT') for u,v in zip(q,ML)),'| against the brief's 24.8 27.4 9.0:',' '.join('%+.0f%%'%(100*(u/v-1)) for u,v in zip(q,[24.8,27.4,9.0])))
     print('   shown: runs %.3f, average %.4f, walks %.2f, errors %.3f'%tuple(M('league.'+k) for k in('runs','avg','bb_pct','errors')),'| BABIP by kind (grounders, liners, flies, pop-ups):',' '.join('%.0f(%.0f)'%tuple(1000*z.hit[(z.la>=u)&(z.la<v)&(z.k!=4)].mean() for z in(f,m)) for u,v in((-91,10),(10,25),(25,50),(50,91))))

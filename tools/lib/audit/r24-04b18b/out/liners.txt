@@ -1,0 +1,15 @@
+== 2024
+R 1B caught 40 median 32.1 +- 0.5 by share caught 32.6 tracked 29.7 feet 122
+R 2B caught 106 median 9.4 +- 0.7 by share caught 10.4 tracked 6.7 feet 168
+L 1B caught 39 median 38.0 +- 0.8 by share caught 38.4 tracked 37.7 feet 134
+L 2B caught 42 median 22.6 +- 0.7 by share caught 21.5 tracked 19.0 feet 165
+== 2025
+R 1B caught 43 median 32.1 +- 0.7 by share caught 33.6 tracked 29.7 feet 117
+R 2B caught 81 median 10.7 +- 1.0 by share caught 11.3 tracked 6.7 feet 164
+L 1B caught 29 median 37.9 +- 0.6 by share caught 36.0 tracked 37.7 feet 129
+L 2B caught 50 median 20.4 +- 0.8 by share caught 20.4 tracked 19.0 feet 163
+== 2026
+R 1B caught 17 median 32.3 +- 1.1 by share caught 34.1 tracked 29.7 feet 119
+R 2B caught 81 median 8.7 +- 0.7 by share caught 9.9 tracked 6.7 feet 166
+L 1B caught 50 median 38.0 +- 0.4 by share caught 38.2 tracked 37.7 feet 138
+L 2B caught 55 median 20.1 +- 0.6 by share caught 20.1 tracked 19.0 feet 163

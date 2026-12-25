@@ -51,3 +51,11 @@ Expected: triples .133 (inside on both fours: 75 %), doubles 1.605, the rest as 
 | All the step's gates together | | 55 % |
 
 **Read, `g6` on 905 to 908** (never looked at before): every gate holds again: strikeouts -.20, homers 1.144, doubles 1.572, triples .144, grounders .267, bands within .02, lines -3, +3, -2 %. So `g6` is frozen and 489 to 496 are played.
+
+## After the architect's 507b to 507f (merged once `g6` had been read)
+Home plate at the ruled (126.0, 205.0), 2.375 from here on (`mlbg.py`). The second baseman against right-handers, checked on three years as asked (`out/liners.txt`): median 9.4, 10.7, 8.7 (pooled 9.4), by share caught 10.4, 11.3, 9.9 (10.5). So 10, not 11; the page says 6.3.
+**Expected of `g6` with that spot at 10** (written before tossing): dead centre and just past it to the pull side come toward MLB's (75 %); all grounders within .004 (65 %); no gate lost (65 %).
+**Read:** the gap by direction at 85+ mph, right-handers, 93 to 57 in 1,000 (`bydir.py`); all grounders +.005. At 11 it is 55 and +.008.
+
+## `g7`, the point for the joint build (written before playing): `g6` + second baseman at 10 against right-handers, `hot` .20 (pays the hits back), path points every .05 s (saves about 4 ms a game). Loose leagues 901 to 908 only: 489 to 496 are spent on `g6`
+Expected: every gate holds on both fours (65 %): grounders .268, strikeouts -.15, doubles 1.60, triples .138, homers 1.147, doubles by line on 507c's home -5, +5, -13 %.
