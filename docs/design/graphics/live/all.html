@@ -45,7 +45,7 @@ const at={};for(const[k]of KINDS)for(const x of['','_on'])at[k+x]=M.track(LIVE.p
 const now={swing:'plain',pitch:'six'};let side='swing',run='';
 const btn=(txt,on,f)=>{const b=document.createElement('button');b.textContent=txt;if(on!==null)b.setAttribute('aria-pressed',String(on));b.onclick=f;return b};
 function show(){const sticks=side==='pitch'&&now.pitch==='six';S.hide=sticks;six.hidden=!sticks;$('#labels').hidden=sticks;S.who=side==='swing'?now.swing:sticks?'plain':now.pitch==='plain'?'plain':now.pitch+run;
-  const w=now[side],p=LIVE.players[w];$('#say').textContent=side==='swing'?(p&&p.says?'Hitter made by the game: '+p.says+'. ':'')+'The stance has your yes. The new finish is waiting for your verdict.':(w==='plain'?'The plain pitcher has your yes, but the release changed since: the hand goes further through. ':w==='submarine'?'For show only: the engine can\'t throw from this low. ':sticks?'Tap a figure to see it on the body. ':'')+'The six pitchers are waiting for your verdict.';
+  const w=now[side],p=LIVE.players[w];$('#say').textContent=side==='swing'?(p&&p.says?'Hitter made by the game: '+p.says+'.':''):(w==='plain'?'The plain pitcher.':w==='submarine'?'For show only: the engine can\'t throw from this low. ':sticks?'Tap a figure to see it on the body. ':'');
   $('#extra').replaceChildren(...(side==='swing'?[btn('Alone',S.show==='one',()=>{S.show='one';show()}),btn('Beside the old one',S.show==='pair',()=>{S.show='pair';show()})]:[btn('Bases empty',!run,()=>{run='';show()}),btn('Runner on',!!run,()=>{run='_on';show()})]));
   $('#extra').style.visibility=side==='pitch'&&w==='plain'?'hidden':'visible';
   for(const b of document.querySelectorAll('[data-side]'))b.setAttribute('aria-pressed',String(b.dataset.side===side))}
