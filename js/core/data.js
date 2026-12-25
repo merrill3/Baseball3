@@ -73,6 +73,12 @@
     }
     return f[f.length - 1][1];
   }
+  // The nearest a park's fence comes to home plate anywhere: nearer than that, nothing has to look it up.
+  function fenceNearest(park) {
+    let r = Infinity;
+    for (const p of park && park.fence || FIELD.fence) if (p[1] < r) r = p[1];
+    return r;
+  }
   // The wall's height there: the standard 8 ft, or a park's (one height, or [spray, feet] points as the fence's).
   function wallAt(sp, park) {
     if (!park || park.wall === undefined) return FIELD.wall;
@@ -84,6 +90,7 @@
     FIELDERS: ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF'],
     polar: polar,
     fenceAt: fenceAt,
+    fenceNearest: fenceNearest,
     wallAt: wallAt,
     // Lineup positions with the designated hitter (pitchers don't bat).
     LINEUP_POS: ['C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF', 'DH'],

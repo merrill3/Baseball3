@@ -915,8 +915,7 @@
                        // the calibration's context) now play below the band: the league's 60 is the active players' average, and
                        // the depth that also plays is below it.
     dragRef: 140,      // ft/s (95 mph): the speed at which `lift` is the lift
-    lift: 0.002169,    // full backspin's lift per foot at dragRef ...
-    liftPow: 0.5,      // ... growing as (dragRef / speed) to this power as the ball slows
+    lift: 0.002169,    // full backspin's lift per foot at dragRef, growing as the square root of dragRef / speed as the ball slows
     // Its spin, from how the bat met it (507), in degrees. Backspin: the launch past u0, less a x the bat's own climb past 9. Sidespin: k x
     // the direction toward the pull side past `at`. Lift, turn and drag grow with them and level off at W; drag: what full spin adds to
     // the drag; sd: the ball's own draws of both (spinZ, cutZ).
@@ -952,7 +951,6 @@
     glove: 4.4,        // feet: a fielder gets a ball this far from where he stands (arm, glove, lean; Session 21: was 4)
     diveReach: 4,      // feet a dive (a diving stop or catch) reaches past the glove
     jumpReach: { reach: 10, from: 60 }, // feet: an infielder leaps this high for a ball in the air `from` ft or more from home (498)
-    fenceNear: 270,    // feet from home inside which no fence can be: the fence isn't looked up there (saves time only)
     wallReach: 10.5,   // feet: a leap at the wall
     // Parks (M2 step 2.1b, Session 31; Claude's defaults): a park's air density is exp(-k x (elevation - ref) / height) of the
     // standard park's (height: the air's scale height, density -3.6% a 1,000 ft; ref: the league's mean elevation, so the

@@ -111,20 +111,20 @@
     let next = every;
     const keep = () => pts.push([t, x, y, h, len(x, y)]);
     // A ball that came down short of the bases is fair or foul as it passes one.
-    const rule = () => { if (fair === null && land && pastBase(x, y)) { fair = inFair(x, y); decided = t; if (!fair) dead = true; } };
+    const rule = () => { if (pastBase(x, y)) { fair = inFair(x, y); decided = t; if (!fair) dead = true; } };
     const sideWall = () => land && fair && !inFair(x, y) && (Math.abs(x) - y) / Math.SQRT2 > B.foulRoom; // the stands beside the line
-    const near2 = B.fenceNear * B.fenceNear;
+    const near = B3.data.fenceNearest(park), near2 = near * near, limit = B.maxTime, dragRef = B.dragRef; // nearer than `near` no fence is looked up
     // In the air and bouncing.
-    while (t < B.maxTime) {
-      // The spin's lift and turn fade as the ball slows, less than the drag does (BALL.liftPow); after the first bounce they are gone.
-      const s = Math.sqrt(vr * vr + vh * vh), spun = land ? 0 : Math.pow(B.dragRef / Math.max(s, 20), B.liftPow), up = lift * spun;
+    while (t < limit) {
+      // The spin's lift and turn fade as the ball slows, as the square root of its speed; after the first bounce they are gone.
+      const s = Math.sqrt(vr * vr + vh * vh), spun = land ? 0 : Math.sqrt(dragRef / (s > 20 ? s : 20)), up = lift * spun;
       vr += (-drag * s * vr - up * s * vh) * dt; vh += (-drag * s * vh + up * s * vr - G) * dt;
       if (!wall && !land) { // the heading turns by d (its sine and cosine by hand: d is small)
         const d = turn * spun * s * dt, e = 1 - d * d / 2, q = sn * e + cs * d;
         psi += d; cs = cs * e - sn * d; sn = q;
       }
       x += vr * sn * dt; y += vr * cs * dt; h += vh * dt; t += dt;
-      if (!hr && !wall && y > 0 && x * x + y * y > near2 && (fair || (fair === null && inFair(x, y)))) { // no fence is nearer than fenceNear
+      if (!hr && !wall && y > 0 && x * x + y * y > near2 && (fair || (fair === null && inFair(x, y)))) {
         const r = len(x, y), dg = dirOf(x, y), fence = B3.data.fenceAt(dg, park);
         if (r >= fence) {
           if (h > B3.data.wallAt(dg, park) && !land) { hr = { t: t, h: h, x: x, y: y }; fair = true; decided = t; }
@@ -152,15 +152,14 @@
         vh = -vh * B.bounceUp; vr *= kept;
         if (vh < B.rolling) break; // it rolls from here
       }
-      rule();
-      if (dead) { keep(); break; }
+      if (land && fair === null) { rule(); if (dead) { keep(); break; } }
       if (t >= next - 1e-9) { keep(); next += every; }
     }
     if (!dead && !hr) {
       // Rolling: speed falls at rollDecel until it stops (or reaches the wall and dies there).
       const a = B.rollDecel, v0 = Math.abs(vr), sg = vr < 0 ? -1 : 1, x0 = x, y0 = y, t0 = t, tStop = v0 / a, sx = sg * Math.sin(psi), sy = sg * Math.cos(psi);
       const put = (u) => { const d = v0 * u - a * u * u / 2; x = x0 + d * sx; y = y0 + d * sy; t = t0 + u; };
-      const hits = () => (y > 0 && len(x, y) > B.fenceNear && len(x, y) > B3.data.fenceAt(dirOf(x, y), park) + 1e-6) || sideWall();
+      const hits = () => (y > 0 && len(x, y) > near && len(x, y) > B3.data.fenceAt(dirOf(x, y), park) + 1e-6) || sideWall();
       let u = 0, done = false;
       h = 0;
       while (!done) {
@@ -171,7 +170,7 @@
           for (let k = 0; k < 12; k++) { const m = (lo + hi) / 2; put(m); if (hits()) hi = m; else lo = m; }
           put(lo); wall = { t: t, h: 0 }; done = true;
         }
-        rule();
+        if (land && fair === null) rule();
         if (dead) done = true;
         if (!done) { keep(); next += every; }
       }
@@ -179,7 +178,7 @@
       if (!dead) stop = { t: t, r: len(x, y) };
       keep();
     }
-    return { park: park, pts: pts, land: land, hr: hr, wall: wall, stop: stop, fair: !!fair, short: short, decided: decided, every: every, v: v };
+    return { park: park, pts: pts, land: land, hr: hr, wall: wall, stop: stop, fair: !!fair, short: short, decided: decided, every: every, v: v, near: near };
   }
 
   // A park's air density against the standard park's (BALL.air: the density falls about 3.6% a 1,000 ft; k scales it to the
@@ -241,14 +240,14 @@
     return d <= g ? fd.at : lerp(fd.at, pt, (d - g) / d);
   }
 
-  // Feet a fielder is still short of a glove's reach from pt at time t (0 if he is there): a dive
-  // covers up to BALL.diveReach more.
   // How many of a path's points can be passed over before this fielder could have the ball, even diving and already at top speed: his
   // shortfall in seconds closes at most (1 + the ball's most speed / his) a second.
   function skip(fd, p, path, late) {
     const B = T().BALL, x = p[1] - fd.at[0], y = p[2] - fd.at[1], s = (Math.sqrt(x * x + y * y) - B.glove - B.diveReach) / fd.speed - Math.max(0, p[0] - fd.react - late);
     return s > 0 ? Math.floor(s / (path.every * (1 + path.v / fd.speed)) - 0.5) : 0; // the half: the points aren't quite evenly spaced (BALL.dt)
   }
+  // Feet a fielder is still short of a glove's reach from pt at time t (0 if he is there): a dive
+  // covers up to BALL.diveReach more.
   function diveGap(fd, pt, t) {
     return Math.max(0, dist(fd.at, pt) - T().BALL.glove - runDist(t - fd.react, fd.speed, 0));
   }
@@ -357,12 +356,15 @@
     fielder: function (pos, t, p) { this.put(this.fielders[pos], t, p); },
     ballAt: function (t, p, z) { this.put(this.ball, t, [p[0], p[1], z || 0]); },
     flight: function (path, until) {
-      let next = 0;
+      // About ten points a second are enough to draw, and always the last one, where a fielder has it.
+      let next = 0, last = null;
       for (const p of path.pts) {
         if (p[0] > until + 1e-9) break;
-        if (p[0] < next - 1e-9 && p !== path.pts[path.pts.length - 1]) continue;
+        last = p;
+        if (p[0] < next - 1e-9) continue;
         next += 0.1; this.put(this.ball, p[0], [p[1], p[2], p[3]]);
       }
+      if (last) this.put(this.ball, last[0], [last[1], last[2], last[3]]);
     },
     // The ball travels from its last point to p, arriving at time t (a throw or a carry).
     throwTo: function (t, p, z) { this.put(this.ball, t, [p[0], p[1], z || 4]); },
@@ -451,28 +453,40 @@
     return off <= 0 || (r * Math.sin(off * D2R) <= B.foulRoom && r <= 330);
   }
 
+  // The points of a path where a ball in the air can be caught at all, worked out once for the nine fielders: { k, p, o, i }, with o and i
+  // whether it is low enough for an outfielder's or the catcher's reach, and for an infielder's leap (BALL.jumpReach); at the wall both leap.
+  function catchable(path) {
+    const B = T().BALL, pts = path.pts, landT = path.land ? path.land.t : Infinity, out = [];
+    const J = B.jumpReach, top = Math.max(B.wallReach, B.reach, J.reach);
+    for (let k = 1; k < pts.length; k++) {
+      const p = pts[k], h = p[3], r = p[4];
+      if (p[0] > landT + 1e-9) break;
+      if (h > top) continue;
+      const fence = r > path.near - 6 ? fenceOf(path, p) : Infinity, wall = path.fair && r > fence - 6;
+      const o = h <= (wall ? B.wallReach : B.reach), i = h <= (wall ? B.wallReach : r >= J.from ? J.reach : B.reach);
+      if (!o && !i) continue;
+      if (r > fence + 1 && inFair(p[1], p[2])) continue; // over the wall
+      if (foulCatchable(p[1], p[2])) out.push({ k: k, p: p, o: o, i: i });
+    }
+    return out;
+  }
+
   // The fielder with the best chance at the ball before it lands: { fd, margin, k } or null.
   function bestCatch(path, D) {
-    const B = T().BALL;
-    const landT = path.land ? path.land.t : Infinity;
+    const B = T().BALL, can = catchable(path);
     let best = null;
     for (const pos in D) {
-      const fd = D[pos], inf = !OUTF[pos] && pos !== 'C';
-      let m = -Infinity, at = -1, first = -1;
-      for (let k = 1; k < path.pts.length; k++) {
-        const p = path.pts[k];
-        if (p[0] > landT + 1e-9) break;
-        const j = skip(fd, p, path, 0); if (j > 1) { k += j - 1; continue; }
-        const r = p[4];
-        const reach = path.fair && r > B.fenceNear - 6 && r > fenceOf(path, p) - 6 ? B.wallReach : inf && r >= B.jumpReach.from ? B.jumpReach.reach : B.reach;
-        if (p[3] > reach) continue;
-        if (r > B.fenceNear && inFair(p[1], p[2]) && r > fenceOf(path, p) + 1) continue; // over the wall
-        if (!foulCatchable(p[1], p[2])) continue;
-        const turn = inf ? B.inBack * Math.max(0, p[4] - len(fd.at[0], fd.at[1])) : 0; // an infielder going back turns and looks over the shoulder
-        const mk = p[0] - turn - reachT(fd, [p[1], p[2]]);
-        if (mk < 0 && diveGap(fd, [p[1], p[2]], p[0] - turn) > B.diveReach) continue; // out of reach, even diving
-        if (mk >= 0 && first < 0) first = k;
-        if (mk > m) { m = mk; at = k; }
+      const fd = D[pos], inf = !OUTF[pos] && pos !== 'C', deep = inf ? len(fd.at[0], fd.at[1]) : 0;
+      let m = -Infinity, at = -1, first = -1, from = 0;
+      for (const c of can) {
+        if (c.k < from || !(inf ? c.i : c.o)) continue;
+        const p = c.p, j = skip(fd, p, path, 0);
+        if (j > 1) { from = c.k + j; continue; }
+        const turn = inf ? B.inBack * Math.max(0, p[4] - deep) : 0; // an infielder going back turns and looks over the shoulder
+        const pt = [p[1], p[2]], mk = p[0] - turn - reachT(fd, pt);
+        if (mk < 0 && diveGap(fd, pt, p[0] - turn) > B.diveReach) continue; // out of reach, even diving
+        if (mk >= 0 && first < 0) first = c.k;
+        if (mk > m) { m = mk; at = c.k; }
       }
       if (at < 0) continue;
       const pref = (OUTF[pos] ? 0.3 : 0) - (pos === 'P' ? 0.4 : 0) - (pos === 'C' ? 0.2 : 0);
@@ -488,16 +502,16 @@
   // dove and missed, or tried to catch it, loses time (penalty).
   function firstToBall(path, D, penalty, minR) {
     const B = T().BALL;
-    const startT = path.land ? path.land.t : 0;
-    let best = null;
+    const startT = path.land ? path.land.t : 0, pts = path.pts;
+    let best = null, k0 = 1;
+    while (k0 < pts.length && (pts[k0][0] < startT - 1e-9 || (minR && pts[k0][4] < minR))) k0++; // the first point that counts
     for (const pos in D) {
       const fd = D[pos];
       const extra = penalty[pos] || 0;
-      for (let k = 1; k < path.pts.length; k++) {
-        const p = path.pts[k];
-        if (p[0] < startT - 1e-9 || p[3] > B.fieldHeight) continue;
-        if (minR && p[4] < minR) continue;
+      for (let k = k0; k < pts.length; k++) {
+        const p = pts[k];
         if (best && p[0] >= best.t) break;
+        if (p[3] > B.fieldHeight || (minR && p[4] < minR)) continue;
         const j = skip(fd, p, path, extra); if (j > 1) { k += j - 1; continue; }
         const need = reachT(fd, [p[1], p[2]]) + extra;
         if (need <= p[0]) {
@@ -527,11 +541,12 @@
   }
   // Knocked down: a hit, and everyone moves up a base.
   function knocked(g, c, D, off, S, path, fd, k) {
-    const p = path.pts[k];
+    const p = path.pts[k], at = [p[1], p[2]];
     S.flight(path, p[0]);
-    S.event(p[0], 'field', { pos: fd.pos });
+    fieldAt(S, fd, at, p[0]);
+    S.event(p[0], 'field', { pos: fd.pos, dive: reachT(fd, at) > p[0] });
     S.dir = dirOf(p[1], p[2]);
-    const play = errorPlay(g, c, D, off, S, fd, p[0] + 1, [p[1], p[2]], bbType(c.la), 1);
+    const play = errorPlay(g, c, D, off, S, fd, p[0] + 1, at, bbType(c.la), 1);
     play.code = '1B'; play.batter = 1;
     return play;
   }
