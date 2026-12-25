@@ -1,0 +1,4 @@
+MLB hitters 207 | average 0.2531 sd 0.0255 skill 0.0162 | on balls in play 0.2984 sd 0.0309 skill 0.0186 | average 5 25 50 75 95: 0.212 0.235 0.253 0.271 0.294
+today hitters 255 | average 0.2462 sd 0.0298 skill 0.0229 | on balls in play 0.2937 sd 0.0323 skill 0.0219 | average 5 25 50 75 95: 0.197 0.227 0.246 0.267 0.294
+g7 hitters 251 | average 0.2476 sd 0.0296 skill 0.0227 | on balls in play 0.2944 sd 0.0336 skill 0.0238 | average 5 25 50 75 95: 0.197 0.228 0.248 0.267 0.296
+q3 hitters 249 | average 0.2339 sd 0.0240 skill 0.0148 | on balls in play 0.2782 sd 0.0273 skill 0.0136 | average 5 25 50 75 95: 0.196 0.217 0.233 0.249 0.275

@@ -1,0 +1,13 @@
+caught balls 97817 | by distance: launch, spot less distance (median, balls), and how much a catch at 6 ft falls short of the ground by our flight
+220-250  20-25: +0.1 (97) 9 | 25-30: +0.4 (183) 7 | 30-36: +0.5 (413) 5 | 36-45: +0.6 (1411) 4 | 45-55: +0.7 (4493) 3
+250-280  12-16: -0.0 (359) 16 | 16-20: +0.1 (816) 12 | 20-25: +0.1 (1098) 9 | 25-30: +0.3 (1264) 7 | 30-36: +0.4 (1685) 5 | 36-45: +0.4 (3737) 4 | 45-55: +0.5 (5411) 3
+280-310  12-16: +0.1 (941) 16 | 16-20: +0.0 (2430) 12 | 20-25: +0.0 (2626) 9 | 25-30: +0.0 (2391) 7 | 30-36: +0.1 (2972) 5 | 36-45: +0.2 (5925) 4 | 45-55: +0.4 (3265) 3
+310-340  12-16: -0.0 (611) 16 | 16-20: -0.1 (2337) 12 | 20-25: -0.2 (3576) 9 | 25-30: -0.2 (3363) 6 | 30-36: -0.1 (4199) 5 | 36-45: +0.1 (6003) 4 | 45-55: +0.4 (944) 3
+340-370  12-16: -0.3 (109) 15 | 16-20: -0.2 (1093) 11 | 20-25: -0.3 (2942) 8 | 25-30: -0.3 (3378) 6 | 30-36: -0.2 (4368) 5 | 36-45: +0.0 (3403) 4 | 45-55: +0.3 (98) 3
+for each foot the catch falls short: -0.082 +- 0.004 (0: the distance is where it was caught; -1: where it would have landed)
+caught less landed (hits and homers), feet, same exit speed (2 mph), launch (2 degrees) and direction (10):
+  launch 10 to 16: +0.9 ft (83 cells)
+  launch 16 to 22: +11.1 ft (140 cells)
+  launch 22 to 28: -8.7 ft (93 cells)
+  launch 28 to 34: -13.7 ft (58 cells)
+  launch 34 to 40: -16.0 ft (17 cells)

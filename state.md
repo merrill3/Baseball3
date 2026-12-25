@@ -16085,3 +16085,123 @@ Told from our own field for 100 fair balls: MLB's balls give 4.56, `e3`'s 4.03 (
 2. **The spread between parks stays with 12c,** with the owner; the table above is its target. MLB's short porches also give homers that even parks can't.
 3. **Homers by side are judged against MLB's own balls through the same field,** within 15 %, with MLB's own numbers shown beside them. *That changes 510c's gate: a side that even MLB's balls can't reach in our parks is the parks' and not the contact's.* The season's homers and the whole curves don't move.
 4. **Doubles:** the same balls give 4.7 of MLB's 5.9, so the outfielders are the place to look, after the fences.
+
+## 512. The joint build, packet 1: one contact and one flight bring homers, doubles, triples and grounders to MLB's on unseen leagues; runs stay .05 short, the typical curve 2.3 x, and hitters' averages too low (Dec 25, 2026)
+*A cloud session on `claude/r24-04jb-1`. All of it on a copy; nothing in `js/` changed. Tools, arms and outputs: `tools/lib/audit/r24-04jb/` (`plan.md` has the numbers expected before each arm).*
+
+**Verdict: no single point holds every gate.** `arms/q3.json` is the best one. It holds homers, doubles, triples, hits on grounders, both 50+ gates, the miss, direction and pop-ups' speed, on leagues it had not seen too. **It misses on runs, the typical curve, three hitting curves, homers the other way, launch by height and part of the carry gate.** I did not bend homers or doubles to reach runs (you agreed). Whether it goes into `js/` with these misses is yours to rule.
+
+| Gate | MLB or range | 901-904 | 905-908 (once) | |
+|---|---|---|---|---|
+| Homers | 1.104-1.185 | 1.143 | 1.127 | in |
+| Doubles | 1.516-1.642 | 1.551 | 1.546 | in |
+| Triples | .1225-.1513 | .136 | .136 | in |
+| Hits on grounders | .2633-.2741 | .2685 | .2693 | in |
+| **Runs** | 4.35-4.54 | **4.33** | **4.30** | **out** |
+| 50 degrees and up: fair; all | 7.8-8.7; 9.8-10.8 | 7.97; 9.89 | 8.02; 9.90 | in |
+| Miss, most off by inch; by type | 2 points; .15/.1 | .9; in | .8; in | in |
+| Direction's gap | 2.5 | 1.92 | 1.90 | in |
+| **Launch by height, worst types** | 3 | **SL -3.5**, CH -3.0 | **FS -4.3, CH -3.1**, SL -2.9 | **out** |
+| **Homers for 100 at 20 to 35, by side** | our field with MLB's balls: 5.9 12.2 31.3 41.8 | **8.7** 11.6 29.8 41.7 | **8.5** 11.5 30.8 41.7 | **other side out**, three in |
+
+MLB's own homers by side: 7.5 10.8 31.2 42.5. Ours the other way are 47 % over what MLB's balls give in our parks, 16 % over MLB's own number.
+
+**Whole curves, 104 to 106** (x: how far off, in MLB's own year-to-year steps)
+| | today's game | `g7` | `p4` | **`q3`** | gate |
+|---|---|---|---|---|---|
+| **Typical** | 3.1 | 2.1 | 2.6 | **2.3** | 2.1: **out** |
+| Over 4 x | 27 | 12 | 16 | **12** | 12: in |
+| Pop-ups: exit speed | 7.3 | 4.0 | 13.1 | **3.8** | 4: in |
+| Exit speed x launch | 5.1 | 2.9 | 4.2 | 3.1 | |
+| Direction | 11.6 | 8.6 | 10.7 | 9.5 | |
+| Homers: direction | 4.3 | 4.6 | 2.6 | 2.1 | |
+| Doubles: direction | 12.7 | 2.8 | 4.9 | 3.2 | |
+| Extra-base power, pitchers | 1.7 | 1.4 | 3.8 | 1.8 | |
+| **Average, hitters** | 1.8 | 1.7 | 3.9 | **4.5** | 2.8: **out** |
+| **Hits on balls in play, hitters** | .7 | .8 | 1.9 | **2.4** | 1.7: **out** |
+| **Hits on balls in play, pitchers** | .8 | .8 | 1.6 | **1.9** | 1.8: **out** |
+
+All 66 are in `out/whole-q3.txt`. The other curves over 4 x: grounders' direction 13.0, direction, misses by height (SL, ST, CU, CH), singles' direction, launch by direction, pop-ups' direction 5.1, launch angle 4.8, sinkers' launch 4.1, doubles by speed and launch 4.0.
+
+**Where the missing runs and average are** (`split.py`, 104 to 106, innings 1 to 9; the parts add up exactly)
+| Cause | Runs a game | Points of average |
+|---|---|---|
+| Strikeouts | .00 | -.1 |
+| Walks and hit batters | +.05 | |
+| Caught fouls | +.01 | +.2 |
+| Share of grounders, liners, flies, pop-ups | +.03 | -1.4 |
+| Singles: grounders | -.04 | -2.5 |
+| Singles: liners | +.01 | +.2 |
+| **Singles: flies and pop-ups** | **-.10** | **-4.2** |
+| **Homers on like launch** | **-.16** | **-3.1** |
+| Doubles and triples | -.02 | -.7 |
+| Double plays (ours .57 a team and game, MLB .74) | +.07 | |
+| Same events, other runs | -.02 | |
+| **All** | **-.16** | **-11.5** |
+
+- **Measured:** strikeouts and running cost nothing. The gap is flies: 4.3 singles for 100 against MLB's 6.2, and too few homers for how many flies we hit (26.2 % of fair balls, MLB 24.2). Too few double plays hide another .07.
+- **This build's:** singles on flies. The outfielders' refit won back a third of all the missing singles (-.19 to -.13 runs), but on flies only .4 of the 2.3 for 100 that were missing.
+- **Probably the later steps' (inferred, not tested):** homers on like launch. Our hard balls leave at the wrong angles: 100 mph and up is 34 % of balls at 10 to 20 degrees (MLB 38) and 17 % at 40 to 50 (MLB 10). That is where the bat meets the ball: aim, and swings by height.
+
+## What was found
+1. **Pop-ups' speed:** one loss curve for all types, growing with how far off center the ball is met and easing for faster bats. Past 70 degrees 79 mph (MLB 82; `p3` 60). `over` and `near.loss`, 8 numbers, are gone. **Cost:** cutters leave 1.7 mph too hard and curves 1.2 too soft against the average.
+2. **Your idea on glancing balls is half wrong.** Less grip gives soft fouls MLB's speed, but turns *more* balls past 70 degrees (11.3 to 13.3 %; MLB about 10), and 10 to 20 degrees doesn't move. I mended the speed curve alone.
+3. **A caught ball's distance is where it was caught.** This reverses 510b. On 97,817 caught balls, each foot the catch falls short of the ground moves the distance -.08 (where caught: 0; where it would have landed: -1). *A plain pairing of caught and not caught balls (same speed, launch, direction) can't settle it:* it runs from +11 ft at 16 to 22 degrees to -16 at 34 to 40, because which balls get caught depends on where they land.
+4. **The drag power, both ways:** outs read at the ground .26, read 5 ft up .10; the miss on the cells is 3.7 against 4.3 ft. So the ground reading fits a little *better*, and only point 3 speaks for 5 ft. With outs 5 ft up a power of 0 fits as well as .1, so I dropped the number.
+5. **Carry, five sides, other line to pull line:** ours less MLB +.7, -1.5, -1.1, +.7, -2.6 ft: **three of five outside 1 ft.** A mile an hour: -.13 -.13 +.11 **+.39** +.22. Spread by speed 11.2 12.7 14.5 15.8 (MLB 11.3 12.2 13.6 15.5).
+6. **The fences** went in as you ruled: MLB's own balls give 4.52 homers for 100 (MLB 4.53).
+7. **Why grounders fell to .224:** MLB's recorded grounders gave .234 in `p4`'s flight and .225 in this one, and always about .02 under our own contact's. The infield is aimed by our own balls.
+8. **`whole.py` counts a runner who steals during a plate appearance on two bases** (pandas' `first` skips blanks). MLB then reads 4.78 runs for 4.25. It touches its two run curves, MLB's and ours alike; no gate hangs on them. I left your file alone.
+
+**Shown, not gates:** strikeouts 22.3 and 22.4 % (level with `r11`: -.04). Fouls 51.8 % of contact (MLB 50.8), caught fouls 3.95 (3.5). Hits by kind 261 605 89 5 (MLB 263 621 124 18). Doubles for 1,000 by line 19.9 28.9 7.3 (23.3 27.4 8.5). Hard flies pulled 36.0 (35 to 39). Balls under 60 mph 3.8 %. **Game time 59 to 62 ms against 34 to 35 for today's game:** 1.7 times as long.
+
+**Numbers in and out:** the arm and its levers are in `arms/q3.json`; `lever04jb.py` adds `BALL.liftPow`, `BALL.dragSd`, `BALL.fence`, `SWING.hit.edge` and `SWING.hit.off`. With them off, season 901 is the same ball for ball.
+
+## Claude's defaults
+- **Scope-shaping: outfielders stand 6 ft deeper than MLB's measured spots,** and read .2 s slower than `p4`'s. It fits MLB's hits on MLB's own balls; the likelier fault is how they run in, which I did not look for.
+- **The outfielders' refit was fitted after `q2` showed its misses.** 901 to 904 were seen three times (`q1` to `q3`), 104 to 106 twice; only 905 to 908 are unseen.
+- Outs read 5 ft up; drag power 0; the bend held near its published 6.5 to 8 degrees; five-side carry gate.
+- One contact refit, aimed past `q1`'s misses (fouls, 50+, exit speed), nothing at homers.
+- Corner outfielders 1 degree toward center; `hot` .285, `onRun` .0165; `dareBat3` -.17 for triples.
+- `q0` never played (its first run was cut off).
+
+## What isn't verified
+- The ratings' worth on this arm; the big test; seasons 489 to 496.
+- Doubles by line's cause; "by speed" fielding gates (the MLB grounder table was not rebuilt here).
+- Direction by thirds of the plate and fouls by exit speed on `q3`.
+- That aim and swings by height will bring the homers' part back.
+
+**Tests** (the game itself is unchanged): `test.js` all 359 passed, `gametest.js 1000 7` all checks passed, `boot-check.js` passed.
+
+**Prompt for the next session (packet 2, once you have ruled):** "Read `CLAUDE.md`, `state.md` 512 and the architect's ruling under it, then `docs/overhaul/r24/04jb-joint.md`. Build `tools/lib/audit/r24-04jb/arms/q3.json` into `js/` on a new branch from the architect's: port the levers of `lever15e.py`, `lever15f.py` and `lever04jb.py` as real code, set the arm's numbers in `tune.js`, move the parks' fences, and take out what they replace (`over`, `near.loss`). First show that season 901 in `js/` is the copy's `q3` ball for ball. Then look at game time (1.7 times today's) and at how outfielders run in on short flies. Run every test, push to your branch only, and report 513."
+
+### 512a. The architect on 512: `q3` goes into the game, with its misses named; the singles get their own small step (Dec 25, 2026)
+*Checked: no `js/` change. I rebuilt `q3` here and replayed 104 to 106: the same whole-curve score (2.3; 39; 12). New: `r24arch/airsplit.py` (our balls against our fielders), `hitspread.py`, results in `out/`.*
+🚩 **By 510c's letter `q3` fails:** runs 4.33 and 4.30 (4.35 needed), typical x 2.3 (2.1), three hitting curves worse than today's game by more than 1 x, game time 1.7 x (never 1.5). **I send it on all the same** (Claude's default), because:
+1. **It beats today's game on whole curves:** typical 2.3 x against 3.1, 12 curves over 4 x against 27. The fallback `g7` scores 2.1 on curves but is far from q3 on direction, and never held the season's totals.
+2. **The three failing curves have one cause, and it is a level.** Hitters' averages (400 plate appearances and up):
+
+| | MLB | Today's game | `g7` | `q3` |
+|---|---|---|---|---|
+| Average | .253 | .246 | .248 | **.234** |
+| Spread left after luck | .0162 | .0229 | .0227 | **.0148** |
+| On balls in play: average; spread left | .298; .0186 | .294; .0219 | .294; .0238 | .278; .0136 |
+
+   *Today's game was better on this curve by its level alone: it spreads hitters 40 % too far. `q3`'s hitters are a little too alike on balls in play.*
+3. **The missing singles are split between balls and fielders.** Balls hit 20 degrees up, for 100 fair balls:
+
+| | MLB | MLB's hitters on our balls | Ours |
+|---|---|---|---|
+| Singles | 2.94 | 2.44 | 2.07 |
+| Doubles | 2.39 | 2.20 | 2.15 |
+| Homers | 4.37 | 4.36 | 4.28 |
+
+   **Homers are right:** 512's "too few homers for our flies" is flies we have too many of, not homers we lack. Of the .87 singles, .50 are our balls (flies too seldom soft, too many at 35 to 50 degrees: aim, 4b10; swings by height, 4b20b) and **.37 are the fielders'**, who are the next small step.
+
+**Other rulings** (Claude's defaults)
+- **Double plays are 23 % short** (.57 a team and game, MLB .74) and were in today's game too (.59). They hide .07 runs. *Nobody owned this.* It joins the fielders' step.
+- **Outfielders 6 ft deeper than MLB's and slower to read** is a patch for something else. The fielders' step looks for the cause and takes the patch out if it can.
+- **Launch by height, and homers the other way** (8.5 for 100, MLB 7.5): open, with 4b10 and 4b20b. **Drag power 0 and outs read where caught:** accepted; 510b's lead 1 is withdrawn.
+- **Half my glancing-ball idea was wrong** (the turn). MLB's soft low fouls stay unexplained: a named gap.
+- **`whole.py` counted a runner who stole on two bases:** mended; the two run curves read .8 and .9 x for `q3`.
+- **512's prompt is split in two,** so neither is overloaded: `04jb-port.md` (513, the only build in `js/`) and `04jb-field.md` (514, measured on the copy beside it). The first season review waits for both.

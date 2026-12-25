@@ -1,0 +1,26 @@
+q3 901-904 | K in pairs -0.04 (0.05) | hr 1.1425 doubles 1.5506 triples 0.1357 | hits on grounders 0.2685 | runs 4.33 avg 0.2335 walks 8.63 | K 22.32
+   50+: all in play 9.8852, fair 7.9692, caught fouls 3.95 % (MLB 3.5) | balls in play a season 124395 | fair at 20 to 35 19.8 % (21.0)
+   homers for 100 at 20 to 35, other side, center, pull 15 to 25, past 25 (MLB 7.5 10.8 31.2 42.5): 8.7 11.6 29.8 41.7 | all 4.64 for 100 fair
+q3:901-904 blur 0.5
+  all hit                0.1   1.7   7.3  14.5  21.8  25.7  21.8   6.8   0.2
+     less MLB           -0.0   0.4  -0.5   0.1  -0.9   0.8   0.8  -0.7  -0.0
+  in play                2.2   8.1  27.0  60.3  78.8  58.6  22.3   5.9   1.5
+  most off, one inch: 0.9 (gate 2)
+  middle, spread by type, MLB / ours: FF 1.31 1.18 / 1.27 1.17 | SI 0.36 1.41 / 0.42 1.41 | FC 0.56 1.39 / 0.55 1.40 | SL 0.14 1.40 / 0.14 1.42 | ST 0.35 1.39 / 0.31 1.41 | CU -0.35 1.36 / -0.22 1.41 | CH -0.04 1.37 / -0.07 1.38 | FS -0.21 1.38 / -0.20 1.38
+MLB    10.41 |  4.79 |  0.00 | 88.39 | 39.6 | 1.56 | 43.9 | 25.28, 0.00 | 50.83, 0.00; 50.5 50.6 51.3
+q3      9.89 |  4.01 |  4.90 | 89.41 | 40.6 | 1.90 | 43.1 | 24.95, 1.21 | 51.76, 2.71; 50.7 50.8 53.3
+launch a foot (within 3)    MLB     9.8   12.5   10.4   11.6    9.1    6.8    9.4    8.7
+                            q3     11.2   13.3   12.0    8.1    7.0    6.3    6.4    6.7
+exit less the average       MLB   +2.24  +0.70  -0.63  -1.10  -2.80  -0.85  -2.44  -1.80
+                            q3    +1.06  +0.78  +1.10  -0.27  -1.79  -2.17  -1.65  -1.48
+  SL MLB    6.9   10.4   15.2   18.7   21.6   21.5 
+  SL q3     6.6    8.8   10.8   13.4*  15.5*  17.3 
+  CU MLB    5.5    7.1    9.2   12.0   10.3   15.9 
+  CU q3     6.3    7.2    9.3   11.4   11.6   18.4 
+  CH MLB    6.7    9.1   12.9   15.3   16.5   16.2 
+  CH q3     4.5    5.6    7.0*   8.2*   9.5*  12.7 
+launch at the 10 25 50 75 90th by type and height, average gap in degrees (weighted by MLB's balls):
+  q3     2.0   1.6   1.7   2.3   3.1  worst cell of 1,500+ MLB balls: CH 2.9 ft, -11 at the 90th
+q3 901-904 | gap 1.92 (gate 2.5), weighed by balls 1.78 | 95+ at 20 to 40 pulled 15+ 36.0 (35 to 39), other 23.6 (21.2)
+   gap of each band [2.  2.1 2.1 1.9 2.1 1.5 1.  2.6]
+   under 60, launch under 10 -25/-7/14/30/39 (2.2%) | 10 to 40 -32/-17/3/24/36 (1.0%) | 40+ -38/-26/-6/17/33 (0.6%)

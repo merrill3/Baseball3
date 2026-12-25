@@ -1,0 +1,27 @@
+q1 901-904 | K in pairs +0.22 (0.05) | hr 1.0668 OUT doubles 1.5593 triples 0.1135 OUT | hits on grounders 0.2602 OUT | runs 4.10 avg 0.2273 walks 8.65 | K 22.57
+   50+: all in play 9.5812 OUT, fair 7.7667 OUT, caught fouls 3.91 % (MLB 3.5) | balls in play a season 122858 | fair at 20 to 35 19.9 % (21.0)
+   homers for 100 at 20 to 35, other side, center, pull 15 to 25, past 25 (MLB 7.5 10.8 31.2 42.5): 8.3 10.6 28.8 39.6 | all 4.39 for 100 fair
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/232651432493/scratchpad/c2/js/core/ball.js'
+q1:901-904 blur 0.5
+  all hit                0.1   1.7   7.5  14.6  21.7  25.6  21.8   6.8   0.3
+     less MLB           -0.0   0.3  -0.3   0.2  -0.9   0.7   0.7  -0.7  -0.0
+  in play                2.3   7.5  26.2  60.3  79.1  58.5  21.9   5.7   1.2
+  most off, one inch: 0.9 (gate 2)
+  middle, spread by type, MLB / ours: FF 1.31 1.18 / 1.27 1.17 | SI 0.36 1.41 / 0.42 1.41 | FC 0.56 1.39 / 0.54 1.40 | SL 0.14 1.40 / 0.13 1.42 | ST 0.35 1.39 / 0.30 1.42 | CU -0.35 1.36 / -0.22 1.41 | CH -0.04 1.37 / -0.08 1.38 | FS -0.21 1.38 / -0.21 1.38
+MLB    10.41 |  4.79 |  0.00 | 88.39 | 39.6 | 1.56 | 43.9 | 25.28, 0.00 | 50.83, 0.00; 50.5 50.6 51.3
+q1      9.58 |  4.18 |  4.79 | 89.01 | 39.0 | 1.62 | 43.1 | 25.15, 1.25 | 51.93, 2.90; 51.0 51.1 53.4
+launch a foot (within 3)    MLB     9.8   12.5   10.4   11.6    9.1    6.8    9.4    8.7
+                            q1     10.9   12.3   11.6    8.4    6.5    6.1    6.4    4.8
+exit less the average       MLB   +2.24  +0.70  -0.63  -1.10  -2.80  -0.85  -2.44  -1.80
+                            q1    +1.13  +0.77  +1.07  -0.27  -1.87  -2.30  -1.56  -1.62
+  SL MLB    6.9   10.4   15.2   18.7   21.6   21.5 
+  SL q1     6.1    8.4   11.1   12.7*  14.2*  15.8*
+  CU MLB    5.5    7.1    9.2   12.0   10.3   15.9 
+  CU q1     5.8    7.2    8.7   10.7   11.6   11.9 
+  CH MLB    6.7    9.1   12.9   15.3   16.5   16.2 
+  CH q1     4.3    5.6    6.9*   7.9*   9.5*  11.7 
+launch at the 10 25 50 75 90th by type and height, average gap in degrees (weighted by MLB's balls):
+  q1     2.0   1.5   1.8   2.2   3.2  worst cell of 1,500+ MLB balls: CH 2.5 ft, -11 at the 90th
+q1 901-904 | gap 1.94 (gate 2.5), weighed by balls 1.80 | 95+ at 20 to 40 pulled 15+ 36.0 (35 to 39), other 23.3 (21.2)
+   gap of each band [2.2 2.  2.1 1.9 2.  1.4 1.2 2.7]
+   under 60, launch under 10 -24/-7/14/30/39 (2.4%) | 10 to 40 -31/-17/4/24/35 (1.0%) | 40+ -36/-24/-5/18/33 (0.6%)

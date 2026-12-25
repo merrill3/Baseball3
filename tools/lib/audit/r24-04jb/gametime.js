@@ -1,0 +1,4 @@
+// Milliseconds a game.   node gametime.js COPY ARM.json|none GAMES
+'use strict'; const fs = require('fs'), path = require('path'), [copy, arm, n] = process.argv.slice(2), at = f => require(path.resolve(copy, 'tools', f));
+const B3 = at('lib/load').loadCore(), { ratedPair } = at('lib/testteams'), L = arm === 'none' ? {} : JSON.parse(fs.readFileSync(arm, 'utf8')); for (const k in L) { const p = k.split('.'), last = p.pop(); let o = B3.tune; for (const x of p) o = o[x]; o[last] = L[k]; }
+const play = i => B3.game.sim(Object.assign(ratedPair(B3.rng.create('teams:7:' + i)), { rng: B3.rng.create('7:' + i) })); for (let i = 0; i < 30; i++) play(i); const t = Date.now(); for (let i = 0; i < n; i++) play(i); console.log(path.basename(path.resolve(copy)), path.basename(arm), ((Date.now() - t) / n).toFixed(1), 'ms a game');

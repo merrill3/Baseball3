@@ -1,0 +1,6 @@
+// The direction off the bat of balls that must come down at a given one, in an arm's flight: a balls file for toss04jb.js.   node mballs.js COPY ARM.json IN.f32 (ev la pull aa L) OUT.f32
+'use strict'; const fs = require('fs'), path = require('path'), [copy, arm, inn, out] = process.argv.slice(2), { loadCore } = require(path.resolve(copy, 'tools/lib/load.js')), B3 = loadCore(), J = JSON.parse(fs.readFileSync(arm));
+for (const k in J) { const p = k.split('.'), l = p.pop(); let o = B3.tune; for (const x of p) o = o[x]; o[l] = J[k]; }
+B3.data.fenceAt = () => 1e6; const D = 180 / Math.PI, b = fs.readFileSync(inn), X = new Float32Array(b.buffer, b.byteOffset, b.length / 4), n = X.length / 5, O = new Float32Array(4 * n), A = new Float32Array(n);
+for (let i = 0; i < n; i++) { const [ev, la, p, aa, L] = X.subarray(5 * i, 5 * i + 5); let s = p; if (la > 4) for (let k = 0; k < 4; k++) { const q = B3.ball.flight({ ev, la, sp: L ? s : -s, pull: s, L, aa, spinZ: 0, cutZ: 0, dragZ: 0, airZ: 0 }).land; s += 0.7 * (p - Math.atan2(q.x, q.y) * D * (L ? 1 : -1)); } O.set([Math.round(ev * 10) / 10, Math.round(la * 10) / 10, Math.round((L ? s : -s) * 10) / 10, L], 4 * i); A[i] = aa; }
+fs.writeFileSync(out, Buffer.from(O.buffer)); fs.writeFileSync(out + '.aa', Buffer.from(A.buffer));
