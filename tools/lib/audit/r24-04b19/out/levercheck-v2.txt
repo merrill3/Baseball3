@@ -1,0 +1,21 @@
+as fitted: bat, misses, exit speed, launch summed 280357.3 843.0 189820.1 15936.5
+SWING.twoStrike [0.6955,1] moves -1333.0 0.0 -841.8 0.0 
+TYPE.FC.lift -6.54 moves 0.0 0.0 0.0 96.4 
+TYPE.ST.lift -3.95 moves 0.0 0.0 0.0 -151.0 
+TYPE.CU.lift -7.33 moves 0.0 0.0 0.0 -354.7 
+TYPE.CH.lift -12.14 moves 0.0 0.0 0.0 -390.6 
+TYPE.FS.lift -13.6 moves 0.0 0.0 0.0 -414.0 
+TYPE.SI.lift -12.82 moves 0.0 0.0 0.0 85.2 
+SWING.lateLoss 0.6 moves 0.0 0.0 -115.6 0.0 
+SWING.offLoss 0.3939 moves 0.0 0.0 608.8 0.0 
+SWING.offPow 3.1128 moves 0.0 0.0 1789.5 0.0 
+SWING.bar.loss 0.1634 moves 0.0 0.0 -3246.5 0.0 
+SWING.bar.pow 1.6979 moves 0.0 0.0 68.7 0.0 
+SWING.timeLoss 0.1506 moves 0.0 0.0 -348.2 0.0 
+SWING.batSd 3.8 moves -388.9 0.0 -485.4 -76.2 
+SWING.slow null moves 6308.1 0.0 2531.1 1412.1 
+SWING.chaseOff 1.9 moves 0.0 0.0 -418.5 0.0 
+SWING.bar.perMs 0.18 moves 0.0 0.0 -3088.4 0.0 
+SWING.bar.perFt 11 moves 0.0 0.0 864.2 0.0 
+SWING.effortBar 0.2 moves 0.0 0.0 1360.6 0.0 
+SWING.evSd 2.5 moves 0.0 0.0 -25.6 0.0 

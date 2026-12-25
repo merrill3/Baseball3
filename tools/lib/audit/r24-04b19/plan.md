@@ -54,3 +54,20 @@ Pitch lines, misses, fouls, uppercut and gap: as `u1` (no lever touches whether 
 - **The second setting (`arms/v2.json`):** the same slow swings; the losses refitted with soft and hard shares by launch in the fit, homers a little lower, and launch by type set by hand (curves +1.0 degrees, change-ups +1.4, splitters +1.5, sweepers +.5, cutters -.4, sinkers -.3).
 
 **Expected on 104 to 106:** slow swings as before; exit speed 88.1 to 88.2, 95+ 37.8, 110+ 1.8; homers 1.17, BABIP .290, doubles 1.59, grounders .281, liners .645, flies .243; soft grounders' share (10.0 in MLB) 9.7; homers by type four-seamers 6.04, curves 4.0, change-ups 2.92, splitters 2.64; four-seamers' ground balls 34.9, change-ups' 48.0. Pitch lines out: 6 to 8. Odds every gate holds: 55 %.
+
+## 6. The second setting on 104 to 106, and what I expect on 481 to 488 (written before they are played)
+Every gate holds; 7 pitch lines out, 33 of 114 checkpoints (`u1` 36). `v2` is frozen (`arms/v2.json`).
+
+| | Gate | `u1`, 104-106 | `v2`, 104-106 | Expected, 481-488 |
+|---|---|---|---|---|
+| Flies' hits | 239 on | 242.6 | 239.9 | 239.8 |
+| Grounders; liners | to 285; 633 to 653 | 279; 643 | 281; 644 | 281; 641 |
+| Pop-ups; choppers | 4 on; to 170 | 5; 154 | 5; 160 | 5; 158 |
+| BABIP | .287 to .295 | .2897 | .2901 | .2915 |
+| Doubles; triples | 1.538 to 1.618; .117 to .157 | 1.588; .137 | 1.595; .140 | 1.595; .140 |
+| Homers; runs | 1.10 to 1.18; 4.35 to 4.55 | 1.174; 4.49 | 1.170; 4.48 | 1.135; 4.43 |
+| Misses, one SD of Swing Path; gap up less down | 2.1 to 2.9; 8 to 11 | 2.19; 10.0 | `out/read-v2-104-106.txt` | 2.25; 9.8 |
+| Pitch lines out of 490 | 8 | 6 | 7 | 5 to 9 |
+
+- **Flies are the likeliest to fail:** `u1` had .2393 on 473 to 480. The drop from .2426 is 1.3 errors of a difference (2.0 in 1,000), and the balls' own speed, launch and side say 0 (`out/flies-u1-v2.txt`), so I take it as mostly chance. Odds flies hold: 65 %; pitch lines 70 %; every gate: 45 %.
+- Slow swings can't be read from these seasons (the recorder writes bat speed only for balls that are met); they are read from the 104 to 106 caches.

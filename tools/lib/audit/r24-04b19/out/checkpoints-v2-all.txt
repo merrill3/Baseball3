@@ -1,0 +1,116 @@
+33 of 114 checkpoints out (before: 36); an MLB season read against the other two: [2, 5, 6]
+                                                    MLB     ours  allowed      x   before
+grounders pushed 15+ deg, %                       17.06    29.05     0.82   14.5     14.0
+grounders pulled 15+ deg, %                       59.75    34.74     1.79  -14.0    -13.6
+misses, offspeed high, %                          18.91    37.01     2.36    7.7      7.7
+flies 25 to 50, 0 to 75 mph, hits %               46.73    35.31     2.19   -5.2     -5.1
+misses, breaking balls middle, %                  16.22    22.59     1.47    4.3      4.2
+misses, fastballs low, %                          20.63    23.71     0.75    4.1      4.1
+hits at -20 to 0, %                               19.53    22.65     0.82    3.8      3.2
+grounders under 10, 75 to 90 mph, hits %          16.31    19.24     0.87    3.4      3.6
+misses, breaking balls high, %                    26.11    33.47     2.27    3.2      3.2
+grounders under 10, 0 to 75 mph, % of balls        9.97     9.09     0.30   -3.0     -0.4
+flies 25 to 50, 75 to 90 mph, hits %               6.34     8.38     0.81    2.5      2.4
+liners 10 to 25, 90 to 100 mph, % of balls         6.83     8.01     0.50    2.4      2.6
+flies pulled 15+ deg, %                           28.67    34.08     2.31    2.3      2.3
+liners 10 to 25, 90 to 100 mph, hits %            55.85    60.78     2.12    2.3      2.3
+hits at 50 to 91, %                                1.54     0.54     0.44   -2.3     -2.3
+balls at 35 to 50, %                              11.17    12.12     0.45    2.1      2.3
+balls at -20 to 0, %                              18.83    17.69     0.57   -2.0     -2.1
+chases, pitcher even, %                           25.27    23.48     0.91   -2.0     -2.0
+balls at 25 to 35, %                              12.61    11.80     0.43   -1.9     -1.7
+misses, offspeed middle, %                        18.41    20.18     1.03    1.7      1.7
+grounders under 10, 90 to 100 mph, hits %         30.31    32.75     1.44    1.7      1.9
+pitchers, walks %, 90th                            9.93    11.62     1.05    1.6      1.5
+hits at 35 to 50, %                               11.67     9.88     1.23   -1.5     -1.3
+pitchers, strikeouts %, 10th                      16.64    15.18     1.05   -1.4     -1.4
+hits at -91 to -20, %                             13.23    16.05     2.08    1.4      1.3
+misses, four-seamers 0 to 92 mph, %               17.17    18.23     0.80    1.3      1.5
+flies 25 to 50, 100 to 130 mph, hits %            63.79    58.74     3.98   -1.3     -1.5
+chases, pitcher ahead, %                          33.13    31.93     0.99   -1.2     -1.3
+balls at -91 to -20, %                            11.09    11.64     0.48    1.1      0.5
+liners 10 to 25, 0 to 75 mph, hits %              50.77    47.43     2.93   -1.1     -1.9
+hitters, homers %, 90th                            5.02     4.58     0.39   -1.1     -1.0
+grounders under 10, 90 to 100 mph, % of balls     12.21    12.84     0.56    1.1      0.4
+ball, launch, 75th                                31.33    32.93     1.56    1.0      1.0
+swing, bat speed less own usual, 1th             -15.83   -15.37     0.48    1.0     14.6
+grounders under 10, 100 to 130 mph, hits %        45.50    46.79     1.36    1.0      0.4
+hitters, strikeouts %, 90th                       28.41    30.70     2.42    0.9      0.8
+misses, four-seamers 95 to 98 mph, %              23.65    24.79     1.24    0.9      0.9
+flies 25 to 50, 75 to 90 mph, % of balls           7.20     7.76     0.61    0.9      0.6
+hitters, hits %, 10th                             19.20    18.22     1.08   -0.9     -1.3
+chases, pitcher behind, %                         23.63    21.57     2.30   -0.9     -0.9
+swing, bat speed less own usual, 10th             -6.80    -7.07     0.30   -0.9      6.3
+misses, breaking balls low, %                     47.30    46.12     1.42   -0.8     -0.9
+liners 10 to 25, 0 to 75 mph, % of balls           2.05     1.78     0.32   -0.8     -0.2
+liners 10 to 25, 100 to 130 mph, hits %           71.33    68.62     3.29   -0.8     -0.7
+misses, four-seamers 92 to 95 mph, %              20.46    21.38     1.14    0.8      0.9
+misses, four-seamers 98 to 110 mph, %             27.71    29.58     2.32    0.8      1.1
+flies 25 to 50, 90 to 100 mph, % of balls          8.75     8.50     0.33   -0.7      0.1
+pitchers, walks %, 50th                            7.46     7.97     0.71    0.7      0.7
+liners 10 to 25, 75 to 90 mph, % of balls          4.99     4.78     0.30   -0.7     -0.2
+pitch, four-seamers mph, 1th                      88.37    86.53     2.65   -0.7     -0.7
+swing, bat speed less own usual, 90th              4.77     4.97     0.30    0.7      0.4
+ball, launch, 25th                                -4.67    -3.67     1.56    0.6      0.8
+hitters, hits %, 90th                             25.50    25.98     0.76    0.6      0.7
+hits at 0 to 10, %                                46.96    45.83     1.95   -0.6     -1.0
+ball, launch, 10th                               -22.33   -23.23     1.56   -0.6     -0.2
+ball, launch, 90th                                50.33    51.23     1.56    0.6      0.5
+grounders under 10, 75 to 90 mph, % of balls      11.35    11.88     0.92    0.6      0.2
+games: 4 to 5 runs, %                             23.37    24.27     1.62    0.6      0.7
+hitters, hits %, 50th                             22.41    22.00     0.75   -0.6     -0.7
+liners 10 to 25, 100 to 130 mph, % of balls        8.14     7.48     1.19   -0.5     -0.9
+balls at 50 to 91, %                              10.40    10.74     0.61    0.5      0.4
+pitch, four-seamers mph, 99th                    100.30    98.73     3.01   -0.5     -0.6
+flies 25 to 50, 0 to 75 mph, % of balls            2.79     2.63     0.30   -0.5     -0.0
+misses, fastballs middle, %                       13.67    13.32     0.70   -0.5     -0.6
+pitch, four-seamers mph, 90th                     97.67    96.33     2.93   -0.5     -0.5
+grounders under 10, 100 to 130 mph, % of balls    10.28     9.49     1.77   -0.4     -0.6
+grounders under 10, 0 to 75 mph, hits %           14.43    14.79     0.93    0.4      0.1
+games: 13+ strikeouts, %                           9.00     8.43     1.48   -0.4     -0.2
+pitchers, walks %, 10th                            5.28     5.06     0.56   -0.4     -0.4
+hitters, homers %, 50th                            3.11     2.99     0.34   -0.4     -0.5
+pitchers, hits %, 10th                            18.83    19.28     1.20    0.4      0.4
+misses, offspeed low, %                           42.76    43.24     1.28    0.4      0.3
+ball, exit speed, 25th                            80.10    81.00     2.40    0.4      0.1
+swing, bat speed, 99th                            82.93    82.07     2.49   -0.3     -0.4
+pitch, four-seamers mph, 10th                     91.37    90.47     2.74   -0.3     -0.4
+swings in the zone, pitcher even, %               59.32    58.74     1.78   -0.3     -0.3
+hitters, homers %, 10th                            1.52     1.67     0.48    0.3      0.2
+pitchers, homers %, 90th                           4.34     4.22     0.39   -0.3     -0.4
+hitters, strikeouts %, 10th                       14.08    14.61     1.85    0.3      0.3
+pitchers, homers %, 10th                           1.97     1.88     0.30   -0.3     -0.0
+flies 25 to 50, 90 to 100 mph, hits %             13.44    14.09     2.31    0.3      0.4
+swings in the zone, pitcher ahead, %              80.40    79.79     2.41   -0.3     -0.2
+swing, bat speed, 1th                             54.87    55.27     1.65    0.2      3.6
+swings in the zone, pitcher full, %               88.37    89.01     2.65    0.2      0.2
+hitters, walks %, 50th                             8.18     8.54     1.68    0.2      0.3
+liners 10 to 25, 75 to 90 mph, hits %             69.69    70.11     2.09    0.2     -0.0
+ball, exit speed, 99th                           110.80   111.47     3.32    0.2      0.5
+hitters, walks %, 10th                             4.98     5.13     0.75    0.2      0.4
+pitchers, hits %, 50th                            22.18    22.35     0.87    0.2      0.1
+ball, exit speed, 1th                             38.03    39.10     5.55    0.2     -0.7
+balls at 0 to 10, %                               13.89    13.97     0.42    0.2      0.5
+chases, pitcher full, %                           43.88    43.30     3.08   -0.2     -0.1
+pitchers, homers %, 50th                           3.08     3.03     0.30   -0.2     -0.4
+pitchers, strikeouts %, 50th                      21.45    21.21     1.40   -0.2     -0.2
+hitters, walks %, 90th                            11.85    12.11     1.49    0.2      0.2
+swings in the zone, pitcher behind, %             60.55    61.28     4.33    0.2      0.2
+hitters, strikeouts %, 50th                       21.33    21.07     1.67   -0.2     -0.1
+games: 10+ runs, %                                 6.89     6.63     1.80   -0.1     -0.4
+ball, exit speed, 75th                            99.50    99.13     2.98   -0.1     -0.2
+ball, exit speed, 10th                            68.47    68.70     2.05    0.1     -0.7
+games: 3+ homers, %                               11.76    11.97     1.93    0.1     -0.1
+swing, bat speed, 10th                            63.83    63.63     1.92   -0.1      0.9
+swing, bat speed, 90th                            77.50    77.27     2.32   -0.1     -0.1
+pitchers, strikeouts %, 90th                      27.86    28.04     1.76    0.1      0.4
+ball, exit speed, 90th                           104.63   104.37     3.14   -0.1     -0.1
+balls at 10 to 25, %                              22.00    22.06     0.66    0.1      0.2
+misses, fastballs high, %                         30.45    30.53     0.91    0.1      0.2
+hits at 10 to 25, %                               64.23    64.38     1.93    0.1     -0.1
+half-innings: scoreless, %                        73.06    72.89     2.19   -0.1      0.1
+pitchers, hits %, 90th                            25.30    25.36     0.83    0.1     -0.1
+hits at 25 to 35, %                               38.45    38.40     1.15   -0.0     -0.2
+flies 25 to 50, 100 to 130 mph, % of balls         5.05     5.02     0.84   -0.0     -0.1
+games: shutouts, %                                 6.72     6.74     0.97    0.0     -0.3
+half-innings: 4+ runs, %                           2.46     2.46     0.30    0.0     -0.5
