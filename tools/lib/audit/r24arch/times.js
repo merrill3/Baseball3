@@ -1,0 +1,4 @@
+// Seconds a grounder takes to 120, 145 and 250 ft (state.md 507a).   node times.js COPY ARM.json
+const path=require('path'),fs=require('fs'),C=process.argv[2]; const {loadCore}=require(path.resolve(C,'tools/lib/load.js')),{gameAt}=require(path.resolve(C,'tools/replay.js')),B3=loadCore(),L=JSON.parse(fs.readFileSync(process.argv[3])); for(const k in L){const p=k.split('.'),l=p.pop();let o=B3.tune;for(const x of p)o=o[x];o[l]=L[k];}
+const g=gameAt(B3,'R','x'); const at=(pt,f)=>{const q=pt.find((x)=>x[4]>=f);return q?q[0].toFixed(2):'stops'};
+console.log('seconds to 120, 145 and 250 ft; speed (mph) at 145'); for(const la of[-10,0,5])for(const ev of[65,75,90,103]){const p=B3.ball.flight({ev,la,sp:-8,pull:8,spinZ:0,airZ:0,aa:la,cutZ:0},g.park).pts,i=p.findIndex((x)=>x[4]>=145),v=i>0?((p[i][4]-p[i-1][4])/(p[i][0]-p[i-1][0])*.6818).toFixed(0):'-';console.log('launch',la,'mph',ev,at(p,120),at(p,145),at(p,250),v);}

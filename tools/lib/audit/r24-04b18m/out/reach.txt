@@ -1,0 +1,28 @@
+hits in 1,000 grounders; rows exit speed [0, 60, 75, 85, 95, 100, 130], columns degrees from the nearest infielder [0, 2, 4, 6, 8, 10, 40], then all
+MLB
+    0- 60  159   163   163   155   152   310  all  201   share of balls %: 15 14 15 15 13 28
+   60- 75   94    95    98    99   113   192  all  112   share of balls %: 19 19 18 17 14 14
+   75- 85  101   107   117   139   164   275  all  140   share of balls %: 20 19 18 18 15 11
+   85- 95  163   187   208   246   282   416  all  235   share of balls %: 19 19 18 18 15 11
+   95-100  247   266   314   359   402   517  all  336   share of balls %: 19 18 18 19 15 11
+  100-130  344   367   431   488   537   639  all  455   share of balls %: 17 18 19 19 15 11
+   by side: pulled past 15 207, middle 339, other way 380
+r11
+    0- 60  184   186   200   202   133   117  all  180   share of balls %: 21 21 21 19 12 6
+   60- 75   90    88   102   133   138   235  all  117   share of balls %: 20 21 20 19 13 7
+   75- 85   75    92   135   181   213   335  all  150   share of balls %: 20 20 20 19 13 8
+   85- 95  117   162   239   308   346   450  all  248   share of balls %: 20 20 20 18 13 10
+   95-100  172   229   310   401   467   536  all  328   share of balls %: 20 19 19 18 14 10
+  100-130  224   299   407   505   570   664  all  417   share of balls %: 20 19 19 19 14 10
+   by side: pulled past 15 224, middle 273, other way 440
+f3
+    0- 60  351   353   360   355   285   443  all  356   share of balls %: 19 19 20 18 12 10
+   60- 75  179   182   181   212   207   378  all  210   share of balls %: 19 20 20 19 13 10
+   75- 85   74    95   111   162   220   439  all  153   share of balls %: 20 20 20 19 14 9
+   85- 95   76    96   159   262   371   568  all  217   share of balls %: 20 20 19 18 14 10
+   95-100  105   146   235   387   501   670  all  299   share of balls %: 20 20 19 18 14 10
+  100-130  145   209   333   492   617   762  all  379   share of balls %: 20 20 19 18 14 9
+   by side: pulled past 15 234, middle 262, other way 541
+grounders an infielder fielded, % by SS 2B 3B 1B P C; MLB 27.2 25.9 23.1 14.6 8.3 .9 (506h, 2025)
+  r11  22.5 19.0 25.8 17.1 12.5 3.0
+  f3   22.3 19.9 25.8 16.0 13.0 3.1
