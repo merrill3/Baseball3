@@ -1,0 +1,215 @@
+{
+ "bat": {
+  "SWING.meet": {
+   "at": -0.9385,
+   "height": 1.1792,
+   "rise": 0.0374,
+   "by": {
+    "FF": {
+     "at": -2.0873,
+     "height": 1.0116
+    },
+    "SI": {
+     "at": -1.2181,
+     "height": 1.4576
+    },
+    "FC": {
+     "at": -1.5357,
+     "height": 1.8568
+    },
+    "SL": {
+     "at": -1.3022,
+     "height": 1.6628
+    },
+    "ST": {
+     "at": -2.9278,
+     "height": 0.9071
+    },
+    "CU": {
+     "at": -0.8761,
+     "height": 1.632
+    },
+    "CH": {
+     "at": -0.7368,
+     "height": 0.8379
+    },
+    "FS": {
+     "at": -0.7339,
+     "height": 1.4674
+    }
+   }
+  },
+  "SWING.missAt.by": {
+   "FF": {
+    "inside": -0.1022,
+    "outside": 0.0803,
+    "up": -0.1951,
+    "low": -0.1638
+   },
+   "SI": {
+    "inside": -0.1022,
+    "outside": 0.0803,
+    "up": -0.1951,
+    "low": -0.1066
+   },
+   "FC": {
+    "inside": -0.1022,
+    "outside": 0.0803,
+    "up": -0.1951,
+    "low": 0.1811
+   },
+   "SL": {
+    "inside": 0.0743,
+    "outside": -0.0108,
+    "up": -1.3822,
+    "low": 0.0637
+   },
+   "ST": {
+    "inside": 0.0743,
+    "outside": -0.0108,
+    "up": -1.3822,
+    "low": 0.1962
+   },
+   "CU": {
+    "inside": 0.0743,
+    "outside": -0.0108,
+    "up": -1.3822,
+    "low": -0.0691
+   },
+   "CH": {
+    "inside": 0.0743,
+    "outside": -0.0108,
+    "up": -1.3822,
+    "low": -0.0006
+   },
+   "FS": {
+    "inside": 0.0743,
+    "outside": -0.0108,
+    "up": -1.3822,
+    "low": 0.0489
+   }
+  },
+  "SWING.fairShare": {
+   "FF": 1.2942,
+   "SI": 1.2159,
+   "FC": 1.1448,
+   "SL": 1.157,
+   "ST": 1.2301,
+   "CU": 1.0209,
+   "CH": 1.2105,
+   "FS": 1.1459,
+   "two": 1,
+   "one": 1,
+   "off": 0.171
+  },
+  "TYPE.FF.chase": 1.2718,
+  "TYPE.FF.reach": 1.4205,
+  "TYPE.SI.chase": 7.5151,
+  "TYPE.SI.reach": 1.2168,
+  "TYPE.FC.chase": 2.9711,
+  "TYPE.FC.reach": 1.3433,
+  "TYPE.SL.chase": 4.3625,
+  "TYPE.SL.reach": 1.0711,
+  "TYPE.ST.chase": 4.2927,
+  "TYPE.ST.reach": 1.5779,
+  "TYPE.CU.chase": 4.4704,
+  "TYPE.CU.reach": 1.0733,
+  "TYPE.CH.chase": 2.882,
+  "TYPE.CH.reach": 0.9157,
+  "TYPE.FS.chase": 2.708,
+  "TYPE.FS.reach": 0.9486
+ },
+ "middleonly": {
+  "SWING.meet": {
+   "at": -0.9385,
+   "height": 1.1792,
+   "rise": 0.0374,
+   "by": {
+    "FF": {
+     "at": -2.0873,
+     "height": 1.0116
+    },
+    "SI": {
+     "at": -1.2181,
+     "height": 1.4576
+    },
+    "FC": {
+     "at": -1.5357,
+     "height": 1.8568
+    },
+    "SL": {
+     "at": -1.3022,
+     "height": 1.6628
+    },
+    "ST": {
+     "at": -2.9278,
+     "height": 0.9071
+    },
+    "CU": {
+     "at": -0.8761,
+     "height": 1.632
+    },
+    "CH": {
+     "at": -0.7368,
+     "height": 0.8379
+    },
+    "FS": {
+     "at": -0.7339,
+     "height": 1.4674
+    }
+   }
+  }
+ },
+ "edgesonly": {
+  "SWING.missAt.by": {
+   "FF": {
+    "inside": -0.1022,
+    "outside": 0.0803,
+    "up": -0.1951,
+    "low": -0.1638
+   },
+   "SI": {
+    "inside": -0.1022,
+    "outside": 0.0803,
+    "up": -0.1951,
+    "low": -0.1066
+   },
+   "FC": {
+    "inside": -0.1022,
+    "outside": 0.0803,
+    "up": -0.1951,
+    "low": 0.1811
+   },
+   "SL": {
+    "inside": 0.0743,
+    "outside": -0.0108,
+    "up": -1.3822,
+    "low": 0.0637
+   },
+   "ST": {
+    "inside": 0.0743,
+    "outside": -0.0108,
+    "up": -1.3822,
+    "low": 0.1962
+   },
+   "CU": {
+    "inside": 0.0743,
+    "outside": -0.0108,
+    "up": -1.3822,
+    "low": -0.0691
+   },
+   "CH": {
+    "inside": 0.0743,
+    "outside": -0.0108,
+    "up": -1.3822,
+    "low": -0.0006
+   },
+   "FS": {
+    "inside": 0.0743,
+    "outside": -0.0108,
+    "up": -1.3822,
+    "low": 0.0489
+   }
+  }
+ }
+}
