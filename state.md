@@ -12917,7 +12917,7 @@ Packet 2 priced both on MLB, 2024 to 2026 (`tools/lib/audit/r24-04b9j/ball/` on 
 2. **Splitters' launch: 8.35 degrees, limit 7.74.** My own slip: I raised their `lift` by a degree by hand to win homers, and play gave two. By arithmetic, one degree back brings it inside and costs 0.14 of their homers (2.82, floor 2.50).
 
 🚩 **To rule:**
-1. **Sinkers.** My pick: leave the ball as it is and mend the choppers in their own step, before the ball is called done. **Mending them costs hits:** they are 12 % of balls in play, so MLB's rate would take about .019 off BABIP (*arithmetic*), and that has to come back elsewhere: our high flies and pop-ups fall in too rarely (part 4).
+1. **Sinkers.** The choppers' cause is mostly the bounce (`BALL.bounceUp`, part 4). My pick: leave the ball as it is and mend the bounce in its own small step, before the ball is called done. **It costs hits:** choppers are 12 % of balls in play, so MLB's rate would take about .019 off BABIP (*arithmetic*), and that has to come back elsewhere: our high flies and pop-ups fall in too rarely (part 4).
 2. **Splitters.** My pick: packet 3 starts from `k4` with `TYPE.FS.lift` -13.7 for -12.7 (`k3`'s value, which played 6.29, inside). That is one number, but it makes a fifth setting, so it is yours to allow.
 3. **Velocity** is worth -0.23 (0.02 to 0.03) for ten points: a hair under your -0.24, inside the error. My pick: leave it. Between pitchers a mph is worth -0.129, MLB's -0.138.
 4. **My three levers the brief doesn't name:** `SWING.offUnder` (you agreed), `SWING.lateLoss`, `SWING.speedCost` (you agreed at 0.5 and 0.042; `k4` has 0.6 and 0.046).
@@ -13058,6 +13058,34 @@ Hits in 1,000 balls in play, by launch:
 
 - **Lift isn't the way.** By arithmetic, lifting sinkers 0.9 degrees makes them better for the hitter, by 0.02.
 - **My slip on the way:** I read the run value's sign backwards after `k3` (it counts for the hitter) and gave sinkers and curves their own places in `SWING.fairShare` to bring their value down. It put sinkers' fouls and balls in play right (in the zone 2.63 off MLB before, 0.61 now), so it stays, but it couldn't lower their value and didn't.
+
+**The choppers band by band** (the architect's ask; no season played for it). Hits, % (`k4` and today on 116 to 119; MLB three years; `ball/choppers.py`):
+
+| Launch | -90 to -60 | to -40 | to -30 | to -20 | | Exit speed, mph | under 60 | to 75 | to 85 | to 95 | 95 and up |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| MLB | 23.7 | 21.1 | 8.6 | 8.2 | | | 22.2 | 13.7 | 8.8 | 7.5 | **11.1** |
+| Today | 44.1 | 36.7 | 24.5 | 18.4 | | | 17.6 | 31.9 | 21.0 | 22.5 | **47.8** |
+| `k4` | 43.0 | 39.1 | 26.3 | 21.2 | | | 27.3 | 28.2 | 22.6 | 23.7 | **45.6** |
+
+Errors match: 2.0 % on both sides. We also have a few more such balls than MLB (12.3 % of balls in play, MLB 11.1).
+
+**The cause is mostly the bounce: the ball comes up too high off the dirt.** Three things say so:
+- **The hardest choppers are the farthest off.** Past 95 mph MLB's are mostly outs. Ours clear the infield: 27 % of them go through, on a hop about 11 feet high (`ball/choptrace.js`, 200 games).
+- **The fielders look right.** They pick the ball up about as far from home as MLB's (90, 115 and 129 feet at 60 to 75, 75 to 85 and 85 to 95 mph; MLB 88, 101 and 114). The batter reaches first in 4.49 seconds at the median. A chopper under -40 degrees is in the glove only after 2.2 to 2.4 seconds, and the throw then ties the batter.
+- **One number moves it.** `BALL.bounceUp` is the share of its downward speed a ball keeps on a bounce, 0.42. 600 games of average teams for each, the same seed:
+
+| | All under -20 | under 60 mph | to 75 | to 85 | to 95 | 95 and up | -20 to -5 degrees |
+|---|---|---|---|---|---|---|---|
+| MLB | 13.2 | 22.2 | 13.7 | 8.8 | 7.5 | 11.1 | 15.8 |
+| `k4`, `bounceUp` 0.42 | 26.1 | 28.0 | 24.5 | 20.3 | 21.2 | 44.2 | 15.5 |
+| 0.30 | 19.5 | 28.8 | 19.7 | 22.5 | 12.1 | 13.1 | 15.6 |
+| 0.20 | 15.4 | 29.4 | 17.4 | 13.2 | 9.5 | 8.7 | 18.0 |
+| 0.42, `bounceOn` 0.60 for 0.72 | 27.6 | 37.6 | 23.5 | 35.5 | 20.5 | 19.6 | 15.5 |
+| 0.42, no cost for a throw on the run | 8.3 | 0.7 | 1.1 | 3.1 | 10.6 | 35.2 | 10.6 |
+
+- **At 0.30 the choppers are halfway to MLB** and the balls at -20 to -5 degrees don't move. That would take about .008 off BABIP (*arithmetic*). Lower than that, the softer grounders start to get through more.
+- **The slow ones (under 60 mph) don't answer to the bounce.** They hang on the cost of a throw on the run (`onRun`, `onRunCap`), which is a little too high there. Taking it away altogether goes far past MLB.
+- *Not settled:* this is one lever at a time on one seed, with cells of 1,000 to 2,000 balls; how it moves sinkers' run value, doubles and balls to the outfield was not measured. `bounceUp` works on every bounce, the outfield's too.
 
 ### 5. Predictions
 | | Odds I gave | |
