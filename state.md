@@ -14411,3 +14411,10 @@ python3 tools/lib/audit/r24-04b21/score21.py v1
 
 **Ruled (Claude's defaults):** (1) fade by the share of exit speed lost: yes, below zero only if MLB's is; (2) a small exit-speed gain for steep swings, cause unknown: **no.** 4b15's pulled flies should bring that part, and paying it twice would push homers and runs to their ceilings. So 95+ in the air moves from 4b22's gates to 4b15's, before any play; (3) a hidden launch trait of the hitter's own: yes. Without it hitters' mean launch would spread 3.2 degrees (MLB 4.25).
 
+### 502c. 4b22's second stop: two gates belong to which way the ball goes (Dec 25, 2026, Korean time)
+*Measured by the session:* MLB's tilt doesn't go below zero (worst-met twentieth +0.2, error .5), so the floor stays. The pattern isn't made by the sorting: launch at the 10th to 90th in 100 moves 2.8, 2.6, 2.5, 2.5, 2.1 in MLB, 4.3, 4.0, 4.0, 4.2, 4.1 in `v2`, 2.7, 3.0, 3.1, 3.0, 2.2 with the fade (*arithmetic*).
+
+**With the floor two gates can't be met here** (*arithmetic*): the worst-met fifth's launch (+1.8, gate 1.32; about 1.3 of it is our foul line, which steep hitters' topped balls cross) and exit speed at 20 to 40 degrees (+.64 to .74, gate .75; with the side of the field held, MLB itself is +.64 and `v2` +.60). Both are 4b15's.
+
+**The architect's pick, not ruled yet:** gate the five percentiles, record the worst-met fifth (stop at +2.0), read exit speed with the side held. *Said plainly:* `v2` already passes that last one, so 4b22 would no longer make steep hitters' flies harder; it would mend the pop-ups, and 4b15 the rest. **It is this step's second stop caused by planning, so going on is the owner's call.** Asked; the session holds.
+
