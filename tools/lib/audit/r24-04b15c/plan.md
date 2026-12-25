@@ -58,3 +58,17 @@ Expected: strikeouts `c0` +.3 to +.9, `c1` -.7 to -.1; homers 1.10 to 1.18 both;
 ## Item 6: one number for swings by height (written before it was played)
 Measured on `g7` (`swingshift.py`): judged .191 ft higher for each degree a pitch falls steeper than 6.1 degrees, swings by height go from 6.4 points off MLB to 2.5 (a shift for each type: 2.4). `g7s` = `g7` with it; `c1s` = `c1` with it. 901 and 902.
 Expected: swings at curves at 3.2 to 3.6 ft 46 % to 20 to 28; at 1.0 to 1.5 ft up from .42 to about .58; misses up .3 to 1 point (more low slow swings), strikeouts +.3 to +1.2, walks -.3 to +.3: likely OUT of the strikeout gate alone, so it needs its own small refit. 50+ balls off high curves about half.
+
+## After the architect's ruling: `sprayTop` set on MLB's direction by launch (written before `d0` was played)
+`top15c.py`, launch under 0, average and five percentiles: gap to MLB 9.6 at 1.28, 8.8 at 1.03, **3.7 at .04, 3.8 at 0**; the same from `c0`'s balls and from `c1`'s, and it tells `c0`'s played table from `c1` to .1. **So the value is 0, not 1.28:** a topped ball isn't turned at all. `d0` = one refit with it, `reach` of curves .955 and the scale `top` .995, `bar.loss` .17 (lifted a little from the fit for homers, as in `c1`).
+| | Expected in play, 901 to 904 |
+|---|---|
+| Direction, launch under 0 | gap 3 to 5 |
+| Side fouled | 4 to 6 (in) |
+| 50+ % | 10.2 to 11.0 |
+| Under 60 mph | 4.4 to 5.0 |
+| Strikeouts | -.7 to +.2: 45 % in |
+| Homers | 1.10 to 1.20 |
+| Hits on grounders | .250 to .262: likely OUT (fewer pulled to the line, more to the infielders' spots, which were set for our old directions) |
+| Doubles by line | pull side lower, other line higher: 50 % out |
+| Launch by height | cutters +4 to +5 and four-seamers +3 to +4 out; the rest in |
