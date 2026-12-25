@@ -1,0 +1,28 @@
+columns ['stand', 'pitch_type', 'release_speed', 'plate_x', 'plate_z', 'vy0', 'vz0', 'ay', 'az', 'events', 'launch_speed', 'launch_angle', 'hc_x', 'hc_y', 'bat_speed', 'attack_angle', 'attack_direction', 'swing_path_tilt', 'intercept_ball_minus_batter_pos_y_inches', 'vaa', 'inplay', 'bunt']
+share of the most exit speed the swing could give (median | 90th percentile), by launch less the bat's own angle; then how often balls land there
+ -90 to -60  FF 0.63|0.79  0.5%  SI 0.61|0.78  1.6%  SL 0.57|0.72  2.0%  CU 0.57|0.74  2.2%  CH 0.56|0.71  3.0%
+ -60 to -45  FF 0.71|0.84  1.1%  SI 0.70|0.83  3.1%  SL 0.65|0.81  2.5%  CU 0.67|0.82  3.2%  CH 0.65|0.81  3.6%
+ -45 to -30  FF 0.81|0.92  2.8%  SI 0.79|0.91  6.5%  SL 0.76|0.90  5.7%  CU 0.77|0.90  6.6%  CH 0.73|0.89  7.5%
+ -30 to -20  FF 0.87|0.95  4.6%  SI 0.85|0.95  8.7%  SL 0.84|0.94  7.5%  CU 0.84|0.94  8.2%  CH 0.81|0.94  9.8%
+ -20 to -10  FF 0.91|0.98  7.9%  SI 0.89|0.97 13.1%  SL 0.88|0.97 11.1%  CU 0.89|0.97 12.7%  CH 0.86|0.97 13.4%
+ -10 to   0  FF 0.93|0.99 11.5%  SI 0.91|0.99 15.4%  SL 0.91|0.99 13.6%  CU 0.92|1.00 14.7%  CH 0.90|0.99 14.2%
+   0 to  10  FF 0.93|0.99 15.2%  SI 0.91|0.99 15.8%  SL 0.92|1.00 14.6%  CU 0.94|1.00 15.0%  CH 0.91|0.99 14.3%
+  10 to  20  FF 0.91|0.98 17.9%  SI 0.89|0.97 14.7%  SL 0.91|0.98 14.8%  CU 0.92|0.99 14.1%  CH 0.90|0.98 13.1%
+  20 to  30  FF 0.88|0.95 14.5%  SI 0.86|0.94  9.8%  SL 0.87|0.95 11.5%  CU 0.89|0.96 11.0%  CH 0.87|0.95  8.4%
+  30 to  45  FF 0.83|0.91 13.3%  SI 0.81|0.90  6.9%  SL 0.82|0.90  9.3%  CU 0.83|0.91  7.7%  CH 0.82|0.90  6.9%
+  45 to  60  FF 0.79|0.87  7.6%  SI 0.76|0.85  3.2%  SL 0.77|0.85  5.2%  CU 0.77|0.85  3.1%  CH 0.77|0.84  4.0%
+  60 to  90  FF 0.74|0.83  3.0%  SI 0.69|0.80  1.2%  SL 0.72|0.80  2.0%  CU 0.71|0.78  1.0%  CH 0.71|0.80  1.2%
+grounders: pull (degrees, + pull side), by exit speed, and by share of the most
+   20 60 8213 6.2 bat pointing 1.9
+   60 75 23475 16.0 bat pointing -0.6
+   75 85 24705 19.5 bat pointing -3.0
+   85 95 35664 16.9 bat pointing -4.3
+   95 105 44721 14.3 bat pointing -4.1
+   105 125 12842 14.2 bat pointing -3.0
+   exit share alone | degrees to the pull side for +.1 of the share: -1.2 | R2 0.00 {'sq': np.float64(-12.23)}
+   + launch less bat angle | degrees to the pull side for +.1 of the share: 2.2 | R2 0.07 {'sq': np.float64(22.08), 'off': np.float64(-0.43)}
+   + bat direction, place | degrees to the pull side for +.1 of the share: 4.3 | R2 0.36 {'sq': np.float64(42.7), 'off': np.float64(-0.42), 'attack_direction': np.float64(1.0), 'px': np.float64(-11.89), 'plate_z': np.float64(-1.25)}
+physics: share of the most by launch less bat angle | MLB 90th percentile over its own best
+FF in at 4.9, bat up 7.5, best at +1 | -75: 0.69/0.79 -52: 0.82/0.85 -37: 0.90/0.93 -25: 0.95/0.96 -15: 0.98/0.98 -5: 1.00/1.00 5: 1.00/1.00 15: 0.99/0.99 25: 0.96/0.96 37: 0.92/0.92 52: 0.84/0.87 75: 0.71/0.83
+CU in at 9.3, bat up 10.5, best at +1 | -75: 0.64/0.73 -52: 0.80/0.81 -37: 0.89/0.90 -25: 0.95/0.94 -15: 0.98/0.97 -5: 1.00/0.99 5: 1.00/1.00 15: 0.98/0.99 25: 0.95/0.96 37: 0.89/0.90 52: 0.81/0.85 75: 0.65/0.78
+CH in at 7.1, bat up 11.5, best at +2 | -75: 0.65/0.71 -52: 0.80/0.82 -37: 0.89/0.89 -25: 0.94/0.94 -15: 0.98/0.97 -5: 1.00/1.00 5: 1.00/1.00 15: 0.99/0.98 25: 0.96/0.96 37: 0.91/0.90 52: 0.83/0.85 75: 0.68/0.80
