@@ -12860,4 +12860,12 @@ Launch is some 4 degrees too high for every fastball, so `lift` moves first; gro
 **Claude's defaults here:** the cap on both types, as asked; the weights on misses by height (twice) and far off; misses with two strikes held a little high, to keep strikeouts; cutters' `reach` +0.4 % by hand; `j4` over `j3` as the start, because `j3`'s sinkers went wrong outside.
 **Not verified:** nothing on 24 seasons; `j4`'s sweeper line; the last part of `j2`'s strikeouts; sinkers capped alone was not fitted. **A slip:** for about 20 seconds five jobs ran, limit four. `js/` is unchanged, so `test.js`, `gametest` and `boot-check` were not run.
 **Tools:** `far.py`, `two.py`, `who.py`; `fitj.py` has `CAP` and `FAR`; `plan.md` part 7 was pushed before `j4` was played.
-**Next:** the architect rules on the two flags, then packet 2 (report 496).
+**Ruled by the architect after `j3`** (these settle part one's flags; the rule holds them):
+1. Sinkers stay at 0.35.
+2. `contactAll` stays near 2, judged by misses; strikeouts' spread keeps 4b8's guard.
+3. Homers by type: 0.7 a type and 0.45 on average, **provisional for packet 2.** The limit is set once early flies are mended by play, before the final fit.
+4. Pop-ups: 1 point off MLB is allowed for every type that sits within 1 point today. That is sliders and splitters.
+5. 493's guard on four-seamers' and changeups' run value stays out.
+6. `j3` counts as having met packet 1's gates; balls in play by strikes is watched at 24 seasons and up.
+
+**Next:** the architect rules on the two flags above, then packet 2 (report 496).
