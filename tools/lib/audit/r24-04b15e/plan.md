@@ -37,3 +37,14 @@ The place on the bat becomes: middle by type less c1 x what the swing says (`mea
 | Fair balls at 50+ (7.8 to 8.7) and all in play (9.8 to 10.8) | 8.2 to 8.9; 10 to 11.2 | 60 % |
 | Direction gap under 2.5, hard flies pulled 35 to 39 | both in | 80 % |
 | Launch by height within 3, all types | yes | 65 % |
+
+**Read (`p0`, 901 to 904):** the lever plays as told (place, launch, rise, depth to .1 to .2). The miss is in on every inch (most off .9) and every type. Homers 1.127, strikeouts -.29, triples .125: in, as expected. Doubles 1.382 and grounders .248 out, as expected. **Missed:** 50+ degrees 8.9 all, 7.1 fair (I told 8.6), and launch by height out for SL -4.3, ST, CH, FS -3.2. Two faults of the arithmetic: the line map counted caught fouls as fair (4b15d's `bendmap.py`), and the pitch's descent didn't change with height (1.1 degrees a foot). Both mended.
+
+## Before arm `p1` is played (fit n1: c1 .74 to .80, the chance a little wider)
+| 901 to 904 | Expected | Odds |
+|---|---|---|
+| Homers | 1.08 to 1.15 | 70 % |
+| Strikeouts against `r11` | -.7 to -.1 (fouls 1 point fewer) | 65 % |
+| 50+ fair; all in play | 8.0 to 8.7; 9.7 to 10.6 | 70 % |
+| Launch by height, all types within 3 | yes | 70 % |
+| Doubles, grounders | 1.34 to 1.42, .245 to .252: out | 80 % |

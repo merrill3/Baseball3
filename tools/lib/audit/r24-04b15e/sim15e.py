@@ -13,7 +13,7 @@ def MB(v):
 def closing(vb,va,g,p): g,p=np.radians(g),np.radians(p); return np.arctan2(vb*np.sin(g)+va*np.sin(p),vb*np.cos(g)+va*np.cos(p))
 def chance(b,p,v): return p['ct']/(1+(abs(b+p['hv']*(v['vb']/.915-88)/10*0-p['b0'])/p['bw'])**p['bp4'])
 def play(v,p,R):
-    t=v['t']; n=len(t); dep=v['dep']-p['d0']-np.array(p['dz'])[t]*np.clip(v['z']-2.4,-1.2,1.2); b=pz(v,p); at=p['at']+p['per']*(dep-30)+p['hz']*(v['z']-2.55)+p['own']*v['own']+p['asd']*v['za']; f0=closing(v['vb'],v['va'],DN[t],at); h=lambda th:hit(th,v['vb'],v['va'],DN[t],at,1.25*RIDE[t],E0=.2242,ES=p['ES'],MU=p['fr'])
+    t=v['t']; n=len(t); dep=v['dep']-p['d0']-np.array(p['dz'])[t]*np.clip(v['z']-2.4,-1.2,1.2); b=pz(v,p); at=p['at']+p['per']*(dep-30)+p['hz']*(v['z']-2.55)+p['own']*v['own']+p['asd']*v['za']; dn=DN[t]-1.1*(v['z']-2.4); f0=closing(v['vb'],v['va'],dn,at); h=lambda th:hit(th,v['vb'],v['va'],dn,at,1.25*RIDE[t],E0=.2242,ES=p['ES'],MU=p['fr'])
     L,e,_=h(np.arcsin(b/p['rr'])+f0); L=np.where((b<0)&(L>90),L-360,L); L=np.where((b>0)&(L<-90),L+360,L); _,e0,_=h(f0)
     keep=1-np.minimum(.95,v['sq']*p['lk']*np.exp(np.array(p['ls'])[t])*(1-np.minimum(1,e/e0))*np.where(b<0,1+p['over'],1)); bar=1-np.minimum(.9,v['sq']*p['bl']*(abs(v['bar'])/10)**p['bp']*np.where(v['bar']>0,p['jam'],1)); ev=v['top']*p['tl']*keep*bar*v['loc']+v['nev']; la=np.clip(L,-89,89); u=L-at
     w=np.clip(u,-70,70); bd=p['bper']*(dep-p['bat0'])+p['binn']*v['ins']+.2; B=np.clip(R['B0']+R['B1']*w,.5,2.6); s=(R['s0']+R['sl']*w*w/1000)*(1+R['kk']*np.clip(1-ev/e,0,.7)**2); out=R['A']+R['gl']*w-R['gq']*w*abs(w)/1000+B*bd+R['inn']*v['ins']+1.94*v['path']+np.hypot(B*p['bsd'],s)*v['zd']
