@@ -16464,3 +16464,111 @@ MLB's own 48,000 balls in the air, for 100:
 3. 🚩 **512 and `w1` met the doubles gate by two faults that hid each other** (balls that hang too long, fielders too deep and slow). Season totals said yes. Only MLB's own balls through our field showed it. **So the rule from now on:** a field or flight change is judged on MLB's balls, a contact change by what MLB's hitters get on ours, and season totals come last.
 4. **The balls' fault has an address** (`r24arch/laevdepth.py`). We have too many balls at 30 to 50 degrees and too few at 0 to 30. They come mostly from hitters who are early: farthest out front, our median launch is 28 on breaking pitches and 23 on slow ones, MLB's 15 and 9. **That is 4b23's gap again** (513a: hit as hard as any, where MLB's are 10 to 16 mph softer). So 4b23 comes forward and is done once with the refit 515 asks for: `04b23-front.md`, report 516. *One cause for both is my reading, not tested.*
 5. **Then** the second port (517: 514, 515, 516, park effects), then the first season review.
+
+## 516. Early swings now roll over slow pitches as MLB's do, and the missing hits are back; but 15 of 90 depth checks still miss, so not every gate holds (Dec 25, 2026)
+*Session on branch `claude/r24-04b23-1`, brief `04b23-front.md`. On the copy only: nothing in `js/` changed. Scripts, arms and results: `tools/lib/audit/r24-04b23/`; told numbers in its `plan.md`.*
+
+**Verdict**
+- **Yes, one cause does most of it: where along the bat the ball is met.** An early bat has already turned past the ball, so the ball meets the bat's end: soft, and rolled over.
+- **Arm `a3` meets the season totals and the whole curves,** and the hits our balls lacked are back. On seasons no arm had seen, one total misses by a hair (hits on grounders .2620, gate .2633).
+- 🚩 **Not every gate holds.** Depth: 15 of 90 checks are out (`h2` 26). Launch bands: .9 off (gate .7). The miss: 2.1 points off at one inch (gate 2), and fastballs' middle .17 off (gate .15).
+- 🚩 **"Few numbers" was missed:** the lever has 22. It replaces ten old ones.
+- **My advice: port it.** It beats `h2` on nearly everything the brief names, and `q3` on every whole curve it names. *The misses are yours to accept or not.*
+
+**The far tenth, where the brief started** (MLB / `h2` / `a3`; `a3` on 329 to 332):
+
+| Met farthest out front | Exit speed, median | Launch, median | Under -10 degrees |
+|---|---|---|---|
+| Fastballs | 95 / 96 / 91 | 24 / 30 / 26 | 9 / 9 / 10 % |
+| Breaking | 77 / 90 / 73 | 14 / 28 / 8 | 23 / 14 / 24 |
+| Changeups, splitters | 76 / 91 / 76 | 7 / 22 / 7 | 27 / 16 / 25 |
+
+*Breaking pitches and fastballs now go a little too far the other way.*
+
+## 1. The cause, on MLB's own 350,000 balls
+- **The place along the bat.** From about 44 in out, a ball loses exit speed on one curve, the same for every pitch type and depth: 93 % kept in the middle of the bat, 82 % at 48 in, 72 % past 55.
+- **At the bat's end the ball stops following the bat.** Its direction keeps 96 % of what the bat tells at 40 in, 49 % at 48, none at 56. *The same curve as the lost speed.*
+- **Past about 42 in out front the bat climbs over the ball,** wherever on the bat it is met. That is most of the low launch.
+- **Low and inside pitches are met farther out front:** 4 to 7 in for each foot lower, 2 to 5 for each foot farther inside (3 to 5 on most types). Ours had none of it, so our far tenth held high pitches.
+- **Not the cause:** bat speed, two strikes.
+- **It needs nothing of what a hitter expects.** Early is early, whatever caused it; mind games (10b) can work through it as it is.
+
+## 2. Played
+
+| A team and game | Gate | `h2` 901-904 | `a3` 901-904 | **`a3` 329-332, seen once** |
+|---|---|---|---|---|
+| Homers | 1.104-1.185 | 1.159 | 1.165 | **1.161** |
+| Doubles | 1.516-1.642 | 1.416 out | 1.537 | **1.528** |
+| Triples | .1225-.1513 | .142 | .142 | **.143** |
+| Hits on grounders | .2633-.2741 | .2634 | .2645 | **.2620 out** |
+| MLB's hitters on our balls, for 100 | 32.1-32.9 | 31.04 out | 32.15 | **32.39** |
+| Depth checks out, of 90 | 0 | 26 | 13 | **15** |
+| Launch bands, most off | .7 | 1.3 | .9 | **.9** |
+| Double plays (not this brief's) | .70-.78 | .649 out | .666 out | **.664 out** |
+| Runs, average, strikeouts (read) | | 4.18, .227, 22.2 % | 4.43, .236, 22.7 % | **4.41, .237, 22.3 %** |
+
+*901 to 904 were used to choose between three arms, so 329 to 332 are the fair reading. `h2`'s depth and launch lines are from 901 and 902.*
+
+**Whole curves (104 to 106), times MLB's own spread from year to year:**
+
+| | Gate | `q3` | `h2` | `a3` |
+|---|---|---|---|---|
+| Typical | 2.1 or less | 2.3 to 2.4 | 2.6 | **2.1** |
+| Over 4 x | 12 or fewer | 12 to 13 | 12 | **12** |
+| Hitters' averages | under 4.5 | 4.5 | 5.6 | **3.4** |
+| Hits on balls in play, hitters | under 2.4 | 2.4 | 3.5 | **1.9** |
+| The same, pitchers | under 1.9 | 1.9 | 2.9 | **1.2** |
+
+- **Better than `h2`:** exit speed (2.1 to 1.3), direction (9.8 to 6.8), hits a team (2.8 to 1.5).
+- **Worse than `h2`:** where flies go (1.9 to 4.0) and pop-ups (5.4 to 6.7); launch of sliders (2.6 to 4.2), sweepers (1.7 to 3.2) and changeups (2.9 to 4.7); fastballs' exit speed (1.5 to 2.5).
+- **Each type's average:** nearer MLB as a whole (exit speed off by 1.1 mph on average, `h2` 1.35; launch 1.15 degrees, `h2` 1.95). **Worse for three:** four-seamers' exit speed (-1.6 mph, was -.2), curves' (-2.5, was -.3), sinkers' launch (+4.3 degrees, was +3.8).
+
+## What is still out
+- **Fastballs met deepest:** the softest tenth is 55 mph (MLB 64), the middle 87 (90), and launch 4 degrees (0).
+- **Fastballs met farthest out:** middle 91 mph (95).
+- **Breaking pitches met farthest out:** middle 73 mph (77), launch 8 degrees (14).
+- **Changeups and splitters:** 5 to 6 points too few pulled in the second to fourth fifths.
+- **Launch bands:** .7 too few under -10 degrees, .8 too many from -10 to 0 and from 40 to 50.
+
+## What failed on the way
+- **The place alone.** With the bat's end only softening and lowering the ball, the checks stayed at 23 to 27 out. Location, the climb and the end's direction brought them to 10 or 11 in the arithmetic.
+- **MLB's own hand-side curve as it stands** (.081): it cures the deepest fastballs and breaks exit speed elsewhere. The fit wants twice that. *I don't know why; our balls may lack some other small loss.*
+- **Arm `a1`:** homers 1.243. **Arm `a2`:** past the mark, doubles 1.497.
+
+## Leads
+- 🚩 **Swinging harder than usual now pays too much:** 1.30 mph of exit speed for each mph of the hitter's own bat speed (MLB .98, `h2` .90). `effortBar` held it down and went with the old rule. Not gated here, but ratings (Power against Contact) will feel it.
+- Double plays: up a little, still short. Nothing here aimed at them.
+
+## For the port
+- **The lever:** `port.diff` (`js/core/pitch.js` only, cut from the copy), or `lever23.py` on 515's copy. Numbers: `arms/a3.json` (`SWING.along`, and new values in `SWING.hit`, `SWING.dir`, `SWING.near.by.aim`).
+- *`js/` is written more cleanly than the copy, so the patch goes in by hand.*
+- **Checked on season 901:** lever off, the copy plays `h2` ball for ball (152 games). The patch gives the same file as the lever.
+- `SWING.bar`, `effortBar`, `early`, `timeLoss` and `lateLoss` do nothing once it is on: drop them.
+
+## Claude's defaults
+- 🚩 **Scope-shaping: I stopped at three played arms with some checks still out,** because the last fits traded one miss for another.
+- 🚩 **Our depth now counts the pitch's place,** as MLB's inches do. *Read by the swing's time alone, as before, the result is the same: 14 out, `h2` 26.*
+- One draw for speed, miss and direction, because MLB's end-of-bat balls carry all three together.
+- The place's four slopes are MLB's own, held. The rest is fitted.
+- All types' middle miss was let down by up to .12 in (the gate allows .15), to lower launch.
+
+## What isn't verified
+- The lever inside `js/`, and its cost in time there.
+- What ratings are worth now, and the big test.
+- That 10b's fooled hitters will look right through it: *inferred, since it reads only timing.*
+
+**Checks:** `test.js --jobs=4` all tests passed (360), `gametest.js 1000 7` all checks passed, `boot-check.js` passed. The copy with `a3` on passes `gametest.js 300 7`. The owner has nothing new to try: the game is unchanged.
+
+**Next: the second port (517), once you have ruled on the misses.** Prompt: "Read `CLAUDE.md`, `state.md` 514, 515, 515a, 516 and the architect's ruling under it. Port 514, 515 and 516 into `js/` as real code: `tools/lib/audit/r24-04jb4/port.diff` (`ball.js`) and `tools/lib/audit/r24-04b23/port.diff` (`pitch.js`), with the numbers of `r24-04b23/arms/a3.json`, plus park effects as ruled. Drop what `SWING.along` replaces. Prove it ball for ball against the copy with `r24-04jb2/proof.js` on season 901, then replay 104 to 106 and the totals. Change no numbers. Push only to your branch."
+
+### 516a. The architect on 516: `a3` goes into the game; what is left is listed and waits for the review (Dec 26, 2026)
+*Read, not replayed: the port must be ball for ball, and I replay that. No `js/` change; merged.*
+1. **Accepted, with its misses.** `a3` is the first arm to hold 510c's whole-curve gates (typical 2.1 x, 12 over 4 x) and to bring runs into their gate (4.41 to 4.43), and nobody aimed at runs. The three hitting curves that failed in 512 are now 3.4, 1.9 and 1.2 x. *Runs also came from the right place: hits on our balls, 31.0 to 32.4 for 100 (MLB 32.5).*
+2. **One season total misses on fresh seasons by .0013** (hits on grounders .2620, gate .2633). Not mended now.
+3. **22 numbers for "few"** is a lot. Ten go out, and four are MLB's own. Accepted, since they are fitted on some 350,000 balls and not on season totals. *R's final review should try to do with fewer.*
+4. **Contact stops here until the season review.** 516's last fits traded one miss for another: that is the sign to stop. The review may find more, and then one more small step mends the lot. **On its list:**
+   - 🚩 **swinging harder pays too much** (1.30 mph a mph, MLB .98). It bears on Raw Power against Contact, so it can't wait for R2.5: before step 11 at the latest;
+   - fastballs met deepest too soft and too high; fastballs farthest out 4 mph soft; breaking pitches there a little too low;
+   - four-seamers 1.6 and curves 2.5 mph too soft on average, sinkers 4.3 degrees too high;
+   - double plays .66 (MLB .74); grounders' direction.
+5. **Next:** the second port (`04jb-port2.md`, 517), then the season review.
