@@ -1,0 +1,35 @@
+--- a/js/core/ball.js
++++ b/js/core/ball.js
+@@ -669,6 +669,7 @@
+     S.event(T0, 'field', stop.dive ? { pos: fd.pos, dive: true } : { pos: fd.pos });
+     const forced = forcedOn(g);
+     const R = off.runners, bt = off.batter;
++    if (c.la < -5) B3.CH.push(['g', c.la, c.ev, path.land ? path.land.r : 0, Math.max(...path.pts.filter((q) => path.land && q[0] > path.land.t).map((q) => q[3]), 0), T0, dist(P0,[0,0]), fd.pos, 0, 0, 0, 0]);
+     const tb = arrive(bt, 1, bt.box, 0, 0); // batter to first
+     // The infield adjusts to the runner (Session 20): against a batter faster than the average one (the same side, at the
+     // placeholder Speed) infielders play in and hurry their throw to first, and against a slower one they take their time,
+@@ -717,6 +718,7 @@
+     }
+     const t1 = ballAt(1);
+     const first = { i: -1, b: 1, rn: bt, tBall: t1, margin: tb - t1, force: true };
++    if (c.la < -5) { const x = B3.CH[B3.CH.length - 1]; x[8] = ready; x[9] = t1; x[10] = tb; }
+     let choice = first;
+     if (twoOut) {
+       for (const o of options) if (o.force && o.margin > choice.margin) choice = o;
+@@ -776,7 +778,7 @@
+       runners[i] = plan[i];
+       if (firstOut && choice.i === i) runners[i] = 0;
+     }
+-    if (choice === first && !firstOut) batterTo = 1; // an infield hit
++    if (choice === first && !firstOut) { batterTo = 1; if (c.la < -5) B3.CH[B3.CH.length - 1][11] = 1; }
+     const rerr = relay && relay.err;
+     if (rerr) {
+       let last = 5;
+@@ -1054,6 +1056,7 @@
+     }
+     if (path.land) S.event(path.land.t, 'land');
+     const got = firstToBall(path, D, penalty, ground ? B.infield : 0);
++    if (contact.la < -5) B3.CH.push(['h', contact.la, contact.ev, path.land ? path.land.r : 0, Math.max(...path.pts.filter((q) => path.land && q[0] > path.land.t).map((q) => q[3]), 0), got.t, dist(got.p,[0,0]), got.fd.pos, 0, 0, 0, 1]);
+     const play = hit(g, contact, path, D, off, S, got, inAir && !ground, airMargin);
+     play.script = S.done();
+     return play;

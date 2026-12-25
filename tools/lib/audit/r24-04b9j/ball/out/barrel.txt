@@ -1,0 +1,5 @@
+48 shared seeds of 1,500 games; ten points of Barrel
+runs            today +0.134 (0.010)  k4 +0.125 (0.010)  k4 less today -0.010 (0.014)
+linear weights  today +0.134 (0.008)  k4 +0.124 (0.008)  k4 less today -0.010 (0.012)
+homers          today +0.067 (0.003)  k4 +0.068 (0.003)  k4 less today +0.002 (0.005)
+strikeouts      today -0.010 (0.023)  k4 +0.009 (0.016)  k4 less today +0.018 (0.031)

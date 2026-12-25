@@ -1,0 +1,30 @@
+
+today:116,117,118,119: runs on balls in play, 100 pitches, less MLB
+                                                        FF     SI     FC     SL     ST     CU     CH     FS
+as they fell                                         +0.42  -0.56  -0.15  -0.11  +0.06  -0.02  -0.13  -0.15
+  how our field and our air treat a like ball        -0.13  +0.25  -0.09  -0.03  +0.01  +0.05  +0.02  +0.19
+  the balls themselves and how many are put in play  +0.55  -0.81  -0.06  -0.09  +0.05  -0.07  -0.15  -0.34
+    of the field: launch -90 to -20                  -0.15  +0.21  -0.05  -0.06  +0.07  +0.12  +0.06  +0.14
+    of the field: launch -20 to -5                   +0.04  -0.00  -0.00  -0.01  -0.03  -0.03  -0.04  -0.03
+    of the field: launch -5 to 5                     +0.01  +0.02  -0.00  -0.01  -0.01  -0.02  -0.02  +0.01
+    of the field: launch 5 to 15                     +0.03  +0.02  +0.01  -0.02  -0.06  -0.04  -0.02  -0.01
+    of the field: launch 15 to 25                    +0.01  -0.02  -0.00  +0.02  +0.00  -0.02  +0.01  -0.02
+    of the field: launch 25 to 35                    -0.02  -0.02  -0.02  +0.03  +0.03  +0.03  -0.00  +0.04
+    of the field: launch 35 to 50                    -0.04  +0.02  -0.02  +0.02  +0.01  +0.01  +0.03  +0.06
+    of the field: launch 50 to 91                    -0.00  +0.01  -0.01  +0.00  -0.00  -0.00  +0.00  +0.01
+hits a 1,000 balls by those launch bands: ours [263. 143. 324. 685. 596. 363.  91.   3.]  MLB [132. 158. 342. 652. 579. 384. 116.  15.]
+
+k4:116,117,118,119: runs on balls in play, 100 pitches, less MLB
+                                                        FF     SI     FC     SL     ST     CU     CH     FS
+as they fell                                         -0.13  -0.08  -0.03  +0.25  +0.02  +0.01  +0.26  -0.27
+  how our field and our air treat a like ball        -0.08  +0.42  -0.11  -0.05  -0.19  -0.15  +0.00  -0.05
+  the balls themselves and how many are put in play  -0.05  -0.50  +0.08  +0.30  +0.21  +0.16  +0.26  -0.23
+    of the field: launch -90 to -20                  -0.09  +0.32  -0.02  -0.06  -0.12  -0.09  +0.03  -0.02
+    of the field: launch -20 to -5                   +0.02  +0.03  -0.02  -0.01  -0.01  -0.03  -0.03  -0.04
+    of the field: launch -5 to 5                     +0.03  +0.04  -0.00  -0.04  -0.05  -0.06  -0.02  -0.02
+    of the field: launch 5 to 15                     +0.01  +0.04  -0.02  -0.01  -0.04  -0.02  -0.00  -0.04
+    of the field: launch 15 to 25                    -0.03  -0.03  -0.01  +0.04  +0.02  +0.02  +0.03  +0.02
+    of the field: launch 25 to 35                    -0.01  -0.02  -0.00  +0.02  +0.03  +0.01  -0.01  +0.02
+    of the field: launch 35 to 50                    -0.01  +0.02  -0.03  +0.00  -0.02  +0.02  +0.00  +0.02
+    of the field: launch 50 to 91                    -0.01  +0.01  -0.01  +0.00  -0.00  +0.01  +0.00  +0.01
+hits a 1,000 balls by those launch bands: ours [283. 166. 356. 713. 569. 351.  76.   1.]  MLB [132. 158. 342. 652. 579. 384. 116.  15.]

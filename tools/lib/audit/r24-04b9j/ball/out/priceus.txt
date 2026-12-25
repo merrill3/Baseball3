@@ -1,0 +1,44 @@
+today 116,117,118,119 2177 pitcher-seasons, speed spreads 2.33; 1333 hitter-seasons, bat speed spreads 2.45, ev90 2.33
+  a mph of a pitcher's own fastball
+    x, runs               role held -0.137 (0.008); role, shape, place -0.141 (0.007)
+    as scored, runs       role held -0.121 (0.010); role, shape, place -0.124 (0.010)
+    strikeouts, points    role held +1.406 (0.047); role, shape, place +1.355 (0.043)
+    walks and hit batters role held +0.139 (0.036); role, shape, place +0.040 (0.021)
+    homers a game         role held -0.009 (0.004); role, shape, place -0.009 (0.004)
+    exit speed            role held -0.059 (0.011); role, shape, place -0.051 (0.011)
+  a mph of a hitter's bat speed
+    x, runs               nothing held +0.065 (0.010); misses held +0.263 (0.010)
+    as scored, runs       nothing held +0.057 (0.011); misses held +0.240 (0.013)
+    strikeouts, points    nothing held +1.593 (0.060); misses held -0.061 (0.038)
+    walks and hit batters nothing held +0.291 (0.033); misses held +0.300 (0.045)
+    homers a game         nothing held +0.088 (0.005); misses held +0.120 (0.006)
+    exit speed            nothing held +0.719 (0.018); misses held +0.740 (0.024)
+  a mph of a hitter's 90th percentile exit speed
+    x, runs               nothing held +0.114 (0.010); misses held +0.282 (0.009)
+    as scored, runs       nothing held +0.111 (0.011); misses held +0.272 (0.012)
+    strikeouts, points    nothing held +1.495 (0.065); misses held -0.004 (0.037)
+    walks and hit batters nothing held +0.323 (0.033); misses held +0.313 (0.040)
+    homers a game         nothing held +0.119 (0.005); misses held +0.148 (0.005)
+    exit speed            nothing held +0.852 (0.015); misses held +0.852 (0.018)
+j4 116,117,118,119 2147 pitcher-seasons, speed spreads 2.34; 1323 hitter-seasons, bat speed spreads 2.43, ev90 2.26
+  a mph of a pitcher's own fastball
+    x, runs               role held -0.109 (0.009); role, shape, place -0.108 (0.008)
+    as scored, runs       role held -0.083 (0.011); role, shape, place -0.082 (0.010)
+    strikeouts, points    role held +1.201 (0.051); role, shape, place +1.126 (0.043)
+    walks and hit batters role held +0.115 (0.031); role, shape, place +0.015 (0.020)
+    homers a game         role held -0.001 (0.004); role, shape, place -0.001 (0.004)
+    exit speed            role held -0.059 (0.012); role, shape, place -0.050 (0.011)
+  a mph of a hitter's bat speed
+    x, runs               nothing held +0.112 (0.010); misses held +0.271 (0.010)
+    as scored, runs       nothing held +0.135 (0.012); misses held +0.281 (0.013)
+    strikeouts, points    nothing held +1.240 (0.060); misses held -0.092 (0.036)
+    walks and hit batters nothing held +0.227 (0.031); misses held +0.241 (0.038)
+    homers a game         nothing held +0.108 (0.005); misses held +0.128 (0.006)
+    exit speed            nothing held +0.770 (0.017); misses held +0.769 (0.021)
+  a mph of a hitter's 90th percentile exit speed
+    x, runs               nothing held +0.159 (0.011); misses held +0.314 (0.010)
+    as scored, runs       nothing held +0.188 (0.013); misses held +0.331 (0.013)
+    strikeouts, points    nothing held +1.221 (0.065); misses held -0.089 (0.038)
+    walks and hit batters nothing held +0.253 (0.033); misses held +0.259 (0.040)
+    homers a game         nothing held +0.131 (0.005); misses held +0.150 (0.006)
+    exit speed            nothing held +0.918 (0.016); misses held +0.917 (0.018)

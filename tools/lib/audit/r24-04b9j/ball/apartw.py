@@ -1,0 +1,4 @@
+# The arms that take the worth of the ratings apart: groups of j4's levers put in on today one at a time, and taken out of j4 one at a time.   python3 apartw.py OUT_DIR [POINT.json]
+import json, sys, os; H = os.path.dirname(os.path.abspath(__file__)); L = json.load(open(sys.argv[2] if len(sys.argv) > 2 else H + '/../arms/j4.json')); o = sys.argv[1]
+def grp(k): return 'P' if k == 'SWING.meet' else 'C' if k == 'SWING.contactAll' else 'D' if k in ('SWING.depthLoss', 'SWING.depthBat', 'SWING.offInches', 'SWING.collision') else 'L' if k.endswith('.lift') or k in ('SWING.heightLA', 'SWING.depthLA', 'SWING.attack') else 'E'
+for g in ('P', 'E', 'PE', 'C', 'D', 'L', 'DL'): json.dump({k: v for k, v in L.items() if grp(k) in g}, open(f'{o}/in{g}.json', 'w')); json.dump({k: v for k, v in L.items() if grp(k) not in g}, open(f'{o}/out{g}.json', 'w'))

@@ -1,0 +1,4 @@
+#!/bin/sh
+# An arm's sums (sumj.py), then every line of the joint rule beside today on the same seeds.   SCR=.. judge.sh DIR ARM FROM-TO     DIR: today's stored sums linked together with this packet's; from the repo's root
+J=tools/lib/audit/r24-04b9j; D=$1; A=$2; for s in $(seq ${3%-*} ${3#*-}); do [ -s $J/ball/out/seasons/$A-$s.sj.json ] || echo $A-$s; done | PIT=$SCR/pit xargs -r -P 4 -n 1 python3 $J/sumj.py >/dev/null; mv $J/out/seasons/$A-*.sj.json $J/ball/out/seasons/ 2>/dev/null; ln -sf $PWD/$J/ball/out/seasons/$A-* $D/
+node tools/lib/audit/rule/rule.js judge $J/rulej.json --trial=$3 --head=today --build=$A --dir=$D > $J/ball/out/judge-$A-$3.txt; grep -E "MISS" $J/ball/out/judge-$A-$3.txt; grep -E "^j (value|homers|exit gap|order|FF over|best FF|110|strikeouts|misses|launch|pop-ups|FF on|ground|in play|exit) " $J/ball/out/judge-$A-$3.txt | cut -c1-70 | paste - - - 

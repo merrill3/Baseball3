@@ -1,0 +1,27 @@
+
+a mph of a pitcher's own fastball (his most thrown): 1409 player-seasons, 629 pairs a year apart; v spreads 2.41, its change 0.87
+  rv, runs              role held -0.095 (0.017); role, shape -0.128 (0.016); role, shape, place -0.133 (0.016); [24-25 -0.122 (0.018)]; [26 -0.149 (0.025)]; a year apart -0.270 (0.068); and the rest held -0.244 (0.070)
+  x, runs               role held -0.100 (0.016); role, shape -0.133 (0.016); role, shape, place -0.138 (0.015); [24-25 -0.120 (0.017)]; [26 -0.171 (0.021)]; a year apart -0.251 (0.044); and the rest held -0.235 (0.046)
+  strikeouts, points    role held +0.931 (0.075); role, shape +0.988 (0.081); role, shape, place +0.950 (0.082); a year apart +1.777 (0.211); and the rest held +1.865 (0.217)
+  walks and hit batters role held +0.180 (0.039); role, shape +0.176 (0.043); role, shape, place +0.111 (0.035); a year apart -0.481 (0.113); and the rest held -0.397 (0.111)
+  homers a game         role held -0.033 (0.006); role, shape -0.056 (0.005); role, shape, place -0.056 (0.005); a year apart -0.065 (0.026); and the rest held -0.057 (0.027)
+  exit speed            role held +0.081 (0.029); role, shape +0.025 (0.030); role, shape, place +0.025 (0.030); a year apart -0.033 (0.084); and the rest held -0.033 (0.086)
+  x on balls in play    role held -0.877 (0.476); role, shape -2.161 (0.424); role, shape, place -2.237 (0.416); a year apart -0.063 (1.663); and the rest held +0.649 (1.709)
+
+a mph of a hitter's bat speed: 1059 player-seasons, 522 pairs a year apart; bat spreads 2.71, its change 1.01
+  rv, runs              nothing held +0.144 (0.018); misses held +0.208 (0.019); misses and chases held +0.199 (0.018); [24-25 +0.216 (0.021)]; [26 +0.165 (0.025)]; a year apart +0.304 (0.050); and the rest held +0.303 (0.050)
+  x, runs               nothing held +0.168 (0.019); misses held +0.242 (0.020); misses and chases held +0.232 (0.018); [24-25 +0.241 (0.021)]; [26 +0.215 (0.023)]; a year apart +0.307 (0.035); and the rest held +0.312 (0.034)
+  strikeouts, points    nothing held +1.123 (0.091); misses held -0.099 (0.052); misses and chases held -0.153 (0.046); a year apart -0.034 (0.154); and the rest held -0.252 (0.093)
+  walks and hit batters nothing held +0.144 (0.052); misses held +0.140 (0.059); misses and chases held +0.039 (0.033); a year apart +0.216 (0.114); and the rest held +0.118 (0.085)
+  homers a game         nothing held +0.118 (0.008); misses held +0.099 (0.009); misses and chases held +0.098 (0.009); a year apart +0.182 (0.020); and the rest held +0.181 (0.020)
+  exit speed            nothing held +0.692 (0.032); misses held +0.713 (0.039); misses and chases held +0.698 (0.038); a year apart +0.583 (0.060); and the rest held +0.573 (0.060)
+  x on balls in play    nothing held +13.685 (0.763); misses held +10.732 (0.849); misses and chases held +10.401 (0.786); a year apart +13.976 (1.583); and the rest held +13.475 (1.549)
+
+a mph of a hitter's 90th percentile exit speed: 1059 player-seasons, 522 pairs a year apart; ev90 spreads 2.70, its change 1.36
+  rv, runs              nothing held +0.189 (0.018); misses held +0.261 (0.018); [24-25 +0.275 (0.022)]; [26 +0.229 (0.022)]; a year apart +0.361 (0.040); and the rest held +0.365 (0.040)
+  x, runs               nothing held +0.226 (0.019); misses held +0.312 (0.018); [24-25 +0.320 (0.022)]; [26 +0.293 (0.021)]; a year apart +0.362 (0.026); and the rest held +0.370 (0.026)
+  strikeouts, points    nothing held +1.018 (0.103); misses held -0.120 (0.054); a year apart +0.059 (0.136); and the rest held -0.062 (0.096)
+  walks and hit batters nothing held +0.185 (0.051); misses held +0.195 (0.057); a year apart +0.161 (0.093); and the rest held +0.161 (0.093)
+  homers a game         nothing held +0.128 (0.008); misses held +0.112 (0.009); a year apart +0.167 (0.017); and the rest held +0.164 (0.017)
+  exit speed            nothing held +0.818 (0.024); misses held +0.873 (0.026); a year apart +0.748 (0.045); and the rest held +0.746 (0.045)
+  x on balls in play    nothing held +15.834 (0.689); misses held +13.848 (0.757); a year apart +17.412 (1.221); and the rest held +17.118 (1.176)
