@@ -1,0 +1,15 @@
+100 mph at 28, center, 2024, May or September   383.62 +- 0.18
+a mph more                                        4.77 +- 0.01
+10 degrees higher                                18.53 +- 0.13
+squared                                         -38.12 +- 0.20
+mph x launch                                     -0.38 +- 0.02
+mph squared                                      -0.01 +- 0.00
+other side past 30                              -25.64 +- 0.22
+other side 15 to 30                             -14.27 +- 0.18
+pull 15 to 30                                    -0.34 +- 0.18
+pull past 30                                    -13.58 +- 0.19
+2025                                             -2.67 +- 0.15
+2026                                              0.10 +- 0.15
+March and April                                  -2.55 +- 0.18
+June to August                                    2.97 +- 0.14
+balls 61414 left-over spread 15.3 ft
