@@ -60,3 +60,17 @@ Aimed past what `q1` measured: fouls told 1.1 points fewer, fair 50+ .5 more, ex
 | Direction gap | 1.9 to 2.2 | 85 % in |
 | Under 60 mph | 4.0 to 4.6 % | 85 % in |
 | Runs (4.35 to 4.54) | 4.18 to 4.35: out | 65 % |
+
+**Read (`q2`, 901 to 904; whole curves on 104 to 106):** every total in but runs: homers 1.139, doubles 1.559, triples .1388, grounders .2681, 50+ fair 7.99 and all 9.89, runs 4.23 (average .230). Whole curves: typical 2.3x (gate 2.1, out), 12 over 4x (in), pop-ups' speed 3.7x (in); out: hitters' average 4.7x (today's game 1.8), hits on balls in play 2.7x and pitchers' 2.1x (.7, .8). Homers the other way 9.1 % against 5.9 from MLB's own balls: out. One cause of the runs and the average: on the same balls in the air our outfield gives 1.4 fewer singles per 100 than MLB's (`airhits.py`), 160 to 290 feet out.
+
+## The outfielders' one refit: arm `q3`, the last
+Fitted on MLB's own balls: 6 ft deeper than MLB's measured spots, read .17 to .20 s, `dareBat3` -.05 to -.17 (triples). Contact and flight as `q2`. It mends about half the runs' gap; I expect that gate to stay out, and I won't reach for it with anything else.
+| 901 to 904, then 905 to 908 | Expected | Odds |
+|---|---|---|
+| Homers | 1.10 to 1.17 | 85 % in |
+| Doubles | 1.52 to 1.61 | 75 % in |
+| Triples | .12 to .15 | 60 % in |
+| Hits on grounders | .264 to .272 | 85 % in |
+| Average; runs | .233 to .237; 4.27 to 4.38 | 30 % in |
+| Whole curves: typical; over 4x | 2.1 to 2.3; 11 to 13 | 35 % in |
+| Hitters' average | 3 to 4x | 10 % in |
