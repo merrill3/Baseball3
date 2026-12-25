@@ -111,3 +111,5 @@ The architect played p2 beside p1 on 104 to 106 (used seeds): homers +.031, runs
 
 **p2c on 104 to 106:** every gate in: homers 1.171, runs 4.49, doubles 1.587, triples .140, flies .241, pop-ups .0049, grounders .281, liners .639, BABIP .2903. Of the go-ahead's own terms three are missed by little: homers over 1.17 by .001, curves' value -.41 (limit .35), and flies with MLB's directions .2435 (.244).
 **The directions measured better** (`dirs2.py`: each of our balls gets the direction of one of MLB's of like speed, launch and side, then all 378,000 are tossed): flies +2.3, not the +6 of the price list; doubles +.16, homers -.03, grounders -11, liners +10, pop-ups +8, BABIP and runs level.
+
+**Contact, before the fresh seasons** (24 paired runs of 600 games, the same for all): ten points are worth +.293 runs in p2c (.027), +.325 in k4 (.034), +.327 today (.022). Under the +.35 that would have stopped it. Now 108 to 115 with p2c as frozen; expected as p2c's row above.
