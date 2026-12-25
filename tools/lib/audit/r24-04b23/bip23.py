@@ -4,4 +4,4 @@ W='game_pk game_date home_team batter stand outs_when_up on_1b on_2b on_3b event
 def one(f): d=pd.read_csv(f,sep='\t',usecols=W,low_memory=False); return d[pd.to_numeric(d.inplay,errors='coerce')==1]
 if __name__=='__main__':
     with Pool(2) as P: d=pd.concat(P.map(one,sorted(glob.glob('/root/b3-audit/cache/pitches-202[456]-*'))),ignore_index=True)
-    d['y']=d.game_date.str[:4].astype(int); g=np.degrees(np.arctan2(d.hc_x-126.,205.-d.hc_y)); d['spray']=g; d['pull']=np.where(d.stand=='L',g,-g); d['bunt']=pd.to_numeric(d.bunt,errors='coerce').fillna(0)==1; d.to_pickle(os.environ['SCR']+'/m/bip.pkl'); print(len(d),d.events.value_counts().head(8).to_dict())
+    d=d.assign(**{c:pd.to_numeric(d[c],errors='coerce').astype(float) for c in W if c not in('game_date','home_team','stand','events')}); d['y']=d.game_date.str[:4].astype(int); g=np.degrees(np.arctan2(d.hc_x-126.,205.-d.hc_y)); d['spray']=g; d['pull']=np.where(d.stand=='L',g,-g); d['bunt']=pd.to_numeric(d.bunt,errors='coerce').fillna(0)==1; d.to_pickle(os.environ['SCR']+'/m/bip.pkl'); print(len(d),d.events.value_counts().head(8).to_dict())

@@ -1,0 +1,9 @@
+# (1) The inches our timing error comes to, by pitch speed: one power of (86 / mph) that gives MLB's depth by type. (2) MLB: where the ball goes, less the bat's direction, by the place along the bat.   SCR=.. python3 even.py
+from sim23 import *; from scipy.optimize import minimize_scalar
+d=rows(); d=d[(d.foul==0)]; m=pd.read_pickle(S+'/m/sw23.pkl'); m=m[(m.inplay==1)&m.front.notna()]; Q=[5,10,25,50,75,90,95]; A=np.array([np.percentile(m.front[m.t==t],Q) for t in T]); n=np.array([(m.t==t).sum() for t in T]); X=lambda q:30+(d.dep-30)*(86/(d.vb/.915))**q
+def B(q): x=X(q); return np.array([np.percentile(x[d.t==i],Q) for i in range(8)])
+f=lambda q:(n[:,None]*(B(q)-A)**2).sum()/n.sum()/7; r=minimize_scalar(f,bounds=(0,5),method='bounded'); print('power %.2f: miss %.2f in (none: %.2f)'%(r.x,r.fun**.5,f(0)**.5)); 
+for i,t in enumerate(T): print(t,'MLB',A[i].round(1),'ours before',B(0)[i].round(1),'after',B(r.x)[i].round(1))
+o=pd.read_pickle(S+'/m/own.pkl'); o=o[(o.pull.abs()<45)]; o['bd']=-o.attack_direction; E=[-9,28,34,38,42,46,50,54,99]; c=pd.cut(o.place,E,labels=False); u=pd.cut(o.rel,[-90,-25,-10,0,10,25,45,90],labels=False)
+print('pull less bat direction, by launch less bat angle (rows) and place along (columns)',E[:-1]); w=(o.pull-o.bd).groupby([u,c]); print(w.median().where(w.size()>100).unstack().round(1).to_string()); w=o.pull.groupby([u,c]); print('pull itself'); print(w.median().where(w.size()>100).unstack().round(1).to_string()); w=(o.pull-o.bd).groupby([u,c]); print('spread'); print(w.std().where(w.size()>100).unstack().round(1).to_string())
+w=o.bd.groupby([pd.cut(o.front,[0,18,24,30,36,42,48,70],labels=False)]); print('bat direction by depth',w.mean().round(1).tolist(),w.std().round(1).tolist()); g=o.sample(100000,random_state=1); print('bat direction on depth, side',np.linalg.lstsq(np.column_stack([g.front-30,g.ins,np.ones(len(g))]),g.bd,rcond=None)[0].round(2))
