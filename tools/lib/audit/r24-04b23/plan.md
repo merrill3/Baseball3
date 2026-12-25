@@ -27,3 +27,8 @@
 | Fouls, % of balls hit | 53.1 | | 54.6 | 54.5 |
 | Hits on grounders | | .2634 | | .262 (not told) |
 | Launch bands, most off | 1.2 | | 1.1 | 1.2: out |
+
+**a1 played** (901 to 904): what the arithmetic told held (11 of 90 out, launch bands 1.0 off, fouls 54.24 %). Doubles 1.568, triples .142, hits on grounders .2673 and MLB's hitters on our balls 32.18 are in; **homers 1.243 are out**: balls.py reads .37 more homers and .66 more doubles in 100 on the same balls than the arithmetic tells, .83 fewer singles. The next fit aims past that.
+
+## Arm a2 (fit j2, its top exit speed .25 % lower), told before playing
+Depth gates out 11 of 90 (I expect 10 to 13); homers 1.155 (from a1's played, by what is told); doubles 1.54; triples .140; hits on grounders .267; MLB's hitters on our balls 32.0; fouls 53.3 %; launch bands 1.1 off (out); strikeouts 22.5.
