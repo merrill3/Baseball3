@@ -12925,3 +12925,8 @@ Packet 2 priced both on MLB, 2024 to 2026 (`tools/lib/audit/r24-04b9j/ball/` on 
 - **The owner:** "we could still go for rating fairness by distributing jobs. Still modeling mlb tho".
 - **What it means:** MLB fixes how much each skill is worth and how far players are apart in it. Which rating carries which skill is ours. So a weak rating may be given a true, measured skill that belongs to it; no skill's worth is bent, and a rating may stay weak if MLB has nothing to give it.
 - *Claude's defaults:* it is done once, at the influence map (R2.5c), when every rating is priced on the finished engine, and before the final levels are set (R2.5b), since moving a job can move them. Jobs aren't moved during R2.4. Each move is brought to the owner first: a rating's job is their design. A move keeps the interview's rule that each rating has its own job.
+
+### 495i. Contact and Barrel, priced by MLB (Dec 25, 2026, Korean time)
+Packet 2's table (report 496 will hold it). Runs a team-game for ten points: **Contact +0.26 today, MLB about +0.14 to +0.19; Barrel +0.16 today, +0.12 in the new setting, MLB about +0.17 to +0.25.** A miss costs our hitters about twice MLB's; squaring up pays half to two thirds. Today's engine has it too.
+- **Why, as far as measured:** at the same bat speed, MLB's hitters who miss more also hit more homers; ours hit fewer. *Hypothesis:* MLB hitters trade misses for damage, and ours are drawn without that trade. Ten points of Barrel in squared-up share is worked back, not measured.
+- **Ruling:** in this step neither may end farther from MLB's price than today beyond noise; "within a third of today" is dropped (495g). The fault goes to step 11 (hitters' ties) and to R2.5c, where it meets the owner's idea of 495h.
