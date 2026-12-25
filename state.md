@@ -15011,3 +15011,23 @@ Then 505's `judge.sh` and `gates.py`; `r24arch/bypitch.py` on seasons played wit
 7. **My numbers in the brief were wrong in two places:** the bat's direction is worth 1.37 degrees a degree, not .9 (faulty tracking rows), and the launch part is where on the ball the bat meets it. `dirfit.py`'s output is replaced by 506, part 1.
 
 **Next: 4b18, first half** (`04b18-flight.md`, report 507): the bend, the real foul lines and the fielders' spots, tested apart in eight cells.
+
+### 506b. Where MLB's fielders stand, and ours don't (the architect, Dec 25, 2026, Korean time)
+From Savant's positioning page, 2024 to 2026, about 540,000 plate appearances (`r24arch/data/mlb-spots.csv`, `spots.sh`). The owner allowed the host that names the address. Feet from home / degrees (+ right field); ours is `n11`'s and `r11`'s, shade in:
+
+| | Right-handed batter: MLB | ours | Left-handed batter: MLB | ours |
+|---|---|---|---|---|
+| LF | 302 / -26.2 | 291 / -29 | 291 / -28.3 | 291 / -33 |
+| CF | 322 / +1.5 | 334 / +2 | 322 / -1.6 | 334 / -2 |
+| RF | 291 / +27.9 | 291 / +33 | 300 / +26.3 | 291 / +29 |
+| 1B | 107 / 31.5 | 104 / 30 | 116 / 38.3 | 104 / 36 |
+| 2B | 151 / 6.2 | 148 / 11 | 146 / 19.6 | 148 / 17 |
+| SS | 146 / -18.2 | 148 / -16 | 151 / -4.7 | 148 / -10 |
+| 3B | 120 / -36.6 | 104 / -35 | 120 / -25.4 | 104 / -29 |
+
+- **Corner outfielders:** 27 degrees out, not 31, as 505d's test guessed. The pull side also plays 9 to 11 ft deeper.
+- **Center fielder:** 12 ft too deep. Likely why grounders through the middle are picked up 35 ft deeper than MLB's (505d; *not tested*).
+- **Infield:** the third baseman 16 ft too shallow; the middle infielders shade toward the pull side by 5 degrees more than ours.
+- **A runner on second:** MLB's outfielders move in about 2 ft (*all states but none and first only*), ours 12 (`ofIn`).
+*Limits:* fielders with 10 or more plate appearances in a cell; "other" runners aren't split further.
+**Ruled:** 4b18 uses these spots as given, by batter's side, not as levers to fit.
