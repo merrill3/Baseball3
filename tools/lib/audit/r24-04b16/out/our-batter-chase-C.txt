@@ -1,0 +1,17 @@
+== our batter chase grid C : 988 player-seasons, 988 players, 1002696 events
+skill: spread 5.75 points. HOLES: size 2.16 (draws 1.99 to 2.32); share of a cell's true spread that is the player's own there 12 %
+cell                share  true spread  lean on skill  hole (SD)  range
+  fast over         14.0     5.24        0.77         2.77    2.44 to 3.03
+  fast under         8.2     5.90        0.98         1.82    0.91 to 2.38
+  fast inside       11.8     5.77        0.96         1.72    1.17 to 2.11
+  fast outside      16.2     5.40        0.87         2.07    1.76 to 2.36
+  slow over          2.5     5.38        0.91         1.12    0.00 to 2.82
+  slow under        23.3     7.26        1.18         2.59    2.37 to 2.79
+  slow inside        6.3     6.32        1.04         2.04    1.22 to 2.73
+  slow outside      17.7     6.52        1.10         1.52    1.07 to 1.86
+kinds: share of the holes' variance 95 7 6 3 0 -0  summed 95 102 108 110 110 110
+on players not used to find them, summed: 95 96 99 102 102 104
+  kind 1 (points a SD): fast over +2.8, fast under +1.5, fast inside +1.1, fast outside +2.1, slow over +0.4, slow under -2.6, slow inside -1.8, slow outside -1.7
+  kind 2 (points a SD): fast over -0.2, fast under +1.2, fast inside -1.0, fast outside +0.2, slow over +0.5, slow under -0.0, slow inside -0.6, slow outside +0.4
+  kind 3 (points a SD): fast over -0.1, fast under +0.4, fast inside +0.8, fast outside -0.6, slow over +1.2, slow under -0.0, slow inside -1.0, slow outside +0.2
+  kind 4 (points a SD): fast over -0.5, fast under +0.4, fast inside +0.4, fast outside +0.1, slow over -0.4, slow under -0.3, slow inside +0.6, slow outside +0.2
