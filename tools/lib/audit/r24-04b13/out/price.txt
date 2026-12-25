@@ -1,0 +1,16 @@
+hits without homers in 1,000    grounde  liners   flies pop-ups     all
+MLB, real                           266     605     107      14     277
+MLB balls, played                   263     610     113       4     277
+MLB balls on their own list         266     607     114       4     278
+MLB balls on our balls' list        280     597     107       2     280
+our balls, played                   277     588      81       1     262
+our balls on their own list         279     585      82       1     262
+our balls on MLB balls' list        262     595      88       4     259
+
+direction (pull below 0? as recorded), share by ninth, then hits at it
+grounders  MLB   10.1  12.2  14.7  10.0   7.4   7.4  10.4  13.9  13.8  |  343  231  161  181  464  202  225  306  312
+grounders  ours  10.0  11.1  11.7  11.9  11.9  11.9  11.7  10.6   9.2  |  399  239  205  182  393  162  236  318  414
+liners     MLB   10.8  11.0  10.8  10.9  11.7  11.7  11.3  10.8  11.0  |  709  497  660  625  523  606  669  515  691
+liners     ours   9.5  11.2  11.9  12.2  12.2  12.0  11.1  10.7   9.2  |  673  472  621  642  506  611  654  490  644
+flies      MLB   10.1   9.9  10.7  11.3  13.4  11.2  10.9  10.9  11.6  |  136   51  139  131   72  127  159   67  141
+flies      ours   9.2  10.1  11.5  12.7  13.0  12.5  11.7  10.0   9.4  |   85   40  104   97   48   95  118   49   91

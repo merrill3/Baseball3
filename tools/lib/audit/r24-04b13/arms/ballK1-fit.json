@@ -1,0 +1,106 @@
+{
+ "launch+curve+lift+level+off+pow+under+bar+bend": {
+  "SWING.missAt": {
+   "inside": -0.9622,
+   "outside": -0.6484,
+   "up": -0.5483,
+   "low": -0.3647,
+   "lowFast": 0.0,
+   "round": 2.5179
+  },
+  "TYPE.FF.reach": 1.1918,
+  "TYPE.SI.reach": 1.2474,
+  "TYPE.FC.reach": 1.1403,
+  "TYPE.SL.reach": 0.9172,
+  "TYPE.ST.reach": 1.0066,
+  "TYPE.CU.reach": 0.9999,
+  "TYPE.CH.reach": 0.9817,
+  "TYPE.FS.reach": 0.9455,
+  "TYPE.SI.chase": 1.999,
+  "TYPE.FC.chase": 3.383,
+  "SWING.noStrike": 1.0217,
+  "SWING.oneStrike": 0.9056,
+  "SWING.twoStrike": [
+   0.6955,
+   1
+  ],
+  "SWING.fairShare": {
+   "FF": 1.077,
+   "SI": 1.1503,
+   "FC": 1.0986,
+   "SL": 1.2084,
+   "ST": 1.0986,
+   "CU": 1.0866,
+   "CH": 1.2084,
+   "FS": 1.0986,
+   "two": 1.0,
+   "one": 1.0,
+   "off": 0.171
+  },
+  "TYPE.FC.lift": -8.04,
+  "TYPE.SL.lift": -6.62,
+  "TYPE.ST.lift": -5.58,
+  "TYPE.CU.lift": -6.73,
+  "TYPE.CH.lift": -13.94,
+  "TYPE.FS.lift": -14.36,
+  "SWING.meet": {
+   "at": -0.9385,
+   "height": 1.1792,
+   "rise": 0.0374
+  },
+  "TYPE.FF.lift": -5.96,
+  "TYPE.SI.lift": -14.77,
+  "SWING.heightLA": 4.94,
+  "SWING.attack": 14.85,
+  "SWING.depthLA": {
+   "at": [
+    10.0,
+    18.0,
+    24.0,
+    30.0,
+    36.0,
+    42.0,
+    52.0
+   ],
+   "deg": [
+    -7.53,
+    -15.22,
+    -8.14,
+    9.14,
+    5.07,
+    3.47,
+    -25.14
+   ]
+  },
+  "SWING.depthLoss": null,
+  "SWING.collision": 0.2314,
+  "SWING.depthBat": null,
+  "SWING.contactAll": 1.9,
+  "SWING.offCore": {
+   "share": 0.796,
+   "ref": 1.695
+  },
+  "SWING.early": {
+   "bar": 0.0,
+   "time": 0.0,
+   "from": 22.6
+  },
+  "SWING.rollOver": {
+   "from": 30.0,
+   "per": 0.0342,
+   "most": 0.5
+  },
+  "SWING.veloSd": 3.6,
+  "SWING.offUnder": 0.457,
+  "SWING.lateLoss": 0.6,
+  "SWING.speedCost": 0.046,
+  "BAT.launchK": 18.5371,
+  "SWING.launchCurve": 0.2116,
+  "SWING.launchCurveUnder": 0.1766,
+  "SWING.offLoss": 0.4805,
+  "SWING.offPow": 2.5042,
+  "SWING.bar.loss": 0.1523,
+  "SWING.bar.pow": 1.6004,
+  "SWING.launchPow": 3.7573
+ }
+}
