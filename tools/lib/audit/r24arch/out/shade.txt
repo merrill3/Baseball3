@@ -1,0 +1,15 @@
+hitters 60 | degrees: mean (+ right field), hitters apart (one SD); feet: mean, SD; r with how much he pulls his grounders (infield) or air balls (outfield)
+R LF 30  -26.4  1.4    303  3.9  r +0.79, 0.24 degrees a degree
+R CF 30    1.4  1.6    323  3.5  r +0.77, 0.27 degrees a degree
+R RF 30   27.9  1.0    293  3.6  r +0.77, 0.17 degrees a degree
+R 3B 30  -36.4  0.7    122  4.3  r +0.74, 0.11 degrees a degree
+R SS 30  -18.5  1.0    148  0.4  r +0.72, 0.17 degrees a degree
+R 2B 30    6.6  1.3    151  0.3  r +0.70, 0.20 degrees a degree
+R 1B 30   29.7  0.5    114  1.0  r +0.18, 0.02 degrees a degree
+L LF 30  -28.5  1.1    292  5.7  r +0.81, 0.14 degrees a degree
+L CF 30   -1.8  1.8    322  4.8  r +0.88, 0.25 degrees a degree
+L RF 30   26.2  1.3    300  3.4  r +0.88, 0.19 degrees a degree
+L 3B 30  -23.6  1.9    125  9.5  r +0.74, 0.28 degrees a degree
+L SS 30   -4.7  1.1    150  0.9  r +0.77, 0.17 degrees a degree
+L 2B 30   19.7  0.9    148  0.8  r +0.78, 0.15 degrees a degree
+L 1B 30   38.1  0.6    125  3.6  r +0.77, 0.09 degrees a degree

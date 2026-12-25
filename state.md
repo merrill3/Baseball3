@@ -15031,3 +15031,30 @@ From Savant's positioning page, 2024 to 2026, about 540,000 plate appearances (`
 - **A runner on second:** MLB's outfielders move in about 2 ft (*all states but none and first only*), ours 12 (`ofIn`).
 *Limits:* fielders with 10 or more plate appearances in a cell; "other" runners aren't split further.
 **Ruled:** 4b18 uses these spots as given, by batter's side, not as levers to fit.
+
+### 506c. The owner's five ideas, measured: rolling, spin, weather, fielders by hitter, and curves nobody expects (Dec 25, 2026, Korean time)
+**1. Rolling slows a ball:** already in (9.2 ft/s each second once it rolls, some at each bounce). Slowing outfield grass more changed little (505d), and our hard grounders already get through too rarely (.419 at 100+ mph, MLB .455: 506), so no more drag. **Balls that don't roll straight:** missing; in 4b18's brief as far as it can be sized.
+
+**2. The spin of batted balls.** MLB doesn't publish it, so it is read from carry: 40,000 of MLB's own hits (2024 to 2026, Denver out) flown by our physics at their speed, launch and direction (`r24arch/fly.py`, `fly.js`, `flyread.py`).
+- **On average our balls land right,** within 5 ft in every band. (A first look that compared our hits with MLB's said 10 to 17 ft too far on low liners; that was which balls get caught, and it is withdrawn.)
+- **Like balls are too alike:** at 95+ mph, a ball's own spread is 17 to 27 ft for liners in MLB, 7 to 14 in ours. Our backspin draw scales a lift that is near nothing at low launch and never turns into topspin (`spinSd`, `liftFull`). So MLB likely has **both** more topspin and more backspin on liners, not simply more of one. *Limits:* some of MLB's spread is tracking error; its size isn't known.
+- **By direction (85+ mph):** high liners and flies on the pull line go 18 ft too far in ours, low liners to the other side 6 to 12 too far. Pulled ones should dive (hook, topspin).
+
+**3. Weather:** what every ball of a game shares (wind, heat, humidity, park) is 3 to 7 ft of that spread, so it isn't the cause. The game draws the day's air density already (`airSd`: heat and humidity); **wind is missing.** It stays after R.
+
+**4. Fielders by hitter: yes, MLB's do it, ours don't.** Savant shades 51 % of plate appearances by left-handed hitters and 8 % by right-handed ones (2025). For 60 hitters (nobody on), a fielder's spot differs 1 to 2 degrees from hitter to hitter and follows how much he pulls (r .7 to .9 for all but first base against right-handers): about .2 degrees a degree. Depth differs 3 to 6 ft in the outfield. Ours look only at the batter's side. *Not read:* by pitcher (the page timed out).
+
+**5. Curves and expectation** (the owner: "If batters always expect the pitch to be a fourseamer, that'd explain why curves are better"). **The owner is right about the engine:** a pitch a hitter doesn't read is taken for a fastball, whatever the count, the mix or the pitch before (`pitch.js`, `expect`, `readChance`). **It explains part:**
+
+| Curves, wOBA | MLB | ours | on contact: MLB | ours |
+|---|---|---|---|---|
+| First pitch | .425 | .371 | **.415** | **.362** |
+| After a fastball | .285 | .271 | .381 | .378 |
+| After a curve | .261 | .249 | .382 | .373 |
+| Two strikes | .220 | .204 | .364 | .361 |
+| Pitchers who throw it under 10 % | **.324** | **.271** | .422 | .350 |
+| over 25 % | .271 | .258 | .376 | .365 |
+
+- **For it:** the gap is widest on the first pitch, where MLB's hitters do more damage and miss more (34.1 %, ours 29.8). That is what waiting for a pitch looks like: right, hit hard; wrong, miss (*judgment*).
+- **Against it:** after a fastball, where the surprise should be greatest, contact is right. And in MLB the rare curve is the *worst* one, as poor curves are thrown rarely; ours aren't. So part belongs to how much a pitcher throws what is good.
+**Ruled** (Claude's defaults): step 7 doesn't force curves down to MLB's wOBA by itself; it may not push them lower. What is left is 10b's (hitters guess), with this table as its target, and step 6's for the rare, poor curve.
