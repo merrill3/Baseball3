@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+    n,r=a.split(':'); u,v=map(int,(r.split('-')*2)[:2]); L=lambda n:[json.load(open(f'{P}{n}-{s}.json'))['line'] for s in range(u,v+1)]; l,b=L(n),L('r11'); M=lambda k:np.mean([q['league.'+k] for q in l]); k=[p['league.k_pct']-q['league.k_pct'] for p,q in zip(l,b)]
+                                                                                                                                                  ~^^^^^^^
+    n,r=a.split(':'); u,v=map(int,(r.split('-')*2)[:2]); L=lambda n:[json.load(open(f'{P}{n}-{s}.json'))['line'] for s in range(u,v+1)]; l,b=L(n),L('r11'); M=lambda k:np.mean([q['league.'+k] for q in l]); k=[p['league.k_pct']-q['league.k_pct'] for p,q in zip(l,b)]
+                                                                               ~~~~^^^^^^^^^^^^^^^^^^^^
+q3:905-908 blur 0.5
+  all hit                0.1   1.7   7.4  14.6  21.8  25.6  21.8   6.8   0.3
+     less MLB           -0.0   0.3  -0.4   0.2  -0.8   0.6   0.8  -0.7  -0.0
+  in play                2.4   8.0  27.0  60.5  79.1  58.6  22.4   6.1   1.5
+  most off, one inch: 0.8 (gate 2)
+  middle, spread by type, MLB / ours: FF 1.31 1.18 / 1.28 1.17 | SI 0.36 1.41 / 0.41 1.41 | FC 0.56 1.39 / 0.52 1.40 | SL 0.14 1.40 / 0.13 1.42 | ST 0.35 1.39 / 0.32 1.41 | CU -0.35 1.36 / -0.23 1.41 | CH -0.04 1.37 / -0.08 1.38 | FS -0.21 1.38 / -0.20 1.38
+MLB    10.41 |  4.79 |  0.00 | 88.39 | 39.6 | 1.56 | 43.9 | 25.28, 0.00 | 50.83, 0.00; 50.5 50.6 51.3
+q3      9.90 |  4.00 |  4.65 | 89.45 | 40.7 | 1.92 | 43.2 | 25.08, 1.24 | 51.83, 2.67; 50.7 50.9 53.5
+launch a foot (within 3)    MLB     9.8   12.5   10.4   11.6    9.1    6.8    9.4    8.7
+                            q3     11.1   13.3   12.6    8.7    6.7    6.0    6.3    4.4
+exit less the average       MLB   +2.24  +0.70  -0.63  -1.10  -2.80  -0.85  -2.44  -1.80
+                            q3    +1.08  +0.67  +0.90  -0.30  -1.87  -2.26  -1.46  -1.57
+  SL MLB    6.9   10.4   15.2   18.7   21.6   21.5 
+  SL q3     6.3    8.2   11.2   13.4*  14.4*  19.4 
+  CU MLB    5.5    7.1    9.2   12.0   10.3   15.9 
+  CU q3     6.3    7.3    8.8   10.0   11.6   22.4*
+  CH MLB    6.7    9.1   12.9   15.3   16.5   16.2 
+  CH q3     4.2    5.5    7.4*   7.9*  10.5*   9.6*
+launch at the 10 25 50 75 90th by type and height, average gap in degrees (weighted by MLB's balls):
+  q3     2.2   1.6   1.7   2.4   3.1  worst cell of 1,500+ MLB balls: CH 2.9 ft, -12 at the 90th
+q3 905-908 | gap 1.90 (gate 2.5), weighed by balls 1.80 | 95+ at 20 to 40 pulled 15+ 35.7 (35 to 39), other 23.7 (21.2)
+   gap of each band [1.8 2.1 2.1 2.  2.  1.6 1.2 2.3]
+   under 60, launch under 10 -25/-6/15/31/40 (2.3%) | 10 to 40 -32/-19/2/22/35 (1.0%) | 40+ -37/-25/-4/19/34 (0.5%)
