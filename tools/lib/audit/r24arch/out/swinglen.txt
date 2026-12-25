@@ -1,0 +1,15 @@
+944883 swings; by year bat speed, length: {2024: {'bat_speed': 70.67, 'swing_length': 7.28}, 2025: {'bat_speed': 70.99, 'swing_length': 7.27}, 2026: {'bat_speed': 71.26, 'swing_length': 7.28}}
+991 hitter seasons. correlations across hitters:
+       bs    mx    sd    ln    wh    aa    ev   age
+bs   1.00  0.95  0.21  0.58  0.60  0.14  0.70 -0.08
+mx   0.95  1.00  0.45  0.55  0.54  0.08  0.66 -0.07
+sd   0.21  0.45  1.00  0.09  0.04 -0.17  0.15 -0.03
+ln   0.58  0.55  0.09  1.00  0.41  0.30  0.32  0.11
+wh   0.60  0.54  0.04  0.41  1.00  0.49  0.41 -0.04
+aa   0.14  0.08 -0.17  0.30  0.49  1.00  0.18  0.12
+ev   0.70  0.66  0.15  0.32  0.41  0.18  1.00 -0.01
+age -0.08 -0.07 -0.03  0.11 -0.04  0.12 -0.01  1.00
+across: mph for +.5 ft of length 1.91 | whiff points: +1 mph 1.27, +.5 ft 0.78 (both held)
+inside a hitter: mph for +.5 ft alone 1.09 | with contact depth, place, pitch speed, strikes held 2.14 | whiff points, +1 mph and +.5 ft, all held: -1.17, 2.17
+year to year r: speed 0.93, top tenth 0.91, length 0.94; change in length and change in speed r 0.46; spread of a yearly change, mph 0.99, ft 0.14 (n 480)
+spread across hitters: speed 2.62 mph, length 0.40 ft; fast swings by length third at the same speed, whiff %: ['25.7', '25.9', '27.2']

@@ -15152,3 +15152,6 @@ MLB 2024 to 2026 (`r24arch/weakgb.py`); sides are past 15 degrees.
 - **Not right:** "late contact kills exit speed" is not where most soft grounders come from. **34 % of grounders under 75 mph are met farthest out front (too early), 21 % deepest;** the softest fifth is the one out front (81 mph, others 87 to 90). A jam alone doesn't turn the ball: at the same depth, badly hit inside pitches are pulled as much or more. Spin kicking a grounder sideways can't be checked here.
 - **The clue:** a soft grounder follows the bat less, at both ends. Degrees to the pull side by depth, deepest fifth to farthest out front: firm ones -12, 9, 21, 30, 36; **soft ones 1, 19, 23, 20, 12.** So mishits drift toward the middle from either side. This table is 4b15c's target for weak grounders, in place of "slides off to the other side", which is why 506's one-way number came out wrong (*judgment*).
 - **Also seen:** grounders up the middle (within 15 degrees) are hits .339 in MLB, .244 in `n11`. The infielders' spots and reach (507).
+
+### 506j. What Raw Power is made of (the owner opened it, Dec 25, 2026, Korean time)
+Logged in `docs/gameplay/adjusting.md`, last part, with swing length measured (`r24arch/swinglen.py`). Open: which of three shapes. Work only at steps 10 to 12.
