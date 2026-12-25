@@ -1,0 +1,16 @@
+fouls 365933, no launch 12.0 %
+  depth 0 to 10: fouls 86 % of contact; without launch 8.7 % (7.5 % of all contact); tracked fouls: 90+ mph 18 %, -10 to 35 degrees 78 %, both 15.4 %; fair both 16.8 %
+  depth 10 to 14: fouls 78 % of contact; without launch 9.0 % (7.0 % of all contact); tracked fouls: 90+ mph 12 %, -10 to 35 degrees 67 %, both 10.5 %; fair both 28.0 %
+  depth 14 to 18: fouls 69 % of contact; without launch 9.1 % (6.2 % of all contact); tracked fouls: 90+ mph 9 %, -10 to 35 degrees 51 %, both 6.7 %; fair both 35.3 %
+  depth 18 to 22: fouls 60 % of contact; without launch 9.9 % (5.9 % of all contact); tracked fouls: 90+ mph 6 %, -10 to 35 degrees 36 %, both 3.1 %; fair both 38.9 %
+  depth 22 to 26: fouls 50 % of contact; without launch 10.7 % (5.3 % of all contact); tracked fouls: 90+ mph 4 %, -10 to 35 degrees 26 %, both 1.2 %; fair both 40.8 %
+  depth 26 to 30: fouls 42 % of contact; without launch 12.4 % (5.2 % of all contact); tracked fouls: 90+ mph 5 %, -10 to 35 degrees 21 %, both 0.8 %; fair both 42.6 %
+  depth 30 to 34: fouls 39 % of contact; without launch 13.9 % (5.4 % of all contact); tracked fouls: 90+ mph 9 %, -10 to 35 degrees 21 %, both 3.3 %; fair both 44.6 %
+  depth 34 to 38: fouls 42 % of contact; without launch 14.8 % (6.2 % of all contact); tracked fouls: 90+ mph 21 %, -10 to 35 degrees 25 %, both 11.0 %; fair both 43.0 %
+  depth 38 to 42: fouls 50 % of contact; without launch 14.1 % (7.1 % of all contact); tracked fouls: 90+ mph 31 %, -10 to 35 degrees 33 %, both 19.3 %; fair both 35.9 %
+  depth 42 to 46: fouls 62 % of contact; without launch 13.1 % (8.2 % of all contact); tracked fouls: 90+ mph 33 %, -10 to 35 degrees 39 %, both 22.1 %; fair both 24.4 %
+  depth 46 to 50: fouls 71 % of contact; without launch 13.1 % (9.3 % of all contact); tracked fouls: 90+ mph 28 %, -10 to 35 degrees 40 %, both 19.1 %; fair both 11.8 %
+  depth 50 to 56: fouls 73 % of contact; without launch 14.0 % (10.3 % of all contact); tracked fouls: 90+ mph 21 %, -10 to 35 degrees 39 %, both 14.2 %; fair both 3.2 %
+by year {2024: 0.113, 2025: 0.124, 2026: 0.123}
+most common (exit speed, launch) among tracked fouls: {(75.0999984741211, 45.0): 46, (73.9000015258789, 53.0): 37, (74.69999694824219, 52.0): 36, (75.30000305175781, 61.0): 35, (75.0999984741211, 48.0): 34, (75.0999984741211, 49.0): 34, (72.0, 36.0): 33, (74.9000015258789, 47.0): 33, (76.5, 51.0): 33, (77.4000015258789, 49.0): 33, (77.9000015258789, 14.0): 33, (75.5999984741211, 28.0): 33}
+and among balls in play: {(100.69999694824219, 20.0): 38, (105.19999694824219, 22.0): 38, (100.4000015258789, 16.0): 37, (103.19999694824219, 15.0): 37, (102.9000015258789, 20.0): 36, (97.5, 11.0): 36}
