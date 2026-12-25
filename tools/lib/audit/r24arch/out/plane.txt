@@ -1,0 +1,12 @@
+2025 314961 swings; the rise itself: spread 10.73
+  one plane, a0 = 15.2: middle miss 4.35, spread 7.12, bias -0.09
+  a0 by hitter: middle 15.0, 10th to 90th 7.7 to 22.9 (370 hitters)
+  a0 by hitter used: middle miss 3.71, spread 6.24, bias -0.14
+  a straight fit on direction and tilt, 4 numbers: middle miss 3.98, spread 6.40, bias -0.00
+  a0 by depth <20 -26 -32 -38 >38: [17.7, 16.1, 15.2, 14.6, 13.2] | by height <1.8 -2.4 -3 >3: [10.3, 13.3, 16.4, 23.0]
+2026 315934 swings; the rise itself: spread 10.76
+  one plane, a0 = 15.3: middle miss 4.34, spread 7.00, bias -0.27
+  a0 by hitter: middle 15.0, 10th to 90th 6.6 to 23.2 (378 hitters)
+  a0 by hitter used: middle miss 3.62, spread 6.10, bias -0.13
+  a straight fit on direction and tilt, 4 numbers: middle miss 3.98, spread 6.30, bias -0.00
+  a0 by depth <20 -26 -32 -38 >38: [17.2, 15.7, 15.0, 14.6, 13.3] | by height <1.8 -2.4 -3 >3: [10.3, 13.2, 16.2, 22.4]

@@ -1,0 +1,12 @@
+2025 75671 fair balls; the lead by the formula: 10 50 90 [-1.8  5.1 12.8]
+  centre, travel, tilt x miss  [14.8  1.7] spread 13.66 surprise on the other half 3.8252
+  + lead, its 1.7 held         [8.12] spread 17.81 surprise on the other half 3.9198
+  + lead, fitted               [13.61  1.63  0.2 ] spread 13.62 surprise on the other half 3.8219
+  + feet inside                [15.17  1.58 12.25] spread 12.09 surprise on the other half 3.7225
+  + lead and feet inside       [13.12  1.46  0.36 12.64] spread 11.97 surprise on the other half 3.7109
+2026 75203 fair balls; the lead by the formula: 10 50 90 [-1.8  5.2 12.9]
+  centre, travel, tilt x miss  [15.27  1.69] spread 13.30 surprise on the other half 3.8182
+  + lead, its 1.7 held         [8.67] spread 17.53 surprise on the other half 3.9198
+  + lead, fitted               [14.09  1.62  0.2 ] spread 13.27 surprise on the other half 3.8165
+  + feet inside                [15.66  1.57 12.31] spread 11.74 surprise on the other half 3.7150
+  + lead and feet inside       [13.57  1.44  0.36 12.73] spread 11.62 surprise on the other half 3.7068
