@@ -11,7 +11,7 @@ W='batter stand events launch_angle hc_x hc_y inplay bunt'.split()
 b=pd.concat([pd.read_csv(f,sep='\t',usecols=W,low_memory=False) for f in sorted(glob.glob('/root/b3-audit/ruled/pitches-2025-*'))])
 for c in W:
     if c not in('stand','events'): b[c]=pd.to_numeric(b[c],errors='coerce').astype(float)
-b=b[(b.inplay==1)&(b.bunt!=1)].dropna(subset=['hc_x','launch_angle']); b['pull']=np.degrees(np.arctan2(b.hc_x-125.42,198.27-b.hc_y))*np.where(b.stand=='R',-1,1)
+b=b[(b.inplay==1)&(b.bunt!=1)].dropna(subset=['hc_x','launch_angle']); b['pull']=np.degrees(np.arctan2(b.hc_x-126.0,205.0-b.hc_y))*np.where(b.stand=='R',-1,1)
 g=b[b.launch_angle<10].groupby(['stand','batter']).pull.mean(); a=b[b.launch_angle.between(10,50)].groupby(['stand','batter']).pull.mean()
 print('hitters',len(P),'| degrees: mean (+ right field), hitters apart (one SD); feet: mean, SD; r with how much he pulls his grounders (infield) or air balls (outfield)')
 for h in 'RL':

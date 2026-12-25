@@ -1,0 +1,19 @@
+Nathan's four points (8 98, 22 96, 11 98, 26 100): 7.2 99 22.0 94 11.2 100 25.8 100
+exit speed, collision minus real, hits near the sweet spot: launch under 0 -10.2, 0-30 -14.5, 30+ -20.3
+offset in inches (+ bat under the ball), balls in play, by height [1.5, 2, 2.5, 2.9, 3.2, 3.6] : mean and spread; slope an inch a foot
+FF mean +0.23 +0.36 +0.45 +0.49 +0.53 | spread 1.17 1.25 1.31 1.38 1.42 | slope 0.19 | attack 6 7 8 8 9
+SI mean -0.07 +0.06 +0.18 +0.31 +0.40 | spread 1.03 1.09 1.17 1.23 1.28 | slope 0.31 | attack 4 5 6 6 7
+FC mean -0.19 -0.07 +0.08 +0.24 +0.25 | spread 1.39 1.48 1.51 1.53 1.54 | slope 0.32 | attack 9 9 9 9 9
+SL mean -0.43 -0.29 -0.13 -0.01 +0.15 | spread 1.52 1.60 1.66 1.67 1.67 | slope 0.34 | attack 11 11 11 10 10
+ST mean -0.56 -0.50 -0.35 -0.29 -0.30 | spread 1.65 1.74 1.79 1.81 1.87 | slope 0.20 | attack 11 12 12 12 12
+CU mean -0.83 -0.71 -0.52 -0.35 -0.35 | spread 1.54 1.58 1.61 1.63 1.62 | slope 0.34 | attack 11 11 10 9 10
+CH mean -0.55 -0.52 -0.45 -0.31 -0.23 | spread 1.55 1.63 1.71 1.73 1.75 | slope 0.16 | attack 12 12 12 12 12
+FS mean -0.54 -0.48 -0.28 -0.23 -0.23 | spread 1.48 1.55 1.60 1.65 1.69 | slope 0.24 | attack 11 11 11 11 11
+high curves, 2.9 to 3.6 ft, by strikes: n, bat, attack, out front, launch, under 0, 50+
+0-1 strikes 709 70.6 9.8 30.1 22 0.21 0.13
+2 strikes 685 69.0 8.6 29.5 17 0.26 0.11
+early or late (contact point against the usual at that height, 4 in): launch angle for early minus late; curves low and high, fastballs
+CU 1.5 2.2 early 14.2, usual 12.5, late 0.7 offset -1.65 -0.62 -0.19
+CU 2.9 3.6 early 23.7, usual 20.7, late 6.2 offset -1.15 -0.07 +0.09
+FF 1.5 2.2 early 23.7, usual 14.5, late -0.6 offset -0.02 +0.49 +0.21
+FF 2.9 3.6 early 33.9, usual 28.7, late 11.8 offset +0.02 +0.76 +0.53

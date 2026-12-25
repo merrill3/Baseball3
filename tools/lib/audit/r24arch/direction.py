@@ -6,7 +6,7 @@ def load(p):
     for c in W:
         if c in d and c not in('stand','pitch_type'): d[c]=pd.to_numeric(d[c],errors='coerce').astype(float)
     d=d[(d.inplay==1)&(d.bunt!=1)&d.launch_speed.notna()&d.launch_angle.notna()].copy()
-    d['dir']=pd.to_numeric(d.spray,errors='coerce') if 'spray' in d else np.degrees(np.arctan2(d.hc_x-125.42,198.27-d.hc_y))
+    d['dir']=pd.to_numeric(d.spray,errors='coerce') if 'spray' in d else np.degrees(np.arctan2(d.hc_x-126.0,205.0-d.hc_y))
     s=np.where(d.stand=='R',-1,1); d['pull']=s*d['dir']; d['inn']=-d.plate_x*np.where(d.stand=='R',1,-1)   # inn: feet toward the batter
     if 'attack_direction' in d: d['ad']=-pd.to_numeric(d.attack_direction,errors='coerce'); d['depth']=pd.to_numeric(d.intercept_ball_minus_batter_pos_y_inches,errors='coerce')
     return d[d.pull.abs()<60]

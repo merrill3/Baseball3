@@ -11,7 +11,7 @@ def load(p):
 with Pool(3) as p: d=pd.concat(p.map(load,['/root/b3-audit/ruled/pitches-%d-*'%y for y in(2024,2025,2026)]),ignore_index=True)
 print('fouls',(d.inplay!=1).sum(),'with exit speed and launch: %.0f%%; balls in play %.0f%%'%(100*d[d.inplay!=1][['launch_speed','launch_angle']].notna().all(axis=1).mean(),100*d[d.inplay==1][['launch_speed','launch_angle']].notna().all(axis=1).mean()))
 d['dep']=d.intercept_ball_minus_batter_pos_y_inches; d=d[(d.bat_speed>=50)&(d.launch_angle<10)&(d.attack_direction.abs()<60)].dropna(subset=['dep','launch_speed']).reset_index(drop=True)
-d['pull']=np.degrees(np.arctan2(d.hc_x-125.42,198.27-d.hc_y))*np.where(d.stand=='R',-1,1); fair=d.inplay==1; e=d[fair].dep.quantile([0,.2,.4,.6,.8,1]).values.copy(); e[0],e[-1]=-99,199; d['q']=pd.cut(d.dep,e,labels=False)
+d['pull']=np.degrees(np.arctan2(d.hc_x-126.0,205.0-d.hc_y))*np.where(d.stand=='R',-1,1); fair=d.inplay==1; e=d[fair].dep.quantile([0,.2,.4,.6,.8,1]).values.copy(); e[0],e[-1]=-99,199; d['q']=pd.cut(d.dep,e,labels=False)
 P=lambda z:.5*(1+erf(z/2**.5)); PV=np.vectorize(P)
 def fit(x,ff):  # a normal cut at +-45: mean and spread that match the fair balls' histogram AND, second line, the foul share as well
     b=np.arange(-45,46,5); n=np.histogram(x,b)[0]; o=[]

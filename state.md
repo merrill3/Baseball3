@@ -15387,3 +15387,81 @@ Tossed cells: `balls18.py`, `toss.sh` with `cells.txt`, `cells2.txt`, `cells3.tx
 - **The slow half has its cause: our infielders pay too much for throwing on the run.** The ground isn't the cause of the hard half: any drag moves it by .01.
 - **The last line fits every speed within .04 with two numbers, but 507's table 6c says a later start is the wrong shape** (MLB is higher near a fielder and lower far from one). So the hard half stays open: spots that vary more do fit by distance.
 **Gemini's second round** (the owner brought it): **right** that 506k's 60 degrees is too high. Without choppers (launch -20 to 10) early soft balls go foul 38 %, true mean +36, spread 33; firm ones 46 %, +44, 14. So both hold: wider scatter and a little less pull. Choppers under -20 degrees go foul about 80 % of the time. **4b15c fits what is measured** (foul share by launch, depth and speed; the fair balls' mean and spread), never the fitted mean. **Half right** on the infield: a slower ground does explain slow balls (with `rollDecel`), not hard ones; "react later and charge better" is the nearer half.
+
+### 507b. Home plate was in the wrong place in our MLB directions, and the second baseman's spot is off (the architect, Dec 25, 2026)
+Found while testing Gemini's idea (brought by the owner) that MLB's average spot hides shading. MLB 2025, `r24arch/`: `homeplate.py`, `shadecheck.py`, `liners.py`, `infield.py`, outputs in `out/`.
+1. **Home plate is at (125.96, 204.0) in Savant's `hc_x`, `hc_y`, 2.391 ft a unit**, not our (125.42, 198.27), 2.495. Caught flies' tracked distances fit within .5 ft (median), and all 30 parks give the same point within .3. Savant's own feet use (125.20, 203.40), 2.41. (*The script's third check, where fair hits stop, was set up badly and shows nothing.*)
+   - **What it bends:** grounders most. Their spread is 23 degrees, not 29; pulled by 15+ 57 %, not 60. Liners and flies move by about a point; distances by a few ft. Our engine's own directions are exact, so every grounder comparison by direction was skewed.
+   - **Mended:** the scripts in `r24arch/`. **Not mended or rerun:** `pick18.py`, `prep15.py`, `left22.py`, `side22.py`, `balls.py`, `spray.py` and older ones; the MLB numbers by direction in 497 to 507, `checkpoints.py`'s among them. `tables.js` had its own fitted point (128, 215) for pull share.
+2. **507a's weak grounders hold:** early soft balls, launch -20 to 10: true mean +36, spread 31; firm +43, 14.
+3. **Gemini's shading idea, by Savant's label:** no. 100+ mph grounders within 2 degrees of a spot are hits .276 in standard alignment and .264 when shaded. Movement *inside* "standard" can't be seen.
+4. **The second baseman against right-handers stands near 11 degrees, not the page's 6.7.** Hard liners caught by them, nobody on: 10.8 +- 1.0 (81), and most grounder outs at 9 to 15. The shortstop and third baseman agree with the page within .5; the first baseman against right-handers is 32.8 +- .7 (43) against 29.7. Why the page differs: unknown.
+5. **Tossed on `f3`'s field, nobody on** (hits on grounders; the last column is the mean gap to MLB by 5 degrees of direction at 85+ mph, right-handers):
+
+| | 60-75 mph | 85-95 | 95-100 | 100+ | 100+ within 2 degrees | 100+ past 10 degrees | Gap |
+|---|---|---|---|---|---|---|---|
+| MLB | .118 | .216 | .309 | .435 | .243 | .783 | |
+| page's spots | .220 | .220 | .306 | .396 | .172 | .685 | .119 |
+| second baseman at 11 | .215 | .226 | .304 | .406 | .154 | .798 | .065 |
+| and first baseman 32.5, `onRun` .014 | .113 | .212 | .294 | .394 | .146 | .782 | .074 |
+| and infielders' spots vary 12 ft | .161 | .244 | .327 | .426 | .275 | .723 | .061 |
+
+- **"Too sure" shrinks to one place:** hard balls near a fielder (.15 for hits, MLB .24). Far from one we now match. Moving the first baseman didn't help (.065 to .066), so that spot isn't settled.
+- Left-handers' gap stays .10 in every row: we give up too few hits up the middle and in the first-base hole. Open.
+
+**Ruled** (Claude's defaults): the new home plate everywhere from here on; the second baseman at 11 degrees against right-handers, to be checked on 2024 and 2026; 4b18b refits on both. The joint build and the big test reread every MLB number by direction first.
+
+### 507c. One home plate for every tool: (126.0, 205.0), 2.375 ft a unit (the architect, Dec 25, 2026)
+The 4b18b session found the same mistake on its own, before 507b reached it, from about 46,000 caught balls (*its count; its `out/hc.txt`*): (126.0, 205.7), 2.366. As read before, 36 % of the first baseman's grounder outs lay in foul ground; with home moved, 1.0 %.
+- **Why two answers:** Savant's plot isn't quite to scale. Steep flies to 300 ft give y 203.8, long ones 206 (`r24arch/homeplate3.py`). The gap moves a grounder by a degree at most, at the lines.
+- **Ruled** (Claude's default): **(126.0, 205.0), 2.375**, both seasons' own fit in that session. It replaces 507b's point. `r24arch/` is mended and 507b's four scripts rerun: every finding holds (second baseman 10.7 +- 1.0; gap for right-handers .120 to .066; early soft and firm grounders +35 and +43). First baseman against right-handers 32.1 +- .6.
+- **Doubles by line** are gated on the corrected MLB numbers, same 15 % width; the old ones were misreadings. **505's and 506's** directions are reread by the joint build before any target is set.
+
+### 507d. Hard balls at a fielder: what we lack is balls that are reached but not held (the architect, Dec 25, 2026)
+Gemini's suggestion (brought by the owner): split MLB's play descriptions by fielding error, throwing error and "deflected". Done on 2025, nobody on, with one split added: did the hit stay in the infield (`r24arch/atfielder.py`). It says no public count of bobbles or bad hops exists (*its claim, not checked*).
+
+| 100+ mph grounders, degrees from the nearest spot; per 100 balls | 0-1 | 1-2 | 2-3 | 3-4 | 4-6 | 6-8 | 8-10 |
+|---|---|---|---|---|---|---|---|
+| MLB: hits through to the outfield | 17.6 | 19.4 | 19.3 | 28.0 | 32.8 | 43.1 | 50.4 |
+| ours (`f3`, second baseman at 11, `onRun` .014) | 14.9 | 13.6 | 17.8 | 19.2 | 30.5 | 42.3 | 58.5 |
+| **MLB: hits knocked down or deflected** | **6.7** | **4.0** | **5.5** | **5.2** | **7.3** | **6.7** | **7.1** |
+| **ours: hits an infielder picks up** | **.5** | **.5** | **.8** | **1.6** | **1.6** | **2.3** | **1.4** |
+| MLB: errors | 1.9 | 2.7 | 1.1 | 2.5 | 1.5 | 1.4 | 1.4 |
+
+- **The missing part:** 4 to 6 in 100 hard balls are reached and not held, whatever the distance. Near a fielder that is about half of what we lack, and a cause, not a patch. Errors are only 1 to 3 in 100.
+- **Balls through** are 3 to 9 too few within 4 degrees and 8 too many at 8 to 10. Letting spots vary by 12 ft overshoots near a fielder (24 to 28), so if spots vary more, it is by less than that.
+- *Not separated:* a play knocked down and one simply beaten out by the runner; deflections off the pitcher.
+**Ruled** (Claude's default): 4b18b tries a chance to reach but not hold that grows with the ball's speed, sized to this table, **before** any wider spots.
+
+### 507e. High curves' pop-ups are one end of a wider fault: our launch angle follows the ball's height too steeply (the architect, Dec 25, 2026)
+The owner asked for a question for Gemini on high curves; this came out of measuring for it. `n11`, 104 to 106, beside MLB (`r24arch/highcurve.py`, `heightslope.py`). Balls in play, 1.5 to 3.6 ft.
+
+| Launch angle, degrees a foot of height | Curve | Sweeper | Slider | Cutter | Sinker | Changeup | Splitter | Four-seamer |
+|---|---|---|---|---|---|---|---|---|
+| MLB | 6.8 | 9.1 | 11.6 | 10.4 | 12.5 | 9.4 | 8.7 | 9.8 |
+| ours | **33.3** | 22.0 | 22.6 | 21.1 | 21.9 | 16.1 | 15.8 | 15.1 |
+| MLB, 95+ mph; under 80 mph | 5.8; 9.4 | 6.7; 8.7 | 7.9; 15.4 | 7.9; 15.1 | 9.5; 22.2 | 7.5; 5.6 | 6.8; 10.1 | 7.2; 14.8 |
+| ours, 95+; under 80 | 19.9; 45.1 | 10.6; 39.9 | 10.9; 39.8 | 9.8; 40.4 | 10.6; 41.9 | 8.5; 26.6 | 8.2; 24.2 | 8.8; 25.7 |
+
+- **It corrects 506e part 1:** not only pop-ups. High curves (3.2 to 3.6 ft) are hit into the ground 4 % of the time (MLB 24) and popped up 36 % (10); low ones (1.5 to 2 ft) the other way, 55 % into the ground (MLB 34). Every type shares it; curves are worst. Within the same hitters MLB's slope is the same (7.0 on curves).
+- **Best-hit balls are nearly right but for curves; mishits are 2 to 5 times too steep.** In MLB a mishit on a high ball can go over or under it; ours goes under.
+- **Which rule** (*read from the code, not yet switched off to prove it*): `SWING.meet.height` passes the bat under a high ball and over a low one (1.18 in a foot), and `near.slope` adds 1.08 on curves, the most of any type. 4b21 fitted both to **misses** by height. So one number is made to do misses and launch, and can't do both.
+- **Also ours, not MLB's, on curves of 2.9 to 3.2 ft:** swings 56 % (34), at 3.2 to 3.6 ft 46 % (20); the bat stays at 72 mph (69).
+- **MLB's swings do change with height:** on curves from 1.5 to 3.6 ft the tilt goes 34 to 27 degrees, the attack angle 16 to 6, the contact point 40 to 28 in out front, and whiffs' miss distance 2.7 to 1.1 in.
+**Ruled** (Claude's default): 4b15c opens here. It proves the cause by turning `near.slope` and `meet.height` down, then looks for what makes misses by height without steering launch. The big test gets launch by height and type as a line.
+
+### 507f. The steady miss is real in MLB; what keeps it out of balls in play is the foul (the architect, Dec 25, 2026)
+The owner brought Gemini's answer to 507e's question. Its best gift is a source: **Savant's swing timing page gives how often every swing passes over or under the ball by more than 2 in, misses included, by pitch height and type** (2025 and 2026, 651,000 swings; `r24arch/data/timing/`, `underover.py`). Mean and spread below assume a bell curve.
+
+| Inches a foot of height the bat drifts from over to under | Four-seamer | Sinker | Cutter | Slider | Sweeper | Curve | Changeup | Splitter |
+|---|---|---|---|---|---|---|---|---|
+| MLB | 1.25 | 1.70 | 1.93 | 2.00 | 1.64 | **1.58** | 1.35 | 1.50 |
+| ours (`meet.height` + `near.slope`) | 1.35 | 1.75 | 1.96 | 1.69 | 1.36 | **2.26** | .95 | 1.00 |
+
+- **Gemini's main claim is wrong** (small bias, more scatter at the edges). On whiffs at high curves MLB's bat is under 89 %, over 4 %; at low ones over 80 %, under 1 %. The spread hardly grows with height (1.6 to 2.0 in everywhere).
+- **507e's cause is wrong too, but for curves:** `meet.height` is close to MLB's. Curves' is .7 too steep; changeups and splitters are .4 to .5 too flat, sliders and sweepers .3.
+- **The cause that fits (`window.py`): balls met far off the centre go foul.** MLB's own means and spreads, put through Nathan's collision, give 24 to 33 degrees a foot if everything stays fair. If a ball stays fair only within about **1.4 in** of the centre, all eight types come within 1.2 degrees a foot of MLB's 6.8 to 12.5, on average. One number. Balls in play off by more than 2 in are 0 to 6 % in MLB.
+- **Not done by it:** a hard window makes almost no pop-ups over 50 degrees (.9 % of high four-seamers, MLB about 20). A fading one makes 12 %, but steepens the slope again by 1 to 5 degrees a foot, most on curves (12.3, MLB 6.8; last lines of `out/window.txt`). So the shape of the fade is 4b15c's to fit, on fouls, launch and pop-ups together. This is also map's "fouls by under or over the ball 8.0 off".
+- **Also from Gemini, checked:** the collision formula matches Nathan's four published points within .8 degrees and 2 mph (*the four points are as Gemini quotes them*). High curves by strikes: no two groups, only a little lower with two (median 17 against 22 degrees). Being early on a high curve does not flip the miss to under. Attack angle on *balls in play* hardly moves with height (curves 11 to 10); 507e's 16 to 6 was all swings.
+- **Still ours to mend:** we swing at 46 % of curves at 3.2 to 3.6 ft (MLB 20).
+**Ruled** (Claude's default; replaces 507e's): 4b15c starts from (1) MLB's drift by type from this page, (2) one collision for launch, speed and spin (506g), (3) a chance of fair that fades with the distance off the centre. Three causes in place of `launchK`, the launch curves, `heightLA` and much of `near`.
