@@ -12906,3 +12906,7 @@ Packet 2 priced both on MLB, 2024 to 2026 (`tools/lib/audit/r24-04b9j/ball/` on 
 - **Velocity goes back:** `SWING.veloSd` is freed (it follows the path as `contactAll` does). Ten points -0.24 to -0.35 runs in paired games.
 - **Raw Power may rise:** today's engine underprices it. The limit is +0.29 to +0.42 for ten points, the lower half of MLB's bracket, in place of "within a third of today" (495c). *Said plainly:* this was ruled after the table was seen, and the packet's own steadiness test failed for bat speed (the two MLB ways differ by 3.5 errors). The direction is the same in both; only the size isn't steady.
 - **For the map, later:** a faster MLB pitcher gives up fewer homers (-0.056 a game a mph); ours don't.
+
+### 495e. The architect's ruling: homers by type, and balls hit from under (Dec 25, 2026, Korean time; after packet 2's first setting, before its second)
+- **Homers by type, final: at most 0.7 a 100 balls in play from MLB for one type, 0.45 on average.** The first setting is at 0.26 on average; splitters alone miss (2.16, MLB 3.52).
+- **`SWING.offUnder` is freed,** one number for all types: balls hit at 45 degrees and higher left 3 to 5 mph softer than MLB's.
