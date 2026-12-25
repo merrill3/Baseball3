@@ -1,0 +1,58 @@
+
+batter: MLB 724, ours 823. Telling ours from MLB on ties alone: 0.732 (0.5: cannot). MLB 2024 from 2026: 0.494
+pairs 276 past 5 errors 27
+  misses                     x misses, middle             MLB +0.76  ours +0.92
+  misses, high fastballs     x fouls                      MLB +0.54  ours +0.05
+  misses, high fastballs     x strikeouts                 MLB +0.75  ours +0.42
+  misses, high fastballs     x misses, two strikes        MLB +0.76  ours +0.48
+  misses                     x misses, high fastballs     MLB +0.82  ours +0.60
+  misses, low slow pitches   x fouls                      MLB +0.22  ours +0.57
+  fouls                      x launch spread              MLB -0.15  ours +0.22
+  misses, high fastballs     x misses, low slow pitches   MLB +0.41  ours +0.07
+  misses, high fastballs     x swings at strikes          MLB +0.37  ours +0.03
+  pop-ups                    x launch spread              MLB +0.45  ours +0.67
+  swings at strikes          x strikeouts                 MLB +0.12  ours -0.19
+  misses, middle             x misses, two strikes        MLB +0.67  ours +0.80
+  misses, low slow pitches   x chases                     MLB +0.06  ours +0.34
+  misses                     x hits on liners             MLB +0.36  ours +0.08
+  chases                     x walks                      MLB -0.78  ours -0.87
+  swings at strikes          x walks                      MLB -0.42  ours -0.63
+  misses, high fastballs     x hits on liners             MLB +0.28  ours -0.00
+  misses, two strikes        x hits on liners             MLB +0.34  ours +0.07
+  hits on grounders          x launch spread              MLB -0.04  ours -0.31
+  strikeouts                 x hits on liners             MLB +0.31  ours +0.05
+  misses                     x swings at strikes          MLB +0.36  ours +0.11
+  bat speed                  x squared up                 MLB -0.56  ours -0.35
+  pop-ups                    x bat speed                  MLB +0.11  ours -0.15
+  exit speed, air            x hits on liners             MLB +0.39  ours +0.14
+  exit speed, ground         x squared up                 MLB -0.03  ours +0.23
+  misses, middle             x exit speed, ground         MLB +0.13  ours +0.37
+
+pitcher: MLB 479, ours 524. Telling ours from MLB on ties alone: 0.695 (0.5: cannot). MLB 2024 from 2026: 0.534
+pairs 300 past 5 errors 15
+  misses                     x misses, middle             MLB +0.57  ours +0.86
+  walks                      x strikes thrown             MLB -0.52  ours -0.80
+  misses, middle             x misses, two strikes        MLB +0.42  ours +0.74
+  exit speed, ground         x fastball share             MLB +0.07  ours +0.48
+  misses, middle             x strikeouts                 MLB +0.58  ours +0.80
+  chases                     x strikeouts                 MLB +0.42  ours +0.69
+  exit speed                 x fastball share             MLB -0.06  ours +0.33
+  misses, low slow pitches   x misses, middle             MLB +0.24  ours +0.56
+  misses, middle             x chases                     MLB +0.23  ours +0.54
+  exit speed                 x strikes thrown             MLB +0.09  ours +0.43
+  misses, middle             x launch                     MLB +0.25  ours -0.08
+  misses, middle             x pop-ups                    MLB +0.32  ours +0.01
+  misses, middle             x exit speed, air            MLB -0.24  ours +0.08
+  homers a fly               x fastball speed             MLB -0.09  ours +0.23
+  exit speed                 x exit speed, air            MLB +0.78  ours +0.62
+  misses, middle             x grounders                  MLB -0.24  ours +0.06
+  exit speed, ground         x strikes thrown             MLB +0.12  ours +0.39
+  swings at strikes          x strikeouts                 MLB -0.01  ours +0.27
+  misses, two strikes        x fastball share             MLB -0.18  ours -0.45
+  misses, middle             x fastball speed             MLB +0.21  ours +0.46
+  fouls                      x launch                     MLB +0.34  ours +0.07
+  fouls                      x grounders                  MLB -0.32  ours -0.06
+  exit speed, air            x strikeouts                 MLB -0.21  ours +0.06
+  chases                     x strikes thrown             MLB -0.07  ours +0.20
+  exit speed, air            x exit speed, ground         MLB +0.36  ours +0.11
+  pop-ups                    x exit speed, ground         MLB -0.22  ours +0.04

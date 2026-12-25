@@ -1,0 +1,25 @@
+check: 2024-26 here against the rule's own cells, mean gap 0.70 points, swings 1007552 and 674472
+
+n10
+  against 2021-23: misses by height and type 1.46; by type FF -0.64 SI -1.21 FC -0.81 SL -1.78 ST -3.31 CU -0.71 CH +0.35 FS -1.63, mean 1.31
+  against 2024-26: misses by height and type 1.57; by type FF -0.43 SI +0.16 FC +0.37 SL -0.61 ST -0.92 CU -0.98 CH -0.33 FS +0.14, mean 0.49
+  exit speed by type, ours less MLB: 2024-26 FF -0.20 SI +0.12 FC -0.14 SL +0.12 ST +0.03 CU +0.35 CH +0.06 FS -0.05, mean 0.13
+                                     2021-23 FF -0.17 SI +0.31 FC +0.19 SL +0.21 ST +0.60 CU +0.51 CH -0.11 FS -0.11, mean 0.27
+
+n9
+  against 2021-23: misses by height and type 1.43; by type FF -0.28 SI -0.85 FC -0.68 SL -1.48 ST -2.99 CU -0.56 CH +0.82 FS -1.47, mean 1.14
+  against 2024-26: misses by height and type 1.74; by type FF -0.07 SI +0.52 FC +0.50 SL -0.31 ST -0.60 CU -0.83 CH +0.14 FS +0.31, mean 0.41
+  exit speed by type, ours less MLB: 2024-26 FF -0.13 SI -0.01 FC +0.05 SL +0.19 ST +0.06 CU -0.01 CH +0.04 FS +0.04, mean 0.07
+                                     2021-23 FF -0.09 SI +0.17 FC +0.38 SL +0.28 ST +0.63 CU +0.16 CH -0.13 FS -0.02, mean 0.23
+
+w2
+  against 2021-23: misses by height and type 3.19; by type FF -0.77 SI -1.07 FC -0.76 SL -1.59 ST -2.49 CU +0.70 CH +0.94 FS -1.78, mean 1.26
+  against 2024-26: misses by height and type 2.98; by type FF -0.57 SI +0.30 FC +0.42 SL -0.42 ST -0.10 CU +0.43 CH +0.27 FS -0.01, mean 0.31
+  exit speed by type, ours less MLB: 2024-26 FF -0.46 SI +0.40 FC +0.47 SL -0.15 ST -0.27 CU -1.52 CH +1.36 FS +0.27, mean 0.61
+                                     2021-23 FF -0.43 SI +0.59 FC +0.80 SL -0.06 ST +0.30 CU -1.35 CH +1.19 FS +0.22, mean 0.62
+
+MLB 2021-23 less 2024-26, exit speed by type: FF -0.03 SI -0.18 FC -0.33 SL -0.09 ST -0.57 CU -0.17 CH +0.17 FS +0.06
+
+real	0m7.062s
+user	0m13.713s
+sys	0m2.482s

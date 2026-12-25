@@ -14622,3 +14622,142 @@ The session wrote before any season: mending misses by height uncovers that stri
 2. **The level is read as `w2`'s 20 seasons (22.22) plus the paired change,** not from eight seasons alone.
 3. **The three all-strikeouts lines count as one** in the pitch lines; 8 stays. The plain count is printed beside it. 🚩 This loosens a gate, before any season was played.
 4. **My mistake:** the brief's gates were looser than the big test's: misses by height 1.3 against 1.15, four-seamers at the bottom 12.0 against 11.04. From now on a brief's gate is never looser than the big test's, or says who closes the rest. Here: 4b20, after direction.
+## 505. Each pitch type at the bat: pitch types are now hit as hard, as high and missed where MLB's are, and pitch lines are back (3 of 490 out); but the step doesn't pass, four-seamers at the bottom of the zone are missed a little too often on the fresh seasons (Dec 25, 2026; a cloud session on `claude/r24-04b21-1`)
+**Verdict: no, by one gate.** The point is `tools/lib/audit/r24-04b21b/arms/n11.json`, the second of the two settings allowed. It was frozen, then played once on 497 to 504 with the expected numbers pushed first. Nothing was changed after that.
+
+**The wide look first** (`wide.py`, the same three seasons 104 to 106 and the same 114 checkpoints; one real MLB season is itself 2 to 6 out)
+
+| | today's game | `p2c` | `w2` | **`n11`** |
+|---|---|---|---|---|
+| Checkpoints out | 58 | 34 | 36 | **40** |
+| more than 2 times the limit | 34 | 19 | 18 | **16** |
+| more than 4 times the limit | 14 | 9 | 6 | **3** |
+| distance past the limit, summed | 133 | 87 | 68 | **61.5** |
+
+**The big test, rehearsed** (`rule2-1.json`, 489 to 504, sixteen seasons; the gates on hits by kind of ball aren't in these files): **2 gates of 24 out and 29 guards of 261 (13 allowed), the widest by 4.5 allowances.** `w2` on 497 to 504: 4 and 35, 6.1; on 489 to 496: 4 and 39.
+
+🚩 **Not good, or for the architect to rule:**
+1. **Four-seamers missed at the bottom: 12.27 % (.14), gate 12.0** (MLB 9.8, `w2` 18.1 on the same seeds). It read 11.73 on 489 to 496 and 11.26 on four loose leagues; all twenty together 11.85. So the point sits on the gate, not clearly over it. The big test wants 11.04: it misses that everywhere.
+2. **More checkpoints are out, 40 against 36, though the far ones halved.** Four are new past 1.3 allowances since `w2` (part 4). One is real: off-speed pitches missed low, 45.8 % (MLB 42.8, `w2` 43.1).
+3. **Changeups' softest tenth is far too soft: 62.3 mph (MLB 66.4, `w2` 66.9).** Worse than before, as 503a accepted to keep their homers. Sweepers (63.2; 66.4), curves (65.7; 68.0) and splitters (63.8; 66.8) are too soft there too.
+4. **Balls of one type are spread too wide in launch,** wider than in `w2`: four-seamers 29.7 degrees (MLB 27.2), cutters 30.8 (28.3), curves 30.5 (28.0). Pop-ups on four-seamers 16.1 % (13.9) and sinkers 6.8 % (5.5) are new guards out.
+5. **All strikeouts: 22.04 %, .28 under `w2`** (stop was -.45). By your reading, 22.22 less the two sets' mean change (.24) is 21.98; the big test's floor is 21.90. Called third strikes stay short (4b20's).
+6. **Three gates changed on the way, all by the architect, before any season of a new point:** all strikeouts recorded instead of gated; the three strikeout lines counted as one; "no jump between two types" read as "none added". `n11` missed changeups' homers by .004 on 489 to 496; I asked before going on, and the gate stayed.
+7. **"Misses by height" has two readings.** The rule's pooled line reads **1.28** (gate 1.3: holds). Read a season at a time, as the big test does, it is 1.41, and 1.39 over sixteen seasons against 1.15 allowed. Part of that is chance inside a season.
+8. **Contact, Velocity and a pitch's grade now move misses 15 to 20 % less than in `w2`** (part 5; part 3 for the grade). It is the same shrinking that broke Swing Path in `n10`; I gave back only the two habits that have a gate. Worth in runs hasn't moved past its error, and worth is calibrated later (496t), but it needs an owner in the plan.
+
+*Measured* unless marked *arithmetic*, *guess* or *judgment*. `js/` is unchanged.
+
+### 1. The gates
+| | MLB | `w2`, 497-504 | `n11`, 489-496 | **`n11`, 497-504** (error) | Gate |
+|---|---|---|---|---|---|
+| Exit speed by type, types out of 8 | 0 | 4 | 0 | **0** | 1 at most: yes |
+| Misses by height and type, pooled | 0 | 2.93 | 1.21 | **1.28** | 1.3: yes |
+| **Four-seamers missed at the bottom, %** | 9.8 | 18.1 | 11.7 | **12.27** (.14) | 12.0: **NO** |
+| Homers a 100 balls: changeups | 3.57 | 3.03 | 3.22 | **3.31** (.04) | 3.23 to 3.91: yes |
+| splitters; curves; sinkers | 3.51; 4.48; 3.06 | 2.73; 3.99; 2.93 | 3.05; 4.58; 2.81 | **3.13; 4.68; 2.85** | 2.82, 3.93, 2.74 on: yes |
+| Run value by type, worst | 0 | curves -.41 | .24 | **.18** | .25: yes |
+| **Pitch lines out of 490** | | 9 | 4 | **3** | 8: yes |
+| Strikeouts swinging, % | 17.1 | 17.53 | 17.26 | **17.25** | 16.48 to 17.83: yes |
+| Barrel, ten points, runs | +.17 to +.25 | +.093 (.024) | | **+.227** (.019), 24 x 600 paired games | yes |
+
+`n10` and `n11` carry the same changeup numbers: 3.42, 3.22 and 3.31 on eight seasons each, **3.32 together**. The three pitch lines, each at its limit: misses low just off the plate 1.63 (1.63), cutters' misses 23.45 (23.39), curves' 30.84 (30.89). All strikeouts isn't among them here.
+
+| The league | MLB | `w2`, 497-504 | `n11`, 489-496 | **`n11`, 497-504** (error) | Gate |
+|---|---|---|---|---|---|
+| Homers; runs | 1.14; 4.45 | 1.155; 4.49 | 1.141; 4.42 | **1.149; 4.44** | yes |
+| BABIP; triples | .2907; .137 | .2942; .139 | .2921; .144 | **.2913; .137** | yes |
+| Doubles | 1.578 | 1.621 | 1.603 | **1.586** (.011) | stop 1.65; also under the old ceiling of 1.618 |
+| Grounders; liners; flies hits | .269; .643; .254 | .286; .645; .241 | .284; .644; .244 | **.2847; .642; .245** | to .285; .633 to .653; .239 on: yes, grounders by a hair |
+| Pop-ups; choppers | .015; .136 | .005; .162 | .005; .162 | **.005; .161** | yes |
+
+**4b22's and 4b19's own gates, `n11`:** one SD of Swing Path adds misses +2.21 (.03; 2.1 to 2.9), homers +.203 (.17 to .27) and runs +.040 (.013; 0 to .10), 24 x 500 paired games, all as `w2` on the same games. Launch at the 10th to 90th 2.3 2.7 2.9 2.6 1.9 and at each fifth, grounders -3.5, pop-ups +1.1 and hitters' launch apart 4.31: all hold on 497 to 504. High less low, the official reader on 104 to 106: **9.2 to 9.5** (8 to 11). Swings 8+ mph under: 7.87 % (`w2` 7.85). **Not read:** exit speed at 20 to 40 degrees with the side of the field held.
+
+### 2. What failed first, and what it taught
+- **503's order was wrong for six of eight types.** "Middle first" made four-seam grounders too hard (hits +.017). Misses by height come right with the bat's middle nearly where `w2` had it; only changeups (+.67 in) and splitters (+.47) want it higher.
+- **`v1`'s table as it stood on `w2`: 28 pitch lines out, all 8 exit speeds out, misses by height 1.86** (loose games). It was only a first guess.
+- **The trade:** `w2`'s strikeouts were right partly by a fault. Swings miss about a point too often with two strikes, and that hides too few called third strikes. Mending misses uncovers it. Each .1 off misses by height costs about .1 points of strikeouts (*arithmetic*, `n8` against `n9`).
+- **`n10`, the first setting, held every gate of the ruling on 489 to 496 (3 pitch lines out) and still failed one of 4b22's:** a steeper swing added 1.71 points of misses, not 2.1 to 2.9. Hitters' own habits multiply the average miss, so mending the average shrank them. `n11` gives them back.
+- **A first draft of `n11` cost steep swings runs** (-.033, .019, in 10 paired runs), so I cut it to 70 % before any season.
+- **A tool that lied:** the first reader of "a better pitch", at fixed places, said a better changeup was worth 2.6 times as much. On pitches really thrown it is .97.
+
+### 3. The table isn't a trick
+- **Not off the name.** Every new number is added to `w2` by how near a pitch's own speed gap, rise and side movement are to the eight types' usual ones (`SWING.near`). The same pitch gets the same addition under any name.
+- **Between two types** it lands between them, but "no jump" can't be met word for word: MLB jumps too at the same speed and movement (exit speed, four-seamer over changeup, 3.3 mph), and `w2`'s own table by name is still there. The mean jump from that table, `w2` to `n8`: misses 5.3 to 4.8 points, exit speed .68 to .54 mph, launch 5.1 to 5.0. (Not read again on `n11`, whose by-type numbers lie between `n8`'s and `n9`'s.) **The slide is steep:** four-seamer to cutter, most of the change comes in one quarter of the way, just past the middle (misses 9.0 to 16.2).
+- **A better pitch,** misses for one spread of grade, against `w2` on loose games: four-seamers .87, sinkers .79, cutters .80, sliders .85, sweepers .89, **curves .74 (.03)**, changeups .97, splitters .97. Curves sit on the edge of your .75. **The number that does it is the curve's `slope`** (+1.08: how steeply the bat's middle follows the ball's height): without it, a better curve gives +2.97 points instead of +2.55 (all curve numbers off: +3.44).
+- **MLB 2021 to 2023, never fitted, read once** (on `n10`): misses by height 1.46 off (`w2` 3.19; `n10` 1.57 on 2024 to 2026), exit speed by type .27 mph off (`w2` .62). Misses by type are no better than `w2`'s there, 1.31 against 1.26: MLB's sweepers and sliders were missed more in those years.
+
+### 4. Which checkpoints are new, and why
+| Past 1.3 allowances since `w2` | MLB | `w2` | `n11` | Why |
+|---|---|---|---|---|
+| Off-speed missed low, % | 42.8 | 43.1 | 45.8 | `w2` was right only on average: changeups 3 to 4 points too few in the zone, 9 to 13 too many just off it. `n11` is within about 1 in the zone, but still 3 to 4 too many off the plate |
+| Flies at 90 to 100 mph, % of balls | 8.8 | 8.5 | 8.2 | *Judgment:* balls are .3 mph softer on average |
+| Soft liners' hits, % | 50.8 | 48.1 | 46.7 | *Guess:* chance; `n10` read .7 allowances |
+| Four-seamers at 92 to 95 missed, % | 20.5 | 21.6 | 22.0 | Was at 1.0; the same small excess |
+
+**Mended:** off-speed missed high 36.6 to 23.8 % (MLB 18.9; 7.5 allowances to 2.1), fastballs missed low 4.3 to 1.7, breaking balls in the middle 4.4 to 2.9.
+**Still far out, with their steps:** grounders pulled and pushed (14 and 15 allowances; direction, 4b15), soft flies' hits (5.1), grounders' hits at -20 to 0 degrees (3.9) and at 75 to 90 mph (3.5). In the big test: fouls by side 4.5 (direction), launch spread of four-seamers 3.1, cutters and curves 2.9, inside fouls 2.9 and 2.5 (4b10).
+
+**Spot the fake:** hitters .734 (`w2` .718), pairs past five errors 31 (25); pitchers .692 (.678), 17 (18). A little easier to spot. *Not explained.*
+
+### 5. Recorded, not gates (497 to 504, `w2` beside)
+- **Soft grounders** 9.27 % of balls (`w2` 9.06, MLB 9.98). **110+ mph** 1.89 % (1.80; 1.55). **95+** 38.4 % (38.7; 39.6).
+- **Fouls of contact, inside half less outside half,** points: changeups 8.9 (`w2` 6.8, MLB 16.1), curves 12.3 (11.5; 18.1), sliders 7.7 (7.3; 11.6), four-seamers -1.9 (-2.8; -5.2). Slow pitches a little nearer, four-seamers a little farther, all far short: direction's.
+- **Steepest less flattest fifth of hitters,** 104 to 106: wOBA -3 points (`w2` -4, MLB +17); strikeouts +5.6 (+6.1; +7.6).
+
+**What ratings are worth,** ten points, runs a team-game, 12 paired runs of 600 games:
+
+| | Runs, `w2` | Runs, `n11` | Difference | Misses, points: `w2`, `n11` | Strikeouts | Homers | Exit speed |
+|---|---|---|---|---|---|---|---|
+| Contact | +.307 (.040) | +.274 (.043) | -.03 (.05) | -3.10, **-2.62** (.05) | -2.73, -2.15 | +.065, +.051 | -.13, -.04 |
+| Raw Power | +.377 (.036) | +.402 (.039) | +.03 (.06) | +1.94, **+1.62** (.07) | +1.50, +1.12 | +.250, +.263 | +1.24, +1.25 |
+| Velocity | -.221 (.039) | -.175 (.033) | +.05 (.05) | +2.14, **+1.73** (.05) | +2.48, +2.17 | -.037, -.013 | +.06, +.04 |
+
+No worth in runs moved past its error, but the misses under them did (failure 8).
+
+### 6. The levers, and the debts
+| Lever | In plain words | Size |
+|---|---|---|
+| `SWING.near` | Eight types' usual pitch; eleven numbers each, added by nearness: the bat's middle and slope, four edges, chase, reach, fair core, launch, loss | 88 numbers |
+| `SWING.squareOff` .22 | Better hitters also meet the ball nearer the bat's middle | Barrel +.093 to +.227 |
+| `SWING.pathMiss`, `SWING.highLow` | Hitters' own habits, x1.10 to 1.32 and x1.17 | to keep 4b14's and 4b22's gates |
+| `noStrike`, `oneStrike`, `twoStrike`, `slow.up` | Bat error by count; the usual swing .12 mph faster | |
+
+- **88 new numbers is a lot.** They hold on MLB years they weren't fitted to for misses by height and exit speed, but at the build many small ones should go (*my suggestion:* any under its own error).
+- **`TYPE.*.lift`: still a debt, partly paid.** Launch given by type with no cause runs from -4.3 (sliders, sweepers) to -13.0 (sinkers); its spread went from 3.5 to 2.9 degrees. Changeups' halved, -10.7 to -5.4, as the higher middle explains it. Four-seamers' grew, -3.7 to -6.7.
+- **`SWING.evSd` (.5 mph): untouched, still a debt.** MLB's data can't split a die on exit speed from a cause (*judgment*).
+- **New debt: curves keep almost nothing of the off-centre loss** (x.39). It makes their exit speed right, but I have no cause for it.
+- **Checked:** every lever moves something; with `near` empty and `squareOff` 0 the games are `w2`'s to the byte.
+
+### 7. Predictions
+**Right:** loose leagues give stored seasons' verdict on 95 % of lines (60 %; 96 %, on the 306 read); six or more of `w2`'s ten lines mended (55 %; all ten on 489 to 496); four or more broken there (65 %; four); 8 pitch lines or fewer only if the fit aims at them (65 %); four-seamers 12.0 or less in loose games (75 %); the four homers (40 %), run value (45 %), Barrel (60 %), doubles (60 %), BABIP (75 %); some gate can't be met as written (65 %); exit speed on 2021 to 2023 (60 %).
+**Wrong:** `v1`'s table keeping misses under 1.3 (60 %; 1.86); misses by type holding on 2021 to 2023 (65 %); four-seamers at the bottom, 90 % on the trial seasons and expected 11.6: held there, missed here. I expected 9 pitch lines and got 3 and 4.
+**Every gate:** first setting 15 %, no; second 30 %, no (by .004); 497 to 504 first 20 %, then 50 %, no.
+**Not scored:** whether our table jumps more than MLB's (85 %) and `v1`'s better pitch (65 %): my readers for them weren't comparable.
+
+### 8. My defaults, to keep or change
+- **Numbers by nearness, not by name,** so a pitch between two types is treated as one.
+- **The fit also aims at the pitch lines,** as the gate counts them. It helps the count, so the fresh seasons and 2021 to 2023 are the honest check.
+- **`n11` spent the last setting on 4b22's gate** instead of freezing `n10`, which would have hidden a broken gate.
+- **`w2` and today's engine played on 497 to 504 too:** the rule needs one, strikeouts' pair the other. The seeds are listed as spent, after they were played. `rule21b.json` is `rulej.json` with other seeds.
+- **Extra chase doesn't grow with a pitch's grade,** so a good sinker isn't paid twice.
+- **`docs/plan.md` and `map.md` left to the architect.**
+
+### 9. Not verified
+- The jump between types and MLB 2021 to 2023 were read on `n8` and `n10`, not `n11` (their numbers by type are near or the same).
+- `test.js`, `gametest.js`, the page, game time: not run, as `js/` is unchanged. The lookups by nearness cost time on every pitch; I didn't measure how much.
+
+### 10. How to play `n11`, and what's next
+From the repo's root; numpy, pandas and scipy outside the repo, on `PYTHONPATH`; `SCR` a scratch folder.
+```
+sh tools/lib/audit/r24-04b22/copy.sh COPY && python3 tools/lib/audit/r24-04b21b/lever21b.py COPY
+echo "n11 tools/lib/audit/r24-04b21b/arms/n11.json 104" | SUMS=1 SUMDIR=$SCR/ls sh tools/lib/audit/r24-04b21b/play.sh $SCR/pit COPY
+```
+The verdicts: `out/gates-n11-497-504.txt`, `out/judge-n11-497-504.txt`, `out/bigtest-n11-489-504.txt`, `out/wide-n11.txt`. Every expected number and both rulings: `plan.md`.
+
+**The architect's choice, my pick first:**
+1. **Take `n11` as the starting point, with four-seamers at the bottom as its open miss.** The two misses that were open are closed: pitch lines 3 (8 allowed), doubles 1.586 (the old ceiling 1.618). So one stays open instead of two. It is .27 points over the gate, where `w2` was 6.1 over.
+2. Mend it first: four-seamers' `low` edge a little further down. It costs strikeouts (*guess:* under .05 points) and eight more fresh seeds.
+3. Stay on `w2`.
+
+**Next:** direction (4b15 with 4b18), as 504b orders. **Prompt for the next session, if 1:** "Read `state.md` 505 and the architect's ruling under it. Start from `tools/lib/audit/r24-04b21b/arms/n11.json` (part 10 has the commands). Do the step the architect names. Keep four-seamers missed at the bottom from rising (12.27 %, gate 12.0), and check one SD of Swing Path in paired games before freezing anything."

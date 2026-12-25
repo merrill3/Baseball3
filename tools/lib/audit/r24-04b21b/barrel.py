@@ -1,0 +1,3 @@
+# Ten points of Barrel, runs a team-game, paired runs of two arms.   python3 barrel.py DIR A B
+import sys, glob, json, numpy as np; D, A, B = sys.argv[1:4]; q = lambda a: {f.split('-')[-1]: json.load(open(f)) for f in glob.glob(f'{D}/b-{a}-*.json')}; a, b = q(A), q(B); K = sorted(set(a) & set(b)); g = lambda r, k: np.array([r[s]['rows'][0]['v'][k] - r[s]['base'][k] for s in K]); e = lambda x: '%+.3f (%.3f)' % (x.mean(), x.std(ddof=1) / len(x) ** .5)
+print(len(K), 'paired runs'); [print('%-5s %s %s   %s %s   %s less %s: %s' % (k, A, e(g(a, k)), B, e(g(b, k)), B, A, e(g(b, k) - g(a, k)))) for k in ('runs', 'HR', 'K')]
