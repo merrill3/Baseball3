@@ -27,3 +27,12 @@ The rule, one formula: where the ball goes = A + slope x (launch less the bat's 
 |---|---|---|
 | Eight numbers tell the other half's fair balls by launch (eight bands, five percentiles) within 2.5 on average | 1.2 to 2 | 75 % |
 | And by exit speed (four bands) and type without a number for either | within 2.5 | 60 % |
+
+## The contact, refitted once with the new fouls (before the fit)
+Without a chance at all the bell gives 28 to 35 % fouls (MLB 45 to 55): the chance stays, for balls met under the centre only. The direction rule is eight numbers (one slope and one curve for the turn; the bat's share doesn't change with launch).
+Homers told by our own field: MLB's balls 4.56 in 100 balls in play, the fit with MLB's directions 3.7. The rest is contact's: exit speed peaks 10 degrees too low (topped balls lose too little), and balls met deep or far in front aren't topped as MLB's are. Two numbers to try: `over` (a topped ball loses more) and `bow` (the bat's arc: off 30 in out front it passes over the ball, by the square).
+| | Expected | Odds |
+|---|---|---|
+| 95+ at 20 to 40 pulled 15+ | 35 to 38 % | 65 % |
+| Homers told | 4.1 to 4.4 in 100 | 55 % |
+| Launch by depth within 3 degrees of MLB at all eight depths (deep: 13 off now) | yes | 60 % |
