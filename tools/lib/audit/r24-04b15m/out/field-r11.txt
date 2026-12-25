@@ -1,0 +1,29 @@
+each miss of MLB split in two: the balls (ours fall in other cells) and the field (the same ball ends otherwise)
+hits: all                      MLB   327.7  | r11   318.5  balls   -6.1 field   -3.1
+grounders                      MLB   266.5  | r11   263.9  balls   +8.4 field  -11.0
+  choppers                     MLB   128.2  | r11   139.3  balls  +11.9 field   -0.8
+  grounders 0-75               MLB   139.4  | r11   146.1  balls   +6.9 field   -0.2
+  grounders 75-90              MLB   163.0  | r11   177.4  balls  +20.1 field   -5.7
+  grounders 90-100             MLB   303.0  | r11   305.6  balls  +19.7 field  -17.2
+  grounders 100+               MLB   454.7  | r11   419.1  balls  -16.0 field  -19.7
+liners                         MLB   642.3  | r11   646.3  balls   -8.8 field  +12.8
+flies                          MLB   257.9  | r11   242.0  balls  -16.3 field   +0.3
+  flies 0-75                   MLB   468.9  | r11   372.9  balls  -57.6 field  -38.4
+  flies 75-90                  MLB    63.4  | r11    89.0  balls   -5.1 field  +30.7
+  flies 90-100                 MLB   134.4  | r11   129.3  balls  -11.1 field   +5.9
+  flies 100+                   MLB   635.6  | r11   560.0  balls  -44.2 field  -31.4
+pop-ups                        MLB    18.7  | r11     5.7  balls   +0.8 field  -13.8
+doubles: all                   MLB    63.3  | r11    62.2  balls   -5.1 field   +4.0
+grounders                      MLB    25.6  | r11    32.2  balls   -3.5 field  +10.0
+liners                         MLB   182.4  | r11   174.3  balls  -11.1 field   +3.0
+flies                          MLB    42.0  | r11    37.1  balls   -2.6 field   -2.3
+homers: all                    MLB    45.6  | r11    44.0  balls   -2.7 field   +1.1
+triples: all                   MLB     5.5  | r11     5.5  balls   -0.4 field   +0.4
+doubles a 1,000 balls in play of all, by third of the field: pull line (30+), middle, other line
+  all        MLB  26.3  26.6  10.4  | r11  15.6  43.5   3.1
+  grounders  MLB   7.4   1.6   2.3  | r11   6.4   6.8   0.7
+  liners     MLB  16.7  19.6   4.9  | r11   8.6  29.1   1.6
+  flies      MLB   2.2   5.2   2.8  | r11   0.6   7.6   0.7
+hits on grounders by pull direction (cells of 10 degrees, pull side last)
+  MLB    442  402  319  167  445  375  144  251  213   share  4.4  5.6  6.6  6.4  7.0 10.1 16.5 19.9 23.4
+  r11    723  335  385  107  442  239  125  258  277   share  2.3  3.4  5.2  7.5 10.7 14.1 17.4 19.5 19.9
