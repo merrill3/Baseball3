@@ -1,0 +1,1 @@
+module.exports=function(B3){const l=JSON.parse(process.env.LEVERS||'{}');for(const k in l){const p=k.split('.'),z=p.pop();let o=B3.tune;for(const x of p)o=o&&o[x];if(!o||typeof o!=='object')throw new Error('no lever '+k);o[z]=l[k];}if(B3.tune.moveClear)B3.tune.moveClear();};

@@ -88,6 +88,8 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 
 **Counted at every hand-off:** packets sent, and how many ended without shipping because of the plan (`outcomes.md`, "spec error").
 
+**Checkpoints across the curve** (the owner, Dec 25; `gap-scan.md`, 496j): every brief from 4b14 on names the places it owns, fits to them, writes what it expects, and prints all 114 before and after. A new break stops the freeze until it is fixed or ruled.
+
 **A step that adds or changes a player trait** (7b, 8 to 11) follows `docs/overhaul/player-model.md`, the page shared with the art.
 
 **Step 7 and arsenals (469):** the arsenal draw reads four-seam speed and ride, so a lever on either redraws pitchers: size its guards on unpaired noise and read step 3's gates 1 to 5 again.
@@ -165,7 +167,9 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | Command's worth up (7.5 to 9.3), Discipline's down (7.9 to 6.2), Mastery's x 1.15, Velocity's x 0.89 with 4b5 | 482b, 482c | R2.5c (the Overall's prices) |
 | 🚩 **Ratings made fairer by moving jobs between them, MLB's worth of each skill kept** (the owner, Dec 25; each move goes to the owner first) | 495h | R2.5c's influence map, before R2.5b's final levels |
 | **Contact's worth and the uppercut's cost:** ten points of Contact are +0.26 to +0.29 runs, MLB about +0.19 to +0.28 (corrected in 496b); Barrel +0.13, MLB +0.17 to +0.25. A steeper swing costs MLB's hitters 2.5 points of misses an SD, ours almost none. 🚩 **Never by tying Contact harder against power** (the owner's warning, 495j); links loosened first, worth second, Contact against wOBA guarded in both | 495i, 495j, 496b | 4b14 (the uppercut), 11 (the links; MLB's table is 495k, its floor at 35 % misses 495n), then R2.5c (the worth) |
-| **A hitter's own swings are too alike** (spread 3.8 mph, MLB 4.9; no slow hacks); explains 27 % of the missing soft flies | 496f, 496g | the full gap scan on 4b13's point |
+| **A hitter's own swings are too alike** (spread 3.8 mph, MLB 4.9; no slow hacks); explains 27 % of the missing soft flies; **the place farthest from MLB of all 114** | 496f, 496g, 496j | the full gap scan on 4b13's point gives it a step |
+| **Misses by place, on `k4`'s swing:** offspeed left high 36 % (MLB 19), breaking balls in the middle 22 (16), fastballs low 25 (20) | 496j | 4b16's report first; high offspeed with 5 and 6 (hanging), the rest 7c |
+| **Chases** a little low when the pitcher is even or behind (23 and 22 %, MLB 26 and 24; by a fixed zone, so check with the rules' own) | 496j | 7c |
 | **Four-seamers a mph too slow** (93.4, MLB 94.3 to 94.8) | 496f | 7 (movement), with the speeds of every type |
 | **Pitchers' walks too far apart** (2.60 points, MLB 1.89), **homer hitters too alike** (1.13, 1.40) | 496f | 12 |
 | 🚩 **Players' weaknesses are too general:** misses down the middle go with misses on low slow pitches at +0.74, MLB +0.43 (pitchers +0.59, +0.24). Holes of one's own by pitch and place are what make fits | 496d | step 4b16 measures it now (499) |

@@ -23,3 +23,17 @@
 A scan needs 3 or more seasons a side and takes about 2 minutes to play and half a minute to read.
 
 **Fifth layer: whole shapes** (Dec 25, 2026, the owner: "the full story(distribution)"). `shapes.py`: the full curve, ours beside MLB's, for a ball, a swing, a pitch, a plate appearance, a half-inning, a team-game and a player-season: mean, spread, both tails, and the gap in shape beside how much MLB's own seasons differ. About 15 seconds. **Every shipping step's report prints it before and after.**
+
+## Checkpoints: the whole curve inside the work, not after it (Dec 25, 2026)
+*The owner: "we really need to proactively combat working only with averages ... installing at least a few checkpoints across the distribution may help us get it done well in a few goes instead of multiple edits." How is Claude's default.*
+
+`tools/lib/audit/r24arch/checkpoints.py`: 114 fixed places on both sides: both tails and the middle of exit speed, launch, bat speed and pitch speed; share and hits by launch and by exit speed; which way balls go; misses by pitch kind, height and speed; swings by who is ahead; big and small games; the 10th, 50th and 90th player. The allowance comes from MLB's own seasons and chance. **It costs no extra seasons:** it reads those a step plays anyway, in about 15 seconds. An MLB season read against the other two has 2 to 9 out; the engine of Dec 25 has 59.
+
+1. **In the brief:** the step names the places it owns (three or more for each lever: low, middle, high), and what each is today.
+2. **In the fit:** a lever is fitted to its places, never to an average alone.
+3. **Before the seasons:** the expected number at each owned place is written down.
+4. **After:** the whole list, before and after. **A place that was in, or under 2 allowances, and ends 2 or more out is a new break:** it is fixed, or the architect rules why it may stay, before the point is frozen.
+5. **Not pass or fail for each of the 114:** chance alone puts some out, and a step can't own them all. Gates stay few. Places out that no step owns get a line in `map.md`.
+6. **The end:** R2.5's levels are done when no more are out than for an MLB season (9), or each one left has a named reason.
+
+Limits: the edges of the strike zone are fixed (1.5 to 3.5 ft, 0.83 ft), so its swings and chases by count are not the rules' own; fits between players are spot the fake's job, not this one's. It starts with step 4b13's second setting, as a reading for its first.

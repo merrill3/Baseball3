@@ -13296,3 +13296,17 @@ Step 4b13 froze a point for swing, ball and field by arithmetic. It expects line
 - **Grounders** pass here up to .285, if in play the rest is still direction (MLB's own speeds and launches with our directions give the same +14 in 1,000). **Pop-ups** have no gate here: ours go up the middle, MLB's to the sides. Both last gates move to **4b15, now the whole sideways direction of a ball**.
 - **Flies** keep .244: too many leave at 35 to 50 degrees, which is this step's own.
 - **To watch:** pulled grounders take hits away. The report gives BABIP with MLB's directions by arithmetic.
+
+### 496j. Checkpoints across the whole curve (the owner's ask, Dec 25, 2026, Korean time)
+**The owner:** "we really need to proactively combat working only with averages. I know working with the full distribution is costly, but installing at least a few checkpoints across the distribution may help us get it done well in a few goes instead of multiple edits." Built: `checkpoints.py`, 114 places; the rules are in `gap-scan.md`. Reading costs no seasons. **Tested on MLB itself:** a season read against the other two has 2, 5 and 9 out.
+
+| three seasons each, 104 to 106 | places out of 114 |
+|---|---|
+| today's engine | 59 |
+| `k4`, the new swing | 50 |
+| `p1`, swing, ball and field (4b13's first point) | 45 |
+
+- **`p1` breaks places that were in or close:** balls at 50 degrees and up 7.6 % (MLB 10.4, `k4` 11.6); flies at 75 to 90 mph fall in 10.0 % (6.3); soft liners 42 % (51); soft grounders 11.2 % of balls (10.0). The class averages hid it. Sent to 4b13's chat as a reading: its gates stand, a second setting is fitted on these places, and `p1` isn't frozen before the architect rules.
+- **Farthest from MLB and in no step yet:** a hitter's own slow swings. Next: which way grounders go (4b15).
+- **Fine already:** games (shutouts, big scores, strikeouts), half-innings, and nearly all the player spreads.
+- Played with `tweak.js`, 4b13's levers and hooks; the players are not salted, so they are not its own seasons.
