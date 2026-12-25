@@ -1,0 +1,19 @@
+MLB: 917 hitter-seasons; squared-up share 62.2 %, a real SD between hitters 5.20 points, halves agree r 0.63
+ours: 1593 hitter-seasons; squared-up share 63.9 %, a real SD between hitters 3.45 points, halves agree r 0.27
+
+for one point more of squared-up balls, bat speed held (error)            MLB             ours   ours / MLB
+  exit speed, mean                                                +0.326 (0.007)  +0.389 (0.018)    1.19
+  exit speed, 10th                                                +0.487 (0.019)  +0.832 (0.067)    1.71
+  exit speed, 25th                                                +0.441 (0.014)  +0.538 (0.028)    1.22
+  exit speed, 50th                                                +0.326 (0.010)  +0.314 (0.015)    0.96
+  exit speed, 75th                                                +0.190 (0.008)  +0.170 (0.016)    0.89
+  exit speed, 90th                                                +0.132 (0.009)  +0.110 (0.019)    0.84
+  homers a 100 balls                                              +0.155 (0.017)  +0.095 (0.027)    0.61
+  hits a 100 balls                                                +0.153 (0.037)  +0.258 (0.073)    1.69
+  runs a 100 balls (.45 a hit, 1.1 more a homer)                  +0.239 (0.034)  +0.262 (0.057)    1.09
+  launch, mean                                                    +0.060 (0.042)  +0.027 (0.069)    0.45
+  balls past 45 degrees or under -20, %                           -0.313 (0.038)  -0.173 (0.091)    0.55
+  8 to 32 degrees, %                                              +0.225 (0.036)  +0.162 (0.073)    0.72
+  squared up at 8 to 32 degrees, % of balls                       +0.493 (0.027)  +0.371 (0.055)    0.75
+  squared up elsewhere, % of balls                                +0.507 (0.027)  +0.629 (0.055)    1.24
+  exit speed of those not squared up                              +0.101 (0.014)  +0.305 (0.042)    3.01

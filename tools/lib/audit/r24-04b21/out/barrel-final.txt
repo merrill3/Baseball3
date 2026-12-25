@@ -1,0 +1,2 @@
+sq.9 squared-up share +4.921 exit speed +1.826 10th +3.800 25th +2.700 50th +1.500 75th +0.800 90th +0.500 homers +0.565 hits +1.123 runs a 100 balls +1.266 squared 8-32 +1.610 not squared +1.270 | a point pays 0.257
+sq1.1 squared-up share -4.631 exit speed -1.847 10th -4.000 25th -2.600 50th -1.400 75th -0.800 90th -0.500 homers -0.436 hits -0.961 runs a 100 balls -1.043 squared 8-32 -1.546 not squared -1.370 | a point pays 0.225

@@ -9,3 +9,7 @@ rep("(up ? M.up : M.low + (M.lowFast", "((up ? E.up : E.low) || 0) + (up ? M.up 
 rep("(foul ? S.foulLoss : 1) * cl * sq", "(foul ? S.foulLoss : 1) * (T().TYPE[pitch.type].loss || 1) * cl * sq")
 rep("(T().TYPE[pitch.type].foolTime ? fool(pitch.move) : 1);", "(T().TYPE[pitch.type].foolTime ? fool(pitch.move) : 1) + (T().TYPE[pitch.type].early || 0) * unread(w, pitch);")
 open(p, 'w').write(s)
+# SWING.squareOff: Barrel also brings a fair ball nearer the bat's middle: its offset x bat.square^squareOff (exit speed and launch both read it).
+s = open(p).read(); rep("const offQ = foul ? offB : offB / fs;", "const offQ = (foul ? offB : offB / fs) * (S.squareOff && !foul ? Math.pow(w.b.bat.square, S.squareOff) : 1);"); open(p, 'w').write(s)
+# TYPE.X.dull: a loss that grows in a straight line with how far off the middle the ball is met (loss grows with the third power, so it falls on the worst balls only). Below 0: kept.
+s = open(p).read(); rep("const lossOff = Math.min(0.9, (foul", "const lossOff = Math.min(0.9, (T().TYPE[pitch.type].dull || 0) * Math.min(1, Math.abs(u)) + (foul"); open(p, 'w').write(s)

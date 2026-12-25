@@ -1,7 +1,7 @@
 # Shared by 4b21: MLB's swings (read12.py on the older ruler) and our loose games (loose21.js) as the same columns.   SCR=SCRATCH holds s12.npz, g/TAG-LEAGUE.f32
 import os, sys, json, glob, numpy as np; H = os.path.dirname(os.path.abspath(__file__)); sys.path.append(H + '/../r24-04b12'); from lib12 import finish, sub, slope, P12
 S = os.environ['SCR']; T = ['FF', 'SI', 'FC', 'SL', 'ST', 'CU', 'CH', 'FS']; NAME = ['four-seamers', 'sinkers', 'cutters', 'sliders', 'sweepers', 'curves', 'changeups', 'splitters']
-B21 = 'ty b s px z L tl spd ivb vaa dvaa bi pi gm move read bspd sq0 path code'.split(); C9 = 'q_ty q_st mean kk csd mm bb ch eff short tv r0 core9 spd9 off9 res9 in9 z9'.split(); HIT = {8: .88, 9: 1.25, 10: 1.58, 11: 2.03}
+B21 = 'ty b s px z L tl spd ivb vaa dvaa bi pi gm move read bspd sq0 spath code'.split(); C9 = 'q_ty q_st mean kk csd mm bb ch eff short tv r0 core9 spd9 off9 res9 in9 z9'.split(); HIT = {8: .88, 9: 1.25, 10: 1.58, 11: 2.03}
 def mlb(years=(2024, 2025, 2026)):
     z = np.load(S + '/s12.npz'); m = np.isin(z['y'], years); d = {k: z[k][m] for k in z.files}; d['hs'] = d['bid'].astype(np.int64) * 10 + d['y'] - 2020; d['ps'] = d['pid'].astype(np.int64) * 10 + d['y'] - 2020; d['half'] = (d['top'] - d['bot']) / 2 + .12; d['t'] = d['t'].astype(int); d['grp'] = d['gm']; return finish(d)
 def ours(tag, sets=()):                                                # the base's swings; sets: also each setting's own result, as d['SET'] = dict(res, ev, la, sp, tm)

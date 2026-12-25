@@ -4,6 +4,6 @@ CH = dict(FF=.7, SI=1.999, FC=3.383, SL=2.3, ST=2.3, CU=2.3, CH=2.3, FS=2.3); RE
 F = lambda k, i: q[k][i] if len(q[k]) == 8 else q[k][0 if i < 3 else 1]; s = {'SWING.meet': dict(at=-.9385, height=1.1792, rise=.0374, by={t: dict(at=r(F('at', i)), height=r(F('ht', i))) for i, t in enumerate(T)}), 'SWING.missAt.by': {t: {k: r(F({'inside': 'inn', 'outside': 'out'}.get(k, k), i) - B[k]) for k in B} for i, t in enumerate(T)}, 'SWING.fairShare': dict({t: r(FS[t] * q['core'][i]) for i, t in enumerate(T)}, two=1, one=1, off=.171)}
 for i, t in enumerate(T): s[f'TYPE.{t}.chase'] = r(1 + (CH[t] - 1) * 1 if len(q['chase']) != 8 else CH[t] * q['chase'][i]); s[f'TYPE.{t}.reach'] = r(RE[t] * q['reach'][i])
 if len(sys.argv) > 4:
-    for i, t in enumerate(T): s[f'TYPE.{t}.loss'] = float(sys.argv[4].split(',')[i]); s[f'TYPE.{t}.lift'] = r(LI[t] + float(sys.argv[5].split(',')[i]))
+    for i, t in enumerate(T): s[f'TYPE.{t}.' + os.environ.get('LOSS', 'loss')] = float(sys.argv[4].split(',')[i]); s[f'TYPE.{t}.lift'] = r(LI[t] + float(sys.argv[5].split(',')[i]))
 if len(sys.argv) > 6: s.update(json.load(open(sys.argv[6])))
 o = json.load(open(sys.argv[2])) if os.path.exists(sys.argv[2]) else {}; o[sys.argv[3]] = s; json.dump(o, open(sys.argv[2], 'w'), indent=1)

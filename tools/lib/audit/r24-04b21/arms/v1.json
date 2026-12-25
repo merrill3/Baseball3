@@ -1,0 +1,264 @@
+{
+"SWING.missAt": {
+"inside": -0.9622,
+"outside": -0.6484,
+"up": -0.5483,
+"low": -0.3647,
+"lowFast": 0.0,
+"round": 2.5179
+},
+"TYPE.FF.reach": 1.2407,
+"TYPE.SI.reach": 1.0848,
+"TYPE.FC.reach": 1.1263,
+"TYPE.SL.reach": 0.953,
+"TYPE.ST.reach": 0.9754,
+"TYPE.CU.reach": 1.0645,
+"TYPE.CH.reach": 0.9343,
+"TYPE.FS.reach": 0.9485,
+"TYPE.SI.chase": 9.5312,
+"TYPE.FC.chase": 7.3008,
+"SWING.noStrike": 1.0217,
+"SWING.oneStrike": 0.9056,
+"SWING.twoStrike": [
+0.6955,
+1
+],
+"SWING.fairShare": {
+"FF": 1.2448,
+"SI": 1.1844,
+"FC": 1.0917,
+"SL": 1.1684,
+"ST": 1.0725,
+"CU": 1.0318,
+"CH": 1.243,
+"FS": 1.2034,
+"two": 1,
+"one": 1,
+"off": 0.171
+},
+"TYPE.FC.lift": -6.0495,
+"TYPE.SL.lift": -5.9239,
+"TYPE.ST.lift": -3.658,
+"TYPE.CU.lift": -5.8721,
+"TYPE.CH.lift": -7.0469,
+"TYPE.FS.lift": -8.7932,
+"SWING.meet": {
+"at": -0.9385,
+"height": 1.1792,
+"rise": 0.0374,
+"by": {
+"FF": {
+"at": -1.615,
+"height": 1.0037
+},
+"SI": {
+"at": -0.822,
+"height": 1.3375
+},
+"FC": {
+"at": -0.9734,
+"height": 1.5719
+},
+"SL": {
+"at": -0.818,
+"height": 1.5304
+},
+"ST": {
+"at": -0.6648,
+"height": 1.1322
+},
+"CU": {
+"at": -0.211,
+"height": 1.3838
+},
+"CH": {
+"at": -0.2009,
+"height": 1.0058
+},
+"FS": {
+"at": -0.0258,
+"height": 1.2179
+}
+}
+},
+"TYPE.FF.lift": -8.8514,
+"TYPE.SI.lift": -10.5615,
+"SWING.heightLA": 4.04,
+"SWING.attack": 14.85,
+"SWING.depthLA": {
+"at": [
+10.0,
+18.0,
+24.0,
+30.0,
+36.0,
+42.0,
+52.0
+],
+"deg": [
+-18.12,
+-12.04,
+-8.49,
+7.68,
+2.43,
+7.57,
+-25.55
+]
+},
+"SWING.depthLoss": null,
+"SWING.collision": 0.2242,
+"SWING.depthBat": null,
+"SWING.contactAll": 1.9,
+"SWING.offCore": {
+"share": 0.796,
+"ref": 1.695
+},
+"SWING.early": {
+"bar": 0.0,
+"time": 0.0,
+"from": 22.6
+},
+"SWING.rollOver": {
+"from": 30.0,
+"per": 0.0342,
+"most": 0.5
+},
+"SWING.veloSd": 3.6,
+"SWING.offUnder": 0.666,
+"SWING.lateLoss": 0.6,
+"SWING.speedCost": 0.046,
+"BAT.launchK": 19.6582,
+"SWING.launchCurve": 0.2719,
+"SWING.launchCurveUnder": 0.1422,
+"SWING.offLoss": 0.3939,
+"SWING.offPow": 3.1128,
+"SWING.bar.loss": 0.1634,
+"SWING.bar.pow": 1.6979,
+"SWING.launchPow": 3.4351,
+"BALL.sample": 0.025,
+"BALL.fieldHeight": 5,
+"BALL.bounceUp": 0.33,
+"BALL.grassOn": 0.68,
+"BALL.rollDecel": 9.2,
+"BALL.jumpReach": {
+"reach": 10,
+"from": 60
+},
+"BALL.spot": {
+"of": 17.0,
+"inf": 7.5
+},
+"BALL.ofDeep": 9.0,
+"BALL.onRun": 0.0265,
+"POS.P.0": 0.51,
+"POS.P.2": 0.75,
+"POS.C.0": 0.41,
+"POS.C.2": 0.72,
+"POS.LF.0": 0.485,
+"POS.CF.0": 0.425,
+"POS.RF.0": 0.485,
+"POS.SS.0": 0.22,
+"POS.SS.2": 0.67,
+"POS.1B.0": 0.28,
+"POS.1B.2": 0.65,
+"POS.2B.0": 0.24,
+"POS.2B.2": 0.6,
+"POS.3B.0": 0.24,
+"POS.3B.2": 0.75,
+"BALL.dareBat3": 0.18,
+"SWING.bar.sd": 3.9471,
+"SWING.timeLoss": 0.1506,
+"BALL.inBack": 0.015,
+"SWING.pathSd": [
+0,
+0
+],
+"SWING.pathMiss": {
+"at": [
+1.75,
+2.5,
+3.2
+],
+"fast": [
+0.045,
+0.045,
+0.1421
+],
+"slow": [
+0.1542,
+0.0795,
+0.0795
+]
+},
+"SWING.highLow": {
+"sd": 0.2859,
+"mid": 2.42,
+"most": 1.5
+},
+"SWING.evenH": 0.2561,
+"SWING.missAt.by": {
+"FF": {
+"inside": -0.1882,
+"outside": 0.0662,
+"up": -0.1738,
+"low": -0.377
+},
+"SI": {
+"inside": -0.1882,
+"outside": 0.0662,
+"up": -0.1738,
+"low": -0.1946
+},
+"FC": {
+"inside": -0.1882,
+"outside": 0.0662,
+"up": -0.1738,
+"low": -0.0213
+},
+"SL": {
+"inside": -0.0139,
+"outside": -0.106,
+"up": -0.2517,
+"low": -0.0539
+},
+"ST": {
+"inside": -0.0139,
+"outside": -0.106,
+"up": -0.2517,
+"low": -0.267
+},
+"CU": {
+"inside": -0.0139,
+"outside": -0.106,
+"up": -0.2517,
+"low": -0.1471
+},
+"CH": {
+"inside": -0.0139,
+"outside": -0.106,
+"up": -0.2517,
+"low": 0.08
+},
+"FS": {
+"inside": -0.0139,
+"outside": -0.106,
+"up": -0.2517,
+"low": -0.0011
+}
+},
+"TYPE.FF.chase": 0.2442,
+"TYPE.SL.chase": 7.1893,
+"TYPE.ST.chase": 14.0477,
+"TYPE.CU.chase": 5.7364,
+"TYPE.CH.chase": 1.2318,
+"TYPE.FS.chase": 3.0182,
+"TYPE.FF.loss": 0.8162,
+"TYPE.SI.loss": 0.7832,
+"TYPE.FC.loss": 1.27,
+"TYPE.SL.loss": 1.1628,
+"TYPE.ST.loss": 1.1601,
+"TYPE.CU.loss": 0.7027,
+"TYPE.CH.loss": 1.4434,
+"TYPE.FS.loss": 1.1972,
+"SWING.squareOff": 0.22
+}
