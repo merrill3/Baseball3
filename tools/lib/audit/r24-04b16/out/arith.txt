@@ -1,0 +1,35 @@
+== today's engine: misses now 25.2. Points of misses for the bat half an inch lower (-0.5) or higher (+0.5) than the league's
+               fast high in  fast high out  fast mid in  fast mid out  fast low in  fast low out  slow high in  slow high out  slow mid in  slow mid out  slow low in  slow low out
+share                  10.7           12.5          8.9          10.2          7.1           7.8           2.0            3.2          4.6           7.4          9.8          15.9
+now                    23.0           23.1         16.0          16.2         20.5          20.9          26.9           30.1         22.0          25.9         34.5          36.9
+lower                   0.7            0.8          0.7           0.7          0.3           0.4          -0.5           -0.6         -0.8          -0.8         -0.6          -0.6
+higher                  1.3            1.3          1.5           1.5          1.5           1.5           2.3            2.3          2.7           2.5          2.1           2.0
+launch, lower           2.2            2.1          2.8           2.8          2.3           2.3           2.3            2.1          2.7           2.5          1.9           1.8
+   all: lower +0.09, higher +1.75 points; mean launch of fair balls, lower +2.3 degrees
+   low or high, SD 0.2 in: holes from it 0.22 points; high less low 0.2 points a SD; moves all misses by SD 0.40, the league's by +0.19
+   low or high, SD 0.3 in: holes from it 0.32 points; high less low 0.3 points a SD; moves all misses by SD 0.70, the league's by +0.38
+   low or high, SD 0.4 in: holes from it 0.43 points; high less low 0.5 points a SD; moves all misses by SD 1.04, the league's by +0.64
+   steeper or flatter with height, SD 0.4 in: holes from it 0.40 points; high less low 0.8 points a SD; moves all misses by SD 0.30, the league's by +0.19
+   low or high, SD 0.5 in: holes from it 0.51 points; high less low 0.6 points a SD; moves all misses by SD 1.32, the league's by +0.91
+   low or high, SD 0.6 in: holes from it 0.59 points; high less low 0.6 points a SD; moves all misses by SD 1.52, the league's by +1.18
+   low or high, SD 0.7 in: holes from it 0.64 points; high less low 0.7 points a SD; moves all misses by SD 1.67, the league's by +1.42
+   low or high, SD 0.8 in: holes from it 0.69 points; high less low 0.8 points a SD; moves all misses by SD 1.77, the league's by +1.63
+   steeper or flatter with height, SD 0.8 in: holes from it 0.66 points; high less low 1.3 points a SD; moves all misses by SD 0.52, the league's by +0.49
+== k4: misses now 25.1. Points of misses for the bat half an inch lower (-0.5) or higher (+0.5) than the league's
+               fast high in  fast high out  fast mid in  fast mid out  fast low in  fast low out  slow high in  slow high out  slow mid in  slow mid out  slow low in  slow low out
+share                  10.6           12.4          9.0          10.2          7.1           7.7           2.0            3.2          4.6           7.4          9.8          15.9
+now                    24.6           28.4         10.8          13.1         15.9          21.4          25.5           32.1         16.2          21.8         33.1          42.1
+lower                   8.4            7.7          4.9           5.1          1.5           1.6           6.5            5.3          2.5           2.3         -1.3          -0.8
+higher                 -6.1           -5.8         -2.7          -2.8          0.3           0.0          -3.5           -2.9          0.4           0.3          3.0           2.2
+launch, lower           1.6            1.5          2.9           2.7          2.8           2.4           1.0            0.9          2.2           1.8          2.1           1.6
+   all: lower +3.39, higher -1.35 points; mean launch of fair balls, lower +2.1 degrees
+   low or high, SD 0.2 in: holes from it 1.30 points; high less low 2.9 points a SD; moves all misses by SD 0.97, the league's by +0.21
+   low or high, SD 0.3 in: holes from it 1.95 points; high less low 4.4 points a SD; moves all misses by SD 1.52, the league's by +0.42
+   low or high, SD 0.4 in: holes from it 2.57 points; high less low 5.8 points a SD; moves all misses by SD 2.09, the league's by +0.70
+   steeper or flatter with height, SD 0.4 in: holes from it 1.47 points; high less low 2.7 points a SD; moves all misses by SD 1.31, the league's by +0.19
+   low or high, SD 0.5 in: holes from it 3.11 points; high less low 7.0 points a SD; moves all misses by SD 2.58, the league's by +1.01
+   low or high, SD 0.6 in: holes from it 3.56 points; high less low 8.0 points a SD; moves all misses by SD 2.98, the league's by +1.30
+   low or high, SD 0.7 in: holes from it 3.92 points; high less low 8.8 points a SD; moves all misses by SD 3.29, the league's by +1.57
+   low or high, SD 0.8 in: holes from it 4.21 points; high less low 9.5 points a SD; moves all misses by SD 3.53, the league's by +1.79
+   steeper or flatter with height, SD 0.8 in: holes from it 2.41 points; high less low 4.4 points a SD; moves all misses by SD 2.14, the league's by +0.49
+MLB: holes 4.98, of it height 3.73; high less low 9.2 points a SD

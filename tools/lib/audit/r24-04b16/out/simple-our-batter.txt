@@ -1,0 +1,7 @@
+== our batter: 988 player-seasons of 400 swings or more
+  middle with low slow: raw r +0.72; noise out +0.86 (+0.83 to +0.90); noise and pitches out +0.95 (+0.91 to +0.98)
+  high fastballs with low slow: raw r +0.49; noise out +0.58 (+0.51 to +0.64); noise and pitches out +0.82 (+0.77 to +0.85)
+  high fastballs with middle: raw r +0.76; noise out +0.90 (+0.86 to +0.93); noise and pitches out +0.94 (+0.91 to +0.96)
+  high fastballs with low fastballs: raw r +0.77; noise out +0.99 (+0.95 to +1.03); noise and pitches out +1.01 (+0.97 to +1.04)
+  low fastballs with low slow: raw r +0.54; noise out +0.72 (+0.66 to +0.77); noise and pitches out +0.89 (+0.85 to +0.93)
+  middle fastballs with middle slow: raw r +0.47; noise out +0.66 (+0.60 to +0.73); noise and pitches out +0.75 (+0.69 to +0.81)

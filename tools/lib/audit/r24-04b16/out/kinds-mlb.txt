@@ -1,0 +1,17 @@
+== mlb batter: skill 5.38, holes 4.98 points of misses, 2066 seasons
+   steady a year apart 0.82
+   share of the holes, one after the other: height 56 %, type 10 %, height differs by type 6 %, side 9 %, side differs by type 5 %, side differs by height 6 %, middle 5 %
+   share of the holes, one after the other: type 35 %, height 32 %
+   by season: 2021 5.02, 2022 5.00, 2023 4.79, 2024 4.91, 2025 4.90, 2026 5.15
+   on the logit scale: skill 0.344, holes 0.314, ratio 0.91; leans [1.25 1.2  0.82 0.86 0.82 0.78 0.97 0.93 0.73 0.75 1.13 1.11]
+   opposite hand only: holes 5.30, height 57 %
+   same hand only: holes 4.69, height 57 %
+   the high-low number (above 0: misses more up, less down), noise out, r with:
+      chases over less chases under: -0.68
+      chases inside less outside: +0.08
+      chases: +0.14
+      damage up less damage down: -0.23
+      mean launch: +0.15
+      bat's direction, middle pitches: +0.35
+      misses (skill): +0.00
+   true spread of the high-low number: misses on high pitches less low ones 9.2 points a SD

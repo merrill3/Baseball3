@@ -1,0 +1,5 @@
+== our : 988 hitter-seasons, 1084 pitcher-seasons
+1. pitches in a cell for one SD more hole there: +0.2 % (0.4) more pitches on average; points of share by cell: fast high in +0.11 (0.06), fast high out -0.09 (0.08), fast mid in +0.01 (0.05), fast mid out -0.13 (0.11), fast low in +0.14 (0.08), fast low out -0.08 (0.08), slow high in -0.06 (0.04), slow high out +0.34 (0.28), slow mid in -0.09 (0.05), slow mid out +0.05 (0.04), slow low in -0.01 (0.09), slow low out +0.00 (0.07)
+2. 764297 swings, on the logit scale (1 = adds up in full; products: 0 = nothing beyond): level -0.03 (0.00), hitter's skill +1.11 (0.02), hitter's hole +1.10 (0.07), pitcher's skill +1.24 (0.08), pitcher's hole +0.95 (0.21), hole x hole -2.62 (2.35), skill x skill -0.61 (0.23)
+   spreads (logit): hitter skill 0.331, hole 0.077, pitcher skill 0.063, hole 0.024; hole x hole at one SD each -0.0047 (0.0043), about -0.09 points of misses
+3. a pair's fit (the pitcher's mix on the hitter's holes), beyond the two totals: slope 0.97 (0.11; 1 = pays in full); true spread 0.61 points of misses, best tenth of pairs about +1.1

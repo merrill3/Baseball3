@@ -1,0 +1,7 @@
+== mlb batter: 1027 player-seasons of 400 swings or more
+  middle with low slow: raw r +0.42; noise out +0.52 (+0.44 to +0.58); noise and pitches out +0.41 (+0.33 to +0.49)
+  high fastballs with low slow: raw r +0.40; noise out +0.45 (+0.36 to +0.53); noise and pitches out +0.33 (+0.24 to +0.40)
+  high fastballs with middle: raw r +0.63; noise out +0.77 (+0.71 to +0.81); noise and pitches out +0.73 (+0.68 to +0.78)
+  high fastballs with low fastballs: raw r +0.31; noise out +0.48 (+0.38 to +0.56); noise and pitches out +0.41 (+0.31 to +0.49)
+  low fastballs with low slow: raw r +0.53; noise out +0.74 (+0.68 to +0.82); noise and pitches out +0.77 (+0.70 to +0.83)
+  middle fastballs with middle slow: raw r +0.39; noise out +0.63 (+0.54 to +0.74); noise and pitches out +0.64 (+0.56 to +0.74)

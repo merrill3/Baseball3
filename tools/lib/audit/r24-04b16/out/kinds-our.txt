@@ -1,0 +1,14 @@
+== our batter: skill 5.86, holes 1.78 points of misses, 988 seasons
+   share of the holes, one after the other: height 15 %, type 91 %, height differs by type -1 %, side 1 %, side differs by type -3 %, side differs by height 2 %, middle 4 %
+   share of the holes, one after the other: type 106 %, height -0 %
+   on the logit scale: skill 0.389, holes 0.113, ratio 0.29; leans [1.12 1.1  1.26 1.24 1.17 1.17 0.77 0.86 0.75 0.78 0.74 0.78]
+   opposite hand only: holes 1.80, height 17 %
+   same hand only: holes 1.77, height 13 %
+   the high-low number (above 0: misses more up, less down), noise out, r with:
+      chases over less chases under: +0.81
+      chases inside less outside: +0.59
+      chases: -0.38
+      damage up less damage down: +0.11
+      mean launch: +0.06
+      misses (skill): -0.03
+   true spread of the high-low number: misses on high pitches less low ones 1.7 points a SD

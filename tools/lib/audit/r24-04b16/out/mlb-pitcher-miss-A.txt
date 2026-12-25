@@ -1,0 +1,24 @@
+== mlb pitcher miss grid A : 2010 player-seasons, 811 players, 1559429 events
+skill: spread 2.33 points. HOLES: size 3.33 (draws 3.18 to 3.47); share of a cell's true spread that is the player's own there 64 %
+STEADY a year apart: holes 0.93 (draws 0.81 to 1.05), skill 0.90, 1049 pairs
+   2 years apart: 0.77 (654 pairs)   3 years apart: 0.79 (415 pairs)
+cell                share  true spread  lean on skill  hole (SD)  range
+  fast high in      12.6     3.92        1.07         3.03    2.78 to 3.36
+  fast high out     12.1     5.51        1.29         4.61    4.26 to 4.93
+  fast mid in        9.8     2.17        0.53         1.78    1.43 to 2.08
+  fast mid out       9.4     3.75        0.99         2.96    2.56 to 3.26
+  fast low in        6.2     3.08        0.45         2.90    2.35 to 3.42
+  fast low out       5.9     3.12        0.63         2.75    2.29 to 3.18
+  slow high in       1.8     3.08        0.28         3.01    0.77 to 4.14
+  slow high out      2.7     3.37        0.63         3.03    1.64 to 3.93
+  slow mid in        3.9     2.00        0.51         1.61    0.00 to 2.37
+  slow mid out       6.9     3.53        0.98         2.70    2.19 to 3.16
+  slow low in       11.0     4.88        1.26         3.90    3.50 to 4.30
+  slow low out      17.5     5.06        1.43         3.80    3.54 to 4.06
+kinds: share of the holes' variance 75 10 7 4 3 2  summed 75 85 92 96 99 101
+on players not used to find them, summed: 74 83 89 92 94 95
+  kind 1 (points a SD): fast high in +2.9, fast high out +4.3, fast mid in +1.2, fast mid out +2.6, fast low in -0.4, fast low out +0.3, slow high in -0.1, slow high out -0.6, slow mid in -1.1, slow mid out -1.9, slow low in -3.6, slow low out -3.7
+  kind 2 (points a SD): fast high in -0.2, fast high out -1.3, fast mid in +0.6, fast mid out -0.1, fast low in +2.2, fast low out +2.0, slow high in +2.1, slow high out +1.1, slow mid in -0.2, slow mid out +0.4, slow low in -1.3, slow low out -0.4
+  kind 3 (points a SD): fast high in +0.3, fast high out +0.2, fast mid in -0.0, fast mid out -1.0, fast low in -0.6, fast low out -1.2, slow high in +1.9, slow high out +2.7, slow mid in +0.8, slow mid out +1.9, slow low in -0.1, slow low out -0.6
+  kind 4 (points a SD): fast high in +0.6, fast high out -0.3, fast mid in +0.7, fast mid out -0.6, fast low in +1.3, fast low out -1.2, slow high in -0.2, slow high out -0.5, slow mid in -0.4, slow mid out -0.6, slow low in +0.7, slow low out -0.4
+named kinds, % of the holes' variance: fast against slow 58, high against low, fast 17, high against low, slow 12, in against out, fast 6, in against out, slow 1, middle against edges 1

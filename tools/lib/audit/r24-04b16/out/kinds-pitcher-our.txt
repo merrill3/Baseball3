@@ -1,0 +1,6 @@
+== our pitcher: skill 1.56, holes 0.81 points of misses, 1084 seasons
+   share of the holes, one after the other: height 29 %, type 116 %, height differs by type 6 %, side -12 %, side differs by type -26 %, side differs by height 6 %, middle 25 %
+   share of the holes, one after the other: type 131 %, height 14 %
+   on the logit scale: skill 0.099, holes 0.052, ratio 0.53; leans [0.52 0.88 1.04 0.76 1.05 0.94 1.67 1.19 1.17 1.35 1.2  1.08]
+   opposite hand only: holes 0.00, height -180 %
+   same hand only: holes 1.01, height 41 %

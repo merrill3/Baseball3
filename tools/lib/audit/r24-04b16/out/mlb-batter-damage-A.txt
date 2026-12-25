@@ -1,0 +1,23 @@
+== mlb batter damage grid A : 2066 player-seasons, 716 players, 633577 events
+skill: spread 45.32 wOBA points on contact. HOLES: size 24.56 (draws 21.57 to 27.51); share of a cell's true spread that is the player's own there 22 %
+STEADY a year apart: holes 0.85 (draws 0.68 to 1.05), skill 0.91, 1265 pairs
+   2 years apart: 0.97 (852 pairs)   3 years apart: 0.92 (536 pairs)
+cell                share  true spread  lean on skill  hole (SD)  range
+  fast high in      11.0    43.58        0.74        27.56    20.45 to 32.09
+  fast high out      8.4    75.43        1.46        35.94    28.34 to 42.32
+  fast mid in       12.7    51.06        0.92        29.41    24.30 to 34.92
+  fast mid out      10.1    64.01        1.31        24.13    11.75 to 30.87
+  fast low in        7.6    52.91        1.07        21.11    0.00 to 31.98
+  fast low out       7.5    50.01        0.93        26.75    16.99 to 34.05
+  slow high in       2.0    49.29        0.81        33.02    0.00 to 53.39
+  slow high out      3.0    53.93        1.01        28.15    0.00 to 45.27
+  slow mid in        4.8    56.87        1.19        18.07    0.00 to 35.90
+  slow mid out       9.2    47.67        1.07         0.00    0.00 to 17.31
+  slow low in        7.2    58.88        1.21        21.13    0.00 to 31.49
+  slow low out      16.4    35.23        0.64        20.30    16.08 to 23.87
+kinds: share of the holes' variance 49 29 12 12 11 7  summed 49 78 90 102 113 120
+on players not used to find them, summed: 43 64 68 73 80 87
+  kind 1 (points a SD): fast high in -26.0, fast high out -5.1, fast mid in -21.6, fast mid out +17.7, fast low in +6.3, fast low out +26.1, slow high in -19.4, slow high out +0.2, slow mid in -23.2, slow mid out +4.8, slow low in +6.7, slow low out +14.5
+  kind 2 (points a SD): fast high in -3.3, fast high out +33.8, fast mid in -15.3, fast mid out -4.1, fast low in -16.6, fast low out -1.4, slow high in +21.2, slow high out +4.3, slow mid in +10.4, slow mid out +8.2, slow low in -9.3, slow low out +0.6
+  kind 3 (points a SD): fast high in +11.9, fast high out -3.9, fast mid in -8.2, fast mid out +3.6, fast low in -7.4, fast low out -3.4, slow high in +1.9, slow high out +31.7, slow mid in -10.4, slow mid out -6.3, slow low in +5.5, slow low out +1.3
+  kind 4 (points a SD): fast high in -0.2, fast high out -9.5, fast mid in -10.7, fast mid out -9.9, fast low in +12.6, fast low out -4.7, slow high in +22.4, slow high out +2.1, slow mid in +15.1, slow mid out +4.7, slow low in +5.5, slow low out +3.1

@@ -1,0 +1,9 @@
+== ours, pitcher: the ratings tell 67 % of the true spread of a cell's misses, 67 % of the holes
+            fast high in  fast high out  fast mid in  fast mid out  fast low in  fast low out  slow high in  slow high out  slow mid in  slow mid out  slow low in  slow low out
+velocity             0.2            0.3          0.5           0.2          0.5           0.5           2.0            1.5          1.6           1.2          1.8           1.7
+command             -0.2            0.1          0.1           0.1         -0.2          -0.0           0.3            0.5         -0.1           0.0          0.1          -0.1
+spin                 0.1            0.3          0.2          -0.1          0.2          -0.1           0.4            0.7         -0.1           0.2          0.2           0.2
+extension            0.8            0.9          0.6           0.8          0.8           0.8           1.0            1.1          0.8           1.1          1.0           1.0
+armSlot             -0.1           -0.1          0.1           0.1          0.3           0.3          -0.2            1.0          0.7           0.4          1.0           0.7
+zoneIntent          -0.0           -0.0          0.0           0.0          0.2           0.2          -0.4           -0.3          0.0           0.2          0.0          -0.1
+mastery              0.3            0.5          0.3           0.2          0.3           0.1           1.3            0.4          1.1           0.7          1.1           0.8

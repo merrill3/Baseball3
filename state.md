@@ -13320,3 +13320,173 @@ Step 4b13 froze a point for swing, ball and field by arithmetic. It expects line
 
 ### 496l. The architect's reading of `p1` was partly wrong (Dec 25, 2026, Korean time)
 The first reading said `p1` hit too few balls at 50 degrees and up. **It was the architect's fault, not the setting's:** the copy came from an earlier push and lacked `launchPow`, and the engine ignores a lever it doesn't know. 4b13's chat found it. Replayed right: **36 places out,** the launch's shares inside. `tweak.js` now stops on an unknown lever. What stays real, in both sets of seasons, is in 496j.
+
+## 499. Step 4b16, holes of one's own: MLB's hitters have them, 5 points of misses big and steady; ours have 1.8. More than half of it is one thing, high against low, and one hidden number a hitter would give it (Dec 25, 2026; a cloud session on `claude/r24-04b16-1`)
+**Verdict: neither stop rule fires. The holes are real, large and lasting.** *Size* is the typical spread, in points of misses, of what is left in a cell once the pitches and the hitter's general skill are taken out.
+
+| Noise taken out | MLB | Ours, today | `k4` |
+|---|---|---|---|
+| **Hitters' holes, points of misses** | **4.98** (4.79 to 5.18) | **1.78** (1.56 to 1.97) | 1.92 (1.71 to 2.10) |
+| General skill, spread | 5.38 | 5.86 | 6.63 |
+| Holes, share of a cell's true spread | 43 % | 8 % | 8 % |
+| Holes a year apart (1 = all of it stays) | **0.82** (0.72 to 0.91) | can't be read | can't be read |
+| **Chase holes, points of swings** | **5.69** | 2.16 | 2.25 |
+| **Pitchers' holes, points of misses** | **3.11** | 0.81 | not read |
+
+- **What ours lacks is height.** MLB has high-ball hitters and low-ball hitters: 56 % of the holes. In ours that part is nearly nothing. The part between fastballs and slow pitches is already about MLB's size, through Vision.
+- **What makes ours one thing:** Contact and Raw Power multiply one spread, `sd` in `expect()`, and it is the same shape for every hitter at every height.
+- **The proposal:** one hidden number a hitter that makes the bat's spread wider up and tighter down, or the reverse. By *arithmetic*, 0.2 a foot (one SD) on today's engine gives a gap between high and low of 9.6 points a SD, MLB's 9.2, and moves the hitter's total misses by only 0.6.
+- **It is worth little in runs.** Holes and strengths just add up. It is worth building for how players differ, not for the league's numbers.
+
+*Measured* unless marked *arithmetic*, *hypothesis* or *judgment*. `js/` is unchanged. No fitting. Seeds 353 to 400 and 425 to 472 weren't played.
+
+🚩 **To rule:**
+1. **Build it, and where?** My pick: a small step of its own **after packet 3's check**, on the frozen point. It moves the league's misses by about 0.1 point, so nothing fitted has to wait for it.
+2. **The size must be set on that point, not today's engine.** `k4` needs about 0.28 a foot where today's needs 0.19 (*arithmetic*).
+3. **`k4`'s hitters are too far apart in general skill:** 6.63 points, MLB 5.38, today 5.86. Not this step's question. I'd look at it with Contact's worth (R2.5c) or step 11.
+4. **Pitchers:** build nothing yet; read them again after step 7 (movement). Part 5.
+
+### 1. How big and how steady (MLB 2021 to 2026, 2,066 hitter-seasons of 400 swings or more)
+- **Every season alone says the same:** 5.02, 5.00, 4.79, 4.91, 4.90, 5.15.
+- **They last:** 0.82 a year apart, 0.73 at two years, 0.68 at three. General skill a year apart: 0.92.
+- **They aren't the platoon edge:** against opposite hands alone 5.30, same hands alone 4.69, height 57 % of both.
+- **They aren't the scale:** on the logit scale holes are 0.91 of general skill in MLB and 0.29 in ours.
+- **The method was tried on made-up hitters:** with no holes it reads 0.72 (0 to 1.20), with holes put in it finds them. So ours at 1.78 is real but small.
+
+| Hole, one SD, points of misses | High in | High out | Middle in | Middle out | Low in | Low out |
+|---|---|---|---|---|---|---|
+| **Fastballs: MLB** | 5.6 | 6.1 | 2.6 | 4.3 | 3.8 | 3.0 |
+| Ours | 1.9 | 1.7 | 1.6 | 0.9 | 1.5 | 1.6 |
+| **Slow pitches: MLB** | 4.8 | 5.1 | 2.5 | 2.7 | 6.7 | 5.8 |
+| Ours | 3.3 | 0.0 | 2.2 | 2.8 | 1.5 | 1.8 |
+
+**The brief's pair, redone.** Noise explains only a little of the gap, and with the pitches taken out it grows.
+
+| Misses that go together, r | MLB raw | MLB, noise and pitches out | Ours raw | Ours, noise and pitches out |
+|---|---|---|---|---|
+| Middle with low slow | +0.42 | **+0.41** | +0.72 | **+0.95** |
+| High fastballs with low slow | +0.40 | +0.33 | +0.49 | +0.82 |
+| High fastballs with low fastballs | +0.31 | +0.41 | +0.77 | +1.01 |
+| Low fastballs with low slow | +0.53 | +0.77 | +0.54 | +0.89 |
+
+- **Chases:** 5.69 points, 0.83 a year apart; ours 2.16.
+- **Damage on contact:** 25 points of wOBA on contact (22 to 28), 0.85 a year apart; ours 4 (0 to 14, so not told from none). General skill there: 45 in MLB, 30 in ours.
+- **Speed instead of side** (95+, under 95, breaking, off-speed by height): 4.59 and 1.90. Same story.
+
+### 2. How many kinds
+**Misses: one kind carries 64 % on hitters not used to find it, two carry 76 %, three 84 %.** The first: worse on high fastballs (+5) and high slow pitches (+3), better on low slow ones (-5) and low fastballs (-1 to -2), or the reverse. In plain words, one after the other:
+
+| Share of the holes | MLB | Ours |
+|---|---|---|
+| **High against low** | **56 %** | 15 % |
+| Fastballs against slow | 10 % | 91 % |
+| Side | 9 % | 1 % |
+| All the mixes and the middle | 22 % | about 0 |
+
+In points (*arithmetic*): height is 3.7 in MLB and 0.7 in ours. Type is 1.6 and 1.7, so **type needs nothing.** (If type is taken first it looks like 35 % in MLB, because slow pitches are the low ones. Height explains more, so it goes first.)
+
+**Chases: two kinds.** High against low 48 %, inside against outside 37 %.
+
+### 3. What they go with
+All swing traits together tell 19 % of the holes (1,027 hitter-seasons, 2024 to 2026). So most of a hole can't be seen in the bat's numbers.
+- **The bat's direction** is the only one that matters: hitters whose bat points more to the opposite field, for the same pitch, miss more up and less down (r +0.35, read on middle pitches only). *Hypothesis:* they meet the ball later.
+- **Attack angle tells about 1 %,** bat speed 0, swing length 0, tilt 2, the zone's height 1, batting side 1. **So the uppercut (4b14) won't give the holes.** It makes a hitter miss more nearly everywhere.
+- **Chases go along:** hitters who miss up chase up less (r -0.68). They seem to know it.
+- General skill: 0.00. Mean launch: +0.15. Damage up less down: -0.23.
+
+### 4. What it is worth
+- **Pitchers do throw there, a little:** one SD more hole brings 3.0 % (0.3) more pitches to that cell, most for high fastballs (+0.7 to +0.8 points of share). Ours: +0.2 % (0.4), so none.
+- **It just adds up.** On 1.33 million swings, in games neither side was read from, a hitter's hole counts in full, like general skill (both 1.18), and a pitcher's in full (1.08). The two together: +0.06 points of misses beyond the sum at one SD each (error 0.05). **X1 holds, cell by cell.**
+- **A fit is still real, because it adds up by cell:** a pitcher's mix of cells on a hitter's holes moves a pair by 0.92 points of misses a SD beyond the two totals; the best tenth of pairs about 1.6.
+- **In runs, small** (*arithmetic*): a miss costs 0.122 runs against touching the ball, so one SD of fit is about 1.2 runs in 600 plate appearances.
+
+### 5. Pitchers
+After speed, break, release, extension, arm angle, the gap to the own fastball, place and count: **holes 3.11 points, bigger than general skill (2.05), 0.85 a year apart.** Ours 0.81 and 1.56. By kinds, height is 47 % and type 26 % when height goes first; type is 52 % and height 20 % when type does. The two can't be told apart well here. In plain words: a pitcher has a good fastball or good slow pitches, seldom both.
+
+Ours tie them: Velocity and Extension lift every slow pitch together. Mastery is per pitch already, but moves misses little (0.1 to 0.5 points a SD of the arsenal's average on fastballs, 0.4 to 1.3 on slow ones). *Hypothesis:* step 7 gives part of this, because it changes what each pitch's own movement is worth. So measure after it.
+
+### 6. What makes ours one thing
+Our ratings tell 96 % of a hitter's true misses, cell by cell, and nearly all of it is three of them. Points of misses for one SD:
+
+| | Fastballs: high, middle, low | Slow: high, middle, low |
+|---|---|---|
+| Contact | -5.0, -4.5, -5.0 | -3.8, -3.4, -4.1 |
+| Raw Power | +3.0, +2.5, +2.8 | +2.5, +2.0, +2.3 |
+| Vision | 0, -0.3, -0.3 | -3.9, -4.0, -3.3 |
+| Swing Path | 0 to +0.4 | 0 to +0.5 |
+
+In `B3.pitch.expect` (`js/core/pitch.js`), `sd = velo x life x cost x tilt x path x sqrt(...)`:
+- **Contact** (`RATE.bat.contactSd`, 0.88 a step) sets the first term, and through **`SWING.contactAll` (1; 1.9 in `k4`)** the place term too. That number ties a hitter's weakness at the edges to the middle.
+- **Raw Power** (`SWING.speedCost`) and **Swing Path** (`SWING.pathSd`) multiply everything.
+- **Vision** (`RATE.bat.track`) works on slow pitches only. It is the one hole ours have.
+- **Place** (`edgeSd`, `edgeFrom`, `chaseSd`, and `missAt`, `meet` in `k4`) is the league's, the same for every hitter. **No number says where *this* hitter is weak.**
+
+### 7. The proposal
+**One hidden number a hitter: `t`, drawn from the player's id** (as `TIMING.lean` is, through `B3.ratings.idZ`), so no save changes. The bat's spread is multiplied by e^(t x feet above 2.35), the middle of the pitches swung at. Above 0: a low-ball hitter. Below 0: a high-ball hitter.
+
+| *Arithmetic*, each swing of one season | Today's engine, SD 0.2 | `k4`, SD 0.3 | MLB |
+|---|---|---|---|
+| High less low, a SD | 9.6 | 9.7 | 9.2 |
+| Holes from it alone | 3.9 | 4.0 | 3.7 (height's part) |
+| A hitter's own total misses move by | 0.6 | 0.3 | 0 |
+| The league's misses | +0.10 | +0.19 | |
+
+- **Does it need a new trait? Yes.** No rating does this, and none should: it goes with nothing we have (general skill 0.00).
+- **Put it in `sd` only, not in `sd50`.** Then it moves misses and fouls, and exit speed and launch stay the league's (*from the code, not played*).
+- **Not the other way I tried:** a bat that runs a bit low or high (an own `SWING.meet.at`). It does nothing on today's engine. On `k4` it gives the holes at 0.6 inches a SD, but moves a hitter's total misses by 3 points, the league's by +1.3 and launch by about 2.5 degrees a SD (MLB's link with launch is only +0.15).
+- **What a scout or a coach sees:** "handles the high fastball", "beaten by low breaking balls", and a zone map by height. A full season of 12 cells is noisy, so scouts can be unsure at first. The number's words go to the owner.
+- **Later, not now:** chases (height tied to `t` at -0.68, then side), and pitchers who throw to the hole (3 % more pitches a SD). With `t` alone, pitchers won't use it.
+- **Risks:** fouls and strikeouts by hitter (more misses where two-strike pitches go), and the last points of holes still missing: height alone leaves ours near 4.3 of 4.98 (*arithmetic*, the parts added in squares). Gates I'd set: holes 4 to 5.5 with height the first kind, middle with low slow under +0.65, and every league line inside its error.
+- **Chance that it passes in two tries:** 80 % (*judgment*).
+
+### 8. 🚩 What MLB can't answer (for the owner)
+1. **Can a hitter work on a hole, and what does it cost?** MLB shows they last (0.68 after three years) but not why the rest changes. This belongs to step 10's talk on adjusting.
+2. **How much does the player see?** The number itself, a coach's words, or a zone map that sharpens with time?
+3. **Should the computer's pitchers find a hole over a season,** or know it from the first day?
+
+### 9. Predictions, defaults, limits
+**Predictions:** I was low on MLB's size (3.5, found 4.98) and on pitchers' (2.5, 3.11). I missed that the holes are one kind, not two, and that attack angle has almost no part (I said under a third). The middle with low slow: I said +0.65, found +0.52 with the noise out and +0.41 with the pitches out too. Right: ours small and Vision's, a small use of holes, nothing beyond adding up.
+
+**My defaults:** 12 cells (fastballs or slow, thirds of the hitter's zone, side); 400 swings or more; odd and even games as the halves; a cell's own lean on general skill is taken out before anything is called a hole; one table of what a ball in play is worth for both sides; a stricter pitch model for pitchers, made after the first read (3.33 before it); one season's swings (seed 104) for the arithmetic on `t`; `k4` played on 104 to 106 to read it beside today's; `t` around 2.35 ft.
+
+**Not verified:**
+- `t` was never played. Its numbers are arithmetic on swings as they were thrown and timed.
+- A year apart can't be read on ours: each season is a new league. Ours don't change inside a season.
+- MLB's hitters who miss too much lose their place, ours less so; that bends general skill more than holes.
+- The bat's direction is measured on the swing itself, so it is partly the same thing as being late.
+- A hitter's zone is Statcast's. If it is wrong for a hitter, a bit of false "height" comes in; zone height told only 1 %.
+- `node tools/test.js` ran; the game tests weren't, since nothing in `js/` changed.
+
+**Code:** `tools/lib/audit/r24-04b16/` (`play.js`, `prep.py`, `holes.py`, `kinds.py`, `simple.py`, `traits.py`, `fits.py`, `ratings.py`, `pitcherp.py`, `arith.js`, `arith.py`, `tilt.py`); what they printed is in `out/`. Totals only, no players' names or IDs.
+
+### 10. The plan, as pushed before any number
+1. **The data.** MLB 2021 to 2026 (caches v3 and v1) for misses, chases and damage. Swing traits only 2024 to 2026. Ours: today's engine, seeds 104 to 106. The same code reads both.
+2. **What the pitch says.** One model a season, no player in it: type, speed, break, place, count, hands. It gives each swing its chance of a miss; a player's *rest* is what happened less that. Players are kept out of the seasons' folds that score them.
+3. **The cells (12):** fastballs (four-seamers, sinkers, cutters) or slow pitches × high, middle, low (thirds of the hitter's own zone, open at the ends) × inside or outside half. A second grid checks speed: fastballs 95 and up, fastballs under 95, breaking, off-speed × the three heights. Chases: fastballs or slow × over, under, inside, outside the zone. Damage: worth of the ball by exit speed and launch, one MLB table for both sides, on the 12 cells.
+4. **Skill and hole.** Skill: the hitter's rest over all cells at the league's shares. Each cell may lean on skill by its own amount. *The hole* is what is left in the cell. So a cell where every weak hitter suffers more is not called a hole.
+5. **The noise is taken out** by never squaring a number with itself: a player's games are split in two halves, and only products of one half with the other are used. A year apart: products of one season with the next. Errors by drawing players again. Hitters of 400 swings or more in a season, pitchers of 400 or more.
+6. **The stop rule, fixed now:** *size* = the typical spread (SD) of the hole over the 12 cells, weighted by the league's swings, in points of misses. *Steady* = the holes' products a year apart over their products inside a season. Size under 1.0 or steady under 0.30 on misses: stop, nothing proposed. Chases and damage are read the same way, but misses decide.
+7. **How many kinds:** the main directions of the noise-free holes, and how much of the holes of players not used to find them each one carries.
+8. **Worth:** does a hitter see more pitches in the hole than those pitchers throw to others (hole from the other half)? Then hitter's hole × pitcher's strength in the same cell, on games not used to find either: 1 for each and 0 for the product means they just add up.
+9. **Ours the same way,** then which numbers make it one thing, by the players' ratings and by arithmetic on `expect()` in `pitch.js`. No engine is changed or played with other numbers.
+
+### 11. The predictions, as pushed
+| | MLB | Ours |
+|---|---|---|
+| Hitters' holes, size (points of misses) | 3.5 (2.5 to 5) | 1.5 |
+| Steady a year apart | 0.75 | 0.8 |
+| Middle with low slow pitches, noise out (raw +0.43 / +0.74) | +0.65 | +0.92 |
+| Kinds that carry 70 % | 2: high against low, fastballs against slow | 1: slow pitches (Vision) |
+| Pitchers' holes, size | 2.5 | 1.0 |
+| A hitter sees more pitches in the hole | yes, small: under 1 point of share a SD | no |
+| Hole × strength beyond adding up | none found | none |
+
+The high-low kind should go with attack angle (steeper: worse up high on fastballs is what 496c hints, +0.81 against +0.40). *If the size is mostly the uppercut's, 4b14 gives it and nothing else is needed.* I expect it to explain under a third.
+
+### 499a. Merged, checked and ruled (Dec 25, 2026, Korean time)
+**Checked with other code** (`r24arch/highlow.py`, MLB 2024 to 2026): how much more a hitter misses up than down differs between hitters by **9.4 to 9.8 points** (499: 9.2), and stays 0.74 to 0.88 a year apart. Ours: 1.9 on today's engine, 2.8 and 3.5 on `p1`. So the claim stands.
+1. **It is built, as its own step 4b17,** after 4b14 and 4b15 and before the big test (425 to 472), so one test reads them all (Claude's default). MLB answers whether it exists and how big it is.
+2. **The size is set on that point,** by 499's gates (holes 4 to 5.5, height the first kind, middle with low slow under +0.65), and by `highlow.py`: 9 to 10 points. On `p1` hitters who miss more also miss less up high (r -0.42; MLB +0.15 to +0.21): the step looks at that before it fits.
+3. **`k4`'s hitters lie too far apart in general misses** (6.63, MLB 5.38): step 11, with Contact's links.
+4. **Pitchers' holes** (3.1 points, ours 0.8): read again after step 7.
+5. **For the owner:** how much of it is seen; whether a hitter can work on it (step 10's talk); whether the computer's pitchers learn it over a season. None of them holds up the step.
