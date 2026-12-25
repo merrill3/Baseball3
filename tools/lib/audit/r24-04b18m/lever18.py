@@ -1,5 +1,5 @@
 # 4b18's trial levers on 4b15m's copy, off until set (state.md 507).   python3 lever18.py COPY      (after r24-04b15m/lever15.py)
-#   BALL.bend { w, at, hop }: the sideways curve. The ball's heading turns by lift x q / sqrt(1 + q^2) for each foot flown (BALL.lift is the most any spin gives), q = (degrees toward the pull side - at) / w: a hook past `at`, a slice short of it. hop: the share that goes on between bounces (0).
+#   BALL.bend { w, at, hop }: the sideways curve. The ball's heading turns by lift x q / sqrt(1 + q^2) for each foot flown (BALL.lift is the most any spin gives), q = (degrees toward the pull side - at) / w: a hook past `at`, a slice short of it. hop: the share that goes on between bounces (0). tilt 1: one spin, so its upright share lifts and its sideways share bends. drag: how much more a ball with all its spin sideways drags.
 #   BALL.lines true: fair and foul by the rules, from the ball's own place. Set SWING.foulLine 90 with it, or low balls are called at the bat.
 #   BALL.corner: null, or the degrees the corner outfielders stand from the middle (before the shade). BALL.shade2: null, or the outfield's shade.
 #   BALL.unbend true (a test only): the ball is sent off so that it comes down in the direction the bat gave it (the same place, another heading).
@@ -26,15 +26,15 @@ ed("  function flight(c, park) {\n    const B = T().BALL;","""  function inFair(
     const side = c.pull !== undefined ? c.pull : -(c.slice || 0);
     const back = Math.min(1, c.la / B.liftFull) * Math.max(0, 1 - B.sliceLift * Math.max(0, -side)) * (B.steepLoss && c.la > B.steepLoss.from ? 1 : 1);
     const hook = (B.hookLift || 0) * Math.max(0, side + B.hookFrom) * Math.max(0, 1 - c.la / B.hookTo);
-    const lift = c.la > 0 ? B.lift * air * spin * (back - hook) : 0;
-    const q = V ? (side - V.at) / V.w : 0, turn = (c.L ? 1 : -1) * B.lift * air * spin * q / Math.sqrt(1 + q * q);
+    const q = V ? (side - V.at) / V.w : 0, share = q / Math.sqrt(1 + q * q), turn = (c.L ? 1 : -1) * B.lift * air * spin * share;
+    const lift = c.la > 0 ? B.lift * air * spin * (back - hook) * (V && V.tilt ? Math.sqrt(1 - share * share) : 1) : 0, more = 1 + ((V && V.drag) || 0) * Math.abs(share);
     let vr = v * Math.cos(la), vh = v * Math.sin(la), h = B.startHeight, t = 0;
     let fair = B.lines ? null : Math.abs(c.sp) <= 45, short = false, decided = null, land = null, hr = null, wall = null, stop = null, dead = false;
     const pts = [[0, 0, 0, h, 0]], dt = B.dt, every = B.lineSample && c.la < 25 ? B.lineSample : B.sample; let next = every;
     const keep = () => pts.push([t, x, y, h, len(x, y)]), rule = () => { if (fair === null && land && pastBase(x, y)) { fair = inFair(x, y); decided = t; if (!fair) dead = true; } };
     const sideWall = () => land && fair && !inFair(x, y) && (Math.abs(x) - y) / Math.SQRT2 > B.foulRoom; // the stands beside the line
     while (t < B.maxTime) {
-      const s = Math.sqrt(vr * vr + vh * vh), up = land ? 0 : lift, base = B.drag * air * (B.live === undefined ? 1 : B.live), drag = land ? base : base * Math.pow(B.dragRef / Math.max(s, 20), B.dragPow);
+      const s = Math.sqrt(vr * vr + vh * vh), up = land ? 0 : lift, base = B.drag * air * (B.live === undefined ? 1 : B.live), drag = land ? base : base * more * Math.pow(B.dragRef / Math.max(s, 20), B.dragPow);
       vr += (-drag * s * vr - up * s * vh) * dt; vh += (-drag * s * vh + up * s * vr - G) * dt;
       if (!wall) psi += turn * (land ? (V && V.hop) || 0 : 1) * s * dt;
       x += vr * Math.sin(psi) * dt; y += vr * Math.cos(psi) * dt; h += vh * dt; t += dt;

@@ -24,3 +24,6 @@ The same 160,000 balls `r11`'s bats met fair in leagues 901 to 904, with their d
 - **The bend does more than the spots for the lines** (pull and other together): 60 %. **The spots do more for the middle:** 75 %.
 - Fouls, share of balls met inside the fair core: bend and lines +3 points; strikeouts up .3 to .8 (60 %), so `fairShare` or the directions must be refitted.
 - Homers fall 5 to 10 % with bend and lines (55 %). Triples down with the spots, up with the bend (55 %).
+
+## Read (after the test; `out/cells.txt`)
+All three: 29.6, 26.2, 11.2. Bend and lines 21.0, 36.8, 4.8. Spots and lines 24.1, 30.4, 7.0. *Right:* lines alone change nothing; the spots do more for the middle; all three near MLB's; fouls and homers move. *Wrong:* "the bend does more than the spots for the lines": of the two lines' missing 18.5, the spots alone give 12.9 and the bend alone 7.6 (together 22.6). "Bend only" can't be read: without the real lines, balls that land foul count as fair (110 doubles in 1,000). Fouls rose 8 points of the balls met, not 3.
