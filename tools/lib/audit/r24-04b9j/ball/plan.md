@@ -49,3 +49,9 @@ At most 24 and four settings, on 104 to 127 and 329 to 352; the last at least 8.
 | Sinkers end inside 0.35 of run value | 50 % |
 | Homers by type: the average gap at 0.45 or less in play | 40 % |
 | One point meets every gate of the rule in play, the worth of the ratings too | 25 % |
+
+## 5. The first setting, `k1` (written before it is played)
+**Ruled by the architect (Dec 25):** `SWING.veloSd` freed, Velocity's ten points -0.24 to -0.35 runs, aim -0.29, its strikeouts not past today's +2.6; Raw Power's limit +0.29 to +0.42 for ten points, from MLB.
+**The point:** the swing refitted on `j4`'s swings (cutters' `chase` 2.5, sinkers' 2.0; misses +0.10 points, with two strikes +0.19); `veloSd` 3.6; the ball fitted on `j4`'s balls with every lever at once, after the brief's order had been tried step by step on one season.
+**Expected** (arithmetic, on the scale of today's 24 seasons): homers 1.11; BABIP .294; runs 4.48; strikeouts 22.35; 110+ mph 2.5 %; exit speed gap 1.0; run value 0.14 on average, sinkers +0.37 (over the line), curves -0.29; pop-ups inside; splitters' homers 1.4 under MLB (outside).
+**Odds:** strikeouts inside 22.2 to 22.8 by the difference 75 %; homers inside 1.10 to 1.18 55 %; sinkers inside 0.35 40 %; every gate 15 %.
