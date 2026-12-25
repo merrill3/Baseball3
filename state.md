@@ -13425,7 +13425,7 @@ In `B3.pitch.expect` (`js/core/pitch.js`), `sd = velo x life x cost x tilt x pat
 - MLB's hitters who miss too much lose their place, ours less so; that bends general skill more than holes.
 - The bat's direction is measured on the swing itself, so it is partly the same thing as being late.
 - A hitter's zone is Statcast's. If it is wrong for a hitter, a bit of false "height" comes in; zone height told only 1 %.
-- `node tools/test.js` ran; the game tests weren't, since nothing in `js/` changed.
+- `node tools/test.js`: all tests passed. The game tests weren't run, since nothing in `js/` changed.
 
 **Code:** `tools/lib/audit/r24-04b16/` (`play.js`, `prep.py`, `holes.py`, `kinds.py`, `simple.py`, `traits.py`, `fits.py`, `ratings.py`, `pitcherp.py`, `arith.js`, `arith.py`, `tilt.py`); what they printed is in `out/`. Totals only, no players' names or IDs.
 
