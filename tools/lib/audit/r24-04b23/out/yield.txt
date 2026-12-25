@@ -1,0 +1,34 @@
+pull = 11.3 + 1.43 bat + 1.06 tilt x launch less bat + 8.9 ft inside (balls met 30 to 42 in)
+                               -9     26     30     34     38     42     46     50     54     58
+all: median                   0.7    0.8    0.5    0.6    0.6    0.3   -0.8   -4.8  -15.6  -42.0
+   spread                    18.2   11.5   11.4   11.5   12.6   15.9   23.1   31.7   39.4   44.7
+launch under 0: median        1.7    1.9    0.7   -0.7   -2.7   -6.4  -11.9  -24.2  -50.0  -70.1
+   spread                    20.8   10.6   10.6   11.2   14.4   20.4   29.9   36.1   39.4   40.4
+0 to 10: median               2.3    3.5    3.3    3.3    2.5    1.3   -0.8   -4.9  -14.1  -27.9
+   spread                    14.3    9.8    9.3    9.0    9.4   10.8   15.2   20.5   25.4   29.9
+10 to 25: median              0.1    1.1    1.7    2.9    4.2    4.9    4.4    2.5   -1.4  -19.0
+   spread                    15.0   10.3    9.9    9.4    9.3   10.3   13.7   18.9   24.9   32.1
+25 to 50: median             -2.5   -2.7   -2.2   -1.1    0.4    2.8    4.5    5.8    5.0   -2.0
+   spread                    16.4   12.1   12.0   11.7   11.4   11.4   12.8   15.8   21.0   30.9
+over 50: median              -6.0   -6.4   -6.5   -6.0   -5.6   -2.0    2.6    5.5   13.5    4.4
+   spread                    24.7   17.7   17.6   17.5   17.2   17.4   17.5   19.1   22.3   23.8
+fast: median                  0.6    0.4   -0.1   -0.1   -0.2   -0.4   -1.2   -4.2  -13.1  -30.4
+   spread                    16.0   11.4   11.3   11.5   12.3   14.8   20.1   27.8   36.6   41.5
+breaking: median              1.7    2.2    1.7    1.5    1.1    0.3   -0.7   -4.8  -16.4  -44.3
+   spread                    25.6   11.3   11.6   11.2   12.4   15.8   23.3   32.3   39.7   45.5
+slow: median                  0.4    2.0    2.6    2.1    1.9    1.2   -0.4   -5.2  -15.3  -40.3
+   spread                    35.4   13.2   11.6   11.9   13.7   17.5   25.0   32.4   39.7   43.6
+by exit speed lost, end (place 42+)    1.7    3.2    2.2    1.0    0.5   -0.8   -9.7  -41.9 -104.9
+   spread                    21.5   14.7   15.6   18.2   20.4   23.5   26.4   38.0   58.6
+by exit speed lost, middle    1.7    1.4    0.3   -0.0   -0.1    0.3   -3.1   -9.4   -4.8
+   spread                    11.0   10.5   10.9   11.8   12.2   13.3   16.6   24.8   45.9
+by exit speed lost, hands (under 34)   -0.1   -0.4   -0.4   -0.2    0.6    1.5    2.9    3.5    0.7
+   spread                    29.8   16.9   18.6   21.3   22.6   26.3   30.4   36.4   60.0
+bat direction left 11.8 degrees, place left 4.8 in, together 0.04; degrees an inch 0.10 left over then 11.8
+bat direction by place left: [-10.9, -9.7, -5.9, -2.8, -0.0, 2.3, 4.1, 5.8, 11.3]
+by depth: degrees an inch [np.float64(-0.85), np.float64(-0.58), np.float64(0.14), np.float64(0.73), np.float64(0.52), np.float64(0.18), np.float64(1.03)] place left [np.float64(5.8), np.float64(5.4), np.float64(4.8), np.float64(4.4), np.float64(4.0), np.float64(4.5), np.float64(6.9)]
+place 38 to 42: pull = 0.96 x told +0.2, spread left 12.2
+place 42 to 46: pull = 0.78 x told +1.7, spread left 14.2
+place 46 to 50: pull = 0.49 x told +5.3, spread left 17.9
+place 50 to 54: pull = 0.20 x told +10.8, spread left 20.8
+place 54 to 58: pull = -0.03 x told +16.7, spread left 22.7
