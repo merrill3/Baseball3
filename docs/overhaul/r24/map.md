@@ -158,7 +158,8 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | **Starters throw too long:** 5.34 innings against MLB's 5.1; 87 pitches a start against 85 and 83. It rose at every merge (`drift.md`). One number, `CPU.pull.hook.at` (1.0 for 1.04 gives 5.20) | 481, 481b | R2.5, beside the bullpen's lines; 4b5 only guards it, against MLB |
 | **Approach angles:** pitches now land at MLB's height, and four-seamers read 0.4 degrees too flat (-4.28, MLB -4.72), sliders 0.5 and curves 1.0 too steep, cutters 0.5 too far across. The old aim hid part of it | 482c | 7, movement: read these first |
 | Command's worth up (7.5 to 9.3), Discipline's down (7.9 to 6.2), Mastery's x 1.15, Velocity's x 0.89 with 4b5 | 482b, 482c | R2.5c (the Overall's prices) |
-| **A faster pitcher gives up fewer homers in MLB** (-0.056 a game for each mph); ours don't (about 0) | 495d | R2.5b, or 7 with movement |
+| **A faster pitcher gives up fewer homers in MLB** (-0.056 a game for each mph); ours don't (about 0). `TIMING.latePerMph` 8 for 6 gives it, but strikeouts for ten points rise to +3.1 | 495d, 496 | R2.5b, or 7 with movement |
+| **Misses climb too steeply with a pitcher's speed,** today too (98+ mph pitchers 34 to 35 %, MLB 30.4; under 90.5 mph 20, MLB 21.6) | 496 | R2.5b, with the row above |
 | **Batters face their own side too often:** 50 % of the time, MLB 46 (42 in 2026). Too few left-handed and switch hitters, or managers who don't platoon? | 484b | 4c, measured first |
 | **Swings by type are blind to speed inside a type:** MLB swings 15 points less at the slowest quarter of sliders down the middle than at the hardest | 484b | read again after 7 |
 | **MLB's 2026 strike zone is another zone** (more strikes just inside every edge, fewer off the sides); our umpire is 2025's | 484b | umpires and challenges, after R |
