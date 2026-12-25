@@ -1,6 +1,6 @@
 # Can it be done? The brief's fade (by the off-centre share) and a fade by all the exit speed the ball lost, on v2's recorded balls, by arithmetic; then what is left; the league's results through our own field's table; how far apart hitters' mean launch is.   PIT=.. python3 reach22.py     launch = v2's + (tilt x (1 - fade x lost) - 3.2) x path;  exit speed x (1 + sq x path)
 from ours22 import *; from scipy.ndimage import gaussian_filter as gf, map_coordinates as mc
-t, u = balls(); la, e0, p = t.la.values, t.ev.values, t.path.values; a = np.minimum(1, t.u.abs().values)
+t, u = balls(*([os.environ["ARM22"].split()[0], [int(x) for x in os.environ["ARM22"].split()[1].split(",")]] if "ARM22" in os.environ else [])); la, e0, p = t.la.values, t.ev.values, t.path.values; a = np.minimum(1, t.u.abs().values)
 GT = dict(f1=(.12, 1.32), f2=(1.25, 2.45), f3=(2.15, 3.35), f4=(2.71, 3.91), f5=(2.89, 4.09), neg=(-4.03, -2.63), pop=(.75, 1.55), evair=(.75, 1.15), h95air=(1.9, 3.5))
 def go(T, F, sq=0., how='lost'): e = e0 * (1 + sq * p); s = np.clip(1 - e / t.top.values, 0, 1) if how == 'lost' else a; return la + (T * (1 - F * s) - 3.2) * p, e
 ER, LR = np.arange(20, 126, 2.), np.arange(-80, 92, 4.)

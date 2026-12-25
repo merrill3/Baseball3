@@ -1,0 +1,37 @@
+31 of 114 checkpoints out (before: 33); an MLB season read against the other two: [2, 5, 6]
+                                                    MLB     ours  allowed      x   before
+grounders pushed 15+ deg, %                       17.06    28.88     0.82   14.3     14.5
+grounders pulled 15+ deg, %                       59.75    34.83     1.79  -13.9    -14.0
+misses, offspeed high, %                          18.91    36.49     2.36    7.4      7.7
+flies 25 to 50, 0 to 75 mph, hits %               46.73    36.16     2.19   -4.8     -5.2
+misses, breaking balls middle, %                  16.22    22.51     1.47    4.3      4.3
+hits at -20 to 0, %                               19.53    22.81     0.82    4.0      3.8
+misses, fastballs low, %                          20.63    23.63     0.75    4.0      4.1
+grounders under 10, 75 to 90 mph, hits %          16.31    19.28     0.87    3.4      3.4
+misses, breaking balls high, %                    26.11    33.28     2.27    3.2      3.2
+grounders under 10, 0 to 75 mph, % of balls        9.97     9.17     0.30   -2.7     -3.0
+liners 10 to 25, 90 to 100 mph, hits %            55.85    61.07     2.12    2.5      2.3
+liners 10 to 25, 90 to 100 mph, % of balls         6.83     8.01     0.50    2.4      2.4
+flies 25 to 50, 75 to 90 mph, hits %               6.34     8.26     0.81    2.4      2.5
+misses, offspeed middle, %                        18.41    20.74     1.03    2.3      1.7
+flies pulled 15+ deg, %                           28.67    33.88     2.31    2.3      2.3
+hits at 50 to 91, %                                1.54     0.57     0.44   -2.2     -2.3
+balls at 25 to 35, %                              12.61    11.75     0.43   -2.0     -1.9
+balls at 35 to 50, %                              11.17    12.07     0.45    2.0      2.1
+chases, pitcher even, %                           25.27    23.46     0.91   -2.0     -2.0
+grounders under 10, 90 to 100 mph, hits %         30.31    32.97     1.44    1.9      1.7
+balls at -91 to -20, %                            11.09    11.88     0.48    1.7      1.1
+misses, four-seamers 0 to 92 mph, %               17.17    18.45     0.80    1.6      1.3
+hits at 35 to 50, %                               11.67     9.76     1.23   -1.6     -1.5
+balls at -20 to 0, %                              18.83    17.99     0.57   -1.5     -2.0
+grounders under 10, 90 to 100 mph, % of balls     12.21    13.03     0.56    1.5      1.1
+hits at -91 to -20, %                             13.23    16.05     2.08    1.4      1.4
+pitchers, walks %, 90th                            9.93    11.27     1.05    1.3      1.6
+flies 25 to 50, 100 to 130 mph, hits %            63.79    58.88     3.98   -1.2     -1.3
+chases, pitcher ahead, %                          33.13    31.99     0.99   -1.1     -1.2
+misses, breaking balls low, %                     47.30    45.74     1.42   -1.1     -0.8
+hitters, hits %, 90th                             25.50    26.26     0.76    1.0      0.6
+hitters, homers %, 90th                            5.02     4.65     0.39   -0.9     -1.1
+liners 10 to 25, 0 to 75 mph, hits %              50.77    48.03     2.93   -0.9     -1.1
+pitchers, strikeouts %, 10th                      16.64    15.83     1.05   -0.8     -1.4
+ball, launch, 75th                                31.33    32.50     1.56    0.7      1.0

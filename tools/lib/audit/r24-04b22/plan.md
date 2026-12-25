@@ -73,3 +73,10 @@
 - **The likeliest to fail:** flies (at the edge, -.001 by arithmetic), pitch lines (four-seamers' homers sit on their limit, 6.10 against 6.09), runs a SD (the error is .02).
 - **Not readable from stored balls:** misses (no lever touches them, so as `v2`), triples, where the ball goes (launch moves spray a little, so fouls over the line and doubles too), the side-held number (from the raw one's change), pitch lines but homers and ground balls by type, runs' second-order parts.
 - Odds: every gate on 104 to 106 on this setting, doubles aside: 45 %. On 489 to 496: 40 %.
+
+## 6. The first setting on 104 to 106, and the second (written before the second is played)
+- **One gate fails: homers 1.1835 (.0104), ceiling 1.18.** All launch gates hold, 8 pitch lines out of 8 allowed, 31 of 114 checkpoints out (`v2` 33). Everyone's swing a SD steeper is worth +.083 runs (.028); `v2` on the same games -.041 (.019).
+- **Why homers:** through one table of homers by exit speed and launch, `w1`'s balls are worth +.003 more than `v2`'s, as rehearsed; the other +.010 isn't in the balls' speed or launch. In 6,000 paired games `w1` hits +.014 (.009) more. So mostly chance, but the gate is the gate.
+- **The second setting (`arms/w2.json`):** the usual swing .05 mph slower (`SWING.slow.up`; *arithmetic:* homers -.010, exit speed 88.55 to 88.50, MLB 88.4). Lower launch would have cost four-seamers' ground balls (35.29, limit 35.35). With it `pathLA` 3.35 (the median was .54 over, limit .6) and `loft` 1.2 + 10.8 x lost (hitters stood a little too far apart, 4.49 against 4.25).
+
+**Expected on 104 to 106:** homers 1.173, runs 4.48, flies .2393, grounders .282, liners .645, BABIP .291, doubles 1.595; launch a SD at the five percentiles 2.4, 2.8, 2.8, 2.5, 1.7; grounders -3.6, pop-ups +1.1; exit speed at 20 to 40, side held, +.57; mean launch apart 4.35; runs a SD +.06 (24 paired runs, error .02), homers +.21; pitch lines 7 to 9. **The likeliest to fail:** flies (.0003 to spare), pitch lines, homers. Odds every gate holds: 35 %. If one fails, the step stops here.

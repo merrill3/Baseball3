@@ -1,0 +1,4 @@
+as fitted: bat, misses, exit speed, launch summed 280889.7 944.0 184638.4 24955.0
+SWING.pathLA 3.2 moves 0.0 0.0 0.0 -279.3
+SWING.pathFade 0 moves 0.0 0.0 0.0 4278.1
+SWING.loft null moves 0.0 0.0 0.0 -6952.0
