@@ -13550,3 +13550,17 @@ On 104 to 106 `p2c` has every gate in: grounders .281, liners .639, flies .241, 
 - **New, for the map:** hitters who foul more have a wider launch in ours (+0.25, MLB -0.15); hard-throwing pitchers' grounders are hit softer in ours (-0.21, MLB +0.18).
 
 **Placed:** a hitter's own slow swings become step **4b19**, measured first, after 4b14 (it moves exit speeds, so it comes before the slice and direction). **4b14's brief is written** and goes out when 498 is merged. **The owner, again:** "ratings should model mlb": R2.5c prices every rating beside MLB's worth, also those with no recent number (Vision, Discipline, Launch, Command, Mastery, Spin, Extension, Framing).
+
+### 496s. What a steeper swing is worth in MLB, before 4b14 (the architect, Dec 25, 2026, Korean time)
+*From 4b13's chat (a draft of 498):* on `p2c` an SD toward Lift is worth +.13 runs a team-game (.05) and one toward grounders -.30 (.05); in `k4` both cost a little (-.08, -.06). The mended field takes a ground-ball hitter's hits.
+*Measured, MLB 2024 to 2026* (`tools/lib/audit/r24arch/swingpath.py`; 718 seasons of 350+ plate appearances, 1,380 of 100+; bat speed, chases and zone swings held), for one SD:
+
+| | Misses, points | Strikeouts, points | Homers a team-game | Runs a team-game |
+|---|---|---|---|---|
+| Attack angle, 3.4 degrees | **+2.2 to 2.5** (.2) | +2.1 to 2.4 (.2) | +.22 (.015) | **+.04 to +.06** (.04) |
+| The same hitter a year apart | +2.8 (.2) | +2.8 to 3.0 (.3) | +.17 to .18 (.04) | +.12 to +.16 (.09) |
+| Mean launch, 4.4 degrees | +0.5 (.2) | +0.8 (.2) | +.22 (.015) | +.06 (.04) |
+
+- **So "Lift slightly better, sized to MLB" (the owner, Dec 11) stands, but its size was too big:** about +.05 runs an SD, not the +.19 that R2.2e fitted from an older table (+3.8 runs in 600 plate appearances). No sure bend: steep and flat are about as far from the middle.
+- **Ruled for 4b14 (Claude's default):** one SD of Swing Path stands for one SD of attack angle, as the spec names it: +2.5 points of misses. At Contact's price (.27 to .29 runs for 3.2 points) that costs about .22 runs an SD, which is just what `p2c` has too much. *Expected after it:* 0 to +.05.
+- *A mismatch to watch:* in MLB the angle explains only about 2.4 of a hitter's 4.4 degrees of launch (r .55). In ours Swing Path carries about 4.3 by itself. The rest in MLB is another trait. If homers for an SD go past +.27, that is the reason; it goes to step 11.

@@ -14,7 +14,7 @@
 | Slow pitches high, middle, low | +0.64, +0.53, +1.06 |
 | Homers a game / runs a game | +0.062 (.004) / +0.014 (.011) |
 
-One SD of attack angle is 3.35 degrees. **The first problem:** our Swing Path isn't attack angle (r 0.53 between MLB's attack angle and mean launch). Settle in words and numbers what one SD of ours stands for, before anything is fitted: which MLB trait, how many degrees, and so how many points of misses.
+**Ruled (`state.md` 496s): one SD of Swing Path stands for one SD of attack angle, 3.4 degrees.** For it MLB's hitters show +2.2 to 2.5 points of misses, +2.1 to 2.4 of strikeouts, +.22 homers and +.05 runs (.04) a team-game; the same hitter a year apart +2.8 misses and +.12 to .16 runs (.09). On `p2c` ours is worth about +.21 an SD (Lift +.13, Ground-ball -.30), four times MLB's, because the misses are missing. Check the ruling: our Swing Path moves mean launch about 4.3 degrees an SD, MLB's angle only 2.4. Say if that breaks a gate.
 
 ## Do (branch `claude/r24-04b14-1`, report **500**)
 1. **Ours today, on `p2c`:** the same table for our Swing Path, by the same code: misses by the six places, fouls, homers, launch, pull, exit speed, runs.
@@ -25,9 +25,9 @@ One SD of attack angle is 3.35 degrees. **The first problem:** our Swing Path is
 ## Gates
 | | |
 |---|---|
-| Misses for one SD of Swing Path, all pitches | MLB's for what that SD stands for, within its error of two |
+| Misses for one SD of Swing Path, all pitches | +2.5, from +2.1 to +2.9 |
 | By place | the order of MLB's six, high fastballs and low slow pitches the most; none off by more than half |
-| Swing Path's worth in runs, one SD | MLB's, within its error of two; never below zero by more than its error |
+| Swing Path's worth in runs, one SD | +.05, from -.03 to +.13 (halfway between Lift's gain and Ground-ball's loss); homers +.19 to +.27 |
 | Every gate of 4b13's point | still in; flies .239 or more and no lower than `p2c` by more than noise |
 | The league's strikeouts, walks, homers, runs | inside 498's limits |
 | Contact's worth | not above `p2c`'s by more than noise |
