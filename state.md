@@ -13247,3 +13247,10 @@ Merged. I checked MLB's choppers on the cache (13.3 % hits under -20 degrees; 13
 - **What our engine lacks is the uppercut's cost.** Swing Path (`SWING.pathSd`, +0.5 % of the spread an SD) costs almost no misses; MLB's attack angle costs about 2.5 points an SD. That goes to step 11, and it is the swing change by which a hitter trades Contact for damage (495m): steeper, more homers and more misses, about level in runs.
 - *Limits:* between players, not an experiment; attack angle isn't our Swing Path (r 0.53 with mean launch).
 
+
+### 496c. The uppercut gets its cost, and gaps are looked for routinely (the owner, Dec 25, 2026, Korean time)
+- **The owner:** "lets try to apply the cost of an uppercut. Routinely look for gaps like these, pls".
+- *Measured, MLB 2024 to 2026* (`tools/lib/audit/r24arch/uppercut.py`), misses for the pitches swung at, bat speed held: **+0.69 points a degree (0.05)** between hitters (1,029 seasons), **+0.75 (0.08) for the same hitter a year apart.** So changing the swing changes the misses. The spread of angles is 3.35 degrees. By place: high fastballs +0.81, middle +0.33, low +0.40; slow pitches high +0.64, middle +0.53, low +1.06.
+- **Why ours is missing:** the cost was in, and R2.2e took nearly all of it out (`SWING.pathSd`), because with it a Lift swing was worth too little. Our flies drop in too rarely (.204, MLB .259). So the cost comes back **after** the flies are mended, or uppercut hitters pay twice.
+- **Step 4b14** (Claude's default): right after 4b13, on its frozen point, so that packet 3's check covers both. Around the average swing, so the league's misses don't move; a flatter swing misses less. Gates: MLB's cost a degree, and Swing Path's worth in runs as MLB's.
+- **The gap scan:** `docs/overhaul/r24/gap-scan.md`.
