@@ -15913,3 +15913,32 @@ Told from our own field for 100 fair balls: MLB's balls give 4.56, `e3`'s 4.03 (
 2. **The spread of like balls is the ball's own, and ours has the wrong shape.** MLB's 14.1 ft: park 3.4, the game 4.8 (ours 4.9, right), the ball 12.8. The ball's part grows with exit speed (11.3, 12.2, 13.6, 15.5 from 88 up by sixes) and toward the pull line (11 to 15). Ours, from backspin alone, is 12.2, 12.7, 12.1, 11.1 at 28 degrees: it *shrinks*. A draw on the ball's own drag grows with speed (`out/flightlaw.txt`, last line), so part of the spread belongs there.
 3. **MLB's pull gap carries 13 ft past center (393, 380), ours the same as center.** `BALL.bend` in the trial settings was not read here; check it with that in.
 **Kept for after R (dirt, grass, turf),** its surface numbers, unchecked: bounce kept .45 dirt, .41 turf, .35 infield grass, .33 outfield; friction .65, .72, .78, .80; rolling .12, .16, .22, .30.
+
+### 510c. Contact goes into the game after the joint build; hitters' behavior waits for mind games; every step reads whole curves (Dec 25, 2026)
+**Owner's choice** (Dec 25: "Yup, change the plan that way, keep going. Make sure our vision isn't narrowed down to just averages and check the whole distribution"), to the architect's answer to "You sure we arent calibrating too early? We havent gotten mind games done yet":
+1. **After 4b15e comes the joint build, and it goes into the game,** whichever way 4b15e ends (if it fails, with `g7`'s contact). Then the first season review. It replaces 504b's stop rule (checkpoints and guards both under 25), which was to stop the work, not to ship it.
+2. **4b20 (Velocity) and 4b20b (swings by height) move to after 10c.** Guessing, adjusting and pitchers' targets all move strikeouts and misses.
+3. **Strikeouts and misses by type are read until R2.5 and don't stop a step** unless they are clearly worse than today's game.
+
+**The whole-curve check** (`r24arch/whole.py`): 66 curves, each as the share that sits in the wrong place, beside the most an MLB season has against the two others (x 1 is as good as MLB). Seeds 104 to 106, side by side; `out/whole-e3.txt`, `whole-g7-where.txt`.
+
+| | Today's game | `g7` | `e3` |
+|---|---|---|---|
+| Typical x | 3.1 | **2.1** | 2.7 |
+| Curves over 2 x; over 4 x | 44; 27 | **35; 12** | 45; 18 |
+| Exit speed of grounders, % misplaced (MLB 2.5) | 14.7 | 4.8 | 8.9 |
+| Doubles by direction (2.4) | 29.8 | 6.6 | 8.8 |
+| Runs, hits, homers a team-game | x .8 to 1.3 | x .6 to 1.2 | x 1.0 to 2.4 |
+
+**So contact is worth shipping:** `g7` beats today's game on nearly every curve. *What averages hid, largest first:*
+- **Grounders' direction** (x 13): too many at 40 to 48 degrees pulled and through the middle, too few at 16 to 32. Part may be where Savant marks a fielded ball (*not separated*).
+- 🚩 **Slow pitches are missed too high** (x 6 to 9, sliders, sweepers, curves). Sliders: 44 % of MLB's misses are under 1.5 ft, ours 30 (`misswhere.py`). **Not only 4b20b's:** ours throw too few low ones (under 1 ft: 9 % of sliders, MLB 15; curves 15, 20). With MLB's pitches 38, with MLB's swings 33, with MLB's misses a swing 32. **The low pitches are aim, not mind games, so they go to 4b10.**
+- **Homers' direction** (x 4.6): too few at 16 to 40 degrees pulled, too many the other way (510a point 4; the joint build).
+- **Pop-ups:** too soft and too few down the other line (x 4 to 6).
+- **Changeups' launch** (x 3.9): too many at 0 to 20 degrees.
+- **Games and players read like MLB's** in `g7` (x .5 to 1.7). `e3` spreads homers and strikeouts wrongly.
+
+**From here, Claude's defaults:**
+- Every ruling opens with `whole.py --where` on 104 to 106 beside today's game (`ec.sh` makes the seasons), in place of `wide.py`'s count alone.
+- **The joint build passes on:** (a) runs, homers, doubles, triples and hits on grounders in the big test's gates; (b) flight's side gate (510a point 4); (c) whole curves: typical x 2.1 or less, 12 or fewer over 4 x, and no curve worse than today's game by more than 1 x; (d) game time (aim 25 % over today's, never 50); (e) the usual tests. Strikeouts and misses by type only by (c).
+- It is judged on seasons not used before. The three seeds above rank arms; they never set a level.

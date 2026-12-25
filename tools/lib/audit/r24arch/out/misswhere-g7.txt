@@ -1,0 +1,33 @@
+height, ft: under 1, 1, 1.5, 2, 2.5, 3, 3.5 up | then the share of misses under 1.5 ft: MLB, ours, ours with MLB's pitches, swings, misses a swing in turn
+FF     1    1 | pitches   1, swings   0, misses a swing   1
+    pitches  MLB   1   4  10  19  24  21  21  ours   1   3   8  17  27  24  19
+    swings   MLB   1   9  30  53  66  64  29  ours   3  16  42  59  62  55  25
+    misses   MLB  62  21  11  12  17  26  44  ours  23  15  12  13  18  28  44
+SI    10   12 | pitches  13, swings  11, misses a swing  10
+    pitches  MLB   3   8  19  27  23  13   7  ours   2   7  19  28  23  14   7
+    swings   MLB   5  20  41  56  58  47  18  ours   6  21  41  53  54  45  18
+    misses   MLB  68  33  14   9  10  20  37  ours  63  42  18   9  10  19  37
+FC    14   10 | pitches  13, swings  11, misses a swing  10
+    pitches  MLB   4   8  16  22  22  16  12  ours   2   7  16  24  24  16  10
+    swings   MLB  10  29  49  62  64  52  20  ours   8  26  47  60  61  51  21
+    misses   MLB  84  55  27  16  15  26  49  ours  79  59  30  16  15  28  48
+SL    44   30 | pitches  38, swings  33, misses a swing  32
+    pitches  MLB  15  17  22  21  14   7   4  ours  10  14  24  27  16   6   3
+    swings   MLB  20  45  60  65  57  40  13  ours  17  36  53  61  61  52  20
+    misses   MLB  88  60  34  18  15  26  45  ours  88  67  38  23  19  30  51
+ST    36   21 | pitches  32, swings  23, misses a swing  23
+    pitches  MLB  11  15  23  23  16   8   4  ours   6  11  25  31  19   6   2
+    swings   MLB  17  37  53  58  53  38  12  ours  16  32  47  54  53  45  18
+    misses   MLB  88  60  34  20  17  24  39  ours  86  62  36  23  21  28  49
+CU    61   43 | pitches  49, swings  51, misses a swing  48
+    pitches  MLB  20  17  20  18  13   7   5  ours  15  16  21  23  14   6   5
+    swings   MLB  23  51  60  54  40  20   3  ours  19  36  50  55  53  45  17
+    misses   MLB  82  50  26  13  10  13  22  ours  86  59  32  18  13  23  50
+CH    42   33 | pitches  37, swings  37, misses a swing  32
+    pitches  MLB  16  19  23  20  12   6   3  ours  12  18  24  24  14   5   4
+    swings   MLB  16  49  66  69  56  33   8  ours  13  37  57  64  64  56  25
+    misses   MLB  76  50  31  20  16  18  29  ours  76  57  34  21  18  21  32
+FS    52   44 | pitches  47, swings  48, misses a swing  44
+    pitches  MLB  21  19  22  18  11   5   4  ours  16  20  23  20  12   4   4
+    swings   MLB  20  56  71  71  58  33   9  ours  18  42  61  67  66  61  23
+    misses   MLB  81  53  32  19  14  17  27  ours  82  62  35  21  15  19  27
