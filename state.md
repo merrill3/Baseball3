@@ -14784,3 +14784,17 @@ The verdicts: `out/gates-n11-497-504.txt`, `out/judge-n11-497-504.txt`, `out/big
 **What we did wrong:** earlier steps held these by type at the mean, so a tail could miss for months. Our season files also never stored the break: the first run printed "0 out" for it from blank columns. `bypitch.py` now stops on a blank column.
 
 **Limits:** 104 to 106 are the seeds that read low on doubles; the zone here is a fixed box; per-pitcher rows use 100+ pitches of the type; choice of allowance moves the 74 %. No setting was changed.
+
+### 505c. Changeups and curves: is where they land the one cause? (the owner's question, Dec 25, 2026, Korean time)
+**No.** `r24arch/chcu.py` gives our pitches MLB's places (half-foot cells, two strikes apart) and reads everything again (`n11`, 104 to 106; MLB 2024-26):
+
+| | Zone | Chase | Miss | wOBA | wOBA on contact | Under 60 mph |
+|---|---|---|---|---|---|---|
+| Changeup, MLB | 39.3 | 33.7 | 31.0 | .288 | .345 | 5.4 |
+| ours; at MLB's places | 42.9; 39.7 | 31.2; 30.1 | 31.1; 32.6 | .294; .289 | .360; .356 | 8.3; 8.5 |
+| Curve, MLB | 43.4 | 29.5 | 31.7 | .289 | .386 | 4.8 |
+| ours; at MLB's places | 45.6; 43.7 | 28.5; 27.3 | 31.8; 33.1 | .269; .265 | .370; .365 | 6.8; 6.5 |
+
+**So three separate things:** hitters' choice to chase the changeup, the softest contact off both, and the curve's own flight (8.7 in of drop against 10.0, 1.4 mph slow). Misses rise about 1.3 points once the places are right: step 5 and 6 must hold them.
+**Also:** within one pitcher a pitch that rises more doesn't land higher in ours (0.00; MLB .11 and .14). Small, for step 5.
+**Order unchanged** (Claude's default). `map.md` section 3 has each one's home.

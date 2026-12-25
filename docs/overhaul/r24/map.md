@@ -211,9 +211,9 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | Liners at 90-100 mph too many (8.1 %, MLB 6.8), flies at 100-105 mph and 25-35 degrees too few | 498a | 4b19 |
 | The bounce (.33) is under published figures (.38 to .48 on grass); it may stand in for infielders charging | 498, 498a | R2.5 |
 | **Slow pitches in the dirt are missing:** the lowest twentieth of sliders, sweepers, curves, changeups and splitters sits .24 to .32 ft too high; the wildest twentieth of changeup pitchers throws 35 % in the zone (MLB 26) | 505b | 5 (measured with where flat pitches land), 6 |
-| **Hitters chase sinkers, changeups and splitters 2 to 3 points too little,** 4 on the pitchers who get the most chases | 505b | 4b20 (read with the strikeout level; mended there only if it can hold it) |
-| Curves drop 1.3 in too little and move 1.4 in too much to the side; every type's speed 0.3 to 2.3 mph slow, the fast ends most (splitters' fastest twentieth 87.6, MLB 92.7) | 505b | 7 |
-| The softest twentieth off sweepers, curves, changeups and splitters is 5 to 7 mph too soft | 505b | read again after 4b15, with the next line |
+| **Hitters chase sinkers, changeups and splitters 2 to 3 points too little,** 4 on the pitchers who get the most chases. *Changeups: not their places* (at MLB's places the gap grows, 30.1 against 33.7), so it is the hitter's swing choice | 505b, 505c | 4b20 (read with the strikeout level; mended there only if it can hold it) |
+| Curves drop 1.3 in too little and move 1.4 in too much to the side; every type's speed 0.3 to 2.3 mph slow, the fast ends most (splitters' fastest twentieth 87.6, MLB 92.7). **Curves already give up too little** (wOBA .269, MLB .289), so more drop needs its price: read curves' wOBA as a gate | 505b, 505c | 7 |
+| The softest twentieth off sweepers, curves, changeups and splitters is 5 to 7 mph too soft; under 60 mph off changeups 8.3 % (MLB 5.4), curves 6.8 (4.8). *Not their places either.* One mend for all four types, never one each | 505b, 505c | read again after 4b15, with the next line |
 | Off-speed missed low off the plate 45.8 % (MLB 42.8); changeups' softest tenth 62.3 mph (66.4); launch spread within a type 1.5 to 2.5 degrees too wide; four-seamers' and sinkers' pop-ups | 505 | read again after 4b15 |
 | Contact and a pitch's grade move misses 15 to 20 % less than in `w2` | 505 | recorded against MLB at 4b20's end; a step of its own if outside |
 | Double plays 14 % short (.626 a team-game, MLB .725) | 501d | read after 4b15 |
