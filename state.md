@@ -12962,3 +12962,19 @@ MLB 2024 to 2026, 718 hitter-seasons of 350 plate appearances or more, season av
 - **The owner:** "Yup, move it up, keep going." R2.5a (liners and doubles) moves into R2.4, joined with choppers, flies and pop-ups as one step, **before** packet 3's check of the swing and the ball. Measured first, then fixed as a set with BABIP held; then packet 3 tests swing, ball and field together.
 - **Why:** hits per ball in play, MLB / today / `k4`: grounders .266 / .289 / .314, liners .642 / .676 / .664, flies .259 / .222 / .204, pop-ups .015 / .003 / .001. They cancel in the total. Shares: 43.8 / 22.0 / 23.8 / 10.4 % against `k4`'s 43.6 / 20.4 / 24.9 / 11.2.
 - It goes out when packet 2's report is final (one engine job at a time).
+
+### 495m. What Contact is for (a brainstorm with the owner, Dec 25, 2026, Korean time)
+**Owner's choices:** Contact is **the situational rating**, and **players can trade it** when they adjust. Not taken: the cheap rating, and the one that unlocks power.
+
+*Measured, MLB 2024 to 2026* (`tools/lib/audit/r24arch/skills.py`, then `contact_r.py`, `contact_q.py`):
+- **Runner on third, under two outs** (18,316 plate appearances; 5 % of all): one SD of Contact adds 3.2 points (0.5) to the chance that a run scores, one of power 1.8 (0.6). In average runs they are level: +0.016 and +0.017; everywhere else +0.004 and +0.023. High-contact, low-power hitters score a run 58.9 % of the time, high-power, low-contact ones 49.5 %. After a strikeout 2.5 %, else 65 %.
+- **Contact doesn't unlock power:** the two together −0.04 (0.03) beyond their sum.
+- **The trade between two seasons, same hitter** (337 pairs): a mph of bat speed goes with +0.37 points of misses (0.16) and +.0095 wOBA (.0017). *It isn't proof of a free gain:* health and age move bat speed too.
+- **Hitters there swing 0.5 to 0.8 mph slower, and don't miss less** (+1.1, −1.1 and +0.1 points by strikes; pitches not held).
+
+**What follows (Claude's defaults):**
+1. The situational worth must come out of the physics, never from a bonus. Step 11 reads our same two numbers beside MLB's.
+2. The trade is a change of swing (length, aim), with adjusting's unsteady spell and per-player fit, never points moved from one rating to the other: at MLB's prices nearly everyone would choose power.
+3. No "shorten up" dugout call: MLB shows no gain from it, and the pillars allow no per-pitch nudges.
+4. *Improved, kept for later:* clubs price Contact right, and the bargain is fit to a lineup or how it ages (12b looks at that); for prospects, "will the bat hold up against better pitching?" as a scouts' question, once minor-league data shows it.
+🚩 The owner's to decide: pinch hitters are parked until after the release (DESIGN.md section 2), and without them the first idea shows only in who starts.

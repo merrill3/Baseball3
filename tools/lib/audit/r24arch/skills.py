@@ -38,5 +38,5 @@ print('raw r'); print(pd.DataFrame(X.T@Y/len(T),sk,out).round(2))
 B=np.linalg.lstsq(X,Y,rcond=None)[0]; print('others held, std beta'); print(pd.DataFrame(B,sk,out).round(2))
 print('R2',dict(zip(out,(1-((Y-X@B)**2).mean(0)/(Y**2).mean(0)).round(2))))
 print('raw r with wOBA by year',{y:[round(np.corrcoef(g[c],g.wOBA)[0,1],2) for c in sk] for y,g in T.groupby('y')})
-print('means',T[sk+out].mean().round(3).to_dict()); print('sd wOBA',T.wOBA_z.std())
+T.to_pickle('t.pkl'); print('means',T[sk+out].mean().round(3).to_dict()); print('sd wOBA',T.wOBA_z.std())
 
