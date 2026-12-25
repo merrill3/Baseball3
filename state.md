@@ -15686,3 +15686,21 @@ Off high curves we make 4.1 times MLB's 50+ balls: swings x2.4 (61 % of it), lau
 - Past -40 and +40 the fit leans on the cut and isn't to be trusted (spread 40 and 28).
 - The bat points 1.28 degrees more to the pull side an inch further out front, spread 7.0 besides.
 - **Exit speed by type** (`out/bytype.txt`): bats are as fast on every type (70.8 to 72.2 mph). At equal launch, bat speed and depth, sinkers, cutters, sweepers, changeups and splitters still come off 2.8 to 3.6 mph slower than four-seamers; pitch speed alone explains .1 to 2.5. Curves need nothing more (-2.1, pitch speed -3.0). *Guess:* pitches that move sideways are met off the sweet spot along the bat. Asked of Gemini.
+
+### 509b. Gemini on exit speed by type and swings by height, checked (Dec 25, 2026)
+*Its answer covered questions 1 and 2 of 4. Tools: `r24arch/jam.py`, `jamours.py`, `swingcount.py`, results in `out/`. MLB 2025 for contact, 2025 and 2026 for swings. Ours: one season each (905).*
+**Exit speed by type: it's the jam, by which side and which way the ball breaks.** Confirmed. Left over after launch, bat speed, depth and pitch speed (mph, inside / middle / away, a third of a foot either side of the middle):
+
+| | Same side | Other side |
+|---|---|---|
+| Sinker | **-8.0** / +2.1 / +1.8 | -1.5 / +2.3 / -1.5 |
+| Cutter | -2.3 / +.7 / **-4.7** | **-7.3** / +.8 / +1.7 |
+| Sweeper | +1.0 / +1.8 / **-4.2** | **-4.4** / +.6 / +1.3 |
+| Changeup | -3.8 / +1.4 / -2.5 | +.5 / +.7 / **-3.4** |
+| Four-seamer | -3.8 / +2.9 / +.8 | -5.4 / +2.0 / +2.6 |
+
+A pitch that breaks *toward* an edge loses 3 to 8 mph there; one that breaks away from it loses little. My own guess (inches of sideways break) is wrong: the loss doesn't grow with them.
+**Ours loses speed by place only** (`SWING.bar`), so it misses this. Average gap over the 48 cells: `g7` 1.9 mph, `d0` 2.6. Most cells inside are too weak, worst where MLB's pitch breaks away from the hands (other side's sinkers -6.1, sliders -6.2, changeups -5.8 on `g7`), and the other side's fastballs, cutters and sweepers away (-4.4 to -5.0). `d0` besides hits middle slow pitches 3 to 5 too hard. **This may take the place of `near.loss`'s eight patches.** It joins the along-the-bat rule in 4b20 (a miss along the bat drawn from place *and* break toward the edge). Side matters too: the platoon edge must be read again after it.
+**Bat speed's low end: refuted.** The 10th percentile is 64.1 to 65.8 mph for all eight types.
+**Swings by height: both causes are real, but it had the sizes wrong.** It expected the shift to shrink once the count is held. It doesn't. Middle of the swing zone in feet, four-seamers / changeups / curves: 0-0 2.79 / 2.16 / 1.86; one strike 2.78 / 2.23 / 1.96; two strikes 2.80 / 2.30 / 2.11. So curves are swung at .7 to .9 ft lower in every count. Its second cause holds: at 0-0 the most any height of curve is swung at is 41 % (four-seamers 58, changeups 61); with two strikes 92 % (95, 96). **4b20b gets both:** a shift by type at every count, and curves let go early.
+**Not checked:** the vision study it cites (PMC11843826; the page asks for a human), with pitches of 53 to 77 mph. Its curve figures (29.4 % of curves at 0-0, 24.4 in high; 14.4 in at 0-2) are near ours (28.8 %, 25.5, 15.3).
