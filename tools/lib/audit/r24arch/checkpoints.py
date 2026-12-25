@@ -1,5 +1,5 @@
 # Checkpoints across the whole curve: ours beside MLB's at fixed places, not only at the average (state.md 496j; rules: docs/overhaul/r24/gap-scan.md).
-# python3 -I checkpoints.py [--all] [--mlb] [--was DIR,DIR] SEASONDIR ..   seasons: node tools/audit.js engine-cache; MLB: cache v1. Prints the ones out; --all prints every one; --was adds the engine before; --mlb lists what an MLB season fails against the other two.
+# python3 -I checkpoints.py [--all] [--mlb] [--was DIR,DIR] SEASONDIR ..   seasons: node tools/audit.js engine-cache; MLB: cache v1 with 2026 on the older ruler (r24-rule2/ruler.py; state.md 501a). Prints the ones out; --all prints every one; --was adds the engine before; --mlb lists what an MLB season fails against the other two.
 # The allowance: what MLB's own seasons and chance move a checkpoint by (halves drawn at random, and season to season), 2.5 of it, and never under 3 % of the value or 0.3, which nobody would feel. "x": the gap in allowances; over 1 is out.
 import pandas as pd,numpy as np,glob,sys; from multiprocessing import Pool
 num='game_pk at_bat_number pitch_number inning batter pitcher outs_when_up on_1b on_2b on_3b release_speed plate_x plate_z launch_speed launch_angle bat_speed hc_x hc_y swing whiff inplay bunt'.split()
@@ -60,7 +60,7 @@ def read(M,Dn,O,K=2.5):
 if __name__=='__main__':
     A=sys.argv[1:]; al='--all' in A; A=[x for x in A if x not in('--all','--mlb')]; was=[]
     if '--was' in A: i=A.index('--was'); was=A[i+1].split(','); del A[i:i+2]
-    C='/root/b3-audit/cache'; J=[(f'{C}/pitches-{y}-*.tsv.gz',1) for y in (2024,2025,2026)]+[(x+'/pitches-*.tsv.gz',0) for x in A+was]
+    C='/root/b3-audit/ruled'; assert glob.glob(C+'/pitches-2026-*'),'first: python3 -I tools/lib/audit/r24-rule2/ruler.py /root/b3-audit/cache /root/b3-audit/ruled'; J=[(f'{C}/pitches-{y}-*.tsv.gz',1) for y in (2024,2025,2026)]+[(x+'/pitches-*.tsv.gz',0) for x in A+was]
     with Pool(3) as p: Z=p.map(one,J,chunksize=1)
     M=[z[0] for z in Z[:3]]; Dn=[z[1] for z in Z[:3]]; N=read(M,Dn,[z[0] for z in Z[3:3+len(A)]]); W=read(M,Dn,[z[0] for z in Z[3+len(A):]]) if was else {}
     H=[[(round(abs(v[3]),1),k) for k,v in read([M[j] for j in range(3) if j!=i],[Dn[j] for j in range(3) if j!=i],[M[i]]).items() if abs(v[3])>1] for i in range(3)]; t=[len(h) for h in H]

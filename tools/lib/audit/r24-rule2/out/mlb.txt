@@ -1,0 +1,38 @@
+by the rule itself, a season against the other two (gates, guards, widest): {2024: (np.int64(0), np.int64(10), np.float64(1.33)), 2025: (np.int64(0), np.int64(4), np.float64(1.09)), 2026: (np.int64(0), np.int64(6), np.float64(1.32))}
+499 {'gate': 104, 'guard': 251, 'drop': 123, 'recorded': 14, 'script': 7} | in the rule: {'gate': 28, 'guard': 252, 'recorded': 14} judged guards 252
+limits from the others alone: {2021: (11, 63, 7.97), 2022: (10, 54, 5.88), 2023: (8, 26, 2.92), 2024: (3, 22, 1.88), 2025: (1, 3, 1.31), 2026: (4, 44, 2.12)} -> guards 13 size 1.7
+{'alone': 4.6, 'j launch T': 2.5, 'j exit T': 1.4, 'j homers T': 1.0, 'j pop-ups T': 2.0, 'j spread T': 1.2, 'j best launch T': 1.6, '1 place': 2.4, '3 foul': 2.2, 'm': 3.0, 'r t3 T, signed': 3.8, 'calls': 28.1, 'swings': 7.4, 's 3 C': 15.5, 's 4 in C': 4.7, 's 4 off C': 4.6, '5 C': 6.6, '6 behind T': 4.3, '6 ground T': 1.9, 'g4 2 T same': 6.1, 'g4 2 T opp': 4.8, 'g whiff T': 1.3, 'g SP whiff T': 1.0, 'g RP whiff T': 1.7, 'g use SP T': 2.6, 'g use RP T': 5.6, 'r in two T': 2.9, 'r9 place': 1.7}
+2024 [(1.88, 'guard', 's 3 0-0'), (1.52, 'gate', 'hits on popups'), (1.49, 'gate', 'misses high, just off'), (1.45, 'guard', 's 4 in 2-0'), (1.4, 'guard', '5'), (1.38, 'guard', 's 4 off 1-2'), (1.24, 'guard', 'g whiff FC'), (1.23, 'guard', 'r 1 miss far outside, signed'), (1.23, 'guard', '6 behind FF'), (1.22, 'guard', 'r t3 FF, signed'), (1.19, 'guard', 's 4 in 0-1'), (1.19, 'guard', 'r 1 miss off two edges, signed'), (1.17, 'guard', 'r in two FF'), (1.16, 'guard', 's 4 in 1-0')]
+2025 [(1.31, 'guard', 'j best launch SI'), (1.18, 'guard', 'g whiff FC'), (1.07, 'gate', 'triples'), (1.02, 'guard', 'g SP whiff FF')]
+2026 [(2.32, 'gate', 'misses low, just off'), (2.12, 'guard', 'g4 2 SI same'), (2.08, 'gate', 'walks'), (1.93, 'guard', 'g use RP SL'), (1.89, 'guard', 'r m 1, signed'), (1.84, 'guard', 's 3 0-0'), (1.84, 'guard', 'g4 2 ST same'), (1.77, 'guard', 'g4 2 ST opp'), (1.6, 'guard', 'j launch FC'), (1.57, 'gate', 'misses low, just in'), (1.53, 'guard', '2'), (1.32, 'guard', 's 4 off 3-1'), (1.31, 'guard', 's 4 off 1-2'), (1.3, 'guard', 'g use SP ST')]
+2021 [(7.97, 'guard', 'g use SP ST'), (5.92, 'guard', 'g SP whiff SI'), (5.72, 'guard', 'g whiff ST'), (4.77, 'guard', 'g SP whiff ST'), (4.67, 'guard', 'g whiff SI'), (4.62, 'guard', 'g4 2 ST same'), (4.17, 'guard', 'g4 2 ST opp'), (3.47, 'gate', 'hits on flies'), (3.44, 'guard', 'g use RP ST'), (3.18, 'guard', 'g RP whiff ST'), (3.02, 'guard', 'g4 1 table'), (2.87, 'gate', 'misses high, just in'), (2.54, 'guard', 'j launch FC'), (2.51, 'guard', 'j launch FF')]
+2022 [(5.88, 'guard', 'g use SP ST'), (2.84, 'guard', 'g4 2 ST same'), (2.8, 'guard', 'g SP whiff SI'), (2.67, 'guard', 'g4 2 ST opp'), (2.5, 'guard', 'g whiff SI'), (2.3, 'guard', 'g whiff ST'), (2.13, 'guard', 'g4 1 table'), (2.01, 'guard', 'j launch FC'), (1.9, 'guard', 'r in two FF'), (1.89, 'guard', 'g use SP FS'), (1.8, 'guard', 'g SP whiff CU'), (1.76, 'gate', 'homers'), (1.74, 'gate', 'runs'), (1.69, 'guard', 'j launch FF')]
+2023 [(2.92, 'guard', 'g use SP ST'), (1.86, 'gate', 'hits on flies'), (1.82, 'guard', 'j pop-ups FF'), (1.82, 'gate', 'doubles'), (1.8, 'guard', 'j launch FF'), (1.78, 'gate', 'runs'), (1.75, 'guard', 'g whiff SI'), (1.74, 'guard', 'j launch FC'), (1.69, 'guard', 'j homers FF'), (1.56, 'gate', 'homers'), (1.52, 'guard', 'g whiff FC'), (1.51, 'guard', 'g whiff ST'), (1.42, 'guard', 'g RP whiff FC'), (1.41, 'guard', 'r r9 foul low, just in, signed')]
+runs                                 MLB    4.445  allowed  0.0943 (level)  4.53 4.28 4.612 4.396 4.449 4.49
+homers                               MLB    1.144  allowed  0.0405 (level)  1.224 1.073 1.207 1.123 1.163 1.148
+strikeouts                           MLB    22.36  allowed   0.463 (level)  23.21 22.43 22.77 22.63 22.28 22.19
+walks                                MLB    8.312  allowed   0.741 (level)  8.434 7.989 8.425 8.002 8.212 8.722
+BABIP                                MLB   0.2902  allowed  0.0058 (level)  0.2917 0.2904 0.2965 0.2905 0.2906 0.2896
+doubles                              MLB    1.579  allowed  0.0629 (level)  1.619 1.634 1.693 1.6 1.594 1.542
+triples                              MLB   0.1369  allowed  0.0144 (level)  0.1381 0.1323 0.1465 0.1435 0.1292 0.1381
+hits on grounders                    MLB    268.7  allowed    5.37 (level)  261.6 260.4 269 268 269.8 268.3
+hits on liners                       MLB    643.1  allowed    12.9 (level)  651.3 644.5 658.5 645.5 640.2 643.6
+hits on flies                        MLB    254.1  allowed    5.74 (level)  274 256.9 264.7 250.9 255 256.4
+hits on popups                       MLB     14.6  allowed    3.79 (level)  13.77 15.69 12.85 12.57 14.91 16.32
+misses                               MLB    25.36  allowed   0.507 (level)  26.11 25.66 25.92 25.45 25.39 25.23
+misses high, just off                MLB    1.057  allowed    1.51 (level)  2.071 -0.7812 -0.3887 0.2388 1.205 1.728
+misses high, just in                 MLB   0.3047  allowed   0.804 (level)  2.616 0.474 0.0449 -0.1036 0.3946 0.6232
+misses low, just off                 MLB    1.347  allowed    4.08 (level)  1.963 -0.6491 0.3048 -0.3122 0.7298 3.624
+misses low, just in                  MLB   0.6744  allowed    2.23 (level)  2.058 -0.1141 0.6898 -0.3295 0.479 1.874
+four-seamers at the bottom           MLB    9.757  allowed     1.7 (level)  9.479 9.204 9.091 9.918 9.103 10.25
+misses by height and type            MLB        0  allowed    1.15 (one)  1.512 1.069 0.7498 0.4041 0.415 0.923
+misses by type, average              MLB        0  allowed    1.53 (mean)  - - - 1.159 0.4633 1.226
+misses by type, worst                MLB        0  allowed    4.72 (worst)  - - - 2.571 1.337 3.773
+chases by type, average              MLB        0  allowed    1.85 (mean)  - - - 1.309 0.2726 1.481
+chases by type, worst                MLB        0  allowed    2.36 (worst)  - - - 1.495 0.4523 1.889
+swings in the zone by type, average  MLB        0  allowed    1.77 (mean)  - - - 1.417 0.3253 1.318
+swings in the zone by type, worst    MLB        0  allowed    2.46 (worst)  - - - 1.969 0.8388 1.699
+fouls by type, average               MLB        0  allowed    1.29 (mean)  - - - 0.8034 0.7963 1.031
+fouls by type, worst                 MLB        0  allowed    3.29 (worst)  - - - 2.278 2.631 2.016
+run value by type, average           MLB        0  allowed    0.12 (mean)  - - - 0.0959 0.0432 0.0604
+run value by type, worst             MLB        0  allowed    0.25 (worst)  - - - 0.2001 0.0884 0.1506

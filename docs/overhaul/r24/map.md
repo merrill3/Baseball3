@@ -28,8 +28,9 @@
 | 4b13 | **Where balls land** | Do choppers, grounders, liners, flies and pop-ups fall for hits as often as MLB's, with BABIP and doubles right? (R2.5a moved up, the owner's yes: 495l) | measure (report 498), then one joint point with the swing and the ball | 495l, 496a; `04b13-landing.md` | **done:** `p2c` frozen (498, 498a); flies .241, a named gap |
 | 4b14 | **The uppercut's cost** | Does a steeper swing miss more, by as much and in the same places as MLB's (+0.7 points a degree), and is it still worth what MLB's is? (the owner, 496c) | ship, with 4b13's point | 496b, 496c; `04b14-uppercut.md` | **out** (report 500), fitted together with 4b17; 0 of 2 |
 | 4b17 | **High-ball and low-ball hitters** | Does one hidden number a hitter give MLB's gap between misses up and down (9 to 10 points a SD), with the league's numbers held? | ship, on the joint point | 499, 499a | **joined to 4b14** (496v), judged apart |
-| rule | **The big test's rule, rewritten** | What rule would a real MLB season pass, and an engine with a real fault fail? | measure; plays nothing | 496v; `rule2.md` (report 501) | out, beside 4b14 |
+| rule | **The big test's rule, rewritten** | What rule would a real MLB season pass, and an engine with a real fault fail? | measure; plays nothing | 496v; `rule2.md` (report 501) | **done** (501, 501a); an independent reader has it |
 | 4b19 | **A hitter's own slow swings** | Do hitters take slow, off-balance swings as often as MLB's (1 in 100 is 16 mph under the usual; ours 9), on the same pitches and counts, with the same soft contact? | measure first, then ship on the joint point | 496f, 496g, 496r | 0 of 2; after 4b14 |
+| 4b21 | **Each pitch type at the bat** | Is each type hit as hard and as high, missed and fouled where MLB's is, all from causes? (exit speed: four-seamers +1.2 over the average, MLB +2.3; changeups -0.4, MLB -2.7) | measure first (one step or two?), then ship on the joint point | 501, 501a | 0 of 2; measured beside 4b19, built before 4b20 |
 | 4b20 | **Velocity's two parts** | Does a faster pitcher get MLB's extra strikeouts (+0.95 points a mph, ours +1.29) and give up fewer homers (-.056 a game, ours -.008)? | reach check, then ship on the joint point; two numbers fitted to both parts | 496 part 3, 496v; `plan-review.md` 1.3 | 0 of 2; after 4b19, before 4b15 |
 | 4b15 | **Which way the ball goes: pulled grounders, and hard flies pulled more than soft ones** (at 105+ mph 59 % pulled in MLB, ours 40; pop-ups' sides read beside it) | Are grounders pulled as often as MLB's (past 20 degrees 51 %, ours 31), more so when hit hard, and do pop-ups land to the sides as MLB's do, with fouls and hits still right? The last gates for hits on grounders (496i) and flies are here. **Trap: MLB's directions add .16 doubles a team-game (496o)**; pop-ups' went back to 4b13 (496k) (goal B, reopened by the owner: 496f) | measure first, then ship | 409, 496e, 496f | 0 of 2; after 4b20, before the big test; **4b18 joined to it** (496v), with the outfielders' sideways spots |
 | 4b18 | **The slice** | Do balls hit to the opposite field lose as much carry as MLB's, high flies and liners both, with homers held? (the owner asked: 496q) | measure and fit on MLB's own balls, then ship on the joint point | 496q; `r24arch/airtest.js`, `slicetest.js` | **joined to 4b15** (496v); **sideways curve and the real fair and foul rules join it (the owner, 496w)**, with their test: does curve give the missing doubles down the lines? |
@@ -200,3 +201,20 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 
 ## 4. Done
 The exporter fix (393) · the contact pass, goals A and B closed (407, 409) · the seam effect measured (412) · movement, two tries (428, 434) and its cause (436, 438, 446) · a season never stops for want of a hitter (440) · the sweeper measured (441)
+
+## The debt list
+*Levers set off MLB's or the physical number to save another one (report 501; read before each brief). Add a row when a step does it; take one out when it is paid.*
+
+| Lever | MLB's or physical | Ours (`tune.js` / `p2c`) | What it saves | Who pays |
+|---|---|---|---|---|
+| `BALL.bounceUp` | .38 to .60 published (498, from search summaries) | .42 / **.33** | hits on choppers and grounders; may stand in for infielders who charge (*guess*) | 4b15 reads it again; else R2.5 (498a) |
+| `SWING.pathLA` | angle gives 2.4 to 2.5 degrees of launch an SD | 3.2, plays as about 4.2 | Lift's worth | 4b14 sizes the cost; step 11 the rest |
+| `SWING.pathSd` | +2.2 to 2.5 points of misses an SD | .005, almost none | Lift's worth | **4b14** |
+| `SWING.pathPull` | 3.88 degrees a SD, the older fit to MLB's pull | **1.94**, halved (the owner's choice, 298) | the balls-in-play gate of 298; more pull had also cost Lift its worth | 4b15; **changing it needs the owner** |
+| `PIT.soft` | 1 (no such league-wide effect; the spec removes it) | **.89** | runs | R2.5 |
+| `SWING.veloSd` | strikeouts +.95 a mph | 2.7 / **3.6**, gives +1.29 | Velocity's worth once the path was in | **4b20** |
+| `SWING.speedCost` | strikeouts +1.12 a mph of bat speed | .035 / **.046**, gives +1.52 (`k4`) | Raw Power's worth, and the strikeout level | R2.5c |
+| `SWING.contactAll` | not measured | 1 / **1.9** | how far apart hitters are in strikeouts; it ties a hitter's holes together | 4b17, then step 11 |
+| `SWING.collision` | about .23 (Statcast's formula; from memory) | .2277 / **.2242** | runs; small | R2.5 |
+| `BALL.air.k` | 1 (*arithmetic*, the air's own density) | **.08** | about +10 % runs in the thin-air park | 12c |
+| *Paid by `p2c`, still in today's game:* `grassOn`, `dareBat3`, `ofDeep` | | 1.0, -.395, 15 / .68, .18, 9 | doubles, triples, bloops | the build |

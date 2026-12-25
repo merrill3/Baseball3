@@ -13820,3 +13820,105 @@ The review: `docs/overhaul/r24/plan-review.md`. *Checked by the architect:* the 
 - **To build:** sideways curve in the air (sidespin) and, if it can be sized, on the ground. Fair or foul by the rules: a grounder by where it is as it passes first or third, or where it is touched or stops before the base; a fly by where it first lands or is touched past the bases; a homer by the side of the pole. The game view draws the curved path. `p[1], p[2]` and all code that assumes one direction (fielders' reads, walls, `ux`, `uy`) must follow the ball's own place.
 - **The owner's hypothesis:** "Im pretty sure no ball curving is the reason we lack double and triples down the line." **To test, not assumed.** Doubles a team-game (498, part 5): pull line MLB .67, ours .34, ours with MLB's directions .58; other line .26, .13, .12. So where balls are hit covers about .24 of the pull line's .33, and nothing of the other line's .13. *Two cautions:* MLB's directions are read from where a ball was fielded, so they already hold some curve; and curve also takes balls foul. Triples in all are right (.140, MLB .137); by line they are unread.
 - **The test:** the same balls with curve off and on, directions fixed at the bat, doubles and triples by line, before anything is fitted. The foul share is a guard. Split the step in two if it is too much for one packet (rules and curve first, then direction and spots).
+
+## 501. The big test's rule, rewritten: MLB's numbers pass it, all five planted faults fail it, and `p2c` fails it too (Dec 25, 2026; a cloud session on `claude/r24-rule-1`)
+**Verdict: a rule that passes both trials exists and is frozen:** `tools/lib/audit/r24-rule2/rule2.json` (commit `2c05073`, before `p2c` was read; no limit has moved since). **`p2c` fails it: 8 of 28 gates are out, 37 guards (13 allowed), and the widest guard by 6.1 allowances (1.7 allowed).** No game was played, nothing went into `js/`, and the old rule is untouched.
+
+🚩 **What failed, or is weaker than it looks:**
+1. **Five of the eight gates `p2c` misses have no step before the big test that is meant to close them** (part 3). Run as planned, the big test fails.
+2. **"Pass" means MLB's average of 2024 to 2026, not any MLB season.** By the frozen limits each of the three passes against the other two, but they also set those limits. With limits from the other two alone, 2024, 2025 and 2026 miss 3, 1 and 4 gates; 2021, 2022 and 2023 miss 11, 10 and 8. MLB moves, and three seasons are few.
+3. **I wasn't blind.** The reading list held 498, so I knew many of `p2c`'s numbers. Limits come from MLB by formula, but I chose the formula. I tried 2, 2.5 and 3 spreads for gates on the trials and kept the tightest. My first count of guards allowed out was 44; I replaced it (part 2) because it caught nothing.
+4. **Walks are held loosely** (.74 points either way), because MLB's jumped from 8.2 to 8.7 % in 2026. The umpire lines hold little for the same reason.
+5. **Hits by kind of ball aren't in `p2c`'s stored seasons.** I took them from 498's table. The next run has to store them, or four gates can't be read.
+
+*Measured* unless marked *arithmetic*, *guess* or *judgment*.
+
+### 1. MLB read as if it were our engine
+Seasons 2021 to 2026 went through the engine's own readers, each whole, and 2024 to 2026 also ten times with a tenth of the games left out (the chance error).
+- **2026's pitches had to be moved first.** Savant gives their place at the middle of the plate, not the front (known: line 10133), and sets the zone's top .20 ft lower for the same 545 hitters. The flight's own numbers give the old place back to .003 ft (`ruler.py`). As recorded, 2026's called strikes just inside a corner sat 18 points off.
+- **The checkpoints read 2026 as recorded.** Mended, an MLB season has 2, 5 and 6 out (was 2, 5, 9). Of the 60 lines printed for `p2c`, 35 are out (was 36). Slow pitches missed high and fastballs missed low get worse (7.9 and 5.2 allowances, were 4.4 and 2.1).
+
+### 2. The rule
+| Part | Lines | Limit | Allowed out |
+|---|---|---|---|
+| **Gates** | 28 | 2 spreads of a season (three seasons, or chance if larger), at least 2 % of the number (.3 points for a gap) | **none** |
+| **Guards** | 252 | 2.5 spreads, sized by family, at least 3 % (.3 points) | **13**, none past **1.7** allowances |
+| **Checkpoints** | 114 | their own | **11** |
+| **Scripts** | 7 | against today's engine: ladders, time, save, tests | none |
+| **Recorded** | 14 | no limit | |
+
+- **Gaps** (an average or worst type) are held on one side, at 1.25 of the widest MLB season.
+- **13 and 1.7:** by these same limits an MLB season has 10, 4 and 6 guards out, the widest by 1.33; times 1.25.
+- **11 checkpoints:** 6 times 1.25 is 8, plus 3 that only steps 11 and 12 can move (walks 90th, strikeouts 10th, hitters' homers 90th). *Judgment.*
+- **The 499 old lines** (`sort.md`, each with MLB's number, its trade and its later step): 104 feed gates, 251 guards, 14 recorded, 7 scripts, 123 dropped (the same number twice, or "% of today's").
+- **Nothing with an MLB number is held to today's engine any more.** Ratings' worth (`j worth`, `g worth`, Discipline) is recorded for R2.5c; the spreads between players for steps 11 and 12; wild and hit pitches for 4b10; strikeouts looking for 4b11.
+
+**The trials** (2,000 made-up engines, 48 seasons each, season noise drawn whole from `k4`'s 12 so lines stay tied):
+
+| Engine | MLB's numbers exactly | Drifting as one more MLB season does |
+|---|---|---|
+| **No fault** | **100 %** | **84 %** |
+| Grounders of today; `k4`'s flies; misses by height of today; strikeouts +1 point; homers +8 % | 0 % each | 0 % each |
+| *Extra:* runs +5 % | 0 % | 0 % |
+| *Extra:* walks +1 point | 0 % | 18 % |
+
+The drift comes from the same three seasons as the limits, so 84 % is flattering. The checkpoints and scripts aren't in the trials.
+
+### 3. `p2c` by the rule (11 seasons)
+**Runs, homers, strikeouts, walks, BABIP, doubles, triples, liners, misses, and all four misses up and down hold,** the closest at .55 of its limit. Out:
+
+| Gate | `p2c` | MLB | Allowed | Who closes it before the big test |
+|---|---|---|---|---|
+| Four-seamers missed just inside the bottom, % | 17.4 | 9.8 | 1.7 | **nobody by name;** 4b14 with 4b17 is nearest |
+| Misses by height and type, average gap | 2.9 | 0 | 1.15 | **nobody by name;** the same |
+| Hits on pop-ups, in 1,000 | 5 | 15 | 3.8 | **nobody;** 4b15 only reads their sides |
+| Hits on flies | 241 | 254 | 5.7 | 4b14, 4b19, 4b15 |
+| Hits on grounders | 280 | 269 | 5.4 | 4b15 (*arithmetic* in 498: -11) |
+| Run value, worst type (curves) | .33 | 0 | .25 | **nobody;** step 6 comes after |
+| Misses by type and place, average | 1.8 | 0 | 1.5 | 4b20 and 4b14 may move it (*guess*) |
+| Fouls by type and place, average | 1.44 | 0 | 1.29 | **nobody** |
+
+**Guards out come in groups:** exit speed by type (all 8; changeups 5.8 allowances, four-seamers 4.7), fouls by place (7), launch by type (3 lines of the best contact, 5 of the spread), misses inside and far low (3), homers by type (3), pop-ups by type (3), which side of the ball is fouled (6.1, the widest). `k4` fails 7 gates and 37 guards, today's engine 15 and 70. The full list: `out/p2c.txt`.
+
+### 4. The debt list
+Levers whose note (or the report behind it) says they were set off MLB's or the physical number to save another one. All 1,550 lines of `tune.js` were searched by keyword and the hits read; a debt whose note doesn't say so isn't here.
+
+| Lever | MLB's or physical | Ours (`tune.js` / `p2c`) | What it saves | Who pays |
+|---|---|---|---|---|
+| `BALL.bounceUp` | .38 to .60 published (498, from search summaries) | .42 / **.33** | hits on choppers and grounders; may stand in for infielders who charge (*guess*) | 4b15 reads it again; else R2.5 (498a) |
+| `SWING.pathLA` | angle gives 2.4 to 2.5 degrees of launch an SD | 3.2, plays as about 4.2 | Lift's worth | 4b14 sizes the cost; step 11 the rest |
+| `SWING.pathSd` | +2.2 to 2.5 points of misses an SD | .005, almost none | Lift's worth | **4b14** |
+| `SWING.pathPull` | 3.88 degrees a SD, the older fit to MLB's pull | **1.94**, halved (the owner's choice, 298) | the balls-in-play gate of 298; more pull had also cost Lift its worth | 4b15; **changing it needs the owner** |
+| `PIT.soft` | 1 (no such league-wide effect; the spec removes it) | **.89** | runs | R2.5 |
+| `SWING.veloSd` | strikeouts +.95 a mph | 2.7 / **3.6**, gives +1.29 | Velocity's worth once the path was in | **4b20** |
+| `SWING.speedCost` | strikeouts +1.12 a mph of bat speed | .035 / **.046**, gives +1.52 (`k4`) | Raw Power's worth, and the strikeout level | R2.5c |
+| `SWING.contactAll` | not measured | 1 / **1.9** | how far apart hitters are in strikeouts; it ties a hitter's holes together | 4b17, then step 11 |
+| `SWING.collision` | about .23 (Statcast's formula; from memory) | .2277 / **.2242** | runs; small | R2.5 |
+| `BALL.air.k` | 1 (*arithmetic*, the air's own density) | **.08** | about +10 % runs in the thin-air park | 12c |
+| *Paid by `p2c`, still in today's game:* `grassOn`, `dareBat3`, `ofDeep` | | 1.0, -.395, 15 / .68, .18, 9 | doubles, triples, bloops | the build |
+
+### 5. Decisions (all Claude's defaults)
+- **One number for MLB, the mean of 2024 to 2026, read by our own reader,** so its habits cancel. Runs get +.08: the last ball of an inning isn't seen.
+- **Guards sized by family,** because one line's three seasons are too few.
+- **Gates at 2 spreads:** the tightest tried that passes the trials; at 3, walks a full point high would pass.
+- **Exit speed by type left out for 2021 and 2022** (no bat tracking then).
+
+**For the architect:** (a) give the five gates without an owner a step, or rule them recorded with a step's name, *before* the big test's seasons are seen; my pick is one short packet on misses by height, fouls and pop-ups after 4b14, and curves' run value recorded for step 6. (b) Have the checkpoints read 2026 through `ruler.py`. (c) Store hits by kind of ball in the judge's seasons. (d) Copy part 4 into `map.md`; I left it alone.
+
+**Not verified:** no second reader; the drift trial on seasons outside the limits; the checkpoints that weren't printed for `p2c`; the published bounce figures; the old tool `rule/rule.js` can't read this file (`judge2.py` does). `test.js`, `gametest` and the boot check weren't run, since `js/` didn't change.
+
+**How to test** (seconds, from the repo's root):
+- `python3 tools/lib/audit/r24-rule2/judge2.py tools/lib/audit/r24-rule2/out/val/p2c.json tools/lib/audit/r24-rule2/out/hits-p2c.json` prints the verdict.
+- `python3 tools/lib/audit/r24-rule2/trial2.py tools/lib/audit/r24-rule2/rule2.json tools/lib/audit/r24-rule2/out/val tools/lib/audit/r24-04b13/out/noise.txt 500` prints the trials.
+- `python3 tools/lib/audit/r24-rule2/mkrule2.py tools/lib/audit/r24-rule2/out/val` sets the same limits again (it rewrites `rule2.json` and `sort.md`). `mlb.sh` rebuilds MLB's side from the caches, in minutes.
+- A new arm: `read2.py DIR ARM SEEDS OUT.json`, then `judge2.py`.
+
+**Next:** the architect rules on (a) to (d). Prompt for an independent reader: *"Read CLAUDE.md, `docs/overhaul/r24/rule2.md` and `state.md` 501. With your own code, re-derive MLB's number and limit for the 28 gates of `tools/lib/audit/r24-rule2/rule2.json` from the raw caches, plant three faults of your own, and say whether the rule would catch them. Play no season; change nothing in `js/`."*
+
+### 501a. The architect takes the new rule, and gives what fails an owner (Dec 25, 2026, Korean time)
+- **`rule2.json` is accepted** for the big test, subject to an independent reader (branch `claude/r24-rule-read-1`, out now). `p2c` failing it is the news, not a reason to loosen it. The old rule let much of this through because half of its lines asked only for "no worse than today".
+- **(a) New step 4b21, each pitch type at the bat.** Most of what fails is one thing: *our pitch types are hit too much alike.* Exit speed by type, less the average: four-seamers +1.2 (MLB +2.3), changeups -0.4 (MLB -2.7), sinkers -0.1 (+0.7), splitters -0.9 (-2.1), cutters +0.5 (-0.7). With it: launch by type, misses by height and type (four-seamers at the bottom 17.4 %, MLB 9.8), pop-ups' hits and share, homers by type, curves' run value, fouls by type and place. **Measured first:** what can move together, and whether it is one step or two (how hard and how high; misses and fouls by place). Causes, never an exit speed set by type. After 4b14, beside 4b19's build; then built before 4b20.
+- Which side of the ball is fouled (6.1 allowances, the widest) and fouls far inside go to 4b15 with the curve; hits on flies and grounders stay as in 501.
+- **(b) Done:** `checkpoints.py` reads 2026 on the older ruler. `p2c` is 34 of 114 out (today 58), an MLB season 2, 5 and 6. Off-speed pitches missed high are worse than thought (7.1 allowances). The limit of 11 stands.
+- **(c)** Every season folder from here on stores hits by kind of ball. **(d)** The debt list is in the map.
+- *pathPull's halving is the owner's choice (298);* 4b15 brings it back to the owner if the direction needs it.

@@ -1,0 +1,17 @@
+hits by kind read for ['today-116', 'today-117', 'k4-116', 'k4-117', 'k4-118', 'k4-119']
+A, MLB's numbers               no fault                     passes 1.000  (gates 1.00, guards out 1.00, widest 1.00)  {}
+A, MLB's numbers               grounders of today           passes 0.000  (gates 0.00, guards out 1.00, widest 0.00)  {'hits on grounders': 1.0}
+A, MLB's numbers               k4's flies                   passes 0.000  (gates 0.00, guards out 1.00, widest 1.00)  {'hits on flies': 1.0}
+A, MLB's numbers               misses by height of today    passes 0.000  (gates 0.00, guards out 1.00, widest 0.00)  {'misses high, just off': 1.0, 'misses high, just in': 1.0, 'four-seamers at the bottom': 1.0, 'misses by height and type': 1.0}
+A, MLB's numbers               strikeouts +1 point          passes 0.000  (gates 0.00, guards out 1.00, widest 1.00)  {'strikeouts': 1.0}
+A, MLB's numbers               homers +8 %                  passes 0.000  (gates 0.00, guards out 1.00, widest 1.00)  {'homers': 1.0}
+A, MLB's numbers               walks +1 point               passes 0.000  (gates 0.00, guards out 1.00, widest 1.00)  {'walks': 1.0}
+A, MLB's numbers               runs +5 %                    passes 0.000  (gates 0.00, guards out 1.00, widest 1.00)  {'runs': 1.0}
+B, drifting as a season does   no fault                     passes 0.836  (gates 0.85, guards out 0.87, widest 0.93)  {'strikeouts': 0.06, 'misses by type, average': 0.06, 'runs': 0.05, 'hits on popups': 0.05, 'swings in the zone by type, average': 0.05}
+B, drifting as a season does   grounders of today           passes 0.000  (gates 0.00, guards out 0.86, widest 0.00)  {'hits on grounders': 1.0, 'strikeouts': 0.06, 'misses by type, average': 0.06, 'runs': 0.05, 'hits on popups': 0.05}
+B, drifting as a season does   k4's flies                   passes 0.000  (gates 0.00, guards out 0.87, widest 0.93)  {'hits on flies': 1.0, 'strikeouts': 0.06, 'misses by type, average': 0.06, 'runs': 0.05, 'hits on popups': 0.05}
+B, drifting as a season does   misses by height of today    passes 0.000  (gates 0.00, guards out 0.86, widest 0.38)  {'misses high, just off': 1.0, 'misses high, just in': 1.0, 'four-seamers at the bottom': 1.0, 'misses by height and type': 1.0, 'misses low, just off': 0.27}
+B, drifting as a season does   strikeouts +1 point          passes 0.000  (gates 0.00, guards out 0.87, widest 0.93)  {'strikeouts': 0.99, 'misses by type, average': 0.06, 'runs': 0.05, 'hits on popups': 0.05, 'swings in the zone by type, average': 0.05}
+B, drifting as a season does   homers +8 %                  passes 0.000  (gates 0.00, guards out 0.87, widest 0.93)  {'homers': 0.99, 'strikeouts': 0.06, 'misses by type, average': 0.06, 'runs': 0.05, 'hits on popups': 0.05}
+B, drifting as a season does   walks +1 point               passes 0.180  (gates 0.19, guards out 0.87, widest 0.93)  {'walks': 0.75, 'strikeouts': 0.06, 'misses by type, average': 0.06, 'runs': 0.05, 'hits on popups': 0.05}
+B, drifting as a season does   runs +5 %                    passes 0.000  (gates 0.00, guards out 0.87, widest 0.93)  {'runs': 1.0, 'strikeouts': 0.06, 'misses by type, average': 0.06, 'hits on popups': 0.05, 'swings in the zone by type, average': 0.05}

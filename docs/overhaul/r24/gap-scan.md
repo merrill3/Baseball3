@@ -42,3 +42,4 @@ Limits: the edges of the strike zone are fixed (1.5 to 3.5 ft, 0.83 ft), so its 
 1. **Three columns beside every gate:** MLB's number (never "today's"); what MLB trades for it, or the parts it is made of; the later step that moves it (if there is one, record it, don't gate it).
 2. **The debt list** (in `map.md`, made by report 501): any lever set away from MLB's measured value to save another number. Read it before writing a brief.
 - **A rating's worth** is recorded with its parts (homers, strikeouts, the rest) beside MLB's. Outside MLB's bracket by more than two errors: name the cause, never tune it at a step (496t, 496v).
+- **Before the checkpoints run on a new machine:** `python3 -I tools/lib/audit/r24-rule2/ruler.py /root/b3-audit/cache /root/b3-audit/ruled` (15 s): Savant's 2026 places pitches at the middle of the plate (501, 501a).
