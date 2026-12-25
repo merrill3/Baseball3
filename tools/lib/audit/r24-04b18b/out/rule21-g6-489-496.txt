@@ -1,0 +1,89 @@
+FAILS | gates out 4 of 24, guards out 39 of 261 (allowed 13), the widest 5.1 allowances (allowed 1.6)
+not read: ['hits on grounders', 'hits on liners', 'hits on flies', 'hits on popups', 'n choppers', 'starter, 2nd time', 'starter, 3rd less 1st', 'four-seamer speed', 'double plays', 'reached on errors', 'home edge']
+
+GATES
+     runs                                   ours    4.406 (+-0.028)  MLB    4.445  allowed  0.0943  x  -0.4
+     homers                                 ours    1.126 (+-0.0091)  MLB    1.144  allowed  0.0405  x  -0.4
+     strikeouts                             ours    21.99 (+-0.12)  MLB    22.36  allowed   0.463  x  -0.8
+     walks                                  ours    8.282 (+-0.063)  MLB    8.107  allowed   0.434  x   0.4
+     BABIP                                  ours   0.2873 (+-0.00059)  MLB   0.2902  allowed  0.0058  x  -0.5
+     doubles                                ours    1.593 (+-0.013)  MLB    1.579  allowed  0.0629  x   0.2
+     triples                                ours    0.149 (+-0.002)  MLB   0.1369  allowed  0.0144  x   0.8
+     hits on grounders                      ours      nan (+-nan)  MLB    268.7  allowed    5.37  x   nan
+     hits on liners                         ours      nan (+-nan)  MLB    643.1  allowed    12.9  x   nan
+     hits on flies                          ours      nan (+-nan)  MLB    254.1  allowed    5.74  x   nan
+     misses                                 ours     25.3 (+-0.14)  MLB    25.36  allowed   0.507  x  -0.1
+OUT  misses high, just off                  ours  -0.8361 (+-0.13)  MLB    1.057  allowed    1.51  x  -1.3
+     misses high, just in                   ours -0.02679 (+-0.15)  MLB   0.3047  allowed   0.804  x  -0.4
+OUT  misses low, just off                   ours    1.698 (+-0.34)  MLB   0.2088  allowed    1.47  x   1.0
+     misses low, just in                    ours    0.354 (+-0.22)  MLB   0.0747  allowed    1.17  x   0.2
+OUT  four-seamers at the bottom             ours    11.54 (+-0.33)  MLB    9.757  allowed    1.28  x   1.4
+OUT  misses by height and type              ours    1.375 (+-0.037)  MLB        0  allowed    1.15  x   1.2
+     misses by type, average                ours    1.079 (+-nan)  MLB        0  allowed    1.53  x   0.7
+     misses by type, worst                  ours    2.287 (+-nan)  MLB        0  allowed    4.72  x   0.5
+     chases by type, average                ours   0.7464 (+-nan)  MLB        0  allowed    1.85  x   0.4
+     chases by type, worst                  ours    1.802 (+-nan)  MLB        0  allowed    2.36  x   0.8
+     swings in the zone by type, average    ours    1.068 (+-nan)  MLB        0  allowed    1.77  x   0.6
+     swings in the zone by type, worst      ours    1.361 (+-nan)  MLB        0  allowed    2.46  x   0.6
+     run value by type, average             ours    0.071 (+-nan)  MLB        0  allowed    0.12  x   0.6
+
+GUARDS OUT
+     j side fouled                          ours    7.902 (+-0.052)  MLB        0  allowed    1.55  x   5.1
+     r r9 foul outside, just in, signed     ours    -3.57 (+-0.085)  MLB   0.1651  allowed    1.18  x  -3.2
+     j spread CH                            ours       27 (+-0.1)  MLB    29.29  allowed   0.879  x  -2.6
+     g SP whiff SI                          ours    13.74 (+-0.22)  MLB    12.72  allowed   0.412  x   2.5
+     6 ground FF                            ours    36.36 (+-0.14)  MLB    33.94  allowed    1.04  x   2.3
+     j best launch SI                       ours    4.433 (+-0.12)  MLB    6.902  allowed    1.07  x  -2.3
+     j spread CU                            ours    29.94 (+-0.16)  MLB    28.02  allowed   0.841  x   2.3
+     j best launch CU                       ours    20.59 (+-0.33)  MLB    14.26  allowed    2.89  x   2.2
+     r r9 foul far inside, signed           ours   -7.178 (+-0.2)  MLB   0.2534  allowed    3.53  x  -2.1
+     r r9 foul high, just in, signed        ours    4.013 (+-0.17)  MLB   0.1415  allowed    1.85  x   2.1
+     j spread FF                            ours    28.88 (+-0.056)  MLB    27.18  allowed   0.816  x   2.1
+     r r9 foul low, just off, signed        ours    3.425 (+-0.24)  MLB   0.0056  allowed    1.72  x   2.0
+     j pop-ups CH                           ours    5.945 (+-0.08)  MLB    7.956  allowed    1.02  x  -2.0
+     r r9 foul off two edges, signed        ours   -3.893 (+-0.2)  MLB   0.6819  allowed    2.74  x  -1.7
+     r r9 foul low, just in, signed         ours    2.789 (+-0.15)  MLB   0.5406  allowed    1.46  x   1.5
+     r r9 foul high, just off, signed       ours    5.441 (+-0.26)  MLB   0.9462  allowed    2.91  x   1.5
+     j fouls                                ours    1.849 (+-0.042)  MLB        0  allowed     1.2  x   1.5
+     j best launch SL                       ours    16.36 (+-0.13)  MLB    13.57  allowed    1.83  x   1.5
+     r r9 foul far outside, signed          ours   -3.613 (+-0.24)  MLB    1.131  allowed    3.21  x  -1.5
+     r r9 foul outside, just off, signed    ours   -2.201 (+-0.19)  MLB   0.6629  allowed    1.96  x  -1.5
+     j pop-ups FF                           ours       15 (+-0.084)  MLB     13.9  allowed   0.773  x   1.4
+     j best launch ST                       ours    20.82 (+-0.17)  MLB    17.15  allowed     2.6  x   1.4
+     r r9 foul inside, just in, signed      ours    1.881 (+-0.22)  MLB   0.1017  allowed    1.33  x   1.3
+     j spread SL                            ours    27.77 (+-0.057)  MLB    28.92  allowed   0.868  x  -1.3
+     j spread FS                            ours    27.58 (+-0.19)  MLB    28.88  allowed   0.993  x  -1.3
+     r r9 foul middle, signed               ours  -0.3568 (+-0.1)  MLB   0.3439  allowed    0.57  x  -1.2
+     j pop-ups SL                           ours    8.435 (+-0.065)  MLB    10.07  allowed    1.36  x  -1.2
+     j homers SI                            ours    2.679 (+-0.022)  MLB    3.058  allowed   0.315  x  -1.2
+     r 1 miss inside, just in, signed       ours    1.323 (+-0.15)  MLB   0.1277  allowed    1.03  x   1.2
+     j 110+                                 ours    1.996 (+-0.037)  MLB    1.461  allowed   0.462  x   1.2
+     g SP whiff CU                          ours    30.54 (+-0.26)  MLB    31.62  allowed   0.949  x  -1.1
+     fouls by type, average                 ours   0.8699 (+-nan)  MLB        0  allowed   0.772  x   1.1
+     g whiff SI                             ours    14.23 (+-0.18)  MLB    13.71  allowed   0.462  x   1.1
+     j best launch CH                       ours    14.34 (+-0.12)  MLB    11.82  allowed     2.3  x   1.1
+     r m 3-2, signed                        ours   -1.459 (+-0.11)  MLB  -0.0456  allowed    1.31  x  -1.1
+     j spread FC                            ours     29.2 (+-0.095)  MLB    28.29  allowed   0.849  x   1.1
+     g SP innings                           ours    5.346 (+-0.022)  MLB     5.15  allowed   0.185  x   1.1
+     j exit SI                              ours    1.024 (+-0.039)  MLB   0.6895  allowed   0.319  x   1.1
+     j launch SI                            ours    6.249 (+-0.1)  MLB    5.152  allowed    1.09  x   1.0
+
+RECORDED
+     run value by type, worst               ours   0.2217  MLB 0  step 6 (hanging pitches): curves
+     j worth                                ours      nan  MLB None  R2.5c (prices); the alarm of plan-review.md rings till then
+     k looking                              ours     4.72  MLB 5.2852  4b11, inside 4c (called third strikes off the outside edge)
+     g HBP%                                 ours    1.224  MLB 1.1196  4b10 (inside pitches)
+     g K% spread                            ours    4.859  MLB 4.6589  steps 11 and 12 (the players)
+     g RP busiest                           ours    89.42  MLB 108.0667  the bullpen pass (roster turnover, state.md 5011)
+     g walk spread                          ours    2.336  MLB 1.9728  steps 11 and 12 (the players)
+     g worth                                ours      nan  MLB None  R2.5c (prices); the alarm of plan-review.md rings till then
+     g wild                                 ours   0.3302  MLB None  4b10 (inside pitches)
+     r off two                              ours    16.47  MLB 21.0081  4b10 (inside pitches)
+     s chase                                ours    5.606  MLB 5.6237  steps 11 and 12 (the players)
+     s K                                    ours    5.617  MLB 5.6463  steps 11 and 12 (the players)
+     w Discipline                           ours        0  MLB None  R2.5c (prices); the alarm of plan-review.md rings till then
+     r Discipline                           ours    9.147  MLB None  R2.5c (prices); the alarm of plan-review.md rings till then
+     r Command                              ours    10.95  MLB None  R2.5c (prices); the alarm of plan-review.md rings till then
+     platoon, left                          ours      nan  MLB 27.0636  4c; a gate at 7c
+     platoon, right                         ours      nan  MLB 10.6636  4c; a gate at 7c
+     misses, same less opposite hand        ours      nan  MLB 1.2905  4c; a gate at 7c
