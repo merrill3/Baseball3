@@ -32,3 +32,7 @@ Expected, a team-game: doubles 1.62 (70 % inside the gate), triples .135 (60 % i
 
 ## `g5` (written before playing): `g4` with the fair core x .974 for all eight types (`SWING.fairShare`), sized on MLB's foul share, never on strikeouts; `dareBat3` -.10 to -.16, as fewer balls in play take 1 % off triples
 Expected: fouls 50.7 % (80 %); strikeouts -.25 (inside .3: 60 %); doubles 1.615, triples .129 (75 % both inside); homers 1.155; grounders .267.
+**Read, `g5`:** strikeouts -.21, all gates in but triples, .1214 (floor .1225; one season's noise is about .005). The fouls' cause holds.
+
+## `g6` (written before playing): `g5` with `dareBat3` -.28, aimed at the middle of the triples' range (.137), not its edge. Leagues 901 to 904, then 905 to 908, never looked at before, beside `r11`
+Expected: triples .133 (inside on both fours: 75 %), doubles 1.605, the rest as `g5`; all gates on 901 to 904: 70 %, on 905 to 908: 60 %.
