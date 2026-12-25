@@ -1,0 +1,24 @@
+runs a team and game, innings 1 to 9 (last plays of a walk-off left out): MLB 4.248 q2 4.023 | average: MLB 0.2435 q2 0.2304
+  check, runs from the scoreboard, innings 1 to 9: MLB nan ours 4.091
+for 100 plate appearances, MLB / ours: K 22.31 22.16 | BB 8.40 8.65 | HBP 1.10 1.27 | foul 1.97 1.93 | fair 66.21 65.99
+fair balls by launch, %: grounders 44.8 43.6 | liners 22.5 22.1 | flies 24.2 26.1 | pop-ups 8.0 8.1 | no launch 0.4 0.1
+singles for 100 of them: grounders 24.0 23.8 | liners 40.3 38.8 | flies 6.2 3.9 | pop-ups 1.4 0.2 | no launch 5.8 0.0
+a team and game, MLB / ours: singles 5.289 4.868 | doubles 1.562 1.524 | triples 0.135 0.143 | homers 1.134 1.085 | double plays 0.739 0.573
+cause                             runs   points
+strikeouts                      +0.017     +0.5
+walks                           +0.025     +0.0
+hit batters                     +0.018     +0.0
+fouls caught                    +0.005     +0.1
+launch mix, all                 +0.033     -1.1
+singles on like launch, all     -0.190     -9.2
+   grounders                    -0.016     -1.4
+   liners                       -0.055     -2.6
+   flies                        -0.103     -4.5
+   pop-ups                      -0.016     -0.7
+   no launch                    -0.001     +0.0
+doubles on like launch, all     -0.011     -0.6
+triples on like launch, all     +0.011     +0.2
+homers on like launch, all      -0.161     -3.2
+double plays on like launch, all  +0.072     +0.0
+same events, other runs         -0.045         
+all                             -0.225    -13.1 (sum of the points -13.1)
