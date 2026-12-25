@@ -12957,3 +12957,8 @@ MLB 2024 to 2026, 718 hitter-seasons of 350 plate appearances or more, season av
 - **So in MLB, too, Contact alone says nothing about wOBA** (misses +0.04). The −0.09 of `spec.md` 33 was nearly MLB's own raw link. The guard of 495j stands: positive with the others held, MLB's own number raw.
 - *Limits:* the eight explain 39 % of wOBA (63 % of xwOBA). Speed isn't in. wRC+ wasn't measured apart (it is wOBA with park and league taken out). The Vision row is a rough stand-in.
 - **For step 11:** these correlations and slopes are its targets, read the same way on our hitters.
+
+### 495l. Where balls land comes before the last test (the owner's yes, Dec 25, 2026, Korean time)
+- **The owner:** "Yup, move it up, keep going." R2.5a (liners and doubles) moves into R2.4, joined with choppers, flies and pop-ups as one step, **before** packet 3's check of the swing and the ball. Measured first, then fixed as a set with BABIP held; then packet 3 tests swing, ball and field together.
+- **Why:** hits per ball in play, MLB / today / `k4`: grounders .266 / .289 / .314, liners .642 / .676 / .664, flies .259 / .222 / .204, pop-ups .015 / .003 / .001. They cancel in the total. Shares: 43.8 / 22.0 / 23.8 / 10.4 % against `k4`'s 43.6 / 20.4 / 24.9 / 11.2.
+- It goes out when packet 2's report is final (one engine job at a time).

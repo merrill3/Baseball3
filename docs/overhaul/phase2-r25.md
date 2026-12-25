@@ -10,7 +10,7 @@
 | Step | What | Kind | Effort |
 |---|---|---|---|
 | **R2.5m, the scoreboard** | Every target in the ledger (331 rows) read once on the shipped R2.4 engine. Each miss sorted: **level** (an existing dial fixes it), **mechanism** (no dial does), **known limit** (closed before) or **noise**. Nothing is changed | measure | medium |
-| **R2.5a, liners and doubles** | Goal C (owner's choice: folded in here). Liners fall in too often, .662 against MLB's .627, and the league leans on them for its doubles (398, 409: read again in m, since R2.4 moves it) | ship, own two tries | medium |
+| **R2.5a, liners and doubles** | **Moved into R2.4, before the last test of the swing and the ball (the owner, Dec 25; `state.md` 495l).** Goal C (owner's choice: folded in here). Liners fall in too often, .662 against MLB's .627, and the league leans on them for its doubles (398, 409: read again in m, since R2.4 moves it) | ship, own two tries | medium |
 | **R2.5b, the levels** | `PIT.soft` (0.89) retired or refitted, then runs, HR, K, BB and the run value by pitch type and by batted-ball type, fitted **together, once** | ship, own two tries | medium |
 | **R2.5c, what ratings are worth** | The influence map (each rating stepped alone, every stat's response, beside MLB), then the Overall priced on it, once (R2.4d moved here: owner's choice, Dec 22; its content is `phase2-r24.md` 3.1 item 4 and 3.2's R2.4d bullet) | ship, own two tries | medium |
 | **R2.5d, the book** | DESIGN.md 10.4 to 10.11 rewritten to what was built; ARCHITECTURE.md; the named limits in one list | docs | medium |
