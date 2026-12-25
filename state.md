@@ -14555,3 +14555,15 @@ Method, every expected number and the three stops: `tools/lib/audit/r24-04b22/pl
 2. Stay on `v2` and bring the fade and the trait into 4b21 or 4b15 as they stand.
 
 **Prompt for the next session, if 1:** "Read `state.md` 504 and the architect's ruling under it. Start from `tools/lib/audit/r24-04b22/arms/w2.json` (part 8 has the commands). Do the step the architect names, and bring the pitch lines back to 8 or fewer of 490."
+
+### 504a. `w2` doesn't pass, and the miss isn't its doing; it is the new starting point (Dec 25, 2026, Korean time)
+**The report's guess, tested by the architect:** `v2` played on the same eight seasons, 489 to 496. **`v2` has 11 pitch lines out, `w2` 10** (8 allowed). Eight are the same lines in both. `w2` mends three (four-seamers off the plate in play, sinkers' misses twice) and breaks two (changeups' homers 3.00 to 2.83, sinkers' fouls off the plate .73 to 1.02). So the margin was already gone at 4b19, whose 8 of 8 on its own seasons was the lucky side.
+
+**Ruled (Claude's defaults):**
+1. **`w2` failed its step's gate and the gate isn't moved.** It is taken as the starting point because it is no worse than `v2` anywhere that counts and mends what the step was for: pop-ups a SD +1.0 (MLB +1.2, `v2` +2.5), grounders -3.4 (-3.3, -5.0), a steep swing worth +.035 runs (+.05, -.027).
+2. **Open misses: two (doubles; pitch lines). No third.** 4b21 refits what the pitch lines read, so it must bring them to 8 or fewer, or it isn't taken as a starting point. A chain of "take it anyway" is how a drift starts.
+3. **Not solved, said plainly:** the steepest fifth is still 4 wOBA points under the flattest (MLB 17 over). "Lift slightly better" now holds with all else equal, not yet in the raw groups. The rest is pulled flies: 4b15.
+4. `SWING.pathLA` comes off the debt list. The hidden launch trait (`SWING.loft`) is a hitter's own; the player sees it through results.
+
+**Next: 4b21, the build** (`04b21-build.md`, report 505, fresh seeds 497 to 504), rehearsed to the end before anything is built.
+
