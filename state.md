@@ -16205,3 +16205,8 @@ All 66 are in `out/whole-q3.txt`. The other curves over 4 x: grounders' directio
 - **Half my glancing-ball idea was wrong** (the turn). MLB's soft low fouls stay unexplained: a named gap.
 - **`whole.py` counted a runner who stole on two bases:** mended; the two run curves read .8 and .9 x for `q3`.
 - **512's prompt is split in two,** so neither is overloaded: `04jb-port.md` (513, the only build in `js/`) and `04jb-field.md` (514, measured on the copy beside it). The first season review waits for both.
+
+### 512b. The missing singles on flies are the ball's time in the air (the architect, Dec 25, 2026)
+*From the fielders' session (branch `claude/r24-04jb-3`), halfway through 514. I read its tables and scripts; I have not replayed it.*
+**512a said .37 of the missing singles were the fielders'. That was a step short:** they catch those balls because our flies hang too long. Ours beside MLB's at the same distance: about .1 s too short at 14 to 22 degrees, .03 to .12 too long at 30 to 40, .16 to .2 at 40 to 60. MLB's outfielders are *faster* than ours (top 28.1 ft a second against 25.2) and stand nearer. **We had fitted distance and never time.** That is the kind of gap a table of totals can't show.
+**Ruled** (Claude's defaults): the flight is refitted on distance and time together, with MLB's spots and legs in and 512's patch out (`04jb-hang.md`, report 515, the same session after double plays). The port (513) goes on, since the code stays and only numbers and a term or two change. The season review waits for 515.
