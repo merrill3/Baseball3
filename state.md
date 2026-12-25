@@ -14392,3 +14392,15 @@ python3 tools/lib/audit/r24-04b21/score21.py v1
 
 **What hitters expect** (the owner asked, Dec 25: "do we currently have players adapting and waiting for a certain pitch, or getting fooled by their expectations?"). *Read in the code:* a hitter who doesn't read a pitch always takes it for this pitcher's fastball (`cpuTiming`, `expect`); a few types are let go by more often, the same for every pitcher (`CPU.swing.type.take`); each time through helps a little (`PITCH.familiar`). Nothing knows the pitcher's mix, what a count calls for, or what was just thrown. **So one slow pitch over and over fools as well the tenth time as the first.** The owner has been asked which they mean: the scouting report (mix and count), that plus what was just seen, or that plus guessing as a style. MLB is measured before anything is sized (461a: a new pitch gave the old ones no boost).
 
+### 502a. The architect takes `v2` as the new starting point, with doubles as an open miss (Dec 25, 2026, Korean time)
+*Checked:* 104 to 106 replayed on a fresh copy; slow swings by the architect's own reader (`slow.py`, half swings counted on both sides): in the zone 5.1 % (MLB 5.0), to a quarter foot off 9.6 (12.7), hitters' 10th, 50th, 90th 5.7, 8.0, 10.8 (7.0, 9.8, 12.8); 33 of 114 checkpoints out (`u1` 36), one new break. The worths are still to come from the session.
+
+**Ruled (Claude's defaults):**
+1. **`v2` did not pass.** Doubles are 1.621 against a ceiling of 1.618. **The ceiling isn't moved,** and the miss isn't called chance: paired games show `v2` adds .045 of them. It is taken as the starting point because the slow swings are right by a cause, nothing ships from here, and tuning doubles now would be undone by 4b15, which moves them far more.
+2. **4b15's bill is getting long,** so it is written down (`map.md`): doubles; BABIP's +.004 (503a); hits on grounders; flies .241; which side is fouled; double plays. *Known already:* MLB's directions alone add .16 doubles. **4b15 is to be split before it is briefed:** measure first, and at most eight gates a packet.
+3. **Too few soft grounders** (9.1 % of balls, MLB 10.0): recorded in 4b22, owned by 4b15 with the grounders.
+4. **Half swings** stay out of the engine; they are full misses in ours. An idea for the game view, after R.
+5. **The debts proposed** (`TYPE.*.lift`, `SWING.evSd`) go on the list.
+
+**4b22's plan changes before it starts** (`r24arch/uppershape.py`, *measured*). One SD of a hitter's swing angle, launch by how well the ball is met, worst to best fifth: **MLB +0.7, 1.8, 2.7, 3.3, 3.5 degrees; ours +4.7, 4.3, 4.0, 3.9, 3.7.** A square ball follows the bat's path; a mishit doesn't. Ours tilts them all, so steep hitters turn mishits into pop-ups. 500a's plan (2.5 degrees for every ball) had the average right and both ends wrong; it is the fault the owner keeps warning of. The brief is `04b22-steep-ball.md`, report 504, fresh seeds 489 to 496.
+
