@@ -20,14 +20,7 @@ As written, the packet gets its misses, fails homers, and stops to report short 
 - `rulej.json`, line `j worth`, still wants Velocity at three quarters of *today's* and Raw Power, Barrel and Contact within a third of it; `g worth` does the same for Velocity. 495g and 496t both overruled that. `p2c` fails it now (`worth-p2c.txt`: "OUTSIDE" twice).
 - **Rewrite the rule before 4b14 goes out, not after the seasons are seen:** a few gates against MLB, the rest guards with an allowed number out.
 
-**3. Velocity isn't mis-sized, it's missing a part, and "calibrate it at R2.5c" would hide that.** Between pitchers, one mph gives (496, part 3):
-
-| | Strikeouts | Homers a game |
-|---|---|---|
-| MLB | +0.95 | -.056 |
-| `k4` | +1.29 | -.008 |
-
-Two faults cancel into a runs number that looks nearly right. Raising `veloSd` would add to the part that is already too big. `latePerMph` 8 moves homers the right way but adds strikeouts too (*measured* for ten points, 1.5 mph: homers -.03 to -.06, strikeouts +2.5 to +3.1). So it needs both numbers, fitted to both parts. `map.md` files this under levels (R2.5b) or step 7; it should be a mechanism step.
+**3. Velocity isn't mis-sized, it's missing a part, and "calibrate it at R2.5c" would hide that.** Between pitchers, one mph gives +1.29 points of strikeouts on `k4` (MLB +0.95) and -.008 homers a game (MLB -.056; 496, part 3). Two faults cancel into a runs number that looks nearly right. Raising `veloSd` would add to the part that is already too big. `latePerMph` 8 moves homers the right way but adds strikeouts too (*measured* for ten points, 1.5 mph: homers -.03 to -.06, strikeouts +2.5 to +3.1). So it needs both numbers, fitted to both parts. `map.md` files this under levels (R2.5b) or step 7; it should be a mechanism step.
 
 **4. 4b18 and 4b15 can undo each other.** The slice takes homers off opposite flies (15.7 % to 7.4 % at 95 to 100 mph); pulling hard flies gives them back. Each is told to hold homers alone, so each would lean on the level (`collision`) and the next would take it back. Section 498's estimate for 4b15 (homers -.03) used the air that 4b18 changes. Fit them once, with the outfielders' sideways spots.
 
@@ -40,17 +33,17 @@ Two faults cancel into a runs number that looks nearly right. Raising `veloSd` w
 **Fine as it is:** 4b13's causes, 4b17's target, adjusting after physics, parks before levels.
 
 ## 2. Is 496t right?
-**The case against.** The owner asked about timing for Velocity and Raw Power; the ruling dropped the worth gates for Contact and Swing Path too, just after two had failed. The charter warns against that (5.8, 5.12a). A worth is also a symptom: dropping it can hide a broken mechanism, as in point 3. And R2.5c had no plan for a joint fit.
+**The case against.** The owner asked about timing for Velocity and Raw Power; the ruling dropped the worth gates for Contact and Swing Path too, just after two had failed. The charter warns against that (5.8, 5.12a). A worth is also a symptom: dropping it can hide a missing mechanism (point 3).
 
 **It should stand,** because the readings are too noisy to steer by. Velocity on `p2c` reads -.188 (.035) in 498; my 6,400 games on it give about -.27 (.03), inside MLB's -.21 to -.35. Contact read +.40, then +.29. Tuning each step would chase noise.
 
-**The alarm is too loose.** On MLB's brackets it rings for Contact only under about +.10 or over +.56, and for Velocity under -.12. It would have stayed silent for every setting from `k1` to `p2c`. Replace it with:
+**The alarm is too loose.** On MLB's brackets it rings for Contact only under about +.10 or over +.56, and for Velocity under -.12. It would have stayed silent from `k1` to `p2c`. Replace it with:
 - **Ring** when a worth is outside MLB's bracket by more than two errors, with the error at .03 or less. Ringing means "name the cause in `map.md`", never "tune".
 - **Always print the parts** beside MLB's: homers, strikeouts, the rest. This is what shows point 3.
 
 ## 3. Is 4b14's brief sound?
 - **One SD for one SD: fair for misses, not for launch.** I get MLB's cost again: +0.70 a degree (.05), +0.73 (.07) a year apart. But our Swing Path carries 4.0 degrees of launch an SD, MLB's angle about 2.5. Read as launch, MLB's cost is only +0.6 an SD. So afterwards a degree of launch costs our hitters about 0.6 points of misses, MLB's 0.12. Too much launch is standing in for steep swingers' harder contact. Acceptable now; settle it before step 10 sells this trade to a player.
-- **The gates can't all be met with the named lever.** Homers: above. Places: with misses at +2.5, middle and low fastballs cost +2.0 and +3.2 an SD (MLB about 1.1 and 1.4, half allowed), and low fastballs cost more than high ones, against MLB's order (*measured*; my height bands use a fixed zone, so roughly). With contact kept out, homers and runs fit; places still need the second lever, by height.
+- **The gates can't all be met with the named lever.** Homers: above. Places: with misses at +2.5, middle and low fastballs cost +2.0 and +3.2 an SD (MLB about 1.1 and 1.4, half allowed), and low fastballs cost more than high ones, against MLB's order (*measured*; my height bands use a fixed zone, so roughly). With contact kept out, homers and runs fit; places still need a second lever, by height.
 - **116 to 123 aren't fresh.** `k4` was played on 116 to 127 (496) and `rulej.json` lists 104 to 127 as fit seeds. Charter 5.13 asks for unfitted ones.
 - The charter's reach check (5.9) would have shown all this in a few minutes.
 
@@ -58,7 +51,6 @@ Two faults cancel into a runs number that looks nearly right. Raising `veloSd` w
 - **Join 4b14 and 4b17.** 4b14 needs a number by height, and 4b17 is a number by height for each hitter. Fit once, judge apart.
 - **Join 4b18 and 4b15** (point 4). **Join R2.5b and R2.5c** (point 5).
 - **Fold 4b11 into 4c's measuring.** `map.md` gives it about 0 strikeouts, and 4c reads the umpire's lean first anyway.
-- **Keep 4b19 apart,** and measure it first: it explains only 27 % of the missing soft flies.
 
 The order: 4b14 with 4b17, 4b19, 4b15 with 4b18, the big test.
 
@@ -73,4 +65,4 @@ The order: 4b14 with 4b17, 4b19, 4b15 with 4b18, the big test.
 | The uppercut's cost (496b, 496c) | **yes,** if the trade is asked for | **yes:** R2.2e wrote MLB's cost beside `pathSd` in `tune.js` and flagged it to the architect; it then had no home |
 | Calibrating every step (496t) | **yes,** the third column | no |
 
-A alone catches three and part of the fourth. B is worth it because the uppercut was *known* and lost, and points 3 and 6 are the same kind.
+A alone catches three and part of the fourth. B is worth adding because the uppercut was *known* and lost.
