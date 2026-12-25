@@ -54,3 +54,7 @@ Fits kept in `out/fits/`. One set of numbers for all types, plus eight inches of
 ## Third play: `c0` (direction rule as it is) and `c1` (eased), 901 and 902
 Changed: loss by type put back (`near.loss`, eight numbers; exit speed by type can't be held without it), curves' reach .955 (their low misses fell to 33 % against 43), most exit speed .991, `bar.loss` .148. A free size for the off-centre loss fitted at .97 to 1.05, so it stays at the collision's own.
 Expected: strikeouts `c0` +.3 to +.9, `c1` -.7 to -.1; homers 1.10 to 1.18 both; under 60 mph 4.8 to 5.2; exit by type within .5 of MLB; side fouled `c0` 7 to 9, `c1` 3 to 5; curves' misses 31 to 32.5 %.
+
+## Item 6: one number for swings by height (written before it was played)
+Measured on `g7` (`swingshift.py`): judged .191 ft higher for each degree a pitch falls steeper than 6.1 degrees, swings by height go from 6.4 points off MLB to 2.5 (a shift for each type: 2.4). `g7s` = `g7` with it; `c1s` = `c1` with it. 901 and 902.
+Expected: swings at curves at 3.2 to 3.6 ft 46 % to 20 to 28; at 1.0 to 1.5 ft up from .42 to about .58; misses up .3 to 1 point (more low slow swings), strikeouts +.3 to +1.2, walks -.3 to +.3: likely OUT of the strikeout gate alone, so it needs its own small refit. 50+ balls off high curves about half.

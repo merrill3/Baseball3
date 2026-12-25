@@ -38,3 +38,6 @@ ed("S.sprayLA * clamp(lift, 0, S.sprayCap) + S.sprayTop * clamp(lift, -S.sprayCa
 ed("    B3.d12[21] = -w.b.bat.launchK","    B3.d12[21] = HT ? hh.la - upH : -w.b.bat.launchK")
 ed("    if (foul) { out.r = 'F';","    const tip = HT && Math.abs(hh.la) >= 90; if (HT) (B3.s16 = B3.s16 || []).push(B3.s9 ? B3.s9.length / 18 : 0, foul || tip ? 1 : 0, xh, hh.la, upH, hh.spin, dH, pitch.z);\n    if (foul || tip) { out.r = 'F';")
 open(p,'w').write(j); t=f'{C}/js/core/tune.js'; s=open(t).read(); a="    depthBat: null, offInches: null,"; assert s.count(a)==1; open(t,'w').write(s.replace(a,"    hit: null, // 4b15c\n"+a))
+# CPU.swing.seen: null, or { per, at }: a hitter judges a pitch per feet higher for each degree it falls steeper than at (item 6: hitters lay off high slow pitches and go after low ones).
+j=open(p).read(); a="return { x: x, z: z, edge: roundEdge(x, z, C.eyeRound)"; assert j.count(a)==1; open(p,'w').write(j.replace(a,"return { x: x, z: z, edge: roundEdge(x, z + (C.seen ? C.seen.per * (-pitch.vaa - C.seen.at) : 0), C.eyeRound)"))
+s=open(t).read(); a="      eyeOut: 0.097,"; assert s.count(a)==1; open(t,'w').write(s.replace(a,"      seen: null, // 4b15c\n"+a))
