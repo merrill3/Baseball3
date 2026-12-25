@@ -1,0 +1,15 @@
+MLB                       79    64    31    19    13 | 60-75 75-85 85-92 92-98 98+ mph, % foul
+q0                      62.2  38.0  30.3  23.2  22.7 | -16.8* -26.0*  -0.7   +4.2   +9.7* | all fouls 53.3
+  no chance             54.5  25.8  18.4  13.2  16.4 | -24.5* -38.2* -12.6*  -5.8   +3.4  | all fouls 41.9
+   straight back, line, chance 25/30/8 0/26/12 0/18/12 0/13/10 0/16/6 | share of the balls 10 15 19 22 34 | miss, in 1.3 0.9 0.8 0.7 0.6
+MLB                       79    64    31    19    13 | 60-75 75-85 85-92 92-98 98+ mph, % foul
+t0                      62.0  36.5  29.6  22.2  21.8 | -17.0* -27.5*  -1.4   +3.2   +8.8* | all fouls 53.3
+  no chance             52.6  22.8  16.8  12.0  15.7 | -26.4* -41.2* -14.2*  -7.0*  +2.7  | all fouls 39.0
+   straight back, line, chance 24/28/9 0/23/14 0/17/13 0/12/10 0/16/6 | share of the balls 10 15 20 21 34 | miss, in 1.3 0.9 0.8 0.7 0.5
+
+0 10 fouls over pitch speed, MLB [1 1 1 5 3 1 1 2 7] ours [2 2 1 1 1 1 1 2 7] back [2 1 0 0 0 0 0 0 0]
+10 20 fouls over pitch speed, MLB [ 1  3  9 16  3  1  2  3  8] ours [4 2 1 1 1 1 1 2 9] back [3 1 0 0 0 0 0 0 0]
+20 35 fouls over pitch speed, MLB [ 4 14 21 12  4  4  3  5  9] ours [12  3  2  2  3  3  3  6 15] back [9 1 0 0 0 0 0 0 0]
+35 50 fouls over pitch speed, MLB [ 7 22 21 14  8  6  5  4  4] ours [22  8  5  6  5  6  6  8 13] back [15  1  0  0  0  0  0  0  0]
+50 70 fouls over pitch speed, MLB [ 8 21 20 20 14  9  5  4  2] ours [54 19  9  9  8  7  6  7  8] back [26  2  0  0  0  0  0  0  0]
+70 90 fouls over pitch speed, MLB [2 5 5 6 7 5 3 3 1] ours [73 15  5  4  3  2  1  1  1] back [34  5  1  1  0  0  0  0  0]

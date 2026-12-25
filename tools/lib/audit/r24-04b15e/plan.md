@@ -97,3 +97,6 @@ No drag refit follows: MLB's balls already give MLB's homers in our air (510), s
 | Hard flies pulled (35 to 39) | 38 to 40.5 | 45 % in |
 | Homers | 1.08 to 1.12 | 60 % |
 | Fair 50+ | 8.0 to 8.8 | 65 % |
+
+**Read (`p5`):** as expected (`p2` within noise; homers 1.069, just under what I told), grounders .267 in.
+**Read (`p4`):** direction gap 2.43 and hard flies pulled 38.3, both in; homers 1.097 (gate 1.104), strikeouts -.16, fair 50+ 8.31, all 10.18, caught fouls 3.65 %. The best arm on the gates. Changeups' launch by height -3.1: just out. Whole curves on 104 to 106: typical x 2.6, 16 over 4 (`p5` 2.5 and 15; `g7` 2.1 and 12).
