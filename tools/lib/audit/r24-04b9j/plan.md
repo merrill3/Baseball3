@@ -60,3 +60,10 @@ Written as a rule file for the shared judge: every line of 4b8's and 4b9's rule,
 | Strikeouts inside 22.0 to 22.8 on the seasons | 80 % |
 | Packet 1's gates all hold after at most two settings | 65 % |
 | The joint rule has at least one pair that can't both hold as written | 60 % |
+
+## 7. The last setting, `j4` (written before it is played, Dec 25, 2026)
+**Why:** the architect asked for a cap of 2.0 on sinkers' and cutters' `chase` if their misses part from MLB far off the plate. In `j3` they do (`out/far.txt`): sinkers outside miss 10 points too often from 0.3 ft on, cutters inside 11 to 21 too rarely.
+**Two strikes, looked into first** (`two.py`, `who.py`): no fault in the arithmetic. On a setting's own swings it is right to about 0.1 points at every count, so the order of `oneStrike`, `twoStrike` and `fairShare` is right too. Hitters' Contact at two strikes is the same in arithmetic and in play. What moves is the pitches: with two strikes, play has more off-speed pitches and more of them off the plate, worth some 0.2 points. The rest was the yardstick: seeds differ by up to 0.4 points in today's own misses there. **So strikeouts are judged as the difference from today on the same seeds:** one season's difference scatters 0.12 to 0.17, four seasons' error is about 0.08.
+**The point:** fitted on `j3`'s swings, both `chase` at 2.0, misses with two strikes held a little higher, cutters' `reach` +0.4 % by hand for their whiffs.
+**Predictions:** misses by height 2.9 to 3.0 (`j3` 2.83); strikeouts 22.2 on today's 24-season scale, 85 % inside 22.0 to 22.8; every other gate holds, 65 %; sinkers outside within 5 points of MLB at every distance; cutters far down and far outside *further* from MLB than in `j3` (17 to 20 points beyond 0.9 ft).
+**Stop after it, whatever comes.**
