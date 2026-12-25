@@ -78,3 +78,22 @@ MLB's own balls through our field give .241 on grounders (MLB .267 to .269), so 
 No drag refit follows: MLB's balls already give MLB's homers in our air (510), so it would hide a launch fault.
 
 **Read (`p3`, 901 to 904):** as expected, two misses. In: strikeouts -.20, fair 50+ 8.11, all 10.52, grounders .2676 with every speed band, triples. Out: homers 1.067 and doubles 1.399 (both told out). **Missed:** splitters' launch by height -3.7 (told in; -2.6 in `p2`), hard flies pulled 40.0 % (39 allowed). Balls under 60 mph 5.9 %: still out. The contact doesn't hold on every gate, so 905 to 908 stay unplayed and drag alone.
+
+# After the architect's three notes (fouls by exit speed, the tilt's turn, whole curves)
+**Fouls by exit speed at 20 to 35 degrees, told (`foulev15e.py`):** out. 98+ mph 22 % foul (`e3` 49, MLB 13), 75 to 85 mph 38 (MLB 64). With no chance at all only 42 % of balls hit go foul (needed 53 on these tables), so the chance can't go.
+**The tilt's turn on `p2`'s contact, told:** homers 4.27 (`rule8` 4.39), fair 50+ 9.6 %, direction gap 2.46 (2.16).
+
+## Before arm `p5` is played (`p2`'s contact as it is, `rule8`, the infield as in `p3`; the architect's steer: no point between `p0` and `p2`)
+| 901 to 904 | Expected | Odds |
+|---|---|---|
+| As `p2` within noise: homers 1.07 to 1.10; strikeouts -.65 to -.4 (both shown as misses); fair 50+ 8.2 to 8.6; launch by height all in | yes | 80 % |
+| Hits on grounders | .264 to .271: in | 80 % |
+| Doubles | 1.38 to 1.42: out | 85 % |
+
+## Before arm `p4` is played (`p5` with the tilt's turn, 6 fitted numbers for 8; the chance refitted under it, fit t0)
+| 901 to 904 | Expected | Odds |
+|---|---|---|
+| Direction gap under 2.5 (told 2.56, `rule8` 2.16; played about .15 lower) | 2.3 to 2.6 | 55 % in |
+| Hard flies pulled (35 to 39) | 38 to 40.5 | 45 % in |
+| Homers | 1.08 to 1.12 | 60 % |
+| Fair 50+ | 8.0 to 8.8 | 65 % |
