@@ -3,7 +3,7 @@
 import sys, os, glob, json, numpy as np, pandas as pd; from multiprocessing import Pool
 H = os.path.dirname(os.path.abspath(__file__)); T = ['FF', 'SI', 'FC', 'SL', 'ST', 'CU', 'CH', 'FS']; RB = 1.45 / 12; C = 'plate_x plate_z sz_top sz_bot pitch_type launch_speed swing whiff inplay bunt'.split(); MAP = {**{t: t for t in T}, 'KC': 'CU', 'FO': 'FS'}
 def one(f):
-    d = pd.read_csv(f, sep='\t', usecols=C, low_memory=False); d = d[(d.swing == 1) & (d.bunt != 1)]; t = d.pitch_type.map(MAP).map({x: i for i, x in enumerate(T)}); m = t.notna() & np.isfinite(d.plate_x + d.plate_z + d.sz_top + d.sz_bot); d, t = d[m], t[m].astype(int).values
+    d = pd.read_csv(f, sep='\t', usecols=C, low_memory=False); d[[c for c in C if c != 'pitch_type']] = d[[c for c in C if c != 'pitch_type']].replace({'true': 1, 'false': 0, True: 1, False: 0}).apply(pd.to_numeric, errors='coerce').astype(float); d = d[(d.swing == 1) & (d.bunt != 1)]; t = d.pitch_type.map({k: float(T.index(v)) for k, v in MAP.items()}).astype(float); m = t.notna() & np.isfinite((d.plate_x + d.plate_z + d.sz_top + d.sz_bot).values); d, t = d[m], t[m].astype(int).values
     bot, top, z = d.sz_bot.values - RB, d.sz_top.values + RB, d.plate_z.values; v = np.maximum(bot - z, z - top); up = z > (bot + top) / 2; k = np.where(v > .3, 0, np.where(v > 0, 1, np.where(v > -.3, 2, 3))); k = np.where(up, k, 7 - k); c = t * 8 + k + np.where(abs(d.plate_x.values) <= .83, 0, 64); w = d.whiff.values == 1; ip = (d.inplay.values == 1) & np.isfinite(d.launch_speed.values); b = lambda i, wt=None, n=128: np.bincount(i, wt, minlength=n)
     return b(c), b(c[w]), b(t[ip], None, 8), b(t[ip], d.launch_speed.values[ip], 8)
 if __name__ == '__main__':

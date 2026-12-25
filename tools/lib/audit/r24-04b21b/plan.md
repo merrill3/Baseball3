@@ -48,3 +48,21 @@ Asked because misses by height and strikeouts can't both hold here (called third
 - **Pitch lines** 8 or fewer, with `j strikeouts`, `k together` and `g K%` counted as one; the plain count beside it.
 - **Between two types:** no jump added by this step's numbers; say how steep the slide is. **A better pitch:** .75 to 1.25 times `w2`.
 - **Then** 489 to 496 in pairs with `w2`; if it holds, once on 497 to 504. If misses by height or the pitch lines miss, one more setting; after that, write to the architect.
+
+## 5. Expected numbers, written before `n10` plays 489 to 496 (Claude's default)
+Levels are `w2`'s own on those eight seasons (stored) plus the paired change on loose leagues 911 to 914; range = about two errors. For 497 to 504 the same numbers with half as much room again, `w2`'s 20-season mean as the level.
+
+| Number | `w2`, 489-496 | Change | Expected | Range | Odds of its gate |
+|---|---|---|---|---|---|
+| Misses by height and type (pooled) | 2.88 | -1.6 | 1.28 | 1.10 to 1.50 | 55 % |
+| Four-seamers at the bottom | 17.3 | -5.7 | 11.6 | 11.1 to 12.1 | 90 % |
+| Strikeouts, all (recorded; stop at -.45) | 22.20 | -.33 | 21.87 | 21.7 to 22.05 | 88 % no stop |
+| Strikeouts swinging | 17.46 | -.25 | 17.2 | 17.0 to 17.4 | 98 % |
+| Homers CH / FS / CU / SI | 2.83 / 2.54 / 3.86 / 3.01 | +.44 / +.55 / +.75 / -.15 | 3.28 / 3.05 / 4.6 / 2.86 | .15 (FS .3) | 70 / 90 / 98 / 90 %, all four 55 % |
+| Exit speed by type, out | - | - | 0 or 1 | 0 to 2 | 90 % |
+| Run value by type, worst | - | - | .18 | .13 to .25 | 90 % |
+| Homers / runs / BABIP / doubles | 1.141 / 4.46 / - / - | .00 / -.05 / -.003 / -.035 | 1.145 / 4.41 / .290 / 1.59 | .02 / .05 / .0015 / .025 | 90 % together |
+| Pitch lines, the three strikeout lines as one | 10 | -1 | 9 | 6 to 12 | 45 % |
+
+All of the gates on the first go: 25 %. With one more setting: 45 %. Then again on 497 to 504, if they held: 45 %.
+Measured before: Barrel, ten points, `n10` +.228 (.024) against `w2` +.093 (.024), same 24 x 600 games (band .17 to .25). MLB 2021-23, never fitted: misses by height `n10` 1.46 off, `w2` 3.19; exit speed .27 and .62.
