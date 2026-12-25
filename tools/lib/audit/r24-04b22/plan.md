@@ -50,3 +50,26 @@
 - **With the floor, launch of the worst-met fifth can't get under +1.8** (gate 1.32), at any size tried. The tilt there is already near zero. 1.3 of the 1.8 is the foul line: a topped ball is pulled more by a steep swing, so it goes foul more often and isn't counted (a SD costs 3 to 4 points of the balls struck far over, none of those struck far under). With that taken out: +0.6. MLB's steep hitters also foul off more (+1.2 points of contact, ours +0.8), but its fouls carry no launch, so whether MLB's topped balls do the same can't be read.
 - **Exit speed at 20 to 40 gets .64 to .74** (gate .75) at the sizes that hold the other gates. **With the side of the field held MLB's own number is +.64 (.10), and `v2`'s .60 (.06):** the same cause that moved 95+ in the air to 4b15 (side held 1.65 (.29) and 1.25 (.16)).
 - **MLB's better-met balls, for 4b15:** +.19 (.06) points of the most as it is; depth held +.17 (.07), side held +.18 (.06), place, depth and side held +.11 (.07).
+
+## 5. Rehearsed by arithmetic, then what I expect on 104 to 106 (`arms/w1.json`), written before it is played
+*The owner said yes to going on (Dec 25). Gates as changed: launch percentiles a SD within .6; the worst-met fifth recorded, stop +2.0; exit speed at 20 to 40 with the side held, +.64 within .20; 95+ in the air recorded; all before any game of a new point.*
+- **Fitted together** (`rehearse22.py`): `pathLA` 3.5, `pathFade` 4.23 with a floor at zero, `loft` 1.32 + 11.14 x share lost. No gate that stored balls can give fails. The rehearsal draws the hidden trait four times.
+
+| | MLB | `v2`, stored | Expected | Gate |
+|---|---|---|---|---|
+| Launch a SD, 10 25 50 75 90 | 2.8 2.6 2.5 2.5 2.1 | 4.3 4.0 4.0 4.2 4.1 | 2.5 2.8 2.9 2.7 1.9 | .6 |
+| Launch a SD, met 1 to 5 | .7 1.8 2.7 3.3 3.5 | 5.0 4.5 4.0 3.6 3.4 | 1.8 1.9 2.5 2.9 3.4 | stop 2.0; .6 |
+| Grounders; pop-ups a SD | -3.3; +1.2 | -5.0; +2.5 | -3.5; +1.2 | .7; .4 |
+| Exit speed 20 to 40, side held (raw) | +.64 (+.95) | +.60 (+.64) | +.58 (+.62) | .44 to .84 |
+| 95+ in the air | +2.7 | +1.3 | +1.2 | recorded |
+| Hitters' mean launch apart | 4.25 | 4.49 | 4.4 | 3.61 to 4.89 |
+| the rest by fifth, 1 to 5 | 6.4 5.1 3.5 2.3 1.9 | 2.9 2.5 2.0 1.4 1.0 | 6.0 4.3 3.3 2.4 1.8 | |
+| Runs a SD, paired | +.05 | -.014 | +.026 | 0 to +.10 |
+| Misses; homers a SD | 2.2 to 2.5; +.22 | 2.20; .221 | 2.20; .212 | 2.1 to 2.9; .17 to .27 |
+| Homers; BABIP; doubles | 1.14; .2907; 1.578 | 1.170; .2901; 1.595 | 1.172; .2904; 1.595 | 1.10 to 1.18; .287 to .295; stop 1.65 |
+| Grounders; liners; flies hits | .269; .643; .254 | .281; .644; .240 | .282; .643; .239 | to .285; .633 to .653; .239 on |
+| Pitch lines out | | 7 | 7 to 9 | 8 |
+
+- **The likeliest to fail:** flies (at the edge, -.001 by arithmetic), pitch lines (four-seamers' homers sit on their limit, 6.10 against 6.09), runs a SD (the error is .02).
+- **Not readable from stored balls:** misses (no lever touches them, so as `v2`), triples, where the ball goes (launch moves spray a little, so fouls over the line and doubles too), the side-held number (from the raw one's change), pitch lines but homers and ground balls by type, runs' second-order parts.
+- Odds: every gate on 104 to 106 on this setting, doubles aside: 45 %. On 489 to 496: 40 %.
