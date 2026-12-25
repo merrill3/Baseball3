@@ -13922,3 +13922,18 @@ Levers whose note (or the report behind it) says they were set off MLB's or the 
 - **(b) Done:** `checkpoints.py` reads 2026 on the older ruler. `p2c` is 34 of 114 out (today 58), an MLB season 2, 5 and 6. Off-speed pitches missed high are worse than thought (7.1 allowances). The limit of 11 stands.
 - **(c)** Every season folder from here on stores hits by kind of ball. **(d)** The debt list is in the map.
 - *pathPull's halving is the owner's choice (298);* 4b15 brings it back to the owner if the direction needs it.
+
+### 501b. The reader's view of the rule, and the dugout's choices measured (the architect, Dec 25, 2026, Korean time)
+- **The reader** (`docs/overhaul/r24/rule2-read.md`): the arithmetic and 2026's mending hold; three planted faults pass (the platoon edge gone, the third time through at half price, a fastball's speed not mattering); misses low and walks too loose. Taken: version 2.1 of the rule is being made (501c), with 2024 and 2025 for the called zone, walks and low misses, since our game has no challenges.
+- *Measured on `p2c`* (104 to 106; `r24arch/dugout.py`), wOBA points unless said:
+
+| | MLB 2024-26 | Ours |
+|---|---|---|
+| Opposite hand less same hand | 17 (16 to 17) | **12** (10 to 14) |
+| Left-handed hitters | 27 (24 to 32) | **12** (5 to 21) |
+| Right-handed hitters | 11 (6 to 14) | 11 (9 to 12) |
+| A starter's 2nd time less the 1st, quality held | +11 (7 to 13) | +8 (7 to 9) |
+| 3rd less 2nd | +5 (0 to 8) | +8 (2 to 14) |
+| Four-seamers at 98+ less under 92, misses, points | 10.6 | 11.7 |
+
+- **So two of the reader's three faults aren't in our engine. The third is, for left-handed hitters only:** they lose too little against left-handed pitchers. Right-handed hitters are right. That goes to 4c, whose question becomes *why left on left isn't hard enough*.
