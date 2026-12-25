@@ -8,7 +8,7 @@ def load(p):
     d=d[(d.inplay==1)&(d.bunt!=1)&d.launch_speed.notna()&d.launch_angle.notna()].copy()
     d['dir']=pd.to_numeric(d.spray,errors='coerce') if 'spray' in d else np.degrees(np.arctan2(d.hc_x-125.42,198.27-d.hc_y))
     s=np.where(d.stand=='R',-1,1); d['pull']=s*d['dir']; d['inn']=-d.plate_x*np.where(d.stand=='R',1,-1)   # inn: feet toward the batter
-    if 'attack_direction' in d: d['ad']=pd.to_numeric(d.attack_direction,errors='coerce')*s; d['depth']=pd.to_numeric(d.intercept_ball_minus_batter_pos_y_inches,errors='coerce')
+    if 'attack_direction' in d: d['ad']=-pd.to_numeric(d.attack_direction,errors='coerce'); d['depth']=pd.to_numeric(d.intercept_ball_minus_batter_pos_y_inches,errors='coerce')
     return d[d.pull.abs()<60]
 def tab(L,names,key,bins,pick=None):
     print('\n'+key+': mean pull direction, spread, % pulled 15+, % pushed 15+'); 

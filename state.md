@@ -14761,3 +14761,16 @@ The verdicts: `out/gates-n11-497-504.txt`, `out/judge-n11-497-504.txt`, `out/big
 3. Stay on `w2`.
 
 **Next:** direction (4b15 with 4b18), as 504b orders. **Prompt for the next session, if 1:** "Read `state.md` 505 and the architect's ruling under it. Start from `tools/lib/audit/r24-04b21b/arms/n11.json` (part 10 has the commands). Do the step the architect names. Keep four-seamers missed at the bottom from rising (12.27 %, gate 12.0), and check one SD of Swing Path in paired games before freezing anything."
+
+### 505a. The architect takes `n11` as the new starting point; direction is next (Dec 25, 2026, Korean time)
+**Checked:** `n11` replayed on 497 to 504 from the committed numbers: every gate reads the same to the last digit, the miss included. `js/` unchanged. (497 to 504 and 489 to 496 are replayed, spent seasons.)
+
+**Ruled** (Claude's defaults):
+1. **`n11` is the joint point,** though it doesn't pass: four-seamers missed at the bottom 12.27 % (gate 12.0, `w2` 18.1). Two open misses closed (pitch lines 3, doubles 1.586), one opened. **It belongs to 4b20,** with what is left to the big test's 11.04.
+2. **The shrunk habits** (505, failure 8: Contact, Velocity and a pitch's grade move misses 15 to 20 % less): Velocity's goes to 4b20. Contact's and the grade's are **recorded against MLB at 4b20's end,** as every rating's worth is (496t); if either is outside MLB's range there, it gets a step before the big test. A mend that scales an average scales the differences too: every later refit checks this first.
+3. **Off-speed missed low off the plate** (45.8 %, MLB 42.8), changeups' softest tenth and the launch spread within a type go on the loose-ends list, read again after direction.
+4. **Curves keep almost nothing of the off-centre loss:** on the debt list.
+5. **Stop rule from 504b:** checkpoints 40 and guards 29. Both must be under 25 after direction.
+
+**Direction, a first look** (`r24arch/direction.py`, `dirfit.py`): MLB's direction follows the bat's direction, the launch (-.5 degrees a degree), the exit speed (+4 for 10 mph) and the place. Ours has almost no launch part: grounders average 0 degrees, MLB 17. Three levers that already exist reach most of it (`direction-trials.txt`), and MLB's doubles trap didn't spring on one season (1.565 to 1.601). The new trap is fouls: direction decides them, so strikeouts moved 1.3 points.
+**The brief is `04b15-direction.md`:** the first half, measuring (report 506). The slice, curve and foul rules (4b18) are measured next, then one build.
