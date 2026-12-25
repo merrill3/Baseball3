@@ -6,6 +6,8 @@
 
 **What it doesn't do:** no new ratings, no new screens. Goals A and B of the contact pass stay closed (owner's choice): their limits are read and reported, not reopened.
 
+🚩 **R2.5b and R2.5c are one step (Claude's default, Dec 25, 2026; `state.md` 496t, 496v):** the influence map, one joint fit of the levels and the ratings' worths against MLB's, then the Overall priced on it. Where the text below puts one before the other, this wins.
+
 ## 1. The steps
 | Step | What | Kind | Effort |
 |---|---|---|---|

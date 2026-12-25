@@ -13799,3 +13799,17 @@ node --max-old-space-size=3500 -r $D/r24-04b2/hook.js -r $D/r24-04b5/reader/rec.
 3. **Doubles up the middle:** the outfielders' sideways spots are in 4b15's scope.
 4. **The bounce (flag 4)** is a fitted number that may be carrying infielders' charging. Loose end for R2.5; no step of its own.
 5. **Merged as one commit, not as a merge:** the branch's first commit held two downloaded Python packages by accident (`numpy`, `scipy`, 51 MB). They stay out of the work branch and its history; `claude/r24-04b13-1` keeps the chat's own commits (its last: `20a1943`). Don't merge that branch again.
+
+### 496v. The plan review is in, and the plan changes (the architect, Dec 25, 2026, Korean time)
+The review: `docs/overhaul/r24/plan-review.md`. *Checked by the architect:* the lever (`path` isn't in `sd50`, so it spoils contact quality), `j worth` (judged "today"), seeds 116 to 127 (`k4`, 496), Velocity's homers (-.008, MLB -.056). All hold. **Taken, all Claude's defaults:**
+1. **4b14's brief is rewritten:** the right lever, seeds 473 to 480, and **4b17 joins it** (both need a number by height), judged apart.
+2. **The big test's rule is rewritten before anyone sees its seasons** (`rule2.md`, report 501): gates against MLB, the rest guards with the number out that a real MLB season has. It runs beside 4b14 (it plays nothing).
+3. **New step 4b20, Velocity's two parts:** for a mph, strikeouts +1.29 (MLB +0.95) and homers -.008 a game (MLB -.056) nearly cancel in runs. A missing part, not a size. After 4b19, before direction (late swings send the ball the other way).
+4. **4b18 joins 4b15:** the slice takes homers from opposite flies, pulling gives them back, so they are fitted once, with the outfielders' spots.
+5. **R2.5b and R2.5c become one step:** map, one joint fit of levels and worths, then the price.
+6. **4b11 is measured inside 4c.**
+- **496t stands,** and the reviewer argued against it first. Its reading of Velocity on `p2c`, about -.27, agrees with 498's pooled -.282. **Its alarm is replaced:** it rings when a worth is outside MLB's bracket by more than two errors (error .03 or less), and it means *name the cause*, never *tune*. The parts (homers, strikeouts, the rest) are printed each time.
+- **Two habits from now on,** in `gap-scan.md`: three columns beside every gate, and a debt list. The first would have caught three of the four wrong turns of 496u.
+- *Two of the faults it found were the architect's own of the same day:* the lever and the seeds in 4b14's brief.
+
+**The order now:** 4b14 with 4b17 · 4b19 · 4b20 · 4b15 with 4b18 · the big test, read by the new rule · an independent reader · the build.

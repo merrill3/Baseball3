@@ -1,39 +1,54 @@
-# R2.4 step 4b14: the uppercut's cost (the brief)
+# R2.4 step 4b14 with 4b17: the swing by height (the brief)
 
-*Dec 25, 2026 (Korean time); the architect, session 3. The owner's ask: "lets try to apply the cost of an uppercut" (`state.md` 496c), and "ratings should model mlb" (Dec 25). The rest is Claude's default. Measure and fit on the joint point; nothing goes into `js/`.*
+*Dec 25, 2026 (Korean time); the architect, session 3. Rewritten after the plan review (`plan-review.md`), before it was sent. The owner's asks: "lets try to apply the cost of an uppercut" (496c), "ratings should model mlb". The rest is Claude's default. Fit and play on the joint point; nothing goes into `js/`.*
 
-**The question:** does a hitter with a steeper swing miss more, by as much and in the same places as MLB's, and is Swing Path still worth what MLB's is?
+**Two questions, one fit, judged apart:**
+- **A, the uppercut's cost:** does a hitter with a steeper swing miss more, by as much and in the same places as MLB's?
+- **B, high-ball and low-ball hitters:** does one hidden number a hitter give MLB's gap between misses up and down?
 
-**Starts from:** 4b13's point (`p2c`, report 498), its copy and hooks. **Read:** 496b, 496c, 498, `r24arch/uppercut.py`, R2.2e's notes on `SWING.pathSd` and `pathPull` in `tune.js`, `gap-scan.md` ("Checkpoints").
+They share a step because A needs a number by height and B is a number by height for each hitter.
 
-## MLB's numbers (2024 to 2026; re-derive them yourself first)
-| Misses, points for each degree of attack angle, bat speed held | |
+**Starts from:** 4b13's point (`p2c`; 498, part 12 has the commands). **Read:** 496b, 496c, 496s to 498a, 499, 499a, `plan-review.md`, `gap-scan.md` ("Checkpoints"), `r24arch/uppercut.py`, `swingpath.py`, `highlow.py`.
+
+## MLB's numbers (2024 to 2026; re-derive them first)
+| Misses for a degree of attack angle, bat speed held, points | |
 |---|---|
 | Between hitters / the same hitter a year apart | +0.69 (.05) / +0.75 (.08) |
 | Fastballs high, middle, low | +0.81, +0.33, +0.40 |
 | Slow pitches high, middle, low | +0.64, +0.53, +1.06 |
-| Homers a game / runs a game | +0.062 (.004) / +0.014 (.011) |
 
-**Ruled (`state.md` 496s): one SD of Swing Path stands for one SD of attack angle, 3.4 degrees.** For it MLB's hitters show +2.2 to 2.5 points of misses, +2.1 to 2.4 of strikeouts, +.22 homers and +.05 runs (.04) a team-game; the same hitter a year apart +2.8 misses and +.12 to .16 runs (.09). On `p2c` ours is worth about +.21 an SD (Lift +.13, Ground-ball -.30), four times MLB's, because the misses are missing. Check the ruling: our Swing Path moves mean launch about 4.3 degrees an SD, MLB's angle only 2.4. Say if that breaks a gate.
+**One SD of Swing Path stands for one SD of attack angle, 3.4 degrees (496s):** misses +2.2 to 2.5, strikeouts +2.1 to 2.4, homers +.22 (.015), exit speed about +0.3 mph, runs +.05 (.04) a team-game. **B:** misses up less misses down, 9 to 10 points for one SD of hitters by `highlow.py` (ours 1.9 to 3.5).
+
+## What the review already measured on `p2c`
+| One SD of Swing Path | Misses | Homers | Runs | Exit speed |
+|---|---|---|---|---|
+| `p2c` | +0.1 | +.26 | +.19 | 0.0 |
+| `SWING.pathSd` .11 | +2.5 | +.16 | -.15 | -0.2 |
+| **The same, contact quality kept out of it** (`path` divided out of `sd50` in `pitch.js`) | +2.5 | +.23 | -.02 | 0.0 |
+
+**So use the third row's lever.** The second spoils the contact a steep swing makes, and MLB's steep swingers hit slightly harder. With one number, low fastballs cost more than high ones, against MLB's order: a second lever, by height or pitch speed, is needed. Give its physical reason in a line.
 
 ## Do (branch `claude/r24-04b14-1`, report **500**)
-1. **Ours today, on `p2c`:** the same table for our Swing Path, by the same code: misses by the six places, fouls, homers, launch, pull, exit speed, runs.
-2. **The lever:** the bat's spread by Swing Path (`SWING.pathSd`), around the average swing so the league's misses stay. A flat swing misses less. If one number can't give MLB's places, one more (by height or by pitch speed), with its physical reason in a line.
-3. **Fit to places, not to the average:** the six places above, a steep, a middle and a flat hitter (10th, 50th, 90th). Expected numbers written down before play.
-4. **Play it on 104 to 106 first,** paired with `p2c`. Two settings at most, the last one tried there before fresh seeds; then 116 to 123.
+1. **A reach check first** (charter 5.9), loose games: can the levers give A's six places, homers and B's gap together? If not, stop and write to the architect.
+2. **Fit A and B together, to places:** the six places at a steep, a middle and a flat hitter (10th, 50th, 90th), and B's gap at the same three. Around the average hitter, so the league's misses stay. Write the expected number at each before play.
+3. **Play it on 104 to 106,** paired with `p2c`. Two settings at most, the last one tried there first.
+4. **Then once on 473 to 480.** (116 to 123 aren't fresh: `k4` was played on them.) 353 to 400 and 425 to 472 stay unplayed.
 
 ## Gates
-| | |
-|---|---|
-| Misses for one SD of Swing Path, all pitches | +2.5, from +2.1 to +2.9 |
-| By place | the order of MLB's six, high fastballs and low slow pitches the most; none off by more than half |
-| Swing Path's homers, one SD | +.19 to +.27. **Its runs are recorded, not a gate** (496t); expected 0 to +.05, MLB +.05 (.04) |
-| Every gate of 4b13's point | still in; flies .239 or more and no lower than `p2c` by more than noise |
-| The league's strikeouts, walks, homers, runs | inside 498's limits |
-| Ten points of Contact, Velocity, Raw Power and Barrel | recorded, not a gate (496t); wrong sign, under half or over twice MLB's: message the architect |
+| | MLB's | Gate | What it trades against |
+|---|---|---|---|
+| **A** misses, one SD of Swing Path | +2.2 to 2.5 (.2) | +2.1 to +2.9 | homers |
+| **A** by place | the table | high fastballs over low and middle ones; low slow pitches the most among slow ones; none off by more than half | |
+| **A** homers, one SD | +.22 (.015) | +.17 to +.27 | misses |
+| **B** the gap up and down | 9 to 10 | 8 to 11 | the league's misses by height |
+| Flies' hits | .254 | .239 on (the named gap; 4b15 and 4b19 move it) | doubles, runs |
+| Strikeouts, walks, homers, runs, BABIP, doubles | 498's table | 498's gates | |
+| Pitch lines (`rulej.json`) | | at most 8 of 490 out (`p2c` 5), none by more than half its band | |
 
-**If the cost makes a steep swing a bad deal** (flies still fall too seldom, 496p), don't shrink MLB's cost to hide it: report the size, what flies would have to do, and stop.
+**Recorded, not gates:** Swing Path's runs, and the worth of Contact, Velocity, Raw Power and Barrel with their parts (homers, strikeouts, the rest) beside MLB's, errors .03 or less. Outside MLB's bracket by more than two errors: name the cause, don't tune (496v). Also the spread of misses between hitters (`k4` 6.63, MLB 5.38, and it will rise: step 11's).
 
-**Never:** tie Contact harder to power (495j). Montreal's park isn't used. Seeds 353 to 400 and 425 to 472 stay unplayed.
+**If a gate of A and one of B can't both hold,** ship the one that does and say so. **If a gate can't be met with these levers,** say what is missing in the engine; don't shrink MLB's number.
 
-**Report also:** all 114 checkpoints before and after, spot the fake (0.715 on `p2c`), balls at 35 to 50 degrees, and what a hitter who changes Swing Path by one SD gets and loses, in plain words (step 10 builds on it).
+**Never:** tie Contact harder to power (495j). Montreal's park isn't used.
+
+**Report also:** all 114 checkpoints before and after, spot the fake (0.715 on `p2c`), and what a hitter who changes Swing Path by one SD gets and loses, in plain words. Say what our 4 degrees of launch an SD (MLB's angle 2.5) means for that trade: step 10 will offer it to the player.

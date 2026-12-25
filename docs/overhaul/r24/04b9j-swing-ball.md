@@ -39,6 +39,8 @@
 **Hand over:** one frozen setting for packet 3, the tool's chance on the seasons played, the lines nearest their limits.
 
 ## Packet 3: the check and the read (report **497**)
+🚩 **The rule below is being rewritten (`rule2.md`, report 501; `state.md` 496v): "no line missed" and the worth against today's no longer hold.**
+
 One frozen point. The check: **48 fresh seasons, 425 to 472**: no line missed, and 75 % or more by the tool. Then the read, once, on **377 to 400**. The build's judge keeps **353 to 376**. Guards rehearsed on a pass: tests, both ladders, worth of the ratings (velocity at least three quarters of today's), old save, season time.
 
 ## Always

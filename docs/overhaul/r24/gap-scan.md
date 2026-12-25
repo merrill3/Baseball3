@@ -37,3 +37,8 @@ A scan needs 3 or more seasons a side and takes about 2 minutes to play and half
 6. **The end:** R2.5's levels are done when no more are out than for an MLB season (9), or each one left has a named reason.
 
 Limits: the edges of the strike zone are fixed (1.5 to 3.5 ft, 0.83 ft), so its swings and chases by count are not the rules' own; fits between players are spot the fake's job, not this one's. It starts with step 4b13's second setting, as a reading for its first.
+
+## Two habits for every brief (the plan review, Dec 25, 2026; Claude's default; `state.md` 496v)
+1. **Three columns beside every gate:** MLB's number (never "today's"); what MLB trades for it, or the parts it is made of; the later step that moves it (if there is one, record it, don't gate it).
+2. **The debt list** (in `map.md`, made by report 501): any lever set away from MLB's measured value to save another number. Read it before writing a brief.
+- **A rating's worth** is recorded with its parts (homers, strikeouts, the rest) beside MLB's. Outside MLB's bracket by more than two errors: name the cause, never tune it at a step (496t, 496v).
