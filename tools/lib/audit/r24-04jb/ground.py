@@ -1,0 +1,6 @@
+# Grounders (under 10 degrees) by exit speed: hits in 1,000 and doubles in 1,000, MLB and tosses of MLB's own balls.   python3 ground.py NAME=TOSS.bip ..
+import sys; from told import *; EV=((0,60),(60,75),(75,85),(85,95),(95,100),(100,105),(105,130))
+def row(n,la,ev,p,k):
+    g=la<10; a=lambda m,q:1000*(q&m&g).sum()/max((m&g).sum(),1); one=np.ones(len(la),bool); print('%-8s hits %.0f, by speed'%(n,a(one,(k>0)&(k<4))),z([a((ev>=u)&(ev<v),(k>0)&(k<4)) for u,v in EV],'%4.0f'),'| doubles %.1f, by speed'%a(one,k==2),z([a((ev>=u)&(ev<v),k==2) for u,v in EV],'%4.0f'),'| other line, middle, pull line: hits',z([a((p>=u)&(p<v),(k>0)&(k<4)) for u,v in((-46,-30),(-30,-10),(-10,10),(10,30),(30,46))],'%4.0f'),'doubles',z([a((p>=u)&(p<v),k==2) for u,v in((-46,-30),(-30,30),(30,46))]))
+y=pd.read_pickle(S+'/m/sw.pkl'); y=y[(y.inplay==1)&(y.bunt!=1)&(y.launch_angle<10)&y.launch_speed.notna()&y.hc_x.notna()]; g=np.degrees(np.arctan2(y.hc_x-126.,205.-y.hc_y)); p=np.where(y.stand=='L',g,-g); m=abs(p)<45; k=y.events.map({'single':1,'double':2,'triple':3,'home_run':4}).fillna(0).values; row('MLB',y.launch_angle.values[m],y.launch_speed.values[m],p[m],k[m])
+for a in sys.argv[1:]: n,f=a.split('='); b=np.fromfile(f,'<f4').reshape(-1,23); b=b[(b[:,0]==0)&(abs(b[:,4])<45)]; row(n,b[:,2],b[:,1],b[:,4],np.clip(b[:,6]-7,0,4))
