@@ -16,4 +16,6 @@ ok  touched over foul ground before the base: foul, though it would have come ba
     274 homers, 227 curl foul
 ok  a homer is judged at the pole: past it and fair, or round it and foul
 ok  hit straight up and drifting back behind the plate is foul
-    half within 0.05, 95 % within 3.79, worst 17.2 degrees
+    half within 0.00, 95 % within 0.00, worst 0.2 degrees
+ok  unbend: it comes down in the direction the bat gave it
+all 12 passed

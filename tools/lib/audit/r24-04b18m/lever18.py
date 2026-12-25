@@ -18,7 +18,7 @@ ed("  function flight(c, park) {\n    const B = T().BALL;","""  function inFair(
     const B = T().BALL, V = B.bend;
     if (V && B.unbend && !c.unbent) { // three steps of the same correction
       let s = c.sp; const cp = (x) => Object.assign({}, c, { unbent: true, sp: x, pull: c.sp === 0 ? 0 : c.pull * x / c.sp });
-      for (let i = 0; i < 4; i++) { const f = flight2(cp(s), park), e = f.hr ? [f.hr.x, f.hr.y] : f.land ? [f.land.x, f.land.y] : null; if (!e || e[1] <= 0) return flight2(cp(c.sp), park); s += Math.max(-15, Math.min(15, c.sp - dirOf(e[0], e[1]))); }
+      for (let i = 0; i < 7; i++) { const f = flight2(cp(s), park), e = f.hr ? [f.hr.x, f.hr.y] : f.land ? [f.land.x, f.land.y] : null; if (!e || e[1] <= 0) return flight2(cp(c.sp), park); s += 0.62 * (c.sp - dirOf(e[0], e[1])); }
       return flight2(cp(s), park);
     }
     const v = c.ev * MPH, la = c.la * D2R; let psi = c.sp * D2R, x = 0, y = 0;
