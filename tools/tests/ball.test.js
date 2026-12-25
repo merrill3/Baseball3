@@ -156,20 +156,24 @@ module.exports = function (t) {
       const side = r.chance(0.5) ? 1 : -1;
       list.push({ ev: r.range(55, 95), la: r.range(15, 80), sp: side * r.range(46, 140) });
     }
-    let caught = 0, inFoul = 0;
+    let caught = 0, inFoul = 0, back = 0;
     for (const x of plays(env, list)) {
       if (x.p.foul) continue;
+      // One that bends back over the line and lands fair is an ordinary fair ball (state.md 513), so it can be a hit.
+      if (env.B3.ball.flight(x.c).fair) { back++; assert.ok(Math.abs(x.c.sp) <= 57 || x.c.la > 70, 'back over the line from near it: ' + x.c.sp); continue; }
       caught++;
       assert.ok(['FO', 'PO', 'LO', 'E'].indexOf(x.p.code) >= 0, 'a foul ball in play is a catch or a drop: ' + x.p.code);
       if (x.p.code === 'E') continue;
       const at = x.p.meta.catchAt;
       const off = Math.abs(Math.atan2(at[0], at[1])) / D2R;
       if (off > 45 || at[1] < 0) { inFoul++; continue; }
-      // Since state.md 513 a ball bends: one that starts foul can come back over the line and be caught fair, from no more than 12 degrees out.
-      assert.ok(Math.abs(x.c.sp) <= 57, 'caught in fair ground, it started near the line: ' + x.c.sp + ' at ' + JSON.stringify(at));
+      // Since state.md 513 a ball bends: one that starts foul can come back over the line and be caught fair, from no more than 12 degrees
+      // out, or a pop-up by the plate from any side.
+      assert.ok(Math.abs(x.c.sp) <= 57 || Math.hypot(at[0], at[1]) < 40, 'caught in fair ground, it started near the line: ' + x.c.sp + ' at ' + JSON.stringify(at));
     }
     assert.ok(caught > 150 && caught < 2400, 'some foul flies are caught, not all: ' + caught);
     assert.ok(inFoul > 0.9 * caught, 'nearly all of them in foul ground: ' + inFoul + ' of ' + caught);
+    assert.ok(back < 0.05 * list.length, 'few come back fair: ' + back);
     // Fair by direction and by where it comes down: a pop-up straight up can drift back behind the plate
     // on its backspin, and lands foul (step 1.4).
     const env2 = setup();

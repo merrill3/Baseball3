@@ -567,6 +567,7 @@
     resolve: resolve,
     cpuTiming: cpuTiming,
     expect: expect,
+    place: place,
     breakOf: breakOf,
     scatter: scatter,
     approach: approach,

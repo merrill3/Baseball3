@@ -45,6 +45,10 @@ const MID = { type: 'FF', x: 0, z: 2.55 };
 // R2.1c: a pitch's inches against its type's norm that play as the old grade g (B3.tune.moveOf's unit).
 const qFor = (type, g) => (g - 1) * loadCore().tune.moveType(type).unit; // (with resid {}: R2.1d's hooks read his own draws too)
 
+// A hand-made pitch from HOM-SP (a right-hander). Since state.md 513 a swing also reads the pitch's movement (SWING.near), so one made
+// by hand carries its type's usual.
+const made = (B3, type, o) => Object.assign({ type: type, speed: B3.tune.PIT.velo * B3.data.PITCH[type].v, vz: B3.data.PITCH[type].vz, hx: B3.data.PITCH[type].hx, x: 0, z: 2.5, move: 1 }, o);
+
 module.exports = function (t) {
   t.test('pitch speed and movement by type; a left-hander mirrors the break', () => {
     const env = setup();
@@ -150,7 +154,7 @@ module.exports = function (t) {
     const read = (bats, type, side) => {
       const env = setup({ bats: bats }), Ty = env.B3.tune.TYPE[type];
       if (side !== undefined) Ty.side = side;
-      const e = env.B3.pitch.expect(env.g, { type: type, speed: 85, x: 0, z: 2.5, move: 1 });
+      const e = env.B3.pitch.expect(env.g, made(env.B3, type, { speed: 85 }));
       return { rec: e.rec, sd: e.sd };
     };
     const L = setup().B3.tune.PLATOON, S = setup().B3.tune.TYPE;
@@ -271,14 +275,15 @@ module.exports = function (t) {
   t.test('misses by strikes (4b8): the shares for no and one strike at 1 change nothing; each moves only its own strikes', () => {
     // The same seed every time: what each swing gave, with these shares and this many strikes.
     const run = (strikes, shares) => {
-      const env = setup({}, 'shares'); Object.assign(env.B3.tune.SWING, shares); env.g.strikes = strikes;
+      const env = setup({}, 'shares'); Object.assign(env.B3.tune.SWING, shares); env.B3.tune.SWING.slow.two = 0; env.g.strikes = strikes;
       return JSON.stringify(trial(env, MID, 0).map((x) => x.r)); // (as text: each run has its own sandbox)
     };
     const whiff = (text) => rate(JSON.parse(text), (r) => r.r === 'S'), one = { noStrike: 1, oneStrike: 1 };
     const plain = run(0, one);
-    // At 1 a swing's *where* error is the hitter's own: the same with none and one, and as with two when that share is 1 too.
+    // At 1 a swing's *where* error is the hitter's own: the same with none and one, and as with two when that share is 1 too
+    // (and two strikes don't slow the swing: SWING.slow.two, twoStrike's second number until state.md 513).
     assert.strictEqual(run(1, one), plain, 'at 1: one strike as none');
-    assert.strictEqual(run(2, { noStrike: 1.5, oneStrike: 1.5, twoStrike: [1, 0] }), plain, 'two strikes read neither share');
+    assert.strictEqual(run(2, { noStrike: 1.5, oneStrike: 1.5, twoStrike: 1 }), plain, 'two strikes read neither share');
     assert.strictEqual(run(1, { noStrike: 1.5, oneStrike: 1 }), plain, 'one strike does not read none\'s');
     assert.strictEqual(run(0, { noStrike: 1, oneStrike: 1.5 }), plain, 'none does not read one\'s');
     assert.ok(whiff(run(0, { noStrike: 1.5 })) > whiff(plain) + 0.05 && whiff(run(1, { oneStrike: 1.5 })) > whiff(plain) + 0.05, 'a bigger share misses more');
@@ -295,8 +300,14 @@ module.exports = function (t) {
     // R2.3j3s (state.md 360, "Tests changed"): with the depth link on (j3b3's point), the squarest contact is a little out front, as
     // MLB's exit speed by contact depth peaks in its fourth fifth (85.0 / 88.6 / 91.1 / 93.3 / 90.9 mph), not at the when error's 0 ms.
     // So the 4 mph fall-off is read from the best of -20 / -10 / 0 ms (was from 0 ms; same 4 mph), and out front beats deep, as MLB's.
+    // state.md 513 (the joint build's contact): a late swing still falls off by 4 mph and more. An early one down the middle no longer does
+    // (-40 / -20 / 0 / 20 / 40 ms: 95.1 / 93.4 / 91.5 / 88.9 / 84.2 mph; before 90.6 / 97.7 / 91.4 / 83.5 / 79.4): the build found the
+    // loss in what an early swing does to the ball (pulled foul, missed more), not in a speed penalty (SWING.earlyFree). So early asks
+    // for what it does now: as hard as square, and fewer balls in play.
     const best = Math.max(ev(-20), ev(-10), ev(0));
-    assert.ok(best > ev(-40) + 4 && best > ev(40) + 4, 'exit speed falls off with bad timing');
+    assert.ok(best > ev(40) + 4 && ev(0) > ev(40) + 4, 'exit speed falls off with a late swing');
+    const inP = (tm) => rate(trial(setup(), MID, tm), (x) => !!x.r.contact);
+    assert.ok(ev(-40) > ev(0) - 1 && inP(-60) < inP(0) - 0.05 && inP(60) < inP(0) - 0.05, 'an early one keeps its speed; far off either way puts fewer in play');
     assert.ok(ev(-20) > ev(20) + 4, 'met out front harder than met deep (MLB: fourth depth fifth 93.3 against the second 88.6)');
     const env = setup();
     assert.ok(trial(env, MID, env.B3.tune.SWING.missMs + 1, 300).every((x) => x.r.r === 'S'), 'too early or late misses');
@@ -358,7 +369,9 @@ module.exports = function (t) {
     near(e({ bat: { recognition: 0.5 }, pit: { deception: 1 } }).mean, e({ bat: { recognition: 0.5 } }).mean, 1e-9, 'the neutral deception hook');
     // (An average curve, his own draws off: R2.1f's re-drawn own draws flattened this pitcher's.)
     assert.ok(e({ bat: { recognition: 0.5 }, pit: { resid: {} } }).mean > e({ bat: { recognition: 0.95 }, pit: { resid: {} } }).mean + 0.5, 'an unread curve leaves the bat over the ball');
-    assert.ok(e({ pit: { resid: {} } }, false).mean > 2 && e({ pit: { resid: {} } }, true).mean === 0, 'the whole surprise on an unread pitch, none on a read one');
+    // (state.md 513: a read pitch's mean is where the bat's own path passes, SWING.meet, no longer 0; the surprise is what unread adds.)
+    const at = (read) => e({ pit: { resid: {} } }, read).mean, half = e({ pit: { resid: {} }, bat: { recognition: 0.5 } }).mean;
+    assert.ok(at(false) - at(true) > 2 && half > at(true) && half < at(false), 'the whole surprise on an unread pitch, none on a read one');
     const whiff = (rec) => rate(trial(setup({ bat: { recognition: rec } }), CU, 'cpu'), (x) => x.r.r === 'S');
     assert.ok(whiff(0.4) > whiff(0.95) + 0.05, 'whiffs on curves fall with Recognition');
     // An unread change-up makes a CPU hitter early.
@@ -395,7 +408,7 @@ module.exports = function (t) {
     const sdAt = (type, grade, off) => {
       const env = setup({ pit: { resid: {}, q: { [type]: qFor(type, grade) } } });
       if (off) env.B3.tune.TYPE[type].moveSd = [0, 0];
-      return env.B3.pitch.expect(env.g, Object.assign({ move: grade, read: true }, MID, { type: type })).sd;
+      return env.B3.pitch.expect(env.g, made(env.B3, type, { move: grade, read: true, x: MID.x, z: MID.z })).sd;
     };
     for (const type of ['FF', 'SI']) {
       const k = TY[type].moveSd;
@@ -415,23 +428,24 @@ module.exports = function (t) {
     assert.ok(whiff(1.35) > whiff(0.7) + 0.04, 'a riding four-seamer misses more bats: ' + whiff(1.35).toFixed(3) + ' against ' + whiff(0.7).toFixed(3));
   });
 
-  t.test('a foul back or away has an exit speed (Session 33, Savant\'s squared-up count) and draws no random numbers for it', () => {
+  t.test('a foul back or away has an exit speed (Session 33, Savant\'s squared-up count) and draws no random numbers for its speed', () => {
     const rows = trial(setup(), { type: 'FF', x: 0.7, z: 2.55 }, 0);
     const back = rows.filter((x) => x.r.r === 'F' && !x.r.contact);
     assert.ok(back.length > 100, 'enough fouls back: ' + back.length);
     assert.ok(back.every((x) => Number.isFinite(x.r.ev) && x.r.ev >= 20 && x.r.ev < 120), 'each has an exit speed');
     const fair = rows.filter((x) => x.r.contact).map((x) => x.r.contact.ev);
     assert.ok(avg(back.map((x) => x.r.ev)) < avg(fair), 'fouls back come off softer than contact that goes to the field');
-    // The same pitch and swing twice from the same random state: a foul back leaves the generator where a whiff would.
+    // The same pitch and swing twice from the same random state: a foul back leaves the generator where the swing's own draws do. (Two
+    // until state.md 513; now two more: whether a ball met there stays in front, SWING.hit.keep, and the bat's climb.)
     const env = setup(), p = env.B3.pitch.throw(env.g, MID), st = env.g.rng.save();
     let after = null;
     for (let i = 0; i < 200 && after === null; i++) {
       env.g.rng.load(st); for (let k = 0; k < i; k++) env.g.rng.next();
       const s0 = env.g.rng.save(), r = env.B3.pitch.resolve(env.g, p, { swing: true, timing: 0 });
-      if (r.r === 'F' && !r.contact) { const used = env.g.rng.save(); env.g.rng.load(s0); env.g.rng.normal(0, 1); env.g.rng.normal(0, 1); after = { used, two: env.g.rng.save() }; }
+      if (r.r === 'F' && !r.contact) { const used = env.g.rng.save(); env.g.rng.load(s0); env.g.rng.normal(0, 1); env.g.rng.normal(0, 1); env.g.rng.next(); env.g.rng.normal(0, 1); after = { used, own: env.g.rng.save() }; }
     }
     assert.ok(after, 'a foul back came up');
-    assert.deepStrictEqual(after.used, after.two, 'a foul back uses only the swing\'s two draws (bat speed and the *where* error)');
+    assert.deepStrictEqual(after.used, after.own, 'a foul back uses only the swing\'s own draws (bat speed, the *where* error, in front or back, the climb)');
   });
 
   t.test('Velocity (Session 13): a harder thrower\'s pitches are harder to put the bat on, his off-speed ones too', () => {
@@ -460,7 +474,8 @@ module.exports = function (t) {
     assert.ok(unread(0.5) < 0.035, 'a poor pitch is nearly always read'); // Session 24: the read chance tops out at 0.98, so about 0.02 (was < 0.02, a coin flip)
     // The *where* error's mean on an unread pitch, and the timing on an unread change-up (TYPE.foolTime), grow with the grade.
     const miss = (type, grade) => { const env = setup({ pit: { resid: {}, q: { [type]: qFor(type, grade) } } }); const p = env.B3.pitch.throw(env.g, { type: type, x: 0, z: 2.5 }); p.read = false; return { env, p }; };
-    const mean = (grade) => { const m = miss('SL', grade); return m.env.B3.pitch.expect(m.env.g, m.p).mean; };
+    // (state.md 513: over what the same pitch gives him when he reads it, where his bat's path passes.)
+    const mean = (grade) => { const m = miss('SL', grade), of = (read) => { m.p.read = read; return m.env.B3.pitch.expect(m.env.g, m.p).mean; }; return of(false) - of(true); };
     near(mean(1.4) / mean(1), 1 + P.moveSurprise * 0.4, 1e-9, 'an unread slider fools more');
     // Session 24 (the review): one game per grade, its random stream running on (a fresh game for each draw repeated one draw)
     const early = (type, grade) => { const env = setup({ pit: { resid: {}, q: { [type]: qFor(type, grade) } } }); return avg(Array.from({ length: 400 }, () => { const p = env.B3.pitch.throw(env.g, { type: type, x: 0, z: 2.5 }); p.read = false; return env.B3.pitch.cpuTiming(env.g, p); })); };
@@ -487,39 +502,27 @@ module.exports = function (t) {
     assert.strictEqual(snap(), before);
   });
 
-  t.test('the quality offset (R2.2s): it maps inside its band, keeps the order, short-circuits at Contact 50 and draws nothing', () => {
-    const { B3, g } = setup({});
-    const q = B3.pitch.quality;
-    // inside the band, in order, the band's ends kept
-    for (const [mean, sd, sd50, lo, hi] of [[0.1, 1.2, 1.5, -0.8, 0.8], [0.1, 1.2, 1.5, 0.8, 2.4], [-0.3, 1.6, 1.3, -2.4, -0.8], [0, 0.5, 2, 0.8, 2.4]]) {
-      let last = -Infinity;
+  // It replaces R2.2s's quality offset test: that map is gone with the old contact, and SWING.hit's place does its job (state.md 510, 513).
+  t.test('where the bat meets the ball (state.md 510, 513): inside the reach, the order kept, the same spread for a good and a poor Contact, no draws', () => {
+    const { B3, g } = setup({}), w = B3.pitch.who(g), p = made(B3, 'FF', {}), H = B3.tune.SWING.hit, st = JSON.stringify(g.rng.save());
+    const at = (off, mean, sd, reach) => B3.pitch.place(w, p, off, mean, sd, reach);
+    // + is the bat under the ball, so the farther over (off up), the lower the place.
+    for (const [mean, sd, reach] of [[0.1, 1.2, 2.7], [-0.3, 1.6, 2.7], [2.5, 1.2, 2.7], [-6, 0.8, 3], [0, 4, 2]]) {
+      let last = Infinity;
       for (let i = 0; i <= 40; i++) {
-        const off = lo + (hi - lo) * i / 40, y = q(off, mean, sd, sd50, lo, hi);
-        assert.ok(y >= lo && y <= hi, 'stays in its band: ' + y);
-        assert.ok(y >= last - 1e-12, 'keeps the order');
-        last = y;
+        const x = at(-reach + 2 * reach * i / 40, mean, sd, reach);
+        assert.ok(x > -1 && x < 1, 'on the bat: ' + x);
+        assert.ok(x <= last + 1e-9, 'keeps the order'); last = x;
       }
-      near(q(lo, mean, sd, sd50, lo, hi), lo, 1e-6, 'low end');
-      near(q(hi, mean, sd, sd50, lo, hi), hi, 1e-6, 'high end');
+      assert.ok(at(-reach, mean, sd, reach) > 0.98 && at(reach, mean, sd, reach) < -0.98, 'the ends of the reach are the ends of the bat');
     }
-    assert.strictEqual(q(0.37, 0, 1.2, 1.2, -0.8, 0.8), 0.37, 'the same spread: the raw offset');
-    assert.strictEqual(q(9, 0, 0.1, 1.5, 8, 10), 9, 'a band with no mass: the raw offset');
-    // a tighter hitter's core contacts spread like Contact 50's: the mapped offsets' spread is sd50's inside the band
-    const draws = [];
-    for (let i = 0; i < 4000; i++) { const off = g.rng.normal(0, 1); if (Math.abs(off) < 0.8) draws.push(q(off, 0, 1, 1.5, -0.8, 0.8)); }
-    const r = B3.rng.create('band'), ref = [];
-    while (ref.length < 4000) { const x = r.normal(0, 1.5); if (Math.abs(x) < 0.8) ref.push(x); }
-    near(sd(draws), sd(ref), 0.02, 'Contact 50\'s spread inside the band');
-    // Contact 50 short-circuits: his sd50 is his own sd
-    const T = B3.tune, env = setup({ bat: { contactSd: T.BAT.contactSd } });
-    const e = B3.pitch.expect(env.g, B3.pitch.throw(env.g, MID), 0);
-    assert.strictEqual(e.sd50, e.sd);
-    // the map draws no random numbers: a good and a poor Contact hitter on one seed draw alike when both put a ball in play the same way
-    const count = (bat) => { const en = setup({ bat: bat }, 'draws'); let n = 0; const f = en.g.rng.normal, u = en.g.rng.next;
-      en.g.rng.normal = function () { n++; return f.apply(this, arguments); }; if (u) en.g.rng.next = function () { n++; return u.apply(this, arguments); };
-      const p = B3.pitch.throw(en.g, MID); const n0 = n; const res = B3.pitch.resolve(en.g, p, { swing: true, timing: 0 }); return { n: n - n0, r: res.r }; };
-    const a = count({ contactSd: 1.09 }), b = count({ contactSd: 1.09 * 1.0000001 });
-    if (a.r === b.r) assert.strictEqual(a.n, b.n, 'the same draws');
+    assert.strictEqual(JSON.stringify(g.rng.save()), st, 'no random numbers');
+    // Contact decides whether he reaches the ball, not how well he meets it: the places spread alike for a tight and a wide *where* error.
+    const spread = (sd0) => { const r = B3.rng.create('place'), xs = []; while (xs.length < 4000) { const o = r.normal(0, sd0); if (Math.abs(o) < 2.7) xs.push(at(o, 0, sd0, 2.7) * H.R); } return sd(xs); };
+    near(spread(1), spread(1.6), 0.04, 'the same spread'); near(spread(1), H.s, 0.12, 'hit.s inches, a little less for the ends');
+    // A better Launch rating meets it tighter.
+    const tight = B3.pitch.who(setup({ bat: { launchK: B3.tune.BAT.launchK * 0.8 } }).g);
+    assert.ok(Math.abs(B3.pitch.place(tight, p, 1.2, 0, 1.3, 2.7) - at(0, 0, 1.3, 2.7)) < Math.abs(at(1.2, 0, 1.3, 2.7) - at(0, 0, 1.3, 2.7)), 'Launch tightens it');
   });
 
   t.test('R2.3c3: the carry draws: the day\'s air drawn once at the game\'s start, off the game\'s own stream; each contact draws its spin', () => {
@@ -538,35 +541,26 @@ module.exports = function (t) {
     for (const x of rows) assert.strictEqual(x.r.contact.airZ, env.g.airZ);
     const sz = rows.map((x) => x.r.contact.spinZ);
     near(avg(sz), 0, 0.12, 'the spin draw\'s mean'); near(sd(sz), 1, 0.08, 'the spin draw\'s SD');
-    // With no spin spread, no draw: the contact's spinZ is 0 and the game's random numbers run as with no spread at all.
-    const off = setup({}, 'carry'); off.B3.tune.BALL.spinSd = 0;
-    for (const x of inPlay(trial(off, MID, 'cpu', 600))) assert.strictEqual(x.r.contact.spinZ, 0);
+    // Since state.md 513 every contact draws its sidespin and drag too, each its own (before, no spin spread meant no draw).
+    for (const k of ['cutZ', 'dragZ']) {
+      const z = rows.map((x) => x.r.contact[k]);
+      near(avg(z), 0, 0.12, k + ' mean'); near(sd(z), 1, 0.08, k + ' SD');
+      near(avg(z.map((v, i) => v * sz[i])), 0, 0.12, k + ' apart from the backspin');
+    }
   });
 
-  // R2.3j3a (docs/overhaul/phase2-r23.md 6.3 item 1a): the depth link, off until its keys are set in B3.tune.
-  t.test('the depth link: off without its keys; a late swing met deep goes the other way and softer', () => {
-    // R2.3j3s (state.md 360, "Tests changed"): the keys ship on (j3b3's point), so "off" sets them off here, and the shipped default
-    // is pinned on: every contact carries its depth. The tables below start from all of them off, as this test was written.
-    const offEnv = (seed) => { const env = setup({}, seed), S = env.B3.tune.SWING;
-      Object.assign(S, { depthMap: undefined, depthPull: undefined, depthLoss: undefined, depthDeep: undefined, depthLA: undefined, pathDepth: 0 }); return env; };
-    const off = inPlay(trial(offEnv('depth'), MID, 'cpu', 600));
-    for (const x of off) assert.strictEqual(x.r.contact.depth, undefined);
-    const dflt = inPlay(trial(setup({}, 'depth'), MID, 'cpu', 600));
-    assert.ok(dflt.length > 0 && dflt.every((x) => Number.isFinite(x.r.contact.depth)), 'on by default (shipped): every contact has its depth');
-    const on = (pull, loss) => {
-      const env = offEnv('depth'), S = env.B3.tune.SWING, at = [0, 25, 30, 35, 40, 60];
-      S.depthMap = { tm: [-60, 0, 60], depth: [60, 30, 0] };
-      if (pull) S.depthPull = { at, deg: [40, 40, 40, -40, -40, -40] };
-      if (loss) S.depthLoss = { at, mul: [0.8, 0.8, 0.8, 1, 1, 1] };
-      return env;
-    };
-    const one = (env, tm) => { for (;;) { const p = env.B3.pitch.throw(env.g, MID), r = env.B3.pitch.resolve(env.g, p, { swing: true, timing: tm }); if (r.contact) return r.contact; } };
-    near(one(on(false, false), 30).depth, 15, 1e-9, 'the depth table (30 ms late: 15 in)');
-    near(one(on(false, false), -30).depth, 45, 1e-9, 'the depth table (30 ms early: 45 in)');
-    const dir = (tm) => avg(Array.from({ length: 300 }, () => 0).map(((env) => () => one(env, tm).pull)(on(true, false))));
-    assert.ok(dir(20) < dir(-20) - 40, 'deep goes the other way: pull ' + dir(20).toFixed(1) + ' against ' + dir(-20).toFixed(1));
-    const ev = (loss) => avg(Array.from({ length: 300 }, () => 0).map(((env) => () => one(env, 20).ev)(on(false, loss))));
-    assert.ok(ev(true) < ev(false) * 0.85, 'deep loses exit speed');
+  // R2.3j3a's depth link; since state.md 513 it is always on, and direction and the bat's climb read the depth themselves (SWING.dir,
+  // SWING.hit), in place of the tables depthPull, depthLoss, depthDeep and depthLA. So the test's "off" half went with them.
+  t.test('the depth link: every contact has its depth by the table; a late swing met deep goes the other way, lower and softer', () => {
+    const all = inPlay(trial(setup({}, 'depth'), MID, 'cpu', 600)), M = loadCore().tune.SWING.depthMap;
+    assert.ok(all.length > 0 && all.every((x) => Number.isFinite(x.r.contact.depth)), 'every contact has its depth');
+    const at = (tm) => inPlay(trial(setup({}, 'depth'), MID, tm, 3000)).map((x) => x.r.contact), mean = (xs, k) => avg(xs.map((c) => c[k]));
+    for (const i of [2, 6, 11, 16, 19]) for (const c of at(M.tm[i]).slice(0, 5)) near(c.depth, M.depth[i], 0.051, 'the depth table at ' + M.tm[i] + ' ms');
+    near(at(17)[0].depth, (23.51 + 22.05) / 2, 0.051, 'and between two of its points');
+    const deep = at(25), front = at(-25);
+    assert.ok(mean(deep, 'pull') < mean(front, 'pull') - 30, 'deep goes the other way: pull ' + mean(deep, 'pull').toFixed(1) + ' against ' + mean(front, 'pull').toFixed(1));
+    assert.ok(mean(deep, 'aa') < mean(front, 'aa') - 10, 'the bat climbs less there: ' + mean(deep, 'aa').toFixed(1) + ' against ' + mean(front, 'aa').toFixed(1));
+    assert.ok(mean(deep, 'ev') < mean(front, 'ev') - 4, 'deep loses exit speed: ' + mean(deep, 'ev').toFixed(1) + ' against ' + mean(front, 'ev').toFixed(1));
   });
 
   t.test('Gate 1 read per pitch (centred): off without PITCH.devRead; with it a pitch that strays more than the type\'s mean is read less', () => {
