@@ -4,6 +4,20 @@
 
 **What R2.4 is:** pitches, and the players who throw and hit them. R2.1 to R2.3 rebuilt how a pitch flies and how a hitter meets it. R2.4 makes the league's pitches and players look like MLB's, and lets them be adjusted. R2.5 then sets the levels and prices the ratings.
 
+
+## The rest of R on one page (Dec 25, 2026; the rows below have the details)
+| Part | Steps, in order | In plain words |
+|---|---|---|
+| **1. Contact** (now) | 4b22 · 4b21 · 4b20 · 4b15 with 4b18, split · the big test · the build | steep swings, pitch types, Velocity, which way the ball goes; then all of it into the game at once |
+| **2. Places and home** | 4b10 · 4c · 4d | inside pitches, left against right, the home edge |
+| **3. Pitches** | 5 and 6 · 7 · 7b · 7c | hanging pitches, movement's last try, spin efficiency, a whole-league check |
+| **4. Adjusting and mind games** | 8 · 9 · 10 · **10b · 10c** | players change; hitters guess; pitchers throw to weak spots |
+| **5. Players and clubs** | 11 · 12 · 12b · 12c · 13 | ties between ratings, stars, aging, park shapes, the review |
+| **6. Finish** | R2.5 · the final review · the owner's OK · `main` | what each rating is worth, once |
+| *After R* | setting pitches up, the tunnel, Game Calling; umpires and challenges; injuries and bullpens | |
+
+**Nothing new starts early.** A new idea gets its place here and waits for its turn.
+
 ## 1. The steps, in order
 | # | Step | The one question | Kind | Old name | Status |
 |---|---|---|---|---|---|
@@ -52,6 +66,7 @@
 | 9 | Pitch adjustments | Does a changed spin, axis, grip or pitch mix do what MLB's does, at a cost? | ship | R2.4e | 0 of 2 |
 | 10 | Swing adjustments | The same for stance, swing path and aggressiveness, as far as MLB has data | ship | R2.4e | 0 of 2 |
 | 10b | **What hitters expect** | Do hitters guess from the pitcher's mix, the count and what they've just seen, by MLB's small sizes, and catch on once one pitch is called more than any MLB club would? (the owner, Dec 25) | measure first (sizes; where MLB's range ends), then ship | 503b; `r24arch/expect.py` | 0 of 2 |
+| 10c | **Pitchers throw to a hitter's weak spot** | Do computer pitchers find a hitter's hole as much as MLB's do (one SD more hole brings 3.0 % more pitches there, error .3; ours +0.2)? (the owner, Dec 25: "Ok, I like it") | measure first (do they know it from day one or learn it?), then ship | 499; `state.md` 503c | 0 of 2; after 10b, before 11, since it moves strikeouts and what holes cost |
 | | **E. The players** | | | | |
 | 11 | Hitters' ties | Are Contact, power, Vision and Discipline tied as weakly as MLB's? | ship | R2.4c | 0 of 2 |
 | 12 | Stars and clubs | Are there enough stars, hitters and pitchers, and are clubs as far apart as MLB's? | ship | R2.4c | 0 of 2 |
@@ -149,7 +164,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | The Movement number on the player page ("waits for R2.4") | `ARCHITECTURE.md` | 7b |
 | **The aging table for M6** (owner's OK, Dec 11) | state 635 | 12b |
 | Ratings below 20 and the slots' ceilings | `phase1-plan.md` 71 | 12 |
-| **The pitch-location pass** (never scheduled): where each type is aimed, the tunnel, and **Game Calling, which does nothing until then** (owner's choice, Dec 19) | 351, 361 | 4b2: the reach check first; one build if it passes (owner's OK, 475a). Game Calling waits for it |
+| **The pitch-location pass** (never scheduled): where each type is aimed, the tunnel, and **Game Calling, which does nothing until then** (owner's choice, Dec 19) | 351, 361 | 4b2: the reach check first; one build if it passes (owner's OK, 475a). Game Calling waits for it. **Where pitches go is built (4b5). Setting pitches up, the tunnel and Game Calling: after R** (owner's choice, Dec 25, 503c) |
 | Each pitch priced by its real shape in the Overall, efficiency included | `phase1-plan.md` 71 | R2.5c |
 | Knuckle curve, slurve and forkball as variants; the two-seamer's name (owner's choices, Dec 12 and 13) | `phase1-plan.md` 71 | after R's merge |
 | **A pitch adjusted into another type** (a slider turned into a sweeper): each type has its own hitter-response numbers in `TYPE`, so the result could jump when the label changes. Decide how the label is set from speed and movement, and that the response moves smoothly between types | 453 | 9 |

@@ -14449,3 +14449,10 @@ python3 tools/lib/audit/r24-04b21/score21.py v1
 
 **Decided** (owner's choice, Dec 25: "A."): inside what MLB's pitchers do, MLB's small effects; past it, hitters catch on to a pitch called over and over. *Claude's defaults:* where MLB's range ends is measured first (how often the same pitch comes 3, 4, 5 and more times in a row, by type and by hitter over a game), and the guard starts there and grows bit by bit, so there's no sudden jump. It holds for computer clubs too.
 
+### 503c. The mind games, in order (Dec 25, 2026, Korean time)
+**Owner's choices** (Dec 25: "Ok, I like it. Where in the plan does it go? Its a bit cluttered rn, dont rush things just bc i said so"), to the architect's proposal: three things, each needing the one before. (1) Hitters guess: step 10b. (2) Pitchers throw to a hitter's weak spot: new step **10c**, inside R. (3) Setting pitches up, the tunnel and Game Calling: **after R.** Nothing starts before its turn.
+
+*Read in the code:* the pitch is picked fresh each time (`pitchWeight`: count, side, runners, time through, liking, put-away); nothing reads the pitch before or the hitter's holes. *Known (499):* in MLB one SD more hole brings 3.0 % more pitches there (.3), ours +0.2 %, so 10c will be small. *Claude's default:* it goes before step 11 and R2.5, because it moves strikeouts and what holes cost; if its measuring finds next to nothing on results, it isn't built.
+
+**A one-page view of what's left** now opens `docs/overhaul/r24/map.md`, against the clutter.
+
