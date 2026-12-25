@@ -12977,4 +12977,4 @@ MLB 2024 to 2026, 718 hitter-seasons of 350 plate appearances or more, season av
 2. The trade is a change of swing (length, aim), with adjusting's unsteady spell and per-player fit, never points moved from one rating to the other: at MLB's prices nearly everyone would choose power.
 3. No "shorten up" dugout call: MLB shows no gain from it, and the pillars allow no per-pitch nudges.
 4. *Improved, kept for later:* clubs price Contact right, and the bargain is fit to a lineup or how it ages (12b looks at that); for prospects, "will the bat hold up against better pitching?" as a scouts' question, once minor-league data shows it.
-🚩 The owner's to decide: pinch hitters are parked until after the release (DESIGN.md section 2), and without them the first idea shows only in who starts.
+**Pinch hitters move up into M4b** (owner's choice, the same day: "Yup, move pinch hitting up to M4b"); they were parked until after the release. For M4b's plan check: computer clubs must pinch-hit too, and a hitter who comes off the bench does worse in MLB (to measure).

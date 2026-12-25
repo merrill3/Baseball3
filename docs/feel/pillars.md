@@ -54,7 +54,7 @@ The game is run like a real club: **the manager, the front office and the coache
 - **The win table** (owner's choice, Dec 12): one small fixed table of the chance to win from any inning, score, outs and runners, generated from the engine's own games (Claude's default: a tool writes it into `js/core/`, refreshed after calibration changes). Key Moments, the matchup strip's "high leverage", the game pivot's biggest swing and the "blown game" note all read it. M4a's first task.
 - **Pace by leverage** (owner's choice, Dec 12; later, when is not decided): a Settings option for Key Moments and the Exhibition: the broadcast speeds through low-leverage at-bats and slows to pitch by pitch when the game is tense (the win table).
 - **Exhibition** (owner's choice, the architect's pushback 2: Quick Game kept, as watch and manage): pick any two of the 30 teams and manage one game (1, 3 or 9 innings), no franchise needed: a friend's first ten minutes. It keeps Quick Game's extra-inning and mercy rules; no personal-bests page (nothing to grind).
-- **For M4b's plan check:** pinch hitters and intentional walks as dugout calls (parked after the release in DESIGN.md section 2); the per-pitch arsenal stats now include spin (milestone R).
+- **For M4b's plan check:** intentional walks as a dugout call (parked after the release in DESIGN.md section 2); **pinch hitters are in** (owner's choice, Dec 25, 2026); the per-pitch arsenal stats now include spin (milestone R).
 
 ## 7. Sim time
 - **The cap** (owner's choice, Dec 12): a season in Node under **90 s** (`tools/seasontest.js`), up from 60.
