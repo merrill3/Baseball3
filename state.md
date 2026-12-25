@@ -15057,4 +15057,5 @@ From Savant's positioning page, 2024 to 2026, about 540,000 plate appearances (`
 
 - **For it:** the gap is widest on the first pitch, where MLB's hitters do more damage and miss more (34.1 %, ours 29.8). That is what waiting for a pitch looks like: right, hit hard; wrong, miss (*judgment*).
 - **Against it:** after a fastball, where the surprise should be greatest, contact is right. And in MLB the rare curve is the *worst* one, as poor curves are thrown rarely; ours aren't. So part belongs to how much a pitcher throws what is good.
+(`r24arch/curveguess.py`)
 **Ruled** (Claude's defaults): step 7 doesn't force curves down to MLB's wOBA by itself; it may not push them lower. What is left is 10b's (hitters guess), with this table as its target, and step 6's for the rare, poor curve.
