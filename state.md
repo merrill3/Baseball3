@@ -13503,4 +13503,6 @@ The high-low kind should go with attack angle (steeper: worse up high on fastbal
 
 Places out: 39 (`p1` 36); soft flies, soft liners and soft grounders much nearer MLB. **Its loose games showed only +.006 homers;** seasons are the bigger sample.
 
+**Outfield depth** (the chat's own correction): `p2` brings the outfield in 4 ft from today's engine (`BALL.ofDeep` 15 to 11); `p1` had left it alone.
+
 **The architect's rulings, before any fresh season:** (1) `p2` is trimmed first, to an expected 1.14 to 1.165 homers and 4.40 to 4.50 runs; it is still the second setting, since nothing was played on fresh seeds. (2) **Flies pass here from .239** if MLB's directions by arithmetic bring them to .244 or more; the last gate goes to 4b15, as grounders' did (the chat's arithmetic: +.006). (3) If homers and flies can't both be met, homers and runs win. (4) The trimmed point is played on 104 to 106 first. **Kept as a habit:** the last setting of any step is tried on used seeds before fresh ones are spent.
