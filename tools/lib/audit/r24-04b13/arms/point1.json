@@ -1,0 +1,135 @@
+{
+ "SWING.missAt": {
+  "inside": -0.9622,
+  "outside": -0.6484,
+  "up": -0.5483,
+  "low": -0.3647,
+  "lowFast": 0.0,
+  "round": 2.5179
+ },
+ "TYPE.FF.reach": 1.1918,
+ "TYPE.SI.reach": 1.2474,
+ "TYPE.FC.reach": 1.1403,
+ "TYPE.SL.reach": 0.9172,
+ "TYPE.ST.reach": 1.0066,
+ "TYPE.CU.reach": 0.9999,
+ "TYPE.CH.reach": 0.9817,
+ "TYPE.FS.reach": 0.9455,
+ "TYPE.SI.chase": 1.999,
+ "TYPE.FC.chase": 3.383,
+ "SWING.noStrike": 1.0217,
+ "SWING.oneStrike": 0.9056,
+ "SWING.twoStrike": [
+  0.6955,
+  1
+ ],
+ "SWING.fairShare": {
+  "FF": 1.077,
+  "SI": 1.1503,
+  "FC": 1.0986,
+  "SL": 1.2084,
+  "ST": 1.0986,
+  "CU": 1.0866,
+  "CH": 1.2084,
+  "FS": 1.0986,
+  "two": 1.0,
+  "one": 1.0,
+  "off": 0.171
+ },
+ "TYPE.FC.lift": -6.46,
+ "TYPE.SL.lift": -5.56,
+ "TYPE.ST.lift": -3.69,
+ "TYPE.CU.lift": -6.8,
+ "TYPE.CH.lift": -11.34,
+ "TYPE.FS.lift": -12.89,
+ "SWING.meet": {
+  "at": -0.9385,
+  "height": 1.1792,
+  "rise": 0.0374
+ },
+ "TYPE.FF.lift": -4.21,
+ "TYPE.SI.lift": -14.13,
+ "SWING.heightLA": 5.54,
+ "SWING.attack": 14.85,
+ "SWING.depthLA": {
+  "at": [
+   10.0,
+   18.0,
+   24.0,
+   30.0,
+   36.0,
+   42.0,
+   52.0
+  ],
+  "deg": [
+   -19.98,
+   -8.42,
+   -11.85,
+   10.66,
+   1.71,
+   2.06,
+   -27.72
+  ]
+ },
+ "SWING.depthLoss": null,
+ "SWING.collision": 0.2275,
+ "SWING.depthBat": null,
+ "SWING.contactAll": 1.9,
+ "SWING.offCore": {
+  "share": 0.796,
+  "ref": 1.695
+ },
+ "SWING.early": {
+  "bar": 0.0,
+  "time": 0.0,
+  "from": 22.6
+ },
+ "SWING.rollOver": {
+  "from": 30.0,
+  "per": 0.0342,
+  "most": 0.5
+ },
+ "SWING.veloSd": 3.6,
+ "SWING.offUnder": 0.459,
+ "SWING.lateLoss": 0.6,
+ "SWING.speedCost": 0.046,
+ "BAT.launchK": 18.2638,
+ "SWING.launchCurve": 0.2134,
+ "SWING.launchCurveUnder": 0.1747,
+ "SWING.offLoss": 0.4763,
+ "SWING.offPow": 2.6191,
+ "SWING.bar.loss": 0.1479,
+ "SWING.bar.pow": 1.7293,
+ "SWING.launchPow": 3.7764,
+ "BALL.sample": 0.025,
+ "BALL.fieldHeight": 5,
+ "BALL.bounceUp": 0.33,
+ "BALL.grassOn": 0.67,
+ "BALL.rollDecel": 9.2,
+ "BALL.jumpReach": {
+  "reach": 10,
+  "from": 60
+ },
+ "BALL.spot": {
+  "of": 21,
+  "inf": 7.5
+ },
+ "BALL.ofDeep": 15,
+ "BALL.onRun": 0.0265,
+ "POS.P.0": 0.51,
+ "POS.P.2": 0.75,
+ "POS.C.0": 0.41,
+ "POS.C.2": 0.72,
+ "POS.LF.0": 0.45,
+ "POS.CF.0": 0.39,
+ "POS.RF.0": 0.45,
+ "POS.SS.0": 0.22,
+ "POS.SS.2": 0.67,
+ "POS.1B.0": 0.28,
+ "POS.1B.2": 0.65,
+ "POS.2B.0": 0.24,
+ "POS.2B.2": 0.6,
+ "POS.3B.0": 0.24,
+ "POS.3B.2": 0.75,
+ "BALL.dareBat3": 0.2
+}

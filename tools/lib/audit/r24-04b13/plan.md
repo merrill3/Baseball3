@@ -44,3 +44,22 @@ MLB's hits a ball are .321 with homers in, and MLB's own shares and rates must g
 | Doubles end no farther from MLB than today | 45 % |
 | One joint point meets every gate by arithmetic | 40 % |
 | It holds in play | 25 % |
+
+## Point 1, frozen before any season (arms/p1.json)
+
+The order: 4 seasons first (104 to 107); if nothing is badly off, 8 more (108 to 115). If something is, those 8 go to a second setting. Expected, from the arithmetic and 3,200 loose games beside `k4`'s own (loose games to seasons: `k4`'s shift):
+
+| line | expected | gate | I think |
+|---|---|---|---|
+| grounders, hits in 1,000 | 284 | 259 to 279 | **fails**: about 14 of the 15 is direction (pull, step 4b15) |
+| liners | 637 | 633 to 653 | holds, near the low edge |
+| flies | 234 | 244 to 264 | **fails**: our flies still sit too high (35 to 50 degrees) |
+| pop-ups | 2 | 4 or more | **fails**: ours go up the middle, MLB's to the sides |
+| choppers under -20 | 163 | 170 or less | holds |
+| BABIP | .289 | .287 to .295 | holds, low half |
+| doubles | 1.58 | 1.538 to 1.618 | holds |
+| triples | .146 | .117 to .157 | holds |
+| homers | 1.12 | 1.10 to 1.18 | holds |
+| runs | 4.40 | 4.35 to 4.55 | holds |
+| Range, Hands, Arm, Speed's worth | -11, -9, -7, -5 % of today's | a third | holds (measured on 26,000 balls) |
+| time of a game | about today's | 5 % | holds with speedlever.py (same games, ball for ball) |
