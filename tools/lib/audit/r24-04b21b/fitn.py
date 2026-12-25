@@ -23,7 +23,8 @@ def show(nm, s, p):
 if __name__ == '__main__':
     g = O['gm'] % 5; A, B = Part((g < 2)), Part(g >= 2); A.g0, B.g0 = A.grade(put(Z)), B.grade(put(Z)); print('types\' centres (mph under the fastball, rise, side), spread', dict(zip(T, C.tolist())), SD.tolist()); own = [NW[O['t'] == i].mean(0) for i in range(8)]; print('a type\'s own share of itself: ' + ' '.join('%s %.2f' % (T[i], own[i][i]) for i in range(8)))
     p0 = put(Z); print('check: misses by arithmetic %.2f, played %.2f' % (100 * B.prob(p0)[0].mean(), 100 * B.d['wh'].mean())); show('w2', B, p0); x0 = Z if len(sys.argv) < 3 else np.concatenate([json.load(open(sys.argv[2]))['by'][k] for k in FIT])
-    f = lambda x: np.concatenate([A.res(put(x)), .12 * HOLD * x / sc]); r = least_squares(f, x0, x_scale=sc, diff_step=1e-3, max_nfev=6); p = put(r.x); show('fitted, own swings', A, p); X = show('fitted, other games', B, p)
+    hm = np.ones(len(Z)); hm[:8] = float(os.environ.get('HOLDMID', 1))      # HOLDMID: how much harder the bat's middle is held at w2's
+    f = lambda x: np.concatenate([A.res(put(x)), .12 * HOLD * hm * x / sc]); r = least_squares(f, x0, x_scale=sc, diff_step=1e-3, max_nfev=6); p = put(r.x); show('fitted, own swings', A, p); X = show('fitted, other games', B, p)
     for k in FIT: print('  %-8s ' % k + ' '.join('%s %+.3f' % (T[i], v) for i, v in enumerate(p[k])))
     for lab, k in (('misses', 'T1'), ('fouls', 'T2'), ('side fouled', 'T3')): print(f'\nours less MLB, {lab}'); print(' ' * 13 + ' '.join('%11s' % b for b in BN)); [print('%-13s' % NAME[i] + ' '.join('%11.1f' % (X[k][i, j] if B.good[i, j] else np.nan) for j in range(8))) for i in range(8)]
     print('\nby place: misses fast, slow; fouls fast, slow'); [print('  %-22s %+5.1f %+5.1f  | %+5.1f %+5.1f' % (k, X['pm'][0][i], X['pm'][1][i], X['pf'][0][i], X['pf'][1][i])) for i, k in enumerate(PK)]

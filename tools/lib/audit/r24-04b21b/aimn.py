@@ -17,9 +17,9 @@ def resid(x):
     for k, w in MIN.items():
         if k == 'value': r += list(w * x[k] / .2); continue
         r += [w * (x[k][i] - R21[LINE[k] + t]['number']) / R21[LINE[k] + t]['allowed'] for i, t in enumerate(T)]
-    return np.array(r + [1.5 * (x['HR'][0] - 1.150) / .03, .8 * x['level'][0] / .3])
+    return np.array(r + [1.5 * (x['HR'][0] - 1.150) / .03, .8 * x['level'][0] / .3, 1.5 * max(0, x['grhit'][0] - .001) / .002, 1. * x['h95'][0] / .5, 1. * x['h110'][0] / .25, max(0, x['babip'][0] - .295) / .002])
 def play(sets):
-    f = f'{S}/{TAG}.json'; json.dump(sets, open(f, 'w')); [os.remove(q) for q in glob.glob(f'{S}/g/{TAG}-*')]; subprocess.run(f'BASE=tools/lib/audit/r24-04b22/arms/w2.json sh {HN}/run21b.sh {TAG} {f} {G} {LV}', shell=True, cwd=ROOT, check=True, stdout=subprocess.DEVNULL); d, pr, _ = load(TAG); return d, pr
+    f = f'{S}/{TAG}.sets.json'; assert os.path.abspath(f) != os.path.abspath(OUT); json.dump(sets, open(f, 'w')); [os.remove(q) for q in glob.glob(f'{S}/g/{TAG}-*')]; subprocess.run(f'BASE=tools/lib/audit/r24-04b22/arms/w2.json sh {HN}/run21b.sh {TAG} {f} {G} {LV}', shell=True, cwd=ROOT, check=True, stdout=subprocess.DEVNULL); d, pr, _ = load(TAG); return d, pr
 def show(x):
     for k, n in LINE.items(): print('  %-8s ' % k + ' '.join('%s %6.2f%s' % (t, x[k][i], '*' if abs(x[k][i] - (R21[n + t]['number'] if k != 'value' else 0)) > (R21[n + t]['allowed'] if k != 'value' else .25) else ' ') for i, t in enumerate(T)) + ('   mean %.3f' % abs(x[k]).mean() if k == 'value' else ''))
     print('  homers %.3f  BABIP %.4f  exit level %+.2f  95+ %+.2f  110+ %+.2f  grounders\' hits %+.4f  flies\' %+.4f' % tuple(float(x[k][0]) for k in ('HR', 'babip', 'level', 'h95', 'h110', 'grhit', 'flhit')), flush=True)
