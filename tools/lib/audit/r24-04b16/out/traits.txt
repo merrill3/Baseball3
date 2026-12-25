@@ -1,0 +1,23 @@
+1027 hitter-seasons, holes 5.02 raw spreads of the traits {'attack_angle': 3.38, 'bat_speed': 2.58, 'swing_length': 0.37, 'swing_path_tilt': 3.71, 'attack_direction': 4.25, 'zone top (tall)': 0.15, 'zone bottom': 0.08, 'left-handed': 0.5, 'switch': 0.31, 'chases': 5.97}
+
+points of misses for one SD of the trait, others held, by kind (kind 1: + = fast high worse, slow low better)
+kind 1: told by the traits together 21 %;  in SDs of the kind: attack_angle +0.07 (0.05), bat_speed -0.04 (0.05), swing_length +0.13 (0.05), swing_path_tilt -0.08 (0.05), attack_direction +0.47 (0.05), zone top (tall) -0.07 (0.09), zone bottom -0.05 (0.09), left-handed -0.02 (0.05), switch +0.03 (0.05), chases +0.15 (0.05)
+     attack_angle alone: 0 %     bat_speed alone: 0 %     swing_length alone: -0 %     swing_path_tilt alone: 0 %     attack_direction alone: 15 %     zone top (tall) alone: 0 %     zone bottom alone: 1 %     left-handed alone: -0 %     switch alone: -0 %     chases alone: 3 %
+kind 2: told by the traits together 12 %;  in SDs of the kind: attack_angle -0.09 (0.06), bat_speed +0.05 (0.06), swing_length -0.11 (0.06), swing_path_tilt -0.17 (0.06), attack_direction +0.11 (0.05), zone top (tall) +0.00 (0.11), zone bottom +0.10 (0.12), left-handed -0.10 (0.05), switch -0.14 (0.05), chases +0.06 (0.05)
+     attack_angle alone: 4 %     bat_speed alone: 0 %     swing_length alone: 0 %     swing_path_tilt alone: 3 %     attack_direction alone: 2 %     zone top (tall) alone: 1 %     zone bottom alone: 1 %     left-handed alone: 1 %     switch alone: 3 %     chases alone: 0 %
+
+all 12 cells: share of the holes told by every trait 19 %; by attack angle alone 1, bat speed 0, swing length 0, tilt 2, zone 1, side 1
+
+attack angle and the rest, points of misses a SD, others held, each cell: 
+                  fast high in  fast high out  fast mid in  fast mid out  fast low in  fast low out  slow high in  slow high out  slow mid in  slow mid out  slow low in  slow low out
+attack_angle               0.7            0.2          0.2           0.1         -0.6          -0.5           0.9           -0.3          0.4           0.1          0.1          -0.7
+bat_speed                 -0.7            0.3         -0.3           0.1         -0.0          -0.3          -0.8            0.7          0.4           0.1         -0.1           0.5
+swing_length               0.9            0.0          0.7           0.5          0.5           0.1           1.2           -0.2          0.0          -0.3         -0.3          -1.4
+swing_path_tilt           -1.9            0.5         -0.3           0.3          0.8          -0.1          -0.8            1.2          0.2           0.3          1.1          -0.1
+attack_direction           2.2            1.9          1.0           1.8         -0.8           0.4           2.2            1.4         -0.4          -0.2         -3.1          -2.6
+zone top (tall)           -0.3           -0.2         -0.1          -0.0          0.7           0.7          -1.5           -1.1         -0.4          -0.6          0.2           0.4
+zone bottom               -0.4           -0.6          0.1          -0.2         -0.6           0.1           0.9            0.8          0.5           0.6          0.1           0.3
+left-handed               -0.5           -0.1          0.3          -0.0          0.1           0.2           0.3            0.2          0.1          -0.1          0.6          -0.3
+switch                    -0.1            0.5         -0.1          -0.1          0.3          -0.1          -0.6            0.7          0.4          -0.1          0.3          -0.5
+chases                     0.5            0.8          0.4           0.8         -0.3          -0.1          -0.3           -0.6          0.6           0.1         -1.1          -0.8
+errors about [0.28 0.3  0.32 0.29 0.28 0.58 0.56 0.29 0.27 0.25]
