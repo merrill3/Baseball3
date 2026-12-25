@@ -15895,3 +15895,21 @@ Told from our own field for 100 fair balls: MLB's balls give 4.56, `e3`'s 4.03 (
 7. **Ball flight against Gemini's list** (61,414 MLB flies, 2024 to 2026): 100 mph at 28 degrees carries 384 ft, not 404; ours 381. 2025's balls went 2.7 ft less, 2026's the same as 2024's. Warm months +3, cold -2.5. No drag change.
 8. **Its bounce and roll model is for after R** (dirt, grass, turf). Worth keeping: speed kept off the first bounce .48 on grass, .52 on turf, .56 on dirt (Penn State, as it cites them; *not checked*), and air drag acting on a rolling ball too.
 9. **510's part 1a, which came after this ruling was written:** *checked on MLB 2025, 20 to 35 degrees: 79 % foul at 60 to 75 mph, 64 at 75 to 85, 31 at 85 to 92, 19 at 92 to 98, 13 at 98 and up.* MLB's fouls are glancing balls, met 2 in off (point 1's table: 83 of 100 foul there), and glancing balls are soft. Ours are partly good flies taken by a chance that doesn't look at how squarely the ball was met. Both findings are one fault, and 4b15e mends it at the root. **The tilt's turn is taken:** tilt by height (33.2 degrees at 2.25 ft, 7 a foot, spread 5.5), turn tan(tilt), 6 fitted numbers for 8.
+
+### 510b. The architect: the owner's pasted engine tried on MLB, and what it shows about our flight (Dec 25, 2026)
+*Measured only; nothing in `js/`. The paste (Gemini's, a whole pitch-to-pickup engine) was run outside the repository and isn't kept in it. Tools: `r24arch/carryspread.py`, `flightlaw.py`, `flightlaw.js`, results in `out/`.*
+**The paste:** its own checks pass 33 of 34 (one on sidespin fails, -2,949 rpm against its -1,500 to -200). They test it against numbers it was built on, so I sent 60,000 swings through it with MLB's tilts, bat speeds and misses. *My inputs are rough: six pitch types, normal spreads.*
+
+| Flies, 88 to 112 mph, 20 to 40 degrees | Paste | MLB 2025 |
+|---|---|---|
+| 100 mph at 28 degrees to center, ft | 402 | 382 |
+| Lost down the pull line; other line, ft | 40; 48 | 13; 26 |
+| A mile an hour, ft | 4.6 | 4.7 |
+| Launch of fair balls, mean | 6.9 | 13.1 |
+
+**Not taken as code:** flight 20 ft too long, sidespin about twice too strong at the lines, our engine is closer on both. Its flight alone needs a drag of about .36, not .278, to land on MLB.
+**Three things it led to, for the joint build's flight part (510a point 4):**
+1. **A mile an hour is worth too much because our drag falls too fast with speed** (`dragPow` .542) and our lift grows with speed squared. Refitted on 192 cells of MLB flies, today's law gives 5.2 ft a mph and misses by 7.1 ft; drag power .3 with lift power .5 (one new number) gives 4.7 and 6.7. MLB, same launch, 4.5 to 5.0 by side. So about .3 to .4.
+2. **The spread of like balls is the ball's own, and ours has the wrong shape.** MLB's 14.1 ft: park 3.4, the game 4.8 (ours 4.9, right), the ball 12.8. The ball's part grows with exit speed (11.3, 12.2, 13.6, 15.5 from 88 up by sixes) and toward the pull line (11 to 15). Ours, from backspin alone, is 12.2, 12.7, 12.1, 11.1 at 28 degrees: it *shrinks*. A draw on the ball's own drag grows with speed (`out/flightlaw.txt`, last line), so part of the spread belongs there.
+3. **MLB's pull gap carries 13 ft past center (393, 380), ours the same as center.** `BALL.bend` in the trial settings was not read here; check it with that in.
+**Kept for after R (dirt, grass, turf),** its surface numbers, unchecked: bounce kept .45 dirt, .41 turf, .35 infield grass, .33 outfield; friction .65, .72, .78, .80; rolling .12, .16, .22, .30.
