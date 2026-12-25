@@ -14427,3 +14427,5 @@ python3 tools/lib/audit/r24-04b21/score21.py v1
 
 **The architect's pick, not ruled yet:** gate the five percentiles, record the worst-met fifth (stop at +2.0), read exit speed with the side held. *Said plainly:* `v2` already passes that last one, so 4b22 would no longer make steep hitters' flies harder; it would mend the pop-ups, and 4b15 the rest. **It is this step's second stop caused by planning, so going on is the owner's call.** Asked; the session holds.
 
+**The owner said yes** (Dec 25: "Sure", to going ahead with the pop-up fix now and moving the two targets to the direction step). Ruled as picked above. The whole plan is rehearsed on `v2`'s stored seasons first (`map.md`'s rule); if the second setting fails on 104 to 106, the step stops and waits for 4b15.
+

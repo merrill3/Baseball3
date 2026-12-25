@@ -50,3 +50,8 @@
 1. **The tilt fades with the share of exit speed lost,** not with how far off centre the ball is met. It goes below zero only if MLB's worst-met tenth does; else it stops at zero. The result is also held to launch at the 10th, 50th and 90th in 100, which the lever isn't built on.
 2. **No extra exit speed for steep swings.** 95+ mph in the air is recorded (about +1.3 expected); the rest comes with pulled flies, in 4b15, whose gate it is (+1.9 to +3.5). Exit speed at 20 to 40 degrees stays a gate here.
 3. **A hidden launch trait,** from the player's id, growing with the exit speed lost; checked in the worst and best fifths.
+
+## After the second stop (502c; the owner's yes, Dec 25; these win over all above)
+1. **Launch gate:** the 10th, 25th, 50th, 75th and 90th in 100 a SD, each within .6 of MLB's (2.8, 2.6, 2.5, 2.5, 2.1), and the four better-met fifths. The worst-met fifth is recorded (stop at +2.0), 4b15's with the foul line.
+2. **Exit speed at 20 to 40 degrees** is read with the side of the field held: +.64 within .20. The raw number is 4b15's.
+3. **Rehearse every gate on stored seasons before building.** If the second setting fails on 104 to 106: stop, no patch.
