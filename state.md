@@ -15416,3 +15416,19 @@ The 4b18b session found the same mistake on its own, before 507b reached it, fro
 - **Why two answers:** Savant's plot isn't quite to scale. Steep flies to 300 ft give y 203.8, long ones 206 (`r24arch/homeplate3.py`). The gap moves a grounder by a degree at most, at the lines.
 - **Ruled** (Claude's default): **(126.0, 205.0), 2.375**, both seasons' own fit in that session. It replaces 507b's point. `r24arch/` is mended and 507b's four scripts rerun: every finding holds (second baseman 10.7 +- 1.0; gap for right-handers .120 to .066; early soft and firm grounders +35 and +43). First baseman against right-handers 32.1 +- .6.
 - **Doubles by line** are gated on the corrected MLB numbers, same 15 % width; the old ones were misreadings. **505's and 506's** directions are reread by the joint build before any target is set.
+
+### 507d. Hard balls at a fielder: what we lack is balls that are reached but not held (the architect, Dec 25, 2026)
+Gemini's suggestion (brought by the owner): split MLB's play descriptions by fielding error, throwing error and "deflected". Done on 2025, nobody on, with one split added: did the hit stay in the infield (`r24arch/atfielder.py`). It says no public count of bobbles or bad hops exists (*its claim, not checked*).
+
+| 100+ mph grounders, degrees from the nearest spot; per 100 balls | 0-1 | 1-2 | 2-3 | 3-4 | 4-6 | 6-8 | 8-10 |
+|---|---|---|---|---|---|---|---|
+| MLB: hits through to the outfield | 17.6 | 19.4 | 19.3 | 28.0 | 32.8 | 43.1 | 50.4 |
+| ours (`f3`, second baseman at 11, `onRun` .014) | 14.9 | 13.6 | 17.8 | 19.2 | 30.5 | 42.3 | 58.5 |
+| **MLB: hits knocked down or deflected** | **6.7** | **4.0** | **5.5** | **5.2** | **7.3** | **6.7** | **7.1** |
+| **ours: hits an infielder picks up** | **.5** | **.5** | **.8** | **1.6** | **1.6** | **2.3** | **1.4** |
+| MLB: errors | 1.9 | 2.7 | 1.1 | 2.5 | 1.5 | 1.4 | 1.4 |
+
+- **The missing part:** 4 to 6 in 100 hard balls are reached and not held, whatever the distance. Near a fielder that is about half of what we lack, and a cause, not a patch. Errors are only 1 to 3 in 100.
+- **Balls through** are 3 to 9 too few within 4 degrees and 8 too many at 8 to 10. Letting spots vary by 12 ft overshoots near a fielder (24 to 28), so if spots vary more, it is by less than that.
+- *Not separated:* a play knocked down and one simply beaten out by the runner; deflections off the pitcher.
+**Ruled** (Claude's default): 4b18b tries a chance to reach but not hold that grows with the ball's speed, sized to this table, **before** any wider spots.

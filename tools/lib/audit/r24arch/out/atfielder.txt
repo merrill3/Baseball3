@@ -1,0 +1,71 @@
+deflected plays in all: 576 of 30273 ; example: Matt Shaw singles on a ground ball to third baseman Max Muncy, deflected by pitcher Jack Dreyer.
+
+60-75 mph, per 100 balls; degrees from the nearest spot 0-1  1-2  2-3  3-4  4-6  6-8  8-10
+  balls                          454   420   465   476   899   841   583
+  out                           89.4  88.8  90.1  89.3  86.7  84.4  83.5
+  fielding error                 1.3   1.2   1.3   0.6   1.3   1.7   1.2
+  throwing error                 1.3   0.7   0.4   1.1   1.2   1.1   0.7
+  hit, deflected                 1.1   1.0   1.5   1.3   0.8   0.7   1.5
+  hit, stayed in the infield     6.6   7.6   5.6   7.1   8.9  10.3  10.3
+  hit, through                   0.2   0.7   1.1   0.6   1.1   1.8   2.7
+
+85-95 mph, per 100 balls; degrees from the nearest spot 0-1  1-2  2-3  3-4  4-6  6-8  8-10
+  balls                          742   703   705   708  1393  1179   829
+  out                           86.5  89.0  86.2  85.7  77.6  73.3  66.8
+  fielding error                 1.6   1.4   1.7   1.4   1.7   1.4   1.0
+  throwing error                 0.9   1.3   0.7   0.7   1.1   0.4   0.5
+  hit, deflected                 1.1   0.1   1.6   1.4   1.9   1.6   2.5
+  hit, stayed in the infield     4.0   2.4   2.8   3.7   3.4   3.6   5.9
+  hit, through                   5.8   5.7   7.0   7.2  14.2  19.8  23.3
+
+95-100 mph, per 100 balls; degrees from the nearest spot 0-1  1-2  2-3  3-4  4-6  6-8  8-10
+  balls                          468   496   433   444   849   838   575
+  out                           82.5  84.9  78.3  75.2  70.3  60.4  53.4
+  fielding error                 1.7   1.6   2.1   2.5   1.6   1.2   1.6
+  throwing error                 1.1   0.8   1.2   0.9   0.6   0.5   0.7
+  hit, deflected                 1.5   1.6   1.6   1.6   2.1   2.5   2.1
+  hit, stayed in the infield     1.7   1.8   2.5   4.1   2.8   4.1   5.2
+  hit, through                  11.5   9.3  14.5  15.8  22.5  31.4  37.0
+
+100-105 mph, per 100 balls; degrees from the nearest spot 0-1  1-2  2-3  3-4  4-6  6-8  8-10
+  balls                          480   469   433   431   818   879   621
+  out                           75.6  77.2  73.2  67.5  61.9  53.0  44.1
+  fielding error                 2.5   2.6   0.2   1.6   1.0   1.1   0.6
+  throwing error                 0.2   0.9   0.9   0.2   0.9   0.8   0.3
+  hit, deflected                 2.5   1.3   2.5   2.3   3.1   3.0   4.0
+  hit, stayed in the infield     3.8   3.0   4.4   2.6   3.7   4.3   3.5
+  hit, through                  15.4  15.1  18.7  25.8  29.6  37.8  47.3
+
+105-130 mph, per 100 balls; degrees from the nearest spot 0-1  1-2  2-3  3-4  4-6  6-8  8-10
+  balls                          293   313   307   298   545   572   415
+  out                           70.6  69.0  75.2  59.7  53.2  42.3  36.6
+  fielding error                 0.0   1.0   1.0   1.7   0.9   0.5   1.4
+  throwing error                 0.7   0.6   0.0   1.7   0.2   0.2   0.2
+  hit, deflected                 3.1   0.6   2.3   2.0   4.4   3.7   2.7
+  hit, stayed in the infield     4.4   2.9   1.3   3.7   3.7   2.1   3.9
+  hit, through                  21.2  25.9  20.2  31.2  37.6  51.2  54.9
+R 1B 70 out 48.6 fielding error 1.4 throwing error 1.4 hit, deflected 1.4 hit, stayed in the infield 2.9 hit, through 44.3
+R 2B 139 out 74.8 fielding error 0.7 throwing error 0.0 hit, deflected 1.4 hit, stayed in the infield 5.0 hit, through 18.0
+R 3B 248 out 70.6 fielding error 2.4 throwing error 0.4 hit, deflected 2.8 hit, stayed in the infield 5.6 hit, through 18.1
+R SS 450 out 77.3 fielding error 2.0 throwing error 1.6 hit, deflected 1.1 hit, stayed in the infield 4.9 hit, through 13.1
+L 1B 230 out 68.7 fielding error 2.2 throwing error 0.0 hit, deflected 3.0 hit, stayed in the infield 0.4 hit, through 25.7
+L 2B 237 out 82.3 fielding error 0.8 throwing error 0.0 hit, deflected 0.8 hit, stayed in the infield 3.0 hit, through 13.1
+L 3B 51 out 56.9 fielding error 2.0 throwing error 0.0 hit, deflected 0.0 hit, stayed in the infield 0.0 hit, through 41.2
+L SS 130 out 80.8 fielding error 1.5 throwing error 0.0 hit, deflected 3.8 hit, stayed in the infield 0.8 hit, through 13.1
+ours 100+, outcome codes by degrees
+0 1 395 {1: 69.1, 3: 13.9, 7: 1.5, 8: 12.7, 9: 2.8}
+1 2 391 {1: 71.4, 3: 13.3, 7: 1.3, 8: 10.5, 9: 3.6}
+2 3 359 {1: 64.3, 3: 13.4, 7: 3.6, 8: 15.6, 9: 3.1}
+3 4 365 {1: 68.5, 3: 9.0, 7: 1.6, 8: 16.7, 9: 4.1}
+4 6 773 {1: 58.6, 3: 7.1, 7: 2.2, 8: 25.7, 9: 5.7, 10: 0.6}
+6 8 747 {1: 50.5, 3: 3.2, 7: 1.7, 8: 34.4, 9: 9.8, 10: 0.4}
+8 10 585 {1: 35.7, 3: 3.1, 7: 1.4, 8: 42.1, 9: 17.3, 10: 0.5}
+
+hits per 100, 100+ mph: MLB (through, knocked down or deflected) | ours (through, infielder)
+0-1 MLB 17.6 6.7 | ours 14.9 0.5 | errors MLB 1.9
+1-2 MLB 19.4 4.0 | ours 13.6 0.5 | errors MLB 2.7
+2-3 MLB 19.3 5.5 | ours 17.8 0.8 | errors MLB 1.1
+3-4 MLB 28.0 5.2 | ours 19.2 1.6 | errors MLB 2.5
+4-6 MLB 32.8 7.3 | ours 30.5 1.6 | errors MLB 1.5
+6-8 MLB 43.1 6.7 | ours 42.3 2.3 | errors MLB 1.4
+8-10 MLB 50.4 7.1 | ours 58.5 1.4 | errors MLB 1.4
