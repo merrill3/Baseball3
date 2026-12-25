@@ -39,7 +39,7 @@ MS=np.array([11.3,12.2,13.6,15.5,11.6,11.1,11.7,13.5,15.4])
 def say(n,q,d,yr):
     e=d[d.y.isin(yr)]; c=cells(e); r=model(c,q)-c.dist.values; k=c.n; rms=lambda m:np.sqrt(np.average(r[m]**2,weights=k[m])); s=e.sample(min(len(e),25000),random_state=3); y=land(s.ev.values,s.la.values,s.pull.values,s.aa.values,q,s.out.values*q['hc']); a=at28(s,y); b=at28(s,s.dist.values)
     print('%-34s miss on cells %.1f; launch 10-19 %.1f, 19-28 %.1f, 28-40 %.1f, 40+ %.1f ft'%((n,rms(k>0))+tuple(rms((c.la>=u)&(c.la<v)) for u,v in((10,19),(19,28),(28,40),(40,50)))),'| 100 mph at 28, ours less MLB: '+' '.join('%+.1f (%+.2f)'%tuple(x) for x in a-b),'|',' '.join('%s %.4g'%x for x in q.items()),flush=True)
-A_=['drag','lift','W','u0','a','sdrag','dp','at','k']; B_=[x for x in A_ if x not in('dp','k')]; J=[('dp .3',B_,dict(lp=.5,dp=.3))]   # held as published: k .78 (side to back spin), a bend near 6.5 degrees (BW); FW, LW: more weight at 20 to 40 degrees, at the lines
+A_=['drag','lift','W','u0','a','sdrag','dp','at','k']; B_=[x for x in A_ if x not in('dp','k')]; J=[(f'dp {a}, outs at {h}',B_,dict(lp=.5,dp=a,hc=float(h))) for a,h in((.1,5),(0.,5))]+[('dp 0, lp .5, a mph weighed',B_,dict(lp=.5,dp=0.,hc=5.,b0=1)),('dp 0, lp 0',B_,dict(lp=0.,dp=0.,hc=5.))]   # caught.py: a caught ball's distance is where it was caught. Held as published: k .78 (side to back spin), a bend near 6.5 degrees (BW); FW, LW: more weight at 20 to 40 degrees, at the lines
 if 'START' in os.environ: J=[('as p3',[],{}),('today\'s powers',['drag','lift','W','u0','a','sdrag'],{})]+J
 if __name__=='__main__':
     d=data(); print(len(d),'balls'); out={}
