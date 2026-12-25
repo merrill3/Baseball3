@@ -16368,7 +16368,7 @@ MLB's own 48,000 balls in the air, for 100:
 - Double plays fell on 905 to 908 as in 514; nothing new there.
 
 ## For the port, once contact is refitted
-`port.diff` (`js/core/ball.js` only; it holds 514's two mends too), or `lever15port.py` then `lever06.py` on 512's copy; numbers in `arms/h2.json`. PORTLINE Game time 39 ms against 37 for `w1`.
+`port.diff` (`js/core/ball.js` only; it holds 514's two mends too), or `lever15port.py` then `lever06.py` on 512's copy; numbers in `arms/h2.json`. **Checked on season 901:** levers off, the copy plays `w1` ball for ball; the patch with `h2` plays `h2` ball for ball. Game time 39 ms against 37 for `w1`.
 
 ## Claude's defaults
 - **Scope-shaping: I kept the field honest and let doubles fail,** rather than slow the fielders until the total fits.
@@ -16381,6 +16381,6 @@ MLB's own 48,000 balls in the air, for 100:
 - Runners' extra bases with the slower pick-up; ratings' worth; the big test.
 - Fits and tosses share the same MLB years; only the flight was read on a year held out.
 
-**Checks:** TESTLINE The copy with `h2` on passes `gametest.js 300 7` and the ball, script and earned-run tests. The owner has nothing new to try: the game is unchanged.
+**Checks:** `test.js --jobs=2` all 359 passed, `gametest.js 1000 7` all checks passed, `boot-check.js` passed. The copy with `h2` on passes `gametest.js 300 7` and the ball, script and earned-run tests. The owner has nothing new to try: the game is unchanged.
 
 **Prompt for the next session (once you have ruled):** "Read `CLAUDE.md`, `state.md` 512, 514, 515 and the architect's ruling under it. On the copy with `tools/lib/audit/r24-04jb4/arms/h2.json` (`lever05.py`, then `lever06.py`), refit contact's launch and direction on the new flight so that `balls.py` gives MLB's hits on our balls; leave flight and field alone. Then 901 to 904 and the whole curves. Nothing in `js/`; push only to your branch."
