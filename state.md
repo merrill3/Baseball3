@@ -13290,3 +13290,30 @@ Step 4b13's chat checked 496f's hypothesis by arithmetic: a hitter's own slow sw
 - **The owner:** "don't trim anything, keep going. Anything we can run simultaneously with little to no deterioration? Be honest."
 - **Yes for steps that only measure MLB, no for anything that changes the engine:** those all move the same hits. Out now beside 4b13: **4b16, holes of one's own** (499). Next in line, one at a time: MLB's side of pulled grounders (4b15), the aging table (12b), and how a changed pitch is located for a while (before step 9).
 - **The one big test** (425 to 472, then 377 to 400; report 497) moves to after 4b14 and 4b15, since all of them move the same hits (Claude's default).
+
+## 499. Step 4b16, holes of one's own: DRAFT, the plan and the predictions (Dec 25, 2026; a cloud session on `claude/r24-04b16-1`)
+*Written before any number was read. Brief: `docs/overhaul/r24/04b16-holes.md`. Measure only. `js/` stays unchanged. All of the plan is Claude's default.*
+
+### 1. The plan
+1. **The data.** MLB 2021 to 2026 (caches v3 and v1) for misses, chases and damage. Swing traits only 2024 to 2026. Ours: today's engine, seeds 104 to 106. The same code reads both.
+2. **What the pitch says.** One model a season, no player in it: type, speed, break, place, count, hands. It gives each swing its chance of a miss; a player's *rest* is what happened less that. Players are kept out of the seasons' folds that score them.
+3. **The cells (12):** fastballs (four-seamers, sinkers, cutters) or slow pitches × high, middle, low (thirds of the hitter's own zone, open at the ends) × inside or outside half. A second grid checks speed: fastballs 95 and up, fastballs under 95, breaking, off-speed × the three heights. Chases: fastballs or slow × over, under, inside, outside the zone. Damage: worth of the ball by exit speed and launch, one MLB table for both sides, on the 12 cells.
+4. **Skill and hole.** Skill: the hitter's rest over all cells at the league's shares. Each cell may lean on skill by its own amount. *The hole* is what is left in the cell. So a cell where every weak hitter suffers more is not called a hole.
+5. **The noise is taken out** by never squaring a number with itself: a player's games are split in two halves, and only products of one half with the other are used. A year apart: products of one season with the next. Errors by drawing players again. Hitters of 400 swings or more in a season, pitchers of 400 or more.
+6. **The stop rule, fixed now:** *size* = the typical spread (SD) of the hole over the 12 cells, weighted by the league's swings, in points of misses. *Steady* = the holes' products a year apart over their products inside a season. Size under 1.0 or steady under 0.30 on misses: stop, nothing proposed. Chases and damage are read the same way, but misses decide.
+7. **How many kinds:** the main directions of the noise-free holes, and how much of the holes of players not used to find them each one carries.
+8. **Worth:** does a hitter see more pitches in the hole than those pitchers throw to others (hole from the other half)? Then hitter's hole × pitcher's strength in the same cell, on games not used to find either: 1 for each and 0 for the product means they just add up.
+9. **Ours the same way,** then which numbers make it one thing, by the players' ratings and by arithmetic on `expect()` in `pitch.js`. No engine is changed or played with other numbers.
+
+### 2. Predictions
+| | MLB | Ours |
+|---|---|---|
+| Hitters' holes, size (points of misses) | 3.5 (2.5 to 5) | 1.5 |
+| Steady a year apart | 0.75 | 0.8 |
+| Middle with low slow pitches, noise out (raw +0.43 / +0.74) | +0.65 | +0.92 |
+| Kinds that carry 70 % | 2: high against low, fastballs against slow | 1: slow pitches (Vision) |
+| Pitchers' holes, size | 2.5 | 1.0 |
+| A hitter sees more pitches in the hole | yes, small: under 1 point of share a SD | no |
+| Hole × strength beyond adding up | none found | none |
+
+The high-low kind should go with attack angle (steeper: worse up high on fastballs is what 496c hints, +0.81 against +0.40). *If the size is mostly the uppercut's, 4b14 gives it and nothing else is needed.* I expect it to explain under a third.
