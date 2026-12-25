@@ -1,0 +1,30 @@
+1009 hitter seasons, one SD 3.44 degrees
+
+a SD of angle, bat held               MLB shows    turned by fifth      share          left over  turned by the whole shape
+exit speed at 20 to 40          +0.87 (0.08)         0.68 (0.01)       78 %      +0.19 (0.08)             0.46 = 53 %
+under 0                         -1.23 (0.08)        -1.19 (0.00)       96 %      -0.05 (0.08)            -1.18 = 95 %
+at 50 on                        +1.62 (0.11)         0.76 (0.02)       47 %      +0.86 (0.11)             0.99 = 61 %
+95+ mph at 8 to 40, points      +2.62 (0.26)         1.57 (0.01)       60 %      +1.04 (0.26)             1.29 = 49 %
+balls under 0, points           -3.20 (0.21)        -3.22 (0.09)      101 %      +0.02 (0.23)            -3.09 = 96 %
+balls at 50 on, points          +1.16 (0.14)         1.14 (0.05)       99 %      +0.02 (0.15)             0.78 = 67 %
+launch                          +2.43 (0.16)         2.43 (0.10)      100 %      -0.00 (0.19)             2.43 = 100 %
+
+The same with one tilt for every ball (the mean, 2.43 degrees):
+   exit speed at 20 to 40         +0.60
+   under 0                        -0.99
+   at 50 on                       +0.51
+   95+ mph at 8 to 40, points     +1.49
+   balls under 0, points          -3.84
+   balls at 50 on, points         +1.59
+   launch                         +2.43
+
+How well steep hitters meet the ball, bat held: share of the most exit speed  +0.19 (0.06) points; the same at 20 to 40 degrees  +0.88 (0.08); bat speed itself on balls at 20 to 40  -0.12 (0.02) mph; contact out front  +0.44 (0.15) inches, in the air  +0.06 (0.15)
+year apart: exit speed at 20 to 40  +1.07 (0.18); share of the most  +0.50 (0.09)
+
+By place: exit speed at 20 to 40, MLB shows | turned by that place's own fifths
+   fast high     +1.14 (0.15) | +0.77
+   fast middle   +0.82 (0.13) | +0.68
+   fast low      +0.80 (0.14) | +0.91
+   slow high     +0.83 (0.20) | +0.48
+   slow middle   +0.57 (0.13) | +0.57
+   slow low      +0.75 (0.13) | +0.78

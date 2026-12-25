@@ -33,3 +33,12 @@
 | Doubles go up a little (0 to +.03 a team-game) | 50 % |
 | 104 to 106: every gate holds on the first setting, doubles aside | 25 % |
 | 489 to 496: every gate holds, doubles aside | 25 % |
+
+## 3. The cause tested on MLB, and the reach check (before any lever is built or any season of a new point): the brief's lever can't do it; two small ones can
+*MLB: measured. Ours: arithmetic on `v2`'s 347,000 recorded balls of 104 to 106. Tables: `out/mlb-cause.txt`, `mlb-share.txt`, `mlb-left.txt`, `ours-v2.txt`, `reach.txt`, `own-launch.txt`.*
+- **The pattern is real:** launch a SD rises from the worst-met fifth to the best in all six places, in each season, and for the same hitter a year apart (+0.4, 0.2, 2.4, 2.6, 3.7). On low slow pitches the worst fifth goes the other way (-2.1, .4).
+- **How much of the harder contact is only which balls go there:** at 20 to 40 degrees 53 to 78 % (two ways of turning the balls), 95+ mph in the air 49 to 60 %, grounders 95 %. **Something is left over.** Of the 95+ part, holding the side of the field takes 1.0 of 2.6 points: steep hitters pull their flies, and pulled flies are hit harder.
+- **The brief's lever is wrong in one word: "off-centre".** Our worst-met fifth is no more off centre than the next (.64 and .60 of the core); it is badly met along the bat (22 % of the exit speed lost there, 9 % in the next). So a fade by the off-centre share, at any size, leaves 5 or more of 9 gates out, and makes contact in the air SOFTER (+.64 to +.37).
+- **A fade by all the exit speed the ball lost does it,** still one number: launch + `pathLA` x path x (1 - fade x share lost), `pathLA` 3.5, fade 3.5. Everything lands in its gate except 95+ in the air (+1.3, gate +1.9).
+- **What is left is MLB's own small gain:** a SD steeper, bat speed held, is met .19 (.06) points of the most better (the same hitter a year apart .50). `SWING.pathEv` .0022 (that size) brings 95+ in the air to +2.1 and exit speed at 20 to 40 to +.95. Not known: why.
+- **The spread between hitters' launch** falls from 4.49 to 3.16 degrees (MLB 4.25), 26 % short: a hidden trait is needed (step 3).

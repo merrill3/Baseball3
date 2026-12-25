@@ -1,0 +1,50 @@
+                                   f1      f2      f3      f4      f5      lm     neg     pop   evair   evlow   evpop  h95air
+MLB                              0.72    1.85    2.75    3.31    3.49    2.50   -3.33    1.15    0.95   -1.30    1.61    2.69
+the brief's fade, by the off-centre share
+tilt 3.2, fade 0.0               4.98    4.47    3.96    3.60    3.37    4.07   -4.97    2.54    0.64   -0.90    0.69    1.33
+      out: f1, f2, f3, neg, pop, evair, h95air
+tilt 3.6, fade 1.0               3.10    2.74    2.68    2.74    3.04    2.86   -4.37    1.11    0.37   -0.81    0.36    0.51
+      out: f1, f2, neg, evair, h95air
+tilt 4.0, fade 1.3               2.49    2.19    2.32    2.58    3.11    2.54   -4.38    0.63    0.31   -0.86    0.24    0.31
+      out: f1, f4, neg, pop, evair, h95air
+tilt 4.4, fade 1.6               1.72    1.50    1.86    2.33    3.14    2.11   -4.31    0.05    0.22   -0.89    0.13    0.04
+      out: f1, f3, f4, neg, pop, evair, h95air
+tilt 4.8, fade 2.0               0.50    0.38    1.06    1.84    3.02    1.36   -4.03   -0.82    0.08   -0.89   -0.06   -0.45
+      out: f2, f3, f4, pop, evair, h95air
+
+by all the exit speed lost
+tilt 3.2, fade 3.0               1.46    2.60    2.81    2.98    3.18    2.61   -3.59    1.38    0.68   -1.10    0.99    1.17
+      out: f1, f2, evair, h95air
+tilt 3.5, fade 3.5               0.79    2.38    2.79    3.11    3.43    2.50   -3.57    1.25    0.75   -1.28    1.18    1.30
+      out: h95air
+tilt 3.6, fade 3.6               0.63    2.34    2.80    3.16    3.51    2.49   -3.60    1.23    0.78   -1.33    1.22    1.35
+      out: h95air
+tilt 3.8, fade 3.8               0.28    2.25    2.82    3.27    3.68    2.47   -3.62    1.18    0.79   -1.44    1.30    1.43
+      out: h95air
+
+the same, and .1 to .3 % more exit speed a SD (MLB: .19 points of the most, bat speed held)
+tilt 3.5, fade 3.5, +0.10 %      0.79    2.39    2.79    3.11    3.43    2.50   -3.58    1.25    0.84   -1.19    1.26    1.70
+      out: h95air
+tilt 3.5, fade 3.5, +0.22 %      0.79    2.39    2.79    3.11    3.43    2.51   -3.58    1.25    0.95   -1.10    1.36    2.14
+      out: none
+tilt 3.6, fade 3.6, +0.22 %      0.63    2.35    2.81    3.17    3.51    2.50   -3.60    1.23    0.97   -1.15    1.39    2.18
+      out: none
+tilt 3.4, fade 3.6, +0.22 %      0.70    2.29    2.69    3.01    3.33    2.41   -3.46    1.19    0.93   -1.07    1.34    2.09
+      out: none
+tilt 3.5, fade 3.5, +0.30 %      0.79    2.39    2.79    3.11    3.43    2.51   -3.58    1.26    1.02   -1.03    1.42    2.43
+      out: none
+
+Through our own field, by arithmetic (a table by exit speed and launch; direction not moved):
+  v2                   homers a 100 balls a SD +0.79 (MLB +1.05), a team-game +0.188; hits in 1,000 balls -4.9; doubles a team-game a SD +0.006; value a ball a SD +0.0050 | league, less v2: homers +0.000, hits in 1,000 +0.00, doubles +0.000, launch +0.00 | under 0 29.1 %, 50 on 10.5 %
+  fade only            homers a 100 balls a SD +0.78 (MLB +1.05), a team-game +0.186; hits in 1,000 balls -2.7; doubles a team-game a SD +0.010; value a ball a SD +0.0068 | league, less v2: homers +0.002, hits in 1,000 +0.61, doubles +0.002, launch -0.02 | under 0 29.1 %, 50 on 10.3 %
+  fade and exit speed  homers a 100 balls a SD +0.93 (MLB +1.05), a team-game +0.221; hits in 1,000 balls -1.2; doubles a team-game a SD +0.024; value a ball a SD +0.0101 | league, less v2: homers +0.010, hits in 1,000 +0.74, doubles +0.002, launch -0.00 | under 0 29.1 %, 50 on 10.3 %
+  what the levers add to a SD, in runs a team-game (value a ball x balls / 1.2): fade only +0.036, fade and exit speed +0.101
+
+How far apart hitters' own mean launch is, chance out (as seen), hitters of 150 balls: MLB 4.25 (4.58)
+   v2                     4.49 (4.79)
+   fade only              3.16 (3.57)
+   fade and exit speed    3.16 (3.57)
+   MLB by split halves: 4.24
+   MLB 2024 4.25
+   MLB 2025 4.22
+   MLB 2026 4.28
