@@ -1,4 +1,4 @@
-# Where along the plate does Savant read plate_x and plate_z, by year: each pitch flown from its own start, speeds and pulls to every depth (state.md 509f).   python3 -I plateplane.py
+# Where along the plate does Savant read plate_x and plate_z, by year: each pitch flown from its own start, speeds and pulls to every depth (state.md 509e).   python3 -I plateplane.py
 import pandas as pd,numpy as np,glob; W='pitch_type plate_x plate_z release_pos_x release_pos_z release_extension vx0 vy0 vz0 ax ay az vaa sz_top sz_bot'.split()
 for Y in range(2024,2027):
     f=sorted(glob.glob('/root/b3-audit/ruled/pitches-%d-0[5-6]*'%Y))

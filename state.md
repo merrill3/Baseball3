@@ -15739,3 +15739,15 @@ It is about 1.15 x tan(tilt) in every band, so one slope for all swings is wrong
 3. **Jams from break toward the hands as the one cause: a small part.** Exit speed left over by type and place, average size: 2.27 mph with nothing, 1.12 by place alone, .97 by place and break, .20 by place and type (2026: 2.22, 1.30, 1.13, .19). It mends sinkers and four-seamers. Cutters (-1.2) and curves (+1.3 to +1.6) need another cause. So 4b20 can't lean on break alone; 509b's table by type and side stays its target.
 4. **Its warning on 2026's pitch places is right, and we have it already** (501, 501a). Checked again on the files we read: all three years sit at the plate's front to .03 in. A curve falls 1.4 in between the two planes.
 5. **Not taken: its list of eight groups of fits.** It needs horizontal bat angle and the place along the barrel, which MLB doesn't publish, and gives more numbers to tune than the rules above. *Not checked:* the vision study (PMC11843826).
+
+### 509f. Gemini on why homers are short, before report 510 (Dec 25, 2026)
+*4b15d's early word: direction is right on `e2`, but homers read 1.025 a team-game.* Gemini's idea: in MLB the bat's rise, its direction and exit speed move together, ours don't, so our flies go under the ball to center. **MLB's half is confirmed** (`r24arch/hrbuckets.py`, 2025 / 2026, fair balls at 20 to 35 degrees):
+
+| | Share % | Mean mph | 90th | Homers for 100 | Bat's rise | Bat's direction to pull |
+|---|---|---|---|---|---|---|
+| Pull past 15 | 32.3 / 33.1 | 94.9 / 94.1 | 108.0 / 107.2 | 38.8 / 37.6 | 14.7 / 14.6 | 10.4 / 10.5 |
+| Center | 39.4 / 39.0 | 92.9 / 91.9 | 105.7 / 104.8 | 11.0 / 10.3 | 9.5 / 9.2 | .1 / .0 |
+| Other side | 28.3 / 27.9 | 89.4 / 88.7 | 101.9 / 101.2 | 7.7 / 7.5 | 3.9 / 3.8 | -9.6 / -9.6 |
+
+98+ mph at that launch gone foul: 12.7 / 13.1 %. **Our half isn't shown yet, and I doubt it:** in 4b15d's model rise (.81 degrees) and direction (1.15) both grow with each inch out front, and its arithmetic puts the shortage on launch alone (homers 4.1 for 100 fair balls; 4.45 to 4.5 with launch on MLB's shares, exit speed and direction costing nothing). The same table from its own played balls was asked for in report 510. If pulled flies turn out too few or too soft, its reading wins and this is the next thing mended.
+**Its two remarks on 509d are fair.** The 3D collision had to use the bat's travel in place of its facing, which MLB doesn't publish. And blur does flatten the along-the-bat curve (509d said so).

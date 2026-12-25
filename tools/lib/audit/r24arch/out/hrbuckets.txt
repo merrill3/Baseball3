@@ -1,0 +1,14 @@
+2025 98+ mph at 20 to 35: gone foul 12.7 % of 11995
+            share %   mph  mph 90th  homers %  share of homers %  bat rise  bat direction to pull  bat speed
+b                                                                                                           
+other side     28.3  89.4     101.9       7.7               11.4       3.9                   -9.6       70.2
+center         39.4  92.9     105.7      11.0               22.7       9.5                    0.1       72.0
+pull           32.3  94.9     108.0      38.8               65.9      14.7                   10.4       73.1
+  bat rise with direction to pull, every ball hit at this launch: -0.66
+2026 98+ mph at 20 to 35: gone foul 13.1 % of 11082
+            share %   mph  mph 90th  homers %  share of homers %  bat rise  bat direction to pull  bat speed
+b                                                                                                           
+other side     27.9  88.7     101.2       7.5               11.3       3.8                   -9.6       70.3
+center         39.0  91.9     104.8      10.3               21.7       9.2                    0.0       72.1
+pull           33.1  94.1     107.2      37.6               67.1      14.6                   10.5       73.2
+  bat rise with direction to pull, every ball hit at this launch: -0.65
