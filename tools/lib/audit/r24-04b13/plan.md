@@ -104,3 +104,7 @@ The architect played p2 beside p1 on 104 to 106 (used seeds): homers +.031, runs
 - Expected beside p2: homers -.035, runs -.08, flies -.004, BABIP -.001. **In play: homers 1.155, runs 4.49, flies .241, pop-ups .005, grounders .282, liners .638, BABIP .2905, doubles 1.58, triples .13.**
 - Ruled at the same time: flies pass here at .239 or more if MLB's directions, put in by arithmetic, bring them to .244 or more.
 - First on 104 to 106, paired with point 1. Those seeds are used, so nothing fresh is spent.
+
+**The trim, tried on 104 to 106** (three used seasons, beside point 1 on the same seeds): homers 1.159, runs 4.43, pop-ups .0058, grounders .281, liners .638, flies .239, BABIP .2894. **Out: doubles 1.523 and triples .114,** and by type curves' value (-.42) and homers (3.67), splitters' launch (7.83), sliders' ground balls (41.27). Quicker reads cost more doubles than I had priced, and the curves went down too far.
+
+**`arms/p2c.json`, the trim put right, not played.** Outfielders 9 ft on the lever (15 today), reads back to p2's, third-base dare .18, curves -7.33, splitters -13.6 (the ruling allows -13.7). Priced by toss on p2b's own balls. Expected: doubles 1.58, triples .13, homers 1.16, runs 4.48, flies .2405, liners .639, pop-ups .0055, grounders .281, BABIP .290.
