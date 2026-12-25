@@ -13282,3 +13282,6 @@ Step 4b13's chat split each gap between MLB's hits and ours into the balls and t
   - **Homer hitters are too alike:** spread 1.13 points, MLB 1.40; the best 1 % at 6.0 %, MLB 7.3. Step 12 (stars).
   - **Pitchers' walks too far apart:** spread 2.60 points, MLB 1.89; the worst at 15.3 %, MLB 11.9 (350 batters or more; clubs may also keep a wild pitcher longer than MLB's do).
   - **Fastballs too slow, a plain average:** four-seamers 93.4 mph, MLB 94.3 in 2024 and 94.8 in 2026. Missed until now.
+
+### 496g. The slow swings aren't the main cause (Dec 25, 2026, Korean time)
+Step 4b13's chat checked 496f's hypothesis by arithmetic: a hitter's own slow swings explain 27 % of the missing soft flies (20 to 35 degrees, under 75 mph) and 1 % of those at 75 to 88. The main cause is the launch, too wide (37 % too many balls of 88 mph and up under -20 degrees, 44 % too many over 50). So it goes on to the launch, as ruled in 496e. **The field is ready on MLB's own balls** (every class within .009 of MLB's hits) and gives BABIP .278 on `k4`'s balls, so it waits for them. The spread of a hitter's own swings stays on the map, for the full gap scan.
