@@ -1,0 +1,8 @@
+tossed grounders, infielders moved at random by so many feet each way: hits in 1,000 at 100+ mph by degrees from the nearest spot [0, 2, 4, 6, 8, 10, 40] | all 100+, 60 to 75, all grounders, dead centre
+MLB     344   367   431   488   537   639 | 455 112 266 456
+V7.5     149   191   305   485   600   793 | 385 207 266 195
+V12      253   295   363   462   529   706 | 412 242 302 228
+V16      334   364   415   469   504   640 | 440 273 341 276
+V20      428   418   458   510   496   586 | 475 306 381 328
+collision: launch above the bat's path [ 3.8  7.7 15.2 22.3] backspin rpm [1133. 2258. 4447. 6501.] rpm a degree of launch [296. 295. 293. 291.]
+a 2300 rpm fastball keeps 5/7... of its spin against it: zero backspin at about 2.2 degrees above the path

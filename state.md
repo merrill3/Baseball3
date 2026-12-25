@@ -15180,12 +15180,12 @@ Logged in `docs/gameplay/adjusting.md`, last part, with swing length measured (`
 ### 1. Verdict
 - **The owner's question** ("Im pretty sure no ball curving is the reason we lack double and triples down the line"): **partly right.** Of the 18.5 doubles in 1,000 balls the two lines lack, the bend with real lines gives back 7.6 (41 %) and the outfielders' spots alone 15.5 (84 %). Together they overshoot (27.4; 21.6 with the infield moved too). For triples the bend helps a little and the spots cost some; neither mends them.
 - **One cause works.** Spin taken from the contact (how far under or over the ball, and the direction) replaces five numbers (`liftFull`, `sliceLift`, `hookLift`, `hookFrom`, `hookTo`) with four, and halves the carry error by direction on a season it never saw (7.7 to 3.8 ft). The bend was not fitted and comes out at 6.0 degrees (published 6 to 7).
-- **But contact is the smaller part of why like balls land apart.** It explains the averages. Of the spread on hard liners it explains 8 to 17 % of the variance, so the random part can't shrink to a remnant. **The owner should know this:** the choice was contact plus a *small* random part.
+- **But contact is the smaller part of why like balls land apart.** It explains the averages. Of the spread on hard liners it explains 8 to 17 % of the variance, so what is left is large. **How much of that is luck is open:** a tracking error of 1 degree in launch would by itself make 16 to 18 ft of it (part 5), and I don't know Savant's error.
 - **With all of it in (`f3`, four loose leagues) the three guards hold:** strikeouts -.295 (limit .3, so barely), homers 1.152, hits on grounders .2727. Doubles by line are 27.1, 31.3, 10.0 (MLB 24.8, 27.4, 9.0; `r11` 16.0, 43.2, 3.0).
 
 ### 2. What failed or doesn't fit
 1. **Doubles 1.78 (top 1.6415) and triples .101 (floor .1225).** The extra doubles are nearly all grounders: ours are picked up 20 to 75 ft deeper than MLB's in the gaps and on the pull line (part 6).
-2. **MLB's infield spots expose our infielders.** Hard grounders (100+ mph) fall for hits .376 to .381 (MLB .455, `r11` .417), soft ones too often (under 60 mph .284, MLB .210; 60 to 75: .201, .113). One reach number can't mend both: starting infielders .1 s later brings the hard ones to .438 but all grounders to .307. This sharpens what I wrote you earlier ("infield reach as a number"): it takes two, one for hard balls and one for charging soft ones.
+2. **MLB's infield spots expose our infielders.** Hard grounders (100+ mph) fall for hits .376 to .381 (MLB .455, `r11` .417), soft ones too often (under 60 mph .284, MLB .210; 60 to 75: .201, .113). One number can't mend both (part 6c): starting infielders .1 s later brings the hard ones to .438 but all grounders to .307. This sharpens what I wrote you earlier ("infield reach as a number"): it takes two, one for how sure they are on hard balls and one for charging soft ones.
 3. **Homers come too steeply by exit speed.** At 95 to 98 mph 5.0 % of balls of 20 to 40 degrees leave (MLB 8.7), at 107+ 91 (81.6). Our flies are too alike: MLB's own balls through our fences need about 16 to 20 ft of random carry to look like MLB's (`out/flies.txt`). Contact gives 3 ft of it. Parks, wind and tracking error are in that figure and I can't split them.
 4. **Hard flies to the other line still leave too often:** 37 % (MLB 20.5; `r11` 45.6).
 5. **Sinkers' homers don't move** (2.79 in 100; MLB 3.13; `r11` 2.80, by this reader). The slice isn't their cause.
@@ -15245,6 +15245,9 @@ Homers weren't used in the fit. The slice (part 5 of the brief) is in `out/slice
 | ours, contact and a random 3.5 degrees | 16.7 | 23.0 | 23.8 | 15.0 | 5.8 |
 
 I set the random part at 3 degrees, below what would fill the gap, to leave room for weather and tracking error (*judgment*). Savant's bat readings have their own error, so contact's true share is somewhat larger than 8 to 17 %.
+**What tracking error could be** (`ratio18.py`; the sizes of the errors are my assumptions): 1 mph of exit speed gives 2 to 6 ft, 1 degree of launch 16 to 18 ft at 5 to 20 degrees (9 at 20 to 25, 3 above), 3 degrees of attack angle 5 to 8. All three: 18, 20, 18, 12, 6 ft in the table's five columns, against 19, 23, 23, 16, 13 left. So on low liners anything from a little to most of what is left may be error; on flies most of it isn't.
+**The ratio .78 is a guess:** I found no published source (two pages read; one more is closed to this session). 20 % either way it bends 4.6 or 7.3 degrees instead of 6.0, with the same error (3.8 ft), so MLB's carry can't choose.
+**Beside 506g's plain collision** (short check, arithmetic): it puts zero backspin about 2 degrees above the bat's path for a fastball; the fit says 3.7. It gives the bat's path a full weight where the fit gives .44, and nearly equal side and back ratios where I use .78. Its size can't be compared without a spin-to-lift table. Close on where, open on how much: 4b15c's.
 **The first hop:** not tested. Curving stops at the first bounce, and spin doesn't change the hop.
 **In our engine** the bat's path is launch less the off-centre part. By launch its mean is near Savant's (8.6 and 8.6 at 15 to 25 degrees; 11.7 and 10.0 at 25 to 35) but it varies more (10.4 against 7.4), so its weight is .32 there, not .44.
 
@@ -15271,9 +15274,30 @@ Hits on grounders of 85+ mph, median feet from home where the outfield picks the
 | `f3` | 528 | 221 | 81 | **210** | 443 | 267 | 103 | 189 | **210** |
 
 - 9 to 15 degrees to the pull side comes right (267 against 297). Dead centre, right before, now falls for a hit half as often as it should.
-- **Our holes and walls are both too sharp:** too few hits where a fielder stands, too many between. MLB's infielders don't stand at one average spot; they move by hitter and by runners. That would smooth it (*hypothesis, not run*), so shading by hitter and the runners' table may be part of the infield's mend, not an extra on top.
+- **Our holes and walls are both too sharp:** too few hits where a fielder stands, too many between. MLB's infielders don't stand at one average spot; they move by hitter and by runners. That would smooth it (*hypothesis, not run*), so shading by hitter and the runners' table may be part of the infield's mend (part 6c sizes it).
 - Slow ones (60 to 75 mph) go wrong with the deeper third baseman and the slower grass together; I didn't split the two.
 - 506h's rule for who covers first isn't in `f3`. It should bring some of the slow ones back.
+
+### 6c. What is wrong with the infield's reach (the architect's split; `reach18.py`, `out/reach.txt`)
+Hits on 1,000 grounders at 100+ mph, by degrees from the nearest infielder's average spot (506b, by batter's side):
+
+| | 0 to 2 | 2 to 4 | 4 to 6 | 6 to 8 | 8 to 10 | 10+ | All | 60 to 75 mph, all |
+|---|---|---|---|---|---|---|---|---|
+| MLB | 344 | 367 | 431 | 488 | 537 | 639 | 455 | 112 |
+| `r11` | 224 | 299 | 407 | 505 | 570 | 664 | 417 | 117 |
+| `f3` | 145 | 209 | 333 | 492 | 617 | 762 | 379 | 210 |
+| *tossed, spots varying by 7.5 ft (today)* | 149 | 191 | 305 | 485 | 600 | 793 | 385 | 207 |
+| *12 ft* | 253 | 295 | 363 | 462 | 529 | 706 | 412 | 242 |
+| ***16 ft*** | **334** | **364** | **415** | **469** | **504** | **640** | **440** | **273** |
+
+- **On hard balls it isn't range and isn't the first step: ours are too sure.** Hit at a fielder they are nearly always outs, in a hole nearly always hits. A later start raises every column; MLB is higher near the fielder and *lower* far from him.
+- **One number would mend the hard ones:** spots that vary by 16 ft each way in place of 7.5 (`BALL.spot.inf`). But MLB's vary only 1 to 2 degrees by hitter (3 to 5 ft), so 16 ft would stand in for something else too: balls mishandled or deflected, bad hops, a first step the wrong way (*guesses*).
+- **Slow balls are a second fault,** with the opposite sign: .210 at 60 to 75 mph (MLB .112), .356 under 60 (.201), at every distance. That is charging and throwing. `r11` had them right with a third baseman 16 ft closer.
+- **By side** (pulled past 15 degrees, middle, other way): MLB .207, .339, .380; `r11` .224, .273, .440; `f3` .234, .262, .541.
+- **Who fields them,** % by SS, 2B, 3B, 1B, P, C: MLB 27.2, 25.9, 23.1, 14.6, 8.3, .9; `f3` 22.3, 19.9, 25.8, 16.0, 13.0, 3.1 (my count takes every grounder an infielder got to, so it isn't quite 506h's). The spots bring the first baseman near; the second baseman and shortstop still get too few.
+
+**Doubles to the other line after the refit:** the excess mostly goes. In 1,000 balls 9.9 (MLB 8.7; 3.0 on `r11`), not the 14.9 of the unrefitted cells. What is left is liners of 10 to 25 degrees (5.6, MLB 4.2) by right-handed batters (9.5, MLB 7.5; left-handed 10.5, 10.3).
+**The order of adding matters,** as spots and bend overlap. Doubles gained on the two lines (18.5 missing): seven spots first +10.7, then the bend +10.9; the bend first +7.6, then the spots +14.0. Outfield's spots alone: first +15.5, then the bend +11.9.
 
 ### 7. The arms (901 to 904, in pairs with `r11`)
 `f2` = `r11` + the contact's spin, the lines, the seven spots, directions refitted on where balls are *fielded*. `f3` = `f2` with `rollDecel` 13 and `drag` .00130.
@@ -15311,7 +15335,7 @@ None is looser than `rule2-1.json`. **All together: about 5 to 10 %** as things 
 **Game time:** a ball met costs about .15 to .25 ms more; I estimate 10 to 15 ms a game on about 20 to 27 today (*arithmetic from tossed balls, not a timed season*). That is a lot, and most of it is the curve's small steps.
 
 ### 9. For you to rule on
-1. **Spin's random part.** It has to stay large (3 degrees or more). The owner chose a small one. *My pick:* keep 3, tell the owner why.
+1. **Spin's random part** is sized to MLB's spread (your ruling). *My pick:* 3 degrees; if Savant's launch error is near 1 degree, less.
 2. **Triples.** They rest on the outfielders' 17 ft of random spot, a patch. *My pick:* leave it, and give triples to the runners' choices at third.
 3. **The infield** needs two numbers before the joint point can hold. *My pick:* a short measuring step of its own.
 
@@ -15325,7 +15349,7 @@ None is looser than `rule2-1.json`. **All together: about 5 to 10 %** as things 
 
 ### 11. Not verified
 - `f3` on any league it wasn't tuned beside; anything on 489 to 496; pitch lines; checkpoints; ratings' worth.
-- The .78 ratio's source. `baseball.physics.illinois.edu` and `statsapi.mlb.com` are closed to this session.
+- The .78 ratio, a guess (part 5). `baseball.physics.illinois.edu` and `statsapi.mlb.com` are closed to this session.
 - Shading by hitter; the first hop; wind; the first baseman holding runners.
 - 506g's plain collision (one offset for launch, exit speed and spin) beside this spin rule; they share the same offset.
 - Homers through `r11`'s flight on MLB's own balls, so "better on homers" is said only of the new one.
@@ -15340,4 +15364,4 @@ echo "f3 tools/lib/audit/r24-04b18m/arms/f3.json 901" | sh tools/lib/audit/r24-0
 ```
 Tossed cells: `balls18.py`, `toss.sh` with `cells.txt`, `cells2.txt`, `cells3.txt`, `cells5.txt`, then `read18.py`. The spin: `contact18.py`, `spin18.py`, `spread18.py`, `fly18.py`. The field: `ground18.py`, `pick18.js` with `pick18.py`. Arms: `homer18.py`, `types18.py`, and 4b15m's readers. Plan, expected numbers and which were wrong: `plan.md`. All in `tools/lib/audit/r24-04b18m/`.
 
-**Prompt for the next session:** "Read `state.md` 507 and the architect's ruling under it. Before the joint build, find two causes on `f3` (`tools/lib/audit/r24-04b18m/arms/f3.json`; part 12 has the commands): (1) why our infielders at MLB's spots turn hard grounders into outs too often (100+ mph .38 for hits, MLB .455; dead centre .21, MLB .46) and soft ones too rarely (under 75 mph .24, MLB .14): try MLB's spots by runners and shading by hitter first, and 506h's rule for covering first; (2) why our outfielders pick grounders up 20 to 75 ft deeper than MLB's. Mend each with one number that has a cause, then refit directions once. Doubles must come to 1.516 to 1.642 and triples to .1225 or more, with strikeouts within .3 of `r11` in pairs, homers 1.104 to 1.185 and hits on grounders .2633 to .2741. Loose leagues only until all of them hold."
+**Prompt for the next session:** "Read `state.md` 507 and the architect's ruling under it. Before the joint build, find two causes on `f3` (`tools/lib/audit/r24-04b18m/arms/f3.json`; part 12 has the commands): (1) why our infielders at MLB's spots turn hard grounders into outs too often (100+ mph .38 for hits, MLB .455; dead centre .21, MLB .46) and soft ones too rarely (under 75 mph .24, MLB .14): part 6c splits it in two: hard ones are too sure (spots varying by 16 ft match MLB at every distance; find the real cause), slow ones are charged or thrown too slowly; put 506h's rule for covering first in before sizing either; (2) why our outfielders pick grounders up 20 to 75 ft deeper than MLB's. Mend each with one number that has a cause, then refit directions once. Doubles must come to 1.516 to 1.642 and triples to .1225 or more, with strikeouts within .3 of `r11` in pairs, homers 1.104 to 1.185 and hits on grounders .2633 to .2741. Loose leagues only until all of them hold."
