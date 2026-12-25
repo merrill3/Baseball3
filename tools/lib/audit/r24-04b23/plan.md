@@ -32,3 +32,8 @@
 
 ## Arm a2 (fit j2, its top exit speed .25 % lower), told before playing
 Depth gates out 11 of 90 (I expect 10 to 13); homers 1.155 (from a1's played, by what is told); doubles 1.54; triples .140; hits on grounders .267; MLB's hitters on our balls 32.0; fouls 53.3 %; launch bands 1.1 off (out); strikeouts 22.5.
+
+**a2 played:** past the mark. Homers 1.115 (told 1.155), **doubles 1.497, triples .1513 and hits on grounders .2602 are out**, MLB's hitters on our balls 31.70 (out by .4), 13 of 90 out. a1 and a2 stand on either side; the last fit starts between them and aims at what the two played, not only at what is told.
+
+## Arm a3 (fit n0, started 63 % of the way from a1's to a2's side), told before playing
+Homers 1.165, doubles 1.53, triples .145, hits on grounders .265, MLB's hitters on our balls 32.0 to 32.1 (the edge of the gate), depth gates out 10 to 12 of 90, launch bands 1.0 off (out), fouls 54.2 %, strikeouts 22.6. **It is the last one:** if it is in on the totals it goes to the whole curves as it is.
