@@ -1,0 +1,11 @@
+as in the game                     miss 8.6 ft | a mph: other 5.40 center 5.39 pull 5.39 | 100 at 28: 369 375 384 384 384 | own spin, spread at 91 97 103 109: 12.2 12.7 12.1 11.1 | 0.00171 0.00167 43.3 0.0100
+drag power 0.542, lift power 0     miss 7.1 ft | a mph: other 5.21 center 5.20 pull 5.20 | 100 at 28: 362 371 380 380 380 | own spin, spread at 91 97 103 109: 12.1 12.3 10.8 9.9 | 0.00176 0.00184 44.2 0.0120
+drag power 0.3, lift power 0       miss 7.5 ft | a mph: other 4.82 center 4.87 pull 4.87 | 100 at 28: 365 371 379 379 379 | own spin, spread at 91 97 103 109: 13.5 13.0 11.9 10.9 | 0.00196 0.00186 39.5 0.00910
+drag power 0, lift power 0         miss 8.0 ft | a mph: other 4.33 center 4.35 pull 4.35 | 100 at 28: 356 367 379 379 379 | own spin, spread at 91 97 103 109: 14.8 14.3 12.3 10.0 | 0.00224 0.00189 33.6 0.0119
+drag power -0.2, lift power 0      miss 8.5 ft | a mph: other 4.10 center 3.93 pull 3.93 | 100 at 28: 349 364 380 380 380 | own spin, spread at 91 97 103 109: 15.9 14.0 12.3 9.8 | 0.00244 0.00178 28.4 0.0143
+drag power 0.542, lift power 0.5   miss 6.7 ft | a mph: other 5.06 center 5.13 pull 5.13 | 100 at 28: 363 370 381 381 381 | own spin, spread at 91 97 103 109: 14.4 14.7 13.8 13.5 | 0.00183 0.00167 42.3 0.0105
+drag power 0.3, lift power 0.5     miss 6.7 ft | a mph: other 4.67 center 4.68 pull 4.68 | 100 at 28: 357 368 380 380 380 | own spin, spread at 91 97 103 109: 16.2 15.7 15.0 13.5 | 0.00205 0.00177 38.8 0.0117
+drag power 0, lift power 0.5       miss 7.6 ft | a mph: other 4.14 center 4.22 pull 4.22 | 100 at 28: 346 363 381 381 381 | own spin, spread at 91 97 103 109: 17.8 17.1 16.1 14.6 | 0.00236 0.00164 31.0 0.0151
+drag power 0, lift power 1         miss 8.2 ft | a mph: other 3.95 center 3.96 pull 3.96 | 100 at 28: 345 363 383 383 383 | own spin, spread at 91 97 103 109: 21.9 21.4 21.0 20.1 | 0.00259 0.00162 31.1 0.0130
+drag power 0.4, lift power 0.5     miss 6.3 ft | a mph: other 4.84 center 4.75 pull 4.75 | 100 at 28: 359 369 381 381 381 | own spin, spread at 91 97 103 109: 15.5 14.9 13.6 12.5 | 0.00197 0.00135 30.1 0.0117
+drag 5 % up or down, ft at 91 97 103 109: 8.5 10.2 10.9 12.2

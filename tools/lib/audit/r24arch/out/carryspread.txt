@@ -1,0 +1,12 @@
+like balls apart 14.1 ft, balls 61414
+park 3.4 ft, the game within a park 4.8, the ball itself 12.8
+  other past 25   ball itself 11.6 ft (all 12.5)
+  other 10 to 25  ball itself 11.1 ft (all 12.3)
+  center          ball itself 11.7 ft (all 13.2)
+  pull 10 to 25   ball itself 13.5 ft (all 15.1)
+  pull past 25    ball itself 15.4 ft (all 16.6)
+  88 mph up: 11.3
+  94 mph up: 12.2
+  100 mph up: 13.6
+  106 mph up: 15.5
+tails: past 2 spreads 4.9 % (bell 4.6), skew -0.43
