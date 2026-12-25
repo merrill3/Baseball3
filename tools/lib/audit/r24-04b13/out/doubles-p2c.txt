@@ -1,0 +1,13 @@
+                              doubles: pull line, middle, other line | % of these balls there | doubles in 1,000 of them
+all        MLB                 0.668  0.663  0.261   |  22.9  63.5  13.7   |  113   40   74
+all        ours                0.336  1.110  0.128   |  16.9  70.4  12.7   |   77   61   39
+all        MLB's directions    0.580  1.031  0.123   |  22.3  63.0  14.7   |  101   63   32
+grounders  MLB                 0.186  0.041  0.059   |  30.6  63.2   6.2   |   54    6   84
+grounders  ours                0.104  0.206  0.056   |  17.7  70.1  12.2   |   53   26   41
+grounders  MLB's directions    0.219  0.169  0.020   |  29.6  63.0   7.4   |   67   24   24
+liners     MLB                 0.425  0.492  0.123   |  22.0  67.6  10.4   |  338  128  207
+liners     ours                0.203  0.718  0.057   |  17.8  70.8  11.4   |  197  175   87
+liners     MLB's directions    0.331  0.678  0.063   |  21.4  67.3  11.3   |  267  175   98
+flies      MLB                 0.056  0.128  0.072   |  13.4  68.7  17.8   |   66   29   64
+flies      ours                0.028  0.186  0.014   |  15.5  71.5  13.1   |   30   42   17
+flies      MLB's directions    0.030  0.184  0.032   |  13.8  67.9  18.3   |   35   43   28
