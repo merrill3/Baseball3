@@ -1,0 +1,27 @@
+outfield flies, 25 to 45 degrees         free            scale 2.368 home at 125.99, 205.60 constant +0.0   half within 0.6 ft  n 35410
+outfield flies, 25 to 45 degrees         a constant too  scale 2.364 home at 125.99, 204.75 constant +2.4   half within 0.6 ft  n 35410
+   as the tools read it (2.495; 125.42, 198.27): median error +0.7 ft, half within 1.7
+   error by direction: -45..-35 +0.9 -35..-25 +0.1 -25..-15 -0.1 -15..-5 +0.2 -5..5 +0.3 5..15 +0.6 15..25 +0.9 25..35 +1.5 35..45 +2.6
+outfield liners, 12 to 25                free            scale 2.335 home at 125.94, 207.70 constant +0.0   half within 0.8 ft  n 15924
+outfield liners, 12 to 25                a constant too  scale 2.333 home at 125.95, 206.64 constant +2.7   half within 0.8 ft  n 15924
+   as the tools read it (2.495; 125.42, 198.27): median error +0.3 ft, half within 1.3
+   error by direction: -45..-35 +0.8 -35..-25 -0.2 -25..-15 -0.4 -15..-5 +0.0 -5..5 +0.1 5..15 +0.4 15..25 +0.6 25..35 +1.1 35..45 +2.2
+infielders' pop-ups and liners, 15 up    free            scale 2.339 home at 126.60, 205.76 constant +0.0   half within 1.9 ft  n 17533
+infielders' pop-ups and liners, 15 up    a constant too  scale 2.318 home at 126.75, 203.33 constant +6.3   half within 2.2 ft  n 17533
+   as the tools read it (2.495; 125.42, 198.27): median error -5.4 ft, half within 6.3
+   error by direction: -45..-35 -5.3 -35..-25 -6.4 -25..-15 -6.9 -15..-5 -6.4 -5..5 -6.3 5..15 -5.9 15..25 -5.6 25..35 -4.8 35..45 -3.2
+
+by season and by park, outfield flies and liners together
+2025 2.375 125.95 205.10
+2026 2.376 126.00 205.04
+parks 30 scale 2.352 to 2.386, x 125.9 to 126.1, y 204.4 to 206.5
+
+grounders by degrees from the middle (either side), per 1,000 per degree: a fair ball an infielder fields can hardly be past 45. Edges [30, 35, 38, 40, 42, 44, 45, 46, 47, 48, 50, 52, 55, 90]
+  third baseman, outs    as read     47.0  54.7  49.7  39.1  32.3  28.5  20.2  17.5  13.5   8.4   3.1   0.4   0.0  past 45: 7.8 %
+  third baseman, outs    home moved  58.2  38.6  26.8  16.5   8.2   2.8   0.6   0.0   0.2   0.0   0.0   0.0   0.0  past 45: 0.1 %
+  first baseman, outs    as read     17.1  34.1  49.2  61.2  67.1  65.5  69.9  62.2  58.1  45.8  23.7   6.6   0.3  past 45: 36.1 %
+  first baseman, outs    home moved  53.4  74.3  73.1  56.7  36.6  15.0   5.8   2.3   0.7   0.2   0.0   0.1   0.0  past 45: 1.0 %
+  left fielder, hits     as read     33.8  17.7  15.2  15.0  29.5  37.5  30.5  17.0  16.7   9.3   3.4   0.5   0.0  past 45: 9.3 %
+  left fielder, hits     home moved  25.9  15.1  18.3  32.5  33.9  19.5   9.7   7.5   2.6   0.7   0.1   0.1   0.0  past 45: 2.2 %
+  right fielder, hits    as read     51.0  45.5  27.5  18.4  15.2  18.5  23.7  23.0  17.4   8.2   3.8   0.3   0.0  past 45: 9.1 %
+  right fielder, hits    home moved  51.4  26.4  16.0  16.8  22.6  22.9  12.0   4.8   2.5   0.7   0.1   0.1   0.0  past 45: 2.1 %
