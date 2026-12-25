@@ -1,0 +1,18 @@
+w2 104,105,106: 969 hitter seasons
+launch a SD at 10 25 50 75 90: 2.55 (0.18), 2.83 (0.12), 2.87 (0.12), 2.55 (0.16), 1.63 (0.23)   MLB 2.8 2.6 2.5 2.5 2.1, gate .6
+   f1      MLB +0.72  ours +1.84 (0.28)  holds
+   f2      MLB +1.85  ours +1.76 (0.19)  holds
+   f3      MLB +2.75  ours +2.33 (0.15)  holds
+   f4      MLB +3.31  ours +2.94 (0.11)  holds
+   f5      MLB +3.49  ours +3.35 (0.08)  holds
+   lm      MLB +2.50  ours +2.45 (0.13)  recorded
+   neg     MLB -3.33  ours -3.58 (0.15)  holds
+   pop     MLB +1.15  ours +1.04 (0.13)  holds
+   evair   MLB +0.95  ours +0.66 (0.05)  recorded
+   evlow   MLB -1.30  ours -1.07 (0.08)  recorded
+   evpop   MLB +1.61  ours +0.76 (0.08)  recorded
+   h95air  MLB +2.69  ours +1.18 (0.17)  recorded
+hitters' mean launch apart, chance out: 4.20 (MLB 4.25, gate 3.61 to 4.89) holds
+1009 hitter seasons, one SD 3.44 degrees
+the rest by fifth and all: MLB 6.36 5.10 3.49 2.25 1.86 3.34 | ours 6.13 4.21 3.45 2.33 1.85 3.38
+league launch 1 5 10 25 50 75 90 95 99: MLB -61 -34 -21 -4 14 32 51 62 77 | ours [-68.5 -38.3 -23.2  -3.7  14.3  32.6  50.7  61.4  79.3]

@@ -80,3 +80,22 @@
 - **The second setting (`arms/w2.json`):** the usual swing .05 mph slower (`SWING.slow.up`; *arithmetic:* homers -.010, exit speed 88.55 to 88.50, MLB 88.4). Lower launch would have cost four-seamers' ground balls (35.29, limit 35.35). With it `pathLA` 3.35 (the median was .54 over, limit .6) and `loft` 1.2 + 10.8 x lost (hitters stood a little too far apart, 4.49 against 4.25).
 
 **Expected on 104 to 106:** homers 1.173, runs 4.48, flies .2393, grounders .282, liners .645, BABIP .291, doubles 1.595; launch a SD at the five percentiles 2.4, 2.8, 2.8, 2.5, 1.7; grounders -3.6, pop-ups +1.1; exit speed at 20 to 40, side held, +.57; mean launch apart 4.35; runs a SD +.06 (24 paired runs, error .02), homers +.21; pitch lines 7 to 9. **The likeliest to fail:** flies (.0003 to spare), pitch lines, homers. Odds every gate holds: 35 %. If one fails, the step stops here.
+
+## 7. The second setting on 104 to 106, and what I expect on 489 to 496 (written before they are played)
+Every gate holds on 104 to 106, 8 pitch lines out of 8 allowed. `w2` is frozen (`arms/w2.json`). Runs a SD, 12,000 paired games: `out/pair-v2-w2.txt`.
+
+| | Gate | `v2`, 104-106 | `w2`, 104-106 | Expected, 489-496 |
+|---|---|---|---|---|
+| Launch a SD, 10 25 50 75 90 | 2.8 2.6 2.5 2.5 2.1, .6 | 4.3 4.0 4.0 4.2 4.1 | 2.6 2.8 2.9 2.6 1.6 | 2.5 2.8 2.8 2.6 1.75 |
+| Launch a SD, met 2 to 5 (worst: stop 2.0) | 1.8 2.7 3.3 3.5, .6 | 4.5 4.0 3.6 3.4 (5.0) | 1.8 2.3 2.9 3.4 (1.84) | 1.9 2.4 2.9 3.3 (1.85) |
+| Grounders; pop-ups a SD | -4.0 to -2.6; +.8 to +1.6 | -5.0; +2.5 | -3.6; +1.0 | -3.5; +1.1 |
+| Hitters' mean launch apart | 3.61 to 4.89 | 4.49 | 4.20 | 4.25 |
+| Misses a SD; gap | 2.1 to 2.9; 8 to 11 | 2.24; 9.9 | 2.22; 10.0 | 2.25; 9.9 |
+| Homers; runs | 1.10 to 1.18; 4.35 to 4.55 | 1.170; 4.48 | 1.173; 4.50 | 1.160; 4.48 |
+| BABIP; doubles; triples | .287 to .295; stop 1.65; .117 to .157 | .2901; 1.595; .140 | .2903; 1.584; .142 | .2930; 1.615; .144 |
+| Grounders; liners; flies hits | to .285; .633 to .653; .239 on | .281; .644; .240 | .281; .641; .240 | .2845; .645; .241 |
+| Pitch lines out | 8 | 7 | 8 | 7 to 10 |
+
+- `v2` on 481 to 488 read higher than on 104 to 106 in BABIP, doubles and grounders' hits, so I expect the same of `w2` on eight seasons.
+- **Not readable from these seasons:** exit speed at 20 to 40 with the side held, the slow swings (the recorder writes no bat speed or side for every swing in this form), runs and homers a SD (paired games).
+- **The likeliest to fail:** pitch lines, grounders' hits. Odds: pitch lines 55 %, grounders 60 %, flies 85 %, homers 85 %, the launch gates 85 %; every gate 30 %.

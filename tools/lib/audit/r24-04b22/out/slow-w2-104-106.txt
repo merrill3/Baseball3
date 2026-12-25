@@ -1,0 +1,17 @@
+
+w2-104 w2-105 w2-106: 1004173 swings; own speed 1 5 10 25 75 90 99: [-15.3  -9.8  -7.1  -3.2   2.6   5.    8.9]  8+ under 7.85, 12+ 2.75, 16+ 0.79 %, sd 4.90
+  8+ under by feet off (0, .25, .5, 1, on):   4.9   9.4  13.6  18.8  27.6 | fast 5.4 10.2 14.8 21.3 31.1 | slow 4.2 8.5 12.6 17.6 27.1
+  .5 ft off on: 20.6; by strikes   5.4   5.7  11.7; before two, with two: 5.5 11.7
+  hitters 10th 50th 90th, share 8+ under: 5.7 7.8 10.2; sd of own swings 4.3 4.9 5.5
+b                       16+ under  12-16  8-12   4-8  0-4 under  0-4 over  4+ over
+share %                       0.8    2.0   5.2  13.0       29.6      34.6     14.9
+misses, raw                  41.1   36.1  32.5  29.1       25.8      23.0     21.5
+misses, held                 30.8   27.7  26.1  25.3       24.9      25.1     25.7
+fouls of contact, raw        58.1   54.9  52.9  51.6       50.4      50.5     51.7
+fouls of contact, held       53.6   51.2  50.3  50.2       50.1      51.2     53.2
+exit speed, raw              68.5   73.5  78.6  83.9       88.6      91.0     91.2
+exit speed, held             74.6   78.1  82.0  85.7       89.0      90.1     89.5
+launch, raw                  -3.8    0.0   3.6   7.5       11.8      15.9     19.8
+launch, held                 -1.2    1.7   4.9   8.3       11.9      15.5     19.1
+hits, raw                    24.4   28.5  28.7  29.6       30.9      33.2     35.9
+hits, held                   27.1   30.6  30.1  30.4       31.1      32.8     35.1
