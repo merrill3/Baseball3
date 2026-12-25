@@ -1,0 +1,14 @@
+today        15.54 ms a game    0.0 %  balls in play 6.89 ms, 60.4 balls  rounds 19.3 15.5 18.9
+r11          23.55 ms a game   51.6 %  balls in play 11.81 ms, 61.7 balls  rounds 23.6 25.5 25.7
+g6           31.21 ms a game  100.9 %  balls in play 19.20 ms, 69.5 balls  rounds 31.9 31.7 31.2
+g6rot        28.22 ms a game   81.6 %  balls in play 17.10 ms, 69.5 balls  rounds 31.5 28.2 33.3
+g6dt4        27.22 ms a game   75.2 %  balls in play 15.18 ms, 72.3 balls  rounds 30.0 30.4 27.2
+today        15.48 ms a game    0.0 %  balls in play 6.75 ms, 60.4 balls  rounds 16.1 15.5 18.6 15.8 16.5 18.7
+g6           28.90 ms a game   86.7 %  balls in play 17.69 ms, 69.5 balls  rounds 34.0 32.5 30.6 34.4 33.3 28.9
+g6rot        28.45 ms a game   83.7 %  balls in play 17.15 ms, 69.5 balls  rounds 33.7 34.9 29.0 34.8 34.8 28.4
+g6s5         24.85 ms a game   60.5 %  balls in play 13.73 ms, 68.8 balls  rounds 29.0 25.5 26.9 24.8 30.8 27.0
+g6s5d4       25.32 ms a game   63.5 %  balls in play 12.79 ms, 71.1 balls  rounds 26.5 25.3 25.7 26.2 29.8 25.8
+today        16.54 ms a game    0.0 %  balls in play 7.17 ms, 60.4 balls  rounds 18.6 19.5 18.9 16.5 19.1 19.8 18.2
+g6s5         26.12 ms a game   57.9 %  balls in play 14.23 ms, 68.8 balls  rounds 31.3 29.8 28.6 26.1 30.1 28.0 29.7
+g6cut        24.44 ms a game   47.8 %  balls in play 12.81 ms, 68.8 balls  rounds 24.7 28.1 28.9 26.3 28.9 28.9 24.4
+g6s10        22.39 ms a game   35.4 %  balls in play 10.84 ms, 68.2 balls  rounds 22.4 24.0 23.2 25.3 25.6 22.7 25.7

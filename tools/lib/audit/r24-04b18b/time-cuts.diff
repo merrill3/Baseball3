@@ -1,0 +1,14 @@
+111a112
+>     const near2 = B.fenceNear * B.fenceNear;
+115c116
+<       if (!wall && (!land || (V && V.hop))) { psi += turn * (land ? V.hop : 1) * s * dt; sn = Math.sin(psi); cs = Math.cos(psi); }
+---
+>       if (!wall && (!land || (V && V.hop))) { const d = turn * (land ? V.hop : 1) * s * dt, e = 1 - d * d / 2, q = sn * e + cs * d; psi += d; cs = cs * e - sn * d; sn = q; }
+117c118
+<       if (!hr && !wall && y > 0 && (fair || (fair === null && inFair(x, y)))) {
+---
+>       if (!hr && !wall && y > 0 && x * x + y * y > near2 && (fair || (fair === null && inFair(x, y)))) {
+124c125
+<       if (!wall && sideWall()) { wall = { t: t, h: h }; vr = -Math.abs(vr) * B.wallBack; vh = Math.min(vh, 0); }
+---
+>       if (land && !wall && sideWall()) { wall = { t: t, h: h }; vr = -Math.abs(vr) * B.wallBack; vh = Math.min(vh, 0); }

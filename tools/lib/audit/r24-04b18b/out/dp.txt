@@ -1,0 +1,3 @@
+MLB 24-26  double plays a team-game 0.725 | of grounders with first taken, under 2 out: 30.1 % (2.20 such balls a team-game)
+r11        double plays a team-game 0.661 | of grounders with first taken, under 2 out: 32.2 % (2.04 such balls a team-game)
+g6         double plays a team-game 0.642 | of grounders with first taken, under 2 out: 30.6 % (2.09 such balls a team-game)
