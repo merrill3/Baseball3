@@ -1,0 +1,10 @@
+u1 104,105,106: 984 hitter-seasons. Misses for one SD of the swing's climb: +2.19 (0.11); hitters' spread of general misses 6.96
+  place          misses   one SD          flat   middle  steep (fifths)    MLB an SD
+  fast high       26.8   +2.65 (0.21)     23.5   26.4   31.0          +2.71
+  fast mid        12.4   +1.27 (0.11)     10.7   12.3   14.3          +1.11
+  fast low        19.1   +0.96 (0.19)     17.3   19.7   20.3          +1.34
+  slow high       29.0   +1.89 (0.29)     26.5   28.8   31.9          +2.14
+  slow mid        20.0   +2.03 (0.21)     17.2   19.8   23.5          +1.78
+  slow low        38.7   +3.28 (0.24)     33.3   39.6   43.7          +3.55
+  gap up less down: true spread 10.04; low-ball, middle and high-ball hitter (90th, 50th, 10th) +13.6 +0.2 -12.8; with general misses r -0.18
+  a SD of the hidden number: +9.37 points of gap (0 for everyone: off)

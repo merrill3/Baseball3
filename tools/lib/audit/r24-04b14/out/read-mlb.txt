@@ -1,0 +1,9 @@
+MLB 2024-26: 1029 hitter-seasons. Misses for one SD of the swing's climb: +2.37 (0.14); hitters' spread of general misses 5.96
+  place          misses   one SD          flat   middle  steep (fifths)    MLB an SD
+  fast high       25.7   +2.75 (0.26)     21.9   25.3   29.5          +2.71
+  fast mid        12.7   +1.11 (0.14)     11.2   12.3   13.9          +1.11
+  fast low        17.0   +1.33 (0.16)     15.0   16.1   18.8          +1.34
+  slow high       19.7   +2.14 (0.26)     17.4   19.1   23.2          +2.14
+  slow mid        14.9   +1.78 (0.15)     12.3   14.6   17.3          +1.78
+  slow low        40.0   +3.56 (0.26)     34.1   38.4   44.1          +3.55
+  gap up less down: true spread 9.44; low-ball, middle and high-ball hitter (90th, 50th, 10th) +12.5 +0.8 -11.9; with general misses r +0.16

@@ -22,7 +22,8 @@
   { "seeds": "305-328", "by": "R2.4 step 4b8's fourth trial, the one read of its frozen point", "log": "487" },
   { "seeds": "281-304", "by": "R2.4 step 4b8, the build's judge", "log": "489" },
   { "seeds": "329-352", "by": "R2.4 step 4b9's trial, the one read of its frozen point", "log": "490" },
-  { "seeds": "401-424", "by": "R2.4 step 4b9's second trial, the one check of its mend", "log": "492" }
+  { "seeds": "401-424", "by": "R2.4 step 4b9's second trial, the one check of its mend", "log": "492" },
+  { "seeds": "473-480", "by": "R2.4 step 4b14, the one read of its frozen point u1", "log": "500" }
  ],
  "reserved": [
   { "seeds": "79-90", "by": "never read (kept back by the contact pass)", "log": "407" },

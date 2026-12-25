@@ -1,0 +1,8 @@
+# path14.js read: what one SD of Swing Path does, half of Lift less Ground-ball, and each side alone.   python3 path14.py DIR NAME ..
+import json, sys, glob, numpy as np; D = sys.argv[1]; PL = ['fast high', 'fast mid', 'fast low', 'slow high', 'slow mid', 'slow low']; M = [2.71, 1.11, 1.34, 2.14, 1.78, 3.55]; H = ('1B', '2B', '3B')
+def row(o):
+    g = o['g']; r = lambda k: o['res'].get(k, 0); pa = sum(o['res'].values()); q = {'runs': o['runs'] / g, 'homers': r('HR') / g, 'strikeouts a game': r('K') / g, 'strikeouts %': 100 * r('K') / pa, 'walks %': 100 * r('BB') / pa, 'misses %': 100 * sum(o['mi']) / sum(o['sw']), 'exit speed': o['ev'] / o['evn'], 'hard-hit %': 100 * o['hard'] / o['evn'], 'BABIP': sum(r(k) for k in H) / (o['evn'] - r('HR')), 'doubles': r('2B') / g}
+    q.update({'misses, ' + n: 100 * o['mi'][i] / o['sw'][i] for i, n in enumerate(PL)}); return q
+for n in sys.argv[2:]:
+    F = [json.load(open(f)) for f in sorted(glob.glob(f'{D}/{n}-*.json'))]; R = [{d: row(x[d]) for d in x} for x in F]; e = lambda v: (np.mean(v), np.std(v, ddof=1) / len(v) ** .5); print(f'{n}: {len(F)} runs of {F[0]["0"]["g"] // 2} games'); print('%-22s %9s %18s %18s %18s   MLB' % ('', 'level', 'an SD (half gap)', 'Lift', 'Ground-ball'))
+    for k in R[0]['0']: f = lambda a, b, h: '%+9.3f (%.3f)' % e([(x[a][k] - x[b][k]) * h for x in R]); print('%-22s %9.3f %18s %18s %18s' % (k, np.mean([x['0'][k] for x in R]), f('12.2', '-12.2', .5), f('12.2', '0', 1), f('-12.2', '0', 1)), '  %+.2f' % M[PL.index(k[8:])] if k[8:] in PL else {'runs': '  +.05 (.04)', 'homers': '  +.22', 'misses %': '  +2.2 to 2.5', 'strikeouts %': '  +2.1 to 2.4', 'exit speed': '  +0.3'}.get(k, ''))

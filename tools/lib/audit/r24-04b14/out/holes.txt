@@ -1,0 +1,63 @@
+u105: pitches 723759, kept 723759, plate appearances 185051, swings 345659, misses 25.67, model 25.66, told by the pitch 13.4 %, break used False, 31 s
+u106: pitches 720524, kept 720524, plate appearances 184996, swings 341293, misses 24.59, model 24.59, told by the pitch 13.6 %, break used False, 36 s
+p104: pitches 718447, kept 718447, plate appearances 184686, swings 344614, misses 25.47, model 25.44, told by the pitch 14.0 %, break used False, 37 s
+p105: pitches 725067, kept 725067, plate appearances 185336, swings 345522, misses 25.58, model 25.59, told by the pitch 13.7 %, break used False, 34 s
+p106: pitches 720469, kept 720469, plate appearances 185669, swings 340189, misses 24.31, model 24.30, told by the pitch 14.2 %, break used False, 38 s
+== u1 batter miss grid A : 989 player-seasons, 989 players, 950605 events
+skill: spread 6.85 points. HOLES: size 4.53 (draws 4.27 to 4.74); share of a cell's true spread that is the player's own there 30 %
+cell                share  true spread  lean on skill  hole (SD)  range
+  fast high in      10.5     7.91        0.88         5.14    4.73 to 5.52
+  fast high out     12.5     8.75        0.98         5.64    5.23 to 6.09
+  fast mid in        9.0     5.78        0.80         1.82    1.38 to 2.15
+  fast mid out      10.2     6.41        0.89         1.86    1.33 to 2.26
+  fast low in        7.0     8.11        1.02         4.09    3.62 to 4.49
+  fast low out       7.7     9.85        1.23         5.07    4.66 to 5.45
+  slow high in       2.0     8.31        0.81         6.18    4.97 to 7.19
+  slow high out      3.2     9.10        1.01         5.95    5.12 to 6.79
+  slow mid in        4.6     6.23        0.73         3.76    2.93 to 4.40
+  slow mid out       7.5     6.85        0.92         2.66    1.91 to 3.09
+  slow low in        9.7     9.02        1.07         5.26    4.85 to 5.70
+  slow low out      16.0    10.00        1.25         5.12    4.78 to 5.43
+kinds: share of the holes' variance 83 16 2 1 0 0  summed 83 99 101 102 103 103
+on players not used to find them, summed: 83 98 99 99 99 98
+  kind 1 (points a SD): fast high in +5.0, fast high out +5.6, fast mid in +1.4, fast mid out +1.5, fast low in -3.4, fast low out -4.0, slow high in +5.9, slow high out +5.3, slow mid in -0.2, slow mid out +0.4, slow low in -4.9, slow low out -5.0
+  kind 2 (points a SD): fast high in -0.4, fast high out -0.2, fast mid in -1.3, fast mid out -1.3, fast low in -2.3, fast low out -3.2, slow high in +1.6, slow high out +1.5, slow mid in +3.8, slow mid out +2.8, slow low in +1.8, slow low out +0.6
+  kind 3 (points a SD): fast high in -0.8, fast high out -0.6, fast mid in +0.6, fast mid out +0.2, fast low in +0.4, fast low out +0.8, slow high in +0.3, slow high out +1.2, slow mid in +1.4, slow mid out +0.8, slow low in -0.7, slow low out -0.7
+  kind 4 (points a SD): fast high in +0.0, fast high out -0.2, fast mid in +0.1, fast mid out -0.2, fast low in -0.5, fast low out +0.1, slow high in +0.2, slow high out +1.8, slow mid in -0.3, slow mid out -0.4, slow low in -0.6, slow low out +0.7
+named kinds, % of the holes' variance: fast against slow 29, high against low, fast 39, high against low, slow 30, in against out, fast -0, in against out, slow 1, middle against edges 1
+== u1 batter: 989 player-seasons of 400 swings or more
+  middle with low slow: raw r +0.64; noise out +0.71 (+0.66 to +0.74); noise and pitches out +0.75 (+0.71 to +0.78)
+  high fastballs with low slow: raw r +0.19; noise out +0.20 (+0.12 to +0.27); noise and pitches out +0.32 (+0.25 to +0.39)
+  high fastballs with middle: raw r +0.70; noise out +0.80 (+0.76 to +0.83); noise and pitches out +0.84 (+0.81 to +0.87)
+  high fastballs with low fastballs: raw r +0.32; noise out +0.36 (+0.28 to +0.42); noise and pitches out +0.41 (+0.33 to +0.47)
+  low fastballs with low slow: raw r +0.74; noise out +0.82 (+0.79 to +0.85); noise and pitches out +0.90 (+0.88 to +0.92)
+  middle fastballs with middle slow: raw r +0.53; noise out +0.67 (+0.61 to +0.73); noise and pitches out +0.73 (+0.68 to +0.79)
+== p2c batter miss grid A : 988 player-seasons, 988 players, 951337 events
+skill: spread 6.43 points. HOLES: size 1.90 (draws 1.69 to 2.08); share of a cell's true spread that is the player's own there 8 %
+cell                share  true spread  lean on skill  hole (SD)  range
+  fast high in      10.5     5.91        0.88         1.73    1.08 to 2.26
+  fast high out     12.3     6.16        0.92         1.62    1.02 to 2.15
+  fast mid in        9.0     5.51        0.83         1.43    0.82 to 1.81
+  fast mid out      10.2     6.04        0.91         1.41    0.80 to 1.90
+  fast low in        7.0     7.46        1.14         1.37    0.00 to 1.97
+  fast low out       7.7     8.89        1.36         1.73    0.69 to 2.35
+  slow high in       2.1     6.08        0.87         2.39    0.00 to 4.24
+  slow high out      3.3     7.14        1.03         2.71    0.30 to 3.76
+  slow mid in        4.6     5.93        0.74         3.54    2.94 to 4.17
+  slow mid out       7.5     6.36        0.90         2.66    2.08 to 3.21
+  slow low in        9.8     6.97        1.02         2.38    1.81 to 2.87
+  slow low out      16.1     7.68        1.18         1.13    0.00 to 1.61
+kinds: share of the holes' variance 91 14 9 5 3 1  summed 91 105 113 118 121 123
+on players not used to find them, summed: 93 97 98 97 96 96
+  kind 1 (points a SD): fast high in -1.6, fast high out -1.8, fast mid in -1.4, fast mid out -1.2, fast low in -1.4, fast low out -1.5, slow high in +1.4, slow high out +0.4, slow mid in +3.3, slow mid out +2.8, slow low in +2.4, slow low out +1.4
+  kind 2 (points a SD): fast high in -0.2, fast high out +0.1, fast mid in -0.1, fast mid out +0.3, fast low in -0.4, fast low out -0.2, slow high in +1.3, slow high out +2.6, slow mid in +1.5, slow mid out -0.3, slow low in -1.0, slow low out -0.2
+  kind 3 (points a SD): fast high in -0.8, fast high out -0.6, fast mid in +0.5, fast mid out +0.7, fast low in +0.2, fast low out +0.8, slow high in +0.8, slow high out -0.4, slow mid in -0.1, slow mid out +0.5, slow low in -0.0, slow low out -0.4
+  kind 4 (points a SD): fast high in +0.5, fast high out -0.4, fast mid in +0.4, fast mid out -0.3, fast low in +0.3, fast low out -0.3, slow high in +1.9, slow high out -0.4, slow mid in +0.3, slow mid out -0.4, slow low in +0.2, slow low out -0.2
+named kinds, % of the holes' variance: fast against slow 83, high against low, fast 4, high against low, slow 7, in against out, fast 1, in against out, slow -1, middle against edges 6
+== p2c batter: 988 player-seasons of 400 swings or more
+  middle with low slow: raw r +0.78; noise out +0.91 (+0.88 to +0.94); noise and pitches out +0.98 (+0.96 to +1.00)
+  high fastballs with low slow: raw r +0.54; noise out +0.67 (+0.62 to +0.72); noise and pitches out +0.87 (+0.83 to +0.90)
+  high fastballs with middle: raw r +0.73; noise out +0.87 (+0.83 to +0.91); noise and pitches out +0.92 (+0.90 to +0.95)
+  high fastballs with low fastballs: raw r +0.78; noise out +0.95 (+0.92 to +0.99); noise and pitches out +0.97 (+0.95 to +1.00)
+  low fastballs with low slow: raw r +0.68; noise out +0.80 (+0.76 to +0.83); noise and pitches out +0.91 (+0.88 to +0.94)
+  middle fastballs with middle slow: raw r +0.51; noise out +0.65 (+0.60 to +0.71); noise and pitches out +0.73 (+0.68 to +0.78)

@@ -1,0 +1,12 @@
+1029 hitter-seasons; angle spread 3.35; a degree: misses +0.69 (0.05), a mph +1.13, angle squared +0.012 (0.011)
+same hitter a year apart 499 a degree +0.75 (0.08) spread of change 1.72
+  fastballs, high (over the top third) +0.81 (0.10)  mean misses 25.7
+  fastballs, middle          +0.33 (0.05)  mean misses 12.7
+  fastballs, low             +0.40 (0.05)  mean misses 17.0
+  slow pitches, high (over the top third) +0.64 (0.09)  mean misses 19.7
+  slow pitches, middle       +0.53 (0.05)  mean misses 14.9
+  slow pitches, low          +1.06 (0.10)  mean misses 40.0
+  fastballs 96+              +0.67 (0.08)  mean misses 22.5
+  fastballs under 93         +0.57 (0.06)  mean misses 17.9
+  two strikes                +0.75 (0.07)  mean misses 23.9
+  before two                 +0.67 (0.05)  mean misses 25.4
