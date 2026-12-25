@@ -15114,3 +15114,14 @@ From Savant's positioning page, 2024 to 2026, about 540,000 plate appearances (`
 **To replay:** copy COPY, set `FIELD.pos` LF and RF to 27.5 in its `data.js`, play `r11.json` on 901 to 904. Then `where15.py`, `valley15.py`, `babip15.py`, `sink15.py`, `under15.py`.
 
 **The architect (Dec 25, 2026):** this section was 506b in its session; renumbered. MLB's tracked spots (506b) replace part 2's guess of 28 to 28.5 degrees. Sinkers' homers (too few hard ones in the air) go to 4b20; fouls under the ball on low pitches go to 4b15c; too many pop-ups (10.7 % of balls, MLB 9.1) go to 4b15c too, as mishits.
+
+### 506e. What we can't explain yet (the owner asked, Dec 25, 2026, Korean time)
+**Owner's choice:** batted-ball spin comes from the contact, with a small random part kept ("Yup, keep the small random part").
+**Measured on `n11`, 104 to 106** (`r24arch/medium.py`):
+1. **High curves are popped up:** at 2.9 to 3.2 ft 28 % of balls in play (MLB 12), at 3.2 to 3.6 ft 36 % (10). Low ones are right or under. An unread curve should be hit on its top, so this isn't expectation as the engine has it. Cause unknown.
+2. **Changeups' damage sits in medium contact:** at 85 to 95 mph wOBA .300 (MLB .236); harder and softer balls are near MLB's. All slow pitches share it (sliders .260 and .226, sweepers .271 and .229, curves .280 and .242, splitters .285 and .226; four-seamers .217 and .206). Two parts: too many liners there (22 to 25 % of balls, MLB 19 to 20) and flies of 25 to 40 degrees that fall too often (.11 to .17, MLB .09 to .11). Why slow pitches: unknown.
+3. **Curves need almost no off-centre loss** (x.39, `r11` x.16) to be hit as hard as MLB's. A patch, no cause.
+4. **Weak contact** (under 60 mph 5.7 %, `r11` 7.1, MLB 4.3): `r11`'s part has a cause (mishits that stay fair), `n11`'s doesn't.
+5. **Weak grounders are pulled too much** (`r11`: 20 degrees under 75 mph, MLB 11). "A mishit slides off" was fitted and came out with the wrong sign (506).
+6. **Hitters chase changeups too little** (31.2 %, MLB 33.7), not because of where they land (505c).
+**Where they go:** 1, 2, 3, 4 and 5 are read together at the start of 4b15c (how slow pitches are mishit, *a guess that they share a cause*); 6 stays with 4b20.

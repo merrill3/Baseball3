@@ -220,6 +220,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | **Hitters take every unread pitch for a fastball:** first-pitch curves hit for .362 on contact (MLB .415), missed 29.8 % (34.1) | 506c, the owner | 10b, as a target |
 | Rare curves are too good (.271, MLB .324): in MLB a poor pitch is thrown rarely | 506c | 6 |
 | Wind | 506c, the owner | after R; the day's air density is in |
+| **No cause yet:** high curves popped up 28 to 36 % (MLB 10 to 12); slow pitches hit at 85 to 95 mph do too much damage (changeups .300, MLB .236); weak grounders pulled too much | 506e | 4b15c opens with them, as one question: how are slow pitches mishit? |
 | **Sinkers' homers** 2.68 (gate 2.74, MLB 3.06): too few hard ones in the air, 7.4 of 100 balls at 95+ mph and 20 to 40 degrees (8.9); not direction | 506d | 4b20 |
 | **Slow pitches in the dirt are missing:** the lowest twentieth of sliders, sweepers, curves, changeups and splitters sits .24 to .32 ft too high; the wildest twentieth of changeup pitchers throws 35 % in the zone (MLB 26) | 505b | 5 (measured with where flat pitches land), 6 |
 | **Hitters chase sinkers, changeups and splitters 2 to 3 points too little,** 4 on the pitchers who get the most chases. *Changeups: not their places* (at MLB's places the gap grows, 30.1 against 33.7), so it is the hitter's swing choice | 505b, 505c | 4b20 (read with the strikeout level; mended there only if it can hold it) |
