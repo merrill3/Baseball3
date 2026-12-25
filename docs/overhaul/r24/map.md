@@ -228,7 +228,7 @@ A step isn't sent until each line has a yes with its evidence in the brief. **On
 | **Hard flies too alike in carry:** at 95 to 98 mph 5 % leave the park (MLB 8.7), at 107+ 91 (81.6) | 507 | the joint build's random carry; wind after R |
 | **Raw Power's three hidden parts** (owner's choice A): strength, snap, mechanics decide how it grows and fades, never a game's result | 506j, `adjusting.md` | 10 (swing length), 11 and 12 (who starts with what, aging) |
 | **Rundowns, backing up throws** | 506g | after R |
-| **Launch angle follows the ball's height 1.5 to 5 times too steeply** (curves 33 degrees a foot, MLB 7): likely `near.slope` and `meet.height`, fitted to misses; it makes high curves' pop-ups and low curves' choppers | 507e | **4b15c opens here** |
+| **Launch angle follows the ball's height 1.5 to 5 times too steeply** (curves 33 degrees a foot, MLB 7): cause that fits: balls met far off the centre must go foul, and ours stay fair; curves' own drift is also .7 in a foot too steep. MLB's drift by type is in `r24arch/data/timing` | 507e, 507f | **4b15c opens here** |
 | **No cause yet:** slow pitches hit at 85 to 95 mph do too much damage (changeups .300, MLB .236); weak grounders pulled too much | 506e | 4b15c opens with them, as one question: how are slow pitches mishit? |
 | **Sinkers' homers** 2.68 (gate 2.74, MLB 3.06): too few hard ones in the air, 7.4 of 100 balls at 95+ mph and 20 to 40 degrees (8.9); not direction | 506d | 4b20 |
 | **Slow pitches in the dirt are missing:** the lowest twentieth of sliders, sweepers, curves, changeups and splitters sits .24 to .32 ft too high; the wildest twentieth of changeup pitchers throws 35 % in the zone (MLB 26) | 505b | 5 (measured with where flat pitches land), 6 |

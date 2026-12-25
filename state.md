@@ -15449,3 +15449,19 @@ The owner asked for a question for Gemini on high curves; this came out of measu
 - **Also ours, not MLB's, on curves of 2.9 to 3.2 ft:** swings 56 % (34), at 3.2 to 3.6 ft 46 % (20); the bat stays at 72 mph (69).
 - **MLB's swings do change with height:** on curves from 1.5 to 3.6 ft the tilt goes 34 to 27 degrees, the attack angle 16 to 6, the contact point 40 to 28 in out front, and whiffs' miss distance 2.7 to 1.1 in.
 **Ruled** (Claude's default): 4b15c opens here. It proves the cause by turning `near.slope` and `meet.height` down, then looks for what makes misses by height without steering launch. The big test gets launch by height and type as a line.
+
+### 507f. The steady miss is real in MLB; what keeps it out of balls in play is the foul (the architect, Dec 25, 2026)
+The owner brought Gemini's answer to 507e's question. Its best gift is a source: **Savant's swing timing page gives how often every swing passes over or under the ball by more than 2 in, misses included, by pitch height and type** (2025 and 2026, 1.3 million swings counted by type; `r24arch/data/timing/`, `underover.py`). Mean and spread below assume a bell curve.
+
+| Inches a foot of height the bat drifts from over to under | Four-seamer | Sinker | Cutter | Slider | Sweeper | Curve | Changeup | Splitter |
+|---|---|---|---|---|---|---|---|---|
+| MLB | 1.25 | 1.70 | 1.93 | 2.00 | 1.64 | **1.58** | 1.35 | 1.50 |
+| ours (`meet.height` + `near.slope`) | 1.35 | 1.75 | 1.96 | 1.69 | 1.36 | **2.26** | .95 | 1.00 |
+
+- **Gemini's main claim is wrong** (small bias, more scatter at the edges). On whiffs at high curves MLB's bat is under 89 %, over 4 %; at low ones over 80 %, under 1 %. The spread hardly grows with height (1.6 to 2.0 in everywhere).
+- **507e's cause is wrong too, but for curves:** `meet.height` is close to MLB's. Curves' is .7 too steep; changeups and splitters are .4 to .5 too flat, sliders and sweepers .3.
+- **The cause that fits (`window.py`): balls met far off the centre go foul.** MLB's own means and spreads, put through Nathan's collision, give 24 to 33 degrees a foot if everything stays fair. If a ball stays fair only within about **1.4 in** of the centre, all eight types come within 1.2 degrees a foot of MLB's 6.8 to 12.5, on average. One number. Balls in play off by more than 2 in are 0 to 6 % in MLB.
+- **Not done by it:** a hard window makes almost no pop-ups over 50 degrees; a fading one makes some and leaves the slope (last lines of `out/window.txt`). So the shape of the fade is 4b15c's to fit, on fouls, launch and pop-ups together. This is also map's "fouls by under or over the ball 8.0 off".
+- **Also from Gemini, checked:** the collision formula matches Nathan's four published points within .7 degrees and 2 mph (*the four points are as Gemini quotes them*). High curves by strikes: no two groups, only a little lower with two (median 17 against 22 degrees). Being early on a high curve does not flip the miss to under. Attack angle on *balls in play* hardly moves with height (curves 11 to 10); 507e's 16 to 6 was all swings.
+- **Still ours to mend:** we swing at 46 % of curves at 3.2 to 3.6 ft (MLB 20).
+**Ruled** (Claude's default; replaces 507e's): 4b15c starts from (1) MLB's drift by type from this page, (2) one collision for launch, speed and spin (506g), (3) a chance of fair that fades with the distance off the centre. Three causes in place of `launchK`, the launch curves, `heightLA` and much of `near`.
