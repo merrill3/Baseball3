@@ -13571,3 +13571,8 @@ On 104 to 106 `p2c` has every gate in: grounders .281, liners .639, flies .241, 
 - *Claude's default, an alarm only:* a worth with the wrong sign, or under half or over twice MLB's, comes to the architect, since that means something is broken, not mis-sized.
 - Swing Path in 4b14 isn't an exception: the misses are a missing piece. Its size comes from MLB's misses; its runs are recorded.
 - Velocity (-.19) and Raw Power (+.45) on `p2c` stand as readings, whatever the added runs say.
+
+### 496u. Who catches the wrong turns (the owner, Dec 25, 2026, Korean time)
+- **The owner:** "You sure you're just not being nice? If my input is genuinely fixing coding errors, that's an issue we need to address."
+- *The architect's answer:* not code bugs, but errors of direction, and the owner caught four of them (equal worth 495g, averages 496d, the uppercut 496b, calibrating each step 496t). The proof for 496t was in our own notes: R2.2e removed the uppercut's misses to fix Lift's worth, and so hid the gap (496c). The architect wrote that note and still leaned toward tuning again.
+- **Done (Claude's default, under the owner's go-ahead for independent reviews):** a fresh reviewer reads the rest of R2.4's plan for the same kind of mistake, 496t included. 4b14 waits for it.
