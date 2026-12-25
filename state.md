@@ -13540,3 +13540,13 @@ On 104 to 106 `p2c` has every gate in: grounders .281, liners .639, flies .241, 
 - **Not in the game:** a ball doesn't curve sideways in flight, and wind has no direction. MLB's direction of landing is what we match. No cause found there.
 
 **Placed:** the slice is step 4b18, just before 4b15; hard flies' direction joins 4b15's question (Claude's defaults).
+
+### 496r. `p2c` holds on fresh seasons; the scan on it (Dec 25, 2026, Korean time)
+**On 108 to 115** every ruled gate holds: grounders .280, liners .640, pop-ups .005, BABIP .2924, doubles 1.586, triples .140, homers 1.146, runs 4.41; flies .241, the named gap. Curves' value -.33 on all eleven (limit .35). Five of 490 pitch lines out. **Contact +.293 (.027), today's +.327 (.022) in the same runs:** no rise, so `p2`'s +.40 was mostly noise. **Doubles** (pull line, middle, other line): MLB .67, .66, .26; ours .34, 1.11, .13. The middle is too open, so 4b15 needs the outfielders' sideways spots too. Report 498 is being written.
+
+**The architect's scan on it** (104 to 106; outputs in `r24arch/out/`):
+- **Checkpoints: 36 of 114 out** (today 59, an MLB season 2 to 9). Of the ten farthest, three are which way grounders go or fall, three a hitter's own slow swings, two flies' hits.
+- **Spot the fake: hitters 0.715** (today 0.73), **pitchers 0.674** (0.74); pairs past five errors 26 and 11 (45 and 23). What is left is mostly one thing: misses down the middle tied to every other miss (4b17 for hitters, step 7 for pitchers).
+- **New, for the map:** hitters who foul more have a wider launch in ours (+0.25, MLB -0.15); hard-throwing pitchers' grounders are hit softer in ours (-0.21, MLB +0.18).
+
+**Placed:** a hitter's own slow swings become step **4b19**, measured first, after 4b14 (it moves exit speeds, so it comes before the slice and direction). **4b14's brief is written** and goes out when 498 is merged. **The owner, again:** "ratings should model mlb": R2.5c prices every rating beside MLB's worth, also those with no recent number (Vision, Discipline, Launch, Command, Mastery, Spin, Extension, Framing).
