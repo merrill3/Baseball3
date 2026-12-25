@@ -49,3 +49,5 @@ Expected: triples .133 (inside on both fours: 75 %), doubles 1.605, the rest as 
 | The big test: gates of 24; guards of 261 | 2; 34 (2; 36) | fails, 95 % |
 | Pitch lines out | 7 (7) | 70 % |
 | All the step's gates together | | 55 % |
+
+**Read, `g6` on 905 to 908** (never looked at before): every gate holds again: strikeouts -.20, homers 1.144, doubles 1.572, triples .144, grounders .267, bands within .02, lines -3, +3, -2 %. So `g6` is frozen and 489 to 496 are played.
