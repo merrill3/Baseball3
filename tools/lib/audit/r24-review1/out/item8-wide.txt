@@ -1,0 +1,30 @@
+arm         out  over 2x  over 4x  typical x     far part
+js           40       14        0       0.67         34.7
+
+MENDED since js: 0
+
+NEW since js: 0
+
+STILL OUT, over 1.5: 22
+  balls at -20 to 0, %                             3.2   MLB 18.83 ours 20.65
+  grounders pulled 15+ deg, %                     -3.2   MLB 56.77 ours 51.31
+  flies 25 to 50, 0 to 75 mph, hits %             -3.2   MLB 46.73 ours 40.42
+  balls at -91 to -20, %                          -3.1   MLB 11.09 ours 9.73
+  balls at 35 to 50, %                             3.0   MLB 11.17 ours 12.42
+  misses, breaking balls middle, %                 2.9   MLB 16.22 ours 20.15
+  grounders pushed 15+ deg, %                     -2.9   MLB 15.18 ours 13.80
+  hits at 50 to 91, %                             -2.8   MLB 1.54 ours 0.44
+  balls at 50 to 91, %                            -2.7   MLB 10.40 ours 8.90
+  hits at 25 to 35, %                             -2.4   MLB 38.45 ours 35.67
+  misses, offspeed low, %                          2.3   MLB 42.76 ours 45.66
+  hits at 35 to 50, %                             -2.2   MLB 11.67 ours 9.17
+  flies pulled 15+ deg, %                          2.1   MLB 27.84 ours 31.96
+  misses, fastballs low, %                         2.0   MLB 20.63 ours 22.02
+  liners 10 to 25, 0 to 75 mph, hits %             2.0   MLB 50.77 ours 56.00
+  misses, offspeed high, %                         2.0   MLB 18.91 ours 23.09
+  ball, launch, 10th                               1.9   MLB -22.33 ours -19.67
+  hitters, hits %, 50th                           -1.8   MLB 22.41 ours 21.18
+  grounders under 10, 75 to 90 mph, hits %        -1.7   MLB 16.31 ours 14.95
+  pitchers, walks %, 90th                          1.7   MLB 9.93 ours 11.54
+  misses, four-seamers 0 to 92 mph, %              1.7   MLB 17.17 ours 18.39
+  misses, breaking balls high, %                   1.6   MLB 26.11 ours 29.33
