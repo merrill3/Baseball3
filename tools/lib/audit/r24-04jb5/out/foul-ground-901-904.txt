@@ -1,0 +1,8 @@
+before 901 games 2430 fouls in play code 41551 fair 122592 HR 1.185 2B 1.541 3B 0.139 H 7.944 gbH 0.2634 multi-out 0.649 R 4.345 AVG 0.2348 K% 23.39
+before 902 games 2431 fouls in play code 41350 fair 125034 HR 1.107 2B 1.556 3B 0.147 H 8.053 gbH 0.2652 multi-out 0.684 R 4.474 AVG 0.2372 K% 22.22
+before 903 games 2430 fouls in play code 41179 fair 124649 HR 1.156 2B 1.537 3B 0.148 1B 5.142 H 7.984 fouls % of contact 52.25 gbH 0.2651 multi-out 0.665 R 4.404 AVG 0.2364 K% 22.13
+before 904 games 2431 fouls in play code 41542 fair 123855 HR 1.212 2B 1.521 3B 0.136 1B 5.155 H 8.023 fouls % of contact 52.17 gbH 0.2641 multi-out 0.663 R 4.497 AVG 0.2361 K% 22.88
+mended 901 games 2430 fouls in play code 41358 fair 122645 HR 1.210 2B 1.528 3B 0.132 H 7.945 gbH 0.2626 multi-out 0.646 R 4.412 AVG 0.2352 K% 23.19
+mended 902 games 2433 fouls in play code 41797 fair 124585 HR 1.119 2B 1.549 3B 0.135 H 7.972 gbH 0.2618 multi-out 0.688 R 4.417 AVG 0.2358 K% 22.23
+mended 903 games 2430 fouls in play code 41154 fair 124027 HR 1.156 2B 1.529 3B 0.141 1B 5.110 H 7.936 fouls % of contact 52.35 gbH 0.2617 multi-out 0.648 R 4.381 AVG 0.2350 K% 22.48
+mended 904 games 2430 fouls in play code 41423 fair 123164 HR 1.201 2B 1.532 3B 0.138 1B 5.068 H 7.938 fouls % of contact 52.47 gbH 0.2611 multi-out 0.647 R 4.468 AVG 0.2345 K% 23.01

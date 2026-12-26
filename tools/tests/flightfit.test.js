@@ -1,7 +1,7 @@
 // The old flight (R2.3c1, tools/flightfit.js), kept for the tools that compare with it: it lands every ball where the engine before
 // state.md 513 did, under its own constants and under others (fixtures/flight-r23c3.json, made on that engine); the minimizers find a
 // known minimum. Until 513 this held airFlight to B3.ball.flight itself; the engine now flies the joint build's ball
-// (ball.test.js holds that one to fixtures/flight-q3.json).
+// (ball.test.js holds that one to fixtures/flight-a3.json).
 'use strict';
 const assert = require('assert');
 const { loadCore } = require('../lib/load');

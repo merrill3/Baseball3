@@ -1,0 +1,84 @@
+Targets: 3000 regular-season games between generated teams (B3.players) (DESIGN.md section 7)
+
+  Runs per team-game           4.30   4.35-4.55     MISS
+  League AVG                  0.236   0.243-0.248   MISS
+  League OBP                  0.307   0.312-0.32    MISS
+  League SLG                  0.389   0.395-0.414   MISS
+  Home runs per team-game      1.13   1.07-1.21     ok
+  Strikeout rate %             22.4   21.5-23       ok
+  Walks % of PA                 8.3   8-9           ok
+  Hit batters % of PA          1.13   1-1.2         ok
+  Doubles per team-game        1.53   1.5-1.8       ok
+  Triples per team-game        0.13   0.1-0.2       ok
+  Steal attempts a team-game   0.80   0.8-1         MISS
+  Steals safe %                  79   75-81         ok
+  Chase rate %                 29.2   27.5-30       ok
+  Whiffs % of swings           24.6   24.5-26       ok
+  Pitches per PA               3.92   3.83-3.93     ok
+  Starter innings              5.34   5-5.4         ok
+  Starter pitches              88.7   82-88         MISS
+  Errors per team-game         0.23   0.45-0.6      MISS
+
+  Platoon edge: OBP 0.313 / SLG 0.393 against opposite-handed pitchers, 0.301 / 0.386 against same-handed
+  (Per-player targets, such as standouts, .300 hitters and the batting champion, need a league and full seasons: M2.)
+
+Equal-value check (Claude's default): +10 points at 30, 50 and 70, everyone else at 50, for a whole lineup or staff.
+Runs per team-game (pitching rows: runs allowed, shown as runs saved). Target about 0.45, within +-20% (0.36-0.54). 114839 plate appearances replayed per condition.
+
+  rating        30->40         40->50         50->60         60->70         70->80       check (30, 50, 70)
+  contact         0.274±0.031    0.195±0.030    0.256±0.031    0.201±0.032    0.141±0.035   MISS
+  barrel          0.076±0.016    0.083±0.015    0.115±0.015    0.169±0.016    0.187±0.018   MISS
+  launch          0.103±0.035    0.114±0.035    0.167±0.035    0.135±0.036    0.146±0.038   MISS
+  rawPower        0.422±0.028    0.280±0.024    0.324±0.024    0.545±0.029    0.408±0.027   MISS
+  vision          0.536±0.028    0.530±0.027    0.500±0.025    0.366±0.022    0.259±0.016   MISS
+  discipline      0.339±0.018    0.291±0.018    0.251±0.016    0.224±0.018    0.295±0.019   MISS
+  velocity        0.136±0.041    0.181±0.036    0.143±0.037    0.258±0.041    0.300±0.035   MISS
+  command         0.271±0.029    0.223±0.032    0.354±0.075    0.361±0.035    0.375±0.036   MISS
+  mastery         0.309±0.044    0.297±0.040    0.329±0.043    0.610±0.042    0.494±0.036   MISS
+  per spread      0.171±0.024    0.165±0.022    0.183±0.024    0.338±0.023    0.274±0.020   MISS
+  (Mastery per spread: its runs x the league's Arsenal sd 6.8 / 12.2 = 0.555; 1560 generated pitchers; their Velocity and Command sds 12.4, 13.1)
+
+  Contact against Raw Power in AVG (+10 from 50): Contact +0.001, Raw Power +0.004   MISS
+
+Defense and running, one player at 60 (everyone else 50), runs per team-game. The value rule: at its key spot a point, the
+band's 0.45 / 9 = 0.050 (+-20%: 0.040-0.060), half that for Arm and Baserunning
+(owner's choices, Sessions 5 and 35), less elsewhere. The measured hitting lineup value / 9 is 0.030.
+
+  Range at SS               saves 0.021±0.003                                         key spot, a point MISS
+  Range at CF               saves 0.032±0.004                                         key spot, a point MISS
+  Range at 1B               saves 0.012±0.003                                         elsewhere       ok
+  Hands at SS               saves 0.020±0.003                                         key spot, a point MISS
+  Hands at 2B               saves 0.020±0.002                                         elsewhere       ok
+  Arm in RF                 saves 0.013±0.002                                         key spot, half    MISS
+  Arm at C                  saves 0.025±0.021                                         key spot, half    ok
+  Arm in LF                 saves 0.012±0.003                                         elsewhere       ok
+  Framing at C              saves 0.031±0.005                                         key spot, a point MISS
+  Speed in CF               total 0.017 (running 0.009±0.009, fielding 0.008±0.002)   key spot, a point MISS
+  Speed at DH               total 0.010 (running 0.010±0.009, fielding 0.000±0.000)   elsewhere       ok
+  Baserunning (lineup / 9)  adds 0.018±0.004 (lineup 0.163)                           key spot, half    MISS
+
+Tendencies against Balanced (50) at the same rating (runs per team-game for a whole lineup); Aggressiveness at 35 reads Patient,
+at 65 Aggressive (R2.0b). Target: within about +-0.1 at 50; Aggressive better as Discipline rises (owner's choice, Session 4).
+  discipline 30   at 35      +0.124±0.035    at 65      -0.095±0.035
+  discipline 50   at 35      +0.092±0.033    at 65      -0.031±0.033
+  discipline 70   at 35      +0.085±0.032    at 65      +0.014±0.032
+
+Pitch shape on every pitch (owner's choice: value-neutral), runs allowed per team-game against shape 0:
+  shape +0.5 -0.161±0.031    shape -0.5 +0.292±0.029    shape +1.0 -0.397±0.041    shape -1.0 +0.562±0.040
+
+Rating pairs (Session 26): both at a level against each alone, everyone else at 50, for a whole lineup or staff, runs per team-game
+(pitching: runs saved; Speed with Baserunning: the away lineup, its running minus its runs allowed). Payoff = together - first - second:
+what the pair adds over the two alone, also in points of one rating (runs / 0.045).
+
+  barrel + rawPower at 30         barrel -0.159   rawPower -0.703   both -0.812   payoff +0.049±0.056 (+1.1 points)
+  barrel + rawPower at 70         barrel +0.284   rawPower +0.868   both +1.270   payoff +0.118±0.059 (+2.6 points)
+  vision + discipline at 30       vision -1.066   discipline -0.630   both -1.568   payoff +0.128±0.062 (+2.9 points)
+  vision + discipline at 70       vision +0.867   discipline +0.474   both +1.414   payoff +0.073±0.055 (+1.6 points)
+  velocity + putAway at 30        velocity -0.317   putAway -0.221   both -0.544   payoff -0.006±0.081 (-0.1 points)
+  velocity + putAway at 70        velocity +0.401   putAway +0.278   both +0.705   payoff +0.026±0.076 (+0.6 points)
+  speed + baserunning at 30       speed -0.778   baserunning -0.371   both -1.060   payoff +0.088±0.102 (+2.0 points)
+  speed + baserunning at 70       speed +0.480   baserunning +0.176   both +0.887   payoff +0.231±0.107 (+5.1 points)
+  velocity + command at 30        velocity -0.317   command -0.494   both -0.830   payoff -0.019±0.084 (-0.4 points)
+  velocity + command at 70        velocity +0.401   command +0.714   both +1.197   payoff +0.081±0.117 (+1.8 points)
+
+(1552 s, 3 processes)

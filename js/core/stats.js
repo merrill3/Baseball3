@@ -21,20 +21,20 @@
 // - FIP: (13 HR + 3 (BB + HBP) - 2 K) / IP plus the constant that makes the league's FIP its ERA.
 // - OPS+ = 100 (OBP / lgOBP + SLG / lgSLG - 1) / PF; ERA+ = 100 lgERA x PF / ERA; wRC+ = 100 ((wRAA / PA + lgR/PA) +
 //   (lgR/PA - PF x lgR/PA)) / lgR/PA (no pitcher bats, so the league's wRC/PA is its R/PA).
-// - Park factors: each park's runs measured by tools/parks.js (Session 38, 1,500 games of replays, against the standard
-//   park), half of it for a season line. Re-measure after a physics change.
+// - Park factors: each park's runs measured by tools/parks.js (state.md 517, 1,500 games of replays, against the
+//   standard park), half of it for a season line. Re-measure after a physics change.
 // - Qualifying (the owner's choice, MLB's rules): 3.1 plate appearances or 1 inning a team game (his team's games).
 (function (root) {
   'use strict';
   const B3 = root.B3 = root.B3 || {};
 
   const WOBA = { BB: 0.689, HBP: 0.720, '1B': 0.882, '2B': 1.254, '3B': 1.590, HR: 2.050, scale: 1.242 };
-  // Runs % against the standard park, tools/parks.js, Session 40 on the 0.980 ball (seed 1, 1,500 games of plate appearances;
-  // Session 38's on the 0.960 ball were within 0.7 points of these).
+  // Runs % against the standard park, tools/parks.js (seed 1, 1,500 games of plate appearances), measured for state.md 517 on
+  // the joint build's ball and fences.
   const PARK_RUNS = {
-    NM: 10.2, TOR: 7.4, SLC: 7.3, WI: 2.3, LV: 1.8, PHI: 1.1, NYC: 1, LAT: 0.8, OH: -0.1, PHX: -0.6, CHD: -0.7, ORL: -1,
-    OKC: -1, NSH: -1.2, IND: -1.3, LA4: -1.5, MI: -1.6, DET: -1.7, VA: -1.7, MTL: -1.8, SD: -1.9, NYB: -2.1, ATL: -2.1,
-    BOS: -2.1, SF: -2.2, AUS: -2.2, SEA: -2.5, PA: -4.1, DAK: -4.8, CHE: -5.1
+    NM: 11.8, SLC: 9.1, TOR: 5.7, LV: 3.5, WI: 1.3, OKC: 0.1, PHX: 0, OH: -0.1, LAT: -0.1, PHI: -0.7, NYC: -0.8, IND: -0.9,
+    CHD: -0.9, ATL: -1.2, NSH: -1.3, DET: -1.6, MI: -1.6, LA4: -1.7, PA: -1.8, ORL: -1.9, AUS: -1.9, DAK: -2.2, VA: -2.3, NYB: -2.6,
+    MTL: -2.7, SF: -2.7, BOS: -2.8, SD: -2.8, SEA: -2.9, CHE: -3.5
   };
 
   const CATS = {

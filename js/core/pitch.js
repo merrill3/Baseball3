@@ -378,10 +378,10 @@
   }
   // Where a swing that reaches the ball meets it: a share of the two radii together, + with the bat under. Its *where* error keeps its
   // place inside the reach, quantile for quantile, turned onto MLB's own miss (Savant's, square to the closing line): a bell round the
-  // swing's usual miss, tighter for a better Launch rating. Draws nothing.
-  function place(w, pitch, off, mean, sd, reach) {
+  // swing's usual miss, tighter for a better Launch rating. more: inches the bat passes farther over it; wider: x the bell's spread. Draws nothing.
+  function place(w, pitch, off, mean, sd, reach, more, wider) {
     const H = T().SWING.hit, L = B3.league, up = mean > 0, F = (v) => (up ? L.pnorm(-(v - mean) / sd) : L.pnorm((v - mean) / sd));
-    const a = F(-reach), b = F(reach), m = H.c1 * (mean + near(w, pitch, 'aim')), s = H.s * w.b.bat.launchK / T().BAT.launchK;
+    const a = F(-reach), b = F(reach), m = H.c1 * (mean + near(w, pitch, 'aim')) + more, s = H.s * wider * w.b.bat.launchK / T().BAT.launchK;
     const A = L.pnorm((-H.R - m) / s), Z = L.pnorm((H.R - m) / s), q = Math.abs(b - a) < 1e-9 ? 0.5 : clamp((F(off) - a) / (b - a), 0, 1);
     return clamp(-(m + s * L.qnorm(clamp(A + q * (Z - A), 1e-9, 1 - 1e-9))) / H.R, -0.9995, 0.9995);
   }
@@ -405,7 +405,7 @@
     const lost = W.late[i] * soft(tm - W.from[i]) + W.early * soft(W.back - tm + W.from[i]) +
       W.reach * Math.pow(Math.max(0, B3.data.zoneEdge(pitch.x, pitch.z) + W.near), W.pow) + (two ? W.two : 0);
     const y = S.batSd * z - lost, dv = Math.exp(W.own * (hitter.steady || 0)) * (W.up + y - W.tail * Math.pow(Math.max(0, -y - W.tip), W.bend));
-    const bat = hitter.batSpeed + dv, hard = dv / W.unit;
+    const bat = hitter.batSpeed + dv;
     const wide = e.sd * short * Math.max(0.5, 1 + S.effort * z), off = r.normal(e.mean, wide);
     const out = { r: 'S', off: Math.round(off * 100) / 100, bat: Math.round(bat * 10) / 10 };
     // A mistimed swing meets the ball with less of the bat in its path (the arc is off), so it misses more.
@@ -413,11 +413,19 @@
     // R2.3j3b (s2's reach per type, state.md 257): the bat's reach x TYPE[t].reach; R2.4 step 4b21: and by how near the pitch is to each type.
     const reach = S.radius * T().TYPE[pitch.type].reach * Math.exp(near(w, pitch, 'reach')) * Math.max(0, 1 - S.timeRadius * v * v);
     if (Math.abs(tm) > S.missMs || Math.abs(off) > reach) return out; // whiff
-    // The contact (R2.4's joint build, state.md 509 to 512). First how far out front it is met: MLB's depth for this *when* error, less
-    // what our contact reads too far out (hit.back) and, by type, a high pitch deeper than a low one (hit.deep).
-    const depth = depthOf(tm), front = depth - H.back - H.deep[pitch.type] * clamp(pitch.z - 2.4, -1.2, 1.2);
+    // The contact (R2.4's joint build, state.md 509 to 516). First how far out front it is met: MLB's depth for this *when* error, fewer
+    // inches a ms for a faster pitch; farther out for an inside pitch and, by type, a low one (hit.deep); less what our contact reads too
+    // far out (hit.back).
+    const inside = w.bats === 'R' ? -pitch.x : pitch.x; // feet toward the batter
+    const A = S.along, depth = depthOf(tm), met0 = 30 + (depth - 30) * A.reach.share * Math.pow(86 / pitch.speed, A.reach.pow) + A.reach.inside * inside;
+    const front = met0 - H.back - A.reach.low * H.deep[pitch.type] * clamp(pitch.z - 2.4, -1.2, 1.2), out0 = front + H.back;
+    // Then where along the bat, inches from the body (516, SWING.along): an early bat has turned past the ball and meets it toward its end,
+    // a late one toward the hands. One draw, for exit speed, miss and direction together. end: how far into the bat's end, 0 to 1.
+    const zA = r.normal(0, 1), spot = A.at + A.per * (out0 - 30) - A.foot * inside - A.up * (pitch.z - 2.4) + A.sd * zA, end = 1 / (1 + Math.exp(-(spot - A.end[0]) / A.end[1]));
+    // The bat passes farther over the ball at its end and past climb.from inches out front, where it has begun to climb over it.
+    const past = A.over * end + A.climb.fall * Math.max(0, out0 - A.climb.from) - A.climb.rise * clamp(out0 - 30, -20, 20);
     // Where on the bat's round side. A ball met near the center stays in front; one glanced goes back or away (hit.keep).
-    const x = place(w, pitch, off, e.mean, wide, reach), glanced = !r.chance(1 / (1 + Math.pow(Math.abs((x * H.R - H.keep[0]) / H.keep[1]), H.keep[2])));
+    const x = place(w, pitch, off, e.mean, wide, reach, past, 1 + A.wide * end), glanced = !r.chance(1 / (1 + Math.pow(Math.abs((x * H.R - H.keep[0]) / H.keep[1]), H.keep[2])));
     // The bat's climb there, degrees: more out front, for a higher pitch, a harder swing, a Lift swing and a hitter who lofts the ball
     // (loft: hidden, from the id), less for a ground-ball shape (step 1.3); the rest is his Launch rating's noise.
     const path = hitter.swingPath || 0; // Swing path (Session 11): Lift raises his launch angle and pulls more
@@ -425,7 +433,7 @@
       (pitch.shape || 0) + r.normal(0, hitter.launchSd);
     const vb = 0.915 * pitch.speed, fall = -pitch.vaa, spin = H.spin * pitch.vz, line = closing(vb, bat, fall, climb);
     const met = collide(Math.asin(x) + line, vb, bat, fall, climb, spin), square = collide(line, vb, bat, fall, climb, spin);
-    // Exit speed: bat speed and pitch speed (Savant's most a swing can give), less for an off-center hit and for bad timing.
+    // Exit speed: bat speed and pitch speed (Savant's most a swing can give), less for an off-center hit and one met off the bat's middle.
     // A faster bat also meets the ball a little off the barrel's sweet spot more often (step 1.5, owner's choice, Session 10:
     // a faster bat costs accuracy along the bat too): barrelCost of the exit speed per mph of his average bat speed.
     const along = Math.exp(-S.barrelCost * (hitter.batSpeed - T().BAT.batSpeed));
@@ -440,38 +448,27 @@
     const E = H.edge, offCenter = Math.min(0.95, sq * H.off * Math.pow(Math.max(0, 1 - met.ev / square.ev), E.lose));
     const over = x < 0 ? 1 - Math.min(E.most, sq * E.over * Math.pow(-x * H.R, E.pow)) : 1;
     const lossOff = clamp(1 - (1 - offCenter) * over, 0, 0.95);
-    // Along the bat (Session 23, owner's choice: a new kind of weak contact): where on the barrel the bat meets the ball, inches from its
-    // sweet spot toward the handle (above 0: jammed) or the end (below 0). A pitch inside and a late swing jam him, a pitch away and
-    // an early swing catch the end; the rest is noise. It costs exit speed but not launch angle, so it makes soft line drives and
-    // bloopers as well as soft grounders and fly balls; Timing squares it up (sq), as for the other mishits. Statcast 2024's bat
-    // tracking: with the bat square to the ball, exit speed peaks where the ball meets the bat 44-52 inches from the batter and falls
-    // off both ways (B3.tune.SWING.bar).
-    const inside = w.bats === 'R' ? -pitch.x : pitch.x; // feet toward the batter
-    const B = S.bar;
-    // An early swing costs nothing up to SWING.earlyFree ms: the bat is still coming through (R2.4 step 4b12).
-    const tB = tm < 0 ? -Math.max(0, -tm - S.earlyFree) : tm, vT = tB / S.missMs;
-    // nBar and nEv are this contact's two random parts (where on the barrel, and the exit speed's own noise).
-    const evOf = (nBar, nEv) => {
-      const barErr = B.perFt * inside + B.perMs * tB + nBar;
-      const lossBar = Math.min(0.9, sq * B.loss * Math.pow(Math.abs(barErr) / 10, B.pow) * (barErr > 0 ? B.jam : 1));
-      return top * (1 - lossOff) * (1 - lossBar) * (1 - sq * S.timeLoss * vT * vT * (v > 0 ? 1 + S.lateLoss : 1)) + nEv;
-    };
+    // Along the bat (Session 23, owner's choice: a kind of weak contact; 516, MLB's bat tracking): a ball met short of `hand.from` inches
+    // is jammed, one met at the end is soft too. It makes soft line drives and bloopers as well as soft grounders and fly balls; Timing
+    // squares it up (sq), as for the other mishits.
+    const lossBar = Math.min(0.9, sq * (A.hand.size * Math.pow(Math.max(0, A.hand.from - spot) / 10, A.hand.pow) + A.lose * end));
+    // nEv: the exit speed's own noise.
+    const evOf = (nEv) => top * (1 - lossOff) * (1 - lossBar) + nEv;
     // A foul back or away (Session 33, step 2.1d item 1: squared-up % counted as Savant counts it, per bat contact with fouls)
-    // gets its exit speed too, worked out with both random parts at their middle; it has no launch angle or direction. Kept apart from
+    // gets its exit speed too, without the noise; it has no launch angle or direction. Kept apart from
     // contact (out.ev), as it never goes to B3.ball. One that leaves backward is always one.
-    if (glanced || Math.abs(met.la) >= 90) { out.r = 'F'; out.ev = Math.round(Math.max(20, evOf(0, 0)) * 10) / 10; return out; }
-    // R2.2b (Claude's default, B3's effort): a swing harder than his usual meets the ball off the barrel's sweet spot more often (the
-    // bar's noise x (1 + effortBar x its SDs over it)), so it gains less exit speed than its bat speed alone gives.
-    const ev = evOf(r.normal(0, B.sd * Math.max(0.5, 1 + S.effortBar * hard)), r.normal(0, S.evSd));
+    if (glanced || Math.abs(met.la) >= 90) { out.r = 'F'; out.ev = Math.round(Math.max(20, evOf(0)) * 10) / 10; return out; }
+    const ev = evOf(r.normal(0, S.evSd));
     const la = clamp(met.la, -89, 89), lift = met.la - climb; // lift: the launch the bat's path didn't give
     // The direction (R2.4 steps 4b15d and 4b15e, SWING.dir), degrees toward the pull side: where the bat points (farther around the farther
     // out front it meets the ball), a pitch inside, a Lift swing; and the bat's tilt, barrel under the hands, sends a ball met under
-    // its center the other way and one topped to the pull side. The noise grows with the lift and with the speed lost to the mishit;
+    // its center the other way and one topped to the pull side. At the bat's end the ball stops following the bat: its direction moves to
+    // along.to and scatters along.loose more (516). The noise grows with the lift and with the speed lost to the mishit;
     // spray control (the Launch rating) narrows it.
     const Q = S.dir, u = clamp(lift, -70, 70), kept = clamp(1 - ev / met.ev, 0, 0.7), tilt = clamp(Q.tilt[0] - Q.tilt[1] * (pitch.z - 2.25), 15, 45) * RAD;
-    const mid = Q.A - Math.tan(tilt) * u + Q.bat * (Q.per * (front - Q.at) + Q.foot * inside + Q.mean) + Q.in * inside + S.pathPull * path;
-    const noise = hitter.sprayNoise / T().BAT.sprayNoise * Math.hypot(Q.bat * Q.batSd, (Q.sd + Q.wide * u * u / 1000) * (1 + Q.soft * kept * kept), Q.tilt[2] * RAD / Math.pow(Math.cos(tilt), 2) * u);
-    const pull = -mid + r.normal(0, noise), sp = w.bats === 'R' ? pull : -pull;
+    const mid = Q.A - Math.tan(tilt) * u + Q.bat * (Q.per * (front - Q.at) + Q.foot * inside + Q.mean) + Q.in * inside + S.pathPull * path, aim = mid - end * (mid - A.to) + A.turn * zA * (1 - end);
+    const noise = hitter.sprayNoise / T().BAT.sprayNoise * Math.hypot(Q.bat * Q.batSd * (1 - end), A.loose * end, (Q.sd + Q.wide * u * u / 1000) * (1 + Q.soft * kept * kept), Q.tilt[2] * RAD / Math.pow(Math.cos(tilt), 2) * u);
+    const pull = -aim + r.normal(0, noise), sp = w.bats === 'R' ? pull : -pull;
     const draw = () => Math.round(r.normal(0, 1) * 1000) / 1000;
     // sp: degrees from center, plus toward right field; pull: toward the pull side (minus: the opposite field).
     out.contact = { ev: Math.round(Math.max(20, ev) * 10) / 10, la: Math.round(clamp(la, -80, 89) * 10) / 10, sp: Math.round(sp * 10) / 10,
