@@ -16737,3 +16737,112 @@ Tools: `r24arch/contactgem2.py`, `heatbybat.py`; out: `contactgem2.txt`. MLB 202
 
    **The averages match to a point at every height; the hitters behind them don't.** Ours are told apart too much low in the zone and hardly at all above it. *Likely cause, from the code and not tested: up there the size of the error is mostly the pitch's place, not the hitter's.* Owner: 4b20b.
 5. **No third round needed:** what is left is ours to build and test.
+
+## 518. The first season review: single games, homers and starters' leaders mostly look like MLB; a dry bullpen, too few .300 hitters, clubs too alike and no home edge give us away (Dec 26, 2026)
+*A cloud session on `claude/r24-review-1`. Nothing in `js/` changed. Seasons 505 to 536 played once, 2,430 games each. Tools and every table: `tools/lib/audit/r24-review1/` (`out/`).*
+
+**How far** is in MLB's own year-to-year steps (the standard deviation of its six seasons, 2021 to 2026). *Six seasons make a rough ruler: a number MLB hardly ever moves looks far off fast.* **What we lack on purpose** (pinch hitters, bunts, intentional walks) is marked "known".
+
+## What a fan would notice, worst first
+
+| # | What | MLB | Ours | Steps | Cause | Owner |
+|---|---|---|---|---|---|---|
+| 1 | 🚩 **A pitcher left in to walk 25 and give up 42 runs** (season 508). Most walks by one pitcher in a game | 7.7 | 16, once 40 | +16 | **Found:** the bullpen is empty and the last pitcher must finish, however tired (`manager.js`, `change`). About 155 team games a season empty it; 2 or 3 go this wrong. No position player pitches | bullpens, after R. *I would mend it sooner* |
+| 2 | **.300 hitters** a season | 8.7 | 1.3 | -4.4 (league average) | **Found, three parts,** below | contact's leftovers, 12, computer managers |
+| | batting champion | .331 | .306 | | | |
+| | regulars under .220 | 8 | 43 | | | |
+| 3 | **Clubs too alike:** wins, spread | 12.9 | 8.8 | -2.8 | **Found in part:** runs allowed. Fielding or pitching isn't split | 12 |
+| | runs allowed, spread | 86 | 52 | -4.8 | | |
+| | 100-win clubs; 100-loss clubs | 2.0; 3.2 | .3; .7 | | | |
+| 4 | **No home edge:** home side wins | 53.1 % | 49.9 % | -3.6 | Found (501d): nothing gives it | 4d |
+| 5 | **Hitters with 200 strikeouts** | 2.3 | 11 | +8.5 | **Guessed:** they keep their jobs; strikeouts are spread as in MLB among all hitters | 12, computer managers |
+| | most in a season | 216 | 273, once 330 | | | |
+| | the hardest to strike out | 5.3 % | 10.3 % | | guessed: 517d's saved misses that turn into fouls | contact's leftovers |
+| 6 | **The same nine play every day:** hitters a club uses | 24.9 | 16.9 | -8.9 | **Found:** no substitutes inside a game (known), few moves, no bench in blowouts | computer clubs; pinch hitters M4b |
+| | hitters over 600 plate appearances | 71 | 120 | +4.6 | | |
+| | pitchers a club uses | 33 | 20 | -14 | | |
+| 7 | **Extra innings,** % of games | 8.7 | 10.4 | +6.7 | Guessed: clubs too alike | nobody; read again after 12 |
+| | won by 10 or more, % | 4.1 | 2.9 | -4.6 | same, and no mop-up pitchers | |
+| 8 | **Hitters with 30 steals** (since the bigger bases) | 19.8 | 12.2 | -2.2 | Unknown; the league's steals are nearly right (.65, MLB .71) | **nobody** |
+| 9 | **Pitchers who walk in runs:** walks with the bases full | 7.2 % | 10.4 % | +4.3 | Guessed: the plan doesn't aim for the zone there | **nobody** |
+| 10 | **Tired starters hold up too well:** strikeouts, third time through | 19.6 % | 20.9 % | +7.5 | Unknown | **nobody**; 10b is nearest |
+| | starts of 27 batters or more | 553 | 733 | +3.5 | found (481b): `hook.at` | R2.5 |
+| 11 | **Closers:** 30 saves | 9.7 | 17 | +4.6 | Guessed: one closer all year | bullpens, after R |
+| | relievers over 5.00 | 12 | 27 | | the busiest relievers are too weak, the last ones too good | |
+| 12 | Hit batters, % | .42 | .48 | +3.4 | known | 4b10 |
+| 13 | Double plays (GIDP) a team game | .68 | .61 | -2.3 | known (514) | contact's leftovers |
+| 14 | Sacrifice bunts | .10 | 0 | -3.9 | known | after R |
+
+## Why there are no .300 hitters
+True differences between regulars are as large as MLB's (.0167; MLB .0172). So it isn't that ratings say too little.
+1. **The league's level is .009 low.** Raising everybody by that gives 3.3 .300 hitters, not 8.7. It is hits on balls in play (.280; MLB .292), and **most of it is fly balls: 222 of 1,000 fall, MLB 254.** Homers, walks and strikeouts are right.
+2. **Our regulars are hardly better than the rest.** They hit .004 over the league, MLB's .015. MLB sends 26 plate appearances to its best fifth in the second half and takes 25 from its worst; ours 9 and 9.
+3. **The top is thin.** Even with our 134 best bats, raised by .009, there are 3.3.
+
+**It isn't average alone.** Our 90 busiest: on-base .321 (MLB .337), slugging .413 (.449), wOBA .320 (.337). Our bench is too good: wOBA .275 (.267).
+
+**What if managers judge by results** (your question in 517c)? Playing time shifted as MLB's is would add about .001 of wOBA to the league, some .03 runs a game. *A rough sum; more use of weak benches would take some back.* **R2.5 can absorb it.**
+
+## Regulars and the bench (5b)
+- **Lineups do follow ratings:** inside a club, playing time goes with the overall at .82 and with the true bat at .79. Regulars average 50 overall, the bench 39, the reserves 31.
+- 🚩 **In 15 of 30 clubs a bench bat is truly better than the DH.** *Not looked into; no step owns it.*
+- **Days off and injuries:** 78 rest days a club and 8.3 trips to the injured list by hitters. *No source for MLB's, so not judged.*
+- **Starters by innings are right for the first 120.** The rest are too good (4.26 runs for nine innings, MLB 5.01) and pitch 60 innings each, MLB's 35.
+- **Relievers by role:** save spots are right (wOBA .284; MLB .282). The 60 busiest are too weak (.306; .289), the last ones too good (.318; .344).
+
+## Break it on purpose (item 4): what comes to the owner
+2,400 games each against the 30 clubs of one league. An ordinary club wins 77. *Good to about 1.7 wins.*
+
+| | Wins |
+|---|---|
+| Command staff, the same overall as a Velocity staff | **88.5, Velocity 73.1** |
+| All contact, all walks, all speed, all gloves, all power, each at average price | 80, 80, 77, 73, 72 |
+| The best power bats at any price (overall 75) | 105 |
+| **Nine made-up speedsters (overall 49) who always steal** | **99.8** (11.7 steals a game, 99 % safe) |
+| The same with the Command staff | **113: the only one over 110** |
+| The fastest real players, always stealing; an ordinary club, always stealing | 64; 70 |
+| **Never swing before two strikes** | **77.1: it costs nothing** |
+| Never swing at all; starter never out | 34; 61 |
+| Starter out after two innings | 77 in single games; **10 wins fewer over whole seasons,** as relievers tire |
+
+**Questions for the owner:**
+1. **Should computer pitchers throw strikes to a club that never swings early?** MLB has no such club. *My pick: yes, with 10b.*
+2. **Should anyone be safe 99 % of the time?** No generated club comes near it. *My pick: a ceiling near MLB's best, before a player can train Speed that far.*
+
+*Command against Velocity needs no question: overall prices it wrong. R2.5 owns prices.*
+
+## Skill or luck, situations, matchups
+- **How much repeats is right** for average, on-base, slugging, wOBA and homers (odd games against even). **Hits on balls in play repeat too little:** hitters .13 (MLB .28), pitchers .01 (.21). Pitchers' walks repeat too much (.66; .52).
+- **Luck in the standings is right:** clubs land 3.9 wins from what their runs say, MLB 4.3.
+- **Men on base should help hitters more:** average +.011 (MLB +.018).
+- **On 3-0 a hitter's swing does too little:** slugging .559 (MLB .836); on 2-0 and 3-1 it is .07 to .08 low. *The hardest pitch to groove isn't grooved, or isn't punished: guessed. Nobody owns it; 10b is nearest.*
+- **Same-hand matchups 51 %, MLB 46** (4c).
+- **All sixteen matchups:** strikeouts, walks and homers rise and fall as MLB's do. Two are off: the hitters who strike out least strike out 1.3 to 1.7 points too often against everybody, and the wildest pitchers walk 1 to 2 points too many. Hits on balls in play hardly differ from group to group (.276 to .290; MLB .277 to .318).
+
+## The big test, read as a rehearsal (nothing was spent)
+**It fails:** 9 of 24 gates and 64 of 261 guards out (13 allowed). The gates, in what each allows: hits on flies -5.6, run value by pitch type 2.2, hits on balls in play -1.7, runs -1.4 (4.31; floor 4.35), four-seamers at the bottom 1.4, walks 1.3 (8.66 %), misses up high -1.3, misses by height and type 1.2, hits on grounders -1.1.
+**Whole curves** (505 to 512): typical 2.2 x, 12 of 66 over 4 x, as 510c allows. Worst: grounders' direction 11.2 x, then where sliders, sweepers and curves are missed by height. **Wide look:** 40 of 114 out, typical .67.
+*One line is my tool's fault: "side fouled" (12.5). Season files give a launch angle to 31 fouls of 100, MLB's 88. Other foul lines may lean the same way.*
+
+## Right
+- **Scores:** every total from 0 to 12 runs, shutouts, comebacks, leads held, inning by inning, streaks.
+- **Power:** 40-homer hitters 5.6 (MLB 5.7), 20-homer hitters 98 (92), doubles.
+- **Starters:** ERA leader 2.19 (2.10), median 3.67 (3.61).
+- **Rare games:** no-hitters 5.1 (3.7), cycles 2.0 (3.8), four-homer games .3 (.5).
+
+## Real or fake
+Twenty lines: `out/real-or-fake.md`. The key: `out/real-or-fake-key.md`; don't open it first. *I haven't read the lines or the key.*
+
+## My defaults
+- "Steps" are MLB's six-season standard deviation; steals count from 2023.
+- Skill or luck: 12 of the 32 leagues were played again with other luck (505 to 516), no new leagues.
+- Silly clubs come from spent leagues 501 to 503; every club has ordinary players elsewhere. I added three combined set-ups.
+- Whole curves and the wide look read 8 seasons, the rehearsal 32.
+- Seasons 505 to 536 are marked spent in `rule/seeds.json`.
+- I left `docs/plan.md` and `map.md` alone; your branch had moved on, and I merged it here before writing.
+
+## Not verified
+- **Hidden pitch draws repeat between leagues** (seasons are unsalted), so 32 seasons are worth a little fewer.
+- **Runs from pitch files** miss some on an inning's last ball, on both sides alike.
+- MLB's season pages are Baseball-Reference's; FanGraphs and MLB's stats service refused, so I checked no second source.
+- Nothing by park was read. `test.js`, `gametest.js` and the boot check weren't run: no `js/` change.
