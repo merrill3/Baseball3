@@ -17344,3 +17344,70 @@ One measuring pass, then stopped by the owner's new rule (charter 5.11, "Stop an
 
 ### 522a. The port is checked and merged; Part 1, Contact, is done (the architect, Dec 26, 2026)
 `ball.js` and `tune.js` are the judged copy's, byte for byte, and season 104 is mine pitch for pitch (sha256 `d1f39d59`). All four checks pass here: `test.js` (369), `gametest.js 1000 7` (`8f71bea7`), `boot-check.js`, `seasontest.js` (inside its time limit, after `PARK_RUNS` changed). The two tests that were given more samples were read: the limits are the same, and each reason holds. **Next: 4b10, in two sessions:** first measure the slant of pitch scatter (520j) and nothing else, then build. It waits on the owner's usage.
+
+## 523. Step 4b10a: MLB's misses lie along the throwing arm; our targets are too scattered for the arm alone to copy it (Dec 26, 2026; a cloud session on `claude/r24-04b10a`; measure only)
+**Verdict**
+1. **The slant is mostly the arm's.** The long axis is the pitcher's arm angle plus about 15 degrees, for every type, and it is the same at every count. *Targets with some slant of their own aren't ruled out.*
+2. **Turning our arm's miss alone falls short** for sliders, sweepers, curves, changeups and splitters: at .47 ft a side it is only 30 to 40 % of our spread. Curves need at least .64.
+3. **Our targets are too scattered:** .57 to .71 ft a side on their own. MLB's whole spread across the axis, arm and aim together, is .55 to .62.
+4. **On paper the slant mends much of where pitches land and half of hit batters by side.** It doesn't mend low pitches, two-strike places or walks with the bases full, and it puts about 1 % more pitches in the zone, where we already have too many.
+5. **Walks go with the spread along the axis (+.66), hardly with the spread across (+.18).** So Command should set the length, not the width. Ours ties to both alike (+.75).
+
+**Data.** MLB 2024 to 2026, every other day (1,043,800 pitches; 2026 on the older ruler); ours 104 to 106 (2,177,772). Scripts and full tables: `tools/lib/audit/r24-04b10a/`, `out/`. "Side" is toward the arm; each pitch is read off its pitcher's own mean for that type, count and batter's side.
+
+**1. Shape** (axis in degrees, 90 is straight up; spread along and across, ft; the tie). The architect's `slant.py` agrees.
+| | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| MLB axis | 56 | 41 | 53 | 54 | 42 | 55 | 53 | 57 |
+| MLB along / across | .83 / .62 | .82 / .60 | .87 / .59 | .95 / .55 | .98 / .56 | 1.07 / .57 | .93 / .55 | .99 / .55 |
+| Ours along / across | .75 / .73 | .77 / .71 | .75 / .72 | .78 / .75 | .90 / .70 | .90 / .80 | .82 / .77 | .88 / .79 |
+| Tie, MLB / ours | .27 / .00 | .30 / .00 | .36 / .00 | .47 / -.03 | .50 / -.02 | .54 / -.02 | .46 / .04 | .49 / .03 |
+
+Tails are normal in both: MLB has 4.5 to 4.7 % past 2 spreads and .3 to .4 % past 3; ours 4.6 to 5.2 % and .3 to .8 %. By year and batter's side: `out/q1.txt`.
+
+**2. Arm or aim**
+- **a. It follows the arm: yes.** Axis = 10 to 20 degrees + .92 to 1.01 x arm angle, all eight types.
+- **b. Two in a row can't settle it.** MLB's pairs share 0 to 15 % of the spread and little or none of the slant. But ours share nothing either, though 60 to 70 % of our spread *is* aim: a target drawn afresh each pitch looks like the arm here. *So 520j's "only 5 to 18 % is shared" isn't proof by itself; a and c carry it.*
+- **c. Same slant at every count: yes.** Curves .54 at 0-0, 0-1, 0-2, 1-2 and 3-2; four-seamers .23 to .30. 3-0 had too few pitches with half the days; the architect's 3-0, 3-1 and 2-0 group agrees (.26 to .54).
+
+**3. How pitchers differ** (true spread, luck out)
+- **The slant:** the tie's true spread is .10 to .15 in MLB (four-seamers average .27), 0 to .04 in ours. Much of it is arm angle (r .70 to .91 with the axis). Around that line fastballs still vary more than luck explains (9 to 11 degrees, luck 4), changeups barely.
+- **The lengths:** along, MLB .07 to .14 ft and ours .04 to .07; across, .05 to .08 and .04 to .08.
+- **Walks** (four-seamers, 453 pitchers, luck in walk rate taken out): verdict 5.
+
+**4. The mean place by count, against his own 0-0:** ours are off by more than .1 ft in 32 of 151 cells by side and 50 by height. The three MLB years range .01 to .10 in most cells, up to .3 in thin ones (3-ball counts, splitters).
+| MLB / ours, ft | side | height |
+|---|---|---|
+| 0-2 sliders, same-side batter | -.51 / -.26 | -.53 / -.40 |
+| 0-2 sweepers, same side | -.73 / -.44 | -.48 / -.27 |
+| 0-2 curves, same side | -.43 / -.23 | -.77 / -.63 |
+| 0-2 changeups, same side | -.08 / **+.15** | -.57 / -.34 |
+| 0-2 four-seamers, other side | +.12 / +.07 | +.62 / +.38 |
+| 1-1 sliders, sweepers, curves, changeups, both sides | -.16 to +.03 / -.03 to +.01 | -.14 to -.26 / -.03 to 0 |
+| 3-2 four-seamers, same side; other side | +.06 / +.02; -.07 / 0 | -.05 / **+.23**; -.08 / **+.16** |
+| 2-0 four-seamers, same side | +.05 / +.01 | -.11 / 0 |
+
+Three patterns: ours **do nothing at 1-1**, go **half as far off the plate at 0-2** to same-side batters, and **treat 3-2 as a two-strike count** where MLB goes back to the zone.
+
+**5. The rule on paper.** *Whole*: every pitch's whole deviation laid on the arm's axis, total size kept. *Arm*: only the arm's part turned. The arm's part isn't in the export, so it was drawn from each pitcher's Command, assuming normal targets.
+| | MLB | Ours | Whole | Arm |
+|---|---|---|---|---|
+| Tie, FF / SL / CU / CH | .27 / .47 / .54 / .46 | .00 / -.03 / -.02 / .04 | .28 / .46 / .55 / .48 | .28 / .31 / .25 / .32 |
+| Nine boxes, points in the wrong box (MLB 2024 against 2026: 7.7) | 0 | 20.9 | **12.6** | 14.3 |
+| Hit batters, same / other side, by our own chance formula (real: MLB 1.42, ours .55) | 1.54 | .57 | **1.14** | 1.10 |
+| Hit batters, same side: share under 2 ft / over 3.5 | 3 / 47 | 17 / 23 | 3 / 44 | 5 / 40 |
+| Hit batters, other side: the same | 59 / 10 | 20 / 21 | 56 / 8 | 48 / 9 |
+| Under 1 ft, %: all / two strikes | 8.3 / 12.7 | 5.7 / 8.3 | 6.3 / 9.0 | 6.1 / 8.7 |
+| In the zone, %: 0-0 / 0-2 / 3-2 (MLB in all by year: 45.8, 46.7, 48.4; ours 49.6) | 51.4 / 29.3 / 55.7 | 53.9 / 31.6 / 58.2 | 55.0 / 33.2 / 58.9 | 54.4 / 33.1 / 57.9 |
+| Sliders and sweepers, two strikes, low and off to the glove side, % | 22.9 | 8.8 | 16.0 | 13.7 |
+| Bases full, 3 balls: in the zone, % | 57.9 | 58.8 | 59.2 | 57.9 |
+
+- **Better:** the nine boxes, hit batters' side and height, buried breaking balls. **Worse:** the zone share. **Stays:** low pitches, places by count, walks with the bases full (6.6 per 100 batters, ours 9.2; we throw as many strikes there with 3 balls, so *place isn't the cause; the cause is unknown*).
+
+**The lever I would add** (Claude's default; not built). In `throwPitch`, two normals on an axis of **15 degrees + arm angle**: along FF .74, SI .73, FC .78, SL .87, ST .92, CU 1.00, CH .85, FS .92 ft at average Command; across .46, .43, .41, .35, .36, .36, .35, .36. **Command scales the length only.** With it, targets drawn in from .57-.71 to about **.40** ft a side, so each type's total stays. *The .40 is my assumption:* the data only cap MLB's aim at its spread across (.55 to .62). Any split that keeps the totals fits as well. Fallback: turn the arm's .47 and leave targets alone.
+**What I expect a season to show:** ties within .05 of MLB's; hit batters same / other near 1.1; the boxes' misfit near 13; zone share up about 1 point unless the targets give it back; walks with the bases full unmoved.
+
+**Not sure:** the arm's and aim's true sizes; how hitters react (paper moves pitches, not swings); what narrower targets do to Command's worth; half the MLB days, so rare cells are thin. **Places by count (part 4) are a second fault with its own fix**, untested here.
+**Process:** the questions were run together once MLB's data was in, so there is one results commit, not one a question. Nothing in `js/` changed, so the game's tests weren't run.
+
+**Prompt for the build:** *"Read `state.md` 523 and build step 4b10b behind levers, off by default: (E1) the arm's miss on an axis of 15 degrees + arm angle at today's size; (E2) 523's lengths and widths by type, Command on the length only, targets drawn in to about .40 ft a side. Then, as its own arm, (E3) E2 with 523 part 4's places by count. Judge each on fresh seeds with `r24-04b10a/q1.py`, `q4.py`, `checks.py`: ties, nine boxes, hit batters by side and height, zone share by count, walks, runs, Command's worth. Merge nothing."*

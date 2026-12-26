@@ -1,0 +1,56 @@
+ours without an arm angle 0 scatter 0.467
+   FF axis = 18 + 0.93 x arm angle; along 0.84 across 0.61, ratio 1.38, total 1.03 | ours total 1.05, the arm's part of it 40 %
+   SI axis = 10 + 0.95 x arm angle; along 0.83 across 0.59, ratio 1.42, total 1.02 | ours total 1.05, the arm's part of it 40 %
+   FC axis = 14 + 0.98 x arm angle; along 0.88 across 0.57, ratio 1.53, total 1.05 | ours total 1.04, the arm's part of it 40 %
+   SL axis = 16 + 0.98 x arm angle; along 0.96 across 0.53, ratio 1.81, total 1.10 | ours total 1.08, the arm's part of it 38 %
+   ST axis = 11 + 1.00 x arm angle; along 1.00 across 0.54, ratio 1.84, total 1.13 | ours total 1.14, the arm's part of it 35 %
+   CU axis = 14 + 0.93 x arm angle; along 1.08 across 0.54, ratio 2.01, total 1.21 | ours total 1.20, the arm's part of it 30 %
+   CH axis = 16 + 1.01 x arm angle; along 0.94 across 0.53, ratio 1.77, total 1.08 | ours total 1.12, the arm's part of it 35 %
+   FS axis = 20 + 0.92 x arm angle; along 1.00 across 0.54, ratio 1.86, total 1.13 | ours total 1.18, the arm's part of it 32 %
+the arm's lopsidedness needed (1 is a straight line; past 1 the arm alone cannot): {'FF': 0.75, 'SI': 0.8, 'FC': 0.96, 'SL': 1.3, 'ST': 1.45, 'CU': 1.88, 'CH': 1.39, 'FS': 1.62}
+r after: whole {'FF': 0.28, 'SI': 0.31, 'FC': 0.36, 'SL': 0.46, 'ST': 0.48, 'CU': 0.55, 'CH': 0.48, 'FS': 0.51} arm {'FF': 0.28, 'SI': 0.3, 'FC': 0.33, 'SL': 0.31, 'ST': 0.29, 'CU': 0.25, 'CH': 0.32, 'FS': 0.29}
+1. in the zone (.83 ft, 1.6 to 3.4) by count
+  MLB    0-0 51.4 0-1 42.4 0-2 29.3 1-0 52.7 1-1 47.3 1-2 34.9 2-0 56.7 2-1 54.2 2-2 43.6 3-0 60.2 3-1 58.8 3-2 55.7
+  ours   0-0 53.9 0-1 45.1 0-2 31.6 1-0 54.6 1-1 50.0 1-2 37.6 2-0 58.7 2-1 56.6 2-2 46.4 3-0 60.7 3-1 61.2 3-2 58.2
+  whole  0-0 55.0 0-1 46.2 0-2 33.2 1-0 55.3 1-1 51.0 1-2 39.0 2-0 59.1 2-1 57.1 2-2 47.5 3-0 60.6 3-1 61.2 3-2 58.9
+  arm    0-0 54.4 0-1 45.9 0-2 33.1 1-0 54.8 1-1 50.4 1-2 38.7 2-0 58.3 2-1 56.3 2-2 46.9 3-0 60.0 3-1 60.6 3-2 57.9
+   MLB years range 2.5 2.5 2.0 3.4 3.0 1.4 3.1 3.2 2.1 3.8 1.3 2.9
+2. nine boxes, share of pitches: above, level, below x arm side, over the plate, glove side; under two strikes | two strikes
+  FF    MLB     4.3 15.2  1.3 /  7.9 54.8  9.6 /  0.3  4.7  1.7  |   6.8 25.0  2.3 /  6.3 46.0  9.2 /  0.2  2.8  1.2
+  FF    ours    2.3 14.6  2.7 /  7.7 56.7  9.2 /  0.8  5.0  1.0  |   4.1 21.3  4.6 /  9.2 47.6 10.3 /  0.4  2.0  0.5
+  FF    whole   3.9 15.4  1.3 /  6.1 56.9  9.1 /  0.3  5.2  1.9  |   6.2 22.2  2.4 /  6.7 48.0 11.2 /  0.1  2.1  1.0
+  FF    arm     3.8 15.7  1.3 /  6.0 56.9  8.9 /  0.3  5.3  1.9  |   6.1 22.5  2.4 /  6.6 48.2 10.9 /  0.2  2.2  1.0
+  SI    MLB     3.0  4.7  0.3 / 16.5 55.3  6.1 /  1.3 10.2  2.5  |   3.1  8.4  1.0 / 11.2 53.0 11.1 /  1.1  8.1  3.1
+  SI    ours    1.8  5.5  0.8 / 15.7 57.3  6.7 /  2.8  8.3  1.2  |   2.2  6.8  1.8 / 14.0 50.8 12.2 /  2.4  7.7  2.1
+  SI    whole   3.4  5.0  0.3 / 15.1 57.5  5.6 /  1.2  9.5  2.3  |   3.8  7.0  0.8 / 13.0 51.5 10.9 /  1.1  8.1  3.7
+  SI    arm     3.1  4.4  0.3 / 16.2 57.5  6.3 /  1.2  8.7  2.3  |   3.7  6.3  0.8 / 13.9 51.6 11.8 /  1.0  7.4  3.6
+  SL+ST MLB     1.7  3.7  0.3 /  6.2 46.9 12.0 /  0.5 15.8 13.0  |   0.8  2.2  0.3 /  4.1 34.7 14.3 /  0.7 20.0 22.9
+  SL+ST ours    0.3  3.0  1.1 /  5.1 49.5 18.2 /  1.5 15.6  5.6  |   0.1  0.8  0.4 /  4.4 39.3 24.3 /  1.6 20.1  8.8
+  SL+ST whole   1.2  4.1  0.2 /  4.6 52.3 12.8 /  0.3 13.6 11.0  |   0.6  1.5  0.1 /  4.3 43.5 17.3 /  0.4 16.3 16.0
+  SL+ST arm     0.8  3.5  0.4 /  5.4 50.6 15.5 /  0.6 14.2  9.0  |   0.3  1.1  0.2 /  4.9 41.4 20.1 /  0.7 17.5 13.7
+  CU    MLB     3.3  3.9  0.1 /  9.6 44.3  4.8 /  1.1 22.5 10.3  |   1.5  1.8  0.0 /  7.1 31.1  4.7 /  1.9 33.9 18.0
+  CU    ours    0.9  5.5  1.1 /  6.9 46.3  9.7 /  3.1 22.2  4.3  |   0.2  1.1  0.3 /  5.4 36.2 13.1 /  3.4 32.0  8.2
+  CU    whole   2.7  4.5  0.1 /  7.9 48.6  6.2 /  0.6 19.6  9.7  |   0.9  1.0  0.0 /  7.5 38.5  7.0 /  0.9 28.3 16.0
+  CU    arm     1.7  5.7  0.5 /  7.3 46.5  8.0 /  1.8 22.0  6.6  |   0.5  1.3  0.1 /  6.2 37.1 10.2 /  2.0 30.9 11.6
+  CH+FS MLB     2.7  1.8  0.0 / 18.1 38.9  1.7 /  3.9 28.3  4.5  |   1.9  1.1  0.0 / 18.3 29.0  1.4 /  7.7 35.2  5.4
+  CH+FS ours    1.1  3.5  0.4 / 15.5 42.1  5.0 /  6.8 23.4  2.2  |   0.8  2.1  0.2 / 17.5 32.4  5.3 /  8.8 29.9  3.0
+  CH+FS whole   2.9  2.6  0.1 / 17.0 41.5  2.7 /  2.5 26.8  4.0  |   2.3  1.4  0.0 / 20.0 30.9  2.6 /  3.9 33.7  5.1
+  CH+FS arm     2.2  3.2  0.1 / 16.3 41.6  3.4 /  4.1 25.9  3.2  |   1.8  1.8  0.1 / 18.7 31.7  3.5 /  5.9 32.4  4.2
+   misfit, sum of absolute gaps to MLB over the 9 boxes x 8 types x 2, points: {'ours': 20.9, 'whole': 12.6, 'arm': 14.3} MLB year on year 7.7
+3. hit batters per 1,000 pitches, same / other side, ratio; share of them under 2 ft, 2-3.5, over 3.5: same | other. real, then by our own chance (PITCH.hbp) on every pitch
+   real: MLB 3.38 / 2.38 = 1.42 ; 1 35 64 | 63 20 17 
+         ours 2.29 / 4.16 = 0.55 ; 17 58 24 | 20 57 23
+   chance: MLB    3.58 / 2.32 = 1.54 ; 3 50 47 | 59 30 10
+   chance: ours   2.57 / 4.55 = 0.57 ; 17 60 23 | 20 59 21
+   chance: whole  3.36 / 2.93 = 1.14 ; 3 53 44 | 56 36 8
+   chance: arm    3.28 / 2.99 = 1.10 ; 5 56 40 | 48 44 9
+4. under 1 ft, % of pitches, all; two strikes; by type
+  MLB    8.34 12.74 FF 1.2 SI 2.9 FC 4.3 SL 15.3 ST 11.4 CU 20.2 CH 16.2 FS 21.2
+  ours   5.69 8.29 FF 1.2 SI 2.1 FC 2.4 SL 9.6 ST 5.7 CU 15.1 CH 11.9 FS 16.2
+  whole  6.32 8.98 FF 1.4 SI 2.5 FC 2.6 SL 10.7 ST 7.7 CU 14.7 CH 13.4 FS 17.6
+  arm    6.13 8.72 FF 1.5 SI 2.1 FC 2.8 SL 10.4 ST 5.5 CU 15.4 CH 13.3 FS 17.6
+5. bases full: walks per 100 batters; in the zone all, 3 balls (else, 3 balls)
+  MLB    6.6 (else 8.2) 46.2 57.9 (57.1)
+  ours   9.2 (else 8.8) 48.1 58.8 (59.3)
+  whole  - 49.2 59.2 (59.7)
+  arm    - 48.7 57.9 (58.9)

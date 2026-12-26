@@ -1,0 +1,17 @@
+zone share by year {'2024': 45.8, '2025': 46.7, '2026': 48.4} ours 49.6 | height, width sd by year {'2024': (2.304, 0.667), '2025': (2.326, 0.653), '2026': (2.332, 0.636)} ours 2.372 0.647
+MLB walk rate repeats (whole sample) 0.45, pitchers 414; four-seamers: walks with along +0.45, across +0.12, of which luck in walks taken out +0.66 +0.18
+   FF n453 axis on arm angle: r 0.70, slope 1.00; off the line sd 9.2 degrees, luck alone about 4.3 (median)
+   SI n181 axis on arm angle: r 0.74, slope 0.90; off the line sd 11.2 degrees, luck alone about 4.5 (median)
+   SL n128 axis on arm angle: r 0.89, slope 1.10; off the line sd 5.4 degrees, luck alone about 2.7 (median)
+   CU n66 axis on arm angle: r 0.83, slope 0.90; off the line sd 6.1 degrees, luck alone about 2.1 (median)
+   CH n100 axis on arm angle: r 0.91, slope 1.09; off the line sd 3.6 degrees, luck alone about 2.8 (median)
+ours walk rate repeats (whole sample) 0.67, pitchers 1099; four-seamers: walks with along +0.61, across +0.61, of which luck in walks taken out +0.75 +0.75
+spread each way, ft: the least MLB's arm can be if aims have no slant; the most MLB's aim can be (its whole spread across); ours: arm, aim
+   FF 0.39  0.62 | 0.47  0.57
+   SI 0.40  0.60 | 0.47  0.58
+   FC 0.45  0.59 | 0.47  0.57
+   SL 0.54  0.55 | 0.47  0.60
+   ST 0.57  0.56 | 0.47  0.65
+   CU 0.64  0.57 | 0.46  0.71
+   CH 0.53  0.55 | 0.46  0.64
+   FS 0.58  0.55 | 0.47  0.69
