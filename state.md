@@ -16747,7 +16747,7 @@ Tools: `r24arch/contactgem2.py`, `heatbybat.py`; out: `contactgem2.txt`. MLB 202
 
 | # | What | MLB | Ours | Steps | Cause | Owner |
 |---|---|---|---|---|---|---|
-| 1 | 🚩 **A pitcher left in to walk 25 and give up 42 runs** (season 508). Most walks by one pitcher in a game | 7.7 | 16, once 40 | +16 | **Found:** the bullpen is empty and the last pitcher must finish, however tired (`manager.js`, `change`). About 155 team games a season empty it; 2 or 3 go this wrong. No position player pitches | bullpens, after R. *I would mend it sooner* |
+| 1 | 🚩 **A pitcher left in to walk 40 and give up 50 runs, on 306 pitches** (season 528). Most walks by one pitcher in a game | 7.7 | 16, once 40 | +16 | **Found:** the bullpen is empty and the last pitcher must finish, however tired (`manager.js`, `change`). About 155 team games a season empty it; 2 or 3 go this wrong. No position player pitches | bullpens, after R. *I would mend it sooner* |
 | 2 | **.300 hitters** a season | 8.7 | 1.3 | -4.4 (league average) | **Found, three parts,** below | contact's leftovers, 12, computer managers |
 | | batting champion | .331 | .306 | | | |
 | | regulars under .220 | 8 | 43 | | | |
