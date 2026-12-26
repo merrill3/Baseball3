@@ -17598,3 +17598,83 @@ So he is too tight at the sides and too loose below and above. *MLB's own zone s
 **Next: 4b10c** (`docs/overhaul/r24/04b10c-eyes-and-umpire.md`): how high a pitch looks by type, then the umpire's edges, with A on. Then A, both of these and the 14 failing tests go through one port.
 **To the owner** (their choices, where MLB says otherwise): nibbling paying off with Command (MLB: no link either way) and sharp pitchers coming inside more (MLB: the opposite). Both are at 0 in A until they say.
 **For R2.5:** Command's worth fell from .32 to .22 runs; pitchers' walks spread 2.95 (MLB about 1.5). Read both again after 4b10c, since the walks' cause may be the spread's too.
+
+## 526. Step 4b10c: with MLB's eyes and MLB's umpire on arm A's places, walks come back by themselves (10.6 to 9.1 %); strikeouts rise to 23.8 % because our hitters miss too many early swings (Dec 26, 2026; a cloud session on `claude/r24-04b10c`; levers, off by default)
+**Verdict**
+1. **Our hitters now swing where MLB's do.** Mean gap over the table's 99 cells 1.6 points (A: 5.8; limit 3); one cell of 93 is more than 6 off (A: 54). High curves at 3-1: 7 % (A 39; MLB 12, of only 34 pitches).
+2. **Walks are back in the band without being fitted:** 9.06 % (band 7.2 to 9.2; A 10.59). Told before playing: 9.0. Runs 4.38, told 4.34.
+3. 🚩 **Strikeouts leave the band: 23.78 % (21 to 23.5), told 24.0.** The cause is shown: ours miss 25.0 % of swings with no strikes and 25.4 with one, MLB's 20.3 and 21.9. With MLB's misses count by count the same sum gives **22.5 strikeouts and 8.9 walks**. It was there before (A 24.1 and 24.4). Not retuned, as the brief says.
+4. 🚩 **524a's low edge was a ruler's error, and I fitted against its table.** On the same heights MLB's umpires call *more* low strikes than ours, not fewer (part 3). The brief's low row can't pass together with its balls row; I took the balls.
+5. *I would take HU2 and turn to misses by count next.*
+
+**Data.** MLB every other day, 2024 to 2026 (1,043,800 pitches, 2026 on the older ruler). Fitted on MLB's own pitches, tried on 104 to 107 (two tries), **judged once on 361 to 364**. `tools/lib/audit/r24-04b10c/` (`arms/hu2.json`, `out/`, `plan.md`).
+
+**1. The judged seasons (361 to 364)**
+| Measure | MLB | Today | A | **HU2** | Passes at |
+|---|---|---|---|---|---|
+| Swings by height: mean gap; worst cell; cells over 6 off | - | 5.5; 33; 54 | 5.8; 29; 54 | **1.6; 6.9; 1** | under 3; 6; 0: *one cell misses by .9* |
+| Swings beside the plate, mean gap | - | 2.5 | 2.1 | **1.6** | no worse: pass |
+| Curves 3.2 to 4.2 ft high at 3-1, % | 12 | 42 | 39 | **7** | under 20: pass |
+| Called strikes by inch on raw heights, worst: sides / low / high | - | 15 / 19 / 9 | 14 / 19 / 9 | **3.9 / 4.3 / 2.3** | 4: *low misses by .3* |
+| Balls a 100 pitches on the same places | 36.2 | - | 38.1 | **35.7** | .5: *at the line (.52)* |
+| Walks, % | 8.20 | 8.73 | 10.59 | **9.06** | read: in |
+| Strikeouts, % | 22.25 | 22.51 | 22.10 | **23.78** | read: **out** |
+| Runs, homers a team-game | - , 1.153 | 4.48, 1.144 | 4.73, 1.127 | **4.38, 1.091** | read: runs in |
+| Walks with the bases full, % | 6.6 | 9.7 | 11.4 | 9.8 | read |
+| Chase % / misses a swing in, out | 30.1 / 16.3, 42.9 | 28.9 / 17.5, 42.7 | 27.8 / 17.1, 43.3 | 29.9 / 17.3, 44.5 | read |
+| Pitches a batter | 3.89 | 3.93 | 3.99 | 3.93 | read |
+
+The cell that misses: fastballs .6 to .9 ft high with two strikes, MLB 16, ours 9 (1,987 pitches). The A column's balls are 524's. *HU2's homers are 3 % under A's: half is fewer batters a game, the rest isn't traced.*
+| Swing %, MLB / HU2 | 0 ft | .6 | .9 | 1.2 | 1.5 | 1.8 | 2.2 | 2.8 | 3.2 | 3.5 | 3.8 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Fastballs, no strikes | 2/2 | 4/5 | 9/10 | 17/18 | 28/28 | 42/44 | 55/59 | 56/59 | 46/47 | 30/30 | 12/13 |
+| one | 4/3 | 7/8 | 15/16 | 30/29 | 45/45 | 66/66 | 81/81 | 84/82 | 75/72 | 54/52 | 24/27 |
+| two | 6/3 | 16/9 | 23/21 | 38/39 | 58/59 | 77/80 | 90/92 | 94/92 | 89/87 | 74/73 | 44/45 |
+| Breaking, no strikes | 15/10 | 24/19 | 30/28 | 39/38 | 45/45 | 47/48 | 44/43 | 31/29 | 18/16 | 9/7 | 3/2 |
+| one | 20/15 | 35/31 | 46/47 | 60/63 | 72/74 | 78/78 | 76/75 | 60/61 | 43/40 | 23/21 | 10/8 |
+| two | 24/21 | 42/44 | 59/63 | 75/78 | 86/88 | 92/92 | 93/91 | 85/85 | 69/68 | 50/49 | 22/22 |
+| Changeups, splitters, no strikes | 8/10 | 18/18 | 30/31 | 46/42 | 57/57 | 65/64 | 62/62 | 43/44 | 22/22 | 8/8 | 3/2 |
+| one | 9/10 | 24/25 | 41/42 | 60/61 | 77/77 | 86/86 | 86/87 | 69/72 | 49/46 | 21/22 | 11/7 |
+| two | 13/15 | 35/35 | 56/57 | 75/77 | 87/89 | 94/95 | 95/95 | 89/90 | 67/72 | 48/46 | 15/19 |
+
+`whole.py`: the typical curve is 1.3 times as far off as an MLB season (A 1.8, today 1.7). Misses are now in the right place too: all 10.3 today, 6.6 in A, **4.6**; curves' misses by height 17.9, 13.0, **3.0** (MLB 2.7).
+
+**2. The eyes (`CPU.swing.seem`)**
+- **One share does nearly all of it.** Seemed height = place + share x (what the type falls - 2.18 ft). On MLB's own pitches the mean gap went from 6.9 to 3.2 with that share alone (39 days of 2024), and from 7.2 to 2.4 with the swing's old numbers fitted again beside it (all of 2024). A curve then seems .6 to .8 ft higher than it ends (by strikes), a four-seamer .2 to .3 lower.
+- **It is the type's fall, not this pitcher's.** Between types the share is .28; between pitchers of one type it is 0 (-.06): nobody's bigger curve fools more *for the choice to swing*. So the lever uses the type's fall at average speed. *A throw that falls more than its pitcher's usual isn't seen at all (share .7 to 1.1). Not built: our hitters' noise already covers it.*
+- **The share falls with strikes:** .29, .25, .20.
+- **Better hitters are fooled less: yes.** By thirds of chasing (2024, sorted on the other half of the games) the share is .26, .29, .31; by misses no difference (.28, .29, .29). So a pitch he doesn't read (`readChance`) adds .23, which the fit asks for too (.24).
+- **What is left over:** low pitches count less by strikes (.64, .74, .81 of each foot below the zone); the upper edge moves +.13, +.02, -.07 ft by strikes; changeups' and splitters' upper edge sits .24 ft lower, *the only number by type*. Free numbers for all eight types came to .11 ft at most and gave .1 point: left out.
+- `line`, `take` and the types' `lean` and `take` were fitted again with it. Where the bat goes on a swing didn't move.
+
+**3. The umpire (`PITCH.callAt`)**
+| Feet out from the box (raw heights) | Sides | Low | High | Softness, sides / low / high |
+|---|---|---|---|---|
+| **2024 to 2026 (built)** | +.07 | +.09 | -.02 | .060 / .065 / .079 |
+| 2024; 2025 | +.11; +.07 | +.12; +.11 | +.01; .00 | .065; .061 / .069; .069 / .080; .082 |
+| 2026 alone | +.04 | +.05 | -.05 | .050 / .053 / .072 |
+
+- **Why raw heights.** MLB's zones end at 1.48 ft on average (with the ball), our one zone at 1.6. 524a's table read MLB from each batter's own edge and ours from 1.6, so the same height counted as "outside" for one and "inside" for the other. A's places are in feet from the ground, so the calls must be too: 0 to 1 inch under 1.6 ft MLB calls 54 % strikes, today's game 36, HU2 58. **In 524a's reading our low edge is now worse (0 to 1 out: 17 against 58)** and its sides and high edge are right (`out/habits-361.txt`).
+- **2026 alone** would give .9 more balls a 100 pitches than the three years together; 2024 alone .9 fewer.
+
+**4. Part 0:** the sinker's oval leans 44 degrees (50 in A, MLB 42), the sweeper's 44 (48, MLB 42), on paper. Aim's scatter only (`place.turn`); no other type's length, width or tie moved, nine boxes 4.8 wrong (5.2).
+
+**5. Told and played** (104 to 107; strikeouts, walks, runs)
+| | A | H | U | HU | HU2 |
+|---|---|---|---|---|---|
+| Told | - | 23.3, 9.8, 4.50 | 23.5, 9.6, 4.45 | 24.3, 8.9, 4.30 | - |
+| Played | 22.4, 10.64, 4.73 | 22.6, 10.03, 4.59 | 23.6, 9.68, 4.49 | 23.9, 8.97, 4.34 | 24.0, 9.01, 4.34 |
+
+**6. Read, not judged**
+- 🚩 **Pitchers' walks still spread too wide:** true sd 2.70 (A 3.22, today 2.38, MLB 1.5 to 1.9 by year). *Where it comes from:* the balls each pitcher's **places** alone would bring spread 3.35 points a 100 pitches, MLB's 2.0 to 2.75; the hitters' and umpire's part is no wider than MLB's (.8 against .9 to 1.2). So it is A's aim and miss, not the eyes. Also, MLB's wild pitchers get a little back from hitters (tie -.2 to -.6), ours nothing.
+- **Command's worth:** .24 runs a sd (A .25, today .36 on these seeds).
+- **Chase by skill, true sd in points:** hitters 4.9 (MLB 5.3 to 5.7), pitchers 2.6 (2.5 to 2.6).
+- **Hard contact by height:** as before, 22 / 31 / 40 / 41 / 40 / 34 %, MLB 15 / 29 / 41 / 43 / 36 / 31.
+
+**7. What I decided** (Claude's defaults): raw heights for the umpire; the type's fall in place of the pitch's own; the table's cells count beside finer cells in the fit; the second try's one new number a strike count (`high`); all three odds joined with one `corner` number; two package files my first install dropped in the folder were deleted before any commit.
+
+**Not sure:** why homers a batter fell 1.5 %; the remaining .7 walks over MLB (the wide spread of pitchers' places is part of it, not measured); MLB is half the days; the first try's paper table hid the low two-strike fastball cell (11 on paper, 9 played).
+`docs/plan.md` is left to the architect, as in 4b10b.
+**Checks.** Levers off: `test.js` running, not finished at this commit, `gametest.js 1000 7` passed, **checksum `8f71bea7`**, boot check and `seasontest.js` passed. Levers on (HU2): `gametest.js 1000 7` passed (checksum `6e064ecf`); `test.js` running, not finished at this commit.
+
+**Prompt for the next step (once ruled):** *"Read `state.md` 526. With `tools/lib/audit/r24-04b10c/arms/hu2.json` on, find why our hitters miss 25 % of swings with no strikes where MLB's miss 20 %, and 25 against 24 with two: by type, place and count, on MLB's own pitches first. Fit misses by place and count, not the strikeout rate. Merge nothing."*
