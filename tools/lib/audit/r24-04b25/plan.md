@@ -52,3 +52,5 @@ At the wall with no time to spare ours still catch 23–26 %, MLB's 13: `legs.wa
 
 ## Arm a6 = a5 + legs.wall .56: the final arm
 Fresh fit seasons 108–111, then judged ONCE on 345–348. Expected: doubles 1.555 (±.02), triples .133 (±.008), homers 1.157 (±.02), hits on grounders .2645 (±.0025), runs 4.52, hard flies that stay .088 (±.003), 35–50° .011; launch and side rows inside .025 (nearest the edge: 10–15 and −15..0 at −.02, 0..15 at +.017); exit rows 70–80, 100–105 and 105+ out as above.
+
+a6 on 108–111 (fresh): doubles 1.567, triples .1392, homers 1.133, hits on grounders .2637, runs 4.45, hard flies that stay .0885, every launch and side row within .023; exit rows +.029, −.047, −.026. As expected. Now judged once on 345–348.
