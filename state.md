@@ -17157,3 +17157,10 @@ The owner pasted an outside answer to `gemini/ground-balls.md`. Its tests were r
 5. **Where Savant marks a ball: a small part.** Parks differ in the share at 16 to 32 degrees by about 1.6 points beyond luck, for visitors and home hitters alike (r .55). *Marking or the ground itself; not separated.*
 6. **Left-handed batters pull grounders 3 to 4 degrees more** than right-handed ones (15.8 and 11.9) with the same bat directions; ours are alike. New, for the same step.
 7. **Ruled** (Claude's default): a step of its own, **7b2**, before 7c: the bend and the two sides, all launches (flies use the same rule), then hits on grounders and double plays read again. Not now: 4b25 is changing the field.
+
+### 520i. 4b25's early note, and what I answered (the architect, Dec 26, 2026)
+The session's arm a5 meets every gate on seasons 104 to 107 but one (*its numbers; not checked by me yet*). Causes it found: outfielders too sure of catches; doubles credited when a batter only took the base on the throw; center fielders start .1 s sooner; a rolling ball lacked air resistance; a flat ball's first bounce on grass. Answered:
+1. **The wall mend (520d) was missing from its levers, and it still read the old hard-fly gate.** Judging on 345 to 348 is held for the mend and the plain-park gate.
+2. **A fault of mine:** Savant gives launch in whole degrees, ours in decimals, so `doubleskind.py` set MLB's 14.5 to 19.5 beside our 15 to 20. Ours are rounded first from now on. *Every other launch row of mine that compares played seasons has the same half-degree slip.*
+3. **Doubles by exit speed** are judged on MLB's own balls through our field (515a); the played rows belong to contact.
+4. **For 7c:** grounders 30 to 35 degrees to the right side go to our first baseman 82 % of the time, MLB's 46 (its second baseman takes 28).
