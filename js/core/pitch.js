@@ -539,10 +539,10 @@
     return Math.round(late - early + (w.b.bat.timingLean || 0) + g.rng.normal(0, sd));
   }
 
-  // Feet a pitch falls on its way (4b10c): gravity over its flight, less its own lift.
-  function fallOf(pitch, type) {
-    const t = flightMs(pitch.speed, pitch.ext) / 1000;
-    return 0.5 * T().PITCH.approach.g * t * t - (pitch.vz === undefined ? type.vz : pitch.vz) / 12;
+  // Feet a type falls on its way at an average pitcher's speed (4b10c): gravity over its flight, less its own lift.
+  function fallOf(type) {
+    const D = B3.data.PITCH[type], t = flightMs(T().PIT.velo * D.v, T().PIT.ext) / 1000;
+    return 0.5 * T().PITCH.approach.g * t * t - D.vz / 12;
   }
 
   // A CPU hitter's read of where the pitch will cross, for swing or take. He reads a share of the
@@ -562,8 +562,10 @@
     const g1 = pitch.move || 1, gm = Math.max(1, g1), k = C.lookShare * Math.min(1, g1) / 12;
     let x = pitch.x + k * (hx - mirror * type.hx * gm), z = pitch.z + k * (vz - type.vz * gm);
     // R2.4 step 4b10c (CPU.swing.seem, off without it): he must choose before the pitch is done falling, so it seems headed higher than it
-    // ends by a share of its fall (gravity over its flight less its own lift) past what he expects of any pitch, and lower if it falls
-    // less. One he didn't pick up seems so by the bigger share. It takes the place of the misread's height, which could only draw him in.
+    // ends by a share of what its type falls past what he expects of any pitch (at), and lower if it falls less. The type's own fall, not
+    // this throw's: MLB's hitters aren't fooled more by a curve that falls more than others'. One he didn't pick up seems so by unread
+    // more. Below the zone each foot counts for less, by strikes (low), and a type's upper edge may sit lower (top, feet). It takes the
+    // place of the misread's height, which could only draw him in.
     const E = C.seem;
     // A misread draws his eye toward the zone, never away from it (step 1.5 task 4, lookCloser): a pitch he takes for a
     // fastball looks like a strike, so being fooled shows as chasing (MLB 2024: hitters swing at off-speed strikes as
@@ -574,7 +576,12 @@
       if (Math.abs(x) > Math.abs(pitch.x)) x = pitch.x;
       if (up(z) > up(pitch.z)) z = pitch.z;
     }
-    if (E) z = pitch.z + (E.share + E.unread * u) * (fallOf(pitch, type) - E.at) + ((E.type && E.type[pitch.type]) || 0);
+    if (E) {
+      const Z = B3.data.ZONE;
+      z = pitch.z + (E.share + (E.unread || 0) * u) * (fallOf(pitch.type) - E.at);
+      if (z < Z.bottom) z = Z.bottom - (Z.bottom - z) * E.low[Math.min(g.strikes, 2)];
+      else if (z > (Z.bottom + Z.top) / 2) z += (E.top && E.top[pitch.type]) || 0;
+    }
     // An early read helps him lay off a breaking ball (Session 33, step 2.1d item 4, owner's choice): an off-speed pitch he picked
     // up that is headed off the plate looks farther off by his Recognition's bat.layOff (a poor recognizer's, below 0, closer).
     const lay = T().TYPE[pitch.type].breaking && B3.data.zoneEdge(pitch.x, pitch.z) > 0 ? (1 - u) * (w.b.bat.layOff || 0) : 0;
