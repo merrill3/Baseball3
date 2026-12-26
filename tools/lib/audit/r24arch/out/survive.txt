@@ -1,0 +1,9 @@
+MLB 60-150 batters (340): K 26.9, wOBA 0.264, bat speed 70.4 | true sd K 5.89, HR 0.70, wOBA 0.017, misses 5.98, bat speed 2.60 | tie K-HR 0.67 +- 488.23, K-contact 0.76 | misses a mph of bat speed, same places +1.18 +- 0.13 points
+MLB 150-300 batters (380): K 24.5, wOBA 0.285, bat speed 70.5 | true sd K 5.47, HR 0.96, wOBA 0.017, misses 5.83, bat speed 2.59 | tie K-HR 0.59 +- 0.10, K-contact 0.81 | misses a mph of bat speed, same places +1.01 +- 0.11 points
+MLB 300-500 batters (420): K 22.3, wOBA 0.306, bat speed 70.6 | true sd K 5.54, HR 1.01, wOBA 0.020, misses 5.80, bat speed 2.45 | tie K-HR 0.59 +- 0.06, K-contact 0.73 | misses a mph of bat speed, same places +1.32 +- 0.10 points
+MLB 500-999 batters (409): K 20.8, wOBA 0.329, bat speed 71.3 | true sd K 5.51, HR 1.23, wOBA 0.021, misses 6.00, bat speed 2.77 | tie K-HR 0.61 +- 0.05, K-contact 0.78 | misses a mph of bat speed, same places +1.25 +- 0.08 points
+MLB, one hitter from year to year (588): misses a mph gained +0.21 +- 0.12 points
+ours, W2 60-150 batters (103): K 25.3, wOBA 0.265, bat speed 68.8 | true sd K 4.99, HR 0.74, wOBA 0.022, misses 4.35, bat speed 2.55 | tie K-HR 0.37 +- 849.73, K-contact 0.69 | misses a mph of bat speed, same places +1.18 +- 0.23 points
+ours, W2 150-300 batters (156): K 23.7, wOBA 0.283, bat speed 69.4 | true sd K 3.75, HR 1.07, wOBA 0.016, misses 4.48, bat speed 2.26 | tie K-HR 0.46 +- 0.16, K-contact 0.71 | misses a mph of bat speed, same places +1.04 +- 0.13 points
+ours, W2 300-500 batters (209): K 22.6, wOBA 0.303, bat speed 70.3 | true sd K 4.15, HR 1.30, wOBA 0.029, misses 4.79, bat speed 2.50 | tie K-HR 0.34 +- 0.10, K-contact 0.51 | misses a mph of bat speed, same places +0.85 +- 0.13 points
+ours, W2 500-999 batters (374): K 21.9, wOBA 0.315, bat speed 70.9 | true sd K 4.01, HR 1.49, wOBA 0.031, misses 4.58, bat speed 2.27 | tie K-HR 0.36 +- 0.06, K-contact 0.52 | misses a mph of bat speed, same places +1.04 +- 0.10 points

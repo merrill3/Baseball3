@@ -17870,3 +17870,19 @@ W1 was fitted only to swings with bat tracking. The slow swings Savant leaves ou
 *Reading, not proven:* in MLB strikeouts are what power costs. When misses came to depend on timing, which is alike for all, the hard hitters stopped paying. So Contact's part of the timing should mend the homers and wOBA as well; if strikeouts' spread comes back and those two don't, the cause is another one.
 **Next: 4b10f** (`docs/overhaul/r24/04b10f-contact-in-timing.md`, report 528), then 4b10e (526e), then one port of all.
 **Rule from this:** every step that changes misses, swings or contact reads `hitspread.py` beside MLB. League averages and curves passed here while the players' differences broke.
+
+### 527b. Survivor bias, checked in what we copy from MLB (the owner, Dec 26, 2026: "we gotta avoid survival bias though")
+MLB shows only who made it and who kept the job. Two current steps leaned on that. `r24arch/survive.py`, `out/survive.txt`:
+| Hitters by batters faced a season | 60 to 150 | 150 to 300 | 300 to 500 | 500 up |
+|---|---|---|---|---|
+| Strikeouts, true sd: MLB / W2 | 5.9 / 5.0 | 5.5 / 3.8 | 5.5 / 4.2 | 5.5 / 4.0 |
+| Homers | .70 / .74 | .96 / 1.07 | 1.01 / 1.30 | 1.23 / 1.49 |
+| wOBA | .017 / .022 | .017 / .016 | .020 / .029 | .021 / .031 |
+| Tie of strikeouts with homers | .67 (no use) / - | .59 / .46 | .59 / .34 | .61 / .36 |
+| Misses a mph of bat speed, points, same places | 1.18 / 1.18 | 1.01 / 1.04 | 1.32 / .85 | 1.25 / 1.04 |
+
+1. **Hitters' lost differences (527a) are no survivors' trick:** MLB's strikeout spread and its tie with homers are the same at every level of use, and ours are too narrow or too loose at nearly all.
+2. 🚩 **The price of power partly is.** Between hitters a mph of bat speed goes with 1.0 to 1.3 points more misses; when *one* hitter gains a mph from one season to the next, with only **.21 ± .12** (588 pairs; bat speed's own error makes this a little low). So most of the tie is *who reaches MLB* (a slow bat that misses a lot never does), not what speed does to a swing. **For the growth steps (8 to 12):** a player who gains Raw Power must not pay the whole 1.0 to 1.3; the rest belongs to how players are created. *Not changed now:* `speedCost` holds both parts today. How to split it comes to the owner with those steps (their warning, 495j).
+3. **4b10e, changed again:** not every pitcher is sized on MLB's regulars, for they are the ones who were kept. Every level of use gets its own row of 526e's table (300 to 800, 800 to 1,500, 1,500 up). What makes regulars alike is one number of its own, so that it can be taken down when clubs drop wild pitchers themselves (the clubs' step) and doesn't count twice.
+**Rule from this:** a spread or a tie copied from MLB is read by level of use, and a *price* (what more of one thing costs in another) is read within the same player where the data allows it, before it goes in the engine.
+*Still blind:* everyone in the data reached MLB. The minors' part of the choosing can't be seen here.
