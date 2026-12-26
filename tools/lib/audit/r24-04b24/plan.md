@@ -17,3 +17,16 @@
 | Swinging harder | 1.25 | .88-1.10 | 1.04 |
 | Homers a team and game | 1.17 | 1.104-1.185 | 1.14 |
 | Doubles | 1.535 | 1.516-1.642 | 1.53 |
+
+**c1 played:** saved misses in play 71 %, level +1.03, others +.42, exit speed -.07, 95th -.06, harder swings 1.04: all in. **The best fifth strikes out 16.1 %: out** (told 15.4). And ten points of Contact add only .0038 to the average (`worth.sh`, 114,000 plate appearances; today .0063; MLB's exchange rate .0058): the saved balls are too poor.
+**Where the best fifth's 2.2 points sit** (`kparts.py`, one part at a time given MLB's): their own misses 1.2, what they put in play 1.3, two-strike swings and takes .35. The edge owns only the second.
+
+## Arm f1 (the edge from .8 in, power 1.5), told before playing
+From four edges played on the same plate appearances (power falls as the start moves in): average +.0038 (1.2 in), +.0047 (.9), +.0077 (.6), +.0112 (.3). f1 sits where MLB's rate is.
+In play 74 % (bench 76 less what seasons took off c1), level +1.25, others 0 to +.2, exit speed -.05 to +.05, 95th -.05, harder swings 1.04, the best fifth 15.9 to 16.1 % (out), ten points of Contact +.0058; homers 1.15, doubles 1.53, hits on grounders .260.
+
+**f1 played:** in play 73 %, others -.15, harder swings 1.05: in. **Out: level fouls +1.49 (1.4), homers 1.089 (1.104), hits on grounders .2630 (.2633), the best fifth 16.3 %.** The exit-speed curve is .5 x MLB's own spread (today 1.3), 15 curves over 4 x (today 14 on these seasons). Cause of the homers: hitters' Contact spreads average 1.06 times the 50's, so a squeeze set at 50 loosens the league: more fouls, fewer balls in play.
+So the squeeze gets the league's own middle (`draw.mid`), and the ceiling starts at 2.0 mph.
+
+## Arm i1 (from .8, power 1.3, middle 1.055; ceiling from 2.0; top 1.036), told before playing
+In play 72 %, level +1.35, others 0, exit speed for the bat speed +.05, 95th 0, harder swings 1.07, the best fifth 16.0 % (out), ten points of Contact +.0055; homers 1.13, doubles 1.56, triples .148, hits on grounders .264, strikeouts 22.6, 13 or 14 curves over 4 x.
