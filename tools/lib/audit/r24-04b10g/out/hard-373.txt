@@ -1,0 +1,4 @@
+MLB 95+ 39.6 mean EV 88.4 | fast 43.6 break 34.9 change 33.0 | EV 10 50 90: [ 68.5  91.4 104.6] | two strikes 95+ 36.3
+today 95+ 39.3 mean EV 88.4 | fast 42.6 break 34.4 change 35.4 | EV 10 50 90: [ 68.5  91.4 104.7] | two strikes 95+ 34.8
+h2 95+ 39.1 mean EV 88.3 | fast 42.8 break 33.5 change 33.9 | EV 10 50 90: [ 67.4  91.3 104.7] | two strikes 95+ 34.3
+p2 95+ 38.5 mean EV 87.8 | fast 41.1 break 35.0 change 34.8 | EV 10 50 90: [ 66.6  91.1 104.6] | two strikes 95+ 34.1
