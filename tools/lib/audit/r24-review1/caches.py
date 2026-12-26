@@ -1,0 +1,20 @@
+# Every plate appearance of a season from its pitch files, MLB's and ours read by the same code: one row each with inning, outs, bases, runs on it and the score before it.   python3 -I caches.py   -> $REV/pa/M2021.pkl .. 505.pkl
+#   Runs: men on, the batter and outs before and after. A run on the last ball of a half-inning can't be seen (but a homer's and a walk-off's); 'ok' marks games whose sum is the final score.
+import sys, os, glob; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lib, numpy as np, pandas as pd; from multiprocessing import Pool
+C = 'game_pk game_date at_bat_number pitch_number inning inning_topbot batter pitcher stand p_throws balls strikes outs_when_up on_1b on_2b on_3b events launch_speed launch_angle home_team n_thruorder_pitcher pitch_type release_speed swing whiff inplay description'.split(); HIT = dict(single=1, double=2, triple=3, home_run=4)
+def one(k):
+    out = f'{lib.REV}/pa/{k}.pkl'
+    if os.path.exists(out): return
+    F = sorted(glob.glob(f'{lib.RUL}/pitches-{k[1:]}-*.gz' if k[0] == 'M' else f'{lib.REV}/{k}/pitches-*.gz')); d = pd.concat([pd.read_csv(f, sep='\t', usecols=C, low_memory=False) for f in F], ignore_index=True).sort_values(['game_pk', 'at_bat_number', 'pitch_number'], kind='stable', ignore_index=True)
+    for c in 'game_pk at_bat_number pitch_number inning balls strikes outs_when_up launch_speed launch_angle release_speed n_thruorder_pitcher'.split(): d[c] = pd.to_numeric(d[c], errors='coerce').astype(float)
+    for c in ('swing', 'whiff', 'inplay'): d[c] = pd.to_numeric(d[c], errors='coerce').fillna(0).astype(int)
+    d['e'] = d.events.fillna('').astype(str); d['on'] = d[['on_1b', 'on_2b', 'on_3b']].notna().sum(axis=1); d['r2'] = d.on_2b.notna() | d.on_3b.notna(); d['r1'] = d.on_1b.notna(); d['r3'] = d.on_3b.notna(); d['two'] = d.strikes == 2
+    f, l = d.groupby(['game_pk', 'at_bat_number'], sort=False).head(1).reset_index(drop=True), d.groupby(['game_pk', 'at_bat_number'], sort=False).tail(1).reset_index(drop=True); a = pd.DataFrame(dict(g=f.game_pk, date=f.game_date, ab=f.at_bat_number, inn=f.inning, bot=f.inning_topbot.eq('Bot'), b=l.batter, p=l.pitcher, p0=f.pitcher, L=l.stand.eq('L'), tl=l.p_throws.eq('L'), o=f.outs_when_up, ol=l.outs_when_up, on=f.on, onl=l.on, r1=l.r1, r2=l.r2, r3=l.r3, e=l.e, ev=l.launch_speed, la=l.launch_angle, home=f.home_team, tto=l.n_thruorder_pitcher, n=l.pitch_number, balls=l.balls, strikes=l.strikes))
+    x = a.shift(-1); same = (x.g == a.g) & (x.inn == a.inn) & (x.bot == a.bot); last = x.g != a.g; hr = a.e.eq('home_run'); r = np.where(same, 1 + a.on - (x.o - a.o) - x.on, 0); r = np.where(hr & ~same, 1 + a.onl, r).astype(float); a['r'] = np.clip(r, 0, 5)
+    s = a.pivot_table(index='g', columns='bot', values='r', aggfunc='sum').fillna(0); wo = last & a.bot & (a.inn >= 9) & ~hr & (a.g.map(s[True]) == a.g.map(s[False])); a.loc[wo, 'r'] += 1; a['wo'] = wo   # a walk-off that isn't a homer: the winning run
+    a['c'] = a.groupby(['g', 'bot']).r.cumsum() - a.r; q = a.groupby('g'); top = np.where(~a.bot, a.r, 0); bot = np.where(a.bot, a.r, 0); a['ra'] = pd.Series(top).groupby(a.g).cumsum() - top; a['rh'] = pd.Series(bot).groupby(a.g).cumsum() - bot; a['h'] = a.e.map(HIT).fillna(0).astype(int); a['sp'] = a.p.eq(a.groupby(['g', 'bot']).p0.transform('first'))
+    os.makedirs(lib.REV + '/pa', exist_ok=True); a.to_pickle(out); c = d.assign(c=d.balls.astype(int).astype(str) + '-' + d.strikes.astype(int).astype(str)); c.groupby('c').agg(n=('swing', 'size'), sw=('swing', 'sum'), wh=('whiff', 'sum')).to_pickle(out.replace('.pkl', '.cnt'))
+    cs = pd.DataFrame(dict(g=d.game_pk, ab=d.at_bat_number, c=c.c, cs=d.description.eq('called_strike'))).drop_duplicates(['g', 'ab', 'c']); cs[['g', 'ab', 'c']].to_pickle(out.replace('.pkl', '.thru')); print(k, len(a), flush=True)
+if __name__ == '__main__':
+    K = sys.argv[1:] or [f'M{y}' for y in lib.YEARS] + [str(s) for s in lib.SEEDS]
+    with Pool(int(os.environ.get('N', 3))) as P: P.map(one, K, 1)
