@@ -1,0 +1,3 @@
+today    {'K': 22.676, 'BB': 8.631, 'HBP': 1.252, 'HR': 1.147, 'pitches': 3.939, 'woba': 0.308}
+A        {'K': 22.354, 'BB': 10.114, 'HBP': 1.04, 'HR': 1.133, 'pitches': 4.006, 'woba': 0.313} | runs a team-game against today +0.17
+B        {'K': 22.947, 'BB': 8.41, 'HBP': 0.859, 'HR': 1.158, 'pitches': 3.957, 'woba': 0.305} | runs a team-game against today -0.09

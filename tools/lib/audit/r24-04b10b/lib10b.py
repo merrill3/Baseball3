@@ -27,5 +27,6 @@ def misfit(D,M): return sum(np.abs(boxes(D[(D.t==t)&((D.c%10==2)==k)])-boxes(M[(
 inz=lambda D:(D.a.abs()<=.83)&D.z.between(1.6,3.4)
 GRP=lambda c:np.select([c.isin([2,12,22]),c.isin([20,30,31,32])],[2,1],0)   # count groups: 2 two strikes, 1 behind and 3-2, 0 else (placeOf's k)
 def wholes(D):
-    "{t: [along [else, behind, two], across [..]]}, within one pitcher, count and side"
-    R=resid(D); u,v=uv(R); R=R.assign(u=u*u,v=v*v,k=GRP(R.c)); g=R.groupby(['t','k'])[['u','v']].mean()**.5; return {t:[[round(float(g.loc[(t,k),x]),3) for k in (0,1,2)] for x in 'uv'] for t in T}
+    "{t: [along x 12 counts, across x 12]}, within one pitcher, count and side: the type's x one factor a count (all types together)"
+    R=resid(D); u,v=uv(R); R=R.assign(u=u*u,v=v*v); a=R.groupby('t')[['u','v']].transform('mean'); f=(R[['u','v']]/a).groupby(R.c).mean()**.5; b=R.groupby('t')[['u','v']].mean()**.5
+    return {t:[[round(float(b.loc[t,x]*f.loc[c,x]),3) for c in CS] for x in 'uv'] for t in T}

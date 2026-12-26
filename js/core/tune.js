@@ -380,7 +380,7 @@
     approach: { breakFt: 42, g: 32.174, frontFt: 17 / 12 },
     speedSd: 0.7,      // pitch-to-pitch speed spread, mph
     // R2.4 step 4b10b (off: null). His miss as two normals on his arm angle + axis degrees, in place of commandSd both ways and of wild below:
-    // { axis, size: { type: [along, across] feet }, commandAt, command: [power, power], own: [log sd, log sd], fade } (B3.pitch.missSize).
+    // { axis, size: { type: [along, across] feet }, commandAt, command: [power, power], all: [log sd of his own draw, the same for all his types], own: [the same by type], fade } (B3.pitch.missSize).
     miss: null,
     // Real wildness (Session 34, step 2.1e item 2, owner's choice: a heavy tail on a low-Command pitcher's scatter): a pitch is a
     // bad miss, its scatter x size, with chance share x (his scatter now / the average's - 1) to power when that is above 0 (his

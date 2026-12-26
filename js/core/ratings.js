@@ -314,7 +314,7 @@
     if (has(player.ratings, 'stamina')) pit.stamina = stamina(e.stamina);
     // Hidden (R2.4 step 4b10b, only with B3.tune.PITCH.miss or CPU.pitch.place on; as his timing, from his id): normal z's for where he aims
     // (ownOf): all his pitches, and by type; and by type how long and how wide his miss is beyond Command.
-    if (T.PITCH.miss || T.CPU.pitch.place) pit.own = { all: ownOf(player, ''), type: {} };
+    if (T.PITCH.miss || T.CPU.pitch.place) pit.own = { all: ownOf(player, ''), miss: [idZ(player, 'miss|along'), idZ(player, 'miss|across')], type: {} };
     // His Spin (R2.1c): a z, the share of every type's rpm spread that is his (B3.tune.MOVE).
     pit.spin = (ratingOf(player, 'spin') - AVG) / T.MOVE.spinPoints;
     // The arsenal: each pitch's movement against its type's norm (inches on its quality line: Mastery's and Spin's), his own draws,
