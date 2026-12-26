@@ -16668,3 +16668,20 @@ Measured again (`out/parks.txt`) and put into `B3.stats.PARK_RUNS`. On average t
 | the rest | .209 | .216 | 26.9 | 24.4 | 2.09 | 2.07 |
 
    MLB's go down 52 points from first to last, ours 23. So raising everybody's average would be the wrong cure. **Causes, guessed:** MLB's clubs play whoever is hitting (part of that is luck), and ours keep to a lineup; or ratings say too little about who hits. *The season review finds out which (`season-review-1.md`, 5b).* Step 11 and R2.5 own the cure.
+
+### 517b. The owner's guess holds: MLB's playing time follows hitting, ours hardly does; the foul-fly mend is merged (Dec 26, 2026)
+The owner, on 517a's point 4: "I think it may be number one, giving more playing time. Remember to consider other batting stats too, when considering selection". Tool: `r24arch/playtime.py`; result: `out/playtime.txt`. Hitters with 120 plate appearances in the first half, in fifths by how they hit (wOBA, which counts walks and power too):
+
+| First half | MLB: second-half plate appearances beside what the first half promised | Ours | wOBA after, MLB | Ours |
+|---|---|---|---|---|
+| Worst fifth | **-26** | -9 | .304 | .293 |
+| 2nd | -16 | -3 | .312 | .304 |
+| 3rd | 0 | +3 | .313 | .305 |
+| 4th | +18 | +5 | .322 | .316 |
+| Best fifth | **+25** | +4 | .336 | .324 |
+
+- **Ratings are not the fault:** in the second half, best and worst fifths are 32 points of wOBA apart in MLB and 31 in ours. True differences between regulars are as large as MLB's.
+- **It is not average alone in MLB.** More playing time goes with average (.21), on-base (.18), slugging (.22) and wOBA (.22) alike; ours .02 to .04.
+- **A rough split** of the 90 busiest hitters' gap (.020 of wOBA): about half is the league's level, low for everybody, and about half playing time. *Gloves and injuries aren't in this.*
+- 🚩 **A question for the owner, after the review:** our clubs know a player's true ratings, so a hot bat tells them nothing new, and playing it is no smarter. MLB's clubs don't know. *My pick: the computer's managers also weigh results, on-base and power before average, and the glove by position; how much is one of the thirty clubs' settings.* It belongs with the computer clubs (roadmap), not in contact.
+- **Merged:** the dropped foul fly (`2b89adc8`): an error and a foul, the batter still up.
