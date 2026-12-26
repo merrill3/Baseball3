@@ -112,6 +112,23 @@ module.exports = function (t) {
     });
   }
 
+  // state.md 517, 9.16(b): a time at bat a dropped foul fly prolonged. The answer key knows no such pitch, so these are worked by hand.
+  const muff = (b) => ({ e: 'pitch', b, p: 'P1', r: 'F', fe: 'C' });
+  t.test('a dropped foul fly: the batter is an out in R, never scores earned, and an ordinary out after it counts once', () => {
+    const run = (rows, at, b) => { const evs = half(rows); evs.splice(at, 0, muff(b)); return flags(B3.game.earnedHalf(evs, false)); };
+    const start = [['pa', 'K', 'a', 1, [_, _, _], []], ['pa', '1B', 'b', 1, ['b', _, _], []]];
+    // c homers after the drop: c would be out and b still on first, so neither run is earned; d's homer is.
+    assert.deepStrictEqual(run(start.concat([['pa', 'HR', 'c', 1, [_, _, _], ['b', 'c']], ['pa', 'HR', 'd', 1, [_, _, _], ['d']]]), 2, 'c'), [0, 0, 1]);
+    // c's single after the drop is R's second out, d's strikeout the third: e's homer is all unearned.
+    assert.deepStrictEqual(run(start.concat([['pa', '1B', 'c', 1, ['c', 'b', _], []], ['pa', 'K', 'd', 2, ['c', 'b', _], []], ['pa', 'HR', 'e', 2, [_, _, _], ['b', 'c', 'e']]]), 2, 'c'), [0, 0, 0]);
+    // c strikes out after the drop: one out, as it was; the homer behind it is earned, both runs.
+    assert.deepStrictEqual(run(start.concat([['pa', 'K', 'c', 2, ['b', _, _], []], ['pa', 'HR', 'd', 2, [_, _, _], ['b', 'd']]]), 2, 'c'), [1, 1]);
+    // c forces b after the drop: one out in R, not two; c scores unearned, the homer's own run is earned.
+    assert.deepStrictEqual(run(start.concat([['pa', 'FC', 'c', 2, ['c', _, _], []], ['pa', 'HR', 'd', 2, [_, _, _], ['c', 'd']]]), 2, 'c'), [0, 1]);
+    // the drop is forgotten once that time at bat is over
+    assert.deepStrictEqual(run(start.concat([['pa', 'K', 'c', 2, ['b', _, _], []], ['pa', '1B', 'd', 2, ['d', 'b', _], []], ['pa', '3B', 'c', 2, [_, _, 'c'], ['b', 'd']], ['pa', 'HR', 'e', 2, [_, _, _], ['c', 'e']]]), 2, 'c'), [1, 1, 1, 1]);
+  });
+
   t.test('real games: the box\'s ER equals the log\'s earned runs by pitcher, the log repeats under earnedHalf, ERA from ER', () => {
     let runs = 0, unearned = 0;
     for (let n = 0; n < 60; n++) {
@@ -137,7 +154,7 @@ module.exports = function (t) {
       };
       for (let k = 0; k < g.log.length; k++) {
         const e = g.log[k];
-        if (e.e === 'pitch' || e.e === 'end') continue;
+        if (e.e === 'pitch' && !e.fe || e.e === 'end') continue;
         if (e.e === 'half') { flush(g.log[k + 1] && g.log[k + 1].e === 'end' && g.log[k + 1].reason === 'walkoff'); h = null; continue; }
         if (e.e === 'sub' && h === null) continue; // a change between halves
         const key = e.i + '.' + e.h; if (key !== h) { flush(false); h = key; }

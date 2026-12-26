@@ -57,6 +57,11 @@ function check(g, B3) {
         if (e.b !== due) bad('pitch to ' + e.b + ', but ' + due + ' is due up');
         if (e.c !== balls + '-' + strikes) bad('pitch count ' + e.c + ', expected ' + balls + '-' + strikes);
         L(e.p).pitches++;
+        if (e.fe) { // state.md 517: a foul fly dropped: a foul, charged to a fielder
+          if (e.r !== 'F') bad('a foul fly dropped on a pitch that is ' + e.r);
+          if (['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF'].indexOf(e.fe) < 0) bad('a dropped foul fly charged to ' + e.fe);
+          saw('foul fly dropped');
+        }
         if (e.r === 'B') balls++;
         else if (e.r === 'C' || e.r === 'S') strikes++;
         else if (e.r === 'F') { if (strikes < 2) strikes++; }
@@ -368,7 +373,8 @@ function decisionChecks(B3, g, bad, saw) {
     // R2.3r2: the box's errors are the log's: every reached on error plus every advance-only error, on the fielding side.
     // R2.3r3: plus every pickoff throw that got away (E-1); the box's WP, BK and PB are the log's too.
     // R2.3r6: plus catcher's interference and steal throws that got away (E-2)
-    const errs = g.log.filter((e) => e.h === 1 - side && (e.e === 'pa' || e.e === 'poe' || e.e === 'sbe')).reduce((a, e) => a + (e.e !== 'pa' ? 1 : (e.res === 'E' || e.res === 'CI' ? 1 : 0) + (e.err ? 1 : 0)), 0);
+    // state.md 517: plus a foul fly dropped, on its pitch (fe)
+    const errs = g.log.filter((e) => e.h === 1 - side && e.fe).length + g.log.filter((e) => e.h === 1 - side && (e.e === 'pa' || e.e === 'poe' || e.e === 'sbe')).reduce((a, e) => a + (e.e !== 'pa' ? 1 : (e.res === 'E' || e.res === 'CI' ? 1 : 0) + (e.err ? 1 : 0)), 0);
     const n = (k) => g.log.filter((e) => e.e === k && e.h === 1 - side).length;
     const sum = (rows, k) => rows.reduce((a, r) => a + (r[k] || 0), 0);
     if (sum(t.pitching, 'WP') !== n('wp') || sum(t.pitching, 'BK') !== n('bk') || sum(t.fielding, 'PB') !== n('pb')) bad('team ' + side + ': the box WP / BK / PB differ from the log');

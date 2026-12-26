@@ -51,6 +51,7 @@
         case 'pitch': {
           const p = pit[e.p];
           p.P++;
+          if (e.fe) { def.E++; def.errors.push(e.fe === 'P' ? e.p : g.teams[1 - e.h].byPos[e.fe]); } // a foul fly dropped (state.md 517)
           if (e.r !== 'B' && e.r !== 'H') p.S++; // a pitch that hits the batter counts as a ball (Session 37)
           break;
         }
@@ -142,6 +143,7 @@
     for (const e of g.log) {
       if (e.e === 'sub' && e.side === side) { cur = e.in; continue; }
       if (e.h === side) continue; // his team batting
+      if (e.fe) rows[who(e.fe)].E++; // a foul fly dropped, the batter still up
       if (e.e === 'pa') {
         if (e.res === 'K' && !e.k3) rows[who('C')].PO++;
         if (e.po) for (const pos of e.po) rows[who(pos)].PO++;
@@ -409,7 +411,10 @@
         out.push((e.h === 0 ? 'Top' : 'Bottom') + ' of the ' + ordinal(e.i) + ' (' + T[e.h].name + ' batting)');
       }
       switch (e.e) {
-        case 'pitch': lastPitch = e; break;
+        case 'pitch':
+          lastPitch = e;
+          if (e.fe) out.push('  ' + name(g, e.b) + '\'s foul fly is dropped, an error by the ' + ROLE[e.fe] + '.');
+          break;
         case 'pa':
           score[e.h] += e.sc.length;
           out.push('  ' + paText(g, e, lastPitch) + (e.sc.length ? ' ' + T[0].code + ' ' + score[0] + ', ' + T[1].code + ' ' + score[1] + '.' : ''));

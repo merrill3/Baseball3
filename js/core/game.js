@@ -131,7 +131,7 @@
   function emit(g, e) {
     const out = { i: g.inning, h: g.half };
     for (const k in e) out[k] = e[k];
-    if (g.er && ER_EVENTS[out.e]) earnedStep(g.er, out, g.walkoff); // the earned-run rule sets each run's er flag (R2.3r5)
+    if (g.er && (ER_EVENTS[out.e] || out.fe)) earnedStep(g.er, out, g.walkoff); // the earned-run rule sets each run's er flag (R2.3r5)
     g.log.push(out);
     return out;
   }
@@ -280,7 +280,7 @@
         const out = B3.pitch.resolve(g, g.pitch, a);
         if (out.r === 'X') {
           const play = B3.ball.inPlay(g, out.contact, g.steal);
-          if (play.foul) { out.r = 'F'; g.lastPlay = { i: g.inning, h: g.half, b: batterId(g), res: 'F', script: play.script }; }
+          if (play.foul) { out.r = 'F'; out.fe = play.err; g.lastPlay = { i: g.inning, h: g.half, b: batterId(g), res: 'F', script: play.script }; }
           else out.play = play;
         }
         pitchDone(g, a, out);
@@ -328,6 +328,7 @@
     // Contact with a measured exit speed: every ball in play and every foul (from Session 33 also those fouled back or away).
     if (out.contact) { ev.ev = out.contact.ev; ev.la = out.contact.la; ev.sp = out.play && out.play.sp !== undefined ? out.play.sp : out.contact.sp; } // sp: where it was fielded; a foul's, off the bat
     else if (out.ev !== undefined) ev.ev = out.ev; // a foul back or away: exit speed only (Session 33)
+    if (out.fe) ev.fe = out.fe; // a foul fly dropped: the fielder's error, the batter still up (state.md 517)
     emit(g, ev);
     g.pitch = null;
     const steal = g.steal;
@@ -482,6 +483,8 @@
   //    "certain advance" exception): on that play the other runners hold their bases in R, since the batter is out in
   //    errorless play and nothing forces them (9.16's benefit of the doubt to the pitcher). The placed runner of extra
   //    innings is not in R either (9.16(g)), and an out made on a runner outside R isn't an out in R.
+  //  - A batter whose time at bat a dropped foul fly prolonged ('fe' on the pitch, state.md 517) is an out in R (9.16(b)): reaching base
+  //    any way at all, the batter is outside R and the other runners hold there, as on an error.
   //  - A batter who reaches on a dropped third strike is in R (a wild pitch's: the pitcher's responsibility).
   //  - Once R has three outs, every later run of the half is unearned. On the play that makes R's third out, its runs are
   //    unearned if that out is the batter's or a force (a fielder's choice, a double play), or a runner's on an out.
@@ -503,7 +506,7 @@
     // act: real bases before the next event (ids); rp: each runner in R and its base there (1-3); out: runners outside R
     // ('placed' | 'roe'); ab: real base after the last event (4 scored on it, 0 gone), R's order between equal bases;
     // outs: R's outs; eOuts: the batters who reached on errors (R's outs they took away); eIn: eOuts when each reliever came in.
-    return { act: [null, null, null], rp: {}, out: {}, ab: {}, outs: 0, eOuts: 0, eIn: {} };
+    return { act: [null, null, null], rp: {}, out: {}, ab: {}, outs: 0, eOuts: 0, eIn: {}, muff: null };
   }
 
   // R's runners in base order, lead first (ties: the real base after the event, then the order they joined R).
@@ -529,13 +532,14 @@
     const E = newEarned(), out = [];
     events.forEach((e, n) => {
       const c = JSON.parse(JSON.stringify(e));
-      if (ER_EVENTS[c.e]) earnedStep(E, c, !!walkoff && n === events.length - 1);
+      if (ER_EVENTS[c.e] || c.fe) earnedStep(E, c, !!walkoff && n === events.length - 1);
       out.push(c);
     });
     return out;
   }
 
   function earnedStep(E, e, walkoff) {
+    if (e.e === 'pitch') { E.muff = e.b; return; } // a dropped foul fly: this batter should be out
     if (e.e === 'sub') { E.eIn[e.in] = E.eOuts; return; } // 9.16(i): the errors before the reliever came in
     if (e.e === 'placed') { E.act[e.base - 1] = e.r; E.out[e.r] = 'placed'; E.ab[e.r] = e.base; return; }
     if (e.e === 'sb' || e.e === 'adv') {
@@ -560,11 +564,14 @@
     if (!between && walkoff) for (let k = 0; k < 3; k++) if (before[k] && !scored[before[k]] && after.indexOf(before[k]) < 0) walkoffLeft[before[k]] = 1;
     const dest = (id) => (scored[id] ? 4 : after.indexOf(id) >= 0 ? after.indexOf(id) + 1 : walkoffLeft[id] ? -1 : 0);
     const outsBefore = E.outs;
+    // out in R: on an error or interference, or reaching at all after a foul fly was dropped
+    const muffed = !between && E.muff === e.b && !(dest(e.b) === 0 && R_OUT_RES[e.res]), roe = !between && (!!ROE_RES[e.res] || muffed);
+    if (!between) E.muff = null;
     // the help each runner got (bases): an error's extra base, a passed ball's or a pickoff error's whole move
     const aid = {};
     if (e.e === 'pb' || e.e === 'poe' || e.e === 'sbe') for (let k = 0; k < 3; k++) { const id = before[k]; if (id) aid[id] = dest(id) - (k + 1); }
-    if (!between && ROE_RES[e.res]) for (let k = 0; k < 3; k++) { const id = before[k]; if (id && dest(id) > 0) aid[id] = dest(id) - (k + 1); } // the strict reading
-    if (e.err) for (const id of e.err.r || []) if (id !== e.b) aid[id] = (aid[id] || 0) + (e.err.bases || 1);
+    if (roe) for (let k = 0; k < 3; k++) { const id = before[k]; if (id && dest(id) > 0) aid[id] = dest(id) - (k + 1); } // the strict reading
+    if (e.err && !roe) for (const id of e.err.r || []) if (id !== e.b) aid[id] = (aid[id] || 0) + (e.err.bases || 1);
     let runnerOuts = 0;
     for (let k = 0; k < 3; k++) {
       const id = before[k];
@@ -573,18 +580,18 @@
       if (d === -1) continue; // left on base by a walk-off
       if (d === 0) { delete E.rp[id]; runnerOuts++; continue; }
       let np = E.rp[id] + (d - (k + 1)) - (aid[id] || 0);
-      if (e.res === 'HR') np = 4; // a home run scores every runner
+      if (e.res === 'HR' && !roe) np = 4; // a home run scores every runner
       E.rp[id] = Math.max(1, np);
     }
     let batterOut = false;
     if (!between) {
       const bd = dest(e.b);
-      if (ROE_RES[e.res]) { batterOut = true; E.out[e.b] = 'roe'; E.eOuts++; }
+      if (roe) { batterOut = true; E.out[e.b] = 'roe'; E.eOuts++; }
       else if (bd === 0 && R_OUT_RES[e.res]) batterOut = true;
       else if (bd <= 0) E.rp[e.b] = 1; // a walk-off hit: the log leaves the batter off the bases
       else E.rp[e.b] = Math.max(1, bd - ((e.err && (e.err.r || []).indexOf(e.b) >= 0) ? (e.err.bases || 1) : 0));
     }
-    const playOuts = runnerOuts + (batterOut ? 1 : 0);
+    const playOuts = muffed ? Math.max(1, runnerOuts) : runnerOuts + (batterOut ? 1 : 0); // a runner forced after the drop: the batter's out instead
     const voids = !between && outsBefore + playOuts >= 3 &&
       (batterOut || e.res === 'DP' || e.res === 'FC' || (runnerOuts > 0 && !NOT_VOID_RES[e.res]));
     E.outs += playOuts;

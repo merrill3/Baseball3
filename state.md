@@ -16573,17 +16573,17 @@ MLB's own 48,000 balls in the air, for 100:
    - double plays .66 (MLB .74); grounders' direction.
 5. **Next:** the second port (`04jb-port2.md`, 517), then the season review.
 
-## 517. The second port is in the game, ball for ball the measured copy, at 1.29 times the old game in time; a foul-ground fault is mended after it (Dec 26, 2026)
+## 517. The second port is in the game, ball for ball the measured copy, at 1.29 times the old game in time; two foul-ball faults are mended after it (Dec 26, 2026)
 *A cloud session on `claude/r24-04jb-4`, the only one that changed `js/`. Tools and outputs: `tools/lib/audit/r24-04jb5/`.*
 
-**Verdict: `a3` is in `js/` as real code, it played the copy ball for ball, and every gate of the brief holds.** Then, by the architect's ruling, one rule of the game was mended in its own commit (`95a09657`). 🚩 **That mend takes hits on grounders under their gate** (.2618 over four seasons; gate .2633). Nothing was changed to win them back.
+**Verdict: `a3` is in `js/` as real code, it played the copy ball for ball, and every gate of the brief holds.** Then, by the architect's ruling, two rules of the game were mended, each in its own commit. 🚩 **The first, balls touched over foul ground (`95a09657`), takes hits on grounders under their gate** (.2618 over four seasons; gate .2633). Nothing was changed to win them back.
 
 | Gate | Asked | Got |
 |---|---|---|
-| Ball for ball, before the mend (`70d3a0d5`) | 901 and 104 | **same:** 2,430 and 2,432 games, 164,143 and 165,371 balls hit |
+| Ball for ball, before the mends (`70d3a0d5`) | 901 and 104 | **same:** 2,430 and 2,432 games, 164,143 and 165,371 balls hit |
 | Game time | 1.5 x at most | **1.29 x** the game before the joint build (24.1 to 24.9 ms a game; 18.7 to 19.2 before it, 21.7 to 22.5 with 513; the copy 33.1). No speed work was needed |
-| `test.js` | pass | all tests passed (363) |
-| `gametest.js 1000 7` | pass | all checks passed (checksum `651c1163` before the mend, `578bbd4c` after) |
+| `test.js` | pass | all tests passed (366) |
+| `gametest.js 1000 7` | pass | all checks passed (checksum `651c1163` before the mends, `cb7eac9a` after both) |
 | `boot-check.js`, `seasontest.js` | pass | passed; all checks passed |
 | Ratings' worth | recorded | below |
 
@@ -16602,10 +16602,11 @@ MLB's own 48,000 balls in the air, for 100:
 
 *Hits on grounders fell in all four seasons. The rest is small enough to be luck.*
 - **The rule is a test now:** 9,000 balls near the lines, judged by where the ball is when it is touched, settles, passes the base or lands past it. None is played wrongly.
-- 🚩 **One other case is wrong, and I left it:** a foul fly that is dropped puts the batter on first. By the rule it is a foul (and an error), and the batter stays at bat. About 6 times a season (season 104). Small to mend; yours to rule on.
+- **The dropped foul fly is mended too, in its own commit** (the architect's second ruling; it had put the batter on first, 6 to 9 times a season). Now it is an error to the fielder and a foul: a strike unless there are two, the runners back, the batter still up. A batter who then reaches base counts as out for earned runs, by rule 9.16.
+- **The totals add up:** season 104's 2,075 errors in the log are the 2,075 in its fielding lines (`out/errcount-104.txt`), and every game's box score agrees with its log.
 
 ## For you to know first
-1. 🚩 **A real season still has hardly a .300 hitter.** League 1's (`seasontest.js`), 513 and now: average .233, .235; batting champions .284 and .288, .303 and .308; .300 hitters none, 2; runs 4.28, 4.34. One season each.
+1. 🚩 **A real season still has no .300 hitter.** League 1's (`seasontest.js`), 513 and now: average .233, .235; batting champions .284 and .288, .293 and .287; .300 hitters none, none; runs 4.28, 4.33. One season each. *Luck moves this a lot: the same league before the last mend had champions at .303 and .308.*
 2. **Runners doubled off on an infielder's liner:** 14 % (54 of 379, part of seasons 104 and 105), as 514 set out (MLB 17). On a line drive below 10 degrees no runner freezes, so none is doubled off there (0 of 394). *I didn't look up MLB's.*
 
 ## The ratings' worth
@@ -16625,7 +16626,7 @@ MLB's own 48,000 balls in the air, for 100:
 Measured again (`out/parks.txt`) and put into `B3.stats.PARK_RUNS`. On average they moved .9 of a point. New Mexico +11.8 % (was 10.2), Salt Lake +9.1 (7.3), Toronto +5.7 (7.4), Las Vegas +3.5 (1.8); the Prairie -2.2 (-4.8), Incline Field -1.8 (-4.1), Loop Field -3.5 (-5.1). Montreal's own is -2.7 (-1.8). *Measured before the foul-ground mend; so were the ratings.* **They change OPS+, ERA+, wRC+ and WAR, and no ball.**
 
 ## Tests that moved, and why
-**None was skipped. 8 of 360 failed at first; three tests are new.**
+**None was skipped. 8 of 360 failed at first; six tests are new.**
 - **Foul flies:** found the foul-ground fault; it passes since the mend.
 - **The drawing had one real fault:** a ball that stopped before anyone reached it slid away. Mended; no ball changed.
 - **400 flights** are now held to `a3`'s copy (`fixtures/flight-a3.json`), not `q3`'s.
@@ -16633,18 +16634,18 @@ Measured again (`out/parks.txt`) and put into `B3.stats.PARK_RUNS`. On average t
 - **An early swing** loses exit speed again (40 ms early, on time, 40 late: 88.5, 93.8, 69.8 mph), so the test asks for it both ways, as before 513. *Stricter.*
 - 🚩 **Looser on purpose: spray control narrows direction** by 4 degrees at least, not 8 (it reads 20.5 against 25.8). The place along the bat turns the ball too, and spray control doesn't touch that.
 - **Three small ones:** a foul back draws one more number; `place` takes two more inputs, now tested; the bell's cut is worked out, not written.
-- **New:** fair or foul by where the ball is; outfielders' way back, in and at the fence; the feed and the turn at second.
+- **New:** fair or foul by where the ball is; the dropped foul fly (three: the play, a whole game, earned runs); outfielders' way back, in and at the fence; the feed and the turn at second.
 - **Drawings:** 19,802 plays read, 307 catches near the fence, 366 double plays, 9 held runners doubled off: no fault found. *Read by script, not looked at on a screen.*
 
 ## My defaults
-- **The dropped foul fly is reported, not mended:** your ruling covered only the touched ball.
+- **After a dropped foul fly the other runners hold in the earned-run count** when the batter reaches, as they do on an error (your strict reading, 335).
 - Three numbers of `a3` are not in `tune.js`, because each equals one that is already there or does nothing.
 - `SWING.bar`, `effortBar`, `earlyFree`, `timeLoss`, `lateLoss`, `slow.unit`, `BALL.ldLean`, `BALL.pivot` and 512's outfielder patch are gone.
 - `flight-q3.json` is deleted; it is in git.
 
 ## What isn't verified
 - Seasons 329 to 332 and the whole curves were not replayed: the balls are the copy's, so 516's stand.
-- The foul-ground mend on whole curves, on park effects and on the ratings' worth.
+- The two mends on whole curves, on park effects and on the ratings' worth.
 - Time on a phone.
 
 **The owner can try it** by opening the game from this branch: play an exhibition and watch deep flies near the wall and double plays.
