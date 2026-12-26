@@ -718,7 +718,7 @@
     radius: 2.75,      // bat radius plus ball radius, inches: a bigger *where* error misses
     missMs: 80,        // a *when* error past this many ms misses the ball
     mistime: null,     // R2.4 step 4b10d, a lever: { cost: [fastballs, slow pitches], at: ms }, in place of timeRadius (B3.pitch.resolve)
-    pass: null,        // the same step: { mid, slope, floor }, where the bat passes as a miss counts it
+    pass: null,        // the same step: { mid, share: [fastballs, slow pitches], wider, sd: [fastballs, breaking, changeups] }, the *where* error as a miss counts it
     timeRadius: 0.7,   // share of the bat's reach (radius) lost at missMs; scales with the square of the *when*
                        // error (step 1.3: so velocity and Timing move whiffs, not only exit speed)
 

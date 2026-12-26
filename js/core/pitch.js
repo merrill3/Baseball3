@@ -439,10 +439,11 @@
       W.reach * Math.pow(Math.max(0, B3.data.zoneEdge(pitch.x, pitch.z) + W.near), W.pow) + (two ? W.two : 0);
     const y = S.batSd * z - lost, dv = Math.exp(W.own * (hitter.steady || 0)) * (W.up + y - W.tail * Math.pow(Math.max(0, -y - W.tip), W.bend));
     const bat = hitter.batSpeed + dv;
-    // R2.4 step 4b10d (SWING.pass, off without it): what decides a miss reads his bat's height on a fastball by `mid` inches and `slope` a foot
-    // up more, and on any pitch never more than `floor` inches under the ball.
-    const P = S.pass, mean = P ? Math.max(e.mean + (i ? 0 : P.mid + P.slope * (pitch.z - 2.55)), -P.floor) : e.mean;
-    const wide = e.sd * short * Math.max(0.5, 1 + S.effort * z), off = r.normal(mean, wide);
+    // R2.4 step 4b10d (SWING.pass, off without it), [fastballs, slow pitches]: once his timing decides more of the misses (SWING.mistime), what
+    // decides the rest is `share` of the *where* error's middle, moved `mid` inches up, and a spread that differs more from place to place and
+    // hitter to hitter (its size against the group's usual `sd`, to the power 1 + wider).
+    const P = S.pass, kind = i === 0 ? 0 : pitch.type === 'CH' || pitch.type === 'FS' ? 2 : 1, mean = P ? P.mid[i] + P.share[i] * e.mean : e.mean;
+    const wide = e.sd * short * Math.max(0.5, 1 + S.effort * z) * (P ? Math.pow(e.sd / P.sd[kind], P.wider) : 1), off = r.normal(mean, wide);
     const out = { r: 'S', off: Math.round(off * 100) / 100, bat: Math.round(bat * 10) / 10 };
     // A mistimed swing meets the ball with less of the bat in its path (the arc is off), so it misses more.
     const v = tm / S.missMs;
