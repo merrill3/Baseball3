@@ -17096,3 +17096,6 @@ The gates left no room: level fouls and triples sit on their edges. Where it sta
 4. 🚩 **Found while writing the next brief** (`r24arch/doubleskind.py`): **doubles agree in total (1.596, MLB 1.578) and not by kind.** Low liners (0 to 20 degrees) give .088 a team-game too many, flies (20 to 60) .069 too few. Mending hard flies alone would push the total over its gate. *This is the third time a right total hid two faults (4b3's counts, 515's wall).* So 4b25 owns both, and is judged by kind.
 5. **Item 4 of the brief wasn't done;** changeups 1.9 mph too hard, sinkers 2.8 degrees too high, four-seamers met farthest out 3 mph soft. They wait for 7c's whole-league check, after movement changes them again.
 6. **Next:** `04b25-deep-flies.md` (521). Its first part puts 4b24 into the game.
+
+### 520b. 4b24 is in the game (the architect, Dec 26, 2026)
+4b25's first part, checked and merged: the patch read line by line; `test.js` (368), `gametest 1000 7` (**checksum `30caa821`**) and `seasontest.js` pass here, the last one inside its time limit, with and without the patch (it missed the 90 s by 1.6 s on the session's machine, .3 s without). Pitch-for-pitch proof on season 104 is the session's. Two tests got more games or pitches at the same limit. The parks' run effects and the ratings' worth are measured again after 4b25's second part.
