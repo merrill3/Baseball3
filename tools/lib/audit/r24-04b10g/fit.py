@@ -1,5 +1,5 @@
 # 4b10g part 2, paper: the fewest numbers that give MLB's fastball misses by direction and by the swing's own speed, with the heights and types. Never strikeouts.
-#   fit.py CASE OUT.json REC..    CASE, letters: d timing (cost, at), m middle and share, w wider for fastballs, k strikes' shares (fastballs only: K), e effort by kind, l slow.late fastballs, t reach by type (always)
+#   fit.py CASE OUT.json REC..    CASE, letters: d timing (cost, at), m middle and share, w wider for fastballs, k strikes' shares (fastballs only: K), e effort by kind, l slow.late fastballs, c effort in what mistiming costs too (fastballs, slow pitches), t reach by type (always)
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from both import *; from scipy.optimize import least_squares
 case,out=sys.argv[1:3]; O=ours(*sys.argv[3:]); M=mlb(); i=grp(O); fa=i==0; b=dirb(O); s3=O.s.values; t=O.t.values; pl=O.c.values+400*s3; W=dict(late=.0998,frm=(-5.0054,-21.224),soft=10,early=.0091,back=-20,reach=4.1403,near=.1728,pw=.6974,two=1.2487,tip=3.0219,tail=.0917,bend=1.922,up=2.4984,sd=3.4824)
 edge=lambda x,z:np.maximum(abs(x)-.83,np.maximum(1.6-z,z-3.5))
@@ -11,10 +11,10 @@ if __name__=='__main__': print('the swing\'s own draw read back: mean %.3f sd %.
 lo=np.log(O.own.values); PA=O.path.values; ko=np.array([H2['SWING.noStrike'],H2['SWING.oneStrike'],H2['SWING.twoStrike']]); P0=H2['SWING.pass']; M0=H2['SWING.mistime']; HB=np.digitize(O.z.values,[.6,1.2,1.6,2.2,2.9,3.5,4.]); g3=O.g.values
 def pm(q):
     "q: dict of the numbers; H2's by default"
-    v=dict(cost=M0['cost'][0],at=M0['at'][0],mid=P0['mid'][0],share=P0['share'][0],sd=P0['sd'][0],wf=P0['wider'],k=ko,kf=np.ones(3),ef=.005,es=.005,R=np.zeros(8),late=W['late'],own=M0['own'][0]); v.update(q); sd=O.sd.values
+    v=dict(cost=M0['cost'][0],at=M0['at'][0],mid=P0['mid'][0],share=P0['share'][0],sd=P0['sd'][0],wf=P0['wider'],k=ko,kf=np.ones(3),ef=.005,es=.005,cf=0.,cs=0.,R=np.zeros(8),late=W['late'],own=M0['own'][0]); v.update(q); sd=O.sd.values
     mean=np.where(fa,v['mid']+v['share']*O['mean'].values,P0['mid'][1]+P0['share'][1]*O['mean'].values); wi=np.where(fa,v['wf'],P0['wider']); SD=np.array([v['sd'],*P0['sd'][1:]])[g3]
     S=sd*v['k'][s3]*np.where(fa,v['kf'][s3],1)*np.maximum(.5,1+np.where(fa,v['ef'],v['es'])*Z)*(sd/SD)**wi*np.exp((P0['own']-1-wi)*lo)
-    u=(O.tm.values-np.where(fa,v['at'],M0['at'][1]))/80; f=np.exp(np.where(fa,v['own'],M0['own'][1])*lo+.131*PA); R=O.reach.values*np.exp(v['R'][t]-np.where(fa,v['cost'],M0['cost'][1])*f*u*u); return np.where(abs(O.tm.values)>80,1.,1-(ndtr((R-mean)/S)-ndtr((-R-mean)/S)))
+    u=(O.tm.values-np.where(fa,v['at'],M0['at'][1]))/80; f=np.exp(np.where(fa,v['own'],M0['own'][1])*lo+.131*PA+np.where(fa,v['cf'],v['cs'])*Z); R=O.reach.values*np.exp(v['R'][t]-np.where(fa,v['cost'],M0['cost'][1])*f*u*u); return np.where(abs(O.tm.values)>80,1.,1-(ndtr((R-mean)/S)-ndtr((-R-mean)/S)))
 # targets: MLB's rates on our places
 def tgt(km,ko_,n):
     "MLB's missed % in n groups, each on our group's places (place x strikes); and our counts"
@@ -36,9 +36,10 @@ def un(v):
     if 'k' in case: q['k']=ko*np.exp([n(0) for _ in range(3)])
     if 'K' in case: q['kf']=np.exp(np.array([n(0),n(0),n(0)]))
     if 'e' in case: q['ef']=n(0); q['es']=n(0)
+    if 'c' in case: q['cf']=n(0); q['cs']=n(0)
     if 'l' in case: q['late']=n(0)
     return q
-x0=[0.]*8+([np.log(4.4),-.43] if 'd' in case else [])+([.63,1.27] if 'm' in case else [])+([0.] if 's' in case else [])+([.54] if 'w' in case else [])+[0.]*3*(('k' in case)+('K' in case))+([.1,.02] if 'e' in case else [])+([.0998] if 'l' in case else [])
+x0=[0.]*8+([np.log(4.4),-.43] if 'd' in case else [])+([.63,1.27] if 'm' in case else [])+([0.] if 's' in case else [])+([.54] if 'w' in case else [])+[0.]*3*(('k' in case)+('K' in case))+([.1,.02] if 'e' in case else [])+([.1,.02] if 'c' in case else [])+([.0998] if 'l' in case else [])
 wq=lambda n:np.sqrt(np.minimum(n/n.sum(),.05)); IN=slice(2,9)
 def reads(p,q): return g(p,kD,54),g(p,kH,192),g(p,kT,24),speed(p,newdv(q['late']) if 'late' in q else None)
 def res(v):
