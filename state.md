@@ -17471,3 +17471,33 @@ Three patterns: ours **do nothing at 1-1**, go **half as far off the plate at 0-
 - **The wait's length changes nothing. Pitchers miss their target by .8 % less at home**, all game. Umpires help home hitters about half a point within 2 inches of the edge, 2026 included.
 - **Clubs hardly differ** once their strength is out. Travel east looks costly and west not, but strength isn't out of that table.
 - **Cause unknown:** which side is off in the 1st. Asked outside before 4d is built. 4d's goal in the map widens to the edge's *shape by inning*, not only its size.
+
+### 525a. The outside answer on the home edge, tested: two halves, both about being cold at the start (Dec 26, 2026)
+`r24arch/homewho.py`, `homewho2.py`, `homewho3.py`, `out/`. Every hitter and pitcher against his own season level and the hands; 2024 to 2026, then **2021 to 2023, years not looked at before.**
+| Starters, by batters faced | Visiting hitters: strikeouts / contact, wOBA points / whole | Home hitters: the same |
+|---|---|---|
+| 1-3 | **+4.3** / 0 / -17 | +.4 / **+26** / +17 |
+| 4-5 | +3.1 / -4 / -14 | +.9 / +15 / +8 |
+| 6-9 | +2.4 / -11 / -18 | +.8 / -11 / -10 |
+| 10-18 | -.5 / +3 / +2 | -1.3 / 0 / +4 |
+| 2021 to 2023, 1-3 | +3.4 / - / -17 | +.3 / - / +17 |
+
+(Standard errors about .3 strikeouts, 5 points on contact, 3 on the whole.)
+- **Its main point holds:** I read the visiting *starter* as the odd one from raw rates. Against own levels the strikeouts are the visiting *hitters'*: misses a swing +3.6 for batters 1 to 3, home hitters +.3.
+- **But not only them.** Home hitters' *contact* off a visiting starter is 26 points better for three batters and 15 for two more; visitors get nothing like it. His fastball is .3 mph slow for five pitches. So about half the 1st inning's wOBA gap is misses (visitors) and half contact (the visiting starter's first pitches).
+- **Its reason fails its own test.** Unfamiliar park: visitors should improve from +4.2 to about +2.4 by game 3 of a series; they are +4.1, +4.1, +4.4. The gap does narrow (4.4, 3.5, 2.7) but on the home hitters' side. Visiting pinch hitters' first time up shows no gap either (+.4 ± .8, the wrong way).
+- **Fielding first doesn't warm hitters up:** home DHs strike out 1.7 more than fielders in the 1st, but also 1.2 to 1.4 more later the same day.
+- **"Slower bats" is wrong:** visitors swing .11 mph *above* their own average in the 1st (home +.24).
+- Doubleheaders: too few to say. Openers: visitors +2.2 ± 1.2 against +4.4 for regular starters; not enough to say.
+- **Not checked:** its sources (the 1998 to 2008 rates, Lichtman's splits, 2020 without fans, jet lag). Our data doesn't need them. Jet lag is left out for now: no travel in the game's engine, and team strength isn't out of our table.
+- **Still unknown:** *why* visitors miss more (cold eyes, or a home starter fresh from the bullpen). The game can't tell the two apart, since it's the same matchup; the pitches themselves are equal from pitch 11 on, so it goes into the hitter's read.
+
+**For step 4d** (Claude's default; its size fitted on paper first, by the *shape* over batters faced, not the total):
+| Part | Whom | Size to reach | Fades |
+|---|---|---|---|
+| Read of the pitch | visiting hitters, first time up against the starter | misses a swing +3 | batters 1-5 full, 6-9 about a third, none from 10 |
+| Not sharp yet | the visiting starter | -.3 mph and contact +20 points | by his pitch 10 to 15 |
+| Miss of the target | visiting pitchers | +.8 % | all game |
+| Umpire | takes within 2 in of the edge | -.6 points for home hitters | all game |
+
+First check how our own hitters do the first time through: MLB's gain from the first to the second time (about 3 strikeouts for visitors, 2 for home hitters) must be there before the home part is added to it.

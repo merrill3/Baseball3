@@ -1,0 +1,39 @@
+1 against their own season level (batter, pitcher, hands), starters by batters faced; k and bb per 100, w in points
+  1-3                        visiting hitters k +4.3 w -17 bb -0.3 | home hitters k +0.4 w +17 bb +0.3 | gap k -3.9 w +34 (se k 0.3 w 3)
+  4-5                        visiting hitters k +3.1 w -14 bb +0.2 | home hitters k +0.9 w +8 bb +0.6 | gap k -2.2 w +22 (se k 0.4 w 4)
+  6-9                        visiting hitters k +2.4 w -18 bb -0.7 | home hitters k +0.8 w -10 bb -0.3 | gap k -1.5 w +7 (se k 0.3 w 3)
+  10-12                      visiting hitters k -0.6 w +5 bb -0.3 | home hitters k -1.7 w +15 bb +0.6 | gap k -1.0 w +10 (se k 0.3 w 4)
+  13-18                      visiting hitters k -0.5 w +1 bb -0.7 | home hitters k -1.1 w -2 bb -0.5 | gap k -0.5 w -2 (se k 0.2 w 3)
+  19-27                      visiting hitters k -1.9 w +8 bb -0.3 | home hitters k -2.1 w +11 bb -0.0 | gap k -0.2 w +3 (se k 0.2 w 3)
+1b by inning (TTO 1 only)
+  inning 1, first time       visiting hitters k +4.1 w -17 bb -0.2 | home hitters k +0.7 w +14 bb +0.4 | gap k -3.4 w +31 (se k 0.2 w 3)
+  inning 2, first time       visiting hitters k +2.6 w -18 bb -0.3 | home hitters k +0.6 w -3 bb -0.0 | gap k -2.0 w +14 (se k 0.3 w 3)
+  inning 3, first time       visiting hitters k +1.4 w -14 bb -1.3 | home hitters k +0.5 w -22 bb -0.4 | gap k -0.9 w -8 (se k 0.5 w 5)
+2 1st inning by game of the series and doubleheaders
+  series game 1              visiting hitters k +4.1 w -13 bb -0.3 | home hitters k -0.3 w +16 bb +0.4 | gap k -4.4 w +30 (se k 0.4 w 5)
+  series game 2              visiting hitters k +4.1 w -16 bb -0.3 | home hitters k +0.6 w +20 bb +0.4 | gap k -3.5 w +36 (se k 0.4 w 5)
+  series game 3+             visiting hitters k +4.4 w -20 bb -0.2 | home hitters k +1.7 w +8 bb +0.3 | gap k -2.7 w +29 (se k 0.4 w 5)
+  doubleheader game 1        visiting hitters k +0.6 w -29 bb +7.3 | home hitters k +1.7 w -2 bb +0.4 | gap k +1.1 w +27 (se k 2.1 w 24)
+  doubleheader game 2        visiting hitters k +3.3 w -20 bb +0.6 | home hitters k +3.3 w -11 bb -0.4 | gap k -0.0 w +9 (se k 2.2 w 27)
+3 a hitter s first time up, by when it comes
+  starter, innings 1         visiting hitters k +4.2 w -17 bb -0.2 | home hitters k +0.8 w +14 bb +0.4 | gap k -3.4 w +31 (se k 0.2 w 3)
+  starter, innings 2-3       visiting hitters k +2.3 w -17 bb -0.5 | home hitters k +0.6 w -7 bb -0.1 | gap k -1.7 w +10 (se k 0.2 w 3)
+  substitute, first time up  visiting hitters k +3.4 w -24 bb +0.9 | home hitters k +3.8 w -9 bb +1.2 | gap k +0.4 w +15 (se k 0.6 w 7)
+  substitute, later times    visiting hitters k -1.1 w +4 bb +0.5 | home hitters k -1.6 w +18 bb +0.2 | gap k -0.5 w +14 (se k 0.7 w 9)
+  second time up vs starter  visiting hitters k -0.6 w +3 bb -0.5 | home hitters k -1.3 w +4 bb -0.2 | gap k -0.7 w +1 (se k 0.2 w 2)
+  second time up vs reliever visiting hitters k +0.1 w -9 bb -0.2 | home hitters k -0.8 w +3 bb +0.6 | gap k -0.9 w +11 (se k 0.5 w 6)
+4 1st inning, starter is an opener (starts under 30 % of his batters) or a regular
+  opener                     visiting hitters k +2.2 w -11 bb +0.2 | home hitters k -0.7 w +14 bb +2.4 | gap k -3.0 w +24 (se k 1.2 w 15)
+  regular                    visiting hitters k +4.4 w -21 bb -0.3 | home hitters k +0.9 w +12 bb +0.2 | gap k -3.5 w +32 (se k 0.3 w 3)
+5 long relievers and all relievers, batters 1-3, 4-9
+  1-3                        visiting hitters k +0.4 w -4 bb +0.2 | home hitters k -0.1 w +1 bb +0.7 | gap k -0.4 w +5 (se k 0.2 w 2)
+  4-9                        visiting hitters k +0.1 w -2 bb +0.2 | home hitters k -0.1 w +2 bb +0.4 | gap k -0.3 w +4 (se k 0.2 w 2)
+6 bat speed against the hitter s own (mph), exit speed likewise: inning 1, 2-3, 4-6, 7-8
+  visitors +0.11 +0.12 +0.06 -0.25 home +0.24 +0.17 +0.07 -0.18
+7 misses per 100 swings against own level (hitter, pitcher and type, place, strikes): visitors | home
+  bf 1-3 +3.6 | +0.3 (se 0.2)
+  4-5 +1.8 | +0.6 (se 0.2)
+  6-9 +1.6 | +0.5 (se 0.2)
+  10-18 -0.6 | -1.0 (se 0.1)
+  19-27 -1.7 | -1.8 (se 0.2)
+  relief 1-3 +0.3 | +0.1 (se 0.1)
