@@ -16,6 +16,8 @@ sub('pitch.js',"    return clamp(-(m + s * L.qnorm(clamp(A + q * (Z - A), 1e-9, 
     }
     return clamp(-v / H.R, -0.9995, 0.9995);""")
 sub('tune.js',"      keep: [-0.0317, 1.4315, 3.908],","      keep: [-0.0317, 1.4315, 3.908],\n      draw: null, // { from, pow }")
-# 3. A swing harder than the hitter's usual pays less: the share of the exit speed lost for each mph over it (a slower one gains it), SWING.hard.
-sub('pitch.js',"    const top = H.top * along * (","    const top = H.top * along * Math.exp(-(S.hard || 0) * clamp(dv, -16, 8)) * (")
-sub('tune.js',"    evSd: 0.5, ","    hard: 0,\n    evSd: 0.5, ")
+# 3. Bat speed past the hitter's own usual pays less and less (MLB's bat tracking: hard24.py): the exit speed counts the swing's mph less hard.rate of what is past hard.from, easing in over hard.soft mph.
+sub('pitch.js',"    const top = H.top * along * (S.collision * pitch.speed * S.plateShare + (1 + S.collision) * bat);",
+"""    const Y = S.hard, paid = Y ? bat - Y.rate * Y.soft * Math.log(1 + Math.exp((dv - Y.from) / Y.soft)) : bat;
+    const top = H.top * along * (S.collision * pitch.speed * S.plateShare + (1 + S.collision) * paid);""")
+sub('tune.js',"    evSd: 0.5, ","    hard: null, // { from, soft, rate }\n    evSd: 0.5, ")
