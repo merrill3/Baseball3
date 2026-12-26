@@ -391,6 +391,8 @@
         next += 0.1; this.put(this.ball, p[0], [p[1], p[2], p[3]]);
       }
       if (last) this.put(this.ball, last[0], [last[1], last[2], last[3]]);
+      // One that stopped before anyone got there waits where it lies.
+      if (last && until < Infinity && until > last[0]) this.put(this.ball, until, [last[1], last[2], last[3]]);
     },
     // The ball travels from its last point to p, arriving at time t (a throw or a carry).
     throwTo: function (t, p, z) { this.put(this.ball, t, [p[0], p[1], z || 4]); },
