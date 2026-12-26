@@ -17870,3 +17870,92 @@ W1 was fitted only to swings with bat tracking. The slow swings Savant leaves ou
 *Reading, not proven:* in MLB strikeouts are what power costs. When misses came to depend on timing, which is alike for all, the hard hitters stopped paying. So Contact's part of the timing should mend the homers and wOBA as well; if strikeouts' spread comes back and those two don't, the cause is another one.
 **Next: 4b10f** (`docs/overhaul/r24/04b10f-contact-in-timing.md`, report 528), then 4b10e (526e), then one port of all.
 **Rule from this:** every step that changes misses, swings or contact reads `hitspread.py` beside MLB. League averages and curves passed here while the players' differences broke.
+
+## 528. Step 4b10f: hitters differ again where MLB's do (misses 5.7, was 4.9; MLB 5.9) and strikeouts go with power again; the spreads of strikeouts, homers and wOBA still miss, because a mph of bat speed pays too much on contact, in today's game too (Dec 26, 2026; a cloud session on `claude/r24-04b10f`; levers, off by default)
+**Verdict**
+1. **The gate isn't passed whole.** On the judged seasons misses' spread, both ties, hard contact and the league's misses pass. The spreads of strikeouts (4.84, gate 5.1), homers (1.35, gate 1.3) and wOBA (.029, gate .027) miss, and so do fastballs' thirds (6.7, gate 7.6). Two tries are used; I stopped.
+2. **The hypothesis of 527 holds, but it isn't Contact alone.** What a mistimed swing costs now depends on all that sets a hitter apart, with four numbers fitted to MLB by the bat's direction, never to strikeouts or a spread. A steep swing's price came back whole: +2.35 points of strikeouts a sd (MLB 2.44, W2 1.06).
+3. 🚩 **The other cause: Raw Power pays too much on contact.** Each mph brings +.38 points of homers (MLB +.28) and +16 points of wOBA on contact (MLB +11). Today's game has the same fault (+.36, +16), half hidden by a power price that is too high there (+1.28 strikeouts a mph, MLB 1.06).
+4. 🚩 **Contact changed alone got nothing back:** -1.86 points of strikeouts for 10 rating points (W2 -1.82, today -2.46), and .9 runs per 600 batters (W2 1.5, today 3.5).
+5. *I would accept H2 over W2, still off, and take power's pay on contact as the next step.* It is better than W2 where the step aimed, and a little worse on types with two strikes (3.2 off, W2 2.6).
+
+**Data.** MLB as in 527 (its tables came out the same). Fitted on season 104's swings; tried on 104 to 107 (H1, H2); **judged once on 369 to 372**, three arms on the same seeds. `tools/lib/audit/r24-04b10f/` (`arms/h2.json`, `plan.md` with the told numbers, `out/`).
+
+**1. The judged seasons (369 to 372)**
+| Measure (300 or more batters) | MLB | Today | W2 | **H2** | Passes at |
+|---|---|---|---|---|---|
+| True spread of strikeouts | 5.57 | 5.77 | 4.34 | **4.84** | 5.1 to 6.1: **misses** |
+| ... misses a swing | 5.90 | 6.34 | 4.88 | **5.66** | 5.4 to 6.4: pass |
+| ... homers | 1.17 | 1.29 | 1.40 | **1.35** | 1.0 to 1.3: **misses** |
+| ... wOBA (on contact) | .024 (.043) | .025 (.047) | .031 (.047) | **.029 (.049)** | .020 to .027: **misses** |
+| Tie of strikeouts with homers; with wOBA on contact | .53; .68 | .46; .69 | .27; .41 | **.51; .59** | .43 to .63; .58 to .78: pass |
+| Best less worst third, same timing, fast / breaking / change (season 104) | 9.6 / 11.2 / 13.5 | - | 4.5 / 7.9 / 11.3 | **6.7 / 12.0 / 13.2** | within 2: **fastballs miss** |
+| Nine cells; types; misses by strikes, worst | | 5.5; 6.6; .4 | 2.2; 2.6; .4 | **2.6; 3.2; .9** | 527's 2.8; 2.9; .8, +.3: pass (types at the line) |
+| 95+ mph a ball in play, %; worst of the nine groups | 39.6 | 39.7; 5.6 | 41.1; 5.9 | **39.2; 4.4** | within 1 point: pass |
+| Exit speed curve (`whole.py`) | 1 | .6x | 1.1x | **1.0x** | .9x: misses by .1 |
+| Strikeouts; walks; runs; homers | 22.4; 8.2; - ; 1.15 | 22.8; 8.8; 4.44; 1.15 | 22.2; 8.8; 4.64; 1.21 | **22.2; 8.8; 4.51; 1.13** | read: in |
+| Hitters' strikeouts at 5 10 25 50 75 90 95 % | 12 14 17 22 26 29 32 | 14 16 19 22 26 30 34 | 15 16 19 22 25 28 30 | **14 16 18 22 25 29 31** | read |
+| Tie of strikeouts with walks | .26 | .18 | .18 | **.13** | read |
+
+**These four seeds have more different hitters than 365 to 368:** today's game reads homers 1.29 and wOBA .025 here, 1.12 and .021 in 527a. One season's own homers' spread runs from 1.18 to 1.43 (`out/extra.txt`). On 104 to 107 the same H2 read 4.87, 5.68, **1.25, .026**, ties .51 and .62: only strikeouts missed there. Beside W2 on the same seeds it is better in each of the first five lines; only the spread of wOBA on contact isn't (.049, .047).
+
+**2. What MLB does** (`out/part1.txt`; same place, type, strikes and direction; log-odds of a miss a sd)
+| Bat's direction | -40 to -30 | -20 to -10 | 0 to 10 | 20 to 30 |
+|---|---|---|---|---|
+| **Own misses** (other half of the games), breaking | .56 | .43 | .28 | .33 |
+| ... fastballs | .52 | .33 | .26 | .39 |
+| **Bat speed**, breaking / fastballs | .20 / .23 | .16 / .25 | .16 / .18 | .17 / .19 |
+| **A steep swing**, breaking / fastballs | .40 / .37 | .29 / .14 | .17 / .09 | .27 / .25 |
+- **Hitters differ about twice as much on badly mistimed swings as on well-timed ones.** Bat speed costs the same share everywhere. A steep swing costs little on time and two to five times as much when mistimed.
+- **W2 had it the wrong way round:** own share .53 on time and .13 to .23 when very early.
+
+**3. The levers** (`js/core/pitch.js`, off by default). `own` is the hitter's where spread over an average hitter's for that very pitch: Contact, Vision, bat speed, path.
+| Lever | What it does | Value |
+|---|---|---|
+| `SWING.pass.own` | how much `own` counts in the where error | .756 (W2: 1.54) |
+| `SWING.mistime.own` | how much it counts in what mistiming costs, fastballs, slow pitches | .31, 1.03 |
+| `SWING.mistime.path` | a steep swing's extra cost, a sd (one number, written twice) | .13 |
+| cost, `noStrike` to `twoStrike`, `TYPE.*.reach` | refitted only to hold W2's misses | `arms/h2.json` |
+| `SWING.along.lose` | what a ball met at the bat's end loses (part 3) | .427, was .347 |
+
+**Part 3.** The extra hard contact was in very early swings at slow pitches: ours left at 77 to 87 mph, MLB's at 64 to 79. That one number brings 95+ mph from 41.8 to 39.8 % on paper (MLB 39.6); four others added nothing. Those balls still leave 4 to 9 mph too hard.
+
+**4. Where the rest sits**
+| A mph of bat speed; a sd of steepness (across hitters, `price.py`) | MLB | Today | W2 | H2 |
+|---|---|---|---|---|
+| Misses at the same place, points | 1.09; 2.44 | 1.69; 2.16 | 1.08; 1.12 | **1.15; 3.03** |
+| Strikeouts, points | 1.06; 2.44 | 1.28; 1.91 | .65; 1.06 | **.81; 2.35** |
+| Homers, points | .28; .60 | .36; .79 | .39; .85 | **.38; .81** |
+| wOBA on contact, points | 11; 16 | 16; 20 | 16; 20 | **16; 20** |
+
+- **Homers and wOBA:** the rating is Raw Power, then Swing Path; the balls are homers (value on contact from homers spreads .046, MLB .041; other hits .017, MLB .018).
+- **Strikeouts (.7 short) are not misses:** our hitters hardly differ in fouls a contact (2.0 points, MLB 3.4), in swings at two-strike strikes (1.8, MLB 3.8) and in called third strikes (1.0, MLB 1.8). Today's game reaches 5.77 with misses that differ too much (6.34).
+- **Fastballs' thirds:** in log-odds they are right (.41, MLB .39; `out/puzzle.txt`). W2's league curve isn't: on time our fastballs are missed 3 to 9 % (MLB 11 to 15), very late 75 to 79 (MLB 45 to 52), and the same log-odds make fewer points there. Aiming the league's curve at MLB's breaks high two-strike four-seamers (62 to 83 % missed, MLB 54; `out/fit-direction.txt`), so I left it alone. It needs W2's heights and timing refitted together.
+
+**5. One rating alone, 10 points up** (`onerating.js`, 3,000 games a cell; runs per 600 batters, +-.6)
+| | Contact | Raw Power | Swing Path (12) | Vision |
+|---|---|---|---|---|
+| Strikeouts: today / W2 / H2 | -2.46 / -1.82 / **-1.86** | 1.00 / .35 / **.49** | 1.81 / .97 / **2.32** | -3.10 / -3.05 / **-3.22** |
+| Runs: today / W2 / H2 | 3.5 / 1.5 / **.9** | 5.7 / 7.9 / **7.8** | 4.7 / 5.4 / **4.2** | 8.5 / 6.3 / **7.4** |
+
+*Reading, not proven:* on slow pitches Contact only counts in the where error's part off the middle, while Vision carries the break, so the cost there mostly went to Vision and the path.
+
+**6. Told and played** (104 to 107; spreads of strikeouts, misses, homers, wOBA)
+| | H1 | H2 |
+|---|---|---|
+| Told | 4.9, 5.5, 1.3, .028 | 4.85, 5.55, 1.25, .025 to .026 |
+| Played | 4.83, 5.57, 1.32, .026 | 4.87, 5.68, 1.25, .026 |
+
+**7. What I decided** (Claude's defaults)
+- **The hitter's whole share, not Contact alone, scales the cost.** The brief asked for all that sets a hitter apart, and MLB's three traits need it.
+- **His share in the where error went down** (1.54 to .76), because on time MLB's hitters differ less than W2's.
+- **I didn't push the lever to 5.1 strikeouts.** Misses are already right in log-odds, by strikes and by place; more would fit the gate.
+- **Part 3 went into the second try though strikeouts' spread was .2 short on paper,** since that gap isn't in misses and homers' spread needed it.
+- **MLB's curve on fastballs wasn't forced** (it breaks heights).
+
+**Not sure:** why a mph pays too much on contact isn't traced (exit speed a mph, launch or the parks' distances). MLB's price a mph is read across hitters, so real skills that go with bat speed are in it. The thirds are one season's. High breaking balls with two strikes are missed 9.7 too seldom (W2 4.1), few swings.
+**95+ mph by group:** fastballs are within .5 of MLB with none and one strike and 2.0 under with two; slow pitches are 1.1 to 4.4 over with none and one strike and 1.0 to 1.9 under with two.
+`docs/plan.md` is left to the architect.
+CHECKS
+
+**Prompt for the next step (once ruled):** *"Read `state.md` 528, part 4. With `tools/lib/audit/r24-04b10f/arms/h2.json` on, find why a mph of bat speed brings a third more homers and half again as much wOBA on contact as in MLB (`price.py`): exit speed a mph, launch, or distance. Paper first; league averages held. Then let hitters differ in fouls and two-strike swings as MLB's do (`kparts.py`). Merge nothing."*
