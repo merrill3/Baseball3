@@ -1,0 +1,67 @@
+1. HIGH pitches (3-3.5 ft, within .5 ft of the middle): swing % by quarter of late drop, 0 strikes then 1 strike, flat to steep; height at 29 ft; [same by quarter of speed, slow to fast]
+   FF n0 19248 [65.1, 63.8, 60.9, 56.8] [93.5, 90.6, 90.1, 84.7] z29 [4.95, 4.93, 4.9, 4.83] f [-0.1, -0.03, 0.02, 0.12] | speed [57.7, 61.5, 64.4, 64.5] [87.7, 88.9, 90.6, 91.9]
+       swing % a foot more drop -32 (+-5), a mph faster 0.5 (+-0.2)
+   SL n0 3562 [42.2, 30.5, 26.5, 25.3] [72.3, 60.0, 59.8, 52.3] z29 [5.24, 5.32, 5.37, 5.5] f [0.32, 0.43, 0.51, 0.65] | speed [29.9, 29.0, 31.0, 35.2] [60.1, 58.2, 62.6, 64.4]
+       swing % a foot more drop -55 (+-7), a mph faster -2.0 (+-0.3)
+   ST n0 1798 [38.4, 23.6, 27.8, 22.5] [72.8, 61.2, 57.9, 52.8] z29 [5.1, 5.21, 5.3, 5.48] f [0.43, 0.55, 0.63, 0.76] | speed [26.7, 28.8, 27.6, 28.7] [59.6, 62.0, 62.2, 61.3]
+       swing % a foot more drop -61 (+-10), a mph faster -1.4 (+-0.5)
+   CU n0 1860 [21.2, 15.3, 9.8, 8.9] [49.6, 33.8, 33.2, 28.3] z29 [5.59, 5.76, 5.9, 6.15] f [0.7, 0.89, 1.02, 1.22] | speed [11.8, 11.9, 13.8, 17.5] [35.1, 34.3, 35.7, 39.9]
+       swing % a foot more drop -24 (+-7), a mph faster -1.1 (+-0.4)
+   CH n0 1052 [38.6, 37.3, 32.2, 26.1] [71.7, 63.8, 52.9, 42.6] z29 [5.21, 5.27, 5.31, 5.35] f [0.25, 0.36, 0.44, 0.58] | speed [33.5, 34.5, 31.1, 34.1] [59.8, 62.5, 54.8, 55.5]
+       swing % a foot more drop -56 (+-12), a mph faster -1.1 (+-0.4)
+   centre of swings (0 strikes, heart) on height at the plate, and at 29 ft: {'FF': (np.float32(2.76), np.float64(4.69)), 'SL': (np.float32(2.17), np.float64(4.85)), 'ST': (np.float32(2.28), np.float64(4.81)), 'CU': (np.float32(1.96), np.float64(5.19)), 'CH': (np.float32(1.98), np.float64(4.65))}
+   within the horizontal heart only: swing % at 3-3.5 ft by strikes, MLB / ours; share of 3-3.5 ft pitches in the heart MLB / ours
+   FF [np.float32(61.6), np.float32(89.7), np.float32(97.1)] [np.float32(50.0), np.float32(74.7), np.float32(88.6)] | 52.6 50.7
+   SL [np.float32(31.1), np.float32(61.3), np.float32(84.9)] [np.float32(48.3), np.float32(76.1), np.float32(90.9)] | 51.7 46.2
+   ST [np.float32(27.9), np.float32(61.3), np.float32(86.3)] [np.float32(39.6), np.float32(73.8), np.float32(89.4)] | 44.7 39.9
+   CU [np.float32(13.3), np.float32(36.3), np.float32(66.2)] [np.float32(33.5), np.float32(72.4), np.float32(88.5)] | 42.8 50.3
+   CH [np.float32(33.3), np.float32(58.2), np.float32(79.7)] [np.float32(58.1), np.float32(79.8), np.float32(93.4)] | 28.7 42.8
+2. by exact count, 3-3.5 ft heart: swing % MLB / ours
+   FF 0-0 60/48 1-0 75/61 2-0 69/58 3-0 13/14 3-1 84/71 0-1 89/74 1-1 91/76 0-2 96/86 1-2 97/88 2-2 98/90 3-2 98/90
+   SL 0-0 29/44 1-0 38/55 2-0 30/61 3-0 15/16 3-1 37/69 0-1 60/77 1-1 65/76 0-2 86/88 1-2 86/91 2-2 86/92 3-2 81/92
+   ST 0-0 27/37 1-0 34/47 2-0 24/42 3-0 0/0 3-1 28/65 0-1 61/72 1-1 63/74 0-2 85/90 1-2 88/89 2-2 87/90 3-2 84/87
+   CU 0-0 13/30 1-0 17/44 2-0 10/40 3-0 0/0 3-1 8/69 0-1 37/67 1-1 39/74 0-2 71/86 1-2 74/87 2-2 64/91 3-2 53/89
+   CH 0-0 32/52 1-0 38/66 2-0 28/66 3-0 0/0 3-1 46/76 0-1 63/76 1-1 57/81 0-2 84/92 1-2 84/94 2-2 82/92 3-2 70/95
+   worth of a swing and of a take, runs for the batter per 100 (0 strikes | 1 strike), xwoba on balls in play, called strikes per take: by height, heart
+   FF 1.0  swing -1.2 take +4.6 | swing -3.9 take +6.4 | xwoba 0.359 | called 0.08
+   FF 1.5  swing -0.3 take -3.4 | swing -2.0 take -4.8 | xwoba 0.430 | called 0.86
+   FF 2.0  swing +1.0 take -4.6 | swing -0.8 take -6.9 | xwoba 0.453 | called 1.00
+   FF 2.5  swing -0.5 take -4.6 | swing -1.7 take -7.0 | xwoba 0.428 | called 1.00
+   FF 3.0  swing -2.4 take -3.2 | swing -4.0 take -2.4 | xwoba 0.370 | called 0.82
+   SL 1.0  swing -4.5 take +3.6 | swing -5.2 take +4.6 | xwoba 0.316 | called 0.07
+   SL 1.5  swing -1.2 take -3.2 | swing -1.7 take -4.3 | xwoba 0.373 | called 0.83
+   SL 2.0  swing +2.1 take -4.3 | swing +0.7 take -6.7 | xwoba 0.416 | called 1.00
+   SL 2.5  swing +2.0 take -4.3 | swing +2.2 take -6.8 | xwoba 0.414 | called 1.00
+   SL 3.0  swing -1.0 take -3.4 | swing -2.9 take -4.9 | xwoba 0.365 | called 0.87
+   ST 1.0  swing -3.9 take +3.3 | swing -4.2 take +3.6 | xwoba 0.306 | called 0.08
+   ST 1.5  swing +0.3 take -3.4 | swing -1.2 take -4.8 | xwoba 0.368 | called 0.86
+   ST 2.0  swing +3.4 take -4.2 | swing +1.5 take -6.7 | xwoba 0.397 | called 1.00
+   ST 2.5  swing +0.3 take -4.2 | swing -0.1 take -6.7 | xwoba 0.364 | called 1.00
+   ST 3.0  swing -3.0 take -3.5 | swing +1.2 take -4.5 | xwoba 0.354 | called 0.88
+   CU 1.0  swing -3.6 take +3.2 | swing -4.7 take +4.1 | xwoba 0.332 | called 0.08
+   CU 1.5  swing -0.7 take -3.2 | swing -0.0 take -4.5 | xwoba 0.389 | called 0.86
+   CU 2.0  swing +3.8 take -4.1 | swing +3.2 take -6.7 | xwoba 0.421 | called 1.00
+   CU 2.5  swing +4.7 take -4.2 | swing +1.8 take -6.7 | xwoba 0.388 | called 1.00
+   CU 3.0  swing -0.8 take -3.0 | swing +0.7 take -4.7 | xwoba 0.362 | called 0.85
+   CH 1.0  swing -4.4 take +3.9 | swing -5.1 take +4.0 | xwoba 0.311 | called 0.04
+   CH 1.5  swing -2.6 take -2.9 | swing -2.5 take -3.6 | xwoba 0.358 | called 0.78
+   CH 2.0  swing +0.8 take -4.3 | swing +1.9 take -6.6 | xwoba 0.408 | called 1.00
+   CH 2.5  swing +0.5 take -4.4 | swing +0.7 take -6.7 | xwoba 0.403 | called 1.00
+   CH 3.0  swing +4.0 take -3.5 | swing +1.4 take -4.3 | xwoba 0.378 | called 0.86
+3. one pitcher, one count: mean height less his 0-0, sd up-down and across, skew, share under 1.5; MLB then ours (pitcher-type-counts with 25+)
+   MLB FF 0-0 dz +0.00 sd 0.77 x 0.71 <1.5 5 skew +0.05 | 0-1 dz +0.20 sd 0.78 x 0.73 <1.5 4 skew +0.03 | 1-1 dz +0.08 sd 0.76 x 0.70 <1.5 4 skew +0.04 | 0-2 dz +0.58 sd 0.81 x 0.75 <1.5 2 skew -0.05 | 1-2 dz +0.41 sd 0.80 x 0.73 <1.5 2 skew -0.03 | 1-0 dz -0.06 sd 0.75 x 0.69 <1.5 6 skew +0.02 | 2-0 dz -0.11 sd 0.73 x 0.67 <1.5 6 skew +0.04 |
+   MLB SL 0-0 dz +0.00 sd 0.85 x 0.74 <1.5 23 skew +0.01 | 0-1 dz -0.29 sd 0.84 x 0.74 <1.5 36 skew -0.01 | 1-1 dz -0.15 sd 0.82 x 0.72 <1.5 29 skew -0.00 | 0-2 dz -0.63 sd 0.86 x 0.79 <1.5 54 skew +0.00 | 1-2 dz -0.52 sd 0.86 x 0.77 <1.5 49 skew -0.00 | 1-0 dz -0.06 sd 0.81 x 0.70 <1.5 24 skew -0.02 | 2-0 dz +0.07 sd 0.80 x 0.67 <1.5 22 skew -0.01 |
+   MLB ST 0-0 dz +0.00 sd 0.78 x 0.86 <1.5 18 skew +0.00 | 0-1 dz -0.26 sd 0.79 x 0.89 <1.5 29 skew +0.03 | 1-1 dz -0.16 sd 0.77 x 0.86 <1.5 24 skew +0.05 | 0-2 dz -0.53 sd 0.82 x 0.92 <1.5 43 skew -0.02 | 1-2 dz -0.43 sd 0.81 x 0.92 <1.5 37 skew -0.03 | 1-0 dz -0.09 sd 0.75 x 0.83 <1.5 19 skew +0.06 |
+   MLB CU 0-0 dz +0.00 sd 0.95 x 0.78 <1.5 25 skew +0.05 | 0-1 dz -0.34 sd 0.96 x 0.81 <1.5 40 skew +0.03 | 1-1 dz -0.20 sd 0.89 x 0.79 <1.5 33 skew -0.05 | 0-2 dz -0.81 sd 0.98 x 0.84 <1.5 59 skew -0.02 | 1-2 dz -0.66 sd 0.97 x 0.83 <1.5 54 skew +0.03 | 1-0 dz -0.04 sd 0.88 x 0.78 <1.5 26 skew -0.01 |
+   MLB CH 0-0 dz +0.00 sd 0.83 x 0.73 <1.5 26 skew -0.02 | 0-1 dz -0.26 sd 0.83 x 0.75 <1.5 38 skew +0.04 | 1-1 dz -0.16 sd 0.81 x 0.72 <1.5 34 skew +0.01 | 0-2 dz -0.54 sd 0.82 x 0.78 <1.5 52 skew +0.00 | 1-2 dz -0.41 sd 0.84 x 0.76 <1.5 46 skew +0.04 | 1-0 dz -0.04 sd 0.80 x 0.70 <1.5 27 skew +0.05 | 2-0 dz -0.02 sd 0.75 x 0.69 <1.5 22 skew +0.09 |
+   ours FF 0-0 dz +0.00 sd 0.76 x 0.71 <1.5 6 skew -0.17 | 0-1 dz +0.20 sd 0.74 x 0.76 <1.5 4 skew -0.28 | 1-1 dz +0.00 sd 0.78 x 0.73 <1.5 6 skew -0.15 | 0-2 dz +0.40 sd 0.79 x 0.91 <1.5 3 skew -0.19 | 1-2 dz +0.36 sd 0.76 x 0.85 <1.5 2 skew -0.16 | 1-0 dz -0.01 sd 0.76 x 0.70 <1.5 6 skew -0.14 | 2-0 dz -0.02 sd 0.73 x 0.68 <1.5 5 skew -0.17 |
+   ours SL 0-0 dz +0.00 sd 0.78 x 0.77 <1.5 20 skew +0.18 | 0-1 dz -0.20 sd 0.71 x 0.79 <1.5 27 skew -0.02 | 1-1 dz -0.01 sd 0.79 x 0.77 <1.5 21 skew +0.20 | 0-2 dz -0.40 sd 0.86 x 0.99 <1.5 36 skew -0.45 | 1-2 dz -0.33 sd 0.82 x 0.93 <1.5 32 skew -0.44 | 1-0 dz +0.02 sd 0.77 x 0.76 <1.5 19 skew +0.15 | 2-0 dz +0.05 sd 0.74 x 0.77 <1.5 18 skew +0.17 |
+   ours ST 0-0 dz +0.00 sd 0.71 x 0.89 <1.5 14 skew +0.11 | 0-1 dz -0.17 sd 0.65 x 0.91 <1.5 19 skew -0.14 | 1-1 dz -0.00 sd 0.72 x 0.89 <1.5 15 skew +0.08 | 0-2 dz -0.27 sd 0.75 x 1.18 <1.5 23 skew -0.57 | 1-2 dz -0.23 sd 0.74 x 1.09 <1.5 21 skew -0.64 | 1-0 dz +0.01 sd 0.71 x 0.88 <1.5 14 skew +0.08 | 2-0 dz -0.00 sd 0.71 x 0.85 <1.5 16 skew +0.13 |
+   ours CU 0-0 dz +0.00 sd 0.91 x 0.76 <1.5 24 skew +0.27 | 0-1 dz -0.32 sd 0.80 x 0.80 <1.5 35 skew +0.21 | 1-1 dz -0.01 sd 0.94 x 0.77 <1.5 25 skew +0.30 | 0-2 dz -0.64 sd 0.97 x 0.96 <1.5 48 skew -0.25 | 1-2 dz -0.53 sd 0.94 x 0.92 <1.5 43 skew -0.31 | 1-0 dz +0.02 sd 0.90 x 0.75 <1.5 23 skew +0.21 |
+   ours CH 0-0 dz +0.00 sd 0.81 x 0.78 <1.5 25 skew +0.33 | 0-1 dz -0.17 sd 0.76 x 0.81 <1.5 32 skew +0.33 | 1-1 dz -0.02 sd 0.82 x 0.81 <1.5 27 skew +0.37 | 0-2 dz -0.35 sd 0.90 x 0.98 <1.5 42 skew +0.19 | 1-2 dz -0.28 sd 0.88 x 0.95 <1.5 38 skew +0.12 | 1-0 dz +0.01 sd 0.81 x 0.77 <1.5 25 skew +0.31 | 2-0 dz +0.01 sd 0.77 x 0.76 <1.5 24 skew +0.21 |
+   tilt of the miss: corr(toward the arm side, height) one pitcher, one count, by arm angle (MLB)
+   FF [(-90, np.float64(0.3), np.float32(0.67), np.float32(0.75)), (25, np.float64(0.32), np.float32(0.74), np.float32(0.72)), (40, np.float64(0.27), np.float32(0.79), np.float32(0.69)), (50, np.float64(0.21), np.float32(0.83), np.float32(0.66))]
+   SL [(-90, np.float64(0.41), np.float32(0.67), np.float32(0.87)), (25, np.float64(0.5), np.float32(0.8), np.float32(0.77)), (40, np.float64(0.43), np.float32(0.86), np.float32(0.69)), (50, np.float64(0.35), np.float32(0.93), np.float32(0.63))]
+   ST [(-90, np.float64(0.43), np.float32(0.68), np.float32(0.95)), (25, np.float64(0.53), np.float32(0.8), np.float32(0.87)), (40, np.float64(0.47), np.float32(0.84), np.float32(0.75)), (50, np.float64(0.44), np.float32(0.93), np.float32(0.68))]
+   CU [(-90, np.float64(0.52), np.float32(0.71), np.float32(0.95)), (25, np.float64(0.55), np.float32(0.83), np.float32(0.84)), (40, np.float64(0.57), np.float32(0.94), np.float32(0.77)), (50, np.float64(0.47), np.float32(1.07), np.float32(0.7))]
+   CH [(-90, np.float64(0.47), np.float32(0.63), np.float32(0.79)), (25, np.float64(0.51), np.float32(0.8), np.float32(0.74)), (40, np.float64(0.44), np.float32(0.86), np.float32(0.69)), (50, np.float64(0.35), np.float32(0.98), np.float32(0.63))]
