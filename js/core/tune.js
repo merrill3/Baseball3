@@ -836,6 +836,7 @@
     plateShare: 0.9,   // pitch speed at the plate as a share of release speed
     barrelCost: 0.003, // R2.2b (step 1.5, owner's choice): exit speed x e^(-barrelCost x mph of his average bat speed above BAT.batSpeed):
                        // across hitters mean exit speed +0.71 a mph [MLB 0.645, 0.58-0.72], its 90th percentile +0.83 [0.854]
+    barrelSlip: 0,     // step 4b10h, off at 0: what a mishit loses x e^(barrelSlip x the same mph)
     // Where along the bat the ball is met (516, on MLB's 350,000 balls with bat tracking), inches from the body: an early bat has turned past
     // the ball and meets it toward its end, a late one toward the hands. Session 23's jams (owner's choice) live here now.
     along: {

@@ -498,7 +498,9 @@
     // and a hitter who has faced him already squares him up a little better. pit.soft was Deception's contact skill (Session 19);
     // Deception is retired (spec section 3, owner's choice), so since R2.0b it is one league-wide constant (B3.tune.PIT.soft), a
     // level, not a skill; its removal waits for R2.3's second half with Gate 1 (state.md 223, 231)
-    const sq = hitter.square * familiar(w).square * w.p.pit.soft;
+    // R2.4 step 4b10h (SWING.barrelSlip, off at 0): in MLB a faster bat loses little on its best-hit balls and more on the middling ones, so a
+    // part of its price multiplies what a mishit loses, e^(barrelSlip x mph of his average bat speed above BAT.batSpeed).
+    const sq = hitter.square * familiar(w).square * w.p.pit.soft * (S.barrelSlip ? Math.exp(S.barrelSlip * (hitter.batSpeed - T().BAT.batSpeed)) : 1);
     // Off center: a share (hit.off) of what the collision itself loses against a square hit, to hit.edge.lose; a ball met on its upper half
     // (the bat over it) loses more, growing with the inches (hit.edge: state.md 512).
     const E = H.edge, offCenter = Math.min(0.95, sq * H.off * Math.pow(Math.max(0, 1 - met.ev / square.ev), E.lose));
