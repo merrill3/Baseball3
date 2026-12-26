@@ -1,0 +1,12 @@
+MLB 200 to 350 true walk % at 5/10/25/50/75/90/95 %: 5.2 5.9 6.9 8.3 9.6 10.9 11.4
+MLB 350 up true walk % at 5/10/25/50/75/90/95 %: 5.1 5.6 6.5 7.5 8.7 9.6 9.9
+  MLB next season's batters per batter now, a sd of: walks -0.090 +- 0.028, strikeouts +0.144 +- 0.029 (100 to 350 batters, n 731)
+  MLB next season's batters per batter now, a sd of: walks -0.059 +- 0.026, strikeouts +0.079 +- 0.026 (350 up, n 305)
+ours 200 to 350 true walk % at 5/10/25/50/75/90/95 %: 4.8 5.6 7.1 9.0 11.0 13.0 14.3
+ours 350 up true walk % at 5/10/25/50/75/90/95 %: 4.3 5.3 6.5 8.5 10.5 12.5 13.8
+  nobody cut (chosen on half the games, read on the rest): walks 8.9, true sd 2.86, K sd 4.44, tie -0.02, n 638
+  cut the wildest 10 % (chosen on half the games, read on the rest): walks 8.5, true sd 2.47, K sd 4.38, tie -0.05, n 574
+  wildest 25 % (chosen on half the games, read on the rest): walks 8.0, true sd 2.24, K sd 4.46, tie -0.09, n 478
+  worst 25 % by K-2BB (chosen on half the games, read on the rest): walks 8.2, true sd 2.32, K sd 4.37, tie 0.04, n 471
+  worst 40 % by K-2BB (chosen on half the games, read on the rest): walks 7.9, true sd 2.37, K sd 4.25, tie 0.03, n 383
+2024 ['pitcher', 'pitch_type', 'n', 'naive_in', 'inferred_in']
