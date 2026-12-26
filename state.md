@@ -17441,3 +17441,24 @@ Three patterns: ours **do nothing at 1-1**, go **half as far off the plate at 0-
 - **Right about my theory:** ball speed drops out of the timing error, so "slower pitches move farther" was wrong. And the weaker tie at high slots is geometry (a fixed oval tilted past 45 degrees), not a weaker slant.
 - **Not confirmed:** the .979 match with the wrist's path, and the 0.65 / 0.60 ft release-angle figures (papers not reached); the abstract of the first gives another reason for each axis than release timing, so *the cause is still open; the shape isn't*. OpenCommand's 9.91 in average also not confirmed.
 **Next check:** OpenCommand's public data (Hugging Face, `tomdoyo/open-command`, CC BY-NC-SA 4.0): MLB catchers' targets pitch by pitch, 1.85 million rows. It could give the miss by type, count and pitcher directly. Use it to measure only; no data goes into the repository.
+
+## 523c. The miss measured against catchers' targets: MLB aims at a small area and the arm scatters it (Dec 26, 2026)
+**Data.** Open Command by Tom Kim (open-command.com, CC BY-NC-SA 4.0): the catcher's glove from broadcast video, 2024 to 2026, matched to our own MLB files (1.82 million pitches, 98.5 % with a target; 2026 only 70 % of the season). *The files stay outside the repository; only our tables from them are here.* `r24arch/octarget.py`, `ocmore.py`, `out/`.
+**How it's split.** Inside one pitcher, type, count and batter's side. Aim lies between what the glove explains (too low if the glove is read noisily) and place times glove (right if they throw at what is shown). A target the glove doesn't show counts as miss here, so the miss is a little too high if anything.
+| ft, along / across the slant | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| Whole spread | .84 / .61 | .82 / .59 | .87 / .58 | .95 / .53 | .99 / .55 | 1.08 / .54 | .94 / .53 | 1.00 / .54 |
+| **Miss** | **.80 / .53** | .79 / .52 | .84 / .49 | .93 / .51 | .98 / .53 | 1.06 / .52 | .93 / .52 | .98 / .52 |
+| Aim, low to high: along | .20-.27 | .21-.28 | .19-.25 | .13-.20 | .15-.21 | .13-.18 | .14-.18 | .13-.18 |
+| Aim, low to high: across | .26-.33 | .26-.32 | .27-.33 | .12-.18 | .11-.17 | .08-.15 | .09-.15 | .07-.13 |
+
+- **Ours: miss .48 / .48, aim .57 to .71.** Backwards, as the outside answer said (523b), and more so than it guessed.
+- **The miss has no slant left on the axis of arm angle + 15 degrees** (tie -.11 to .05), normal tails (past 3 spreads .4 to .55 %), the same in 2024, 2025 and 2026 (.01 to .02).
+- **By count the miss hardly moves** (four-seamers .74 to .81 along); a little smaller at 3-1 and 3-2.
+- **Pitchers differ** (true spread of the log): along .085 to .133, across .092 to .101, tied only .28 to .46; steady from year to year (.69 to .89). Four-seamers, 5th to 95th: .69 to .95 along, .47 to .65 across. One pitcher's miss on two types goes together .34 to .70.
+- **Walks** go with both: four-seamers +.66 along, +.45 across. *So 523's "Command on the length only" is dropped: Command moves both.*
+- **Tiredness hardly shows:** .78 to .80 along from the first 15 pitches to past 85 (pitchers left in; the wild ones are taken out).
+- **Targets by count:** at 0-2 the glove moves up .5 ft for four-seamers, and .3 to .4 ft off the plate but only .05 to .2 down for sliders and sweepers, *while the ball ends .5 to .6 lower*. So the mean place of the ball, not the glove, is what to copy. 3-2 goes back to the 0-0 place.
+
+**What it asks of the engine.** Our pitcher picks an edge, up or down, left or right, then lands near it. MLB's aims round one place for that type, batter's side and count, .2 to .35 ft either way, and the arm does the rest. **Step 4b10b builds that** (`docs/overhaul/r24/04b10b-miss-and-aim.md`). It replaces 523's levers and holds E1 to E3 in one frame.
+**Limit:** if the game is ever sold, look at the data's license first (non-commercial).

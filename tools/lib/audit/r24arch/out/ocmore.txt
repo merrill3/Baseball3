@@ -1,0 +1,25 @@
+walk rate check 0.082
+pitchers (250+ of a type a year): log miss, true SD along / across, tie between the two, year to year; 5 20 50 80 95 % ft; walks with each (luck out)
+FF 570 0.094 / 0.093, tie 0.37, years 0.80 0.76 | along 0.69 0.74 0.80 0.88 0.95 across 0.47 0.50 0.54 0.59 0.65 | walks 0.66 0.45
+SI 238 0.085 / 0.092, tie 0.39, years 0.69 0.70 | along 0.68 0.72 0.78 0.84 0.92 across 0.45 0.49 0.53 0.57 0.62 | walks 0.62 0.40
+SL 210 0.115 / 0.095, tie 0.29, years 0.81 0.70 | along 0.76 0.83 0.92 1.02 1.14 across 0.44 0.48 0.52 0.56 0.60 | walks 0.52 0.45
+CU 106 0.133 / 0.101, tie 0.28, years 0.89 0.81 | along 0.81 0.93 1.05 1.14 1.29 across 0.44 0.47 0.52 0.57 0.63 | walks 0.18 0.39
+CH 156 0.122 / 0.098, tie 0.46, years 0.81 0.85 | along 0.73 0.82 0.90 1.01 1.14 across 0.43 0.48 0.52 0.56 0.60 | walks 0.33 0.32
+one pitcher, two types: tie of his long misses: FF-SL 0.58 (139) FF-CU 0.34 (79) FF-CH 0.41 (124) FF-SI 0.70 (95)
+tiredness, same pitcher and game type: miss along / across by his pitch number, 1-15, 16-30, 31-50, 51-70, 71-85, 86+, pitchers with 70+ that day, against his own
+FF 0.78/0.55 0.78/0.54 0.79/0.54 0.79/0.54 0.80/0.55 0.80/0.55
+SL 0.92/0.50 0.89/0.50 0.91/0.50 0.92/0.51 0.93/0.52 0.94/0.51
+CH 0.94/0.52 0.92/0.52 0.92/0.52 0.92/0.52 0.93/0.53 0.94/0.52
+catcher targets by count, ft against his own 0-0 for that type and side: side (+ arm side), height; and the ball
+FF same  1-1 glove +0.07 +0.11 ball +0.03 +0.05 | 0-2 glove +0.02 +0.52 ball -0.09 +0.55 | 2-0 glove +0.03 -0.05 ball +0.04 -0.10 | 3-1 glove +0.06 -0.05 ball +0.10 -0.09 | 3-2 glove +0.06 +0.02 ball +0.07 -0.05
+FF other 1-1 glove -0.13 +0.13 ball -0.09 +0.11 | 0-2 glove -0.02 +0.47 ball +0.11 +0.61 | 2-0 glove +0.01 -0.08 ball +0.01 -0.09 | 3-1 glove -0.01 -0.09 ball -0.04 -0.10 | 3-2 glove -0.07 -0.01 ball -0.07 -0.08
+SI same  1-1 glove +0.09 +0.01 ball +0.05 -0.06 | 0-2 glove -0.15 +0.06 ball -0.19 +0.02 | 2-0 glove -0.05 -0.02 ball -0.01 -0.05 | 3-1 glove -0.05 -0.01 ball -0.01 -0.06 | 3-2 glove -0.09 -0.01 ball -0.06 -0.04
+SI other 1-1 glove -0.11 +0.04 ball -0.07 +0.01 | 0-2 glove -0.37 +0.28 ball -0.21 +0.35 | 2-0 glove -0.03 -0.01 ball -0.02 -0.03 | 3-1 glove -0.06 -0.01 ball -0.03 -0.03 | 3-2 glove -0.27 +0.08 ball -0.18 +0.04
+SL same  1-1 glove -0.04 -0.04 ball -0.08 -0.15 | 0-2 glove -0.32 -0.08 ball -0.51 -0.52 | 2-0 glove +0.11 +0.04 ball +0.11 +0.03 | 3-1 glove +0.13 +0.04 ball +0.12 +0.04 | 3-2 glove +0.05 +0.04 ball +0.07 -0.04
+SL other 1-1 glove -0.10 -0.04 ball -0.10 -0.15 | 0-2 glove -0.30 -0.18 ball -0.28 -0.69 | 2-0 glove -0.03 +0.02 ball -0.01 +0.05 | 3-1 glove -0.05 +0.01 ball -0.04 +0.00 | 3-2 glove -0.12 +0.02 ball -0.09 -0.05
+ST same  1-1 glove -0.05 -0.05 ball -0.14 -0.16 | 0-2 glove -0.39 -0.05 ball -0.70 -0.46 | 2-0 glove +0.11 +0.05 ball +0.08 +0.01 | 3-1 glove +0.10 +0.04 ball +0.08 -0.03 | 3-2 glove +0.06 +0.03 ball -0.00 -0.06
+ST other 1-1 glove -0.07 -0.05 ball -0.08 -0.16 | 0-2 glove -0.29 -0.19 ball -0.30 -0.61 | 2-0 glove -0.05 +0.01 ball -0.05 +0.01 | 3-1 glove -0.10 +0.02 ball -0.16 +0.02 | 3-2 glove -0.12 +0.00 ball -0.15 -0.09
+CU same  1-1 glove -0.05 -0.04 ball -0.11 -0.22 | 0-2 glove -0.23 -0.13 ball -0.42 -0.76 | 2-0 glove +0.06 +0.06 ball +0.01 -0.03 | 3-1 glove +0.07 +0.03 ball +0.11 -0.01 | 3-2 glove +0.02 +0.05 ball -0.00 -0.10
+CU other 1-1 glove -0.03 -0.04 ball -0.03 -0.17 | 0-2 glove -0.18 -0.15 ball -0.17 -0.82 | 2-0 glove -0.04 +0.04 ball -0.01 +0.02 | 3-1 glove -0.06 +0.04 ball -0.03 +0.01 | 3-2 glove -0.10 +0.02 ball -0.10 -0.09
+CH same  1-1 glove -0.01 -0.06 ball +0.00 -0.17 | 0-2 glove -0.04 -0.09 ball -0.04 -0.55 | 2-0 glove +0.03 +0.02 ball +0.05 +0.01 | 3-1 glove +0.02 +0.04 ball -0.02 -0.08 | 3-2 glove +0.00 +0.03 ball +0.01 -0.05
+CH other 1-1 glove +0.02 -0.07 ball +0.02 -0.14 | 0-2 glove +0.22 -0.12 ball +0.34 -0.49 | 2-0 glove -0.09 +0.02 ball -0.10 +0.02 | 3-1 glove -0.10 +0.05 ball -0.11 +0.01 | 3-2 glove -0.09 +0.03 ball -0.09 -0.03
