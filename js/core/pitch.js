@@ -378,7 +378,7 @@
   }
   // Where a swing that reaches the ball meets it: a share of the two radii together, + with the bat under. Its *where* error keeps its
   // place inside the reach, quantile for quantile, turned onto MLB's own miss (Savant's, square to the closing line): a bell round the
-  // swing's usual miss, tighter for a better Launch rating. more: inches farther under; wider: x the bell's spread. Draws nothing.
+  // swing's usual miss, tighter for a better Launch rating. more: inches the bat passes farther over it; wider: x the bell's spread. Draws nothing.
   function place(w, pitch, off, mean, sd, reach, more, wider) {
     const H = T().SWING.hit, L = B3.league, up = mean > 0, F = (v) => (up ? L.pnorm(-(v - mean) / sd) : L.pnorm((v - mean) / sd));
     const a = F(-reach), b = F(reach), m = H.c1 * (mean + near(w, pitch, 'aim')) + more, s = H.s * wider * w.b.bat.launchK / T().BAT.launchK;
@@ -423,9 +423,9 @@
     // a late one toward the hands. One draw, for exit speed, miss and direction together. end: how far into the bat's end, 0 to 1.
     const zA = r.normal(0, 1), spot = A.at + A.per * (out0 - 30) - A.foot * inside - A.up * (pitch.z - 2.4) + A.sd * zA, end = 1 / (1 + Math.exp(-(spot - A.end[0]) / A.end[1]));
     // The bat passes farther over the ball at its end and past climb.from inches out front, where it has begun to climb over it.
-    const under = A.over * end + A.climb.fall * Math.max(0, out0 - A.climb.from) - A.climb.rise * clamp(out0 - 30, -20, 20);
+    const past = A.over * end + A.climb.fall * Math.max(0, out0 - A.climb.from) - A.climb.rise * clamp(out0 - 30, -20, 20);
     // Where on the bat's round side. A ball met near the center stays in front; one glanced goes back or away (hit.keep).
-    const x = place(w, pitch, off, e.mean, wide, reach, under, 1 + A.wide * end), glanced = !r.chance(1 / (1 + Math.pow(Math.abs((x * H.R - H.keep[0]) / H.keep[1]), H.keep[2])));
+    const x = place(w, pitch, off, e.mean, wide, reach, past, 1 + A.wide * end), glanced = !r.chance(1 / (1 + Math.pow(Math.abs((x * H.R - H.keep[0]) / H.keep[1]), H.keep[2])));
     // The bat's climb there, degrees: more out front, for a higher pitch, a harder swing, a Lift swing and a hitter who lofts the ball
     // (loft: hidden, from the id), less for a ground-ball shape (step 1.3); the rest is his Launch rating's noise.
     const path = hitter.swingPath || 0; // Swing path (Session 11): Lift raises his launch angle and pulls more

@@ -300,14 +300,14 @@ module.exports = function (t) {
     // R2.3j3s (state.md 360, "Tests changed"): with the depth link on (j3b3's point), the squarest contact is a little out front, as
     // MLB's exit speed by contact depth peaks in its fourth fifth (85.0 / 88.6 / 91.1 / 93.3 / 90.9 mph), not at the when error's 0 ms.
     // So the 4 mph fall-off is read from the best of -20 / -10 / 0 ms (was from 0 ms; same 4 mph), and out front beats deep, as MLB's.
-    // state.md 513 (the joint build's contact): a late swing still falls off by 4 mph and more. An early one down the middle no longer does
-    // (-40 / -20 / 0 / 20 / 40 ms: 95.1 / 93.4 / 91.5 / 88.9 / 84.2 mph; before 90.6 / 97.7 / 91.4 / 83.5 / 79.4): the build found the
-    // loss in what an early swing does to the ball (pulled foul, missed more), not in a speed penalty (SWING.earlyFree). So early asks
-    // for what it does now: as hard as square, and fewer balls in play.
+    // state.md 517 (516's SWING.along): an early swing falls off again, as it did until 513: the bat has turned past the ball and meets it
+    // with its end (-40 / -20 / 0 / 20 / 40 ms: 88.5 / 95.2 / 93.8 / 85.3 / 69.8 mph; in 513 95.1 / 93.4 / 91.5 / 88.9 / 84.2). So the
+    // 4 mph is asked both ways again, and far off either way still puts fewer balls in play.
     const best = Math.max(ev(-20), ev(-10), ev(0));
     assert.ok(best > ev(40) + 4 && ev(0) > ev(40) + 4, 'exit speed falls off with a late swing');
+    assert.ok(best > ev(-40) + 4 && ev(0) > ev(-40) + 4, 'and with an early one');
     const inP = (tm) => rate(trial(setup(), MID, tm), (x) => !!x.r.contact);
-    assert.ok(ev(-40) > ev(0) - 1 && inP(-60) < inP(0) - 0.05 && inP(60) < inP(0) - 0.05, 'an early one keeps its speed; far off either way puts fewer in play');
+    assert.ok(inP(-60) < inP(0) - 0.05 && inP(60) < inP(0) - 0.05, 'far off either way puts fewer in play');
     assert.ok(ev(-20) > ev(20) + 4, 'met out front harder than met deep (MLB: fourth depth fifth 93.3 against the second 88.6)');
     const env = setup();
     assert.ok(trial(env, MID, env.B3.tune.SWING.missMs + 1, 300).every((x) => x.r.r === 'S'), 'too early or late misses');
@@ -345,7 +345,9 @@ module.exports = function (t) {
     const tight = inPlay(trial(setup({ bat: { launchK: 12, launchSd: 4, sprayNoise: 8 } }), MID, 0));
     const loose = inPlay(trial(setup({ bat: { launchK: 30, launchSd: 12, sprayNoise: 30 } }), MID, 0));
     assert.ok(sd(tight.map((x) => x.r.contact.la)) < sd(loose.map((x) => x.r.contact.la)) - 6, 'launch-angle spread');
-    assert.ok(sd(tight.map((x) => x.r.contact.sp)) < sd(loose.map((x) => x.r.contact.sp)) - 8, 'spray spread');
+    // (state.md 517: looser, was 8 degrees: where along the bat the ball is met now turns it too (SWING.along.turn, to, loose), one draw spray
+    // control doesn't narrow, so even the tightest hitter's balls spread 20 degrees: 20.5 against 25.8.)
+    assert.ok(sd(tight.map((x) => x.r.contact.sp)) < sd(loose.map((x) => x.r.contact.sp)) - 4, 'spray spread');
   });
 
   t.test('Swing path (Session 11): Lift raises the launch angle and pulls more, Ground-ball the reverse; a Lift swing misses a little more', () => {
@@ -436,16 +438,16 @@ module.exports = function (t) {
     const fair = rows.filter((x) => x.r.contact).map((x) => x.r.contact.ev);
     assert.ok(avg(back.map((x) => x.r.ev)) < avg(fair), 'fouls back come off softer than contact that goes to the field');
     // The same pitch and swing twice from the same random state: a foul back leaves the generator where the swing's own draws do. (Two
-    // until state.md 513; now two more: whether a ball met there stays in front, SWING.hit.keep, and the bat's climb.)
+    // until state.md 513; now two more: whether a ball met there stays in front, SWING.hit.keep, and the bat's climb; state.md 517: and where along the bat it is met.)
     const env = setup(), p = env.B3.pitch.throw(env.g, MID), st = env.g.rng.save();
     let after = null;
     for (let i = 0; i < 200 && after === null; i++) {
       env.g.rng.load(st); for (let k = 0; k < i; k++) env.g.rng.next();
       const s0 = env.g.rng.save(), r = env.B3.pitch.resolve(env.g, p, { swing: true, timing: 0 });
-      if (r.r === 'F' && !r.contact) { const used = env.g.rng.save(); env.g.rng.load(s0); env.g.rng.normal(0, 1); env.g.rng.normal(0, 1); env.g.rng.next(); env.g.rng.normal(0, 1); after = { used, own: env.g.rng.save() }; }
+      if (r.r === 'F' && !r.contact) { const used = env.g.rng.save(); env.g.rng.load(s0); for (let k = 0; k < 3; k++) env.g.rng.normal(0, 1); env.g.rng.next(); env.g.rng.normal(0, 1); after = { used, own: env.g.rng.save() }; }
     }
     assert.ok(after, 'a foul back came up');
-    assert.deepStrictEqual(after.used, after.own, 'a foul back uses only the swing\'s own draws (bat speed, the *where* error, in front or back, the climb)');
+    assert.deepStrictEqual(after.used, after.own, 'a foul back uses only the swing\'s own draws (bat speed, the *where* error, the place along the bat, in front or back, the climb)');
   });
 
   t.test('Velocity (Session 13): a harder thrower\'s pitches are harder to put the bat on, his off-speed ones too', () => {
@@ -505,7 +507,7 @@ module.exports = function (t) {
   // It replaces R2.2s's quality offset test: that map is gone with the old contact, and SWING.hit's place does its job (state.md 510, 513).
   t.test('where the bat meets the ball (state.md 510, 513): inside the reach, the order kept, the same spread for a good and a poor Contact, no draws', () => {
     const { B3, g } = setup({}), w = B3.pitch.who(g), p = made(B3, 'FF', {}), H = B3.tune.SWING.hit, st = JSON.stringify(g.rng.save());
-    const at = (off, mean, sd, reach) => B3.pitch.place(w, p, off, mean, sd, reach);
+    const at = (off, mean, sd, reach) => B3.pitch.place(w, p, off, mean, sd, reach, 0, 1); // (0, 1: a ball met in the bat's middle, state.md 517)
     // + is the bat under the ball, so the farther over (off up), the lower the place.
     for (const [mean, sd, reach] of [[0.1, 1.2, 2.7], [-0.3, 1.6, 2.7], [2.5, 1.2, 2.7], [-6, 0.8, 3], [0, 4, 2]]) {
       let last = Infinity;
@@ -519,10 +521,16 @@ module.exports = function (t) {
     assert.strictEqual(JSON.stringify(g.rng.save()), st, 'no random numbers');
     // Contact decides whether he reaches the ball, not how well he meets it: the places spread alike for a tight and a wide *where* error.
     const spread = (sd0) => { const r = B3.rng.create('place'), xs = []; while (xs.length < 4000) { const o = r.normal(0, sd0); if (Math.abs(o) < 2.7) xs.push(at(o, 0, sd0, 2.7) * H.R); } return sd(xs); };
-    near(spread(1), spread(1.6), 0.04, 'the same spread'); near(spread(1), 0.885 * H.s, 0.05, 'hit.s inches, cut at the ends of the bat (a bell cut at 2.03 of its SDs keeps 0.885)');
+    near(spread(1), spread(1.6), 0.04, 'the same spread'); // hit.s inches, cut at the ends of the bat. (state.md 517: with the types' own middles, near.by.aim, set to 0 for this: they are larger
+    // now, so the cut isn't even. What a bell cut at c of its SDs keeps is worked out, .902 now, not written in; it was .885 at 2.03.)
+    const aim = B3.tune.SWING.near.by.aim, c = H.R / H.s, cut = Math.sqrt(1 - 2 * c * Math.exp(-c * c / 2) / Math.sqrt(2 * Math.PI) / (2 * B3.league.pnorm(c) - 1));
+    B3.tune.SWING.near.by.aim = {}; near(spread(1), cut * H.s, 0.05, 'the spread: hit.s cut at the ends of the bat'); B3.tune.SWING.near.by.aim = aim;
     // A better Launch rating meets it tighter.
     const tight = B3.pitch.who(setup({ bat: { launchK: B3.tune.BAT.launchK * 0.8 } }).g);
-    assert.ok(Math.abs(B3.pitch.place(tight, p, 1.2, 0, 1.3, 2.7) - at(0, 0, 1.3, 2.7)) < Math.abs(at(1.2, 0, 1.3, 2.7) - at(0, 0, 1.3, 2.7)), 'Launch tightens it');
+    assert.ok(Math.abs(B3.pitch.place(tight, p, 1.2, 0, 1.3, 2.7, 0, 1) - at(0, 0, 1.3, 2.7)) < Math.abs(at(1.2, 0, 1.3, 2.7) - at(0, 0, 1.3, 2.7)), 'Launch tightens it');
+    // At the bat's end (state.md 516, 517): farther over the ball the place falls, and the bell is wider there.
+    assert.ok(B3.pitch.place(w, p, 0.5, 0, 1.3, 2.7, 0.2, 1) < at(0.5, 0, 1.3, 2.7), 'the bat over it: lower');
+    assert.ok(B3.pitch.place(w, p, 1.2, 0, 1.3, 2.7, 0, 1.2) < at(1.2, 0, 1.3, 2.7) && B3.pitch.place(w, p, -1.2, 0, 1.3, 2.7, 0, 1.2) > at(-1.2, 0, 1.3, 2.7), 'wider');
   });
 
   t.test('R2.3c3: the carry draws: the day\'s air drawn once at the game\'s start, off the game\'s own stream; each contact draws its spin', () => {

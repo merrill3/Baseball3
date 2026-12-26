@@ -130,12 +130,12 @@ module.exports = function (t) {
     }
   });
 
-  t.test('the flight is the one the joint build measured: 400 balls with their own draws, four parks (state.md 512, 513)', () => {
-    // fixtures/flight-q3.json was made on the build's own copy (tools/lib/audit/r24-04jb/arms/q3.json).
+  t.test('the flight is the one the joint build measured: 400 balls with their own draws, four parks (state.md 515, 517)', () => {
+    // fixtures/flight-a3.json: 513's 400 contacts, flown again on the copy that plays 516's a3 (tools/lib/audit/r24-04jb5/copy.sh).
     const B3 = loadCore(), r6 = (x) => (x === null || x === undefined ? null : x);
     const eq = (a, b, m) => { if (a === null || b === null) assert.strictEqual(a, b, m); else assert.ok(Math.abs(a - b) < 2e-4, m + ': ' + a + ' for ' + b); };
     let fair = 0;
-    for (const [c, pk, e] of require('./fixtures/flight-q3.json')) {
+    for (const [c, pk, e] of require('./fixtures/flight-a3.json')) {
       const f = B3.ball.flight(c, pk ? B3.teams.park(pk) : undefined), q = f.pts[f.pts.length - 1], m = JSON.stringify(c) + ' ' + pk;
       eq(f.land ? f.land.t : null, e.land ? e.land[0] : null, m); eq(f.land ? f.land.r : null, e.land ? e.land[1] : null, m);
       for (const k of ['hr', 'wall', 'stop']) eq(r6(f[k] && f[k].t), e[k], k + ' ' + m);
@@ -201,6 +201,23 @@ module.exports = function (t) {
     // Range at one position shows up there: a quick shortstop makes more plays.
     const ss = (fld) => rate(plays(setup({ fld: fld }), grounders()), (x) => x.p.fielder === 'SS' && !isHit(x) && x.p.code !== 'E');
     more(ss({ SS: { react: 0.12, route: 1.0 } }), ss({ SS: { react: 0.4, route: 0.84 } }), 0.01, 'shortstop outs');
+  });
+
+  t.test('outfielders (state.md 515, 517): the way back and the fence cost them deep balls, slower legs cost them all', () => {
+    const B3 = loadCore(), L = B3.tune.BALL.legs, far = (c, a, b) => { const f = B3.ball.flight(c); return !f.hr && f.land && f.land.r > a && f.land.r < b; };
+    const air = fair().filter((c) => c.la >= 15), deep = air.filter((c) => far(c, 340, 420)), all = air.filter((c) => far(c, 200, 420));
+    const out = (list, legs) => rate(plays(setup({ tune: (B) => Object.assign(B.tune.BALL.legs, legs) }), list), (x) => x.p.caught && ['LF', 'CF', 'RF'].indexOf(x.p.fielder) >= 0);
+    const now = out(deep, {});
+    assert.ok(deep.length > 200, deep.length + ' deep balls');
+    more(out(deep, { wall: 0 }), now, 0.01, 'without the fence\'s slowing they catch more');
+    more(out(deep, { back: 0 }), now, 0.01, 'without the way back\'s cost they catch more');
+    more(out(all, {}), out(all, { top: L.top - 3 }), 0.02, 'slower legs catch less');
+  });
+
+  t.test('two at second (state.md 514, 517): a quicker feed and a quicker turn make more double plays', () => {
+    const list = grounders(), dp = (two) => rate(plays(setup({ bases: ['AWY-SS', null, null], tune: (B3) => Object.assign(B3.tune.BALL.two, two) }), list), (x) => x.p.code === 'DP');
+    const now = dp({});
+    more(now, dp({ feed: 0, run: 1 }), 0.005, 'the feed'); more(dp({ pivot: 0.4 }), now, 0.03, 'the turn');
   });
 
   t.test('Hands: fewer errors; a quick release turns more double plays', () => {
@@ -340,7 +357,12 @@ module.exports = function (t) {
     const third = (rows) => rate(rows.filter((x) => x.p.code === '1B' && ['LF', 'CF', 'RF'].indexOf(x.p.fielder) >= 0), (x) => x.p.runners[0] >= 3);
     more(third(going), third(still), 0.1, 'first to third on a single with the runner going');
     const dbl = (rows) => rate(rows.filter((x) => x.p.caught && x.p.code === 'LO'), (x) => x.p.runners[0] === 0);
-    assert.ok(dbl(still) === 0, 'a runner who held is never doubled off');
+    // state.md 517 (514's BALL.freeze): a runner who held can be doubled off too, on a liner an infielder catches (MLB 17 %, 19 when it
+    // was measured on MLB's own balls); on an outfielder's catch still never. Before, never on any.
+    const liners = still.filter((x) => x.p.caught && x.p.code === 'LO'), byInf = liners.filter((x) => INFIELD.indexOf(x.p.fielder) >= 0);
+    const held = rate(byInf, (x) => x.p.runners[0] === 0);
+    assert.ok(byInf.length > 100 && held > 0.05 && held < 0.3, 'a runner who held is doubled off on some infielders\' catches: ' + held.toFixed(3) + ' of ' + byInf.length);
+    assert.ok(liners.every((x) => INFIELD.indexOf(x.p.fielder) >= 0 || x.p.runners[0] !== 0), 'and never on an outfielder\'s');
     more(dbl(going), 0.05, 0, 'line drives double off a runner who was going');
     // Ground balls: the runner going beats the force at second more often.
     const dp = (rows) => rate(rows.filter((x) => x.c.la < 10), (x) => x.p.code === 'DP');
