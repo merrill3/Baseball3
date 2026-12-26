@@ -95,6 +95,22 @@
   // The share of release speed this hitter feels from this pitcher (R2.1b: perceived speed, his extension; B3.tune.releaseOf).
   function feel(w) { return w.p.pit.perc === undefined ? 1 : w.p.pit.perc; }
 
+  // How far a pitch lands off its target (R2.4 step 4b10b, B3.tune.PITCH.miss; off without it): feet, two normals on an axis of his arm
+  // angle + miss.axis degrees (high goes with his arm side), long along it and short across it by type; Command, his own draws and a little
+  // tiredness scale both. onAxis turns a pair (along, across) into feet to his arm side and up; the CPU's aim scatters on the same axis.
+  function missSize(M, type, pit, d) {
+    const c = Math.log(pit.commandSd / T().PIT.commandSd) - M.at, o = pit.own || { along: 0, across: 0 }, f = M.fade * (d || 0), s = M.size[type];
+    return [s[0] * Math.exp(M.command[0] * c + M.own[0] * o.along + f), s[1] * Math.exp(M.command[1] * c + M.own[1] * (M.tie * o.along + Math.sqrt(1 - M.tie * M.tie) * o.across) + f)];
+  }
+  function onAxis(pit, axis, u, v) {
+    const th = ((pit.armAngle === undefined ? normRelease().armAngle : pit.armAngle) + axis) * RAD, c = Math.cos(th), s = Math.sin(th);
+    return { arm: u * c - v * s, up: u * s + v * c };
+  }
+  function missOf(r, M, type, pit, d, throws) {
+    const s = missSize(M, type, pit, d), q = onAxis(pit, M.axis, r.normal(0, s[0]), r.normal(0, s[1]));
+    return { x: throws === 'L' ? q.arm : -q.arm, z: q.up };
+  }
+
   function throwPitch(g, a) {
     const r = g.rng, P = T().PITCH, w = who(g);
     const type = B3.data.PITCH[a.type];
@@ -104,7 +120,8 @@
     // Now and then a wild pitcher badly misses his spot (Session 34): the chance grows with how much wider his scatter is than average.
     const wild = P.wild && P.wild.share && sd > T().PIT.commandSd ? Math.min(P.wild.max, P.wild.share * Math.pow(sd / T().PIT.commandSd - 1, P.wild.power)) : 0;
     if (wild > 0 && r.chance(wild)) sd *= P.wild.size;
-    const x = a.x + r.normal(0, sd), z = a.z + r.normal(0, sd);
+    const off = P.miss && P.miss.size[a.type] ? missOf(r, P.miss, a.type, w.p.pit, d, w.throws) : { x: r.normal(0, sd), z: r.normal(0, sd) };
+    const x = a.x + off.x, z = a.z + off.z;
     // A change-up with its own speed gap (Session 34) comes in that many mph under his fastball; other pitches at their type's share.
     const gap = w.p.pit.gaps ? w.p.pit.gaps[a.type] : undefined;
     // R2.1c: the type's own speed for him (MOVE.speedSd, a fixed offset from his id: the league's slider and curve speeds spread).
@@ -566,6 +583,8 @@
   B3.pitch = {
     look: look,
     throw: throwPitch,
+    missSize: missSize,
+    onAxis: onAxis,
     call: call,
     callEdge: callEdge,
     resolve: resolve,

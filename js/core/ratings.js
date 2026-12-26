@@ -311,6 +311,9 @@
     // The release point (R2.1b): Extension and Arm Slot, and his spot on the rubber (from his id; derived, never saved).
     Object.assign(pit, T.releaseOf(ratingOf(player, 'extension'), tendencyOf(player, 'armSlot'), rubberZ(player)));
     if (has(player.ratings, 'stamina')) pit.stamina = stamina(e.stamina);
+    // Hidden (R2.4 step 4b10b, read only with B3.tune.PITCH.miss / CPU.pitch.place on; as his timing, from his id): normal z's for how long and
+    // how wide his miss is beyond Command, and for where he aims all his pitches (side, height).
+    pit.own = { along: idZ(player, 'miss|along'), across: idZ(player, 'miss|across'), side: idZ(player, 'aim|side'), up: idZ(player, 'aim|up'), type: {} };
     // His Spin (R2.1c): a z, the share of every type's rpm spread that is his (B3.tune.MOVE).
     pit.spin = (ratingOf(player, 'spin') - AVG) / T.MOVE.spinPoints;
     // The arsenal: each pitch's movement against its type's norm (inches on its quality line: Mastery's and Spin's), his own draws,
@@ -322,6 +325,7 @@
       for (const type of pitches) {
         pit.q[type] = masteryQ(type, e.mastery[type]) + spinQ(type, pit.spin);
         pit.resid[type] = residOf(player, type);
+        pit.own.type[type] = player.id === undefined || player.id === null ? [0, 0] : [typeZ(player.id, type, 'aimSide'), typeZ(player.id, type, 'aimUp')]; // R2.4 step 4b10b: each type's own place
         pit.scat[type] = T.scatterOf(type, steps('mastery', e.mastery[type])); // R2.1f: Mastery tightens each throw's scatter
         const shape = has(arsenal, type) && has(arsenal[type], 'shape') ? arsenal[type].shape : 0;
         if (typeof shape !== 'number' || !(shape >= -1 && shape <= 1)) fail((player.id || 'player') + ' ' + type + ' shape must be from -1 to 1, not ' + shape);
