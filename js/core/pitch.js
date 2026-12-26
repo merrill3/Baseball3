@@ -565,7 +565,7 @@
     // R2.4 step 4b10c (CPU.swing.seem, off without it): he must choose before the pitch is done falling, so it seems headed higher than it
     // ends by a share (by strikes) of what its type falls past what he expects of any pitch (at), and lower if it falls less. The type's own
     // fall, not this throw's: MLB's hitters aren't fooled more by a curve that falls more than others'. One he didn't pick up seems so by unread
-    // more. Below the zone each foot counts for less, by strikes (low), and a type's upper edge may sit lower (top, feet). It takes the
+    // more. Below the zone each foot counts for less, by strikes (low); his upper edge moves by strikes (high, feet lower) and for a type (top). It takes the
     // place of the misread's height, which could only draw him in.
     const E = C.seem;
     // A misread draws his eye toward the zone, never away from it (step 1.5 task 4, lookCloser): a pitch he takes for a
@@ -581,7 +581,7 @@
       const Z = B3.data.ZONE, n = Math.min(g.strikes, 2);
       z = pitch.z + (E.share[n] + (E.unread || 0) * u) * (fallOf(pitch.type) - E.at);
       if (z < Z.bottom) z = Z.bottom - (Z.bottom - z) * E.low[n];
-      else if (z > (Z.bottom + Z.top) / 2) z += (E.top && E.top[pitch.type]) || 0;
+      else if (z > (Z.bottom + Z.top) / 2) z += E.high[n] + ((E.top && E.top[pitch.type]) || 0);
     }
     // An early read helps him lay off a breaking ball (Session 33, step 2.1d item 4, owner's choice): an off-speed pitch he picked
     // up that is headed off the plate looks farther off by his Recognition's bat.layOff (a poor recognizer's, below 0, closer).

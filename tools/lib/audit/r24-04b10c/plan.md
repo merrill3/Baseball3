@@ -10,3 +10,4 @@ Paper only (`told.py`, `paperread.py`): our own code's choice and call on arm A'
 | Balls a 100 pitches on the same places (MLB's habits 36.2) | 38.2 | - | - | **35.9** |
 | Sinkers' and sweepers' axis (MLB 42, 42) | 50, 48 | 44, 44 | 44, 44 | **44, 44** |
 **Umpire:** fitted on heights from the ground, as A's places are. On each batter's own zone MLB's called strikes read 1.4 inches lower than ours by construction (MLB's zones end at 1.48 ft with the ball, ours at 1.6), so 524a's low-edge row can't be met together with the balls row.
+**Second try, HU2** (HU, and the hitter's upper edge moves by strikes): on 104 to 107 the first try left two two-strike cells 8 points off, the second leaves one at 7.4 and one at 6.4. **Told for 361 to 364, before playing:** strikeouts 24.0, walks 9.0, runs 4.34, homers 1.12, swing gap 1.5.

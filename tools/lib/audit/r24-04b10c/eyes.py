@@ -31,7 +31,7 @@ class Eyes:
         "heights he sees: picked up, not picked up"
         if E is None:
             z1=s.z+s.gz; up=lambda h:np.maximum(1.6-h,h-3.5); return s.z,np.where(up(z1)>up(s.z),s.z,z1)
-        f=np.array([1.26,1.96,2.20,3.01,3.39,4.45,2.60,3.03])[s.t]-E['at']; lo=np.asarray(E['low'])[s.k]; up=np.array([E.get('top',{}).get(t,0) for t in T])[s.t]     # the types' falls: js fallOf
+        f=np.array([1.26,1.96,2.20,3.01,3.39,4.45,2.60,3.03])[s.t]-E['at']; lo=np.asarray(E['low'])[s.k]; up=np.array([E.get('top',{}).get(t,0) for t in T])[s.t]+np.asarray(E.get('high',[0,0,0]))[s.k]     # the types' falls: js fallOf
         g=lambda h:np.where(h<1.6,1.6-(1.6-h)*lo,np.where(h>2.55,h+up,h)); sh=np.asarray(E['share'])[s.k]; return g(s.z+sh*f),g(s.z+(sh+E.get('unread',0))*f)
     def p(s,E=None,**o):
         S=s.S; g=lambda k,d:np.asarray(o.get(k,d),float); W=S['type']; line=g('line',S['line'])[s.b,s.k]; take=g('take',S['take'])[s.b,s.k]*(1-S['aggTake']*s.agg); tt=g('ttake',[W[t]['take'] for t in T])[s.t]; take=take*tt/(1-take+take*tt)

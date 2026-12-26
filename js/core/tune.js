@@ -1239,7 +1239,7 @@
       eyeRound: 0.82,      // the radius of the corners of the zone a hitter swings at, feet (was 0: square)
       eyeOut: 0.097,       // feet nearer a strike every pitch looks (was 0), which gives back the swings the corners take away
       takeAll: 1,          // x every chance of taking all the way: a lever for fits (it does the same as the 12 take numbers)
-      seem: null,          // R2.4 step 4b10c, off: how high a pitch seems when he chooses, { share, unread, at, low, top } (B3.pitch.look)
+      seem: null,          // R2.4 step 4b10c, off: how high a pitch seems when he chooses, { share, unread, at, low, high, top } (B3.pitch.look)
       lookShare: 1,        // share of the movement he doesn't read that misleads where he thinks it crosses
       lookCloser: true     // a misread draws his eye toward the zone, never away from it, on each axis (step 1.5 task 4)
     },
