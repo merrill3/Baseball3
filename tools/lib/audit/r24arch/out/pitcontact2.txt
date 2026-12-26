@@ -1,0 +1,14 @@
+MLB (586 pitchers)
+   gb   all 6.42 | types: carry 3.50, left 4.94 | + place: carry 3.93, left 4.76 | + shape and speed: carry 6.92, left 3.46
+   pop  all 2.80 | types: carry 1.29, left 2.30 | + place: carry 1.50, left 2.17 | + shape and speed: carry 2.71, left 1.70
+   la   all 4.37 | types: carry 2.30, left 3.39 | + place: carry 2.59, left 3.27 | + shape and speed: carry 4.60, left 2.38
+   ev   all 1.19 | types: carry 0.47, left 1.20 | + place: carry 0.65, left 1.14 | + shape and speed: carry 0.81, left 0.96
+   share of balls in play by type, mean and sd between pitchers: CH 13/11, CU 8/8, FC 9/11, FF 29/16, FS 3/8, SI 20/18, SL 12/12, ST 6/9
+   within type, sd between pitchers of ivb, height at plate: FF ivb 2.25, vaa 0.42, height 0.099, gb 6.89, la 4.59 | SI ivb 4.13, vaa 0.48, height 0.116, gb 8.40, la 5.31 | SL ivb 3.18, vaa 0.70, height 0.141, gb 5.71, la 4.18 | CH ivb 3.66, vaa 0.50, height 0.144, gb 8.08, la 5.62
+C2 (437 pitchers)
+   gb   all 4.75 | types: carry 2.99, left 3.53 | + place: carry 3.01, left 3.42 | + speed: carry 3.08, left 3.37
+   pop  all 2.00 | types: carry 1.28, left 1.49 | + place: carry 1.28, left 1.45 | + speed: carry 1.30, left 1.42
+   la   all 3.07 | types: carry 1.96, left 2.31 | + place: carry 1.97, left 2.23 | + speed: carry 2.01, left 2.20
+   ev   all 0.57 | types: carry 0.61, left 0.28 | + place: carry 0.62, left 0.33 | + speed: carry 0.63, left 0.33
+   share of balls in play by type, mean and sd between pitchers: CH 12/11, CU 8/8, FC 10/13, FF 29/17, FS 3/8, SI 19/16, SL 13/12, ST 6/9
+   within type, sd between pitchers of ivb, height at plate: FF ivb nan, vaa nan, height 0.094, gb 6.10, la 3.93 | SI ivb nan, vaa nan, height 0.101, gb 5.85, la 3.60 | SL ivb nan, vaa nan, height 0.094, gb 4.02, la 2.22 | CH ivb nan, vaa nan, height 0.102, gb 2.43, la 2.02

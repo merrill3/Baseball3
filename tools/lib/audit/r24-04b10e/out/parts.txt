@@ -1,0 +1,24 @@
+MLB      300-800   | x all +0.067 +side +0.086 +count +0.047 +type +0.098 +type-side +0.107 +type-count +0.047 whole 0.206 | z all +0.076 +side -0.009 +count +0.043 +type +0.178 +type-side +0.056 +type-count +0.089 whole 0.231
+MLB      800-1500  | x all +0.045 +side +0.089 +count -0.021 +type +0.086 +type-side +0.102 +type-count +0.064 whole 0.198 | z all +0.098 +side +0.020 +count +0.049 +type +0.146 +type-side +0.081 +type-count +0.096 whole 0.226
+MLB     1500-up    | x all +0.044 +side +0.078 +count -0.014 +type +0.064 +type-side +0.119 +type-count +0.057 whole 0.193 | z all +0.099 +side +0.015 +count +0.036 +type +0.138 +type-side +0.087 +type-count +0.090 whole 0.221
+     1500 x other types sd by count group 0.078 0.078 0.068 0.074 0.074 | ties 01 0.80 02 0.79 03 0.94 04 0.78 12 1.00 13 1.00 14 0.93 23 1.04 24 0.89 34 0.91
+     1500 x same type sd by count group 0.154 0.142 0.160 0.176 0.127 | ties 01 0.85 02 0.80 03 0.54 04 0.70 12 0.89 13 0.60 14 0.82 23 0.75 24 0.69 34 0.71
+     1500 z other types sd by count group 0.105 0.106 0.103 0.111 0.108 | ties 01 0.88 02 0.85 03 0.82 04 0.82 12 0.95 13 0.89 14 0.89 23 0.91 24 0.83 34 0.92
+     1500 z same type sd by count group 0.187 0.180 0.218 0.251 0.161 | ties 01 0.88 02 0.83 03 0.69 04 0.79 12 0.88 13 0.73 14 0.88 23 0.87 24 0.74 34 0.72
+MLB      300-up    | x all +0.046 +side +0.081 +count -0.009 +type +0.077 +type-side +0.114 +type-count +0.060 whole 0.196 | z all +0.097 +side +0.016 +count +0.040 +type +0.144 +type-side +0.083 +type-count +0.093 whole 0.224
+     300 x other types sd by count group 0.081 0.080 0.074 0.076 0.077 | ties 01 0.81 02 0.79 03 0.92 04 0.79 12 1.00 13 1.01 14 0.93 23 0.98 24 0.92 34 0.94
+     300 x same type sd by count group 0.158 0.147 0.164 0.182 0.135 | ties 01 0.84 02 0.79 03 0.56 04 0.71 12 0.88 13 0.64 14 0.86 23 0.76 24 0.70 34 0.70
+     300 z other types sd by count group 0.110 0.107 0.102 0.100 0.108 | ties 01 0.86 02 0.82 03 0.85 04 0.76 12 0.94 13 0.93 14 0.87 23 0.90 24 0.77 34 0.93
+     300 z same type sd by count group 0.191 0.180 0.221 0.257 0.162 | ties 01 0.87 02 0.83 03 0.69 04 0.79 12 0.89 13 0.73 14 0.90 23 0.87 24 0.77 34 0.71
+S2       300-800   | x all +0.106 +side +0.043 +count -0.019 +type +0.072 +type-side +0.127 +type-count +0.092 whole 0.204 | z all +0.108 +side -0.039 +count -0.018 +type +0.168 +type-side +0.034 +type-count +0.103 whole 0.223
+S2       800-1500  | x all +0.099 +side +0.036 +count -0.027 +type +0.064 +type-side +0.127 +type-count +0.087 whole 0.195 | z all +0.108 +side +0.013 +count +0.019 +type +0.164 +type-side +0.041 +type-count +0.098 whole 0.223
+S2      1500-up    | x all +0.111 +side +0.018 +count -0.017 +type +0.065 +type-side +0.127 +type-count +0.092 whole 0.203 | z all +0.124 +side -0.005 +count -0.018 +type +0.180 +type-side +0.033 +type-count +0.104 whole 0.243
+     1500 x other types sd by count group 0.109 0.114 0.108 0.113 0.119 | ties 01 1.02 02 1.00 03 0.98 04 1.00 12 1.00 13 1.01 14 1.03 23 0.96 24 0.98 34 0.96
+     1500 x same type sd by count group 0.172 0.172 0.178 0.210 0.151 | ties 01 0.99 02 0.98 03 0.61 04 0.85 12 0.99 13 0.64 14 0.89 23 0.61 24 0.84 34 0.71
+     1500 z other types sd by count group 0.116 0.122 0.119 0.132 0.120 | ties 01 0.99 02 1.01 03 1.02 04 1.03 12 1.00 13 1.03 14 1.05 23 1.06 24 1.05 34 1.11
+     1500 z same type sd by count group 0.215 0.221 0.220 0.300 0.223 | ties 01 1.00 02 0.99 03 0.75 04 0.98 12 0.99 13 0.75 14 0.97 23 0.76 24 0.95 34 0.74
+S2       300-up    | x all +0.108 +side +0.026 +count -0.020 +type +0.064 +type-side +0.127 +type-count +0.090 whole 0.200 | z all +0.119 +side -0.009 +count -0.014 +type +0.173 +type-side +0.033 +type-count +0.102 whole 0.234
+     300 x other types sd by count group 0.107 0.113 0.106 0.107 0.118 | ties 01 1.02 02 1.00 03 0.99 04 0.99 12 1.01 13 1.02 14 1.01 23 1.01 24 0.98 34 0.98
+     300 x same type sd by count group 0.170 0.170 0.174 0.207 0.149 | ties 01 0.99 02 0.99 03 0.61 04 0.86 12 1.00 13 0.65 14 0.91 23 0.62 24 0.86 34 0.71
+     300 z other types sd by count group 0.115 0.121 0.115 0.121 0.117 | ties 01 0.97 02 1.01 03 1.00 04 1.04 12 0.99 13 1.01 14 1.04 23 1.05 24 1.05 34 1.10
+     300 z same type sd by count group 0.209 0.214 0.214 0.286 0.214 | ties 01 1.00 02 1.00 03 0.73 04 0.98 12 1.00 13 0.73 14 0.97 23 0.74 24 0.95 34 0.71

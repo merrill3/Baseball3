@@ -1,0 +1,28 @@
+MLB   walks 8.22 strikeouts 22.38 | 350 up, walk % true 5/25/50/75/95th: 5.3 6.5 7.5 8.7 10.1
+     30-100: 559 | walks 2.74 +- 0.27 | strikeouts 4.21 | wOBA 0.0369, without walks 0.0444
+      100-200: 497 | walks 2.17 +- 0.15 | strikeouts 4.45 | wOBA 0.0237, without walks 0.0257
+      200-350: 585 | walks 1.90 +- 0.10 | strikeouts 4.99 | wOBA 0.0233, without walks 0.0243
+      350-500: 151 | walks 1.59 +- 0.16 | strikeouts 3.73 | wOBA 0.0262, without walks 0.0288
+      500 up: 320 | walks 1.46 +- 0.09 | strikeouts 4.34 | wOBA 0.0210, without walks 0.0217
+      350 up: 471 | walks 1.52 +- 0.08 | strikeouts 4.16 | wOBA 0.0232, without walks 0.0243
+S2    walks 8.77 strikeouts 22.28 | 350 up, walk % true 5/25/50/75/95th: 4.4 6.5 8.2 10.1 13.1
+     30-100: 151 | walks 2.53 +- 0.44 | strikeouts 5.12 | wOBA 0.0351, without walks 0.0344
+      100-200: 665 | walks 2.70 +- 0.13 | strikeouts 5.19 | wOBA 0.0206, without walks 0.0217
+      200-350: 892 | walks 2.54 +- 0.09 | strikeouts 4.82 | wOBA 0.0211, without walks 0.0216
+      350-500: 261 | walks 2.85 +- 0.16 | strikeouts 4.22 | wOBA 0.0228, without walks 0.0199
+      500 up: 436 | walks 2.49 +- 0.10 | strikeouts 4.01 | wOBA 0.0215, without walks 0.0203
+      350 up: 697 | walks 2.68 +- 0.09 | strikeouts 4.11 | wOBA 0.0220, without walks 0.0202
+C1    walks 8.19 strikeouts 22.51 | 350 up, walk % true 5/25/50/75/95th: 4.6 6.3 7.5 8.9 10.8
+     30-100: 172 | walks 2.62 +- 0.39 | strikeouts 4.57 | wOBA 0.0249, without walks 0.0245
+      100-200: 615 | walks 2.27 +- 0.14 | strikeouts 5.03 | wOBA 0.0223, without walks 0.0220
+      200-350: 917 | walks 2.44 +- 0.09 | strikeouts 4.51 | wOBA 0.0201, without walks 0.0218
+      350-500: 261 | walks 1.84 +- 0.12 | strikeouts 4.12 | wOBA 0.0189, without walks 0.0187
+      500 up: 433 | walks 1.85 +- 0.08 | strikeouts 4.07 | wOBA 0.0187, without walks 0.0189
+      350 up: 694 | walks 1.87 +- 0.07 | strikeouts 4.13 | wOBA 0.0188, without walks 0.0188
+C2    walks 8.25 strikeouts 22.56 | 350 up, walk % true 5/25/50/75/95th: 4.8 6.4 7.4 8.7 11.0
+     30-100: 166 | walks 2.70 +- 0.40 | strikeouts 4.33 | wOBA 0.0129, without walks 0.0000
+      100-200: 672 | walks 2.47 +- 0.13 | strikeouts 5.42 | wOBA 0.0258, without walks 0.0264
+      200-350: 893 | walks 2.39 +- 0.09 | strikeouts 4.59 | wOBA 0.0198, without walks 0.0206
+      350-500: 228 | walks 2.08 +- 0.14 | strikeouts 3.47 | wOBA 0.0203, without walks 0.0208
+      500 up: 447 | walks 1.78 +- 0.08 | strikeouts 4.08 | wOBA 0.0182, without walks 0.0187
+      350 up: 675 | walks 1.90 +- 0.07 | strikeouts 3.90 | wOBA 0.0191, without walks 0.0195

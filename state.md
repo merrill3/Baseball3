@@ -18313,3 +18313,102 @@ Tools: `r24arch/lowwide.py`, `lowhop.py`, `bounce1.js` (outputs in `out/`). Even
 - **Found: a step in our own flight at 0 degrees.** `ball.js` `flight` gives a ball hit above 0 its topspin and one below 0 none. With it on for all balls, -6 to 0 falls to 23 and 31. Told the truth by Savant's own first-bounce distance: with each ball's own contact height (2.3 ft on average for these; ours always starts at 3) our first bounce is within 4 ft of MLB's from -13 to +12 degrees. **Both go to the port as one small step** (the height only for low balls, or by the pitch's height at contact; then refit nothing else unless flies move).
 - **Open:** with both, 0 to 2 degrees is right (38.6, MLB 39.1; one run, +- 1.3) and 2 to 6 stays 5 to 7 short. Our ball loses more forward speed the more steeply it lands, then rolls after one hop, so at 130 ft a ball at 6 degrees comes no faster than one at 0; and no hop is harder than another for a fielder. Less friction for all bounces lifts -10 to 0 far too much. It isn't special to short hops (every first bounce before 130 ft is 4 to 8 short). `bounceFric` was fitted before the flight had topspin (515). Outside question: `gemini/low-liners.md`.
 - **Also seen:** hard balls straight down (-15 to -10 at 88+ mph) are hits too seldom (5 to 16, MLB 16 to 30), and 10 to 13 degrees too often (83, MLB 77).
+
+## 531. Step 4b10e: pitchers' walks and balls now spread nearly as MLB's do (walks at 350 batters up 1.92, was 2.72; MLB 1.52), and pitches land where they did; most of it hangs on one stand-in number for starters, and the spread of wOBA allowed misses (Dec 26, 2026; a cloud session on `claude/r24-04b10e`; levers, off by default)
+**Verdict**
+1. **On the judged seasons arm C2 passes every gate but one.** Balls by place at 1,500 pitches up 2.20 (S2 3.12, MLB 2.38), walks' true spread at 350 batters up 1.92 (2.72, MLB 1.52), the ties between counts .41 and .75 (.55 and .90, MLB .31 and .65). Landing, strikeouts and hitters don't move.
+2. 🚩 **wOBA allowed's spread fails:** .0183, S2 .0201, MLB .0232 (error about .0013 each; 104 to 107 say the same, .0191 against .0220). S2 looked near right because its walks were too wide. With walks left out, ours were already too alike: .018 to .020, MLB .0243. That gap isn't about places, and nothing here can close it.
+3. 🚩 **About two thirds of the regulars' gain is the stand-in,** `PITCH.miss.regular.share` .78. On paper, without it balls at 1,500 up are 2.80 and the walks they alone would bring spread 2.37 (with it 2.23 and 1.97; S2 3.05 and 2.61). The parts read from MLB directly bring the rest.
+4. 🚩 **Walks fell to 8.18 % (S2 8.66, MLB 8.22), but don't bank on that level:** on paper about .5 of a point belongs to the stand-in (wild starters walk more than sharp ones save). It comes back when the stand-in is taken down.
+5. 🚩 **Relievers with 200 to 350 batters are still too different:** walks' spread 2.52 (S2 2.72, MLB 1.90). No gate covered them.
+6. *I would accept C2 over S2, still off.*
+
+**Data.** MLB every pitch 2024 to 2026 (2026 on the older ruler). Ours: sized on paper from S2's seasons 104 to 107, tried on the same seeds (two tries, C1 and C2), **judged once on 381 to 384** beside S2 and today. `tools/lib/audit/r24-04b10e/` (`arms/c2.json`, `plan.md` with the told numbers, `out/`).
+
+**1. The judged seasons (381 to 384)**
+| Measure | MLB | Today | S2 | **C2** | Passes at |
+|---|---|---|---|---|---|
+| Balls by place, true sd, 1,500 pitches up | 2.38 | 3.25 | 3.12 | **2.20** | 2.0 to 2.7: pass |
+| ... 300 to 800; 800 to 1,500 | 2.75; 2.79 | 3.13; 3.50 | 3.14; 3.17 | **2.93; 2.65** | 2.4 to 3.1: pass |
+| Walk rate, true sd, 350 batters up | 1.52 | 2.42 | 2.72 | **1.92** | 2.0 or less: pass |
+| ... 30 to 100; 100 to 200 | 2.74; 2.17 | 2.67; 2.47 | 2.57; 2.75 | **2.92; 2.57** | 2.3 to 3.1; 1.8 to 2.6: pass (the second at the line) |
+| ... 200 to 350; 350 to 500; 500 up | 1.90; 1.59; 1.46 | 2.43; 2.47; 2.35 | 2.72; 2.84; 2.59 | **2.52; 1.96; 1.86** | read |
+| Own middle by level, ft | .097, .099, .083 | .031, .035, .028 | .101, .106, .107 | **.105, .095, .089** | within .015: pass |
+| Scatter | .065, .070, .057 | .065, .073, .070 | .060, .058, .068 | **.063, .060, .058** | within .012: pass |
+| Own height | .138, .145, .128 | .009, .014, .011 | .158, .162, .174 | **.150, .139, .126** | within .020: pass |
+| First pitch with two strikes; three balls | .31; .65 | .93; .84 | .55; .90 | **.41; .75** | .2 to .45; .5 to .8: pass |
+| Landing: points in the wrong box | 0 | - | 2.55 | **2.53** | no worse than S2: pass |
+| ... places off by over .1 ft, side / height of 180 | - | - | 2 / 3 | **1 / 3** | pass |
+| Strikeouts' spread, 350 up | 4.16 | 4.06 | 4.00 | **4.18** | no worse than S2: pass |
+| wOBA allowed's spread, 350 up | .0232 | .0212 | .0201 | **.0183** | no worse than S2: **fails** |
+| Strikeouts; walks; runs; homers | 22.4; 8.2; -; 1.144 | 22.6; 8.67; 4.43; 1.128 | 22.3; 8.66; 4.51; 1.133 | **22.4; 8.18; 4.45; 1.125** | inside |
+
+Walk % of pitchers with 350 batters up, luck out:
+| | 5th | 25th | 50th | 75th | 95th |
+|---|---|---|---|---|---|
+| MLB | 5.3 | 6.5 | 7.5 | 8.7 | 10.1 |
+| Today | 4.6 | 6.7 | 8.2 | 9.6 | 12.7 |
+| S2 | 4.4 | 6.5 | 8.1 | 10.1 | 12.8 |
+| **C2** | 4.8 | 6.2 | 7.4 | 8.8 | 10.9 |
+
+**2. What the cause was** (`parts.py`, `aimmiss.py`, `slopes.py`; paper re-throws every pitch of a played season with other levers, and gives S2's played table back within .1)
+- **Not the size of the own places alone.** With every part of them at MLB's size, balls at 1,500 up stay at 3.00 (S2 3.05).
+- **Aim and miss were loosely joined.** In MLB a foot more of scatter goes with .60 ft nearer the middle, .53 below 1,500 pitches; ours .41. Only Command moved our aim, not the hidden part of a pitcher's miss. Since MLB shows it at each level of use, I read it as how pitchers aim, not as who survived (*a reading*).
+- **Three balls:** what sets a pitcher's scatter apart shrinks to .8 or .9 of the usual in MLB; ours grew a little (1.07).
+- **Own places had the wrong parts.** A pitcher's own side goes with the batter's side (.08 ft over all types), hardly with everything thrown (.05); ours had .11 and .03. And each count group drifts by itself.
+
+**3. The levers** (all `null` or absent in `tune.js`)
+| Lever | What it does |
+|---|---|
+| `place.own.bat`, `.ahead`, `.three`, five rows in `.count` | own places in MLB's parts |
+| `place.room` [1.5, 1.4, 1.4, 1.3, .5] | how much nearer the middle a wide miss is aimed, by count group; in place of `place.command` |
+| `PITCH.miss.three` .8 | the share of a pitcher's own scatter left with three balls |
+| `PITCH.miss.regular` { share .78, at -.031 } | **the one number for regulars** |
+
+**The one number ties to the role:** starters. 612 of our 618 pitchers with 1,500 pitches a season were starters (104 to 107). It narrows all that sets a starter apart: Command round starters' usual, the hidden draws, Zone Intent. It is a stand-in for clubs dropping wild pitchers: set `share` to 1 when they do. It also narrows starters who hardly pitch, which MLB's survivors don't call for.
+
+**4. Command alone, ten points up** (`onecommand.js`; runs per 600 batters)
+| | Walks | Runs, first 2,400 games (C1) | Runs, 3,600 games (C2) |
+|---|---|---|---|
+| S2 | -1.19 | -3.35 ± .4 | -2.75 ± .35 |
+| C1, C2 | -.85 | -2.65 ± .4 | -2.7 ± .35 |
+
+Command loses about a tenth of its worth in runs (error about as big) and a quarter to a third of its walks. Under the stop line of a third.
+
+**5. Hitters** (`hitspread.py`): strikeouts 5.36 (S2 5.37), homers 1.31 (1.32), wOBA .026 and on contact .048 (both the same); walks 2.11 (2.29, MLB 2.43): 🚩 a little farther from MLB, not gated.
+
+**6. What I decided** (Claude's defaults)
+- **The number for regulars narrows Command too,** not only the hidden draws. Narrowing the draws alone left starters' scatter wider than MLB's.
+- **Zone Intent .08 to .05:** the first pitch and two strikes were tied too tightly with it.
+- **Three-ball places are looser than MLB's** (place ties about .5 to .6, MLB .71 and .79) so that the balls' ties come right. *A trade, not a finding.*
+- **C2, not C1, went to the judging:** C1 missed both ties (.47, .86).
+- `B3.manager.placeOf` and `B3.pitch.missOf` are now open to tools. No rule changed.
+
+**Not sure**
+- Walks at 100 to 200 batters (2.57 of 2.6) could land outside on other seeds; one group's error is .13.
+- MLB's regulars differ in scatter mostly up and down (.18 across, 1.16 up, a ft of scatter); ours in both (about .6 and .8). Our miss axis makes that and I left it.
+- The two thirds in the verdict's third point are paper, not a played arm.
+- Why relievers at 200 to 350 batters stay too different wasn't traced. The obvious suspect is the same choosing by clubs, which the starters' number doesn't reach.
+
+**Checks.** Levers off: `test.js` 369 passed, `gametest.js 1000 7` passed, **checksum `8f71bea7`**, boot check and `seasontest.js` passed. Levers on (C2): `gametest.js 1000 7` passed (checksum `7aa3cff8`); **17 of 369 tests fail** (S2: 18); they belong to the port. New against S2: *manager: the pitch: poorer Mastery gets thrown less ..., the put-away pitch with two strikes, fastballs when behind* (not looked into). No longer failing: *Aggressiveness* and *starters deeper in games*. `docs/plan.md` is left to the architect.
+
+**Prompt for the next step (once ruled):** *"Read `state.md` 531 and the ruling on it. With `tools/lib/audit/r24-04b10e/arms/c2.json` as the arm (it holds S2), do the port of all of 4b10 as its brief says. Merge nothing."*
+
+### 531a. The architect's ruling on 4b10e: C2 replaces S2; one port of all of 4b10 next; a new gap named, pitchers' contact is too alike (Dec 27, 2026, Korean time)
+**Checked.** Seasons 381 and 382 replayed here with C2 (`r24arch/pitspread.py`, `out/`): walks' true spread at 350 up 1.96 (MLB 1.57, S2 2.64), strikeouts' 4.31, homers 1.14 a team-game. As reported.
+- **C2 is accepted.** The missed gate on wOBA allowed isn't its fault: S2 passed for a wrong reason, walks that spread too wide. Going back would hide the gap below.
+- **The stand-in for starters stays, with an end:** `PITCH.miss.regular.share` goes to 1 in the step where clubs drop wild pitchers, and walks are read again then (about half a point comes back). Relievers at 200 to 350 batters wait for the same step.
+- **`hit.top` stays 1.0275** (seasons 104 and 105, C2 with and without 1.033). C2: homers 1.135 a team-game, 105+ mph 9.1 % (MLB 9.2), percentiles 50/75/90/95/99 at 91.0, 99.3, 104.6, 107.0, 110.5 (MLB 91.4, 99.5, 104.6, 107.0, 110.8). With 1.033: homers 1.267, 105+ 10.4 %. The hard end is right; 95+ is short (38.7 to 39.0, MLB 39.6) because the middle is a third of a mph soft. Homers come right while hard flies at 24 to 32 degrees are too few (98+ mph: 3.7 % of balls, MLB 4.5): to R2.5's list.
+- **New gap: our pitchers' contact is too alike** (`r24arch/pitcontact.py`, `pitcontact2.py`; true sd between pitchers with 200 balls in play up, even against odd games):
+| | MLB | C2 |
+|---|---|---|
+| Grounders, points | 6.42 ± .23 | 4.75 ± .22 |
+| Pop-ups | 2.77 ± .10 | 2.00 ± .09 |
+| Launch, degrees | 4.35 ± .17 | 3.07 ± .14 |
+| Exit speed, mph | 1.17 ± .06 | .57 ± .08 |
+| Homers a contact, 350 batters up | .67 ± .13 | .82 ± .13 |
+| wOBA on contact without homers, 350 up | .0141 ± .0032 | .006 ± .007 |
+
+  The mix of types isn't it (its spread matches MLB's for all eight). **Within a type:** four-seamers nearly right (grounders 6.9 against 6.1), sinkers 8.4 and 5.9, sliders 5.7 and 4.0, **changeups 8.1 and 2.4.** In MLB a pitch's own shape carries most of it (types and place alone 3.9, with movement 6.9). Exit speed: types and place carry .65 in MLB and .62 in ours, but beyond them MLB's pitchers differ by 1.14 and ours by .33. Our season files hold no movement, so whether our shapes are too alike or matter too little isn't known. **To step 7** (movement; log it first) **and step 12** (a pitcher who is hard to square up). *Survivors:* MLB's pitchers with 200 balls in play are the ones who were kept, which should make them more alike, not less, so the gap is real.
+- **Seen beside it:** strikeouts and walks lean the wrong way between our pitchers (covariance -1.4, MLB +.1 at 350 up and +1.9 at 150 to 350): in MLB a wild pitcher keeps the job by striking hitters out. That is the clubs' choosing, not how pitchers are made (*a reading*); to the clubs' step.
+**Next: the port of C2** (`docs/overhaul/r24/04b10-port.md`, report 532). **Low balls (530b) get a step of their own after it**, not the port: the topspin, the contact height and the first bounce lean on each other and are fitted once, when the outside answer is in.

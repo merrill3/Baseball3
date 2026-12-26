@@ -98,16 +98,18 @@
   // How far a pitch lands off its target (R2.4 step 4b10b, B3.tune.PITCH.miss; off without it): feet, two normals on an axis of his arm
   // angle + miss.axis degrees (high goes with his arm side), long along it and short across it by type; Command, his own draws and a little
   // tiredness scale both. onAxis turns a pair (along, across) into feet to his arm side and up; the CPU's aim scatters on the same axis.
-  function missSize(M, type, pit, d) {
-    const c = Math.log(pit.commandSd / T().PIT.commandSd) - M.commandAt, w = pit.own, o = w && w.type[type] ? w.type[type].miss : [0, 0], f = M.fade * (d || 0);
-    return M.size[type].map((s, i) => s * Math.exp(M.command[i] * c + (w ? M.all[i] * w.miss[i] : 0) + M.own[i] * o[i] + f));
+  // Step 4b10e: M.regular { share, at } narrows what sets a starter apart (Command round starters' usual `at`, the own draws, and the places aimed at,
+  // B3.manager's placeOf): MLB's regulars are the ones who were kept, so it is a stand-in until clubs drop wild pitchers. M.three is the share left with three balls.
+  function missSize(M, type, pit, d, balls) {
+    const G = M.regular && !pit.relief ? M.regular : null, c0 = Math.log(pit.commandSd / T().PIT.commandSd) - M.commandAt, c = G ? G.at + G.share * (c0 - G.at) : c0, w = pit.own, o = w && w.type[type] ? w.type[type].miss : [0, 0], f = M.fade * (d || 0), g = G ? G.share : 1, h = M.three !== undefined && balls === 3 ? M.three : 1;
+    return M.size[type].map((s, i) => s * Math.exp(h * (M.command[i] * c + g * ((w ? M.all[i] * w.miss[i] : 0) + M.own[i] * o[i])) + f));
   }
   function onAxis(pit, axis, u, v) {
     const th = ((pit.armAngle === undefined ? normRelease().armAngle : pit.armAngle) + axis) * RAD, c = Math.cos(th), s = Math.sin(th);
     return { arm: u * c - v * s, up: u * s + v * c };
   }
-  function missOf(r, M, type, pit, d, throws) {
-    const s = missSize(M, type, pit, d), q = onAxis(pit, M.axis, r.normal(0, s[0]), r.normal(0, s[1]));
+  function missOf(r, M, type, pit, d, throws, balls) {
+    const s = missSize(M, type, pit, d, balls), q = onAxis(pit, M.axis, r.normal(0, s[0]), r.normal(0, s[1]));
     return { x: throws === 'L' ? q.arm : -q.arm, z: q.up };
   }
 
@@ -120,7 +122,7 @@
     // Now and then a wild pitcher badly misses his spot (Session 34): the chance grows with how much wider his scatter is than average.
     const wild = P.wild && P.wild.share && sd > T().PIT.commandSd ? Math.min(P.wild.max, P.wild.share * Math.pow(sd / T().PIT.commandSd - 1, P.wild.power)) : 0;
     if (wild > 0 && r.chance(wild)) sd *= P.wild.size;
-    const off = P.miss && P.miss.size[a.type] ? missOf(r, P.miss, a.type, w.p.pit, d, w.throws) : { x: r.normal(0, sd), z: r.normal(0, sd) };
+    const off = P.miss && P.miss.size[a.type] ? missOf(r, P.miss, a.type, w.p.pit, d, w.throws, g.balls) : { x: r.normal(0, sd), z: r.normal(0, sd) };
     const x = a.x + off.x, z = a.z + off.z;
     // A change-up with its own speed gap (Session 34) comes in that many mph under his fastball; other pitches at their type's share.
     const gap = w.p.pit.gaps ? w.p.pit.gaps[a.type] : undefined;
@@ -638,6 +640,7 @@
     look: look,
     throw: throwPitch,
     missSize: missSize,
+    missOf: missOf,
     onAxis: onAxis,
     call: call,
     callEdge: callEdge,

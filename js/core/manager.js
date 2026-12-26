@@ -84,7 +84,13 @@
     const c = Math.log(pit.commandSd / B3.tune.PIT.commandSd) - W.commandAt; // his Command: 0 the league's average, below 0 sharper
     // His own place against the league's: parts for all his pitches, the type, the batter's side and the count group (2 with two strikes, 1 at 2-0, 3-0, 3-1 and 3-2, 0 else).
     const o = pit.own && pit.own.type[type], N = W.own, k = two ? 2 : count === 6 || balls === 3 ? 1 : 0;
-    const mine = (i) => (o ? N.all[i] * pit.own.all[i] + N.type[i] * o.place[i] + N.side[i] * o.side[side][i] + N.count[k][i] * o.count[k][i] : 0);
+    // Step 4b10e: with five rows in own.count the groups are the first pitch, behind (1-0, 2-0, 2-1), even or 0-1, two strikes and three balls;
+    // own.ahead [even or 0-1, two strikes] is a draw those two share, own.bat one for all his types by the batter's side, own.three the share of the shared parts left with three balls. PITCH.miss.regular
+    // narrows a starter's own parts (B3.pitch.missSize).
+    const five = N.count.length === 5, q5 = !five ? k : balls === 3 ? 4 : two ? 3 : count === 0 ? 0 : count === 1 || count === 4 ? 2 : 1, X = B3.tune.PITCH.miss, reg = X && X.regular && !pit.relief ? X.regular.share : 1;
+    const all = N.three !== undefined && q5 === 4 ? N.three : 1;
+    const mine = (i) => (o ? reg * (all * (N.all[i] * pit.own.all[i] + N.type[i] * o.place[i] + N.side[i] * o.side[side][i] + (N.bat ? N.bat[i] * pit.own.bat[side][i] : 0)) +
+      N.count[q5][i] * o.count[q5][i] + (N.ahead && (q5 === 2 || q5 === 3) ? N.ahead[q5 - 2][i] * o.ahead[i] : 0)) : 0);
     let a = at[0][count] + mine(0), z = at[1][count] + mine(1);
     // Out from the middle of the zone x exp(far): a sharp pitcher aims farther off in every count, as MLB's do; a nibbler too, and more so
     // with good Command (nibble); on the first pitch a sharp pitcher may come nearer (first), with two strikes farther still (bury).
@@ -92,6 +98,9 @@
     let far = -W.command * c - W.intent * aim + (aim < 0 ? W.nibble * aim * c : 0);
     if (count === 0) far += W.first * c;
     if (two) far -= W.bury * c;
+    // Step 4b10e, place.room (a row for each of the five groups), in place of command, first and bury: a pitcher aims as near the middle as the
+    // size of the pitcher's own misses asks, Command's part and the hidden part alike (MLB's: .6 ft nearer for a ft more of scatter, less with three balls).
+    if (W.room && X) { const z0 = X.size[type], z1 = B3.pitch.missSize(X, type, pit, 0); far = -W.room[q5] * Math.log(z1[0] * z1[1] / (z0[0] * z0[1])) / 2 - W.intent * aim * reg; }
     if (far) { const e = Math.exp(far); a *= e; z = mid + (z - mid) * e; }
     if (W.inside.share && r.chance(W.inside.share * W.inside.count[count % 3 > balls ? 1 : 0] * Math.exp(-W.inside.command * c))) {
       a = (side ? -1 : 1) * W.inside.at[0]; z = W.inside.at[1];
@@ -234,5 +243,5 @@
     }
   };
 
-  B3.manager = { cpu: cpu, load: load, hook: hook, done: done, past: past };
+  B3.manager = { cpu: cpu, load: load, hook: hook, done: done, past: past, placeOf: placeOf };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

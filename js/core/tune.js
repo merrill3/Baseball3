@@ -381,6 +381,7 @@
     speedSd: 0.7,      // pitch-to-pitch speed spread, mph
     // R2.4 step 4b10b (off: null). His miss as two normals on his arm angle + axis degrees, in place of commandSd both ways and of wild below:
     // { axis, size: { type: [along, across] feet }, commandAt, command: [power, power], all: [log sd of his own draw, the same for all his types], own: [the same by type], fade } (B3.pitch.missSize).
+    // Step 4b10e adds regular: { share, at } (what sets starters apart, narrowed as MLB's regulars are: a stand-in until clubs drop wild pitchers) and three (the share of it left with three balls).
     miss: null,
     // Real wildness (Session 34, step 2.1e item 2, owner's choice: a heavy tail on a low-Command pitcher's scatter): a pitch is a
     // bad miss, its scatter x size, with chance share x (his scatter now / the average's - 1) to power when that is above 0 (his
@@ -1384,6 +1385,7 @@
       // wrong (more to the other side, where MLB hits the same side more): step 4b10.
       inside: 0.0017, insideCommand: 1, insideCount: [0.4, 2.0], insideOff: [0.1, 0.8], insideZ: [1.0, 3.8],
       // R2.4 step 4b10b (off: null). One place for each type, batter's side and count in place of all the aim's parts here (B3.manager's placeOf).
+      // Step 4b10e adds room (by count group: how much nearer the middle a wide miss is aimed, in place of command) and own.bat, own.ahead, own.three and five rows in own.count.
       place: null,
       low: { FF: 0.4, SI: 0.75, FC: 0.55, SL: 0.7, ST: 0.7, CU: 0.8, CH: 0.8, FS: 0.85 }, // share of targets kept low, by type, with spots off
       // Where each type is aimed (R2.4 step 4b5; Claude's default, fitted in 4b2, state.md 479, to where MLB 2024-2025's pitches end up by type, batter's

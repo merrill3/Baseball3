@@ -1,0 +1,4 @@
+  MLB 150-350 (844): K 4.81+-0.20, BB 2.03+-0.09, homers a contact 1.05+-0.13, wOBA on contact 0.0193+-0.0047, without homers 0.0174+-0.0035, wOBA 0.0263+-0.0021 | covariance x1e4: K-contact -3.02, K-BB 1.92, BB-contact 1.05
+  MLB 350-9999 (477): K 4.03+-0.19, BB 1.57+-0.08, homers a contact 0.67+-0.13, wOBA on contact 0.0180+-0.0031, without homers 0.0141+-0.0032, wOBA 0.0222+-0.0019 | covariance x1e4: K-contact -1.84, K-BB 0.10, BB-contact -0.09
+   C2 150-350 (640): K 4.61+-0.20, BB 2.67+-0.14, homers a contact 0.58+-0.35, wOBA on contact 0.0107+-0.0117, without homers 0.0085+-0.0097, wOBA 0.0229+-0.0029 | covariance x1e4: K-contact -0.94, K-BB -1.13, BB-contact 0.24
+   C2 350-9999 (337): K 4.31+-0.22, BB 1.96+-0.11, homers a contact 0.82+-0.13, wOBA on contact -0.0098+-0.0092, without homers 0.0058+-0.0069, wOBA 0.0172+-0.0027 | covariance x1e4: K-contact -0.05, K-BB -1.44, BB-contact 0.40
