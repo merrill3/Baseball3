@@ -17303,3 +17303,15 @@ The owner pasted an answer to `gemini/launch-angle.md`. Run on MLB 2024 to 2026 
 7. **Launch in whole degrees:** agreed; my readers were wrong there. Use `doubleskind25.py`, `deepflies25.py`.
 8. **Left open:** outfielders stand 6 to 10 ft farther from balls to center and the gaps than MLB's (that session's `depth25.py`, not checked by me): to 7c, with where infielders stand.
 9. **Not done yet:** E2 is not in `js/`. Its port is the first part of 4b10's session: patch, the flight test's stops recorded again, all four checks, then the parks' run effects and the ratings' worth, Range first. `seasontest.js`'s 90 s cap failed on that session's slow machine only by time (521); that port runs it again. Seeds 345 to 356 are spent.
+
+## 522. 4b25's port: arm E2 is in `js/`
+*Dec 26, 2026; a cloud session on `claude/r24-04b25-port`; for the architect. Claude's defaults. Brief: `docs/overhaul/r24/04b25-port.md`.*
+
+- **Season 104:** 724,951 pitches; a team-game homers 1.142, doubles 1.540, triples .127. The pitch files, unzipped and joined in name order: sha256 `d1f39d59…`.
+- **Flight fixture:** 264 stops, 29 wall times, 260 end points recorded again (end points are where balls stop). Landing, homer, fair: none moved.
+- **New test:** no catch after the wall. It fails on the old `catchable` (caught 4.3 s, wall 4.2 s).
+- 🚩 **Two other tests failed, and got more samples at the same limits.** Outfielders' way back: gain .0097, limit .01; over 20 samples of the draws the gain's mean is .035 (old code .026), one sample .001 to .066, so five samples now. Tired arms: exactly 40 calls in 160 games, limit more than 40; over 2,000 games 60.5 per 160 (old 57.7), so 320 games and more than 80. Those 20-sample figures are from the test run alone; in the whole file the contacts carry other tests' draws.
+- **Checks:** `test.js --jobs=4` all passed (369); `gametest.js 1000 7` all passed, **checksum `8f71bea7`**; `boot-check.js` passed; `seasontest.js` passed, 79.8 s (run before `PARK_RUNS` changed, which moves no ball).
+- **Parks' run effects** (`tools/parks.js`, seed 1, 1,500), now in `PARK_RUNS`: New Mexico +9.8 (was 11.8), Salt Lake +7.2 (9.1), Toronto +6.9 (5.7), Las Vegas +2.5 (3.5); mean -0.1, 27 of 30 within 5 %.
+- **Differs from 521:** its patch had one failing test (the flight's); E2 had three. The brief's `--jobs` needs a number.
+- **Not done:** the season's comparison with yours, the ratings' worth (R2.5), the Docs version.
