@@ -73,8 +73,8 @@ I) K% and BB% across pitchers with 200+ batters: correlation +.10 in MLB, -.05 i
 
 === HOW THE SIMULATOR WORKS ===
 Every pitch is simulated: the pitcher picks a target for the pitch type, batter side and count, then misses it by a random amount (long along the arm's path, short across it). The hitter decides to swing from where the pitch seems to be going, and the umpire calls the rest. These match MLB by location on average.
-Pitchers differ by: a Command rating (size of the miss; sharp pitchers also aim farther off the middle), a hidden tendency to nibble or attack, and their own favorite spots by pitch type, batter side and count group. Command is drawn as a bell curve, mostly on its own, not strongly tied to the other skills.
-Clubs give roles by overall quality, which mixes strikeouts, walks and contact. A wild pitcher with great stuff can be a 180-inning starter. Rosters hold about 40 players. Clubs hardly react to results during a season (table D), and there are no minor leagues yet.
+Pitchers differ by: a Command rating (size of the miss; sharp pitchers also aim farther off the middle), a hidden tendency to nibble or attack, and their own favorite spots by pitch type, batter side and count group. Command is drawn as a bell curve, leaning slightly against stuff (correlation -.2: better stuff, a bit worse command).
+Pitchers are created as starters or relievers. Starters get a better Command on average, but the spread is the same for both and nobody is cut for being too wild. So a wild pitcher can still throw a full starter's season. Rosters hold about 40 players. Clubs hardly react to results during a season (table D), and there are no minor leagues yet.
 
 === WHAT I ALREADY TRIED ===
 One simulated season each; true sd of balls per 100 pitches (now 2.87, MLB 2.2, all pitchers with 400+ pitches). One season's number is uncertain by about 0.1.
@@ -87,7 +87,7 @@ None of these alone is enough.
 1. Selection. MLB clubs weed out wild pitchers before and during a career, so regulars are alike in walks. For it: table A. Against it: in-season cuts are mild (table D), and in table A strikeouts do NOT narrow with use the way walks do.
 2. Starting takes strikes. Wild pitchers run up pitch counts, so MLB makes them relievers or sends them down, whatever their stuff.
 3. MLB pitchers adjust by count. Someone wild early in the count throws more strikes when it matters, so walks spread less than balls do. For it: table F.
-4. My Command ratings simply spread too widely at birth, and MLB's fringe looks wide for another reason (injury, rust, callups).
+4. My Command ratings simply spread too widely when pitchers are created, and MLB's fringe looks wide for another reason (injury, rust, callups).
 
 === QUESTIONS, IN ORDER ===
 Q1 (most important). Why does the true spread of walk rates in MLB shrink from 2.7 to 1.5 points as use goes up, while strikeouts' spread doesn't? Rank the explanations (mine and any I've missed) with a rough probability each, and show how each fits tables A, B, D, F and G TOGETHER. Is some of the narrowing a trick of the method (for example, bad luck in walks causing low use)?
