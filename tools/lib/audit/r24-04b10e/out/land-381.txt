@@ -1,0 +1,5 @@
+MLB   zone 47.0 | by count 51.5 42.3 29.5 52.7 47.2 34.9 56.7 53.9 43.7 60.5 59.0 55.7 | under 1 ft 8.3, two strikes 12.6
+S2    zone 47.5 | by count 51.9 43.8 30.6 52.6 47.5 35.8 55.8 53.1 43.7 60.3 57.8 56.3 | under 1 ft 8.5, two strikes 12.9
+      wrong box 2.55 points | mean places off MLB by over .1 ft: side 2, height 3 of 180; typical miss 0.024, 0.027
+C2    zone 47.7 | by count 52.0 44.1 30.3 53.4 47.7 35.7 56.2 54.0 44.3 61.0 58.8 57.0 | under 1 ft 8.4, two strikes 12.6
+      wrong box 2.53 points | mean places off MLB by over .1 ft: side 1, height 3 of 180; typical miss 0.023, 0.024 | against the first arm: typical 0.015, 0.013, worst 0.071, 0.076

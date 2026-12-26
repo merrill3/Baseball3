@@ -1,0 +1,4 @@
+c2C Command +10: walks -0.91 strikeouts 0.56 hit batters -0.11 homers 0.10 points | runs per 600 batters -2.6 +- 0.5 | runs a team-game -0.169
+c2D Command +10: walks -0.85 strikeouts 0.38 hit batters -0.13 homers 0.01 points | runs per 600 batters -2.8 +- 0.5 | runs a team-game -0.182
+s2C Command +10: walks -1.15 strikeouts 0.59 hit batters -0.19 homers 0.04 points | runs per 600 batters -2.9 +- 0.5 | runs a team-game -0.180
+s2D Command +10: walks -1.18 strikeouts 0.59 hit batters -0.15 homers 0.07 points | runs per 600 batters -2.6 +- 0.5 | runs a team-game -0.197
