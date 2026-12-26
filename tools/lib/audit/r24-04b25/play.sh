@@ -1,0 +1,2 @@
+# play.sh ARM COPY seeds..
+a=$1; c=$2; shift 2; printf '%s\n' $* | xargs -P 4 -L1 sh -c '[ -e /tmp/claude-0/s/712026395133/scratchpad/ec/'$a'-$0.ok ] || sh /tmp/claude-0/s/712026395133/scratchpad/run1.sh /tmp/claude-0/s/712026395133/scratchpad/cp/'$c' /home/user/Baseball3/tools/lib/audit/r24-04b25/arms/'$a'.json $0 /tmp/claude-0/s/712026395133/scratchpad/ec/'$a'-$0; tail -1 /tmp/claude-0/s/712026395133/scratchpad/ec/'$a'-$0.log | cut -c1-200'

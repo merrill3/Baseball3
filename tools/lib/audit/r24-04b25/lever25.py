@@ -30,3 +30,6 @@ sub('ball.js',"      const put = (u) => { const d = v0 * u - a * u * u / 2; x = 
       const put = (u) => { const d = run(u); x = x0 + d * sx; y = y0 + d * sy; t = t0 + u; };""")
 t=open(C+'ball.js').read(); i=t.index("      let u = 0, done = false;"); j=t.index("done = u >= tStop - 1e-9;",i); s=t[i:j+30].replace("Math.min(tStop,","Math.min(tEnd,").replace("u >= tStop","u >= tEnd"); open(C+'ball.js','w').write(t[:i]+s+t[j+30:])
 sub('tune.js',"    onThrow: 0,","    onThrow: 0,\n    turf: 0,           // ft/s per second the outfield grass slows a rolling ball (0: rollDecel everywhere)")
+# 4. An air ball's first bounce on the outfield grass slides with the grass's own friction (grassFric; 0: bounceFric as elsewhere), so a flat liner keeps more of its speed than a steep one.
+sub('ball.js',"1 - B.bounceFric * (1 + B.bounceUp) * Math.abs(vh)","1 - (floor === B.grassOn && B.grassFric ? B.grassFric : B.bounceFric) * (1 + B.bounceUp) * Math.abs(vh)")
+sub('tune.js',"    onThrow: 0,","    onThrow: 0,\n    grassFric: 0,      // friction of an air ball's first bounce on the outfield grass (0: bounceFric)")

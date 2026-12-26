@@ -1,0 +1,1 @@
+cd $1 && LEVERS="$(cat $2)" B3_TWEAK=/home/user/Baseball3/tools/lib/audit/r24arch/tweak.js node --max-old-space-size=3000 tools/audit.js engine-cache --seasons=1 --seed=$3 --out=$4 > $4.log 2>&1 && touch $4.ok

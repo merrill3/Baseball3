@@ -37,3 +37,11 @@ On MLB's balls, hits off grounders are picked up at 240–250 ft whatever their 
 
 ## Arm a4: a3 + turf 10 + grassOn .60
 Expected on 104–107: doubles 1.52 (±.015), triples .140 (±.006), homers 1.155–1.18, hits on grounders .266, runs 4.47; launch 15–20 +.018, side 0..15 +.012, 30..50 −.03, exit 70–80 +.022, 100–105 −.055 (our balls there are fewer: .014 of it), hard flies that stay unchanged (.080).
+
+### a4 played on 104–107, and a fault in the measure
+Doubles 1.526, triples .1413, homers 1.157, hits on grounders .2644, runs 4.49: as expected. **Savant gives launch in whole degrees, ours has decimals**, so `doubleskind.py` and `deepflies.py` set MLB's 14.5–19.5 beside our 15–20. With ours rounded (`doubleskind25.py`, `deepflies25.py`) hard flies that stay are .0858 (today, rounded: see 521), 15–20 +.017, and a hidden one shows: 10–15 −.043 (today −.005).
+
+On MLB's balls 8–14° liners want .68+ of their speed kept on the first bounce, 15–25° .60 or less: sliding friction. The engine has that law (`bounceFric` 1.07), but on outfield grass it always ends at its floor. Lever `BALL.grassFric`, the grass's own: .7 with floor `grassOn` .55 (54,373 liners: doubles 16.01 for 100, MLB 15.77; triples 1.16, 1.20; misfit over 75 cells 3.33 → 2.90).
+
+## Arm a5: a4 with grassFric .7, grassOn .55, dareBat3 .40 (was .35: the longer roll gives more triples)
+Expected: doubles 1.56 (±.015), triples .137 (±.006), homers 1.16, hits on grounders .2645, runs 4.50; launch 10–15 −.025, 15–20 +.015, side −30..−15 −.02, 30..50 −.02, exit 70–80 +.03, 100–105 −.045, 105+ −.02; hard flies that stay .086.
