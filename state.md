@@ -17175,3 +17175,12 @@ The owner pasted an answer to `gemini/slow-pitches-height.md`. Run on MLB 2025 a
 6. **It isn't good judgment:** a high curve or changeup taken with no strikes costs the batter 3 to 3.5 runs a hundred, a swing between -.8 and +4.0. Balls in play from there are worth about what low ones are (its .040 to .100 more: no). Umpires call them strikes as often as any (.85 to .88). *So hitters are fooled or are waiting for something else.*
 7. **High changeups are off to the arm side:** over the middle 29 %, ours 43. Point 1 again.
 8. **To 4b20b:** the misread up and down in both directions, by the pitch's own drop (509e's curve), and a fastball lean by count that lifts swings at fastballs only. `lookCloser` still untested.
+
+### 520k. The launch curve: our missing extremes are balls we send foul (the architect, Dec 26, 2026)
+Read before writing the third outside question (`gemini/launch-angle.md`), on three seasons of today's game (`r24arch/latable.py`, `latail.py`, `lafair.py`; 104 to 106).
+1. 🚩 **Steep mishits stay fair in MLB and go foul in ours.** Fair share of contact at -90 to -60 degrees: MLB .60, ours .05; -60 to -50: .42 and .11; 60 to 70: .30 and .19; past 70 .33 and .12. For 100 swings, fouls below -60: ours 2.1, MLB .3; above 80: 2.9 and .5. *Not seen before because our fouls had no launch angle until 4b24.* **Likely cause:** `SWING.hit.keep` sends a ball foul by its inches off center alone, and was fitted on the count of fouls, not on fouls by launch. **Caution:** 4.6 of MLB's fouls for 100 swings have no angle; if they are the steep ones, MLB's fair share there is overstated (all of them below -60 would make it .09). Asked in the question.
+2. The missing chops are soft (under 75 mph: MLB 3.2 % of fair balls, ours 1.5); the missing pop-ups are not (75 to 95: 4.0 and 3.0).
+3. **MLB's fouls at 10 to 50 degrees are about 10 mph softer than ours** (75 to 79, ours 82 to 91). The same rule again: ours fouls a square ball by direction only.
+4. 105 mph and up peaks at 10 to 20 degrees in MLB (28.0 %), at 0 to 10 in ours.
+5. Hitters differ in how wild their launch is: true spread 1.7 degrees in MLB, .75 ours.
+6. **Where it goes:** with 7b2 (direction and foul lines), after the outside answer is tested. *Fouls and fair balls move strikeouts and walks, so it can't slip into a field step.*
