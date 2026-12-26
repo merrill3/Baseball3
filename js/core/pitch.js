@@ -99,8 +99,8 @@
   // angle + miss.axis degrees (high goes with his arm side), long along it and short across it by type; Command, his own draws and a little
   // tiredness scale both. onAxis turns a pair (along, across) into feet to his arm side and up; the CPU's aim scatters on the same axis.
   function missSize(M, type, pit, d) {
-    const c = Math.log(pit.commandSd / T().PIT.commandSd) - M.at, o = pit.own || { along: 0, across: 0 }, f = M.fade * (d || 0), s = M.size[type];
-    return [s[0] * Math.exp(M.command[0] * c + M.own[0] * o.along + f), s[1] * Math.exp(M.command[1] * c + M.own[1] * (M.tie * o.along + Math.sqrt(1 - M.tie * M.tie) * o.across) + f)];
+    const c = Math.log(pit.commandSd / T().PIT.commandSd) - M.commandAt, o = (pit.own && pit.own.type[type]) || [0, 0, 0, 0], f = M.fade * (d || 0);
+    return M.size[type].map((s, i) => s * Math.exp(M.command[i] * c + M.own[i] * o[2 + i] + f));
   }
   function onAxis(pit, axis, u, v) {
     const th = ((pit.armAngle === undefined ? normRelease().armAngle : pit.armAngle) + axis) * RAD, c = Math.cos(th), s = Math.sin(th);
