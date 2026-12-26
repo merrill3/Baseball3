@@ -1,0 +1,28 @@
+MLB league average 0.244, K 0.223, BB 0.085, BABIP 0.293, HR per ball 0.0453 | regulars (400+) a season 209, their share of trips 0.63
+  regulars by average, % in [0.18 0.2  0.22 0.24 0.26 0.28 0.3  0.32]    0.2    1.8    8.3   20.3   30.9   24.2   11.0    2.7    0.6 | 5 10 25 50 75 90 95 [0.212, 0.22, 0.236, 0.253, 0.27, 0.285, 0.295] skew 0.05
+     2024    0.5    1.4    9.2   21.3   34.3   20.3    9.7    1.9    1.4 n 207 mean 0.251
+     2025    0.0    1.4    7.0   19.1   31.2   24.7   13.0    3.3    0.5 n 215 mean 0.256
+     2026    0.0    2.4    8.8   20.5   27.3   27.8   10.2    2.9    0.0 n 205 mean 0.253
+   avg    mean 0.253 sd 0.0256 luck 0.0198 true 0.0163 skew +0.05 5 25 50 75 95 [0.212, 0.236, 0.253, 0.27, 0.295]
+   K      mean 0.213 sd 0.0573 luck 0.0175 true 0.0545 skew -0.09 5 25 50 75 95 [0.119, 0.173, 0.215, 0.254, 0.308]
+   BB     mean 0.088 sd 0.0288 luck 0.0121 true 0.0261 skew +0.48 5 25 50 75 95 [0.046, 0.068, 0.086, 0.107, 0.134]
+   HR     mean 0.051 sd 0.0242 luck 0.0119 true 0.0211 skew +0.81 5 25 50 75 95 [0.015, 0.034, 0.048, 0.064, 0.093]
+   babip  mean 0.299 sd 0.0308 luck 0.0246 true 0.0186 skew +0.21 5 25 50 75 95 [0.249, 0.278, 0.298, 0.319, 0.35]
+   hard   mean 0.413 sd 0.0790 luck 0.0263 true 0.0745 skew -0.51 5 25 50 75 95 [0.271, 0.368, 0.42, 0.467, 0.534]
+   sweet  mean 0.357 sd 0.0346 luck 0.0258 true 0.0231 skew +0.08 5 25 50 75 95 [0.302, 0.334, 0.356, 0.381, 0.415]
+   correlations among regulars: avg with K -0.46, babip 0.73, HR -0.02, BB -0.07; K with HR 0.56, K with babip 0.13, HR with babip -0.00, hard with babip 0.26, hard with K 0.49
+   by trips to the plate: hitters a season, average, K, HR per ball, BABIP, obp [(1, 202, np.float64(0.196), np.float64(0.285), np.float64(0.027), np.float64(0.267)), (100, 144, np.float64(0.22), np.float64(0.25), np.float64(0.036), np.float64(0.278)), (250, 108, np.float64(0.239), np.float64(0.228), np.float64(0.04), np.float64(0.292)), (400, 103, np.float64(0.247), np.float64(0.22), np.float64(0.046), np.float64(0.294)), (550, 106, np.float64(0.26), np.float64(0.207), np.float64(0.053), np.float64(0.302))]
+Sim league average 0.234, K 0.227, BB 0.088, BABIP 0.281, HR per ball 0.0459 | regulars (400+) a season 251, their share of trips 0.79
+  regulars by average, % in [0.18 0.2  0.22 0.24 0.26 0.28 0.3  0.32]    1.7    6.4   16.1   32.0   26.3   12.5    4.5    0.5    0.0 | 5 10 25 50 75 90 95 [0.192, 0.204, 0.221, 0.237, 0.253, 0.268, 0.28] skew -0.06
+     104    1.2    6.1   16.7   33.1   27.3   10.2    4.9    0.4    0.0 n 245 mean 0.236
+     105    2.0    6.0   16.7   34.3   23.1   12.4    4.8    0.8    0.0 n 251 mean 0.236
+     106    1.9    7.0   14.8   28.8   28.4   14.8    3.9    0.4    0.0 n 257 mean 0.237
+   avg    mean 0.237 sd 0.0256 luck 0.0189 true 0.0173 skew -0.06 5 25 50 75 95 [0.192, 0.221, 0.237, 0.253, 0.28]
+   K      mean 0.224 sd 0.0564 luck 0.0173 true 0.0537 skew +0.49 5 25 50 75 95 [0.14, 0.184, 0.218, 0.259, 0.32]
+   BB     mean 0.090 sd 0.0275 luck 0.0119 true 0.0248 skew +0.18 5 25 50 75 95 [0.046, 0.071, 0.089, 0.109, 0.136]
+   HR     mean 0.049 sd 0.0246 luck 0.0115 true 0.0218 skew +0.79 5 25 50 75 95 [0.015, 0.03, 0.045, 0.063, 0.094]
+   babip  mean 0.283 sd 0.0297 luck 0.0238 true 0.0178 skew -0.10 5 25 50 75 95 [0.232, 0.263, 0.284, 0.302, 0.333]
+   hard   mean 0.408 sd 0.0696 luck 0.0258 true 0.0646 skew -0.08 5 25 50 75 95 [0.288, 0.363, 0.408, 0.45, 0.525]
+   sweet  mean 0.334 sd 0.0293 luck 0.0250 true 0.0154 skew +0.15 5 25 50 75 95 [0.288, 0.315, 0.333, 0.354, 0.384]
+   correlations among regulars: avg with K -0.44, babip 0.72, HR 0.09, BB -0.08; K with HR 0.54, K with babip 0.13, HR with babip 0.05, hard with babip 0.35, hard with K 0.45
+   by trips to the plate: hitters a season, average, K, HR per ball, BABIP, obp [(1, 118, np.float64(0.213), np.float64(0.25), np.float64(0.032), np.float64(0.271)), (100, 80, np.float64(0.219), np.float64(0.237), np.float64(0.036), np.float64(0.271)), (250, 62, np.float64(0.229), np.float64(0.23), np.float64(0.042), np.float64(0.278)), (400, 92, np.float64(0.233), np.float64(0.224), np.float64(0.045), np.float64(0.278)), (550, 159, np.float64(0.239), np.float64(0.225), np.float64(0.049), np.float64(0.285))]

@@ -1,0 +1,16 @@
+Q2 fouls by description for 100 swings, share with no angle: {'foul': (37.93, np.float64(0.121))}
+  no-angle fouls: with bat readings 0.96 (others 0.97), attack angle 11.6 (7.4), height 2.33 (2.51), speed filled 0.00, two strikes 0.38 (0.39)
+   2024 no angle for 100 swings 4.34   2025 no angle for 100 swings 4.68   2026 no angle for 100 swings 4.70
+  most repeated fair pairs [((100.7, 20.0), 38), ((105.2, 22.0), 38), ((100.4, 16.0), 37), ((103.2, 15.0), 37), ((102.9, 20.0), 36), ((97.5, 11.0), 36), ((101.6, 15.0), 36), ((101.0, 14.0), 35), ((82.9, -21.0), 35), ((99.1, 19.0), 35), ((102.0, 22.0), 35), ((100.5, 18.0), 35), ((98.6, 11.0), 35), ((103.4, 8.0), 35)]
+  in pairs seen 60+ times: 0.00 % of all fair, under -40 0.00, over 60 0.00
+Q1 fouls 10 to 50 deg by speed (from 40 by 10): [0.5, 2.2, 15.8, 46.5, 19.7, 8.9, 4.4, 0.5]
+   soft ones (65-82): attack dir (pull +) sd 14.5, bat 69.5, pitch 93.5; launch speed on pitch speed r 0.39, on bat speed r 0.01 | hard ones (90+): dir sd 23.6, r pitch -0.19 bat 0.44
+   fair -91 to -60: distance quartiles [0.0, 1.0, 1.0, 1.0, 1.0] fielded feet out [13.0, 40.0, 76.0] hits 0.24
+   fair -60 to -50: distance quartiles [1.0, 1.0, 2.0, 2.0, 2.0] fielded feet out [36.0, 62.0, 106.0] hits 0.26
+   fair -50 to -40: distance quartiles [1.0, 2.0, 2.0, 3.0, 3.0] fielded feet out [48.0, 89.0, 121.0] hits 0.18
+   fair -40 to -30: distance quartiles [2.0, 3.0, 3.0, 4.0, 4.0] fielded feet out [65.0, 108.0, 136.0] hits 0.09
+Rule 2: attack angle by height [10.0, 8.8, 8.3, 8.3, 9.0] depth [34.3, 31.7, 29.6, 27.9, 26.1] launch less it [-8.0, -0.7, 6.6, 12.9, 16.5]
+   attack angle a foot higher: alone [0.73] with depth held (foot, inch) [1.99, 0.74] and by batter: [2.05, 0.75]
+Q3 launch less attack angle, one height (2-2.8) by type: sd, excess kurtosis {'FF': (np.float64(24.2), np.float64(0.5)), 'SI': (np.float64(25.4), np.float64(0.38)), 'SL': (np.float64(27.8), np.float64(0.62)), 'ST': (np.float64(27.9), np.float64(0.75)), 'CU': (np.float64(26.8), np.float64(0.67)), 'CH': (np.float64(29.0), np.float64(0.55))}
+   by depth: earliest tenth sd 34.1, latest tenth 25.2, middle half 26.8
+Q4 attack angle, bat speed: all fair 8.6 71.3; 95-105 8.7; 105+ 9.3 75.9 | 105+ by attack angle 0-5..20-25: median launch [6.0, 11.0, 16.0, 21.0, 25.0]

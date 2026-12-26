@@ -17184,3 +17184,22 @@ Read before writing the third outside question (`gemini/launch-angle.md`), on th
 4. 105 mph and up peaks at 10 to 20 degrees in MLB (28.0 %), at 0 to 10 in ours.
 5. Hitters differ in how wild their launch is: true spread 1.7 degrees in MLB, .75 ours.
 6. **Where it goes:** with 7b2 (direction and foul lines), after the outside answer is tested. *Fouls and fair balls move strikeouts and walks, so it can't slip into a field step.*
+
+### 520l. The launch answer tested: mishits stay in front longer than our foul rule lets them (the architect, Dec 26, 2026)
+The owner pasted an answer to `gemini/launch-angle.md`. Run on MLB 2024 to 2026 (`r24arch/lt.py`, `foulgeo.py`, `foulcut.py`), on whole curves of fair and foul balls.
+1. **Soft fouls are balls glanced backward: confirmed.** MLB's fouls at 10 to 50 degrees sit at 70 to 80 mph (47 % of them); their speed follows the pitch's (r .39) and not the bat's (.01). Hard ones (90 mph up) follow the bat's (.44).
+2. **Our cut is too early for balls hit underneath: likely.** In the collision's own geometry half of the balls leave backward from about 1.9 to 2.2 inches off (it told 2.2 and 2.3); `hit.keep` sends half away at 1.43. On MLB's own swings, with the rule's cut set free, one for each side (fitted on half, read on the other): slices wrong by 23.9 as today, **16.0 to 17.7 free**. Both starts put the undercut one at 2.6 to 2.7 in with a gentler slope. **The topped one is not settled** (1.0 in one, 1.6 in the other).
+3. **Its main claim fails: geometry alone can't replace the rule** (33.5, worse than today's 23.9). *My collision there is simpler than the game's: speeds of glanced fouls come out about 20 mph too hard, so this isn't the last word.*
+4. **MLB's extremes are real, not filled in:** no speed and angle pair is seen more than 38 times in 372,606. Fair chops below -60 bounce within 1 ft and are fielded 40 ft out.
+5. **Fouls with no angle (4.6 for 100 swings) are not foul tips** (it guessed half): plain fouls, 12 % of them blank, with a steeper bat (11.6 degrees, others 7.4) on lower pitches. So MLB's .60 fair at -90 to -60 stays an upper bound.
+6. **Its warning on our climb by height fails:** it said the bat climbs 4 to 5 degrees less for each foot up. Measured: 10.0, 8.8, 8.3, 8.3, 9.0 from low to high; with depth held, +2.0 a foot (ours 1.6).
+7. 🚩 **The off-center miss isn't one bell** (launch less the bat's angle, one height): spread 24.2 degrees on four-seamers, 27.8 sliders, 29.0 changeups, with fat tails (excess .4 to .75); earliest tenth 34.1, middle half 26.8. Ours has one spread for every type. *It explains why sliders and changeups are our worst launch curves.*
+8. **105 mph and up:** the bat climbs only .7 degree more than usual (it said 2 to 4). Not the cause; open.
+9. **To 7b2:** a cut for each side; a spread by pitch type and by how early; then fouls' speeds. Fouls' total, strikeouts and walks are gates.
+
+### 520m. Hitters' averages: the shape is right, the level is low (the architect, Dec 26, 2026)
+`r24arch/avgtable.py`, `avgshift.py`; today's game, 104 to 106, hitters with 400 plate appearances.
+1. 🚩 **Raise every hitter by .0165 and the curve is MLB's:** 25.7 % in the wrong place today, **2.6** then (MLB's own years 4.9 to 9.5). True spread .0173 (MLB .0163), luck, slant, strikeouts, walks, homers and their ties all agree. *So no outside question is needed on this one.*
+2. **Two causes.** League average .234 (MLB .244): .0095. Playing time: MLB's regulars hit .009 over the league, ours .003, and we have 251 a season, MLB 209 (517b: ours hardly bench a poor bat).
+3. **The level is hits on balls in play:** .281, MLB .294. Our balls cost .004, what happens to them .009. By launch: 0 to 8 degrees most (.409, MLB .436 on like balls: 3.2 points), under 0 3.1, over 32 4.0; 8 to 16 gives 2.9 back.
+4. **Where it goes:** flies over 32 are 4b25's; low balls 7c's; playing time comes with the computer clubs after R. *The owner's choice stands: a low BABIP stops no step for now (505d).*

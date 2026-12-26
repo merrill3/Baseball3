@@ -1,0 +1,13 @@
+# Is the averages curve only a level, and which hits are missing? (state.md 520m)   python3 -I avgshift.py DIR..
+import pandas as pd,numpy as np,glob,sys,os; from multiprocessing import Pool; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import avgtable as T
+if __name__=='__main__':
+    with Pool(4) as P: M=pd.concat(P.map(T.one,[p for y in (2024,2025,2026) for p in glob.glob('/root/b3-audit/ruled/pitches-%d-*'%y)])).reset_index(drop=True); O=pd.concat(P.map(T.one,[p for x in sys.argv[1:] for p in glob.glob(x+'/pitches-*')])).reset_index(drop=True)
+    a,b=[(lambda g:g[g.pa>=400])(T.build(D)) for D in (M,O)]; E=np.r_[0,np.arange(.18,.34,.02),1]; h=lambda v:np.histogram(v,E)[0]/len(v)*100; w=lambda x,y:abs(h(x)-h(y)).sum()/2; ys=sorted({i[0] for i in a.index})
+    print('misplaced: today %.1f; MLB a year against the others'%w(a.avg,b.avg),[round(w(a.loc[y].avg,a.drop(y,level=0).avg),1) for y in ys]); print('  with every hitter raised by',[(s,round(w(a.avg,b.avg+s),1)) for s in (.004,.008,.012,.0165,.02)])
+    # the same number of regulars: the 209 best by hits, walks and power, as MLB's managers lean, or by trips
+    for n,k in (('most trips',b.pa),('best average',b.avg)): r=pd.concat([x.loc[k.loc[x.index].nlargest(209).index] for _,x in b.groupby('y')]); print('  209 regulars a season, %s: mean %.3f, misplaced %.1f; +.0095 for the level: %.1f'%(n,r.avg.mean(),w(a.avg,r.avg),w(a.avg,r.avg+.0095)))
+    for D in (M,O): D['ev']=pd.to_numeric(D.launch_speed,errors='coerce'); D['la']=np.floor(pd.to_numeric(D.launch_angle,errors='coerce')+.5); D['hit']=D.events.isin(T.H[:3]); D['in']=D.events.isin(T.AB)&~D.events.str.startswith('strikeout')&(D.events!='home_run')&D.la.notna()&D.ev.notna()
+    m,o=M[M['in']].copy(),O[O['in']].copy(); LA=[-91,-20,0,8,16,24,32,40,50,91]; EV=[0,60,70,80,90,95,100,105,130]
+    for D in (m,o): D['l']=pd.cut(D.la,np.array(LA)-.5); D['c']=pd.cut(D.ev,EV,right=False).astype(str)+D.l.astype(str)
+    r=m.groupby('c').hit.mean(); print('hits on balls in play: MLB %.4f, ours %.4f, MLB rates on our balls %.4f'%(m.hit.mean(),o.hit.mean(),o.c.map(r).mean()),'-> our balls cost %.4f, what happens to them %.4f'%(m.hit.mean()-o.c.map(r).mean(),o.c.map(r).mean()-o.hit.mean()))
+    o['e']=o.c.map(r); q=pd.DataFrame({'share MLB':m.l.value_counts(normalize=True)*100,'share ours':o.l.value_counts(normalize=True)*100,'hits MLB':m.groupby('l',observed=True).hit.mean(),'MLB on ours':o.groupby('l',observed=True).e.mean(),'ours':o.groupby('l',observed=True).hit.mean()}).sort_index(); q['costs, points']=(q['MLB on ours']-q['ours'])*q['share ours']*10; print(q.round(3).to_string())
