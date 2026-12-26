@@ -1,0 +1,26 @@
+ours, mean direction by side {'L': 5.9, 'R': -5.7}
+A mph of usual bat speed, on the same ball (4 mph, 4 degrees, 5 directions):
+MLB 358163
+   grounders, under 0 (30%): wOBA pts +0.10±0.37 hits +0.01±0.04 singles +0.00±0.04 2B3B +0.00±0.01 HR +0.00±0.00
+   low, 0 to 8 (11%): wOBA pts -0.56±0.84 hits -0.07±0.09 singles -0.09±0.09 2B3B +0.02±0.04 HR -0.00±0.00
+   liners, 8 to 16 (12%): wOBA pts +0.56±0.73 hits +0.04±0.07 singles -0.02±0.08 2B3B +0.06±0.06 HR +0.00±0.00
+   16 to 25 (13%): wOBA pts +1.74±0.89 hits +0.10±0.07 singles +0.25±0.06 2B3B -0.34±0.07 HR +0.19±0.03
+   flies, 25 to 45 (21%): wOBA pts -0.75±0.65 hits +0.04±0.04 singles +0.14±0.03 2B3B -0.02±0.03 HR -0.08±0.03
+   pop-ups (13%): wOBA pts +1.05±0.26 hits +0.11±0.02 singles +0.09±0.02 2B3B +0.02±0.01 HR +0.00±0.00
+   all (100%): wOBA pts +0.24±0.25 hits +0.03±0.02 singles +0.06±0.02 2B3B -0.04±0.01 HR +0.01±0.01
+S2 245223
+   grounders, under 0 (30%): wOBA pts -0.10±0.46 hits -0.00±0.05 singles +0.02±0.05 2B3B -0.02±0.01 HR +0.00±0.00
+   low, 0 to 8 (11%): wOBA pts +2.53±1.06 hits +0.28±0.11 singles +0.25±0.11 2B3B +0.03±0.05 HR +0.00±0.00
+   liners, 8 to 16 (12%): wOBA pts -2.24±0.98 hits -0.27±0.10 singles -0.31±0.11 2B3B +0.04±0.08 HR +0.00±0.00
+   16 to 25 (13%): wOBA pts +3.35±1.27 hits +0.04±0.10 singles -0.17±0.08 2B3B -0.09±0.09 HR +0.31±0.04
+   flies, 25 to 45 (22%): wOBA pts +0.76±0.86 hits +0.03±0.06 singles +0.06±0.03 2B3B -0.14±0.04 HR +0.11±0.04
+   pop-ups (12%): wOBA pts -0.17±0.26 hits -0.01±0.02 singles +0.02±0.02 2B3B -0.02±0.02 HR -0.00±0.00
+   all (100%): wOBA pts +0.55±0.33 hits +0.01±0.03 singles -0.01±0.03 2B3B -0.04±0.02 HR +0.06±0.01
+Direction against bat speed: hitters' slowest to fastest fifth, balls of 95+ mph at 20 to 45 degrees; share pulled past 20 degrees, middle, opposite past 20; homers; and at 8 to 20
+   MLB hard flies 37 51 12, HR 25.8, w 746, mph 99.5 | 33 51 16, HR 29.4, w 801, mph 100.5 | 32 51 16, HR 32.2, w 847, mph 101.0 | 31 51 18, HR 36.1, w 918, mph 101.8 | 29 52 19, HR 40.6, w 990, mph 103.0
+   MLB hard liners 41 45 13, HR 0.3, w 701, mph 100.3 | 40 46 14, HR 0.7, w 706, mph 101.6 | 41 44 16, HR 1.1, w 711, mph 102.3 | 41 45 15, HR 1.5, w 734, mph 103.4 | 39 45 15, HR 2.7, w 777, mph 104.8
+   S2 hard flies 30 51 19, HR 23.8, w 673, mph 99.4 | 29 51 20, HR 30.8, w 788, mph 100.4 | 29 50 21, HR 32.9, w 829, mph 101.0 | 28 51 21, HR 36.8, w 898, mph 101.4 | 28 50 22, HR 42.6, w 1008, mph 102.7
+   S2 hard liners 34 51 16, HR 0.2, w 707, mph 100.2 | 35 50 16, HR 0.5, w 742, mph 101.4 | 34 49 17, HR 0.7, w 733, mph 102.2 | 33 49 18, HR 1.4, w 747, mph 102.8 | 34 49 17, HR 2.0, w 777, mph 104.4
+low balls MLB hits 44.3, extra bases 5.4, 11.00% of balls | by mph <70 80 88 95 102: 15 (6%) 19 (11%) 31 (12%) 45 (17%) 51 (27%) 59 (28%) | by angle 0 2 4 6: 36 (24%) 41 (25%) 47 (26%) 52 (26%) | pulled to opposite <-30 -15 0 15 30: 42 (30%) 31 (25%) 66 (15%) 35 (11%) 50 (12%) 60 (7%)
+low balls S2 hits 42.0, extra bases 4.9, 11.39% of balls | by mph <70 80 88 95 102: 11 (6%) 15 (11%) 27 (12%) 41 (17%) 50 (26%) 59 (28%) | by angle 0 2 4 6: 34 (24%) 38 (24%) 43 (25%) 53 (26%) | pulled to opposite <-30 -15 0 15 30: 41 (23%) 29 (24%) 57 (21%) 30 (16%) 49 (10%) 67 (6%)
+  S2: hits 42.0; the same speeds and angles with MLB's hits 44.1

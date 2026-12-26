@@ -1,0 +1,10 @@
+# Balls at 0 to 7 degrees: who fields them, MLB 2024 and 2025 (hit_location) beside ours (lowwho.js), MLB weighed to our exit speeds.   python3 -I lowwho.py 'low-*.csv' OURS.tsv ..
+import pandas as pd,numpy as np,sys,glob
+d=pd.concat([pd.read_csv(f,low_memory=False,usecols=['events','des','launch_speed','launch_angle','hit_location','on_1b','on_2b','on_3b','if_fielding_alignment']) for f in glob.glob(sys.argv[1])]); d=d[d.launch_speed.notna()&~d.des.fillna('').str.contains('bunt')]; M=pd.DataFrame({'la':d.launch_angle,'ev':d.launch_speed,'h':d.events.isin(['single','double','triple']),'p':d.hit_location,'on':d[['on_1b','on_2b','on_3b']].notna().sum(axis=1)}); 
+o=pd.concat([pd.read_csv(f,sep='\t',names=['la','ev','pull','res','fl','on']) for f in sys.argv[2:]]); o=o[o.res.notna()]; N={'P':1,'C':2,'1B':3,'2B':4,'3B':5,'SS':6,'LF':7,'CF':8,'RF':9}; O=pd.DataFrame({'la':o.la,'ev':o.ev,'h':o.res.isin(['1B','2B','3B','HR']),'p':o.fl.map(N),'on':o.on}); O['w']=1.
+b=lambda D:(D.ev//5).clip(9,22).astype(int)*10+pd.cut(D.la,[-1,1.5,3.5,5.5,9],labels=False); w=b(O).value_counts(normalize=True)/b(M).value_counts(normalize=True); M['w']=b(M).map(w).fillna(0)
+f=lambda D,c:100*(D.w*c).sum()/D.w.sum(); se=lambda D,c:(f(D,c)*(100-f(D,c))/len(D))**.5
+print('balls %d and %d; hits MLB %.1f (as they are %.1f), ours %.1f; nobody on %.1f, %.1f'%(len(M),len(O),f(M,M.h),100*M.h.mean(),f(O,O.h),f(M[M.on==0],M[M.on==0].h),f(O[O.on==0],O[O.on==0].h)))
+print('per 100 balls: fielder | outs MLB, ours | hits first fielded there MLB, ours')
+for n,p in N.items(): print('  %-2s | %5.1f %5.1f (%+.1f +- %.1f) | %5.1f %5.1f (%+.1f)'%(n,f(M,~M.h&M.p.eq(p)),f(O,~O.h&O.p.eq(p)),f(O,~O.h&O.p.eq(p))-f(M,~M.h&M.p.eq(p)),(se(M,~M.h&M.p.eq(p))**2+se(O,~O.h&O.p.eq(p))**2)**.5,f(M,M.h&M.p.eq(p)),f(O,O.h&O.p.eq(p)),f(O,O.h&O.p.eq(p))-f(M,M.h&M.p.eq(p))))
+print('by mph: MLB, ours: '+' | '.join('%d+ %.0f %.0f (%d)'%(a,f(m,m.h),f(q,q.h),len(q)) for a,z in ((0,70),(70,80),(80,88),(88,95),(95,102),(102,130)) for m,q in [(M[M.ev.between(a,z,inclusive='left')],O[O.ev.between(a,z,inclusive='left')])]))

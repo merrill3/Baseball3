@@ -18188,3 +18188,118 @@ P1's fault: H2's two-strike share left slow pitches almost no spread to miss wit
 - **The players' differences came back without being fitted.** That was the test of whether the cause was the right one.
 - *To R2.5's list, not now:* the price of a harder swing is too small on well-timed fastballs and too big on the latest (they cancel in the sum); fastballs above 3.5 ft with none or one strike missed 6 to 15 points too seldom; strikeouts' tie with walks .12 (MLB .26).
 **Next: 4b10h** (`docs/overhaul/r24/04b10h-what-speed-pays.md`, report 530), then 4b10e, then one port.
+
+## 530. Step 4b10h: a mph of bat speed now brings MLB's exit speed (+.61, MLB +.68) and nearly its cost in squared-up balls (-1.02, MLB -1.25), with one new number; what a mph brings in damage is still half as much again as in MLB, and that isn't exit speed's doing (Dec 26, 2026; a cloud session on `claude/r24-04b10h`; levers, off by default)
+**Verdict**
+1. **Every gate passes on the judged seasons.** Arm S2: exit speed +.61 a mph (P2 +.79), squared up -1.02 (-.47), the exit-speed curve 1.8 points in the wrong place (2.4), nearer for slow, middle and fast bats alike. Homers 1.113, runs 4.51. Misses, strikeouts and the hitters' spreads stay as P2's.
+2. **Where MLB's fast bat loses it: on middling contact, not on its best balls.** Ours lost the same share of every ball. That is why `barrelCost` alone can't do it (on paper -.79 at the right exit speed); a second number, `SWING.barrelSlip`, can.
+3. 🚩 **95+ mph passes only at the line, and overall it didn't rise:** 38.65 (floor 38.58, MLB 39.58, P2 38.62). Fastballs gained a point (42.2, MLB 43.6) and change-ups lost two (33.3, MLB 33.0). My paper left out a constant (`PIT.soft`, .89), so the arm came out .24 mph softer than I meant.
+4. 🚩 **A mph still pays too much on contact:** wOBA on contact +16.4 points (P2 +15.6, MLB +10.9), homers +.36 (MLB +.28). Raw Power pays 8.6 runs (P2 7.7). Part 5 shows it isn't exit speed any more.
+5. *I would accept S2 over P2, still off.*
+
+**Data.** MLB every pitch 2024 to 2026 (2026 on the older ruler). Fitted on seasons 104 and 105; tried on 104 to 107 (two tries, S1 and S2); **judged once on 377 to 380**, three arms on the same seeds. `tools/lib/audit/r24-04b10h/` (`arms/s2.json`, `plan.md` with the told numbers, `out/`).
+
+**1. The judged seasons (377 to 380)**
+| Measure | MLB | Today | P2 | **S2** | Passes at |
+|---|---|---|---|---|---|
+| Exit speed a mph of usual bat speed (path held) | +.68 | +.74 | +.79 | **+.61** | +.60 to +.76: pass (near the floor) |
+| Squared up a mph, points | -1.25 | -.67 | -.47 | **-1.02** | -1.6 to -.9: pass |
+| 95+ mph a ball in play | 39.58 | 39.6 | 38.62 | **38.65** | within 1: pass (at the line) |
+| ... fastballs; breaking; change-ups | 43.6; 34.9; 33.0 | 42.8; 34.9; 35.5 | 41.2; 34.8; 35.2 | **42.2; 33.8; 33.3** | within 2: pass |
+| Exit-speed curve (`whole.py`), points in the wrong place | 0 (a year: 2.4) | 1.5 | 2.4 | **1.8** | no worse than P2: pass |
+| ... slowest, middle, fastest third of bats | 0 | 3.6, 3.0, 3.0 | 4.6, 3.9, 3.4 | **2.3, 2.3, 2.5** | pass |
+| True spread of homers; wOBA; wOBA on contact | 1.17; .024; .043 | 1.21; .026; .046 | 1.19; .026; .045 | **1.21; .026; .045** | pass |
+| Tie of strikeouts with homers; wOBA on contact | .53; .68 | .47; .67 | .47; .63 | **.46; .63** | .43 to .63; .55 to .78: pass |
+| Homers a team-game; runs | 1.144; - | 1.113; 4.44 | 1.077; 4.41 | **1.113; 4.51** | 1.10 to 1.19; 4.30 to 4.60: pass |
+| Misses' spread; own swings, fast, slow; strikeouts | 5.90; +.96, +.38; 22.3 | 6.13; -.30, +.32; 22.5 | 6.13; +.80, +.43; 22.4 | **6.12; +.80, +.39; 22.2** | as P2: pass |
+| Fastballs missed by direction, worst group (529's gate, 377 and 378) | | - | 2.5 | **2.2** | as P2 |
+| Squared up between hitters: raw; true | 5.6; 4.9 | 4.3; 3.5 | 4.2; 3.4 | **4.9; 4.2** | read: nearer |
+| Spread of strikeouts | 5.57 | 5.72 | 5.50 | **5.42** | read |
+| `whole.py`, typical curve; curves over 2x | 1; - | 2.0; 33 | 1.9; 30 | **1.8; 27** | read |
+| Homers a mph; on hard flies; wOBA on contact a mph | +.28; 1.84; 10.9 | +.33; 2.36; 15.8 | +.34; 2.28; 15.6 | **+.36; 2.80; 16.4** | read: 🚩 |
+
+**2. Where the fast bat loses it (part 1)** (`part1.py`; hitters weighted by their balls in play). Points of balls under each share of the most possible exit speed, a mph:
+| Under a share of | .5 | .6 | .7 | .75 | .8 | .85 | .9 | .95 | 1.0 |
+|---|---|---|---|---|---|---|---|---|---|
+| MLB, between hitters (error .04) | .08 | .25 | .70 | .98 | 1.25 | 1.44 | 1.45 | 1.26 | .58 |
+| MLB, one hitter year to year (errors .07 to .22) | .13 | .41 | .87 | 1.10 | 1.17 | 1.61 | 2.12 | 1.74 | .94 |
+| Today (104 to 107) | .07 | .14 | .37 | .46 | .59 | .81 | 1.01 | 1.18 | .88 |
+| P2 (377 to 380) | .05 | .13 | .21 | .32 | .48 | .68 | .93 | 1.11 | .84 |
+| **S2** (377 to 380) | .19 | .46 | .98 | 1.00 | 1.04 | 1.14 | 1.14 | 1.01 | .54 |
+
+The thirds of bats (68.0, 71.0, 73.8 mph; ours 68.3, 70.7, 73.3), % of balls under each share:
+| | .5 | .6 | .7 | .8 | .9 | 1.0 | Squared up | Exit speed |
+|---|---|---|---|---|---|---|---|---|
+| Slow: MLB / P2 / S2 | 1 / 2 / 2 | 4 / 6 / 4 | 12 / 15 / 12 | 28 / 29 / 28 | 56 / 55 / 54 | 94 / 92 / 94 | 72 / 71 / 72 | 87.3 / 86.4 / 87.0 |
+| Middle | 1 / 2 / 2 | 4 / 6 / 5 | 13 / 15 / 14 | 31 / 30 / 31 | 61 / 58 / 57 | 95 / 94 / 96 | 69 / 70 / 70 | 89.3 / 88.1 / 88.4 |
+| Fast | 1 / 2 / 3 | 5 / 6 / 7 | 16 / 16 / 17 | 35 / 31 / 33 | 64 / 60 / 60 | 97 / 97 / 97 | 65 / 69 / 67 | 91.0 / 90.2 / 89.9 |
+
+- **It isn't one pitch kind, direction or launch.** MLB's cost is -1.0 to -1.3 at every kind and -.8 to -1.7 at every direction; in P2 it was -.6 on fastballs and -.3 on slow pitches. So it belongs to the swing's meeting quality as a whole, which is what `barrelSlip` changes.
+- **Did 4b10's levers open the gap? Only a little, and on slow pitches.** Squared up a mph, today to P2: -.56 to -.47 on 104 to 107, -.67 to -.47 here (errors .05 each). It sits on slow pitches met very early (-.72 to +.13 on 104 to 107); fastballs didn't change (-.57, -.59). *Reading, not tested:* 529 makes a fast bat miss those balls, which were its weak contact before. Today's game is itself only half way to MLB.
+
+**3. The levers** (one new; the rest are numbers we have)
+| Lever | What it does | P2 | S2 |
+|---|---|---|---|
+| `SWING.barrelSlip` (new, off at 0) | what a mishit loses x e^(slip x mph of usual bat speed over the league's) | 0 | .0205 |
+| `SWING.barrelCost` | exit speed lost on every ball, a mph | .003 | .0011 |
+| `SWING.hit.off`, `edge.lose` | off center: a small glance costs less, a big one more | .498, .538 | .798, .7465 |
+| `SWING.hit.edge.over`, `hit.top` | a ball met on its upper half loses more; the level | .0682, 1.035 | .1222, 1.0275 |
+| `SWING.along.hand.size`, `lose`, `end` | jammed balls lose less; the bat's end begins 1.3 inches sooner and costs a little less | .1589, .4268, 47.9 | .1174, .3844, 46.56 |
+
+**Why the level needed more than one number.** Homers are short because hard flies are (95+ at 20 to 45 degrees: MLB 12.9 % of balls, P2 12.0, S2 12.3). Raising the whole level (S1) brought homers and 95+, but too many balls at 108 to 116 mph.
+
+**4. Told and played** (104 to 107)
+| | Exit speed, squared up a mph | 95+: all; fast, breaking, change | Curve wrong | Homers |
+|---|---|---|---|---|
+| S1 told | +.63, -1.05 | 40.4; 43.4, 36.1, 35.4 | - | 1.13 |
+| S1 played | +.64, -.94 | 39.5; 42.9, 34.5, 34.8 | **2.8** (P2 2.3) | 1.131 |
+| S2 told | +.62, -1.02 | 39.4; 43.0, 34.4, 34.1 | 1.2 | 1.145 |
+| S2 played | +.63, -1.00 | **38.8**; 42.4, 33.7, 33.9 | 1.7 | 1.127 |
+
+*Why S2 fell short of its told level:* the same balls swung with the same dice under S1 and S2 give 88.59 and 88.35 mph, where my paper had no difference (launches the same, so it isn't who hits what). The paper worked out `edge.lose` without `PIT.soft` (.89). By my arithmetic `hit.top` 1.033 in place of 1.0275 would bring 95+ to about 39.2 and homers to about 1.14; **not played**, since both tries were used.
+
+**5. Why a mph still pays too much** (`damage.py`, `out/damage-377.txt`; wOBA on contact, points a mph, hitters weighted by balls)
+| | All | By MLB's own table of exit speed and launch | The rest: what the same ball gives |
+|---|---|---|---|
+| MLB | +11.2 | +13.2 | **-2.0 ± .3** |
+| P2 | +15.3 | +15.5 | -.2 ± .3 |
+| S2 | +16.1 | +15.9 | +.1 ± .3 |
+
+Two halves, neither about the average exit speed: (a) 2.7 points: in MLB the fast bats' hard balls and good launches go together less (their homers on hard flies rise 1.84 a mph, ours 2.80); (b) 2.1 points: in MLB the same ball gives a fast bat **less** than a slow one, in ours the same. *Guesses, not tested:* deeper fielders, slower runners, parks. It matters for what Raw Power is worth (step 11, R2.5).
+
+**6. One rating alone, 10 points up** (`onerating.js`, 3,000 games a cell; runs per 600 batters, +- .4)
+| | Contact | Raw Power | Barrel |
+|---|---|---|---|
+| P2 / **S2** | 2.2 / **2.0** | 7.7 / **8.6** | 2.8 / **1.9** |
+
+Contact is far from the stop line (.3). Barrel and Raw Power moved by about one and a half errors, toward a bigger gap between them.
+
+**7. What I decided** (Claude's defaults)
+- **The second number is on what a mishit loses,** because part 1 showed the loss in middling contact (the brief allowed one for that).
+- **Seven of our own exit-speed numbers were refitted for the level** (scope: more than the brief's "the league's level" may have meant). One or three of them couldn't hold homers, change-ups and the hardest balls at once.
+- **Homers aimed at 1.145 on paper,** through MLB's own homers by exit speed, launch and direction.
+- S2, not S1, went to the judging: S1 had 95+ at 39.5 but failed the curve gate.
+
+**Not sure**
+- 95+ and the exit-speed slope sit on their floors; another four seasons could land just outside (single seasons: 95+ 38.2 to 39.2).
+- Our loss a mph starts too low on the curve (.6 to .7: .46 and .98, MLB .25 and .70) and is short at .85 to .95. `barrelSlip` stretches all mishits alike; MLB's worst-hit balls hardly change.
+- Steep pop-ups and the lowest grounders now gain too little a mph (+.17 and +.10; MLB +.49 and +.38).
+- Very soft balls (under 44 mph) are .5 points too few.
+
+**Checks.** Levers off: `test.js` 369 passed, `gametest.js 1000 7` passed, **checksum `8f71bea7`**, boot check and `seasontest.js` passed. Levers on (S2): `gametest.js 1000 7` passed (checksum `0e2db576`); **18 of 369 tests fail** (P2: 17); they belong to the port. `docs/plan.md` is left to the architect.
+New against P2: *manager: starters deeper in games (Session 17): the fade and the hook against MLB 2024, measured as tools/realstarters.js does; pitch: Raw Power sets exit speed at a cost in accuracy; Launch sets the launch-angle band and spray*. No longer failing: *ball: R2.3r2: an outfielder's error on a hit moves the batter and every runner one base more; the hit stays a hit*. The Raw Power test switches `barrelCost` off and expects the whole price gone; it needs `barrelSlip` off too. The starters' test wasn't looked into.
+
+**Prompt for the next step (once ruled):** *"Read `state.md` 530 and the ruling on it. With `tools/lib/audit/r24-04b10h/arms/s2.json` on, do step 4b10e as its brief says. Merge nothing."*
+
+### 530a. The architect's ruling on 4b10h: S2 replaces P2, still off; two open puzzles moved forward (Dec 27, 2026, Korean time)
+**Checked.** Seasons 377 and 378 replayed here with S2: exit speed +.61 a mph, squared up -1.00, homers' true spread 1.23, wOBA .027, strikeouts' 5.74, ties .48 and .64. As reported (two seasons).
+- **S2 is accepted** with two gates at their floor (95+ mph, exit speed a mph). `hit.top` 1.033 isn't played: the port settles the league's level once, on all levers together. The seven refitted exit-speed numbers are inside "the league's level".
+- **What "the same ball gives a fast bat less" was** (530, part 5): **direction, not fielders.** On the same exit speed, launch *and* direction, a mph brings MLB +.2 ± .3 points and ours +.6 ± .3 (`r24arch/sameball.py`, `out/sameball.txt`). MLB's slow bats pull their hard flies and fast bats don't; ours are all alike (hitters' fifths by bat speed, 95+ mph at 20 to 45 degrees):
+| | Slowest | 2 | 3 | 4 | Fastest |
+|---|---|---|---|---|---|
+| Pulled past 20 degrees, %: MLB / ours | **37** / 30 | 33 / 29 | 32 / 29 | 31 / 28 | **29** / 28 |
+| Homers on them, %: MLB / ours | 25.8 / 23.8 | 29.4 / 30.8 | 32.2 / 32.9 | 36.1 / 36.8 | 40.6 / 42.6 |
+
+  *Reading, not proven:* a slow bat stays in MLB by pulling its flies, so it is a tie between hitters (survivors, 527b) and belongs to step 11, not to the collision. It carries part of what Raw Power is overpaid; the rest is hard balls and good launches going together too much.
+- **Low balls (0 to 7 degrees), located** (`lowwho.js`, `lowwho.py`; MLB 2024 and 2025, 27,189 balls, weighed to our speeds; test clubs, 14,978 balls): hits 41.7, MLB 44.8. The gap sits at 88 to 95 mph (38 against 45) and at 2 to 6 degrees (ours 8 to 9 points short at 88 to 98 mph), none from 95 up. Our first and third basemen make too many outs (9.6 and 12.5 per 100 such balls, MLB 7.8 and 11.1), too few get to right field (10.9, MLB 14.1), and too few hits come off the pitcher (.2, MLB .9). Second base and short are right to a point. *Direction from Savant isn't used: it marks where the ball was picked up.* Cause not known: outside question `gemini/low-liners.md`.
+**Next: 4b10e** (`docs/overhaul/r24/04b10e-pitchers-own-places.md`, report 531), then one port of all of 4b10.
