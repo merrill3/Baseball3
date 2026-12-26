@@ -18380,3 +18380,6 @@ Command loses about a tenth of its worth in runs (error about as big) and a quar
 - The two thirds in the verdict's third point are paper, not a played arm.
 - Why relievers at 200 to 350 batters stay too different wasn't traced. The obvious suspect is the same choosing by clubs, which the starters' number doesn't reach.
 
+**Checks.** Levers off: `test.js` 369 passed, `gametest.js 1000 7` passed, **checksum `8f71bea7`**, boot check and `seasontest.js` passed. Levers on (C2): `gametest.js 1000 7` passed (checksum `7aa3cff8`); **17 of 369 tests fail** (S2: 18); they belong to the port. New against S2: *manager: the pitch: poorer Mastery gets thrown less ..., the put-away pitch with two strikes, fastballs when behind* (not looked into). No longer failing: *Aggressiveness* and *starters deeper in games*. `docs/plan.md` is left to the architect.
+
+**Prompt for the next step (once ruled):** *"Read `state.md` 531 and the ruling on it. With `tools/lib/audit/r24-04b10e/arms/c2.json` as the arm (it holds S2), do the port of all of 4b10 as its brief says. Merge nothing."*
