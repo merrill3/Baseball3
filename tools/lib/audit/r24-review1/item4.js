@@ -23,6 +23,9 @@ for (const k in W) { CL[k + ', same price'] = { h: () => hitters(by(W[k]), 5) };
 for (const k in PW) { CL[k + ' staff, same price'] = { p: () => staff(by(PW[k]), 5) }; CL[k + ' staff, any price'] = { p: () => staff(by(PW[k])) }; }
 CL['speed, any price, steal every chance'] = { h: () => hitters(by(W.speed)), t: 'steal every chance' }; CL['speed, made up at 50, steal every chance'] = { h: () => made('speed'), t: 'steal every chance' };
 for (const k in T) CL['tactic: ' + k] = { t: k };
+CL['the holes together: command staff, contact bats, same price'] = { h: () => hitters(by(W.contact), 5), p: () => staff(by(PW.command), 5) };
+CL['the holes together: command staff same price, made-up speed, steal'] = { h: () => made('speed'), p: () => staff(by(PW.command), 5), t: 'steal every chance' };
+CL['walks, any price, take until two strikes'] = { h: () => hitters(by(W.walks)), t: 'take until two strikes' };
 const [name, games, out] = process.argv.slice(2);
 if (name === 'list') { console.log(Object.keys(CL).join('\n')); process.exit(); }
 if (name === 'season') {                                               // node item4.js season SEED NAME|none OUT
