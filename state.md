@@ -18039,3 +18039,42 @@ The curves shift alike too: strongest less weakest fifth at the 10th, 50th and 9
 **2. A hitter's harder swings still miss less** (527d): fastballs -1.48 points a mph (MLB +.97), slow pitches +.92 (+.40). 528's part 4 has the other face of it: on time our fastballs are missed 3 to 9 % (MLB 11 to 15), very late 75 to 79 (MLB 45 to 52). Late swings are also our slow ones. **One fault, one step: 4b10g** (`docs/overhaul/r24/04b10g-fastballs-timing.md`, report 529).
 **3. The rest of strikeouts' spread** (4.8, MLB 5.6): hitters hardly differ in fouls a contact (2.0 points, MLB 3.4), swings at two-strike strikes (1.8, 3.8) and called third strikes (1.0, 1.8). It goes to step 12 with 4b24's note, not to a misses lever.
 **Contact pays little now** (.9 runs per 600 batters for ten points, today 3.5; MLB's price is step 11's and R2.5c's question). 🚩 Watched because of the owner's warning (495j): it mustn't reach zero or below in 4b10g or 4b10h.
+
+### 528b. The 4b10f session's late reading of the architect's two additions (same seasons, 369 to 372; no new season, no lever changed)
+Both messages were sent while the step ran and were read only after report 528; nothing was fitted to them.
+**1. By level of use** (`survive.py`, `out/survive.txt`; MLB / W2 / H2)
+| Batters faced a season | 60 to 150 | 150 to 300 | 300 to 500 | 500 up |
+|---|---|---|---|---|
+| Strikeouts, true sd | 5.9 / 4.2 / **5.1** | 5.5 / 4.5 / **5.4** | 5.5 / 4.3 / **4.5** | 5.5 / 4.4 / **5.0** |
+| Homers | .70 / 1.15 / **1.19** | .96 / 1.24 / **1.14** | 1.01 / 1.22 / **1.32** | 1.23 / 1.46 / **1.36** |
+| wOBA | .017 / .027 / **.017** | .017 / .024 / **.017** | .020 / .028 / **.027** | .021 / .032 / **.029** |
+| Tie of strikeouts with homers | (no use) | .59 / .30 / **.50** | .59 / .16 / **.54** | .61 / .32 / **.52** |
+| Misses a mph of bat speed, same places | 1.18 / .81 / **.81** | 1.01 / .95 / **1.35** | 1.32 / .95 / **1.18** | 1.25 / 1.19 / **1.26** |
+
+- H2 is nearer MLB than W2 at every level in strikeouts and in the tie. The extra homers are there at every level, so they aren't a matter of who plays.
+- 🚩 **The price of a fast bat rose a little, though you asked to hold it at W2's (.85 to 1.18).** `speedCost` is untouched, but bat speed is part of `own`, which now scales the cost of mistiming. It is 1.18 to 1.35 from 150 batters up (errors .07 to .13), about MLB's between hitters and far above one hitter's from year to year (.21). To hold it, leave bat speed out of `own`: one line, not built.
+
+**2. A hitter's own harder and slower swings** (`ownspeed.py`, `out/ownspeed.txt`; points of misses against the usual, by mph from the own average)
+| | -12 to -8 | -8 to -5 | -3 to -1 | 1 to 3 | 3 to 5 | 5 to 8 | Over 8 | A mph, -8 to +5 |
+|---|---|---|---|---|---|---|---|---|
+| Fastballs: MLB | -3.9 | -5.0 | -2.1 | +2.6 | +3.9 | +1.8 | -8.4 | **+.97** |
+| ... today | +4.0 | +2.1 | +.3 | -.9 | -1.2 | -1.4 | -2.0 | -.32 |
+| ... W2 | +17.0 | +9.9 | +1.7 | -3.6 | -5.8 | -7.4 | -9.5 | -1.51 |
+| ... **H2** | +16.6 | +9.5 | +2.0 | -3.7 | -5.6 | -7.3 | -9.7 | **-1.48** |
+| Slow pitches: MLB | -2.3 | -2.0 | -.7 | +1.4 | +1.9 | +.4 | -8.7 | **+.40** |
+| ... today | -2.0 | -1.8 | -.9 | +.5 | +1.2 | +2.1 | +2.9 | +.32 |
+| ... W2 | -7.0 | -5.2 | -2.4 | +1.6 | +3.8 | +5.7 | +9.7 | +.91 |
+| ... **H2** | -6.5 | -5.6 | -2.4 | +1.5 | +3.7 | +5.7 | +9.4 | **+.93** |
+
+H2 leaves this as W2 had it, as expected: nothing in it touches a swing's own speed.
+
+**3. Yes: the shape of the timing cost is off for late swings on fastballs** (missed by the bat's direction, same places, season 104, W2's cost; `out/fit-direction.txt`)
+| MLB / ours, % | -30 to -20 | -20 to -10 | -10 to 0 | 0 to 10 | 10 to 20 | 20 to 30 | Past 30 (late) |
+|---|---|---|---|---|---|---|---|
+| No strikes | 25 / 22 | 14 / 12 | 12 / 9 | 15 / 9 | 22 / 16 | 34 / 38 | **52 / 75** |
+| One | 23 / 17 | 14 / 8 | 12 / 6 | 14 / 6 | 21 / 12 | 32 / 36 | **49 / 75** |
+| Two | 20 / 17 | 12 / 6 | 11 / 3 | 13 / 3 | 18 / 9 | 28 / 35 | **45 / 79** |
+
+Late fastballs are missed 23 to 34 points too often and on-time ones 3 to 10 too seldom. *Reading, not tested:* it fits your cause, since late swings are our slow ones. A smaller cost (4.70 to about 2.5) puts the late end at 56 to 61 % and on time at 7 to 13 %, but then high two-strike four-seamers go from 62 to 83 % missed, so 4b10g needs the heights refitted beside it.
+
+**The architect on the price of a fast bat:** H2 keeps it. 1.18 to 1.35 is MLB's between hitters (1.0 to 1.3) within the errors, and the pool we create has to look like MLB's. That one hitter who gains speed should pay far less (.2) is decided with the growth steps (527e), where the owner chooses.
