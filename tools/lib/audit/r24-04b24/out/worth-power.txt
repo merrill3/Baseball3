@@ -1,0 +1,2 @@
+none, ten points of rawPower, 114374 plate appearances: average +0.0063 (0.0006) | hits a ball hit +0.0137 (0.0008) | strikeouts +1.08 homers +0.73 % | runs a game +0.4400 (0.0253)
+m1, ten points of rawPower, 114131 plate appearances: average +0.0079 (0.0008) | hits a ball hit +0.0158 (0.0010) | strikeouts +1.07 homers +0.84 % | runs a game +0.5174 (0.0312)
