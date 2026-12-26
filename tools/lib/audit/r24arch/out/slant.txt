@@ -1,0 +1,66 @@
+pitches 1461868 1512576
+type: tie, SD side, SD height, axis (90 = up and down, less: high toward the arm side), SD along, across, past 2 and 3 SD along, across
+FF MLB 0.27 | 0.69 0.77 |  56 | 0.83 0.62 | 4.7 0.4 | 4.7 0.4 | tie by year 0.27 0.27 0.28
+FF Sim -0.00 | 0.73 0.75 |  91 | 0.75 0.73 | 4.9 0.4 | 4.9 0.4 
+SI MLB 0.30 | 0.73 0.70 |  41 | 0.82 0.60 | 4.7 0.4 | 4.7 0.4 | tie by year 0.28 0.30 0.31
+SI Sim -0.00 | 0.77 0.71 | 180 | 0.77 0.71 | 4.7 0.3 | 4.6 0.3 
+FC MLB 0.35 | 0.70 0.78 |  53 | 0.86 0.59 | 4.7 0.4 | 4.7 0.4 | tie by year 0.34 0.36 0.36
+FC Sim -0.00 | 0.72 0.75 |  92 | 0.75 0.72 | 4.7 0.3 | 4.9 0.5 
+SL MLB 0.47 | 0.71 0.83 |  54 | 0.95 0.56 | 4.7 0.5 | 4.7 0.4 | tie by year 0.47 0.46 0.47
+SL Sim -0.03 | 0.75 0.77 | 115 | 0.77 0.75 | 4.9 0.6 | 4.8 0.6 
+ST MLB 0.50 | 0.83 0.78 |  41 | 0.99 0.56 | 4.8 0.4 | 4.7 0.4 | tie by year 0.49 0.50 0.52
+ST Sim -0.02 | 0.88 0.70 | 177 | 0.88 0.70 | 4.9 0.7 | 4.8 0.8 
+CU MLB 0.54 | 0.77 0.93 |  55 | 1.07 0.57 | 4.8 0.5 | 4.8 0.4 | tie by year 0.54 0.54 0.54
+CU Sim -0.01 | 0.79 0.89 |  93 | 0.89 0.79 | 4.9 0.7 | 5.1 0.8 
+CH MLB 0.46 | 0.71 0.82 |  54 | 0.94 0.55 | 4.7 0.5 | 4.7 0.4 | tie by year 0.45 0.47 0.47
+CH Sim 0.04 | 0.76 0.81 |  75 | 0.82 0.76 | 4.9 0.6 | 4.8 0.7 
+FS MLB 0.49 | 0.71 0.88 |  57 | 0.99 0.56 | 4.8 0.5 | 4.7 0.5 | tie by year 0.51 0.49 0.46
+FS Sim 0.02 | 0.79 0.87 |  83 | 0.87 0.79 | 5.0 0.7 | 4.8 0.7 
+MLB by arm angle: tie / axis / SD along / across; and share
+FF -20-20: 0.29  31 0.81 0.58; 20-30: 0.31  42 0.81 0.59; 30-40: 0.32  51 0.84 0.60; 40-50: 0.27  59 0.85 0.62; 50-80: 0.20  70 0.86 0.62;
+SI -20-20: 0.27  23 0.82 0.56; 20-30: 0.32  35 0.83 0.59; 30-40: 0.34  41 0.83 0.58; 40-50: 0.29  51 0.82 0.60; 50-80: 0.24  66 0.85 0.61;
+SL -20-20: 0.43  26 0.95 0.54; 20-30: 0.54  42 0.94 0.51; 30-40: 0.53  50 0.96 0.53; 40-50: 0.46  59 0.95 0.54; 50-80: 0.38  69 0.98 0.55;
+CU -20-20: 0.58  29 1.12 0.52; 20-30: 0.54  37 0.97 0.52; 30-40: 0.57  48 1.05 0.54; 40-50: 0.58  55 1.08 0.53; 50-80: 0.49  66 1.14 0.56;
+CH -20-20: 0.44  30 0.86 0.50; 20-30: 0.51  42 0.92 0.52; 30-40: 0.51  52 0.96 0.54; 40-50: 0.46  60 0.96 0.54; 50-80: 0.35  72 1.01 0.55;
+tie by count group: 0-0 | 3-0,3-1,2-0 | 0-2,1-2 | full
+FF MLB 0.28 0.26 0.28 0.29
+FF Sim -0.00 -0.01 -0.00 -0.02
+SI MLB 0.33 0.34 0.23 0.33
+SI Sim 0.00 0.00 -0.02 0.01
+FC MLB 0.36 0.30 0.35 0.35
+FC Sim 0.00 0.03 -0.03 -0.05
+SL MLB 0.47 0.47 0.46 0.47
+SL Sim -0.00 -0.02 -0.10 0.00
+ST MLB 0.51 0.54 0.50 0.54
+ST Sim -0.00 -0.06 -0.07 0.00
+CU MLB 0.54 0.46 0.53 0.53
+CU Sim -0.00 -0.23 -0.04 -0.05
+CH MLB 0.48 0.44 0.45 0.46
+CH Sim 0.02 0.05 0.09 0.00
+mean height given side (slices of the side miss, ft: <-1.2,-1.2,-.8,-.4,0,.4,.8,>1.2), height ft
+FF MLB -0.45 -0.29 -0.18 -0.06 +0.06 +0.18 +0.30 +0.46
+FF Sim -0.02 +0.01 +0.01 -0.00 -0.00 +0.00 +0.01 -0.02
+SL MLB -0.81 -0.54 -0.33 -0.11 +0.11 +0.32 +0.53 +0.85
+SL Sim +0.12 +0.06 +0.00 -0.02 -0.02 -0.02 -0.01 +0.04
+CU MLB -0.99 -0.64 -0.40 -0.13 +0.14 +0.38 +0.65 +1.03
+CU Sim +0.17 +0.01 -0.02 -0.03 -0.02 -0.02 -0.02 +0.10
+CH MLB -0.79 -0.52 -0.31 -0.11 +0.10 +0.31 +0.53 +0.84
+CH Sim +0.08 -0.03 -0.04 -0.05 -0.04 +0.02 +0.10 +0.19
+two in a row, same type and batter: shared part of side, height, and of the slant (covariance): pair / own
+FF n 142838 side 0.134 height 0.132 slant 0.0163 of 0.1460 | n 169310 side -0.007 height -0.004 slant 0.0000 of -0.0004
+SI n 53080 side 0.162 height 0.152 slant 0.0270 of 0.1538 | n 53478 side -0.004 height -0.002 slant 0.0026 of -0.0007
+SL n 46020 side 0.113 height 0.086 slant 0.0211 of 0.2779 | n 46238 side -0.004 height -0.002 slant 0.0008 of -0.0157
+ST n 22897 side 0.113 height 0.088 slant 0.0296 of 0.3242 | n 22687 side 0.010 height -0.008 slant 0.0035 of -0.0154
+CU n 17746 side 0.092 height 0.052 slant 0.0177 of 0.3866 | n 18250 side -0.009 height -0.013 slant 0.0032 of -0.0093
+CH n 30770 side 0.101 height 0.060 slant 0.0145 of 0.2724 | n 29564 side 0.000 height -0.016 slant -0.0001 of 0.0243
+by pitcher (400+ of a type a year): SD of the tie, luck removed; and of the axis; tie to spread
+FF n 474 mean 0.27 true SD 0.106, 10th to 90th 0.13 to 0.41 | n 498 mean -0.00 true SD 0.007, 10th to 90th -0.05 to 0.04
+SL n 140 mean 0.46 true SD 0.108, 10th to 90th 0.30 to 0.60 | n 126 mean -0.03 true SD 0.000, 10th to 90th -0.08 to 0.02
+CU n 73 mean 0.55 true SD 0.104, 10th to 90th 0.42 to 0.67 | n 76 mean -0.02 true SD 0.009, 10th to 90th -0.07 to 0.04
+CH n 97 mean 0.44 true SD 0.110, 10th to 90th 0.29 to 0.57 | n 83 mean 0.04 true SD 0.010, 10th to 90th -0.02 to 0.10
+own movement and location inside one pitcher and type (MLB): side place with arm-side break, height with ivb; tie after taking them out
+FF -0.08 0.02, break and rise -0.00; after 0.28
+SI -0.04 0.09, break and rise 0.03; after 0.31
+SL -0.02 0.07, break and rise -0.08; after 0.47
+CU -0.00 0.14, break and rise -0.03; after 0.55
+CH -0.02 0.10, break and rise 0.03; after 0.47

@@ -28,3 +28,5 @@
 **Stop and write to the architect** if a cause stays unknown after one good look, or something fails three times. Build nothing.
 
 End with: a verdict in five lines, the tables, the lever as numbers, what isn't sure, and the prompt for the build. Then message the architect (session_01TDepaaN9sM23LKyEYRNoph).
+
+**Added Dec 26, after the start: questions 1, 2a, 2c and part of 2b are already read** (`r24arch/slant.py`, `out/slant.txt`; the tables stand in `gemini/slanted-misses.md`). The axis follows the arm angle (four-seamers 31 degrees under a slot of 20 to 70 over 50), it is the same in every count group, the spread across it is .55 to .62 ft for every type, and only the spread along it differs (.82 to 1.07). Tails are normal. Check them in one pass at most, then spend your time on questions 3 (walks), 4 and 5.
