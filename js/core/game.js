@@ -338,7 +338,7 @@
     if (a.swing) { ev.tm = a.timing; if (out.bat !== undefined) ev.bat = out.bat; }
     // Contact with a measured exit speed: every ball in play and every foul (from Session 33 also those fouled back or away).
     if (out.contact) { ev.ev = out.contact.ev; ev.la = out.contact.la; ev.sp = out.play && out.play.sp !== undefined ? out.play.sp : out.contact.sp; } // sp: where it was fielded; a foul's, off the bat
-    else if (out.ev !== undefined) ev.ev = out.ev; // a foul back or away: exit speed only (Session 33)
+    else if (out.ev !== undefined) { ev.ev = out.ev; if (out.la !== undefined) ev.la = out.la; } // a foul back or away: exit speed (Session 33) and launch angle (520), no direction
     if (out.fe) ev.fe = out.fe; // a foul fly dropped: the fielder's error, the batter still up (state.md 517)
     emit(g, ev);
     g.pitch = null;

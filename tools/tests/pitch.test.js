@@ -71,7 +71,7 @@ module.exports = function (t) {
   t.test('a change-up\'s speed gap (Session 34): it comes in that many mph under his fastball, and a bigger gap is missed more', () => {
     const whiff = (gap) => {
       const env = setup({ pit: { gaps: { CH: gap } } });
-      const rows = trial(env, { type: 'CH', x: 0.2, z: 2.3 }, 'cpu', 6000);
+      const rows = trial(env, { type: 'CH', x: 0.2, z: 2.3 }, 'cpu', 120000); // 6,000 left luck of .007 on a gap of .034 (520)
       return { speed: avg(rows.map((x) => x.p.speed)), whiff: rate(rows, (x) => x.r.r === 'S') };
     };
     const small = whiff(5), big = whiff(11);
