@@ -429,12 +429,12 @@ module.exports = function (t) {
     // Whole games with two rested arms and three tired ones: the log checks hold, tired arms come in, only once the bullpen is empty.
     let called = 0, asked = 0;
     const short = (n) => { const t = ratedPair(B3.rng.create('4e:' + n)); for (const s of [t.away, t.home]) { s.resting = s.bullpen.slice(2, 5); s.bullpen = s.bullpen.slice(0, 2); } return Object.assign(t, { type: 'regular', rng: B3.rng.create('4e game:' + n) }); };
-    for (let n = 0; n < 40; n++) {
+    for (let n = 0; n < 160; n++) { // 40 games with more than 10 failed one time in five by luck (521: 14.4 in 40, over 2,000 games)
       const x = B3.game.sim(short(n));
       assert.deepStrictEqual(check(x, B3).problems.concat(limitCheck(x, B3)), [], 'game ' + n);
       called += x.teams[0].called.length + x.teams[1].called.length;
     }
-    assert.ok(called > 10, 'tired arms called: ' + called);
+    assert.ok(called > 40, 'tired arms called: ' + called);
     // Your own calls: never changing means nobody is changed, and a tired arm is a legal answer only once the bullpen is empty.
     const mine = B3.game.create(short(0));
     B3.game.play(mine, [null, { change: (q) => { if (q.resting) asked++; return null; } }]);
