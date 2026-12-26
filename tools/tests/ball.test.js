@@ -177,7 +177,7 @@ module.exports = function (t) {
     // Fair by direction and by where it comes down: a pop-up straight up can drift back behind the plate
     // on its backspin, and lands foul (step 1.4).
     const env2 = setup();
-    for (const x of plays(env2, fair().filter((c) => env2.B3.ball.flight(c).fair))) {
+    for (const x of plays(env2, fair().filter((c) => env2.B3.ball.flight(Object.assign({}, c, { L: true })).fair))) {
       if (!x.p.caught) continue;
       const at = x.p.meta.catchAt;
       // Within 0.2 ft of the lines counts (Session 22: with the livelier ball a pop-up straight up was caught 0.3 inches behind
@@ -186,6 +186,30 @@ module.exports = function (t) {
       // back to a fair landing (80 degrees, 79 mph: 0.9 ft). Within 5 ft of the plate only; 0.2 ft still holds everywhere else.
       assert.ok((Math.abs(at[0]) - at[1]) / Math.SQRT2 <= (Math.hypot(at[0], at[1]) < 5 ? 1.5 : 0.2), 'a fair ball is caught in fair ground: ' + JSON.stringify(x.c) + ' at ' + JSON.stringify(at));
     }
+  });
+
+  // The foul-ground rule (owner's choice: the real foul rules; state.md 517). A ball that comes down short of first or third is judged by
+  // where the ball is, never the fielder: when it is first touched, or settles, or passes the base. Past the base, by where it lands.
+  t.test('fair or foul by where the ball is: touched or settled short of the bases, passing the base, or landing past it', () => {
+    const env = setup({}, 'fair or foul'), r = env.g.rng, list = [], n = {}, add = (k) => { n[k] = (n[k] || 0) + 1; };
+    for (let i = 0; i < 9000; i++) list.push({ ev: r.range(25, 108), la: r.range(-60, 45), sp: (r.chance(0.5) ? 1 : -1) * r.range(36, 60) });
+    const isIn = (q) => Math.abs(q[0]) <= q[1] + 0.17, past = (q) => (q[1] + Math.abs(q[0])) / Math.SQRT2 >= 90;
+    for (const x of plays(env, list)) {
+      if (x.p.caught || x.p.code === 'E' && !x.p.script.events.some((e) => e.e === 'field')) continue; // in the air: the test above
+      const f = env.B3.ball.flight(x.c, env.g.park), ev = x.p.script.events, say = JSON.stringify(x.c) + ' ' + (x.p.foul ? 'foul' : x.p.code);
+      if (f.hr || f.wall && (!f.land || f.wall.t < f.land.t)) { assert.ok(!x.p.foul, 'over or off the fence inside the line: ' + say); continue; } // fair where it reached the fence
+      const at = (t) => { let k = 0; while (k < f.pts.length - 1 && f.pts[k + 1][0] <= t + 1e-6) k++; return [f.pts[k][1], f.pts[k][2]]; };
+      const e = ev.find((q) => q.e === (x.p.foul ? 'foul' : 'field')), t = e ? e.t : Infinity;
+      if (!f.short && f.land && t >= f.land.t - 0.011) { // it came down past the bases, or behind the plate, before anyone had it
+        assert.ok(!!x.p.foul === !(f.land.y >= 0 && isIn([f.land.x, f.land.y])), 'past the base, by where it lands: ' + say); add(x.p.foul ? 'lands foul' : 'lands fair');
+      } else if (f.short && t >= f.decided - 0.011) { // untouched until it passed the base or stopped
+        assert.ok(!!x.p.foul === !f.fair, 'untouched, by where it passes the base or stops: ' + say);
+        add((f.stop && f.decided >= f.stop.t - 1e-6 && !past(at(f.decided)) ? 'settles ' : 'passes ') + (x.p.foul ? 'foul' : 'fair'));
+      } else { // first touched short of the base, or in the air
+        assert.ok(!!x.p.foul === !isIn(at(t)), 'touched, by where the ball is: ' + say + ' at ' + at(t)); add('touched ' + (x.p.foul ? 'foul' : 'fair') + (f.fair === !x.p.foul ? '' : ', against its roll'));
+      }
+    }
+    for (const k of ['lands foul', 'lands fair', 'passes foul', 'passes fair', 'settles foul', 'settles fair', 'touched foul', 'touched fair']) assert.ok(n[k] >= 5, k + ' is seen: ' + JSON.stringify(n));
   });
 
   t.test('Range (first step and route) turns more balls in play into outs', () => {

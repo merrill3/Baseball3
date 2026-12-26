@@ -1168,7 +1168,8 @@
       if (best) airMargin = best.margin;
       if (best && best.margin > -0.4) {
         const p = best.margin >= 0.35 ? 1 : logistic((best.margin - B.catchAt) / B.catchSd);
-        const missed = low ? hot(g, path, best.k, best.fd) : 0;
+        const missed = low ? hot(g, path, best.k, best.fd) : 0, bp = path.pts[best.k];
+        if (missed === 1 && p > 0.5 && !inFair(bp[1], bp[2])) return foul(bp[0]); // touched over foul ground
         if (missed === 1 && p > 0.5) return knocked(g, contact, D, off, S, path, best.fd, best.k);
         if (missed !== 2 && g.rng.chance(p)) return caughtBall(g, contact, path, D, off, S, best);
         penalty[best.fd.pos] = best.margin < 0 ? B.getUp : 0.3; // he dove or reached and missed
@@ -1178,10 +1179,12 @@
     const ground = !path.land || path.land.r < 110 || contact.la < 10;
     if (ground) {
       let stop = infieldStop(g, path, D);
+      const out = (s) => s && path.short && !(path.fair && s.t >= path.decided) && !inFair(s.p[0], s.p[1]); // touched over foul ground, and not already fair
+      if (out(stop)) return foul(Math.min(stop.t, path.decided));
       const missed = stop && !penalty[stop.fd.pos] ? hot(g, path, stop.k, stop.fd) : 0;
       if (missed === 1) return knocked(g, contact, D, off, S, path, stop.fd, stop.k);
       if (missed === 2) { const by = stop.fd.pos; penalty[by] = 1.5; stop = infieldStop(g, path, D, by); } // whoever is behind may have it
-      if (stop && path.short && !(stop.t >= path.decided) && !inFair(stop.p[0], stop.p[1])) return foul(path.decided); // touched over foul ground before it was decided
+      if (out(stop)) return foul(Math.min(stop.t, path.decided));
       if (stop && !penalty[stop.fd.pos]) return groundBall(g, contact, path, D, off, S, stop);
     }
     if (!path.fair) return foul(path.decided);

@@ -1,0 +1,1 @@
+104 one season dropped over { foul: 6, fair: 80 }
