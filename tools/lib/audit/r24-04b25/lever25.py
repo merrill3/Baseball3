@@ -33,3 +33,6 @@ sub('tune.js',"    onThrow: 0,","    onThrow: 0,\n    turf: 0,           // ft/s
 # 4. An air ball's first bounce on the outfield grass slides with the grass's own friction (grassFric; 0: bounceFric as elsewhere), so a flat liner keeps more of its speed than a steep one.
 sub('ball.js',"1 - B.bounceFric * (1 + B.bounceUp) * Math.abs(vh)","1 - (floor === B.grassOn && B.grassFric ? B.grassFric : B.bounceFric) * (1 + B.bounceUp) * Math.abs(vh)")
 sub('tune.js',"    onThrow: 0,","    onThrow: 0,\n    grassFric: 0,      // friction of an air ball's first bounce on the outfield grass (0: bounceFric)")
+# 5. A ball that touched the wall is live: nobody catches it after (520d's bug).
+sub('ball.js',"      if (p[0] > landT + 1e-9) break;\n      if (h > top) continue;","      if (p[0] > landT + 1e-9 || (B.wallLive && path.wall && p[0] > path.wall.t + 1e-9)) break;\n      if (h > top) continue;")
+sub('tune.js',"    onThrow: 0,","    onThrow: 0,\n    wallLive: 0,       // 1: a ball that touched the wall can't be caught any more")
