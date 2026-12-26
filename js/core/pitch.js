@@ -405,10 +405,11 @@
   // Where a swing that reaches the ball meets it: a share of the two radii together, + with the bat under. Its *where* error keeps its
   // place inside the reach, quantile for quantile, turned onto MLB's own miss (Savant's, square to the closing line): a bell round the
   // swing's usual miss, tighter for a better Launch rating. more: inches the bat passes farther over it; wider: x the bell's spread. Draws nothing.
-  // usual: the swing's usual miss, where `mean` is the middle of the draw that decided whether it reached the ball (they differ with SWING.pass).
+  // usual: the swing's usual miss, where `mean` is the middle of the draw that decided whether it reached the ball (they differ with SWING.pass;
+  // left out, they are the same).
   function place(w, pitch, off, mean, sd, reach, more, wider, usual) {
     const H = T().SWING.hit, L = B3.league, up = mean > 0, F = (v) => (up ? L.pnorm(-(v - mean) / sd) : L.pnorm((v - mean) / sd));
-    const a = F(-reach), b = F(reach), m = H.c1 * (usual + near(w, pitch, 'aim')) + more, s = H.s * wider * w.b.bat.launchK / T().BAT.launchK;
+    const a = F(-reach), b = F(reach), m = H.c1 * ((usual === undefined ? mean : usual) + near(w, pitch, 'aim')) + more, s = H.s * wider * w.b.bat.launchK / T().BAT.launchK;
     const A = L.pnorm((-H.R - m) / s), Z = L.pnorm((H.R - m) / s), q = Math.abs(b - a) < 1e-9 ? 0.5 : clamp((F(off) - a) / (b - a), 0, 1);
     let v = m + s * L.qnorm(clamp(A + q * (Z - A), 1e-9, 1 - 1e-9));
     const D = H.draw;
