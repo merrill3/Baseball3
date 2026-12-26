@@ -59,6 +59,7 @@
 ## Dropped
 - **"Built for the park"** as a core idea.
 - **"The long bet"** (contracts as signed forecasts).
+- **A pitch-lab readout** (reference the owner sent, Dec 26, 2026: a Tread Athletics video, "The Lamar Jackson Cutter Cue"): the ball with its seams and spin arrow, spin rate and tilt, beside a ride/side-movement plot of each throw against the pitcher's own arsenal. Fits the adjusting talk ("show the pitch itself, add the coach's opinion later"). Not designed or decided.
 
 ## Prototypes
 - `prototype-contract.md` (first written as `docs/design/proto/CONTRACT.md`, da95237) was written for Lab, Park and Plan as a contest of ideas. It is **replaced in spirit**: each tab overhaul writes its own prototype brief, keeping the contract's shared rules (where to build, the rough look, one sitting, the pillars, what each session delivers, how the owner judges). The scheduled build check was deleted (Dec 18). Nothing has been built.

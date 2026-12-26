@@ -17596,5 +17596,5 @@ New from MLB: **sharp pitchers aim farther off in every count** (8 % farther aga
 
 So he is too tight at the sides and too loose below and above. *MLB's own zone shrank in 2026, with challenges (0 to 1 in outside: 36, 29, 21 % by year).*
 **Next: 4b10c** (`docs/overhaul/r24/04b10c-eyes-and-umpire.md`): how high a pitch looks by type, then the umpire's edges, with A on. Then A, both of these and the 14 failing tests go through one port.
-**To the owner** (their choices, where MLB says otherwise): nibbling paying off with Command (MLB: no link either way) and sharp pitchers coming inside more (MLB: the opposite). Both are at 0 in A until they say.
+**To the owner** (their choices, where MLB says otherwise): nibbling paying off with Command (MLB: no link either way) and sharp pitchers coming inside more (MLB: the opposite). Both are at 0 in A. **Answered Dec 26: "Ok, got it" to dropping both, read as a yes** (the architect said so to the owner; the levers stay in the code, so either can come back).
 **For R2.5:** Command's worth fell from .32 to .22 runs; pitchers' walks spread 2.95 (MLB about 1.5). Read both again after 4b10c, since the walks' cause may be the spread's too.
