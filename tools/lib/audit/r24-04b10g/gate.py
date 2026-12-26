@@ -1,0 +1,6 @@
+# The direction gate, fastballs, two ways of holding places alike: (a) each arm's place mix over all directions given to MLB (fit.py of 4b10f, as the brief's numbers); (b) MLB's rate at the arm's own places in each direction.   gate.py NAME=REC,REC ..
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from both import *; M=mlb(); M=M[M.g==0]; mc=M.c.values+400*M.s.values; mb=dirb(M); F=lambda a:' '.join('%.0f'%v for v in a)
+for a in sys.argv[1:]:
+    n,x=a.split('='); O=ours(*x.split(',')); O=O[O.g==0]; oc=O.c.values+400*O.s.values; ob=dirb(O); sh=100*np.bincount(ob,minlength=9)/len(O); r=100*np.bincount(ob,O.miss.values,9)/np.bincount(ob,minlength=9); w=np.where(np.bincount(mc,minlength=1200)>=5,np.bincount(oc,minlength=1200)/np.maximum(np.bincount(mc,minlength=1200),1),0)[mc]
+    A_=100*np.bincount(mb,w*M.miss.values,9)/np.bincount(mb,w,9); N=np.zeros((9,1200)); K=N.copy(); np.add.at(N,(mb,mc),1); np.add.at(K,(mb,mc),M.miss.values); Q=np.zeros((9,1200)); np.add.at(Q,(ob,oc),1); Q=np.where(N>=5,Q,0); B_=100*(Q*K/np.maximum(N,1)).sum(1)/Q.sum(1); k=sh>=2
+    print(n,'share %.1f to'%sh.min(),F(sh),'| missed',F(r),'| (a) MLB',F(A_),'worst %.1f'%abs(r-A_)[k].max(),'| (b) MLB',F(B_),'worst %.1f'%abs(r-B_)[k].max(),'| less MLB (b)',' '.join('%+.1f'%v for v in r-B_))
