@@ -12,7 +12,8 @@
 //   B3.game.sim(opts)           create + play with the CPU on both sides
 //
 // Decisions (pending.kind, who answers, the answer):
-//   change  fielding side, before every pitch     null, or { pitcher: id } from pending.bullpen
+//   change  fielding side, before every pitch     null, or { pitcher: id } from pending.bullpen (or, once that is
+//                                                 empty, from pending.resting: the tired arms, if any)
 //   steal   batting side, before a pitch, only    null, or { runners: [base, ...] } from pending.runners
 //           when a runner can go                  (1 = the runner on first; he can go only if second is
 //                                                 open or its runner goes too)
@@ -81,7 +82,8 @@
   // role?, ratings?, arsenal?, tendencies?, sim?}} (bats R, L or S and throws R or L, both R if missing;
   // ratings, arsenal and tendencies as in B3.ratings; sim overrides the rating hooks),
   // lineup: [{ id, pos }] x 9 in batting order, pitcher: id (the starter), bullpen: [id], roles?: { id: role } (the day's
-  // bullpen roles, B3.staff, Session 39; else each player's own role) }.
+  // bullpen roles, B3.staff, Session 39; else each player's own role), resting?: [id] (R2.4 step 4e: the pitchers who should rest today, the least tired first; they can
+  // come in only once the bullpen is empty) }.
   function makeSide(t, label) {
     if (!t || typeof t !== 'object' || !t.players || !Array.isArray(t.lineup)) fail(label + ': a team needs players and a lineup');
     if (t.lineup.length !== 9) fail(label + ': the lineup needs 9 players');
@@ -102,11 +104,17 @@
       if (id === t.pitcher || has(pos, id) || has(seen, id)) fail(label + ': bullpen pitcher ' + id + ' is listed twice');
       seen[id] = true;
     }
+    const resting = Array.isArray(t.resting) ? t.resting.slice() : [];
+    for (const id of resting) {
+      checkPitcher(t.players, id, label);
+      if (id === t.pitcher || has(pos, id) || has(seen, id)) fail(label + ': resting pitcher ' + id + ' is listed twice');
+      seen[id] = true;
+    }
     const live = {};
     live[t.pitcher] = newLive();
     // The physics inputs (rating hooks) for everyone who can play: the lineup and the staff.
     const inp = {};
-    for (const id of lineup.concat([t.pitcher], bullpen)) {
+    for (const id of lineup.concat([t.pitcher], bullpen, resting)) {
       checkHands(t.players[id], id, label);
       inp[id] = B3.ratings.inputs(t.players[id]);
     }
@@ -116,6 +124,7 @@
       lineup: lineup, pos: pos, byPos: byPos,
       spot: 0, // index in lineup of the batter due up
       pitcher: t.pitcher, used: [t.pitcher], bullpen: bullpen, roles: t.roles || null,
+      resting: resting, called: [], // the tired arms left, and those called in (step 4e)
       live: live, // per pitcher this game: { pitches, outs, runs, bf, seen: { batter id: times faced } }, for in-game choices
       inp: inp // per player: B3.ratings.inputs (bats, throws, bat, pit, fld, run)
     };
@@ -189,6 +198,7 @@
   function askChange(g) {
     const f = fld(g);
     g.pending = { kind: 'change', side: 1 - g.half, pitcher: f.pitcher, bullpen: f.bullpen.slice() };
+    if (!f.bullpen.length && f.resting.length) g.pending.resting = f.resting.slice(); // the bullpen is empty: the tired arms (step 4e)
   }
 
   function stealOptions(g) {
@@ -231,7 +241,7 @@
         if (a !== null && a !== undefined) {
           if (!isObj(a)) fail('change: answer null or { pitcher: id }');
           if (a.pitcher !== undefined && a.pitcher !== null) {
-            if (d.bullpen.indexOf(a.pitcher) < 0) fail('change: ' + a.pitcher + ' is not an available reliever');
+            if (d.bullpen.indexOf(a.pitcher) < 0 && !(d.resting && d.resting.indexOf(a.pitcher) >= 0)) fail('change: ' + a.pitcher + ' is not an available reliever');
             id = a.pitcher;
           }
         }
@@ -306,7 +316,8 @@
 
   function bringIn(g, id) {
     const f = fld(g);
-    f.bullpen.splice(f.bullpen.indexOf(id), 1);
+    if (f.bullpen.indexOf(id) >= 0) f.bullpen.splice(f.bullpen.indexOf(id), 1);
+    else { f.resting.splice(f.resting.indexOf(id), 1); f.called.push(id); }
     emit(g, { e: 'sub', side: 1 - g.half, out: f.pitcher, in: id });
     f.pitcher = id;
     f.used.push(id);
