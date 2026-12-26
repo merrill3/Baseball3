@@ -16701,3 +16701,21 @@ The owner: "look into the contact rating, keep going". Tools in `r24arch/`: `con
 5. **Also new:** covering fastballs off the plate is partly its own skill in MLB (it goes with fastballs in the zone at .74, ours .97), and MLB's hitters differ more off the plate and less in the zone. 
 6. **Flies fall too rarely for hits:** 25 to 50 degrees, .224 (MLB .260); liners .645 in both; grounders .262 (.272). Flies are most of the low average. *515's reading that MLB's own balls get MLB's hits from our fielders stands, so it is our flies: 95+ mph 38 % (MLB 41).*
 **Where they go:** 3 and 6 on contact's leftovers (516a point 4), after the review; 5 with 4b10.
+
+### 517e. Gemini's answer on contact, checked on MLB (Dec 26, 2026)
+Asked in `docs/overhaul/r24/gemini/contact.md`. It made predictions with numbers; `r24arch/contactgem.py` and `highheat.py` read them (MLB 2024 to 2026, out: `contactgem.txt`), and the fix was tried on a copy of the engine.
+
+| Its claim | Prediction | MLB | |
+|---|---|---|---|
+| Fouls chopped or popped up don't change with contact skill; level ones do | -0.5 to +0.2; +1.0 to +1.6 | **+0.16; +1.02** (5 points fewer misses) | **right** (ours +1.77; +0.44: the wrong way round) |
+| Saved swings come on the hardest pitches, which hides harder contact on easy ones | easy fastballs +0.2 to +0.6 mph | -0.17 (.15) | **wrong** |
+| Better contact hitters swing shorter and flatter | 0.25 to 0.45 ft shorter; tilt 1.5 to 3 degrees flatter | -0.01 ft; 1.2 degrees flatter | length wrong; tilt half right, a small part of it |
+| Fastballs above the zone are a skill of their own | none given | true spread **13.8 points, ours 5.9**; it goes with fastballs in the zone at .60 | **right, and large** |
+| Swing tilt is what makes it | none given | tilt +0.9 points an SD; **bat speed +5.1**, attack angle +2.7 | mostly wrong: fast bats miss high heat |
+| How far outside hitters chase explains the rest | none given | the same with place held (.62, .63) | wrong |
+
+1. **The cause in 517d (point 4) is confirmed by a trial.** Let the bell's width follow Contact to a power k: saved misses put in play go 56 %, 64, 70 and 87 at k 0, .5, 1 and 2 (MLB 77, so k near 1.4).
+2. 🚩 **Alone it overpays:** ten points of Contact would then add about .011 to the average (.006 now), .4 mph and 2 to 4 more hits per 1,000 balls hit, where MLB's better contact hitters get fewer. **To try first in the leftovers step:** draw in only the edge of the bell (what becomes a glanced foul), and leave the middle alone. *Not tried. Never by tying Contact harder against power (495j).*
+3. **Level fouls: ours 10 of 100 swings, MLB 19;** glanced or steep ones 30, MLB 20. The hard level ones are about right (6.8 and 7.5), so the soft level ones are missing: 510c's open end about soft low fouls, now with its size.
+4. **High heat goes to 4b20b** (swings by height), with bat speed as its first lever: a cost of a fast bat that MLB has and ours shows too weakly.
+5. *Not checked:* its papers and links; its remark that our 80 ms limit for a miss is far too wide.
