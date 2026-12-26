@@ -17074,3 +17074,85 @@ The gates left no room: level fouls and triples sit on their edges. Where it sta
 4. 🚩 **Found while writing the next brief** (`r24arch/doubleskind.py`): **doubles agree in total (1.596, MLB 1.578) and not by kind.** Low liners (0 to 20 degrees) give .088 a team-game too many, flies (20 to 60) .069 too few. Mending hard flies alone would push the total over its gate. *This is the third time a right total hid two faults (4b3's counts, 515's wall).* So 4b25 owns both, and is judged by kind.
 5. **Item 4 of the brief wasn't done;** changeups 1.9 mph too hard, sinkers 2.8 degrees too high, four-seamers met farthest out 3 mph soft. They wait for 7c's whole-league check, after movement changes them again.
 6. **Next:** `04b25-deep-flies.md` (521). Its first part puts 4b24 into the game.
+
+## 521. Hard flies that stay in fall for hits, and doubles are right by launch and by side; by exit speed three rows stay out, and the balls we hit are most of the soft one
+*4b25, Dec 26, 2026; a cloud session on `claude/r24-04b25-1`; for the architect. Part 1 put 4b24 into `js/`; part 2 changed nothing there and ends in a patch. MLB is 2024 to 2026. "Today" is `js/` after part 1, on seasons 104 to 107; arm `a6` was judged once, on 345 to 348.*
+
+### 1. Verdict
+**`a6` holds every gate but two:** doubles by exit speed (3 of 7 rows out), and flies at 35 to 50 degrees, a hair short.
+
+| | Gate | Today | **`a6`, judged** |
+|---|---|---|---|
+| Hard flies that stay in: hits a ball | .085 to .105 | .067 to .068 | **.089 to .091** *(two readers)* |
+| ... at 35 to 50 degrees | half of MLB's .0271 | .0025 | **.0110: out by .0026** (half of MLB's without Boston and Denver is .0116) |
+| Doubles; triples a team-game | 1.516 to 1.642; .1225 to .1513 | 1.567; .149 | **1.565; .143** |
+| Homers; hits on grounders | 1.104 to 1.185; .2633 to .2741 | 1.152; .2652 | **1.119; .2662** |
+| Whole curves (104 to 106) | 2.1 x; 13 of 66 over 4 x | 2.2 x; 13 | **2.0 x; 12** |
+| MLB's own balls: homers, doubles for 100 | MLB 4.57, 6.31 | 4.68, 6.05 | **4.68, 6.19** *(arm `a5`)* |
+| ... hard flies that stay in; catch cells within 3 points | MLB .108; 32 of 36 | .079; 32 | **.097; 32** *(`a5`)* |
+| Game time | within 5 % | | **+2.8 %** |
+
+`a5` is `a6` but for one number at the wall (`legs.wall`), which I tossed only on hard flies: they gain .003 more.
+
+**Doubles by kind, a team-game, off MLB's** (limit .025; bold: out)
+
+| Launch | -90 to 0 | 0 | 10 | 15 | 20 | 25 | 30 | 40 to 60 |
+|---|---|---|---|---|---|---|---|---|
+| Today | -.007 | +.009 | -.005 | **+.036** | -.004 | -.013 | -.011 | -.012 |
+| `a6` | -.021 | -.007 | -.016 | +.017 | +.007 | +.005 | +.011 | -.006 |
+
+| Side (pull +) | -50 to -30 | -30 | -15 | 0 | 15 | 30 to 50 |
+|---|---|---|---|---|---|---|
+| Today | .000 | -.018 | -.006 | **+.044** | -.003 | -.025 |
+| `a6` | +.018 | -.017 | -.020 | +.011 | -.001 | -.001 |
+
+| Exit speed | under 70 | 70 | 80 | 90 | 95 | 100 | 105 and up |
+|---|---|---|---|---|---|---|---|
+| Today | -.007 | **+.030** | **+.029** | +.001 | -.005 | **-.048** | -.012 |
+| `a6` | -.006 | **+.036** | +.018 | +.005 | +.007 | **-.047** | **-.026** |
+
+🚩 **A fault in the measure, mended first.** Savant gives launch in whole degrees; ours has decimals. So `doubleskind.py` and `deepflies.py` set MLB's 14.5 to 19.5 beside our 15 to 20. All numbers here have ours rounded (`doubleskind25.py`, `deepflies25.py`; your files are untouched). *Your briefs' ".061" and the kinds in 520a are read the old way. It matters: arm `a4` read .079 on hard flies the old way and .086 the right way.*
+
+### 2. The causes, each found on MLB's own balls
+1. **Our outfielders were too sure.** With .3 to .5 s to spare MLB's catch 92 of 100, ours 98; at the wall with .5 to .75 s, 84 against 97. Lever `BALL.miss`; `legs.wall` .50 to .56 s for balls reached just in time.
+2. **Doubles given on the throw.** A batter who took second because the throw went home got a double. The scoring rule says single, and so do MLB's numbers: soft liners with a runner on first were doubles 7.7 in 100, MLB 3.9.
+3. **Center fielders start about .1 s sooner than the corners,** in each of the three years. 515 had one first step for all three (`POS`).
+4. **A rolling ball slowed at one rate whatever its speed** (508's 17, "fitted, no published figure"). The air was missing. At the lines soft balls died 45 to 60 ft short of where MLB's are picked up, and hard ones ran about 25 ft too far. Lever `BALL.turf`, past the infield only.
+5. **The first bounce ignored how flat the ball lands.** On grass it always ended at its floor (.68). Now the grass has its own friction (`grassFric` .7, floor .55): flat liners keep more, steep ones less.
+6. `dareBat3` .35 to .40, because the longer roll gives more triples.
+
+**No wind was needed:** over 24 degrees our carry already varies as MLB's does (11 to 12 ft).
+
+### 3. What stays out, and why
+- **70 to 80 mph (+.036):** on the fit seasons .028 of .034 was which balls our hitters hit (`speedrows.py`). Contact is closed.
+- **100 mph and up:** MLB's own liners at 100 to 105, tossed, come out nearly right (23.3 doubles for 100, MLB 23.8; arm before `a5`). Most of what is left is on low balls, 0 to 15 degrees, near the lines. *Part of that is how direction is measured: MLB plots a ball where it is fielded. I couldn't separate the two.*
+- **35 to 50 degrees:** Boston alone gives .120. Tall walls and odd corners are 12c's; without Boston and Denver MLB's hard flies are .1045 (all parks .1136).
+- **Parks:** ours still differ by .006, MLB's by .047. Also 12c's.
+- **Corner triples in left** are nearly none (tossed .04 for 100 liners, MLB .59), and in right about a quarter short.
+
+### 4. What failed
+- **`a3`** (first steps alone): I expected fewer doubles and triples. Nothing moved, because the league's center fielders already start a little sooner.
+- **`a4`** (`grassOn` .60 for all): right in total, but 10 to 15 degrees fell .043 short once launch was read properly.
+- **Spreading the launch by 1.2 degrees:** hardly moves doubles.
+
+### 5. For the port
+`tools/lib/audit/r24-04b25/port.diff` (`ball.js`, `tune.js`), cut from this commit's `js/`, with `a6`'s numbers. **It plays season 104 pitch for pitch as `a6`** (both 3a5fe18e). With it in, `gametest.js 1000 7` passes (checksum 4cc50995) and **1 of 368 tests fails:** the flight test compares 400 recorded balls, and they stop elsewhere now (264) or roll to the wall at another time (29). Not one landing, homer or fair call differs (`fixture.js`). *The port should record the stops and wall times again, and keep the rest as it is.*
+
+### 6. Part 1: 4b24 is in `js/`
+- Season 104 is `m1`'s pitch for pitch without 4e's managers, and the same as lever and managers together with them.
+- **Two tests got more tries, with no limit loosened:** the changeup's gap 120,000 pitches (was 6,000; still .03); 4e's tired arms 160 games and more than 40 calls (was 40 and 10). The second gave 9 on the old size; over 2,000 games the rate is 14.4 for 40, before the patch 16.0.
+
+### 7. Claude's defaults
+- 🚩 **I judged `a6` knowing the exit-speed gate would fail,** and told you before.
+- 🚩 **Launch is rounded in our reading,** which changes how the gates are read.
+- `turf` works past the infield only, so grounders' hits stay as 508 set them.
+- The two samples: fitted on 104 to 111, tossed on 348,776 of MLB's balls (Denver out).
+
+### 8. What isn't verified
+- `a6` itself on all of MLB's balls (`a5` was), and today on 345 to 348.
+- The ratings' worth and the parks' run effects with the patch in. Range should be worth a little less, as sure catches are no longer certain (*a guess*).
+- The first steps are fitted on average players, then moved to the league's.
+
+**Checks, on `js/` as pushed:** `test.js --jobs` all tests passed (368), `gametest.js 1000 7` all checks passed (30caa821), `boot-check.js` passed. 🚩 **`seasontest.js` fails, on its 90 s cap only.** This machine is slow and uneven: 91.6 s after part 1 and 90.3 s before it early in the session; 114.6 and 121.9 s after and 103.5 s before at the end. Every other line of it is fine. *Please run it on yours; I left the cap alone. This step's patch adds about 3 %.* The owner has nothing new to try from part 2. From part 1, hitters' Contact now also decides how near the bat's edge a ball is met, and swinging harder than usual pays less.
+
+**Next, once you have ruled: the port of 4b25.** Prompt: "Read `CLAUDE.md`, `docs/overhaul/r24/map.md`, `state.md` 520a, 521 and the architect's ruling under it. Work on a new branch from the architect's; you are the only session changing `js/`. Apply `tools/lib/audit/r24-04b25/port.diff`. Prove it pitch for pitch on season 104 against `r24-04b25/arms/a6.json` (`lever25.py` on a copy of the same `js/`, `run1.sh`). Then measure the parks' run effects and the ratings' worth again, Range first, and read `doubleskind25.py`, `deepflies25.py`, `totals24.py` and `whole.py --where` on 104 to 106. Mend the tests that move, each with its reason; skip none. Change no numbers. Run all four checks. Push only to your branch and report as the next number."

@@ -1,0 +1,6 @@
+# How much of MLB's hits on hard flies that stay in (95+ mph, 25 to 50 degrees, whole degrees) single parks give; ours beside (state.md 521).   python3 -I walls25.py DIR ..
+import pandas as pd,numpy as np,glob,sys; C='events launch_speed launch_angle inplay bunt home_team'.split()
+def load(ps): d=pd.concat([pd.read_csv(p,sep='\t',usecols=C,low_memory=False) for p in ps]); d=d[(d.inplay==1)&(d.bunt!=1)&d.launch_speed.notna()].copy(); d['la']=np.floor(d.launch_angle.astype(float)+.5); d=d[(d.launch_speed>=95)&d.la.between(25,49)&(d.events!='home_run')]; d['h']=d.events.isin(['single','double','triple']); return d
+M=load([p for y in(2024,2025,2026) for p in glob.glob('/root/b3-audit/ruled/pitches-%d-*'%y)]); O=load([p for x in sys.argv[1:] for p in glob.glob(x+'/pitches-*')])
+for n,f in(('25 to 50',lambda d:d),('35 to 50',lambda d:d[d.la>=35])):
+    m,o=f(M),f(O); g=m.groupby('home_team').h.mean().sort_values(); print(n,'| MLB all %.4f, without Boston and Denver %.4f, middle park %.4f | ours %.4f, middle park %.4f'%(m.h.mean(),m[~m.home_team.isin(['BOS','COL'])].h.mean(),g.median(),o.h.mean(),o.groupby('home_team').h.mean().median())); print('    highest',g.tail(6).round(3).to_dict(),'lowest',g.head(4).round(3).to_dict())
