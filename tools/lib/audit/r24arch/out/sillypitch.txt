@@ -1,0 +1,9 @@
+tactic: strikes until two strikes, then never              games 1600 wins  81.8  runs 4.15 against 4.10  own avg 0.235 HR 1.13 BB 2.89 K 8.55
+tactic: down the middle, every pitch                       games 1600 wins  78.8  runs 4.16 against 4.13  own avg 0.233 HR 1.14 BB 2.87 K 8.57
+tactic: high strikes, every pitch                          games 1600 wins  76.4  runs 4.11 against 4.30  own avg 0.232 HR 1.13 BB 2.84 K 8.51
+ordinary club (control)                                    games 1600 wins  75.1  runs 4.11 against 4.22  own avg 0.234 HR 1.10 BB 2.77 K 8.47
+tactic: one breaking or slow pitch, every pitch            games 1600 wins  72.4  runs 4.13 against 4.55  own avg 0.234 HR 1.12 BB 2.91 K 8.52
+tactic: one fastball, every pitch                          games 1600 wins  70.5  runs 4.05 against 4.53  own avg 0.230 HR 1.14 BB 2.84 K 8.63
+tactic: swing at everything                                games 1600 wins  46.4  runs 2.57 against 4.32  own avg 0.216 HR 0.93 BB 0.00 K 9.95
+tactic: low and away corner, every pitch                   games 1600 wins  22.1  runs 4.16 against 10.59  own avg 0.234 HR 1.17 BB 2.84 K 8.45
+tactic: just off the low and away corner, every pitch      games 1600 wins   0.3  runs 4.11 against 49.11  own avg 0.235 HR 1.14 BB 2.88 K 8.30

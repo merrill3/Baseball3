@@ -16880,3 +16880,23 @@ Twenty lines: `out/real-or-fake.md`. The key: `out/real-or-fake-key.md`; don't o
 
 6. **The big test's rehearsal fails** (9 of 24 gates, 64 of 261 guards). Expected before steps 4c to 12; its worst gate is point 2's.
 7. **Two sessions now:** 4e ships (519); contact's leftovers are measured on a copy beside it (4b24, `04b24-leftovers.md`, 520). Then 4b25, then one port for both.
+
+### 518b. Computer clubs react to what no MLB club does (owner's choice), and silly pitching plans tried (Dec 26, 2026)
+**The owner's "Yup!"** to: should computer teams react when someone does something no MLB team would do? And: "Lets consider what other scenarios are possible as well." It widens their earlier "A" (hitters catch on only past MLB's range) to the whole game.
+**Pitching plans, which 518 didn't try** (`r24arch/sillypitch.js`, 1,600 games each against league 501, good to about 2 wins; out: `sillypitch.txt`):
+
+| Every pitch | Wins (an ordinary club 75.1) | Runs against (4.22) |
+|---|---|---|
+| Strikes until two strikes, then none | 81.8 | 4.10 |
+| 🚩 **Aimed down the middle** | **78.8** | **4.13** |
+| High strikes | 76.4 | 4.30 |
+| One breaking or slow pitch | 72.4 | 4.55 |
+| One fastball | 70.5 | 4.53 |
+| Low and away corner | 22.1 | 10.59 |
+| *Hitters:* swing at everything | 46.4 | |
+
+- **Aiming down the middle costs nothing.** Aim isn't where it lands (Command scatters it), so part of that may be true to life; but our hitters never come to expect it. It goes with 518's weak 3-0 swings: *hitters who know what is coming don't do enough with it.* Owner: 10b.
+- **Throwing one pitch costs only .3 runs a game.** 10b's catching-on has that to raise.
+- The first row is close to what good pitchers do; no hole.
+**Claude's defaults for the reaction** (`docs/gameplay/decisions.md`): one rule for every habit, not a list of special cases; it starts only past MLB's range, grows with the distance, takes time to be noticed, fades when the habit stops, and is always a real baseball move that costs the other side something, never a hidden penalty.
+**Where:** pitches, places and takes in 10b; runners who always go in a step of their own, 10d; clubs, trades and rosters with the computer clubs after R.
