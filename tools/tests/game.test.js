@@ -161,6 +161,28 @@ module.exports = function (t) {
     assert.strictEqual(pas(g, 2, 0)[2].rbi, 0, 'no RBI on an error');
   });
 
+  t.test('a foul fly dropped (state.md 517): a foul in the count, an error in the box score, and every total still adds up', () => {
+    const B3 = loadCore();
+    B3.tune.ERR.fly = 0.9; // hundreds of times too many drops, so they are seen in every kind of count
+    let n = 0, two = 0;
+    for (let k = 0; k < 30; k++) {
+      const g = B3.game.sim(Object.assign(pair(), { type: 'regular', rng: B3.rng.create('foul drops ' + k) })), c = check(g, B3), box = B3.box.build(g);
+      assert.deepStrictEqual(c.problems, []);
+      const drops = g.log.filter((e) => e.fe);
+      n += drops.length;
+      for (const e of drops) {
+        const next = g.log.slice(g.log.indexOf(e) + 1).find((q) => q.e === 'pitch');
+        const [b, s] = e.c.split('-').map(Number);
+        if (next && next.b === e.b && next.i === e.i) { assert.strictEqual(next.c, b + '-' + Math.min(2, s + 1), 'a strike unless there are two'); if (s === 2) two++; }
+        else assert.ok(g.log.slice(g.log.indexOf(e)).some((q) => q.e === 'cs'), 'the batter is still up');
+      }
+      const said = B3.box.plays(g).filter((x) => /foul fly is dropped, an error by the /.test(x)).length;
+      assert.strictEqual(said, drops.length, 'the play by play says it');
+      assert.ok(box.teams[0].E + box.teams[1].E >= drops.length);
+    }
+    assert.ok(n > 20 && two > 5, 'seen: ' + n + ', with two strikes ' + two);
+  });
+
   t.test('earned runs: unearned once the inning would have ended without the errors (Session 64, rule 9.16)', () => {
     const err = (g) => ({ code: 'E', bb: 'ground', fielder: 'SS', caught: false, batter: 1, runners: up(1)(g) });
     const hr = (g) => ({ code: 'HR', bb: 'fly', fielder: 'LF', caught: false, batter: 4, runners: up(4)(g) });

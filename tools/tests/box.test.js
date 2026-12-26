@@ -26,7 +26,7 @@ function checkBox(B3, g) {
     want(t.H === hits && sum(t.batting, 'H') === hits && sum(opp.pitching, 'H') === hits, side + ': hits');
     want(opp.E === pas.filter((e) => e.h === side && (e.res === 'E' || e.err)).length +
       g.log.filter((e) => e.e === 'poe' && e.h === side).length + pas.filter((e) => e.h === side && e.res === 'CI').length +
-      g.log.filter((e) => e.e === 'sbe' && e.h === side).length, side + ': errors'); // R2.3r2: and advance-only errors; R2.3r3: and pickoff-throw errors; R2.3r6: and catcher's interference and steal throws (E-2)
+      g.log.filter((e) => (e.e === 'sbe' || e.fe) && e.h === side).length, side + ': errors'); // R2.3r2: and advance-only errors; R2.3r3: and pickoff-throw errors; R2.3r6: and catcher's interference and steal throws (E-2)
     // Outs as innings pitched: the other team's pitchers got every out this team made.
     const outsMade = halves.filter((e) => e.h === side).reduce((a, e) => a + e.outs, 0);
     want(sum(opp.pitching, 'outs') === outsMade, side + ': pitchers\' outs ' + sum(opp.pitching, 'outs') + ' vs outs made ' + outsMade);

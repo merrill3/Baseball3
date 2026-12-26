@@ -687,6 +687,10 @@
     // A dropped routine fly is an error: the batter reaches, runners move up.
     if (!hard && g.rng.chance(E.fly * fd.hands)) {
       S.event(tc, 'error', { pos: fd.pos });
+      if (!inFair(at[0], at[1])) { // over foul ground: a foul, the batter still up, and an error to the fielder (state.md 517)
+        S.ballAt(tc + 1, at, 1);
+        return foulPlay(S, off, tc, { err: fd.pos });
+      }
       return droppedBall(g, c, path, D, off, S, fd, tc, at, bb);
     }
     S.event(tc, 'catch', best.margin < 0 ? { pos: fd.pos, dive: true } : { pos: fd.pos });
@@ -1139,13 +1143,17 @@
     return play;
   }
   function spread(g) { return Math.max(-2.5, Math.min(2.5, g.rng.normal(0, 1))); }
+  // A foul at t: the ball is dead and the runners go back. extra: { err: the fielder who dropped it }.
+  function foulPlay(S, off, t, extra) {
+    S.event(t, 'foul');
+    for (let i = 0; i < 3; i++) if (off.runners[i]) S.runner(off.runners[i], pathPt(i + 1, off.runners[i].s0));
+    return Object.assign({ foul: true }, extra);
+  }
   function playOut(g, contact, D, off, path, S) {
     const B = T().BALL;
     const foul = (t) => {
       S.flight(path, t === null ? Infinity : t);
-      S.event(t === null ? 0 : t, 'foul');
-      for (let i = 0; i < 3; i++) if (off.runners[i]) S.runner(off.runners[i], pathPt(i + 1, off.runners[i].s0));
-      return { foul: true };
+      return foulPlay(S, off, t === null ? 0 : t);
     };
     if (!path.fair && !path.short) {
       // A foul: caught in foul ground for an out, or dead.

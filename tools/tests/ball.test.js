@@ -188,6 +188,20 @@ module.exports = function (t) {
     }
   });
 
+  t.test('a foul fly dropped is a foul and an error, the batter still up and the runners back (state.md 517)', () => {
+    const env = setup({ bases: ['AWY-SS', null, 'AWY-2B'], tune: (B3) => { B3.tune.ERR.fly = 9; } }, 'dropped foul'), r = env.g.rng, list = []; // every routine fly is dropped
+    for (let i = 0; i < 2500; i++) list.push({ ev: r.range(55, 95), la: r.range(15, 80), sp: (r.chance(0.5) ? 1 : -1) * r.range(30, 120) });
+    let foul = 0, fair = 0;
+    for (const x of plays(env, list)) {
+      const e = x.p.script.events.find((q) => q.e === 'error');
+      if (!e || x.p.script.events.some((q) => q.e === 'field' && q.t <= e.t && q.pos !== e.pos)) { assert.ok(!x.p.err || !x.p.foul, 'an error with no drop'); continue; }
+      const b = x.p.script.ball.find((q) => q[0] >= e.t - 0.006), out = Math.abs(b[1]) > b[2] + 0.17;
+      if (x.p.foul) { foul++; assert.ok(out && x.p.err === e.pos && x.p.batter === undefined, 'dropped over foul ground: ' + JSON.stringify(b)); assert.ok(x.p.script.runners.length === 2 && x.p.script.runners.every((q) => q.end === null), 'the runners stay'); }
+      else if (x.p.code === 'E') { fair++; assert.ok(!out, 'an error that puts the batter on is over fair ground: ' + JSON.stringify(b)); }
+    }
+    assert.ok(foul > 100 && fair > 100, 'both are seen: ' + foul + ', ' + fair);
+  });
+
   // The foul-ground rule (owner's choice: the real foul rules; state.md 517). A ball that comes down short of first or third is judged by
   // where the ball is, never the fielder: when it is first touched, or settles, or passes the base. Past the base, by where it lands.
   t.test('fair or foul by where the ball is: touched or settled short of the bases, passing the base, or landing past it', () => {
