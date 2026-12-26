@@ -440,16 +440,25 @@
     // swing slowed a lot is slowed more still (the tail). dv: mph over his usual; some hitters' own swings differ more (steady: hidden, from the id).
     const W = S.slow, i = pitch.type === 'FF' || pitch.type === 'SI' || pitch.type === 'FC' ? 0 : 1;
     const soft = (x) => W.soft * (x / W.soft > 30 ? x / W.soft : Math.log(1 + Math.exp(x / W.soft)));
-    const lost = W.late[i] * soft(tm - W.from[i]) + W.early * soft(W.back - tm + W.from[i]) +
+    // R2.4 step 4b10g: early, back and up may be [fastballs, slow pitches]; a bat far ahead of a slow pitch is slower in MLB.
+    const K = (v) => (typeof v === 'number' ? v : v[i]);
+    const lost = W.late[i] * soft(tm - W.from[i]) + K(W.early) * soft(K(W.back) - tm + W.from[i]) +
       W.reach * Math.pow(Math.max(0, B3.data.zoneEdge(pitch.x, pitch.z) + W.near), W.pow) + (two ? W.two : 0);
-    const y = S.batSd * z - lost, dv = Math.exp(W.own * (hitter.steady || 0)) * (W.up + y - W.tail * Math.pow(Math.max(0, -y - W.tip), W.bend));
+    const over = (y) => Math.exp(W.own * (hitter.steady || 0)) * (K(W.up) + y - W.tail * Math.pow(Math.max(0, -y - W.tip), W.bend));
+    const dv = over(S.batSd * z - lost);
     const bat = hitter.batSpeed + dv;
     // R2.4 step 4b10d (SWING.pass, off without it), [fastballs, slow pitches]: once his timing decides more of the misses (SWING.mistime), what
     // decides the rest is `share` of the *where* error's middle, moved `mid` inches up, and a spread that differs more from place to place and
     // hitter to hitter (its size against the group's usual `sd`, to the power 1 + wider). Step 4b10f, P.own: the hitter's part (e.own) to this
     // power instead.
     const P = S.pass, kind = i === 0 ? 0 : pitch.type === 'CH' || pitch.type === 'FS' ? 2 : 1, mean = P ? P.mid[i] + P.share[i] * e.mean : e.mean;
-    const wide = e.sd * short * Math.max(0.5, 1 + S.effort * z) * (P ? Math.pow(e.sd / P.sd[kind], P.wider) * (P.own === undefined ? 1 : Math.pow(e.own, P.own - 1 - P.wider)) : 1), off = r.normal(mean, wide);
+    // Step 4b10g: P.wider may be [fastballs, slow pitches]; P.strikes are the fastballs' own shares with no, one and two strikes, in place of
+    // SWING.noStrike to twoStrike. SWING.push (off without it), in place of SWING.effort: a harder swing misses more, up to `top` mph over the
+    // hitter's usual, where MLB's curve goes flat: `wide`, the share of the spread added a mph on slow pitches, `late`, of what mistiming costs
+    // on fastballs. MLB's price was read at the same place and strikes, so `push` leaves out what reaching and two strikes cost his speed.
+    const U = S.push, push = U ? Math.min(U.top, over(S.batSd * z - W.late[i] * soft(tm - W.from[i]) - K(W.early) * soft(K(W.back) - tm + W.from[i]))) : 0;
+    const wider = P ? K(P.wider) : 0, mine = P && P.strikes && i === 0 ? P.strikes[two ? 2 : g.strikes] : short;
+    const wide = e.sd * mine * (U ? (i ? Math.exp(U.wide * push) : 1) : Math.max(0.5, 1 + S.effort * z)) * (P ? Math.pow(e.sd / P.sd[kind], wider) * (P.own === undefined ? 1 : Math.pow(e.own, P.own - 1 - wider)) : 1), off = r.normal(mean, wide);
     const out = { r: 'S', off: Math.round(off * 100) / 100, bat: Math.round(bat * 10) / 10 };
     // A mistimed swing meets the ball with less of the bat in its path (the arc is off), so it misses more.
     const v = tm / S.missMs;
@@ -458,7 +467,7 @@
     // a bat far ahead of a slow pitch misses nearly every time. Step 4b10f: and it depends on who swings, as in MLB, where hitters differ more
     // the worse they are timed: the cost x (e.own)^own, and a steep swing's x e^(path x his Swing Path), since it is on the ball's line for less time.
     const L = S.mistime, u0 = L ? (tm - L.at[i]) / S.missMs : 0;
-    const reach = S.radius * T().TYPE[pitch.type].reach * Math.exp(near(w, pitch, 'reach')) * (L ? Math.exp(-L.cost[i] * (L.own ? Math.pow(e.own, L.own[i]) * Math.exp(L.path[i] * (hitter.swingPath || 0)) : 1) * u0 * u0) : Math.max(0, 1 - S.timeRadius * v * v));
+    const reach = S.radius * T().TYPE[pitch.type].reach * Math.exp(near(w, pitch, 'reach')) * (L ? Math.exp(-L.cost[i] * (U && !i ? Math.exp(U.late * push) : 1) * (L.own ? Math.pow(e.own, L.own[i]) * Math.exp(L.path[i] * (hitter.swingPath || 0)) : 1) * u0 * u0) : Math.max(0, 1 - S.timeRadius * v * v));
     if (Math.abs(tm) > S.missMs || Math.abs(off) > reach) return out; // whiff
     // The contact (R2.4's joint build, state.md 509 to 516). First how far out front it is met: MLB's depth for this *when* error, fewer
     // inches a ms for a faster pitch; farther out for an inside pitch and, by type, a low one (hit.deep); less what our contact reads too
@@ -494,8 +503,8 @@
     // Off center: a share (hit.off) of what the collision itself loses against a square hit, to hit.edge.lose; a ball met on its upper half
     // (the bat over it) loses more, growing with the inches (hit.edge: state.md 512).
     const E = H.edge, offCenter = Math.min(0.95, sq * H.off * Math.pow(Math.max(0, 1 - met.ev / square.ev), E.lose));
-    const over = x < 0 ? 1 - Math.min(E.most, sq * E.over * Math.pow(-x * H.R, E.pow)) : 1;
-    const lossOff = clamp(1 - (1 - offCenter) * over, 0, 0.95);
+    const lossOver = x < 0 ? 1 - Math.min(E.most, sq * E.over * Math.pow(-x * H.R, E.pow)) : 1;
+    const lossOff = clamp(1 - (1 - offCenter) * lossOver, 0, 0.95);
     // Along the bat (Session 23, owner's choice: a kind of weak contact; 516, MLB's bat tracking): a ball met short of `hand.from` inches
     // is jammed, one met at the end is soft too. It makes soft line drives and bloopers as well as soft grounders and fly balls; Timing
     // squares it up (sq), as for the other mishits.
