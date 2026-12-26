@@ -16719,3 +16719,21 @@ Asked in `docs/overhaul/r24/gemini/contact.md`. It made predictions with numbers
 3. **Level fouls: ours 10 of 100 swings, MLB 19;** glanced or steep ones 30, MLB 20. The hard level ones are about right (6.8 and 7.5), so the soft level ones are missing: 510c's open end about soft low fouls, now with its size.
 4. **High heat goes to 4b20b** (swings by height), with bat speed as its first lever: a cost of a fast bat that MLB has and ours shows too weakly.
 5. *Not checked:* its papers and links; its remark that our 80 ms limit for a miss is far too wide.
+
+### 517f. Gemini's second round, checked: three answers for the contact step, and two of my own lines corrected (Dec 26, 2026)
+Tools: `r24arch/contactgem2.py`, `heatbybat.py`; out: `contactgem2.txt`. MLB 2024 to 2026.
+1. **Why better contact hitters foul less and don't hit harder: they save bad swings, their good ones are no better.** Its test: on easy fastballs, with each swing's bat speed held, 5 points fewer misses move exit speed by -.36 mph at the 25th and 50th percentile (errors .14, .09), -.13 at the 90th and **-.03 at the 95th** (.07). The ceiling stays, the rest gets softer. *It predicted that shape; its sizes (-.7 to -1.4 low down) were too large.* A lighter bat would have lowered every part alike: out. Balls met deeper: out (+.17 in, the other way).
+   **So the leftovers step narrows the edge of the bell and leaves the middle** (517e point 2), now with MLB behind it. *On every ball in play the shape is much fainter (-.02 to -.21).*
+2. **Soft level fouls are late swings.** MLB's are met 5.7 in deeper than the hitter's usual (hard level ones 1.5), 50 % of them more than one sd late and 10 % early, the bat pointing 7.6 degrees more the other way; 9 % come from bats under 60 mph. Of the ones met on time, exit speed follows the pitch (+.56 a mph) and not the bat (+.16): balls that glance back. *All four as predicted, or near it.*
+3. 🚩 **Corrects 517e point 3:** "level fouls 10 of 100 swings, MLB 19" was mostly a label. Ours that glance get no launch angle; Statcast gives one. Given theirs, 26 % of them are level, so ours are about 17 (MLB 19), over 50 degrees 14 (9), under -20 9 (6). **What stays wrong:** our level glances are too hard (a quarter under 80 mph), and extra contact still becomes steep fouls.
+4. 🚩 **Corrects 517e's "fast bats miss high heat":** they miss every fastball more, by the same factor up there as in the zone (extra above it +.02 log-odds an sd, error .03). In plain percentages it grows, and **that is what ours lacks:**
+
+| Four-seamers, misses % | MLB, slowest to fastest fifth of bats | Ours |
+|---|---|---|
+| lower zone | 10.8 to 16.3 (all 13.8) | 8.4 to 19.8 (all 13.7) |
+| top of the zone | 16.1 to 29.3 (23.1) | 18.0 to 29.2 (24.0) |
+| up to 4 in above | 25.9 to 44.3 (35.9) | 30.9 to 40.3 (36.2) |
+| more than 4 in above | **37.1 to 60.9** (50.3) | **47.4 to 51.9** (49.4) |
+
+   **The averages match to a point at every height; the hitters behind them don't.** Ours are told apart too much low in the zone and hardly at all above it. *Likely cause, from the code and not tested: up there the size of the error is mostly the pitch's place, not the hitter's.* Owner: 4b20b.
+5. **No third round needed:** what is left is ours to build and test.
