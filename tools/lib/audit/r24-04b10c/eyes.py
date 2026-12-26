@@ -32,10 +32,10 @@ class Eyes:
         if E is None:
             z1=s.z+s.gz; up=lambda h:np.maximum(1.6-h,h-3.5); return s.z,np.where(up(z1)>up(s.z),s.z,z1)
         f=np.array([1.26,1.96,2.20,3.01,3.39,4.45,2.60,3.03])[s.t]-E['at']; lo=np.asarray(E['low'])[s.k]; up=np.array([E.get('top',{}).get(t,0) for t in T])[s.t]     # the types' falls: js fallOf
-        g=lambda h:np.where(h<1.6,1.6-(1.6-h)*lo,np.where(h>2.55,h+up,h)); return g(s.z+E['share']*f),g(s.z+(E['share']+E.get('unread',0))*f)
+        g=lambda h:np.where(h<1.6,1.6-(1.6-h)*lo,np.where(h>2.55,h+up,h)); sh=np.asarray(E['share'])[s.k]; return g(s.z+sh*f),g(s.z+(sh+E.get('unread',0))*f)
     def p(s,E=None,**o):
         S=s.S; g=lambda k,d:np.asarray(o.get(k,d),float); W=S['type']; line=g('line',S['line'])[s.b,s.k]; take=g('take',S['take'])[s.b,s.k]*(1-S['aggTake']*s.agg); tt=g('ttake',[W[t]['take'] for t in T])[s.t]; take=take*tt/(1-take+take*tt)
-        lt=g('lean',[W[t]['lean'] for t in T])[s.t]+np.where(s.k==2,g('two',[W[t]['two'] for t in T])[s.t],0); line=line+s.agg*np.asarray(S['agg'])[s.k]*s.lean/s.j['lean0']+lt; two=o.get('twoSd',S['twoSd']); sd=np.where(s.k==2,np.hypot(s.sd*o.get('sdx',1),two),s.sd*o.get('sdx',1))*np.exp(S['rush']['sd']*s.v0)
+        lt=g('lean',[W[t]['lean'] for t in T])[s.t]+np.where(s.k==2,g('two',[W[t]['two'] for t in T])[s.t],0); line=line+s.agg*np.asarray(S['agg'])[s.k]*s.lean/s.j['lean0']+lt; two=o.get('twoSd',S['twoSd']); sd=np.where(s.k==2,np.hypot(s.sd*o.get('sdx',1),two),s.sd*o.get('sdx',1))*np.exp(S['rush']['sd']*s.v0); sd=np.hypot(sd,s.blur) if getattr(s,'blur',None) is not None else sd
         off=s.lean+S['rush']['lean']*s.v0+s.side+o.get('out',S['eyeOut']); x1=s.x+s.gx; x1=np.where(np.abs(x1)>np.abs(s.x),s.x,x1); r=o.get('round',S['eyeRound']); z0,z1=s.seen(E); bt=(o.get('bot',1.6),o.get('top',3.5)); lay=np.where((s.D[s.t,3]>0)&(np.maximum(np.abs(s.x)-.83,np.maximum(1.6-s.z,s.z-3.5))>0),s.lay,0)
         a=ndtr((line-(s.edge(s.x,z0,r,*bt)+lay-off))/sd); b=ndtr((line-(s.edge(x1,z1,r,*bt)-off))/sd); return (1-take)*((1-s.u)*a+s.u*b)
 def table(t,k,x,z,*P):

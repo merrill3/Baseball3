@@ -1,0 +1,7 @@
+A played: strikeouts 22.42 walks 10.64
+A, summed  strikeouts 22.45 walks 10.66 hit batters 0.99 homers 1.121 runs +0.00 pitches 4.010
+a          strikeouts 22.46 walks 10.12 hit batters 0.98 homers 1.131 runs -0.06 pitches 4.008
+a0         strikeouts 22.48 walks 10.25 hit batters 1.01 homers 1.124 runs -0.05 pitches 4.011
+h          strikeouts 23.31 walks 9.44 hit batters 0.98 homers 1.127 runs -0.23 pitches 3.962
+u          strikeouts 23.55 walks 9.22 hit batters 1.02 homers 1.124 runs -0.28 pitches 3.994
+hu         strikeouts 24.36 walks 8.55 hit batters 0.99 homers 1.122 runs -0.45 pitches 3.949
