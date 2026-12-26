@@ -32,3 +32,8 @@ Doubles 1.562, triples .1401, homers 1.154, runs 4.50, hard flies that stay .075
 
 ### The lines, found: a rolling ball slowed at one rate
 On MLB's balls, hits off grounders are picked up at 240–250 ft whatever their speed; ours at 200 (60–80 mph) to 280 (104+). `rollDecel` 17 (508: "fitted; no published figure") is one rate for every speed. A rolling ball also feels the air: at 100 ft/s about 13 ft/s² of drag, at 40 ft/s about 2. Lever `BALL.turf`: past the infield the grass takes `turf` ft/s² and the air the game's own drag. Tossed low balls (82,198): turf 10 puts soft balls at the lines at 222 / 233 / 234 / 241 ft (MLB 231 / 223 / 226 / 235; today 186 / 215 / 176 / 219), triples off low balls .29 → .44 for 100 (MLB .48), corner triples in right 0–5 → 1–13 (MLB 5–15), doubles even.
+
+`grassOn` (share of speed kept on an air ball's first bounce) was fitted with the old roll: refitted with turf 10 on 54,373 liners, .68 → .60. Liners at 90+ mph are then picked up at 302 / 317 / 275 / 309 / 307 ft (middle, gap, corner man, left line, right line; MLB 305 / 315 / 278 / 299 / 298; at .68 325 / 318 / 323 at gap and lines), doubles 15.70 for 100 (MLB 15.77), triples 1.05 (1.20).
+
+## Arm a4: a3 + turf 10 + grassOn .60
+Expected on 104–107: doubles 1.52 (±.015), triples .140 (±.006), homers 1.155–1.18, hits on grounders .266, runs 4.47; launch 15–20 +.018, side 0..15 +.012, 30..50 −.03, exit 70–80 +.022, 100–105 −.055 (our balls there are fewer: .014 of it), hard flies that stay unchanged (.080).
