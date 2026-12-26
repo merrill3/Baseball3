@@ -1,5 +1,5 @@
 # whocontact.py's thirds for a played season's recorded swings (rec.js), and for MLB sorted a season at a time as ours are (MLB; MLB3: all three years together, whocontact.py's own): the best less the worst third at the same timing.   ourthirds.py REC,REC.. ..
-from paper import *
+import sys,os; sys.path[:0]=[os.path.dirname(os.path.abspath(__file__)),os.path.dirname(os.path.abspath(__file__))+"/../r24-04b10d"]; from paper import *
 for x in sys.argv[1:]:
     D=read(*x.split(',')) if x[:3]!='MLB' else pd.read_pickle('/root/w/mlbsw.pkl')
     if x[:3]=='MLB': D['id']=D.bat.astype(int)*(1 if x=='MLB3' else 10)+(0 if x=='MLB3' else D.y-2023); D['miss']=D.miss.astype(float)

@@ -18078,3 +18078,113 @@ H2 leaves this as W2 had it, as expected: nothing in it touches a swing's own sp
 Late fastballs are missed 23 to 34 points too often and on-time ones 3 to 10 too seldom. *Reading, not tested:* it fits your cause, since late swings are our slow ones. A smaller cost (4.70 to about 2.5) puts the late end at 56 to 61 % and on time at 7 to 13 %, but then high two-strike four-seamers go from 62 to 83 % missed, so 4b10g needs the heights refitted beside it.
 
 **The architect on the price of a fast bat:** H2 keeps it. 1.18 to 1.35 is MLB's between hitters (1.0 to 1.3) within the errors, and the pool we create has to look like MLB's. That one hitter who gains speed should pay far less (.2) is decided with the growth steps (527e), where the owner chooses.
+
+## 529. Step 4b10g: a harder swing at a fastball misses more again, late fastballs are missed as in MLB, and the heights hold; hitters' differences in strikeouts, homers and wOBA come inside 528's gate too (Dec 26, 2026; a cloud session on `claude/r24-04b10g`; levers, off by default)
+**Verdict**
+1. **It works: the direction curve and the heights don't clash once the fastballs have their own numbers.** On the judged seasons every gate passes except one that depends on how "the same places" is read: fastballs by direction are within 2.4 points of MLB at our own places, but up to 8.0 off the way 4b10f counted it (gate 5; H2 31.4 and 26.6). Types pass at the line (3.7; H2 3.4 on the same seeds, .3 allowed).
+2. **Strikeouts' spread came back without being fitted:** 5.35 (H2 5.04, MLB 5.57). Homers 1.21, wOBA .025, both ties right. All five of the measures 528 was judged on are now inside its gate, on these seeds.
+3. **The cause was the missing price, not the slowing.** Our late swings are slowed as much as MLB's. What we lacked: at the same direction, place and strikes, a mph more brings MLB +2.6 points of misses on fastballs and +1.1 on slow pitches; ours brought none.
+4. **Contact pays more again:** 2.2 runs per 600 batters for ten points (H2 .9, today 3.5; stop line .3).
+5. 🚩 **What got worse:** four-seamers leave the bat a little too softly (95+ mph a ball in play 38.5 %, H2 39.1, MLB 39.6), homers sit low in their band (1.06 a team-game, MLB 1.14), and with none or one strike fastballs above 3.5 ft are missed 6 to 15 points too seldom (H2 4 to 13).
+6. *I would accept P2 over H2, still off, and go on to 4b10h.*
+
+**Data.** MLB every pitch 2024 to 2026 (2026 on the older ruler): 941,000 swings with bat tracking. Fitted on season 104's swings; tried on 104 to 107 (two tries, P1 and P2); **judged once on 373 to 376**, three arms on the same seeds. `tools/lib/audit/r24-04b10g/` (`arms/p2.json`, `plan.md` with the told numbers, `out/`).
+
+**1. The judged seasons (373 to 376)**
+| Measure | MLB | Today | H2 | **P2** | Passes at |
+|---|---|---|---|---|---|
+| Own swings, fastballs, points of misses a mph (-8 to +5) | +.96 | -.31 | -1.52 | **+.82** | +.6 to +1.3: pass |
+| ... slow pitches | +.38 | +.36 | +.89 | **+.37** | +.1 to +.9: pass |
+| ... groups from -8 to +8, worst | | 6.8 | 14.8 | **.8** | 3: pass |
+| Fastballs by direction, worst group: at our own places | | 8.0 | 31.4 | **2.4** | 5: pass |
+| ... as 4b10f counted it | | 12.4 | 26.6 | **8.0** | 5: **misses** |
+| Nine cells; types; misses by strikes, worst | | 5.5; 6.4; .4 | 2.2; 3.4; .8 | **2.5; 3.7; .5** | H2 + .3: pass (cells and types at the line) |
+| Two strikes by height: cells over 5; worst | | 5 of 21; 13 | 5 of 20; 14 | **3 of 20; 12** | no worse than H2: pass |
+| Spread of misses | 5.90 | 6.11 | 5.76 | **6.13** | 5.4 to 6.4: pass |
+| Tie of strikeouts with homers; wOBA on contact | .53; .68 | .41; .65 | .49; .62 | **.52; .65** | .43 to .63; .55 to .78: pass |
+| Spread of strikeouts, homers, wOBA | 5.57, 1.17, .024 | 5.54, 1.24, .026 | 5.04, 1.29, .026 | **5.35, 1.21, .025** | read: better than H2 |
+| Best less worst third, same timing: fast / breaking / change | 9.6 / 11.2 / 13.5 | - | 6.7 / 12.4 / 14.5 | **8.8 / 12.2 / 14.2** | read |
+| Strikeouts; walks; runs; homers | 22.3; 8.2; - ; 1.14 | 22.6; 8.5; 4.38; 1.11 | 22.0; 8.5; 4.49; 1.10 | **22.4; 8.6; 4.39; 1.06** | read: in |
+| 95+ mph a ball in play: all; fast, breaking, change | 39.6; 44, 35, 33 | 39.3; 43, 34, 35 | 39.1; 43, 34, 34 | **38.5; 41, 35, 35** | read |
+| Exit speed; squared up a mph of usual bat speed | +.68; -1.25 | +.76; -.60 | +.81; -.45 | **+.81; -.43** | read (4b10h's) |
+| `whole.py`, typical curve; curves over 2x | 1; - | 2.1; 36 | 1.7; 30 | **1.9; 29** | read |
+| Hitters' strikeouts at 5 10 25 50 75 90 95 % | 12 14 17 22 26 29 32 | 14 16 18 22 26 30 33 | 14 16 18 21 25 29 31 | **14 16 18 21 25 29 33** | read |
+
+**The two ways to hold places alike.** 4b10f gave MLB's swings our mix of places over *all* directions and set ours beside it as they are. But late swings happen at high and outside pitches, more so in MLB, so the places still differ inside a group. Reading MLB at the places *our* swings of that direction were at takes this out; I fitted to that one, and show both:
+| Fastballs missed, % | -30 to -20 | -20 to -10 | -10 to 0 | 0 to 10 | 10 to 20 | 20 to 30 | Past 30 (late) |
+|---|---|---|---|---|---|---|---|
+| Share of our swings | 5 | 11 | 17 | 22 | 21 | 12 | 9 |
+| MLB, our places / 4b10f's way | 19 / 22 | 12 / 13 | 12 / 11 | 14 / 14 | 20 / 20 | 29 / 31 | 43 / 48 |
+| H2 | 18 | 9 | 6 | 6 | 12 | 36 | **74** |
+| **P2** | 21 | 13 | 10 | 12 | 19 | 30 | **41** |
+
+(The very early group, -40 to -30, 2 % of our swings: MLB 35 / 42, H2 34, P2 34. It and the late end are where 4b10f's way reads 8 and 7 off.)
+
+**2. What MLB does** (`part1.py`, `bend.py`; `out/part1.txt`, `out/bend.txt`)
+| By the bat's direction | -30 to -20 | -20 to -10 | -10 to 0 | 0 to 10 | 10 to 20 | 20 to 30 | Past 30 |
+|---|---|---|---|---|---|---|---|
+| Mph over the own usual, fastballs: MLB / H2 | 2.9 / 1.7 | 2.6 / 1.6 | 1.8 / 1.3 | .6 / .6 | -.7 / -.4 | -2.4 / -1.7 | -5.3 / -4.3 |
+| Points a mph harder, same direction, place and strikes, fastballs: MLB | 1.4 | 1.3 | 1.5 | 2.2 | 3.2 | 4.3 | 3.5 |
+| ... H2 / **P2** | -.1 / 1.4 | -.1 / .5 | 0 / .1 | -.1 / .3 | -.2 / 1.5 | -.2 / 3.5 | -.7 / 5.3 |
+| ... slow pitches: MLB / **P2** | 1.7 / .9 | 1.4 / .4 | .9 / 0 | .7 / 0 | 1.0 / 0 | 2.0 / .4 | 1.7 / 1.0 |
+
+- **`slow.late` stays:** late swings are as slow in MLB, a little slower even.
+- **The price bends:** straight from 8 mph under the usual to about 4 over, then flat. In log-odds it is nearly the same at every direction. By height it goes from 1.3 points a mph (1.6 to 2.2 ft) to 3.8 (above 3.5).
+- **On slow pitches a very early bat is slow in MLB** (-1.1 mph past 40 degrees early); ours was quick (+1.4).
+- The two ends (over 8 mph, under -12) stay unexplained and weren't fitted.
+
+**3. The levers** (`js/core/pitch.js`, off by default)
+| Lever | What it does | H2 | P2 |
+|---|---|---|---|
+| `SWING.push.late`, `top` (new, in place of `effort`) | the share a mph over the own usual adds to what mistiming costs, fastballs, slow pitches; no more past `top` mph | - | .24, .06; 3.1 |
+| `SWING.pass.strikes` (new) | fastballs' own shares with 0, 1, 2 strikes | .79 .50 .16 (all pitches) | .96 .87 .65 |
+| `SWING.pass.wider` by kind | how much the spread grows with the place, fastballs | .54 | -.18 |
+| `SWING.slow.early`, `back`, `up` by kind | a very early bat on slow pitches is slower; their average speed stays | .009 | .078 |
+| `SWING.mistime.cost`, `at` | refitted | 4.41, 3.84; -4.3, 7.0 | 2.38, 6.27; -6.2, 1.0 |
+| `pass.mid`, `share`, `noStrike` to `twoStrike` (slow pitches only now), `TYPE.*.reach` | refitted beside them | | `arms/p2.json` |
+
+**Why 4b10f's try broke the heights and this one doesn't:** H2's shares by strikes (.16 with two) were the slow pitches'. Fastballs needed about .65 and got their misses from place and timing instead; with a smaller timing cost only the high ones were left to miss.
+
+**4. One rating alone, 10 points up** (`onerating.js`, 3,000 games a cell; runs per 600 batters, +-.4 to .5; today and H2 from 528)
+| | Contact | Raw Power | Swing Path (12) | Vision |
+|---|---|---|---|---|
+| Strikeouts: today / H2 / P2 | -2.46 / -1.86 / **-2.25** | 1.00 / .49 / **.75** | 1.81 / 2.32 / **2.47** | -3.10 / -3.22 / **-3.22** |
+| Runs: today / H2 / P2 | 3.5 / .9 / **2.2** | 5.7 / 7.8 / **7.7** | 4.7 / 4.2 / **3.3** | 8.5 / 7.4 / **7.7** |
+
+**5. Told and played** (104 to 107)
+| | Own swings, fast / slow | Direction | High breaking, two strikes | Types | Spreads: strikeouts, misses, homers, wOBA |
+|---|---|---|---|---|---|
+| P1 told | +.85 / +.35 | within 3 | -9 (paper) | 3.5 | - , 5.95, - , - |
+| P1 played | +.83 / +.37 | within 3 | **-16.6** (H2 -7.7) | **4.1** | 5.13, 5.97, 1.20, .025 |
+| P2 told | +.83 / +.36 | within 3 | -6 to -9 | 3.5 | 5.1, 6.0, 1.2, .025 |
+| P2 played | +.83 / +.40 | within 3 | **-10.8** | **3.9** | 5.12, 5.97, 1.18, .024 |
+
+P1's fault: H2's two-strike share left slow pitches almost no spread to miss with. P2 refitted only the slow pitches' own numbers.
+
+**6. What I decided** (Claude's defaults)
+- **A new lever instead of a bigger `effort`** (scope): `effort` reads the swing's own draw in a straight line, and MLB's price bends and reads the whole speed.
+- **`push` leaves out what reaching and two strikes cost the bat's speed,** because MLB's price was read at the same place and strikes; with them in, low slow pitches were missed too seldom.
+- **The price sits in what mistiming costs, for both kinds.** Putting it in the where spread as well, or instead on slow pitches, fitted no better and needs more numbers.
+- **`slow.early` on slow pitches was added though the brief named only `slow.late`:** without it the slope on slow pitches fits only with a price of the wrong sign.
+- **Fastballs by direction are fitted at our own places,** for the reason above. If you hold to 4b10f's way, that gate misses by 3.0.
+- **Heights and types aim at every MLB swing,** not only the tracked ones (P2).
+- 4b10f's `own` and `path` weren't touched.
+
+**Not sure**
+- The price is too small on well-timed fastballs (.1 to .3 a mph, MLB 1.5 to 2.2) and too big on the latest (5.3, MLB 3.5). The sum is right because these cancel; a part of it in the where spread mends some of this at the cost of one more number.
+- High fastballs with none and one strike (above) and low ones with none (-15, H2 -2, few swings) are the price of a spread that hardly grows with the place. Not traced further.
+- The spreads come from four seasons; H2's own strikeout spread read 4.84, 4.86 and 5.04 on three sets of seeds. P2 was above H2 on both sets it shares with it, by .26 and .31.
+- The softer four-seamers: more well-timed swings miss now (10 to 12 %, H2 6), and those were the hard ones. 4b10h refits exit speed anyway.
+`docs/plan.md` is left to the architect. `state.md` 528b on the architect's branch was read (it agrees), not merged, so 529 will meet it in a merge conflict at the end of this file: keep both.
+
+**Checks.** Levers off: `test.js` 369 passed, `gametest.js 1000 7` passed, **checksum `8f71bea7`**, boot check and `seasontest.js` passed. Levers on (P2): `gametest.js 1000 7` passed (checksum `5a680366`); **17 of 369 tests fail** (H2: 19): ten in the manager file, four in the pitch file, one each in ball, bridge and ratings. The two tests of Contact that H2 broke (*contact quality*, *the where error*) aren't among them. *Misses by strikes (4b8)* moves `SWING.noStrike` to `twoStrike`, which fastballs no longer read. The others weren't looked into one by one; they belong to the port.
+
+**Prompt for the next step (once ruled):** *"Read `state.md` 528a (part 1) and 529. With `tools/lib/audit/r24-04b10g/arms/p2.json` on, do step 4b10h: a mph of usual bat speed must bring MLB's exit speed (+.68) and squared-up share (-1.25); ours +.81 and -.43 (`powermix.py`), beginning with `SWING.barrelCost`. Bring four-seamers' 95+ mph back in the same refit (fastballs 41 %, MLB 44) and watch homers (1.06 a team-game, MLB 1.14). Paper first; misses and 529's gates held. Merge nothing."*
+
+### 529a. The architect's ruling on 4b10g: accepted, P2 replaces H2, still off (Dec 27, 2026, Korean time)
+**Checked.** Seasons 373 and 374 replayed here with P2, read by my own scripts (`powerhalf.py`, `hitspread.py`): own swings +.80 a mph on fastballs and +.36 on slow pitches; true spreads of strikeouts 5.32, misses 6.10, homers 1.17, wOBA .023; ties .52 and .69. All as reported.
+- **The open gate (direction, two ways to hold places alike): passed.** Reading MLB at the places *our* swings of that direction were at is the fair one: late swings come at higher and farther pitches in MLB, so 4b10f's way compares different pitches inside a group. The very early group (-40 to -30, 2 % of swings) stays 1 to 8 off, left.
+- **`SWING.push`, in place of `effort`, and `slow.early` by kind: accepted,** outside the brief but shown by MLB's own tables first.
+- **The players' differences came back without being fitted.** That was the test of whether the cause was the right one.
+- *To R2.5's list, not now:* the price of a harder swing is too small on well-timed fastballs and too big on the latest (they cancel in the sum); fastballs above 3.5 ft with none or one strike missed 6 to 15 points too seldom; strikeouts' tie with walks .12 (MLB .26).
+**Next: 4b10h** (`docs/overhaul/r24/04b10h-what-speed-pays.md`, report 530), then 4b10e, then one port.

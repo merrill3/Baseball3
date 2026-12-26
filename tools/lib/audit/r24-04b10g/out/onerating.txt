@@ -1,0 +1,4 @@
+P2     vision     strikeouts -3.22 walks 0.75 homers 0.16 points | runs per 600 batters 7.7 +- 0.4 | runs a team-game 0.49
+P2     rawPower   strikeouts 0.75 walks 0.00 homers 0.70 points | runs per 600 batters 7.7 +- 0.4 | runs a team-game 0.44
+P2     swingPath  strikeouts 2.47 walks 0.10 homers 0.88 points | runs per 600 batters 3.3 +- 0.4 | runs a team-game 0.18
+P2     contact    strikeouts -2.25 walks -0.18 homers 0.08 points | runs per 600 batters 2.2 +- 0.4 | runs a team-game 0.12
