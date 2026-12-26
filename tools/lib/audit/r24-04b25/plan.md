@@ -17,3 +17,12 @@
 | Triples | .150 | .1225-.1513 | .146 |
 | Homers, hits on grounders | | | no change but luck |
 | Runs | | | +.05 |
+
+## Arm a2, played on 104–107 (today → a2)
+Homers 1.152 → 1.179, doubles 1.566 → 1.541, triples .1489 → .1423, hits on grounders .2652 → .2654, runs 4.41 → 4.52. Hard flies that stay in: .0757 (gate .085–.105: out). Doubles by kind out of .025: launch 15–20 +.033 (today +.042), side 0..15 +.028 (today +.044), side 30..50 −.027, exit speed 100–105 −.050.
+
+Foul lines: with games counted right, played doubles at the lines are .249 (MLB .251) and .617 (MLB .646); only corner triples are short (.035 against .056). No lever there without a cause.
+
+## Arm a3: a2 + each outfielder's own first step
+Center fielders start .1 s sooner than the corners (fit on MLB's own catches, steady 2024–26). Played steps: LF .678, CF .597, RF .694.
+Expected on 104–107: doubles 1.52 (±.015), triples .122 (±.004), homers 1.18, runs 4.48, hard flies that stay .074; launch 15–20 +.022, side 0..15 +.015, side 30..50 −.027, exit speed 100–105 −.055. If triples land under .1225 the arm needs the corner cause.

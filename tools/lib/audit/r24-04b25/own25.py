@@ -1,7 +1,7 @@
 # Doubles and triples a team-game by kind: MLB's, MLB's hitters on balls like ours (15 nearest by speed, launch, direction), ours: is what is left our balls or our field? Denver, New Mexico and Montreal out (state.md 521).   SCR=.. python3 own25.py DIR,DIR
 import sys; sys.path.insert(0,'tools/lib/audit/r24-04b25'); from read25 import *; from scipy.spatial import cKDTree
-b=balls('balls'); G=2*b.game_pk.nunique(); o=seasons(sys.argv[1]); g=2*pd.concat([pd.read_csv(p,sep='\t',usecols=['game_pk','home_team']) for x in sys.argv[1].split(',') for p in glob.glob(x+'/pitches-*')]).query("home_team not in ('MTL','NM')").groupby('home_team').game_pk.nunique().sum()
-g=2*len(set()) or g; o=o[(o.pull.abs()<=45)&o.la.notna()]; X=lambda d:np.c_[d.ev,d.la*1.2,d.pull*.5]; r=cKDTree(X(b)).query(X(o),k=15,workers=4)[1]; k=b.k.values
+b=balls('balls'); G=2*b.game_pk.nunique(); o=seasons(sys.argv[1]); g=2*sum(pd.concat([pd.read_csv(p,sep='\t',usecols=['game_pk','home_team']) for p in glob.glob(x+'/pitches-*')]).query("home_team not in ('MTL','NM')").game_pk.nunique() for x in sys.argv[1].split(','))
+o=o[(o.pull.abs()<=55)&o.la.notna()].copy(); o['pull']=o.pull.clip(-44.6,44.6); X=lambda d:np.c_[d.ev,d.la*1.2,d.pull*.5]; r=cKDTree(X(b)).query(X(o),k=15,workers=4)[1]; k=b.k.values
 for j in(1,2,3,4): o['m%d'%j]=(k[r]==j).mean(1)
 print('a team-game: doubles MLB, on our balls, ours | triples | balls MLB, ours')
 R=lambda c,e:cut(c,e)
