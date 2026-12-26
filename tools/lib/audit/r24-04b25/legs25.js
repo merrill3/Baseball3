@@ -1,0 +1,6 @@
+// The outfielders the league really plays, by position: run speed and first step as B3.ball's defense gives them (state.md 521).   node legs25.js COPY SEED GAMES
+'use strict'; const path = require('path'), [R, seed, n] = process.argv.slice(2), { loadCore } = require(path.resolve(R, 'tools/lib/load.js')), B3 = loadCore();
+const L = B3.league.create(+seed), A = {}; const S = B3.season.create(L, { user: null }); const sim = B3.game.sim, seen = [];
+let k = 0; const T = B3.tune, f0 = B3.ball.inPlay; B3.ball.inPlay = function (g, c, s) { const f = g.teams[1 - g.half]; for (const p of ['LF', 'CF', 'RF']) { const i = f.inp[f.byPos[p]], a = (A[p] = A[p] || [0, 0, 0, 0]); a[0]++; a[1] += T.BALL.legs.top * ((T.RUN.speed + T.BALL.fieldSpeed * (i.run.speed - T.RUN.speed)) * i.fld.route) / (T.RUN.speed * T.FLD.route); a[2] += (typeof i.fld.react === 'number' ? i.fld.react : T.POS[p][0]) * i.fld.first; a[3] += i.run.speed; } return f0(g, c, s); };
+for (let d = 0; d < +n; d++) B3.season.playDay(L, S);
+for (const p in A) console.log(p, A[p][0], 'top speed %s first step %s sprint %s'.replace('%s', (A[p][1] / A[p][0]).toFixed(2)).replace('%s', (A[p][2] / A[p][0]).toFixed(3)).replace('%s', (A[p][3] / A[p][0]).toFixed(2)));
