@@ -1,0 +1,6 @@
+s2     contact    strikeouts -2.29 walks -0.17 homers 0.05 points | runs per 600 batters 2.0 +- 0.4 | runs a team-game 0.10
+s2     barrel     strikeouts 0.07 walks 0.01 homers 0.19 points | runs per 600 batters 1.9 +- 0.4 | runs a team-game 0.11
+s2     rawPower   strikeouts 0.81 walks 0.03 homers 0.78 points | runs per 600 batters 8.6 +- 0.4 | runs a team-game 0.52
+p2     rawPower   strikeouts 0.75 walks 0.00 homers 0.70 points | runs per 600 batters 7.7 +- 0.4 | runs a team-game 0.44
+p2     contact    strikeouts -2.25 walks -0.18 homers 0.08 points | runs per 600 batters 2.2 +- 0.4 | runs a team-game 0.12
+p2     barrel     strikeouts -0.04 walks -0.02 homers 0.25 points | runs per 600 batters 2.8 +- 0.4 | runs a team-game 0.16

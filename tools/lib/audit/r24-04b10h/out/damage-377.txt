@@ -1,0 +1,8 @@
+MLB    a mph, wOBA on contact points +11.2±0.6 = by the table +13.2 (exit speed alone +18.8) + the rest -2.0±0.3 | homers a ball, points +0.50 = by the table +0.60 + the rest -0.10±0.01
+        slow, middle, fast thirds: wOBA on contact 332 364 405 by the table 326 365 409 | homers a ball 3.1 4.8 6.4 by the table 2.8 4.7 6.7
+today  a mph, wOBA on contact points +15.7±0.4 = by the table +15.5 (exit speed alone +19.3) + the rest +0.2±0.3 | homers a ball, points +0.61 = by the table +0.59 + the rest +0.02±0.01
+        slow, middle, fast thirds: wOBA on contact 321 353 399 by the table 318 350 396 | homers a ball 3.1 4.3 6.1 by the table 2.9 4.1 5.8
+p2     a mph, wOBA on contact points +15.3±0.5 = by the table +15.5 (exit speed alone +19.3) + the rest -0.2±0.3 | homers a ball, points +0.59 = by the table +0.58 + the rest +0.01±0.01
+        slow, middle, fast thirds: wOBA on contact 317 351 393 by the table 316 350 393 | homers a ball 3.0 4.2 5.8 by the table 2.8 4.0 5.6
+s2     a mph, wOBA on contact points +16.1±0.5 = by the table +15.9 (exit speed alone +19.6) + the rest +0.1±0.3 | homers a ball, points +0.62 = by the table +0.60 + the rest +0.02±0.01
+        slow, middle, fast thirds: wOBA on contact 319 357 400 by the table 319 356 399 | homers a ball 3.0 4.4 6.0 by the table 2.8 4.1 5.8
