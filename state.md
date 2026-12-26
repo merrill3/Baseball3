@@ -16685,3 +16685,9 @@ The owner, on 517a's point 4: "I think it may be number one, giving more playing
 - **A rough split** of the 90 busiest hitters' gap (.020 of wOBA): about half is the league's level, low for everybody, and about half playing time. *Gloves and injuries aren't in this.*
 - 🚩 **A question for the owner, after the review:** our clubs know a player's true ratings, so a hot bat tells them nothing new, and playing it is no smarter. MLB's clubs don't know. *My pick: the computer's managers also weigh results, on-base and power before average, and the glove by position; how much is one of the thirty clubs' settings.* It belongs with the computer clubs (roadmap), not in contact.
 - **Merged:** the dropped foul fly (`2b89adc8`): an error and a foul, the batter still up.
+
+### 517c. Ratings go into hiding, for a trial (owner's choice, Dec 26, 2026)
+The owner, after 517b: "I think we should hide ratings, both to the computer managers AND the users tbh", then, given three ways, "Lets go with fully hidden", to go back if it proves too complicated for them and friends. In their words and in full: `docs/gameplay/decisions.md`.
+- **R's work doesn't change or get easier:** ratings stay underneath and may be shown again ("50/50"), so names, prices, scales and tests hold.
+- **It settles 517b's question:** computer managers will judge by results and measurements, so playing time follows hitting for a real reason. 10c works from what a hitter's results have shown.
+- 🚩 **Open, for me:** when managers start doing that, who plays changes, and so do the league's totals. The season review says by about how much. If it is more than R2.5 can shrug off, I ask the owner whether that one piece moves into R.
