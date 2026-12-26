@@ -17425,3 +17425,19 @@ Three patterns: ours **do nothing at 1-1**, go **half as far off the plate at 0-
 - **520j's pair test is withdrawn as evidence** (523, 2b): our own pairs share nothing either, though most of our spread is aim.
 **Why the build waits** (Claude's default, under the owner's rule to stop and ask when a cause isn't known): the lever rests on how much of the spread is miss and how much is aim. Our data can't tell them apart, and .40 ft is an assumption. `gemini/slanted-misses.md` asks for measured misses against a known target. If nothing is published, build E1 and E2 as arms and let the season's whole curves choose.
 **The order when it goes on:** E1, E2 (with Command on both, the length more), then E3, places by count, as its own arm. Walks with the bases full stay without a cause: *place isn't it*. A question of their own later.
+
+## 523b. The outside answer on slanted misses, tested: our miss is too small and our aim too spread (Dec 26, 2026)
+**It said:** the split is backwards. About 70 to 80 % of a four-seamer's variance is miss, 80 to 88 % of a slow pitch's; ours is about 41 %. Its miss table, ft along / across: FF .76/.46, SI .75/.46, FC .80/.47, SL .90/.48, ST .94/.48, CU 1.02/.49, CH .89/.47, FS .94/.48, on arm angle + 15 degrees.
+**Its two tests, on MLB** (`r24arch/missaim.py`, `out/missaim.txt`):
+| Test | It predicted | MLB |
+|---|---|---|
+| Four-seam tie, same side / other side | .29 to .32 / .22 to .26, axis within 6 degrees | .33 / .24, 55 and 56 degrees: held |
+| Slider and curve ties, the same | within .03 | .47 / .46 and .53 / .54: held |
+| Four-seam spread at 3-0, along (0-0: .86) | .75 to .79 | .80: about held |
+| Four-seam spread at 3-0, across (0-0: .62) | .50 to .55 | .55: held |
+
+- **The 3-0 test gives only a ceiling.** On our game, where the true miss is .48, it reads .70 / .70: our pitchers still spread their targets at 3-0.
+- **A bullpen study, read in full** (Kawamura and others, ISBS 2015; 5 Japanese professionals at a held mitt): 90 % ellipse radii about 50 by 27 to 30 cm, so spreads of **.76 by .41 to .46 ft**. Few pitchers, fastballs and breaking balls together, and the 50 is the authors' round number.
+- **Right about my theory:** ball speed drops out of the timing error, so "slower pitches move farther" was wrong. And the weaker tie at high slots is geometry (a fixed oval tilted past 45 degrees), not a weaker slant.
+- **Not confirmed:** the .979 match with the wrist's path, and the 0.65 / 0.60 ft release-angle figures (papers not reached); the abstract of the first gives another reason for each axis than release timing, so *the cause is still open; the shape isn't*. OpenCommand's 9.91 in average also not confirmed.
+**Next check:** OpenCommand's public data (Hugging Face, `tomdoyo/open-command`, CC BY-NC-SA 4.0): MLB catchers' targets pitch by pitch, 1.85 million rows. It could give the miss by type, count and pitcher directly. Use it to measure only; no data goes into the repository.
