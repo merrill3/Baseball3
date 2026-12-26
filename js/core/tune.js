@@ -812,9 +812,12 @@
       // Of the balls met x inches off, the share that stays in front: 1 / (1 + |(x - keep[0]) / keep[1]|^keep[2]); the rest are fouls back
       // or away (511).
       keep: [-0.0317, 1.4315, 3.908],
+      // Contact draws in the edge (4b24, 520): past `from` inches off center the way to the rim is squeezed by (the hitter's own Contact
+      // spread / `mid` x the 50s')^pow, so what a better contact hitter saves goes in play and not foul; the middle is left alone.
+      draw: { from: 1.0, pow: 1.9, mid: 1.055 },
       // Exit speed (512): top x the most the swing can give, less off x (the share the collision loses)^lose, and on a ball met on its
       // upper half over x inches^pow more, at most `most`.
-      top: 1.0197, off: 0.4979, edge: { lose: 0.538, over: 0.0682, pow: 2.595, most: 0.3415 }
+      top: 1.035, off: 0.4979, edge: { lose: 0.538, over: 0.0682, pow: 2.595, most: 0.3415 }
     },
     pathLA: 3.35,      // degrees added to the bat's climb a SD of Swing Path (R2.2e; 504)
     loft: 1.2,         // degrees of climb a SD of a hidden number from the id (bat.loft): some hitters loft the ball more (4b18b, 504)
@@ -841,6 +844,9 @@
       climb: { rise: -0.0107, fall: 0.1766, from: 42.0 }, // inches: `rise` farther under the ball for each inch out front; past `from` the bat climbs over it, `fall` an inch
       turn: 15.1518    // degrees more pulled for each SD of the place's own draw
     },
+    // Bat speed past the hitter's own usual pays less and less, as MLB's does (4b24, 520): exit speed counts the swing's mph less `rate` of
+    // what is past `from`, easing in over `soft` mph.
+    hard: { from: 2.1, soft: 1.4, rate: 0.9 },
     evSd: 0.5,         // exit-speed noise, mph: a small debt, no cause known (502, 505)
 
     // --- Which way the ball goes (4b15d, 510; MLB's own bat angles): degrees toward the pull side

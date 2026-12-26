@@ -383,7 +383,13 @@
     const H = T().SWING.hit, L = B3.league, up = mean > 0, F = (v) => (up ? L.pnorm(-(v - mean) / sd) : L.pnorm((v - mean) / sd));
     const a = F(-reach), b = F(reach), m = H.c1 * (mean + near(w, pitch, 'aim')) + more, s = H.s * wider * w.b.bat.launchK / T().BAT.launchK;
     const A = L.pnorm((-H.R - m) / s), Z = L.pnorm((H.R - m) / s), q = Math.abs(b - a) < 1e-9 ? 0.5 : clamp((F(off) - a) / (b - a), 0, 1);
-    return clamp(-(m + s * L.qnorm(clamp(A + q * (Z - A), 1e-9, 1 - 1e-9))) / H.R, -0.9995, 0.9995);
+    let v = m + s * L.qnorm(clamp(A + q * (Z - A), 1e-9, 1 - 1e-9));
+    const D = H.draw;
+    if (D && Math.abs(v) > D.from) {
+      const k = Math.pow(w.b.bat.contactSd / T().BAT.contactSd / D.mid, D.pow), t = Math.min(1, (Math.abs(v) - D.from) / (H.R - D.from));
+      v = (v < 0 ? -1 : 1) * (D.from + (H.R - D.from) * k * t / (1 + (k - 1) * t));
+    }
+    return clamp(-v / H.R, -0.9995, 0.9995);
   }
 
   function resolve(g, pitch, swing) {
@@ -437,7 +443,8 @@
     // A faster bat also meets the ball a little off the barrel's sweet spot more often (step 1.5, owner's choice, Session 10:
     // a faster bat costs accuracy along the bat too): barrelCost of the exit speed per mph of his average bat speed.
     const along = Math.exp(-S.barrelCost * (hitter.batSpeed - T().BAT.batSpeed));
-    const top = H.top * along * (S.collision * pitch.speed * S.plateShare + (1 + S.collision) * bat);
+    const Y = S.hard, paid = Y ? bat - Y.rate * Y.soft * Math.log(1 + Math.exp((dv - Y.from) / Y.soft)) : bat;
+    const top = H.top * along * (S.collision * pitch.speed * S.plateShare + (1 + S.collision) * paid);
     // Timing squares it up (Session 11, owner's choice): bat.square scales the losses (1 for an average hitter),
     // and a hitter who has faced him already squares him up a little better. pit.soft was Deception's contact skill (Session 19);
     // Deception is retired (spec section 3, owner's choice), so since R2.0b it is one league-wide constant (B3.tune.PIT.soft), a
@@ -455,9 +462,9 @@
     // nEv: the exit speed's own noise.
     const evOf = (nEv) => top * (1 - lossOff) * (1 - lossBar) + nEv;
     // A foul back or away (Session 33, step 2.1d item 1: squared-up % counted as Savant counts it, per bat contact with fouls)
-    // gets its exit speed too, without the noise; it has no launch angle or direction. Kept apart from
-    // contact (out.ev), as it never goes to B3.ball. One that leaves backward is always one.
-    if (glanced || Math.abs(met.la) >= 90) { out.r = 'F'; out.ev = Math.round(Math.max(20, evOf(0)) * 10) / 10; return out; }
+    // gets its exit speed too, without the noise, and since 4b24 (520) its launch angle, as Savant's have: one that goes on backward
+    // has its angle turned over. It has no direction. Kept apart from contact (out.ev, out.la), as it never goes to B3.ball. One that leaves backward is always one.
+    if (glanced || Math.abs(met.la) >= 90) { out.r = 'F'; out.ev = Math.round(Math.max(20, evOf(0)) * 10) / 10; out.la = Math.round(clamp(met.la > 90 ? 180 - met.la : met.la < -90 ? -180 - met.la : met.la, -89, 89) * 10) / 10; return out; }
     const ev = evOf(r.normal(0, S.evSd));
     const la = clamp(met.la, -89, 89), lift = met.la - climb; // lift: the launch the bat's path didn't give
     // The direction (R2.4 steps 4b15d and 4b15e, SWING.dir), degrees toward the pull side: where the bat points (farther around the farther
