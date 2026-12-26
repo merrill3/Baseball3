@@ -42,7 +42,7 @@ E) Distance varies more in MLB. For 95-110 mph and 25-40 degrees, with exit spee
 === HOW THE SIMULATOR'S OUTFIELD WORKS ===
 1. Outfielders start 298 (LF), 325 (CF) and 296 ft (RF) from home on average, and shift with the park's fence.
 2. Each has a reaction time and a top speed. Running straight back costs up to 0.56 s more than running sideways, running straight in 0.18 s. Slowing down near the wall costs up to 0.5 s, growing over the last 15 ft.
-3. If he gets within 4.4 ft of the ball in time, and it is no higher than 8.3 ft (10.5 ft at the wall), the catch is nearly certain. A dive adds 4 ft.
+3. If the fielder gets within 4.4 ft of the ball in time, and it is no higher than 8.3 ft (10.5 ft at the wall), the catch is nearly certain. A dive adds 4 ft.
 4. There is NO chance to lose a ball in the sun, lights or roof, NO miscommunication between two fielders, NO fear of the wall beyond that slowing, and NO wind.
 5. A ball off the wall keeps 10% of its speed.
 
