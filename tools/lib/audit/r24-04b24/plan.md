@@ -30,3 +30,13 @@ So the squeeze gets the league's own middle (`draw.mid`), and the ceiling starts
 
 ## Arm i1 (from .8, power 1.3, middle 1.055; ceiling from 2.0; top 1.036), told before playing
 In play 72 %, level +1.35, others 0, exit speed for the bat speed +.05, 95th 0, harder swings 1.07, the best fifth 16.0 % (out), ten points of Contact +.0055; homers 1.13, doubles 1.56, triples .148, hits on grounders .264, strikeouts 22.6, 13 or 14 curves over 4 x.
+
+**i1 played:** on 104 to 107 everything in but the best fifth (16.2 %); 12 of 66 curves over 4 x; ten points of Contact +.0075. **On 333 to 340 exit speed +.15 (gate +.1) and triples .1521 (.1513) are out by a hair;** in play 74 %, level +1.36, others -.04, homers 1.141, doubles 1.582.
+
+## Arm k1 (from 1.0, power 1.9, middle 1.055; ceiling from 2.1; top 1.033), told before playing (333 to 340)
+In play 74 %, level +1.35, others 0, exit speed +.05, 95th -.05, harder swings 1.06, the best fifth 15.9 % (out), ten points of Contact +.005 to +.006; homers 1.12, doubles 1.56, triples .149, hits on grounders .265. It is the last arm unless it misses something it can mend.
+
+**k1 played (333 to 340):** in play 71 %, level +1.40 (on the gate's edge), others +.03, exit speed +.06, 95th -.07, harder swings 1.06, the best fifth 15.9 % (out); doubles 1.562, triples .148, hits on grounders .2644. **Homers 1.094 are out** (1.104): the top speed went .3 % too low. Ten points of Contact: average +.0057 (MLB +.0058), hits a ball hit -.0038 (-.0043), strikeouts -2.34 (-2.44): MLB's exchange rate on all three.
+
+## Arm m1, the last: k1 with the top at 1.035; whole curves on 104 to 106, then judged ONCE on 341 to 344
+Told: homers 1.12 (four seasons: give or take .02), doubles 1.57, triples .149 to .151, hits on grounders .265, MLB's hitters on our balls 32.2, runs 4.40; in play 72 %, level +1.35 to +1.45 (could fall either side of 1.4), others 0, exit speed +.05, 95th -.07, harder swings 1.06, the best fifth 15.9 % (out); 12 to 14 curves over 4 x. Nothing is fitted after 341 to 344.

@@ -1,0 +1,2 @@
+MLB: hits for 100 fair balls 32.47; 21.54 5.89 0.50 4.54
+i1 8 seasons | homers 1.141 | doubles 1.582 | triples 0.1521 OUT | hits on grounders 0.2665 | double plays 0.6139 | runs 4.439 | average 0.2366 | K % 22.41 | BB % 8.753 | fouls % of contact 52.15 | hits a 100 balls 31.29 | MLB's hitters on our balls 32.28: 21.25 6.06 0.52 4.46 | by season HR 1.157 1.146 1.108 1.141 1.195 1.086 1.133 1.160 2B 1.544 1.611 1.585 1.606 1.587 1.516 1.606 1.603
