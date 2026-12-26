@@ -30,8 +30,8 @@ Hard flies (95+ mph, 25 to 50 degrees) that stay in: .112 / .061. MLB's parks ru
 4. **Then one arm** with the levers that have a cause.
 
 ## Gates (part 2)
-- Hits on hard flies that stay in: .085 to .105 (MLB's middle park .097); 35 to 50 degrees at least half of MLB's.
-- Doubles by launch, by side and by exit speed: each row of `doubleskind.py` within .025 a team-game of MLB's (now up to .054); their total 1.516 to 1.642; triples .1225 to .1513.
+- **Changed by 520d.** Hits on hard flies that stay in, MLB's plain-park balls through our field: .072 to .090 in all; by launch .208 and .068 within .015, 35 to 40 at .018 or more, 40 to 50 at .004 or more. *(It was .085 to .105, from parks with tall walls in them.)* And no catch after the ball touched the wall.
+- Doubles by launch, by side and by exit speed: each row of `doubleskind.py` within .025 a team-game of MLB's (now up to .054); their total 1.50 to 1.60 (520d: odd walls add about .04 in 12c); triples .1225 to .1513.
 - MLB's own balls through our field keep MLB's homers and doubles as 515 has them; catches by time and distance no worse than its 32 of 36 cells.
 - Homers 1.104 to 1.185, hits on grounders .2633 to .2741; whole curves typical 2.1 x, 13 of 66 over 4 x or fewer; game time within 5 %.
 **A field or flight change is judged on MLB's own balls** (515a). Contact is closed: don't touch what 4b24 set.

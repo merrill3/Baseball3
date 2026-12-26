@@ -17106,3 +17106,19 @@ Asked for by the owner ("Anything still weird? We could ask gemini"). MLB's 35,3
 2. **Above 35 degrees our outfielders never miss.** MLB's 26 parks without Boston, Colorado, San Francisco and Pittsburgh: .241, .083, .033, .013 by launch (25, 30, 35, 40 to 50). Ours: .232, .060, .006, .000. *So odd parks are only part of it.*
 3. **More than half of our hits (54 %) are balls that reach the wall in the air;** past 30 ft short of it, from 30 degrees up, next to nothing falls.
 4. 🚩 **My brief was out of date:** it says a ball's own carry varies by about 3 ft. That was before the drag and spin draws; now it is about 10 ft (9 to 12), MLB 14.9 with parks, weather and tracking in it. Carry can't be the main cause on MLB's own balls, but it isn't done either.
+
+### 520d. Gemini on hard flies, checked: a real bug, and my target was wrong (the architect, Dec 26, 2026)
+The owner pasted an outside answer to `gemini/deep-flies.md`. Each claim used was tested here first.
+1. 🚩 **A bug it pointed at (its first remark):** our fielders catch balls **after** they touched the wall, and it counts as an out. By the rules the ball is live. `ball.js`, `catchable()`: nothing stops at `path.wall.t`. On MLB's hard flies: 233 of 6,520 that reach the wall in the air, 37 of the 49 that hit it 10.5 to 14 ft up (`r24arch/wallcatch.py`). Mending it adds .005 to hits on hard flies. Goes into 4b25.
+2. 🚩 **The gate in my brief was wrong.** .085 to .105 came from MLB's middle park, tall walls and all; our parks have plain walls (6 to 12 ft but for one side in New York). **MLB's eleven plain parks give .081; the same balls in our field .082, .087 with the bug mended** (`plainparks.py`). So the total is right and the slant wrong:
+
+| Launch | 25-30 | 30-35 | 35-40 | 40-50 |
+|---|---|---|---|---|
+| MLB, plain parks | .208 | .068 | .027 | .008 |
+| Ours, same balls, bug mended | .246 | .069 | .010 | .002 |
+
+*Pushing to .097 would have bent the outfielders to do the walls' job, and 12c's park shapes would then have added it a second time.*
+3. **Tall walls** (its test 1, `tallwalls.py`): at 35 to 50 degrees, tall-wall zones of the other 26 parks give .091 and .030, the rest .026 and .010. It foretold .018 to .023 for plain parks at 35 to 40; it is .027. So tall walls matter, but aren't the first cause.
+4. **Plain walls are hard too** (its test 2): plain parks at 35 to 40 degrees, within 10 ft of the shortest homers there .13, 10 to 20 ft .06, 20 to 30 ft .013, past 30 ft .002. It foretold .08 to .14 at the wall (right) and .006 to .011 in the open (too high). **Balls lost in the sun or between two fielders are too few to build.**
+5. **Doubles** should stay about .04 a team-game under MLB's total until 12c brings odd walls (hard flies in the four odd parks and the tall zones, over what plain parks give). New gate for 4b25: 1.50 to 1.60.
+6. *Not checked, used only as a pointer:* its budget for the spread of carry (wind 8 to 11 ft, the ball's drag 6 to 9, air 6 to 7, spin 3 to 5), for the weather step after R.
