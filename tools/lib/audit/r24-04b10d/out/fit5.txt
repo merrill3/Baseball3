@@ -1,0 +1,39 @@
+===== G cost 172 [1.034, 0.746, 0.373, 0.697, 0.6, 2.452, 3.596, -13.769, 3.51, 0.071, 0.066, -0.141, 0.072, 0.172, 0.124, -0.068, 0.03, 0.523, -0.229, 0.0, 0.0, 0.0]
+ | nine cells ours-MLB +0.3 -1.0 -0.1 -2.2 -0.8 +1.3 -1.2 +0.2 -0.5 | by type FF +1/-1/+1 SI +2/+1/-2 FC +2/+1/-4 SL +1/+2/+2 ST +1/+1/+3 CU +2/+1/+3 CH +1/+2/+0 FS +2/+1/-2 | all by strikes 26.0 24.9 23.8
+    bat's direction on contact, mean and sd by group: fast 1.7 (16.6) 3.7 (16.5) 5.0 (16.3); break -11.5 (15.5) -9.0 (15.4) -7.9 (15.5); change -7.3 (15.2) -5.0 (15.3) -3.7 (15.3);
+      fast 0 missed by direction 74/36 46/21 24/16 15/12 14/12 18/15 28/26 42/43 59/69 | by height, ours-MLB . -5 +6 +4 +1 +1 -4
+      fast 1 missed by direction 67/31 43/16 23/10 14/8 13/8 16/11 24/20 37/39 54/68 | by height, ours-MLB . -1 +7 +1 -3 +0 +0
+      fast 2 missed by direction 58/20 35/12 20/6 12/5 11/4 13/6 18/14 29/34 45/67 | by height, ours-MLB . -1 +1 -4 -5 +2 +10
+      break 0 missed by direction 95/84 79/60 56/43 34/30 18/23 14/19 18/21 31/31 51/47 | by height, ours-MLB . -7 -7 -2 +4 +6 .
+      break 1 missed by direction 93/85 75/59 51/40 31/26 17/19 12/17 15/16 28/23 48/41 | by height, ours-MLB -6 -4 -2 -0 +2 +3 .
+      break 2 missed by direction 87/84 65/55 42/34 24/21 14/14 10/11 14/11 23/14 43/35 | by height, ours-MLB -9 +1 +2 +2 +1 -3 +10
+      change 0 missed by direction 96/88 82/69 62/54 41/40 24/29 14/24 15/24 21/26 46/42 | by height, ours-MLB . -9 -4 +0 +4 +12 .
+      change 1 missed by direction 93/87 79/67 56/50 35/35 20/23 11/18 12/19 20/20 35/39 | by height, ours-MLB . -4 +1 +1 +3 +7 .
+      change 2 missed by direction 90/85 69/64 46/44 27/26 16/16 10/11 10/10 16/11 33/29 | by height, ours-MLB -14 -2 -1 -0 +1 +3 .
+fast with two strikes by height 0.0:45/44(366) 1.2:23/24(1802) 1.6:12/12(4028) 1.9:12/6(7170) 2.2:12/5(10101) 2.5:13/10(15316) 2.9:21/18(11176) 3.2:21/30(8865) 3.5:39/42(4867) 3.8:39/54(2582) 4.0:40/68(1596)
+===== H cost 166 [1.034, 0.741, 0.363, 0.683, 0.6, 2.001, 3.675, -13.314, 3.422, 0.06, 0.061, -0.102, 0.066, 0.167, 0.117, -0.078, 0.02, 0.277, -0.897, 1.201, 0.0, 0.0]
+ | nine cells ours-MLB +0.4 -1.0 -0.2 -2.1 -0.8 +1.3 -1.1 +0.2 -0.6 | by type FF +1/-1/+0 SI +2/+0/-2 FC +2/+1/-3 SL +1/+2/+2 ST +1/+1/+3 CU +2/+1/+3 CH +1/+2/+0 FS +2/+1/-2 | all by strikes 26.0 24.9 23.7
+    bat's direction on contact, mean and sd by group: fast 2.0 (16.8) 4.0 (16.6) 5.1 (16.4); break -11.5 (15.4) -9.0 (15.4) -7.8 (15.5); change -7.3 (15.1) -5.0 (15.2) -3.6 (15.2);
+      fast 0 missed by direction 74/35 46/22 24/17 15/13 14/13 18/16 28/26 42/42 59/66 | by height, ours-MLB . -2 +8 +2 +0 +3 -6
+      fast 1 missed by direction 67/31 43/17 23/11 14/9 13/9 16/12 24/20 37/38 54/65 | by height, ours-MLB . +2 +10 -0 -3 +2 -2
+      fast 2 missed by direction 58/21 35/12 20/7 12/5 11/5 13/6 18/14 29/34 45/66 | by height, ours-MLB . +7 +5 -5 -5 +4 +7
+      break 0 missed by direction 95/85 79/60 56/43 34/30 18/22 14/19 18/21 31/31 51/47 | by height, ours-MLB . -7 -7 -2 +5 +7 .
+      break 1 missed by direction 93/85 75/60 51/40 31/26 17/19 12/17 15/16 28/23 48/42 | by height, ours-MLB -6 -4 -2 -0 +2 +3 .
+      break 2 missed by direction 87/84 65/56 42/34 24/21 14/14 10/10 14/11 23/14 43/35 | by height, ours-MLB -9 +1 +2 +2 +1 -3 +11
+      change 0 missed by direction 96/89 82/70 62/55 41/40 24/29 14/24 15/24 21/26 46/42 | by height, ours-MLB . -9 -4 +0 +4 +12 .
+      change 1 missed by direction 93/87 79/67 56/50 35/35 20/23 11/18 12/18 20/20 35/39 | by height, ours-MLB . -4 +1 +0 +3 +7 .
+      change 2 missed by direction 90/86 69/64 46/44 27/26 16/16 10/11 10/10 16/11 33/29 | by height, ours-MLB -15 -3 -1 -0 +1 +3 .
+fast with two strikes by height 0.0:45/52(366) 1.2:23/28(1802) 1.6:12/12(4028) 1.9:12/4(7170) 2.2:12/4(10101) 2.5:13/10(15316) 2.9:21/21(11176) 3.2:21/30(8865) 3.5:39/40(4867) 3.8:39/49(2582) 4.0:40/60(1596)
+===== I cost 166 [1.034, 0.754, 0.4, 0.664, 0.6, 2.154, 3.708, -14.0, 3.679, 0.072, 0.079, -0.11, 0.056, 0.161, 0.109, -0.09, 0.012, 0.335, -0.844, 0.975, 0.0, 0.042]
+ | nine cells ours-MLB +0.5 -0.9 -0.3 -2.1 -0.8 +1.2 -1.2 +0.2 -0.5 | by type FF +1/-1/+0 SI +2/+1/-2 FC +2/+1/-3 SL +1/+2/+2 ST +1/+1/+3 CU +2/+1/+3 CH +1/+1/+0 FS +2/+1/-2 | all by strikes 26.0 25.0 23.7
+    bat's direction on contact, mean and sd by group: fast 1.8 (16.7) 3.8 (16.5) 5.1 (16.3); break -11.4 (15.4) -8.9 (15.4) -7.8 (15.5); change -7.2 (15.1) -4.9 (15.2) -3.6 (15.2);
+      fast 0 missed by direction 74/35 46/21 24/16 15/13 14/12 18/16 28/26 42/43 59/68 | by height, ours-MLB . -2 +8 +2 -0 +3 -4
+      fast 1 missed by direction 67/30 43/16 23/10 14/9 13/9 16/11 24/20 37/39 54/67 | by height, ours-MLB . +2 +9 +0 -3 +2 -1
+      fast 2 missed by direction 58/19 35/11 20/6 12/5 11/4 13/6 18/14 29/34 45/67 | by height, ours-MLB . +6 +5 -5 -5 +3 +7
+      break 0 missed by direction 95/85 79/60 56/44 34/30 18/22 14/19 18/21 31/31 51/47 | by height, ours-MLB . -7 -7 -2 +5 +7 .
+      break 1 missed by direction 93/85 75/60 51/40 31/26 17/18 12/17 15/16 28/22 48/41 | by height, ours-MLB -6 -4 -3 -0 +2 +3 .
+      break 2 missed by direction 87/84 65/56 42/34 24/20 14/14 10/10 14/11 23/14 43/35 | by height, ours-MLB -9 +1 +2 +2 +1 -3 +8
+      change 0 missed by direction 96/89 82/70 62/55 41/40 24/29 14/23 15/23 21/25 46/42 | by height, ours-MLB . -9 -4 +0 +4 +12 .
+      change 1 missed by direction 93/88 79/68 56/50 35/35 20/23 11/18 12/18 20/20 35/38 | by height, ours-MLB . -4 +1 +0 +3 +7 .
+      change 2 missed by direction 90/86 69/65 46/44 27/26 16/16 10/11 10/10 16/11 33/29 | by height, ours-MLB -14 -2 -1 -0 +1 +3 .
+fast with two strikes by height 0.0:45/51(366) 1.2:23/27(1802) 1.6:12/12(4028) 1.9:12/5(7170) 2.2:12/4(10101) 2.5:13/10(15316) 2.9:21/20(11176) 3.2:21/30(8865) 3.5:39/39(4867) 3.8:39/49(2582) 4.0:40/61(1596)

@@ -405,9 +405,10 @@
   // Where a swing that reaches the ball meets it: a share of the two radii together, + with the bat under. Its *where* error keeps its
   // place inside the reach, quantile for quantile, turned onto MLB's own miss (Savant's, square to the closing line): a bell round the
   // swing's usual miss, tighter for a better Launch rating. more: inches the bat passes farther over it; wider: x the bell's spread. Draws nothing.
-  function place(w, pitch, off, mean, sd, reach, more, wider) {
+  // usual: the swing's usual miss, where `mean` is the middle of the draw that decided whether it reached the ball (they differ with SWING.pass).
+  function place(w, pitch, off, mean, sd, reach, more, wider, usual) {
     const H = T().SWING.hit, L = B3.league, up = mean > 0, F = (v) => (up ? L.pnorm(-(v - mean) / sd) : L.pnorm((v - mean) / sd));
-    const a = F(-reach), b = F(reach), m = H.c1 * (mean + near(w, pitch, 'aim')) + more, s = H.s * wider * w.b.bat.launchK / T().BAT.launchK;
+    const a = F(-reach), b = F(reach), m = H.c1 * (usual + near(w, pitch, 'aim')) + more, s = H.s * wider * w.b.bat.launchK / T().BAT.launchK;
     const A = L.pnorm((-H.R - m) / s), Z = L.pnorm((H.R - m) / s), q = Math.abs(b - a) < 1e-9 ? 0.5 : clamp((F(off) - a) / (b - a), 0, 1);
     let v = m + s * L.qnorm(clamp(A + q * (Z - A), 1e-9, 1 - 1e-9));
     const D = H.draw;
@@ -438,12 +439,18 @@
       W.reach * Math.pow(Math.max(0, B3.data.zoneEdge(pitch.x, pitch.z) + W.near), W.pow) + (two ? W.two : 0);
     const y = S.batSd * z - lost, dv = Math.exp(W.own * (hitter.steady || 0)) * (W.up + y - W.tail * Math.pow(Math.max(0, -y - W.tip), W.bend));
     const bat = hitter.batSpeed + dv;
-    const wide = e.sd * short * Math.max(0.5, 1 + S.effort * z), off = r.normal(e.mean, wide);
+    // R2.4 step 4b10d (SWING.pass, off without it): what decides a miss reads his bat's height on a fastball by `mid` inches and `slope` a foot
+    // up more, and on any pitch never more than `floor` inches under the ball.
+    const P = S.pass, mean = P ? Math.max(e.mean + (i ? 0 : P.mid + P.slope * (pitch.z - 2.55)), -P.floor) : e.mean;
+    const wide = e.sd * short * Math.max(0.5, 1 + S.effort * z), off = r.normal(mean, wide);
     const out = { r: 'S', off: Math.round(off * 100) / 100, bat: Math.round(bat * 10) / 10 };
     // A mistimed swing meets the ball with less of the bat in its path (the arc is off), so it misses more.
     const v = tm / S.missMs;
     // R2.3j3b (s2's reach per type, state.md 257): the bat's reach x TYPE[t].reach; R2.4 step 4b21: and by how near the pitch is to each type.
-    const reach = S.radius * T().TYPE[pitch.type].reach * Math.exp(near(w, pitch, 'reach')) * Math.max(0, 1 - S.timeRadius * v * v);
+    // R2.4 step 4b10d (SWING.mistime, off without it): [fastballs, slow pitches] what being `at` ms away costs the reach, as MLB's misses show:
+    // a bat far ahead of a slow pitch misses nearly every time.
+    const L = S.mistime, u0 = L ? (tm - L.at[i]) / S.missMs : 0;
+    const reach = S.radius * T().TYPE[pitch.type].reach * Math.exp(near(w, pitch, 'reach')) * (L ? Math.exp(-L.cost[i] * u0 * u0) : Math.max(0, 1 - S.timeRadius * v * v));
     if (Math.abs(tm) > S.missMs || Math.abs(off) > reach) return out; // whiff
     // The contact (R2.4's joint build, state.md 509 to 516). First how far out front it is met: MLB's depth for this *when* error, fewer
     // inches a ms for a faster pitch; farther out for an inside pitch and, by type, a low one (hit.deep); less what our contact reads too
@@ -457,7 +464,7 @@
     // The bat passes farther over the ball at its end and past climb.from inches out front, where it has begun to climb over it.
     const past = A.over * end + A.climb.fall * Math.max(0, out0 - A.climb.from) - A.climb.rise * clamp(out0 - 30, -20, 20);
     // Where on the bat's round side. A ball met near the center stays in front; one glanced goes back or away (hit.keep).
-    const x = place(w, pitch, off, e.mean, wide, reach, past, 1 + A.wide * end), glanced = !r.chance(1 / (1 + Math.pow(Math.abs((x * H.R - H.keep[0]) / H.keep[1]), H.keep[2])));
+    const x = place(w, pitch, off, mean, wide, reach, past, 1 + A.wide * end, e.mean), glanced = !r.chance(1 / (1 + Math.pow(Math.abs((x * H.R - H.keep[0]) / H.keep[1]), H.keep[2])));
     // The bat's climb there, degrees: more out front, for a higher pitch, a harder swing, a Lift swing and a hitter who lofts the ball
     // (loft: hidden, from the id), less for a ground-ball shape (step 1.3); the rest is his Launch rating's noise.
     const path = hitter.swingPath || 0; // Swing path (Session 11): Lift raises his launch angle and pulls more
@@ -537,7 +544,9 @@
     const late = lateAt(pitch.speed * fe) - M.gearUp * lateAt(ff * fe);
     // R2.2c: his hidden consistency (timingCons) widens or narrows the spread, and his hidden lean (timingLean) shifts it.
     const sd = w.b.bat.timingSd * (w.b.bat.timingCons || 1) * familiar(w).timingSd * Math.pow(pitch.speed * fe / M.refMph, M.sdPow); // familiarity: times him better
-    return Math.round(late - early + (w.b.bat.timingLean || 0) + g.rng.normal(0, sd));
+    // R2.4 step 4b10d (TIMING.wait, off without it): he looks for a fastball early and waits with two strikes: ms by count, [balls][strikes].
+    const wait = M.wait ? M.wait[Math.min(g.balls, 3)][Math.min(g.strikes, 2)] : 0;
+    return Math.round(late - early + (w.b.bat.timingLean || 0) + wait + g.rng.normal(0, sd));
   }
 
   // Feet a type falls on its way at an average pitcher's speed (4b10c): gravity over its flight, less its own lift.
