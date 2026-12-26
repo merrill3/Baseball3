@@ -17897,3 +17897,24 @@ MLB shows only who made it and who kept the job. Two current steps leaned on tha
 - Slow bats with the most misses are 4 % of slow-bat regulars and 18 % of the little used: some choosing shows inside MLB, but the tie is as strong among bench players (527b), so most of it would lie before MLB.
 - *Careful:* a hitter who gains speed may be healthier or better at everything, which hides a cost; and both years needed a job.
 - `SWING.speedCost` (.046) is the **owner's choice** (Session 10). No change without them; it comes up with the growth steps, once the outside answer is tested.
+
+### 527d. Gemini's answer on the price of power, tested; and our hardest swings miss the wrong way (Dec 26, 2026)
+Scripts in `r24arch/`: `powertests.py`, `powerhalf.py`, `ownswings.py`, `ownswings2.py` (outputs in `out/`). 369 tests pass on the merged code, the 1,000-game check too (`8f71bea7`).
+| Gemini's claim | MLB says |
+|---|---|
+| Choice of swing is the main cause; at the same attack angle and length the 1.1 falls to .3 to .5 | **No:** still 1.14 ± .06 in 25 bins; .96 with the angle held, halves crossed |
+| Year two at 100 swings instead of 300: +.22 becomes +.5 to +.7 | **No:** +.26 ± .13 |
+| Speed lost with age brings .3 to .8 more misses a mph | **Not shown:** 31 or older -.11 ± .54 among those who lost speed. Misses do rise .7 to 1.0 a year from 28 on with bat speed about level: that is age, not speed |
+| The +8 mph drop is contact depth or sitting on a pitch | **No:** it stays or grows with either held (-12.8, -10.2). Unexplained |
+| The empty corner (fast bat, few misses) disproves choosing | **No:** a made-up pool with *no* tie empties it as well when clubs choose on both. But for the whole 1.07 the other skills must count only half as much as these two; as much gives .7, half again as much gives .35. *So choosing can be a third to two thirds* |
+| A gain that comes with a steeper swing is what costs | **Yes:** one hitter from year to year, +.05 ± .13 a mph and **+.82 ± .08 a degree** together; between hitters +.75 a degree. The same price both ways |
+
+*Missing for this:* those who fell under 100 swings (107 of 785) had bats 0.9 mph slower and 1.8 points more misses, so both aging and change are seen on survivors.
+🚩 **Our own gap: a hitter's harder swings must miss more, ours miss less** (same type, place, strikes; -8 to +5 mph from the own average, points a mph):
+| | MLB | Today | W2 |
+|---|---|---|---|
+| All | +.70 | -.05 | **-.48** |
+| Fastballs | +.97 | -.33 | **-1.57** |
+| Slow pitches | +.40 | +.29 | +.93 |
+
+*Likely cause, from the code:* `SWING.slow` makes late swings slow and `mistime` makes them miss; `effort` (.005) charges next to nothing for swinging hard. `effort` was sized on one slope over the whole range (ledger, .48 an SD), which MLB's curve bends at both ends: an average hid it. *To settle in the step:* 6630's line read this slope the other way round. **W2 stays accepted, off, but doesn't go in the game like this:** step **4b10g** (a swing's own speed against its misses, whole curve by pitch kind) runs after 4b10f, before the port.
