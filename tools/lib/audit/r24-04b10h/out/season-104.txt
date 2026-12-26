@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/user/Baseball3/tools/lib/audit/r24-04b10h/../r24-04b10b/season10b.py", line 19, in <module>
+    S=[(a.split('=')[0],read(a.split('=')[1])) for a in sys.argv[1:]]
+                             ~~~~~~~~~~~~^^^
+IndexError: list index out of range

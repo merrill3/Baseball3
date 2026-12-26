@@ -12,3 +12,8 @@ p2 1169 | Raw Power points a mph 4.9
   path held                                   K +0.93±0.05 HR +0.35±0.01 w +7.23±0.35 wc +14.93±0.44 EV +0.79±0.02 hh +2.61±0.05 LA -0.11±0.03 fly -0.10±0.04 sq -0.47±0.05 hrf +2.29±0.10
   path and all other ratings held             K +0.48±0.04 HR +0.37±0.01 w +7.43±0.33 wc +13.85±0.46 EV +0.79±0.01 hh +2.57±0.04 LA -0.07±0.03 fly +0.01±0.04 sq -0.47±0.04 hrf +2.17±0.11
    ratings a mph (points): contact -1.77 (r -0.34) barrel -0.23 (r -0.05) vision -0.35 (r -0.07) discipline +1.40 (r +0.27) path -0.01 (r -0.00)
+s1 1167 | Raw Power points a mph 4.9
+  alone                                       K +0.96±0.06 HR +0.33±0.02 w +7.43±0.35 wc +15.15±0.51 EV +0.64±0.02 hh +2.47±0.05 LA -0.11±0.05 fly -0.13±0.05 sq -0.94±0.05 hrf +2.44±0.11
+  path held                                   K +0.97±0.05 HR +0.33±0.01 w +7.44±0.35 wc +15.23±0.45 EV +0.64±0.02 hh +2.48±0.05 LA -0.10±0.03 fly -0.12±0.04 sq -0.94±0.05 hrf +2.46±0.10
+  path and all other ratings held             K +0.50±0.04 HR +0.36±0.01 w +7.67±0.34 wc +14.07±0.47 EV +0.64±0.01 hh +2.44±0.04 LA -0.07±0.03 fly +0.00±0.04 sq -0.92±0.04 hrf +2.30±0.10
+   ratings a mph (points): contact -1.85 (r -0.35) barrel -0.22 (r -0.05) vision -0.31 (r -0.06) discipline +1.49 (r +0.29) path -0.04 (r -0.01)

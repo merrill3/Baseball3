@@ -1,0 +1,100 @@
+===== MLB 941356 sd of own speed 4.48
+FAST share by direction 0 1 3 9 20 26 23 12 6 | missed 48 32 17 12 12 14 19 27 39
+   0 strikes missed 58 41 20 12 12 15 20 28 42
+   1 strikes missed 46 30 17 12 12 14 20 27 38
+   2 strikes missed 32 23 16 11 11 14 18 25 36
+   own speed: groups -12 -8 -5 -3 -1 1 3 5 8 | share 1 3 6 9 15 21 21 14 7 2 | misses against usual +6.9 -3.8 -4.8 -3.9 -2.0 +0.2 +2.6 +4.0 +1.7 -8.4 | -8 to +5 a mph +0.96
+   by direction: own mph +1.0 +2.5 +2.9 +2.6 +1.8 +0.6 -0.7 -2.4 -5.3 | sd 4.8 4.5 4.0 3.7 3.5 3.5 3.7 4.1 4.9
+   a harder mph at the same direction and place, points: all +2.56 | by direction . +1.43 +1.43 +1.31 +1.51 +2.22 +3.25 +4.31 +3.49 | by height (1.6 2.2 2.9 3.5) +1.68 +1.29 +2.16 +3.55 +3.80 | by strikes +2.53 +2.68 +2.48
+   missed by direction (down: soft <-5, -5 to -1, -1 to 3, over 3)
+      50 29 5 5 3 4 7 13 31
+      84 21 11 5 5 6 11 23 46
+      69 32 18 10 10 14 24 40 59
+      46 29 18 13 16 23 33 42 41
+SLOW share by direction 5 9 16 23 22 15 7 3 1 | missed 92 70 44 26 16 12 12 16 29
+   0 strikes missed 93 72 45 27 17 13 13 17 38
+   1 strikes missed 94 71 46 26 16 12 12 17 25
+   2 strikes missed 89 68 43 25 16 12 12 15 28
+   own speed: groups -12 -8 -5 -3 -1 1 3 5 8 | share 2 4 7 9 15 19 19 13 8 3 | misses against usual +2.7 -1.8 -1.8 -1.4 -0.5 -0.0 +1.0 +2.0 +0.4 -8.6 | -8 to +5 a mph +0.38
+   by direction: own mph -1.1 +0.1 +0.7 +0.8 +0.3 -0.7 -2.1 -3.9 -7.0 | sd 4.8 4.7 4.6 4.5 4.4 4.4 4.6 4.9 5.6
+   a harder mph at the same direction and place, points: all +1.11 | by direction +0.12 +1.39 +1.65 +1.43 +0.85 +0.66 +1.00 +2.02 +1.68 | by height (1.6 2.2 2.9 3.5) +1.35 +0.99 +0.85 +1.67 +2.78 | by strikes +1.14 +1.18 +1.04
+   missed by direction (down: soft <-5, -5 to -1, -1 to 3, over 3)
+      89 60 35 20 15 12 11 13 26
+      93 69 40 21 11 8 9 15 41
+      94 74 47 26 15 11 12 23 46
+      88 70 48 29 19 14 15 24 55
+===== today 1388717 sd of own speed 4.79
+FAST share by direction 1 2 5 11 17 22 21 13 9 | missed 32 24 21 18 17 17 19 22 32
+   0 strikes missed 32 25 22 19 19 19 20 24 33
+   1 strikes missed 33 24 20 19 18 18 19 22 32
+   2 strikes missed 31 23 19 17 16 15 16 20 31
+   own speed: groups -12 -8 -5 -3 -1 1 3 5 8 | share 2 4 7 9 14 19 19 14 10 3 | misses against usual +8.3 +4.2 +2.1 +1.2 +0.3 -0.4 -0.9 -1.2 -1.5 -1.5 | -8 to +5 a mph -0.32
+   by direction: own mph +1.5 +1.7 +1.8 +1.7 +1.3 +0.7 -0.4 -1.7 -4.2 | sd 4.1 4.1 4.0 4.1 4.1 4.3 4.5 4.9 5.9
+   a harder mph at the same direction and place, points: all -0.10 | by direction -0.25 -0.14 -0.13 -0.06 -0.01 -0.04 -0.01 -0.04 -0.46 | by height (1.6 2.2 2.9 3.5) -0.14 -0.08 -0.05 -0.10 -0.37 | by strikes -0.09 -0.08 -0.12
+   missed by direction (down: soft <-5, -5 to -1, -1 to 3, over 3)
+      28 24 19 18 17 18 19 22 35
+      32 23 21 18 17 17 19 22 31
+      30 24 21 18 17 17 18 21 29
+      32 23 20 18 17 17 18 22 27
+SLOW share by direction 12 8 14 21 20 15 7 2 0 | missed 61 44 36 31 27 25 24 24 26
+   0 strikes missed 60 44 38 32 29 27 25 27 27
+   1 strikes missed 61 45 36 31 28 26 25 27 27
+   2 strikes missed 62 43 35 30 25 24 23 21 24
+   own speed: groups -12 -8 -5 -3 -1 1 3 5 8 | share 2 4 7 9 14 19 19 14 10 2 | misses against usual -2.6 -2.3 -1.9 -1.5 -0.8 -0.4 +0.7 +1.3 +1.8 +2.7 | -8 to +5 a mph +0.34
+   by direction: own mph +1.2 +1.2 +0.9 +0.5 -0.2 -1.2 -2.4 -3.8 -6.0 | sd 4.4 4.3 4.3 4.4 4.5 4.8 5.1 5.6 6.4
+   a harder mph at the same direction and place, points: all -0.05 | by direction -0.09 -0.11 -0.03 +0.03 -0.08 -0.02 -0.11 +0.07 -0.49 | by height (1.6 2.2 2.9 3.5) -0.07 -0.05 +0.00 -0.04 -0.56 | by strikes -0.12 +0.01 -0.05
+   missed by direction (down: soft <-5, -5 to -1, -1 to 3, over 3)
+      62 44 36 29 27 24 23 24 28
+      61 44 36 31 26 24 23 22 29
+      61 43 36 30 26 24 21 21 26
+      61 44 35 30 26 22 22 19 19
+===== p2 1367604 sd of own speed 4.87
+FAST share by direction 1 2 5 11 17 22 21 12 9 | missed 55 36 23 14 10 12 19 30 39
+   0 strikes missed 56 36 23 14 11 13 20 30 39
+   1 strikes missed 54 35 23 14 11 12 20 30 38
+   2 strikes missed 56 37 24 13 9 10 18 29 39
+   own speed: groups -12 -8 -5 -3 -1 1 3 5 8 | share 2 4 7 9 14 19 19 14 10 3 | misses against usual -6.2 -5.8 -4.6 -3.0 -1.4 +0.2 +2.8 +3.3 +1.7 -0.9 | -8 to +5 a mph +0.83
+   by direction: own mph +1.4 +1.6 +1.7 +1.6 +1.3 +0.6 -0.4 -1.7 -4.2 | sd 4.1 4.0 4.0 4.0 4.1 4.3 4.6 5.0 6.0
+   a harder mph at the same direction and place, points: all +1.63 | by direction +5.31 +3.24 +1.42 +0.48 +0.06 +0.32 +1.47 +3.53 +5.28 | by height (1.6 2.2 2.9 3.5) +1.10 +1.18 +1.56 +2.07 +1.73 | by strikes +1.55 +1.65 +1.69
+   missed by direction (down: soft <-5, -5 to -1, -1 to 3, over 3)
+      11 11 10 11 10 10 12 14 19
+      29 18 15 11 10 11 15 22 37
+      55 34 22 13 10 12 21 38 62
+      71 46 28 15 10 13 28 54 80
+SLOW share by direction 11 8 14 21 21 15 7 2 0 | missed 89 67 45 25 15 13 15 22 36
+   0 strikes missed 89 66 45 27 17 14 18 24 47
+   1 strikes missed 90 68 45 25 16 14 15 22 36
+   2 strikes missed 90 67 44 24 14 12 14 22 33
+   own speed: groups -12 -8 -5 -3 -1 1 3 5 8 | share 2 4 7 9 13 18 19 14 10 3 | misses against usual -3.8 -2.8 -2.5 -1.7 -0.6 +0.2 +1.0 +1.5 +1.2 +1.0 | -8 to +5 a mph +0.40
+   by direction: own mph -0.5 +0.7 +0.9 +0.7 +0.2 -0.7 -1.8 -3.2 -5.4 | sd 5.1 4.6 4.6 4.6 4.7 4.9 5.3 5.7 6.5
+   a harder mph at the same direction and place, points: all +0.35 | by direction +0.44 +1.04 +0.88 +0.39 +0.03 -0.01 +0.04 +0.43 +1.03 | by height (1.6 2.2 2.9 3.5) +0.23 +0.29 +0.46 +0.72 +0.33 | by strikes +0.42 +0.36 +0.31
+   missed by direction (down: soft <-5, -5 to -1, -1 to 3, over 3)
+      85 56 36 21 15 13 14 19 31
+      89 64 41 23 15 12 14 19 37
+      90 69 45 25 15 13 14 20 44
+      92 70 48 26 15 12 13 19 43
+===== s1 1365444 sd of own speed 4.88
+FAST share by direction 1 2 5 11 17 22 21 12 9 | missed 54 36 24 14 10 12 20 30 39
+   0 strikes missed 53 35 23 14 11 13 21 30 39
+   1 strikes missed 55 35 24 14 11 13 20 30 39
+   2 strikes missed 55 38 24 14 9 10 18 29 38
+   own speed: groups -12 -8 -5 -3 -1 1 3 5 8 | share 2 4 7 9 14 19 19 14 10 3 | misses against usual -5.9 -5.6 -4.4 -2.9 -1.4 +0.3 +2.6 +3.3 +1.6 -0.9 | -8 to +5 a mph +0.81
+   by direction: own mph +1.5 +1.7 +1.7 +1.6 +1.3 +0.7 -0.4 -1.7 -4.3 | sd 4.1 4.0 4.0 4.1 4.2 4.3 4.6 5.0 6.0
+   a harder mph at the same direction and place, points: all +1.63 | by direction +4.78 +3.03 +1.47 +0.46 -0.01 +0.33 +1.52 +3.55 +5.26 | by height (1.6 2.2 2.9 3.5) +0.91 +1.23 +1.57 +2.08 +1.61 | by strikes +1.54 +1.63 +1.70
+   missed by direction (down: soft <-5, -5 to -1, -1 to 3, over 3)
+      21 13 10 10 10 11 12 14 20
+      30 19 15 11 10 11 15 22 38
+      53 33 22 13 10 12 21 38 62
+      69 46 29 16 10 13 27 54 81
+SLOW share by direction 11 8 14 21 21 15 7 2 0 | missed 90 67 44 25 15 14 16 22 38
+   0 strikes missed 89 66 46 27 17 15 18 26 42
+   1 strikes missed 90 68 45 26 16 14 15 23 42
+   2 strikes missed 90 67 43 24 14 12 15 19 33
+   own speed: groups -12 -8 -5 -3 -1 1 3 5 8 | share 2 4 7 9 13 18 19 14 10 3 | misses against usual -4.3 -3.0 -2.2 -1.3 -1.0 +0.1 +1.0 +1.4 +1.4 +1.4 | -8 to +5 a mph +0.37
+   by direction: own mph -0.5 +0.7 +0.9 +0.7 +0.2 -0.7 -1.8 -3.3 -5.5 | sd 5.1 4.6 4.6 4.5 4.7 4.9 5.3 5.8 6.2
+   a harder mph at the same direction and place, points: all +0.36 | by direction +0.39 +1.22 +0.94 +0.41 +0.02 -0.05 +0.01 +0.55 +1.03 | by height (1.6 2.2 2.9 3.5) +0.21 +0.33 +0.45 +0.76 +0.73 | by strikes +0.43 +0.39 +0.31
+   missed by direction (down: soft <-5, -5 to -1, -1 to 3, over 3)
+      85 55 35 21 15 13 14 18 32
+      89 63 40 23 15 13 14 18 38
+      91 69 46 26 15 13 15 22 39
+      91 71 47 26 15 12 14 23 38
