@@ -1,0 +1,20 @@
+easy fastballs 32717 : 5 points fewer misses, exit speed with this swing's bat speed held: mean -0.27 (0.09)
+   by quantile: 5th -0.27 (0.24) | 10th -0.26 (0.19) | 25th -0.36 (0.14) | 50th -0.35 (0.09) | 75th -0.24 (0.07) | 90th -0.13 (0.07) | 95th -0.03 (0.07)
+   depth +0.17 (0.13)  its spread +0.05 (0.03)  along the body-to-ball line -0.24 (0.10)  this swing's bat speed +0.07 (0.03)
+   mean with where it is met held too: -0.18 (0.09)
+every ball in play 280050 : 5 points fewer misses, exit speed with this swing's bat speed held: mean -0.14 (0.07)
+   by quantile: 5th -0.02 (0.12) | 10th -0.06 (0.10) | 25th -0.08 (0.10) | 50th -0.21 (0.07) | 75th -0.17 (0.06) | 90th -0.14 (0.05) | 95th -0.14 (0.05)
+   depth +0.21 (0.14)  its spread +0.16 (0.03)  along the body-to-ball line -0.12 (0.10)  this swing's bat speed -0.01 (0.01)
+   mean with where it is met held too: +0.06 (0.09)
+soft level foul    n 117717 | bat speed 68.3, under 60: 9 % | depth beside his usual -5.7 in; >1 sd late 50 %, early 10 % | bat direction +7.6 | reach -0.0 in, spread 6.8 | two strikes 39 % | on time and full speed 36 %: exit speed a mph of pitch +0.56, of bat +0.16
+hard level foul    n  75793 | bat speed 70.7, under 60: 6 % | depth beside his usual -1.5 in; >1 sd late 42 %, early 36 % | bat direction +0.9 | reach -1.6 in, spread 6.6 | two strikes 40 % | on time and full speed 21 %: exit speed a mph of pitch -0.25, of bat +0.42
+steep foul         n 145204 | bat speed 70.5, under 60: 4 % | depth beside his usual +0.9 in; >1 sd late 15 %, early 23 % | bat direction -2.8 | reach -0.7 in, spread 6.4 | two strikes 38 % | on time and full speed 56 %: exit speed a mph of pitch +0.43, of bat +0.46
+in play            n 373589 | bat speed 71.1, under 60: 4 % | depth beside his usual -0.1 in; >1 sd late 16 %, early 16 % | bat direction -0.3 | reach -0.0 in, spread 6.1 | two strikes 38 % | on time and full speed 62 %: exit speed a mph of pitch +0.08, of bat +0.79
+in play, under 80  n  92192 | bat speed 67.6, under 60: 10 % | depth beside his usual +0.6 in; >1 sd late 19 %, early 24 % | bat direction -2.1 | reach -0.3 in, spread 8.1 | two strikes 40 % | on time and full speed 45 %: exit speed a mph of pitch -0.06, of bat +0.22
+244016 four-seamers swung at; misses in the zone 17.5 %, above 39.7
+  misses held                        bat speed in the zone +0.078 (0.015), extra above it +0.023 (0.025) log-odds an SD
+  + the pitch: speed, rise, height   bat speed in the zone +0.080 (0.016), extra above it +0.015 (0.027) log-odds an SD
+  + swing length, depth              bat speed in the zone +0.067 (0.018), extra above it +0.013 (0.030) log-odds an SD
+  + attack angle                     bat speed in the zone +0.058 (0.021), extra above it +0.010 (0.031) log-odds an SD
+  zone: misses by hitters' bat speed, fifths: 12.5 15.9 18.1 19.4 21.5
+  above: misses by hitters' bat speed, fifths: 28.1 36.9 40.8 45.0 48.0

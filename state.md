@@ -16685,3 +16685,55 @@ The owner, on 517a's point 4: "I think it may be number one, giving more playing
 - **A rough split** of the 90 busiest hitters' gap (.020 of wOBA): about half is the league's level, low for everybody, and about half playing time. *Gloves and injuries aren't in this.*
 - 🚩 **A question for the owner, after the review:** our clubs know a player's true ratings, so a hot bat tells them nothing new, and playing it is no smarter. MLB's clubs don't know. *My pick: the computer's managers also weigh results, on-base and power before average, and the glove by position; how much is one of the thirty clubs' settings.* It belongs with the computer clubs (roadmap), not in contact.
 - **Merged:** the dropped foul fly (`2b89adc8`): an error and a foul, the batter still up.
+
+### 517c. Ratings go into hiding, for a trial (owner's choice, Dec 26, 2026)
+The owner, after 517b: "I think we should hide ratings, both to the computer managers AND the users tbh", then, given three ways, "Lets go with fully hidden", to go back if it proves too complicated for them and friends. In their words and in full: `docs/gameplay/decisions.md`.
+- **R's work doesn't change or get easier:** ratings stay underneath and may be shown again ("50/50"), so names, prices, scales and tests hold.
+- **It settles 517b's question:** computer managers will judge by results and measurements, so playing time follows hitting for a real reason. 10c works from what a hitter's results have shown.
+- 🚩 **Open, for me:** when managers start doing that, who plays changes, and so do the league's totals. The season review says by about how much. If it is more than R2.5 can shrug off, I ask the owner whether that one piece moves into R.
+
+### 517d. Contact isn't broken: the number was another rating's; one real gap is behind it (Dec 26, 2026)
+The owner: "look into the contact rating, keep going". Tools in `r24arch/`: `contactwhy.js` and `.py` (111,000 plate appearances replayed at each level), `contactmlb.py`, `contactkinds.py`, `contactfouls.py`; results in `out/`.
+1. **My mistake, and an old one in the tool:** "ten points of Contact add .001 to the average" (517, and what I told the owner) is **Barrel's** number. `calibrate.js` printed Barrel's row under Contact's name since the ratings were renamed (R2.0b). Mended. **Contact's own is +.0063** (whole lineup, 50 to 60; error .0008), Raw Power's +.0063, Vision's +.0109, Launch's +.0042, Barrel's +.0025.
+2. **Contact works like MLB's bat-to-ball skill.** Five points fewer misses, other skills held: average +.0124 (error .0009), MLB +.0111 (.0012); exit speed no change in both.
+3. 🚩 **The real gap: saved misses turn into fouls too often.** Of the swings a better contact hitter saves, MLB's put 77 % in play, ours 56 %. So our fifth of hitters who miss least strikes out 16.4 % (MLB 14.0) and fouls 51.2 % of the balls it touches (48.0). *This is part of why our best hitters are short.*
+4. **Cause, read in the code, not yet tested by a change:** once a ball is touched, how far off center it is met comes from a bell whose width has the Launch rating in it and not Contact (`pitch.js`, `place`). A better contact hitter touches more balls and is no nearer the middle on them. **Making the bell narrower would raise exit speed, which MLB's don't show;** so timing may be the better lever. That is the question for Gemini (`gemini/contact.md`).
+5. **Also new:** covering fastballs off the plate is partly its own skill in MLB (it goes with fastballs in the zone at .74, ours .97), and MLB's hitters differ more off the plate and less in the zone. 
+6. **Flies fall too rarely for hits:** 25 to 50 degrees, .224 (MLB .260); liners .645 in both; grounders .262 (.272). Flies are most of the low average. *515's reading that MLB's own balls get MLB's hits from our fielders stands, so it is our flies: 95+ mph 38 % (MLB 41).*
+**Where they go:** 3 and 6 on contact's leftovers (516a point 4), after the review; 5 with 4b10.
+
+### 517e. Gemini's answer on contact, checked on MLB (Dec 26, 2026)
+Asked in `docs/overhaul/r24/gemini/contact.md`. It made predictions with numbers; `r24arch/contactgem.py` and `highheat.py` read them (MLB 2024 to 2026, out: `contactgem.txt`), and the fix was tried on a copy of the engine.
+
+| Its claim | Prediction | MLB | |
+|---|---|---|---|
+| Fouls chopped or popped up don't change with contact skill; level ones do | -0.5 to +0.2; +1.0 to +1.6 | **+0.16; +1.02** (5 points fewer misses) | **right** (ours +1.77; +0.44: the wrong way round) |
+| Saved swings come on the hardest pitches, which hides harder contact on easy ones | easy fastballs +0.2 to +0.6 mph | -0.17 (.15) | **wrong** |
+| Better contact hitters swing shorter and flatter | 0.25 to 0.45 ft shorter; tilt 1.5 to 3 degrees flatter | -0.01 ft; 1.2 degrees flatter | length wrong; tilt half right, a small part of it |
+| Fastballs above the zone are a skill of their own | none given | true spread **13.8 points, ours 5.9**; it goes with fastballs in the zone at .60 | **right, and large** |
+| Swing tilt is what makes it | none given | tilt +0.9 points an SD; **bat speed +5.1**, attack angle +2.7 | mostly wrong: fast bats miss high heat |
+| How far outside hitters chase explains the rest | none given | the same with place held (.62, .63) | wrong |
+
+1. **The cause in 517d (point 4) is confirmed by a trial.** Let the bell's width follow Contact to a power k: saved misses put in play go 56 %, 64, 70 and 87 at k 0, .5, 1 and 2 (MLB 77, so k near 1.4).
+2. 🚩 **Alone it overpays:** ten points of Contact would then add about .011 to the average (.006 now), .4 mph and 2 to 4 more hits per 1,000 balls hit, where MLB's better contact hitters get fewer. **To try first in the leftovers step:** draw in only the edge of the bell (what becomes a glanced foul), and leave the middle alone. *Not tried. Never by tying Contact harder against power (495j).*
+3. **Level fouls: ours 10 of 100 swings, MLB 19;** glanced or steep ones 30, MLB 20. The hard level ones are about right (6.8 and 7.5), so the soft level ones are missing: 510c's open end about soft low fouls, now with its size.
+4. **High heat goes to 4b20b** (swings by height), with bat speed as its first lever: a cost of a fast bat that MLB has and ours shows too weakly.
+5. *Not checked:* its papers and links; its remark that our 80 ms limit for a miss is far too wide.
+
+### 517f. Gemini's second round, checked: three answers for the contact step, and two of my own lines corrected (Dec 26, 2026)
+Tools: `r24arch/contactgem2.py`, `heatbybat.py`; out: `contactgem2.txt`. MLB 2024 to 2026.
+1. **Why better contact hitters foul less and don't hit harder: they save bad swings, their good ones are no better.** Its test: on easy fastballs, with each swing's bat speed held, 5 points fewer misses move exit speed by -.36 mph at the 25th and 50th percentile (errors .14, .09), -.13 at the 90th and **-.03 at the 95th** (.07). The ceiling stays, the rest gets softer. *It predicted that shape; its sizes (-.7 to -1.4 low down) were too large.* A lighter bat would have lowered every part alike: out. Balls met deeper: out (+.17 in, the other way).
+   **So the leftovers step narrows the edge of the bell and leaves the middle** (517e point 2), now with MLB behind it. *On every ball in play the shape is much fainter (-.02 to -.21).*
+2. **Soft level fouls are late swings.** MLB's are met 5.7 in deeper than the hitter's usual (hard level ones 1.5), 50 % of them more than one sd late and 10 % early, the bat pointing 7.6 degrees more the other way; 9 % come from bats under 60 mph. Of the ones met on time, exit speed follows the pitch (+.56 a mph) and not the bat (+.16): balls that glance back. *All four as predicted, or near it.*
+3. 🚩 **Corrects 517e point 3:** "level fouls 10 of 100 swings, MLB 19" was mostly a label. Ours that glance get no launch angle; Statcast gives one. Given theirs, 26 % of them are level, so ours are about 17 (MLB 19), over 50 degrees 14 (9), under -20 9 (6). **What stays wrong:** our level glances are too hard (a quarter under 80 mph), and extra contact still becomes steep fouls.
+4. 🚩 **Corrects 517e's "fast bats miss high heat":** they miss every fastball more, by the same factor up there as in the zone (extra above it +.02 log-odds an sd, error .03). In plain percentages it grows, and **that is what ours lacks:**
+
+| Four-seamers, misses % | MLB, slowest to fastest fifth of bats | Ours |
+|---|---|---|
+| lower zone | 10.8 to 16.3 (all 13.8) | 8.4 to 19.8 (all 13.7) |
+| top of the zone | 16.1 to 29.3 (23.1) | 18.0 to 29.2 (24.0) |
+| up to 4 in above | 25.9 to 44.3 (35.9) | 30.9 to 40.3 (36.2) |
+| more than 4 in above | **37.1 to 60.9** (50.3) | **47.4 to 51.9** (49.4) |
+
+   **The averages match to a point at every height; the hitters behind them don't.** Ours are told apart too much low in the zone and hardly at all above it. *Likely cause, from the code and not tested: up there the size of the error is mostly the pitch's place, not the hitter's.* Owner: 4b20b.
+5. **No third round needed:** what is left is ours to build and test.

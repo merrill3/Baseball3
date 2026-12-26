@@ -1,0 +1,32 @@
+
+MLB
+  hitters 300+ PA, 5 25 50 75 95th: misses a swing 14.2 20.3 24.3 28.8 33.8 | average .207 .232 .250 .268 .293
+  fifths by misses a swing, fewest first: misses | fouls | in play (of swings) | K | BB | HR (of PA) | average | on balls in play | hits a ball hit, homers too | chases
+   15.6 40.2 44.2 | 14.0  8.1 2.25 | .265 .293 .314 | 26.3
+   21.2 39.2 39.6 | 18.6  8.3 2.92 | .256 .294 .323 | 27.4
+   24.3 38.6 37.0 | 21.6  8.3 3.29 | .251 .296 .330 | 27.7
+   27.8 37.6 34.6 | 24.5  8.3 3.61 | .248 .302 .340 | 28.7
+   32.5 35.7 31.8 | 28.5  9.0 4.32 | .242 .306 .355 | 28.8
+  misses by kind: true spread, points: fast, zone 5.5 | fast, off 8.0 | slow, zone 4.9 | slow, off 10.6
+  how the kinds go together (noise taken out):
+   fast, zone   1.00
+   fast, off    0.74  1.00
+   slow, zone   0.60  0.66  1.00
+   slow, off    0.47  0.70  0.88  1.00
+  by strikes: misses, fouls, in play, fouls among touched: 0: 25.8 37.4 36.8, 50.4 | 1: 25.8 37.5 36.7, 50.5 | 2: 24.4 38.7 36.8, 51.3
+
+ours
+  hitters 300+ PA, 5 25 50 75 95th: misses a swing 15.4 20.4 24.0 28.0 36.0 | average .195 .218 .235 .253 .277
+  fifths by misses a swing, fewest first: misses | fouls | in play (of swings) | K | BB | HR (of PA) | average | on balls in play | hits a ball hit, homers too | chases
+   16.9 42.5 40.5 | 16.4  9.3 2.34 | .246 .278 .301 | 26.1
+   21.1 41.4 37.6 | 19.7  9.2 2.75 | .240 .280 .309 | 27.3
+   24.1 39.8 36.1 | 21.6  9.2 3.01 | .237 .281 .313 | 27.4
+   27.2 38.5 34.3 | 24.6  8.3 3.46 | .233 .283 .321 | 29.3
+   34.0 35.2 30.8 | 29.5  9.2 3.84 | .223 .287 .333 | 27.7
+  misses by kind: true spread, points: fast, zone 6.1 | fast, off 6.6 | slow, zone 6.7 | slow, off 8.7
+  how the kinds go together (noise taken out):
+   fast, zone   1.00
+   fast, off    0.97  1.00
+   slow, zone   0.61  0.62  1.00
+   slow, off    0.51  0.59  0.87  1.00
+  by strikes: misses, fouls, in play, fouls among touched: 0: 25.5 38.7 35.9, 51.9 | 1: 25.1 39.0 35.9, 52.1 | 2: 24.3 40.5 35.3, 53.4

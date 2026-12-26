@@ -26,7 +26,7 @@ So a step that costs usage but protects fun or realism is worth it. A step that 
 - **No grinding.** No currencies, packs or unlocks; you play to win games and the title.
 - **Phone first.** Menus work upright at 390 px wide; the game screen works sideways at about 320 px tall.
 - **Playability first.** No nagging stops, no click-fests, no walls of columns on first open.
-- **Ratings are exact.** Anything a club has to *judge* carries fog: injury outlooks, park fit, an agent's read, contract estimates. Fog is usually right in direction and sometimes completely wrong.
+- **Ratings are exact.** *(On trial from Dec 26, 2026, owner's choice: ratings fully hidden from the user and the computer clubs, until the owner and friends have played it; `decisions.md`.)* Anything a club has to *judge* carries fog: injury outlooks, park fit, an agent's read, contract estimates. Fog is usually right in direction and sometimes completely wrong.
 
 ## 4. Realism and creativity (owner's rule)
 - **Realism governs the world:** rules, the calendar and outcomes match real MLB, checked with numbers.
