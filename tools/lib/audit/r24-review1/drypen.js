@@ -1,0 +1,7 @@
+// Item 3's cause: how many relievers a club starts a game with, and what happens once they are all used.   node drypen.js SPENT_SEED     from the repo's root
+'use strict'; const { loadCore } = require('../../load'), B3 = loadCore(), L = B3.league.create(process.argv[2]), S = B3.season.create(L, { user: null });
+const sim = B3.game.sim, N = {}, T = {}; let dry = 0, by = {}, worst = [], games = 0, eq = [0, 0], spot = { spot: 0, no: 0 }; let q = []; const gt = B3.staff.gameTeam; B3.staff.gameTeam = function () { const t = gt.apply(this, arguments); q.push(t); return t; };
+B3.game.sim = function (o) { const two = q.slice(-2), pen = two.map((t) => t.bullpen.length), gm = sim.apply(this, arguments); q = []; games++; const box = B3.box.build(gm);
+  gm.teams.forEach((t, i) => { const p = box.teams[i].pitching, l = p[p.length - 1], left = pen[i] + 1 - p.length; N[pen[i]] = (N[pen[i]] || 0) + 1; T[left] = (T[left] || 0) + 1;
+    if (left === 0) { dry++; spot[two[i].info.spot ? 'spot' : 'no']++; } if (p.some((x) => x.BB >= 9 || x.R >= 12)) { const x = p.find((x) => x.BB >= 9 || x.R >= 12); worst.push(`BB ${x.BB} R ${x.R} P ${x.P} pen at start ${pen[i]} left ${left} last man ${x === l} spot ${!!two[i].info.spot} inn ${gm.inning}`); } }); return gm; };
+B3.season.sim(L, S, { to: S.days }); console.log(process.argv[2], 'games', games, 'relievers at the start', JSON.stringify(N), 'left at the end', JSON.stringify(T), 'emptied', dry, JSON.stringify(spot)); console.log(worst.join('\n'));
