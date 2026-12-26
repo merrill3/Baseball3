@@ -1,0 +1,20 @@
+===== MLB3 hitter halves 946
+fast all 9.6, timing 0.0, at the same timing 9.6 (MLB 9.6) | missed by direction, best 35 14 9 8 10 15 23 36 worst 59 30 17 14 16 24 38 56
+break all 13.1, timing 1.9, at the same timing 11.2 (MLB 11.2) | missed by direction, best 68 34 19 11 8 11 20 33 worst 84 53 31 17 14 18 32 58
+change all 15.5, timing 2.0, at the same timing 13.5 (MLB 13.5) | missed by direction, best 74 37 20 10 7 7 12 28 worst 87 61 37 21 12 14 23 42
+===== MLB hitter halves 1431
+fast all 9.6, timing -0.0, at the same timing 9.6 (MLB 9.6) | missed by direction, best 34 14 9 8 10 15 22 36 worst 60 29 17 13 16 25 38 57
+break all 12.8, timing 1.9, at the same timing 10.9 (MLB 11.2) | missed by direction, best 68 34 19 10 8 12 19 35 worst 84 53 30 17 13 18 33 58
+change all 14.8, timing 1.8, at the same timing 13.0 (MLB 13.5) | missed by direction, best 73 36 19 10 6 8 12 26 worst 87 59 36 20 12 14 22 42
+===== /root/w/rec-w2-104.bin hitter halves 565
+fast all 6.0, timing 1.5, at the same timing 4.5 (MLB 9.6) | missed by direction, best 43 15 8 5 4 10 34 75 worst 51 23 12 8 8 15 39 77
+break all 11.8, timing 4.0, at the same timing 7.9 (MLB 11.2) | missed by direction, best 73 31 19 12 10 9 10 27 worst 80 45 28 18 15 16 15 36
+change all 14.9, timing 3.6, at the same timing 11.3 (MLB 13.5) | missed by direction, best 74 41 22 12 8 6 9 13 worst 83 54 35 24 17 15 15 29
+===== /root/w/rec-h1-104.bin hitter halves 562
+fast all 7.7, timing 1.4, at the same timing 6.4 (MLB 9.6) | missed by direction, best 39 15 7 5 5 10 29 69 worst 53 22 12 7 7 17 44 81
+break all 14.7, timing 3.3, at the same timing 11.4 (MLB 11.2) | missed by direction, best 65 29 19 12 11 9 11 20 worst 84 49 29 19 14 13 17 42
+change all 15.9, timing 2.7, at the same timing 13.2 (MLB 13.5) | missed by direction, best 68 37 20 13 10 7 6 14 worst 87 61 39 23 13 11 16 46
+===== /root/w/rec-h2-104.bin hitter halves 563
+fast all 7.8, timing 1.1, at the same timing 6.7 (MLB 9.6) | missed by direction, best 41 15 8 5 5 10 30 68 worst 53 23 12 7 8 16 44 82
+break all 15.6, timing 3.7, at the same timing 12.0 (MLB 11.2) | missed by direction, best 65 30 18 13 10 10 14 24 worst 85 51 30 19 13 15 19 36
+change all 16.3, timing 3.1, at the same timing 13.2 (MLB 13.5) | missed by direction, best 65 36 22 12 9 7 8 16 worst 86 59 37 21 15 12 15 33

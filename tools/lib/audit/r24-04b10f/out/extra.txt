@@ -1,0 +1,29 @@
+===== MLB (829) true sd: wOBA 0.024, on contact 0.043 = homers 0.041 (tie with strikeouts 0.65), other hits 0.018 (tie 0.12), tie of the two -0.15 | other hits a contact, points 1.89 | value on contact from grounders 0.021, 10-25 0.012, 25-40 0.035, higher 0.004
+===== Today (1165) true sd: wOBA 0.025, on contact 0.047 = homers 0.046 (tie with strikeouts 0.62), other hits 0.016 (tie 0.21), tie of the two -0.13 | other hits a contact, points 1.56 | value on contact from grounders 0.017, 10-25 0.017, 25-40 0.033, higher 0.002
+   rating sds contact 12.7 barrel 11.3 launch 11.5 rawPower 11.7 vision 11.6 discipline 11.6 swingPath 12.5 | ties contact-power -0.36 contact-barrel -0.03 barrel-power -0.04 contact-vision -0.31 launch-power -0.01
+   K    a sd of each, others held: contact -4.02 barrel +0.04 launch -0.56 rawPower +1.67 vision -3.01 discipline -1.17 swingPath +2.01 | spread by ratings 5.34
+   HR   a sd of each, others held: contact +0.20 barrel +0.25 launch +0.10 rawPower +0.91 vision +0.14 discipline +0.05 swingPath +0.78 | spread by ratings 1.22
+   wcon a sd of each, others held: contact -6.29 barrel +8.45 launch +5.11 rawPower +34.94 vision +1.34 discipline +1.54 swingPath +19.79 | spread by ratings 44.37
+   wOBA a sd of each, others held: contact +9.68 barrel +5.12 launch +4.77 rawPower +16.62 vision +14.58 discipline +10.26 swingPath +6.19 | spread by ratings 22.59
+   by season, strikeouts homers wOBA: 5.67 1.30 0.024 | 5.92 1.21 0.025 | 6.00 1.35 0.027 | 5.48 1.31 0.025
+===== W2 (1169) true sd: wOBA 0.031, on contact 0.047 = homers 0.046 (tie with strikeouts 0.42), other hits 0.014 (tie 0.03), tie of the two -0.06 | other hits a contact, points 1.33 | value on contact from grounders 0.016, 10-25 0.016, 25-40 0.033, higher 0.002
+   rating sds contact 12.9 barrel 11.2 launch 11.7 rawPower 11.6 vision 11.5 discipline 11.7 swingPath 12.5 | ties contact-power -0.35 contact-barrel -0.04 barrel-power -0.03 contact-vision -0.33 launch-power -0.02
+   K    a sd of each, others held: contact -2.93 barrel -0.04 launch -0.69 rawPower +0.56 vision -3.09 discipline -1.04 swingPath +1.18 | spread by ratings 3.81
+   HR   a sd of each, others held: contact +0.14 barrel +0.28 launch +0.17 rawPower +0.97 vision +0.13 discipline +0.05 swingPath +0.84 | spread by ratings 1.32
+   wcon a sd of each, others held: contact -6.12 barrel +8.35 launch +6.02 rawPower +35.66 vision +1.92 discipline +1.45 swingPath +19.84 | spread by ratings 44.98
+   wOBA a sd of each, others held: contact +5.27 barrel +6.09 launch +5.80 rawPower +22.09 vision +14.71 discipline +9.61 swingPath +9.62 | spread by ratings 28.72
+   by season, strikeouts homers wOBA: 4.10 1.48 0.033 | 4.19 1.33 0.028 | 4.79 1.44 0.033 | 4.23 1.36 0.031
+===== H2 (1160) true sd: wOBA 0.029, on contact 0.049 = homers 0.046 (tie with strikeouts 0.62), other hits 0.017 (tie 0.06), tie of the two 0.04 | other hits a contact, points 1.63 | value on contact from grounders 0.018, 10-25 0.018, 25-40 0.033, higher 0.003
+   rating sds contact 12.7 barrel 11.3 launch 11.7 rawPower 11.7 vision 11.4 discipline 11.7 swingPath 12.4 | ties contact-power -0.36 contact-barrel -0.04 barrel-power -0.04 contact-vision -0.33 launch-power -0.03
+   K    a sd of each, others held: contact -3.16 barrel -0.03 launch -0.59 rawPower +0.84 vision -3.05 discipline -1.05 swingPath +2.43 | spread by ratings 4.57
+   HR   a sd of each, others held: contact +0.15 barrel +0.26 launch +0.10 rawPower +0.97 vision +0.14 discipline +0.04 swingPath +0.80 | spread by ratings 1.27
+   wcon a sd of each, others held: contact -6.68 barrel +9.61 launch +5.60 rawPower +36.46 vision +2.28 discipline +3.62 swingPath +19.99 | spread by ratings 46.45
+   wOBA a sd of each, others held: contact +6.28 barrel +6.55 launch +4.98 rawPower +21.57 vision +14.76 discipline +11.03 swingPath +5.10 | spread by ratings 27.02
+   by season, strikeouts homers wOBA: 4.84 1.42 0.031 | 4.72 1.29 0.029 | 5.18 1.26 0.027 | 4.61 1.43 0.030
+===== H2dev (1161) true sd: wOBA 0.026, on contact 0.045 = homers 0.042 (tie with strikeouts 0.63), other hits 0.017 (tie 0.03), tie of the two -0.08 | other hits a contact, points 1.72 | value on contact from grounders 0.018, 10-25 0.016, 25-40 0.030, higher 0.002
+   rating sds contact 12.3 barrel 10.9 launch 11.7 rawPower 11.6 vision 11.7 discipline 12.1 swingPath 12.0 | ties contact-power -0.36 contact-barrel -0.01 barrel-power -0.05 contact-vision -0.28 launch-power -0.05
+   K    a sd of each, others held: contact -3.09 barrel -0.08 launch -0.60 rawPower +0.72 vision -3.02 discipline -0.99 swingPath +2.50 | spread by ratings 4.62
+   HR   a sd of each, others held: contact +0.14 barrel +0.24 launch +0.09 rawPower +0.89 vision +0.09 discipline +0.00 swingPath +0.80 | spread by ratings 1.16
+   wcon a sd of each, others held: contact -7.60 barrel +6.58 launch +4.46 rawPower +33.16 vision -1.16 discipline +0.42 swingPath +19.60 | spread by ratings 41.71
+   wOBA a sd of each, others held: contact +5.46 barrel +4.31 launch +4.66 rawPower +19.90 vision +12.90 discipline +9.51 swingPath +4.58 | spread by ratings 23.84
+   by season, strikeouts homers wOBA: 4.80 1.21 0.027 | 4.30 1.24 0.025 | 5.08 1.37 0.027 | 5.16 1.18 0.027

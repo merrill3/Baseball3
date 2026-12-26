@@ -1,0 +1,6 @@
+h1 | wOBA by the last pitch: FF 0.322 SI 0.364 SL 0.283 ST 0.261 CU 0.249 CH 0.275 FS 0.254 | strikeouts by time through the order 22.9 21.6 19.9 wOBA 0.308 0.311 0.322
+    strikeouts true sd: hitters 4.84, pitchers 4.74 | a mph of the fastball between pitchers: strikeouts +1.37 points, wOBA -0.0040
+    Contact (sd 12.2): strikeouts -2.29 points a sd, runs per 600 -4.2
+w2 | wOBA by the last pitch: FF 0.322 SI 0.366 SL 0.283 ST 0.265 CU 0.249 CH 0.278 FS 0.264 | strikeouts by time through the order 22.9 21.8 19.7 wOBA 0.308 0.310 0.326
+    strikeouts true sd: hitters 4.14, pitchers 4.80 | a mph of the fastball between pitchers: strikeouts +1.38 points, wOBA -0.0030
+    Contact (sd 12.2): strikeouts -1.91 points a sd, runs per 600 -4.9

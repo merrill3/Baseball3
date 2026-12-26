@@ -1,0 +1,12 @@
+MLB    exit speed at 1 5 10 20 .. 90 95 99 % 37.8 60.5 68.5 76.9 82.9 87.5 91.4 94.8 98.0 101.1 104.6 107.0 110.8 | mean 88.38 95+ 39.58 105+ 9.25 | wrong place 0.00 | 95+ by group 43.6 34.9 33.0
+before exit speed at 1 5 10 20 .. 90 95 99 % 44.1 63.3 70.9 78.9 84.4 88.7 92.3 95.5 98.5 101.7 105.3 107.7 111.2 | mean 89.65 95+ 41.81 105+ 10.70 | wrong place 3.24 | 95+ by group 45.2 36.8 36.5
+after  exit speed at 1 5 10 20 .. 90 95 99 % 43.1 60.6 67.8 76.8 83.1 87.8 91.5 94.9 98.0 101.2 104.9 107.4 110.9 | mean 88.54 95+ 39.77 105+ 9.74 | wrong place 2.04 | 95+ by group 43.4 34.5 34.2
+mean mph by direction, MLB/before/after
+   fast 77/85/81 88/92/90 93/94/92 92/93/92 90/91/90 89/89/88 87/87/87 84/83/83
+   break 64/78/73 79/87/84 88/89/87 89/90/88 88/89/88 87/88/87 85/86/86 81/87/86
+   change 64/77/72 76/86/83 85/89/87 88/89/88 88/88/87 88/88/87 85/86/85 82/82/81
+l cost 34.9, was 145.2 {'SWING.along.lose': np.float64(0.4268)}
+-- other choices: lt
+lt cost 34.8, was 145.2 {'SWING.along.lose': np.float64(0.4244), 'SWING.hit.top': np.float64(1.0344)}
+-- other choices: ltohve
+ltohve cost 33.7, was 145.2 {'SWING.along.lose': np.float64(0.424), 'SWING.hit.top': np.float64(1.0344), 'SWING.hit.off': np.float64(0.4853), 'SWING.along.hand.size': np.float64(0.1551), 'SWING.hit.edge.over': np.float64(0.0651), 'SWING.along.end.0': np.float64(47.5572)}

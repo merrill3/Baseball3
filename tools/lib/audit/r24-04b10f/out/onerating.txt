@@ -1,0 +1,12 @@
+today  rawPower   strikeouts 1.00 walks -0.00 homers 0.68 points | runs per 600 batters 5.7 +- 0.5 | runs a team-game 0.33
+today  contact    strikeouts -2.46 walks -0.26 homers 0.14 points | runs per 600 batters 3.5 +- 0.5 | runs a team-game 0.20
+w2     contact    strikeouts -1.82 walks -0.17 homers 0.06 points | runs per 600 batters 1.5 +- 0.6 | runs a team-game 0.08
+h2     contact    strikeouts -1.86 walks -0.25 homers 0.02 points | runs per 600 batters 0.9 +- 0.5 | runs a team-game 0.04
+today  swingPath  strikeouts 1.81 walks 0.12 homers 0.99 points | runs per 600 batters 4.7 +- 0.5 | runs a team-game 0.26
+h2     rawPower   strikeouts 0.49 walks -0.09 homers 0.75 points | runs per 600 batters 7.8 +- 0.5 | runs a team-game 0.47
+w2     rawPower   strikeouts 0.35 walks 0.04 homers 0.78 points | runs per 600 batters 7.9 +- 0.6 | runs a team-game 0.49
+w2     swingPath  strikeouts 0.97 walks 0.19 homers 1.00 points | runs per 600 batters 5.4 +- 0.6 | runs a team-game 0.33
+today  vision     strikeouts -3.10 walks 0.98 homers 0.18 points | runs per 600 batters 8.5 +- 0.5 | runs a team-game 0.56
+h2     swingPath  strikeouts 2.32 walks 0.14 homers 0.95 points | runs per 600 batters 4.2 +- 0.5 | runs a team-game 0.26
+w2     vision     strikeouts -3.05 walks 0.71 homers 0.12 points | runs per 600 batters 6.3 +- 0.6 | runs a team-game 0.37
+h2     vision     strikeouts -3.22 walks 0.69 homers 0.12 points | runs per 600 batters 7.4 +- 0.5 | runs a team-game 0.44

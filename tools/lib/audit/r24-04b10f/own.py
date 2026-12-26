@@ -1,0 +1,2 @@
+# The hitter's own share by direction in our swings: log-odds a sd of ln own (all he brings), beside MLB's 'own misses alone'.   own.py REC..
+from paper import *; O=read(*sys.argv[1:]); p=pmiss(O); O['lo']=np.log(O.own); a=O.groupby(['g','id']).lo.mean().unstack(0); print('ln own by group sd',a.std().round(3).tolist(),'mean',a.mean().round(3).tolist(),'swing sd',O.groupby('g').lo.std().round(3).tolist())

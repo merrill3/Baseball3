@@ -372,7 +372,11 @@
     // Recognition (bat.track), not Contact; Contact keeps the location part and the fastballs' bite.
     const mb = kind.breaking ? w.b.bat.track : m;
     const sd = velo * life * cost * tilt * Math.sqrt(read.contactSd * read.contactSd + m * m * loc * loc + mb * mb * bite * bite) * own;
-    return { mean: mean, sd: sd, rec: read.rec, bats: w.bats };
+    // own (R2.4 step 4b10f; only SWING.mistime.own and SWING.pass.own read it): his spread over an average hitter's for this very pitch, so
+    // what his Contact, his Vision, his bat speed and his swing's path make of it.
+    const B = T().BAT, r0 = read.contactSd * B.contactSd / w.b.bat.contactSd, b0 = kind.breaking ? bite / w.b.bat.breakRead * B.breakRead * B.track : bite;
+    const mine = cost * own * Math.sqrt((read.contactSd * read.contactSd + m * m * loc * loc + mb * mb * bite * bite) / (r0 * r0 + loc * loc + b0 * b0));
+    return { mean: mean, sd: sd, rec: read.rec, bats: w.bats, own: mine };
   }
 
   // Does a taken pitch hit the batter (Session 37, step 2.1h item 1, owner's choice C-b)? Only one crossing more than the zone's
@@ -442,17 +446,19 @@
     const bat = hitter.batSpeed + dv;
     // R2.4 step 4b10d (SWING.pass, off without it), [fastballs, slow pitches]: once his timing decides more of the misses (SWING.mistime), what
     // decides the rest is `share` of the *where* error's middle, moved `mid` inches up, and a spread that differs more from place to place and
-    // hitter to hitter (its size against the group's usual `sd`, to the power 1 + wider).
+    // hitter to hitter (its size against the group's usual `sd`, to the power 1 + wider). Step 4b10f, P.own: the hitter's part (e.own) to this
+    // power instead.
     const P = S.pass, kind = i === 0 ? 0 : pitch.type === 'CH' || pitch.type === 'FS' ? 2 : 1, mean = P ? P.mid[i] + P.share[i] * e.mean : e.mean;
-    const wide = e.sd * short * Math.max(0.5, 1 + S.effort * z) * (P ? Math.pow(e.sd / P.sd[kind], P.wider) : 1), off = r.normal(mean, wide);
+    const wide = e.sd * short * Math.max(0.5, 1 + S.effort * z) * (P ? Math.pow(e.sd / P.sd[kind], P.wider) * (P.own === undefined ? 1 : Math.pow(e.own, P.own - 1 - P.wider)) : 1), off = r.normal(mean, wide);
     const out = { r: 'S', off: Math.round(off * 100) / 100, bat: Math.round(bat * 10) / 10 };
     // A mistimed swing meets the ball with less of the bat in its path (the arc is off), so it misses more.
     const v = tm / S.missMs;
     // R2.3j3b (s2's reach per type, state.md 257): the bat's reach x TYPE[t].reach; R2.4 step 4b21: and by how near the pitch is to each type.
     // R2.4 step 4b10d (SWING.mistime, off without it): [fastballs, slow pitches] what being `at` ms away costs the reach, as MLB's misses show:
-    // a bat far ahead of a slow pitch misses nearly every time.
+    // a bat far ahead of a slow pitch misses nearly every time. Step 4b10f: and it depends on who swings, as in MLB, where hitters differ more
+    // the worse they are timed: the cost x (e.own)^own, and a steep swing's x e^(path x his Swing Path), since it is on the ball's line for less time.
     const L = S.mistime, u0 = L ? (tm - L.at[i]) / S.missMs : 0;
-    const reach = S.radius * T().TYPE[pitch.type].reach * Math.exp(near(w, pitch, 'reach')) * (L ? Math.exp(-L.cost[i] * u0 * u0) : Math.max(0, 1 - S.timeRadius * v * v));
+    const reach = S.radius * T().TYPE[pitch.type].reach * Math.exp(near(w, pitch, 'reach')) * (L ? Math.exp(-L.cost[i] * (L.own ? Math.pow(e.own, L.own[i]) * Math.exp(L.path[i] * (hitter.swingPath || 0)) : 1) * u0 * u0) : Math.max(0, 1 - S.timeRadius * v * v));
     if (Math.abs(tm) > S.missMs || Math.abs(off) > reach) return out; // whiff
     // The contact (R2.4's joint build, state.md 509 to 516). First how far out front it is met: MLB's depth for this *when* error, fewer
     // inches a ms for a faster pitch; farther out for an inside pitch and, by type, a low one (hit.deep); less what our contact reads too

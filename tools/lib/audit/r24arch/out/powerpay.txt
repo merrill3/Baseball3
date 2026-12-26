@@ -1,0 +1,30 @@
+MLB between hitters, 300+ PA (829)
+   sq   a mph -1.18 +- 0.07 | angle held: a mph -1.25 +- 0.07, a degree +0.31 +- 0.05
+   K    a mph +1.24 +- 0.07 | angle held: a mph +1.09 +- 0.06, a degree +0.71 +- 0.05
+   HR   a mph +0.32 +- 0.01 | angle held: a mph +0.28 +- 0.01, a degree +0.17 +- 0.01
+   w    a mph +4.19 +- 0.46 | angle held: a mph +4.01 +- 0.46, a degree +0.91 +- 0.31
+   wc   a mph +11.93 +- 0.60 | angle held: a mph +11.01 +- 0.59, a degree +4.58 +- 0.41
+   EV   a mph +0.71 +- 0.03 | angle held: a mph +0.69 +- 0.03, a degree +0.08 +- 0.02
+   hh   a mph +2.30 +- 0.07 | angle held: a mph +2.25 +- 0.07, a degree +0.26 +- 0.05
+   LA   a mph +0.13 +- 0.07 | angle held: a mph -0.02 +- 0.06, a degree +0.74 +- 0.04
+   fly  a mph +0.01 +- 0.06 | angle held: a mph -0.14 +- 0.05, a degree +0.72 +- 0.04
+MLB one hitter, year to year, 300+ PA both (393)
+   sq   a mph -1.20 +- 0.22 | angle held: a mph -1.36 +- 0.22, a degree +0.51 +- 0.13
+   K    a mph +0.20 +- 0.19 | angle held: a mph -0.09 +- 0.18, a degree +0.94 +- 0.11
+   HR   a mph +0.44 +- 0.07 | angle held: a mph +0.40 +- 0.07, a degree +0.15 +- 0.04
+   w    a mph +9.08 +- 1.78 | angle held: a mph +8.61 +- 1.79, a degree +1.52 +- 1.07
+   wc   a mph +12.51 +- 2.72 | angle held: a mph +10.45 +- 2.71, a degree +6.71 +- 1.43
+   EV   a mph +0.53 +- 0.07 | angle held: a mph +0.48 +- 0.07, a degree +0.17 +- 0.05
+   hh   a mph +1.72 +- 0.25 | angle held: a mph +1.55 +- 0.24, a degree +0.57 +- 0.13
+   LA   a mph +0.68 +- 0.17 | angle held: a mph +0.49 +- 0.15, a degree +0.63 +- 0.08
+   fly  a mph +0.89 +- 0.22 | angle held: a mph +0.69 +- 0.21, a degree +0.64 +- 0.14
+MLB one hitter, year to year, 150+ PA both (602)
+   sq   a mph -1.11 +- 0.20 | angle held: a mph -1.25 +- 0.21, a degree +0.40 +- 0.13
+   K    a mph -0.01 +- 0.18 | angle held: a mph -0.33 +- 0.17, a degree +0.90 +- 0.09
+   HR   a mph +0.49 +- 0.06 | angle held: a mph +0.44 +- 0.06, a degree +0.14 +- 0.03
+   w    a mph +10.11 +- 1.75 | angle held: a mph +9.86 +- 1.77, a degree +0.69 +- 0.91
+   wc   a mph +13.92 +- 2.46 | angle held: a mph +11.99 +- 2.51, a degree +5.43 +- 1.28
+   EV   a mph +0.56 +- 0.07 | angle held: a mph +0.50 +- 0.07, a degree +0.15 +- 0.04
+   hh   a mph +1.60 +- 0.22 | angle held: a mph +1.47 +- 0.22, a degree +0.38 +- 0.13
+   LA   a mph +0.57 +- 0.15 | angle held: a mph +0.32 +- 0.13, a degree +0.70 +- 0.08
+   fly  a mph +0.66 +- 0.20 | angle held: a mph +0.44 +- 0.19, a degree +0.64 +- 0.13
