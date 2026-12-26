@@ -1,0 +1,22 @@
+at 50          runs 0.44 | AVG 248.77 | K 21.25 | BB 8.87 | HR 3.70 | BABIP 287.86 | H_con 326.70 | whiff 23.08 | foul 40.44 | inplay 36.48 | EV 88.11 | hard 38.31 | weak 11.69 | LA 14.17 | low 17.82 | line 34.12 | pop 8.81 | pit 3.93 |
+contact-30     runs -0.55 | AVG -16.79 | K +4.73 | BB +0.22 | HR -0.27 | BABIP +1.17 | H_con +1.11 | whiff +6.39 | foul -2.91 | inplay -3.47 | EV -0.25 | hard -0.12 | weak +0.56 | LA -0.15 | low +0.08 | line +0.25 | pop -0.09 | pit +0.08 |
+contact-40     runs -0.22 | AVG -7.79 | K +2.09 | BB +0.08 | HR -0.13 | BABIP +0.11 | H_con -0.05 | whiff +2.84 | foul -1.27 | inplay -1.56 | EV -0.14 | hard -0.05 | weak +0.34 | LA -0.07 | low +0.02 | line +0.15 | pop -0.04 | pit +0.04 |
+contact-60     runs +0.20 | AVG +6.33 | K -1.87 | BB -0.08 | HR +0.16 | BABIP -1.37 | H_con -0.75 | whiff -2.64 | foul +1.17 | inplay +1.47 | EV +0.18 | hard +0.19 | weak -0.31 | LA +0.03 | low +0.03 | line -0.01 | pop +0.05 | pit -0.04 |
+contact-70     runs +0.41 | AVG +12.51 | K -3.67 | BB -0.22 | HR +0.25 | BABIP -1.80 | H_con -1.34 | whiff -5.23 | foul +2.26 | inplay +2.98 | EV +0.31 | hard +0.47 | weak -0.60 | LA +0.05 | low -0.01 | line -0.06 | pop +0.03 | pit -0.08 |
+contact-80     runs +0.66 | AVG +20.01 | K -5.54 | BB -0.34 | HR +0.40 | BABIP -1.41 | H_con -0.58 | whiff -8.06 | foul +3.44 | inplay +4.62 | EV +0.48 | hard +0.70 | weak -0.86 | LA +0.12 | low +0.01 | line -0.08 | pop +0.13 | pit -0.12 |
+rawPower-60    runs +0.44 | AVG +6.31 | K +1.08 | BB +0.03 | HR +0.73 | BABIP +5.68 | H_con +13.72 | whiff +1.59 | foul -0.79 | inplay -0.80 | EV +1.28 | hard +4.24 | weak -0.89 | LA -0.06 | low -0.10 | line +0.31 | pop -0.16 | pit +0.02 |
+vision-60      runs +0.53 | AVG +10.90 | K -2.85 | BB +1.01 | HR +0.13 | BABIP +1.34 | H_con +1.60 | whiff -2.93 | foul +1.18 | inplay +1.75 | EV +0.21 | hard +0.31 | weak -0.41 | LA +0.19 | low -0.24 | line +0.19 | pop +0.04 | pit +0.03 |
+barrel-60      runs +0.16 | AVG +2.50 | K +0.01 | BB +0.00 | HR +0.26 | BABIP +0.59 | H_con +3.34 | whiff +0.00 | foul +0.01 | inplay -0.01 | EV +0.92 | hard +2.05 | weak -1.51 | LA -0.06 | low +0.07 | line -0.03 | pop -0.03 | pit +0.00 |
+launch-60      runs +0.17 | AVG +4.23 | K -0.41 | BB -0.10 | HR +0.14 | BABIP +2.43 | H_con +3.48 | whiff -0.00 | foul -0.58 | inplay +0.58 | EV +0.15 | hard +0.45 | weak -0.30 | LA +0.63 | low -1.22 | line +0.88 | pop -0.01 | pit -0.03 |
+discipline-60  runs +0.24 | AVG +2.99 | K -1.01 | BB +0.80 | HR +0.09 | BABIP -0.90 | H_con -0.04 | whiff -0.61 | foul +0.28 | inplay +0.33 | EV +0.17 | hard +0.41 | weak -0.22 | LA -0.01 | low -0.03 | line +0.00 | pop -0.02 | pit +0.03 |
+
+the first pitch that differs, 50 > 60, per 1,000 plate appearances: how many, runs each, runs in all
+  F>F    391.3  +0.009  +3.47 | before EV 76.2 LA 9.0 hits 0.178 | after EV 77.2 LA 8.7 hits 0.186
+  X>X    374.3  +0.005  +2.00 | before EV 88.9 LA 14.1 hits 0.328 | after EV 89.5 LA 13.8 hits 0.332
+  S>S    110.6  +0.004  +0.42 | before EV nan LA nan hits 0.163 | after EV nan LA nan hits 0.168
+  S>F     29.4  +0.027  +0.80 | before EV nan LA nan hits 0.158 | after EV 65.4 LA -15.6 hits 0.180
+  F>X     19.1  -0.003  -0.05 | before EV 78.7 LA 9.2 hits 0.176 | after EV 81.4 LA 24.5 hits 0.224
+  X>F      4.9  -0.245  -1.20 | before EV 84.4 LA 20.1 hits 0.399 | after EV 84.3 LA 23.7 hits 0.171
+  S>X      2.6  -0.069  -0.18 | before EV nan LA nan hits 0.148 | after EV 77.6 LA 7.2 hits 0.151
+  F>S      1.3  -0.010  -0.01 | before EV 42.7 LA -75.6 hits 0.132 | after EV nan LA nan hits 0.125
+  X>S      0.0  +0.418  +0.00 | before EV 46.9 LA -77.5 hits 0.000 | after EV nan LA nan hits 0.000

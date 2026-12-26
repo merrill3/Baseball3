@@ -551,8 +551,8 @@ function main() {
       // DESIGN.md section 7: Contact moves AVG more than Raw Power does (+10 from 60, hits per at-bat).
       const avgOf = (c) => c.H / (c.pa - c.BB);
       const row = (k) => plan.value.find((r) => r.k === k);
-      if (row('barrel') && row('rawPower')) {
-        const dc = avgOf(res[row('barrel').ids[3]].counts) - avgOf(B.counts), dp = avgOf(res[row('rawPower').ids[3]].counts) - avgOf(B.counts);
+      if (row('contact') && row('rawPower')) { // Contact's own row: it read Barrel's from R2.0b to Dec 26 (state.md 517d)
+        const dc = avgOf(res[row('contact').ids[3]].counts) - avgOf(B.counts), dp = avgOf(res[row('rawPower').ids[3]].counts) - avgOf(B.counts);
         out.push('');
         out.push('  Contact against Raw Power in AVG (+10 from 50): Contact ' + fmt(dc, 3) + ', Raw Power ' + fmt(dp, 3) + '   ' + (dc > dp ? 'ok' : 'MISS'));
       }

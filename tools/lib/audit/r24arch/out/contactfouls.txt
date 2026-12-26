@@ -1,0 +1,26 @@
+
+MLB (fouls with a launch angle: 88 %)
+  fifths, fewest misses first; of 100 swings: fouls | of them popped up over 50, chopped under -20, flat -20..50, flat and 80+ mph, no launch angle (ours: every one straight back or glanced) | in play | fouls among touched
+   40.4 | 8.8 5.7 21.9 8.7, 4.0 | 43.8 | 48.0 %
+   39.1 | 8.6 6.1 19.9 8.0, 4.6 | 39.4 | 49.8 %
+   38.6 | 8.8 6.1 19.0 7.5, 4.8 | 36.7 | 51.3 %
+   37.2 | 8.0 6.0 18.5 7.3, 4.7 | 34.5 | 51.9 %
+   35.6 | 7.7 6.0 17.1 6.7, 4.7 | 31.5 | 53.1 %
+  balls in play: share, hits, homers, exit speed, 95+ mph
+   ground  43.5 %  .272  0.0 %  87.0  39.4 %
+   line    22.2 %  .645  4.5 %  93.7  55.5 %
+   fly     24.4 %  .260  15.3 %  90.2  40.9 %
+   pop     9.8 %  .014  0.0 %  82.1  10.0 %
+
+ours (fouls with a launch angle: 31 %)
+  fifths, fewest misses first; of 100 swings: fouls | of them popped up over 50, chopped under -20, flat -20..50, flat and 80+ mph, no launch angle (ours: every one straight back or glanced) | in play | fouls among touched
+   42.6 | 0.8 2.3 10.0 6.8, 29.4 | 40.5 | 51.2 %
+   41.3 | 0.8 2.2 9.8 6.8, 28.6 | 37.5 | 52.4 %
+   39.8 | 0.8 2.1 9.7 6.8, 27.3 | 36.0 | 52.5 %
+   38.5 | 0.7 1.9 9.5 6.8, 26.3 | 34.2 | 53.0 %
+   35.2 | 0.7 1.7 8.9 6.5, 23.9 | 30.6 | 53.5 %
+  balls in play: share, hits, homers, exit speed, 95+ mph
+   ground  44.7 %  .262  0.0 %  86.8  37.7 %
+   line    21.5 %  .645  5.4 %  92.2  50.4 %
+   fly     24.9 %  .224  13.7 %  89.5  38.1 %
+   pop     8.9 %  .004  0.0 %  81.8  11.9 %
