@@ -6,7 +6,8 @@
 //                                         (pitchers' recent outings), S.start (each starter's last start), S.debt (regulars'
 //                                         rest owed)
 //   B3.staff.gameTeam(L, S, teamId, day)  the team as B3.game.create takes it for that day's game (B3.game's input plus roles:
-//                                         the day's bullpen roles, and info: { sat, subs, spot, shortRest, outOfPos, sore } for the checks)
+//                                         the day's bullpen roles, resting: the tired arms for an empty
+//                                         bullpen, and info: { sat, subs, spot, shortRest, outOfPos, sore } for the checks)
 //   B3.staff.startDay(L, S, day)          the morning's roster moves (step 2.3 task 4): the injured to the injured list and a
 //                                         reserve up for each, the healed back and their fill-ins down, the weekly check for
 //                                         clearly better reserves, the depth chart re-set by ability; logged in S.moves
@@ -69,14 +70,15 @@
 //   better than an active player he can replace (a hitter who can play that man's position; a starter for the fifth starter;
 //   a reliever for a reliever) comes up and that one goes down. After any move the depth chart is re-set: hitters keep their
 //   spots (Session 39) and an open spot goes to the best man there; on the weekly check a bench player MOVES.job points
-//   better at a regular's position takes the job (step 3.3); the open spots: the regular at each position by his overall there (the hardest spots first, the position-move costs counted), the best bat
+//   better at a regular's position takes the job (step 3.3), a bat MOVES.dh runs a season better the DH's (R2.4 step 4e); the open spots: the regular at each position by his overall there (the hardest spots first, the position-move costs counted), the best bat
 //   left the designated hitter, the bench the rest; the rotation the five best starters by their overall as starters (ace
 //   first; the next turn stays with the same man if he is still in it), the bullpen by its overall as relievers (the long
 //   man last), so the closer and setup men are the best relievers.
 // - The bullpen shuttle (the owner's choice, Session 39, after the first measurements: MLB teams spread relief innings over
 //   20+ relievers by sending tired arms down for fresh ones): each morning a worn-down middle reliever or long man (he can't
 //   pitch today by section 8's rest) goes down for the best rested reserve reliever (a reserve starter as a long man when no
-//   reserve reliever is rested), at most MOVES.shuttles a team a day; the closer and the setup men stay. The rotation keeps
+//   reserve reliever is rested), at most MOVES.shuttles a team a day; from R2.4 step 4e only with fewer than
+//   MOVES.short.enough relievers ready, and up to MOVES.short.shuttles with fewer than MOVES.short.ready; the closer and the setup men stay. The rotation keeps
 //   its healthy starters (an open spot to the best other starter on hand), so a starter up as a long man stays in the
 //   bullpen. MLB's option clock for every optioned player: he stays down 15 days (a
 //   pitcher) or 10 (a hitter) unless he comes up to replace an injured player.
