@@ -16846,3 +16846,37 @@ Twenty lines: `out/real-or-fake.md`. The key: `out/real-or-fake-key.md`; don't o
 - **Runs from pitch files** miss some on an inning's last ball, on both sides alike.
 - MLB's season pages are Baseball-Reference's; FanGraphs and MLB's stats service refused, so I checked no second source.
 - Nothing by park was read. `test.js`, `gametest.js` and the boot check weren't run: no `js/` change.
+
+### 518a. The architect on 518: what the season review changes (Dec 26, 2026)
+*Checked myself: season 501's empty bullpens (replayed, the same 166), the DH's cause in the code, the fly balls, and patient hitters. The rest is read, not replayed. No `js/` change; merged. I haven't opened the real-or-fake key.*
+1. **The dry bullpen and the DH are mended now** (step 4e, `04e-managers.md`, 519). The DH: `staff.js`, `jobCheck`, skips that spot on purpose, so the first one to get it keeps it. In MLB nobody passes about 125 pitches in a game, and a position player pitches in 76 to 133 team games a season. *Position players pitching is parked for the owner.*
+2. 🚩 **The missing hits on flies are hard ones that stay in the park** (`flysplit.py`, `deepflies.py`; 25 to 50 degrees, homers out, seasons 104 to 106 of `js` at 517). **This corrects 517d point 6:** with speed, launch and side held, the balls themselves cost only .002; what happens to them costs .012.
+
+| Hit at | Falls in MLB | Ours |
+|---|---|---|
+| 80 to 95 mph | .046 to .027 to .039 | .046 to .025 to .031 |
+| 95 to 100 | .086 | .057 |
+| 100 to 105 | **.157** | **.070** |
+| 105 and up | **.179** | **.042** |
+| 70 to 75 (bloops) | .470 | .389 |
+
+   Of all flies hit 95 mph and up, 7.2 of 100 are doubles, triples or singles in MLB and 3.9 with us; homers agree (35.5, 35.2). **MLB's parks differ hugely:** .054 in San Diego to .251 in Boston, a true spread of .047. **Ours: .036 to .084, spread .005.** But MLB's middle park is also higher (.097, ours .058), so it isn't only the odd parks. Pulled ones are farthest off (.183 to .065).
+   *Not known yet:* tall walls, catches at the wall that are too sure (`wallReach` 10.5 ft), or carry that varies too little. 515 found MLB's balls right through our field *on the whole*, liners included; it didn't read these cells. **New step 4b25** asks it; the parks' part goes to 12c.
+3. **Managers judging by results stays out of R** (517c's question): it would add about .03 runs a game, by 518's rough sum, and R2.5 can absorb that. No scope change, so nothing to ask.
+4. **Silly clubs.** One combined club passes 110: made-up speedsters who always run, with a Command staff (113). Never swinging before two strikes costs nothing. **MLB answers the inside of its range:** pitchers throw .73 points more strikes for each 10 points less a hitter swings at strikes (before two strikes, 2,008 half seasons). That goes into 10b. **Past MLB's range** it can't say: to the owner, as one question (should computer clubs react to what no MLB club does?).
+5. **Where the rest goes**
+
+| Finding | Step |
+|---|---|
+| Clubs too alike, extra innings, blowouts, 200-strikeout hitters, few 30-steal hitters, the thin top | 12 |
+| Hits on balls in play repeat too little (hitters .13, MLB .28; pitchers .01, .21) | 7c reads it after 4b25 and 10c; 12 owns it |
+| Walks with the bases full (10.4 %, MLB 7.2) | 4b10 |
+| Third time through (strikeouts 20.9 %, MLB 19.6); 3-0, 2-0 and 3-1 swings do too little; pitchers and patient hitters | 10b |
+| Men on base (+.011, MLB +.018); Command against Velocity (88.5 and 73.1 wins at one overall); starters left in | R2.5 |
+| Home edge | 4d |
+| Same-hand matchups 51 %, MLB 46 | 4c |
+| Closers, busiest and last relievers, 20 pitchers used against 33 | after R, bullpens |
+| The same nine every day, no bench in blowouts | computer clubs; M4b |
+
+6. **The big test's rehearsal fails** (9 of 24 gates, 64 of 261 guards). Expected before steps 4c to 12; its worst gate is point 2's.
+7. **Two sessions now:** 4e ships (519); contact's leftovers are measured on a copy beside it (4b24, `04b24-leftovers.md`, 520). Then 4b25, then one port for both.

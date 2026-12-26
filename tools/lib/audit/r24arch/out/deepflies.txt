@@ -1,0 +1,21 @@
+MLB n 35984 homers 0.355, hits when it stays in 0.1119; as a share of all: 0.0722; by kind of hit {'single': np.float64(0.0028), 'double': np.float64(0.0564), 'triple': np.float64(0.0129)} errors 0.0013
+   parks: hits when it stays in, low to high: SD 0.054 SEA 0.060 TEX 0.064 STL 0.065 LAA 0.067 LAD 0.069 CWS 0.074 NYM 0.079 DET 0.082 CHC 0.085 CIN 0.095 BAL 0.095 MIL 0.095 TB 0.096 NYY 0.097 WSH 0.098 KC 0.103 ATL 0.115 ATH 0.119 PHI 0.119 MIA 0.121 HOU 0.126 TOR 0.130 AZ 0.136 MIN 0.141 CLE 0.151 PIT 0.170 SF 0.188 COL 0.234 BOS 0.251
+   true spread between parks 0.0468; middle park 0.0974
+ours n 34448 homers 0.352, hits when it stays in 0.0595; as a share of all: 0.0386; by kind of hit {'single': np.float64(0.0008), 'double': np.float64(0.0284), 'triple': np.float64(0.0093)} errors 0.0013
+   parks: hits when it stays in, low to high: WI 0.036 LAT 0.045 DAK 0.046 PHX 0.049 SF 0.050 PHI 0.052 DET 0.053 OKC 0.054 SLC 0.055 ORL 0.055 OH 0.056 PA 0.056 MTL 0.057 TOR 0.057 SEA 0.057 NYC 0.059 NSH 0.059 CHE 0.061 NM 0.063 BOS 0.063 AUS 0.063 MI 0.064 NYB 0.066 VA 0.069 CHD 0.069 IND 0.069 SD 0.071 LA4 0.071 ATL 0.075 LV 0.084
+   true spread between parks 0.0048; middle park 0.0580
+by side (pull +) and launch: homers MLB, ours | hits when it stays in MLB, ours | share of the hard flies MLB, ours
+   side    -50.. -30  0.238 0.289 | 0.174 0.083 | 7.4 10.2
+   side    -30.. -15  0.172 0.198 | 0.134 0.084 | 14.0 14.5
+   side    -15..   0  0.122 0.153 | 0.056 0.033 | 20.1 18.2
+   side      0..  15  0.224 0.247 | 0.094 0.054 | 22.0 19.3
+   side     15..  30  0.553 0.480 | 0.159 0.059 | 20.4 19.4
+   side     30..  50  0.785 0.679 | 0.183 0.065 | 16.1 18.4
+   launch   25..  30  0.475 0.519 | 0.268 0.208 | 35.2 31.4
+   launch   30..  35  0.453 0.479 | 0.097 0.049 | 27.2 25.6
+   launch   35..  40  0.282 0.281 | 0.041 0.004 | 18.4 19.3
+   launch   40..  50  0.070 0.049 | 0.016 0.000 | 18.1 23.5
+   speed    95..  98  0.087 0.083 | 0.071 0.050 | 29.1 29.9
+   speed    98.. 101  0.219 0.231 | 0.120 0.068 | 27.1 25.8
+   speed   101.. 104  0.445 0.431 | 0.163 0.074 | 21.6 19.7
+   speed   104.. 125  0.785 0.740 | 0.177 0.047 | 22.2 24.7

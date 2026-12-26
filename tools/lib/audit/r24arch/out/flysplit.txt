@@ -1,0 +1,28 @@
+MLB balls 90366 homers 0.145 hits when it stays in 0.1268
+ours balls 92170 homers 0.134 hits when it stays in 0.1024
+  speed                              in shared cells: MLB 0.1268 ours 0.1024 | the balls -0.0011 | the field -0.0233
+  launch                             in shared cells: MLB 0.1160 ours 0.1013 | the balls -0.0052 | the field -0.0095
+  speed, launch                      in shared cells: MLB 0.1160 ours 0.1013 | the balls -0.0069 | the field -0.0078
+  speed, launch, direction           in shared cells: MLB 0.1157 ours 0.1012 | the balls -0.0021 | the field -0.0124
+  where it comes down: distance, side in shared cells: MLB 0.0000 ours 0.0000 | the balls +0.0000 | the field +0.0000
+by exit speed: share % MLB, ours; hits MLB, ours
+     0- 60    2.8   3.5   0.180 0.180
+    60- 65    1.8   1.7   0.450 0.490
+    65- 70    3.5   3.2   0.664 0.619
+    70- 75    5.7   5.8   0.470 0.389
+    75- 80    8.3   8.6   0.149 0.144
+    80- 85   11.5  12.0   0.046 0.046
+    85- 90   15.8  16.5   0.027 0.025
+    90- 95   20.4  20.7   0.039 0.031
+    95-100   19.4  17.9   0.086 0.057
+   100-105    9.4   8.1   0.157 0.070
+   105-125    1.2   1.9   0.179 0.042
+by distance: share % MLB, ours; hits MLB, ours
+     0-150    1.8   0.0   0.181 nan
+   150-200    3.6   0.0   0.355 nan
+   200-240    8.7   0.0   0.476 nan
+   240-280   18.8   0.0   0.121 nan
+   280-320   26.8   0.0   0.027 nan
+   320-360   25.6   0.0   0.057 nan
+   360-400   13.7   0.0   0.152 nan
+   400-600    1.1   0.0   0.397 nan
