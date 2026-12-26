@@ -18412,3 +18412,67 @@ Command loses about a tenth of its worth in runs (error about as big) and a quar
   The mix of types isn't it (its spread matches MLB's for all eight). **Within a type:** four-seamers nearly right (grounders 6.9 against 6.1), sinkers 8.4 and 5.9, sliders 5.7 and 4.0, **changeups 8.1 and 2.4.** In MLB a pitch's own shape carries most of it (types and place alone 3.9, with movement 6.9). Exit speed: types and place carry .65 in MLB and .62 in ours, but beyond them MLB's pitchers differ by 1.14 and ours by .33. Our season files hold no movement, so whether our shapes are too alike or matter too little isn't known. **To step 7** (movement; log it first) **and step 12** (a pitcher who is hard to square up). *Survivors:* MLB's pitchers with 200 balls in play are the ones who were kept, which should make them more alike, not less, so the gap is real.
 - **Seen beside it:** strikeouts and walks lean the wrong way between our pitchers (covariance -1.4, MLB +.1 at 350 up and +1.9 at 150 to 350): in MLB a wild pitcher keeps the job by striking hitters out. That is the clubs' choosing, not how pitchers are made (*a reading*); to the clubs' step.
 **Next: the port of C2** (`docs/overhaul/r24/04b10-port.md`, report 532). **Low balls (530b) get a step of their own after it**, not the port: the topspin, the contact height and the first bounce lean on each other and are fitted once, when the outside answer is in.
+
+## 532. Step 4b10, the port: arm C2 is the game's own, ball for ball; the 17 failing tests are sorted, and one shows an owner's choice nearly gone (Dec 26, 2026; a cloud session on `claude/r24-04b10-port`)
+**Verdict**
+1. **Yes: with no levers the game plays C2 ball for ball.** Seasons 104 and 901 (loose leagues, salted) match the lever copy in all 2,431 games each, every pitch, play and script (`r24-04jb2/proof.js`: `5994755b…`, `716cb751…`). `gametest.js 1000 7` gives the lever copy's checksum too, **`7aa3cff8`** (was `8f71bea7`).
+2. **Every test is green, 14 of the 17 with their rule kept.** The other three guarded rules C2 has dropped or nearly dropped (below). None is skipped.
+3. 🚩 **For the owner: "the buried two-strike pitch follows Command" is nearly gone.** Of two-strike balls, the share a foot or more off is 19.6 % for the sharpest fifth by Command and 20.4 for the wildest (before the port 8.8 and 22.4). By size of miss it is 19.4 and 20.9; MLB 20.2 and 24.5 (525). `place.room` (4b10e) has sharp pitchers aim farther out, which takes back what their smaller miss saves. A test pitcher at Command 80 buries *more* than one at 50 (28 against 25 %).
+4. 🚩 **Two more things the player can feel are weaker.** Zone Intent from 10 to 90 moves strikes at 1-1 from 52.7 to 55.5 % (before 38.9 to 66.4). Tiredness widens a pitcher's misses about half as much (`miss.fade` .003 a point, was .0066).
+5. 🚩 **Possible small fault, not chased:** first pitches .4 ft or more inside the zone are swung at 55.4 % of the time (7,861 pitches, 500 games; before 52.0; MLB 2024 52.0). Four-seamers 66.4, slow pitches 44.2. 526 judged swings on 2024 to 2026 by place and type, so this may only be the older yardstick. To R2.5's list.
+
+**The tests that failed**
+| Test | What it guards | Why it moved | Now |
+|---|---|---|---|
+| Bridge: a pitch at its type's norm | R2.1c changed no pitch's movement | aim, look, umpire and misses have no switch back | Same fixture, number for number, on speed, flight, read, move, the *where* error and timing, each pitch from the fixture's own random numbers and place. 🚩 **Fewer columns:** place, look, call, miss and bat speed are left out |
+| Ratings: placeholder inputs | an average player is the placeholder | `pit.own` is hidden draws from the id | Left out by name, as the other draws are |
+| Swing or take; two strikes | strikes down the middle are swung at, by count | "lands near the target" no longer holds: even Command 89 misses by .5 ft | Same limits with a pitcher made to miss by .24 ft. First pitch, a four-seamer: .68 (was .52, MLB's over all types) |
+| Vision | an unread curve looks like a strike | the eyes are 4b10c's | Unread looks higher than read. High curves now look *too* high (MLB lets them go); across the plate the old rule stays |
+| Pitch choice | poorer Mastery thrown less, put-away, fastballs behind | **only its last line failed:** the zone by count was read off targets, now near the middle. Those three rules never moved | Read off pitches as thrown: 3-1 64 %, 1-1 54, 0-2 33. Limit .07 for 3-1 (was .10 on targets) |
+| Zone Intent, continuous | nibbler out, attacker in, on a line | another mechanism | The place moves by `intent` exactly; attackers throw more strikes |
+| Nibble payoff | nibbling pays with good Command | dropped with the owner's OK (525) | **Removed** |
+| Put-aways | more a foot off with two strikes, fewer with more balls | read off targets | Off pitches, near MLB's 21.6, 19.0, 13.5 |
+| Buried pitch and Command | sharp buries fewer | verdict 3 | 🚩 **Weaker:** only "wild as many as average" |
+| First-pitch strikes | sharp throws more | the miss does it alone | Off pitches; at 1-1 the gap is smaller, not none |
+| Command's aim | sharp aims nearer the edges | `place.room` | Exact by `room`; 🚩 the edge gap asked is .02 (was .03; it is .029) |
+| Command's scatter | sharper scatters less; wild has a heavy tail | misses lie on an axis; MLB's tails are normal (523) | Size along and across. 🚩 **The heavy tail (owner's choice, Session 34) is gone**; the test asks for none |
+| The umpire | a coin flip at the edge | MLB's edges sit out .07 ft at the sides, .09 low | Coin flip there; on the zone's own edge 73 and 79 % |
+| Misses by strikes | each share moves its own strikes | fastballs have their own three | Both sets checked |
+| Raw Power | speed's price can be switched off | half of it is `barrelSlip` | Off too |
+| Swing Path's pull | Lift pulls more | **luck:** over 60,000 swings the gaps are 2.7 and 3.0 degrees (before 3.0 and 2.9); 8,000 swings gave 2.2 | Same limit, same draws for every path |
+
+**New tests:** what mistiming costs (four-seamers 72 / 21 / 9 / 28 / 37 % missed at 60 and 30 ms early, on time, 30 and 60 late; sliders 94 / 52 / 22 / 42 / 79), with `cost` and `push` off as controls; the wider the miss the nearer the middle the aim (in Command's test); `regular.share` 1 makes a starter miss and aim as a reliever does, and `miss.three`.
+
+**Checks.** `test.js` all passed (370; was 369: one removed, two added); `gametest.js 1000 7` passed; `boot-check.js` passed; `seasontest.js` passed alone on the machine (79.0 s a season); a season 20 days in, saved by the old engine, loads and plays on. **A game takes** 33 ms, was 26 (708 games side by side, hashing included): about a quarter longer. The cause wasn't traced.
+**Parks' run effects** (`tools/parks.js`, seed 1, 1,500), now in `PARK_RUNS`: Toronto +9.0 (was 6.9), New Mexico +8.4 (9.8), Salt Lake +6.5 (7.2), New York Bodegas +2.9 (1.5), Las Vegas +2.3 (2.5); mean +.4, 27 of 30 within 5 % of it. 🚩 Toronto (homers +28 %) now sits above New Mexico, which the owner wanted as the big one at about +10; the gap (.6) is about the measurement's error. No test pinned the old numbers; the files that read them pass. `PARK_RUNS` changed after the full test run; the files that read it, `gametest` and the boot check were run again.
+
+**What I decided** (Claude's defaults)
+- **One useless random draw stays,** for wild pitchers' old bad misses (`PITCH.wild`). Taking it out changes no odds but moves every season, and then nothing could be proved ball for ball. It can go with the next change that moves seasons.
+- **Gone from the code:** the old aim (`zone`, `spots`, `aimZone`, `inset`, `chase`, `bury`, `inside`, `first`, `nibble` and their kin), the umpire's four old numbers, `SWING.effort` and `timeRadius`, and C2's own levers at 0 (`place.command`, `nibble`, `first`, `bury`, `inside`). 🚩 525 told the owner that nibbling's payoff and pitching inside "stay in the code, so either can come back"; the brief says levers that stay off go, so they are now only in git.
+- `twoSd` is written .002, not -.002: only its square is read.
+- *Older measuring scripts under `tools/lib/audit/` that set the removed levers no longer run on this code;* they run on the commits they name.
+
+**Not sure.** The new expectations are the game's own numbers, except where a test names MLB's; none was checked against MLB again here. The ratings' worth is stale until R2.5 (496t). The Docs version is left to the architect.
+
+**Next:** the architect's check and merge, then low balls (530b).
+
+### 532a. The architect's ruling on 4b10's port: accepted, 4b10 is in the game; the slowdown is mended; the platoon edge is much too small (Dec 27, 2026, Korean time)
+**Checked.** `js/` and `tools/` are the branch's. Season 104 with no levers is my own C2 season, pitch for pitch (sha256 `71002297...`). 
+- **4b10 is done.** Whole curves on four seasons (104, 105, 381, 382; `whole.py`): the typical curve sits **1.6** times as far from MLB as one MLB season does from the others (before 4b10 2.0), 26 of 66 over 2 (33), 9 over 4. Game, pitchers and places are inside or near a season's own noise. What is left over 4 is nearly all **direction** (grounders 11.8, all balls 7.3, pop-ups 6.4, singles 5.5: step 7b2) and **launch** (changeups 5.3, sliders 4.6: 5, 6, 7).
+- **The slowdown, found and mended:** a pitcher's hidden draws were hashed from the id again on nearly every pitch (22 % of the time). `ratings.js` now keeps them (`drawn`, emptied at 200,000). A game takes 23 ms here; the port 31, the game before 4b10 24. No ball moves (season 104 the same, checksum `7aa3cff8`).
+- **First pitches down the middle** (532, verdict 5) are a real gap, not the yardstick: .4 ft or more inside, MLB 54.4, 52.6 and 52.7 % by year, ours 56.8 (fastballs 63.2 against 56, the rest 43.8 against 47). To 10b, where hitters' plans by count are built.
+- **The buried two-strike pitch by size of miss** (19.4 to 20.9 %, MLB 20.2 to 24.5) is too flat: to R2.5's list with `place.room`. Read by Command alone MLB has no such number.
+- **Zone Intent's 3 points** stay: how much pitchers differ in the zone fits MLB with it (531); it was the old 27 that was too much.
+- **Nibbling's payoff and pitching inside** can come back from git (commit before 532); the owner was told they stay in the code, so this is reported.
+- 🚩 **The wild pitcher's heavy tail (owner's choice, Session 34) went with MLB's misses,** which have none (523). Brought to the owner.
+- **Toronto above New Mexico** (+9.0 and +8.4) is inside the measurement's error; parks are 12c's.
+- **The platoon edge** (`r24arch/platoon.py`, `out/platoon.txt`; switch hitters out; opposite hand less the same hand, the same hitters in both; ours four seasons):
+| | wOBA, points | Strikeouts | Walks | Homers | wOBA on contact, points |
+|---|---|---|---|---|---|
+| Left-handed hitters: MLB | **+43.5 ± 3** | -2.4 | +2.1 | +1.3 | +45 ± 4 |
+| ours | **+6.0 ± 2.4** | -1.8 | +.2 | 0 | +1 ± 3 |
+| Right-handed: MLB | **+19.3 ± 2** | -.8 | +1.3 | +.3 | +21 ± 3 |
+| ours | **+6.0 ± 1.8** | -2.3 | 0 | 0 | -2 ± 2 |
+
+  It was 12 and 11 on `p2c` (501b, everyone counted): 4b10 halved it, because contact now comes from timing, height and place and `PLATOON` touches none of them. Misses by type are close to MLB's. What is missing is **contact** (a left-handed hitter's sinkers from a left-hander: 81.4 mph against 85.5, ours 82.1 and 82.8) and **walks**.
+**Next: 4c** (`docs/overhaul/r24/04c-platoon.md`, report 533). Low balls (530b) wait for the outside answer.

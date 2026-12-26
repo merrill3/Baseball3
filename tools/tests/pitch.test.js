@@ -80,23 +80,21 @@ module.exports = function (t) {
   });
 
   t.test('Command scatters pitches around the target; his fade (Session 17) widens it, costs speed and flattens his pitches', () => {
-    for (const cmd of [0.25, 0.48]) {
-      const rows = trial(setup({ pit: { commandSd: cmd } }), { type: 'FF', x: 0.4, z: 2.2 }, null);
-      near(avg(rows.map((x) => x.p.x)), 0.4, 0.05, 'mean x');
-      near(avg(rows.map((x) => x.p.z)), 2.2, 0.05, 'mean z');
-      near(sd(rows.map((x) => x.p.x)), cmd, cmd * 0.08, 'scatter x');
-      near(sd(rows.map((x) => x.p.z)), cmd, cmd * 0.08, 'scatter z');
-    }
-    // Real wildness (Session 34): a wild pitcher's scatter has a heavy tail, bad misses well beyond his usual spread; an average
-    // pitcher has none.
-    const W = setup().B3.tune.PITCH.wild, far = (cmd) => {
-      const rows = trial(setup({ pit: { commandSd: cmd } }), { type: 'FF', x: 0.4, z: 2.2 }, null);
-      const d = rows.map((x) => Math.abs(x.p.x - 0.4)).sort((a, b) => a - b);
-      return { far: d.filter((x) => x > 3 * cmd).length / d.length, mid: d[Math.floor(d.length / 2)] / cmd };
+    // state.md 532: he misses along a slanted axis, by type (4b10b, B3.pitch.missSize), no longer commandSd feet both ways.
+    const missing = (pit) => {
+      const env = setup({ pit }), { B3 } = env, p = env.g.teams[1].inp['HOM-SP'].pit, M = B3.tune.PITCH.miss, rows = trial(env, { type: 'FF', x: 0.4, z: 2.2 }, null, 12000);
+      const xs = rows.map((x) => x.p.x - 0.4), zs = rows.map((x) => x.p.z - 2.2), th = (p.armAngle + M.axis) * Math.PI / 180;
+      near(avg(xs), 0, 0.03, 'mean x'); near(avg(zs), 0, 0.03, 'mean z');
+      const u = rows.map((x, i) => -xs[i] * Math.cos(th) + zs[i] * Math.sin(th)), v = rows.map((x, i) => xs[i] * Math.sin(th) + zs[i] * Math.cos(th)), size = B3.pitch.missSize(M, 'FF', p, 0, 0);
+      near(sd(u), size[0], size[0] * 0.03, 'along the arm\'s axis'); near(sd(v), size[1], size[1] * 0.03, 'across it');
+      assert.ok(size[0] > size[1], 'longer along it');
+      return { u, v, size };
     };
-    const wild = far(0.6), avgP = far(0.48);
-    assert.ok(W.share > 0 && wild.far > 0.015 && avgP.far < 0.006, 'bad misses: wild ' + wild.far + ', average ' + avgP.far);
-    near(wild.mid, 0.6745, 0.06, 'a wild pitcher\'s usual pitch scatters as his Command says');
+    const sharp = missing({ commandSd: 0.25 }), usual = missing({ commandSd: 0.48 }), wild = missing({ commandSd: 0.6 });
+    for (const i of [0, 1]) assert.ok(sharp.size[i] < usual.size[i] - 0.05 && usual.size[i] < wild.size[i] - 0.02, 'sharper Command, smaller misses: ' + [sharp.size, usual.size, wild.size]);
+    // Real wildness (Session 34, the owner's choice of a heavy tail for wild pitchers) went with 4b10: MLB's tails are normal (523: .3 to .4% past three
+    // spreads), so a wild pitcher misses by more every time, with no bad misses of another kind. Its random draw is still made (PITCH.wild).
+    for (const x of [usual, wild]) { const f = x.u.filter((y) => Math.abs(y) > 3 * x.size[0]).length / x.u.length; assert.ok(f < 0.006, 'no heavy tail: ' + f); }
     // The curve: nothing at the first pitch, points x x^2 to his Stamina's pitches, steeper past them; one rule for every role.
     const env = setup(), B3 = env.B3, F = B3.tune.PITCH.fade, team = env.g.teams[1];
     const S = team.inp['HOM-SP'].pit.stamina;
@@ -122,7 +120,9 @@ module.exports = function (t) {
     const late = trial(tired, MID, null);
     assert.ok(late.every((x) => x.p.fade === d) && fresh.every((x) => x.p.fade === 0), 'the pitch carries his fade');
     near(avg(fresh.map((x) => x.p.speed)) - avg(late.map((x) => x.p.speed)), F.velo * d, 0.1, 'speed lost');
-    near(sd(late.map((x) => x.p.x)) / sd(fresh.map((x) => x.p.x)), Math.exp(F.command * d), 0.06, 'scatter growth');
+    // state.md 532: by PITCH.miss.fade a point (.003, MLB's; was fade.command, .0066), 1.05 here (was 1.12), so more pitches are asked.
+    const wide = (e) => sd(trial(e, MID, null, 20000).map((x) => x.p.x)), grown = wide(tired) / wide(setup());
+    assert.ok(grown > 1.02, 'he misses by more: ' + grown); near(grown, Math.exp(tired.B3.tune.PITCH.miss.fade * d), 0.03, 'scatter growth');
     tired.g.teams[1].inp['HOM-SP'].pit.resid = {}; // R2.1d: his own draws now count in the hooks; off, to see the fade alone
     const sl = tired.B3.pitch.throw(tired.g, { type: 'SL', x: 0, z: 2.5 });
     const K = tired.B3.tune.moveType('SL');
@@ -216,11 +216,15 @@ module.exports = function (t) {
     const edge = env.B3.data.ZONE.halfWidth;
     assert.strictEqual(call(env, 0, 2.55), 1);
     assert.strictEqual(call(env, edge + 1, 2.55), 0);
-    near(call(env, edge, 2.55), 0.5, 0.05, 'a pitch on the edge');
-    near(call(env, 0, env.B3.data.ZONE.bottom), 0.5, 0.05, 'a pitch at the knees');
-    // Session 15: the band is MLB 2024's (called strikes 33.9% from 0 to 0.1 ft off the zone padded by the ball, 15.9%
-    // from 0.1 to 0.2), so a pitch an inch off is a strike about 28% of the time.
-    near(call(env, edge + 0.08, 2.55), 0.28, 0.05, 'a pitch an inch off is mostly a ball');
+    // state.md 532: each edge now sits where MLB's umpires have it (4b10c, PITCH.callAt), .07 ft off the plate and .09 under the knees, so the coin
+    // flip is there; on the zone's own edge it is a strike 73% and 79% of the time (was the coin flip).
+    const A = env.B3.tune.PITCH.callAt, low = env.B3.data.ZONE.bottom;
+    near(call(env, edge + A.side[0], 2.55), 0.48, 0.05, 'either way at the called edge'); near(call(env, 0, low - A.low[0]), 0.49, 0.05, '... and under the knees');
+    near(call(env, edge, 2.55), 0.73, 0.05, 'a pitch on the edge');
+    near(call(env, 0, low), 0.79, 0.05, 'a pitch at the knees');
+    assert.ok(call(env, edge, low) < 0.35, 'off two edges at once: mostly a ball');
+    // (Was 28%, Session 15's: MLB's calls at every side and height taken together. At the sides alone MLB's are later and sharper.)
+    near(call(env, edge + 0.08, 2.55), 0.43, 0.05, 'a pitch an inch off is a ball more often than not');
     assert.ok(call(env, edge + 0.25, 2.55) < 0.07, 'three inches off is nearly always a ball');
     const framer = setup({ fld: { framing: 0.06 } });
     assert.ok(call(framer, edge, 2.55) > 0.62 && call(framer, edge + 0.08, 2.55) > 0.38, 'a good framer gets the edge');
@@ -274,9 +278,11 @@ module.exports = function (t) {
 
   t.test('misses by strikes (4b8): the shares for no and one strike at 1 change nothing; each moves only its own strikes', () => {
     // The same seed every time: what each swing gave, with these shares and this many strikes.
-    const run = (strikes, shares) => {
-      const env = setup({}, 'shares'); Object.assign(env.B3.tune.SWING, shares); env.B3.tune.SWING.slow.two = 0; env.g.strikes = strikes;
-      return JSON.stringify(trial(env, MID, 0).map((x) => x.r)); // (as text: each run has its own sandbox)
+    // A slider: since 4b10g fastballs have three shares of their own (SWING.pass.strikes, below; state.md 532).
+    const run = (strikes, shares, target, own) => {
+      const env = setup({}, 'shares'), S = env.B3.tune.SWING; Object.assign(S, shares); S.slow.two = 0; env.g.strikes = strikes;
+      if (own) S.pass.strikes = own;
+      return JSON.stringify(trial(env, target || { type: 'SL', x: 0, z: 2.55 }, 0).map((x) => x.r)); // (as text: each run has its own sandbox)
     };
     const whiff = (text) => rate(JSON.parse(text), (r) => r.r === 'S'), one = { noStrike: 1, oneStrike: 1 };
     const plain = run(0, one);
@@ -287,6 +293,12 @@ module.exports = function (t) {
     assert.strictEqual(run(1, { noStrike: 1.5, oneStrike: 1 }), plain, 'one strike does not read none\'s');
     assert.strictEqual(run(0, { noStrike: 1, oneStrike: 1.5 }), plain, 'none does not read one\'s');
     assert.ok(whiff(run(0, { noStrike: 1.5 })) > whiff(plain) + 0.05 && whiff(run(1, { oneStrike: 1.5 })) > whiff(plain) + 0.05, 'a bigger share misses more');
+    // A fastball reads only its own three, each only its own strikes.
+    const ff = run(0, one, MID, [1, 1, 1]);
+    assert.strictEqual(run(0, { noStrike: 1.5, oneStrike: 1.5, twoStrike: 1.5 }, MID, [1, 1.5, 1.5]), ff, 'fastballs, no strikes');
+    assert.strictEqual(run(1, { noStrike: 1.5, oneStrike: 1.5, twoStrike: 1.5 }, MID, [1.5, 1, 1.5]), ff, 'fastballs, one strike');
+    assert.strictEqual(run(2, { noStrike: 1.5, oneStrike: 1.5, twoStrike: 1.5 }, MID, [1.5, 1.5, 1]), ff, 'fastballs, two strikes');
+    assert.ok(whiff(run(0, one, MID, [1.5, 1, 1])) > whiff(ff) + 0.05, 'a bigger share misses more fastballs');
   });
 
   t.test('the *when* error: early pulls, late goes the other way, perfect timing hits hardest, far off misses', () => {
@@ -331,7 +343,7 @@ module.exports = function (t) {
     // free: without the cost, the squared-up formula's 1.23 per mph (less the average mishit)
     const swings = (batSpeed, free) => {
       const env = setup({ bat: { batSpeed } });
-      if (free) { env.B3.tune.SWING.speedCost = 0; env.B3.tune.SWING.barrelCost = 0; }
+      if (free) { env.B3.tune.SWING.speedCost = 0; env.B3.tune.SWING.barrelCost = 0; env.B3.tune.SWING.barrelSlip = 0; } // (barrelSlip: the price's second part since 4b10h, state.md 532)
       return trial(env, MID, 0);
     };
     const ev = (rows) => avg(inPlay(rows).map((x) => x.r.contact.ev));
@@ -350,9 +362,35 @@ module.exports = function (t) {
     assert.ok(sd(tight.map((x) => x.r.contact.sp)) < sd(loose.map((x) => x.r.contact.sp)) - 4, 'spray spread');
   });
 
+  // R2.4 steps 4b10d to 4b10g (state.md 527 to 529): a mistimed swing misses, a slow pitch most when the bat is early.
+  t.test('mistiming (4b10): fastballs are missed most when the bat is late or far off, slow pitches nearly always when it is far ahead; a harder swing pays more', () => {
+    const whiff = (type, z, tm, change) => { const env = setup({}, 'mistimed'); if (change) change(env.B3.tune.SWING); return rate(trial(env, { type, x: 0, z }, tm, 6000), (x) => x.r.r === 'S'); };
+    const ff = [-60, -30, 0, 30, 60].map((tm) => whiff('FF', 2.55, tm)), sl = [-60, -30, 0, 30, 60].map((tm) => whiff('SL', 2.2, tm));
+    // Rough sizes, at an average hitter's ms: 72 / 21 / 9 / 28 / 37 and 94 / 52 / 22 / 42 / 79%.
+    [0.72, 0.21, 0.09, 0.28, 0.37].forEach((x, i) => near(ff[i], x, 0.06, 'fastball ' + i)); [0.94, 0.52, 0.22, 0.42, 0.79].forEach((x, i) => near(sl[i], x, 0.06, 'slider ' + i));
+    assert.ok(ff[2] < ff[1] - 0.05 && ff[3] > ff[1] + 0.02, 'a fastball: on time least, 30 ms late more than 30 early: ' + ff);
+    assert.ok(sl[1] > ff[1] + 0.2 && sl[0] > 0.9 && sl[1] > sl[3] + 0.04, 'a slow pitch: early costs most: ' + sl);
+    // mistime.cost is what does it: at 0 a mistimed swing misses no more than a timed one.
+    const free = (S) => { S.mistime.cost = [0, 0]; };
+    near(whiff('SL', 2.2, -40, free), whiff('SL', 2.2, 0, free), 0.03, 'no cost, no extra misses');
+    // A swing harder than his usual pays more for the same mistiming (push): the harder half of the swings against the softer half.
+    const harder = (late) => {
+      const env = setup({}, 'mistimed'); if (late) env.B3.tune.SWING.push.late = late;
+      const rows = trial(env, MID, 30, 8000).sort((a, b) => a.r.bat - b.r.bat), miss = (r) => rate(r, (x) => x.r.r === 'S');
+      return miss(rows.slice(4000)) - miss(rows.slice(0, 4000));
+    };
+    assert.ok(harder() > 0.1 && Math.abs(harder([0, 0])) < 0.04, 'push on fastballs: ' + [harder(), harder([0, 0])]);
+  });
+
   t.test('Swing path (Session 11): Lift raises the launch angle and pulls more, Ground-ball the reverse; a Lift swing misses a little more', () => {
     // (R2.2b: 8,000 swings, was 3,000: at 3,000 the launch angle's gap is about +-1 degree of noise against the 2.5 asked)
-    const rows = (swingPath) => trial(setup({ bats: 'R', bat: { swingPath } }), MID, 0, 8000);
+    // state.md 532: each swing starts from the same draws at every Swing Path. Over 60,000 swings the pull's gaps are as before 4b10 (2.7 and 3.0 degrees,
+    // was 3.0 and 2.9), but 8,000 unmatched swings carry +-.5 of luck, and gave 2.2.
+    const rows = (swingPath) => {
+      const env = setup({ bats: 'R', bat: { swingPath } }), out = [];
+      for (let i = 0; i < 8000; i++) { env.g.rng = env.B3.rng.create('path ' + i); out.push(trial(env, MID, 0, 1)[0]); }
+      return out;
+    };
     // R2.2e: continuous, in SDs; +-THIRDS (1.29) is the old Lift / Ground-ball buckets' mean hitter.
     const lift = rows(1.29), level = rows(0), gb = rows(-1.29);
     const la = (r) => avg(inPlay(r).map((x) => x.r.contact.la)), pull = (r) => -avg(inPlay(r).map((x) => x.r.contact.sp));

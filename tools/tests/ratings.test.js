@@ -62,7 +62,7 @@ const LIVE_NOW = (k) => ['R2.0b', 'R2.1b', 'R2.1c', 'R2.3m'].indexOf(CONTRACT[k]
 // ratings; the placeholder comparisons below leave it out (the contract test steps one player's keys, so it checks relX there).
 // R2.1c: his own draws per pitch type (pit.resid) come from his id the same way. R2.1f: pit.scat, Mastery's scatter multiplier
 // per pitch type (B3.tune.scatterOf), exists only for a rated pitcher's arsenal (the placeholder has no pitches to scatter).
-const BY_ID = ['relX', 'resid', 'scat'];
+const BY_ID = ['relX', 'resid', 'scat', 'own']; // (own: where he aims and how wide he misses, made for every pitcher since 4b10's port, state.md 532)
 // R2.2c: a hitter's hidden timing (bat.timingLean, bat.timingCons) comes from his id too (B3.ratings.timingOf), so it is left out
 // of the placeholder comparisons and checked on its own below.
 const BAT_BY_ID = ['timingLean', 'timingCons', 'steady', 'loft', 'highLow']; // (the last three: hidden draws of the swing, state.md 513)

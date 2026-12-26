@@ -101,7 +101,7 @@
     shapes: null,      // pitch shapes: degrees taken off the launch angle per type (+ ground-ball tilt, - fly-ball tilt)
     gaps: null,        // speed gaps under his fastball, mph, per type (Session 34: his change-up's); a missing type throws at its
                        // share of his fastball (B3.data.PITCH's v)
-    own: null,         // R2.4 step 4b10b: his own draws from his id for where he aims and how long and wide he misses (B3.ratings; null with the levers off)
+    own: null,         // R2.4 step 4b10b: his own draws from his id for where he aims and how long and wide he misses (B3.ratings; null: none)
     relief: false,     // a reliever's own factor on the CPU's use (CPU.pitch.relief)
     putAway: null,     // the put-away pitch (his best-graded type); null: the CPU picks by pitch type
     aim: 0             // tendency (R2.3m: Zone Intent, (v - 50) / 50 x RATE.zoneK; below 0 nibbles, above 0 attacks): the CPU's pitch
@@ -379,10 +379,22 @@
     // HAA medians near MLB's at their usual heights), gravity over the whole flight; the angles at the plate's front (17 in).
     approach: { breakFt: 42, g: 32.174, frontFt: 17 / 12 },
     speedSd: 0.7,      // pitch-to-pitch speed spread, mph
-    // R2.4 step 4b10b (off: null). His miss as two normals on his arm angle + axis degrees, in place of commandSd both ways and of wild below:
-    // { axis, size: { type: [along, across] feet }, commandAt, command: [power, power], all: [log sd of his own draw, the same for all his types], own: [the same by type], fade } (B3.pitch.missSize).
-    // Step 4b10e adds regular: { share, at } (what sets starters apart, narrowed as MLB's regulars are: a stand-in until clubs drop wild pitchers) and three (the share of it left with three balls).
-    miss: null,
+    // How far a pitch lands off its target (R2.4 steps 4b10b and 4b10e, state.md 525 to 531; Claude's default, fitted to where MLB 2024-2026's
+    // pitches end up): two normals on a slanted axis, for MLB's misses lie along the throwing arm (B3.pitch.missSize, missOf).
+    miss: {
+      axis: 15,        // degrees past his arm angle the long axis stands: a miss up goes to his arm side
+      // Feet, [along the axis, across it], by type, for the league's average Command.
+      size: { FF: [0.78, 0.51], SI: [0.77, 0.5], FC: [0.82, 0.47], SL: [0.91, 0.49], ST: [0.96, 0.51], CU: [1.04, 0.5], CH: [0.91, 0.5], FS: [0.96, 0.5] },
+      commandAt: -0.037, command: [0.7, 0.4], // Command: both sizes x (his commandSd over PIT's, its log less commandAt) to these powers
+      all: [0.04, 0.055], own: [0.07, 0.06], // log SDs of his own draws (hidden, from his id): one for all his types, and one more for each
+      fade: 0.003,     // both x e^(fade x his tiredness in points)
+      // A stand-in until clubs drop wild pitchers, as MLB's do (4b10e): what sets a starter apart, Command (round starters' usual, `at`) and the
+      // hidden draws alike, narrowed to this share, here and in where he aims (CPU.pitch.place). 1: off. It holds about half a point of walks.
+      regular: { share: 0.78, at: -0.031 },
+      three: 0.8        // with three balls, the share left of what sets a pitcher's misses apart
+    },
+    // 🚩 Read by nothing but its own random draw since 4b10's port (532): miss, above, holds his whole miss. The draw stays so that seasons are the ones
+    // 4b10e judged, ball for ball; it can go with the next change that moves seasons anyway. What it was:
     // Real wildness (Session 34, step 2.1e item 2, owner's choice: a heavy tail on a low-Command pitcher's scatter): a pitch is a
     // bad miss, its scatter x size, with chance share x (his scatter now / the average's - 1) to power when that is above 0 (his
     // fade counts): about 6% of a 20's pitches, 1.5% of a 40's, 0.3% of a 50's. The sizes are Claude's defaults, with Command's
@@ -414,16 +426,16 @@
     // the table's 50-70 rows), his *when* spread x timingSd and the exit speed he loses to a mishit x square (Timing's 0.85
     // and 0.9 over its 50-70 rows; Session 24: recomputed for Session 23's Timing table, were 0.9881 and 0.9923).
     familiar: { points: 1, unread: 0.9577, timingSd: 0.9925, square: 0.9951 },
-    // The umpire's zone (R2.4 step 4b5, state.md 480 to 482; the owner's OK, Dec 24, 2026: "match mlb on umpires and swings by count"; the sizes
-    // Claude's default, fitted to MLB's called strikes at like places). Were all 0: a square box, the same in every count.
-    callRound: 0.4375, // the radius of the called zone's corners, feet: just off two edges at once MLB calls few strikes, and the square box gave
-                       // 10.4 points too many of them (4.3 off one edge, 19.0 just inside a corner); now 0.3, 0.2 and -0.2 [MLB 2025-2026]
-    callOut: 0.0054,   // feet the called edge sits outside the zone's, everywhere alike
-    callBall: 0.0155, callStrike: -0.0447, // feet the called edge moves out a ball and a strike: the zone grows on 3-0 and shrinks on 0-2, as MLB
-                       // 2025's; the average miss over the 12 counts is 16% of what it was
-    callAt: null,      // R2.4 step 4b10c, off: the called edges each with their own place and softness (B3.pitch.callEdge); null: the four above
+    // The umpire's zone (R2.4 steps 4b5 and 4b10c; the owner's OK, Dec 24, 2026: "match mlb on umpires and swings by count"; the sizes Claude's
+    // default, fitted to MLB's called strikes at like places). Each edge has its own place and softness, for MLB's umpires are sharp and tight
+    // at the sides and softer up and down (B3.pitch.callEdge): [feet it sits outside the zone's, its logistic's scale in feet].
+    callAt: {
+      side: [0.0708, 0.0605], low: [0.0926, 0.0654], high: [-0.0152, 0.0787],
+      ball: 0.0112, strike: -0.0321, // feet every edge moves out a ball and a strike: the zone grows on 3-0 and shrinks on 0-2
+      corner: 3.4187   // how round the corners are (bigger: rounder): off two edges at once MLB calls few strikes
+    },
     callWidth: 0.085,  // umpire: feet over which a borderline call goes from likely strike to likely ball (the logistic's
-                       // scale; Session 15, was 0.055: MLB 2024's called strikes by feet from the zone padded by the ball,
+                       // scale callAt's edges are turned into; Session 15, was 0.055: MLB 2024's called strikes by feet from the zone padded by the ball,
                        // 97.6 / 93.1 / 85.7 / 66.6 / 33.9 / 15.9 / 5.3% from 0.4 ft inside to 0.3 ft off, 109,184 pitches)
     framingCap: 0.1,   // a catcher's framing can move the edge at most this many feet
     // A pitch's movement against its type's norm (R2.1c: move = 1 + q / unit, B3.tune.moveOf; was its grade, the movement
@@ -695,21 +707,21 @@
     // follow MLB's. Session 13 (the grades' reach): the curve's surprise 0.085 (was 0.15: its drop against a fastball is
     // 26 in, so an unread curve was nearly always missed; MLB's curve whiff at an average grade, 32.8%).
     // Every reach, and sinkers' and cutters' chase (off the plate they are missed as slow pitches are), are R2.4's at the bat (step 4b21,
-    // state.md 505), with the pitch's nearness to each type on top (SWING.near).
-    FF: { bite: 0.65, surprise: 0.12, miss: 21.9, chase: 0.7, moveSd: [0.3, 0.8], reach: 1.1918 },
-    SI: { bite: 0.15, surprise: 0.12, miss: 13.5, chase: 1.999, moveSd: [0.15, 0.3], reach: 1.2474 },
-    FC: { bite: 1.05, surprise: 0.12, miss: 23.7, chase: 3.383, reach: 1.1403 },
-    SL: { bite: 0.64, surprise: 0.15, miss: 33.8, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 0.9172 },
+    // state.md 505; refit with SWING.mistime and pass in 4b10, 527 to 529), with the pitch's nearness to each type on top (SWING.near).
+    FF: { bite: 0.65, surprise: 0.12, miss: 21.9, chase: 0.7, moveSd: [0.3, 0.8], reach: 1.4755 },
+    SI: { bite: 0.15, surprise: 0.12, miss: 13.5, chase: 1.999, moveSd: [0.15, 0.3], reach: 1.5379 },
+    FC: { bite: 1.05, surprise: 0.12, miss: 23.7, chase: 3.383, reach: 1.349 },
+    SL: { bite: 0.64, surprise: 0.15, miss: 33.8, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 0.8524 },
     // R2.4b: the sweeper is the slider's row with its own whiffs (reach) and platoon edge (side: x both PLATOON numbers, 1 for a type
     // without one; MLB 2025's whiffs a swing, same side less opposite: sweepers 6.5 points, sliders 3.3).
-    ST: { bite: 0.64, surprise: 0.15, miss: 31.9, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.0066, side: 2.05 },
-    CU: { bite: 0.52, surprise: 0.085, miss: 33.0, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 0.955 },
+    ST: { bite: 0.64, surprise: 0.15, miss: 31.9, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 1.0317, side: 2.05 },
+    CU: { bite: 0.52, surprise: 0.085, miss: 33.0, chase: 2.3, breaking: true, moveSd: [0.5, 0], reach: 0.852 },
     // Session 34 (step 2.1e item 8, owner's choice: the change-up's speed gap as a new job): gapDrop 1.16 (an unread change-up ends
     // that many inches lower a mph of gap beyond 8.1, before the surprise's share), surprise 0.15 -> 0.22 and gradeStep 1.174 -> 1.06
     // (its level and ladder with the smaller, MLB-sized gap: 10.9 mph under an average fastball before, 8.1 now). Whiff +1.17 a mph
     // of gap at the same fastball [MLB +1.16] (was +0.20); the league's change-up whiff 17.2-48.8, median 30.4 [18.1-46.4, 31.4].
-    CH: { bite: 0.6, surprise: 0.22, miss: 31.9, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0], gapDrop: 1.16, reach: 0.9817 },
-    FS: { bite: 0.6, surprise: 0.15, miss: 35.1, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0], reach: 0.9455 }
+    CH: { bite: 0.6, surprise: 0.22, miss: 31.9, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0], gapDrop: 1.16, reach: 0.7951 },
+    FS: { bite: 0.6, surprise: 0.15, miss: 35.1, chase: 2.3, breaking: true, foolTime: true, moveSd: [0.5, 0], reach: 0.9776 }
   };
 
   // The swing and the contact. R2.4 rebuilt it from MLB's bat tracking and every tracked ball (state.md 495 to 512; the joint build's
@@ -718,11 +730,21 @@
   const SWING = {
     radius: 2.75,      // bat radius plus ball radius, inches: a bigger *where* error misses
     missMs: 80,        // a *when* error past this many ms misses the ball
-    mistime: null,     // R2.4 step 4b10d, a lever: { cost: [fastballs, slow pitches], at: ms }, in place of timeRadius (B3.pitch.resolve)
-    pass: null,        // the same step: { mid, share: [fastballs, slow pitches], wider, sd: [fastballs, breaking, changeups] }, the *where* error as a miss counts it
-    push: null,        // R2.4 step 4b10g, a lever: { late: [fastballs, slow pitches], top }, what a swing harder than his usual costs, in place of effort (B3.pitch.resolve)
-    timeRadius: 0.7,   // share of the bat's reach (radius) lost at missMs; scales with the square of the *when*
-                       // error (step 1.3: so velocity and Timing move whiffs, not only exit speed)
+    // Mistimed swings miss as MLB's do (R2.4 steps 4b10d, f and g, state.md 527 to 529; B3.pitch.resolve). Pairs are [fastballs, slow pitches].
+    mistime: {
+      at: [-6.16, 1], cost: [2.3774, 6.2678], // the bat's reach x e^(-cost x ((his *when* error - at ms) / missMs)^2): a bat far ahead of a slow pitch nearly always misses
+      own: [0.306, 1.035],   // the cost x (his *where* spread over an average hitter's for this pitch)^own: poor contact hitters pay more
+      path: [0.131, 0.131]   // ... and x e^(path x his Swing Path): a steep swing is on the ball's line for less time
+    },
+    // What decides the rest: the *where* error (B3.pitch.expect) as a miss counts it.
+    pass: {
+      mid: [0.215, 0.0463], share: [1.1502, 0.6509], // its middle: share x expect's, moved mid inches up
+      sd: [2.548, 5.705, 3.853], wider: [-0.1779, 0.5403], // its spread x (itself / the usual, sd [fastballs, breaking, changeups])^wider ...
+      own: 0.756,      // ... with the hitter's own part of it to this power instead
+      strikes: [0.9645, 0.8722, 0.6478] // fastballs: x this with no, one and two strikes (slow pitches: noStrike to twoStrike)
+    },
+    // A swing harder than his usual misses more, as in MLB: mistime's cost x e^(late x mph over his usual), up to `top` mph, where MLB's curve goes flat.
+    push: { late: [0.2423, 0.0616], top: 3.11 },
 
     // --- How far the bat misses the ball's height (B3.pitch.expect): the *where* error's middle ...
     // R2.1d (X3, B1; Claude's sizes): the approach angle. A hitter expects a fastball to come in at the angle its type's norm would
@@ -741,9 +763,9 @@
     // Each edge moved outward by its own feet (below 0: a bat reaches that side better than the box says) and the corners rounded to
     // `round` feet, so misses sit where MLB's do by side and height (4b9, 490 and 492).
     missAt: { inside: -0.9622, outside: -0.6484, up: -0.5483, low: -0.3647, round: 2.5179 },
-    noStrike: 1.0338,  // x his *where* spread with no strikes: he swings freely (4b8, 487; refit 505)
-    oneStrike: 0.9013, // ... with one strike
-    twoStrike: 0.6459, // ... with two: he shortens up (step 1.4). The bat speed it costs is slow.two
+    noStrike: 0.792,  // x a slow pitch's *where* spread with no strikes (fastballs: pass.strikes; 4b8, 487; refit 527)
+    oneStrike: 0.4716, // ... with one strike
+    twoStrike: 0.1825, // ... with two: he shortens up (step 1.4). The bat speed it costs is slow.two
     veloSd: 3.6,       // the whole spread x (his fastball / PIT.velo)^veloSd (Session 13: Velocity brings whiffs, not weak contact;
                        // 4b20, state.md 500: strikeouts +1.29 a mph)
     todaySd: 0.012,    // R2.1b (Claude's default): the spread also x exp(todaySd x his speed today over his usual), so the day's
@@ -754,7 +776,6 @@
                        // this power (step 1.5 task 4; 495)
     speedCost: 0.046,  // a faster bat costs accuracy (step 1.5, owner's choice, Session 10): the spread x e^(speedCost x mph of his
                        // average bat speed above BAT.batSpeed), so Raw Power brings whiffs as across real hitters (496)
-    effort: 0.005,     // R2.2b: the share of the spread added per SD of a swing's own bat speed above his average
     // Hitters' own holes (4b14, 500). A steep swing crosses the pitch's line instead of travelling along it: the spread's share added
     // a SD of Swing Path, by the pitch's height in feet (straight lines between), for fastballs and for slow pitches.
     pathMiss: { at: [1.75, 2.5, 3.2], fast: [0.0497, 0.049, 0.1584], slow: [0.204, 0.096, 0.1] },
@@ -790,10 +811,10 @@
     batCap: 2.5,       // his hardest swing: batSd x this above his average (step 1.5; R2.2b: MLB's 99th percentile 2.45 SDs)
     // Slow swings (4b19, 502 and 504): one sum, mph lost, of how badly the hitter was fooled.
     slow: {
-      up: 2.4984,      // mph his untroubled swing is over his average, so the average stays the average
+      up: [2.4984, 3.2088], // [fastballs, slow pitches] mph his untroubled swing is over his average, so the average stays the average
       late: [0.0998, 0.0998], from: [-5.0054, -21.224], // mph a ms later than `from` [fastballs, slow pitches] ...
       soft: 10,        // ... which starts softly, over about this many ms
-      early: 0.0091, back: -20, // mph a ms earlier than `back` ms before `from`
+      early: [0.0091, 0.0784], back: [-20, 0], // mph a ms earlier than `back` ms before `from`, [fastballs, slow pitches] (4b10g)
       reach: 4.1403, near: 0.1728, pow: 0.6974, // reaching: mph x (feet outside the zone, plus near)^pow
       two: 1.2487,     // mph with two strikes
       tip: 3.0219, tail: 0.0917, bend: 1.922, // a swing slowed past tip mph is slowed more still: tail x (mph past it)^bend
@@ -825,9 +846,9 @@
       // Contact draws in the edge (4b24, 520): past `from` inches off center the way to the rim is squeezed by (the hitter's own Contact
       // spread / `mid` x the 50s')^pow, so what a better contact hitter saves goes in play and not foul; the middle is left alone.
       draw: { from: 1.0, pow: 1.9, mid: 1.055 },
-      // Exit speed (512): top x the most the swing can give, less off x (the share the collision loses)^lose, and on a ball met on its
+      // Exit speed (512; refit in 4b10h, 530): top x the most the swing can give, less off x (the share the collision loses)^lose, and on a ball met on its
       // upper half over x inches^pow more, at most `most`.
-      top: 1.035, off: 0.4979, edge: { lose: 0.538, over: 0.0682, pow: 2.595, most: 0.3415 }
+      top: 1.0275, off: 0.798, edge: { lose: 0.7465, over: 0.1222, pow: 2.595, most: 0.3415 }
     },
     pathLA: 3.35,      // degrees added to the bat's climb a SD of Swing Path (R2.2e; 504)
     loft: 1.2,         // degrees of climb a SD of a hidden number from the id (bat.loft): some hitters loft the ball more (4b18b, 504)
@@ -835,9 +856,9 @@
     // --- What else costs exit speed
     collision: 0.2242, // the most a swing can give is (1 + this) x bat speed + this x pitch speed at the plate (Savant's squared-up rule, 0.23)
     plateShare: 0.9,   // pitch speed at the plate as a share of release speed
-    barrelCost: 0.003, // R2.2b (step 1.5, owner's choice): exit speed x e^(-barrelCost x mph of his average bat speed above BAT.batSpeed):
+    barrelCost: 0.0011, // R2.2b (step 1.5, owner's choice): exit speed x e^(-barrelCost x mph of his average bat speed above BAT.batSpeed):
                        // across hitters mean exit speed +0.71 a mph [MLB 0.645, 0.58-0.72], its 90th percentile +0.83 [0.854]
-    barrelSlip: 0,     // step 4b10h, off at 0: what a mishit loses x e^(barrelSlip x the same mph)
+    barrelSlip: 0.0205, // ... and what a mishit loses x e^(barrelSlip x the same mph): a faster bat loses little on its best-hit balls, more on the middling ones (4b10h, 530)
     // Where along the bat the ball is met (516, on MLB's 350,000 balls with bat tracking), inches from the body: an early bat has turned past
     // the ball and meets it toward its end, a late one toward the hands. Session 23's jams (owner's choice) live here now.
     along: {
@@ -847,9 +868,9 @@
       // The place: `at` for a ball 30 inches out front, 2.4 ft up; per an inch farther out, foot fewer a foot inside, up fewer a foot
       // higher (MLB's own slopes), and its spread sd.
       at: 36.3, per: 0.753, foot: 9.71, up: 0.63, sd: 5.9263,
-      hand: { size: 0.1589, from: 37.6641, pow: 1.82 }, // jammed: the exit speed lost, size x (inches short of `from` / 10)^pow
-      end: [47.9002, 2.9868], // the bat's end: half of it at end[0], over a width of end[1]. A ball all the way there ...
-      lose: 0.3472,    // ... loses this share of its exit speed
+      hand: { size: 0.1174, from: 37.6641, pow: 1.82 }, // jammed: the exit speed lost, size x (inches short of `from` / 10)^pow
+      end: [46.56, 2.9868], // the bat's end: half of it at end[0], over a width of end[1]. A ball all the way there ...
+      lose: 0.3844,    // ... loses this share of its exit speed
       over: 0.191, wide: 0.1263, // ... has the bat pass this many inches farther over it, and its miss varies this share more
       to: 23.6996, loose: 20.5255, // ... and leaves this many degrees pulled, whatever the bat points at, scattered this many more
       climb: { rise: -0.0107, fall: 0.1766, from: 42.0 }, // inches: `rise` farther under the ball for each inch out front; past `from` the bat climbs over it, `fall` an inch
@@ -896,7 +917,8 @@
     // stays narrower than MLB's (said in state.md section 171).
     lean: 2.5,
     cons: 0.045,
-    wait: null,        // R2.4 step 4b10d, a lever: ms later by count, [balls][strikes] (B3.pitch.cpuTiming)
+    // Ms later (below 0: earlier) by count, [balls][strikes] (4b10d, 527): he looks for a fastball early in the count and waits with two strikes.
+    wait: [[-2.6, 1.31, 3.6], [-3.03, 0.66, 2.84], [-4.88, -1.08, 1.97], [-4.88, -4.34, -0.64]],
     readShare: 0.45    // share of an unread speed change that shows up as timing error (hitters adjust mid-swing)
   };
 
@@ -1193,7 +1215,9 @@
       // [[-0.07, 0.01, 0.19], [-0.07, 0.04, 0.19], [-0.08, -0.02, 0.17], [-0.3, -0.05, 0.14]].
       // R2.4 step 4b8: again, with the types' own numbers (type, below) in. Was [[-0.0904, 0.0113, 0.1343], [-0.0578, 0.0252, 0.1936],
       // [-0.082, 0.0228, 0.215], [-0.2967, -0.0465, 0.1977]].
-      line: [[-0.0818, -0.0064, 0.1097], [-0.0575, 0.0056, 0.176], [-0.0672, 0.0207, 0.2078], [-0.2941, -0.0248, 0.2316]],
+      // R2.4 step 4b10c: line, take and type again, with `seem` (below) and the called edges (PITCH.callAt) in. (Before, line: [[-0.0818, -0.0064, 0.1097],
+      // [-0.0575, 0.0056, 0.176], [-0.0672, 0.0207, 0.2078], [-0.2941, -0.0248, 0.2316]].)
+      line: [[-0.1017, -0.0062, 0.1344], [-0.0478, 0.0161, 0.1884], [-0.0297, 0.0374, 0.2038], [-0.425, 0.0093, 0.1993]],
       agg: [0.05 / THIRDS, 0.04 / THIRDS, 0.015 / THIRDS], // feet the line moves out per step of Aggressiveness, by strikes, for an average
                            // lean (judgeLean); in proportion to his own lean (Session 15: x 0.5, so the tendency stays about
                            // value-neutral with the fitted takes: each chase costs more than a first-pitch take)
@@ -1209,21 +1233,21 @@
       // [0.22, 0.1, 0.009], [0.25, 0.03, 0.009], [0.8, 0.1, 0.009]].
       // R2.4 step 4b8: with line again; each is now the chance before the type's own share of its odds. Was [[0.4429, 0.1441, 0.0476],
       // [0.2817, 0.1236, 0.0456], [0.2954, 0.1145, 0.0442], [0.7951, 0.1493, 0.043]].
-      take: [[0.457, 0.1366, 0.0306], [0.2913, 0.1163, 0.0326], [0.3142, 0.113, 0.0312], [0.8272, 0.1555, 0.0357]],
+      take: [[0.3061, 0.0741, 0.0208], [0.1919, 0.0629, 0.0238], [0.2605, 0.0777, 0.0202], [0.7784, 0.1473, 0.0237]],
       // R2.4 step 4b8 (Claude's default): hitters treat each pitch type its own way (B3.manager's swing), as MLB's do: they let more fastballs
       // off the zone go by, chase more slow stuff, and take a curve or a sweeper all the way more often. lean: feet his line moves out for
       // the type; two: feet more with two strikes (only sinkers needed it: ours swung at 14 points too many of them off the zone); take: x the odds
       // that he takes it all the way. Fitted to MLB 2024-2025's swings at like places: the average miss by type is 16% of what it was off the
       // zone, 8% in it. Was none (every type alike: chases 28% at fastballs and at off-speed [MLB 25, 34], now 24 and 34).
       type: {
-        FF: { lean: -0.0836, two: 0, take: 0.684 },
-        SI: { lean: -0.091, two: -0.152, take: 1.025 },
-        FC: { lean: -0.05, two: 0, take: 0.656 },
-        SL: { lean: 0.074, two: 0, take: 1.045 },
-        ST: { lean: 0.0762, two: 0, take: 1.694 },
-        CU: { lean: 0.1662, two: 0, take: 2.269 },
-        CH: { lean: 0.0919, two: 0, take: 0.763 },
-        FS: { lean: 0.1304, two: 0, take: 0.71 }
+        FF: { lean: -0.1282, two: 0, take: 0.561 },
+        SI: { lean: -0.0312, two: -0.152, take: 1.567 },
+        FC: { lean: 0.0146, two: 0, take: 1.193 },
+        SL: { lean: 0.0853, two: 0, take: 1.921 },
+        ST: { lean: 0.1258, two: 0, take: 3.392 },
+        CU: { lean: -0.0184, two: 0, take: 2.536 },
+        CH: { lean: 0.1294, two: 0, take: 1.187 },
+        FS: { lean: 0.0969, two: 0, take: 0.954 }
       },
       aggTake: 0.45 / THIRDS,       // share of those takes an Aggressive hitter skips (a Patient one adds): he judges
                            // more pitches himself, which pays off with good Discipline (owner's choice). Session 15:
@@ -1232,7 +1256,7 @@
       // noise added (in quadrature) to his Discipline's judgeSd, the same for everyone (Session 18: MLB 2024's two-strike swing
       // curve is flatter than its curve before two strikes; the engine's had the same steepness, so it swung 2-3 points too
       // often in the zone and chased 3-5 points too little).
-      twoSd: 0.15,
+      twoSd: 0.002, // about none since 4b10c (was 0.15): seem's strikes do its work
       // A harder thrower rushes his decision (Session 36, step 2.1g item 2, V1, owner's choice; the sizes Claude's default):
       // per mph of the pitcher's fastball over PIT.velo, his judgment noise x exp(sd) and his line `lean` feet toward a strike.
       // Sized by paired replays (tools/velo.js, both staffs at 40-80) to MLB's same pitcher a mph faster (real.js dvelo): chase
@@ -1242,12 +1266,18 @@
       side: { inside: 0.1, away: 0.06 }, // Session 37: feet nearer a strike off the inside edge, farther off the outside one (B3.pitch.look)
       // R2.4 step 4b5 (Claude's default): hitters let pitches off two edges at once go by more than pitches off one, as MLB's do. With the square
       // box they swung at 13.9 points too many of them (2.5 off one edge, 11.9 just inside a corner); now -0.7, 0.9 and 1.1 [MLB 2024-2025].
-      eyeRound: 0.82,      // the radius of the corners of the zone a hitter swings at, feet (was 0: square)
+      eyeRound: 0.817,     // the radius of the corners of the zone a hitter swings at, feet (was 0: square)
       eyeOut: 0.097,       // feet nearer a strike every pitch looks (was 0), which gives back the swings the corners take away
       takeAll: 1,          // x every chance of taking all the way: a lever for fits (it does the same as the 12 take numbers)
-      seem: null,          // R2.4 step 4b10c, off: how high a pitch seems when he chooses, { share, unread, at, low, high, top } (B3.pitch.look)
+      // How high a pitch seems when he chooses (4b10c; B3.pitch.look): he must choose before it is done falling, so it seems to cross higher than it
+      // will, by `share` (with no, one and two strikes) of what its type falls beyond `at` feet, and by `unread` more if he didn't pick it up.
+      seem: {
+        share: [0.293, 0.253, 0.204], unread: 0.23, at: 2.177,
+        low: [0.641, 0.739, 0.806], // under the zone each foot counts for this much, by strikes
+        high: [0.132, 0.02, -0.069], top: { CH: 0.238, FS: 0.238 } // feet higher a pitch in the upper half looks, by strikes and for a type
+      },
       lookShare: 1,        // share of the movement he doesn't read that misleads where he thinks it crosses
-      lookCloser: true     // a misread draws his eye toward the zone, never away from it, on each axis (step 1.5 task 4)
+      lookCloser: true     // a misread draws his eye toward the zone across the plate, never away from it (step 1.5 task 4; up and down: seem)
     },
     pitch: {
       // How often each type is thrown when the pitcher has it, before grades and the count.
@@ -1297,110 +1327,52 @@
           [0.1276, 0.0633, 0.0338, 0.049, 0.0489, 0.0468, 0.0174, 0.0259, 0.0401, 0.0058, 0.0114, 0.0252]],
         runners: 0.253, times: [0.399, 0.384, 0.217]
       },
-      // Chance the target is in the zone, by balls (rows) and strikes (columns), for a Balanced pitcher.
-      // Session 16: fitted so average pitchers' zone % by count is MLB's (2024-2025 Statcast, every pitch: 0-0 54.4, 0-1 45.5,
-      // 0-2 32.4, 1-0 55.7, 1-1 50.5, 1-2 38.2, 2-0 59.5, 2-1 56.8, 2-2 47.1, 3-0 63.2, 3-1 62.2, 3-2 58.9; the engine had the
-      // first pitch 50.3 and 3-0 72.0). Was [[0.53, 0.42, 0.21], [0.62, 0.52, 0.32], [0.73, 0.67, 0.47], [0.82, 0.8, 0.72]].
-      // Session 18: two strikes +0.047 / +0.038 / +0.02 / +0.015 (was 0.219 / 0.317 / 0.484 / 0.673), so zone % by count stays
-      // MLB's with the buried put-aways (bury, below: they no longer stray into the zone as nearer targets did).
-      // Session 28: every count -0.012 (the level fit on the generated league: its pitchers' zone % was 50.4 [MLB 49.4] and its
-      // walks 7.8% [8-9]).
-      // Session 34 (step 2.1e item 3): 0-0 +0.013 (was 0.588), so the first pitch is in the zone as MLB's (54.7% on 13,646 0-0
-      // pitches of the attack days; the engine 53.4).
-      // Session 37 (step 2.1h item 1): every count +0.008 (was [[0.601, 0.425, 0.254], [0.622, 0.517, 0.343], [0.668, 0.649, 0.492], [0.718, 0.678, 0.676]]), taking back the walks the pitches
-      // inside added (league BB 8.5 -> 8.2-8.3% on generated teams).
-      // R2.4 step 4b (Claude's default): all twelve refitted with MLB's pitch choice in (step 4's mix had moved pitches in the zone a second time: 0-1 2.9
-      // points under MLB, 3-0 2.8 over), to MLB's zone % by count, measured again: 2024-2025 for ten counts, 2021-2025 for 0-2 and 1-2, which
-      // hold still (tools/lib/audit/r24-04b). Pitches in the zone, not strikes: those also hang on swings and calls. Was [[0.609, 0.433, 0.262],
-      // [0.630, 0.525, 0.351], [0.676, 0.657, 0.500], [0.726, 0.686, 0.684]].
-      // R2.4 step 4b5 (Claude's default): all twelve again, with where each type is aimed (spots) in, to MLB 2025's zone % by count (average miss 0.66
-      // -> 0.16 points). Was [[0.5967, 0.4829, 0.2982], [0.6390, 0.5577, 0.3934], [0.6891, 0.6651, 0.5186], [0.6732, 0.6931, 0.6683]].
-      zone: [[0.6111, 0.4844, 0.2836], [0.6485, 0.5842, 0.3883], [0.7005, 0.6835, 0.5349], [0.6769, 0.7076, 0.6813]],
-      // Targets in the zone added by Aim, by balls and strikes, per step (Attacker +1, Nibbler -1; none with three balls).
-      // Session 16 (was one number per style, all 0): fitted so Attacker and Nibbler sit as far from Balanced, count by count, as
-      // MLB's top and bottom thirds of pitchers by the zone % their walks don't explain (2024-2025, 566 pitcher-seasons with 250+
-      // batters faced: half the gap 2.5 / 4.45 / 4.85 at 0-0 / 0-1 / 0-2, 2.4 / 3.8 / 4.85 at 1-0 / 1-1 / 1-2, 0.95 / 2.75 / 3.8
-      // at 2-0 / 2-1 / 2-2, none with three balls). With the insets (below) that is about the 15th and 85th percentiles of zone %.
-      // Session 34 (step 2.1e item 1, owner's choice: the walk spread moved from Aim onto Command): x 0.85 (was [[0.025, 0.065, 0.083],
-      // [0.025, 0.056, 0.086], [-0.01, 0.02, 0.051], [0, 0, 0]]), with Command's step 0.92 -> 0.90 and good Command leaning Nibbler
-      // (B3.players GEN.commandLean): the league's BB% 4.9-12.5 [MLB 4.8-12.3] as before; stopped at 0.85 by the league's zone % (at
-      // x 0.7 its spread was 0.88x MLB's, at x 0.5 0.83x; at 0.85 44.9-54.8 [44.2-54.9]).
-      aimZone: [[0.0213, 0.0553, 0.0706], [0.0213, 0.0476, 0.0731], [-0.0085, 0.017, 0.0434], [0, 0, 0]],
-      // aimZone x this for Nibbler, Balanced, Attacker (Session 16): with the table as fitted, a nibbler gave back part of his gap by
-      // falling behind more often (his extra balls are chased less than MLB's nibblers'), so x1.5 makes the gaps in zone % alike
-      // both ways, as MLB's thirds are (47.4 / 50.4 / 53.3): Nibbler 46.9, Balanced 49.9, Attacker 52.9 for average pitchers, near the
-      // 15th and 85th percentiles (46.1, 52.7). The cost: ahead in the count his gap is about 1.5x MLB's low third's.
-      aimSide: [1.5, 0, 1],
-      // Targets in the zone added by pitch type (step 1.5 task 4: MLB 2024 zone % 55.0 for fastballs, 42.5 for off-speed).
-      // R2.4 step 4b5 (fitted in 4b2, state.md 479): a number a type, with spots: how often each is in the zone, MLB 2024-2025 (was 0.08 for the
-      // fastballs, -0.135 for the rest).
-      // R2.4 step 4b8: FC 0.0337, was 0.0394 (cutters in the zone behind in the count: 60.0%, was 60.3 [MLB 59.65]).
-      zoneType: { FF: 0.0656, SI: 0.0345, FC: 0.0337, SL: -0.034, ST: -0.033, CU: -0.065, CH: -0.1675, FS: -0.1912 },
-      // Targets in the zone: feet inside the nearest side and top or bottom, by Aim (Nibbler, Balanced,
-      // Attacker). A nibbler works the corners; an attacker comes in toward the middle.
-      // Session 14: +0.04 (MLB's attack zones). Session 16: the styles half as far from Balanced (was [0.28, 0.76] and
-      // [0.4, 0.92]): MLB's nibblers don't work the edges more (edge % 43.1 / 43.3 / 43.1 by thirds of the zone % their walks
-      // don't explain); they throw strikes less often (aimZone) and a little less over the middle (meatball % 6.9 / 7.7 / 8.5).
-      inset: [[0.31, 0.8], [0.34, 0.84], [0.37, 0.88]],
-      groove: 0.04,        // feet of extra inset (toward the middle) on targets in the zone with three balls
-      chase: [0.06, 0.55], // targets outside the zone: feet off the edge (Session 14: was 0.03-0.5; MLB's attack zones)
-      // With two strikes, the chance (by balls) that a target outside the zone is a put-away buried well off the plate, buryOff
-      // feet off the edge (any pitcher alike). Session 18: MLB 2024's share of out-of-zone pitches 1 ft or more off grows with
-      // strikes, 0-2 21.6%, 1-2 19.0, 2-2 13.5, 3-2 10.1 (8 Wednesdays, 35,393 Statcast pitches); the engine's was about 7-10% in
-      // every count, so it threw too many two-strike pitches near the edges (too many called strikes, too few chased whiffs).
-      bury: [0.15, 0.12, 0.065, 0.05],
-      buryOff: [1.1, 1.7],
-      // The buried pitch follows his Command (Session 36, step 2.1g item 5, C2, owner's choice; the size Claude's default): buryOff x
-      // (his scatter / the average's) to this power. MLB (12 Statcast days 2024-2025, real.js bury): the waste band's share of a
-      // pitcher's two-strike pitches beyond the shadow rises about 2 points a walk point (28.6 / 32.0 / 37.4% by thirds of BB%).
-      // At 3 (120 generated teams): 22.7 / 28.2 / 31.3%, 1.76 a walk point [1.95 +- 0.46] (at 0: 28.4 / 29.6 / 31.0, 0.55; at 4
-      // 2.00, but the sharp third 21.3). A wild pitcher's buried pitch is already in the waste band, so only a sharp one's moves.
-      buryCommand: 3,
-      commandAim: [0.5, 0.4, 1.5], // targets in the zone (insets) x (his scatter / the average's) to this
-                           // power, between these limits: sharper command aims nearer the edges (step 1.4)
-      commandOff: [0.5, 0.4, 1], // the same for targets off the plate (feet off the edge), but a wild pitcher doesn't aim
-                           // farther off than an average one (Session 14)
-      // First-pitch strikes (Session 34, step 2.1e item 3, owner's choice: Command's new job; the size Claude's default): on 0-0,
-      // targets in the zone + first x (1 - his scatter / the average's): +6% at Command 99, +2.7% at 80, -1.6% at 40, -3.1% at 20.
-      // First-pitch strike % 54.7 / 57.8 / 59.5 / 63.2 / 66.8 at 20 / 40 / 60 / 80 / 99 -> 52.9 / 57.3 / 60.3 / 66.5 / 73.6 [MLB
-      // 51.4 / 55.8 / 62.4 / 68.5 / 74.5]; the league's 55.6-68.9 [55.8-68.5]. Aim's 0-0 gap adds to it (a nibbler's first-pitch
-      // strikes rise with his Command as a Balanced pitcher's do, a few points lower).
-      first: 0.3,
-      // A Nibbler's targets off the plate x (his scatter / the average's) to this as well (Session 34, step 2.1e item 1b, owner's
-      // choice: nibbling pays with good Command; the size Claude's default): Nibbler +0.24 / +0.10 / -0.14 runs allowed a team-game
-      // against Balanced at Command 40 / 60 / 80 (was +0.12 / +0.09 / -0.01), Attacker -0.09 / -0.01 / +0.09. Stopped at 1 by the
-      // league's edge % (95th 46.3 [MLB 45.7]; at 1.5 on the targets in the zone it was 49.1).
-      nibble: 1,
-      // Inside off the plate (Session 37, step 2.1h item 1, hit batters; Claude's defaults): this share of the targets off the plate
-      // that aren't buried, x (his scatter / the average's)^-insideCommand x insideCount [not ahead, ahead in the count], insideOff
-      // feet off the inside edge, insideZ feet high. The engine's pitches inside are then MLB's (12 Statcast days; % of pitches
-      // 1.2-1.6 / 1.6-2.0 / 2.0-2.4 / 2.4+ ft inside about 2.3 / 0.95 / 0.3 / 0.08 [MLB 2.89 / 1.02 / 0.29 / 0.08]; was 0.86 / 0.11 /
-      // 0.02 / 0.01) and hit batters about 1.05% of batters faced [MLB 1.10]. insideCommand 1 with insideCount (Command's sweep, 400
-      // games a level): hit batters at 40-99 1.45 / 1.11 / 1.04 / 0.93 / 0.85 / 0.90 / 0.91% [MLB at those walk rates 1.21 / 1.15 /
-      // 1.12 / 1.02 / 0.99 / 0.94 / 0.86]; with the share flat in Command they fell to 0.45 at 99 (pitcher-seasons by thirds of BB%:
-      // 0.061 a walk point [MLB 0.031]), at power 2 they were flat (0.016). The count keeps the walks they add (about 0.4 points at
-      // every level, inside pitches being farther off than the other targets) a level shift the zone table takes back, not a change
-      // in Command's walk ladder.
-      // R2.4 step 4b5: 0.0017 (was 0.11): spots now puts pitches inside, by type, so hardly any need this. The hit batters' side is still
-      // wrong (more to the other side, where MLB hits the same side more): step 4b10.
-      inside: 0.0017, insideCommand: 1, insideCount: [0.4, 2.0], insideOff: [0.1, 0.8], insideZ: [1.0, 3.8],
-      // R2.4 step 4b10b (off: null). One place for each type, batter's side and count in place of all the aim's parts here (B3.manager's placeOf).
-      // Step 4b10e adds room (by count group: how much nearer the middle a wide miss is aimed, in place of command) and own.bat, own.ahead, own.three and five rows in own.count.
-      place: null,
-      low: { FF: 0.4, SI: 0.75, FC: 0.55, SL: 0.7, ST: 0.7, CU: 0.8, CH: 0.8, FS: 0.85 }, // share of targets kept low, by type, with spots off
-      // Where each type is aimed (R2.4 step 4b5; Claude's default, fitted in 4b2, state.md 479, to where MLB 2024-2025's pitches end up by type, batter's
-      // side and count). B3.manager's spotOf adds them up on the log odds (0 is an even chance). null: off, aims as before the step.
-      spots: {
-        // The chance the target is on the pitcher's arm side of the plate, and the chance it is low: [same-side batter, opposite-side].
-        arm: { FF: [-0.93, 0.48], SI: [0.89, 0.98], FC: [-4.84, -0.79], SL: [-3.15, -0.23], ST: [-2.18, 0.14], CU: [-1.59, 0.34], CH: [-0.3, 1.88], FS: [-0.44, 1.39] },
-        low: { FF: [-0.55, -0.96], SI: [0.82, 0.52], FC: [0.74, -0.3], SL: [1.88, 1.65], ST: [1.8, 1.43], CU: [1.36, 1.28], CH: [2.26, 1.85], FS: [2.34, 1.72] },
-        // Added by the type's family (four-seamers, sinkers, cutters, breaking, off-speed): [with two strikes, on 0-1].
-        family: { FF: 'f', SI: 's', FC: 'c', SL: 'b', ST: 'b', CU: 'b', CH: 'o', FS: 'o' },
-        armBy: { f: [0.05, -0.26], s: [-0.78, 0.09], c: [0.38, -0.43], b: [-0.66, -0.37], o: [0.44, 0.53] },
-        lowBy: { f: [-1.58, -0.89], s: [-0.33, -0.02], c: [0.11, -0.22], b: [2.37, 1.71], o: [0.88, 0.87] },
-        // Of targets off the plate: the share that miss past its side (the rest over or under it), and the feet off it x this.
-        across: { FF: 0.49, SI: 0.78, FC: 0.71, SL: 0.49, ST: 0.77, CU: 0.3, CH: 0.42, FS: 0.3 },
-        far: { FF: 0.83, SI: 0.75, FC: 1.0, SL: 1.34, ST: 1.49, CU: 1.67, CH: 1.2, FS: 1.3 }
+      // Where he aims (R2.4 steps 4b10b, c and e, state.md 525, 526 and 531; Claude's default, fitted to where MLB 2024-2026's pitches end up). One
+      // place for each type, batter's side and count, moved by what is the pitcher's own (B3.manager's placeOf). It took the place of a chance of
+      // the zone, insets, chases, buried pitches and pitches inside, each with its own rule. Counts run 0-0, 0-1, 0-2, 1-0 ... 3-2; feet.
+      place: {
+        // By type: [same-side batter, opposite-side], each [feet to his arm side of the plate's middle, feet up] by count.
+        at: {
+          FF: [[[-0.175, -0.18, -0.264, -0.172, -0.145, -0.225, -0.129, -0.13, -0.172, -0.068, -0.079, -0.113], [2.729, 2.886, 3.296, 2.662, 2.786, 3.134, 2.638, 2.675, 2.895, 2.612, 2.649, 2.682]],
+            [[0.136, 0.041, 0.243, 0.091, 0.044, 0.172, 0.145, 0.077, 0.117, 0.161, 0.104, 0.068], [2.762, 2.997, 3.393, 2.719, 2.892, 3.209, 2.681, 2.741, 2.955, 2.645, 2.659, 2.686]]],
+          SI: [[[0.17, 0.265, -0.032, 0.167, 0.24, 0.016, 0.165, 0.194, 0.051, 0.13, 0.184, 0.112], [2.395, 2.326, 2.417, 2.324, 2.348, 2.393, 2.334, 2.35, 2.386, 2.369, 2.338, 2.346]],
+            [[0.235, 0.225, 0.076, 0.207, 0.166, -0.049, 0.243, 0.199, -0.041, 0.254, 0.223, 0.086], [2.387, 2.431, 2.732, 2.35, 2.414, 2.655, 2.366, 2.383, 2.544, 2.418, 2.354, 2.424]]],
+          FC: [[[-0.463, -0.613, -0.882, -0.411, -0.506, -0.756, -0.354, -0.429, -0.575, -0.364, -0.302, -0.307], [2.325, 2.277, 2.257, 2.327, 2.323, 2.273, 2.309, 2.283, 2.29, 2.213, 2.343, 2.355]],
+            [[-0.181, -0.313, -0.183, -0.202, -0.27, -0.126, -0.112, -0.186, -0.131, -0.125, -0.12, -0.074], [2.582, 2.667, 2.579, 2.562, 2.639, 2.554, 2.522, 2.55, 2.563, 2.392, 2.484, 2.469]]],
+          SL: [[[-0.429, -0.628, -0.933, -0.421, -0.512, -0.797, -0.316, -0.383, -0.603, -0.395, -0.291, -0.337], [2.071, 1.827, 1.576, 1.996, 1.927, 1.655, 2.091, 2.026, 1.833, 2.003, 2.099, 2.062]],
+            [[-0.031, -0.153, -0.316, -0.077, -0.14, -0.293, -0.033, -0.106, -0.231, 0.042, -0.055, -0.116], [2.108, 1.816, 1.461, 2.056, 1.95, 1.58, 2.141, 2.092, 1.805, 2.111, 2.1, 2.071]]],
+          ST: [[[-0.427, -0.682, -1.117, -0.436, -0.567, -0.971, -0.336, -0.438, -0.73, -0.192, -0.366, -0.407], [2.163, 1.926, 1.693, 2.094, 2.01, 1.767, 2.135, 2.116, 1.895, 2.146, 2.143, 2.103]],
+            [[0.078, 0.03, -0.237, -0.016, -0.002, -0.159, 0.009, -0.038, -0.108, -0.305, -0.067, -0.039], [2.206, 1.958, 1.571, 2.113, 2.044, 1.739, 2.224, 2.103, 1.945, 1.858, 2.243, 2.152]]],
+          CU: [[[-0.225, -0.396, -0.638, -0.233, -0.312, -0.541, -0.217, -0.264, -0.399, 0.082, -0.083, -0.241], [2.059, 1.746, 1.283, 1.966, 1.849, 1.446, 1.995, 1.974, 1.709, 1.89, 2.015, 1.911]],
+            [[0.089, 0.08, -0.096, 0.089, 0.062, -0.057, 0.078, 0.069, -0.009, -0.047, 0.098, -0.012], [2.069, 1.75, 1.21, 2.02, 1.884, 1.446, 2.098, 1.994, 1.695, 2.018, 2.106, 1.96]]],
+          CH: [[[0.055, 0.05, 0.015, 0.037, 0.07, 0.02, 0.084, 0.057, 0.016, 0.242, 0.072, 0.04], [1.97, 1.681, 1.403, 1.917, 1.798, 1.5, 1.97, 1.923, 1.667, 2.179, 1.961, 1.932]],
+            [[0.381, 0.517, 0.722, 0.377, 0.421, 0.61, 0.312, 0.357, 0.467, 0.319, 0.285, 0.287], [1.987, 1.751, 1.505, 1.985, 1.856, 1.628, 2.022, 1.976, 1.765, 2.067, 1.997, 1.969]]],
+          FS: [[[0.07, 0.008, 0.039, 0.061, 0.064, 0.023, 0.008, 0.033, 0.051, 0.195, 0.021, 0.077], [1.925, 1.61, 1.433, 1.805, 1.731, 1.458, 1.746, 1.831, 1.651, 2.262, 1.81, 1.829]],
+            [[0.319, 0.394, 0.532, 0.273, 0.332, 0.467, 0.172, 0.273, 0.385, 0.273, 0.268, 0.198], [1.989, 1.713, 1.514, 1.908, 1.815, 1.622, 1.903, 1.941, 1.752, 1.949, 1.965, 1.815]]]
+        },
+        // The aim's own scatter by count: [along the miss's axis, across it] (PITCH.miss.axis; turn: degrees more for a type).
+        spread: {
+          FF: [[0.301, 0.328, 0.497, 0.213, 0.292, 0.431, 0.173, 0.137, 0.322, 0.05, 0.05, 0.088], [0.312, 0.37, 0.431, 0.289, 0.338, 0.405, 0.245, 0.291, 0.349, 0.171, 0.206, 0.236]],
+          SI: [[0.355, 0.409, 0.541, 0.294, 0.369, 0.487, 0.242, 0.258, 0.392, 0.137, 0.162, 0.192], [0.211, 0.238, 0.339, 0.167, 0.214, 0.297, 0.137, 0.153, 0.23, 0.085, 0.105, 0.125]],
+          FC: [[0.279, 0.311, 0.499, 0.174, 0.269, 0.426, 0.115, 0.05, 0.305, 0.05, 0.05, 0.05], [0.314, 0.365, 0.421, 0.294, 0.338, 0.398, 0.256, 0.295, 0.347, 0.193, 0.222, 0.249]],
+          SL: [[0.285, 0.321, 0.536, 0.154, 0.273, 0.453, 0.05, 0.05, 0.315, 0.05, 0.05, 0.05], [0.184, 0.252, 0.317, 0.153, 0.217, 0.29, 0.077, 0.155, 0.229, 0.05, 0.05, 0.05]],
+          ST: [[0.274, 0.347, 0.584, 0.096, 0.278, 0.495, 0.065, 0.098, 0.327, 0.065, 0.065, 0.065], [0.084, 0.123, 0.174, 0.077, 0.101, 0.15, 0.03, 0.08, 0.108, 0.03, 0.03, 0.03]],
+          CU: [[0.252, 0.302, 0.567, 0.05, 0.234, 0.467, 0.05, 0.05, 0.291, 0.05, 0.05, 0.05], [0.182, 0.252, 0.319, 0.147, 0.217, 0.292, 0.063, 0.15, 0.229, 0.05, 0.05, 0.05]],
+          CH: [[0.214, 0.258, 0.494, 0.05, 0.197, 0.405, 0.05, 0.05, 0.251, 0.05, 0.05, 0.05], [0.141, 0.219, 0.293, 0.091, 0.179, 0.264, 0.05, 0.1, 0.193, 0.05, 0.05, 0.05]],
+          FS: [[0.253, 0.294, 0.536, 0.05, 0.238, 0.444, 0.05, 0.05, 0.287, 0.05, 0.05, 0.05], [0.148, 0.224, 0.297, 0.102, 0.185, 0.266, 0.05, 0.105, 0.199, 0.05, 0.05, 0.05]]
+        },
+        axis: 15, turn: { SI: -50.7, ST: -31.4 },
+        // How much nearer the zone's middle a pitcher aims whose misses are wide, Command's part and the hidden part alike: the distance x (the
+        // miss's size over the average's)^-room, on the first pitch, behind, even or 0-1, with two strikes, with three balls.
+        room: [1.5, 1.4, 1.4, 1.3, 0.5],
+        intent: 0.05,  // a nibbler (Zone Intent) aims farther out, an attacker nearer in: x e^(-intent x aim), not with three balls
+        // His own places against the league's (hidden, from his id): SDs in feet, [side, height].
+        own: {
+          all: [0.053, 0.105], bat: [0.084, 0.018], type: [0.08, 0.15], side: [0.12, 0.085], // every pitch; every pitch to this side's batters; the type; the type to this side
+          count: [[0.13, 0.12], [0.062, 0.03], [0.07, 0.03], [0.13, 0.16], [0.13, 0.13]], // the type in each of room's five count groups ...
+          ahead: [[0.063, 0.115], [0.063, 0.115]], // ... with a part the even and two-strike groups share
+          three: 0.7 // with three balls, the share left of the parts that aren't the count's
+        }
       }
     },
     pull: {

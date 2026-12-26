@@ -21,7 +21,7 @@
 // - FIP: (13 HR + 3 (BB + HBP) - 2 K) / IP plus the constant that makes the league's FIP its ERA.
 // - OPS+ = 100 (OBP / lgOBP + SLG / lgSLG - 1) / PF; ERA+ = 100 lgERA x PF / ERA; wRC+ = 100 ((wRAA / PA + lgR/PA) +
 //   (lgR/PA - PF x lgR/PA)) / lgR/PA (no pitcher bats, so the league's wRC/PA is its R/PA).
-// - Park factors: each park's runs measured by tools/parks.js (state.md 517, 1,500 games of replays, against the
+// - Park factors: each park's runs measured by tools/parks.js (state.md 532, 1,500 games of replays, against the
 //   standard park), half of it for a season line. Re-measure after a physics change.
 // - Qualifying (the owner's choice, MLB's rules): 3.1 plate appearances or 1 inning a team game (his team's games).
 (function (root) {
@@ -32,9 +32,9 @@
   // Runs % against the standard park, tools/parks.js (seed 1, 1,500 games of plate appearances), measured for state.md 522 on
   // 521a's ground and wall.
   const PARK_RUNS = {
-    NM: 9.8, SLC: 7.2, TOR: 6.9, LV: 2.5, WI: 1.8, NYB: 1.5, PHX: 0.3, OKC: 0.3, NYC: 0.1, PHI: 0.1, LAT: 0.1, OH: 0, CHD: -0.5,
-    IND: -0.9, ATL: -1, ORL: -1.1, NSH: -1.4, LA4: -1.4, MI: -1.7, DET: -1.8, MTL: -2, VA: -2, AUS: -2.1, PA: -2.2, SF: -2.2,
-    SD: -2.3, BOS: -2.3, SEA: -2.6, DAK: -2.6, CHE: -3.7
+    TOR: 9, NM: 8.4, SLC: 6.5, NYB: 2.9, LV: 2.3, WI: 2.3, LAT: 1.3, PHI: 1.3, NYC: 1.1, CHD: 0.3, OH: -0.1, OKC: -0.1,
+    PHX: -0.3, ORL: -0.3, LA4: -0.6, IND: -0.7, NSH: -0.8, ATL: -0.9, DET: -0.9, MI: -0.9, VA: -1, MTL: -1, BOS: -1.1,
+    SD: -1.2, SF: -1.2, AUS: -1.4, SEA: -1.7, PA: -2.1, DAK: -2.8, CHE: -3.1
   };
 
   const CATS = {

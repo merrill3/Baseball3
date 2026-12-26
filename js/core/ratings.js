@@ -145,10 +145,25 @@
   // fixed draw from his id (FNV-1a hash, Box-Muller), 0 without an id, so it needs no stored key and no draw from a game's rng.
   // mix (R2.1f): finish both hashes with murmur3's fmix32, so strings that differ only near the end (his id with a key) give
   // independent draws; plain FNV-1a left R2.1c's own ivb and rpm draws correlated -0.80 across players.
+  // The mixed draws are kept (state.md 532a): the same string always gives the same number, and a pitcher's hidden draws were worked out
+  // again on nearly every pitch, a quarter of a game's time. Emptied when full, so a long franchise can't fill the memory.
+  const drawn = new Map(), DRAWN_MAX = 200000;
   function rubberZ(player, mix) {
     const id = player.id;
     if (id === undefined || id === null) return 0;
     const s = String(id);
+    if (mix) {
+      let z = drawn.get(s);
+      if (z === undefined) {
+        z = drawZ(s, true);
+        if (drawn.size >= DRAWN_MAX) drawn.clear();
+        drawn.set(s, z);
+      }
+      return z;
+    }
+    return drawZ(s, false);
+  }
+  function drawZ(s, mix) {
     let h = 2166136261, k = 374761393;
     for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; k = Math.imul(k ^ s.charCodeAt(i), 2246822519) >>> 0; }
     if (mix) { h = fmix(h); k = fmix(k ^ h); }
@@ -307,14 +322,14 @@
     bat.aggressiveness = tendZ(tendencyOf(player, 'aggressiveness'));
     bat.swingPath = tendZ(tendencyOf(player, 'swingPath'));
     for (const k of PITCHER_TEND) tendencyOf(player, k); // checked
-    // Zone Intent (R2.3m): the CPU's aim, continuous; -1 / 0 / 1 play as the old Nibbler / Balanced / Attacker (B3.tune.CPU.pitch).
+    // Zone Intent (R2.3m): the CPU's aim, continuous: below 0 he nibbles, above 0 he attacks (B3.tune.CPU.pitch.place.intent).
     pit.aim = (tendencyOf(player, 'zoneIntent') - AVG) / 50 * rate.zoneK;
     // The release point (R2.1b): Extension and Arm Slot, and his spot on the rubber (from his id; derived, never saved).
     Object.assign(pit, T.releaseOf(ratingOf(player, 'extension'), tendencyOf(player, 'armSlot'), rubberZ(player)));
     if (has(player.ratings, 'stamina')) pit.stamina = stamina(e.stamina);
-    // Hidden (R2.4 step 4b10b, only with B3.tune.PITCH.miss or CPU.pitch.place on; as his timing, from his id): normal z's for where he aims
-    // (ownOf): all his pitches, and by type; and by type how long and how wide his miss is beyond Command.
-    if (T.PITCH.miss || T.CPU.pitch.place) pit.own = { all: ownOf(player, ''), bat: [ownOf(player, 'bat|same'), ownOf(player, 'bat|other')], miss: [idZ(player, 'miss|along'), idZ(player, 'miss|across')], type: {} };
+    // Hidden (R2.4 step 4b10b; as his timing, from his id, never saved): normal z's for where he aims
+    // (ownOf): all his pitches, by the batter's side, type and count; and how long and how wide his miss is beyond Command.
+    pit.own = { all: ownOf(player, ''), bat: [ownOf(player, 'bat|same'), ownOf(player, 'bat|other')], miss: [idZ(player, 'miss|along'), idZ(player, 'miss|across')], type: {} };
     // His Spin (R2.1c): a z, the share of every type's rpm spread that is his (B3.tune.MOVE).
     pit.spin = (ratingOf(player, 'spin') - AVG) / T.MOVE.spinPoints;
     // The arsenal: each pitch's movement against its type's norm (inches on its quality line: Mastery's and Spin's), his own draws,
@@ -326,10 +341,8 @@
       for (const type of pitches) {
         pit.q[type] = masteryQ(type, e.mastery[type]) + spinQ(type, pit.spin);
         pit.resid[type] = residOf(player, type);
-        if (pit.own) {
-          pit.own.type[type] = { place: ownOf(player, type), side: [ownOf(player, type + '|same'), ownOf(player, type + '|other')],
-            count: [0, 1, 2, 3, 4].map((k) => ownOf(player, type + '|count' + k)), ahead: ownOf(player, type + '|ahead'), miss: [idZ(player, 'miss|along|' + type), idZ(player, 'miss|across|' + type)] };
-        }
+        pit.own.type[type] = { place: ownOf(player, type), side: [ownOf(player, type + '|same'), ownOf(player, type + '|other')],
+          count: [0, 1, 2, 3, 4].map((k) => ownOf(player, type + '|count' + k)), ahead: ownOf(player, type + '|ahead'), miss: [idZ(player, 'miss|along|' + type), idZ(player, 'miss|across|' + type)] };
         pit.scat[type] = T.scatterOf(type, steps('mastery', e.mastery[type])); // R2.1f: Mastery tightens each throw's scatter
         const shape = has(arsenal, type) && has(arsenal[type], 'shape') ? arsenal[type].shape : 0;
         if (typeof shape !== 'number' || !(shape >= -1 && shape <= 1)) fail((player.id || 'player') + ' ' + type + ' shape must be from -1 to 1, not ' + shape);
