@@ -1,8 +1,9 @@
 // Step 4e's recorder: one spent season of js/ (or of another tree), every pitcher's line in every team game, bullpens at the start, club totals, the DH against the bench each week.
-//   node play.js SEED OUT.json [--root=DIR]     from the repo's root. It only reads: it wraps gameTeam, sim and startDay
+//   node play.js SEED OUT.json [--root=DIR] [--enough=N] [--dh=N]     from the repo's root. It only reads: it wraps gameTeam, sim and startDay
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), [seed, out] = process.argv.slice(2), root = (process.argv.find((a) => a.startsWith('--root=')) || '--root=' + path.resolve(__dirname, '../../../..')).slice(7);
 const B3 = require(path.join(root, 'tools/lib/load.js')).loadCore(), L = B3.league.create(seed), S = B3.season.create(L, { user: null }), F = B3.staff, isP = (id) => !!F.player(L, id).pitches;
+for (const [k, o] of [['enough', F.MOVES.short], ['dh', F.MOVES]]) { const x = process.argv.find((a) => a.startsWith(`--${k}=`)); if (x) o[k] = +x.split('=')[1]; }
 const G = [], D = [], h = crypto.createHash('sha256'); let q = [];
 const gt = F.gameTeam; F.gameTeam = function (l, s, id, day) { const t = gt.apply(this, arguments); q.push({ id, day, pen: t.bullpen.length, spot: !!t.info.spot, sr: t.info.shortRest, spare: (t.resting || []).length }); return t; };
 const sd = F.startDay; F.startDay = function (l, s, day) { const r = sd.apply(this, arguments); if (day % 7 === 0) for (const t of L.teams) { const o = S.org[t.id], dh = o.reg.DH, v = (id) => F.hitValue(L, F.player(L, id)), b = o.bench.filter((id) => !S.inj[id]).map(v); if (dh && b.length) D.push([day, t.id, v(dh), Math.max(...b)]); } return r; };

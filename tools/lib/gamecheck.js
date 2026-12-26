@@ -344,6 +344,26 @@ function check(g, B3) {
   return { problems: problems, seen: seen };
 }
 
+// R2.4 step 4e (state.md 519), for games the CPU managed: nobody starts a plate appearance past the limit (B3.tune.CPU.pull.last) while
+// an arm is left, a tired one (resting) too once the bullpen is empty; and no tired arm comes in while the bullpen has anyone. Read from the log.
+function limitCheck(g, B3) {
+  const P = B3.tune.CPU.pull.last, out = [], n = {};
+  const left = g.teams.map((t) => t.bullpen.length + t.resting.length + t.used.length - 1), fresh = g.teams.map((t) => t.bullpen.length + t.used.length - 1 - t.called.length);
+  for (const e of g.log) {
+    const s = 1 - e.h, t = g.teams[s];
+    if (e.e === 'sub') {
+      left[s]--;
+      if (t.called.indexOf(e.in) < 0) fresh[s]--;
+      else if (fresh[s] > 0) out.push('tired ' + e.in + ' came in with ' + fresh[s] + ' in the bullpen');
+    } else if (e.e === 'pitch') {
+      const k = n[e.p] || 0, x = k / t.inp[e.p].pit.stamina, called = t.called.indexOf(e.p) >= 0;
+      if (e.c === '0-0' && left[s] > 0 && (called ? x >= P.called : x >= P.load || (e.p !== t.used[0] && k >= P.pitches))) out.push(e.p + ' went on after ' + k + ' pitches with ' + left[s] + ' arms left');
+      n[e.p] = k + 1;
+    }
+  }
+  return out;
+}
+
 // Session 38 (M2 step 2.2): the box score's decisions and fielding lines. A decided game has one win on the winners and
 // one loss on the losers; a save, holds and blown saves only on relievers; the winner never also saves; a tie has
 // none. Each team's putouts equal the outs it made in the field; assists and errors only on the fielding side.
@@ -390,4 +410,4 @@ function decisionChecks(B3, g, bad, saw) {
   });
 }
 
-module.exports = { check };
+module.exports = { check, limitCheck };

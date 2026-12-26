@@ -113,7 +113,7 @@
   // Roster moves: the weekly check, its margin, catchers kept; the shuttle (a worn-down reliever down, a rested one up: worn
   // when he can't pitch for `worn` days from today), at most `shuttles` a team a day; MLB's option clock (an optioned
   // player stays down 15 days if a pitcher, 10 a hitter, unless he comes up for an injured player).
-  const MOVES = { every: 7, margin: 4, catchers: 2, worn: 1, shuttles: 1, clock: { pit: 15, hit: 10 }, keepTop: 3, job: 8, dh: 6.5, short: { ready: 5, shuttles: 3 },
+  const MOVES = { every: 7, margin: 4, catchers: 2, worn: 1, shuttles: 1, clock: { pit: 15, hit: 10 }, keepTop: 3, job: 8, dh: 4, short: { ready: 5, shuttles: 3, enough: 6 },
     sign: { min: 13, age: [27, 33], spare: 15 } }; // emergency signings (Session 44; see the header)
   const INF = ['SS', '2B', '3B', '1B'];
   const OF = ['LF', 'CF', 'RF'];
@@ -601,6 +601,7 @@
       const pens = o.active.filter((id) => isP(L, id) && o.rot.indexOf(id) < 0 && o.il.indexOf(id) < 0 && !S.inj[id]);
       let rested = pens.filter((id) => ready(S, id, day)).length;
       const thin = rested < MOVES.short.ready;
+      if (rested >= MOVES.short.enough) shuttles = Infinity; // enough arms today: the reserves' trips are saved for a day that needs them
       const top = o.pen.filter((id) => o.il.indexOf(id) < 0).slice(0, MOVES.keepTop);
       const worn = o.active.filter((id) => isP(L, id) && o.rot.indexOf(id) < 0 && o.il.indexOf(id) < 0 && top.indexOf(id) < 0 && !S.inj[id] &&
         (readyDay(S, id) > day + MOVES.worn - 1 || (thin && third(S, id, day)))).sort((a, b) => readyDay(S, b) - readyDay(S, a) || (a < b ? -1 : 1));
@@ -661,7 +662,7 @@
 
   // The weekly job check (see startDay): each position, the hardest first; the regular goes to the bench. The designated hitter's job
   // (R2.4 step 4e; before it was skipped, so the first to get it kept it) goes by hitting value, to a bat MOVES.dh runs a season better
-  // whose leaving keeps the bench's backup catcher, shortstop and center fielder. Up to three
+  // whose leaving keeps the bench's backup shortstop and center fielder (a catcher at DH can still go behind the plate: gameTeam). Up to three
   // passes, since a regular who loses his job may be the better man at another position.
   function jobCheck(L, S, tid, o, day) {
     let n = 0;
@@ -677,7 +678,7 @@
         if (isP(L, b) || regs.indexOf(b) >= 0 || S.inj[b]) continue;
         const pb = player(L, b), cb = moveCost(pb, pos);
         if (cb === null) continue;
-        if (dh && covers(L, spare.filter((x) => x !== b).concat(r)) < covers(L, spare)) continue;
+        if (dh && player(L, b).pos !== 'C' && covers(L, spare.filter((x) => x !== b).concat(r)) < covers(L, spare)) continue;
         const vb = dh ? hitValue(L, pb) : overallAt(L, pb, pos, cb);
         if (vb >= vr + margin && (!best || vb > best.v || (vb === best.v && b < best.id))) best = { id: b, v: vb };
       }
