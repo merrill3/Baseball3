@@ -45,3 +45,10 @@ On MLB's balls 8–14° liners want .68+ of their speed kept on the first bounce
 
 ## Arm a5: a4 with grassFric .7, grassOn .55, dareBat3 .40 (was .35: the longer roll gives more triples)
 Expected: doubles 1.56 (±.015), triples .137 (±.006), homers 1.16, hits on grounders .2645, runs 4.50; launch 10–15 −.025, 15–20 +.015, side −30..−15 −.02, 30..50 −.02, exit 70–80 +.03, 100–105 −.045, 105+ −.02; hard flies that stay .086.
+
+### a5 played on 104–107, tossed on all of MLB's balls
+Doubles 1.550, triples .1316, homers 1.157, hits on grounders .2646, runs 4.51, hard flies that stay .0852; every launch and side row within .021. Exit speed out: 70–80 +.034 (+.028 is which balls we hit, `speedrows.py`), 100–105 −.049, 105+ −.029 (MLB's liners there, tossed, come out right). Whole curves typical 2.1x, 12 of 66 over 4x (today 2.2x, 13). MLB's balls: doubles 6.19 for 100 (MLB 6.31, today 6.05), homers unchanged, hard flies that stay .0973 (MLB .108, today .0786), 32 of 36 catch cells within 3 points (today 32).
+At the wall with no time to spare ours still catch 23–26 %, MLB's 13: `legs.wall` .50 → .56 s balances the wall's cells (74,875 tossed flies: hard flies that stay +.003).
+
+## Arm a6 = a5 + legs.wall .56: the final arm
+Fresh fit seasons 108–111, then judged ONCE on 345–348. Expected: doubles 1.555 (±.02), triples .133 (±.008), homers 1.157 (±.02), hits on grounders .2645 (±.0025), runs 4.52, hard flies that stay .088 (±.003), 35–50° .011; launch and side rows inside .025 (nearest the edge: 10–15 and −15..0 at −.02, 0..15 at +.017); exit rows 70–80, 100–105 and 105+ out as above.
