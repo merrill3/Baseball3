@@ -314,7 +314,7 @@
     if (has(player.ratings, 'stamina')) pit.stamina = stamina(e.stamina);
     // Hidden (R2.4 step 4b10b, only with B3.tune.PITCH.miss or CPU.pitch.place on; as his timing, from his id): normal z's for where he aims
     // (ownOf): all his pitches, and by type; and by type how long and how wide his miss is beyond Command.
-    if (T.PITCH.miss || T.CPU.pitch.place) pit.own = { all: ownOf(player, ''), miss: [idZ(player, 'miss|along'), idZ(player, 'miss|across')], type: {} };
+    if (T.PITCH.miss || T.CPU.pitch.place) pit.own = { all: ownOf(player, ''), bat: [ownOf(player, 'bat|same'), ownOf(player, 'bat|other')], miss: [idZ(player, 'miss|along'), idZ(player, 'miss|across')], type: {} };
     // His Spin (R2.1c): a z, the share of every type's rpm spread that is his (B3.tune.MOVE).
     pit.spin = (ratingOf(player, 'spin') - AVG) / T.MOVE.spinPoints;
     // The arsenal: each pitch's movement against its type's norm (inches on its quality line: Mastery's and Spin's), his own draws,
@@ -328,7 +328,7 @@
         pit.resid[type] = residOf(player, type);
         if (pit.own) {
           pit.own.type[type] = { place: ownOf(player, type), side: [ownOf(player, type + '|same'), ownOf(player, type + '|other')],
-            count: [0, 1, 2].map((k) => ownOf(player, type + '|count' + k)), miss: [idZ(player, 'miss|along|' + type), idZ(player, 'miss|across|' + type)] };
+            count: [0, 1, 2, 3, 4].map((k) => ownOf(player, type + '|count' + k)), ahead: ownOf(player, type + '|ahead'), miss: [idZ(player, 'miss|along|' + type), idZ(player, 'miss|across|' + type)] };
         }
         pit.scat[type] = T.scatterOf(type, steps('mastery', e.mastery[type])); // R2.1f: Mastery tightens each throw's scatter
         const shape = has(arsenal, type) && has(arsenal[type], 'shape') ? arsenal[type].shape : 0;

@@ -1,0 +1,13 @@
+===== MLB pitchers a season 818 ; batters by the most used 100/200/300/400 a season, %: 37 58 73 84
+  30-100 batters: 559 pitchers | walks 10.4 %, true sd 2.74 | strikeouts 19.8, sd 4.21 | wOBA allowed 0.352, true sd 0.034 | balls a 100 37.5, true sd 2.55
+  100-200 batters: 497 pitchers | walks 9.3 %, true sd 2.17 | strikeouts 21.7, sd 4.45 | wOBA allowed 0.322, true sd 0.022 | balls a 100 36.3, true sd 2.17
+  200-350 batters: 585 pitchers | walks 8.4 %, true sd 1.90 | strikeouts 24.0, sd 4.99 | wOBA allowed 0.297, true sd 0.022 | balls a 100 35.7, true sd 2.36
+  350-500 batters: 151 pitchers | walks 8.0 %, true sd 1.59 | strikeouts 21.5, sd 3.73 | wOBA allowed 0.316, true sd 0.026 | balls a 100 35.7, true sd 2.03
+  500-9999 batters: 320 pitchers | walks 7.4 %, true sd 1.46 | strikeouts 22.1, sd 4.34 | wOBA allowed 0.307, true sd 0.021 | balls a 100 35.5, true sd 1.87
+--
+===== ours pitchers a season 608 ; batters by the most used 100/200/300/400 a season, %: 36 58 73 84
+  30-100 batters: 151 pitchers | walks 10.2 %, true sd 2.53 | strikeouts 20.6, sd 5.12 | wOBA allowed 0.319, true sd 0.032 | balls a 100 37.2, true sd 2.30
+  100-200 batters: 665 pitchers | walks 9.6 %, true sd 2.70 | strikeouts 23.1, sd 5.19 | wOBA allowed 0.309, true sd 0.018 | balls a 100 36.5, true sd 2.78
+  200-350 batters: 892 pitchers | walks 9.2 %, true sd 2.54 | strikeouts 22.8, sd 4.82 | wOBA allowed 0.309, true sd 0.020 | balls a 100 36.3, true sd 2.78
+  350-500 batters: 261 pitchers | walks 9.1 %, true sd 2.85 | strikeouts 21.2, sd 4.22 | wOBA allowed 0.309, true sd 0.022 | balls a 100 36.4, true sd 2.81
+  500-9999 batters: 436 pitchers | walks 8.0 %, true sd 2.49 | strikeouts 22.0, sd 4.01 | wOBA allowed 0.307, true sd 0.021 | balls a 100 35.3, true sd 2.87
