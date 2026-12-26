@@ -394,6 +394,7 @@ module.exports = function (t) {
     assert.ok(hook() > 0.5 && hook() > 5 * third, 'a fourth time through: ' + hook() + ' against ' + third);
     live.seen['AWY-CF'] = 0; live.runs = 0;
     // Relievers: by role. A setup man pitches one inning: out when a new inning starts after his 3 outs.
+    g.inning = 8; // R2.4 step 4e: in the 1st inning seven arms are too few for the eight to come, so a reliever would stay
     team.pitcher = 'HOM-SU1'; team.used.push('HOM-SU1'); team.bullpen.splice(team.bullpen.indexOf('HOM-SU1'), 1);
     team.live['HOM-SU1'] = { pitches: 14, outs: 3, runs: 0, bf: 4, seen: {} };
     assert.ok(cpu.change(d(), g), 'a setup man after his inning');
