@@ -26,3 +26,9 @@ Foul lines: with games counted right, played doubles at the lines are .249 (MLB 
 ## Arm a3: a2 + each outfielder's own first step
 Center fielders start .1 s sooner than the corners (fit on MLB's own catches, steady 2024–26). Played steps: LF .678, CF .597, RF .694.
 Expected on 104–107: doubles 1.52 (±.015), triples .122 (±.004), homers 1.18, runs 4.48, hard flies that stay .074; launch 15–20 +.022, side 0..15 +.015, side 30..50 −.027, exit speed 100–105 −.055. If triples land under .1225 the arm needs the corner cause.
+
+### a3 played on 104–107
+Doubles 1.562, triples .1401, homers 1.154, runs 4.50, hard flies that stay .0757–.080 (all parks), launch 15–20 +.038, side 0..15 +.023, 30..50 −.020, exit 70–80 +.026, 100–105 −.043. My expected fall didn't come: the league's center fielders already start sooner than its corners (.635), so the change was .055 s, and the corners' slower step gave it back.
+
+### The lines, found: a rolling ball slowed at one rate
+On MLB's balls, hits off grounders are picked up at 240–250 ft whatever their speed; ours at 200 (60–80 mph) to 280 (104+). `rollDecel` 17 (508: "fitted; no published figure") is one rate for every speed. A rolling ball also feels the air: at 100 ft/s about 13 ft/s² of drag, at 40 ft/s about 2. Lever `BALL.turf`: past the infield the grass takes `turf` ft/s² and the air the game's own drag. Tossed low balls (82,198): turf 10 puts soft balls at the lines at 222 / 233 / 234 / 241 ft (MLB 231 / 223 / 226 / 235; today 186 / 215 / 176 / 219), triples off low balls .29 → .44 for 100 (MLB .48), corner triples in right 0–5 → 1–13 (MLB 5–15), doubles even.

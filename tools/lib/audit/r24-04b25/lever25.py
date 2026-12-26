@@ -18,3 +18,15 @@ sub('ball.js',"  // ---- Fielding the ball once it is on the ground ----","""  /
 
   // ---- Fielding the ball once it is on the ground ----""")
 sub('tune.js',"    wallReach: 10.5, ","    onThrow: 0,\n    miss: null, // { open: [share, seconds], wall: [share, seconds] }\n    wallReach: 10.5, ")
+# 3. Past the infield a rolling ball slows by the grass (turf ft/s a second) and by the air (the game's own drag x its speed squared); inside it, rollDecel as before.
+sub('ball.js',"      const put = (u) => { const d = v0 * u - a * u * u / 2; x = x0 + d * sx; y = y0 + d * sy; t = t0 + u; };","""      let run = (u) => v0 * u - a * u * u / 2, tEnd = tStop;
+      if (B.turf && v0 > 0) {
+        const r0 = len(x0, y0), out = Math.max(0, B.infield - r0), go = v0 * v0 - 2 * a * out; // out: feet of infield left to cross
+        if (go > 0 && sg > 0) {
+          const v1 = Math.sqrt(go), u1 = (v0 - v1) / a, w = Math.sqrt(B.turf * drag), q0 = Math.atan(v1 * Math.sqrt(drag / B.turf)), c0 = Math.cos(q0);
+          tEnd = u1 + q0 / w; run = (u) => (u <= u1 ? v0 * u - a * u * u / 2 : out + Math.log(Math.cos(q0 - w * (u - u1)) / c0) / drag);
+        }
+      }
+      const put = (u) => { const d = run(u); x = x0 + d * sx; y = y0 + d * sy; t = t0 + u; };""")
+t=open(C+'ball.js').read(); i=t.index("      let u = 0, done = false;"); j=t.index("done = u >= tStop - 1e-9;",i); s=t[i:j+30].replace("Math.min(tStop,","Math.min(tEnd,").replace("u >= tStop","u >= tEnd"); open(C+'ball.js','w').write(t[:i]+s+t[j+30:])
+sub('tune.js',"    onThrow: 0,","    onThrow: 0,\n    turf: 0,           // ft/s per second the outfield grass slows a rolling ball (0: rollDecel everywhere)")
