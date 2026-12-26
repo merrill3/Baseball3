@@ -19,5 +19,5 @@ if __name__=='__main__':
     H=pd.read_pickle(sys.argv[1]); H['age_bat']=np.nan if 'age_bat' not in H else H.age_bat; B=prep(H[H.y.eq(2025)]); L={}
     with Pool(4) as P:
         for l in ('A','AAA'): f=sorted(glob.glob('/root/b3-audit/minors/%s-2025*'%l)); L[l]=prep(pd.concat(P.map(rd,f))); print(l,len(f),'days',len(L[l]),'pitches')
-    pa=H[H.pa].groupby(['batter','y']).size(); up=set(pa[pa.index.get_level_values(1).isin([2025,2026])&(pa>=200)].index.get_level_values(0)); old=set(pa[pa.index.get_level_values(1).eq(2024)].index.get_level_values(0))|set(pa[pa.index.get_level_values(1).eq(2025)].index.get_level_values(0))
+    pa=H[H.pa].groupby(['batter','y']).size(); up=set(pa[pa.index.get_level_values(1).isin([2025,2026])&(pa>=200)].index.get_level_values(0)); old=set(pa[pa.index.get_level_values(1).isin([2024,2025])].index.get_level_values(0))
     go('Single-A',L['A'],150); go('Single-A, 60 to 150 swings',L['A'],60,150); A=L['AAA']; go('Triple-A',A,150); go('Triple-A, 60 to 150 swings',A,60,150); al=set(A.batter.dropna()); go('  ... no MLB in 2024 or 2025',A,150,9999,al-old); go('  ... 200+ PA in MLB 2025 or 2026',A,100,9999,up); go('  ... never 200 PA there',A,150,9999,al-up); go('MLB 2025',B,300); go('MLB 2025, 100 to 300 swings',B,100,300)

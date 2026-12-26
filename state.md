@@ -17918,3 +17918,19 @@ Scripts in `r24arch/`: `powertests.py`, `powerhalf.py`, `ownswings.py`, `ownswin
 | Slow pitches | +.40 | +.29 | +.93 |
 
 *Likely cause, from the code:* `SWING.slow` makes late swings slow and `mistime` makes them miss; `effort` (.005) charges next to nothing for swinging hard. `effort` was sized on one slope over the whole range (ledger, .48 an SD), which MLB's curve bends at both ends: an average hid it. *To settle in the step:* 6630's line read this slope the other way round. **W2 stays accepted, off, but doesn't go in the game like this:** step **4b10g** (a swing's own speed against its misses, whole curve by pitch kind) runs after 4b10f, before the port.
+
+### 527e. The minors: power and misses are tied long before MLB (Dec 26, 2026; the blind spot of 527b to 527d)
+Savant's public minor league search, every other day of 2025: Triple-A 336,054 pitches, Single-A (Florida State League) 85,092. No bat speed there, so power = the exit speed of a hitter's hardest half of balls in play, in all three. Misses against the level's own by type, place and strikes; halves crossed. `r24arch/minors.py`, `out/minors.txt` (data in `/root/b3-audit/minors/`, not in the repository).
+| Hitters | Age | Tie | Misses a mph of exit speed |
+|---|---|---|---|
+| Single-A, 150 or more swings (100) | 21.3 | +.41 ± .13 | +.74 ± .26 |
+| Triple-A (426) | 27.2 | +.44 ± .05 | +1.01 ± .15 |
+| ... never 200 PA in MLB in 2025 or 2026 (354) | 27.5 | +.50 ± .06 | +1.13 ± .17 |
+| ... 200 PA or more there (92) | 25.3 | +.49 ± .10 | +1.00 ± .27 |
+| MLB 2025, 300 or more swings (388) | | +.50 ± .05 | +1.15 ± .12 |
+
+The curves shift alike too: strongest less weakest fifth at the 10th, 50th and 90th percentile +6.4, +7.4, +8.7 points (Single-A), +6.7, +5.4, +5.0 (Triple-A), +8.6, +6.9, +5.2 (MLB).
+- **Reaching or keeping MLB doesn't make the tie:** those who never got there have it as strongly. 527d's "a third to two thirds" by choosing can only be from *before* Single-A (signing, the draft), which this can't see; Single-A's smaller number is inside its error.
+- **For steps 8 to 12 (suggested, for the owner):** the tie belongs in how a player is *created*, prospects included. A player who later grows in strength pays about nothing (+.05 ± .13 a mph); a steeper swing pays +.8 a degree. Today `speedCost` charges everyone at every swing *and* `GEN.hitLinks` ties Contact to Raw Power at -0.5: looks like the same price twice, to be measured in step 11. The guard on Contact against wOBA (495j) stands.
+- *Limits:* one league at Single-A, one season, exit speed for power.
+- No outside question on this one: the data answered it.
