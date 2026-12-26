@@ -153,3 +153,34 @@ relievers entering 5+ apart: share of relievers' PA   22.52   21.14   22.01   22
 starters: more second-half work goes with a lower first-half wOBA (correlation)  0.1122  0.2398 0.09418  0.1437  0.1852  0.1953 |   0.1617 0.05499 | -0.03239  -0.1859    0.148 |   -3.5 30 of 32
 relievers: more second-half work goes with a lower first-half wOBA (correlation)   0.296  0.1772  0.2505  0.3018  0.2948  0.2637 |    0.264 0.04716 | -0.03064  -0.1603   0.1379 |   -6.2 32 of 32
 
+
+OURS ONLY: DO LINEUPS FOLLOW THE RATINGS? (mean of the seasons, least, most)
+regulars: bat, runs a season (true)                                 -4.38    -7.94    -2.72
+regulars: overall                                                   50.10    47.84    51.31
+regulars: PA each                                                  473.70   452.30   499.14
+regulars: share of PA, %                                            69.56    66.54    73.31
+bench: bat, runs a season (true)                                   -23.03   -27.43   -18.08
+bench: overall                                                      38.61    36.02    41.73
+bench: PA each                                                     240.87   210.13   281.22
+bench: share of PA, %                                               15.72    13.73    18.32
+reserves: bat, runs a season (true)                                -34.16   -38.24   -30.92
+reserves: overall                                                   31.26    29.48    33.23
+reserves: PA each                                                  125.13   102.31   143.91
+reserves: share of PA, %                                            14.72    12.08    17.14
+PA goes with the true bat, inside a club (rank correlation)          0.79     0.72     0.82
+PA goes with overall, inside a club (rank correlation)               0.82     0.80     0.85
+share of PA to a club's 9 best bats, %                              74.89    72.04    76.34
+bench bats truly better than the club's DH (of 30 clubs)            15.09     9.00    22.00
+hitters 1 to 90 by PA: true bat, runs a season                       7.75     4.90    10.94
+hitters 91 to 180 by PA: true bat, runs a season                    -3.57    -8.66    -0.85
+hitters 181 to 270 by PA: true bat, runs a season                   -6.09    -9.57    -3.53
+hitters 271 to 360 by PA: true bat, runs a season                  -18.11   -21.97   -13.55
+hitters 361 to the last by PA: true bat, runs a season             -38.71   -41.33   -34.07
+the 90 truly best bats: runs a season                               18.66    15.66    21.38
+true bats, all: sd                                                  24.79    23.51    26.26
+days off given, a club                                              77.89    72.20    81.10
+substitutes in, a club                                             114.35   104.80   127.63
+hitters' trips to the injured list, a club                           8.30     6.97     9.60
+hitters' knocks, a club                                              8.91     7.47     9.87
+pitchers' trips to the injured list, a club                         11.62    10.43    13.90
+players moved up or down, a club                                   168.07   162.13   174.20
