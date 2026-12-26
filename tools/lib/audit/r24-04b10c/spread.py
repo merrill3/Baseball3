@@ -1,0 +1,11 @@
+# Why pitchers' walks spread too wide: each pitcher's walks, balls a pitch, zone share, the balls his places alone would bring (MLB's habits by place, type group and count), and what is left; true sd from odd and even games.   python3 spread.py CACHE BF NAME=DIR,..=BF ..
+from eyes import *
+def key(d): i=np.where(d.stand=='R',-d.x,d.x); return ((np.clip(np.floor((i+2.4)/.2),0,23).astype(int)*28+np.clip(np.floor((d.z+.4)/.2),0,27).astype(int))*3+G[d.t.values])*3+d.s.values
+M=load(sys.argv[1]); mk=key(M); ball=lambda d:((d.sw==0)&(d.cs==0)).astype(float).values; n=np.bincount(mk,minlength=6048); base=M.sw.size; p0=np.bincount(mk//9,ball(M),672)/np.maximum(np.bincount(mk//9,minlength=672),1); H=(np.bincount(mk,ball(M),6048)+10*np.repeat(p0,9))/(n+10); cm=np.array([ball(M)[(M.b*3+M.s)==c].mean() for c in range(12)])
+def go(nm,d,bf):
+    ev=d.events.fillna('').str.strip(); d=d.assign(pa=((ev!='')&(ev!='truncated_pa')).astype(float),bb=(ev=='walk').astype(float),ball=ball(d),inz=((d.x.abs()<=.83)&d.z.between(1.6,3.5)).astype(float),pl=H[key(d)],o=d.game_pk%2); c=(d.b*3+d.s).values; d['ball']-=cm[c]; w=np.array([d.pl.values[c==i].mean() for i in range(12)]); d['pl']-=cm[c]; d['left']=d.ball-d.pl; d['chase']=np.where(d.inz==0,d.sw,np.nan); k=['src','y','pitcher']; g=d.groupby(k+['o']); t=g[['ball','pl','left','inz','chase']].mean(); s=g[['pa','bb']].sum(); t['walk']=s.bb/s.pa; t['pa']=s.pa; t=t.unstack(); q=t.pa.sum(axis=1)>=bf; t=t[q&(t.pa.min(axis=1)>bf/5)]
+    cv=lambda a,b:((t[a][0]-t[a][0].mean())*(t[b][1]-t[b][1].mean())).mean()/2+((t[a][1]-t[a][1].mean())*(t[b][0]-t[b][0].mean())).mean()/2; sd=lambda a:100*np.sqrt(max(0,cv(a,a))); r=lambda a,b:cv(a,b)/np.sqrt(max(1e-12,cv(a,a)*cv(b,b)))
+    print('%-6s %d pitchers, %d+ batters: true sd, points: walks %.2f | balls a pitch, the count out %.2f: his places alone %.2f, the rest %.2f, tie of the two %+.2f | zone share %.2f, chase %.2f, tie %+.2f | walks with balls %.2f'%(nm,len(t),bf,sd('walk'),sd('ball'),sd('pl'),sd('left'),r('pl','left'),sd('inz'),sd('chase'),r('inz','chase'),r('walk','ball')))
+for y in (2024,2025,2026): go('MLB %d'%y,M[M.y==y],int(sys.argv[2]))
+go('MLB',M,int(sys.argv[2]))
+for a in sys.argv[3:]: n,x,b=a.split('='); go(n,load(x),int(b))

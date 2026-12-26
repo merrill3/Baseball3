@@ -1,0 +1,38 @@
+MLB swing outcomes % by strikes: {0: {'miss': np.float64(25.8), 'foul tip': np.float64(2.1), 'tip counted a miss': np.float64(2.1), 'foul': np.float64(37.4), 'swings in zone': np.float64(75.8)}, 1: {'miss': np.float64(25.8), 'foul tip': np.float64(2.2), 'tip counted a miss': np.float64(2.2), 'foul': np.float64(37.6), 'swings in zone': np.float64(69.8)}, 2: {'miss': np.float64(24.4), 'foul tip': np.float64(2.3), 'tip counted a miss': np.float64(2.3), 'foul': np.float64(38.8), 'swings in zone': np.float64(60.8)}}
+ours swing outcomes % by strikes: {0: {'miss': np.float64(26.6), 'foul tip': np.float64(0.0), 'tip counted a miss': np.float64(0.0), 'foul': np.float64(38.1), 'swings in zone': np.float64(76.0)}, 1: {'miss': np.float64(26.8), 'foul tip': np.float64(0.0), 'tip counted a miss': np.float64(0.0), 'foul': np.float64(38.0), 'swings in zone': np.float64(69.6)}, 2: {'miss': np.float64(25.9), 'foul tip': np.float64(0.0), 'tip counted a miss': np.float64(0.0), 'foul': np.float64(39.3), 'swings in zone': np.float64(61.0)}}
+MLB by year miss % by strikes s        0     1     2 | y                      | 2024  26.1  25.9  24.4 | 2025  25.9  25.7  24.5 | 2026  25.6  25.8  24.3
+miss % by type, strikes 0/1/2, MLB ; ours
+  FF 21.5 23.1 21.2 ; 24.6 22.7 20.4
+  SI 13.7 13.9 13.5 ; 16.0 14.2 9.7
+  FC 24.1 22.1 22.6 ; 26.0 23.9 20.4
+  SL 38.4 33.5 30.2 ; 35.6 36.3 34.6
+  ST 36.1 32.7 28.5 ; 35.1 35.9 35.2
+  CU 34.7 32.8 29.8 ; 34.0 34.0 33.3
+  CH 37.5 31.4 27.2 ; 35.2 33.8 31.9
+  FS 39.9 34.9 31.8 ; 37.5 35.6 34.1
+strikes 0 : ours 26.4 MLB 25.6 | MLB rates on our swings 25.3 (so same place and type: +1.1, where we swing: -0.3)
+strikes 1 : ours 26.6 MLB 25.6 | MLB rates on our swings 25.5 (so same place and type: +1.1, where we swing: -0.1)
+strikes 2 : ours 25.7 MLB 24.3 | MLB rates on our swings 24.1 (so same place and type: +1.6, where we swing: -0.2)
+same place and type, ours less MLB, by height row (ft from) x strikes
+fast
+   0.6  1.2  1.6  2.2  2.9  3.5   4.0
+s                                    
+0 -8.1 -0.0  3.2  3.3  3.2 -5.4 -12.9
+1 -4.9  3.1  1.6 -0.2  1.0 -4.6 -12.9
+2  1.9  0.9 -3.1 -3.2  0.5  2.0   1.2
+break
+   low  0.6   1.2  1.6  2.2  2.9  3.5
+s                                    
+0 -7.0 -8.5  -8.2 -2.9  3.1  2.5 -2.4
+1 -6.9 -2.0   2.3  3.0  3.6  3.4 -2.7
+2 -5.7  9.2  11.3  5.8  0.7 -1.2  2.7
+change
+    low   0.6  1.2  1.6  2.2  2.9  3.5
+s                                     
+0 -12.6 -11.1 -6.1 -3.7  0.3  7.0  NaN
+1 -14.5  -1.9  2.7  2.7  1.5  1.5 -0.4
+2 -10.3   8.3  8.4  3.1  0.4  0.4 -1.4
+MLB miss % at 0/1/2 strikes on the SAME places (two-strike swings' mix): 34.9 30.8 24.4
+ours miss % at 0/1/2 strikes on the SAME places (two-strike swings' mix): 33.8 31.1 25.9
+MLB swing by strikes: bat speed, swing length, attack angle    bat_speed  swing_length  attack_angle | s                                        | 0      72.26          7.35         10.55 | 1      71.39          7.29          9.70 | 2      69.66          7.19          8.81
+ours    bat_speed | s            | 0      71.49 | 1      71.40 | 2      69.59

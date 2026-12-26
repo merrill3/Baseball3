@@ -1,0 +1,7 @@
+MLB strikeouts looking 5.20 swinging 17.16 walks 8.21 | by year, all and walks: 2024 22.8 7.97 2025 22.3 8.04 2026 22.0 8.62 | summed 22.26 8.33
+Today strikeouts looking 4.85 swinging 17.66 walks 8.73 | summed 22.52 8.74 | with MLB's: swing 22.51 9.10; called 23.00 8.32; hit 22.59 8.77; miss 22.11 8.59; foul 22.14 8.51;
+   miss a swing by strikes, MLB/ours: 0 20.3/24.4 1 21.9/24.2 2 24.3/24.4 fouls a contact: 0 51.0/51.7 1 51.4/51.8 2 51.2/53.4
+A strikeouts looking 4.88 swinging 17.21 walks 10.59 | summed 22.10 10.60 | with MLB's: swing 22.17 9.83; called 23.33 9.42; hit 22.05 10.54; miss 21.44 10.44; foul 21.82 10.37;
+   miss a swing by strikes, MLB/ours: 0 20.3/24.1 1 21.9/24.4 2 24.3/24.9 fouls a contact: 0 51.0/51.8 1 51.4/51.7 2 51.2/53.1
+HU2 strikeouts looking 5.36 swinging 18.43 walks 9.06 | summed 23.79 9.07 | with MLB's: swing 23.91 8.76; called 23.85 9.04; hit 23.76 9.03; miss 22.48 8.92; foul 23.43 8.83;
+   miss a swing by strikes, MLB/ours: 0 20.3/25.0 1 21.9/25.4 2 24.3/25.6 fouls a contact: 0 51.0/52.1 1 51.4/52.0 2 51.2/53.2

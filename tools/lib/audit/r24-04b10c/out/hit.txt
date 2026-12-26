@@ -1,0 +1,11 @@
+true sd, points
+MLB 2024 batters 199: chase 5.3, zone swing 5.5, walks 2.00; breaking with fastball chases +0.50| pitchers 131: chase 2.5, zone swing 2.6, walks 1.46; breaking with fastball chases -0.22
+MLB 2025 batters 201: chase 5.6, zone swing 5.8, walks 2.42; breaking with fastball chases +0.58| pitchers 129: chase 2.6, zone swing 2.9, walks 1.71; breaking with fastball chases -0.34
+MLB 2026 batters 204: chase 5.7, zone swing 5.5, walks 2.54; breaking with fastball chases +0.57| pitchers 148: chase 2.5, zone swing 2.8, walks 1.87; breaking with fastball chases -0.23
+hard hit % by height (0, 1.2, 1.6, 2.2, 2.9, 3.5 to 4.2 ft) and the share of balls in play: MLB 15 (1%) 29 (6%) 41 (29%) 43 (44%) 36 (17%) 31 (2%)
+Today batters 996: chase 5.5, zone swing 6.8, walks 2.52; breaking with fastball chases +0.72| pitchers 561: chase 3.2, zone swing 1.8, walks 2.39; breaking with fastball chases +0.25
+   Today hard hit 21 (1%) 32 (5%) 40 (28%) 41 (45%) 41 (18%) 33 (3%)
+A batters 1012: chase 5.2, zone swing 6.5, walks 2.84; breaking with fastball chases +0.73| pitchers 580: chase 2.7, zone swing 1.8, walks 3.20; breaking with fastball chases +0.15
+   A hard hit 22 (1%) 32 (5%) 40 (28%) 41 (44%) 40 (19%) 33 (3%)
+HU2 batters 991: chase 4.9, zone swing 5.1, walks 2.31; breaking with fastball chases +0.79| pitchers 574: chase 2.6, zone swing 1.9, walks 2.71; breaking with fastball chases +0.27
+   HU2 hard hit 22 (2%) 31 (6%) 40 (27%) 41 (43%) 40 (18%) 34 (3%)

@@ -1,0 +1,20 @@
+descriptions of ours ['ball', 'called_strike', 'foul', 'hit_by_pitch', 'hit_into_play', 'swinging_strike']
+MLB seen K 22.38 BB 8.22
+ours seen K 23.80 BB 9.02
+MLB summed K 22.40 (looking 5.25) BB 8.24
+ours summed K 23.82 (looking 5.27) BB 9.03
+  ours with MLB's swing K 23.93 (looking 5.24) BB 8.75
+  ours with MLB's called K 24.03 (looking 5.46) BB 8.87
+  ours with MLB's hbp K 23.79 (looking 5.26) BB 8.99
+  ours with MLB's miss K 22.81 (looking 5.28) BB 9.00
+  ours with MLB's foul K 23.15 (looking 5.11) BB 8.74
+  with MLB's ('miss', 'foul') K 22.13 (looking 5.11) BB 8.71
+  with MLB's ('swing', 'called') K 24.15 (looking 5.43) BB 8.59
+  MLB's misses only at 0 strikes K 23.76 (looking 5.26) BB 8.99 | MLB's called there K 23.97 (looking 5.30) BB 8.85 | MLB's fouls there K 23.72 (looking 5.25) BB 8.98 | swing K 23.88 (looking 5.29) BB 9.09
+  MLB's misses only at 1 strikes K 23.69 (looking 5.24) BB 8.99 | MLB's called there K 23.75 (looking 5.26) BB 9.10 | MLB's fouls there K 23.61 (looking 5.22) BB 8.95 | swing K 23.85 (looking 5.28) BB 8.83
+  MLB's misses only at 2 strikes K 23.00 (looking 5.33) BB 9.07 | MLB's called there K 23.96 (looking 5.45) BB 8.97 | MLB's fouls there K 23.46 (looking 5.18) BB 8.86 | swing K 23.85 (looking 5.22) BB 8.89
+by count, MLB/ours, %:
+  swing  0-0 32/34 0-1 49/50 0-2 50/51 1-0 43/43 1-1 55/54 1-2 57/57 2-0 41/40 2-1 58/56 2-2 64/64 3-0 8/8 3-1 53/51 3-2 70/70
+  called 0-0 44/43 0-1 21/22 0-2 7/7 1-0 41/40 1-1 24/24 1-2 9/9 2-0 47/46 2-1 30/31 2-2 13/12 3-0 63/62 3-1 39/41 3-2 21/21
+  miss   0-0 26/27 0-1 28/28 0-2 28/30 1-0 26/27 1-1 26/27 1-2 26/29 2-0 22/25 2-1 23/25 2-2 24/25 3-0 16/22 3-1 20/21 3-2 19/19
+  foul   0-0 52/52 0-1 51/52 0-2 52/54 1-0 50/52 1-1 51/52 1-2 52/53 2-0 50/53 2-1 50/52 2-2 51/53 3-0 48/53 3-1 49/52 3-2 50/53

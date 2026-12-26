@@ -420,6 +420,7 @@
     callOut: 0.0054,   // feet the called edge sits outside the zone's, everywhere alike
     callBall: 0.0155, callStrike: -0.0447, // feet the called edge moves out a ball and a strike: the zone grows on 3-0 and shrinks on 0-2, as MLB
                        // 2025's; the average miss over the 12 counts is 16% of what it was
+    callAt: null,      // R2.4 step 4b10c, off: the called edges each with their own place and softness (B3.pitch.callEdge); null: the four above
     callWidth: 0.085,  // umpire: feet over which a borderline call goes from likely strike to likely ball (the logistic's
                        // scale; Session 15, was 0.055: MLB 2024's called strikes by feet from the zone padded by the ball,
                        // 97.6 / 93.1 / 85.7 / 66.6 / 33.9 / 15.9 / 5.3% from 0.4 ft inside to 0.3 ft off, 109,184 pitches)
@@ -1238,6 +1239,7 @@
       eyeRound: 0.82,      // the radius of the corners of the zone a hitter swings at, feet (was 0: square)
       eyeOut: 0.097,       // feet nearer a strike every pitch looks (was 0), which gives back the swings the corners take away
       takeAll: 1,          // x every chance of taking all the way: a lever for fits (it does the same as the 12 take numbers)
+      seem: null,          // R2.4 step 4b10c, off: how high a pitch seems when he chooses, { share, unread, at, low, high, top } (B3.pitch.look)
       lookShare: 1,        // share of the movement he doesn't read that misleads where he thinks it crosses
       lookCloser: true     // a misread draws his eye toward the zone, never away from it, on each axis (step 1.5 task 4)
     },
