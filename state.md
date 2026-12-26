@@ -17303,3 +17303,10 @@ The owner pasted an answer to `gemini/launch-angle.md`. Run on MLB 2024 to 2026 
 7. **Launch in whole degrees:** agreed; my readers were wrong there. Use `doubleskind25.py`, `deepflies25.py`.
 8. **Left open:** outfielders stand 6 to 10 ft farther from balls to center and the gaps than MLB's (that session's `depth25.py`, not checked by me): to 7c, with where infielders stand.
 9. **Not done yet:** E2 is not in `js/`. Its port is the first part of 4b10's session: patch, the flight test's stops recorded again, all four checks, then the parks' run effects and the ratings' worth, Range first. `seasontest.js`'s 90 s cap failed on that session's slow machine only by time (521); that port runs it again. Seeds 345 to 356 are spent.
+
+### 521b. Our hardest balls leave low because exit speed peaks too low; the fourth outside question (the architect, Dec 26, 2026)
+One measuring pass, then stopped by the owner's new rule (charter 5.11, "Stop and ask outside"). `r24arch/hardlow.py`, `hardpeak.py`, `hardhead.js`; ours is E2's 104 to 106.
+1. **Where:** at one bat speed and pitch speed, MLB's exit speed is highest at 5 to 10 degrees and falls fast below 0 (90th percentile 107.3, then 105.6 at -10 to -5). Ours is flat from -10 to 10 (108.0 to 108.1). Below 100 mph launch matches; from 105 up ours is spread too wide, both low and above 30.
+2. **In the collision:** its hardest launch moves 1.8 degrees for each degree the bat climbs and sits 3 below a usual climb; MLB's moves about 1.13 and sits 1 to 2 above it. *MLB's attack angle has noise in it, which by itself lowers that slope; how much isn't known.*
+3. **Not the cause:** steeper swings (.7 degree), the mix of bat speeds or pitches.
+4. **Open: why.** Asked in `gemini/hard-hit-low.md`. The mend goes with 7b2 (it owns launch), since doubles at 100 mph and up (521a, point 5) likely hang on it.

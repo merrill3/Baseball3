@@ -1,0 +1,32 @@
+vaa              -14.0.. -9.0 n  13188 attack  11.0 vaa  -9.8 | launch at the hardest  12.9, less attack   1.8, bend -0.72, top 0.992
+vaa               -9.0.. -7.5 n  46642 attack  11.0 vaa  -8.1 | launch at the hardest  12.0, less attack   1.0, bend -0.76, top 0.985
+vaa               -7.5.. -6.0 n  95566 attack   9.4 vaa  -6.7 | launch at the hardest  10.4, less attack   1.0, bend -0.64, top 0.983
+vaa               -6.0.. -5.0 n  73995 attack   7.5 vaa  -5.5 | launch at the hardest   7.3, less attack  -0.2, bend -0.54, top 0.982
+vaa               -5.0.. -3.0 n  53411 attack   8.7 vaa  -4.5 | launch at the hardest   8.8, less attack   0.1, bend -0.53, top 0.985
+attack_angle      -5.0..  0.0 n  23433 attack  -2.2 vaa  -6.1 | launch at the hardest  -3.1, less attack  -0.9, bend -0.94, top 0.991
+attack_angle       0.0..  5.0 n  45001 attack   2.7 vaa  -6.2 | launch at the hardest   3.4, less attack   0.6, bend -0.96, top 0.990
+attack_angle       5.0.. 10.0 n  66883 attack   7.6 vaa  -6.3 | launch at the hardest   9.2, less attack   1.7, bend -1.00, top 0.990
+attack_angle      10.0.. 15.0 n  68249 attack  12.4 vaa  -6.4 | launch at the hardest  14.6, less attack   2.2, bend -1.07, top 0.989
+attack_angle      15.0.. 20.0 n  44111 attack  17.2 vaa  -6.5 | launch at the hardest  19.2, less attack   2.0, bend -0.97, top 0.989
+attack_angle      20.0.. 25.0 n  16741 attack  22.0 vaa  -6.7 | launch at the hardest  24.2, less attack   2.2, bend -0.91, top 0.983
+bat_speed         66.0.. 70.0 n  73518 attack   7.3 vaa  -6.3 | launch at the hardest   7.8, less attack   0.5, bend -0.50, top 0.996
+bat_speed         70.0.. 73.0 n  85662 attack   8.9 vaa  -6.3 | launch at the hardest   9.2, less attack   0.3, bend -0.65, top 0.987
+bat_speed         73.0.. 76.0 n  78871 attack   9.9 vaa  -6.4 | launch at the hardest  12.0, less attack   2.1, bend -0.68, top 0.979
+bat_speed         76.0.. 80.0 n  52118 attack  10.9 vaa  -6.4 | launch at the hardest  13.2, less attack   2.4, bend -0.74, top 0.966
+release_speed     75.0.. 82.0 n  28495 attack  12.6 vaa  -8.4 | launch at the hardest  14.1, less attack   1.5, bend -0.87, top 0.994
+release_speed     82.0.. 87.0 n  62512 attack  11.2 vaa  -7.4 | launch at the hardest  12.7, less attack   1.5, bend -0.76, top 0.988
+release_speed     87.0.. 92.0 n  75827 attack   9.5 vaa  -6.3 | launch at the hardest   9.5, less attack   0.0, bend -0.65, top 0.982
+release_speed     92.0.. 95.0 n  67863 attack   7.6 vaa  -5.4 | launch at the hardest   7.5, less attack  -0.1, bend -0.62, top 0.984
+release_speed     95.0..100.0 n  54495 attack   6.3 vaa  -5.2 | launch at the hardest   4.2, less attack  -2.1, bend -0.38, top 0.978
+swing_path_tilt   20.0.. 28.0 n  65360 attack   9.6 vaa  -5.9 | launch at the hardest   9.3, less attack  -0.3, bend -0.63, top 0.986
+swing_path_tilt   28.0.. 32.0 n  64281 attack   9.5 vaa  -6.3 | launch at the hardest  10.3, less attack   0.9, bend -0.72, top 0.987
+swing_path_tilt   32.0.. 36.0 n  65173 attack   9.3 vaa  -6.5 | launch at the hardest  10.3, less attack   1.1, bend -0.60, top 0.982
+swing_path_tilt   36.0.. 45.0 n  71303 attack   8.5 vaa  -6.7 | launch at the hardest  10.0, less attack   1.5, bend -0.58, top 0.979
+climb -2 fall 6.5 spin 15 hardest at launch -12.6 less climb -10.6 | exit at -20..40 107.9 108.2 107.3 105.2 101.9 97.6 92.3
+climb 2.5 fall 6.5 spin 15 hardest at launch -4.7 less climb -7.2 | exit at -20..40 106.4 107.6 107.7 106.5 104.2 100.7 96.3
+climb 7.5 fall 6.5 spin 15 hardest at launch 4.4 less climb -3.1 | exit at -20..40 104.1 106.3 107.4 107.3 106.1 103.6 100.0
+climb 12.5 fall 6.5 spin 15 hardest at launch 13.5 less climb 1.0 | exit at -20..40 101.1 104.2 106.4 107.4 107.2 105.7 103.1
+climb 17.5 fall 6.5 spin 15 hardest at launch 22.3 less climb 4.8 | exit at -20..40 97.5 101.5 104.6 106.6 107.5 107.2 105.5
+climb 22 fall 6.5 spin 15 hardest at launch 30.2 less climb 8.2 | exit at -20..40 93.6 98.5 102.4 105.3 107.2 107.8 107.2
+climb 8.5 fall 4.5 spin 18 hardest at launch 6.9 less climb -1.6 | exit at -20..40 103.3 105.7 107.2 107.4 106.5 104.3 100.9
+climb 8.5 fall 10 spin -10 hardest at launch 9.9 less climb 1.4 | exit at -20..40 102.2 105.1 106.9 107.5 106.9 105.1 102.2
