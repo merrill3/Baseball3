@@ -157,9 +157,10 @@
         if (hr || fair === false) { keep(); dead = true; break; } // out of play
         // A bounce's friction takes forward speed in step with the downward speed, at most down to the rolling limit
         // (bounceOn; Session 21: every bounce took that share, so a skimming grounder slowed as much as a steep chop). An air ball's
-        // first bounce on the outfield grass has a floor of its own (BALL.grassOn; launched at 10+ degrees, BALL.grassFrom ft or more out).
-        const floor = first && c.la >= 10 && r >= B.grassFrom ? B.grassOn : B.bounceOn;
-        const kept = Math.max(floor, 1 - B.bounceFric * (1 + B.bounceUp) * Math.abs(vh) / Math.max(1, Math.abs(vr)));
+        // first bounce on the outfield grass has a floor and a friction of its own (BALL.grassOn, grassFric; launched at 10+ degrees,
+        // BALL.grassFrom ft or more out): a flat liner keeps more of its speed than a steep one (521).
+        const grass = first && c.la >= 10 && r >= B.grassFrom, floor = grass ? B.grassOn : B.bounceOn;
+        const kept = Math.max(floor, 1 - (grass ? B.grassFric : B.bounceFric) * (1 + B.bounceUp) * Math.abs(vh) / Math.max(1, Math.abs(vr)));
         vh = -vh * B.bounceUp; vr *= kept;
         if (vh < B.rolling) break; // it rolls from here
       }
@@ -167,15 +168,22 @@
       if (t >= next - 1e-9) { keep(); next += every; }
     }
     if (!dead && !hr) {
-      // Rolling: speed falls at rollDecel until it stops (or reaches the wall and dies there).
+      // Rolling until it stops (or reaches the wall and dies there): in the infield its speed falls at rollDecel; past it the grass takes
+      // turf and the air its drag, so a fast ball slows sooner than a slow one (521).
       const a = B.rollDecel, v0 = Math.abs(vr), sg = vr < 0 ? -1 : 1, x0 = x, y0 = y, t0 = t, tStop = v0 / a, sx = sg * Math.sin(psi), sy = sg * Math.cos(psi);
-      const put = (u) => { const d = v0 * u - a * u * u / 2; x = x0 + d * sx; y = y0 + d * sy; t = t0 + u; };
+      let run = (u) => v0 * u - a * u * u / 2, tEnd = tStop;
+      const out = Math.max(0, B.infield - len(x0, y0)), go = v0 * v0 - 2 * a * out; // out: feet of infield left to cross
+      if (v0 > 0 && go > 0 && sg > 0) {
+        const v1 = Math.sqrt(go), u1 = (v0 - v1) / a, w = Math.sqrt(B.turf * drag), q0 = Math.atan(v1 * Math.sqrt(drag / B.turf)), c0 = Math.cos(q0);
+        tEnd = u1 + q0 / w; run = (u) => (u <= u1 ? v0 * u - a * u * u / 2 : out + Math.log(Math.cos(q0 - w * (u - u1)) / c0) / drag);
+      }
+      const put = (u) => { const d = run(u); x = x0 + d * sx; y = y0 + d * sy; t = t0 + u; };
       const hits = () => (y > 0 && len(x, y) > near && len(x, y) > B3.data.fenceAt(dirOf(x, y), park) + 1e-6) || sideWall();
       let u = 0, done = false;
       h = 0;
       while (!done) {
         const lastU = u;
-        u = Math.min(tStop, next - t0); done = u >= tStop - 1e-9; put(u);
+        u = Math.min(tEnd, next - t0); done = u >= tEnd - 1e-9; put(u);
         if (!wall && hits()) { // where along this stretch it reached the wall
           let lo = lastU, hi = u;
           for (let k = 0; k < 12; k++) { const m = (lo + hi) / 2; put(m); if (hits()) hi = m; else lo = m; }
@@ -484,11 +492,11 @@
   // The points of a path where a ball in the air can be caught at all, worked out once for the nine fielders: { k, p, o, i }, with o and i
   // whether it is low enough for an outfielder's or the catcher's reach, and for an infielder's leap (BALL.jumpReach); at the wall both leap.
   function catchable(path) {
-    const B = T().BALL, pts = path.pts, landT = path.land ? path.land.t : Infinity, out = [];
+    const B = T().BALL, pts = path.pts, landT = path.land ? path.land.t : Infinity, wallT = path.wall ? path.wall.t + 1e-9 : Infinity, out = [];
     const J = B.jumpReach, top = Math.max(B.wallReach, B.reach, J.reach);
     for (let k = 1; k < pts.length; k++) {
       const p = pts[k], h = p[3], r = p[4];
-      if (p[0] > landT + 1e-9) break;
+      if (p[0] > landT + 1e-9 || p[0] > wallT) break; // once it has touched the wall it is a live ball
       if (h > top) continue;
       const fence = r > path.near - 6 ? fenceOf(path, p) : Infinity, wall = path.fair && r > fence - 6;
       const o = h <= (wall ? B.wallReach : B.reach), i = h <= (wall ? B.wallReach : r >= J.from ? J.reach : B.reach);
@@ -523,6 +531,13 @@
       if (!best || cand.score > best.score) best = cand;
     }
     return best;
+  }
+
+  // The share of balls an outfielder misses though there was time to spare (BALL.miss, 521), more at the wall.
+  function unsure(best, path) {
+    const M = T().BALL.miss, m = Math.max(0, best.margin), l = path.land, W = T().BALL.legs.near;
+    const w = path.wall && !(l && l.t < path.wall.t) ? 1 : l ? Math.max(0, Math.min(1, 1 - (B3.data.fenceAt(dirOf(l.x, l.y), path.park) - l.r) / W)) : 0;
+    return (1 - w) * M.open[0] * Math.min(1, m / 0.3) * Math.exp(-m / M.open[1]) + w * M.wall[0] * Math.exp(-m / M.wall[1]);
   }
 
   // ---- Fielding the ball once it is on the ground ----
@@ -1064,7 +1079,7 @@
       if (m < 0.4 && (!target || m < target.m)) target = { i: i, pl: pl, m: m };
     }
     const runners = [null, null, null];
-    let outT = null, outIdx = -1;
+    let outT = null, outIdx = -1, given = 0; // given: bases the batter takes only because the throw goes elsewhere
     // R2.3r2 (phase2-r23.md 6.3 item 1g, state.md 300): an outfielder misplays the ball or throws it away, with chance
     // ERR.adv x Hands. The batter and every runner take one base more than the play gave them (capped at home; the order
     // keeps, so no one passes a runner), any throw for an out goes astray, and the play keeps its code (a hit stays a hit).
@@ -1096,7 +1111,8 @@
       if (target.pl.to >= 3 && bTo < 3) {
         const nb = bTo + 1;
         const blocked = plans.some((pl, j) => pl && j !== outIdx && pl.to === nb);
-        if (!blocked && nb < target.pl.to && bAt(nb) < tb + 0.7) bTo = nb;
+        // It isn't part of the hit: a single stays a single (the scoring rule, 521).
+        if (!blocked && nb < target.pl.to && bAt(nb) < tb + 0.7) { bTo = nb; given = 1; }
       }
     } else {
       S.throwTo(ready + throwTime(dist(pp, base(2)) * 0.7, fd.arm), lerp(pp, base(2), 0.7), 5);
@@ -1118,7 +1134,7 @@
       runsCount = plans.every((pl, j) => !pl || j === outIdx || pl.to !== 4 || pl.at(4) < outT);
     }
     runTrack(S, bt, bt.box, bAt, bTo, null);
-    const code = ['', '1B', '2B', '3B', 'HR'][err ? bTo - 1 : bTo]; // R2.3r2: the hit's code is the base it gave
+    const code = ['', '1B', '2B', '3B', 'HR'][err ? bTo - 1 : bTo - given]; // R2.3r2: the hit's code is the base it gave
     const extra = {};
     if (runsCount !== undefined) extra.runsCount = runsCount;
     if (err) extra.err = err;
@@ -1175,7 +1191,7 @@
       const best = bestCatch(path, D);
       if (best) airMargin = best.margin;
       if (best && best.margin > -0.4) {
-        const p = best.margin >= 0.35 ? 1 : logistic((best.margin - B.catchAt) / B.catchSd);
+        const p = (best.margin >= 0.35 ? 1 : logistic((best.margin - B.catchAt) / B.catchSd)) * (OUTF[best.fd.pos] ? 1 - unsure(best, path) : 1);
         const missed = low ? hot(g, path, best.k, best.fd) : 0, bp = path.pts[best.k];
         if (missed === 1 && p > 0.5 && !inFair(bp[1], bp[2])) return foul(bp[0]); // touched over foul ground
         if (missed === 1 && p > 0.5) return knocked(g, contact, D, off, S, path, best.fd, best.k);
