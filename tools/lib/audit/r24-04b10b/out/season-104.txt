@@ -1,0 +1,22 @@
+MLB     team-games 7288 | runs nan HR 1.144 | K 22.24 BB 8.25 HBP 1.12 % | AVG 0.245 | pitches a batter 3.90 | BB bases full 6.7 | HBP same / other 1.36 / 0.92 = 1.48
+today   team-games 19440 | runs 4.47 HR 1.143 | K 22.65 BB 8.74 HBP 1.25 % | AVG 0.237 | pitches a batter 3.94 | BB bases full 9.4 | HBP same / other 0.89 / 1.62 = 0.55
+A       team-games 19450 | runs 4.73 HR 1.139 | K 22.42 BB 10.64 HBP 0.99 % | AVG 0.236 | pitches a batter 4.01 | BB bases full 11.3 | HBP same / other 1.14 / 0.84 = 1.36
+swing % in the zone, chase %, chase within .33 ft / .33-1 / past 1; whiff per swing in, out; called strike per take out within .33
+  MLB     67.3 30.0 | 45.8 (21.5% of pitches) 24.2 (23.1% of pitches) 6.4 (8.3% of pitches) | whiff 16.3 43.0
+  today   67.3 28.7 | 43.5 (20.5% of pitches) 21.7 (23.5% of pitches) 6.9 (6.3% of pitches) | whiff 17.5 42.8
+  A       66.8 27.7 | 42.9 (21.0% of pitches) 21.1 (23.0% of pitches) 7.2 (8.2% of pitches) | whiff 17.4 43.5
+by type: chase % / whiff per swing in / out
+  MLB     FF 27/17/34 SI 25/10/25 FC 29/16/41 SL 34/18/57 ST 31/17/52 CU 31/15/53 CH 35/21/44 FS 37/21/50
+  today   FF 26/18/33 SI 24/9/28 FC 28/17/41 SL 33/21/56 ST 31/20/50 CU 30/16/49 CH 33/22/45 FS 34/21/52
+  A       FF 26/18/32 SI 24/9/28 FC 27/17/41 SL 30/22/59 ST 28/20/54 CU 28/17/51 CH 32/23/46 FS 34/22/52
+by count: share of pitches that end as balls; batters who pass through, %
+  MLB     0-0 37.9 0-1 40.0 0-2 46.2 1-0 33.5 1-1 34.5 1-2 38.6 2-0 30.9 2-1 29.6 2-2 31.1 3-0 31.5 3-1 28.6 3-2 23.3
+          0-0 100.0 0-1 50.3 0-2 21.3 1-0 38.0 1-1 38.9 1-2 29.7 2-0 12.9 2-1 20.0 2-2 24.1 3-0 4.2 3-1 8.3 3-2 14.0
+  today   0-0 38.7 0-1 39.8 0-2 45.8 1-0 34.9 1-1 35.4 1-2 38.9 2-0 31.6 2-1 29.8 2-2 30.9 3-0 35.4 3-1 28.3 3-2 23.0
+          0-0 100.0 0-1 49.9 0-2 21.4 1-0 38.5 1-1 38.9 1-2 29.5 2-0 13.3 2-1 20.7 2-2 24.6 3-0 4.2 3-1 8.7 3-2 14.7
+  A       0-0 40.6 0-1 41.7 0-2 48.4 1-0 36.6 1-1 37.5 1-2 41.3 2-0 34.3 2-1 32.9 2-2 33.3 3-0 36.8 3-1 31.0 3-2 24.1
+          0-0 100.0 0-1 48.4 0-2 20.2 1-0 40.3 1-1 39.7 1-2 29.3 2-0 14.7 2-1 22.3 2-2 25.7 3-0 5.0 3-1 10.3 3-2 16.4
+pitchers, 200+ batters: walk % true sd, 5th 50th 95th; strikeouts the same; zone share
+  MLB     420 walks 1.51 (4.3 7.4 11.0) strikeouts 4.23 (14.7 21.1 30.6)
+  today   1595 walks 2.44 (4.4 8.5 14.0) strikeouts 4.46 (14.9 22.4 31.4)
+  A       1706 walks 3.02 (5.7 10.4 16.9) strikeouts 4.44 (14.9 22.2 31.5)

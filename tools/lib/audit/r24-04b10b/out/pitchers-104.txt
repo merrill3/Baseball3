@@ -1,0 +1,18 @@
+today 2015 pitcher-seasons, 600+ pitches; sd: miss along 0.073 across 0.072 (tied 0.84); k 0.084 (0-0 0.139, two strikes 0.101); zone share 0.043, off the miss 0.029; walks 0.031
+  r with the miss: {'m': 1.0, 'k': 0.33, 'k0': 0.2, 'k2': 0.39, 'zx': -0.73, 'z0': -0.79, 'z2': -0.52, 'int': -0.0, 'far2': 0.21, 'w': 0.65, 'h': 0.62}
+  r with zone share off the miss: {'m': -0.0, 'k': -0.74, 'k0': -0.44, 'k2': -0.61, 'zx': 0.68, 'z0': 0.4, 'z2': 0.71, 'int': 1.0, 'far2': -0.11, 'w': -0.38, 'h': 0.05}
+by fifths of the miss: miss, k, k 0-0, k two strikes, zone share off mix: all, 0-0, two strikes; under 1 ft two strikes; walks; hit batters %
+   -0.094 0.83 0.92 0.80  +0.040 +0.057 +0.032  0.072  0.063 0.63
+   -0.028 0.85 0.94 0.83  +0.013 +0.012 +0.014  0.082  0.079 0.99
+   +0.010 0.87 0.96 0.86  -0.004 -0.010 -0.003  0.085  0.090 1.27
+   +0.042 0.89 0.98 0.88  -0.020 -0.030 -0.018  0.091  0.101 1.57
+   +0.099 0.91 1.00 0.91  -0.047 -0.061 -0.042  0.092  0.118 2.24
+A 2104 pitcher-seasons, 600+ pitches; sd: miss along 0.073 across 0.063 (tied 0.40); k 0.192 (0-0 0.288, two strikes 0.200); zone share 0.037, off the miss 0.033; walks 0.036
+  r with the miss: {'m': 1.0, 'k': -0.3, 'k0': -0.2, 'k2': -0.28, 'zx': -0.46, 'z0': -0.53, 'z2': -0.17, 'int': -0.0, 'far2': -0.07, 'w': 0.43, 'h': 0.33}
+  r with zone share off the miss: {'m': -0.0, 'k': -0.73, 'k0': -0.63, 'k2': -0.62, 'zx': 0.89, 'z0': 0.63, 'z2': 0.74, 'int': 1.0, 'far2': -0.31, 'w': -0.62, 'h': -0.11}
+by fifths of the miss: miss, k, k 0-0, k two strikes, zone share off mix: all, 0-0, two strikes; under 1 ft two strikes; walks; hit batters %
+   -0.080 1.09 1.09 1.08  +0.021 +0.032 +0.006  0.135  0.087 0.67
+   -0.022 1.02 1.02 1.01  +0.008 +0.006 +0.006  0.130  0.100 0.79
+   +0.009 0.98 0.97 0.97  -0.002 -0.005 +0.000  0.127  0.111 0.97
+   +0.036 0.95 0.94 0.95  -0.008 -0.014 -0.002  0.124  0.114 1.13
+   +0.078 0.93 0.93 0.93  -0.030 -0.042 -0.018  0.125  0.133 1.53

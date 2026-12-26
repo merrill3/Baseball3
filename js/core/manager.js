@@ -76,6 +76,30 @@
     return { arm: p(W.arm, W.armBy), low: p(W.low, W.lowBy), across: W.across[type], far: W.far[type] };
   }
 
+  // Where he aims this pitch (R2.4 step 4b10b, CPU.pitch.place; off without it): round one place for the type, the batter's side (0 same, 1
+  // opposite) and the count, feet to his arm side and up, with a small scatter on the miss's axis (B3.pitch.onAxis). The place moves with
+  // the pitcher: his own draws (all his pitches, and each type), Zone Intent and Command (in or out from the zone's middle), and a share of the time he comes inside on purpose.
+  function placeOf(W, type, side, count, pit, who, r) {
+    const Z = B3.data.ZONE, at = W.at[type][side], mid = (Z.bottom + Z.top) / 2, balls = Math.floor(count / 3), two = count % 3 === 2 && balls < 3;
+    const c = Math.log(pit.commandSd / B3.tune.PIT.commandSd) - W.commandAt; // his Command: 0 the league's average, below 0 sharper
+    // His own place against the league's: parts for all his pitches, the type, the batter's side and the count group (2 with two strikes, 1 at 2-0, 3-0, 3-1 and 3-2, 0 else).
+    const o = pit.own && pit.own.type[type], N = W.own, k = two ? 2 : count === 6 || balls === 3 ? 1 : 0;
+    const mine = (i) => (o ? N.all[i] * pit.own.all[i] + N.type[i] * o.place[i] + N.side[i] * o.side[side][i] + N.count[k][i] * o.count[k][i] : 0);
+    let a = at[0][count] + mine(0), z = at[1][count] + mine(1);
+    // Out from the middle of the zone x exp(far): a sharp pitcher aims farther off in every count, as MLB's do; a nibbler too, and more so
+    // with good Command (nibble); on the first pitch a sharp pitcher may come nearer (first), with two strikes farther still (bury).
+    const aim = balls === 3 ? 0 : pit.aim || 0;
+    let far = -W.command * c - W.intent * aim + (aim < 0 ? W.nibble * aim * c : 0);
+    if (count === 0) far += W.first * c;
+    if (two) far -= W.bury * c;
+    if (far) { const e = Math.exp(far); a *= e; z = mid + (z - mid) * e; }
+    if (W.inside.share && r.chance(W.inside.share * W.inside.count[count % 3 > balls ? 1 : 0] * Math.exp(-W.inside.command * c))) {
+      a = (side ? -1 : 1) * W.inside.at[0]; z = W.inside.at[1];
+    }
+    const s = W.spread[type], q = B3.pitch.onAxis(pit, W.axis, r.normal(0, s[0][count]), r.normal(0, s[1][count])), x = a + q.arm;
+    return { type: type, x: who.throws === 'L' ? x : -x, z: z + q.up };
+  }
+
   const cpu = {
     // Changes only between batters: the starter by the hook, a reliever when tired, hit hard or done with his role, and
     // the closer for a save spot. With the bullpen empty (step 4e) the last pitcher goes on to the limit, then the least tired of the
@@ -122,6 +146,7 @@
       const fb = (g.bases[1] || g.bases[2] ? P.runners : 1) * (g.teams[d.side].used[0] === d.pitcher ? P.times[Math.min(who.seen, 2)] : 1);
       const w = d.pitches.map((t) => B3.ratings.pitchWeight(t, pit.relief, B3.ratings.usePull(t, B3.tune.moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t]), pit.resid[t] && pit.resid[t].u), t === pit.putAway, side, count, fb));
       const type = d.pitches[r.weighted(w)];
+      if (P.place && P.place.at[type]) return placeOf(P.place, type, side, count, pit, who, r);
       // Aim (Session 16): a nibbler throws fewer strikes when ahead or even, an attacker more; with three balls both aim as
       // Balanced does (MLB 2024-2025: the zone % a pitcher's walks don't explain shows up ahead and even, not with three balls).
       // From R2.3m aim is continuous, from the hidden Zone Intent (B3.ratings, RATE.zoneK): aim -1 / 0 / 1 play exactly as the old
