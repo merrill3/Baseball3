@@ -40,3 +40,7 @@ In play 74 %, level +1.35, others 0, exit speed +.05, 95th -.05, harder swings 1
 
 ## Arm m1, the last: k1 with the top at 1.035; whole curves on 104 to 106, then judged ONCE on 341 to 344
 Told: homers 1.12 (four seasons: give or take .02), doubles 1.57, triples .149 to .151, hits on grounders .265, MLB's hitters on our balls 32.2, runs 4.40; in play 72 %, level +1.35 to +1.45 (could fall either side of 1.4), others 0, exit speed +.05, 95th -.07, harder swings 1.06, the best fifth 15.9 % (out); 12 to 14 curves over 4 x. Nothing is fitted after 341 to 344.
+
+**m1 played.** Whole curves (104 to 106): typical 2.0 x, 13 of 66 over 4 x (today's game on the same seasons 2.1, 14). **Judged on 341 to 344:** in as told, except triples .1521 (told .149 to .151; gate .1513), level fouls +1.43 (gate 1.4) and the best fifth 15.8 % (told out). Homers 1.144 (told 1.12), doubles 1.595 (1.57), exit speed -.04 (+.05).
+**Corrected:** "MLB's exchange rate on all three" was k1's luck. m1's edge is the same and read +.0041, and +.0046 on a second sample (MLB +.0058, today +.0056 to +.0063).
+**Also tried:** giving glanced fouls the collision's own speed (`foulspeed.js`): the level ones get faster (middle 94 at 30 to 50 degrees, MLB 75), so no.

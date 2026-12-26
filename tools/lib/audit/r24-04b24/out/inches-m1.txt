@@ -1,2 +1,2 @@
 swings whose miss changed: 0 of 86865 | misses by type off, on: ST 30.7 30.7, CH 31.1 31.1, FF 22.3 22.3, SI 13.9 13.9, SL 32.2 32.2, CU 29.2 29.2, FC 23.4 23.4, FS 33.0 33.0
-touched balls by inches off centre (+ under it), %, off and on: 
+touched balls by inches off centre (+ under it), %, off and on: -3: 0.8 0.8 | -2.5: 2.9 2.8 | -2: 4.5 4.3 | -1.5: 6.6 6.8 | -1: 9.0 9.0 | -0.5: 11.6 11.6 | 0: 12.9 12.9 | 0.5: 14.0 14.0 | 1: 13.3 13.8 | 1.5: 11.7 11.7 | 2: 9.5 9.2 | 2.5: 3.1 3.0
