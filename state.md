@@ -16572,3 +16572,81 @@ MLB's own 48,000 balls in the air, for 100:
    - four-seamers 1.6 and curves 2.5 mph too soft on average, sinkers 4.3 degrees too high;
    - double plays .66 (MLB .74); grounders' direction.
 5. **Next:** the second port (`04jb-port2.md`, 517), then the season review.
+
+## 517. The second port is in the game, ball for ball the measured copy, at 1.29 times the old game in time; a foul-ground fault is mended after it (Dec 26, 2026)
+*A cloud session on `claude/r24-04jb-4`, the only one that changed `js/`. Tools and outputs: `tools/lib/audit/r24-04jb5/`.*
+
+**Verdict: `a3` is in `js/` as real code, it played the copy ball for ball, and every gate of the brief holds.** Then, by the architect's ruling, one rule of the game was mended in its own commit (`95a09657`). 🚩 **That mend takes hits on grounders under their gate** (.2618 over four seasons; gate .2633). Nothing was changed to win them back.
+
+| Gate | Asked | Got |
+|---|---|---|
+| Ball for ball, before the mend (`70d3a0d5`) | 901 and 104 | **same:** 2,430 and 2,432 games, 164,143 and 165,371 balls hit |
+| Game time | 1.5 x at most | **1.29 x** the game before the joint build (24.1 to 24.9 ms a game; 18.7 to 19.2 before it, 21.7 to 22.5 with 513; the copy 33.1). No speed work was needed |
+| `test.js` | pass | all tests passed (363) |
+| `gametest.js 1000 7` | pass | all checks passed (checksum `651c1163` before the mend, `578bbd4c` after) |
+| `boot-check.js`, `seasontest.js` | pass | passed; all checks passed |
+| Ratings' worth | recorded | below |
+
+## The foul-ground mend
+**The fault, old:** a ball an infielder reached over foul ground at the very moment it was ruled foul was played as fair, about 420 times a season. Now it is foul. Seasons 901 to 904, means (`out/foul-ground-901-904.txt`):
+
+| A team and game | Gate | Before | Mended |
+|---|---|---|---|
+| **Hits on grounders** | .2633-.2741 | .2645 | **.2618 out** |
+| Homers | 1.104-1.185 | 1.165 | 1.172 |
+| Doubles | 1.516-1.642 | 1.539 | 1.535 |
+| Triples | .1225-.1513 | .143 | .137 |
+| Singles (read) | | 5.16 | 5.11 |
+| Fouls, % of contact (read, 903 and 904 only) | | 52.2 | 52.4 |
+| Runs, average (read) | | 4.43, .236 | 4.42, .235 |
+
+*Hits on grounders fell in all four seasons. The rest is small enough to be luck.*
+- **The rule is a test now:** 9,000 balls near the lines, judged by where the ball is when it is touched, settles, passes the base or lands past it. None is played wrongly.
+- 🚩 **One other case is wrong, and I left it:** a foul fly that is dropped puts the batter on first. By the rule it is a foul (and an error), and the batter stays at bat. About 6 times a season (season 104). Small to mend; yours to rule on.
+
+## For you to know first
+1. 🚩 **A real season still has hardly a .300 hitter.** League 1's (`seasontest.js`), 513 and now: average .233, .235; batting champions .284 and .288, .303 and .308; .300 hitters none, 2; runs 4.28, 4.34. One season each.
+2. **Runners doubled off on an infielder's liner:** 14 % (54 of 379, part of seasons 104 and 105), as 514 set out (MLB 17). On a line drive below 10 degrees no runner freezes, so none is doubled off there (0 of 394). *I didn't look up MLB's.*
+
+## The ratings' worth
++10 from 50 for a whole lineup or staff, runs a game:
+
+| | 513 | 517 | | 513 | 517 |
+|---|---|---|---|---|---|
+| Vision | .43 | .50 | Contact | .16 | .26 |
+| Command | .30 | .35 | Launch | .12 | .17 |
+| Mastery | .35 | .33 | Velocity | .10 | .14 |
+| Raw Power | .34 | .32 | Barrel | .06 | .12 |
+| Discipline | .27 | .25 | | | |
+
+**Barrel is worth 1.6 to 1.9 times what it was, from 50 up; Contact, Launch and Velocity look up a little** (within what luck could do: each number is good to about .03 to .08, Barrel, Raw Power and Discipline to .015 to .025). Raw Power did not gain from 516's "swinging harder pays too much". Contact is still worth almost nothing in average (+.001 for 10 points). All of it: `out/calibrate.txt`.
+
+## The parks' run effects
+Measured again (`out/parks.txt`) and put into `B3.stats.PARK_RUNS`. On average they moved .9 of a point. New Mexico +11.8 % (was 10.2), Salt Lake +9.1 (7.3), Toronto +5.7 (7.4), Las Vegas +3.5 (1.8); the Prairie -2.2 (-4.8), Incline Field -1.8 (-4.1), Loop Field -3.5 (-5.1). Montreal's own is -2.7 (-1.8). *Measured before the foul-ground mend; so were the ratings.* **They change OPS+, ERA+, wRC+ and WAR, and no ball.**
+
+## Tests that moved, and why
+**None was skipped. 8 of 360 failed at first; three tests are new.**
+- **Foul flies:** found the foul-ground fault; it passes since the mend.
+- **The drawing had one real fault:** a ball that stopped before anyone reached it slid away. Mended; no ball changed.
+- **400 flights** are now held to `a3`'s copy (`fixtures/flight-a3.json`), not `q3`'s.
+- **A runner who held is never doubled off:** now he can be, on an infielder's liner; still never on an outfielder's catch.
+- **An early swing** loses exit speed again (40 ms early, on time, 40 late: 88.5, 93.8, 69.8 mph), so the test asks for it both ways, as before 513. *Stricter.*
+- 🚩 **Looser on purpose: spray control narrows direction** by 4 degrees at least, not 8 (it reads 20.5 against 25.8). The place along the bat turns the ball too, and spray control doesn't touch that.
+- **Three small ones:** a foul back draws one more number; `place` takes two more inputs, now tested; the bell's cut is worked out, not written.
+- **New:** fair or foul by where the ball is; outfielders' way back, in and at the fence; the feed and the turn at second.
+- **Drawings:** 19,802 plays read, 307 catches near the fence, 366 double plays, 9 held runners doubled off: no fault found. *Read by script, not looked at on a screen.*
+
+## My defaults
+- **The dropped foul fly is reported, not mended:** your ruling covered only the touched ball.
+- Three numbers of `a3` are not in `tune.js`, because each equals one that is already there or does nothing.
+- `SWING.bar`, `effortBar`, `earlyFree`, `timeLoss`, `lateLoss`, `slow.unit`, `BALL.ldLean`, `BALL.pivot` and 512's outfielder patch are gone.
+- `flight-q3.json` is deleted; it is in git.
+
+## What isn't verified
+- Seasons 329 to 332 and the whole curves were not replayed: the balls are the copy's, so 516's stand.
+- The foul-ground mend on whole curves, on park effects and on the ratings' worth.
+- Time on a phone.
+
+**The owner can try it** by opening the game from this branch: play an exhibition and watch deep flies near the wall and double plays.
+
+**Next: the first season review.** Its brief is the architect's to write. Prompt: "Read `CLAUDE.md`, `docs/overhaul/r24/map.md`, `state.md` 516a, 517 and the architect's ruling under it, then the review's brief in `docs/overhaul/r24/`. Do the brief: the first season review, reading the game as it is in `js/`; change nothing in `js/`. Seasons 353 to 400, 425 to 472 and 505 up are for the review and the judge: play only those the brief names. Push only to your branch."
