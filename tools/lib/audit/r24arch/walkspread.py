@@ -1,4 +1,4 @@
-# Why pitchers' walks spread wider than MLB's: the true spread between pitchers (even against odd games) of where they throw, and of what it costs. state.md 526a.   python3 -I walkspread.py HE.pkl DIR..
+# Why pitchers' walks spread wider than MLB's: the true spread between pitchers (even against odd games) of where they throw, and of what it costs. state.md 526a.   python3 -I walkspread.py HE.pkl DIR,DIR.. (each group of seasons a line)
 import pandas as pd,numpy as np,glob,sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from multiprocessing import Pool; import homeedge as H
 def prep(D):
     D=D[D.plate_x.notna()&D.plate_z.notna()].copy(); D['t']=D.pitch_type.replace({'KC':'CU'}); D=D[D.t.isin(['FF','SI','FC','SL','ST','CU','CH','FS'])]; D['c']=D.balls*3+D.strikes.clip(upper=2); D['x']=D.plate_x*np.where(D.p_throws=='R',-1,1); D['same']=(D.stand==D.p_throws).astype(int)
@@ -6,9 +6,9 @@ def prep(D):
 def true(D,v,lo=400):
     n=D.groupby('u').size(); D=D[D.u.isin(n[n>lo].index)]; q=D.groupby(['u','g'])[v].mean().unstack().dropna(); q=q-q.mean(); return np.sqrt(max(0,np.cov(q[0],q[1])[0,1])),len(q)
 if __name__=='__main__':
-    with Pool(4) as P: O=prep(pd.concat(P.map(H.one,[p for x in sys.argv[2:] for p in sorted(glob.glob(x+'/pitches-*'))])))
+    with Pool(4) as P: Os=[(x.rstrip('/').split('/')[-1],prep(pd.concat(P.map(H.one,[p for q in x.split(',') for p in sorted(glob.glob(q+'/pitches-*'))])))) for x in sys.argv[2:]]
     M=prep(pd.read_pickle(sys.argv[1])); ball=M.assign(b=M.description.isin(['ball','blocked_ball','hit_by_pitch'])).groupby([pd.cut(M.c%3,[-1,0,1,2],labels=False),'cell']).b.mean(); 
-    for n,D in [('MLB %d'%y,M[M.y==y]) for y in (2024,2025,2026)]+[('ours',O)]:
+    for n,D in [('MLB %d'%y,M[M.y==y]) for y in (2024,2025,2026)]+Os:
         D=D.copy(); D['b']=D.description.isin(['ball','blocked_ball','hit_by_pitch'])*100.; D['xb']=100*ball.reindex(pd.MultiIndex.from_arrays([D.c%3,D.cell])).values; D=D[D.xb.notna()]; D['iz']=100.*((abs(D.plate_x)<.83)&D.plate_z.between(1.6,3.5)); D['rest']=D.b-D.xb
         k=['t','same','c']; 
         for v in ('xb','x','z'): D[v+'0']=D[v]-D.groupby(k)[v].transform('mean')

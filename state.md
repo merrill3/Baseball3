@@ -17700,3 +17700,17 @@ The cell that misses: fastballs .6 to .9 ft high with two strikes, MLB 16, ours 
 So with two strikes MLB's bat comes later on every type: about 6 degrees on slow pitches, 4 on fastballs. Our two-strike swing (`SWING.twoStrike`) shrinks the *where* error for all types alike, so it helps against fastballs too much and slow ones too little.
 **Next: 4b10d** (`docs/overhaul/r24/04b10d-wait-with-two.md`): his timing leans early before two strikes and waits with two. It is the count's part of 10b (what hitters expect), taken forward because a strikeout level 1.4 over MLB's would bend every step after it (*Claude's default*); the pitcher's mix and what he has just seen stay in 10b. Then the port of A, HU2 and this together, with the 17 tests.
 **Pitchers' walks** (`r24arch/walkspread.py`): balls between pitchers spread 3.0 points, MLB 2.2 each year. How far each pitcher's throws scatter and how high or wide he aims spread as MLB's do or nearly; what is left is how far off the middle he aims (Zone Intent, Command). See 526b.
+
+### 526b. Why pitchers' walks spread too wide: partly found (the architect, Dec 26, 2026; one season a line, seed 361, HU2 with one part changed)
+True spread between pitchers, points (MLB: balls a 100 pitches 2.2 each year, balls their places alone would bring 2.4 to 2.7; `r24arch/walkspread.py`, `out/walkspread2.txt`):
+| | Balls | By place alone |
+|---|---|---|
+| HU2 | 2.87 | 2.92 |
+| Without Zone Intent's push (`place.intent` 0) | 2.75 | 2.69 |
+| Without each pitcher's own middle for all pitches (`place.own.all` 0) | 2.65 | 2.87 |
+| Command's aim (`place.command`, .6 now) at 0 / .9 / 1.2 | 3.32 / 2.83 / 2.79 | 3.46 / 2.94 / 2.89 |
+
+- **Found, small:** each pitcher's own middle for four-seamers spreads a little too much (.15 ft to the side and .21 up, MLB .13 and .17), and Zone Intent adds its share on top.
+- **Not it:** how much each pitcher's throws scatter (20 % between pitchers both ways, MLB 20 and 25), and sharp pitchers aiming farther off (it narrows the spread, but doubling it hardly helps more).
+- **Not explained:** the two found parts bring it to about 2.5 at best (a guess: not played together). One season's spread has an error of about .1, so the small steps here are weak evidence.
+- **For the port of A, HU2 and 4b10d:** shrink the own places to MLB's sizes, fit Zone Intent after that, and read the spread on four seasons. If it is still over 2.5, stop: the rest is a puzzle for the outside question.
