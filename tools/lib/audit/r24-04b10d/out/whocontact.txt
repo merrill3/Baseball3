@@ -1,0 +1,12 @@
+fast missed 13.9 | direction 6.1 sd 15.3 | missed by direction 35 14 9 8 10 15 23 36
+fast missed 19.6 | direction 6.9 sd 15.1 | missed by direction 49 23 13 11 14 21 31 49
+fast missed 23.5 | direction 6.8 sd 14.9 | missed by direction 59 30 17 14 16 24 38 56
+   best to worst third: 9.6 points, of them the timing's spread 0.0, the misses at the same direction 9.6
+break missed 23.6 | direction -10.1 sd 17.6 | missed by direction 68 34 19 11 8 11 20 33
+break missed 29.6 | direction -10.7 sd 17.9 | missed by direction 78 43 24 13 11 16 27 45
+break missed 36.7 | direction -11.9 sd 17.9 | missed by direction 84 53 31 17 14 18 32 58
+   best to worst third: 13.1 points, of them the timing's spread 1.9, the misses at the same direction 11.2
+change missed 23.4 | direction -10.3 sd 16.7 | missed by direction 74 37 20 10 7 7 12 28
+change missed 30.3 | direction -10.8 sd 16.9 | missed by direction 81 47 27 15 10 11 17 30
+change missed 38.9 | direction -12.0 sd 16.7 | missed by direction 87 61 37 21 12 14 23 42
+   best to worst third: 15.5 points, of them the timing's spread 2.0, the misses at the same direction 13.5
