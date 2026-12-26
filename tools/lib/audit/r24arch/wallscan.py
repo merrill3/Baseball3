@@ -8,3 +8,6 @@ def row(n,x): s=x[~x.hr.astype(bool)]; print('%-26s hr %.3f all %.4f |'%(n,x.hr.
 row('MLB',u.assign(hr=u.hr.astype(bool))); e=lambda h: b.home_team.isin(P)
 hv=u.index%2==0; row(' half',u[hv]); row(' other half',u[~hv]); print('balls',len(u),u.L.value_counts(sort=False).to_dict())
 for d in sys.argv[2:]: t=rd(d); x=t[['i','code','hr']].merge(u[['L','D']],left_on='i',right_index=True); x['h']=x.code.between(8,10); x['hr']=x.hr>0; row(d.split('/')[-1],x)
+f=lambda x,q: ' '.join('%.3f'%v for v in q.groupby(x.L,observed=False).mean())
+print('caught or thrown out, by launch: MLB',f(u,1.-(u.h|u.hr)),'| triples for 100: %.2f'%((u.events=='triple').mean()*100))
+for d in sys.argv[2:]: t=rd(d); x=t[['i','code','hr']].merge(u[['L']],left_on='i',right_index=True); print('%-10s'%d.split('/')[-1],f(x,1.-(x.code>=8)),'| %.2f'%((x.code==10).mean()*100))
