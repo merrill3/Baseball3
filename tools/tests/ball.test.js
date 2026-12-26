@@ -132,6 +132,8 @@ module.exports = function (t) {
 
   t.test('the flight is the one the joint build measured: 400 balls with their own draws, four parks (state.md 515, 517)', () => {
     // fixtures/flight-a3.json: 513's 400 contacts, flown again on the copy that plays 516's a3 (tools/lib/audit/r24-04jb5/copy.sh).
+    // Stops, wall times and end points recorded again for 521a's arm E2 (the grass past the infield now takes turf and drag, so balls
+    // stop and reach the wall elsewhere). No landing, homer or fair call moved (state.md 522).
     const B3 = loadCore(), r6 = (x) => (x === null || x === undefined ? null : x);
     const eq = (a, b, m) => { if (a === null || b === null) assert.strictEqual(a, b, m); else assert.ok(Math.abs(a - b) < 2e-4, m + ': ' + a + ' for ' + b); };
     let fair = 0;
@@ -146,6 +148,22 @@ module.exports = function (t) {
     // Each draw moves the ball; without draws it flies at z = 0.
     const land = (o) => { const p = B3.ball.flight(Object.assign({ ev: 100, la: 28, sp: 10, pull: -10, L: false, aa: 12 }, o)).land; return [p.x, p.y].join(); };
     for (const k of ['spinZ', 'cutZ', 'dragZ', 'airZ']) { assert.notStrictEqual(land({ [k]: 1 }), land({}), k); assert.strictEqual(land({ [k]: 0 }), land({}), k + ' at 0'); }
+  });
+
+  t.test('no fielder catches a ball after it has touched the wall (state.md 521a)', () => {
+    const env = setup({}, 'wall balls'), r = env.g.rng, list = [];
+    for (let i = 0; i < 6000; i++) list.push({ ev: r.range(88, 108), la: r.range(15, 45), sp: r.range(-44, 44) });
+    let walled = 0, caught = 0;
+    for (const x of plays(env, list)) {
+      const f = env.B3.ball.flight(x.c);
+      if (!f.wall || f.hr) continue;
+      walled++;
+      const at = x.p.meta && x.p.meta.catchT;
+      if (at === undefined) continue;
+      caught++; // catchT is kept to the hundredth
+      assert.ok(at <= f.wall.t + 0.006, 'caught at ' + at + ' s, at the wall at ' + f.wall.t);
+    }
+    assert.ok(walled > 100 && caught > 0, 'balls that reach the wall, some caught first: ' + walled + ', ' + caught);
   });
 
   t.test('foul flies are caught only in foul ground, fair balls only in fair ground', () => {
@@ -244,7 +262,10 @@ module.exports = function (t) {
   t.test('outfielders (state.md 515, 517): the way back and the fence cost them deep balls, slower legs cost them all', () => {
     const B3 = loadCore(), L = B3.tune.BALL.legs, far = (c, a, b) => { const f = B3.ball.flight(c); return !f.hr && f.land && f.land.r > a && f.land.r < b; };
     const air = fair().filter((c) => c.la >= 15), deep = air.filter((c) => far(c, 340, 420)), all = air.filter((c) => far(c, 200, 420));
-    const out = (list, legs) => rate(plays(setup({ tune: (B) => Object.assign(B.tune.BALL.legs, legs) }), list), (x) => x.p.caught && ['LF', 'CF', 'RF'].indexOf(x.p.fielder) >= 0);
+    // Five samples of the fielding draws, not one: at 521a's E2 one sample's gain from the way back ran .001 to .066 (20 samples'
+    // mean .035, before it .026), so one could miss the limit by luck (state.md 522). The limits are the same.
+    const one = (list, legs, seed) => rate(plays(setup({ tune: (B) => Object.assign(B.tune.BALL.legs, legs) }, seed), list), (x) => x.p.caught && ['LF', 'CF', 'RF'].indexOf(x.p.fielder) >= 0);
+    const out = (list, legs) => [undefined, 'deep 2', 'deep 3', 'deep 4', 'deep 5'].reduce((sum, seed) => sum + one(list, legs, seed) / 5, 0);
     const now = out(deep, {});
     assert.ok(deep.length > 200, deep.length + ' deep balls');
     more(out(deep, { wall: 0 }), now, 0.01, 'without the fence\'s slowing they catch more');

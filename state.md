@@ -17329,3 +17329,18 @@ One measuring pass, then stopped by the owner's new rule (charter 5.11, "Stop an
 5. **Partly: jammed balls.** They fall off faster below 0 (3.1 mph, middle and outer 1.3), but the drop stays on clean contact.
 6. **Wrong again: "attack angle falls 9 degrees from low to high pitches".** On balls in play 9.4 to 8.1; on four-seamers it *rises*, 5.8 to 8.2; at one depth it rises, 6.6 to 10.0. Our rule's sign stays (520l).
 7. **To 7b2,** one trial in this order: `qs` by the whole closing speed with grip .35 and no cap; then the rebound's share lost (`off`, `edge`) refitted; then, only if the top is still low, the climb raised by up to 2 with the off-center miss moved to match. Gate: launch at 100 to 105, 105 to 110 and 110 up, whole curves, and exit speed by launch (hard-hit-low.md's table C). 3D stays out unless this fails.
+
+## 522. 4b25's port: arm E2 is in `js/`
+*Dec 26, 2026; a cloud session on `claude/r24-04b25-port`; for the architect. Claude's defaults. Brief: `docs/overhaul/r24/04b25-port.md`.*
+
+- **Season 104:** 724,951 pitches; a team-game homers 1.142, doubles 1.540, triples .127. The pitch files, unzipped and joined in name order: sha256 `d1f39d59…`.
+- **Flight fixture:** 264 stops, 29 wall times, 260 end points recorded again (end points are where balls stop). Landing, homer, fair: none moved.
+- **New test:** no catch after the wall. It fails on the old `catchable` (caught 4.3 s, wall 4.2 s).
+- 🚩 **Two other tests failed, and got more samples at the same limits.** Outfielders' way back: gain .0097, limit .01; over 20 samples of the draws the gain's mean is .035 (old code .026), one sample .001 to .066, so five samples now. Tired arms: exactly 40 calls in 160 games, limit more than 40; over 2,000 games 60.5 per 160 (old 57.7), so 320 games and more than 80. Those 20-sample figures are from the test run alone; in the whole file the contacts carry other tests' draws.
+- **Checks:** `test.js --jobs=4` all passed (369); `gametest.js 1000 7` all passed, **checksum `8f71bea7`**; `boot-check.js` passed; `seasontest.js` passed, 79.8 s (run before `PARK_RUNS` changed, which moves no ball).
+- **Parks' run effects** (`tools/parks.js`, seed 1, 1,500), now in `PARK_RUNS`: New Mexico +9.8 (was 11.8), Salt Lake +7.2 (9.1), Toronto +6.9 (5.7), Las Vegas +2.5 (3.5); mean -0.1, 27 of 30 within 5 %.
+- **Differs from 521:** its patch had one failing test (the flight's); E2 had three. The brief's `--jobs` needs a number.
+- **Not done:** the season's comparison with yours, the ratings' worth (R2.5), the Docs version.
+
+### 522a. The port is checked and merged; Part 1, Contact, is done (the architect, Dec 26, 2026)
+`ball.js` and `tune.js` are the judged copy's, byte for byte, and season 104 is mine pitch for pitch (sha256 `d1f39d59`). All four checks pass here: `test.js` (369), `gametest.js 1000 7` (`8f71bea7`), `boot-check.js`, `seasontest.js` (inside its time limit, after `PARK_RUNS` changed). The two tests that were given more samples were read: the limits are the same, and each reason holds. **Next: 4b10, in two sessions:** first measure the slant of pitch scatter (520j) and nothing else, then build. It waits on the owner's usage.

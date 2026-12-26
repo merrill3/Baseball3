@@ -29,12 +29,12 @@
   const B3 = root.B3 = root.B3 || {};
 
   const WOBA = { BB: 0.689, HBP: 0.720, '1B': 0.882, '2B': 1.254, '3B': 1.590, HR: 2.050, scale: 1.242 };
-  // Runs % against the standard park, tools/parks.js (seed 1, 1,500 games of plate appearances), measured for state.md 517 on
-  // the joint build's ball and fences.
+  // Runs % against the standard park, tools/parks.js (seed 1, 1,500 games of plate appearances), measured for state.md 522 on
+  // 521a's ground and wall.
   const PARK_RUNS = {
-    NM: 11.8, SLC: 9.1, TOR: 5.7, LV: 3.5, WI: 1.3, OKC: 0.1, PHX: 0, OH: -0.1, LAT: -0.1, PHI: -0.7, NYC: -0.8, IND: -0.9,
-    CHD: -0.9, ATL: -1.2, NSH: -1.3, DET: -1.6, MI: -1.6, LA4: -1.7, PA: -1.8, ORL: -1.9, AUS: -1.9, DAK: -2.2, VA: -2.3, NYB: -2.6,
-    MTL: -2.7, SF: -2.7, BOS: -2.8, SD: -2.8, SEA: -2.9, CHE: -3.5
+    NM: 9.8, SLC: 7.2, TOR: 6.9, LV: 2.5, WI: 1.8, NYB: 1.5, PHX: 0.3, OKC: 0.3, NYC: 0.1, PHI: 0.1, LAT: 0.1, OH: 0, CHD: -0.5,
+    IND: -0.9, ATL: -1, ORL: -1.1, NSH: -1.4, LA4: -1.4, MI: -1.7, DET: -1.8, MTL: -2, VA: -2, AUS: -2.1, PA: -2.2, SF: -2.2,
+    SD: -2.3, BOS: -2.3, SEA: -2.6, DAK: -2.6, CHE: -3.7
   };
 
   const CATS = {

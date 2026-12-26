@@ -135,10 +135,11 @@
   // was 0.36), fitted with the corner infielders' spots (B3.data.FIELD) on the engine's own balls by type: they caught too many
   // fly balls and cut off too many balls in the gaps (doubles 1.24 a team-game between generated teams, now 1.51; fly balls'
   // doubles 2.6% [MLB 2024 4.7], now 3.2; line drives' 16.6% [18.3], now 18.5).
-  // R2.4 (state.md 498 and 512): the reads refitted on MLB's own balls: infielders .04 s sooner; 515: outfielders .653 s, with BALL.legs.
+  // R2.4 (state.md 498 and 512): the reads refitted on MLB's own balls: infielders .04 s sooner; 515: outfielders .653 s, with BALL.legs;
+  // 521: each spot its own, since MLB's center fielders start about .1 s sooner than its corners (2024, 2025 and 2026 alike).
   const POS = {
     P: [0.51, 80, 0.75], C: [0.41, 80, 0.72], '1B': [0.28, 74.7, 0.65], '2B': [0.24, 78, 0.6],
-    '3B': [0.24, 84, 0.75], SS: [0.22, 83.5, 0.67], LF: [0.653, 86.6, 0.95], CF: [0.653, 87, 0.9], RF: [0.653, 89, 0.95],
+    '3B': [0.24, 84, 0.75], SS: [0.22, 83.5, 0.67], LF: [0.678, 86.6, 0.95], CF: [0.597, 87, 0.9], RF: [0.694, 89, 0.95],
     DH: [0.4, 80, 0.8]
   };
 
@@ -939,9 +940,11 @@
     sample: 0.05,      // the ball's path is kept every this many seconds (fielding and the play script): at 0.1 it slipped past gloves (498)
     startHeight: 3,    // feet: the ball's height at contact
     bounceUp: 0.33,    // share of the downward speed kept on a bounce (498: a chop came up too high)
-    // An air ball's first bounce on the outfield grass (launched at 10+ degrees, landing grassFrom ft or more from home) keeps grassOn of
-    // its forward speed (R2.3j3b, state.md 247 and 257; 498: .68, liners into the gaps kept too much).
-    grassOn: 0.68,
+    // An air ball's first bounce on the outfield grass (launched at 10+ degrees, landing grassFrom ft or more from home) loses forward
+    // speed by the grass's friction, grassFric, and keeps at least grassOn of it (R2.3j3b, state.md 247 and 257; 521: one share, .68, sent
+    // steep liners on to the wall and held flat ones back; fitted on MLB's own liners, where they're picked up and what they became).
+    grassOn: 0.55,
+    grassFric: 0.7,
     grassFrom: 150,
     bounceOn: 0.72,    // share of the forward speed kept on a bounce (step 1.5, was 0.78: hard grounders reach fielders
                        // as often as Statcast's do)
@@ -954,7 +957,9 @@
                        // Savant's own pull shares say; tools/replay.js): hits .318 of them [.317], total bases .499 [.507], the
                        // error by exit speed and launch angle about half what it was
     rolling: 4,        // ft/s of bounce below which the ball rolls (slowing at a steady rate)
-    rollDecel: 17,     // ft/s per second a rolling ball slows (grass; 508, was 9.2: slow balls stop, and triples came down to MLB's)
+    rollDecel: 17,     // ft/s per second a rolling ball slows in the infield (508, was 9.2: slow balls stop)
+    turf: 10,          // ... and on the outfield grass, where the air's drag comes on top (521: at one rate for every speed, slow balls
+                       // died 25 ft short of where MLB's are picked up and hard ones ran 25 ft too far)
     wallBack: 0.1,     // share of speed a ball keeps bouncing off the wall. R2.3j3b3 (the architect's named setting, 6.3 item 1q; j3t's, state.md 324): 0.1, was 0.2
     maxTime: 12,       // seconds: a guard
     reach: 8.3,        // feet: a fielder can catch a ball this high (with a reach or jump; Session 21: was 8)
@@ -1015,7 +1020,11 @@
     // Outfielders' legs, MLB's own (515): top speed (ft/s) at the average Speed and Range; the seconds more for a way straight `back` or
     // straight `in` (x the way's share of it ^ backPow, inPow); `wall` more at the fence, fading to none `near` feet from it. Their first
     // step is POS's.
-    legs: { top: 28.14, back: 0.563, backPow: 3.6, in: 0.184, inPow: 1.7, wall: 0.5, near: 15 },
+    legs: { top: 28.14, back: 0.563, backPow: 3.6, in: 0.184, inPow: 1.7, wall: 0.45, near: 15 },
+    // Outfielders don't catch every ball they reach in time (521, on MLB's 104,809 chances: 92 of 100 with .3 to .5 s to spare, 84 at the
+    // wall with .5 to .75): the share missed is open[0] x (its seconds to spare / .3, at most 1) x e^(-seconds / open[1]), and within
+    // legs.near feet of the fence wall[0] x e^(-seconds / wall[1]).
+    miss: { open: [0.136, 0.42], wall: [0.03, 20] },
     onRun: 0.0165,     // seconds an infielder adds to his catch-to-throw per foot he ran to a ground ball (Session 20: he sets his feet
                        // before he throws), refitted with POS on MLB's own balls (498, 512)
     inBack: 0.008,     // seconds a foot an infielder loses going back under a ball in the air, his back to it (498; 515)
@@ -1045,6 +1054,7 @@
     // A negative margin: the batter goes for third on a ball the throw beats by a little, never thrown out stretching (M1's rule).
     // R2.3j3s (6.3 item 1v): moved here from RUN.dareBat3, so it stays out of every player's run inputs (ratings copy RUN's keys).
     // Refitted in 515 with MLB's outfielders: 0.35 (512: -0.17).
+    // 521: 0.40, with the ball's longer roll.
     dareBat3: 0.35,
     // Break-even chance of being safe for taking third (3) or home (4) on a hit, by outs (0, 1, 2), from a
     // run-expectancy table: an out at third or home costs a lot with nobody out, little with two out
