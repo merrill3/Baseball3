@@ -46,10 +46,21 @@
     return 1 / (1 + Math.exp(-z));
   }
 
+  // A bullpen running low (R2.4 step 4e): no more arms left than innings after this one (in the last inning and after it, one).
+  function low(g, team) { return team.bullpen.length <= Math.max(1, g.rules.innings - g.inning); }
+
+  // Past the limit (step 4e): he comes out if anyone at all is left (cpu.change). A tired arm called in reaches it sooner.
+  function past(team, id) {
+    const P = C().pull.last, x = load(team, id);
+    if (team.called.indexOf(id) >= 0) return x >= P.called;
+    return x >= P.load || (id !== team.used[0] && team.live[id].pitches >= P.pitches);
+  }
+
   // Is a reliever done? By his Stamina, runs and role (one-inning roles; a middle reliever's outs).
   function done(g, team, id) {
     const P = C().pull, live = team.live[id], x = load(team, id);
     const newInning = !g.halfPitches; // no pitch yet this half (in extra innings a runner is already on second)
+    if (low(g, team)) return x >= P.low.load || live.runs >= P.low.runs || past(team, id);
     if (x >= P.reliever || live.runs >= P.relieverRuns) return true;
     if (P.oneInning.indexOf(role(team, id)) >= 0) return newInning && live.outs >= 3;
     if (role(team, id) === 'MR') return live.outs >= P.middleOuts || (newInning && live.outs >= 3 && live.pitches >= team.inp[id].pit.stamina - P.middleRest);
@@ -67,13 +78,15 @@
 
   const cpu = {
     // Changes only between batters: the starter by the hook, a reliever when tired, hit hard or done with his role, and
-    // the closer for a save spot.
+    // the closer for a save spot. With the bullpen empty (step 4e) the last pitcher goes on to the limit, then the least tired of the
+    // resting arms (d.resting, B3.staff's) comes in; with none, the last one finishes.
     change: function (d, g) {
-      if (g.balls || g.strikes || !d.bullpen.length) return null;
+      if (g.balls || g.strikes || !(d.bullpen.length || d.resting)) return null;
       const team = g.teams[d.side];
+      if (!d.bullpen.length) return past(team, d.pitcher) ? { pitcher: d.resting[0] } : null;
       const lead = g.score[d.side] - g.score[1 - d.side];
       const saveSpot = g.inning >= 9 && lead >= 0 && lead <= 3 && !g.halfPitches; // the closer's spot (section 8: a lead of 0-3)
-      let out = team.used[0] === d.pitcher ? g.rng.chance(hook(g, team, d.pitcher)) : done(g, team, d.pitcher);
+      let out = past(team, d.pitcher) ? true : team.used[0] === d.pitcher ? g.rng.chance(hook(g, team, d.pitcher)) : done(g, team, d.pitcher);
       if (saveSpot && role(team, d.pitcher) !== 'CL' && team.bullpen.some((id) => role(team, id) === 'CL')) out = true;
       if (!out) return null;
       return { pitcher: pickReliever(g, team, lead) };
@@ -196,5 +209,5 @@
     }
   };
 
-  B3.manager = { cpu: cpu, load: load, hook: hook, done: done };
+  B3.manager = { cpu: cpu, load: load, hook: hook, done: done, past: past };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

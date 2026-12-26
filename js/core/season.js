@@ -134,6 +134,7 @@
       S.notes.subs += x.subs.length; S.notes.sat += x.sat.length;
     }
     const g = B3.game.sim({ away: A, home: H, type: 'regular', park: h.park, rng: B3.rng.create('season:' + S.seed + ':' + gm.id) });
+    for (const t of g.teams) S.notes.shortRest += t.called.length; // tired arms called in once the bullpen was empty (step 4e)
     B3.war.addGame(S, g);        // WAR's fielding and framing counts (step 2.3)
     B3.injury.roll(L, S, g, gm); // who got hurt (step 2.3; its own random numbers, so the game is unchanged)
     B3.staff.afterGame(L, S, g, day);

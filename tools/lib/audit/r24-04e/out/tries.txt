@@ -1,0 +1,57 @@
+                                                                 before x4                     a1 x4                     a2 x4                     a3 x4
+runs a team game                                                     4.395                     4.401                     4.369                     4.421
+HR a team game                                                       1.126                     1.135                     1.119                     1.145
+BB a team game                                                       3.313                     3.324                     3.320                     3.328
+K a team game                                                        8.530                     8.552                     8.601                     8.580
+H a team game                                                        7.964                     7.970                     7.952                     7.982
+PA a team game                                                      37.889                    37.872                    37.826                    37.890
+saves                                                                 1281                      1293                      1307                      1280
+holds                                                                 2073                      2066                      2109                      2065
+blown                                                                  768                       798                       792                       814
+starter innings                                                      5.292                     5.278                     5.260                     5.279
+starter pitches                                                     88.008                    87.757                    87.520                    87.777
+relievers a team game                                                2.901                     2.886                     2.899                     2.894
+injuries                                                               946                       958                       956                       957
+  pitchers                                                             455                       449                       452                       456
+most pitches                                                 163 (137-179)             120 (118-120)             119 (116-121)             118 (115-121)
+most walks                                                  16.750 (12-22)                  9 (8-10)              8.750 (8-11)                   8 (7-9)
+most runs                                                   19.750 (18-22)                12 (11-13)                12 (11-14)            11.500 (11-12)
+most pitches, reliever                                       163 (137-179)            79.500 (70-84)            76.750 (71-91)            69.750 (67-73)
+over 126 pitches                                               1.750 (1-3)                   0 (0-0)                   0 (0-0)                   0 (0-0)
+over 9 walks                                                   1.500 (1-3)               0.250 (0-1)               0.250 (0-1)                   0 (0-0)
+8+ walks                                                       5.250 (5-6)                   4 (2-5)               2.250 (1-3)               3.250 (0-5)
+12+ runs                                                           3 (2-6)               0.750 (0-1)               0.500 (0-1)               0.500 (0-1)
+9+ runs                                                         29 (20-35)            24.750 (17-35)            28.750 (19-37)            33.250 (28-39)
+relief outings over 30                                    2309 (2228-2378)          2480 (2406-2548)          2437 (2351-2620)          2453 (2346-2671)
+relief outings over 40                                       511 (475-526)             581 (558-599)             516 (499-533)             552 (472-641)
+relief outings over 50                                       139 (126-155)             148 (137-160)             121 (110-138)             141 (105-184)
+relief outings over 60                                      19.750 (18-23)            17.500 (10-23)             10.750 (6-15)                 13 (8-18)
+relief outings over 75                                         7.250 (6-9)                   1 (0-2)               0.500 (0-2)                   0 (0-0)
+relief outings over 90                                         4.500 (2-7)                   0 (0-0)               0.250 (0-1)                   0 (0-0)
+relief 9+ outs                                               184 (172-195)             180 (167-194)             159 (150-166)             170 (149-208)
+team games with 7+ pitchers                                 85.750 (78-94)            69.750 (64-78)                66 (52-73)            69.250 (66-74)
+team games with 8+ pitchers                                     14 (12-15)                 10 (6-15)              8.250 (5-12)                  9 (7-12)
+team games with 9+ pitchers                                    2.500 (2-3)               0.250 (0-1)                   0 (0-0)                   0 (0-0)
+team games with 10+ pitchers                                       0 (0-0)                   0 (0-0)                   0 (0-0)                   0 (0-0)
+team games, pen emptied                                      153 (137-166)            57.500 (37-69)            50.250 (33-68)            50.500 (43-58)
+  with a tired arm called                                                0                     1.750                         2                     2.500
+  tired arms called                                                      0                         2                     2.500                     2.750
+games started with 3 or fewer ready                                 32.250                    39.750                    20.750                        33
+games started with 4 or fewer ready                                    183                       190                       113                       166
+ready at the start                                                   6.798                     6.769                     6.665                     6.729
+bullpen starts                                                         137                       161                       163                       150
+short rest in the pen                                                5.500                     8.250                         6                     7.750
+out of position                                                        104                       125                    66.750                        87
+pitchers a club used                                                20.567                    20.417                    20.325                    20.350
+clubs, bench bat better than the DH by any            9.204 (6.222-11.370)       6.352 (3.370-8.407)       3.019 (1.963-4.074)       2.157 (1.333-2.778)
+clubs, bench bat better than the DH by 2+ runs        8.491 (5.111-11.185)       5.176 (3.222-7.889)       1.954 (1.593-2.481)       1.398 (1.222-1.815)
+clubs, bench bat better than the DH by 4+ runs         7.704 (3.593-9.815)           4.426 (3-6.222)       0.907 (0.296-1.481)       0.806 (0.259-1.259)
+clubs, bench bat better than the DH by 6+ runs         6.917 (2.148-9.037)       3.259 (1.333-4.815)       0.722 (0.111-1.481)       0.537 (0.222-1.222)
+clubs, bench bat better than the DH by 9+ runs         5.352 (1.407-7.037)       2.296 (0.667-3.259)       0.509 (0.074-0.889)       0.407 (0.185-0.926)
+clubs, bench bat better than the DH by 13+ runs        3.426 (1.296-5.185)       1.657 (0.407-2.852)       0.472 (0.074-0.889)       0.361 (0.111-0.926)
+job moves                                                               69                        86                    94.500                    96.750
+  at DH                                                                  0                    11.500                        21                    22.500
+moves: option*                                                        1310                      1274                       715                      1107
+moves: option                                                          589                       584                       693                       643
+moves: recall                                                          772                       768                       870                       820
+moves: sign                                                             24                    19.750                    14.750                    16.750

@@ -394,6 +394,7 @@ module.exports = function (t) {
     assert.ok(hook() > 0.5 && hook() > 5 * third, 'a fourth time through: ' + hook() + ' against ' + third);
     live.seen['AWY-CF'] = 0; live.runs = 0;
     // Relievers: by role. A setup man pitches one inning: out when a new inning starts after his 3 outs.
+    g.inning = 8; // R2.4 step 4e: in the 1st inning seven arms are too few for the eight to come, so a reliever would stay
     team.pitcher = 'HOM-SU1'; team.used.push('HOM-SU1'); team.bullpen.splice(team.bullpen.indexOf('HOM-SU1'), 1);
     team.live['HOM-SU1'] = { pitches: 14, outs: 3, runs: 0, bf: 4, seen: {} };
     assert.ok(cpu.change(d(), g), 'a setup man after his inning');
@@ -405,6 +406,46 @@ module.exports = function (t) {
     // The count: never during a plate appearance.
     live.pitches = 200; team.pitcher = 'HOM-SP'; g.balls = 1;
     assert.strictEqual(cpu.change(d(), g), null, 'not in the middle of a plate appearance');
+  });
+
+  t.test('a bullpen running low lasts, then tired arms (R2.4 step 4e): a reliever stays past the inning when few are left; past the limit the least tired comes in, only with the bullpen empty; your own call stands', () => {
+    const { check, limitCheck } = require('../lib/gamecheck');
+    const { B3, g } = setup(), cpu = B3.manager.cpu, P = B3.tune.CPU.pull, team = g.teams[1];
+    team.pitcher = 'HOM-SU1'; team.used.push('HOM-SU1'); team.bullpen.splice(team.bullpen.indexOf('HOM-SU1'), 1);
+    const st = team.inp['HOM-SU1'].pit.stamina, live = team.live['HOM-SU1'] = { pitches: Math.round(0.5 * st), outs: 3, runs: 0, bf: 4, seen: {} };
+    const d = () => Object.assign({ kind: 'change', side: 1, pitcher: team.pitcher, bullpen: team.bullpen.slice() }, team.bullpen.length || !team.resting.length ? {} : { resting: team.resting.slice() });
+    g.inning = 8;
+    assert.ok(cpu.change(d(), g), 'a full bullpen: out after the inning');
+    const pen = team.bullpen.splice(1);
+    assert.strictEqual(cpu.change(d(), g), null, 'one arm left: stays');
+    live.pitches = Math.ceil(P.low.load * st);
+    assert.ok(cpu.change(d(), g), 'but not past ' + P.low.load + ' x Stamina');
+    team.bullpen.length = 0; live.pitches = 3 * st;
+    assert.strictEqual(cpu.change(d(), g), null, 'nobody at all left: finishes');
+    team.resting.push(pen[1], pen[0]);
+    assert.strictEqual(cpu.change(d(), g).pitcher, pen[1], 'the first of the resting arms');
+    live.pitches = Math.floor(P.last.load * st) - 1;
+    assert.strictEqual(cpu.change(d(), g), null, 'but not before the limit');
+    // Whole games with two rested arms and three tired ones: the log checks hold, tired arms come in, only once the bullpen is empty.
+    let called = 0, asked = 0;
+    const short = (n) => { const t = ratedPair(B3.rng.create('4e:' + n)); for (const s of [t.away, t.home]) { s.resting = s.bullpen.slice(2, 5); s.bullpen = s.bullpen.slice(0, 2); } return Object.assign(t, { type: 'regular', rng: B3.rng.create('4e game:' + n) }); };
+    for (let n = 0; n < 40; n++) {
+      const x = B3.game.sim(short(n));
+      assert.deepStrictEqual(check(x, B3).problems.concat(limitCheck(x, B3)), [], 'game ' + n);
+      called += x.teams[0].called.length + x.teams[1].called.length;
+    }
+    assert.ok(called > 10, 'tired arms called: ' + called);
+    // Your own calls: never changing means nobody is changed, and a tired arm is a legal answer only once the bullpen is empty.
+    const mine = B3.game.create(short(0));
+    B3.game.play(mine, [null, { change: (q) => { if (q.resting) asked++; return null; } }]);
+    assert.strictEqual(mine.teams[1].used.length, 1, 'your pitcher stays');
+    assert.strictEqual(asked, 0, 'no tired arms offered while the bullpen has someone');
+    const y = B3.game.create(short(1)), h = y.teams[1], r0 = h.resting[0];
+    assert.throws(() => B3.game.answer(y, { pitcher: r0 }), /not an available reliever/);
+    for (let k = 0; k < 2; k++) { B3.game.answer(y, { pitcher: h.bullpen[0] }); while (y.pending.kind !== 'change' || y.pending.side !== 1) B3.game.answer(y, B3.manager.cpu[y.pending.kind](y.pending, y)); }
+    assert.strictEqual(y.pending.resting.join(), h.resting.join(), 'offered once it is empty');
+    B3.game.answer(y, { pitcher: h.resting[1] });
+    assert.ok(h.pitcher === h.called[0] && h.resting.length === 2, 'your pick comes in');
   });
 
   t.test('the cruising leash (Session 67, the owner\'s choice): fewer runs than the league\'s rate keep a starter longer, more pull him sooner; a veteran\'s longer leash is longer still', () => {

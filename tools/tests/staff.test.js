@@ -173,6 +173,22 @@ module.exports = function (reg) {
     assert.strictEqual(JSON.stringify(S), before);
   });
 
+  t('staff: the resting arms (R2.4 step 4e): the tired who may still pitch, the least tired first; a tired arm called in rests a day more; the shuttle saves its trips', () => {
+    const S = B3.season.create(L), day = 20, tid = L.teams[2].id, o = S.org[tid], [a, b, c, d] = o.pen;
+    S.day = day;
+    S.use[a] = [[day - 1, 40]]; S.use[b] = [[day - 1, 25]]; S.use[c] = [[day - 2, 10], [day - 1, 10]]; S.use[d] = [[day - 1, 10]];
+    const gt = B3.staff.gameTeam(L, S, tid, day);
+    assert.strictEqual(gt.resting.join(), [b, a].join(), 'the third day in a row never');
+    assert.ok(gt.bullpen.indexOf(d) >= 0 && gt.bullpen.indexOf(b) < 0);
+    const live = {}; live[gt.pitcher] = { pitches: 80 }; live[b] = { pitches: 25 }; live[d] = { pitches: 25 };
+    B3.staff.afterGame(L, S, { teams: [{ id: tid, used: [gt.pitcher, d, b], called: [b], live: live, lineup: gt.lineup.map((x) => x.id) }] }, day);
+    assert.ok(B3.staff.readyDay(S, d) === day + 2 && B3.staff.readyDay(S, b) === day + 3, 'a day more for the tired arm');
+    // One worn arm in a rested bullpen: no trip. Several: up to MOVES.short.shuttles trips that morning.
+    const trips = (n) => { const T = B3.season.create(L), q = T.org[tid]; T.day = day; q.pen.slice(3, 3 + n).forEach((id) => { T.use[id] = [[day - 1, 60]]; }); B3.staff.startDay(L, T, day); return T.moves.filter((m) => m.team === tid && m.shuttle && m.kind === 'option').length; };
+    assert.strictEqual(trips(1), 0, 'enough arms: the trip is saved');
+    assert.ok(trips(4) >= 1, 'short of arms: trips');
+  });
+
   t('staff: the weekly job check leaves no bench player 8+ points better at a regular\'s position', () => {
     const L3 = B3.league.create('staff-job'), S = B3.season.create(L3);
     B3.staff.startDay(L3, S, 0);
@@ -180,8 +196,11 @@ module.exports = function (reg) {
     for (const tm of L3.teams) {
       const o = S.org[tm.id];
       for (const pos in o.reg) {
-        if (pos === 'DH') continue;
         const P = (id) => B3.staff.player(L3, id), r = o.reg[pos], cr = B3.staff.moveCost(P(r), pos);
+        if (pos === 'DH') { // step 4e: the DH's job is open too, by hitting value (a backup shortstop or center fielder may be kept back)
+          for (const b of o.bench) if (!S.inj[b] && ['C', '1B', 'LF', 'RF', 'DH'].indexOf(P(b).pos) >= 0) assert.ok(B3.staff.hitValue(L3, P(b)) < B3.staff.hitValue(L3, P(r)) + B3.staff.MOVES.dh, tm.id + ' DH: ' + b + ' should bat');
+          continue;
+        }
         const vr = B3.staff.overallAt(L3, P(r), pos, cr);
         for (const b of o.bench) {
           const cb = B3.staff.moveCost(P(b), pos);

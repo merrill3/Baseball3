@@ -1394,7 +1394,13 @@
       relieverRuns: 3,
       oneInning: ['CL', 'SU'], // roles that pitch one inning: out when a new inning starts after 3 outs
       middleOuts: 6,       // a middle reliever goes at most this many outs,
-      middleRest: 12       // and doesn't start another inning (after 3 outs) within this many pitches of his Stamina's
+      middleRest: 12,      // and doesn't start another inning (after 3 outs) within this many pitches of his Stamina's
+      // R2.4 step 4e (Claude's defaults; state.md 519). A bullpen running low (no more arms left than innings after this one, at least
+      // one): a reliever stays past his role's inning, to low.load x his Stamina's pitches or low.runs runs.
+      low: { load: 1.35, runs: 5 },
+      // The limit: nobody goes on past last.load x his Stamina's pitches (a reliever, nor past last.pitches) while an arm is left, a
+      // tired one too once the bullpen is empty; a tired arm called in comes out at last.called x his.
+      last: { load: 1.5, pitches: 90, called: 1 }
     }
   };
 

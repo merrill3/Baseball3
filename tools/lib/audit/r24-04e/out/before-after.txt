@@ -1,0 +1,64 @@
+                                                                 before x4                  after x4
+runs a team game                                                     4.395                     4.369
+HR a team game                                                       1.126                     1.119
+BB a team game                                                       3.313                     3.320
+K a team game                                                        8.530                     8.601
+H a team game                                                        7.964                     7.952
+PA a team game                                                      37.889                    37.826
+saves                                                                 1281                      1307
+holds                                                                 2073                      2109
+blown                                                                  768                       792
+starter innings                                                      5.292                     5.260
+starter pitches                                                     88.008                    87.520
+relievers a team game                                                2.901                     2.899
+injuries                                                               946                       956
+  pitchers                                                             455                       452
+most pitches                                                 163 (137-179)             119 (116-121)
+most walks                                                  16.750 (12-22)              8.750 (8-11)
+most runs                                                   19.750 (18-22)                12 (11-14)
+most pitches, reliever                                       163 (137-179)            76.750 (71-91)
+over 126 pitches                                               1.750 (1-3)                   0 (0-0)
+over 9 walks                                                   1.500 (1-3)               0.250 (0-1)
+8+ walks                                                       5.250 (5-6)               2.250 (1-3)
+12+ runs                                                           3 (2-6)               0.500 (0-1)
+9+ runs                                                         29 (20-35)            28.750 (19-37)
+relief outings over 30                                    2309 (2228-2378)          2437 (2351-2620)
+relief outings over 40                                       511 (475-526)             516 (499-533)
+relief outings over 50                                       139 (126-155)             121 (110-138)
+relief outings over 60                                      19.750 (18-23)             10.750 (6-15)
+relief outings over 75                                         7.250 (6-9)               0.500 (0-2)
+relief outings over 90                                         4.500 (2-7)               0.250 (0-1)
+relief 9+ outs                                               184 (172-195)             159 (150-166)
+team games with 7+ pitchers                                 85.750 (78-94)                66 (52-73)
+team games with 8+ pitchers                                     14 (12-15)              8.250 (5-12)
+team games with 9+ pitchers                                    2.500 (2-3)                   0 (0-0)
+team games with 10+ pitchers                                       0 (0-0)                   0 (0-0)
+team games, pen emptied                                      153 (137-166)            50.250 (33-68)
+  with a tired arm called                                                0                         2
+  tired arms called                                                      0                     2.500
+games started with 3 or fewer ready                                 32.250                    20.750
+games started with 4 or fewer ready                                    183                       113
+ready at the start                                                   6.798                     6.665
+bullpen starts                                                         137                       163
+short rest in the pen                                                5.500                         6
+out of position                                                        104                    66.750
+pitchers a club used                                                20.567                    20.325
+clubs, bench bat better than the DH by any            9.204 (6.222-11.370)       3.019 (1.963-4.074)
+clubs, bench bat better than the DH by 2+ runs        8.491 (5.111-11.185)       1.954 (1.593-2.481)
+clubs, bench bat better than the DH by 4+ runs         7.704 (3.593-9.815)       0.907 (0.296-1.481)
+clubs, bench bat better than the DH by 6+ runs         6.917 (2.148-9.037)       0.722 (0.111-1.481)
+clubs, bench bat better than the DH by 9+ runs         5.352 (1.407-7.037)       0.509 (0.074-0.889)
+clubs, bench bat better than the DH by 13+ runs        3.426 (1.296-5.185)       0.472 (0.074-0.889)
+job moves                                                               69                    94.500
+  at DH                                                                  0                        21
+moves: option*                                                        1310                       715
+moves: option                                                          589                       693
+moves: recall                                                          772                       870
+moves: sign                                                             24                    14.750
+501 r -0.6%  HR -1.9%  BB 0.7%  K 0.6% SV 1266,1297
+502 r -1.4%  HR -2.2%  BB -0.6%  K 0.5% SV 1272,1286
+503 r -1.5%  HR -1.3%  BB -0.1%  K 0.5% SV 1286,1320
+504 r 1.2%  HR 3.1%  BB 0.9%  K 1.8% SV 1300,1323
+503 P BB R outs 98 11 2 13 start? true pen 6 used 4 resting 3 inn 9 em 0
+503 P BB R outs 77 3 12 7 start? true pen 5 used 3 resting 4 inn 9 em 0
+504 P BB R outs 90 5 14 10 start? true pen 5 used 5 resting 2 inn 9 em 0

@@ -14,10 +14,11 @@
 // a season's sim under 1 minute (the owner's cap, Session 31). From step 2.3 (Session 39): every day's rosters (at most 13
 // hitters and 13 pitchers on hand, the organization 40), nobody plays while hurt, no reliever 3 days in a row and section
 // 8's rest after long outings (short rest only in the noted emergencies), starters on 4 days' rest (short only in the noted
-// emergencies), the injured lists' least days, MLB's option clock, WAR's totals (570 / 430 wins a 2,430 games).
+// emergencies), nobody past the pitching limit while an arm is left (R2.4 step 4e), the injured lists' least days, MLB's option clock, WAR's totals (570 / 430 wins a 2,430 games).
 'use strict';
 const fs = require('fs');
 const { loadCore } = require('./lib/load');
+const { limitCheck } = require('./lib/gamecheck');
 
 function args() {
   const a = process.argv.slice(2);
@@ -45,6 +46,7 @@ function main() {
   const games = [], startDay = B3.staff.startDay, afterGame = B3.staff.afterGame;
   B3.staff.afterGame = function (L0, S0, g, day) {
     for (const side of g.teams) games.push({ day: day, team: side.id, lineup: side.lineup.slice(), used: side.used.map((id) => [id, side.live[id].pitches]) });
+    for (const p of limitCheck(g, B3)) bad('day ' + day + ': ' + p); // step 4e: nobody past the limit while an arm is left
     return afterGame(L0, S0, g, day);
   };
   B3.staff.startDay = function (L0, S0, day) {

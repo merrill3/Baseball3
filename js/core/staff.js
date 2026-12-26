@@ -6,7 +6,8 @@
 //                                         (pitchers' recent outings), S.start (each starter's last start), S.debt (regulars'
 //                                         rest owed)
 //   B3.staff.gameTeam(L, S, teamId, day)  the team as B3.game.create takes it for that day's game (B3.game's input plus roles:
-//                                         the day's bullpen roles, and info: { sat, subs, spot, shortRest, outOfPos, sore } for the checks)
+//                                         the day's bullpen roles, resting: the tired arms for an empty
+//                                         bullpen, and info: { sat, subs, spot, shortRest, outOfPos, sore } for the checks)
 //   B3.staff.startDay(L, S, day)          the morning's roster moves (step 2.3 task 4): the injured to the injured list and a
 //                                         reserve up for each, the healed back and their fill-ins down, the weekly check for
 //                                         clearly better reserves, the depth chart re-set by ability; logged in S.moves
@@ -69,14 +70,15 @@
 //   better than an active player he can replace (a hitter who can play that man's position; a starter for the fifth starter;
 //   a reliever for a reliever) comes up and that one goes down. After any move the depth chart is re-set: hitters keep their
 //   spots (Session 39) and an open spot goes to the best man there; on the weekly check a bench player MOVES.job points
-//   better at a regular's position takes the job (step 3.3); the open spots: the regular at each position by his overall there (the hardest spots first, the position-move costs counted), the best bat
+//   better at a regular's position takes the job (step 3.3), a bat MOVES.dh runs a season better the DH's (R2.4 step 4e); the open spots: the regular at each position by his overall there (the hardest spots first, the position-move costs counted), the best bat
 //   left the designated hitter, the bench the rest; the rotation the five best starters by their overall as starters (ace
 //   first; the next turn stays with the same man if he is still in it), the bullpen by its overall as relievers (the long
 //   man last), so the closer and setup men are the best relievers.
 // - The bullpen shuttle (the owner's choice, Session 39, after the first measurements: MLB teams spread relief innings over
 //   20+ relievers by sending tired arms down for fresh ones): each morning a worn-down middle reliever or long man (he can't
 //   pitch today by section 8's rest) goes down for the best rested reserve reliever (a reserve starter as a long man when no
-//   reserve reliever is rested), at most MOVES.shuttles a team a day; the closer and the setup men stay. The rotation keeps
+//   reserve reliever is rested), at most MOVES.shuttles a team a day; from R2.4 step 4e only with fewer than
+//   MOVES.short.enough relievers ready, and up to MOVES.short.shuttles with fewer than MOVES.short.ready; the closer and the setup men stay. The rotation keeps
 //   its healthy starters (an open spot to the best other starter on hand), so a starter up as a long man stays in the
 //   bullpen. MLB's option clock for every optioned player: he stays down 15 days (a
 //   pitcher) or 10 (a hitter) unless he comes up to replace an injured player.
@@ -102,6 +104,7 @@
     keep: 4,                          // days of outings kept (enough for the longest rest)
     starter: 5,                       // days from one start to the next at least (4 days' rest)
     minPen: 3,                        // rested relievers a game at least, else the soonest-ready join
+    called: 1,                        // days off more for a tired arm called in once the bullpen was empty (R2.4 step 4e)
     fresh: 3,                         // days of pitches that rank the middle relievers (the most rested first)
     share: { C: 0.78, any: 0.955 },   // a regular's share of his team's games started, by position
     old: { age: 34, less: 0.03 },     // older regulars rest more
@@ -112,7 +115,7 @@
   // Roster moves: the weekly check, its margin, catchers kept; the shuttle (a worn-down reliever down, a rested one up: worn
   // when he can't pitch for `worn` days from today), at most `shuttles` a team a day; MLB's option clock (an optioned
   // player stays down 15 days if a pitcher, 10 a hitter, unless he comes up for an injured player).
-  const MOVES = { every: 7, margin: 4, catchers: 2, worn: 1, shuttles: 1, clock: { pit: 15, hit: 10 }, keepTop: 3, job: 8,
+  const MOVES = { every: 7, margin: 4, catchers: 2, worn: 1, shuttles: 1, clock: { pit: 15, hit: 10 }, keepTop: 3, job: 8, dh: 4, short: { ready: 5, shuttles: 3, enough: 6 },
     sign: { min: 13, age: [27, 33], spare: 15 } }; // emergency signings (Session 44; see the header)
   const INF = ['SS', '2B', '3B', '1B'];
   const OF = ['LF', 'CF', 'RF'];
@@ -221,7 +224,7 @@
     for (const o of u) {
       let need = 0;
       for (const r of REST.pen) if (o[1] > r[0]) { need = r[1]; break; }
-      d = Math.max(d, o[0] + need + 1);
+      d = Math.max(d, o[0] + need + (o[2] || 0) + 1);
     }
     return d;
   }
@@ -412,7 +415,11 @@
       pen = pen.map((id) => (roles[id] === R ? list[m++] : id));
     }
     for (const id of pen) players[id] = P(id);
-    return { id: t.id, code: t.id, name: t.full, players: players, lineup: lineup, pitcher: sp, bullpen: pen, roles: roles, info: info };
+    // The resting arms, the least tired first (R2.4 step 4e): they come in only once the bullpen is empty, never for a third day in a row.
+    const resting = penAll.filter((id) => pen.indexOf(id) < 0 && !third(S, id, day))
+      .sort((a, b) => readyDay(S, a) - readyDay(S, b) || recent(a) - recent(b) || (a < b ? -1 : 1));
+    for (const id of resting) { players[id] = P(id); roles[id] = 'MR'; }
+    return { id: t.id, code: t.id, name: t.full, players: players, lineup: lineup, pitcher: sp, bullpen: pen, resting: resting, roles: roles, info: info };
   }
 
   // ---- Roster moves (each morning) ----
@@ -590,12 +597,18 @@
       // The bullpen shuttle (the owner's choice, Session 39): a worn-down middle reliever or long man (he can't pitch for the
       // next MOVES.worn days) goes down and the best rested reserve reliever off the option clock comes up; the closer and the
       // setup men (the bullpen's best MOVES.keepTop) stay.
-      let shuttles = mine.roster ? MOVES.shuttles : 0; // your roster moves: no optional moves (owner's choice, Session 50)
+      // With fewer than MOVES.short.ready arms ready (R2.4 step 4e), up to MOVES.short.shuttles go that day, until there are enough, and an
+      // arm who has pitched two days in a row counts as worn too. The option clock and the top three hold as ever.
+      let shuttles = mine.roster ? Infinity : 0; // your roster moves: no optional moves (owner's choice, Session 50)
+      const pens = o.active.filter((id) => isP(L, id) && o.rot.indexOf(id) < 0 && o.il.indexOf(id) < 0 && !S.inj[id]);
+      let rested = pens.filter((id) => ready(S, id, day)).length;
+      const thin = rested < MOVES.short.ready;
+      if (rested >= MOVES.short.enough) shuttles = Infinity; // enough arms today: the reserves' trips are saved for a day that needs them
       const top = o.pen.filter((id) => o.il.indexOf(id) < 0).slice(0, MOVES.keepTop);
       const worn = o.active.filter((id) => isP(L, id) && o.rot.indexOf(id) < 0 && o.il.indexOf(id) < 0 && top.indexOf(id) < 0 && !S.inj[id] &&
-        readyDay(S, id) > day + MOVES.worn - 1).sort((a, b) => readyDay(S, b) - readyDay(S, a) || (a < b ? -1 : 1));
+        (readyDay(S, id) > day + MOVES.worn - 1 || (thin && third(S, id, day)))).sort((a, b) => readyDay(S, b) - readyDay(S, a) || (a < b ? -1 : 1));
       for (const w of worn) {
-        if (shuttles >= MOVES.shuttles) break;
+        if (shuttles >= (rested < MOVES.short.ready ? MOVES.short.shuttles : MOVES.shuttles)) break;
         const fresh = (sp) => o.reserves.filter((id) => isP(L, id) && isSP(L, id) === sp && !S.inj[id] && clockOk(L, o, id, day) && ready(S, id, day))
           .sort((a, b) => value(L, b, 'RP') - value(L, a, 'RP') || (a < b ? -1 : 1))[0];
         const up = fresh(false) || fresh(true); // a reserve starter as a long man when no reserve reliever is rested
@@ -605,7 +618,7 @@
         if (o.fill[w]) { o.fill[up] = o.fill[w]; delete o.fill[w]; }
         log(S, day, t.id, 'option', w, { shuttle: true });
         log(S, day, t.id, 'recall', up, { shuttle: true });
-        shuttles++; changed = true;
+        shuttles++; rested++; changed = true;
       }
       // Every MOVES.every days: a clearly better reserve comes up for an active player he can replace.
       if (day % MOVES.every === 0 && !mine.roster) {
@@ -649,24 +662,27 @@
     }
   }
 
-  // The weekly job check (see startDay): each position but DH, the hardest first; the regular goes to the bench. Up to three
+  // The weekly job check (see startDay): each position, the hardest first; the regular goes to the bench. The designated hitter's job
+  // (R2.4 step 4e; before it was skipped, so the first to get it kept it) goes by hitting value, to a bat MOVES.dh runs a season better
+  // whose leaving keeps the bench's backup shortstop and center fielder (a catcher at DH can still go behind the plate: gameTeam). Up to three
   // passes, since a regular who loses his job may be the better man at another position.
   function jobCheck(L, S, tid, o, day) {
     let n = 0;
     for (let pass = 0; pass < 3; pass++) { const n0 = n; // a regular who loses his job may be the better man elsewhere
     for (const pos of FILL) {
-      if (pos === 'DH') continue;
-      const r = o.reg[pos];
+      const r = o.reg[pos], dh = pos === 'DH', margin = dh ? MOVES.dh : MOVES.job;
       if (!r || o.il.indexOf(r) >= 0) continue;
-      const cr = moveCost(player(L, r), pos), vr = cr === null ? -Infinity : overallAt(L, player(L, r), pos, cr);
+      const cr = moveCost(player(L, r), pos), vr = cr === null ? -Infinity : dh ? hitValue(L, player(L, r)) : overallAt(L, player(L, r), pos, cr);
       let best = null;
       const regs = Object.keys(o.reg).map((k) => o.reg[k]);
+      const spare = dh ? onHand(o).filter((b) => !isP(L, b) && regs.indexOf(b) < 0 && !S.inj[b]) : null;
       for (const b of onHand(o)) { // the bench as it stands this morning (a call-up joins it before depth runs)
         if (isP(L, b) || regs.indexOf(b) >= 0 || S.inj[b]) continue;
         const pb = player(L, b), cb = moveCost(pb, pos);
         if (cb === null) continue;
-        const vb = overallAt(L, pb, pos, cb);
-        if (vb >= vr + MOVES.job && (!best || vb > best.v || (vb === best.v && b < best.id))) best = { id: b, v: vb };
+        if (dh && player(L, b).pos !== 'C' && covers(L, spare.filter((x) => x !== b).concat(r)) < covers(L, spare)) continue;
+        const vb = dh ? hitValue(L, pb) : overallAt(L, pb, pos, cb);
+        if (vb >= vr + margin && (!best || vb > best.v || (vb === best.v && b < best.id))) best = { id: b, v: vb };
       }
       if (!best) continue;
       o.reg[pos] = best.id;
@@ -965,7 +981,7 @@
       const o = S.org[side.id];
       for (const id of side.used) {
         const u = S.use[id] = (S.use[id] || []).filter((x) => x[0] > day - REST.keep);
-        u.push([day, side.live[id].pitches]);
+        u.push(side.called.indexOf(id) >= 0 ? [day, side.live[id].pitches, REST.called] : [day, side.live[id].pitches]);
       }
       const sp = side.used[0], k = o.rot.indexOf(sp);
       S.start[sp] = day;

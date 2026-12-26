@@ -16900,3 +16900,82 @@ Twenty lines: `out/real-or-fake.md`. The key: `out/real-or-fake-key.md`; don't o
 - The first row is close to what good pitchers do; no hole.
 **Claude's defaults for the reaction** (`docs/gameplay/decisions.md`): one rule for every habit, not a list of special cases; it starts only past MLB's range, grows with the distance, takes time to be noticed, fades when the habit stops, and is always a real baseball move that costs the other side something, never a hidden penalty.
 **Where:** pitches, places and takes in 10b; runners who always go in a step of their own, 10d; clubs, trades and rosters with the computer clubs after R.
+
+## 519. No pitcher is left in to walk 20 any more, and a DH can lose the job; the totals hold, but thin bullpens are only partly mended (Dec 26, 2026)
+*A cloud session on `claude/r24-04e-1`. Ships in `js/`; `pitch.js` and `ball.js` untouched. Spent seasons 501 to 504, before and after, the same leagues and schedule. Tools and tables: `tools/lib/audit/r24-04e/`; my guesses before playing: `expect.md`.*
+
+**Verdict: every gate holds on the mean of four seasons.** The closest is strikeouts, +.8 % against 1 %.
+
+| A season | Before | After | MLB 2024-26 | Gate |
+|---|---|---|---|---|
+| Most pitches by anyone | 163 (worst 179) | 119 (121) | 118 to 126 | 126: holds |
+| Most walks by one pitcher | 16.8 (22) | 8.8 (11) | 7 or 8 | over 9 at most once: holds (once in four seasons) |
+| Most runs by one pitcher | 19.8 (22) | 12 (14) | | |
+| Relief outings over 50; 60 | 139; 20 | 121; 11 | 326-458; 164-286 | |
+| over 75; 90 | 7.3; 4.5 | .5; .3 | 59-120; 17-29 | no more than MLB: holds |
+| Seven or more pitchers used, team games | 86 | 66 | 185-210 | |
+| Bullpen emptied, team games | 153 | 50 | | |
+| Started with 4 or fewer relievers ready | 183 | 113 | | |
+| Clubs with a better bench bat than the DH, of 30 | 9.2 | 3.0 (most 4.1) | | 5: holds |
+| Runs a team game | 4.395 | 4.369 (-.6 %) | | 1 %: holds |
+| Homers; walks; strikeouts | 1.126; 3.313; 8.530 | -.6 %; +.2 %; +.8 % | | 1 %: holds |
+| Saves; starter innings; relievers a team game | 1,281; 5.29; 2.90 | 1,307; 5.26; 2.90 | | as before: holds |
+| Injuries | 946 | 956 (+1 %) | | 5 %: holds |
+
+*The DH line is each club, each week of the season. 518's "15 of 30" was opening day only.*
+
+**Single seasons swing more than 1 %** (runs -1.5 to +1.2 %, homers -2.2 to +3.1 %): each is replayed with other luck. Strikeouts rose in all four (.5 to 1.8 %), so part of that may be real.
+
+## What was built
+1. **A bullpen running low lasts.** When no more arms are left than innings after this one, a reliever stays to 1.35 times Stamina's pitches or 5 runs. *This did most of the work.*
+2. **A limit for everybody** while an arm is left: 1.5 times Stamina's pitches, and 90 for a reliever. Once the bullpen is empty, the least tired resting arm comes in, never for a third day in a row, and rests a day more afterward. *It is seldom needed: 2.5 tired arms a season.*
+3. **The shuttle saves its trips.** On thin days every reserve pitcher was still on the 15-day option clock (0 of about 4 could come up), because trips were spent on days with plenty of arms. Now a trip needs fewer than 6 relievers ready; with fewer than 5, up to three go.
+4. **The DH joins the weekly job check** by `hitValue`: a bench bat worth 4 runs a season more takes the job.
+
+**Your own calls stand:** your pitcher stays until you change them; tired arms are offered to you only once your bullpen is empty; your lineup and roster moves are left alone. *A whole season of your club is still played by the computer's in-game manager, as before, so the limit applies there.*
+
+## What failed or fell short of my guesses
+- **Thin bullpens are only partly mended:** 113 starts with 4 or fewer ready; I guessed 60. The rest needs more arms or other roles: the bullpen pass after R.
+- **Long relief went the wrong way:** 121 outings over 50 pitches, MLB 326 or more. I guessed 180. Also that pass.
+- **Shuttle trips fell from 1,310 to 715 a season.** The shuttle is the owner's choice; when it runs was a default. Clubs still use as many pitchers (20.3; before 20.6; MLB 33).
+- **Starts by a reliever rose from 137 to 163.** Nearly all of it is season 501 (152 to 246); the others are 135 to 143, 157 to 143 and 104 to 121. I think it is which starters got hurt, but I didn't prove it.
+- **The one line over 9 walks** is a starter: 98 pitches, 11 walks, 2 runs, 6 relievers behind them. The starter's hook doesn't look at walks.
+
+## My defaults
+- Every number above (1.35, 5 runs, 1.5, 90, a day more, 6, 5, three trips, 4 runs). I tried three settings (`out/tries.txt`) and kept the middle one. The third (trips below 7 ready, DH margin 3) met the gates too, but left 166 thin starts.
+- A tired arm pitches as well as a fresh one that day, comes out at Stamina's pitches, and pays afterward in rest and, as anyone on short rest, in injury risk. **DESIGN's rule that heavy relief work must cost something** is touched only that far.
+- A backup catcher may take the DH spot (they still go behind the plate when needed). A backup shortstop or center fielder doesn't, if nobody else on the bench covers the position.
+- Resting starters are never called in.
+
+## Tests
+| Check | Result |
+|---|---|
+| `test.js --jobs=4` | all 368 pass |
+| `gametest.js 1000 7` | all checks pass, **new checksum `b3f4719b`** (before `cb7eac9a`) |
+| `seasontest.js`, and with `--mine` | pass; 73.6 s alone (cap 90) |
+| Boot check | pass, both sizes |
+
+*The season test first failed on time alone (93 s) with three other jobs beside it. The old code took 62 s alone, but timed ball for ball, three runs each, the two are level.*
+**New checks:** `limitCheck` (`tools/lib/gamecheck.js`): nobody past the limit while an arm is left, no tired arm while the bullpen has anyone; it runs in `gametest.js` and in every game of `seasontest.js`. One new manager test, one new staff test. **Old test changed:** the weekly job check's test skipped the DH; now it reads it. **Another moved:** the hook's test sent a setup man out after one inning, in the 1st inning. Seven arms for eight innings now count as few, so they stay; I set that part in the 8th, its checks unchanged. No test was loosened.
+
+## Not verified
+- Unplayed seasons, and whole curves (contact isn't touched).
+- Whether strikeouts' +.8 % is luck or fresher relievers.
+- MLB's numbers are the brief's; I didn't count them again.
+
+**Next prompt:** *Check 519 on `claude/r24-04e-1` and merge it into the work branch; then 4b25 as `map.md` says.*
+
+### 519a. The architect on 519: accepted and merged (Dec 26, 2026)
+1. **Checked myself:** the code read line by line; `test.js` (368) and `gametest 1000 7` (`b3f4719b`) pass on the merged result; **replayed on two seasons it hadn't used,** 511 and 528 (the review's 306-pitch game):
+
+| Mean of 511 and 528 | Before | After |
+|---|---|---|
+| Most pitches; walks; runs by one pitcher, the worst | 306; 40; 50 | 125; 10; 12 |
+| Bullpen emptied, team games | 164 | 47 |
+| Clubs with a better bench bat than the DH | 11.1 | 3.1 |
+| Runs; homers; walks; strikeouts a team game | 4.419; 1.165; 3.201; 8.596 | 4.418; 1.155; 3.221; 8.621 |
+
+2. **Strikeouts' +.8 % was mostly luck:** +.3 % here.
+3. **Starts by a reliever** follow hurt starters: they sit with a few clubs (Philadelphia 23, Chicago 22) and rise where pitchers miss more days (528: 131 to 161; 511: 134 to 132). Not the shuttle, as far as this shows.
+4. **The shuttle's new timing stands** (a default, not the owner's choice of having one). Thin bullpens and long relief go to the bullpen pass after R, with the starter's hook, which doesn't look at walks.
+5. **4b24 works on the `js/` before this;** its port starts from here. It changes no contact, so nothing there needs reading again.
