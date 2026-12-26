@@ -17023,11 +17023,33 @@ Twenty lines: `out/real-or-fake.md`. The key: `out/real-or-fake-key.md`; don't o
 
 *Today is this commit's `js/`: 14 over 4 x here, where 517a read 13 before its last mend.* No curve is worse by more than .6 x (changeups' exit speed). **Misses:** not one of 86,865 kept swings changed between a miss and a touch, so misses by type stand.
 
+## How close the close gates are (added after judging, on the architect's ask; nothing refitted)
+*Seven `m1` seasons (104-106, 341-344), `closegates.py`. "Out" is how often the mean of four fresh seasons would miss its gate, with the doubt in our own mean counted in.*
+
+| | Gate | Mean (error) | One season's spread | **Out** |
+|---|---|---|---|---|
+| Level fouls | 1.4 at most | +1.43 (.03) | .09 | **70 %** |
+| Triples | .1513 at most | .1500 (.003) | .008 | **40 %** |
+| Saved misses put in play | 70 % at least | 72.4 (1.1) | 3.0 | **10 %** |
+| Exit speed, bat speed held | +.1 at most | -.01 (.03) | .08 | **1 %** |
+| Best fifth's strikeouts | 15.0 % at most | 15.9 (.2) | .5 | **100 %** |
+
+So **level fouls are most likely truly a touch over**, not unlucky; triples are a coin toss that leans in. The other gates are out 1 % of the time or less.
+
+**The best fifth against the worst, balls in play for 100 swings** (best less worst; errors from season to season):
+
+| | MLB | Today | `m1` | **Won** |
+|---|---|---|---|---|
+| Under two strikes | +12.3 (.6) | +10.1 (.3) | +11.6 (.2) | **1.5 of 2.2 (67 %)** |
+| Two strikes | +12.0 (.4) | +8.6 (.2) | +10.0 (.2) | **1.3 of 3.3 (40 %)** |
+
+What is left under two strikes is fouls: the best foul 6.1 more than the worst, MLB's 4.4. At two strikes fouls match (4.8 both) and **what is left is misses: 14.8 fewer, MLB's 16.8.** The edge can't reach that; it belongs with the hitters' own misses (step 12).
+
 ## What was found
 1. **The recorder.** With a launch angle on glanced fouls, our level fouls rise by +1.08 as Contact improves, MLB's by +1.02. So 517d's gap was only in the steep fouls. In 100 swings: level 16.7 (MLB 19.1), over 50 degrees 14.2 (8.3), under -20 8.5 (6.0). *MLB has 4.6 more with no angle.*
 2. **The edge.** Past 1.0 in off centre, the way to the bat's rim is squeezed by the hitter's own Contact. **The farther in it starts, the more Contact pays:** from .3 in ten points add +.0112 to the average, from .6 +.0077, from 1.2 +.0038.
 3. **Swinging harder** (`hard24.py`). MLB pays in full to about 2 mph over a hitter's usual, then almost nothing: from +4 to +7 mph the 75th percentile gains .3 mph, ours gained 3.5. So the lever is a soft ceiling, and the top speed rises 1.5 % to hold the average.
-4. 🚩 **Why the best fifth still strikes out too often** (`kparts.py`, on arm `c1`: 16.0 %, MLB 13.8). Giving them MLB's numbers one part at a time takes off: their own misses 1.2 points, balls in play once touched 1.3, two-strike swings and takes .35. *The parts overlap.* The edge owns only the second. MLB's best fifth swings at 62.6 % of two-strike pitches, ours at 59.5. **My pick: move this gate to the step that owns misses by hitter (4b20b), and give the two-strike swings to 10b.**
+4. 🚩 **Why the best fifth still strikes out too often** (`kparts.py`, on arm `c1`: 16.0 %, MLB 13.8). Giving them MLB's numbers one part at a time takes off: their own misses 1.2 points, balls in play once touched 1.3, two-strike swings and takes .35. *The parts overlap.* The edge owns only the second. MLB's best fifth swings at 62.6 % of two-strike pitches, ours at 59.5. **The architect's ruling:** it stays a failed gate, and nothing is bent for it. Their own misses go to step 12, two-strike swings to 4b20.
 
 ## What failed
 - **The edge set at 50** (`c1`, `f1`): hitters' Contact spreads average 1.06 times the 50's, so the league fouled more and homers fell to 1.09. The squeeze now has the league's own middle.
