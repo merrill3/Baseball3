@@ -101,6 +101,7 @@
     shapes: null,      // pitch shapes: degrees taken off the launch angle per type (+ ground-ball tilt, - fly-ball tilt)
     gaps: null,        // speed gaps under his fastball, mph, per type (Session 34: his change-up's); a missing type throws at its
                        // share of his fastball (B3.data.PITCH's v)
+    own: null,         // R2.4 step 4b10b: his own draws from his id for where he aims and how long and wide he misses (B3.ratings; null with the levers off)
     relief: false,     // a reliever's own factor on the CPU's use (CPU.pitch.relief)
     putAway: null,     // the put-away pitch (his best-graded type); null: the CPU picks by pitch type
     aim: 0             // tendency (R2.3m: Zone Intent, (v - 50) / 50 x RATE.zoneK; below 0 nibbles, above 0 attacks): the CPU's pitch
@@ -378,6 +379,9 @@
     // HAA medians near MLB's at their usual heights), gravity over the whole flight; the angles at the plate's front (17 in).
     approach: { breakFt: 42, g: 32.174, frontFt: 17 / 12 },
     speedSd: 0.7,      // pitch-to-pitch speed spread, mph
+    // R2.4 step 4b10b (off: null). His miss as two normals on his arm angle + axis degrees, in place of commandSd both ways and of wild below:
+    // { axis, size: { type: [along, across] feet }, commandAt, command: [power, power], own: [log sd, log sd], fade } (B3.pitch.missSize).
+    miss: null,
     // Real wildness (Session 34, step 2.1e item 2, owner's choice: a heavy tail on a low-Command pitcher's scatter): a pitch is a
     // bad miss, its scatter x size, with chance share x (his scatter now / the average's - 1) to power when that is above 0 (his
     // fade counts): about 6% of a 20's pitches, 1.5% of a 40's, 0.3% of a 50's. The sizes are Claude's defaults, with Command's
@@ -1372,6 +1376,8 @@
       // R2.4 step 4b5: 0.0017 (was 0.11): spots now puts pitches inside, by type, so hardly any need this. The hit batters' side is still
       // wrong (more to the other side, where MLB hits the same side more): step 4b10.
       inside: 0.0017, insideCommand: 1, insideCount: [0.4, 2.0], insideOff: [0.1, 0.8], insideZ: [1.0, 3.8],
+      // R2.4 step 4b10b (off: null). One place for each type, batter's side and count in place of all the aim's parts here (B3.manager's placeOf).
+      place: null,
       low: { FF: 0.4, SI: 0.75, FC: 0.55, SL: 0.7, ST: 0.7, CU: 0.8, CH: 0.8, FS: 0.85 }, // share of targets kept low, by type, with spots off
       // Where each type is aimed (R2.4 step 4b5; Claude's default, fitted in 4b2, state.md 479, to where MLB 2024-2025's pitches end up by type, batter's
       // side and count). B3.manager's spotOf adds them up on the log odds (0 is an even chance). null: off, aims as before the step.

@@ -5,7 +5,7 @@ const [mixF, ec, N, out, seed] = process.argv.slice(2), P = JSON.parse(fs.readFi
 const mix = fs.readFileSync(mixF, 'utf8').trim().split('\n').slice(1).map((l) => l.split('\t')), cum = []; let s = 0; for (const m of mix) cum.push(s += +m[4]);
 const use = {}; for (const l of fs.readFileSync(path.join(ec, 'use.tsv'), 'utf8').trim().split('\n').slice(1)) { const [p, t, n] = l.split('\t'), id = P['p' + p] ? 'p' + p : p, h = P[id].throws; ((use[t + h] = use[t + h] || { id: [], c: [], s: 0 })).id.push(id); use[t + h].c.push(use[t + h].s += +n); }
 const pick = (c, x) => { let a = 0, b = c.length - 1; while (a < b) { const m = (a + b) >> 1; if (c[m] > x) b = m; else a = m + 1; } return a; };
-const inp = {}, get = (id) => inp[id] || (inp[id] = B3.ratings.inputs(P[id])), bats = Object.keys(P).filter((id) => !(P[id].pitches && P[id].pitches.length)), cat = bats.find((id) => P[id].pos === 'C') || bats[0];
+const inp = {}, get = (id) => inp[id] || (inp[id] = B3.ratings.inputs(Object.assign({ id: id }, P[id]))), bats = Object.keys(P).filter((id) => !(P[id].pitches && P[id].pitches.length)), cat = bats.find((id) => P[id].pos === 'C') || bats[0];
 const g = { half: 0, rng: R, bases: [null, null, null], outs: 0, balls: 0, strikes: 0, inning: 1, teams: [{ lineup: ['b'], spot: 0, inp: {} }, { inp: {}, live: {}, byPos: { C: cat }, used: [] }] };
 g.teams[1].inp[cat] = get(cat); const L = ['pitcher\tpitch_type\tplate_x\tplate_z\tballs\tstrikes\tstand\tp_throws\tarm_angle\tsdr\taim'];
 for (let i = 0; i < +N; i++) {

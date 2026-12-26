@@ -190,6 +190,7 @@
   }
 
   // The same for a hitter's hidden ways of hitting (hooks), its id apart so that a loose league can salt it (tools/lib/audit/rule/season.js).
+  function ownOf(player, tag) { return [idZ(player, 'aim|side|' + tag), idZ(player, 'aim|up|' + tag)]; } // R2.4 step 4b10b: side, height
   function hiddenZ(id, tag) { return id === undefined || id === null ? 0 : idZ({ id: String(id) }, tag); }
 
   function masteryOf(player, type) {
@@ -311,9 +312,9 @@
     // The release point (R2.1b): Extension and Arm Slot, and his spot on the rubber (from his id; derived, never saved).
     Object.assign(pit, T.releaseOf(ratingOf(player, 'extension'), tendencyOf(player, 'armSlot'), rubberZ(player)));
     if (has(player.ratings, 'stamina')) pit.stamina = stamina(e.stamina);
-    // Hidden (R2.4 step 4b10b, read only with B3.tune.PITCH.miss / CPU.pitch.place on; as his timing, from his id): normal z's for where he
-    // aims all his pitches (side, height) and, by type, for that type's own place and how long and how wide its miss is beyond Command.
-    pit.own = { all: [idZ(player, 'aim|side'), idZ(player, 'aim|up')], type: {} };
+    // Hidden (R2.4 step 4b10b, only with B3.tune.PITCH.miss or CPU.pitch.place on; as his timing, from his id): normal z's for where he aims
+    // (ownOf): all his pitches, and by type; and by type how long and how wide his miss is beyond Command.
+    if (T.PITCH.miss || T.CPU.pitch.place) pit.own = { all: ownOf(player, ''), type: {} };
     // His Spin (R2.1c): a z, the share of every type's rpm spread that is his (B3.tune.MOVE).
     pit.spin = (ratingOf(player, 'spin') - AVG) / T.MOVE.spinPoints;
     // The arsenal: each pitch's movement against its type's norm (inches on its quality line: Mastery's and Spin's), his own draws,
@@ -325,7 +326,10 @@
       for (const type of pitches) {
         pit.q[type] = masteryQ(type, e.mastery[type]) + spinQ(type, pit.spin);
         pit.resid[type] = residOf(player, type);
-        pit.own.type[type] = ['aim|side', 'aim|up', 'miss|along', 'miss|across'].map((k) => idZ(player, type + '|' + k));
+        if (pit.own) {
+          pit.own.type[type] = { place: ownOf(player, type), side: [ownOf(player, type + '|same'), ownOf(player, type + '|other')],
+            count: [0, 1, 2].map((k) => ownOf(player, type + '|count' + k)), miss: [idZ(player, 'miss|along|' + type), idZ(player, 'miss|across|' + type)] };
+        }
         pit.scat[type] = T.scatterOf(type, steps('mastery', e.mastery[type])); // R2.1f: Mastery tightens each throw's scatter
         const shape = has(arsenal, type) && has(arsenal[type], 'shape') ? arsenal[type].shape : 0;
         if (typeof shape !== 'number' || !(shape >= -1 && shape <= 1)) fail((player.id || 'player') + ' ' + type + ' shape must be from -1 to 1, not ' + shape);

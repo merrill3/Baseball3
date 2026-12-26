@@ -81,20 +81,22 @@
   // the pitcher: his own draws (all his pitches, and each type), Zone Intent (in or out from the zone's middle), Command (first pitch, and
   // how far off the plate he dares with two strikes), and a share of the time he comes inside on purpose.
   function placeOf(W, type, side, count, pit, who, r) {
-    const Z = B3.data.ZONE, at = W.at[type][side], mid = (Z.bottom + Z.top) / 2, balls = Math.floor(count / 3), two = count % 3 === 2;
-    const o = pit.own || { all: [0, 0], type: {} }, t = o.type[type] || [0, 0];
+    const Z = B3.data.ZONE, at = W.at[type][side], mid = (Z.bottom + Z.top) / 2, balls = Math.floor(count / 3), two = count % 3 === 2 && balls < 3;
     const c = Math.log(pit.commandSd / B3.tune.PIT.commandSd) - W.commandAt; // his Command: 0 the league's average, below 0 sharper
-    let a = at[0][count] + W.own.all[0] * o.all[0] + W.own.type[0] * t[0], z = at[1][count] + W.own.all[1] * o.all[1] + W.own.type[1] * t[1];
+    // His own place against the league's: parts for all his pitches, the type, the batter's side and the count group (2 with two strikes, 1 at 2-0, 3-0, 3-1 and 3-2, 0 else).
+    const o = pit.own && pit.own.type[type], N = W.own, k = two ? 2 : count === 6 || balls === 3 ? 1 : 0;
+    const mine = (i) => (o ? N.all[i] * pit.own.all[i] + N.type[i] * o.place[i] + N.side[i] * o.side[side][i] + N.count[i] * o.count[k][i] : 0);
+    let a = at[0][count] + mine(0), z = at[1][count] + mine(1);
     // Out from the middle of the zone x exp(...): a nibbler farther, more so with good Command; a sharp pitcher nearer on the first pitch.
     const aim = balls === 3 ? 0 : pit.aim || 0;
     let far = -W.intent * aim + (aim < 0 ? W.nibble * aim * c : 0);
     if (count === 0) far += W.first * c;
     if (two) far += W.bury * c;
-    if (far) { const k = Math.exp(far); a *= k; z = mid + (z - mid) * k; }
+    if (far) { const e = Math.exp(far); a *= e; z = mid + (z - mid) * e; }
     if (W.inside.share && r.chance(W.inside.share * W.inside.count[count % 3 > balls ? 1 : 0] * Math.exp(-W.inside.command * c))) {
       a = (side ? -1 : 1) * W.inside.at[0]; z = W.inside.at[1];
     }
-    const s = W.spread[type], q = B3.pitch.onAxis(pit, W.axis, r.normal(0, s[0]), r.normal(0, s[1])), x = a + q.arm;
+    const s = W.spread[type], q = B3.pitch.onAxis(pit, W.axis, r.normal(0, s[0][k]), r.normal(0, s[1][k])), x = a + q.arm;
     return { type: type, x: who.throws === 'L' ? x : -x, z: z + q.up };
   }
 
