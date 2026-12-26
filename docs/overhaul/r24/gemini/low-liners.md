@@ -1,7 +1,7 @@
-You are helping me find out why a physics-based baseball simulator differs from MLB in ONE area: low, firm balls hit at 0 to 6 degrees that bounce once in front of the infielders. I need your web search and your knowledge of ball-and-ground physics and of infield play, not code. Everything below is measured, not guessed. Tell me if you think a number is misleading.
+You are helping me find out why a physics-based baseball simulator differs from MLB in ONE area: low, firm balls hit at about 2 to 6 degrees that bounce once in front of the infielders. I need your web search and your knowledge of ball-and-ground physics and of infield play, not code. Everything below is measured, not guessed. Tell me if you think a number is misleading.
 
 === THE PUZZLE IN ONE LINE ===
-In MLB, the chance of a hit climbs steadily with launch angle from -25 to +10 degrees. In mine it is right up to about 0, then stays flat until about 4, so balls at 0 to 6 degrees become hits 4 to 6 times too seldom per 100, most of all at 88 to 95 mph.
+In MLB, the chance of a hit climbs steadily with launch angle from -25 to +10 degrees. In mine it is close from about -10 to 2, then stalls, so balls at 2 to 6 degrees become hits 5 to 7 times too seldom per 100, most of all at 88 to 95 mph.
 
 === DATA ===
 MLB: Statcast 2025, 69,980 balls in play from -40 to 20 degrees, bunts out (home runs count as hits). Simulator: about 27,000 balls between average teams. "+-" is my simulator's one-sigma error.
@@ -66,8 +66,8 @@ Height 0 means it is already ROLLING: after one hop my ball stays on the ground.
 
 === WHAT I ALREADY RULED OUT OR FIXED ===
 - Flight and contact height: fixed, table D. (Table A already includes the fix.)
-- Topspin was missing below 0 degrees: fixed; it brought -6 to 0 degrees from 27 and 35 hits to 24 and 33 (MLB 25 and 31), but didn't help 0 to 6.
-- Less friction at every bounce (1.07 to 0.8): 0 to 6 degrees rises by about 4 to 5, but -10 to 0 becomes far too good (22, 32, 37). One friction for all doesn't work.
+- Topspin was missing below 0 degrees: fixed; it brought -6 to 0 degrees from 27 and 35 hits to 24 and 33 (MLB 25 and 31), but didn't help 2 to 6.
+- Less friction at every bounce (1.07 to 0.8): 0 to 6 degrees rises by about 3 to 4, but -10 to 0 becomes far too good (22, 32, 37). One friction for all doesn't work.
 - The fielders' overall quality: -10 to 0 degrees is close to right.
 - Batted-ball direction: Statcast's hit coordinates show where the ball was picked up, so I can't check the true spray angle of low balls.
 
