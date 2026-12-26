@@ -11,11 +11,11 @@ if __name__=='__main__': print('the swing\'s own draw read back: mean %.3f sd %.
 lo=np.log(O.own.values); PA=O.path.values; ko=np.array([H2['SWING.noStrike'],H2['SWING.oneStrike'],H2['SWING.twoStrike']]); P0=H2['SWING.pass']; M0=H2['SWING.mistime']; HB=np.digitize(O.z.values,[.6,1.2,1.6,2.2,2.9,3.5,4.]); g3=O.g.values
 def pm(q):
     "q: dict of the numbers; H2's by default"
-    v=dict(cost=M0['cost'][0],at=M0['at'][0],mid=P0['mid'][0],share=P0['share'][0],sd=P0['sd'][0],wf=P0['wider'],k=ko,kf=np.ones(3),ef=.005,es=.005,cf=0.,cs=0.,p=None,top=9.,pc=(0.,0.),R=np.zeros(8),late=W['late'],own=M0['own'][0]); v.update(q); sd=O.sd.values
-    mean=np.where(fa,v['mid']+v['share']*O['mean'].values,P0['mid'][1]+P0['share'][1]*O['mean'].values); wi=np.where(fa,v['wf'],P0['wider']); SD=np.array([v['sd'],*P0['sd'][1:]])[g3]
+    v=dict(cost=M0['cost'][0],at=M0['at'][0],mid=P0['mid'][0],share=P0['share'][0],sd=P0['sd'][0],wf=P0['wider'],k=ko,kf=np.ones(3),ef=.005,es=.005,cf=0.,cs=0.,p=None,top=9.,pc=(0.,0.),R=np.zeros(8),m1=P0['mid'][1],s1=P0['share'][1],w1=P0['wider'],a1=M0['at'][1],c1=M0['cost'][1],ks=np.ones(3),late=W['late'],own=M0['own'][0]); v.update(q); sd=O.sd.values
+    mean=np.where(fa,v['mid']+v['share']*O['mean'].values,v['m1']+v['s1']*O['mean'].values); wi=np.where(fa,v['wf'],v['w1']); SD=np.array([v['sd'],*P0['sd'][1:]])[g3]
     if v['p'] is not None: DD=np.minimum(v['raw'],v['top'])
-    S=sd*v['k'][s3]*np.where(fa,v['kf'][s3],1)*(np.maximum(.5,1+np.where(fa,v['ef'],v['es'])*Z) if v['p'] is None else np.exp(np.array(v['p'])[i]*DD))*(sd/SD)**wi*np.exp((P0['own']-1-wi)*lo)
-    u=(O.tm.values-np.where(fa,v['at'],M0['at'][1]))/80; f=np.exp(np.where(fa,v['own'],M0['own'][1])*lo+.131*PA+(np.where(fa,v['cf'],v['cs'])*Z if v['p'] is None else np.array(v['pc'])[i]*DD)); R=O.reach.values*np.exp(v['R'][t]-np.where(fa,v['cost'],M0['cost'][1])*f*u*u); return np.where(abs(O.tm.values)>80,1.,1-(ndtr((R-mean)/S)-ndtr((-R-mean)/S)))
+    S=sd*v['k'][s3]*np.where(fa,v['kf'][s3],v['ks'][s3])*(np.maximum(.5,1+np.where(fa,v['ef'],v['es'])*Z) if v['p'] is None else np.exp(np.array(v['p'])[i]*DD))*(sd/SD)**wi*np.exp((P0['own']-1-wi)*lo)
+    u=(O.tm.values-np.where(fa,v['at'],v['a1']))/80; f=np.exp(np.where(fa,v['own'],M0['own'][1])*lo+.131*PA+(np.where(fa,v['cf'],v['cs'])*Z if v['p'] is None else np.array(v['pc'])[i]*DD)); R=O.reach.values*np.exp(v['R'][t]-np.where(fa,v['cost'],v['c1'])*f*u*u); return np.where(abs(O.tm.values)>80,1.,1-(ndtr((R-mean)/S)-ndtr((-R-mean)/S)))
 # targets: MLB's rates on our places
 def tgt(km,ko_,n):
     "MLB's missed % in n groups, each on our group's places (place x strikes); and our counts"

@@ -1,5 +1,5 @@
 # 4b10d's table from played seasons: nine cells (group x strikes) on the same places, types x strikes on all swings, two-strike misses by height (misscount.py's cells), misses by strikes, pulled share and hard contact by strikes on the same places.   judge10d.py RULED NAME=DIR,.. ..
-import sys; from swings import *
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from swings import *
 ZB2=[.6,1.2,1.6,2.2,2.9,3.5,4.]; XB2=[.4,.83,1.2]
 def nine(d,ref,v): 
     r=np.zeros(9)
