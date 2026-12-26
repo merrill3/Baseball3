@@ -1,0 +1,13 @@
+luck taken out; median, then the gap down to the 10th and up to the 90th percentile, and the skew
+  walks 30-100: 10.2 | down 4.2 +- 0.2, up 3.2 +- 0.2 | skew -0.48 +- 0.12
+  walks 100-200: 9.2 | down 3.1 +- 0.2, up 2.6 +- 0.2 | skew -0.23 +- 0.12
+  walks 200-350: 8.3 | down 2.4 +- 0.1, up 2.6 +- 0.2 | skew -0.07 +- 0.10
+  walks 350-500: 7.7 | down 1.9 +- 0.3, up 2.3 +- 0.2 | skew -0.19 +- 0.16
+  walks 500-up: 7.4 | down 1.9 +- 0.2, up 1.7 +- 0.2 | skew -0.01 +- 0.11
+  strikeouts 30-100: 19.4 | down 5.9 +- 0.4, up 5.9 +- 0.3 | skew -0.38 +- 0.17
+  strikeouts 100-200: 21.3 | down 5.0 +- 0.3, up 6.2 +- 0.4 | skew 0.33 +- 0.08
+  strikeouts 200-350: 23.8 | down 5.8 +- 0.4, up 6.6 +- 0.4 | skew 0.35 +- 0.12
+  strikeouts 350-500: 21.5 | down 4.5 +- 0.5, up 4.7 +- 0.6 | skew 0.09 +- 0.18
+  strikeouts 500-up: 21.5 | down 4.4 +- 0.3, up 6.4 +- 0.5 | skew 0.48 +- 0.12
+  next season's batters per batter now, and gone (under a tenth), by walk %: 0-5: 0.95 +- 0.07, 16% (96) | 5-6: 0.85 +- 0.05, 14% (190) | 6-8: 0.75 +- 0.04, 19% (238) | 8-10: 0.85 +- 0.05, 18% (225) | 10-11: 0.81 +- 0.06, 18% (135) | 11-13: 0.78 +- 0.08, 23% (103) | 13-50: 0.57 +- 0.10, 42% (50)
+  next season's batters per batter now, and gone (under a tenth), by strikeout %: 0-14: 0.57 +- 0.14, 52% (31) | 14-17: 0.58 +- 0.06, 30% (104) | 17-20: 0.76 +- 0.05, 24% (201) | 20-23: 0.80 +- 0.04, 18% (241) | 23-26: 0.81 +- 0.04, 15% (206) | 26-30: 0.96 +- 0.05, 12% (152) | 30-60: 1.04 +- 0.08, 8% (102)

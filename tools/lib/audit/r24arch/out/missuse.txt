@@ -4,3 +4,13 @@ median miss, ft 0.81; median target: side 0.32, height 2.29
 500-1000 pitches, 674 pitchers | off the zone: true sd 2.97; from where they aim 3.11; from how they miss 2.38; tie of the two -0.44 | miss size 0.925 ft, sd 0.059 (6.4 %); tie of miss size with aim -0.45
 1000-1600 pitches, 289 pitchers | off the zone: true sd 3.08; from where they aim 2.87; from how they miss 2.60; tie of the two -0.37 | miss size 0.902 ft, sd 0.065 (7.2 %); tie of miss size with aim -0.47
 1600-9999 pitches, 317 pitchers | off the zone: true sd 2.84; from where they aim 2.85; from how they miss 2.30; tie of the two -0.41 | miss size 0.882 ft, sd 0.060 (6.8 %); tie of miss size with aim -0.59
+target corrected for the pitcher (inferred); all counts, 1500+ (350): tie of miss size with target distance -0.56, with balls the target brings -0.57 | true sd of size 0.058, of distance 0.092
+target corrected for the pitcher (inferred); all counts, 300+ (1573): tie of miss size with target distance -0.50, with balls the target brings -0.51 | true sd of size 0.064, of distance 0.101
+target corrected for the pitcher (inferred); four-seamers 0-0 and 3-1, 150+ (328): tie of miss size with target distance -0.31, with balls the target brings -0.40 | true sd of size 0.067, of distance 0.108
+target corrected for the pitcher (inferred); four-seamers, all counts, 600+ (249): tie of miss size with target distance -0.43, with balls the target brings -0.47 | true sd of size 0.061, of distance 0.119
+target corrected for the pitcher (inferred); breaking, all counts, 400+ (467): tie of miss size with target distance -0.32, with balls the target brings -0.33 | true sd of size 0.075, of distance 0.173
+the glove itself (naive); all counts, 1500+ (350): tie of miss size with target distance -0.19, with balls the target brings -0.18 | true sd of size 0.071, of distance 0.111
+the glove itself (naive); all counts, 300+ (1572): tie of miss size with target distance -0.14, with balls the target brings -0.16 | true sd of size 0.076, of distance 0.114
+the glove itself (naive); four-seamers 0-0 and 3-1, 150+ (327): tie of miss size with target distance 0.28, with balls the target brings 0.05 | true sd of size 0.118, of distance 0.146
+the glove itself (naive); four-seamers, all counts, 600+ (249): tie of miss size with target distance 0.04, with balls the target brings -0.12 | true sd of size 0.099, of distance 0.114
+the glove itself (naive); breaking, all counts, 400+ (464): tie of miss size with target distance -0.31, with balls the target brings -0.28 | true sd of size 0.104, of distance 0.124

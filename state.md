@@ -17739,3 +17739,26 @@ Tools: `r24arch/walktests.py`, `walkcut.py`, `missuse.py` (outputs in `out/`). M
 **Its three offered follow-ups aren't needed:** 3.17 against 2.87 is different groups and noise; the role rules rest on the refuted claim; and the count ties are already measured here.
 **Next: 4b10e**, after 4b10d and before the port: on paper, log our targets, split ours into aim and miss as `missuse.py` does MLB, then draw the own parts together with MLB's ties (counts and aim against miss). Told first: true spread of balls at 500 up from 3.2 to 2.3 or less, walks' from 2.8 to 2.0 or less, every count's average place unmoved.
 **For the clubs' step** (computer clubs react; *owner's choice, 518b*): MLB's keep-or-drop sizes are in the table's third row and 526c.
+
+### 526e. Round two on the walk spread: 526d's leading cause is wrong; our regulars simply differ too much in where they aim and how they scatter (Dec 26, 2026)
+Tools: `r24arch/walkwall.py`, `missuse.py` (checks added), `offset.py`.
+**The aim-against-miss idea (526d), tested without catchers' targets** (each pitcher's own middle by type, side and count group, against the scatter round it; even games against odd):
+| Pitches | Tie, MLB / ours | Own middle's distance, true sd, ft | Scatter, true sd, ft | Own height, true sd, ft | Balls by place, true sd |
+|---|---|---|---|---|---|
+| 300 to 800 | -.34 / -.31 | .097 / .098 | .065 / .061 | .138 / .151 | 2.75 / 3.05 |
+| 800 to 1,500 | -.34 / -.15 | .099 / .098 | .070 / .056 | .145 / .163 | 2.79 / 3.12 |
+| 1,500 up | -.42 / -.39 | **.083 / .112** | **.057 / .069** | **.128 / .174** | **2.38 / 3.33** |
+
+- 🚩 **Ours already offset about as MLB's do** (±.05; the middle row is looser). *526d's reading is withdrawn.* The target data was a poor witness: the tie passes the outside answer's three checks on corrected targets (-.56 at 1,500 up, -.31 on four-seamers at 0-0 and 3-1) and nearly goes on the raw glove (-.19, +.28), so the correction makes part of it.
+- **What differs is size, and only for regulars:** own middles 35 % and scatter 20 % more different from pitcher to pitcher than MLB's. Both cut to MLB's sizes would bring 3.33 to about 2.5 (*arithmetic, not played*); MLB 2.38. 4b10b sized these draws on all MLB pitchers, the fringe too.
+**The outside answer's other claims**
+| Claim | Test (luck out; `out/walkwall.txt`) | Verdict |
+|---|---|---|
+| Walks narrow from the wild side only, against a floor | Median to 10th and to 90th percentile: 30 to 100 batters 4.2 down, 3.2 up; 500 up 1.9 and 1.7 | **Refuted:** both sides close in alike |
+| There is a cliff in who is kept | Next season's batters a batter now: .75 to .95 up to 13 % walks, **.57 above** (42 % gone; 50 pitchers) | **True,** at 13 %, not 10 to 11; too few to narrow the rest |
+| Low strikeouts survive, high walks don't | Under 14 % strikeouts .57 (52 % gone), 14 to 17 % .58 (30 %) | **Refuted** |
+| Strikeouts' good tail stays long | 500 up: 4.4 down, 6.4 up; skew +.48 ± .12 | **True** |
+
+**Why MLB's walks narrow with use stays unexplained**, but the build doesn't need it: size our draws on MLB's pitchers weighed by their pitches.
+**4b10e, changed:** size each pitcher's own places and miss to MLB's regulars (table above, 1,500 up; every count's average place unmoved), then loosen the ties between counts (526c). Paper first with `offset.py`, then seasons. Told: balls' true spread at 500 up from 3.2 to 2.3 or less, walks' from 2.8 to 2.0 or less.
+**For the clubs' step:** the cliff at 13 % walks and the two lowest strikeout groups are who MLB drops.

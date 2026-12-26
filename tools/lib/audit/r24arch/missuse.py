@@ -11,3 +11,11 @@ D['rest0']=D.ball0-D.aimb0; n=D.groupby('u').size()
 def C(q,a,b): A,B=(q.groupby(['u','g'])[x].mean().unstack().dropna() for x in (a,b)); return (np.cov(A[0],B[1])[0,1]+np.cov(A[1],B[0])[0,1])/2
 for a,b in ((150,500),(500,1000),(1000,1600),(1600,9999)):
     q=D[D.u.isin(n[(n>=a)&(n<b)].index)]; s=lambda x:max(0,C(q,x,x))**.5; m=s('size0'); print('%d-%d pitches, %d pitchers | off the zone: true sd %.2f; from where they aim %.2f; from how they miss %.2f; tie of the two %.2f | miss size %.3f ft, sd %.3f (%.1f %%); tie of miss size with aim %.2f'%(a,b,q.u.nunique(),s('ball0'),s('aimb0'),s('rest0'),C(q,'aimb0','rest0')/max(1e-9,s('aimb0')*s('rest0')),q['size'].mean(),m,100*m/q['size'].mean(),C(q,'size0','aimb0')/max(1e-9,m*s('aimb0'))))
+
+# Round two's checks: is the tie of the miss's size with the aim real? Always even games against odd. far: feet of the target from the zone's middle
+for nm,tx,tz in (('target corrected for the pitcher (inferred)','fx','fz'),('the glove itself (naive)','gx','gz')):
+    E=D.assign(tx=D[tx],tz=D[tz]); E['size']=np.hypot(E.px-E.tx,E.pz-E.tz); E=E[E['size']<4].copy(); E['far']=np.hypot(E.tx,E.tz-2.5); E['tc']=bx(E.tx,E.tz); E['aimb']=E.groupby(['s2','tc']).ball.transform('mean')
+    for l,lo,Q in (('all counts',1500,E),('all counts',300,E),('four-seamers 0-0 and 3-1',150,E[(E.t=='FF')&(((E.balls==0)&(E.strikes==0))|((E.balls==3)&(E.strikes==1)))]),('four-seamers, all counts',600,E[E.t=='FF']),('breaking, all counts',400,E[E.t.isin(['SL','ST','CU'])])):
+        Q=Q.copy(); 
+        for v in ('size','far','aimb'): Q[v+'0']=Q[v]-Q.groupby(k)[v].transform('mean')
+        c=Q.groupby('u').size(); Q=Q[Q.u.isin(c[c>=lo].index)]; s=lambda x:max(1e-9,C(Q,x,x))**.5; print('%s; %s, %d+ (%d): tie of miss size with target distance %.2f, with balls the target brings %.2f | true sd of size %.3f, of distance %.3f'%(nm,l,lo,Q.u.nunique(),C(Q,'size0','far0')/(s('size0')*s('far0')),C(Q,'size0','aimb0')/(s('size0')*s('aimb0')),s('size0'),s('far0')))
