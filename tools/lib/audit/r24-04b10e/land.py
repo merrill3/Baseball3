@@ -2,6 +2,7 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from lib10e import *
 def box(D): return np.where(D.z>3.4,0,np.where(D.z>=1.6,1,2))*3+np.where(D.x>.83,0,np.where(D.x>=-.83,1,2))
 def one(D):
+    D=D.reset_index(drop=True)
     D=D.assign(two=D.c%3==2,bx=box(D)); h=pd.crosstab([D.t,D.two],D.bx,normalize='index')*100; m=D.groupby(['t','same','c']).agg(n=('x','size'),x=('x','mean'),z=('z','mean')); iz=(abs(D.x)<=.83)&D.z.between(1.6,3.4); return h,m,100*iz.groupby(D.c).mean(),100*iz.mean(),100*(D.z<1).mean(),100*(D.z<1)[D.two].mean(),D
 if __name__=='__main__':
     M=one(mlb()); show=lambda n,o:print('%-5s zone %.1f | by count %s | under 1 ft %.1f, two strikes %.1f'%(n,o[3],' '.join('%.1f'%v for v in o[2]),o[4],o[5])); show('MLB',M); base=None
