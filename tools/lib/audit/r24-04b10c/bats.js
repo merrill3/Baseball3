@@ -1,0 +1,7 @@
+// Our hitters as the swing choice sees them, with their pitches seen as weights, and our pitchers' speed.   LEVERS=.. node bats.js SEASON_DIR > bats.json
+const fs = require('fs'), zlib = require('zlib'), B3 = require('../../load').loadCore(), d = process.argv[2]; require('../r24arch/tweak.js')(B3);
+const P = JSON.parse(fs.readFileSync(d + '/players-2027.json')).players, n = {}, m = {};
+for (const f of fs.readdirSync(d).filter((x) => /^pitches/.test(x))) { const L = zlib.gunzipSync(fs.readFileSync(d + '/' + f)).toString().split('\n'), h = L[0].split('\t'), b = h.indexOf('batter'), p = h.indexOf('pitcher'); for (const l of L.slice(1)) { const c = l.split('\t'); if (c.length > 9) { n[c[b]] = (n[c[b]] || 0) + 1; m[c[p]] = (m[c[p]] || 0) + 1; } } }
+const get = (id) => { const k = P['p' + id] ? 'p' + id : id; return B3.ratings.inputs(Object.assign({ id: k }, P[k])); }, T = B3.tune;
+console.log(JSON.stringify({ bats: Object.keys(n).map((id) => { const b = get(id).bat; return [+id, n[id], b.recognition, b.judgeSd, b.judgeLean, b.aggressiveness || 0, b.layOff || 0]; }), pits: Object.keys(m).map((id) => { const q = get(id).pit; return [+id, q.velo, q.perc === undefined ? 1 : q.perc]; }),
+  swing: T.CPU.swing, hz: T.PITCH, PIT: { velo: T.PIT.velo, ext: T.PIT.ext }, lean0: T.BAT.judgeLean, platoon: T.PLATOON, side: Object.fromEntries(Object.keys(B3.data.PITCH).map((t) => [t, [B3.data.PITCH[t].hx, B3.data.PITCH[t].vz, T.TYPE[t].side === undefined ? 1 : T.TYPE[t].side, T.TYPE[t].breaking ? 1 : 0]])) }));

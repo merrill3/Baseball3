@@ -217,7 +217,15 @@
 
   // Feet from the edge the umpire calls in this count: round corners, and an edge that moves out a step a ball and a step a strike
   // (R2.4 step 4b5). WAR's framing sorts takes by it too, so that a catcher isn't credited for the count or the corner.
-  function callEdge(x, z, balls, strikes) { const P = T().PITCH; return roundEdge(x, z, P.callRound) - P.callOut - P.callBall * balls - P.callStrike * strikes; }
+  // R2.4 step 4b10c (PITCH.callAt, off without it): each edge has its own place and its own softness, for MLB's umpires are sharp and
+  // tight at the sides and softer up and down. side, low, high: [feet the edge sits out, its logistic's scale in feet]; ball, strike:
+  // the count's steps; the three odds of a ball add up, which rounds the corners by itself. Still in feet of callWidth's softness.
+  function callEdge(x, z, balls, strikes) {
+    const P = T().PITCH, A = P.callAt;
+    if (!A) return roundEdge(x, z, P.callRound) - P.callOut - P.callBall * balls - P.callStrike * strikes;
+    const Z = B3.data.ZONE, c = A.ball * balls + A.strike * strikes, o = (d, k) => Math.exp((d - k[0] - c) / k[1]);
+    return P.callWidth * Math.log(o(Math.abs(x) - Z.halfWidth, A.side) + o(Z.bottom - z, A.low) + o(z - Z.top, A.high));
+  }
 
   // The umpire's call on a taken pitch. Borderline pitches go either way; Framing moves the edge.
   function call(g, pitch) {
@@ -531,6 +539,12 @@
     return Math.round(late - early + (w.b.bat.timingLean || 0) + g.rng.normal(0, sd));
   }
 
+  // Feet a pitch falls on its way (4b10c): gravity over its flight, less its own lift.
+  function fallOf(pitch, type) {
+    const t = flightMs(pitch.speed, pitch.ext) / 1000;
+    return 0.5 * T().PITCH.approach.g * t * t - (pitch.vz === undefined ? type.vz : pitch.vz) / 12;
+  }
+
   // A CPU hitter's read of where the pitch will cross, for swing or take. He reads a share of the
   // pitch's movement (Recognition against Deception) and takes the rest for a fastball's, so a slider
   // off the plate or a curve in the dirt can look like a strike; then his judgment (Discipline) adds
@@ -547,6 +561,10 @@
     // A below-average one fools him less (the error shrinks with the move).
     const g1 = pitch.move || 1, gm = Math.max(1, g1), k = C.lookShare * Math.min(1, g1) / 12;
     let x = pitch.x + k * (hx - mirror * type.hx * gm), z = pitch.z + k * (vz - type.vz * gm);
+    // R2.4 step 4b10c (CPU.swing.seem, off without it): he must choose before the pitch is done falling, so it seems headed higher than it
+    // ends by a share of its fall (gravity over its flight less its own lift) past what he expects of any pitch, and lower if it falls
+    // less. One he didn't pick up seems so by the bigger share. It takes the place of the misread's height, which could only draw him in.
+    const E = C.seem;
     // A misread draws his eye toward the zone, never away from it (step 1.5 task 4, lookCloser): a pitch he takes for a
     // fastball looks like a strike, so being fooled shows as chasing (MLB 2024: hitters swing at off-speed strikes as
     // often as at fastball strikes, 68.6% and 67.3%, and chase off-speed balls more, 32.3% against 24.8%).
@@ -556,6 +574,7 @@
       if (Math.abs(x) > Math.abs(pitch.x)) x = pitch.x;
       if (up(z) > up(pitch.z)) z = pitch.z;
     }
+    if (E) z = pitch.z + (E.share + E.unread * u) * (fallOf(pitch, type) - E.at) + ((E.type && E.type[pitch.type]) || 0);
     // An early read helps him lay off a breaking ball (Session 33, step 2.1d item 4, owner's choice): an off-speed pitch he picked
     // up that is headed off the plate looks farther off by his Recognition's bat.layOff (a poor recognizer's, below 0, closer).
     const lay = T().TYPE[pitch.type].breaking && B3.data.zoneEdge(pitch.x, pitch.z) > 0 ? (1 - u) * (w.b.bat.layOff || 0) : 0;

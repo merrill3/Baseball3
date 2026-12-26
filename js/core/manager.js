@@ -77,7 +77,7 @@
   }
 
   // Where he aims this pitch (R2.4 step 4b10b, CPU.pitch.place; off without it): round one place for the type, the batter's side (0 same, 1
-  // opposite) and the count, feet to his arm side and up, with a small scatter on the miss's axis (B3.pitch.onAxis). The place moves with
+  // opposite) and the count, feet to his arm side and up, with a small scatter on the miss's axis (B3.pitch.onAxis), turned turn[type] degrees where a type's needs it (4b10c). The place moves with
   // the pitcher: his own draws (all his pitches, and each type), Zone Intent and Command (in or out from the zone's middle), and a share of the time he comes inside on purpose.
   function placeOf(W, type, side, count, pit, who, r) {
     const Z = B3.data.ZONE, at = W.at[type][side], mid = (Z.bottom + Z.top) / 2, balls = Math.floor(count / 3), two = count % 3 === 2 && balls < 3;
@@ -96,7 +96,7 @@
     if (W.inside.share && r.chance(W.inside.share * W.inside.count[count % 3 > balls ? 1 : 0] * Math.exp(-W.inside.command * c))) {
       a = (side ? -1 : 1) * W.inside.at[0]; z = W.inside.at[1];
     }
-    const s = W.spread[type], q = B3.pitch.onAxis(pit, W.axis, r.normal(0, s[0][count]), r.normal(0, s[1][count])), x = a + q.arm;
+    const s = W.spread[type], q = B3.pitch.onAxis(pit, W.axis + ((W.turn && W.turn[type]) || 0), r.normal(0, s[0][count]), r.normal(0, s[1][count])), x = a + q.arm;
     return { type: type, x: who.throws === 'L' ? x : -x, z: z + q.up };
   }
 
