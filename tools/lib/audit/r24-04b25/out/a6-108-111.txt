@@ -1,0 +1,49 @@
+all: doubles 1.578 1.568, triples 0.137 0.139
+launch | doubles a team-game MLB, ours, gap | triples MLB, ours | balls a team-game MLB, ours | hits (no homers) a ball MLB, ours
+    -90..   0  0.087 0.064 -0.023 | 0.006 0.002 |  7.66  7.66 | 0.172 0.166
+      0..  10  0.196 0.189 -0.008 | 0.012 0.008 |  3.55  3.68 | 0.470 0.447
+     10..  15  0.277 0.259 -0.018 | 0.020 0.018 |  1.88  1.89 | 0.766 0.781
+     15..  20  0.398 0.413 +0.015 | 0.027 0.033 |  1.89  1.86 | 0.638 0.644
+     20..  25  0.351 0.370 +0.019 | 0.029 0.036 |  1.85  1.77 | 0.452 0.461
+     25..  30  0.155 0.162 +0.006 | 0.024 0.024 |  1.73  1.66 | 0.262 0.269
+     30..  40  0.078 0.089 +0.010 | 0.015 0.017 |  2.69  2.82 | 0.111 0.102
+     40..  60  0.031 0.023 -0.009 | 0.002 0.001 |  2.78  3.11 | 0.039 0.025
+     60..  91  0.003 0.000 -0.003 | 0.000 0.000 |  1.54  1.16 | 0.008 0.001
+side (pull +) | doubles a team-game MLB, ours, gap | triples MLB, ours | balls a team-game MLB, ours | hits (no homers) a ball MLB, ours
+    -50.. -30  0.253 0.266 +0.013 | 0.019 0.012 |  2.52  2.58 | 0.305 0.342
+    -30.. -15  0.161 0.146 -0.016 | 0.014 0.023 |  3.66  3.28 | 0.291 0.272
+    -15..   0  0.108 0.089 -0.020 | 0.017 0.015 |  3.77  4.00 | 0.222 0.212
+      0..  15  0.231 0.245 +0.014 | 0.032 0.041 |  4.36  4.85 | 0.356 0.335
+     15..  30  0.174 0.182 +0.007 | 0.016 0.023 |  5.98  5.37 | 0.243 0.236
+     30..  50  0.646 0.640 -0.006 | 0.039 0.027 |  4.77  5.25 | 0.366 0.339
+exit speed | doubles a team-game MLB, ours, gap | triples MLB, ours | balls a team-game MLB, ours | hits (no homers) a ball MLB, ours
+      0..  70  0.034 0.026 -0.008 | 0.000 0.000 |  2.90  2.88 | 0.206 0.215
+     70..  80  0.080 0.108 +0.029 | 0.003 0.000 |  3.42  3.34 | 0.234 0.243
+     80..  90  0.161 0.180 +0.020 | 0.014 0.005 |  5.43  5.47 | 0.198 0.191
+     90..  95  0.168 0.179 +0.011 | 0.014 0.013 |  3.68  3.75 | 0.229 0.214
+     95.. 100  0.311 0.323 +0.012 | 0.033 0.036 |  4.06  4.10 | 0.311 0.299
+    100.. 105  0.448 0.401 -0.047 | 0.046 0.048 |  3.70  3.56 | 0.447 0.434
+    105.. 130  0.376 0.350 -0.026 | 0.026 0.036 |  2.36  2.51 | 0.588 0.575
+MLB n 35984 homers 0.355, hits when it stays in 0.1119; as a share of all: 0.0722; by kind of hit {'single': np.float64(0.0028), 'double': np.float64(0.0564), 'triple': np.float64(0.0129)} errors 0.0013
+   parks: hits when it stays in, low to high: SD 0.054 SEA 0.060 TEX 0.064 STL 0.065 LAA 0.067 LAD 0.069 CWS 0.074 NYM 0.079 DET 0.082 CHC 0.085 CIN 0.095 BAL 0.095 MIL 0.095 TB 0.096 NYY 0.097 WSH 0.098 KC 0.103 ATL 0.115 ATH 0.119 PHI 0.119 MIA 0.121 HOU 0.126 TOR 0.130 AZ 0.136 MIN 0.141 CLE 0.151 PIT 0.170 SF 0.188 COL 0.234 BOS 0.251
+   true spread between parks 0.0468; middle park 0.0974
+ours n 50367 homers 0.339, hits when it stays in 0.0885; as a share of all: 0.0585; by kind of hit {'single': np.float64(0.0021), 'double': np.float64(0.0445), 'triple': np.float64(0.0119)} errors 0.0014
+   parks: hits when it stays in, low to high: LV 0.073 VA 0.074 PA 0.076 DAK 0.076 ORL 0.078 OH 0.081 BOS 0.081 IND 0.083 SD 0.084 PHI 0.085 NYC 0.085 MTL 0.085 OKC 0.086 LAT 0.087 DET 0.087 PHX 0.088 SEA 0.089 WI 0.089 LA4 0.089 MI 0.090 AUS 0.092 NM 0.093 CHE 0.094 NSH 0.096 CHD 0.096 NYB 0.101 SF 0.102 TOR 0.105 SLC 0.106 ATL 0.107
+   true spread between parks 0.0036; middle park 0.0876
+by side (pull +) and launch: homers MLB, ours | hits when it stays in MLB, ours | share of the hard flies MLB, ours
+   side    -50.. -30  0.238 0.286 | 0.174 0.124 | 7.4 10.1
+   side    -30.. -15  0.172 0.186 | 0.134 0.114 | 14.0 15.0
+   side    -15..   0  0.122 0.134 | 0.056 0.049 | 20.1 18.4
+   side      0..  15  0.224 0.231 | 0.094 0.080 | 22.0 19.7
+   side     15..  30  0.553 0.477 | 0.159 0.097 | 20.4 18.9
+   side     30..  50  0.785 0.682 | 0.183 0.108 | 16.1 17.9
+   launch   25..  30  0.475 0.496 | 0.268 0.273 | 35.2 30.3
+   launch   30..  35  0.453 0.480 | 0.097 0.096 | 27.2 24.9
+   launch   35..  40  0.282 0.288 | 0.041 0.025 | 18.4 19.8
+   launch   40..  50  0.070 0.051 | 0.016 0.003 | 18.1 23.6
+   speed    95..  98  0.087 0.077 | 0.071 0.068 | 29.1 30.6
+   speed    98.. 101  0.219 0.223 | 0.120 0.099 | 27.1 27.4
+   speed   101.. 104  0.445 0.443 | 0.163 0.109 | 21.6 20.5
+   speed   104.. 125  0.785 0.761 | 0.177 0.110 | 22.2 21.5
+MLB: hits for 100 fair balls 32.47; 21.54 5.89 0.50 4.54
+a6 4 seasons | homers 1.133 | doubles 1.567 | triples 0.1392 | hits on grounders 0.2637 | double plays 0.6239 | runs 4.449 | average 0.2384 | K % 22.56 | BB % 8.552 | fouls % of contact 52.17 | hits a 100 balls 31.58 | MLB's hitters on our balls 32.04: 21.02 6.11 0.50 4.40 | by season HR 1.114 1.156 1.160 1.101 2B 1.541 1.601 1.571 1.555
