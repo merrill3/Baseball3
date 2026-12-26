@@ -10,7 +10,7 @@
 |---|---|---|
 | **1. Contact** (now) | 4b22, 4b21 (done) · 4b15 measured (506) · 4b18 measured (507) · 4b18b fielders measured (508) · 4b15c balls met off the centre measured (509) · 4b15d direction from MLB's own bats measured (510) · 4b15e the miss over and under the ball measured (511) · the joint build's point found (`q3`, 512, 512a) · into the game (513, 513a: done) · double plays, the ball's time in the air and MLB's outfielders measured (514, 515, 515a) · 4b23, out in front, with contact refitted on the new flight, measured (516, 516a) · the second port (517, 517a: done) · the first season review (518, 518a: done) · 4e, two manager faults (519: done) · 4b24, contact's leftovers (520, 520a: done on a copy) · **now: 4b25 (521): 4b24 into the game, then hard flies that stay in and doubles by kind** | steep swings, pitch types, which way the ball goes and how it flies; then all of it into the game at once (510c) |
 | **2. Places and home** | 4b10 · 4c · 4d | inside pitches, left against right, the home edge |
-| **3. Pitches** | 5 and 6 · 7 · 7b · 7c | hanging pitches, movement's last try, spin efficiency, a whole-league check |
+| **3. Pitches** | 5 and 6 · 7 · 7b · **7b2** · 7c | hanging pitches, movement's last try, spin efficiency, where grounders go, a whole-league check |
 | **4. Adjusting and mind games** | 8 · 9 · 10 · **10b · 10c · 10d** · **4b20 · 4b20b** (moved here, 510c) | players change; hitters guess; pitchers throw to weak spots; then Velocity's worth and swings by height |
 | **5. Players and clubs** | 11 · 12 · 12b · 12c · 13 | ties between ratings, stars, aging, park shapes, the review |
 | **6. Finish** | R2.5 · the final review · the owner's OK · `main` | what each rating is worth, once |
@@ -73,7 +73,8 @@
 | 6 | Hanging pitches | Does a flat pitch end up where MLB's does, and cost what MLB's does, for all eight types? | ship | R2.4h | 0 of 2 |
 | 7 | Movement, the last try | Which lands on MLB's movement, the saved build or spin first with seams on top (457a)? The better one is built | reach, then ship | R2.4a, 3.9 | 2 of 3 used |
 | 7b | Spin efficiency, a shown rating | Is each pitch's efficiency saved, shown (with the spin split bar) and worth what MLB's is? | ship | roadmap row R2.4a | 0 of 2 |
-| 7c | Whole-league check | After A to C, does the league still read like MLB's on fresh seeds? Nothing is built **Owns grounders' direction, the widest curve left (9.8 % in the wrong place, MLB .9): measure first whether it is where infielders pick balls up or where hitters send them (520e)** | measure | new | |
+| 7b2 | **The bend in direction** | Does the ball stop following the bat past 25 to 30 degrees pulled, as MLB's does, and do left-handed batters pull grounders 3 to 4 degrees more? (grounders' direction is the widest curve left: 9.8 % in the wrong place, MLB .9; one bend tried on MLB's swings: 11.1 to 8.5) All launches; then hits on grounders and double plays (.61, MLB .74) again | ship | 520e, 520h | 0 of 2 |
+| 7c | Whole-league check | After A to C, does the league still read like MLB's on fresh seeds? Nothing is built (grounders' direction moved to 7b2, 520h) | measure | new | |
 | | *The gap scan (`gap-scan.md`, the owner's rule) runs in full on 4b13's point, here at 7c and in R's final review, and short in every shipping step* | | | | |
 | | **D. Adjusting** (🚩 **a talk with the owner comes first, before step 8 is sent**) | | | | |
 | 8 | Saved adjustments | Can a player carry a change that is saved, and nothing moves when there is none? (Also: new leagues get their own hidden draws) | ship | R2.4e | 0 of 2 |

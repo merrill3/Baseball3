@@ -1,0 +1,9 @@
+line as is first half 11.7 all, 15.5 by bat direction; second half 11.4, 15.5
+  fitted [13.533, 1.287, 1.727, 1.74, 3.991, -0.189] first half 10.6, 12.2; second half 11.1, 12.8
+   MLB, second half    0.9   2.1   4.3   5.6   5.6   6.1   7.8  10.8  17.1  18.8  15.1   5.8
+   rule, second half   0.9   2.2   3.2   4.6   6.6   8.7  10.6  12.3  13.7  14.6  14.1   8.5 fair 0.535 of all
+bend start first half 8.9 all, 15.4 by bat direction; second half 8.6, 15.1
+  fitted [-8.734, 2.129, 0.688, 1.944, 5.296, 26.234] first half 8.0, 10.3; second half 8.5, 11.0
+   MLB, second half    0.9   2.1   4.3   5.6   5.6   6.1   7.8  10.8  17.1  18.8  15.1   5.8
+   rule, second half   0.9   1.9   2.5   3.6   5.1   7.2   9.9  12.8  15.5  16.7  15.6   8.3 fair 0.681 of all
+two halves of MLB against each other: 1.3

@@ -1,0 +1,22 @@
+low contacts 175068 fair 108731 | descriptions: ['hit_into_play', 'foul', 'hit_into_play']
+with bat readings 162303
+pull side +; slices from -48 by 8
+MLB, fair                                  0.9   2.2   4.3   5.8   5.7   6.1   7.8  10.9  16.9  18.8  14.9   5.8
+our rule on MLB swings, fair by it         0.5   1.4   2.4   4.1   6.1   8.5  11.0  13.1  14.5  15.2  14.8   8.5 wrong 10.9; fair share 0.637 (MLB 0.622)
+the same, only the balls MLB kept fair     0.1   0.6   1.9   4.0   6.4   9.2  12.0  14.4  15.7  15.5  13.7   6.6 wrong 12.3
+by bat direction: share fair MLB, ours | mean (sd) of fair balls MLB, ours | past 40 % MLB, ours
+   -30 n   3774  0.77 0.97 |  -21.1 (15.6)  -16.2 (15.7) |   0.1   0.5
+   -25 n   6052  0.86 0.96 |  -14.0 (16.8)   -9.0 (14.9) |   0.2   0.9
+   -20 n   9623  0.88 0.95 |   -5.3 (17.4)   -1.5 (14.3) |   0.3   1.2
+   -15 n  13123  0.87 0.93 |    4.5 (16.7)    6.1 (13.4) |   0.7   1.6
+   -10 n  16996  0.84 0.90 |   12.8 (14.8)   13.5 (12.5) |   1.3   2.7
+    -5 n  19280  0.79 0.85 |   20.0 (12.8)   20.4 (11.6) |   3.0   4.9
+     0 n  20090  0.71 0.75 |   25.0 (12.0)   26.5 (10.6) |   6.0   9.4
+     5 n  19862  0.58 0.59 |   28.2 (12.9)   31.3 (10.2) |  11.3  17.5
+    10 n  17183  0.45 0.39 |   29.4 (15.5)   34.5 (10.6) |  19.1  32.1
+    15 n  13308  0.30 0.20 |   26.5 (20.1)   34.2 (14.1) |  23.1  44.2
+    20 n   9130  0.21 0.09 |   19.3 (23.3)   28.7 (18.5) |  18.4  33.4
+    25 n   5607  0.17 0.06 |   12.1 (24.7)   23.4 (21.1) |  10.5  24.1
+    30 n   2886  0.18 0.05 |    5.8 (26.4)   20.7 (21.2) |   6.9  18.9
+parks, peak share: visitors only sd 2.15 (luck 1.11), home hitters sd 2.19, the two together r 0.55 low, high {'MIL': 29.5, 'SEA': 31.2, 'COL': 31.5} {'TEX': 39.3, 'ATL': 38.2, 'SF': 37.4}
+parks, line share: visitors only sd 0.95 (luck 0.53), home hitters sd 1.13, the two together r 0.31 low, high {'SF': 3.6, 'STL': 4.1, 'BOS': 4.6} {'MIL': 7.9, 'DET': 7.4, 'MIA': 7.3}
