@@ -1,0 +1,4 @@
+FF pitcher-years 692 | walks with length +0.68, width +0.25 (luck out) | together: a spread of length +1.13 points, of width +0.38 | walk % by fifths of length 6.6 7.2 8.1 8.7 9.8, of width 7.3 7.7 8.6 8.3 8.5
+SI pitcher-years 320 | walks with length +0.61, width +0.25 (luck out) | together: a spread of length +0.86 points, of width +0.29 | walk % by fifths of length 6.0 6.9 7.5 8.1 8.8, of width 6.9 7.0 7.8 7.6 7.9
+SL pitcher-years 290 | walks with length +0.53, width +0.32 (luck out) | together: a spread of length +0.86 points, of width +0.41 | walk % by fifths of length 6.9 7.7 8.1 8.7 9.4, of width 7.7 7.7 7.7 8.8 9.1
+CH pitcher-years 225 | walks with length +0.31, width +0.42 (luck out) | together: a spread of length +0.26 points, of width +0.50 | walk % by fifths of length 7.1 7.5 7.9 7.9 8.5, of width 7.0 7.5 7.5 8.2 8.5

@@ -17411,3 +17411,17 @@ Three patterns: ours **do nothing at 1-1**, go **half as far off the plate at 0-
 **Process:** the questions were run together once MLB's data was in, so there is one results commit, not one a question. Nothing in `js/` changed, so the game's tests weren't run.
 
 **Prompt for the build:** *"Read `state.md` 523 and build step 4b10b behind levers, off by default: (E1) the arm's miss on an axis of 15 degrees + arm angle at today's size; (E2) 523's lengths and widths by type, Command on the length only, targets drawn in to about .40 ft a side. Then, as its own arm, (E3) E2 with 523 part 4's places by count. Judge each on fresh seeds with `r24-04b10a/q1.py`, `q4.py`, `checks.py`: ties, nine boxes, hit batters by side and height, zone share by count, walks, runs, Command's worth. Merge nothing."*
+
+## 523a. The architect's ruling on 4b10a: accepted, one claim narrowed; the build waits for the outside answer (Dec 26, 2026)
+**Checked.** 523's shapes and axes agree with my own reading on every MLB day (`r24arch/slant.py`: the axis within 1 degree, the lengths within .02 ft). The merge changed nothing in `js/`.
+**Walks, read again on all days** (`r24arch/slantwalk.py`, luck taken out, 225 to 692 pitcher-years a type):
+| | FF | SI | SL | CH |
+|---|---|---|---|---|
+| Walks go with the length / the width | +.68 / +.25 | +.61 / +.25 | +.53 / +.32 | +.31 / +.42 |
+| Walk %, shortest fifth to longest | 6.6 to 9.8 | 6.0 to 8.8 | 6.9 to 9.4 | 7.1 to 8.5 |
+| Walk %, narrowest fifth to widest | 7.3 to 8.5 | 6.9 to 7.9 | 7.7 to 9.1 | 7.0 to 8.5 |
+
+- So "Command sets the length only" is **right for fastballs, too strong for the rest**: the width counts about a third as much for four-seamers and sinkers, half as much for sliders, and as much or more for changeups. Command should move both, the length more. *This is a link between pitchers, not proof of cause.*
+- **520j's pair test is withdrawn as evidence** (523, 2b): our own pairs share nothing either, though most of our spread is aim.
+**Why the build waits** (Claude's default, under the owner's rule to stop and ask when a cause isn't known): the lever rests on how much of the spread is miss and how much is aim. Our data can't tell them apart, and .40 ft is an assumption. `gemini/slanted-misses.md` asks for measured misses against a known target. If nothing is published, build E1 and E2 as arms and let the season's whole curves choose.
+**The order when it goes on:** E1, E2 (with Command on both, the length more), then E3, places by count, as its own arm. Walks with the bases full stay without a cause: *place isn't it*. A question of their own later.

@@ -117,3 +117,8 @@ Q6. How do MLB pitchers choose targets, side and height together, when they are 
 - End Q1 to Q3 with one small table I could build from: for each pitch type, the SD of the MISS along the axis and across it, and how the axis should follow the arm angle.
 - If the published evidence is thin, say so. A plain "nobody has measured this" helps me.
 - Don't write code. Answer Q1 and Q2 fully before moving on. If you run out of room, stop there and I'll ask for the rest.
+
+=== EXTRA DATA (measured after the question was first sent) ===
+J) The axis is the arm angle plus about 15 degrees, for all eight pitch types (slope .92 to 1.01). Please explain the 15 (Q4).
+K) MLB walk rate by the pitcher's own oval, shortest fifth to longest, then narrowest fifth to widest: four-seam 6.6 7.2 8.1 8.7 9.8 | 7.3 7.7 8.6 8.3 8.5. Sinker 6.0 6.9 7.5 8.1 8.8 | 6.9 7.0 7.8 7.6 7.9. Slider 6.9 7.7 8.1 8.7 9.4 | 7.7 7.7 7.7 8.8 9.1. Changeup 7.1 7.5 7.9 7.9 8.5 | 7.0 7.5 7.5 8.2 8.5. So for fastballs the LENGTH goes with walks far more than the width (correlation .68 against .25). Does that fit command being mostly release timing (Q5)?
+L) About Table E: my simulator's pairs also share nothing, although most of its spread is aim, because it picks a new target every pitch. So Table E can't separate missing from aiming. Do MLB pitchers and catchers repeat targets, or move them every pitch?
