@@ -17462,3 +17462,12 @@ Three patterns: ours **do nothing at 1-1**, go **half as far off the plate at 0-
 
 **What it asks of the engine.** Our pitcher picks an edge, up or down, left or right, then lands near it. MLB's aims round one place for that type, batter's side and count, .2 to .35 ft either way, and the arm does the rest. **Step 4b10b builds that** (`docs/overhaul/r24/04b10b-miss-and-aim.md`). It replaces 523's levers and holds E1 to E3 in one frame.
 **Limit:** if the game is ever sold, look at the data's license first (non-commercial).
+
+## 525. The home edge, piece by piece: much of it is the first inning (the architect, Dec 26, 2026; for step 4d)
+`r24arch/homeedge.py`, `homefirst.py`, `homemiss.py`, `out/`; MLB 2024 to 2026 beside four of our seasons. All tables stand in `docs/overhaul/r24/gemini/home-edge.md` (the question sent out).
+- **Whole:** home hitters +7.6 wOBA points, strikeouts -.96, walks +.41 per 100. Ours +.4, -.04, -.02. Nothing in contact or defense.
+- **By inning:** strikeouts -3.4 in the 1st, -1.7 in the 2nd and 3rd, -.4 to -.55 after. The 1st alone gives 45 % of the wOBA edge of innings 1 to 8. *501d and 518 read only the whole, so they missed this: another thing an average hid.*
+- **Visiting starters** strike out 19.9 % of first batters, home starters 24.2; the gap is gone after about 18 batters. On their first five pitches they throw .29 mph slower, but speed explains about a tenth of the missing swings and misses.
+- **The wait's length changes nothing. Pitchers miss their target by .8 % less at home**, all game. Umpires help home hitters about half a point within 2 inches of the edge, 2026 included.
+- **Clubs hardly differ** once their strength is out. Travel east looks costly and west not, but strength isn't out of that table.
+- **Cause unknown:** which side is off in the 1st. Asked outside before 4d is built. 4d's goal in the map widens to the edge's *shape by inning*, not only its size.
