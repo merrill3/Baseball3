@@ -69,11 +69,11 @@
 | 4b24 | **Contact's leftovers** | Do the swings a better contact hitter saves go where MLB's go, and is swinging harder worth what MLB's is? | measure on a copy, then the port; `04b24-leftovers.md` | 516a, 517d to 517f | **done on a copy** (`m1`, 520, 520a); **in the game** (520b) |
 | 4b25 | **Hard flies that stay in** | Why do flies hit 95 mph and up that stay in the park fall for hits half as often as MLB's (.060, MLB .112): the wall's height, catches at the wall that are too sure, or carry that varies too little? **And why do low liners become doubles too often (+.088), which hides it in the total?** | port 4b24, then measure; `04b25-deep-flies.md`; the parks' own part to 12c | 518a, 520a | 0 of 2; **runs now** (521) |
 | | **C. How a pitch plays** | | | | |
-| 5 | Hanging pitches, measured | How much of "flat means over the middle" is only the ball dropping less? What does each type's row read once pitches are chosen right? | measure | R2.4h, 3.10 | to write |
+| 5 | Hanging pitches, measured | How much of "flat means over the middle" is only the ball dropping less? What does each type's row read once pitches are chosen right? **And sliders and sweepers thrown low too seldom (under 1.5 ft 25 and 18 %, MLB 32 and 26): half of why they're missed at the wrong height (520e)** | measure | R2.4h, 3.10 | to write |
 | 6 | Hanging pitches | Does a flat pitch end up where MLB's does, and cost what MLB's does, for all eight types? | ship | R2.4h | 0 of 2 |
 | 7 | Movement, the last try | Which lands on MLB's movement, the saved build or spin first with seams on top (457a)? The better one is built | reach, then ship | R2.4a, 3.9 | 2 of 3 used |
 | 7b | Spin efficiency, a shown rating | Is each pitch's efficiency saved, shown (with the spin split bar) and worth what MLB's is? | ship | roadmap row R2.4a | 0 of 2 |
-| 7c | Whole-league check | After A to C, does the league still read like MLB's on fresh seeds? Nothing is built | measure | new | |
+| 7c | Whole-league check | After A to C, does the league still read like MLB's on fresh seeds? Nothing is built **Owns grounders' direction, the widest curve left (9.8 % in the wrong place, MLB .9): measure first whether it is where infielders pick balls up or where hitters send them (520e)** | measure | new | |
 | | *The gap scan (`gap-scan.md`, the owner's rule) runs in full on 4b13's point, here at 7c and in R's final review, and short in every shipping step* | | | | |
 | | **D. Adjusting** (🚩 **a talk with the owner comes first, before step 8 is sent**) | | | | |
 | 8 | Saved adjustments | Can a player carry a change that is saved, and nothing moves when there is none? (Also: new leagues get their own hidden draws) | ship | R2.4e | 0 of 2 |

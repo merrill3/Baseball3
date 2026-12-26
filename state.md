@@ -17122,3 +17122,17 @@ The owner pasted an outside answer to `gemini/deep-flies.md`. Each claim used wa
 4. **Plain walls are hard too** (its test 2): plain parks at 35 to 40 degrees, within 10 ft of the shortest homers there .13, 10 to 20 ft .06, 20 to 30 ft .013, past 30 ft .002. It foretold .08 to .14 at the wall (right) and .006 to .011 in the open (too high). **Balls lost in the sun or between two fielders are too few to build.**
 5. **Doubles** should stay about .04 a team-game under MLB's total until 12c brings odd walls (hard flies in the four odd parks and the tall zones, over what plain parks give). New gate for 4b25: 1.50 to 1.60.
 6. *Not checked, used only as a pointer:* its budget for the spread of carry (wind 8 to 11 ft, the ball's drag 6 to 9, air 6 to 7, spin 3 to 5), for the weather step after R.
+
+### 520e. The owner: "Does the full distribution match, not just the averages?" (the architect, Dec 26, 2026)
+**About half does.** `whole.py` on today's contact (`r24-04b24/out/whole-m1.txt`): of 66 curves 33 are within 2 x MLB's own change from year to year, 20 are 2 to 4 x, 13 over 4 x. Good: exit speed, bat speed, a game's runs, homers, walks and strikeouts, most of the players' spreads. Off: which way the ball goes (most of all grounders, 9.8 % in the wrong place, MLB .9), where slow pitches are missed by height, launch angle (4.6 %, MLB .7), hitters' averages (22 %, MLB 6).
+1. **Slow pitches' misses by height, taken apart** (`r24arch/missheight.py`; one part at a time swapped for MLB's):
+
+| | Now | MLB's places | MLB's swings | MLB's misses a swing |
+|---|---|---|---|---|
+| Sliders | 13.9 | **7.4** | 11.6 | 12.0 |
+| Sweepers | 13.1 | **6.2** | 13.4 | 11.1 |
+| Curves | 17.7 | 14.0 | **9.2** | 12.7 |
+| Changeups | 8.9 | 6.2 | **3.6** | 9.1 |
+
+   Sliders and sweepers: **too few thrown low** (under 1.5 ft: sliders 25 % ours, 32 MLB; sweepers 18 and 26), too many in the middle. That is steps 5 and 6. Curves and changeups: **hitters swing at high ones** (3 to 3.5 ft: curves 45 %, MLB 20; changeups 57 and 33). That is 4b20b. *One curve, two causes, so two steps; neither alone will close it.*
+2. **Grounders' direction had no step of its own.** Now 7c owns it, with one measurement before it: is it where infielders stand and pick balls up, or where hitters send them?
