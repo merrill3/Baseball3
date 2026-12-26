@@ -1,15 +1,12 @@
-# Hitters' averages and hits on balls in play (400 plate appearances and up): level, spread, and the spread left after luck, beside MLB.   python3 -I hitspread.py NAME=DIR,DIR..
-import pandas as pd,numpy as np,glob,sys
-H={'single','double','triple','home_run'}; O=H|{'field_out','strikeout','grounded_into_double_play','force_out','double_play','field_error','fielders_choice','fielders_choice_out','strikeout_double_play','triple_play'}
-def load(ps):
-    d=pd.concat([pd.read_csv(p,sep='\t',usecols=['batter','events','game_date'],low_memory=False) for p in ps]); d=d[d.events.isin(O|{'walk','hit_by_pitch','sac_fly'})]; d['y']=d.game_date.astype(str).str[:4]; return d
-def rd(n,d,grp):
-    r=[]
-    for _,x in d.groupby(grp):
-        g=x.groupby('batter').events; pa=g.size(); ab=g.apply(lambda e:e.isin(O).sum()); h=g.apply(lambda e:e.isin(H).sum()); hr=g.apply(lambda e:(e=='home_run').sum()); k=g.apply(lambda e:e.str.startswith('strikeout').sum()); q=pa>=400; a=(h/ab)[q]; b=((h-hr)/(ab-hr-k))[q]; nv=(a*(1-a)/ab[q]).mean(); nb=(b*(1-b)/(ab-hr-k)[q]).mean(); r.append([q.sum(),a.mean(),a.std(),max(a.var()-nv,0)**.5,b.mean(),b.std(),max(b.var()-nb,0)**.5,*np.percentile(a,[5,25,50,75,95])])
-    print(n,'hitters %d | average %.4f sd %.4f skill %.4f | on balls in play %.4f sd %.4f skill %.4f | average 5 25 50 75 95: %.3f %.3f %.3f %.3f %.3f'%tuple(np.mean(r,0)))
-rd('MLB',load(sorted(glob.glob('/root/b3-audit/ruled/pitches-202[456]-*'))),'y')
-for x in sys.argv[1:]:
-    n,_,f=x.partition('='); L=[]
-    for i,q in enumerate(f.split(',')): d=load(sorted(glob.glob(q+'/pitches-*'))); d['y']=str(i); L.append(d)
-    rd(n,pd.concat(L),'y')
+# Hitters' true spreads (luck out) and how they lean on each other: strikeouts, walks, homers, contact, wOBA. MLB and ours (state.md 527a).   python3 -I hitspread.py HE.pkl NAME=DIR,DIR ..
+import pandas as pd,numpy as np,glob,sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from multiprocessing import Pool; import homeedge as H
+def go(n,D):
+    R=D[D.pa].copy(); R['bb']=R.ev.eq('walk')*1.; R['hr']=R.ev.eq('home_run')*1.; R['kk']=R.k*1.; R['bip']=np.where(R.ev.str.startswith(('strikeout','walk','hit_by')),np.nan,R.w); S=D[D.swing.eq(1)].copy(); S['mi']=S.whiff*1.
+    for X in (R,S): X['u']=X.batter.astype(str)+'|'+X.y.astype(str); X['g']=pd.factorize(X.game_pk)[0]%2
+    c=R.groupby('u').size(); c=c.index[c>=300]; q=pd.concat([R[R.u.isin(c)].groupby(['u','g'])[['kk','bb','hr','bip','w']].mean(),S[S.u.isin(c)].groupby(['u','g']).mi.mean()],axis=1).unstack().dropna(); C=lambda a,b:(np.cov(q[a][0],q[b][1])[0,1]+np.cov(q[a][1],q[b][0])[0,1])/2; s=lambda a:max(0,C(a,a))**.5; t=lambda a,b:C(a,b)/(s(a)*s(b))
+    k=((q.kk[0]+q.kk[1])*50).quantile([.05,.1,.25,.5,.75,.9,.95]); print('%s (%d): true sd: strikeouts %.2f, walks %.2f, misses a swing %.2f, homers %.2f, wOBA %.3f, wOBA on contact %.3f | ties: K-HR %.2f, K-contact %.2f, K-wOBA %.2f, K-BB %.2f, BB-wOBA %.2f | K %% at 5/10/25/50/75/90/95: %s'%(n,len(q),100*s('kk'),100*s('bb'),100*s('mi'),100*s('hr'),s('w'),s('bip'),t('kk','hr'),t('kk','bip'),t('kk','w'),t('kk','bb'),t('bb','w'),' '.join('%.0f'%x for x in k)))
+if __name__=='__main__':
+    go('MLB',pd.read_pickle(sys.argv[1]))
+    for a in sys.argv[2:]:
+        n,x=a.split('='); 
+        with Pool(4) as P: go(n,pd.concat(P.map(H.one,[p for d in x.split(',') for p in sorted(glob.glob(d+'/pitches-*'))])))

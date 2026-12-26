@@ -1,4 +1,4 @@
-MLB hitters 207 | average 0.2531 sd 0.0255 skill 0.0162 | on balls in play 0.2984 sd 0.0309 skill 0.0186 | average 5 25 50 75 95: 0.212 0.235 0.253 0.271 0.294
-today hitters 255 | average 0.2462 sd 0.0298 skill 0.0229 | on balls in play 0.2937 sd 0.0323 skill 0.0219 | average 5 25 50 75 95: 0.197 0.227 0.246 0.267 0.294
-g7 hitters 251 | average 0.2476 sd 0.0296 skill 0.0227 | on balls in play 0.2944 sd 0.0336 skill 0.0238 | average 5 25 50 75 95: 0.197 0.228 0.248 0.267 0.296
-q3 hitters 249 | average 0.2339 sd 0.0240 skill 0.0148 | on balls in play 0.2782 sd 0.0273 skill 0.0136 | average 5 25 50 75 95: 0.196 0.217 0.233 0.249 0.275
+MLB (829): true sd: strikeouts 5.57, walks 2.43, misses a swing 5.90, homers 1.17, wOBA 0.024, wOBA on contact 0.043 | ties: K-HR 0.53, K-contact 0.68, K-wOBA 0.06, K-BB 0.26, BB-wOBA 0.55 | K % at 5/10/25/50/75/90/95: 12 14 17 22 26 29 32
+today (579): true sd: strikeouts 5.53, walks 2.41, misses a swing 6.10, homers 1.12, wOBA 0.021, wOBA on contact 0.041 | ties: K-HR 0.47, K-contact 0.74, K-wOBA 0.07, K-BB 0.20, BB-wOBA 0.47 | K % at 5/10/25/50/75/90/95: 14 15 18 22 26 30 32
+hu2 (577): true sd: strikeouts 5.27, walks 2.52, misses a swing 5.94, homers 1.09, wOBA 0.023, wOBA on contact 0.042 | ties: K-HR 0.54, K-contact 0.73, K-wOBA 0.09, K-BB 0.24, BB-wOBA 0.66 | K % at 5/10/25/50/75/90/95: 15 17 20 23 27 31 33
+w2 (583): true sd: strikeouts 4.07, walks 2.19, misses a swing 4.66, homers 1.43, wOBA 0.031, wOBA on contact 0.047 | ties: K-HR 0.34, K-contact 0.50, K-wOBA 0.03, K-BB -0.02, BB-wOBA 0.56 | K % at 5/10/25/50/75/90/95: 15 16 19 22 25 28 30

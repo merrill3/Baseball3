@@ -717,6 +717,8 @@
   const SWING = {
     radius: 2.75,      // bat radius plus ball radius, inches: a bigger *where* error misses
     missMs: 80,        // a *when* error past this many ms misses the ball
+    mistime: null,     // R2.4 step 4b10d, a lever: { cost: [fastballs, slow pitches], at: ms }, in place of timeRadius (B3.pitch.resolve)
+    pass: null,        // the same step: { mid, share: [fastballs, slow pitches], wider, sd: [fastballs, breaking, changeups] }, the *where* error as a miss counts it
     timeRadius: 0.7,   // share of the bat's reach (radius) lost at missMs; scales with the square of the *when*
                        // error (step 1.3: so velocity and Timing move whiffs, not only exit speed)
 
@@ -891,6 +893,7 @@
     // stays narrower than MLB's (said in state.md section 171).
     lean: 2.5,
     cons: 0.045,
+    wait: null,        // R2.4 step 4b10d, a lever: ms later by count, [balls][strikes] (B3.pitch.cpuTiming)
     readShare: 0.45    // share of an unread speed change that shows up as timing error (hitters adjust mid-swing)
   };
 

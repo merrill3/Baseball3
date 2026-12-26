@@ -17762,3 +17762,111 @@ Tools: `r24arch/walkwall.py`, `missuse.py` (checks added), `offset.py`.
 **Why MLB's walks narrow with use stays unexplained**, but the build doesn't need it: size our draws on MLB's pitchers weighed by their pitches.
 **4b10e, changed:** size each pitcher's own places and miss to MLB's regulars (table above, 1,500 up; every count's average place unmoved), then loosen the ties between counts (526c). Paper first with `offset.py`, then seasons. Told: balls' true spread at 500 up from 3.2 to 2.3 or less, walks' from 2.8 to 2.0 or less.
 **For the clubs' step:** the cliff at 13 % walks and the two lowest strikeout groups are who MLB drops.
+## 527. Step 4b10d: hitters who look early and wait with two strikes, and mistimed swings that miss as MLB's do, bring strikeouts back by themselves (24.2 to 22.5 %); two gates miss by a little, and Contact loses half its strikeouts (Dec 26, 2026; a cloud session on `claude/r24-04b10d`; levers, off by default)
+**Verdict**
+1. **Strikeouts came back without being fitted:** 22.49 % (MLB 22.38 on the same count, HU2 24.21; band 21 to 23.5). Told before playing: 22.2. Walks 8.63, runs 4.54, homers 1.186: all in their read bands.
+2. 🚩 **The lean alone does almost nothing, so I built a second thing (scope, Claude's default).** At MLB's own size it moves our misses by .4 points; matching MLB would need about ten times MLB's lean. The missing part: **a mistimed swing cost us far too few misses.** Very early on a breaking ball, MLB misses 95 % and ours missed 69; on time, MLB 14 and ours 31.
+3. 🚩 **Two of the four judged miss gates fail, narrowly.** Nine cells: one of nine over 2 (breaking with two strikes, +2.8; HU2 5.3). Two-strike heights: 3 of 20 cells over 5 (HU2 7). Types and misses by strikes pass. Two tries are used; I stopped.
+4. 🚩 **Side effect, to mend before the port: Contact brings half the strikeouts it did** (-1.56 points a sd, HU2 -3.11), and hitters' true strikeout spread falls to 4.1 points (HU2 5.2, MLB 5.6). MLB shows where it belongs (part 4).
+5. *I would accept W2, still off, and give Contact its part of the timing before any port.*
+
+**Data.** MLB every pitch 2024 to 2026 (2026 on the older ruler): 941,000 swings with bat tracking. Fitted on season 104's swings; tried on 104 to 107 (two tries); **judged once on 365 to 368**. `tools/lib/audit/r24-04b10d/` (`arms/w2.json`, `out/`, `plan.md` with the told numbers).
+
+**1. The judged seasons (365 to 368)**
+| Measure | MLB | Today | HU2 | **W2** | Passes at |
+|---|---|---|---|---|---|
+| Nine cells (group x strikes, same places), worst; over 2 | 1.4 by year | 5.6; 6 | 5.3; 5 | **2.8; 1** | 2: **misses by .8** |
+| Types x strikes, all swings, worst | 2.0 by year | 5.5 | 6.2 | **2.9** | 3: pass |
+| Two strikes by height, cells over 5 (300+ swings); worst | - | 8 of 21; 13 | 7 of 20; 12 | **3 of 20; 14** | 0: **misses** |
+| Misses by strikes, % | 25.9 / 25.8 / 24.4 | 25.9 / 25.6 / 24.6 | 26.8 / 27.2 / 26.0 | **26.0 / 25.6 / 25.2** | within 1: pass |
+| `whole.py`, typical curve (x an MLB season) | 1 | 2.2 | 1.8 | **1.8** | .2 worse: pass |
+| Exit speed / launch / direction, x | 1 | .5 / 6.3 / 7.1 | .6 / 6.3 / 6.8 | **1.2 / 6.0 / 7.3** | *read: exit speed and direction a little worse* |
+| Strikeouts, walks, % | 22.38, 8.22 | 22.79, 8.55 | 24.21, 8.93 | **22.49, 8.63** | read: in |
+| Runs, homers a team-game | - , 1.153 | 4.41, 1.134 | 4.28, 1.091 | **4.54, 1.186** | read: in |
+| Fouls a contact with two strikes, % | 51.3 | 53.3 | 53.2 | **50.9** | read |
+| wOBA by last pitch, curves / changeups | .279 / .276 | .255 / .279 | .238 / .265 | **.250 / .281** | read |
+| Strikeouts by time through the order | 23.5 / 20.8 / 19.5 | 23.2 / 22.4 / 21.2 | 24.6 / 24.0 / 22.3 | **23.2 / 21.9 / 20.2** | read |
+| A mph of fastball, strikeouts | +1.08 | +1.13 | +1.09 | **+1.39** | read |
+| Pitchers' strikeout spread, true sd | 4.67 | 4.58 | 4.57 | **4.71** | read |
+
+The three height cells: breaking balls under .6 ft -6.4 and from 3.5 ft +, -6.7; changeups under .6 ft -14.3 (hitters chase those in the dirt and we still touch too many).
+| Ours less MLB, 0 / 1 / 2 strikes, same places | Fastballs | Breaking | Changeups, splitters |
+|---|---|---|---|
+| HU2 | 1.3 / -.1 / -1.0 | -2.5 / 2.0 / 5.3 | -4.1 / 2.4 / 4.1 |
+| **W2** | -.5 / -1.7 / .7 | -1.5 / .4 / 2.8 | -.8 / .5 / -.4 |
+| Pulled past 15 degrees, %: MLB | 36.8 / 32.8 / 32.4 | 49.7 / 49.3 / 49.4 | 54.0 / 50.9 / 52.2 |
+| HU2 | 33.3 / 33.4 / 33.2 | 53.1 / 52.5 / 52.6 | 49.9 / 50.0 / 49.8 |
+| **W2** | 36.9 / 35.0 / 33.5 | 53.5 / 50.7 / 49.4 | 50.1 / 47.7 / 47.2 |
+| 95+ mph a ball in play, %: MLB | 43.9 / 44.1 / 41.3 | 32.2 / 33.3 / 31.9 | 29.2 / 30.5 / 30.7 |
+| HU2 | 43.1 / 43.4 / 39.1 | 34.9 / 35.0 / 30.7 | 34.4 / 35.0 / 30.1 |
+| **W2** | 45.6 / 44.9 / 40.6 | 36.2 / 36.3 / 32.4 | 36.4 / 36.4 / 31.4 |
+
+**Hard contact is about 1.5 points up:** badly mistimed swings now miss, so what is left is hit better. The exit speeds were fitted on the old, wider timing, so they need a small refit at the port.
+
+**2. What MLB does (part 1; `out/part1.txt`, `part1b.txt`)**
+- **The whole timing curve moves later; it hardly narrows.** Same places, bat's direction where it meets or passes the ball (degrees, lower earlier), 5th / 50th / 95th percentile:
+| | No strikes | One | Two | Spread (sd) |
+|---|---|---|---|---|
+| Fastballs | -19 / 6 / 30 | -16 / 8 / 33 | -15 / 9 / 35 | 15.0, 14.9, 15.2 |
+| Breaking | -47 / -15 / 16 | -42 / -12 / 17 | -38 / -10 / 19 | 19.1, 18.0, 17.4 |
+| Changeups, splitters | -45 / -14 / 13 | -40 / -11 / 16 | -37 / -9 / 17 | 17.6, 16.8, 16.5 |
+- **The years agree:** two strikes less none, 2024 / 2025 / 2026: fastballs +3.3 / 3.8 / 4.2, breaking +4.9 / 6.0 / 6.0, changeups +5.3 / 5.3 / 6.0.
+- **Balls count too.** Degrees from the average swing: 0-0 -2.4, 0-2 +3.3, 2-0 -4.5, 3-1 -4.0, 3-2 -.6. So the lean goes by count.
+- **What one number leaves over:** fastballs move 1 degree less than the average, slow pitches 1 more. Left out, about 1 degree each.
+- **Better readers don't lean less:** by thirds of chasing the two-strike shift on breaking balls is 5.2, 5.1, 6.1 degrees, on fastballs 3.7, 3.6, 3.9. So Recognition gets no part, as the brief allows.
+- **On two strikes about half of the fall in misses on slow pitches is the timing** (7.7 of 15.6 points on breaking balls); the rest is fewer misses at the same timing, about a quarter fewer on every type. On fastballs the later bat *costs* 2.6 points.
+- `miss_distance` wasn't used: Savant gives it only on swings that miss.
+
+**3. The levers** (all off by default)
+| Lever | What it does | From |
+|---|---|---|
+| `TIMING.wait` | ms later by count, -4.9 (2-0) to +3.6 (0-2) | MLB's degrees over our bat's .92 degrees a ms; **not fitted** |
+| `SWING.mistime` | reach x e^(-cost x ((ms - at) / 80)^2): fastballs 4.70 at -4 ms, slow pitches 4.31 at +7; in place of `timeRadius` | fitted to MLB's misses by direction |
+| `SWING.pass` | what else decides a miss: the middle moved and scaled, the spread more uneven over places | fitted to misses by height |
+| `noStrike`, `oneStrike`, `twoStrike` | .679, .422, .135 (1.034, .901, .646) | refitted beside them |
+| `TYPE.*.reach` | eight types' level held | refitted |
+
+The *where* error is much smaller now because timing took over most of the misses. `twoStrike` at .135 looks extreme; it is relative to a spread the uneven part widens.
+**Missed by the bat's direction, breaking, no strikes** (-40, -30, -20, -10, 0, +10): MLB 95 / 79 / 56 / 34 / 18 / 14. HU2 69 / 52 / 43 / 36 / 32 / 31. W2's fit is in `out/fit8-w2.txt`.
+
+**4. Contact: where it went, and where MLB has it** (`out/whocontact.txt`)
+Contact lived in the *where* error, which shrank. In MLB the best and worst thirds of hitters by misses time the ball alike (spread 17.6 against 17.9 degrees on breaking balls). **What differs is what a mistimed swing costs them:**
+| Best less worst third, points of misses | All | From timing | At the same timing |
+|---|---|---|---|
+| Fastballs | 9.6 | .0 | **9.6** |
+| Breaking | 13.1 | 1.9 | **11.2** |
+| Changeups, splitters | 15.5 | 2.0 | **13.5** |
+
+So the mend is named: Contact should scale `mistime.cost` (or the reach). *Hypothesis:* that also restores the hitters' strikeout spread. Not built and not sized: my two tries were used.
+
+**5. Told and played** (104 to 107; strikeouts, walks, homers)
+| | HU2 (104 to 106) | W1 | W2 |
+|---|---|---|---|
+| Told | - | 21.8, 8.8 | 22.2, 8.7, 1.25 |
+| Played | 23.93, 9.05, 1.117 | 21.87, 8.88, 1.224 | 22.24, 8.71, 1.222 |
+
+W1 was fitted only to swings with bat tracking. The slow swings Savant leaves out mostly miss, so its slow-pitch targets were 2 points low: my error, mended in W2.
+
+**6. What I decided** (Claude's defaults): the second lever (why: the lean alone can't reach the goal); the lean by count and not only by strikes (MLB's balls matter as much); no part for Recognition; misses fitted by direction, height, type and strikes, never strikeouts; season 104's swings alone for the fit.
+
+**Not sure:** I didn't trace why breaking balls with two strikes stay 2.8 over (paper said 2.0). Changeups in the dirt miss 14 too few. Late swings on slow pitches with two strikes miss too few on paper (27 against 43 % on breaking balls), a rare case. Contact's and a mph's worth are read across players, not by changing one rating, so other ratings are mixed in.
+`docs/plan.md` is left to the architect, as in 4b10c.
+**Checks.** Levers off: `test.js` 369 passed, `gametest.js 1000 7` passed, **checksum `8f71bea7`**, boot check and `seasontest.js` passed. (The first full run failed one test, *where the bat meets the ball*: my new argument to `place` had no default. Mended; the game always passes it, so both checksums and every season stand.) Levers on (W2): `gametest.js 1000 7` passed (checksum `914cbe1b`); **18 of 369 tests fail** (HU2 17). In the pitch and manager files, compared one by one: HU2's swing-path and Vision tests pass again, and two are new: *Launch narrows the spray* and *starters a fourth time through* (7.5 % of starts, MLB 4.5; fewer strikeouts and pitches a batter carry them deeper, a reading, not checked). They belong to the port.
+
+**Prompt for the next step (once ruled):** *"Read `state.md` 527. With `tools/lib/audit/r24-04b10d/arms/w2.json` on, give Contact its part of what a mistimed swing costs (`SWING.mistime`), sized on MLB's thirds of hitters (`whocontact.py`), until hitters' true strikeout spread and Contact's strikeouts a sd are back near MLB's. Then refit exit speed for the better-timed contact. Never fit the strikeout rate. Merge nothing."*
+
+### 527a. The architect's ruling on 4b10d: W2 is accepted and stays off; hitters' own differences must come back before the port (Dec 26, 2026)
+**Checked.** Seasons 365 and 366 replayed here with W2: strikeouts 22.36, walks 8.61, and the count-by-count sum agrees (`r24arch/ksum.py`: 22.39 against MLB's 22.40).
+**The second lever was right to build,** and the brief was wrong to name one number: a badly mistimed swing at a slow pitch must miss (MLB 95 %, ours 69). The two narrow gate misses (one of nine cells by .8, three height cells) are not worth a third try now; changeups in the dirt go to R2.5's list.
+🚩 **Not in the report: hitters became too different in how good they are** (`r24arch/hitspread.py`, 300 or more batters, luck out):
+| True spread | MLB | Today | HU2 | **W2** |
+|---|---|---|---|---|
+| Strikeouts, points | 5.57 | 5.53 | 5.27 | **4.07** |
+| Misses a swing, points | 5.90 | 6.10 | 5.94 | **4.66** |
+| Homers, points | 1.17 | 1.12 | 1.09 | **1.43** |
+| wOBA | .024 | .021 | .023 | **.031** |
+| Tie of strikeouts with homers; with wOBA on contact; with walks | .53; .68; .26 | .47; .74; .20 | .54; .73; .24 | **.34; .50; -.02** |
+
+*Reading, not proven:* in MLB strikeouts are what power costs. When misses came to depend on timing, which is alike for all, the hard hitters stopped paying. So Contact's part of the timing should mend the homers and wOBA as well; if strikeouts' spread comes back and those two don't, the cause is another one.
+**Next: 4b10f** (`docs/overhaul/r24/04b10f-contact-in-timing.md`, report 528), then 4b10e (526e), then one port of all.
+**Rule from this:** every step that changes misses, swings or contact reads `hitspread.py` beside MLB. League averages and curves passed here while the players' differences broke.
