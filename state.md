@@ -17462,3 +17462,78 @@ Three patterns: ours **do nothing at 1-1**, go **half as far off the plate at 0-
 
 **What it asks of the engine.** Our pitcher picks an edge, up or down, left or right, then lands near it. MLB's aims round one place for that type, batter's side and count, .2 to .35 ft either way, and the arm does the rest. **Step 4b10b builds that** (`docs/overhaul/r24/04b10b-miss-and-aim.md`). It replaces 523's levers and holds E1 to E3 in one frame.
 **Limit:** if the game is ever sold, look at the data's license first (non-commercial).
+
+## 524. Step 4b10b: MLB's miss and aim put our pitches where MLB's land; walks then rise to 10.4 %, because our hitters and umpire were fitted to the old places (Dec 26, 2026; a cloud session on `claude/r24-04b10b`; levers, off by default)
+**Verdict**
+1. **The places are right.** Arm A passes every place measure but one count by .2 points (0-2 in the zone: +1.7, limit 1.5). Nine boxes: 20.9 points wrong, now 5.8 (two MLB years: 7.7). Places by count off by over .1 ft: 31 side and 51 height of 151, now 0 and 0.
+2. 🚩 **Walks leave the band: 10.45 % (band 7.2 to 9.2, MLB 8.25, today 8.55).** Runs stay in: 4.72. It was told before playing (10.1 to 10.3).
+3. **The cause is shown, and it isn't the aim.** On the same places MLB's hitters and umpires turn 36.3 % of pitches into balls, ours 38.1. About 1.1 points of that is our hitters leaving pitches **below the zone** alone, .5 our umpire missing strikes **just inside the edge**. Today's game hides both by throwing 2.8 points too many pitches in the zone.
+4. **Arm B (a shorter miss) mends the totals by hiding it again:** walks 8.66, runs 4.41, but zone share up to 3 points off and hit batters .80 %. *I would take A, and fix the hitters' low chases and the umpire's edge next, before A is switched on.*
+
+**Data.** MLB every other day, 2024 to 2026 (1,063,243 pitches; 2026 on the older ruler; places fitted on 2024-25). Ours: fitted on paper, read on 104 to 107, **judged once on 357 to 360**. `tools/lib/audit/r24-04b10b/` (`arms/`, `out/`, `plan.md`).
+
+**1. The judged seasons (357 to 360)**
+| | MLB | Today | **A** | B |
+|---|---|---|---|---|
+| Tie of side and height, FF / SL / CU / CH | .27 / .47 / .54 / .46 | 0 / -.03 / -.02 / .04 | **.28 / .47 / .53 / .45** | .31 / .51 / .56 / .50 |
+| FF along / across, ft | .84 / .61 | .74 / .74 | **.84 / .61** | .83 / .57 |
+| SL; CU; CH | .96/.53; 1.08/.54; .95/.53 | .76/.77; .85/.83; .81/.77 | **.98/.55; 1.09/.55; .95/.54** | .96/.50; 1.07/.51; .92/.50 |
+| Nine boxes, points wrong | - | 20.9 | **5.8** | 7.5 |
+| Places by count off by over .1 ft, side / height of 151 | - | 31 / 51 | **0 / 0** | 1 / 0 |
+| Under 1 ft, all / two strikes, % | 8.3 / 12.7 | 5.6 / 8.2 | **8.5 / 12.6** | 8.2 / 12.4 |
+| Hit batters, %; same over other side | 1.12; 1.48 | 1.24; .57 | **.98; 1.38** | .80; 1.48 |
+| Zone share, pitchers' true spread, points | 3.1 | 3.9 | 3.4 | 3.6 |
+| Strikeouts / walks, % | 22.24 / 8.25 | 22.36 / 8.55 | 22.13 / **10.45** | 22.69 / 8.66 |
+| Walks with the bases full, % | 6.7 | 9.5 | 11.2 | 9.4 |
+| Runs, homers a team-game | - , 1.144 | 4.44, 1.126 | 4.72, 1.116 | 4.41, 1.109 |
+| Chase % / misses a swing, in and out | 30.0 / 16.3, 43.0 | 29.0 / 17.2, 42.5 | 27.8 / 17.1, 43.2 | 28.8 / 17.0, 43.3 |
+| Pitches a batter | 3.90 | 3.92 | 3.99 | 3.94 |
+
+| In the zone, % | 0-0 | 0-1 | 0-2 | 1-0 | 1-1 | 1-2 | 2-0 | 2-1 | 2-2 | 3-0 | 3-1 | 3-2 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| MLB | 51.4 | 42.4 | 29.3 | 52.7 | 47.2 | 34.8 | 56.5 | 53.9 | 43.6 | 60.8 | 58.7 | 55.7 |
+| Today | 54.0 | 45.3 | 31.8 | 55.0 | 50.4 | 37.8 | 58.5 | 56.7 | 46.8 | 60.5 | 61.4 | 58.4 |
+| **A** | 51.8 | 43.9 | **31.0** | 52.7 | 47.5 | 36.0 | 55.6 | 53.1 | 44.0 | 60.1 | 57.9 | 56.0 |
+| B | 54.4 | 45.6 | 31.9 | 55.1 | 49.8 | 37.1 | 58.6 | 55.7 | 45.7 | 62.6 | 60.3 | 58.7 |
+
+`whole.py`, share in the wrong place, today to A: all pitches 5.7 to **1.8**, swings 6.6 to 4.2, misses 10.3 to 7.0; walks a team 3.2 to **17.2**, pitchers' walks 13.7 to **39.9**. Balls in play hardly move.
+
+**2. Told and played** (104 to 107): strikeouts 22.3 told, 22.42 played; walks 10.1-10.3, 10.64; hit batters 1.05, .99; homers 1.13, 1.139; runs 4.65-4.75, 4.73. The walks' extra .3 to .5: about .25 is the played mix of pitchers and pitches, .1 the sum's own error, the rest not traced.
+
+**3. Where the walks come from** (`whowalks.py`; balls per 100 pitches, on A's paper places)
+| | Share of pitches | Ours / MLB's habits | From hitters | From the umpire |
+|---|---|---|---|---|
+| Below the zone | 22.5 | 16.2 / 14.9 | **+1.06** | +.31 |
+| In the zone | 48.5 | 2.6 / 2.0 | +.05 | **+.51** |
+| Off the side | 18.8 | 11.8 / 11.9 | -.31 | +.20 |
+| Above | 10.3 | 7.5 / 7.5 | +.05 | -.09 |
+
+- **Every count has it** (.3 points at 3-2 to 2.5 at 1-1). Swings at pitches .6 to 1.2 ft high over the plate: MLB 29 to 40 %, ours 20 to 31.
+- **Taken pitches .7 to .8 ft from the middle:** called strikes 82 to 89 % in MLB (each year), ours 67. Our umpire's edge is in about the right place but too soft. On 2025-26 alone the umpire's part inside the zone is .41.
+
+**4. What the levers are** (`PITCH.miss`, `CPU.pitch.place`; both `null` in `tune.js`)
+- **Miss:** two normals on arm angle + 15 degrees, 523c less .02 ft. Command moves the length to the power .7 and the width .4; own draws from the id carry the rest. No `wild`: tails are MLB's without it.
+- **Aim:** MLB's mean place by type, side and count (2026 against 2024-25: 4 side and 7 height cells of 160 off by over .1 ft), plus a scatter that fills each count's whole spread.
+- **Pitchers' own places** (MLB, luck out): .20 ft by side, .23 by height. *They were the missing piece:* one place for all put 2.5 points too many pitches in the zone, and up to 5 with two strikes.
+
+**5. The owner's choices, against MLB** (589 pitcher-seasons, fifths by size of miss, small to large)
+| Choice | MLB | In A |
+|---|---|---|
+| A nibbler aims farther off | **Yes:** the strongest thing pitchers differ in | Zone Intent moves the place in or out |
+| Nibbling pays with good Command | **Not seen, not refuted:** results allowed show no link (+.0009 ± .0015 xwOBA) | 🚩 its lever is there, at 0 |
+| Sharp pitchers throw more first-pitch strikes | **Yes:** 64.3 % down to 59.4 | The smaller miss does it alone; its lever is at 0 |
+| The buried two-strike pitch follows Command | **Yes, weaker:** a foot or more off, 20.2 % up to 24.5 | The miss gives most of it; its lever is at 0 |
+| Pitching inside a share of the time, sharp pitchers more | **Opposite:** past 1.2 ft inside 3.6 % up to 4.6; hit batters .77 up to 1.25 | 🚩 no second place needed; its lever is at 0 |
+New from MLB: **sharp pitchers aim farther off in every count** (8 % farther against 7 % nearer). In A as `place.command`.
+🚩 *The three at 0 with a flag or a lever are the owner's to rule on. None is gone from the code.*
+
+**6. Read, not judged**
+- **Command's worth fell, not rose:** one step (sd) .32 runs a 38 batters today, .22 in A, .17 in B. Command no longer sets the whole miss, and sharp pitchers aim farther off. R2.5 has to know.
+- **Pitchers' walks spread too wide:** true sd 2.95 in A (400+ batters), today 2.14, MLB about 1.5 (200+ in half the days). *Cause not traced.* The size of the miss and the zone share ties are also stronger than MLB's (-.45, MLB -.25).
+
+**7. What I decided** (Claude's defaults): own places split into parts for all his pitches, type, side and count group, as MLB's covariances give; the aim's scatter by count (the brief had one); scatter at 0-0, 0-2, 1-0 and 1-2 moved 2 to 5 % by hand for the zone share; Zone Intent .08, by eye between pitchers' spread of place and of zone share; Command's powers so that pitchers' miss spreads as 523c; the tie of batters' zones left out (one zone for all, as today).
+
+**Not sure:** why pitchers' walks spread so wide; MLB is half the days; paper used 104's pitchers; hit batters are .14 under MLB.
+**Checks.** Levers off: `test.js` 369 passed, `gametest.js 1000 7` passed, **checksum `8f71bea7`**, boot check and `seasontest.js` passed. Levers on (A): `gametest.js 1000 7` passed, no crash; **14 of 369 tests fail.** Most check the old aim's own parts, or need Command 89 to pin a pitch to its target; *swing path (pull 2.4 to 3.5 degrees, limit 2.5) and Vision's whiffs on curves I didn't trace.* They need work before a port.
+
+**Prompt for the next step (once ruled):** *"Read `state.md` 524. With arm A (`tools/lib/audit/r24-04b10b/arms/a.json`) on, fit two things to MLB's own rates by place: how often hitters swing at pitches below the zone, by type and count, and how sharp the umpire's edge is. Fit on places, not on the walk rate. Then read walks, strikeouts and pitchers' walk spread on fresh seeds. Merge nothing."*
