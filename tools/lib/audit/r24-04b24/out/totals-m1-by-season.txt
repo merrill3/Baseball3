@@ -1,0 +1,8 @@
+MLB: hits for 100 fair balls 32.47; 21.54 5.89 0.50 4.54
+m104 1 seasons | homers 1.149 | doubles 1.538 | triples 0.1425 | hits on grounders 0.2638 | double plays 0.6102 | runs 4.36 | average 0.234 | K % 22.45 | BB % 8.714 | fouls % 
+m105 1 seasons | homers 1.171 | doubles 1.565 | triples 0.1481 | hits on grounders 0.268 | double plays 0.6021 | runs 4.462 | average 0.2355 | K % 22.8 | BB % 8.909 | fouls % 
+m106 1 seasons | homers 1.151 | doubles 1.575 | triples 0.1506 | hits on grounders 0.2675 | double plays 0.6152 | runs 4.536 | average 0.2382 | K % 21.86 | BB % 9.017 | fouls 
+m341 1 seasons | homers 1.151 | doubles 1.586 | triples 0.1514 OUT | hits on grounders 0.2658 | double plays 0.6131 | runs 4.421 | average 0.2354 | K % 22.45 | BB % 8.712 | fo
+m342 1 seasons | homers 1.122 | doubles 1.572 | triples 0.1459 | hits on grounders 0.2644 | double plays 0.6391 | runs 4.479 | average 0.238 | K % 21.5 | BB % 8.783 | fouls % 
+m343 1 seasons | homers 1.137 | doubles 1.614 | triples 0.1669 OUT | hits on grounders 0.2662 | double plays 0.5908 | runs 4.432 | average 0.236 | K % 22.56 | BB % 8.643 | fou
+m344 1 seasons | homers 1.166 | doubles 1.609 | triples 0.1443 | hits on grounders 0.2642 | double plays 0.5997 | runs 4.412 | average 0.2358 | K % 22.77 | BB % 8.635 | fouls 

@@ -1,0 +1,18 @@
+m1, 7 seasons: mean, spread of one season, error of the mean | how often a fresh season, and the mean of four, is out (the unsure mean counted in)
+saved misses in play %       72.4286  2.9921  1.1309 |  22 %  10 %
+level fouls                   1.4300  0.0898  0.0339 |  62 %  70 %
+other fouls                  -0.0543  0.1536  0.0581 |   7 %   1 %
+best fifth strikeouts        15.9143  0.4741  0.1792 |  96 % 100 %
+exit speed, bat speed held   -0.0129  0.0778  0.0294 |   9 %   1 %
+harder swing                  1.0643  0.0127  0.0048 |   0 %   0 %
+homers                        1.1496  0.0166  0.0063 |   3 %   0 %
+doubles                       1.5799  0.0262  0.0099 |   2 %   0 %
+triples                       0.1500  0.0081  0.0031 |  44 %  40 %
+hits on grounders             0.2657  0.0017  0.0006 |   9 %   1 %
+
+best fifth less worst, points of swings (error from season to season)
+misses               MLB -16.75 (0.17) | none -16.92 (0.46) | m1 -16.47 (0.28) | moved +0.44 (0.54) of a gap of +0.17; same seasons 104-106 +0.04
+in play, under 2     MLB +12.26 (0.56) | none +10.07 (0.32) | m1 +11.55 (0.21) | moved +1.47 (0.38) of a gap of +2.19; same seasons 104-106 +1.63
+in play, 2 strikes   MLB +11.97 (0.42) | none +8.64 (0.20) | m1 +9.96 (0.23) | moved +1.32 (0.30) of a gap of +3.33; same seasons 104-106 +1.64
+fouls, under 2       MLB +4.43 (0.58) | none +7.94 (0.19) | m1 +6.05 (0.15) | moved -1.89 (0.24) of a gap of -3.51; same seasons 104-106 -1.68
+fouls, 2 strikes     MLB +4.79 (0.11) | none +6.60 (0.30) | m1 +4.80 (0.16) | moved -1.80 (0.34) of a gap of -1.82; same seasons 104-106 -1.62
