@@ -17099,3 +17099,10 @@ The gates left no room: level fouls and triples sit on their edges. Where it sta
 
 ### 520b. 4b24 is in the game (the architect, Dec 26, 2026)
 4b25's first part, checked and merged: the patch read line by line; `test.js` (368), `gametest 1000 7` (**checksum `30caa821`**) and `seasontest.js` pass here, the last one inside its time limit, with and without the patch (it missed the 90 s by 1.6 s on the session's machine, .3 s without). Pitch-for-pitch proof on season 104 is the session's. Two tests got more games or pitches at the same limit. The parks' run effects and the ratings' worth are measured again after 4b25's second part.
+
+### 520c. Hard flies that stay in: what our field does with MLB's own (the architect, Dec 26, 2026)
+Asked for by the owner ("Anything still weird? We could ask gemini"). MLB's 35,392 hard flies through our flight and field, each twice (`r24arch/deepfacts.py`, `deepfield.py`; the question is `gemini/deep-flies.md`). Read beside 4b25's own first read (`r24-04b25/out/n0.txt`), which agrees.
+1. **Most of the gap is the field, the rest our balls:** hits when it stays in: MLB .108, MLB's balls in our field .076, our own balls .059 (4b25's read).
+2. **Above 35 degrees our outfielders never miss.** MLB's 26 parks without Boston, Colorado, San Francisco and Pittsburgh: .241, .083, .033, .013 by launch (25, 30, 35, 40 to 50). Ours: .232, .060, .006, .000. *So odd parks are only part of it.*
+3. **More than half of our hits (54 %) are balls that reach the wall in the air;** past 30 ft short of it, from 30 degrees up, next to nothing falls.
+4. 🚩 **My brief was out of date:** it says a ball's own carry varies by about 3 ft. That was before the drag and spin draws; now it is about 10 ft (9 to 12), MLB 14.9 with parks, weather and tracking in it. Carry can't be the main cause on MLB's own balls, but it isn't done either.

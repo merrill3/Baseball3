@@ -1,0 +1,21 @@
+hard flies that stay in: hits by distance and launch, (n)
+               mean                                size                           
+L          (25, 30] (30, 35] (35, 40] (40, 50] (25, 30] (30, 35] (35, 40] (40, 50]
+D                                                                                 
+(0, 280]      1.000      NaN    0.000    0.004      1.0      NaN      4.0    450.0
+(280, 320]    0.200    0.059    0.013    0.007     75.0     68.0    302.0   2677.0
+(320, 340]    0.220    0.086    0.025    0.020    473.0    464.0   1071.0   1521.0
+(340, 360]    0.174    0.050    0.021    0.027   1319.0   1409.0   1680.0    709.0
+(360, 370]    0.155    0.044    0.029    0.065   1082.0   1045.0    697.0    124.0
+(370, 380]    0.222    0.081    0.051    0.040   1208.0    911.0    469.0     50.0
+(380, 390]    0.253    0.092    0.104    0.125    967.0    727.0    240.0     16.0
+(390, 400]    0.272    0.141    0.130    0.500    694.0    403.0     92.0      2.0
+(400, 450]    0.463    0.254    0.162    0.000    415.0    201.0     37.0      1.0
+Boston 768 all 0.251 by launch 25 30 35 40-50: 0.459 0.237 0.171 0.082
+Boston, Colorado, SF, Pittsburgh 3032 all 0.210 by launch 25 30 35 40-50: 0.423 0.187 0.104 0.040
+the other 26 20180 all 0.097 by launch 25 30 35 40-50: 0.241 0.083 0.033 0.013
+carry left over at the same speed, launch, side: sd 14.9 ft, 5 25 75 95: [-24.3  -8.7   9.2  23.3], n 29381
+70-90 mph, 0-20 degrees: n 30190 {'single': np.float64(0.48), 'double': np.float64(0.055), 'triple': np.float64(0.004)}
+   degrees off center 0 15 9338 {'single': np.float64(0.56), 'double': np.float64(0.007), 'triple': np.float64(0.0)} doubles a hit 0.012
+   degrees off center 15 30 11560 {'single': np.float64(0.476), 'double': np.float64(0.003), 'triple': np.float64(0.001)} doubles a hit 0.006
+   degrees off center 30 50 9274 {'single': np.float64(0.403), 'double': np.float64(0.167), 'triple': np.float64(0.01)} doubles a hit 0.288

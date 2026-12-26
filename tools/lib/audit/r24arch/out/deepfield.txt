@@ -1,0 +1,40 @@
+n 46259 hits 0.0797 | reach the wall in the air: share 0.141, hit 0.304; share of all our hits 0.538; height q [-0.2, 3.6, 7.8]
+in the air at the wall, hit by height                mean  size
+wh                       
+(-1.0, 4.0]   0.283  3341
+(4.0, 8.0]    0.342  2527
+(8.0, 10.5]   0.328   354
+(10.5, 14.0]  0.245    49
+(14.0, 60.0]  0.177    96
+                  mean                                                size                                       
+A         (25.0, 30.0] (30.0, 35.0] (35.0, 40.0] (40.0, 50.1] (25.0, 30.0] (30.0, 35.0] (35.0, 40.0] (40.0, 50.1]
+R                                                                                                                
+(-5, 3]          0.285        0.089        0.013        0.011          979          767          390           92
+(3, 6]           0.201        0.043        0.002        0.000          936          767          423          101
+(6, 10]          0.155        0.025        0.003        0.000         1171         1028          622          197
+(10, 20]         0.090        0.011        0.001        0.000         2624         2311         1644          603
+(20, 30]         0.058        0.002        0.000        0.000         1916         1819         1824          845
+(30, 50]         0.033        0.002        0.000        0.000         1391         1672         2751         2520
+(50, 80]         0.033        0.000        0.000        0.000          152          228         1079         4182
+(80, 300]        0.000        0.000        0.000        0.000            2            9           34         2415
+catch spot: feet from the fence 5 25 50 75 95 [6.9, 17.8, 31.9, 50.0, 86.0] ; caught share by feet of landing from fence {Interval(-5, 3, closed='right'): 0.7269999980926514, Interval(3, 10, closed='right'): 0.8949999809265137, Interval(10, 20, closed='right'): 0.9470000267028809, Interval(20, 30, closed='right'): 0.9710000157356262, Interval(30, 50, closed='right'): 0.9900000095367432, Interval(50, 300, closed='right'): 0.996999979019165}
+98 28 spinZ mean 381.3 sd 0.9
+98 28 airZ mean 381.9 sd 4.9
+98 28 dragZ mean 381.4 sd 8.6
+98 28 cutZ mean 381.4 sd 2.2
+98 28 spinZ+airZ+dragZ+cutZ mean 380.2 sd 9.9
+100 32 spinZ mean 386.5 sd 2.3
+100 32 airZ mean 386.1 sd 5.2
+100 32 dragZ mean 384.7 sd 7.6
+100 32 cutZ mean 386.2 sd 1.7
+100 32 spinZ+airZ+dragZ+cutZ mean 383.7 sd 9.2
+103 28 spinZ mean 392.4 sd 0.3
+103 28 airZ mean 392.2 sd 0.6
+103 28 dragZ mean 391.8 sd 1.9
+103 28 cutZ mean 392.4 sd 2.0
+103 28 spinZ+airZ+dragZ+cutZ mean 391.4 sd 3.5
+100 38 spinZ mean 363.1 sd 2.8
+100 38 airZ mean 362.9 sd 6.9
+100 38 dragZ mean 363.4 sd 10.0
+100 38 cutZ mean 362.7 sd 0.9
+100 38 spinZ+airZ+dragZ+cutZ mean 363.2 sd 12.4

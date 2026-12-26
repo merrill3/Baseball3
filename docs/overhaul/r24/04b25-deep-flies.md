@@ -23,7 +23,7 @@ Hard flies (95+ mph, 25 to 50 degrees) that stay in: .112 / .061. MLB's parks ru
 1. **MLB's own hard flies through our field first.** 515 found MLB's balls right on the whole; read these cells. If our field gives MLB's balls MLB's hits there, the fault is in where our balls come down; if not, it is the field.
 2. **Causes to tell apart, one number each, expected size first:**
    - catches at the wall that are too sure (`wallReach` 10.5 ft for everyone; `legs.wall`); balls off the wall and how fast they are played;
-   - carry that varies too little from ball to ball. MLB's needs 16 to 20 ft of it, contact gives ours about 3 (the note is near line 15189 of `state.md`): wind, weather and spin. *Is it enough without wind, which comes after R?*
+   - carry that varies too little from ball to ball. MLB's needs 16 to 20 ft of it, contact gave ours about 3 then; **now about 10** with the drag and spin draws, MLB 14.9 with parks and weather in it (520c): wind, weather and spin. *Is it enough without wind, which comes after R?*
    - flies nobody catches at 35 degrees and up (sun, two fielders, misjudged): MLB .041 and .016, ours .004 and .000;
    - tall walls and odd corners in single parks: **size it, but don't build it;** it is 12c's.
 3. **Low liners:** why does a soft one become a double: where the outfielder picks it up, how fast, or runners who are too bold? MLB's infield and outfield plays are in `fitof`'s data.

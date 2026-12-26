@@ -1,0 +1,12 @@
+# MLB facts on hard flies that stay in and soft low liners, for the Gemini question (state.md 520c).
+import pandas as pd,numpy as np,glob
+C='events launch_speed launch_angle hc_x hc_y hit_distance_sc inplay bunt stand home_team bb_type'.split(); d=pd.concat([pd.read_csv(p,sep='\t',usecols=C,low_memory=False) for y in (2024,2025,2026) for p in glob.glob('/root/b3-audit/ruled/pitches-%d-*'%y)]); d=d[(d.inplay==1)&(d.bunt!=1)&d.launch_speed.notna()]
+for c in ('launch_speed','launch_angle','hc_x','hc_y','hit_distance_sc'): d[c]=pd.to_numeric(d[c],errors='coerce').astype(float)
+H=['single','double','triple']; a=np.degrees(np.arctan2(d.hc_x-126,205-d.hc_y)); d['pull']=np.where(d.stand=='R',-a,a); d['ab']=a.abs(); f=d[(d.launch_speed>=95)&d.launch_angle.between(25,50)&(d.events!='home_run')]
+print('hard flies that stay in: hits by distance and launch, (n)')
+print(f.assign(hit=f.events.isin(H),D=pd.cut(f.hit_distance_sc,[0,280,320,340,360,370,380,390,400,450]),L=pd.cut(f.launch_angle,[25,30,35,40,50])).pivot_table(index='D',columns='L',values='hit',aggfunc=['mean','size'],observed=True).round(3).to_string())
+odd=['BOS','COL','SF','PIT']; 
+for n,g in (('Boston',f[f.home_team=='BOS']),('Boston, Colorado, SF, Pittsburgh',f[f.home_team.isin(odd)]),('the other 26',f[~f.home_team.isin(odd)])): print(n,len(g),'all %.3f'%g.events.isin(H).mean(),'by launch 25 30 35 40-50:',' '.join('%.3f'%g[g.launch_angle.between(x,y,inclusive='left')].events.isin(H).mean() for x,y in ((25,30),(30,35),(35,40),(40,50))))
+g=d[d.launch_speed.between(95,110)&d.launch_angle.between(25,40)&d.hit_distance_sc.notna()&d.pull.notna()]; X=np.c_[np.ones(len(g)),g.launch_speed-100,(g.launch_speed-100)**2,g.launch_angle-30,(g.launch_angle-30)**2,(g.launch_speed-100)*(g.launch_angle-30),g.pull/30,(g.pull/30)**2]; b=np.linalg.lstsq(X,g.hit_distance_sc.values,rcond=None)[0]; r=g.hit_distance_sc.values-X@b; print('carry left over at the same speed, launch, side: sd %.1f ft, 5 25 75 95: %s, n %d'%(r.std(),np.round(np.quantile(r,[.05,.25,.75,.95]),1),len(g)))
+s=d[d.launch_speed.between(70,90)&d.launch_angle.between(0,20)]; print('70-90 mph, 0-20 degrees: n',len(s),{k:round((s.events==k).mean(),3) for k in H}); 
+for lo,hi in ((0,15),(15,30),(30,50)): q=s[s.ab.between(lo,hi)]; print('   degrees off center',lo,hi,len(q),{k:round((q.events==k).mean(),3) for k in H},'doubles a hit %.3f'%((q.events=='double').sum()/q.events.isin(H).sum()))
