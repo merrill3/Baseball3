@@ -357,12 +357,14 @@ module.exports = function (t) {
     const third = (rows) => rate(rows.filter((x) => x.p.code === '1B' && ['LF', 'CF', 'RF'].indexOf(x.p.fielder) >= 0), (x) => x.p.runners[0] >= 3);
     more(third(going), third(still), 0.1, 'first to third on a single with the runner going');
     const dbl = (rows) => rate(rows.filter((x) => x.p.caught && x.p.code === 'LO'), (x) => x.p.runners[0] === 0);
-    // state.md 517 (514's BALL.freeze): a runner who held can be doubled off too, on a liner an infielder catches (MLB 17 %, 19 when it
-    // was measured on MLB's own balls); on an outfielder's catch still never. Before, never on any.
-    const liners = still.filter((x) => x.p.caught && x.p.code === 'LO'), byInf = liners.filter((x) => INFIELD.indexOf(x.p.fielder) >= 0);
-    const held = rate(byInf, (x) => x.p.runners[0] === 0);
-    assert.ok(byInf.length > 100 && held > 0.05 && held < 0.3, 'a runner who held is doubled off on some infielders\' catches: ' + held.toFixed(3) + ' of ' + byInf.length);
-    assert.ok(liners.every((x) => INFIELD.indexOf(x.p.fielder) >= 0 || x.p.runners[0] !== 0), 'and never on an outfielder\'s');
+    // state.md 517 (514's BALL.freeze): a runner who held can be doubled off too, on a liner (10 to 25 degrees) an infielder catches
+    // (MLB 17 % with any runners on, 25 % with first and second; here first and second, eight draws, about .18); on an outfielder's
+    // catch still never. Before, never on any.
+    const flat = list.filter((c) => c.la >= 10 && c.la < 25), liners = [];
+    for (let s = 0; s < 8; s++) liners.push(...plays(setup({ bases: ['AWY-SS', 'AWY-2B', null] }, 'freeze ' + s), flat).filter((x) => x.p.caught));
+    const byInf = liners.filter((x) => INFIELD.indexOf(x.p.fielder) >= 0), gone = (x) => x.p.runners[0] === 0 || x.p.runners[1] === 0, held = rate(byInf, gone);
+    assert.ok(byInf.length > 400 && held > 0.1 && held < 0.3, 'a runner who held is doubled off on some infielders\' catches: ' + held.toFixed(3) + ' of ' + byInf.length);
+    assert.ok(liners.every((x) => INFIELD.indexOf(x.p.fielder) >= 0 || !gone(x)), 'and never on an outfielder\'s');
     more(dbl(going), 0.05, 0, 'line drives double off a runner who was going');
     // Ground balls: the runner going beats the force at second more often.
     const dp = (rows) => rate(rows.filter((x) => x.c.la < 10), (x) => x.p.code === 'DP');
