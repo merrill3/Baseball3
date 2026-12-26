@@ -1,0 +1,42 @@
+hitter-seasons 1177
+bat speed mph at 5/10/25/50/75/90/95 %: 66.5 67.6 69.1 70.9 72.6 74.1 75.1 | misses a swing %: 14.8 17.1 20.9 25.1 29.6 33.0 35.0
+A) by bat-speed fifth: n, mph, misses beyond expected at 10/25/50/75/90 %, K, HR, wOBA
+  236 67.1 | -11.4 -8.1 -5.4 -0.6 +1.8 | K 16.6 HR 1.85 BB 7.9 wOBA 0.301, PA 395
+  235 69.5 | -7.6 -4.6 -1.5 +1.5 +4.5 | K 20.7 HR 2.69 BB 8.0 wOBA 0.307, PA 407
+  235 70.9 | -7.0 -3.0 +0.5 +4.0 +7.1 | K 22.1 HR 3.11 BB 8.0 wOBA 0.311, PA 419
+  235 72.2 | -4.4 -1.4 +1.7 +5.2 +8.6 | K 24.2 HR 3.57 BB 8.5 wOBA 0.319, PA 420
+  236 74.5 | -2.8 +0.0 +3.1 +6.5 +9.8 | K 25.1 HR 4.31 BB 9.0 wOBA 0.336, PA 468
+B) 300+ swings count (wOBA) rows: slowest to fastest bat, columns: fewest to most misses
+    120 (0.302)  48 (0.298)  42 (0.279)  16 (0.280)  10 (0.281)
+     51 (0.305)  68 (0.306)  56 (0.298)  38 (0.300)  22 (0.287)
+     42 (0.312)  45 (0.309)  43 (0.301)  56 (0.307)  49 (0.296)
+     16 (0.330)  43 (0.320)  49 (0.316)  61 (0.311)  66 (0.297)
+      7 (0.351)  31 (0.329)  45 (0.334)  64 (0.322)  89 (0.329)
+B) 60 to 300 swings count (wOBA) rows: slowest to fastest bat, columns: fewest to most misses
+     30 (0.259)  27 (0.267)  32 (0.231)  27 (0.272)  25 (0.232)
+      9 (0.282)  18 (0.268)  28 (0.259)  24 (0.261)  34 (0.247)
+      8 (0.249)  12 (0.304)  17 (0.261)  22 (0.265)  39 (0.248)
+      4 (0.293)  10 (0.270)  11 (0.292)  16 (0.300)  54 (0.257)
+      3 (0.204)   7 (0.272)   5 (0.280)  13 (0.261)  56 (0.262)
+C) one hitter, year to year: 587 pairs; change in mph 10/25/50/75/90 %: -1.29 -0.67 -0.05 +0.63 +1.30; share of it that is real 0.91
+   a mph gained: misses +0.201 +- 0.125, for the error in mph +0.220
+   a mph gained: K % +0.047 +- 0.158, for the error in mph +0.052
+   a mph gained: HR % +0.455 +- 0.053, for the error in mph +0.498
+   a mph gained: BB % +0.198 +- 0.098, for the error in mph +0.216
+   a mph gained: wOBA +0.008 +- 0.002, for the error in mph +0.009
+   a mph gained: swing length +0.065 +- 0.005, for the error in mph +0.071
+   a mph gained: attack angle +0.370 +- 0.075, for the error in mph +0.404
+   by fifth of change: mph, misses change 10/50/90 %, K, HR
+    -1.34 | -3.9 -0.2 +3.4 | +0.02 -0.45
+    -0.54 | -3.7 -0.1 +3.3 | -0.19 -0.50
+    -0.05 | -3.8 +0.1 +4.1 | +0.36 -0.02
+    +0.48 | -3.6 -0.3 +3.8 | -0.03 +0.21
+    +1.44 | -3.6 +0.1 +3.4 | -0.15 +0.75
+   between hitters a mph: misses +1.069
+   between hitters a mph: K % +1.101
+   between hitters a mph: HR % +0.309
+   between hitters a mph: wOBA +0.004
+D) the same hitter's own swings against the usual one (same type, place, strikes): mph off own average: misses beyond own
+   (-99, -12]: +4.4 (2%) | (-12, -8]: -3.0 (3%) | (-8, -5]: -3.4 (7%) | (-5, -3]: -2.7 (9%) | (-3, -1]: -1.2 (15%) | (-1, 1]: +0.1 (20%) | (1, 3]: +2.0 (20%) | (3, 5]: +3.0 (13%) | (5, 8]: +0.9 (8%) | (8, 99]: -8.5 (2%)
+   misses on swings with no bat speed measured 38.7, with 24.3, share without 7.0 %
+E) between hitters, misses on mph, swing length and attack angle together: +1.11 a mph, -0.23 a tenth of a foot, +0.77 a degree

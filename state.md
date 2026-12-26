@@ -17886,3 +17886,14 @@ MLB shows only who made it and who kept the job. Two current steps leaned on tha
 3. **4b10e, changed again:** not every pitcher is sized on MLB's regulars, for they are the ones who were kept. Every level of use gets its own row of 526e's table (300 to 800, 800 to 1,500, 1,500 up). What makes regulars alike is one number of its own, so that it can be taken down when clubs drop wild pitchers themselves (the clubs' step) and doesn't count twice.
 **Rule from this:** a spread or a tie copied from MLB is read by level of use, and a *price* (what more of one thing costs in another) is read within the same player where the data allows it, before it goes in the engine.
 *Still blind:* everyone in the data reached MLB. The minors' part of the choosing can't be seen here.
+
+### 527c. The price of power, whole: one hitter who gains a mph hits more homers and strikes out no more (Dec 26, 2026; for steps 8 to 12)
+`r24arch/powerprice.py`, `out/powerprice.txt`; outside question in `docs/overhaul/r24/gemini/power-price.md`. A mph of bat speed, points:
+| | Misses a swing | Strikeouts | Homers | wOBA |
+|---|---|---|---|---|
+| Between hitters (1,177 seasons of 300 or more swings) | +1.07 | +1.10 | +.31 | +.004 |
+| One hitter, year to year (587 pairs, corrected for error) | +.22 ± .14 | +.05 ± .17 | +.50 ± .06 | +.009 ± .002 |
+
+- Slow bats with the most misses are 4 % of slow-bat regulars and 18 % of the little used: some choosing shows inside MLB, but the tie is as strong among bench players (527b), so most of it would lie before MLB.
+- *Careful:* a hitter who gains speed may be healthier or better at everything, which hides a cost; and both years needed a job.
+- `SWING.speedCost` (.046) is the **owner's choice** (Session 10). No change without them; it comes up with the growth steps, once the outside answer is tested.
