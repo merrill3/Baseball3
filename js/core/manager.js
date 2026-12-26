@@ -68,44 +68,24 @@
   }
 
 
-  // Where each type is aimed (R2.4 step 4b5, fitted in 4b2; CPU.pitch.spots): { arm, low, across, far } for this type, batter's side
-  // and count: the chance of the pitcher's arm side of the plate, the chance low, the share of targets off the plate that miss past its side (the rest
-  // over or under it), and the feet off it x far. A sum on the log odds: the type's own number by side, plus its family's with two strikes or on 0-1.
-  function spotOf(W, type, side, d) {
-    const f = W.family[type], k = d.strikes === 2 ? 0 : d.strikes > d.balls ? 1 : -1, p = (at, by) => 1 / (1 + Math.exp(-(at[type][side] + (k < 0 ? 0 : by[f][k]))));
-    return { arm: p(W.arm, W.armBy), low: p(W.low, W.lowBy), across: W.across[type], far: W.far[type] };
-  }
-
-  // Where he aims this pitch (R2.4 step 4b10b, CPU.pitch.place; off without it): round one place for the type, the batter's side (0 same, 1
-  // opposite) and the count, feet to his arm side and up, with a small scatter on the miss's axis (B3.pitch.onAxis), turned turn[type] degrees where a type's needs it (4b10c). The place moves with
-  // the pitcher: his own draws (all his pitches, and each type), Zone Intent and Command (in or out from the zone's middle), and a share of the time he comes inside on purpose.
+  // Where he aims this pitch (R2.4 steps 4b10b, c and e; CPU.pitch.place): round one place for the type, the batter's side (0 same, 1 opposite)
+  // and the count, feet to his arm side and up, with a small scatter on the miss's axis (B3.pitch.onAxis). The place moves with the pitcher:
+  // his own draws, Zone Intent, and how far he misses (Command and his hidden part), in or out from the zone's middle.
   function placeOf(W, type, side, count, pit, who, r) {
-    const Z = B3.data.ZONE, at = W.at[type][side], mid = (Z.bottom + Z.top) / 2, balls = Math.floor(count / 3), two = count % 3 === 2 && balls < 3;
-    const c = Math.log(pit.commandSd / B3.tune.PIT.commandSd) - W.commandAt; // his Command: 0 the league's average, below 0 sharper
-    // His own place against the league's: parts for all his pitches, the type, the batter's side and the count group (2 with two strikes, 1 at 2-0, 3-0, 3-1 and 3-2, 0 else).
-    const o = pit.own && pit.own.type[type], N = W.own, k = two ? 2 : count === 6 || balls === 3 ? 1 : 0;
-    // Step 4b10e: with five rows in own.count the groups are the first pitch, behind (1-0, 2-0, 2-1), even or 0-1, two strikes and three balls;
-    // own.ahead [even or 0-1, two strikes] is a draw those two share, own.bat one for all his types by the batter's side, own.three the share of the shared parts left with three balls. PITCH.miss.regular
-    // narrows a starter's own parts (B3.pitch.missSize).
-    const five = N.count.length === 5, q5 = !five ? k : balls === 3 ? 4 : two ? 3 : count === 0 ? 0 : count === 1 || count === 4 ? 2 : 1, X = B3.tune.PITCH.miss, reg = X && X.regular && !pit.relief ? X.regular.share : 1;
-    const all = N.three !== undefined && q5 === 4 ? N.three : 1;
-    const mine = (i) => (o ? reg * (all * (N.all[i] * pit.own.all[i] + N.type[i] * o.place[i] + N.side[i] * o.side[side][i] + (N.bat ? N.bat[i] * pit.own.bat[side][i] : 0)) +
-      N.count[q5][i] * o.count[q5][i] + (N.ahead && (q5 === 2 || q5 === 3) ? N.ahead[q5 - 2][i] * o.ahead[i] : 0)) : 0);
+    const Z = B3.data.ZONE, X = B3.tune.PITCH.miss, at = W.at[type][side], mid = (Z.bottom + Z.top) / 2, balls = Math.floor(count / 3), two = count % 3 === 2 && balls < 3;
+    // The count's group: 0 the first pitch, 1 behind (1-0, 2-0, 2-1), 2 even or 0-1, 3 two strikes, 4 three balls.
+    const k = balls === 3 ? 4 : two ? 3 : count === 0 ? 0 : count === 1 || count === 4 ? 2 : 1;
+    // His own place against the league's (own: W.own's SDs x his hidden draws); a starter's narrowed by PITCH.miss.regular (B3.pitch.missSize).
+    const o = pit.own && pit.own.type[type], N = W.own, reg = pit.relief ? 1 : X.regular.share, all = k === 4 ? N.three : 1;
+    const mine = (i) => (o ? reg * (all * (N.all[i] * pit.own.all[i] + N.type[i] * o.place[i] + N.side[i] * o.side[side][i] + N.bat[i] * pit.own.bat[side][i]) +
+      N.count[k][i] * o.count[k][i] + (k === 2 || k === 3 ? N.ahead[k - 2][i] * o.ahead[i] : 0)) : 0);
     let a = at[0][count] + mine(0), z = at[1][count] + mine(1);
-    // Out from the middle of the zone x exp(far): a sharp pitcher aims farther off in every count, as MLB's do; a nibbler too, and more so
-    // with good Command (nibble); on the first pitch a sharp pitcher may come nearer (first), with two strikes farther still (bury).
-    const aim = balls === 3 ? 0 : pit.aim || 0;
-    let far = -W.command * c - W.intent * aim + (aim < 0 ? W.nibble * aim * c : 0);
-    if (count === 0) far += W.first * c;
-    if (two) far -= W.bury * c;
-    // Step 4b10e, place.room (a row for each of the five groups), in place of command, first and bury: a pitcher aims as near the middle as the
-    // size of the pitcher's own misses asks, Command's part and the hidden part alike (MLB's: .6 ft nearer for a ft more of scatter, less with three balls).
-    if (W.room && X) { const z0 = X.size[type], z1 = B3.pitch.missSize(X, type, pit, 0); far = -W.room[q5] * Math.log(z1[0] * z1[1] / (z0[0] * z0[1])) / 2 - W.intent * aim * reg; }
-    if (far) { const e = Math.exp(far); a *= e; z = mid + (z - mid) * e; }
-    if (W.inside.share && r.chance(W.inside.share * W.inside.count[count % 3 > balls ? 1 : 0] * Math.exp(-W.inside.command * c))) {
-      a = (side ? -1 : 1) * W.inside.at[0]; z = W.inside.at[1];
-    }
-    const s = W.spread[type], q = B3.pitch.onAxis(pit, W.axis + ((W.turn && W.turn[type]) || 0), r.normal(0, s[0][count]), r.normal(0, s[1][count])), x = a + q.arm;
+    // Out from the middle of the zone x e^far: nearer in the wider he misses (room; MLB's: .6 ft nearer for a ft more of scatter, less with
+    // three balls), farther out for a nibbler.
+    const aim = balls === 3 ? 0 : pit.aim || 0, z0 = X.size[type], z1 = B3.pitch.missSize(X, type, pit, 0);
+    const e = Math.exp(-W.room[k] * Math.log(z1[0] * z1[1] / (z0[0] * z0[1])) / 2 - W.intent * aim * reg);
+    a *= e; z = mid + (z - mid) * e;
+    const s = W.spread[type], q = B3.pitch.onAxis(pit, W.axis + (W.turn[type] || 0), r.normal(0, s[0][count]), r.normal(0, s[1][count])), x = a + q.arm;
     return { type: type, x: who.throws === 'L' ? x : -x, z: z + q.up };
   }
 
@@ -144,67 +124,16 @@
     },
 
     // The type: B3.ratings.pitchWeight (its usual share, its movement, the batter's side, the count, runners, the time through
-    // the order). The target: in the zone by a chance set by the count and Aim (a nibbler throws fewer strikes when ahead or
-    // even and works the corners, an attacker more and toward the middle), else off the plate; which side and how high by the type, the
-    // batter's side and the count (spotOf; R2.4 step 4b5), and with two strikes sometimes buried well off it.
+    // the order). The target: placeOf.
     pitch: function (d, g) {
-      const P = C().pitch, r = g.rng, Z = B3.data.ZONE;
+      const P = C().pitch, r = g.rng;
       const pit = g.teams[d.side].inp[d.pitcher].pit;
       const who = B3.pitch.who(g), side = who.bats === who.throws ? 0 : 1, count = d.balls * 3 + d.strikes; // R2.4 step 4: the batter's side, the count,
       // runners and the time through the order; the pitch's own pull by its movement (as the hooks read it at the norm's release and the mean park)
       const fb = (g.bases[1] || g.bases[2] ? P.runners : 1) * (g.teams[d.side].used[0] === d.pitcher ? P.times[Math.min(who.seen, 2)] : 1);
       const w = d.pitches.map((t) => B3.ratings.pitchWeight(t, pit.relief, B3.ratings.usePull(t, B3.tune.moveExpect(t, pit.q[t] || 0, pit.spin, pit.resid[t]), pit.resid[t] && pit.resid[t].u), t === pit.putAway, side, count, fb));
       const type = d.pitches[r.weighted(w)];
-      if (P.place && P.place.at[type]) return placeOf(P.place, type, side, count, pit, who, r);
-      // Aim (Session 16): a nibbler throws fewer strikes when ahead or even, an attacker more; with three balls both aim as
-      // Balanced does (MLB 2024-2025: the zone % a pitcher's walks don't explain shows up ahead and even, not with three balls).
-      // From R2.3m aim is continuous, from the hidden Zone Intent (B3.ratings, RATE.zoneK): aim -1 / 0 / 1 play exactly as the old
-      // Nibbler / Balanced / Attacker, with straight lines between and past them (aimSide's Nibbler or Attacker column by the sign).
-      const aim = d.balls === 3 ? 0 : pit.aim || 0;
-      const lean = (rows, j) => (aim < 0 ? rows[1][j] * (1 + aim) - aim * rows[0][j] : rows[1][j] * (1 - aim) + aim * rows[2][j]);
-      const sdr = pit.commandSd / B3.tune.PIT.commandSd;
-      const aimBy = (q) => Math.min(q[2], Math.max(q[1], Math.pow(sdr, q[0])));
-      // A nibbler's balls follow his Command (Session 34, step 2.1e item 1b, owner's choice: nibbling pays with good Command): his
-      // targets off the plate are x (his scatter / the average's) to P.nibble as well, so at Command 60 he aims as before, a sharp
-      // nibbler just off the edge (chased more, sometimes called a strike) and a wild one farther off (more balls). Built on the
-      // targets off the plate only: on the targets in the zone too, the same payoff took the league's edge % farther past MLB's.
-      // R2.3m: the payoff scales with how far he nibbles, the power x -aim (aim -1 is the old Nibbler's).
-      const cm = aimBy(P.commandAim), co = aimBy(P.commandOff || P.commandAim) * (aim < 0 && P.nibble ? Math.pow(sdr, -aim * P.nibble) : 1);
-      const away = B3.pitch.who(g).bats === 'L' ? -1 : 1; // the side of the plate away from the batter
-      const W = P.spots ? spotOf(P.spots, type, side, d) : null, arm = who.throws === 'L' ? 1 : -1;
-      const low = r.chance(W ? W.low : P.low[type]);
-      // First-pitch strikes (Session 34, step 2.1e item 3, owner's choice: Command's new job): on 0-0 a sharp pitcher aims in the
-      // zone more often (he trusts himself to hit a spot there), a wild one less, by P.first x (1 - his scatter / the average's).
-      const first = d.balls === 0 && d.strikes === 0 ? (P.first || 0) * (1 - sdr) : 0;
-      if (r.chance(P.zone[d.balls][d.strikes] + aim * P.aimSide[aim < 0 ? 0 : 2] * P.aimZone[d.balls][d.strikes] + (P.zoneType[type] || 0) + first)) {
-        // His targets follow his Command (step 1.4): sharper command aims nearer the edges, inside and out.
-        const inset = [lean(P.inset, 0) * cm, lean(P.inset, 1) * cm], gr = d.balls === 3 ? P.groove : 0;
-        const side = W ? (r.chance(W.arm) ? arm : -arm) : r.chance(0.55) ? away : -away;
-        const x = side * (Z.halfWidth - r.range(inset[0], inset[1]) - gr);
-        const dz = r.range(inset[0], inset[1]) + gr;
-        return { type: type, x: x, z: low ? Z.bottom + dz : Z.top - dz };
-      }
-      // With two strikes he sometimes buries the put-away pitch well off the plate (Session 18, bury and buryOff).
-      const buried = d.strikes === 2 && r.chance(P.bury[d.balls]);
-      // From Session 36 (step 2.1g item 5, C2, owner's choice) the buried pitch's distance follows his Command, x (his scatter / the
-      // average's) to P.buryCommand: a sharp pitcher buries it in the chase band, a wild one far off (or, by his scatter, back over).
-      const off = buried ? r.range(P.buryOff[0], P.buryOff[1]) * (P.buryCommand ? Math.pow(sdr, P.buryCommand) : 1) : r.range(P.chase[0], P.chase[1]) * co;
-      // Inside, off the batter's side of the plate (Session 37, step 2.1h item 1, owner's choice C-b, hit batters; the sizes Claude's
-      // defaults): a share of the targets off the plate that aren't buried, at any height, so MLB's spread of pitches inside reaches
-      // the batter (12 Statcast days: 1.4% of pitches cross 1.6+ ft inside; the engine had 0.14%, all from scatter, so every hit
-      // batter came from wildness). The share x (his scatter / the average's)^-insideCommand (a sharp pitcher pitches inside more
-      // often, a wild one less, so hit batters follow walks only as weakly as MLB's do, r 0.10) x insideCount[ahead in the count ? 1 :
-      // 0] (he comes inside mostly when ahead, where a ball seldom becomes a walk).
-      const inside = P.inside ? P.inside * Math.pow(sdr, -(P.insideCommand || 0)) * (P.insideCount ? P.insideCount[d.strikes > d.balls ? 1 : 0] : 1) : 0;
-      if (!buried && inside > 0 && r.chance(inside)) return { type: type, x: -away * (Z.halfWidth + r.range(P.insideOff[0], P.insideOff[1])), z: r.range(P.insideZ[0], P.insideZ[1]) };
-      if (W) {
-        const s = r.chance(W.arm) ? arm : -arm, o = off * W.far, mid = (Z.bottom + Z.top) / 2;
-        if (r.chance(W.across)) return { type: type, x: s * (Z.halfWidth + o), z: low ? r.range(Z.bottom, mid) : r.range(mid, Z.top) };
-        return { type: type, x: s * r.range(0, Z.halfWidth), z: low ? Z.bottom - o : Z.top + o };
-      }
-      if (low) return { type: type, x: away * r.range(-0.3, Z.halfWidth), z: Z.bottom - off };
-      if (r.chance(0.5)) return { type: type, x: r.range(-0.5, 0.5), z: Z.top + off };
-      return { type: type, x: away * (Z.halfWidth + off), z: r.range(Z.bottom + 0.2, Z.top - 0.2) };
+      return placeOf(P.place, type, side, count, pit, who, r);
     },
 
     // Swing or take: unless he is taking all the way, he swings when the pitch looks to cross inside his line for the count
