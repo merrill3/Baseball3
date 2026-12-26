@@ -1,0 +1,36 @@
+pfx_z median, four-seamers 1.31
+  all                                n 203937  top at attack 8:   nan (nan)  a degree of attack:  nan (nan)  bend   nan (nan) | mean attack 9.2
+    2024                             n  65180  top at attack 8:   9.6 (0.1)  a degree of attack: 1.13 (0.02)  bend -0.95 (0.01) | mean attack 9.3
+    2025                             n  69402  top at attack 8:   9.2 (0.1)  a degree of attack: 1.15 (0.01)  bend -0.97 (0.01) | mean attack 9.2
+    2026                             n  69355  top at attack 8:   nan (nan)  a degree of attack:  nan (nan)  bend   nan (nan) | mean attack 9.2
+Test 1: four-seamers, high backspin, one fall, by bat tilt
+  all of them                        n  20090  top at attack 8:   8.1 (0.2)  a degree of attack: 1.14 (0.02)  bend -0.90 (0.03) | mean attack 8.6
+  tilt 0 to 28                       n   5746  top at attack 8:   7.7 (0.3)  a degree of attack: 1.16 (0.03)  bend -0.86 (0.03) | mean attack 9.0
+  tilt 28 to 36                      n   9544  top at attack 8:   8.7 (0.3)  a degree of attack: 1.10 (0.02)  bend -0.94 (0.04) | mean attack 8.9
+  tilt 36 to 70                      n   4799  top at attack 8:   9.9 (0.6)  a degree of attack: 1.10 (0.08)  bend -1.03 (0.07) | mean attack 7.5
+  every pitch, tilt 0 to 28          n  51453  top at attack 8:   nan (nan)  a degree of attack:  nan (nan)  bend   nan (nan) | mean attack 9.3
+  every pitch, tilt 28 to 32         n  45597  top at attack 8:   nan (nan)  a degree of attack:  nan (nan)  bend   nan (nan) | mean attack 9.5
+  every pitch, tilt 32 to 36         n  47216  top at attack 8:   nan (nan)  a degree of attack:  nan (nan)  bend   nan (nan) | mean attack 9.4
+  every pitch, tilt 36 to 70         n  59668  top at attack 8:   nan (nan)  a degree of attack:  nan (nan)  bend   nan (nan) | mean attack 8.8
+Test 2A: attack 6 to 10, middle pitches, by how fast the attack angle climbs
+  climb rate 14 to 34                n   3726  top at attack 8:   9.2 (0.5)  a degree of attack: -0.00 (0.00)  bend -0.82 (0.05) | mean attack 8.0
+  climb rate 34 to 38                n   3947  top at attack 8:  10.0 (0.4)  a degree of attack: -0.00 (0.00)  bend -0.93 (0.07) | mean attack 8.1
+  climb rate 38 to 42                n   4038  top at attack 8:  10.5 (0.4)  a degree of attack: -0.00 (0.00)  bend -1.11 (0.06) | mean attack 8.0
+  climb rate 42 to 64                n   4195  top at attack 8:  11.8 (0.3)  a degree of attack: -0.00 (0.00)  bend -1.14 (0.05) | mean attack 8.1
+by fall and spin
+  fall 3 to 5                        n  35023  top at attack 8:   8.8 (0.1)  a degree of attack: 1.10 (0.01)  bend -0.89 (0.02) | mean attack 8.6
+  fall 5 to 6                        n  53417  top at attack 8:   8.9 (0.1)  a degree of attack: 1.11 (0.02)  bend -0.92 (0.02) | mean attack 7.7
+  fall 6 to 7                        n  69094  top at attack 8:   9.6 (0.1)  a degree of attack: 1.18 (0.01)  bend -0.96 (0.01) | mean attack 9.5
+  fall 7 to 9                        n  34685  top at attack 8:  10.4 (0.2)  a degree of attack: 1.11 (0.03)  bend -0.98 (0.03) | mean attack 10.9
+  fall 9 to 14                       n  11344  top at attack 8:  11.6 (0.2)  a degree of attack: 0.99 (0.04)  bend -1.01 (0.05) | mean attack 11.1
+  FF                                 n  58048  top at attack 8:   8.6 (0.1)  a degree of attack: 1.13 (0.01)  bend -0.90 (0.01) | mean attack 8.3
+  SI                                 n  41863  top at attack 8:   8.5 (0.1)  a degree of attack: 1.15 (0.02)  bend -0.93 (0.02) | mean attack 6.2
+  SL                                 n  27029  top at attack 8:   9.8 (0.2)  a degree of attack: 1.11 (0.02)  bend -0.98 (0.02) | mean attack 10.7
+  CU                                 n  10924  top at attack 8:  11.7 (0.3)  a degree of attack: 1.01 (0.03)  bend -1.01 (0.03) | mean attack 11.1
+  CH                                 n  23838  top at attack 8:   9.9 (0.2)  a degree of attack: 1.15 (0.02)  bend -0.98 (0.02) | mean attack 11.6
+Test 2B: exit speed, bat 71-75, pitch 90-96, 98th and 90th percentile by launch
+  medians of contact x, y 35.8 28.5
+  all                        n 47699 98th 108.3 108.4 109.4 109.9 109.6 109.3 107.8 | 90th 103.6 105.0 106.6 107.3 107.1 106.5 104.8
+  middle and outer, x near   n 14829 98th 108.3 109.1 109.9 110.4 109.5 109.6 107.9 | 90th 104.5 105.8 107.2 107.8 107.5 106.9 105.4
+  inner third                n 14467 98th 107.0 106.8 108.9 109.9 109.5 109.4 108.1 | 90th 101.8 102.8 105.5 106.7 106.5 106.1 104.3
+  x and y near, middle       n  6080 98th 107.8 107.8 109.8 110.7 110.1 109.7 107.4 | 90th 103.3 105.2 107.1 108.5 108.0 107.2 104.9

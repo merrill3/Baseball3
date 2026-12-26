@@ -17310,3 +17310,22 @@ One measuring pass, then stopped by the owner's new rule (charter 5.11, "Stop an
 2. **In the collision:** its hardest launch moves 1.8 degrees for each degree the bat climbs and sits 3 below a usual climb; MLB's moves about 1.13 and sits 1 to 2 above it. *MLB's attack angle has noise in it, which by itself lowers that slope; how much isn't known.*
 3. **Not the cause:** steeper swings (.7 degree), the mix of bat speeds or pitches.
 4. **Open: why.** Asked in `gemini/hard-hit-low.md`. The mend goes with 7b2 (it owns launch), since doubles at 100 mph and up (521a, point 5) likely hang on it.
+
+### 521c. The outside answer on hard, low balls, tested: two parts wrong in our collision, and MLB's attack angle likely reads about 2 degrees low (the architect, Dec 26, 2026)
+`r24arch/hardtest.py` (MLB, 203,937 balls in play), `hard3d.py` (its mends in a collision of our own, 2D checked against today's; the 3D one is new and has no lab data to check it against). All read one way: the .85 quantile of exit speed, a parabola in launch, its top against attack angle.
+
+| | Top, at an attack of 8 | A degree more attack moves it |
+|---|---|---|
+| **MLB** | **9.2 to 9.6** (four-seamers 8.6, curves 11.7) | **1.13 to 1.15** |
+| Our collision | 6.9 | 1.71 |
+| Rebound by the whole closing speed, grip .35, no cap, still 2D | 6.2 | 1.44 |
+| The same in 3D, bat tilted 32 degrees | 6.3 | 1.47 |
+| ... with attack angle read 2.5 degrees off at random | 7.0 | 1.28 |
+
+1. **Right: our bat gives glancing hits too much.** A softer closing speed gets a better rebound (`qs`), and slip is capped. Without both, a ball met 20 degrees under the best loses 2.6 mph and not 1.7. That is table C's flat part.
+2. **3D isn't needed for the slope.** Either mend, 2D or 3D, brings it to about 1.45, not the 1.3 it told. Its own test, a flatter slope for steeper bats, finds nothing (1.16, 1.10, 1.10, each ± .02 to .08), *but my 3D sum doesn't expect one either, so that test decides nothing.*
+3. **Likely: Savant's attack angle is read a little before contact, about 2 degrees low.** With attack held at 6 to 10, the top climbs from 9.2 to 11.8 as the bat turns up faster (± .6; it told 1 to 2, and flat would have refuted it). A shift of 1.9 closes what the mends leave. *Not proven: faster, steeper bats differ in other ways too.*
+4. **Right: spin.** Four-seamers top out 3 degrees lower than curves.
+5. **Partly: jammed balls.** They fall off faster below 0 (3.1 mph, middle and outer 1.3), but the drop stays on clean contact.
+6. **Wrong again: "attack angle falls 9 degrees from low to high pitches".** On balls in play 9.4 to 8.1; on four-seamers it *rises*, 5.8 to 8.2; at one depth it rises, 6.6 to 10.0. Our rule's sign stays (520l).
+7. **To 7b2,** one trial in this order: `qs` by the whole closing speed with grip .35 and no cap; then the rebound's share lost (`off`, `edge`) refitted; then, only if the top is still low, the climb raised by up to 2 with the off-center miss moved to match. Gate: launch at 100 to 105, 105 to 110 and 110 up, whole curves, and exit speed by launch (hard-hit-low.md's table C). 3D stays out unless this fails.
