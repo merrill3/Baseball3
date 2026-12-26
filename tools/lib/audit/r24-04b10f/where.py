@@ -1,0 +1,11 @@
+# A hitter's own share (log-odds a true sd of his own misses, same place, type, strikes, direction) by strikes and by in or off the zone: MLB (his other half) beside ours (the paper's chance, ARM's swings).   where.py REC ARM.json
+from paper import *; rec,arm=sys.argv[1:]
+def cut(d,y,z,sc):
+    k=cells(d).values; N=np.bincount(k); e=(np.bincount(k,y)/np.maximum(N,1))[k]; ok=N[k]>=8; w=e*(1-e); r=y-e; R=[]; out=(np.abs(d.in_.values)>.95)|(d.z.values<1.5)|(d.z.values>3.5)
+    for i in range(3): R+=[sc*(z[q]*r[q]).sum()/(z[q]*z[q]*w[q]).sum() for m in (*[d.s.values==j for j in range(3)],~out,out) for q in [ok&(d.g.values==i)&m]]
+    return np.array(R),k,ok,w,r
+M=pd.read_pickle('/root/w/mlbsw.pkl'); M=M[(M.bs>50)].reset_index(drop=True); y=M.miss.values.astype(float); _,k,ok,w,r=cut(M,y,np.ones(len(M)),1); h=(M.game%2).astype(int).values; X=pd.DataFrame(dict(b=M.bat,h=h,r=r*ok,w=w*ok)).groupby(['b','h']).agg(r=('r','sum'),w=('w','sum'),n=('r','size')); X=X[X.n>=250]; X['q']=X.r/X.w; U=X.q.unstack().dropna(); s=np.cov(U[0],U[1])[0,1]**.5; rel=np.corrcoef(U[0],U[1])[0,1]; z=X.q.reindex(pd.MultiIndex.from_arrays([M.bat.values,1-h])).values; g=np.isfinite(z); M=M[g].reset_index(drop=True); z=z[g]-np.nanmean(z[g]); a=cut(M,y[g],z,s/rel)[0]
+O=read(rec); n=O.groupby('id').id.transform('size').values; O=O[n>=300].reset_index(drop=True); Z=json.load(open(arm)); W=Z['SWING.mistime']; i=(O.g.values>0)*1; P=Z['SWING.pass']; f=O.own.values**np.array(W['own'])[i]*np.exp(np.array(W['path'])[i]*O.path.values) if 'own' in W else 1.; p=pmiss(O,a=Z,f=f,sf=O.own.values**(P['own']-1-P['wider']) if 'own' in P else 1.,lift=np.array([np.log(Z['TYPE.%s.reach'%t]/A['TYPE.%s.reach'%t]) for t in T])[O.t.values]) ; p=p
+if Z['SWING.noStrike']!=A['SWING.noStrike']: pass
+_,k,ok,w,r=cut(O,p,np.ones(len(O)),1); G=pd.DataFrame(dict(b=O.id,r=r*ok,w=w*ok)).groupby('b').sum(); q=G.r/G.w; z=q.reindex(O.id).values; so=np.sqrt(np.cov(q,aweights=O.groupby('id').size().reindex(q.index))); b=cut(O,p,z-np.average(z),so)[0]; print('own sd: MLB %.3f (halves agree %.2f), ours %.3f'%(s,rel,so))
+for i in range(3): print(GN[i],'0 1 2 strikes, in, off the zone: MLB',' '.join('%.2f'%v for v in a[5*i:5*i+5]),'| ours',' '.join('%.2f'%v for v in b[5*i:5*i+5]))

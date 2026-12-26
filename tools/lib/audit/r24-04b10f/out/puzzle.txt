@@ -1,0 +1,3 @@
+MLB    hitters 448 | true sd, log-odds: all 0.397 fast 0.394 break 0.528 change 0.611 | ties fast-break 0.46 fast-change 0.43 break-change 0.94
+w2-104 hitters 224 | true sd, log-odds: all 0.336 fast 0.343 break 0.415 change 0.515 | ties fast-break 0.46 fast-change 0.44 break-change 0.96
+h1-104 hitters 229 | true sd, log-odds: all 0.433 fast 0.408 break 0.554 change 0.569 | ties fast-break 0.64 fast-change 0.60 break-change 1.00
