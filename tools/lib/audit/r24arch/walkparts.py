@@ -1,0 +1,24 @@
+# The spread of pitchers' balls, by count and pitch type, and how tied the parts are within a pitcher (gemini/walk-spread.md).   python3 -I walkparts.py HE.pkl DIR,DIR
+import pandas as pd,numpy as np,glob,sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from multiprocessing import Pool; import homeedge as H, walkspread as W
+def cov(D,a,b,lo):
+    # true covariance of two parts of a pitcher's record, even games against odd ones, so neither luck nor a shared game enters
+    A,B=(d.groupby(['u','g']).v.agg(['mean','size']).unstack() for d in (a,b)); i=A.index.intersection(B.index); A,B=A.loc[i],B.loc[i]; ok=(A['size'].fillna(0).min(axis=1)>=lo)&(B['size'].fillna(0).min(axis=1)>=lo); A,B=A['mean'][ok],B['mean'][ok]
+    if len(A)<30: return np.nan,len(A)
+    return (np.cov(A[0],B[1])[0,1]+np.cov(A[1],B[0])[0,1])/2,len(A)
+if __name__=='__main__':
+    with Pool(4) as P: O=W.prep(pd.concat(P.map(H.one,[p for x in sys.argv[2].split(',') for p in sorted(glob.glob(x+'/pitches-*'))])))
+    M=W.prep(pd.read_pickle(sys.argv[1])); s=lambda D:pd.cut(D.c%3,[-1,0,1,2],labels=False); M['b']=M.description.isin(['ball','blocked_ball','hit_by_pitch'])*100.; O['b']=O.description.isin(['ball','blocked_ball','hit_by_pitch'])*100.; ball=M.groupby([s(M),'cell']).b.mean()
+    for n,D in (('MLB',M),('ours',O)):
+        D['xb']=ball.reindex(pd.MultiIndex.from_arrays([D.c%3,D.cell])).values; D=D[D.xb.notna()].reset_index(drop=True).copy(); D['v']=D.xb-D.groupby(['t','same','c'])['xb'].transform('mean'); D['cg']=np.where(D.c>=9,'3 balls',np.where(D.c%3==2,'2 strikes',np.where(D.c==0,'first pitch',np.where(D.c.isin([3,6,7]),'behind','even, 0-1')))); D['tg']=np.where(D.t.isin(['FF','SI','FC']),'fastballs',np.where(D.t.isin(['CH','FS']),'change/split','breaking'))
+        print('=====',n)
+        for k,L in (('cg',['first pitch','behind','even, 0-1','2 strikes','3 balls']),('tg',['fastballs','breaking','change/split']),('same',[1,0])):
+            p={a:D[D[k]==a] for a in L}; lo=25; v={a:cov(D,p[a],p[a],lo) for a in L}; print(k,'true sd:',' | '.join('%s %.2f (share %.0f%%)'%(a,max(v[a][0],0)**.5,100*len(p[a])/len(D)) for a in L)); print('   ties:',' | '.join('%s~%s %.2f'%(a,b,cov(D,p[a],p[b],lo)[0]/(v[a][0]*v[b][0])**.5) for i,a in enumerate(L) for b in L[i+1:]))
+        # walk rates themselves
+        q=D.assign(w=D.ev.eq('walk'))[D.pa].groupby('u').agg(n=('w','size'),w=('w','mean')); q=q[q.n>=200]; a=100*q.w; luck=(q.w*(1-q.w)/q.n).mean()*1e4; print('walk %% of pitchers with 200+ batters (%d): 5/10/25/50/75/90/95 %%:'%len(q),' '.join('%.1f'%x for x in a.quantile([.05,.1,.25,.5,.75,.9,.95])),'| sd %.2f, luck %.2f, true %.2f'%(a.std(),luck**.5,max(0,a.var()-luck)**.5)); z=D.groupby('u').v.agg(['mean','size']); z=z[z['size']>=800]['mean']; print('expected balls by place, 5/10/25/50/75/90/95 %:',' '.join('%+.1f'%x for x in z.quantile([.05,.1,.25,.5,.75,.9,.95])))
+        for a0,z0 in ((50,200),(200,350),(350,9999)):
+            e=D.assign(w=D.ev.eq('walk'))[D.pa].groupby('u').agg(n=('w','size'),w=('w','mean')); e=e[(e.n>=a0)&(e.n<z0)]; print('  pitchers with %d to %d batters: %d, mean walk %% %.2f, true sd %.2f'%(a0,z0,len(e),100*e.w.mean(),100*max(0,e.w.var()-(e.w*(1-e.w)/e.n).mean())**.5))
+        r=D[D.pa]; f=r.groupby('u').agg(n=('k','size'),k=('k','mean'),w=('ev',lambda x:x.eq('walk').mean())); f=f[f.n>=200]; print('  tie of walk %% with K %%: %.2f'%f.w.corr(f.k))
+        c3=D[D.c>=9]; print('  3-ball counts: zone share %.1f %%, balls %.1f %%; pitches that are with 3 balls %.1f %%'%(100*((abs(c3.plate_x)<.83)&c3.plate_z.between(1.6,3.5)).mean(),c3.b.mean(),100*len(c3)/len(D)))
+        # wildness by count: fewest-balls third of pitchers against the most-balls third (sorted on even games, read on odd ones), zone % by count
+        h=D[D.g==0].groupby('u').v.agg(['mean','size']); h=h[h['size']>=300]['mean']; t3=pd.qcut(h,3,labels=False); o=D[(D.g==1)&D.u.isin(t3.index)].copy(); o['th']=o.u.map(t3); o['iz']=100.*((abs(o.plate_x)<.83)&o.plate_z.between(1.6,3.5)); q3=o.groupby(['th','cg']).iz.mean().unstack().round(1); print('  zone % by count group, sharpest third / middle / wildest (sorted on other games):',' | '.join('%s %s'%(c,'/'.join('%.1f'%x for x in q3[c])) for c in q3)); sw=o.assign(s=o.swing.eq(1)*100.,oz=o.iz==0); print('  chase % on pitches off the plate, sharpest/middle/wildest third: '+'/'.join('%.1f'%x for x in sw[sw.oz].groupby('th').s.mean()),'| balls a 100: '+'/'.join('%.1f'%x for x in o.groupby('th').b.mean()),'| walks %: '+'/'.join('%.1f'%(100*x) for x in o[o.pa].assign(w=o.ev.eq('walk')).groupby('th').w.mean()))
+        g=D[D.u.isin(q.index[q.n>=200])].groupby('u'); m=pd.DataFrame({'w':a,'bf':q.n}); print('batters faced by walk third (fewest walks first):',' '.join('%.0f'%x for x in m.groupby(pd.qcut(m.w,3,labels=False)).bf.mean()),'| all pitchers, batters faced 25/50/75/95 %:',' '.join('%.0f'%x for x in D[D.pa].groupby('u').size().quantile([.25,.5,.75,.95])))

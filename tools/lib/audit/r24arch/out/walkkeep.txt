@@ -1,0 +1,26 @@
+===== MLB pitchers a season 818 ; batters by the most used 100/200/300/400 a season, %: 37 58 73 84
+  30-100 batters: 559 pitchers | walks 10.4 %, true sd 2.74 | strikeouts 19.8, sd 4.21 | wOBA allowed 0.352, true sd 0.034 | balls a 100 37.5, true sd 2.55
+  100-200 batters: 497 pitchers | walks 9.3 %, true sd 2.17 | strikeouts 21.7, sd 4.45 | wOBA allowed 0.322, true sd 0.022 | balls a 100 36.3, true sd 2.17
+  200-350 batters: 585 pitchers | walks 8.4 %, true sd 1.90 | strikeouts 24.0, sd 4.99 | wOBA allowed 0.297, true sd 0.022 | balls a 100 35.7, true sd 2.36
+  350-500 batters: 151 pitchers | walks 8.0 %, true sd 1.59 | strikeouts 21.5, sd 3.73 | wOBA allowed 0.316, true sd 0.026 | balls a 100 35.7, true sd 2.03
+  500-9999 batters: 320 pitchers | walks 7.4 %, true sd 1.46 | strikeouts 22.1, sd 4.34 | wOBA allowed 0.307, true sd 0.021 | balls a 100 35.5, true sd 1.87
+  starters, fifths by walk % in the first 40 % of the season (n 554): 4.7: 1.40 | 6.7: 1.36 | 7.8: 1.26 | 9.2: 1.22 | 12.0: 1.24 (batters faced after per batter before) | gone, under a tenth: 5%/1%/5%/13%/12%
+  starters, fifths by strikeout % in the first 40 % of the season (n 554): 14.5: 1.19 | 18.1: 1.26 | 21.1: 1.39 | 24.1: 1.25 | 29.2: 1.39 (batters faced after per batter before) | gone, under a tenth: 9%/9%/5%/9%/3%
+  starters, fifths by wOBA allowed in the first 40 % of the season (n 554): 250.9: 1.41 | 286.4: 1.30 | 310.4: 1.34 | 334.6: 1.17 | 382.2: 1.25 (batters faced after per batter before) | gone, under a tenth: 3%/5%/5%/7%/16%
+  relievers, fifths by walk % in the first 40 % of the season (n 702): 4.3: 1.26 | 6.8: 1.36 | 8.5: 1.39 | 10.6: 1.22 | 14.4: 1.13 (batters faced after per batter before) | gone, under a tenth: 5%/2%/9%/6%/12%
+  relievers, fifths by strikeout % in the first 40 % of the season (n 702): 15.2: 1.05 | 19.9: 1.21 | 23.0: 1.25 | 26.4: 1.43 | 32.9: 1.42 (batters faced after per batter before) | gone, under a tenth: 13%/8%/7%/3%/2%
+  relievers, fifths by wOBA allowed in the first 40 % of the season (n 702): 221.8: 1.42 | 265.9: 1.40 | 295.6: 1.34 | 321.4: 1.21 | 373.1: 0.98 (batters faced after per batter before) | gone, under a tenth: 1%/1%/4%/9%/18%
+  next season, fifths by walk %: 4.9: 433 to 369 batters | 6.5: 437 to 338 batters | 7.7: 387 to 279 batters | 9.0: 434 to 332 batters | 11.3: 313 to 215 batters
+  walk % year to year, r 0.55 (n 445)
+===== ours pitchers a season 606 ; batters by the most used 100/200/300/400 a season, %: 36 58 73 84
+  30-100 batters: 72 pitchers | walks 10.1 %, true sd 2.72 | strikeouts 22.2, sd 4.36 | wOBA allowed 0.311, true sd 0.031 | balls a 100 36.6, true sd 1.83
+  100-200 batters: 330 pitchers | walks 9.9 %, true sd 2.75 | strikeouts 23.9, sd 4.80 | wOBA allowed 0.305, true sd 0.018 | balls a 100 36.6, true sd 2.68
+  200-350 batters: 455 pitchers | walks 9.3 %, true sd 2.88 | strikeouts 24.3, sd 4.69 | wOBA allowed 0.302, true sd 0.019 | balls a 100 36.2, true sd 2.97
+  350-500 batters: 122 pitchers | walks 9.5 %, true sd 3.01 | strikeouts 22.1, sd 4.32 | wOBA allowed 0.312, true sd 0.023 | balls a 100 36.5, true sd 3.09
+  500-9999 batters: 222 pitchers | walks 8.3 %, true sd 2.79 | strikeouts 24.1, sd 4.11 | wOBA allowed 0.300, true sd 0.021 | balls a 100 35.3, true sd 3.17
+  starters, fifths by walk % in the first 40 % of the season (n 196): 4.3: 1.26 | 6.7: 1.39 | 8.3: 1.36 | 10.1: 1.37 | 13.9: 1.34 (batters faced after per batter before) | gone, under a tenth: 8%/0%/3%/0%/3%
+  starters, fifths by strikeout % in the first 40 % of the season (n 196): 16.1: 1.21 | 19.9: 1.42 | 23.0: 1.49 | 26.5: 1.29 | 31.1: 1.32 (batters faced after per batter before) | gone, under a tenth: 2%/3%/0%/3%/5%
+  starters, fifths by wOBA allowed in the first 40 % of the season (n 196): 240.9: 1.33 | 278.2: 1.22 | 300.7: 1.51 | 324.9: 1.27 | 359.3: 1.39 (batters faced after per batter before) | gone, under a tenth: 2%/5%/3%/0%/3%
+  relievers, fifths by walk % in the first 40 % of the season (n 725): 4.1: 1.36 | 6.9: 1.47 | 8.8: 1.39 | 11.1: 1.48 | 15.3: 1.38 (batters faced after per batter before) | gone, under a tenth: 4%/1%/1%/1%/3%
+  relievers, fifths by strikeout % in the first 40 % of the season (n 725): 16.1: 1.57 | 20.7: 1.34 | 23.6: 1.49 | 27.0: 1.28 | 33.5: 1.43 (batters faced after per batter before) | gone, under a tenth: 1%/4%/1%/4%/0%
+  relievers, fifths by wOBA allowed in the first 40 % of the season (n 725): 232.4: 1.63 | 275.8: 1.36 | 302.3: 1.34 | 328.4: 1.35 | 384.4: 1.48 (batters faced after per batter before) | gone, under a tenth: 1%/3%/3%/1%/3%

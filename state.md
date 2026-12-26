@@ -17714,3 +17714,10 @@ True spread between pitchers, points (MLB: balls a 100 pitches 2.2 each year, ba
 - **Not it:** how much each pitcher's throws scatter (20 % between pitchers both ways, MLB 20 and 25), and sharp pitchers aiming farther off (it narrows the spread, but doubling it hardly helps more).
 - **Not explained:** the two found parts bring it to about 2.5 at best (a guess: not played together). One season's spread has an error of about .1, so the small steps here are weak evidence.
 - **For the port of A, HU2 and 4b10d:** shrink the own places to MLB's sizes, fit Zone Intent after that, and read the spread on four seasons. If it is still over 2.5, stop: the rest is a puzzle for the outside question.
+
+### 526c. The walk spread, seen by use: our regulars are as different as MLB's fringe (the architect, Dec 26, 2026; it corrects 526b's weight)
+Prepared for the outside question (`docs/overhaul/r24/gemini/walk-spread.md`, all tables there; `r24arch/walkparts.py`, `walkkeep.py`; HU2 on 361 and 362).
+- **True spread of walk rate by batters faced** (30 to 100 / 100 to 200 / 200 to 350 / 350 to 500 / 500 up): MLB 2.74 / 2.17 / 1.90 / 1.59 / **1.46**; ours 2.72 / 2.75 / 2.88 / 3.01 / **2.79**. The little used are alike; ours don't narrow with use. Strikeouts and wOBA allowed spread as MLB's do, so it is walks alone.
+- **Our clubs hardly react to results:** the worst fifth of relievers by wOBA in the first 40 % of a season faces .98 batters after for each before in MLB (18 % almost vanish), ours 1.48 (3 %).
+- **Counts are tied too tightly within a pitcher:** first pitch with two strikes .52 (MLB .31), with three balls .98 (.65).
+- Leading guess, not proven: who gets the innings, and Command drawn free of the other skills. Hold any fix until the outside answer is tested; 526b's two small parts stand.
