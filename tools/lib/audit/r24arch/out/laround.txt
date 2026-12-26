@@ -1,0 +1,11 @@
+whole degrees: MLB 1.000, ours 0.100 | balls 372606 371196
+as whole.py cuts     all  wrong 4.3  MLB 0.7 | ours less MLB from -70 by 10: -0.9 -0.7 -0.5 +0.1 +0.6 +0.9 +0.9 +0.5 -0.2 -0.7 +0.3 +1.0 +0.1 -0.8 -0.6
+as whole.py cuts     FF   wrong 3.8  MLB 1.5 | ours less MLB from -70 by 10: 
+as whole.py cuts     CH   wrong 7.3  MLB 1.5 | ours less MLB from -70 by 10: 
+as whole.py cuts     SL   wrong 5.8  MLB 1.5 | ours less MLB from -70 by 10: 
+as whole.py cuts     CU   wrong 5.6  MLB 2.3 | ours less MLB from -70 by 10: 
+cut on half degrees  all  wrong 4.2  MLB 0.7 | ours less MLB from -70 by 10: -0.9 -0.7 -0.5 -0.0 +0.5 +0.8 +0.7 +0.4 -0.1 -0.6 +0.4 +1.2 +0.2 -0.8 -0.5
+cut on half degrees  FF   wrong 4.0  MLB 1.5 | ours less MLB from -70 by 10: 
+cut on half degrees  CH   wrong 6.9  MLB 1.5 | ours less MLB from -70 by 10: 
+cut on half degrees  SL   wrong 5.4  MLB 1.5 | ours less MLB from -70 by 10: 
+cut on half degrees  CU   wrong 5.2  MLB 2.3 | ours less MLB from -70 by 10: 
