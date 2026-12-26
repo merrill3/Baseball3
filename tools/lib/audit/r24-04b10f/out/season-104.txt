@@ -20,3 +20,4 @@ pitchers, 200+ batters: walk % true sd, 5th 50th 95th; strikeouts the same; zone
   MLB     1067 walks 1.79 (4.6 7.8 12.2) strikeouts 4.66 (15.5 22.6 32.3)
   W2      1587 walks 2.70 (4.1 8.5 14.5) strikeouts 4.67 (14.7 22.0 31.5)
   H1      1570 walks 2.74 (4.2 8.4 14.5) strikeouts 4.62 (14.4 21.8 31.5)
+H2      team-games 19446 | runs 4.50 HR 1.131 | K 22.18 BB 8.71 HBP 1.01 % | AVG 0.240 | pitches a batter 3.87 | BB bases full 9.3 | HBP same / other 1.17 / 0.85 = 1.38

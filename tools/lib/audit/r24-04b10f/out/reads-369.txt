@@ -1,0 +1,11 @@
+MLB | wOBA by the last pitch: FF 0.332 SI 0.340 SL 0.287 ST 0.271 CU 0.279 CH 0.276 FS 0.251 | strikeouts by time through the order 23.5 20.8 19.5 wOBA 0.305 0.317 0.325
+    strikeouts true sd: hitters 5.58, pitchers 4.67 | a mph of the fastball between pitchers: strikeouts +1.08 points, wOBA -0.0048
+Today | wOBA by the last pitch: FF 0.322 SI 0.364 SL 0.283 ST 0.264 CU 0.251 CH 0.275 FS 0.250 | strikeouts by time through the order 23.3 22.3 21.2 wOBA 0.306 0.308 0.321
+    strikeouts true sd: hitters 5.79, pitchers 4.54 | a mph of the fastball between pitchers: strikeouts +1.02 points, wOBA -0.0027
+    Contact (sd 12.8): strikeouts -3.46 points a sd, runs per 600 -1.7
+W2 | wOBA by the last pitch: FF 0.328 SI 0.365 SL 0.287 ST 0.261 CU 0.255 CH 0.277 FS 0.256 | strikeouts by time through the order 22.8 21.6 20.1 wOBA 0.311 0.311 0.325
+    strikeouts true sd: hitters 4.35, pitchers 4.73 | a mph of the fastball between pitchers: strikeouts +1.29 points, wOBA -0.0028
+    Contact (sd 12.8): strikeouts -1.92 points a sd, runs per 600 -4.8
+H2 | wOBA by the last pitch: FF 0.320 SI 0.360 SL 0.283 ST 0.258 CU 0.249 CH 0.278 FS 0.261 | strikeouts by time through the order 22.9 21.5 20.0 wOBA 0.306 0.307 0.323
+    strikeouts true sd: hitters 4.86, pitchers 4.67 | a mph of the fastball between pitchers: strikeouts +1.29 points, wOBA -0.0033
+    Contact (sd 12.8): strikeouts -2.19 points a sd, runs per 600 -4.5
