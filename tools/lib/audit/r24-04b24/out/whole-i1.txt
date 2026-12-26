@@ -1,0 +1,95 @@
+% in the wrong place                           MLB         none           i1
+BALLS
+  exit speed                                   2.4   3.1 ( 1.3)   1.5 ( 0.6)
+  launch angle                                 0.7   4.3 ( 6.0)   4.5 ( 6.2)
+  direction                                    0.7   4.8 ( 6.9)   4.8 ( 6.9)
+  exit speed x launch                          2.5   6.6 ( 2.6)   5.6 ( 2.2)
+  launch x direction                           1.5   8.7 ( 5.7)   8.8 ( 5.8)
+  grounders: exit speed                        2.5   3.5 ( 1.4)   3.0 ( 1.2)
+  grounders: direction                         0.9   9.8 (11.2)   9.8 (11.2)
+  liners: exit speed                           3.0   6.1 ( 2.0)   2.8 ( 0.9)
+  liners: direction                            1.6   3.8 ( 2.4)   4.1 ( 2.6)
+  flies: exit speed                            2.6   4.2 ( 1.6)   2.4 ( 0.9)
+  flies: direction                             1.3   5.5 ( 4.2)   5.3 ( 4.1)
+  pop-ups: exit speed                          2.1   3.8 ( 1.8)   3.9 ( 1.8)
+  pop-ups: direction                           2.1  14.2 ( 6.7)  14.3 ( 6.8)
+HITS
+  singles: exit speed x launch                 2.9   8.6 ( 3.0)   9.0 ( 3.1)
+  singles: direction                           1.3   7.1 ( 5.4)   7.4 ( 5.7)
+  doubles: exit speed x launch                 4.1  14.5 ( 3.6)  13.1 ( 3.2)
+  doubles: direction                           2.4   4.7 ( 2.0)   5.1 ( 2.2)
+  homers: exit speed x launch                  4.6   6.5 ( 1.4)   5.2 ( 1.1)
+  homers: direction                            2.4   6.3 ( 2.7)   5.8 ( 2.5)
+TYPE
+  FF: exit speed                               2.9   7.3 ( 2.5)   5.2 ( 1.8)
+  FF: launch                                   1.5   3.9 ( 2.7)   4.3 ( 2.9)
+  SI: exit speed                               2.8   4.1 ( 1.5)   3.2 ( 1.1)
+  SI: launch                                   1.5   4.5 ( 3.0)   5.0 ( 3.2)
+  FC: exit speed                               2.6   6.5 ( 2.5)   7.9 ( 3.0)
+  FC: launch                                   2.7   5.8 ( 2.1)   5.8 ( 2.1)
+  SL: exit speed                               2.9   3.3 ( 1.2)   3.0 ( 1.0)
+  SL: launch                                   1.5   6.0 ( 4.0)   5.9 ( 4.0)
+  ST: exit speed                               2.9   3.1 ( 1.1)   3.8 ( 1.3)
+  ST: launch                                   2.5   7.6 ( 3.1)   7.9 ( 3.2)
+  CU: exit speed                               3.0   7.8 ( 2.6)   5.7 ( 1.9)
+  CU: launch                                   2.3   5.8 ( 2.5)   6.1 ( 2.6)
+  CH: exit speed                               2.4   4.2 ( 1.7)   6.2 ( 2.5)
+  CH: launch                                   1.5   7.2 ( 4.7)   7.4 ( 4.8)
+  FS: exit speed                               4.2   4.1 ( 1.0)   3.7 ( 0.9)
+  FS: launch                                   3.4   6.5 ( 1.9)   6.9 ( 2.0)
+PLACE
+  all pitches                                  2.7   5.6 ( 2.1)   5.5 ( 2.1)
+  swings                                       2.1   6.4 ( 3.1)   6.3 ( 3.1)
+  misses                                       3.0  10.3 ( 3.5)  10.3 ( 3.5)
+  misses, FF: height                           1.8   5.6 ( 3.1)   5.6 ( 3.1)
+  misses, SI: height                           2.7   6.9 ( 2.5)   6.8 ( 2.5)
+  misses, FC: height                           5.4   5.4 ( 1.0)   5.9 ( 1.1)
+  misses, SL: height                           1.7  14.3 ( 8.4)  14.1 ( 8.3)
+  misses, ST: height                           1.8  13.5 ( 7.5)  13.7 ( 7.6)
+  misses, CU: height                           2.7  18.4 ( 6.9)  18.6 ( 7.0)
+  misses, CH: height                           1.6   9.3 ( 5.7)   9.2 ( 5.6)
+  misses, FS: height                           3.4   8.4 ( 2.5)   8.1 ( 2.4)
+SWING
+  bat speed                                    3.9   1.5 ( 0.4)   1.6 ( 0.4)
+GAME
+  pitches a plate appearance                   0.3   1.2 ( 4.1)   1.1 ( 3.6)
+  runs a team                                  3.6   2.4 ( 0.7)   3.4 ( 0.9)
+  hits a team                                  2.6   3.9 ( 1.5)   3.9 ( 1.5)
+  homers a team                                1.8   0.8 ( 0.5)   1.0 ( 0.6)
+  strikeouts a team                            3.4   4.6 ( 1.4)   5.7 ( 1.7)
+  walks a team                                 5.5   5.7 ( 1.0)   4.7 ( 0.9)
+  runs a half-inning                           0.5   0.4 ( 0.7)   0.6 ( 1.1)
+HITTERS
+  strikeouts %                                 8.1  11.2 ( 1.4)   7.4 ( 0.9)
+  walks %                                     15.0  11.2 ( 0.7)   9.4 ( 0.6)
+  homers %                                     8.1   9.2 ( 1.1)   7.0 ( 0.9)
+  average                                      6.0  22.9 ( 3.8)  23.2 ( 3.9)
+  extra-base power                             7.3   7.4 ( 1.0)   7.7 ( 1.0)
+  hits on balls in play                       10.9  22.1 ( 2.0)  20.1 ( 1.8)
+PITCHERS
+  strikeouts %                                11.8   6.3 ( 0.5)   8.6 ( 0.7)
+  walks %                                     10.6  20.4 ( 1.9)  18.6 ( 1.8)
+  homers %                                    13.8  10.0 ( 0.7)   6.1 ( 0.4)
+  average                                     15.0  16.8 ( 1.1)  17.3 ( 1.2)
+  extra-base power                             5.9   7.8 ( 1.3)   8.5 ( 1.4)
+  hits on balls in play                       12.1  19.2 ( 1.6)  18.7 ( 1.6)
+
+typical x; curves over 2x, over 4x                  2.1  36  14  2.1  35  12 of 66
+
+The worst of i1 (points of the whole; too many +, too few -)
+  x11.2 BALLS|grounders: direction         40..48 +2.9 0..8 +2.5 -8..0 +2.3 | 24..32 -4.1 16..24 -3.1 -32..-24 -1.0
+  x 8.3 PLACE|misses, SL: height           2..2.5 +7.9 2.5..3 +3.7 1.5..2 +1.7 | 0.5..1 -6.1 1..1.5 -6.0 0..0.5 -1.9
+  x 7.6 PLACE|misses, ST: height           2..2.5 +8.2 2.5..3 +4.3 3..3.5 +0.9 | 1..1.5 -7.6 0.5..1 -4.8 0..0.5 -1.1
+  x 7.0 PLACE|misses, CU: height           2..2.5 +8.4 2.5..3 +4.9 3..3.5 +2.6 | 1..1.5 -8.4 0.5..1 -6.4 0..0.5 -3.7
+  x 6.9 BALLS|direction                    40..48 +2.1 0..8 +1.1 -8..0 +0.8 | 24..32 -1.6 16..24 -1.1 -32..-24 -0.9
+  x 6.8 BALLS|pop-ups: direction           0..8 +3.1 -8..0 +2.5 8..16 +2.1 | -48..-40 -8.8 -32..-24 -2.5 -40..-32 -2.3
+  x 6.2 BALLS|launch angle                 40..50 +1.1 -20..-10 +0.9 -10..0 +0.8 | -70..-60 -0.9 60..70 -0.8 -60..-50 -0.7
+  x 5.8 BALLS|launch x direction           -10..5/0..16 +0.9 -10..5/-16..0 +0.8 -25..-10/32..48 +0.7 | -10..5/16..32 -1.2 65..80/-48..-32 -0.9 5..20/16..32 -0.8
+  x 5.7 HITS|singles: direction            40..48 +2.5 -48..-40 +1.7 -8..0 +1.2 | 24..32 -2.8 -24..-16 -1.7 -32..-24 -1.5
+  x 5.6 PLACE|misses, CH: height           2..2.5 +3.3 2.5..3 +2.7 3..3.5 +1.6 | 1..1.5 -4.2 0.5..1 -3.8 0..0.5 -0.8
+  x 4.8 TYPE|CH: launch                    -20..-10 +2.1 -30..-20 +2.0 -10..0 +1.5 | 60..70 -1.4 -70..-60 -1.4 70..80 -1.2
+  x 4.1 BALLS|flies: direction             40..48 +1.9 32..40 +1.2 24..32 +0.7 | -8..0 -1.4 0..8 -1.1 -32..-24 -0.8
+  x 4.0 TYPE|SL: launch                    -10..0 +1.7 -20..-10 +1.4 -30..-20 +1.1 | 70..80 -1.3 60..70 -1.1 -70..-60 -1.0
+  x 3.9 HITTERS|average                    0.22..0.24 +8.9 0.2..0.22 +8.2 0.18..0.2 +5.3 | 0.26..0.28 -11.4 0.28..0.3 -5.9 0.24..0.26 -2.9
+  x 3.6 GAME|pitches a plate appearance    6.5..7.5 +0.4 7.5..8.5 +0.3 8.5..9.5 +0.2 | 3.5..4.5 -0.5 1.5..2.5 -0.3 2.5..3.5 -0.2
+  x 3.5 PLACE|misses                       0..0.5/2.5..3 +0.9 0..0.5/2..2.5 +0.8 0..0.5/3..3.5 +0.6 | -0.5..0/1..1.5 -1.0 -1..-0.5/1..1.5 -0.8 -0.5..0/3.5..4 -0.8

@@ -16979,3 +16979,98 @@ Twenty lines: `out/real-or-fake.md`. The key: `out/real-or-fake-key.md`; don't o
 3. **Starts by a reliever** follow hurt starters: they sit with a few clubs (Philadelphia 23, Chicago 22) and rise where pitchers miss more days (528: 131 to 161; 511: 134 to 132). Not the shuttle, as far as this shows.
 4. **The shuttle's new timing stands** (a default, not the owner's choice of having one). Thin bullpens and long relief go to the bullpen pass after R, with the starter's hook, which doesn't look at walks.
 5. **4b24 works on the `js/` before this;** its port starts from here. It changes no contact, so nothing there needs reading again.
+
+## 520. Contact's leftovers: saved swings now go in play as MLB's do, and swinging harder pays what MLB's does; three gates miss, one of them by more than a hair (Dec 26, 2026)
+*Session on branch `claude/r24-04b24-1`, brief `04b24-leftovers.md`. On a copy only: nothing in `js/` changed. Tools, arms and outputs: `tools/lib/audit/r24-04b24/`; expected numbers, written before each arm, in its `plan.md`.*
+
+**Verdict**
+- **Yes to the brief's question.** Two levers do it: Contact draws in only the edge of how far off centre a ball is met, and bat speed past a hitter's own usual stops paying.
+- **Exit speed is mended as a whole curve:** .6 times MLB's own spread from year to year, was 1.3.
+- 🚩 **Three gates miss on the judging seasons.** Triples .1521 (gate .1513) and level fouls +1.43 (gate 1.4) by a hair. **The best contact hitters' strikeouts 15.8 % (gate 15.0): the edge can't reach that one.**
+- 🚩 **Contact may be worth less in runs than today:** ten points for a whole lineup .11 a game, today .19 (two samples; each number good to about .03).
+- **My advice: port it, with 4b25.** *The three misses and the fall in runs are yours to accept or not.*
+
+| Gate | Asked | MLB | Today (104-107) | **Arm `m1`, judged once (341-344)** |
+|---|---|---|---|---|
+| Saved misses put in play | 70-84 % | 76 | 55 | **72** |
+| Level fouls, for 5 points fewer misses | +.6 to +1.4 | +1.02 | +1.08 | **+1.43 out** |
+| Other fouls | -.3 to +.6 | +.16 | +1.19 | **-.02** |
+| Best fifth's strikeouts | 13.3-15.0 % | 14.0 | 16.6 | **15.8 out** |
+| Exit speed for 5 points fewer misses, bat speed held | -.4 to +.1 | -.12 | +.04 | **-.04** |
+| Its 95th percentile | +.1 at most | -.14 | -.02 | **-.09** |
+| Ten points of Contact on the average (two samples) | +.009 at most | +.0058 | +.0059 | **+.0043** |
+| Swinging harder, mph a mph | .88-1.10 | .97 | 1.25 | **1.06** |
+| MLB's hitters on our balls, for 100 | 32.1-32.9 | 32.47 | 32.07 | **32.20** |
+| Homers | 1.104-1.185 | | 1.137 | **1.144** |
+| Doubles | 1.516-1.642 | | 1.527 | **1.595** |
+| Triples | .1225-.1513 | | .1451 | **.1521 out** |
+| Hits on grounders | .2633-.2741 | | .2604 out | **.2652** |
+| Runs, average, strikeouts, walks (read) | | | 4.39, .234, 22.5, 8.8 % | **4.44, .236, 22.3, 8.7 %** |
+
+*Triples over all seven `m1` seasons are .1499, inside; level fouls are +1.43 there too.*
+
+**Whole curves (104 to 106), times MLB's own spread from year to year:**
+
+| | Gate | Today | `m1` |
+|---|---|---|---|
+| Typical | 2.1 or less | 2.1 | **2.0** |
+| Over 4 x, of 66 | 13 or fewer | 14 | **13** |
+| Exit speed: all; grounders; liners; flies | | 1.3; 1.4; 2.0; 1.6 | **.6; 1.1; .9; 1.0** |
+| Hitters' averages; hits on balls in play | | 3.8; 2.0 | **3.7; 1.5** |
+| Four-seamers' and curves' exit speed | | 2.5; 2.6 | **1.7; 1.8** |
+| Changeups' and cutters' exit speed | | 1.7; 2.5 | **2.3; 3.0 (worse)** |
+| Launch angle, all; changeups | | 6.0; 4.7 | **6.4; 5.0 (worse)** |
+
+*Today is this commit's `js/`: 14 over 4 x here, where 517a read 13 before its last mend.* No curve is worse by more than .6 x (changeups' exit speed). **Misses:** not one of 86,865 kept swings changed between a miss and a touch, so misses by type stand.
+
+## What was found
+1. **The recorder.** With a launch angle on glanced fouls, our level fouls rise by +1.08 as Contact improves, MLB's by +1.02. So 517d's gap was only in the steep fouls. In 100 swings: level 16.7 (MLB 19.1), over 50 degrees 14.2 (8.3), under -20 8.5 (6.0). *MLB has 4.6 more with no angle.*
+2. **The edge.** Past 1.0 in off centre, the way to the bat's rim is squeezed by the hitter's own Contact. **The farther in it starts, the more Contact pays:** from .3 in ten points add +.0112 to the average, from .6 +.0077, from 1.2 +.0038.
+3. **Swinging harder** (`hard24.py`). MLB pays in full to about 2 mph over a hitter's usual, then almost nothing: from +4 to +7 mph the 75th percentile gains .3 mph, ours gained 3.5. So the lever is a soft ceiling, and the top speed rises 1.5 % to hold the average.
+4. 🚩 **Why the best fifth still strikes out too often** (`kparts.py`, on arm `c1`: 16.0 %, MLB 13.8). Giving them MLB's numbers one part at a time takes off: their own misses 1.2 points, balls in play once touched 1.3, two-strike swings and takes .35. *The parts overlap.* The edge owns only the second. MLB's best fifth swings at 62.6 % of two-strike pitches, ours at 59.5. **My pick: move this gate to the step that owns misses by hitter (4b20b), and give the two-strike swings to 10b.**
+
+## What failed
+- **The edge set at 50** (`c1`, `f1`): hitters' Contact spreads average 1.06 times the 50's, so the league fouled more and homers fell to 1.09. The squeeze now has the league's own middle.
+- **`i1`** (from .8 in): good on 104 to 107, but exit speed +.15 on 333 to 340.
+- **`k1`** (top 1.033): homers 1.094.
+- **Glanced fouls at the collision's own speed:** the level ones get faster, not slower.
+
+## Item 4: not done
+The gates left no room: level fouls and triples sit on their edges. Where it stands (tenths and fifths on 104 and 105; averages on kept swings):
+- Fastballs met farthest out: middle 91 mph (MLB 94). Met deepest: 86 mph and 6 degrees (90 and 0).
+- Four-seamers .7 mph soft (was 1.2), curves 1.5 (was 1.9), sinkers about 2.8 degrees too high. **New:** changeups 1.9 mph too hard (was 1.3).
+- Level fouls under 80 mph: 5.9 in 100 swings (MLB 11.6).
+
+## Leads
+- **MLB's harder swings also foul less and go in play more** (46 to 33 % fouls, 28 to 43 % in play, from 8 mph under the usual to 4 over). Ours: 37 to 41, and 32 to 38. Timing, most likely; not tested.
+
+## For the port
+- **`port.diff`** (`pitch.js`, `game.js`, `tune.js`), cut from this commit's `js/`, with `m1`'s numbers in it: `SWING.hit.draw` (3), `SWING.hard` (3), `SWING.hit.top`. It plays season 104 pitch for pitch as `m1` did.
+- **Levers off, the copy is `js/`** on 104 to 107, but for the new launch angles.
+- The comment over the foul line in `pitch.js` ("it has no launch angle") needs a new wording.
+
+## Claude's defaults
+- 🚩 **Scope-shaping: I judged `m1` knowing the strikeout gate would fail,** and told the architect before judging.
+- 🚩 **Item 4 is left out,** by the brief's own stop rule.
+- "Exit speed with bat speed held" is `contactgem.py`'s (the hitter's own bat speed taken out of the results). With this swing's bat speed held it is -.02.
+- `draw.mid` 1.055 is one number more than the brief's lever, to hold the league where it is.
+- Contact's worth was run on a second sample after `k1` and `m1`, which share an edge, read .0057 and .0041.
+- `docs/plan.md` and the map are left to you, because 4e's session writes there now.
+
+## What isn't verified
+- The patch beside 4e's managers, and with 4b25.
+- The other ratings' worth, but for Raw Power: ten points .45 runs a game, today .42 (no clear change).
+- Launch and direction by depth against 516's 90 checks: read by eye in `out/laevdepth-m1.txt`, not counted.
+- 517's fits that used the old top speed, such as park effects.
+
+**Checks:** `test.js --jobs=4` all tests passed (366), `gametest.js 1000 7` all checks passed, `boot-check.js` passed. **With the patch in,** `gametest.js 1000 7` passes and **1 of 366 tests fails** (a changeup's bigger speed gap is missed more: it asks for .03 and gets .026). That is luck in its 6,000 pitches: with 120,000 the gap is .034, today .035. *The port should give that test more pitches, not a looser limit.* The owner has nothing new to try: the game is unchanged.
+
+**Next: 4b25 (hard flies that stay in), then one port for both.** Prompt for the port: "Read `CLAUDE.md`, `docs/overhaul/r24/map.md`, `state.md` 518a, 520 and the architect's rulings under it, then 4b25's report. Port `tools/lib/audit/r24-04b24/port.diff` into `js/` with 4b25's patch. First alone: prove it pitch for pitch against `r24-04b24/arms/m1.json` on season 104 (`lever24.py` on a copy of the same `js/`, played with `ec24.sh`). Then both together: read `contact24.py`, `totals24.py` and `whole.py --where` on 104 to 106, and measure the parks' run effects and the ratings' worth again. Mend the tests that move, each with its reason; skip none. Change no numbers. Push only to your branch."
+
+### 520a. The architect on 520: accepted; and doubles are right only by two faults that hide each other (Dec 26, 2026)
+1. **Checked myself:** `port.diff` on a clean copy, seasons 341 to 344 played again: every number of the judging comes out the same (saved misses 72 %, level fouls +1.43, best fifth 15.8 %, harder swings 1.06, triples .1521, runs 4.436).
+2. **The three misses are accepted** (Claude's default). Triples and level fouls miss by a hair, and over all seven seasons triples are inside. The best fifth's strikeouts: their own misses to step 12 (it owns the hitters' spread; 520 suggested 4b20b), two-strike swings to 10b. *This replaces what the map said this morning (4b20).*
+3. **Contact's worth:** ten points add .0043 to the average (MLB .0058) and .11 runs. It is written down and left alone: worth is set once, in R2.5 (the owner, 496t).
+4. 🚩 **Found while writing the next brief** (`r24arch/doubleskind.py`): **doubles agree in total (1.596, MLB 1.578) and not by kind.** Low liners (0 to 20 degrees) give .088 a team-game too many, flies (20 to 60) .069 too few. Mending hard flies alone would push the total over its gate. *This is the third time a right total hid two faults (4b3's counts, 515's wall).* So 4b25 owns both, and is judged by kind.
+5. **Item 4 of the brief wasn't done;** changeups 1.9 mph too hard, sinkers 2.8 degrees too high, four-seamers met farthest out 3 mph soft. They wait for 7c's whole-league check, after movement changes them again.
+6. **Next:** `04b25-deep-flies.md` (521). Its first part puts 4b24 into the game.

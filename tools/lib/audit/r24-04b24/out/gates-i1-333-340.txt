@@ -1,0 +1,6 @@
+
+i1: saved misses put in play 74 % (1) | level fouls +1.36 (0.03), others -0.04 (0.06) | exit speed +0.11 (0.04), for the bat speed +0.15 (0.04)
+   for 100 swings: level fouls under 80 mph 5.8, harder 10.9 | over 50 deg 13.9 | under -20 8.5 | no angle 0.0 | misses 24.9 | in play 35.9 || fouls by angle, 20 wide from -90: 1.3 2.1 3.3 3.4 3.0 4.9 7.3 8.0 5.9 || level fouls' speed 10 25 50 75 90: 62 75 86 96 102
+   strikeouts by fifths of misses: 16.0 19.0 21.4 24.3 30.2 | a harder swing, mph a mph 1.05; pitch speed and place held 1.05
+   exit speed, this swing's bat speed held, every ball mean +0.15 (0.03) | 5: +0.80 (0.10) | 25: +0.28 (0.05) | 50: +0.04 (0.03) | 75: -0.09 (0.02) | 95: -0.05 (0.01)
+   exit speed, this swing's bat speed held, easy mean +0.19 (0.05) | 5: +0.95 (0.20) | 25: +0.32 (0.09) | 50: +0.05 (0.05) | 75: -0.07 (0.04) | 95: -0.09 (0.03)

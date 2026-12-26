@@ -1,0 +1,73 @@
+--- js/core/pitch.js
++++ js/core/pitch.js
+@@ -383,7 +383,13 @@
+     const H = T().SWING.hit, L = B3.league, up = mean > 0, F = (v) => (up ? L.pnorm(-(v - mean) / sd) : L.pnorm((v - mean) / sd));
+     const a = F(-reach), b = F(reach), m = H.c1 * (mean + near(w, pitch, 'aim')) + more, s = H.s * wider * w.b.bat.launchK / T().BAT.launchK;
+     const A = L.pnorm((-H.R - m) / s), Z = L.pnorm((H.R - m) / s), q = Math.abs(b - a) < 1e-9 ? 0.5 : clamp((F(off) - a) / (b - a), 0, 1);
+-    return clamp(-(m + s * L.qnorm(clamp(A + q * (Z - A), 1e-9, 1 - 1e-9))) / H.R, -0.9995, 0.9995);
++    let v = m + s * L.qnorm(clamp(A + q * (Z - A), 1e-9, 1 - 1e-9));
++    const D = H.draw;
++    if (D && Math.abs(v) > D.from) {
++      const k = Math.pow(w.b.bat.contactSd / T().BAT.contactSd / D.mid, D.pow), t = Math.min(1, (Math.abs(v) - D.from) / (H.R - D.from));
++      v = (v < 0 ? -1 : 1) * (D.from + (H.R - D.from) * k * t / (1 + (k - 1) * t));
++    }
++    return clamp(-v / H.R, -0.9995, 0.9995);
+   }
+ 
+   function resolve(g, pitch, swing) {
+@@ -437,7 +443,8 @@
+     // A faster bat also meets the ball a little off the barrel's sweet spot more often (step 1.5, owner's choice, Session 10:
+     // a faster bat costs accuracy along the bat too): barrelCost of the exit speed per mph of his average bat speed.
+     const along = Math.exp(-S.barrelCost * (hitter.batSpeed - T().BAT.batSpeed));
+-    const top = H.top * along * (S.collision * pitch.speed * S.plateShare + (1 + S.collision) * bat);
++    const Y = S.hard, paid = Y ? bat - Y.rate * Y.soft * Math.log(1 + Math.exp((dv - Y.from) / Y.soft)) : bat;
++    const top = H.top * along * (S.collision * pitch.speed * S.plateShare + (1 + S.collision) * paid);
+     // Timing squares it up (Session 11, owner's choice): bat.square scales the losses (1 for an average hitter),
+     // and a hitter who has faced him already squares him up a little better. pit.soft was Deception's contact skill (Session 19);
+     // Deception is retired (spec section 3, owner's choice), so since R2.0b it is one league-wide constant (B3.tune.PIT.soft), a
+@@ -457,7 +464,7 @@
+     // A foul back or away (Session 33, step 2.1d item 1: squared-up % counted as Savant counts it, per bat contact with fouls)
+     // gets its exit speed too, without the noise; it has no launch angle or direction. Kept apart from
+     // contact (out.ev), as it never goes to B3.ball. One that leaves backward is always one.
+-    if (glanced || Math.abs(met.la) >= 90) { out.r = 'F'; out.ev = Math.round(Math.max(20, evOf(0)) * 10) / 10; return out; }
++    if (glanced || Math.abs(met.la) >= 90) { out.r = 'F'; out.ev = Math.round(Math.max(20, evOf(0)) * 10) / 10; out.la = Math.round(clamp(met.la > 90 ? 180 - met.la : met.la < -90 ? -180 - met.la : met.la, -89, 89) * 10) / 10; return out; }
+     const ev = evOf(r.normal(0, S.evSd));
+     const la = clamp(met.la, -89, 89), lift = met.la - climb; // lift: the launch the bat's path didn't give
+     // The direction (R2.4 steps 4b15d and 4b15e, SWING.dir), degrees toward the pull side: where the bat points (farther around the farther
+--- js/core/game.js
++++ js/core/game.js
+@@ -327,7 +327,7 @@
+     if (a.swing) { ev.tm = a.timing; if (out.bat !== undefined) ev.bat = out.bat; }
+     // Contact with a measured exit speed: every ball in play and every foul (from Session 33 also those fouled back or away).
+     if (out.contact) { ev.ev = out.contact.ev; ev.la = out.contact.la; ev.sp = out.play && out.play.sp !== undefined ? out.play.sp : out.contact.sp; } // sp: where it was fielded; a foul's, off the bat
+-    else if (out.ev !== undefined) ev.ev = out.ev; // a foul back or away: exit speed only (Session 33)
++    else if (out.ev !== undefined) { ev.ev = out.ev; if (out.la !== undefined) ev.la = out.la; } // a foul back or away: exit speed only (Session 33)
+     if (out.fe) ev.fe = out.fe; // a foul fly dropped: the fielder's error, the batter still up (state.md 517)
+     emit(g, ev);
+     g.pitch = null;
+--- js/core/tune.js
++++ js/core/tune.js
+@@ -812,9 +812,12 @@
+       // Of the balls met x inches off, the share that stays in front: 1 / (1 + |(x - keep[0]) / keep[1]|^keep[2]); the rest are fouls back
+       // or away (511).
+       keep: [-0.0317, 1.4315, 3.908],
++      // Contact draws in the edge (4b24, 520): past `from` inches off center the way to the rim is squeezed by (the hitter's own Contact
++      // spread / `mid` x the 50s')^pow, so what a better contact hitter saves goes in play and not foul; the middle is left alone.
++      draw: { from: 1.0, pow: 1.9, mid: 1.055 },
+       // Exit speed (512): top x the most the swing can give, less off x (the share the collision loses)^lose, and on a ball met on its
+       // upper half over x inches^pow more, at most `most`.
+-      top: 1.0197, off: 0.4979, edge: { lose: 0.538, over: 0.0682, pow: 2.595, most: 0.3415 }
++      top: 1.035, off: 0.4979, edge: { lose: 0.538, over: 0.0682, pow: 2.595, most: 0.3415 }
+     },
+     pathLA: 3.35,      // degrees added to the bat's climb a SD of Swing Path (R2.2e; 504)
+     loft: 1.2,         // degrees of climb a SD of a hidden number from the id (bat.loft): some hitters loft the ball more (4b18b, 504)
+@@ -841,6 +844,9 @@
+       climb: { rise: -0.0107, fall: 0.1766, from: 42.0 }, // inches: `rise` farther under the ball for each inch out front; past `from` the bat climbs over it, `fall` an inch
+       turn: 15.1518    // degrees more pulled for each SD of the place's own draw
+     },
++    // Bat speed past the hitter's own usual pays less and less, as MLB's does (4b24, 520): exit speed counts the swing's mph less `rate` of
++    // what is past `from`, easing in over `soft` mph.
++    hard: { from: 2.1, soft: 1.4, rate: 0.9 },
+     evSd: 0.5,         // exit-speed noise, mph: a small debt, no cause known (502, 505)
+ 
+     // --- Which way the ball goes (4b15d, 510; MLB's own bat angles): degrees toward the pull side

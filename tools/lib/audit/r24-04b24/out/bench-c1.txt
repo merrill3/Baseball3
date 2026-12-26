@@ -1,0 +1,2 @@
+c1: 20 pts = -6.83 misses | per 5 fewer: in play 75 %, level +1.20 (soft -0.01), steep +0.07 (up -0.08) | EV mean +0.08, 5 25 50 75 95: +0.73 +0.15 -0.07 -0.15 +0.00 | hard swing 1.05
+   level: misses 25.21 in play 34.52 level fouls 17.07 (soft 6.06) over 50 14.89 under -20 8.30 | homers 4.37 of 100 fair (Contact -0.20) | EV 88.62 (60.6 68.9 80.6 91.7 99.6 104.8 107.2 110.9) | launch 12.7: <-10 18.7, 0 12.5, 10 15.0, 20 14.9, 30 13.2, 40 11.0, 50 7.3, up 7.3 | FF 89.8/19.1 SI 89.2/7.7 FC 90.7/14.2 SL 88.1/11.7 ST 86.0/15.5 CU 85.6/10.1 CH 87.7/6.3 FS 86.3/5.5

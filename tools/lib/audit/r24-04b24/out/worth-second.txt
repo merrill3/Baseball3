@@ -1,0 +1,4 @@
+none, ten points of contact, 114746 plate appearances: average +0.0056 (0.0008) | hits a ball hit -0.0011 (0.0010) | strikeouts -1.83 homers +0.13 % | runs a game +0.1835 (0.0291)
+m1, ten points of contact, 114743 plate appearances: average +0.0046 (0.0008) | hits a ball hit -0.0048 (0.0010) | strikeouts -2.37 homers +0.06 % | runs a game +0.1023 (0.0323)
+none, ten points of rawPower, 114746 plate appearances: average +0.0050 (0.0007) | hits a ball hit +0.0118 (0.0009) | strikeouts +1.07 homers +0.64 % | runs a game +0.3964 (0.0227)
+m1, ten points of rawPower, 114743 plate appearances: average +0.0057 (0.0006) | hits a ball hit +0.0122 (0.0007) | strikeouts +1.02 homers +0.65 % | runs a game +0.3867 (0.0239)

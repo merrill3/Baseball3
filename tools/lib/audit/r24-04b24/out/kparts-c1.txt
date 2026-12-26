@@ -1,0 +1,6 @@
+the fifth that misses least, strikeouts %: MLB 13.84, c1 16.02
+  with MLB's swings and takes (swing, called strike)    16.35
+  with MLB's misses a swing                             14.84
+  with MLB's in play or foul once touched               14.75
+  with MLB's misses and in play                         13.62
+  with MLB's swings and takes at two strikes only 15.67
