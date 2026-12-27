@@ -19876,3 +19876,179 @@ No new random numbers.
 - **Next:** **7b2f2b, the outfield's clock by the lines, link by link** (`07b2f2b-line-clock.md`, report 544; paper only, beside 7b2f). Each of the four is given a test on MLB's balls. Nothing is built from the answer as it stands.
 
 **Order now:** 7b2f, the infield's reach (running) with 7b2f2b measuring beside it · **7b2h, the spin by direction** · 7b2f2, doubles by the lines, on 544's verdict · 7b2g, hard contact's second try with the bats' timing · the outfielders' spots with hits on flies · the strikeouts' spread, measured · 4c's last try · 4d.
+
+## 544. Step 7b2f2b: the outfield's clock by the lines. The turn is real: MLB's batters take second far more often when the fielder is running away from it, at the lines and in the gaps alike; our gaps hide it because our fielders have the ball too late there. The other three causes carry little or nothing, and about .3 s at left stays unexplained (measuring only, Dec 27, 2026; a cloud session on `claude/r24-07b2f2b`; nothing in `js/`)
+**Verdict**
+1. **The .8 s is smaller than 541 read it: .7 s at left, .4 s at right.** I sent MLB's own hits through our outfield with no infield in front of it. Some of 541's gap was our infield, which stops 36 to 44 of 100 of the hits by the lines that MLB's let through: at -42 to -38 our doubles read 35 of 100 behind our infield and 46 without it. *That part belongs to 7b2f.* On the lines themselves it makes no difference (73 and 73, 68 and 72); there the smaller figure is mostly the finer meter.
+2. **Cause 1, turning, passes at second base, and it isn't a thing of the lines.** Savant publishes, play by play, how likely a batter was to take second from the tracked distances and speeds. Where that is in doubt (10 to 90 of 100), batters beat it by 28 points when the fielder runs away from second, and fall 7 to 15 short of it when he runs at it. It is the same on low balls and flies, at the lines and in the gaps, in all three seasons. Worth **.3 to .6 s** from one end to the other. *Told: it would fail in the gaps. Wrong.*
+3. 🚩 **Our own clock has it backwards.** `BALL.chargeGain` throws .3 s sooner for any ball picked up 15 ft nearer home than he stood. By the lines that is 58 of 100 balls, nine in ten of them with his run 80 degrees or more away from the throw.
+4. 🚩 **Our gaps are right for a wrong reason.** There our fielder has the ball later than Savant's distances say (.35 s on low balls, more on the deep ones), and that pays for the turn he doesn't make.
+5. **Causes 2 (bend, side wall) and 4 (mark, relays) carry nothing for second base. Cause 3 (waiting) fails its tests;** at most .1 to .2 s could hide there.
+6. **Built as causes** (the turn, the charge only for a man running at the base, `gather` back to .25), on paper: the eight line bands go from 16 off to 7 off on average, seven of eight within 10, and the gaps stay within 3 points of the base. **Not mended:** the runner from first, half of the right line's triples, and left field, where we still have the ball about .3 s sooner than Savant's distances say.
+
+**How each ball's place is read** (540a, 541a): a hit an outfielder picks up as written, its direction only; an infielder's ball at Savant's tracked point. Montreal's park and Denver stay out. Base: arm i.
+
+**The meter:** the seconds to add to each of our throws so that MLB's batters take second as often in ours, on the same balls, each at his own speed. Balls are sorted by what they are without luck (no draws, average spots); sorted by our own pick-up, our luck looks like lateness.
+
+**1. The links**
+| Link | MLB, published (5, 50, 95 %) | Ours | |
+|---|---|---|---|
+| Feet in the first 2.55 s after contact, LF, CF, RF | 30 **33.0** 36; 32 **35.3** 38; 31 **33.3** 36 | sideways 32.9, 35.2, 32.4; straight in 27 to 30; straight back 17 to 19 | right (MLB's mix all ways) |
+| Sprint speed, LF, CF, RF | 26.4 **27.7** 29.6; 27.0 **28.7** 30.0; 26.2 **27.9** 29.6 | 28.1 for all three | right; center's edge sits in his first step |
+| Arm, mph | 81.7 **86.7** 91.8; 81.3 **88.4** 94.6; 83.3 **88.6** 95.8 | 86.6, 87, 89 | right |
+| A throw of 150, 200, 250, 300 ft | not published; a thrown ball by physics (my drag): 1.78 2.31 2.84 3.39 | 1.85 2.38 2.93 3.51 | within .12 s |
+| Pick-up to release | **not published** | 1.45 s, 1.15 after a charge | *the open link* |
+| Home to first, slow to fast | 4.75 4.55 4.43 4.33 4.22 | 4.75 4.54 4.41 4.30 4.17 (both sides) | right |
+| Home to second | 7.6 to 9.2 (542c's; not in the csv) | 7.4 to 8.5 | ours maybe quick, slow runners most |
+| The ball: first landing at 80 to 115 mph | 4 to 8 degrees 107, 127; 11 to 14 degrees 192, 230 | 106, 126; 190, 228 | right |
+| ... seconds to 150, 200, 250, 300 ft | **nothing in MLB's files has a time** | 95 mph at 5 degrees: 1.5 2.35 3.5 5.7 | can't be checked |
+
+*Savant's 90 ft splits reach first .4 s sooner than its own home-to-first (4.02 and 4.43 at 27.6 ft/s), so they start their clock elsewhere; I used home to first.*
+
+**Three standard balls** (right-handed batter at 27.5 ft/s, average spots; he is at second at 7.88)
+| Ball | Direction | He runs | Has it | Pick-up to release | Throw | Back at second | To spare | Run against throw |
+|---|---|---|---|---|---|---|---|---|
+| 95 mph, 5 degrees | -43; -40; -18 | 89; 77; 57 ft | 4.45; 4.05; 3.45 | 1.15 each | 2.44; 2.28; 1.81 | 8.16; 7.60; 6.53 | .28; -.28; -1.35 | 107; 96; 33 degrees |
+| 85, 0 | the same | 93; 83; 69 | 4.60; 4.30; 3.85 | 1.15 each | 2.25; 2.13; 1.63 | 8.12; 7.70; 6.75 | .25; -.18; -1.12 | 98; 88; 21 |
+| 100, 10 | the same | 97; 77; 46 | 4.70; 4.00; 3.00 | 1.45; 1.45; 1.15 | 2.84; 2.61; 2.02 | 9.11; 8.18; 6.29 | 1.23; .31; -1.59 | 128; 118; 52 |
+
+The right side is in `out/links-ours.txt`. *The first two balls at the line get the charge's quick throw while he runs away from second.*
+
+**2. Seconds late, by where picked up** (error .04 to .10)
+| | -47 to -42 | -42 to -38 | -38 to -32 | left gap | center | right gap | 32 to 38 | 38 to 42 | 42 to 47 |
+|---|---|---|---|---|---|---|---|---|---|
+| Doubles up of 100, MLB; ours | 92; 73 | 74; 46 | 16; 12 | 11; 12 | 3; 6 | 10; 13 | 9; 11 | 57; 43 | 84; 72 |
+| **Late, low balls** | **.72** | **.68** | .18 | -.12 | -.50 | -.24 | -.13 | **.41** | **.39** |
+| Slow batters; fast | .85; .51 | .92; .48 | .49; -.09 | .13; -.27 | -.41; -.47 | .12; -.36 | .09; -.30 | .61; .19 | .65; .25 |
+| Late, 14 to 28 degrees | .41 | .04 | -.30 | -.17 | -.94 | -.42 | -.53 | -.09 | .46 |
+
+*Against 541's "low balls only": above 14 the last 5 degrees at each line are late too. In center the few doubles make seconds uncertain.*
+
+**3. The causes, one by one**
+
+**Cause 1, turning: passes at second base.** Tried less Savant's estimate, of 100, where the estimate is 10 to 90, by the angle between his run and the throw to second (0: he runs at it):
+| | 0 to 50 | 50 to 70 | 70 to 90 | 90 to 105 | 105 to 120 | 120 up |
+|---|---|---|---|---|---|---|
+| Low balls | -7 | +3 | +12 | +23 | +29 | +28 (3) |
+| 14 to 28 degrees | -15 | -7 | -5 | +14 | +28 | +21 (1) |
+| All: 2024; 2025; 2026 *(0 to 60, 60 to 80, 80 to 100, 100 to 120, 120 up)* | -9 -2 -8 | +1 +1 +4 | +10 +13 +13 | +27 +29 +29 | +20 +21 +26 | |
+
+- **Beside its rivals** (one fit, 6,765 plays): the angle +1.75 of logit (error .29); by a line +.06 (.13); a low ball by a line +.49 (.14); at the wall -.38 (.18); left field +.58 (.08).
+- **In seconds:** a ft/s of the batter's speed moves Savant's estimate by .71 of logit and is worth .13 to .25 s, so the angle is worth **.3 to .6 s**, and "low and by a line" .1 to .2.
+- **Split by Savant's distances.** *Way to the ball:* against its estimate. *The rest:* what the distances don't tell.
+
+| Seconds late | -47 to -42 | -42 to -38 | left gap | center | right gap | 38 to 42 | 42 to 47 | inside 32, run 100 to 120 degrees away | lines, the same |
+|---|---|---|---|---|---|---|---|---|---|
+| Way to the ball | +.26 | +.30 | **-.35** | -.33 | **-.37** | +.13 | +.01 | **-.62** | +.33 |
+| The rest | +.44 | +.38 | +.29 | -.25 | +.09 | +.26 | +.32 | **+.71** | +.41 |
+
+- 🚩 **Against it: at third and at home the angle shows nothing** (-.46, error .36; -.90, .43). A turn should delay every throw. Only doubles and better are in those plays, few of them with a small angle, so the test is weak there, but it did not pass.
+- On our own clock alone the turn would have looked false: at 100 degrees and more the lines are .7 to .9 late, the gaps -.2 to +.3.
+
+**Cause 2, the bend: fails.** Savant's infield file does hold balls that got through (6,055 paired). Written less tracked, degrees toward the line, 38 and beyond: pulled -.4 left and +.2 right; the other way +.1 and +2.3. Ours: +1.3, +2.3, +1.3, +1.7. *MLB's bend no more than ours, topped balls included.* The right side's +3 to +5 sits at 16 to 32 degrees, where 540's frames disagree. A bend of 2 degrees more would be worth 2 points.
+**The side wall: fails.** Room beside the line, from how far out MLB's foul flies are caught: r .13 with lateness on each side; parks don't repeat from 2024 and 2025 to 2026 (.12). *`BALL.foulRoom` (28 ft) has no source that I found.*
+
+**Cause 3, waiting: fails.**
+- *Fair or foul:* not largest on the line. By feet inside it at left, to 8, 16, 24, 32, 40, 55 ft: .58 .64 .64 .55 .47 .01. It is level for 40 ft and then gone.
+- *On the infielder:* balls through the middle beside the shortstop and second baseman are not late (-.2 to -.4).
+- *By exit speed:* softer balls are **less** late (75 to 85 mph .39, 105 up .83), against 541's "as much". The gaps lean the same way (-.49 at 75 to 85 to -.05 at 105 up), so it is likely our roll by speed, not a wait.
+
+**Cause 4, the mark and relays: nothing at second.** Low balls by the lines are marked at their landing less often than inside (singles 2 against 5 of 100, doubles 5 against 14). Throws to second from there are 134 to 257 ft, median 200, which an 87 mph arm covers on the fly. To third they reach 338 ft and home 335, so relays may matter there. *Savant's arm data has no relay distance.*
+
+**Cause 5, `gather`:** the gaps alone ask for .26 to .38 s, not .5; the left line for 1.2, the right for .9. **It is a middle standing in for the turn.**
+
+**4. Each cause alone, on paper** (our clock after the pick-up; MLB's balls, no infield; sizes not taken from the doubles)
+| | Can carry | Test | Right-handers -46 -42 38 42; left-handers | Within 10; mean miss | Left gap, center, right gap, -38, 32 | Triples: left line, gaps, right line | Runner from first scores | 14 to 28: line, gap, gap, line |
+|---|---|---|---|---|---|---|---|---|
+| **MLB** | | | 96 81 34 72; 78 50 68 90 | | 10 4 9 15 8 | .8 .4 8.6 | 31 3 25 | 70 41 40 70 |
+| Base | | | 78 51 27 56; 57 35 53 82 | 2; 16.2 | 12 7 12 12 11 | .1 .6 3.3 | 20 3 15 | 67 44 45 69 |
+| The charge, only when he runs at the base | .3 s on 58 of 100 | our rule against cause 1 | 84 58 33 66; 67 43 57 87 | 4; 9.2 | 12 8 12 14 13 | .1 .6 3.4 | 21 3 16 | 72 45 46 73 |
+| **1. Turn, .48 s** (.33 to .63) | .3 to .6 | **passed at second** | 87 63 37 70; 71 44 63 90 | 7; 6.3 (8.5 to 5.0) | 14 9 14 16 15 | .7 1.3 7.4 | 24 4 19 | 75 47 48 77 |
+| **1, with the charge mended and `gather` .25** | | | 86 61 34 69; 69 41 61 89 | **7; 7.4** | **12 7 12 14 13** | .3 .9 4.9 | 21 4 16 | 74 45 46 75 |
+| 2. Bend, 2 degrees | 0 | failed | 79 53 32 58; 60 37 55 82 | 2; 14.1 | 12 8 11 16 14 | .6 .8 5.7 | 23 4 17 | not played |
+| 3. Wait, .35 s | .1 to .2 | failed | 88 64 39 71; 73 48 63 90 | 7; 5.4 | 12 7 12 12 11 | .5 .6 6.2 | 26 3 21 | 76 44 45 78 |
+| 4. Mark, relays | 0 at second | failed | | | | | | |
+
+*The wait fits the doubles best and failed its tests; fitting is what a line-only delay always does.*
+
+**Do they close the lines without opening the gaps?** On doubles, nearly: left-handers at -42 stay 9 short, right-handers at -42 20 short. The gaps hold only because `gather` comes down with the turn; the turn on its own puts 2 to 4 points on each. Flies by the lines, already even, go 4 to 5 over. **Still unexplained:** about .3 s at left (we have the ball sooner than Savant's distances say; not at right); the runner from first (21 and 16 against 31 and 25); half the right line's triples; and why a batter's speed counts for too much *everywhere*, slow batters .3 to .6 s later than fast ones in nearly every band.
+
+**5. Told and got**
+| Told | Got |
+|---|---|
+| Turning fails in the gaps, carries .2 s at most | **wrong:** the same everywhere at second, .3 to .6 s |
+| Savant's estimate within 5 of what happened | **wrong:** 9 to 15 short by the lines |
+| The bend: right side +2 to +4, left unclear, carries .1 to .2 s | right side about so; at the lines it carries nothing |
+| Side wall: nothing; not largest on the line; no wait up the middle; relays small | right |
+| Exit speed even | **wrong:** harder balls are later |
+| The gaps ask `gather` .3 to .4 | right (.26 to .38) |
+| By the lines the time varies more from ball to ball | **not decided:** the fit runs to its limit |
+
+**6. Faults that cancel**
+- 🚩 **In the gaps:** the ball had too late (.35 s) against no turn. *Mend the turn alone and the gaps open; mend the way to the ball alone and they shut.*
+- **`gather`** at .5 is too long for the gaps and too short for the lines.
+- **The charge's .3 s** goes to men running away from the base.
+- **By the lines, our infield** stops hits MLB's don't. *Doubles there will move when 7b2f lands.*
+- **Our ball by exit speed:** the soft ones come back too late, the hard ones too soon, in every direction.
+
+**7. Decisions** (all Claude's default)
+- 🚩 **I read a Savant page the brief didn't name:** the extra-bases leaderboard's own play lists (openly published; 52,482 tries for second). The verdict on cause 1 rests on it.
+- **MLB's own hits, no infield of ours,** in place of 541's toss.
+- **Two hits a day by one batter can't be told apart** and fall out, singles more often than doubles; the rest are weighted back (all plays: estimate 26.3, joined 26.3).
+- **The turn's size comes from Savant's estimates,** not from doubles. The ramp (none at 60 degrees, whole at 120) is my choice.
+- **I didn't watch video.** Savant links a clip to each play; timing some twenty by eye would settle pick-up to release. *That needs your word first.*
+
+**Not sure**
+- 🚩 **Savant doesn't say at what instant it takes its distances.** If it is before he has the ball, "the rest" holds part of the chase as well as the turn.
+- **Its estimate is soft in the middle** (says 29, happens 46), so the excess in the 10 to 90 range starts near +15. The *growth* with the angle is the finding, not each number.
+- **The angle comes from our plain ball,** not from MLB's fielder.
+- **The batter's choice** may be in it: he may run more freely when he sees the fielder's back.
+- Paper only: no season was played.
+
+**Would settle it, not fetched:** SMT's minor league tracking (given to its entrants only) has the pick-up and release times.
+
+**Checks.** `js/` is untouched: `gametest.js 1000 7` passed, **checksum `7aa3cff8`**; `test.js` and the boot check passed. MLB's files stayed outside the repository.
+
+**How to read it again:** `tools/lib/audit/r24-07b2f2b/`: `r24-07b2f/fetch.sh bip oaa pos`, `fetch.sh`, `r24-07b2f2/prep.py`, then `all.sh COPY`; `plan.md` holds what I expected; tables in `out/`.
+
+**Next, for the architect**
+1. **After 7b2f lands, build the turn as one rule for every outfielder's throw:** the time to release grows with the angle between his run and the throw; `chargeGain` folds into it; `gather` goes back toward .25. *Not a line rule.* Told, on paper: the row above; it should be read again with the new infield.
+2. **In the same step or just before it, the way to the ball in the gaps,** since it hides the turn.
+3. **Or time twenty clips first:** it would replace the .3 to .6 s with a measured number.
+
+`docs/plan.md` and the map are left for the architect. Branch: `claude/r24-07b2f2b`.
+
+### 544a. The architect's ruling on 544: the measurement stands and replays from nothing, but the turn isn't shown yet: with the pick-up's distance from second held, the angle carries little. Not built; one more reading first (Dec 27, 2026)
+**Verdict** (Claude's defaults)
+1. **Replayed from nothing here** (every download, `all.sh`): all fourteen tables come out the same. The numbers are sound.
+2. **Accepted as measured:**
+   - The lateness **isn't a thing of the lines.** MLB's batters beat Savant's own estimate more, the farther and the more turned away the pick-up is, in the gaps too.
+   - **Our gaps hide it:** there our fielder has the ball about .35 s later than Savant's distances say.
+   - **`chargeGain`'s .3 s goes to the wrong men** (58 of 100 line balls, most of them running away from second), and **`gather` .5 is a middle** (the gaps ask .26 to .38, the lines .9 to 1.2).
+   - The bend, the side wall and the wait **fail**; the mark and relays carry nothing at second. 541's ".8 s" is .7 at left and .4 at right, part of it our infield's.
+3. 🚩 **Not accepted: that the cause is the turn.** My own reading of the same plays (`r24arch/turncheck.py`, `out/turncheck.txt`; Savant's estimate 10 to 90 of 100, 3,412 plays; a logit fit with the estimate held):
+
+| In the fit | The angle (a step of 60 degrees) | The pick-up's distance from second (a step of 50 ft) |
+|---|---|---|
+| The angle alone | +1.13 (error .09) | |
+| Both | **+.37 (.18)** | +.57 (.12) |
+| Both, with line, low ball and left field | **+.21 (.19)** | +.82 (.12) |
+| Distance without the angle | | +.94 (.06) |
+| Both, by the lines only | +1.23 (.54) | +.22 (.23) |
+| Both, inside 32 degrees | -.27 (.27) | +1.13 (.21) |
+| Both, low balls; 14 degrees up | +1.14 (.22); **-.97 (.31)** | +.34 (.14); +1.58 (.22) |
+
+   The two go together (a ball far from second is one he chases away from it), and the plays can't yet tell them apart: by the lines and on low balls the angle wins, in the gaps and on flies the distance does and the angle's sign turns. *544's own fit (+1.75) had no distance in it.* **Two causes fit: turning to throw, or a long throw taking longer than ours (an arc, a bounce, a relay; or Savant's estimate being off by distance).** They are different builds.
+4. **Also against the turn as told:** nothing at third or home (544); and right- and left-handed throwers give up doubles by the lines alike (541: 71 and 68 of 100), where a turn should cost one hand more.
+5. **Left field beats the estimate by more than right** (+.56, error .09), with everything else held: the ".3 s at left" is real and has no cause.
+
+**Next** (asked of 544's session, which holds the data; paper only): tell the angle from the distance. More plays (Savant's pages for 2021 to 2023, twice the sample); the throw's own length in the fit; plays at one distance with different angles and at one angle with different distances; Savant's estimate checked against distance alone where the angle is small; the same at third and home. Report 544b. **7b2f2 builds nothing until that is read.**
+
+**Faults that cancel, added to the list**
+- **In the gaps:** the ball had too late against no turn or too quick a long throw.
+- **`gather`** too long for near balls, too short for far ones.
+- **By the lines, our infield** stops hits MLB's let through (36 to 44 of 100): doubles there move when 7b2f lands.
+- **Our ball on the ground by exit speed:** soft ones come back too late, hard ones too soon, in every direction (544 part 3). *Logged for the step that reads the roll.*
+- **A batter's speed counts for too much everywhere** (slow batters .3 to .6 s later than fast ones in nearly every band).
+
+**Order now:** 7b2f, the infield's reach (running) · **7b2h, the spin by direction** (its paper running; built after 7b2f) · 7b2f2, the outfield's throw, on 544b's verdict · 7b2g, hard contact's second try with the bats' timing · the outfielders' spots with hits on flies · the strikeouts' spread, measured · 4c's last try · 4d. **Seeds:** 441 to 444 to 7b2h; 445 to 448 to 7b2f2.

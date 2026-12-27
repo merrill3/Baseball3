@@ -1,0 +1,13 @@
+1835 files 108536
+                                         n    att     ok
+sit                                                     
+Batter 1B, Going for 2B              52482  0.290  0.283
+Batter 2B, Going for 3B              16599  0.131  0.127
+Runner 1B, Hold 2B / Go 3B, <2 outs  10054  0.307  0.299
+Runner 1B, Hold 2B / Go 3B, =2 outs   5406  0.436  0.432
+Runner 1B, Hold 3B / Go HP, <2 outs   4152  0.333  0.313
+Runner 1B, Hold 3B / Go HP, =2 outs   2623  0.607  0.565
+Runner 2B, Hold 3B / Go HP, <2 outs   7351  0.571  0.555
+Runner 2B, Hold 3B / Go HP, =2 outs   5149  0.937  0.910
+Runner 3B, Fly Out, First out         1367  0.805  0.792
+Runner 3B, Fly Out, Second out        3353  0.844  0.821

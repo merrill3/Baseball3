@@ -1,0 +1,42 @@
+
+under 14
+left line    ours  72, Savant  81, MLB  92 | way to the ball +0.26 (0.05), the rest +0.44, whole +0.70 (0.06)   635
+left         ours  48, Savant  59, MLB  75 | way to the ball +0.30 (0.04), the rest +0.38, whole +0.68 (0.04)   735
+left in      ours  13, Savant  12, MLB  16 | way to the ball -0.06 (0.06), the rest +0.19, whole +0.13 (0.05)   937
+left gap     ours  12, Savant   8, MLB  11 | way to the ball -0.35 (0.09), the rest +0.29, whole -0.05 (0.06)  2107
+center       ours   6, Savant   3, MLB   2 | way to the ball -0.33 (0.05), the rest -0.25, whole -0.58 (0.08)  4195
+right gap    ours  13, Savant   9, MLB  10 | way to the ball -0.37 (0.08), the rest +0.09, whole -0.28 (0.08)  2210
+right in     ours  10, Savant   8, MLB   8 | way to the ball -0.19 (0.07), the rest +0.04, whole -0.15 (0.06)  1055
+right        ours  41, Savant  46, MLB  56 | way to the ball +0.13 (0.06), the rest +0.26, whole +0.39 (0.06)   447
+right line   ours  71, Savant  71, MLB  81 | way to the ball +0.01 (0.06), the rest +0.32, whole +0.34 (0.06)   471
+lines      angle   0- 60    .
+lines      angle  60- 80 ours  48, Savant  32, MLB  41 | way to the ball -0.35 (0.11), the rest +0.21, whole -0.14 (0.09)   124
+lines      angle  80-100 ours  45, Savant  54, MLB  67 | way to the ball +0.20 (0.04), the rest +0.28, whole +0.48 (0.04)   666
+lines      angle 100-120 ours  55, Savant  66, MLB  80 | way to the ball +0.33 (0.05), the rest +0.41, whole +0.74 (0.04)   868
+lines      angle 120-181 ours  76, Savant  83, MLB  92 | way to the ball +0.27 (0.08), the rest +0.64, whole +0.91 (0.11)   555
+inside 32  angle   0- 60 ours   3, Savant   2, MLB   1 | way to the ball -0.28 (0.04), the rest -0.24, whole -0.52 (0.05)  8907
+inside 32  angle  60- 80 ours   8, Savant   7, MLB   7 | way to the ball -0.09 (0.06), the rest -0.05, whole -0.14 (0.06)  1737
+inside 32  angle  80-100 ours  20, Savant  12, MLB  15 | way to the ball -0.55 (0.10), the rest +0.23, whole -0.32 (0.09)   848
+inside 32  angle 100-120 ours  35, Savant  25, MLB  37 | way to the ball -0.62 (0.18), the rest +0.71, whole +0.09 (0.12)   294
+inside 32  angle 120-181 ours  61, Savant  44, MLB  57 | way to the ball -1.32 (0.25), the rest +1.02, whole -0.30 (0.21)   273
+
+14 to 28
+left line    ours  78, Savant  81, MLB  89 | way to the ball +0.14 (0.07), the rest +0.34, whole +0.47 (0.07)   479
+left         ours  57, Savant  51, MLB  59 | way to the ball -0.18 (0.07), the rest +0.26, whole +0.08 (0.07)   606
+left in      ours  30, Savant  25, MLB  29 | way to the ball -0.23 (0.10), the rest +0.20, whole -0.03 (0.08)   633
+left gap     ours  36, Savant  37, MLB  41 | way to the ball +0.11 (0.06), the rest +0.19, whole +0.31 (0.05)  2007
+center       ours  15, Savant  19, MLB  20 | way to the ball +0.23 (0.05), the rest +0.06, whole +0.29 (0.04)  1929
+right gap    ours  36, Savant  35, MLB  38 | way to the ball -0.05 (0.07), the rest +0.19, whole +0.14 (0.06)  2177
+right in     ours  25, Savant  20, MLB  21 | way to the ball -0.31 (0.16), the rest +0.12, whole -0.19 (0.12)   601
+right        ours  59, Savant  54, MLB  59 | way to the ball -0.20 (0.09), the rest +0.19, whole -0.01 (0.08)   551
+right line   ours  79, Savant  81, MLB  88 | way to the ball +0.11 (0.08), the rest +0.31, whole +0.41 (0.09)   372
+lines      angle   0- 60    .
+lines      angle  60- 80 ours  42, Savant  24, MLB  13 | way to the ball -0.48 (0.19), the rest -0.46, whole -0.94 (0.21)    68
+lines      angle  80-100 ours  38, Savant  36, MLB  36 | way to the ball -0.05 (0.06), the rest +0.00, whole -0.04 (0.06)   383
+lines      angle 100-120 ours  52, Savant  57, MLB  69 | way to the ball +0.13 (0.06), the rest +0.29, whole +0.42 (0.06)   460
+lines      angle 120-181 ours  87, Savant  81, MLB  91 | way to the ball -0.40 (0.07), the rest +0.69, whole +0.29 (0.10)  1017
+inside 32  angle   0- 60 ours   3, Savant   3, MLB   2 | way to the ball -0.05 (0.03), the rest -0.11, whole -0.16 (0.04)  3313
+inside 32  angle  60- 80 ours   9, Savant   6, MLB   6 | way to the ball -0.20 (0.07), the rest -0.03, whole -0.22 (0.07)   765
+inside 32  angle  80-100 ours  22, Savant  17, MLB  20 | way to the ball -0.23 (0.08), the rest +0.14, whole -0.08 (0.07)   537
+inside 32  angle 100-120 ours  49, Savant  40, MLB  52 | way to the ball -0.36 (0.08), the rest +0.50, whole +0.14 (0.09)   473
+inside 32  angle 120-181 ours  90, Savant  81, MLB  88 | way to the ball -0.85 (0.06), the rest +0.60, whole -0.26 (0.07)  2274
