@@ -4,6 +4,7 @@ j=pd.read_pickle('/root/w/j.pkl'); j=j[(j.out==1)&(j.mph>=60)&(j.launch_angle<10
 N={5:'3B',6:'SS',4:'2B',3:'1B'}; T=(('2024-25',j.y<2026),('2026',j.y==2026)); L='''# Written less tracked direction of an infielder's out, degrees (plus = written too far toward right field). To put a written out right: tracked = written - shift.
 # Outs on low balls (launch under 10, 60 mph up) alone on their key in both files (join.py). lo, hi: the written direction (0 = second base, 45 = the first-base line). all = every direction together.
 # shift is the mean, err its standard error, n the outs; "-" = under 50 outs, too few to use. Read by written direction, so it takes in the 15 ft grid's blur and pulls rare directions back toward the fielder's usual spot: right on average, not for one play.
+# CARE: outs put right step by step bunch up too tightly: within a fielder and side their spread is 3.2 to 4.9 degrees, the tracked one 5.0 to 6.7. Use the steps for an average; for a map or a share by zone use the tracked points themselves (join.py).
 # years side pos lo hi shift err n'''.split('\n')
 def row(t,s,p,a,b,q): n=len(q); L.append('%-7s %s %s %4s %4s %6s %5s %6d'%(t,s,N[p],a,b,'%+.1f'%q.d.mean() if n>=50 else '-','%.2f'%(q.d.std()/n**.5) if n>=50 else '-',n))
 for t,m in T:
