@@ -1,0 +1,10 @@
+# 7b2f: MLB's balls in play, 2024 to 2026 (Savant's search files, which name who picked it up), no bunts: /root/w/b.pkl, and the low ones for toss.js: /root/w/low.f32 (ev la direction aa L bases distance).   python3 -I prep.py
+import pandas as pd,numpy as np,glob; from multiprocessing import Pool
+C='game_pk game_date at_bat_number batter pitcher events des stand home_team launch_speed launch_angle hc_x hc_y hit_location on_1b on_2b on_3b outs_when_up attack_angle attack_direction if_fielding_alignment intercept_ball_minus_batter_pos_y_inches plate_x plate_z release_speed pitch_type bat_speed'.split()
+def one(f): d=pd.read_csv(f,low_memory=False); return d[[c for c in C if c in d]]
+if __name__=='__main__':
+    with Pool(4) as P: d=pd.concat(P.map(one,sorted(glob.glob('/root/w/bip/bip-*.csv'))),ignore_index=True).drop_duplicates(['game_pk','at_bat_number'])
+    d['des']=d.des.fillna(''); d=d[~d.des.str.contains(r'\bbunt')].copy(); d['y']=d.game_date.str[:4].astype(int); d['p']=np.degrees(np.arctan2(d.hc_x-126,205-d.hc_y)); d['far']=2.375*np.hypot(d.hc_x-126,205-d.hc_y); d['R']=d.stand=='R'
+    d['b']=d.on_1b.notna()*1+d.on_2b.notna()*2+d.on_3b.notna()*4; d['h']=d.events.map({'single':1,'double':2,'triple':3,'home_run':4}).fillna(0).astype(int); d['err']=d.events.eq('field_error'); d['out']=(d.h==0)&~d.err; d['ev']=d.launch_speed; d['la']=d.launch_angle; d['pos']=d.hit_location
+    d['line']=np.where(d.R,d.p,-d.p); d['thr']=d.des.str.contains('throwing error'); d['defl']=d.des.str.contains('deflected'); d['ab']=d.game_pk*1000+d.at_bat_number; d=d.drop(columns=['des']); d.to_pickle('/root/w/b.pkl'); print(d.groupby('y').size().to_dict(),'read %.3f'%d.ev.notna().mean())
+    q=d[d.ev.notna()&d.la.notna()&d.p.notna()&d.la.between(-25,14)&(d.home_team!='COL')].reset_index(drop=True); q['aa']=q.attack_angle.fillna(9.); q.to_pickle('/root/w/low.pkl'); q[['ev','la','p','aa','R','b','far']].assign(R=lambda x:1.-x.R).values.astype('f4').tofile('/root/w/low.f32'); print('low',len(q),q.groupby('y').size().to_dict())

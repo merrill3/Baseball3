@@ -19318,3 +19318,148 @@ No new random numbers.
 5. *Seeds:* tries on 104 to 107, two at most; judged once on 433 to 436, beside g and today's game.
 6. *What it may uncover:* runs rise (doubles and hits on low balls), and that bares the two faults that raise runs: homers a little over, double plays too few (.57, MLB .73). Hits at -3, 6 and 8 degrees are already 2 to 3 points over MLB; opening the lines could push them further.
 7. **A prediction:** our outs are spread too evenly because our infielders stand in fixed places nearer the lines and holes than MLB's, and MLB's stand by the batter. *Hypothesis.* Mended: the third-base line 38 to about 20; hits at 2 to 6 degrees up 2 to 3 points; doubles 1.45 to about 1.53; runs up .04 to .06. **Main risk:** the cause is how fast a grounder gets through the infield, which public data doesn't show; then it goes outside.
+
+## 539. Step 7b2f: stopped after the paper. The third-base line's gap is mostly a misreading: MLB's files write an infielder's out in the wrong place. By Savant's tracked plays MLB makes about 50 outs of 100 there, not 15, and we make 5 to 10 too many, not 23. Nothing built (Dec 27, 2026; a cloud session on `claude/r24-07b2f`)
+**Verdict**
+1. 🚩 **The brief's main row rests on a wrong MLB number.** The search files (`hc_x`, `hc_y`) mark a third baseman's out about 4 degrees nearer the middle than where he had the ball, and a second baseman's about 7 degrees nearer first base. Hits are marked where an outfielder picks them up. So the cells by the line keep the hits and lose the outs.
+2. 🚩 **A right mend fails the brief's gates.** Savant has the second baseman at 6.4 degrees against right-handers; ours stands at 10. Putting him right takes the true gap at 12 to 18 degrees from +25 to +4, but on the written map the steps past 7 go from 4 to 8. So I stopped, built nothing and changed nothing in `js/`.
+3. 🚩 **It reaches 7b2a.** The direction rule (`SWING.steer`) was fitted to the same written directions. Right-handers' hard grounders are 6.4 of 100 in the wrong place against the written ones and **9.7 against the tracked ones**; left-handers' 8.7 and 6.1. That is the ball, so not mine.
+4. **Three real faults are left, all smaller:** the second baseman's spot; infielders who reach too far and hold too few balls hit nearly at them; and balls through by the lines that become doubles too seldom.
+5. No try used of two. Seeds 433 to 436 are unspent; the base was played on 104 to 107 only.
+
+**1. The rows** (nothing was judged; "paper" is MLB 2024 and 2025's own balls through the base's field)
+| Row | MLB as written | MLB as tracked | Base | Status |
+|---|---|---|---|---|
+| Outs of 100 by the third-base line, right-handers | 15 (brief) | **49** (54 on 2026) | 38 in the brief's reading; on paper 47 by written, 56 by tracked directions | the written target is wrong |
+| ... every step, bases empty, 80 mph up | | below | right-handers 7 of 14 steps past 7, left-handers 4 of 13 | open |
+| Runners on, by direction | | | 5 of 13 and 3 of 11 past 7; largest +22 at 12 degrees | read |
+| Hits of 100 by launch (-10, -3, 0, 2, 4, 6, 8), on paper | 17.4 25.8 30.7 38.1 43.6 50.4 54.5 | | 10.4 29.0 31.8 34.6 38.4 47.7 56.7 | read (every speed; unlike the brief's row) |
+| Outs by exit speed | | part 4 | part 4 | read |
+| Doubles and triples of 1,000 low balls, on paper | 49.4 | | 32.0 (35.4 with directions put right) | open, part 5 |
+| Balls above 14 degrees; `joint.py`; strikeouts, walks, fouls; homers; `whole.py`; `hitspread.py`; runs; double plays; errors | | | | **not read:** no arm to compare |
+
+**2. 🚩 How I know the written directions are wrong**
+- **Savant lists every play it charges to an infielder** (`visuals/oaa-data`, one file a team and season; 194,080 plays, 2024 to 2026): where he started, where the ball could be had (to 15 ft), exit speed and result. No earlier step used it for infielders.
+- **The referee:** the same two readings on outfielders' caught flies agree within .1 to .3 degrees, six of six. So both use one frame, and the fault is in how infield outs are written.
+- **The middle of the outs (80 % of them grounders at 75 mph up), degrees:**
+
+| | Third baseman | Shortstop | Second baseman | First baseman |
+|---|---|---|---|---|
+| Right-handers: tracked; written | -35.8; -31.7 | -17.7; -16.8 | 6.9; 14.1 | 29.9; 32.7 |
+| Left-handers | -23.7; -23.8 | -4.9; -6.7 | 19.7; 24.0 | 37.4; 37.6 |
+
+- **A check without the tracked hits:** beyond -42 degrees, right-handers, 80 mph up, there are about 985 tracked outs and 812 written hits. That is 55 outs of 100.
+- **Three readings of the line** (right-handers, -48 to -42; tracked, then ours): directions put right by rank 49, 56; our seasons on Savant's grid, no matching, 51, 61; 2026, unseen, 54, 61. The gap is **+5 to +10**.
+- **Outs of 100 with directions put right** (bases empty, launch -15 to 10, 80 mph up; `out/mapT-gT.txt`):
+
+| | -48 | -42 | -36 | -30 | -24 | -18 | -12 | -6 | 0 | 6 | 12 | 18 | 24 | 30 | 36 | 42 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Right-handers, MLB | 49 | 74 | 61 | 49 | 77 | 76 | 40 | 33 | 75 | 78 | 41 | 28 | 56 | 58 | 21 | 6 |
+| ... base's field | 56 | 76 | 69 | 58 | 80 | 78 | 43 | 26 | 61 | 81 | **67** | **44** | 60 | 64 | 26 | 11 |
+| Left-handers, MLB | 5 | 6 | 33 | 60 | 55 | 45 | 70 | 80 | 45 | 38 | 76 | 86 | 53 | 60 | 86 | 73 |
+| ... base's field | 0 | 5 | 32 | 67 | 68 | 48 | 68 | 81 | 53 | 38 | 72 | 81 | 66 | 66 | 79 | 67 |
+
+**3. The fork**
+| | Share of the line's gap (+30 on MLB's balls by written directions) | Elsewhere |
+|---|---|---|
+| **F, how it is written** (added by me before measuring) | **about 23** | moves every step on the right side |
+| **A, where they stand** | none | the second baseman's spot is the whole of +25 and most of +16 at 12 and 18 degrees, and the -14 at 0 |
+| **B, how far they reach** | the rest, up to 7 | holes: +9 at -30 (right-handers), +13 at -24 and at 24 (left-handers) |
+| **C, how fast the ball gets there** | not seen: the fault has the same shape at 90 to 98 and at 98 mph up | |
+| **D, after the pick-up** | none: we have 3 infield hits of 100 fewer there | |
+| **E, what gets through becomes** | not outs | doubles, part 5 |
+
+- **Chosen few: no.** Hitters who pull their grounders least, middling and most have their peaks and holes at the same directions (`out/spots.txt`). MLB does shade by the hitter, .05 to .24 degrees a degree of pull; the engine leans .2 already.
+- **`BALL.spot.inf`, 7.5 ft each way, is about right sideways** (MLB 4 to 8 ft over all plate appearances). Smaller makes the map worse for right-handers (4 ft: mean gap 6.8 to 8.3).
+- **The second baseman's 10 degrees** came from 507b, which read the same written outs. Savant's two other pages say 6.4 and 6.6.
+
+**4. Reach** (outs of 100 by feet from his spot to the ball's line, + toward first base; 90 to 98 mph; the second baseman's spot mended; `out/offs-s2b.txt`)
+| | -25 | -20 | -15 | -10 | -5 | 0 | 5 | 10 | 15 | 20 | 25 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Third baseman, MLB | 39 | 49 | 69 | 79 | 82 | 82 | 75 | 64 | 50 | 43 | 43 |
+| ... ours | 52 | 68 | 74 | 79 | 84 | 84 | 79 | 79 | 75 | 69 | 58 |
+| First baseman, MLB | 23 | 34 | 52 | 71 | 83 | 84 | 82 | 78 | 70 | 48 | 47 |
+| ... ours | 56 | 70 | 71 | 76 | 73 | 78 | 75 | 76 | 67 | 67 | 35 |
+| Second baseman, MLB | 60 | 69 | 80 | 86 | 95 | 94 | 90 | 88 | 81 | 77 | 71 |
+| ... ours | 70 | 77 | 79 | 83 | 83 | 87 | 84 | 81 | 75 | 62 | 58 |
+
+- **The corner infielders reach too far, mostly toward the middle.** The first baseman most of all.
+- **The second baseman (and the shortstop at 98 mph up) lose 6 to 12 of 100 balls hit nearly at them.** These are faults that cancel: together the four make 72 outs of 100 at 90 to 98 mph, MLB's 70.
+- *Pointers from one lever at a time, no sizes:* a dive that reaches .5 ft instead of 4 takes the total from 64.0 to 61.5 (MLB 61.1) and the line's gap from +7 to +3. With no hard ball lost (`hot` 0) the map gets far worse, so that lever is needed, but it may be too strong close by.
+
+**5. Doubles on low balls** (hits are written where an outfielder has them, so this reading stands)
+- **The shortfall, of 1,000 low balls:** right-handers 44.8 in MLB, 28.1 ours; left-handers 40.8, 33.5. With directions put right, too few balls through costs 5.9 and 3.2, and **what they become 8.7 and 3.2**.
+- **By the lines** (hits through at 38 to 42 degrees from center): right-handers to left field 83 of 100 are doubles or triples in MLB, 42 in ours; left-handers to left 50, 22; left-handers to right 73, 49.
+- *It isn't mainly where the ball is picked up:* 278 ft out in MLB (the middle), 286 in ours. So the seconds before the throw, or the batter's choice to go. **Hypothesis, not tested.**
+
+**Faults a mend would bare.** The too many outs far away pay for the too few close by: mending the reach alone gives hits, holding more balls takes them back. Hits at -3 and 8 degrees are over MLB's already.
+
+**Decisions** (all Claude's default)
+- 🚩 **I stopped before the build.** The gates read written directions and would fail a right mend and pass a wrong one. Changing them isn't mine to do.
+- **I read Savant pages the brief didn't name** (the infield plays and each hitter's positions), and `state.md` 506b to 507c for where our spots come from.
+- **Tracked points are moved by +7 and -6.5 ft:** the file gives a cell's edge. Read off the positions page; the outfield check agrees with it.
+- **Directions are put right by rank,** within batter's side, fielder and speed.
+
+**Not sure**
+- 🚩 **Putting right by rank assumes balls keep their order.** The size at the line has two other readings behind it; single steps elsewhere are good to a few points.
+- **For a hit, Savant's point is an estimate** of where he could have had it. Written hits on the right side also sit about 5 degrees farther toward right field than tracked ones. Some of that may be the ball bending after the infield; not shown.
+- **Which infielder is charged with a hit** is Savant's choice there and mine here (whoever came nearest), so the far ends of part 4 are less sure than its middle.
+- **Savant's plays carry no launch angle,** so the tracked rows may hold some low liners.
+
+**Checks.** `js/` is untouched: `test.js` 370 passed, `gametest.js 1000 7` passed, **checksum `7aa3cff8`**, boot check and `seasontest.js` passed. MLB's files stayed outside the repository.
+
+**How to read it again:** `tools/lib/audit/r24-07b2f/`: `prep.py`, `oaaprep.py`, `marks.py`, `referee.py`, `track.py`, `mend.py`, `toss.sh`, `mapT.py`, `direct.py`, `offs.py`, `spots.py`, `through.py`, `gates.py`.
+
+**Next, for the architect**
+1. **A ruling on the map:** I would gate on tracked directions (`direct.py`, no matching in it), with new numbers for each step.
+2. **Then, in this order:** the second baseman's spot against right-handers (one number, its cause shown) · the reach, near and far together · doubles by the lines, as a step of its own.
+3. 🚩 **First decide whether 7b2a's direction rule is fitted again** on tracked grounders. It decides how many balls reach each infielder, so a reach built before it could have to be done twice.
+
+`docs/plan.md` and the map are left for the architect. Branch: `claude/r24-07b2f`.
+
+### 539a. The architect's ruling on 539: the claim isn't settled, so nothing is re-gated and the direction rule isn't fitted again; a referee test goes back to the builder, and doubles by the lines, which the dispute doesn't touch, are built first (Dec 27, 2026)
+**Verdict** (Claude's defaults)
+1. **Stopping before the build was right,** and so was adding a cause the brief didn't name.
+2. 🚩 **539's main claim is not accepted yet.** Two readings of the same out (Savant's tracked point and the written one) are 8 to 23 ft apart for a play where both mark where the infielder had the ball. One of them is wrong there. 539 takes it to be the written one; a third reading, which uses neither frame, sides with the written one.
+3. **So: no new gates on tracked directions, and `SWING.steer` is not fitted again,** until a referee test decides. 7b2a's fit stands.
+4. **What stands either way:** the doubles reading (hits are written where an outfielder has them); and the reach by feet from the fielder's own spot (start and ball in one frame), as a shape.
+
+**The third reading: the bat** (`r24arch/written.py`, `out/written.txt`; MLB 2024 to 2026, 83,259 grounders with a bat reading). The bat's direction doesn't know the outcome. At the same written direction, launch, speed and pitch place, outs and hits should come off bats turned the same way if the outs are written where the ball went.
+
+| Outs by | Right-handers: written outs off by (error) | 539 says | Left-handers | 539 says |
+|---|---|---|---|---|
+| Third baseman | +1.2 (.2) | +4.1 | -.4 (.4) | -.1 |
+| Shortstop | -1.2 (.2) | +.9 | -.4 (.5) | -1.8 |
+| Second baseman | **+.6 (.4)** | **+7.2** | +1.0 (.2) | +4.3 |
+| First baseman | -.2 (.4) | +2.8 | -.4 (.2) | +.2 |
+
+- *The test can see it:* with every out moved 4 degrees on purpose it reads 2.2 to 5 more in each row.
+- **Its limit:** it compares written outs with written hits. If hits are written off to the same side (539's own "not sure": on the right side they sit 5 degrees from the tracked ones), it sees nothing. *But those hits are picked up by outfielders, where 539's own referee found the two frames agree.*
+- **A second sign:** right-handers' grounders that get through between first and second are picked up at 21 to 27 degrees. In the tracked frame the first baseman's outs peak right there (24 to 27). In the written frame that is the hole (second baseman 13, first baseman 33).
+- **Against it:** Savant's two positioning pages put the second baseman at 6.4 to 6.6 degrees, where the tracked outs are, not the written ones.
+- *So it is open.* My lean, about 60 to 40: the tracked points are shifted in the infield, more on the right side; the written ones are near the ball.
+
+**The referee test** (the same builder, measuring only, nothing in `js/`; report 540)
+1. **Landmarks in the tracked frame.** A first baseman holding a runner (a runner on first only, fewer than two out) stands at the bag: 45 degrees, 90 ft. Where does Savant's positioning put him? The same for any other fixed point the files hold (the pitcher at 0 degrees, 60 ft; the catcher).
+2. **The same play in both.** If the play-by-play files carry the game and the play, join them: the tracked and the written point of the same out, in feet, by fielder; and which of the two directions the bat tells better (the spread left over, launch, speed and pitch place held).
+3. **Hits that get through:** the tracked point beside where the outfielder picked the same ball up.
+- *If the landmarks sit right and the bat tells tracked directions better:* 539 holds; new gates and the fit come back to the architect.
+- *If the landmarks are off:* the tracked points are corrected by them, and part 4's reach is read again.
+- *If neither decides:* it goes outside, with both tables.
+
+**Doubles by the lines: built now, as 7b2f2** (`07b2f2-doubles-by-lines.md`, report 541; on g). The same ball through by the line is a double in MLB and a single in ours: right-handers to left 83 of 100 (ours 42), left-handers to right 91 and 72.5 (83, 50), right-handers to right 72 (52), left-handers to left 50 (21). Outs aren't in the reading.
+
+**The brief's "15 of 100 by the line"** was my row, taken from 536 without asking how an out is written down. Whichever frame is right, that question should have been in the paper. *It is now a line in every brief that reads a direction: say how each kind of ball's place is recorded.*
+
+**Order now:** **7b2f2, doubles by the lines** · the referee test beside it (540) · 7b2f, the infield's reach, built once the frame is decided · 7b2g, hard contact's second try, after the side turn's answer · the strikeouts' spread, measured · 4c's last try · 4d.
+
+**Seeds:** 7b2f2 judges on 433 to 436; 7b2f, later, on 437 to 440.
+
+**Plan review for 7b2f2** (charter 5.10)
+1. *Earlier reports:* 539 part 5 and `r24-07b2f/out/through.txt`; 537a part 4; 521 (a liner's first bounce on the grass).
+2. *Locked decisions:* BABIP read only (505d); the running game's rules of play aren't changed, only sizes MLB shows.
+3. *One goal:* what a low ball that gets past the infield near a line becomes.
+4. *Gates* have numbers and the base beside them.
+5. *Seeds:* tries on 104 to 107, two at most; judged once on 433 to 436.
+6. *What it may bare:* runs rise a little; triples and outs at second move with it; doubles on flies in the gaps are at MLB's or over, so a cause that reaches them makes those worse.
+7. **A prediction:** our outfielder has the ball too soon by the line, because the ball loses its pace on the grass too early or his way to the corner is too short; the batter's choice is as MLB's. *Hypothesis.* Mended: the four line bands within 10 of MLB; doubles 1.45 to about 1.51; runs up .02 to .03. **Main risk:** it is the batter's choice, which also rules flies in the gaps.

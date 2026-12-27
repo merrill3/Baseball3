@@ -1,0 +1,8 @@
+grid of x: [np.int64(-262), np.int64(-247), np.int64(-232), np.int64(-217)]
+outfield outs (la 25+ in the search files): tracked mean x+7, y-6.5 | written mean x, y | n; angle difference written less tracked
+R 7 -133.1 274.1 | -130.3 269.8 | 8316 8204 | +0.1 degrees
+R 8 9.1 326.8 | 9.3 322.1 | 14398 14170 | +0.1 degrees
+R 9 137.4 247.2 | 136.1 243.9 | 13677 13446 | +0.1 degrees
+L 7 -138.6 246.6 | -135.5 244.0 | 10510 10292 | +0.3 degrees
+L 8 -10.5 326.1 | -9.4 321.3 | 11135 10925 | +0.2 degrees
+L 9 131.2 272.9 | 130.3 269.2 | 6396 6291 | +0.2 degrees
