@@ -1,0 +1,39 @@
+our tilt: mean 32.3 sd 6.9, tan mean 0.6454 (MLB .6385)
+MLB 24-25              past 30 at 80 86 92 98 104 up  16.9  18.3  15.3   6.7   1.4 | 98 up 4.74 (18-36 4.87) | 86-98 16.5 
+     twelve   1.6   3.3   5.5   7.3   9.4  10.4  10.9  10.7  11.0  11.1  10.5   8.4 sd 21.8 
+     homers by sixth  34.2  25.9  18.5  31.2  66.1  77.9 | of 100 fair 4.53 | pulled past 20 R L  57.3  60.5  | grounders, liners, flies: spread  21.7  23.8  23.9, past 30 opp   4.4   8.7  15.3, past 20 pulled  46.6  32.3  21.7
+MLB 26                 past 30 at 80 86 92 98 104 up  15.9  18.5  14.7   6.0   1.1 | 98 up 4.28 (18-36 4.42) | 86-98 16.3 
+     twelve   1.5   3.0   4.8   7.1   8.4   9.6  11.5  11.5  11.1  11.6  11.1   8.9 sd 21.5 
+     homers by sixth  39.2  26.9  18.2  30.1  66.7  80.2 | of 100 fair 4.53 | pulled past 20 R L  58.4  61.3  | grounders, liners, flies: spread  21.6  23.6  24.0, past 30 opp   4.3   8.1  14.9, past 20 pulled  47.2  33.2  22.7
+base, played           past 30 at 80 86 92 98 104 up  16.0  17.7  16.2  10.6   4.5 | 98 up 8.39 (18-36 8.07) | 86-98 16.8 
+     twelve   3.7   4.4   6.2   7.5   8.6   9.8   9.3   9.5  10.1  10.5  10.6   9.9 sd 23.7 
+     homers by sixth  48.2  28.2  20.6  35.6  65.9  80.2 | of 100 fair 4.83 | pulled past 20 R L  53.8  57.3  | grounders, liners, flies: spread  21.0  24.1  24.5, past 30 opp   3.9   8.9  15.7, past 20 pulled  45.9  34.1  22.9
+
+in play, told, meant   past 30 at 80 86 92 98 104 up  17.1  18.1  16.0  10.1   3.8 | 98 up 7.80 (18-36 7.45) | 86-98 16.9 
+     twelve   3.3   4.1   5.6   7.1   8.6  10.2   9.7  10.1  10.6  10.7  10.5   9.3 sd 23.2 
+     homers by sixth  45.8  27.5  20.1  35.7  66.1  80.0 | of 100 fair 4.86 | pulled past 20 R L  54.5  56.7 | share of touched fair 75.22 | grounders, liners, flies: spread  21.0  23.9  24.6, past 30 opp   3.9   8.9  15.7, past 20 pulled  45.9  34.2  23.4
+  ... and flown        past 30 at 80 86 92 98 104 up  17.0  18.0  16.2  10.6   4.5 | 98 up 8.41 (18-36 8.03) | 86-98 16.9 
+     twelve   3.7   4.3   6.0   7.3   8.8   9.9   9.5   9.8  10.2  10.4  10.2   9.8 sd 23.6 
+     homers by sixth  47.0  28.1  20.2  35.4  65.5  79.9 | of 100 fair 4.70 | pulled past 20 R L  54.4  56.2 | share of touched fair 75.30 | grounders, liners, flies: spread  20.9  24.0  24.6, past 30 opp   3.9   9.1  16.1, past 20 pulled  45.9  33.9  23.3
+     bat direction on hard 18-36: sd 9.53; at 5 20 50 80 95 -13.9  -6.6   2.1  10.5  17.1 | bands: share, bat, ev
+o3-h90, told, meant    past 30 at 80 86 92 98 104 up  17.3  18.6  16.9   9.3   2.1 | 98 up 6.70 (18-36 6.30) | 86-98 17.6 
+     twelve   2.3   4.0   6.0   8.0   9.3  10.6   9.3   9.9  10.3  10.5  10.5   9.2 sd 22.9 
+     homers by sixth  41.3  26.8  20.8  35.7  66.0  80.1 | of 100 fair 4.91 | pulled past 20 R L  54.7  57.1 | share of touched fair 74.84 | grounders, liners, flies: spread  21.0  23.8  24.6, past 30 opp   3.9   8.6  15.7, past 20 pulled  45.8  34.1  23.5
+  ... flown, old table past 30 at 80 86 92 98 104 up  17.4  18.5  17.3  10.6   3.1 | 98 up 7.90 (18-36 7.42) | 86-98 17.8 
+     twelve   2.8   4.6   6.4   8.1   9.4  10.3   9.0   9.6   9.9  10.1  10.1   9.7 sd 23.4 
+     homers by sixth  43.7  27.8  20.8  35.3  65.4  80.0 | of 100 fair 4.77 | pulled past 20 R L  54.1  56.1 | share of touched fair 74.99 | grounders, liners, flies: spread  20.9  23.9  24.7, past 30 opp   3.9   9.1  16.4, past 20 pulled  45.8  33.8  23.3
+  ... flown, new table past 30 at 80 86 92 98 104 up  17.3  18.6  16.9   9.3   2.1 | 98 up 6.70 (18-36 6.30) | 86-98 17.6 
+     twelve   2.3   4.0   6.0   8.0   9.3  10.6   9.3   9.9  10.3  10.5  10.5   9.2 sd 22.9 
+     homers by sixth  41.3  26.8  20.8  35.7  66.0  80.1 | of 100 fair 4.91 | pulled past 20 R L  54.7  57.1 | share of touched fair 74.84 | grounders, liners, flies: spread  21.0  23.8  24.6, past 30 opp   3.9   8.6  15.7, past 20 pulled  45.8  34.1  23.5
+     bat direction on hard 18-36: sd 10.09; at 5 20 50 80 95 -15.2  -7.2   2.0  10.9  17.7 | bands: share, bat, ev
+o3-h95, told, meant    past 30 at 80 86 92 98 104 up  17.4  18.5  16.7   9.6   2.1 | 98 up 6.87 (18-36 6.47) | 86-98 17.4 
+     twelve   2.5   4.0   5.8   7.9   9.3  10.6   9.3   9.9  10.4  10.6  10.5   9.3 sd 22.9 
+     homers by sixth  41.7  27.0  21.0  35.6  66.1  80.2 | of 100 fair 4.90 | pulled past 20 R L  54.7  57.1 | share of touched fair 74.98 | grounders, liners, flies: spread  21.0  23.8  24.6, past 30 opp   3.9   8.7  15.7, past 20 pulled  45.8  34.1  23.5
+  ... flown, old table past 30 at 80 86 92 98 104 up  17.4  18.5  16.8  10.6   3.1 | 98 up 7.92 (18-36 7.45) | 86-98 17.5 
+     twelve   3.0   4.4   6.3   8.0   9.4  10.2   9.0   9.6  10.0  10.2  10.1   9.8 sd 23.5 
+     homers by sixth  44.0  28.1  20.9  35.3  65.5  80.0 | of 100 fair 4.76 | pulled past 20 R L  54.2  56.2 | share of touched fair 75.11 | grounders, liners, flies: spread  20.9  23.9  24.7, past 30 opp   3.9   9.0  16.2, past 20 pulled  45.8  33.8  23.3
+  ... flown, new table past 30 at 80 86 92 98 104 up  17.4  18.5  16.7   9.6   2.1 | 98 up 6.87 (18-36 6.47) | 86-98 17.4 
+     twelve   2.5   4.0   5.8   7.9   9.3  10.6   9.3   9.9  10.4  10.6  10.5   9.3 sd 22.9 
+     homers by sixth  41.7  27.0  21.0  35.6  66.1  80.2 | of 100 fair 4.90 | pulled past 20 R L  54.7  57.1 | share of touched fair 74.98 | grounders, liners, flies: spread  21.0  23.8  24.6, past 30 opp   3.9   8.7  15.7, past 20 pulled  45.8  34.1  23.5
+     bat direction on hard 18-36: sd 10.03; at 5 20 50 80 95 -15.0  -7.1   2.0  10.9  17.7 | bands: share, bat, ev
+fair balls' exit speed in the wrong place, less the base's way:  in play 1.58 o3-h90 2.88 o3-h95 2.47

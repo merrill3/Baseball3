@@ -5,7 +5,7 @@ import map7,fit7; from map7 import *
 m=fit7.m; m=m[m.tl.between(3,70)]; TM=float(np.tan(np.radians(m.tl)).mean())
 _d=fit7.data
 DR=os.environ.get('BY','ev'); KP=lambda q:q.ev/(1.23*q.bat_speed+.2116*q.release_speed)   # BY: what opens the map: ev (10 mph steps over 90), kept, bat, la, hang (seconds in the air without drag), none of them ev's size but each in standard steps of the balls in the air
-_s=dict(ev=lambda q:(q.ev-90)/10,kept=lambda q:(KP(q)-.85)/.11,bat=lambda q:(q.bat_speed-70.5)/5.5,la=lambda q:(q.la-28)/11,hang=lambda q:(q.ev*np.sin(np.radians(q.la.clip(5,80)))-42)/16,off=lambda q:((q.la-q.aa).abs()-18)/10,pitch=lambda q:(q.release_speed-89)/6)
+_s=dict(ev=lambda q:(q.ev-90)/10,kept=lambda q:(KP(q)-.85)/.11,bat=lambda q:(q.bat_speed-70.5)/5.5,la=lambda q:(q.la-28)/11,hang=lambda q:(q.ev*np.sin(np.radians(q.la.clip(5,80)))-42)/16,off=lambda q:((q.la-q.aa).abs()-18)/10,pitch=lambda q:(q.release_speed-89)/6,**{'h%d'%c:(lambda q,c=c:np.maximum(0,(q.ev-c)/10)) for c in (80,85,90,95)})   # hNN: only mph over NN
 DRV=lambda q:np.asarray(_s[DR](q),float)
 def data(q): d=_d(q); d['T']=J.array(np.tan(np.radians(q.tl.values))/TM); d['sq']=J.array(((.12-d['kept'])/.1)); d['ev']=J.array(DRV(q).clip(-3,3)); d['of']=J.array(np.asarray(_s['off'](q),float).clip(-3,3)); d['kz']=J.array(np.asarray(_s['kept'](q),float).clip(-3,3)); return d
 EV='ev'

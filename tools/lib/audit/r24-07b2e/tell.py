@@ -14,7 +14,7 @@ def old():
 def new(nm):
     R=json.load(open('/root/w/rule-%s.json'%nm)); X={**{'j%d'%i:0. for i in range(10)},**R['X']}; u=np.clip(la-o.aa.values,-70,70); T_=TT/R['TM']; lost=np.clip(1-ev/(1.23*o.bat_speed.values+.2116*o.release_speed.values),0,.7); g=1-X['tt']+X['tt']*T_; s3=3*np.logaddexp(0,u/3)
     mid=X['A']-g*(X['kt']*u+(X['ku']-X['kt'])*s3)+X['tc']*(T_-1)+X['bat']*o.ad.values+X['c']*o.ins.values+o.lean.values; q=u*u/1600; sd=np.exp(X['s0']+abs(X['kk'])*lost+X['uu']*q/(1+q))*o.wild.values; w=1/(1+np.exp(-(X['w']+X['wt']*np.clip(-u,0,40)/20+X['wk']*lost)))
-    a=1/(1+np.exp((10-la)/2)); G_=np.array([X['g%d'%i] for i in range(10)]); H_=np.array([X['h%d'%i] for i in range(10)]); J_=np.array([X['j%d'%i] for i in range(10)]); e=((ev-90)/10).clip(-3,3); cen=lambda y:y-y[...,5:6]
+    a=1/(1+np.exp((10-la)/2)); G_=np.array([X['g%d'%i] for i in range(10)]); H_=np.array([X['h%d'%i] for i in range(10)]); J_=np.array([X['j%d'%i] for i in range(10)]); at=int(nm.split('-h')[1]) if '-h' in nm else 0; e=np.maximum(0,(ev-at)/10).clip(0,3) if at else ((ev-90)/10).clip(-3,3); cen=lambda y:y-y[...,5:6]
     def kn(s): return cen(np.concatenate([np.zeros(s.shape[:-1]+(1,)),np.cumsum(s*9,-1)],-1))
     K=(1-a)[:,None]*kn(np.exp(G_))[None]+a[:,None]*kn(np.exp(G_+H_+J_*e[:,None])); p=field(mid+sd*z1,K)+np.where(L,.5,-.5)*((1-a)*X['rl']+a*X['ra']); return np.where(uu<w,X['m2']+np.exp(X['s2'])*z2,p)
 
@@ -34,3 +34,4 @@ if __name__=='__main__':
     b1=our(*G4); b1=b1[b1.fair&b1.p.notna()]; read('base, played',b1.p.values,b1.la.values,b1.ev.values,b1.R.values*1,hr=b1.hr.values); print()
     turn=lambda p:(lambda q:q+true*hh(q))(leave(p,told)); R_=o.R.values*1; P=old(); read('in play, told, meant',P,la,ev,R_,all_=1); read('  ... and flown',turn(P),la,ev,R_,all_=1,ad=o.ad.values)
     for nm in sys.argv[1:] or ['tilt','mapev','tmap']: P=new(nm); read(nm+', told, meant',P,la,ev,R_,all_=1); read('  ... flown, old table',turn(P),la,ev,R_,all_=1); read('  ... flown, new table',(lambda q:q+true*hh(q))(leave(P,true)),la,ev,R_,all_=1,ad=o.ad.values)
+    bs=np.arange(40,121,4.); HE=lambda e,w=None:(lambda h:h/h.sum())(np.histogram(np.clip(e,40.01,119.9),bs,weights=w)[0]); mm=HE(m.ev.values); print('fair balls\' exit speed in the wrong place, less the base\'s way: ',' '.join('%s %.2f'%(nm,50*np.abs(HE(ev[np.abs(P)<=45])-mm).sum()) for nm,P in [('in play',turn(old()))]+[(x,(lambda P:(lambda q:q+true*hh(q))(leave(P,true)))(new(x))) for x in sys.argv[1:]]))
