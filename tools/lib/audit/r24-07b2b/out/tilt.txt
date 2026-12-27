@@ -1,0 +1,4 @@
+r.4s0: + climb+one (5.3070)       wrong: as foulcut  13.2 | left out  18.8 | kindest  12.9 | hurting most  25.4 | fair 48.3 (MLB 48.6) model: read slices wrong by 16.2, no angle 5.9 (MLB 6.2)
+r.7s0: + climb+one (5.2835)       wrong: as foulcut  14.4 | left out  16.3 | kindest  10.9 | hurting most  23.4 | fair 48.8 (MLB 48.6) model: read slices wrong by 14.3, no angle 5.9 (MLB 6.2)
+r.7s12: + climb+one (5.2509)       wrong: as foulcut  12.9 | left out  14.3 | kindest   9.3 | hurting most  21.7 | fair 49.4 (MLB 48.6) model: read slices wrong by 12.1, no angle 5.9 (MLB 6.2)
+r1s15: + climb+one (5.2453)       wrong: as foulcut  12.6 | left out  13.2 | kindest   6.9 | hurting most  19.3 | fair 50.6 (MLB 48.6) model: read slices wrong by 9.7, no angle 5.9 (MLB 6.2)
