@@ -1,0 +1,20 @@
+the lines, all fair balls: share past 42 44 45 46 47 degrees, left line [np.float64(2.75), np.float64(1.54), np.float64(1.06), np.float64(0.81), np.float64(0.64)] right line [np.float64(3.16), np.float64(1.75), np.float64(1.18), np.float64(0.88), np.float64(0.7)]
+all by hitter: left line past 45 R 0.72 L 1.48; right line R 1.44 L 0.85
+200 ft up by hitter: left line past 45 R 0.71 L 0.85; right line R 0.86 L 0.78
+held nothing      3.72 ± 0.09
+held bat          4.15 ± 0.09
+held bat, turn    4.45 ± 0.09
+held + inside     4.83 ± 0.09
+held + speed      5.06 ± 0.09
+held + crossing   3.84 ± 0.10
+   outs, short of 200 ft  bat and turn held 5.39 ± 0.10
+   hits past 200 ft       bat and turn held 4.38 ± 0.21
+   95 mph up              bat and turn held 5.06 ± 0.14
+   under 80               bat and turn held 3.54 ± 0.16
+   visitors               bat and turn held 4.48 ± 0.12
+   home                   bat and turn held 4.48 ± 0.13
+   grounders raw 3.71 held 4.45 ± 0.09
+   liners raw 1.02 held 1.74 ± 0.12
+   flies raw 0.45 held 1.06 ± 0.12
+   bat  -25: held turn 3.35 ± 0.38   bat  -20: held turn 4.24 ± 0.30   bat  -15: held turn 5.03 ± 0.26   bat  -10: held turn 5.21 ± 0.23   bat   -5: held turn 5.45 ± 0.23   bat    0: held turn 5.13 ± 0.23   bat    5: held turn 4.86 ± 0.26   bat   10: held turn 4.02 ± 0.32   bat   15: held turn 2.10 ± 0.45
+fair share, left less right, held: -1.99 ± (x3) 0.07

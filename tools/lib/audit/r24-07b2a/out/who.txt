@@ -1,0 +1,14 @@
+all 2026                           wrong: grounders  2.2 (by bat  3.7) liners  2.6 flies  2.9 | fair, rule to MLB: 0.997 0.999 0.989 | left less right +2.1 (MLB +4.1)
+under 100 balls touched            wrong: grounders  4.9 (by bat  9.2) liners  3.4 flies  5.2 | fair, rule to MLB: 1.006 1.010 1.001 | left less right +1.7 (MLB +4.4)
+100 to 400                         wrong: grounders  2.9 (by bat  4.9) liners  3.0 flies  3.5 | fair, rule to MLB: 0.998 1.008 0.983 | left less right +2.1 (MLB +3.5)
+over 700                           wrong: grounders  2.5 (by bat  4.3) liners  2.8 flies  2.8 | fair, rule to MLB: 0.998 0.994 0.988 | left less right +3.1 (MLB +5.5)
+left                               wrong: grounders  2.8 (by bat  4.9) liners  3.2 flies  3.4 | fair, rule to MLB: 0.987 1.006 1.006 | left less right +nan (MLB +nan)
+right                              wrong: grounders  4.4 (by bat  6.1) liners  3.1 flies  2.9 | fair, rule to MLB: 1.005 0.991 0.973 | left less right +nan (MLB +nan)
+share of balls touched that stay fair, by the bat's direction and kind: MLB 2026, rule
+grounders  -30: 0.83 0.81 | -20: 0.88 0.86 | -10: 0.81 0.83 | 0: 0.64 0.68 | 10: 0.38 0.36 | 20: 0.20 0.13 | 30: 0.18 0.09 |
+liners     -30: 0.29 0.35 | -20: 0.63 0.68 | -10: 0.77 0.79 | 0: 0.83 0.82 | 10: 0.66 0.57 | 20: 0.25 0.13 | 30: 0.17 0.04 |
+flies      -30: 0.04 0.08 | -20: 0.25 0.28 | -10: 0.58 0.56 | 0: 0.75 0.71 | 10: 0.73 0.70 | 20: 0.37 0.41 | 30: 0.14 0.11 |
+{'A': 16.081, 'bat': 1.396, 'kt': 0.651, 'ku': 0.895, 'c': 9.087, 's0': 1.853, 'kk': 1.129, 'uu': 0.842, 'w': -4.375, 'wt': 0.524, 'wk': 5.395, 'm2': 12.435, 's2': 3.692, 'hin': 0.0, 'kf': 2.495, 'rl': 5.314, 'ra': 1.343, 'g0': -0.398, 'g1': 0.055, 'g2': 0.125, 'g3': -0.269, 'g4': -0.539, 'g5': -0.178, 'g6': -0.011, 'g7': 0.356, 'g8': 0.323, 'g9': -0.093}
+field [-45, -36, -27, -18, -9, 0, 9, 18, 27, 36, 45] 
+ground [-37.9, -31.8, -22.3, -12.1, -5.2, 0.0, 7.5, 16.4, 29.3, 41.7, 49.9] 
+air [-35.6, -27.3, -20.9, -14.0, -7.2, 0.0, 6.3, 12.8, 20.1, 28.4, 38.9]

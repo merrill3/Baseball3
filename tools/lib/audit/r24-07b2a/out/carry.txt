@@ -1,0 +1,19 @@
+ix median 37.129276942966555 iy 28.21519887664388
+place = 36.1 -0.05 an inch out -11.09 a foot inside -0.18 a foot up, left over sd 2.80
+grounders degrees a SD of the place, bat held: -1.58; bat slope 1.20; without the bat held -1.30 ad on zA 0.22
+liners degrees a SD of the place, bat held: -1.06; bat slope 1.58; without the bat held -1.46 ad on zA -0.01
+flies degrees a SD of the place, bat held: -0.64; bat slope 1.54; without the bat held -0.83 ad on zA -0.04
+ours: degrees turned after the bat (median), by direction off the bat, fair balls
+launch         -40    -30    -20    -10      0     10     20     30     40
+ -80..-20     -0.5   -0.5   -0.4   -0.3   -0.1    0.0    0.1    0.3    0.4 sd 0.1
+ -20..-5      -1.6   -1.4   -1.1   -0.8   -0.4    0.0    0.4    0.7    1.0 sd 0.3
+  -5..0       -3.7   -3.3   -2.8   -2.0   -1.1    0.0    1.0    1.9    2.4 sd 0.5
+   0..5       -5.9   -5.5   -4.6   -3.5   -1.9   -0.1    1.6    3.0    3.8 sd 1.0
+   5..10      -9.3   -9.7   -7.6   -5.4   -2.9   -0.1    2.4    4.4    5.2 sd 1.7
+  10..15      -8.7  -12.8  -10.7   -8.5   -4.2   -0.1    3.7    7.8    8.7 sd 2.0
+  15..20         .  -13.8  -12.0   -9.6   -5.2   -0.2    4.6    9.1    9.1 sd 1.9
+  20..25         .  -14.5  -13.0  -10.1   -5.6   -0.2    5.2    9.5    9.4 sd 1.9
+  25..35         .  -14.5  -13.3  -10.2   -5.6   -0.3    5.0    9.4    9.4 sd 1.9
+  35..50     -12.5  -13.7  -11.8   -8.8   -4.8   -0.2    4.3    8.6   10.0 sd 1.9
+turn on speed: [0.0203228 3.9676423]
+turn: at 10.5, W 71.5 {-30: 0.81, -10: 2.7, -4: 5.43, 0: 8.61, 4: 11.93, 8: 16.58, 12: 22.15, 16: 23.94, 24: 26.42, 40: 24.38, 60: 17.44} left over sd 2.67, mean -0.04
