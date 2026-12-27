@@ -18,6 +18,8 @@
 
 **Hitters' behavior waits (the owner's yes, Dec 25; 510c).** Strikeouts and misses by type are read, not gated, until R2.5, unless clearly worse than today's game. **Whole curves, every time:** each ruling opens with `r24arch/whole.py --where` beside today's game; the joint build's gates are in 510c.
 
+🚩 **Faults that cancel** (owner's rule, Dec 27: "keep looking out for errors that cancel each other out"; 535b): every ruling carries the list of known faults that hide each other, for homers and for runs, and says which one the step uncovers. **And for every underlying measure** (the owner, the same day): not the average alone, but its spread and its percentiles.
+
 **Nothing new starts early.** A new idea gets its place here and waits for its turn.
 
 **From the wide look (504b), for every step from 4b21 on** (Claude's defaults): the ruling opens with `r24arch/wide.py`'s table and a rehearsal of the big test; trial settings play 489 to 496 in pairs with `w2` (104 to 106 read low on doubles and BABIP); a step that adds numbers tests them on MLB years it wasn't fitted to. (Its stop rule is replaced: the joint build ships, 510c.)
