@@ -14,6 +14,6 @@ def rate(D,mix=None):
     return (q*w).groupby(level=0).sum()
 p=lambda n,s:print('%-24s'%n+' '.join('%5.1f'%x for x in s))
 p('MLB',rate(d)); p('ours',rate(o)); p('MLB at our directions',rate(d,o)); p('ours at MLB directions',rate(o,d)); p('gap now',rate(o)-rate(d)); p('gap, same directions',rate(o,d)-rate(d))
-print('\nshares by direction (pulled + to opposite -), edges',R[1:-1])
+print('\nshares by direction (opposite - to pulled +), edges',R[1:-1])
 for a,b in ((-15,-6),(-6,0),(0,3),(3,7),(7,12)):
     for n,D in (('MLB',d),('ours',o)): q=D[D.la.between(a,b)&D.ev.ge(80)]; s=q.groupby('r').size()/len(q)*100; h=q.groupby('r').h.mean(); print('%3d..%-3d %-4s share '%(a,b,n)+' '.join('%4.0f'%s.get(i,0) for i in range(11))+' | hits '+' '.join('%4.0f'%h.get(i,np.nan) for i in range(11)))

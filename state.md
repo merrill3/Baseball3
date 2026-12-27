@@ -18611,3 +18611,34 @@ H1 had no `meet`: contact got better by lift alone, which made pop-ups. H2 has `
 No limit was changed. If H2 goes in, the first three tests need the new edge written into them; the other two need a look, not a wider limit.
 
 **Next:** the architect's word on H2 (three rows of the strikeouts and fouls stay open) before anything is built on it. Off by default until then.
+
+### 533a. 4c read: H2 stays off; both causes are found, and the last try waits for 7b2 (the architect, Dec 27, 2026)
+The report holds, and so does its own advice. H2 missed strikeouts on both sides, so it isn't accepted; its levers are in `js/` at null (checksum `7aa3cff8`). Two tries are used. This is the measuring pass R2 asks for (`r24arch/foulkind.py`, `sqgap.py`, `sqplace.py`, `handshift.py`, `handangle.py`, `handleft.py`; outputs in `out/`).
+
+**1. Why strikeouts missed: balls beaten straight down** (per 100 balls touched; opposite hand less same)
+| Fouls | Below -25 degrees, level | ... left; right | All fouls, left; right |
+|---|---|---|---|
+| MLB | 6.6 | -1.6; -1.6 | +1.2; +1.0 |
+| Game | 9.4 | -.3; 0 | 0; -.2 |
+| H2 | 9.7 | **-3.8; -2.7** | -1.2; -1.4 |
+
+Ours sends nearly every chop foul, MLB keeps many fair (520k, 520l). So any rule that makes a hitter meet the ball better takes away far too many fouls, and strikeouts fall with them. That fault is 7b2's, already planned. It is about half of the miss; right-handed hitters also lack fouls at -25 to 25 degrees (+.4, MLB +1.6). *Measured; that mending the chops brings the strikeouts back is a hypothesis.*
+
+**2. 🚩 What the hand is: the pitch's crossing angle moves where it effectively is.** The gap isn't flat over the plate, as H2's is:
+| Opposite less same, away to inside (feet) | -.9 and past | -.9 | -.6 | -.2 | .2 | .6 | .9 and past |
+|---|---|---|---|---|---|---|---|
+| Squared up, left: MLB / H2 | +5.3 / 1.1 | +3.6 / .9 | +2.4 / .9 | +.8 / .2 | -.7 / .6 | -1.5 / .8 | -1.9 / -1.5 |
+| Squared up, right: MLB | +3.6 | +2.9 | +1.5 | +.1 | -.9 | -1.8 | -1.9 |
+| Misses, left: MLB / H2 | **-12.4** / -2.2 | -5.5 / -2.2 | -3.8 / -3.2 | -3.0 / -3.5 | -2.7 / -3.0 | -1.1 / -2.3 | +2.0 / -.2 |
+
+- A pitch that travels away from the hitter acts as if it were farther away, one that travels in as if it were farther in. **It is there inside one hand:** among same-handed pitchers alone and among opposite-handed alone, .05 to .11 ft a degree in 2024 and 2025 and .035 to .10 in 2026, for misses, squared-up contact and exit speed, with little left over a degree.
+- **Size not settled.** Curves fitted by place say .06 to .09; matching pitch by pitch, .04 evens the plate out and .08 goes too far.
+- 4c's report tested the crossing angle on averages over the whole plate (`path.py`), where outside and inside cancel. *An average hid it.*
+- `pitch.haa` is already in the engine, so the rule is one term, not a table for each type.
+
+**3. What is left has no cause:** with the place moved by .04, the same hand still squares the ball up less, evenly over the plate: 1.0 points for left-handed hitters, .6 for right-handed; and left-handed hitters swing 1.1 mph slower (right-handed .2). The owner's rule: ask outside (`gemini/same-hand-contact.md`).
+
+**Ruled** (Claude's defaults)
+- **Door B:** a different mechanism (the crossing angle's shift, in place of `meet` and most of the tables), on paper against every gate first, with a second reader asked "is this the same wall?". The first try's gates stand. **It is the last try**, on fresh seeds.
+- **It runs after 7b2,** because fouls are half of its miss. 7b2 goes in two builds: **7b2a, direction and low balls** (`07b2a-direction.md`, next), then **7b2b, which mishits stay fair** (520k, 520l, 521c).
+- 4b11 (the umpire's lean) still waits for 4c's last try.

@@ -1,0 +1,61 @@
+shift d in feet toward the batter for the opposite hand (all of it, opposite less same), and what is left at the same shifted place (c)
+left  misses         all                d +0.28±0.02 ft | left over -2.03 | plain gap -2.41 | n 98957
+left  misses         four-seam          d -0.05±0.09 ft | left over -3.33 | plain gap -1.83 | n 34270
+left  misses         sinker             d +0.06±0.04 ft | left over -3.87 | plain gap -1.28 | n 13156
+left  misses         cut, slide, sweep  d +0.42±0.04 ft | left over +0.83 | plain gap -8.05 | n 27431
+left  misses         curve              d +0.45±0.05 ft | left over -3.67 | plain gap -2.99 | n 8129
+left  misses         change, split      d +0.38±0.09 ft | left over -12.11 | plain gap -5.53 | n 15971
+left  squared up     all                d +0.16±0.02 ft | left over +0.99 | plain gap +1.43 | n 35141
+left  squared up     four-seam          d +0.21±0.03 ft | left over +0.73 | plain gap -0.22 | n 11294
+left  squared up     sinker             d -0.16±0.04 ft | left over +0.73 | plain gap +3.94 | n 5682
+left  squared up     cut, slide, sweep  d +0.39±0.03 ft | left over +1.28 | plain gap +1.34 | n 9117
+left  squared up     curve              d +0.40±0.07 ft | left over +0.77 | plain gap +1.87 | n 2908
+left  squared up     change, split      d -0.07±0.06 ft | left over +3.39 | plain gap +1.85 | n 6140
+left  exit speed     all                d +0.16±0.01 ft | left over +2.83 | plain gap +3.55 | n 36945
+left  exit speed     four-seam          d +0.19±0.02 ft | left over +1.82 | plain gap +0.90 | n 11866
+left  exit speed     sinker             d -0.08±0.03 ft | left over +3.16 | plain gap +6.56 | n 5989
+left  exit speed     cut, slide, sweep  d +0.29±0.03 ft | left over +3.34 | plain gap +4.57 | n 9627
+left  exit speed     curve              d +0.31±0.05 ft | left over +2.26 | plain gap +4.06 | n 3046
+left  exit speed     change, split      d -0.06±0.05 ft | left over +6.36 | plain gap +4.15 | n 6417
+left  swing at it    all                d +0.24±0.01 ft | left over -2.88 | plain gap +0.57 | n 189238
+left  swing at it    four-seam          d +0.22±0.01 ft | left over -0.82 | plain gap +2.11 | n 65599
+left  swing at it    sinker             d +3.34±0.04 ft | left over +25.38 | plain gap -1.59 | n 27861
+left  swing at it    cut, slide, sweep  d +2.51±nan ft | left over -31.86 | plain gap -1.75 | n 51609
+left  swing at it    curve              d -0.54±0.04 ft | left over +5.23 | plain gap -5.22 | n 16897
+left  swing at it    change, split      d +0.74±0.03 ft | left over -5.83 | plain gap -7.97 | n 27272
+left  fouls a touch  all                d +0.04±0.04 ft | left over +1.00 | plain gap +2.62 | n 75784
+left  fouls a touch  four-seam          d -0.37±0.14 ft | left over -2.31 | plain gap +0.05 | n 27207
+left  fouls a touch  sinker             d -0.14±0.08 ft | left over +2.64 | plain gap +1.04 | n 11252
+left  fouls a touch  cut, slide, sweep  d +0.20±0.10 ft | left over +0.84 | plain gap +8.23 | n 19957
+left  fouls a touch  curve              d +0.06±0.10 ft | left over -0.05 | plain gap +3.79 | n 5948
+left  fouls a touch  change, split      d +0.00±0.16 ft | left over -4.22 | plain gap -11.35 | n 11420
+right misses         all                d +0.24±0.02 ft | left over +0.52 | plain gap -0.42 | n 164118
+right misses         four-seam          d +0.15±0.07 ft | left over -0.56 | plain gap -2.26 | n 51655
+right misses         sinker             d +0.01±0.03 ft | left over -0.34 | plain gap +1.84 | n 28755
+right misses         cut, slide, sweep  d +0.44±0.03 ft | left over +5.45 | plain gap -3.93 | n 54051
+right misses         curve              d +0.43±0.06 ft | left over -0.62 | plain gap -1.83 | n 10134
+right misses         change, split      d +0.19±0.06 ft | left over -3.13 | plain gap -0.54 | n 19523
+right squared up     all                d +0.11±0.01 ft | left over +0.51 | plain gap +0.70 | n 59169
+right squared up     four-seam          d +0.15±0.02 ft | left over +0.48 | plain gap -0.70 | n 16322
+right squared up     sinker             d -0.15±0.02 ft | left over +0.60 | plain gap +3.94 | n 12961
+right squared up     cut, slide, sweep  d +0.31±0.02 ft | left over +0.84 | plain gap +0.83 | n 19560
+right squared up     curve              d +0.35±0.05 ft | left over -0.32 | plain gap +0.66 | n 3716
+right squared up     change, split      d -0.01±0.05 ft | left over +0.33 | plain gap -0.66 | n 6610
+right exit speed     all                d +0.11±0.01 ft | left over +0.49 | plain gap +0.97 | n 62353
+right exit speed     four-seam          d +0.13±0.02 ft | left over +0.12 | plain gap -0.77 | n 17212
+right exit speed     sinker             d -0.05±0.02 ft | left over +0.63 | plain gap +4.33 | n 13662
+right exit speed     cut, slide, sweep  d +0.21±0.02 ft | left over +0.96 | plain gap +2.18 | n 20638
+right exit speed     curve              d +0.27±0.04 ft | left over -0.79 | plain gap +1.03 | n 3914
+right exit speed     change, split      d +0.04±0.04 ft | left over +0.24 | plain gap -1.39 | n 6927
+right swing at it    all                d +0.21±0.01 ft | left over -3.13 | plain gap +0.12 | n 306702
+right swing at it    four-seam          d +0.16±0.01 ft | left over -1.21 | plain gap +0.87 | n 96593
+right swing at it    sinker             d +1.49±0.02 ft | left over -1.98 | plain gap -2.93 | n 59014
+right swing at it    cut, slide, sweep  d +1.50±nan ft | left over -22.66 | plain gap -0.42 | n 98927
+right swing at it    curve              d -0.75±0.04 ft | left over +5.21 | plain gap -4.18 | n 20310
+right swing at it    change, split      d +0.54±0.02 ft | left over -0.94 | plain gap -2.66 | n 31858
+right fouls a touch  all                d +0.05±0.02 ft | left over +0.78 | plain gap +1.96 | n 124761
+right fouls a touch  four-seam          d +0.17±0.06 ft | left over +1.03 | plain gap -0.38 | n 40278
+right fouls a touch  sinker             d -0.23±0.05 ft | left over +1.60 | plain gap +0.93 | n 25046
+right fouls a touch  cut, slide, sweep  d +0.22±0.05 ft | left over +1.36 | plain gap +8.51 | n 38754
+right fouls a touch  curve              d +0.09±0.09 ft | left over -2.09 | plain gap +4.10 | n 7325
+right fouls a touch  change, split      d -0.05±0.08 ft | left over -3.33 | plain gap -11.97 | n 13358

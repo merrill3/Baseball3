@@ -1,0 +1,57 @@
+crossing angle toward the batter, mean by type, opposite / same: L FF +1.3/-1.7 | L SI +0.6/-0.9 | L FC +2.4/-2.9 | L SL +2.6/-3.2 | L ST +3.8/-4.4 | L CU +2.8/-3.1 | L CH +0.4/-0.6 | R FF +1.5/-1.5 | R SI +0.8/-0.6 | R FC +2.7/-2.7 | R SL +3.0/-2.9 | R ST +4.1/-4.2 | R CU +2.7/-3.1 | R CH +0.6/-0.8
+left  misses      pitchers same    : +0.064±0.012 ft a degree | left over a degree +0.10 | n 26534
+left  misses      pitchers opposite: +0.065±0.010 ft a degree | left over a degree -0.50 | n 90319
+left  misses      pitchers both    : +0.080±0.004 ft a degree | left over a degree -0.00 | n 116853
+left  squared up  pitchers same    : +0.104±0.011 ft a degree | left over a degree +0.11 | n 9388
+left  squared up  pitchers opposite: +0.089±0.008 ft a degree | left over a degree +0.07 | n 31745
+left  squared up  pitchers both    : +0.081±0.004 ft a degree | left over a degree -0.03 | n 41133
+left  exit speed  pitchers same    : +0.083±0.010 ft a degree | left over a degree +0.28 | n 10005
+left  exit speed  pitchers opposite: +0.078±0.007 ft a degree | left over a degree -0.09 | n 33291
+left  exit speed  pitchers both    : +0.073±0.003 ft a degree | left over a degree -0.06 | n 43296
+right misses      pitchers same    : +0.072±0.007 ft a degree | left over a degree -0.18 | n 120576
+right misses      pitchers opposite: +0.076±0.011 ft a degree | left over a degree +0.01 | n 52479
+right misses      pitchers both    : +0.084±0.003 ft a degree | left over a degree +0.34 | n 173055
+right squared up  pitchers same    : +0.067±0.006 ft a degree | left over a degree +0.12 | n 43650
+right squared up  pitchers opposite: +0.097±0.009 ft a degree | left over a degree -0.04 | n 18338
+right squared up  pitchers both    : +0.065±0.003 ft a degree | left over a degree -0.02 | n 61988
+right exit speed  pitchers same    : +0.048±0.005 ft a degree | left over a degree +0.31 | n 46090
+right exit speed  pitchers opposite: +0.090±0.007 ft a degree | left over a degree -0.30 | n 19279
+right exit speed  pitchers both    : +0.057±0.002 ft a degree | left over a degree +0.02 | n 65369
+2024 crossing angle toward the batter, mean by type, opposite / same: L FF +1.2/-1.6 | L SI +0.6/-0.9 | L FC +2.4/-2.9 | L SL +2.7/-3.2 | L ST +3.7/-4.2 | L CU +2.8/-3.1 | L CH +0.4/-0.6 | R FF +1.5/-1.5 | R SI +0.7/-0.6 | R FC +2.6/-2.7 | R SL +3.1/-3.1 | R ST +3.9/-4.2 | R CU +2.6/-3.1 | R CH +0.4/-0.7
+2024 left  misses      pitchers same    : +0.072±0.015 ft a degree | left over a degree -0.58 | n 24363
+2024 left  misses      pitchers opposite: +0.052±0.010 ft a degree | left over a degree +0.14 | n 90534
+2024 left  misses      pitchers both    : +0.080±0.005 ft a degree | left over a degree +0.27 | n 114897
+2024 left  squared up  pitchers same    : +0.107±0.013 ft a degree | left over a degree +0.25 | n 8299
+2024 left  squared up  pitchers opposite: +0.093±0.008 ft a degree | left over a degree +0.15 | n 30417
+2024 left  squared up  pitchers both    : +0.076±0.004 ft a degree | left over a degree -0.02 | n 38716
+2024 left  exit speed  pitchers same    : +0.080±0.010 ft a degree | left over a degree +0.59 | n 9290
+2024 left  exit speed  pitchers opposite: +0.078±0.006 ft a degree | left over a degree -0.06 | n 33302
+2024 left  exit speed  pitchers both    : +0.068±0.003 ft a degree | left over a degree -0.05 | n 42592
+2024 right misses      pitchers same    : +0.077±0.007 ft a degree | left over a degree -0.31 | n 124998
+2024 right misses      pitchers opposite: +0.092±0.012 ft a degree | left over a degree -0.16 | n 54720
+2024 right misses      pitchers both    : +0.086±0.004 ft a degree | left over a degree +0.29 | n 179718
+2024 right squared up  pitchers same    : +0.077±0.006 ft a degree | left over a degree +0.18 | n 42791
+2024 right squared up  pitchers opposite: +0.103±0.009 ft a degree | left over a degree +0.09 | n 18227
+2024 right squared up  pitchers both    : +0.071±0.003 ft a degree | left over a degree +0.03 | n 61018
+2024 right exit speed  pitchers same    : +0.061±0.005 ft a degree | left over a degree +0.27 | n 46952
+2024 right exit speed  pitchers opposite: +0.086±0.007 ft a degree | left over a degree -0.09 | n 20012
+2024 right exit speed  pitchers both    : +0.062±0.002 ft a degree | left over a degree +0.02 | n 66964
+2026 crossing angle toward the batter, mean by type, opposite / same: L FF +1.3/-1.7 | L SI +0.6/-0.9 | L FC +2.5/-3.1 | L SL +2.4/-3.1 | L ST +3.7/-4.5 | L CU +2.7/-3.2 | L CH +0.4/-0.6 | R FF +1.5/-1.5 | R SI +0.8/-0.6 | R FC +2.9/-2.8 | R SL +2.9/-2.8 | R ST +4.3/-4.1 | R CU +2.6/-3.1 | R CH +0.6/-0.6
+2026 left  misses      pitchers same    : +0.077±0.012 ft a degree | left over a degree +0.05 | n 33021
+2026 left  misses      pitchers opposite: +0.066±0.009 ft a degree | left over a degree -0.40 | n 103268
+2026 left  misses      pitchers both    : +0.081±0.004 ft a degree | left over a degree +0.14 | n 136289
+2026 left  squared up  pitchers same    : +0.054±0.010 ft a degree | left over a degree -0.10 | n 11724
+2026 left  squared up  pitchers opposite: +0.098±0.007 ft a degree | left over a degree +0.05 | n 36153
+2026 left  squared up  pitchers both    : +0.073±0.003 ft a degree | left over a degree -0.10 | n 47877
+2026 left  exit speed  pitchers same    : +0.035±0.009 ft a degree | left over a degree +0.25 | n 12544
+2026 left  exit speed  pitchers opposite: +0.087±0.006 ft a degree | left over a degree -0.21 | n 37817
+2026 left  exit speed  pitchers both    : +0.066±0.003 ft a degree | left over a degree -0.07 | n 50361
+2026 right misses      pitchers same    : +0.069±0.007 ft a degree | left over a degree -0.23 | n 102537
+2026 right misses      pitchers opposite: +0.075±0.011 ft a degree | left over a degree -0.27 | n 54774
+2026 right misses      pitchers both    : +0.078±0.004 ft a degree | left over a degree +0.23 | n 157311
+2026 right squared up  pitchers same    : +0.076±0.006 ft a degree | left over a degree +0.01 | n 36674
+2026 right squared up  pitchers opposite: +0.084±0.009 ft a degree | left over a degree +0.21 | n 18878
+2026 right squared up  pitchers both    : +0.072±0.003 ft a degree | left over a degree +0.00 | n 55552
+2026 right exit speed  pitchers same    : +0.059±0.005 ft a degree | left over a degree +0.17 | n 38655
+2026 right exit speed  pitchers opposite: +0.070±0.008 ft a degree | left over a degree -0.09 | n 19919
+2026 right exit speed  pitchers both    : +0.061±0.003 ft a degree | left over a degree -0.03 | n 58574
