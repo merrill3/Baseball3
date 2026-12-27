@@ -78,3 +78,14 @@
 1. The game plays what the paper told, row by row. Runs 4.30 to 4.5, homers 1.077 to 1.18 on 201 and 202.
 2. **The one quantile told to miss, misses** (-40 to -25, the slowest 5 %: +6). A plain exponential in place of the shape 2 gives +4 there and -5 below -40: the same miss in another row (`out/shape.txt`). MLB's swings like shape 2 better (91, 121 on 2026), so it stays.
 3. The told numbers above stand for try 1 (f as built).
+
+# Part 3: try 1 on 104 to 107 (told in brackets; written before 397 to 400 were played)
+Speed 1.0 % wrong (1.1 to 1.4); below -40 -4 -3 -2 0 +1 +1; the slowest 5 % at -40 to -25 +6.1 (+6, the only one of 42 out); 98 up at 15 to 40 11.93, MLB 11.98 (11.6 to 11.9); top 9.9 and 1.38 (9.9; 1.37); fouls 51.4 (51.1); strikeouts 22.65, walks 8.3 (22.3; 8.2); fair launch 2.5 (2.6); grounders 4.0 (4.4); bat speed 1.8; `whole.py` 1.4 (1.5); runs 4.53 (4.50); **homers 1.219 (1.18): fails.** `hitspread`: homers 1.22 (1.30 told at risk; passes), strikeouts 4.89 (5.20): *to be read again on eight seasons.*
+
+**Why homers go over** (`homers.py`, `out/homers-104.txt`; homers of 100 fair balls, MLB 4.45, f 4.74, base 4.35):
+| | Launch | Speed at each launch | Direction | The field | |
+|---|---|---|---|---|---|
+| Base | -.07 | **-.29** | +.16 | +.09 | 4.35: *two faults that cancel* |
+| f | -.04 | +.11 | +.10 | +.12 | 4.74 |
+
+With MLB's speeds exactly, f would read 4.63, 1.19 a team-game: still over. **So there is no second try:** a softer collision could buy the row only by being wrong on speed, and 7b2c isn't to tune for homers. What gives them: balls at 20 to 26 degrees carry out too often (+.21 between 18 and 30; 33 up gives .14 back), and too many hard flies go to the lines, not to center.
