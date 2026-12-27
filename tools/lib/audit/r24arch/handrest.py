@@ -1,0 +1,11 @@
+# 4c: what is left between the hands once a pitch's place is moved by KA ft a degree and KM ft an inch of movement toward the batter: by place, by type, by the bat's speed (state.md 533b).   python3 -I handrest.py LIBDIR years KA KM
+import sys; sys.path.insert(0,sys.argv[1]); from lib4c import *; from contact import adj
+KA,KM=float(sys.argv[3]),float(sys.argv[4]); D=pd.concat([pd.read_pickle('/tmp/claude-0/s/436410762147/scratchpad/hang-%s.pkl'%y) for y in sys.argv[2].split(',')],ignore_index=True); D['u']=D.bat.astype('i8')*100+D.y-2000; s=D.groupby('u').L.nunique()
+D=D[~D.u.isin(s.index[s==2])&(D.t>=0)&D.z.notna()&D.in_.notna()&D.a.notna()&D.arm.notna()].copy(); D['f']=D.in_+KA*D.a.clip(-8,8)+KM*(D.arm*np.where(D.same,1.,-1.)).clip(-25,25); D['sq']=100*D.ev/(1.23*D.bs+.2116*D.v*.915)
+P=((-3,-.9),(-.9,-.6),(-.6,-.2),(-.2,.2),(.2,.6),(.6,.9),(.9,3)); print('\nshift %.3f ft a degree, %.3f ft an inch; away to inside'%(KA,KM)); out={}
+for L in (True,False):
+    q=D[D.L==L]; w,_=hold(q); i=(w>0)&q.sw.values; q=q[i]; w=w[i]; f=q.f.values; key=((q.t.values*48+np.clip(((f+2.4)/.1).astype(int),0,47))*12+np.clip((q.z.values/.4).astype(int),0,11)); bk=np.clip((np.nan_to_num(q.bs.values,nan=70)-56)//3,0,11).astype(int); X=q.X.values&q.sq.notna().values&(q.bs.values>50)
+    for t,v,kk,m in (('misses',q.miss.values*100.,key,np.ones(len(q),bool)),('squared up',q.sq.values*1.,key*12+bk,X),('exit speed',q.ev.values*1.,key,X),('bat, 50 up',q.bs.values*1.,key,q.bs.values>50),('under 50 mph',(q.bs.values<50)*100.,key,q.bs.notna().values),('fouls a touch',q.foul.values*100.,key,~q.miss.values)):
+        r=[adj(q[j],w[j],v[j],kk[j]) for j in [m&(f>=a)&(f<b) for a,b in P]+[m]]; out[t,L]=r[-1]; print('  %-5s %-14s'%('left' if L else 'right',t)+' '.join('%+5.1f±%.1f'%z for z in r))
+        if t in('squared up','misses'): print('         by type '+' '.join('%s %+.1f'%(T[k],adj(q[m&(q.t.values==k)],w[m&(q.t.values==k)],v[m&(q.t.values==k)],kk[m&(q.t.values==k)])[0]) for k in range(7)))
+for t in ('misses','squared up','bat, 50 up','under 50 mph'): a,b=out[t,True],out[t,False]; print('  %-14s hand alone %+.2f | left-handed pitchers %+.2f (±%.2f)'%(t,(a[0]+b[0])/2,(a[0]-b[0])/2,np.hypot(a[1],b[1])/2))

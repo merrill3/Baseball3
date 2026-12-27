@@ -18642,3 +18642,36 @@ Ours sends nearly every chop foul, MLB keeps many fair (520k, 520l). So any rule
 - **Door B:** a different mechanism (the crossing angle's shift, in place of `meet` and most of the tables), on paper against every gate first, with a second reader asked "is this the same wall?". The first try's gates stand. **It is the last try**, on fresh seeds.
 - **It runs after 7b2,** because fouls are half of its miss. 7b2 goes in two builds: **7b2a, direction and low balls** (`07b2a-direction.md`, next), then **7b2b, which mishits stay fair** (520k, 520l, 521c).
 - 4b11 (the umpire's lean) still waits for 4c's last try.
+
+### 533b. The outside answer on the same hand, tested: the shift has two parts, neither of its two causes is the whole rest, and what is left is small and measured (the architect, Dec 27, 2026)
+The owner pasted an answer to `gemini/same-hand-contact.md`. Its tests, run on MLB 2024 to 2026 (`r24arch/samehand.py`, `handmove.py`, `handrest.py`; outputs in `out/`). Opposite hand less same.
+
+| Its claim | Test | Verdict |
+|---|---|---|
+| Split the gap in two: the hand, and left-handed pitchers against everyone | The gaps add up that way (533 part 2 had read it so too) | **Right, taken** |
+| Left-handers' slower pitches explain .20 to .35 of their .46 mph | Pitch speed held: .33 before, .33 after. Their misses *grow* (1.0 to 2.0 a 100) | **Refuted** |
+| Cause 1, the front side pulls off: swing shape takes away 60 to 85 % of the squared-up gap | Tilt, direction, depth and movement held: 25 % for the hand (1.00 to .75). Right-handed hitters .56 to .20, left-handed 1.44 to 1.30 (it said over .6 refutes it) | **A part, not the cause** |
+| Cause 2, the pitch is read later: the gap collapses in hitter's counts | All pitches 1.07 in hitter's counts, .97 in pitcher's: no change. Bat speed .36 and .27. Sinkers alone 1.6 and 4.0 | **Refuted in all; likely for sinkers** |
+| ... and swings scatter 10 to 25 % wider against the same hand | Left-handed hitters: depth 7 %, bat speed 6 % (its slow tail 10 %); right-handed 0 % and 3 % | **Short of its range** |
+| Clubs' choice of reliever makes it | Starters alone keep all of it (1.05 and .93) | **Refuted** |
+| Seeing a left-hander more shrinks it | Third time that day: misses 1.9 and 1.9, bat speed .30 and .32 | **No sign of it** |
+| Why a degree is worth feet: hitters allow too little for sideways travel and for late movement | Below | **Fits; taken as the reading, not proven** |
+
+**1. 🚩 The shift has two parts.** Fitted together, a pitch's place moves toward the hitter by about **.07 ft a degree** of crossing angle and about **.01 ft an inch** of sideways movement toward the hitter. For squared-up contact both parts are above zero in every group (each side, each hand alone, 2025 and 2024 with 2026: .04 to .09 and .008 to .022). For misses the angle holds everywhere (.02 to .09), the movement only against the opposite hand and over both. This is why sinkers didn't fit 533a: they run in on the same hand while hardly crossing.
+
+**2. What is left with both parts in** (.07 and .01; `handrest.py`)
+| | Hand alone | Left-handed pitchers, to everyone |
+|---|---|---|
+| Misses per 100 swings | -1.4 | -.9 |
+| Squared up, points | +.5 | +.2 |
+| Bat speed, full swings, mph | +.4 | +.3 |
+| Swings under 50 mph, per 100 | -.5 | -.2 |
+
+- **Most of the slope over the plate is gone, not all:** squared up still runs from +1.8 to -.7 for left-handed hitters (it was +5.3 to -1.9).
+- Part of left-handed hitters' "1.1 mph slower" is **half-swings**, not slower full swings: under 50 mph 4.2 % against 2.7 in 2025. Most on inside pitches (3.3 and 2.6 points more against the same hand past .9 ft). *That is where its first cause shows.*
+- By type it isn't even: left-handed hitters' misses on changeups 9.8 more, right-handed hitters' on sliders and sweepers 4 to 5 *fewer* against the same hand. *One size for all types will miss these.*
+
+**Ruled** (Claude's defaults)
+- 4c's last try is built on **one rule, the two-part shift**, in place of H2's `over`, `meet` and `miss` tables. Beside it at most three small flat numbers for the hand and the same three for left-handed pitchers: bat speed, half-swings, and scatter (which costs misses and square contact at once). Their cause is unknown, asked and tested, and the answer itself says nobody has published one; so they are sized on the table above and marked as measured, not explained.
+- `.07` and `.01` are starting sizes. Our swings read the pitch differently, so they are fitted once more on our own curves by place.
+- No second question now. Still after 7b2b.
