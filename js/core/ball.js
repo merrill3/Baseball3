@@ -254,7 +254,14 @@
   }
 
   // Seconds for a fielder to get the ball at a point: he runs until it is within his glove's reach.
-  function reachT(fd, pt) { return fd.react + wayT(fd, pt) + runTime(dist(fd.at, pt) - T().BALL.glove, fd.speed, 0); }
+  function reachT(fd, pt) { return fd.react + wayT(fd, pt) + runTime((dist(fd.at, pt) - T().BALL.glove) * sideways(fd, pt), fd.speed, 0); }
+
+  // How many feet a foot toward pt counts as: 1 straight in or back, fd.side straight across (BALL.after; 1 without it).
+  function sideways(fd, pt) {
+    if (!fd.side) return 1;
+    const x = pt[0] - fd.at[0], y = pt[1] - fd.at[1], a = x * fd.at[1] - y * fd.at[0], q = (x * x + y * y) * (fd.at[0] * fd.at[0] + fd.at[1] * fd.at[1]);
+    return q > 0 ? Math.sqrt(1 + (fd.side * fd.side - 1) * a * a / q) : 1;
+  }
 
   // Seconds more an outfielder needs (BALL.legs, state.md 515): for a way straight back or straight in, less the more it goes sideways, and
   // for slowing down near the fence.
@@ -284,7 +291,7 @@
   // Feet a fielder is still short of a glove's reach from pt at time t (0 if he is there): a dive
   // covers up to BALL.diveReach more.
   function diveGap(fd, pt, t) {
-    return Math.max(0, dist(fd.at, pt) - T().BALL.glove - runDist(t - fd.react - wayT(fd, pt), fd.speed, 0));
+    return Math.max(0, dist(fd.at, pt) - T().BALL.glove - runDist(t - fd.react - wayT(fd, pt), fd.speed, 0) / sideways(fd, pt));
   }
 
   // The script: the fielder runs to the ball at pt and has it at time t. On a dive he hasn't got there
@@ -581,6 +588,10 @@
   function hot(g, path, k, fd) {
     const B = T().BALL;
     if (OUTF[fd.pos] || fd.pos === 'C') return 0;
+    if (B.quick) { // by the seconds he had (BALL.quick, state.md 543)
+      const Q = B.quick;
+      return g.rng.chance(Math.min(Q.most, Q.at1 * Math.exp(-Q.fall * (path.pts[k][0] - 1)))) ? (g.rng.chance(Q.past) ? 2 : 1) : 0;
+    }
     const a = path.pts[Math.max(0, k - 1)], b = path.pts[k], w = Math.hypot(b[1] - a[1], b[2] - a[2]) / Math.max(1e-6, b[0] - a[0]) / MPH;
     return g.rng.chance(Math.min(0.6, B.hot * w * w / 6400)) ? (g.rng.chance(B.hotPast) ? 2 : 1) : 0;
   }
@@ -597,12 +608,22 @@
   }
   // A grounder an infielder can get to before it leaves the infield: { fd, t, p, k, dive } or null. not: a fielder it already got by.
   const GLOVES = ['P', 'C', '1B', '2B', '3B', 'SS'];
+  // A fielder as he goes after a grounder (BALL.after, state.md 543): his first step that much later, and each foot sideways counts as so many.
+  function after(fd) {
+    const A = T().BALL.after && T().BALL.after[fd.pos];
+    return A ? Object.assign({}, fd, { react: fd.react + A[0], side: A[1] }) : fd;
+  }
   function infieldStop(g, path, D, not) {
+    const s = firstStop(g, path, D, not);
+    if (s) s.fd = D[s.fd.pos]; // once he has it he is himself again
+    return s;
+  }
+  function firstStop(g, path, D, not) {
     const B = T().BALL;
     let best = null, near = null;
     for (const pos of GLOVES) {
       if (not === pos) continue;
-      const fd = D[pos];
+      const fd = after(D[pos]);
       for (let k = 1; k < path.pts.length; k++) {
         const p = path.pts[k];
         const r = p[4];
@@ -626,8 +647,8 @@
     if (path.fair && path.stop && !path.wall && e[4] <= B.infield) {
       for (const pos of GLOVES) {
         if (not === pos || (pos === 'C' && e[4] > 40)) continue;
-        const t = Math.max(e[0], reachT(D[pos], [e[1], e[2]]));
-        if (!best || t < best.t) best = { fd: D[pos], t: t, p: [e[1], e[2]], k: path.pts.length - 1, dive: false };
+        const fd = after(D[pos]), t = Math.max(e[0], reachT(fd, [e[1], e[2]]));
+        if (!best || t < best.t) best = { fd: fd, t: t, p: [e[1], e[2]], k: path.pts.length - 1, dive: false };
       }
       return best;
     }

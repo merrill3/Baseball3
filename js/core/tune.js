@@ -1035,6 +1035,12 @@
     // glove, growing with the speed's square; hotPast: the share of those that get by, the rest are knocked down.
     hot: 0.285,
     hotPast: 0.5,
+    // Milestone R, step 7b2f (state.md 543; levers, off: null). quick: what an infielder loses of the balls he gets to goes by the seconds he
+    // had, not by the ball's speed: at1 of them at one second, falling e^(-fall) a second, `most` at most; past: the share that gets by.
+    // after: how he goes after a grounder, by position: [seconds later off the mark, how many
+    // feet a foot to the side counts as; straight in or back counts one].
+    quick: null,
+    after: null,
     catchSd: 0.09,     // seconds: how sharply a catch's chance falls off with the margin
     catchAt: 0.045,    // seconds of margin for an even chance at a running or diving catch (Session 21: was 0.05)
     diveLoss: 0.6,     // seconds a diving stop adds before the throw
