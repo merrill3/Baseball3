@@ -69,3 +69,18 @@
 
 **Each number alone:** shared draw 4.54, 1.199; wider drag draw 4.68, 1.235; wider spin draw 4.60, 1.213; all 4.52, 1.195.
 **The reach:** with drag .3 % higher still: 4.44; 46 27 19 35 66 80; +3.1 +2.9 +1.1 and -3.1; homers 1.17; pulled 54.3, 57.7. Every row but the opposite third, which no flight can meet without putting MLB's own balls there wrong. I don't take it: on all three years it puts MLB's own balls at 4.34 (MLB 4.45).
+
+# Part 2. The build
+`BALL.share` (0: off): the ball's own draw of drag (`dragZ`) multiplies its lift too, by 1 + share x dragSd x dragZ. The side turn is left alone, so where balls come down holds. No new random number. `arms/g.json` = f plus `BALL.share` 1, `BALL.dragSd` .0647, `BALL.bend.sd` 2.965, `BALL.drag` .001524. Levers off: checksum `7aa3cff8`. Levers on, the game's homers are my copy's: 11,679 of 11,679 (it adds 5 more).
+
+# Part 3. Seasons 104 to 107 (first try)
+| | MLB | Told | Got | Base |
+|---|---|---|---|---|
+| MLB's own balls at our rates | 4.45 | 4.52 | **4.54** | 4.66 |
+| directions | 36 26 18 31 66 79 | 47 28 20 36 67 80 | 47 28 21 36 66 80 | 48 29 20 37 68 82 |
+| launch, less MLB | | .2 3.9 3.9 2.0 -2.6 -2.9 | .3 **4.5 3.2** 2.4 -1.3 -3.1 | .4 5.6 5.6 3.1 -2.3 -3.7 |
+| homers; runs | 1.144; 4.45 | 1.195; 4.45 to 4.47 | 1.188; 4.49 | 1.219; 4.53 |
+| pulled, right; left | 58; 61 | 53.9; 57.2 | 53.8; 57.3 | 53.6; 56.8 |
+| hard flies caught, 25 30 35 40 (`toss.sh`, MLB here .396 .505 .716 .933) | | within .005 of the base | .404 .514 .723 .944 | .394 .509 .721 .947 |
+
+What was told came. The rows that miss are the ones named. **No second try:** the only knob left is the drag's level, and turning it would be tuning toward homers: on MLB's own balls, all three years, homers already read 4.42 (MLB 4.45). So arm g goes to the judged seasons as it is.
