@@ -56,3 +56,5 @@
 | Fouls | 48.5 | **no** (`keep`) |
 | Runs; homers; strikeouts; walks | 4.67; 1.18; 21.4; 8.0 | **no**; yes, just; **no** (fouls); yes |
 | `whole.py` | 1.5 | yes |
+
+**Got on 104 to 107:** 3.9; 2.7; 3.0 | +3.0 | 37.8; 39.8; 44.9 | 19.9; 33.5; 73.6 | fouls 48.7 | 4.73; 1.22; 21.5; 8.0 | 1.6. No second try (`state.md` 534). **Judged once on 389 to 392:** `out/*-389.txt`.

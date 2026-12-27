@@ -1,0 +1,7 @@
+hits per 100 at launch from         -25    -10     -3      0      2      4      6      8
+now          at the last arm's speeds    10.3   22.1   35.1   34.8   38.0   44.7   53.7   74.3 | to 13
+c            at the last arm's speeds    10.1   19.8   32.4   36.7   40.3   45.1   53.8   74.2 | to 13
+MLB          at the last arm's speeds    12.1   22.1   30.8   37.8   42.5   48.3   52.4   70.5 | to 13
+now      runs 4.396 homers 1.113 K 22.45 BB 8.14 | fouls a ball touched 50.68 | BABIP 28.7: ground 26.7 line 63.8 fly 11.4 pop 0.5 | doubles 1.55 triples 0.123, double plays 0.610, errors 0.220, a team-game
+c        runs 4.714 homers 1.210 K 21.37 BB 7.86 | fouls a ball touched 48.56 | BABIP 29.2: ground 26.6 line 63.5 fly 12.2 pop 0.6 | doubles 1.53 triples 0.124, double plays 0.623, errors 0.231, a team-game
+MLB      runs 0.000 homers 1.144 K 22.38 BB 8.22 | fouls a ball touched 50.76 | BABIP 28.9: ground 26.6 line 62.6 fly 12.9 pop 1.5 | doubles 1.58 triples 0.137, double plays 0.751, errors 0.217, a team-game
