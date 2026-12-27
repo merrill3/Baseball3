@@ -19534,3 +19534,5 @@ No new random numbers.
 **Asked of 540's builder, then it is done:** the commands that fetch Savant's play files and positions, committed as a script; and a small table of the shift (written less tracked, by fielder, batter's side and written direction) so that other tools can put written outs right.
 
 **The outside question** (where a hit's direction should be read, and whether grounders bend after the infield) joins the side turn's: it is the same thing, a ball's path against where it ends. It is asked once that answer is in and tested.
+
+*540a, added:* 540's builder committed `r24-07b2f/fetch.sh` (rebuilds the MLB files; not run whole from nothing) and `out/shift.txt` (written less tracked by fielder, side and written direction; the two periods agree within .8 degree). 🚩 **Its warning stands for every tool:** outs put right by the table's steps bunch too tightly (spread 3.2 to 4.9 degrees, tracked 5.0 to 6.7), so it serves for averages only; maps and shares by zone use the tracked points themselves (`join.py`).
