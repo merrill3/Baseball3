@@ -1,0 +1,9 @@
+# 7b2f2b, cause 2c: the room beside the line, by park and side, from MLB's own foul flies: how far beyond the line the deepest tenth were caught, 180 to 320 ft up the line. Then seconds late on low balls at 38 degrees and beyond by that room; and by park whether it repeats (2024 and 2025 beside 2026).   python3 -W ignore wall.py
+from lib import *; b=pd.read_pickle('/root/w/b.pkl'); X=(b.hc_x-126)*2.375; Y=(205-b.hc_y)*2.375; b['side']=np.where(X<0,'left','right'); b['off']=(X.abs()-Y)/2**.5; b['up']=(X.abs()+Y)/2**.5; f=b[b.out&b.off.gt(0)&b.up.between(180,320)&b.pos.isin([3,4,5,6,7,9])]
+rm=f.groupby(['home_team','side']).off.agg(room=lambda x:np.sort(x)[-max(3,len(x)//10):][0],fouls='size'); D=load(); D=D[(D.b==0)&(D.a>=38)].copy(); D['side']=np.where(D.p<0,'left','right'); D=D.join(rm,on=['home_team','side']); K=['home_team','side']
+r=D.groupby(K).apply(lambda d:pd.Series(dict(zip('late err ours mlb n'.split(),late(d))))).join(rm); print(r.reset_index().pivot(index='home_team',columns='side',values=['room','late','mlb','n']).round(2).to_string())
+for s,g in r.groupby('side'): print(s,'balls %d; room against seconds late, weighted r %.2f; how much parks differ against chance (1 = chance) %.2f'%(g.n.sum(),np.cov(g.room,g.late,aweights=g.n)[0,1]/np.sqrt(np.cov(g.room,aweights=g.n)*np.cov(g.late,aweights=g.n)),(((g.late-np.average(g.late,weights=1/g.err**2))/g.err)**2).sum()/(len(g)-1)))
+p=lambda Y:D[D.y.isin(Y)].groupby('home_team').apply(lambda d:late(d)[0]); print('both sides of a park together, half to half r %.2f'%p((2024,2025)).corr(p((2026,))))
+D['t']=pd.qcut(D.room,4,labels=False,duplicates='drop')
+for s in ('left','right'): show(s+', by room, least to most',[late(D[(D.side==s)&(D.t==k)]) for k in range(4)])
+print('room at the quarters:',D.groupby('t').room.median().round(0).to_dict())
