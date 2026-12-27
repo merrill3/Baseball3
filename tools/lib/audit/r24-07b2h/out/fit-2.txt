@@ -1,0 +1,4 @@
+s54        misfit 15466 (time 252) | by 0.05871 a 0.3975 m 1.77 k 0.54 | turns 35 pulled, 25 opposite, center:    72   -86   -37
+t54        misfit 15188 (time 42) | by 0.08995 a 0.3292 W 29.67 lift 0.002658 m 1.738 k 0.54 | turns 35 pulled, 25 opposite, center:    70   -84   -35
+ns54       misfit 15796 (time 3) | a 0.4281 W 30.06 lift 0.002718 m 1.599 bdrag 0.6012 u0 10.74 k 0.54 | turns 35 pulled, 25 opposite, center:    72   -88   -36
+bow54      misfit 15102 (time 3) | by 0.1031 byq -0.0443 a 0.3125 m 1.694 bdrag 0.6054 u0 10.65 W 31.9 lift 0.002765 k 0.54 | turns 35 pulled, 25 opposite, center:    70   -85   -34

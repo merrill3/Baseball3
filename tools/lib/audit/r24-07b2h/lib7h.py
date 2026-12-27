@@ -5,8 +5,8 @@ PK=json.load(open('/root/w/parks.json')); B=PK['ball']; ARM=json.load(open('/hom
 Q0=dict(drag=ARM['BALL.drag'],lift=B['lift'],**{k:PK['bend'][k] for k in('W','u0','at','k','a','sat','m')},bdrag=PK['bend']['drag'],sd=ARM['BALL.bend.sd'],dragSd=ARM['BALL.dragSd'],airSd=B['airSd'],by=0.,byq=0.,kop=1.,cl=60.,pw=.125); QK=list(Q0)
 vec=lambda q:np.array([float(q[k]) for k in QK])
 @njit(parallel=True,cache=True)
-def _fly(ev,la,ps,aa,Z,air,ex,ab,Q):   # -> landing r, direction, time; r at 5 ft; direction read `ex` ft on along its heading (where a single is picked up); turn in ft off the starting line. ab: extra degrees of backspin
-    n=len(ev); O=np.full((n,7),np.nan); drag0,lift0,WW,u0,at,k,a,sat,m,bdrag,sd,dsd,asd,by,byq,kop,cl,pw=Q; dt=.02
+def _fly(ev,la,ps,aa,Z,air,ex,ab,Q,pk=np.zeros(0,np.int64),FT=np.zeros((1,361)),WT=np.zeros((1,361))):   # -> landing r, direction, time; r at 5 ft; direction read `ex` ft on along its heading (where a single is picked up); turn in ft off the starting line. ab: extra degrees of backspin
+    n=len(ev); O=np.full((n,8),np.nan); drag0,lift0,WW,u0,at,k,a,sat,m,bdrag,sd,dsd,asd,by,byq,kop,cl,pw=Q; dt=.02
     for i in prange(n):
         v=ev[i]*5280/3600; l=la[i]*np.pi/180; psi=ps[i]*np.pi/180; A=air[i]*(1+asd*Z[i,3]); o=min(cl,max(-cl,ps[i]-at)); back=la[i]-u0-a*(aa[i]-9)-by*o-byq*o*abs(o)/100+ab[i]+sd*Z[i,0]; cut=k*(ps[i]-at+sd*Z[i,1])
         if cut<0: cut*=kop
@@ -19,14 +19,18 @@ def _fly(ev,la,ps,aa,Z,air,ex,ab,Q):   # -> landing r, direction, time; r at 5 f
             vr+=(1.5*ar-.5*pr)*dt; vh+=(1.5*ah-.5*ph)*dt; pr=ar;ph=ah; psi+=C*slow*s*dt; mr=(vr0+vr)/2; mh=(vh0+vh)/2; x+=mr*np.sin(psi)*dt; y+=mr*np.cos(psi)*dt; h1=h+mh*dt; t+=dt; r=np.sqrt(x*x+y*y)
             if mh<0 and h>5. and h1<=5.: O[i,3]=r; O[i,6]=np.arctan2(x,y)*180/np.pi
             h=h1
+            if len(pk) and O[i,7]!=O[i,7] and r>290 and y>0 and abs(x)<=y+.17:
+                j=min(360.,max(0.,(np.arctan2(x,y)*180/np.pi+45)*4)); j0=int(j); j1=min(360,j0+1); F=FT[pk[i]]
+                if r>=F[j0]*(1-j+j0)+F[j1]*(j-j0): O[i,7]=h-(WT[pk[i],j0]*(1-j+j0)+WT[pk[i],j1]*(j-j0))
             if h<=0:
                 O[i,0]=r; O[i,1]=np.arctan2(x,y)*180/np.pi; O[i,2]=t; sp=np.sin(ps[i]*np.pi/180); cp=np.cos(ps[i]*np.pi/180); O[i,5]=x*cp-y*sp; x+=ex[i]*np.sin(psi); y+=ex[i]*np.cos(psi); O[i,4]=np.arctan2(x,y)*180/np.pi; break
         if O[i,3]!=O[i,3]: O[i,3]=O[i,0]; O[i,6]=O[i,1]
     return O
-def fly(ev,la,s0,aa,q=Q0,Z=None,air=None,ex=None,ab=None):
+def fly(ev,la,s0,aa,q=Q0,Z=None,air=None,ex=None,ab=None,park=None,left=None):
     f=lambda v:np.ascontiguousarray(np.broadcast_to(np.asarray(v,float),n)).copy(); n=np.broadcast(ev,la,s0,aa).size; z=np.zeros(n)
-    return _fly(f(ev),f(la),f(s0),f(aa),np.zeros((n,4)) if Z is None else Z,np.ones(n) if air is None else air,z if ex is None else f(ex),z if ab is None else f(ab),vec(q))
-R_,DIR,T_,R5,DP,TURN,D5=range(7)
+    return _fly(f(ev),f(la),f(s0),f(aa),np.zeros((n,4)) if Z is None else Z,np.ones(n) if air is None else air,z if ex is None else f(ex),z if ab is None else f(ab),vec(q),*(() if park is None else (np.asarray(park).astype(np.int64)*2+1-np.asarray(left).astype(np.int64),FT_,WT_)))
+R_,DIR,T_,R5,DP,TURN,D5,CLEAR=range(8)   # CLEAR: feet over the wall where it crosses it (over 0: a homer), with parks
+FT_=np.array(PK['fence']); WT_=np.array(PK['wall']); FT_=np.stack([FT_,FT_[:,::-1]],1).reshape(-1,361); WT_=np.stack([WT_,WT_[:,::-1]],1).reshape(-1,361)   # row 2 x park for left-handers (pull side is right field, plus), + 1 for right
 def read(o,out,sgl): return np.where(out,o[:,R5],o[:,R_]),np.where(out,o[:,D5],np.where(sgl,o[:,DP],o[:,DIR]))   # carry and direction as Savant gives them: a caught ball at the glove, a single where it was picked up
 def ref(ev,la): return fly(ev,la,10.51,9.+.12*(np.asarray(la,float)-20))[:,R_]   # a yardstick, the same for every side and flight: the base's ball at its neutral direction
 LB=[10,14,18,22,26,30,35,40]; LM=[12,16,20,24,28,32.5,37.5]; EB=[88,95,101,125]; EM=[91.5,98,104]; DB=np.arange(-45,46,10.); DM=DB[:-1]+5

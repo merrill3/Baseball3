@@ -1,0 +1,9 @@
+by         misfit 16038 (time 16) | by 0.03143 | turns 35 pulled, 25 opposite, center:    83   -98   -43
+a          misfit 15910 (time 40) | a 0.4541 | turns 35 pulled, 25 opposite, center:    83   -98   -43
+k45        misfit 15144 (time 10) | by 0.08824 a 0.3091 m 1.974 bdrag 0.5853 u0 10.71 W 30.75 lift 0.002686 k 0.45 | turns 35 pulled, 25 opposite, center:    60   -73   -29
+k54        misfit 15119 (time 5) | by 0.09382 a 0.3048 m 1.704 bdrag 0.6011 u0 10.67 W 31.72 lift 0.002752 k 0.54 | turns 35 pulled, 25 opposite, center:    70   -85   -34
+k75        misfit 15113 (time 5) | by 0.1074 a 0.3109 m 1.346 bdrag 0.597 u0 10.65 W 31.17 lift 0.002746 k 0.75 | turns 35 pulled, 25 opposite, center:    90  -105   -47
+k64        misfit 15110 (time 6) | by 0.1024 a 0.2992 m 1.487 bdrag 0.6059 u0 10.65 W 31.8 lift 0.002768 | turns 35 pulled, 25 opposite, center:    80   -95   -40
+n64        misfit 15823 (time 3) | a 0.4333 m 1.392 bdrag 0.6049 u0 10.74 W 29.99 lift 0.00273 | turns 35 pulled, 25 opposite, center:    83   -99   -42
+k90        misfit 15122 (time 3) | by 0.1157 a 0.31 m 1.175 bdrag 0.6075 u0 10.6 W 31.8 lift 0.002797 k 0.9 | turns 35 pulled, 25 opposite, center:   101  -117   -56
+all        misfit 15069 (time 3) | by 0.1202 a 0.3097 k 0.7124 at 12.03 m 1.359 u0 10.76 W 30.96 lift 0.002707 sat 0.644 bdrag 0.6135 drag 0.001512 | turns 35 pulled, 25 opposite, center:    83  -103   -50
