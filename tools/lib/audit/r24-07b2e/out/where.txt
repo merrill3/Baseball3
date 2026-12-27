@@ -1,0 +1,104 @@
+
+u [-20, 5, 12, 18, 24, 30, 60]
+  MLB        share   6.2  22.3  32.1  26.4  10.7   2.4 | past 30 the other way seen   0.3   0.7   2.1   7.3  14.6  22.5 told   0.7   1.4   4.1  10.6  17.9  27.9 gap  -0.4  -0.7  -2.0  -3.2  -3.2  -5.4 | pulled gap   4.5   0.7  -0.2  -0.8  -0.3  -0.9
+  26         share   6.2  22.1  32.4  26.5  10.6   2.1 | past 30 the other way seen   0.2   0.4   1.6   6.8  12.9  19.2 told   0.5   1.0   3.8   9.5  17.8  25.6 gap  -0.4  -0.6  -2.2  -2.7  -4.9  -6.4 | pulled gap   4.5   1.9   0.1  -0.5   0.1   0.1
+  ours       share   3.4  19.1  30.9  28.7  14.5   3.3 | past 30 the other way seen   0.4   1.0   4.5  10.5  19.5  33.1 told   0.3   0.9   3.7   9.4  18.1  31.0 gap   0.1   0.1   0.8   1.1   1.3   2.1 | pulled gap   1.8   2.9   1.6   0.8   0.0   0.0
+  ours meant share   3.4  19.1  30.9  28.7  14.5   3.3 | past 30 the other way seen   0.1   0.8   3.7   9.1  17.5  29.9 told   0.3   0.9   3.7   9.4  18.1  31.0 gap  -0.2  -0.1  -0.0  -0.3  -0.6  -1.1 | pulled gap  -1.4   0.3  -0.2  -0.3  -0.3  -0.0
+
+ad [-60, -14, -6, 1, 8, 15, 60]
+  MLB        share   4.2  13.9  23.4  27.9  20.8   9.8 | past 30 the other way seen  54.5  15.0   1.9   0.2   0.0   0.1 told  63.1  23.0   4.2   0.5   0.2   0.2 gap  -8.6  -8.0  -2.3  -0.3  -0.1  -0.2 | pulled gap  -0.4  -0.1   0.1   0.4   0.3  -0.7
+  26         share   3.9  12.8  22.0  28.4  22.7  10.1 | past 30 the other way seen  51.7  14.8   1.1   0.1   0.0   0.0 told  63.2  22.3   4.1   0.6   0.2   0.3 gap -11.6  -7.5  -2.9  -0.5  -0.2  -0.3 | pulled gap  -0.4  -0.2  -0.1  -0.1   2.4   1.5
+  ours       share   4.3  15.6  23.2  25.5  21.0  10.4 | past 30 the other way seen  63.2  25.9   6.5   0.8   0.2   0.3 told  58.9  23.8   5.3   0.6   0.2   0.2 gap   4.3   2.1   1.1   0.2   0.0   0.1 | pulled gap   0.1  -0.0   0.3   2.0   3.2   0.8
+  ours meant share   4.3  15.6  23.2  25.5  21.0  10.4 | past 30 the other way seen  59.2  22.3   5.2   0.7   0.1   0.2 told  58.9  23.8   5.3   0.6   0.2   0.2 gap   0.3  -1.5  -0.1   0.1  -0.0   0.0 | pulled gap   0.1  -0.1  -0.0   0.0   0.1  -1.7
+
+ins [-3, -0.6, -0.3, 0, 0.3, 0.6, 3]
+  MLB        share   6.7  18.0  28.3  26.4  15.0   5.6 | past 30 the other way seen  14.4   9.7   4.9   2.4   0.9   0.3 told  25.2  14.1   6.7   2.8   0.9   0.2 gap -10.8  -4.4  -1.8  -0.5  -0.0   0.1 | pulled gap   0.3   1.1   1.1   0.4  -2.3  -3.5
+  26         share   5.5  17.4  29.3  26.7  15.7   5.4 | past 30 the other way seen  12.7   8.1   4.8   2.2   0.7   0.2 told  23.4  13.8   6.4   2.7   0.8   0.5 gap -10.7  -5.7  -1.7  -0.6  -0.1  -0.4 | pulled gap   0.6   1.1   1.3   0.7  -0.8  -1.3
+  ours       share   8.1  16.7  24.5  24.9  16.7   9.1 | past 30 the other way seen  23.9  14.7   9.6   5.1   2.4   1.1 told  21.7  13.7   8.7   4.5   2.0   0.8 gap   2.3   1.0   1.0   0.5   0.5   0.3 | pulled gap   0.6   1.2   1.2   1.6   1.8   1.2
+  ours meant share   8.1  16.7  24.5  24.9  16.7   9.1 | past 30 the other way seen  20.7  13.0   8.4   4.5   2.0   1.0 told  21.7  13.7   8.7   4.5   2.0   0.8 gap  -0.9  -0.7  -0.2  -0.1   0.0   0.2 | pulled gap  -0.2   0.2  -0.2  -0.1  -0.2  -1.1
+
+z [0, 1.9, 2.2, 2.5, 2.8, 3.1, 5]
+  MLB        share  11.4  17.8  22.6  22.0  14.9  11.4 | past 30 the other way seen   2.5   4.6   5.2   5.1   5.5   5.6 told   2.6   4.5   6.4   8.0   9.9  11.1 gap  -0.1   0.1  -1.2  -2.9  -4.3  -5.5 | pulled gap  -5.6  -2.1  -0.1   1.4   2.7   3.9
+  26         share  11.0  17.6  23.6  22.2  15.1  10.5 | past 30 the other way seen   1.6   4.5   4.2   4.4   4.5   5.5 told   2.2   4.4   5.7   7.2   8.5  11.5 gap  -0.6   0.1  -1.5  -2.7  -4.0  -6.0 | pulled gap  -6.2  -1.2   0.1   1.7   4.5   3.8
+  ours       share  14.5  15.7  19.9  19.6  15.5  14.9 | past 30 the other way seen   4.8   7.9   8.6   9.0  10.2  10.4 told   4.3   6.9   7.6   8.2   9.1   9.8 gap   0.5   1.0   0.9   0.8   1.1   0.6 | pulled gap   1.4   1.8   0.8   1.6   1.4   1.2
+  ours meant share  14.5  15.7  19.9  19.6  15.5  14.9 | past 30 the other way seen   4.3   6.8   7.6   7.8   8.8   9.1 told   4.3   6.9   7.6   8.2   9.1   9.8 gap  -0.0  -0.0  -0.1  -0.4  -0.2  -0.7 | pulled gap  -0.3  -0.1  -0.8   0.1   0.1  -0.1
+
+tl [0, 26, 30, 34, 38, 42, 80]
+  MLB        share  17.7  20.2  24.1  20.4  11.6   6.0 | past 30 the other way seen   5.8   5.1   4.5   4.9   3.6   5.4 told  12.2   8.7   6.7   5.0   3.0   2.4 gap  -6.4  -3.6  -2.2  -0.1   0.5   3.1 | pulled gap   2.6   2.6   0.4  -1.1  -3.7  -5.5
+  26         share  17.0  19.5  23.9  21.4  12.3   5.8 | past 30 the other way seen   5.3   4.2   4.3   3.9   3.3   4.0 told  10.8   7.8   6.3   4.7   3.1   3.3 gap  -5.6  -3.7  -2.0  -0.8   0.2   0.6 | pulled gap   4.3   2.0   1.7  -0.6  -3.7  -6.5
+
+ev [98, 100, 102, 104, 106, 109, 125]
+  MLB        share  22.5  21.4  19.1  14.7  14.4   6.8 | past 30 the other way seen   9.4   6.5   3.9   2.5   0.9   0.1 told  11.7   8.8   6.5   4.5   2.6   0.9 gap  -2.3  -2.3  -2.6  -2.0  -1.7  -0.8 | pulled gap  -0.7  -0.6  -0.7   0.3   1.3   4.9
+  26         share  22.4  22.7  19.5  15.2  12.8   6.0 | past 30 the other way seen   8.1   6.1   2.8   1.6   0.3   0.2 told  11.2   8.3   5.4   3.7   1.7   0.8 gap  -3.1  -2.2  -2.6  -2.0  -1.4  -0.7 | pulled gap  -0.1  -1.3  -0.5   1.9   4.0   3.8
+  ours       share  22.7  21.5  19.2  15.4  14.0   6.2 | past 30 the other way seen  13.2  10.5   8.1   6.1   3.7   2.0 told  12.4   9.5   7.2   5.0   3.1   1.6 gap   0.8   1.0   0.9   1.1   0.6   0.4 | pulled gap   1.2   0.8   1.2   1.8   1.4   2.8
+  ours meant share  22.7  21.5  19.2  15.4  14.0   6.2 | past 30 the other way seen  12.1   9.2   6.9   5.0   2.8   1.3 told  12.4   9.5   7.2   5.0   3.1   1.6 gap  -0.3  -0.3  -0.2   0.0  -0.3  -0.2 | pulled gap   0.3  -0.5  -0.3  -0.2  -0.5  -0.2
+
+la [20, 23, 26, 29, 32, 36, 40]
+  MLB        share  21.8  20.3  17.7  14.9  15.2  10.1 | past 30 the other way seen   5.2   5.1   4.4   4.8   5.1   4.4 told   6.9   7.3   6.7   7.1   7.0   7.2 gap  -1.7  -2.1  -2.3  -2.3  -2.0  -2.8 | pulled gap  -0.8   0.0   0.2   0.3   0.9   0.5
+  26         share  21.3  19.8  17.9  15.3  15.4  10.1 | past 30 the other way seen   3.9   4.8   4.3   4.7   3.7   3.6 told   6.9   6.1   6.4   6.7   5.9   6.9 gap  -3.0  -1.3  -2.1  -1.9  -2.2  -3.4 | pulled gap  -1.2   1.0  -0.0   1.3   0.6   3.5
+  ours       share  20.2  18.9  16.8  14.7  16.2  12.4 | past 30 the other way seen   7.6   7.7   8.8   8.8   9.2   9.8 told   6.6   7.3   7.8   7.9   8.2   9.0 gap   1.0   0.4   0.9   1.0   1.0   0.8 | pulled gap   1.6   1.6   1.7   0.7   0.9   1.4
+  ours meant share  20.2  18.9  16.8  14.7  16.2  12.4 | past 30 the other way seen   6.7   6.9   7.7   7.5   7.9   8.2 told   6.6   7.3   7.8   7.9   8.2   9.0 gap   0.1  -0.3  -0.1  -0.4  -0.2  -0.8 | pulled gap  -0.1   0.0   0.2  -0.4  -0.7  -0.2
+
+bat_speed [50, 70, 72, 74, 76, 78, 99]
+  MLB        share  13.4  15.4  20.1  20.0  15.5  15.6 | past 30 the other way seen   7.4   5.8   5.0   4.3   4.1   3.3 told  10.7   8.7   7.0   6.3   5.2   4.8 gap  -3.3  -2.9  -2.1  -2.1  -1.2  -1.5 | pulled gap  -0.2   1.3  -0.0  -0.1  -0.8   0.6
+  26         share  10.6  13.6  20.4  21.2  16.9  17.3 | past 30 the other way seen   6.1   6.0   4.3   4.2   3.2   2.5 told  10.4   8.4   6.9   6.0   4.4   4.5 gap  -4.3  -2.3  -2.7  -1.8  -1.3  -1.9 | pulled gap   0.1   0.2   0.6   0.2   1.8   0.6
+  ours       share  12.5  16.2  21.9  20.1  14.9  14.5 | past 30 the other way seen   6.4   9.0   9.3   9.2   8.5   7.6 told   6.1   8.0   8.4   8.0   7.9   7.0 gap   0.3   1.1   0.9   1.2   0.6   0.7 | pulled gap   1.8   0.9   1.2   1.6   1.2   1.4
+  ours meant share  12.5  16.2  21.9  20.1  14.9  14.5 | past 30 the other way seen   5.5   8.2   8.2   8.0   7.4   6.4 told   6.1   8.0   8.4   8.0   7.9   7.0 gap  -0.6   0.3  -0.2  -0.1  -0.5  -0.6 | pulled gap  -0.0  -0.9  -0.2   0.2  -0.0  -0.2
+
+release_speed [60, 82, 86, 90, 93, 96, 110]
+  MLB        share  10.9  15.9  18.9  19.8  23.8  10.3 | past 30 the other way seen   2.0   2.6   3.4   5.4   6.9   8.7 told   3.4   4.5   5.7   7.7   9.3  10.8 gap  -1.4  -1.9  -2.3  -2.3  -2.4  -2.1 | pulled gap   0.8   0.7  -0.3   0.2  -0.1   0.1
+  26         share   9.7  15.5  18.2  19.3  24.3  12.4 | past 30 the other way seen   1.2   2.0   2.7   4.8   5.7   7.8 told   3.5   4.0   4.7   7.1   8.4   9.7 gap  -2.2  -2.0  -2.0  -2.2  -2.7  -1.9 | pulled gap  -0.4   0.2   0.5   1.1   0.7   1.2
+  ours       share  10.1  16.1  20.7  24.9  23.0   5.2 | past 30 the other way seen   3.8   4.8   6.8   9.7  11.9  15.5 told   3.2   4.3   5.8   9.1  10.9  13.3 gap   0.6   0.5   0.9   0.6   1.0   2.2 | pulled gap   1.7   1.7   1.4   1.0   1.4   1.1
+  ours meant share  10.1  16.1  20.7  24.9  23.0   5.2 | past 30 the other way seen   3.3   4.2   5.8   8.6  10.5  13.4 told   3.2   4.3   5.8   9.1  10.9  13.3 gap   0.1  -0.1  -0.1  -0.5  -0.4   0.2 | pulled gap  -0.2   0.2  -0.5  -0.3  -0.1   0.1
+
+depth [-20, 22, 26, 30, 34, 38, 90]
+  MLB        share   4.7  11.3  20.7  26.0  21.8  15.6 | past 30 the other way seen  44.0  15.7   4.2   0.7   0.1   0.0 told  43.1  20.3   8.5   2.8   0.9   0.3 gap   0.9  -4.5  -4.4  -2.1  -0.8  -0.3 | pulled gap  -0.4  -1.0  -2.0  -2.2   0.8   6.7
+  26         share   3.9   9.3  19.4  26.1  23.5  17.8 | past 30 the other way seen  42.6  16.4   4.2   0.7   0.1   0.1 told  42.8  22.3   9.0   2.7   1.0   0.3 gap  -0.2  -6.0  -4.7  -2.0  -0.9  -0.3 | pulled gap  -0.4  -1.0  -1.8  -1.7   1.0   7.0
+  ours       share   3.8  15.9  28.7  29.9  18.0   3.7 | past 30 the other way seen  61.6  26.2   6.1   0.7   0.3   0.2 told  56.7  24.1   5.3   0.5   0.2   0.3 gap   4.9   2.1   0.8   0.2   0.1  -0.1 | pulled gap   0.1  -0.0   0.6   2.4   2.5   0.3
+  ours meant share   3.8  15.9  28.7  29.9  18.0   3.7 | past 30 the other way seen  58.1  22.7   4.9   0.6   0.2   0.2 told  56.7  24.1   5.3   0.5   0.2   0.3 gap   1.3  -1.4  -0.3   0.1   0.0  -0.1 | pulled gap   0.1  -0.1   0.1  -0.2  -0.6  -1.4
+
+aa [-60, 4, 8, 12, 16, 20, 60]
+  MLB        share   9.5  15.8  24.3  24.7  16.5   9.3 | past 30 the other way seen  23.1   8.9   3.7   1.1   0.6   0.3 told  26.8  12.9   6.4   2.5   1.3   0.8 gap  -3.8  -4.0  -2.7  -1.3  -0.7  -0.6 | pulled gap  -0.7  -1.6  -1.6  -0.0   2.5   4.1
+  26         share   8.9  15.4  24.3  25.3  17.0   9.1 | past 30 the other way seen  21.2   7.8   3.4   0.8   0.3   0.3 told  26.0  12.9   5.7   2.3   0.8   0.6 gap  -4.8  -5.1  -2.3  -1.5  -0.6  -0.2 | pulled gap  -1.3  -1.2  -1.7   0.7   2.9   7.1
+  ours       share  10.5  19.1  27.2  24.0  13.5   5.7 | past 30 the other way seen  29.2  15.4   6.4   2.6   0.9   0.4 told  27.6  13.8   5.7   2.1   0.7   0.3 gap   1.6   1.6   0.8   0.5   0.2   0.2 | pulled gap   0.1   0.6   0.9   1.8   3.3   2.1
+  ours meant share  10.5  19.1  27.2  24.0  13.5   5.7 | past 30 the other way seen  27.3  13.6   5.2   1.9   0.6   0.3 told  27.6  13.8   5.7   2.1   0.7   0.3 gap  -0.3  -0.2  -0.4  -0.1  -0.1  -0.0 | pulled gap  -0.1   0.0  -0.2  -0.2   0.0  -1.1
+right | gap  -2.1  -2.2   0.7  -0.4 | pulled gap  -0.5   0.4   1.2  -0.2
+left | gap  -2.2  -2.3   1.0  -0.0 | pulled gap   0.9   0.8   1.6  -0.1
+
+fielded less meant, mean, by where meant (-45 -30 -15 0 15 30 45), our fair balls
+  launch -10   8 mph   0  75   0.8   0.7   0.5   0.1  -0.3  -0.7 | past 30 the other way meant 7.0 fielded 6.4; pulled 23.8 22.6
+  launch -10   8 mph  75  86  -0.3   0.0   0.1   0.0  -0.2  -0.4 | past 30 the other way meant 5.1 fielded 5.0; pulled 22.8 22.1
+  launch -10   8 mph  86  92  -0.7  -0.4  -0.0  -0.0  -0.1  -0.2 | past 30 the other way meant 5.0 fielded 5.2; pulled 21.1 20.7
+  launch -10   8 mph  92  98  -1.2  -0.6  -0.2  -0.1   0.0  -0.1 | past 30 the other way meant 4.2 fielded 4.5; pulled 21.5 21.3
+  launch -10   8 mph  98 104  -1.4  -0.8  -0.4  -0.1   0.1   0.1 | past 30 the other way meant 3.4 fielded 3.8; pulled 19.5 19.8
+  launch -10   8 mph 104 125  -1.4  -1.0  -0.5  -0.1   0.3   0.4 | past 30 the other way meant 2.5 fielded 2.9; pulled 15.0 15.9
+  launch   8  16 mph   0  75   3.1   2.3   1.5   0.2  -0.9  -2.1 | past 30 the other way meant 10.0 fielded 7.6; pulled 20.4 18.1
+  launch   8  16 mph  75  86  -0.3  -0.1   0.3   0.0  -0.2  -0.6 | past 30 the other way meant 8.9 fielded 8.6; pulled 20.8 20.7
+  launch   8  16 mph  86  92  -2.0  -1.2  -0.6  -0.1   0.3   0.5 | past 30 the other way meant 10.0 fielded 10.8; pulled 18.4 19.2
+  launch   8  16 mph  92  98  -3.0  -1.9  -1.1  -0.2   0.6   1.2 | past 30 the other way meant 7.8 fielded 9.4; pulled 17.8 19.0
+  launch   8  16 mph  98 104  -3.9  -2.4  -1.6  -0.3   0.9   1.8 | past 30 the other way meant 6.1 fielded 7.6; pulled 19.0 21.1
+  launch   8  16 mph 104 125  -4.4  -3.0  -2.0  -0.3   1.1   2.5 | past 30 the other way meant 2.6 fielded 3.7; pulled 22.5 25.7
+  launch  16  22 mph   0  75   4.2   3.1   2.1   0.3  -1.2  -2.0 | past 30 the other way meant 13.1 fielded 9.1; pulled 19.2 16.8
+  launch  16  22 mph  75  86   1.0   0.9   0.3   0.1  -0.2  -0.4 | past 30 the other way meant 11.1 fielded 10.2; pulled 19.9 19.1
+  launch  16  22 mph  86  92  -0.1   0.1  -0.2  -0.0   0.1   0.5 | past 30 the other way meant 13.0 fielded 12.7; pulled 16.6 16.6
+  launch  16  22 mph  92  98  -1.2  -0.8  -0.6  -0.1   0.4   1.2 | past 30 the other way meant 11.7 fielded 12.1; pulled 15.7 16.4
+  launch  16  22 mph  98 104  -2.0  -1.7  -1.2  -0.1   0.8   1.6 | past 30 the other way meant 8.3 fielded 9.3; pulled 17.7 19.2
+  launch  16  22 mph 104 125  -2.8  -2.5  -1.7  -0.2   1.1   1.8 | past 30 the other way meant 3.5 fielded 4.6; pulled 24.1 26.7
+  launch  22  30 mph   0  75   5.1   3.8   2.0   0.3  -1.2  -2.2 | past 30 the other way meant 15.2 fielded 10.1; pulled 15.5 13.1
+  launch  22  30 mph  75  86   2.3   1.7   0.9   0.1  -0.5  -0.9 | past 30 the other way meant 14.2 fielded 11.8; pulled 16.3 14.9
+  launch  22  30 mph  86  92   0.8   0.5   0.2   0.1   0.1   0.1 | past 30 the other way meant 17.1 fielded 16.1; pulled 13.3 13.2
+  launch  22  30 mph  92  98  -0.4  -0.5  -0.4   0.0   0.5   0.7 | past 30 the other way meant 14.7 fielded 15.0; pulled 12.9 13.6
+  launch  22  30 mph  98 104  -1.2  -1.2  -0.9  -0.2   0.6   0.9 | past 30 the other way meant 9.5 fielded 10.4; pulled 15.3 16.5
+  launch  22  30 mph 104 125  -1.6  -1.8  -1.2  -0.2   0.7   1.0 | past 30 the other way meant 3.5 fielded 4.3; pulled 24.2 26.1
+  launch  30  40 mph   0  75   4.4   3.5   2.0   0.3  -1.1  -2.0 | past 30 the other way meant 16.9 fielded 11.8; pulled 13.5 11.7
+  launch  30  40 mph  75  86   1.8   1.4   0.8   0.1  -0.4  -0.6 | past 30 the other way meant 18.7 fielded 16.6; pulled 12.2 11.5
+  launch  30  40 mph  86  92   0.2   0.3   0.2   0.1   0.1   0.3 | past 30 the other way meant 19.9 fielded 19.7; pulled 9.9 10.1
+  launch  30  40 mph  92  98  -0.9  -0.6  -0.4  -0.1   0.4   0.9 | past 30 the other way meant 17.9 fielded 18.8; pulled 8.8 9.4
+  launch  30  40 mph  98 104  -1.7  -1.5  -1.0  -0.2   0.6   1.1 | past 30 the other way meant 9.8 fielded 11.4; pulled 13.1 14.2
+  launch  30  40 mph 104 125  -2.3  -2.2  -1.5  -0.2   0.9   1.3 | past 30 the other way meant 3.4 fielded 4.6; pulled 23.4 25.8
+  launch  40  55 mph   0  75   3.9   3.2   2.0   0.4  -1.1  -2.2 | past 30 the other way meant 21.2 fielded 16.1; pulled 10.1 8.5
+  launch  40  55 mph  75  86   1.3   1.4   1.0   0.2  -0.4  -0.8 | past 30 the other way meant 24.2 fielded 22.2; pulled 7.6 7.2
+  launch  40  55 mph  86  92  -0.0   0.4   0.4   0.1  -0.1   0.0 | past 30 the other way meant 25.5 fielded 25.1; pulled 6.2 6.2
+  launch  40  55 mph  92  98  -1.1  -0.4  -0.1   0.0   0.2   0.8 | past 30 the other way meant 20.5 fielded 21.4; pulled 7.1 7.4
+  launch  40  55 mph  98 104  -2.2  -1.3  -0.6  -0.0   0.5   1.4 | past 30 the other way meant 10.7 fielded 12.1; pulled 12.1 13.1
+  launch  40  55 mph 104 125  -3.0  -2.2  -1.4  -0.2   1.0   2.1 | past 30 the other way meant 3.2 fielded 3.7; pulled 24.8 27.5

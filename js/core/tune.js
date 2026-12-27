@@ -897,7 +897,7 @@
       tilt: [33.2, 7, 5.5] // the barrel hangs below the hands: degrees on a pitch 2.25 ft up, fewer a foot higher, and its spread. A ball met
                        // under its center goes the other way, a topped one to the pull side
     },
-    steer: null,       // MLB's own rule for the direction in place of `dir` (7b2a, state.md 534; tools/lib/audit/r24-07b2a/arms); null: off
+    steer: null,       // MLB's own rule for the direction in place of `dir` (7b2a, state.md 534; tools/lib/audit/r24-07b2a/arms); null: off. It may carry `open` and `turn.pow` (7b2e, state.md 538)
     pathPull: 1.938,   // R2.3j3b (K1, state.md 298; owner's choice, Dec 18): degrees toward the pull side a SD of Swing Path; Lift pulls more
     foulLine: 90       // degrees from center past which a beaten-down ball is a foul at once; the real lines are B3.ball's (508)
   };

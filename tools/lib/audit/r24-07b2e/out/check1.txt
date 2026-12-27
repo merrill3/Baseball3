@@ -1,0 +1,13 @@
+recorded ad = dir's formula, largest miss 0.0000
+MLB 24-25          hard 18-36  n  21386 | attack direction sd 9.70:  -14.1   -6.2    2.5   10.6   17.1 | the middle sd 17.80:  -24.2   -9.9    6.2   21.9   33.8
+MLB 24-25          hard 20-40  n  20444 | attack direction sd 9.53:  -13.2   -5.3    3.2   11.2   17.7 | the middle sd 17.50:  -24.1   -9.9    6.0   21.3   33.1
+MLB 24-25          all fair    n 232890 | attack direction sd 15.17:  -20.8  -10.7   -0.2   10.0   19.2 | the middle sd 28.86:  -32.3  -15.5    7.7   30.8   50.1
+MLB 26             hard 18-36  n  10448 | attack direction sd 9.45:  -13.6   -5.5    3.2   11.0   17.3 | the middle sd 17.52:  -23.4   -8.8    7.4   22.8   33.9
+MLB 26             hard 20-40  n  10007 | attack direction sd 9.41:  -12.8   -4.7    3.8   11.5   17.9 | the middle sd 17.34:  -23.4   -8.9    7.0   22.0   33.4
+MLB 26             all fair    n 119130 | attack direction sd 16.46:  -20.8  -10.5    0.0   10.1   19.3 | the middle sd 30.26:  -32.6  -15.7    7.6   30.6   50.2
+ours, as recorded  hard 18-36  n  44322 | attack direction sd 10.91:  -15.7   -7.3    2.6   12.3   19.9 | the middle sd 19.27:  -26.6  -12.0    6.1   23.2   36.1
+ours, as recorded  hard 20-40  n  43468 | attack direction sd 10.95:  -14.9   -6.5    3.5   13.2   20.8 | the middle sd 19.28:  -26.9  -12.4    5.6   22.8   35.9
+ours, as recorded  all fair    n 499301 | attack direction sd 13.98:  -23.4  -12.2   -0.3   11.3   21.5 | the middle sd 28.47:  -38.6  -17.0    7.4   30.3   49.5
+ours, as played    hard 18-36  n  44322 | attack direction sd 9.66:  -14.1   -6.7    2.1   10.7   17.4 | the middle sd 17.63:  -24.5  -11.1    5.4   21.0   32.9
+ours, as played    hard 20-40  n  43468 | attack direction sd 9.69:  -13.4   -6.0    2.9   11.5   18.2 | the middle sd 17.64:  -25.0  -11.7    4.8   20.5   32.5
+ours, as played    all fair    n 499301 | attack direction sd 12.37:  -20.9  -11.0   -0.5    9.8   18.8 | the middle sd 27.07:  -36.6  -15.9    7.2   28.8   47.1

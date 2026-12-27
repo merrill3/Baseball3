@@ -1,0 +1,9 @@
+k2 sizes,topped,map,air,soft,stray,field,tilt,kept2
+k2 (24-25 2.2429, 26 2.2481)       wrong: grounders  2.0 (by bat  3.9) liners  2.6 flies  2.6 | fair, rule to MLB: 0.994 0.986 0.984 | left less right +2.4 (MLB +4.1)
+   24-25 flies past 30 the other way at 80 86 92 98 104 mph: seen 16.9 18.3 15.5  6.8  1.4, told 21.0 20.6 15.8  7.6  2.1 | 98 up, six parts: seen  4.8 12.6 19.9 22.3 22.1 18.2, told  5.6 12.0 19.7 21.2 22.1 19.5 | fair told of seen 0.962
+   26    flies past 30 the other way at 80 86 92 98 104 mph: seen 15.8 18.3 14.8  5.9  1.0, told 19.4 20.3 15.5  7.0  1.8 | 98 up, six parts: seen  4.2 11.9 18.1 23.1 22.9 19.8, told  5.2 11.3 18.8 21.1 22.9 20.8 | fair told of seen 0.956
+   seen less told, hard flies, by z:  -0.6  -0.0  -0.4  -1.0  -1.1  -1.0 | 26:  -1.3  -0.1  -0.9  -1.1  -1.3  -1.3
+   seen less told, hard flies, by tl:  -1.3  -0.8  -0.9  -0.2  -0.4  +0.8 | 26:  -0.9  -1.2  -0.7  -0.9  -0.9  -1.6
+   seen less told, hard flies, by ins:  -3.8  -1.3  -0.6  -0.1  +0.0  +0.1 | 26:  -5.1  -2.6  -0.7  -0.2  -0.0  -0.2
+   seen less told, hard flies, by u:  -0.3  -0.3  -0.8  -1.1  -0.4  -1.5 | 26:  -0.1  -0.3  -1.2  -0.7  -2.3  -5.0
+   {'A': 15.631, 'bat': 1.425, 'kt': 0.688, 'ku': 0.843, 'c': 9.347, 's0': 1.893, 'kk': 1.123, 'uu': 0.267, 'w': -6.155, 'wt': 0.326, 'wk': 13.379, 'm2': 19.911, 's2': 3.996, 'rl': 5.636, 'ra': 1.876, 'tt': 0.851, 'tc': 1.097, 'tk': 0.0, 'ck': 0.0, 'mk': 0.0, 'bk': 0.0, 'sk': 0.0, 'ma': 0.0, 'mb': 0.0, 'na': 0.162, 'nb': 0.025}

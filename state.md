@@ -19191,3 +19191,130 @@ Read off the flight as it is (`r24arch/spin.js`, `spindir.js`, `spindir.py`; 98 
 - **Carry by direction** (28 degrees, by where the ball lands, opposite field to pull): MLB 338 347 358 367 373 376 375 368 357; ours 337 352 360 368 379 384 382 370 361. The fall toward the opposite line matches; ours is 5 to 8 ft long from center to the pull side, which is 537a's row (the center side of the pull field, +4.2 homers).
 - 🚩 **The sideways turn is large, and nothing public checks it:** a fly that starts 35 degrees to the pull side hooks 80 ft; one that starts 25 the other way slices 100. The flight was fitted on carry, hang time and distance, which fix how much carry is lost toward the lines but not whether a sideways turn is the reason. Public files give where a ball landed, not where it started. Where balls land is right either way (the direction rule is fitted on landings); the path, the hooks that go foul and what fielders chase are not checked.
 - **Asked outside** (`gemini/side-turn.md`). 7b2e's second cause (the rule takes the flight's turn out by a table) makes the rule agree with the flight as it is; it doesn't decide whether the turn is the right size, and its ruling will say so.
+
+## 538. Step 7b2e: hard flies no longer pile up on the opposite line (8.6 to 6.3 of 100, MLB 4.8), but eleven gates fail with it: hard balls we used to lose to foul now stay fair, and that uncovers bats that are too fast when late and too many hard balls at 30 to 50 degrees (Dec 27, 2026; a cloud session on `claude/r24-07b2e`; levers, off by default)
+**Verdict**
+1. **The aim is met, by a hair:** hard flies past 30 degrees the other way 6.3 of 100 (gate 6.3, base 8.6, MLB 4.8; error .1).
+2. 🚩 **I would not take arm h as the base yet.** Eleven of the fifteen rows below with a gate fail, among them exit speed (2.4 % in the wrong place, gate 1.8, base 1.2 to 1.4), homers (1.24, gate 1.185) and fouls (51.6, gate 51.5). The base fails three of them too (the twelve steps, the opposite third, left-handers' pulled homers), besides the aim.
+3. **Both mends are right in themselves, I think:** one is read on MLB's balls and holds on 2026, the other corrects our own arithmetic. What fails is what they uncover.
+4. 🚩 **The brief's 1.7 "our bats" was a recorder's fault.** As played, the base's bats spread 17.5 to 17.6 degrees on hard contact, as MLB's do (17.5 to 17.8).
+5. *I would keep g, and send the late bats next, with h's two levers on beside it.* One try used of two.
+
+**1. The judged seasons (429 to 432, once), beside the base and today's game**
+| Measure | MLB | Today | Base (g) | **Arm h** | Passes at | |
+|---|---|---|---|---|---|---|
+| Hard flies past 30 degrees the other way, of 100 | 4.9 (2026 4.2) | 9.0 | 8.6 | **6.3** | 6.3 | pass, just |
+| ... twelve steps, less MLB 2025 | 0 | 2.0 1.8 1.2 .6 -.5 -.6 -1.3 -.7 -.3 -1.0 -1.2 -.5 | 1.9 1.2 .6 .5 -.6 -.3 -1.8 -1.3 -.9 -.4 -.2 .8 | **.4 .7 .9 .6 .4 0 -1.7 -1.0 -.6 -.5 .2 .4** | 1.5 | **fail:** the seventh (MLB 2024-25 there: 10.9, not 11.2) |
+| Bat's direction on hard contact, spread | 17.8 (2026 17.5) | | 17.5 | **18.8** | 18.3 | **fail** |
+| Bat speed by the bat's direction | 0 | | up to 1.7 off | **up to 1.5** | 1.5 | pass |
+| Exit speed by it | 0 | | up to 6.4 off | **up to 4.8; at the late end the 20th is 2.2 too fast (base 1.2 to 1.6 too slow)** | 1.5, or the base's | **fail** |
+| Homers of 100 hard flies, opposite third | 36 | 45.6 | 46.5 | **41.4** (error .9) | 41 | **fail**, inside the error |
+| Homers pulled past 20 degrees, right; left | 58.0; 61.2 | 52.4; 53.5 | 53.8; 57.0 | **54.4; 56.7** | within 4 | right passes; left **fails** by .5 (the base by .2) |
+| Exit speed in the wrong place | 2.4 | 1.6 | 1.2 | **2.4** | 1.8 | **fail** |
+| ... 535a's rows, quantiles out of 42 | | 15 | 1 | **5** | no new ones | **fail:** four at 40 to 50 degrees, 2.0 to 2.5 mph too hard |
+| Grounders by direction; fair launch, wrong place | .9; .7 | 10.0; 4.8 | 3.9; 2.6 | **3.6; 2.4** | 5; 3 | pass |
+| Fair balls in the wrong place, all three | 4.1 | 11.5 | 7.4 | **7.2** | the base's | pass |
+| Homers | 1.144 | 1.127 | 1.184 | **1.239** (error .009) | 1.104 to 1.185 | **fail** |
+| Runs | 4.45 | 4.50 | 4.51 | **4.55** | *read* | |
+| Strikeouts; walks; fouls, % | 22.3; 8.2; 50.8 | 22.4; 8.3; 50.8 | 22.7; 8.4; 51.3 | **22.7; 8.4; 51.6** | 51.5 | fouls **fail** by .1 |
+| `whole.py`, typical curve | 1 | 1.6 | 1.4 | **1.6** | 1.5 | **fail** |
+| `hitspread.py`: strikeouts; homers | 5.57; 1.17 | 5.47; 1.29 | 5.39; 1.29 | **5.21; 1.36** | the base's, within the error | **fail, by little** (error about .05 for homers; .04 farther on 104 to 107 too) |
+
+*Percentiles 5 20 50 80 95 behind the two bat rows (degrees; the middle the rule reads):* MLB -24.3 -9.9 6.2 21.8 33.7; base -24.3 -11.2 5.3 21.1 32.6; **h -27.4 -12.4 5.2 21.9 33.9.** The whole growth is at the late end.
+
+**2. What was learned on paper** (`r24-07b2e/plan.md`; MLB 2024 and 2025 to fit, 2026 to read)
+- 🚩 **The recorder.** 7b2c's `rec.sh` wrote the bat's direction with the old rule's slopes (`SWING.dir`), not those in play (`SWING.steer`). So 537's split (1.2 the rule, 1.7 the bats, .8 the turn) doesn't hold.
+- **The split again, of 3.6 too many:** the rule doesn't know how hard the ball was hit, **1.4**; our flight turns hard balls more than the rule takes out, **.6**; bats too fast when late, **.6**; the bat's tilt, .3 to .4; places and types .1; how squarely, by the bat's direction, -.1 to +.4; about .4 I can't place.
+- 🚩 **The main cause: a ball that leaves far from the bat's own line was met obliquely and has lost speed.** Share of its best speed kept, balls leaving 30 to 40 degrees to the opposite side of the bat's direction, percentiles 5 20 50 80 95:
+
+| Angle between ball and bat | MLB 2024-25 | MLB 2026 | Ours |
+|---|---|---|---|
+| 16 to 24 | 63 70 85 91 95 | 61 67 84 89 94 | 67 77 90 95 97 |
+| 24 to 32 | 66 77 85 90 93 | 66 77 84 89 93 | 66 79 89 93 95 |
+| 32 to 45 | 66 75 83 87 91 | 64 74 82 86 90 | 65 77 86 90 93 |
+
+  Our rule drew the direction without asking how hard the ball was hit. Told with it, MLB's own balls go past 30 degrees 5.0 of 100 times (6.3 without, 4.8 seen); on 2026, unseen, 4.5 (5.7, 4.2).
+- **Not survivors:** the gap closes for regulars (0), hitters under 100 balls (+.1, error 1.1), right- and left-handers (-.1, -.2), and a hitter's own harder and softer balls (-.2 each). *It doesn't close by tilt:* the same hitter's flatter swings are still told 1.9 too many, the steeper ones 1.3 too few.
+- **"Met under"** does count less on MLB's hard balls (1.01 .99 .92 .83 .81 at 80 to 104 mph). With the cause above in, nothing is left for it to mend, so `under` needs no change of its own.
+- 🚩 **The tilt is real and was left out.** It says more about where MLB's balls go than speed does (gain 6,557 against 445). But it takes only .3 to .4 off this row, would bring fouls to about 52.1 %, and puts MLB's own fouls by height further out. It belongs with "which balls stay fair".
+- 🚩 **The stop line was close.** Of its 2.9, the main cause gives 1.3 to 1.4, just under half. All causes shown together pass it (over 2). I went on and told the architect.
+
+**3. What was built** (off; `arms/h.json` = g plus these; two optional keys in `SWING.steer`)
+| Lever | What it is | Alone, on 104 to 107 (base 8.5; fouls 51.3; homers of 100 4.63) |
+|---|---|---|
+| `open` | each stretch of the air's map widens with exit speed, x e^(.1 to .3) for 10 mph on the opposite side, almost nothing on the pull side; `steer`'s own numbers refitted with it | 7.4; 51.5; 4.70 |
+| `turn.pow` | the flight's side turn, taken out by speed as well as launch; read off our own flight, no size chosen | 7.9; 51.5; 4.75 |
+
+No new random numbers.
+
+**Told and got** (told for 104 to 107; got there; judged): past 30 degrees 6.4; 6.4; 6.3. Opposite third 41; 40; 41. The seventh step -1.8; -1.8; -1.7. Homers 1.19 to 1.21; 1.21; 1.24 (the base is as high on these seeds as on those). Pulled 54.5 to 55 and 57.5 to 58; 54.3 and 57.8; 54.4 and 56.7. 🚩 **Told wrong:** fouls "the same", got +.4 and +.3. Exit speed "as the base", got 1.2 to 2.1 and 2.4. The bat's spread "not touched", got 18.8. *I had looked at which way the balls go and not at which of them stay fair.*
+
+**4. What it uncovers** (faults that cancelled)
+- **The base lost its extra hard balls to foul.** It turned the hardest ones past the lines, and its exit speed looked right for that reason in part.
+- 🚩 **Hard balls (98 up) of 1,000 fair, by launch** (below 0, 0 10 20 30 40 50 up):
+
+| | Below 0 | 0 to 10 | 10 to 20 | 20 to 30 | 30 to 40 | 40 to 50 | Above | All |
+|---|---|---|---|---|---|---|---|---|
+| MLB 2024-25 | 71.7 | 63.7 | 68.2 | 57.4 | 30.4 | 9.8 | 4.3 | 306 |
+| Base | 69.7 | 67.4 | 65.8 | 53.2 | 32.6 | 14.8 | 5.5 | 309 |
+| **h** | 71.2 | 68.2 | **68.8** | **56.0** | **34.9** | **15.6** | 5.6 | 320 |
+
+  At 10 to 30 degrees h is right and the base was short. The surplus is at 30 to 50, and most of it was there before.
+- 🚩 **Late bats.** By the bat's direction, ours lose 2.7 mph at the latest end and .7 in the band next to it; MLB's lose 3.0 and 1.2 (2.9 and 1.2 within the same hitter; ours I have only across hitters). Their hard balls now stay fair, so the bat's spread grows on that side alone. *537a's prediction:* right that late bats lose too little, wrong on the size (.6 of the 3.6).
+- **A pointer, not shown:** a third of our hard flies are fouled off without a direction (glanced), even straight ahead; MLB's straight ones stay fair 99 of 100 times. Our records give those fouls the speed before the losses, so part of it is the record's.
+
+**5. Read, not mended**
+- **Soft balls (86 to 98 mph) past 30 degrees the other way:** MLB 17.0, base 18.4, h 18.8. At 80 to 92 it is worse: 20.0 and 21.2 (base 17.7, 19.5; MLB 17.6, 18.9).
+- **Ten points of Raw Power** (1.72 mph of bat speed; `worth.js`, seeds 1 to 3, runs a team-game): g .44, **h .54**; for one mph .26 and .31. Seeds differ by about .1.
+- **Doubles and triples of 1,000 fair balls:** MLB 68.5, base 63.2, h 64.3; below 14 degrees 22.6, 16.4, 16.4. Doubles 1.505 a team-game (base 1.483, MLB 1.58).
+- **Pulled past 15 degrees, right; left:** grounders MLB 53.8; 59.7, base 53.9; 58.8, h 53.0; 58.1. Flies 26.7; 27.7, base 28.3; 28.1, h 28.8; 29.2.
+
+**Decisions** (all Claude's default)
+- 🚩 **No second try.** Versions that open the map for hard balls only were told on paper (`tell.py`): 6.6 to 7.2 past 30 degrees, a worse fit on MLB's balls, and other gates still out. The real mend is in the bats, which is another mechanism and would move misses.
+- 🚩 **h was judged though rows had failed on 104 to 107,** to have clean numbers for the ruling.
+- **The tilt and the late bats were left as named remainders** (one mechanism a step; both reach fouls or misses).
+- **`open` and `turn.pow` go together:** the first makes the second matter, and neither alone reaches the gate.
+- **I built without waiting for a word,** after messaging the architect the recorder's fault, the close stop line and the told misses.
+
+**Not sure**
+- 🚩 **Why the map opens on the opposite side only.** That obliquely met balls lose speed is seen on MLB's balls; that it happens on one side is a fact I can't derive.
+- *Which way round it is:* I let speed decide direction; in the world the oblique meeting decides both. For where the balls go it is the same, but a later change to exit speed will now move directions too.
+- *Fouls* rose .3 to .4, where the paper's own share of fair balls, read afterwards, says .2. Part may be chance (error about .1).
+
+**Checks.** Levers off: `test.js` 370 passed, `gametest.js 1000 7` passed, **checksum `7aa3cff8`**, boot check passed, `seasontest.js` passed. `calibrate.js` not run: the game with levers off is unchanged. Levers on (h): `gametest.js 1000 7` passed (checksum `991423f2`); **8 of 370 tests fail, the base's six and two more.** The two (*the where error*; *mistiming*) compare misses over a few thousand swings and missed their limits by .004 and .001. Misses are decided before the direction; over 80,000 swings and more they read .158 and -.029 with h, .159 and -.034 with g, inside both limits. The lever only shifts which random numbers come next.
+
+**How to test it:** `node tools/gametest.js 1000 7` shows the game unchanged. With levers: `LEVERS="$(cat tools/lib/audit/r24-07b2e/arms/h.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7`. Readings: `rec.sh`, `play.sh`, `judge.sh` and `read.py` in `tools/lib/audit/r24-07b2e/`; use its `rec.sh`, not 7b2c's, for the bat's direction.
+
+**Next:** the architect's word on arm h. For a new session, if it agrees: "You are a coding session for Diamond Dash, milestone R: late bats and hard balls at 30 to 50 degrees. Read `state.md` 538 (parts 1 and 4) and `tools/lib/audit/r24-07b2e/plan.md` 1.3. Work with `tools/lib/audit/r24-07b2e/arms/h.json` on, and judge beside g." Otherwise 7b2f, the infield's reach, on g. `docs/plan.md` and the map are left for the architect. Branch: `claude/r24-07b2e`.
+
+### 538a. The architect's ruling on 7b2e: arm h is not the base; g stays. Its direction mend is right and stays in the code, off; the second try waits for the flight's side turn, and the infield goes first (Dec 27, 2026)
+**Verdict** (Claude's defaults)
+1. **Not accepted.** The step's own measure is mended (hard flies by direction), but the measure under it got worse: exit speed among balls in play (1.2 to 2.4 % in the wrong place; hard balls 309 to 320 of 1,000 fair, MLB 306). All three together stay the same (7.4, 7.2). *A step that moves a fault from one curve to another isn't a base.* The builder said the same.
+2. **g stays the base. h's two levers are merged, off** (`SWING.steer.open`, `turn.pow`; `r24-07b2e/arms/h.json`).
+3. **One strike for this goal** (hard contact goes where MLB's does). Its second try is a step of its own, later (point 6).
+
+**My replay** (104, 105; g, then h): homers 1.183, 1.205; **1.205, 1.234.** Exit speed in the wrong place .9, 1.1; **1.7, 1.4.** All three 7.9, 7.8; 7.6, 7.8. Hard flies' two steps nearest the opposite line 3.8 4.5; **2.1 3.9** (MLB 1.7 3.2). Homers of 100 like balls in the opposite third at 26 to 30 and 30 to 36 degrees: 46.7, 44.3; **42.4, 36.6** (MLB 41.1, 35.3). *It agrees with 538.*
+
+**537a's prediction, scored.** Late bats do lose too little, but it is .6 of the 3.6, not the main cause. The numbers told (about 6, about 41) came out, for another reason. *The gate on the bats' spread (18.3) stood on a recorder's fault:* 7b2c's `rec.sh` wrote the bat's direction with the old rule's slopes. As played the base's spread is 17.5 (MLB 17.5 to 17.8). 🚩 Any reading of the bat's direction from 7b2c's or 7b2d's recorder is void (537's split of 1.2, 1.7, .8 among them); use `r24-07b2e/rec.sh`.
+
+**Faults that cancel, added to the list**
+- **The direction rule sent our hardest balls too wide, and the foul lines took the extra ones away.** So exit speed among balls in play looked right (7b2c fitted it on those balls) while hard contact as a whole was too frequent. With direction mended they stay fair: too many hard balls at 30 to 50 degrees (47 of 1,000 fair in the base, 50 with h, MLB 40) and from late bats.
+- **The same ball leaves the park too often to center and to the pull side, in every arm and in today's game** (98 to 107 mph; 26 to 30 degrees to center 37 of 100, MLB 31; 22 to 26 pulled 65, MLB 58.5). The opposite third hid it in the total until h. 537c read the same thing on carry (5 to 8 ft long from center to the pull side). *It is 7c's, with the check written there.*
+
+**What the second try will be, and why it waits**
+- **What:** exit speed fitted again on the balls that now stay fair (7b2c's levers, no new mechanism), with late bats slowed as MLB's (3.0 and 1.2 mph at the two latest bands; ours 2.7 and .7). And the way round decided on paper: 538 let speed decide direction; in the world the oblique meeting decides both, and built that way a later change to exit speed wouldn't move directions.
+- 🚩 **Why not now:** which hard balls stay fair near the lines depends on how far the flight turns them sideways, and that size is unchecked (537c: 80 to 100 ft of hook and slice; asked outside, `gemini/side-turn.md`). `turn.pow` corrects the rule against that same turn. *A re-fit built before the answer could have to be done twice.*
+- **The tilt** (538 part 2: real, left out because it moves fouls) is logged with "which balls stay fair", for the same later step.
+
+**Order now** (Claude's default; the order inside step 7b2): **7b2f, the infield's reach, with doubles on low balls** (on g; `07b2f-infield-reach.md`, report 539) · **7b2g, hard contact's second try** (after the side turn's answer is tested) · the strikeouts' spread, measured · 4c's last try · 4d.
+
+**Seeds:** 429 to 432 are spent. 7b2f judges on 433 to 436.
+
+**Plan review for 7b2f** (charter 5.10)
+1. *Earlier reports:* 534 (low balls at 2 to 6 degrees: the third baseman 1.8 outs of 100 too many, the shortstop 1.0); 535 (the second baseman's and shortstop's reach are in the base); 536 part 5 (outs by direction: by the third-base line 38 of 100, MLB 15; the holes 9 to 15 too many; straight at some fielders too few); 537a part 4 (doubles short only below 14 degrees).
+2. *Locked decisions:* the owner's "go easy on BABIP for now" (505d): this step is judged by zone and by launch, the total is read only. Rule 515a: the field is judged on MLB's balls through our field. Positions by the batter that a manager would set are a product matter: if shading is the cause, the builder stops and asks.
+3. *One goal:* who turns a low ball into an out, by where it goes. Not the ball, not flies, not double plays.
+4. *Gates* have numbers and a base beside them (the brief, Part 3).
+5. *Seeds:* tries on 104 to 107, two at most; judged once on 433 to 436, beside g and today's game.
+6. *What it may uncover:* runs rise (doubles and hits on low balls), and that bares the two faults that raise runs: homers a little over, double plays too few (.57, MLB .73). Hits at -3, 6 and 8 degrees are already 2 to 3 points over MLB; opening the lines could push them further.
+7. **A prediction:** our outs are spread too evenly because our infielders stand in fixed places nearer the lines and holes than MLB's, and MLB's stand by the batter. *Hypothesis.* Mended: the third-base line 38 to about 20; hits at 2 to 6 degrees up 2 to 3 points; doubles 1.45 to about 1.53; runs up .04 to .06. **Main risk:** the cause is how fast a grounder gets through the infield, which public data doesn't show; then it goes outside.
