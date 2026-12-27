@@ -22,7 +22,7 @@
 # Part 1. What was measured (Dec 27, 2026)
 Everything is in `state.md` 541; the tables are in `out/`. Against the guesses above:
 1. A, guessed at 20 %: nothing shown. Faster grass mends a fifth and spoils the gaps; slower grass makes the lines worse.
-2. B, guessed at 50 %: right that he has the ball later, and only by the lines; **why isn't shown.** My reason (he has to cut off a ball that crosses him) is refuted: soft balls, which hardly move by then, are short by as much.
+2. B, guessed at 50 %: right that the ball comes back later, and only by the lines; **why, and whether he reaches it late or handles it slowly, isn't shown.** My reason (he has to cut off a ball that crosses him) is refuted: soft balls, which hardly move by then, are short by as much.
 3. C, guessed at 10 %: none. D, guessed at 20 %: none. E: small.
 4. Not in the fork: a hit isn't always written where it was picked up; outfielders' spots scatter too much in ours.
 
