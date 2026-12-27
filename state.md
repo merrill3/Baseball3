@@ -19416,3 +19416,102 @@ No new random numbers.
 3. 🚩 **First decide whether 7b2a's direction rule is fitted again** on tracked grounders. It decides how many balls reach each infielder, so a reach built before it could have to be done twice.
 
 `docs/plan.md` and the map are left for the architect. Branch: `claude/r24-07b2f`.
+
+### 539a. The architect's ruling on 539: the claim isn't settled, so nothing is re-gated and the direction rule isn't fitted again; a referee test goes back to the builder, and doubles by the lines, which the dispute doesn't touch, are built first (Dec 27, 2026)
+**Verdict** (Claude's defaults)
+1. **Stopping before the build was right,** and so was adding a cause the brief didn't name.
+2. 🚩 **539's main claim is not accepted yet.** Two readings of the same out (Savant's tracked point and the written one) are 8 to 23 ft apart for a play where both mark where the infielder had the ball. One of them is wrong there. 539 takes it to be the written one; a third reading, which uses neither frame, sides with the written one.
+3. **So: no new gates on tracked directions, and `SWING.steer` is not fitted again,** until a referee test decides. 7b2a's fit stands.
+4. **What stands either way:** the doubles reading (hits are written where an outfielder has them); and the reach by feet from the fielder's own spot (start and ball in one frame), as a shape.
+
+**The third reading: the bat** (`r24arch/written.py`, `out/written.txt`; MLB 2024 to 2026, 83,259 grounders with a bat reading). The bat's direction doesn't know the outcome. At the same written direction, launch, speed and pitch place, outs and hits should come off bats turned the same way if the outs are written where the ball went.
+
+| Outs by | Right-handers: written outs off by (error) | 539 says | Left-handers | 539 says |
+|---|---|---|---|---|
+| Third baseman | +1.2 (.2) | +4.1 | -.4 (.4) | -.1 |
+| Shortstop | -1.2 (.2) | +.9 | -.4 (.5) | -1.8 |
+| Second baseman | **+.6 (.4)** | **+7.2** | +1.0 (.2) | +4.3 |
+| First baseman | -.2 (.4) | +2.8 | -.4 (.2) | +.2 |
+
+- *The test can see it:* with every out moved 4 degrees on purpose it reads 2.2 to 5 more in each row.
+- **Its limit:** it compares written outs with written hits. If hits are written off to the same side (539's own "not sure": on the right side they sit 5 degrees from the tracked ones), it sees nothing. *But those hits are picked up by outfielders, where 539's own referee found the two frames agree.*
+- **A second sign:** right-handers' grounders that get through between first and second are picked up at 21 to 27 degrees. In the tracked frame the first baseman's outs peak right there (24 to 27). In the written frame that is the hole (second baseman 13, first baseman 33).
+- **Against it:** Savant's two positioning pages put the second baseman at 6.4 to 6.6 degrees, where the tracked outs are, not the written ones.
+- *So it is open.* My lean, about 60 to 40: the tracked points are shifted in the infield, more on the right side; the written ones are near the ball.
+
+**The referee test** (the same builder, measuring only, nothing in `js/`; report 540)
+1. **Landmarks in the tracked frame.** A first baseman holding a runner (a runner on first only, fewer than two out) stands at the bag: 45 degrees, 90 ft. Where does Savant's positioning put him? The same for any other fixed point the files hold (the pitcher at 0 degrees, 60 ft; the catcher).
+2. **The same play in both.** If the play-by-play files carry the game and the play, join them: the tracked and the written point of the same out, in feet, by fielder; and which of the two directions the bat tells better (the spread left over, launch, speed and pitch place held).
+3. **Hits that get through:** the tracked point beside where the outfielder picked the same ball up.
+- *If the landmarks sit right and the bat tells tracked directions better:* 539 holds; new gates and the fit come back to the architect.
+- *If the landmarks are off:* the tracked points are corrected by them, and part 4's reach is read again.
+- *If neither decides:* it goes outside, with both tables.
+
+**Doubles by the lines: built now, as 7b2f2** (`07b2f2-doubles-by-lines.md`, report 541; on g). The same ball through by the line is a double in MLB and a single in ours: right-handers to left 83 of 100 (ours 42), left-handers to right 91 and 72.5 (83, 50), right-handers to right 72 (52), left-handers to left 50 (21). Outs aren't in the reading.
+
+**The brief's "15 of 100 by the line"** was my row, taken from 536 without asking how an out is written down. Whichever frame is right, that question should have been in the paper. *It is now a line in every brief that reads a direction: say how each kind of ball's place is recorded.*
+
+**Order now:** **7b2f2, doubles by the lines** · the referee test beside it (540) · 7b2f, the infield's reach, built once the frame is decided · 7b2g, hard contact's second try, after the side turn's answer · the strikeouts' spread, measured · 4c's last try · 4d.
+
+**Seeds:** 7b2f2 judges on 433 to 436; 7b2f, later, on 437 to 440.
+
+**Plan review for 7b2f2** (charter 5.10)
+1. *Earlier reports:* 539 part 5 and `r24-07b2f/out/through.txt`; 537a part 4; 521 (a liner's first bounce on the grass).
+2. *Locked decisions:* BABIP read only (505d); the running game's rules of play aren't changed, only sizes MLB shows.
+3. *One goal:* what a low ball that gets past the infield near a line becomes.
+4. *Gates* have numbers and the base beside them.
+5. *Seeds:* tries on 104 to 107, two at most; judged once on 433 to 436.
+6. *What it may bare:* runs rise a little; triples and outs at second move with it; doubles on flies in the gaps are at MLB's or over, so a cause that reaches them makes those worse.
+7. **A prediction:** our outfielder has the ball too soon by the line, because the ball loses its pace on the grass too early or his way to the corner is too short; the batter's choice is as MLB's. *Hypothesis.* Mended: the four line bands within 10 of MLB; doubles 1.45 to about 1.51; runs up .02 to .03. **Main risk:** it is the batter's choice, which also rules flies in the gaps.
+
+## 540. The referee test: for infielders' outs the tracked frame is right and the written one is off, by a little less than 539 said; for hits it isn't decided (measuring only, Dec 27, 2026; a cloud session on `claude/r24-07b2f`; nothing in `js/`)
+**Verdict**
+1. 🚩 **Outs: tracked. I am about 95 % sure.** The landmarks sit right, the same play shows the shift on 70,732 outs, and the bat tells the tracked direction better in all eight rows.
+2. **539's sizes were a little too big.** Play by play a second baseman's out against right-handers is written **5.9** degrees off (539: 7.2), against left-handers 3.6 (4.3), a third baseman's 3.5 (4.1).
+3. 🚩 **Hits that get through: not decided.** On the right side they are written 1 to 5 degrees farther toward right field than tracked. The bat tells the written direction better in 6 of 8 rows, but for a hit Savant's point is only an estimate.
+4. **For the line this is enough:** its outs are what was misplaced. `SWING.steer` was fitted on outs and hits together, so a refit would need the rule for hits too.
+5. 🚩 **My mistake in 539:** `marks.py` was meant to run the bat test and printed only blanks. I left it out of the report without saying so. It is run here.
+
+**1. Landmarks** (feet, x toward right field; offsets applied; `out/land.txt`)
+| | Tracked | Should be |
+|---|---|---|
+| First baseman, runner on first only, right-; left-handers | 57.1, 66.7; 58.5, 67.4 (41 degrees, 88 to 89 ft) | the bag is 63.6, 63.6; he stands a step off it, inside the line |
+| ... each plate appearance | 85 % at 60, 60 or 60, 70 (10 ft grid) | |
+| Second baseman against right-handers, nobody on | x: 1 % at 0, **45 % at 10**, 36 % at 20 | the shift rule keeps him right of second base (x 0) |
+| Shortstop against left-handers | 4 % at 0, **71 % at -10**, 20 % at -20 | left of it |
+
+- **The largest offset the bag allows is about 5 ft (2 to 4 degrees there), and part of that is his step off it.** I would correct nothing. At second base the shift asked for is 12 ft, and there both middle infielders stand right up to the line the rule draws, on both sides alike.
+- The files hold no pitcher and no catcher.
+- *These are starting points.* The play files' starts and pick-up points share one grid, and outs lie where their fielders start.
+
+**2. The same out in both frames** (`join.py`, `same.py`). The files carry no play number. I joined on season, month, fielder, batter's side, home or away, result and exit speed, and kept only plays alone on their key: 102,804 of 158,866.
+| | Outs | Tracked x, y | Written x, y | Written less tracked, degrees (2026 alone) | Bat's spread left over: tracked; written |
+|---|---|---|---|---|---|
+| Right-handers: third baseman | 13,951 | -65.5, 93.3 | -56.4, 90.6 | **+3.5** (+3.7) | **6.26**; 6.39 |
+| shortstop | 13,661 | -40.7, 133.0 | -37.0, 124.7 | +.6 (+.6) | **5.69**; 5.90 |
+| second baseman | 7,852 | 18.4, 143.9 | 30.8, 133.4 | **+5.9** (+5.7) | **5.49**; 5.67 |
+| first baseman | 2,402 | 53.4, 92.3 | 58.2, 92.3 | +1.8 (+1.7) | **5.56**; 5.66 |
+| Left-handers: third baseman | 2,862 | -46.3, 106.2 | -44.2, 99.5 | -.1 (+.1) | **5.04**; 5.28 |
+| shortstop | 6,105 | -10.8, 143.3 | -13.7, 135.4 | -1.6 (-1.7) | **5.61**; 5.71 |
+| second baseman | 13,333 | 47.2, 132.9 | 52.9, 123.5 | **+3.6** (+3.5) | **5.59**; 5.90 |
+| first baseman | 10,566 | 68.0, 89.8 | 68.3, 90.4 | -.4 (-.4) | **5.67**; 5.80 |
+
+- **The tracked points win though they are rounded to 15 ft.** Over all outs 5.92 and 6.29 (right-handers), 5.66 and 6.09 (left-handers). With both in, the written one adds .02 at most there.
+- **Why `written.py` read +.6 for the second baseman** (`why.py`): (1) 28 of 100 of its hits were infield hits, written the way outs are. With outfielders' hits only, it reads **+2.2**; the third baseman 1.2 to 1.9. (2) It measures outs against hits, and hits there are written 3 to 5 degrees off the tracked ones too, so it can't see that part.
+- *How much the test can say:* on the joined plays my version reads +4.8 (error 1.0) for that row and the architect's +2.6 (.6). Its sign is sure, its size isn't.
+
+**3. Hits an outfielder picks up** (written less tracked, degrees; by tracked place)
+| | -45 | -35 | -25 | -15 | -5 | 5 | 15 | 25 | 35 |
+|---|---|---|---|---|---|---|---|---|---|
+| Right-handers | +2.0 | +2.1 | -.3 | +1.8 | -.1 | +3.7 | +4.9 | +1.4 | +.2 |
+| Left-handers | +1.5 | +.8 | -1.0 | -.2 | +2.3 | +1.4 | +3.0 | +1.8 | -1.2 |
+
+- **Part may be real bend:** at the same place on the right side right-handers' sit about 2 degrees farther out than left-handers', as a ball sliced the other way would. **The rest, 1 to 3 degrees for both, I can't place:** the ball, the estimate or the writing.
+
+**What this means for 539.** Its map stands in shape. The second baseman's spot (6.4 degrees, ours 10) stands: the shift rule's landmark backs the page it comes from. The line's gap of +5 to +10 stands on `direct.py`, which uses no written point of MLB's.
+
+**Decisions** (all Claude's default): the join keeps only plays alone on their key; "a hit that gets through" is one an outfielder picks up; no offset is taken from the landmarks.
+
+**Not sure.** A few joined pairs may be wrong plays; they would blur the table, not shift it. The bat's margins are small, .1 to .3 of about 6 degrees, but they go the same way in eight rows of eight.
+
+**Next, for the architect:** (a) gates for the infield on tracked directions now have their referee; (b) refitting `SWING.steer` needs one more answer, where a hit's direction should be read. If it goes outside, that is the question. Checks: `js/` untouched by this step. Branch: `claude/r24-07b2f`.

@@ -1,0 +1,29 @@
+83259 grounders with a bat reading; hit_location present: False
+
+R-handed batters: degrees of field the outs sit off the hits written in the same place (- toward third base), launch, speed and pitch place held | what 539 says the writing is off by
+   the line        written  -46 to -36: outs  2294, hits  1599 | out term +1.09 bat (error 0.25); a degree of field = 0.38 bat | so written outs are off by  -2.9 (error 0.7) | 539: +4.1
+   third baseman   written  -42 to -27: outs  8332, hits  2817 | out term -0.86 bat (error 0.16); a degree of field = 0.69 bat | so written outs are off by  +1.2 (error 0.2) | 539: +4.1
+   shortstop       written  -24 to -10: outs 11968, hits  2116 | out term +1.07 bat (error 0.16); a degree of field = 0.89 bat | so written outs are off by  -1.2 (error 0.2) | 539: +0.9
+   second baseman  written    2 to  20: outs  4474, hits  1183 | out term -0.29 bat (error 0.20); a degree of field = 0.52 bat | so written outs are off by  +0.6 (error 0.4) | 539: +7.2
+   first baseman   written   26 to  40: outs  1277, hits  1397 | out term +0.14 bat (error 0.25); a degree of field = 0.57 bat | so written outs are off by  -0.2 (error 0.4) | 539: +2.8
+
+L-handed batters: degrees of field the outs sit off the hits written in the same place (- toward third base), launch, speed and pitch place held | what 539 says the writing is off by
+   third baseman   written  -34 to -16: outs  1779, hits  1396 | out term -0.20 bat (error 0.21); a degree of field = -0.50 bat | so written outs are off by  -0.4 (error 0.4) | 539: -0.1
+   shortstop       written  -14 to   2: outs  3541, hits   903 | out term -0.20 bat (error 0.24); a degree of field = -0.50 bat | so written outs are off by  -0.4 (error 0.5) | 539: -1.8
+   second baseman  written   14 to  30: outs 10484, hits  2217 | out term +0.70 bat (error 0.15); a degree of field = -0.72 bat | so written outs are off by  +1.0 (error 0.2) | 539: +4.3
+   first baseman   written   30 to  44: outs  7865, hits  2964 | out term -0.24 bat (error 0.15); a degree of field = -0.62 bat | so written outs are off by  -0.4 (error 0.2) | 539: +0.2
+== a test of the test: every out moved 4 degrees toward first base on purpose
+83259 grounders with a bat reading; hit_location present: False
+
+R-handed batters: degrees of field the outs sit off the hits written in the same place (- toward third base), launch, speed and pitch place held | what 539 says the writing is off by
+   the line        written  -46 to -36: outs   611, hits  1599 | out term -0.22 bat (error 0.41); a degree of field = 0.38 bat | so written outs are off by  +0.6 (error 1.1) | 539: +4.1
+   third baseman   written  -42 to -27: outs  5880, hits  2817 | out term -3.03 bat (error 0.18); a degree of field = 0.69 bat | so written outs are off by  +4.4 (error 0.3) | 539: +4.1
+   shortstop       written  -24 to -10: outs 11838, hits  2116 | out term -2.08 bat (error 0.17); a degree of field = 0.89 bat | so written outs are off by  +2.3 (error 0.2) | 539: +0.9
+   second baseman  written    2 to  20: outs  4130, hits  1183 | out term -1.44 bat (error 0.20); a degree of field = 0.52 bat | so written outs are off by  +2.8 (error 0.4) | 539: +7.2
+   first baseman   written   26 to  40: outs  1748, hits  1397 | out term -2.73 bat (error 0.23); a degree of field = 0.57 bat | so written outs are off by  +4.8 (error 0.4) | 539: +2.8
+
+L-handed batters: degrees of field the outs sit off the hits written in the same place (- toward third base), launch, speed and pitch place held | what 539 says the writing is off by
+   third baseman   written  -34 to -16: outs  1304, hits  1396 | out term +1.93 bat (error 0.23); a degree of field = -0.50 bat | so written outs are off by  +3.9 (error 0.5) | 539: -0.1
+   shortstop       written  -14 to   2: outs  3415, hits   903 | out term +1.42 bat (error 0.24); a degree of field = -0.50 bat | so written outs are off by  +2.9 (error 0.5) | 539: -1.8
+   second baseman  written   14 to  30: outs  8053, hits  2217 | out term +2.83 bat (error 0.16); a degree of field = -0.72 bat | so written outs are off by  +3.9 (error 0.2) | 539: +4.3
+   first baseman   written   30 to  44: outs  9176, hits  2964 | out term +3.07 bat (error 0.14); a degree of field = -0.62 bat | so written outs are off by  +4.9 (error 0.2) | 539: +0.2

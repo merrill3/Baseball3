@@ -1,0 +1,72 @@
+OUTS, the same play: tracked x y | written x y (feet) | written less tracked, degrees: mean (error), middle; 2026 alone
+  R 3B  13951   -65.5   93.3 |  -56.4   90.6 | +3.5 (0.04) +3.0 | +3.7
+  R SS  13661   -40.7  133.0 |  -37.0  124.7 | +0.6 (0.04) +0.5 | +0.6
+  R 2B   7852    18.4  143.9 |   30.8  133.4 | +5.9 (0.07) +5.7 | +5.7
+  R 1B   2402    53.4   92.3 |   58.2   92.3 | +1.8 (0.11) +1.7 | +1.7
+  L 3B   2862   -46.3  106.2 |  -44.2   99.5 | -0.1 (0.09) -0.0 | +0.1
+  L SS   6105   -10.8  143.3 |  -13.7  135.4 | -1.6 (0.06) -1.3 | -1.7
+  L 2B  13333    47.2  132.9 |   52.9  123.5 | +3.6 (0.04) +3.1 | +3.5
+  L 1B  10566    68.0   89.8 |   68.3   90.4 | -0.4 (0.05) -0.0 | -0.4
+outs by tracked place, degrees written less tracked:
+   -45 to -35  R +4.7  L +5.6
+   -35 to -25  R +2.6  L +1.9
+   -25 to -15  R +1.4  L -1.3
+   -15 to  -5  R -1.4  L -2.4
+    -5 to   5  R +4.1  L -1.1
+     5 to  15  R +6.8  L +5.3
+    15 to  25  R +4.9  L +3.4
+    25 to  35  R +1.8  L +1.3
+    35 to  45  R -2.4  L -1.3
+
+HITS an outfielder picks up: written less tracked, degrees (n), by tracked place; R | L
+   -45 to -35  +2.0 (857) | +1.5 (506)
+   -35 to -25  +2.1 (1500) | +0.8 (226)
+   -25 to -15  -0.3 (570) | -1.0 (656)
+   -15 to  -5  +1.8 (1835) | -0.2 (418)
+    -5 to   5  -0.1 (463) | +2.3 (237)
+     5 to  15  +3.7 (371) | +1.4 (1995)
+    15 to  25  +4.9 (1299) | +3.0 (399)
+    25 to  35  +1.4 (329) | +1.8 (1791)
+    35 to  45  +0.2 (249) | -1.2 (634)
+  ... by written place, so that neither reading picks the balls alone
+   -45 to -35  -0.4 (712) | -1.8 (424)
+   -35 to -25  -0.7 (1378) | -2.0 (338)
+   -25 to -15  +2.7 (729) | -2.4 (689)
+   -15 to  -5  +0.1 (956) | +0.9 (290)
+    -5 to   5  +2.9 (1326) | -1.5 (577)
+     5 to  15  +2.8 (212) | +1.3 (1358)
+    15 to  25  +4.5 (779) | +4.2 (499)
+    25 to  35  +6.9 (881) | +2.3 (1749)
+    35 to  45  +4.4 (358) | +3.8 (810)
+
+THE BAT: spread of its direction left over, degrees (fit on half, read on the other): without a direction | tracked | written | written on the 15 ft grid | both
+  outs R all   21892  11.06 | 5.92 | 6.29 | 6.41 | 5.90
+  outs R 3B     7259  6.62 | 6.26 | 6.39 | 6.43 | 6.24
+  outs R SS     8601  6.34 | 5.69 | 5.90 | 5.97 | 5.67
+  outs R 2B     4912  6.13 | 5.49 | 5.67 | 5.70 | 5.48
+  outs R 1B     1120  5.78 | 5.56 | 5.66 | 5.69 | 5.57
+  outs L all   19632  10.51 | 5.66 | 6.09 | 6.20 | 5.65
+  outs L 3B     1502  5.49 | 5.04 | 5.28 | 5.31 | 5.12
+  outs L SS     3907  6.06 | 5.61 | 5.71 | 5.76 | 5.60
+  outs L 2B     8511  6.28 | 5.59 | 5.90 | 5.95 | 5.58
+  outs L 1B     5712  6.01 | 5.67 | 5.80 | 5.86 | 5.65
+  hits R all    6673  11.62 | 5.74 | 5.54 | 5.64 | 5.43
+  hits R 3B     2228  7.10 | 5.94 | 5.68 | 5.82 | 5.68
+  hits R SS     1532  6.78 | 5.90 | 5.57 | 5.63 | 5.63
+  hits R 2B     1613  6.55 | 5.30 | 4.91 | 4.94 | 4.89
+  hits R 1B     1300  6.14 | 5.45 | 5.54 | 5.47 | 5.11
+  hits L all    6134  11.34 | 6.29 | 6.18 | 6.24 | 6.08
+  hits L 3B     1177  8.65 | 8.14 | 7.71 | 7.85 | 7.79
+  hits L SS     1179  6.15 | 5.48 | 4.93 | 5.12 | 5.14
+  hits L 2B     1692  6.17 | 5.07 | 5.03 | 5.06 | 4.89
+  hits L 1B     2086  7.01 | 6.34 | 6.49 | 6.43 | 6.17
+
+THE ARCHITECT'S TEST in each frame: outs off the hits at the same direction, launch, speed, pitch place held (degrees of field; error)
+  R 3B  written +3.7 (0.5) | tracked +1.7 (0.4)
+  R SS  written -1.4 (0.4) | tracked -0.4 (0.3)
+  R 2B  written +4.8 (1.0) | tracked +0.9 (0.5)
+  R 1B  written -0.9 (0.6) | tracked -0.1 (1.0)
+  L 3B  written -0.8 (0.5) | tracked +0.2 (0.6)
+  L SS  written -1.3 (0.7) | tracked +1.8 (0.8)
+  L 2B  written +0.8 (0.4) | tracked +0.0 (0.5)
+  L 1B  written -0.5 (0.3) | tracked -0.8 (0.3)
