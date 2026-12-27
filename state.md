@@ -18773,3 +18773,92 @@ Replayed on 104 and 105 with a reading of my own (`r24arch/dircheck.py`, `out/di
 5. **R2:** one of two tries is used; its failed gates pass to 7b2b, unchanged.
 
 **Order now** (Claude's default): **7b2b, which touched balls stay in front** (`07b2b-fair-foul.md`) · **7b2c**, the collision's mend (521c) and how far the third baseman and shortstop reach (low balls at 2 to 6 degrees) · 4c's last try · 4d. The collision leaves 7b2b so that one step isn't overloaded.
+
+## 535. Step 7b2b: as many touched balls go foul as in MLB, and nearly the same ones (fouls 50.8 %, chops and pop-ups stay fair, strikeouts and walks right); runs and homers are now a little too low, and both that and the one curve that got worse point at 7b2c (Dec 27, 2026; a cloud session on `claude/r24-07b2b`; levers, off by default)
+**Verdict**
+1. **The goal is met on the judged seasons.** Fouls 50.8 % (MLB 50.8; the base 48.5). Fair balls below -25 degrees 4.1 per 100 touched (MLB 4.2 to 4.3), above 50 5.1 (5.0 to 5.1). Fair launch in the wrong place 4.8 to **2.6 %** (gate 3). Strikeouts 22.2 and walks 8.2 are back, as 534's probe said.
+2. 🚩 **Runs (4.25) and homers (1.05) fail on the low side.** Over all eight seasons 4.31 and 1.084; today's game reads 4.39 and 1.096 on the same seeds. *The judged seeds run low for everyone: today's homers fail there too (1.075).*
+3. 🚩 **Exit speed got worse, 1.9 to 3.5 %** (gate: no more than .3 worse). *Which* balls stay in front is right; the steep ones leave the bat too softly. That is the collision, 7b2c's.
+4. **534a's hope half held:** the four rows that failed high no longer do, but runs and homers overshot. Told before the build.
+5. *I would take arm e as the base for 7b2c, still off.* One try used of two; I didn't use the second, because no rule for which balls stay fair can mend how fast they leave.
+
+**1. The judged seasons (393 to 396, once), beside the base and today's game**
+| Measure | MLB | Today | Base (c) | **Arm e** | Passes at | |
+|---|---|---|---|---|---|---|
+| Fouls a ball touched, % | 50.8 | 50.7 | 48.5 | **50.8** | 50 to 51.5 | pass |
+| Fair below -25; 50 up (of 100) | 4.3; 5.0 | 3.4; 4.2 | 3.7; 3.9 | **4.1; 5.1** | 3.9 to 4.7; 4.7 to 5.4 | pass |
+| Fouls below -25; 50 up | 6.6; 11.5 (+6.1) | 9.3; 18.8 | 9.0; 19.2 | **7.8; 11.2** | 6 to 9; 11 to 17 | pass |
+| Fair launch in the wrong place, % | .7 | 4.9 | 4.8 | **2.6** | 3 or less | pass |
+| Runs | 4.45 | 4.35 | 4.63 | **4.25** | 4.35 to 4.54 | **fail** |
+| Homers | 1.144 | 1.075 | 1.162 | **1.053** | 1.104 to 1.185 | **fail** |
+| Strikeouts; walks, % | 22.3; 8.2 | 22.3; 8.2 | 21.2; 7.9 | **22.2; 8.2** | 21.8 to 22.9; 7.9 to 8.6 | pass |
+| Misses a swing, % | 25.3 | 25.05 | 25.04 | **24.89** | within .3 of the base | pass |
+| ... by type | | | | cutters -.4; sweepers, splitters -.3; curves -.2 | within .3 | **fail, just** (all eight: cutters -.3, curves -.5, splitters -.3) |
+| Grounders by direction, % | .9 | 10.1 | 4.3 | **4.4** | 5 or less | pass |
+| Exit speed; bat speed, % | 2.4; 3.9 | 1.9; 2.4 | 1.6; 2.1 | **3.5; 2.3** | today + .3 | **fail**; pass |
+| `whole.py`, typical curve | 1 | 1.7 | 1.7 | **1.6** (over 4x: 4 curves, today 10) | 1.6 or less | pass |
+| `hitspread.py` (eight seasons): homers | 1.17 ± .05 | 1.23 | 1.30 | **1.19 ± .02** | no farther by more than the error | pass |
+| ... strikeouts | 5.57 ± .15 | 5.37 | 5.06 | **5.20 ± .10** | the same | **fail, just** (.17 farther) |
+| ... wOBA; on contact | 2.37; 4.27 | 2.53; 4.49 | 2.61; 4.62 | **2.37; 4.17** | the same | pass |
+
+*On the misses:* no lever touches a swing before the ball is met, and the wiring runs moved by .03. What moves is which counts and hitters come up, and chance; by type I can't split the two.
+
+**2. What was learned on paper** (`r24-07b2b/plan.md`; MLB 2024 and 2025 to fit, 2026 to read)
+- 🚩 **Most of the old 16 to 24 % was how a glanced ball is *read*.** The bat hangs about 32 degrees below level, so a ball sent up and back off it rolls to the side and leaves lower, at the collision's own speed. That gives MLB's soft fouls at 10 to 50 degrees. With it even today's cut reads 12.8 on 2026, the rule 11.8. Stop line 14.
+- **Launch alone misleads:** fitted on it only, a rule scores 7.7 by calling nearly square balls foul, at 90 mph and up. So speed went into every fit.
+- **The brief's three guesses:** spread by type, by how early, and fat tails each bring .1 or nothing. *Why:* 520l measured launch less climb; in inches off center all types but four-seamers are equally wide. The cut does follow the line bat and ball close on (.9 on MLB's swings), but on our balls it brings nothing, so it's out.
+- 🚩 **The missing part was ours: our bats meet the ball too much alike.** The middles agree by type to about .1 inch or two, but MLB's spread is 1.38 in, ours 1.26.
+- **No-angle fouls:** the rule holds with them left out and with them at the ends. Put where they hurt most it reads 18 to 19, but there MLB's own two years against the third read 13, so nothing could hold.
+
+**3. What was built** (all off; `arms/e.json`)
+| Lever | What it is | Alone it brings (seed 201) |
+|---|---|---|
+| `SWING.hit.broad` [1.138, .137] | the place off center spreads 14 % more, its middle .14 in farther under | fouls 48.6 to 50.3 |
+| `SWING.hit.keep` [-.03, 1.469, 2.675, 1.61, 1.835] | the cut; the last two are new, topped balls' own | pop-ups 3.9 to 4.9, launch 4.9 to 3.3 % |
+| `SWING.hit.graze` 15 | how a glanced ball is read; no play hangs on it | fouls above 50: 18.9 to 10.8 |
+
+(*Alone* `keep` was read with one cut, [1.508, 2.732].)
+
+**4. 🚩 Where runs and homers go** (`value.py`, eight seasons; value is per 1,000 fair balls, MLB 360)
+| | From the balls we hit | From the field | Homers per 100 fair balls (MLB 4.45) |
+|---|---|---|---|
+| Today | 0 | -7 | 4.25 |
+| Base | +8 | -7 | 4.49 |
+| **Arm e** | **-5** | **-8** | 4.21: -.21 the balls, -.02 the field |
+
+- **The balls:** at 15 to 40 degrees we hit 1.1 of 100 too few at 98 mph and up. That is nearly all of the missing homers. *The base hid it by having too many flies of every speed.*
+- **The field:** -8.3 points on balls between -20 and 10 degrees, the third baseman's and shortstop's reach among them (534).
+- Double plays are lower still (.56, MLB .73 to .75), which *adds* runs. So when they are mended, runs fall again.
+
+**5. 🚩 Exit speed** (`evwhy.py`): with MLB's speeds at each launch, e would be .1 % wrong. Chops leave at 64 mph (MLB 71) and pop-ups at 79 (82) (104 to 107). Today's 1.9 is two faults that cancel: with MLB's share of each launch it would read 3.0. *7b2c should find a smaller loss on steep mishits, and more at 98 mph up.*
+
+**6. Read, not mended**
+- **Hits per 100 by launch** (-10, -3, 0, 2, 4, 6, 8): 20.4, 34.1, 38.0, 40.5, 44.9, 53.8, 73.2 (MLB 22.6, 31.4, 38.5, 42.4, 48.4, 52.2, 69.8), as the base. On balls in play 28.2 (28.9): ground 26.6 (26.6), line 63.5 (62.6), fly 11.8 (12.9), pop-ups .6 (1.5). Doubles 1.40 (1.58; today 1.51), triples .112 (.137).
+- **Fouls by type** (eight seasons) come closer everywhere but four-seamers (57.7, MLB 57.0; base 57.4) and curves (49.6, MLB 48.7; base 47.8). With two strikes 51.3 (51.3).
+- 🚩 **Hitters differ even less in fouls a ball touched:** true spread 1.80 points, base 2.19, today 2.06, MLB 3.50 (528a's gap, wider). Probably why strikeouts' spread stays short of today's (*hypothesis*).
+- **4c's reading:** opposite hand less same is 0 to .1 in every row, as today: these levers know nothing of the hand. Chops are 7.8, MLB 6.6, so 4c's last try has less of them to lose.
+- **Fouls' launch and speed together** 32 to 27 % in the wrong place. Still off: too few at 10 to 25 degrees and 75 to 80 mph, too many hard ones at 25 to 50 (17.9 of 100, MLB 13.3 and part of the 6.1).
+
+**Told and got** (told before 104 to 107; got there): fouls 50.8, 51.0; chops and pop-ups 4.0 and 5.2, 4.0 and 5.1; launch 2.4, 2.7; runs 4.32 (told to fail), 4.37; homers 1.11, 1.114; strikeouts 22.6, 22.6; walks 8.2, 8.35; grounders 4.2, 4.2. **Not told: exit speed.** On paper I had seen chops come out too soft and didn't write it down as a row at risk.
+
+**Decisions** (all Claude's default)
+- 🚩 **Arm e was judged though exit speed had failed on 104 to 107.** The cause was shown and is 7b2c's.
+- 🚩 **No second try,** and no tuning toward runs or homers.
+- **`graze` is a reading, not a play:** squared-up and foul speeds in the logs change with it.
+- **A cut of its own for topped balls** went in on our balls' evidence (chops 3.8 to 4.0, launch 2.8 to 2.3 told), not on MLB's swings, where one cut does as well.
+
+**Not sure.** The cut's slope is gentler than MLB's swings ask for (2.7 and 1.8; about 4.6), so some nearly square balls go foul. It may stand in for the balls our direction rule keeps inside the lines (21 of 100 go past, MLB as read 25). Hitters under 100 balls touched read a little worse on paper (14.1, regulars 11.4).
+
+**Checks.** Levers off: `test.js` 370 passed, `gametest.js 1000 7` passed, **checksum `7aa3cff8`**, boot check and `seasontest.js` passed. Levers on (e): `gametest.js 1000 7` passed (checksum `a5d62d36`); **7 of 370 tests fail**, none loosened (c failed 6, some of them others):
+- *The flight the joint build measured* (`ball`): by design, `BALL.low` (534).
+- *Where the bat meets the ball* (`pitch`) wants the old spread, 1.15; it is 1.21 now. By design, `broad` alone does it.
+- *A foul back has an exit speed* (`pitch`) wants no random number drawn for a foul. `graze` draws one, by design. *At a port, draw it from a stream of its own, or always.*
+- *The when error* (`pitch`): the same misses to 1e-9; the 7b2a rule's extra draw does it (534), and `graze`'s is of the same kind.
+- *Starters deeper in games* (`manager`): a fourth time through is 7.1 % (limit 7, MLB 4.5); c had 8.2.
+- *A bullpen running low* (`manager`): tired arms called 79 times, the test wants more than 80. Not traced.
+- *A double play is worded* (`boxtext`): a few seeded plays; fails with `broad` alone, and with c. Not traced.
+- Each lever alone on `pitch` and `boxtext`: `keep` alone also fails *the where error* ("chasing a low ball misses more"), `graze` alone *misses by strikes*. Both ask about misses, which these levers don't touch, so shifted draws are likely; not shown. The other files were run in full only with `broad` alone (those two failures and no more) and with all of e.
+
+**How to test it:** `node tools/gametest.js 1000 7` shows the game unchanged. With levers: `LEVERS="$(cat tools/lib/audit/r24-07b2b/arms/e.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7`. Readings: `sh tools/lib/audit/r24-07b2b/judge.sh TAG "SEEDS" now c e`.
+
+**Next:** the architect's word on arm e, then 7b2c: the collision (steep mishits too soft, too few balls at 98 mph up at 15 to 40 degrees) and the third baseman's and shortstop's reach. For a new session: "You are a coding session for Diamond Dash, milestone R, step 7b2c: the collision's mend and the left side's reach. Read `state.md` 535 (parts 4 and 5), 534, 521c. Size it with `tools/lib/audit/r24-07b2b/arms/e.json` on; then read runs, homers and exit speed again." `docs/plan.md` and the map are left for the architect's merge, as in earlier steps.
