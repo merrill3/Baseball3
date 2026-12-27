@@ -409,7 +409,8 @@
     const H = T().SWING.hit, c = Math.cos(tilt), n = Math.sin(tilt);
     const bx = -vb * Math.cos(down * RAD), bz = -vb * Math.sin(down * RAD), ax = va * Math.cos(up * RAD), az = va * Math.sin(up * RAD);
     const bn = bx * c + bz * n, bt = -bx * n + bz * c, an = ax * c + az * n, at = -ax * n + az * c, w = Math.max(0, an - bn);
-    const out = (1 + H.q + H.qs * (160 - w)) * w, grip = H.grip * (at - bt - spin), slip = clamp(grip, -H.fric * out, H.fric * out);
+    // whole (7b2c, null: off; state.md 536): the bounce softens with the whole speed they close at, not only its part along the line of centers.
+    const out = (1 + H.q + H.qs * (160 - (H.whole ? Math.hypot(ax - bx, az - bz) : w))) * w, grip = H.grip * (at - bt - spin), slip = clamp(grip, -H.fric * out, H.fric * out);
     const vn = bn + out, vt = bt + slip, ox = vn * c - vt * n, oz = vn * n + vt * c;
     return { la: Math.atan2(oz, ox) / RAD, ev: Math.hypot(ox, oz) };
   }
@@ -550,7 +551,10 @@
     // squares it up (sq), as for the other mishits.
     const lossBar = Math.min(0.9, sq * (A.hand.size * Math.pow(Math.max(0, A.hand.from - spot) / 10, A.hand.pow) + A.lose * end));
     // nEv: the exit speed's own noise.
-    const evOf = (nEv) => top * (1 - lossOff) * (1 - lossBar) + nEv;
+    // slip (7b2c, null: off; state.md 536): a topped ball slips off the bat, and how much varies from swing to swing: it keeps e^(-size x
+    // inches^pow x a draw), the draw a gamma of shape 2 around 1. It takes edge.over's place, whose loss was the same every time. Drawn below.
+    let slip = 1;
+    const evOf = (nEv) => top * (1 - lossOff) * (1 - lossBar) * slip + nEv;
     // A foul back or away (Session 33, step 2.1d item 1: squared-up % counted as Savant counts it, per bat contact with fouls)
     // gets its exit speed too, without the noise, and since 4b24 (520) its launch angle, as Savant's have: one that goes on backward
     // has its angle turned over. It has no direction. Kept apart from contact (out.ev, out.la), as it never goes to B3.ball. One that leaves backward is always one.
@@ -563,6 +567,7 @@
       out.la = Math.round(clamp(H.graze ? Math.asin(clamp(Math.sin(met.la * RAD) * roll, -1, 1)) / RAD : met.la > 90 ? 180 - met.la : met.la < -90 ? -180 - met.la : met.la, -89, 89) * 10) / 10;
       return out;
     }
+    if (H.slip && x < 0) slip = Math.exp(sq * H.slip[0] * Math.pow(-x * H.R, H.slip[1]) * Math.log((1 - r.next()) * (1 - r.next())) / 2);
     const ev = evOf(r.normal(0, S.evSd));
     const la = clamp(met.la, -89, 89), lift = met.la - climb; // lift: the launch the bat's path didn't give
     // The direction (R2.4 steps 4b15d and 4b15e, SWING.dir), degrees toward the pull side: where the bat points (farther around the farther

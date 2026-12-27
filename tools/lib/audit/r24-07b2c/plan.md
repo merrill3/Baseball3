@@ -35,7 +35,7 @@
 | **... and `qs` by the whole** | -2 -2 -1 +1 +1 +1 | 1 | 9.6; 1.40 | 12 |
 | ... and grip .35 too | -1 -1 0 +2 +1 +1 | 1 | 9.3; 1.31 | 13, *but launch 3.05 wrong (base 2.17)* |
 
-(Rows from `slip apart` on were first fitted with MLB's launch in whole degrees read as they stand; ours has decimals. It is spread over its degree since; the picks were fitted again.)
+(The eight rows above "Topped balls slip", but for the base's, read MLB's launch in whole degrees as it stands, where ours has decimals. From there on it is spread over its degree. It moves a row by a mph at most.)
 
 1. 🚩 **The brief's 6.9 and 1.71 is the bare collision; the played base reads 9.9 and 1.46** (`top.py`). `edge.over` holds the top up: without it our fair balls read 6.8 and 1.74. So the term that softens chops also hid 521c's fault, and taking it out alone would have shown it. *The gate is read here on played balls.*
 2. 🚩 **The brief's two mends go the wrong way on their own.** MLB's best 2 to 5 % keep as much as our bare collision gives, or more: .87 to .91 at 50 degrees off the line, today's .87, both mends' .81 (`share.py`). Once the slip is in, `qs` by the whole lowers the slope and moves no launch: in. Grip moves launch: out. The climb isn't needed: out.
@@ -65,3 +65,16 @@
 | `hitspread.py` | homers 1.30 (MLB 1.17, today 1.23) | **at risk** |
 | ... strikeouts 5.20; wOBA 2.5; on contact 4.5 | 535's miss; yes; yes | |
 | Misses a swing | as the base | yes |
+
+# Part 2: the levers, each read alone (201; f on both. Wiring runs, never judged on)
+`SWING.hit.whole` and `SWING.hit.slip` (with `off`, `edge.lose`, `edge.over`, `top` at their new sizes). Off by default, `gametest.js 1000 7` still `7aa3cff8`. Both start after the ball is touched and sorted into fair and glanced.
+| | Speed wrong | Quantiles out | Below -40, less MLB | 98 up at 15 to 40 | Top; a degree | Not fair | Glanced; place, middle and spread | Misses | Fair launch wrong |
+|---|---|---|---|---|---|---|---|---|---|
+| Base e | 3.6 | 15 | -2 -7 -10 -12 -15 -12 | 10.55 | 9.9; 1.45 | 50.7 | 37.5; .528, 1.287 | 25.35 | 2.6 |
+| + whole (a probe: no sizes refitted) | 5.6 | 25 | -2 -8 -11 -14 -17 -14 | 9.52 | 9.4; 1.36 | 51.0 | 37.9; .522, 1.289 | 25.55 | 2.6 |
+| + slip (its own fit) | 1.1 | 1 | -3 -2 -1 +1 +2 +2 | 11.54 | 10.0; 1.49 | 51.3 | 37.7; .528, 1.287 | 25.42 | 2.3 |
+| **f, both** | 1.3 | 1 | -3 -2 -1 +1 +1 +1 | 11.49 | 9.9; 1.37 | 51.1 | 37.6; .523, 1.288 | 25.39 | 2.4 |
+
+1. The game plays what the paper told, row by row. Runs 4.30 to 4.5, homers 1.077 to 1.18 on 201 and 202.
+2. **The one quantile told to miss, misses** (-40 to -25, the slowest 5 %: +6). A plain exponential in place of the shape 2 gives +4 there and -5 below -40: the same miss in another row (`out/shape.txt`). MLB's swings like shape 2 better (91, 121 on 2026), so it stays.
+3. The told numbers above stand for try 1 (f as built).

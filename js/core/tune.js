@@ -846,6 +846,9 @@
       // 7b2b's levers, off (state.md 535). keep may hold two more, a cut of its own for topped balls. broad: [x the bell's spread, inches farther
       // under]; graze: how a glanced ball's launch and speed are read off the tilted bat, degrees its roll varies.
       broad: null, graze: null,
+      // 7b2c's levers, off (state.md 536). whole: true, the bounce softens with the whole closing speed; slip: [size, pow], a topped ball loses a
+      // varying share more, growing with the inches (with edge.over at 0, whose place it takes).
+      whole: null, slip: null,
       // Contact draws in the edge (4b24, 520): past `from` inches off center the way to the rim is squeezed by (the hitter's own Contact
       // spread / `mid` x the 50s')^pow, so what a better contact hitter saves goes in play and not foul; the middle is left alone.
       draw: { from: 1.0, pow: 1.9, mid: 1.055 },
