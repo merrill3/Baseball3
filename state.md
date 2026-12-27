@@ -19825,3 +19825,120 @@ No new random numbers.
 5. *Seeds:* tries on 104 to 107, two at most; judged once on 437 to 440.
 6. *What it may bare:* more low balls through means more hits and runs, and fewer grounders fielded, so double plays (.57, MLB .75) fall further; hits at 6 and 8 degrees are already over.
 7. **A prediction:** the second baseman's spot and a reach that is narrower far out and surer close by open the holes: every step of "gets through" within 6; through of 1,000 from 185 and 177 to about 190 and 193; hits at 2 to 4 degrees up 2 to 3 points; runs up .03 to .05. **Main risk:** the pitcher's 24 too many need a cause of their own (how fast a pitcher gets a glove on a ball hit back), and without it the middle stays too closed.
+
+## 543. Step 7b2f: the infield's reach. The holes open to MLB's size (195 and 197 of 1,000 low balls get through; MLB 192 and 196) and the pitcher stops taking other fielders' balls, but the step doesn't pass whole: right-handers' balls up the middle, first base and the shortstop's outs still miss, and hits rise more than MLB's (Dec 27, 2026; a cloud session on `claude/r24-07b2f-reach`; levers, off by default)
+**Verdict**
+1. **The cause is found on MLB's own plays, and mended.** With each second more, our corner infielders covered about 35 ft more to the side, MLB's about 23. So ours were nearly right on quick balls and far too wide on slower ones: with 1.4 seconds our third baseman covered 33 and 41 ft (toward third, toward first), MLB's 25 and 28.
+2. 🚩 **It doesn't pass whole.** Of the nine gates three pass and six fail. The base fails five of those six (the sixth, runners on, is measured against the base itself), and the through totals too.
+3. 🚩 **Hits go past MLB's.** 28.8 of 100 low balls (base 26.5, MLB 26.6), so runs go from 4.45 to 4.61 (MLB 4.45). *I didn't tune it away.* Two faults the closed holes had paid for are now bare: our low balls are hit too hard (7b2g's), and infielders are slow to turn soft balls into outs (part 5).
+4. **I would take `arms/r2.json` as the base.** It is nearer MLB in who has the ball, how many get through, and reach (cells more than 8 off: 23 of 88, the base 33), and nothing that must hold still moved. *The price is runs until the ball is mended.*
+5. Both tries used, judged once.
+6. 🚩 **I mended a flaw of mine after the judging.** In 1.6 of 100 plays a corner infielder had the ball about .1 s before his legs got there (it was drawn up to 6 ft from him). The game's script test caught it. On MLB's balls the mend moves no step by more than 1 and no hit row by more than .1 (`out/toss-fix.txt`). *The judged seasons were played with the code of commit `926a4506`; I didn't play them again, because the brief says once.* Your replay will be the first seasons on the mended code.
+
+**1. The judged seasons (437 to 440, once), beside the base and today's game**
+| Measure | MLB | Today | Base (i) | **Arm r2** | Passes at | |
+|---|---|---|---|---|---|---|
+| Gets through, each 6 degree step, **MLB's balls through our field**: steps past 6 (worst), right; left | 0 | not tossed | 5 (18); 5 (15) | **4 (14); 3 (11)** | 0 | **fail** |
+| ... on the judged seasons: steps past 8 (worst) | 0 | 3 (19); 3 (12) | 4 (19); 3 (18) | **3 (15); 2 (14)** | 0 | **fail** |
+| Gets through of 1,000, right; left | 192; 196 | 187; 181 | 184; 180 | **195; 197** | within 5 | pass |
+| Has them, P; outs of 1,000 by 1B 2B 3B SS | 68; 114 190 167 200 | 106; 132 158 172 168 | 93; 134 160 168 175 | **75; 127 175 155 180** | within 12 | P and 3B (just) pass; **1B by 1, 2B by 3, SS by 8 fail** |
+| Reach by feet, cells past 8 of 11: 3B, SS, 2B, 1B at 90 to 98 mph | 0 | | 7 3 2 5 | **5 4 2 7** | 0 | **fail** |
+| ... at 98 up | 0 | | 5 2 3 6 | **0 0 0 5** | 0 | three pass; **1B fails** |
+| Hits of 100 low balls, launch -25 -10 -3 0 2 4 6 8 | 12.1 22.1 30.8 37.8 42.5 48.3 52.4 70.5 | 10.3 22.3 34.9 34.6 38.7 44.9 54.5 74.3 | 10.1 19.7 32.1 36.4 39.7 44.6 52.9 73.4 | **11.6 21.7 34.8 39.8 42.6 47.8 53.3 71.1** | within 2.5 | seven pass (base: five); **-3 fails** (4.0 over) |
+| Runners on: steps farther out than the base's by more than 2 | | | | **right 4 (worst 16); left 4 (worst 2)** | 0 | **fail** |
+| Low balls in the wrong place, right; left | 1.2; 1.5 | 5.3; 5.5 | 3.9; 3.6 | **4.1; 3.5** | the base, within the error | pass |
+| Balls above 10 degrees by direction | .6 | 2.5 | 2.6 | **2.3** | same | pass |
+| Fouls; strikeouts; walks, % | 50.8; 22.4; 8.2 | 50.9; 22.6; 8.3 | 51.4; 22.9; 8.4 | **51.5; 22.9; 8.4** | same | pass |
+| Exit speed, wrong place; homers a team-game | 2.4; 1.144 | 1.9; 1.119 | 1.2; 1.175 | **1.3; 1.183** | same | pass |
+| `whole.py`, typical curve; `hitspread.py` strikeouts, homers | 1; 5.57, 1.17 | 1.7; 5.17, 1.32 | 1.4; 5.16, 1.29 | **1.4; 5.03, 1.24** | 1.5; no worse | pass (strikeouts .13 lower: chance, I think) |
+| *Read:* hits of 100 low balls; infield hits, errors of 1,000 | 26.6; 71; 17.2 | 26.9; 84; 17.0 | 26.5; 83; 18.0 | **28.8; 92; 17.2** | | |
+| *Read:* double plays; doubles; runs | .75; 1.58; 4.45 | .60; 1.58; 4.47 | .57; 1.49; 4.45 | **.56; 1.53; 4.61** | | |
+
+**Gets through, of 100 going there, less MLB** (steps of 6 degrees from the left field line; judged seasons)
+| From | -48 | -42 | -36 | -30 | -24 | -18 | -12 | -6 | 0 | 6 | 12 | 18 | 24 | 30 | 36 | 42 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Right-handers:** MLB | 27 | 9 | 12 | 22 | 11 | 6 | 22 | 40 | 18 | 5 | 14 | 42 | 50 | 38 | 44 | 66 |
+| Base | -8 | 0 | +1 | -5 | -4 | +3 | +8 | -2 | +6 | +4 | -2 | -8 | -19 | -11 | -5 | -14 |
+| **Arm r2** | -6 | +2 | +3 | -2 | -4 | +3 | +8 | -7 | -6 | +2 | **+13** | +5 | **-15** | -7 | -3 | **-15** |
+| **Left-handers:** MLB | 75 | 58 | 30 | 25 | 38 | 24 | 11 | 9 | 26 | 31 | 14 | 6 | 18 | 28 | 13 | 21 |
+| Base | -17 | -18 | -1 | -4 | -11 | +4 | 0 | +1 | -2 | +2 | +1 | +1 | 0 | -9 | -1 | -3 |
+| **Arm r2** | -16 | **-14** | +2 | -4 | **-9** | +7 | 0 | 0 | 0 | +3 | +2 | 0 | +2 | -6 | +1 | 0 |
+
+*On MLB's balls* (the cleaner test, `out/toss.txt`): right -6 +3 +2 -3 -4 +1 +3 -10 -8 +1 +8 -4 -14 -5 -5 -12; left -29 -11 -5 -6 -7 +2 -1 -2 -3 -1 -2 -1 -1 -6 +3 -3. The -29 is a step with few balls. On 2026, unseen: 3 and 2 steps past 6, worst 14 and 11.
+
+**2. Paper** (MLB 2024 and 2025: 101,000 low balls sent through our field; 102,800 of Savant's infield plays joined to their launch)
+- **Why our reach is flat.** (a) A foot sideways costs our infielder no more than a foot straight in. (b) What he loses near him goes by the ball's speed. MLB's goes by *time*: at one time the speed hardly matters.
+
+| Gets past an infielder within 5 ft, of 100, with | .95 s | 1.05 | 1.15 | 1.25 | 1.35 | 1.45 | 1.6 |
+|---|---|---|---|---|---|---|---|
+| MLB, corners | 27 | 15 | 14 | 7 | 4 | 3 | 3 |
+| MLB, middle | | 16 | 10 | 8 | 6 | 2 | 2 |
+| Ours (base), middle | | 31 | 18 | 13 | 10 | 9 | 8 |
+
+| Feet covered (half get by), toward third, toward first | .8 s | .97 | 1.12 | 1.27 | 1.42 |
+|---|---|---|---|---|---|
+| Third base, MLB | 14, 9 | 16, 11 | 19, 15 | 21, 20 | 25, 28 |
+| ... base | 17, 13 | 21, 18 | 23, 23 | 30, 30 | 33, 41 |
+| First base, MLB | 8, 15 | 11, 19 | 13, 20 | 18, 23 | 21, 30 |
+| ... base | 11, 20 | 15, 19 | 20, 23 | 30, 28 | 35, 39 |
+
+- **The middle two** cover about MLB's ground already (3 to 5 ft too much at long times).
+- **The second baseman's spot** against right-handers was 10 degrees off second; MLB's positioning page says 6.5. It was the only infield spot that differed. Moved, ours start where MLB's do (6.3, spread 3.6; Savant's own plays 7.0, 3.5).
+- **The pitcher** has 98 of 1,000 of MLB's balls; MLB's has 69. All of the extra is at 50 to 80 mph and to his side (50 mph, 8 to 15 ft: ours 77 to 80 of 100, MLB's 35 to 50). From 80 mph up he is right. *The same lever mends him:* he needs no mechanism of his own.
+- **Tried and dropped as causes:** how deep the infielders play, the ball's clock at 70 mph up, balls going back, Savant's choice of whom to charge.
+
+**What each mend does alone** (MLB's balls through our field; hits of 100, MLB 26.4)
+| | Hits | Through, right; left (191; 197) | Infield hits (71) | Pitcher's outs (58) |
+|---|---|---|---|---|
+| Base | 24.7 | 166; 162 | 82 | 86 |
+| The second baseman's spot | -.6 | 159; 162 | 81 | 86 |
+| Losses by time | -2.7 | 160; 156 | 62 | 84 |
+| Ground sideways, infielders | +3.7 | 187; 183 | 99 | 86 |
+| Ground sideways, pitcher | +1.6 | 166; 162 | 99 | 60 |
+| **All** | **+2.3** | **175; 178** | **94** | **58** |
+
+*So they cancel, as the brief said.* The spot and the losses alone make things worse; the pitcher's mend alone turns his balls into infield hits.
+
+**3. What was built** (in `js/`, levers, off: `null`)
+| Lever | Arm r2 | What it does |
+|---|---|---|
+| `BALL.quick` | .22 at one second, falling e^(-4.9) a second, .17 at most; 66 of 100 of those get by | What an infielder loses of balls he gets to, by the seconds he had. Replaces `hot`. |
+| `BALL.after` | first and third: -.1 s, 1.7; second and short: 0, 1.2; pitcher .05, 5 | Whether he gets to a grounder: seconds later (or sooner) off the mark, and how many feet a foot sideways counts as. |
+| `BALL.spots`, second baseman, right-handers | 6.5, 6.5, 6.3 degrees | An old lever, set to MLB's page. |
+
+- **`after` says whether he has the ball, not when.** My first build made him late as well, and infield hits went from 82 to 120. On MLB's plays an infielder who gets to a wide ball throws the runner out as often as ours do, so those he has, he has on time.
+- **The fit** (`fit43.py`) looks at who had the ball by position, seconds and feet, and at the pitcher's share. *It never sees hits, runs or a gate's total.* On its own score (less is better) try 1 reads 1,264, try 2 1,163.
+
+**4. Told and got** (`plan.md`; told before each season)
+| Row | Told, try 1 | Got | Told, try 2 | Got, 104 to 107 | Judged | |
+|---|---|---|---|---|---|---|
+| Through of 1,000, right; left | 199; 199 | 201; 200 | 194; 196 | 194; 192 | 195; 197 | right |
+| Steps past 8, right; left | 4; 1 | 3; 1 | 4 to 5; 1 to 2 | 3; 2 | 3; 2 | right |
+| Outs by P 1B 2B 3B SS (MLB 58 106 192 159 198 on this reader) | 53 123 172 149 177 | 56 124 172 148 174 | 52 126 173 149 178 | 58 127 171 152 177 | 58 125 172 150 176 | right; P told low |
+| Hits of 100 low balls | 29.2 | 29.4 | 28.8 | 28.3 | 28.8 | right |
+| Infield hits of 1,000 | 93 | 93 | 93 | 90 | 92 | right |
+| Runs | 4.60 to 4.65 | not read | 4.55 to 4.60 | not read | **4.61** | *just past what I told* |
+
+- **Your prediction (542a point 7):** through 190 and 193, got 195 and 197. Hits at 2 to 4 degrees up 2 to 3, got 2.9 and 3.2. Every step within 6: **no**. Runs up .03 to .05: **no, .16**.
+- **Why a second try:** on try 1 first base lost too many balls near him (within 7 ft at 98 to 104 mph: out 61 of 100, MLB 73, base 70). MLB's corners aren't short at the first step, only later. Try 2 gave them that.
+
+**5. Faults bared**
+- 🚩 **The ball, not the field, lets the last ones through.** The same field stops more of MLB's balls than of ours: r2 lets 175 and 178 of MLB's by, 195 and 197 of our own. We have too many low balls at 105 mph up, and right-handers too many hard ones up the middle. **So the pass on the totals rests partly on 7b2g's fault.** *When 7b2g mends the ball, about 15 to 20 of 1,000 will close again, and hits will fall by about as much.*
+- 🚩 **Our infielders are slow to turn soft balls into outs.** From 60 to 70 mph, 18 of 100 balls the infield has are hits in the base, 10 in MLB. The pitcher's surplus was hiding it. *One suspect, not shown:* our soft grounders die early. At 50 to 60 mph and -15 to -30 degrees ours roll 70 ft; MLB's infielders have such balls at 111 ft. `BALL.rollDecel` (17) was fitted in 508 to doubles, before 521 gave the outfield grass its own number. At 10 the holes open to 184 and 187 on MLB's balls and the pitcher falls to 50, **but infield hits stay at 94**, so it isn't the whole answer. *It is the ball, so I left it alone* (`out/roll.txt`, `out/roll10.txt`).
+- 🚩 **The puzzle: right-handers' balls near second base.** With the second baseman where MLB's stands, too few get by from -6 to 6 degrees (-10 and -8 on MLB's balls) and too many at 12 to 18 (+8). With him at the old spot it's the other way round (-4, +3; -5). *His spot and its spread both match MLB's.* What doesn't: ours still gets 10 of 100 too many at 15 to 25 ft toward second. **MLB's second baseman and first baseman go farther toward first, its shortstop toward third: each goes better away from second base.** I can't say why, so I built nothing for it. It is also nearly the whole of the runners-on failure (+17 at 12 to 18).
+- **First base** still reaches 15 to 20 of 100 too many far toward second, and 8 to 11 too few near him. He may be breaking for the bag. *Not shown.*
+- **Double plays** didn't move (.56; MLB .75).
+
+**6. Decisions** (all Claude's default)
+- 🚩 **I judged r2 though I had told it would fail,** to have clean numbers for the ruling.
+- 🚩 **The pitcher's 5 is a fitted size,** and the fit pins it badly (2.5 to 6). I took the end that matches his own table. It says he hardly fields a ball to his side.
+- **The second baseman's spot stays in,** though the holes read no better with it (`mq`, `mf` against `r2`): it is MLB's, measured twice.
+- **Savant's own way of charging a ball that got by** is used for ours too, by side, direction and speed.
+- **Nothing for the soft balls or the roll:** one is unexplained, the other is the ball.
+
+**Not sure**
+- **Savant's depths on soft balls.** Its point puts infielders 15 to 25 ft deeper than ours, and by our clock some of those balls would never get there. Either our ball dies early or the point isn't the pick-up. Directions don't hang on it; the roll's story does.
+- **Why the corners cover less** than the middle at the same time. I only show that they do.
+- **Reach near the edges of the table** rests on 50 to 200 plays a cell.
+- **The feet covered are a curve's reading,** not a measured speed: 23 and 35 ft a second come from how that curve grows from .8 to 1.42 s.
+

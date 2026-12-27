@@ -632,14 +632,18 @@
         if (p[3] > B.fieldHeight) continue;
         if (pos === 'C' && r > 40) break;
         const j = skip(D[pos], p, path, 0); if (j > 1) { k += j - 1; continue; }
-        const mk = p[0] - reachT(fd, [p[1], p[2]]);
-        if (first === null && fd !== D[pos] && p[0] >= reachT(D[pos], [p[1], p[2]])) first = k;
+        let mk = p[0] - reachT(fd, [p[1], p[2]]);
+        if (fd !== D[pos]) { // BALL.after: never sooner than his own legs
+          const own = p[0] - reachT(D[pos], [p[1], p[2]]);
+          if (first === null && own >= 0) first = k;
+          mk = Math.min(mk, own);
+        }
         if (mk >= 0) {
           const j = first === null ? k : first, q = path.pts[j]; // whether he has it goes by fd, when by his own run (BALL.after)
           if (!best || q[0] < best.t) best = { fd: fd, t: q[0], p: [q[1], q[2]], k: j, dive: false };
           break;
         }
-        if (pos !== 'C' && pos !== 'P' && (!near || mk > near.m) && diveGap(fd, [p[1], p[2]], p[0]) <= B.diveReach) {
+        if (pos !== 'C' && pos !== 'P' && (!near || mk > near.m) && Math.max(diveGap(fd, [p[1], p[2]], p[0]), diveGap(D[pos], [p[1], p[2]], p[0])) <= B.diveReach) {
           near = { fd: fd, t: p[0], p: [p[1], p[2]], k: k, m: mk, dive: true };
         }
       }

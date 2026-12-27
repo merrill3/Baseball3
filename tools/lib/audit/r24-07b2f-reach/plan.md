@@ -55,3 +55,9 @@ Through 201 and 200 of 1,000 (told 199, 199); steps past 8: 3 and 1 (told 4, 1);
 | Hits by launch | 1 to 3 over the base; -3 and 8 out | **no** |
 | Runners on | right-handers, second base out to 6 degrees, farther out than the base | **no** |
 | Everything else | as in try 1's table; runs 4.55 to 4.60 | yes |
+
+*Corrected later:* the "18 ft a second against 30" above is one direction of one fielder. Over both corners and both ways it is about 23 against 35 (state.md 543).
+
+# Got (the whole table is in `state.md` 543)
+- **Try 2 (104 to 107; `out/rows-try.txt`):** through 194 and 192; steps past 8: 3 and 2; hits 28.3; infield hits 90. As told.
+- **Judged (437 to 440; `out/*-final.txt`):** through 195 and 197; steps past 8: 3 and 2; hits 28.8; runs 4.61 (told 4.55 to 4.60). Nine gates: three pass, six fail.

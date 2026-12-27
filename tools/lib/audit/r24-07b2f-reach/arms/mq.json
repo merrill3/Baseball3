@@ -136,9 +136,9 @@
  "BALL.bend.sd": 2.965,
  "BALL.drag": 0.001524,
  "BALL.quick": {
-  "at1": 0.2,
-  "fall": 4.1,
-  "most": 0.45,
+  "at1": 0.22,
+  "fall": 4.9,
+  "most": 0.17,
   "past": 0.66
  }
 }
