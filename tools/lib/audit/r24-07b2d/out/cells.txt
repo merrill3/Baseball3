@@ -1,0 +1,5 @@
+(2024, 2025, 2026) MLB 4.45, flown 4.50 | hrdir 4.61, dir_only 4.58, narrow 4.56 | rates less flown by direction [0.019, 0.001, -0.014, -0.008, 0.038, 0.076]
+(2024, 2025) MLB 4.44, flown 4.58 | hrdir 4.68, dir_only 4.65, narrow 4.63 | rates less flown by direction [0.018, 0.001, -0.021, -0.004, 0.029, 0.078]
+(2026,) MLB 4.45, flown 4.35 | hrdir 4.46, dir_only 4.43, narrow 4.42 | rates less flown by direction [0.022, -0.007, -0.017, -0.003, 0.042, 0.074]
+opposite past 30, share at -45 -42 -39 -36 -33 -30: ours [ 2. 16. 19. 19. 21. 24.] MLB [ 2.  9. 15. 18. 24. 32.]
+   speed 98 100 102 104 106: ours [35. 28. 19. 11.  8.] MLB [44. 30. 15.  8.  2.]

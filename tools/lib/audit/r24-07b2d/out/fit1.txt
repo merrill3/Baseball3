@@ -1,0 +1,12 @@
+   dist part 133548, time part 70, bend part 2
+a              cost 133638.2 (today 133703.3) | a 0.50123 u0 10.93 | bend 6.80
+   dist part 141470, time part 601, bend part 3695
+a0             cost 145794.4 (today nan) | lift 0.002884 drag 0.0015697 u0 10.161 W 35.074 a 0 | bend 5.99
+   dist part 133820, time part 343, bend part 1326
+a25            cost 135495.4 (today nan) | lift 0.0027832 drag 0.0015571 u0 10.495 W 31.878 a 0.25 | bend 6.33
+   dist part 132475, time part 33, bend part 17
+full           cost 132552.2 (today 133713.3) | drag 0.0015301 lift 0.0027591 W 30.487 u0 10.721 a 0.44768 sat 0.66001 m 1.3128 bdrag 0.62387 at 10.851 | bend 6.77
+
+real	0m56.058s
+user	2m29.087s
+sys	0m12.914s

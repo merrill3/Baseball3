@@ -1,0 +1,11 @@
+# How much one ball differs from the next at like speed, launch, direction and climb: MLB's and ours, by speed and part of the field. Balls whose expected landing is well short of the fence (no truncation), or well past it (homers all).   python3 spread.py
+from lib7d import *
+T=lambda a,w=6,k=1:' '.join('%*.*f'%(w,k,x) for x in a)
+d,N=mlb((2024,2025,2026),la=(12,50),ev=80); d=d[~d.home_team.eq('COL')&d.dist.notna()&(d.dist>120)&(d.p.abs()<=45)].reset_index(drop=True); d=aim(d); n=len(d); fen=np.interp(d.p.abs(),[0,12,25,38,45],[403,388,370,348,331]); r0=fly(d,far=True); S=[fly(d,far=True,Z=draws(n,20+i)) for i in range(3)]
+one=np.eye(4); W=[fly(d,far=True,Z=draws(n,30)*one[j]) for j in range(4)]; y=lambda o:np.where(d.out>0,o.r5,o.r); d['x']=r0.r-fen
+def fit(q,v):   # what a flight of its own shape can't explain: residual about a smooth surface in speed, launch, direction and climb
+    z=(q.ev-95)/10; l=(q.la-28)/10; p=q.p/30; a=(q.aa-9)/10; X=np.c_[np.ones(len(q)),z,l,p,a,z*z,l*l,p*p,z*l,z*p,l*p,l**3,p**3,l**4,z*l*l,a*p,a*l,a*a,p**4,l*l*p,l*p*p,q.out]; return v-X@np.linalg.lstsq(X,v,rcond=None)[0]
+Q=[.05,.1,.25,.75,.9,.95]
+print('quantiles 5 10 25 75 90 95 of what is left, ft; and robust sd. ours split: spin, side spin, drag, air')
+for nm,k in (('80-88, 24-36, short',d.ev.between(80,88)&d.la.between(24,36)&(d.x<-30)),('88-94, 24-36, short',d.ev.between(88,94)&d.la.between(24,36)&(d.x<-30)),('94-98, 24-36, short',d.ev.between(94,98)&d.la.between(24,36)&(d.x<-30)),('94-100 center, short',d.ev.between(94,100)&d.la.between(22,38)&(d.p.abs()<12)&(d.x<-30)),('94-104, 38-50, short',d.ev.between(94,104)&d.la.between(38,50)&(d.x<-30)),('90-100, 14-20, short',d.ev.between(90,100)&d.la.between(14,20)&(d.x<-30)),('102 up, 24-36, 45 ft past',(d.ev>=102)&d.la.between(24,36)&(d.x>45)&(d.hr>0)),('102 up, pulled, 35 past',(d.ev>=102)&d.la.between(22,36)&(d.x>35)&(d.p>15)&(d.hr>0))):
+    q=d[k]; m=fit(q,q.dist.values); o=np.concatenate([fit(q,y(s)[k]) for s in S]); sd=lambda e:(np.quantile(e,.84)-np.quantile(e,.16))/2; print('%-27s n %5d MLB'%(nm,len(q)),T(np.quantile(m,Q)),'sd %.1f'%sd(m),'| ours',T(np.quantile(o,Q)),'sd %.1f'%sd(o),'| split',T([sd(fit(q,y(w)[k]-y(r0)[k])) for w in W]))

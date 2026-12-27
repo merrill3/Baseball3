@@ -982,6 +982,9 @@
     // high balls come down in time; m: how much more sidespin counts toward the drag (515).
     bend: { W: 27.68, u0: 10.89, at: 10.51, k: 0.6417, a: 0.5169, drag: 0.571, sd: 2.5, sat: 0.6807, m: 1.472 },
     dragSd: 0.055,     // the ball's own draw of drag (dragZ): seams and spin axis (512: carry's spread by speed)
+    // share (7b2d, state.md 537; off): how much of that draw the ball's lift takes too; 1: a ball that drags 5 % more lifts 5 % more, so
+    // the two cancel near 26 degrees and carry spreads more on flat and high balls, as MLB's does. Goes with dragSd .0647, bend.sd 2.965.
+    share: 0,
     // airSd: a per-game draw of the day's air made at the game's start (B3.game: g.airZ, carried in each contact as contact.airZ), the
     // air's density (so drag and lift both) x (1 + airSd z), on the batted ball's flight only (the pitches' break doesn't read it: under
     // a tenth of an inch). R2.3c3, state.md 202. A contact without the draws (tools/replay.js) flies at z = 0.

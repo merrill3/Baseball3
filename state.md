@@ -19035,3 +19035,122 @@ Replayed on 104 and 105 before the report came (535b): the speeds hold on my own
 5. *Levels:* the base fails homers by .02 and passes runs.
 6. *State and saves:* none.
 7. **A prediction:** the paper finds most of it at the opposite field (homers of 100 hard flies in the outer third there: MLB 36, ours 46; and 7.6 of 100 such flies go there, MLB 4.6: `r24-07b2c/out/hrcheck.txt`), and its cause is side spin: our opposite-field flies lose too little carry. *Hypothesis.* Mended, homers come to 1.14 to 1.17 and doubles rise a little. **Main risk:** the cause is in what our contact gives the ball (spin), and mending it moves launch or direction again.
+
+## 537. Step 7b2d: homers are back inside their gate and a fault in the flight is mended, but the curve doesn't hold everywhere: five rows still miss, one by a lot (Dec 27, 2026; a cloud session on `claude/r24-07b2d`; a lever, off by default)
+**Verdict**
+1. **Homers 1.159 (gate 1.104 to 1.185; the base 1.188 on the same seasons), runs 4.40.** Most homer rows moved toward MLB's.
+2. **The likeliest cause** (one doubt under *Not sure*)**:** each ball draws how much it drags, and that draw left its lift alone. In MLB the two move together. So our carry spread too much from ball to ball at 20 to 35 degrees, and the extra went over the fence.
+3. 🚩 **The step's goal is only partly met. Five measures fail on the judged seasons:** hard flies to the opposite third (46 of 100 go out, MLB 36: by far the largest miss), launch 20 to 30 (+4.5 and +3.6, 3 allowed), MLB's balls at our rates (4.56, gate 4.55), the center side of the pull field (+4.2, 4 allowed), and doubles (1.453, base 1.467; MLB 1.58). Launch 40 to 50 and right-handers' pulled homers are over by .05 as well. I had told the first two as misses.
+4. 🚩 **536a's guess was wrong:** our opposite flies lose as much carry as MLB's. Ours go out more because the balls we send there are hit harder, higher and nearer the line.
+5. *I would take arm g as the base for 7b2e, still off.* One try used of two.
+
+**1. The judged seasons (425 to 428, once), beside the base and today's game**
+| Measure | MLB | Today | Base (f) | **Arm g** | Passes at | |
+|---|---|---|---|---|---|---|
+| MLB's own balls at our rates, homers of 100 | 4.45 | 4.62 | 4.65 | **4.56** | 4.35 to 4.55 | **fail**, by .01 |
+| Homers of 100 hard flies (98 up, 20 to 40 degrees), opposite to pulled | 36 26 18 31 66 79 | 46 29 21 36 65 82 | 48 29 21 37 67 81 | **46.0** 28.3 20.4 **35.1** 66.0 80.5 | within 4 | **fail:** +9.7 and +4.2; the other four pass |
+| Homers at 98 to 107 mph, less MLB, launch 15 20 25 30 35 40 to 50 | 0 | .5 4.5 4.6 2.7 -2.1 -3.9 | .5 5.8 5.7 1.7 -2.8 -3.7 | .2 **4.5 3.6** 1.7 -3.0 **-3.05** | within 3 | **fail:** two rows, a third by .05 |
+| Homers | 1.144 | 1.104 | 1.188 | **1.159** | 1.104 to 1.185 | pass |
+| ... step from today's game | | | +.084 | **+.056** | *read* | |
+| Runs | 4.45 | 4.36 | 4.46 | **4.40** | 4.35 to 4.54 | pass |
+| Doubles | 1.58 | 1.529 | 1.467 | **1.453** (± .009) | no farther than the base | **fail**, by .015 (error of the gap .013) |
+| Triples | .137 | .122 | .122 | **.122** | the same | pass |
+| Hard flies caught or thrown out, 25 30 35 40 to 50 degrees | .396 .505 .716 .933 | as the base | .394 .509 .721 .947 | **.404 .514 .723 .944** | within .02 | pass |
+| Homers pulled past 20 degrees, right; left | 58.0; 61.2 | 52.1; 55.4 | 53.5; 56.0 | **54.0; 57.5** | within 4 | right: **over by .05** (error .4); left passes |
+| Fair balls in the wrong place, all three (`joint.py`), % | 4.1 | 11.6 | 7.4 | **7.3** | 7.7 or less | pass |
+| Strikeouts; walks; fouls, % | 22.3; 8.2; 50.8 | 22.6; 8.1; 50.9 | 22.74; 8.19; 51.33 | **22.72; 8.20; 51.27** | within .15 of the base | pass |
+| `whole.py`, typical curve | 1 | 1.8 | 1.4 | **1.5** | 1.5 or less | pass, just |
+| `hitspread.py`: strikeouts; homers; wOBA; on contact | 5.57; 1.17; 24; 43 | 5.50; 1.30; 27; 49 | 5.15; 1.24; 25; 45 | **5.33; 1.22; 26; 45** | no farther than the base by more than the error | pass |
+
+*The catching row is MLB's own hard flies through our field (`toss.sh`), not the played seasons. My MLB row reads .006 to .007 under 521a's; ours is judged beside mine.*
+All eight seasons (today, base, g): MLB's balls at our rates 4.60, 4.65, 4.55; homers 1.111, 1.204, 1.174; runs 4.40, 4.50, 4.44; doubles 1.541, 1.473, 1.460; triples .126, .128, .125. Directions: 47 28 21 35 66 80; launch .3 4.5 3.4 2.0 -2.2 -3.1. So the narrow misses are at their gates' edge there too, and the two told ones stand.
+
+**2. What was learned on paper** (`r24-07b2d/plan.md`; MLB 2024 and 2025 to fit, 2026 to read)
+- 🚩 **The fork: mostly A, the flight.** MLB's own balls give 4.58 homers of 100 in our game in 2024-25 (MLB 4.44), 4.36 in 2026 (4.45), 4.51 over all three. With the mend: 4.49, 4.27, 4.42. That is .09 of the .14, over the stop line's half.
+- 🚩 **The fences are not at fault.** With MLB's wall balls read as what Savant prints (how far they *would* have gone), its fences and ours agree within about a foot on average.
+- 🚩 **Ball-to-ball spread is the cause I can show.** At one speed, launch, direction and bat (90 to 98 mph, 14 to 50 degrees), MLB's distances spread 16.3 14.3 11.0 **9.1** 9.9 11.4 12.5 13.3 14.0 ft; ours fell from 14.6 to 9.2. If drag and lift move together, they cancel near 26 degrees and add up elsewhere. Left free, the fit gave lift .99 of the drag's draw; misfit 251 to 76, and on 2026, unseen, 206 to 63.
+- **Fork B's share is small, and I left it:** of the gap from 4.51 to 4.62, about .07 is our pulled flies' flatter bat climb (15.2 degrees, MLB 16.9), which the flight reads as backspin, and .05 is the reading's own wide cells.
+- **The opposite side, by hand** (92 mph at 30 degrees, ft, 40 30 20 10 degrees opposite): right-handers MLB 319 324 333 342, ours 320 325 333 340; left-handers 319 326 334 342, ours 320 326 333 341. *Pulled past 25 degrees ours land 5 ft short.* In the opposite third MLB's own balls do 40 to 44 in our game; ours do 48, being .8 mph harder, 1.2 degrees higher and 1.1 degrees nearer the line.
+- **Refitting the whole flight** (seven old numbers, or two new ones besides) fits 2024-25 better (misfit 780 to 607, 537) but 2026 hardly (today 533; 538, 494), and makes the opposite third worse. Not taken.
+- 🚩 **One percent of drag is .28 homers of 100.** The whole fault was under half a percent of drag, so distances can't set the level; the shape is what they can show.
+
+**3. Why so many hard flies reach the opposite line: the direction rule and the bats, not the flight** (past 30 degrees, of 100 hard flies)
+| MLB | The rule asked with MLB's own balls and bats | The rule on ours | With the turn and the stray balls (.2) |
+|---|---|---|---|
+| 4.8 | 6.0 | 7.7 | 8.5 |
+
+- **1.2 is the rule's:** a ball met under goes the other way too much. **1.7 is our bats':** our hard contact comes with bats turned farther both ways (the middle's spread 19.2 degrees, MLB 17.5). **.8 is the flight's turn.** The width of the rule's bell does nothing (a third narrower: 7.7 to 7.4).
+- *Mend for the next step, told (the rule alone; add .8 for played balls):* `steer.under` 10 % less brings ours to 6.7, 20 % less to 5.7 (MLB's bats 5.1, 4.3). 🚩 **On hard balls only:** at 86 to 98 mph we already send as many there as MLB, and a cut for all speeds would send too few (20 % less: 12.5 and 10.9; MLB 18.3 and 15.4).
+
+**4. What was built** (off; `arms/g.json` = f plus these)
+| Lever | What it is | Alone it tells (104 to 107: base 4.62 homers of 100, 1.219 a team-game) |
+|---|---|---|
+| `BALL.share` 1 | how much of a ball's own drag draw its lift takes too | 4.54; 1.199 |
+| `BALL.dragSd` .055 to .0647 | the size of that draw | 4.68; 1.235 |
+| `BALL.bend.sd` 2.5 to 2.965 | the spin's own draw | 4.60; 1.213 |
+| `BALL.drag` .001522 to .001524 | refitted with them | all four: 4.52; 1.195 |
+
+No new random numbers. The side turn is left alone, so where balls come down holds.
+
+**Told and got** (told for 104 to 107; got there, then judged): MLB's balls at our rates 4.52; 4.54; 4.56. Homers 1.195 (1.18 on the judged scale); 1.188; 1.159. Opposite third 47; 47; 46. Launch 20 and 25 +3.9 +3.9; +4.5 +3.2; +4.5 +3.6. Runs 4.45 to 4.47; 4.49; 4.40. Pulled 53.9, 57.2; 53.8, 57.3; 54.0, 57.5. **Told wrong:** doubles, +.01 told, -.01 to -.015 got.
+**The reach:** I found no point that meets every row, because no flight can bring the opposite third within 4 without putting MLB's own balls there wrong. With .3 % more drag every other homer row is told at or inside its gate (launch +3.1 +2.9 and -3.1), but MLB's own balls then read about 4.34.
+
+**5. Read, not mended**
+- **Hard flies past 30 degrees the other way:** 8.8 of 100 (base 8.9, today 9.0, MLB 4.6 over the three years).
+- **Homers by park** (spread, % of the average, noise out): MLB 10.8, today 8.4, base 8.2, g 7.9. **Runs by park:** MLB 7.2, today 4.0, base 3.8, g 3.1 (MLB's holds Denver). Seasons are four to eight, so the last steps may be chance.
+- 🚩 **Hits of 100 hard flies that stay in, by feet from our nearest outfielder** (0 20 40 60 80 100 120 up): MLB 1.4 1.4 3.8 7.3 11.8 17.1 26.6; base 0 0 1 3 16 45 83; g 0 0 2 4 16 47 80. *MLB's is flattened, because it is read from where our outfielders stand, not theirs.* The totals agree (the catching row).
+- **Ten points of Raw Power** (`worth.js`, seeds 1 to 3, runs a team-game): base .57, **g .44**, today .50. Seeds differ by about .1.
+
+**Decisions** (all Claude's default)
+- 🚩 **One lever, not a refitted flight.** The refits' gains didn't hold on the year they hadn't seen.
+- 🚩 **No second try.** The one knob left was the drag's level, and turning it would be tuning toward homers.
+- 🚩 **g was judged though two rows had failed on 104 to 107.** Both were told, and the larger lies outside the flight.
+- **Building went on without waiting for a word,** since the mend is in the flight. I messaged the architect fork B's small share first.
+- **Lift alone takes the draw, not the side turn,** so the direction rule's own table for the turn stays right.
+- **Homers are judged where the ball comes down,** with MLB's wall balls projected as Savant does.
+
+**Not sure**
+- 🚩 **Radar noise explains MLB's spread as well as my cause does.** If Savant's launch is off by about 1.1 degrees a ball, the same shape appears (misfit 81 and 57). Air holding and lifting through one surface is the plainer reason, but these files can't tell them apart.
+- 🚩 **The center side of the pull field has a fault of its own.** MLB's own hard flies there still go out 4 to 6 points too often with the mend. They carry about 3 to 5 ft too far. I don't know why.
+- *Speed:* on MLB's balls the hardest flies still go out too often and the softer ones too seldom, by 1 to 4 points. Part of that may be MLB's own measuring.
+- *Doubles:* the drop is 1.1 errors on the judged seasons, 1.5 on all eight. It may be real and small.
+
+**Checks.** Levers off: `test.js` 370 passed, `gametest.js 1000 7` passed, **checksum `7aa3cff8`**, boot check passed. `seasontest.js` first failed only its 90 s cap (221.8 s, with three other jobs running); alone, it passed everything. `calibrate.js` not run: the game with levers off is unchanged. Levers on (g): `gametest.js 1000 7` passed (checksum `b75bdb31`); **6 of 370 tests fail, as many as the base.** Five are the base's: the flight the joint build measured, where the bat meets the ball, a foul draws no random numbers, the *when* error, launch sets spray. The base's sixth, an outfielder's error, passes. One is new: *a double play is worded by its batted ball* (`boxtext`). Traced: in one game a foul fly is dropped, and the test counts lines without knowing that one. The text is right.
+
+*At a port:* the test that records the flight (`ball`) needs its stops recorded again.
+
+**How to test it:** `node tools/gametest.js 1000 7` shows the game unchanged. With levers: `LEVERS="$(cat tools/lib/audit/r24-07b2d/arms/g.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7`. Readings: `sh tools/lib/audit/r24-07b2d/judge.sh TAG "SEEDS" now f g`.
+
+**Next:** the architect's word on arm g, then 7b2e, the infield's reach. 🚩 *The opposite line needs a place:* part 3's mend belongs to the direction rule, and no step owns it yet. `docs/plan.md` and the map are left for the architect. For a new session: "You are a coding session for Diamond Dash, milestone R, step 7b2e: the infield's reach. Read `state.md` 537, 536 (part 5) and 536a. Work with `tools/lib/audit/r24-07b2d/arms/g.json` on if the architect has accepted it, else `r24-07b2c/arms/f.json`." Branch: `claude/r24-07b2d`.
+
+### 537a. Arm g is accepted as the base, still off; my guess about the slice was wrong; doubles are short on low balls, not on flies; next is why our hard contact comes off bats turned too far (the architect, Dec 27, 2026)
+Replayed on 104 and 105 (`r24arch/joint.py`, `jointzone.py`, `jointdoubles.py`): homers 1.18 and 1.21 a team-game (f 1.23 and 1.21, today 1.14 and 1.13); fair balls in the wrong place 7.9 and 7.8 of 100 (f 7.8, 7.7), unmoved as a change to the flight alone should leave them. It agrees with the report.
+
+1. **The flight's mend: accepted.** One try used of two. *What is mended is how much the same ball's carry varies by launch,* read on MLB's own distances and held on the year it hadn't seen (206 to 63). Homers are a check here, not the aim: 1.159 on the judged seasons.
+2. **536a's prediction, scored.** Wrong on the cause: opposite-field flies lose as much carry as MLB's (537 part 2). Right that it sits at the opposite field, wrong about why: it is which balls we send there. Homers told 1.14 to 1.17, got 1.159. Doubles told to rise a little; they fell by .014.
+3. **Why I take the cause, with its doubt left open.** *My reading, not shown:* the air's density (heat, height) holds a ball back and holds it up alike, so a draw that stands for the day's air must move both. 🚩 **But a launch reading that is off by 1.1 degrees a ball gives the same shape** (537, *Not sure*), and these files can't tell the two apart. That is a question with no answer in our data: asked outside (`gemini/carry-spread.md`). A test of our own for a later measuring pass: parks with a closed roof have the same air every day; if their spread by launch has the same shape, the air isn't the cause.
+4. 🚩 **Doubles aren't the flight's** (`jointdoubles.py`; doubles and triples of 1,000 fair balls, by launch: below 0, 0 to 8, 8 to 14, 14 to 20, 20 to 26, 26 to 32, 32 to 40, above)
+
+| | All | Below 0 | 0 to 8 | 8 to 14 | 14 to 20 | 20 to 26 | 26 to 32 | 32 to 40 | Above |
+|---|---|---|---|---|---|---|---|---|---|
+| MLB 2024-25 | 68.5 | 4.0 | 6.2 | 12.4 | 20.4 | 16.2 | 5.8 | 2.2 | 1.3 |
+| Today | 64.6 | 2.8 | 4.6 | 10.2 | 20.6 | 16.8 | 6.2 | 2.4 | 1.0 |
+| e | 59.6 | 1.7 | 3.9 | 9.0 | 19.8 | 16.2 | 5.5 | 2.2 | 1.3 |
+| **g** | 62.5 | **1.9** | **4.0** | **9.8** | 21.4 | 16.4 | 5.7 | 2.3 | 1.1 |
+
+   Flies give as many doubles as MLB's, or more. **All of the shortfall is below 14 degrees:** grounders and low liners that get through in MLB, down the lines and into the gaps (-6.9 of 1,000; today's game -4.2). The shares of balls at those launches agree with MLB's. It fits 536's reading of who fields them (by the third-base line our outs are 38 of 100, MLB's 15). **It goes to the infield's step.**
+5. **Faults that cancel, for runs** (g reads 4.40 to 4.44, MLB 4.45; *a first list, sizes not yet split*): raising runs: homers a little over (1.16 to 1.17), double plays too few (.57, MLB .73). Lowering runs: doubles (1.45, MLB 1.58) and triples (.122, .137) on low balls, hits at 2 to 6 degrees (the left side's reach). *So the infield's step will raise runs, and mending double plays will lower them again.* The split in runs is written before that step is sent.
+6. **Carried on by name, none loosened:**
+   - the opposite third (46 of 100 hard flies out, MLB 36) and hard flies past 30 degrees the other way (8.8 of 100, MLB 4.6 to 4.9): **7b2e**, next;
+   - homers at 20 to 30 degrees (+4.5, +3.6; 3 allowed), the center side of the pull field (+4.2; MLB's own balls carry 3 to 5 ft too far there, cause unknown), launch 40 to 50 and right-handers' pulled homers (each .05 out): to 7c, read on MLB's own balls. *Refitting the flight for them didn't hold on 2026, so they aren't chased.*
+   - doubles: 7b2f.
+7. **Order now** (Claude's default): **7b2e, hard contact and the bat's direction** (`07b2e-hard-direction.md`) · **7b2f, the infield's reach, with doubles on low balls** · the strikeouts' spread, measured · 4c's last try · 4d.
+
+**The plan review for 7b2e** (charter 5.10)
+1. *Earlier reports:* 537 part 3 splits the 3.7 too many: 1.2 the direction rule's "met under", 1.7 our bats (on hard contact their direction spreads 19.2 degrees, MLB 17.5), .8 the flight's turn. Its told mend (`steer.under` less, on hard balls only) is a size without a cause. 4b15 found hard balls pulled too seldom and fitted it; 4b23 made early swings on slow pitches soft.
+2. *Definitions:* direction where fielded or where it left the park; hard flies are 98 mph up at 18 to 36 degrees (20 to 40 in 537's tables: the brief names which).
+3. *The rule against itself:* fewer hard balls the other way mean fewer hard balls in all, unless the middle gains them; exit speed's curve is gated beside it.
+4. *Reach:* not known; the paper shows it.
+5. *Levels:* homers pass on the base; nothing else gated fails.
+6. *State and saves:* none.
+7. **A prediction:** MLB's bats are slower when they meet the ball late, deep and turned the other way, and ours lose too little there, so our late swings still hit hard. *Hypothesis.* Mended on the bat, the hard flies past 30 degrees fall to about 6 and the opposite third's homers to about 41. **Main risk:** our bat speed already falls as MLB's does, and the spread comes from where pitches are met (inside and outside), which is the direction rule's again.

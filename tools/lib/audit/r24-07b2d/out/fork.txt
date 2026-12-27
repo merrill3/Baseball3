@@ -1,0 +1,40 @@
+(2024,) fair 123779 | homers of 100: MLB 4.37, its balls in our game 4.34 | without Coors 4.36, 4.34
+(2025,) fair 124395 | homers of 100: MLB 4.51, its balls in our game 4.81 | without Coors 4.50, 4.80
+(2024, 2025) fair 248174 | homers of 100: MLB 4.44, its balls in our game 4.58 | without Coors 4.43, 4.58
+  98 up, 20 to 40, six directions from opposite: MLB  35.0  26.3  18.8  31.4  66.3  78.4 | ours  38.2  24.5  21.3  38.2  68.2  78.6 | share   4.7  12.3  19.6  22.2  22.2  18.9
+    right MLB  35.4  26.7  18.8  31.2  67.5  78.7 | ours  38.0  25.0  21.4  38.2  68.4  78.3
+    left MLB  34.4  25.6  18.7  31.5  64.9  78.2 | ours  38.5  23.9  21.3  38.3  68.1  78.9
+  ours less MLB by launch and speed, points
+ev        [86, 95)  [95, 98)  [98, 101)  [101, 104)  [104, 107)  [107, 110)  [110, 125)
+la                                                                                     
+[15, 20)      -0.0       0.0       -0.0         0.2         0.5         3.4         6.9
+[20, 25)      -0.1      -0.6        0.5         2.9         5.9         6.4         6.7
+[25, 30)      -0.4      -2.3        2.1         3.2         4.0         0.7         0.4
+[30, 35)      -0.9      -1.3        0.2         3.3         4.1         0.2         3.4
+[35, 40)      -0.8      -3.3       -1.5        -1.7         2.5         1.3        -1.1
+[40, 50)      -0.1      -0.7       -1.7        -2.5        -5.4        -1.3       -26.1
+  worth, of 100 fair, by launch   0.4   1.1   0.4   0.2  -0.4  -0.3 (tenths)
+  98 to 107 by launch 15 20 25 30 35 40-50: ours less MLB   0.2   2.9   3.0   2.1  -0.8  -2.4
+  feet, ours less MLB, 95 up 20 to 40, all                 0.7  -0.5  -0.4   1.9   1.0  -1.4 | by launch 20 25 30 35:   0.9   0.1  -0.3   0.2 | all 0.3
+  feet, ours less MLB, 95 up 20 to 40, homers             -6.9  -6.6  -7.4  -3.5  -2.7  -5.0 | by launch 20 25 30 35:  -4.2  -2.6  -5.2 -10.0 | all -4.4
+  feet, ours less MLB, 95 up 20 to 40, hits that stayed    3.4  -0.7  -1.3   6.3   7.9  10.3 | by launch 20 25 30 35:   5.7   3.1   2.1   1.0 | all 4.7
+  feet, ours less MLB, 95 up 20 to 40, caught              2.8   1.4   1.1   3.0   4.8   5.8 | by launch 20 25 30 35:   0.5   2.4   3.5   3.7 | all 2.4
+(2026,) fair 124038 | homers of 100: MLB 4.45, its balls in our game 4.35 | without Coors 4.44, 4.33
+  98 up, 20 to 40, six directions from opposite: MLB  39.2  26.5  18.3  30.6  66.5  80.0 | ours  37.2  25.1  19.4  36.0  65.7  78.0 | share   4.3  11.6  18.0  22.7  22.7  20.6
+    right MLB  47.7  25.7  19.3  31.9  69.4  82.0 | ours  39.4  23.6  19.8  37.2  66.8  78.7
+    left MLB  29.0  27.3  17.3  29.2  63.7  78.0 | ours  34.5  26.6  19.1  34.8  64.7  77.3
+  ours less MLB by launch and speed, points
+ev        [86, 95)  [95, 98)  [98, 101)  [101, 104)  [104, 107)  [107, 110)  [110, 125)
+la                                                                                     
+[15, 20)      -0.0       0.0       -0.1        -0.1         0.3        -0.6         8.7
+[20, 25)       0.0      -0.1        0.4         1.2         5.9         7.5        10.6
+[25, 30)      -0.9      -1.4       -0.0         1.7         1.5        -0.4         1.6
+[30, 35)      -1.4      -5.2       -2.1        -1.2         0.3         0.4         2.9
+[35, 40)      -0.7      -4.7       -6.3        -4.9         1.0        -3.7        -2.9
+[40, 50)      -0.2      -1.0       -3.6        -2.4        -6.1       -15.5       -37.5
+  worth, of 100 fair, by launch   0.2   1.0  -0.0  -0.8  -0.9  -0.5 (tenths)
+  98 to 107 by launch 15 20 25 30 35 40-50: ours less MLB   0.0   2.2   1.0  -1.3  -4.6  -3.6
+  feet, ours less MLB, 95 up 20 to 40, all                -1.7  -0.8  -1.3   0.3  -0.5  -3.0 | by launch 20 25 30 35:   1.0  -1.1  -2.4  -3.5 | all -1.1
+  feet, ours less MLB, 95 up 20 to 40, homers            -10.1  -8.5  -8.5  -5.2  -4.8  -7.0 | by launch 20 25 30 35:  -4.9  -4.5  -7.4 -13.3 | all -6.4
+  feet, ours less MLB, 95 up 20 to 40, hits that stayed    1.5  -1.3   0.7   5.4   6.9   9.2 | by launch 20 25 30 35:   5.4   3.5   0.6  -5.0 | all 4.3
+  feet, ours less MLB, 95 up 20 to 40, caught              1.5   1.6  -0.3   1.1   4.8   7.1 | by launch 20 25 30 35:   1.3   1.6   2.1   0.8 | all 1.4

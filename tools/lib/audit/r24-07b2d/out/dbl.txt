@@ -1,0 +1,8 @@
+seeds 425 426 427 428
+now  double 1.5294 ± 0.0093 triple 0.1217 ± 0.0025 home_run 1.1036 ± 0.0082
+f    double 1.4673 ± 0.0090 triple 0.1219 ± 0.0026 home_run 1.1890 ± 0.0085
+g    double 1.4527 ± 0.0090 triple 0.1220 ± 0.0025 home_run 1.1597 ± 0.0084
+seeds 104 105 106 107 425 426 427 428
+now  double 1.5408 ± 0.0066 triple 0.1262 ± 0.0018 home_run 1.1106 ± 0.0058
+f    double 1.4733 ± 0.0064 triple 0.1276 ± 0.0018 home_run 1.2041 ± 0.0060
+g    double 1.4598 ± 0.0064 triple 0.1251 ± 0.0018 home_run 1.1741 ± 0.0060

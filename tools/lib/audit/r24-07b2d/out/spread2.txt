@@ -1,0 +1,26 @@
+by launch: MLB | ours | our draws alone: spin, side spin, drag, air | seconds up
+  80-90 mph, 14-18 n  3189 |  16.0 |  11.3 |    9.8    2.3    3.7    1.5 | 2.5 | expected 147 ft short of the fence
+  80-90 mph, 18-22 n  3239 |  11.5 |  10.2 |    7.7    2.5    5.2    2.1 | 3.2 | expected 107 ft short of the fence
+  80-90 mph, 22-26 n  3273 |   9.7 |   9.2 |    4.3    2.4    6.4    2.8 | 3.8 | expected 82 ft short of the fence
+  80-90 mph, 26-30 n  3306 |   8.4 |   8.7 |    1.8    2.1    7.4    3.6 | 4.3 | expected 70 ft short of the fence
+  80-90 mph, 30-34 n  3152 |   8.7 |   9.0 |    0.8    1.6    7.5    3.9 | 4.8 | expected 67 ft short of the fence
+  80-90 mph, 34-38 n  2953 |   9.6 |   8.9 |    0.9    1.3    7.4    4.4 | 5.1 | expected 72 ft short of the fence
+  80-90 mph, 38-42 n  2641 |  10.3 |   8.6 |    1.0    1.1    6.9    4.7 | 5.4 | expected 83 ft short of the fence
+  80-90 mph, 42-46 n  2338 |  11.1 |   8.3 |    0.8    0.9    6.6    4.9 | 5.6 | expected 97 ft short of the fence
+  80-90 mph, 46-50 n  2132 |  11.4 |   7.7 |    0.5    0.7    5.9    4.8 | 5.8 | expected 114 ft short of the fence
+  90-98 mph, 14-18 n  4407 |  16.3 |  14.6 |   12.9    2.8    5.0    2.0 | 2.8 | expected 107 ft short of the fence
+  90-98 mph, 18-22 n  4552 |  14.3 |  12.8 |    9.2    3.1    6.9    2.8 | 3.5 | expected 65 ft short of the fence
+  90-98 mph, 22-26 n  3077 |  11.0 |  11.1 |    4.9    3.0    8.1    3.6 | 4.2 | expected 46 ft short of the fence
+  90-98 mph, 26-30 n  1855 |   9.1 |  10.7 |    1.5    2.3    8.8    4.3 | 4.7 | expected 41 ft short of the fence
+  90-98 mph, 30-34 n  1843 |   9.9 |  10.3 |    1.1    1.8    8.8    5.0 | 5.2 | expected 41 ft short of the fence
+  90-98 mph, 34-38 n  2572 |  11.4 |  10.8 |    1.4    1.4    8.6    5.8 | 5.6 | expected 45 ft short of the fence
+  90-98 mph, 38-42 n  3030 |  12.5 |  10.5 |    1.5    1.1    8.4    5.6 | 5.9 | expected 54 ft short of the fence
+  90-98 mph, 42-46 n  2776 |  13.3 |   9.9 |    1.2    0.9    7.5    6.0 | 6.1 | expected 71 ft short of the fence
+  90-98 mph, 46-50 n  2207 |  14.0 |   9.2 |    0.8    0.7    6.9    5.9 | 6.3 | expected 91 ft short of the fence
+  98-106 mph, 14-18 n  6209 |  20.4 |  17.9 |   16.4    3.4    5.9    2.5 | 2.9 | expected 76 ft short of the fence
+  98-106 mph, 18-22 n  3582 |  16.2 |  15.5 |   11.7    3.9    7.7    3.3 | 3.6 | expected 40 ft short of the fence
+  98-106 mph, 22-26 n   443 |  11.8 |  12.8 |    7.6    3.6    9.0    4.1 | 4.2 | expected 28 ft short of the fence
+  98-106 mph, 34-38 n   597 |  13.5 |  12.2 |    2.2    1.3    9.5    5.9 | 6.0 | expected 29 ft short of the fence
+  98-106 mph, 38-42 n  1209 |  13.4 |  12.0 |    2.1    1.1    9.9    6.6 | 6.3 | expected 36 ft short of the fence
+  98-106 mph, 42-46 n  1134 |  15.4 |  11.2 |    1.8    0.9    8.7    7.0 | 6.6 | expected 50 ft short of the fence
+  98-106 mph, 46-50 n   782 |  14.5 |  10.0 |    1.2    0.7    7.6    6.5 | 6.7 | expected 74 ft short of the fence

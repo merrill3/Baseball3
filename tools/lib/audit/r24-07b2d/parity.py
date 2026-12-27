@@ -1,0 +1,3 @@
+# Is lib7d's flight the game's, ball for ball? On our own played balls.   python3 parity.py OURS.fly ..
+from lib7d import *
+d=ours(*sys.argv[1:]); d=d[(d.la>=10)&(d.ev>70)&(d.la<80)&(d.park>=0)].reset_index(drop=True); Q=dict(Q0,**json.loads(os.environ.get('Q','{}'))); o=fly(d,Q); k=d.hr==0; e=(o.r-d.r)[k&(d.wall==0)]; print(len(d),'balls; landing, ours less the game: mean %.2f sd %.2f; homers: game %d, here %d, both %d; direction %.2f'%(e.mean(),e.std(),d.hr.sum(),(o.clear>=0).sum(),((o.clear>=0)&(d.hr==1)).sum(),(o.dir-d.pd)[k&(d.wall==0)].abs().mean())); print('pull against sp',np.abs(d.pull-np.where(d.L>0,d.sp,-d.sp)).max(),'code homers',(d.hit==4).sum())
