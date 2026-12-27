@@ -14,7 +14,7 @@
 | **... + the line bat and ball close on (steeper: a later cut)** | 11.8 | 12.2 | 19.3 | 8.8 |
 | Every curve free | 9.1 | 9.8 | 17.0 | 7.0 |
 
-1. **Most of the old 16 to 24 was the reading, not the cut.** A glanced ball was read as if it had been hit square. Two things mend it: its speed is the collision's own (no further loss), and *the bat is tilted*, so a ball sent up and back leaves at a lower angle (launch = asin(sin(turned launch) x cos(tilt)), with 15 degrees of scatter). That alone puts MLB's soft fouls at 10 to 50 degrees and 70 to 80 mph. Without the tilt's scatter 14.3; with .7 or .4 of the tilt 12.1 to 16.2 (`out/tilt.txt`).
+1. **Most of the old 16 to 24 was the reading, not the cut.** A glanced ball was read as if it had been hit square. Two things mend it: its speed is the collision's own (no further loss), and *the bat is tilted*, so a ball sent up and back leaves at a lower angle (launch = asin(sin(turned launch) x cos(tilt)), with 15 degrees of scatter). That alone puts MLB's soft fouls at 10 to 50 degrees and 70 to 80 mph. Without the tilt's scatter 14.2; with .7 or .4 of the tilt 12.1 to 16.2 (`out/tilt.txt`).
 2. **Launch alone misleads.** Fitted on launch only, a gentle cut scores 7.7, but it calls nearly square balls foul: its fouls at 25 to 50 degrees come out at 90 mph and up 43 % of the time, MLB 10 %. *Read a foul rule by speed as well.*
 3. **A cut for each side isn't needed**, and the topped one "not settled" in 520l was the reading: 1.58 and 1.73.
 4. **The brief's three parts (type, how early, tails) add .1 or nothing.** The spread by type is real in launch less climb, but the collision makes most of it: with the place off center as the unit, every type is 1.31 to 1.35 in wide, four-seamers 1.11.
@@ -32,7 +32,7 @@
 - The closing line's part is **left out**: it helps on MLB's swings by .9 and on our balls by nothing (its sign even turns).
 - 🚩 *The slope is gentler than MLB's swings ask (2.7, not 4.6).* Sharp slopes score 13.8 on our balls, because fewer of our kept balls go past the lines (21 %, MLB as read 25 %) and more are hit at 40 to 50 degrees. So part of this slope makes up for something else (*not shown what*).
 - **Which reading it needs:** it holds as foulcut and left out (under 14); put where they hurt most, no rule can hold (MLB's own 13).
-- **Survivors** (`out/who.txt`): the rule reads hitters under 100 balls touched about as well as regulars.
+- **Survivors** (`out/who.txt`): hitters under 100 balls touched read a little worse (14.1, regulars 11.4 to 11.6): they keep 46.7 of 100 fair, regulars 48.9, and the rule gives both about 51. They are 3 % of the balls.
 
 **Under 14 % on 2026, so part 2 goes on.**
 
@@ -48,3 +48,32 @@
 | Runs | 4.50 (4.71): the probe's -.05, homers -.12, a little from more pop-ups and chops | yes, just |
 | Misses a swing | unchanged: the rule starts after the ball is touched | yes |
 | Grounders by direction | 4.1 | yes |
+
+# Part 2: the levers, each read alone (seeds 201 and 202: wiring runs, never judged on)
+`SWING.hit.broad` (the bell's spread, and its middle under), `SWING.hit.keep` (the cut; two more numbers give topped balls their own), `SWING.hit.graze` (how a glanced ball is read; no play hangs on it). Off by default, `gametest.js 1000 7` still `7aa3cff8`. All start after the ball is touched, so a miss can't move.
+| Seed 201 | Fouls | Fair below -25; 50 up | Fouls below -25; 50 up | Fair launch wrong | Fouls' launch and speed wrong | Runs | Homers | Strikeouts | Walks |
+|---|---|---|---|---|---|---|---|---|---|
+| MLB | 50.8 | 4.2; 5.1 | 6.6; 11.7 | | | 4.45 | 1.144 | 22.3 | 8.2 |
+| Base c | 48.6 | 3.7; 3.9 | 9.1; 18.9 | 4.9 | 32.8 | 4.68 | 1.139 | 21.4 | 8.0 |
+| + broad | 50.3 | 3.7; 4.1 | 9.4; 20.6 | 4.5 | 33.7 | 4.41 | 1.083 | 22.2 | 8.1 |
+| + keep | 48.4 | 3.8; 4.9 | 8.8; 18.1 | 3.3 | 31.7 | 4.57 | 1.100 | 21.3 | 7.9 |
+| + graze | 48.5 | 3.8; 3.9 | 7.9; 10.8 | 4.8 | 26.3 | 4.73 | 1.157 | 21.2 | 8.1 |
+| all three (d, part 1's sizes) | 49.9 | 4.0; 5.2 | 7.9; 11.2 | 3.2 | 25.6 | 4.27 | 1.080 | 22.0 | 8.2 |
+
+1. **d played .9 fouls under what part 1 told:** my stand-in for `place()` was rough. Told again with `place()`'s own numbers (`g5.py`), d tells 49.9, as played.
+2. **With the exact tell, a gentler cut for topped balls does earn its place** (on our balls, not on MLB's swings): fair chops 4.0 and fair launch 2.3 wrong (2026: 2.4), one cut 3.8 and 2.8. **Arm e:** broad [1.138, .137], keep [-.0317, 1.469, 2.675, 1.61, 1.835], graze 15.
+3. On 201 and 202 e gives fouls 50.8, chops 4.0, pop-ups 5.2, fair launch 2.4, strikeouts 22.6, walks 8.2, misses within .05 (base 25.60). 🚩 **Runs 4.30 and homers 1.077** (base 4.69 and 1.175): both now too low.
+
+# Part 3: told for arm e, before 104 to 107 were played with it (try 1)
+| Measure | Told | Passes? |
+|---|---|---|
+| Fouls | 50.8 | yes |
+| Fair below -25; 50 up | 4.0; 5.2 | yes; yes |
+| Fouls below -25; 50 up | 7.7; 11.3 | yes; yes |
+| Fair launch wrong | 2.4 | yes |
+| Runs | 4.32 | **no, just** |
+| Homers | 1.11 (these two seeds run low on homers) | yes, just |
+| Strikeouts; walks | 22.6; 8.2 | yes; yes |
+| Misses | as the base | yes |
+| Grounders by direction | 4.2 | yes |
+| `whole.py` | 1.5 | yes |

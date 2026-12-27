@@ -424,7 +424,8 @@
   // left out, they are the same).
   function place(w, pitch, off, mean, sd, reach, more, wider, usual) {
     const H = T().SWING.hit, L = B3.league, up = mean > 0, F = (v) => (up ? L.pnorm(-(v - mean) / sd) : L.pnorm((v - mean) / sd));
-    const a = F(-reach), b = F(reach), m = H.c1 * ((usual === undefined ? mean : usual) + near(w, pitch, 'aim')) + more, s = H.s * wider * w.b.bat.launchK / T().BAT.launchK;
+    const a = F(-reach), b = F(reach), B = H.broad || [1, 0], // broad (7b2b, null: off; state.md 535): the bell's spread x this, its middle this many inches farther under
+      m = H.c1 * ((usual === undefined ? mean : usual) + near(w, pitch, 'aim')) + more - B[1], s = H.s * wider * B[0] * w.b.bat.launchK / T().BAT.launchK;
     const A = L.pnorm((-H.R - m) / s), Z = L.pnorm((H.R - m) / s), q = Math.abs(b - a) < 1e-9 ? 0.5 : clamp((F(off) - a) / (b - a), 0, 1);
     let v = m + s * L.qnorm(clamp(A + q * (Z - A), 1e-9, 1 - 1e-9));
     const D = H.draw;
@@ -517,7 +518,8 @@
     const past = A.over * end + A.climb.fall * Math.max(0, out0 - A.climb.from) - A.climb.rise * clamp(out0 - 30, -20, 20);
     // Where on the bat's round side. A ball met near the center stays in front; one glanced goes back or away (hit.keep).
     const x = place(w, pitch, off, mean, wide, reach, past - hand(w, pitch, 'over'), (1 + A.wide * end) * Math.exp(-hand(w, pitch, 'meet')), e.mean);
-    const glanced = !r.chance(1 / (1 + Math.pow(Math.abs((x * H.R - H.keep[0]) / H.keep[1]), H.keep[2])));
+    const K = H.keep, side = K.length > 3 && x * H.R < K[0] ? 3 : 1; // a topped ball (the bat over it) can have a cut of its own (7b2b)
+    const glanced = !r.chance(1 / (1 + Math.pow(Math.abs((x * H.R - K[0]) / K[side]), K[side + 1])));
     // The bat's climb there, degrees: more out front, for a higher pitch, a harder swing, a Lift swing and a hitter who lofts the ball
     // (loft: hidden, from the id), less for a ground-ball shape (step 1.3); the rest is his Launch rating's noise.
     const path = hitter.swingPath || 0; // Swing path (Session 11): Lift raises his launch angle and pulls more
@@ -552,7 +554,15 @@
     // A foul back or away (Session 33, step 2.1d item 1: squared-up % counted as Savant counts it, per bat contact with fouls)
     // gets its exit speed too, without the noise, and since 4b24 (520) its launch angle, as Savant's have: one that goes on backward
     // has its angle turned over. It has no direction. Kept apart from contact (out.ev, out.la), as it never goes to B3.ball. One that leaves backward is always one.
-    if (glanced || Math.abs(met.la) >= 90) { out.r = 'F'; out.ev = Math.round(Math.max(20, evOf(0)) * 10) / 10; out.la = Math.round(clamp(met.la > 90 ? 180 - met.la : met.la < -90 ? -180 - met.la : met.la, -89, 89) * 10) / 10; return out; }
+    if (glanced || Math.abs(met.la) >= 90) {
+      out.r = 'F';
+      // 7b2b (SWING.hit.graze, null: off; state.md 535): the bat's barrel hangs under the hands, so a ball sent up and back off it rolls over to the
+      // side and leaves lower (graze: degrees the roll varies), at the speed the collision itself gave it. Read only: no play hangs on it.
+      const roll = H.graze ? Math.cos((clamp(S.dir.tilt[0] - S.dir.tilt[1] * (pitch.z - 2.25), 15, 45) + r.normal(0, H.graze)) * RAD) : 0;
+      out.ev = Math.round(Math.max(20, H.graze ? met.ev : evOf(0)) * 10) / 10;
+      out.la = Math.round(clamp(H.graze ? Math.asin(clamp(Math.sin(met.la * RAD) * roll, -1, 1)) / RAD : met.la > 90 ? 180 - met.la : met.la < -90 ? -180 - met.la : met.la, -89, 89) * 10) / 10;
+      return out;
+    }
     const ev = evOf(r.normal(0, S.evSd));
     const la = clamp(met.la, -89, 89), lift = met.la - climb; // lift: the launch the bat's path didn't give
     // The direction (R2.4 steps 4b15d and 4b15e, SWING.dir), degrees toward the pull side: where the bat points (farther around the farther
