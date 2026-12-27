@@ -19879,7 +19879,7 @@ No new random numbers.
 
 ## 544. Step 7b2f2b: the outfield's clock by the lines. The turn is real: MLB's batters take second far more often when the fielder is running away from it, at the lines and in the gaps alike; our gaps hide it because our fielders have the ball too late there. The other three causes carry little or nothing, and about .3 s at left stays unexplained (measuring only, Dec 27, 2026; a cloud session on `claude/r24-07b2f2b`; nothing in `js/`)
 **Verdict**
-1. **The .8 s is smaller than 541 read it: .7 s at left, .4 s at right.** I sent MLB's own hits through our outfield with no infield in front of it. The rest of 541's figure is our infield: it stops 36 to 44 of 100 of the hits by the lines that MLB's let through, so 541 compared different balls. *That part belongs to 7b2f.*
+1. **The .8 s is smaller than 541 read it: .7 s at left, .4 s at right.** I sent MLB's own hits through our outfield with no infield in front of it. Some of 541's gap was our infield, which stops 36 to 44 of 100 of the hits by the lines that MLB's let through: at -42 to -38 our doubles read 35 of 100 behind our infield and 46 without it. *That part belongs to 7b2f.* On the lines themselves it makes no difference (73 and 73, 68 and 72); there the smaller figure is mostly the finer meter.
 2. **Cause 1, turning, passes at second base, and it isn't a thing of the lines.** Savant publishes, play by play, how likely a batter was to take second from the tracked distances and speeds. Where that is in doubt (10 to 90 of 100), batters beat it by 28 points when the fielder runs away from second, and fall 7 to 15 short of it when he runs at it. It is the same on low balls and flies, at the lines and in the gaps, in all three seasons. Worth **.3 to .6 s** from one end to the other. *Told: it would fail in the gaps. Wrong.*
 3. 🚩 **Our own clock has it backwards.** `BALL.chargeGain` throws .3 s sooner for any ball picked up 15 ft nearer home than he stood. By the lines that is 58 of 100 balls, nine in ten of them with his run 80 degrees or more away from the throw.
 4. 🚩 **Our gaps are right for a wrong reason.** There our fielder has the ball later than Savant's distances say (.35 s on low balls, more on the deep ones), and that pays for the turn he doesn't make.
@@ -19931,7 +19931,7 @@ The right side is in `out/links-ours.txt`. *The first two balls at the line get 
 |---|---|---|---|---|---|---|
 | Low balls | -7 | +3 | +12 | +23 | +29 | +28 (3) |
 | 14 to 28 degrees | -15 | -7 | -5 | +14 | +28 | +21 (1) |
-| All: 2024; 2025; 2026 *(0 to 60, 60 to 80, 80 to 100, 100 to 120, 120 up)* | -9 -4 -8 | +1 +2 +4 | +10 +13 +13 | +27 +29 +30 | +20 +20 +26 | |
+| All: 2024; 2025; 2026 *(0 to 60, 60 to 80, 80 to 100, 100 to 120, 120 up)* | -9 -2 -8 | +1 +1 +4 | +10 +13 +13 | +27 +29 +29 | +20 +21 +26 | |
 
 - **Beside its rivals** (one fit, 6,765 plays): the angle +1.75 of logit (error .29); by a line +.06 (.13); a low ball by a line +.49 (.14); at the wall -.38 (.18); left field +.58 (.08).
 - **In seconds:** a ft/s of the batter's speed moves Savant's estimate by .71 of logit and is worth .13 to .25 s, so the angle is worth **.3 to .6 s**, and "low and by a line" .1 to .2.
