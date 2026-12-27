@@ -1,5 +1,5 @@
 from lib7 import *
-m=mlb(); m=m[m.la.notna()]; o=ours('/root/w/rec/now-104.f32','/root/w/rec/now-105.f32')
+A=sys.argv[1:]; m=mlb(); m=m[m.la.notna()]; o=ours(*A)
 for n,a,b in KIND:
     M=[m[(m.y==y)&m.fair&m.la.ge(a)&m.la.lt(b)] for y in (2024,2025,2026)]; O=o[o.fair&o.la.ge(a)&o.la.lt(b)]
     print(n,'MLB  ',show(M[1].p)); print(n,'ours ',show(O.p),'wrong %.1f  (off the bat %.1f)'%(tv(H(O.p),sum(H(x.p) for x in M)),tv(H(O.p0),sum(H(x.p) for x in M))),'off bat',show(O.p0))

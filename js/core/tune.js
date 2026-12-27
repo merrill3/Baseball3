@@ -891,6 +891,7 @@
       tilt: [33.2, 7, 5.5] // the barrel hangs below the hands: degrees on a pitch 2.25 ft up, fewer a foot higher, and its spread. A ball met
                        // under its center goes the other way, a topped one to the pull side
     },
+    steer: null,       // MLB's own rule for the direction in place of `dir` (7b2a, state.md 534; tools/lib/audit/r24-07b2a/arms); null: off
     pathPull: 1.938,   // R2.3j3b (K1, state.md 298; owner's choice, Dec 18): degrees toward the pull side a SD of Swing Path; Lift pulls more
     foulLine: 90       // degrees from center past which a beaten-down ball is a foul at once; the real lines are B3.ball's (508)
   };
@@ -982,6 +983,7 @@
     dt: 0.02,          // integration step in the air, seconds
     sample: 0.05,      // the ball's path is kept every this many seconds (fielding and the play script): at 0.1 it slipped past gloves (498)
     startHeight: 3,    // feet: the ball's height at contact
+    low: null,         // low balls (7b2a, 534): { spin: true: topspin below 0 degrees too, height: feet up at contact, over: [from, to] degrees of launch over which that eases to startHeight }; null: off
     bounceUp: 0.33,    // share of the downward speed kept on a bounce (498: a chop came up too high)
     // An air ball's first bounce on the outfield grass (launched at 10+ degrees, landing grassFrom ft or more from home) loses forward
     // speed by the grass's friction, grassFric, and keeps at least grassOn of it (R2.3j3b, state.md 247 and 257; 521: one share, .68, sent

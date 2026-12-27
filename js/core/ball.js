@@ -107,9 +107,9 @@
     // The lift levels off again the farther under the ball it was hit (V.sat), so high balls come down in time; sidespin drags more
     // than backspin (V.m). state.md 515.
     const level = back > 0 ? 1 / Math.sqrt(1 + V.sat * V.sat * back * back / 900) : 1, rough = Math.sqrt(back * back + V.m * V.m * cut * cut);
-    const lift = c.la > 0 ? B.lift * air * level * back / g : 0, turn = (c.L ? 1 : -1) * B.lift * air * cut / g;
+    const low = B.low, lift = c.la > 0 || (low && low.spin) ? B.lift * air * level * back / g : 0, turn = (c.L ? 1 : -1) * B.lift * air * cut / g;
     const drag = B.drag * air * B.live * ((1 + V.drag * rough / g) * (1 + B.dragSd * (c.dragZ || 0)));
-    let vr = v * Math.cos(la), vh = v * Math.sin(la), h = B.startHeight, t = 0;
+    let vr = v * Math.cos(la), vh = v * Math.sin(la), h = low && low.height ? low.height + (B.startHeight - low.height) * Math.min(1, Math.max(0, (c.la - low.over[0]) / (low.over[1] - low.over[0]))) : B.startHeight, t = 0;
     let fair = null, short = false, decided = null, land = null, hr = null, wall = null, stop = null, dead = false;
     const pts = [[0, 0, 0, h, 0]];
     let next = every;
