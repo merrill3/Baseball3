@@ -1,4 +1,9 @@
+== try 1
 start 1312
 round 1 1264 of 536 cells | at1 0.202 fall 4.098 past 0.660 P late 0.056 P side 2.457 1B side 1.466 2B side 1.178 3B side 1.417 SS side 1.237
 round 2 1240 of 538 cells | at1 0.187 fall 4.392 past 0.654 P late 0.000 P side 5.403 1B side 1.365 2B side 1.188 3B side 1.427 SS side 1.260
 errors 0.014 0.052 0.033 0.031 0.434 0.081 0.028 0.059 0.032
+== try 2
+start 1414
+round 1 1180 of 535 cells | at1 0.188 fall 4.392 past 0.638 most 0.189 P side 5.702 1B side 1.668 2B side 1.199 3B side 1.685 SS side 1.281 corners late -0.085 middle late -0.013
+round 2 1163 of 536 cells | at1 0.221 fall 4.937 past 0.660 most 0.170 P side 6.000 1B side 1.718 2B side 1.167 3B side 1.696 SS side 1.224 corners late -0.107 middle late 0.024
