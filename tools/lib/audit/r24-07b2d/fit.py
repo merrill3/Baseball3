@@ -1,6 +1,6 @@
 # The flight refitted on MLB's distances, ball by ball (medians, so the fence can't bias it), holding today's time in the air and the bend.   python3 fit.py NAME=free,free[;key=val..] ..   -> out/fit.json
 from lib7d import *; from scipy.optimize import least_squares
-SC=dict(drag=.0001,lift=.0002,W=6,u0=3,at=3,k=.1,a=.2,sat=.2,m=.4,bdrag=.15,sl=.2,hk=.2,df=.1,pw=.05,ap=.2,cv=2)
+SC=dict(drag=.0001,lift=.0002,W=6,u0=3,at=3,k=.1,a=.2,sat=.2,m=.4,bdrag=.15,sl=.2,hk=.2,df=.1,pw=.05,ap=.2,cv=2,ls=.05)
 def load(Y,n=30000,seed=1):
     d,N=mlb(Y,la=(10,60),ev=75); d=d[~d.home_team.eq('COL')&d.dist.notna()&(d.dist>120)&(d.p.abs()<=46)]; w=np.where(d.la.between(18,42)&(d.ev>=94),3.,1.); d=d[np.random.default_rng(seed).random(len(d))<w/3*min(1,n/(w.sum()/3))].reset_index(drop=True); return aim(d)
 def med(d,q,Z,s=None): x=d.copy(); x['s0']=d.s0 if s is None else s; o=fly(x,q,far=True,Z=Z); s2=x.s0+.8*np.nan_to_num(d.p.values-o.dir5.fillna(o.dir).values); return np.where(d.out>0,o.r5,o.r),np.where(d.out>0,o.t5,o.t),s2

@@ -1,6 +1,6 @@
 # The flight refitted on marks the fence can't bias: how many balls land past a line beyond the fences (cells of direction, launch, speed) and the low quantiles of the rest; today's time in the air by launch and the bend held.   FJ=out.json python3 fit2.py NAME=free,..[;key:val] ..
 from lib7d import *; from scipy.optimize import least_squares; from fit import SC,bend
-SC.update(dragSd=.008,sd=1.); DD=[-45,-30,-15,0,15,30,45.01]; X0=np.array([365,395,418,418,395,370.]); LL=[14,18,22,26,31,36,42,50]; VV=[88,95,100,104,108,125]
+SC.update(dragSd=.008,sd=1.,dl=.3); DD=[-45,-30,-15,0,15,30,45.01]; X0=np.array([365,395,418,418,395,370.]); LL=[14,18,22,26,31,36,42,50]; VV=[88,95,100,104,108,125]
 def cells(d,D): return D*100+np.digitize(d.la,LL)*10+np.digitize(d.ev,VV)
 def load(Y): d,N=mlb(Y,la=(14.5,49.5),ev=88); d=d[~d.home_team.eq('COL')&d.dist.notna()&(d.dist>120)&(d.p.abs()<45)].reset_index(drop=True); return aim(d)
 class Mk:

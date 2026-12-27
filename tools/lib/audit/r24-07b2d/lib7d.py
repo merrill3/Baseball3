@@ -3,15 +3,15 @@ import numpy as np,pandas as pd,json,os,sys,glob; from numba import njit,prange
 W=24; FC='ev la sp pull L aa spinZ cutZ dragZ airZ park hit foul p hr hrh r pd t wall wallh fair half _'.split(); PK=json.load(open('/root/w/parks.json')); FE=np.array(PK['fence']); WA=np.array(PK['wall']); EL=np.array(PK['elev'],float); MTL=PK['id'].index('MTL'); FE=np.vstack([FE,FE[:1]]); WA=np.vstack([WA,WA[:1]])   # park 30: neutral air, for distances only
 B=PK['ball']; AIR=np.exp(-B['air']['k']*(EL-B['air']['ref'])/B['air']['height']); AIR=np.r_[AIR,1.]
 # the flight's numbers: today's. slice, hook: extra drag and lost lift a unit of side spin toward the other field and the pull side (0: none)
-Q0=dict(drag=B['drag'],lift=B['lift'],**{k:PK['bend'][k] for k in('W','u0','at','k','a','sat','m')},bdrag=PK['bend']['drag'],sd=PK['bend']['sd'],dragSd=B['dragSd'],airSd=B['airSd'],h0=3.,pw=.125,sl=0.,hk=0.,df=0.,ap=0.,cv=0.); QK=list(Q0)
+Q0=dict(drag=B['drag'],lift=B['lift'],**{k:PK['bend'][k] for k in('W','u0','at','k','a','sat','m')},bdrag=PK['bend']['drag'],sd=PK['bend']['sd'],dragSd=B['dragSd'],airSd=B['airSd'],h0=3.,pw=.125,sl=0.,hk=0.,df=0.,ap=0.,cv=0.,ls=0.,dl=0.); QK=list(Q0)
 vec=lambda q:np.array([float(q[k]) for k in QK])
 @njit(parallel=True,cache=True,fastmath=False)
 def _fly(ev,la,ps,aa,Z,air,fe,wa,far,Q):
-    n=len(ev); O=np.full((n,8),np.nan); drag0,lift0,WW,u0,at,k,a,sat,m,bdrag,sd,dsd,asd,h0,pw,sl,hk,df,ap,cv=Q; dt=.02
+    n=len(ev); O=np.full((n,8),np.nan); drag0,lift0,WW,u0,at,k,a,sat,m,bdrag,sd,dsd,asd,h0,pw,sl,hk,df,ap,cv,ls,dl=Q; dt=.02
     for i in prange(n):
         v=ev[i]*5280/3600; l=la[i]*np.pi/180; psi=ps[i]*np.pi/180; A=air[i]*(1+asd*Z[i,3]); z_=min(1.,max(-1.,ps[i]/20)); back=la[i]-u0-(a+ap*z_)*(aa[i]-9)+cv*z_+sd*Z[i,0]; cut=k*(ps[i]-at+sd*Z[i,1])
         S2=back*back+cut*cut; g=np.sqrt(S2+WW*WW); lev=1/np.sqrt(1+sat*sat*back*back/900) if back>0 else 1.; rough=np.sqrt(back*back+m*m*cut*cut); s_=max(0.,-cut)/g; h_=max(0.,cut)/g
-        L=(lift0*A*lev*back/g*(1-sl*s_-hk*h_)) if la[i]>0 else 0.; C=lift0*A*cut/g; D=drag0*A*(1+bdrag*rough/g+df*s_)*(1+dsd*Z[i,2])
+        L=(lift0*A*lev*back/g*(1-sl*s_-hk*h_)*max(0.,1+ls*Z[i,0])*(1+dl*dsd*Z[i,2])) if la[i]>0 else 0.; C=lift0*A*cut/g; D=drag0*A*(1+bdrag*rough/g+df*s_)*(1+dsd*Z[i,2])
         vr=v*np.cos(l); vh=v*np.sin(l); x=0.;y=0.;h=h0;t=0.;pr=0.;ph=0.;first=True;hr=False;wall=False; h5=h0; r5=0.
         while t<12:
             s=np.sqrt(vr*vr+vh*vh); slow=(140/max(s,20.))**pw; up=L*slow; pull=D*slow; ar=-pull*s*vr-up*s*vh; ah=-pull*s*vh+up*s*vr-32.174; vr0=vr;vh0=vh
