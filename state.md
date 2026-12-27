@@ -18476,3 +18476,28 @@ Command loses about a tenth of its worth in runs (error about as big) and a quar
 
   It was 12 and 11 on `p2c` (501b, everyone counted): 4b10 halved it, because contact now comes from timing, height and place and `PLATOON` touches none of them. Misses by type are close to MLB's. What is missing is **contact** (a left-handed hitter's sinkers from a left-hander: 81.4 mph against 85.5, ours 82.1 and 82.8) and **walks**.
 **Next: 4c** (`docs/overhaul/r24/04c-platoon.md`, report 533). Low balls (530b) wait for the outside answer.
+
+### 532b. The outside answer on low balls, tested: grass, dirt and the bounce aren't the cause; direction is about half, balls up the middle the rest (the architect, Dec 27, 2026)
+The owner pasted an answer to `gemini/low-liners.md`. Its tests, run on 208,738 MLB balls of 2024 to 2026 (`r24arch/bouncetests.py`, `lowdir.py`, `lowmid.py`; outputs in `out/`):
+| Its claim | Test | Verdict |
+|---|---|---|
+| Lively, fast ground brings the hits at 2 to 6 degrees: turf beats grass by 3 to 6 per 100 (wrong if under 1) | Same speed and angle, 88 to 102 mph: 2 to 4 degrees -2.1 ± 2, 4 to 6 +1.0 ± 2; -15 to 0 between -1.6 and +.2 | **Refuted** by its own line |
+| Hard choppers get their hits off the clay at home plate: first bounce within 13 ft beats 16 to 30 by 6 to 12 | 18.8, 20.9, 21.2 against 22.5 and 24.7; like for like within 1; 72 % of the hits reach the outfield | **Refuted** |
+| Our ball arrives slower when hit higher, and rolls too soon | Our own table; it stands | **True, and small** |
+| Its bounce numbers (half the friction, .45 up, 8 ft/s a second rolling) close 75 to 85 % of the gap | Played on a copy (12 settings): 2 to 6 rises, but -10 to 0 rises by 8 to 17 to far too many. Misses a cell 8.0, now 5.3. *Every* bounce rule lifts all low balls together | **Refuted as the cause** |
+| First basemen holding runners aren't in our game | They are (`spots.first`). A runner on first brings +5 to +7 at 2 to 6 degrees in MLB, +6 ± 2 in ours | Already there |
+| Hops aren't it: infielders touch as many non-outs in both | Its reading of our table is right | **Taken** |
+| Pitchers' deflections, about .7 a 100 | Named in .67 % of plays, hits every time (a play is only told so when it is a hit) | **True, small:** ours lack it |
+| Topped balls and low liners go in different directions | See below | **True, and the lead** |
+
+**What it is.** Hits per 100, same exit speeds, with 530b's topspin and contact height:
+| Launch from | -6 | -3 | 0 | 2 | 4 | 6 |
+|---|---|---|---|---|---|---|
+| Gap, ours less MLB | -.7 | +3.0 | -1.9 | **-4.2** | **-3.8** | -.3 |
+| Gap with MLB's directions | +.2 | +4.5 | +.2 | **-1.7** | **-2.0** | +1.3 |
+
+- **Direction is about half.** Ours send too many low balls up the middle (3 to 7 degrees, within 12 of center: 35 %, MLB 20) and too few to the pull corner (past 28: 21 against 34 %). This is 7b2's fault (520h), seen from another side.
+- **The rest is straight up the middle:** within 4 degrees of center 74 % are hits in MLB, 46 in ours; our second basemen and shortstops make 50 outs per 100 there, MLB's 23. *Careful:* scorers may mark an out where the fielder usually stands, which makes MLB's middle look emptier; the size isn't certain.
+**Ruled** (Claude's default): low balls stop being a step of their own. **They join 7b2, which moves up to right after 4c** (nearly all the curves still over 4 are its own, and low balls and double plays wait on it). In that order: the bend; then the topspin below 0 degrees and the contact height; then who gets balls up the middle; the bounce last, and only so that a ball hit higher never arrives slower.
+
+**Owner's choice (Dec 27, 2026):** wild pitchers' occasional very bad miss (their choice of Session 34) stays out: "im okay with dropping outlier wild pitches as you said".

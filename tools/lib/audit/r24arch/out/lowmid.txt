@@ -1,0 +1,16 @@
+ -45..-28 MLB  share  7.5, hits  65 | fielded for no hit by P  0.3 1B 17.5 2B  6.4 3B 11.0 SS  0.1 | hits touched first by infield  4.7, outfield 59.9
+ -45..-28 ours share  3.5, hits  80 | fielded for no hit by P  0.0 1B 16.8 2B  0.0 3B  3.2 SS  0.0 | hits touched first by infield  2.1, outfield 77.9
+ -28..-12 MLB  share 12.4, hits  51 | fielded for no hit by P  2.1 1B  0.2 2B 28.9 3B  7.2 SS 10.3 | hits touched first by infield  6.1, outfield 45.2
+ -28..-12 ours share 10.1, hits  57 | fielded for no hit by P  0.2 1B 14.7 2B 10.4 3B 17.1 SS  0.2 | hits touched first by infield  4.6, outfield 52.8
+ -12..-4  MLB  share  5.3, hits  31 | fielded for no hit by P  5.2 1B  0.1 2B 26.7 3B  0.1 SS 37.0 | hits touched first by infield  7.4, outfield 23.4
+ -12..-4  ours share  8.8, hits  36 | fielded for no hit by P  2.6 1B  0.0 2B 39.8 3B  1.4 SS 20.6 | hits touched first by infield  7.8, outfield 27.8
+  -4..4   MLB  share  7.0, hits  74 | fielded for no hit by P  3.2 1B  0.3 2B  7.1 3B  0.1 SS 15.5 | hits touched first by infield  7.1, outfield 66.7
+  -4..4   ours share 11.8, hits  46 | fielded for no hit by P  4.4 1B  0.0 2B 20.8 3B  0.0 SS 28.7 | hits touched first by infield  5.2, outfield 40.9
+   4..12  MLB  share  7.9, hits  78 | fielded for no hit by P  3.2 1B  0.2 2B  1.2 3B  0.0 SS 17.5 | hits touched first by infield  6.5, outfield 71.5
+   4..12  ours share 13.4, hits  76 | fielded for no hit by P  2.7 1B  0.0 2B  4.8 3B  0.0 SS 16.8 | hits touched first by infield  1.9, outfield 73.8
+  12..28  MLB  share 24.6, hits  35 | fielded for no hit by P  1.0 1B  0.0 2B 21.4 3B  1.6 SS 40.9 | hits touched first by infield  6.3, outfield 28.7
+  12..28  ours share 31.1, hits  36 | fielded for no hit by P  0.2 1B  2.0 2B 24.5 3B  4.5 SS 32.7 | hits touched first by infield  5.6, outfield 30.6
+  28..45  MLB  share 29.1, hits  47 | fielded for no hit by P  0.2 1B 10.8 2B 15.5 3B 25.1 SS  1.9 | hits touched first by infield  6.1, outfield 40.4
+  28..45  ours share 21.9, hits  41 | fielded for no hit by P  0.0 1B 23.4 2B  0.5 3B 34.9 SS  0.2 | hits touched first by infield  5.6, outfield 35.3
+
+MLB outs by SS and 2B, where marked: feet from home 10/50/90: [105. 122. 142.] | direction on the field, SS 5/25/50/75/95: [-26.8 -21.4 -17.2 -11.3  -0.8] 2B: [ 5.9 17.4 24.3 29.3 35.1]

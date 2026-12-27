@@ -1,0 +1,8 @@
+# Low balls (0 to 7 degrees, 80 mph up) by direction: who gets them, MLB beside ours (state.md 534).   python3 -I lowmid.py 'low csv glob' OURS.tsv ..
+import pandas as pd,numpy as np,sys,glob
+d=pd.concat([pd.read_csv(f,low_memory=False) for f in glob.glob(sys.argv[1])],ignore_index=True); d=d[d.launch_speed.ge(80)&~d.des.fillna('').str.contains('bunt')&d.hc_x.notna()].copy(); d['h']=d.events.isin(['single','double','triple']); raw=np.degrees(np.arctan2(d.hc_x-125.42,198.27-d.hc_y)); d['raw']=raw
+d['dir']=raw*np.where(d.stand=='R',-1,1); d['f']=d.hit_location; d['far']=2.33*np.hypot(d.hc_x-125.42,198.27-d.hc_y)
+o=pd.concat([pd.read_csv(f,sep='\t',names=['la','ev','dir','res','fl','on']) for f in sys.argv[2:]]); o=o[o.res.notna()&o.la.between(0,7)&o.ev.ge(80)].copy(); o['h']=o.res.isin(['1B','2B','3B','HR']); o['f']=o.fl.map({'P':1,'C':2,'1B':3,'2B':4,'3B':5,'SS':6,'LF':7,'CF':8,'RF':9})
+for a,b in ((-45,-28),(-28,-12),(-12,-4),(-4,4),(4,12),(12,28),(28,45)):
+    for n,D in (('MLB',d),('ours',o)): q=D[D.dir.between(a,b)]; print('%4d..%-3d %-4s share %4.1f, hits %3.0f | fielded for no hit by P %4.1f 1B %4.1f 2B %4.1f 3B %4.1f SS %4.1f | hits touched first by infield %4.1f, outfield %4.1f'%(a,b,n,100*len(q)/len(D),100*q.h.mean(),*(100*((~q.h)&(q.f==k)).mean() for k in (1,3,4,5,6)),100*(q.h&(q.f<7)).mean(),100*(q.h&(q.f>=7)).mean()))
+q=d[(~d.h)&d.f.isin([4,6])]; print('\nMLB outs by SS and 2B, where marked: feet from home 10/50/90:',np.percentile(q.far,[10,50,90]).round(),'| direction on the field, SS 5/25/50/75/95:',np.percentile(q[q.f==6].raw,[5,25,50,75,95]).round(1),'2B:',np.percentile(q[q.f==4].raw,[5,25,50,75,95]).round(1))
