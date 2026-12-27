@@ -1,0 +1,29 @@
+within 4 degrees of center                   n  5872 | MLB 12.2 +- 0.4 | our flight in MLB's own parks 15.9 | in ours 14.2
+within 7 degrees of center                   n 10199 | MLB 12.8 +- 0.3 | our flight in MLB's own parks 16.7 | in ours 15.3
+within 10 degrees of center                  n 14403 | MLB 13.4 +- 0.3 | our flight in MLB's own parks 17.4 | in ours 16.3
+  7, 2024                                    n  3342 | MLB 13.3 +- 0.6 | our flight in MLB's own parks 15.9 | in ours 14.6
+  7, 2025                                    n  3540 | MLB 12.7 +- 0.6 | our flight in MLB's own parks 18.3 | in ours 16.8
+  7, 2026                                    n  3317 | MLB 12.5 +- 0.6 | our flight in MLB's own parks 15.8 | in ours 14.3
+  7, right-handers                           n  5533 | MLB 12.6 +- 0.4 | our flight in MLB's own parks 16.7 | in ours 15.3
+  7, left-handers                            n  4666 | MLB 13.0 +- 0.5 | our flight in MLB's own parks 16.7 | in ours 15.2
+  7, launch 18 to 22                         n  2162 | MLB 4.3 +- 0.4 | our flight in MLB's own parks 7.4 | in ours 6.4
+  7, launch 22 to 26                         n  2151 | MLB 17.6 +- 0.8 | our flight in MLB's own parks 22.5 | in ours 20.8
+  7, launch 26 to 30                         n  2076 | MLB 23.7 +- 0.9 | our flight in MLB's own parks 29.9 | in ours 27.4
+  7, launch 30 to 35                         n  2061 | MLB 14.4 +- 0.8 | our flight in MLB's own parks 18.7 | in ours 17.2
+  7, launch 35 to 42                         n  1749 | MLB 2.7 +- 0.4 | our flight in MLB's own parks 3.0 | in ours 2.5
+  7, speed 94 to 98                          n  3038 | MLB 0.0 +- 0.0 | our flight in MLB's own parks 0.2 | in ours 0.1
+  7, speed 98 to 101                         n  2441 | MLB 1.2 +- 0.2 | our flight in MLB's own parks 3.3 | in ours 2.5
+  7, speed 101 to 104                        n  2287 | MLB 11.2 +- 0.7 | our flight in MLB's own parks 16.8 | in ours 14.6
+  7, speed 104 to 107                        n  1532 | MLB 31.7 +- 1.2 | our flight in MLB's own parks 40.3 | in ours 37.4
+  7, speed 107 to 125                        n   901 | MLB 59.4 +- 1.6 | our flight in MLB's own parks 68.1 | in ours 65.0
+  7, wall 0.0 to 7.5 ft                      n  3259 | MLB 12.9 +- 0.6 | our flight in MLB's own parks 17.6 | in ours 14.6
+  7, wall 7.5 to 8.5 ft                      n  4608 | MLB 13.4 +- 0.5 | our flight in MLB's own parks 16.8 | in ours 15.8
+  7, wall 8.5 to 12.0 ft                     n  1630 | MLB 12.0 +- 0.8 | our flight in MLB's own parks 15.9 | in ours 14.7
+  7, wall 12.0 to 30.0 ft                    n   702 | MLB 10.4 +- 1.2 | our flight in MLB's own parks 13.4 | in ours 15.6
+the balls to the lines (past 40 degrees): 
+  left line, right-handers (pulled)          n  1345 | MLB 63.7 +- 1.3 | our flight in MLB's own parks 57.6 | in ours 59.3
+  left line, left-handers (opposite)         n   389 | MLB 20.1 +- 2.0 | our flight in MLB's own parks 19.9 | in ours 21.5
+  right line, right-handers (opposite)       n   513 | MLB 25.9 +- 1.9 | our flight in MLB's own parks 29.2 | in ours 26.2
+  right line, left-handers (pulled)          n  1276 | MLB 63.9 +- 1.3 | our flight in MLB's own parks 60.0 | in ours 60.7
+homers to center: MLB distance 420.5, our flight with no draws 415.3
+balls 30 ft short of it: MLB 349.3, ours 354.2
