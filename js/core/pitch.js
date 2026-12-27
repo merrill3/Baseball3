@@ -485,7 +485,7 @@
     // The bat passes farther over the ball at its end and past climb.from inches out front, where it has begun to climb over it.
     const past = A.over * end + A.climb.fall * Math.max(0, out0 - A.climb.from) - A.climb.rise * clamp(out0 - 30, -20, 20);
     // Where on the bat's round side. A ball met near the center stays in front; one glanced goes back or away (hit.keep).
-    const x = place(w, pitch, off, mean, wide, reach, past - hand(w, pitch, 'over'), 1 + A.wide * end, e.mean), glanced = !r.chance(1 / (1 + Math.pow(Math.abs((x * H.R - H.keep[0]) / H.keep[1]), H.keep[2])));
+    const x = place(w, pitch, off, mean, wide, reach, past - hand(w, pitch, 'over'), (1 + A.wide * end) * Math.exp(-hand(w, pitch, 'meet')), e.mean), glanced = !r.chance(1 / (1 + Math.pow(Math.abs((x * H.R - H.keep[0]) / H.keep[1]), H.keep[2])));
     // The bat's climb there, degrees: more out front, for a higher pitch, a harder swing, a Lift swing and a hitter who lofts the ball
     // (loft: hidden, from the id), less for a ground-ball shape (step 1.3); the rest is his Launch rating's noise.
     const path = hitter.swingPath || 0; // Swing path (Session 11): Lift raises his launch angle and pulls more
@@ -505,7 +505,7 @@
     // level, not a skill; its removal waits for R2.3's second half with Gate 1 (state.md 223, 231)
     // R2.4 step 4b10h (SWING.barrelSlip): in MLB a faster bat loses little on its best-hit balls and more on the middling ones, so a
     // part of its price multiplies what a mishit loses, e^(barrelSlip x mph of his average bat speed above BAT.batSpeed).
-    const sq = hitter.square * familiar(w).square * w.p.pit.soft * Math.exp(S.barrelSlip * (hitter.batSpeed - T().BAT.batSpeed) - hand(w, pitch, 'square'));
+    const sq = hitter.square * familiar(w).square * w.p.pit.soft * Math.exp(S.barrelSlip * (hitter.batSpeed - T().BAT.batSpeed));
     // Off center: a share (hit.off) of what the collision itself loses against a square hit, to hit.edge.lose; a ball met on its upper half
     // (the bat over it) loses more, growing with the inches (hit.edge: state.md 512).
     const E = H.edge, offCenter = Math.min(0.95, sq * H.off * Math.pow(Math.max(0, 1 - met.ev / square.ev), E.lose));

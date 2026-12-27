@@ -1,0 +1,8 @@
+== MLB: homers a team-game 1.144, strikeouts 22.38 walks 8.22, wOBA 0.3104 on contact 0.3600, exit speed 88.38, 95+ 39.4, misses 25.27
+  left  (456, same hand 24%) wOBA +43.0±2.9 K -2.34±0.27 BB +2.05±0.16 HR +1.28±0.08 contact +45.2±4.0
+        true sd of the edge 5 (squared 25 ± 242)
+        exit speed opposite/same: FF 90.8/89.9 +0.9 SI 91.7/85.6 +6.1 FC 88.5/85.3 +3.3 SL 89.7/85.1 +4.5 ST 88.3/83.4 +4.9 CU 88.8/85.9 +2.9 CH 86.2/85.0 +1.2
+  right (833, same hand 69%) wOBA +19.1±2.2 K -0.73±0.19 BB +1.31±0.13 HR +0.32±0.07 contact +20.5±2.9
+        true sd of the edge 10 (squared 93 ± 194)
+        exit speed opposite/same: FF 90.2/91.4 -1.2 SI 92.2/88.0 +4.1 FC 88.2/87.8 +0.4 SL 88.7/86.5 +2.3 ST 86.4/85.2 +1.1 CU 87.6/86.7 +0.9 CH 85.7/87.3 -1.6
+  all plate appearances against the opposite hand: 55.6% (switch hitters 11.2% of all)
