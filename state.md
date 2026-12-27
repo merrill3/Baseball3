@@ -19036,11 +19036,11 @@ Replayed on 104 and 105 before the report came (535b): the speeds hold on my own
 6. *State and saves:* none.
 7. **A prediction:** the paper finds most of it at the opposite field (homers of 100 hard flies in the outer third there: MLB 36, ours 46; and 7.6 of 100 such flies go there, MLB 4.6: `r24-07b2c/out/hrcheck.txt`), and its cause is side spin: our opposite-field flies lose too little carry. *Hypothesis.* Mended, homers come to 1.14 to 1.17 and doubles rise a little. **Main risk:** the cause is in what our contact gives the ball (spin), and mending it moves launch or direction again.
 
-## 537. Step 7b2d: homers and runs are inside their gates again, and the flight's fault is found and mended; five rows still miss, four of them narrowly (Dec 27, 2026; a cloud session on `claude/r24-07b2d`; a lever, off by default)
+## 537. Step 7b2d: homers are back inside their gate and a fault in the flight is mended, but the curve doesn't hold everywhere: five rows still miss, one by a lot (Dec 27, 2026; a cloud session on `claude/r24-07b2d`; a lever, off by default)
 **Verdict**
 1. **Homers 1.159 (gate 1.104 to 1.185; the base 1.188 on the same seasons), runs 4.40.** Most homer rows moved toward MLB's.
-2. **The cause:** each ball draws how much it drags, and that draw left its lift alone. In MLB the two move together. So our carry spread too much from ball to ball at 20 to 35 degrees, and the extra went over the fence.
-3. 🚩 **The step's goal is only partly met. Five rows fail on the judged seasons beyond doubt or by a hair:** hard flies to the opposite third (46 of 100 go out, MLB 36: by far the largest miss), launch 20 to 30 (+4.5 and +3.6, 3 allowed), MLB's balls at our rates (4.56, gate 4.55), the center side of the pull field (+4.2, 4 allowed), and doubles (1.453, base 1.467; MLB 1.58). Two more miss by .05: launch 40 to 50, and right-handers' pulled homers. I had told the first two as misses.
+2. **The likeliest cause** (one doubt under *Not sure*)**:** each ball draws how much it drags, and that draw left its lift alone. In MLB the two move together. So our carry spread too much from ball to ball at 20 to 35 degrees, and the extra went over the fence.
+3. 🚩 **The step's goal is only partly met. Five measures fail on the judged seasons:** hard flies to the opposite third (46 of 100 go out, MLB 36: by far the largest miss), launch 20 to 30 (+4.5 and +3.6, 3 allowed), MLB's balls at our rates (4.56, gate 4.55), the center side of the pull field (+4.2, 4 allowed), and doubles (1.453, base 1.467; MLB 1.58). Launch 40 to 50 and right-handers' pulled homers are over by .05 as well. I had told the first two as misses.
 4. 🚩 **536a's guess was wrong:** our opposite flies lose as much carry as MLB's. Ours go out more because the balls we send there are hit harder, higher and nearer the line.
 5. *I would take arm g as the base for 7b2e, still off.* One try used of two.
 
