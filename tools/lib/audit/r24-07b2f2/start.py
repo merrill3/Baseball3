@@ -1,0 +1,11 @@
+# 7b2f2, cause B: how far MLB's outfielders really stand from their average spot. Savant's outfield plays one by one (oaa-data, 2024 and 2025; start in cells of 15 ft, whose own spread, 4.3 ft, is taken out), by batter's side: average, and the spread in feet sideways and in depth, in all, inside a park (the home side's), inside a park and month. Ours: BALL.spot.of 17 each way, clipped at 2.5, plus the park's depth.   python3 -I -W ignore start.py
+import pandas as pd,numpy as np,glob,json; from multiprocessing import Pool
+def a(f): return pd.DataFrame([dict(y=x['year'],mo=x['api_game_date_month_mm'],club=x['fld_name_abbrev'],home=str(x['is_home_fld'])=='1',side=x['resp_bat_side'],pos=int(x['target_id']),role=x['fielder_role_display_name'],ev=float(x['h_launch_speed'] or 0),hit=str(x['is_hit_into_play_basehit'])=='1',ft=x['intercept_point_distance_for_fielder'],esr=x['adj_estimated_success_rate'],way=x['intercept_direction_group'],pl=x['target_mlb_id'],ix=x['intercept_point_x'],iy=x['intercept_point_y'],sx=x['intercept_fielder_starting_position_x'],sy=x['intercept_fielder_starting_position_y']) for x in json.load(open(f)) if str(x['target_id']) in '789'])
+if __name__=='__main__':
+    with Pool(4) as P: A=pd.concat(P.map(a,sorted(glob.glob('/root/w/oaa/202[45]-*.json'))))
+    A.to_pickle('/root/w/ofa.pkl'); A['x']=A.sx+7; A['z']=A.sy-6.5; A['r']=np.hypot(A.x,A.z); A['d']=np.degrees(np.arctan2(A.x,A.z)); A['lat']=np.nan; print(len(A),A.role.value_counts().head(8).to_dict()); c=15**2/12
+    print('side pos      n  | feet, degrees | sideways: all, within club-home, 5 20 50 80 95 % | depth: all, within club-home, 5 20 50 80 95 %')
+    for s in 'RL':
+        for p in (7,8,9):
+            q=A[(A.side==s)&(A.pos==p)].copy(); q=q[(q.r-q.r.median()).abs()<90]; m=np.radians(q.d.mean()); R=q.r.mean(); q['lat']=(q.x*np.cos(m)-q.z*np.sin(m)); q['dep']=q.x*np.sin(m)+q.z*np.cos(m); g=q[q.home].groupby('club'); f=lambda k:'%5.1f %5.1f  '%(np.sqrt(q[k].var()-c),np.sqrt((g[k].var()*g.size()).sum()/g.size().sum()-c))+' '.join('%4.0f'%v for v in np.quantile(q[k]-q[k].mean(),[.05,.2,.5,.8,.95]))
+            print('%s %d %7d | %5.1f %6.2f | %s | %s'%(s,p,len(q),R,q.d.mean(),f('lat'),f('dep')))

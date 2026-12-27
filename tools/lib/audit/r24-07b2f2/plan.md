@@ -18,3 +18,12 @@
 **What I expect** (guesses): A 20 %, B 50 %, C 10 %, D 20 %, E small. Our outfielder runs the best line from the first instant to a ball on the ground; MLB's has to cut it off, turn toward the line and pick up a ball that is moving away. That costs time only where he runs sideways, so by the lines and not on balls hit at him.
 
 **Faults it may uncover:** doubles on flies in the gaps are at MLB's or over. The same outfielder, throw and choice serve flies, so a mend in B, C or D reaches them unless it is tied to a ball on the ground by the line.
+
+# Part 1. What was measured (Dec 27, 2026)
+Everything is in `state.md` 541; the tables are in `out/`. Against the guesses above:
+1. A, guessed at 20 %: nothing shown. Faster grass mends a fifth and spoils the gaps; slower grass makes the lines worse.
+2. B, guessed at 50 %: right that he has the ball later, and only by the lines; **why isn't shown.** My reason (he has to cut off a ball that crosses him) is refuted: soft balls, which hardly move by then, are short by as much.
+3. C, guessed at 10 %: none. D, guessed at 20 %: none. E: small.
+4. Not in the fork: a hit isn't always written where it was picked up; outfielders' spots scatter too much in ours.
+
+No told numbers for Part 3's rows were written, because nothing is built: the only thing that meets most rows is a delay with no cause behind it (`late.sh`).

@@ -1,0 +1,11 @@
+low, from            -46   -42   -38   -32   -24   -12    12    24    32    38    42
+R MLB                95    83    17     1    11     4     8     1     5    32    72
+L MLB                82    50    11     1     9     5    10     1     9    73    91
+R g                 -16   -37    -8    -0    +3    +1    +1    -0    -3   -15   -29   become -8.0, balls through 268.2 (MLB 292.4)
+L g                 -32   -27    -6    -1    +0    +2    +7    +0    -2   -26    -9   become -4.1, balls through 264.8 (MLB 289.7)
+R d05                -6   -26    -7    -0    +3    +1    +1    -0    -2    -3    -6   become -3.6, balls through 268.2 (MLB 292.4)
+L d05               -10   -21    -6    -1    +0    +2    +7    +0    -1   -17    +2   become -0.4, balls through 264.8 (MLB 289.7)
+R d08                -2   -20    -7    -0    +3    +1    +1    -0    -2    +2    +5   become -1.4, balls through 268.2 (MLB 292.4)
+L d08                -3   -12    -6    -1    +0    +2    +7    +0    -1   -12    +6   become +1.6, balls through 264.8 (MLB 289.7)
+R d11                +1   -13    -7    -0    +3    +1    +1    -0    -1   +12   +13   become +0.8, balls through 268.2 (MLB 292.4)
+L d11                +9    -2    -6    -1    +0    +2    +7    +0    -1    -7    +7   become +3.4, balls through 264.8 (MLB 289.7)
