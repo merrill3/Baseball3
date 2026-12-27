@@ -1,0 +1,4 @@
+// 7b2a2: the manager test "a bullpen running low lasts" counts tired arms called in 320 short-handed games (more than 80 needed). The same count on many more.   LEVERS=.. B3_TWEAK=.. node tired.js FROM TO   (as the test: 0 320)
+const { loadCore } = require('../../load'), { ratedPair } = require('../../testteams'), B3 = loadCore(); let c = 0, a = +process.argv[2], z = +process.argv[3];
+for (let n = a; n < z; n++) { const t = ratedPair(B3.rng.create('4e:' + n)); for (const s of [t.away, t.home]) { s.resting = s.bullpen.slice(2, 5); s.bullpen = s.bullpen.slice(0, 2); } const x = B3.game.sim(Object.assign(t, { type: 'regular', rng: B3.rng.create('4e game:' + n) })); c += x.teams[0].called.length + x.teams[1].called.length; }
+console.log(c + ' tired arms in ' + (z - a) + ' games: ' + (320 * c / (z - a)).toFixed(1) + ' for 320');
