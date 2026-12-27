@@ -1,0 +1,5 @@
+L k54        misfit 11530 (time 10) | by 0.1094 a 0.3235 m 1.808 bdrag 0.5733 u0 10.78 W 29.9 lift 0.002663 k 0.54 | turns 35 pulled, 25 opposite, center:    70   -83   -35
+y26 k54        misfit 11512 (time 1) | by 0.095 a 0.3253 m 1.786 bdrag 0.5666 u0 10.6 W 31.08 lift 0.002695 k 0.54 | turns 35 pulled, 25 opposite, center:    69   -84   -34
+roof k54        misfit 9797 (time 4) | by 0.09386 a 0.2975 m 1.65 bdrag 0.6031 u0 10.61 W 32.36 lift 0.002768 k 0.54 | turns 35 pulled, 25 opposite, center:    69   -85   -34
+R k54        misfit 10778 (time 10) | by 0.06455 a 0.3255 m 1.684 bdrag 0.6005 u0 10.56 W 31.77 lift 0.002752 k 0.54 | turns 35 pulled, 25 opposite, center:    70   -85   -34
+open k54        misfit 11425 (time 6) | by 0.08017 a 0.3366 m 1.705 bdrag 0.5889 u0 10.72 W 30.29 lift 0.002687 k 0.54 | turns 35 pulled, 25 opposite, center:    70   -85   -35

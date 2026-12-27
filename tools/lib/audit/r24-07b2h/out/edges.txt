@@ -1,0 +1,11 @@
+launch -20 to  -5: carry  -0.0  -0.0   0.0 ft, time   0.000   0.000   0.000 s (10th 50th 90th of the change) | carry was 12
+launch  -5 to   0: carry  -0.0   0.0   0.0 ft, time   0.000   0.000   0.000 s (10th 50th 90th of the change) | carry was 30
+launch   0 to   5: carry  -2.7   0.0   2.7 ft, time  -0.020   0.000   0.020 s (10th 50th 90th of the change) | carry was 65
+launch   5 to  10: carry  -7.3   0.1   6.7 ft, time  -0.080   0.000   0.060 s (10th 50th 90th of the change) | carry was 131
+launch  10 to  14: carry  -9.9   0.2   9.2 ft, time  -0.120   0.000   0.100 s (10th 50th 90th of the change) | carry was 208
+launch  40 to  50: carry  -1.4  -0.4   0.7 ft, time  -0.020   0.000   0.020 s (10th 50th 90th of the change) | carry was 287
+launch  50 to  60: carry  -1.9  -0.9  -0.1 ft, time  -0.020   0.000   0.000 s (10th 50th 90th of the change) | carry was 223
+launch  60 to  75: carry  -1.8  -1.0  -0.2 ft, time  -0.020   0.000   0.000 s (10th 50th 90th of the change) | carry was 136
+floor of the shape (mean/middle) 88 up: all, right, left ['1.2/1.6', '1.7/2.1', '1.8/2.1']
+floor of the shape (mean/middle) 95 up: all, right, left ['1.2/1.5', '1.9/2.2', '1.8/2.3']
+floor of the shape (mean/middle) 101 up: all, right, left ['1.4/1.5', '1.6/2.0', '2.0/2.2']

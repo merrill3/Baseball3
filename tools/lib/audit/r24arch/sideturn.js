@@ -40,3 +40,13 @@ if (A === 'fit') { // which backspin-by-direction and sidespin size does MLB's c
   console.log('best', best[0].toFixed(1), best[1], best[2]); best[3].forEach((r, i) => console.log(M[i][0], 'best', shape(r).map(v => v.toFixed(0).padStart(4)).join(''), '| MLB', shape(M[i][1]).map(v => v.toFixed(0).padStart(4)).join(''), '| ours', shape(rows(ours)[i]).map(v => v.toFixed(0).padStart(4)).join('')));
   for (const s of [-25, 0, 35]) { const a = nathan(98, 28, s, { tau: 25, wb: -763 + 120 * 28 - best[1] * s, sk: best[2] }), o = ours(98, 28, s); console.log(`98 mph 28 deg, started ${s}: best fit turns ${a.turn.toFixed(0)} ft, ours ${o.turn.toFixed(0)}`); }
 }
+if (A === 'climb') { // 545's point: with the bat's climb by where the ball lands (MLB's means, climbdir.py), what does our flight's shape read?
+  const M = fs.readFileSync(process.argv[3], 'utf8').split('\n').filter(l => / MLB /.test(l)).map(l => { const a = l.split('|')[0].trim().split(/\s+/); return [+a[0], a.slice(2).map(Number)]; }), CL = JSON.parse(fs.readFileSync(process.argv[4] || "climbdir.json", "utf8"));
+  const shape = r => r.map(v => v - r[4]); const fly = (la, s, aa) => { const f = B3.ball.flight({ ev: 98, la, sp: -s, pull: s, L: false, aa }), l = f.land; return out(l.x, l.y, l.t, -s * D); };
+  const aaAt = (la, dir) => { const r = CL[String(la)], x = Math.max(0, Math.min(8, (dir + 40) / 10)), i = Math.min(7, Math.floor(x)); return r[i] + (r[i + 1] - r[i]) * (x - i); };
+  for (const mode of ['one bat', 'climb by direction']) { let e = 0, n = 0; const lines = [];
+    M.forEach(([la, mr]) => { const pts = []; for (let s = -62; s <= 62; s += 1) { let a = fly(la, s, undefined); if (mode !== 'one bat') for (let k = 0; k < 3; k++) a = fly(la, s, aaAt(la, a.dir)); pts.push([a.dir, a.r]); }
+      const row = []; for (let lo = -45; lo < 45; lo += 10) { const q = pts.filter(p => p[0] >= lo && p[0] < lo + 10); row.push(q.reduce((x, p) => x + p[1], 0) / q.length); }
+      const a = shape(row), b = shape(mr); a.forEach((v, k) => { if (k !== 4) { e += (v - b[k]) ** 2; n++; } }); lines.push(`${la} ours ${a.map(v => v.toFixed(0).padStart(4)).join('')} | MLB ${b.map(v => v.toFixed(0).padStart(4)).join('')}`); });
+    console.log(mode, ': shape off', Math.sqrt(e / n).toFixed(1)); lines.forEach(l => console.log('  ' + l)); }
+}

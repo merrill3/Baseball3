@@ -19827,6 +19827,8 @@ No new random numbers.
 7. **A prediction:** the second baseman's spot and a reach that is narrower far out and surer close by open the holes: every step of "gets through" within 6; through of 1,000 from 185 and 177 to about 190 and 193; hits at 2 to 4 degrees up 2 to 3 points; runs up .03 to .05. **Main risk:** the pitcher's 24 too many need a cause of their own (how fast a pitcher gets a glove on a ball hit back), and without it the middle stays too closed.
 
 ### 542b. Gemini's answer on the side turn, tested: its size is about right, and MLB's carry shows a thing our flight lacks, backspin that changes with the ball's direction (Dec 27, 2026; the architect; `r24arch/sideturn.js`, `sideturn.py`, `out/sideturn-*.txt`)
+🚩 ***Corrected by 545 and 545a:** the test below flew our balls with no bat, one average climb for all. Our flight already takes backspin off pulled balls through the bat's climb; with it the same script reads 3.6 ft off, not 12.2. The "new mechanism" and the turn of "70 ft" don't stand. What stands: the turn's size is real, and ours to the opposite field is larger than Nathan's.*
+
 **What was asked** (537c, `gemini/side-turn.md`): our fit makes a 98 mph fly at 28 degrees turn 81 to 84 ft when pulled and 96 to 101 to the opposite field. Is that real?
 
 **The answer's claims, and each one's test**
@@ -20052,3 +20054,150 @@ The right side is in `out/links-ours.txt`. *The first two balls at the line get 
 - **A batter's speed counts for too much everywhere** (slow batters .3 to .6 s later than fast ones in nearly every band).
 
 **Order now:** 7b2f, the infield's reach (running) · **7b2h, the spin by direction** (its paper running; built after 7b2f) · 7b2f2, the outfield's throw, on 544b's verdict · 7b2g, hard contact's second try with the bats' timing · the outfielders' spots with hits on flies · the strikeouts' spread, measured · 4c's last try · 4d. **Seeds:** 441 to 444 to 7b2h; 445 to 448 to 7b2f2.
+
+## 545. Step 7b2h, Part 1 (paper): the fault is much smaller than 542b read. Our flight already takes backspin off pulled balls, through the bat's climb; the 12.2 ft came from flying every ball off one average bat. With real bats and the scatter it is 4.4 ft on MLB's balls and 4.9 on ours. A small refit is ready and waits for a word (Dec 27, 2026; a cloud session on `claude/r24-07b2h`; paper only, nothing in `js/`)
+**Verdict**
+1. 🚩 **The step's reason mostly falls away.** `sideturn.js` gave the flight no bat, so every ball got the climb of an average swing. MLB's bats climb about 2 degrees on balls that land by the opposite line and about 17 by the pull line, and our flight has always read that as less backspin. *The same script with only the bat's climb put in reads 3.9 ft off, not 12.2* (Nathan's flight, fitted: 4.4). Our map turns over with launch as MLB's does.
+2. **Backspin hangs on how the ball was met, and a little on where it goes too.** Fitted ball by ball: .30 degrees of backspin lost for each degree of climb (ours has .52) and .09 for each degree of direction (ours has 0).
+3. **MLB's carry can't size the side turn.** Turns of 60, 70, 80 and 90 ft to the pull side fit it equally well. 542b's "70" came from his flight without the bats.
+4. **What a refit (`k54`) still mends:** the hardest balls (101 up: 7.5 to 5.4 ft off), low liners off MLB's bats that spread too wide, and the turn's row. **What it costs:** the opposite third's homers rise about 2 of 100, away from MLB.
+5. 🚩 *My pick: don't build it now.* Do 7b2g first. Our bats' climb is too alike from ball to ball, and the refit leans on that climb. Then judge `k54` on mended bats. If you want it now, it is ready, with four rows told to fail (part 6).
+
+**1. Where the 12.2 went** (95 to 101 mph, seven launch bands, ft off in shape; MLB 2024-25)
+| Reading | Off |
+|---|---|
+| Mean balls, one bat for every direction (542b's way), in my copy of the flight | 11.9 |
+| Mean balls, MLB's own mean climb at that launch and direction | **3.8** |
+| 542b's own script on today's game: as it was; with the climb by direction | 12.2; **3.9** |
+| MLB's own balls and bats, with the draws, starts weighted so they land where MLB's do | **4.4** |
+| ... the same with one bat for every direction | 12.2 |
+| ... the same with the climb's part switched off | 12.0 |
+| Our played balls (104 to 107) | **4.9** (by medians 5.4) |
+| MLB's own noise; 2026 against 2024-25 | 1.2; 2.4 |
+
+*So the scatter matters little (3.8 without the draws); the bat is nearly everything.*
+
+**2. The map, whole** (`out/map.txt`, `out/map-26.txt`: 10th, 50th and 90th in every cell, by speed and side). At 95 to 101 mph, where it landed, medians, ft:
+| Launch | | -45 | -35 | -25 | -15 | -5 | 5 | 15 | 25 | 35 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 10 to 14 | MLB | 230 | 232 | 235 | 237 | 231 | 224 | 207 | 201 | 194 |
+| | played | 229 | 228 | 234 | 233 | 234 | 230 | 218 | 210 | 200 |
+| 18 to 22 | MLB | 308 | 318 | 329 | 337 | 344 | 340 | 332 | 314 | 296 |
+| | played | 309 | 315 | 327 | 335 | 342 | 347 | 340 | 322 | 310 |
+| 26 to 30 | MLB | 338 | 350 | 361 | 370 | 377 | 378 | 379 | 373 | 361 |
+| | played | 341 | 348 | 360 | 368 | 375 | 378 | 377 | 369 | 359 |
+| 35 to 40 | MLB | 335 | 338 | 343 | 348 | 350 | 355 | 357 | 360 | 356 |
+| | played | 333 | 338 | 344 | 349 | 352 | 355 | 355 | 353 | 349 |
+
+- **What is left is one shape:** pulled low balls 6 to 14 ft too long, pulled high ones 2 to 7 too short. It is 542b's fault at about a third of its size.
+- **By speed** (played, mean): 88 to 95 4.4; 95 to 101 4.9; 101 up **7.5**. **By side:** right-handers 4.1, 4.0, 5.9; left-handers 5.4, 6.7, **11.4**.
+- 🚩 **The spread** (10th to 90th, by launch, 95 to 101): MLB 56 56 45 34 30 31 34; MLB's balls in our flight **67 62 49** 36 31 32 35; played 67 57 47 35 32 34 36.
+- **Roofs don't ask for another fit.** Roofed parks carry .4 to 1.8 ft farther, nearly alike in every direction. Pull less opposite differs by -1.3 to +.9 (error .5 to .8). Fitted apart: direction .09 roofed, .08 open; climb .30, .34.
+
+**3. What it is tied to** (`tied.py`; at one landing place, launch and speed; in degrees of backspin a unit; the flight should leave 0)
+| | 10 to 18 degrees | 18 to 26 | 26 to 32 | 32 to 40 |
+|---|---|---|---|---|
+| The bat's climb, a degree (ours counts -.52) | +.29 | +.09 | +.09 | +.04 |
+| ... 2026 | +.30 | +.07 | 0 | -.06 |
+| ... after the refit | +.04 | -.09 | -.07 | -.17 |
+| The bat's direction, a degree | +.08 | +.09 | -.16 | +.14 |
+| How far in front, an inch | +.09 | +.06 | -.12 | +.24 |
+| The bat's tilt, a degree steeper | -.15 | -.16 | -.23 | -.16 |
+| Left-handed | -.8 | -1.0 | -1.4 | -.3 |
+
+- **The climb is real, and on low balls ours counts it too much.** Around 26 to 32 degrees backspin is worth almost no carry (.2 ft a degree), so those columns say little.
+- **Direction and depth of the bat add little** once the landing place is known, with no steady sign. The pitch's kind: under .8 a degree, no steady sign.
+- **Tilt is steady at every launch and in both years.** A steeper bat gives less backspin. *It fits a tilted bat turning some backspin into sidespin; not shown.* Left out: it would be a second mechanism.
+- 🚩 **For 7b2g:** backspin follows the bat, so a change to the bats' climb changes carry by direction. Our bats' climb at 88 mph up is too alike: 10th to 90th 16.0 degrees at 10 to 14 of launch (MLB 19.5), its middle about 1 degree flat, and from the opposite line to the pull line it rises 12 degrees (MLB 15).
+
+**4. A chosen few? No, but the sides differ** (`who.py`; ft, less our flight; all three years)
+- Pull hitters less opposite-field hitters: within 1.5 in every cell; pull less opposite -1.9 (.6) at 26 to 32, nothing steady elsewhere. Regulars less the rest: within 1.6.
+- 🚩 **Left-handers' balls carry less than right-handers', most when pulled low** (-7.0 at 10 to 18, -5.9 at 18 to 26). Their steeper bats would explain perhaps a third. The rest I can't show.
+
+**5. The fit** (`fit.py`, 15,000 balls, each with its own bat; time in the air held by launch). *New term: backspin less `by` x (degrees started toward the pull side of `at`).*
+| Fit | Misfit | direction `by` | climb `a` | sidespin `k` | Turn: 35 pulled, 25 opposite, center |
+|---|---|---|---|---|---|
+| Direction alone | 16,038 | .03 | .52 | .64 | 83, 98, 43 |
+| Climb alone | 15,910 | 0 | .45 | .64 | 83, 98, 43 |
+| All but direction | 15,796 | 0 | .43 | .54 | 72, 88, 36 |
+| Direction and the rest, k .45 | 15,144 | .09 | .31 | .45 | 60, 73, 29 |
+| **`k54`** | **15,119** | **.094** | **.305** | **.54** | **70, 85, 34** |
+| `k64` (sidespin as it is) | 15,110 | .10 | .30 | .64 | 80, 95, 40 |
+| k .75 | 15,113 | .11 | .31 | .75 | 90, 105, 47 |
+| All eleven numbers | 15,069 | .12 | .31 | .71 | 83, 103, 50 |
+
+- **`k54` whole:** `by` .0938, `a` .3048, `k` .54, `m` 1.704, `drag` (bend's) .6011, `u0` 10.67, `W` 31.72, `BALL.lift` .002752; `at`, `sat`, `sd`, `BALL.drag` as they are.
+- **It holds elsewhere:** `by` and `a` on 2026 .095, .33; right-handers .06, .33; left-handers .11, .32. A bent `by` adds nothing.
+- 🚩 **On MLB's own balls the shape hardly gains:** 95 to 101 4.4 to 4.7 (2026: 4.1 to 4.3); 101 up 5.7 to 5.5 (5.9 to 5.2). The gain is in the spread (67 62 49 to 56 53 42; MLB 56 56 45) and in what was left tied to the climb. *About 4 ft stays that no version of this law fits.*
+- **The turn's size:** carry leaves it open, so `k54` takes Nathan's 85 to the opposite field. The rule takes the turn out by its table, so where balls come down barely depends on the choice. The path does, and so does how far hard balls run past the table: 100 mph balls to the opposite field land 2.2 degrees too wide now, 1.6 with `k54`.
+- **Time in the air by side:** opposite flies +.05 s, pulled -.03. 515 had opposite flies .18 s too long already, so this is **a little the wrong way**.
+- **`turn` again:** .59 1.72 3.04 5.11 6.95 9.20 13.15 16.40 20.36 18.14 13.89.
+- **Fits that rested on the old turn:** `steer.turn` (534) and 538's `turn.pow`. The `air` and `ground` maps don't: they were fitted on where balls land.
+
+**6. Told for every row of Part 3, for `k54`** (our own balls of 104 to 107 flown again, `told.py`)
+| Row | Passes at | Base, same reading | **`k54` told** | |
+|---|---|---|---|---|
+| Carry's shape, 95 to 101; worst cell | 5; 10 | 4.9; 12 | **3.9; 9** | passes |
+| ... 88 to 95; 101 up | 6 | 4.4; 7.5 | **3.7; 5.4** | passes |
+| ... right-handers, three speeds | 6 | 4.1 4.0 5.9 | **3.8 3.4 4.1** | passes |
+| ... left-handers | 6 | 5.4 6.7 11.4 | **4.4 5.5 8.9** | 🚩 **101 up fails** |
+| Carry to center by launch, 95 to 101 | within 4 | 1.0 2.5 -1.6 .2 -.9 .2 2.4 | **.6 .8 -3.1 -.5 -1.1 .3 2.0** | passes; at 101 up -5.2 and -5.8 below 18 degrees (base -7.0, -7.3) |
+| Spread in a cell by launch (MLB 56 56 45 34 30 31 34) | no worse than the base | 67 57 47 35 32 34 36 | **55 47 41 33 31 34 36** | 🚩 **fails at 14 to 22:** too narrow, our bats' doing |
+| Six landing steps | 2.4 | 2.75 (judged as 2.4) | **3.4 (about 3.0)** | 🚩 **fails** |
+| Hard flies past 30 degrees opposite | nearer MLB (5.0) | 8.7 | **8.2** | passes |
+| Homers of 100 hard flies, six directions, change | no worse by more than the error | 0 | **+2.4 +1.2 -.4 -.9 -.6 -2.2** | 🚩 **the opposite third fails** |
+| ... by launch, 15 to 50, change | | 0 | -.7 -1.7 +.2 -.9 -1.1 -.6 | passes; past 35 a little farther |
+| The side turn | 65 to 90; 25 to 42 | 83, 99, 44 | **70, 85, 34** | passes |
+| Fouls; strikeouts; walks | the base | 51.4; 22.4; 8.3 | the same (fouls -.1 at most) | passes |
+| Exit speed's wrong place; low balls by direction | the base | 1.0; 4.0, 3.4 | the same | passes |
+| `whole.py`; `hitspread.py` | 1.5; no worse | 1.3 | 1.3 to 1.4; the same (*a guess, not computed*) | passes |
+| *Read:* homers; opposite, center, pull third | | 1.178 | x .986, about 1.16; x 1.02, 1.00, .98 | |
+| *Read:* hits on liners (10 to 20 degrees), opposite, center, pull, of 1,000 | | 0 | -12, +5, +1 | |
+| *Read:* doubles; runs | | 1.50; 4.47 | -.03; about 4.44 | |
+
+*Below 10 and above 40 degrees the middle ball moves by 1 ft or less, and low liners' carry spreads less.*
+
+**7. Faults that cancel**
+- 🚩 **The brief's suspicion holds.** The rule aims fair balls too near the middle, and the hard balls' extra turn carries some of them back out. Of 100 it means 14.5 for the opposite sixth and 19.4 for the one beside center (MLB 17.3, 17.5). Take the extra turn off and landings get worse (2.75 to 3.4).
+- **Its air map is off on MLB's own swings too** (2.3 in the wrong place; 2026 2.8). Fitted again it reads .6 and .8 (`rule.py`). *I don't propose it:* on our bats it brings nothing (3.8), and it keeps 2.5 more balls of 100 fair, which isn't this step's.
+- 🚩 **Our flight counts the climb too much, and our bats' climbs are too alike.** Together the spread of low liners' carry looks right at 14 to 22 degrees. Mend either alone and that row gets worse. *This is the main reason I would do the bats first.*
+- **Opposite homers:** less climb-made topspin sends more opposite flies out, on top of too many hard balls sent there.
+- **Not found:** the carry's side fault isn't what makes our liners' hits wrong. The refit moves them by 12 of 1,000 at most.
+
+**Decisions** (all Claude's default)
+- 🚩 **I recommend against building now,** though more rows would pass than fail. The large fault wasn't there.
+- **Balls are flown off their own bats** in every reading. *Any reading of our flight without the bat's climb by direction should be read again:* 537c's carry by direction may be one.
+- **A single is read where it was picked up, a caught ball at the glove,** as Savant does, on both sides.
+- **Played readings leave out Montreal and our two parks above 4,000 ft;** the homer rows leave out Montreal only and keep Denver in MLB's.
+- **The new term is a straight line** and starts from the flight's own neutral point.
+
+**Not sure**
+- 🚩 **How much of ".30, not .52" is Savant's own error in the climb.** Noise in a reading makes its effect look smaller, and our bats have no such noise. If its error is 2 to 3 degrees, the true number is nearer .35 to .4.
+- **The 4 ft no version fits,** and left-handers' pulled liners.
+- **The told hits** come from our own hit rates by carry, time and direction; the told homers from our parks. Neither was played.
+- **The starts' weighting** has no outside check. The means change little without it.
+
+**Checks.** `js/` untouched; `gametest.js 1000 7` passed, **checksum `7aa3cff8`**. My copy of the flight gives the game's own to the foot's fourth decimal (400 balls). `fetch.sh bip` ran whole (59 files); MLB's files stayed outside the repository. `test.js` and the boot check weren't run, since no game file changed.
+
+**How to read it again:** `tools/lib/audit/r24-07b2h/`: `prep.py`, `lib7h.py`, `parity.py`, `map.py`, `why12.py`, `bat542.js`, `tied.py`, `who.py`, `fit.py` (`many.sh`), `ev.py`, `rule.py`, `intend.py`, `edges.py`, `told.py`; tables in `out/`.
+
+**For the architect to rule**
+1. **Build `k54` now, or after the bats?** My pick: after 7b2g.
+2. **542b's point 2 needs correcting,** and with it this step's base row (12.2 to 4.9).
+3. **7b2g's paper can take part 3 as it is:** backspin follows the bat's climb. Our climbs are too alike and rise too little toward the pull side.
+
+### 545a. The architect's ruling on 545: my 542b was wrong, and the builder is right to hold the refit. Our flight already has backspin by direction; 7b2h is parked behind the bats (Dec 27, 2026)
+**Verdict** (Claude's defaults)
+1. 🚩 **My error.** 542b's test called the flight with no bat, so every ball flew off one average climb. In the game a ball carries its bat's climb, and MLB's bats climb -4 to 6 degrees on balls that land by the opposite line and 15 to 18 by the pull line. **My own script with that put in reads 3.6 ft off, not 12.2** (`sideturn.js climb`, `out/sideturn-climb.txt`; 545 has 3.9). Our map turns over with launch as MLB's does. *I told the owner the flight lacked a mechanism. It doesn't.*
+2. **What stands from 542b:** the side turn's size is real (Nathan's flight 86 and 85 ft); ours to the opposite field (99) is larger than his. **What falls:** "a new mechanism", and "MLB's carry asks for 70 ft" (carry can't size the turn: 60 to 90 fit alike, 545).
+3. **`k54` isn't built now.** It gains 1 ft on our played balls and almost nothing on MLB's own, and it leans on the bats' climb, which is itself off (10th to 90th percentile 16.0 degrees at 10 to 14 of launch, MLB 19.5; from the opposite line to the pull line it rises 12 degrees, MLB 15). **Bats first (7b2g), then `k54` is judged on mended bats.** No try is used.
+4. **A rule from this, for my own tests:** a part of the engine is tested on the game's own balls with everything they carry (the bat, the draws), or on MLB's balls with all their inputs; never by a bare call with defaults. 537c's carry by direction was read the same bare way and is void until read again.
+
+**What 545 found that goes on**
+- **For 7b2g:** backspin follows the bat's climb, so mending the bats moves carry by direction. Our bats' climb is too alike, and the flight counts it too much (.52 a degree; MLB's balls say .30, or .35 to .4 if Savant's reading is noisy). *The two cancel in the spread of low liners' carry.*
+- **The rule aims fair balls too near the middle and the hard balls' extra turn hides it** (the opposite sixth 14.5 of 100, MLB 17.3; beside center 19.4, MLB 17.5).
+- **Left-handers' pulled low liners carry about 7 ft less than right-handers'.** A third may be their steeper bats; the rest has no cause. *Logged; a Gemini question if it still stands after the bats.*
+- **A steeper bat (tilt) gives less backspin** at every launch, both years. Left out; with the bat's tilt already on the list.
+- About 4 ft of the carry's shape is fitted by no version of the law.
+
+**Order now:** 7b2f, the infield's reach (running), with 544b (the turn against the long throw, paper) beside it · **7b2g, hard contact's second try: the bats' timing and climb** · `k54`, the flight's refit, judged on those bats (7b2h's second half) · 7b2f2, the outfield's throw, on 544b's verdict · the outfielders' spots with hits on flies · the strikeouts' spread, measured · 4c's last try · 4d. **Seeds:** 441 to 444 to 7b2g; 445 to 448 to 7b2f2; 449 to 452 to `k54`.

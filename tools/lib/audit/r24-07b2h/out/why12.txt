@@ -1,0 +1,27 @@
+mean balls, one bat for every direction, as 542b                 shape off 11.9, worst 25 | center less MLB   -7   -3    1    5    5    7    9
+
+MLB bats climb (aa), by where the ball landed, -45 to 45:
+12  -3.5  -0.7   1.4   4.3   6.0   8.3  10.3  13.1  15.1
+16  -2.0   0.5   2.6   4.6   7.0   9.1  11.1  13.6  16.2
+20   0.2   1.9   4.1   5.8   7.7   9.7  11.5  13.6  16.0
+24   1.6   3.3   5.4   7.4   9.3  10.2  12.2  14.5  16.5
+28   2.8   5.5   6.6   8.0  10.1  11.3  12.8  15.4  17.3
+32.5   5.3   6.2   8.6   9.3  10.8  12.4  13.8  15.7  17.5
+37.5   6.8   8.8   9.9  11.0  12.2  14.4  14.7  17.3  18.4
+mean balls, MLB's own mean climb at that launch and direction    shape off 3.8, worst 12 | center less MLB   -1    3    5    6    5    5    7
+0.6 s
+MLB's own balls, own bats, with the draws (the honest reading)   shape off 4.5, worst 10 | center less MLB   -3   -5   -5   -3   -1    1    3
+the same with one bat for every direction                        shape off 12.2, worst 33 | center less MLB   -8  -10   -9   -4   -1    2    5
+own bats, no draws                                               shape off 3.8, worst 10 | center less MLB   -2   -3   -3   -1   -0    1    4
+own bats, climb's part taken out (a = 0), level not refitted     shape off 12.0, worst 34 | center less MLB  -14  -11   -7   -2   -1   -0    1
+floor: halves of the same two years, brought to the whole: 1.2
+2026 against 2024-25: 2.4
+
+shape by launch, MLB | honest reading
+   12    -2    -1     4     4     0    -7   -21   -30   -37 |     3     3     5    -1     0    -2   -17   -25   -34
+   16   -20   -14    -7    -0     0    -8   -17   -33   -44 |   -15   -13    -5     0     0     3   -10   -26   -35
+   20   -33   -23   -14    -5     0    -5   -12   -27   -42 |   -26   -23   -12    -4     0     4    -6   -22   -32
+   24   -36   -26   -15    -5     0     1    -3   -16   -30 |   -32   -24   -15    -7     0     5     0   -13   -26
+   28   -36   -26   -15    -6     0     2     2    -4   -16 |   -32   -25   -15    -7     0     4     2    -6   -18
+ 32.5   -29   -22   -13    -6     0     3     5     4    -3 |   -28   -21   -13    -6     0     4     4    -1    -9
+ 37.5   -16   -13    -8    -4     0     3     5     8     5 |   -20   -15    -9    -3     0     4     3     1    -4
