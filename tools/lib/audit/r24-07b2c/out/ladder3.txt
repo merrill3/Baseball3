@@ -1,0 +1,48 @@
+base       3.3: -2  -8 -10 -13 -16 -14 |  4.9: +0  -7  -8  -7  -6  -7 | 10.3: -2  -1  -2  -2  -2  -1 | 40.4: +1  +0  +0  -0  -0  -0 | 23.8: -0  -1  -1  -1  -1  -0 |  7.3: +0  -2  -1  -0  +1  +1 | 10.0: -4  -4  -4  -3  -2  -0
+          speed wrong 3.14 launch 2.17 (2026 speed wrong 3.02 launch 2.16) | 98 up at 15-40 11.04 (MLB 12.17, 11.60) | top 9.8, 1.47 a degree | fair a touched 0.487 | homers of 100 4.28 | quantiles out of their gate 16 of 42
+swings {'over': 0.0, 'gam': 2.0, 'off': 0.693, 'lose': 0.831, 'sprO': 0.055, 'sprp': 1.74}
+swings     3.1: +9  +7  +8  +9  +8  +6 |  4.7:+13  +6  +6  +4  +3  +0 | 10.3: +3  +4  +2  +2  +1  -0 | 40.6: +2  +1  +1  +1  +0  +0 | 24.0: +1  +0  +1  +1  +1  +0 |  7.4: +3  +1  +2  +3  +3  +3 | 10.0: +0  +0  +1  +2  +2  +3
+          speed wrong 4.53 launch 2.38 (2026 speed wrong 5.72 launch 2.34) | 98 up at 15-40 12.99 (MLB 12.17, 11.60) | top 9.8, 1.52 a degree | fair a touched 0.484 | homers of 100 5.37 | quantiles out of their gate 17 of 42
+          loss 64.9, 0s
+swings+top {'over': 0.0, 'gam': 2.0, 'off': 0.693, 'lose': 0.831, 'sprO': 0.055, 'sprp': 1.74, 'top': 1.0171}
+swings+top 3.1: +8  +7  +8  +8  +7  +5 |  4.8:+12  +5  +5  +4  +2  -1 | 10.3: +3  +3  +1  +1  -0  -1 | 40.6: +1  +0  +0  -0  -1  -1 | 24.0: +0  -1  -0  +0  -0  -1 |  7.4: +2  -0  +2  +2  +2  +2 | 10.0: -0  -1  +0  +1  +1  +2
+          speed wrong 4.03 launch 2.37 (2026 speed wrong 3.94 launch 2.34) | 98 up at 15-40 11.74 (MLB 12.17, 11.60) | top 9.8, 1.52 a degree | fair a touched 0.484 | homers of 100 4.57 | quantiles out of their gate 9 of 42
+          loss 45.3, 1s
+topped {'over': 0.0, 'gam': 2.0, 'off': 0.5688, 'lose': 0.62, 'top': 1.0394, 'sprO': 0.1004, 'sprp': 1.748}
+topped     3.2: -2  -2  -1  +1  +1  +1 |  4.8: +6  -0  -0  -1  -1  -2 | 10.3: -0  +1  -1  -1  -1  -0 | 40.5: +1  +1  +1  +0  +1  +1 | 23.9: +0  -1  -0  -0  -0  +1 |  7.3: +1  -1  +1  +1  +2  +2 | 10.0: -1  -1  -0  -0  +0  +1
+          speed wrong 1.43 launch 2.27 (2026 speed wrong 2.46 launch 2.26) | 98 up at 15-40 11.94 (MLB 12.17, 11.60) | top 9.7, 1.51 a degree | fair a touched 0.485 | homers of 100 4.83 | quantiles out of their gate 1 of 42
+          loss 15.0, 4s
+base       3.3: -2  -8 -10 -13 -16 -14 |  4.9: +0  -7  -8  -7  -6  -7 | 10.3: -2  -1  -2  -2  -2  -1 | 40.4: +1  +0  +0  -0  -0  -0 | 23.8: -0  -1  -1  -1  -1  -0 |  7.3: +0  -2  -1  -0  +1  +1 | 10.0: -4  -4  -4  -3  -2  -0
+          speed wrong 3.14 launch 2.17 (2026 speed wrong 3.02 launch 2.16) | 98 up at 15-40 11.04 (MLB 12.17, 11.60) | top 9.8, 1.47 a degree | fair a touched 0.487 | homers of 100 4.28 | quantiles out of their gate 16 of 42
+topped+bar {'over': 0.0, 'gam': 2.0, 'off': 0.5577, 'lose': 0.6088, 'top': 1.0312, 'sprO': 0.0996, 'sprp': 1.7301, 'hs': 0.0883, 'hf': 37.5247, 'hp': 2.3289, 'el': 0.3856, 'ea': 46.56, 'ew': 2.99}
+topped+bar 3.2: -2  -2  -0  +2  +2  +1 |  4.8: +5  -0  +0  -0  -1  -2 | 10.3: -1  +0  -0  -1  -1  -0 | 40.5: +0  +1  +1  +0  +0  +0 | 23.9: -0  -1  +0  -0  -0  +0 |  7.3: +1  -1  +1  +1  +1  +1 | 10.0: -1  -1  -0  -0  +0  +1
+          speed wrong 1.39 launch 2.27 (2026 speed wrong 2.53 launch 2.27) | 98 up at 15-40 11.97 (MLB 12.17, 11.60) | top 9.7, 1.53 a degree | fair a touched 0.485 | homers of 100 4.71 | quantiles out of their gate 0 of 42
+          loss 14.2, 10s
+topped+placebar {'over': 0.0, 'gam': 2.0, 'off': 0.5522, 'lose': 0.6067, 'top': 1.0384, 'sprO': 0.0973, 'sprp': 1.778, 'wide': 0.9728, 'shift': -0.0048, 'hs': 0.0966, 'hf': 38.4548, 'hp': 2.0778, 'el': 0.3846}
+topped+placebar 3.1: -2  -2  -1  +1  +1  +1 |  4.6: +4  -0  -0  -0  -1  -2 | 10.3: -0  +1  -1  -1  -1  -0 | 40.5: +0  +1  +1  +0  +0  +0 | 24.1: -0  -1  -0  -0  -0  +0 |  7.4: +1  -1  +1  +1  +1  +1 | 10.0: -1  -1  -0  +0  +0  +1
+          speed wrong 1.33 launch 2.46 (2026 speed wrong 2.33 launch 2.35) | 98 up at 15-40 12.01 (MLB 12.17, 11.60) | top 9.6, 1.52 a degree | fair a touched 0.487 | homers of 100 4.80 | quantiles out of their gate 0 of 42
+          loss 13.7, 8s
+base       3.3: -2  -8 -10 -13 -16 -14 |  4.9: +0  -7  -8  -7  -6  -7 | 10.3: -2  -1  -2  -2  -2  -1 | 40.4: +1  +0  +0  -0  -0  -0 | 23.8: -0  -1  -1  -1  -1  -0 |  7.3: +0  -2  -1  -0  +1  +1 | 10.0: -4  -4  -4  -3  -2  -0
+          speed wrong 3.14 launch 2.17 (2026 speed wrong 3.02 launch 2.16) | 98 up at 15-40 11.04 (MLB 12.17, 11.60) | top 9.8, 1.47 a degree | fair a touched 0.487 | homers of 100 4.28 | quantiles out of their gate 16 of 42
+topped+mend {'over': 0.0, 'gam': 2.0, 'whole': 1, 'grip': 0.35, 'fric': 9.0, 'off': 0.4378, 'lose': 0.6377, 'top': 1.038, 'sprO': 0.0932, 'sprp': 1.7586, 'wide': 1.0727, 'shift': 0.0885}
+topped+mend 3.0: -2  -1  -0  +2  +1  +1 |  4.5: +6  +0  -0  -1  -1  -3 | 10.3: -0  +1  -1  -1  -1  -1 | 41.8: +1  +1  +1  +0  +1  +1 | 24.1: +0  -1  +0  -0  -0  -0 |  6.8: +1  -1  +1  +1  +1  +1 |  9.5: -1  -1  -0  +0  +0  +0
+          speed wrong 1.63 launch 2.72 (2026 speed wrong 2.85 launch 2.57) | 98 up at 15-40 12.02 (MLB 12.17, 11.60) | top 9.4, 1.31 a degree | fair a touched 0.487 | homers of 100 4.64 | quantiles out of their gate 1 of 42
+          loss 8.9, 7s
+topped+all {'over': 0.0, 'gam': 2.0, 'whole': 1, 'grip': 0.35, 'fric': 9.0, 'up': 2.0, 'off': 0.4094, 'lose': 0.5366, 'top': 1.0418, 'sprO': 0.0519, 'sprp': 2.5769, 'wide': 1.1221, 'shift': 0.0466}
+topped+all 3.1: -3  -2  -0  +1  +1  -0 |  4.4: +7  +1  +0  -0  -2  -4 | 10.0: +0  +1  -0  -1  -1  -1 | 41.1: +1  +1  +1  +0  +0  +1 | 24.4: +0  -1  -0  -0  -0  +0 |  7.1: +1  -1  +0  +0  +1  +0 |  9.9: -0  -1  -0  +0  +0  -0
+          speed wrong 1.77 launch 2.76 (2026 speed wrong 2.19 launch 2.41) | 98 up at 15-40 12.09 (MLB 12.17, 11.60) | top 10.1, 1.35 a degree | fair a touched 0.488 | homers of 100 4.73 | quantiles out of their gate 1 of 42
+          loss 11.5, 6s
+sw+bar {'over': 0.0, 'gam': 2.0, 'off': 0.693, 'lose': 0.831, 'sprO': 0.055, 'sprp': 1.74, 'top': 1.0325, 'hs': 0.1309, 'hf': 38.8441, 'hp': 1.6891, 'el': 0.4096, 'ea': 46.56, 'ew': 2.99}
+sw+bar     3.1: +7  +6  +7  +8  +7  +5 |  4.8:+11  +4  +4  +3  +2  -0 | 10.3: +1  +2  +1  +0  -0  -0 | 40.5: -1  -1  -1  -1  -0  -0 | 24.0: -1  -2  -1  +0  +0  -0 |  7.4: +0  -1  +1  +2  +2  +2 | 10.0: -2  -2  -0  +1  +2  +2
+          speed wrong 2.22 launch 2.37 (2026 speed wrong 2.93 launch 2.33) | 98 up at 15-40 11.85 (MLB 12.17, 11.60) | top 9.8, 1.49 a degree | fair a touched 0.484 | homers of 100 4.82 | quantiles out of their gate 8 of 42
+          loss 36.4, 6s
+base       3.3: -2  -8 -10 -13 -16 -14 |  4.9: +0  -7  -8  -7  -6  -7 | 10.3: -2  -1  -2  -2  -2  -1 | 40.4: +1  +0  +0  -0  -0  -0 | 23.8: -0  -1  -1  -1  -1  -0 |  7.3: +0  -2  -1  -0  +1  +1 | 10.0: -4  -4  -4  -3  -2  -0
+          speed wrong 3.14 launch 2.17 (2026 speed wrong 3.02 launch 2.16) | 98 up at 15-40 11.04 (MLB 12.17, 11.60) | top 9.8, 1.47 a degree | fair a touched 0.487 | homers of 100 4.28 | quantiles out of their gate 16 of 42
+topped+place {'over': 0.0, 'gam': 2.0, 'off': 0.5618, 'lose': 0.6123, 'top': 1.0388, 'sprO': 0.0973, 'sprp': 1.7766, 'wide': 0.9607, 'shift': -0.0117}
+topped+place 3.0: -2  -2  -0  +1  +1  +1 |  4.6: +5  -0  -0  -0  -1  -2 | 10.2: +0  +1  -1  -1  -1  -1 | 40.6: +1  +1  +1  +0  +0  +0 | 24.2: +0  -1  -0  -0  -0  +0 |  7.3: +1  -0  +1  +1  +1  +1 | 10.0: -1  -1  -0  -0  +0  +1
+          speed wrong 1.48 launch 2.45 (2026 speed wrong 2.25 launch 2.21) | 98 up at 15-40 12.04 (MLB 12.17, 11.60) | top 9.7, 1.51 a degree | fair a touched 0.488 | homers of 100 4.81 | quantiles out of their gate 1 of 42
+          loss 13.9, 7s
+sw+place {'over': 0.0, 'gam': 2.0, 'off': 0.693, 'lose': 0.831, 'sprO': 0.055, 'sprp': 1.74, 'top': 1.0152, 'wide': 0.9406, 'shift': -0.0085}
+sw+place   2.8: +8  +7  +7  +8  +7  +5 |  4.4:+12  +4  +4  +3  +2  -1 | 10.1: +2  +3  +1  +0  -0  -1 | 40.6: +1  +0  -0  -1  -1  -1 | 24.5: -0  -1  -0  -0  -1  -1 |  7.4: +2  +0  +1  +2  +2  +1 | 10.0: -1  -1  +0  +1  +1  +2
+          speed wrong 4.32 launch 2.78 (2026 speed wrong 4.07 launch 2.49) | 98 up at 15-40 11.87 (MLB 12.17, 11.60) | top 9.9, 1.51 a degree | fair a touched 0.487 | homers of 100 4.50 | quantiles out of their gate 8 of 42
+          loss 42.9, 3s

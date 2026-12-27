@@ -1,0 +1,13 @@
+          speed wrong 3.65 launch 2.46 (2026 speed wrong 3.46 launch 2.38) | 98 up at 15-40 10.87 (MLB 12.17, 11.98) | top 9.9, 1.47 a degree | fair a touched 0.492 | homers of 100 4.30 | quantiles out of their gate 17 of 42
+          mean 87.2 mph, value a fair ball 351
+played e, both 3.3: -2  -8 -10 -13 -16 -13 |  4.9: -0  -8  -8  -7  -7  -7 | 10.4: -2  -1  -2  -2  -2  -1 | 39.7: +0  -0  -0  -0  -0  -0 | 24.0: -1  -2  -1  -1  -1  -1 |  7.3: -0  -2  -1  -0  +0  +1 | 10.5: -5  -5  -5  -3  -2  -0
+          speed wrong 3.66 launch 2.49 (2026 speed wrong 3.47 launch 2.43) | 98 up at 15-40 10.74 (MLB 12.17, 11.98) | top 9.9, 1.46 a degree | fair a touched 0.493 | homers of 100 4.19 | quantiles out of their gate 17 of 42
+          mean 87.1 mph, value a fair ball 349
+topped+whole {'over': 0.0, 'gam': 2.0, 'whole': 1.0, 'off': 0.5897, 'lose': 0.7328, 'top': 1.0319, 'sprO': 0.1014, 'sprp': 1.9243} loss 15.4
+topped+whole both 3.2: -4  -3  -2  +0  +0  +1 |  4.8: +6  -0  -1  -1  -2  -3 | 10.4: +0  +1  -1  -1  -1  -1 | 40.0: +0  +0  +0  +0  +0  +0 | 24.0: +0  -1  -0  -0  -0  -0 |  7.2: +1  -0  +1  +1  +1  +1 | 10.4: -2  -2  -1  -0  +0  +1
+          speed wrong 0.87 launch 2.44 (2026 speed wrong 1.13 launch 2.37) | 98 up at 15-40 11.64 (MLB 12.17, 11.98) | top 9.9, 1.37 a degree | fair a touched 0.489 | homers of 100 4.59 | quantiles out of their gate 1 of 42
+          mean 88.7 mph, value a fair ball 358
+topped+whole {'over': 0.0, 'gam': 2.0, 'whole': 1.0, 'off': 0.581, 'lose': 0.7286, 'top': 1.0326, 'sprO': 0.1057, 'sprp': 1.8905} loss 16.4
+topped+whole 3.2: -4  -4  -2  -1  -0  -0 |  4.7: +5  -1  -1  -2  -2  -4 | 10.2: -0  +0  -1  -1  -1  -1 | 40.1: +1  +0  +0  +0  +0  +0 | 24.0: +0  -1  -0  -0  -0  -0 |  7.3: +1  -1  +1  +1  +1  +1 | 10.4: -2  -2  -1  +0  +1  +1
+          speed wrong 1.03 launch 2.48 (2026 speed wrong 1.32 launch 2.35) | 98 up at 15-40 11.89 (MLB 12.17, 11.98) | top 10.1, 1.37 a degree | fair a touched 0.488 | homers of 100 4.79 | quantiles out of their gate 1 of 42
+          mean 88.7 mph, value a fair ball 362

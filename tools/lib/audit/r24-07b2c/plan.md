@@ -19,3 +19,49 @@
 
 3. 🚩 **MLB's top is the same up and down;** ours isn't, and we have a term of our own for it: `hit.edge.over`, a further loss (up to 34 %) on topped balls only (512). It was fitted on the middle of the curve. *MLB's topped balls do lose more in the middle and at the slow end (at -45 the slowest 5 % keep .53, at +45 .60), so what is lost there comes from somewhere else than the miss itself: along the bat, by the brief's hint.*
 4. Not the reading: with our attack angle read 3 degrees off at random, -45 gives .75.
+
+**2. The mends, alone and together** (`ladder.py`: every ball our bats touched on 201 and 202 is hit again under the rule, with its own swing and place; fitted on 2024-25. "Out": quantiles of 42 past their gate. "Misfit": all rows, launch, the hard balls and the top together)
+| | Below -40, less MLB, at 5 20 40 60 80 95 % | Out | Top at attack 8; a degree | Misfit |
+|---|---|---|---|---|
+| Base | -2 -8 -10 -13 -16 -14 | 16 | 9.8; 1.47 | |
+| `qs` by the whole closing speed | -3 -9 -12 -14 -17 -16 | 24 | 9.3; 1.39 | 138 |
+| Grip .35, no cap | -5 -11 -13 -15 -18 -17 | 25 | 9.3; 1.38 | 173 |
+| Both | -6 -12 -14 -17 -20 -19 | 34 | 8.8; 1.31 | 294 |
+| The speed lost along the bat, refitted | -2 -7 -9 -12 -15 -12 | 9 | 9.7; 1.48 | 49 |
+| Climb raised by 2, launch held | -2 -9 -11 -14 -18 -16 | 17 | 12.5; 1.46 | 111 |
+| One loss for topped and undercut | +13 +12 +13 +14 +12 +10 | 21 | 7.1; 1.71 | 134 |
+| ... that *varies*, the same on both sides | +12 +12 +13 +14 +13 +10 | 19 | 7.0; 1.34 | 122 |
+| **Topped balls slip, by an amount that varies** | -2 -2 -1 +1 +1 +1 | 1 | 9.7; 1.51 | 15 |
+| **... and `qs` by the whole** | -2 -2 -1 +1 +1 +1 | 1 | 9.6; 1.40 | 12 |
+| ... and grip .35 too | -1 -1 0 +2 +1 +1 | 1 | 9.3; 1.31 | 13, *but launch 3.05 wrong (base 2.17)* |
+
+(Rows from `slip apart` on were first fitted with MLB's launch in whole degrees read as they stand; ours has decimals. It is spread over its degree since; the picks were fitted again.)
+
+1. 🚩 **The brief's 6.9 and 1.71 is the bare collision; the played base reads 9.9 and 1.46** (`top.py`). `edge.over` holds the top up: without it our fair balls read 6.8 and 1.74. So the term that softens chops also hid 521c's fault, and taking it out alone would have shown it. *The gate is read here on played balls.*
+2. 🚩 **The brief's two mends go the wrong way on their own.** MLB's best 2 to 5 % keep as much as our bare collision gives, or more: .87 to .91 at 50 degrees off the line, today's .87, both mends' .81 (`share.py`). Once the slip is in, `qs` by the whole lowers the slope and moves no launch: in. Grip moves launch: out. The climb isn't needed: out.
+3. 🚩 **Do MLB's swings ask for topped balls' own part? Yes** (`onmlb.py`, none of our balls in it; misfit on 2024-25, and on 2026 unseen; MLB's own years differ by 43): today's topped loss 5,795 and 5,618 · one rule 737 and 841 · the same varying loss on both sides 738 and 847 · **topped balls alone 68 and 91**. Undercut balls want none (.000). With the brief's mends in, the same (75 and 91).
+   - *What it may be (not shown):* the body of MLB's topped balls lies lowest when they are met far out front (median .58, .70 otherwise, 50 degrees off the line), so the bat's end is part of it.
+4. **MLB's sizes don't fit our rows as they stand** (slip .055 there, .10 on ours; with theirs our chops are 6 to 9 mph fast). By turn the rule keeps what MLB keeps (`out/share-new.txt`), but MLB's chops come off slower bats (67.4 mph, the slowest tenth 59; ours 69.8 and 62). *So part of our slip stands in for slow bats that top the ball, which we lack.* A debt.
+5. **The pick:** `whole`, slip .1014 x inches^1.924 (a gamma of shape 2), `off` .59, `lose` .733, `top` 1.032, `over` 0. Fitted on seed 201 alone it reads the same on 202 (`out/pick.txt`).
+
+**3. Homers: a warning before the build** (`hrdir.py`): MLB's *own* fair balls (2024-26) at our rates by speed, launch and direction give 4.62 homers of 100, with speed and launch alone 4.72; MLB hit 4.45. Our field is generous at 20 to 30 degrees and 98 to 107 mph (`hrcheck.py`). `value.py` read -.03 because its bins sit half a degree off. *So the nearer our balls come to MLB's, the more homers go over. I don't tune for it.*
+
+# Told, for every row, before the build (base: 535's eight seasons; the change is the replay's)
+| Measure | Told | Passes? |
+|---|---|---|
+| Exit speed, wrong (three years) | 1.1 to 1.4 | yes |
+| Below -40, less MLB | -4 -3 -2 0 0 +1 | yes |
+| -40 to -25 | **+6** 0 -1 -1 -2 -3 | **no, just**: the slowest 5 % (51, MLB 45; gate 5) |
+| -25 to -10; -10 to 20; 20 to 40; 40 to 50 | within 1 | yes |
+| Above 50 | -2 -2 -1 0 0 +1 | yes |
+| 98 mph up at 15 to 40, of 100 | 11.6 to 11.9 (MLB 12.0; base 10.8) | yes, just |
+| Top at attack 8; a degree, on played balls | 9.9; 1.37 | yes; yes |
+| Homers | 1.18 | **on the line** (1.185) |
+| Runs | 4.50 | *read* |
+| Strikeouts; walks; fouls | 22.3; 8.2; 51.1 | yes |
+| Fair launch; grounders by direction, wrong | 2.6; 4.4 | yes |
+| Bat speed curve | 2.3 | yes |
+| `whole.py` | 1.5 | yes |
+| `hitspread.py` | homers 1.30 (MLB 1.17, today 1.23) | **at risk** |
+| ... strikeouts 5.20; wOBA 2.5; on contact 4.5 | 535's miss; yes; yes | |
+| Misses a swing | as the base | yes |

@@ -3,7 +3,7 @@ import pandas as pd,numpy as np,sys,os,glob; R0=np.pi/180; HERE=os.path.dirname(
 OC='R t ad ins z aa mla ev bat_speed release_speed glanced spot end x r p hit front fall spin sq paid along usual pm ps pq pk mev sev la top tR pull'.split(); T='FF SI FC SL ST CU CH FS'.split()
 Z=[-91,-40,-25,-10,20,40,50,91]; ROW=['below -40','-40 to -25','-25 to -10','-10 to 20','20 to 40','40 to 50','above 50']; Q=[.05,.2,.4,.6,.8,.95]
 def ours(*F): return pd.concat([pd.DataFrame(np.fromfile(f,'f4').reshape(-1,W).astype('f8'),columns=OC) for f in F],ignore_index=True)
-def mlb(y=(2024,2025),f='/root/w/m.pkl'): d=pd.read_pickle(f); d=d[d.y.isin(y)].copy(); d['t']=d.pitch_type.replace({'KC':'CU','CS':'CU','SV':'ST','FO':'FS'}); return d
+def mlb(y=(2024,2025),f='/root/w/m.pkl'): d=pd.read_pickle(f); d=d[d.y.isin(y)].copy(); d['t']=d.pitch_type.replace({'KC':'CU','CS':'CU','SV':'ST','FO':'FS'}); d['la']=d.la+np.random.default_rng(9).uniform(-.5,.5,len(d)); return d   # Savant's launch is in whole degrees, ours isn't: spread over its degree
 def wq(v,w,q=Q):   # quantiles with weights
     v,w=np.asarray(v,float),np.asarray(w,float); i=np.argsort(v); c=np.cumsum(w[i])-.5*w[i]; return np.interp(np.array(q)*w.sum(),c,v[i])
 def rows(la,ev,w=None):   # share and speed's quantiles at each launch

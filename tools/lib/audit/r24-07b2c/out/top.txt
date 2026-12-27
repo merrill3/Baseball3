@@ -1,0 +1,17 @@
+MLB 9.4, 1.14
+  played, fair balls                                               top   9.9, a degree 1.46
+  played, the fair ones by the collision alone (its own speed)     top   6.9, a degree 1.77
+  every ball touched, collision alone                              top   6.8, a degree 1.76
+  fair, the off-center share alone (hit.off, lose)                 top   6.8, a degree 1.74
+  ... and topped balls' own loss                                   top   9.3, a degree 1.50
+  ... and the place along the bat (= the game's, no noise)         top   9.9, a degree 1.45
+  fair, only balls met well along the bat (cost under 3 %)         top   9.5, a degree 1.48
+  as 521c drew it: collision alone, its own swings                 top   6.7, a degree 1.86
+  MLB attack -10 to 28, within 25 degrees: top 9.4, a degree 1.14
+  ours attack -10 to 28, within 25 degrees: top 9.9, a degree 1.46
+  MLB attack -10 to 28, within 15 degrees: top 9.9, a degree 1.10
+  ours attack -10 to 28, within 15 degrees: top 8.3, a degree 1.47
+  MLB attack -2 to 18, within 25 degrees: top 9.6, a degree 1.15
+  ours attack -2 to 18, within 25 degrees: top 9.9, a degree 1.48
+  MLB attack -2 to 18, within 15 degrees: top 10.1, a degree 1.10
+  ours attack -2 to 18, within 15 degrees: top 8.3, a degree 1.54
