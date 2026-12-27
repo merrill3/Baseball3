@@ -61,3 +61,12 @@ inside                             right  4.2  5.5  7.2  5.9  5.9  3.0  4.7  7.3
 turn                               right  3.4  5.5  5.6  4.9  4.7  3.5  4.3  6.3 | left  3.4  5.8  3.2  4.3  4.7  5.2  3.5  6.2 | off by more than 12: 0 R 1 L of 16
 bat, by speed                      right  3.0  5.4  5.0  3.9  4.0  2.8  3.6  4.9 | left  3.2  5.1  3.5  3.8  4.5  4.3  3.2  6.0 | off by more than 12: 0 R 1 L of 16
 bat and inside                     right  3.0  5.8  5.7  4.2  4.2  2.7  3.8  5.0 | left  3.0  5.7  3.6  4.3  4.1  4.3  3.6  5.5 | off by more than 12: 0 R 1 L of 16
+all three                          right  2.5  5.8  4.1  3.5  4.5  3.3  3.5  4.4 | left  3.4  5.7  3.3  3.9  3.6  4.9  3.7  5.3 | off by more than 12: 0 R 1 L of 16
+all three, by speed                right  2.7  5.2  3.7  3.6  4.2  3.9  3.6  4.6 | left  3.7  4.7  3.4  4.0  4.0  5.2  3.6  5.3 | off by more than 12: 0 R 2 L of 16
+      right seen    8   12   24   33   31   37   55   64   70   77   99  118  115  105  108   45
+            told    5   11   20   26   32   37   49   61   69   84   97  123  121  112  109   43
+            off    -3   -1   -4   -7   +1   +0   -6   -3   -0   +6   -1   +6   +6   +7   +1   -2
+      left  seen    5   12   18   25   36   38   51   54   65   82  107  116  112  119  102   55
+            told    6   10   17   24   31   35   44   56   69   79   95  118  126  125  113   53
+            off    +1   -2   -2   -2   -5   -2   -7   +1   +3   -2  -12   +2  +13   +6  +10   -3
+all three, by speed, no lean       right  2.9  5.5  3.7  3.6  4.4  4.3  3.9  4.6 | left  3.8  4.8  3.5  4.1  4.4  5.7  3.8  5.1 | off by more than 12: 0 R 1 L of 16
