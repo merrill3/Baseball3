@@ -19475,12 +19475,12 @@ No new random numbers.
 **1. Landmarks** (feet, x toward right field; offsets applied; `out/land.txt`)
 | | Tracked | Should be |
 |---|---|---|
-| First baseman, runner on first only, right-; left-handers | 57.1, 66.7; 58.5, 67.4 (41 degrees, 88 to 89 ft) | the bag is 63.6, 63.6; he stands a step off it, inside the line |
+| First baseman, runner on first only, right-; left-handers | 57.1, 66.7; 58.5, 67.4 (41 degrees, 88 to 89 ft) | the bag is 63.6, 63.6; the fielder stands a step off it, inside the line |
 | ... each plate appearance | 85 % at 60, 60 or 60, 70 (10 ft grid) | |
-| Second baseman against right-handers, nobody on | x: 1 % at 0, **45 % at 10**, 36 % at 20 | the shift rule keeps him right of second base (x 0) |
+| Second baseman against right-handers, nobody on | x: 1 % at 0, **45 % at 10**, 36 % at 20 | the shift rule keeps this fielder right of second base (x 0) |
 | Shortstop against left-handers | 4 % at 0, **71 % at -10**, 20 % at -20 | left of it |
 
-- **The largest offset the bag allows is about 5 ft (2 to 4 degrees there), and part of that is his step off it.** I would correct nothing. At second base the shift asked for is 12 ft, and there both middle infielders stand right up to the line the rule draws, on both sides alike.
+- **An offset of +5 to +6.5 ft in x and -3 to -4 in y (about 4 degrees there) would put the average on the bag.** Part of it is the fielder's step off the bag, and the averages include two-out plays, when nobody holds the runner (the files don't say). So I would correct nothing, but **the bag alone can't rule out a shift of 3 or 4 degrees.** Second base does more: the written frame asks for 12 ft there, and both middle infielders already stand close to the line the rule draws, one on each side.
 - The files hold no pitcher and no catcher.
 - *These are starting points.* The play files' starts and pick-up points share one grid, and outs lie where their fielders start.
 
@@ -19506,7 +19506,7 @@ No new random numbers.
 | Right-handers | +2.0 | +2.1 | -.3 | +1.8 | -.1 | +3.7 | +4.9 | +1.4 | +.2 |
 | Left-handers | +1.5 | +.8 | -1.0 | -.2 | +2.3 | +1.4 | +3.0 | +1.8 | -1.2 |
 
-- **Part may be real bend:** at the same place on the right side right-handers' sit about 2 degrees farther out than left-handers', as a ball sliced the other way would. **The rest, 1 to 3 degrees for both, I can't place:** the ball, the estimate or the writing.
+- **Part may be real bend:** from 0 to 20 degrees right-handers' sit about 2 degrees farther out than left-handers', as a ball sliced the other way would. **The rest, 1 to 3 degrees for both, I can't place:** the ball, the estimate or the writing.
 
 **What this means for 539.** Its map stands in shape. The second baseman's spot (6.4 degrees, ours 10) stands: the shift rule's landmark backs the page it comes from. The line's gap of +5 to +10 stands on `direct.py`, which uses no written point of MLB's.
 
