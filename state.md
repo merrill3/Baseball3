@@ -18496,7 +18496,7 @@ The owner pasted an answer to `gemini/low-liners.md`. Its tests, run on 208,738 
 | Gap, ours less MLB | -.7 | +3.0 | -1.9 | **-4.2** | **-3.8** | -.3 |
 | Gap with MLB's directions | +.2 | +4.5 | +.2 | **-1.7** | **-2.0** | +1.3 |
 
-- **Direction is about half.** Ours send too many low balls up the middle (3 to 7 degrees, within 12 of center: 35 %, MLB 20) and too few to the pull corner (past 28: 21 against 34 %). This is 7b2's fault (520h), seen from another side.
+- *(Corrected in 534a: direction is not half. `lowdir.py` read our direction off the bat and MLB's where the ball was fielded.)* **Direction is about half.** Ours send too many low balls up the middle (3 to 7 degrees, within 12 of center: 35 %, MLB 20) and too few to the pull corner (past 28: 21 against 34 %). This is 7b2's fault (520h), seen from another side.
 - **The rest is straight up the middle:** within 4 degrees of center 74 % are hits in MLB, 46 in ours; our second basemen and shortstops make 50 outs per 100 there, MLB's 23. *Careful:* scorers may mark an out where the fielder usually stands, which makes MLB's middle look emptier; the size isn't certain.
 **Ruled** (Claude's default): low balls stop being a step of their own. **They join 7b2, which moves up to right after 4c** (nearly all the curves still over 4 are its own, and low balls and double plays wait on it). In that order: the bend; then the topspin below 0 degrees and the contact height; then who gets balls up the middle; the bounce last, and only so that a ball hit higher never arrives slower.
 
@@ -18675,3 +18675,101 @@ The owner pasted an answer to `gemini/same-hand-contact.md`. Its tests, run on M
 - 4c's last try is built on **one rule, the two-part shift**, in place of H2's `over`, `meet` and `miss` tables. Beside it at most three small flat numbers for the hand and the same three for left-handed pitchers: bat speed, half-swings, and scatter (which costs misses and square contact at once). Their cause is unknown, asked and tested, and the answer itself says nobody has published one; so they are sized on the table above and marked as measured, not explained.
 - `.07` and `.01` are starting sizes. Our swings read the pitch differently, so they are fitted once more on our own curves by place.
 - No second question now. Still after 7b2b.
+
+## 534. Step 7b2a: balls go where MLB's go (grounders in the wrong place 9.9 to 4.1 %) and left-handers pull as MLB's do; low balls are half mended; four gates fail with the fouls, so I would not switch it on before 7b2b (Dec 27, 2026; a cloud session on `claude/r24-07b2a`; levers, off by default)
+**Verdict**
+1. **Direction is done.** On the judged seasons grounders in the wrong place fall from 9.9 to **4.1 %** (gate 5; MLB year to year .9), flies from 5.1 to 2.8, liners from 3.2 to 2.8, pop-ups from 13.5 to 6.2. Left less right is **+3.0** degrees (was +.3, MLB +3.6). Homers by direction 7.7 to 4.6.
+2. 🚩 **Fouls fall to 48.6 % (gate 50), and the cause is `SWING.hit.keep`, 7b2b's.** The old scatter sent 2 too many balls past the lines, and `keep` had been sized around that. Strikeouts (21.4) and most of the walks' drop are those fouls: with them put back at random, strikeouts are 22.5 and walks 8.3.
+3. 🚩 **Runs (4.71) and homers (1.21) are too high, and fouls don't explain them.** The same probe leaves runs at 4.65. Our homers and runs were sized while too few flies were pulled.
+4. **Low balls: half mended, and direction was not the cause.** 0 to 4 degrees pass; 4 to 6 stays 3.2 short (was 3.7) and -10 to -3 got worse (2.3 short, was 0). The direction rule alone moves them by a point or less. What helps is topspin, contact height and the reach of the second baseman and shortstop. Most of what is left at 2 to 6 is the third baseman and shortstop reaching too far.
+5. *I would keep the levers and size 7b2b on top of them, not switch them on alone.* One try used of two.
+
+**1. The judged seasons (389 to 392, once), beside today's game on the same seeds**
+| Measure | MLB | Today | **Arm c** | Passes at | |
+|---|---|---|---|---|---|
+| Grounders in the wrong place, % | .9 | 9.9 | **4.1** | 5 or less | pass |
+| Line drives; flies | 1.6; 1.3 | 3.2; 5.1 | **2.8; 2.8** | no worse than now | pass |
+| Pulled, left less right, degrees | +3.6 (brief 3.9) | +.3 | **+3.0** | +2.5 to +5 | pass |
+| Hits per 100 at 0, 2 degrees | 38.1; 42.6 | 35.1; 38.0 | **37.0; 40.4** | within 2.5 | pass |
+| ... at 4 | 48.4 | 44.7 | **45.1** | within 2.5 | **fail** (3.2) |
+| ... at -10 | 22.4 | 22.5 | **20.1** | no farther than now by over 1.5 | **fail** (2.3) |
+| ... at -3; 8 | 31.2; 70.0 | 35.6; 73.9 | **32.9; 73.8** | the same | pass |
+| Fouls a ball touched, % | 50.8 | 50.7 | **48.6** | 50 to 51.5 | **fail** |
+| Runs a team-game | 4.45 | 4.40 | **4.71** | 4.35 to 4.54 | **fail** |
+| Homers | 1.144 | 1.113 | **1.210** | 1.104 to 1.185 | **fail** |
+| Strikeouts, % | 22.4 | 22.5 | **21.4** | 21.8 to 22.9 | **fail** |
+| Walks, % | 8.2 | 8.1 | **7.9** (7.86) | 7.9 to 8.6 | **on the line** |
+| `whole.py`, typical curve | 1 | 1.6 | **1.7** | no worse than 1.6 | **fail, just** (1.6 on 104 to 107) |
+| `hitspread.py` (all eight seasons) | homers 1.17 ± .05; strikeouts 5.57 ± .15 | 1.25; 5.32 | **1.35 ± .03; 5.11 ± .10** | no farther by more than the error | **fail**, both |
+
+Error at one launch step .2 to .4 a hundred; a season's runs vary by .05 to .1. Seasons 104 to 107 say the same (`out/*-104.txt`).
+
+*Read, not mended:* double plays .62 a team-game (today .61, MLB .75); doubles 1.53 (1.55; 1.58); triples .124 (.123; .137); errors .231 (.220; .217); hits on balls in play 29.2 (28.7; 28.9): ground 26.6 (26.7; 26.6), line 63.5 (63.8; 62.6), fly 12.2 (11.4; 12.9), pop-ups .6 (.5; 1.5). **Homers pulled past 20 degrees:** right 56 % (53; MLB 58), left 59 (54; 61). Singles an infielder picks up: 1.26 a team-game, today 1.22; MLB's .80 counts singles picked up within 155 ft, so the two don't compare.
+
+**2. What was built** (all off by default; `arms/c.json`)
+| Lever | What it is |
+|---|---|
+| `SWING.steer` | MLB's rule for direction, fitted on 2024 and 2025's fair *and foul* balls, read on 2026. A bell that follows the bat, the turn and the pitch's place goes through a **curved map** to the field; left-handed batters 5.3 degrees more to the pull side on the ground, 1.3 in the air |
+| `BALL.low` | topspin below 0 degrees too; contact at 2.4 ft for low balls, easing to 3 ft from 10 to 20 degrees |
+| `POS.2B`, `POS.SS` | a first step .05 s later |
+
+- **The ball doesn't stop following the bat (520h):** the balls that go on are fouls, so fair balls alone look bent. MLB's balls gather near 25 to 30 degrees on both sides; bat noise has to pass *through* that curve. Ours was added after it. On 2026 the rule on paper: grounders 10.7 to 2.2 %, liners 10.6 to 2.6, flies 9.6 to 2.9 (part 1, `plan.md`).
+- **Our flight turns a ball 5 to 15 degrees after the bat,** so the rule gives where it is fielded and takes the turn out. `lowwho.js` writes the direction *off the bat*, so `lowdir.py` compared unlike things, and 532b's and the brief's "half of the gap is direction" doesn't hold (`mid7.py` compares where fielded).
+
+**3. Each lever alone** (seeds 201 and 202, hits per 100)
+| From | -10 | -3 | 0 | 2 | 4 |
+|---|---|---|---|---|---|
+| MLB | 22.1 | 30.8 | 37.8 | 42.5 | 48.3 |
+| Today | 21.6 | 34.6 | 33.8 | 38.0 | 44.4 |
+| The rule | 21.9 | 34.3 | 33.9 | 37.0 | 44.6 |
+| ... with height | 22.6 | 35.7 | 35.3 | 38.0 | 43.7 |
+| ... with topspin | 18.1 | 29.5 | 33.5 | 37.8 | 44.7 |
+| ... with both | 18.5 | 31.9 | 36.0 | 37.6 | 43.2 |
+| ... and the first step (c) | 19.8 | 32.9 | 36.8 | 40.6 | 44.2 |
+
+- **The second baseman and shortstop stand right and reach too far.** Outs peak where MLB's do for both sides. With topspin in, balls 10 to 35 ft from them were outs 3 to 7 per 100 too often. .05 s, sized on outs by distance, gives 61.5 outs per 100 low balls near them on 104 to 107 (MLB 61.4).
+- **What is left at 2 to 6 degrees** (3.4 outs per 100 too many, 104 to 107): third baseman 1.8, shortstop 1.0, first baseman .4, second baseman .2 (`who4.py`). At -10 to -3 all four are .8 to 1.3 too many. *The corners weren't in the brief, so I left them.*
+
+**4. 🚩 Why fouls fell: shown, not guessed** (`caught7.py`; per 100 balls touched)
+| | Past a line, caught or not | Glance away |
+|---|---|---|
+| Today | 16.1 | 35.9 |
+| The rule, told; played | 14.5; 14.2 | 35.7 |
+| Needed for MLB's fouls | 14.5 | about 37.7 |
+
+The engine plays the rule as told. With MLB's own glancing share, the rule makes 46.0 fouls and caught fouls on our balls, and MLB has 45.9 (with a launch angle; 6.3 more have none). **7b2b has to find about 2 more glancing balls per 100**, while keeping more chops fair (520k): ours glance too much below -40 degrees (5.2 per 100, where MLB's fouls of every kind are 2.6) and too little from 10 to 25 (1.0; the rule wants about 2). Above 60 can't be read, because most of MLB's fouls without a launch angle probably belong there.
+
+**5. What to expect once fouls are right** (`probe7.js`: 4.7 % of the balls that stay in front made fouls at random; a probe, never an arm; 201 and 202): fouls 50.8, strikeouts 22.5, walks 8.3, homers 1.17, **runs 4.65**. *Homers would be near their upper edge:* that pair's arm had 1.175 before the probe, the eight seasons 1.21 to 1.22. Hard flies (95+ mph, 20 to 45 degrees) are homers 35.1 times in 100, today 33.7, because more are pulled. *So the carry needs another look after 7b2b; that this brings runs home is a hypothesis.*
+
+**Told and got** (told before 104 to 107): grounders 4.5, got 3.9 there; left less right +2.8, +3.0; fouls 48.5, 48.7; runs 4.67, 4.73; homers 1.18, **1.22**; strikeouts 21.4, 21.5; hits at 0, 2, 4: 37.0, 40.2, 45.0, got 37.8, 39.8, 44.9. Told to fail and did: 4 degrees, -10, fouls, runs, strikeouts. **Not told:** homers' miss and the two spreads.
+
+**Decisions** (all Claude's default)
+- 🚩 **I judged an arm I expected to fail on fouls.** The cause was shown and lies outside this step; direction could still be judged.
+- 🚩 **No second try.** Nothing inside the brief would mend a failed row without spoiling another: a later step helps -10 to 6 but raises runs, and less topspin breaks -3 to 2.
+- **Stray balls stayed in the rule:** without them grounders read 2.0 %, but liners and flies are worse.
+- **The crossing angle stayed out:** worth .6 to 1.3 degrees a degree in MLB, nothing for these curves; open for 4c's last try.
+- **Side as a plain shift after the map:** its cause was not found. About 1 of 4.5 degrees is the crossing angle.
+- **The probe ran outside the arms,** at random, and never touched `keep`.
+
+**Not sure.** Balls that lost most of their speed scatter more in MLB than in the rule. MLB's sample is regulars, but the rule holds for hitters under 100 balls touched. Strikeouts' spread may be narrower only because there are fewer of them (*hypothesis*). Homers' spread is wider and I haven't shown why.
+
+**Checks.** Levers off: `test.js` 370 passed, `gametest.js 1000 7` passed, **checksum `7aa3cff8`**, boot check and `seasontest.js` passed. Levers on (c): `gametest.js 1000 7` passed (checksum `07279788`); **6 of 370 tests fail**, none loosened:
+- *The flight the joint build measured* (`ball`) checks recorded flights; low balls now have topspin and start lower, by design (`BALL.low` alone does it).
+- *The when error* (`pitch`) wants the same misses to 1e-9 with two settings of `bat.square`. A stray ball in the rule draws one more random number, and that shifts the pitches after it (the rule alone does it). *At a port, draw it always.*
+- *The where error* (`pitch`, "chasing a low ball misses more") fails with the rule alone. The rule doesn't touch misses, so the same shift is likely; not traced.
+- *Starters deeper in games* (`manager`): a fourth time through is 8.2 % (limit 7, MLB 4.5). Fewer fouls, so shorter at-bats: likely, not shown.
+- *An outfielder's error on a hit* (`ball`) and *a double play is worded* (`boxtext`) fail only with all the levers together, not with the rule, the low balls or the first step alone. Both look at a few seeded plays; not traced.
+
+**How to test it:** `node tools/gametest.js 1000 7` shows the game unchanged. With levers: `LEVERS="$(cat tools/lib/audit/r24-07b2a/arms/c.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7`. Readings: `sh tools/lib/audit/r24-07b2a/judge7.sh TAG "SEEDS" now c`.
+
+**Next:** the architect's word on arm c, then 7b2b sized with it on. For a new session: "You are a coding session for Diamond Dash, milestone R, step 7b2b: which mishits stay fair. Read `state.md` 534 (parts 4 and 5), 520k, 520l and 521c. Size it with `tools/lib/audit/r24-07b2a/arms/c.json` on; then read homers and runs again." `docs/plan.md` and the map are left for the architect's merge, as in earlier steps.
+
+### 534a. Arm c is accepted as the base for 7b2b, still off; and I was wrong about the low balls (the architect, Dec 27, 2026)
+Replayed on 104 and 105 with a reading of my own (`r24arch/dircheck.py`, `out/dircheck.txt`; MLB 2025 and part of 2026).
+1. **Direction holds:** grounders in the wrong place 10.6 to 4.0 %, liners 3.7 to 3.3, flies 4.4 to 3.6; left less right +3.0 (MLB +3.4). The rule is fitted on fair and foul balls together and read on a year it hadn't seen. Accepted.
+2. 🚩 **My mistake (532b):** "direction is about half of the low balls' gap" came from comparing our direction off the bat with MLB's where fielded. Direction moves them by a point or less. What helps is topspin, contact height and the infielders' reach. 7b2 was still the right step to take first, for its own curve.
+3. **Why runs and homers are high: the balls we throw away** (*measured where it says so; the cure is a hypothesis for 7b2b*). Value on contact is 365 with arm c, MLB 362, today 354, so contact itself isn't too good. But the mix is worth 7 more than MLB's and the field gives back 4. In the mix, ours lack chops below -20 degrees (-1.6 of 100 fair balls) and pop-ups past 50 (-2.1), and have 2.4 too many at 30 to 50. Our foul rule sends the first two away. If they stay fair, every other ball's share falls by about 3.7 %: homers 1.21 to about 1.17, and runs with them. Fewer strikeouts come from the same rule. **So 7b2b may close all four failed rows at once.** Told here, before it is built.
+4. *Not closed by that:* double plays (.62, MLB .75) leave runners on. If runs stay high with homers and strikeouts right, look there first.
+5. **R2:** one of two tries is used; its failed gates pass to 7b2b, unchanged.
+
+**Order now** (Claude's default): **7b2b, which touched balls stay in front** (`07b2b-fair-foul.md`) · **7b2c**, the collision's mend (521c) and how far the third baseman and shortstop reach (low balls at 2 to 6 degrees) · 4c's last try · 4d. The collision leaves 7b2b so that one step isn't overloaded.

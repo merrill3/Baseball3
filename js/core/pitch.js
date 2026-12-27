@@ -435,6 +435,37 @@
     return clamp(-v / H.R, -0.9995, 0.9995);
   }
 
+  // Which way a ball leaves the bat, degrees toward the pull side (7b2a, SWING.steer; state.md 534). b: the bat's direction (ad), feet inside, the
+  // turn (u: launch the bat's climb didn't give), launch, left-handed, the share of its best speed the ball lost, the hitter's own pull and scatter.
+  function steer(C, r, b) {
+    const soft = (x) => 3 * Math.log(1 + Math.exp(x / 3)), t = Math.min(40, Math.max(0, -b.u)) / 20, q = b.u * b.u / 1600;
+    // The bat gives a bell: its middle follows the bat, an undercut ball goes the other way more than a topped one to the pull side; a big turn
+    // and a mishit scatter it more.
+    const mid = C.A + C.bat * b.ad + C.inside * b.inside - C.topped * b.u - (C.under - C.topped) * soft(b.u) + b.path;
+    const y = mid + r.normal(0, b.wild * Math.exp(C.sd + C.lost * b.lost + C.turned * q / (1 + q)));
+    // Few balls go anywhere, more of them the worse they were hit.
+    const Y = C.stray;
+    let p, air = 1 / (1 + Math.exp((10 - b.la) / 2));
+    if (r.chance(1 / (1 + Math.exp(-(Y.at + Y.turned * t + Y.lost * b.lost))))) p = r.normal(Y.mid, Y.sd);
+    else {
+      // The curved map from there to the field, one for the ground and one for the air: what the bat aims `ground` or `air` [i] lands at field[i].
+      // Balls gather toward both sides and thin out over the middle.
+      const F = C.field, n = F.length - 1, k = (i) => (1 - air) * C.ground[i] + air * C.air[i];
+      if (y <= k(0)) p = F[0] + y - k(0);
+      else if (y >= k(n)) p = F[n] + y - k(n);
+      else { let i = 1; while (k(i) < y) i++; p = F[i - 1] + (F[i] - F[i - 1]) * (y - k(i - 1)) / (k(i) - k(i - 1)); }
+      p += (b.L ? 0.5 : -0.5) * ((1 - air) * C.left[0] + air * C.left[1]); // left-handed batters pull more, on the ground most of all
+    }
+    // That is where it is picked up or comes down; its spin turns it on the way (B3.ball.flight), so it leaves the bat by that much less: the
+    // direction q whose turn, by[launch] x v / sqrt(1 + v^2) with v = (q - at) / W, brings it to p (three steps of Newton's are enough).
+    const D = C.turn;
+    let j = 1; while (j < D.la.length - 1 && D.la[j] < b.la) j++;
+    const T1 = D.by[j - 1] + clamp((b.la - D.la[j - 1]) / (D.la[j] - D.la[j - 1]), 0, 1) * (D.by[j] - D.by[j - 1]);
+    let q0 = p;
+    for (let i = 0; i < 3; i++) { const v = (q0 - D.at) / D.W, h = Math.sqrt(1 + v * v); q0 -= (q0 + T1 * v / h - p) / (1 + T1 / (D.W * h * h * h)); }
+    return q0;
+  }
+
   function resolve(g, pitch, swing) {
     if (!swing.swing) return { r: hits(g, pitch) ? 'H' : call(g, pitch) };
     const r = g.rng, S = T().SWING, H = S.hit, w = who(g), hitter = w.b.bat;
@@ -532,7 +563,9 @@
     const Q = S.dir, u = clamp(lift, -70, 70), kept = clamp(1 - ev / met.ev, 0, 0.7), tilt = clamp(Q.tilt[0] - Q.tilt[1] * (pitch.z - 2.25), 15, 45) * RAD;
     const mid = Q.A - Math.tan(tilt) * u + Q.bat * (Q.per * (front - Q.at) + Q.foot * inside + Q.mean) + Q.in * inside + S.pathPull * path, aim = mid - end * (mid - A.to) + A.turn * zA * (1 - end);
     const noise = hitter.sprayNoise / T().BAT.sprayNoise * Math.hypot(Q.bat * Q.batSd * (1 - end), A.loose * end, (Q.sd + Q.wide * u * u / 1000) * (1 + Q.soft * kept * kept), Q.tilt[2] * RAD / Math.pow(Math.cos(tilt), 2) * u);
-    const pull = -aim + r.normal(0, noise), sp = w.bats === 'R' ? pull : -pull;
+    // 7b2a (SWING.steer, null: off; state.md 534): MLB's rule in place of all that, fitted on fair and foul balls together.
+    const pull = S.steer ? -steer(S.steer, r, { ad: S.steer.per * (front - Q.at) + S.steer.foot * inside + S.steer.mean, inside: inside, u: u, la: la, L: w.bats === 'L',
+      lost: clamp(1 - ev / (1.23 * bat + 0.2116 * pitch.speed), 0, 0.7), path: S.pathPull * path, wild: hitter.sprayNoise / T().BAT.sprayNoise }) : -aim + r.normal(0, noise), sp = w.bats === 'R' ? pull : -pull;
     const draw = () => Math.round(r.normal(0, 1) * 1000) / 1000;
     // sp: degrees from center, plus toward right field; pull: toward the pull side (minus: the opposite field).
     out.contact = { ev: Math.round(Math.max(20, ev) * 10) / 10, la: Math.round(clamp(la, -80, 89) * 10) / 10, sp: Math.round(sp * 10) / 10,
