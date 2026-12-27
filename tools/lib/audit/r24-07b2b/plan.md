@@ -77,3 +77,5 @@
 | Misses | as the base | yes |
 | Grounders by direction | 4.2 | yes |
 | `whole.py` | 1.5 | yes |
+
+**Got on 104 to 107:** fouls 51.0; 4.0 and 5.1; 7.8 and 11.3; 2.7 (`whole.py` 2.6); runs 4.37; homers 1.114; 22.6; 8.35; misses 25.36 (base 25.39); grounders 4.2; `whole.py` 1.6. **All pass but one, not told: the exit speed of fair balls, 3.4 % wrong (today 1.7, gate 2.0).** Shown (`evwhy.py`, `out/evwhy-104.txt`): with MLB's speeds at each launch it is .2. The chops and pop-ups that now stay fair leave too softly (64 and 79 mph, MLB 71 and 82); today hides it by throwing them away (with MLB's launch shares today reads 2.7). That is the collision's loss on steep mishits, 7b2c's by the brief. *No second try: no rule for which balls stay in front can mend their speed.*
