@@ -1,0 +1,12 @@
+MLB                      fast chops (below -25, 80 up)   2.84 of 100 | turn 10 50 90 %: -50 -36 -22 | attack below -5: 20 %, above 5: 41 % | pitch above 2.8 ft: 16 %
+MLB                      90 up                           1.18 of 100 | turn 10 50 90 %: -44 -33 -20 | attack below -5: 23 %, above 5: 35 % | pitch above 2.8 ft: 14 %
+MLB                      below -40, 80 up                0.54 of 100 | turn 10 50 90 %: -62 -48 -34 | attack below -5: 28 %, above 5: 32 % | pitch above 2.8 ft: 18 %
+   95 % keep, at a turn of -45, -35, -25, -5 | 25, 35, 45, 55: 0.91 0.96 0.98 1.01 0.97 0.94 0.91 0.88
+ours                     fast chops (below -25, 80 up)   1.64 of 100 | turn 10 50 90 %: -36 -29 -21 | attack below -5: 26 %, above 5: 10 % | pitch above 2.8 ft: 21 %
+ours                     90 up                           0.55 of 100 | turn 10 50 90 %: -31 -26 -19 | attack below -5: 37 %, above 5: 2 % | pitch above 2.8 ft: 23 %
+ours                     below -40, 80 up                0.07 of 100 | turn 10 50 90 %: -40 -34 -28 | attack below -5: 76 %, above 5: 0 % | pitch above 2.8 ft: 22 %
+   95 % keep, at a turn of -45, -35, -25, -5 | 25, 35, 45, 55: 0.72 0.85 0.94 1.01 0.96 0.93 0.89 0.85
+ours, attack read 3 off  fast chops (below -25, 80 up)   1.64 of 100 | turn 10 50 90 %: -37 -29 -21 | attack below -5: 28 %, above 5: 15 % | pitch above 2.8 ft: 21 %
+ours, attack read 3 off  90 up                           0.55 of 100 | turn 10 50 90 %: -32 -25 -18 | attack below -5: 40 %, above 5: 6 % | pitch above 2.8 ft: 23 %
+ours, attack read 3 off  below -40, 80 up                0.07 of 100 | turn 10 50 90 %: -41 -35 -28 | attack below -5: 70 %, above 5: 1 % | pitch above 2.8 ft: 22 %
+   95 % keep, at a turn of -45, -35, -25, -5 | 25, 35, 45, 55: 0.75 0.86 0.94 1.01 0.97 0.94 0.90 0.86

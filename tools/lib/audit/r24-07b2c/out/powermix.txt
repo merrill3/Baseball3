@@ -1,0 +1,19 @@
+a mph of usual bat speed brings, points (EV mph, LA degrees; sq = squared up of balls in play; hrf = homers on hard flies)
+MLB 828
+  alone                                       K +1.20±0.07 HR +0.31±0.02 w +4.21±0.41 wc +11.79±0.56 EV +0.70±0.03 hh +2.26±0.07 LA +0.12±0.06 fly -0.01±0.06 sq -1.19±0.06 hrf +1.97±0.12
+  attack angle held                           K +1.06±0.06 HR +0.28±0.01 w +4.05±0.41 wc +10.93±0.53 EV +0.68±0.03 hh +2.21±0.07 LA -0.02±0.05 fly -0.14±0.05 sq -1.25±0.06 hrf +1.84±0.12
+now 2296 | Raw Power points a mph 4.9
+  alone                                       K +0.99±0.04 HR +0.37±0.01 w +7.73±0.24 wc +16.06±0.35 EV +0.63±0.01 hh +2.46±0.03 LA -0.04±0.03 fly -0.09±0.03 sq -0.98±0.03 hrf +2.77±0.07
+  path held                                   K +0.98±0.04 HR +0.37±0.01 w +7.70±0.24 wc +15.93±0.31 EV +0.63±0.01 hh +2.45±0.03 LA -0.06±0.02 fly -0.11±0.03 sq -0.99±0.03 hrf +2.75±0.07
+  path and all other ratings held             K +0.45±0.03 HR +0.39±0.01 w +8.26±0.23 wc +14.75±0.33 EV +0.61±0.01 hh +2.39±0.03 LA -0.02±0.02 fly +0.01±0.03 sq -1.03±0.03 hrf +2.59±0.07
+   ratings a mph (points): contact -1.85 (r -0.35) barrel -0.14 (r -0.03) vision -0.35 (r -0.07) discipline +1.22 (r +0.25) path +0.08 (r +0.02)
+e 2312 | Raw Power points a mph 4.9
+  alone                                       K +0.98±0.04 HR +0.35±0.01 w +6.59±0.23 wc +14.29±0.33 EV +0.55±0.01 hh +2.28±0.03 LA -0.04±0.03 fly -0.10±0.03 sq -1.09±0.04 hrf +2.67±0.07
+  path held                                   K +0.96±0.04 HR +0.35±0.01 w +6.57±0.23 wc +14.16±0.30 EV +0.55±0.01 hh +2.28±0.03 LA -0.06±0.02 fly -0.12±0.03 sq -1.10±0.03 hrf +2.65±0.07
+  path and all other ratings held             K +0.44±0.02 HR +0.37±0.01 w +7.11±0.23 wc +13.06±0.32 EV +0.57±0.01 hh +2.25±0.03 LA -0.00±0.02 fly +0.01±0.03 sq -1.08±0.03 hrf +2.45±0.08
+   ratings a mph (points): contact -1.84 (r -0.35) barrel -0.17 (r -0.04) vision -0.32 (r -0.07) discipline +1.21 (r +0.25) path +0.09 (r +0.02)
+f 2325 | Raw Power points a mph 4.9
+  alone                                       K +0.97±0.04 HR +0.38±0.01 w +7.41±0.24 wc +15.56±0.34 EV +0.58±0.01 hh +2.35±0.03 LA -0.11±0.03 fly -0.13±0.03 sq -1.13±0.04 hrf +2.84±0.07
+  path held                                   K +0.96±0.04 HR +0.38±0.01 w +7.41±0.24 wc +15.52±0.31 EV +0.58±0.01 hh +2.34±0.03 LA -0.12±0.02 fly -0.13±0.03 sq -1.14±0.04 hrf +2.83±0.07
+  path and all other ratings held             K +0.45±0.02 HR +0.40±0.01 w +8.12±0.24 wc +14.54±0.33 EV +0.59±0.01 hh +2.34±0.03 LA -0.06±0.02 fly -0.01±0.03 sq -1.10±0.03 hrf +2.69±0.07
+   ratings a mph (points): contact -1.80 (r -0.34) barrel -0.16 (r -0.03) vision -0.42 (r -0.09) discipline +1.18 (r +0.24) path +0.03 (r +0.01)

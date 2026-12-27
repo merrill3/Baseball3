@@ -1,0 +1,4 @@
+from lib import *
+d=ours(*sys.argv[1:]); vb=.915*d.release_speed; ln=closing(vb,d.bat_speed,d.fall,d.aa); la,ev=collide(np.arcsin(d.x/2.7)+ln,vb,d.bat_speed,d.fall,d.aa,d.spin); _,e0=collide(ln,vb,d.bat_speed,d.fall,d.aa,d.spin)
+print(len(d),'collision against the game: launch off by at most %.3f, speed %.3f, square %.3f'%tuple(np.abs(a-b).max() for a,b in ((la,d.mla),(ev,d.mev),(e0,d.sev))))
+off=np.minimum(.95,d.sq*.798*np.maximum(0,1-ev/e0)**.7465); lo=np.where(d.x<0,1-np.minimum(.3415,d.sq*.1222*np.abs(np.minimum(d.x,0))**2.595),1); bar=np.minimum(.9,d.sq*(.1174*(np.maximum(0,37.6641-d.spot)/10)**1.82+.3844*d.end)); e=d.top*np.clip((1-off)*lo,.05,1)*(1-bar); k=(d.glanced==0)&(np.abs(d.mla)<90); print('exit speed less mine: mean %.3f sd %.3f (the noise is .5)'%((d.ev-e)[k].mean(),(d.ev-e)[k].std()))

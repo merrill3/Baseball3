@@ -1,0 +1,25 @@
+homers of 100 fair: MLB {2024: np.float64(4.4), 2025: np.float64(4.54), 2026: np.float64(4.49)}, ours 4.19
+MLB homers of 100, by launch and speed
+ ev        [86, 95)  [95, 98)  [98, 101)  [101, 104)  [104, 107)  [107, 110)  [110, 125)
+la                                                                                     
+[15, 20)       0.0       0.0        0.0         0.0         3.0         7.0        17.0
+[20, 25)       0.0       1.0        7.0        21.0        44.0        67.0        82.0
+[25, 30)       1.0      11.0       28.0        55.0        82.0        95.0        99.0
+[30, 35)       2.0      15.0       31.0        55.0        77.0        92.0        96.0
+[35, 40)       1.0       9.0       18.0        35.0        55.0        84.0        92.0
+[40, 50)       0.0       1.0        4.0         8.0        22.0        46.0        71.0
+ours less MLB
+ ev        [86, 95)  [95, 98)  [98, 101)  [101, 104)  [104, 107)  [107, 110)  [110, 125)
+la                                                                                     
+[15, 20)      -0.0       0.0        0.0         0.0         1.0         2.0         0.0
+[20, 25)       0.0       1.0        4.0         6.0         6.0         5.0         6.0
+[25, 30)      -1.0       0.0        5.0         6.0         5.0        -0.0         0.0
+[30, 35)      -1.0      -2.0        4.0         3.0         6.0         3.0         2.0
+[35, 40)      -1.0      -2.0       -1.0        -3.0         2.0       -11.0        -3.0
+[40, 50)      -0.0      -1.0       -3.0        -1.0        -5.0       -17.0       -30.0
+worth on MLB's balls: homers of 100 fair, ours less MLB 0.26
+by speed {Interval(86, 95, closed='left'): -0.038, Interval(95, 98, closed='left'): -0.023, Interval(98, 101, closed='left'): 0.084, Interval(101, 104, closed='left'): 0.107, Interval(104, 107, closed='left'): 0.102, Interval(107, 110, closed='left'): 0.019, Interval(110, 125, closed='left'): 0.012}
+by launch [0.022, 0.174, 0.109, 0.048, -0.046, -0.043]
+MLB direction of balls at 98 up, 20 to 40 (- one side, + other) [ 4.6 12.1 19.2 22.3 22.3 19.4] homers there [36, 26, 18, 31, 66, 79]
+ours direction of balls at 98 up, 20 to 40 (- one side, + other) [ 7.6 13.  18.4 18.9 21.3 20.8] homers there [46, 27, 21, 34, 66, 81]
+with direction held: ours less MLB on MLB's balls 0.14; on ours 0.07

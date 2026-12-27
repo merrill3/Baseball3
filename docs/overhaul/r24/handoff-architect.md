@@ -1,5 +1,7 @@
 # Hand-off to the next architect (Dec 27, 2026)
 
+*Taken up the same day (`state.md` 535b, 536a). Sections 2 to 4 are history now; `map.md` and `state.md` have the order.*
+
 The owner is moving the architect's seat to another model, in the same session. Builders stay as they are. This page holds what isn't written down elsewhere; where it and `state.md` differ, `state.md` wins.
 
 ## 1. The job
