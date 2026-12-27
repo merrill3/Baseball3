@@ -1,0 +1,7 @@
+MLB            4.45 | directions  36.4  26.3  18.5  31.1  66.5  78.9 | launch   1.1  22.7  51.9  49.8  31.3   8.0 | pulled past 20: right, left  58.0  61.2
+base       row 1 4.62 | directions  48.3  28.9  20.4  36.8  67.6  81.4 | launch, less MLB   0.4   5.0   5.4   2.8  -2.8  -3.5 | homers of 100 4.74, a team-game 1.219 | pulled  53.5  56.7
+s0         row 1 4.52 | directions  46.9  27.9  19.5  35.7  67.0  80.4 | launch, less MLB   0.2   3.9   3.9   2.0  -2.6  -2.9 | homers of 100 4.65, a team-game 1.195 | pulled  53.9  57.2
+slev       row 1 4.53 | directions  46.7  28.2  19.7  35.8  67.1  79.7 | launch, less MLB   0.3   4.4   4.1   1.5  -3.1  -3.1 | homers of 100 4.65, a team-game 1.195 | pulled  53.7  57.0
+sclimb     row 1 4.51 | directions  47.6  28.2  19.7  35.5  67.0  78.9 | launch, less MLB   0.5   4.2   3.8   1.4  -2.7  -2.9 | homers of 100 4.64, a team-game 1.193 | pulled  53.4  56.7
+scs        row 1 4.51 | directions  46.9  28.2  19.5  35.2  67.0  79.1 | launch, less MLB   0.3   4.2   3.9   1.3  -3.2  -3.1 | homers of 100 4.63, a team-game 1.190 | pulled  53.8  57.0
+scsb       row 1 4.51 | directions  48.2  29.2  19.6  35.1  66.3  79.5 | launch, less MLB   0.4   4.0   4.0   1.7  -2.7  -3.1 | homers of 100 4.65, a team-game 1.194 | pulled  53.6  56.9
