@@ -1,0 +1,18 @@
+MLB                                hard: 36.0 of 100 flies |                4.9 | six parts   4.8  12.4  19.7  22.1  22.0  18.1 | by the rule   6.1  12.4  20.1  21.8  22.7  16.9 | ad 2.9 sd 9.5, u 16.0
+ours                               hard: 36.4 of 100 flies | fielded past 30:  8.5 | six parts   8.4  13.9  18.8  19.1  20.1  19.8 | by the rule   6.8  13.3  20.2  21.2  22.1  16.5 | ad 2.7 sd 9.7, u 17.4
+kept as MLB's by nothing (one curve) hard: 33.6 of 100 flies | fielded past 30:  7.9 | six parts   7.8  13.4  18.5  19.3  20.6  20.6 | by the rule   6.3  12.7  19.9  21.3  22.7  17.1 | ad 2.9 sd 9.6, u 17.0
+kept as MLB's by ins               hard: 33.3 of 100 flies | fielded past 30:  9.1 | six parts   9.0  14.4  18.8  18.8  19.8  19.4 | by the rule   7.2  13.7  20.3  20.9  21.7  16.1 | ad 2.5 sd 9.7, u 17.0
+kept as MLB's by z                 hard: 33.7 of 100 flies | fielded past 30:  8.1 | six parts   8.0  13.5  18.6  19.1  20.4  20.4 | by the rule   6.4  12.9  20.0  21.3  22.5  17.0 | ad 2.8 sd 9.7, u 17.0
+kept as MLB's by u                 hard: 32.8 of 100 flies | fielded past 30:  7.8 | six parts   7.7  13.2  18.5  19.4  20.7  20.6 | by the rule   6.2  12.7  19.9  21.4  22.8  17.1 | ad 3.0 sd 9.6, u 17.0
+kept as MLB's by ad                hard: 33.6 of 100 flies | fielded past 30:  8.4 | six parts   8.2  13.1  18.1  19.1  20.7  20.8 | by the rule   6.5  12.5  19.5  21.3  22.9  17.3 | ad 2.8 sd 9.9, u 16.9
+kept as MLB's by ins+z             hard: 33.5 of 100 flies | fielded past 30:  9.6 | six parts   9.4  14.5  18.7  18.6  19.7  19.2 | by the rule   7.6  13.9  20.2  20.7  21.6  16.0 | ad 2.3 sd 9.8, u 17.1
+kept as MLB's by ins+u             hard: 32.4 of 100 flies | fielded past 30:  9.2 | six parts   9.1  14.4  19.0  18.9  19.7  19.0 | by the rule   7.3  13.8  20.5  21.1  21.7  15.7 | ad 2.4 sd 9.7, u 17.1
+kept as MLB's by ad+u              hard: 32.7 of 100 flies | fielded past 30:  8.2 | six parts   8.0  12.9  18.0  19.1  20.9  21.1 | by the rule   6.4  12.3  19.4  21.2  23.1  17.6 | ad 3.1 sd 9.9, u 17.1
+kept as MLB's by ins+z+u           hard: 32.6 of 100 flies | fielded past 30:  9.4 | six parts   9.2  14.5  19.1  18.9  19.6  18.8 | by the rule   7.4  13.9  20.4  21.0  21.5  15.7 | ad 2.3 sd 9.7, u 17.1
+kept as MLB's by ins+ad+u          hard: 31.6 of 100 flies | fielded past 30:  8.8 | six parts   8.6  13.6  18.5  19.0  20.4  20.0 | by the rule   6.9  13.0  19.9  21.2  22.4  16.6 | ad 2.9 sd 9.9, u 17.1
+kept as MLB's by ins+z+ad          hard: 33.0 of 100 flies | fielded past 30:  8.8 | six parts   8.7  13.7  18.3  18.8  20.3  20.2 | by the rule   6.9  13.1  19.8  21.0  22.3  16.8 | ad 2.8 sd 9.8, u 16.9
+kept as MLB's by ins+z+ad+u (14% left) hard: 32.3 of 100 flies | fielded past 30:  8.6 | six parts   8.5  13.8  18.5  19.0  20.3  20.0 | by the rule   6.9  13.1  19.9  21.2  22.3  16.7 | ad 2.9 sd 9.8, u 17.0
+MLB's mix of directions                              fielded past 30:  8.7 | six parts   8.5  14.4  19.6  19.5  19.7  18.1
+MLB's mix of angles                                  fielded past 30:  7.7 | six parts   7.5  12.8  17.9  18.8  20.8  22.0
+MLB's mix of both                                    fielded past 30:  8.4 | six parts   8.3  13.9  19.1  19.2  20.0  19.4
+MLB's mix of both and its meeting                    fielded past 30:  8.5 | six parts   8.4  13.8  18.8  19.2  20.1  19.5

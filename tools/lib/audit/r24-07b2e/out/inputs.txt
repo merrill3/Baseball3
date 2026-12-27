@@ -1,0 +1,47 @@
+ad             MLB   mean   4.71 sd 11.77 |  -14.1   -4.9    4.6   14.5   23.9
+ad             26    mean   5.38 sd 11.50 |  -13.3   -4.2    5.3   14.9   24.3
+ad             ours  mean   4.09 sd 11.85 |  -15.0   -6.3    4.0   14.2   23.7
+ins            MLB   mean   0.03 sd  0.42 |   -0.6   -0.3    0.0    0.4    0.8
+ins            26    mean   0.05 sd  0.41 |   -0.6   -0.3    0.0    0.4    0.8
+ins            ours  mean   0.04 sd  0.46 |   -0.7   -0.4    0.0    0.4    0.8
+u              MLB   mean  15.20 sd  7.83 |    2.3    8.7   15.3   21.8   27.6
+u              26    mean  15.08 sd  7.78 |    2.0    8.7   15.3   21.6   27.5
+u              ours  mean  16.75 sd  7.54 |    4.2   10.3   16.9   23.3   29.0
+aa             MLB   mean  12.83 sd  6.92 |    1.7    7.2   12.8   18.5   24.1
+aa             26    mean  13.00 sd  6.77 |    2.0    7.6   13.0   18.5   23.9
+aa             ours  mean  11.62 sd  6.24 |    1.5    6.3   11.5   16.9   22.0
+la             MLB   mean  28.04 sd  5.36 |   20.7   22.7   27.3   33.2   37.8
+la             26    mean  28.08 sd  5.37 |   20.7   22.8   27.4   33.3   37.9
+la             ours  mean  28.37 sd  5.55 |   20.7   22.8   27.7   33.9   38.2
+ev             MLB   mean 103.25 sd  3.69 |   98.4   99.8  102.7  106.5  110.0
+ev             26    mean 103.13 sd  3.59 |   98.4   99.8  102.5  106.2  109.9
+ev             ours  mean 103.10 sd  3.56 |   98.4   99.7  102.6  106.2  109.7
+bat_speed      MLB   mean  74.28 sd  3.99 |   68.0   71.0   74.2   77.5   81.0
+bat_speed      26    mean  74.70 sd  3.86 |   68.5   71.6   74.6   77.8   81.1
+bat_speed      ours  mean  74.09 sd  3.67 |   68.3   71.0   73.9   77.1   80.5
+release_speed  MLB   mean  89.32 sd  6.15 |   79.1   84.2   90.5   94.6   97.1
+release_speed  26    mean  89.56 sd  6.53 |   79.4   84.4   90.9   94.9   97.4
+release_speed  ours  mean  89.30 sd  5.18 |   79.6   84.7   90.5   93.8   96.1
+kept           MLB   mean  94.89 sd  4.24 |   87.7   91.4   95.1   98.4  101.3
+kept           26    mean  94.29 sd  4.13 |   87.6   90.9   94.4   97.7  100.6
+kept           ours  mean  94.93 sd  3.73 |   88.4   91.7   95.2   98.3  100.6
+correlations: ad-ins ad-u ins-u ad-ev u-ev ad-kept u-kept
+MLB     0.55  -0.34  -0.20   0.24  -0.29   0.08  -0.28
+26      0.56  -0.38  -0.21   0.24  -0.30   0.08  -0.27
+ours    0.47  -0.41  -0.15   0.19  -0.39   0.22  -0.50
+rule on MLB's        6.3  11.9  19.1  20.8  22.1  19.8
+rule on ours         8.0  13.3  19.2  19.9  21.0  18.7 | with lean and scatter   7.8  13.0  19.1  19.8  21.1  19.1
+MLB's own spread of ad             7.0  12.3  19.2  20.6  21.8  19.0
+MLB's own spread of ins            7.9  13.3  19.3  19.9  21.0  18.5
+MLB's own spread of u              7.3  12.6  18.9  19.9  21.5  19.7
+MLB's own spread of ad+ins         6.9  12.4  19.3  20.7  21.8  18.9
+MLB's own spread of ad+u           6.4  11.7  18.7  20.7  22.4  20.2
+MLB's own spread of ad+ins+u       6.3  11.7  18.8  20.8  22.4  20.0
+
+the angle between ball and bat and the climb, mean, by exit speed at launch 20 to 40; and direction's
+70 80 MLB: n 64.38 u 27.6 (sd 11.6) ad -9.4 (sd 15.1) | 26: n 64.33 u 27.8 (sd 11.6) ad -9.5 (sd 14.9) | ours: n 29.64 u 21.6 (sd 10.9) ad 1.5 (sd 17.6) |
+80 86 MLB: n 26.05 u 26.5 (sd 12.5) ad -8.6 (sd 17.6) | 26: n 26.44 u 26.2 (sd 12.6) ad -8.2 (sd 17.8) | ours: n 24.78 u 23.3 (sd 10.2) ad -1.7 (sd 15.7) |
+86 92 MLB: n 29.45 u 24.0 (sd 10.9) ad -5.4 (sd 15.8) | 26: n 28.39 u 23.8 (sd 10.6) ad -4.7 (sd 15.7) | ours: n 35.00 u 23.4 (sd 9.5) ad -2.0 (sd 14.1) |
+92 98 MLB: n 33.73 u 20.7 (sd 9.0) ad -1.6 (sd 14.0) | 26: n 33.23 u 20.5 (sd 9.0) ad -1.3 (sd 13.7) | ours: n 48.24 u 22.1 (sd 8.5) ad -0.5 (sd 13.0) |
+98 104 MLB: n 32.19 u 16.8 (sd 7.8) ad 2.9 (sd 12.0) | 26: n 31.63 u 16.6 (sd 7.8) ad 3.6 (sd 11.6) | ours: n 50.27 u 18.7 (sd 7.5) ad 2.6 (sd 12.0) |
+104 125 MLB: n 20.05 u 12.7 (sd 7.1) ad 7.7 (sd 10.7) | 26: n 18.61 u 12.4 (sd 7.0) ad 8.5 (sd 10.6) | ours: n 29.61 u 13.4 (sd 6.4) ad 6.6 (sd 11.1) |

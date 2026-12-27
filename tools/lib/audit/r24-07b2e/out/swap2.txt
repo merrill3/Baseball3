@@ -1,0 +1,33 @@
+cells ad+u+ins (0.0 % of ours in cells MLB hardly has)
+MLB            past 30 4.88 | hard 35.8 of 100 | u 16.0 ad 2.8
+ours                   past 30 8.52 | hard 36.2 | u 17.4 ad 2.7
+mix                    past 30 8.46 | hard 39.2 | u 16.4 ad 2.1
+bat                    past 30 7.88 | hard 38.1 | u 17.5 ad 3.2
+meeting                past 30 8.64 | hard 31.7 | u 17.1 ad 3.0
+mix+bat                past 30 7.80 | hard 41.0 | u 16.4 ad 2.6
+mix+meeting            past 30 8.58 | hard 34.2 | u 16.0 ad 2.3
+bat+meeting            past 30 8.03 | hard 33.7 | u 17.2 ad 3.5
+mix+bat+meeting        past 30 7.94 | hard 36.1 | u 16.2 ad 2.8
+shares: {'mix': np.float64(-0.07), 'bat': np.float64(-0.64), 'meeting': np.float64(0.13)}
+cells ad+u (0.0 % of ours in cells MLB hardly has)
+MLB            past 30 4.88 | hard 35.8 of 100 | u 16.0 ad 2.8
+ours                   past 30 8.52 | hard 36.2 | u 17.4 ad 2.7
+mix                    past 30 8.35 | hard 38.1 | u 16.4 ad 2.0
+bat                    past 30 7.93 | hard 38.0 | u 17.5 ad 3.2
+meeting                past 30 8.18 | hard 32.4 | u 17.1 ad 3.1
+mix+bat                past 30 7.80 | hard 39.7 | u 16.5 ad 2.5
+mix+meeting            past 30 8.02 | hard 34.1 | u 16.1 ad 2.4
+bat+meeting            past 30 7.62 | hard 34.4 | u 17.2 ad 3.6
+mix+bat+meeting        past 30 7.50 | hard 35.9 | u 16.2 ad 2.8
+shares: {'mix': np.float64(-0.15), 'bat': np.float64(-0.56), 'meeting': np.float64(-0.32)}
+cells ad+u+z (0.0 % of ours in cells MLB hardly has)
+MLB            past 30 4.88 | hard 35.8 of 100 | u 16.0 ad 2.8
+ours                   past 30 8.52 | hard 36.2 | u 17.4 ad 2.7
+mix                    past 30 8.43 | hard 38.0 | u 16.4 ad 2.0
+bat                    past 30 8.07 | hard 38.0 | u 17.5 ad 3.2
+meeting                past 30 8.09 | hard 32.6 | u 17.1 ad 3.2
+mix+bat                past 30 7.83 | hard 39.5 | u 16.5 ad 2.4
+mix+meeting            past 30 8.14 | hard 34.1 | u 16.1 ad 2.3
+bat+meeting            past 30 7.54 | hard 34.5 | u 17.2 ad 3.7
+mix+bat+meeting        past 30 7.43 | hard 35.8 | u 16.2 ad 2.8
+shares: {'mix': np.float64(-0.1), 'bat': np.float64(-0.57), 'meeting': np.float64(-0.41)}
