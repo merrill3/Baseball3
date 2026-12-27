@@ -84,3 +84,6 @@
 | hard flies caught, 25 30 35 40 (`toss.sh`, MLB here .396 .505 .716 .933) | | within .005 of the base | .404 .514 .723 .944 | .394 .509 .721 .947 |
 
 What was told came. The rows that miss are the ones named. **No second try:** the only knob left is the drag's level, and turning it would be tuning toward homers: on MLB's own balls, all three years, homers already read 4.42 (MLB 4.45). So arm g goes to the judged seasons as it is.
+
+# The judged seasons, 425 to 428 (once)
+Homers 1.159, runs 4.40, MLB's balls at our rates 4.56 (gate 4.55). Misses: the opposite third (46.0), launch 20 to 30 (+4.5, +3.6), and by a hair that first row, the center side of the pull field (+4.2) and doubles (1.453, base 1.467); launch 40 to 50 and right-handers' pulled homers over by .05. The full table, beside the base and today's game, is in `state.md` 537. Files: `out/*-425.txt`, `out/*-all8.txt`, `out/toss.txt`, `out/dbl.txt`, `out/parkread.txt`, `out/worth-power.txt`.

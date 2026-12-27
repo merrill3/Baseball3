@@ -1,0 +1,11 @@
+MLB   homers by park, % of the average game: spread 11.7 (noise out 10.8) | most and least: NYY 120 LAD 120 ATH 119 COL 114 STL 76 SF 78 PIT 81 BOS 87
+MLB   runs   by park, % of the average game: spread 7.9 (noise out 7.2) | most and least: COL 127 ATH 115 AZ 109 WSH 105 SEA 84 TEX 88 SF 93 SD 93
+now   homers by park, % of the average game: spread 8.8 (noise out 8.4) | most and least: TOR 119 NM 119 SLC 114 NYC 111 CHE 80 ATL 87 DAK 87 PA 89
+now   runs   by park, % of the average game: spread 4.3 (noise out 4.0) | most and least: NM 113 SLC 110 TOR 107 LV 105 PA 94 ATL 95 CHE 96 PHX 96
+f     homers by park, % of the average game: spread 8.6 (noise out 8.2) | most and least: TOR 121 PHI 116 NM 114 NYC 113 CHE 78 PA 88 DAK 90 SD 92
+f     runs   by park, % of the average game: spread 4.2 (noise out 3.8) | most and least: NM 111 TOR 108 NYC 105 PHI 105 PA 93 AUS 94 CHE 94 PHX 95
+g     homers by park, % of the average game: spread 8.2 (noise out 7.9) | most and least: TOR 116 PHI 115 NYC 113 LAT 111 CHE 78 PA 89 DAK 90 LA4 93
+g     runs   by park, % of the average game: spread 3.5 (noise out 3.1) | most and least: NM 109 SLC 107 LAT 106 PHI 105 PA 94 CHE 96 DET 96 LA4 97
+hits of 100 hard flies that stay in, by feet from our nearest outfielder (0 20 40 60 80 100 120): MLB   1.4   1.4   3.8   7.3  11.8  17.1  26.6 | balls [283, 967, 1799, 2425, 1837, 838, 237]
+    f   0.0   0.3   1.4   3.4  16.1  45.0  82.9
+    g   0.0   0.2   1.6   3.5  15.7  46.6  79.5

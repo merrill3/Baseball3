@@ -1,0 +1,4 @@
+MLB      | 4.45 | directions  36.3  26.1  18.4  30.9  66.2  78.9 | launch 98-107   1.1  22.2  51.9  49.5  30.8   8.1 | pulled R L  58.0  61.2 | past 30 the other way 4.6
+now      | 4.62 (24-25 4.69, 26 4.50) | directions  45.5  28.9  21.0  35.7  65.4  81.5 (±  0.8  0.6  0.5  0.5  0.5  0.5 )| launch, less MLB   0.5   4.5   4.6   2.7  -2.1  -3.9 | pulled R L  52.1  55.4 | past 30 the other way 9.0 | homers of 100 4.29
+f        | 4.65 (24-25 4.71, 26 4.51) | directions  48.1  28.8  20.6  36.9  66.5  81.1 (±  0.8  0.6  0.4  0.5  0.5  0.4 )| launch, less MLB   0.5   5.8   5.7   1.7  -2.8  -3.7 | pulled R L  53.5  56.0 | past 30 the other way 8.9 | homers of 100 4.63
+g        | 4.56 (24-25 4.63, 26 4.43) | directions  46.0  28.3  20.4  35.1  66.0  80.5 (±  0.8  0.6  0.5  0.5  0.5  0.4 )| launch, less MLB   0.2   4.5   3.6   1.7  -3.0  -3.0 | pulled R L  54.0  57.5 | past 30 the other way 8.8 | homers of 100 4.52

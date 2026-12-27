@@ -1,0 +1,6 @@
+fair balls with a reading: MLB 2025 121128, 2024 120473
+Share of fair balls in the wrong cell (of 100), against MLB 2024+25. Floor: MLB 2024 against 2025 = 4.1 all three; launch 0.6, speed 2.1, direction 0.2, launch x speed 2.6
+MLB: homers of 100 fair 4.56, value on contact 369
+now-all | all three 11.6 | launch 3.8 speed 2.0 direction 4.2 | launch x speed 6.5 | MLB hitters on these balls: homers 4.24, value 361 | played: homers 4.37 (4.414 a team-game), value 358
+f-all | all three 7.4 | launch 2.4 speed 0.7 direction 1.5 | launch x speed 4.0 | MLB hitters on these balls: homers 4.57, value 368 | played: homers 4.76 (4.754 a team-game), value 365
+g-all | all three 7.3 | launch 2.3 speed 0.7 direction 1.4 | launch x speed 3.9 | MLB hitters on these balls: homers 4.54, value 368 | played: homers 4.66 (4.638 a team-game), value 364
