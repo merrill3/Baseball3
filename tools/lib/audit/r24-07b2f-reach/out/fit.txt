@@ -1,0 +1,4 @@
+start 1312
+round 1 1264 of 536 cells | at1 0.202 fall 4.098 past 0.660 P late 0.056 P side 2.457 1B side 1.466 2B side 1.178 3B side 1.417 SS side 1.237
+round 2 1240 of 538 cells | at1 0.187 fall 4.392 past 0.654 P late 0.000 P side 5.403 1B side 1.365 2B side 1.188 3B side 1.427 SS side 1.260
+errors 0.014 0.052 0.033 0.031 0.434 0.081 0.028 0.059 0.032

@@ -135,36 +135,10 @@
  "BALL.dragSd": 0.0647,
  "BALL.bend.sd": 2.965,
  "BALL.drag": 0.001524,
- "BALL.spots.empty.R.2B": [
-  152.9,
-  6.5
- ],
- "BALL.spots.first.R.2B": [
-  148.8,
-  6.5
- ],
- "BALL.spots.other.R.2B": [
-  146.3,
-  6.3
- ],
  "BALL.quick": {
-  "at1": 0.27,
-  "fall": 3.9,
+  "at1": 0.2,
+  "fall": 4.1,
   "most": 0.45,
-  "past": 0.65
- },
- "BALL.after": {
-  "1B": [
-   0.1,
-   0.7
-  ],
-  "3B": [
-   0.1,
-   0.7
-  ],
-  "P": [
-   0.3,
-   0.7
-  ]
+  "past": 0.66
  }
 }

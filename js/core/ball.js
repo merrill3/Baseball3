@@ -608,7 +608,7 @@
   }
   // A grounder an infielder can get to before it leaves the infield: { fd, t, p, k, dive } or null. not: a fielder it already got by.
   const GLOVES = ['P', 'C', '1B', '2B', '3B', 'SS'];
-  // A fielder as he goes after a grounder (BALL.after, state.md 543): his first step that much later, and each foot sideways counts as so many.
+  // How far a fielder gets for a grounder (BALL.after, state.md 543): his first step that much later, and each foot sideways counts as so many.
   function after(fd) {
     const A = T().BALL.after && T().BALL.after[fd.pos];
     return A ? Object.assign({}, fd, { react: fd.react + A[0], side: A[1] }) : fd;
@@ -624,16 +624,19 @@
     for (const pos of GLOVES) {
       if (not === pos) continue;
       const fd = after(D[pos]);
+      let first = null;
       for (let k = 1; k < path.pts.length; k++) {
         const p = path.pts[k];
         const r = p[4];
         if (r > B.infield + 45) break;
         if (p[3] > B.fieldHeight) continue;
         if (pos === 'C' && r > 40) break;
-        const j = skip(fd, p, path, 0); if (j > 1) { k += j - 1; continue; }
+        const j = skip(D[pos], p, path, 0); if (j > 1) { k += j - 1; continue; }
         const mk = p[0] - reachT(fd, [p[1], p[2]]);
+        if (first === null && fd !== D[pos] && p[0] >= reachT(D[pos], [p[1], p[2]])) first = k;
         if (mk >= 0) {
-          if (!best || p[0] < best.t) best = { fd: fd, t: p[0], p: [p[1], p[2]], k: k, dive: false };
+          const j = first === null ? k : first, q = path.pts[j]; // whether he has it goes by fd, when by his own run (BALL.after)
+          if (!best || q[0] < best.t) best = { fd: fd, t: q[0], p: [q[1], q[2]], k: j, dive: false };
           break;
         }
         if (pos !== 'C' && pos !== 'P' && (!near || mk > near.m) && diveGap(fd, [p[1], p[2]], p[0]) <= B.diveReach) {
@@ -647,7 +650,7 @@
     if (path.fair && path.stop && !path.wall && e[4] <= B.infield) {
       for (const pos of GLOVES) {
         if (not === pos || (pos === 'C' && e[4] > 40)) continue;
-        const fd = after(D[pos]), t = Math.max(e[0], reachT(fd, [e[1], e[2]]));
+        const fd = D[pos], t = Math.max(e[0], reachT(fd, [e[1], e[2]]));
         if (!best || t < best.t) best = { fd: fd, t: t, p: [e[1], e[2]], k: path.pts.length - 1, dive: false };
       }
       return best;
