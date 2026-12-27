@@ -1,0 +1,7 @@
+MLB 4.45 of 100 fair, 25.5 fair balls a team-game
+now  4.34 = MLB 4.46, launch -0.01, speed at each launch -0.22, direction +0.12, the field -0.02 | fair balls 25.7 | a team-game 1.117
+     the field by launch from 12 by 3 to 45: -0.00 +0.00 +0.03 +0.07 +0.05 +0.02 -0.00 -0.02 -0.06 -0.05 -0.04 -0.01 | by direction (opposite to pulled) -0.01 -0.06 -0.01 +0.08 -0.01 -0.02 | by speed from 86 90 93 95 97 99 101 103 105 107 109 112 -0.01 -0.02 -0.02 -0.05 -0.04 +0.02 +0.04 +0.05 +0.02 -0.00 -0.00 -0.00
+e    4.30 = MLB 4.46, launch -0.07, speed at each launch -0.32, direction +0.16, the field +0.08 | fair balls 25.7 | a team-game 1.104
+     the field by launch from 12 by 3 to 45: -0.00 +0.00 +0.04 +0.09 +0.05 +0.03 +0.00 -0.02 -0.04 -0.04 -0.03 -0.01 | by direction (opposite to pulled) +0.02 -0.03 +0.01 +0.08 +0.01 -0.02 | by speed from 86 90 93 95 97 99 101 103 105 107 109 112 -0.00 -0.01 -0.02 -0.03 -0.04 +0.02 +0.04 +0.06 +0.04 +0.01 +0.01 +0.00
+f    4.72 = MLB 4.46, launch -0.05, speed at each launch +0.09, direction +0.10, the field +0.12 | fair balls 25.7 | a team-game 1.211
+     the field by launch from 12 by 3 to 45: -0.00 +0.01 +0.05 +0.10 +0.07 +0.03 +0.01 -0.01 -0.05 -0.04 -0.04 -0.01 | by direction (opposite to pulled) +0.03 -0.04 +0.01 +0.10 +0.03 -0.01 | by speed from 86 90 93 95 97 99 101 103 105 107 109 112 -0.00 -0.01 -0.02 -0.03 -0.04 +0.03 +0.05 +0.07 +0.04 +0.02 +0.02 +0.00

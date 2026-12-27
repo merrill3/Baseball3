@@ -89,3 +89,6 @@ Speed 1.0 % wrong (1.1 to 1.4); below -40 -4 -3 -2 0 +1 +1; the slowest 5 % at -
 | f | -.04 | +.11 | +.10 | +.12 | 4.74 |
 
 With MLB's speeds exactly, f would read 4.63, 1.19 a team-game: still over. **So there is no second try:** a softer collision could buy the row only by being wrong on speed, and 7b2c isn't to tune for homers. What gives them: balls at 20 to 26 degrees carry out too often (+.21 between 18 and 30; 33 up gives .14 back), and too many hard flies go to the lines, not to center.
+
+# Part 4: judged once, 397 to 400 (told in brackets)
+Speed 1.4 % wrong (1.1 to 1.4); one quantile of 42 out, the told one (+5.9); 98 up at 15 to 40 11.71 (11.6 to 11.9); top 9.8 and 1.37 (9.9; 1.37); strikeouts 22.8, walks 8.3, fouls 51.4 (22.3; 8.2; 51.1); launch 2.5, grounders 3.9 (2.6; 4.4); bat speed 1.9 (2.3); `whole.py` 1.4 (1.5); runs 4.49 (4.50); **homers 1.204 (1.18): fails.** On all eight seasons: homers' true spread 1.22 (1.30), strikeouts' **5.03 (5.20)**, on contact 4.35 (4.5). The full table, beside the base and today's game, is in `state.md` 536. Files: `out/*-397.txt`, `out/*-all8.txt`, `out/price.txt`, `out/powermix.txt`, `out/worth-power.txt`.

@@ -1,0 +1,16 @@
+MLB  : value a fair ball 360, homers a 100 4.45, fair balls a team-game 25.5
+now  : value 356 = MLB +2 from the balls we hit -6 from the field | homers a 100 4.33 = MLB -0.06 balls -0.06 field | fair balls a team-game 25.8
+   share by launch from -90 -20 -5 5 10 15 20 25 30 35 40 50, less MLB  -1.8   1.1   0.4   0.1   0.0  -0.2  -0.3  -0.2   0.2   0.7   1.2  -1.2
+   the field's value by launch                                       -0.4  -4.2  -2.4  -1.1   1.6   1.6   1.7   1.4   0.5  -0.9  -1.3  -0.9
+   15 to 40 degrees by speed from 0 70 80 85 90 95 98 101 104 107, less MLB -0.09  0.34  0.07  0.14  0.24  0.09 -0.06 -0.17 -0.15 -0.16
+   the field's value there, by speed   1.1   0.6   0.1   0.4   0.2  -0.4   0.8   1.0   0.8  -0.2
+e    : value 350 = MLB -3 from the balls we hit -7 from the field | homers a 100 4.26 = MLB -0.17 balls -0.02 field | fair balls a team-game 25.7
+   share by launch from -90 -20 -5 5 10 15 20 25 30 35 40 50, less MLB  -0.8  -0.5  -0.0   0.1  -0.2  -0.3  -0.3  -0.2   0.1   0.4   1.2   0.6
+   the field's value by launch                                       -1.3  -4.6  -1.6  -1.2   1.3   1.8   2.3   1.4   0.4  -0.6  -1.1  -1.1
+   15 to 40 degrees by speed from 0 70 80 85 90 95 98 101 104 107, less MLB  0.24  0.54  0.05  0.03 -0.05 -0.11 -0.20 -0.29 -0.28 -0.25
+   the field's value there, by speed   1.2   0.3   0.2   0.6   0.6  -0.0   0.5   1.0   0.6   0.1
+f    : value 358 = MLB +5 from the balls we hit -6 from the field | homers a 100 4.70 = MLB +0.20 balls +0.05 field | fair balls a team-game 25.6
+   share by launch from -90 -20 -5 5 10 15 20 25 30 35 40 50, less MLB  -0.9  -0.4   0.1   0.1  -0.1  -0.4  -0.3  -0.2   0.1   0.5   1.2   0.4
+   the field's value by launch                                       -0.6  -5.3  -2.4  -0.9   1.4   2.2   2.3   1.7   0.7  -0.9  -1.2  -1.0
+   15 to 40 degrees by speed from 0 70 80 85 90 95 98 101 104 107, less MLB  0.08  0.39 -0.07 -0.23 -0.25 -0.12 -0.02 -0.01  0.04 -0.02
+   the field's value there, by speed   0.6   0.6   0.3   0.4   0.6   0.3   1.2   1.1   0.9   0.1

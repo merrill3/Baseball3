@@ -1,0 +1,15 @@
+launch from             -91    -25    -10     10     25     50
+MLB   share %           8.4   10.4   25.0   22.0   23.8   10.4
+      mean mph         70.7   86.7   92.2   93.5   90.1   82.1
+now   share %           6.8   11.8   26.3   21.6   24.8    8.7
+      mean mph         67.5   84.7   92.3   93.1   89.9   80.1
+      speed wrong       8.8    8.8    2.6    3.1    2.8    9.3
+      all speeds wrong 1.8 | with MLB's share of each launch 2.9 | with MLB's speeds at each launch 1.2 | at the two ends only 1.3 | pop-ups only 1.5
+e     share %           8.1   10.4   25.3   21.2   24.5   10.5
+      mean mph         64.2   85.5   92.7   92.6   89.2   78.6
+      speed wrong      18.0    7.5    2.1    3.3    3.7   13.8
+      all speeds wrong 3.5 | with MLB's share of each launch 3.6 | with MLB's speeds at each launch 0.2 | at the two ends only 2.1 | pop-ups only 2.3
+f     share %           8.1   10.4   25.5   21.2   24.6   10.3
+      mean mph         71.3   86.8   93.0   93.2   90.0   81.3
+      speed wrong       5.5    4.3    3.3    1.8    2.8    4.6
+      all speeds wrong 1.3 | with MLB's share of each launch 1.4 | with MLB's speeds at each launch 0.2 | at the two ends only 1.2 | pop-ups only 1.2
