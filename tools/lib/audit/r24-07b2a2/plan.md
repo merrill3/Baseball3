@@ -29,3 +29,8 @@
 | *Read:* hits of 100 low balls | | -.3; by launch 0 to -.7 | |
 | *Read:* balls of 1,000 low ones each has: P 1B 2B 3B SS | | +5, -11, +8, +3, -1 | |
 | *Read:* doubles, triples of 1,000 low balls; runs; homers; double plays | | +.9; 0 to -.03; same; same | |
+
+# Got (written after the seasons; the whole table is in `state.md` 542)
+- **Try 1 (104 to 107):** right-handers 4.1 | 4.7 6.6 6.5 6.0 | 3.4 5.9 6.5; left-handers 3.4 | 5.4 3.8 5.6 6.0 | 3.8 3.7 6.4. Air, fouls, strikeouts, walks, exit speed as told. **Told wrong:** hitters' spread 4.6 (told 5.3, unmoved); hits from 0 degrees fell 1.3 (told .7).
+- **No second try:** what is left is the bats' (part 1, point 5).
+- **Judged (433 to 436):** right-handers 4.0, left-handers 3.4; spread 4.5 (base 4.8).
