@@ -1,0 +1,38 @@
+MLB 2024 to 2026
+  left, all                          n  456 same hand 24.4% | wOBA +43.0±2.9 K -2.3±0.3 BB +2.0±0.2 HR +1.28±0.08 contact +45.2±4.0 exit speed +3.52±0.13
+    least same hand                  n  154 same hand 12.4% | wOBA +66.0±6.6 K -4.3±0.7 BB +1.5±0.4 HR +1.69±0.16 contact +71.2±9.7 exit speed +5.29±0.39
+    middle                           n  164 same hand 21.7% | wOBA +44.8±4.4 K -2.4±0.5 BB +1.7±0.3 HR +1.32±0.14 contact +49.5±6.4 exit speed +3.88±0.22
+    most                             n  164 same hand 31.3% | wOBA +36.1±4.3 K -1.9±0.4 BB +2.3±0.2 HR +1.15±0.12 contact +35.6±5.6 exit speed +2.85±0.16
+    60 to 250 PA                     n  159 same hand 18.1% | wOBA +30.7±8.2 K -1.5±0.8 BB +2.4±0.4 HR +0.88±0.22 contact +30.6±11.5 exit speed +4.53±0.45
+    250 to 450 PA                    n  149 same hand 18.7% | wOBA +53.2±5.1 K -2.9±0.6 BB +2.0±0.3 HR +1.40±0.17 contact +57.7±7.7 exit speed +3.97±0.28
+    450 to 900 PA                    n  209 same hand 27.2% | wOBA +40.7±3.7 K -2.3±0.3 BB +2.0±0.2 HR +1.29±0.10 contact +41.7±4.9 exit speed +3.24±0.15
+  right, all                         n  833 same hand 69.2% | wOBA +19.1±2.2 K -0.7±0.2 BB +1.3±0.1 HR +0.32±0.07 contact +20.5±2.9 exit speed +1.00±0.08
+    least same hand                  n  246 same hand 56.0% | wOBA +35.4±4.5 K -1.0±0.4 BB +1.5±0.2 HR +0.71±0.15 contact +41.9±6.0 exit speed +1.57±0.16
+    middle                           n  246 same hand 70.2% | wOBA +12.6±3.6 K -0.4±0.3 BB +1.2±0.2 HR +0.23±0.12 contact +13.2±4.6 exit speed +0.77±0.14
+    most                             n  246 same hand 76.0% | wOBA +16.7±3.4 K -1.1±0.3 BB +1.3±0.2 HR +0.14±0.12 contact +14.7±4.7 exit speed +0.86±0.12
+    60 to 250 PA                     n  337 same hand 60.5% | wOBA +19.3±4.7 K +0.4±0.4 BB +1.1±0.2 HR +0.55±0.15 contact +28.4±6.5 exit speed +0.90±0.21
+    250 to 450 PA                    n  233 same hand 67.4% | wOBA +22.0±3.9 K -1.3±0.3 BB +1.7±0.2 HR +0.22±0.12 contact +19.7±4.9 exit speed +1.12±0.15
+    450 to 900 PA                    n  253 same hand 73.3% | wOBA +17.3±3.1 K -0.8±0.3 BB +1.2±0.2 HR +0.27±0.11 contact +17.5±4.2 exit speed +0.95±0.10
+  switch hitters: bats left (against right-handers) less right: wOBA +1.4 K +0.3
+AAA 2025, 87 days
+  left                               n  209 same hand 21.9% | wOBA +35.3±7.1 K -2.7±0.6 BB +1.5±0.5 HR +1.39±0.20 contact +37.9±10.5 exit speed +3.70±0.32
+  right                              n  322 same hand 76.9% | wOBA +15.7±6.3 K -0.4±0.5 BB +1.0±0.4 HR +0.36±0.22 contact +20.1±8.3 exit speed +1.13±0.23
+A 2025, 87 days
+  left                               n   44 same hand 19.7% | wOBA +37.0±17.4 K -5.4±1.6 BB +0.4±1.5 HR +1.27±0.24 contact +39.8±24.6 exit speed +2.93±0.77
+  right                              n  112 same hand 79.0% | wOBA +14.0±11.5 K +0.4±1.0 BB +1.3±0.9 HR +0.62±0.32 contact +23.2±15.6 exit speed +1.50±0.40
+ours
+  left, all                          n  561 same hand 26.2% | wOBA +47.2±2.3 K -4.4±0.2 BB +1.4±0.1 HR +1.00±0.07 contact +41.5±3.3 exit speed +1.75±0.08
+    least same hand                  n  185 same hand 22.4% | wOBA +45.2±4.2 K -4.5±0.4 BB +1.4±0.2 HR +1.10±0.13 contact +39.4±5.7 exit speed +1.52±0.17
+    middle                           n  178 same hand 26.4% | wOBA +49.8±3.9 K -4.2±0.3 BB +1.5±0.2 HR +1.00±0.13 contact +45.5±5.6 exit speed +1.93±0.13
+    most                             n  181 same hand 29.7% | wOBA +46.6±4.0 K -4.6±0.3 BB +1.3±0.2 HR +0.92±0.13 contact +39.2±5.7 exit speed +1.72±0.14
+    60 to 250 PA                     n  168 same hand 26.4% | wOBA +48.8±7.0 K -4.3±0.7 BB +1.1±0.4 HR +0.63±0.21 contact +50.3±9.6 exit speed +2.23±0.27
+    250 to 450 PA                    n  107 same hand 25.9% | wOBA +45.6±5.3 K -4.0±0.5 BB +1.5±0.3 HR +1.13±0.14 contact +40.7±7.6 exit speed +1.69±0.22
+    450 to 900 PA                    n  312 same hand 26.2% | wOBA +47.1±2.7 K -4.4±0.2 BB +1.4±0.1 HR +1.02±0.09 contact +40.5±3.9 exit speed +1.70±0.10
+  right, all                         n  917 same hand 73.7% | wOBA +21.3±1.8 K -2.1±0.1 BB +0.8±0.1 HR +0.29±0.06 contact +17.6±2.5 exit speed +0.82±0.07
+    least same hand                  n  297 same hand 70.3% | wOBA +17.0±3.3 K -1.9±0.3 BB +0.4±0.2 HR +0.25±0.10 contact +14.9±4.5 exit speed +0.61±0.12
+    middle                           n  297 same hand 73.7% | wOBA +22.6±3.0 K -2.0±0.3 BB +1.0±0.2 HR +0.24±0.11 contact +18.7±4.1 exit speed +1.02±0.11
+    most                             n  296 same hand 77.3% | wOBA +24.0±3.4 K -2.6±0.3 BB +0.9±0.2 HR +0.40±0.12 contact +18.0±4.6 exit speed +0.86±0.12
+    60 to 250 PA                     n  276 same hand 73.8% | wOBA +26.7±5.5 K -2.5±0.5 BB +1.2±0.3 HR +0.25±0.17 contact +21.9±7.4 exit speed +0.95±0.21
+    250 to 450 PA                    n  172 same hand 73.8% | wOBA +28.4±4.5 K -2.5±0.4 BB +0.9±0.2 HR +0.47±0.15 contact +24.5±6.0 exit speed +1.00±0.16
+    450 to 900 PA                    n  504 same hand 73.8% | wOBA +19.0±2.2 K -2.0±0.2 BB +0.7±0.1 HR +0.26±0.07 contact +15.4±3.0 exit speed +0.77±0.08
+  switch hitters: bats left (against right-handers) less right: wOBA +2.3 K -0.4

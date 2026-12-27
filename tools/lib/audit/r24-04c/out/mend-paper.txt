@@ -1,0 +1,10 @@
+MLB    left  fouls a ball touched 51.3%: +1.02±0.33 | worth in play 368: +43.2±3.6 | 8 to 32 +3.1±0.5 | exit speed +2.48±0.14
+MLB    right fouls a ball touched 50.3%: +1.01±0.24 | worth in play 359: +12.2±2.5 | 8 to 32 +1.6±0.3 | exit speed +0.32±0.10
+arm 0  left  fouls a ball touched 46.5%: +0.05±0.24 | worth in play 361: +1.9±2.5 | 8 to 32 -0.3±0.3 | exit speed +0.10±0.10
+arm 0  right fouls a ball touched 46.0%: -0.46±0.19 | worth in play 365: -0.8±1.9 | 8 to 32 +0.1±0.2 | exit speed +0.00±0.07
+arm 1  left  fouls a ball touched 46.5%: +0.05±0.24 | worth in play 361: +1.9±2.5 | 8 to 32 -0.3±0.3 | exit speed +0.10±0.10
+arm 1  right fouls a ball touched 46.0%: -0.46±0.19 | worth in play 365: -0.8±1.9 | 8 to 32 +0.1±0.2 | exit speed +0.00±0.07
+arm 2  left  fouls a ball touched 46.1%: -2.35±0.25 | worth in play 369: +39.0±2.5 | 8 to 32 +3.1±0.3 | exit speed +1.87±0.10
+arm 2  right fouls a ball touched 46.7%: -2.29±0.19 | worth in play 358: +14.2±1.9 | 8 to 32 +2.2±0.2 | exit speed +0.61±0.08
+arm 3  left  fouls a ball touched 46.5%: -1.32±0.25 | worth in play 370: +49.9±2.5 | 8 to 32 +4.9±0.3 | exit speed +2.62±0.10
+arm 3  right fouls a ball touched 46.5%: -1.27±0.19 | worth in play 354: +21.9±1.9 | 8 to 32 +3.4±0.2 | exit speed +1.14±0.08

@@ -1,0 +1,6 @@
+now, left hitters (519, 48033 weighed PA) | same hand, walk through the counts: wOBA 0.303 K 23.3 BB 8.6 HR 3.08
+   as counted: wOBA +6.9 K -2.28 BB +0.12 HR -0.01 contact +0.2 | walk: wOBA +6.0 K -1.96 BB +0.12 HR +0.01
+   types, counts -2.1 (K +0.69 BB +0.47) | place +0.4 (K -0.68 BB -0.53) | swings +1.1 (K -0.24 BB +0.08) | called +0.8 (K -0.12 BB +0.13) | misses +4.9 (K -1.47 BB +0.02) | fouls +0.4 (K -0.15 BB -0.05) | exit speed +0.6 (K +0.00 BB +0.00) | launch -1.2 (K +0.00 BB +0.00) | direction +0.1 (K +0.00 BB +0.00) | rest of contact +1.1 (K +0.00 BB +0.00)
+now, right hitters (876, 77766 weighed PA) | same hand, walk through the counts: wOBA 0.308 K 23.3 BB 8.5 HR 2.92
+   as counted: wOBA +4.5 K -1.71 BB +0.23 HR +0.04 contact -1.8 | walk: wOBA +4.3 K -1.56 BB +0.26 HR +0.03
+   types, counts -2.8 (K +0.58 BB +0.11) | place +2.2 (K -0.90 BB +0.07) | swings +0.3 (K -0.10 BB -0.01) | called +0.7 (K -0.10 BB +0.09) | misses +3.9 (K -1.13 BB -0.03) | fouls -0.3 (K +0.08 BB +0.02) | exit speed +0.1 (K +0.00 BB +0.00) | launch +0.5 (K +0.00 BB +0.00) | direction +0.3 (K +0.00 BB +0.00) | rest of contact -0.8 (K +0.00 BB +0.00)

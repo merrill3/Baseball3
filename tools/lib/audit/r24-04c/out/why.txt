@@ -1,0 +1,16 @@
+L all  gap +2.36±0.15 | speed of pitch +2.15 | + bat speed +1.18 | + along, depth +1.27 | + direction, angle +1.23 | + launch +0.99
+L FF   gap +0.60±0.26 | speed of pitch +0.69 | + bat speed +0.24 | + along, depth +0.40 | + direction, angle +0.30 | + launch +0.29
+L SI   gap +3.59±0.33 | speed of pitch +3.60 | + bat speed +2.20 | + along, depth +2.29 | + direction, angle +2.22 | + launch +1.17
+L FC   gap +3.68±0.58 | speed of pitch +3.15 | + bat speed +2.47 | + along, depth +2.38 | + direction, angle +2.27 | + launch +2.60
+L SL   gap +3.53±0.39 | speed of pitch +3.08 | + bat speed +1.65 | + along, depth +1.82 | + direction, angle +1.83 | + launch +1.69
+L ST   gap +3.35±0.54 | speed of pitch +2.53 | + bat speed +0.96 | + along, depth +1.10 | + direction, angle +0.99 | + launch +0.87
+L CU   gap +3.13±0.58 | speed of pitch +2.80 | + bat speed +1.50 | + along, depth +1.35 | + direction, angle +1.48 | + launch +1.06
+L CH   gap +2.65±0.83 | speed of pitch +1.71 | + bat speed +0.56 | + along, depth +0.77 | + direction, angle +1.12 | + launch +1.06
+R all  gap +0.49±0.11 | speed of pitch +0.51 | + bat speed +0.21 | + along, depth -0.02 | + direction, angle -0.03 | + launch -0.07
+R FF   gap -0.63±0.17 | speed of pitch -0.84 | + bat speed -0.83 | + along, depth -0.83 | + direction, angle -0.83 | + launch -0.74
+R SI   gap +1.79±0.27 | speed of pitch +1.69 | + bat speed +1.66 | + along, depth +1.64 | + direction, angle +1.73 | + launch +1.23
+R FC   gap +1.92±0.37 | speed of pitch +1.89 | + bat speed +1.19 | + along, depth +0.84 | + direction, angle +0.73 | + launch +0.62
+R SL   gap +1.54±0.31 | speed of pitch +1.74 | + bat speed +0.63 | + along, depth +0.34 | + direction, angle +0.29 | + launch +0.30
+R ST   gap -0.63±0.46 | speed of pitch -0.03 | + bat speed -0.21 | + along, depth -1.37 | + direction, angle -1.38 | + launch -1.04
+R CU   gap +0.46±0.40 | speed of pitch +1.00 | + bat speed +0.39 | + along, depth -0.65 | + direction, angle -0.69 | + launch -0.54
+R CH   gap +0.27±0.35 | speed of pitch +0.36 | + bat speed +0.15 | + along, depth +0.10 | + direction, angle +0.07 | + launch -0.08

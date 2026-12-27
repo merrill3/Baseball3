@@ -926,7 +926,17 @@
   // pitchers. Its size is set and reported at calibration (step 1.4).
   const PLATOON = {
     recognition: 0.03, // recognition added against an opposite-handed pitcher (taken off against same-handed)
-    contactSd: 0.03    // share of the *where* spread taken off against an opposite-handed pitcher (added against same)
+    contactSd: 0.03,   // share of the *where* spread taken off against an opposite-handed pitcher (added against same)
+    // R2.4 step 4c (state.md 533; null: off): what the pitcher's hand does to the swing itself, on MLB's sizes. A table by type is read by the
+    // pitch's own speed and movement (SWING.near's shares), so a pitch between two types gets a share of each; one number is for every type. Each is the whole gap between
+    // the hands: half to one, half to the other; `left` is what a left-handed pitcher adds over a right-handed one, shared out so the
+    // league's average stays (lefties: their share of the pitches).
+    //   swing   mph faster he swings against the opposite hand; left: mph faster at left-handers (below 0: slower)
+    //   miss    the bat's reach x e^miss longer against the opposite hand, so he misses less; left: at left-handers
+    //   over    inches less the bat passes over the ball against the opposite hand (a sinker running in on him is beaten down)
+    //   meet    share less a ball that is hit is met off center (its spread, SWING.hit.s, as a power of e); left: at left-handers
+    //   place   the pitcher's scatter (PITCH.miss) x e^place wider to the opposite hand; left: at left-handers
+    hand: null
   };
 
   // Ball flight, fielding, throws and running (M1 step 1.2 task 7).

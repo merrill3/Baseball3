@@ -124,6 +124,8 @@
     const wild = P.wild && P.wild.share && sd > T().PIT.commandSd ? Math.min(P.wild.max, P.wild.share * Math.pow(sd / T().PIT.commandSd - 1, P.wild.power)) : 0;
     if (wild > 0) r.chance(wild);
     const off = missOf(r, P.miss, a.type, w.p.pit, d, w.throws, g.balls);
+    const H = T().PLATOON.hand; // he misses wider to a hitter of the opposite hand (R2.4 step 4c)
+    if (H) { const k = Math.exp(H.place * (w.bats !== w.throws ? 0.5 : -0.5) + (H.left.place || 0) * ((w.throws === 'L' ? 1 : 0) - H.lefties)); off.x *= k; off.z *= k; }
     const x = a.x + off.x, z = a.z + off.z;
     // A change-up with its own speed gap (Session 34) comes in that many mph under his fastball; other pitches at their type's share.
     const gap = w.p.pit.gaps ? w.p.pit.gaps[a.type] : undefined;
@@ -295,12 +297,20 @@
     for (const t in D) s += nearW[t] = Math.exp(m - D[t]);
     for (const t in D) nearW[t] /= s;
   }
-  function near(w, pitch, k) {
+  function near(w, pitch, k, table) {
     if (nearP !== pitch || nearA !== w.p) shares(w, pitch);
-    const V = T().SWING.near.by[k];
+    const V = table || T().SWING.near.by[k];
     let o = 0;
     for (const t in V) o += nearW[t] * V[t];
     return o;
+  }
+
+  // What the pitcher's hand does to part k of this swing (R2.4 step 4c, PLATOON.hand): half the table's gap for the opposite hand, half taken
+  // off for the same, and a left-hander's own share. 0 with the lever off.
+  function hand(w, pitch, k) {
+    const H = T().PLATOON.hand;
+    if (!H) return 0;
+    return (typeof H[k] === 'number' ? H[k] : near(w, pitch, k, H[k])) * (w.bats !== w.throws ? 0.5 : -0.5) + (H.left[k] || 0) * ((w.throws === 'L' ? 1 : 0) - H.lefties);
   }
 
   // Feet off the edge as a miss counts them (R2.4 step 4b9, SWING.missAt): each edge moved by its own feet and by type (below 0: a bat
@@ -444,7 +454,7 @@
     const lost = W.late[i] * soft(tm - W.from[i]) + W.early[i] * soft(W.back[i] - tm + W.from[i]) +
       W.reach * Math.pow(Math.max(0, B3.data.zoneEdge(pitch.x, pitch.z) + W.near), W.pow) + (two ? W.two : 0);
     const over = (y) => Math.exp(W.own * (hitter.steady || 0)) * (W.up[i] + y - W.tail * Math.pow(Math.max(0, -y - W.tip), W.bend));
-    const dv = over(S.batSd * z - lost);
+    const dv = over(S.batSd * z - lost) + hand(w, pitch, 'swing');
     const bat = hitter.batSpeed + dv;
     // R2.4 steps 4b10d and 4b10f (SWING.pass, [fastballs, slow pitches]): since his timing decides many of the misses (SWING.mistime, below), what
     // decides the rest is `share` of the *where* error's middle, moved `mid` inches up, and a spread that differs more from place to place (its
@@ -461,7 +471,7 @@
     // (4b10f), as in MLB, where hitters differ more the worse they are timed: x (e.own)^own, and x e^(path x his Swing Path) for a steep swing.
     // R2.3j3b (s2's reach per type, state.md 257): the bat's reach x TYPE[t].reach; R2.4 step 4b21: and by how near the pitch is to each type.
     const L = S.mistime, u0 = (tm - L.at[i]) / S.missMs, late = Math.exp(U.late[i] * push) * (Math.pow(e.own, L.own[i]) * Math.exp(L.path[i] * (hitter.swingPath || 0)));
-    const reach = S.radius * T().TYPE[pitch.type].reach * Math.exp(near(w, pitch, 'reach')) * Math.exp(-L.cost[i] * late * u0 * u0);
+    const reach = S.radius * T().TYPE[pitch.type].reach * Math.exp(near(w, pitch, 'reach') + hand(w, pitch, 'miss')) * Math.exp(-L.cost[i] * late * u0 * u0);
     if (Math.abs(tm) > S.missMs || Math.abs(off) > reach) return out; // whiff
     // The contact (R2.4's joint build, state.md 509 to 516). First how far out front it is met: MLB's depth for this *when* error, fewer
     // inches a ms for a faster pitch; farther out for an inside pitch and, by type, a low one (hit.deep); less what our contact reads too
@@ -475,7 +485,8 @@
     // The bat passes farther over the ball at its end and past climb.from inches out front, where it has begun to climb over it.
     const past = A.over * end + A.climb.fall * Math.max(0, out0 - A.climb.from) - A.climb.rise * clamp(out0 - 30, -20, 20);
     // Where on the bat's round side. A ball met near the center stays in front; one glanced goes back or away (hit.keep).
-    const x = place(w, pitch, off, mean, wide, reach, past, 1 + A.wide * end, e.mean), glanced = !r.chance(1 / (1 + Math.pow(Math.abs((x * H.R - H.keep[0]) / H.keep[1]), H.keep[2])));
+    const x = place(w, pitch, off, mean, wide, reach, past - hand(w, pitch, 'over'), (1 + A.wide * end) * Math.exp(-hand(w, pitch, 'meet')), e.mean);
+    const glanced = !r.chance(1 / (1 + Math.pow(Math.abs((x * H.R - H.keep[0]) / H.keep[1]), H.keep[2])));
     // The bat's climb there, degrees: more out front, for a higher pitch, a harder swing, a Lift swing and a hitter who lofts the ball
     // (loft: hidden, from the id), less for a ground-ball shape (step 1.3); the rest is his Launch rating's noise.
     const path = hitter.swingPath || 0; // Swing path (Session 11): Lift raises his launch angle and pulls more

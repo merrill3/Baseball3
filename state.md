@@ -18501,3 +18501,113 @@ The owner pasted an answer to `gemini/low-liners.md`. Its tests, run on 208,738 
 **Ruled** (Claude's default): low balls stop being a step of their own. **They join 7b2, which moves up to right after 4c** (nearly all the curves still over 4 are its own, and low balls and double plays wait on it). In that order: the bend; then the topspin below 0 degrees and the contact height; then who gets balls up the middle; the bounce last, and only so that a ball hit higher never arrives slower.
 
 **Owner's choice (Dec 27, 2026):** wild pitchers' occasional very bad miss (their choice of Session 34) stays out: "im okay with dropping outlier wild pitches as you said".
+
+## 533. Step 4c: facing the opposite hand is now worth what it is in MLB in wOBA, contact, walks and homers, behind levers; strikeouts miss on both sides, and the step's two tries are used (Dec 27, 2026; a cloud session on `claude/r24-04c`; levers, off by default)
+**Verdict**
+1. **The gate isn't passed whole.** On the judged seasons the edge is +47 (left-handed hitters; MLB +43.5) and +21 (right-handed; +19.3), it was +9 and +4. Contact, walks, homers, the league's totals, the curves and the hitters' spreads pass. **Strikeouts miss: -4.4 and -2.1** (MLB -2.4 and -.8), and so do three of nine exit speeds, all right-handed hitters'.
+2. **Why strikeouts miss is only partly shown.** Of the 2.0 and 1.4 points too many, about .7 and .8 are **fouls** (they alone moved 1.2 between my two tries): a ball met nearer the bat's center goes foul less often. MLB's opposite hand fouls 1.0 point *more* of the balls touched, ours 1.6 and 1.3 less. My mend for it, on paper, gave back only a third and pushed contact too high, so the fouls must be fitted together with contact, not patched.
+3. **What the edge is in MLB:** not one thing. Against the same hand the *swing is slower* (1.27 mph left, .35 right), sinkers are beaten down (12 and 7 degrees), the ball is met farther off center, and pitchers put more pitches where they want them. Our mix of types was right, but our contact and places knew nothing of the hand.
+4. 🚩 **About 1.0 mph of a left-handed hitter's 2.4 has no recorded cause** (bat speed, timing, launch, pitch speed taken out). For right-handed hitters nothing is left. The stop rule asks for a cause: most of it is shown, so I went on; this part is fitted, not explained.
+5. *I would not accept H2 as it is.* Its rule is right; its sizes need one more fit with fouls among the targets (below). `js/` plays as before with the levers off.
+
+**Data.** MLB every pitch 2024 to 2026 (2026 on the older ruler), Triple-A and Single-A every other day of 2025. Fitted on 2024 and 2025. Ours: tried on 104 to 107 (H1, H2), **judged once on 385 to 388** beside the game. `tools/lib/audit/r24-04c/` (`arms/h2.json`, `plan.md` with the told numbers, `out/`).
+
+**1. The judged seasons (385 to 388)** (opposite hand less the same, the same hitters; left / right)
+| Measure | MLB | Now | **H2** | Passes at |
+|---|---|---|---|---|
+| wOBA | +43.5; +19.3 | +8.9; +3.9 | **+47.2 ± 2.3; +21.3 ± 1.8** | +33 to +54; +13 to +26: pass |
+| wOBA on contact | +45; +21 | +3.7; -2.8 | **+41.5; +17.6** | +33 to +57; +12 to +30: pass |
+| Strikeouts | -2.4; -.8 | -2.1; -1.7 | **-4.4; -2.1** | -3.2 to -1.6; -1.6 to 0: **both miss** |
+| Walks | +2.1; +1.3 | +.2; +.2 | **+1.4; +.8** | +1.4 to +2.8; +.7 to +1.9: pass, at the line |
+| Homers | +1.3; +.3 | +.1; 0 | **+1.0; +.3** | +.8 to +1.8; 0 to +.7: pass |
+| True sd of the edge | 5; 10 | 0; 0 | **0; 6** | no wider: can't be told (errors about 13 points) |
+| Runs; homers; strikeouts; walks | 4.45; 1.144; 22.3; 8.2 | 4.46; 1.119; 22.2; 8.4 | **4.47; 1.109; 22.3; 8.4** | pass |
+| `whole.py`, typical curve; over 2x | 1 | 1.6; 26 | **1.7; 29** | 1.7: pass, at the line |
+| `hitspread.py`: strikeouts, walks, misses, homers, wOBA | 5.57, 2.43, 5.90, 1.17, .024 | 5.32, 2.10, 6.03, 1.31, .028 | **5.26, 2.13, 5.98, 1.28, .026** | pass |
+
+| Exit speed, all balls hit, gap in mph | Sinkers | Sliders | Sweepers | Four-seamers | Changeups |
+|---|---|---|---|---|---|
+| Left: MLB / now / **H2** | 4.1 / .9 / **4.8** | 4.0 / 1.2 / **4.4** | 5.3 / 2.2 / **4.3** | .4 / .3 / **1.4** | |
+| Right: MLB / now / **H2** | 2.2 / .6 / **3.5** | 2.2 / .7 / **2.7** | 2.4 / 1.5 / **2.7** | -1.4 / -.2 / **.7** | -1.9 / -1.4 / **-.5** |
+
+Left: all four pass. Right: sinkers (1.3 off), four-seamers (2.1) and changeups (1.4) miss.
+
+**2. Where MLB's edge sits** (`split.py`: a walk through the counts, one part after another taken from the opposite hand; wOBA points)
+| | Types, counts | Place | Swings, called | Misses, fouls | Exit speed | Launch, direction | Rest | All |
+|---|---|---|---|---|---|---|---|---|
+| Left, 2024-25 / 2026 | +13 / +11 | +9 / +6 | -1 / -2 | +5 / +3 | **+11 / +9** | +4 / +5 | -4 / -1 | +36 / +31 |
+| ... ours before | -2 | 0 | +2 | +5 | +1 | -1 | +1 | +6 |
+| Right, 2024-25 / 2026 | +5 / +4 | +4 / +4 | +2 / +3 | +1 / +1 | 0 / +3 | +4 / +3 | -1 / -3 | +15 / +16 |
+| ... ours before | -3 | +2 | +1 | +4 | 0 | +1 | -1 | +4 |
+
+- *"Types" is contact in disguise:* a same-handed sinker or sweeper is worth less when hit, so throwing more of them pays.
+- **It isn't "the ball comes from behind him, so he reads it later".** The slower swing is there at every direction of the bat. Among pitchers of one hand, a degree sharper crossing does bring more misses (+1.8 and +1.9 points) and a little less bat speed (-.28, -.14), but sinkers cross least and differ most.
+- **Left and right are one rule plus one offset.** Half the sum of the two is the hand; half the difference is *left-handed pitchers*: hitters of both hands swing .46 mph slower at them and miss 1.0 point more, though they throw 1.7 mph slower. *Reading, not tested:* hitters see few of them.
+- **Our misses were right in all and wrong by type:** sweepers 9.6 and 6.1 points (MLB 3.6 and -.5), four-seamers .7 and .5 (2.6, 1.9), changeups 3.2 and 3.6 (12.0, 5.1).
+
+**3. Who had to be good enough** (`survive4c.py`)
+| wOBA | All | Faces the same hand least | Middle | Most | Triple-A | Single-A |
+|---|---|---|---|---|---|---|
+| Left: MLB / H2 | +43 / +47 | +66 ± 7 / +45 | +45 / +50 | +36 / +47 | +35 ± 7 | +37 ± 17 |
+| Right: MLB / H2 | +19 / +21 | +35 ± 5 / +17 | +13 / +23 | +17 / +24 | +16 ± 6 | +14 ± 12 |
+
+- MLB's clubs hide the hitters with big edges; ours don't, so ours is flat. MLB's +43.5 is, if anything, small for a left-handed hitter drawn at random, but Triple-A, where clubs hide them about as much (22 %), says no more than +35. So I kept MLB's own numbers as the target.
+
+**4. The levers** (`PLATOON.hand` in `tune.js`, null: off; each is the whole gap between the hands, half to each side, so averages stay)
+| Lever | What it does | H2 |
+|---|---|---|
+| `swing` | mph faster against the opposite hand, by type | four-seamers .35, sinkers .89, cutters 1.15, breaking 1.15 to 1.32, changeups .48, splitters 1.30 |
+| `over` | inches less the bat passes over the ball | sinkers .82, four-seamers -.32, cutters -.33, sliders .32, the rest -.21 to .28 |
+| `miss` | the bat's reach, as a power of e | .02 to .08 (fastballs, sliders), .17 to .43 (sweepers, curves, changeups), splitters .11 |
+| `meet` | share less a ball is met off center | .13 |
+| `place` | the pitcher's scatter wider to the opposite hand | .045 |
+| `left` | what left-handers add | -.58 mph, -.037 miss, -.053 meet, -.01 place |
+
+By type means by the pitch's own speed and movement (`SWING.near`'s shares), not its name. **`PLATOON.recognition` and `contactSd` go to 0 with it, so the old rule can go** when this is ported, with `TYPE.ST.side`.
+
+**5. Told and played** (104 to 107; left / right)
+| | wOBA | Contact | Strikeouts | Walks | Homers |
+|---|---|---|---|---|---|
+| H1 told | +36 / +15 | +38 / +13 | -2.4 / -1.2 | +1.9 / +1.5 | +.9 / +.2 |
+| H1 played | +38.5 / **+8.2** | **+31.9 / +2.9** | -2.9 / -.4 | +2.3 / +1.6 | +1.0 / +.3 |
+| H2 told | +40 / +14 | +38 / +11 | -2.7 / -.8 | +2.0 / +1.4 | +1.0 / +.3 |
+| H2 played | +43.0 / +19.4 | +35.7 / +14.0 | **-4.3 / -1.9** | +1.4 / +1.0 | +.9 / +.4 |
+
+H1 had no `meet`: contact got better by lift alone, which made pop-ups. H2 has `meet`, and balls at 8 to 32 degrees fit (+3.1 and +1.9 points, MLB +3.3 and +1.9), at the price of the fouls.
+
+**6. The puzzle, for the next step: fouls and contact pull against each other**
+| Fouls a ball touched, opposite less same | MLB | Now | H1 | H2 |
+|---|---|---|---|---|
+| Left; right | +1.0; +1.0 | -.3; +.1 | +1.4; +1.5 | **-1.6; -1.3** |
+| ... with two strikes | +.1; +1.0 | -.1; 0 | +1.2; +1.1 | **-1.8; -1.6** |
+| Strikeouts through them (`split.py`) | 0; +.2 | -.2; +.1 | +.5; +.6 | -.7; -.6 |
+
+- *The mend tried on paper* (`mend.py`; commit `abd2b690`, taken out again): fair or foul back decided as if `meet` and `over` weren't there. Fouls went from -2.4 and -2.3 to only -1.3 and -1.3 (paper's own count), and balls at 8 to 32 degrees rose to +4.9 and +3.4 (too many). What the rest hangs on wasn't found.
+- *What is left for left-handed hitters after fouls:* misses (-2.3 points of strikeouts, MLB -1.7 in 2024-25 and -1.2 in 2026) and place (-1.5, MLB -1.0).
+- *Suggested:* fit fouls beside the other parts, `meet` near half its size, `left.miss` smaller. H1 and H2 lie on the two sides of MLB in strikeouts and contact, so a point between is likely, not shown.
+
+**7. Read as well** (not mended)
+- **By count:** left-handed hitters' edge in MLB is near nothing at 3-0 and 3-1 and small at 1-2 and 2-2 (+15, +8); ours is +37 and +42 at those last two (the strikeouts again).
+- **By role:** left +49 against starters, +45 against relievers (MLB +40, +43); right +21, +22 (+19, +16).
+- **Clubs:** 50.2 % of plate appearances (switch hitters out) are against the opposite hand, MLB 55.6; our relievers face left-handed hitters with the same hand 27 % of the time, MLB's 32; our starters 26 %, MLB's 18. The clubs' step.
+- Switch hitters batting left less right: +2 (MLB +1; before -13 on 104 to 107).
+
+**8. What I decided** (Claude's defaults)
+- **Went past the stop rule's question** (scope): the cause is shown for most of the gap, not for the 1.0 mph above.
+- **Several levers, not one mechanism,** because MLB's parts don't move together: changeups differ most in misses and least in bat speed, sinkers in launch.
+- **A left-hander's share of its own,** instead of separate tables for left-handed and right-handed hitters.
+- **Sizes fitted on swings thrown again on paper** (`shadow.js`, `fit.py`): bat speed, exit speed, launch, misses, and for H2 ground balls and 8 to 32 degrees. Never wOBA, homers or strikeouts. 🚩 The walks' one number came from the same four seeds played with only the scatter lever on (at .06 and .05), as the ground the paper swings were thrown on. Those are extra seasons beside the two tries; nothing else was taken from them.
+- **No third try,** though the strikeouts' cause was half known: the brief allows two.
+
+**Not sure.** The gap by type for left-handed hitters against left-handers' changeups and splitters rests on few swings. The 2026 split was read, not fitted, and has the same shape with less in misses. Our left-handers throw as hard as our right-handers (MLB's 1.7 mph slower); the levers were sized on that, so if speeds change, `left` must be fitted again. Homers (1.109) sit low in their band, as today's do (1.119).
+
+**Checks.** Levers off: `test.js` 370 passed, `gametest.js 1000 7` passed, **checksum `7aa3cff8`** (532's), boot check and `seasontest.js` passed. Levers on (H2): `gametest.js 1000 7` passed (checksum `165d0682`); **6 of 370 tests fail**. Five of the six fail the same way with only the old split switched off, each run on its own:
+- `bridge` compares pitches with a recording made with the old split.
+- *The platoon edge by type* and *handedness* check the old split's own two numbers.
+- *Aggressiveness*: a poor-Discipline hitter's added chases are .038 above a good one's (limit .04).
+- *Starters deeper in games*: a fourth time through is 7.3 % (limit 7, MLB 4.5; 7.5 % with only the old split off).
+- The sixth, *Command scatters*, is mine: the scatter to an opposite-handed hitter is wider, by design (.523 expected, .541 measured in its setup); it passes with `place` at 0.
+
+No limit was changed. If H2 goes in, the first three tests need the new edge written into them; the other two need a look, not a wider limit.
+
+**Next:** the architect's word on H2 (three rows of the strikeouts and fouls stay open) before anything is built on it. Off by default until then.

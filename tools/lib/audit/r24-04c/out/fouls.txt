@@ -1,0 +1,8 @@
+MLB   left  fouls a ball touched 51.3%, opposite less same: all +1.02±0.33 | 0, 1 strikes +1.63±0.42 | 2 +0.11±0.54 | fast +0.34±0.42 | slow +2.34±0.54
+MLB   right fouls a ball touched 50.2%, opposite less same: all +1.01±0.24 | 0, 1 strikes +1.03±0.30 | 2 +0.98±0.38 | fast +0.95±0.31 | slow +1.11±0.37
+now   left  fouls a ball touched 50.9%, opposite less same: all -0.28±0.21 | 0, 1 strikes -0.40±0.27 | 2 -0.09±0.35 | fast -0.32±0.27 | slow -0.20±0.36
+now   right fouls a ball touched 50.5%, opposite less same: all +0.10±0.17 | 0, 1 strikes +0.17±0.21 | 2 -0.00±0.27 | fast -0.20±0.21 | slow +0.68±0.27
+h1    left  fouls a ball touched 51.6%, opposite less same: all +1.36±0.21 | 0, 1 strikes +1.46±0.27 | 2 +1.22±0.35 | fast +2.04±0.27 | slow +0.08±0.36
+h1    right fouls a ball touched 50.4%, opposite less same: all +1.47±0.17 | 0, 1 strikes +1.73±0.21 | 2 +1.05±0.27 | fast +2.00±0.21 | slow +0.44±0.27
+h2    left  fouls a ball touched 50.7%, opposite less same: all -1.62±0.21 | 0, 1 strikes -1.53±0.27 | 2 -1.75±0.34 | fast -0.96±0.27 | slow -2.88±0.35
+h2    right fouls a ball touched 51.0%, opposite less same: all -1.32±0.17 | 0, 1 strikes -1.16±0.21 | 2 -1.56±0.27 | fast -1.40±0.21 | slow -1.16±0.27

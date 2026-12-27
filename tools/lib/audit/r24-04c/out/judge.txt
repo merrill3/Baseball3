@@ -1,0 +1,28 @@
+== now: homers a team-game 1.119, strikeouts 22.23 walks 8.37, wOBA 0.3066 on contact 0.3539, exit speed 88.17, 95+ 38.7, misses 25.12
+  left  (571, same hand 26%) wOBA +8.9±2.4 K -2.06±0.19 BB +0.17±0.13 HR +0.13±0.07 contact +3.7±3.3
+        true sd of the edge -10 (squared -107 ± 173)
+        exit speed, all balls hit, opposite/same: FF 81.5/81.2 +0.3 SI 82.8/82.0 +0.9 FC 84.0/82.4 +1.5 SL 81.7/80.5 +1.2 ST 80.6/78.4 +2.2 CU 75.2/75.0 +0.3 CH 78.1/79.8 -1.7
+        homers a ball in play opp/same 4.30/4.25 | launch 13.9/13.5 | wOBA by last count: 0-0 -9 0-1 +6 0-2 +35 1-0 +12 1-1 -3 1-2 +11 2-0 -11 2-1 +5 2-2 +17 3-0 +4 3-1 -4 3-2 +5
+        starters: same hand 25.6%, wOBA +13.6±3.0 K -2.6 BB +0.1
+        relievers: same hand 26.8%, wOBA +2.4±3.6 K -1.2 BB +0.4
+  right (918, same hand 74%) wOBA +3.9±1.8 K -1.69±0.15 BB +0.22±0.10 HR +0.03±0.06 contact -2.8±2.5
+        true sd of the edge -9 (squared -76 ± 139)
+        exit speed, all balls hit, opposite/same: FF 81.2/81.4 -0.2 SI 82.7/82.1 +0.6 FC 83.9/82.2 +1.6 SL 81.1/80.4 +0.7 ST 79.9/78.4 +1.5 CU 75.0/74.6 +0.4 CH 78.3/79.7 -1.4
+        homers a ball in play opp/same 4.29/4.36 | launch 13.7/13.8 | wOBA by last count: 0-0 -5 0-1 -4 0-2 +23 1-0 -8 1-1 -3 1-2 +7 2-0 -21 2-1 -10 2-2 +6 3-0 -1 3-1 +1 3-2 +7
+        starters: same hand 74.2%, wOBA +2.8±2.4 K -1.2 BB +0.3
+        relievers: same hand 73.7%, wOBA +5.6±2.9 K -2.4 BB +0.1
+  all plate appearances against the opposite hand: 50.3% (switch hitters 10.5% of all)
+== h2: homers a team-game 1.109, strikeouts 22.30 walks 8.36, wOBA 0.3068 on contact 0.3547, exit speed 88.11, 95+ 38.6, misses 25.08
+  left  (561, same hand 26%) wOBA +47.2±2.3 K -4.37±0.19 BB +1.41±0.12 HR +1.00±0.07 contact +41.5±3.3
+        true sd of the edge -8 (squared -59 ± 180)
+        exit speed, all balls hit, opposite/same: FF 82.1/80.7 +1.4 SI 84.4/79.6 +4.8 FC 84.6/81.3 +3.3 SL 83.0/78.6 +4.4 ST 81.5/77.2 +4.3 CU 76.9/72.8 +4.0 CH 79.4/78.7 +0.7
+        homers a ball in play opp/same 4.81/3.53 | launch 15.1/11.8 | wOBA by last count: 0-0 +30 0-1 +31 0-2 +45 1-0 +53 1-1 +48 1-2 +37 2-0 -2 2-1 +60 2-2 +42 3-0 +3 3-1 +14 3-2 +39
+        starters: same hand 25.7%, wOBA +49.0±3.0 K -5.1 BB +1.5
+        relievers: same hand 26.9%, wOBA +44.9±3.5 K -3.3 BB +1.2
+  right (917, same hand 74%) wOBA +21.3±1.8 K -2.14±0.15 BB +0.79±0.10 HR +0.29±0.06 contact +17.6±2.5
+        true sd of the edge 6 (squared 36 ± 140)
+        exit speed, all balls hit, opposite/same: FF 81.6/80.9 +0.7 SI 83.5/80.0 +3.5 FC 83.7/81.9 +1.8 SL 81.9/79.2 +2.7 ST 80.7/78.0 +2.7 CU 76.1/73.7 +2.4 CH 78.5/78.9 -0.5
+        homers a ball in play opp/same 4.31/3.97 | launch 14.1/12.7 | wOBA by last count: 0-0 +18 0-1 +12 0-2 +19 1-0 +21 1-1 +13 1-2 +28 2-0 +18 2-1 +3 2-2 +21 3-0 +10 3-1 +4 3-2 +10
+        starters: same hand 74.4%, wOBA +20.7±2.5 K -1.9 BB +0.7
+        relievers: same hand 73.1%, wOBA +22.0±2.9 K -2.5 BB +0.9
+  all plate appearances against the opposite hand: 50.2% (switch hitters 10.4% of all)
