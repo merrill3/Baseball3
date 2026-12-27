@@ -1,0 +1,22 @@
+right-handers, written directions; from  -48  -42  -36  -30  -24  -18  -12   -6    0    6   12   18   24   30   36   42
+MLB written    16   56   60   47   72   75   35   19   49   68   57   42   33   47   31    2
+gap, spot at 10    +30   +7   -1   +8   +4   -5   +0   +5   -2   -3   +2   -3  +15   +7   -1   +6 | steps past 7: 4, mean 6.2
+gap, spot at 6.4   +30   +7   -1   +8   +4   -5   +2  +19  +12   -5  -17  -14  +14   +7   -1   +6 | steps past 7: 8, mean 9.4
+
+hits an outfielder has, launch under 14: feet from home where picked up (20 50 80 %), and doubles up of 100, MLB | ours
+R  -46 to -42   222  272  313   95 (438) |  270  297  330   82 (285)
+R  -42 to -38   238  278  311   83 (433) |  266  286  318   42 (307)
+R  -38 to -32   232  263  292   17 (633) |  253  270  288    7 (674)
+R   32 to  38   228  256  281    5 (247) |  239  253  269    2 (216)
+R   38 to  42   219  255  280   32 (154) |  246  263  287   19 (159)
+R   42 to  46   228  258  297   72 (194) |  240  267  296   51 (156)
+L  -46 to -42   203  247  294   82 (120) |  243  269  286   54 (83)
+L  -42 to -38   200  233  274   50 (179) |  234  252  276   22 (155)
+L  -38 to -32   209  241  267   11 (261) |  235  254  268    4 (226)
+L   32 to  38   233  258  282    9 (785) |  250  266  283    8 (677)
+L   38 to  42   244  278  307   73 (233) |  265  286  314   49 (273)
+L   42 to  46   239  279  312   91 (287) |  268  293  330   82 (277)
+
+grounders 80+ mph in the wrong place, of 100 (steps of 8 degrees; pitcher's balls out of MLB, in ours)
+R ours to written 6.4, ours to tracked 9.7, written to tracked 10.9, tracked 2024-25 to 2026 1.1
+L ours to written 8.7, ours to tracked 6.1, written to tracked 11.0, tracked 2024-25 to 2026 1.4
