@@ -18881,3 +18881,49 @@ Replayed on 104 and 105 with my own reading (`dircheck.py`'s, on arm e): fouls 5
 
    So it isn't one loss for all mishits. **Topped balls are the big part, and their fast end most:** 15 mph short at the top, 0 at the bottom. Pop-ups are the reverse: 6 short at the bottom, 1 at the top. Balls met well are right. A rule that only lifts the mean would pass the average and miss both.
 5. **Two goals, two steps** (Claude's default; the owner asked that no step be overloaded): **7b2c is the collision alone** (`07b2c-steep-speed.md`); **7b2d is the third baseman's and shortstop's reach** and hits by launch from -10 to 8, after it, because harder chops change what reaches them.
+
+### 535b. A new architect's first look: 7b2 is mending real faults, the totals bounce because today's game leans on faults that cancel, and the next one is the field's, for hard flies (the architect, Dec 27, 2026)
+The owner moved the architect's seat to another model and asked it to look for holes first, above all: *is 7b2 fixing causes, or trading one miss for the next?* Checked on MLB 2024 and 2025 and on our own seasons (`r24arch/joint.py`, `jointzone.py`, `jointtail.py`; `out/joint*.txt`). I played 7b2c's try 1 (arm f, commit `bf2f9d92`) on 104 and 105 myself, before its report.
+
+**1. One number for all of it: fair balls in the wrong place, by launch, speed and direction *together*** (of 100; 648 cells; MLB's two years apart read 4.1, two of our own seasons 3.7, so about 4 is nothing)
+| | All three together | Launch | Speed | Direction | Launch and speed |
+|---|---|---|---|---|---|
+| Today | 12.0, 12.1 | 3.9, 3.8 | 2.0, 1.9 | 4.4 | 6.9 |
+| c (7b2a) | 9.5, 9.5 | 3.6 | 1.6, 1.4 | 1.5, 1.3 | 6.5, 6.3 |
+| e (7b2b) | 9.8, 9.8 | 2.6 | 3.4, 3.3 | 1.5, 1.4 | 7.0, 6.5 |
+| **f (7b2c, try 1)** | **7.8, 7.7** | 2.2, 2.3 | .8, .7 | 1.3, 1.2 | **4.0, 4.2** |
+
+- **It is mending causes.** Each curve came nearer when its step ran and stayed there when the next one ran. Taken together, half of what can be mended is mended (about 8 over nothing, now under 4).
+- **Why runs and homers bounce** (4.39, 4.71, 4.31, 4.53; 1.10, 1.21, 1.08, 1.22): today's game gets its totals right with faults that cancel. Each step takes one away and shows its partner. *That is what mending looks like here; it isn't a sign of fitting.* What was missing is a list of the partners, so each ruling was surprised (534a, 535a). **From now on each ruling carries that list** (part 4).
+
+**2. 🚩 The fault 7b2c uncovers was there all along: our field gives too many homers for the same ball** (homers of 100 balls at 98 to 107 mph; opposite field, center, pulled)
+| Launch | MLB | Today | f |
+|---|---|---|---|
+| 22 to 26 | 20, 19, 59 | 23, 22, 65 | 26, 22, 66 |
+| 26 to 30 | 41, 31, 86 | 48, 37, 87 | 52, 38, 89 |
+| 30 to 36 | 35, 20, 85 | 48, 27, 83 | 45, 25, 85 |
+
+- Today's game has it too. It was hidden because too few of our flies were hit that hard (today 8.7 of 100 fair balls at 98 up and 18 to 36 degrees, MLB 9.1 and 9.8; f 9.3).
+- 7b2c's paper found the same from the other side: MLB's own balls at our rates give 4.62 homers of 100, MLB hit 4.45; an earlier reading said -.03 because MLB's whole-degree launch was binned half a degree off (`r24-07b2c/plan.md` part 3).
+- **It fits two loose ends:** doubles are short (1.40 with e, MLB 1.58) and so are triples. *Hypothesis:* balls that hit MLB's walls leave our parks. Whether it is carry (the same ball flies too far) or the walls (the same flight clears too easily) isn't known; our season files hold no distance.
+- **And hard flies reach the opposite-field line twice as often as MLB's:** past 30 degrees to the opposite side, 4.9 of 100 hard flies in MLB (both years), today 9.3, c 7.2, e 6.9, f 8.3. The fence is nearest there. Over all the spread is 22.0 degrees in MLB, ours 23.4 to 23.9.
+
+**3. f's speeds hold on my reading.** By launch from 10 to 35 degrees every quantile from the middle to the top 0.5 % is within 1 mph of MLB 2025, a little under it. At 35 to 65 it is .5 to 1.3 mph fast, and we hit too many balls there (35 to 50 degrees: 12.5 of 100, MLB 11.0; today's game too). *MLB itself moved .6 mph from 2024 to 2025.* My seasons: homers 1.23 and 1.21 a team-game (today 1.14, 1.13 on the same two), so the homers' miss is real, about .08 over today's game.
+
+**4. The list of partners for homers** (7b2c's `homers.py`, of 100 fair balls, MLB 4.45)
+| | Launch | Speed | Direction | Field | Sum |
+|---|---|---|---|---|---|
+| Today | 0 | **-.20** | +.12 | -.03 | 4.35 |
+| e | -.07 | **-.29** | +.16 | +.09 | 4.35 |
+| f | -.04 | +.11 | +.10 | +.12 | 4.74 |
+
+Speed was the partner that held the other two down. With it mended, direction (the opposite line) and the field are bare. *The same list for runs isn't written yet* (double plays too few, the left side's reach too long, doubles short): it comes before the infield step is sent.
+
+**5. Smaller holes**
+- **Today's game sits on the homers' gate** (1.104): it read 1.119, 1.113, 1.075 and 1.096 on four sets of four seasons, so it fails about half the time by luck. From here a level is read two ways: against its band, and against today's game on the same seasons.
+- **Rows by wide bands hide the homers' zone.** A row "20 to 40 degrees within 2 mph" passes while homers move by 5 %. Each ruling on the ball now reads `jointzone.py`'s table too.
+- *Checked and sound:* our direction and MLB's are both where the ball was fielded or left the park (534's mistake was one tool's); home plate at (126, 205) (507c).
+
+**6. The plan, changed in one place** (Claude's default, scope; told to the owner): after 7b2c, **7b2d becomes the homers' zone**: on paper first, is it carry or walls, and why do hard flies reach the opposite line; then one build. **The infield's reach moves to 7b2e.** *Not taken:* the infield first, as planned. Every later step is gated on homers and runs, and 4c's last try has no spare tries to lose to a base that fails them. Cost: one more build.
+
+**7. Told before 536 is read** (397 to 400): exit speed 1.0 to 1.3 % wrong; homers 1.19 to 1.24, failing high; runs 4.48 to 4.58; fouls 51.2 to 51.5; strikeouts 22.4 to 22.7; walks 8.2 to 8.4; `whole.py` 1.4 to 1.5. I expect to accept f's speeds as the base and carry the homers on by name.
