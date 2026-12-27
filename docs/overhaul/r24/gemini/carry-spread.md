@@ -31,3 +31,5 @@ Please answer each question separately, with numbers where they exist, and end w
 ```
 
 *What we'll do with the answer:* test its claims on MLB's files before anything changes (the roof test first). Arm g's `BALL.share` stays off in the game either way until then.
+
+**Answered and tested the same day: `state.md` 537b.** It isn't the cameras (the spread didn't change when they went from 100 to 300 frames a second). High flies vary more because of the day's air and wind: flat near 10 ft under a roof, up to 15 in open air. Spin has the sign the answer said. Its guess that caught liners are measured short was refuted.

@@ -14,7 +14,7 @@
 | **4. Adjusting and mind games** | 8 · 9 · 10 · **10b · 10c · 10d** · **4b20 · 4b20b** (moved here, 510c) | players change; hitters guess; pitchers throw to weak spots; then Velocity's worth and swings by height |
 | **5. Players and clubs** | 11 · 12 · 12b · 12c · 13 | ties between ratings, stars, aging, park shapes, the review |
 | **6. Finish** | R2.5 · the final review · the owner's OK · `main` | what each rating is worth, once |
-| *After R* | setting pitches up, the tunnel, Game Calling; umpires and challenges; injuries and bullpens | |
+| *After R* | setting pitches up, the tunnel, Game Calling; umpires and challenges; injuries and bullpens; **weather: one draw of air and wind for each game, flat under a roof, in place of `BALL.share` (537b)** | |
 
 **Hitters' behavior waits (the owner's yes, Dec 25; 510c).** Strikeouts and misses by type are read, not gated, until R2.5, unless clearly worse than today's game. **Whole curves, every time:** each ruling opens with `r24arch/whole.py --where` beside today's game; the joint build's gates are in 510c.
 

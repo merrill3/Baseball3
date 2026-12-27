@@ -19154,3 +19154,33 @@ Replayed on 104 and 105 (`r24arch/joint.py`, `jointzone.py`, `jointdoubles.py`):
 5. *Levels:* homers pass on the base; nothing else gated fails.
 6. *State and saves:* none.
 7. **A prediction:** MLB's bats are slower when they meet the ball late, deep and turned the other way, and ours lose too little there, so our late swings still hit hard. *Hypothesis.* Mended on the bat, the hard flies past 30 degrees fall to about 6 and the opposite third's homers to about 41. **Main risk:** our bat speed already falls as MLB's does, and the spread comes from where pitches are met (inside and outside), which is the direction rule's again.
+
+### 537b. The outside answer on the carry's spread, tested: it isn't the cameras, and it isn't the ball; high flies vary more because of the day's air and wind (the architect, Dec 27, 2026)
+The owner pasted an answer to `gemini/carry-spread.md`. It doubted both of our explanations and named a mix: wind and air for high flies, spin for low ones, and how distance is recorded. Its tests, run on MLB 2021 to 2026 (`r24arch/carrytest.py`, `out/carrytest.txt`; flies at 88 to 104 mph, no Denver; spread of distance in ft after speed, launch, direction and side are taken out; launch from 14 to 50 degrees in steps of 4).
+
+| | 14 | 18 | 22 | 26 | 30 | 34 | 38 | 42 | 46 |
+|---|---|---|---|---|---|---|---|---|---|
+| All, 2024-26 | 21.4 | 16.7 | 12.7 | 10.8 | 11.0 | 12.1 | 12.7 | 13.7 | 13.2 |
+| 2021-22, cameras at 100 frames a second | 22.2 | 18.1 | 12.7 | 10.6 | 10.9 | 12.1 | 12.9 | 13.5 | 14.2 |
+| 2023, at 300 | 21.8 | 17.3 | 12.5 | 10.4 | 10.9 | 11.9 | 12.5 | 12.7 | 13.4 |
+| **Open air** | 21.3 | 16.6 | 13.0 | 11.3 | 11.6 | **13.0** | **13.8** | **15.0** | **14.8** |
+| **Parks with a roof that moves** (seven) | 21.1 | 16.5 | 11.8 | 9.7 | 9.7 | **9.9** | **9.9** | **10.3** | **9.9** |
+| A fixed dome (Tampa Bay, 2024; about 100 balls a step) | 18.4 | 15.8 | 13.0 | 8.1 | 8.3 | 6.7 | 8.4 | 8.9 | 9.0 |
+| From game to game | 0 | 3.3 | 4.8 | 5.6 | 6.4 | 7.0 | 7.4 | 7.7 | 8.2 |
+| Inside one game | 19.1 | 16.0 | 12.2 | 9.7 | 9.8 | 10.5 | 11.1 | 11.7 | 11.6 |
+
+| Its claim | Test | Verdict |
+|---|---|---|
+| A launch reading off by 1.1 degrees is too loose for these cameras | The spread is the same before and after the cameras went from 100 to 300 frames a second | **Right: it isn't the reading** |
+| High flies vary because of wind and air, which they meet longer and higher up | Under a roof the spread stays near 10 ft from 26 degrees up; in open air it climbs to 15. The part that differs from game to game grows with launch (to 8 ft; 9 in open air, 4 to 5 under roofs), and a game's low and high flies move together (r .28) | **Right, and it is most of the right-hand side** |
+| Air density alone is too small (2.4 %) for our 5.5 to 6.5 % draw; seams move drag and not lift | Not testable here; taken from its sources | **Taken:** our draw stands in for wind as well |
+| Low liners vary because caught balls are measured in the air | Caught liners read 12 ft *longer* than those that land (they are the ones that got out there), and hits alone spread as much (20.7) | **Refuted;** the left side is in every subset |
+| Backspin adds carry on low flies, nothing near 26 to 30 degrees, and takes it away on high ones | A degree flatter bat at the same launch: +.5 +.4 +.3 0 -.2 -.3 -.2 -.1 ft. Fastballs less slow pitches: -.1 -1.0 -1.0 -.3 +.2 +.9 +2.4 +3.0 +3.5 ft | **Right in sign, at every step;** small in what these marks can show (0 to 4 % of the spread) |
+| Bin width fakes the 1.1 degrees | 537's reading takes launch out inside each cell | **Doesn't apply** |
+
+**Ruled** (Claude's defaults)
+1. **537's doubt is settled: the shape is real carry, not the cameras.**
+2. 🚩 **537's cause is half right.** The air does move drag and lift together, but most of what makes high flies vary is **the day**: wind and air that every ball of a game shares. Our draw is each ball's own. For the spread of carry and for a season's totals the two give the same; for one game they don't (a windy day lifts every fly). *So `BALL.share` stays as accepted (537a), named for what it is: a stand-in for weather until weather is built.*
+3. **Weather is after R** (the owner's order). Its place in the map now says what it must do: a draw for the game's air and wind that replaces `share`, flat under a roof, sized on the rows above (from game to game, open air against roofs).
+4. **A check for 7c, on MLB's own balls:** does our flight give backspin the same change of sign by launch (more carry low, none near 28, less high)? If not, that is a fault in the flight's shape, and likely the cause of 537a's rows at 20 to 30 and 40 to 50 degrees.
+5. No second question now.
