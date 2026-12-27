@@ -1,0 +1,24 @@
+fair R the bat, all: MLB -2.54 ours -3.28 | same hand -2.54 -3.41, share 0.67 0.70 | other hand -2.56 -3.00
+     fast       share 0.212 0.233 bat -7.11 -8.79
+     sinker     share 0.279 0.256 bat -8.16 -6.94
+     cutter     share 0.071 0.090 bat -1.19 -1.47
+     breaking   share 0.299 0.282 bat 2.93 2.22
+     off-speed  share 0.135 0.139 bat 3.22 0.30
+fair L the bat, all: MLB -2.80 ours -3.76 | same hand -3.66 -4.22, share 0.20 0.22 | other hand -2.58 -3.63
+     fast       share 0.253 0.260 bat -6.94 -9.32
+     sinker     share 0.198 0.191 bat -7.93 -8.17
+     cutter     share 0.081 0.095 bat -3.13 -1.65
+     breaking   share 0.242 0.241 bat 1.60 2.30
+     off-speed  share 0.221 0.213 bat 1.80 -0.78
+touched, in front R the bat, all: MLB 1.31 ours -0.36 | same hand 0.95 -0.54, share 0.67 0.70 | other hand 2.03 0.06
+     fast       share 0.175 0.216 bat -6.84 -8.21
+     sinker     share 0.253 0.248 bat -6.02 -4.79
+     cutter     share 0.073 0.091 bat 2.46 2.24
+     breaking   share 0.339 0.301 bat 7.56 6.12
+     off-speed  share 0.157 0.144 bat 7.99 3.86
+touched, in front L the bat, all: MLB 1.41 ours 0.26 | same hand -1.00 -0.55, share 0.19 0.21 | other hand 1.98 0.49
+     fast       share 0.207 0.232 bat -6.49 -7.89
+     sinker     share 0.168 0.179 bat -6.80 -5.39
+     cutter     share 0.092 0.100 bat 2.26 3.54
+     breaking   share 0.307 0.275 bat 8.13 7.49
+     off-speed  share 0.222 0.215 bat 5.23 2.99

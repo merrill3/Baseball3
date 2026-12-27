@@ -19670,3 +19670,158 @@ No new random numbers.
 5. *Seeds:* tries on 104 to 107, two at most; judged once on 433 to 436.
 6. *What it may bare:* more grounders toward the lines means more of them foul, so fouls (51.3, gate 51.5) and exit speed among balls in play can move, as in 538; outs by fielder change before the reach is mended, so hits on low balls will read worse or better for a reason that isn't the fit's.
 7. **A prediction:** right-handers' grounders move 2 to 4 degrees toward the third-base line where the third baseman and shortstop field them and 4 to 6 toward the middle where the second baseman does; left-handers' less. *Hypothesis.* Wrong place against tracked: 9.7 to 6 or under for right-handers. Fouls up .1 to .3. **Main risk:** the 15 ft cells blur MLB's map more than the fit can gain; then the gate is set by what two halves of MLB's own balls differ by on the grid.
+
+## 542. Step 7b2a2: the grounders' direction, fitted again with outs read where they were: low balls in the wrong place fall from 7.9 to 4.0 of 100 (right-handers) and 6.5 to 3.4 (left-handers), but right-handers miss their gate of 3.2, and what is left comes from our bats, not from the map (Dec 27, 2026; a cloud session on `claude/r24-07b2a2`; levers, off by default)
+**Verdict**
+1. **The fault was real, and more than half of the miss beyond the floor is gone.** 7b2a's ground map had been fitted on written places. Against true places it was worse than today's game (7.9 and 6.5; today 5.3 and 5.6). Arm i reads 4.0 and 3.4.
+2. 🚩 **It doesn't pass whole.** Left-handers pass over all, right-handers fail by .8. Of the 16 wrong-place rows 8 pass. One of the 32 steps is far off (right-handers 42 to 36 degrees from the middle toward third: 26 of 1,000 short, the base 42), one just over (12).
+3. **The map itself is right, I think.** On MLB's own swings of 2026, which it never saw, it reads 2.5 and 2.3, no step past 12. On ours it was told 4.3 and 3.0 before a ball was played. With MLB's own bat directions put on our balls, right-handers fall to 3.0. *Our right-handers' bats meet low balls about 1 degree too late.*
+4. **I would take arm i as the base:** closer to MLB than g on 15 of the 16 wrong-place rows, level on the last, and nothing that must hold still moved. It costs one gate: hitters differ from each other a little less in how much they pull.
+5. *One try used of two.* The other would have had to bend the map around our bats: one fault hiding another.
+
+**1. The judged seasons (433 to 436, once), beside the base and today's game**
+| Measure | MLB | Today | Base (g) | **Arm i** | Passes at | |
+|---|---|---|---|---|---|---|
+| Low balls in the wrong place, right-handers, all | 1.2 (floor) | 5.3 | 7.9 | **4.0** (2026: 3.6) | 3.2 | **fail** |
+| ... left-handers | 1.5 | 5.6 | 6.5 | **3.4** (2.8) | 3.5 | pass, just |
+| ... right, under 80, 80, 90, 98 mph up | 2.1 2.9 2.5 2.0 | 3.1 7.6 7.1 8.0 | 6.3 11.7 9.6 8.1 | **4.8 6.8 6.1 6.1** | 5.1 5.9 5.5 5.0 | pass; **three fail** |
+| ... left | 2.6 3.0 2.8 2.7 | 2.6 6.1 7.0 9.5 | 7.3 6.2 7.8 7.9 | **5.2 3.8 5.2 6.0** | 5.6 6.0 5.8 5.7 | three pass; **the last fails** |
+| ... right, launch under -10, -10, 0 to 10 | 1.8 2.2 2.1 | 3.6 7.4 7.5 | 7.2 9.7 7.9 | **2.9 6.1 6.1** | 4.8 5.2 5.1 | pass; **two fail** |
+| ... left | 2.0 2.6 2.4 | 3.9 5.9 9.1 | 7.2 7.3 6.4 | **3.2 4.5 6.4** | 5.0 5.6 5.4 | two pass; **the last fails** (as the base) |
+| Steps of 6 degrees past 12 of 1,000, right; left | 0 | 3; 4 | 5; 3 | **2; 0** | 0 | right **fails**; left passes |
+| Fair balls above 10 degrees by direction, wrong place, six steps | .6 | 2.8 | 2.3 | **2.4** (error .1) | the base, within the error | pass |
+| Fouls a ball touched, % | 50.8 | 50.8 | 51.3 | **51.4** | 50 to 51.5 | pass |
+| Strikeouts; walks, % | 22.4; 8.2 | 22.2; 8.3 | 22.4; 8.3 | **22.4; 8.3** | 21.8 to 22.9; 7.9 to 8.6 | pass |
+| Exit speed, fair balls, wrong place | 2.4 | 1.7 | 1.2 | **1.0** | 1.8 | pass |
+| Hitters' true spread in pulled low balls (past 15 degrees), points | 7.1 (2026 7.6) | 3.5 | 4.8 | **4.5** (error .2) | the base's | **fail** (within the error here; .7 on 104 to 107) |
+| `whole.py`, typical curve | 1 | 1.6 | 1.3 | **1.3** | 1.5 | pass |
+| `hitspread.py`: strikeouts; homers | 5.57; 1.17 | 5.36; 1.23 | 5.15; 1.23 | **5.33; 1.24** | no worse | pass |
+| *Read:* hits of 100 low balls | 26.6 | 26.8 | 26.8 | **26.5** | | |
+| ... from -25 -10 -3 0 2 4 6 8 degrees | 12.1 22.1 30.8 37.8 42.5 48.3 52.4 70.5 | 10.1 22.1 34.7 34.3 38.5 45.0 54.1 74.3 | 10.2 19.7 33.8 37.6 39.5 45.0 53.9 73.6 | **10.2 19.3 32.3 35.6 39.2 44.1 53.1 73.6** | | |
+| *Read:* outs of 1,000 low balls by 1B 2B 3B SS | 114 190 167 200 | 126 155 180 172 | 136 149 171 182 | **127 159 173 179** | | |
+| *Read:* doubles; triples; double plays; homers; runs, a team-game | 1.58; .137; .75; 1.144; 4.45 | 1.58; .131; .60; 1.111; 4.47 | 1.48; .132; .58; 1.198; 4.50 | **1.50; .134; .57; 1.178; 4.47** | | |
+
+**Of 1,000 low balls, by direction** (left field line to right; steps of 6 degrees from -48)
+| Right-handers | | | | | | | | | | | | | | | | |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| From | -48 | -42 | -36 | -30 | -24 | -18 | -12 | -6 | 0 | 6 | 12 | 18 | 24 | 30 | 36 | 42 |
+| MLB, corrected | 45 | 108 | 105 | 115 | 118 | 99 | 77 | 69 | 65 | 55 | 37 | 31 | 33 | 24 | 12 | 8 |
+| Base | 41 | 66 | 99 | 127 | 138 | 112 | 87 | 74 | 53 | 41 | 41 | 42 | 36 | 22 | 14 | 8 |
+| **Arm i** | 47 | **82** | 106 | 116 | 120 | 104 | 89 | 78 | 66 | 54 | 40 | 33 | 27 | 19 | 12 | 6 |
+| **Left-handers:** MLB, corrected | 5 | 12 | 18 | 25 | 36 | 38 | 51 | 54 | 65 | 82 | 107 | 116 | 112 | 119 | 102 | 55 |
+| Base | 8 | 12 | 17 | 26 | 38 | 46 | 42 | 44 | 59 | 77 | 90 | 121 | 142 | 136 | 92 | 50 |
+| **Arm i** | 8 | 10 | 17 | 23 | 31 | 37 | 46 | 62 | 73 | 86 | 100 | 117 | 121 | 117 | 94 | 58 |
+
+**2. How to read a low ball's place** (for every later step; the recipe is `r24-07b2a2/low.py`, no data in it)
+- **An infielder's out, error or infield hit:** Savant's tracked point. The file gives the *middle* of a 15 ft cell: x + 7 and y - 6.5 ft, spread 7.5 ft each way. *Rounding them again moves them half a cell; I did it once and mended it.* 7b2f's `lib.py` puts our balls half a cell off MLB's; its blur is harmless, its cells aren't the same ones.
+- **A hit an outfielder picks up:** as written. **The pitcher's and catcher's balls** (68 and 6 of 1,000): as written, since Savant doesn't track those two.
+- **Ours the same way**, on the same cells, for the same kinds of ball.
+- *How sure each ball's place is:* 75 of 100 have one possible play in Savant's file; the rest are dealt among like plays of that fielder in that park and month, or drawn from a like ball. The fit on the 75 alone is as good (2.6 and 2.4).
+
+**3. Paper** (MLB 2024 and 2025: 107,258 low balls; 2026: 52,760, read only)
+- **The error at its size.** Corrected against written, 10.9 of 100 right-handers' low balls move to another step, 9.5 of left-handers'. Within 9 degrees of the third-base line: 153 of 1,000 (540a said 151).
+- **539's outfield referee, read again** (541 part 7 asked). With y + 7.5, written less tracked is -1.0, .1, 1.4 degrees (left, center, right) for right-handers and -1.0, .1, 1.3 for left-handers. With -6.5 it was .1 to .3. *Neither turns the field to one side,* so 539's verdict holds. But +7.5, which fits where outfielders start, puts pick-ups 17 to 18 ft deeper than written (-6.5: 4). **I can't say which is right for pick-ups;** nothing here hangs on it.
+- **7b2a's findings, read again:**
+  - *The ball stops following the bat past 25 to 30 degrees:* **stands.** By the bat's direction from -30 in steps of 5, fair balls go to -20 -12 -4 5 13 20 25 29 30 28 20 12.
+  - 🚩 *Left-handers pull their low balls 3 to 4 degrees more:* **mostly the written places.** +3.9 as written, **+1.2** corrected (2026 +1.4). The game's own number for it falls from 5.31 to 3.12. Outfielders' hits still say +4.0, infielders' balls +1.3; *a written hit turned about 1.3 degrees toward right field would explain it. Not shown.*
+- **A chosen few? No.** The correction has the same shape for pull hitters, middle and opposite-field ones, and on both sides. Hitters with few balls and regulars sit .8 to 2.5 from the whole, near chance.
+- **Is the fit sound?** Given written places it returns 7b2a's own map. With knots 5 degrees apart it is no better (2.7 and 2.9).
+
+**4. The fit** (`arms/i.json` = g with these; `js/` untouched)
+| Lever | Was | Now |
+|---|---|---|
+| `SWING.steer.ground` (where a low ball goes, for a bat from -50 to 50 degrees in steps of 10) | -37.88 -31.83 -22.33 -12.13 -5.25 0 7.53 16.44 29.29 41.72 49.92 | -34.93 -31.15 -22.90 -15.11 -7.82 .83 8.83 18.29 29.36 40.08 50.71 |
+| `SWING.steer.left[0]` (left-handers' extra pull, low balls) | 5.31 | 3.12 |
+
+| On MLB's own swings | 2024-25 | 2026, unseen | g's map, 2026 | On our balls, told |
+|---|---|---|---|---|
+| Right; left | 2.6; 2.7 | 2.5; 2.3 | 6.2; 7.0 | 4.3; 3.0 |
+
+**Told and got** (told before the season; got on 104 to 107; judged)
+| Row | Told | Got | Judged | |
+|---|---|---|---|---|
+| Wrong place, right; left | 4.3; 3.0 | 4.1; 3.4 | 4.0; 3.4 | right |
+| Balls of 1,000 to P 1B 2B 3B SS, i less g | +5 -11 +8 +3 -1 | | +5 -10 +10 +3 -3 | right |
+| Fouls | the same | 51.3 (51.3) | 51.4 (51.3) | right |
+| Hits of 100 low balls | -.3 | -.3 | -.3 | right |
+| ... from -3; from 0 | -.6; -.7 | -.7; -1.3 | **-1.5; -2.0** | *told too small* |
+| Balls above 10 degrees, wrong place | +.1 | +.1 | +.1 | right; all of it at 10 to 14 |
+| Runs; homers; double plays a team-game; doubles and triples | 0 to -.03; the same; the same; +.9 of 1,000 low balls | -.06; +.01; +.01; -.01 a game | -.03; -.02; -.01; +.02 a game | right, within the error |
+| Hitters' spread | unmoved | **-.7** | **-.3** | 🚩 *told wrong* |
+
+- **Why the spread fell:** 7b2a's map was steep between 15 and 30 degrees, where written places pile balls up, so small differences between hitters' bats came out large. Read past 0 degrees both arms are level (3.6 and 3.6), past 20 g is .9 ahead. MLB's own spread is overstated there as written (8.2 and 8.7; corrected 6.6 and 7.2). *So g's spread was partly the same fault. The real shortage is hitters whose bats differ too little.*
+
+**5. Faults bared**
+- 🚩 **Rows that passed only because both sides were read at the written place.** `joint.py`'s direction (g 1.3, i 3.5), `whole.py`'s grounders by direction (4.2, 8.2), launch by direction (4.3, 6.0), and the "grounders by direction" gates of 534 to 538. *They now punish a right map.* They need `low.py`'s places for balls under 10 degrees before the next step uses them.
+- 🚩 **Our infielders cover the holes too well, and g's map hid it.** Singles by direction get worse (4.6 to 7.0), and those are hits read alike in both. Of 100 low balls going each way, the share that gets through hardly differs between our arms, and it isn't MLB's:
+
+| Gets through, of 100 | Right-handers, -30 to -24 | 12 to 18 | 18 to 24 | 24 to 30 | -6 to 0 | Left-handers, 30 to 36 | -24 to -18 |
+|---|---|---|---|---|---|---|---|
+| MLB | 23 | 14 | 42 | 51 | 40 | 29 | 38 |
+| g; i | 18; 18 | 12; 12 | 32; 32 | 34; 33 | 38; 38 | 20; 19 | 27; 26 |
+
+  g sent too many balls into the holes, which made up for it. Of 1,000 low balls 185 and 177 get through (right, left); g 187 and 187, MLB 192 and 196. **This is 7b2f's.**
+- 🚩 **Our bats on low balls** (a pointer; tables in `out/hand.txt`, `out/inputs.txt`). Right-handers' bats point .4 degrees to the opposite side, MLB's .6 to the pull side. *It is worst on off-speed pitches:* right-handers .3 where MLB's read 3.2, left-handers -.8 and 1.8. Fastballs come out 1.7 to 2.4 late; sinkers to right-handers 1.2 early. Topped balls also turn less (-19.6, MLB -23.5). With all three inputs MLB's, both sides read 2.5 to 2.7 and nearly every row passes.
+- **Our pitcher gets to too many** (92 of 1,000 low balls, MLB 68) **and so does first base** (134, MLB 120; g 144).
+- **Exit speed among balls in play didn't move** (538's fault didn't return), nor did fouls: the map moves as many balls out over the lines as it brings in.
+
+**6. Decisions** (all Claude's default)
+- 🚩 **No second try,** though rows failed on 104 to 107: the cause is shown and lies in the bats, which aren't this step's.
+- 🚩 **I judged i all the same,** to have clean numbers for the ruling.
+- **I went on past the stop line's edge.** The corrected map and the bat agree on MLB's balls (2.5 and 2.3 against a floor of 1.2 and 1.5); they disagree only on ours, and I can show why.
+- **An out counts over its whole 15 ft cell** in the fit; the share of balls that stay in front is left free, so the fit doesn't touch which balls stay fair.
+- **Hitters' names come from the season's own files:** the recorder's `bid` (7b2e's) is a new number per ball, not per hitter. *Anything split by hitter on it should be read again.*
+
+**Not sure**
+- 🚩 **Right-handers at -42 to -36 stay 26 of 1,000 short.** On MLB's swings the map gives them, so I put it on the bats; I haven't seen it close in a played season.
+- **The written hits' 1.3 degrees toward right field** (part 3). If true, right-handers' hits should move too, by about a fifth of a step.
+- **2026 agrees better than 2024-25 on most rows.** Chance, or the bats' data; not looked into.
+- **Seeds 104 to 107 and 433 to 436 differ in hitters' spread** (g 5.3 and 4.8): seasons vary more than their error says.
+
+**Checks.** Levers off: `test.js` 370 passed, `gametest.js 1000 7` passed, **checksum `7aa3cff8`**, boot check passed, `seasontest.js` passed. `calibrate.js` not run: `js/` has no edit. Levers on (i): `gametest.js 1000 7` passed (checksum `9663cf38`); **6 of 370 tests fail, as many as the base**, none loosened. Five are the base's: the flight the joint build measured, where the bat meets the ball, a foul draws no random numbers, the *when* error, launch sets spray. Its sixth (a double play's wording) passes. One is new: *a bullpen running low lasts* counts tired arms called in 320 games, needs more than 80 and got 78. **Chance:** over 3,200 games i calls 106 for 320, g 105 (`tired.js`). Montreal is out of every row of low balls. The other readers include it; read again on seasons without it (`nomtl.py`, `out/*-nomtl.txt`) no row moves by more than .1 and none changes its verdict. `fetch.sh bip oaa` ran whole from nothing, **nothing to mend** (59 and 90 files; `pos` and `hp` weren't needed, so weren't run). MLB's files stayed outside the repository.
+
+**How to read it again:** `tools/lib/audit/r24-07b2a2/`: `low.py` (the recipe), `lib72.py`, `paper.py`, `who.py`, `referee.py`, `fit72.py`, `inputs.py`, `told.py`, `hand.py`; `play.sh` with `rec.js` (adds who fielded each ball, and where), `rows.py`, `air.py`, `through.py`, `spreadwhy.py`, `nomtl.py`, `judge.sh`; tables in `out/`, what was told in `plan.md`. In the game: `LEVERS="$(cat tools/lib/audit/r24-07b2a2/arms/i.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7`.
+
+**Next, for the architect**
+1. **Rule on arm i as the base.** My pick: yes.
+2. **7b2f, the infield's reach, on i:** the holes are the target (the table above), then the pitcher and first base.
+3. **Put `low.py`'s places into `joint.py` and `whole.py`** before their direction rows are used as gates again.
+4. **The bats' timing by pitch type,** together with 538's late bats: probably one cause, *not shown*.
+
+**A prompt for the next session, if you agree:** *"Read `state.md` 542 and the ruling on it, then `docs/overhaul/r24/07b2f`'s brief. Base: `tools/lib/audit/r24-07b2a2/arms/i.json`. Read low balls by `low.py`. Mend the infield's reach so that low balls get through each hole as often as MLB's."*
+
+`docs/plan.md` and the map are left for the architect. Branch: `claude/r24-07b2a2`.
+
+### 542a. The architect's ruling on 542: arm i is the base. Low balls now go where MLB's truly go, nothing beside them moved, and what is left is the bats' and the fielders' (Dec 27, 2026)
+**Verdict** (Claude's defaults)
+1. **Accepted as the base** (`r24-07b2a2/arms/i.json`), still off in the game. The step's own curve improved by more than half of what there was to gain (low balls in the wrong place, against true places: 7.9 to 4.0 for right-handers, 6.5 to 3.4 for left-handers; the floor 1.2 and 1.5), it holds on MLB's unseen 2026 swings (2.5 and 2.3), and the curves beside it didn't move (the air's direction, fouls, strikeouts, walks, exit speed, launch).
+2. **The rows that fail are another step's,** with the cause shown: with MLB's own bat directions on our balls right-handers read 3.0. No second try; bending the map around our bats would hide one fault with another.
+3. **The first step was worse than today's game on true places** (7.9 and 6.5; today 5.3 and 5.6). *An accepted step had gone the wrong way and its gates passed, because both sides were read at the written place.* That is the kind of fault this routine exists to catch, and it was caught by a builder who stopped, not by my rulings.
+
+**My replay** (104, 105; g, then i): exit speed in the wrong place .9, 1.1; 1.0, 1.0. Launch 2.3, 2.5; 2.6, 2.4. Homers 1.183, 1.205; 1.206, 1.214. Direction *as written* 1.2, 1.4; 3.4, 3.6, as 542 says it must (1.3 and 3.5). *I can't yet read true places here; MLB's play files are being fetched to this session so that later replays can.*
+
+**542's prediction, scored** (541a point 7): right-handers told 6 or under, got 4.0. Fouls told up .1 to .3, got +.1. The risk I named (the grid's blur) didn't bite. What I didn't see: hitters' spread in pull falling.
+
+**Faults that cancel, added to the list**
+- **7b2a's map sent too many balls into the holes, and our infielders cover the holes too well.** Balls that get through, of 100 going there: right-handers at 24 to 30 degrees 51 in MLB, 33 ours; 18 to 24: 42, 32; left-handers at 30 to 36: 29, 19. With the map right, 185 and 177 of 1,000 get through (MLB 192, 196). *7b2f's, now bare.*
+- **Hitters differ too little in where they hit low balls** (spread 4.5 points, MLB 7.1 as written and about 6.9 corrected; today's game 3.5). g's 4.8 was partly the written places' pile-up. *It belongs with the hitters' spreads (4b20, R2.5), on corrected places.*
+- **Left-handers' "3 to 4 degrees more pull"** (534) was mostly the written places: +1.2 corrected.
+
+**Carried**
+- **The bats on low balls:** right-handers about 1 degree late, worst on off-speed pitches (ours .3 to the pull side, MLB 3.2); fastballs 1.7 to 2.4 late; topped balls turn less (-19.6, MLB -23.5). With 538's late bats, probably one cause: **7b2g's paper reads both.**
+- **`joint.py` and `whole.py`** read low balls' direction at written places. Until they read `low.py`'s places their direction rows count only above 10 degrees; low balls by direction are read with `r24-07b2a2/rows.py`.
+- **7b2e's recorder numbers each ball, not each hitter** (542): anything split by hitter on its `bid` is void. *538's "within hitters" check of late bats is one such reading; 7b2g repeats it.*
+- **The pitcher fields too many** (92 of 1,000 low balls, MLB 68) **and first base too** (127, 114): rows of 7b2f.
+
+**Order now:** **7b2f, the infield's reach, on i** (`07b2f-infield-reach.md`, written again; report 543) · 7b2f2, doubles by the lines, after its outside answer · 7b2g, hard contact's second try with the bats' timing, after the side turn's answer · the outfielders' spots with hits on flies · the strikeouts' spread, measured · 4c's last try · 4d.
+
+**Seeds:** 433 to 436 are spent. 7b2f judges on 437 to 440.
+
+**Plan review for 7b2f** (charter 5.10)
+1. *Earlier reports:* 539 (the paper: reach by feet from the fielder's spot, the second baseman's spot, the scatter of spots, the dive), 540a and 541a (how places are read), 542 part 5 (what gets through, by hole; outs by fielder).
+2. *Locked decisions:* BABIP read only (505d); rule 515a; places by `low.py`; shading by the batter isn't the cause (539).
+3. *One goal:* who turns a low ball into an out, by where it truly goes. Not the ball, not doubles (7b2f2), not double plays.
+4. *Gates* have numbers, the base beside them, and none reads a written out.
+5. *Seeds:* tries on 104 to 107, two at most; judged once on 437 to 440.
+6. *What it may bare:* more low balls through means more hits and runs, and fewer grounders fielded, so double plays (.57, MLB .75) fall further; hits at 6 and 8 degrees are already over.
+7. **A prediction:** the second baseman's spot and a reach that is narrower far out and surer close by open the holes: every step of "gets through" within 6; through of 1,000 from 185 and 177 to about 190 and 193; hits at 2 to 4 degrees up 2 to 3 points; runs up .03 to .05. **Main risk:** the pitcher's 24 too many need a cause of their own (how fast a pitcher gets a glove on a ball hit back), and without it the middle stays too closed.
