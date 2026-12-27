@@ -1,0 +1,13 @@
+first baseman, positions page, a fielder-season weighted by plays (the bag: x 63.6 y 63.6)
+  runners 0  R  x 56.2 y 98.8  29.6 degrees 113.7 ft
+  runners 0  L  x 76.6 y 98.4  37.9 degrees 124.7 ft
+  runners 1  R  x 57.1 y 66.7  40.6 degrees 87.8 ft
+  runners 1  L  x 58.5 y 67.4  41.0 degrees 89.3 ft
+  runners 27 R  x 54.9 y 93.1  30.5 degrees 108.1 ft
+  runners 27 L  x 71.6 y 92.0  37.9 degrees 116.5 ft
+first baseman, runner on first only, each plate appearance (10 ft grid), most common spots, %: {(60.0, 70.0): 46.8, (60.0, 60.0): 38.0, (50.0, 70.0): 7.6, (50.0, 60.0): 1.2, (70.0, 90.0): 1.2, (60.0, 80.0): 1.0}
+the shift rule: each middle infielder stays on his side of second (x 0): plate appearances by x, % (10 ft grid)
+  R 2B {0: 1.1, 10: 45.1, 20: 35.8, 30: 15.7, 40: 2.2, 50: 0.1}
+  R SS {-50: 56.8, -40: 34.0, -30: 2.0}
+  L 2B {30: 0.4, 40: 14.2, 50: 69.5}
+  L SS {-40: 0.3, -30: 4.9, -20: 20.0, -10: 71.1, 0: 3.7}
