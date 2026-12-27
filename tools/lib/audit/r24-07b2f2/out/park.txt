@@ -1,0 +1,6 @@
+left -47 to -42  low: dbl 91, chi 1.3, half to half r -0.04; near 27, chi 1.5, half to half r 0.14 | above 14: dbl 83, chi 1.8, half to half r 0.50; near 12, chi 2.3, half to half r 0.40
+left -42 to -38  low: dbl 69, chi 1.3, half to half r 0.21; near 26, chi 2.0, half to half r 0.25 | above 14: dbl 42, chi 2.3, half to half r 0.34; near 11, chi 2.8, half to half r 0.55
+left -38 to -32  low: dbl 10, chi 1.8, half to half r 0.35; near 26, chi 2.2, half to half r 0.26 | above 14: dbl 13, chi 1.4, half to half r 0.31; near 13, chi 2.2, half to half r 0.34
+right 32 to 38   low: dbl 6, chi 1.0, half to half r 0.10; near 21, chi 2.1, half to half r 0.28 | above 14: dbl 11, chi 1.1, half to half r -0.00; near 18, chi 2.4, half to half r 0.43
+right 38 to 42   low: dbl 47, chi 1.3, half to half r 0.22; near 18, chi 2.9, half to half r 0.46 | above 14: dbl 42, chi 1.2, half to half r -0.03; near 15, chi 1.5, half to half r -0.03
+right 42 to 47   low: dbl 81, chi 2.1, half to half r 0.65; near 21, chi 0.9, half to half r -0.32 | above 14: dbl 79, chi 0.9, half to half r 0.20; near 14, chi 1.1, half to half r 0.01

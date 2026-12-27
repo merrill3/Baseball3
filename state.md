@@ -19536,3 +19536,137 @@ No new random numbers.
 **The outside question** (where a hit's direction should be read, and whether grounders bend after the infield) joins the side turn's: it is the same thing, a ball's path against where it ends. It is asked once that answer is in and tested.
 
 *540a, added:* 540's builder committed `r24-07b2f/fetch.sh` (rebuilds the MLB files; not run whole from nothing) and `out/shift.txt` (written less tracked by fielder, side and written direction; the two periods agree within .8 degree). 🚩 **Its warning stands for every tool:** outs put right by the table's steps bunch too tightly (spread 3.2 to 4.9 degrees, tracked 5.0 to 6.7), so it serves for averages only; maps and shares by zone use the tracked points themselves (`join.py`).
+
+## 541. Step 7b2f2: stopped after the paper. By the lines a low ball comes back from MLB's outfielders about .8 s later than from ours, and three separate clocks point the same way; but nothing I can show on MLB's balls says why, so nothing is built (Dec 27, 2026; a cloud session on `claude/r24-07b2f2`)
+**Verdict**
+1. **What is missing is time.** If our outfielder's throw on a low ball leaves .8 s later at the line (fading to nothing 8 degrees inside it), the eight line bands go from 24 off to 8 off on average, and the gaps don't move. Two clocks I didn't size it on say the same way: triples reach MLB's at the right line, and the runner on first scores more often by both lines (too often at the left line, still short at 38 to 42).
+2. 🚩 **Why he is late I can't show, nor where:** the clocks see the ball come back, not whether he reaches it late or is slow to pick it up and throw. The grass, his start, legs, arm and throwing hand, the batter's daring and the park are each tested below, and none accounts for half of it. By the brief's rule I stopped. *A built-in delay would be a size without a cause.*
+3. **It belongs to low balls only.** Balls at 14 to 28 degrees picked up at the same place by the lines are doubles as often as MLB's. So the mend must not reach flies.
+4. 🚩 **Two things to know before the next step:** a hit is *not* always written where it was picked up (part 4), and our outfielders' spots scatter too much (17 ft; MLB's 8 to 13 for the corners), which holds up our hits on flies (part 5).
+5. No try used of two. Seeds 433 to 436 are unspent. `js/` is untouched.
+
+**1. The rows** (nothing was judged; "paper" is MLB 2024 and 2025's own balls through the base's field, each batter at his own sprint speed; a band's error is about 5)
+| Row | MLB | Base, on paper | With .8 s, on paper *(not a build)* | Status |
+|---|---|---|---|---|
+| Doubles and triples of 100, right-handers at -46, -42, 38, 42 | 95 83 32 72 | 79 46 17 43 | 93 63 34 77 | open |
+| ... left-handers | 82 50 73 91 | 50 23 47 82 | 79 38 61 97 | open |
+| ... bands within 10, of eight; mean miss | | 1; 23.9 | 5; 7.8 | open |
+| ... on 2026, unseen | | 1; 20.5 | 6; 7.6 | open |
+| ... inside 38 degrees, farthest over; under | | +7; -8 | +7; -7 | as the base |
+| Lost of 1,000 low balls to "what they become" | 0 | 8.0; 4.1 | 1.4; -1.6 | open |
+| Outs at second, of 100 tries | **1.3** by the lines, 5.1 inside | 0 (never, by our rule) | 0 | open |
+| By runner's speed, slow, middle, fast (left, 38 to 42) | 63 72 76 | 24 40 56 | 36 58 71 | open: short 39, 32, 20 |
+| Above 14 degrees: doubles and triples of 1,000 | 117.3 | 121.5 | not touched | |
+| Doubles; triples; runs; homers a team-game (104 to 107) | 1.58; .137; 4.45; 1.144 | 1.47; .128; 4.49; 1.188 | not played | read |
+| `joint.py`, `whole.py`, `hitspread.py`, the judged seasons | | | | **not read:** no arm to compare |
+
+**2. The fork**
+| | What MLB's balls show | Share of the line's gap I can show |
+|---|---|---|
+| **A, the ball** | Short at every exit speed and every launch under 14, soft balls as much as hard ones. Faster grass (`turf` 10 to 5) mends a fifth and puts one gap 12 over; slower grass makes the lines worse | **none** |
+| **B, he starts elsewhere** | Average spots are Savant's own. The spread is too wide in ours (part 5), but MLB's own spread makes the lines *worse* (24 to 26 off) | **none** (less than none) |
+| **B, he needs longer** (to reach it, or to pick it up and throw: not told apart) | Yes, by about .8 s: three clocks, part 3 (they agree on the direction, less on the size). **Why isn't shown** | **about two thirds, as a time and not as a cause** |
+| **C, the batter's choice** | Not daring: 1.3 outs of 100 tries, against 5.1 inside. With our margin cut from .08 to -.35 s the lines are still 12 off and doubles on balls above 14 are 16 of 1,000 over | **none** |
+| **D, the throw** | MLB's by the line, weak arms and strong: 71 and 67. Right- and left-handed throwers: 71 and 68. A weaker arm in ours mends a third and reaches the gaps and flies | **none** |
+| *The park (mine)* | Parks differ little more than chance on low balls (1.3 times at left; 2.1 at the right line) | small |
+
+**Each lever alone, on paper** (`out/levers.txt`)
+| | Line bands, mean miss | Within 10, of 8 | Farthest over inside | Above 14: hits; doubles up of 1,000 (MLB 272; 117.3) |
+|---|---|---|---|---|
+| Base | 23.9 | 1 | +7 | 273; 121.5 |
+| Grass 5; 15 (now 10) | 19.2; 26.9 | 2; 0 | +12; +4 | 273; 122.1 *(5)* |
+| Margin for second -.35 s | 12.0 | 3 | +12 | 273; 133.6 |
+| A soft throw at .35 of his arm (now .55) | 15.9 | 3 | +11 | 273; 130.6 |
+| Pick-up .4 s longer | 9.2 | 5 | +13 | 273; 139.7 |
+| Corner fielders' first step .4 s later | 7.0 | 7 | +19 | **322; 166.7** |
+| Spots 12 ft; 8 ft (now 17) | 26.2; 28.5 | 1; 1 | +6; +5 | 262; 109.1 and 256; 101.8 |
+| Spots 12 with all three first steps later (.15 to .3 s) | 11 | 3 | +17 | 309; 150.1 |
+| ***.8 s, low balls at the lines only*** | *7.8* | *5* | *+7* | *not touched* |
+
+*Every lever that mends the lines also reaches the gaps or the flies. Only one tied to low balls by the line doesn't.*
+
+**3. The three clocks** (public data has no pick-up time, so the runners are the clock; 2024 to 2026)
+| Low balls picked up at | | -47 to -42 | -42 to -38 | left gap | right gap | 38 to 42 | 42 to 47 |
+|---|---|---|---|---|---|---|---|
+| Doubles up of 100, nobody on | MLB | 92 | 70 | 12 | 11 | 56 | 85 |
+| | base | 73 | 39 | 14 | 15 | 37 | 72 |
+| | with .8 s | 89 | 54 | 14 | 15 | 51 | 90 |
+| Triples of 100 | MLB | 1.1 | .6 | .4 | 1.0 | 4.1 | **12.8** |
+| | base | .3 | 0 | .7 | 1.8 | 1.0 | **5.6** |
+| | with .8 s | 1.9 | 0 | .7 | 1.8 | 3.1 | **14.9** |
+| Runner on first scores on a double up, of 100 hits there | MLB | 41 | 24 | 4 | 6 | 15 | 40 |
+| | base | 33 | 6 | 7 | 9 | 6 | 21 |
+| | with .8 s | 50 | 12 | 7 | 9 | 10 | 37 |
+
+- **The three don't agree on one size:** at the left line the runner on first asks for .5 s, at -42 to -38 for more than 1.1.
+- **On balls at 14 to 28 degrees the base already agrees by the lines** (doubles up 89 59 59 89 in MLB, 84 62 62 86 ours).
+- 🚩 **Later, but not farther out:** MLB's are written a median of 278 ft out, ours 286. A fielder who reaches it late should find the ball deeper. *So either the time goes after he gets there (a ball dug out by the stands or the corner), or the ball is slower there as well, or the written distance isn't the pick-up (part 4).*
+
+**What I thought it was, and why not**
+- *He must cut off a ball that crosses him at speed.* Then soft balls would be short by less. They are short by as much (under 90 mph at -42: 53 and 25; from 100 up at -42: 83 and 57).
+- *He has to stop and turn to throw.* Then the throwing hand would show. It doesn't.
+- *He waits to see whether the infielder has it.* Then the gaps would show it too. On grounders through the gaps ours already give too many.
+- *The ball bends toward the line after the infield.* I joined 6,102 low hits to Savant's infield points (.7 % wrong pairs). On the left the reading flips from step to step around the third baseman, which its 15 ft cells would do by themselves. On the right it is +3 to +5 degrees, where 539a's dispute over frames sits. **Not decided.** Bending alone wouldn't make him late.
+
+**Left standing, all untested:** he loses the time picking it up near the line; he holds back until a ball down the line is seen to be fair (this fits: low balls only, lines only, any speed, any park, any fielder); or he gives up the double and plays it safe (against it: with a runner on first, when it costs most, doubles are no fewer: 77 of 100, 70 with nobody on).
+
+**4. 🚩 What a written hit marks.** The brief, 539 and 539a take it as the pick-up. *Often it is where the ball came down.* Above 14 degrees 23 to 27 of 100 singles and 45 to 62 of 100 doubles are written within 6 ft of Statcast's own landing distance. For low balls it is 2 to 14 of 100, but some singles to center are written 110 to 180 ft out, where no center fielder can be. **So directions can be used and distances from marks can't settle anything,** the "278 and 286" included. The feet themselves are right: caught flies agree within .5 ft in every direction.
+
+**5. Faults bared**
+- **Our outfielders' spots scatter too much.** From Savant's 73,105 outfield plays, spread from the average spot, all hitters and parks counted: sideways 11 to 13 ft in the corners and 16 in center, depth 8 to 11. Ours draws 17 each way at random, *before* the parks and the hitter's lean. It was fitted (498) to let flies fall. **Put right, it takes 11 of 1,000 hits off balls above 14** (273 to 262, MLB 272): so it hides a shortage of hits on flies.
+- **Doubles above 14 degrees are over in the gaps** (+5 to +12 of 100 there; +4 to +9 on 2026). The wide spots are part of it.
+- **Our batters' speed decides too much:** by the left line 32 points between slow and fast, MLB 13. A delay leaves slow runners 27 short, fast ones 5.
+- **Batters are never thrown out stretching** (M1's rule). MLB's are, 1.3 of 100 tries by the lines and 5.1 inside.
+- **Too few balls get through** (265 to 268 of 1,000, MLB 290 to 292). That is the infield's, and stays with 7b2f.
+
+**6. Decisions** (all Claude's default)
+- 🚩 **I stopped before the build.** A delay fits most rows, but the brief asks for a cause shown on MLB's balls, and I have a time.
+- **I measured the gap in seconds in a scratch copy** (`late.sh`), sized on doubles only, so triples and the runner on first test it.
+- **Batters run at their own sprint speed** in the toss (7b2f used one speed). The brief's table comes back within the error.
+- **I read Savant's outfield and infield plays and the audit cache's arms and hands,** which the brief didn't name.
+
+**Not sure**
+- 🚩 **The .8 s has a wide margin:** .5 to 1.1 all fit about as well (11, 8 and 8 off). Left-handers at -42 and 38 stay 12 short at .8.
+- **It may be two things,** since slow runners stay short.
+- **The runner on first is thin:** 305 to 369 hits a band by the lines in MLB, an error of 2 to 3. In ours his speed is the average, in MLB his own.
+- **Throwing hands** come from the cache's rosters; a few fielders have none and are left out.
+
+**7. A pointer for 540.** In Savant's file the infielders' cells need y - 6.5 ft to land on their positioning page's spots, and **the outfielders' need y + 7.5** (then all six agree within .3 degrees and 1 ft; with -6.5 they sit 12 to 14 ft shallow and up to 1.5 degrees off). If 539's referee read the outfield with -6.5, its ".1 to .3 degrees" should be read again. And `tail.py` joins those plays to the search file one to one without a game number (27,332 balls; .7 % of the low hits pair wrongly), which is what 540's part 2 needs.
+
+**Checks.** `js/` is untouched: `gametest.js 1000 7` passed, **checksum `7aa3cff8`**; `test.js` (all 370), the boot check and `seasontest.js` passed. MLB's files stayed outside the repository.
+
+**How to read it again:** `tools/lib/audit/r24-07b2f2/`: `prep.py`, `toss.sh` (`arm.py`, `late.sh`), `through.py`, `bands.py`, `dirs.py`, `clock.py`, `first.py`, `firstsum.py`, `who.py`, `park.py`, `marks.py`, `scale.py`, `start.py`, `tail.py`, `bend.py`, `edge.py`; tables in `out/`.
+
+**Next, for the architect**
+1. **Ask outside** why a low ball down the line comes back about .8 s later than after the same run into the gap, with the clocks' table. *What would settle it: video, or tracking of the fielder's first move on fair balls down the line.*
+2. **Or rule that a time shown by three clocks is enough.** Then it is one lever, for low balls by the lines only; told: doubles bands as in part 1, flies and which balls get through unmoved. *My pick is to ask first: it costs little, and the answer decides whether it hangs on the line or on the ball.*
+3. **The outfielders' spots, as a step of its own,** with hits on flies beside it.
+
+`docs/plan.md` and the map are left for the architect. Branch: `claude/r24-07b2f2`.
+
+### 541a. The architect's ruling on 541: stopping was right; a delay isn't built without its cause, so the question goes outside, and the grounders' direction goes next (Dec 27, 2026)
+**Verdict** (Claude's defaults)
+1. **Nothing is built.** Three clocks agree that a low ball by the line comes back later from MLB's outfielders (.5 to 1.1 s), and seven causes were tested and failed. *A delay tied to "low balls by the lines" would be a size without a cause, and it would sit on top of whatever the cause is when that is found.*
+2. **Asked outside** (`gemini/line-doubles.md`), by the owner's rule for a problem with no known cause. No try is used. 7b2f2 waits for the answer.
+3. **Taken from 541 as rules for every later step:**
+   - **A written hit's mark gives its direction, not its distance** (above 14 degrees a quarter of singles and half of doubles are marked where the ball came down). 539a's "278 and 286 ft" settles nothing.
+   - **Savant's play files:** infield cells y less 6.5 ft, **outfield cells y plus 7.5**; `r24-07b2f2/tail.py` joins plays to the search file one to one. *539's outfield referee used -6.5, so its ".1 to .3 degrees" is read again in 7b2a2;* 540's verdict rests on the infield's own landmarks and doesn't change.
+
+**Faults that cancel, added to the list**
+- **Our outfielders' starting spots scatter too much** (17 ft each way; MLB's 11 to 13 in the corners, 16 in center, depth 8 to 11). It was fitted (498) to let flies fall. Put right, hits on balls above 14 degrees go from 273 to 262 of 1,000 (MLB 272). *So a wide scatter is standing in for hits on flies that should come from somewhere else* (the gaps' doubles are over, +5 to +12 of 100 there). A step of its own, with 7c.
+- **A batter's speed decides too much** by the line: slow to fast 32 points, MLB 13.
+- **Batters are never thrown out stretching** (M1's rule); MLB's are, 1.3 of 100 tries by the lines, 5.1 inside. Logged for the running game's step.
+- **Too few low balls get past the infield** (265 to 268 of 1,000, MLB 290 to 292): the infield's, with 7b2f.
+
+**Order now:** **7b2a2, the grounders' direction, fitted again on tracked outs** (`07b2a2-ground-direction.md`, report 542) · 7b2f, the infield's reach · 7b2f2, doubles by the lines, after the outside answer · 7b2g, hard contact's second try, after the side turn's answer · the outfielders' spots with hits on flies · the strikeouts' spread, measured · 4c's last try · 4d.
+
+**Seeds:** 433 to 436 go to 7b2a2. 437 to 440: 7b2f. 441 to 444: 7b2f2.
+
+**Plan review for 7b2a2** (charter 5.10)
+1. *Earlier reports:* 534 (7b2a's fit and gates), 539, 540, 540a (how an out is recorded), 541 part 7 (the cells), 538 (what a direction change did to exit speed among balls in play).
+2. *Locked decisions:* 540a's rule (outs at tracked points, hits where written, infield hits with the outs). 7b2b's fit of which balls stay fair isn't touched; if it must move, the builder stops.
+3. *One goal:* low balls go where MLB's go, read rightly. The ground only; the air's map waits for 7b2g.
+4. *Gates* are 7b2a's own, read on the corrected places, with the base beside them.
+5. *Seeds:* tries on 104 to 107, two at most; judged once on 433 to 436.
+6. *What it may bare:* more grounders toward the lines means more of them foul, so fouls (51.3, gate 51.5) and exit speed among balls in play can move, as in 538; outs by fielder change before the reach is mended, so hits on low balls will read worse or better for a reason that isn't the fit's.
+7. **A prediction:** right-handers' grounders move 2 to 4 degrees toward the third-base line where the third baseman and shortstop field them and 4 to 6 toward the middle where the second baseman does; left-handers' less. *Hypothesis.* Wrong place against tracked: 9.7 to 6 or under for right-handers. Fouls up .1 to .3. **Main risk:** the 15 ft cells blur MLB's map more than the fit can gain; then the gate is set by what two halves of MLB's own balls differ by on the grid.
