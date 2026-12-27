@@ -32,3 +32,8 @@ Please answer each question separately with numbers where they exist, and end wi
 ```
 
 *What we'll do with the answer:* if the published curve is much smaller than ours, the flight's shape is re-fitted in step 7c with the turn held to the published size, and the carry lost toward the lines gets another cause, shown on MLB's balls first. Nothing changes before that.
+
+## The answer, and what the test said (Dec 27, 2026; `state.md` 542b)
+**The answer in short:** 80 to 100 ft isn't too large. Nathan's published flight gives 85 to 90 ft near either line; a ball to dead center slices 35 to 40. Ours is about right to the pull side and 15 to 25 % too large to the opposite field, because **backspin rises toward the opposite field** (his fit: 21 rpm a degree) and ours doesn't, so our fit paid for the short carry there with sidespin alone. Best guess for MLB: 65 to 80 ft pulled, 68 to 85 opposite.
+
+**Tested** (`r24arch/sideturn.js`, `sideturn.py`): his flight, integrated here, turns 86 ft pulled and 85 opposite (ours 83 and 99). MLB's carry by where the ball landed, launch band by launch band, turns over: low balls carry longest to the opposite field, high ones to the pull side. Only backspin by direction does that; his 21 rpm a degree fits best of six sizes, on 2024-25 and on 2026. **Confirmed.** The sizes MLB's carry asks for are smaller than his sidespin: about 70 ft both ways.

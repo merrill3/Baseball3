@@ -19825,3 +19825,54 @@ No new random numbers.
 5. *Seeds:* tries on 104 to 107, two at most; judged once on 437 to 440.
 6. *What it may bare:* more low balls through means more hits and runs, and fewer grounders fielded, so double plays (.57, MLB .75) fall further; hits at 6 and 8 degrees are already over.
 7. **A prediction:** the second baseman's spot and a reach that is narrower far out and surer close by open the holes: every step of "gets through" within 6; through of 1,000 from 185 and 177 to about 190 and 193; hits at 2 to 4 degrees up 2 to 3 points; runs up .03 to .05. **Main risk:** the pitcher's 24 too many need a cause of their own (how fast a pitcher gets a glove on a ball hit back), and without it the middle stays too closed.
+
+### 542b. Gemini's answer on the side turn, tested: its size is about right, and MLB's carry shows a thing our flight lacks, backspin that changes with the ball's direction (Dec 27, 2026; the architect; `r24arch/sideturn.js`, `sideturn.py`, `out/sideturn-*.txt`)
+**What was asked** (537c, `gemini/side-turn.md`): our fit makes a 98 mph fly at 28 degrees turn 81 to 84 ft when pulled and 96 to 101 to the opposite field. Is that real?
+
+**The answer's claims, and each one's test**
+| Claim | Test | Verdict |
+|---|---|---|
+| 80 to 90 ft near the lines is real (Nathan's published flight and his fit of spin to launch and direction) | I integrated his equations here, apart from Gemini's sums: 86 ft started 35 degrees pulled, 85 started 25 opposite, 40 to dead center | **holds.** Ours: 83, 99, 44 |
+| The turn is nothing at about 9 degrees pulled | ours 10.5 | **agrees** |
+| **Backspin rises toward the opposite field** (21 rpm a degree); ours is the same every way, so our fit bought the short carry there with sidespin | MLB's carry by where the ball landed, by launch (below) | **confirmed, and the largest thing here** |
+| Ours is 15 to 25 % too big to the opposite field | his flight: 85 against our 99 | **holds**; against MLB's carry it is more (70) |
+| The spin's axis and decay inflate ours | our turn works as a fixed upright axis, as his does; his decay (25 s) moves 1 ft | **no** |
+| Choosing balls by where they landed adds 5 to 10 ft to the drop at the line | not tested: needs the balls' scatter | *open* |
+
+**MLB's carry, ft less the same launch's carry to center** (95 to 101 mph brought to 98; 2024-25, 35,645 balls; where it landed, opposite line to pull line, steps of 10 degrees)
+| Launch | | -45 | -35 | -25 | -15 | -5 | 5 | 15 | 25 | 35 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 10 to 14 | MLB | -4 | -2 | 2 | 4 | 0 | -9 | -21 | -31 | -39 |
+| | ours | -22 | -18 | -13 | -7 | 0 | 5 | 1 | -6 | -13 |
+| 14 to 18 | MLB | -19 | -13 | -9 | -1 | 0 | -7 | -18 | -35 | -47 |
+| | ours | -39 | -31 | -22 | -10 | 0 | 6 | 0 | -10 | -20 |
+| 18 to 22 | MLB | -33 | -22 | -14 | -4 | 0 | -4 | -11 | -27 | -44 |
+| | ours | -47 | -36 | -23 | -10 | 0 | 5 | 2 | -10 | -23 |
+| 26 to 30 | MLB | -35 | -27 | -15 | -7 | 0 | 2 | 2 | -5 | -16 |
+| | ours | -41 | -30 | -19 | -8 | 0 | 4 | 1 | -6 | -18 |
+| 35 to 40 | MLB | -16 | -13 | -9 | -3 | 0 | 5 | 6 | 7 | 5 |
+| | ours | -23 | -17 | -10 | -4 | 0 | 1 | 0 | -4 | -10 |
+
+- **MLB's map turns over with launch; ours doesn't.** A low liner carries as far to the opposite line as to center and 39 ft shorter to the pull line; a high fly carries longest to the pull side. Ours loses most to the opposite field at every launch. *A pulled ball has less backspin: low, it dives; high, where more spin only holds a ball up and slows it, it flies farther.*
+- **On low balls we are wrong by 20 ft and more each way:** at 10 to 14 degrees the opposite line 205 ft (MLB 227), the pull line 215 (MLB 192); at 14 to 18: 255 (275) and 274 (247).
+- **Fitted on shape** (each row less its middle; all seven launch bands): ours is 12.2 ft off (rms). Nathan's flight with level backspin is 12.6 at best; **with backspin by direction 4.4, best at his own 21 rpm a degree** among 0, 10, 21, 30, 40, 50, and at .65 of his sidespin. On 2026, unseen: 5.7, the same best pair; ours 12.3.
+- **The turn MLB's carry asks for** (that best fit, 98 mph, 28 degrees): 72 ft pulled, 70 opposite, 27 to center. Ours 83, 99, 44. *Between his 85 and this 70 I can't choose without the balls' scatter; ours to the opposite field is too large by either.*
+
+**Faults that cancel, added to the list**
+- **Too much turn to the opposite field against starting directions fitted on where balls land** (7b2a's map for the air): a ball started 25 degrees opposite lands at 42 in ours, about 37 to 39 by these. *Then "too many hard flies far to the opposite field" (536, 538) is partly the flight's, and 7b2e tried to mend it with the bat: its exit speed got worse.*
+- **Low liners by side:** carry wrong by 20 ft each way decides which liners fall in front of an outfielder, by field. It sits under hits on liners, the outfielders' spots (541a) and the gaps' doubles.
+- **Center too long, pull line too short on high flies** (35 to 40 degrees: center 359, MLB 350; pull line 350, MLB 355): homers by direction.
+
+**Ruling** (Claude's defaults)
+1. **Our side turn stays in size for now; the worry of 537c is answered: it is real.**
+2. 🚩 **A new step, before hard contact's second try: 7b2h, the spin by direction.** Backspin falls toward the pull side; the side turn is fitted again with it; on MLB's carry by launch, direction, exit speed and side, whole spreads, with the balls' scatter (so the choosing by landing place is in both). A new goal, its first try. *7b2g waits for it: its question (direction against exit speed) is read through this map.*
+3. It is built after 7b2f lands (one engine build at a time).
+
+### 542c. Gemini's answer on doubles by the lines, read: four causes by reasoning, none measured; one of its sourced numbers already clears our fielders' legs; the rest goes to a measuring step (Dec 27, 2026)
+- **The answer** (`gemini/line-doubles.md`, at its end): turning to throw while running away from the base (+.35 to +.55 s), the ball's spin carrying it to foul ground and the side wall (+.2 to +.4), waiting on the infielder and on fair or foul with a safe route (+.2 to +.35), the written mark and relays (+.05 to +.2).
+- **Checked here:** Savant's Jump says an outfielder covers about 35 ft in the first 2.55 s after contact. Ours (first step .52 s, 20 ft/s a second, .915 of top speed): about 35 ft. *The legs aren't it,* as 541 found another way.
+- **What our game lacks that it names:** a pick-up takes .5 s whichever way the fielder runs (`gather`; 515 raised it from .25 "for balls to the lines", *a size that may be standing in for this*); after the first bounce a ball goes straight; nobody waits or plays safe.
+- **Against it:** in the gaps ours gives more triples than MLB (.7 and 1.8 of 100; MLB .4 and 1.0), where a fielder also runs away from the infield; and the miss is larger 3 to 7 degrees inside the line (31 points) than on it (19), where a wait for fair or foul should bite most.
+- **Next:** **7b2f2b, the outfield's clock by the lines, link by link** (`07b2f2b-line-clock.md`, report 544; paper only, beside 7b2f). Each of the four is given a test on MLB's balls. Nothing is built from the answer as it stands.
+
+**Order now:** 7b2f, the infield's reach (running) with 7b2f2b measuring beside it · **7b2h, the spin by direction** · 7b2f2, doubles by the lines, on 544's verdict · 7b2g, hard contact's second try with the bats' timing · the outfielders' spots with hits on flies · the strikeouts' spread, measured · 4c's last try · 4d.

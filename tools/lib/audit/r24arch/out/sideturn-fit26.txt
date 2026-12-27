@@ -1,0 +1,48 @@
+ours: shape off (rms ft) 12.3 | middle less MLB 2.8
+Nathan's air, backspin 0 rpm a degree toward the opposite field, sidespin x 0.5: shape off 12.9
+Nathan's air, backspin 0 rpm a degree toward the opposite field, sidespin x 0.65: shape off 13.3
+Nathan's air, backspin 0 rpm a degree toward the opposite field, sidespin x 0.8: shape off 14.4
+Nathan's air, backspin 0 rpm a degree toward the opposite field, sidespin x 0.9: shape off 15.4
+Nathan's air, backspin 0 rpm a degree toward the opposite field, sidespin x 1: shape off 16.8
+Nathan's air, backspin 0 rpm a degree toward the opposite field, sidespin x 1.15: shape off 18.6
+Nathan's air, backspin 10 rpm a degree toward the opposite field, sidespin x 0.5: shape off 8.3
+Nathan's air, backspin 10 rpm a degree toward the opposite field, sidespin x 0.65: shape off 8.6
+Nathan's air, backspin 10 rpm a degree toward the opposite field, sidespin x 0.8: shape off 10.1
+Nathan's air, backspin 10 rpm a degree toward the opposite field, sidespin x 0.9: shape off 11.6
+Nathan's air, backspin 10 rpm a degree toward the opposite field, sidespin x 1: shape off 13.3
+Nathan's air, backspin 10 rpm a degree toward the opposite field, sidespin x 1.15: shape off 15.7
+Nathan's air, backspin 21 rpm a degree toward the opposite field, sidespin x 0.5: shape off 6.8
+Nathan's air, backspin 21 rpm a degree toward the opposite field, sidespin x 0.65: shape off 5.7
+Nathan's air, backspin 21 rpm a degree toward the opposite field, sidespin x 0.8: shape off 7.3
+Nathan's air, backspin 21 rpm a degree toward the opposite field, sidespin x 0.9: shape off 9.0
+Nathan's air, backspin 21 rpm a degree toward the opposite field, sidespin x 1: shape off 10.8
+Nathan's air, backspin 21 rpm a degree toward the opposite field, sidespin x 1.15: shape off 13.4
+Nathan's air, backspin 30 rpm a degree toward the opposite field, sidespin x 0.5: shape off 9.8
+Nathan's air, backspin 30 rpm a degree toward the opposite field, sidespin x 0.65: shape off 7.8
+Nathan's air, backspin 30 rpm a degree toward the opposite field, sidespin x 0.8: shape off 8.2
+Nathan's air, backspin 30 rpm a degree toward the opposite field, sidespin x 0.9: shape off 9.3
+Nathan's air, backspin 30 rpm a degree toward the opposite field, sidespin x 1: shape off 10.8
+Nathan's air, backspin 30 rpm a degree toward the opposite field, sidespin x 1.15: shape off 12.9
+Nathan's air, backspin 40 rpm a degree toward the opposite field, sidespin x 0.5: shape off 15.0
+Nathan's air, backspin 40 rpm a degree toward the opposite field, sidespin x 0.65: shape off 12.9
+Nathan's air, backspin 40 rpm a degree toward the opposite field, sidespin x 0.8: shape off 11.9
+Nathan's air, backspin 40 rpm a degree toward the opposite field, sidespin x 0.9: shape off 12.4
+Nathan's air, backspin 40 rpm a degree toward the opposite field, sidespin x 1: shape off 13.1
+Nathan's air, backspin 40 rpm a degree toward the opposite field, sidespin x 1.15: shape off 14.1
+Nathan's air, backspin 50 rpm a degree toward the opposite field, sidespin x 0.5: shape off 20.7
+Nathan's air, backspin 50 rpm a degree toward the opposite field, sidespin x 0.65: shape off 18.2
+Nathan's air, backspin 50 rpm a degree toward the opposite field, sidespin x 0.8: shape off 16.8
+Nathan's air, backspin 50 rpm a degree toward the opposite field, sidespin x 0.9: shape off 16.5
+Nathan's air, backspin 50 rpm a degree toward the opposite field, sidespin x 1: shape off 16.5
+Nathan's air, backspin 50 rpm a degree toward the opposite field, sidespin x 1.15: shape off 16.6
+best 5.7 21 0.65
+12 best   -9  -5  -2   0   0  -7 -24 -42 -57 | MLB    2   2   5   9   0  -5 -19 -27 -33 | ours  -22 -18 -13  -7   0   5   1  -6 -13
+16 best  -26 -19 -11  -4   0  -3 -14 -33 -56 | MLB  -20 -14  -8  -1   0  -9 -19 -33 -48 | ours  -39 -31 -22 -10   0   6  -0 -10 -20
+20 best  -33 -23 -13  -5   0  -0  -6 -21 -41 | MLB  -28 -21 -12  -2   0  -3 -12 -23 -42 | ours  -47 -36 -23 -10   0   5   2 -10 -23
+24 best  -33 -23 -13  -5   0   2  -1 -10 -25 | MLB  -35 -27 -16  -7   0   0  -6 -17 -32 | ours  -46 -35 -23 -10   0   4   1  -8 -21
+28 best  -29 -21 -13  -6   0   2   1  -3 -13 | MLB  -35 -28 -17  -7   0   2  -1  -8 -19 | ours  -41 -30 -19  -8   0   4   1  -6 -18
+32.5 best  -24 -17 -11  -5   0   2   3   1  -4 | MLB  -29 -21 -16  -6   0   3   6   2  -3 | ours  -32 -24 -14  -6   0   3   1  -4 -13
+37.5 best  -19 -13  -8  -4   0   2   3   3   2 | MLB  -16 -14  -9  -5   0   3   4   6   6 | ours  -23 -17 -10  -4   0   1   0  -4 -10
+98 mph 28 deg, started -25: best fit turns -70 ft, ours -99
+98 mph 28 deg, started 0: best fit turns -27 ft, ours -44
+98 mph 28 deg, started 35: best fit turns 72 ft, ours 83

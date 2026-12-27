@@ -50,3 +50,6 @@ Please answer each question separately with numbers where they exist, and end wi
 ```
 
 *What we'll do with the answer:* test each part it names on MLB's balls (541's clocks are ready), then build the cause, not a delay. 7b2f2 waits for it; no try is used.
+
+## The answer, in short (Dec 27, 2026; `state.md` 542c; its test is step 7b2f2b, report 544)
+Four things, each .15 to .45 s, all by reasoning, none measured: **(1)** picking a ball up while running away from second base and turning to throw (+.35 to +.55 s against a ball charged in the gap); **(2)** the ball's spin carries it toward foul ground and the side wall on every bounce (+.2 to +.4); **(3)** the outfielder waits to see whether the infielder has it and whether it is fair, and takes a safe route so that it can't get past (+.2 to +.35); **(4)** the written mark and relays (+.05 to +.2). **From sources:** corner outfielders stand 295 to 297 ft out, 18 degrees off the line (92 ft from it); an outfielder covers about 35 ft in the first 2.55 s after contact (Savant's Jump); home to second on a double takes 7.6 to 9.2 s, fast to slow; no public file has the time an outfielder gets the ball, except SMT's minor league challenge data (given to entrants only).
