@@ -935,6 +935,7 @@
     //   miss    the bat's reach x e^miss longer against the opposite hand, so he misses less; left: at left-handers
     //   over    inches less the bat passes over the ball against the opposite hand (a sinker running in on him is beaten down)
     //   meet    share less a ball that is hit is met off center (its spread, SWING.hit.s, as a power of e); left: at left-handers
+    //   apart   true: meet and over don't change how many go foul back or away, as in MLB (tried on paper only, state.md 533)
     //   place   the pitcher's scatter (PITCH.miss) x e^place wider to the opposite hand; left: at left-handers
     hand: null
   };

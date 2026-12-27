@@ -485,7 +485,10 @@
     // The bat passes farther over the ball at its end and past climb.from inches out front, where it has begun to climb over it.
     const past = A.over * end + A.climb.fall * Math.max(0, out0 - A.climb.from) - A.climb.rise * clamp(out0 - 30, -20, 20);
     // Where on the bat's round side. A ball met near the center stays in front; one glanced goes back or away (hit.keep).
-    const x = place(w, pitch, off, mean, wide, reach, past - hand(w, pitch, 'over'), (1 + A.wide * end) * Math.exp(-hand(w, pitch, 'meet')), e.mean), glanced = !r.chance(1 / (1 + Math.pow(Math.abs((x * H.R - H.keep[0]) / H.keep[1]), H.keep[2])));
+    // PLATOON.hand (4c, 533): meet narrows how far off center it is met, over shifts it; with hand.apart whether it stays in front is judged without them.
+    const PH = T().PLATOON.hand, wider = 1 + A.wide * end, x = place(w, pitch, off, mean, wide, reach, past - hand(w, pitch, 'over'), wider * Math.exp(-hand(w, pitch, 'meet')), e.mean);
+    const x0 = PH && PH.apart ? place(w, pitch, off, mean, wide, reach, past, wider, e.mean) : x;
+    const glanced = !r.chance(1 / (1 + Math.pow(Math.abs((x0 * H.R - H.keep[0]) / H.keep[1]), H.keep[2])));
     // The bat's climb there, degrees: more out front, for a higher pitch, a harder swing, a Lift swing and a hitter who lofts the ball
     // (loft: hidden, from the id), less for a ground-ball shape (step 1.3); the rest is his Launch rating's noise.
     const path = hitter.swingPath || 0; // Swing path (Session 11): Lift raises his launch angle and pulls more
