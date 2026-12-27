@@ -40,7 +40,7 @@
 | Fork C, places and types | .1 | `swap2.py` |
 | Left over | about .4 | |
 
-**1.3 The fork.** *A is real and small:* within the same hitter MLB's bats lose 2.9 1.2 .1 mph in the three late bands and gain .8 1.2 1.2 in the three early ones; ours lose 2.7 .7, gain .1 .6 .8 .6. *B as I wrote it (by the bat's direction) is small. B in another form is the largest part:* it isn't which way the bat points, it is how far from there the ball leaves.
+**1.3 The fork.** *A is real and small:* within the same hitter MLB's bats lose 2.9 1.2 .1 mph in the three late bands and gain .8 1.2 1.2 in the three early ones; ours (across hitters) lose 2.7 .7, gain .1 .6 .8 .6. *B as I wrote it (by the bat's direction) is small. B in another form is the largest part:* it isn't which way the bat points, it is how far from there the ball leaves.
 
 **1.4 The main cause** (`oblique.py`): a ball that leaves far from the bat's own line was met obliquely, and in MLB it has lost speed. Speed kept, % of the most the swing could give, at percentiles 5 20 50 80 95, balls that leave 30 to 40 degrees to the other side of the bat's direction, by the angle between ball and bat:
 | Angle | MLB 24-25 | MLB 26 | Ours |
@@ -85,3 +85,8 @@ Told on the base's balls of 104 to 107 (`tell.py`; it tells the base 8.41, playe
 | Soft balls (86 to 98) past 30 | 16.5 | 16.8 | 17.7: **1 too many** | read |
 
 **Faults this may uncover:** too many homers (537's rows at 20 to 30 degrees, and the center side of the pull field) were partly hidden by hard pulled flies turning foul. **May hide:** nothing I know of.
+
+## Part 3. What was got (arm h; 104 to 107, then judged once on 429 to 432; `state.md` 538)
+- The aim as told (6.4, 6.3). Fouls, exit speed's curve and the bat's spread told wrong: I told where balls go and not which stay fair.
+- Told for a second try, not played: the map opened only above 80, 85, 90 or 95 mph (`rule.py`, `BY=hNN`; `out/tell3*.txt`, `tell4*.txt`): past 30 degrees 6.6 to 7.2, a worse fit on MLB's balls. Only the ten `open` numbers fitted (`o1`): 6.2, but fouls rise more.
+- `hardfair.py`, `out/hardlaunch.txt`: where the hard balls are too many (30 to 50 degrees). `out/middle-final.txt`: the bat's spread on 537's measure, 18.8.
