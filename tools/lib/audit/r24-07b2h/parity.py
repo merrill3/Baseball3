@@ -1,0 +1,5 @@
+# 7b2h: is the numba flight the game's own? node flies arm i's balls; compared here.   python3 parity.py
+import subprocess; from lib7h import *
+js='''const B3=require('/root/w/copy/tools/lib/load').loadCore();require('/root/w/copy/tools/lib/audit/r24arch/tweak.js')(B3);B3.data.fenceAt=()=>1e6;let s=9;const r=()=>(s=(s*16807)%2147483647)/2147483647;const o=[];for(let i=0;i<400;i++){const c={ev:80+30*r(),la:8+35*r(),pull:-50+100*r(),aa:-5+30*r(),spinZ:2*r()-1,cutZ:2*r()-1,dragZ:2*r()-1,airZ:2*r()-1,L:true};c.sp=c.pull;const f=B3.ball.flight(c).land;o.push([c.ev,c.la,c.pull,c.aa,c.spinZ,c.cutZ,c.dragZ,c.airZ,f.r,Math.atan2(f.x,f.y)*180/Math.PI,f.t]);}console.log(JSON.stringify(o))'''
+P=subprocess.run(['node','-e',js],capture_output=True,cwd='/root/w/copy',text=True,env=dict(os.environ,LEVERS=json.dumps(ARM))); P.stdout or sys.exit(P.stderr)
+a=np.array(json.loads(P.stdout)); o=fly(a[:,0],a[:,1],a[:,2],a[:,3],Q0,a[:,4:8].copy()); print('400 balls, worst difference: carry %.4f ft, direction %.5f deg, time %.4f s'%tuple(np.abs(o[:,[0,1,2]]-a[:,8:11]).max(0)))
