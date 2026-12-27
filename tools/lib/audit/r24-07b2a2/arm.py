@@ -1,0 +1,2 @@
+# 7b2a2: arm g with the fitted ground map (fit72.py's JSON) as arms/i.json.   python3 arm.py /root/w/fit.json arms/i.json
+import json,sys; g=json.load(open('../r24-07b2d/arms/g.json')); x=json.load(open(sys.argv[1]))['new']; s=g['SWING.steer']; assert x['field']==s['field']; s['ground']=[round(v,2) for v in x['ground']]; s['left'][0]=round(x['left'],2); json.dump(g,open(sys.argv[2],'w'),indent=1); print(s['ground'],s['left'])

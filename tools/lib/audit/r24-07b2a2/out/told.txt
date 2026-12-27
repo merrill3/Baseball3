@@ -1,0 +1,17 @@
+touched 1025817, not glanced 638393, fair 499301
+fouls of touched, told: g 53.17 i 53.16 | played 51.33
+launch -91 to 10: wrong place, six steps: g 3.21 i 6.86 | g against i 5.72
+launch 10 to 14: wrong place, six steps: g 3.95 i 4.73 | g against i 2.22
+launch 14 to 25: wrong place, six steps: g 2.05 i 2.14 | g against i 0.19
+launch 10 to 25: wrong place, six steps: g 1.90 i 2.32 | g against i 0.74
+launch 25 to 50: wrong place, six steps: g 1.90 i 1.90 | g against i 0.00
+launch 10 to 91: wrong place, six steps: g 2.94 i 3.05 | g against i 0.29
+exit speed of fair balls, wrong place: g 2.09 i 2.08
+hits of 100                  all, then launch from -91 -10 -3 0 2 4 6 8: g  26.3  11.5  20.7  34.0  37.6  39.0  43.9  51.8  59.9 | i less g  -0.3  +0.1  -0.4  -0.6  -0.7  -0.5  -0.6  -0.5  -0.5
+doubles, triples of 1,000    all, then launch from -91 -10 -3 0 2 4 6 8: g  14.7   1.1  10.3  21.6  24.2  25.4  27.9  35.0  51.7 | i less g  +0.9  -0.0  +0.7  +1.6  +1.6  +1.5  +2.3  +2.5  +2.2
+P has it, of 1,000           all, then launch from -91 -10 -3 0 2 4 6 8: g  89.5 165.1  51.8  31.5  27.9  26.4  27.1  24.6  23.7 | i less g  +5.4  +6.4  +7.2  +4.2  +3.3  +3.2  +3.2  +3.1  +1.6
+C has it, of 1,000           all, then launch from -91 -10 -3 0 2 4 6 8: g  15.8  34.8   2.0   1.8   1.9   2.3   2.1   1.6   2.3 | i less g  +0.1  +0.3  -0.0  -0.0  -0.0  -0.1  -0.0  -0.0  -0.1
+1B has it, of 1,000          all, then launch from -91 -10 -3 0 2 4 6 8: g 154.7 206.2 156.2 124.3 119.1 109.4  93.0  82.1  72.5 | i less g -11.3 -12.7 -14.3 -12.0 -11.4 -10.3  -8.5  -6.6  -3.4
+2B has it, of 1,000          all, then launch from -91 -10 -3 0 2 4 6 8: g 172.6 152.4 214.9 196.6 190.6 187.4 178.9 161.9 134.7 | i less g  +7.7  +6.8  +8.8 +10.7 +10.2  +9.6  +8.4  +6.2  +4.0
+3B has it, of 1,000          all, then launch from -91 -10 -3 0 2 4 6 8: g 187.1 256.7 184.1 140.0 132.1 126.0 114.0  97.4  84.5 | i less g  +3.0  +0.5  +4.9  +6.2  +5.6  +4.8  +4.2  +2.9  +2.0
+SS has it, of 1,000          all, then launch from -91 -10 -3 0 2 4 6 8: g 198.1 174.9 251.3 227.8 215.4 216.0 205.2 179.9 148.9 | i less g  -1.1  -0.8  -2.8  -2.2  -1.0  -1.2  +0.0  +0.7  +1.0

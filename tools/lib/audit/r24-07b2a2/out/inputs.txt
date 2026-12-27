@@ -1,0 +1,63 @@
+
+Right-handed, balls in front: mean, percentiles 5 20 50 80 95
+mid   MLB     31.81 |  -21.22    5.61   32.65   58.76   82.25
+mid   ours    27.33 |  -20.88    2.86   26.97   51.76   76.76
+ad    MLB      0.59 |  -26.57  -12.54    1.25   14.27   25.76
+ad    ours    -0.36 |  -25.41  -12.92   -0.41   12.29   24.91
+ins   MLB     -0.02 |   -0.98   -0.54   -0.03    0.51    0.96
+ins   ours    -0.07 |   -0.95   -0.54   -0.08    0.41    0.88
+u     MLB    -23.54 |  -66.22  -42.61  -20.09   -5.25    6.88
+u     ours   -19.63 |  -60.66  -35.22  -15.92   -3.06    6.34
+aa    MLB      8.75 |   -9.62    0.33    9.50   17.54   24.74
+aa    ours     6.54 |   -6.99   -0.20    6.62   13.37   19.74
+la    MLB    -15.16 |  -52.00  -31.00  -11.00    2.00    8.00
+la    ours   -13.38 |  -52.50  -27.60   -8.60    3.20    8.30
+ev    MLB     84.88 |   56.50   71.10   87.00   99.60  106.30
+ev    ours    84.89 |   51.60   70.50   88.30  100.40  107.10
+lost  MLB      0.20 |    0.01    0.07    0.18    0.32    0.45
+lost  ours     0.19 |    0.01    0.05    0.16    0.33    0.50
+sd    MLB     10.58 |    6.68    7.44    9.43   13.52   18.17
+sd    ours    10.37 |    6.08    7.09    8.92   13.05   19.84
+   0 to 80 mph: share MLB 0.360 ours 0.342 | middle MLB 40.6 ours 40.1 | bat 2.0 2.6 | inside -0.10 -0.11 | turn -35.1 -33.1
+   80 to 90 mph: share MLB 0.202 ours 0.196 | middle MLB 33.2 ours 26.5 | bat 1.2 -0.9 | inside 0.03 -0.04 | turn -23.5 -19.1
+   90 to 98 mph: share MLB 0.196 ours 0.197 | middle MLB 27.3 ours 21.1 | bat -0.2 -2.1 | inside 0.04 -0.04 | turn -17.5 -13.4
+   98 to 200 mph: share MLB 0.242 ours 0.266 | middle MLB 21.2 ours 16.2 | bat -1.4 -2.5 | inside 0.02 -0.05 | turn -11.2 -7.3
+
+Left-handed, balls in front: mean, percentiles 5 20 50 80 95
+mid   MLB     31.25 |  -22.96    4.55   32.00   58.74   82.61
+mid   ours    28.45 |  -20.32    3.66   28.22   53.10   78.27
+ad    MLB      0.40 |  -26.87  -12.52    1.05   13.95   25.56
+ad    ours     0.26 |  -24.94  -12.32    0.30   12.97   25.63
+ins   MLB     -0.03 |   -0.94   -0.52   -0.04    0.46    0.90
+ins   ours    -0.08 |   -0.97   -0.56   -0.09    0.39    0.86
+u     MLB    -23.27 |  -63.99  -42.24  -20.21   -5.08    7.30
+u     ours   -20.02 |  -61.37  -35.65  -16.26   -3.38    6.12
+aa    MLB      9.22 |  -10.07    0.44   10.13   18.41   25.63
+aa    ours     6.95 |   -6.48    0.25    7.03   13.69   20.05
+la    MLB    -14.37 |  -50.00  -29.00  -11.00    3.00    8.00
+la    ours   -13.40 |  -52.90  -27.70   -8.60    3.30    8.30
+ev    MLB     85.02 |   57.70   71.90   87.10   99.10  105.80
+ev    ours    84.58 |   51.30   70.30   88.00  100.10  106.70
+lost  MLB      0.19 |    0.01    0.06    0.17    0.31    0.44
+lost  ours     0.19 |    0.01    0.05    0.16    0.32    0.50
+sd    MLB     10.51 |    6.67    7.40    9.37   13.37   17.95
+sd    ours    10.37 |    6.07    7.07    8.92   13.08   19.88
+   0 to 80 mph: share MLB 0.352 ours 0.348 | middle MLB 40.3 ours 41.6 | bat 1.7 3.5 | inside -0.09 -0.13 | turn -35.1 -33.6
+   80 to 90 mph: share MLB 0.212 ours 0.195 | middle MLB 32.1 ours 27.3 | bat 0.9 -0.4 | inside 0.01 -0.06 | turn -23.1 -19.4
+   90 to 98 mph: share MLB 0.207 ours 0.200 | middle MLB 26.0 ours 21.9 | bat -0.6 -1.5 | inside 0.00 -0.05 | turn -16.9 -13.4
+   98 to 200 mph: share MLB 0.229 ours 0.256 | middle MLB 21.3 ours 16.6 | bat -1.1 -2.3 | inside -0.01 -0.05 | turn -11.0 -7.3
+
+our balls through the fitted map, with inputs put on MLB's own spread
+as they are                        right  4.4  5.3  7.5  6.1  6.3  3.2  4.9  7.7 | left  3.3  5.7  4.0  5.1  5.2  4.5  3.4  6.6 | off by more than 12: 2 R 0 L of 16
+      right seen    8   12   24   33   31   37   55   64   70   77   99  118  115  105  108   45
+            told    4   11   20   27   34   40   54   68   77   90  104  123  118  101   93   36
+            off    -3   -1   -4   -7   +4   +3   -1   +3   +8  +12   +6   +6   +3   -4  -15   -9
+      left  seen    5   12   18   25   36   38   51   54   65   82  107  116  112  119  102   55
+            told    5    9   16   23   32   38   46   61   73   84  101  119  124  118  104   46
+            off    -0   -3   -2   -2   -4   +0   -5   +6   +8   +3   -6   +3  +11   -1   +1   -9
+no lean, no scatter of the hitter's own right  4.3  5.5  7.3  6.5  6.5  3.1  5.0  7.9 | left  3.4  5.7  3.8  4.8  5.5  4.7  3.4  6.6 | off by more than 12: 2 R 0 L of 16
+bat                                right  3.0  5.6  5.7  4.4  4.1  2.5  3.5  5.0 | left  3.0  5.5  3.5  4.4  4.5  4.0  3.1  6.0 | off by more than 12: 0 R 0 L of 16
+inside                             right  4.2  5.5  7.2  5.9  5.9  3.0  4.7  7.3 | left  3.5  5.8  3.9  5.2  5.2  4.7  3.3  6.4 | off by more than 12: 1 R 1 L of 16
+turn                               right  3.4  5.5  5.6  4.9  4.7  3.5  4.3  6.3 | left  3.4  5.8  3.2  4.3  4.7  5.2  3.5  6.2 | off by more than 12: 0 R 1 L of 16
+bat, by speed                      right  3.0  5.4  5.0  3.9  4.0  2.8  3.6  4.9 | left  3.2  5.1  3.5  3.8  4.5  4.3  3.2  6.0 | off by more than 12: 0 R 1 L of 16
+bat and inside                     right  3.0  5.8  5.7  4.2  4.2  2.7  3.8  5.0 | left  3.0  5.7  3.6  4.3  4.1  4.3  3.6  5.5 | off by more than 12: 0 R 1 L of 16
