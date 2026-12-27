@@ -14,7 +14,7 @@ class Mk:
         x=s.d.copy(); x['s0']=s.s; a=b=t=0; 
         for Z in s.Z: o=fly(x,q,far=True,Z=Z); r=np.where(s.out,o.r5,o.r); r=np.nan_to_num(r,nan=100.); a=a+s.agg(1/(1+np.exp(-(r-s.x0)/4)))/s.R; b=b+s.agg(np.minimum(r,s.lo))/s.R; t=t+np.bincount(s.lb,np.nan_to_num(o.t5.values))/np.bincount(s.lb)/s.R
         s.nx=s.s+.8*np.nan_to_num(s.d.p.values-o.dir5.values); return a,b,t
-    def res(s,q,TW=.02):   # shares past the line, in standard errors (with a floor); the mean of what falls short of it (each ball counted no farther than 22 ft before the line), ft
+    def res(s,q,TW=float(os.environ.get("TW",.012))):   # shares past the line, in standard errors (with a floor); the mean of what falls short of it (each ball counted no farther than 22 ft before the line), ft
         a,b,t=s.sim(q); f=np.maximum(.012,np.sqrt(s.sh*(1-s.sh)/s.n)); return np.r_[((a-s.sh)/f)[s.use],((b-s.my)/np.sqrt(1.2**2+s.sdl**2/s.n))[s.ul],(t-s.t0)/TW,(bend(q)-6.82)/.15]
 def fit(n,free,fix,M,nf=5):
     q0=dict(Q0,**fix); mk=lambda x:dict(q0,**{k:q0[k]+(v-5)*SC[k] for k,v in zip(free,x)}); x=np.full(len(free),5.); M.s=M.d.s0.values.copy()

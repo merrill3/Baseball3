@@ -1,0 +1,11 @@
+direction, middle of ten degrees: opposite to pulled  -40.0  -30.0  -20.0  -10.0    0.0   10.0   20.0   30.0   40.0
+right-handers  feet, 92 mph at 30, MLB    318.8  324.3  333.2  341.9  346.8  349.6  348.3  344.4  334.9
+right-handers  feet, 92 mph at 30, ours   320.0  325.4  333.0  340.4  345.9  348.8  346.3  338.6  330.0
+right-handers  homers of 100 hard flies, MLB   42.6   30.9   25.2   18.9   19.3   37.2   64.2   78.5   78.8
+                                        ours   45.3   30.7   23.0   20.5   23.1   44.7   64.8   77.6   78.6
+                       one standard error        2.4    1.5    1.1    0.9    0.8    1.0    1.0    0.8    1.0 balls [425, 968, 1562, 2088, 2417, 2542, 2371, 2408, 1819]
+left-handers   feet, 92 mph at 30, MLB    319.2  325.7  334.2  342.3  348.0  349.3  347.8  343.0  334.6
+left-handers   feet, 92 mph at 30, ours   319.5  325.9  333.3  340.5  346.0  348.8  346.1  338.3  329.8
+left-handers   homers of 100 hard flies, MLB   33.1   29.2   25.5   17.9   21.9   33.6   60.2   74.4   79.1
+                                        ours   40.8   30.1   23.8   21.1   24.7   42.0   63.0   75.5   80.0
+                       one standard error        2.8    1.7    1.3    0.9    0.9    1.1    1.1    0.9    1.0 balls [287, 698, 1202, 1741, 1979, 1997, 2167, 2167, 1752]

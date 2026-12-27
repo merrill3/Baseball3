@@ -1,0 +1,9 @@
+MLB 24-25 of 100 flies at 20 to 40, past 30 the other way, by speed 86 92 95 98 101 104 107:  18.9  17.5  13.8   8.8   4.6   2.1   0.5 | 98 up 4.8
+ours of 100 flies at 20 to 40, past 30 the other way, by speed 86 92 95 98 101 104 107:  19.3  18.4  16.5  12.7   8.9   5.7   2.9 | 98 up 8.6
+ours, 98 up at 20 to 40, past 30 the other way and fair: played 8.6; told by the rule 9.0 = the bell 8.8 + stray balls 0.2 (stray balls are 1.6 % of them all)
+the flight's turn: past 30 where the rule meant them 7.5, where they were fielded 8.6; fielded less meant by where meant (-45 -30 -15 0 15 30)  -1.6  -1.6  -1.1  -0.2   0.8   1.1
+hard flies by where they went, opposite to pulled
+   MLB        loss of speed [0.067 0.063 0.056 0.051 0.049 0.044] bat-ball angle  23.0  20.5  18.5  16.4  13.9  10.7 attack direction -13.4  -7.7  -2.2   2.9   8.0  13.4
+   ours       loss of speed [0.068 0.063 0.056 0.052 0.046 0.039] bat-ball angle  23.2  21.1  19.3  17.5  15.4  12.8 attack direction -12.1  -6.8  -1.5   3.6   8.9  15.4
+MLB   spread of direction round what the bat says, and % more than 30 off the other way, by speed: 10.1 0.3 | 9.8 0.2 | 9.5 0.2 | 9.3 0.2 | 9.1 0.3 | 9.0 0.2 | 8.8 0.2
+ours  spread of direction round what the bat says, and % more than 30 off the other way, by speed: 11.8 0.8 | 11.3 0.8 | 11.2 0.6 | 11.0 0.6 | 10.7 0.6 | 10.4 0.7 | 9.8 0.6
