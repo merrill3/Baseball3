@@ -1,0 +1,18 @@
+MLB as read: x mean 0.42 sd 1.38 | glanced 32.6 | past a line of the kept 0.248 | line 0.73
+ours: x mean 0.48 sd 1.26 | glanced 27.5 | past a line of the kept 0.211
+x from    -2.70 -2.25 -1.80 -1.35 -0.90 -0.45  0.00  0.45  0.90  1.35  1.80  2.25
+MLB, %     3.06  4.14  5.92  6.78  8.05  9.18 11.01 10.65 10.81 10.57 10.85  8.98
+ours, %    1.90  2.89  4.30  6.39  8.65 10.38 11.98 12.54 12.83 11.15  9.48  7.51
+kept MLB   0.13  0.49  0.70  0.89  0.98  1.00  1.00  0.97  0.80  0.50  0.23  0.00
+kept ours  0.14  0.48  0.70  0.89  0.98  1.00  1.00  0.97  0.81  0.54  0.28  0.00
+inside MLB   0.45  0.44  0.47  0.57  0.72  0.82  0.87  0.88  0.80  0.71  0.69  0.63
+inside ours  0.44  0.45  0.51  0.62  0.77  0.85  0.87  0.88  0.82  0.74  0.72  0.61
+FF MLB mean +1.15 sd 1.11, within a swing 0.98 | ours +1.17 1.01 | climb MLB 5.4 sd 9.1 ours 5.3 sd 8.4 | bat speed 70.5 70.4 | height 2.78 2.76
+SI MLB mean +0.35 sd 1.31, within a swing 1.11 | ours +0.30 1.20 | climb MLB 4.7 sd 9.5 ours 6.0 sd 8.4 | bat speed 71.3 70.9 | height 2.44 2.45
+FC MLB mean +0.29 sd 1.34, within a swing 1.11 | ours +0.43 1.19 | climb MLB 9.2 sd 9.8 ours 8.9 sd 7.8 | bat speed 71.7 71.8 | height 2.50 2.51
+SL MLB mean +0.02 sd 1.35, within a swing 1.12 | ours +0.14 1.21 | climb MLB 11.3 sd 9.2 ours 9.0 sd 7.4 | bat speed 71.4 70.9 | height 2.19 2.22
+ST MLB mean +0.15 sd 1.34, within a swing 1.12 | ours +0.34 1.21 | climb MLB 12.1 sd 9.2 ours 9.8 sd 7.4 | bat speed 70.8 70.6 | height 2.23 2.20
+CU MLB mean -0.43 sd 1.33, within a swing 1.10 | ours -0.37 1.21 | climb MLB 12.6 sd 9.2 ours 10.6 sd 7.2 | bat speed 70.9 70.9 | height 2.02 2.01
+CH MLB mean -0.22 sd 1.33, within a swing 1.12 | ours -0.13 1.17 | climb MLB 13.0 sd 9.0 ours 8.2 sd 7.5 | bat speed 71.5 70.3 | height 2.05 2.07
+FS MLB mean -0.35 sd 1.32, within a swing 1.11 | ours -0.25 1.21 | climb MLB 12.3 sd 9.1 ours 9.2 sd 7.6 | bat speed 71.3 70.4 | height 2.05 2.05
+ad: MLB -0.7 sd 15.2, ours -0.9 sd 15.3

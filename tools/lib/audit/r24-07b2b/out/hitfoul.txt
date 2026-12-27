@@ -1,0 +1,4 @@
+MLB  849 hitters: fouls a ball touched true sd 3.50, with two strikes 3.45; tie to misses 0.60
+now  2325 hitters: fouls a ball touched true sd 2.06, with two strikes 2.04; tie to misses 0.55
+c    2338 hitters: fouls a ball touched true sd 2.19, with two strikes 2.13; tie to misses 0.36
+e    2344 hitters: fouls a ball touched true sd 1.80, with two strikes 1.74; tie to misses 0.42

@@ -1,0 +1,9 @@
+# 7b2b, part 1: the rule, one part after another. Fitted on 2024-25, read on 2026.   python3 ladder.py N ORDER..
+from paper import *
+import paper; paper.ROLL=float(os.environ.get('ROLL',1)); paper.RSD=float(os.environ.get('RSD',15)); paper.RAW=int(os.environ.get('RAW',1)); paper.ONE=any('one' in a.split('+') for a in sys.argv); t0=time.time(); n=int(sys.argv[1]); it=int(os.environ.get('IT',400)); qa,sa=load([2024,2025],n); qb,sb=load([2026],n,2); A,B=prep(sa),prep(sb); MA,MB=ref(qa),ref(qb); show(MA[0],MA[1]*(1+MA[2]/MA[1].sum()),MB,'MLB 2024-25 (floor)'); print('no angle %.1f; %d swings; %.0fs'%(MB[2],len(sa),time.time()-t0)); on=['none','mid','spread']; p=dict(P0); O={}
+for s in [None]+sys.argv[2:]:
+    if s: on+=s.split('+')
+    if s and 'tails' in s: p.update(w=-2.,wk=.3)
+    p=fit(A,on,p,it=it if s else 200) if s or not os.environ.get('SKIP') else p; a,b=map(np.asarray,slices(p,B)); show(a,b,MB,'  swings only: '+(s or 'today'))
+    p=p if not s and os.environ.get('SKIP') else polish(A,[o for o in on if o in os.environ.get('POL','none mid spread one cuts tails shape freecut early types climb height most pitch bat line high deep tailby').split()],p,MA); a,b=map(np.asarray,slices(p,B)); show(a,b,MB,'+ %s (%.4f)'%(s or 'today, middles free',float(nll(p,B)))); O[s or 'today']=p
+print({k:round(v,3) for k,v in p.items() if v!=P0[k]}); print('      '+' '.join('%5d'%(x+.5) for x in E[:-1])); xb=three(p,B); print('model: read slices wrong by %.1f, no angle %.1f (MLB %.1f)'%(np.abs(np.asarray(xb[0])-MB[0]).sum()+np.abs(np.asarray(xb[1])-MB[1]).sum(),float(xb[2]),MB[2])); print('foul read',f_(np.asarray(xb[1]))); print('fair M',f_(MB[0])); print('fair r',f_(a)); print('foul M',f_(MB[1]),'+ %.1f'%MB[2]); print('foul r',f_(b)); json.dump(O,open('/root/w/ladder-%s%s.json'%(os.environ.get('TAG',''),'_'.join(sys.argv[2:]))+'','w')); print('%.0fs'%(time.time()-t0))

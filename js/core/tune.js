@@ -843,6 +843,9 @@
       // Of the balls met x inches off, the share that stays in front: 1 / (1 + |(x - keep[0]) / keep[1]|^keep[2]); the rest are fouls back
       // or away (511).
       keep: [-0.0317, 1.4315, 3.908],
+      // 7b2b's levers, off (state.md 535). keep may hold two more, a cut of its own for topped balls. broad: [x the bell's spread, inches farther
+      // under]; graze: how a glanced ball's launch and speed are read off the tilted bat, degrees its roll varies.
+      broad: null, graze: null,
       // Contact draws in the edge (4b24, 520): past `from` inches off center the way to the rim is squeezed by (the hitter's own Contact
       // spread / `mid` x the 50s')^pow, so what a better contact hitter saves goes in play and not foul; the middle is left alone.
       draw: { from: 1.0, pow: 1.9, mid: 1.055 },
