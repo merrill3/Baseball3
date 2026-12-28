@@ -13,4 +13,5 @@ r("  function flight(c, park) {","""  function batSpin(W, ev, la, aa) {
 r("d = Math.sign(slip) * Math.min(","d = (slip < 0 && B.way && B.way.push !== undefined ? B.way.push : 1) * Math.sign(slip) * Math.min(")
 s=s.replace("B3.ball = {","B3.batSpin84 = batSpin; B3.ball = {",1)
 r("loss += Q.circle[1];","loss += Q.circle[1];\n    if (B.way && B.way.dent && Q.circle && far < Q.circle[0]) loss = Math.max(loss, B.way.dent);")
+r('rim, r, bounceOf(B, x, y))','rim, r, first && B.way && B.way.rise && c.la < B.way.rise[0] ? B.way.rise[1] : bounceOf(B, x, y))')
 open(p,'w').write(s)
