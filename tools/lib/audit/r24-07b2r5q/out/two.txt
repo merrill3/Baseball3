@@ -1,0 +1,62 @@
+ground u2
+  MLB 24-25 [2793] tries 32.6 outs 2.1 (0.5); nothing: 0.7 points under
+     ask   sooner +0.000 (0.000) asks -0.016 (0.021) | 0.2 under | tries 32.6 outs 2.3
+     start sooner +0.022 (0.023) asks +0.000 (0.000) | 0.0 under | tries 32.9 outs 2.1
+     both  sooner +0.029 (0.034) asks +0.007 (0.041) | 0.0 under | tries 32.9 outs 2.0
+  24-25, game's batter [2793] tries 32.6 outs 2.1 (0.5); nothing: 0.5 points under
+     ask   sooner +0.000 (0.000) asks -0.013 (0.022) | 0.2 under | tries 32.7 outs 2.3
+     start sooner +0.020 (0.019) asks +0.000 (0.000) | 0.0 under | tries 33.0 outs 2.0
+     both  sooner +0.029 (0.029) asks +0.007 (0.036) | 0.0 under | tries 33.1 outs 2.0
+  MLB 2026 [1415] tries 32.4 outs 2.4 (0.7); nothing: 0.2 points under
+     ask   sooner +0.000 (0.000) asks +0.000 (0.031) | 0.2 under | tries 32.6 outs 2.1
+     start sooner +0.000 (0.038) asks +0.000 (0.000) | 0.2 under | tries 32.6 outs 2.1
+     both  sooner -0.022 (0.067) asks -0.019 (0.063) | 0.0 under | tries 32.5 outs 2.4
+  ours A [10497] tries 36.0 outs 2.1 (0.2); nothing: 12.2 points under
+     ask   sooner +0.000 (0.000) asks -0.044 (0.007) | 2.3 under | tries 35.6 outs 2.5
+     start sooner +0.055 (0.009) asks +0.000 (0.000) | 0.1 under | tries 36.0 outs 1.9
+     both  sooner +0.050 (0.032) asks -0.006 (0.025) | 0.0 under | tries 36.1 outs 1.9
+  ours B [10657] tries 35.5 outs 2.0 (0.2); nothing: 8.9 points under
+     ask   sooner +0.000 (0.000) asks -0.031 (0.009) | 2.7 under | tries 35.0 outs 2.3
+     start sooner +0.045 (0.010) asks +0.000 (0.000) | -0.0 under | tries 35.5 outs 1.9
+     both  sooner +0.043 (0.018) asks -0.001 (0.017) | 0.0 under | tries 35.5 outs 1.9
+  SIZE MLB 24-25              both : sooner -0.017 (0.039), asks +0.010 (0.043)
+  SIZE MLB 24-25              ask  : sooner +0.000 (0.000), asks +0.022 (0.022)
+  SIZE MLB 24-25              start: sooner -0.028 (0.024), asks +0.000 (0.000)
+  SIZE 24-25, game's batter   both : sooner -0.017 (0.034), asks +0.010 (0.039)
+  SIZE 24-25, game's batter   ask  : sooner +0.000 (0.000), asks +0.025 (0.023)
+  SIZE 24-25, game's batter   start: sooner -0.030 (0.020), asks +0.000 (0.000)
+  SIZE MLB 2026               both : sooner -0.069 (0.069), asks -0.015 (0.065)
+  SIZE MLB 2026               ask  : sooner +0.000 (0.000), asks +0.038 (0.032)
+  SIZE MLB 2026               start: sooner -0.050 (0.039), asks +0.000 (0.000)
+  2026 with 24-25's both: 0.7 points under its own best; tries 33.4 outs 2.0
+two out
+  MLB 24-25 [3144] tries 39.3 outs 1.1 (0.3); nothing: 19.8 points under
+     ask   sooner +0.000 (0.000) asks +0.044 (0.013) | 16.9 under | tries 37.8 outs 3.3
+     start sooner +0.010 (0.021) asks +0.000 (0.000) | 19.2 under | tries 39.8 outs 3.9
+     both  sooner +0.222 (0.032) asks +0.216 (0.030) | 0.0 under | tries 39.6 outs 1.0
+  24-25, game's batter [3144] tries 39.3 outs 1.1 (0.3); nothing: 20.2 points under
+     ask   sooner +0.000 (0.000) asks +0.044 (0.013) | 17.4 under | tries 37.9 outs 3.3
+     start sooner +0.030 (0.020) asks +0.000 (0.000) | 19.3 under | tries 40.7 outs 3.9
+     both  sooner +0.227 (0.040) asks +0.218 (0.036) | 0.0 under | tries 39.9 outs 1.0
+  MLB 2026 [1561] tries 40.9 outs 1.3 (0.4); nothing: 9.8 points under
+     ask   sooner +0.000 (0.000) asks +0.013 (0.027) | 9.7 under | tries 39.4 outs 3.7
+     start sooner +0.050 (0.025) asks +0.000 (0.000) | 7.3 under | tries 41.8 outs 3.7
+     both  sooner +0.209 (0.045) asks +0.175 (0.052) | 0.0 under | tries 41.2 outs 1.3
+  ours A [12496] tries 41.9 outs 3.5 (0.3); nothing: 7.0 points under
+     ask   sooner +0.000 (0.000) asks -0.017 (0.011) | 5.0 under | tries 41.0 outs 4.1
+     start sooner +0.030 (0.013) asks +0.000 (0.000) | 1.0 under | tries 41.5 outs 3.8
+     both  sooner +0.051 (0.021) asks +0.017 (0.019) | 0.0 under | tries 41.6 outs 3.4
+  ours B [12507] tries 42.5 outs 3.0 (0.2); nothing: 14.0 points under
+     ask   sooner +0.000 (0.000) asks -0.016 (0.007) | 12.5 under | tries 41.4 outs 4.0
+     start sooner +0.050 (0.009) asks +0.000 (0.000) | 3.3 under | tries 42.7 outs 3.6
+     both  sooner +0.074 (0.014) asks +0.036 (0.013) | 0.0 under | tries 42.2 outs 3.0
+  SIZE MLB 24-25              both : sooner +0.159 (0.035), asks +0.190 (0.032)
+  SIZE MLB 24-25              ask  : sooner +0.000 (0.000), asks +0.060 (0.015)
+  SIZE MLB 24-25              start: sooner -0.030 (0.022), asks +0.000 (0.000)
+  SIZE 24-25, game's batter   both : sooner +0.165 (0.042), asks +0.191 (0.038)
+  SIZE 24-25, game's batter   ask  : sooner +0.000 (0.000), asks +0.060 (0.014)
+  SIZE 24-25, game's batter   start: sooner -0.010 (0.022), asks +0.000 (0.000)
+  SIZE MLB 2026               both : sooner +0.147 (0.047), asks +0.148 (0.053)
+  SIZE MLB 2026               ask  : sooner +0.000 (0.000), asks +0.029 (0.028)
+  SIZE MLB 2026               start: sooner +0.010 (0.027), asks +0.000 (0.000)
+  2026 with 24-25's both: 1.2 points under its own best; tries 40.1 outs 1.0

@@ -19,3 +19,23 @@ Ground: zero -.04, -.03; change +.088, +.072. Two out: -.02, -.02; +.070, +.095.
 - MLB's plays 2024-25, on the ground under two out and with two out: start and ask both free, tries and outs together; batter's rule: MLB's own over all balls (.144, .437); shown with the game's too. **Size = MLB less ours (the mean of our two sets of eight).** A size within its own error of zero is left out and the other is fitted alone. Tried on 2026: points under its own best.
 - Words: on the ground `late` (starts later, if so) and `tight`; two out `quick` (starts sooner) and `tight2`. With two out the start is his read (.2 s): `quick` can't be more than that; if it wants more, it is capped at .15 and said.
 **Told:** ground: start .03 to .10 later or nothing, ask 0 to +.08. Two out: sooner .08 to .18, asks +.12 to +.25.
+
+## Part 3, got, and the arm: told before it was played
+- **On the ground, under two out: nothing.** Start -.017 (.039), ask +.010 (.043): both inside their errors, so both left out by the rule. *On MLB's own balls the game's rule gives 32.9 tries of 100 (MLB 32.6): so ours going 36 is the balls and the men, not his choice.* `tight` there was the old reader's fault.
+- **Two out: both.** Sooner +.159 (.035), asks +.190 (.032); 2026 +.147, +.148; the ask alone is 17 points worse, the start alone 19 (2026: 10, 7). With 2024-25's sizes 2026 is 1.2 points off its best.
+- The cap: `quick` .15 (his read is .2), and .01 less start goes with .01 less ask: `tight` **.18, with two out only**.
+- **The arm, `hb15`** = `hb10` + `jump` .16 + `quick` .15 + `tight` .18. Only the runner on first; `quick` and `jump` on any hit an outfielder or infielder picks up (doubles too); infield grounders fielded for outs keep his read.
+
+**Told, eight seasons, 591 to 598** (outs by kind now all gated at two errors, since the reader passed for all three):
+| | MLB | told |
+|---|---|---|
+| B2 in the air; on the ground | 26.8; 32.5 | 27 to 28; **35 to 36.5** (room in errors 2 to 4) |
+| outs: in the air under two out | 3.0 (.5) | 1.7 to 2.3: **within two errors 1 in 2** |
+| on the ground under two out | 2.2 (.4) | 1.9 to 2.4: within |
+| two out | 1.2 (.2) | .9 to 1.6: within, 4 in 5 |
+| two out, tries | 42.2 | 41 to 44 |
+| B5 to third; B4 to third | 2.0; 33.8 | 1.4 to 1.9; 34.5 to 36 |
+| B6; first to home, tries | 7.1; 42.9 | 6.8 to 8; 45 to 48 |
+| every gate passes; with two errors of room | | 9 in 10; 7 in 10 |
+| 618b's table by men on base | | as `hb13`'s |
+| runs less `hb10` | | -.02 to +.06 |
