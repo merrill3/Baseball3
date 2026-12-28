@@ -1,0 +1,31 @@
+A. Backspin, rpm (10 25 50 75 90), 90 mph up; Nathan's line for a tracked fly, level part: 120 a degree less 763 (as this repository holds it, 517 to 521)
+  10: n  11441 | rolls   -715   -106    588   1316   1949 | lab grip   -802    333   1632   2923   4011 | his line   677
+  15: n  11574 | rolls     85    688   1340   2023   2564 | lab grip    420   1590   2869   4062   5037 | his line  1277
+  20: n  11409 | rolls    855   1424   2056   2668   3221 | lab grip   1710   2807   3995   5126   6042 | his line  1877
+  25: n  10443 | rolls   1533   2089   2684   3269   3773 | lab grip   2778   3901   5025   6101   6980 | his line  2477
+  30: n   8496 | rolls   2233   2756   3349   3905   4400 | lab grip   3852   4927   6051   7106   7986 | his line  3077
+  35: n   6284 | rolls   2898   3424   3981   4544   5030 | lab grip   4890   5955   7096   8124   9007 | his line  3677
+  40: n  13889 | rolls   3747   4345   5010   5618   6139 | lab grip   6193   7460   8803   9946  10844 | his line  4517
+  50: n   9111 | rolls   5212   5772   6350   6871   7331 | lab grip   8691   9850  11025  11933  12707 | his line  5717
+
+B. Chops under -45 (6344 balls), the middle, rolls: 8016; moved by
+   bat 5 mph slower              -353
+   exit 5 mph slower             -237
+   launch 5 degrees flatter      -568
+   bat climbs 5 degrees less     -554
+   pitch without spin              -1
+   half the grip (1/7)          -4150
+
+C. Friction that would hold the middle of the topspin at "stop at -30"'s middle
+   -90 to -60: 3753 rpm needs friction 0.081
+   -60 to -45: 3916 rpm needs friction 0.071
+   -45 to -30: 4407 rpm needs friction 0.076
+
+D. Exit speed and launch by themselves: the same rule at one bat (71 mph), one pitch (83 mph, falling 7, its middle spin) against each ball's own: middle, sd of the difference
+   middle pitch spin 1374 rpm, fall 6.5, speed 82.9, bat 71.3
+   -90 to -60: +222, 535
+   -60 to -45: +70, 403
+   -45 to -30: +14, 310
+   -30 to -15: -1, 219
+   -15 to -5: -1, 163
+   -5 to 5: +6, 131
