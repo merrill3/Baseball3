@@ -1,0 +1,9 @@
+b2   g2   level 0.00  | low: 16 > 15, ours too soon by +0.10 (0.03) s, 11894 | 14 up: 37 > 35, ours too soon by +0.14 (0.03) s, 9010
+b2   fin  level 0.00  | low: 16 > 12, ours too soon by +0.33 (0.02) s, 11893 | 14 up: 37 > 32, ours too soon by +0.27 (0.03) s, 9010
+b2   fin  level 0.24  | low: 16 > 15, ours too soon by +0.09 (0.02) s, 11893 | 14 up: 37 > 37, ours too soon by +0.03 (0.03) s, 9010
+s13  g2   level 0.00  | low: 35 > 67, ours too soon by -0.65 (0.02) s, 5247 | 14 up: 35 > 77, ours too soon by -0.96 (0.02) s, 2616
+s13  fin  level 0.00  | low: 35 > 67, ours too soon by -0.59 (0.01) s, 5247 | 14 up: 35 > 79, ours too soon by -0.89 (0.02) s, 2616
+s13  fin  level 0.24  | low: 35 > 79, ours too soon by -0.83 (0.01) s, 5247 | 14 up: 35 > 88, ours too soon by -1.13 (0.02) s, 2616
+s2h  g2   level 0.00  | low: 75 > 86, ours too soon by -0.41 (0.02) s, 4393 | 14 up: 69 > 89, ours too soon by -0.87 (0.03) s, 2258
+s2h  fin  level 0.00  | low: 75 > 86, ours too soon by -0.46 (0.02) s, 4393 | 14 up: 69 > 89, ours too soon by -0.89 (0.03) s, 2258
+s2h  fin  level 0.24  | low: 75 > 90, ours too soon by -0.70 (0.02) s, 4393 | 14 up: 69 > 92, ours too soon by -1.13 (0.03) s, 2258
