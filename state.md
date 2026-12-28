@@ -27988,6 +27988,21 @@ Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all chec
 **For the sheet, if the ruling lets it go:** the arm is `a8` and its checksum `0798a1eb`; the gates "less `g4`" are read less `g8`; this table replaces 589's. **I'd add one read to the verdict:** A7's singles apart by a runner on third or not. *Suggested, not decided.*
 **Checks:** nothing in `js/`; `test.js` and the boot check not run. **Next:** the architect's ruling.
 
+### 597, added after 597a: eight pairs (seeds 104 to 111). **The singles row has 2.5 errors of room: +.017 (.017) against .06. No gated row read here sits within its error** (Dec 28, 2026)
+- Four more scratch seasons of `a8` and of `g8` (108 to 111), read with the first four; the A7 rows and right field only, as ruled (`eight.py`, `out/eight.txt`). Seeds 555 to 560 unplayed; no arm changed.
+
+| | MLB | eight pairs (error, the larger of seasons' and counting's) | gate | room, in errors |
+|---|---|---|---|---|
+| **A7 singles, `a8` less `g8`** | 0 | **+.017 (.017)** | .06 | **2.5** |
+| A7 doubles | 0 | -.007 (.009) | .03 | 2.7 |
+| A7 triples | 0 | -.000 (.002) | .012 | 5.4 |
+| A7 double plays | 0 | -.003 (.005) | .03 | 5.0 |
+| **A2 right field, tries home** | 77.4 | **74.7 (1.0)** | 6 | **3.5** |
+
+- Singles by season: +.022 +.044 +.019 +.112 | -.007 -.027 +.017 -.044. **The new four alone: -.015.** *Beside the gate, never in its place: singles with a runner on third -.001 (.004).*
+- **The architect's told (597a):** eight pairs +.00 to +.04: right. Room over one error: right. *I told nothing new; I had called it luck in 597, and the four new seasons agree.*
+- **By 597a's own words the build can now be dispatched; the architect says when.**
+
 ### 597a. The architect's ruling on 597: accepted; **the clock's told table holds with the working bat under it: every gate passes, tag-ups hardly move.** One gated row (singles a team-game, the clock on less off: +.049, error .022, gate .06) sits within its own error, so **the build waits as the rule says,** and the doubt is settled by more seasons, not by reading the gate another way (Dec 28, 2026)
 - **Ruling: accepted, merged (paper; nothing in `js/`).** *Checked by me:* the arms. `g8.json` is g4 with exactly the 20 words m9 changed from r1, each at m9's value; `a8.json` is a7 with the same 20; a8 differs from g8 only in `BALL.clock`; `g8` plays 1,000 games with no rule broken (checksum `eb4c1a9b`).
 - 🚩 **A trap the session caught: m9's own file sits on r1, whose `BALL.after` for the pitcher is 5; g4's, refitted on the new ground, is 1.** "g4 with m9 on" laid whole over g4 would have put the old ball back for the pitcher. **From now the working base has one file: `tools/lib/audit/r24-07b2r5i/arms/g8.json` (g4's ball, the working bat). Nobody composes it again.** *My briefs for 7b2f6i and 7b2r5i said "g4 with m9.json on"; that wording was loose and mine. The bat's own read (595) was on r1's ball, as its base is; its gates are the bat's and stand.*
@@ -27996,3 +28011,11 @@ Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all chec
 - **So: four more scratch seasons, seeds 108 to 111, `a8` and `g8`, read with 104 to 107 as eight pairs: the A7 rows and right field only.** Told by me now: eight pairs' singles +.00 to +.04 (7 in 10), room over one error (8 in 10). If so, the build is dispatched. If the row still sits within its error, it comes back to me.
 - **What moved with the bat, and why (measured):** 4 of 100 more tag-up chances, a foot shallower, more to center; tries home -.8 (.7), of which the flies give -.3. *The session's own told numbers missed on center and on one out (it told deeper flies); scored in 597.*
 - **Checks after the merge:** nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
+### 597b. The architect: the singles row has room on eight pairs (+.017, error .017, gate .06: 2.5 errors; the four new seasons alone -.015). **The clock's second try is dispatched: step 7b2r5j, the builder; verdict on seeds 555 to 560, read by the runner session** (Dec 28, 2026)
+- **Told (597a) and got:** eight pairs' singles +.00 to +.04: right (+.017). Room over one error: right (2.5). Right field 74.7 (1.0) against 77.4: 3.5 errors of room. **No gated row sits within its error.**
+- **Plan review (charter 5.10), short, the sheet having been reviewed in 589a:** the sheet is `tools/lib/audit/r24-07b2r5h/sheet.md`; with it, 589a's additions (`tagupOdds` isn't a true chance once `luck` is on: comment and `ARCHITECTURE.md`), 592a's practices (a proof through the game's own path; a new word never falls back silently: an arm without the four words must be part A to the byte, and one with them must draw in a played game), and 597's base: **the arm is `tools/lib/audit/r24-07b2r5i/arms/a8.json` (`0798a1eb`), the rows "less g4" are read less `g8.json` (`eb4c1a9b`), the told table is 597's with its eight-pair part.** The builder holds no MLB files, so the read is the runner session's on the builder's branch, its replays checked by hashes, as the bat's was.
+- **The second try (charter 5.11 R2):** the gates are the first try's, A1 to A7 as 589 wrote them; six fresh seeds, 555 to 560, played once, by the runner session, after the builder's proofs are shown. If it fails: door A, B or C by the rule; a third try on fresh seeds would be the last.
+- **Told by me before the verdict (six seasons):** every gate passes (7 in 10). Home, none out 76.5 to 79.5; one out 81.5 to 83.5; right field 73 to 76.5; center 87 to 89.5; outs of tries 1.6 to 2.8; third, none out 37.5 to 40.5; singles' row within .04; the outs as one line by luck over .05 (7 in 10). **Named faults that stay: speed (slow to fast about 76, 81, 87), across about 65, third with one out about 34 (MLB 26.6).**
+- **Faults that could cancel, watched in the read:** `home` (.53 more on the throw) against `plate` (.25 more asked) in tries; `clean` (seen) against `luck` (unseen) in where the outs come; center a little high against right a little low in the mean.
+- **One engine build runs (this); two papers beside it (7b2g2, 7b2f6i), both begun before it, neither of which plays the engine being built.** *Claude's default: the rule's seat for a measuring session is for one that plays the engine under change; a paper on MLB's files or on a fixed arm doesn't take it. Flagged to the owner.*
