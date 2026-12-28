@@ -1,0 +1,6 @@
+(2024, 2025) launch from -30 | h1 and h2 in hundredths of a second a foot; k: how much of a batter's own speed counts; never: of 100 balls, not made whatever the time
+                 h0 2B          h0 3B          h0 SS  h1 a foot run h2 a foot away        h3 chop       k batter          slope          never      n
+MLB             -0.916         -0.334         -0.487          3.207          2.815          0.000          1.426          0.350          5.232   20870
+      +-          0.056          0.055          0.072          0.270          0.142          0.000          0.183          0.000          0.162
+g4-3             0.037          0.520          0.060          2.198          1.763          0.000          0.003          0.350          2.906   84457
+      +-          0.048          0.037          0.033          0.149          0.061          0.000          0.051          0.000          0.071
