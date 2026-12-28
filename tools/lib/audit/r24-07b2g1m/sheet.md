@@ -3,16 +3,16 @@
 Owner's choice (581b, Dec 28, 2026): build m9 as the working bat. It goes behind a lever, off by default, and is recorded as **not passed, far better, with named misses**. This sheet stands alone. Report: `state.md` 586. *Everything here was run on a scratch copy outside the repository. `js/` is untouched.*
 
 > 🚩 **Corrected Dec 28, 2026, after the build began. `m9.patch` has a fault, found by the builder:** `inputs` in `tune.js` keeps only the names listed in the placeholder `PIT`, and `usual` isn't one. So no pitcher carried `pit.usual` into a game, and every gap was measured from `pit.velo`. I checked my own season: 0 of 613 pitchers had it.
-> - **Use the builder's branch (`claude/r24-07b2g1n`), not this patch.** With the mend, m9's checksum should be `02534c8c`, not `a2292052` (the builder's number, not rerun by me).
-> - **Part 5's told numbers for m9 are for the faulty build.** They are to be written again from the mended one, before seeds 567 to 572 are read.
-> - **Proof 3 couldn't see it,** because `proof.js` sets `usual` by hand. The bench numbers in part 4 don't use the patch and stand.
+> - **Use the builder's branch (`claude/r24-07b2g1n`), not this patch.** With the mend, m9's checksum should be `02534c8c`, not `a2292052` (rerun by me).
+> - **Part 5's told numbers were written again from the mended build,** before seeds 567 to 572 were read.
+> - **Proof 3 couldn't see it,** because `proof.js` set `usual` by hand. It now goes through the game's own `inputs`, stops if `usual` is lost, and passes on the mended build. The bench numbers in part 4 don't use the patch and stand.
 
 **Read first**
 1. **The code is written and proven: `m9.patch` in this folder.** Apply it, add the tests in part 3, run the read in part 5.
    - On 200,000 of MLB's pitches it gives the bench's m9 swing by swing: 99.99 of 100 end the same way (`out/proof.txt`).
    - With the lever off, `gametest.js 1000 7` prints `7aa3cff8`.
-2. 🚩 **In our own seasons m9 fails about 11 of the 60 pair gates, not the bench's 2 to 5.** Today's bat (r1) fails 30 on the same seeds. The bench swings at MLB's pitches and the game at ours. The code is the same, so the difference is our pitches.
-3. 🚩 **Homers rise from 1.20 to 1.32 a team-game** (510c's check: 1.10 to 1.19), and runs by about .09. Part 4 says why.
+2. 🚩 **In our own seasons m9 fails about 10 of the 60 pair gates, not the bench's 2 to 5.** Today's bat (r1) fails 30 on the same seeds. The bench swings at MLB's pitches and the game at ours. The code is the same, so the difference is our pitches.
+3. 🚩 **Homers rise from 1.20 to 1.31 a team-game** (510c's check: 1.10 to 1.19), and runs by about .09. Part 4 says why.
 4. **One number isn't the bench's, by an earlier ruling** (notes after 564 and 568a): the left-hander number is .13, our own league's, not MLB's 1.44.
 
 ## 1. What changes, rule by rule
@@ -95,7 +95,7 @@ r1 has no `SWING.bat`; its direction comes from `SWING.steer` alone. 546 built t
 
 ## 3. Proofs to show
 1. **Lever off:** `node tools/gametest.js 1000 7` prints `7aa3cff8`.
-2. **Lever on, the game's rules:** `node tools/lib/audit/r24-07b2g1m/gameson.js tools/lib/audit/r24-07b2g1m/arms/m9.json` prints `checksum a2292052; problems 0`. With r1: `c8aedf25`.
+2. **Lever on, the game's rules:** `node tools/lib/audit/r24-07b2g1m/gameson.js tools/lib/audit/r24-07b2g1m/arms/m9.json` prints `checksum 02534c8c; problems 0`. With r1: `c8aedf25`.
 3. **Lever on, the bench's m9:** `proof.py` (needs MLB's files and `dump-v3.json`; commands in part 7).
    - Same end on 99.99 of 100 swings.
    - 99 of 100 apart by no more than: timing .005 ms, place .003 in, direction .004 degrees, climb 0, exit speed .1 mph, launch .1.
@@ -148,40 +148,43 @@ r1 has no `SWING.bat`; its direction comes from `SWING.steer` alone. 546 built t
 `COPY=<checkout> sh play.sh m9 arms/m9.json 567 568 569 570 571 572`, the same for `r1` with `../r24-07b2p2/arms/r1.json`, then `SEEDS="567 568 569 570 571 572" python3 read.py m9 r1`, and once more with `2026`.
 *An arm's name must start with `m9` for `read.py` to add the camera to it.*
 
-**My told numbers.** They come from the scratch build on seeds 104 to 107 (`out/paper-seasons.txt`, `out/paper-seasons26.txt`). *Nothing was fitted to them.*
+**My told numbers, written again Dec 28, 2026 from the mended build** (`claude/r24-07b2g1n`, `8104f3c3`, seeds 104 to 107; `out/paper-seasons.txt`, `out/paper-seasons26.txt`), pushed before any season of 567 to 572 was read (they had been played by then: my first try at this edit failed, and only the raw outputs were pushed before the play, `fd476227`). *Nothing was fitted to them.* The third column is what 586 first told, from the faulty patch.
 
-| | Told, m9 | Told, r1 | MLB, or the gate |
-|---|---|---|---|
-| **60 pair gates failed, all six seasons together** | **11 (8 to 14)** | 30 (28 to 32) | 0 |
-| ... past luck | 8 | 29 | 0 |
-| ... one season alone | 10 to 18 | 29 to 32 | |
-| ... against 2026 | 12 | 30 | |
-| **The four named misses, less MLB** | | | |
-| ... right v left slider, 10th | **+.7: passes** | +4.5 | 2.0 |
-| ... left v right curve, 10th | **+1.8: passes, on the line** | +7.8 | 2.0 |
-| ... right v right curve, middle | **+.1: passes** | +.4 | 1.0 |
-| ... left v left sinker (set aside) | +4.0 +1.5 +.3 | +3.4 +3.2 +4.9 | 2 1 2 |
-| 🚩 **Misses that take their place** | | | |
-| ... right v left slider, middle and 90th | -2.2, -2.4 | -.6, -3.5 | 1, 2 |
-| ... right v left sinker, 10 50 90 | +2.4 +1.9 +2.9 | -.2 +1.3 +4.2 | 2 1 2 |
-| ... left v right change-up, middle and 90th | +1.6, +2.7 | -1.5, -1.5 | 1, 2 |
-| **Old 72: directions failed, of 36** | 2 to 4 (left-handers' change-ups and sinkers) | 21 | 0 |
-| ... climb and tie rows failed | 2 or 3 (spans at 30 and 35, line to line; all by .1) | 12 | 0 |
-| ... low balls wrong, right and left; above 10 | 8.9, 7.8; 6.4 | 8.7, 7.3; 6.2 | no worse than r1: **on the line** |
-| ... exit speed wrong | **3.0: fails** | 2.1: fails | 1.8 |
-| ... launch wrong | **3.1: fails by a hair** | 2.8 | 3.0 |
-| ... fouls of 100 touched | 51.3 | 51.8 | 50 to 51.5 |
-| **Missed of 100 swings, all** | 25.2 | 26.2 | 25.5 |
-| ... FF SI FC SL | 20.6 13.6 23.2 32.6 | 22.4 14.5 22.8 34.4 | 22.0 13.8 23.1 33.7 |
-| ... ST CU CH FS | 33.4 32.4 **34.4** 34.0 | 34.5 35.5 32.5 31.3 | 31.6 32.0 31.2 34.6 |
-| **Strikeouts** | 22.7 | 23.7 | 21.8 to 22.9 |
-| Walks | 8.5 | 8.6 | 7.9 to 8.6 |
-| **Checks only (510c):** homers | 🚩 **1.32** | 1.20 | 1.10 to 1.19 |
-| ... runs (rise is firmer than the level) | 4.65 | 4.56 | 4.30 to 4.60 |
-| ... singles, doubles, triples | 5.27 1.53 .132 | 5.41 1.52 .124 | |
-| **True spread between hitters:** direction | **4.1** | 1.6 | 3.9 |
-| ... climb; misses | 3.35; 5.8 | 3.3; 6.25 | 3.3; 6.0 |
-| ... exit speed; launch | 1.9; 4.0 | 1.95; 3.7 | 2.3; 4.2 |
+| | **Told, m9** | 586's | Told, r1 | MLB, or the gate |
+|---|---|---|---|---|
+| **60 pair gates failed, all six seasons together** | **10 (8 to 13)** | 11 | 30 (28 to 32) | 0 |
+| ... past luck | 8 | 8 | 29 | 0 |
+| ... one season alone | 9 to 17 | 10 to 18 | 29 to 32 | |
+| ... right-handed hitters against left-handers | 5 | 6 | 9 or so | 0 |
+| ... against 2026 (past luck) | 10 (6) | 12 | 30 (28) | |
+| **The four once-named misses, less MLB** | | | | |
+| ... right v left slider, 10th | +.1: passes | +.7 | +4.5 | 2.0 |
+| ... left v right curve, 10th | +1.6: passes | +1.8 | +7.8 | 2.0 |
+| ... right v right curve, middle | -.2: passes | +.1 | +.4 | 1.0 |
+| ... left v left sinker (set aside) | +3.5 +1.1 +.1 | +4.0 +1.5 +.3 | +3.4 +3.2 +4.9 | 2 1 2 |
+| **Misses that take their place** | | | | |
+| ... right v left slider, middle and 90th | -2.4, -2.8 | -2.2, -2.4 | -.6, -3.5 | 1, 2 |
+| ... right v left sinker, 10 50 90 | +1.9 +1.7 +2.2 | +2.4 +1.9 +2.9 | -.2 +1.3 +4.2 | 2 1 2 |
+| ... right v left curve, middle | -1.4 | -.9 | +1.8 | 1.0 |
+| ... left v right change-up, middle and 90th | +1.5, +2.6 | +1.6, +2.7 | -1.5, -1.5 | 1, 2 |
+| **Old 72: directions failed, of 36** | 2 or 3 | 3 | 21 | 0 |
+| ... climb and tie rows failed | 2 (1 to 3; span at 35, line to line) | 3 | 12 | 0 |
+| ... low balls wrong, right and left; above 10 | 8.7, **8.3**; 6.4 | 8.9, 7.8; 6.4 | 8.7, 7.3; 6.2 | no worse than r1: **left fails** |
+| ... exit speed wrong; launch wrong | **3.0; 3.2: both fail** | 3.0; 3.1 | 2.1; 2.8 | 1.8; 3.0 |
+| ... fouls of 100 touched | 51.2 | 51.3 | 51.8 | 50 to 51.5 |
+| **Missed of 100 swings, all** | 25.3 | 25.2 | 26.2 | 25.5 |
+| ... FF SI FC SL | 20.6 13.9 23.2 32.7 | 20.6 13.6 23.2 32.6 | 22.4 14.5 22.8 34.4 | 22.0 13.8 23.1 33.7 |
+| ... ST CU CH FS | 32.9 32.7 **34.2** 34.2 | 33.4 32.4 34.4 34.0 | 34.5 35.5 32.5 31.3 | 31.6 32.0 31.2 34.6 |
+| **Strikeouts** | 22.8 | 22.7 | 23.7 | 21.8 to 22.9 |
+| Walks | 8.5 | 8.5 | 8.6 | 7.9 to 8.6 |
+| **Checks only (510c):** homers | 🚩 **1.31** (1.28 to 1.34) | 1.32 | 1.20 | 1.10 to 1.19 |
+| ... runs (the rise is firmer than the level) | 4.65 | 4.65 | 4.56 | 4.30 to 4.60 |
+| ... singles, doubles, triples | 5.30 1.52 .137 | 5.27 1.53 .132 | 5.41 1.52 .124 | |
+| **True spread between hitters:** direction | **4.05** | 4.1 | 1.6 | 3.9 |
+| ... climb; misses | 3.3; 5.85 | 3.35; 5.8 | 3.3; 6.25 | 3.3; 6.0 |
+| ... exit speed; launch | 1.9; 4.1 | 1.9; 4.0 | 1.95; 3.7 | 2.3; 4.2 |
+
+**What moved against 586:** very little, most of it inside luck. One pair gate fewer fails; sinkers against left-handers come .2 to .7 nearer; right v left curves' middle now fails; left-handers' low balls land .5 worse. `pit.usual` now sits .10 mph (sd) from the bench's own number, where `pit.velo` sat .18.
 
 **The infield's row** (583; added by 586a; `read.py` prints it, `infield.py` alone gives it too). Low balls (launch under 10) hit 85 mph up; degrees, toward right field plus; seeds 104 to 107.
 
@@ -189,19 +192,19 @@ r1 has no `SWING.bat`; its direction comes from `SWING.steer` alone. 546 built t
 |---|---|---|---|---|---|---|---|
 | Right-handed bat, MLB | -40.7 | -37.8 | -29.1 | -17.1 | +1.0 | +18.3 | +27.7 |
 | ... r1 less MLB | +.3 | +1.2 | +1.6 | +2.4 | +1.0 | +.1 | -.6 |
-| ... **told, m9 less MLB** | +.4 | +1.4 | +2.1 | 🚩 **+3.0** | +1.6 | +.5 | -.3 |
+| ... **told, m9 less MLB** | +.5 | +1.6 | +2.2 | 🚩 **+3.1** | +1.9 | +.9 | -.1 |
 | Left-handed bat, MLB | -24.3 | -16.1 | +.4 | +17.7 | +30.3 | +37.8 | +40.7 |
 | ... r1 less MLB | -.3 | +.4 | +.1 | -.5 | -.5 | +.4 | +.8 |
-| ... **told, m9 less MLB** | -1.1 | -.9 | -.9 | **-1.0** | -.9 | +.3 | +.9 |
+| ... **told, m9 less MLB** | -1.1 | -.9 | -1.0 | **-1.4** | -1.3 | +.1 | +.7 |
 
 | True spread between batters of the mean direction | MLB | r1 | told, m9 |
 |---|---|---|---|
 | All low balls, degrees | 3.5 (2026: 3.6) | 2.1 | **3.3** |
 
 - **m9 mends the spread between batters and not the middle.** Right-handers' hard low balls stay about 3 degrees too much up the middle (told 2.5 to 3.5). *So don't expect the infield's extra singles to go with this bat.*
-- **`read.py` also names the failing gates of right-handed hitters against left-handers:** told 6 of the 11.
+- **`read.py` also names the failing gates of right-handed hitters against left-handers:** told 5 of the 10.
 
-- **The owner's rule on misses and strikeouts:** I expect it met. Misses and strikeouts are nearer MLB, and curves and splitters much nearer. **Change-ups get worse** (3.2 over, r1 1.3), four-seamers swing from .4 over to 1.4 under, and sliders from .7 over to 1.1 under.
+- **The owner's rule on misses and strikeouts:** I expect it met. Misses and strikeouts are nearer MLB, and curves and splitters much nearer. **Change-ups get worse** (3.0 over, r1 1.3), four-seamers swing from .4 over to 1.4 under, and sliders from .7 over to 1.0 under.
 - **Why the seasons differ from the bench.** The code is the same, so it is what is thrown (measured as a whole; `play.sh`'s pitches). Two parts I can name: our left-handers throw every kind .8 to 2.1 mph harder than MLB's (7b2p3's job), and our pitches' side of the plate hardly goes with their break (r .02 on four-seamers, MLB .20). *How much each is worth is a guess.*
 - **If 7b2p3 is built first,** measure `left` again: it is our league's own gap between the hands.
 - If the read misses these numbers, report it. Don't mend it.
