@@ -1,0 +1,17 @@
+control, homers of 100 of these balls: made 15.46, by its own curve on the same balls flown again 15.44
+
+(2024, 2025) homers of 100 fair: MLB 4.45 (by its own curve 4.44) | our flight, their fences and air 4.68: the flight +0.24 | our fences 4.52: -0.16 | our parks' air 4.54: +0.02
+   distance at which half go out, left line to right line (7.5 degrees each): MLB 352 364 374 388 401 410 407 399 386 373 361 345 
+   ours                                                                    349 364 376 389 399 409 409 400 388 376 362 348
+
+(2026,) homers of 100 fair: MLB 4.46 (by its own curve 4.46) | our flight, their fences and air 4.48: the flight +0.02 | our fences 4.30: -0.18 | our parks' air 4.31: +0.02
+   distance at which half go out, left line to right line (7.5 degrees each): MLB 354 361 374 388 402 409 408 400 387 372 358 347 
+   ours                                                                    349 364 376 388 400 408 409 400 387 376 362 348
+
+(2024,) homers of 100 fair: MLB 4.38 (by its own curve 4.37) | our flight, their fences and air 4.39: the flight +0.02 | our fences 4.28: -0.10 | our parks' air 4.31: +0.02
+   distance at which half go out, left line to right line (7.5 degrees each): MLB 352 366 375 388 401 411 406 401 387 373 361 345 
+   ours                                                                    349 364 376 389 398 409 409 400 389 376 362 347
+
+(2025,) homers of 100 fair: MLB 4.52 (by its own curve 4.51) | our flight, their fences and air 4.98: the flight +0.47 | our fences 4.75: -0.23 | our parks' air 4.77: +0.02
+   distance at which half go out, left line to right line (7.5 degrees each): MLB 352 364 374 388 401 410 408 397 386 374 360 344 
+   ours                                                                    350 364 375 388 399 409 409 400 388 377 363 348
