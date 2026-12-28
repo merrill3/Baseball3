@@ -626,6 +626,57 @@ module.exports = function (t) {
     assert.ok(hits > 10 && other > 30, hits + ' ' + other);
   });
 
+  // The infield's choice (step 7b2q3, state.md 628, 629): a grounder through the game's own path, every draw 0 unless o.draws says (by its place in line), no errors, every close play an out.
+  const PICK = { home: 0.6, late: 0.55, homeSd: 0.6, at: { P: [1.0, 0.4], '1B': [0.45, 0.3] } };
+  const forceAt = (pick, ball, on, outs, o) => {
+    o = o || {}; const ids = ['AWY-SS', 'AWY-2B', 'AWY-3B'], { B3, g, place } = setup({ bases: ids.map((id, i) => (on.includes(i + 1) ? id : null)), outs: outs, tune: (B3) => { B3.tune.BALL.two.pick = pick; B3.tune.ERR.ci = 0; } });
+    for (let k = 0; g.pending.kind !== 'swing'; k++) { assert.ok(k < 9, 'the first pitch comes'); const d = g.pending; B3.game.answer(g, d.kind === 'pitch' ? { type: d.pitches[0], x: 0, z: 2.5 } : null); }
+    place(); if (o.at) o.at(g); const real = B3.ball.inPlay, drew = []; let play = null;
+    B3.pitch.resolve = () => ({ r: 'X', contact: Object.assign({}, ball) });
+    B3.ball.inPlay = (...a) => { g.rng.normal = (m, sd) => { drew.push(sd); return m + sd * ((o.draws || {})[drew.length - 1] || 0); }; g.rng.chance = () => false; play = real(...a); delete g.rng.normal; delete g.rng.chance; return play; };
+    B3.game.answer(g, { swing: true, timing: 0 });
+    const E = play.script.events, f = E.find((e) => e.e === 'field'), x = E.find((e) => (e.e === 'throw' && f && e.pos === f.pos) || (e.e === 'out' && f && e.by === f.pos));
+    return { pos: f && f.pos, to: x ? x.base : null, carried: !!x && x.e === 'out', code: play.code, drew: drew, play: play };
+  };
+
+  t.test('step 7b2q3 (lever, off): the short goes for two at second, not to third; only who carries it goes to third; the pitcher and the first baseman want time', () => {
+    const to = (pick, ball, on, o) => { const x = forceAt(pick, ball, on, 0, o); return [x.pos, x.to, x.carried]; }, G = (ev, la, sp) => ({ ev: ev, la: la, sp: sp });
+    for (const [ball, on, off, now] of [[G(105, 2, -8), [1, 2], ['SS', 3, false], ['SS', 2, false]], [G(92, 2, -4), [1, 2], ['SS', 3, false], ['SS', 2, true]], [G(53, -6, -44), [1, 2], ['3B', 3, true], ['3B', 3, true]],
+      [G(40, -30, -16), [1], ['P', 2, false], ['P', 1, false]], [G(53, -6, -4), [1], ['P', 2, false], ['P', 2, false]], [G(53, -14, 28), [1], ['1B', 2, false], ['1B', 1, false]], [G(66, 2, 28), [1, 2], ['1B', 2, false], ['1B', 2, false]]]) {
+      assert.deepStrictEqual(to(null, ball, on), off, JSON.stringify(ball) + ', off'); assert.deepStrictEqual(to(PICK, ball, on), now, JSON.stringify(ball) + ', on');
+    }
+    // The seconds he has, found by moving what he asks: more than the .12 he asked before, and he goes by them alone (spread 0).
+    for (const [pos, ball] of [['P', G(40, -30, -16)], ['1B', G(53, -14, 28)]]) {
+      const goes = (x) => to(Object.assign({}, PICK, { at: { [pos]: [x, 0] } }), ball, [1])[1] === 2, m = -turns((x) => goes(-x));
+      assert.ok(m > 0.12 && m < PICK.at[pos][0], pos + ' had ' + m.toFixed(2)); assert.ok(goes(m - 0.01) && !goes(m + 0.01));
+      assert.strictEqual(to(Object.assign({}, PICK, { at: {} }), ball, [1])[1], 2, pos + ' left out of `at` asks what the others do');
+    }
+  });
+
+  t.test('step 7b2q3 (lever, off): home with the bases full by `home`, less `late` from the 7th on within a run, never under .12; one draw an option, home first, taken even when home is chosen', () => {
+    const ball = { ev: 66, la: 2, sp: -32 }, full = [1, 2, 3], to = (pick, i, a, b) => forceAt(pick, ball, full, 0, { at: (g) => { g.inning = i; g.score[0] = a; g.score[1] = b; } }).to;
+    assert.strictEqual(to(null, 1, 0, 0), 4);
+    for (const [i, a, b, want] of [[1, 0, 0, 2], [6, 3, 3, 2], [7, 3, 3, 4], [7, 2, 3, 4], [8, 3, 2, 4], [7, 1, 3, 2], [9, 5, 0, 2]]) assert.strictEqual(to(PICK, i, a, b), want, 'inning ' + i + ', ' + a + ' to ' + b);
+    // The pitcher, bases full: with everything refused no throw goes for two, so the two last draws are the choice's: home's, then second's.
+    const P = { ev: 40, la: -30, sp: -20 }, no = { home: 90, late: 0, homeSd: 10, at: { P: [90, 10] } }, n = forceAt(no, P, full, 0).drew.length, by = (k) => forceAt(no, P, full, 0, { draws: { [k]: -20 } }).to;
+    assert.deepStrictEqual([forceAt(no, P, full, 0).to, by(n - 2), by(n - 1), by(n - 3)], [1, 4, 2, 1], 'home first, then second');
+    const near0 = { ev: 40, la: -22, sp: 0 }, x = forceAt(null, near0, full, 0), y = forceAt(PICK, near0, full, 0); assert.deepStrictEqual([x.to, y.to, y.drew.length - x.drew.length], [4, 4, 2], 'both draws, though home is chosen');
+    const wild = { home: 0, late: 0, homeSd: 5, at: { P: [90, 0] } }, slow = { ev: 40, la: -6, sp: -20 }, k = forceAt(wild, slow, full, 0, { draws: {} }).drew.length; assert.strictEqual(forceAt(null, slow, full, 0).to, 2, 'no time at home');
+    for (let d = -9; d <= 9; d++) assert.notStrictEqual(forceAt(wild, slow, full, 0, { draws: { [k - 2]: d } }).to, 4, 'never under the .12');
+    assert.strictEqual(forceAt(wild, P, full, 0, { draws: { [n - 2]: -9 } }).to, 4, 'with time he can go');
+  });
+
+  t.test('step 7b2q3 (lever, off): null draws nothing and is the game as it was; two out, and the other infielders at second, are untouched; a missing word stops the game and is named', () => {
+    const list = fair().filter((c) => c.la < 5).slice(0, 700), OLD = undefined, run = (pick, bases, outs) => { const env = setup({ bases: bases, outs: outs, tune: (B3) => { assert.strictEqual(B3.tune.BALL.two.pick, null, 'off by default'); if (pick === OLD) delete B3.tune.BALL.two.pick; else B3.tune.BALL.two.pick = pick; } }), was = env.g.rng.normal; let d = 0; env.g.rng.normal = function (m, s) { d++; return was.call(this, m, s); }; return JSON.stringify([plays(env, list).map((x) => x.p), d]); };
+    const full = ['AWY-SS', 'AWY-2B', 'AWY-3B'], one = ['AWY-SS', null, null];
+    assert.ok(run(null, full, 0) === run(OLD, full, 0), 'null: as without the word'); assert.ok(run(PICK, full, 0) !== run(null, full, 0)); assert.ok(run(PICK, full, 2) === run(null, full, 2), 'two out'); assert.ok(run(PICK, [null, null, null], 0) === run(null, [null, null, null], 0), 'nobody on');
+    assert.ok(run(Object.assign({}, PICK, { at: {} }), one, 0) === run(null, one, 0), 'at second everyone but those two asks what they did, with no draw');
+    const go = (pick) => plays(setup({ tune: (B3) => { B3.tune.BALL.two.pick = pick; } }), list.slice(0, 1)); go(PICK); go(Object.assign({}, PICK, { at: { P: [1, 0.4] } }));
+    for (const k in PICK) { const p = Object.assign({}, PICK); delete p[k]; assert.throws(() => go(p), new RegExp('BALL.two.pick: ' + k + ' is missing'), k); if (k !== 'at') assert.throws(() => go(Object.assign({}, PICK, { [k]: '1' })), new RegExp('pick: ' + k + ' is missing or not a number')); }
+    for (const pos of ['P', '1B']) for (const v of [[1], 1, [1, null]]) assert.throws(() => go(Object.assign({}, PICK, { at: { [pos]: v } })), new RegExp('at.' + pos + ' is missing'));
+    assert.throws(() => go(Object.assign({}, PICK, { at: { SS: [1, 0.4] } })), /at holds P and 1B only, not SS/);
+  });
+
   t.test('step 7b2r5a (lever, off): with hits left null, balls in play are what they were', () => {
     const list = fair().slice(0, 1500), all = (clock) => JSON.stringify(plays(setup({ bases: ['AWY-SS', 'AWY-2B', null], tune: (B3) => { B3.tune.BALL.clock = clock; } }), list).map((x) => x.p));
     assert.ok(all(CLOCK) === all(null));

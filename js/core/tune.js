@@ -1123,7 +1123,13 @@
     mishitTop: 106,    // ... mph: a real ball's exit speed maps to its loss as 1 - ev / mishitTop (the engine's mean top over its balls in play, 105.9)
     // Two at second (514, on MLB's own grounders): the feed's catch-to-throw is `feed` seconds shorter (at least .3) and the run to the ball
     // costs it only the share `run`; the turn takes `pivot` seconds, `wide` more a foot of the feed past 40, and varies by sd.
-    two: { feed: 0.253, run: 0.55, pivot: 0.717, wide: 0.0091, sd: 0.3035 },
+    // Step 7b2q3 (state.md 623, 628, 629), the infield's choice on a grounder with a force, under two out. pick, null: off, no draw; on:
+    //   { home: 0.6, late: 0.55, homeSd: 0.6, at: { P: [1.0, 0.4], '1B': [0.45, 0.3] } }, all four words there (inPlay throws if one isn't)
+    // Third: only the fielder who can carry the ball to the bag. at: seconds to spare the pitcher and the first baseman ask before they throw to
+    // second, and the spread of that, one draw an option; everyone else asks what they did (.12). home: asked at the plate with the bases full,
+    // homeSd its spread, one draw; never under the .12. late: less asked there from the 7th on with the score within a run.
+    // The draws go in the options' order (home, then second), and are taken even when home is already chosen.
+    two: { feed: 0.253, run: 0.55, pivot: 0.717, wide: 0.0091, sd: 0.3035, pick: null },
     // A liner an infielder catches (514): a runner who isn't stealing turns back this many seconds after contact, off first, second and
     // third, give or take sd, and can be doubled off.
     freeze: { at: [0.55, 0, 0.55], sd: 0.3 },
