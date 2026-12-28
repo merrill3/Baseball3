@@ -28653,6 +28653,46 @@ Runs: `tools/lib/audit/r24-07b2h6/` (`plan.md` and `plan-b.md`, told before; `ou
 - **Told and got (the session's): scored in 602; half were wrong, and it says so.** I told nothing for this paper.
 - **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
 
+## 603. Step 7b2r5e: the score habit's build sheet. **Behind by 3 or more from the 4th inning on, a runner on third asks .18 s more; `plate` goes from .25 to .23 with it so nobody counts it twice. On MLB's flies our runners there go 84.4 of 100 without it, 80.0 with it, MLB 80.1** (Dec 28, 2026; the runner session, `claude/r24-07b2r4`; paper and a scratch copy, nothing in `js/`)
+**The sheet:** `tools/lib/audit/r24-07b2r5e/sheet.md`. Gates and rules pushed first (`plan.md`). Base `a8.json`, new arm `h8.json`.
+
+**🚩 For the ruling**
+- **Ahead by 3 or more may be a habit too:** +.10 s (.04) on 2024-25, 2.8 points for one number; 2026 +.07 (.06), .6 points. *My own rule, 2 points on 2024-25, would take it. I kept the ruled form:* 600a says no other score, 2026 doesn't back it, and it is the best of about 18 forms looked at.
+- **Seasons can hardly see this habit.** Gate E2 passes with it and without it. So I'd not spend fresh seeds on it alone (suggested): its proofs are the unit tests and MLB's flies through the built parts, and the next seasons played for something else can carry A1 to A7.
+- **`gametest.js 1000 7` can't see it either** (the same checksum with and without): the sheet gives seed 8.
+- **My control sat at the edge of my own stopping line.** Our `a8` seasons, with no habit, read +.027: 2.1 errors by redraws (.013), 1.4 by the fit's own curve (.019). I went on because the game shows it directly: at the same seconds our runners go 79.8 of 100 at that score, 80.2 (.5) at others. *So the reader may add up to .03, and MLB's +.19 may be .16. .18 lies between.*
+
+**Measured** (the second try's reading: home .53, seen and unseen luck .34 held)
+
+| Asks more behind by 3+, 4th on | 2024-25 | 2026 | all three |
+|---|---|---|---|
+| seconds (error); points better than none | **+.19** (.05); 6.6 | +.20 (.08); 3.4 | +.19 (.04); 10.0 |
+
+- With everything free the other numbers don't move (home .54, seen .33, unseen .35, asks .24, habit .19).
+- Any inning fits as well (6.5); behind by 4 or more nearly (6.4); behind by 2 or more worse (2.9).
+- **Third:** at that score MLB's runners on second go 2.9 of 100 less (1.1) on the same fly, ours 0 (.4). Told, not built.
+
+**Gates, seeds 104 to 107, all as written, all pass:** E1 +.13 (.03; .18 within .10, room 1.6 errors; `a8` +.05); E2 77.2 (80.1 within 6, room 1.6; `a8` 78.0); E3 79.4 83.0 (79.9 83.5); E4 +.2 (.3) of 100 against `a8`; A1 to A7 pass (least room 1.5, singles -.011 (.033)). Open rows still out: third with one out 33.3 (26.6), its outs 1.5 (3.7).
+**What could cancel:** the habit and the level of tries. With `plate` left at .25 every runner's tries fall .5 of 100.
+**Told and got.** Right: the size (.17), any inning tied, the control within .04, the level, `plate`'s .5, sacrifice flies (-.003). **Wrong:** third (told nothing; 2.6 errors); tries in the group "fall by 5 to 8": 4.4 on the same flies, .8 (2.5) in seasons; margin 4 "worse by a point or more" (.2).
+**My defaults:** `plate` .23; the word's name, `behind`; seed 8 for the checksum; errors also taken from the fit's curve, since 16 redraws ran small.
+**Not sure of:** the habit's true size (.10 to .27 by its error); whether it is the score or something that goes with it (tired arms, late replacements), which I didn't test.
+**Checks:** scratch copy only: off, `a8` and `g8` checksums as before, `a8`'s four seasons file for file. `test.js` and the boot check weren't run (nothing in `js/`). **Next:** the ruling, then the builder; for me part B's paper as 600a orders it.
+
+### 603a. The architect's ruling on 603 and the plan review of its sheet (charter 5.10): accepted; **the score habit is built as ruled: one word, `behind` (by 3, from the 4th, .18 s more), and `plate` .25 to .23 so the habit isn't counted twice.** Its judge is MLB's flies through the built parts, by set of years; six fresh seasons (579 to 584) only show that nothing else moved (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`).**
+- **The measure (MLB's flies, the second try's reading):** a runner on third asks +.19 s (.05) when behind by 3 or more from the 4th, on 2024-25; **+.20 (.08) on 2026, which didn't size it;** +.19 (.04) on all three. With everything free the clock's other numbers don't move (home .54, seen .33, unseen .35, asks .24). Tries of 100 at that score, MLB's flies through the built parts: 84.4 without the habit, **80.0 with it, MLB 80.1** (luck 1.8); at every other score 82.7 against 82.5.
+- **The plan review:**
+  - *The form:* one word and one number moved, no draw, one function (`tagupAsk`). The smallest that fits. `from: 4` can't be told from any inning (.1 points; 75 flies are earlier): **kept as measured and proven, named as not shown.**
+  - 🚩 *What the seasons can and can't judge:* **E2 passes with the habit and without it, and E1's reader shows the habit at under half its size in seasons** (+.13 against +.05 without: a known .18 read as .08, two errors). **So neither is a proof, and I don't count them as one.** The judge is the sheet's proof 3, read by set of years, and the unit tests of what the runner asks. Six fresh seasons are still played (charter 5.11 R5), for A1 to A7, E3 and E4: that the level and everything else stayed.
+  - *What could cancel:* the habit against the level of tries; `plate` moved with it is the sheet's answer, and proof 3's "all" row (82.4 both ways) is its check.
+  - *The control at the edge* (+.027 with no habit, 2.1 errors by one count, 1.4 by the other; the session's stop was 2): it went on and said so, with the game's own tries beside it (79.8 against 80.2). **Accepted: the reader may add up to .03, so MLB's size is .16 to .19; .18 stands.**
+- **Not built, to 7b2r6's list:** ahead by 3 or more (+.10 on 2024-25, +.07 (.06) on 2026; the best of about 18 forms looked at, and 2026 doesn't back it); runners on second at that score go 2.9 of 100 less (1.1) in MLB, ours 0.
+- **Not tested (named):** whether it is the score or something that goes with it. The reader's seconds hold each fielder's own arm and each runner's own legs, so late replacements are in them; a tired outfielder's arm isn't.
+- **The build: step 7b2r5k, the builder (brief `07b2r5k-score-build.md`, report 607).** Then the runner session: proof 3 by set of years on the built parts, and seeds 579 to 584 for `h8` and `a8` (report 608).
+- **Told by me before the verdict:** A1 to A7, E3 and E4 pass on six seasons (8 in 10); all tries less `a8` within .8 of 100; tries at that score 75 to 81; proof 3 on 2026 alone within 4 of MLB's (6 in 10; few flies).
+- **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
 ### 602, added part: the launch edge and 2025's exit speed (the architect's two notes, read after 602 was sent; Dec 28, 2026; `r24-07b2h6/edge.py`, `out/edge.txt`)
 **Verdict:** 602 stands. No row there had the band-edge fault, but one thing is open: **if Savant cuts launch down instead of rounding, our low liners are 10 ft long, not 1 to 5.** 2025 is the ball's drag, not a faster reading of exit speed.
 
@@ -28677,3 +28717,101 @@ Runs: `tools/lib/audit/r24-07b2h6/` (`plan.md` and `plan-b.md`, told before; `ou
 **2. 2025's exit speed.** Balls read .7 mph harder in 2025 (601a). If that were the radar reading fast, our flight would call them 3 ft too long by itself (it gives 4.6 ft a mph), which is the whole gap. **So I tested it:** over 18 months, warmth out, .01 of drag is worth -3.4 ft (error .3) and a mph of exit speed +.3 ft (.4). **Drag takes all of it; the harder balls were really harder.** *Drag and exit speed move together (r .73), so 18 months can't rule out a small part.*
 
 **3. The 5 ft (602a, ruled 3), my own steps.** None of 7b2h3, 7b2h4 or 7b2h5a's scripts reads Savant's distance, so nothing there moves. The flight's own fits (515, 537, 545) did read outs 5 ft up; that is 602's named pair. *I haven't replayed their gates.*
+
+### 602b. The architect, on 602's added part and on rounding: accepted, and **Savant rounds launch to the nearest degree (measured by me), so the launch edge at 9.5 (598a) stands and "cut down" is set aside** (Dec 28, 2026)
+- **The test (`tools/lib/audit/r24arch/round598.py`, `out/round598.txt`):** Savant's own leaderboard gives each hitter's average launch angle to a tenth of a degree. If it is worked out from the true angles, the average of the written whole degrees sits level with it when they are rounded, and half a degree under it when they are cut down. 237 hitters of 2025 whose count of balls in my files is within 3 of Savant's:
+  - **Written average less Savant's: -.24 as it stands, but the two lists of balls aren't the same** (exit speed differs by -.43 mph too, and the two differences go together, r .87). **Where exit speed agrees, the angle's difference is +.03 (error .02). Rounded would be 0; cut down -.5.**
+  - **That the leaderboard is worked from true angles (measured):** my "8 to 32 degrees" share on the written degrees is 1.5 of 100 over Savant's for nearly every hitter (spread .6), which is what a band one degree wider gives; from the written degrees it would be level.
+  - Not cut toward zero either: 0 degrees holds no more balls than its neighbours (1,554 1,575 1,568 1,613 at -2 to 1).
+  - *Not sure of: why the two lists differ by .4 mph (which balls Savant's averages leave out or fill in). The answer rests on a line through 237 hitters, read where the lists agree, well inside the data.*
+- **So:** every reading against MLB's cuts ours as rounded to the nearest. **The infield's edge stands: 198.5 of 1,000 through, outs 71.6.** The ball session's "cut down" column is set aside; its "rounded" column stands (homers at the same ball -.08 +.24 -.14). The sessions needn't carry both readings.
+- **602's added part, accepted (not replayed):** no row of 602 had the edge fault (the same balls, banded by MLB's written degree); **2025's harder balls were really harder, not a fast radar** (drag takes all of the 3 ft: -3.4 ft for .01 (.3); a mph of exit speed +.3 ft (.4); *the two move together, r .73, so a small part stays possible*); none of 7b2h3, 7b2h4 or 7b2h5a reads Savant's distance. **Still owed in 606: the gates of 515, 537 and 545 read with the landing point.**
+- **Told and got:** I had told nothing; my lean in 598a ("no way on our files") was wrong: there was one, on Savant's own page.
+
+## 606. Step 7b2h6b: which of my old gates rested on a catch read 5 ft up? (paper). **🚩 Four turn: 515's distance by launch (all cells were inside 3 ft; five of nine are out), its carry on five sides (two out, now four), 545's carry to center, and 537's "the fences agree within a foot". One turns the good way (545's shape for the hardest balls). The spread and the catches by time and distance stand. And flies caught at 28 to 50 pass only because our balls fly too far.** Nothing refitted, no candidate (Dec 28, 2026; a cloud session on `claude/r24-07b2h3`; paper, nothing in `js/`)
+
+**Verdict**
+1. **The landing point is tested again and holds,** but one of my reasons for it was thin, and I hadn't faced 512 (part 1).
+2. 🚩 **515's flight gate fails on the landing point in every year.** Read 5 ft up, no cell is more than 2.6 ft off in any year, as 515 said. At the ground our flight is about 3.5 ft long at every launch, and the 3 ft gate is missed in 6 of 9 cells on 2024, 9 on 2025 and 3 on 2026.
+3. **So 515a's "the field and the flight are judged by MLB's balls and closed" stands on outcomes** (homers, doubles, catches), **not on distance.** It is 602's pair again: the flight long, the fences far. Your ruling 2 (together or not at all) covers it.
+4. 🚩 **A second pair: long balls hide sure hands.** Our extra carry takes about 1 catch of 100 off flies at 28 to 50 degrees. *With the carry right they would read about 2.1 too many, not 1.2 (gate 1.5): out.*
+5. **No gate here turns on the launch edge** as 602b settled it (rounded to the nearest, as every reading below).
+
+**1. Is it the landing point? Read again** (`where.py`, `stood.py`, `stood2.py`)
+- 🚩 **512's point 3 said the opposite, and 602 didn't answer it.** It set the distance beside the plotted spot of 97,817 catches and took the spot for the place of the catch. **That was assumed, never shown.** On 43,484 catches matched to Savant's fielding plays, the fielder's mark, the plotted spot and the distance are one number: the man stands a flat 8 ft off it at every launch (his marks are 15 ft cells). *So neither 512's test nor this one can say where the ball was read.*
+- 602's glove test leaned on direction, which MLB's own carry could imitate by a few feet. A new one leans on where outfielders usually stand for that hitter, on all 110,324 balls:
+
+| Feet a catch takes off the distance | Launch 12 to 26 | 14 to 32 |
+|---|---|---|
+| Made world, read at the ground | +.5 | +.1 |
+| Made world, read 5 ft up | -4.9 | -4.6 |
+| **MLB** (error) | **+1.4 (.8)** | **+1.6 (.5)** |
+
+- **5 ft up is out; the ground is right.** *MLB sits a little past the ground, which nothing here explains.*
+- **Void:** a first try (`stood.py`) said 3 ft up. Its list holds only 12,800 of 54,000 drops, picked by how catchable they were.
+
+**2. Every gate and fitted number that rested on it.** All on MLB's own balls, ours less MLB's; "5 ft" is the old way, "ground" the landing point.
+
+| Step | Gate or number | As passed | 5 ft, replayed | **Ground, three years** | 2024; 2025; 2026 | Changes sides? |
+|---|---|---|---|---|---|---|
+| 512 | "A caught ball's distance is where it was caught" | taken | | **falls** | | 🚩 yes |
+| 512 | Drag power 0, not .26 | chosen on the line above | | the ground asked for .26 and fitted better (3.7 against 4.3 ft) | | 🚩 the reason falls; 515 replaced the number by .125 |
+| 515 | Distance within 3 ft, launch 15 to 60 in fives | -1.2 to +1.8 | -.4 to +1.8 | **+5.5 +4.8 +3.0 +2.8 +3.5 +4.7 +3.9 +3.0 +2.1** | out: 6; 9; 3 of 9 | 🚩 **in to out** |
+| 512, 515 | Carry on five sides, within 1.5 ft (512: 1) | +1.7 .1 0 .4 -3.2: two out | +2.0 -.3 0 0 -3.5 | **+3.7 +2.6 +3.9 +1.5 -3.0: four out** | out: 3; 5; 4 of 5 | 🚩 **two sides, in to out** |
+| 515 | The flight's fitted numbers (`drag`, `lift`, `W`, `u0`, `a`, `at`, `sat`, `m`, `k`, power .125) | fitted on both | | all carry it; as a level it is about 1.7 % of drag (602: .8 % on 2024 and 2026's hard flies) | | *not refitted* |
+| 537 | Spread of like balls, 90 to 98 mph (`share`, `dragSd`, `sd`) | mended | off 1.6 ft (without the mend 2.6) | **1.6 (2.7)** | 1.4; 1.6; 2.1 | **no: stands** |
+| 537 | "Fences agree within about a foot" | read, not a gate | | 602: ours about 2 ft farther through right field | | 🚩 yes |
+| 537 | "Opposite flies lose as much carry as MLB's" | read | | the level moves, the loss from center doesn't | | no |
+| 545 | Carry to center by launch, 95 to 101, within 4 | in (played) | -.4 -4.3 -4.6 -3.0 -2.2 .8 2.6 | **1.2 1.9 2.9 2.4 2.4 4.7 5.9** | out: 1; 5; 2 of 7 | 🚩 **low launch comes in, over 30 degrees goes out** |
+| 545 | Shape, 101 up, within 6 | 7.5 played | 6.3 | **5.4** | 5.8; 5.0; 5.8 | 🚩 **out to in** |
+| 545 | Shape, 95 to 101, within 5; worst cell 10 | 4.9; 12 played | 4.7; 11 | **4.3; 13** | 5.3; 4.1; 4.6 | in; the worst cell stays out |
+| 545 | Shape, left-handers 101 up, within 6 | 11.4 played | 9.1 | **7.7** | 8.5; 9.8; 8.5 | stays out |
+| 545 | `k54`'s numbers | told in its favour | center in 5 of 7 | **center in 5 of 7;** shape gains .2 ft at 101 up, none at 95 | | no new support |
+
+- 545's "5 ft, replayed" is its own script and gives its own printed numbers back (2024-25: 4.8 ft, worst 11, the same seven centers within .4). *Its gate was told on our played balls, which aren't in this container; on them I'd add 1 to 7 ft at center (a guess from the rows above), so about five of its seven would fall out.*
+- **2025 is again the worst year** (602's draggy ball), but these don't hang on it: 515's two gates fail on 2024 and on 2026 too.
+
+**3. Gates that don't rest on it**
+
+| | Why |
+|---|---|
+| 515 and 521's catches by time and distance (32 of 36 cells) | sorted by *our* flight's landing on both sides (515), or by our landing at the ground (521's `spare.py`) |
+| 521a's wall table; flies caught at 28 to 50 | count who caught it, not a distance. *But part 4* |
+| 511c's fences | how far a homer must go, fence and wall; no catch in it |
+| 521's outfielders' depth (`depth25.py`) | the distance less his run: both from one number |
+| 507b, 507c: home plate, 2.375 ft a unit | the spot and the distance agree with each other, wherever they are read. *508's "caught flies fit within .5 ft" is the same number twice, so it proves the scale, not the place* |
+| Homers, by launch, side and direction (512 to 545) | gone or not |
+| 544's clock by Savant's distances | hits, not catches |
+| "32 to 38 degrees 5 to 6 low" (560) | that is direction, on low balls that get through; no catch, no distance. The launch edge: rounded, on MLB's own balls -.2, +1.5, -2.7 (602) |
+
+**4. What the long balls do to catches** (`caught.py`: MLB's own chance of a catch by launch, speed, direction, park and distance, asked at the ball's distance and at that plus our gap)
+
+| Of 100 | Read then, ours less MLB's | Our extra feet take off | **With the carry right** | Gate |
+|---|---|---|---|---|
+| Caught, 28 to 50 degrees (560) | 93.0, 91.8: +1.2 | -.9 (2024 -.8, 2025 -1.4, 2026 -.6) | **about +2.1** | 1.5: 🚩 **out** |
+| Caught, 14 to 28 | 50.5, 50.3: +.2 | +.2 | 0 | 1: in |
+| Wall table, 25 30 35 40 to 50 (521a) | -.4 +.2 +2.6 +1.4 | -1.1 -1.4 -1.2 -.3 | **+.7 +1.6 +3.8 +1.7** | read, accepted with 35 out |
+| The same on 537's arm | +.8 +.9 +.7 +1.1 | -1.0 -1.1 -1.2 -.3 | **+1.8 +2.0 +1.9 +1.4** | 2: 🚩 **at its edge** |
+
+- *Inferred, not played:* it asks MLB's fielders, not ours, and the model's own error is under .2 of 100.
+- **So `legs.wall`, `miss.wall` and `BALL.miss` (521, 521a) lean on the long flight.** If the flight and the fences are ever mended, the hands are read again in the same step. *That makes the pair a trio.*
+
+**Told and got.** I committed no told numbers, since this replays old gates; so nothing here was predicted. From 602's rows I had expected 15 to 25 and 40 to 45 out, and that came out, with 35 to 40 and 45 to 50 as well.
+
+**Decisions** (all Claude's default)
+- 🚩 **Read on MLB's own balls throughout,** also where 545 used played ones.
+- **Every year alone and all three together** (602a's rule 1).
+- **545 was replayed on its own script,** with only the catch's height changed; 515 on today's flight, which is 515's.
+- **The cut-down launch stays in the outputs** but not in the tables, since 602b set it aside.
+
+**Not sure**
+- 🚩 **515's other gate, time in the air (within .05 s), also read outs 5 ft up.** Whether Savant's *time* runs to the glove or to the ground isn't tested. If to the ground, liners would read .1 s or more too short (*a guess*).
+- **Sides at 100 mph and 28 degrees:** the pull gap's +1.5 sits on its gate.
+- **Under 14 degrees** nothing says where a catch is read.
+- **1.7 % of drag** is the average over launch of all balls from 64 mph up, where soft ones run longest (4.1 ft at 20 to 40 degrees); the hard flies that make homers ask for less (3.4 ft there from 88 mph up, over three years; 2.5 on 2024 and 2026).
+
+**Checks:** `node tools/test.js` all tests passed (402); `node tools/gametest.js 1000 7` all checks passed, checksum `7aa3cff8`. The boot check wasn't run again: nothing in `js/` differs from the work branch.
+
+**How to read it again** (`tools/lib/audit/r24-07b2h6/`, Python as in 602): `where.py`, `stood2.py`; `gates.py`, then `caught.py`; `map606.py` (needs `r24-07b2h/prep.py`'s table and `parks.json`, both from this repository and MLB's files). Outputs in `out/`.
+
+**Branch:** `claude/r24-07b2h3`. **Next session's prompt:** *Read `state.md` 606 and rule on it: (1) 515a's "closed" now rests on outcomes only; (2) the flight, the fences and the outfielders' hands are one named group, mended together or not at all; (3) whether Savant's time in the air is worth a test.*
