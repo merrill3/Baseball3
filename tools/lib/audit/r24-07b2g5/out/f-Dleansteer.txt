@@ -1,0 +1,7 @@
+
+#### Dleansteer: left over 3004 to 1967 | keep -0.032 1.529 2.675 1.676 1.835 0.343 0.075 graze 15 | {'under': 0.833, 'topped': 0.643, 'bat': 1.396, 'sd': 1.649, 'at': -7.517, 'sturned': 2.616, 'lost': 1.976, 'turned': -2.404, 'inside': 13.237, 'A': 14.894}
+  fouls of 100 touched 51.3; glanced 40.1 | MLB 51.4 51.0 51.3
+  odd 24-25  left over 1935 | foul by depth MLB 76 59 45 40 55 71 less -4.1 -0.7 +2.0 +0.4 -2.9 +6.2 | by height, low mid high +5 +3 +1 -4 -3 +8 / -4 -0 +2 +2 -2 +5 / -7 -4 +1 +1 -8 -2 | by turn -3 -0 +12 +7 +0 -2 +7 +10 -3 -7 +2
+  2026       left over 1789 | foul by depth MLB 76 59 45 40 55 72 less -4.2 -0.7 +1.8 +0.2 -3.4 +5.3 | by height, low mid high +6 +4 +1 -5 -4 +8 / -3 -0 +2 +2 -3 +3 / -7 -3 +1 +1 -9 -1 | by turn -4 -2 +10 +6 -0 -2 +7 +11 -2 -7 +2
+   low R, 85 up, wrong 5 degrees: 82 81 84 |   low L, 85 up, wrong 5 degrees: 62 64 54 |   mid R, 85 up, wrong 5 degrees: 48 50 33 |   mid L, 85 up, wrong 5 degrees: 44 44 30 |   air R, 85 up, wrong 5 degrees: 53 48 45 |   air L, 85 up, wrong 5 degrees: 43 36 35 |
+  fair balls by launch (-20 0 10 25 40 60) ours 12.1 18.8 13.5 19.9 16.5 13.3 5.9 was 19.4 15.5 8.7 18.4 15.5 15.0 7.5 MLB 10.8 18.7 13.7 22.0 17.5 11.2 6.1 / 10.5 18.8 13.9 22.1 17.7 10.9 6.0 / 10.2 18.7 13.8 22.1 17.6 11.3 6.3

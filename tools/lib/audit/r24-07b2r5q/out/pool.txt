@@ -1,0 +1,6 @@
+A5 center, h8                                      MLB 45.9 within 6 | 24 seasons: 48.51 (0.51), a season scatters 2.5 | room at six seasons 3.3 errors; chance six seasons miss 0 of 100
+A5 center, hb10                                    MLB 45.9 within 6 | 24 seasons: 49.90 (0.52), a season scatters 2.5 | room at six seasons 1.9 errors; chance six seasons miss 4 of 100
+A5 center, hb12 hb13 hb15                          MLB 45.9 within 6 | 24 seasons: 49.79 (0.57), a season scatters 2.8 | room at six seasons 1.8 errors; chance six seasons miss 5 of 100
+A5 center, h8 hb10 hb12 hb13 hb15                  MLB 45.9 within 6 | 72 seasons: 49.40 (0.31), a season scatters 2.7 | room at six seasons 2.3 errors; chance six seasons miss 1 of 100
+B2 on the ground, hb10 hb15                        MLB 32.5 within 5 | 32 seasons: 35.80 (0.25), a season scatters 1.4 | room at six seasons 2.9 errors; chance six seasons miss 0 of 100
+outs in the air under two out, hb13 hb15: 1.73 of 100 over 16 seasons, a season scatters 0.72; at six seasons the gap is 2.3 errors of the two together (MLB 3.0, .46); chance it reads past two: 73 of 100

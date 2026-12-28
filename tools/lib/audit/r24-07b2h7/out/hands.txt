@@ -1,0 +1,20 @@
+ours against ours (must be 0) 
+   read: feet  -0.1  +0.0  -0.0  +0.1  +0.1  +0.2  -0.0  +0.2  +0.1 | secs -0.005 -0.001 -0.001 -0.001 -0.001 +0.001 +0.000 +0.000 -0.001 | sides  +0.2  -0.5  +0.4  -0.1  -0.0
+a world with 1 % more drag (true: the change itself) 
+   read: feet  +0.9  +1.4  +1.6  +1.8  +1.7  +1.5  +1.2  +1.2  +1.0 | secs -0.015 -0.013 -0.005 +0.006 +0.010 +0.012 +0.013 +0.012 +0.011 | sides  +2.1  +1.4  +2.3  +1.7  +1.8
+   true: feet  +1.0  +1.4  +1.6  +1.6  +1.5  +1.4  +1.2  +1.0  +0.8 | secs, like distance -0.010 -0.013 -0.004 +0.007 +0.011 +0.012 +0.012 +0.012 +0.012
+a world with 5 % more lift 
+   read: feet  -2.1  -2.5  -2.2  -1.2  -0.3  +0.6  +1.1  +1.8  +2.1 | secs -0.009 -0.014 -0.038 -0.057 -0.056 -0.051 -0.043 -0.036 -0.032 | sides  -1.8  -2.7  -1.8  -2.3  -2.2
+   true: feet  -2.0  -2.5  -2.2  -1.3  -0.4  +0.4  +1.1  +1.6  +2.0 | secs, like distance -0.005 -0.013 -0.037 -0.056 -0.056 -0.051 -0.044 -0.037 -0.030
+chances 83721 caught 0.9 | his start is his own on the play? different starts a man and season, median 2.0 | Savant's feet to go less start to landing -19.9  -2.0 +14.7
+
+catches of 100 chances our flight gives against MLB's own balls: feet, seconds, both
+  today      14 to 28 -0.7 +1.1 +0.4
+  today      28 to 50 +0.3 +0.6 +0.9
+  candidate  14 to 28 -0.8 -0.6 -1.4
+  candidate  28 to 50 +0.1 +0.1 +0.2
+
+played: balls off the wall in the air of 1,000 in play, and hits of 100 of them
+  g8 407.74, 60.0 height on it, ft 0.0 0.0 3.2
+  c0 399.11, 59.4 height on it, ft 0.0 0.0 3.2
+  c1 416.99, 58.8 height on it, ft 0.0 0.0 3.2

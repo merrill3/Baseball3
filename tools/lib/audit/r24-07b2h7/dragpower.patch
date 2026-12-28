@@ -1,0 +1,21 @@
+--- a/js/core/ball.js
++++ b/js/core/ball.js
+@@ -138,7 +138,7 @@
+     while (t < limit) {
+       // Drag and spin both count for more as the ball slows: (dragRef / speed)^(1/8), three square roots (515). After the first bounce the
+       // spin's lift and turn are gone and the drag is plain.
+-      const s = Math.sqrt(vr * vr + vh * vh), slow = land ? 1 : Math.sqrt(Math.sqrt(Math.sqrt(dragRef / (s > 20 ? s : 20)))), up = land ? 0 : lift * slow, pull = drag * slow;
++      const s = Math.sqrt(vr * vr + vh * vh), ref = dragRef / (s > 20 ? s : 20), eighth = land ? 1 : Math.sqrt(Math.sqrt(Math.sqrt(ref))), slow = land || B.powL === 0.125 ? eighth : Math.pow(ref, B.powL), up = land ? 0 : lift * slow, pull = drag * (land || B.powD === 0.125 ? eighth : Math.pow(ref, B.powD));
+       // Each step leans on the last one's push and moves the ball at its middle speed (Adams-Bashforth): plain steps lost 2.5 ft and
+       // .03 s on a fly (515).
+       const ar = -pull * s * vr - up * s * vh, ah = -pull * s * vh + up * s * vr - G, vr0 = vr, vh0 = vh;
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -1012,6 +1012,7 @@
+                        // 4.57, AVG .251 / .245, OBP .322 / .319, SLG .418 / .408, home runs 1.36 / 1.34. Rated teams (everyone 60,
+                        // the calibration's context) now play below the band: the league's 60 is the active players' average, and
+                        // the depth that also plays is below it.
++    powD: 0.125, powL: 0.125, // the powers of (dragRef / speed) by which the air's drag, and the spin's lift and turn, grow as the ball slows (617; as the game: 1/8)
+     dragRef: 140,      // ft/s (95 mph): the speed at which `drag` and `lift` are as given; in the air both grow as (dragRef / speed)^(1/8)
+     lift: 0.002626,    // full backspin's lift per foot at dragRef
+     // Its spin, from how the bat met it (507), in degrees. Backspin: the launch past u0, less a x the bat's own climb past 9. Sidespin: k x

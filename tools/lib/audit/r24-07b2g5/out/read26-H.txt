@@ -1,0 +1,42 @@
+
+#### m9cH, seeds [104, 105, 106, 107], against (2026,): of 60 pair gates fails 10, past luck 3 (seasons alone: 8 9 17 9)
+   RvR sinker middle -1.35 (0.22) | RvR sinker 90th -2.32 (0.20) | RvL sinker middle +1.07 (0.21) | LvL sinker 10th +2.05 (0.56) | RvL cutter 90th -2.53 (0.32) | RvL slider middle -3.06 (0.07) | RvL slider 90th -3.20 (0.22) | LvR slider middle -1.03 (0.24) | RvL curve 10th +2.93 (0.27) | RvL curve middle -1.18 (0.22) | LvR change 90th +2.30 (0.23)
+   four-seam  RvR  +0.3  -0.6  -1.0 | RvL  +1.6  +0.4  +0.4 | LvL  +0.3  -0.3  -0.7 | LvR  +0.3  +0.1  +1.0
+   sinker     RvR  +0.3  -1.4  -2.3 | RvL  +1.6  +1.1  +1.9 | LvL  +2.0  -0.3  -0.7 | LvR  -0.3  -0.2  +1.8
+   cutter     RvR  -0.0  -0.6  -0.5 | RvL  +2.0  -1.2  -2.5 | LvR  +0.6  -0.0  +0.3
+   slider     RvR  +0.3  -1.0  -0.1 | RvL  -0.2  -3.1  -3.2 | LvL  +0.2  -0.4  +0.6 | LvR  -0.1  -1.0  +0.0
+   curve      RvR  +0.8  -0.4  -0.2 | RvL  +2.9  -1.2  -1.5 | LvR  +1.7  +0.1  +0.7
+   change     RvR  +1.6  -0.8  -1.4 | RvL  +0.2  -0.5  +0.2 | LvR  +0.4  +0.9  +2.3
+  old rows, less MLB (error): direction 50 right slider -1.51 (0.12) FAILS; direction 50 left change +1.16 (0.19) FAILS; direction 90 left change +2.40 (0.29) FAILS; climb span 10 -1.27 (0.13); climb middle 10 -0.02 (0.17); climb span 14 -0.99 (0.05); climb middle 14 -0.11 (0.16); climb span 18 -0.66 (0.03); climb middle 18 -0.01 (0.12); climb span 22 -0.09 (0.10); climb middle 22 +0.35 (0.18); climb span 26 +0.31 (0.15); climb middle 26 +0.32 (0.09); climb span 30 +0.52 (0.11); climb middle 30 +0.32 (0.09); climb span 35 +0.76 (0.07); climb middle 35 +0.36 (0.10); tie slope right, share +0.06 (0.00); tie scatter right, share -0.05 (0.01); tie slope left, share -0.08 (0.01); tie scatter left, share -0.04 (0.01); climb line to line -2.44 (0.11) FAILS; low balls wrong right +9.68 (0.06); low balls wrong left +8.22 (0.21); above 10 wrong +3.50 (0.07); hard flies the other way +9.24 (0.14); exit wrong +4.14 (0.11); launch wrong +3.44 (0.11); fouls +50.82 (0.13)
+  misses of 100 swings, FF SI FC SL ST CU CH FS: 20.56 13.92 23.06 32.52 32.87 32.85 34.33 33.38 all 25.23 | MLB 22.22 13.76 23.18 33.82 31.31 31.61 31.70 34.85 all 25.46
+  of 100 touched foul: 57.9 46.2 47.1 45.8 47.3 50.0 47.4 48.2 all 50.82 | MLB 57.8 46.7 51.7 49.3 50.8 50.2 45.5 48.1 all 51.56
+  fair balls: exit 10 50 90 70.3 92.5 105.0, 95 up 42.4; launch 10 50 90 -22.0 15.0 52.0, under 10 43.0, over 50 10.9
+  a season (error): K 22.551 (0.067), BB 8.465 (0.064), HR 1.325 (0.005), singles 4.982 (0.022), doubles 1.411 (0.010), triples 0.098 (0.004), PA 37.514 (0.039), runs 4.379 (0.018)
+  true spread between hitters: misses 5.73 of 100 (MLB 6.11); direction 4.05 (3.96); climb 3.35 (3.27); exit speed 1.89 (2.37); launch 4.42 (4.28)
+  the infield's row (583): low balls 85 mph up, degrees, right field plus, 5 10 25 50 75 90 95
+    right-handed bat: -40.3 -36.3 -27.0 -14.2 +2.3 +18.5 +26.9 | MLB -40.8 -38.0 -29.3 -17.1 +0.7 +17.5 +27.4 | less MLB +0.5 +1.7 +2.3 +2.9 +1.6 +1.0 -0.5 | middle's error 0.32 | middle v R -14.1, v L -14.4 (less MLB +2.9, +2.9)
+    left-handed bat: -24.9 -16.6 -0.4 +16.6 +29.4 +37.9 +41.5 | MLB -24.7 -14.9 +1.7 +17.9 +30.3 +37.3 +40.5 | less MLB -0.2 -1.7 -2.1 -1.3 -0.9 +0.6 +1.0 | middle's error 0.21 | middle v R +16.7, v L +16.3 (less MLB -1.6, -0.2)
+    true spread between batters of the mean direction, all low balls: 3.3 degrees (1001 batter seasons of 100 up), MLB 3.6; 85 up alone 3.6
+  failing gates that are right-handed hitters against left-handers: 6 (sinker middle; cutter 90th; slider middle; slider 90th; curve 10th; curve middle)
+  usual fastball less the season's own mean of fours and sinkers, by pitcher: sd 0.10
+
+#### m9cHA, seeds [104, 105, 106, 107], against (2026,): of 60 pair gates fails 10, past luck 3 (seasons alone: 12 7 15 9)
+   RvR sinker middle -1.38 (0.30) | RvR sinker 90th -2.16 (0.22) | LvR sinker 90th +2.30 (0.09) | RvL cutter 90th -2.64 (0.29) | RvL slider middle -2.85 (0.25) | RvL slider 90th -3.21 (0.17) | RvL curve 10th +2.35 (0.21) | RvL curve middle -1.25 (0.17) | LvR curve 10th +2.09 (0.28) | LvR change 90th +2.28 (0.19)
+   four-seam  RvR  +0.2  -0.6  -0.9 | RvL  +1.6  +0.5  +0.4 | LvL  -0.1  -0.4  -0.8 | LvR  +0.4  +0.4  +1.1
+   sinker     RvR  +0.4  -1.4  -2.2 | RvL  +1.8  +0.9  +1.4 | LvL  +1.9  -0.1  -0.9 | LvR  -0.1  +0.0  +2.3
+   cutter     RvR  -0.3  -0.9  -0.9 | RvL  +2.0  -1.3  -2.6 | LvR  +0.6  +0.0  +0.4
+   slider     RvR  +0.3  -0.9  -0.0 | RvL  -0.2  -2.8  -3.2 | LvL  -0.2  -0.6  +0.4 | LvR  +0.0  -1.0  +0.2
+   curve      RvR  +0.8  -0.6  -0.5 | RvL  +2.3  -1.3  -1.0 | LvR  +2.1  -0.0  +0.8
+   change     RvR  +1.5  -0.5  -1.2 | RvL  +0.4  -0.4  +0.6 | LvR  +0.5  +1.0  +2.3
+  old rows, less MLB (error): direction 50 right cutter -1.05 (0.12) FAILS; direction 50 right slider -1.43 (0.20) FAILS; direction 10 left curve +2.13 (0.31) FAILS; direction 50 left change +1.20 (0.09) FAILS; direction 90 left change +2.30 (0.19) FAILS; climb span 10 -1.25 (0.07); climb middle 10 -0.02 (0.12); climb span 14 -1.03 (0.07); climb middle 14 -0.02 (0.08); climb span 18 -0.74 (0.02); climb middle 18 +0.00 (0.13); climb span 22 -0.16 (0.12); climb middle 22 +0.29 (0.14); climb span 26 +0.36 (0.04); climb middle 26 +0.33 (0.09); climb span 30 +0.64 (0.18); climb middle 30 +0.26 (0.10); climb span 35 +0.81 (0.10); climb middle 35 +0.29 (0.07); tie slope right, share +0.06 (0.00); tie scatter right, share -0.05 (0.01); tie slope left, share -0.08 (0.01); tie scatter left, share -0.04 (0.01); climb line to line -2.26 (0.02) FAILS; low balls wrong right +9.72 (0.20); low balls wrong left +7.08 (0.29); above 10 wrong +3.67 (0.05); hard flies the other way +9.40 (0.22); exit wrong +4.20 (0.19); launch wrong +3.17 (0.08); fouls +51.96 (0.09)
+  misses of 100 swings, FF SI FC SL ST CU CH FS: 20.56 13.68 22.63 32.46 33.08 32.31 34.22 34.25 all 25.10 | MLB 22.22 13.76 23.18 33.82 31.31 31.61 31.70 34.85 all 25.46
+  of 100 touched foul: 59.1 48.0 47.6 46.5 48.2 50.9 48.7 49.8 all 51.96 | MLB 57.8 46.7 51.7 49.3 50.8 50.2 45.5 48.1 all 51.56
+  fair balls: exit 10 50 90 70.2 92.5 105.0, 95 up 42.5; launch 10 50 90 -21.0 14.0 51.0, under 10 43.1, over 50 10.6
+  a season (error): K 23.095 (0.118), BB 8.557 (0.105), HR 1.316 (0.014), singles 4.989 (0.027), doubles 1.432 (0.008), triples 0.091 (0.003), PA 37.597 (0.046), runs 4.417 (0.028)
+  true spread between hitters: misses 5.76 of 100 (MLB 6.11); direction 4.03 (3.96); climb 3.32 (3.27); exit speed 1.95 (2.37); launch 4.43 (4.28)
+  the infield's row (583): low balls 85 mph up, degrees, right field plus, 5 10 25 50 75 90 95
+    right-handed bat: -40.7 -36.9 -27.9 -15.3 +1.2 +17.0 +25.9 | MLB -40.8 -38.0 -29.3 -17.1 +0.7 +17.5 +27.4 | less MLB +0.1 +1.1 +1.4 +1.8 +0.5 -0.5 -1.5 | middle's error 0.19 | middle v R -15.1, v L -15.7 (less MLB +1.9, +1.6)
+    left-handed bat: -23.7 -14.9 +1.2 +17.7 +30.0 +38.3 +41.7 | MLB -24.7 -14.9 +1.7 +17.9 +30.3 +37.3 +40.5 | less MLB +1.0 +0.0 -0.5 -0.2 -0.3 +1.0 +1.2 | middle's error 0.20 | middle v R +17.9, v L +17.3 (less MLB -0.4, +0.8)
+    true spread between batters of the mean direction, all low balls: 3.3 degrees (992 batter seasons of 100 up), MLB 3.6; 85 up alone 3.6
+  failing gates that are right-handed hitters against left-handers: 5 (cutter 90th; slider middle; slider 90th; curve 10th; curve middle)
+  usual fastball less the season's own mean of fours and sinkers, by pitcher: sd 0.11

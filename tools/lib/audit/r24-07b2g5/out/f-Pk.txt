@@ -1,0 +1,7 @@
+
+#### Pk: left over 4331 to 3724 | keep -0.298 1.688 4.844 1.482 1.696 0.000 0.000 graze 15 | {}
+  fouls of 100 touched 50.8; glanced 37.1 | MLB 51.4 51.0 51.3
+  odd 24-25  left over 2789 | foul by depth MLB 76 59 45 40 55 71 less -12.6 -7.7 -0.3 +4.5 +3.1 +7.9 | by height, low mid high -2 -2 -0 -0 +1 +9 / -13 -7 +0 +6 +4 +7 / -15 -12 -2 +6 +1 +5 | by turn -0 +0 +9 +4 -1 -4 +2 +7 -0 -1 -1
+  2026       left over 2558 | foul by depth MLB 76 59 45 40 55 72 less -12.6 -7.6 -0.4 +4.3 +2.5 +7.1 | by height, low mid high -1 -0 +1 -2 -0 +10 / -12 -7 -0 +6 +4 +5 / -15 -11 -2 +5 +0 +6 | by turn -1 -1 +8 +2 -2 -4 +2 +8 +1 -0 -0
+   low R, 85 up, wrong 5 degrees: 68 67 70 |   low L, 85 up, wrong 5 degrees: 56 56 44 |   mid R, 85 up, wrong 5 degrees: 32 40 31 |   mid L, 85 up, wrong 5 degrees: 38 41 40 |   air R, 85 up, wrong 5 degrees: 26 33 27 |   air L, 85 up, wrong 5 degrees: 30 34 32 |
+  fair balls by launch (-20 0 10 25 40 60) ours 11.5 19.3 13.9 21.3 18.1 11.9 3.9 was 10.8 18.6 13.7 20.7 17.2 12.7 6.3 MLB 10.8 18.7 13.7 22.0 17.5 11.2 6.1 / 10.5 18.8 13.9 22.1 17.7 10.9 6.0 / 10.2 18.7 13.8 22.1 17.6 11.3 6.3

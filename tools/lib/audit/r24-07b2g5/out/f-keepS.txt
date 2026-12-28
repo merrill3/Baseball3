@@ -1,0 +1,6 @@
+
+#### keepS: left over 2619 to 2096 | keep -0.733 2.214 12.806 1.345 1.004 graze 28 | {'at': -4.55}
+  fouls of 100 touched 49.2; glanced 33.3 | MLB 51.4 51.0 51.3
+  odd 24-25  left over 2279 | foul by depth MLB 76 59 45 40 55 71 less -10.9 -8.5 -2.6 +1.8 +1.6 +8.9 | by height, low mid high -2 -4 -3 -3 -0 +10 / -11 -8 -2 +3 +3 +8 / -13 -12 -4 +4 -0 +6 | by turn -3 -3 +8 +7 +5 +1 +1 -2 -7 +4 +17
+  2026       left over 2091 | foul by depth MLB 76 59 45 40 55 72 less -10.9 -8.4 -2.7 +1.5 +1.1 +8.0 | by height, low mid high -1 -2 -2 -5 -2 +10 / -11 -8 -3 +3 +3 +6 / -13 -11 -3 +3 -1 +7 | by turn -4 -5 +6 +5 +4 +0 +0 -0 -6 +4 +18
+   low R, 85 up, wrong 5 degrees: 63 62 66 |   low L, 85 up, wrong 5 degrees: 54 55 43 |   mid R, 85 up, wrong 5 degrees: 31 38 32 |   mid L, 85 up, wrong 5 degrees: 38 40 43 |   air R, 85 up, wrong 5 degrees: 28 35 34 |   air L, 85 up, wrong 5 degrees: 30 36 33 |

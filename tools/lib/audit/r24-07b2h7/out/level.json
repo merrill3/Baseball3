@@ -1,0 +1,1 @@
+{"lift+drag": {"BALL.lift": 0.94616, "BALL.drag": 1.0175}, "lift+drag+sat": {"BALL.lift": 0.96948, "BALL.drag": 1.01946, "BALL.bend.sat": 1.0884}, "lift+drag+W": {"BALL.lift": 0.96627, "BALL.drag": 1.02298, "BALL.bend.W": 1.0453}, "lift+drag+sat+W": {"BALL.lift": 2.62737, "BALL.drag": 1.25166, "BALL.bend.sat": 2.86471, "BALL.bend.W": 2.99011}}

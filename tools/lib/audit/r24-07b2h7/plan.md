@@ -1,0 +1,11 @@
+# 7b2h7 (state.md 617): the flight's level, the fences and the outfielders' hands. Told before any fit (Dec 28, 2026)
+**Known before:** 606's and 612's tables (today's flight at the ground) and `sens612.py` (what each number moves).
+**Part 1, the level** (fitted on 2024 and 2026, even games; read on odd games, each year, 2025 beside)
+1. **Lift and drag alone won't do it** (7 in 10). The seconds ask for 6 to 8 % less lift; that also shortens low flies and lengthens high ones, and the drag that takes the high ones back takes too much off 15 to 25 degrees. Best two numbers: time out in 2 to 5 of 9 cells, or feet out in 2 to 4.
+2. With `sat` (and `W` if needed): distance and time both in for 2024 and 2026 (6 in 10). `sat` up 20 to 40 %, lift within 5 %, drag +1 to +2 %.
+3. **2025 fails its distance gate** in 2 to 5 cells (+2.5 to +4 ft). One drag number that makes our flight 2025's: +1.6 % (1.3 to 2).
+4. 🚩 **The five sides fail whatever the level** (9 in 10): from the other line to the pull line today's gaps run 6.7 ft apart and the gate's window is 3. So **every gate at once isn't reached**, and the paper stops at one candidate.
+**Part 2:** pulled high flies get 1 to 3 ft shorter still (-7 to -11); center's long high flies come down 2 to 4 ft; the hang by sides drops .07 to .09 alike, so the other line stays +.12 and the pull line goes to about -.02. The spread of like balls moves under .4 ft at every launch but 14 to 22, where less lift narrows it by up to 1 ft. 545's shape moves under .6 ft.
+**Part 3:** homers at the same ball fall by .4 to .6 of 100 fair on 2024 and 2026. Fences that make them level come in by 3 to 5 ft on the whole, most in right field and by the pull lines; against MLB's own they then stand 1 to 3 ft *near*. Hits off the wall rise: doubles +.02 to +.05 a team-game, triples about the same.
+**Part 4, inferred:** caught at 28 to 50 +.2 to +.6 of 100 (feet give back, seconds take); 14 to 28 -.3 to -.8. **Played** (108 to 111): flies caught at 28 to 50 within .7 of `g8`'s; 14 to 28 down .5 to 2.
+**Part 5, played:** homers within .06 of `g8`'s, runs within .08, hits of balls in play up .001 to .004; tag-ups from third tried less by 1 to 3 of 100; low balls through and liners caught within .5 of 100.
