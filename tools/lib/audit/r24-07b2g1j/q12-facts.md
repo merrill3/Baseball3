@@ -65,10 +65,10 @@ Words. "Direction": Savant's attack direction, the way the bat's sweet spot move
 4. WHAT THE NEIGHBOURS DO (less, 10 50 90, whole cells; 2026 after the bar; out/q12-forms.txt)
    slider  RvR  +.8 -.7 -.7 | +.1 -1.5 -1.1    LvL +2.3 +1.1 +.9 | +.6 +.1 +.7     LvR +1.2 -.6 -.7 | +1.4 -.2 -.5
    curve   RvL +1.8 -.9 -1.3 | +2.0 -1.8 -2.3  LvL +1.8 +.3 +1.8 | +1.3 -.1 -.9
-   The other slow pitches show the same signs, smaller. The three leads of part 3, in every pair (out/q12b.txt, four runs):
-   A. The count. From no strikes to two, the 10th of "less" falls in every kind and pair with enough swings: sliders +2.8 to +.1 (RvR), +4.8 to +1.1 (RvL), +4.0 to +1.3 (LvL), +3.2 to +.6 (LvR); curves +3.5 to -.2, +4.5 to .0, +4.7 to +1.0; four-seamers +.2 to -1.8, +1.7 to +.3, +1.9 to +1.0, +.8 to -1.7. 2026 the same way in all but two cutter rows' size. So ours turns to the opposite field with two strikes by 1 to 4.5 degrees more than MLB's.
+   The other pairs mostly show the same signs, smaller; left v left is up at every point. The three leads of part 3, in every pair (out/q12b.txt, four runs):
+   A. The count. From no strikes to two, the 10th of "less" falls in every kind and pair with enough swings: sliders +2.8 to +.1 (RvR), +4.8 to +1.1 (RvL), +4.0 to +1.3 (LvL), +3.2 to +.6 (LvR); curves +3.5 to -.2, +4.5 to .0, +4.7 to +1.0; four-seamers +.2 to -1.8, +1.7 to +.3, +1.9 to +1.0, +.8 to -1.7. 2026 falls in every one too (RvL cutters and changeups by only .1 and .2). So with two strikes ours turns farther to the opposite field than MLB's, mostly by 1 to 4.5 degrees.
    B. Speed inside a kind. RvR curves: slow -2.3 -3.4 -2.4, fast +2.8 +.4 +.2. RvR sliders -.5 -1.5 -.5 and +1.6 -.1 -.3. RvR changeups -.1 -2.5 -2.5 and +2.2 +.8 +.5. MLB's middle on RvR curves goes from +14 (slow) to +4 (fast), ours +11 to +5. The two halves cancel in the whole cell.
-   C. Height. High sliders at the 90th: -2.6 (RvR), -3.9 (RvL), -1.0 (LvL), -3.6 (LvR); 2026 -2.9 -6.6 -1.5 -2.7. High cutters -2.9 -4.3 -3.1 -3.6. High changeups -3.0 -2.3 -.2 -1.9. Low ones are +.8 to +2.9 for most. Curves less so. These cancel too.
+   C. Height. High sliders at the 90th: -2.6 (RvR), -3.9 (RvL), -1.0 (LvL), -3.6 (LvR); 2026 -2.9 -6.6 -1.5 -2.7. High cutters -2.9 -4.3 -3.1 -3.6. High changeups -3.0 -2.3 -.2 -1.9. Low ones are +.6 to +2.9 but for RvL sliders (-.3). Curves show it less. These cancel too.
 
 5. WHAT WAS RULED OUT, AND HOW (measured)
    - The model's own draws: eight fresh sets of draws, each cell failed in all eight (2026: RvR curve middle 8 of 8, LvR curve 10th 6 of 8, RvL slider 10th 3 of 8, where the miss is +1.5).
