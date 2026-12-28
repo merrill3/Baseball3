@@ -10,7 +10,7 @@ r("  function flight(c, park) {","""  function batSpin(W, ev, la, aa) {
     return (p + 2.5 * (Z * Math.cos(t) - X * Math.sin(t))) * k;
   }
   function flight(c, park) {""")
-r("const d = Math.sign(slip)","const d = Math.sign(slip)") if s.count("const d = Math.sign(slip)")==1 else None
 r("d = Math.sign(slip) * Math.min(","d = (slip < 0 && B.way && B.way.push !== undefined ? B.way.push : 1) * Math.sign(slip) * Math.min(")
 s=s.replace("B3.ball = {","B3.batSpin84 = batSpin; B3.ball = {",1)
+r("loss += Q.circle[1];","loss += Q.circle[1];\n    if (B.way && B.way.dent && Q.circle && far < Q.circle[0]) loss = Math.max(loss, B.way.dent);")
 open(p,'w').write(s)

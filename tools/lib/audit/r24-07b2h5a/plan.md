@@ -15,3 +15,16 @@
 | ... "stop at -30" | 574's rows again: 37 15 10 for the catcher; hits within 2 to 3, but 13 too many at 50 to 60 mph |
 | Reach on Savant's own distance | moves less than 1 cell for either |
 | A build named | no (7 in 10). The fault then lies after the bat: the bounce of a steep, spinning ball on dirt |
+
+## Added after the bat's spin was sized, the clocks read (`out/hop1.txt`) and two searches; before any chop on the field was read
+**Found on the way:** on steep chops the clock of "stop at -30" is the clock of the bat's own spin on ground that gives no push forward. So the arm `dBn` (no push forward) is a question, not a candidate.
+**A question about the ground, `dent`:** Cross measured on clay (tennis balls) that the ground's push acts ahead of the ball's middle, 4 mm in a soft bounce, up to 11 mm in a hard slanted one. For a solid ball that rolls off, an offset o costs 5/7 x o/R x (1 + bounce) x downward speed: the very form of our `loss`. Ours (.1125 at 95 ft/s) is an offset of 5.8 mm, the circle's .1 is 5.2 mm; but ours falls with the square of forward speed, so a chop keeps only the circle's.
+Arms: the bat's spin, the first 13 ft's loss at least that of 11, 17 and 22 mm (.212, .328, .425); balls whose loss is already greater are untouched.
+
+| | I expect |
+|---|---|
+| Bat's spin, today's ground: chops | as today, a little worse |
+| No push forward | near "stop at -30" under -45, less between -45 and -30 |
+| 11 mm | a third of the way from today to MLB in the catcher's share |
+| The offset chops ask for | 15 to 20 mm: past what clay showed |
+| Balls through of 1,000, bat's spin | up 5 to 10 (all low balls spin about 500 rpm more) |
