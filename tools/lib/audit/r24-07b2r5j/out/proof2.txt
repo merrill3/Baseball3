@@ -1,0 +1,6 @@
+built game's seconds less the reader's: mean +0.106 (home .53 less .42 is .11), sd 0.069 (clean .33 with the reader's .068 is .337) | his own error sd 0.227 (part A's 0.229)
+how cleanly it was caught, as the built game drew it: 6142 draws, mean +0.003, sd 0.326
+MLB  none out 79.3 one out 83.4 left 79.5 center 88.2 right 77.4 all 82.2 | outs of tries 2.3
+  (a) the sheet's: part A's parts, today's bat                       none out -0.65 (0.02; -0.80 to -0.50) one out +0.23 (0.01; +0.14 to +0.34) left -0.01 (0.02; -0.20 to +0.14) center +1.59 (0.02; +1.45 to +1.74) right -2.03 (0.03; -2.27 to -1.86) | outs of tries 2.4
+  (b) the built game's parts                                         none out -0.40 (0.02; -0.56 to -0.25) one out +0.43 (0.02; +0.30 to +0.59) left +0.36 (0.03; +0.08 to +0.61) center +1.88 (0.02; +1.77 to +1.99) right -2.02 (0.01; -2.15 to -1.93) | outs of tries 2.3
+  (c) the built game's, but part A's error of judging, arms and legs none out -0.37 (0.01; -0.50 to -0.29) one out +0.46 (0.02; +0.36 to +0.59) left +0.22 (0.02; -0.02 to +0.39) center +1.81 (0.02; +1.71 to +1.94) right -1.73 (0.02; -1.82 to -1.55) | outs of tries 2.4

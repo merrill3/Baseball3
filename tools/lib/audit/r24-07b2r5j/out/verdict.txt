@@ -1,0 +1,37 @@
+THE GATES: MLB; a8 (error: the larger of four seasons' and counting's); g8; room left to the gate, in errors
+  A1 home, none out           79.3 (luck 1.1) |  78.5 (0.8) |  76.0 | -0.8 of 5 | 5.1
+  A1 home, one out            83.5 (luck 0.7) |  83.4 (0.5) |  76.4 | -0.1 of 5 | 10.3
+  A2 home, left               79.6 (luck 1.1) |  81.2 (0.8) |  73.3 | +1.6 of 6 | 5.8
+  A2 home, center             88.3 (luck 0.8) |  89.5 (0.6) |  85.7 | +1.3 of 6 | 8.5
+  A2 home, right              77.4 (luck 1.1) |  74.6 (0.8) |  68.6 | -2.7 of 6 | 4.0
+  A3 home, outs of tries       2.3 (luck 0.2) |   2.3 (0.2) |   2.9 | -0.0 of 2 | 11.0
+  A4 third, none out          39.2 (luck 0.9) |  38.7 (0.6) |  34.3 | -0.5 of 5 | 7.2
+  A5 third, none out, left    13.7 (luck 1.2) |  12.3 (0.7) |   7.2 | -1.4 of 6 | 6.1
+  A5 center                   45.9 (luck 1.5) |  48.0 (1.1) |  43.2 | +2.1 of 6 | 3.6
+  A5 right                    53.4 (luck 1.7) |  54.5 (1.8) |  51.8 | +1.0 of 6 | 2.8
+  open: third, one out        26.6 (luck 0.7) |  32.7 (0.5) |  33.4 | +6.0 of 5 | -2.1   <-- OUT
+  open: third, outs of tries   3.7 (luck 0.4) |   1.1 (0.1) |   5.5 | -2.6 of 2 | -4.2   <-- OUT
+  A6 first to third          less g8 +0.1 (0.4) of 3 | room 6.7 errors
+  A6 second to home          less g8 +0.0 (0.7) of 3 | room 4.2 errors
+  A6 first to home, double   less g8 +0.4 (0.7) of 3 | room 3.9 errors
+
+READS. Tries of 100, outs of 100 tries [outs]
+  all                            MLB  4508  82.2  2.3 [85] | a8  8622  81.9  2.3 [164] | g8  8698  76.3  2.9 [195]
+  runner under 27 ft/s           MLB  1542  81.1  2.1 [26] | a8  2425  75.6  3.2 [59] | g8  2454  71.1  3.3 [57]
+  27 to 28.3                     MLB  1589  82.6  2.7 [36] | a8  3986  83.1  2.0 [67] | g8  4037  76.7  3.0 [93]
+  28.3 up                        MLB  1377  83.1  2.0 [23] | a8  2211  86.7  2.0 [38] | g8  2207  81.3  2.5 [45]
+  fast, 0 to .3 s to spare       MLB   125  36.0 22.2 [10] | a8   171  54.4 21.5 [20] | g8   140   8.6 75.0 [9]
+  slow, 0 to .3 s                MLB   144  61.1  5.7 [5] | a8   238  49.2 15.4 [18] | g8   220  20.9 50.0 [23]
+  across, within .6 s            MLB   210  74.3  7.7 [12] | a8   471  66.9  8.3 [26] | g8   508  51.2 25.8 [67]
+  nearly straight in, within .6  MLB   579  39.9 11.7 [27] | a8   987  41.5 12.7 [52] | g8   980  16.6 30.1 [49]
+  caught 220 to 260 ft           MLB   669  35.7 15.9 [38] | a8  1295  42.1 13.4 [73] | g8  1332  11.0 43.2 [63]
+  260 to 300                     MLB  1251  87.4  4.0 [44] | a8  2442  86.5  4.0 [84] | g8  2353  82.3  6.8 [131]
+  left                           MLB  1299  79.5  2.5 [26] | a8  2705  81.2  2.1 [47] | g8  2701  73.3  3.1 [61]
+  center                         MLB  1765  88.2  1.2 [18] | a8  3036  89.5  1.8 [48] | g8  3167  85.7  1.9 [51]
+  right                          MLB  1444  77.4  3.7 [41] | a8  2881  74.6  3.2 [69] | g8  2830  68.6  4.3 [83]
+  the choice, MLB   : half go at +0.12, width 0.41, inside bands of distance 0.56
+  the choice, a8    : half go at +0.14, width 0.42, inside bands of distance 0.46
+  the choice, g8    : half go at +0.37, width 0.20, inside bands of distance 0.25
+  where the outs come, MLB                  9 22 41 24 4 (85 outs)
+  where the outs come, a8                   5 34 24 25 12 (164 outs) | against MLB's as one line: largest gap 0.12, by luck 0.338; the whole line 0.330
+  where the outs come, part A, six seasons  14 79 7 1 0 (181 outs) | against MLB's as one line: largest gap 0.63, by luck 0.000; the whole line 0.000
