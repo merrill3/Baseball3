@@ -1,0 +1,28 @@
+## (2026,) 226249
+a foot inside is worth, in out in front, by pair, near and slow (steps would say the same inside a foot):
+    RvR near 4.06 slow 2.11 | RvL near 4.70 slow 6.31 | LvL near 3.84 slow 1.43 | LvR near 5.21 slow 6.41
+  nothing                                      own hand x inside, in a ft: near -1.03 slow -4.43 | left in a swing without it 6.3529 | its slope 
+  break toward him x inside                    own hand x inside, in a ft: near -3.40 slow -4.01 | left in a swing without it 6.3410 | its slope -0.182 +1.291
+  release side x inside                        own hand x inside, in a ft: near -0.25 slow -3.73 | left in a swing without it 6.3191 | its slope -0.260 -0.958
+  angle across at the plate x inside           own hand x inside, in a ft: near +0.14 slow -2.01 | left in a swing without it 6.3115 | its slope +0.495 +0.813
+  release side squared, side                   own hand x inside, in a ft: near -0.95 slow -4.40 | left in a swing without it 6.3498 | its slope -0.323 -0.220
+  break squared                                own hand x inside, in a ft: near -1.21 slow -4.44 | left in a swing without it 6.3513 | its slope +0.276 -0.077
+  angle across squared                         own hand x inside, in a ft: near -1.35 slow -4.77 | left in a swing without it 6.3506 | its slope -0.005 +0.043
+  rise x inside                                own hand x inside, in a ft: near -1.07 slow -4.42 | left in a swing without it 6.3522 | its slope -0.329 -0.341
+  gap x inside                                 own hand x inside, in a ft: near -1.02 slow -4.43 | left in a swing without it 6.3528 | its slope +1.429 +0.249
+  speed x inside                               own hand x inside, in a ft: near -1.02 slow -4.43 | left in a swing without it 6.3528 | its slope -0.301 -0.266
+  side it was on 10 ft out, steps              own hand x inside, in a ft: near -0.05 slow -3.06 | left in a swing without it 6.3210 | its slope 
+  side 10 ft out x inside, and squared         own hand x inside, in a ft: near +0.10 slow -1.69 | left in a swing without it 6.3067 | its slope +3.928 -1.245 -3.803 -2.356 +2.187 +2.079
+  side it was on 20 ft out, steps              own hand x inside, in a ft: near -0.27 slow -3.46 | left in a swing without it 6.3261 | its slope 
+  side 20 ft out x inside, and squared         own hand x inside, in a ft: near +0.04 slow -1.85 | left in a swing without it 6.3087 | its slope +0.080 -1.871 -0.841 -0.560 +1.915 +1.785
+  side it was on 30 ft out, steps              own hand x inside, in a ft: near -0.62 slow -3.97 | left in a swing without it 6.3370 | its slope 
+  side 30 ft out x inside, and squared         own hand x inside, in a ft: near -0.07 slow -2.16 | left in a swing without it 6.3110 | its slope -0.277 -1.532 -0.325 -0.222 +1.433 +1.295
+  side it was on 40 ft out, steps              own hand x inside, in a ft: near -0.80 slow -4.21 | left in a swing without it 6.3441 | its slope 
+  side 40 ft out x inside, and squared         own hand x inside, in a ft: near -0.23 slow -2.66 | left in a swing without it 6.3135 | its slope -0.289 -1.245 -0.157 -0.102 +0.852 +0.727
+  break x inside, release side x inside        own hand x inside, in a ft: near -2.21 slow -3.78 | left in a swing without it 6.3107 | its slope +0.963 +0.888 -0.687 -0.857
+  angle across x inside, release side x inside, break x inside own hand x inside, in a ft: near -2.22 slow -3.78 | left in a swing without it 6.3106 | its slope +2.654 +2.123 -1.678 -1.220 +2.208 +1.451
+inside each pair: slope of angle across x inside; break x inside; release side x inside (slow pitches)
+   RvR +0.73 (0.06)  +1.45 (0.09)  -0.10 (0.10)
+   RvL +0.50 (0.06)  +0.79 (0.10)  -0.35 (0.10)
+   LvL +0.51 (0.10)  +0.95 (0.17)  -0.44 (0.16)
+   LvR +0.57 (0.05)  +0.93 (0.07)  -0.16 (0.08)

@@ -1,0 +1,3 @@
+# 7b2g1e: how many inches a ms is worth on the bench near a pitcher's fastball, to turn the share's inches into ms.   python3 -W ignore inch.py
+import os; os.chdir('../r24-07b2g1b'); import sys; sys.path.insert(0,'.'); from door import *
+d=swings(100000,seed=5); write(d); p=json.load(open('out/door-k6.json')); near=(d.gap<1.5).values; e=[told(d,run(setup({**p,**{k:p[k]+s for k in p if k[0]=='m' and k[1:].isdigit()}}),'ich')) for s in (-3,3)]; m=near&(e[0].c>0).values&(e[1].c>0).values; print('inches a ms, near his fastball: %.3f; so 1.45 in is %.1f ms'%((e[1].front[m].mean()-e[0].front[m].mean())/6,1.45/abs((e[1].front[m].mean()-e[0].front[m].mean())/6)))
