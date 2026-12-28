@@ -7,6 +7,8 @@
 ## 1. Pitcher Ratings, Tendencies & Locating Layer (Locked — Category 2)
 
 ### Retiring `Deception`
+> **Dec 28, 2026 (owner's choice):** a new hidden trait named Deception comes in with a different, measured job (where hitters meet a pitcher's pitches at the same stuff); if ratings are shown again it is among them. DESIGN.md section 10.2. What follows is the retirement of the old rating and stands.
+
 * Remove `Deception` as a major standalone rating (currently driving `pit.deception` unread share and `pit.soft` mishit exit-speed loss).
 * Redistribute its whiff and timing responsibilities across **`Velocity`** and **`Movement`** (neither rating owns 100% of whiffs or timing), while moving a much-reduced general deception element into **`Craftiness`**.
 
