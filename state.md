@@ -31358,6 +31358,27 @@ By seconds to spare, the same reader on both (so its fault is in both; shapes, n
 2. **Left field, on its own:** the runner against the throw, by depth, with second to home as its second leg. Count tries and outs by where the ball was had; no toss is needed for that.
 3. Then the candidate: left field, one out at second, speed at home, on 623 to 626.
 
+**13. Added on the architect's word: what each reader lacked, and would a chain do?** (our own seasons only; told first; `chain.py`, `out/chain.txt`)
+
+*How mine differ from the readers that passed (HANDOFF's table).* Those read **one runner at a time and two numbers, his start and his ask, with seen, unseen and his error held** at what the game has. Mine freed what they held: part 1 seven numbers over four kinds of play at once, part 2 his error and the luck. Their own zeros were .02 to .04 s off (622), about the size of `pick`'s miss here; a reader asked only for start and ask can't show that its *spread* is wrong. So their passes stand for the start and the ask, and say nothing for `sure` or `luck`.
+
+*What mine lacked, as far as I can name it:*
+- **Part 1:** the scatter of the outfielder's start (measured, mended: half the turn's miss). And the seconds on hits: our tosses put a ball that got by him too late (measured, .23 s at half a turn, 1.5 s at a full one). Giving the hits their own slope didn't cure it; the cause inside the tosses isn't named.
+- **Part 2:** who waits halfway for the ball to drop. The game starts 14 of 100 there, the reader saw 9, and those runners are 1.2 s later than it thinks. Its missing judgment error (`dropJudge`) wasn't the reason: with it in, the share didn't rise. Unnamed past that.
+
+*The chain, each link on its own cause, the ones before it held.* Read less put in, in errors:
+| Link | Numbers | `hbf`, 591 to 598 | `hbf`, eight fresh | `cF` less `hbf`, each set | Verdict |
+|---|---|---|---|---|---|
+| 1 second to third | turn, `third` | **-2.2**, -.6 | -.4, 1.2 | **2.3 2.5**; 1.4 1.5 | misses narrowly |
+| 2 third to home | `home`, seen, unseen, `plate` | -.8 1.4 -.7 -.6 | -1.0 .9 -.7 -1.2 | 1.2 -.7 1.1 1.2; 1.3 -.4 1.2 1.5 | **passes** |
+| 3 two-out hits, little turn | `pick` | **4.3** | **6.0** | **-2.6**; **-3.9** | fails, and by 3.0 and 4.4 with all the rest held true |
+
+- **So yes, in part: a chain is readable where the joint fit isn't, for the four numbers at home.** The hits were the bad link, and the joint fit carried their fault into `home`, unseen and `plate`.
+- **🚩 But its pass is a blunt one.** Its errors on our 11,000 flies are .05 for `home` and `plate` and .045 for unseen, three times the joint fit's. MLB has 4,500 such flies, so expect about .08. **The glove's move (.07) would then be under one error: a chain could say `home` isn't far wrong, not whether it is .53 or .60.**
+- **Told:** link 2 passes (right), links 1 and 3 pass (wrong), all three at once 1 in 4.
+- **I read no MLB row with it:** the brief stops part 1 at a failed control, and this is a new reader. The architect rules on whether link 2 is worth one reading.
+- **For left field** the same lesson holds: count tries and outs, and don't size on tosses until who waits halfway is right.
+
 **To test it:** in `tools/lib/audit/r24-07b2r6/`, `out/ctl1.txt`, `ctl1b.txt`, `ctl2.txt`, `ctl2b.txt` (controls), `left.txt` and `shapes.txt` (part 2), `faults.txt`, `extra.txt` and `counts.txt` (part 3). Each script's first line has its command; they need the data under `/root`, rebuilt by the hand-off. `plan.md` holds what was told, pushed before each reading.
 
 **Branch:** `claude/r24-07b2r6`. Nothing merged, no pull request, `docs/plan.md` untouched.
