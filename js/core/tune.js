@@ -337,6 +337,9 @@
     // (Aggressive, Lift), else 0, until R2.2 reads them continuously. 41 and 59 cut a 50 +- 12.2 draw (rounded) 24 : 51 : 24,
     // the old 1 : 2 : 1 mix. (The tendencies were the bucket words until R2.0b; Aim, the third, is retired.)
     bucket: { low: 41, high: 59 },
+    // Step 7b2p2 (Claude's default, off): true gives each new league's players their own hidden draws (B3.players.dealOf). It is read only when
+    // a league is made; after that the players carry it, so a franchise keeps its draws whatever this says.
+    deal: false,
     // R2.2e: the engine reads the tendencies continuously, (v - 50) / sd (GEN.sd's 12.2: one SD of the draw); `bucket` above
     // stays only for the words in the tools (genleague.js) and tests.
     tend: { sd: 12.2 },

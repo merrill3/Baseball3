@@ -9,6 +9,7 @@
 //   B3.ratings.bucket(v)          a continuous tendency (1-99) as the old three buckets' word: -1, 0 or 1 (R2.0b; from R2.2e
 //                                 the engine reads the tendencies continuously, so only tools and tests use it)
 //   B3.ratings.timingOf(player)   his hidden timing draws (R2.2c): { l, c } normal z's from his id, never saved (0s without one)
+//   B3.ratings.drawId(player)     the text his hidden draws hang on: his id, after his league's tag (player.deal) if he has one
 //   B3.ratings.idZ(player, tag)   a fixed normal z from the player's id and a tag (R2.3k2a: Game Calling's draw), 0 without an id
 //   B3.ratings.AVG, MIN, MAX      the scale: an average big-leaguer's rating (50; it was 60 until the ratings overhaul's
 //                                 R2.0a, Dec 11, 2026) and the bounds, 1-99 (owner's choice, Dec 11: 20-99 until R2.0b; big
@@ -147,11 +148,17 @@
   // independent draws; plain FNV-1a left R2.1c's own ivb and rpm draws correlated -0.80 across players.
   // The mixed draws are kept (state.md 532a): the same string always gives the same number, and a pitcher's hidden draws were worked out
   // again on nearly every pitch, a quarter of a game's time. Emptied when full, so a long franchise can't fill the memory.
+  // Whose hidden draws they are (step 7b2p2, state.md 555): his id, after his league's own tag (player.deal) if he has one. Ids are the same in
+  // every league, so without the tag every league deals the same hidden traits. The tag comes from the league's seed when the player is
+  // made (B3.players.dealOf, RATE.deal) and stays on him, saved with him: a player made without one keeps the plain id's draws for good.
+  function drawId(player) { return player.deal === undefined ? player.id : player.deal + '-' + player.id; }
+
   const drawn = new Map(), DRAWN_MAX = 200000;
   function rubberZ(player, mix) {
-    const id = player.id;
-    if (id === undefined || id === null) return 0;
+    const id = drawId(player);
+    if (player.id === undefined || player.id === null) return 0;
     const s = String(id);
+    if (player.deal !== undefined) mix = true; // with a league's tag the plain hash isn't even enough (555)
     if (mix) {
       let z = drawn.get(s);
       if (z === undefined) {
@@ -179,29 +186,28 @@
   // All 0 without an id (e too: the type's median efficiency).
   function typeZ(id, type, k) { return rubberZ({ id: String(id) + '|' + type + '|' + k }, true); }
   function residOf(player, type) {
-    const id = player.id;
-    if (id === undefined || id === null) return { v: 0, h: 0, s: 0, spd: 0, e: 0, u: 0 };
+    if (player.id === undefined || player.id === null) return { v: 0, h: 0, s: 0, spd: 0, e: 0, u: 0 };
+    const id = drawId(player);
     const out = {};
     for (const k of ['v', 'h', 's', 'spd', 'e', 'u']) out[k] = typeZ(id, type, k);
     return out;
   }
-  function likingOf(player, type) { return player.id === undefined || player.id === null ? 0 : typeZ(player.id, type, 'u'); }
+  function likingOf(player, type) { return player.id === undefined || player.id === null ? 0 : typeZ(drawId(player), type, 'u'); }
 
   // His hidden timing (R2.2c, spec 6.1, owner's choice; Claude's default, as residOf: from his id, never saved, not in the overall,
   // not shown): { l, c } independent normal z's for his early / late lean and his timing consistency (B3.tune.TIMING.lean, cons).
   // Both 0 without an id.
   function timingOf(player) {
-    const id = player.id;
-    if (id === undefined || id === null) return { l: 0, c: 0 };
+    if (player.id === undefined || player.id === null) return { l: 0, c: 0 };
+    const id = drawId(player);
     return { l: rubberZ({ id: String(id) + '|timing|lean' }, true), c: rubberZ({ id: String(id) + '|timing|cons' }, true) };
   }
 
   // A fixed draw from the player's id and a tag (R2.3k2a, Claude's default, as timingOf): a normal z within +-3, 0 without an id.
   // Game Calling is drawn with it (B3.players.gameCallingOf), so new and old leagues alike get it without the league's rng.
   function idZ(player, tag) {
-    const id = player.id;
-    if (id === undefined || id === null) return 0;
-    return rubberZ({ id: String(id) + '|' + tag }, true);
+    if (player.id === undefined || player.id === null) return 0;
+    return rubberZ({ id: String(drawId(player)) + '|' + tag }, true);
   }
 
   // The same for a hitter's hidden ways of hitting (hooks), its id apart so that a loose league can salt it (tools/lib/audit/rule/season.js).
@@ -318,7 +324,7 @@
     bat.timingCons = Math.exp(T.TIMING.cons * tz.c);
     // Hidden ways of hitting (R2.4 steps 4b14, 4b18b and 4b19; as his timing, from his id): how much his swings vary, whether he lofts the
     // ball, whether he is a high-ball or a low-ball hitter (B3.tune.BAT and SWING).
-    for (const k of ['steady', 'loft', 'highLow']) bat[k] = hiddenZ(player.id, k);
+    for (const k of ['steady', 'loft', 'highLow']) bat[k] = hiddenZ(drawId(player), k);
     bat.aggressiveness = tendZ(tendencyOf(player, 'aggressiveness'));
     bat.swingPath = tendZ(tendencyOf(player, 'swingPath'));
     for (const k of PITCHER_TEND) tendencyOf(player, k); // checked
@@ -442,6 +448,7 @@
     residOf: residOf,
     timingOf: timingOf,
     idZ: idZ,
+    drawId: drawId,
     usePull: usePull, likingOf: likingOf, pitchWeight: pitchWeight, usualMix: usualMix,
     putAway: putAway
   };

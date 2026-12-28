@@ -237,7 +237,7 @@
   function share(L, p) {
     const base = p.pos === 'C' ? REST.share.C : REST.share.any;
     const old = p.age >= REST.old.age ? REST.old.less : 0;
-    const j = ((hash(p.id) % 1000) / 999 - 0.5) * 2 * REST.jitter;
+    const j = ((hash(B3.ratings.drawId(p)) % 1000) / 999 - 0.5) * 2 * REST.jitter;
     return Math.min(1, base - old + j);
   }
 
@@ -490,9 +490,11 @@
       for (const id in m.by) {
         m.seq = Math.max(m.seq, +id.slice(1) || 0);
         m.used[B3.names.key(m.by[id].first, m.by[id].last)] = 1;
+        if (m.by[id].deal !== undefined) m.deal = m.by[id].deal; // the league's tag, as its players carry it (B3.players.dealOf)
       }
     }
     const rng = B3.rng.create('sign:' + S.seed + ':' + t.id + ':' + day + ':' + m.seq), ctx = { seq: m.seq, used: m.used };
+    if (m.deal !== undefined) ctx.deal = m.deal;
     const age = MOVES.sign.age[0] + rng.int(MOVES.sign.age[1] - MOVES.sign.age[0] + 1);
     const p = pit ? B3.players.pitcher(rng, ctx, { role: what, tier: 'reserve', age: age })
       : B3.players.hitter(rng, ctx, { pos: what, tier: 'reserve', age: age });
