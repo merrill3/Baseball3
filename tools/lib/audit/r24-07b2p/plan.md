@@ -43,3 +43,9 @@ Base: `r24-07b2r3/arms/c1.json`. With the levers: `arms/v1.json`. Written after 
 | 551's five runner rows | | 57.5 80.1 45.0 73.8 30.6 | the same | yes |
 | `whole.py`; `hitspread.py` | | 1.4 | 1.4; strikeouts' spread the same | read |
 | 2026 alone | | | the fastball .24 to .35 short; the steps pass but splitters' slow end | read |
+
+**After the first try (v1, seeds 104 to 107), before the second (v2)**
+- v1 passes 54 of 55 gates. Curves' spread inside a game is .103 under (gate .1). *My reader first rounded that to .10 and called it a pass; it no longer rounds.*
+- **Splitters weren't the only kind near the fastballs: changeups are 1.01.** So in v2 .95 is for four-seamers, sinkers, changeups and splitters, and 1.12 for the four that break (cutters, sliders, sweepers, curves). Told: .96 and 1.13; the farthest kind .07 off.
+- **Sinkers read .16 of spread where .27 was built** (`sinker52.py`): his own sinkers are part of the fastball they are measured against, so only his share of four-seamers shows. Built .55 it should read MLB's places (told -.82 -.57 -.43 -.25 -.12; MLB -.81 -.54 -.41 -.28 -.10).
+- Everything else in v2 is v1's, and told the same as v1 got it.

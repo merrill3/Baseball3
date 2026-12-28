@@ -1,0 +1,9 @@
+first to third, a single     MLB 33.2 out 2.0 | c1 57.5 (0.4) out 3.1 | v1 58.5 (0.4) out 3.5 +1.05 (0.28)
+second to home, a single     MLB 68.3 out 3.1 | c1 80.1 (0.4) out 1.9 | v1 80.2 (0.4) out 1.8 +0.12 (0.61)
+first to home, a double      MLB 39.8 out 7.1 | c1 45.0 (0.5) out 3.5 | v1 44.9 (0.5) out 3.8 -0.03 (0.67)
+third to home, a caught fly  MLB 80.4 out 2.3 | c1 73.8 (0.6) out 3.0 | v1 72.7 (0.7) out 2.9 -1.10 (0.65)
+second to third, a caught fly MLB 30.2 out 3.7 | c1 30.6 (0.5) out 5.1 | v1 31.7 (0.5) out 5.7 +1.15 (0.47)
+steals c1     tries 0.800 a team-game, safe 78.9 | change +0.000 (0.000), +0.00 (0.00) | the odds of a try, summed: off first: goes 32.54 of 1,000 asks; off second: goes 9.68 of 1,000 asks;
+steals v1     tries 0.796 a team-game, safe 79.2 | change -0.004 (0.007), +0.34 (0.72) | the odds of a try, summed: off first: goes 32.27 of 1,000 asks; off second: goes 9.41 of 1,000 asks;
+c1 off first: asked 665096, goes 32.54 of 1,000, his speed 27.42, two out 39.4 of 100; steals tried 13102 | off second: asked 419368, goes 9.68 of 1,000, his speed 27.48, two out 43.0 of 100; steals tried 2451 | odds read with the new lead on and off 54221, different 0
+v1 off first: asked 673149, goes 32.27 of 1,000, his speed 27.43, two out 39.4 of 100; steals tried 13126 | off second: asked 417987, goes 9.41 of 1,000, his speed 27.50, two out 43.3 of 100; steals tried 2343 | odds read with the new lead on and off 54556, different 0

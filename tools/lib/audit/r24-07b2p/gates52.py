@@ -55,7 +55,7 @@ if __name__=='__main__':
             l='%-22s %7s'%(r,W.get(r,'read'))
             for a in A:
                 v=G[a]['v'][r]; t='%.2f'%v
-                if a not in('mlb','mlb26'): D=round(v-G['mlb']['v'][r],2); t+=' (%+.2f)'%D; f=r in W and abs(D)>W[r]+1e-9; t+='*' if f else ' '; bad[a]+=[r] if f else []
+                if a not in('mlb','mlb26'): D=v-G['mlb']['v'][r]; t+=' (%+.2f)'%D; f=r in W and abs(D)>W[r]; t+='*' if f else ' '; bad[a]+=[r] if f else []
                 l+=' %15s'%t
             print(l)
         for a in A[2:]: print(a,'fails %d of %d:'%(len(bad[a]),len(W)),', '.join(bad[a]))
