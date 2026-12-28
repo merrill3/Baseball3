@@ -1,0 +1,26 @@
+(2024, 2025) speed bands ((90, 98), (98, 130)) edges [np.float64(-27.5), np.float64(-22.5), np.float64(-17.5), np.float64(-12.5), np.float64(-7.5), np.float64(-2.5), np.float64(2.5), np.float64(7.5), np.float64(12.5), np.float64(17.5), np.float64(22.5), np.float64(27.5)]
+      3B 90 up    .   -5  +11  +12   +4   -3   +1   +2   -2   -7  -26
+      3B 98 up    .    .   +3  +10   +2   -7   -1   +4   -3   -8   -8
+      SS 90 up  +18  +14   +8   +1   +1   -1   +0   -2   -3   -2   -7
+      SS 98 up   -0   +4   +5   +0   +0   -2   -3   -3   -6   -6   -7
+      2B 90 up   +2   +1   -1   -4   -2   -3   -2   -3   -4   -9  -10
+      2B 98 up   -1   -1   -0   -4   -3   -5   -4   -7   -6   -8   -8
+P0-E   all: 10 past 8 of 63 read, by third short second [6, 3, 1], mean less MLB +4.3 +2.1 -2.1 || teammate's balls out: 10 past 8 of 63 read, by third short second [5, 2, 3], mean less MLB -1.2 +0.5 -3.8
+P5-E   all: 12 past 8 of 63 read, by third short second [6, 5, 1], mean less MLB +5.9 +3.1 -0.9 || teammate's balls out: 8 past 8 of 63 read, by third short second [4, 3, 1], mean less MLB +0.4 +1.5 -2.5
+P10-E  all: 16 past 8 of 63 read, by third short second [9, 5, 2], mean less MLB +7.5 +4.1 -0.1 || teammate's balls out: 11 past 8 of 63 read, by third short second [6, 4, 1], mean less MLB +2.1 +2.5 -1.6
+D0-E   all: 13 past 8 of 63 read, by third short second [8, 4, 1], mean less MLB +5.9 +2.7 -1.7 || teammate's balls out: 9 past 8 of 63 read, by third short second [5, 3, 1], mean less MLB +0.6 +1.0 -3.3
+v0-E   all: 27 past 8 of 63 read, by third short second [13, 8, 6], mean less MLB +8.1 +6.6 +2.9 || teammate's balls out: 19 past 8 of 63 read, by third short second [9, 6, 4], mean less MLB +2.6 +4.7 +1.3
+b1L-E  all: 15 past 8 of 63 read, by third short second [7, 5, 3], mean less MLB +5.0 +4.2 +0.7 || teammate's balls out: 11 past 8 of 63 read, by third short second [5, 4, 2], mean less MLB -1.0 +2.2 -1.2
+(2026,) speed bands ((90, 98), (98, 130)) edges [np.float64(-27.5), np.float64(-22.5), np.float64(-17.5), np.float64(-12.5), np.float64(-7.5), np.float64(-2.5), np.float64(2.5), np.float64(7.5), np.float64(12.5), np.float64(17.5), np.float64(22.5), np.float64(27.5)]
+      3B 90 up    .    .  +11   +8   +5   -5   +2   +2   -6   -9    .
+      3B 98 up    .    .   +2  +10   -2   -9   -4   +1   -4   -3    .
+      SS 90 up    .   +8   +5   +2   -0   +2   -0   -2   -4   -6   -9
+      SS 98 up    .   +6   +7   +1   -0   -4   -2   -3   -5   -3   -8
+      2B 90 up   +1   +4   +2   -2   -3   -3   -3   -5   -1   -6   -7
+      2B 98 up   +1   +2   -0   -3   -6   -5   -5   -6   -8   -5   -9
+P0-E   all: 10 past 8 of 58 read, by third short second [6, 3, 1], mean less MLB +3.0 +0.4 -1.8 || teammate's balls out: 8 past 8 of 58 read, by third short second [5, 1, 2], mean less MLB -0.0 -0.8 -3.1
+P5-E   all: 11 past 8 of 58 read, by third short second [6, 3, 2], mean less MLB +4.5 +1.5 -0.8 || teammate's balls out: 7 past 8 of 58 read, by third short second [4, 3, 0], mean less MLB +1.4 +0.4 -2.1
+P10-E  all: 12 past 8 of 58 read, by third short second [6, 3, 3], mean less MLB +6.2 +2.4 +0.0 || teammate's balls out: 7 past 8 of 58 read, by third short second [4, 3, 0], mean less MLB +3.1 +1.4 -1.1
+D0-E   all: 11 past 8 of 58 read, by third short second [6, 3, 2], mean less MLB +4.1 +1.0 -1.4 || teammate's balls out: 7 past 8 of 58 read, by third short second [4, 2, 1], mean less MLB +1.3 -0.1 -2.6
+v0-E   all: 26 past 8 of 58 read, by third short second [12, 5, 9], mean less MLB +6.0 +4.8 +3.1 || teammate's balls out: 20 past 8 of 58 read, by third short second [9, 4, 7], mean less MLB +3.1 +3.4 +1.6
+b1L-E  all: 18 past 8 of 58 read, by third short second [8, 4, 6], mean less MLB +3.4 +2.8 +0.7 || teammate's balls out: 14 past 8 of 58 read, by third short second [6, 4, 4], mean less MLB -0.2 +1.2 -1.1

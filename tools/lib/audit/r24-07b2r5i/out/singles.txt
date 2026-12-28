@@ -1,0 +1,5 @@
+a8 less g8, singles a team-game by season: +0.022 +0.044 +0.019 +0.112 | singles +0.049 (0.022), empty +0.021 (0.012), third +0.006 (0.005), other +0.022 (0.008), pa -0.009 (0.046), pa_empty -0.020 (0.014), pa_third +0.014 (0.023), rate_empty +0.110 (0.049), rate_third +0.117 (0.170), rate_other +0.181 (0.057)
+a7 less g4, singles a team-game by season: -0.005 -0.082 -0.009 +0.037 | singles -0.015 (0.025), empty -0.000 (0.017), third -0.007 (0.004), other -0.008 (0.007), pa -0.075 (0.068), pa_empty +0.004 (0.022), pa_third -0.022 (0.015), rate_empty -0.003 (0.077), rate_third -0.111 (0.091), rate_other -0.000 (0.060)
+a5 less g4, singles a team-game by season: -0.029 -0.015 +0.037 +0.030 | singles +0.006 (0.016), empty +0.008 (0.007), third -0.001 (0.004), other -0.001 (0.011), pa -0.046 (0.064), pa_empty +0.026 (0.036), pa_third -0.043 (0.038), rate_empty +0.022 (0.038), rate_third +0.138 (0.031), rate_other +0.024 (0.087)
+error by counting alone, four seasons against four: 0.021; six against six 0.017
+the second try on both bats, eight pairs: +0.017 (0.019)

@@ -91,3 +91,14 @@ THE QUESTIONS
    6. How big is Savant's error in attack direction and in the intercept point, and does it grow on deep contact or slow bats? We assume 3.8 degrees.
    7. Which reading here is most likely to mislead us, and what one check would you run first?
 ```
+
+## The answer (pasted by the owner Dec 28, 2026; saved whole in `answers/2026-12-28-1620-1.md`)
+**Its MLB side is tested (`state.md` 591a, `tools/lib/audit/r24arch/out/cut14.txt`): the direction's meaning is right (read at Savant); the 2026 step is real but came over three years and is half or more a changed pool of left-handed hitters, not shown to be the cameras; our files' `plate_x` is the front in all three years. The model's side is the bat session's (note 593). Short form, the architect's:**
+- Savant's attack direction is the way the sweet spot is *moving* at contact, not the way the bat points.
+- In 2026 every right-handed hitter's cell moved about +.8 degrees against left-handed hitters', on every kind of pitch and against both hands, and MLB's spread inside a hitter fell the same year: it says a tracking or frame change, not hitters. Checks named: by park; switch hitters; spray against attack direction on squared-up balls; the side at contact (`intercept x`) in place of `plate_x`.
+- Holding break across right v right and left v right stretches a line over break that doesn't overlap: four-seamers blow up (+1.8), curves vanish (+.6). So "right v right pulls curves and changeups more" may be right-handed hitters against left-handed ones, on every pitch.
+- Our own scatter: the hitter's stance and lean work against each other (its sum says about -.40 between them), and our spread between hitters shrinks on slow pitches where MLB's doesn't.
+- Left v right curves aren't right v left sliders: where the ball is met carries the curve's miss, the middle carries the slider's.
+- Deep contact: the knob still leads, so the sweet spot moves to the opposite field more than the barrel's angle says; and only held-back swings touch a ball that deep (survivors). Fields that could flag it: bat speed against the hitter's own, attack angle against tilt, swing length against the hitter's own, the side at contact.
+- Our 3.8 degrees of camera error is likely too large (1.5 to 2.5 on full swings is its guess).
+- It says 2026's `plate_x` is at the plate's middle. *Our own files read the front in all three years (576, part 0): to be checked again, not taken.*

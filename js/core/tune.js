@@ -104,6 +104,8 @@
     own: null,         // R2.4 step 4b10b: his own draws from his id for where he aims and how long and wide he misses (B3.ratings; null: none)
     relief: false,     // a reliever's own factor on the CPU's use (CPU.pitch.relief)
     putAway: null,     // the put-away pitch (his best-graded type); null: the CPU picks by pitch type
+    usual: undefined,  // his usual fastball, mph: four-seamer and sinker as he throws them (B3.ratings, only with TIMING.off on; 7b2g1n, state.md 592).
+                       // It must be listed here: inputs() below hands a game only the names in this list, and without it gapOff falls back to velo
     aim: 0             // tendency (R2.3m: Zone Intent, (v - 50) / 50 x RATE.zoneK; below 0 nibbles, above 0 attacks): the CPU's pitch
                        // targets (B3.tune.CPU.pitch aimZone, aimSide, inset, nibble). 0 only for a pitcher without ratings, as
                        // BAT.aggressiveness (the retired Aim's pin at 0, R2.0b-R2.3, is gone)
@@ -924,6 +926,8 @@
                        // under its center goes the other way, a topped one to the pull side
     },
     steer: null,       // MLB's own rule for the direction in place of `dir` (7b2a, state.md 534; tools/lib/audit/r24-07b2a/arms); null: off. It may carry `open` and `turn.pow` (7b2e, state.md 538)
+    // The working bat's parts (7b2g1n, state.md 586), all left out in 546's arm: rise (degrees by the pitch's rise in inches, x and y; climb: degrees an inch over 6),
+    // side and high (the turn an inch, a share more a foot inside, a foot over 2.4; [fastballs, cutters, slow pitches]), tie (climb x the bat's own draw of direction).
     bat: null,         // where the bat meets the ball for its two angles, by pitch type, and how it points and climbs there, as MLB's bats do (7b2g1, state.md 546;
                        // tools/lib/audit/r24-07b2g1/arms); null: off, and the direction and climb hang on SWING.along's place alone. It works with `steer`.
     pathPull: 1.938,   // R2.3j3b (K1, state.md 298; owner's choice, Dec 18): degrees toward the pull side a SD of Swing Path; Lift pulls more
@@ -954,6 +958,12 @@
     cons: 0.045,
     // Ms later (below 0: earlier) by count, [balls][strikes] (4b10d, 527): he looks for a fastball early in the count and waits with two strikes.
     wait: [[-2.6, 1.31, 3.6], [-3.03, 0.66, 2.84], [-4.88, -1.08, 1.97], [-4.88, -4.34, -0.64]],
+    off: null,         // the working bat's *when* error (7b2g1n; m9, state.md 581 and 586): set for the pitcher's own fastballs (pit.usual); null: off.
+                       // gap: mph under them; mid, sd: ms at each gap. late: a ms for each ms his fastball makes the hitter late; left: mph a left-hander's
+                       // fastball counts more, OUR league's gap between the hands (.13; MLB's own is 1.44). up, toward, side: ms an inch of rise over 8, an
+                       // inch of break toward the hitter, a foot of release side, [near the fastball, 6.5 mph under]. angle, slow: ms a degree the ball
+                       // comes across, a foot inside (bend: degrees an inch of break; slow: x the gap). change: ms on change-ups and splitters. count:
+                       // x `wait` and keep: ms, [fastballs, cutters, breaking, offspeed]. at, early, lateCost: SWING.mistime's, early by gap.
     readShare: 0.45    // share of an unread speed change that shows up as timing error (hitters adjust mid-swing)
   };
 
@@ -1162,6 +1172,10 @@
     // and 120 are a choice). home: more on an outfielder's throw to the plate (561, 570, 570g: measured; its cause isn't known). third: more a
     // runner asks before he tags for third (570). sure: his error in judging at average Baserunning (561), which with the outs after the catch
     // also sets the seconds he asks for. hits: the same clock on hits, not built yet; nothing reads it.
+    // Step 7b2r5j (state.md 589, 597, 599), three words more, each left out: off. { .., home: 0.53, plate: 0.25, clean: 0.33, luck: 0.34 }: on an
+    // outfielder's throw to the plate only. plate: more a runner asks before he tags for home. clean: how cleanly it was caught, one draw's sd on
+    // the throw's start, which the runner sees. luck: everything after, one draw's sd on the ball's arrival, which he doesn't. The four were
+    // sized together on MLB's flies, and home, plate and luck trade against each other: never change one alone.
     // With the clock on, a tag-up reads neither pickTurn, catchTurn nor accel, nor the size of CPU.tagup.need (only that his base has one).
     clock: null,
     frontSp: 5,        // degrees: a grounder hit left of this is in front of a runner on second (he holds till it's through)

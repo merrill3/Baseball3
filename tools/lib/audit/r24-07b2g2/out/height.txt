@@ -1,0 +1,54 @@
+
+four-seam, sinker, touched: direction by height [0.8, 1.5, 1.9, 2.3, 2.7, 3.1, 3.6, 4.2], less MLB (each type and pair weighed as MLB has them)
+  MLB      -0.3   -2.3   -4.1   -5.8   -7.4   -9.4  -12.6
+  bench    +0.8   +0.3   +0.2   +0.2   +0.2   -0.2   +1.0
+  m9       +1.3   +0.8   +0.7   +0.4   -0.1   -0.3   +0.8
+  r1       -3.3   -2.6   -1.7   -0.7   +0.2   +1.4   +4.1
+
+four-seam, sinker, fair and low: direction by height [0.8, 1.5, 1.9, 2.3, 2.7, 3.1, 3.6, 4.2], less MLB (each type and pair weighed as MLB has them)
+  MLB      -3.9   -5.7   -7.3   -8.2   -9.0  -10.4  -12.9
+  bench    +0.7   +0.8   +0.7   -0.3   -1.1   -1.7   -1.6
+  m9       +1.9   +1.2   +0.8   -0.1   -1.0   -1.5   -0.6
+  r1       -2.3   -1.9   -0.9   -0.4   +0.0   +0.8   +2.6
+
+cutter, touched: direction by height [0.8, 1.5, 1.9, 2.3, 2.7, 3.1, 3.6, 4.2], less MLB (each type and pair weighed as MLB has them)
+  MLB      +7.0   +5.4   +3.8   +1.1   -2.4   -7.2  -14.6
+  bench    +4.3   +2.4   +0.2   -1.0   -1.3   -0.6   +2.5
+  m9       +3.8   +1.9   +0.3   -0.6   -1.2   -0.8   +3.0
+  r1       +0.0   -0.4   -0.2   +1.2   +3.1   +6.3  +11.6
+
+cutter, fair and low: direction by height [0.8, 1.5, 1.9, 2.3, 2.7, 3.1, 3.6, 4.2], less MLB (each type and pair weighed as MLB has them)
+  MLB      +2.6   +0.4   -0.6   -2.9   -5.4   -7.7      .
+  bench    +1.7   +2.3   +0.1   -0.8   -1.7   -2.8      .
+  m9       +2.5   +2.1   -0.0   -0.7   -1.5   -2.4      .
+  r1       -1.8   -0.8   -0.7   +0.9   +2.3   +3.6      .
+
+slider, sweeper, curve, touched: direction by height [0.8, 1.5, 1.9, 2.3, 2.7, 3.1, 3.6, 4.2], less MLB (each type and pair weighed as MLB has them)
+  MLB     +11.6   +9.8   +7.6   +4.7   +0.6   -3.7   -8.5
+  bench    +0.9   +0.1   -0.5   -0.8   -0.1   +0.9   +3.1
+  m9       +1.7   +0.6   -0.2   -0.9   -0.7   -0.1   +2.4
+  r1       -0.6   -0.4   +0.4   +1.5   +3.3   +5.0   +6.8
+
+slider, sweeper, curve, fair and low: direction by height [0.8, 1.5, 1.9, 2.3, 2.7, 3.1, 3.6, 4.2], less MLB (each type and pair weighed as MLB has them)
+  MLB      +5.1   +3.7   +2.4   +1.1   -1.3   -1.5      .
+  bench    +2.3   +1.4   -0.0   -1.9   -1.8   -4.4      .
+  m9       +2.2   +1.0   -0.4   -2.1   -2.7   -5.1      .
+  r1       +0.6   +0.5   +0.5   +0.6   +1.7   -0.2      .
+
+change, splitter, touched: direction by height [0.8, 1.5, 1.9, 2.3, 2.7, 3.1, 3.6, 4.2], less MLB (each type and pair weighed as MLB has them)
+  MLB      +8.8   +7.5   +6.3   +4.7   +1.9   -0.7      .
+  bench    +2.2   +0.9   -0.3   -1.7   -2.0   -2.3      .
+  m9       +4.0   +2.4   +0.8   -1.1   -2.2   -3.8      .
+  r1       -3.9   -3.3   -2.7   -1.9   -0.3   +0.4      .
+
+change, splitter, fair and low: direction by height [0.8, 1.5, 1.9, 2.3, 2.7, 3.1, 3.6, 4.2], less MLB (each type and pair weighed as MLB has them)
+  MLB      +4.2   +2.4   +1.9   +0.9   +0.4   -1.2      .
+  bench    +2.4   +1.7   -0.2   -1.9   -4.3   -5.7      .
+  m9       +2.9   +2.2   -0.1   -2.3   -4.7   -8.3      .
+  r1       -2.9   -2.1   -2.4   -2.0   -2.4   -2.3      .
+
+## a tired pitcher: the usual fastball doesn't tire, his pitch does. Fastballs by mph under his usual, slow pitches by how far today's fastball is under his usual
+  ours: down (usual less today's four-seamer) by fade 0 .5 1 2 4: -0.17 -0.14 -0.05 0.06 0.30 shares 2 46 16 19 18
+  ours, ms: slow pitches (t 3 up) at the same gap to the usual, by down:  -15.1 -18.0 -20.1 -22.6 -24.7  n  [ 28754 123844 128106  24994   1089]
+  MLB slow pitches touched, inches in front: a mph faster pitch -0.932 (0.019); a mph harder usual fastball +0.538 (0.031); a mph today's four-seamers are under his usual -0.364 (0.044); sd of that 0.67 mph; n 106301
+  if hitters time today's fastball the last is minus the second; if his usual, zero
