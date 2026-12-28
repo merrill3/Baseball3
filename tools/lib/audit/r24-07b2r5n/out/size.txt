@@ -1,0 +1,14 @@
+IN THE AIR, under two out: the share of the halfway wait he keeps (0: goes as on a ball that clearly drops; 1: the game's rule). Points under the best; asks more at 0 and at 1
+  MLB 24-25                all            [3360] tries 26.8 | 0.00: 156.0 0.15: 87.1 0.30: 32.9 0.50: 0.0 0.75: 0.3 1.00: 35.1 | asks +0.15 (0.03), -0.01 (0.02)
+  MLB 24-25                may be caught  [ 190] tries 24.2 | 0.00: 25.6 0.15: 15.0 0.30: 6.5 0.50: 0.0 0.75: 3.7 1.00: 24.5 | asks +1.30 (0.16), -0.70 (0.08)
+  MLB 2026                 all            [1779] tries 26.3 | 0.00: 85.3 0.15: 48.2 0.30: 20.8 0.50: 2.9 0.75: 0.0 1.00: 8.9 | asks +0.14 (0.05), +0.01 (0.04)
+  MLB 2026                 may be caught  [  88] tries 14.8 | 0.00: 5.6 0.15: 2.9 0.30: 1.0 0.50: 0.0 0.75: 2.1 1.00: 8.8 | asks +1.73 (0.33), -0.50 (0.23)
+  ours, all                all            [5241] tries 22.6 | 0.00: 854.6 0.15: 611.3 0.30: 407.9 0.50: 204.0 0.75: 55.0 1.00: 0.0 | asks +0.45 (0.04), +0.15 (0.03)
+  ours, all                may be caught  [ 288] tries 14.2 | 0.00: 154.9 0.15: 127.2 0.30: 98.1 0.50: 59.0 0.75: 19.8 1.00: 0.0 | asks +2.40 (0.09), -0.12 (0.05)
+  ours, he went at once    all            [4278] tries 23.3 | 0.00: 4.4 0.15: 0.0 0.30: 0.4 0.50: 6.6 0.75: 19.9 1.00: 37.0 | asks +0.20 (0.02), +0.14 (0.03)
+  ours, he went at once    may be caught  [  85] tries 40.0 | 0.00: 1.5 0.15: 0.1 0.30: 0.0 0.50: 2.3 0.75: 9.3 1.00: 20.2 | asks +0.25 (0.15), -0.78 (0.07)
+
+TWO OUT: clock (+ sooner) and asks, both free; asks and points with the clock held
+  MLB 24-25  [3144] clock +0.23 (0.06) asks +0.35 (0.05) | ask: asks +0.16 (0.02) -10.7 | d.1: asks +0.24 (0.02) -3.2 | d.2: asks +0.33 (0.02) -0.2 | d.3: asks +0.43 (0.02) -0.9
+  MLB 2026   [1561] clock +0.20 (0.05) asks +0.31 (0.06) | ask: asks +0.14 (0.03) -4.6 | d.1: asks +0.22 (0.03) -1.1 | d.2: asks +0.31 (0.03) -0.0 | d.3: asks +0.39 (0.03) -0.8
+  hb10       [6212] clock +0.09 (0.02) asks +0.12 (0.02) | ask: asks +0.06 (0.01) -5.8 | d.1: asks +0.13 (0.01) -0.0 | d.2: asks +0.21 (0.01) -7.3 | d.3: asks +0.29 (0.01) -25.7

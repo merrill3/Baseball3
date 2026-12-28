@@ -1,13 +1,13 @@
-# 7b2r5n: first to third as the same reader reads MLB's plays and our own.   python3 -W ignore first.py ARM:DIR[:SEEDS] .. > out/first.txt
+# 7b2r5n: first to third as the same reader reads MLB's plays and our own. Runners going with the pitch are left IN ours, unmarked, as they are in MLB's (two out: only the share that isn't a full count, about .38 of them, since MLB's full counts are out).   python3 -W ignore first.py ARM:DIR[:SEEDS] .. > out/first.txt
 import sys,os; AR=[a.split(':') for a in sys.argv[1:]]; sys.argv=sys.argv[:1]; HH=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HH+'/../r24-07b2r5b']
 from hits import *
 from multiprocessing import Pool
 import pickle,subprocess
 r=pickle.load(open('/root/w9/r84.pkl','rb')); F_=dict(S=.75,U=.34,E=.23); S0=dict(d=0.,S=.75,U=.34,E=.23,a=0.); PS=dict(P0,one=True,ramp=(30.,120.,.45),tau=.74,eff=1.,turn=.33,rel=.33)
 def played(arm,D,S='104,105,106,107'):
-    nm_='own-'+arm+('' if S=='104,105,106,107' else '-'+S.replace(',','_')); P='/root/w9/%s.pkl'%nm_
+    nm_='all-'+arm+('' if S=='104,105,106,107' else '-'+S.replace(',','_')); P='/root/w9/%s.pkl'%nm_
     if not os.path.exists(P):
-        d=both.ours(arm,[int(x) for x in S.split(',')],D); d=d[d.kind.isin(KD)&(d.steal==0)].copy(); d['ab']=d.seed*1000000+d.play; d['id']=np.arange(len(d)); d['far']=np.hypot(d.px,d.py); d['p']=np.degrees(np.arctan2(d.px,d.py))
+        d=both.ours(arm,[int(x) for x in S.split(',')],D); rg=np.random.default_rng(7); d=d[d.kind.isin(KD)&((d.steal==0)|(d.outs<2)|(rg.random(len(d))<.38))].copy(); d['ab']=d.seed*1000000+d.play; d['id']=np.arange(len(d)); d['far']=np.hypot(d.px,d.py); d['p']=np.degrees(np.arctan2(d.px,d.py))
         b=d.drop_duplicates('ab'); b.assign(o=b.occ.astype(float),z=27.)[['ev','la','p','L','o','far','z']].values.astype('f4').tofile('/root/w9/%s.f32'%nm_); subprocess.run(['sh',HH+'/../r24-07b2r4/toss61.sh',nm_,HH+'/../r24-07b2h4/arms/g4.json','12','/root/w9/%s.f32'%nm_],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,stdin=subprocess.DEVNULL); d.to_pickle(P)
     O=pd.read_pickle(P).rename(columns={'true':'tru'}); ab=O.drop_duplicates('ab').ab.values; O=O[O.kind=='s13']
     return prep_(build(O[['ab','id','kind','outs','occ','pos','L','v','vb','arm','tried','out','tru','est','la','p','seed','goal','nb']].assign(occ=O.occ.astype(int),full=0),tosses(ab,nm_),r))

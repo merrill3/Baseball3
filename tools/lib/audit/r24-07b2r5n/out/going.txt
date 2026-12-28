@@ -1,0 +1,3 @@
+air u2     MLB  5178 tries 26.8 outs 3.0 | ours all  5272 tries 22.6 outs 2.0 | standing  5082 tries 20.2 outs 2.2 | going   190 tries 86.3 outs 0.6 (3.6 of 100) start kinds {0.0: 190}
+ground u2  MLB  4208 tries 32.5 outs 2.2 | ours all  5289 tries 37.2 outs 2.2 | standing  5100 tries 35.3 outs 2.4 | going   189 tries 88.9 outs 0.0 (3.6 of 100) start kinds {0.0: 189}
+two out    MLB  5019 tries 42.2 outs 1.2 (full count:   296 tries 77.0 outs 0.9; else  4722 tries 40.0 outs 1.2) | ours all  6608 tries 44.8 outs 2.9 | standing  5979 tries 40.4 outs 3.4 | going   629 tries 86.8 outs 0.7 (9.5 of 100) start kinds {0.0: 629}
