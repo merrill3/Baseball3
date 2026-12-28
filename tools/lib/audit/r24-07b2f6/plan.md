@@ -122,3 +122,4 @@
 3. Balls through show the same sign, weaker.
 4. The backhand: one number of seconds, .05 to .08 at all three; no-outs there times 2; mostly the longer throw at third and short, the pick-up at second.
 5. If the bench is run: the cells 6 to 11, gate missed (6 in 10).
+**After lean2, before lean3:** the pitch carries nothing (.00 to .02 of the tie); short's and second's depth don't go with exit speed. Neither simple reading is proven, and the tie is still read through who is charged. New read, charge-free: his START by the ball's direction, in the directions where the ball is his 9 times in 10 or more (cutting on the ball's side makes no slope); then the same within one batter's season, and within one batter's game. Told: MLB .10 to .15 of a degree a degree, ours 0; within the batter most of it stays (7 in 10); the shape flattens past 6 degrees aside, as a step does (6 in 10).
