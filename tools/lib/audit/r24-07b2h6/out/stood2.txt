@@ -1,0 +1,10 @@
+plays that teach the spots 42413 balls 128107
+spread of the usual spots at one side: depth, ft [np.float64(6.2), np.float64(3.9), np.float64(4.0)] degrees [np.float64(1.0), np.float64(1.4), np.float64(1.0)]
+balls 110324 caught of 100 61 
+feet a catch takes off the distance by launch ((12, 16), (17, 21), (22, 26), (27, 32), (33, 42), (12, 26), (14, 32)) | five made worlds, mean (error)
+  true at 5 ft up          -12.2   -9.0   -6.7   -5.1   -3.9   -8.4   -7.1
+  made, at the ground      +1.5 (0.8)   +0.4 (0.3)   +0.5 (0.6)   +1.7 (0.4)   +0.2 (0.6)   +0.5 (0.3)   +0.1 (0.2)
+  made, caught 2.5 ft up   -3.1 (1.0)   -3.0 (0.4)   -2.3 (0.5)   -0.8 (0.3)   -1.3 (0.5)   -2.3 (0.3)   -2.3 (0.1)
+  made, caught 5 ft up     -6.4 (0.8)   -6.0 (0.4)   -4.8 (0.4)   -3.2 (0.3)   -3.2 (0.5)   -4.9 (0.3)   -4.6 (0.2)
+  MLB                      -1.3 (2.6)   +2.9 (1.3)   +2.5 (1.4)   +1.7 (1.2)   +1.0 (1.2)   +1.4 (0.8)   +1.6 (0.5)
+  the height it was read at, ft (error)   1.8 (1.7)  -2.0 (1.0)  -1.8 (1.3)   0.0 (1.3)  -1.3 (1.8)  -0.8 (0.7)  -1.6 (0.6)
