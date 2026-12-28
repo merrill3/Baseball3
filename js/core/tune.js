@@ -1042,6 +1042,13 @@
     rollDecel: 17,     // ft/s per second a rolling ball slows in the infield (508, was 9.2: slow balls stop)
     turf: 10,          // ... and on the outfield grass, where the air's drag comes on top (521: at one rate for every speed, slow balls
                        // died 25 ft short of where MLB's are picked up and hard ones ran 25 ft too far)
+    // The ground (milestone R, step 7b2h2, state.md 553 and 557; null: off, the four numbers above). On: the ball keeps its spin from hop to
+    // hop, so only its slip against the ground costs it speed (the textbook's bounce: a solid ball that slides or grips), with bounceUp and
+    // bounceFric as they are; bounceOn, rollDecel and turf aren't read. spin: the topspin the bat's collision gave it, rpm: [level, per degree
+    // of launch, per degree of the bat's climb, per mph of exit speed], between spinEnds; loss: the share of its speed into the ground that
+    // every hop also takes from its speed forward; roll: ft/s per second it slows once it rolls, anywhere, with the air's drag on top.
+    // The arm's: { spin: [-5314, -158, 138.8, 53.9], spinEnds: [-6000, 9000], loss: 0.15, roll: 6 }.
+    ground: null,
     wallBack: 0.1,     // share of speed a ball keeps bouncing off the wall. R2.3j3b3 (the architect's named setting, 6.3 item 1q; j3t's, state.md 324): 0.1, was 0.2
     maxTime: 12,       // seconds: a guard
     reach: 8.3,        // feet: a fielder can catch a ball this high (with a reach or jump; Session 21: was 8)

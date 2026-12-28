@@ -92,6 +92,13 @@
   function pastBase(x, y) { return (y + Math.abs(x)) / Math.SQRT2 >= 90; }
   function dirOf(x, y) { return Math.atan2(x, y) / D2R; } // degrees from center, plus toward right field
   function fenceOf(path, p) { return B3.data.fenceAt(dirOf(p[1], p[2]), path.park); }
+  const BALL_R = 0.121; // feet: a ball's radius
+  // One hop with the spin kept (BALL.ground): [speed forward, speed up, rim speed] after it. vh: the speed into the ground; rim: the topspin's
+  // speed at the ball's rim. If friction can stop the slip the ball grips, and a solid ball's grip takes 2/7 of the slip; else it slides.
+  function hop(B, vr, vh, rim) {
+    const up = 1 + B.bounceUp, slip = vr - rim, d = Math.sign(slip) * Math.min(2 / 7 * Math.abs(slip), B.bounceFric * up * vh);
+    return [vr - d - Math.sign(vr) * Math.min(B.ground.loss * up * vh, Math.abs(vr) / 2), vh * B.bounceUp, rim + 2.5 * d];
+  }
   function flight(c, park) {
     const B = T().BALL, V = B.bend, dt = B.dt, every = B.sample;
     const v = c.ev * MPH, la = c.la * D2R;
@@ -112,6 +119,8 @@
     const drag = B.drag * air * B.live * ((1 + V.drag * rough / g) * (1 + B.dragSd * (c.dragZ || 0)));
     let vr = v * Math.cos(la), vh = v * Math.sin(la), h = low && low.height ? low.height + (B.startHeight - low.height) * Math.min(1, Math.max(0, (c.la - low.over[0]) / (low.over[1] - low.over[0]))) : B.startHeight, t = 0;
     let fair = null, short = false, decided = null, land = null, hr = null, wall = null, stop = null, dead = false;
+    const Q = B.ground; // BALL.ground: the ball's topspin off the bat, as its rim's speed in ft/s
+    let rim = Q ? Math.max(Q.spinEnds[0], Math.min(Q.spinEnds[1], Q.spin[0] + Q.spin[1] * c.la + Q.spin[2] * (c.aa === undefined ? 4 + 0.3 * c.la : c.aa) + Q.spin[3] * c.ev)) * Math.PI / 30 * BALL_R : 0;
     const pts = [[0, 0, 0, h, 0]];
     let next = every;
     const keep = () => pts.push([t, x, y, h, len(x, y)]);
@@ -162,7 +171,8 @@
         // BALL.grassFrom ft or more out): a flat liner keeps more of its speed than a steep one (521).
         const grass = first && c.la >= 10 && r >= B.grassFrom, floor = grass ? B.grassOn : B.bounceOn;
         const kept = Math.max(floor, 1 - (grass ? B.grassFric : B.bounceFric) * (1 + B.bounceUp) * Math.abs(vh) / Math.max(1, Math.abs(vr)));
-        vh = -vh * B.bounceUp; vr *= kept;
+        if (Q && !grass) { const o = hop(B, vr, Math.abs(vh), wall ? 0 : rim); vr = o[0]; vh = o[1]; rim = o[2]; }
+        else { if (Q) rim += 2.5 * vr * (1 - kept); vh = -vh * B.bounceUp; vr *= kept; } // on the grass its own rule takes the speed, and that friction turns the ball
         if (vh < B.rolling) break; // it rolls from here
       }
       if (land && fair === null) { rule(); if (dead) { keep(); break; } }
@@ -177,6 +187,10 @@
       if (v0 > 0 && go > 0 && sg > 0) {
         const v1 = Math.sqrt(go), u1 = (v0 - v1) / a, w = Math.sqrt(B.turf * drag), q0 = Math.atan(v1 * Math.sqrt(drag / B.turf)), c0 = Math.cos(q0);
         tEnd = u1 + q0 / w; run = (u) => (u <= u1 ? v0 * u - a * u * u / 2 : out + Math.log(Math.cos(q0 - w * (u - u1)) / c0) / drag);
+      }
+      if (Q && v0 > 0) { // BALL.ground: one roll everywhere, and the air
+        const w = Math.sqrt(Q.roll * drag), q0 = Math.atan(v0 * Math.sqrt(drag / Q.roll)), c0 = Math.cos(q0);
+        tEnd = q0 / w; run = (u) => Math.log(Math.cos(q0 - w * u) / c0) / drag;
       }
       const put = (u) => { const d = run(u); x = x0 + d * sx; y = y0 + d * sy; t = t0 + u; };
       const hits = () => (y > 0 && len(x, y) > near && len(x, y) > B3.data.fenceAt(dirOf(x, y), park) + 1e-6) || sideWall();
