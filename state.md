@@ -25795,3 +25795,64 @@ The catcher has 0 in every arm (MLB 6.7). Reach on ten jitters without the pitch
 - **Plan review before the dispatch (charter 5.10):** one goal (part A in `js/`, the same game as the scratch copy to the byte); its inputs are measured (the sheet's table says where each was) and the two that aren't are said so (`home`'s cause; the turn's 30 and 120 degrees, 548's); gates written first and unchanged; side effects listed (sacrifice flies, double plays, runs told); **the verdict on six fresh seeds, 549 to 554** (R5), not on 104 to 107, which the paper has seen; the lever off by default and `g4` still the base until I rule.
 - **Dispatched: 7b2r5a** (`docs/overhaul/r24/07b2r5a-flies.md`, report 575), a fresh cloud session on `claude/r24-07b2r5a`. *The one engine build. Beside it one paper: the infield's door (7b2f6c). The sheet's addendum for part B is the runner session finishing this same sheet.*
 - **Seeds:** 549 to 554 assigned to 7b2r5a's verdict. Unplayed from 555.
+
+### 575. Step 7b2r5a: the runner's clock on caught flies is built behind `BALL.clock` (off). It is the scratch game to the byte. On six fresh seasons every gate passes but one: third to home on flies to left, 6.6 over MLB (gate 6) (Dec 28, 2026)
+**For the architect first:** (1) **A2 misses in left field.** Nothing was tuned. (2) The double plays' -.019 does not stay. (3) `ARCHITECTURE.md` changed, so **the docs version must be bumped in `docs/plan.md`**; I left that file alone, as told.
+
+**1. The measure: tag-ups, six fresh seasons (549 to 554), arm `a5`; the mean, the spread of the seasons (sd), g4 on the same seeds, MLB 2024 to 2026**
+| Tries of 100 | MLB | `a5` (sd) | `g4` | Off MLB | Gate |
+|---|---|---|---|---|---|
+| Third to home, none out | 79.3 | 83.1 (1.0) | 77.5 | +3.8 of 5 | A1 pass |
+| ... one out | 83.5 | 88.3 (.9) | 76.0 | +4.8 of 5 | A1 pass, just |
+| ... **left** | 79.6 | **86.2** (1.8) | 75.0 | **+6.6 of 6** | **A2 miss** |
+| ... center | 88.3 | 92.7 (.8) | 85.1 | +4.4 of 6 | A2 pass |
+| ... right | 77.4 | 80.7 (1.6) | 68.4 | +3.3 of 6 | A2 pass |
+| ... outs of 100 tries | 2.3 | 2.5 (.3) | 3.0 | +.2 of 2 | A3 pass |
+| Second to third, none out | 39.2 | 37.7 (1.5) | 33.0 | -1.5 of 5 | A4 pass |
+| ... none out, left center right | 13.7 45.9 53.4 | 12.2 48.1 53.2 (1.1 1.6 2.9) | 5.3 43.0 49.4 | -1.5 +2.2 -.2 of 6 | A5 pass |
+| *open:* ... one out | 26.6 | 31.9 (1.2) | 32.9 | +5.3 | named beforehand |
+| *open:* ... outs of 100 tries | 3.7 | 1.1 (.4) | 5.7 | -2.6 | named beforehand |
+
+| Outs of 100 tries (told, not judged) | MLB | `a5` (sd) | `g4` |
+|---|---|---|---|
+| Third to home: none out, one out | 1.4 2.7 | 1.6 2.9 (.7 .5) | 3.1 2.9 |
+| ... left center right | 2.6 1.2 3.7 | 2.8 1.5 3.5 (.8 .3 .7) | 2.9 2.4 3.7 |
+| Second to third, none out: left center right | 7.5 2.9 2.5 | 5.1 1.3 1.0 (2.8 1.1 .7) | 16.5 5.7 4.6 |
+
+- **The miss, by season:** left 87.9 84.3 85.5 84.6 85.9 88.9. The mean's error is .7, so six seasons can't tell 6.6 from 6; the paper's four gave +5.0. *It is a miss all the same.* All five of home's rows read high, as they did on 104 to 107, so it is one leaning, not five bits of luck: our runner on third goes 3 to 7 of 100 too often. Without the clock he went 2 to 9 too seldom.
+- **Second to third with one out** is too many in center and right (41.7 and 45.4; MLB 33 and 38), right in left (7.1; 7).
+
+**2. A6 and A7: what A must not move** (`a5` less `g4`, the error by season in brackets)
+| | Moved | Gate |
+|---|---|---|
+| Tries: first to third, second to home, first to home | -.1 +.5 +.1 | 3, pass |
+| Singles, doubles, triples | +.017 (.018), +.010 (.012), +.004 (.002) | .06 .03 .012, pass |
+| Double plays | -.000 (.005) | .03, pass |
+| *Told only:* runs | +.040 (.021) | |
+| *Told only:* sacrifice flies | +.027 (.005): .247 (MLB .26) | |
+
+**3. The three proofs that it is the same game**
+- Lever off, `gametest.js 1000 7`: all checks passed, **`7aa3cff8`**.
+- Lever on with `a5.json`: all checks passed, **`76e46f2a`**.
+- Season 104 with `a5`, my `js/` against the scratch copy: **every file the same but `manifest.json`** (one line, the milliseconds it took); the recorders' eight files beside it are the same byte for byte too.
+
+**4. Double plays: the -.019 was luck.** Seeds 108 to 115, `a5` less `g4`, a team-game: **-.003 (error by season .007)**: -.034 -.002 +.015 +.014 -.013 +.019 -.026 +.005. The verdict's six say -.000 (.005). Grounders with a runner on first under two out: 28.4 of 100 doubled against 28.3; first only, 30.6 against 30.8 (.13), where the paper had 30.6 against 31.6. *The spread between two arms on one seed is .02 a season, so four that agreed within .003 were the odd thing.* No play carries it, so there was nothing to trace.
+
+**5. Told first (`tools/lib/audit/r24-07b2r5a/plan.md`, pushed before a season was scored), and what came**
+- *Right:* one of A1's one out and A2's left might miss (I gave it 1 in 4): left did. A6 and A7 pass. Second to third 37, 12 47 51: came 38, 12 48 53. Sacrifice flies +.02 to +.03. Double plays nearer 0 than -.019.
+- *Off:* runs +.01, came +.040: on the edge of the .04 I allowed, and over the +.03 `gates.md` told. Sacrifice flies are over `gates.md`'s told +.02 as well. Outs from second to third .8, came 1.1.
+
+**6. What was built** (`js/core/tune.js`, `ball.js`, `manager.js`; items A1 to A6 as the patch had them, no line missing): `BALL.clock` null by default; `clockDist`, `clockRun`, `clockAsk`, `clockErr`, `clockTurn`; `tagTimes`' run and throw; `tagupAsk`; `cpu.tagup`; the drawing of a runner put out. Part B is not there: `hits` stays null and nothing reads it.
+
+**7. My own decisions (each Claude's default)**
+- **The reader reads our side alone** (`own75.py`): MLB's files aren't on this machine, so MLB's numbers are the ones `season75.py` printed. *Checked:* on seeds 104 to 107, played again from the built `js/`, it gives the paper's own table (gates, counts of plays, a team-game's totals) to the last digit printed (`out/check-104.txt`).
+- **"The mean of the six" is the mean of the six seasons' rates;** all plays pooled gives the same verdicts (left 86.1).
+- **`B3.ball.clockRun` is handed out** beside `tagupAsk`, for the tests of the run times only.
+- **The asks on hits in the sheet's table aren't tested:** they need part B's `unsure` and `care`. The four tag-up asks are.
+- One test beyond the list: with `hits` null, 1,500 balls in play are the same with the clock on and off.
+
+**8. Not verified:** why home reads high everywhere, most in left; whether .42 at home, whose cause isn't known, is what does it. The drawing was tested by its numbers, not watched on the screen. The outs from second to third in left rest on 237 tries.
+
+**9. Checks:** `node tools/test.js` (run with `--jobs=3`): still running when this was pushed, see the next commit; `gametest.js 1000 7` as in part 3; boot check passed. **To test it:** the three commands in the brief; the lever on: `LEVERS="$(cat tools/lib/audit/r24-07b2r5/arms/a5.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7`. Tables: `tools/lib/audit/r24-07b2r5a/out/` (`verdict-a5.txt`, `dp-108.txt`, `check-104.txt`); `own75.py` and `dpmore.py` say how they are run.
+
+**Branch:** `claude/r24-07b2r5a`; nothing merged, no pull request. **Next, the architect's:** rule on A2's miss and on whether `a5` becomes the base; bump the docs version.
