@@ -40,3 +40,8 @@ MLB's plays first to third under two out, in the air and on the ground apart, th
 - **Outs with more than .8 s to spare:** MLB 2 to 4 of 1,000 such plays, ours none by rule; under 25 a season; half of them runners who fell or were caught off the base, not this race (6 in 10).
 - **First to home on a double:** 46 against 42.9 is the ask at home under two out, not the clock; 3 of 100 is about 50 plays a season.
 - **`quick` cut short:** under .3 of 100 tries on any row: too small (8 in 10). **The infielder's catch:** under 10 tries a season: too small (9 in 10). **Only the lead runner tags up:** MLB moves both on 8 to 15 of 100 flies with men on second and third or first and third, where ours never does: another step's (a new rule).
+
+## The controls' answer (Dec 28), before any row of MLB's
+**Part 1's control FAILS as set.** `out/ctl1.txt`. `home`, seen, unseen and `plate` pass, on the zero (all within 1.1 errors) and on the known difference (within .4). **The turn (.406 for .450, 4.5 errors), `pick` (.364 for .330, 3.6) and `third` (.131 for .150, 2.1) miss on the zero; the turn (2.9) and `third` (3.0) miss on the difference.** I told 7 in 10 that all six pass: wrong.
+- **So no number of MLB's is sized with this reader as it stands.** Next, on our own plays only: is there a named thing it lacks? Suspect, written before looking: the reader takes the outfielder's *rule* spot for where he started, the game turns him from where he *truly* stood. A turn read off a blurred start comes out too small, and `pick` takes up what is lost.
+- **Test:** the same fit with his true start. If the turn, `pick` and `third` then come back, the cause is named. A mended reader needs both arms to pass the same rule again before MLB is read.
