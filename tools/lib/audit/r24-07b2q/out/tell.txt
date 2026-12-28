@@ -1,0 +1,6 @@
+of 100 chances: two, hb15 as recorded / as reckoned / candidate; choice home third second first, before and after
+1    16044 two 48.4 / 48.8 / 47.5 |   0.0  0.0 90.7  9.3 |  0.0  0.0 86.6 13.4
+12    5159 two 27.3 / 27.6 / 48.2 |   0.0 44.3 49.2  6.5 |  0.0  7.8 79.6 12.6
+13    1889 two 47.8 / 49.0 / 48.1 |   0.4  0.0 90.7  8.9 |  0.0  0.0 86.2 13.8
+123   1658 two 22.7 / 22.8 / 37.8 |  39.6 18.3 36.6  5.4 | 28.3  5.5 57.1  9.1
+double plays a team-game: candidate less hb15 +0.056; outs of all kinds +0.052

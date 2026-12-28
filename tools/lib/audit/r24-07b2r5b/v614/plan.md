@@ -1,4 +1,7 @@
 # 614: the runner's clock on hits, the verdict. Told and set before anything was played (Dec 28, 2026)
+
+> 🚩 **NOT TO BE PLAYED UNTIL RULED** (ruling 622a, Dec 28, 2026). First 7b2r6's opening, then one verdict on 585 to 590 with every row gated as written, **outs in the air included** (two errors, as 620a). The arm and the told numbers below will change.
+
 **Waits for the architect's word that the builder (7b2r5m, report 613) is done.** Seeds 585 to 590, `hb10` and `h8`, once.
 1. The builder's `js/` by the work branch; checksums off `7aa3cff8`, `h8` seed 8 `3e9e5df1`, `hb10` `929c1c8b`, seed 8 `b57b9d66`. `copy75.sh` copy, **no patch**; `hb10` 104 and 105 against `../out/hashes-try-h8.txt`.
 2. Play both arms; push the hashes unopened; then read once: `season75.py DIR hb10 h8`, `sea75.py hb10 h8` (`DIR`), `../r24-07b2r5i/told.py DIR hb10 h8` (`REF=h8`), all with `SEEDS`.
@@ -9,7 +12,7 @@
 
 ## The arm is now `hb15` (7b2r5q, state.md 622). Told, before anything of 585 to 590 is played
 *Everything above that says `hb10` reads `hb15`; the build is the one with `jump`, `quick`, `tight`; replay `hb15` 591 and 592 against `../../r24-07b2r5q/out/hashes.txt` first.*
-**Gated as ruled in 620a:** B1 to B8, A1 to A5; **outs of 100 tries first to third by kind, within two errors (ours and MLB's together), all three kinds, since the reader passed for all.** 🚩 *One waits for a ruling: in the air, below.* **Read, not gated:** double plays, force plays and a runner only of 100 chances by men on base; runs, singles, doubles, triples.
+**Gated as ruled in 620a:** B1 to B8, A1 to A5; **outs of 100 tries first to third by kind, within two errors (ours and MLB's together), all three kinds, since the reader passed for all.** *In the air too: ruled in 622a.* **Read, not gated:** double plays, force plays and a runner only of 100 chances by men on base; runs, singles, doubles, triples.
 
 | | MLB | told, six seasons | chance of a miss |
 |---|---|---|---|
