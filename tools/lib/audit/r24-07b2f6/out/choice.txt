@@ -1,0 +1,34 @@
+(2024, 2025)
+60 to 80 mph, MLB: pd against its own cell, batter slowest fifth to fastest:   0.8   0.7  -0.0  -0.2  -0.9 (+-   0.2)
+60 to 80 mph, MLB: spare against its own cell, batter slowest fifth to fastest:  0.02  0.02 -0.01 -0.00 -0.02 (+-  0.01)
+    nobody on; a man on first, under... : empty 1.5 first -1.8 other -2.2
+60 to 80 mph, g4: pd against its own cell, batter slowest fifth to fastest:   0.0   0.2  -0.3  -0.1   0.2 (+-   0.2)
+60 to 80 mph, g4: spare against its own cell, batter slowest fifth to fastest:  0.00  0.01 -0.00 -0.01  0.00 (+-  0.01)
+    nobody on; a man on first, under... : empty 1.2 first -1.2 other -2.2
+90 mph up, within 10 ft of him, MLB: pd against its own cell, batter slowest fifth to fastest:   1.3   0.1  -0.0  -0.4  -0.9 (+-   0.2)
+90 mph up, within 10 ft of him, MLB: spare against its own cell, batter slowest fifth to fastest:  0.02  0.01  0.00 -0.02 -0.02 (+-  0.01)
+    nobody on; a man on first, under... : empty 1.8 first -2.1 other -3.4
+90 mph up, within 10 ft of him, g4: pd against its own cell, batter slowest fifth to fastest:   0.2  -0.2   0.1  -0.2   0.1 (+-   0.2)
+90 mph up, within 10 ft of him, g4: spare against its own cell, batter slowest fifth to fastest:  0.01 -0.02  0.01  0.01 -0.00 (+-  0.01)
+    nobody on; a man on first, under... : empty 1.4 first -1.6 other -2.6
+the place of outs, tracked and written, middle ft (third, short, second)
+  50 -91 to -30: tracked  106 written  107, spread of the difference   12, n 459
+  50 -30 to -15: tracked  116 written  112, spread of the difference   16, n 305
+  50 -15 to -5: tracked  119 written  109, spread of the difference   19, n 210
+  50 -5 to 10: tracked  124 written  112, spread of the difference   23, n 292
+  60 -91 to -30: tracked  106 written  103, spread of the difference   15, n 936
+  60 -30 to -15: tracked  125 written  120, spread of the difference   16, n 1190
+  60 -15 to -5: tracked  130 written  119, spread of the difference   20, n 822
+  60 -5 to 10: tracked  136 written  126, spread of the difference   21, n 1053
+  70 -91 to -30: tracked  107 written  104, spread of the difference   15, n 1185
+  70 -30 to -15: tracked  127 written  121, spread of the difference   16, n 1539
+  70 -15 to -5: tracked  135 written  125, spread of the difference   15, n 1565
+  70 -5 to 10: tracked  141 written  131, spread of the difference   19, n 2597
+  80 -91 to -30: tracked  117 written  112, spread of the difference   16, n 1160
+  80 -30 to -15: tracked  132 written  127, spread of the difference   17, n 2239
+  80 -15 to -5: tracked  139 written  130, spread of the difference   15, n 2029
+  80 -5 to 10: tracked  144 written  133, spread of the difference   20, n 3082
+  90 -91 to -30: tracked  126 written  119, spread of the difference   16, n 697
+  90 -30 to -15: tracked  137 written  132, spread of the difference   18, n 4047
+  90 -15 to -5: tracked  143 written  134, spread of the difference   17, n 5362
+  90 -5 to 10: tracked  146 written  137, spread of the difference   22, n 9100

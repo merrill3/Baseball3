@@ -1,0 +1,6 @@
+# 7b2f6 (567), A3: the hits an infielder has, by how he came to have them (B3.see66.how: 2 knocked down, 3 picked up past the infield by a man ruled short of it, 1 he stopped it and the runner beat it), of 1,000 low balls; where they are picked up, 10 25 50 75 90; MLB's infield hits by where Savant has them.   python3 -W ignore past.py ARM .. [YEARS=2026]
+from lib66 import *
+m=real(YR); h=m[(m.hit==1)&m.pos.between(3,6)]; r=np.random.default_rng(9); d=np.hypot(h.cx+r.uniform(-7.5,7.5,len(h)),h.cy+r.uniform(-7.5,7.5,len(h))); print(YR,'MLB: infield hits by an infielder %.1f of 1,000; at %s ft; 125 ft or more %.1f, 140 or more %.1f, 155 or more %.1f'%(1e3*len(h)/len(m),f5(np.nanquantile(d,P5)),1e3*(d>125).sum()/len(m),1e3*(d>140).sum()/len(m),1e3*(d>155).sum()/len(m)))
+for n in ARM:
+    o=toss(n,YR); o['d']=np.hypot(GX(o.x)+r.uniform(-7.5,7.5,len(o)),GY(o.yy)+r.uniform(-7.5,7.5,len(o))); x=o[(o.hit==1)&o.pos.between(3,6)]; N=len(o)
+    print('%-7s infield hits by an infielder %.1f; at %s; 125 up %.1f, 140 up %.1f, 155 up %.1f | '%(n,1e3*len(x)/N,f5(x.d.quantile(P5)),1e3*(x.d>125).sum()/N,1e3*(x.d>140).sum()/N,1e3*(x.d>155).sum()/N)+'; '.join('%s %.1f at %s (chops %.1f)'%(t,1e3*(x.air==k).sum()/N,f5(x.d[x.air==k].quantile([.25,.5,.75])),1e3*((x.air==k)&(x.la<-30)).sum()/N) for k,t in ((1,'beaten out'),(2,'knocked down'),(3,'picked up past the infield'))))

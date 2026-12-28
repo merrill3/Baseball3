@@ -2,6 +2,8 @@
 
 **One goal:** the outside answer to question 8 (`docs/overhaul/r24/gemini/throw-home.md`, the end; `state.md` 569) says the throw home isn't slow: **our defense lacks a real catch-to-release at every base** (ours: .05 s after a catch, plus a turn of 0 to .5 on throws home; Savant's catchers, set and still: .65), and the fit hid it at third. **Test that on your plays, and say what the runner's clock should be built with.** Report in `state.md` **570**. Opus, medium. Short; commit and push after each part; read this brief again if you are compacted.
 
+🚩 **Corrected (569a): the goal's "ours: .05 s after a catch" is wrong.** The game's catch-to-release is `xfer`, .90 to .95 s, with the turn on top on throws home. The tests below stand, with .93 as our starting exchange; test 6 asks whether one free exchange for both bases comes out at ours, and what is left at home. Add: the logged catch-to-release table, and the four clocks added up (fly and hit, third and home).
+
 **Tell first** (in `plan.md`, pushed before measuring): for each test, what you expect.
 
 **Do**

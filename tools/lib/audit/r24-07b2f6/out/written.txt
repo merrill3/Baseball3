@@ -1,0 +1,12 @@
+infielders  60 to 90 ft: n   152 | audit scale +31.9 | usual scale +22.5 (middles; spread 19) | liners 12 to 20 deg only +38.1
+infielders  90 to 110 ft: n   329 | audit scale +18.4 | usual scale +8.3 (middles; spread 18) | liners 12 to 20 deg only +33.6
+infielders  110 to 130 ft: n   678 | audit scale +2.3 | usual scale -4.1 (middles; spread 20) | liners 12 to 20 deg only +25.3
+infielders  130 to 150 ft: n  1208 | audit scale +1.4 | usual scale -6.3 (middles; spread 16) | liners 12 to 20 deg only +1.7
+infielders  150 to 170 ft: n  1807 | audit scale +1.2 | usual scale -6.1 (middles; spread 9) | liners 12 to 20 deg only +1.3
+infielders  170 to 200 ft: n  3088 | audit scale +1.1 | usual scale -5.1 (middles; spread 12) | liners 12 to 20 deg only +0.9
+infielders  200 to 250 ft: n  1504 | audit scale +1.2 | usual scale -4.3 (middles; spread 12) | liners 12 to 20 deg only +nan
+outfielders 170 to 200 ft: n   279 | audit scale +1.0 | usual scale -2.7 (middles; spread 14) | liners 12 to 20 deg only +90.7
+outfielders 200 to 250 ft: n  7122 | audit scale +0.7 | usual scale -2.3 (middles; spread 12) | liners 12 to 20 deg only +0.1
+outfielders 250 to 300 ft: n 18830 | audit scale +0.3 | usual scale -0.9 (middles; spread 15) | liners 12 to 20 deg only +0.0
+outfielders 300 to 350 ft: n 23378 | audit scale -0.1 | usual scale +0.7 (middles; spread 20) | liners 12 to 20 deg only -0.1
+outfielders 350 to 400 ft: n 10998 | audit scale -0.3 | usual scale +2.1 (middles; spread 21) | liners 12 to 20 deg only -0.4

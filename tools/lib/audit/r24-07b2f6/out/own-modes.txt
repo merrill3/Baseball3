@@ -1,0 +1,4 @@
+== all
+all                    n  52560 | season  205.6 tossed again  205.4 of 1,000 (+- 1.8)
+== pull
+all                    n  52636 | season  206.2 tossed again  204.8 of 1,000 (+- 1.8)
