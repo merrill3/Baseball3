@@ -27163,3 +27163,125 @@ I didn't see the aim's error coming. It is the main result.
 - **Told before (585a) and got:** 6 in 10 of the bump's outs on catches coming in: **wrong** (26 of 100, no lean). Levels off within 3 points of a line at .3 to .5 s: right by his speed (.46 at most). Outs at .2 to .4 s up to 28 to 34: **wrong** (no move). Width inside bands under .45: **wrong** (it grows).
 - **Next: step 7b2r5h, the runner session: the second try's sheet (brief `07b2r5h-sheet.md`, report 589), with the reader's control as its first part.** Told before: the reader's own error on our seasons is .10 to .20 s (5 in 10), leaving .25 to .32 seen (5 in 10); with unseen luck in at its size the sheet's own numbers put A2's left field within 3 of MLB's (6 in 10) and outs of tries at 1.8 to 2.8 (6 in 10).
 - **Checks after the merge:** paper only; nothing in `js/` came with it; the tree searched for merge markers, none.
+
+## 584. Step 7b2h5a: what a bat can put on a ball, the chop's topspin (paper). **A bat does put 6,000 to 9,000 rpm on a chop: "stop at -30" isn't what a bat does, and our line isn't the fault. What is wrong comes after the bat, in the first bounce: our ground pays a fast-spinning ball back in forward speed, and MLB's dirt seems not to.** Nothing here passes, so there is no build sheet (Dec 28, 2026; a cloud session on `claude/r24-07b2h3`; paper, nothing in `js/`)
+**What I found, plainly**
+1. **The spin a bat gives, worked out from MLB's own balls** (their push alone; no fielding in it): middle 6,060 rpm at -45 to -30 degrees, 7,610 at -60 to -45, 9,035 under -60. Today's line gives 5,470, 7,380 and 9,000.
+2. 🚩 **"Stop at -30" would need a bat almost without friction** (.07 to .08; the lab's floor is .15). It fits the fielders for another reason: **on a steep chop it makes the same clock as the bat's full spin on ground that never pushes the ball forward** (60 mph at -60: 1.33 and 1.37 s to 40 ft; today .87).
+3. **The physics form on the bench does nothing for chops** (hits 8, 11, 6 and 3 of 100 short by speed; today 7, 9, 5 and 3). It passes every gate on 2024-25 and fails four on 2026 (today two and three).
+4. **What is missing: a measurement of a fast-spinning ball's bounce on infield dirt.** I found none. One published effect on clay goes the right way and mends hits on chops, but not the catcher's share.
+
+**1. Today, function by function** (`js/core/ball.js`; all off in the game, `BALL.ground: null`; on in `g4`)
+- `flight()`: spin off the bat, rpm = -5,314 - 158 x launch + 138.8 x the bat's climb + 53.9 x exit speed, held between -6,000 and 9,000 (`BALL.ground.spin`, `spinEnds`). It becomes `rim`, the speed of the ball's skin. *The flight's lift doesn't read it:* that goes by launch.
+- `hop()`: slip = forward speed less `rim`. Friction takes 2/7 of the slip (a solid ball that ends rolling), at most `bounceFric` x 1.33 x downward speed. **When the skin runs faster than the ball, that same 2/7 pushes the ball forward.** Then `loss` takes .1125 x (forward speed / 95 ft/s) squared, plus .1 in the first 13 ft, times 1.33 x downward speed. The skin may not outrun the ball afterwards.
+- `collide()` (`js/core/pitch.js`), our own bat: the same 2/7 grip, or sliding at friction .3. It gives chops 5,400 to 9,200 rpm (557's reading, 10th to 90th), more than the line.
+- *One ball, 60 mph at -60:* 44 ft/s forward, skin at 114. The bounce adds 20 ft/s and takes back about 13. A chop is sped up by the ground.
+
+**2. What is published.** 🚩 *I couldn't open the papers (the sites are blocked here); these come from a search tool's summaries and quotes. Check them before building on them.*
+| Source | Measured | Says |
+|---|---|---|
+| [Kensrud, Nathan and Smith](https://arxiv.org/abs/1610.03464) (2017) | Swung bat on a still ball, 63 to 88 mph, launch 0 to 30 degrees; number of balls not seen | Baseballs leave with about 40% more spin than rolling gives (tangential bounce .405, error .010); friction at least .15; never seen to slide right through |
+| [Cross and Nathan](https://arxiv.org/abs/physics/0605040) (2006) | A ball dropped on a held bat | Same direction, smaller: .17 (.03) |
+| [Cross, clay courts](https://www.physics.usyd.edu.au/~cross/PUBLICATIONS/52.%20SpeedAndBounce.pdf) | Tennis balls | Friction about .7. The ground's push acts **ahead of the ball's middle**, 4 mm in a soft bounce, up to 11 in a hard slanted one: it takes topspin and forward speed |
+| [Cross, grip and slip](https://www.physics.sydney.edu.au/~cross/Gripslip.pdf) | Several balls, a baseball too, on hard surfaces | There the push can act *behind* the middle and **add** spin: the opposite |
+| [Penn State](https://plantscience.psu.edu/research/centers/ssrc/documents/pennbounce.pdf/@@download/file/pennbounce.pdf) | Balls fired at infields | Skinned dirt gives back .598 of the speed; spin's part not seen |
+
+**Not found:** any spin measured on a ball hit down, in a lab or on a field; the most a bat can give; a topspin bounce on dirt. So the spin below is **reasoning from measured balls, not a measurement.**
+
+**3. The form physics gives** (`bat.py`; 82,706 balls hit from -90 to 5 degrees in 2024-25, 41,642 in 2026)
+- *How:* the push on the ball is its velocity after less its velocity before, and both are known. The part of the push across the line of centers turns a solid ball 2.5 times over. Friction decides that part: the skins stop slipping, or slide.
+
+| Launch | Today's line | Stop at -30 | **Bat, rolls** (10 25 50 75 90) | Bat, the lab's extra grip | Slide at friction .5 |
+|---|---|---|---|---|---|
+| -90 to -60 | 9,000 | 3,753 | **6,468 7,813 9,035 9,993 10,680** | 12,993 | 3 of 100 |
+| -60 to -45 | 7,379 | 3,916 | **5,590 6,606 7,610 8,439 9,106** | 11,858 | 0 |
+| -45 to -30 | 5,468 | 4,407 | **4,006 5,066 6,059 6,896 7,608** | 9,358 | 0 |
+| -30 to -15 | 3,575 | 3,575 | **2,325 3,229 4,162 5,053 5,771** | 6,176 | 0 |
+| -15 to -5 | 2,167 | 2,167 | **960 1,791 2,673 3,467 4,131** | 3,731 | 0 |
+
+- 2026 the same within about 65 rpm at the middle.
+- **Checked where spin is tracked:** on flies at 25 to 40 degrees "rolls" sits 210 to 300 rpm over Nathan's line (as this repository holds it), 490 to 630 over above 40. The lab's extra grip sits 2,500 to 5,300 over. So I use "rolls". *Why the lab's extra isn't seen in games I don't know.*
+- **Where does it stop growing?** Nowhere on MLB's balls. Even with the lab's extra grip and friction held to .3, half the balls at -60 to -45 slide and the middle still reaches 10,400.
+- **Launch or offset?** The offset makes it, but launch and exit speed say it nearly as well: one bat speed and one pitch for everybody miss each ball's own by 130 to 310 rpm above -45, 400 to 540 below. So launch may carry it.
+- **What it leans on** (chops under -45, middle 8,016): a bat 5 mph slower -353; the ball launched 5 degrees flatter -568; half the grip -4,150.
+
+**4. MLB's chops** (outcomes, checks only; 13,422 under -30 degrees in 2024-25, 6,571 in 2026, 30 to 95 mph)
+| Exit speed, mph | 30 | 40 | 50 | 60 | 70 | 80-95 |
+|---|---|---|---|---|---|---|
+| **Under -30:** hits of 100 | 20 | 19 | 19 | 19 | 13 | 9 |
+| pitcher; catcher has it, of 100 | 49; 19 | 51; 19 | 49; 9 | 33; 2 | 16; 1 | 4; 0 |
+| **Under -45:** hits | 19 | 19 | 21 | 24 | 23 | 22 |
+| pitcher; catcher | 51; 29 | 58; 25 | 60; 12 | 48; 4 | 32; 1 | 14; 0 |
+
+- 2026: hits 21 18 19 18 14 9 and 17 18 21 23 25 23. Feet out (pitcher; catcher), middles: part 5's list; 10th to 90th by `pc.py`.
+- **By the batter's legs** (under 80 mph; Savant's sprint speed, slowest quarter to fastest): 12, 15, 19, 23 hits of 100, with home to first at 4.68, 4.48, 4.37 and 4.25 s. *Those times are each batter's usual, not that play's.*
+- **Survivors:** a chop foul before the bag isn't in the file. One that dies by the plate is there only by who took it. *574's "13 too many at 50 to 60 mph" was read on another set (its MLB is 34). On every chop an infielder had MLB is 29, and stop at -30 gives 27, so I don't see that surplus.*
+
+**5. The bench** (MLB's balls through our field, `g4` under all; one draw a ball for chops, three for gates and reach)
+| Under -30, by speed 30 40 50 60 70 80 | Hits of 100 | Pitcher | Catcher |
+|---|---|---|---|
+| **MLB** | 20 19 19 19 13 9 | 49 51 49 33 16 4 | 19 19 9 2 1 0 |
+| Today | 17 16 15 11 9 6 | 57 47 32 17 6 1 | 1 0 0 0 0 0 |
+| **The bat's spin** | 15 17 15 10 8 6 | 55 42 28 14 4 1 | 3 0 0 0 0 0 |
+| Stop at -30 | 12 11 14 14 11 9 | 57 62 53 35 19 6 | 25 15 6 2 1 0 |
+| *Asked, not proposed:* the bat's spin, no push forward | 9 10 13 13 9 7 | 60 49 45 28 13 3 | 31 29 16 5 1 0 |
+| *... the push 11 mm ahead (clay's most)* | 15 18 18 14 10 7 | 64 54 37 21 9 2 | 4 1 0 0 0 0 |
+| *... 17 mm* | 15 18 20 17 14 11 | 71 61 44 31 18 7 | 5 1 0 0 0 0 |
+
+- **Under 50 mph "stop at -30" has too few hits too** (12 and 11 against 20 and 19): it hands the pitcher and catcher balls that MLB's batters beat out. 574's bands started at 40 mph on an infielder's balls and couldn't show it.
+- *Feet out, pitcher, launch -90 to -60, -60 to -45, -45 to -30 at 50 to 65 mph:* MLB 41 54 62; today 54 56 54; bat's 56 57 54; stop at -30 42 51 54. *Catcher under -60:* MLB 11 and 15 (under 50; 50 to 65 mph), stop at -30 13 and 19.
+
+| Three draws | 2024-25: today | Bat's | Stop at -30 | 2026: today | Bat's | Stop at -30 |
+|---|---|---|---|---|---|---|
+| Gates failed | met, reach | **none** | met, reach, pitcher | launch, met, reach | launch, launch (all), reach, double plays | launch, met, double plays, pitcher |
+| Balls through of 1,000, less MLB | -4.7 | +1.0 | -4.8 | -3.7 | +2.2 | -3.8 |
+| Hits on chops an infielder has, 40 60 70 80 | -6.5 -8.9 -5.4 -2.7 | -7.8 -10.5 -6.1 -3.2 | -1.9 -2.4 -.8 +1.0 | -7.3 -8.9 -6.2 -2.3 | -9.2 -10.1 -6.7 -2.6 | -1.6 -4.1 -2.0 +.6 |
+| Infield hits of 1,000, less MLB | -2.9 | -4.2 | -1.5 | -.4 | -1.3 | +.9 |
+| The pitcher's balls of 1,000 | -4.8 | -10.4 | +13.3 | -2.3 | -7.9 | +15.8 |
+| Double plays, worst band | -3.1 | +3.9 | -3.1 | -4.1 | +5.2 | **-5.7** |
+| **Reach on Savant's own distance**, cells past 8 of 66 (by direction; nearest) | 28.7; 22.5 | 28.8; 21.9 | 29.1; 21.7 | 28.5; 21.3 | 27.6; 20.5 | 27.7; 20.6 |
+
+- **Reach on the right ruler doesn't move** with any spin (within 1). The old cells' pass for the bat's spin (6 of 66) is therefore worth little. *583a: this bench also throws balls 7 to 12 ft off at the infielder, for every arm alike.*
+- **With the back door shut** (one draw; infield hits of 1,000 less MLB, open then shut): today -3.7, -27.1; bat's -5.2, -30.1; stop at -30 -2.0, -25.1; 17 mm +2.6, -20.4. 2026: +.1, -25.0; -1.1, -27.2; +1.2, -23.5; +6.4, -17.9. **They hardly touch:** the door's hits are on balls over -30 degrees, the chop's under it, so hits on chops move by under 2 of 100 with the door.
+
+**Pairs that cancel**
+- **Topspin too low for a bat, against a ground that pushes forward:** that is all "stop at -30" is. Built, it would put a false number on the bat to hide one in the ground.
+- **Too few hits on chops (6 of 1,000 low balls) against too many at -30 to -5 (5 to 6).** That is why our infield hits look right within 5.
+- **The pitcher:** too few chops against too many soft flat balls. Mend chops alone and the pitcher goes 13 to 16 of 1,000 over.
+
+**6. What is missing**
+- **The first bounce of a steep, fast-spinning ball on dirt.** The ground may push it forward at most a little: "no push" gives the catcher too many (31 29 16 of 100 by speed against 19 19 9), today's push none. The truth lies between, and *I have no number from physics for where.*
+- **The best lead, clay's push ahead of the middle, has the very form of our `loss`:** a loss of .1125 is 5.8 mm, the circle's .1 is 5.2 mm. But 563 fitted ours to grow with forward speed, so a steep chop gets almost none of it. With 17 mm hits on chops are right in every speed band within about 5 (2026 about 4), **but 17 is past clay's most, and the catcher still gets nothing.** *A guess:* a ball driven steeply into soft dirt also loses its spin by digging in.
+- **A question for outside, if you want one:** *"A baseball lands on infield dirt at 40 to 70 degrees with 6,000 to 9,000 rpm of topspin. What are its forward speed and spin after the bounce? Any high-speed video or test?"*
+
+**Told and got** (`plan.md`, pushed first)
+| Told | Got |
+|---|---|
+| No spin measured on a chop; tracked ones stop near 45 degrees; 100 rpm a degree; friction .3 to .5 | None found; the lab's stop at 30; per degree not seen; only a floor, .15 |
+| 5,500 rpm at -45 to -30; 7,000 under -45 | **Low:** 6,060; 8,016 |
+| Under 10 of 100 slide | Right (3 at most) |
+| Growth slows past -50 | It doesn't stop; about 100 rpm a degree to -60 |
+| Launch and speed say it within 500 rpm | Right but under -60 (535) |
+| "Stop at -30" isn't a bat's (8 in 10) | Right |
+| Physics form: catcher under 5; hits 5 to 9 short | Right; 3 to 10 |
+| Stop at -30: 574's rows, hits within 2 to 3, 13 too many at 50 to 60 | Rows right; within 2.4 (2026 4.1); **the 13 not seen** |
+| Reach within 1 cell | Right |
+| No build (7 in 10) | Right |
+| Balls through up 5 to 10 | Right (5.7) |
+| 11 mm: a third of the way in the catcher's share | **Wrong:** 4 at most, against 19 |
+| No push forward: near stop at -30 under -45 | Near on the clock; on the field the catcher has 2 to 3 times as many |
+| Chops ask 15 to 20 mm | For hits, about 17; for the catcher, no size does it |
+
+**Decisions** (each Claude's default): (1) "Rolls" is the bat's grip, as it fits the tracked flies; the lab's extra printed beside it. (2) One bat speed (71 mph) and one pitch (83 mph, falling 6.5 degrees, 1,374 rpm) for every ball on the bench. (3) No push, 11, 17 and 22 mm were tossed as questions, told first and never proposed. (4) No build sheet; seeds 561 to 566 unspent. (5) `BALL.way` words live on the scratch copy only.
+
+**What I'm not sure of**
+- *The papers* are read second-hand.
+- *Savant's bat speed* is read 6 inches from the tip; a chop's touch may be slower. The table's -353 per 5 mph says this can't rescue "stop at -30".
+- *Launch on steep chops:* a radar reads a ball for a few feet before it lands. A chop called -60 that was really -50 has about 1,100 rpm less.
+- *"MLB's dirt doesn't push" is inferred* from who fields chops, not seen. A pitcher or catcher who starts better than ours would look partly the same.
+
+**What I'd do** (your ruling): leave the line and build nothing for the chop. **Take "stop at -30" off the list.** Put the bounce question outside. When an answer sizes the ground, build the bat's form and the bounce together, with the pitcher's soft flat balls watched.
+
+**Checks:** nothing in `js/` changed; `gametest.js 1000 7` `7aa3cff8`, all passed; 391 tests passed; boot check passed.
+**How to read it again** (`tools/lib/audit/r24-07b2h5a/`): `plan.md`; `bat.py` (the spin), `check.py` (flies, leanings, friction needed); `copy84.sh /root/w/c69` (574's copy with `bat`, `push`, `dent`), `low84.sh DRAWS ARM ..`, `clock.sh`, `hop1.py`; `chops.py`, `read.sh`; `../r24-07b2f6/pcfit.py`. Arms: `d0` today, `d30` stop at -30, `dB` the bat's, `dL` the lab's grip, `dBn` no push, `e11 e17 e22` mm ahead; `y` the pitcher yields .4 s, `o` door shut. Tables in `out/`.
+**Branch:** `claude/r24-07b2h3`. **Prompt for the next session:** *"Read `state.md` 584 and its ruling. Do only what the architect's next brief names; nothing in `js/` without it."*
