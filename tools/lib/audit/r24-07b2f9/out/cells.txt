@@ -1,0 +1,20 @@
+== 2024-2025 | cells that can be read: 66 of 66; that move 5 outs of 100 or more between the rules (mean of the arms): 14
+   which: 3B 90 up +20 ft (7), 3B 90 up +25 ft (13), 3B 98 up +0 ft (8), SS 90 up -25 ft (13), SS 90 up -20 ft (10), SS 90 up +25 ft (5), SS 98 up -25 ft (8), SS 98 up -20 ft (15), SS 98 up -15 ft (10), 2B 90 up +20 ft (13), 2B 90 up +25 ft (20), 2B 98 up +15 ft (11), 2B 98 up +20 ft (19), 2B 98 up +25 ft (15)
+  v0  past 8, all cells (now | every hit | nearest) 29.0 | 30.2 | 21.6 ; the firm cells only 17.4 | 17.2 | 15.2 ; the soft ones 11.6 | 13.0 |  6.4 ; its own cells moving 5 or more 15
+        firm cells past 8 whatever the rule: 3B 90 -20 (+8), 3B 90 -15 (+26), 3B 90 -10 (+20), 3B 90 +10 (+10), 3B 90 +15 (+16), 3B 98 -15 (+18), 3B 98 -10 (+28), 3B 98 +10 (+15), 3B 98 +15 (+11), SS 90 -15 (+19), SS 98 +15 (+11), 2B 90 -25 (+19), 2B 90 -20 (+20), 2B 90 -15 (+9), 2B 98 -20 (+16), 2B 98 -15 (+14)
+  P0  past 8, all cells (now | every hit | nearest) 13.8 | 16.8 | 10.4 ; the firm cells only  7.6 |  7.4 |  5.6 ; the soft ones  6.2 |  9.4 |  4.8 ; its own cells moving 5 or more 15
+        firm cells past 8 whatever the rule: 3B 90 -15 (+18), 3B 90 -10 (+15), 3B 98 -15 (+12), 3B 98 -10 (+22), SS 90 -15 (+14)
+  Q0  past 8, all cells (now | every hit | nearest) 13.4 | 16.2 |  8.0 ; the firm cells only  6.4 |  6.0 |  5.4 ; the soft ones  7.0 | 10.2 |  2.6 ; its own cells moving 5 or more 14
+        firm cells past 8 whatever the rule: 3B 90 -15 (+13), 3B 90 -10 (+12), 3B 98 -15 (+10), 3B 98 -10 (+19), 3B 98 +10 (+10)
+  N1  past 8, all cells (now | every hit | nearest) 16.0 | 18.2 |  8.8 ; the firm cells only  8.0 |  7.4 |  5.6 ; the soft ones  8.0 | 10.8 |  3.2 ; its own cells moving 5 or more 16
+        firm cells past 8 whatever the rule: 3B 90 -15 (+13), 3B 90 -10 (+9), 3B 98 -15 (+9), 3B 98 -10 (+16)
+== 2026 | cells that can be read: 64 of 66; that move 5 outs of 100 or more between the rules (mean of the arms): 14
+   which: 3B 90 up +0 ft (5), 3B 90 up +20 ft (11), 3B 90 up +25 ft (15), 3B 98 up +0 ft (8), SS 90 up -25 ft (14), SS 90 up -20 ft (10), SS 98 up -25 ft (8), SS 98 up -20 ft (13), SS 98 up -15 ft (10), 2B 90 up +20 ft (16), 2B 90 up +25 ft (20), 2B 98 up +15 ft (12), 2B 98 up +20 ft (20), 2B 98 up +25 ft (15)
+  v0  past 8, all cells (now | every hit | nearest) 25.8 | 27.6 | 23.2 ; the firm cells only 16.2 | 16.6 | 15.4 ; the soft ones  9.6 | 11.0 |  7.8 ; its own cells moving 5 or more 15
+        firm cells past 8 whatever the rule: 3B 90 -15 (+28), 3B 90 -10 (+19), 3B 90 +10 (+10), 3B 90 +15 (+15), 3B 98 -15 (+18), 3B 98 -10 (+26), 3B 98 +10 (+19), 3B 98 +15 (+11), SS 90 -15 (+15), 2B 90 -25 (+16), 2B 90 -20 (+17), 2B 90 -15 (+11), 2B 98 -25 (+11), 2B 98 -20 (+14), 2B 98 -15 (+15)
+  P0  past 8, all cells (now | every hit | nearest) 12.4 | 13.2 | 10.8 ; the firm cells only  6.0 |  6.2 |  5.6 ; the soft ones  6.4 |  7.0 |  5.2 ; its own cells moving 5 or more 14
+        firm cells past 8 whatever the rule: 3B 90 -15 (+20), 3B 90 -10 (+15), 3B 98 -15 (+9), 3B 98 -10 (+21), 3B 98 +10 (+10)
+  Q0  past 8, all cells (now | every hit | nearest) 10.4 | 13.0 |  9.2 ; the firm cells only  5.8 |  5.0 |  6.0 ; the soft ones  4.6 |  8.0 |  3.2 ; its own cells moving 5 or more 14
+        firm cells past 8 whatever the rule: 3B 90 -15 (+17), 3B 90 -10 (+11), 3B 98 -10 (+17), 3B 98 +10 (+13), 2B 98 -10 (-9)
+  N1  past 8, all cells (now | every hit | nearest) 11.6 | 13.4 |  9.2 ; the firm cells only  6.0 |  5.0 |  6.2 ; the soft ones  5.6 |  8.4 |  3.0 ; its own cells moving 5 or more 13
+        firm cells past 8 whatever the rule: 3B 90 -15 (+16), 3B 90 -10 (+8), 3B 98 -10 (+14), 3B 98 +10 (+12), 2B 98 -10 (-10)

@@ -1,0 +1,4 @@
+hits through 29337 alone, dealt, a like one: {1: 13546, 2: 8354, 3: 7437} | Savant lists hits (launch any) 41773
+written less tracked, hits through, all through: n 29337 mean 1.45 sd 6.0, 10 25 50 75 90 -4.8 -1.8 1.3 4.7 8.3 | by side R L 1.92 0.88
+written less tracked, hits through, alone only: n 13546 mean 1.57 sd 4.9, 10 25 50 75 90 -4.2 -1.6 1.4 4.5 7.8 | by side R L 2.00 1.10
+written less tracked, hits through, dealt: n 8354 mean 1.28 sd 8.0, 10 25 50 75 90 -6.9 -2.3 1.3 5.2 10.0 | by side R L 1.75 0.61

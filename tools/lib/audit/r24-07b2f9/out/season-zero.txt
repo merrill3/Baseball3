@@ -1,0 +1,14 @@
+put foul of 1,000 5.8
+  all                    n  391395  truth  194.2  again  193.9   -0.3 (0.4)
+   by who had it (as a part of the whole, of 1,000): P +3.6 C +0.0 1B +5.8 2B +7.2 3B +7.4 SS +8.1 LF -12.0 CF -9.9 RF -10.4
+  0 to 70 mph            n   57496  truth    1.7  again    1.9   +0.2 (0.1)
+  70 to 85 mph           n   86135  truth   48.7  again   49.2   +0.5 (0.6)
+  85 to 95 mph           n   95021  truth  161.8  again  161.6   -0.2 (0.8)
+  95 to 130 mph          n  152743  truth  368.9  again  368.0   -1.0 (0.8)
+  launch -90 to -20      n  101481  truth    9.5  again    9.6   +0.1 (0.2)
+  launch -20 to -5       n  116471  truth  101.9  again  101.1   -0.7 (0.6)
+  launch -5 to 3         n   90782  truth  278.5  again  279.2   +0.7 (1.0)
+  launch 3 to 10         n   82661  truth  458.6  again  457.4   -1.2 (1.3)
+   by season 545 +0.1 546 +0.6 547 -0.6 548 -1.7 607 +0.4 608 -1.9 609 -1.2 610 +1.9
+   had by P C 1B 2B 3B SS of 1,000: seasons 65.2 0.5 120.2 207.2 178.4 230.2 | bench 66.0 0.5 121.6 208.0 179.0 230.8
+   hits of 1,000: seasons 267.2, bench 262.8; errors 17.5, 17.6
