@@ -22,7 +22,7 @@ put(sys.argv[1],[
 ("      const put = (u) => { const d = run(u);","""      if (GP) { // rolled out in steps of .01 s: loss a + b v + the air's drag, by the zone it is in
         const R0 = len(x0, y0), ds = [0]; let v1 = v0, d1 = 0;
         while (v1 > 0.3 && ds.length < 3000) { const z = gpZone(GP, sg > 0 ? R0 + d1 : R0), n = Math.max(0, v1 - (z.a + z.b * v1 + (z.air === 0 ? 0 : drag) * v1 * v1) * 0.01); d1 += (v1 + n) / 2 * 0.01; v1 = n; ds.push(d1); }
-        tEnd = (ds.length - 1) * 0.01; run = (u) => { const q = Math.min(ds.length - 1, u / 0.01), j = Math.floor(q); return j >= ds.length - 1 ? d1 : ds[j] + (q - j) * (ds[j + 1] - ds[j]); };
+        tEnd = (ds.length - 1) * 0.01; run = (u) => { const q = Math.max(0, Math.min(ds.length - 1, u / 0.01)), j = Math.floor(q); return j >= ds.length - 1 ? d1 : ds[j] + (q - j) * (ds[j + 1] - ds[j]); };
       }
       const put = (u) => { const d = run(u);"""),
 ])

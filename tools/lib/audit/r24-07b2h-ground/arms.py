@@ -27,6 +27,18 @@ g=W(); g['spin']=0; A['w-spin']=g
 g=W(); g['S'][0]=copy.deepcopy(g['S'][1]); g['S'][2]=copy.deepcopy(g['S'][1]); A['w-zones']=g
 g=W(); [s.update(a=17,b=0,air=0) for s in g['S'][:3]]; g['S'][3].update(a=10,b=0); A['w-roll']=g
 g=W(); [s.update(e=[.33,0,.33]) for s in g['S']]; A['w-up']=g
+# the answer's own numbers, one at a time across a plausible range, on the whole
+def W1(f): g=W(); f(g); return g
+def sc(k,m): return lambda g:[s.update({k:round(s[k]*m,4)}) for s in g['S']]
+A['k0']=W1(lambda g:g.update(k=0)); A['k5']=W1(lambda g:g.update(k=.5))       # x our topspin off the bat
+A['c0']=W1(sc('c',0)); A['c2']=W1(sc('c',2)); A['c3']=W1(sc('c',3))           # the dent's loss
+A['mu7']=W1(sc('mu',.7)); A['mu15']=W1(sc('mu',1.5))                          # friction
+A['ex2']=W1(lambda g:[s.update(ex=.2) for s in g['S']])                       # how much the grip gives back
+A['b0']=W1(sc('b',0)); A['b2']=W1(sc('b',2)); A['ad1']=W1(lambda g:[g['S'][i].update(a=1.5) for i in (0,2)]); A['ad6']=W1(lambda g:[g['S'][i].update(a=6.) for i in (0,2)])   # the roll: its slope; dirt's level
+A['circ']=W1(lambda g:g['S'][0].update(e=[.33,0,.33]))                        # home plate's circle no livelier than grass
+def two(*F): return W1(lambda g:[f(g) for f in F])
+K=lambda v:lambda g:g.update(k=v); CI=lambda g:g['S'][0].update(e=[.33,0,.33])
+A['c4']=W1(sc('c',4)); A['k5c2']=two(K(.5),sc('c',2)); A['k5c3']=two(K(.5),sc('c',3)); A['c3ci']=two(sc('c',3),CI); A['k5c3ci']=two(K(.5),sc('c',3),CI); A['mu15c3']=two(sc('mu',1.5),sc('c',3)); A['mu15k5c2']=two(sc('mu',1.5),K(.5),sc('c',2))
 if __name__=='__main__':
     json.dump(C1,open(H+'/arms/c1.json','w'))
     for n,g in A.items(): json.dump({**C1,'BALL.gp':g},open(H+'/arms/%s.json'%n,'w'))

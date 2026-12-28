@@ -2,7 +2,7 @@
 #   MLB's infielder: Savant's tracked point (low.py: cx, cy), spread over its 15 ft cell; ours on the same cells, spread the same way. Pitchers, catchers: not in the depths (Savant doesn't track them). Denver and Montreal out.
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/../r24-07b2f-reach'); from lib43 import *
 Y=next((tuple(map(int,a[6:].split(','))) for a in sys.argv if a[:6]=='YEARS='),(2024,2025)); N=[a for a in sys.argv[1:] if a[:6]!='YEARS=']
-q=pd.read_pickle('/root/w/q.pkl'); r=np.random.default_rng(9); q['d']=np.hypot(q.cx+r.uniform(-7.5,7.5,len(q)),q.cy+r.uniform(-7.5,7.5,len(q))); q['inf']=q.pos.between(3,6)
+q=pd.read_pickle('/root/w/q.pkl'); r=np.random.default_rng(9); q['d']=np.hypot(q.cx+r.uniform(-7.5,7.5,len(q)),q.cy+r.uniform(-7.5,7.5,len(q))); q['inf']=q.pos.between(3,6); q['thru']=q.pos>=7
 b=pd.read_pickle('/root/w/b.pkl').drop_duplicates('ab').set_index('ab'); q['dp']=q.ab.map(b.events).isin(['grounded_into_double_play','double_play','triple_play']); q['outs']=q.ab.map(b.outs_when_up)
 def ours(n): o=toss(n,Y); r=np.random.default_rng(9); o['d']=np.hypot(GX(o.x)+r.uniform(-7.5,7.5,len(o)),GY(o.yy)+r.uniform(-7.5,7.5,len(o))); o['inf']=o.pos.between(3,6); o['dp']=o.code==5; o['outs']=np.where(o.b>0,o.i%3,0); return o
 CE=((50,60,-30,-15),(50,60,-15,-5),(60,70,-30,-15),(60,70,-15,-5),(70,80,-30,-15),(70,80,-5,5),(80,90,-15,-5),(90,130,-30,-15),(90,130,-15,-5),(90,130,-5,5),(90,130,-91,10))
