@@ -9,3 +9,13 @@
 ## Part 2, how, and told
 Controls: `hb13` against `hb10` on 120 to 127 (`tight` .09 put in on the ground and with two out, `jump` nothing there), `hb12` against `hb10` on 104 to 107 and 112 to 115. Pass: `hb10` within .05; the change within .06 to .12 over all the seasons; the start read as unmoved within .05.
 **Told:** ground passes (6 in 10), two out doesn't (6 in 10).
+
+## Part 1, got (told wrong)
+**There is no tail.** At .4 s or more by the reader: outs of MLB's over our rate -0.4 (3.3) in the air, +1.7 (3.0) on the ground, -9.6 (2.8) with two out. In the air MLB's surplus is where it looks worst (under -.4 s: 7.3 of 100 tries against 2.4). Set aside, the rows still miss (2.4, 1.8, 1.9 errors).
+## Part 2, got: **both pass** (16 seasons `hb10`, 8 each `hb12`, `hb13`)
+Ground: zero -.04, -.03; change +.088, +.072. Two out: -.02, -.02; +.070, +.095. Start unmoved within .044. 620's ".03 of .09" was four seasons. *Left: with two out the reader expects 4.0 outs of 100 where ours have 3.0 to 3.5; so outs are compared like for like.*
+
+## Part 3, rules and told (before MLB's plays are read here)
+- MLB's plays 2024-25, on the ground under two out and with two out: start and ask both free, tries and outs together; batter's rule: MLB's own over all balls (.144, .437); shown with the game's too. **Size = MLB less ours (the mean of our two sets of eight).** A size within its own error of zero is left out and the other is fitted alone. Tried on 2026: points under its own best.
+- Words: on the ground `late` (starts later, if so) and `tight`; two out `quick` (starts sooner) and `tight2`. With two out the start is his read (.2 s): `quick` can't be more than that; if it wants more, it is capped at .15 and said.
+**Told:** ground: start .03 to .10 later or nothing, ask 0 to +.08. Two out: sooner .08 to .18, asks +.12 to +.25.
