@@ -1,0 +1,30 @@
+the reader's place is 2.375 ft times the chart's mark: largest difference 0.0000 ft on 4508 flies
+marks more than 25 ft from Savant's distance, left out of the two rows below: 186
+launch: reader less Savant's distance | reader less the glove (distance less 602's 7 5 4 4 3 3), middle and mean
+    0 to  20: -0.1 -0.5 | +6.9 +6.5 [446]
+   20 to  25: -0.1 -0.9 | +6.0 +5.3 [531]
+   25 to  30: -0.2 -0.6 | +4.5 +4.0 [611]
+   30 to  35: -0.1 -0.7 | +3.9 +3.3 [648]
+   35 to  40: +0.1 -0.2 | +3.7 +3.4 [606]
+   40 to  50: +0.4 +0.0 | +3.4 +3.0 [933]
+   50 to  90: +0.9 +1.3 | +3.9 +4.3 [540]
+depth, ft (ours): reader less Savant's distance | reader less the glove (distance less 602's 7 5 4 4 3 3), middle and mean
+  180 to 220: +0.9 +1.2 | +3.9 +4.2 [203]
+  220 to 260: +0.6 +0.2 | +3.9 +3.5 [626]
+  260 to 300: +0.3 -0.3 | +4.1 +4.1 [1174]
+  300 to 340: -0.0 -0.4 | +4.3 +4.2 [1339]
+  340 to 420: -0.2 -0.3 | +4.1 +4.2 [968]
+all: +0.1 -0.2 | +4.1 +4.1
+feet a chart unit, launch 20 to 50: to the glove 2.3470, to Savant's distance 2.3780 (used 2.375)
+
+MOVED IN: seconds to spare, mean | the throw home alone | `home` that fits then (24-25, the rest held; as is 0.532) | tries of 100 at 220 to 260, 260 to 300 | half go at
+  as read           +0.000 | +0.000 | 0.532 | 35.7 [669] 87.3 [1248] | +0.13
+  2 ft              -0.033 | -0.026 | 0.567 | 39.3 [708] 88.8 [1268] | +0.09
+  3 ft              -0.049 | -0.040 | 0.587 | 40.4 [713] 89.5 [1291] | +0.07
+  4 ft              -0.066 | -0.053 | 0.603 | 42.6 [740] 90.0 [1296] | +0.06
+  5 ft              -0.083 | -0.066 | 0.621 | 44.4 [750] 90.9 [1314] | +0.04
+  the glove itself  -0.065 | -0.051 | 0.600 | 41.7 [745] 90.4 [1338] | +0.07
+ours, a8, at the glove: 555-560 42.1 [1295] 86.5 [2442]
+tries by depth, 10 ft at a time from 210: MLB 5 10 20 35 59 73 84 92 97 99 | ours, ten seasons 7 15 30 41 62 70 84 91 96 98
+  inside 220 to 260, MLB as read: middle depth 245.1, seconds to spare 0.00
+  inside 220 to 260, ours: middle depth 244.1, seconds to spare 0.03
