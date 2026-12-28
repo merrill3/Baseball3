@@ -1026,6 +1026,14 @@
     return result('E', bb, fd, false, bTo, runners, {});
   }
 
+  // How much of the turn costs him (BALL.pickTurn): 0 while his run and the throw differ by `from` degrees or less, 1 from `to` on.
+  function turnShare(at, p, b, W) {
+    const x = p[0] - at[0], y = p[1] - at[1], u = b[0] - p[0], v = b[1] - p[1], m = len(x, y) * len(u, v);
+    if (m < 1e-6) return 0;
+    const a = Math.acos(Math.max(-1, Math.min(1, (x * u + y * v) / m))) / D2R;
+    return Math.max(0, Math.min(1, (a - W.from) / (W.to - W.from)));
+  }
+
   // A hit to the outfield (or a ball that drops in): runners take what the throw allows.
   const OUTF = { LF: 1, CF: 1, RF: 1 };
   function hit(g, c, path, D, off, S, got, inAir, airMargin) {
@@ -1039,11 +1047,15 @@
     // An outfielder who charged in to field it throws sooner than one who went back or to the wall (Session 6).
     const charged = OUTF[fd.pos] && dist(pp, base(0)) < dist(fd.at, base(0)) - B.chargeFt;
     const ready = tp + B.gather + fd.xfer - (charged ? B.chargeGain : 0);
-    S.ballAt(ready, pp, 5);
+    // Milestone R, step 7b2f2 (BALL.pickTurn, state.md 548; null: off): how soon he throws goes by how far he must turn from his run to the base,
+    // not by whether he came in. Only for the batter's try for second and for runners behind a single: on doubles (the batter to third or
+    // home, the runner from first to home) MLB's plays don't show it, so those throws keep the clock above. who: the runner's base, 0 the batter.
+    const PT = OUTF[fd.pos] ? B.pickTurn : null;
+    const readyFor = (b, who) => (!PT || (who === 0 && b !== 2) || (who === 1 && b === 4) ? ready : tp + fd.xfer + PT.least + (PT.most - PT.least) * turnShare(fd.at, pp, base(b), PT));
     // An outfielder's throw on a hit goes at a share of his top arm (Statcast's arm strength is his hardest throws).
     // The share fades to his full arm by throwFar: a long throw (a relay home on a double) is all-out anyway.
     const eff = (d) => (OUTF[fd.pos] ? 1 - (1 - B.ofEffort) * Math.max(0, 1 - d / B.throwFar) : 1);
-    const tBall = (b, seen) => { const d = dist(pp, base(b)); return Math.max(ready + throwTime(d, (seen ? fd.armSeen : fd.arm) * eff(d)), cover(D, b, [fd.pos]).t); };
+    const tBall = (b, seen, who) => { const d = dist(pp, base(b)); return Math.max(readyFor(b, who) + throwTime(d, (seen ? fd.armSeen : fd.arm) * eff(d)), cover(D, b, [fd.pos]).t); };
     const R = off.runners, bt = off.batter;
     const twoOut = g.outs === 2;
     const landT = path.land ? path.land.t : 0;
@@ -1078,7 +1090,7 @@
       while (to < 4) {
         const nb = to + 1;
         if (nb >= aheadEnd && nb < 4) break;
-        const est = tBall(nb, true) + B.tag - at(nb) + g.rng.normal(0, rn.run.judge);
+        const est = tBall(nb, true, rn.from) + B.tag - at(nb) + g.rng.normal(0, rn.run.judge);
         if (est > dareFor(nb, g.outs)) to = nb; else break;
       }
       if (to < 4 && to >= aheadEnd) to = aheadEnd - 1;
@@ -1091,7 +1103,7 @@
     while (bTo < 4) {
       const nb = bTo + 1;
       if (nb >= aheadEnd && nb < 4) break;
-      const margin = tBall(nb, true) + B.tag - bAt(nb);
+      const margin = tBall(nb, true, 0) + B.tag - bAt(nb);
       // R2.3j3b3 (6.3 item 1q): the stretch to third has its own margin, BALL.dareBat3 (j3t's scratch dareBat3 made a real key; moved
       // from RUN to BALL in R2.3j3s, so it isn't copied into players' run inputs).
       const dB = nb === 3 && B.dareBat3 !== undefined ? B.dareBat3 : B.dare;
@@ -1104,7 +1116,7 @@
       if (!pl) continue;
       const free = forced[i] ? i + 2 : i + 1;
       if (pl.to <= free && pl.to < 4) continue;
-      const m = tBall(pl.to) + B.tag - pl.at(pl.to);
+      const m = tBall(pl.to, false, i + 1) + B.tag - pl.at(pl.to);
       if (m < 0.4 && (!target || m < target.m)) target = { i: i, pl: pl, m: m };
     }
     const runners = [null, null, null];
@@ -1128,11 +1140,12 @@
       err.adv.push(0);
       bTo++;
       target = null;
-      S.event(ready, 'error', { pos: fd.pos });
+      S.event(readyFor(2, 0), 'error', { pos: fd.pos });
     }
     if (target) {
-      const tb = tBall(target.pl.to);
-      S.event(ready, 'throw', { pos: fd.pos, base: target.pl.to });
+      const tb = tBall(target.pl.to, false, target.i + 1), off = readyFor(target.pl.to, target.i + 1);
+      S.ballAt(off, pp, 5);
+      S.event(off, 'throw', { pos: fd.pos, base: target.pl.to });
       S.throwTo(tb, base(target.pl.to));
       coverAt(S, cover(D, target.pl.to, [fd.pos]), target.pl.to, tb + B.tag);
       if (!safeBy(g, target.m) && g.outs < 3) { outIdx = target.i; outT = tb + B.tag; }
@@ -1144,7 +1157,9 @@
         if (!blocked && nb < target.pl.to && bAt(nb) < tb + 0.7) { bTo = nb; given = 1; }
       }
     } else {
-      S.throwTo(ready + throwTime(dist(pp, base(2)) * 0.7, fd.arm), lerp(pp, base(2), 0.7), 5);
+      const off = readyFor(2, 0);
+      S.ballAt(off, pp, 5);
+      S.throwTo(off + throwTime(dist(pp, base(2)) * 0.7, fd.arm), lerp(pp, base(2), 0.7), 5);
     }
     let runsCount;
     for (let i = 2; i >= 0; i--) {

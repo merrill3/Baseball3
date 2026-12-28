@@ -1105,6 +1105,10 @@
     shuffleV: 5,       // ft/s he is still moving toward the next base when the ball is hit
     chargeFt: 15,      // feet an outfielder must come in toward home to field a hit for it to count as charging it
     chargeGain: 0.3,   // seconds quicker his throw is then (momentum toward the infield)
+    // Milestone R, step 7b2f2 (state.md 548; a lever, off: null). { from, to, least, most }: an outfielder's seconds from having a hit to starting
+    // his throw, by the degrees between his run and the throw: least to `from`, most past `to`. It takes the place of gather and chargeGain on the
+    // batter's try for second and on throws at runners behind a single; throws on doubles keep those two.
+    pickTurn: null,
     frontSp: 5,        // degrees: a grounder hit left of this is in front of a runner on second (he holds till it's through)
     armBlind: 0.5,     // share of a fielder's arm above (or below) his position's that runners don't see when they
                        // judge a throw (step 1.4: so a strong arm throws out runners who test it, not only holds them)
