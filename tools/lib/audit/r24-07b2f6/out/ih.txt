@@ -2,15 +2,17 @@
 MLB      70.6 | by speed soft, to 70 17.6  70 to 85 15.7  85 to 98 19.3  98 up 18.0 | by launch under -30, -30 to -10, -10 up 20.0 14.6 35.9 | had by P C, 1B 2B 3B SS 10.3 5.8 13.4 21.0 20.0
    MLB, deflected first (by the written play): 18.0 of them 1.3 2.8 5.7 8.2 by speed | all deflected balls 18.0, through after a touch 0.0
 v0       66.9 | by speed soft, to 70 16.2  70 to 85 15.8  85 to 98 20.0  98 up 14.8 | by launch under -30, -30 to -10, -10 up 14.2 19.2 33.5 | had by P C, 1B 2B 3B SS 3.2 7.6 14.6 20.9 20.6
-b0L      82.4 | by speed soft, to 70 16.6  70 to 85 18.7  85 to 98 26.8  98 up 20.3 | by launch under -30, -30 to -10, -10 up 14.8 23.7 43.9 | had by P C, 1B 2B 3B SS 3.2 7.8 19.4 26.1 25.9
 b1       43.4 | by speed soft, to 70 15.2  70 to 85 10.2  85 to 98 10.1  98 up 8.0 | by launch under -30, -30 to -10, -10 up 13.4 11.5 18.6 | had by P C, 1B 2B 3B SS 3.2 3.3 8.2 13.8 14.9
-b1L      43.5 | by speed soft, to 70 15.4  70 to 85 10.3  85 to 98 10.2  98 up 7.6 | by launch under -30, -30 to -10, -10 up 13.7 12.1 17.7 | had by P C, 1B 2B 3B SS 3.2 3.4 8.1 13.5 15.4
+b1L-F    42.5 | by speed soft, to 70 15.0  70 to 85 9.7  85 to 98 10.2  98 up 7.6 | by launch under -30, -30 to -10, -10 up 13.4 10.9 18.2 | had by P C, 1B 2B 3B SS 3.1 3.3 7.5 13.9 14.8
+b1L-T    42.8 | by speed soft, to 70 15.3  70 to 85 9.8  85 to 98 10.1  98 up 7.7 | by launch under -30, -30 to -10, -10 up 13.7 11.4 17.7 | had by P C, 1B 2B 3B SS 3.0 3.4 8.1 13.5 14.9
+b1G-F    40.3 | by speed soft, to 70 14.9  70 to 85 8.8  85 to 98 9.3  98 up 7.3 | by launch under -30, -30 to -10, -10 up 13.2 9.8 17.3 | had by P C, 1B 2B 3B SS 3.1 3.3 7.1 13.9 12.9
 85 up, of 1,000 low balls: hits past the infield, pitch files 179; Savant's hits 201, of them past the infield about 168
 (2026,)
 MLB      68.4 | by speed soft, to 70 17.8  70 to 85 15.4  85 to 98 19.2  98 up 16.1 | by launch under -30, -30 to -10, -10 up 20.3 13.7 34.4 | had by P C, 1B 2B 3B SS 9.7 6.4 13.7 19.9 18.5
    MLB, deflected first (by the written play): 17.0 of them 1.1 2.6 6.2 7.0 by speed | all deflected balls 17.1, through after a touch 0.1
 v0       68.5 | by speed soft, to 70 17.1  70 to 85 14.8  85 to 98 22.3  98 up 14.3 | by launch under -30, -30 to -10, -10 up 14.6 19.1 34.7 | had by P C, 1B 2B 3B SS 3.4 7.9 15.7 20.4 21.2
-b0L      83.0 | by speed soft, to 70 17.6  70 to 85 17.4  85 to 98 28.4  98 up 19.6 | by launch under -30, -30 to -10, -10 up 15.0 23.2 44.7 | had by P C, 1B 2B 3B SS 3.4 8.1 20.8 24.8 26.0
 b1       43.4 | by speed soft, to 70 16.0  70 to 85 9.8  85 to 98 10.4  98 up 7.3 | by launch under -30, -30 to -10, -10 up 13.7 11.0 18.7 | had by P C, 1B 2B 3B SS 3.4 3.3 8.5 13.1 15.1
-b1L      43.8 | by speed soft, to 70 16.3  70 to 85 10.0  85 to 98 10.4  98 up 7.1 | by launch under -30, -30 to -10, -10 up 13.8 11.4 18.6 | had by P C, 1B 2B 3B SS 3.4 3.3 8.5 13.0 15.6
+b1L-F    42.8 | by speed soft, to 70 15.4  70 to 85 9.5  85 to 98 10.5  98 up 7.5 | by launch under -30, -30 to -10, -10 up 13.2 11.4 18.3 | had by P C, 1B 2B 3B SS 3.9 3.4 7.6 13.3 14.6
+b1L-T    42.9 | by speed soft, to 70 15.2  70 to 85 10.3  85 to 98 10.3  98 up 7.2 | by launch under -30, -30 to -10, -10 up 13.5 11.2 18.3 | had by P C, 1B 2B 3B SS 3.7 3.6 7.7 13.0 14.9
+b1G-F    41.0 | by speed soft, to 70 15.2  70 to 85 8.9  85 to 98 9.7  98 up 7.1 | by launch under -30, -30 to -10, -10 up 12.9 10.1 17.9 | had by P C, 1B 2B 3B SS 3.9 3.3 7.1 13.9 12.7
 85 up, of 1,000 low balls: hits past the infield, pitch files 179; Savant's hits 201, of them past the infield about 168
