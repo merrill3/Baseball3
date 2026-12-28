@@ -28,3 +28,11 @@ A bat moving on Savant's tilted plane (33.1 degrees at 2.25 ft, 6.6 less a foot 
 - The direction the three-dimension collision itself gives, one spread around it fitted, plus the glance by inches: gives back over half of what where-the-bat-points does to the undercut ball's half-foul turn (11 to 54), with no lean word (5 in 10); topped balls likewise pull side only (4 in 10).
 - The glance's undercut cut comes out further from center than cH's 1.64, its slope steeper than g8's 2.7, near MLB's own swings' 4.6 (6 in 10): the gentle slope was making up for direction.
 - The other bound (edge) moves the undercut cut by under .1 in (5 in 10).
+**Got (link 2, first look):** years within 3.2 of 100 in nine cells of ten (told 3: about held). Depth **does** add: 10 in further out front at the same direction and turn is 10 to 25 fewer fouls of 100 (told under 4: missed). The collision's own direction with `g8`'s glance untouched and two words leaves 612, against 1,019 with no such direction and six words fitted; the slope steepens to 4.4 to 5 (told: held); a lean word still earns its place (388 to 194), so geometry gives over half, not all (held).
+**Order changed (Claude's default):** the direction words are needed to say what goes past a line, and fair balls say them best. So link 3 is read next, on fair balls' direction inside cells of turn (where the glance nearly cancels), and link 2's glance is sized after it with those words frozen. Each word is still sized on its own link's table only.
+
+### Told for link 3 (a fair ball's direction by where the bat points and the turn), before it is read
+- MLB's middle direction moves with the turn at the same place the bat points: topped to the pull side, undercut the other way, 15 to 30 degrees across the cells (7 in 10).
+- The collision's own direction with a middle, one spread and a gain leaves under half of what `g8`'s played seasons leave on the same table (5 in 10). The gain asked is 1.0 to 1.4 (6 in 10).
+- The spread is wider for weak contact (8 in 10).
+- The middle asked is +5 to +10 to the pull side, as the foul table's was (6 in 10).
