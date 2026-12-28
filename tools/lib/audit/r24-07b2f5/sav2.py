@@ -1,4 +1,4 @@
-# 571, part 3d: Savant's chance as seconds, and which low balls at the lines carry them; and is the ball touched, or turned by something, on its way?   python3 -W ignore sav2.py
+# CORRECTED: reads /root/w/br, which lacks thousands of tries; use full71.py. # 571, part 3d: Savant's chance as seconds, and which low balls at the lines carry them; and is the ball touched, or turned by something, on its way?   python3 -W ignore sav2.py
 from lib71 import *; import glob
 d=pd.read_pickle('/root/w9/sav.pkl'); d=d[d.full==0]
 C=['game_pk','at_bat_number','des','events','home_team','hit_location','stand','bb_type']; M=pd.concat([pd.read_csv(f,usecols=C,low_memory=False) for f in glob.glob('/root/w/bip/bip-*.csv')]).drop_duplicates(['game_pk','at_bat_number'])
