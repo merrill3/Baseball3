@@ -1,0 +1,3 @@
+  MLB            n 67739 climb a degree read 0.039 | climb with spray 0.179 direction with spray 0.236: a real degree 0.76 | launch NOT held: 0.71
+  k1 tie 0.0     n 52355 climb a degree read -0.008 | climb with spray 0.027 direction with spray 0.112: a real degree 0.24 | launch NOT held: 0.21
+  k1 tie 0.6     n 52029 climb a degree read 0.220 | climb with spray 0.100 direction with spray 0.130: a real degree 0.77 | launch NOT held: 0.76

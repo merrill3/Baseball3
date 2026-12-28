@@ -1,0 +1,42 @@
+## (2024, 2025)
+-- the arc: does the ball turn with the swing length once the direction read is held? degrees of spray
+   ad +0.904 (0.005) | launch_angle -0.692 (0.002)
+   swing_length +15.522 (0.105) | launch_angle -0.706 (0.002)
+   ad +0.669 (0.006) | swing_length +9.590 (0.112) | launch_angle -0.710 (0.002)
+   ad +0.668 (0.006) | swing_length +9.528 (0.113) | rise +0.053 (0.007) | launch_angle -0.711 (0.002)
+   swing length at one place, side and height, inside a hitter, ft, by kind and pair less the middle: four-s +0.06 +0.04 +0.01 +0.03 | sinker +0.03 -0.02 -0.02 -0.06 | cutter -0.02 +0.07 -0.07 +0.04 | slider -0.09 +0.05 -0.12 +0.05 | curve -0.17 -0.06 -0.19 -0.04 | change +0.01 -0.02 -0.02 -0.02
+   length against direction, both less place, side, height and hitter: r 0.54; share of the length the place, side and height tell inside a hitter 0.77
+   same hitter, same place (2 in) and same length (.2 ft): kind less his four-seamers, direction:
+     sinker   place RvR -1.14 RvL -0.64 LvL -1.72 LvR -0.61 (n 76574) || place and length RvR -1.37 RvL -1.41 LvL -1.61 LvR -1.26 (n 64352)
+     cutter   place RvR -1.07 RvL -1.30 LvL -1.13 LvR -1.35 (n 34573) || place and length RvR -1.61 RvL -1.54 LvL -1.53 LvR -1.29 (n 27557)
+     slider   place RvR -1.61 RvL -1.85 LvL -1.96 LvR -1.72 (n 78741) || place and length RvR -2.12 RvL -2.73 LvL -2.18 LvR -2.42 (n 56690)
+     curve    place RvR -2.35 RvL -3.21 LvL -2.90 LvR -3.10 (n 24089) || place and length RvR -2.35 RvL -3.83 LvL -2.71 LvR -3.68 (n 16632)
+     change   place RvR -0.79 RvL -1.96 LvL -2.16 LvR -1.83 (n 52002) || place and length RvR -1.29 RvL -3.31 LvL -2.02 LvR -3.03 (n 35551)
+-- the scatter beside the place (rise held too): 10 25 50 75 90 of the leftover by kind and pair; sd; camera and real by the turn of the ball
+  four-seam  RvR  -6.5  -3.2  +0.3  +3.9  +7.2 sd 5.88  | RvL  -7.5  -4.0  -0.4  +3.2  +6.6 sd 5.79  | LvL  -6.8  -3.6  -0.1  +3.4  +6.6 sd 5.97  | LvR  -6.6  -3.3  +0.2  +3.7  +6.9 sd 5.60
+  sinker     RvR  -7.6  -4.0  -0.2  +3.5  +6.8 sd 6.08  | RvL  -6.7  -3.3  +0.2  +3.8  +6.9 sd 5.62  | LvL  -8.2  -4.6  -0.8  +2.9  +6.0 sd 6.18  | LvR  -5.8  -2.7  +0.6  +4.1  +7.2 sd 5.48
+  cutter     RvR  -6.3  -3.3  +0.1  +3.5  +6.8 sd 5.37  | RvL  -7.1  -3.8  -0.1  +3.7  +7.2 sd 5.99  | LvL  -6.2  -3.2  -0.0  +3.2  +6.4 sd 5.16  | LvR  -7.0  -3.8  -0.2  +3.4  +6.8 sd 5.69
+  slider     RvR  -6.6  -3.5  +0.0  +3.6  +7.0 sd 5.63  | RvL  -7.0  -3.7  +0.1  +4.1  +8.0 sd 6.33  | LvL  -6.8  -3.7  -0.2  +3.2  +6.5 sd 5.57  | LvR  -6.7  -3.4  +0.2  +3.9  +7.6 sd 6.00
+  curve      RvR  -6.6  -3.3  +0.3  +4.1  +7.8 sd 6.14  | RvL  -7.8  -4.2  -0.3  +3.6  +7.6 sd 6.58  | LvL  -7.6  -4.3  -0.3  +3.6  +7.4 sd 6.06  | LvR  -7.4  -4.1  -0.4  +3.3  +7.0 sd 6.28
+  change     RvR  -6.3  -3.0  +0.9  +4.7  +8.5 sd 6.14  | RvL  -7.5  -4.4  -0.8  +2.7  +6.0 sd 5.97  | LvL  -7.6  -4.3  -0.7  +3.2  +7.4 sd 6.08  | LvR  -6.8  -3.8  -0.6  +2.9  +6.1 sd 5.44
+   scatter (10th to 90th over 2.56) by place:
+     four-seam   6.26  5.97  5.10  4.96  4.99  5.24  5.98     .
+     sinker      6.55  6.47  5.35  5.01  5.01  5.33  6.28     .
+     slider      6.47  5.99  5.22  5.05  5.03  5.16  5.81  6.34
+     curve          .  5.96  5.34  5.14  5.05  5.23  5.90  6.40
+     change      5.39  5.82  4.94  4.74  4.90  4.98  5.78  6.18
+     by bat speed  60: 6.50 64: 5.81 67: 5.42 70: 5.19 73: 5.08 76: 5.35
+     by gap        -5: 5.39 1.5: 5.23 5: 5.25 8: 5.39 11: 5.65 14: 6.08
+     by speed      60: 6.33 78: 5.71 82: 5.40 86: 5.27 90: 5.30 94: 5.40
+     by height     0: 5.60 1.5: 5.32 2: 5.26 2.5: 5.35 3: 5.65 3.5: 6.02
+     by inside     -2: 5.36 -0.8: 5.23 -0.4: 5.18 0: 5.29 0.4: 5.68 0.8: 6.57
+     by strikes    -0.5: 5.31 0.5: 5.35 1.5: 5.51
+   what the size of the scatter goes with inside the cells (degrees of mean size, per unit): bat speed -0.023 (0.001) | gap +0.021 (0.003) | rise +0.003 (0.001) | height under 2.5 -0.111 (0.056) | outside -0.081 (0.064) | strikes +0.026 (0.007) | place -0.010 (0.003) | place squared /100 +1.000 (0.010)
+-- missed against touched: direction at one place, side, height, rise, inside a hitter: missed less touched (error), by kind and by place
+  four-seam  12: +0.7 (0.0) 24: +1.5 (0.1) 30: +2.3 (0.1) 36: +2.7 (0.2) 42: +2.7 (0.5) 48:      .     
+  sinker     12: +1.8 (0.1) 24: +2.9 (0.1) 30: +2.8 (0.1) 36: +2.1 (0.2) 42: +1.3 (0.4) 48:      .     
+  cutter     12: +0.8 (0.1) 24: +1.9 (0.1) 30: +2.6 (0.1) 36: +1.9 (0.2) 42: +1.1 (0.2) 48: +4.2 (0.4)
+  slider     12: +1.3 (0.1) 24: +2.4 (0.1) 30: +2.6 (0.1) 36: +1.9 (0.1) 42: +1.4 (0.1) 48: +5.1 (0.1)
+  curve      12: +2.1 (0.3) 24: +3.4 (0.2) 30: +3.1 (0.2) 36: +2.4 (0.1) 42: +1.9 (0.2) 48: +5.5 (0.2)
+  change     12: +2.2 (0.2) 24: +3.1 (0.1) 30: +2.8 (0.1) 36: +2.4 (0.1) 42: +2.1 (0.1) 48: +5.7 (0.1)
+   misses of 100 by the leftover direction, fifths, slow kinds: {'four-seam': [22.0, 18.5, 19.6, 21.7, 24.7], 'sinker': [10.9, 9.2, 11.3, 13.9, 19.3], 'cutter': [19.6, 17.1, 19.3, 23.1, 29.4], 'slider': [24.2, 23.7, 26.4, 31.2, 45.9], 'curve': [21.0, 21.3, 23.7, 29.3, 48.8], 'change': [22.5, 23.3, 27.6, 33.0, 49.4]}

@@ -1,0 +1,11 @@
+## (2026,) 61595
+  spray, an inch of rise                   rise -0.174 (0.017) | break toward +0.243 | n 60016
+  ... launch held                          rise +0.171 (0.012) | break toward +0.034 | n 60016
+  ... and the direction read held          rise +0.095 (0.010) | break toward +0.049 | n 60016
+  direction on the same balls              rise +0.095 (0.005) | break toward -0.025 | n 60016
+  climb of the bat, fair balls             rise +0.092 (0.004) | break toward +0.011 | n 112270
+  climb, every swing                       rise +0.070 (0.002) | break toward +0.029 | n 302163
+  swing length, ft                         rise +0.008 (0.000) | break toward +0.005 | n 302163
+  tilt                                     rise +0.087 (0.001) | break toward -0.044 | n 302163
+  place in front, in (place not held)      rise +0.288 (nan) | break toward -0.084 | n 302616
+  spray by kind, an inch of rise: four-seam -0.48 (0.04) | sinker -0.13 (0.03) | cutter +0.09 (0.07) | slider -0.09 (0.04) | curve -0.09 (0.06) | change -0.15 (0.04)

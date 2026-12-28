@@ -20,7 +20,7 @@ def read(e,d):
     E1,E2=e[e.c==2],d[(d.c==2)&d.launch_speed.notna()&d.launch_angle.notna()]; o['exit wrong']=wrong(E1.ev,E2.launch_speed,EB); o['launch wrong']=wrong(E1.la,E2.launch_angle,LB); o['fouls']=100*(e[e.c>0].c==1).mean(); o['past a line']=100*(e[e.c>0].r==2).mean(); o['strikeouts'],o['walks']=chain(e); return o
 P=[]; B0=[]; nm=AV[1]
 for q in range(ND): d=F.iloc[q*100000:(q+1)*100000].reset_index(drop=True); write(d); B0.append(read(told(d,run({'seed':q+1},'gb')),d)); P.append(read(told(d,run({**(setup(json.load(open('out/door-%s.json'%nm))) if nm!='base' else {}),'seed':q+1},'gp')),d))
-P,B0=pd.DataFrame(P),pd.DataFrame(B0); dl=P-B0; SB={'fouls':51.3,'strikeouts':22.7,'walks':8.4,'exit wrong':1.0,'launch wrong':2.6}   # the base's own seasons (546, judged): the point's change on paper is added
+P,B0=pd.DataFrame(P),pd.DataFrame(B0); dl=P-B0; SB=json.loads(os.environ.get('SB','{"fouls":51.3,"strikeouts":22.7,"walks":8.4,"exit wrong":1.0,"launch wrong":2.6}'))   # the base's own seasons (546, judged): the point's change on paper is added
 G={}
 for c in P:
     m,s=P[c],P[c].std(ddof=1); b=B0[c]

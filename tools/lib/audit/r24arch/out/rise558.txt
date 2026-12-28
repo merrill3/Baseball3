@@ -1,0 +1,22 @@
+2024 and 2025: 492088 touched swings | cells apart, degrees: place only 0.53 | rise as a line (0.126 a degree an inch, error 0.004) 0.71 | rise in ten steps 0.69
+   the steps, degrees to pull at rise -7 -0 2 4 7 9 11 13 15 17: -1.80 -0.76 -0.60 -0.35 -0.17 +0.08 +0.47 +0.76 +1.09 +1.73
+   slope inside each kind (a degree an inch): FF 0.177 | SI 0.127 | FC 0.097 | SL 0.094 | CU 0.102 | CH 0.130
+   inside one pitcher's own kind, from throw to throw: 0.154 (n 225351)
+   left over by kind, before -> after the steps: FF +0.46 -> -2.35 | SI -0.77 -> -2.52 | FC -0.08 -> -1.88 | SL +0.09 -> -1.05 | CU -0.70 -> -0.87 | CH +0.05 -> -1.38
+   and the ball itself (fair balls launched 5 to 35, place and launch held, inside cells): 0.162 a degree of spray to pull an inch of rise (n 99190)
+2026: 252377 touched swings | cells apart, degrees: place only 0.50 | rise as a line (0.129 a degree an inch, error 0.006) 0.75 | rise in ten steps 0.72
+   the steps, degrees to pull at rise -7 -1 2 4 6 8 11 13 15 17: -1.96 -0.76 -0.71 -0.50 -0.24 +0.06 +0.08 +0.66 +1.08 +1.75
+   slope inside each kind (a degree an inch): FF 0.219 | SI 0.107 | FC 0.120 | SL 0.092 | CU 0.099 | CH 0.128
+   inside one pitcher's own kind, from throw to throw: 0.280 (n 52371)
+   left over by kind, before -> after the steps: FF +0.41 -> -2.51 | SI -0.65 -> -2.49 | FC -0.03 -> -1.87 | SL +0.07 -> -1.13 | CU -0.53 -> -0.70 | CH +0.03 -> -1.43
+   and the ball itself (fair balls launched 5 to 35, place and launch held, inside cells): 0.182 a degree of spray to pull an inch of rise (n 50647)
+
+Fitted together (place, a level for each cell, and then the rise in steps):
+  2024 and 2025 | place                  cells apart 0.57 | CHRL -0.6 CHRR +0.8 CURL -1.2 CURR -0.4 FCRL -0.2 FCRR +0.0 FFRL +0.2 FFRR +0.8 SIRL -0.7 SIRR -0.7 SLRL -0.3 SLRR -0.0 CHLL +0.1 CHLR -0.1 CULL -0.9 CULR -0.9 FCLL +0.2 FCLR -0.2 FFLL +0.2 FFLR +0.6 SILL -1.6 SILR -0.6 SLLL -0.0 SLLR +0.3
+  2024 and 2025 | place and speed        cells apart 0.54 | CHRL -0.4 CHRR +0.9 CURL -0.8 CURR -0.1 FCRL -0.1 FCRR +0.0 FFRL +0.1 FFRR +0.7 SIRL -0.8 SIRR -0.8 SLRL -0.1 SLRR +0.1 CHLL +0.2 CHLR -0.0 CULL -0.7 CULR -0.6 FCLL +0.3 FCLR -0.2 FFLL +0.1 FFLR +0.4 SILL -1.6 SILR -0.7 SLLL +0.2 SLLR +0.4
+  2024 and 2025 | place and rise         cells apart 0.68 | CHRL -0.3 CHRR +1.3 CURL +0.3 CURR +1.1 FCRL -0.1 FCRR +0.1 FFRL -0.7 FFRR -0.1 SIRL -0.7 SIRR -0.6 SLRL +0.5 SLRR +0.7 CHLL +0.4 CHLR +0.4 CULL +1.0 CULR +1.3 FCLL +0.4 FCLR -0.2 FFLL -1.0 FFLR -0.5 SILL -1.5 SILR -0.4 SLLL +0.8 SLLR +1.1
+  2024 and 2025 | place, speed and rise  cells apart 0.67 | CHRL -0.2 CHRR +1.3 CURL +0.4 CURR +1.2 FCRL -0.0 FCRR +0.1 FFRL -0.7 FFRR -0.1 SIRL -0.7 SIRR -0.7 SLRL +0.5 SLRR +0.7 CHLL +0.4 CHLR +0.4 CULL +0.9 CULR +1.2 FCLL +0.4 FCLR -0.2 FFLL -0.9 FFLR -0.5 SILL -1.5 SILR -0.4 SLLL +0.8 SLLR +1.0
+  2026 | place                  cells apart 0.53 | CHRL -0.6 CHRR +0.9 CURL -1.1 CURR -0.2 FCRL -0.2 FCRR -0.2 FFRL +0.1 FFRR +0.7 SIRL -0.5 SIRR -0.5 SLRL -0.1 SLRR +0.1 CHLL -0.5 CHLR +0.0 CULL +0.1 CULR -0.7 FCLL +0.3 FCLR +0.1 FFLL +0.0 FFLR +0.6 SILL -1.6 SILR -0.5 SLLL -0.2 SLLR +0.1
+  2026 | place and speed        cells apart 0.51 | CHRL -0.5 CHRR +1.0 CURL -0.9 CURR +0.0 FCRL -0.2 FCRR -0.2 FFRL +0.0 FFRR +0.6 SIRL -0.6 SIRR -0.6 SLRL +0.0 SLRR +0.2 CHLL -0.4 CHLR +0.1 CULL +0.2 CULR -0.5 FCLL +0.3 FCLR +0.1 FFLL -0.0 FFLR +0.5 SILL -1.6 SILR -0.5 SLLL -0.1 SLLR +0.1
+  2026 | place and rise         cells apart 0.73 | CHRL -0.2 CHRR +1.3 CURL +0.2 CURR +1.1 FCRL -0.1 FCRR -0.0 FFRL -0.7 FFRR -0.2 SIRL -0.4 SIRR -0.4 SLRL +0.5 SLRR +0.7 CHLL -0.1 CHLR +0.6 CULL +2.3 CULR +1.7 FCLL +0.5 FCLR +0.1 FFLL -1.2 FFLR -0.6 SILL -1.5 SILR -0.4 SLLL +0.8 SLLR +1.0
+  2026 | place, speed and rise  cells apart 0.70 | CHRL -0.2 CHRR +1.3 CURL +0.2 CURR +1.2 FCRL -0.1 FCRR -0.0 FFRL -0.7 FFRR -0.2 SIRL -0.4 SIRR -0.4 SLRL +0.5 SLRR +0.7 CHLL -0.2 CHLR +0.5 CULL +2.1 CULR +1.5 FCLL +0.4 FCLR +0.1 FFLL -1.2 FFLR -0.5 SILL -1.5 SILR -0.3 SLLL +0.6 SLLR +0.9

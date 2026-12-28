@@ -1,0 +1,14 @@
+## (2024, 2025)
+  touched      no rise   cells apart 0.91 |  four-s +1.4 +0.5 +0.9 +1.2 | sinker -0.5 +0.0 -1.2 +0.4 | cutter -0.1 -0.2 -0.3 -0.3 | slider -0.6 -0.4 -0.9 -0.3 | curve -0.9 -1.6 -1.6 -1.6 | change +0.5 -1.3 -0.9 -0.9
+  touched      rise held cells apart 0.43 |  four-s +0.3 -0.5 -0.2 +0.2 | sinker -0.4 +0.1 -1.1 +0.6 | cutter +0.1 -0.1 -0.0 -0.2 | slider +0.1 +0.4 -0.1 +0.4 | curve +0.6 -0.2 -0.2 -0.1 | change +1.0 -0.9 -0.5 -0.4
+  every swing  no rise   cells apart 0.93 |  four-s +1.4 +0.5 +1.0 +1.2 | sinker -0.4 -0.0 -1.0 +0.4 | cutter -0.1 -0.2 -0.2 -0.2 | slider -0.7 -0.2 -0.8 -0.3 | curve -1.4 -1.7 -1.8 -1.8 | change +0.7 -1.0 -0.6 -0.9
+  every swing  rise held cells apart 0.42 |  four-s +0.3 -0.5 -0.1 +0.2 | sinker -0.3 +0.0 -0.9 +0.6 | cutter +0.0 -0.1 +0.0 -0.2 | slider +0.0 +0.5 -0.1 +0.4 | curve +0.1 -0.3 -0.5 -0.4 | change +1.2 -0.7 -0.3 -0.4
+  hitters bat right: 390, own direction apart 4.01 degrees (halves crossed), own middle 10 25 50 75 90: -4.8 -2.8 +0.0 +2.6 +5.2
+  hitters bat left : 279, own direction apart 4.40 degrees (halves crossed), own middle 10 25 50 75 90: -5.8 -2.8 +0.1 +3.2 +5.6
+## (2026,)
+  touched      no rise   cells apart 0.91 |  four-s +1.3 +0.5 +0.9 +1.3 | sinker -0.4 +0.1 -0.9 +0.5 | cutter -0.1 -0.5 -0.4 -0.1 | slider -0.5 -0.3 -1.0 -0.5 | curve -0.9 -1.3 -1.8 -1.6 | change +0.6 -1.2 -0.6 -1.1
+  touched      rise held cells apart 0.44 |  four-s +0.3 -0.4 -0.0 +0.3 | sinker -0.4 +0.1 -0.8 +0.7 | cutter +0.0 -0.4 -0.1 -0.0 | slider +0.3 +0.4 -0.3 +0.2 | curve +0.5 +0.1 -0.5 -0.2 | change +1.1 -0.8 -0.3 -0.6
+  every swing  no rise   cells apart 0.95 |  four-s +1.4 +0.4 +1.0 +1.3 | sinker -0.4 +0.1 -0.8 +0.5 | cutter -0.1 -0.6 -0.4 -0.0 | slider -0.6 -0.1 -1.1 -0.4 | curve -1.3 -1.5 -2.0 -1.9 | change +0.7 -0.9 -0.3 -1.0
+  every swing  rise held cells apart 0.45 |  four-s +0.3 -0.6 -0.0 +0.4 | sinker -0.3 +0.2 -0.7 +0.7 | cutter +0.1 -0.4 -0.2 +0.0 | slider +0.1 +0.6 -0.4 +0.3 | curve +0.1 -0.2 -0.7 -0.5 | change +1.2 -0.6 +0.1 -0.5
+  hitters bat right: 296, own direction apart 4.25 degrees (halves crossed), own middle 10 25 50 75 90: -5.2 -3.1 -0.5 +2.5 +5.6
+  hitters bat left : 244, own direction apart 4.44 degrees (halves crossed), own middle 10 25 50 75 90: -5.4 -2.9 +0.5 +3.6 +5.7
