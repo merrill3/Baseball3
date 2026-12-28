@@ -22713,3 +22713,141 @@ It retires what 547 listed. It refits the eight reaches (.88 to 1.36 of today's)
 4. **Taken from 554 as it stands:** with MLB's pitch speeds our bats are as hard to miss as MLB's (+1.13 to +.05 points): 547b's reading, confirmed. **Sweepers' 2.4 too many misses are our sweepers, not our bats** (on MLB's own sweepers our bats read +.2): logged for movement's last try (step 7). Missed swings point more to pull in every kind; the gates don't need the two drawn together.
 5. **Next: 7b2g1e** (`docs/overhaul/r24/07b2g1e-door-check.md`, report 558, the same session): the three forms scored on 2026; the gates by hand pair; left against left's place, or its outside question with full tables; then the door again by the same rule.
 - **Checks after the merge:** paper only, nothing in `js/`; `gametest.js 1000 7` passed, checksum `7aa3cff8`.
+
+## 558. Step 7b2g1e: the bat's door, checked once more. The rise is real and carries the kinds; the door is shut, on one cell: left-handers' sinkers against left-handers (Dec 28, 2026; `claude/r24-07b2g1b`; paper only, nothing in `js/`)
+
+**Verdict**
+1. **The rise is not a stand-in for the place's shape.** On 2026, which no form had seen, the engine's place with the rise leaves the 24 cells .41 apart; a curved place without it, .53; both, .43. An inch of rise is worth the same between kinds as inside them (.117 and .108). *Measured.* So form A, k6's, stays.
+2. **k6 fails the gates by hand pair:** 17 of 63, 11 past luck. The old 72 hid it, as 554 warned.
+3. **The door is shut.** The best point I could make fails 7 of 63, **2 past luck, both the left v left sinker** (10th +3.9 against 2.0, middle +1.95 against 1.0). The old 72: 2 fail, both inside luck. On 2026: 9 of 63 (4 past luck) and 10 of 72 (2 past luck).
+4. **Two causes in the place, found on the way,** took it from 11 to 2: how far a pitch moves sideways *past this pitcher's own fastball* (solid), and how much of a pitcher's hand the hitter sees (weaker). *Neither was in your brief; both change only the place, not the direction's form.*
+5. **Left v left has no whole cause.** The outside question is written with its tables, ready to paste: `docs/overhaul/r24/gemini/left-on-left-place.md`.
+6. 🚩 **A correction to my 554:** ".90 to .43" overstates what *only* the rise can do. With pitch speed held too, the cells start at .51 to .65, not .90; the rise takes them to about .38 to .47.
+
+**1. Which is it**
+
+*Your `rise558.py`, made again:* it reproduces (491,939 swings against your 492,088; every figure within rounding). **Where it is wrong: it doesn't hold the hitter.** Where each hitter stands waters down the place's slope, so the place's own differences between kinds stay in and the rise looks worse.
+| The same second-order place, by side | Cells apart, no rise | With the rise | An inch inside; between |
+|---|---|---|---|
+| No hitter held (yours) | .67 | .75 | .128; .058 |
+| **Hitter held** | **.96** | **.39** | .105; .123 |
+| Hitter held, 60 mph up | .92 | .38 | |
+| Hitter and pitch speed held | .51 (2026: .51) | .39 (.37) | .089; .070 |
+
+*The three forms, learned inside cells on 2024 and 2025, scored on 2026* (degrees; left over by cell, 226,250 swings)
+| Form | Size over 24 cells, 10 25 50 75 90 | Worst middle | Worst 10th or 90th | Middles over 1.0 |
+|---|---|---|---|---|
+| Engine's place, no rise | .95 .95 .96 .98 1.00 | -1.9 curve, L v R | -2.0 curve, L v R | 9 |
+| **A: engine's place and rise** | **.52 .44 .41 .43 .49** | -.8 change, R v L | +1.4 change, R v R | **0** |
+| B, curved, no speed | .97 .92 .93 .93 .94 | -1.9 curve, R v L | -2.1 curve, R v L | 6 |
+| B: curved and speed | .64 .55 .53 .54 .56 | -.9 sinker, L v L | -1.3 sinker, R v R | 0 |
+| C: B and the rise | .56 .47 .43 .41 .43 | +1.1 curve, R v R | +1.4 change, R v R | 1 |
+
+- *B is second order with cross terms and pitch speed.* Third order says the same. Without speed a curve in the place does nothing.
+
+*By hand pair on 2026* (leftover middle; right v right, right v left, left v left, left v right)
+| | Four-seam | Sinker | Cutter | Slider | Curve | Change |
+|---|---|---|---|---|---|---|
+| A | +.3 -.4 .0 +.4 | -.2 +.1 -.5 +.7 | -.1 -.2 -.3 +.1 | +.2 +.1 -.4 .0 | +.6 -.1 -.5 -.2 | +.8 -.8 -.8 -.7 |
+| B | +.6 +.2 +.7 +.7 | -.8 -.5 -.9 -.1 | -.1 -.1 -.1 -.1 | +.3 -.1 -.2 -.2 | .0 -.7 -.9 -.8 | +.5 -.5 -.7 -.5 |
+| C | -.1 -.5 .0 .0 | -.6 -.3 -.8 +.1 | +.1 .0 +.1 .0 | +.8 +.3 +.3 +.3 | +1.1 +.3 +.1 +.2 | +.9 -.2 -.5 -.2 |
+
+*The 10th, 25th, 75th and 90th of every cell: `out/forms.txt`.*
+
+*Is an inch worth the same?* (degrees; error between = one cell left out at a time)
+| Place held | Between, 24-25 | Inside, 24-25 | Between, 2026 | Inside, 2026 |
+|---|---|---|---|---|
+| The engine's | .117 (.020) | .108 (.005) | .116 (.020) | .103 (.004) |
+| **C, curved and speed** | .071 (.024) | .089 (.004) | .070 (.024) | .084 (.004) |
+
+- **The same within error, so nothing opposes.** 🚩 But "between" is a loose number: in C it falls to .018 with four-seamers left out, .040 without sinkers. Read it as "no sign of a fault", not proof.
+
+**2. The gates by hand pair**
+- **Sizes, set and committed before any point was scored:** 1.0 at the middle, 2.0 at the 10th and 90th, wider only where MLB's own luck is (cutters R v L 3.05 2.08 2.35, cutters L v R 2.00 1.48 2.15, curves L v R 2.01 1.12 2.00).
+- *Your count doesn't come out:* six kinds by four pairs is 24 cells, not 36 or 48. 21 have 3,000 swings: **63 gates.** Left v left cutters, curves and changeups are told, not gated.
+
+| Point | 63 pair gates: fail (past luck) | 2026 | Old 72 | 2026 |
+|---|---|---|---|---|
+| Base | 32 (29) | 35 (26) | | |
+| **k6** (554's) | **17 (11)** | 16 (9) | 1 (0) | 9 (5) |
+| m1: k6's form, refitted with the place aimed by hand pair | 17 (12) | 19 (10) | 5 (0) | 10 (2) |
+| m3: m1 and the share of a hand seen | 7 (4) | 15 (5) | **0** | 9 (4) |
+| **m4: m3 and sideways past the fastball** | **7 (2)** | **9 (4)** | 2 (0) | 10 (2) |
+
+- *m2,* m1 with a causeless number for left v left (a diagnosis), ended worse than m1, which it contains. **A failed fit; don't read it.**
+- **Four tries, so a little of m4's gain is choosing.** The fit saw the place by pair, never the direction the gates read, but the one drives the other (r .62 to .91), so these gates are kinder to m1 to m4 than to k6.
+
+*k6 and m4, direction less MLB* (10th, middle, 90th)
+| | Right v right | Right v left | Left v left | Left v right |
+|---|---|---|---|---|
+| Four-seam, k6 | -1.0 -.4 +.3 | +1.6 +1.1 +.6 | +1.8 +1.5 +1.4 | -.1 +.1 +.4 |
+| m4 | -1.1 -.6 -.2 | +1.0 +.3 -.4 | +.9 +.5 +.4 | .0 +.1 +.2 |
+| Sinker, k6 | +1.2 +1.0 +.4 | -1.2 -1.2 -.4 | **+5.4 +3.4 +2.3** | -3.4 -2.8 -1.2 |
+| m4 | +.3 +.2 -.4 | .0 -.4 +.1 | **+3.9 +2.0 +.7** | -1.2 -.9 +.4 |
+| Cutter, k6 | -.9 -.8 -.3 | +3.6 +.6 -1.2 | +.5 -.5 +1.0 (told) | +1.2 -.1 -.9 |
+| m4 | +.5 -.2 -.6 | +2.8 -.1 -1.3 | +.9 -.6 +.1 (told) | +.5 -.4 -.8 |
+| Slider, k6 | +.3 -.1 +1.2 | +2.7 -1.4 -2.5 | +2.2 +1.8 +2.7 | +.9 -1.3 -1.6 |
+| m4 | .0 -.8 +.1 | +2.6 -.8 -1.3 | +1.9 +1.2 +2.0 | +.7 -.7 -.5 |
+| Curve, k6 | +.8 -.1 +.6 | +1.6 -.9 -1.3 | +2.6 +1.9 +3.1 (told) | +1.5 -.8 -1.0 |
+| m4 | -.1 -1.1 -.8 | +1.3 -.6 -.2 | +1.9 +.7 +2.7 (told) | +1.3 -.5 -.2 |
+| Change, k6 | -.3 -2.2 -1.9 | +.6 +.3 +1.6 | +2.4 +1.8 +1.1 (told) | -.6 +.3 +1.5 |
+| m4 | +.5 -1.3 -1.0 | +.8 +.4 +1.7 | **+3.5 +2.9 +2.8 (told)** | -.3 +.4 +1.5 |
+
+- 🚩 **Left v left changeups get worse** (+1.8 to +2.9). Too few to gate (1,157), so the gates don't show it.
+- **m4's misses inside luck:** sliders R v L 10th, sliders L v L middle and 90th, curves and changeups R v R middle.
+- **m4's four past luck on 2026:** cutters R v L, sliders R v L, curves R v R, changeups R v R, all middles, all too little to pull. *Hitters met balls farther out that year (554), so a year's shift is my guess.*
+
+**3. The place, and left against left**
+
+*What I tried, learned inside cells with the hitter held* (how far apart the 24 cells stay, inches)
+| Held | 24-25 | | Held | 24-25 |
+|---|---|---|---|---|
+| Nothing | 1.18 | | and angle across | 1.08 |
+| Rise, break, release side | 1.08 | | and angle down | 1.00 |
+| and arm angle | 1.05 | | and surprise | 1.09 |
+| and release height | 1.03 | | **All together** | 1.02 (2026: .98) |
+
+**No cause there.** Then three more:
+- **(a) Sideways past this pitcher's fastball.** What a foot inside is worth depends on it: for each 10 inches a pitch moves toward the hitter past the fastball, a foot inside is met farther out by:
+  | | R v R | R v L | L v L | L v R |
+  |---|---|---|---|---|
+  | 24-25 | 1.23 (.04) | 1.13 (.05) | 1.10 (.08) | 1.01 (.04) |
+  | 2026 | 1.40 (.05) | 1.04 (.07) | 1.17 (.09) | 1.04 (.05) |
+
+  **Measured inside every pair, and the same in all four.** It takes 41 % of what own hand does to a foot inside on slow pitches (-4.54 to -2.67; 2026 -4.43 to -2.22). *Not settled:* the pitch's break itself does as well inside three of the four pairs, but between pairs it does little (-4.17). The crossing angle looked good alone and died once each pair had its own controls.
+- **(b) How much of the pitcher's hand the hitter sees.** Right-handed hitters see their own hand on 64 % of pitches, left-handed on 19 %. Inside a side of hitters, a whole share more is worth +1.45 inches near the fastball (.25) and +.40 when slow (.26; not told from nothing). That is about 44 % of the gap between right- and left-handed hitters near the fastball, 10 % when slow. 🚩 *Weaker than (a):* the figure pools 2026 (24-25 alone 1.30, 2026 2.22), and one hitter from year to year says only +.54 (.29). It could be who is allowed to face them.
+- **(c) The same left-handed hitters against both hands** (own hand less other, inches out in front; 10 25 50 75 90)
+  | | Right-handed hitters | Left-handed hitters |
+  |---|---|---|
+  | Four-seam | +2.2 +2.2 +2.2 +2.2 +2.2 | +.5 +.7 +.9 +1.2 +1.5 |
+  | **Sinker** | **+2.5 +2.3 +2.1 +1.7 +1.5** | **.0 -.1 .0 +.2 +.5** |
+  | Cutter | +.7 +1.3 +1.7 +1.8 +1.8 | -.3 +.7 +1.2 +1.7 +1.6 |
+  | Slider | +.8 +1.0 +1.1 +1.0 +1.0 | -.6 -.3 -.1 +.1 +.2 |
+  | Curve | +.8 +.8 +.6 +.4 +.3 | -1.2 -1.2 -1.3 -.9 -.6 |
+  | Change | +1.7 +1.5 +1.3 +1.3 +1.2 | -.6 -.3 -.1 +.1 +.1 |
+
+  So it isn't which left-handers get to bat. Against their own hand on slow pitches they also swing 1.35 mph slower (right-handers .70) and miss 4.6 more of 100 (right-handers .5).
+
+**The puzzle, as it stands:** at m4 the sinker, left v left, is met .7 inches too far out, and the direction reads +2.4 on that sample. The place is worth about half of it; **the rest is the bat's own direction there, which form A also leaves unexplained** (-.7 for MLB's, -.5 on 2026). *Two small causes, not one: a guess.*
+
+**4. The door**
+- **Shut by the rule:** 2 of 63 past luck. I loosened nothing.
+- **m4 on the old 72:** climb's span at launch 30 and 35 (+1.61 and +1.71 against 1.5), both inside luck. Told: strikeouts 22.8, walks 8.2, fouls 51.0, exit speed's wrong place 1.6, launch 2.2, low balls 8.4 and 7.9, hard flies 10.7. All inside.
+- **What I'd do** (yours to rule on): send the question out, and spend the last try only when the sinker has an answer. *Building m4 with that cell named beforehand would mean letting a failed gate through, so it isn't mine to offer as open.*
+- **If it opens later,** the build is 554's part 7 plus **three slopes split near and slow** (rise, break and release side on the timing; fitted), **one for sideways past the fastball** (measured: 1.1 inches, -2.9 ms, a foot a 10 inches) and **one for the share of a hand seen** (measured, weak: 3.8 ms a whole share, near the fastball only). The game would need each pitcher's fastball movement at the plate and the league's share of left-handed pitches; I haven't checked whether it has either to hand.
+
+**5. What I decided** (each Claude's default)
+- *Form A,* because it has the fewest numbers and the best middle on the year it hadn't seen.
+- *The fit aims the place by hand pair, not the direction,* so the gates' own key stays out of the fit.
+- *Trying (a) and (b) at all.* The refit of k6's form alone failed worse than k6, and stopping there would have hidden how close the door is.
+- *The question asks about sinkers first,* since they are the cell that shuts the door.
+- *Same branch as before:* my session may push only to `claude/r24-07b2g1b`.
+
+**6. What I'm not sure of**
+- *(b), and so part of m3 and m4.* If it is selection, the right gap would be put in for a wrong reason.
+- *Break or sideways past the fastball in (a).* Both fit inside pairs.
+- *The changeup left v left,* getting worse where no gate looks.
+- *The draws share swings with the fit;* 2026 is the cleaner check, though (b)'s size has seen it.
+
+**Checks.** Nothing in `js/` changed; `gametest.js 1000 7` all checks passed, **checksum `7aa3cff8`** (with your 554a merged in). `test.js`: all tests passed (382). The browser check wasn't run (no game file changed). No season was run. MLB's files stay outside the repository.
+**How to read it again** (`r24-07b2g1e/`; `. ../r24-07b2g1d/env.sh` first): `grid.py`, `forms.py`, `sizes.py`, `where.py`, `seldom.py`, `hand.py`, `cross.py`, `hinfit.py`, `sweep.py`, `question.py` (most take `2026`); `pairgates.py k6 all`. For m3 add `MEAS=out/meas-fam.json`; for m4 `SWEEP=1 MEAS=out/meas-sweep.json`, then `pairgates.py`, `placepair.py` and, in `r24-07b2g1b/`, `gates.py`. `mkq.py` writes the question from the outputs.
