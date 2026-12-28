@@ -9,10 +9,10 @@ THE PUZZLE IN ONE LINE
 Fitted to MLB's plays, the defense needs 0.33 to 0.42 s MORE to get a runner at home plate than to get one at third base, at the same throw length, arm and runner. It shows on caught flies and on hits alike. I can't find the cause.
 
 HOW MY SIMULATION TIMES THE PLAY (every number logged from runs, not from memory)
-Runner (a tag-up): starts from rest on the base at the catch, reaches his own Statcast sprint speed along an exponential curve with a time constant of 0.74 s (fitted to Savant's 90 ft running splits; it misses them by about 25 ms), and runs 90 ft. No slowing for a slide or for holding the bag, at either base.
+Runner (a tag-up): starts from rest on the base at the catch, reaches his own Statcast sprint speed along an exponential curve with a time constant of 0.74 s (fitted to Savant's 90 ft running splits; it misses them by about 20 ms), and runs 90 ft. No slowing for a slide or for holding the bag, at either base.
 Defense on a caught fly:
   catch to release: 0.93 s (logged 10th / 50th / 90th: 0.88 / 0.93 / 0.97), the same toward every base
-  plus a turn of 0 to 0.45 s when he was running away from the target
+  plus a turn of 0 to about 0.4 s when he was running away from the target (the size is fitted to the plays, one rule for both bases; on caught flies the median outfielder needs about the same share of a full turn toward home as toward third, 0.82 and 0.85)
   the throw leaves at his Statcast arm strength (league 10th / 50th / 90th: left field 82.5 / 86.6 / 90.5 mph, center 83.0 / 87.4 / 93.0, right 84.2 / 88.6 / 93.3)
   flight: average speed 0.90 of release speed up to 100 ft, sliding to 0.68 at 300 ft. Example: 250 ft at 89 mph takes 2.66 s (plain air drag would give 2.54 s)
   the receiver takes 0.12 s to put the tag down, at every base.
@@ -48,7 +48,7 @@ WHAT I HAVE RULED OUT, WITH THE TEST
 3. The runner's caution. With the price of a tag-up read from a run-expectancy table (after the catch: home must be safe 74 of 100 with none out and 33 with one out; third 67 and 89), MLB's runners going home ask for exactly that price (fitted +0.15 and -0.08 s; priced +0.15 and -0.10). Runners to third ask about 0.15 s more than the price.
 4. The throw's flight rule. With plain air drag in place of my rule the gap between home and third is 0.35 s (2026: 0.43).
 5. Throw length: the missing time doesn't grow with the length of the throw, within plays to home or within plays to third; and it is there on high easy flies.
-6. Arm strength: Savant's measured speed of throws on these plays matches the outfielders' listed arm strength, to home and to third alike.
+6. Arm strength, in part: on Savant's speed of every throw, outfielders throw as hard on a hit as on a fly, and on close plays at 0.86 to 1.0 of their listed arm strength. I have NOT compared throws home with throws to third.
 7. A hidden error at third: see the made-up runners above.
 8. One thing the plays CANNOT settle: whether the throw home is slow, or whether a share of throws home never become a play at the plate (cut off, up the line, thrown to another base). A fit with home +0.1 s and 65 of 100 throws "no play" fits as well as home +0.42 and none. The out rate at home does look level (14 to 15 of 100 from -0.6 s to 0 on my clock). Against a big share: with one out a runner needs to be safe only 33 times in 100, so if most throws were no play he should go on nearly every fly, yet MLB's runners hold on about half of the flies at -0.4 to -0.2 s.
 
@@ -62,15 +62,16 @@ Your other two pieces (a missing baseline exchange of 0.4 to 0.55 s, and a fitti
 MY REMAINING GUESSES (none measured)
 a. The catcher's tag: he must leave the lane open, catch the ball in front of the plate and sweep back, and the runner can slide wide or past the plate, where at third the fielder straddles a fixed bag.
 b. Holding the bag: a runner going to third has to stop ON the bag, while a runner going home can cross the plate at full speed. My runner clock slows for neither. If stopping at third costs him 0.05 to 0.15 s, my fit would have put that into third's clock as "the defense is quicker there", and the true gap at the plate would be that much smaller.
-c. Accuracy: the plate is a harder target (the catcher can't leave it, and the throw is aimed through a cutoff man), so more throws pull the catcher off line. That is a spread of extra time, not one number.
+c. Accuracy and effort: the plate is a harder target (the catcher can't leave it, and the throw is aimed low through a cutoff man), so more throws pull the catcher off line, and throws home may be thrown a little less hard or flatter than throws to third. A 4 percent slower throw over 250 ft is 0.1 s.
 
 WHAT I NEED FROM YOU
 1. With the corrected clock, how would you now split 0.33 to 0.42 s between the catcher's tag, the runner stopping at third, off-line throws, and "no play" throws? Say where you are reasoning and not citing. Does a +0.15 to +0.25 s sweep tag still look right to you, or too small or too large?
 2. Anything INDIRECT that bounds the catcher's part: frame-by-frame or broadcast studies of plays at the plate, college or amateur tracking, catcher-coaching timing drills, replay-review data on plays at the plate against plays at third, or studies of tag plays on steals of home.
 3. Anything that bounds "no play" throws: how often the cutoff man cuts a throw home, how often a throw home is off line enough that no tag is tried, from any level of baseball.
 4. Is there a difference between home and third that I haven't listed and that could be worth 0.1 s or more? For example the runner's start (a runner on third watching the catch with the coach beside him), where the runner's path ends (the back of the plate against the near edge of third base), the third baseman's position on a tag-up (already at the bag) against the catcher's, or anything in how Statcast or the scorer records these plays.
-5. Is there a public data source I could use to MEASURE it myself: tracked throw arrival times, tag times, or the position of the ball when the runner reaches the base?
-6. Which number above is most likely to be misleading me this time?
+5. How does Statcast define an outfielder's "arm strength" (which throws it averages), and is there any published speed, height or hop count of throws home against throws to third?
+6. Is there a public data source I could use to MEASURE it myself: tracked throw arrival times, tag times, or the position of the ball when the runner reaches the base?
+7. Which number above is most likely to be misleading me this time?
 ```
 
 *Every number is from 570 and 570b (`tools/lib/audit/r24-07b2r4c/out/`) or 561 and the first question; item 2 of the ruled-out list is the architect's (`r24arch/home566.py`).*
