@@ -25553,6 +25553,6 @@ The catcher has 0 in every arm (MLB 6.7). Reach on ten jitters without the pitch
 
 **Not sure of:** the height test trusts Savant's point as the place of the ball in the glove, and our first bounce near the plate; a spin or a soft spot could change a single ball, not 82 of 100. The direction table's cells hold 30 to 150 plays, an error of 3 to 8 of 100 each.
 
-**Checks:** nothing in `js/` changed; `gametest.js 1000 7` all checks passed, `7aa3cff8`; `test.js` and the boot check still running at this commit. The copy with .33 on dirt and grass tosses the same as g4 on 567's copy, byte for byte. Montreal's park is out.
+**Checks:** nothing in `js/` changed; `gametest.js 1000 7` all checks passed, `7aa3cff8`; `test.js` all tests passed (387); boot check passed. The copy with .33 on dirt and grass tosses the same as g4 on 567's copy, byte for byte. Montreal's park is out.
 
 **How to read it again** (`tools/lib/audit/r24-07b2f6/`): `cells.py`, `join5.py`; `slow.py g4-3` and `hands3.py g4-3` (`slow.py` needs `joinback.py` run once: 567's join with "Back" kept); `up.py` on a copy from `copy66.sh`, then `hang.js`, `high.py`, `low67.sh 1 u0 uD ..`, `CLOCK=.. chop.py ARM`. Tables in `out/`; told first in `plan.md`.
