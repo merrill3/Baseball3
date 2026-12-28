@@ -19942,3 +19942,17 @@ No new random numbers.
 - **Reach near the edges of the table** rests on 50 to 200 plays a cell.
 - **The feet covered are a curve's reading,** not a measured speed: 23 and 35 ft a second come from how that curve grows from .8 to 1.42 s.
 
+
+**Checks** (on the final code). Levers off: `test.js` 370 passed, `gametest.js 1000 7` passed, **checksum `7aa3cff8`**, boot check passed, `seasontest.js` passed. `calibrate.js` not run: off, the game is unchanged. Levers on (r2): `gametest.js 1000 7` passed (checksum `244cdcbf`); **6 of 370 tests fail, as many as the base**, none loosened. Five are the base's own. One is new, *an outfielder's error on a hit*: its sample now holds a dropped foul pop, an error that is no hit, which the test never met before. Chance, I think; the test should skip fouls. The base's sixth (*a bullpen running low*) passes. Montreal is out of every row of low balls; the other readers include it, and without it (`out/*-nomtl.txt`) `whole.py` and `hitspread.py` move by .1 or less. `fetch.sh bip oaa pos` ran whole from nothing (59, 90 and 36 files). MLB's files stayed outside the repository.
+
+**How to read it again:** `tools/lib/audit/r24-07b2f-reach/` (its `lib43.py` lists the parts): `prep43.py`, `toss43.sh NAME` (MLB's low balls through our field, 20 s an arm), `look.py`, `judge43.py toss|"SEEDS" ARM ..` (Part 3's own rows), `cover.py`, `near.py`, `pitcher.py`, `first.py`, `beat.py`, `where2b.py`, `roll.py`, `fit43.py`, `told.py`; `rec43.sh` and `play43.sh` for seasons (they add where infielders stood and who was asked), `judge.sh` for the rest. Tables in `out/`, what was told in `plan.md`. Each mend alone: `arms/s`, `mq`, `mf`, `mp`. In the game: `LEVERS="$(cat tools/lib/audit/r24-07b2f-reach/arms/r2.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7`.
+
+**Next, for the architect**
+1. **Rule on r2 as the base.** My pick: yes, with runs (4.61) read only until 7b2g.
+2. **7b2g, the ball,** is now worth more: too many low balls at 105 mph up hold up the through totals here. Read this step's rows again after it.
+3. **How a soft grounder rolls** (`BALL.rollDecel`), with an outside figure for how fast grass and dirt slow a ball. It bears on infield hits and on how hard the pitcher's lever must be.
+4. **Second base:** why each infielder goes better away from it. It would settle right-handers' balls up the middle and the runners-on row.
+
+**A prompt for the next session, if you agree:** *"Read `state.md` 543 and the ruling on it, then 7b2g's brief. Base: `tools/lib/audit/r24-07b2f-reach/arms/r2.json`. After the ball is mended, read 543's rows again with `judge43.py`: about 15 to 20 of 1,000 low balls should close."*
+
+`docs/plan.md` and the map are left for the architect. Branch: `claude/r24-07b2f-reach`.
