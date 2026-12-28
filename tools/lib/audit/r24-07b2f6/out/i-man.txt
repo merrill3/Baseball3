@@ -1,0 +1,10 @@
+(2024, 2025) third | short | second, of 100 (error)
+  Pd zero: -1.4 (0.3) | -2.2 (0.2) | -3.5 (0.2) || the other legs less its own: -4.9 -2.8 -2.8; simply played -4.3 -2.9 -3.6 || with Savant's loss, farthest first: -1.4 (0.3) | -2.2 (0.2) | -3.5 (0.2); at random -1.1 -1.9 -3.1
+  Pn zero: +1.1 (0.3) | +0.3 (0.2) | -0.5 (0.2) || the other legs less its own: -5.8 -3.9 -4.1; simply played -4.5 -3.2 -4.1 || with Savant's loss, farthest first: +1.2 (0.3) | +0.3 (0.2) | -0.4 (0.2); at random +1.5 +0.7 -0.2
+  Td zero: -2.6 (0.3) | -2.4 (0.2) | -3.7 (0.2) || the other legs less its own: +5.3 +3.0 +3.8; simply played +4.3 +2.9 +3.6 || with Savant's loss, farthest first: -2.6 (0.3) | -2.4 (0.2) | -3.7 (0.2); at random -2.1 -2.1 -3.3
+  Tn zero: -0.0 (0.3) | -0.1 (0.2) | -0.3 (0.2) || the other legs less its own: +5.7 +3.5 +4.0; simply played +4.5 +3.2 +4.1 || with Savant's loss, farthest first: +0.1 (0.3) | -0.0 (0.2) | -0.3 (0.2); at random +0.5 +0.3 -0.0
+(2026,) third | short | second, of 100 (error)
+  Pd zero: -1.7 (0.5) | -2.1 (0.3) | -2.6 (0.3) || the other legs less its own: -5.3 -2.7 -3.4; simply played -4.2 -1.9 -3.3 || with Savant's loss, farthest first: -1.7 (0.5) | -2.2 (0.3) | -2.6 (0.3); at random -1.3 -1.7 -2.2
+  Pn zero: +0.8 (0.5) | -0.0 (0.3) | -0.4 (0.3) || the other legs less its own: -6.2 -3.8 -4.4; simply played -4.0 -3.1 -3.9 || with Savant's loss, farthest first: +0.9 (0.5) | +0.1 (0.3) | -0.4 (0.3); at random +1.2 +0.2 -0.2
+  Td zero: -3.6 (0.5) | -2.6 (0.3) | -3.4 (0.3) || the other legs less its own: +5.3 +3.0 +3.8; simply played +4.2 +1.9 +3.3 || with Savant's loss, farthest first: -3.6 (0.5) | -2.6 (0.3) | -3.4 (0.3); at random -3.1 -2.2 -3.0
+  Tn zero: -0.9 (0.5) | -0.4 (0.3) | -0.7 (0.3) || the other legs less its own: +5.0 +4.2 +4.1; simply played +4.0 +3.1 +3.9 || with Savant's loss, farthest first: -0.8 (0.5) | -0.3 (0.3) | -0.7 (0.3); at random -0.5 -0.0 -0.4
