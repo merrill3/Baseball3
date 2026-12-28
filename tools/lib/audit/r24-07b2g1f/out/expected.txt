@@ -1,0 +1,7 @@
+7b2g1f: what I expect, written and committed before any measuring (Claude's guesses; "gap" = right-handed hitters' own hand less other, minus left-handed hitters', inches out in front)
+1. The hold that makes a gap in every kind: release side across hands. Adding it to place and speed-against-his-fastball moves the non-sinker kinds' gap by 1 in or more; break adds under .5; speed as thrown about .7 by itself. Sinker with hitter held and neither: +1.0 to +1.3.
+   (b), the share of a hand seen: with release side not held its worth near the fastball drops under a third of 1.45 and it doesn't earn its place.
+2. At m4 the place is off mostly in left v left (+.7), little in left v right (-.2); the miss grows with strikes (0: +.3, 2: +1.0) and toward the hitter.
+3. (a) slider share closes under a quarter of the sinker's gap; (b) count under 15 %; (c) the swing: direction only, about a third of the +1.95 middle; (d) the same pitcher's sinker to each hand: the gap stays, .9 or more; (e) late movement under 10 %; (f) where it is thrown under 20 %.
+4. The door stays shut on the left v left sinker's 10th; the middle may come inside.
+5. The cost: the cell is about 1.1 of 100 swings league-wide.

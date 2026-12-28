@@ -1,0 +1,7 @@
+sure, unsure, care (0.2, 0.4, 0.3): 24-25 84, 2026 78 | by kind, 24-25: b2 1, b3 14, s13 5, s2h 4, d1h 33, f3h 11, f2t 16
+sure, unsure, care (0.25, 0.4, 0.3): 24-25 86, 2026 81 | by kind, 24-25: b2 1, b3 14, s13 3, s2h 4, d1h 33, f3h 16, f2t 15
+sure, unsure, care (0.2, 0.5, 0.3): 24-25 87, 2026 77 | by kind, 24-25: b2 1, b3 10, s13 9, s2h 13, d1h 26, f3h 11, f2t 16
+sure, unsure, care (0.25, 0.5, 0.3): 24-25 89, 2026 79 | by kind, 24-25: b2 1, b3 10, s13 7, s2h 13, d1h 26, f3h 16, f2t 15
+sure, unsure, care (0.33, 0.4, 0.3): 24-25 100, 2026 95 | by kind, 24-25: b2 1, b3 14, s13 3, s2h 4, d1h 33, f3h 31, f2t 14
+sure, unsure, care (0.33, 0.5, 0.3): 24-25 103, 2026 94 | by kind, 24-25: b2 1, b3 10, s13 8, s2h 13, d1h 26, f3h 31, f2t 14
+sure, unsure, care ours: 24-25 628, 2026 554 | by kind, 24-25: b2 14, b3 82, s13 336, s2h 77, d1h 46, f3h 43, f2t 29

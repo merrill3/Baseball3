@@ -1,0 +1,16 @@
+sure 0.20 unsure 0.50 care at third 0.30; tries of 100 (its luck) and outs of 100 tries (its luck)
+
+the batter, second         24-25 | 0 out 13282: MLB  27 (0.4)  2.1 (0.2)  build  27  1.9  ours  31  2.2 | 1 out  9519: MLB  26 (0.4)  2.7 (0.3)  build  26  1.9  ours  31  2.2 | 2 out  6835: MLB  26 (0.5)  2.5 (0.4)  build  26  1.9  ours  30  2.2
+                           2026 | 0 out  6514: MLB  26 (0.5)  2.0 (0.3)  build  26  1.9  ours  30  2.2 | 1 out  4595: MLB  25 (0.6)  3.0 (0.5)  build  26  1.9  ours  30  2.3 | 2 out  3344: MLB  25 (0.8)  4.0 (0.7)  build  26  2.0  ours  30  2.3
+the batter, third          24-25 | 0 out  2590: MLB  10 (0.6)  3.2 (1.1)  build  14  4.7  ours  19  0.3 | 1 out  1768: MLB  10 (0.7)  4.5 (1.6)  build  14  4.7  ours  19  0.3 | 2 out  1248: MLB   7 (0.7)  3.6 (2.1)  build   9  1.5  ours  19  0.3
+                           2026 | 0 out  1241: MLB  10 (0.8)  6.7 (2.4)  build  14  4.7  ours  20  0.3 | 1 out   822: MLB  10 (1.0)  2.4 (1.7)  build  14  4.7  ours  19  0.3 | 2 out   576: MLB   8 (1.1)  4.4 (3.1)  build  10  1.4  ours  21  0.3
+first to third, a single   24-25 | 0 out  2731: MLB  28 (0.9)  3.1 (0.6)  build  27  4.0  ours  53  3.2 | 1 out  3422: MLB  30 (0.8)  2.1 (0.5)  build  27  3.9  ours  53  3.2 | 2 out  3144: MLB  39 (0.9)  1.1 (0.3)  build  43  1.0  ours  61  1.4
+                           2026 | 0 out  1370: MLB  30 (1.2)  2.7 (0.8)  build  26  4.0  ours  52  3.2 | 1 out  1824: MLB  28 (1.1)  2.5 (0.7)  build  27  3.9  ours  53  3.2 | 2 out  1561: MLB  41 (1.2)  1.3 (0.4)  build  44  1.0  ours  62  1.3
+second to home, a single   24-25 | 0 out  1710: MLB  47 (1.2)  2.3 (0.5)  build  41  1.3  ours  63  0.9 | 1 out  2728: MLB  59 (0.9)  3.2 (0.4)  build  56  4.1  ours  68  2.0 | 2 out  2836: MLB  93 (0.5)  3.4 (0.4)  build  91  2.1  ours  87  2.3
+                           2026 | 0 out   821: MLB  47 (1.7)  1.8 (0.7)  build  41  1.2  ours  63  0.9 | 1 out  1493: MLB  61 (1.3)  3.7 (0.6)  build  57  4.0  ours  68  2.0 | 2 out  1426: MLB  93 (0.7)  3.2 (0.5)  build  91  2.0  ours  88  2.2
+first to home, a double    24-25 | 0 out   726: MLB  33 (1.7)  8.7 (1.9)  build  33  1.1  ours  41  1.0 | 1 out  1020: MLB  39 (1.5)  6.8 (1.3)  build  43  3.9  ours  44  2.3 | 2 out  1037: MLB  65 (1.5)  7.9 (1.1)  build  71  6.8  ours  68  3.0
+                           2026 | 0 out   319: MLB  27 (2.5)  4.6 (2.3)  build  33  1.1  ours  41  1.0 | 1 out   550: MLB  41 (2.1)  7.1 (1.8)  build  44  3.7  ours  45  2.2 | 2 out   478: MLB  65 (2.2)  8.0 (1.6)  build  71  7.2  ours  67  3.1
+third to home, a fly       24-25 | 0 out   797: MLB  85 (1.3)  1.0 (0.4)  build  81  0.2  ours  76  0.6 | 1 out  1882: MLB  91 (0.7)  2.3 (0.4)  build  86  0.8  ours  79  1.5
+                           2026 | 0 out   383: MLB  86 (1.8)  1.8 (0.7)  build  79  0.2  ours  75  0.7 | 1 out   941: MLB  92 (0.9)  1.6 (0.4)  build  87  0.7  ours  81  1.4
+second to third, a fly     24-25 | 0 out  2078: MLB  43 (1.1)  2.1 (0.5)  build  38  0.3  ours  39  5.1 | 1 out  3647: MLB  33 (0.8)  1.8 (0.4)  build  38  0.3  ours  40  5.1
+                           2026 | 0 out  1006: MLB  44 (1.6)  2.7 (0.8)  build  38  0.3  ours  39  5.1 | 1 out  1817: MLB  32 (1.1)  0.7 (0.3)  build  38  0.3  ours  40  5.0
