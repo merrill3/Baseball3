@@ -1,0 +1,2 @@
+## Bv (shared): start 555 fit 330 odd 341 2025 329 | fouls of 100 touched 50.7 (MLB 51.1), glanced 27.7 | {'cu': 1.6353, 'su': 3.2778, 'ct': 3.7758, 'st': 1.6599}
+   by depth 69 54 43 41 61 84  MLB 76 59 45 40 55 72
