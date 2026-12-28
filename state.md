@@ -29267,6 +29267,7 @@ Savant's launch is whole degrees, rounded to the nearest (checked here: all 226,
 
 
 
+
 ## 610. Step 7b2g4: the direction's shape (paper). **No sheet. The cause I told was wrong: it is mostly not `SWING.steer`. MLB's hitters top more balls the farther the bat already points to the pull side, and ours hardly do.** Two words that exist already (`SWING.along.climb`) mend that tie and take right-handers from 71 70 73 to 53 52 56 of 1,000 in the wrong place; left-handers barely move, soft balls get a little worse, and strikeouts rise by .5 of 100 batters. 🚩 **Low balls through did not fall to 182 to 185: 196.9 to 199.2.** (Dec 28, 2026; a cloud session on `claude/r24-07b2g1b`; paper, nothing in `js/`)
 
 Folder `tools/lib/audit/r24-07b2g4/`; told numbers first, 4ebcef12. "Wrong place": of 1,000 balls, how many would have to change their 5 degrees. Hard low balls: 85 mph up, under 9.5 (ours rounded). Scratch seeds 104 to 107.
@@ -29311,6 +29312,7 @@ Folder `tools/lib/audit/r24-07b2g4/`; told numbers first, 4ebcef12. "Wrong place
 
 - So our hard low fair balls come from bats 1.5 and 1.2 degrees short of the pull side in the middle, while over all swings the direction is right within .4.
 - **By kind** (bat's direction, middle, right and left): fastballs -1.3 -1.4, sinkers -1.5 -.8, cutters -1.2 -2.4, breaking -1.4 -1.2, changes and splitters +1.3 +1.0. By side of the plate -.6 to -1.7, all alike. Early and late: within 1.4.
+
 
 
 
@@ -29548,6 +29550,7 @@ Done in 604 part 9 (63ec2da8), added after your merge: no gated row moves enough
 - **592a's practice, met (the builder's count, `hb10`, seed 104):** `clean` drawn once on each of 26,937 hits an outfielder picked up, `luck` once on each of 679 throws at a runner, neither on any other ball; `dear` only with a runner on second under two out; with `hits` null neither draw anywhere.
 - 🚩 **To know (the builder's note), and it may be why double plays fell (611b):** with `hits` on, `arrive` serves every runner, so **the clock's curve and `round` move runners on ground balls to the infield too** (the sheet's point 1 has it so). The B gates don't read that. **Added to 7b2r5n:** what the curve does to force plays, double plays and infield hits, against `h8`, and against MLB's time from first to second where the files give one.
 - **The verdict (seeds 585 to 590) is not played yet:** 611b.
+
 
 
 
@@ -30254,6 +30257,7 @@ Nothing in `js/`: `git diff` against the work branch shows none, so the game's t
 
 
 
+
 ## 619. Step 7b2g5: foul or fair (paper). **The cause is found and it is one word: our glance (`hit.keep`) reads how far under the ball the bat was, never where the bat points. MLB's undercut balls go foul by both. One number, played with `cA`, takes the fouls' shape by depth from -10 -7 0 +5 +3 +10 of 100 to -3 0 +2 +2 -2 +6. But it does not move the low balls in the wrong place: my hope for them, and 616's, was wrong.** No sheet (Dec 28, 2026)
 Files: `tools/lib/audit/r24-07b2g5/` (told first in `plan.md`, pushed before any reading). Nothing in `js/`; the lever is in `lever.patch`, played in a scratch copy only. Fitted on seeds 116 to 119, read on 104 to 107.
 
@@ -30510,6 +30514,7 @@ Parts 3 to 7. No gate has been read. `node tools/test.js` and the boot check wer
 - **Ruled, the session's pick, with one condition:** it mends that ruler on our own plays only, MLB's unread, the mark unchanged, at most two tries, each reported. **A mend is a named thing the ruler lacked** (the session's guess: errors borrowed from `P0`'s like plays don't fit longer legs; Savant's distance and side). **A number added because it makes the zero read zero is not a mend.**
 - **If both tries fail:** the plays run again are judged with directions put right only; the as-written reading is judged by the 66 cells (which pass their controls both ways); and the report says in plain words that one of the four readings couldn't be made. I rule then on whether that is enough for a sheet.
 - **Then parts 3 to 7 as briefed.** Commit and push the worlds' recipes as it goes: the bench lives only in that container.
+
 
 
 ## 625. Step 7b2g6: the chain on touched balls (paper). **Links 0 to 3 are read; link 4's seasons are not played, on purpose. What the chain was missing is not a number but a shape: our bat meets the ball as if it were level, and a real one hangs down 33 degrees. Hang it, and one collision gives the turn's tie to direction, most of "foul by where the bat points", and the fair ball's direction, with three words where `g8` has sixteen. But the turn asks 21 to 24 degrees of hang and the direction asks Savant's own 33, so the chain isn't whole.** No sheet (Dec 28, 2026; a cloud session on `claude/r24-07b2g1b`; nothing in `js/`)
@@ -30859,6 +30864,7 @@ Files: `tools/lib/audit/r24-07b2g6/` (`plan.md` told and got; `link1.py`, `fit1.
   3. **Next for a fresh session on the runner's side (two papers, in this order):** 7b2r6's opening (622a), then the infield coming in (when MLB does it, by score, inning, outs and men on; how deep; what it costs and buys: hits through, outs at home; the runner's own break from third beside it).
 - **The working arm with both builds:** `tools/lib/audit/r24-07b2q2/arms/hbf.json` (`d6d13505`, seed 8 `b2d7bfc8`).
 
+
 ## 627. Step 7b2g7: the hung bat (paper). **On MLB's own balls the mechanism is real: MLB's bat and launch in, the hung collision gives the fair ball's direction with r .86, against .72 from where the bat points and .73 from a level bat, and it asks .95 of Savant's hang in each of three years. But the turn still asks .66, and the reason is now named: a bat hung at 33 degrees can't send a ball more than about 57 degrees up off its path, and MLB does that with 3 to 8 of 100 touched balls, ours with about 1. No word for how far under the bat goes can mend a ceiling.** The links don't agree: no seasons, 615 to 618 unopened. No sheet (Dec 28, 2026; a cloud session on `claude/r24-07b2g1b`; nothing in `js/`)
 
 🚩 **Slips, mended:** (1) part 2's first fit let near-vertical balls set the answer (size .23): void. (2) Its second kept balls by the swing's own hang only, which made "each swing's own hang" look worth far more than it is (r .85 against .69 scrambled). The fair control says .855 to .860 against .845 to .850. The numbers here are the fair ones.
@@ -31067,3 +31073,100 @@ Measured unless marked *guess*. Judged on 2024-25's even games and on 2026; no f
 - **Then the outside question on Savant's records** (how the chart marks and the tracked points are made; which balls the infield list leaves out), with 631 in it. It moves up beside the bat's.
 - **Gates:** unchanged. *621a's "must pass both ways" stays until 631 says which way is true; I don't drop a reading to make a point pass.*
 - **Told and got (mine):** none told for 624c. **Mine for 631:** in the made-up world the as-written reading is over by 10 or more of 1,000 (3 in 5); everything tracked reads within 5 of put right (3 in 5); the disagreement at second toward first is whose ball it is (1 in 2).
+
+## 630. Step 7b2g8: over the ceiling (paper). **The balls over a hung bat's ceiling are real and they are struck: they follow the bat's speed (.6 to .7 mph for each mph), hardly the pitch's (.14), nothing is filled in, and a ball sliding off the bat can't pass the ceiling at all. What fits them is a barrel that hangs about 13 degrees less than the path Savant measures, the same amount for flat and steep swings. But a fair ball's direction wants 1 degree less, not 13, in every year. So the question is sharper, not answered** (Dec 28, 2026; a cloud session on `claude/r24-07b2g1b`; nothing in `js/`; nothing fitted; no seasons; 615 to 618 unopened)
+
+🚩 **Slips:** the last follow-up's told lines were written before its reading but not pushed before it. A first table by month used a column that isn't a date (it is a pitcher's fastball that day): void, redone from the monthly files. Hand-off note: `tools/lib/audit/r24-07b2g7/HANDOFF.md`, pushed first.
+
+"Over" = launch less climb more than 5 past the swing's own ceiling (90 less its hang). "Others" = undercut past 30 and 5 or more under it, weighed to the same height, hang and direction. About 5,600 to 6,000 over a year. Only touched balls with a launch written; 6 to 8 of 100 have none.
+
+### 1. Whose speed do they keep? The bat's
+| An extra mph is worth, 2024 2025 2026 | of pitch at the plate | of bat |
+|---|---|---|
+| **over** | +.15 +.14 +.14 | **+.59 +.69 +.67** |
+| others | +.22 +.21 +.18 | +.75 +.76 +.81 |
+| fair flies (control) | +.16 +.18 +.14 | +.89 +.90 +.91 |
+
+- Speed, 5 to 95: over 56 61 67 **74** 80 84 87; others 62 66 72 **80** 90 96 98. The middle is 9 mph under the pitch at the plate. It slows the further past: 74, 74, 72, 69 at 5, 10, 15, 20 past.
+- *A graze would lean on the pitch; these lean on it a little less than the others do.*
+
+### 2. Read, not filled in
+- **No repeated pairs of speed and launch:** none stand five times over their neighbors in any year among over balls; the commonest exact pair among them has 5 or 6 balls. Launch falls on 5s and 10s 19.6 to 19.7 of 100 (others 20.0).
+- By year 2.61 2.61 2.69 of 100. By month 2.3 to 2.9, spread .14 of which chance .10. **By park a small real spread:** .25 round 2.64 (St. Louis 2.2, Toronto 3.1; year on year r .58 and .40).
+- The bat's own numbers look like the others', but for a lower climb (7.1 against 10.6). *Some of that is the camera's error in the climb picking them (guess).*
+- *This doesn't rule out a launch read wrong in a smooth way on weak pop-ups.*
+
+### 3. Where they come, and how far past
+- Of 100 touched, three years alike: middle heights most (3.0 to 3.3 at 2.2 to 3.2 ft); **inside 5, far away .5;** four-seamers 3.7, curves 1.2; met 30 to 38 in out 3.8, deep .3; bat pointing 6 to 14 to the pull side 4.7, far the other way .1; steep hang 4.5, flat .9; fouls 4.2, fair 1.2. Strikes, hand: nothing.
+- Among undercut balls alone the pull side still has them most (20 of 100 against .3) and the lowest pitches do (14 against 2).
+- **How far past, of 100 touched:** more than 0, 5, 10, 15, 20, 30 past: 5.7, 2.6, 1.0, .29, .07, .01. Smooth, no second hump.
+- **The tail does fall with the hang: .60 to .63 degrees for each degree** (the turn's 90th to 99th of 100). So a ceiling is there, and it moves with Savant's hang.
+
+### 4. What each cause would give (our replay at 627's words, camera's error on; what-ifs, not candidates)
+| | past 0 / 5 / 10 of 100 | fall by hang (95th) | where the bat points (over 5; to -16 ... past 22) |
+|---|---|---|---|
+| **MLB** | **5.7 / 2.6 / 1.0** | **.63** | .2 .8 2.5 4.1 4.7 4.0 2.4 |
+| the hung bat as it is | .8 / .2 / .0 | .72 | 0 0 0 0 .3 .7 .7 |
+| thin contact slides (2.4, 2.0, 1.6 in under) | .8 .4 .7 / .2 .1 .1 / .0 | | 0 0 0 0 .1 .4 .4 |
+| no grip along the bat either, or only there | at most 1.2 / .4 / .1 | | 0 0 0 .2 .9 1.7 1.1 |
+| friction as hard as it can | 1.0 / .2 / .0 | | 0 0 0 .1 .4 .9 .9 |
+| ball stops dead along the bat | 2.4 / 1.0 / .4 | | **5.1** .8 .2 .1 0 0 0 (wrong side) |
+| barrel hangs .85 / .66 of its path | 2.1 .7 .2 / 5.0 2.2 .8 | .58 / **.41** | .4 1.1 2.4 3.6 3.7 2.7 1.0 (.66) |
+| barrel hangs 11 / **14 degrees less** | 4.6 1.9 .6 / **6.2 2.9 1.1** | .66 / **.62** | .8 2.0 3.9 4.7 4.0 2.6 .9 (14) |
+
+- **Why a slide can't do it (geometry):** every push in the plane of the bat's path, slide or grip, is tilted by the same hang, so its share sideways is fixed. Taking the grip off thin contact *lowers* the count.
+- **A fixed amount less fits, a share doesn't:** .66 gives the count but too little fall. *Read off the rows, about 13 less; I didn't fit it. It puts them a little less to the pull side than MLB.*
+
+### 5. What stands against it: direction
+MLB alone, fair balls, launch -30 to 50, one set of balls for every form. Gain per 1,000 balls against Savant's own hang:
+
+| Degrees less | -5 | 0 | 3 | 5 | 8 | 11 | 14 | best |
+|---|---|---|---|---|---|---|---|---|
+| 2024 | -23 | 0 | -2 | -11 | -33 | -65 | -102 | .9 |
+| 2025 | -23 | 0 | -3 | -12 | -34 | -65 | -102 | .8 |
+| 2026 | -25 | 0 | -2 | -10 | -32 | -64 | -102 | 1.1 |
+
+### Which causes are left
+| Cause | Says |
+|---|---|
+| A graze that slides and keeps the pitch's speed (the architect's guess) | **Against:** speed follows the bat; geometry can't pass the ceiling |
+| Filled-in values | **Against** |
+| The barrel hangs less than its path at contact | **For** (count, fall, place) and **against** (direction, 65 to 102 per 1,000) |
+| Something only thin undercut contact does: the ball flattening over the bat, or a contact line tilted less there | *Not told apart: fits both the ceiling and the direction, but nothing here measures it* |
+| Launch or climb read wrong, smoothly, on weak pop-ups | *Not told apart; steadiness by month and year speaks a little against* |
+
+### The outside question, as I'd now put it
+1. **On a real bat at contact, how many degrees does the barrel's own axis hang below level, against `swing_path_tilt` of the same swing?** Is the gap about 13 degrees and the same for flat and steep swings? (Vertical bat angle against swing path tilt.)
+2. If the barrel hangs 13 less, what turns a fair ball as far sideways as a bat hung 33 would? (A bat not square to its path, by about 13 degrees too in our middle number; sidespin; friction along the bat.)
+3. On contact 2 in or more under the center, how far does launch depart from the line between the centers of bat and ball, and which way sideways?
+4. How well does Savant read launch on pop-ups and fouls of 55 to 85 mph with a launch over 60, against a second measurement?
+
+### Told and got
+Held: the bat's lean over the pitch's, no clean graze; nothing repeated; year and park; the bat's numbers; steep hangs and the pull side; one smooth hump; **the slide adds nothing**; speed along the bat adds some, on the pull side only, under half. Missed: the pitch's worth .3 to .6 (.14; the bat's .59 to .69 as told .3 to .7); fair flies' bat 1.0 to 1.3 (.90); the tail's fall .3 to .6 (.60 to .63, just over); 8 to 11 degrees less (13); among undercut balls, high pitches (low ones).
+
+### Decisions (Claude's defaults)
+1. "Over" set 5 past the ceiling, so the camera's error isn't most of it. 2. The barrel's what-ifs added to the brief's slide: they are the other cause on the table, and the replay already had them. 3. The fixed-amount follow-up added when neither share fitted.
+
+### Not verified
+Our replay's places come from 627's words sized at the full hang; with a flatter barrel they would be sized otherwise. The camera's errors in climb and depth are the working gates' (3.6, 3.1), the hang's is taken as 0. Bat tracking's survivors aren't seen.
+
+### Next (for a ruling)
+The outside question, 1 first. If the barrel does hang about 13 less, one paper trial: launch from the barrel's hang, sideways from the path's, each as measured, nothing fitted, read on the turn and the direction at once. No sheet; every gate is **not** reached at once.
+
+Files: `tools/lib/audit/r24-07b2g8/` (`plan.md`; `over.py`, `month.py`, `slide.py`, `fall.py`, `fixed.py`; `out/`).
+
+### 630a. The architect's ruling on 630: accepted. **My guess (a graze that slides and keeps the pitch's speed) is out, two ways. The balls over a hung bat's ceiling are real and struck. What fits them is a barrel hanging about 13 degrees less than the path Savant measures; a fair ball's direction wants 1 degree less, every year. No known cause: outside question 16 is written and given to the owner** (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing fitted; no seasons; seeds 615 to 618 unopened; no sheet).** The hand-off note was pushed first (`tools/lib/audit/r24-07b2g7/HANDOFF.md`). Slips said by the session: one told set written but not pushed before its reading; one table by month void and done again.
+- **What is measured (MLB alone, three years alike):**
+  - **Struck, not grazed:** an extra mph of bat is worth +.59 to +.69 mph on the over-ceiling balls (other undercut balls +.75 to +.81), an extra mph of pitch +.14 (+.2). Speed 5 to 95: 56 61 67 74 80 84 87.
+  - **Read, not filled in:** no repeated pairs; 2.61 2.61 2.69 of 100 by year; a small real spread by park.
+  - **Where:** inside pitches (5 of 100 touched; far away .5), met 30 to 38 in out front, bat pointing to the pull side, steep hangs. **The turn's tail falls .60 to .63 degrees for each degree of hang: a ceiling is there and moves with Savant's hang, only higher.**
+  - **What-ifs in the collision (geometry, nothing fitted), past 0 / 5 / 10 of 100; MLB 5.7 / 2.6 / 1.0:** the hung bat .8 / .2 / 0; a slide lower still; **a barrel hung 14 degrees less than its path 6.2 / 2.9 / 1.1, fall .62 (MLB .63)**; a share of the path (.66) gets the count but not the fall.
+  - **Against it:** direction on MLB alone is best at .8 to 1.1 degrees less in each year and loses 65 per 1,000 balls at 11 less, 102 at 14.
+- **Told and got (mine, from 627a):** their speed follows the pitch's more than other undercut balls' (1 in 2): **wrong, less (.14 against .2), and geometry forbids it anyway.** Repeated pairs under a tenth (3 in 4): **held.** One reading names a cause to build on (1 in 4): **no, as I leaned.** *My guess cost one short step and was killed cleanly; the what-ifs the session added on its own are what sharpened the question.*
+- **Could cancel, kept in view:** two thirteens: the barrel 13 degrees less hung (launch) and our one constant of +13 degrees to the pull side (direction). *They may be one thing seen two ways (a bat not square to its own path), or chance. It is asked outside, not assumed.*
+- **Ruled:**
+  1. **Outside question 16, `docs/overhaul/r24/gemini/hung-bat-ceiling.md`, given to the owner now** though 15 is still out. *Claude's default, flagged: the owner's routine is one prompt at a time, each after the last is read and tested; these two are unrelated (a first bounce; a bat's attitude), so neither answer changes the other's question. The owner may hold it.*
+  2. **The bat session waits.** When the answer is in and tested: one paper trial, launch from the barrel's own hang and sideways from the path's, each as measured, nothing fitted, read on the turn and the direction at once. **Nothing of the hung bat is built before the two readings agree** (625a).
+  3. Seeds 449 to 452 (the direction's third try) and 615 to 618 stay unspent.
+- **The queue of outside questions now:** 15 the chop's first bounce (out), 16 the hung bat's ceiling (out), then Savant's records and directions (after 631), the pulled flies' shape, the collision along the bat's length and Savant's depth on a missed swing, high four-seamers.
