@@ -20117,12 +20117,12 @@ The right side is in `out/links-ours.txt`. *The first two balls at the line get 
 - **At what instant Savant takes its distances:** its page doesn't say.
 
 **9. Decisions** (Claude's default)
-- 🚩 **I used four more kinds of play from the same Savant page** than were asked for (runners on singles, caught flies). The verdict leans on first to third.
+- 🚩 **I used three more kinds of play from the same Savant page** than were asked for (runners on singles, caught flies). The verdict leans on first to third.
 - **The estimate is mended for its own bend** in each kind of play, so a cell can't look high for the estimates it holds.
 - Looks made after the tables were read (the ramp beside free steps, the 200 ft split, tries and outs, the tag) are marked so in the scripts. *The 200 ft split is the one the verdict uses: a second look would be worth it.*
 - Montreal's park is ours only; Denver stays out. Caught flies are read where they were written (they match Statcast's carry within a foot).
 
-**Checks.** `js/` untouched: `gametest.js 1000 7` passed, **checksum `7aa3cff8`**; `test.js` still running at this commit. MLB's files stayed outside the repository.
+**Checks.** `js/` untouched: `gametest.js 1000 7` passed, **checksum `7aa3cff8`**; `test.js` passed (370). MLB's files stayed outside the repository.
 
 **How to read it again:** `r24-07b2f2b/`: `fetch6.sh`, then (after 544's `all.sh COPY`) `years.sh COPY`; tables in `out/`: `apart`, `apart2`, `throw`, `leftright`, `tagours`, `years`.
 
