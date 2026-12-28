@@ -20369,3 +20369,126 @@ The right side is in `out/links-ours.txt`. *The first two balls at the line get 
 5. *Seeds:* tries on 104 to 107, two at most; judged once on 441 to 444.
 6. *What it may bare:* the flight counts the climb too much (.52; MLB's balls say .30 to .4), so a wider climb widens low liners' carry before `k54`; a truer timing by pitch moves fouls and which balls stay fair, and exit speed among balls in play (538).
 7. **A prediction:** our timing has too little to do with the pitch: off-speed pitches are met too late (right-handers .3 degrees to the pull side, MLB 3.2) and fastballs 1.7 to 2.4 late. Mended, right-handers' low balls in the wrong place fall from 4.0 to about 3.2, hard flies far to the opposite field from 8.7 toward 7. The climb's spread reaches 19 only if the climb is tied to the timing as MLB's is; if it is a separate draw in ours, that is the finding. **Main risk:** the timing's error by pitch is one cause with the strikeouts' and fouls' fits (4b's), and can't move without them. Then the builder stops and says so.
+
+### 544b. The angle against the distance (7b2f2b, one more paper step, Dec 28, 2026): at second base it's the angle. The distance's part is all inside 200 ft, where no throw is long. The same angle shows on first to third. On doubles, to third and home, it runs the other way and I can't say why (nothing in `js/`)
+**Verdict: the turn, not the long throw, for second base; not shown for doubles.**
+1. **The angle stands with the distance held.** As 544's ramp (none to 60 degrees, whole at 120): **+1.57 (error .18)** in 8,520 plays, 50 ft of throw beside it +.23 (.08). With line, low ball and left held too: +1.38 (.21). It shrank in 544a because a straight line was drawn through a cause that rises and then goes level. *The ramp is 544's, set before this. With the length free to take any shape: +1.87 (.24).*
+2. 🚩 **The distance's own part isn't a long throw.** At second it is worth +.65 (.10) for 50 ft up to 200 ft, and -.37 (.11) past it. When he runs well away (120 degrees up), the excess is +14, +7, +13 at 200 to 230, 230 to 260, 260 to 300 ft: level.
+3. **A second witness: first to third on a single.** There the two come apart (r .58, not .91), in 14,572 plays: **ramp +1.28 (.10)**, 50 ft of throw +.19 (.03). At 200 to 230 ft the excess goes -8, -1, +3, +9, +10, +16, +24 with the angle.
+4. **Worth .3 to .5 s at second, .3 to .6 s to third,** 544's size.
+5. 🚩 **Against it: on doubles the sign turns,** to third (-1.07, .19) and home (-.58, .19). I found no cause. *So "one rule for every outfielder's throw" (544's advice) is more than I can show; it's shown for the batter's try for second and for runners on a single.*
+6. **Our long throw is about right to 300 ft and too quick past it,** where MLB goes through another man.
+
+**What it can't say:** the angle may stand for more than the body's turn (slowing down, picking it up on the run). It says when the time is lost, not what he does with it.
+
+**1. More plays.** Savant has the estimate for 2021 to 2023: 103,895 tries for second in six seasons, 61,836 joined and placed.
+| Tried less Savant, by angle | 0 to 60 | 60 to 80 | 80 to 100 | 100 to 120 | 120 up |
+|---|---|---|---|---|---|
+| 2021; 2022; 2023 | -10 -11 -4 | +3 +3 +3 | +13 +21 +20 | +22 +30 +30 | +18 +25 +26 |
+| 2024 to 2026 | -5 | +6 | +14 | +28 | +24 |
+
+**The new seasons alone, by the architect's straight-line fit: angle +.74 (.19), 50 ft +.42 (.12)** (2024 to 2026: +.41, .18; +.57, .11).
+
+**2. The angle against the distance, second base.** *The throw's length and the pick-up's distance from second are one number here.* Tried less the estimate, of 100 (plays); 0 is this kind of play's own middle, since the estimate runs low as a whole:
+| Angle | under 140 ft | 140 to 170 | 170 to 200 | 200 to 230 | 230 to 260 | 260 to 300 |
+|---|---|---|---|---|---|---|
+| 0 to 40 | -27 (318) | -20 (172) | . (5) | none | none | none |
+| 40 to 60 | -23 (257) | -12 (399) | . (13) | none | none | none |
+| 60 to 75 | -22 (127) | -12 (660) | -2 (108) | none | none | none |
+| 75 to 90 | -5 (142) | -4 (563) | -1 (772) | none | none | none |
+| 90 to 105 | -3 (37) | +5 (42) | +6 (1,328) | +15 (77) | none | none |
+| 105 to 120 | . (8) | none | +15 (125) | +14 (938) | none | none |
+| 120 up | . (2) | none | . (2) | +14 (376) | +7 (1,671) | +13 (378) |
+
+- **One distance, different angles:** grows down every column to 200 ft; level at 200 to 230, where every angle is already past 90.
+- **One angle, different distances:** grows under 90 degrees, level from 105 up.
+- **Can be told apart:** from 140 to 200 ft. **Can't:** a throw past 200 ft with a small angle doesn't exist at second, and hardly a big angle under 170. On flies they go together at r .94 and by the lines at .94 to .98; no fit there means much (straight-line: lines +.59, .46; flies -.50, .23; the ramp on flies +1.92, .32).
+- **Free steps of both** (no shape assumed; chi square): the angle adds 97 on 7 terms to the length, the length 71 on 7 to the angle. On flies the length adds more (51 against 36), and that too is under 200 ft.
+- **Our angle is the noisier of the two** (a played ball's against the plain ball's: .77 against .91). Mended for it, 544a's straight-line fit goes from +.58 to +.74.
+
+**3. Is Savant's estimate off by distance alone?** Where he runs at the base (under 60 degrees), tried less the estimate:
+| | under 140 ft | 140 to 170 | 170 to 200 | 200 to 230 | 230 to 260 | 260 to 290 | 290 to 320 |
+|---|---|---|---|---|---|---|---|
+| Second | **-26** | **-14** | . | | | | |
+| First to third, single | -7 | -4 | -7 | -6 | 0 | +7 (84 plays) | |
+| Second to home, single | . | +4 | 0 | +2 | -2 | -1 | -6 |
+| Caught fly to home *(any angle)* | | | | -7 | -2 | 0 | +2 |
+
+**No, not for long throws:** within 7 of 100 from 170 to 320 ft on three kinds of play. **Yes, close to second:** it says 22 and 8 happen. *Likely he charges, the runner sees it and stops; our quick release after a charge is that case.*
+
+**4. Third and home, with distance in**
+| | Plays | Angle and length go together | The ramp | 50 ft of throw |
+|---|---|---|---|---|
+| First to third, single | 14,572 | .58 | **+1.28 (.10)** | +.19 (.03) |
+| Second to home, single: all; low balls | 15,397; 10,183 | .69; .60 | +.26 (.14); **+1.15 (.27)** | 0; +.05 (.06) |
+| Batter to third | 4,483 | .77 | **-1.07 (.19)** | +.13 (.06) |
+| First to home, double | 6,359 | .89 | **-.58 (.19)** | +.01 (.07) |
+
+- *The pick-up's distance from second beside them changes neither sign* (`out/apart.txt`).
+- **On first to third it holds** in left, center and right, with none, one or two out, low and high, in both halves of the seasons, and with the feet he ran, the runner's speed and the arm held.
+- **On doubles** I tried the wall, the relay's length, who has it, and whether those doubles were picked by a ball that went elsewhere than ours: the sign stays. Nearly all are past 90 degrees already, and three in five throws home are over 320 ft, where the last throw is another man's.
+- **Time, not only nerve.** Runners try far more often when he runs away, and those who try aren't thrown out more. To second at an estimate of 3 to 30: 12 of 100 out under 90 degrees, 12 above. On doubles, home: 9 and 17.
+
+**5. The long throw**
+| Feet to the base | 140 to 170 | 170 to 200 | 200 to 230 | 230 to 260 | 260 to 290 | 290 to 320 | 320 to 360 | 360 up |
+|---|---|---|---|---|---|---|---|---|
+| Outs that went through another man, of 100: at second | 54 | 21 | 14 | 9 | 3 (35 outs) | | | |
+| at third | 23 | 36 | 31 | 35 | 64 | 88 | 92 | |
+| at home, on a hit | . | . | 11 | 10 | 26 | **72** | **95** | **100** |
+
+- **Relays start near 290 ft.** Throws to second don't get there: none of the plays in doubt at second had one over 300. *From the plays' own words, outs only (2,255). The short ones at second are a throw elsewhere cut off, with the batter caught going on.*
+- **A better arm says the same:** 5 mph takes .1 to .3 of logit off a runner to 320 ft, and nothing past it on doubles (-.01, .07).
+- **On the fly by physics** (my drag), 87 mph: 1.91, 2.57, 3.41, 3.99 s at 200, 250, 300, 325 ft; ours 2.03, 2.72, 3.51, **3.80**; at 350 it can't get there, ours 4.08. One bounce saves nothing before 300 ft. An 80 mph arm at 300: 4.02 to 4.27, ours 3.81.
+- **The pace.** On caught flies the runner leaves at the catch, so his speed prices the throw: Savant's estimate asks **.59 to .80 s for 50 ft more, ours .68,** the same from 170 to 330 ft.
+- 🚩 **Logged, a side finding: our tag-ups may favor the arm by about .2 s.** Ours are even at 269 ft (87 mph, 27.5 ft/s); Savant's half is near 256. At 250 to 270 ft MLB's runners try 63 of 100 and 88 of those are safe. *Runners choose their chances, so .2 is loose.*
+- **MLB's arm page** has no throw's length, hop or relay.
+
+**6. Left over right: not found, but it's real** (+.58, .06)
+- **In 28 of 29 parks,** all six seasons, both halves of the estimate, both batter sides, lines and gaps.
+- **Not** the arm, the runner's speed, who has it, or a park's left side (two halves of the seasons r .17).
+- 🚩 **The batter's side is a different fault:** Savant's estimate doesn't seem to know which box he starts from. Right-handers fall short of it by .45 (.06), about the .12 s we give left-handers. Holding it makes left **larger** (+.71).
+- **Time again, not nerve:** left's extra runners aren't out more (12 and 12 of 100).
+- **The throwing hand: couldn't be read** (MLB's player list is off this session's network). By the side the fielder bats from, a weak stand-in: nothing (-.16, .15). 541's 71 and 68 stands.
+- **On like balls MLB's batters take second more at left (+.46, .04) and Savant's estimate sees no difference (+.01, .03).** So it is lost after the distances, not on the way to the ball.
+- **One lead, not a finding:** the tag. A throw from right follows the runner in and is caught on his side; one from left isn't. That fits second, second to home and caught flies, fails on first to third and doubles.
+
+**7. Told and got** (`plan.md`, written first)
+| Told | Got |
+|---|---|
+| The same by angle in 2021 to 2023 | right |
+| Both stay, each about half (straight line) | right (+.58, +.50), but the shape was the point, and I hadn't told it |
+| They go together at r .7 | **wrong:** .91 |
+| Small angle, long throw: even to 250 ft, then a little over | right to 290 where such throws exist; **wrong close to second** (-26, -14) |
+| Third and home: nothing clear | **wrong:** clear on singles, clear the other way on doubles |
+| Relays rare under 220 ft, half by 300 | right for home |
+| Ours too quick by .2 s at 300 | **wrong:** within .1 there for an average arm; too quick from 325 |
+| Left: the batter's side is part of it | **wrong:** it hides some of it |
+
+**8. What would settle it**
+- **For the doubles' sign, and for what he does with the time:** pick-up to release, timed on some twenty public clips (ten at a big angle, ten at a small one, throws of 170 to 200 ft). *It needs the owner's yes; not done.* Or SMT's minor league tracking.
+- **At what instant Savant takes its distances:** its page doesn't say.
+
+**9. Decisions** (Claude's default)
+- 🚩 **I used three more kinds of play from the same Savant page** than were asked for (runners on singles, caught flies). The verdict leans on first to third.
+- **The estimate is mended for its own bend** in each kind of play, so a cell can't look high for the estimates it holds.
+- Looks made after the tables were read (the ramp beside free steps, the 200 ft split, tries and outs, the tag) are marked so in the scripts. *The 200 ft split is the one the verdict uses: a second look would be worth it.*
+- Montreal's park is ours only; Denver stays out. Caught flies are read where they were written (they match Statcast's carry within a foot).
+
+**Checks.** `js/` untouched: `gametest.js 1000 7` passed, **checksum `7aa3cff8`**; `test.js` passed (370). MLB's files stayed outside the repository.
+
+**How to read it again:** `r24-07b2f2b/`: `fetch6.sh`, then (after 544's `all.sh COPY`) `years.sh COPY`; tables in `out/`: `apart`, `apart2`, `throw`, `leftright`, `tagours`, `years`.
+
+**Next, for the architect**
+1. **If you build, build the angle for the batter's try for second and for throws to third behind a single** (home behind a single: shown on low balls only), ramp 60 to 120 degrees, about .3 to .5 s, with `chargeGain` and `gather` as in 544. **Leave throws on doubles alone,** or time clips first.
+2. **`throwLong` can stay for second.** Past 300 ft a relay is its own small step, for third and home.
+3. **Left's extra** (+.58 of logit, about .1 to .2 s): log it, don't build it.
+
+### 544c. The architect's ruling on 544b: accepted. The lost time goes with the angle he must turn through, not with the throw's length; my 544a read it with a straight line and so couldn't see it. Shown for the batter's try for second and for runners behind a single; not for doubles (Dec 28, 2026)
+**Verdict** (Claude's defaults)
+1. **Accepted: the angle, at second base and behind a single.** The effect rises from 60 to 120 degrees and is then level; a straight line through such a shape hands it to the distance, which goes with it at r .9. **That was my 544a's fault, not 544's.**
+2. **My own check** (`r24arch/turncheck2.py`, my three seasons, 3,412 plays): the ramp +1.66 (.25) with 50 ft of distance beside it +.16 (.11). The ramp alone fits better than the distance alone (log likelihood -1,585 against -1,607), and adding the distance to the ramp gains 1. At 170 to 200 ft from second the excess goes +9, +12, +28 of 100 with the angle (60 to 80, 80 to 100, 100 to 120); at 100 to 120 degrees it is +28 and +30 at 170 to 200 and 200 to 230 ft. The split at 200 ft, which the builder marked as made after the tables, reads the same on mine (+.55, .14 under it; -.40, .16 past it), *but mine are three of the builder's six seasons, so that isn't a new witness.* **First to third on a single is:** there the two come apart (r .58) and the ramp is +1.28 (.10).
+3. **What 7b2f2 builds, when its turn comes** (it changes `js/`, so it waits for 7b2g1): time lost by the angle, none to 60 degrees and whole from 120, about .3 to .5 s, on the batter's try for second and on throws behind a single; `chargeGain` given to the right fielders; `gather` no longer one middle number. **Throws on doubles stay as they are.** `throwLong` stays; a relay past 300 ft is a small step of its own later.
+4. 🚩 **No cause, so nothing built: on doubles the sign turns** (third -1.07, home -.58). Third in the line of outside questions (after the roll and the infield at second base). *Timing public clips would need hosts this session can't reach and the owner's yes; I don't ask for it now.*
+5. **Logged:** left field's extra (+.58 of logit, in 28 of 29 parks; no cause; not built); Savant's estimate doesn't know the batter's box (.45); our tag-ups may favor the arm by about .2 s (loose); the angle may stand for more than the body's turn (slowing, the pick-up on the run): **it says when the time is lost, not what he does with it.**
+
+**My readings corrected by a builder now number four in two days** (539a, 540a, 545a, this). Each time the fault was a too-simple test of mine: one number at the wrong place, a bare call, a straight line. *New rule for my checks: before I call two causes inseparable, I fit each in its measured shape (steps or a ramp), not as a line.*

@@ -1,0 +1,24 @@
+# 7b2f2b, 544b: every kind of play on Savant's extra-bases page beside its ball, 2021 to 2026, one row a play: /root/w6/plays.pkl.   python3 -I -W ignore years_join.py    (after years.py and field.sh COPY six ARM /root/w6/h.f32 1 with PLAIN=1)
+#   kind: b2 b3 the batter to second, third; s13 a runner from first to third on a single; s2h from second home on a single; d1h from first home on a double; f3h from third on a caught fly.  pp Savant's estimate, pr with an average runner, pf with an average fielder; tr tried; made
+#   L the throw's length to the base he goes for; d2 the pick-up from second; A his run against that throw (0 he runs at the base). Pick-up: the plain ball's; a caught fly: as written. Joined where a runner has one such play that day in both files; b2 and b3 also need the result to agree. w: each stands for the page's plays like it (kind, outs, result, estimate).
+import pandas as pd,numpy as np,json,glob
+R=[]
+for f in glob.glob('/root/w/br/*.json')+glob.glob('/root/w21/br/*.json'):
+    for x in json.load(open(f))['data']: R.append((x['game_date'],x['entity_id'],x['base_out_text'],x['runner_runs'],x['fielder_runs'],x['result'],x['play_id']))
+E=pd.DataFrame(R,columns='game_date run sit rr fr res play'.split()).drop_duplicates(['play','run','sit'])
+K={'Batter 1B':'b2','Batter 2B':'b3','Runner 1B, Hold 2B':'s13','Runner 2B, Hold 3B':'s2h','Runner 1B, Hold 3B':'d1h','Runner 3B, Fly':'f3h'}; E['kind']=''
+for k,v in K.items(): E.loc[E.sit.str.startswith(k),'kind']=v
+inv=lambda r:np.select([E.res=='Safe',E.res=='Hold',E.res=='Out'],[1-r/.25,-r/.25,(-r-.75)/.25]); E['pr']=inv(E.rr); E['pf']=inv(-E.fr); E['pp']=(E.pr+E.pf)/2; E['tr']=(E.res!='Hold')*1.; E['made']=(E.res=='Safe')*1.; E['two']=E.sit.str.contains('=2|Second out')*1.
+B=pd.read_pickle('/root/w6/b.pkl'); B=B[~B.dgr&~B.fan]
+C='i who t x yy sx sy ft back2 bat2 back3 bat3 back4 home ang turn charged wall t90 t125 t150 t200 t250 t300 dir130 stop d2 pc need xfer vball ready'.split(); o=pd.DataFrame(np.fromfile('/root/w/t/six.f32','f4').reshape(-1,32).astype('f8'),columns=C); o=o[o.who>=0]; h=pd.read_pickle('/root/w6/h.pkl'); o['ab']=h.ab.values[o.i.astype(int).values]
+B=B.merge(o[['ab','x','yy','sx','sy','t','ready','wall','stop','need','vball','who','back2','bat2']],on='ab',how='left'); f=B.caught; a=np.radians(B.p); B.loc[f,'x']=(B.far*np.sin(a))[f]; B.loc[f,'yy']=(B.far*np.cos(a))[f]
+J=[]; Q={'b2':(B.h>=1,'batter',lambda q:q.h>1),'b3':(B.h>=2,'batter',lambda q:q.h==3),'s13':((B.h==1)&B.on_1b.notna(),'on_1b',None),'s2h':((B.h==1)&B.on_2b.notna(),'on_2b',None),'d1h':((B.h==2)&B.on_1b.notna(),'on_1b',None),'f3h':(B.caught&B.on_3b.notna()&(B.outs_when_up<2)&(B.la>10),'on_3b',None)}; bs={'b2':(0,127.28),'b3':(-63.64,63.64),'s13':(-63.64,63.64),'s2h':(0,0),'d1h':(0,0),'f3h':(0,0)}
+for k,(m,who,up) in Q.items():
+    e=E[E.kind==k].copy(); q=B[m].copy(); q['run']=q[who].astype(int); key=['game_date','run']
+    if up is not None: q['made']=up(q)*1.; key=key+['made']
+    one=lambda d:d[d.groupby(key).run.transform('size')==1]; j=one(e).merge(one(q),on=key); c=lambda d:[d.two,d.res,pd.cut(d.pp,[-9,.02,.1,.3,.5,.7,.9,9],labels=False)]; j['w']=(e.groupby(c(e)).size()/j.groupby(c(j)).size()).reindex(pd.MultiIndex.from_arrays(c(j))).values
+    bx,by=bs[k]; hx,hy=bx-j.x,by-j.yy; j['L']=np.hypot(hx,hy); gx,gy=j.x-j.sx,j.yy-j.sy; j['A']=np.degrees(np.arccos(np.clip((gx*hx+gy*hy)/np.hypot(gx,gy)/j.L,-1,1))); j['ranft']=np.hypot(gx,gy); print('%s: page %d, joined %d, with a place %d; tried %.3f, joined weighted %.3f; estimate %.3f, %.3f'%(k,len(e),len(j),j.L.notna().sum(),e.tr.mean(),np.average(j.tr,weights=j.w),e.pp.mean(),np.average(j.pp,weights=j.w))); J.append(j)
+J=pd.concat(J,ignore_index=True); J['d2']=np.hypot(J.x,J.yy-127.28); V=pd.read_pickle('/root/w6/v.pkl').rename(columns={'batter':'run','v':'vr'}); J=J.merge(V,on=['run','y'],how='left')
+A=pd.concat(pd.read_csv(f,encoding='utf-8-sig').assign(y=int(f[-8:-4])) for f in glob.glob('/root/w/lb/arm-*.csv')+glob.glob('/root/w21/lb/arm-*.csv')); A=A[['player_id','y','arm_lf','arm_cf','arm_rf','arm_of']].drop_duplicates(['player_id','y']).rename(columns={'player_id':'fid'}); J['fid']=J.fid.fillna(0).astype(int); J=J.merge(A,on=['fid','y'],how='left'); J['arm']=np.select([J.pos==7,J.pos==8,J.pos==9],[J.arm_lf,J.arm_cf,J.arm_rf]); J['arm']=J.arm.fillna(J.arm_of)
+S=pd.read_pickle('/root/w6/b.pkl').groupby('batter').R.agg(['mean','size']); S=S[S['size']>=15]['mean']; J['fR']=J.fid.map(S)   # the share of his balls the fielder hits right-handed: 1 = bats right (and so throws right, all but a few), 0 = bats left (throws left about half the time)
+J.to_pickle('/root/w6/plays.pkl'); print('plays',len(J),'arm known %.2f, side he bats %.2f, runner speed %.2f'%(J.arm.notna().mean(),J.fR.notna().mean(),J.vr.notna().mean())); print(J.groupby(['kind','y']).size().unstack().to_string())

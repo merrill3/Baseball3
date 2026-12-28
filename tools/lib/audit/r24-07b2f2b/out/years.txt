@@ -1,0 +1,16 @@
+an outfielder's balls 347302, hits to 28 degrees 157205 {2021: 25496, 2022: 25920, 2023: 26803, 2024: 26312, 2025: 26457, 2026: 26217} caught {2021: 28254, 2022: 29534, 2023: 29512, 2024: 30487, 2025: 30808, 2026: 30702}
+b2: page 103895, joined 69472, with a place 61836; tried 0.297, joined weighted 0.297; estimate 0.269, 0.269
+b3: page 33635, joined 27475, with a place 21226; tried 0.128, joined weighted 0.128; estimate 0.111, 0.111
+s13: page 30519, joined 24719, with a place 23314; tried 0.342, joined weighted 0.342; estimate 0.312, 0.311
+s2h: page 24653, joined 21043, with a place 19772; tried 0.716, joined weighted 0.716; estimate 0.629, 0.628
+d1h: page 13796, joined 12307, with a place 9784; tried 0.448, joined weighted 0.448; estimate 0.337, 0.337
+f3h: page 9293, joined 8226, with a place 8226; tried 0.816, joined weighted 0.816; estimate 0.730, 0.730
+plays 163242 arm known 0.94, side he bats 0.99, runner speed 1.00
+y      2021   2022   2023   2024   2025   2026
+kind                                          
+b2    11005  11412  11809  11844  11835  11567
+b3     4450   4540   4843   4659   4548   4435
+d1h    1976   2134   2177   2035   1984   2001
+f3h    1263   1372   1397   1388   1418   1388
+s13    3796   4192   4162   4166   4152   4251
+s2h    3367   3374   3628   3466   3618   3590

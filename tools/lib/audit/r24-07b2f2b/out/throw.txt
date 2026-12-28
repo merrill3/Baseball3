@@ -1,0 +1,42 @@
+1. outs on an outfielder's throw, 2021 to 2026: 2255. Share of 100 that went through another man (outs), by feet from the pick-up to the base
+                             0-140      140-170    170-200    200-230    230-260    260-290    290-320    320-360    360-460   
+   2nd                        58 (84)    54 (244)   21 (196)   14 (105)    9 (136)    3 (35)     . (0)      . (0)      . (0)   
+   3rd                        27 (11)    23 (30)    36 (74)    31 (108)   35 (97)    64 (61)    88 (41)    92 (51)     . (0)   
+   home                        . (1)      . (1)      . (6)      8 (36)     8 (295)   21 (339)   62 (98)    95 (108)  100 (98)  
+   home, on a caught fly       . (0)      . (0)      . (1)      . (9)      5 (75)     4 (84)     7 (15)     . (0)      . (1)   
+   home, on a hit              . (1)      . (1)      . (5)     11 (27)    10 (220)   26 (255)   72 (83)    95 (108)  100 (97)  
+   all, 2021 to 2023          51 (51)    49 (142)   26 (130)   26 (130)   14 (266)   24 (224)   70 (73)    95 (85)   100 (42)  
+   all, 2024 to 2026          60 (45)    52 (133)   25 (146)   14 (119)   13 (262)   27 (211)   70 (66)    93 (74)   100 (56)  
+   through a man, by his place (all bases): {'shortstop': 328, 'second': 193, 'first': 112, 'third': 111, 'catcher': 89, 'pitcher': 6}
+
+2. what 5 mph more arm takes off the runner's chance (logit), by length of throw: what happened, with Savant's estimate for an average fielder (pf) held | what Savant itself gives an arm (its estimate with this fielder less with an average one) | plays
+   b2   140-170: -0.23 (0.07) | -0.29 | 2141   170-200: -0.17 (0.06) | -0.37 | 2462   200-230: -0.29 (0.10) | -0.31 | 1404   230-260: -0.11 (0.11) | -0.41 | 1684   260-290: -0.07 (0.25) | -0.32 | 430
+   s13  140-170: -0.16 (0.11) | -0.13 | 852   170-200: -0.20 (0.07) | -0.24 | 2052   200-230: -0.14 (0.04) | -0.28 | 4768   230-260: -0.17 (0.05) | -0.29 | 4491   260-290: -0.07 (0.08) | -0.32 | 1471   290-320: -0.26 (0.27) | -0.28 | 299
+   s2h  200-230: +0.01 (0.10) | -0.21 | 1061   230-260: -0.13 (0.04) | -0.27 | 5335   260-290: -0.14 (0.04) | -0.29 | 6353   290-320: -0.22 (0.10) | -0.21 | 1348   320-360: +0.05 (0.18) | -0.13 | 319
+   d1h  230-260: -0.32 (0.20) | -0.22 | 269   260-290: -0.16 (0.10) | -0.27 | 974   290-320: -0.19 (0.09) | -0.26 | 1271   320-360: -0.01 (0.07) | -0.23 | 1915   360-460: -0.06 (0.08) | -0.25 | 1672
+   b3   230-260: +0.02 (0.16) | -0.32 | 460   260-290: +0.10 (0.11) | -0.34 | 749   290-320: -0.04 (0.09) | -0.29 | 1160   320-360: -0.13 (0.07) | -0.39 | 1803
+   f3h  230-260: -0.33 (0.12) | -0.84 | 576   260-290: -0.60 (0.11) | -0.89 | 1307   290-320: -1.14 (0.27) | -0.83 | 570
+
+3. tag-ups from third, 8226: tried, and safe when tried, by feet from the catch to home (as written; Statcast's own carry less ours: -1 -0 1 ft at 10 50 90%)
+   feet         0-170  170-190  190-210  210-230  230-250  250-270  270-290  290-310  310-330  330-450
+   plays            8        2      104      393      608      903     1180     1369     1263     2396
+   tried           85        0        6       12       30       63       86       98      100      100
+   Savant          83        0        2        3       13       39       70       90       97      100
+   safe             .        .        .       81       79       88       96       99      100      100
+   a runner's ft/s is worth 0.094 (ours, by acceleration alone) to 0.128 s (Savant's home to first) over 90 ft; so the throw's pace, seconds for 50 ft more:
+   170 to 230 ft: MLB tried: length +2.85 (1.13), speed +0.38 (0.12), so 0.71 to 0.97 s | Savant: 0.60 to 0.81 s | ours, 87 mph: 0.64 s | plays 499
+   200 to 260 ft: MLB tried: length +3.35 (0.25), speed +0.22 (0.05), so 1.42 to 1.94 s | Savant: 0.64 to 0.87 s | ours, 87 mph: 0.69 s | plays 1522
+   230 to 290 ft: MLB tried: length +3.77 (0.17), speed +0.24 (0.04), so 1.46 to 1.99 s | Savant: 0.57 to 0.77 s | ours, 87 mph: 0.76 s | plays 2691
+   260 to 330 ft: MLB tried: length +4.68 (0.25), speed +0.28 (0.05), so 1.58 to 2.16 s | Savant: 0.56 to 0.76 s | ours, 87 mph: 0.71 s | plays 4289
+   170 to 330 ft: MLB tried: length +3.86 (0.11), speed +0.25 (0.03), so 1.45 to 1.98 s | Savant: 0.59 to 0.80 s | ours, 87 mph: 0.68 s | plays 5822
+   arm there: 5 mph aa -0.52 (0.06) (what 5 mph is worth on our clock at 240 ft: 0.14 s; in speed terms 0.36 to 0.27 of logit)
+
+4. a thrown ball by physics (drag .33, backspin lift .15; after one bounce .75 of its pace on a flat hop, .6 on a steep one: guesses), quickest way there, caught under 7 ft: on the fly (degrees up) | with one bounce | ours at that arm
+   feet  80 mph                            87 mph                            94 mph                            
+   150   1.48 ( 7) | 1.50 ( 6) | 1.56      1.35 ( 5) | 1.38 ( 4) | 1.44      1.25 ( 4) | 1.25 ( 3) | 1.34      
+   200   2.10 (12) | 2.12 (11) | 2.21      1.91 ( 9) | 1.93 ( 8) | 2.03      1.76 ( 7) | 1.77 ( 6) | 1.89      
+   250   2.88 (19) | 2.87 (18) | 2.95      2.57 (14) | 2.57 (13) | 2.72      2.34 (11) | 2.34 (10) | 2.52      
+   275   3.40 (24) | 3.35 (17) | 3.36      2.95 (17) | 2.94 (16) | 3.10      2.67 (13) | 2.66 (12) | 2.87      
+   300   4.27 (33) | 4.02 (22) | 3.81      3.41 (21) | 3.40 (16) | 3.51      3.04 (16) | 3.02 (15) | 3.25      
+   325   none      | 4.70 (23) | 4.12      3.99 (26) | 3.87 (16) | 3.80      3.46 (19) | 3.44 (18) | 3.52      
+   350   none      | none      | 4.44      none      | 4.63 (22) | 4.08      3.97 (23) | 3.91 (15) | 3.78      
