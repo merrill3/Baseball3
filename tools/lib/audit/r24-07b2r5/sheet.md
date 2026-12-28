@@ -89,6 +89,8 @@ All are seconds but `turn.from` and `turn.to` (degrees). `clock` holds all it ne
 3. **Part A into `js/`:** items A1 to A6, with `hits` in the lever but not acting. Put the comments in the game's own words. Then part B in a session or commit of its own.
 4. **Prove it is the same game:** lever off, `node tools/gametest.js 1000 7` gives **`7aa3cff8`**. Lever on, a season from your `js/` must be the scratch copy's file for file (same seed; only `manifest.json` differs).
    `sh copy75.sh /root/w/built` then takes your built `js/` (don't run `clock75.py` on it again).
+   **The quickest proof: 1,000 games with the lever on must print these checksums** (the scratch copy's own; every rule check passes on both):
+   `LEVERS="$(cat tools/lib/audit/r24-07b2r5/arms/a5.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7` gives **`76e46f2a`** (part A); with `b5.json`, **`a1139e8c`** (A with B).
 5. **Tests to write** (`tools/tests/ball.test.js`; 7b2r3's test there is the pattern):
    - off: tag-up odds as today;
    - A: running away from the base, the throw leaves .45 s later to third and .45 + .42 to home; coming in, 0 and .42; an infielder, 0 and 0;
@@ -113,7 +115,7 @@ All are seconds but `turn.from` and `turn.to` (degrees). `clock` holds all it ne
 
 ## How to play and score it
 ```
-for a in g4 a5 b5; do COPY=/root/w/copy75 sh ../r24-07b2r2/play50.sh /root/w/r75 $a arms/$a.json 104 105 106 107; done     (twelve seasons, about 15 minutes)
+for a in g4 a5 b5; do COPY=/root/w/copy75 sh ../r24-07b2r2/play50.sh /root/w/r75 $a arms/$a.json 104 105 106 107; done     (twelve seasons, about 6 minutes on 4 processes)
 python3 -W ignore season75.py /root/w/r75 a5        python3 -W ignore season75.py /root/w/r75 b5        python3 -W ignore sea75.py b5 g4
 ```
 The readers need MLB's plays on the machine (`/root/w9/m.pkl`, `/root/w/bip`, `/root/w/outparks`); without them, your numbers must match `out/season-a5.txt`, `out/season-b5.txt` and `out/second.txt`, which hold everything asked: tries and outs of every running play by outs and field, and a team-game's runs, doubles, triples, double plays and sacrifice flies. **Same seeds, same code: they match exactly, or the build differs.**
@@ -121,3 +123,48 @@ The readers need MLB's plays on the machine (`/root/w9/m.pkl`, `/root/w/bip`, `/
 ## Not in this build
 - **Only the lead runner may tag up** (`game.js`): a runner on second never moves up behind one on third. MLB's do. That is the next step, 7b2r6.
 - The low balls at the lines, the gaps, the wall: 7b2f5.
+
+## What the scratch build scored (seeds 104 to 107; gates written and pushed first; nothing was tuned)
+**Part A: every gate passes.** In brackets, `g4` without it.
+| Of 100 | MLB | Part A | A with B |
+|---|---|---|---|
+| Third to home, tries: none out, one out | 79 83 | 84 88 (77 76) | 84 86 |
+| ... by field, left center right | 80 88 77 | 85 93 81 (74 86 69) | 84 92 80 |
+| ... outs of tries | 2.3 | 2.6 (2.9) | 2.7 |
+| Second to third, tries: none out, one out | 39 27 | 37 **33** (33 34) | 39 **32** |
+| ... none out, by field | 14 46 53 | 12 47 51 (7 43 49) | 13 49 54 |
+| ... outs of tries | 3.7 | **.8** (5.0) | **1.0** |
+
+*All of home's tries are 3 to 5 high. Inside the gate, but one way.*
+
+**A with B: two gates miss, both named beforehand.**
+| Of 100 | MLB | A with B | `g4` | |
+|---|---|---|---|---|
+| B1 first to third by field | 16 37 45 | 15 35 46 | 34 66 74 | pass |
+| **B2** ... under two out: in the air, on the ground | 27 33 | **19** 30 | 40 69 | **miss, 7.3 short (5)** |
+| B3 second to home by outs (2026) | 47 61 93 | 43 61 98 | 66 72 96 | pass |
+| B4 first to third; second to home | 34 71 | 33 73 | 59 81 | pass |
+| **B5** outs of tries, the same | 2.0 3.1 | **4.5** 2.0 | 3.4 1.7 | **miss, 2.6 over (2)** |
+| B6 first to home on a double, outs of tries | 7.1 | 7.3 | 3.5 | pass |
+| B7 extra bases, 10 to 20 degrees: gaps, center | 19 15 | 20 13 | 21 14 | pass |
+| B8 under 10 degrees: gaps, center | 3 2 | 2 2 | 2 3 | pass |
+| *open:* first to home on a double, tries | 43 | 56 | 50 | |
+| *open:* extra bases at the lines: under 10; 10 to 20; 20 up | 60 78 66 | 38 69 56 | 47 75 67 | |
+
+*First to third under two out is where B's outs are: 8 of 100 tries (MLB 2 to 3).*
+
+**A team-game** (less `g4`; in brackets the error from four seasons)
+| | `g4` | Part A | A with B | MLB 2024 25 26, Denver out |
+|---|---|---|---|---|
+| Runs | 4.312 | 4.335, +.023 (.032) | 4.157, **-.155** (.026) | |
+| Singles | 5.116 | +.006 (.016) | +.136 (.012) | 5.30 5.33 5.35 |
+| Doubles | 1.410 | +.009 (.001) | -.107 (.007) | 1.59 1.58 1.52 |
+| Triples | .090 | +.007 (.002) | -.041 (.004) | .14 .12 .13 |
+| Double plays | .578 | -.019 (.003) | -.017 (.005) | .72 .71 .73 |
+| Sacrifice flies | .226 | **+.025** (.004) | -.010 (.009) | .26 .27 .26 |
+
+- 🚩 **Those brackets are too small to trust alone:** four seasons happened to agree. By counting, two arms' double plays differ by .008 from luck, triples by .003.
+- **Part A's double plays (-.019) I hadn't told.** They fall on grounders with only a runner on first (31.6 to 30.6 of 100), where part A changes nothing. *So I read it as luck (2.6 of its errors); I haven't proven it: only these four seeds were allowed.*
+- **With B, double plays with first and second on fall from 21 to 18 of 100:** a slower lead runner is taken too gladly by the infield (561 part 6). Known; it belongs to the infield's step.
+- **What I told and missed:** sacrifice flies in A (told 0 to +.02), triples in B (told about -.03), doubles 1.303 (told 1.31 to 1.33).
+- **Whole tables:** `out/season-a5.txt`, `out/season-b5.txt`, `out/second.txt` (the batter by launch and lines), `out/dp.txt`.

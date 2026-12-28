@@ -3,3 +3,5 @@ Asked by the architect (570h): the runner's clock as one patch, part A alone and
 - `sheet.md` the build; `gates.md` the gates; `clock75.py` the patch; `copy75.sh` the copy it is played in; `season75.py`, `sea75.py` the readers; `arms/`; `out/`.
 - **The patch, checked before the gates:** off, checksum `7aa3cff8` (a clean copy and the recorders' copy). With 570's numbers put in, season 104 is 570's own game for game (every play's file the same; one recorder column differs, the time at a base he already stood on, which nothing reads).
 - **Told:** at the foot of each part of `gates.md`.
+- **Got:** in `sheet.md`, last section. Part A passes all its gates; A with B misses two (first to third in the air under two out; its outs), both named beforehand.
+- `g4` played again is 566's `g4`, file for file. No number was changed after a season was seen.
