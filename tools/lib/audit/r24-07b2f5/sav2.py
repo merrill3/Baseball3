@@ -4,8 +4,8 @@ d=pd.read_pickle('/root/w9/sav.pkl'); d=d[d.full==0]
 C=['game_pk','at_bat_number','des','events','home_team','hit_location','stand','bb_type']; M=pd.concat([pd.read_csv(f,usecols=C,low_memory=False) for f in glob.glob('/root/w/bip/bip-*.csv')]).drop_duplicates(['game_pk','at_bat_number'])
 k=pd.read_pickle('/root/w9/k.pkl'); k=k[k.kind=='b2'].drop_duplicates('ab')[['ab','game_pk','at_bat_number']]; d=d.drop(columns=[c for c in ('game_pk','at_bat_number','home_team') if c in d]).merge(k,on='ab').merge(M,on=['game_pk','at_bat_number'],how='left')
 d['defl']=d.des.str.contains('eflect',na=False); lt=lambda p:np.log(p/(1-p))
-d['T']=[P0['a']*0 if False else 0 for _ in range(0)] if False else 0
-T=run(d.v.values,2,NEW) if False else None
+
+
 # a runner's seconds from his speed alone: 180 ft; the slope of Savant's log-odds on it is Savant's own scale of a second
 z=d[d.has&d.sr.between(.03,.97)&d.m.between(-1.5,1.5)]; rt=180/z.v; X=np.c_[np.ones(len(z)),rt,z.t,z.R/100,z.p.abs()>=38,z.m*0]; b=np.linalg.lstsq(X[:,:5].astype(float),lt(z.sr),rcond=None)[0]; print('log-odds a second of the runner %.2f, of our time in hand %.2f, a 100 ft of throw %.2f, at the lines %+.2f (n %d)'%(b[1],b[2],b[3],b[4],len(z)))
 K=abs(b[1]); d['ss']=lt(d.sr.clip(.01,.99))/K
