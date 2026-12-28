@@ -111,3 +111,13 @@ WHAT I NEED FROM YOU
 6. Table E: MLB's hits on chops stay near 20 to 30 of 100 however much time my clock says the fielder has left. What would make that so (the chop's real bounce and time, who fields it, the throw on the run)?
 7. Which number above is most likely to be misleading me, and is there a public source I could use to measure the pick-up point and its time directly?
 ```
+
+## The answer in short (Dec 28, 2026; whole in `answers/2026-12-28-1307-1.md`), and what is being tested (`state.md` 567c)
+
+- **The point isn't the release** (as it reports Tango's write-up of infield Outs Above Average, MLB Technology Blog, Jan 2020: "the point at which the fielder and the ball crossed paths", with about 3/4 s to release and the throw after it). *Not opened by the architect: that host isn't reachable here.* On hits nobody touched it must be a worked-out crossing, not a seen one.
+- **Its pushback, from our own table A:** the tracked point is +7 ft deeper than the written place at every speed, so suspect a constant shift before behavior: our reading of the 15 ft cells (x + 7, y - 6.5) may be half a cell off. **A check it names:** the file's own `intercept_point_distance_for_fielder` against the distance worked from our cell middles, and the starting spot against Savant's positioning pages.
+- **The written place** (`hc_x`, `hc_y`) is a scorer's click with no official scale; the published origins and scales differ and agree in the outfield while parting by about 10 ft at infield depth. Not a 5 to 10 ft ruler inside 130 ft.
+- **Glove to release:** no leaderboard for infielders; Tango uses about .75 s, an MLB.com breakdown .7 for a shortstop. **Our .0165 s for each foot run is signed wrong on a charge** (its reasoning): coming in he throws on the run, quicker than set, not slower.
+- **Waiting is doctrine** (short hop or long hop, never the in-between one; the "internal clock"); no public measure of feet given up by speed. Its test: slow rollers at 50 to 63 mph, coming in, by the batter's sprint fifth.
+- **Chops:** published bounce numbers (Brosnan and McNitt: skinned dirt .562, turf .520, grass .479 of the speed kept) are well over ours (.33 everywhere), and a chop off the hard dirt by the plate hangs. MLB's hits on chops rising with our "time left" (18 to 30 of 100) says our chop's clock is too quick. *Its reading of table E; the numbers are published as it reports them, not opened by the architect.*
+- **Ways to measure:** counting frames on MLB's video for 50 to 80 plays; Gameday's 3D replays; SMT's tracking (*not ours to fetch*).
