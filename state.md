@@ -29149,7 +29149,7 @@ By the edges of MLB's 5 10 25 50 75 90 95. The years agree within 2 in nearly ev
 | **Hard low balls in the wrong 5 degrees, right** | 73 73 76 | 74 73 75 | **57 57 58** | **0; 23** |
 | Left | 60 61 51 | 59 61 49 | 54 60 50 | 1; 4 |
 
-- **So the misses aren't upstream of the open rows, as 610 and 610a had it.** On *all touched* balls our direction's tie to height is already near MLB's (.4 to .8 degrees off). It breaks at the next step, foul or fair.
+- **So the misses aren't upstream of the open rows, as 610 and 610a had it.** On *all touched* balls our direction's tie to height is already nearer MLB's (right .4 to .8 degrees off, left 1.1 to 1.3; on hard low fair balls about 2). It breaks at the next step, foul or fair.
 - **Who keeps their speed is not a picking at all.** Neither step moves it.
 - The inner fouls: neither, too. It is what the bat does to the ball there.
 - With the camera's error at 2.5 degrees: the same (right's direction .63 .68 .67, wrong place 56 56 58).
