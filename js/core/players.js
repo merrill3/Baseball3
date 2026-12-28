@@ -3,8 +3,9 @@
 // against Barrel (Contact's until R2.0b) and stuff against Command; stars mostly specialists with real holes;
 // handedness; ages and a hidden potential; positions; arsenal sizes; names). Every number in GEN is Claude's default.
 //
-//   B3.players.context()                  a league's generation state: { seq, used } (the next id number and the
-//                                         names in use, so no two players share a name)
+//   B3.players.context(seed)              a league's generation state: { seq, used, deal? } (the next id number, the
+//                                         names in use, so no two players share a name, and the league's tag: dealOf)
+//   B3.players.dealOf(seed)               the league's tag for its players' hidden draws, or undefined (B3.tune.RATE.deal)
 //   B3.players.hitter(rng, ctx, opts)     one position player. opts (all optional): pos (his main position, from
 //                                         LINEUP_POS; drawn if missing), tier ('regular' | 'bench' | 'reserve'), level
 //                                         (points added to his hitting ratings' mean, half to defense and running;
@@ -171,7 +172,14 @@
   // The spread left once a lean takes its share, so the whole stays sd.
   function within(lean) { return Math.sqrt(Math.max(0, GEN.sd * GEN.sd - varOf(lean))); }
 
-  function context() { return { seq: 0, used: {} }; }
+  // deal (step 7b2p2, B3.tune.RATE.deal): the league's own tag, put on every player made with this context, so the hidden draws made from an
+  // id (B3.ratings.drawId) are the league's own. Seven letters or so, from the seed; undefined with the lever off or no seed. No rng is read.
+  function dealOf(seed) { return B3.tune.RATE.deal && seed !== undefined ? B3.names.hash('deal:' + seed) : undefined; }
+  function context(seed) {
+    const ctx = { seq: 0, used: {} }, deal = dealOf(seed);
+    if (deal !== undefined) ctx.deal = deal;
+    return ctx;
+  }
 
   function ageOf(rng, tier, given) {
     if (given !== undefined) {
@@ -204,7 +212,9 @@
     if (!ctx || typeof ctx.seq !== 'number' || !ctx.used) fail('ctx must come from B3.players.context()');
     const n = B3.names.pick(rng, ctx.used);
     ctx.seq++;
-    return { id: 'p' + ctx.seq, name: n.first + ' ' + n.last, first: n.first, last: n.last, country: n.country };
+    const p = { id: 'p' + ctx.seq, name: n.first + ' ' + n.last, first: n.first, last: n.last, country: n.country };
+    if (ctx.deal !== undefined) p.deal = ctx.deal;
+    return p;
   }
 
   function levelOf(opts) {
@@ -294,6 +304,7 @@
   // whether or not it is thrown.
   function shapeOf(p, mastery) {
     const S = GEN.arsenal.shape, q = { id: p.id, throws: p.throws, ratings: p.ratings, tendencies: p.tendencies, pitches: ['FF'], arsenal: { FF: { mastery: mastery, shape: 0 } } };
+    if (p.deal !== undefined) q.deal = p.deal;
     const pit = B3.ratings.hooks(q).pit, v = pit.velo * B3.data.PITCH.FF.v;
     const b = B3.pitch.breakOf({ park: null }, { p: { pit: pit } }, 'FF', v, pit.q.FF, 0, pit.resid.FF);
     return [(v - S.at[0]) / S.sd[0], (pit.armAngle - S.at[1]) / S.sd[1], (b.rpm - S.at[2]) / S.sd[2], (b.ivb - S.ride[0] - S.ride[1] * pit.armAngle) / S.sd[3]];
@@ -386,5 +397,5 @@
     return out;
   }
 
-  B3.players = { GEN: GEN, shapeOf: shapeOf, context: context, hitter: hitter, pitcher: pitcher, squad: squad, gameCallingOf: gameCallingOf };
+  B3.players = { GEN: GEN, shapeOf: shapeOf, context: context, hitter: hitter, pitcher: pitcher, squad: squad, gameCallingOf: gameCallingOf, dealOf: dealOf };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

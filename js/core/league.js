@@ -145,7 +145,7 @@
   function create(seed, opts) {
     opts = opts || {};
     if (!B3.overall || !B3.overall.WORTH) fail('B3.overall is needed');
-    const rng = B3.rng.create('league:' + seed), ctx = B3.players.context();
+    const rng = B3.rng.create('league:' + seed), ctx = B3.players.context(seed);
     const list = B3.teams.list;
     // A team's city facts (geo, scene) stay in B3.teams: they are the same in every league, so the save doesn't carry them.
     const teams = list.map((t) => { const x = Object.assign({}, t, { org: B3.players.squad(rng, ctx) }); delete x.geo; delete x.scene; return x; });

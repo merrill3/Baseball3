@@ -4,7 +4,7 @@ c=['game_pk','game_date','inning','inning_topbot','pitcher','pitch_type','releas
 P=lambda x,q=(10,25,50,75,90):' '.join('%.2f'%v for v in np.percentile(x,q))
 for a in sys.argv[1:]:
     lab,g=a.split('=',1); fs=sorted(sum([glob.glob(x) for x in g.split(',')],[]))
-    m=pd.concat([pd.read_csv(f,sep='\t',usecols=lambda x:x in c,low_memory=False).assign(src=f.split('/')[-2]) for f in fs]); m=m[m.home_team!='MON'] if 'MON' in set(m.home_team) else m
+    m=pd.concat([pd.read_csv(f,sep='\t',usecols=lambda x:x in c,low_memory=False).assign(src=f.split('/')[-2]) for f in fs]); m=m[~m.home_team.isin(['MTL','MON'])]
     m['release_speed']=pd.to_numeric(m.release_speed,errors='coerce'); m=m[m.release_speed.notna()&m.pitch_type.notna()]; m['pitch_type']=m.pitch_type.replace({'KC':'CU'}); m['yr']=m.src+m.game_date.astype(str).str[:4]
     m=m.sort_values(['src','game_pk','at_bat_number','pitch_number'])
     first=m.groupby(['src','game_pk','inning_topbot']).pitcher.transform('first'); m['st']=(m.pitcher==first)

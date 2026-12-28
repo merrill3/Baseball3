@@ -1,0 +1,18 @@
+
+mlb
+   50 four-seamers up, by pitcher: 91.94 93.33 94.77 96.15 97.48 | each season's middle 94.71 94.69 94.89 | n a season 391
+  150 four-seamers up, by pitcher: 92.27 93.71 95.13 96.53 97.89 | each season's middle 95.05 95.11 95.23 | n a season 213
+  300 four-seamers up, by pitcher: 92.52 93.83 95.53 97.09 98.28 | each season's middle 95.46 95.44 95.71 | n a season 103
+  by pitches                     : 92.14 93.58 95.11 96.58 97.93 | mean 95.05, by pitcher 94.70, sd 2.31 | who throws more is faster, mph: +0.35
+  middle by how many he threw, fewest to most: 94.26 (70) 94.60 (127) 94.89 (232) 95.46 (463)
+
+d1.judge
+   50 four-seamers up, by pitcher: 91.75 93.23 94.52 95.88 97.48 | each season's middle 94.49 94.50 94.53 94.48 94.45 94.62 94.65 94.47 | n a season 351
+  150 four-seamers up, by pitcher: 92.02 93.47 94.70 96.09 97.65 | each season's middle 94.80 94.63 94.71 94.81 94.55 94.81 94.74 94.55 | n a season 242
+  300 four-seamers up, by pitcher: 92.42 93.68 94.88 96.25 97.64 | each season's middle 94.73 94.92 94.84 95.09 94.84 95.19 94.78 94.68 | n a season 107
+  by pitches                     : 91.99 93.48 94.71 96.08 97.61 | mean 94.71, by pitcher 94.47, sd 2.44 | who throws more is faster, mph: +0.24
+  middle by how many he threw, fewest to most: 93.96 (89) 94.41 (169) 94.62 (269) 94.93 (479)
+
+relievers' own rested fastball (four-seamers, and sinkers lifted by the usual gap), mph, weighted by the pitches of each kind they throw: all | four-seam | sinker | four-seam less all; and the middle by pitcher of those with 50 four-seamers and of those with fewer
+  mlb       94.72 94.98 94.54 0.27 94.77 93.90 34.17 (the last: of 100 relievers, how many under 50 four-seamers) | error 0.09 0.06 0.20 0.04 0.06 0.11 1.06
+  d1.judge  94.74 94.76 94.74 0.02 94.59 94.42 19.16 (the last: of 100 relievers, how many under 50 four-seamers) | error 0.01 0.02 0.04 0.02 0.03 0.08 0.83
