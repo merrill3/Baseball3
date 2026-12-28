@@ -27735,4 +27735,4 @@ The brief runs it only if part 1 gives a size. It gave none, so there is no poin
 3. Then one point: P0 with the later step at .57 and the backhand (.031 s, 2.8 times), door, `edge` and hot ball with it. No lean.
 
 ### 11. Checks and how to read it again
-Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all checks passed. `node tools/test.js` and the boot check: see the last line. In `tools/lib/audit/r24-07b2f6/`: `lean2.py lean3.py gone.py cover3.py near3.py same2.py same3.py hand.py`, tables in `out/h-*`; `same.sh` tosses the worlds `Ec Nc Gn Vc Ns V VE` that `same2.py` and `same3.py` MAKE (`V`, `VE`: `swap.py`).
+Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all checks passed. `node tools/test.js`: 391 passed; the boot check passed. In `tools/lib/audit/r24-07b2f6/`: `lean2.py lean3.py gone.py cover3.py near3.py same2.py same3.py hand.py`, tables in `out/h-*`; `same.sh` tosses the worlds `Ec Nc Gn Vc Ns V VE` that `same2.py` and `same3.py` MAKE (`V`, `VE`: `swap.py`).
