@@ -51,9 +51,9 @@ A=[
     if (H) return t0 + clockRun(d, rn.run.speed, v0, K.tau) - (rn.from ? 0 : K.tau - rn.run.speed / (2 * B.accel)) + Math.max(0, b - rn.from - 1) * H.round;
     return t0 + runTime(d, rn.run.speed, v0) + Math.max(0, b - rn.from - 1) * B.turn;"""),
 ("runDist(out.t - t0, rn.run.speed, v0) :","(T().BALL.clock && T().BALL.clock.hits ? clockDist(out.t - t0, rn.run.speed, v0, T().BALL.clock.tau) : runDist(out.t - t0, rn.run.speed, v0)) :"),
-# B: the outfielder's throw on a hit
+# B: the outfielder's throw on a hit; `home` only at a runner who started on second, the plays that measured it (570j; b5 was played with it at every runner)
 ("    const readyFor = (b, who) => (","""    const CK = B.clock && B.clock.hits ? B.clock : null, H = CK && CK.hits, CO = OUTF[fd.pos] ? CK : null;
-    const readyFor = (b, who) => (CO ? tp + fd.xfer + H.pick + clockTurn(fd.at, pp, base(b), CO.turn) + (b === 4 ? CO.home : 0) :
+    const readyFor = (b, who) => (CO ? tp + fd.xfer + H.pick + clockTurn(fd.at, pp, base(b), CO.turn) + (b === 4 && who === 2 ? CO.home : 0) :
       """),
 ("    const eff = (d) => (OUTF[fd.pos] ?","    const eff = (d) => (OUTF[fd.pos] && !CO ?"),
 # B: the runner on second waits (in the air), leaves sooner (a grounder in front), sees it through (any other)
