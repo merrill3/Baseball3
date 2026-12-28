@@ -1,0 +1,5 @@
+// 7b2f6b (573), 4: one chop at a time: the first bounce (s, ft), how high and how long the first hop, where it comes down, seconds to 105 ft and its height there.   node hang.js COPY ARM.json ..
+const path=require('path'),fs=require('fs'),[copy,...A]=process.argv.slice(2),{loadCore}=require(path.resolve(copy,'tools/lib/load.js'));
+for(const a of A){const B3=loadCore(),J=JSON.parse(fs.readFileSync(a));for(const k in J){const p=k.split('.'),l=p.pop();let o=B3.tune;for(const x of p)o=o[x];o[l]=J[k];}
+ for(const la of [-45,-35])for(const ev of [60,70,80,95]){const f=B3.ball.flight({ev,la,sp:-12,pull:12,L:false,aa:7,spinZ:0,cutZ:0,dragZ:0,airZ:0}).pts;let i=1;while(i<f.length&&f[i][3]<f[i-1][3])i++;let j=i;while(j<f.length&&f[j][3]>=f[j-1][3])j++;let top=f[j-1][3],k=j;while(k<f.length&&f[k][3]<f[k-1][3])k++;let q=f.findIndex(v=>v[4]>=105);
+ console.log(path.basename(a,'.json').padEnd(5),ev,la,'down at',f[i-1][4].toFixed(0),'ft',f[i-1][0].toFixed(2),'s | first hop top',top.toFixed(1),'ft, lasts',(f[k-1][0]-f[i-1][0]).toFixed(2),'s, comes down at',f[k-1][4].toFixed(0),'ft | 105 ft at',q<0?'-':f[q][0].toFixed(2),'s, height',q<0?'-':f[q][3].toFixed(1));}}

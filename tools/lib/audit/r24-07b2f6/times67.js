@@ -1,0 +1,5 @@
+// 7b2f (543): our flight's clock: seconds and mph over the ground at each distance, by exit speed and launch (straight away).   node times.js ARM.json OUT.json COPY   (7b2f6b: on a scratch copy, 12 degrees to the left, clear of the mound)
+const fs=require('fs'),{loadCore}=require(require('path').resolve(process.argv[4],'tools/lib/load.js')),B3=loadCore(),J=JSON.parse(fs.readFileSync(process.argv[2]));for(const k in J){const p=k.split('.'),l=p.pop();let o=B3.tune;for(const x of p)o=o[x];o[l]=J[k];}
+const E=[],L=[],R=[];for(let e=50;e<=120;e+=2.5)E.push(e);for(let l=-60;l<=10;l+=l<-20?5:1)L.push(l);for(let r=30;r<=200;r+=5)R.push(r);
+const t=[],v=[];for(const ev of E){const a=[],b=[];for(const la of L){const f=B3.ball.flight({ev,la,sp:-12,pull:12,L:false,aa:7,spinZ:0,cutZ:0,dragZ:0,airZ:0}).pts,x=[],y=[];for(const r of R){let k=1;while(k<f.length&&f[k][4]<r)k++;if(k>=f.length){x.push(9);y.push(0);continue;}const p=f[k-1],q=f[k],u=(r-p[4])/(q[4]-p[4]||1);x.push(p[0]+u*(q[0]-p[0]));y.push((q[4]-p[4])/(q[0]-p[0])*3600/5280);}a.push(x);b.push(y);}t.push(a);v.push(b);}
+fs.writeFileSync(process.argv[3],JSON.stringify({ev:E,la:L,r:R,t,v}));
