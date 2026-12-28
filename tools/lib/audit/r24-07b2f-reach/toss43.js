@@ -1,6 +1,6 @@
 // 7b2f (543): r24-07b2f/toss.js, with how far to aim taken as given and each ball given by prep43.py; and the pitcher among those asked.   node toss43.js COPY ARM.json|{levers} IN.f32 OUT.f32 PART PARTS [DRAWS]
 //   LOW rows of 7 (prep.py): ev la direction+right aa L bases feet. The ball leaves so that the plain ball lies on MLB's written direction at MLB's written distance (the first 110 ft at least); then it gets the game's own draws.
-//   OUT rows of 20: index, ball.js's code, who, seconds and x y where the ball was had, direction written, who is asked (Savant's way: whoever had it or came nearest, an infielder), his start x y, feet he had to go, seconds he had, that point x y, his seconds to spare, foul, dive, went through the air (1), bases taken, spare
+//   OUT rows of 20: index, ball.js's code, who, seconds and x y where the ball was had, direction written, who is asked (Savant's way: whoever had it or came nearest, an infielder), his start x y, feet he had to go, seconds he had, that point x y, his seconds to spare, foul, dive, went through the air (1), bases taken, which draw of the ball (0 up; it's played with (index + draw) % 3 out if a runner is on; before 7b2h4 always written 0)
 'use strict'; const fs = require('fs'), path = require('path'), [copy, arm, inn, out, part, parts, draws] = process.argv.slice(2), CODE = ['x', 'GO', 'FO', 'LO', 'PO', 'DP', 'FC', 'E', '1B', '2B', '3B', 'HR'], PO = ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF'];
 const { loadCore } = require(path.resolve(copy, 'tools/lib/load.js')), { gameAt } = require(path.resolve(copy, 'tools/replay.js')), B3 = loadCore(), J = JSON.parse(fs.existsSync(arm) ? fs.readFileSync(arm, 'utf8') : arm);
 for (const k in J) { const p = k.split('.'), l = p.pop(); let o = B3.tune; for (const x of p) o = o[x]; o[l] = J[k]; }
@@ -21,7 +21,7 @@ for (let i = +part; i < n; i += +parts) {
       for (const v of f.pts) { if (v[4] > 185) break; if (v[3] > 8 || v[4] < 45) continue; const w = Math.hypot(v[1] - a[0], v[2] - a[1]), m = v[0] - rc - runT(w - B.glove); if (!best || m > best[6]) best = [PO.indexOf(pos), a, w, v[0], v[1], v[2], m]; }
     }
     best = best || [-1, [0, 0], 99, 0, 0, 0, -9];
-    rows.push([i, CODE.indexOf(q.code), had, t, h[1], h[2], q.sp, best[0], ...best[1], best[2], best[3], best[4], best[5], best[6], 0, e && e.dive ? 1 : 0, q.caught ? 1 : 0, ['1B', '2B', '3B', 'HR'].indexOf(q.code) + 1, 0, ...['1B', '2B', '3B', 'SS'].flatMap((z) => F[z][0].slice(1, 3))]);
+    rows.push([i, CODE.indexOf(q.code), had, t, h[1], h[2], q.sp, best[0], ...best[1], best[2], best[3], best[4], best[5], best[6], 0, e && e.dive ? 1 : 0, q.caught ? 1 : 0, ['1B', '2B', '3B', 'HR'].indexOf(q.code) + 1, d, ...['1B', '2B', '3B', 'SS'].flatMap((z) => F[z][0].slice(1, 3))]);
   }
 }
 fs.writeFileSync(out, Buffer.from(Float32Array.from(rows.flat()).buffer));
