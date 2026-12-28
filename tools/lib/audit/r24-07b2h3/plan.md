@@ -26,3 +26,7 @@ Misfit: each stopwatch cell off the middle of its range, over half its range (ne
 - Told: s15 through 197, hard steep 88, but infield hits on chops far too few (52 of 1,000; MLB 71); **f95** through 198, hard steep 87, infield hits 68, soft cells as g3 or 1 ft worse, hits at -25 +4, double plays at 100 up 30. a27 and k20 too many infield hits (95 up).
 
 **The arm I name, chosen on the clocks alone but after seeing its neighbours' gates (s10k passes all on one draw, sk misses reach).** The square and the plate's circle: the stopwatch read against itself wants .125 and .075 to .1, as first written .0875 and .1; added up they are least at **.1125 and .1 (m11)**. Told: through -5, hard steep -2, reach 6 to 8 of 66 (the gate is 6: even odds), who and hits pass, infield hits on chops 8 of 100 too few. Three draws a ball for g3, s10k, m11, sk to cut the luck in reach.
+
+**Before the seasons (seeds 104 to 107, g3 and m11; read, never tuned).** m11 less g3, a team-game: infield hits -.04 to -.08; double plays 0 to +.01; doubles -.02; triples 0; singles about -.20; runs -.10 to -.15; balls through of 1,000 low balls -18 to -22; homers, strikeouts, walks the same.
+
+**After everything: one more arm, read only** (`arms/m11r.json`: m11 with third 1.9, second and short 1.35 feet for a foot to the side, were 1.7 and 1.2). Not a candidate; it asks whether less reach is all the reach gate wants. It isn't: infield hits +20 of 1,000.

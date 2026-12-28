@@ -23573,3 +23573,117 @@ It retires what 547 listed. It refits the eight reaches (.88 to 1.36 of today's)
 - **Decisions (each Claude's default):** (1) accepted with the percentile miss named. (2) g3 is the field's ball; r1 stays the base for the bat and the pitch until the throw and the runner land. (3) **With no engine build running, two papers run** (7b2r4 and 7b2h3): the rule is one session that changes the engine and one that measures; two that measure change nothing in `js/`. (4) **7b2h3, the first hop, goes before the outfield's high balls,** because a liner's first hop now rides on the ground's rule: that rule is settled first. (5) 7b2h3 runs in a new session (the builder's is at 350k of 400k of its context). (6) 7b2r4 is told to take g3 where its brief says `fin0`, and `g3f` where it says `fin`.
 - **Told before 7b2h3** (charter 5.10): fitted only on the two clocks, a loss that grows with the square of the forward speed, with the rim held, brings balls through of 1,000 from 16 over to 6 to 10 over and hard steep balls an infielder has from 79 to 85 to 88 of 100 (MLB 90); the plate's dirt circle alone fails on the soft chops; the gaps at 105 mph up come 1 to 3 nearer; double plays at 100 mph up rise from 27.7 toward 32.2. About 6 in 10 that it names a build.
 - **Order now:** 7b2r4 and 7b2h3 on paper · when 7b2r4 reports: 7b2g1f, the sinker, on paper; the throw's release and the runner, built together · when 7b2h3 reports: its build, if it names one · 7b2f5, balls over an outfielder's head and off the wall (20 degrees up: where he starts, how he goes back, the wall, how long he takes to have it) · 7b2o, the census · the infield's reach, second pass · the bat's last try · the rest of the map.
+
+## 563. Step 7b2h3: the first hop of a ball hit hard and down (paper). The loss should grow with the square of the forward speed, and be larger on the dirt circle at home: two numbers, set on the clocks. That mends balls through and hard steep balls. No arm passes every gate: this one gives infielders too much reach to the side and has soft balls met 1 ft shorter (Dec 28, 2026; a cloud session on `claude/r24-07b2h3`; paper and a scratch copy, nothing in `js/`)
+**Verdict**
+1. **I name a build, with two gates missed.** Arm `m11`: loss **.1125 at 95 ft/s forward, growing with its square; .1 more inside 13 ft of home; the rim never faster than the ball.** Two fitted numbers, where g2 had one.
+2. **What it mends** (three draws a ball): balls through of 1,000 from 16 over to **5 under** (gate 16); hard steep balls an infielder has 79 to **88 of 100** (MLB 90); hits at every exit speed and launch inside their gates.
+3. 🚩 **The two misses.** *Reach:* 7 to 9 of 66 cells past 8 on average (gate 6). *Place met in the seven soft cells:* 13.6 ft short; g2's is 12.5. No gate loosened.
+4. 🚩 **No arm of 18 passes everything.** The nearest by gates is `s10k` (.10 and .1): only the place met fails, but its reach sits on the edge (6.2 on average, over in 4 of 10 readings). The clocks can't tell .10 from .1125. *I saw s10k's and `sk`'s gates before I named m11, so its number is the clocks' but not blind.*
+5. **On 2026 both miss reach clearly** (9.8 and 9.3 on average; g3 4.8; one season, so noisier), the place met, and hits an infielder has at -10 degrees, 3.7 and 3.8 over (gate 3; g3 3.4). *So s10k's reach passing in 2024 and 2025 shouldn't be leaned on.*
+6. **My pick: build it as a lever, off, and rule on the two misses.** They point at the infielders' reach and at soft balls, not at the first hop.
+
+**1. The clocks** (553's; `fit.py` to `fit5.py`, `stop.sh`, `race.py`)
+- 🚩 **A fault in my own first rule.** I held infielders' hands to one size at every speed, as 553 did. On our own field, where the truth is known, that clock reads 1.12 .90 .72 .60 s for hands that are 1.13 1.05 .98 .92. So the race can't choose finely, and both clocks are now read less their lean on ourselves. *As first written, the race alone prefers a constant (misfit 7 to 8; the square 14 to 23).*
+- **What the race still says:** the square alone makes chops too quick; an MLB infielder would need hands slower than ours by .3 s at 60 and 70 mph (on g3 and `sk`, .05 to .25 quicker).
+
+| Shape (rim held) | Best number | Stopwatch misfit | Steep cell, left out of the fit, s | On the gates |
+|---|---|---|---|---|
+| 1 constant | .275 | 6.7 | about -.2 | infielders and pitcher get far too many soft chops (pitcher +22) |
+| 2 square alone | .15 | 7.3 | -.14 | chops too quick: pitcher -16, reach 14 |
+| 2b flat .15, square above 95 ft/s *(mine)* | | 6.3 | -.12 | near: reach 14, place met |
+| 3 circle on a constant | .2 and .1 | | | as the constant |
+| **2 and 3, square and circle** | **.125 and .1** | **3.3** | **-.06** | **the nearest** |
+
+- **How flat:** loss anywhere from .10 to .1375, the circle from .05 to .15, and they trade. Read against itself the stopwatch wants .125 and .075 to .1; as 553 wrote it, .0875 and .1. **Added up they are least at .1125 and .1.** *The cap can't be told from none, so there is none. A circle of 10 to 20 ft does as well; 13 is the plate's real dirt circle.*
+- Seconds the real ball takes beyond the arm's, 14 cells, root mean square: g3 .29, 2b .21, s10k .17, **m11 .14**, sk .12.
+- 🚩 *The stopwatch reads seconds from how many balls get by an MLB infielder, so it isn't wholly apart from "balls through". Hard steep balls, reach and who has it are fairer judges.*
+
+**2. The seven candidates**
+1. **The give-back:** worth .1 to .2 s to 130 ft on soft chops, .02 s on hard balls; alone it closes 4 of the 16 balls through. *With the square and the circle, the clocks fit as well without it. It stays because a rolling ball can't spin faster than it goes: a rule, not a number.*
+2. **The square:** right for hard balls, wrong for chops when alone.
+3. **The circle:** alone it does to soft chops what a larger constant does: too slow, and the pitcher has them. With the square it gives back what the square takes from chops.
+4. **Spin:** 557's line is about 800 rpm low on balls at -30 to -15 against our own collision (medians 4,514 and 3,586; over 5,000 rpm on 35 of 100, and on 95 of 100 steeper ones). With the collision's own spin, or capped at 5,000, **the best numbers don't move.** *But the constant then fits the stopwatch best (5.3 against 12): the shape leans on spin there. The chops still refuse the constant.*
+5. **The taper of the bounce** (read only): 0 to .03 s. Nothing to build.
+6. **A liner's first hop** (560's rows, 2024 and 2025; g3, m11): every gate still met. Gaps at 105 up +2.9, +3.0; center +.3, +.2; 32 to 38 at 85 and 95 -6.0 -6.3, -5.8 -5.8 (gate 8); flies caught 50.5 and 93.0, both the same. Lines at 75 to 95: -18 -18 -15, unchanged. Triples of 100: right line 3.8, 3.7 (MLB 10.0). **2026's gaps at 105 up: +6.2, +5.9. The hop isn't their cause.**
+7. **Faults that cancel:** part 5.
+
+**3. The gates** (ours less MLB, 2024 and 2025, 101,488 balls, three draws each; * outside)
+| Row | MLB | g3 | **m11** | s10k | sk (.125, .1) | Gate |
+|---|---|---|---|---|---|---|
+| Through of 1,000 | 193.7 | +16.3* | **-4.7** | -.5 | -8.7 | 16 |
+| ... of 100 at 60 70 80 90 100 up | 1.6 4.1 11.4 24.1 39.4 | -1.2 -.7 +.9 +2.9 +3.5* | **-1.2 -.8 -.4 -.4 -.2** | -1.2 -.7 -.1 +.2 +.5 | within 1.3 | 3 |
+| Hard steep an infielder has | 89.7 | -10.6* | **-1.9** | -2.9 | -.9 | 5 |
+| Reach cells past 8, mean of ten jitters: three draws; one | | 2.1; 4.0 | **7.4*; 9.2*** | 6.2; 7.2 | 9.8*; 10.4* | 6 |
+| Hits he has at -25 -10 -3 0 | 4.5 6.2 6.0 7.3 | +3.1* +1.3 +2.1 +.6 | **+2.3 +1.8 +2.3 +.8** | +2.4 +1.8 +2.4 +.8 | pass | 3 |
+| Hits he has, 60 70 80 90 100 up | 10.3 7.1 6.7 7.2 8.9 | -1.1 +.6 +1.9 +1.0 -1.5 | **-1.0 +.5 +.9 +.8 -1.2** | -1.2 +.3 +1.0 +.8 -1.1 | pass | 2 |
+| Double plays, worst step; 100 up | 32.2 | 4.5; -4.5 | **3.1; -3.1** | 3.4; -3.4 | pass | 5 |
+| Who has it, worst | | 4.0 | **4.3** | 4.0 | 4.5 | 5 |
+| Pitcher of 1,000 | 69.2 | -5.9 | **-4.8** | -6.0 | pass | 12 |
+| Place met, seven soft cells, ft | | -12.5 | **-13.6*** | -13.3* | -14.1* | g2's |
+| *Told: infield hits of 1,000; double plays, all* | 70.6; 31.8 | -3.1; -1.0 | -2.9; -1.3 | -3.3; -1.2 | | |
+| *Told: hits of 100 chops under -30, at 40 60 70 80* | 29.9 22.3 14.1 8.7 | -4.8 -8.5 -5.7 -2.4 | -6.5 -8.9 -5.4 -2.7 | -6.9 -9.1 -6.0 -3.0 | | |
+
+- 🚩 **The reach gate is jumpy.** Savant's cells are 15 ft wide and are spread at random before reading. That alone moves the count by 3 or so: m11's first draw reads 5 or 9. *So I read it over ten jitters (`jitter.py`); any single reading near 6 means little, 557's 6 included.*
+- **Where reach misses:** 15 to 25 ft to the side, 3 to 11 of 100 too many outs in nearly every cell, at third, short and second alike (`out/reach.txt`).
+- **First base** stays about 10 cells of 22 (read; g3 11).
+- **2026** (g3, m11, s10k): reach on ten jitters 4.8, 9.8, 9.3; through +17.5, -3.7, +.7; hard steep -11.0, -2.2, -3.1; place met -13.6, -14.9, -14.5; hits he has at -10 +3.4, +3.7, +3.8, outside for all three.
+
+**Place met, feet from home, 10 25 50 75 90** (an infielder's balls)
+| Balls | MLB | g3 | m11 |
+|---|---|---|---|
+| 50 to 60 mph, -30 to -15 | 91 101 114 124 132 | 83 90 101 110 121 | 83 90 99 110 120 |
+| 60 to 70, -30 to -15 | 98 111 123 133 141 | 93 102 112 121 129 | 92 100 110 119 127 |
+| 70 to 80, -30 to -15 | 101 113 124 135 144 | 97 106 117 127 134 | 95 103 113 123 131 |
+| 80 to 90, -15 to -5 | 111 121 134 146 153 | 104 113 125 134 143 | 102 112 123 133 141 |
+| 90 up, -30 to -15 | 112 124 136 146 153 | 106 118 130 139 147 | 103 114 125 135 143 |
+
+**4. Seasons** (104 to 107; a team-game; read, never tuned; MLB's column is 560's)
+| Row | MLB | g3 | m11 | Less g3 (error) | By seed | Told |
+|---|---|---|---|---|---|---|
+| Runs | 4.45 | 4.455 | 4.319 | -.137 (.032) | -.17 -.12 -.20 -.05 | -.10 to -.15 |
+| Singles | 5.36 | 5.394 | 5.123 | -.271 (.013) | -.25 -.27 -.31 -.25 | -.20 |
+| Doubles; launched under 10, down the lines | 1.578 | 1.420; .225 | 1.410; .204 | -.010 (.003); -.021 (.006) | -.02 -.01 -.01 -.01 | -.02 |
+| Triples | .137 | .096 | .091 | -.005 (.002) | 0 -.01 0 -.01 | 0 |
+| Double plays | .728 | .592 | .579 | -.013 (.007) | -.03 0 -.02 0 | 0 to +.01 |
+| Infield hits | .783 | .756 | .765 | +.009 (.007) | +.03 0 +.02 0 | -.04 to -.08 |
+| Through of 1,000 low balls | 193.7 | 222.6 | 201.1 | -21.4 (1.4) | -22 -23 -23 -17 | -18 to -22 |
+
+- 🚩 **Singles fall to .24 under MLB and runs to .13 under.** *My reading, a guess: too many balls through was covering for hits missing elsewhere (560a names the doubles and triples on balls 20 degrees up). Runs are no evidence here.*
+
+**5. Faults that cancel: what was fitted against the old first hop**
+| Fitted then | What the new hop shows (measured) |
+|---|---|
+| Infielders' reach, `BALL.after` (third 1.7, second and short 1.2) and `BALL.quick` | **Bared.** g3's quick ball hid too much ground covered: outs to the side now 2 to 4 of 100 too many on average (g3 -1 to +2) |
+| ... is it only the foot-to-the-side number? | **No.** With 1.9 and 1.35 (`m11r`, read only) reach reads 2.8, but infield hits rise 20 of 1,000 and hits he has miss from 70 mph up. *A ball he no longer reaches becomes an infield hit, not a ball through* |
+| Pitcher's .05 s and 1 | Holds (-4.8). The square alone breaks it (-16), the constant too (+22) |
+| First base | Not moved by any candidate. His puzzle isn't the ball |
+| Outfielders' `pickTurn` level | Lines move under 1 of 100: 7b2r4's reading stands on this ball |
+| The runner's clock on chops | Not moved: hits on chops stay 3 to 9 of 100 too few on g3 and m11 alike. *Our hands or the runner's start, not the hop: a guess* |
+| Soft balls met 8 to 19 ft short | Older than this hop, 1 ft worse with it. No candidate mends it |
+
+**Told and got.** *Right:* the race refuses the square alone; m11's balls through (-5, got -4.7), hard steep (-2, got -1.9), who and hits; runs. *Wrong:* I told the circle would add under .05 (.1) and be no better than the square alone; the give-back refitted at .11 to .13 (more, not less); gaps at 105 up 1 to 2 fewer (none); 32 to 38 near its gate (nearer MLB); reach 6 to 8 (7 to 9); infield hits and double plays in seasons. *The architect's:* balls through 6 to 10 over (got 5 under); hard steep 85 to 88 (88); the circle alone fails on chops (right); gaps 1 to 3 nearer (no); double plays at 100 up toward MLB's (27.7 to 29.1, right).
+
+**Decisions (each Claude's default)**
+1. Both clocks are read less their lean on our own field, changed after the first fits and before any candidate's gate was read.
+2. m11 is named by the sum of the stopwatch's two readings, not by the gates.
+3. Shape 2b was added; it is no better.
+4. Reach is judged on the mean of ten jitters, beside the single reading.
+5. Launch is judged on balls an infielder has, as the brief says. *On all balls m11 passes too (2024 and 2025).*
+6. **A tool's fault, mended in my reader only:** `toss43.js` plays draw k of a ball with (i + k) % 3 out, while `met.py` reads i % 3. With more than one draw, double plays read 11 of 100 low. Past tables with one draw are right.
+
+**Not sure of:** why loss should go by the square (a deeper dent is a guess; the clocks only show the shape) · whether the dirt at home is softer or our chops' spin is off (the circle would hide it) · .10 or .1125 · whether MLB's infielders really cover less to the side, or start elsewhere on hard balls · the place met on soft balls.
+
+**Checks.** Nothing in `js/` changed. `gametest.js 1000 7`: all checks passed, **checksum `7aa3cff8`**. `test.js`: still running at this commit. Boot check passed at both sizes. g3 made again first: its outfield rows to the digit, the infield within luck; the architect's `hop563` table to the digit where we ran the same rule. `calibrate.js` and `seasontest.js` not run: the game is unchanged. MLB's files stay outside the repository. *`/root/w6/plays.pkl` was an empty stand-in, only so an old reader would load.*
+
+**How to read it again:** `tools/lib/audit/r24-07b2h3/`: `plan.md` (what I told, and when), `copy.sh` and `hop.py` (the scratch copy and its words), `mk.py`, `arms/`, `low.sh`, `low3.sh`, `judge.py`, `reach.py`, `reach3.py`, `jitter.py`, `air.sh` with `r24-07b2f3/gate.py`, `caught.py`, `play.sh`, `seasons.py`. Tables in `out/`.
+
+**Next, for the architect**
+1. **Rule on m11:** build it with its two misses, or hold it for the infield's reach. My pick: build it, off.
+2. **.1125 or .10:** the clocks allow both. .10 looks better on reach, but choosing it for that would be fitting on a gate.
+3. **The infield's reach, second pass, on this ball:** where hard balls 15 to 25 ft to the side go, and what becomes of one he doesn't reach.
+4. **Soft balls met short** need their own cause.
+
+**A prompt for the next session, if you agree:** *"Read `state.md` 563 and the ruling on it. Build the first hop as levers in `BALL.ground`, off by default: `loss` .1125 at 95 ft/s growing with the square of the forward speed, .1 more inside 13 ft of home, the rim held at the ball's speed (`tools/lib/audit/r24-07b2h3/hop.py` shows the rule; `arms/m11.json`). Off, the game must stay `7aa3cff8`; on, `judge.py` must give 563's rows. Tune nothing."*
+
+`docs/plan.md`, the map and `ARCHITECTURE.md` are left for the architect. Branch: `claude/r24-07b2h3`.
