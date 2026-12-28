@@ -162,9 +162,10 @@
 
     // Tag-ups (step 1.4): the lead runner goes when his own judgment of his chance (B3.ball.tagupOdds,
     // with his Baserunning's error added to the margin) reaches CPU.tagup.need for his base. Never on a
-    // pop-up.
+    // pop-up, unless CPU.tagup.anyFly (state.md 550; off) and an outfielder caught it.
     tagup: function (d, g) {
-      if (d.code === 'PO' || !g.play || !g.play.meta) return { go: false };
+      const high = d.code === 'PO' && !(C().tagup.anyFly && ['LF', 'CF', 'RF'].indexOf(d.fielder) >= 0);
+      if (high || !g.play || !g.play.meta) return { go: false };
       const need = C().tagup.need[d.from];
       if (need === undefined) return { go: false };
       const run = g.teams[d.side].inp[d.runner].run;
