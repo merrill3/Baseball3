@@ -25423,3 +25423,136 @@ In `tools/lib/audit/r24-07b2f5/plan.md`. Right: the mark, before the wall, left 
   - **Right against left field:** right fielders throw 2 mph harder (88.6 against 86.6 at the middle; center 87.4), hit a little harder (bat speed +.6 to +1.2 mph) and run the same. *Their range can't be compared from Savant's outs above average, which grades each spot against itself.*
   - **The game has most of it:** Raw Power and Speed lean by position (`players.js`: `posPower`, `posSpeed`), and each spot's arm is its own (`tune.js` `POS`: left 86.6, center 87, right 89 mph). **Not in the game:** second basemen strike out least (19 to 20 of 100 against 22 to 24 in the outfield) and have the slowest bats by 1.5 to 3 mph; our generator leans power and speed only, so Contact doesn't lean. *Small; logged for the generator's pass in R2.5 with "who throws which kind". No number changed now.*
 - **Saved whole, at the owner's question about what a compaction loses:** every document the owner pasted here (36 outside answers since Dec 25) is now in `docs/overhaul/r24/gemini/answers/`, word for word, taken from the session's own record. Until today only their short forms and tests were in the repository.
+
+## 573. Step 7b2f6b: checks on the infield's readings, and the bounce (paper). Our reading of Savant's cells is right to half a foot, so MLB's infielder really does wait on soft balls. The published bounce numbers can't be right for a chop: they'd put the ball over the fielder's head where MLB fields it. No build (Dec 28, 2026; a cloud session on `claude/r24-07b2f6`; paper and a scratch copy, nothing in `js/`)
+**Verdict**
+1. **No build.** `bounceUp` .33 stays; the plays bear at most about .35 to .40 on the dirt.
+2. **The cells are right** (within .5 ft in x and y). They don't explain the +7 ft, and **table B of 567 stands as it was**: MLB's infielder has .5 to .8 s to spare on soft flat balls, ours about 0. *What the point marks is still the outside answer's word, and the clock is ours.*
+3. **The bounce, sized on where MLB had the ball and not on hits:** at the dirt's published .562, 82 of 100 of the steep 65 to 80 mph chops would never be under 5 ft near Savant's point. At .33 it is 6.
+4. 🚩 **No bounce number makes MLB's hits on chops fall with our seconds left.** So the clock isn't why; 567's second cause is still open.
+5. **A charge isn't shown to be quicker than set.** What the plays show: distance costs MLB's infielder little coming in and much going toward third, where our rule charges every way alike.
+6. **The join:** the speed is rounded, as we read it. Nothing to mend.
+
+**1. The cells** (measured, `cells.py`, 129,360 infield plays; 2026 the same within .3 ft)
+| Check | Got |
+|---|---|
+| Is the file's distance binned? | No: whole feet, every last digit 9 to 10 of 100. So it is worked from finer points than the file gives |
+| Middle of a cell, from the starting spots against the positioning pages (eight: four fielders, two sides) | **its number +6.9 in x, -6.1 in y** (ours +7, -6.5). By spot +5.7 to +8.5 and -5.3 to -7.5 |
+| Does the point's cell sit like the start's? (cells' distance less the file's, on runs straight one way, ft) | to right +3.1, to left +3.6, in +2.4, back +1.3: a slip would show as opposite signs, so about .3 in x and .6 in y |
+
+- *Spreads (10 25 50 75 90):* right -4 -1 +3 +7 +10, left -3 0 +4 +8 +10, in -6 -2 +3 +7 +11, back -7 -3 +1 +6 +9. The even +2 to +3 is a guess: far-apart cells are picked, and points inside them lie nearer each other on average.
+- **Table B with that centering:** the place met moves less than .5 ft and the seconds to spare less than .02 (*arithmetic*). **Table A:** still +7 (-11 -3 +7 +17 +28). So the fault is in the scorer's place, or it marks another moment.
+
+**2. Slow rollers, 50 to 63 mph, coming in** (measured, `slow.py`; third, short, second; ft 10 25 50 75 90; the last two columns are against balls of the same fielder, launch and speed)
+| Batter's sprint | Plays | Met at | Seconds to spare | Place | Spare | Hits of 100 |
+|---|---|---|---|---|---|---|
+| Slowest fifth | 364 | 80 92 108 121 129 | -.65 -.13 .42 .90 1.38 | +.6 ft (.6) | -.02 (.03) | 13 |
+| 2 | 356 | 80 92 106 122 132 | -.61 -.12 .45 .99 1.42 | +1.4 (.6) | +.04 | 16 |
+| 3 | 416 | 79 91 106 120 131 | -.49 -.03 .42 .88 1.36 | -.3 (.5) | +.03 | 14 |
+| 4 | 417 | 78 90 105 119 129 | -.60 -.10 .38 .87 1.36 | -.5 (.5) | -.01 | 20 |
+| Fastest fifth | 482 | 76 89 106 120 128 | -.64 -.20 .40 .90 1.31 | -.9 (.5) | -.03 | 24 |
+
+- **He comes in 1.5 ft farther for the fastest than for the slowest** (2026: 4.2 ft, spare .06 s less). Real but small: the waiting is a habit, not a choice by runner. Ours moves 0.
+- On flat ones alone (launch over -30) he still has .65 to .83 s to spare in every fifth; ours .02 to .06.
+
+**3. His hands by the way he moved** (measured; nobody on, ground outs; seconds left for hands)
+| Soft flat balls | Ran, ft | Plays | 1 5 10 25 50 75 90 | Outs of 100 with .8 to 1.1 s left | Ours |
+|---|---|---|---|---|---|
+| In | 0-15 | 557 | .30 .65 .79 1.02 1.25 1.48 1.71 | 97 | 100 |
+| | 25-40 | 498 | .24 .53 .75 1.03 1.30 1.55 1.75 | 92 | **83** |
+| Toward first | 0-15 | 486 | .27 .52 .67 .93 1.24 1.48 1.77 | 100 | too few |
+| | 25-40 | 560 | -.01 .41 .62 .86 1.15 1.41 1.62 | 90 | **76** |
+| Toward third | 0-15 | 410 | .21 .63 .72 .97 1.23 1.49 1.70 | 95 | 86 |
+| | 25-40 | 230 | .07 .48 .61 .82 1.07 1.30 1.51 | **70** | 57 |
+| Back | 0-15 | 220 | .13 .56 .67 .96 1.20 1.43 1.68 | 98 | too few |
+
+- **Coming in, 30 ft more costs MLB 5 outs of 100 and ours 17;** toward third 25 and 29. 2026: 7 in, 6 toward first, 15 toward third. So our .0165 s a foot looks too dear on a charge.
+- 🚩 **I can't size it.** A fit by direction (`hands3.py`) gives MLB +1.7 hundredths a foot toward first (error .4) and +5.1 toward third (.3), but on our own field, where all are 1.65, it reads 3.0 and 3.1, and on a charge it fails outright (.6, and 2026 at its bound). Only "toward third costs MLB more than toward first" survives that (2026: 6.1 against 1.9; ours 1.9 and 1.9).
+- The quick outs aren't quicker on a charge than toward first at the same time run short (10th percentile .79 and .67), so "a charge is thrown quicker than set" isn't seen.
+
+**4. Chops** (scratch copy; g4 with a bounce by where the ball lands: dirt is 13 ft round home, the mound, and the skin; the rest grass)
+*What was measured before .33 (the choppers band by band, just above 498):* hits of 100 on balls under -20 degrees, MLB 13.2; ours 26.1 at .42, 19.5 at .30, 15.4 at .20. Past 95 mph: MLB 11.1; 44.2, 13.1, 8.7. 27 of 100 of ours went through on a hop about 11 ft high. Under 60 mph the bounce moved nothing. 498 then set .33 on MLB's choppers with the glove at 5 ft, and flagged it as under the published figures. **So .33 was sized on hits;** part 4b below is the first check that isn't.
+
+*a. One chop* (first hop's top, ft; seconds to 105 ft and the ball's height there)
+| | today .33 | dirt .40 | dirt .45 | dirt .562 | grass .479 alone |
+|---|---|---|---|---|---|
+| 60 mph, -45 | 6.5; 2.25, 0 | 9.4; 2.25, 0 | 11.8; 2.30, 0 | 18.1; 2.36, 1.5 | 6.5; 2.20, 0 |
+| 70 mph, -45 | 8.6; 2.00, 0 | 12.5; 2.06, 1.3 | 15.7; 2.10, .7 | 23.9; 2.16, **10.4** | 8.6; 2.00, 1.6 |
+| 80 mph, -45 | 11.1; 1.86, .9 | 16.0; 1.90, 3.8 | 20.0; 1.96, **9.2** | 30.3; 2.00, **24.1** | 11.1; 1.86, 1.5 |
+| 60 mph, -35 | 4.5; 2.15, 0 | 6.5; 2.15, 0 | 8.2; 2.15, 0 | 12.6; 2.20, 1.2 | 4.5; 2.15, 0 |
+| 70 mph, -35 | 6.0; 1.90, 0 | 8.7; 1.90, .6 | 10.9; 1.96, 1.1 | 16.7; 2.00, 2.9 | 6.0; 1.90, 0 |
+| 80 mph, -35 | 7.5; 1.76, .6 | 10.8; 1.76, .5 | 13.6; 1.80, 2.1 | 20.7; 1.86, **12.8** | 7.5; 1.76, 1.6 |
+
+A livelier dirt adds only .05 to .16 s to 105 ft; what it adds is *height*. The first hop lasts 1.2 to 1.6 s today and 2.1 to 2.7 with the published dirt.
+
+*b. Where MLB had it* (`high.py`; of 100 balls an MLB infielder had, those our ball would never bring under 5 ft within 8 ft of Savant's point; under 8 ft in brackets)
+| Balls | Plays | .25 | .33 | .40 | .45 | .50 | .562 |
+|---|---|---|---|---|---|---|---|
+| Under -45, 50-65 mph | 850 | 1 | 2 | 5 | 14 | 26 | 45 (36) |
+| 65-80 | 1,029 | 1 | **6** (3) | 27 (18) | 47 (38) | 63 | **82** (77) |
+| 80-90 | 330 | 2 | **19** (10) | 47 (40) | 63 | 81 | 92 (89) |
+| -45 to -30, 65-80 | 1,952 | 3 | 4 | 7 | 15 | 26 | 43 (35) |
+| 80-90 | 1,314 | 3 | 5 | 14 | 26 | 42 | 63 (54) |
+| 90 up | 757 | 2 | 7 | 23 | 39 | 56 | 75 (68) |
+
+- About 2 of 100 is the reading's floor (misjoined plays, cells). **So .33 is near the most the steep hard ones bear, and .40 the most any do.** 2026 the same within 7.
+- *Why a chop keeps less than a drop test, a guess:* it hits several times harder and at a slant, and a ball gives back less the harder it lands. The published numbers weren't opened by me.
+
+*c. What each does* (one draw; ours less MLB unless said)
+| | MLB | today | dirt .40 | dirt .45 | dirt .562 | grass .479 | both | both, forward loss as today |
+|---|---|---|---|---|---|---|---|---|
+| Chops met, ft (10 25 50 75 90) | 82 93 107 121 131 | 88 96 106 117 126 | 88 97 107 117 125 | 89 99 109 118 126 | 95 105 117 128 139 | as today | 95 105 117 128 139 | 98 108 121 134 146 |
+| Hits of 100, 50-90 mph | 22.4 | 14.6 | 17.3 | 21.9 | **45.4** | 14.8 | 45.5 | 45.0 |
+| at 50 60 70 80 mph | 34 30 21 12 | 31 18 11 6 | 32 20 14 10 | 34 23 18 18 | 41 39 47 53 | 31 18 12 6 | 41 39 47 53 | 39 37 47 56 |
+| Balls through, of 1,000 | 193.7 | -4.9 | -5.6 | -6.2 | -6.7 | -5.1 | -7.1 | +5.2 |
+| Steep hard balls (563's) | 89.7 | -2.1 | +2.3 | +4.3 | +4.7 | -2.2 | +4.7 | +1.1 |
+| Soft balls met, ft | | -13.5 | -13.3 | -13.4 | -13.2 | -13.1 | -13.0 | -11.5 |
+| Pitcher has, of 100 chops at 50-65 mph | 44.6 | 26.8 | 24.3 | 22.4 | 21.0 | 26.6 | 20.7 | 17.0 |
+| `judge.py` fails | | met | met, reach, pitcher | + hits | met, dp, hits, pitcher | met, reach | met, dp, hits, pitcher | launch, dp, who, hits, pitcher |
+
+The catcher has 0 in every arm (MLB 6.7). Reach on ten jitters without the pitcher's balls: 7.6 today, 6.3 to 7.9.
+
+- **Dirt .45 gives the right total of hits on chops for the wrong reason:** too many at 80 mph up (+6), too few at 60 (-5 to -7), and 14 to 63 of 100 of MLB's plays on the steep or hard ones then can't be made. *This is what a fit to hits would have picked.*
+- Grass alone does next to nothing: a chop's first bounce is by the plate.
+- A livelier dirt takes chops *from* the pitcher, who already has too few.
+
+*d. Table E, does MLB's stop rising?* Hits of 100 by seconds left, MLB's balls on each arm's own clock (under .5, then from .5 .7 .9 1.1 1.3 1.6 2.0):
+| Clock | MLB | Our game on that arm |
+|---|---|---|
+| today | 29 20 18 21 18 25 25 30 | 81 60 39 31 23 13 6 3 |
+| dirt .45 | 30 19 19 21 20 25 24 33 | 85 65 46 35 24 17 9 3 |
+| dirt .562 | 30 23 19 19 22 24 27 34 | 90 67 56 45 37 28 18 8 |
+
+**No.** *A guess at why:* on a hit nobody touched, Savant's point is a crossing worked out, not a ball in hand (the outside answer), so "seconds left" is time he never had. Two signs fit: on chops the point is +9 ft deeper than the written place on hits against +2 on outs, and the rise is all at the long end.
+
+**5. The join** (of 100 plays): speed rounded 65.0 one to one, 10.1 without a partner; cut 39.7 and 37.7. **So it's rounded.** The lost 35: 17 share every field with another tracked play, 8 answer to two search rows, 10 have none. Kept: outs 69, hits 54, errors 69; in 68, toward first 62, toward third 63. *So hits are thinner in it; the weights put them back by position, speed and result, not by direction.*
+
+**What I told, and what came**
+| Told | Came | |
+|---|---|---|
+| Centering within 2 ft; table B stays | .5 ft; stays | right (the architect told 3 to 7 ft off) |
+| Fastest against slowest 2 to 5 ft nearer, .05 to .15 s less | 1.5 ft (2026 4.2), .01 (.06) | less |
+| A charge .05 to .2 s less on the quick outs than to the side | not seen | **wrong** |
+| +.1 to +.4 s to 105 ft; published numbers overshoot; dirt does it all | +.05 to +.16; yes; yes | a little less |
+| .40 to .45 on the dirt is the most the plays bear | .33 to .40 | too high |
+| MLB's hits begin to fall with the time left | no | **wrong** |
+| Chops' place met under 6 ft | +11 with the published dirt | **wrong** |
+| Speed rounded; under 5 lost to it | rounded; 10 have no partner, cause not known | half |
+
+**What is measured but has no build**
+1. **He waits on soft balls** (`keep`, 567). It now stands on firmer ground: the cells are right, and the wait holds for every sort of runner. What still holds it up: the hands' number that must go with it (567 part 5) isn't measured, and chops must be left out of it.
+2. **Our .0165 s a foot, the same every way.** Direction is wrong; the size of each way can't be read from who is out. *It needs filmed times: glove to release coming in, and from the hole.*
+
+**Without a cause: hits on chops** (22 of 100, ours 15). Not the bounce, the clock, or the glove's height (567). *Left to try, all guesses:* the pitcher and catcher take 51 of 100 soft chops in MLB and 27 in ours, so our infielders get an easier or other set; MLB's man may have the ball and not be able to throw. A question for outside, if wanted: of MLB's infield hits on chops, how many were never touched, touched but not thrown, and thrown late?
+
+**Decisions (each Claude's default)**
+1. The bounce was sized on where MLB had the ball. That rule was set beforehand, less exactly ("who has the chop, and where it's met"); the height test itself was thought of after seeing part 4a.
+2. No arm went to three draws or to seasons: none earned it.
+3. Dirt .40 and .45 were added beside the published numbers to see how much the plays bear.
+4. The dirt is drawn as a circle 95 ft from the mound's middle less a grass square 3 ft inside the lines; the same in every park.
+
+**Not sure of:** the height test trusts Savant's point as the place of the ball in the glove, and our first bounce near the plate; a spin or a soft spot could change a single ball, not 82 of 100. The direction table's cells hold 30 to 150 plays, an error of 3 to 8 of 100 each.
+
+**Checks:** nothing in `js/` changed; `gametest.js 1000 7` all checks passed, `7aa3cff8`; `test.js` and the boot check still running at this commit. The copy with .33 on dirt and grass tosses the same as g4 on 567's copy, byte for byte. Montreal's park is out.
+
+**How to read it again** (`tools/lib/audit/r24-07b2f6/`): `cells.py`, `join5.py`; `slow.py g4-3` and `hands3.py g4-3` (`slow.py` needs `joinback.py` run once: 567's join with "Back" kept); `up.py` on a copy from `copy66.sh`, then `hang.js`, `high.py`, `low67.sh 1 u0 uD ..`, `CLOCK=.. chop.py ARM`. Tables in `out/`; told first in `plan.md`.

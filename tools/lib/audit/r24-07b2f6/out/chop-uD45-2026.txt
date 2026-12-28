@@ -1,0 +1,2 @@
+MLB   met   82   95  108  121  131 | to spare -0.66 -0.28 0.15 0.58 0.99 | hits 22.0; at 50 60 70 80 mph   34   30   22   10 | gets by 0.1 | hits by seconds left (under .5, .5 .7 .9 1.1 1.3 1.6 2)    .   20   37   26   23   21   24   40
+uD45  met   89   99  109  119  126 | to spare -0.51 -0.21 0.13 0.47 0.84 | hits 22.9; at 50 60 70 80 mph   35   25   19   18 | gets by 0.1 | hits by seconds left (under .5, .5 .7 .9 1.1 1.3 1.6 2)   82   50   48   38   31   17   10    8

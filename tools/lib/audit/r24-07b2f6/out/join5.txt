@@ -1,0 +1,4 @@
+rounded    of 100 plays: no partner 10.1 | one to one 65.0 | shares its key with another tracked play 16.8 | alone, but two or more search rows 8.0
+cut        of 100 plays: no partner 37.7 | one to one 39.7 | shares its key with another tracked play 14.2 | alone, but two or more search rows 8.4
+rounded up of 100 plays: no partner 37.7 | one to one 39.6 | shares its key with another tracked play 14.3 | alone, but two or more search rows 8.4
+joined of 100, by result: out 69 hit 54 error 69; by speed under 60, 60s, 70s, 80s, 90 up: 57 76 72 69 61; In 68, to first 62, to third 63

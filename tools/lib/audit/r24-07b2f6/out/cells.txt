@@ -1,0 +1,20 @@
+(2024, 2025) plays 129360 | share of distances by last digit [ 9 10 10 10 10 10 10  9  9  9]
+all but Back n 106041 cells spread out less the file, ft  -6.2  -1.6  +3.5  +8.7 +13.5 mean +3.57
+In           n  46141 cells spread out less the file, ft  -7.0  -2.5  +2.7  +8.1 +13.1 mean +2.88
+Lateral-1B   n  29830 cells spread out less the file, ft  -5.7  -1.0  +4.0  +9.0 +13.7 mean +4.01
+Lateral-3B   n  30070 cells spread out less the file, ft  -5.3  -0.7  +4.2  +9.1 +13.8 mean +4.18
+Back         n  23319 cells spread out less the file, ft -10.0  -4.7  +1.1  +7.0 +12.1 mean +1.07
+  straight in  (|dx|<=0, dy<=-30)    n  2903 cell middles less the file  -6.0  -2.0  +3.0  +7.0 +11.0 mean +2.39
+  straight back(|dx|<=0, dy>=30)     n  1049 cell middles less the file  -7.0  -3.0  +1.0  +6.0  +9.0 mean +1.29
+  to +x        (dy=0, dx>=30)        n  5793 cell middles less the file  -4.0  -1.0  +3.0  +7.0 +10.0 mean +3.10
+  to -x        (dy=0, dx<=-30)       n  4373 cell middles less the file  -3.0  +0.0  +4.0  +8.0 +10.0 mean +3.59
+spots: cell value less the page, x and y, ft (plays: every infield play, page: every pitch or plate appearance)
+  3 R page 56.0 91.7 | cells as written 50.1 99.2 | less -6.0 +7.5
+  3 L page 72.2 91.2 | cells as written 64.4 98.1 | less -7.7 +6.9
+  5 R page -71.6 96.6 | cells as written -78.4 103.1 | less -6.8 +6.5
+  5 L page -51.5 109.0 | cells as written -57.6 114.3 | less -6.1 +5.3
+  6 R page -45.5 139.1 | cells as written -52.5 145.0 | less -7.0 +5.9
+  6 L page -12.3 150.3 | cells as written -20.8 155.7 | less -8.5 +5.4
+  4 R page 16.8 149.6 | cells as written 11.2 155.5 | less -5.7 +6.0
+  4 L page 49.1 137.3 | cells as written 42.0 142.8 | less -7.1 +5.5
+  so the middle of a cell is its number plus x +6.9 y -6.1 (plain mean of the eight; ours +7, -6.5)
