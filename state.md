@@ -28399,3 +28399,92 @@ Cutters +5.5 squared up; four-seamers -3.8; fouls off the inner edge; balls met 
 - 🚩 **Checks, not targets, but said plainly:** with either door homers fall to 1.15 to 1.19 a team-game (band 1.10 to 1.19) and **runs to 4.19 to 4.26, under the aim of 4.3 to 4.6.** Nothing is tuned for it. The flight, the misses' price, the infield and the chop each move runs again; they are read together when 7b2's levers go on.
 - **Next: paper 7b2g2b (brief `07b2g2b-per.md`, report 604), the bat session.**
 - **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
+## 604. Step 7b2g2b: `per`, the second ruler and the kinds (paper). **`per` .62 was right all along, and door 1 was wrong: speed kept only tells the *ratios* of the place's words, and door 1 had those wrong. One form now holds `per` .62 and nearly holds both rulers. But no sheet: it doesn't clear the bars.** In four seasons exit speed's fit is 1.83 on the pool, 2.23 on 2024 and 1.89 on 2026; cutters are squared up 6 of 100 too often, curves 7 too seldom. **What's missing is not the jam's price** (Dec 28, 2026; `claude/r24-07b2g1b`; nothing in `js/`)
+
+Folder `tools/lib/audit/r24-07b2g2b/`. Told numbers pushed before any fit (`plan.md`, 6a37683a). Fits on even games of 2024-25; read on odd games, 2026, seasons 104 to 107. Every arm but `g8` and door 1 has the bat's speed by place (601) in it. Measured unless it says *guess*.
+
+### 1. `per`: two different things
+- **MLB's .62 is inches from the hitter's body:** Savant's intercept on both axes, laid along the bat's line; .62 farther out for an inch more in front (.75 inside one hitter), 9.5 nearer a foot inside, .6 nearer a foot up.
+- **The price needs inches from the bat's best spot, and that isn't a fixed distance from the body.** Balls 20 to 24 in from the body keep .90 on a pitch .4 to 0 ft outside the middle, and .64 on one .9 ft inside or more.
+- **So I asked the speed kept itself, ball by ball** (`bowl.py`), where on the bat the ball was. It can only answer in ratios: stretch the place and the price's curve takes it up.
+
+| | A foot inside is worth | A foot up is worth |
+|---|---|---|
+| **MLB, ball by ball** | **25 inches in front** | **6.0** |
+| Fit on both rulers, `per` free (.37) | 25.0 | 5.9 |
+| Fit on both rulers, `per` held .62 | 24.9 | 5.9 |
+| Door 1 (601) | 61 | 19 |
+| `g8` | 28 | 1.7 |
+
+- **`per` held at .62 fits as well as free (28.9 against 28.4 left; door 1 36.8, `g8` 62.6).** `foot` 15.6, `up` 3.7, `sd` 8.1 is that scale. *In 601 I called those numbers not believable. That was my error: they aren't MLB's inches from the body and don't have to be.*
+- Where its leftover sits: high and off the inner edge (kept +.05 to +.06, squared up +5 to +9), far out front (+.05, and +.11 at the 75th), low and away squared up 10 too seldom.
+
+### 2. The second ruler: speed kept by where the ball is met
+**Control first.** Ours against ours, other luck: within .006 to 43 in out front, .013 to .019 past it. Kept cut by 5 % past 43 in reads as 5 %. With 2 in of error put on the place met, it reads half that. *What error Savant's intercept has I don't know: nothing in the files says it.*
+
+Middle; 75th, ours less MLB (bench, odd games), inches out front
+
+| | 8 to 18 | 23 to 28 | 33 to 38 | 38 to 43 | 43 to 48 | 48 up |
+|---|---|---|---|---|---|---|
+| MLB, middle | .88 | .86 | .87 | .83 | .75 | .67 |
+| `g8` | .00; -.01 | +.02; +.01 | +.01; +.01 | +.03; +.02 | +.08; +.07 | +.05; +.14 |
+| Door 1 with the bat by place | -.01; -.01 | .00; .00 | -.01; .00 | +.02; +.01 | **+.09; +.07** | **+.09; +.15** |
+| `per` .62 | -.02; -.02 | .00; .00 | -.01; .00 | +.01; +.01 | +.06; +.05 | +.05; +.11 |
+| **`mD`** | -.01; -.01 | .00; .00 | .00; .00 | +.02; +.01 | **+.01; +.02** | **-.01; -.01** |
+
+- **What was missing far out is the bat's direction.** In MLB a well-centered ball keeps .91 with the bat pointing 5 to 15 degrees to the pull side, .73 at 25 to 35. Ours kept .92 and .91. One word: past 15 degrees the ball is met 2.3 inches farther along the bat for each degree.
+- 🚩 In played seasons `mD` goes a little too far: -.035 and -.043 in the middle past 43 in (about 5 of 100 balls). *Why the seasons differ from the bench there I don't know.*
+
+### 3. The kinds
+- **Your guess, that the place still reads the old depth: right in the code, not the cause.** `spot` reads `front`, where m9's direction and climb read `meets`. Reading `meets` changes squared up by kind by under .6. It costs nothing, so `mC` and `mD` have it.
+- At the same side, height and place met, `mD` less MLB, odd games: FF -.8, SI -.5, **FC +5.6**, SL +1.9, ST -.1, **CU -4.7**, CH -1.2, FS -1.3. Depth doesn't explain them.
+- By hand (`mC`): cutters to the pitcher's own hand +7.7, to the other +4.0; curves -3.7 and -5.5. Cutters met near center +7.0 and -.5. *Guess: a cutter's late break isn't in our place along the bat for a hitter of the pitcher's hand. MLB's place from the body shows only .2 to .4 in of it.*
+- **No one price does all kinds:** four-seamers come right (-1.4 in seasons), sliders +2.2, sweepers +.1, change-ups -.1.
+
+### 4. Fouls off the inner edge: another cause
+MLB 65.1; `g8` 59.0; every form 58.1 to 58.7. The place along the bat hardly moves them. The most is missing low (MLB 81, ours 67) and on four-seamers to splitters alike but for sinkers. *Not found.*
+
+### 5. The gate, each year alone (seasons 104 to 107; error)
+| | Pool | 2024 | 2025 | 2026 | Squared up FF, FC, SL, CU |
+|---|---|---|---|---|---|
+| `g8` | 2.97 (.06) | 4.19 | 2.23 | 3.55 | +1.8 +9.2 +5.9 -2.8 |
+| Door 1 | 1.94 (.12) | 1.35 | 3.06 | 1.65 | -3.8 +5.5 +3.9 -3.9 |
+| Door 2 | 1.48 (.07) | 1.54 | 2.38 | 1.84 | -3.7 +5.8 +3.6 -3.3 |
+| `mC`: `per` .62, meets, direction, off center | 2.15 (.06) | 2.37 | 2.45 | 2.53 | -1.5 +6.1 +2.0 -7.1 |
+| **`mD`: `mC` and the swing's price** | **1.83 (.04)** | 2.23 (.15) | 2.18 | 1.89 (.08) | -1.4 **+6.0** +2.2 **-6.8** |
+
+- `mD` by thirds: outer +.7, middle +.4, inner +.6, off the inner edge +4.1, outer edge -1.8. Pair gates failed 11 of 60, as `g8`. **One is new: sinkers, right against right, middle -1.06 (.19).** 2026: one new (cutters' 90th).
+- Misses by kind, launch under 10 (43.2, MLB 43.2) and fouls in all (51.2): no worse than `g8`, within .3.
+- *Checks:* homers 1.14, runs 4.15 (.04) a team-game. Under the aim.
+- 🚩 **Hitters' true spread in exit speed 1.82 (`g8` 1.96, MLB 2.32).** Worse with every form.
+- 🚩 **Doors 1 and 2 pass the gate better while failing both the ratios and the second ruler. So their 1.94 and 1.48 were partly two wrongs canceling.**
+
+### 6. What is missing, plainly
+1. **Which swings keep their speed.** I put both of MLB's own spreads into ours (the share kept, and the most each swing could give) and kept only our pairing of the two: the fit was still 2.2 to 2.8. MLB's slow swings keep more of their best (90th: .99 at 50 to 60 mph, ours .97), fast ones alike (.92; .92). Slow pitches (76 to 80 mph) keep .85, ours .83. The game's own words for this (`hard`, `barrelCost`, `barrelSlip`, `plateShare`) mend about half: `mC` to `mD`.
+2. **Cutters and curves**, at the same place met.
+3. **Hitters.** In MLB a hitter's own fast bat keeps less (.88 to .83 from slowest to fastest; ours .86 to .85). *More of that price alone narrows hitters further, when they are already too alike: hitters must also differ in how much they keep. Guess.*
+
+### 7. For an outside question, if you want one
+**We assume today:** no loss from `hand.from` (36 to 38 in from the body) to the bat's end; short of it, size x (inches / 10)^power; toward the end up to 35 to 38 % by a smooth step at 47 to 54 in. All fitted to MLB's averages (516, 601, here), **none from physics.** Exit speed's most is 1.23 x bat + .2116 x pitch (Savant's).
+**Ask:** (a) exit speed lost by inches from the sweet spot, toward the hands and toward the tip, for wood at 70 mph; MLB's own balls say about the square of the inches toward the hands and about straight toward the tip. (b) Does the loss depend on the bat's speed and the pitch's? (c) What does a bat pointing 25 degrees or more to the pull side do to a centered ball? (d) What is the error of Savant's intercept?
+
+### 8. Told and got
+| Told | Got |
+|---|---|
+| Two different things | Right. **But not why door 1 said .15:** I told that the best place moves with the depth. It moves with side and height, and .15 was a wrong ratio |
+| Past 40 in within .03 | Right on the bench, by the direction, not by what I told; -.04 in seasons |
+| Cutters +3 to +5; four-seamers -2; reach not the cause | Cutters +4.2 bench, **+6.0 seasons**; -1.4; right |
+| Fouls inside: another cause, under 2 | Right (.3 to .9) |
+| Under 1.8: pool, 2024, 2026; 2025 over | **Wrong on all three** (1.83, 2.23, 1.89); right |
+| Homers 1.13 to 1.22, runs 4.15 to 4.30 | Right, at the low edge of both |
+
+**Where I stop:** no sheet, by the brief's rule. **What I'd choose next (Claude's default, for a ruling):** part 6's first point and the hitters together, as one paper: which swings, pitches and hitters keep their speed. Then this form is refitted with it. Cutters after.
+
+**Defaults (Claude's):** the two rulers weigh alike; the direction's word starts at 15 degrees (not fitted); `mD`'s third ruler is speed kept by bat and by pitch speed; the place read from `meets`.
+
+**Not sure of:** door 1's lead on 2024 alone may be more than luck canceling; the ball-by-ball ratios move to 32 and 6.5 once direction and off-center words are fitted beside them, so read "25 and 6" as within a quarter.
+
+**One slip, caught:** my scratch lever was first named `turn`, a word the game already has. The lever-off proof failed (`8bdd4946`), I renamed it and threw those fits away.
+
+**Checks:** scratch patch (`place.patch`) lever off `7aa3cff8`; `g8` `eb4c1a9b`; `mC` `717fb56f`, `mD` `5b39e196`, no problems. Seeds 573 up unplayed.
