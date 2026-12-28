@@ -1,0 +1,53 @@
+third to home on a caught fly: 3685 of 4720 joined
+ all outs
+  150 to 220 ft | third only:   12 plays,  25 tried (12),  0.0 out of 100 tries (0) | first too:   28 plays,  25 tried (8), 14.3 out of 100 tries (1) | second too:   51 plays,   2 tried (2), 100.0 out of 100 tries (1)
+  220 to 250 ft | third only:   51 plays,  43 tried (7), 40.9 out of 100 tries (9) | first too:   67 plays,  37 tried (6), 20.0 out of 100 tries (5) | second too:  131 plays,  30 tried (4), 20.5 out of 100 tries (8)
+  250 to 280 ft | third only:  135 plays,  83 tried (3),  8.0 out of 100 tries (9) | first too:  153 plays,  78 tried (3),  8.3 out of 100 tries (10) | second too:  295 plays,  78 tried (2), 11.8 out of 100 tries (27)
+  280 to 310 ft | third only:  197 plays, 100 tried (0),  0.5 out of 100 tries (1) | first too:  261 plays,  97 tried (1),  1.6 out of 100 tries (4) | second too:  456 plays,  98 tried (1),  0.9 out of 100 tries (4)
+  310 to 420 ft | third only:  328 plays, 100 tried (0),  0.0 out of 100 tries (0) | first too:  573 plays, 100 tried (0),  0.0 out of 100 tries (0) | second too:  939 plays, 100 tried (0),  0.0 out of 100 tries (0)
+ 0 out
+  150 to 220 ft | third only:    3 plays,   0 tried (0),  0.0 out of 100 tries (0) | others on:   30 plays,  10 tried (5),  0.0 out of 100 tries (0)
+  220 to 250 ft | third only:   10 plays,  30 tried (14), 33.3 out of 100 tries (1) | others on:   60 plays,  23 tried (5), 14.3 out of 100 tries (2)
+  250 to 280 ft | third only:   28 plays,  75 tried (8), 14.3 out of 100 tries (3) | others on:  152 plays,  72 tried (4),  7.3 out of 100 tries (8)
+  280 to 310 ft | third only:   38 plays, 100 tried (0),  0.0 out of 100 tries (0) | others on:  222 plays,  97 tried (1),  0.9 out of 100 tries (2)
+  310 to 420 ft | third only:   65 plays, 100 tried (0),  0.0 out of 100 tries (0) | others on:  485 plays, 100 tried (0),  0.0 out of 100 tries (0)
+ 1 out
+  150 to 220 ft | third only:    9 plays,  33 tried (16),  0.0 out of 100 tries (0) | others on:   49 plays,  10 tried (4), 40.0 out of 100 tries (2)
+  220 to 250 ft | third only:   41 plays,  46 tried (8), 42.1 out of 100 tries (8) | others on:  138 plays,  36 tried (4), 22.0 out of 100 tries (11)
+  250 to 280 ft | third only:  107 plays,  85 tried (3),  6.6 out of 100 tries (6) | others on:  296 plays,  81 tried (2), 12.1 out of 100 tries (29)
+  280 to 310 ft | third only:  159 plays, 100 tried (0),  0.6 out of 100 tries (1) | others on:  494 plays,  98 tried (1),  1.2 out of 100 tries (6)
+  310 to 420 ft | third only:  263 plays, 100 tried (0),  0.0 out of 100 tries (0) | others on: 1027 plays, 100 tried (0),  0.0 out of 100 tries (0)
+ left
+  150 to 220 ft | third only:    3 plays,  67 tried (27),  0.0 out of 100 tries (0) | others on:   27 plays,   7 tried (5), 50.0 out of 100 tries (1)
+  220 to 250 ft | third only:   17 plays,  47 tried (12), 37.5 out of 100 tries (3) | others on:   70 plays,  29 tried (5), 20.0 out of 100 tries (4)
+  250 to 280 ft | third only:   52 plays,  87 tried (5),  4.4 out of 100 tries (2) | others on:  151 plays,  82 tried (3),  8.1 out of 100 tries (10)
+  280 to 310 ft | third only:   69 plays, 100 tried (0),  1.4 out of 100 tries (1) | others on:  248 plays,  99 tried (1),  0.8 out of 100 tries (2)
+  310 to 420 ft | third only:   73 plays, 100 tried (0),  0.0 out of 100 tries (0) | others on:  345 plays, 100 tried (0),  0.0 out of 100 tries (0)
+ center
+  150 to 220 ft | third only:    4 plays,   0 tried (0),  0.0 out of 100 tries (0) | others on:   19 plays,   5 tried (5),  0.0 out of 100 tries (0)
+  220 to 250 ft | third only:   13 plays,   8 tried (7),  0.0 out of 100 tries (0) | others on:   44 plays,  23 tried (6), 30.0 out of 100 tries (3)
+  250 to 280 ft | third only:   35 plays,  77 tried (7),  7.4 out of 100 tries (2) | others on:  107 plays,  58 tried (5), 17.7 out of 100 tries (11)
+  280 to 310 ft | third only:   63 plays, 100 tried (0),  0.0 out of 100 tries (0) | others on:  235 plays,  96 tried (1),  0.4 out of 100 tries (1)
+  310 to 420 ft | third only:  166 plays, 100 tried (0),  0.0 out of 100 tries (0) | others on:  788 plays, 100 tried (0),  0.0 out of 100 tries (0)
+ right
+  150 to 220 ft | third only:    5 plays,  20 tried (18),  0.0 out of 100 tries (0) | others on:   33 plays,  15 tried (6), 20.0 out of 100 tries (1)
+  220 to 250 ft | third only:   21 plays,  62 tried (11), 46.2 out of 100 tries (6) | others on:   84 plays,  40 tried (5), 17.6 out of 100 tries (6)
+  250 to 280 ft | third only:   48 plays,  83 tried (5), 12.5 out of 100 tries (5) | others on:  190 plays,  86 tried (3),  9.8 out of 100 tries (16)
+  280 to 310 ft | third only:   65 plays, 100 tried (0),  0.0 out of 100 tries (0) | others on:  234 plays,  98 tried (1),  2.2 out of 100 tries (5)
+  310 to 420 ft | third only:   89 plays, 100 tried (0),  0.0 out of 100 tries (0) | others on:  379 plays, 100 tried (0),  0.0 out of 100 tries (0)
+second to home on a single: 11304 of 12500 joined
+ 0 out
+    0 to 150 ft | second only:  437 plays,  59 tried (2),  1.9 out of 100 tries (5) | first too:  459 plays,  69 tried (2),  1.3 out of 100 tries (4) | third too, not first:  105 plays,  50 tried (5),  1.9 out of 100 tries (1)
+  150 to 200 ft | second only:  211 plays,  43 tried (3),  1.1 out of 100 tries (1) | first too:  189 plays,  43 tried (4),  1.2 out of 100 tries (1) | third too, not first:   49 plays,  47 tried (7),  4.3 out of 100 tries (1)
+  200 to 250 ft | second only:  320 plays,  34 tried (3),  6.4 out of 100 tries (7) | first too:  293 plays,  42 tried (3),  2.4 out of 100 tries (3) | third too, not first:   52 plays,  40 tried (7),  0.0 out of 100 tries (0)
+  250 to 400 ft | second only:  153 plays,  42 tried (4),  3.1 out of 100 tries (2) | first too:  179 plays,  42 tried (4),  2.7 out of 100 tries (2) | third too, not first:   18 plays,  39 tried (11),  0.0 out of 100 tries (0)
+ 1 out
+    0 to 150 ft | second only:  624 plays,  68 tried (2),  1.7 out of 100 tries (7) | first too:  858 plays,  78 tried (1),  2.7 out of 100 tries (18) | third too, not first:  295 plays,  66 tried (3),  2.1 out of 100 tries (4)
+  150 to 200 ft | second only:  285 plays,  60 tried (3),  5.3 out of 100 tries (9) | first too:  361 plays,  49 tried (3),  5.1 out of 100 tries (9) | third too, not first:   94 plays,  55 tried (5),  7.7 out of 100 tries (4)
+  200 to 250 ft | second only:  424 plays,  55 tried (2),  3.0 out of 100 tries (7) | first too:  541 plays,  55 tried (2),  3.3 out of 100 tries (10) | third too, not first:  134 plays,  49 tried (4), 12.3 out of 100 tries (8)
+  250 to 400 ft | second only:  209 plays,  55 tried (3),  3.5 out of 100 tries (4) | first too:  271 plays,  52 tried (3),  2.9 out of 100 tries (4) | third too, not first:   61 plays,  54 tried (6),  3.0 out of 100 tries (1)
+ 2 out
+    0 to 150 ft | second only:  730 plays,  95 tried (1),  2.7 out of 100 tries (19) | first too:  847 plays,  94 tried (1),  2.6 out of 100 tries (21) | third too, not first:  173 plays,  94 tried (2),  2.5 out of 100 tries (4)
+  150 to 200 ft | second only:  368 plays,  96 tried (1),  4.5 out of 100 tries (16) | first too:  397 plays,  92 tried (1),  1.9 out of 100 tries (7) | third too, not first:   91 plays,  91 tried (3),  0.0 out of 100 tries (0)
+  200 to 250 ft | second only:  565 plays,  91 tried (1),  4.7 out of 100 tries (24) | first too:  676 plays,  92 tried (1),  3.7 out of 100 tries (23) | third too, not first:  165 plays,  91 tried (2),  5.3 out of 100 tries (8)
+  250 to 400 ft | second only:  266 plays,  98 tried (1),  0.0 out of 100 tries (0) | first too:  315 plays,  93 tried (1),  1.0 out of 100 tries (3) | third too, not first:   78 plays,  92 tried (3),  1.4 out of 100 tries (1)

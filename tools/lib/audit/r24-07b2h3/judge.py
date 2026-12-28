@@ -1,0 +1,20 @@
+# 7b2h3 (563): the brief's gates for each arm on MLB's low balls through our field (low.sh), ours less MLB; * outside its gate. launch: balls an infielder has (the brief's gate); launch_all: every ball, beside it; met: farther from MLB than g2.   python3 -W ignore judge.py ARM .. [YEARS=2026]
+import sys,os; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H+'/../r24-07b2h-ground']; from met import *; import multiprocessing as mp
+A_=sav(Y); RA={(p,e[0]):reach(A_,p,e) for p in (5,6,4,3) for e in MPH}; mm=q[q.y.isin(Y)].copy(); E=((60,70),(70,80),(80,90),(90,100),(100,130)); W=((40,60),)+E
+b=lambda d,e:d[(d.ev>=e[0])&(d.ev<e[1])]; dpb=lambda d,e:(lambda x:100*x.dp.mean())(b(d[(d.b.astype(int)%2==1)&(d.outs<2)],e)); L4=((-25.5,-19.5),(-10.5,-9.5),(-3.5,-2.5),(-.5,.5)); LB=((-91,-30),(-30,-15),(-15,-5),(-5,5),(5,10))
+s=lambda v,g=None,k='%+.1f':' '.join((k%x)+('*' if g is not None and abs(x)>g else '') for x in v)
+def meas(d): i=d[d.inf]; h=lambda x:100*(x.hit>0).mean(); la=lambda D:[h(D[(D.la>=a)&(D.la<c)]) for a,c in L4]; return dict(thr=[100*b(d,e).thru.mean() for e in E],tot=1000*d.thru.mean(),R=1000*S(d,True).thru.mean(),L=1000*S(d,False).thru.mean(),steep=100*cell(d,(90,130,-30,-15)).inf.mean(),steepx=[100*cell(d,c).inf.mean() for c in ((90,100,-30,-15),(100,130,-30,-15),(90,130,-15,-5),(90,130,-5,5))],met=[cell(i,c).d.median() for c in CE[:7]],hi=[h(b(i,e)) for e in W],la=la(d),lai=la(i),dp=[dpb(d,e) for e in W],dpa=dpb(d,(0,200)),who=[[100*(b(d,e).pos==p).mean() for p in (3,4,5,6)] for e in E],P=1000*(d.pos==1).mean(),H=100*(d.hit>0).mean(),ih=1000*((d.hit>0)&~d.thru).mean(),chop=[h(i[(i.la<-30)&(i.ev>=a)&(i.ev<a+(20 if a==40 else 10))]) for a in (40,60,70,80)],ml=[1000*((d.hit>0)&~d.thru&(d.la>=a)&(d.la<c)).sum()/len(d) for a,c in LB])
+def rch(d): O=asked(d); r=[]; return [sum(int(((c-a)[(k>=50)&(j>=50)].abs()>8).sum()) for a,k,c,j in ((*RA[(p,e[0])],*reach(O,p,e)) for p in P for e in MPH)) for P in ((5,6,4),(3,))]
+def run(n):
+    d=ours(n)
+    return n,meas(d),rch(d)
+if __name__=='__main__':
+    M=meas(mm); D=lambda o,k:np.array(o[k])-np.array(M[k]); print(Y,'MLB: through of 100 at 60 70 80 90 100 up %s; of 1,000 %.1f (R %.1f L %.1f) | steep %.1f; 90-100, 100 up steep, -15 to -5, -5 to 5: %s | met %s | hits an infielder has %s | hits of all balls at -25 -10 -3 0: %s; an infielder\'s %s | double plays %s; all %.1f | P %.1f | hits %.1f, infield %.1f | hits on chops 40 60 70 80 %s'%(s(M['thr'],k='%.1f'),M['tot'],M['R'],M['L'],M['steep'],s(M['steepx'],k='%.1f'),s(M['met'],k='%.0f'),s(M['hi'],k='%.1f'),s(M['la'],k='%.1f'),s(M['lai'],k='%.1f'),s(M['dp'],k='%.1f'),M['dpa'],M['P'],M['H'],M['ih'],s(M['chop'],k='%.1f')))
+    with mp.Pool(4) as p: R=p.map(run,N,chunksize=1)
+    REF=[D(o,'met').mean() for n,o,r in R if n.split('-')[0]=='g3'][0]   # g2's place met in the soft cells: g3's infield is g2's to the digit; give g3 (or g3-3, same draws) among the arms
+    for n,o,r in R:
+        w=D(o,'who'); F=dict(through=abs(o['tot']-M['tot'])>16,thr_by=(abs(D(o,'thr'))>3).any(),steep=abs(o['steep']-M['steep'])>5,launch=(abs(D(o,'lai'))>3).any(),launch_all=(abs(D(o,'la'))>3).any(),met=D(o,'met').mean()<REF-.05,reach=r[0]>6,dp=(abs(D(o,'dp'))>5).any(),who=abs(w).max()>5,hits=(abs(D(o,'hi'))[1:]>2).any(),pitcher=abs(o['P']-M['P'])>12)
+        print('== %-6s fails: %s'%(n,', '.join(k for k,v in F.items() if v) or 'none'))
+        print('   through %s | of 1,000 %+.1f (R %+.1f L %+.1f) | steep %+.1f; %s | met %s, mean %+.1f'%(s(D(o,'thr'),3),o['tot']-M['tot'],o['R']-M['R'],o['L']-M['L'],o['steep']-M['steep'],s(D(o,'steepx')),s(D(o,'met'),k='%+.0f'),D(o,'met').mean()))
+        print('   hits an infielder has, 40 60 70 80 90 100 up %s | by launch, all balls %s; an infielder\'s %s | double plays %s; all %+.1f | who, worst %+.1f | P %+.1f | reach %d of 66, first %d of 22'%(s(D(o,'hi')),s(D(o,'la'),3),s(D(o,'lai'),3),s(D(o,'dp'),5),o['dpa']-M['dpa'],w.flat[abs(w).argmax()],o['P']-M['P'],*r))
+        print('   hits of 100 low balls %+.1f, infield hits of 1,000 %+.1f; by launch -91 -30 -15 -5 5 %s | hits on chops %s'%(o['H']-M['H'],o['ih']-M['ih'],s(D(o,'ml')),s(D(o,'chop'))))

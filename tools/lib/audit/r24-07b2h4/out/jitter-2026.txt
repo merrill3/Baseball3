@@ -1,0 +1,4 @@
+(2026,)
+g3-3    mean 4.9; by jitter 5 5 8 5 6 2 4 5 5 4; passes 9 of 10
+g4-3    mean 10.0; by jitter 11 14 10 13 9 8 11 9 8 7; passes 0 of 10
+s10k-3  mean 9.1; by jitter 12 10 10 10 10 6 8 11 10 4; passes 2 of 10

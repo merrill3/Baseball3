@@ -95,9 +95,14 @@
   const BALL_R = 0.121; // feet: a ball's radius
   // One hop with the spin kept (BALL.ground): [speed forward, speed up, rim speed] after it. vh: the speed into the ground; rim: the topspin's
   // speed at the ball's rim. If friction can stop the slip the ball grips, and a solid ball's grip takes 2/7 of the slip; else it slides.
-  function hop(B, vr, vh, rim) {
-    const up = 1 + B.bounceUp, slip = vr - rim, d = Math.sign(slip) * Math.min(2 / 7 * Math.abs(slip), B.bounceFric * up * vh);
-    return [vr - d - Math.sign(vr) * Math.min(B.ground.loss * up * vh, Math.abs(vr) / 2), vh * B.bounceUp, rim + 2.5 * d];
+  // far: feet from home. BALL.ground's words by, circle and rim (563; each left out: off) are told in tune.js.
+  function hop(B, vr, vh, rim, far) {
+    const Q = B.ground, up = 1 + B.bounceUp, slip = vr - rim, d = Math.sign(slip) * Math.min(2 / 7 * Math.abs(slip), B.bounceFric * up * vh);
+    let loss = Q.loss;
+    if (Q.by) loss *= (vr / Q.by) * (vr / Q.by);
+    if (Q.circle && far < Q.circle[0]) loss += Q.circle[1];
+    const on = vr - d - Math.sign(vr) * Math.min(loss * up * vh, Math.abs(vr) / 2), spun = rim + 2.5 * d;
+    return [on, vh * B.bounceUp, Q.rim && on >= 0 && spun > on ? on : spun];
   }
   function flight(c, park) {
     const B = T().BALL, V = B.bend, dt = B.dt, every = B.sample;
@@ -172,7 +177,7 @@
         // With BALL.ground.first on, that bounce goes by the ground's rule like every other (559, 560).
         const grass = first && c.la >= 10 && r >= B.grassFrom && !(Q && Q.first), floor = grass ? B.grassOn : B.bounceOn;
         const kept = Math.max(floor, 1 - (grass ? B.grassFric : B.bounceFric) * (1 + B.bounceUp) * Math.abs(vh) / Math.max(1, Math.abs(vr)));
-        if (Q && !grass) { const o = hop(B, vr, Math.abs(vh), wall ? 0 : rim); vr = o[0]; vh = o[1]; rim = o[2]; }
+        if (Q && !grass) { const o = hop(B, vr, Math.abs(vh), wall ? 0 : rim, r); vr = o[0]; vh = o[1]; rim = o[2]; }
         else { if (Q) rim += 2.5 * vr * (1 - kept); vh = -vh * B.bounceUp; vr *= kept; } // on the grass its own rule takes the speed, and that friction turns the ball
         if (vh < B.rolling) break; // it rolls from here
       }
@@ -1403,6 +1408,7 @@
     goers: goers,
     tagupOdds: tagupOdds,
     flight: flight,
+    hop: hop,
     runTime: runTime,
     boxTime: boxTime,
     mishitOf: mishitOf,

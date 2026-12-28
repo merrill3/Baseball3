@@ -1,0 +1,9 @@
+// 7b2h3 (563): the runners' race on our own field: MLB's chops an infielder had (bases empty) through our game, with our batters' true seconds to first, who has it, when, and how long our own hands take.   node race.js COPY ARM IN.f32 OUT.f32 PART PARTS   (COPY: copy.sh's, with the hook clk.sh puts in)
+//   OUT rows of 9: row, our fielder, batter (0 up), his plain seconds to first, hit, feet from home, seconds the ball took, hands (catch to release), feet of the throw
+const fs=require('fs'),path=require('path'),[copy,arm,inn,out,part,parts]=process.argv.slice(2),{loadCore}=require(path.resolve(copy,'tools/lib/load.js')),{gameAt}=require(path.resolve(copy,'tools/replay.js')),B3=loadCore(),J=JSON.parse(fs.readFileSync(path.join(__dirname,'arms',arm+'.json')));
+for(const k in J){const p=k.split('.'),l=p.pop();let o=B3.tune;for(const x of p)o=o[x];o[l]=J[k];}
+const NG=8,G=['R','L'].map(s=>[...Array(NG).keys()].map(k=>gameAt(B3,s,'race-'+s+k))),b=fs.readFileSync(inn),X=new Float32Array(b.buffer,b.byteOffset,b.length/4),n=X.length/7,rows=[],park=B3.teams.list.filter(t=>t.city!=='Montreal'&&!(t.park.elevation>5000)).map(t=>t.park);let seen=null;B3.see63=(tb,T0,P0,fd,h)=>{seen=[tb,T0,P0[0],P0[1],h,fd.pos];};
+for(let i=+part;i<n;i+=+parts)for(let d=0;d<3;d++){const [ev,la,p,aa,L]=X.subarray(7*i,7*i+7),k=(i+d*3)%NG,g=G[L][k];g.teams[g.half].spot=(i*5+d*4)%9;g.park=park[(i+7*d)%28];g.bases=[null,null,null];g.outs=0;const r=g.rng=B3.rng.create('rc'+i+':'+d),s=L?p:-p;seen=null;
+ const q=B3.ball.inPlay(g,{ev,la,sp:p,pull:s,L:!!L,aa,spinZ:r.normal(0,1),airZ:r.normal(0,1),dragZ:r.normal(0,1),cutZ:r.normal(0,1)},null);if(q.foul||!seen||q.code==='E')continue;
+ rows.push([i,['P','C','1B','2B','3B','SS'].indexOf(seen[5])+1,L*1000+k*10+g.teams[g.half].spot,seen[0],q.code==='1B'?1:0,Math.hypot(seen[2],seen[3]),seen[1],seen[4],Math.hypot(seen[2]-63.64,seen[3]-63.64)]);}
+fs.writeFileSync(out,Buffer.from(Float32Array.from(rows.flat()).buffer));

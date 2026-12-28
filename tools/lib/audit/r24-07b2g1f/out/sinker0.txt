@@ -1,0 +1,25 @@
+## (2024, 2025)
+a mph more of the pitcher's own fastball, inches out in front, inside each hand pair (side, height, mph under it held; hitter held; error by pitchers)
+  FF RvR -0.36 (0.03)  RvL -0.37 (0.06)  LvL -0.45 (0.06)  LvR -0.32 (0.03) | his fastball: RHP 94.7 LHP 93.1
+  SI RvR -0.25 (0.08)  RvL -0.16 (0.08)  LvL -0.31 (0.07)  LvR -0.03 (0.16) | his fastball: RHP 94.0 LHP 93.0
+  FC RvR -0.22 (0.07)  RvL -0.23 (0.07)  LvL -0.26 (0.14)  LvR -0.39 (0.06) | his fastball: RHP 93.9 LHP 92.7
+  SL RvR -0.44 (0.04)  RvL -0.43 (0.07)  LvL -0.49 (0.06)  LvR -0.34 (0.06) | his fastball: RHP 94.5 LHP 93.0
+  CU RvR -0.77 (0.06)  RvL -0.50 (0.10)  LvL -0.60 (0.13)  LvR -0.53 (0.06) | his fastball: RHP 94.2 LHP 92.8
+  CH RvR -0.56 (0.08)  RvL -0.23 (0.06)  LvL -0.56 (0.09)  LvR -0.41 (0.07) | his fastball: RHP 94.1 LHP 92.7
+['game_pk', 'game_date', 'at_bat_number', 'pitch_number', 'batter', 'pitcher', 'stand', 'p_throws', 'balls', 'strikes', 'pitch_type', 'release_speed', 'plate_x', 'plate_z', 'description', 'launch_speed', 'launch_angle', 'bat_speed', 'attack_angle', 'attack_direction', 'intercept_ball_minus_batter_pos_y_inches', 'game_year']
+sinkers, what is thrown: mean by cell, and 10 50 90
+  v                  RvR  93.89 (90.8 94.1 97.0) | RvL  93.07 (89.4 92.9 97.1) | LvL  92.74 (88.8 92.6 96.8) | LvR  93.71 (90.5 93.9 97.1)
+  fb                 RvR  94.04 (91.4 94.3 96.8) | RvL  93.15 (89.7 93.0 96.9) | LvL  92.88 (89.2 92.6 96.5) | LvR  93.81 (91.1 93.9 96.9)
+  gap                RvR   0.15 (-1.2 0.1 1.6) | RvL   0.08 (-1.4 0.0 1.6) | LvL   0.14 (-1.3 0.1 1.6) | LvR   0.10 (-1.3 0.1 1.5)
+  ins                RvR   0.32 (-0.3 0.3 1.0) | RvL  -0.18 (-0.8 -0.2 0.5) | LvL   0.35 (-0.3 0.4 1.0) | LvR  -0.20 (-0.8 -0.2 0.4)
+  z                  RvR   2.43 (1.8 2.4 3.1) | RvL   2.43 (1.8 2.4 3.1) | LvL   2.47 (1.8 2.5 3.1) | LvR   2.38 (1.7 2.4 3.1)
+  rise               RvR   7.75 (2.0 8.0 13.3) | RvL   7.93 (2.0 7.9 14.2) | LvL   7.56 (1.2 8.0 13.4) | LvR   6.42 (0.8 6.7 12.2)
+  tow                RvR  14.91 (11.3 15.2 18.2) | RvL -15.16 (-18.7 -15.6 -11.0) | LvL  15.33 (11.6 15.6 18.6) | LvR -14.87 (-18.4 -15.4 -11.2)
+  rs                 RvR   1.93 (1.1 1.9 2.7) | RvL  -2.07 (-3.2 -2.1 -0.9) | LvL   2.19 (1.1 2.1 3.3) | LvR  -1.95 (-2.8 -1.9 -1.1)
+  hin                RvR  -0.27 (-1.4 -0.2 0.8) | RvL   0.55 (-0.8 0.5 1.9) | LvL  -0.48 (-1.8 -0.5 0.8) | LvR   0.43 (-0.7 0.3 1.6)
+  vaa                RvR  -5.78 (-6.7 -5.8 -4.8) | RvL  -5.93 (-7.0 -6.0 -4.8) | LvL  -5.85 (-6.9 -5.8 -4.8) | LvR  -5.88 (-6.9 -5.9 -4.9)
+  release_pos_z      RvR   5.63 (5.1 5.7 6.2) | RvL   5.73 (5.1 5.8 6.3) | LvL   5.64 (5.0 5.8 6.3) | LvR   5.54 (5.0 5.6 6.2)
+  release_extension  RvR   6.44 (5.9 6.5 7.0) | RvL   6.37 (5.7 6.4 7.0) | LvL   6.34 (5.7 6.4 6.9) | LvR   6.43 (5.9 6.4 6.9)
+  strikes            RvR   0.88 (0.0 1.0 2.0) | RvL   0.89 (0.0 1.0 2.0) | LvL   0.93 (0.0 1.0 2.0) | LvR   0.93 (0.0 1.0 2.0)
+  bat_speed          RvR  71.89 (65.6 72.0 77.8) | RvL  71.60 (65.4 71.7 77.4) | LvL  70.94 (64.5 71.0 77.2) | LvR  71.39 (65.0 71.5 77.3)
+  share              RvR   0.50 (0.4 0.5 0.6) | RvL   0.53 (0.4 0.5 0.7) | LvL   0.53 (0.4 0.5 0.7) | LvR   0.51 (0.4 0.5 0.6)

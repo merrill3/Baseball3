@@ -1,0 +1,4 @@
+7b2g1f, the one point (m5), written before it is scored. Form A (558), m4's measured terms less the share of a hand seen, plus:
+- hand 1.44 mph: the pitcher's fastball is read against his hand's usual (left-handers' 93.08, right-handers' 94.52, 2024-25). Measured on all pitches; no gate looked at.
+- ownp 1: each pitcher's own place, told for each kind only from that pitcher's OTHER kinds, from 2024-25 only. Measured; right by a slope of .8 to 1.2 on 2026 (curves .2).
+Fitted as m4 was (place by hand pair, never the direction), from m4. Whatever it scores is the answer; no second try.
