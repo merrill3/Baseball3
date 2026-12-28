@@ -1,0 +1,8 @@
+   MLB    grounders with a man on first only: 1.397 a team-game | of 100: double play 31.3 | one out at second 19.4 | one out at third 1.6 | only the batter 15.5
+   MLB    grounders with a man on first and second: 0.471 a team-game | of 100: double play 29.4 | one out at second (or home) 20.5 | one out at third 2.8 | only the batter 14.3
+t1     chances to steal second, third, pitches a team-game: 34.43 21.12 | tries 13217 2261 | tries of 1,000 chances: 19.74 (0.17) 5.50 (0.12)
+   t1     grounders with a man on first only: 1.398 a team-game | of 100: double play 28.2 | one out at second 21.9 | one out at third 0.0 | only the batter 17.6
+   t1     grounders with a man on first and second: 0.381 a team-game | of 100: double play 23.6 | one out at second (or home) 19.6 | one out at third 9.9 | only the batter 17.0
+l1     chances to steal second, third, pitches a team-game: 34.51 21.57 | tries 13077 2485 | tries of 1,000 chances: 19.48 (0.17) 5.92 (0.12)
+   l1     grounders with a man on first only: 1.386 a team-game | of 100: double play 28.6 | one out at second 23.6 | one out at third 0.0 | only the batter 15.4
+   l1     grounders with a man on first and second: 0.393 a team-game | of 100: double play 20.0 | one out at second (or home) 18.5 | one out at third 18.0 | only the batter 13.6

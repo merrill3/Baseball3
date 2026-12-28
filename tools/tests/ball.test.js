@@ -363,6 +363,28 @@ module.exports = function (t) {
     assert.ok(base > 0.5 && base < 0.95, 'an average steal of second is usually safe: ' + base.toFixed(3));
   });
 
+  t.test('step 7b2r2 (levers, off): the lead at contact, a full count with two out, a tag on a high fly', () => {
+    const c = { ev: 95, la: 3, sp: 10 }, on = (B3) => { B3.tune.BALL.contactLead = { at: [13.5, 17.2], per: [1, 1], walk: [2.5, 2.3] }; B3.tune.BALL.fullGo = true; B3.tune.CPU.tagup.anyFly = true; };
+    const off = setup({ bases: ['AWY-SS', 'AWY-2B', null] }), lev = setup({ bases: ['AWY-SS', 'AWY-2B', null], tune: on });
+    const lead = (env, id, st) => { env.place(); const q = env.B3.ball.inPlay(env.g, c, st || null).script.runners.find((r) => r.id === id).path[0], b = env.B3.data.FIELD.bases[id === 'AWY-SS' ? 1 : 2]; return Math.hypot(q[1] - b[0], q[2] - b[1]); };
+    near(lead(off, 'AWY-SS'), 18, 0.2, 'off first today'); near(lead(off, 'AWY-2B'), 26, 0.2, 'off second today');
+    near(lead(lev, 'AWY-SS'), 16, 0.2, 'off first, on'); near(lead(lev, 'AWY-2B'), 19.5, 0.2, 'off second, on');
+    // A steal sees neither: the same odds, and a runner off with the pitch is as far along.
+    for (const b of [1, 2]) assert.strictEqual(lev.B3.ball.stealOdds(lev.g, b), off.B3.ball.stealOdds(off.g, b));
+    const both = (env) => [{ from: 0, runner: env.g.bases[0] }, { from: 1, runner: env.g.bases[1] }];
+    const sent = (env, id) => { env.place(); const g = env.g, st = both(env), q = env.B3.ball.inPlay(g, c, st).script.runners.find((r) => r.id === id).path[0]; return q.slice(1).join(); };
+    for (const id of ['AWY-SS', 'AWY-2B']) assert.strictEqual(sent(lev, id), sent(off, id));
+    // Two out and a full count: the forced runners go, nobody else, and only then.
+    const go = (env, bases, outs, balls) => { const g = env.g; g.outs = outs; g.balls = balls; g.strikes = 2; g.steal = null; g.bases = bases.map((id) => (id ? { id: id, resp: 'HOM-SP', earned: true } : null)); return (env.B3.ball.goers(g) || []).map((x) => x.from).join(); };
+    assert.strictEqual(go(lev, ['AWY-SS', 'AWY-2B', null], 2, 3), '0,1');
+    assert.strictEqual(go(lev, ['AWY-SS', null, 'AWY-2B'], 2, 3), '0');
+    assert.strictEqual(go(lev, [null, 'AWY-2B', null], 2, 3), '');
+    assert.strictEqual(go(lev, ['AWY-SS', null, null], 1, 3) + go(lev, ['AWY-SS', null, null], 2, 2) + go(off, ['AWY-SS', null, null], 2, 3), '');
+    // A fly over 50 degrees: he goes if an outfielder has it, never off an infielder, and never with the lever off.
+    const sends = (env, fielder) => { const g = env.g, was = env.B3.ball.tagupOdds; g.bases = [null, null, { id: 'AWY-SS', resp: 'HOM-SP', earned: true }]; g.play = { code: 'PO', fielder: fielder, meta: {} }; env.B3.ball.tagupOdds = () => 1; const r = env.B3.manager.cpu.tagup({ code: 'PO', from: 3, runner: 'AWY-SS', side: g.half, fielder: fielder }, g).go; env.B3.ball.tagupOdds = was; return r; };
+    assert.deepStrictEqual([sends(lev, 'CF'), sends(lev, 'SS'), sends(off, 'CF')], [true, false, false]);
+  });
+
   t.test('Speed: more infield hits and more extra bases', () => {
     const ifh = (speed) => rate(plays(setup({ run: { 'AWY-CF': { speed: speed } } }), grounders()), (x) => x.p.code === '1B' && INFIELD.indexOf(x.p.fielder) >= 0);
     more(ifh(31), ifh(23), 0.01, 'infield hits');

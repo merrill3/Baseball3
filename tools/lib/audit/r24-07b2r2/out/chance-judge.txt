@@ -1,0 +1,2 @@
+t1 off first: asked 672549, goes 30.94 of 1,000, his speed 27.39, two out 39.3 of 100; steals tried 12610 | off second: asked 408609, goes 9.02 of 1,000, his speed 27.45, two out 42.8 of 100; steals tried 2290 | odds read with the new lead on and off 54055, different 0
+l1 off first: asked 668026, goes 30.83 of 1,000, his speed 27.37, two out 39.4 of 100; steals tried 12323 | off second: asked 414959, goes 8.90 of 1,000, his speed 27.43, two out 42.9 of 100; steals tried 2178 | odds read with the new lead on and off 54147, different 0
