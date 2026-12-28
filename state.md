@@ -21496,3 +21496,140 @@ It retires what 547 listed. It refits the eight reaches (.88 to 1.36 of today's)
 **547d, where our pitchers' speed is lost** (paper; the 7b2g1b session, beside the engine build). **A prediction:** starters and relievers are slow alike (the rating's map to mph, not who pitches): 6 in 10. Cutters' and splitters' short fast end comes from a fixed step under the fastball with too little spread of its own: 7 in 10.
 
 **Order now:** **7b2r2** (the engine build) with **547d** (paper) beside it · the turn on the throw home after a catch · **pitch speeds, the mend** · the bat's door tested again on paper, and its third and last try if it opens · the runner's clock and choice, after its outside answer · double plays on balls in the air and soft grounders · 7b2g2, hard contact · `k54` · the ground's roll, after its outside answer · and on as before. **Outside questions in line:** the ground's roll (out) · runners · curves met late · the infield at second base · the outfield's rest.
+
+### 547d. Where our pitchers' speed is lost (paper only): the average fastball was set at 93.5 mph when its own ladder said 94.4, and cutters and splitters have no steps of their own. Four numbers more would mend it; misses and strikeouts then rise about a point (Dec 28, 2026; `claude/r24-07b2g1b`; nothing in `js/`)
+
+**Verdict**
+1. **The fastball is lost in one number: `PIT.velo`.** A rating of 50 throws 93.5 mph. The note beside its table gives MLB's middle as 94.4, and so do the new files (94.35). That is **.90 of the mph missing.** Ratings, roles, pitch share, tiredness and age lose nothing.
+2. **The rest is each kind's step under his own fastball.** Too big for splitters (1.3 mph), curves (.5), sweepers (.4), cutters (.3) and sinkers (.2). 🚩 **Too small for sliders (.7), which hides nearly all of their slow fastball.**
+3. **The short fast end of cutters and splitters is a missing spread.** One pitcher's step differs from another's by 1.8 and 2.3 mph in MLB, by .1 and .2 in ours.
+4. **Survivors don't bend it.** If anything they make the gap look smaller, not larger.
+5. 🚩 **The mend can't go in alone.** On t1's scratch seasons misses rise .8 to 1.5 points and strikeouts .8 to 1.3, from 22.7 (MLB 22.3). Something must be leveled with it.
+6. **Your predictions:** starters and relievers slow alike, from the map: **right.** Cutters' and splitters' short end from a step with too little spread: **right.**
+
+*Your table, remade: the same in every cell but one digit (MLB's curves, 80.30 for 80.31). Ours below is seeds 104 to 107, so four-seamers read 93.43 and not 93.47.*
+
+**1. Where it is lost** (ours less MLB, mph; the parts add up; error in brackets)
+| | Whole | His own fastball, rested | Who throws that kind | Drop in a game | Step under his fastball | Whole, 2026 |
+|---|---|---|---|---|---|---|
+| Four-seam | -1.09 (.11) | -.85 (.10) | -.22 (.05) | -.01 | 0 | -1.35 |
+| Sinker | -.92 (.15) | -.85 | +.18 (.10) | -.01 | **-.24** (.01) | -1.31 |
+| Cutter | -1.24 (.20) | -.85 | -.06 (.13) | -.01 | **-.32** (.12) | -1.37 |
+| Slider | -.29 (.16) | -.85 | -.13 (.10) | -.02 | **+.71** (.12) | -.52 |
+| Sweeper | -.86 (.23) | -.85 | +.43 (.15) | -.02 | **-.42** (.14) | -1.20 |
+| Curve | -1.45 (.27) | -.85 | -.08 (.11) | 0 | **-.52** (.22) | -1.88 |
+| Changeup | -.65 (.22) | -.85 | +.40 (.11) | -.01 | -.20 (.16) | -.90 |
+| Splitter | -2.23 (.44) | -.85 | -.09 (.26) | -.02 | **-1.27** (.29) | -2.32 |
+
+*The .85, split (all measured):*
+- **(a) The map: -.90.** 93.5 against 94.4.
+- **(b) The ratings: +.05.** Ours add .07 over a 50. The one year of age loss is handed back at birth, so aging moves the average by 0.
+- **(c) Who throws: -.01.** Starters are .87 slow (.14), relievers .81 (.13). Starters throw 59.3 % of pitches, MLB's 57.9.
+- **(d) Tiredness: -.01.** The shape is a little off: MLB's first five pitches are .2 slower than the next ten, ours aren't. Starters at 61 to 75 pitches are down .43, ours .30; past 90, .33 and .64. *Across a season:* MLB's April is .19 under a pitcher's own usual and June .10 over; ours is flat.
+- **(e) The step:** in the table.
+- **Left over: who throws which kind.** In MLB a pitcher's four-seam share grows 1.4 points a mph; ours doesn't. Sweepers and changeups belong to softer throwers there (.4 and .5 under), not here. *Why is a guess: a hard fastball is used more.*
+
+**2. The spreads** (mph; 10 25 50 75 90)
+| | MLB | Ours |
+|---|---|---|
+| Starters' average four-seamer, by pitcher | 91.3 92.4 93.8 95.4 96.5 | 90.4 91.8 93.0 94.3 95.7 |
+| ... by pitches | 91.7 92.8 94.1 95.7 96.8 | 90.7 92.0 93.2 94.4 95.9 |
+| Relievers', by pitcher | 91.9 93.3 94.8 96.2 97.5 | 90.9 92.3 93.7 94.9 96.5 |
+| ... by pitches | 92.1 93.6 95.1 96.6 97.9 | 91.1 92.5 93.9 95.0 96.7 |
+| One pitcher's four-seamers around his average | -1.5 -.7 0 +.8 +1.4 | -1.2 -.6 0 +.6 +1.2 |
+
+- **Pitchers are spread as MLB's** (2.1 and 2.3 mph; ours 2.3 and 2.3). The whole ladder is low, not one end.
+- **One pitcher's own pitches are too alike inside a game:** .72 against **.95** (cutters 1.06, sliders 1.13, curves 1.20, changeups 1.01). Day to day is right (.66 and .69). *Part of it is the count:* MLB's four-seamers are .28 slower with no strikes and .43 faster with two. *The radar's own error is in there too; I don't know its size.*
+
+*The step under his own fastball, by pitcher*
+| | MLB | Spread | Ours | Spread | Same pitcher next season, r |
+|---|---|---|---|---|---|
+| Sinker | -.8 -.5 -.4 -.3 -.1 | .39 | -.7 -.7 -.7 -.6 -.6 | .05 | .70 |
+| Cutter | -6.7 -5.5 -4.3 -3.4 -2.4 | 1.82 | -4.8 -4.7 -4.7 -4.6 -4.5 | **.14** | .89 |
+| Slider | -11.2 -9.9 -8.5 -7.3 -6.1 | 1.99 | -9.8 -8.9 -7.9 -6.9 -6.0 | 1.53 | .85 |
+| Sweeper | -14.0 -12.8 -11.5 -10.3 -9.3 | 1.89 | -14.3 -13.2 -11.9 -10.6 -9.6 | 1.79 | .89 |
+| Curve | -17.6 -15.7 -13.7 -12.1 -10.7 | 2.69 | -17.8 -16.0 -14.5 -12.5 -10.6 | 2.78 | .92 |
+| Changeup | -10.7 -9.2 -7.5 -6.3 -5.4 | 2.16 | -10.9 -9.6 -8.1 -6.7 -5.2 | 2.20 | .92 |
+| Splitter | -11.1 -9.5 -8.2 -6.6 -5.3 | 2.26 | -9.6 -9.5 -9.4 -9.2 -9.1 | **.23** | .92 |
+
+- **It's the pitcher, not luck or naming:** the step comes back next season at .85 to .92 (sinkers .70). 2026 alone gives the same steps within .3.
+- **Steps go together in one pitcher:** sliders with sweepers .45, sweepers with curves .56, sliders with curves .37. Ours 0.
+- **By his fastball:** a slider falls .26 farther behind for each mph (ours .11), a curve .02 (ours .19). *Small: about .5 mph at the ends.*
+
+**3. Survivors: no**
+- MLB's files hold everyone who pitched, and so do ours. 276 MLB pitcher seasons have 100 pitches or fewer; they are 1 % of the pitches.
+- Counted by pitcher the gap is .67, by pitches .85. MLB's little-used pitchers are slower, as ours are.
+- Those who didn't pitch the next season were about 1 mph slower (93.3 against 94.3; 93.5 against 94.5). They are *in* the files. Newcomers were as fast as those who stayed.
+- **Age is a different shape:** MLB's youngest throw hardest (95.6 to age 24, 94.3 at 29 and 30, 93.0 past 34). Ours are flat (93.4, 94.0, 93.1). *It moves no average.* One MLB pitcher loses .14 to .25 a year after 30, ours .15. It belongs to player development.
+
+**4. What rides on speed** (t1 with the mend on scratch levers, seeds 104 to 107; change, with the error from seed to seed; read, never tuned)
+| | MLB | t1 | Fastball +.9, hitters' reference left | Fastball +.9, reference moved | Steps only | Pitch spread only | **All, reference moved** | All, reference left |
+|---|---|---|---|---|---|---|---|---|
+| Misses, of 100 swings | 25.3 | 25.2 | +1.43 (.11) | +.91 (.12) | -.03 | -.04 | **+.83** (.16) | +1.47 (.14) |
+| Four-seam | 21.9 | 21.6 | +1.19 | +.79 | -.06 | +.02 | +.92 (.20) | +1.22 |
+| Sinker | 13.7 | 13.7 | +.90 | +.46 | +.32 | 0 | +.88 (.13) | +1.44 |
+| Cutter | 22.9 | 22.1 | +1.22 | +.62 | -.10 | +.07 | +.53 (.11) | +1.48 |
+| Slider | 33.5 | 33.1 | +1.48 | +.91 | +.53 | -.21 | +1.15 (.26) | +1.80 |
+| Sweeper | 31.5 | 33.1 | +1.73 | +1.24 | -.48 | +.16 | +.66 (.33) | +1.52 |
+| Curve | 31.8 | 34.5 | +1.53 | +1.42 | -.19 | -.13 | +.75 (.30) | +1.37 |
+| Changeup | 31.1 | 32.0 | +1.41 | +.33 | -.06 | +.12 | +.91 (.32) | +1.58 |
+| Splitter | 34.4 | 33.4 | +1.58 | +1.08 | **-2.77** | -.90 | **-2.64** (.39) | -1.06 |
+| Strikeouts, % | 22.3 | 22.7 | +1.27 | +.86 | -.11 | -.11 | **+.81** (.19) | +1.29 |
+| Walks, % | 8.5 | 8.3 | +.05 | +.29 | +.15 | +.09 | +.17 (.03) | +.05 |
+| Exit speed, mean | 88.4 | 88.7 | -.06 | -.09 | -.06 | -.07 | -.07 (.01) | -.13 |
+| ... 90th percentile | 104.6 | 104.9 | +.15 | +.13 | +.05 | +.03 | +.20 | +.15 |
+| Homers a team game | 1.14 | 1.18 | +.01 | +.02 | +.01 | +.03 | +.03 (.01) | 0 |
+| Runs a team game | *not in the files* | 4.57 | -.10 | -.03 | +.03 | +.08 | -.02 (.04) | -.12 |
+
+*"Reference" is `PIT.velo`: the hitters' misses and rush are read against it. Misses count foul tips, as ours do.*
+
+**Faults that slow pitches hide**
+- **The bat misses too much:** by .8 to 1.5 points. It looks right today only because the pitches are slow.
+- **Strikeouts are already .4 over**, and would be 1.2 over.
+- **Curves and sweepers are missed too often already** (2.7 and 1.6 over); the mend adds .7 to each.
+- **Splitters look nearly right because they are too slow.** At MLB's step their misses are 3.6 under.
+- **Sliders:** a slow fastball and a short step cancel to -.3.
+- Homers, exit speed and hits on balls in play hide nothing.
+
+**5. The mend I would build**
+| Number | Today | To | Where MLB gives it | 2026 alone |
+|---|---|---|---|---|
+| `PIT.velo` | 93.5 | **94.4** | rested fastball by pitches 94.42; pitchers with 250 batters 94.35 | 94.70 |
+| Share of his fastball: sinker, cutter | .993 .950 | .9956 .9541 | steps -.42, -4.33 | -.44, -4.41 |
+| ... slider, sweeper | .915 .874 | .909 .8788 | -8.59, -11.44 | -8.53, -11.45 |
+| ... curve, splitter | .846 .900 | .853 .9142 | -13.88, -8.10 | -13.75, -8.15 |
+| `MOVE.speedSd`: slider, sweeper, curve | 1.5 1.75 2.8 | 1.92 1.85 2.69 | the steps' spread | 1.94 1.90 2.82 |
+| ... **new:** cutter, splitter, sinker | none | 1.80 2.27 .39 | the same | 1.64 2.54 .40 |
+| `PITCH.speedSd` | .7 for all | **.95 for fastballs, 1.1 for the rest (one more number)** | spread inside a game | .95, 1.0 to 1.2 |
+
+- **Four numbers more than today.** Three need no new code; the split `PITCH.speedSd` does. I played 1.0 for every kind.
+- **Move the reference with the fastball.** `PIT.velo` *is* the average fastball, and MLB's hitters are used to theirs. *A judgment, not a measurement.* It also gives .98 of a strikeout point a mph; MLB's pitchers show .95 (4b20).
+- The movement and arsenal tables are already set at MLB's speeds (94.4 and 94.1), so they need nothing.
+- **Not in it:** sweepers and changeups going to softer throwers, and hard throwers leaning on the four-seamer. They leave four-seamers .2 slow and sweepers and changeups .3 and .2 fast. *Worth a line in the arsenals' step.*
+
+**Gates I would write** (each two errors wide; MLB 2024 to 2026, 2026 read beside). The mend as played, *all, reference left*:
+| Gate | Width | The mend |
+|---|---|---|
+| Rested fastball by pitches: all, starters, relievers | .2 .3 .3 | +.05 +.05 +.07 |
+| A pitcher's average four-seamer, by role, at 10 50 90 | .5 .3 .5; relievers .4 .2 .4 | starters 0 +.2 0; relievers -.1 -.2 -.1 |
+| The step inside one pitcher, each kind, at 10 50 90 | .2 to .8 by kind | 🚩 **two miss:** cutters' 90th +.6 (.4), changeups' middle -.7 (.3) |
+| The same pitcher's own spread inside a game | .1 | +.06 on four-seamers; splitters +.04, curves -.19 *with the one number played* |
+| Starters less relievers | .3 | ours .54, MLB .52 |
+
+- **The table by kind is read, never a gate.** It mixes who throws with how hard, so a wrong step could hide in it, as the slider's does today. The gates sit on his own fastball and his own step.
+- **Before it is built, name what levels the misses.** *My pick: speeds and the bat's reaches in one build.* If speeds go first, misses stand .8 over until the bat's door opens.
+
+**What I'm not sure of**
+- *Changeups:* MLB's steps lean to the slow side; ours are even. The middle is .7 off today too. No cause looked for.
+- *Whether hitters' reference should move all the way.* It's worth .6 of a point of misses.
+- *The target moves:* MLB's fastballs gain about .24 a year, so 94.4 is .3 behind 2026.
+- *Pitch names* are MLB's. A hard slider called a cutter would widen both steps.
+- *No part is left without a cause*, except why hard throwers lean on the four-seamer.
+
+**What I decided** (each Claude's default)
+- *Four seeds, not two* (104 to 107): the seed's luck in runs is as large as the change.
+- *"Rested" is pitches 1 to 15* of a game.
+- *Sinkers count as fastballs*, lifted by the usual .4 inside one pitcher, so sinker-only pitchers aren't dropped.
+
+**Checks.** `gametest.js 1000 7` passed, **checksum `7aa3cff8`**. Nothing in `js/` changed by this session. The mend lives in a tweak file only.
+**How to read it again** (in `tools/lib/audit/r24-07d/`): `play.sh t1 ../r24-07b2f2-turn/arms/t1.json 104 105 106 107`, `frame.py mlb`, `frame.py t1 104 105 106 107`; then `split.py t1`, `spread.py t1` (both take `2026`), `more.py t1`. The mend: `arms.sh`, `judge.py add anchor step sd all alla`, `kinds.py all`. Tables in `out/`.
