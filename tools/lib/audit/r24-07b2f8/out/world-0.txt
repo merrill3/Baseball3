@@ -1,3 +1,4 @@
+# FAILED CONTROL (row X, hits true): kept for a mend, not evidence. state.md 631 part 1.
 tossed v0:mA0:stmA0:mA0 v0:mB0:stmB0:mB0
 world A, draws [0]. Through of 1,000 fair balls: 2024 2025 2026 all | less the truth | of 1,000 put foul
   THE TRUTH                                175.6  181.6  177.5  178.3

@@ -26,3 +26,4 @@
 **Seen already, so not a guess any more:** in this unmended world put right reads about 10 over the truth, as written about 18 over at 540's size, everything tracked about 1 over; the mirror (B) reads put right 8 OVER its truth, not under: what I told for B was wrong.
 **Told for the mended run:** control within 1 (7 in 10); as written less put right +6 to +11 (8 in 10; MLB's own is +14 to +17); everything tracked within 3 of the truth (7 in 10).
 **The architect's go** (Dec 28): one try, two draws, mark 1.5, told numbers as above. The control is one reading only, named now: balls had where they were met, balls through where our outfielder picked them up (row `X`, hits "true, as written"), both draws together, world A; B's beside it at the same mark.
+**Got:** the mended control reads -2.9 (draws -2.4, -3.4; world B -3.0): **failed. Part 1 ends; `out/world*.txt` give no sizes.** Report: `state.md` 631.

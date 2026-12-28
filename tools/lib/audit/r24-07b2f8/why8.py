@@ -9,3 +9,10 @@ for s in 'RL':   # by hand: the bat's sign is the field's for one hand and turne
 print('left over, tracked | written: all pairs ; within 40 ; 25 ; 20 ; 15 degrees')
 for s in 'RL':
     for p in (0,5,6,4,3): z=j[(j.stand==s)&((j.pos==p) if p else True)]; print('  %s %-4s'%(s,N.get(p,'all')),' ; '.join('%d: %.2f | %.2f'%(len(q),fit(q,'tp'),fit(q,'wp')) for q in [z[z.g<=x] for x in (999,40,25,20,15)]))
+print('control, by side and fielder: pairs over 25 apart, of 100 (n); of those, the bat\'s correlation with written, tracked; the place 90 of 100 of the others agree within')
+for s in 'RL':
+    for p in (5,6,4,3): z=j[(j.stand==s)&(j.pos==p)]; w=z[z.g>25]; g=z[z.g<=25]; print('  %s %s  %.1f (%d)  %.2f, %.2f  | the rest %.2f, %.2f  %.1f'%(s,N[p],100*len(w)/len(z),len(w),*[d.attack_direction.corr(d[c]) for d in (w,g) for c in ('wp','tp')],g.g.quantile(.9)))
+# made wrong on purpose: 1.6 of 100 of the clean pairs given another pair's tracked place of the same side: does that alone turn the bat round?
+c=j[j.g<=15].copy(); r=np.random.default_rng(1); c['bad']=c.tp
+for s in 'RL': i=np.flatnonzero((c.stand==s).values); k=r.choice(i,int(.016*len(i)),replace=False); c.iloc[k,c.columns.get_loc('bad')]=c.tp.values[r.permutation(k)]
+print('made wrong on purpose (1.6 of 100 of the clean pairs handed each other\'s tracked place): left over, tracked clean | tracked with wrong ones | written: ',' ; '.join('%s %.2f | %.2f | %.2f'%(s,*[fit(c[c.stand==s],x) for x in ('tp','bad','wp')]) for s in 'RL'))

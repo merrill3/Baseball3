@@ -31067,3 +31067,84 @@ Measured unless marked *guess*. Judged on 2024-25's even games and on 2026; no f
 - **Then the outside question on Savant's records** (how the chart marks and the tracked points are made; which balls the infield list leaves out), with 631 in it. It moves up beside the bat's.
 - **Gates:** unchanged. *621a's "must pass both ways" stays until 631 says which way is true; I don't drop a reading to make a point pass.*
 - **Told and got (mine):** none told for 624c. **Mine for 631:** in the made-up world the as-written reading is over by 10 or more of 1,000 (3 in 5); everything tracked reads within 5 of put right (3 in 5); the disagreement at second toward first is whose ball it is (1 in 2).
+
+## 631. Step 7b2f8: which reading of MLB's directions is true (paper). **Everything tracked: outs and hits both where Savant tracked them. 540's word for the hits' written place came from wrong pairs. The made-up world failed its control twice, so no reading's own bias has a price** (Dec 28, 2026; `claude/r24-07b2f7`; nothing in `js/`)
+**Verdict**
+1. 🚩 **Read MLB's low balls "everything tracked".** Outs 95 % sure, hits through 90 %. **This overturns 540a's rule for hits** (read where written).
+2. 🚩 **Part 1 gives nothing.** Every ball re-read on its exact line must give the truth back within 1.5 of 1,000. It read -2.1; after the one mend -2.9 (mirror world -3.0). As ruled, it ends there and I give no size from it. **So whether the marks' error alone makes 14 to 17 is not answered.**
+3. **On MLB's balls the third reading sits by put right:** today's legs let 178 183 181 through (put right 175 180 178, as written 190 197 192, MLB 192 195 194). The 66 cells hardly move, and their controls pass.
+4. **Second toward first is mostly a matter of whom OUR balls through are charged to.** That one choice moves those cells by 5 to 20 outs of 100. My 624c line "the plays run again are level there" was too kind: level over all distances, not at 15 to 20 ft.
+
+**1. The made-up world** (`world8.py`; `out/world-0.txt` unmended, `out/world.txt` mended)
+- World A: today's legs' own plays with the tracked line true, then written MLB's ways. I added a mirror, B, with the written line true, because errors borrowed from MLB's own pairs might hand back MLB's 14 to 17 whichever side is called true.
+- **The control failed.** My guess at the cause: outs were re-read on the line they ran, hits on the line they were aimed along. I stopped and asked; the architect allowed one mend (hits read where our outfielder picked them up; mark unchanged; two draws). It failed by more (-2.4 and -3.4 by draw). **So the cause I named was wrong or not the only one, and I don't know the true one.**
+- The tables are kept for whoever mends it. *They are not evidence for or against any reading, and nothing below leans on them.*
+
+**2. Everything tracked, on MLB** (`hits8.py`, `lev8.py`, `cells8.py`, `kh8.py`). Of 29,337 hits through, 13,546 have one play of Savant's alone on their key, 8,354 are dealt among equals, 7,437 take a like one's place.
+| Through of 1,000: 2024 2025 2026 | Put right | As written | Everything tracked |
+|---|---|---|---|
+| MLB | 192 195 194 | | |
+| Today's legs `v0` | 175 180 178 | 190 197 192 | **178 183 181** |
+| `P0` | 196 201 199 | 214 220 214 | **201 204 203** |
+
+- Cells past 8 of 66 (2024-25; 2026): `v0` 29.0; 26.2 (put right 30.1; 28.8), `P0` 13.8; 12.1 (14.4; 12.1). **Controls pass:** zero .5; 1.2, known difference 15.0 of 18.8; 13.8 of 20.0.
+- 🚩 **Both rulers already took MLB's hits at Savant's estimate.** "Put right" was only ever true of the balls we toss. So 624c's plays run again stand as they are: they are this reading.
+- The plays run again with only the hits moved to their written place: its zero fails (third -1.0 to -2.4, mark .5). Not a reading; no sizes given.
+- A hit is written toward right field of its tracked place by 1.4 degrees on average, sd 6.0 (10 25 50 75 90: -4.8 -1.8 1.3 4.7 8.3); right-handers' 1.9, left-handers' .9.
+
+**3. The hits' referee** (`ref8.py`, `why8.py`)
+- **The bat, whole games held out.** Spread of its direction left over, degrees (pairs alone on their key):
+| Hits through | n | Tracked | Written | Tracked better by (error) |
+|---|---|---|---|---|
+| Right side, right-handers | 2,035 | **4.96** | 5.26 | .30 (.05); by year .35 .30 .26 |
+| ... second baseman to first baseman | 1,512 | **4.79** | 5.05 | .28 (.05) |
+| Right side, left-handers | 4,263 | **5.45** | 5.66 | .21 (.03); by year .23 .23 .17 |
+| ... second base to the second baseman | 1,911 | **4.78** | 4.86 | .08 (.03) |
+| ... second baseman to first baseman | 2,048 | **6.00** | 6.10 | .10 (.04) |
+  Too few to read: right-handers' between the bag and the second baseman (280). By the line: right-handers' 243, too few; left-handers' (304) not decided.
+- 🚩 **Why 540 read the opposite: wrong pairs, with the control.** 1.2 of 100 of 540's hit pairs lie over 25 degrees apart. In those the bat follows the written place (correlation .83 right-handers, -.78 left-handers) and not the tracked one (-.23, .19: the wrong sign). In the rest it follows both (.89 and .90; -.85 and -.86). The written place and the bat come from one record, so a wrong pair spoils only the tracked side.
+| 540's eight rows, tracked; written | All pairs (its table, run again) | Without pairs over 25 apart | Those pairs, of 100 |
+|---|---|---|---|
+| R 3B | 5.93; 5.65 | **5.41**; 5.54 | 1.5 |
+| R SS | 5.81; 5.53 | **5.36**; 5.47 | 1.4 |
+| R 2B | 5.32; 4.95 | **4.83**; 4.90 | 1.3 |
+| R 1B | 5.41; 5.35 | **5.10**; 5.28 | .7 |
+| L 3B | 8.07; 7.74 | **7.71**; 7.78 | 1.8 |
+| L SS | 5.58; 5.00 | **4.70**; 4.75 | 1.8 |
+| L 2B | 5.06; 5.05 | **4.82**; 4.98 | .7 |
+| L 1B | 6.32; 6.36 | **6.25**; 6.32 | .6 |
+  Tracked wins eight of eight, and still does at a cut of 20 or 15 degrees. *Made wrong on purpose:* handing 1.6 of 100 clean pairs each other's tracked place turns the verdict round by itself (right-handers 5.24 to 5.62, written 5.48).
+  *The cut uses the written place to call a pair wrong; that helps the written side, if either.*
+- **The hole in the hits** (90 mph up): hits must be scarcest straight at the man. Degrees from his tracked start to the scarcest place; hits at the man against those beside him:
+| | Tracked | Written | Ours (`P0`), true line |
+|---|---|---|---|
+| Second v R | **+.6 (.2)**; .08 | +3.4 (.6); .21 | +.9; .06 |
+| Second v L | **+.9 (.2)**; .11 | +3.1 (.7); .41 | +.6; .09 |
+| Short v R | -.1 (.1); .11 | -.3 (.2); .25 | -.1; .09 |
+| Short v L | -.4 (.2); .13 | -1.3 (.3); .22 | -.4; .06 |
+  The same in 2024-25 and 2026. Third's can't be read (hits pile up on one side). *Savant picks whom to charge from its own estimate, which may deepen its hole. It can't shift the written one by 3 degrees.*
+- **For outs:** the bat prefers tracked in eight rows of eight with the man's own start held, so it isn't that the point is drawn to the man.
+- **The lines don't decide.** Written puts 18.5 of 1,000 hits through past a line, tracked under 1. But a fair ball may be picked up in foul ground, and Savant's squares may stop at the line. *The bench never tossed hits written past a line (`prep43.py` drops them).*
+
+**4. Second toward first** (`whose8.py`, `cell2b8.py`)
+- **Of 100 balls 90 mph up, 15 to 20 ft toward first from second's usual spot:** second baseman out MLB 53, `v0` 58; first baseman out 3.3, .4; through 39, 35. **Of the balls through, MLB charges 42 of 100 to the second baseman; our rule 58.**
+- **Why:** `lib43.py`'s `charge()` learns its shares only from hits met past 110 ft, and the first baseman meets his nearer. Ours less MLB, outs of 100, the cells at 20 ft (90 to 98; 98 up):
+| | Shares as now | Shares from every hit | To whoever came nearest |
+|---|---|---|---|
+| `v0` 2024-25 | +13 +16 | +16 +22 | +5 +3 |
+| `v0` 2026 | +8 +22 | +12 +28 | -1 +9 |
+| `P0` 2024-25 | +4 +7 | +8 +14 | -6 -5 |
+| `P0` 2026 | +1 +12 | +6 +19 | -11 -1 |
+- **The true rule isn't known:** Savant surely uses where the men stood, ours only the ball's direction. The cells' controls can't see it, for both sides there are charged alike.
+- **What one ruler leaves out:** balls MLB's first baseman takes. The cells give some of them to our second baseman; the plays run again start from the second baseman's own list. Worth 0 to 2 outs only.
+- **The plays run again at 15 to 20 ft toward first, through of 100, ours less MLB (2024-25; 2026):** `v0` -6.2; -8.3, `P0` -1.6; -3.3, `N1` -3.9; -5.6 (errors .9; 1.3). Same sign as the cells, a third to a half the size.
+
+**5. What I would judge on.** Everything tracked, for balls, level and cells. The level is less sure than the reading: what 15 ft squares do to it was part 1's to price. **Today's legs being about 14 too long is the best number there is, not a settled one.**
+- **As written can be dropped as a gate** (621a's "both ways"): your ruling, not mine.
+- **Whose hands to look at next:** anything fitted on hits' written places. `low.py`'s rule feeds `SWING.steer`'s ground map (7b2a2).
+- **An outside question has to ask:** (a) Is `intercept_point` for a hit on the tracked ball's path, or worked out from speed and angle, and how far off? (b) Is there a finer point than 15 ft squares, for outs and starts? (c) How is the fielder charged with a hit chosen? (d) Which balls does the infield list leave out? (e) Who sets `hc_x, hc_y`, and does it mark where a ball was fielded?
+
+**Told and got:** control within 1: **missed twice.** Mirror reads under its truth: not read. Everything tracked within 5 of put right: yes, but *over*, I said under. Cells within 3, controls pass: yes. Bat not decided, under .15: **wrong, .21 to .30 and decided.** Hole at the man within 1.5 tracked, 2 to 4 off written at second: yes. Second toward first is the first baseman's balls: **wrong, it is the charging.** Yours: within 5 of put right, yes; whose ball it is, yes in the end; as written over by 10, not read.
+**What could cancel:** squares' blur on outs against blur on hits (not priced); the two hands' shifts (both to the right, 1.9 and .9, so they don't); charging too many of our balls through to second (hides outs) against first's few balls (adds them).
+**Decisions, all Claude's default:** the 25 degree cut; dealt and like pairs for hits with no partner; 90 mph for the hole; zones by the two readings' mean, so neither picks its balls; the mirror; one named control for the mend.
+**Not verified:** part 1; Savant's own rule for charging; `N1` and `Q0` with everything tracked by level and cells; first base's hole. `node tools/test.js` not run (nothing in `js/` or `tools/tests/` changed). **Seeds played: none.** Scripts and tables: `tools/lib/audit/r24-07b2f8/` (needs 624c part 11's bench; `bench.sh`, then `run.py SCRIPT`).
