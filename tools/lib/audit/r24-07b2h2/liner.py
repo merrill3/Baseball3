@@ -10,4 +10,4 @@ for a,b in ((10,14),(14,20),(20,28.01)):
             d=D[n]; d=d[(d.la>=a)&(d.la<b)&(d.ev>=e[0])&(d.ev<e[1])]; h=d[(d.h>0)&(d.pc<.5)]; o='   %-3s feet %s | s %s | to second of 100, MLB > ours:'%(n,r(np.percentile(h.far0,P5)),r(np.percentile(h.t,P5),'%5.2f'))
             for g,x,y in G:
                 q=d[(d.p.abs()>=x)&(d.p.abs()<y)&(d.b==0)]; o+=' %s %3.0f > %3.0f;'%(g,up(q.drop_duplicates('i')),two(q))
-            print(o+' (%d)'%len(h))
+            q=d[d.b==0]; m=q.drop_duplicates('i'); o+=' | triples of 100: %.1f > %.1f'%(100*m.h[m.h>0].eq(3).mean(),100*np.average(Z.pr(q.m2.values,0,0)*Z.pr(q.m3.values,0,0,.35),weights=1-q.pc.values)); print(o+' (%d)'%len(h))
