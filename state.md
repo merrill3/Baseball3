@@ -26871,3 +26871,43 @@ The middles agree within 1 ft (2026: 2). MLB's third baseman against left-hander
 - **It is worth about half a degree of the 10ths (.4 to .6).** Right v left sliders' miss (+2.5) is mostly the *middle* on balls met deep: with MLB's middle at each place it falls to +.5 (2026 +1.5 to -.1). Left v right curves' (+2.2) is shared by the middle, the scatter and the place.
 - **Right v right curves' extra pull** falls from +1.3 to +.6 (.6) once the ball's rise and break are held (2026 +2.2 to +.9); **changeups' stays** (+1.2, 2026 +2.4). Break and hand go together, so the split is weak.
 - **Not tested:** a point with wider hitters. No m10.
+
+## 586. Step 7b2g1m: the build sheet for the working bat, m9 (paper). **The code is written and gives the bench's m9 swing by swing. In our own seasons it fails about 11 of the 60 pair gates where today's bat fails 30; the bench had said 2 to 5. 🚩 Homers rise from 1.20 to 1.32 a team-game** (Dec 28, 2026; `claude/r24-07b2g1b`; nothing in `js/`)
+
+**The sheet:** `tools/lib/audit/r24-07b2g1m/sheet.md`. Beside it: `m9.patch` (the code, not applied), `arms/m9.json`, the proof (`proof.py`, `gameson.js`), the read (`play.sh`, `read.py`), and `out/`.
+
+**Read first**
+1. **I wrote the code on a scratch copy to test the sheet.** On 200,000 of MLB's pitches, 99.99 of 100 swings end as the bench's do. It caught a wrong sign of mine that would have gone into the sheet. Lever off, the copy prints `7aa3cff8` and passes all 391 tests; lever on, 1,000 games break no rule.
+2. 🚩 **The bench was too kind.** I played four seasons of each on seeds 104 to 107. m9 fails 11 of 60, 8 past luck; r1 fails 30, 29 past luck. Against 2026: 12 and 30. The code is the same as the bench's, so the difference is our pitches against MLB's.
+3. 🚩 **The named misses change places.** Right v left sliders' 10th (+.7), left v right curves' 10th (+1.8) and right v right curves' middle (+.1) all pass. In their place: right v left sliders' middle and 90th (-2.2, -2.4), right v left sinkers (+2.4 +1.9 +2.9), left v right change-ups (+1.6, +2.7).
+4. 🚩 **Homers 1.32 (r1 1.20; 510c's check 1.10 to 1.19), runs +.09.** r1 has too few balls hit 95 up at 20 to 40 degrees (11.4 of 100 fair; MLB 12.1), and that hid homers coming too easily. m9 has 12.4. *The balls are measured; what makes too many of them leave isn't.*
+
+**Told for seeds 567 to 572** (m9; r1 beside it; the whole table is in the sheet)
+
+| | m9 | r1 | MLB, or the gate |
+|---|---|---|---|
+| 60 pair gates failed (past luck) | 11, from 8 to 14 (8) | 30 (29) | 0 |
+| Strikeouts; missed of 100 swings | 22.7; 25.2 | 23.7; 26.2 | 21.8 to 22.9; 25.5 |
+| Missed, change-ups | **34.4** | 32.5 | 31.2 |
+| Exit speed wrong; launch wrong | **3.0; 3.1, both fail** | 2.1; 2.8 | 1.8; 3.0 |
+| Homers; runs | **1.32**; 4.65 | 1.20; 4.56 | 1.10 to 1.19; 4.30 to 4.60 |
+| Hitters' spread in direction | **4.1** | 1.6 | 3.9 |
+
+**Risky in the build:** the signs for left-handers and the draw order (both in the sheet, with tests); hitters are now early on a tired pitcher, which nobody has checked against MLB; `veloSd` 8.6 makes Velocity worth more, for R2.5.
+
+**Claude's defaults**
+- **The left-hander number is .13, not the bench's 1.44.** 564's note already ruled that it is read from our own league. In our seasons it moves the count from 12 to 11.
+- **`pit.usual`, a new number per pitcher:** four-seamer and sinker, by how often he throws each. The bench used his season's average, and the game's `fastball()` is the four-seamer alone.
+- **The patch is given whole,** because a builder working from words could repeat my wrong sign.
+- **Timing is rounded to .01 ms** (today to 1), to stay on the bench.
+- **Seasons played on 104 to 107,** so the told numbers come from our own pitches. Nothing was fitted to them.
+
+**For the architect to rule on before the build**
+- **Whether homers at 1.32 wait for their own step.** *My pick:* build m9 as it is, and find why too many hard flies leave as the next question. Lowering the bat to hide it would bring back the pair that cancels.
+- **Whether 7b2p3 (left-handers' speed) goes first.** *My pick:* yes if it is ready. Our left-handers throw every kind .8 to 2.1 mph harder than MLB's, and six of the 11 failing gates are right-handed hitters against them.
+
+**Checks.** `gametest.js 1000 7`: `7aa3cff8`, all checks passed. `test.js` wasn't rerun here, since nothing in `js/` changed; the scratch copy with the patch passed 391 of 391. Seeds 449 to 452 and 567 to 572 are untouched.
+
+**To test it:** read the sheet, then `git apply --check tools/lib/audit/r24-07b2g1m/m9.patch`.
+**Next:** the architect's ruling, then the builder. **Branch:** `claude/r24-07b2g1b`.
+**Prompt for the next session:** "Read `state.md` 586 and the architect's note on it, then `tools/lib/audit/r24-07b2g1m/sheet.md` whole. Build the working bat from `m9.patch`, behind `TIMING.off`, off by default. Add the sheet's unit tests, show its six proofs, then play the read on seeds 567 to 572 for m9 and r1 and report it beside the told numbers. Change no number, and don't touch seeds 449 to 452."
