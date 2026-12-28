@@ -115,7 +115,7 @@ All are seconds but `turn.from` and `turn.to` (degrees). `clock` holds all it ne
 
 ## How to play and score it
 ```
-for a in g4 a5 b5; do COPY=/root/w/copy75 sh ../r24-07b2r2/play50.sh /root/w/r75 $a arms/$a.json 104 105 106 107; done     (twelve seasons, about 6 minutes on 4 processes)
+for a in g4 a5 b5; do COPY=/root/w/copy75 sh ../r24-07b2r2/play50.sh /root/w/r75 $a arms/$a.json 104 105 106 107; done     (twelve seasons, about 7 minutes on 4 processes)
 python3 -W ignore season75.py /root/w/r75 a5        python3 -W ignore season75.py /root/w/r75 b5        python3 -W ignore sea75.py b5 g4
 ```
 The readers need MLB's plays on the machine (`/root/w9/m.pkl`, `/root/w/bip`, `/root/w/outparks`); without them, your numbers must match `out/season-a5.txt`, `out/season-b5.txt` and `out/second.txt`, which hold everything asked: tries and outs of every running play by outs and field, and a team-game's runs, doubles, triples, double plays and sacrifice flies. **Same seeds, same code: they match exactly, or the build differs.**
