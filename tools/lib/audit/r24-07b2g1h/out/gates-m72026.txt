@@ -1,0 +1,13 @@
+## m7, 3 draws of 100,000 swings of (2026,)
+  misses FC                       -0.81 (moves 0.26 a draw; base -0.24) no worse than the base, by its error | FAILS by 0.57, 2.2 of its errors
+  misses SL                       -1.68 (moves 0.27 a draw; base +0.32) no worse than the base, by its error | FAILS by 1.36, 5.1 of its errors
+  misses ST                       -0.81 (moves 0.22 a draw; base -0.42) no worse than the base, by its error | FAILS by 0.39, 1.8 of its errors
+  direction 50 right cutter       -1.44 (moves 0.26 a draw; base +0.48) within 1 | FAILS by 0.44, 1.7 of its errors
+  direction 50 right slider       -1.43 (moves 0.26 a draw; base -0.63) within 1 | FAILS by 0.43, 1.7 of its errors
+  direction 50 right curve        -2.03 (moves 0.54 a draw; base +0.50) within 1 | FAILS by 1.03, 1.9 of its errors
+  direction 90 right curve        -2.09 (moves 0.66 a draw; base -1.70) within 2 | FAILS by 0.09, 0.1 of its errors
+  direction 50 right change       -1.65 (moves 0.19 a draw; base -4.86) within 1 | FAILS by 0.65, 3.4 of its errors
+  climb span 35                   +1.81 (moves 0.69 a draw; base -0.70) within 1.5 | FAILS by 0.31, 0.4 of its errors
+  low balls wrong left            +8.13 (moves 0.20 a draw; base +7.80) no worse than the base | FAILS by 0.33, 1.7 of its errors
+  above 10 wrong                  +3.08 (moves 0.12 a draw; base +2.77) no worse than the base | FAILS by 0.32, 2.7 of its errors
+  gates failed: 11 of 72; past a line 14.0 (base 13.7)

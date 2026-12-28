@@ -24924,3 +24924,104 @@ Line by line in `r24-07b2r4c/plan.md`: mostly right. Wrong: how often he goes to
 - **Outside question 8, corrected:** `docs/overhaul/r24/gemini/throw-home-2.md`, every number from 570 and 570b's logged runs, with what is ruled out and how. It says what the first answer already gave (no published tag time or count of cut throws; a slide costs .05 s; a one-hop throw about nothing) and what of it fell with the wrong input, and asks for a new split, for anything indirect that bounds the catcher's part and the no-play throws, and for a way to measure it ourselves. *A runner having to stop on third while one going home needn't was in the first question too; no data of mine can size it (.05 to .15 s would come off the gap).*
 - **A merge marker caught by the new search:** `r24-07b2r4c/plan.md` conflicted in this merge; the session's file taken.
 - **Order now:** 7b2f6 (the infield) and **7b2g1h (the bat's last paper pass)** on paper · outside question 8, corrected, with the owner · 7b2r5 built when it is answered and tested · 7b2f5 · the rest as 569.
+
+## 568. Step 7b2g1h: the angles, the last paper pass on the bat's door. The door stays shut. MLB's place by side goes with the ball's sideways angle, and height turns the bat; the height term mends much of the high and low balls, the angle buys nothing at the door. 🚩 The held side number is too steep, in m6 and m7 alike (Dec 28, 2026; `claude/r24-07b2g1b`; paper only, nothing in `js/`)
+
+Tools and outputs: `tools/lib/audit/r24-07b2g1h/`. Told first (`out/expected.txt`) and the point first (`out/point.txt`), each pushed before what it speaks of. m7 is the only point scored. "Luck" is the draws' (547c) unless it says "by people" (pitchers and hitters redrawn).
+
+**Read first**
+- **m7 fails 7 of 63 pair gates, 5 past luck** (m6: 6, 3). 2026: 14, 5 past luck (m6: 11, 6). Old 72: 4, none past luck (m6: 3); 2026: 11 (m6: 10). By people, none of the 63 is past luck on 2024-25 and one is on 2026 (right v right change-up, middle).
+- 🚩 **I told 5 and 2; it came out worse.** I also told that the hand would beat the angle, and that was wrong.
+- 🚩 **Three slips of mine**, two in 564 and one here; see "Slips".
+
+**1. The hand or the angle: the angle (Claude's default; measured, but not by a mile)**
+- The architect's tables, made again: the same to .01 or .1 in. r .94 holds.
+- What each form leaves over in the slopes, inches a foot, 2024-25 | 2026 with the same numbers (`forms.txt`):
+
+| form | left over | most by one cell |
+|---|---|---|
+| (a) own hand | 1.12 \| 1.20 | 1.8 \| 1.9 |
+| (b) own hand, fast and slow | .89 \| 1.02 | 1.7 \| 1.9 |
+| (a) and the sideways term (m6's) | .49 \| .54 | .8 \| 1.1 |
+| (b), slow, and sideways (four numbers) | **.35 \| .46** | .8 \| .9 |
+| (c) the angle | .54 \| .57 | 1.0 \| 1.2 |
+| (d) the angle, and the line x mph under the fastball | **.44 \| .48** | .8 \| 1.0 |
+| (d) and the hand | .57 \| .60 | 1.1 \| 1.2 |
+
+- **On 2024-25 alone the four-number hand form is the closest.** I took (d) because it needs two numbers, holds as well on 2026, and gets no better with a hand added. On every swing, missed too, it is .69 | .76 against .57 | .75, so the choice isn't closed by the data.
+- **Cell by cell (d) still misses:** four-seamers +.7 -.7 +.8 .0 (RvR RvL LvL LvR; the architect's own-hand miss, smaller), change-ups -.4 +.5 (none) +.7.
+- **Inside a cell the angle works too, the right way:** +.34 in a foot a degree (.05), 2026 +.24 (.06), against +.68 across cells. So it isn't only a stand-in for hand and kind.
+- **Why, as a guess:** a ball crossing toward the hitter reaches the barrel's path nearer the hands, so it must be met farther out.
+- **The bench and the engine can have it.** The bench had the release side all along and now builds the angle from it (levers `ang`, `angs`). The engine has the pitcher's `relX`, the release and the break; it would need that angle worked out per pitch and handed to the swing. No new data.
+
+**2. How much the bat turns an inch: 1.55 degrees, so 558's 1.49 was near and 564's 1.17 was wrong.** At 2.4 ft and the middle of the plate MLB reads 1.549 (.005 by hitters), 2026 1.553. Ours, 1.51, is about right. The extra is +.190 a foot inside (.004), 2026 +.188.
+
+**3. The turn by height is height:** +.157 degrees an inch a foot higher (.004), 2026 +.157. With height in, the ball's angle down adds +.001 (.003), 2026 -.005.
+- **It isn't one number for every pitch:** by side .258 on fastballs and .130 on slow ones; by height .195 and .156. m7 used the pooled numbers.
+
+**4, 5. The point.** m6's form with the angle in place of the hand and the sideways term, `turnside` .126, `turnup` .104, `ins` held at 5.13. Cuts past luck by people, m6 to m7:
+
+| cut | 2024-25 | 2026 |
+|---|---|---|
+| outside, middle, inside | 1 0 10 → 1 0 9 | 2 2 3 → 3 2 5 |
+| low, mid height, high | 10 1 18 → **3 1 10** | 7 2 9 → **2 1 7** |
+
+- **By height it is a real gain, in both years. By side it is none.** Both terms went in together, so that the height term made the first gain is my reading, not a separate test.
+- 🚩 **The held side number is too steep.** Our place moves with side more than MLB's in 22 of 23 cells, by .89 in a foot on average (m6: 20 cells, .73). Taking that average out, m6 leaves .59 and m7 .61 (`check.txt`): **the angle fixed no differences between cells in the bench.**
+  - Part of m7's share is my point's own fault. MLB's angle form has a base of 4.41 in a foot, m6's form one of 5.24. I kept 5.13 as the brief said and didn't see that the new form asks for a smaller one. I scored no second point.
+  - 564's fit wanted this number higher still (5.49), so the place and the direction ask for opposite things there. Not explained.
+
+**6. Left v left sinkers after m7: still shut, and it is the high inside ball, in both years**
+
+| ours less MLB, direction 10 50 90 | 2024-25 | 2026 |
+|---|---|---|
+| all | +3.7 +1.7 +1.1 | +2.0 +.6 .0 |
+| under 2 ft | .0 -.3 -.3 | -1.2 -.3 +.2 |
+| 2 to 3 ft | +2.8 +1.5 +1.2 | +1.2 +.1 -.1 |
+| over 3 ft | **+7.1 +4.9 +2.7** | **+6.4 +3.3 +1.5** |
+| high and inside (2.75 ft, .25 ft) | **+8.2 +5.0 +2.5** | **+6.4 +3.4 +1.6** |
+| neither | +.7 +.4 .0 | .0 -.5 .0 |
+
+- The errors on the high rows are .6 to 1.1 (pitchers or hitters redrawn), so they are past luck by people in both years.
+- **Over 3 ft and inside:** MLB's 10th is -34, ours -24; the place is 2 in too far out (16 against 14), about 3 of the 10 degrees. MLB's bat also turns more by side and height on these balls (.263 and .231), 1 to 2 more. **About half has no cause.**
+- **Why 2026 passes: neither other pitchers nor other kinds of ball.** The 118 pitchers in both years went from +3.9 to +1.5 at the 10th, and the 163 hitters in both from +3.6 to +1.5. Weighing one year's balls as the other's changes nothing (+3.9; +2.1).
+  - **A good part is the whole league:** in 2026 MLB met the ball farther out, and our miss fell in 21 of the other 23 cells, by .7 of a degree on average. The left v left sinker fell 2.5 at the 10th and 1.1 at the middle. What it fell beyond the rest is about 2 errors at the 10th and inside luck at the middle.
+  - So 2026's pass isn't a clean bill: the high balls fail there too.
+- **The tables for an outside question** are in `out/sinker-m7.txt`: all four pairs of sinkers, both years, 10 25 50 75 90 of every number the bench uses, and place and direction by nine boxes beside ours.
+
+**7. What each term moves elsewhere** (`terms-m7.txt`): the angle adds .28 of a point of misses and nothing else over .1. The turn by side takes .42 of a point off pulled fair balls and gives .29 to the middle. The turn by height gives pulled balls .18 and takes .14 from the middle.
+- **Faults that cancel, still inside a gate:**
+  - Side against side: inside balls go out too much toward the pull side, and outside ones less so. A whole-pair gate sees the mix.
+  - Place against direction: the place by side is too steep while the pair's middle passes.
+  - Bat against ball: right v left hitters' bats are .8 mph slow at the middle and their exit speed is right (+.1); at MLB's bat speed it would be 1.1 mph too high. In all pairs, +1.0 to +1.3 at the same bat. For 7b2g2, as a pair with the bat's tie to depth (r .20). Neither is touched here.
+
+**The door: shut.** What the bat's last try can be held to:
+
+| | |
+|---|---|
+| **Would mend** (measured on the bench, both years) | high and low balls by pair: 28 cuts past luck by people to 13; 2026 16 to 9 |
+| **Would not mend** | the inside balls (9, 2026 5); left v left sinkers |
+| **Would cost** | the pair gates by the draws' luck: 3 to 5 on 2024-25 |
+
+| cell shut past the draws' luck | 2024-25 | 2026 |
+|---|---|---|
+| left v left sinker, 10th and middle | +4.1, +1.9 | passes (+1.6, +.8), but its high balls fail |
+| right v left slider, 10th | +3.0 | passes (+1.4) |
+| right v right curve, middle | -1.5 | **-2.1, both years** |
+| right v right change-up, middle | -1.6 | **-2.5, both years** |
+| right v right and right v left slider, right v left change-up, middle | pass | -1.5, -1.5, -1.4 |
+
+The 2026 misses to the minus side carry the league's own .7 move.
+
+**Slips, all mine**
+- 564's 1.17 degrees an inch was the turn at a height of ZERO: its height term wasn't centered. The bat's turn was never too strong.
+- 564 said the angle's worth inside a cell runs the wrong way (-.17). It didn't hold side squared, and a ball farther inside has the greater angle by itself. Held, it is +.34.
+- m7 paired the angle form with the old form's side number.
+
+**What I would do (suggested, for the architect):** keep the turn by side and by height, with fastballs and slow balls apart. Settle the side number before choosing between hand and angle, since at the door they are even. Send the high inside left v left sinker out as a question with both years' tables.
+
+**Decisions I made (Claude's defaults):** the angle over the four-number hand form (fewer numbers, as good on 2026); one angle of .0992 degrees an inch of break; the height cuts at 2 and 3 ft; no second point, though the side number is plainly off.
+
+**How to test:** `node tools/gametest.js 1000 7` prints checksum `7aa3cff8`; `node tools/test.js`. The point again: `bash tools/lib/audit/r24-07b2g1h/fit7.sh m7 b23` (needs MLB's files, about 5 minutes).
+
+**Next:** the architect's ruling. **Branch:** `claude/r24-07b2g1b`. **Prompt for the next session:** "Read CLAUDE.md, then state.md section 568 and the architect's ruling after it, and do only the step the ruling names, on the branch it names."
