@@ -924,6 +924,8 @@
                        // under its center goes the other way, a topped one to the pull side
     },
     steer: null,       // MLB's own rule for the direction in place of `dir` (7b2a, state.md 534; tools/lib/audit/r24-07b2a/arms); null: off. It may carry `open` and `turn.pow` (7b2e, state.md 538)
+    // The working bat's parts (7b2g1n, state.md 586), all left out in 546's arm: rise (degrees by the pitch's rise in inches, x and y; climb: degrees an inch over 6),
+    // side and high (the turn an inch, a share more a foot inside, a foot over 2.4; [fastballs, cutters, slow pitches]), tie (climb x the bat's own draw of direction).
     bat: null,         // where the bat meets the ball for its two angles, by pitch type, and how it points and climbs there, as MLB's bats do (7b2g1, state.md 546;
                        // tools/lib/audit/r24-07b2g1/arms); null: off, and the direction and climb hang on SWING.along's place alone. It works with `steer`.
     pathPull: 1.938,   // R2.3j3b (K1, state.md 298; owner's choice, Dec 18): degrees toward the pull side a SD of Swing Path; Lift pulls more
@@ -954,6 +956,12 @@
     cons: 0.045,
     // Ms later (below 0: earlier) by count, [balls][strikes] (4b10d, 527): he looks for a fastball early in the count and waits with two strikes.
     wait: [[-2.6, 1.31, 3.6], [-3.03, 0.66, 2.84], [-4.88, -1.08, 1.97], [-4.88, -4.34, -0.64]],
+    off: null,         // the working bat's *when* error (7b2g1n; m9, state.md 581 and 586): set for the pitcher's own fastballs (pit.usual); null: off.
+                       // gap: mph under them; mid, sd: ms at each gap. late: a ms for each ms his fastball makes the hitter late; left: mph a left-hander's
+                       // fastball counts more, OUR league's gap between the hands (.13; MLB's own is 1.44). up, toward, side: ms an inch of rise over 8, an
+                       // inch of break toward the hitter, a foot of release side, [near the fastball, 6.5 mph under]. angle, slow: ms a degree the ball
+                       // comes across, a foot inside (bend: degrees an inch of break; slow: x the gap). change: ms on change-ups and splitters. count:
+                       // x `wait` and keep: ms, [fastballs, cutters, breaking, offspeed]. at, early, lateCost: SWING.mistime's, early by gap.
     readShare: 0.45    // share of an unread speed change that shows up as timing error (hitters adjust mid-swing)
   };
 
