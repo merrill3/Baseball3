@@ -1,0 +1,95 @@
+{
+ "hitsOn": false,
+ "plays": {
+  "an out or a choice, first to it: an infielder": {
+   "plays": 36033,
+   "clean": 0,
+   "throwsAtARunner": 0,
+   "luck": 0
+  },
+  "caught, first to it: caught": {
+   "plays": 48748,
+   "clean": 0,
+   "throwsAtARunner": 0,
+   "luck": 0
+  },
+  "foul, first to it: foul": {
+   "plays": 34385,
+   "clean": 0,
+   "throwsAtARunner": 0,
+   "luck": 0
+  },
+  "a hit, first to it: an outfielder": {
+   "plays": 26925,
+   "clean": 0,
+   "throwsAtARunner": 1577,
+   "luck": 0
+  },
+  "a hit, first to it: an infielder": {
+   "plays": 4904,
+   "clean": 0,
+   "throwsAtARunner": 0,
+   "luck": 0
+  },
+  "over the fence, first to it: nobody": {
+   "plays": 6281,
+   "clean": 0,
+   "throwsAtARunner": 0,
+   "luck": 0
+  },
+  "an error, first to it: an infielder": {
+   "plays": 955,
+   "clean": 0,
+   "throwsAtARunner": 0,
+   "luck": 0
+  },
+  "an error, first to it: nobody": {
+   "plays": 86,
+   "clean": 0,
+   "throwsAtARunner": 0,
+   "luck": 0
+  }
+ },
+ "dear": {
+  "nobody on second, under two out, no hit": {
+   "plays": 72803,
+   "asked": 0
+  },
+  "nobody on second, two out, no hit": {
+   "plays": 31645,
+   "asked": 0
+  },
+  "nobody on second, two out, a hit": {
+   "plays": 7865,
+   "asked": 0
+  },
+  "a runner on second, two out, a hit": {
+   "plays": 2403,
+   "asked": 0
+  },
+  "a runner on second, two out, no hit": {
+   "plays": 9705,
+   "asked": 0
+  },
+  "nobody on second, under two out, a hit": {
+   "plays": 18274,
+   "asked": 0
+  },
+  "a runner on second, under two out, no hit": {
+   "plays": 12335,
+   "asked": 0
+  },
+  "a runner on second, under two out, a hit": {
+   "plays": 3287,
+   "asked": 0
+  }
+ },
+ "outside": {
+  "clean": 0,
+  "dear": 0,
+  "luckOnTagups": 1235,
+  "luckElsewhere": 0
+ },
+ "problems": 0,
+ "first": []
+}
