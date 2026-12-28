@@ -1,0 +1,16 @@
+P0 MLB la whole degrees: 1.000 of rows; most 9.0; seasons most 9.90. Seasons' balls from 9.5 to 10: 1.6 of 100, through 603 of 1,000; without them the seasons read 221.7, not 227.8
+  share of low balls by launch, one degree each, 4 to 9 (MLB; seasons rounded to whole): 3.22 3.34 3.21 3.27 3.37 3.38 3.37 | 3.15 3.24 3.25 3.30 3.39 3.34 3.22
+P0 bench through 204, balls 303915; seasons 222, 152083
+P0 bench 203.6, its model 202.8 | seasons 221.7, the bench's model on the seasons' balls 220.3
+  seasons on MLB's nothing                    through 221.7 | the bench on those balls 220.3 | the field's own part +1.5 | cells held 100.0
+  seasons on MLB's speed                      through 220.5 | the bench on those balls 219.1 | the field's own part +1.4 | cells held 100.0
+  seasons on MLB's speed, side                through 220.9 | the bench on those balls 219.5 | the field's own part +1.4 | cells held 100.0
+  seasons on MLB's + direction, 5 degrees     through 208.9 | the bench on those balls 208.1 | the field's own part +0.8 | cells held 100.0
+  seasons on MLB's + direction, 2.5           through 207.2 | the bench on those balls 206.5 | the field's own part +0.7 | cells held 100.0
+  seasons on MLB's + 5 degrees, launch        through 206.4 | the bench on those balls 205.8 | the field's own part +0.7 | cells held 100.0
+  seasons on MLB's + 2.5, launch              through 204.2 | the bench on those balls 203.6 | the field's own part +0.5 | cells held 99.9
+  seasons on MLB's + 5, launch, bases         through 205.6 | the bench on those balls 204.8 | the field's own part +0.8 | cells held 99.7
+  by 4 degrees from -46: bench  371  133   84  216  325  186   97   96  177  271  274  201  171  254  204  148  148  196  292  330  211  181  346 
+     seasons  364  123   96  235  336  161   90  111  204  344  305  196  182  254  250  204  205  223  308  323  210  200  310 
+     share of balls, of 1,000: MLB   19   44   48   46   51   55   58   49   50   43   43   43   45   43   47   45   46   48   43   44   42   31   18 
+     seasons   21   34   44   50   56   57   58   52   54   49   49   48   45   45   45   42   46   44   43   41   35   27   17

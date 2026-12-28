@@ -1,0 +1,6 @@
+(2024, 2025) MLB's rows 90 up 55730
+  charged by Savant's shares rows 51501 : zero 0.0 (0-0) | zero, exact 0.0 (0-0) | P0 as MLB, today's against it 15.8 (15-17) | the same exact 20.0 (20-20) | P0 with loss, P0 against it 0.0 (0-0) | loss alone 0.0 (0-0) | P0 with loss, today's against it 15.8 (15-17)
+  charged to the nearest rows 50885 : zero 0.2 (0-1) | zero, exact 0.0 (0-0) | P0 as MLB, today's against it 16.5 (16-17) | the same exact 21.0 (21-21) | P0 with loss, P0 against it 0.2 (0-1) | loss alone 0.0 (0-0) | P0 with loss, today's against it 16.2 (16-17)
+(2026,) MLB's rows 90 up 27233
+  charged by Savant's shares rows 25109 : zero 1.8 (1-3) | zero, exact 2.0 (2-2) | P0 as MLB, today's against it 17.2 (15-20) | the same exact 25.0 (25-25) | P0 with loss, P0 against it 1.8 (1-3) | loss alone 0.0 (0-0) | P0 with loss, today's against it 17.0 (15-20)
+  charged to the nearest rows 24828 : zero 1.2 (1-2) | zero, exact 3.0 (3-3) | P0 as MLB, today's against it 17.5 (16-20) | the same exact 24.0 (24-24) | P0 with loss, P0 against it 1.2 (1-2) | loss alone 0.0 (0-0) | P0 with loss, today's against it 17.5 (16-20)

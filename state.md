@@ -28289,3 +28289,89 @@ Degrees of pull for each mph under his usual fastball, place held (error)
 - **Next for the runner, in order:** 7b2r5e (the score: +.18 s when behind by 3 or more from the 4th inning; a small sheet), then part B's paper (B2, B5, B6) and 7b2r5b, then 7b2r6 with the faults above. The runner session's context is nearly spent: it says first whether it can carry a sheet; if not, its hand-over note starts a fresh session.
 - **Seeds 555 to 560 are spent.**
 - **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
+## 598. Step 7b2f6i: the infield's two rulers get their controls; the 11 of 1,000 (paper). **The 11 is found: half was a ruler's edge, and it sits in every reading of our seasons' balls through against MLB's.** MLB's launch angles are whole degrees, so "under 10" stops at 9.5; ours ran to 10. **With the edge right our seasons let 198 of 1,000 through, not 205 (MLB 194), and outs are 71.6, not 71.0 (71.9).** **The plays run again is remade and reads 0 on our own plays** (charged by Savant's shares; within .3 at all three), lost balls or not. 🚩 **But a known difference reads small, by as much as 1.8 of 100, more than the mark I set allows, so I have read MLB on neither ruler and tossed no point.** Your ruling is asked in part 2 (Dec 28, 2026; a cloud session on `claude/r24-07b2f6`; paper, nothing in `js/`)
+
+Measured unless marked *guess* or *sum*. P0, *through* as in 588; *today's* is today's legs. Two sets of years: 2024-25; 2026. The marks were written and pushed before measuring (`plan.md`).
+
+### 1. The plays run again, remade (`man.py`, `unblur.py`)
+**His ball against his ball.** A play is on his list because he had it, or it went through and was charged to him. So a replay counts only if it ends one of those two ways; one through counts by its chance of being charged to him. A ball a teammate had is no answer, on either side. Every play answers for itself, from its own 12 replays.
+- With his place and feet known exactly, our own plays read **-.3 +.1 -.0** (third, short, second), and right at every distance, direction and charging share.
+- Savant's rounding (15 ft cells, whole feet) then tilts it by .4 to 1.8. It is undone by giving each play the error of a like play of ours, where the truth is known. P0's errors come from the other half of the games; today's plays, which gave none, are the fair test.
+- *It took several tries, all on our own plays; MLB's were never read. Four that failed: averages by cell (-1.4 -2.2 -3.5), no undoing (+.7 -.4 -.7), and two ways of undoing with my own dice left in (to -1.4, to -1.2).*
+
+### 2. The controls
+
+**The plays run again**, through of 100, third short second
+
+| | Mark | 2024-25 | 2026 | |
+|---|---|---|---|---|
+| **Zero, Savant's shares**: P0's own plays | .5 | -.2 +.2 +.0 | -.2 +.1 +.3 | met |
+| today's own plays | .5 | +.2 +.1 -.1 | -.3 -.3 +.0 | met |
+| **Zero, to the nearest**: P0's | .5 | +.9 +.2 +.0 | +.6 +.1 +.3 | third fails in 2024-25 |
+| today's | .5 | +1.2 +.1 +.1 | +.8 +.1 +.2 | **third fails** |
+| **Savant's loss put on** (farthest first): shares | .5 | moves it by .1 at most | the same | met |
+| **A known difference**, today's less P0, shares: simply played | | -4.3 -2.9 -3.6 | -4.2 -1.9 -3.3 | |
+| the ruler, on P0's plays; on today's | .7 | -3.0 -2.4 -2.5; -2.5 -2.3 -2.9 | -3.4 -2.2 -2.6; -2.5 -2.4 -3.0 | **third fails; second fails in 2024-25** |
+
+(Errors .1 to .3. Lost at random instead of farthest first: +.2 to +.5.)
+
+- **Why the difference reads small (measured):** not the rounding; with exact places it reads the same (-3.0 -2.4 -2.5). "Simply played" compares two different lists: longer legs put more far balls he *had* on his own list. Laid on the same plays, the two legs differ by -3.8 -2.6 -3.4 (2026 -3.3 -2.2 -3.2). Against that the ruler is within .9.
+- **So on the same plays it reads three quarters or more of a true difference at third and second, and nearly all of it at short** (against "simply played", six tenths at worst, at third). It errs toward *passing* a gate.
+
+**The 66 cells** (past 8, on Savant's own distance and side)
+
+| | Mark | 2024-25 | 2026 | |
+|---|---|---|---|---|
+| Zero: P0 against P0 | 3 | 0 (nearest .2) | 1.8 (1.2) | met |
+| Savant's loss alone; loss and new draws | 3 | 0; 0 | 0; 1.8 | met |
+| A known difference: P0 against today's; the same read exactly | within 3 | 15.8 (16.5); 20 (21) | 17.2 (17.5); 25 (24) | **fails: 4 to 8 too few** |
+
+- The lost balls don't touch the cells, so 588's 12 to 16 was not too harsh. Rounding hides about a quarter of the misses.
+
+🚩 **For your ruling.** By the letter, one control of each ruler failed, so I stopped there. Both read *small*, which can hide a miss, not make one. My pick: read both on Savant's shares, **with the gates tightened by what they hide: 1.1 instead of 1.5, and 4 cells instead of 6**, third to the nearest left out. The point (Q0: P0, the later step at .57, the backhand .031 s and 2.8 times) is written down in `plan.md` and hasn't been tossed.
+
+### 3. The 11 of 1,000 (`eleven.py`, `rest.py`)
+P0 through: our seasons' balls 228; on MLB's directions 216; the bench of MLB's balls 204.
+
+| From 228 to 204 | Of 1,000 | Whose |
+|---|---|---|
+| **The edge: balls from 9.5 to 10 degrees, which MLB's whole degrees leave out** (1.6 of 100 balls, 603 of 1,000 through) | **6** | the ruler's |
+| Speed and batter's side | 1 | the bat's |
+| **Direction, 5 degrees at a time** | **12** | the bat's; known, already taken off in "on MLB's directions" |
+| Direction inside those 5 degrees | 1.7 | the ruler's cells |
+| Launch, speed and direction *together* | 3 | the bat's (each alone is right within 1) |
+| Men on base | under 1 | none |
+| **The field's answer to the same ball** | **.5 to .8** | nothing left to find |
+
+- **So of the 12 between 216 and 204: 6 the edge, 5 finer direction and launch (with 1 to 2 from how the cells weigh speed and side), .6 the field (sum).** The bounce, who is charged, the pitcher's spot and men on have nothing in them: the bench, asked about our seasons' very balls, says 220.3 where the seasons say 221.7.
+- **Which row of the bat's:** too many low balls from -10 to +6 degrees (seasons 45 to 54 of 1,000 each 4 degrees, MLB 43 to 50), too few past 26 to the right and at the left line. m9 moves hard low balls nearer the middle (595), so this row may be worse there: *not measured.*
+- 🚩 **What the edge changes in old readings** (g4's seasons as played): through 205 is 198.5; on MLB's directions 196 is 190; outs 71.0 are 71.6; infield hits 68.4 are 69.0. Any read of ours "under 10 degrees" against MLB's has it, and any other cut on launch may. *I didn't go through the other sessions' tools.*
+- P0 on our seasons, edge right: 222 through, outs 68.6. **Still worse than today's there** (202 on the same bench).
+
+### 4. The point: not tossed
+Part 3 runs only if both rulers' controls passed.
+
+### 5. Told and got
+- Zero within .5: **right** by shares, wrong at third to the nearest.
+- The known difference 2 to 3: **right** on the ruler (-1.9 to -4.3 simply played).
+- Savant's loss makes it read +.4 to +.8: **wrong** (.1).
+- Cells: zero 1 to 3 **right** (0 to 1.8); known difference about 15 **right** (16 to 17); loss 2 to 5 **wrong** (0).
+- The 11: launch inside the cells 5, direction's cells 4: **half right** (3 and 1.7); I hadn't thought of the edge.
+
+### 6. Decisions (Claude's defaults)
+- The remake: his ball against his ball, 12 replays, each play its own answer. Savant's shares as the main charging.
+- The loss: none under 88 mph, then 3, 8 and 10 of 100, farthest first with 4 ft of noise.
+- Stopping at the failed control instead of arguing it away. `scikit-learn` installed in the container for `eleven.py` and `rest.py` (nothing in the repository needs it).
+
+### 7. What I'm not sure of
+- **Undoing the rounding on MLB's plays rests on our men's errors.** They move MLB's plays less than ours (3.4 ft against 4.7), so the two lists aren't alike in shape; I haven't looked why.
+- That MLB's launch is rounded to the nearest whole degree (*guess*; the shares of balls degree by degree agree: 3.2 to 3.4 of 100 each on both sides). It isn't cut toward zero: 0 degrees holds no more balls than its neighbours. If every angle is cut *down*, the edge is 0 and the 6 comes back.
+- How Savant charges a ball at third.
+
+### 8. Next (not decided)
+1. Your ruling on part 2; then Q0 on both rulers and on m9's seasons.
+2. The 9.5 edge looked for in the other readers of low balls.
+
+### 9. Checks and how to read it again
+Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all checks passed. `node tools/test.js`: 402 passed; the boot check passed. In `tools/lib/audit/r24-07b2f6/`: `man.py MAKE`, `unblur.py`, `same.sh 12 ARM:WORLD` (worlds `Ud Un` P0's, `Wd Wn` today's, `Xd Xn` exact, `Kd Kn` MLB's, made and not tossed), `zero.py`, `known.py`, `cellctl.py`, `eleven.py`, `rest.py`; tables in `out/i-*`.
