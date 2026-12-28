@@ -1,0 +1,201 @@
+## (2024, 2025) types in the cells: {(3.0, 'SL'): 90186, (3.0, 'ST'): 43394, (3.0, 'SV'): 2767, (4.0, 'CU'): 33608, (4.0, 'KC'): 10140, (4.0, 'CS'): 137}
+#### (2024, 2025) RvL slider: touched 13389 of 19052 swings, 201 pitchers, 480 hitters; missed MLB 29.7 ours 25.3 of 100
+  direction 5 10 25 50 75 90 95: MLB -20.3 -13.7 -3.2 +8.5 +19.4 +28.1 +33.1 | ours -16.4 -11.2 -2.3 +7.7 +17.7 +26.7 +32.1 | less +3.8 +2.6 +0.9 -0.7 -1.6 -1.4 -1.1 (0.7 0.5 0.5 0.5 0.4 0.4 0.4)
+  place     5 10 25 50 75 90 95: MLB 18.9 22.6 28.5 35.2 41.4 46.5 49.3 | ours 19.7 23.0 28.5 34.7 41.0 46.6 49.9
+    speed, mph under 82.1                      n  4534 | direction MLB -12 +12 +31 ours -9 +10 +29 less +3.0 -1.5 -1.4 (0.9 0.6 0.6) | place less MLB +0.4 -0.8 +0.2
+    speed, mph 82.1 to 85.7                    n  4535 | direction MLB -13 +9 +28 ours -11 +8 +26 less +1.9 -0.9 -1.3 (0.6 0.5 0.7) | place less MLB +0.3 -0.4 +0.2
+    speed, mph over 85.7                       n  4320 | direction MLB -16 +5 +25 ours -13 +6 +24 less +2.8 +0.1 -1.5 (1.1 0.9 0.7) | place less MLB +0.6 -0.3 +0.4
+    height, ft under 1.7                       n  3081 | direction MLB -4 +14 +31 ours -2 +14 +31 less +1.4 -0.3 -0.2 (0.7 0.5 0.7) | place less MLB +0.8 +0.2 +0.9
+    height, ft 1.7 to 2.3                      n  5086 | direction MLB -10 +10 +29 ours -9 +9 +28 less +1.7 -0.9 -0.9 (0.6 0.6 0.6) | place less MLB +0.0 -0.5 +0.5
+    height, ft over 2.3                        n  5222 | direction MLB -20 +3 +25 ours -16 +2 +21 less +4.0 -0.7 -4.1 (0.8 0.8 0.6) | place less MLB +0.8 -0.7 -1.8
+    side, ft inside under -0.0                 n  4836 | direction MLB -20 +0 +18 ours -17 +0 +17 less +3.1 +0.2 -1.4 (0.9 0.5 0.5) | place less MLB +0.8 -0.2 -0.4
+    side, ft inside -0.0 to 0.5                n  4792 | direction MLB -11 +9 +26 ours -8 +9 +25 less +2.9 -0.4 -0.8 (0.9 0.6 0.6) | place less MLB +0.2 -0.6 -0.0
+    side, ft inside over 0.5                   n  3761 | direction MLB -2 +19 +36 ours -1 +17 +34 less +0.6 -2.4 -2.0 (0.9 0.4 0.6) | place less MLB +0.0 -0.4 +0.5
+    mph under his fastball under 8.2           n  4520 | direction MLB -16 +6 +25 ours -13 +5 +24 less +2.3 -0.4 -1.5 (0.9 0.8 0.6) | place less MLB +0.4 -0.3 +0.2
+    mph under his fastball 8.2 to 10.8         n  4419 | direction MLB -13 +9 +28 ours -11 +8 +26 less +2.3 -1.1 -1.7 (0.7 0.5 0.5) | place less MLB +0.4 -0.5 -0.0
+    mph under his fastball over 10.8           n  4450 | direction MLB -12 +11 +30 ours -9 +10 +30 less +3.1 -1.1 -0.9 (0.9 0.7 0.7) | place less MLB +0.6 -0.6 +0.5
+    break toward the hitter, in under 3.6      n  4246 | direction MLB -13 +8 +27 ours -12 +6 +25 less +1.1 -1.7 -1.8 (0.9 0.7 0.5) | place less MLB -0.4 -1.2 -0.7
+    break toward the hitter, in 3.6 to 8.8     n  4540 | direction MLB -15 +7 +27 ours -12 +7 +25 less +2.6 -0.7 -2.1 (0.8 0.7 0.7) | place less MLB +0.6 -0.3 -0.2
+    break toward the hitter, in over 8.8       n  4603 | direction MLB -13 +10 +30 ours -9 +10 +30 less +4.4 +0.1 -0.8 (0.7 0.7 0.7) | place less MLB +1.1 +0.2 +0.9
+    rise, in under -0.5                        n  4254 | direction MLB -14 +8 +28 ours -10 +8 +27 less +3.3 +0.5 -0.6 (0.8 0.7 0.7) | place less MLB +1.0 +0.3 +1.0
+    rise, in -0.5 to 3.4                       n  4602 | direction MLB -14 +9 +28 ours -11 +8 +27 less +3.0 -0.8 -1.1 (0.7 0.5 0.5) | place less MLB +0.7 -0.5 -0.1
+    rise, in over 3.4                          n  4533 | direction MLB -13 +9 +29 ours -12 +7 +26 less +1.6 -1.9 -2.6 (0.8 0.8 0.7) | place less MLB -0.4 -1.1 -0.9
+    arm angle, deg under 32.5                  n  4408 | direction MLB -13 +11 +30 ours -10 +10 +29 less +2.8 -1.1 -1.4 (0.9 0.7 0.6) | place less MLB +0.6 -0.4 +0.3
+    arm angle, deg 32.5 to 42.8                n  4504 | direction MLB -14 +8 +27 ours -11 +8 +26 less +2.9 -0.1 -1.0 (0.9 0.6 0.7) | place less MLB +0.4 -0.1 +0.2
+    arm angle, deg over 42.8                   n  4471 | direction MLB -14 +7 +27 ours -12 +6 +25 less +1.8 -1.0 -2.1 (0.8 0.8 0.6) | place less MLB +0.2 -0.7 -0.4
+    no strikes                                 n  2953 | direction MLB -13 +10 +29 ours -8 +10 +28 less +4.9 +0.2 -0.9 (1.0 0.8 0.5) | place less MLB +1.8 +0.4 +0.1
+    one strike                                 n  4129 | direction MLB -14 +8 +28 ours -11 +8 +27 less +3.5 -0.1 -1.1 (0.8 0.6 0.7) | place less MLB +0.7 -0.4 -0.0
+    two strikes                                n  6307 | direction MLB -14 +8 +28 ours -13 +7 +26 less +1.0 -1.7 -1.9 (0.5 0.6 0.5) | place less MLB -0.4 -1.0 +0.0
+    hitter ahead                               n  3144 | direction MLB -14 +9 +28 ours -11 +8 +27 less +2.8 -0.8 -1.4 (0.8 0.8 0.7) | place less MLB +0.1 -0.9 -0.1
+    fair balls only                            n  6197 | direction less MLB 10 50 90 +1.1 +0.4 +0.1
+    type SL                                    n  9277 | direction MLB -14 +8 +27 ours -12 +7 +25 less +2.0 -1.3 -2.0 (0.6 0.5 0.5) | place less MLB +0.2 -0.8 -0.3
+    type ST                                    n  3695 | direction MLB -13 +10 +31 ours -9 +10 +30 less +3.7 +0.0 -0.9 (0.8 0.8 0.6) | place less MLB +0.8 +0.1 +0.7
+    type SV                                    n   417 | direction MLB -18 +6 +26 ours -10 +10 +28 less +7.2 +3.5 +2.0 (2.1 2.0 2.3) | place less MLB +2.9 +1.6 +2.0
+    at the same place, the middle of the direction, MLB | ours | n:  0-20 in -22.2 | -18.6 | 840 ; 20-25 in -11.1 | -9.5 | 1184 ; 25-30 in -3.5 | -2.4 | 1990 ; 30-36 in +5.4 | +5.5 | 3142 ; 36-42 in +14.7 | +13.8 | 3195 ; 42-60 in +25.5 | +24.7 | 3027
+    with MLB's own places given to ours, direction less MLB 10 50 90: +2.0 -0.2 -1.4
+#### (2024, 2025) LvR curve: touched 13661 of 19250 swings, 342 pitchers, 338 hitters; missed MLB 29.0 ours 28.4 of 100
+  direction 5 10 25 50 75 90 95: MLB -19.2 -13.2 -3.1 +7.6 +17.7 +26.1 +30.9 | ours -16.4 -11.2 -2.4 +7.3 +16.7 +25.1 +30.2 | less +2.9 +2.1 +0.7 -0.3 -1.0 -1.0 -0.7 (0.7 0.5 0.5 0.5 0.5 0.5 0.4)
+  place     5 10 25 50 75 90 95: MLB 19.5 23.0 29.3 36.0 42.2 47.3 50.1 | ours 20.3 23.6 29.4 35.7 41.9 47.4 50.6
+    speed, mph under 79.2                      n  4662 | direction MLB -10 +11 +28 ours -9 +9 +27 less +1.4 -1.5 -1.6 (0.7 0.7 0.7) | place less MLB -0.1 -1.2 +0.1
+    speed, mph 79.2 to 82.0                    n  4724 | direction MLB -13 +8 +26 ours -11 +7 +25 less +1.8 -0.5 -1.2 (0.6 0.5 0.6) | place less MLB +0.3 -0.4 +0.1
+    speed, mph over 82.0                       n  4275 | direction MLB -17 +4 +23 ours -13 +5 +23 less +3.5 +1.0 +0.7 (0.8 0.6 0.7) | place less MLB +1.4 +0.7 +0.9
+    height, ft under 1.5                       n  2926 | direction MLB -3 +13 +29 ours -3 +12 +28 less +0.3 -0.8 -1.7 (0.8 0.6 0.7) | place less MLB -0.2 -0.7 -0.3
+    height, ft 1.5 to 2.1                      n  4990 | direction MLB -9 +10 +27 ours -8 +9 +26 less +0.7 -0.7 -1.1 (0.5 0.4 0.5) | place less MLB -0.1 -0.6 -0.2
+    height, ft over 2.1                        n  5745 | direction MLB -19 +2 +23 ours -16 +2 +22 less +3.2 +0.3 -0.6 (0.6 0.6 0.7) | place less MLB +1.0 +0.2 +0.6
+    side, ft inside under -0.2                 n  5083 | direction MLB -18 +0 +16 ours -16 +1 +17 less +2.0 +0.4 +0.9 (0.6 0.6 0.8) | place less MLB +0.8 +0.2 +0.4
+    side, ft inside -0.2 to 0.3                n  4726 | direction MLB -11 +8 +24 ours -8 +8 +24 less +3.0 +0.1 -0.3 (0.7 0.5 0.5) | place less MLB +0.5 -0.2 +0.1
+    side, ft inside over 0.3                   n  3852 | direction MLB -1 +18 +33 ours -2 +15 +32 less -0.2 -2.3 -1.4 (1.0 0.8 0.9) | place less MLB +0.1 -0.8 -0.2
+    mph under his fastball under 12.3          n  4347 | direction MLB -16 +5 +23 ours -13 +5 +23 less +2.3 +0.3 -0.3 (0.7 0.5 0.8) | place less MLB +0.8 +0.2 +0.4
+    mph under his fastball 12.3 to 14.6        n  4625 | direction MLB -13 +8 +26 ours -11 +7 +25 less +1.9 -0.4 -1.5 (0.7 0.6 0.7) | place less MLB +0.6 -0.2 -0.3
+    mph under his fastball over 14.6           n  4689 | direction MLB -11 +10 +28 ours -9 +9 +27 less +2.0 -0.7 -0.6 (0.8 0.7 0.7) | place less MLB +0.3 -0.7 +0.4
+    break toward the hitter, in under 7.2      n  4454 | direction MLB -14 +7 +24 ours -12 +6 +23 less +1.3 -0.8 -0.7 (0.6 0.5 0.6) | place less MLB +0.2 -0.3 -0.3
+    break toward the hitter, in 7.2 to 11.5    n  4760 | direction MLB -14 +8 +26 ours -11 +7 +25 less +2.7 -0.2 -1.1 (0.6 0.7 0.6) | place less MLB +1.0 -0.3 +0.0
+    break toward the hitter, in over 11.5      n  4447 | direction MLB -12 +8 +28 ours -10 +9 +27 less +2.2 +0.2 -1.1 (0.5 0.7 0.7) | place less MLB +0.5 -0.1 -0.0
+    rise, in under -12.7                       n  4441 | direction MLB -14 +7 +26 ours -12 +6 +24 less +2.1 -0.5 -1.7 (0.7 0.6 0.8) | place less MLB +0.7 -0.5 -0.4
+    rise, in -12.7 to -8.6                     n  4663 | direction MLB -13 +7 +26 ours -11 +7 +25 less +2.6 +0.4 -0.7 (0.8 0.5 0.6) | place less MLB +0.7 -0.1 +0.0
+    rise, in over -8.6                         n  4557 | direction MLB -12 +9 +27 ours -11 +8 +26 less +1.2 -0.4 -0.5 (0.7 0.6 0.6) | place less MLB +0.2 -0.2 +0.3
+    arm angle, deg under 38.2                  n  4368 | direction MLB -13 +8 +27 ours -10 +8 +26 less +2.5 +0.3 -0.8 (0.7 0.6 0.8) | place less MLB +0.8 -0.0 +0.1
+    arm angle, deg 38.2 to 47.6                n  4675 | direction MLB -14 +7 +25 ours -12 +7 +25 less +2.1 +0.1 -0.8 (0.7 0.6 0.7) | place less MLB +1.0 -0.4 -0.2
+    arm angle, deg over 47.6                   n  4607 | direction MLB -13 +8 +26 ours -12 +7 +25 less +1.5 -0.9 -1.2 (0.7 0.6 0.6) | place less MLB -0.1 -0.4 -0.2
+    no strikes                                 n  3041 | direction MLB -12 +8 +26 ours -7 +10 +27 less +4.6 +1.9 +0.9 (0.7 0.7 0.7) | place less MLB +2.2 +1.2 +1.3
+    one strike                                 n  4140 | direction MLB -13 +7 +26 ours -11 +8 +25 less +2.8 +0.2 -0.5 (0.7 0.5 0.5) | place less MLB +1.0 -0.2 +0.1
+    two strikes                                n  6480 | direction MLB -14 +7 +26 ours -13 +6 +24 less +1.0 -1.4 -2.4 (0.6 0.4 0.5) | place less MLB -0.1 -1.1 -0.8
+    hitter ahead                               n  2538 | direction MLB -11 +9 +28 ours -10 +9 +26 less +1.7 -0.6 -1.5 (0.8 0.7 0.9) | place less MLB +0.3 -0.4 -0.2
+    fair balls only                            n  6731 | direction less MLB 10 50 90 +1.4 +0.4 -0.3
+    type CU                                    n 10528 | direction MLB -13 +8 +26 ours -11 +8 +25 less +2.0 -0.3 -0.9 (0.4 0.5 0.5) | place less MLB +0.4 -0.3 +0.0
+    type KC                                    n  3095 | direction MLB -14 +6 +25 ours -12 +7 +24 less +2.6 +0.1 -1.0 (0.9 0.6 1.0) | place less MLB +1.2 -0.1 -0.1
+    at the same place, the middle of the direction, MLB | ours | n:  0-20 in -21.6 | -19.0 | 764 ; 20-25 in -11.5 | -10.5 | 1115 ; 25-30 in -4.2 | -3.6 | 1836 ; 30-36 in +4.1 | +3.9 | 3092 ; 36-42 in +12.0 | +11.8 | 3320 ; 42-60 in +22.3 | +22.2 | 3502
+    with MLB's own places given to ours, direction less MLB 10 50 90: +1.4 +0.0 -1.0
+#### (2024, 2025) RvR curve: touched 8602 of 12255 swings, 329 pitchers, 391 hitters; missed MLB 29.8 ours 33.5 of 100
+  direction 5 10 25 50 75 90 95: MLB -15.2 -9.4 -0.7 +9.0 +18.2 +25.7 +30.1 | ours -13.7 -9.0 -1.0 +7.7 +16.1 +24.0 +28.8 | less +1.5 +0.4 -0.4 -1.3 -2.0 -1.7 -1.3 (0.6 0.6 0.5 0.4 0.5 0.4 0.6)
+  place     5 10 25 50 75 90 95: MLB 21.4 24.8 30.4 36.5 42.2 47.1 49.7 | ours 22.2 25.3 30.5 36.4 42.1 47.3 50.6
+    speed, mph under 79.1                      n  2686 | direction MLB -3 +14 +30 ours -6 +11 +27 less -2.8 -3.3 -2.7 (0.9 0.7 0.7) | place less MLB -1.6 -1.3 +0.4
+    speed, mph 79.1 to 82.5                    n  3118 | direction MLB -8 +9 +25 ours -8 +8 +24 less -0.0 -1.0 -1.1 (0.7 0.6 0.7) | place less MLB -0.2 +0.0 +0.5
+    speed, mph over 82.5                       n  2798 | direction MLB -14 +4 +21 ours -12 +5 +21 less +2.4 +0.5 +0.1 (0.6 0.6 0.7) | place less MLB +1.4 +1.1 +1.1
+    height, ft under 1.6                       n  1886 | direction MLB -3 +12 +26 ours -4 +11 +25 less -0.7 -1.4 -1.1 (0.8 0.7 0.6) | place less MLB +0.7 +0.3 +0.5
+    height, ft 1.6 to 2.2                      n  3135 | direction MLB -7 +10 +27 ours -7 +8 +24 less -0.7 -1.7 -2.2 (0.7 0.6 0.8) | place less MLB -0.4 -0.5 -0.1
+    height, ft over 2.2                        n  3581 | direction MLB -14 +6 +24 ours -12 +5 +23 less +1.6 -0.8 -1.5 (0.7 0.6 0.6) | place less MLB +0.8 -0.1 +0.3
+    side, ft inside under -0.5                 n  2276 | direction MLB -12 +5 +19 ours -11 +4 +18 less +0.5 -0.9 -0.8 (1.0 0.5 0.8) | place less MLB +0.1 +0.1 +1.1
+    side, ft inside -0.5 to 0.0                n  3036 | direction MLB -9 +9 +25 ours -9 +8 +23 less +0.4 -1.4 -2.0 (0.9 0.6 0.6) | place less MLB +0.6 -0.5 -0.3
+    side, ft inside over 0.0                   n  3290 | direction MLB -8 +13 +29 ours -7 +11 +28 less +1.1 -1.7 -1.7 (0.9 0.6 0.9) | place less MLB +0.5 -0.0 +0.4
+    mph under his fastball under 12.0          n  2831 | direction MLB -14 +5 +21 ours -12 +5 +20 less +2.2 -0.3 -0.5 (0.7 0.6 0.8) | place less MLB +1.0 +0.5 +0.5
+    mph under his fastball 12.0 to 14.5        n  2957 | direction MLB -9 +9 +25 ours -9 +8 +23 less +0.2 -1.2 -1.6 (0.8 0.6 0.6) | place less MLB +0.5 -0.1 +0.1
+    mph under his fastball over 14.5           n  2814 | direction MLB -4 +13 +29 ours -5 +11 +28 less -1.2 -2.1 -1.8 (0.9 0.7 0.6) | place less MLB -0.7 -0.6 +0.8
+    break toward the hitter, in under -11.8    n  2700 | direction MLB -6 +11 +27 ours -8 +8 +24 less -2.2 -2.8 -2.6 (0.7 0.7 0.8) | place less MLB -1.1 -1.0 -0.0
+    break toward the hitter, in -11.8 to -6.5  n  3116 | direction MLB -9 +9 +25 ours -9 +8 +24 less +0.4 -1.3 -0.9 (0.7 0.6 0.6) | place less MLB +0.3 -0.1 +0.5
+    break toward the hitter, in over -6.5      n  2786 | direction MLB -12 +7 +25 ours -10 +7 +23 less +2.5 +0.4 -1.6 (1.0 0.7 0.7) | place less MLB +1.1 +0.5 +0.7
+    rise, in under -12.0                       n  2861 | direction MLB -10 +9 +26 ours -9 +8 +24 less +0.9 -1.5 -2.1 (0.9 0.7 0.6) | place less MLB +0.7 -0.1 +0.3
+    rise, in -12.0 to -7.4                     n  2864 | direction MLB -9 +9 +26 ours -8 +8 +24 less +0.2 -1.2 -1.4 (1.0 0.6 0.7) | place less MLB +0.5 -0.1 +0.4
+    rise, in over -7.4                         n  2877 | direction MLB -10 +9 +25 ours -9 +7 +24 less +0.3 -1.3 -1.4 (0.9 0.7 0.6) | place less MLB +0.1 -0.4 -0.0
+    arm angle, deg under 38.1                  n  2695 | direction MLB -6 +11 +27 ours -8 +9 +25 less -1.5 -2.4 -2.2 (0.7 0.7 0.8) | place less MLB -0.4 -0.6 -0.3
+    arm angle, deg 38.1 to 47.4                n  2954 | direction MLB -10 +8 +25 ours -9 +8 +24 less +0.4 -0.9 -1.1 (0.8 0.6 0.6) | place less MLB +0.6 -0.0 +0.6
+    arm angle, deg over 47.4                   n  2944 | direction MLB -11 +8 +26 ours -10 +7 +24 less +1.2 -0.7 -2.0 (0.8 0.8 0.6) | place less MLB +0.8 +0.1 +0.6
+    no strikes                                 n  1577 | direction MLB -9 +10 +26 ours -6 +10 +26 less +2.9 +0.5 +0.5 (0.9 0.6 0.9) | place less MLB +2.4 +1.1 +1.5
+    one strike                                 n  2580 | direction MLB -9 +9 +25 ours -9 +8 +24 less +0.7 -1.0 -0.9 (0.8 0.6 0.6) | place less MLB +0.5 -0.4 +0.4
+    two strikes                                n  4445 | direction MLB -10 +9 +26 ours -10 +7 +23 less -0.3 -2.1 -3.0 (0.8 0.5 0.5) | place less MLB -0.2 -0.5 -0.4
+    hitter ahead                               n  1355 | direction MLB -7 +11 +28 ours -7 +10 +25 less +0.7 -1.1 -2.4 (1.2 0.8 1.2) | place less MLB +1.0 +0.1 +0.0
+    fair balls only                            n  4610 | direction less MLB 10 50 90 -0.4 -1.0 -1.7
+    type CU                                    n  6186 | direction MLB -8 +10 +26 ours -9 +8 +24 less -0.1 -1.5 -1.7 (0.7 0.5 0.4) | place less MLB +0.1 -0.3 +0.3
+    type KC                                    n  2379 | direction MLB -12 +7 +24 ours -10 +7 +23 less +2.3 -0.5 -1.4 (0.9 0.8 0.8) | place less MLB +1.0 +0.5 +0.2
+    at the same place, the middle of the direction, MLB | ours | n:  0-20 in -18.8 | -17.6 | 316 ; 20-25 in -10.6 | -9.7 | 575 ; 25-30 in -3.0 | -3.7 | 1106 ; 30-36 in +4.5 | +3.7 | 2096 ; 36-42 in +12.2 | +11.1 | 2269 ; 42-60 in +22.2 | +20.8 | 2234
+    with MLB's own places given to ours, direction less MLB 10 50 90: +0.0 -1.2 -2.0
+## (2026,) types in the cells: {(3.0, 'SL'): 41137, (3.0, 'ST'): 24027, (3.0, 'SV'): 1211, (4.0, 'CU'): 16527, (4.0, 'KC'): 4790, (4.0, 'CS'): 53}
+#### (2026,) RvL slider: touched 7349 of 10379 swings, 190 pitchers, 408 hitters; missed MLB 29.2 ours 24.2 of 100
+  direction 5 10 25 50 75 90 95: MLB -19.4 -13.2 -2.4 +9.1 +19.8 +28.5 +33.7 | ours -17.0 -11.7 -2.6 +7.5 +17.6 +26.5 +31.8 | less +2.4 +1.5 -0.3 -1.7 -2.2 -2.0 -1.9 (0.8 0.6 0.6 0.5 0.5 0.5 0.6)
+  place     5 10 25 50 75 90 95: MLB 18.8 22.7 28.8 35.3 41.8 47.0 50.0 | ours 19.6 22.8 28.3 34.7 41.0 46.5 49.9
+    speed, mph under 82.3                      n  2539 | direction MLB -10 +13 +30 ours -10 +9 +29 less +0.8 -3.1 -1.5 (1.3 0.8 0.9) | place less MLB -0.5 -1.5 -0.5
+    speed, mph 82.3 to 86.0                    n  2473 | direction MLB -13 +9 +29 ours -12 +8 +26 less +1.0 -1.4 -2.6 (0.8 0.7 0.9) | place less MLB -0.0 -0.6 -0.5
+    speed, mph over 86.0                       n  2337 | direction MLB -16 +6 +26 ours -13 +5 +24 less +2.2 -0.4 -1.6 (0.9 0.8 1.0) | place less MLB +0.8 +0.2 +0.3
+    height, ft under 1.8                       n  1725 | direction MLB -3 +15 +31 ours -3 +14 +30 less +0.4 -1.4 -1.0 (1.2 0.7 0.9) | place less MLB +0.6 -0.2 -0.1
+    height, ft 1.8 to 2.3                      n  2774 | direction MLB -9 +11 +29 ours -8 +9 +28 less +1.1 -1.5 -0.8 (0.8 0.7 0.6) | place less MLB -0.5 -0.7 +0.0
+    height, ft over 2.3                        n  2850 | direction MLB -19 +3 +26 ours -17 +1 +20 less +2.0 -1.7 -6.0 (0.9 0.7 1.0) | place less MLB +0.5 -0.9 -2.3
+    side, ft inside under -0.0                 n  2653 | direction MLB -19 +1 +19 ours -17 -0 +17 less +1.9 -1.0 -1.7 (0.7 0.7 0.6) | place less MLB +0.9 -0.9 -0.9
+    side, ft inside -0.0 to 0.4                n  2641 | direction MLB -10 +10 +27 ours -9 +8 +25 less +0.9 -1.9 -2.3 (0.9 0.6 0.6) | place less MLB -0.3 -0.9 -0.6
+    side, ft inside over 0.4                   n  2055 | direction MLB -1 +19 +36 ours -1 +16 +33 less +0.2 -2.8 -2.4 (0.9 0.6 0.8) | place less MLB +0.2 -0.2 -0.3
+    mph under his fastball under 8.2           n  2430 | direction MLB -15 +6 +26 ours -13 +5 +24 less +1.5 -1.0 -1.8 (0.9 0.8 0.9) | place less MLB +0.1 +0.2 -0.0
+    mph under his fastball 8.2 to 10.9         n  2471 | direction MLB -13 +9 +29 ours -12 +7 +26 less +1.4 -1.5 -2.8 (1.0 0.8 0.9) | place less MLB +0.4 -0.7 -0.3
+    mph under his fastball over 10.9           n  2448 | direction MLB -11 +13 +31 ours -9 +10 +29 less +1.9 -2.9 -1.4 (1.0 0.7 0.9) | place less MLB -0.3 -1.5 -0.3
+    break toward the hitter, in under 4.0      n  2389 | direction MLB -13 +8 +27 ours -13 +6 +24 less +0.6 -1.8 -2.8 (0.8 0.9 0.9) | place less MLB -0.5 -0.8 -0.9
+    break toward the hitter, in 4.0 to 9.6     n  2404 | direction MLB -14 +9 +28 ours -12 +7 +26 less +2.0 -1.6 -2.1 (1.0 0.8 0.7) | place less MLB +0.3 -0.5 -0.6
+    break toward the hitter, in over 9.6       n  2556 | direction MLB -12 +11 +30 ours -10 +9 +29 less +2.2 -1.6 -0.8 (0.9 0.9 0.9) | place less MLB +0.4 -0.7 +0.2
+    rise, in under -0.7                        n  2364 | direction MLB -15 +8 +27 ours -12 +8 +26 less +2.9 -0.0 -0.7 (0.8 0.9 0.9) | place less MLB +1.2 +0.5 +0.3
+    rise, in -0.7 to 2.9                       n  2568 | direction MLB -12 +9 +28 ours -12 +8 +27 less +0.6 -1.7 -1.8 (0.9 0.7 0.8) | place less MLB -0.2 -0.6 -0.4
+    rise, in over 2.9                          n  2417 | direction MLB -12 +10 +30 ours -12 +7 +27 less +0.6 -3.1 -3.3 (1.1 0.9 0.9) | place less MLB -1.0 -1.6 -1.2
+    arm angle, deg under 31.2                  n  2452 | direction MLB -12 +11 +30 ours -10 +9 +29 less +1.8 -2.0 -1.4 (1.0 1.0 0.9) | place less MLB +0.3 -1.0 -0.6
+    arm angle, deg 31.2 to 40.7                n  2480 | direction MLB -13 +8 +28 ours -12 +7 +26 less +1.4 -1.3 -2.0 (0.9 0.9 0.9) | place less MLB +0.3 -0.4 -0.4
+    arm angle, deg over 40.7                   n  2413 | direction MLB -14 +8 +28 ours -12 +7 +25 less +1.2 -1.9 -2.7 (0.8 0.8 0.8) | place less MLB -0.2 -0.5 -0.6
+    no strikes                                 n  1671 | direction MLB -11 +11 +29 ours -9 +10 +28 less +2.3 -0.6 -1.5 (1.3 0.8 0.9) | place less MLB +0.5 +0.3 +0.1
+    one strike                                 n  2196 | direction MLB -14 +9 +28 ours -12 +7 +26 less +2.1 -1.7 -2.2 (1.2 0.7 0.9) | place less MLB -0.2 -1.1 -0.6
+    two strikes                                n  3482 | direction MLB -14 +8 +28 ours -13 +6 +26 less +0.6 -2.1 -2.0 (0.7 0.7 0.7) | place less MLB +0.2 -0.7 -0.5
+    hitter ahead                               n  1911 | direction MLB -12 +10 +29 ours -11 +8 +27 less +0.9 -2.0 -2.4 (1.1 0.7 0.9) | place less MLB -0.5 -1.1 -0.5
+    fair balls only                            n  3340 | direction less MLB 10 50 90 +0.8 -0.2 -0.7
+    type SL                                    n  4783 | direction MLB -13 +9 +28 ours -12 +7 +25 less +1.2 -2.1 -2.7 (0.6 0.7 0.6) | place less MLB -0.1 -0.6 -0.8
+    type ST                                    n  2276 | direction MLB -12 +11 +30 ours -10 +10 +29 less +1.9 -1.4 -0.5 (1.1 0.8 0.9) | place less MLB -0.3 -0.6 -0.1
+    at the same place, the middle of the direction, MLB | ours | n:  0-20 in -21.1 | -18.8 | 455 ; 20-25 in -11.3 | -9.7 | 613 ; 25-30 in -3.2 | -2.5 | 1090 ; 30-36 in +5.7 | +5.3 | 1717 ; 36-42 in +14.8 | +13.7 | 1686 ; 42-60 in +25.7 | +24.7 | 1772
+    with MLB's own places given to ours, direction less MLB 10 50 90: +1.5 -0.7 -1.4
+#### (2026,) LvR curve: touched 7418 of 10333 swings, 256 pitchers, 294 hitters; missed MLB 28.2 ours 27.4 of 100
+  direction 5 10 25 50 75 90 95: MLB -20.0 -13.5 -3.4 +7.6 +17.3 +25.7 +30.4 | ours -16.5 -11.3 -2.5 +7.1 +16.6 +25.0 +30.2 | less +3.5 +2.2 +1.0 -0.4 -0.7 -0.7 -0.3 (0.7 0.8 0.6 0.5 0.5 0.6 0.5)
+  place     5 10 25 50 75 90 95: MLB 19.1 23.2 29.7 36.4 42.4 47.6 50.4 | ours 20.2 23.5 29.1 35.5 41.7 47.2 50.5
+    speed, mph under 79.7                      n  2445 | direction MLB -10 +12 +28 ours -8 +9 +27 less +1.3 -2.3 -1.0 (1.0 0.6 0.7) | place less MLB -1.6 -2.2 -0.6
+    speed, mph 79.7 to 83.3                    n  2635 | direction MLB -13 +7 +25 ours -11 +7 +24 less +1.4 +0.0 -0.5 (0.9 0.7 0.7) | place less MLB +0.0 -0.7 -0.5
+    speed, mph over 83.3                       n  2338 | direction MLB -17 +4 +22 ours -14 +5 +23 less +3.3 +0.7 +0.4 (1.1 0.7 0.8) | place less MLB +1.5 +0.3 +0.5
+    height, ft under 1.6                       n  1636 | direction MLB -3 +13 +28 ours -4 +12 +27 less -0.8 -1.4 -0.2 (0.9 0.7 0.9) | place less MLB -1.3 -1.5 -0.6
+    height, ft 1.6 to 2.1                      n  2704 | direction MLB -9 +9 +27 ours -8 +9 +26 less +0.3 -0.7 -1.1 (0.8 0.5 0.7) | place less MLB -0.8 -1.4 -0.4
+    height, ft over 2.1                        n  3078 | direction MLB -20 +1 +22 ours -16 +3 +22 less +3.8 +1.1 -0.4 (0.9 0.8 0.9) | place less MLB +1.5 +0.1 +0.5
+    side, ft inside under -0.2                 n  2739 | direction MLB -20 -0 +16 ours -16 +0 +17 less +3.2 +0.9 +0.5 (1.0 0.7 0.6) | place less MLB +1.1 -0.2 +0.1
+    side, ft inside -0.2 to 0.3                n  2605 | direction MLB -10 +9 +24 ours -8 +8 +24 less +1.2 -0.7 +0.3 (0.8 0.6 0.5) | place less MLB -0.6 -1.2 -0.5
+    side, ft inside over 0.3                   n  2074 | direction MLB -3 +16 +32 ours -2 +15 +31 less +1.2 -1.8 -0.9 (1.2 0.7 0.5) | place less MLB -0.1 -0.9 -0.0
+    mph under his fastball under 11.9          n  2374 | direction MLB -16 +5 +23 ours -14 +5 +23 less +2.7 +0.5 -0.5 (0.9 0.6 0.9) | place less MLB +1.1 -0.1 -0.2
+    mph under his fastball 11.9 to 14.6        n  2515 | direction MLB -13 +8 +26 ours -11 +7 +25 less +2.4 -0.4 -1.0 (1.0 0.6 0.9) | place less MLB -0.3 -1.0 -0.5
+    mph under his fastball over 14.6           n  2529 | direction MLB -10 +11 +28 ours -9 +9 +27 less +1.4 -1.4 -0.1 (1.0 0.6 0.8) | place less MLB -0.4 -1.4 -0.2
+    break toward the hitter, in under 6.5      n  2371 | direction MLB -14 +6 +24 ours -12 +6 +23 less +1.5 -0.8 -0.8 (1.2 0.6 0.6) | place less MLB +0.3 -0.8 -0.7
+    break toward the hitter, in 6.5 to 11.3    n  2637 | direction MLB -14 +7 +25 ours -12 +7 +25 less +2.6 +0.0 +0.1 (0.8 0.6 0.9) | place less MLB +0.7 -0.7 -0.5
+    break toward the hitter, in over 11.3      n  2410 | direction MLB -12 +10 +28 ours -9 +9 +27 less +2.3 -0.7 -1.3 (0.9 0.9 0.8) | place less MLB -0.3 -1.2 +0.2
+    rise, in under -12.5                       n  2394 | direction MLB -14 +6 +24 ours -12 +7 +24 less +2.3 +0.3 -0.4 (1.0 0.7 0.9) | place less MLB +0.4 -0.9 -0.2
+    rise, in -12.5 to -8.4                     n  2557 | direction MLB -13 +8 +25 ours -11 +7 +25 less +2.5 -0.5 -0.4 (1.2 0.6 0.7) | place less MLB +0.4 -0.9 -0.2
+    rise, in over -8.4                         n  2467 | direction MLB -12 +9 +27 ours -11 +8 +26 less +1.3 -1.1 -1.2 (1.1 0.6 0.9) | place less MLB +0.2 -0.8 -0.7
+    arm angle, deg under 37.6                  n  2360 | direction MLB -13 +8 +26 ours -10 +8 +26 less +2.8 -0.1 -0.5 (1.1 0.6 0.8) | place less MLB +0.5 -1.2 -0.2
+    arm angle, deg 37.6 to 45.5                n  2504 | direction MLB -14 +7 +26 ours -12 +7 +25 less +1.9 -0.1 -0.9 (1.1 0.7 0.7) | place less MLB +0.4 -0.5 -0.2
+    arm angle, deg over 45.5                   n  2549 | direction MLB -13 +8 +25 ours -12 +7 +25 less +1.7 -1.0 -0.5 (0.8 0.6 0.9) | place less MLB +0.3 -1.0 -0.7
+    no strikes                                 n  1800 | direction MLB -11 +9 +26 ours -7 +10 +27 less +4.0 +1.6 +0.8 (1.0 0.7 0.7) | place less MLB +1.9 +0.6 +0.5
+    one strike                                 n  2132 | direction MLB -13 +8 +26 ours -10 +7 +25 less +2.2 -0.4 -1.0 (1.3 0.6 0.9) | place less MLB -0.1 -0.8 -0.4
+    two strikes                                n  3486 | direction MLB -15 +7 +25 ours -13 +5 +24 less +1.8 -1.5 -1.2 (0.8 0.6 0.6) | place less MLB +0.2 -1.6 -0.9
+    hitter ahead                               n  1405 | direction MLB -12 +8 +26 ours -10 +9 +26 less +2.0 +0.3 +0.2 (1.1 0.8 1.1) | place less MLB +0.2 -0.4 -0.3
+    fair balls only                            n  3641 | direction less MLB 10 50 90 +1.3 +0.3 +0.2
+    type CU                                    n  5472 | direction MLB -13 +8 +26 ours -11 +7 +25 less +2.1 -0.6 -0.4 (0.8 0.5 0.6) | place less MLB +0.1 -1.0 -0.3
+    type KC                                    n  1931 | direction MLB -15 +6 +25 ours -12 +7 +24 less +2.6 +0.4 -1.2 (1.0 0.8 1.1) | place less MLB +0.8 -0.4 -0.8
+    at the same place, the middle of the direction, MLB | ours | n:  0-20 in -23.1 | -19.0 | 427 ; 20-25 in -11.8 | -10.4 | 525 ; 25-30 in -4.3 | -3.2 | 961 ; 30-36 in +3.4 | +3.9 | 1677 ; 36-42 in +11.6 | +11.8 | 1850 ; 42-60 in +21.8 | +22.3 | 1962
+    with MLB's own places given to ours, direction less MLB 10 50 90: +2.0 +0.6 -0.2
+#### (2026,) RvR curve: touched 3497 of 5045 swings, 234 pitchers, 298 hitters; missed MLB 30.7 ours 32.4 of 100
+  direction 5 10 25 50 75 90 95: MLB -14.3 -8.8 -0.1 +9.5 +18.8 +26.3 +31.2 | ours -13.8 -9.0 -1.2 +7.4 +16.0 +23.8 +28.5 | less +0.5 -0.2 -1.1 -2.1 -2.8 -2.5 -2.7 (1.0 0.9 0.7 0.6 0.6 0.7 0.8)
+  place     5 10 25 50 75 90 95: MLB 21.3 25.5 30.7 36.7 42.9 47.4 50.0 | ours 22.1 25.2 30.4 36.2 41.8 47.2 50.5
+    speed, mph under 79.3                      n  1101 | direction MLB -2 +16 +31 ours -6 +10 +27 less -3.5 -5.5 -4.5 (0.9 0.9 1.0) | place less MLB -2.3 -2.3 -0.5
+    speed, mph 79.3 to 83.5                    n  1271 | direction MLB -6 +10 +25 ours -9 +8 +23 less -2.3 -2.1 -1.8 (1.1 0.9 1.0) | place less MLB -1.1 -0.3 +0.7
+    speed, mph over 83.5                       n  1125 | direction MLB -14 +4 +20 ours -12 +4 +20 less +2.0 +0.3 -0.0 (1.2 0.9 1.1) | place less MLB +1.1 +1.4 +0.6
+    height, ft under 1.6                       n   757 | direction MLB -2 +12 +26 ours -4 +10 +24 less -1.2 -1.9 -1.4 (1.4 0.9 1.2) | place less MLB -0.4 +0.2 +0.0
+    height, ft 1.6 to 2.2                      n  1264 | direction MLB -6 +11 +28 ours -8 +8 +25 less -1.9 -2.7 -3.1 (0.9 0.8 1.5) | place less MLB -1.3 -1.0 -0.6
+    height, ft over 2.2                        n  1476 | direction MLB -14 +6 +26 ours -12 +5 +22 less +1.5 -1.6 -3.1 (1.3 0.9 0.9) | place less MLB +0.8 -0.1 -0.2
+    side, ft inside under -0.5                 n   908 | direction MLB -11 +5 +19 ours -12 +4 +18 less -1.3 -1.4 -0.6 (1.3 0.9 0.8) | place less MLB -0.5 -0.1 +1.0
+    side, ft inside -0.5 to -0.0               n  1210 | direction MLB -7 +9 +24 ours -9 +7 +23 less -1.2 -2.0 -1.4 (1.4 0.8 1.0) | place less MLB -0.8 -0.8 -0.2
+    side, ft inside over -0.0                  n  1379 | direction MLB -7 +14 +31 ours -7 +11 +27 less +0.7 -2.9 -3.5 (1.7 1.0 0.9) | place less MLB +0.2 -0.6 -0.7
+    mph under his fastball under 11.7          n  1180 | direction MLB -13 +5 +20 ours -12 +4 +19 less +0.9 -0.7 -0.7 (1.0 0.9 0.9) | place less MLB -0.2 +0.3 +0.4
+    mph under his fastball 11.7 to 14.5        n  1183 | direction MLB -7 +10 +26 ours -8 +7 +23 less -1.1 -2.8 -2.7 (1.4 0.8 0.9) | place less MLB -0.5 -0.5 -0.7
+    mph under his fastball over 14.5           n  1134 | direction MLB -3 +14 +31 ours -5 +11 +28 less -2.2 -3.4 -3.3 (1.1 1.1 1.0) | place less MLB -1.0 -1.3 -0.0
+    break toward the hitter, in under -12.0    n  1096 | direction MLB -4 +13 +28 ours -7 +9 +25 less -3.2 -3.9 -3.3 (1.3 1.0 1.2) | place less MLB -2.0 -1.4 -0.5
+    break toward the hitter, in -12.0 to -6.8  n  1227 | direction MLB -8 +9 +26 ours -9 +7 +24 less -1.0 -1.9 -2.0 (1.4 0.9 1.1) | place less MLB -1.2 -0.6 +0.1
+    break toward the hitter, in over -6.8      n  1174 | direction MLB -12 +7 +24 ours -10 +6 +22 less +2.2 -0.5 -1.9 (1.0 1.1 1.4) | place less MLB +0.8 +0.6 -0.1
+    rise, in under -11.9                       n  1184 | direction MLB -7 +9 +26 ours -8 +7 +23 less -1.0 -2.2 -2.9 (1.1 1.0 1.2) | place less MLB -0.7 -0.4 +0.2
+    rise, in -11.9 to -7.8                     n  1182 | direction MLB -10 +9 +26 ours -9 +8 +24 less +1.2 -1.4 -2.7 (1.4 0.6 1.1) | place less MLB +0.4 -0.2 -0.7
+    rise, in over -7.8                         n  1131 | direction MLB -9 +10 +26 ours -10 +7 +24 less -1.2 -2.9 -2.1 (1.2 1.1 1.1) | place less MLB -0.9 -1.0 -0.2
+    arm angle, deg under 37.5                  n  1127 | direction MLB -4 +12 +28 ours -7 +9 +25 less -2.8 -3.4 -2.7 (1.3 0.8 1.2) | place less MLB -1.6 -1.2 -0.2
+    arm angle, deg 37.5 to 44.6                n  1158 | direction MLB -11 +9 +25 ours -10 +7 +24 less +0.9 -1.3 -1.1 (1.4 0.9 1.6) | place less MLB -0.2 -0.1 +0.7
+    arm angle, deg over 44.6                   n  1211 | direction MLB -11 +8 +26 ours -10 +6 +23 less +0.6 -1.9 -2.8 (1.2 0.9 1.1) | place less MLB -0.5 -0.3 -1.0
+    no strikes                                 n   633 | direction MLB -8 +10 +27 ours -6 +10 +26 less +1.5 -0.4 -0.7 (1.6 1.1 2.0) | place less MLB +1.1 +0.7 +0.8
+    one strike                                 n   969 | direction MLB -7 +9 +26 ours -8 +8 +24 less -0.7 -1.2 -1.8 (1.3 1.0 1.1) | place less MLB -0.7 -0.6 -0.0
+    two strikes                                n  1895 | direction MLB -10 +9 +26 ours -10 +6 +23 less -0.3 -3.1 -3.4 (1.2 0.7 0.8) | place less MLB -0.6 -0.9 -0.5
+    hitter ahead                               n   535 | direction MLB -8 +12 +29 ours -8 +9 +26 less -0.2 -2.6 -2.7 (2.3 0.9 2.3) | place less MLB +0.4 -1.0 +0.6
+    fair balls only                            n  1846 | direction less MLB 10 50 90 -0.8 -1.4 -1.7
+    type CU                                    n  2466 | direction MLB -8 +10 +27 ours -9 +8 +24 less -0.5 -2.2 -2.6 (1.0 0.7 1.0) | place less MLB -0.4 -0.5 -0.4
+    type KC                                    n  1014 | direction MLB -10 +8 +25 ours -10 +6 +22 less +0.2 -1.8 -2.5 (1.7 1.2 1.6) | place less MLB -0.4 -0.4 +0.0
+    at the same place, the middle of the direction, MLB | ours | n:  0-20 in -18.6 | -18.2 | 136 ; 20-25 in -10.1 | -9.5 | 169 ; 25-30 in -2.6 | -3.5 | 471 ; 30-36 in +4.5 | +3.8 | 851 ; 36-42 in +12.3 | +11.0 | 882 ; 42-60 in +22.4 | +20.8 | 984
+    with MLB's own places given to ours, direction less MLB 10 50 90: +0.1 -1.3 -2.0
