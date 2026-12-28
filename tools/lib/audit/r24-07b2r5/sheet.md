@@ -1,0 +1,123 @@
+# 7b2r5, the runner's clock: the build sheet
+
+**For a session that has read nothing else.** You will move a patch that already works in a scratch copy into `js/`, in two steps, and check that it does there what it did here. *You aren't asked to choose a number.* (Written Dec 28, 2026. Reports: `state.md` 561, 566, 570, 570g; rulings 566a, 570a, 570h.)
+
+## In plain words
+Today our fielders are too quick and our runners are too quick, and each hides the other. The patch puts both right, and changes how a runner decides.
+- **The runner** takes longer to get up to speed, and loses more at each base he rounds.
+- **The outfielder** takes longer to pick a ball up off the ground, always turns before he throws, and his throw home takes longer.
+- **The choice:** he judges his seconds to spare with an error, and goes if they beat what the score of the inning says he should ask.
+
+**Part A** is caught flies (tag-ups). **Part B** is hits. A can ship alone; **B never without A** (the lever is built so it can't be).
+
+## The lever
+One new word in `js/core/tune.js`, in `BALL`, after `pickTurn` : **`clock: null`** (off; the game must then be byte for byte what it is).
+```
+clock: { tau: 0.74, turn: { from: 30, to: 120, least: 0, most: 0.45 }, home: 0.42, third: 0.15, sure: 0.2, hits: null }     part A   (arms/a5.json)
+  hits: { pick: 0.33, round: 0.33, unsure: 0.5, care: 0.3, wait: 0.4, front: 0.65, see: 0.5 }                              part B   (arms/b5.json)
+```
+All are seconds but `turn.from` and `turn.to` (degrees). `clock` holds all it needs: with it on, `pickTurn` and `catchTurn` aren't read where it acts.
+
+**The base is arm `g4`** (`../r24-07b2h4/arms/g4.json`; copied as `arms/g4.json`). The levers stay off by default; the arms turn them on.
+
+## Part A: caught flies
+| Word | Value | What it is | Where it was measured | Sure of it? |
+|---|---|---|---|---|
+| `tau` | .74 s | how he gets up to speed: a curve, not a steady push | 561 part 2: 1,573 batter-seasons of Savant's 90-ft splits (.65 to .85) | measured |
+| `turn.most` | .45 s | an outfielder's turn before he throws, when he ran straight away from the base; none under 30 degrees, all of it from 120 | size 570 (fit .41; 2026 .49), ruled 570a. The 30 and 120 are 548's | size measured; **the 30 and 120 are a choice** |
+| `home` | .42 s | more on an outfielder's throw to the plate | 561, 570, 570g: six ways, .38 to .43 | size measured; **the cause is a guess** (570h) |
+| (third) | 0 | nothing more on a throw to third | 570g: .00 (.03) | measured |
+| `third` | .15 s | more a runner asks before he tags for third | 570: .13 to .23 | measured; why, a guess |
+| `sure` | .20 s | his error in judging | 561 part 3 (the fit says .17 home, .33 third) | measured, rounded |
+| the price | by outs **after** the catch | how sure he must be to go | 570 (561 read it with the outs before: a slip, mended) | worked out from the run table |
+| catch to release | .95 .90 .95 | **not changed:** `POS`'s own | 570: MLB asks 1.03 (2026 .89) | measured |
+
+**What changes, function by function.** The old and new lines are what `clock75.py` puts in; `diff` its copy against `js/` to see them in place.
+
+1. **`ball.js`, new helpers before `arrive`:** `clockDist`, `clockRun` (the curve and its inverse), `clockAsk` (what he asks), `clockErr` (his error, scaled by his Baserunning), `clockTurn`.
+   - *What he asks for base b:* `hypot(sd, .12) x z`, z being how sure he must be: second .583 (72 of 100); third .613 .613 1.282 (73 73 90); home 1.476 .674 -.202 (93 75 42), by 0, 1, 2 outs. Third and home are `BALL.breakEven`'s own chances; second's 72 is from the run table (561).
+2. **`ball.js`, `tagTimes`, his run:**
+   - old `const tRun = leave + runTime(90, run.speed, 0);`
+   - new: `clockRun(90, run.speed, 0, clock.tau)` in place of `runTime(..)`.
+3. **`ball.js`, `tagTimes`, the throw leaves:**
+   - old `free.t + fd.xfer + (the turn, only home, only with catchTurn)`
+   - new `free.t + fd.xfer + (the turn, to home and to third, if the outfielder who caught it throws) + (home, if an outfielder throws to the plate)`.
+   - *Not on* an infielder's throw or a steal of home: no play of MLB's measured those (570h).
+4. **`ball.js`, new `tagupAsk(g, from, run)`,** exported: `{ ask, sd }`, with `g.outs + 1` (the game asks before it counts the catch).
+5. **`manager.js`, `cpu.tagup`:**
+   - old `tagupOdds(.., his judge error) >= need`
+   - new `tagupOdds(.., an error of sd) >= the chance that ask is worth`, that is 1 / (1 + e^(-ask / playSd)).
+   - `need` stays above it: with none for his base he still can't go. *It isn't read for its value any more.*
+6. **`ball.js`, `tagup`'s drawing:** a runner put out is drawn where the new curve has him (`clockDist` for `runDist`). Looks only.
+
+**What it replaces:** `CPU.tagup.need` (.8 and .6), `BALL.catchTurn` (home only), and on tag-ups `accel` and `RUN.judge`'s size.
+
+## Part B: hits
+| Word | Value | What it is | Where it was measured | Sure of it? |
+|---|---|---|---|---|
+| `pick` | .33 s | more to pick a ball up off the ground than to throw a caught one | 561 part 2; 566 on `g4` (.32 to .37) | measured |
+| (the arm) | whole | he throws as hard on a hit as on a fly | 561 part 2, Savant's throws | measured |
+| `round` | .33 s | lost at each base rounded | 561 part 2: two published runs (.29, .34) | **thin:** two runs, one fast player |
+| `unsure` | .50 s | his error under two out, or two bases ahead | 561 part 3 | measured; .4 fits as well |
+| `care` | .30 s | more asked at third under two out, and by the batter always | 561 part 3 | measured, not fitted again; why, a guess |
+| `wait` | .40 s | the runner on second goes later on a ball in the air | 561 (.45), 566 (.40) | measured on paper; why, a guess |
+| `front` | .65 s | ... and sooner on a grounder in front of him | 561 part 3 | measured; why, a guess |
+| `see` | .50 s | ... and waits to see any other grounder through | 561 part 3 | measured; why, a guess |
+| already moving | 5 ft/s | **not changed:** `shuffleV` | 561b | **a guess**, our own number |
+
+**What changes:**
+1. **`arrive`:** old `t0 + runTime(d, speed, v0) + bases rounded x turn`; new `t0 + clockRun(d, speed, v0, tau) - (batter only: tau - speed / (2 accel)) + bases rounded x round`. *The batter's part keeps home to first as long as it was (3.957 s against 3.960 at 27.5 ft/s).* 🚩 **Every runner on every ball in play uses `arrive`,** so force plays and double plays move too.
+2. **`runTrack`, drawing:** the same swap as A6.
+3. **`hit`, `readyFor`:** an outfielder's throw to any base, at any runner: `tp + xfer + pick + his turn + (home, to the plate)`. The old rules (`gather` less `chargeGain`, and `pickTurn` on some throws) stay for infielders and for the lever off.
+4. **`hit`, `eff`:** an outfielder's arm is whole (old: `ofEffort`, 55 of 100 on a short throw).
+5. **`hit`, `start`:** the runner on second only: `+ wait` on both kinds of ball in the air; `- front` on a grounder in front; `+ see` on any other. Not when he is going, nor with two out.
+6. **`hit`, runners:** the error is `clockErr(run, sd)` for `RUN.judge`; the ask is `clockAsk(..) + care` for `dareFor`. `sd` is `unsure` under two out and first to home, else `sure`.
+7. **`hit`, the batter:** `sure` going to second or home, `unsure` and `care` going to third, with any outs. The old first test (`margin > dB * .5`) goes. *He is still never thrown out stretching.*
+
+**What it replaces:** `BALL.turn`, `accel` for runners, `ofEffort`, `gather` and `chargeGain` for outfielders, `pickTurn`, `dareBat3`, `dare` for the batter, `dareFor`. **Leave them all in `tune.js`:** the lever off still needs them.
+
+**Not moved, on purpose:** steals and leads (`runTime` in `stealMargin`), a runner going back to his base, the infield's own choices, `RUN.read`, `halfway`, `dropRead`, `throwLong`.
+
+## Three choices of mine (Claude's defaults) you may meet
+1. **`breakEven`'s own chances price a tag-up,** not the finer run table of 570 (third 67 and 89, home 74 and 33). One table for both parts; it moves what he asks by .05 s at most. It is what 570 played.
+2. **The turn is .45 on hits too.** 570a ruled it "on both bases"; 561 and 566 had .50 on hits. One outfielder, one turn.
+3. **`home` goes on the throw home on a double too.** 🚩 It is an outfielder's throw to the plate, but it was measured on flies and singles, not there. It gives the runner more time, so it makes a known miss worse (57 go, MLB 43). 561 found that doubles with two out ask for about .4 s less, or for a runner less sure (.7 s); the plays couldn't tell which. *I left it on, as every scratch season had it.*
+
+## How to build it
+1. Start from the work branch. Read `gates.md`: the misses named there are **left open: don't tune at them.**
+2. `sh copy75.sh /root/w/copy75; python3 -I clock75.py /root/w/copy75` makes the scratch game. `clock75.py` also takes a clean copy of the game, which is the cleanest thing to `diff`.
+3. **Part A into `js/`:** items A1 to A6, with `hits` in the lever but not acting. Put the comments in the game's own words. Then part B in a session or commit of its own.
+4. **Prove it is the same game:** lever off, `node tools/gametest.js 1000 7` gives **`7aa3cff8`**. Lever on, a season from your `js/` must be the scratch copy's file for file (same seed; only `manifest.json` differs).
+   `sh copy75.sh /root/w/built` then takes your built `js/` (don't run `clock75.py` on it again).
+5. **Tests to write** (`tools/tests/ball.test.js`; 7b2r3's test there is the pattern):
+   - off: tag-up odds as today;
+   - A: running away from the base, the throw leaves .45 s later to third and .45 + .42 to home; coming in, 0 and .42; an infielder, 0 and 0;
+   - the values below.
+6. Run `node tools/test.js`, `node tools/gametest.js 1000 7`, `node tools/e2e/boot-check.js`.
+
+**Values to test against**
+| | 25 ft/s | 27.5 | 30 |
+|---|---|---|---|
+| 90 ft from a standing start: new (old) | 4.338 (4.225) | 4.009 (3.960) | 3.735 (3.750) |
+| 70 ft (off a 20 ft lead), already at 5 ft/s | 3.386 (3.200) | 3.142 (3.006) | 2.938 (2.854) |
+
+| What he asks, seconds | none out | one out | two out |
+|---|---|---|---|
+| Tag-up to third (outs before the catch) | .293 | .449 | |
+| Tag-up home | .157 | -.047 | |
+| On a hit, one base on: third | .615 | .615 | .299 |
+| On a hit, home from second | .759 | .347 | -.047 |
+| First to home | .759 | .347 | -.104 |
+| The batter: second | .136 | .136 | .136 |
+| The batter: third | .615 | .615 | .959 |
+
+## How to play and score it
+```
+for a in g4 a5 b5; do COPY=/root/w/copy75 sh ../r24-07b2r2/play50.sh /root/w/r75 $a arms/$a.json 104 105 106 107; done     (twelve seasons, about 15 minutes)
+python3 -W ignore season75.py /root/w/r75 a5        python3 -W ignore season75.py /root/w/r75 b5        python3 -W ignore sea75.py b5 g4
+```
+The readers need MLB's plays on the machine (`/root/w9/m.pkl`, `/root/w/bip`, `/root/w/outparks`); without them, your numbers must match `out/season-a5.txt`, `out/season-b5.txt` and `out/second.txt`, which hold everything asked: tries and outs of every running play by outs and field, and a team-game's runs, doubles, triples, double plays and sacrifice flies. **Same seeds, same code: they match exactly, or the build differs.**
+
+## Not in this build
+- **Only the lead runner may tag up** (`game.js`): a runner on second never moves up behind one on third. MLB's do. That is the next step, 7b2r6.
+- The low balls at the lines, the gaps, the wall: 7b2f5.
