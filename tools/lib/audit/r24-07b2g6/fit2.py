@@ -2,11 +2,23 @@
 from fit1 import *; from foul2 import tab,U2; from scipy.special import ndtr
 V0=dict(ce=-.0317,cu=1.529,su=2.675,ct=1.6758,st=1.835,sd=10.,at=0.,kg=1.,ka=1.,lu=0.,lt=0.,jam=0.); HV=dict(ce=.1,cu=.05,su=.3,ct=.05,st=.3,sd=1.,at=1.,kg=.1,ka=.05,lu=.03,lt=.03,jam=1.)
 def ready2(n=300000,s=1,a='g8',s0=70,W1=None):
-    X=ours6(a,s0=s0); x,D=ready1(X,n,s); W=dict(W0,**json.load(open(W1 or ME6+'/'+os.environ.get('W1','out/w1-D5s.json')))); u,xx,di,sp,la=turn1(x,D,W); x['u']=u; x['xx']=xx; x['di']=di; x['sp']=sp; x['ln']=la
+    X=ours6(a,s0=s0); bend(X); x,D=ready1(X,n,s); W=dict(W0,**json.load(open(W1 or ME6+'/'+os.environ.get('W1','out/w1-D5s.json')))); u,xx,di,sp,la=turn1(x,D,W); x['u']=u; x['xx']=xx; x['di']=di; x['sp']=sp; x['ln']=la
     b=lambda l:np.clip(np.digitize(l,[-20,0,10,20,30,40,50,60,70]),0,9); r=(X.r>1)&(abs(X.land)>45); k=b(X.la0); A=np.bincount(k[r&(X.c==2)],minlength=10)/np.maximum(np.bincount(k[r],minlength=10),1); x['ct']=A[b(la)]; return x,D,W
+LC=[5,12,20,30,45,60]; PC=np.arange(-85,86,10.); CV={}
+def bend(X):   # the game's own flight: degrees sideways between the bat and the landing, by launch and direction; and the direction off the bat that lands on each line
+    q=X[(X.r>1)&X.land.notna()]; c=(q.land-q.p).values; l=np.digitize(q.la0,LC); T_=[]
+    for i in range(7):
+        g=[]
+        for p in PC: j=(l==i)&(abs(q.p.values-p)<7); g.append(np.median(c[j]) if j.sum()>40 else np.nan)
+        g=pd.Series(g).interpolate(limit_direction='both').values; T_.append(g)
+    CV['t']=np.array(T_); f=np.linspace(-85,85,681); CV['hi']=np.array([f[np.argmin(abs(f+np.interp(f,PC,t)-45))] for t in T_]); CV['lo']=np.array([f[np.argmin(abs(f+np.interp(f,PC,t)+45))] for t in T_])
+def bent(p,la):
+    l=np.digitize(la,LC); o=np.array(p,float)
+    for i in range(7): j=l==i; o[...,j]=p[...,j]+np.interp(p[...,j],PC,CV['t'][i])
+    return o
 def way(x,V): return V['at']+x.ad0.values*V['ka']+V['kg']*(x.di.values-x.ad0.values)
 def pfoul(x,V):
-    K=[V['ce'],V['cu'],V['su'],V['ct'],V['st'],V['lu'],V['lt']]; g=glance(K,x.xx.values,x.ad0.values); p=way(x,V); s=V['sd']; ins=ndtr((45-p)/s)-ndtr((-45-p)/s); behind=np.abs(((x.di.values+180)%360)-180)>90; out=np.where(behind,1.,1-ins); return g+(1-g)*out*(1-x.ct.values),g
+    K=[V['ce'],V['cu'],V['su'],V['ct'],V['st'],V['lu'],V['lt']]; g=glance(K,x.xx.values,x.ad0.values); p=way(x,V); s=V['sd']*(1+V.get('sl',0.)*(np.clip(1-x.sp.values/(1.23*x.bat0.values+.2116*x.v.values),0,.7)-.2)); s=np.maximum(s,1); l=np.digitize(x.ln.values,LC); p=p+V.get('af',0.)*(x.front0.values-30)/10; ins=ndtr((CV['hi'][l]-p)/s)-ndtr((CV['lo'][l]-p)/s); behind=np.abs(((x.di.values+180)%360)-180)>90; out=np.where(behind,1.,1-ins); return g+(1-g)*out*(1-x.ct.values),g
 def res2(f,n,F,N): p,q=(f+.5)/(n+1),(F+.5)/(N+1); return (p-q)/np.sqrt(q*(1-q)+.01)*np.sqrt(N/N.sum())*100
 def tab2(x,p): k=np.digitize(x.ad,AB)*11+np.digitize(x.u,U2); return np.bincount(k,p,77),np.bincount(k,minlength=77)
 if __name__=='__main__':

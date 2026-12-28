@@ -23,8 +23,8 @@ def swing3(x,D,W,xx):   # the collision in three dimensions: the bat goes along 
     n3=np.cos(ti); n1=-np.tan(c)*n3; n2=-np.sqrt(np.maximum(1e-6,1-n3**2-n1**2)); nn=np.sqrt(n1**2+n2**2+n3**2); n1,n2,n3=n1/nn,n2/nn,n3/nn; v1,v3=np.cos(c),np.sin(c); a1,a2,a3=-v3*n2,v3*n1-v1*n3,v1*n2   # v x n, along the bat
     p1,p2,p3=-vb*np.cos(down)*np.cos(ad),vb*np.cos(down)*np.sin(ad),-vb*np.sin(down); bv,bn,ba=p1*v1+p3*v3,p1*n1+p2*n2+p3*n3,p1*a1+p2*a2+p3*a3; tow=np.where(x.R,-1,1)*x.hx.values*W['T3s']; spin=1.25*(x.vz.values*n3+tow*n2)
     th=np.arcsin(xx)+np.arctan2(-bn,-bv+va); co,si=np.cos(th),np.sin(th); Bn,Bt,An,At=bv*co+bn*si,-bv*si+bn*co,va*co,-va*si; H=dict(q=.2242,qs=.00091,grip=.2857,fric=.3); w=np.maximum(0,An-Bn); out=(1+H['q']+H['qs']*(160-np.hypot(va-bv,bn)))*w; g=H['grip']*(At-Bt-spin); sl=np.clip(g,-H['fric']*out,H['fric']*out); Vn,Vt=Bn+out,Bt+sl; ov,on=Vn*co-Vt*si,Vn*si+Vt*co
-    o1,o2,o3=ov*v1+on*n1+ba*a1,on*n2+ba*a2,ov*v3+on*n3+ba*a3; sp=np.sqrt(o1**2+o2**2+o3**2); return np.arcsin(np.clip(o3/sp,-1,1))/RAD,(np.arctan2(o2,o1)+ad)/RAD,sp
-W0.update(T3=0.,T3z=6.6,T3n=6.,T3s=1.); H0.update(T3=2.,T3z=1.,T3n=1.5,T3s=.15)
+    ba=ba*W['bk']; o1,o2,o3=ov*v1+on*n1+ba*a1,on*n2+ba*a2,ov*v3+on*n3+ba*a3; sp=np.sqrt(o1**2+o2**2+o3**2); return np.arcsin(np.clip(o3/sp,-1,1))/RAD,(np.arctan2(o2,o1)+ad)/RAD,sp
+W0.update(bk=1.,T3=0.,T3z=6.6,T3n=6.,T3s=1.); H0.update(bk=.1,T3=2.,T3z=1.,T3n=1.5,T3s=.15)
 def hist1(u,c,w): h=np.zeros((28,17)); np.add.at(h,(c,np.digitize(u,UE)),w); return h
 def hist2(u,k,w): h=np.zeros((6,17)); np.add.at(h,(k,np.digitize(u,UE)),w); return h
 def cell1(d): return np.digitize(d.ad,AB)*4+np.digitize(d.z,ZB6)

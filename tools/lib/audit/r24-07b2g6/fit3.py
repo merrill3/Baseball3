@@ -8,7 +8,7 @@ def spread(x,V): return V['sd']*(1+V['sl']*(lost(x)-.2))
 def tab3(ad,u,p,w): k=(np.digitize(ad,AB)*7+np.digitize(u,U3))*9+np.digitize(p,P3); return np.bincount(k,w,441).reshape(49,9)
 def res3(O,T1): n=T1.sum(1,keepdims=True); a=T1/np.maximum(n,1); b=O/np.maximum(O.sum(1,keepdims=True),1e-9); return ((b-a)/np.sqrt(a+.01)*np.sqrt(n/n.sum())*100).ravel()
 def deal(x,V,g,n=3,s=3):
-    r=np.random.default_rng(s); z=ndtri((np.arange(n)[:,None]+r.random((n,len(x))))/n); z=r.permuted(z,axis=0); p=way3(x,V)+spread(x,V)*z; back=np.abs(((x.di.values+180)%360)-180)>90; ok=(abs(p)<=45)&~back; return p,ok*(1-g)
+    r=np.random.default_rng(s); z=ndtri((np.arange(n)[:,None]+r.random((n,len(x))))/n); z=r.permuted(z,axis=0); p=bent(way3(x,V)+np.maximum(spread(x,V),1)*z,x.ln.values); back=np.abs(((x.di.values+180)%360)-180)>90; ok=(abs(p)<=45)&~back; return p,ok*(1-g)
 def our3(x,V,g): p,w=deal(x,V,g); r=np.random.default_rng(9); q=smear(p,x.ln.values,r); n=len(p); return tab3(np.tile(x.ad.values,n),np.tile(x.u.values,n),q.ravel(),w.ravel())
 def fair(q): q=q[(q.c==2)&q.land.notna()]; return q[abs(q.land)<=45]
 if __name__=='__main__':

@@ -36,3 +36,12 @@ A bat moving on Savant's tilted plane (33.1 degrees at 2.25 ft, 6.6 less a foot 
 - The collision's own direction with a middle, one spread and a gain leaves under half of what `g8`'s played seasons leave on the same table (5 in 10). The gain asked is 1.0 to 1.4 (6 in 10).
 - The spread is wider for weak contact (8 in 10).
 - The middle asked is +5 to +10 to the pull side, as the foul table's was (6 in 10).
+**A hole of mine found and mended:** the first look at links 2 and 3 left out the game's own flight, which carries a lifted ball 8 to 15 degrees sideways before it lands. All numbers of links 2 and 3 from before this line are void; fair or foul is now judged on the landing. Also put in: the bat's own grip on the part of the pitch along it (`bk`; .714 is the engine's own grip, no new number).
+**Got (link 3):** `g8` as played leaves 798. Three words (middle +13.8, spread 15.1, growth 3.5) on **Savant's own tilt** leave 1,211, and the gain asked there is **.98, that is none**; on link 1's own tilt (24) it is 1.33 and leaves 1,988, 1,116 with a fifth word. Told under half of g8's: **missed** (g8's sixteen numbers still fit the table better). MLB's middle runs 58 degrees across the turn at bat points 0 to 6 (told 15 to 30: missed, far more). Weak contact wider: held. Middle +5 to +10: missed (+14).
+**So links 1 and 3 disagree on one physical number:** the turn asks a tilt of 21 to 24 (277 to 309 left; 792 at Savant's 33), the direction asks Savant's 33.
+
+### Told for link 2's sizing (words of 1 and 3 frozen) and for a paper blind read (replay, not seasons), before either is read
+Two whole chains carried: **S** (Savant's tilt) and **B** (24 degrees, five direction words).
+- Foul table: both under 400 with four glance words (6 in 10), `g8` as played over 1,000 (7 in 10); lean words still take off a third or more (6 in 10).
+- Fouls by depth within 4 of MLB's 76 59 45 40 55 72 in five of six for one of the two (5 in 10); the far end too high.
+- Blind, no word sized on it: fair balls over 50 degrees within 1.5 of MLB's 11 of 100 (5 in 10); under 0 within 3 (6 in 10); 10 25 50 75 90 of the launch within 3 (5 in 10). S the worse of the two in the upper tail (7 in 10).
