@@ -30483,7 +30483,7 @@ Proofs: lever off `7aa3cff8`, all checks passed; `g8` `eb4c1a9b`; `cH` `d6790ee9
 | a runner on first, no hit | 38,122 | 0 | 0 | 0 |
 | nobody on first | 110,266 | 0 | 0 | 0 |
 
-- On every one of the 6,228 plays with `jump` or `quick`, the runner left when the word says, on the drawn play.
+- Of the 6,228 plays with `jump` or `quick`, the drawn play has the runner leaving when the word says on all 5,585 that can be read. On the other 643 the word puts his start at contact itself, which the drawing doesn't mark.
 - **`hb10`, the same season: none of the three, on any play.**
 
 **3. My own decisions (each Claude's default)**
