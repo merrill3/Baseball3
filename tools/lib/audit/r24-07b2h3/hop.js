@@ -1,0 +1,6 @@
+// 7b2h3 (563): the architect's quick run made again (r24arch/hop563.js), any rule: a ball straight up the middle, seconds to 105 and 130 ft, feet up there, where it stops.   node hop.js COPY
+const path=require('path'),B3=require(path.resolve(process.argv[2],'tools/lib/load.js')).loadCore(),SP=[-5314,-158,138.8,53.9];
+const R={'v0 as built':{},'v0 spin capped 5,000':{spinEnds:[-6000,5000]},'v1 rim held':{rim:1},'v1b loss off the rim':{rim:2},'v3 rim, by speed^2 (95, .45)':{rim:1,by:[95,.45]},'v4 v3, taper, cap 5,000':{rim:1,by:[95,.45],taper:[45,.02],spinEnds:[-6000,5000]},'v5 taper alone':{taper:[45,.02]}};
+const X=[[60,-30],[70,-30],[60,-15],[75,-10],[90,-10],[95,-20],[100,-5],[100,-8],[100,-15],[100,-25],[105,-25],[105,-30],[108,-18]];
+console.log('seconds to 130 ft / highest feet from 95 to 140 ft\n'+' '.repeat(30)+X.map(x=>x.join('/').padStart(9)).join(''));
+for(const n in R){B3.tune.BALL.ground=Object.assign({spin:SP,spinEnds:[-6000,9000],loss:.15,roll:6},R[n]);console.log(n.padEnd(30)+X.map(([ev,la])=>{const p=B3.ball.flight({ev,la,sp:0},null).pts;let t=NaN,h=0;for(let i=1;i<p.length;i++)if(p[i][4]>=130){t=p[i-1][0]+(130-p[i-1][4])/(p[i][4]-p[i-1][4])*(p[i][0]-p[i-1][0]);break;}for(const q of p)if(q[4]>=95&&q[4]<=140)h=Math.max(h,q[3]);return (t.toFixed(2)+'/'+h.toFixed(1)).padStart(9);}).join(''));}
