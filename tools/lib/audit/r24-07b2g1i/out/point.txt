@@ -1,0 +1,7 @@
+7b2g1i, the two points, written and pushed before either is scored. Every number from MLB alone (touched swings, hitter and cell held); error; 2026 alone.
+BOTH: the turn 1.513 degrees an inch at the plate's middle and 2.4 ft (MLB 1.561 fastballs, .008 by hitters, 2026 1.567; slow 1.573, .006, 1.578).
+  More a foot inside: fastballs .258 (.007; 2026 .251), cutters .188 (.009; .190), slow .130 (.005; .124). More a foot higher: .195 (.005; .199), .191 (.008; .196), .156 (.005; .153). As shares of 1.513 in meas-*.json. Cutters are read by themselves, being neither (Claude's default).
+  hand 1.44 and all else as m6. No own hand by side, no sideways term. Nothing fitted on the direction.
+m8: the place by side by the ball's angle: 4.409 in a foot inside (.034; 2026 4.370), +.568 a degree toward the hitter (.029; .572), +.038 a degree of the release's line x mph under the fastball (.004; .033). In the bench: ins 4.409 HELD, ang 1.42 and angs .095 ms (.40 in a ms, as m7).
+m8b, the contrast: the place by side one number for every ball, as the game's own form has it, with THAT form's own number from MLB: 4.532 (.037; 2026 4.621), HELD. The game's fitted number (5.13 in m4) isn't used: it would hand m8b the very fault m8 is here to mend (Claude's default, said now).
+Fitted as m4 to m7 were, from m4. The rule is the brief's: the angle only if m8 fails fewer pair gates past the draws' luck than m8b in 2024-25 AND in 2026; a tie is not fewer. No third point.
