@@ -1,0 +1,26 @@
+exit, launch | MLB fielded at (median, 90th) | OURS: stops at (the game said) ; s and mph at the median ; at the 90th || RECOMMENDED: bounces, stops at ; s and mph at the median ; at the 90th || the same with spin forgotten at every bounce: stops at
+ 55  -22 | 111 130 |  79 (70) ;    stopped   ;    stopped   || 3, 235 ; 2.07 s 31 mph ; 2.50 s 29 mph || 109
+ 55  -10 | 115 134 |  94 (85) ;    stopped   ;    stopped   || 2, 231 ; 2.06 s 30 mph ; 2.51 s 28 mph || 201
+ 65  -22 | 122 141 | 104 (95) ;    stopped   ;    stopped   || 3, 279 ; 1.96 s 38 mph ; 2.30 s 36 mph || 158
+ 65  -10 | 126 143 | 125 (115) ;    stopped   ;    stopped   || 2, 260 ; 2.01 s 34 mph ; 2.36 s 32 mph || 223
+ 75  -22 | 123 142 | 127 (120) ; 2.96 s  7 mph ;    stopped   || 3, 316 ; 1.86 s 44 mph ; 2.04 s 43 mph || 185
+ 75    0 | 136 154 | 266 (200) ; 1.75 s 39 mph ; 2.08 s 36 mph || 2, 321 ; 1.64 s 45 mph ; 1.93 s 42 mph || 321
+ 85  -10 | 134 153 | 227 (200) ; 1.97 s 32 mph ; 2.41 s 28 mph || 2, 334 ; 1.60 s 47 mph ; 1.88 s 45 mph || 304
+
+hard grounders into the outfield: seconds to 200 and 250 ft, ours then recommended
+80 -5 | ours 3.16 s 26 mph ; 5.00 s 12 mph | recommended 2.74 s 34 mph ; 3.91 s 24 mph
+95 -5 | ours 2.31 s 42 mph ; 3.21 s 33 mph | recommended 2.17 s 46 mph ; 2.99 s 37 mph
+105 -5 | ours 1.99 s 51 mph ; 2.72 s 42 mph | recommended 1.91 s 54 mph ; 2.60 s 44 mph
+110 -3 | ours 1.76 s 60 mph ; 2.38 s 51 mph | recommended 1.73 s 60 mph ; 2.34 s 51 mph
+
+MLB low balls (Savant, the file of 543): who had it first (of 100): pitcher, catcher, an infielder, an outfielder or nobody listed
+ 50-60 mph, -30 to -15 deg: n   576 | P 15.6  C  0.0  infield 83.3  outfield  1.0  none  0.0
+ 50-60 mph, -15 to -5 deg: n   535 | P  9.0  C  0.0  infield 90.5  outfield  0.6  none  0.0
+ 60-70 mph, -30 to -15 deg: n  2154 | P 10.3  C  0.0  infield 88.9  outfield  0.9  none  0.0
+ 60-70 mph, -15 to -5 deg: n  2217 | P  8.7  C  0.0  infield 90.0  outfield  1.3  none  0.0
+ 70-80 mph, -30 to -15 deg: n  3376 | P  7.4  C  0.0  infield 91.4  outfield  1.2  none  0.0
+ 70-80 mph, -15 to -5 deg: n  4484 | P  5.7  C  0.0  infield 92.6  outfield  1.7  none  0.0
+ 80-90 mph, -30 to -15 deg: n  5231 | P  4.7  C  0.0  infield 92.9  outfield  2.4  none  0.0
+ 80-90 mph, -15 to -5 deg: n  6531 | P  5.4  C  0.0  infield 88.5  outfield  6.2  none  0.0
+ 95-120 mph, -30 to -15 deg: n  6570 | P  3.7  C  0.0  infield 87.9  outfield  8.4  none  0.0
+ 95-120 mph, -15 to -5 deg: n 13839 | P  5.2  C  0.0  infield 75.2  outfield 19.5  none  0.0
