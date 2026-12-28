@@ -22354,3 +22354,150 @@ It retires what 547 listed. It refits the eight reaches (.88 to 1.36 of today's)
 6. **Logged:** about 10 ft of depth is not the ball (our infielder takes it at the first point he can; MLB's lets it come: a guess, for the reach's second pass); the dent may not be a dent (less spin off the bat reads the same); hard chops steeper than -10 ask for more than one number gives; medium balls (75 to 85 mph) come back .2 s too soon with n8.
 - **Checks after the merge:** paper only, nothing in `js/`; `gametest` pass, checksum `7aa3cff8`.
 - **Order now:** **7b2p2** (the engine build, running) with **7b2g1d, the bat's door on paper** (`07b2g1d-door.md`, report 554) beside it · **7b2h2, the ground's build** with the pitcher · then on paper, one at a time: 7b2r4, the runner's clock and choice · the outfielders to the gaps and hard grounders, with outside question 5 · 7b2o, the census · the infield's reach, second pass · the builds they open.
+
+## 554. Step 7b2g1d: the bat's door, tested again on paper. Open by the written rule, by a hair. Neither lead was it: how much the pitch rises turns the bat, measured, and one point now meets 71 of 72 gates, the last one over by .04, inside luck. On 2026 nine fail, five of them past luck (Dec 28, 2026; `claude/r24-07b2g1b`; paper only, nothing in `js/`)
+
+**Verdict**
+1. **The door: open by the written rule, narrowly.** One point (`out/door-k6.json`) meets 71 of 72 gates on six draws. The 72nd, the climb's span at launch 35, reads 1.54 against 1.5, error .07. By 547c a gate inside luck isn't a miss. *Yours to rule on; I loosened nothing.*
+2. **Surprise: no.** It takes nothing out (kinds and hands stay .90 degrees apart, as before). Inside one pitcher it even points the other way.
+3. **The arc: no cause.** At the same place *and* the same length, a hitter's curves still point 2.4 to 3.8 degrees farther the other way than his four-seamers. Length is the same swing read twice.
+4. **What it is: the pitch's rise.** A pitch that rises more is met with the bat turned farther to pull, at the same place. Learned only *inside* each kind and hand, it takes the differences *between* them from .90 to .43 degrees (2026: .91 to .45). *Measured. Why a rising pitch does that is a guess.*
+5. 🚩 **Three things to know before building.**
+   - **A pair that cancels, and the gates can't see it.** Left-handers' gates pool both pitching hands. Against left-handers their sinkers point 3.2 degrees too far to pull, against right-handers 2.8 too little. It is mostly the *place*, not the bat.
+   - **2026: 9 of 72 fail,** five past luck. Hitters met balls farther out that year; one shift of 2 ms leaves four.
+   - **The rise isn't what carries the count of gates.** Refitted without it, the point fails three, all by less than one draw's luck. It is in because MLB's swings show it.
+
+**Your tables, made again:** every table in `late554.py` came back within about .1 on my own file (467,218 touched and 130,366 missed swings; yours 467,358 and 130,435). **The sign is right:** a ball turns 1.43 degrees to pull for each degree we read as pull for right-handers, 1.41 for left-handers.
+
+**1. Surprise and its rivals** (touched balls; each lead's worth learned only inside the 24 cells of kind, hitter's hand and pitcher's hand; then how far apart the cells still are, degrees; right- and left-handed hitters each around their own middle)
+| Held | 2024, 2025 | 2026 | | Held | 2024, 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| Nothing (place, side, height only) | .90 | .91 | | Speed | .64 | .64 |
+| Surprise in the count, in steps | .90 | .91 | | Mph under his fastball | .83 | .80 |
+| His share of the kind, all counts | .89 | .90 | | Angle down at the plate | .70 | .76 |
+| Mph under what he expects | .79 | .78 | | Break toward him | .93 | .96 |
+| Surprise x how slow | .87 | .83 | | Release side | .90 | .90 |
+| Kind just seen | .91 | .91 | | **Rise, in steps** | **.43** | **.45** |
+| Surprise and two strikes | .90 | .91 | | Rise and surprise | .43 | .45 |
+
+*Your thirds* (leftover direction; seldom, often)
+| | Four-seam | Sinker | Cutter | Slider | Curve | Change |
+|---|---|---|---|---|---|---|
+| Seldom, mid, often | +.74 +.76 +.84 | -.08 -.48 -.67 | -.12 -.32 -.19 | -.37 -.33 -.19 | -1.02 -1.22 -.90 | -.17 -.49 -.49 |
+| **With the rise held** | +.15 .00 .00 | +.12 -.21 -.23 | +.10 -.09 -.07 | +.12 +.15 +.30 | **+.01 -.20 +.08** | -.04 -.35 -.34 |
+| Inside one pitcher, a unit more surprise (error .04 to .09) | +.06 | +.65 | +.23 | +.09 | +.21 | +.54 |
+
+- *All swings here, any count; yours were fewer than two strikes.* The 2026 rows say the same (`out/surp26.txt`).
+- **Two strikes are real but small:** .2 to .5 more to pull for every kind, fastballs too once the rise is held. Not needed.
+
+*Left over by kind and pair, before and after the rise* (right v right, right v left, left v left, left v right)
+| | Four-seam | Sinker | Cutter | Slider | Curve | Change |
+|---|---|---|---|---|---|---|
+| Before | +1.4 +.5 +.9 +1.2 | -.5 .0 -1.2 +.4 | -.1 -.2 -.3 -.3 | -.6 -.4 -.9 -.3 | -.9 -1.6 -1.6 -1.6 | +.5 -1.3 -.9 -.9 |
+| After | +.3 -.5 -.2 +.2 | -.4 +.1 -1.1 +.6 | +.1 -.1 .0 -.2 | +.1 +.4 -.1 +.4 | +.6 -.2 -.2 -.1 | +1.0 -.9 -.5 -.4 |
+| After, 2026 | +.3 -.4 .0 +.3 | -.4 +.1 -.8 +.7 | .0 -.4 -.1 .0 | +.3 +.4 -.3 +.2 | +.5 +.1 -.5 -.2 | +1.1 -.8 -.3 -.6 |
+
+**The rise itself**
+| Inches of rise | -14.8 | -9.9 | -5.8 | -1.8 | 2.1 | 6.0 | 9.4 | 12.5 | 15.5 | 18.6 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Degrees to pull | -1.96 | -1.74 | -1.41 | -.93 | -.62 | -.29 | +.03 | +.41 | +.85 | +1.45 |
+| 2026 | -2.08 | -1.71 | -1.23 | -.85 | -.48 | -.24 | +.10 | +.34 | +.83 | +1.36 |
+
+- **It isn't the kind in disguise.** Every kind and hand with 3,000 swings shows it: .04 to .24 degrees an inch, errors .01 to .02. One pitcher's own pitch from throw to throw: .156 (.004).
+- **It isn't the camera.** With launch held, the *ball* turns .173 (.008) an inch too, .098 of it beyond what the direction read tells.
+- **It stays** with angle down, bat speed, tilt, the bat's climb, side where met, surprise or strikes held (.102 to .117 against .113). Swing length takes two thirds of it, because length *is* how far the bat has turned.
+
+**2. The arc**
+- Place, side and height already tell 77 % of a hitter's swing length. What is left goes with direction at r .54, and the ball turns with it too (9.6 degrees a foot beside the direction). *So length is a second, real reading of the same turn, not a cause.*
+- **Same hitter, same 2 inches of place** (curves less his four-seamers, right v right, right v left, left v left, left v right): -2.4 -3.2 -2.9 -3.1. **Same place and same .2 ft of length:** -2.4 -3.8 -2.7 -3.7. *Your "gone" came from fitting length across all kinds in a line.* The other kinds don't shrink either.
+
+**3. The spread, and left against left** (ours at the point less MLB, degrees; 10th 25th 50th 75th 90th)
+| | Right v right | Right v left | Left v left | Left v right |
+|---|---|---|---|---|
+| Four-seam | -.9 -.8 -.5 -.3 +.1 | +1.4 +1.3 +.9 +.6 +.7 | +1.6 +1.7 +1.3 +.9 +1.3 | -.3 -.2 -.2 +.1 +.4 |
+| Sinker | +1.2 +1.1 +1.0 +.6 +.6 | -1.1 -.9 -1.0 -.8 -.5 | **+5.3 +4.0 +3.2 +2.9 +2.8** | **-3.3 -3.5 -2.8 -2.1 -1.7** |
+| Cutter | -1.3 -1.1 -.9 -.8 -.1 | +3.2 +1.7 +.6 -1.3 -1.4 | -.1 -1.3 -.4 +.1 +.2 | +1.2 +.6 .0 -.3 -1.0 |
+| Slider | +.3 -.1 -.2 +.1 +1.2 | +2.8 +1.1 -.9 -2.0 -2.3 | +1.8 +1.8 +1.7 +2.4 +3.2 | +1.6 +.3 -.9 -1.4 -1.3 |
+| Curve | +1.2 +1.0 +.6 +.4 +.6 | +2.1 +1.1 -.5 -1.2 -.8 | +2.2 +2.8 +1.9 +3.2 +2.9 | +1.6 +.1 -.6 -1.4 -1.1 |
+| Change | -.6 -1.3 -2.2 -2.0 -1.8 | +.5 +.3 +.2 +.6 +1.6 | +1.7 +.7 +2.3 +.8 +1.1 | -.5 -.1 +.3 +1.0 +1.9 |
+
+| Size over the 24 cells | 10 | 25 | 50 | 75 | 90 |
+|---|---|---|---|---|---|
+| Base | 3.68 | 2.54 | 2.10 | 2.14 | 2.57 |
+| 547b's point | 1.74 | 1.36 | 1.12 | 1.16 | 1.27 |
+| **This point** | 1.56 | 1.24 | 1.06 | 1.07 | 1.27 |
+
+- **What the middles' miss is made of** (means, over cells): whole 1.05 = place .73, which hitters face whom .16, the bat's direction at its place .41 (547b's point .72). *So the bat's direction is nearly right; the place by hand pair isn't.* Left v left, sinkers and slow pitches are met .8 to 1.1 inches too far out. **No cause for that.**
+- 🚩 Sliders and curves left v left get *worse* than the base (+1.7 and +1.9 against -.4 and +.6).
+- **The spread against opposite hands isn't mended** by the rise, by the arc or by own direction (ours 4.26 apart now, MLB 4.20). Sliders, right v left: 5 degrees too narrow still, about 1.8 from the place and 1.7 from the bat's own scatter. MLB's scatter there is wider than elsewhere (6.3 degrees against 5.6); ours is one size. *No cause; inside the gates.*
+
+**4. Survivors**
+- Missed swings point more to pull than touched ones at every place and in every kind, **fastballs too**: +.7 to +3.4 degrees between 12 and 48 inches, about 5 past 48 (sliders, curves and changeups).
+- **Drawing them together isn't needed for the gates.** Read on *every* swing instead of touched ones, the rise clears the cells just as well (.42 against .43), and no cell moves by more than .5 (curves, right v right).
+- **The cost of leaving it:** a missed swing has no true direction in the game, and nothing uses one. *One thing a later step may want:* the fifth of slow swings turned farthest to pull miss 46 to 49 of 100, the middle fifth 24 to 28.
+
+**5. The door** (six draws of 100,000 MLB swings; base v3; all rows in `r24-07b2g1b/out/gates-k6.txt`)
+| Gate | v3's base | 547b's point | **This point** | Passes at |
+|---|---|---|---|---|
+| Misses by type, 8 | worst 3.4 | pass | worst .2 | the base |
+| Direction's middle, 12 | worst 4.4 | changeups, right, 1.08 | worst .66 | 1.0 |
+| Direction's 10th and 90th, 24 | worst 7.5 | curves' 10th 2.2 and 2.7 | worst 1.55 (that cell 1.50) | 2.0 |
+| Climb's span by launch, 7 | worst 3.8 | 1.65, 2.09 | -1.1 -.9 -.1 +.4 +1.1 +1.4 **+1.54** | 1.5 |
+| Climb's middle, 7 | worst 1.1 | pass | worst .26 | .7 |
+| Climb, line to line | -2.25 | pass | -1.17 | 1.5 |
+| Tie, slope and scatter, 4 | worst .18 | pass | worst .11 | .20 |
+| Low balls right, left; above 10; hard flies | 8.7 7.6 2.5 11.0 | pass | 8.4 7.9 2.6 10.5 | the base, by its error |
+| Fouls; strikeouts; walks (told) | 51.8 23.5 8.4 | fouls 51.8 | 51.0 22.7 8.2 | 50 to 51.5; 21.8 to 22.9; 7.9 to 8.6 |
+| Exit speed; launch, wrong place (told) | 1.3; 2.2 | exit 2.2 | 1.6; 2.3 | 1.8; 3.0 |
+| **Fail** | | **7** | **1, inside luck** | |
+
+- **On 2026, 9 of 72** (547b's point: 12). *Past luck, 5:* cutters' and sliders' misses 1.0 and 1.8 too few, right-handers' cutters and changeups 1.4 off at the middle, left-handers' low balls (8.0 against 7.8). *Inside luck, 4:* right-handers' curves, left-handers' sinkers, two climb spans. Every place 2 ms earlier leaves 4, two past luck. *A diagnosis, not a mend.*
+- **Every new term, and where it comes from**
+  | Term | Measured? |
+  |---|---|
+  | Rise on direction, 4 numbers | **Measured**, inside cells; no gate looked at |
+  | Rise on the bat's climb, .077 a degree an inch | **Measured** the same way (2026: .080) |
+  | The bat's own turn carries climb with it, .59 a degree | **Measured by the ball:** MLB .76 (2026 about .7); the bench reads .24 without it and .77 with it. Its size is the place's own ratio, so no new number. *The camera's own reading shows less tie than ours (.04 against .22); I guess its two errors oppose.* |
+  | Slope of place, inside, height, speed | **Measured again** with the rise held: 1.51, 3.03, -.99, power .55 |
+  | `hit.top` x .994 | **A refit, not a cause.** With the place right, exit speed read .5 to .7 too fast across the range. |
+- **What each buys** (all else refitted): no rise, 3 fail (left-handers' curves' 10th by .25; two climb spans); no tie, 2 fail (line to line by .22).
+- *Misses by type are what the eight reaches are fitted by, so those 8 gates prove little.* An honest reading inside kinds: sliders and curves miss 1 to 6 too few when little under his fastball and 3 to 9 too many when far under.
+
+**6. Our seasons' swings, made again on v3** (points of misses, MLB's swings less our seasons')
+| | Four-seam | Sinker | Cutter | Slider | Curve | Change | All |
+|---|---|---|---|---|---|---|---|
+| Whole | +.71 | -.24 | +.75 | -.14 | +.03 | -1.31 | **+.05** (547b: +1.13) |
+| Speed | +.30 | -.26 | -.12 | -.27 | -.24 | -.60 | **-.11** (+1.06) |
+| Where in the zone | -.05 | +.02 | +1.03 | +1.11 | +.38 | +.28 | +.38 |
+| Movement | +.23 | +.27 | +.18 | -.10 | +.33 | +.57 | +.22 |
+| Count; times seen; left over | | | | | | | +.03; -.11; -.35 |
+
+*The pitchers' speed was the whole of it, as 547b said.* **By type, less MLB:**
+| | Four-seam | Sinker | Cutter | Slider | Sweeper | Curve | Change | Splitter |
+|---|---|---|---|---|---|---|---|---|
+| v3's seasons | +.5 | +.8 | -.5 | +.6 | **+2.4** | +3.4 | +.6 | -3.2 |
+| The base's bats on MLB's pitches | +1.2 | +.6 | +.2 | +1.5 | **+.2** | +3.6 | -1.8 | -2.9 |
+
+🚩 **Sweepers' misses aren't the bat's.** On MLB's own sweepers our bats are right. So the build won't mend their 2.4; look at our sweepers. Curves and splitters are the bat's, and it mends them.
+
+**7. If you open it: the third build, 36 numbers against arm a's 40**
+- 547b's 32, less its height slope's old value, set again; **new: 4 for the rise on direction** (-1.96, -1.41, +.03, +1.45 at -14.8, -5.8, 9.4, 18.6 inches; tested in this form, same gates). The rise on climb is a 5th if you count it; the tie is the place's ratio. It refits the reaches, `veloSd`, two along the bat, the count's scale, `hit.keep` and `hit.top`.
+- **Told for seasons, first:** misses 26.1 to about 25.4; strikeouts 23.5 to about 22.7; walks 8.2; fouls 51.0; exit speed's wrong place 1.6, launch 2.3; curves and splitters within about .5; **sweepers still about 2 too many**; changeups about 2 too many (they are easier in our seasons than on the bench).
+- **Gates I'd write** (none is a number the fit was given): the 72; and new, read on the build's seasons: the direction's middle over the 24 *hand-pair* cells no larger than 1.4 (base 2.1, paper 1.06) with left v left named beforehand; climb a *real* degree of turn, by the ball, .6 to .9; own direction 3.8 to 4.6 apart; sliders' and curves' misses by step under his fastball no worse than the base; 2026 beside, told at about 9.
+
+**8. What I decided** (each Claude's default)
+- *The rise's worth is learned inside cells only and never fitted,* so the gates test it.
+- *The fit aims fouls .8 lower on the bench,* because v3's seasons foul .8 more than the bench does (51.8 against 51.0).
+- *`hit.top` freed.* The one level the wrong place was hiding; without it exit speed fails by .5.
+- *The eight reaches set last on 600,000 swings;* the fit's sample had too few sweepers and splitters.
+- *Branch:* you asked for `claude/r24-07b2g1d`. My session may push only to `claude/r24-07b2g1b`, so it is there, with the work branch merged in.
+
+**9. What I'm not sure of**
+- *A slip of mine, mended:* my first run of the leads' table let right- and left-handers' own levels leak in and read 1.28 before the rise; it is .90.
+- *Whether "open" is wise.* The pass is thin, one gate sits on the line, and the camera's error for climb (3.6 used; MLB reads 3.9) decides that gate.
+- *Why rise turns the bat.* Hitters may swing up through a pitch that drops and around one that doesn't. A guess.
+- *The place left v left.* If you'd rather wait, this is the outside question: **"At the same height, side, speed, rise and break, why does a left-handed hitter meet a left-hander's sinkers and breaking balls about an inch deeper than the release point tells?"**
+- *The draws share swings with the fit.* 2026 is the only clean check.
+
+**Checks.** Nothing in `js/` changed by this session; `gametest.js 1000 7` all checks passed, **checksum `7aa3cff8`** (after merging the work branch). `test.js` and the browser check weren't run (no game file changed). MLB's files stay outside the repository. Seeds 104 to 107 only.
+**How to read it again** (`r24-07b2g1d/`; `. ./env.sh` first): `frame.py`, then `lead.py`, `surp.py`, `rise.py`, `ball.py`, `scat.py`, `left.py`, `slope.py`, `climb.py` (each takes `2026`); `tie.py k6`, `evwhy.py k2`, `pairs.py k6`, `pairs2.py k6`, `easier3.py`, `types3.py`; and in `r24-07b2g1b/`: `gates.py k6 all`, `told.py k6`.

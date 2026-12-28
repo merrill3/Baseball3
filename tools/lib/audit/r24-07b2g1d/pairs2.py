@@ -1,7 +1,7 @@
 # 7b2g1d part 3b: what the pairs' leftover is made of: the place (ours less MLB's x the slope), which hitters face that pair in MLB (their own direction), the rest; and the spread: place's and scatter's.   python3 -W ignore pairs2.py POINT [2026]
 import os; os.chdir('../r24-07b2g1b'); import sys; sys.path.insert(0,'.'); from door import *
 Y=(2026,) if '2026' in sys.argv else (2024,2025); d=swings(400000 if Y[0]<2026 else 290000,Y,seed=13); write(d); i=(d.bat_speed>=50).values; pr=(~d.R)*2+(~d.same.astype(bool))*1; W2=(d.c>0)&i&d.ad.notna()&d.front.notna(); nm=sys.argv[1]
-e=told(d,run(setup(json.load(open('out/door-%s.json'%nm))),'pr2')); d['id']=d.batter*2+d.R; q=MEAS; rs=lambda D:np.interp(D.pfx_z*12,q['rx'],q['ry']); pred=lambda f,D:q['per']*(D.v/88)**q['fast']*(f-30)+q['foot']*D.ins+q['up']*(D.z-2.4)+rs(D)
+e=told(d,run(setup(json.load(open('out/door-%s.json'%nm))),'pr2')); d['id']=d.batter*2+d.R; q=json.load(open(H+'/../r24-07b2g1d/out/meas.json')); rs=lambda D:np.interp(D.pfx_z*12,q['rx'],q['ry']); pred=lambda f,D:q['per']*(D.v/88)**q['fast']*(f-30)+q['foot']*D.ins+q['up']*(D.z-2.4)+rs(D)
 x=d[W2].copy(); x['pr']=pr[W2]; x['pre']=pred(x.front,x); x['rest']=x.ad-x.pre; own=x.groupby('id').rest.transform('mean'); x['own']=own; print('##',Y,nm,'| ours less MLB, means: whole = place + which hitters + rest | 10 to 90 span: place MLB, ours; beside the place MLB, ours')
 y=e[i&(e.c>0)].dropna(subset=['ad']).copy(); y['pr']=pr[y.index]; y['pfx_z']=d.pfx_z[y.index]; y['pre']=pred(y.front,y); y['rest']=y.ad-y.pre; lv=(y.rest.mean()-x.rest.mean()); sp=lambda s:np.quantile(s,.9)-np.quantile(s,.1); tot=[]
 for k in range(6):

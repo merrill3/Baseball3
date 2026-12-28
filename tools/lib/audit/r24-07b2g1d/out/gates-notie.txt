@@ -1,0 +1,4 @@
+## nt2, 6 draws of 100,000 swings of (2024, 2025)
+  climb span 35                   +1.54 (moves 0.20 a draw; base -0.61) within 1.5 | FAILS by 0.04, 0.2 of its errors
+  climb line to line              -1.72 (moves 0.12 a draw; base -2.25) within 1.5 | FAILS by 0.22, 1.8 of its errors
+  gates failed: 2 of 72; past a line 14.0 (base 13.5)
