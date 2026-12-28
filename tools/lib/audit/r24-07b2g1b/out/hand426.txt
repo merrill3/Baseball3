@@ -1,0 +1,16 @@
+## (2026,) 229432
+changeup                                     left 6.6325 11.5559 | changeup +1.16 (0.06), direction +1.65, climb +1.55
+changeup, splitter apart                     left 6.6324 11.5559 | changeup +1.22 (0.07), direction +1.70, climb +1.62  splitter more -0.20 (0.10), direction -0.21, climb -0.25
+sideways break unlike his fastball's         left 6.6350 11.5587 | 3- -0.03 (0.08), direction +0.01, climb -0.06  6- -0.26 (0.10), direction -0.29, climb -0.51  9- -0.56 (0.09), direction -0.87, climb -1.02  12- -1.06 (0.09), direction -1.51, climb -1.46  16- -0.99 (0.10), direction -1.40, climb -1.31  20- -0.98 (0.09), direction -1.31, climb -1.30
+  with changeup                              left 6.6321 11.5555 | changeup +1.14 (0.09), direction +1.57, climb +1.47  3- +0.08 (0.08), direction +0.15, climb +0.07  6- +0.18 (0.10), direction +0.31, climb +0.05  9- +0.27 (0.11), direction +0.27, climb +0.05  12- -0.10 (0.12), direction -0.18, climb -0.22  16- -0.01 (0.13), direction -0.04, climb -0.04  20- +0.02 (0.12), direction +0.07, climb -0.01
+inside changeups alone (place, by how unlike his fastball)
+  changeups  sideways, an inch        -0.005 (0.014)
+  changeups  drop, an inch            -0.281 (0.010)
+  changeups  release point, an inch   -0.076 (0.019)
+  sliders    sideways, an inch        -0.039 (0.006)
+  sliders    drop, an inch            -0.161 (0.007)
+  sliders    release point, an inch   -0.115 (0.015)
+changeup, then own hand by side and speed    left 6.6291 11.5455 | ch +1.16 (0.06), direction +1.62, climb +1.55  R near +1.80 (0.16), direction +3.85, climb +2.24  R slow +0.20 (0.18), direction +0.84, climb +0.43  L near +1.46 (0.16), direction +2.65, climb +1.19  L slow -0.04 (0.21), direction -0.72, climb +0.20
+  hitters with 100 to 400 touched, n 62686: own hand less other, place, rise held -0.32 +0.94 -1.25 +0.75 | break and side too +1.07 -0.66 +0.27 -0.96
+  hitters with 400 to 900 touched, n 141915: own hand less other, place, rise held +0.26 +1.30 -0.25 +0.98 | break and side too +2.07 +0.24 +1.61 -0.22
+  hitters with 900 to 9999 touched, n 24831: own hand less other, place, rise held -0.05 +1.13 +0.09 +1.51 | break and side too +1.83 +0.17 +2.00 +0.44

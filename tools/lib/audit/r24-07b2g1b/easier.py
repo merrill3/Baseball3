@@ -1,0 +1,17 @@
+# 7b2g1c point 3: why the same bats miss more on MLB's swings than in our own seasons. A told miss for every swing from the bench's base on MLB's swings (steps by kind), carried to our seasons' own pitches; then ours moved to MLB's one thing at a time.   python3 -W ignore easier.py
+from door import *
+d=swings(400000,seed=41); write(d); e=told(d,run({},'es')); o=ours('r2'); o=o.sample(400000,random_state=1).reset_index(drop=True)
+L=np.where(o.R==1,-1,1); o['pfx_x']=o.hx/12; o['pfx_z']=o.vz/12; o['n_thr']=o.seen; d['n_thr']=(d.n_thruorder_pitcher.fillna(1)-1).clip(0,4); o['toww']=o.hx*L; d['toww']=d.pfx_x*12*np.where(d.R,-1,1); d['vz']=d.pfx_z*12; d['same_']=d.same*1.; o['same_']=o.same*1.
+print('misses of 100 by kind: MLB %s | bench on MLB\'s swings %s | our seasons %s'%(T([100*(d[d.k==k].c==0).mean() for k in range(6)]),T([100*(e[e.k==k].c==0).mean() for k in range(6)]),T([100*(o[o.k==k].c==0).mean() for k in range(6)])))
+for l,c in (('count','strikes'),('speed','v'),('gap','gap'),('height','z'),('inside','ins'),('rise','vz'),('toward him','toww'),('seen','n_thr'),('own hand','same_')): print('  %-11s MLB %s | ours %s || of all swings, middle and 10, 90: MLB %s ours %s'%(l,T([d[d.k==k][c].mean() for k in range(6)],'%6.2f'),T([o[o.k==k][c].mean() for k in range(6)],'%6.2f'),T(d[c].quantile([.1,.5,.9]),'%6.2f'),T(o[c].quantile([.1,.5,.9]),'%6.2f')))
+w=lambda D:pd.Series(dict(outside=100*((D.ins.abs()>.83)|(D.z>3.4)|(D.z<1.6)).mean(),far=100*((D.ins.abs()>1.2)|(D.z>3.8)|(D.z<1.2)).mean(),low=100*(D.z<1.6).mean(),high=100*(D.z>3.4).mean(),away=100*(D.ins<-.83).mean(),inside=100*(D.ins>.83).mean())); print('swings by where, of 100:\n',pd.DataFrame({**{'MLB '+KD[k][:6]:w(d[d.k==k]) for k in range(6)},**{'ours '+KD[k][:6]:w(o[o.k==k]) for k in range(6)}}).round(1).T.to_string())
+zb=[-3,1,1.4,1.8,2.2,2.6,3,3.4,3.8,7]; xb=[-4,-1.3,-1,-.7,-.4,0,.4,.7,1,1.3,4]
+def feat(D,k):   # height x side cells, then the rest in steps
+    i=np.clip(np.digitize(D.z,zb)-1,0,8); j=np.clip(np.digitize(D.ins,xb)-1,0,9); W=np.zeros((len(D),90)); W[np.arange(len(D)),i*10+j]=1
+    q=lambda c,b:np.column_stack(steps(D[c].values,b)); g=dict(where=W,count=np.column_stack([((D.strikes==s)&(D.balls==b))*1. for s in range(3) for b in range(4)][1:]),speed=np.column_stack([q('v',[0,74,78,80,82,84,86,88,90,92,94,96,98,110]),q('gap',[-20,-1.5,0,1.5,4,6.5,9,11.5,14,40])]),move=np.column_stack([q('vz',[-40,-12,-8,-4,0,4,8,10,12,14,16,18,40]),q('toww',[-40,-16,-12,-8,-4,0,4,8,12,16,40]),D.vz*D.z,D.toww*D.ins]),seen=np.column_stack([q('n_thr',[-1,.5,1.5,2.5,9]),D.same_])); return g
+print('bench less our seasons, by kind, points of misses, and what each thing carries (told by steps fitted on the bench)'); tot=[]
+for k in range(6):
+    a,b=d[d.k==k],o[o.k==k]; y=100.*(e[e.k==k].c==0).values; fa,fb=feat(a,k),feat(b,k); names=list(fa); M=np.column_stack([np.ones(len(a))]+[fa[n] for n in names]); G=np.linalg.solve(M.T@M+1.*np.eye(M.shape[1]),M.T@y); p=1; c={}
+    for n in names: m=fa[n].shape[1]; c[n]=(fa[n].mean(0)-fb[n].mean(0))@G[p:p+m]; p+=m
+    s=y.mean()-100*(b.c==0).mean(); c['left']=s-sum(c.values()); tot.append([s]+list(c.values())); print('  %-10s %+5.2f = '%(KD[k],s)+'  '.join('%s %+.2f'%(n,v) for n,v in c.items()),' n',len(a),len(b))
+tot=np.array(tot); sh=np.array([(o.k==k).mean() for k in range(6)]); print('  all, our mix  ',T(sh@tot,'%+6.2f'),'(whole, where, count, speed, move, seen, left)')
