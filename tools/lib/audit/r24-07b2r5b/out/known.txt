@@ -1,0 +1,9 @@
+put in: seen .72, unseen .34 (b8, none: read .04 to .30 on the same reader), error .2, nothing missing, no asks
+  first to third, on the ground, under two out   [ 4995] missing -0.00 (0.90) seen +0.77 (0.02) unseen +0.26 (0.48) asks +0.08 (0.91) | error free: seen 0.78 unseen 0.30 error 0.15
+  first to third, in the air, under two out      [ 5013] missing -0.61 (0.09) seen +1.33 (0.08) unseen +0.26 (0.03) asks -0.01 (0.02) | error free: seen 1.27 unseen 0.11 error 0.47
+  first to third, two out                        [ 5962] missing -0.11 (0.23) seen +0.89 (0.03) unseen +0.26 (0.21) asks -0.00 (0.22) | error free: seen 0.88 unseen 0.30 error 0.23
+  second to home, on the ground, under two out   [ 3784] missing -0.04 (0.06) seen +0.83 (0.05) unseen +0.09 (0.08) asks -0.11 (0.06) | error free: seen 0.81 unseen 0.04 error 0.28
+  second to home, in the air, under two out      [ 3956] missing -0.11 (0.05) seen +1.05 (0.11) unseen +0.06 (0.09) asks -0.15 (0.07) | error free: seen 1.06 unseen 0.04 error 0.43
+  second to home, two out                        [ 5796] missing +0.10 (0.11) seen +0.70 (0.03) unseen +0.41 (0.10) asks +0.13 (0.12) | error free: seen 0.72 unseen 0.32 error 0.13
+  first to home on a double, under two out       [ 3802] missing -0.80 (0.26) seen +2.04 (0.16) unseen +0.07 (0.26) asks -0.27 (0.20) | error free: seen 2.05 unseen 0.03 error 0.16
+  first to home on a double, two out             [ 2773] missing -0.04 (0.03) seen +1.18 (0.07) unseen +0.30 (0.13) asks -0.16 (0.03) | error free: seen 1.16 unseen 0.33 error 0.24

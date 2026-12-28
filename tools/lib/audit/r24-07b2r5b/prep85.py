@@ -1,0 +1,4 @@
+# 7b2r5b: our own hits of b9 (104 to 107) written as MLB's are, for the tosses.   python3 -W ignore prep.py -> /root/w9/own85.f32, own85.pkl;  then  sh ../r24-07b2r4/toss61.sh own85 ../r24-07b2h4/arms/g4.json 12 /root/w9/own85.f32
+from hits import *
+d=both.ours('b9',[104,105,106,107],'/root/w/r84'); d=d[d.kind.isin(KD)&(d.steal==0)].copy(); d['ab']=d.seed*1000000+d.play; d['id']=np.arange(len(d)); d['far']=np.hypot(d.px,d.py); d['p']=np.degrees(np.arctan2(d.px,d.py)); b=d.drop_duplicates('ab').reset_index(drop=True); print(len(d),len(b),d.kind.value_counts().to_dict()); print(d[['m' if 'm' in d else 'true','est','tp','t0','far','p','sp']].describe().round(2).to_string())
+b.assign(o=b.occ.astype(float),z=27.)[['ev','la','p','L','o','far','z']].values.astype('f4').tofile('/root/w9/own85.f32'); d.to_pickle('/root/w9/own85.pkl')
