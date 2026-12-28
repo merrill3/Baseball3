@@ -1,0 +1,11 @@
+# 7b2g2b 4: why exit speed's fit misses when speed kept is right: exit speed = kept x the swing's most. Ours less MLB in each 5 mph bin; the most (bat and pitch); the two together; and exit speed with MLB's own part put in for ours.   PLACE=1 python3 -W ignore why.py NAME ..
+import sys,os; HB_=os.path.dirname(os.path.abspath(__file__)); ARG_=['x','odd']+list(sys.argv[1:]); s_=open(HB_+'/read2.py').read().split("print('##'")[0].replace("sys.argv,ARG_=['x'],list(sys.argv)","sys.argv=['x']"); exec(compile(s_,HB_+'/read2.py','exec'))
+mx=lambda x:x.ev/x.kp; BB=np.arange(40,121,5); h=lambda v:np.histogram(v,EB)[0]/len(v)*100; Q=[.05,.1,.25,.5,.75,.9,.95]; m['mx']=mx(m); m['hr']=m.kp.rank(pct=True); rk=np.random.default_rng(1)
+print('MLB share a bin',T(h(m.ev),'%.1f')); print('MLB most',T(m.mx.quantile(Q),'%.1f'),'kept',T(m.kp.quantile(Q),'%.3f'),'corr kept, most %.3f'%np.corrcoef(m.kp,m.mx)[0,1],'by fifth of the most: kept middle',T([m.kp[(m.mx.rank(pct=True)*5).clip(upper=4.99).astype(int)==i].median() for i in range(5)],'%.3f'),'90th',T([m.kp[(m.mx.rank(pct=True)*5).clip(upper=4.99).astype(int)==i].quantile(.9) for i in range(5)],'%.3f'))
+a=m[m.game_pk%4==1]; b=m[m.game_pk%4==3]; print('luck, half against half %.2f'%wrong(a.ev,b.ev,EB))
+for nm in ARG_[2:]:
+    p=json.load(open(HB_+('/../r24-07b2g2a/out/fit-place.json' if nm=='d1' else '/out/fit-%s.json'%nm))); x=fair(bench(p,'r')); x['mx']=mx(x); f5=(x.mx.rank(pct=True)*5).clip(upper=4.99).astype(int)
+    print('\n'+nm,'fit %.2f'%wrong(x.ev,m.ev,EB),'bins',T(h(x.ev)-h(m.ev),'%+.2f')); print('  most less',T(x.mx.quantile(Q).values-m.mx.quantile(Q).values,'%+.1f'),'kept less',T(x.kp.quantile(Q).values-m.kp.quantile(Q).values,'%+.3f'),'corr %.3f'%np.corrcoef(x.kp,x.mx)[0,1],'by fifth',T([x.kp[f5==i].median() for i in range(5)],'%.3f'),'90th',T([x.kp[f5==i].quantile(.9) for i in range(5)],'%.3f'))
+    def swap(c,o):   # ours with its column c given MLB's quantiles, ranks kept
+        r=x[c].rank(pct=True).clip(0,1); v=np.quantile(m[c],r); return v*x[o]
+    print('  with MLB\'s most %.2f; with MLB\'s kept %.2f; both, our ranks %.2f; MLB\'s own, shuffled %.2f'%(wrong(swap('mx','kp'),m.ev,EB),wrong(swap('kp','mx'),m.ev,EB),wrong(np.quantile(m.mx,x.mx.rank(pct=True))*np.quantile(m.kp,x.kp.rank(pct=True)),m.ev,EB),wrong(m.kp.values*rk.permutation(m.mx.values),m.ev,EB)))

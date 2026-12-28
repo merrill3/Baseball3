@@ -1,0 +1,12 @@
+launch under 9.5 : through | outs of 100 | infield hits | hits | errors of 100 | double plays of 100 chances
+  g8   198.3 | 71.5 | 69.2 | 267.6 | 1.8 | 29.3
+  g8Q  224.5 | 67.9 | 79.4 | 304.0 | 1.7 | 27.5
+  the point less today's +26.2 (1.1) | -3.5 (0.1) | +10.2 (0.3) | +36.4 (0.9) | -0.1 (0.1) | -1.8 (0.2)
+launch under 10 : through | outs of 100 | infield hits | hits | errors of 100 | double plays of 100 chances
+  g8   205.3 | 70.9 | 68.6 | 273.8 | 1.7 | 28.9
+  g8Q  230.8 | 67.4 | 79.2 | 309.9 | 1.6 | 27.1
+  the point less today's +25.5 (0.8) | -3.5 (0.1) | +10.6 (0.2) | +36.1 (0.6) | -0.1 (0.1) | -1.8 (0.2)
+g8 all balls in play a season 120729, hits of 1,000 311.1, on balls in play without home runs (errors in) 274.5
+g8Q all balls in play a season 122551, hits of 1,000 327.2, on balls in play without home runs (errors in) 291.8
+g8 by speed 0 70 85 95: through [2, 52, 169, 374] outs [84.7, 85.6, 74.6, 56.5] share [14.7, 22.0, 24.3, 38.9]
+g8Q by speed 0 70 85 95: through [8, 83, 207, 399] outs [83.0, 82.2, 70.2, 52.5] share [14.7, 22.1, 24.4, 38.7]
