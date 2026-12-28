@@ -1,0 +1,20 @@
+MLB                    left   deep  7.2 across 10.4 | 10 25 50 75 90 deep  -10.1   -5.2   -0.0    5.4   10.3 | across  -14.0   -7.4   -0.1    6.9   14.5 | 16676
+MLB                    center deep  6.6 across 14.6 | 10 25 50 75 90 deep   -9.4   -6.0   -0.1    6.1    9.2 | across  -20.1  -11.1    0.3    9.9   20.4 | 21343
+MLB                    right  deep  6.8 across 10.1 | 10 25 50 75 90 deep  -10.2   -5.0    0.3    5.3    9.5 | across  -14.1   -6.5   -0.3    6.8   13.9 | 17438
+MLB                    all    deep  6.9 across 12.1 | 10 25 50 75 90 deep   -9.7   -5.5    0.1    5.8    9.6 | across  -16.2   -7.9    0.0    8.1   16.2 | 55457
+g3, as MLB is read     left   deep  7.2 across 10.4 | 10 25 50 75 90 deep  -10.7   -5.9    0.0    5.8   10.7 | across  -14.3   -8.1    0.4    8.0   14.4 | 73373
+g3, as MLB is read     center deep  6.6 across 14.5 | 10 25 50 75 90 deep  -11.0   -3.9   -0.2    4.3   11.5 | across  -20.0  -10.4    0.3    9.8   19.4 | 68473
+g3, as MLB is read     right  deep  6.8 across 10.1 | 10 25 50 75 90 deep  -10.4   -5.6   -0.0    5.5   10.4 | across  -14.1   -7.4   -0.2    7.7   14.4 | 70267
+g3, as MLB is read     all    deep  6.8 across 11.8 | 10 25 50 75 90 deep  -10.7   -5.4   -0.1    5.4   10.8 | across  -15.8   -8.3    0.3    8.4   15.9 | 212113
+g3, cells, our own spot left   deep  7.1 across 10.3 | 10 25 50 75 90 deep  -10.3   -4.9    0.3    4.7   10.6 | across  -14.6   -8.0   -0.9    6.9   13.1 | 73373
+g3, cells, our own spot center deep  6.9 across 14.5 | 10 25 50 75 90 deep   -7.8   -6.9   -4.6    7.9    8.8 | across  -16.2  -13.2   -0.0   13.9   17.0 | 68473
+g3, cells, our own spot right  deep  6.6 across 10.1 | 10 25 50 75 90 deep  -10.3   -5.3    0.2    5.2   10.0 | across  -13.5   -6.5    0.1    7.3   14.1 | 70267
+g3, cells, our own spot all    deep  6.9 across 11.8 | 10 25 50 75 90 deep   -9.3   -6.3    0.0    7.1    9.6 | across  -15.4   -7.9   -0.1    7.9   15.5 | 212113
+g3, true feet          left   deep  7.2 across 10.4 | 10 25 50 75 90 deep   -9.3   -4.8   -0.0    4.8    9.3 | across  -13.4   -7.0    0.0    7.0   13.4 | 73373
+g3, true feet          center deep  6.6 across 14.5 | 10 25 50 75 90 deep   -8.6   -4.5   -0.0    4.5    8.6 | across  -18.7   -9.9   -0.1    9.9   18.8 | 68473
+g3, true feet          right  deep  6.7 across 10.1 | 10 25 50 75 90 deep   -8.8   -4.6    0.0    4.6    8.7 | across  -13.0   -6.8   -0.0    6.8   12.9 | 70267
+g3, true feet          all    deep  6.8 across 11.8 | 10 25 50 75 90 deep   -8.9   -4.6    0.0    4.7    8.8 | across  -14.9   -7.7   -0.0    7.7   14.9 | 212113
+g3, without the luck   left   deep  1.0 across  1.9 | 10 25 50 75 90 deep   -1.8    0.1    0.5    0.6    0.7 | across   -2.6   -1.3   -0.0    1.3    2.5 | 73373
+g3, without the luck   center deep  1.0 across  2.1 | 10 25 50 75 90 deep   -1.9    0.2    0.5    0.6    0.8 | across   -2.7   -1.4    0.0    1.4    2.7 | 68473
+g3, without the luck   right  deep  0.8 across  1.9 | 10 25 50 75 90 deep   -1.4   -0.1    0.3    0.5    0.6 | across   -2.5   -1.2    0.0    1.3    2.4 | 70267
+g3, without the luck   all    deep  0.9 across  2.0 | 10 25 50 75 90 deep   -1.8    0.1    0.4    0.6    0.7 | across   -2.6   -1.3    0.0    1.3    2.6 | 212113
