@@ -28575,7 +28575,7 @@ Measured unless marked *guess* or *sum*. Gates as ruled in 598a: 1.1 of 100, 4 c
 ### 7. What I'm not sure of
 - **The undone rounding on MLB's plays** still rests on our men's errors (598, part 7). Third's level is the weakest of the three.
 - *Through* by speed differs in our seasons (too few slow, too many past 95); part of it may be the bat's launch and direction. *Not looked into.*
-- The edge at 9.5 rests on MLB rounding to the nearest degree; both readings are above.
+- *Settled after this was written (the architect's 602b): Savant rounds launch to the nearest degree. The 9.5 rows are the ones to read; the "under 10" rows stand only as history.*
 
 ### 8. Next (not decided)
 1. The bat's directions first (7b2g4), read by the shape and not the middle alone.
