@@ -21907,3 +21907,159 @@ It retires what 547 listed. It refits the eight reaches (.88 to 1.36 of today's)
 **Checks after the merge:** `gametest.js 1000 7` passed, checksum `7aa3cff8`; the boot check passed; `test.js` 372 passed.
 
 **Order now:** **7b2p, pitch speeds** (the engine build; base c1; seeds 461 to 464) · the bat's door tested again, and its third and last try if it opens · the runner's clock and choice, after its outside answer · double plays: the infield's choice at third, runners doubled off, soft grounders · 7b2g2 · `k54` · the ground's roll, after its outside answer · and on as before.
+
+## 552. Step 7b2p: pitch speeds. Each pitcher's fastball and each kind's step under it now match MLB's, with their spreads and shapes. 54 of 55 speed gates pass; the slowest tenth of relievers misses by a hair. Strikeouts rise .8, as told (Dec 28, 2026; a cloud session on `claude/r24-07b2p`; levers, off by default)
+**Verdict**
+1. **The speeds are MLB's.** The rested fastball is 94.46 mph (MLB 94.42; it was 93.55). All 35 places on the seven kinds' steps pass, and so do all ten spreads inside a game. The base and today's game each fail 39 of the 55 gates.
+2. 🚩 **One gate fails: relievers' average four-seamer, 10th percentile, 91.46 against MLB's 91.93 (-.47; the gate is .4).** I think it is mostly luck, but it counts as a fail. The same fastball numbers gave 91.86 on the last try's seasons and 91.66 over all eight. *Nothing was refitted for it.* Its shape comes from the Velocity ratings, which aren't this step's.
+3. 🚩 **The judged arm had no try of its own.** After the second and last try missed two gates (sweepers' 10th, splitters' middle) I refitted those two kinds on paper, then judged. Both now pass.
+4. 🚩 **Every league has the same pitchers' draws.** A pitcher's step comes from his id, and the ids are the same in every league. So new seeds test the season's luck and who throws what, *not* the draws. The step gates are easier to pass than they look (part 2, point 4).
+5. **The price at the bat is what 547e told:** misses 26.1 of 100 swings (+.8; MLB 25.3), strikeouts 23.5 % (+.8; MLB 22.3). *Told, read and left.*
+6. **I would take `arms/v3.json` as the base.** It changes speeds only, each number is MLB's or fitted to MLB's, and the misses it bares were always there.
+
+**1. The judged rows** (461 to 464, once, all on the same seeds; Montreal's park out. "Base" is c1)
+| Measure (mph) | MLB | 2026 alone | Today | Base | **v3** | Passes at | |
+|---|---|---|---|---|---|---|---|
+| **Rested fastball, by pitches:** all | 94.42 | 94.70 | 93.55 | 93.55 | **94.46** | .2 | pass |
+| ... starters | 94.20 | 94.60 | 93.30 | 93.30 | **94.23** | .3 | pass |
+| ... relievers | 94.72 | 94.84 | 93.92 | 93.89 | **94.78** | .3 | pass |
+| Relievers less starters | .52 | .24 | .62 | .59 | **.55** | .3 | pass |
+| **Average four-seamer, starters** (10 50 90) | 91.26 93.84 96.48 | 91.56 94.20 96.81 | 90.05 93.03 95.59 | 90.09 93.03 95.60 | **90.93 93.88 96.36** | .5 .3 .5 | pass |
+| ... 25 and 75 | 92.38 95.41 | 92.78 95.80 | 91.66 94.29 | 91.69 94.34 | **92.47 95.15** | read | |
+| **... relievers** (10 50 90) | 91.93 94.75 97.50 | 91.99 94.89 97.57 | 90.63 93.70 96.76 | 90.63 93.67 96.67 | **91.46 94.57 97.53** | .4 .2 .4 | 🚩 **10th fails** (-.47) |
+| ... 25 and 75 | 93.32 96.16 | 93.36 96.24 | 92.35 95.12 | 92.30 95.08 | **93.24 95.96** | read | |
+
+*The step under his own fastball, by pitcher, 50 of the kind up (10 25 50 75 90). Today's game is within .14 of the base everywhere; its places are in `out/gates-judge.txt`.*
+| Kind | MLB | 2026 alone | Base | **v3** | Passes at | |
+|---|---|---|---|---|---|---|
+| Sinker | -.81 -.54 -.41 -.28 -.10 | -.86 -.57 -.43 -.27 -.08 | -.71 -.68 -.66 -.63 -.60 | **-.81 -.56 -.43 -.26 -.10** | .20 each | pass |
+| Cutter | -6.71 -5.48 -4.30 -3.43 -2.37 | -6.44 -5.35 -4.19 -3.52 -2.60 | -4.83 -4.75 -4.66 -4.58 -4.48 | **-6.51 -5.36 -4.33 -3.35 -2.57** | .48 .23 .23 .20 .43 | pass |
+| Slider | -11.24 -9.85 -8.53 -7.26 -6.11 | -11.24 -9.76 -8.43 -7.18 -5.96 | -9.82 -8.91 -7.95 -6.92 -6.05 | **-11.23 -9.76 -8.43 -7.19 -6.25** | .37 .23 .22 .22 .36 | pass |
+| Sweeper | -13.96 -12.78 -11.46 -10.27 -9.26 | -13.82 -12.71 -11.40 -10.19 -9.31 | -14.12 -13.04 -11.76 -10.73 -9.48 | **-14.01 -12.67 -11.31 -10.24 -9.23** | .43 .33 .35 .39 .31 | pass |
+| Curve | -17.62 -15.66 -13.71 -12.13 -10.66 | -17.54 -15.58 -13.65 -11.82 -10.55 | -17.95 -16.08 -14.43 -12.58 -10.71 | **-17.73 -15.53 -13.76 -12.16 -10.70** | .80 .46 .52 .51 .73 | pass |
+| Changeup | -10.70 -9.15 -7.55 -6.31 -5.39 | -10.83 -9.27 -7.57 -6.40 -5.50 | -10.94 -9.52 -8.08 -6.61 -5.40 | **-10.65 -9.08 -7.60 -6.34 -5.37** | .52 .37 .29 .23 .34 | pass |
+| Splitter | -11.11 -9.55 -8.16 -6.61 -5.30 | -11.60 -10.24 -8.26 -6.54 -5.26 | -9.71 -9.53 -9.39 -9.23 -9.09 | **-11.42 -9.72 -7.82 -6.63 -5.63** | .67 .77 .45 .49 .49 | pass |
+
+| Measure | MLB | 2026 alone | Today | Base | **v3** | Passes at | |
+|---|---|---|---|---|---|---|---|
+| **Spread inside a game:** fastballs; the rest | .93; 1.09 | .92; 1.08 | .72; .72 | .72; .72 | **.96; 1.09** | .1 | pass |
+| ... four-seam, sinker, changeup, splitter | .94 .90 1.01 .97 | .93 .90 1.02 .98 | .72 .72 .72 .72 | .72 .72 .72 .71 | **.96 .96 .96 .96** | .1 each | pass |
+| ... cutter, slider, sweeper, curve | 1.06 1.13 1.06 1.20 | 1.04 1.12 1.08 1.21 | .72 .71 .71 .71 | .72 .72 .71 .72 | **1.13 1.13 1.13 1.13** | .1 each | pass |
+| Steps together in one pitcher (slider with sweeper, sweeper with curve, slider with curve) | .45 .56 .37 | .39 .63 .36 | .04 .02 -.07 | .09 .02 -.08 | **.08 .02 -.10** | read | |
+
+*To have them go together costs one number and one more draw from his id: a "slow hand" shared by the three kinds, about .46 for every pair. MLB's three pairs could be told apart only with more.*
+
+*The table by kind (read): mean, 10th and 90th percentile.*
+| Kind | MLB | 2026 alone | Today | Base | **v3** |
+|---|---|---|---|---|---|
+| Four-seam | 94.5 (91.4 97.7) | 94.8 (91.6 98.0) | 93.4 (90.4 96.5) | 93.4 (90.4 96.4) | **94.3** (91.1 97.4) |
+| Sinker | 93.8 (90.3 97.2) | 94.1 (90.7 97.6) | 92.8 (89.8 95.8) | 92.8 (89.8 95.8) | **93.9** (90.7 97.2) |
+| Cutter | 89.7 (86.0 93.3) | 89.8 (86.4 93.3) | 88.5 (85.6 91.4) | 88.5 (85.7 91.4) | **89.7** (85.8 93.4) |
+| Slider | 86.2 (82.5 89.6) | 86.4 (82.7 89.9) | 85.8 (82.4 89.3) | 85.8 (82.3 89.3) | **86.1** (82.0 89.9) |
+| Sweeper | 82.5 (78.6 86.2) | 82.8 (78.8 86.8) | 81.8 (78.4 85.4) | 81.8 (78.5 85.4) | **83.1** (79.4 86.7) |
+| Curve | 80.3 (75.5 85.2) | 80.7 (75.9 85.6) | 78.8 (74.4 83.4) | 78.9 (74.6 83.4) | **80.1** (75.6 84.6) |
+| Changeup | 85.8 (80.9 90.0) | 86.0 (81.1 90.4) | 85.1 (80.9 89.1) | 85.1 (81.0 89.1) | **86.3** (82.0 90.2) |
+| Splitter | 86.5 (82.4 91.2) | 86.6 (82.2 91.6) | 84.4 (81.8 87.2) | 84.4 (81.8 87.3) | **86.4** (81.9 90.5) |
+
+*Sweepers and changeups read .6 and .5 fast here while their own steps pass: in MLB they belong to softer throwers (547d). That is who throws what, not this step's.*
+
+**Told, then read** (nothing tuned; the error is from seed to seed, four seeds)
+| Measure | MLB | Today | Base | **v3** | Change (error) | Told |
+|---|---|---|---|---|---|---|
+| **Misses of 100 swings** | 25.3 | 25.4 | 25.3 | **26.1** | +.79 (.04) | +.85 |
+| ... four-seam; sinker | 21.9; 13.7 | 21.5; 13.7 | 21.5; 13.5 | **22.3; 14.5** | +.8; +1.1 | +.9; +.9 |
+| ... cutter; slider | 22.9; 33.5 | 22.5; 32.9 | 22.7; 32.7 | **22.9; 34.3** | +.2; +1.6 | +.5; +1.2 |
+| ... sweeper; curve | 31.5; 31.8 | 33.6; 34.5 | 33.5; 34.8 | **34.5; 35.5** | +.9; +.7 | +.7; +.8 |
+| ... changeup; splitter | 31.1; 34.4 | 31.7; 33.9 | 31.6; 33.7 | **31.8; 31.5** | +.2; -2.2 (.55) | +.9; -2.6 to -2.9 |
+| **Strikeouts;** walks, % | 22.3; 8.5 | 22.6; 8.1 | 22.7; 8.3 | **23.5; 8.4** | +.79 (.05); +.13 (.02) | +.85; +.15 |
+| Fouls, of balls touched | 50.8 | 50.9 | 51.4 | **51.8** | +.44 (.09) | +.4 |
+| Exit speed, mean; 90th percentile | 88.4; 104.6 | 88.2; 104.6 | 88.7; 104.9 | **88.7; 105.1** | -.10 (.02); +.20 (.04) | -.07; +.2 |
+| Wrong place, of 100: launch, speed, direction | 0 | 3.7 1.6 4.4 | 2.2 .8 3.6 | **2.2 1.3 3.6** | 🚩 speed +.5 | the same within .2 |
+| Homers a team-game | 1.14 | 1.13 | 1.20 | **1.19** | -.01 (.01) | +.03 |
+| Runs a team-game | 4.45 | 4.43 | 4.58 | **4.52** | -.06 (.02) | -.02 |
+| Hits of 100 low balls | 26.6 | 27.0 | 28.7 | **28.7** | 0 (.05) | the same |
+| Steals: tries a team-game | | .769 | .775 | **.755** | -.02 (.007) | -.03 |
+| ... safe of 100 | | 77.0 | 77.8 | **76.8** | -1.0 (.5) | -.5 |
+| First to third, a single | 33.2 | 64.5 | 55.8 | **56.7** | +.9 (.7) | the same |
+| Second to home, a single | 68.3 | 88.1 | 78.9 | **79.7** | +.8 (.4) | the same |
+| First to home, a double | 39.8 | 45.4 | 44.2 | **43.8** | -.4 (.4) | the same |
+| Third to home, a fly | 80.4 | 67.6 | 72.9 | **71.5** | 🚩 -1.4 (.9) | the same |
+| Second to third, a fly | 30.2 | 29.7 | 29.9 | **30.2** | +.3 (.5) | the same |
+| ... outs of 100 tries, the five rows | 2.0 3.1 7.1 2.3 3.7 | 2.9 1.0 4.4 3.6 7.2 | 3.4 1.8 4.1 3.2 6.5 | **3.3 1.8 4.5 3.4 6.3** | | the same |
+| `whole.py`, typical | 1 | 1.6 | 1.5 | **1.5** | | the same |
+| `hitspread.py`: true spread of strikeouts; homers | 5.57; 1.17 | 5.16; 1.23 | 4.89; 1.25 | **5.18; 1.18** | nearer MLB | the same |
+
+- **Steals do move, a little, and here is why.** The pitch lands 4 thousandths of a second sooner (401.2 to 397.4). The game's own chance of a try off first falls from 31.7 to 31.0 of 1,000 asks, off second from 9.3 to 8.8. *Both falls are inside the luck of four seasons (.047 tries, 2.7 safe).*
+- 🚩 **Third to home on a fly fell in all three sets** (-1.1, -1.3, -1.4), told unmoved. The error from seed to seed (.17) flatters it; from the number of flies it is about .9 a set, .6 over all eight seasons. **The runner didn't change, the flies did** (`tag52.py`, 12,050 flies against 11,593): on a fly with the same chance of scoring he goes as often (+.1), and all of the fall is in the mix. More are caught under 250 feet from home (17.5 of 100, base 16.2). *Whether faster pitches make those short flies or it is luck, I can't tell: the average fly is .6 ft shorter, with an error of .7.*
+- **2026 beside:** its rested fastball is past ours by .24 (starters .37, relievers .06). All 35 of its steps are within the same widths of v3; the nearest to the edge is splitters' middle (.44 of .45).
+
+**2. The paper** (`tools/lib/audit/r24-07b2p/plan.md`, written before the seasons concerned)
+1. **547d's tables remade digit for digit,** from MLB files fetched afresh (2,140,588 pitches).
+2. **The shape costs one number.** MLB's steps lean to the slow side for every kind. One lean for all seven (`MOVE.lean` .2: a lognormal, shifted so that the mean and the spread stay) puts all 35 places within .40 of their width. A lean per kind gains nothing (.39). With none, changeups reach .72 and cutters .56: *it would just have passed on paper, with little to spare.*
+3. **The widths** are two errors of MLB and the base together, at least .2 and at most .8. The base's cutters, splitters and sinkers have almost no spread, so their widths are tight if anything.
+4. 🚩 **The gates are narrower than one group of pitchers' luck.** I drew 200 fresh groups with v1's numbers. A gate failed for cutters in 100 of them, sliders 44, splitters 22, sweepers 18, curves 3, changeups 1, sinkers 0. *Cutters' share, and sweepers' and splitters' share and spread, are therefore fitted through our own pitchers' draws.* **Price:** pitchers who join later draw afresh, and on average their sweepers come .16 mph fast, splitters .14 slow and cutters .15 slow. All are inside the gates.
+5. **Splitters and changeups scatter like fastballs** inside a game (.97, 1.01), not like the kinds that break (1.06 to 1.20). So the brief's two numbers are kept, but the groups are not "fastballs and the rest".
+6. **What else reads a pitch's speed:** the table is in `plan.md`. The hitter's reference moves with `PIT.velo`; his timing (`TIMING.refMph`, 92 mph) is fixed, and that is where the misses come from.
+
+**Survivors: checked, small** (`out/survive.txt`). Pitches of a kind by pitchers with under 50 of it are 3 to 5.5 of 100. Pitchers who rarely throw a kind, and those who don't throw it the next season, have middles within about .5 mph of the others. *Except changeups:* thrown rarely they sit .6 to .8 closer to the fastball. They are in the files on both sides.
+
+**3. What was built** (off by default)
+| Lever | From | To (v3) |
+|---|---|---|
+| `PIT.velo` (the hitters' reference moves with it) | 93.5 | 94.4 |
+| `MOVE.share`: sinker, cutter, slider, sweeper, curve, splitter | .993 .950 .915 .874 .846 .900 | .9954 .9506 .9082 .8789 .8515 .9115 |
+| `MOVE.speedSd`: sinker, cutter, slider, sweeper, curve, splitter | none, none, 1.5, 1.75, 2.8, none | .55 1.63 2.0 1.77 2.72 2.42 |
+| `MOVE.lean` (new) | 0 | .2 |
+| `MOVE.gap` (new): the changeup's saved gap, mean and spread | 8.1, 2.2 | 7.84, 2.11 |
+| `PITCH.speedSd`: four-seam, sinker, changeup, splitter | .7 | .95 |
+| `PITCH.speedSdOf` (new): cutter, slider, sweeper, curve | .7 | 1.12 |
+
+- **New numbers beyond today's:** three spreads (sinker, cutter, splitter), the lean, and the second spread inside a game. *Sinkers' .55 reads as .31 in the game, because his own sinkers are part of the fastball they are measured against.*
+- **The player card** shows the same speeds the game throws.
+- **A side effect:** arsenals are dealt by a rule centered on 94.1 mph, so faster pitchers get more sliders (68.2 to 70.6 of 100 pitchers) and splitters (16.9 to 17.8), and fewer cutters (37.9 to 36.5). No number of it was touched.
+
+**The tries** (104 to 107, two used)
+| Arm | Gates | What failed | What I changed next |
+|---|---|---|---|
+| v1 | 54 of 55 | curves' spread inside a game, by .003 | the two groups inside a game; sinkers' spread |
+| v2 | 53 of 55 | sweepers' 10th (-.49 of .43), splitters' middle (+.47 of .45) | those two kinds' share and spread, on paper |
+| **v3** | **54 of 55, judged** | relievers' four-seamer, 10th | nothing |
+
+**4. The one miss** (`out/rp10.txt`)
+- Two errors, MLB's and ours together, are .40. The miss is .47: *2.4 errors, unusual but not rare among 55 gates.*
+- By season MLB reads 91.83 to 91.99. Ours reads 91.24 to 91.73 on the judged seeds and 91.79 to 91.91 on the tries, with the same fastball numbers. The base sits .19 lower on the judged seeds too, so the seeds hold slower relievers.
+- *It leans slow in both sets (-.08, -.47).* If it stays, the place to look is the slow end of relievers' Velocity.
+
+**5. Faults bared, and faults that cancel**
+- **The bat misses too much:** .8 over MLB, strikeouts 1.2 over. Slow pitches hid it.
+- **Sliders** read right for two wrong reasons: a slow fastball against a step .7 too small. Both are mended, and their misses stand .8 over.
+- **Splitters** looked right because they were 2 mph slow. At MLB's speed they are missed 2.9 too seldom.
+- **Curves and sweepers** were missed too often already; now by 3.7 and 3.0.
+- **Exit speed's shape** worsened (.8 to 1.3 in the wrong place), which I had told unmoved: faster pitches add at the top while the mean falls.
+- 🚩 **The same draws in every league** is a fault of its own: every new league's pitchers have the same leanings by id. *It also means any gate on a pitcher's own trait, in earlier steps too, is easier than fresh seeds suggest.* For the architect to log.
+
+**6. What I decided** (each Claude's default)
+- *One lean for all seven kinds,* the plainest form that meets the gates.
+- *Three kinds fitted through our own pitchers' draws.* The other choice was MLB's plain fit and likely misses.
+- *v3 judged without a third try,* since only two were allowed.
+- *Changeups and splitters scatter with the fastballs.*
+- *No refit for relievers' 10th:* one judged look, and the ratings aren't mine.
+
+**7. What I'm not sure of**
+- **Whether the relievers' miss is luck.** Likely, not shown.
+- **Whether the shorter flies with a runner on third are real or luck** (part 1).
+- **Whether v3's step gates would hold with fresh draws.** By point 4 of the paper cutters would miss a place about half the time and sliders a fifth, with the averages right.
+- **One spread inside a game for everyone.** MLB's pitchers differ (four-seam .64 to 1.14, 10th to 90th percentile), ours hardly (.91 to 1.01). Some of MLB's width is small samples. Not in the brief.
+
+**Checks** (on the final code). Levers off: `test.js` all 373 passed (372 and the new one), `gametest.js 1000 7` passed, **checksum `7aa3cff8`**, boot check passed, `seasontest.js` passed. `calibrate.js` not run: off, the game is unchanged. Levers on (v3): `gametest.js 1000 7` passed (checksum `92e9e15a`; c1 `23244675`, as 551 has it). @@ON@@
+
+**How to read it again** (in `tools/lib/audit/r24-07b2p/`): `judge.sh` plays the seasons; `read52.sh judge "461 462 463 464" c1 v3 today` and `big52.sh` with the same seeds read them; `gates52.py` holds the gates, `shape52.py` and `ourpool.py` the shape, `pool52.py` the fresh groups, `rp10.py` the miss, `tag52.py` the flies. Tables in `out/`.
+
+**Next, for the architect**
+1. **Rule on v3 as the base.** My pick: yes, with the relievers' tenth logged.
+2. **The bat's door:** test it again on v3. The misses to level are now the true ones.
+3. **Log the shared draws,** and decide whether a league should seed its own.
+
+**A prompt for the next session, if you agree:** *"Read `state.md` 547e, 552 and the ruling on it. Base: `tools/lib/audit/r24-07b2p/arms/v3.json`. Test the bat's door again with MLB's pitch speeds in place: paper first, the tables of misses by kind and speed remade on v3, and nothing built unless the door opens."*
+
+`docs/plan.md` and the map are left for the architect. Branch: `claude/r24-07b2p`.
