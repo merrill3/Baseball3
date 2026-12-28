@@ -29952,7 +29952,7 @@ Measured unless marked *guess* or *sum*. Told numbers pushed first (`plan.md`). 
 
 ### 5. The answer
 - **One number: 4.5 ft each way** (4.2 to 4.8 by where our rule lets through what MLB's starts do: 4.5 and 4.2 on MLB's balls, 4.8 on `g8`'s; I'd say 4 to 5 with the rest unknown).
-- **Across and deep differ, and positions do.** By man, deep; across (*both sides together, `even621.py`*): third 10; 5. Short 4; 5.5. Second 3.5; 6. First 6.5; 3.5. The pitcher isn't in the files. `BALL.spot` already takes such pairs by man in the outfield.
+- **Across and deep differ, and positions do.** By man, deep; across (*both sides together, `even621.py`*): third 10; 5. Short 4; 5.5. Second 3.5; 6. First 6.5; 3.5. The pitcher isn't in the files. `BALL.spot.inf` already takes such pairs by man (`{'3B': [deep, across], ..}`; name the pitcher too), so no new code is needed.
 - **What one number loses:** third's depth. It matters there for slow balls and bunts, which I didn't toss apart.
 
 ### 6. What changes in the ruling
