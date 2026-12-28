@@ -1,0 +1,36 @@
+ launch 10 to 14, 70 to 85 mph
+   r1  feet 221 232 243 255 266 | s  3.40  3.65  4.05  4.45  4.80 | to second of 100, MLB > ours: all   9 >  11; lines, 38 up  63 >  57; gaps, 12 to 24   0 >   3; center   0 >   4; (2091)
+   g2  feet 225 237 250 264 276 | s  3.30  3.55  3.90  4.25  4.60 | to second of 100, MLB > ours: all   9 >  10; lines, 38 up  63 >  56; gaps, 12 to 24   0 >   3; center   0 >   3; (2091)
+ launch 10 to 14, 85 to 95 mph
+   r1  feet 245 255 267 280 293 | s  2.90  3.15  3.45  3.80  4.20 | to second of 100, MLB > ours: all  11 >  10; lines, 38 up  71 >  54; gaps, 12 to 24   2 >   4; center   2 >   3; (4854)
+   g2  feet 248 259 272 288 307 | s  2.85  3.05  3.35  3.70  4.15 | to second of 100, MLB > ours: all  11 >  12; lines, 38 up  71 >  60; gaps, 12 to 24   2 >   6; center   2 >   5; (4854)
+ launch 10 to 14, 95 to 105 mph
+   r1  feet 259 270 285 302 323 | s  2.65  2.85  3.15  3.65  4.40 | to second of 100, MLB > ours: all  18 >  15; lines, 38 up  83 >  62; gaps, 12 to 24  14 >  15; center   6 >   6; (10513)
+   g2  feet 261 273 290 316 343 | s  2.60  2.80  3.10  3.65  5.45 | to second of 100, MLB > ours: all  18 >  21; lines, 38 up  83 >  74; gaps, 12 to 24  14 >  23; center   6 >  10; (10513)
+ launch 10 to 14, 105 to 125 mph
+   r1  feet 270 282 301 332 376 | s  2.50  2.70  3.06  4.40  5.58 | to second of 100, MLB > ours: all  32 >  30; lines, 38 up  88 >  74; gaps, 12 to 24  38 >  40; center  18 >  18; (4887)
+   g2  feet 271 285 307 343 384 | s  2.46  2.66  3.00  5.09  5.70 | to second of 100, MLB > ours: all  32 >  37; lines, 38 up  88 >  86; gaps, 12 to 24  38 >  47; center  18 >  22; (4886)
+ launch 14 to 20, 70 to 85 mph
+   r1  feet 230 239 251 263 274 | s  3.20  3.46  3.85  4.30  4.75 | to second of 100, MLB > ours: all   7 >  11; lines, 38 up  50 >  53; gaps, 12 to 24   0 >   2; center   0 >   3; (2881)
+   g2  feet 236 246 258 271 283 | s  3.20  3.40  3.70  4.10  4.50 | to second of 100, MLB > ours: all   7 >  10; lines, 38 up  50 >  52; gaps, 12 to 24   0 >   2; center   0 >   1; (2881)
+ launch 14 to 20, 85 to 95 mph
+   r1  feet 255 266 279 294 311 | s  2.90  3.15  3.45  3.85  4.45 | to second of 100, MLB > ours: all  16 >  15; lines, 38 up  68 >  54; gaps, 12 to 24   7 >  11; center   5 >   5; (2736)
+   g2  feet 257 268 283 300 329 | s  2.90  3.10  3.40  3.80  4.75 | to second of 100, MLB > ours: all  16 >  17; lines, 38 up  68 >  59; gaps, 12 to 24   7 >  13; center   5 >   6; (2736)
+ launch 14 to 20, 95 to 105 mph
+   r1  feet 276 293 320 344 380 | s  2.80  3.10  3.86  5.07  5.67 | to second of 100, MLB > ours: all  49 >  46; lines, 38 up  85 >  79; gaps, 12 to 24  51 >  52; center  37 >  35; (2640)
+   g2  feet 277 296 330 357 385 | s  2.80  3.10  4.15  5.43  5.90 | to second of 100, MLB > ours: all  49 >  49; lines, 38 up  85 >  83; gaps, 12 to 24  51 >  55; center  37 >  37; (2639)
+ launch 14 to 20, 105 to 125 mph
+   r1  feet 308 333 352 380 389 | s  3.06  4.26  4.89  5.40  5.83 | to second of 100, MLB > ours: all  77 >  79; lines, 38 up  86 >  87; gaps, 12 to 24  87 >  85; center  82 >  76; (1280)
+   g2  feet 310 335 357 382 390 | s  3.06  4.40  4.99  5.46  5.90 | to second of 100, MLB > ours: all  77 >  80; lines, 38 up  86 >  89; gaps, 12 to 24  87 >  87; center  82 >  78; (1280)
+ launch 20 to 28, 70 to 85 mph
+   r1  feet 237 247 259 271 282 | s  3.36  3.56  3.85  4.16  4.46 | to second of 100, MLB > ours: all   9 >  10; lines, 38 up  43 >  50; gaps, 12 to 24   4 >   3; center   2 >   4; (2782)
+   g2  feet 239 249 260 273 284 | s  3.36  3.56  3.80  4.10  4.40 | to second of 100, MLB > ours: all   9 >  10; lines, 38 up  43 >  49; gaps, 12 to 24   4 >   3; center   2 >   3; (2780)
+ launch 20 to 28, 85 to 95 mph
+   r1  feet 277 290 311 330 337 | s  3.36  3.66  4.26  5.16  5.75 | to second of 100, MLB > ours: all  54 >  56; lines, 38 up  83 >  79; gaps, 12 to 24  44 >  51; center  30 >  37; (662)
+   g2  feet 278 291 316 332 340 | s  3.36  3.66  4.25  5.43  5.97 | to second of 100, MLB > ours: all  54 >  56; lines, 38 up  83 >  80; gaps, 12 to 24  44 >  51; center  30 >  37; (662)
+ launch 20 to 28, 95 to 105 mph
+   r1  feet 330 339 372 382 389 | s  4.39  4.86  5.26  5.63  5.92 | to second of 100, MLB > ours: all  92 >  95; lines, 38 up  90 >  95; gaps, 12 to 24  96 >  96; center  96 >  95; (1283)
+   g2  feet 331 339 372 383 389 | s  4.40  4.89  5.28  5.66  5.95 | to second of 100, MLB > ours: all  92 >  95; lines, 38 up  90 >  95; gaps, 12 to 24  96 >  96; center  96 >  95; (1282)
+ launch 20 to 28, 105 to 125 mph
+   r1  feet 339 357 378 389 398 | s  4.40  4.75  5.06  5.40  5.77 | to second of 100, MLB > ours: all  91 >  98; lines, 38 up  81 > nan; gaps, 12 to 24  95 > 100; center  98 > 100; (305)
+   g2  feet 339 357 378 389 398 | s  4.40  4.76  5.06  5.41  5.78 | to second of 100, MLB > ours: all  91 >  98; lines, 38 up  81 > nan; gaps, 12 to 24  95 > 100; center  98 > 100; (305)
