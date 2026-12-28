@@ -1,0 +1,14 @@
+# 7b2f, 540.2: Savant's tracked plays joined to the search files, play by play: same season, month, fielder, batter's side, result and exit speed (whole mph), kept only where one play answers to one: /root/w/jback.pkl.   python3 -I join.py
+import json,glob,numpy as np,pandas as pd; from multiprocessing import Pool
+K=dict(year='y',api_game_date_month_mm='mo',target_mlb_id='id',target_id='pos',resp_bat_side='stand',is_hit_into_play_basehit='hit',is_hit_into_play_field_out='out',is_hit_into_play_field_error='err',intercept_fielder_starting_position_x='sx',intercept_fielder_starting_position_y='sy',intercept_point_x='ix',intercept_point_y='iy',intercept_direction_group='way',intercept_point_distance_for_fielder='ft',h_launch_speed='mph',is_home_fld='home')
+def oaa(f): return pd.DataFrame([{K[k]:x.get(k) for k in K} for x in json.load(open(f)) if str(x.get('target_id')) in '3456'])
+C='game_pk at_bat_number game_date events des stand launch_speed launch_angle hc_x hc_y hit_location inning_topbot fielder_3 fielder_4 fielder_5 fielder_6 attack_direction attack_angle plate_x plate_z release_speed on_1b on_2b on_3b outs_when_up'.split()
+def sea(f): return pd.read_csv(f,low_memory=False,usecols=C)
+if __name__=='__main__':
+    with Pool(4) as P: a=pd.concat(P.map(oaa,sorted(glob.glob('/root/w/oaa/*.json')),chunksize=1),ignore_index=True); b=pd.concat(P.map(sea,sorted(glob.glob('/root/w/bip/bip-*.csv'))),ignore_index=True).drop_duplicates(['game_pk','at_bat_number'])
+    for c in a.columns.difference(['stand','way']): a[c]=pd.to_numeric(a[c],errors='coerce')
+    b=b[~b.des.fillna('').str.contains(r'\bbunt')&b.launch_speed.notna()].copy(); b['y']=b.game_date.str[:4].astype(int); b['mo']=b.game_date.str[5:7].astype(int); b['hit']=b.events.isin(['single','double','triple'])*1; b['err']=b.events.eq('field_error')*1; b['mph']=np.floor(b.launch_speed+.5); b['home']=(b.inning_topbot=='Top')*1; L=[]
+    for p in (3,4,5,6): q=b[b.launch_angle<15].copy(); q['id']=q['fielder_%d'%p]; q['pos']=p; q=q[(q.hit==1)|(q.hit_location==p)]; L.append(q)
+    b=pd.concat(L); key='y mo id pos stand hit err mph home'.split(); n=len(a); u=lambda d:d[~d.duplicated(key,keep=False)]; j=u(a).merge(u(b),on=key,suffixes=('','_s')); print('tracked plays (not back) %d, alone on their key %d, joined %d (%.0f %%)'%(n,len(u(a)),len(j),100*len(j)/n)); print('by result (hit, err):',j.groupby(['hit','err']).size().to_dict())
+    j['tx'],j['ty'],j['wx'],j['wy']=j.ix+7,j.iy-6.5,(j.hc_x-126)*2.375,(205-j.hc_y)*2.375; j['tp']=np.degrees(np.arctan2(j.tx,j.ty)); j['wp']=np.degrees(np.arctan2(j.wx,j.wy)); j.to_pickle('/root/w/jback.pkl')
+    o=j[(j.hit==0)]; print('correlation of the two directions on outs, all: %.3f; within fielder: %s'%(o.tp.corr(o.wp),{p:round(q.tp.corr(q.wp),2) for p,q in o.groupby('pos')}))

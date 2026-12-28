@@ -1,0 +1,15 @@
+# 7b2g1i: the turn's extra by side and by height, fastballs, cutters, slow balls apart (568's reading, turn2.py), MLB alone.   python3 -W ignore turn3.py
+import pandas as pd,numpy as np
+A=pd.read_pickle('/root/w/lead.pkl'); A=A[(A.bat_speed>=50)&A.ad.between(-60,60)&A.ins.between(-1.2,1.2)&A.front.between(0,60)&A.vaa.notna()].copy(); A['cell']=A.k*4+(~A.R.astype(bool))*2+(~A.same.astype(bool))*1
+def go(D,l,names,cut=28.8,every=False):
+    f=(D.front-cut); I=D.ins; z=D.z-2.4; V=-(D.vaa-D.groupby('cell').vaa.transform('mean')); C=dict(turn=f,side=f*I,height=f*z,down=f*V,speed=f*(D.v-88)/10,curve=f*f/10,foot=I,up=z,dn=V,ins2=I*I)
+    X=np.column_stack([C[n] for n in names]+[D.ad]).astype(float); h=pd.factorize(D.batter*2+D.R)[0]
+    for g in (D.cell.values,h,D.cell.values): X=X-pd.DataFrame(X).groupby(g).transform('mean').values
+    Y=X[:,-1]; X=X[:,:-1]; J=np.linalg.pinv(X.T@X); b=J@(X.T@Y); e=Y-X@b; E=[]
+    for q in (pd.factorize(D.pitcher)[0],h): U=np.zeros((q.max()+1,X.shape[1])); np.add.at(U,q,X*e[:,None]); E.append(np.sqrt(np.diag(J@(U.T@U)@J)))
+    print('  %-30s %s | left over %.2f'%(l,'  '.join('%s %+.3f (%.3f, %.3f)'%(n,b[i],E[0][i],E[1][i]) for i,n in enumerate(names) if n not in('ins2','curve')),e.std()))
+B=['turn','side','height','speed','curve','foot','up','ins2']
+for Y in ((2024,2025),(2026,)):
+    D=A[A.yr.isin(Y)]; t=D[D.c>0]; print('##',Y,'touched; degrees an inch (turn), and its extra a foot inside, a foot higher, a degree steeper, 10 mph faster; errors by pitchers, by hitters')
+    pass
+    for l,m in (('fastballs',t.k<2),('cutters',t.k==2),('slow',t.k>2),('cutters and slow',t.k>1)): go(t[m],l,B)

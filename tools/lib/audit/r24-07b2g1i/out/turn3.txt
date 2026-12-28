@@ -1,0 +1,10 @@
+## (2024, 2025) touched; degrees an inch (turn), and its extra a foot inside, a foot higher, a degree steeper, 10 mph faster; errors by pitchers, by hitters
+  fastballs                      turn +1.561 (0.013, 0.008)  side +0.258 (0.004, 0.007)  height +0.195 (0.003, 0.005)  speed -0.045 (0.019, 0.008)  foot +3.196 (0.036, 0.083)  up -0.567 (0.034, 0.072) | left over 5.05
+  cutters                        turn +1.570 (0.006, 0.007)  side +0.188 (0.008, 0.009)  height +0.191 (0.007, 0.008)  speed -0.024 (0.019, 0.014)  foot +3.195 (0.074, 0.109)  up -0.943 (0.068, 0.086) | left over 4.97
+  slow                           turn +1.573 (0.003, 0.006)  side +0.130 (0.004, 0.005)  height +0.156 (0.003, 0.005)  speed +0.074 (0.005, 0.004)  foot +3.350 (0.045, 0.098)  up -1.102 (0.037, 0.069) | left over 5.02
+  cutters and slow               turn +1.569 (0.003, 0.006)  side +0.138 (0.003, 0.005)  height +0.158 (0.003, 0.004)  speed +0.064 (0.004, 0.004)  foot +3.298 (0.038, 0.095)  up -1.079 (0.033, 0.066) | left over 5.03
+## (2026,) touched; degrees an inch (turn), and its extra a foot inside, a foot higher, a degree steeper, 10 mph faster; errors by pitchers, by hitters
+  fastballs                      turn +1.567 (0.017, 0.009)  side +0.251 (0.005, 0.008)  height +0.199 (0.004, 0.006)  speed -0.036 (0.024, 0.009)  foot +3.097 (0.044, 0.095)  up -0.561 (0.039, 0.076) | left over 4.89
+  cutters                        turn +1.584 (0.007, 0.009)  side +0.190 (0.011, 0.014)  height +0.196 (0.010, 0.011)  speed +0.007 (0.017, 0.019)  foot +3.158 (0.094, 0.133)  up -0.920 (0.086, 0.108) | left over 4.85
+  slow                           turn +1.578 (0.005, 0.007)  side +0.124 (0.005, 0.006)  height +0.153 (0.004, 0.006)  speed +0.081 (0.006, 0.005)  foot +3.401 (0.052, 0.106)  up -1.073 (0.050, 0.080) | left over 4.80
+  cutters and slow               turn +1.578 (0.004, 0.007)  side +0.133 (0.004, 0.006)  height +0.156 (0.004, 0.005)  speed +0.074 (0.005, 0.005)  foot +3.346 (0.046, 0.103)  up -1.056 (0.044, 0.077) | left over 4.84
