@@ -28818,7 +28818,7 @@ Runs: `tools/lib/audit/r24-07b2h6/` (`plan.md` and `plan-b.md`, told before; `ou
 | A4 second to third, none out | 39.2 | 37.5 | 39.2 | 5 | pass |
 | A5 left, center, right | 13.7 45.9 53.4 | 12.5 47.6 52.3 | 13.2 49.4 54.1 | 6 | pass |
 | A6 tries on hits, less `a8` | 0 | +.1 -.3 +.5 | | 3 | pass |
-| A7 runs, singles, doubles, homers a team-game, less `a8` | 0 | +.003 +.017 +.002 +.006 | | | nothing past 1.2 errors |
+| A7 singles, doubles, triples, double plays a team-game, less `a8` | 0 | +.017 +.002 .000 -.005 | | .06 .03 .012 .03 | pass (runs +.003) |
 | E3 other scores, none out, one out | 79.9 83.5 | 80.2 84.2 | 78.1 82.4 | 5 | pass |
 | E4 all tries, less `a8` | 0 | **+1.25 (.35)** | | 1.5 | pass, thin |
 
@@ -28837,7 +28837,7 @@ Runs: `tools/lib/audit/r24-07b2h6/` (`plan.md` and `plan-b.md`, told before; `ou
 
 - **So the builder's open point changes nothing:** our runner is asked on 3 in 10 of them (the rest are pop-ups, never asked) and is never close: about 3 s short in the middle, .13 s at the nearest. With or without the habit he stays.
 - **MLB's +.19 was sized on outfielders' catches only.** It can't be measured on infielders': at that score 4 of 187 scored, 14 of 1,466 at the others.
-- *Ours never goes, MLB's about 8 times a season in the whole league,* most of those I read on a foul fly with the infielder going away from home. Too small to build; named for 7b2r6.
+- *Ours never goes, MLB's about 8 times a season in the whole league,* most of the 12 I read on foul flies. Too small to build; named for 7b2r6.
 
 **What I told, and it was wrong:** E4 (told -.3 to +.3); the infield (told 2 to 5 of 100 in MLB, 40 to 90 a season; ours 1 to 4). Right: proof 3 in both sets, every gate. The least room of the A2s was left's (1.6 off), not right's as told. E1 came higher than I told (+.18 for +.13).
 
