@@ -1,0 +1,98 @@
+log-odds a second of the runner 0.14, of our time in hand 1.01, a 100 ft of throw 1.26, at the lines +1.16 (n 4893)
+left line, under 10
+    all                         1058 | went  82, ours  48 | listed   536: went  72, Savant  61, ours  44 | not listed went  93, ours  51
+    a fielder named as deflecting too few (0)
+    mark 100 to 190 ft           131 | went  78, ours  58 | listed    63: went  68, Savant  60, ours  54 | not listed went  87, ours  63
+    mark 190 to 215 ft           112 | went  60, ours  34 | listed    67: went  54, Savant  41, ours  35 | not listed went  69, ours  34
+    mark 215 to 245 ft           209 | went  72, ours  39 | listed   116: went  59, Savant  43, ours  33 | not listed went  87, ours  47
+    mark 245 to 275 ft           219 | went  86, ours  45 | listed   110: went  75, Savant  59, ours  42 | not listed went  97, ours  49
+    mark 275 to 305 ft           182 | went  90, ours  48 | listed    84: went  77, Savant  68, ours  43 | not listed went 100, ours  51
+    mark 305 to 400 ft           197 | went  99, ours  60 | listed    92: went  98, Savant  95, ours  63 | not listed went 100, ours  58
+    mark 38 to 41 deg            358 | went  68, ours  23 | listed   215: went  56, Savant  41, ours  20 | not listed went  85, ours  27
+    mark 41 to 43 deg            382 | went  88, ours  51 | listed   182: went  80, Savant  72, ours  51 | not listed went  96, ours  51
+    mark 43 to 45 deg            269 | went  93, ours  68 | listed   114: went  88, Savant  76, ours  68 | not listed went  96, ours  68
+    mark 45 to 60 deg             49 | went  90, ours  93 | listed    25: went  88, Savant  78, ours  95 | not listed went  92, ours  91
+    38 to 41.5 deg, 100 to 230 ft   153 | went  50, ours  21 | listed    91: went  43, Savant  27, ours  15 | not listed went  60, ours  30
+    38 to 41.5 deg, 230 to 280 ft   166 | went  73, ours  26 | listed   103: went  59, Savant  41, ours  25 | not listed went  97, ours  27
+    38 to 41.5 deg, 280 to 400 ft   113 | went  95, ours  35 | listed    54: went  89, Savant  78, ours  33 | not listed went 100, ours  37
+    41.5 to 60 deg, 100 to 230 ft   189 | went  85, ours  65 | listed    91: went  76, Savant  68, ours  67 | not listed went  94, ours  63
+    41.5 to 60 deg, 230 to 280 ft   197 | went  88, ours  57 | listed    90: went  79, Savant  67, ours  53 | not listed went  95, ours  59
+    41.5 to 60 deg, 280 to 400 ft   232 | went  98, ours  65 | listed   103: went  95, Savant  90, ours  67 | not listed went 100, ours  64
+left line, 10 to 20
+    all                         1630 | went  78, ours  69 | listed   833: went  69, Savant  62, ours  64 | not listed went  89, ours  74
+    a fielder named as deflecting too few (0)
+    mark 100 to 190 ft         too few (16)
+    mark 190 to 215 ft            73 | went  73, ours  56 | listed    44: went  73, Savant  68, ours  55 | not listed went  72, ours  56
+    mark 215 to 245 ft           190 | went  74, ours  60 | listed   104: went  63, Savant  57, ours  55 | not listed went  87, ours  67
+    mark 245 to 275 ft           375 | went  69, ours  61 | listed   199: went  58, Savant  51, ours  53 | not listed went  81, ours  70
+    mark 275 to 305 ft           437 | went  74, ours  68 | listed   243: went  64, Savant  56, ours  64 | not listed went  88, ours  74
+    mark 305 to 400 ft           528 | went  91, ours  81 | listed   227: went  85, Savant  80, ours  81 | not listed went  96, ours  80
+    mark 38 to 41 deg            679 | went  63, ours  54 | listed   383: went  49, Savant  43, ours  50 | not listed went  80, ours  58
+    mark 41 to 43 deg            423 | went  84, ours  71 | listed   215: went  80, Savant  71, ours  67 | not listed went  89, ours  74
+    mark 43 to 45 deg            401 | went  92, ours  85 | listed   183: went  89, Savant  85, ours  82 | not listed went  95, ours  88
+    mark 45 to 60 deg            127 | went  98, ours  97 | listed    52: went  98, Savant  91, ours  97 | not listed went  99, ours  96
+    38 to 41.5 deg, 100 to 230 ft    79 | went  54, ours  42 | listed    47: went  49, Savant  48, ours  44 | not listed went  62, ours  38
+    38 to 41.5 deg, 230 to 280 ft   282 | went  54, ours  43 | listed   169: went  41, Savant  32, ours  37 | not listed went  72, ours  51
+    38 to 41.5 deg, 280 to 400 ft   420 | went  74, ours  65 | listed   223: went  61, Savant  54, ours  64 | not listed went  88, ours  68
+    41.5 to 60 deg, 100 to 230 ft    98 | went  84, ours  74 | listed    55: went  78, Savant  72, ours  64 | not listed went  91, ours  88
+    41.5 to 60 deg, 230 to 280 ft   290 | went  89, ours  79 | listed   142: went  87, Savant  80, ours  75 | not listed went  92, ours  83
+    41.5 to 60 deg, 280 to 400 ft   460 | went  94, ours  85 | listed   197: went  91, Savant  85, ours  85 | not listed went  97, ours  86
+right line, under 10
+    all                          725 | went  67, ours  49 | listed   392: went  51, Savant  47, ours  42 | not listed went  86, ours  57
+    a fielder named as deflecting too few (0)
+    mark 100 to 190 ft            57 | went  61, ours  54 | listed    32: went  53, Savant  50, ours  54 | not listed went  72, ours  55
+    mark 190 to 215 ft            56 | went  68, ours  49 | listed    30: went  50, Savant  50, ours  43 | not listed went  88, ours  56
+    mark 215 to 245 ft           134 | went  50, ours  42 | listed    88: went  34, Savant  34, ours  33 | not listed went  80, ours  59
+    mark 245 to 275 ft           201 | went  55, ours  41 | listed   122: went  42, Savant  36, ours  38 | not listed went  76, ours  45
+    mark 275 to 305 ft           148 | went  74, ours  50 | listed    80: went  61, Savant  53, ours  43 | not listed went  88, ours  59
+    mark 305 to 400 ft           126 | went  98, ours  66 | listed    40: went  95, Savant  91, ours  63 | not listed went 100, ours  68
+    mark 38 to 41 deg            213 | went  39, ours  19 | listed   132: went  22, Savant  23, ours  16 | not listed went  68, ours  23
+    mark 41 to 43 deg            192 | went  69, ours  45 | listed   105: went  53, Savant  52, ours  40 | not listed went  87, ours  52
+    mark 43 to 45 deg            266 | went  83, ours  67 | listed   132: went  73, Savant  62, ours  62 | not listed went  94, ours  73
+    mark 45 to 60 deg          too few (23)
+    38 to 41.5 deg, 100 to 230 ft    58 | went  36, ours  19 | listed    39: went  23, Savant  24, ours  16 | not listed went  63, ours  24
+    38 to 41.5 deg, 230 to 280 ft   129 | went  36, ours  18 | listed    81: went  20, Savant  20, ours  15 | not listed went  65, ours  21
+    38 to 41.5 deg, 280 to 400 ft    57 | went  70, ours  31 | listed    31: went  55, Savant  49, ours  30 | not listed went  88, ours  32
+    41.5 to 60 deg, 100 to 230 ft   105 | went  72, ours  64 | listed    60: went  58, Savant  57, ours  59 | not listed went  91, ours  71
+    41.5 to 60 deg, 230 to 280 ft   182 | went  65, ours  57 | listed   106: went  54, Savant  46, ours  53 | not listed went  80, ours  64
+    41.5 to 60 deg, 280 to 400 ft   191 | went  95, ours  69 | listed    75: went  88, Savant  80, ours  60 | not listed went 100, ours  74
+right line, 10 to 20
+    all                         1436 | went  78, ours  70 | listed   716: went  66, Savant  60, ours  64 | not listed went  90, ours  75
+    a fielder named as deflecting too few (0)
+    mark 100 to 190 ft         too few (16)
+    mark 190 to 215 ft            63 | went  60, ours  58 | listed    34: went  50, Savant  53, ours  51 | not listed went  72, ours  66
+    mark 215 to 245 ft           196 | went  64, ours  56 | listed   108: went  49, Savant  45, ours  44 | not listed went  83, ours  71
+    mark 245 to 275 ft           340 | went  74, ours  66 | listed   181: went  60, Savant  53, ours  62 | not listed went  90, ours  71
+    mark 275 to 305 ft           363 | went  77, ours  69 | listed   167: went  63, Savant  54, ours  63 | not listed went  88, ours  74
+    mark 305 to 400 ft           447 | went  91, ours  81 | listed   210: went  85, Savant  81, ours  80 | not listed went  96, ours  82
+    mark 38 to 41 deg            579 | went  60, ours  55 | listed   346: went  48, Savant  42, ours  49 | not listed went  78, ours  62
+    mark 41 to 43 deg            400 | went  84, ours  72 | listed   172: went  71, Savant  67, ours  66 | not listed went  93, ours  76
+    mark 43 to 45 deg            332 | went  95, ours  84 | listed   142: went  92, Savant  86, ours  84 | not listed went  98, ours  83
+    mark 45 to 60 deg            125 | went  95, ours  97 | listed    56: went  93, Savant  84, ours  98 | not listed went  97, ours  96
+    38 to 41.5 deg, 100 to 230 ft    72 | went  49, ours  43 | listed    46: went  39, Savant  41, ours  36 | not listed went  65, ours  55
+    38 to 41.5 deg, 230 to 280 ft   259 | went  52, ours  46 | listed   158: went  37, Savant  33, ours  39 | not listed went  76, ours  56
+    38 to 41.5 deg, 280 to 400 ft   367 | went  74, ours  67 | listed   202: went  64, Savant  56, ours  65 | not listed went  86, ours  70
+    41.5 to 60 deg, 100 to 230 ft    81 | went  74, ours  72 | listed    40: went  60, Savant  63, ours  62 | not listed went  88, ours  81
+    41.5 to 60 deg, 230 to 280 ft   267 | went  90, ours  79 | listed   116: went  83, Savant  73, ours  81 | not listed went  95, ours  78
+    41.5 to 60 deg, 280 to 400 ft   390 | went  96, ours  86 | listed   154: went  94, Savant  89, ours  84 | not listed went  98, ours  87
+described as
+   line drive 3317 went 79
+   ground ball 1531 went 75
+   ground-rule 0 went nan
+   deflect 0 went nan
+   fly ball 1 went 0
+two samples each: near marks (under 215), left, low
+Seiya Suzuki doubles (1) on a ground ball to left fielder Evan Carter.
+Freddy Fermin doubles (1) on a ground ball to left fielder Andrew Benintendi.
+Francisco Lindor doubles (1) on a ground ball to left fielder Spencer Steer.
+Jose Altuve doubles (4) on a ground ball to left fielder Evan Carter.
+Ketel Marte doubles (2) on a ground ball to left fielder Alex Verdugo.
+Jose Altuve doubles (7) on a ground ball to left fielder Evan Carter.
+Austin Martin doubles (2) on a ground ball to left fielder Chris Taylor.
+Willi Castro doubles (2) on a soft ground ball to left fielder Riley Greene.
+
+the park: went less ours, left and right low balls, 2024-25 against 2026 (does it come back?)
+  left o r 0.15 | NYY 31/26 SD 27/29 CIN 27/13 PIT 26/26 KC 26/22 BAL 25/22 LAD 24/25 WSH 24/16 AZ 24/19 CWS 24/39 NYM 23/8 MIA 22/9 ATH 22/20 ATL 22/37 CLE 21/18 TB 21/29 TEX 20/14 TOR 20/5 STL 15/23 MIL 15/23 SEA 14/35 CHC 14/-7 PHI 13/17 DET 13/11 LAA 12/19 MIN 11/16 HOU 11/20 BOS 11/22 SF 5/26
+  left near r 0.52 | ATH 25/30 SD 21/23 PIT 17/40 BAL 16/19 AZ 15/16 HOU 15/11 CIN 15/11 CHC 14/15 SEA 13/13 NYY 13/9 LAD 13/13 TB 12/6 MIN 12/32 NYM 12/34 CLE 11/26 MIL 11/17 CWS 10/7 DET 10/20 TEX 10/0 KC 10/18 LAA 9/4 BOS 8/12 STL 7/10 ATL 7/8 PHI 7/12 MIA 7/6 TOR 6/8 WSH 6/15 SF 6/12
+  right o r 0.40 | STL 27/20 CLE 21/10 LAD 20/16 CWS 19/18 ATL 19/7 BOS 19/-9 TB 17/13 PHI 15/19 KC 15/9 PIT 15/15 SD 14/7 LAA 14/9 CIN 13/4 MIL 13/7 SF 13/8 BAL 12/17 TEX 12/18 MIN 12/17 AZ 11/4 TOR 10/2 DET 10/4 NYM 9/13 HOU 9/11 ATH 7/22 NYY 7/7 MIA 5/12 SEA 5/6 WSH 3/10 CHC -11/-10
+  right near r 0.03 | NYY 24/14 NYM 24/21 PIT 15/3 STL 15/4 CLE 15/4 LAA 13/10 PHI 11/9 MIL 10/6 LAD 10/5 ATH 10/32 BOS 10/18 TOR 9/9 AZ 9/13 MIA 9/4 CWS 9/3 DET 9/10 TB 8/0 CIN 8/15 CHC 7/0 MIN 7/11 KC 6/9 TEX 5/14 SF 5/4 HOU 5/13 ATL 5/3 SD 4/22 WSH 4/18 BAL 4/19 SEA 2/7
