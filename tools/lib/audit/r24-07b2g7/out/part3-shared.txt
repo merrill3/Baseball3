@@ -1,0 +1,12 @@
+## bound shared | our hang 5 10 25 50 75 90 95 21.4 23.9 28.0 32.4 36.8 40.6 42.9
+own hang, 625 words                turn table 1145, 2025 1137; fifths 177 {'mid': 0.0455, 'sp': 0.994, 'rise': -0.1009, 'hg': 0.0, 'hs': 0.0, 'hc': 1.0, 'bk': 0.714} | turn 5 10 50 90 95 -52 -39 12 44 50
++ under by hang (fifths only)      turn table 1179, 2025 1172; fifths 162 {'mid': 0.0455, 'sp': 0.994, 'rise': -0.1009, 'hg': 0.0243, 'hs': 0.0, 'hc': 1.0, 'bk': 0.714} | turn 5 10 50 90 95 -52 -40 12 44 49
++ spread by hang too               turn table 1237, 2025 1227; fifths 134 {'mid': 0.0455, 'sp': 0.994, 'rise': -0.1009, 'hg': 0.0595, 'hs': 0.0591, 'hc': 1.0, 'bk': 0.714} | turn 5 10 50 90 95 -55 -43 9 43 49
+off-center words again, hang 1     turn table 1172, 2025 1167; fifths 161 {'mid': 0.0731, 'sp': 1.0345, 'rise': -0.1024, 'hg': 0.0243, 'hs': 0.0, 'hc': 1.0, 'bk': 0.714} | turn 5 10 50 90 95 -53 -40 11 44 49
+hang freed                         turn table 338, 2025 330; fifths 40 {'mid': -0.0126, 'sp': 0.849, 'rise': -0.059, 'hg': 0.0243, 'hs': 0.0, 'hc': 0.6634, 'bk': 0.714} | turn 5 10 50 90 95 -54 -39 14 51 57
+grip along the bat freed, hang 1   turn table 925, 2025 911; fifths 150 {'mid': 0.0117, 'sp': 0.9775, 'rise': -0.0867, 'hg': 0.0243, 'hs': 0.0, 'hc': 1.0, 'bk': 0.3755} | turn 5 10 50 90 95 -54 -40 12 46 51
+fifths, turn at 5 10 90 95, flat to steep: MLB -65 -54 55 62 / -57 -46 54 61 / -53 -42 54 60 / -50 -39 53 58 / -44 -32 51 56 | ours -64 -51 48 54 / -56 -44 45 51 / -52 -40 44 49 / -48 -36 43 47 / -41 -29 40 45
+the ceiling: of 100 touched, turn over (90 less the hang) + 0, 5, 10, 15; by fifths of hang itself
+   MLB                  3.1 1.1 0.3 0.0 / 4.7 1.9 0.6 0.1 / 5.8 2.6 0.9 0.2 / 6.8 3.3 1.3 0.4 / 8.5 4.4 1.9 0.7
+   ours                 0.3 0.0 0.0 0.0 / 0.6 0.1 0.0 0.0 / 0.7 0.2 0.0 0.0 / 0.9 0.2 0.0 0.0 / 1.2 0.3 0.1 0.0
+   ours, hang error 3   0.3 0.0 0.0 0.0 / 0.5 0.1 0.0 0.0 / 0.8 0.2 0.1 0.0 / 1.1 0.3 0.0 0.0 / 1.9 0.6 0.1 0.0

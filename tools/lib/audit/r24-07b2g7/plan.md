@@ -25,3 +25,7 @@ Context at the start: a second compaction hasn't come; parts 1 to 4 should fit, 
 ### Told for part 4, before it is read
 - Foul table under 350 with the topped glance off (5 in 10); fouls furthest out still 80 or more against 72 (7 in 10).
 - Direction with the hang at 1.00 within 5 of 100 of 625's 777 (6 in 10); hard low 10th -15 or better against -20 (4 in 10).
+**Got (part 3):** the ceiling, held and far past what was told: MLB 3.1 to 8.5 of 100 over it, ours .3 to 1.2 (shared; edge worse). Hang asked by the turn .66 (edge .56): under .85, held. Under by hang .024 in a degree (.019 edge): held, and it mends little (fifths 177 to 162).
+### Told before two follow-ups are read
+- With the thin undercut balls set aside (turn over 35 left out of both), the turn asks .85 to 1.1 of Savant's hang (5 in 10).
+- The balls over the ceiling are mostly fouls (over 80 of 100) and weak (6 in 10).
