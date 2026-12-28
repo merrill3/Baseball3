@@ -24892,3 +24892,20 @@ Line by line in `r24-07b2r4c/plan.md`: mostly right. Wrong: how often he goes to
 **For the outside question:** ask for a count, since the plays can't give one: **of throws home on tag-ups and singles, how many are cut off, go up the line or go to another base?**
 
 **Not sure of:** the search is rough by about 2 points. Tools: `ceil70.py`, `ceil2.py`, `ceil3.py`; printed in `out/`. Nothing in `js/`; no test run again.
+
+### 570d. Do outfielders throw softer to the plate than to third? **No: a little harder,** on singles. On flies Savant's running plays don't list second to third, so I can't say. And few close throws home are soft (Dec 28, 2026; the architect's question; read off files already here, 2024 to 2026)
+**How it's read.** Savant lists each throw's speed, not its base. I take the base from plays where one lone runner could be thrown out at only one place (a runner on third alone, second alone, first alone), he tried, and the game's clock had it within .75 s. *So some throws in it went to second behind him.* Share of the thrower's listed arm strength, 10 50 90:
+
+| Throw | Home | To third | Home less third, mean |
+|---|---|---|---|
+| **A single, all** | 971: .62 **.97** 1.06 | 1,546: .63 **.85** 1.01 | **+.058 (.007)** |
+| under 230 ft | 27: .50 .94 1.04 | 735: .59 .82 1.01 | +.025 (.042) |
+| 230 to 270 | 588: .61 .98 1.06 | 720: .69 .86 1.01 | +.037 (.009) |
+| 270 up | 356: .67 .94 1.05 | 91: .78 .91 .98 | +.006 (.012) |
+| **Thrown out there** (the base is sure) | 197: .97 1.03 1.08 | 80: .92 1.00 1.05 | +.034 (.007) |
+| **A caught fly** | 224: .80 **1.02** 1.07 | not listed | |
+
+- **So a softer throw isn't home's .33 to .42 s.** At 250 ft, .037 harder makes the ball arrive about .1 s *sooner*, so on singles the puzzle grows by that much.
+- **Soft throws (under .75 of his figure) are few on close flies home:** 6 of 100 within .2 s (71 throws), 10 of 100 from .2 to .6 s (103); 28 of 100 when he makes it easily (248). *A throw lobbed in or to a cutoff man is a "no play"; a hard one that is cut off or off line isn't seen here. It leans the way 570b did: a small share.*
+
+Tool: `hard70.py`; printed in `out/hard.txt`. Nothing in `js/`.
