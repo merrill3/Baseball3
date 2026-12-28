@@ -1,0 +1,3 @@
+length of the throw, under 10, all years: 0 to 195 ft   700: MLB  60, ours  23, +0.66 (0.03) s | 195 to 215 ft   412: MLB  80, ours  41, +0.77 (0.05) s | 215 to 235 ft   304: MLB  89, ours  66, +0.70 (0.08) s | 235 to 320 ft   367: MLB  92, ours  89, +0.21 (0.13) s
+degrees he turns, under 10: 60 to 90   281: MLB  52, ours  20, +0.63 (0.05) s | 90 to 120  1014: MLB  76, ours  39, +0.73 (0.03) s | 120 to 180   488: MLB  91, ours  85, +0.37 (0.09) s
+men with 15 or more such balls: 110; their mean miss spreads 0.101, luck alone 0.080
