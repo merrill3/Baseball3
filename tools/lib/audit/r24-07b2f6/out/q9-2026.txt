@@ -1,0 +1,41 @@
+(2026,) Savant infield plays 64727; not "Back" 52832; joined to one search row 33906; of them launch under 10, not Denver, 30711
+1. tracked less written, ft from home, 10 25 50 75 90; third short second first; outs
+  soft flat: 50-80 mph, -30 to 10    outs, ground           n   5730 | tracked  104  117  130  141  150 | written   94  108  122  134  143 | tracked less written  -11   -2   +6  +16  +28
+  soft flat: 50-80 mph, -30 to 10    hits                   n    343 | tracked  106  119  138  152  158 | written   96  113  132  148  161 | tracked less written  -23   -7   +4  +15  +28
+    60-70, -30 to -15                outs, ground           n    661 | tracked   97  110  122  133  140 | written   96  107  120  130  137 | tracked less written  -13   -6   +1  +10  +19
+    60-70, -15 to -5                 outs, ground           n    497 | tracked  104  116  128  138  144 | written   92  106  120  131  138 | tracked less written   -9   -2   +7  +16  +29
+    60-70, -5 to 10                  outs, ground           n    658 | tracked  110  121  133  143  150 | written   88  108  123  135  143 | tracked less written   -8   -0   +8  +19  +34
+    60-70, -5 to 10                  hits                   n     47 | tracked  113  122  139  154  156 | written   85  116  126  143  158 | tracked less written  -14   -2   +7  +15  +31
+  80-90, -30 to 10                   outs, ground           n   4210 | tracked  108  121  134  146  153 | written   99  112  127  139  149 | tracked less written  -13   -2   +7  +16  +25
+  80-90, -30 to 10                   outs, lined or popped  n    110 | tracked   85  101  114  131  151 | written   93  109  126  146  158 | tracked less written  -36  -19  -10   +1   +8
+  80-90, -30 to 10                   hits                   n    273 | tracked  111  125  142  151  158 | written  106  119  138  155  208 | tracked less written  -83  -12   +5  +14  +25
+  90 up, -30 to 10                   outs, ground           n   9392 | tracked  115  128  142  150  156 | written  105  119  133  143  153 | tracked less written  -14   -2   +7  +16  +26
+  90 up, -30 to 10                   outs, lined or popped  n    704 | tracked  103  118  136  148  153 | written  104  121  141  157  173 | tracked less written  -35  -22   -6   +6  +15
+  90 up, -30 to 10                   hits                   n    594 | tracked  115  127  145  152  158 | written  112  130  145  186  249 | tracked less written -115  -50   -2  +13  +23
+  chops under -30, 50-90             outs, ground           n   2567 | tracked   83   95  107  120  130 | written   76   89  104  118  131 | tracked less written  -14   -6   +2  +12  +22
+  chops under -30, 50-90             hits                   n    582 | tracked   73   84   96  107  118 | written   54   68   87  102  118 | tracked less written  -11   -1   +8  +19  +29
+  chops -45 to -30, 50-90            outs, ground           n   1900 | tracked   88   99  111  123  132 | written   79   94  108  121  133 | tracked less written  -15   -6   +2  +12  +23
+  chops -45 to -30, 50-90            hits                   n    192 | tracked   87   95  107  117  128 | written   73   87  101  117  131 | tracked less written  -13   -4   +6  +17  +27
+  chops under -45, 50-90             outs, ground           n    667 | tracked   76   85   95  106  117 | written   66   80   93  106  118 | tracked less written  -12   -5   +3  +12  +21
+  chops under -45, 50-90             hits                   n    390 | tracked   70   79   90  100  108 | written   52   62   80   94  106 | tracked less written   -8   +0   +9  +21  +31
+   control, caught in the air (written less Savant hit distance):
+   infielders   60- 90 ft n   152 | written less hit distance   +1  +20  +32  +44  +54
+   infielders   90-110 ft n   329 | written less hit distance   +0   +1  +18  +34  +44
+   infielders  110-130 ft n   678 | written less hit distance   -0   +1   +2  +31  +43
+   infielders  130-170 ft n  3015 | written less hit distance   -1   +1   +1   +2   +3
+   infielders  170-250 ft n  4592 | written less hit distance   -0   +1   +1   +2   +2
+   outfielders 170-250 ft n  7401 | written less hit distance   -0   +0   +1   +1   +2
+   outfielders 250-400 ft n 53206 | written less hit distance   -1   -1   -0   +1   +1
+2. nobody on, third short second: seconds left for hands and feet after he has it, from [-9.   0.   0.3  0.5  0.7  0.9  1.1  1.3  1.6  2. ]
+  flat 50-80  point = pick-up    hits of 100    .   20   13   16   10    8    5    4    4    5 | plays    17    46    71   165   306   474   578   724   349    63 | ground outs only: seconds left 1 5 10 25 50 75 90 0.19 0.53 0.71 0.97 1.22 1.48 1.69; under .5 s 108, under .7 s 244 of 2544
+  flat 50-80  written = pick-up  hits of 100    .    .    9   13   10   11   11    5    4    4 | plays    15    25    46   111   163   257   388   671   697   419 | ground outs only: seconds left 1 5 10 25 50 75 90 0.32 0.65 0.85 1.18 1.49 1.83 2.16; under .5 s 61, under .7 s 158 of 2543
+  flat 50-80  our game           hits of 100  100   92   81   61   39   20   12    6    3    2 | plays    34    40    48   116   298   633  1122  2735  3614  1437 | ground outs only: seconds left 1 5 10 25 50 75 90 0.76 1.01 1.16 1.38 1.63 1.87 2.09; under .5 s 12, under .7 s 51 of 8996
+  flat 80-90  point = pick-up    hits of 100    .    .    .    .   18    9    9    8    4    4 | plays     0     0     4    12    42   148   310   702   745   199 | ground outs only: seconds left 1 5 10 25 50 75 90 0.81 1.01 1.12 1.33 1.55 1.78 1.98; under .5 s 2, under .7 s 12 of 1917
+  flat 80-90  written = pick-up  hits of 100    .    .    .    .   18    8   12    9    4    3 | plays    15    18    23    20    47    74   145   444   797   578 | ground outs only: seconds left 1 5 10 25 50 75 90 0.31 0.92 1.16 1.48 1.77 2.04 2.29; under .5 s 35, under .7 s 55 of 1916
+  flat 80-90  our game           hits of 100    .    .    .   74   62   37   24    9    5    3 | plays     1     5    18    38   110   262   515  1910  3729  2678 | ground outs only: seconds left 1 5 10 25 50 75 90 0.97 1.24 1.37 1.58 1.81 2.06 2.28; under .5 s 0, under .7 s 8 of 8273
+  flat 90 up  point = pick-up    hits of 100    .    .    .    .    .   21   14    9    6    7 | plays     0     0     0     5    29   119   349  1141  2228  1633 | ground outs only: seconds left 1 5 10 25 50 75 90 0.98 1.20 1.31 1.53 1.77 2.02 2.26; under .5 s 0, under .7 s 3 of 4674
+  flat 90 up  written = pick-up  hits of 100    .    .   52   24   22   12   18   10    7    4 | plays    15    28    32    55    79   129   226   709  1730  2501 | ground outs only: seconds left 1 5 10 25 50 75 90 0.57 1.10 1.34 1.65 1.96 2.26 2.52; under .5 s 33, under .7 s 74 of 4674
+  flat 90 up  our game           hits of 100    .    .    .   93   74   58   32   15    6    5 | plays     0     3     8    30   105   271   680  2950  8933 11561 | ground outs only: seconds left 1 5 10 25 50 75 90 1.16 1.40 1.53 1.75 1.99 2.24 2.45; under .5 s 0, under .7 s 1 of 21958
+  chops 50-90 point = pick-up    hits of 100    .    .    .    .   28   30   26   22   23   35 | plays     5     7    11    27    59   139   202   416   364    95 | ground outs only: seconds left 1 5 10 25 50 75 90 0.32 0.75 0.96 1.20 1.46 1.71 1.91; under .5 s 19, under .7 s 37 of 961
+  chops 50-90 written = pick-up  hits of 100    .    .    .   15   21   16   29   22   22   35 | plays    20    11    16    30    52    89   136   297   383   291 | ground outs only: seconds left 1 5 10 25 50 75 90 -0.13 0.64 0.88 1.25 1.58 1.90 2.20; under .5 s 38, under .7 s 62 of 961
+  chops 50-90 our game           hits of 100    .    .   60   56   43   34   22   14    7    5 | plays    20     8    40    95   251   574   929  1743  1526   352 | ground outs only: seconds left 1 5 10 25 50 75 90 0.64 0.92 1.06 1.27 1.51 1.73 1.94; under .5 s 17, under .7 s 59 of 4432

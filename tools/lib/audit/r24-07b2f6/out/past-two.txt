@@ -1,0 +1,3 @@
+(2024, 2025) MLB: infield hits by an infielder 60.1 of 1,000; at   87  108  132  150  156 ft; 125 ft or more 34.0, 140 or more 25.4, 155 or more 7.3
+g4-3    infield hits by an infielder 64.4; at   95  114  130  149  162; 125 up 38.8, 140 up 23.1, 155 up 11.2 | beaten out 0.0 at    .    .    . (chops 0.0); knocked down 0.0 at    .    .    . (chops 0.0); picked up past the infield 0.0 at    .    .    . (chops 0.0)
+kt      infield hits by an infielder 65.5; at  105  120  133  148  160; 125 up 43.4, 140 up 24.6, 155 up 10.2 | beaten out 31.5 at  111  130  147 (chops 14.4); knocked down 6.0 at  109  120  136 (chops 0.1); picked up past the infield 26.6 at  128  138  152 (chops 0.9)

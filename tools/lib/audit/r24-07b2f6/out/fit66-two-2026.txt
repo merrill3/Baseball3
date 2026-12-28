@@ -1,0 +1,4 @@
+(2026,) misfit: gets by; hits he has; both | mean gap of 100, gets by; hits he has | gets by, 7 to 22 ft toward third, toward first: 3B SS 2B | hits he has, the same
+g4-3      244    191    435 (149 cells) | -0.6 +0.1 |  -0.0  -6.5  -1.9  -0.4  -1.5  -1.6 |  +1.0  +2.2  -5.7  +1.0  -1.5  +1.7
+t12       244    165    408 (149 cells) | -0.6 +0.2 |  -0.0  -6.5  -1.9  -0.4  -1.5  -1.6 |  +1.6  +1.9  -4.4  +0.3  -0.7  +1.5
+kt        203    166    369 (149 cells) | -0.9 -0.6 |  +0.1  -5.8  -2.2  -0.9  -1.8  -1.7 |  +0.4  +2.0  -5.3  -0.5  -1.6  +1.0
