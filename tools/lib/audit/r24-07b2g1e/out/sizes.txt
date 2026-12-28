@@ -1,0 +1,25 @@
+four-seam  RvR n  52758 | a draw moves 0.23 0.17 0.23 | 2024 less 2025 -0.12 -0.15 +0.10 | sizes 10 50 90: 2.00 1.00 2.00
+four-seam  RvL n  33797 | a draw moves 0.37 0.24 0.35 | 2024 less 2025 +0.30 +0.17 +0.37 | sizes 10 50 90: 2.00 1.00 2.00
+four-seam  LvL n  10447 | a draw moves 0.60 0.41 0.60 | 2024 less 2025 +0.65 -0.34 -0.69 | sizes 10 50 90: 2.00 1.00 2.00
+four-seam  LvR n  63674 | a draw moves 0.22 0.17 0.25 | 2024 less 2025 -0.11 -0.03 +0.19 | sizes 10 50 90: 2.00 1.00 2.00
+sinker     RvR n  39249 | a draw moves 0.32 0.22 0.26 | 2024 less 2025 +0.05 +0.10 +0.36 | sizes 10 50 90: 2.00 1.00 2.00
+sinker     RvL n  13036 | a draw moves 0.55 0.37 0.53 | 2024 less 2025 +0.18 +0.42 +1.01 | sizes 10 50 90: 2.00 1.00 2.00
+sinker     LvL n  10204 | a draw moves 0.72 0.43 0.57 | 2024 less 2025 +1.15 +0.43 +0.84 | sizes 10 50 90: 2.00 1.00 2.00
+sinker     LvR n  18011 | a draw moves 0.40 0.30 0.43 | 2024 less 2025 +0.54 -0.10 -0.42 | sizes 10 50 90: 2.00 1.00 2.00
+cutter     RvR n  12631 | a draw moves 0.55 0.40 0.52 | 2024 less 2025 -0.04 -0.28 -0.37 | sizes 10 50 90: 2.00 1.00 2.00
+cutter     RvL n   6903 | a draw moves 0.85 0.62 0.71 | 2024 less 2025 +2.10 +1.42 +1.61 | sizes 10 50 90: 3.05 2.08 2.35
+cutter     LvL n   1918 | a draw moves 1.51 0.92 1.06 | 2024 less 2025 +1.89 +1.62 +0.86 | sizes 10 50 90: 2.95 2.42 2.00  NOT GATED
+cutter     LvR n  15941 | a draw moves 0.53 0.37 0.47 | 2024 less 2025 -0.66 -1.03 -1.49 | sizes 10 50 90: 2.00 1.48 2.15
+slider     RvR n  46366 | a draw moves 0.30 0.20 0.24 | 2024 less 2025 +0.07 +0.33 +0.45 | sizes 10 50 90: 2.00 1.00 2.00
+slider     RvL n  13392 | a draw moves 0.64 0.41 0.48 | 2024 less 2025 +0.28 +0.06 +0.35 | sizes 10 50 90: 2.00 1.00 2.00
+slider     LvL n   9640 | a draw moves 0.55 0.41 0.59 | 2024 less 2025 -0.12 -0.28 -0.38 | sizes 10 50 90: 2.00 1.00 2.00
+slider     LvR n  24858 | a draw moves 0.46 0.34 0.36 | 2024 less 2025 +0.38 +0.62 +0.43 | sizes 10 50 90: 2.00 1.00 2.00
+curve      RvR n   8602 | a draw moves 0.71 0.48 0.52 | 2024 less 2025 +0.41 +0.35 +0.14 | sizes 10 50 90: 2.00 1.00 2.00
+curve      RvL n   6861 | a draw moves 0.76 0.57 0.70 | 2024 less 2025 +0.81 -0.39 -0.11 | sizes 10 50 90: 2.00 1.00 2.00
+curve      LvL n   1853 | a draw moves 1.40 0.98 1.28 | 2024 less 2025 +0.91 +0.42 -2.17 | sizes 10 50 90: 2.00 1.00 3.25  NOT GATED
+curve      LvR n  13661 | a draw moves 0.54 0.40 0.51 | 2024 less 2025 +1.39 +0.76 +0.98 | sizes 10 50 90: 2.01 1.12 2.00
+change     RvR n  12634 | a draw moves 0.56 0.38 0.46 | 2024 less 2025 -1.27 -0.02 -0.15 | sizes 10 50 90: 2.00 1.00 2.00
+change     RvL n  16679 | a draw moves 0.45 0.31 0.42 | 2024 less 2025 +0.62 +0.50 +0.08 | sizes 10 50 90: 2.00 1.00 2.00
+change     LvL n   1157 | a draw moves 2.05 1.27 1.50 | 2024 less 2025 -1.16 +0.40 -0.77 | sizes 10 50 90: 2.34 1.18 2.00  NOT GATED
+change     LvR n  31240 | a draw moves 0.35 0.23 0.30 | 2024 less 2025 +0.21 +0.04 +0.24 | sizes 10 50 90: 2.00 1.00 2.00
+21 cells gated, 63 gates

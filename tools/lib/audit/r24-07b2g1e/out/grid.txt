@@ -1,0 +1,26 @@
+## (2024, 2025) 471718 touched; bat under 60 mph: 4.9%
+  the architect's: second order with cross terms, by side, no hitter, every swing 0.67 > 0.75 | an inch inside 0.128, between 0.058
+  ... bat 60 mph up                                                            0.66 > 0.80 | an inch inside 0.125, between 0.050
+  ... hitter held, every swing                                                 0.96 > 0.39 | an inch inside 0.105, between 0.123
+  ... hitter held and 60 up                                                    0.92 > 0.38 | an inch inside 0.103, between 0.117
+  ... and speed, speed x place                                                 0.51 > 0.39 | an inch inside 0.089, between 0.070
+  ... third order                                                              0.51 > 0.39 | an inch inside 0.090, between 0.070
+  steps and cross terms and speed                                              0.52 > 0.38 | an inch inside 0.090, between 0.071
+  554's: steps and speed x place, hitter held                                  0.65 > 0.47 | an inch inside 0.112, between 0.083
+  ... no hitter                                                                0.71 > 0.81 | an inch inside 0.143, between 0.083
+  second order, no cross terms                                                 0.61 > 0.43 | an inch inside 0.094, between 0.074
+  plain                                                                        0.95 > 0.42 | an inch inside 0.109, between 0.123
+  plain and speed x place (the engine's form)                                  0.54 > 0.40 | an inch inside 0.097, between 0.073
+## (2026,) 241479 touched; bat under 60 mph: 4.6%
+  the architect's: second order with cross terms, by side, no hitter, every swing 0.65 > 0.76 | an inch inside 0.125, between 0.053
+  ... bat 60 mph up                                                            0.63 > 0.79 | an inch inside 0.125, between 0.046
+  ... hitter held, every swing                                                 0.95 > 0.42 | an inch inside 0.098, between 0.121
+  ... hitter held and 60 up                                                    0.94 > 0.41 | an inch inside 0.098, between 0.119
+  ... and speed, speed x place                                                 0.51 > 0.37 | an inch inside 0.084, between 0.068
+  ... third order                                                              0.50 > 0.37 | an inch inside 0.084, between 0.067
+  steps and cross terms and speed                                              0.51 > 0.35 | an inch inside 0.084, between 0.070
+  554's: steps and speed x place, hitter held                                  0.66 > 0.47 | an inch inside 0.107, between 0.082
+  ... no hitter                                                                0.70 > 0.81 | an inch inside 0.142, between 0.079
+  second order, no cross terms                                                 0.61 > 0.41 | an inch inside 0.088, between 0.073
+  plain                                                                        0.97 > 0.46 | an inch inside 0.102, between 0.124
+  plain and speed x place (the engine's form)                                  0.55 > 0.41 | an inch inside 0.091, between 0.071
