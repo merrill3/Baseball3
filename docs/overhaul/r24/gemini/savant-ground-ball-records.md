@@ -1,6 +1,6 @@
 # Outside question 17: how Savant's two records of a ground ball's place are made (Dec 28, 2026)
 
-Written Dec 28, 2026 by the architect from the infield sessions' reports (`state.md` 540, 540a, 615, 624c, 631 and rulings 624d, 631a; tables from `tools/lib/audit/r24-07b2f/` and `r24-07b2f8/`). It adds no number of its own. **Not yet given to the owner:** questions 15 and 16 are both out, and the owner's routine is one at a time. It goes when one of them is back, or sooner at the owner's word. The answer is saved whole in `answers/` and tested before anything is built on it.
+Written Dec 28, 2026 by the architect from the infield sessions' reports (`state.md` 540, 540a, 615, 624c, 631, 633 and rulings 624d, 631a, 633a; tables from `tools/lib/audit/r24-07b2f/` `r24-07b2f8/` and `r24-07b2f9/`). It adds no number of its own. **Not yet given to the owner:** questions 15 and 16 are both out, and the owner's routine is one at a time. It goes when one of them is back, or sooner at the owner's word. The answer is saved whole in `answers/` and tested before anything is built on it.
 
 ```
 I'm building a baseball simulation whose infield defense is checked against MLB's public Statcast data (Baseball Savant, 2024 to 2026). To size how far an infielder can range, we throw MLB's own ground balls at our fielders, standing where MLB's stood. That needs each ball's true direction. Savant gives two different places for the same batted ball, they disagree by several degrees in a systematic way, and which one we believe moves our answer by as much as the fault we are trying to fix. We have tested which is right as far as public data lets us; what we can't learn from the data is HOW each number is produced. Please use web search (Baseball Savant's CSV documentation and glossary for hc_x, hc_y, hit_location and the bat-tracking and fielding fields; MLB Technology Blog and MLB.com on Hawk-Eye and Statcast tracking of batted balls and fielders; Tom Tango's blog and his posts on Outs Above Average for infielders, intercept points and fielder responsibility; Mike Petriello's explainers; Baseball Savant's infield OAA and fielder positioning pages; the pybaseball and baseballr documentation and their GitHub issues about spray angle and hit coordinates; FanGraphs, Baseball Prospectus, The Hardball Times, SABR, and academic work on spray-angle estimation from hc_x/hc_y; anything on MLBAM/Gameday stringers and how hit coordinates were and are recorded), and keep three things apart in your answer: (a) what is published, with the source; (b) your own reasoning; (c) guesses. Push back wherever our tables contradict our framing.
@@ -24,12 +24,14 @@ WHAT WE MEASURED
 8. For outfielders' caught fly balls the two frames agree (after a constant offset of about x +7 ft, y -6.5 ft).
 
 WHAT HANGS ON IT
-MLB's own low balls (launch under 10 degrees) thrown at our present infielders, balls through the infield per 1,000:
-  directions of outs tracked, hits written:   175 / 180 / 178   (2024 / 2025 / 2026)
-  everything written:                          190 / 197 / 192
-  everything tracked:                          178 / 183 / 181
-  MLB's real number:                           192 / 195 / 194
-So with tracked directions our infielders reach about 14 of 1,000 too many balls; with written ones they are level. Our tests above say tracked (we put it at 95 of 100 for outs, 90 for hits), but we could not price what the 15 ft grid's rounding does to the level: our control for that failed.
+MLB's own low balls (launch under 10 degrees) thrown at our present infielders: balls through the infield per 1,000, ours less MLB's real number, on the same balls (2024 / 2025 / 2026 together):
+  everything tracked:                         -9.3     (by year -10.5 / -8.4 / -8.9)
+  everything written:                         -1.0
+  outs tracked, hits written:                -16.1
+We then priced each reading on a made-up world (our own simulated plays, where the truth is known, rewritten the way MLB's records are: outs' written marks shifted and scattered as in item 1, tracked points rounded to 15 ft): "everything tracked" reads 3.2 (error .7) too many through, made of two errors that cancel (rounding the outs +9.7, rounding the hits -7.6); "everything written" reads 10.6 too many; "outs tracked, hits written" .9. With those prices taken out the three readings say our infielders reach 12.5, 11.6 and 17.0 of 1,000 too many balls. But the made-up world cannot choose the side: if the written frame were the true one, the same sums would say our infielders are about level. So "about 12 too many" rests on the bat test and the landmark above (we put tracked at 95 of 100 for outs, 90 for hits).
+
+A THIRD THING: BALLS NOBODY'S LIST HOLDS
+Three sets of infielder settings of ours each match MLB's third basemen, shortstops and second basemen play for play when Savant's own listed plays are run again (within 1 of 100), and yet let 10 to 14 of 1,000 too many low balls through in all (7 to 10 after the price above). So the difference is not in those three men's listed plays: it is at first base, the pitcher, or in ground balls the infield list leaves out. We don't know which balls those are.
 
 A SECOND THING: WHO IS CHARGED WITH A HIT
 In the tracked data every ground-ball hit is charged to one infielder. On balls 15 to 20 ft toward first base from the second baseman's usual place, MLB charges 42 of 100 of the hits to the second baseman; a rule of ours that uses only the ball's direction charges 58. That one choice moves our comparison there by 5 to 20 outs per 100 chances. We don't know Savant's rule.
