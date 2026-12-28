@@ -32,3 +32,6 @@
 - **Told, the reader:** `b10` +.36 and +.36, `b11` +.50 and +.50; so **`b10`** is chosen (9 in 10), and it reads too much with one out.
 - **Told, the gates on `b10`:** B3 53 60 93, pass (6 in 10; none out has the least room); B4 second to home 72 to 74, pass (7 in 10); B5's second to home 2.5 to 3; B1, B2, B6 to B8, A1 to A5 as `b9`, pass. `b11`: 47 55 93, B4 70.
 - **The pairs:** first to third's outs, two out 2.8 against 1.5 under two out: unchanged (nothing here touches it). Second to home in the air, under two out: tries 63 to 50, outs of tries 3.4 to 4. Runs .02 to .05 under `b9`'s; doubles and triples as `b9`'s.
+
+## The same try on `h8`'s base (608a's word, read after 611 was sent; told before it was played)
+`hb10` and `hb11`: the same two sizes on `h8` (score habit on, `plate` .23), seeds 104 to 107, the sheet's own patch (`build87.py`). Same reader, same rule; no third size; if the reader chose otherwise here, or a B gate missed, it is told as it falls and the architect rules. **Told:** `hb10` chosen again (+.32 to +.36, +.30 to +.34); each gate within 2 of `b10`'s; B2 on the ground is the one that could cross by luck (1 in 10).
