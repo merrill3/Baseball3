@@ -39,6 +39,17 @@ A['circ']=W1(lambda g:g['S'][0].update(e=[.33,0,.33]))                        # 
 def two(*F): return W1(lambda g:[f(g) for f in F])
 K=lambda v:lambda g:g.update(k=v); CI=lambda g:g['S'][0].update(e=[.33,0,.33])
 A['c4']=W1(sc('c',4)); A['k5c2']=two(K(.5),sc('c',2)); A['k5c3']=two(K(.5),sc('c',3)); A['c3ci']=two(sc('c',3),CI); A['k5c3ci']=two(K(.5),sc('c',3),CI); A['mu15c3']=two(sc('mu',1.5),sc('c',3)); A['mu15k5c2']=two(sc('mu',1.5),K(.5),sc('c',2))
+A['cap']=W1(lambda g:g.update(cap=3500)); A['capc3']=two(sc('c',3),lambda g:g.update(cap=3500)); A['capc3ci']=two(sc('c',3),CI,lambda g:g.update(cap=3500))   # topspin no more than the answer's own top, 3,500 rpm
+# the fewest numbers: our own ground (one surface, our roll), spin carried, topspin's top, and a dent's loss
+def M(cap,c,k=1): g=ours(); g.update(spin=1,cap=cap,k=k); [s.update(c=c) for s in g['S']]; return g
+for n,a in dict(m1=(3500,0),m2=(3500,.2),m3=(3500,.4),m4=(2500,0),m5=(2500,.2),m6=(9000,.4),m7=(2500,.4),m8=(3000,.3)).items(): A[n]=M(*a)
+A['g2']=two(sc('c',2),lambda g:g.update(cap=3500),lambda g:[s.update(e=[.33,0,.33]) for s in g['S']])   # the whole, dirt no livelier than grass, dent x2, topspin's top
+UP=lambda g:[s.update(e=[.33,0,.33]) for s in g['S']]
+A['h1']=two(sc('c',3),UP); A['h2']=two(sc('c',3),sc('mu',1.5),UP); A['h3']=two(sc('c',3),K(.75),UP); A['h4']=two(sc('c',2.5),K(.75),sc('mu',1.5),UP)   # the whole, dirt no livelier than grass, a bigger dent
+def N(c,k): g=ours(); g.update(spin=1,k=k); [s.update(c=c) for s in g['S']]; return g
+A['n1']=N(.1,1); A['n2']=N(.15,1); A['n3']=N(.1,.75); A['n4']=N(.2,1)   # ours, spin carried, a dent: two numbers
+def R(g): [s.update(a=5.5,b=.05,air=1) for s in g['S'][:3]]; g['S'][3].update(a=6.5,b=.06); return g
+A['n5']=R(N(.15,1)); A['n6']=R(N(.2,1)); A['n7']=R(N(.2,1.25))   # and the answer's roll
 if __name__=='__main__':
     json.dump(C1,open(H+'/arms/c1.json','w'))
     for n,g in A.items(): json.dump({**C1,'BALL.gp':g},open(H+'/arms/%s.json'%n,'w'))

@@ -17,7 +17,7 @@ put(sys.argv[1],[
   }
   function flight(c, park) {
 """),
-("    const pts = [[0, 0, 0, h, 0]];","    const GP = B.gp; let rim = GP ? GP.k * Math.max(-6000, Math.min(9000, GP.off[0] + GP.off[1] * c.la + GP.off[2] * (c.aa === undefined ? 4 + 0.3 * c.la : c.aa) + GP.off[3] * c.ev)) * 2 * Math.PI / 60 * RIM : 0;\n    const pts = [[0, 0, 0, h, 0]];"),
+("    const pts = [[0, 0, 0, h, 0]];","    const GP = B.gp; let rim = GP ? GP.k * Math.max(-6000, Math.min(GP.cap || 9000, GP.off[0] + GP.off[1] * c.la + GP.off[2] * (c.aa === undefined ? 4 + 0.3 * c.la : c.aa) + GP.off[3] * c.ev)) * 2 * Math.PI / 60 * RIM : 0;\n    const pts = [[0, 0, 0, h, 0]];"),
 ("        vh = -vh * B.bounceUp; vr *= kept;","        if (GP && !(grass && first)) { const o = gpBounce(GP, r, vr, Math.abs(vh), wall ? 0 : rim); vr = o[0]; vh = o[1]; rim = o[2]; }\n        else { if (GP) rim += 2.5 * vr * (1 - kept); vh = -vh * B.bounceUp; vr *= kept; }"),
 ("      const put = (u) => { const d = run(u);","""      if (GP) { // rolled out in steps of .01 s: loss a + b v + the air's drag, by the zone it is in
         const R0 = len(x0, y0), ds = [0]; let v1 = v0, d1 = 0;
