@@ -169,6 +169,12 @@
       const need = C().tagup.need[d.from];
       if (need === undefined) return { go: false };
       const run = g.teams[d.side].inp[d.runner].run;
+      // With the runner's clock on (BALL.clock, state.md 575; off): his error is the clock's, and he goes if the chance he sees is at least the
+      // one his ask in seconds is worth. need's own value isn't read then.
+      if (B3.tune.BALL.clock) {
+        const q = B3.ball.tagupAsk(g, d.from, run);
+        return { go: B3.ball.tagupOdds(g, g.play, d.from, g.rng.normal(0, q.sd)) >= 1 / (1 + Math.exp(-q.ask / B3.tune.BALL.playSd)) };
+      }
       return { go: B3.ball.tagupOdds(g, g.play, d.from, g.rng.normal(0, run.judge)) >= need };
     }
   };
