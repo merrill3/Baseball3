@@ -1,0 +1,47 @@
+seconds to spare over the price, on part A's clock: under -.2, -.2 to .2, .2 to .4, .4 to .8, over .8
+  MLB, 2024 to 2026                            tries all 82.2 none out 79.3 one out 83.4 left 79.5 center 88.2 right 77.4 | outs of tries 2.3 | outs by seconds: 9 22 41 24 4 | tries by seconds: 9 35 71 90 99
+  MLB, 2026                                    tries all 83.0 none out 79.3 one out 84.5 left 80.0 center 88.1 right 78.9 | outs of tries 2.0 | outs by seconds: 16 20 44 20 0 | tries by seconds: 11 33 71 92 99
+  ours, part A in seasons                      tries all 86.7 none out 83.1 one out 88.3 left 86.1 center 92.7 right 80.7 | outs of tries 2.5 | outs by seconds: 14 79 7 1 0 | tries by seconds: 6 53 92 98 100
+  part A as built, on these flies              tries all 86.9 none out 83.6 one out 88.3 left 84.9 center 93.5 right 80.7 | outs of tries 2.6 | outs by seconds: 18 73 8 1 0 | tries by seconds: 6 52 90 99 100
+
+ONE NUMBER FOR home
+  luck 0.07, 24-25: home 0.40 (0.03) asks +0.16 (0.02)  | points under free luck 178.9 (free: luck 0.37)
+  luck 0.07, 2026: home 0.40 (0.03) asks +0.13 (0.03)  | points under free luck 78.0 (free: luck 0.33)
+  ... through the game, luck 0.07              tries all 82.2 none out 78.4 one out 83.7 left 79.4 center 90.4 right 74.6 | outs of tries 1.3 | outs by seconds: 10 74 13 2 0 | tries by seconds: 2 26 71 95 100
+  luck 0.20, 24-25: home 0.34 (0.02) asks +0.08 (0.01)  | points under free luck 46.3 (free: luck 0.37)
+  luck 0.20, 2026: home 0.36 (0.03) asks +0.08 (0.02)  | points under free luck 20.3 (free: luck 0.33)
+  ... through the game, luck 0.20              tries all 82.3 none out 78.4 one out 83.8 left 79.4 center 90.2 right 75.1 | outs of tries 2.1 | outs by seconds: 12 53 23 12 0 | tries by seconds: 4 33 68 91 100
+  luck 0.35, 24-25: home 0.33 (0.02) asks +0.04 (0.02)  | points under free luck 0.5 (free: luck 0.37)
+  luck 0.35, 2026: home 0.36 (0.03) asks +0.04 (0.02)  | points under free luck 0.3 (free: luck 0.33)
+  ... through the game, luck 0.35              tries all 82.2 none out 78.6 one out 83.7 left 79.4 center 89.7 right 75.5 | outs of tries 2.5 | outs by seconds: 15 39 21 21 4 | tries by seconds: 10 39 65 86 99
+  luck 0.50, 24-25: home 0.36 (0.03) asks +0.01 (0.02)  | points under free luck 19.3 (free: luck 0.37)
+  luck 0.50, 2026: home 0.41 (0.04) asks +0.02 (0.03)  | points under free luck 12.5 (free: luck 0.33)
+  ... through the game, luck 0.50              tries all 82.7 none out 79.3 one out 84.1 left 80.1 center 89.5 right 76.7 | outs of tries 2.7 | outs by seconds: 17 32 17 23 11 | tries by seconds: 18 46 66 82 99
+
+AND come on the clock
+  luck 0.07, 24-25: home 0.28 (-0.00) asks +0.15 (0.00) +0.26 | points under free luck 187.0 (free: luck 0.57)
+  luck 0.07, 2026: home 0.31 (-0.00) asks +0.13 (0.00) +0.19 | points under free luck 94.9 (free: luck 0.63)
+  ... through the game, luck 0.07              tries all 82.3 none out 77.8 one out 84.1 left 79.3 center 91.3 right 74.0 | outs of tries 1.5 | outs by seconds: 16 68 13 3 0 | tries by seconds: 3 30 70 93 100
+  luck 0.20, 24-25: home 0.32 (-0.00) asks +0.08 (0.00) +0.04 | points under free luck 68.5 (free: luck 0.57)
+  luck 0.20, 2026: home 0.35 (-0.00) asks +0.08 (0.00) +0.03 | points under free luck 40.4 (free: luck 0.63)
+  ... through the game, luck 0.20              tries all 82.3 none out 78.4 one out 83.9 left 79.4 center 90.3 right 75.0 | outs of tries 2.1 | outs by seconds: 13 52 23 11 0 | tries by seconds: 4 33 68 91 100
+  luck 0.35, 24-25: home 0.46 (0.00) asks +0.04 (0.00) -0.33 | points under free luck 13.6 (free: luck 0.57)
+  luck 0.35, 2026: home 0.53 (0.00) asks +0.03 (0.00) -0.42 | points under free luck 11.0 (free: luck 0.63)
+  ... through the game, luck 0.35              tries all 82.1 none out 79.1 one out 83.4 left 79.6 center 89.1 right 75.9 | outs of tries 2.3 | outs by seconds: 12 43 23 21 2 | tries by seconds: 6 36 66 88 100
+  luck 0.50, 24-25: home 0.64 (0.00) asks -0.01 (-0.00) -0.80 | points under free luck 1.0 (free: luck 0.57)
+  luck 0.50, 2026: home 0.76 (0.00) asks -0.01 (-0.00) -0.93 | points under free luck 1.6 (free: luck 0.63)
+  ... through the game, luck 0.50              tries all 82.1 none out 79.8 one out 83.0 left 79.9 center 88.1 right 76.8 | outs of tries 2.5 | outs by seconds: 12 37 22 25 6 | tries by seconds: 9 38 66 86 99
+
+AND come, fast on the clock
+  luck 0.07, 24-25: home 0.21 (-0.00) asks +0.12 (0.00) +0.35 -0.08 | points under free luck 135.4 (free: luck 0.50)
+  luck 0.07, 2026: home 0.23 (-0.00) asks +0.12 (0.00) +0.33 -0.07 | points under free luck 74.1 (free: luck 0.60)
+  ... through the game, luck 0.07              tries all 81.9 none out 77.2 one out 83.9 left 78.5 center 91.4 right 73.5 | outs of tries 2.0 | outs by seconds: 16 58 19 7 0 | tries by seconds: 4 32 66 90 100
+  luck 0.20, 24-25: home 0.26 (-0.00) asks +0.08 (0.00) +0.15 -0.07 | points under free luck 44.5 (free: luck 0.50)
+  luck 0.20, 2026: home 0.30 (-0.00) asks +0.08 (0.00) +0.12 -0.07 | points under free luck 27.1 (free: luck 0.60)
+  ... through the game, luck 0.20              tries all 81.9 none out 77.7 one out 83.6 left 78.6 center 90.4 right 74.4 | outs of tries 2.2 | outs by seconds: 14 47 24 14 1 | tries by seconds: 6 34 65 88 100
+  luck 0.35, 24-25: home 0.45 (0.00) asks +0.04 (0.00) -0.31 -0.05 | points under free luck 6.2 (free: luck 0.50)
+  luck 0.35, 2026: home 0.50 (0.00) asks +0.03 (0.00) -0.36 -0.06 | points under free luck 6.3 (free: luck 0.60)
+  ... through the game, luck 0.35              tries all 82.1 none out 79.0 one out 83.3 left 79.4 center 89.2 right 75.8 | outs of tries 2.3 | outs by seconds: 12 41 22 21 3 | tries by seconds: 7 36 66 87 100
+  luck 0.50, 24-25: home 0.65 (0.00) asks -0.01 (-0.00) -0.80 -0.03 | points under free luck 0.0 (free: luck 0.50)
+  luck 0.50, 2026: home 0.75 (0.00) asks -0.01 (-0.00) -0.89 -0.04 | points under free luck 0.8 (free: luck 0.60)
+  ... through the game, luck 0.50              tries all 82.1 none out 79.8 one out 83.0 left 79.9 center 88.1 right 76.8 | outs of tries 2.4 | outs by seconds: 12 36 22 25 6 | tries by seconds: 9 38 66 86 99

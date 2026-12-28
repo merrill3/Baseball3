@@ -26365,6 +26365,155 @@ Tools and outputs: `tools/lib/audit/r24-07b2g1k/`; told first in `plan.md` there
 - **Survivors:** a place is seen only on a touched ball; our missing fouls near the hands make our place read too far from the hands. Part of the corner's extra price may be blur (the tracked place starts at the body, not the hands), which the averages can't part from a real extra cost on inside balls.
 - **Checks after the merge:** paper only; the session's checksum `7aa3cff8`, 391 tests; nothing in `js/` came with it; the tree searched for merge markers, none. **The bat session rests.**
 
+## 580. Step 7b2r5d: `home` sized again, three sizes of luck, the asking by score, and question 13's facts (paper). **`home` reads .32 s, not .42. One number does for high flies too.** 🚩 With the clock and the asking fitted, A1 and A2 come out right at *any* size of luck, so those gates can't choose between them; where the outs come can. MLB asks more only when behind by 3 or more (Dec 28, 2026; a cloud session on `claude/r24-07b2r4`; paper, nothing in `js/`, no arm, no seasons)
+
+**Readings, each with its error; nothing here is chosen for the game.** 2024-25 sets, 2026 stands beside. All on part A's clock with the turn at .45.
+
+### 1. `home` again
+| Turn at .45, luck free | 2024-25 | 2026 | All three | Plays (outs) |
+|---|---|---|---|---|
+| **Every fly** | **.32** (.02) | .36 (.03) | .34 (.02) | 4,508 (85) |
+| Launch 50 or less | .37 (.03) | .41 (.05) | .38 (.03) | 4,003 (66) |
+| Over 50 | .28 (.07) | .32 (.08) | .29 (.05) | 505 (19) |
+| High less the rest | -.09 (.08) | -.08 (.10) | **-.09** (.06) | |
+
+- **One number does.** High flies lean lower, but not past twice the error when read on their own. *With the luck and the asking shared by all flies the gap reads -.18 (.05); alone, half of that goes to their asking more (+.10). The plays don't settle which.*
+- 🚩 **What is seen on the play and carries more than height: how far he runs in to the catch.** +22 points of likelihood (height +8), and +20 on 2026 at 2024-25's size. **But it isn't a clock I'd believe:** it asks for a throw a second quicker after a long run in, `home` jumps to .74, and the luck *grows* (.37 to .57). *It says our seconds don't measure shallow balls as the runner does. Its cause isn't known. It goes to question 13.*
+- Not the turn (+.01), not his arm (+.04 per 5 mph, .02).
+
+### 2. The clock and the asking at sizes of luck
+**The built game carries .07 s** that this clock can't see (reads .045, spots .05), and his error is .23 s.
+
+| Luck, s | `home` | Asks over the price | Fits worse by (2026) |
+|---|---|---|---|
+| **.07, the game's own** | .40 (.03); 2026 .40 | **+.16** (.02); +.13 | **179** points (78) |
+| .20 | .34 (.02); .36 | +.08 (.01); +.08 | 46 (20) |
+| **.35** | **.33** (.02); .36 | +.04 (.02); +.04 | 0 (0) |
+| .50 | .36 (.03); .41 | +.01 (.02); +.02 | 19 (13) |
+
+**MLB's flies through the built game's parts, with each:**
+| | None out | One out | Left | Center | Right | Outs of tries |
+|---|---|---|---|---|---|---|
+| **MLB** | 79.3 | 83.4 | 79.5 | 88.2 | 77.4 | 2.3 |
+| Part A as built | 83.6 | 88.3 | 84.9 | 93.5 | 80.7 | 2.6 |
+| .07 | 78.4 | 83.7 | 79.4 | 90.4 | 74.6 | **1.3** |
+| .20 | 78.4 | 83.8 | 79.4 | 90.2 | 75.1 | 2.1 |
+| .35 | 78.6 | 83.7 | 79.4 | 89.7 | 75.5 | 2.5 |
+| .50 | 79.3 | 84.1 | 80.1 | 89.5 | 76.7 | 2.7 |
+
+**Where the outs come** (of 100 outs, by seconds over the price):
+| | under -.2 | -.2 to .2 | .2 to .4 | .4 to .8 | over .8 |
+|---|---|---|---|---|---|
+| **MLB** | 9 | 22 | 41 | 24 | 4 |
+| Part A as built | 18 | 73 | 8 | 1 | 0 |
+| .07 | 10 | 74 | 13 | 2 | 0 |
+| .20 | 12 | 53 | 23 | 12 | 0 |
+| **.35** | 15 | 39 | 21 | 21 | 4 |
+| .50 | 17 | 32 | 17 | 23 | 11 |
+
+- 🚩 **A1 and A2 can't tell the four apart:** every row is within 2.8 of MLB at every size. *They will pass whatever is ruled on the luck. The outs decide.*
+- **Without luck the outs are too few** (1.3; gate A3 is 2 wide, so it would still pass) and three in four stay on the edge.
+- **Even at .35 the outs aren't MLB's:** 39 of 100 on the edge to MLB's 22, 21 at .2 to .4 to MLB's 41. *That is 35 real outs in one bin, so past luck. A guess: part of what we call luck isn't seen by the runner either (a throw better than he expected). In my reading he sees all of it.*
+
+### 3. The asking by score
+Seconds over part A's price, the clock and the luck held (error):
+| | 2024-25 | 2026 | All three | What winning adds | Flies |
+|---|---|---|---|---|---|
+| **Behind by 3 or more** | **+.17** (.05) | +.22 (.05) | **+.18** (.03) | **+.17** | 526 |
+| Behind by 2 | -.04 (.04) | +.06 (.05) | -.01 (.05) | +.10 | 305 |
+| Behind by 1 | +.01 (.05) | +.13 (.08) | +.03 (.04) | -.02 | 498 |
+| Tied | -.01 (.04) | -.08 (.03) | -.04 (.04) | -.03 | 1,101 |
+| Ahead by 1 | -.01 (.04) | +.02 (.07) | -.01 (.05) | -.03 | 640 |
+| Ahead by 2 | -.01 (.05) | +.06 (.07) | .00 (.03) | -.04 | 472 |
+| Ahead by 3 or more | +.06 (.03) | +.05 (.05) | +.04 (.03) | -.05 | 826 |
+
+By thirds of the game: .00, +.03, +.03 (.02 to .03): nothing.
+| Behind by 3 or more | MLB asks | What winning adds | Flies |
+|---|---|---|---|
+| Innings 1 to 3 | +.07 (.09) | +.03 | 71 |
+| 4 to 6 | **+.21** (.05) | +.07 | 188 |
+| 7 on | +.19 (.05) | **+.29** | 267 |
+
+- **"What winning adds"** is a price made from Baseball Savant's own win expectancy (`bat_win_exp`, in its search files; the same state differs by .004), less part A's price in runs. 4,368 of 4,508 flies have one.
+- **For a side far behind it gives the size to .01 s. As a rule it doesn't fit:** put to every play it gets a weight of **.39** (.10; 2026 .51), where 1 is "he goes by it". It says ask more when behind by 2 (MLB doesn't), and wait for the 7th inning (MLB starts in the 4th).
+- **So MLB's runner has a habit, not a table: 3 or more behind, be surer.** That alone fits better than the whole table (+10.8 points against +6.1).
+
+**By speed: the clock's error, not his choice.** Put on the clock, .061 s less a ft/s (.006) adds 19.6 points; on the asking 8.5; with both, the asking gets nothing (-.002). 2026 the same (.064). *At the same seconds (0 to .3) fast runners are out 22 of 100 (10 outs), slow ones 6 (5 outs).* **Our clock gives a fast runner about twice what his speed is worth over these 90 ft** (.12 s a ft/s by its own arithmetic). Slowest group +.08 s, fastest two -.15 and -.14. *Cause not measured; a guess: a fast man takes longer to reach his top speed, and `tau` is one number for all.*
+
+### 4. Question 13's facts
+`tools/lib/audit/r24-07b2r5c/q13-facts.md`. *A search for published numbers on the exchange found definitions, no spread. Two or three public pieces on third base coaches turned up; I read only the search's summaries, and the sheet says so.*
+
+### Faults that cancel
+- **`home` and the asking trade:** less luck, longer clock and more asking, the same tries. *Either alone would look right.*
+- **Center +1.3 to +2.2 and right -.7 to -2.8 at every size:** a field each way, inside the gates, the same sign every time. *Total right, two fields a little off.*
+- **Speed cancels inside the league's mean** (slow ones shorted, fast ones favored): no gate reads tries by speed.
+
+### Told and got (`plan.md`)
+| Told | Got | |
+|---|---|---|
+| `home` .33 (.31 to .36); 2026 .36 | .32; .36 | right |
+| High flies .29, the rest .37, one number does | .28, .37; -.09 (.08) | right |
+| Coming in carries it better than height | +22 against +8 | right, but not as a clock |
+| The game's own luck .06 to .10 | .07 | right |
+| `home` .38 .35 .33; asking +.13 +.09 +.05 | .40 .34 .33; +.16 +.08 +.04 | near |
+| Rows within 2.5, center highest | within 2.8; center highest over MLB | near |
+| Outs 1.5 to 2, 2.0 to 2.4, 2.4 to 2.8 | 1.3, 2.1, 2.5 | first **wrong** |
+| Outs by seconds like MLB's at .35 | nearer, still 39 to 22 on the edge | **wrong** |
+| Behind by 3 or more +.20 to +.30 | +.17, +.18 | **just wrong** |
+| Ahead by 3 or more +.05 to +.12 | +.06; +.04 | near |
+| Late innings stronger | same from the 4th | **wrong** |
+| The chance of winning gives a third to a half of it | the whole size when far behind; .39 as a rule | **wrong**, and right |
+| Speed is the clock's | yes | right |
+
+*Yours (577a): `home` .30 to .36 right; high flies .10 to .20 lower, .09; asking +.10 to +.15 at the game's luck, +.16; behind +.25 to +.30, +.18; ahead no lower than +.05, wrong; the winning price under half the size, wrong for a side far behind.*
+
+### 🚩 A slip of mine in 577, found adding up the fact sheet
+**`mix.py` ran while the last two seasons were still playing**, so its file held 7,410 of our 8,276 flies. *Run again: nothing moves past a last digit* (flies .2935 a team-game, was .2933; tries 86.7; scored .2481, the same; left's middle play 1.08, the same). 577's findings stand. The other 577 files were made after the seasons were done and have all 8,276. `out/mix.txt` is now the full one, and question 13's table A is from it.
+
+### Not sure of
+- **Everything in part 2 rests on "he sees the luck".** If he doesn't see part of it, `home` and the outs move. The plays can't part them (570g).
+- Terms were tried one at a time on the same plays (9, then 16 sets), so a gain of 2 or 3 points means nothing. Coming in, length and speed hold on 2026.
+- The score's groups are thin in 2026 (116 to 363 flies). Fast and slow runners' outs: 10 and 5.
+- *Survivors:* as in 577: runners who went back, throws that held him, errors.
+
+### My defaults (the architect's to change)
+- The chance of winning from Savant's own column, not an older published table (ours to hand, same years).
+- By score only the asking is free; the clock and the luck are the league's.
+- A fourth size of luck (.50) shown, to see the curve turn.
+- `home` is given as 2024-25's .32; 2026 (.36) isn't mixed in.
+
+**For the second try, in my view (suggested, not decided):** the gates need one more row, the outs by seconds; A1 and A2 will pass either way. Speed is worth a row too.
+
+**Files:** `tools/lib/audit/r24-07b2r5d/`: `base.py`, `home.py`, `luck.py`, `come.py`, `we.py`, `score.py`, `out/`. **Checks:** no game code touched, so no game test was run.
+
+### 580a. The architect's ruling on 580: accepted as measured. **`home` reads .32 s with the turn at .45 (not .42), and one number does for high flies. But `home`, the asking and the "luck" trade against each other, and gates A1 and A2 come out right at any size of luck: they can't choose.** Where the outs come can, and no size gets it right. The second try waits for question 13 (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`, no arm, no seasons).** *Not replayed by me, but one of its readings I checked on other data (the legs, below).*
+- **The measure:** `home` with the turn at .45, every fly, luck free: **.32 (.02); 2026 .36 (.03).** High flies less the rest -.09 (.06): one number. **At three sizes of luck** (the game's own is **.07 s**): `home` .40 / .34 / .33, the asking over the price +.16 / +.08 / +.04, the fit worse by 179 / 46 / 0 points.
+- 🚩 **A1 and A2 can't tell them apart:** MLB's flies through the built game's parts read within 2.8 of MLB in every row at every size (none out 78.4 to 79.3 against 79.3; left 79.4 to 80.1 against 79.5). **The outs can:** of 100 tries 1.3 / 2.1 / 2.5 (MLB 2.3), and of 100 outs those within .2 s of the price **74 / 53 / 39 (MLB 22).** *Even at .35 the outs sit nearer the price than MLB's: 35 of MLB's 85 outs come at .2 to .4 s to spare.* The session's reading takes the runner to see all of the luck; if part of it is the throw being better than he could know, that is the piece missing.
+- **Ruled: nothing is chosen yet.** With the game's own luck the tries come right and the outs wrong (too few, and on the wrong tries); with luck put in, a number goes into the game whose reality isn't known. **Outside question 13 is written** (`gemini/tagup-luck.md`, the session's sheet word for word, one fact of mine added from a run) and **is held until the owner has had question 12's answer read back** (one question at a time).
+- **For the second try (set now, no gate changed):** A1 to A7 as written; **two reads beside them that the ruling must speak to: the outs by seconds over the price, and tries and outs by the runner's speed.** A pass on A1 to A3 with three outs in four on hopeless tries is 577a's cancelling pair again, and I won't call it a mended runner.
+- **The score (measured): a habit, not a table.** MLB's runner asks **+.18 s (.03) when behind by 3 or more, from the 4th inning on; nothing past luck at any other score.** Savant's own win expectancy gives the size for that group (+.17) but as a rule for every play carries a weight of .39: it would have him wait when behind by 2 (MLB doesn't) and only late (MLB starts in the 4th). **Its own small step (7b2r5e), after the second try: the habit as measured (Claude's default: match MLB).**
+- 🚩 **Speed: two measurements disagree, and I don't know why.** The session reads from the tag-up plays that a ft/s of sprint speed is worth **.06 s** at home (.006), where our clock gives .12, and calls it the clock's error ("a fast man takes longer to reach his top speed", a guess). **Checked by me on Savant's own running splits (`tools/lib/audit/r24arch/legs.py`, `out/legs.txt`; 533 and 549 runners):** over 90 ft a ft/s is worth **.11 s** (.002) in both years (0 to 30 ft .033, 30 to 60 .034, 60 to 90 .044), and each runner's own curve from his splits gives .105 to .108 from a stand. **So the legs are nearly what our clock says (.124), and the tag-up plays' .06 isn't in getting up to speed.** *What else it could be (guesses): the last steps and the slide; a fast runner tested by better throws or sent on worse chances in ways our seconds don't see; fast runners' outs are 10 on 45 tries, thin.* It goes into question 13 as a fact.
+- **Coming in to the catch** carries more than height (+22 points, +20 on 2026) but as a clock it asks for a throw a second quicker, which nobody believes. Cause unknown; in question 13.
+- **Faults that cancel (580's three):** `home` against the asking (less luck, a longer clock and more asking, the same tries); center +1.3 to +2.2 against right -.7 to -2.8 at every size; fast runners favoured against slow ones shorted inside the league's mean.
+- **Told before (577a) and got:** `home` .30 to .36: right (.32). High flies .10 to .20 lower: .09, just under. The asking at the game's own luck +.10 to +.15: +.16, just over. Behind by 3 or more +.25 to +.30: **wrong, +.18.** Ahead no lower than +.05: wrong (+.04, and nothing past luck). The winning price under half the size: **wrong for a side far behind (the whole size), right as a rule (.39).**
+- **The session's own slip, corrected by it:** 577's `mix.py` ran before the last two seasons finished (7,410 of 8,276 flies); run again, nothing moves past a last digit.
+- **Checks after the merge:** paper only; nothing in `js/` came with it; the tree searched for merge markers, none. **The runner session rests** (its context is long).
+
+### 576b. Outside answer 12 (the bat's direction on sliders and curves) read and checked on MLB alone: **two of the three leads now have a measured cause in MLB, and half of two misses is junk swings.** One bench paper tests whether they close the cells (7b2g1l); the last try stays unspent until it says (Dec 28, 2026)
+- **The answer is saved whole** (`gemini/answers/2026-12-28-1458-1.md`), its short form at the end of `gemini/breaking-balls-direction.md`.
+- **Checked by me on MLB's swings alone (my copies of Savant's pitch files; `tools/lib/audit/r24arch/cut12.py`, `out/cut12-2024-25.txt`, `out/cut12-2026.txt`). My spreads of MLB's direction match the session's sheet (right v left slider 10 50 90: -14.2 +8.3 +28.1 against its -13.7 +8.5 +28.1).**
+  - 🚩 **The count moves where fastballs are met, and hardly where breaking balls are.** The middle place, none to two strikes: **four-seamers 26.9 → 25.3 → 23.8 in (-3.1 in); right v left sliders 35.4 → 35.1 → 34.9 (-.5); left v right curves -.6; right v right curves -.5.** 2026: -4.2; -1.1, -.9, -.8. The 10th of direction on sliders by count: -13.8 -14.6 -14.0. *Our model shifts every kind of pitch by the same milliseconds (576's sheet, rule 1). MLB's shift on breaking balls is a sixth to a quarter of its shift on fastballs.* **Measured cause for lead A.** Gemini's caution is right too: ours is already MLB's at two strikes and wrong at none, so the mend is "breaking balls start where two strikes has them", not "take the shift off".
+  - 🚩 **Swings under 60 mph: 3.6 to 5.7 of 100 touched balls, and about half of the two 10th-percentile misses.** They are checked swings and pokes (their place 8 to 13 in at the 10th, direction all over). Dropping them moves MLB's 10th toward ours by **1.1** (right v left sliders; miss +2.6), **1.3** (left v right curves; miss +2.3), 1.4 (right v right curves); 2026 1.5, 1.5, 2.0. *Whether the bench's MLB side holds them and whether ours makes any isn't known to me. If MLB's side has them and ours can't make them, two gates have been reading junk.*
+  - **The slope's damper is too strong.** Degrees an inch on swings 60 mph up, met 22 to 40 in, by pitch speed (73, 78, 82, 86, 90, 94, 98 mph): **1.41 1.45 1.42 1.43 1.49 1.51 1.49;** 2026 1.53 (830 balls) 1.47 1.44 1.44 1.47 1.49 1.49. m8's rule runs 1.37 to 1.63. *MLB's rise is a third of the rule's in 2024-25 and about none in 2026. A raw slope, not m8's partial one, so the size is the bench's to set; the direction of the fault is measured.* Lead B (slow curves miss one way, fast ones the other) follows from it.
+  - **Not found: an arc.** Steps between bands of place don't steepen at the ends in any cell (1.65 1.62 1.61 1.60 1.54; 1.68 1.48 1.53 1.38 1.44; 1.35 1.56 1.46 1.35 1.43; four-seamers 1.54 1.53 1.58 1.47 1.60). Gemini's question-4 picture isn't in MLB's competitive swings.
+  - **Fair balls turn less an inch than fouls** (1.25 to 1.36 against 1.43 to 1.58): a sorting (a ball far off line *is* a foul), no cause.
+  - **Not tested by me:** its fourth point (ours pulls right v right curves less than left v right at the same place; the inside/outside terms on slow pitches) and lead C (height). The bench's.
+- **What this does to 576a:** nothing in the ruling. **Door C stands and the third try is unspent.** What 576a asked for, "a cause that a scratch point shows closing them", is now half there: two causes measured in MLB; the scratch point is the next paper.
+- **Next: paper 7b2g1l in the bat session (brief `07b2g1l-m9.md`): door B's test on the bench.** One scratch point, m9, with **only** changes sized on MLB alone and named beforehand: the count's shift by class of pitch (from MLB's place by strikes); the slope's speed term (from MLB's slope by speed, the other terms held); the inside/outside term on slow pitches if MLB's own slopes say so. **No number is fitted to a gate's row.** Judged by 576a's rule on eight fresh sets, with the halves read (count, speed inside the kind, height). And first: whether swings under 60 mph are in MLB's side and in ours, and the gates read both ways (a read; a gate's sample isn't changed without the owner).
+- **Told before it reports:** MLB's side of the bench does hold swings under 60 mph and ours makes under 1 of 100 (7 in 10). m9 brings the right v left slider's 10th under +1.5 and the left v right curve's under +1.5 (6 in 10); **the right v right curve's middle stays out (-1.0 or worse; 6 in 10),** so m9 fails the both-years line and the door stays shut (6 in 10). On 2024-25 alone m9 fails 1 to 3 of 60.
+- **For the owner, when they next ask:** if m9 passes the bench, the last try is built; if only the right v right curve's middle is left, I'll bring them the choice (set it aside as a second named miss, or let the bat wait).
+
 ## 579. Step 7b2f6d: our infielders in Savant's own terms (paper). **The "hole" was the cells. The fault is wider and plainer: at third, short and second alike, to BOTH sides, our men stop hard balls 1 to 6 ft farther out (third, the firm one, 4 ft and 2) than MLB's.** The reach gate reads on the blurred cells and hides it: 6 misses of 66 there, 21 to 29 on Savant's own distance. Our third baseman also starts twice as spread as MLB's against right-handers (Dec 28, 2026; a cloud session on `claude/r24-07b2f6`; paper, nothing in `js/`)
 **Verdict**
 1. 🚩 **The gate has been reading a blur.** It cuts plays by feet from a start, on the 15 ft cells. By rule the blur enters ours and MLB's alike; it still hides the difference, because MLB's steep edge comes out flat. On Savant's own distance and side `g4` misses **28.7 of 66 cells** (2026 28.5); with our balls through charged to the nearest man, **22.5 (21.3).** MLB's own 2026 against its 2024-25 misses .8, and 2024 against 2025 3.1.
@@ -26481,3 +26630,16 @@ They go missing where nobody stands: both lines, the hole at -25 to -15, over th
 
 **Checks:** nothing in `js/` changed; `gametest.js 1000 7` `7aa3cff8`, all passed; 391 tests passed; boot check passed.
 **How to read it again** (`tools/lib/audit/r24-07b2f6/`): `plan.md`; `own.py` (Savant's sides; tables by side), `ruler.py` (the gate), `ruler2.py` (curves), `ruler3.py` (the distance's test, halves, ours against ours), `start.py`; tables `out/own*`, `ruler*`, `start*`. *`ruler3.txt`'s part (d) counts unspread cells and is not to be used; `start.txt` has it right.*
+
+### 579a. The architect's ruling on 579: accepted as measured. **The reach gate was read on a blur, and on Savant's own distance our infielders stop hard balls farther out than MLB's (third: 4 ft at 85 to 98 mph, 2 ft at 98 up, both sides, both sets of years).** Why isn't known: it could be the legs, the ball's time on the ground, or how deep he stands. A paper sizes those three before anything is proposed; any new try at reach is the owner's to OK (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`).** *Replayed in part by me on MLB's side only (my copies of Savant's plays): third basemen's outs of 100 at 10 to 12.5 ft of Savant's own distance, toward the hole, 65 at 85 to 98 mph and 34 at 98 up (the session's, by feet aside: 66 and 30). Toward the line mine reads 49 and 12 against its 60 and 26: mine holds only the plays Savant calls lateral, its adds the lateral part of plays he came in on, which are outs 9 in 10 at any distance. Ours I can't replay: the plays are in the session's container.*
+- **The measure:** feet aside at which he stops half of hard balls, MLB then ours (charged two ways): third toward the hole **16.7 (.4) against 20.6, 21.2**; toward the line 15.7 against 19.9; at 98 up 11.0 against 12.7 and 11.3 against 13.4. Short and second 1 to 6 ft farther, the size hanging on how a ball through is charged. 2026 the same. **The spread of where he starts, third against right-handers: sd 1.8 degrees in MLB, 3.6 in ours;** depth against left-handers 17.9 ft against 9.2.
+- 🚩 **On the gate (Claude's default, flagged):** from now on reach is read on Savant's own distance and side, never on the 15 ft cells alone. **The old gate's numbers stay on record as they were; the reach goal stays closed by door C** (it fails on either ruler, worse on the better one: `g4` 28.7 of 66, `J1` 12.5 to 25). *This makes a reading stricter, not looser, and reopens nothing by itself.* **Taken back: 567's "our reach numbers fit MLB's plays best as they are"** (read on the cells, where the far cells are mostly near balls misplaced: ours against ours reads 42 and 17 of 100 exactly, 62 and 48 by the cells) **and 574a's and 574b's hole at third** (already withdrawn in 574c).
+- 🚩 **The cause of "4 ft too far" isn't known, and "reach too long" is only one of three readings.** In feet, a fielder gets farther if (a) his legs or first step are too quick, (b) **the ball takes too long to get to him** (7b2f5b already holds "MLB's grass is faster than ours" unbuilt; 574 found chops with far too much topspin), or (c) he stands deeper, or MLB's mix holds more men playing in (MLB's depth spreads 10.1 ft against our 7.7 against right-handers; my own count: MLB's third basemen start 118 to 139 ft from home, 10th to 90th, against right-handers and 97 to 144 against left-handers). The session cut by exit speed only, not by seconds. **So nothing about the legs is ruled.**
+- **Pairs that cancel (579's, kept):** reach too far against starts too wide; reach too far against balls let by close to him (1 to 7 of 100 inside 5 ft, the softest number); the cells lowering the near and lifting the far for both. **None is mended alone:** the start's spread at third, plain as it is, goes in only with the reach.
+- **Next: paper 7b2f6e in the infield session (brief `07b2f6e-seconds.md`):** the same curves by **seconds the ball gives him**, on MLB's balls through our field; MLB's and our depth, middle and spread, and the curves inside one band of depth; the ball's time to 100 and 130 ft against what MLB's plays imply. It says how much of the 4 ft is legs, how much the ball, how much depth.
+- **For the owner:** the infield's reach closed by door C after its tries. If the paper finds a cause, a new try at it on the better ruler would be a build past the third: **I'll ask for their OK then, with the cause and the bench in hand, not before.**
+- **Told before (574c) and got:** third's outs within 5 of MLB's at 10 to 20 ft: **wrong** (15 to 25 over). Start's spread 3 to 4 degrees: near (4.5, 10th to 90th). Ours longer by 2 ft at the 75th and 90th of where balls are: 1 to 3. Short 1 to 3 degrees off: wrong (within .1). The gate touched by the blur: right, and far more than I thought.
+- **My own slip, named:** I ruled on four infield papers (567a to 574b) with reach read on the cells, and 567a's "5.9 against a gate of 6" was a near pass on a ruler that couldn't see the fault. 574c's practice (list a public file's columns in the brief) is what found it.
+- **Told before 7b2f6e reports:** in seconds the gap shrinks but doesn't close: at equal seconds ours still stops half 1 to 2.5 ft farther at third (6 in 10); the ball's time carries 1 to 2 ft of the 4 at 85 to 98 mph (5 in 10); depth under 1 ft (6 in 10).
+- **Checks after the merge:** paper only; nothing in `js/` or `tools/tests/` came with it; the tree searched for merge markers, none.
