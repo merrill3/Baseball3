@@ -4,7 +4,7 @@
 const assert = require('assert');
 const path = require('path');
 const { loadCore } = require('../lib/load');
-const { pair, average } = require('../lib/testteams');
+const { pair, average, generatedPair } = require('../lib/testteams');
 
 const AUDIT = path.join(__dirname, '..', 'lib', 'audit');
 const M9 = require(path.join(AUDIT, 'r24-07b2g1m', 'arms', 'm9.json'));
@@ -95,6 +95,18 @@ module.exports = function (t) {
     const a = own(two, 'FF'), b = own(two, 'SI'); assert.ok(Math.abs(a - b) > 0.01 && two.usual > Math.min(a, b) && two.usual < Math.max(a, b), 'both: between the two');
     assert.strictEqual(none.usual, none.velo, 'neither: his velocity');
     assert.ok(!('usual' in off.ratings.hooks(who(['FF', 'SI', 'SL'])).pit), 'off: not worked out');
+  });
+
+  t.test('pit.usual reaches a game: a generated pitcher\'s inputs carry it with the lever on; off, they are as before the step', () => {
+    const inputs = (arm) => { const { B3 } = setup(arm), out = []; for (let k = 0; k < 3; k++) { const p = generatedPair(B3, B3.rng.create('usual ' + k)), g = B3.game.create(Object.assign(p, { type: 'regular', rng: B3.rng.create('g' + k) }));
+      g.teams.forEach((t, i) => { const P = (i ? p.home : p.away).players; for (const id in P) if (P[id].pitches && P[id].pitches.length) out.push({ x: P[id], pit: t.inp[id].pit, T: B3.tune }); }); } return out; };
+    const on = inputs(M9), off = inputs(null), only = on.filter((r) => r.x.pitches.includes('SI') && !r.x.pitches.includes('FF'));
+    assert.ok(on.length >= 50 && only.length > 0, on.length + ' pitchers, ' + only.length + ' with a sinker and no four-seamer');
+    for (const r of on) assert.ok(Number.isFinite(r.pit.usual), r.x.id + ' has it');
+    for (const r of only) near(r.pit.usual, r.pit.velo * r.T.shareOf('SI') + r.T.ownSpeed('SI', r.pit.resid.SI), 1e-9, 'his sinker\'s speed');
+    for (const r of off) assert.strictEqual(r.pit.usual, undefined, 'off: none');
+    let h = 2166136261; for (const c of JSON.stringify(off.map((r) => r.pit))) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+    assert.strictEqual(h.toString(16), '6595af33', 'off: every pitcher\'s inputs are the ones of the engine at acbe37b6');
   });
 
   t.test('SWING.bat.tie: a degree of the bat\'s own draw of direction lifts its climb .59', () => {

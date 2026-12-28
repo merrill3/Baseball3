@@ -104,6 +104,8 @@
     own: null,         // R2.4 step 4b10b: his own draws from his id for where he aims and how long and wide he misses (B3.ratings; null: none)
     relief: false,     // a reliever's own factor on the CPU's use (CPU.pitch.relief)
     putAway: null,     // the put-away pitch (his best-graded type); null: the CPU picks by pitch type
+    usual: undefined,  // his usual fastball, mph: four-seamer and sinker as he throws them (B3.ratings, only with TIMING.off on; 7b2g1n, state.md 592).
+                       // It must be listed here: inputs() below hands a game only the names in this list, and without it gapOff falls back to velo
     aim: 0             // tendency (R2.3m: Zone Intent, (v - 50) / 50 x RATE.zoneK; below 0 nibbles, above 0 attacks): the CPU's pitch
                        // targets (B3.tune.CPU.pitch aimZone, aimSide, inset, nibble). 0 only for a pitcher without ratings, as
                        // BAT.aggressiveness (the retired Aim's pin at 0, R2.0b-R2.3, is gone)
