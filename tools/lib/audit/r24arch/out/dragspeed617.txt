@@ -1,0 +1,42 @@
+
+== 2024: 705042 pitches; k mean 0.001761, sd 0.000163
+all kinds, log k on log v: power 0.115 (0.001)   [drag ~ v^(2+0.115)]
+  with spin (1000 rpm) and movement (ft) held: power -0.091 (0.001); spin -0.004, movement +0.092
+  CH  n   72180  v  81.6 (sd 3.2)  k 0.001766  power inside the kind -0.255 (0.007)
+  CU  n   43273  v  75.7 (sd 3.4)  k 0.001756  power inside the kind -0.344 (0.010)
+  FC  n   57573  v  85.7 (sd 3.1)  k 0.001664  power inside the kind -0.238 (0.010)
+  FF  n  224994  v  89.9 (sd 2.3)  k 0.001811  power inside the kind -0.204 (0.005)
+  FS  n   21830  v  82.7 (sd 3.2)  k 0.001731  power inside the kind -0.629 (0.021)
+  SI  n  111181  v  89.0 (sd 2.7)  k 0.001786  power inside the kind -0.334 (0.006)
+  SL  n  103738  v  82.2 (sd 2.9)  k 0.001675  power inside the kind -0.450 (0.008)
+  ST  n   52254  v  78.3 (sd 2.9)  k 0.001772  power inside the kind -0.416 (0.011)
+  k by speed (mph), of 100 at 86-90: 60-70 104.6 70-74 101.8 74-78 99.3 78-82 97.4 82-86 95.7 86-90 100.0 90-94 101.0 94-98 100.6 98-104 100.7
+  four-seamers, k by speed of 100 at 88-90: 98.6 100.4 100.4 100.0 99.8 99.6 99.9
+
+== 2025: 706608 pitches; k mean 0.001796, sd 0.000173
+all kinds, log k on log v: power 0.143 (0.001)   [drag ~ v^(2+0.143)]
+  with spin (1000 rpm) and movement (ft) held: power -0.076 (0.001); spin +0.000, movement +0.099
+  CH  n   73038  v  81.9 (sd 3.5)  k 0.001802  power inside the kind -0.213 (0.007)
+  CU  n   46649  v  75.9 (sd 3.4)  k 0.001790  power inside the kind -0.339 (0.009)
+  FC  n   52957  v  85.8 (sd 2.9)  k 0.001683  power inside the kind -0.293 (0.011)
+  FF  n  225786  v  90.0 (sd 2.4)  k 0.001853  power inside the kind -0.128 (0.005)
+  FS  n   23111  v  82.6 (sd 3.4)  k 0.001766  power inside the kind -0.445 (0.018)
+  SI  n  109819  v  89.4 (sd 2.7)  k 0.001828  power inside the kind -0.375 (0.007)
+  SL  n  101750  v  82.6 (sd 2.9)  k 0.001692  power inside the kind -0.410 (0.008)
+  ST  n   54710  v  78.7 (sd 2.9)  k 0.001819  power inside the kind -0.382 (0.011)
+  k by speed (mph), of 100 at 86-90: 60-70 103.3 70-74 101.7 74-78 99.2 78-82 97.2 82-86 95.6 86-90 100.0 90-94 101.2 94-98 100.5 98-104 100.0
+  four-seamers, k by speed of 100 at 88-90: 98.1 100.1 100.2 100.0 99.8 99.5 99.4
+
+== 2026: 711502 pitches; k mean 0.001764, sd 0.000170
+all kinds, log k on log v: power 0.108 (0.001)   [drag ~ v^(2+0.108)]
+  with spin (1000 rpm) and movement (ft) held: power -0.088 (0.001); spin +0.001, movement +0.093
+  CH  n   79700  v  82.1 (sd 3.4)  k 0.001771  power inside the kind -0.196 (0.006)
+  CU  n   45335  v  76.6 (sd 3.7)  k 0.001764  power inside the kind -0.309 (0.009)
+  FC  n   57011  v  86.0 (sd 2.7)  k 0.001654  power inside the kind -0.299 (0.012)
+  FF  n  218856  v  90.4 (sd 2.4)  k 0.001814  power inside the kind -0.144 (0.005)
+  FS  n   23016  v  82.8 (sd 3.6)  k 0.001730  power inside the kind -0.527 (0.018)
+  SI  n  118549  v  89.8 (sd 2.7)  k 0.001795  power inside the kind -0.403 (0.006)
+  SL  n   93278  v  82.7 (sd 3.0)  k 0.001672  power inside the kind -0.360 (0.008)
+  ST  n   59497  v  79.0 (sd 3.1)  k 0.001779  power inside the kind -0.382 (0.010)
+  k by speed (mph), of 100 at 86-90: 60-70 104.3 70-74 102.4 74-78 100.4 78-82 98.1 82-86 96.3 86-90 100.0 90-94 101.5 94-98 100.9 98-104 101.9
+  four-seamers, k by speed of 100 at 88-90: 99.3 100.4 100.3 100.0 100.0 99.6 99.2

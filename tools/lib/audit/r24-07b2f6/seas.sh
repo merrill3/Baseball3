@@ -1,4 +1,3 @@
 #!/bin/sh
-# 7b2f6g (588): our seasons' low balls through the field again (seas.py).   sh seas.sh DRAWS ARM:sT|sF ..
-H=$(cd "$(dirname "$0")" && pwd); K=$1; shift; export H K COPY; for n in "$@"; do for i in 0 1 2 3; do echo ${n%:*} ${n#*:} $i; done; done | xargs -P 4 -L1 sh -c 'node $H/tossp.js ${COPY:-/root/w/c70} $H/arms/$0.json /root/w/qs.f32 /root/w/t/$0-$1.$2 $2 4 $K /root/w/st$1.f32'
-for n in "$@"; do m=${n%:*}-${n#*:}; cat /root/w/t/$m.[0-3] > /root/w/t/$m.f32; rm /root/w/t/$m.[0-3]; done
+# 7b2f6l: one season of an arm on the scratch engine, each ball written down (rec6.js; copy it to c71/tools/lib/audit/ first).   mkdir -p /root/w/s6; sh seas.sh ARM SEED
+cd /root/w/c71; o=/root/w/s6/$1-$2; OUT=$o.f32 LEVERS="$(cat /home/user/Baseball3/tools/lib/audit/r24-07b2f6/arms/$1.json)" B3_TWEAK=/root/w/c71/tools/lib/audit/rec6.js node tools/audit.js engine-cache --seasons=1 --seed=$2 --out=$o.d > $o.log 2>&1 && echo ok $1 $2 || echo FAILED $1 $2

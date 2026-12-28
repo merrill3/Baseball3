@@ -1,0 +1,233 @@
+diff -ruN a/js/core/ball.js b/js/core/ball.js
+--- a/js/core/ball.js	2026-12-28 18:50:20.000000000 +0000
++++ b/js/core/ball.js	2026-12-28 21:05:52.369768852 +0000
+@@ -96,13 +96,20 @@
+   // One hop with the spin kept (BALL.ground): [speed forward, speed up, rim speed] after it. vh: the speed into the ground; rim: the topspin's
+   // speed at the ball's rim. If friction can stop the slip the ball grips, and a solid ball's grip takes 2/7 of the slip; else it slides.
+   // far: feet from home. BALL.ground's words by, circle and rim (563; each left out: off) are told in tune.js.
+-  function hop(B, vr, vh, rim, far) {
+-    const Q = B.ground, up = 1 + B.bounceUp, slip = vr - rim, d = Math.sign(slip) * Math.min(2 / 7 * Math.abs(slip), B.bounceFric * up * vh);
++  function bounceOf(B, x, y) {
++    const U = B.way && B.way.up; if (!U) return B.bounceUp;
++    const m = Math.hypot(x, y - 60.5), a = (x + y) / Math.SQRT2, b = (y - x) / Math.SQRT2;
++    if (B.way.home !== undefined && Math.hypot(x, y) < 13) return B.way.home;
++    return Math.hypot(x, y) < 13 || m < 9 || (m < 95 && !(a > 3 && a < 87 && b > 3 && b < 87)) ? U[0] : U[1];
++  }
++  function hop(B, vr, vh, rim, far, e) {
++    if (e === undefined) e = B.bounceUp;
++    const Q = B.ground, up = 1 + (B.way && B.way.up && B.way.up[2] ? B.bounceUp : e), slip = vr - rim, d = Math.sign(slip) * Math.min(2 / 7 * Math.abs(slip), B.bounceFric * up * vh);
+     let loss = Q.loss;
+     if (Q.by) loss *= (vr / Q.by) * (vr / Q.by);
+     if (Q.circle && far < Q.circle[0]) loss += Q.circle[1];
+     const on = vr - d - Math.sign(vr) * Math.min(loss * up * vh, Math.abs(vr) / 2), spun = rim + 2.5 * d;
+-    return [on, vh * B.bounceUp, Q.rim && on >= 0 && spun > on ? on : spun];
++    return [on, vh * e, Q.rim && on >= 0 && spun > on ? on : spun];
+   }
+   function flight(c, park) {
+     const B = T().BALL, V = B.bend, dt = B.dt, every = B.sample;
+@@ -125,7 +132,7 @@
+     let vr = v * Math.cos(la), vh = v * Math.sin(la), h = low && low.height ? low.height + (B.startHeight - low.height) * Math.min(1, Math.max(0, (c.la - low.over[0]) / (low.over[1] - low.over[0]))) : B.startHeight, t = 0;
+     let fair = null, short = false, decided = null, land = null, hr = null, wall = null, stop = null, dead = false;
+     const Q = B.ground; // BALL.ground: the ball's topspin off the bat, as its rim's speed in ft/s
+-    let rim = Q ? Math.max(Q.spinEnds[0], Math.min(Q.spinEnds[1], Q.spin[0] + Q.spin[1] * c.la + Q.spin[2] * (c.aa === undefined ? 4 + 0.3 * c.la : c.aa) + Q.spin[3] * c.ev)) * Math.PI / 30 * BALL_R : 0;
++    let rim = Q ? Math.max(Q.spinEnds[0], Math.min(Q.spinEnds[1], Q.spin[0] + Q.spin[1] * (B.way && B.way.spinTo ? Math.max(B.way.spinTo[0], c.la) : c.la) + Q.spin[2] * (c.aa === undefined ? 4 + 0.3 * c.la : c.aa) + Q.spin[3] * c.ev, B.way && B.way.spinTo && c.la < B.way.spinTo[0] ? B.way.spinTo[1] : 1e9)) * Math.PI / 30 * BALL_R : 0;
+     const pts = [[0, 0, 0, h, 0]];
+     let next = every;
+     const keep = () => pts.push([t, x, y, h, len(x, y)]);
+@@ -177,7 +184,7 @@
+         // With BALL.ground.first on, that bounce goes by the ground's rule like every other (559, 560).
+         const grass = first && c.la >= 10 && r >= B.grassFrom && !(Q && Q.first), floor = grass ? B.grassOn : B.bounceOn;
+         const kept = Math.max(floor, 1 - (grass ? B.grassFric : B.bounceFric) * (1 + B.bounceUp) * Math.abs(vh) / Math.max(1, Math.abs(vr)));
+-        if (Q && !grass) { const o = hop(B, vr, Math.abs(vh), wall ? 0 : rim, r); vr = o[0]; vh = o[1]; rim = o[2]; }
++        if (Q && !grass) { const o = hop(B, vr, Math.abs(vh), wall ? 0 : rim, r, bounceOf(B, x, y)); vr = o[0]; vh = o[1]; rim = o[2]; }
+         else { if (Q) rim += 2.5 * vr * (1 - kept); vh = -vh * B.bounceUp; vr *= kept; } // on the grass its own rule takes the speed, and that friction turns the ball
+         if (vh < B.rolling) break; // it rolls from here
+       }
+@@ -274,13 +281,21 @@
+   }
+ 
+   // Seconds for a fielder to get the ball at a point: he runs until it is within his glove's reach.
+-  function reachT(fd, pt) { return fd.react + wayT(fd, pt) + runTime((dist(fd.at, pt) - T().BALL.glove) * sideways(fd, pt), fd.speed, 0); }
++  function legT(fd, d) { // seconds to cover d feet by an exponential start (Newton)
++    if (d <= 0) return 0;
++    const k = fd.tau, v = fd.speed; let t = d / v + k * (1 - Math.exp(-d / (v * k))) * 0.8;
++    for (let i = 0; i < 6; i++) t -= (v * (t - k * (1 - Math.exp(-t / k))) - d) / Math.max(1e-3, v * (1 - Math.exp(-t / k)));
++    return t;
++  }
++  function backOf(fd, pt) { const K = fd.back; if (!K) return 0; const a = (fd.at[0] * pt[1] - fd.at[1] * pt[0]) / Math.max(1, Math.hypot(pt[0], pt[1])); return Math.max(0, Math.min(1, a / K.ft)); }
++  function reachT(fd, pt) { return fd.back ? reachT0(fd, pt) + fd.back.s * backOf(fd, pt) : reachT0(fd, pt); }
++  function reachT0(fd, pt) { if (fd.tau) return fd.react + legT(fd, (dist(fd.at, pt) - T().BALL.glove) * sideways(fd, pt)); return fd.react + wayT(fd, pt) + runTime((dist(fd.at, pt) - T().BALL.glove) * sideways(fd, pt), fd.speed, 0); }
+ 
+   // How many feet a foot toward pt counts as: 1 straight in or back, fd.side straight across (BALL.after; 1 without it).
+   function sideways(fd, pt) {
+     if (!fd.side) return 1;
+     const x = pt[0] - fd.at[0], y = pt[1] - fd.at[1], a = x * fd.at[1] - y * fd.at[0], q = (x * x + y * y) * (fd.at[0] * fd.at[0] + fd.at[1] * fd.at[1]);
+-    return q > 0 ? Math.sqrt(1 + (fd.side * fd.side - 1) * a * a / q) : 1;
++    const s = a > 0 && fd.sideF ? fd.sideF : fd.side; return q > 0 ? Math.sqrt(1 + (s * s - 1) * a * a / q) : 1;
+   }
+ 
+   // Seconds more an outfielder needs (BALL.legs, state.md 515): for a way straight back or straight in, less the more it goes sideways, and
+@@ -311,7 +326,8 @@
+   // Feet a fielder is still short of a glove's reach from pt at time t (0 if he is there): a dive
+   // covers up to BALL.diveReach more.
+   function diveGap(fd, pt, t) {
+-    return Math.max(0, dist(fd.at, pt) - T().BALL.glove - runDist(t - fd.react - wayT(fd, pt), fd.speed, 0) / sideways(fd, pt));
++    const u = t - fd.react - wayT(fd, pt) - (fd.back ? fd.back.s * backOf(fd, pt) : 0), run = fd.tau ? (u <= 0 ? 0 : fd.speed * (u - fd.tau * (1 - Math.exp(-u / fd.tau)))) : runDist(u, fd.speed, 0);
++    return Math.max(0, dist(fd.at, pt) - T().BALL.glove - run / sideways(fd, pt));
+   }
+ 
+   // The script: the fielder runs to the ball at pt and has it at time t. On a dive he hasn't got there
+@@ -638,11 +654,23 @@
+ 
+   // A hard ball isn't always handled (BALL.hot): 0 handled, 1 knocked down, 2 by the glove. The chance grows with the ball's energy, its
+   // speed over the ground just before the glove squared.
++  function easeOf(path, fd) {
++    const B = T().BALL; let e = -9, t = 0;
++    for (let k = 1; k < path.pts.length; k++) {
++      const p = path.pts[k]; if (p[4] > B.infield + 45) break; if (p[3] > B.fieldHeight) continue;
++      const m = p[0] - reachT(fd, [p[1], p[2]]); if (m > e) { e = m; t = p[0]; }
++    }
++    return [e, t];
++  }
+   function hot(g, path, k, fd) {
+     const B = T().BALL;
+     if (OUTF[fd.pos] || fd.pos === 'C') return 0;
+     if (B.quick) { // by the seconds he had (BALL.quick, state.md 543)
+-      const Q = B.quick;
++      const Q = B.quick.by && B.quick.by[fd.pos] ? Object.assign({}, B.quick, B.quick.by[fd.pos]) : B.quick;
++      if (Q.edge) {
++        const h = Math.min(Q.most, Q.at1 * Math.exp(-Q.fall * (path.pts[k][0] - 1))), me = after(fd), K = me.back ? Math.pow(me.back.k, backOf(me, [path.pts[k][1], path.pts[k][2]])) : 1, u = Math.min(0.95, K * Q.edge[0] * Math.exp(-Math.max(0, easeOf(path, after(fd))[0] - Q.edge[2]) / Q.edge[1]));
++        return g.rng.chance(h) ? (g.rng.chance(Q.past) ? 2 : 1) : g.rng.chance(u) ? 1 : 0;
++      }
+       return g.rng.chance(Math.min(Q.most, Q.at1 * Math.exp(-Q.fall * (path.pts[k][0] - 1)))) ? (g.rng.chance(Q.past) ? 2 : 1) : 0;
+     }
+     const a = path.pts[Math.max(0, k - 1)], b = path.pts[k], w = Math.hypot(b[1] - a[1], b[2] - a[2]) / Math.max(1e-6, b[0] - a[0]) / MPH;
+@@ -663,26 +691,39 @@
+   const GLOVES = ['P', 'C', '1B', '2B', '3B', 'SS'];
+   // How far a fielder gets for a grounder (BALL.after, state.md 543): his first step that much later, and each foot sideways counts as so many.
+   function after(fd) {
+-    const A = T().BALL.after && T().BALL.after[fd.pos];
+-    return A ? Object.assign({}, fd, { react: fd.react + A[0], side: A[1] }) : fd;
++    const A = T().BALL.after && T().BALL.after[fd.pos], W = T().BALL.way, S = W && W.start && fd.pos !== 'P' && fd.pos !== 'C' ? { tau: W.start[0] } : null;
++    return A ? Object.assign({}, fd, { react: fd.react + A[0] - (W && W.early && W.early[fd.pos] || 0) + (S ? W.start[1] : 0), side: A[1] }, S, W && W.toFirst && W.toFirst[fd.pos] ? { sideF: W.toFirst[fd.pos] } : null, W && W.back && W.back.of.indexOf(fd.pos) >= 0 ? { back: W.back } : null) : fd;
+   }
+   function infieldStop(g, path, D, not) {
+     const s = firstStop(g, path, D, not);
+     if (s) s.fd = D[s.fd.pos]; // once he has it he is himself again
+     return s;
+   }
++  // From the first point his legs allow (j) on: the first one with enough to spare, never past where the most is.
++  function keepAt(path, fd, j, K) {
++    const B = T().BALL; let most = -9; const sp = [];
++    for (let k = j; k < path.pts.length; k++) {
++      const p = path.pts[k]; if (p[4] > B.infield + 45) break;
++      if (p[3] > B.fieldHeight) { sp.push(-9); continue; }
++      const m = p[0] - reachT(fd, [p[1], p[2]]); sp.push(m); if (m > most) most = m;
++      if (p[4] > dist(fd.at, [0, 0])) break; // no deeper than he stood
++    }
++    const want = Math.min(K[0], K[1] * most);
++    for (let i = 0; i < sp.length; i++) if (sp[i] >= want) return j + i;
++    return j;
++  }
+   function firstStop(g, path, D, not) {
+-    const B = T().BALL;
++    const B = T().BALL, W = B.way || {}, dive = W.dive !== undefined ? W.dive : B.diveReach;
+     let best = null, near = null;
+     for (const pos of GLOVES) {
+       if (not === pos) continue;
+-      const fd = after(D[pos]);
++      const fd = after(D[pos]), top = W.high && W.high[pos] || B.fieldHeight;
+       let first = null;
+       for (let k = 1; k < path.pts.length; k++) {
+         const p = path.pts[k];
+         const r = p[4];
+         if (r > B.infield + 45) break;
+-        if (p[3] > B.fieldHeight) continue;
++        if (p[3] > top) continue;
+         if (pos === 'C' && r > 40) break;
+         const j = skip(D[pos], p, path, 0); if (j > 1) { k += j - 1; continue; }
+         let mk = p[0] - reachT(fd, [p[1], p[2]]);
+@@ -692,11 +733,13 @@
+           mk = Math.min(mk, own);
+         }
+         if (mk >= 0) {
+-          const j = first === null ? k : first, q = path.pts[j]; // whether he has it goes by fd, when by his own run (BALL.after)
+-          if (!best || q[0] < best.t) best = { fd: fd, t: q[0], p: [q[1], q[2]], k: j, dive: false };
++          let j = first === null ? k : first;
++          if (W.keep && pos !== 'P' && pos !== 'C' && B3.see66.la >= (W.keep[2] === undefined ? -91 : W.keep[2])) j = keepAt(path, D[pos], j, W.keepOn && g.bases[0] && g.outs < 2 ? W.keepOn : W.keep);
++          const q = path.pts[j]; // whether he has it goes by fd, when by his own run (BALL.after)
++          const lag = pos === 'P' && W.yield || 0; if (!best || q[0] + lag < best.t + (best.fd.pos === 'P' && W.yield || 0)) best = { fd: fd, t: q[0], p: [q[1], q[2]], k: j, dive: false };
+           break;
+         }
+-        if (pos !== 'C' && pos !== 'P' && (!near || mk > near.m) && Math.max(diveGap(fd, [p[1], p[2]], p[0]), diveGap(D[pos], [p[1], p[2]], p[0])) <= B.diveReach) {
++        if (pos !== 'C' && pos !== 'P' && (!near || mk > near.m) && Math.max(diveGap(fd, [p[1], p[2]], p[0]), diveGap(D[pos], [p[1], p[2]], p[0])) <= dive) {
+           near = { fd: fd, t: p[0], p: [p[1], p[2]], k: k, m: mk, dive: true };
+         }
+       }
+@@ -914,7 +957,13 @@
+     // BALL.onRunCap feet (R2.3f4: an off-balance throw costs mostly a fixed amount).
+     // The feed to second is quicker, and the run costs it less (BALL.two, state.md 514).
+     const ran = B.onRun * Math.min(B.onRunCap, Math.max(0, dist(fd.at, Q0) - B.onRunFree)), W = B.two;
+-    const ready = (b) => (b === 2 ? up + Math.max(0.3, fd.xfer - W.feed) + W.run * ran : up + fd.xfer + ran);
++    const wy = B.way || {}, toF = [base(1)[0] - P0[0], base(1)[1] - P0[1]], mF = Math.max(1, len(toF[0], toF[1])), awayFt = -((Q0[0] - fd.at[0]) * toF[0] + (Q0[1] - fd.at[1]) * toF[1]) / mF;
++    const more = (b) => (fd.pos === 'P' || fd.pos === 'C' ? 0 : (b === 1 && wy.away ? wy.away * awayFt : 0) + (b === 1 && wy.turn ? wy.turn * -((Q0[0] - fd.at[0]) * fd.at[1] - (Q0[1] - fd.at[1]) * fd.at[0]) / len(fd.at[0], fd.at[1]) : 0) - (wy.hands || 0));
++    const wr = wy.run && (fd.pos === '2B' || fd.pos === '3B' || fd.pos === 'SS') ? wy.run : null, rq = wr ? Math.atan2((Q0[0] - fd.at[0]) * -fd.at[1] + (Q0[1] - fd.at[1]) * fd.at[0], -(Q0[0] - fd.at[0]) * fd.at[0] - (Q0[1] - fd.at[1]) * fd.at[1]) / D2R : 0;
++    const byWay = wr ? ((Math.abs(rq) <= 45 ? wr.in : Math.abs(rq) >= 135 ? wr.back : rq < 0 ? wr.first : wr.third) - B.onRun) * Math.max(0, dist(fd.at, Q0) - B.onRunFree) : 0;
++    const ready0 = (b) => (b === 2 ? up + Math.max(0.3, fd.xfer - W.feed) + W.run * ran : up + fd.xfer + ran + (b === 1 ? byWay : 0));
++    const ready = (b) => Math.max(up + 0.3, ready0(b) + more(b));
++    B3.see66 = B3.see66 || {}; B3.see66.tb = tb; B3.see66.go = ready(1) - hurry;
+     // When the ball can be at base b: thrown, or carried if he is close to the bag (he runs it there).
+     const carries = (b) => dist(P0, base(b)) < 22;
+     const ballAt = (b, seen) => (carries(b) ? up + runTime(dist(Q0, base(b)), fd.speed, 0) :
+@@ -1269,6 +1318,7 @@
+     return Object.assign({ foul: true }, extra);
+   }
+   function playOut(g, contact, D, off, path, S) {
++    B3.see66 = B3.see66 || {}; B3.see66.la = contact.la;
+     const B = T().BALL;
+     const foul = (t) => {
+       S.flight(path, t === null ? Infinity : t);
+@@ -1305,10 +1355,12 @@
+     }
+     const ground = !path.land || path.land.r < 110 || contact.la < 10;
+     if (ground) {
++      if (B3.see66.want) { B3.see66.ease = ['1B', '2B', '3B', 'SS'].map((z) => easeOf(path, after(D[z]))); }
+       let stop = infieldStop(g, path, D);
+       const out = (s) => s && path.short && !(path.fair && s.t >= path.decided) && !inFair(s.p[0], s.p[1]); // touched over foul ground, and not already fair
+       if (out(stop)) return foul(Math.min(stop.t, path.decided));
+       const missed = stop && !penalty[stop.fd.pos] ? hot(g, path, stop.k, stop.fd) : 0;
++      B3.see66.how = missed === 1 ? 2 : 1;
+       if (missed === 1) return knocked(g, contact, D, off, S, path, stop.fd, stop.k);
+       if (missed === 2) { const by = stop.fd.pos; penalty[by] = 1.5; stop = infieldStop(g, path, D, by); } // whoever is behind may have it
+       if (out(stop)) return foul(Math.min(stop.t, path.decided));
+@@ -1316,7 +1368,10 @@
+     }
+     if (!path.fair) return foul(path.decided);
+     if (path.land) S.event(path.land.t, 'land');
+-    const got = firstToBall(path, D, penalty, ground ? B.infield : 0);
++    let E = D; if (ground && B.way && B.way.one) { E = {}; for (const z in D) E[z] = OUTF[z] ? D[z] : after(D[z]); }
++    const pen = ground && B.way && B.way.past ? Object.assign({}, penalty) : penalty; if (pen !== penalty) for (const z in D) if (!OUTF[z] && z !== 'P' && z !== 'C') pen[z] = (pen[z] || 0) + B.way.past;
++    const got = firstToBall(path, E, pen, ground ? B.infield : 0);
++    got.fd = D[got.fd.pos]; B3.see66.how = OUTF[got.fd.pos] ? 4 : 3;
+     return hit(g, contact, path, D, off, S, got, inAir && !ground, airMargin);
+   }
+ 
+@@ -1457,6 +1512,6 @@
+     runTime: runTime,
+     boxTime: boxTime,
+     mishitOf: mishitOf,
+-    throwTime: throwTime
++    throwTime: throwTime, defense: defense, offense: offense, firstToBall: firstToBall, reachT: reachT, wayT: wayT, runDist: runDist, cover: cover, bestCatch: bestCatch, unsure: unsure, arrive: arrive, spread: spread
+   };
+ })(typeof globalThis !== 'undefined' ? globalThis : this);
+diff -ruN a/js/core/tune.js b/js/core/tune.js
+--- a/js/core/tune.js	2026-12-28 18:50:20.000000000 +0000
++++ b/js/core/tune.js	2026-12-28 21:05:52.370202768 +0000
+@@ -1091,6 +1091,7 @@
+     // back counts one]. It says whether he has the ball, not when: those he has he has as soon as his own legs take him there.
+     quick: null,
+     after: null,
++    way: null,
+     catchSd: 0.09,     // seconds: how sharply a catch's chance falls off with the margin
+     catchAt: 0.045,    // seconds of margin for an even chance at a running or diving catch (Session 21: was 0.05)
+     diveLoss: 0.6,     // seconds a diving stop adds before the throw

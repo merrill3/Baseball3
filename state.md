@@ -30015,6 +30015,7 @@ Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all chec
 - **Then, the same session: 7b2q, the infield's choice on a grounder with a force** (brief `07b2q-infield-choice.md`, report 623). 620's table by men on base sets its size: whenever a man is on second, double plays 15 to 18 of 100 chances against MLB's 27 to 32.
 - **Told and got (mine):** none told for 620. *I should have written what I expected of `tight` when I kept it.*
 
+
 ## 621. Step 7b2f6k: what MLB's infielders' starts do about their rule (paper). **`BALL.spot.inf` as one number: 4.5 ft (4 to 5), not 7.5.** MLB's men stand 4 to 7 ft off their rule across and mostly 2 to 6 deep; third stands 9 to 14 deep. 🚩 **The starts' part of the 198 is larger than 615 said, not smaller: 10 to 13 of 1,000 (was 6 to 8). So today's legs are to be held against 177, not 182: about 17 too long.** 615's "MLB starts" already held MLB's left-over scatter, but I had left first base at our 7.5 (Dec 28, 2026; a cloud session on `claude/r24-07b2f6`; paper, nothing in `js/`)
 
 Measured unless marked *guess* or *sum*. Told numbers pushed first (`plan.md`). Left over = a man's start less the rule's place for that play (batter's side and pull, pitcher's hand, two strikes, outs and bases). SDs in feet, Savant's squares taken out.
@@ -30060,7 +30061,8 @@ Measured unless marked *guess* or *sum*. Told numbers pushed first (`plan.md`). 
 
 ### 5. The answer
 - **One number: 4.5 ft each way** (4.2 to 4.8 by where our rule lets through what MLB's starts do: 4.5 and 4.2 on MLB's balls, 4.8 on `g8`'s; I'd say 4 to 5 with the rest unknown).
-- **Across and deep differ, and positions do.** By man, deep; across (*both sides together, `even621.py`*): third 10; 5. Short 4; 5.5. Second 3.5; 6. First 6.5; 3.5. The pitcher isn't in the files. `BALL.spot` already takes such pairs by man in the outfield.
+
+- **Across and deep differ, and positions do.** By man, deep; across (*both sides together, `even621.py`*): third 10; 5. Short 4; 5.5. Second 3.5; 6. First 6.5; 3.5. The pitcher isn't in the files. `BALL.spot.inf` already takes such pairs by man (`{'3B': [deep, across], ..}`; name the pitcher too), so no new code is needed.
 - **What one number loses:** third's depth. It matters there for slow balls and bunts, which I didn't toss apart.
 
 ### 6. What changes in the ruling
@@ -30098,6 +30100,12 @@ Nothing in `js/`: `git diff` against the work branch shows none, so the game's t
   1. **The infield session is at 335,000 of 400,000:** it writes a hand-off note (`tools/lib/audit/r24-07b2f6/HANDOFF.md`: how the bench and the two rulers are rebuilt and run, which tools matter, the traps) and stops there.
   2. **A fresh session then writes the pair's paper, step 7b2f7:** one candidate for the legs with the scatter by man, judged by 598's two rulers with 598a's gates (1.1 of 100; 4 cells) on MLB's own plays, **with MLB's directions both as written and put right: it must pass both ways** (615's weak place made a gate). A sheet only if every gate is reached at once.
   3. **The build is a new try at the infield's reach in `js/`: the owner's OK first,** asked when the sheet exists.
+
+
+### 621b. The infield session's hand-off (Dec 28, 2026)
+- `tools/lib/audit/r24-07b2f6/HANDOFF.md` is merged, with what lived only in that container (`pair.patch`, the scratch engine; `ctx.py`; `seas.sh`). *The rebuild from an empty disk wasn't run end to end by its author.*
+- **Two flags from it, both taken:** `BALL.spot.inf` already takes `[deep, across]` by man, so the scatter needs no new code (621 corrected in place: one line); **598's and 605's worlds were made with first base at 7.5, so P0's and Q0's readings are remade before any new point** (part of their misses may be first base).
+- **The infield session stops here** (335,000 of 400,000). The pair's paper, step 7b2f7 (brief `07b2f7-legs-and-scatter.md`, report 624), goes to a fresh session on `claude/r24-07b2f7`.
 
 ## 617. Step 7b2h7: the flight's level, the fences and the hands, one group (paper). **🚩 Not every gate is reached, so I stop at one candidate, as the brief says; I advise against building it. Lift and drag can bring feet and seconds nearly inside by launch, but only by cutting the hardest flies, which were about right: homers fall .75 of 100 fair balls, and our fences would have to stand about 6 ft nearer than MLB's. The extra carry is on the softer balls, and the flight has no number for that.** (Dec 28, 2026; a cloud session on `claude/r24-07b2h3`; paper, nothing changed in `js/`; told first in `r24-07b2h7/plan.md`)
 
@@ -30217,3 +30225,18 @@ Nothing in `js/`: `git diff` against the work branch shows none, so the game's t
 **How to read it again** (`tools/lib/audit/r24-07b2h7/`, Python as in 602, 606's and 612's tables first): `level.py`, `level2.py`, `shape.py`, `fences.py`, `hands7.py`; seasons: `copy75.sh COPY`, `fence.sh COPY`, then `play50.sh` with `arms/` (`c1` with `FENCE="$(cat arms/c1.fence)"`), `seasons7.py`; the size: `power.py` and `fences-size.py` in a scratch copy (their heads say how). Outputs in `out/`.
 
 **Branch:** `claude/r24-07b2h3`. **Next session's prompt:** *Read `state.md` 617 and rule: (1) is the drag's power by speed a lever to build, off by default, before the level is fitted again; (2) do the pulled flies' 5 ft go in the same step; (3) the fences and the hands wait for both.*
+
+### 617a. The architect's ruling on 617: accepted, and the session's advice is taken: **the candidate is not built. "Our flight is 3.5 ft long" was an average of two kinds of ball: soft flies 2.5 to 3.5 ft long, the hardest level. What the flight lacks is drag that grows faster as the ball slows; and the pulled flies' shape still stands in the way of every gate at once** (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`).** Told first; the ruler's controls hold on the candidate (ours against ours within .2 ft and .005 s; a known 1 % of drag and 5 % of lift read back). **The session stopped at one candidate that failed, played it only because the brief asked for its size, and advised against it.**
+- **My own 606a and 612a, corrected:** "about 3.5 ft long at every launch" and "the level is one thing to fit": **wrong.** By exit speed, launch 25 to 40 (2024 and 2026): +3.4 ft at 64 to 76 mph down to +.1 at 100 up. A level cuts the hard flies: homers at the same ball -.75 of 100 fair, and our fences would stand 5.7 ft nearer than MLB's. **And 602's "fences about 2 ft far through right field": less;** today they're within 1 ft of MLB's on average, only right field to the line 2 to 4 far.
+- **The architect's own check, on other data (`tools/lib/audit/r24arch/dragspeed617.py`, `out/dragspeed617.txt`): does MLB's pitch tracking show drag growing as the ball slows?** 2.1 million pitches, the drag's pull along the path over the speed squared, the game's air taken out. **Inside each kind of pitch, with spin and movement held, yes, every kind and every year: the coefficient goes as speed to the -.13 to -.20 (four-seamers), -.20 to -.26 (change-ups), -.31 to -.34 (curves), -.33 to -.40 (sinkers), -.36 to -.45 (sliders).** Our flight has -.125 (`(dragRef / speed)^(1/8)`); the session's size is about -.28: inside what pitches show.
+  - *What this check is not:* across kinds the slope turns the other way (+.11 to +.14), because kinds differ in how they spin (a slider's drag is 7 % under a four-seamer's); pitches run 70 to 100 mph while a soft fly slows to 55 or 60; four-seamers binned by speed alone are nearly flat. **So the direction is supported and the size isn't pinned by it.**
+- **The level's tries (R2):** 515 was the first; this candidate, failed on paper, is the second (Claude's default, 612a). **Door B is the only one that could open: another mechanism (the drag's own power), which must reach every gate at once in a sandbox first. It doesn't yet:** with the size, feet and seconds pass on 2024 and miss one cell each on 2026, but the five sides still miss 3 and 2 (the pull line -4.9 and -6.0 ft), homers .4 low.
+- 🚩 **What stands in the way has no known cause: high pulled flies fall 5 to 9 ft short of MLB's and high flies to center carry long,** in every year, after three measuring passes (602, 606, 617). **By the owner's rule it goes outside: it moves to the front of the queue behind question 15** (Claude's default: it now holds up the flight, the fences, the hands and the outfield's remaining steps; the collision's question holds up the jam and the misses' place and follows it).
+- **Ruled:**
+  1. **Nothing built; no lever yet.** The drag's power becomes a lever only with a sheet.
+  2. **The ball session is at 330,000 of 400,000:** a one-page hand-off note (`tools/lib/audit/r24-07b2h7/HANDOFF.md`) and it stops.
+  3. **The flight, the fences and the hands wait for the outside answer on the pulled flies.** Then one fresh session: the drag's power and the shape in one sandbox, every gate at once, or Door C.
+  4. **Not sized, and waiting with it:** `BALL.miss`, `legs.wall`, `miss.wall`, the 36 cells by time and distance; the outfield's steps after them.
+- **Played, as a check only:** the failed candidate with today's fences: homers -.227, runs -.33 a team-game. *That is what a level would have cost.*
+- **Told and got (mine):** none written for 617. *A lapse: I write them before the next report of this size.*
