@@ -1,0 +1,14 @@
+
+ g8 through 196.9 of 1,000 (under 9.5) | middle and lines, direction 10 50 90, R -17.5 16.1 38.0 L -16.0 18.1 39.1
+   control: first half weighted to the second's direction by speed 199.3, plain 196.9 and 197.0
+   to MLB's (2024, 2025) direction 194.9 | direction by speed 193.6 | speed alone 197.7 | launch alone 199.0 | direction, speed, launch 190.6
+   to MLB's (2026,) direction 194.8 | direction by speed 192.0 | speed alone 195.6 | launch alone 200.3 | direction, speed, launch 190.2
+
+ cA through 199.2 of 1,000 (under 9.5) | middle and lines, direction 10 50 90, R -16.6 17.2 38.3 L -15.3 19.1 39.5
+   control: first half weighted to the second's direction by speed 200.9, plain 196.9 and 201.5
+   to MLB's (2024, 2025) direction 198.5 | direction by speed 196.7 | speed alone 200.2 | launch alone 198.4 | direction, speed, launch 191.5
+   to MLB's (2026,) direction 198.2 | direction by speed 195.0 | speed alone 198.1 | launch alone 199.8 | direction, speed, launch 191.0
+
+hitters (low balls 85 up, seasons of 60 up, luck taken off): each one's mean direction, 10 25 50 75 90 and sd
+   R MLB 7.2 10.2 13.1 15.9 18.2 sd 4.20 (256) | g8a 6.8 8.8 11.5 14.2 16.6 sd 3.81 (566) | cA 7.4 9.7 12.5 15.1 17.6 sd 3.98 (573)
+   L MLB 8.4 11.4 14.1 17.0 19.4 sd 4.16 (204) | g8a 8.5 11.1 13.5 15.8 18.0 sd 3.79 (429) | cA 9.4 11.9 15.1 17.4 19.5 sd 3.90 (427)
