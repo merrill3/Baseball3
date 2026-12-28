@@ -25573,3 +25573,69 @@ In `tools/lib/audit/r24-07b2f5/plan.md`. Right: the mark, before the wall, left 
 - **What that adds to 570h:** home's time isn't in where the ball, the fielder or the runner were. **It is after the outfielder has the ball, or in the runner's last steps.** *That is where the likely parts sit (the catcher's tag, a runner who needn't stop); still not measured apart.* The build's number stands: **home +.42, third 0 on tag-ups.**
 - **Logged:** third on a single with two out reads +.13 to +.15 (2026 +.11 to +.20), where tag-ups with nobody on third read 0. *Small; read again in the build's part B, not tuned.*
 - **The gauge's use from here:** a check on places only, never on boldness, and never a number's source.
+
+## 572. Step 7b2g1i: m8 and its contrast. **By the rule set beforehand the angle wins, in both years: 3 pair gates past luck against 5, and 3 against 5.** No pair gate is past luck by people in either year. The high inside sinker stays, and goes with how wide the pitcher releases the ball (Dec 28, 2026; `claude/r24-07b2g1b`; paper only, nothing in `js/`)
+
+Tools: `tools/lib/audit/r24-07b2g1i/`. Both points and what I expected were pushed before either was scored. No third point.
+
+**The two points, all from MLB alone** (`out/point.txt`): the turn by side and by height apart for fastballs (.258, .195), cutters (.188, .191) and slow balls (.130, .156). **m8:** the angle with its own base, 4.41 in a foot. **m8b:** one number for every ball, 4.53. *Claude's defaults: cutters by themselves; and m8b takes that form's own MLB number, not the game's fitted 5.13, or it would have carried the fault m8 mends.*
+
+| fails (past luck) | m4, the bat before 564 | m6 | m7 | **m8** | m8b |
+|---|---|---|---|---|---|
+| 63 pair gates, 2024-25 | 7 (2) | 6 (3) | 7 (5) | **6 (3)** | 6 (5) |
+| 2026 | 9 (4) | 11 (6) | 14 (5) | **13 (3)** | 17 (5) |
+| the 63, past luck by people, 2024-25 and 2026 | 1, 0 | 0, 0 | 0, 1 | **0, 0** | 1, 1 |
+| old 72, 2024-25 and 2026 | 2, 10 | 3, 10 | 4, 11 | **3, 10** | 4, 9 |
+| outside, middle, inside, past luck by people | 6 0 12 | 1 0 10 | 1 0 9 | **0 1 8** | 4 0 13 |
+| 2026 | 7 2 7 | 2 2 3 | 3 2 5 | **0 2 5** | 3 1 9 |
+| low, mid height, high | 11 3 18 | 10 1 18 | 3 1 10 | **1 0 12** | 3 2 12 |
+| 2026 | 6 6 12 | 7 2 9 | 2 1 7 | **1 2 4** | 2 4 6 |
+| place by side less MLB, in a foot: mean, spread between cells | not read | +.73, .59 | +.89, .61 | **+.25, .63** | +.30, 1.60 |
+
+- **The rule: 3 is fewer than 5 in both years, so the angle is built.**
+- **How firm:** the gate count is thin, since several sit near the line (right v right curves miss by 1.4 and 1.7). What doesn't hang on a line agrees: the place by side differs from MLB's by .63 between cells against 1.60, and cuts by side past luck are 9 against 17 (2026 7 against 13). By height they are even.
+- **The side number is mended:** +.25 in a foot over MLB from m7's +.89.
+- **What the angle costs or gains elsewhere:** +.25 of a point of misses, +.11 of fouls; pull, middle and exit speed under .02. The turn by side takes .37 of a point of fair balls from pull and gives .22 to the middle. By height: pull +.18, middle -.15.
+- **I told 6 (3) for both, 2026 13 (5) and 12 (5), and that the angle wouldn't win: wrong on that**, right on m8's 6 (3).
+
+**Still shut past the draws' luck in m8**
+
+| | 2024-25 | 2026 |
+|---|---|---|
+| left v left sinker, 10th and middle | +3.9, +1.9 | passes, +1.5, +.8 |
+| right v left slider, 10th | +2.8 | passes, +1.3 |
+| right v left cutter, slider; right v right curve: middles | pass (0, -.9), curve -1.4 inside luck | -2.5, -1.7, -2.1 |
+
+- **No gate is past luck in both years,** by draws or by people. So 568a's condition for asking the owner about a named miss isn't met by any whole pair gate. Cut by height, the high left v left sinker's 10th is past luck by people in both (+5.6, 2026 +4.7, by that reading).
+
+**The left v left sinker in m8:** all +3.5 +1.7 +1.2 by people's cut (m8b the same); over 3 ft +6.0 +4.3 +2.7, 2026 +5.6 +2.7 +1.5; high and inside +6.8 +4.2 +2.3, 2026 +4.9 +2.5 +1.5 (before 564: +11.5, +9.8 at the 10th).
+
+🚩 **New, from writing the fact sheet** (`q10-facts.md`)
+- **It goes with the width of the release, for both hands of pitcher and in both years** (measured). Right-handers' high inside sinkers: +1.8 at the 10th under 1.8 ft, +5.7 over 2.6 ft (2026 +1.2, +5.6). Left-handers': +4.8 to +7.6 (+2.7 to +5.7). Why is a guess: a lower arm, seen later. Arm height isn't read.
+- **It isn't only left on left:** right-handed hitters show it against left-handers' (+5.0 at the 10th, 703 swings, about 2.5 errors: not certain).
+- **Where it sits:** at the 10th a third is where the ball is met, two thirds the bat pointing farther the other way at the same place, on balls met late.
+- **A second miss in the same box:** ours miss 18.5 of 100 such swings, MLB's 12.5; right v right 18.9 and 12.5. 2026 the same way.
+- 568 corrected on both points in the sheet.
+
+🚩 **For the architect to check in 568a:** it gives "the old form 4 and none; 2026 11" for the pair gates. In 568 those were m7's own numbers on the old 72 gates. The bat before 564 (m4) fails 7, 2 past luck, and 9 (4) on 2026.
+
+**What I would do (suggested):** give m8 to the bat's last try, with the high inside sinker named. The release width was found while writing question 10 and is on no point; it belongs to the question, not to another paper pass.
+
+**How to test:** `node tools/gametest.js 1000 7` prints `7aa3cff8`; `node tools/test.js`. The points: `bash tools/lib/audit/r24-07b2g1i/fit8.sh m8 b41` (needs MLB's files, 5 minutes).
+
+**Next:** the architect's ruling, and question 10 to the owner. **Branch:** `claude/r24-07b2g1b`. **Prompt for the next session:** "Read CLAUDE.md, then state.md section 572 and the architect's ruling after it, and do only the step the ruling names, on the branch it names."
+
+### 572a. The architect's ruling on 572: accepted as measured. By the rule set beforehand the angle form (m8) stands; the bat's paper is over. But m8 does not meet every gate on the bench, so by the charter's third-try rule the last try isn't started on my word: the owner is asked. The high inside sinker goes outside as question 10 (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`).** *Not replayed by me: the bench is the session's. Both points and its told numbers were pushed before either was scored (commit `457624d0`).*
+- **The measure** (our swing against MLB's on MLB's pitches; 2026 beside): the place by side now moves with the side as MLB's does, **+.25 in a foot over MLB (m7 +.89), and it differs from MLB's between cells by .63 with the angle against 1.60 without.** Cuts past luck by people, by side (outside, middle, inside): 0 1 8 with the angle, 4 0 13 without, the bat before 564 6 0 12 (2026: 0 2 5; 3 1 9; 7 2 7). By height (low, middle, high): 1 0 12; 3 2 12; before 564 11 3 18 (2026: 1 2 4; 2 4 6; 6 6 12). **So across a pair's whole spread the form mends about half of what was past luck, in both years.**
+- **The rule, applied:** pair gates past the draws' luck, m8 3 against m8b 5, and 3 against 5 on 2026: **the angle is the form.** *Thin, as the session says (several gates sit near their line); the place's spread between cells is what I lean on.*
+- 🚩 **What the pair gates say, plainly:** m8 fails 6 of 63 (3 past luck); **the bat before 564 failed 7 (2).** On 2026, 13 (3) against 9 (4). **By whole pairs the six papers bought nothing; by the cuts inside a pair they bought half.** *A correction to 568a, the session's catch: its "old form 4 and none; 2026 11" were m7's numbers on the old 72 gates, not the old bat's. The old bat is 7 (2) and 9 (4).*
+- **Still shut past the draws' luck:** 2024-25: left v left sinker (10th +3.9, middle +1.9), right v left slider (10th +2.8). 2026: right v left cutter and slider, right v right curve (middles -1.7 to -2.5). **None in both years, none past luck by people.** Cost: misses +.25 of a point, fouls +.11.
+- 🚩 **New (the session's, while writing the fact sheet): the high inside sinker's miss grows with how wide the pitcher releases the ball,** for both hands of pitcher and in both years (right-handers' 10th +1.8 under 1.8 ft, +5.7 over 2.6 ft; 2026 +1.2, +5.6; left-handers' +4.8 to +7.6). Two thirds of the 10th is the bat pointing farther the other way at the same place, on balls met late. **And ours miss 18.5 of 100 such swings where MLB's miss 12.5.** *That reads as the pitcher's doing, not the bat's form: the same ground as step 7d (Deception, a pitcher's own place). A guess until answered.* **Outside question 10** (`gemini/high-inside-sinker.md`): the session's sheet word for word, my opening and two questions with no number of mine.
+- **My told numbers (568a), scored:** m8 fails 4 to 6, 2 to 3 past luck: right (6, 3); 2026 9 to 12: a hair over (13). m8b 4 to 5 and 1 to 2: **wrong** (6, 5); 2026 10 to 11: **wrong** (17). **The angle doesn't win in both years (6 in 10): wrong, it wins.** Cuts by height 12 to 15: right (13). By side 6 to 9: right (9). The sinker's 10th +3.4 to +4.1: right (+3.9).
+- 🚩 **The third-try rule (charter 5.11 R2), read strictly:** the bat has failed twice (546a). Door B asks that the new mechanism "reach every gate at once in a sandbox first". **m8 doesn't: three pair gates are past luck in each year.** In 568a I wrote that I'd brief the last try unless a gate was shut past luck *by people in both years*; **that was my own softer reading, and it isn't the written rule.** Building with a gate knowingly shut sets a gate aside, which is the owner's to say. *So no bat build is briefed. Asked of the owner, with my pick: build m8 as the last try with the high inside sinker named and left to step 7d, every other gate standing, on seeds 449 to 452; the other way is door C (the bat stays as it is until 7d is measured).* Nothing waits on the answer today: the runner's build is first in any case.
+- **Faults that cancel:** the angle's gain by side against its cost in misses (+.25); inside balls out too much toward pull against outside ones too little inside one pair gate (568), now 8 against 0; a pair gate that passes on 2026 only because MLB met every ball farther out that year (568a).
+- **No more paper on the bat's door.** The release width belongs to question 10 and 7d.
+- **The owner, the same hour, on positions (their words in short):** playing second base can't make a hitter worse; better players go to shortstop, so the table in 567c is who gets put there, a kind of survivor's bias; a catcher is different (the strain is real), and the table may hide a shortstop's strain too. **Agreed, and it is how the game already works:** a lean is given when a player is made (who ends up at a spot), his ratings are his own, and moving him changes none of them. **Logged for the generator's pass in R2.5 (owner's direction):** no "worse second basemen" by a lean on Contact; if the spots are to differ more, let it come from who is sorted where (the best gloves to short, those who can't stay there to second); and test strain apart from sorting on players who changed spots (the same hitter before and after), minors included.
+- **Checks after the merge:** paper only; the session's checksum `7aa3cff8`, 387 tests; nothing in `js/` came with it; the tree searched for merge markers, none.
+- **Order now:** the build sheet (runner session) · 7b2f6b (infield session) · **7b2r5a, the runner's clock on caught flies, built by a fresh session when the sheet is in** · 7b2r5b · 7b2r6 · the bat's last try or door C, by the owner's word · question 10 with the owner.
