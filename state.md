@@ -30323,3 +30323,103 @@ Nothing in `js/`: `git diff` against the work branch shows none, so the game's t
 
 **Checks:** `gametest.js 1000`, every rule check passed: `hb10` `929c1c8b`; `hb15` `e53d1a7f`, seed 8 `6e11bc86`. `node tools/test.js` and the boot check weren't run: nothing in `js/` changed. Seeds 585 to 590 untouched.
 **How to read it again:** `tail.py`, `ctl.py`, `two.py`, `build97.py`, `gates.py`, `outs.py`, `gb.py`, `pool.py`; `out/`. **Branch:** `claude/r24-07b2r4`. **Next here:** 7b2q (623).
+
+## 623. Step 7b2q: the infield's choice on a grounder with a force (paper and a scratch copy). **MLB's infielders almost never throw to third. Only the third baseman goes there, when he can step on the bag himself. Everybody else goes for two at second. Ours throw to third whenever it's open: 45 of 100 with men on first and second, MLB 6. That one line is the fault 618b found. With it mended, double plays there go from 17.7 to 32.3 of 100 chances (MLB 32.3), and in all from 27.9 to 30.8 (31.7)** (Dec 28, 2026; the runner session, `claude/r24-07b2r4`; nothing in `js/`; `tools/lib/audit/r24-07b2q/`)
+
+**For the architect, first**
+1. **Three parts, each measured on the choice, not on double plays:** third only for the man who carries the ball there; the first baseman asks .45 s at second and the pitcher 1.00 (the other three .12, as now, which is MLB's); home with the bases full asks .60, or .05 from the 7th on within a run.
+2. 🚩 **The part at home, as I built it, has a fault of its own.** His spread (.6 s) lets him throw home with no out there: 5 of 100 plays with the bases full end with nobody out, and hits there go 26.6 to 31.7 (MLB 29.8). *The mend I'd put in a sheet: never home with less than .12 s to spare. Then home is 18.7 of 100 (MLB 22.3). **Reckoned from the plays, not played.***
+3. **I'd build this with 622's three words and judge them in one verdict.** 618c keeps `clock.hits` off until the choice is mended. No A or B gate is about grounders. *Then 614's told numbers need the choice in them. Your call.*
+4. **What it doesn't mend, for the double plays' own step:** the third baseman's double plays (two of 100 throws to second, first alone: 40, MLB 59), and the first baseman's with men on first and second (28.7 of 100 plays end in two, MLB 9.8).
+5. **Our infield never comes in.** Nothing in the game does it. It shows with men on first and third: MLB goes home on 12 of 100, ours under 1. That is also the runner's own break for home, which I didn't separate.
+
+**(1) The reader.** *MLB's play in words names who had it, who was out, and where, so the choice is written down, not guessed.* The seconds to spare are learned on our plays from what MLB's file has too (who, where, speed off the bat, launch, side, the men's speeds), blur .23 to .35 s. MLB's places are Savant's own points (15 ft cells) where a play could be matched, ours written the same way. Plays with an error are out of the sizes.
+
+| Control | pitcher | first base | other three | home |
+|---|---|---|---|---|
+| our own rule, .12 | .15 | -.00 | .10 | .15 |
+| put in: 1.00, .45, .12, .50 | 1.00 | .45 | .15 | .45 |
+| their spreads: .4, .3, .2, .6 | .4 | .3 | .15 | .5 |
+
+**(2, 3) The first out, of 100 plays an infielder, the pitcher or the catcher had, under two out** (MLB 2024 to 2026, 19,979 plays; each year alone is within 5 of this but for first and third at second, 61 to 67; ours seeds 591 to 594)
+
+| Men on | | home | third | second | first | none | two outs |
+|---|---|---|---|---|---|---|---|
+| first | MLB | | | 75 | 22 | 4 | 46 |
+| | `h8`; `hb15` | | | 86; 90 | 13; 10 | 1; 0 | 48; 48 |
+| **first and second** | **MLB** | | **6** | **69** | 21 | 5 | **44** |
+| | `h8`; `hb15` | | **38; 44** | **51; 48** | 10; 7 | 1; 1 | **31; 27** |
+| first and third | MLB | 12 | | 63 | 18 | 7 | 37 |
+| | `h8`; `hb15` | 0; 0 | | 86; 90 | 14; 9 | 1; 0 | 48; 48 |
+| **full** | **MLB** | **22** | **4** | **53** | 16 | 6 | **40** |
+| | `h8`; `hb15` | 30; 36 | 18; 18 | 41; 39 | 10; 6 | 1; 2 | 27; 22 |
+
+- **Who throws to third with men on first and second** (MLB; `hb15`): short 3; 59. Second base 0; 26. First base 0; 24. Pitcher 3; 89. **Third base 24; 42.** Short alone is nearly half the gap.
+- **"None" is nearly all errors in MLB's words** (91 of 100, first alone); ours has errors out.
+- **What isn't the choice:** the ball is as hard and as low, and the same men have it. The place is 5 to 9 ft nearer home in ours (621).
+
+**(4) The cause and MLB's rule**
+- **In the code** (`groundBall`): *the farthest base with more than .12 s to spare.* It never asks whether two are there.
+- **MLB's:** *for two at second; third only by stepping on it; the pitcher and the first baseman take first unless there's plenty of time; home when the run matters.*
+
+| | the game | MLB 24-25 | MLB 2026 |
+|---|---|---|---|
+| thrown to third by anyone else, over .4 s to spare | nearly always | 4 to 5 of 100 | |
+| third baseman within 15 ft of the bag; 15 to 25 | can step on it: 90; 52 | 73; 41 (all years) | |
+| asks at second: other three | .12 | .05, spread .30 | .10, .15 |
+| first baseman | .12 | .45, .30 | .45, .30 |
+| pitcher | .12 | 1.00, .40 | .90, .40 |
+| asks at home, full: late and close; else | .12 | .05; .60, spread .6 (all years) | |
+
+- **It follows the seconds at second,** and a little the relay's too. Late and close he goes home far more often (46 of 100, else 17 to 19).
+- *The spreads hold my reader's blur on MLB, so they are at most that. Why the pitcher and first baseman ask more is a guess: they have to turn.*
+- **On a full count MLB takes first twice as often (29 of 100, else 13 to 15):** the runner has likely left with the pitch. Not in the candidate.
+
+**(5) The candidate, `hbq` = `hb15` with the choice** (`build99.py`; told `9a67b85f`, hashes `8625b766`). Seeds 603 to 606, `hb15` on the same.
+
+| Of 100 chances | MLB | `hb15` | `hbq` | less `hb15` (error) |
+|---|---|---|---|---|
+| **double plays** | 31.7 | 27.9 | **30.8** | +2.9 (.1) |
+| first alone | 32.6 | 32.0 | 30.8 | -1.2 (.5) |
+| **first and second** | **32.3** | 17.7 | **32.3** | +14.6 (1.0) |
+| first and third | 26.6 | 31.3 | 31.0 | -.3 (.7) |
+| **full** | 27.2 | 15.1 | **25.6** | +10.5 (1.0) |
+| **a runner only** | 23.7 | 33.1 | **27.6** | -5.5 (.5) |
+| first and second; full | 24.9; 30.1 | 45.2; 49.5 | 28.1; 33.2 | |
+| the batter only | 15.5 | 8.8 | 11.5 | +2.6 (.2) |
+| 🚩 hits, full | 29.8 | 26.6 | 31.7 | +5.1 (.6) |
+
+- **A team-game:** double plays +.056 (.006), runs -.018 (.040), errors +.003 (.004), singles +.018 (.030). Infield hits of 1,000: 68.5 (68.0; MLB 69.0).
+- **Double plays by speed off the bat:** nearer MLB from 70 mph up; under 70 it goes 17.6 to 15.3 (17.8), because the pitcher and first baseman now take first.
+- **Gates:** all pass. Two of 23 A and B rows move by more than two errors of the pair: A4 +1.8 (.3) and A5 right +2.1 (1.0). *Both are fly balls the change can't touch, and about one is expected by luck.* **Four seasons are thin:** B1 right read 50.6 (gate 50.7), A5 center 51.1 (51.9), B2 on the ground 35.8 (37.5).
+
+**Told and got**
+
+| Told | Got |
+|---|---|
+| MLB, first and second: second 70 to 80, third 8 to 14, first 12 to 18 | **69, 6, 21** |
+| ours to third 45 to 60; first alone at second 82 to 88 | **44; 90** (`hb15`) |
+| full: MLB home 25 to 35, ours 60 to 75 | **22; 36** |
+| MLB follows the time for two | **no: the time at second** |
+| the pivot isn't the fault, first alone | **partly wrong:** two of 100 throws 53, MLB 62 |
+| candidate, first and second: 6 to 9, 76 to 81, 11 to 15 | 8, 80, 12 |
+| full: home 25 to 30, third 4 to 7, second 54 to 60, first 7 to 11 | **21** (26 with nobody out), 5, **61**, 8 |
+| double plays: all 31 to 34; first and second 33 to 37 | **30.8; 32.3** |
+| full 24 to 30; first alone 30 to 33 | 25.6; 30.8 |
+| runner only 24 to 29; batter only 9.5 to 12 | 27.6; 11.5 |
+| double plays +.04 to +.07; runs -.06 to +.01; errors within .01 | +.056; -.018; +.003 |
+| no gate moves by two errors | **two do** |
+
+**What could cancel:** first alone (near) hides the men on second (far); fast runners (618's pair) now cost him less there; the pitcher's and first baseman's double plays fall while short's and second's rise.
+
+**(6) What a sheet would hold** (not written, as asked)
+- `BALL.two.pick`: `home` .60, `late` .55, `homeSd` .60, `at` pitcher 1.00 (.40), first baseman .45 (.30); third only where he carries it; **and home never under .12 s.** Forced runners under two out only. Absent: the game as it is, no draw.
+- **Its gates, on fresh seeds:** the first out by men on base (four states) within 6 of 100 of MLB at third and home; double plays of 100 chances on first and second, and full, within 5; first alone within 3; infield hits within 3 of 1,000; errors a team-game within .01; every A and B gate as it stands. *Suggested, not decided.*
+
+**Decisions** (Claude's default)
+- Double plays were never used to choose a size.
+- The seconds come from a reader learned on our plays instead of throwing MLB's balls into the game.
+- The runner's break from third, the infield coming in and the full count stay out: they aren't the infielder's choice.
+
+**Checks:** `gametest.js 1000 7`, every rule check passed: lever off `7aa3cff8`, `hb15` `e53d1a7f`, `hbq` `36bb4cac`. Seeds 591 to 594 were replayed only to record them (591 checked the same, file for file). 585 to 590 untouched. `node tools/test.js` and the boot check weren't run: nothing in `js/` changed.
+**How to read it again:** `mlbq.py`, `low623.py`, `beside.py`, `hand1.py`, `left.py`, `fit.py`, `ctl.py`, `tell.py`, `gb.py`, `gates.py`, `pairs.py`, `runs.py`, `nohome.py`; `out/`. **Branch:** `claude/r24-07b2r4`. **Next here:** nothing until the architect rules on 622 and 623.
