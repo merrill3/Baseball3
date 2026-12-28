@@ -30329,7 +30329,7 @@ Nothing in `js/`: `git diff` against the work branch shows none, so the game's t
 **For the architect, first**
 1. **Three parts, each measured on the choice, not on double plays:** third only for the man who carries the ball there; the first baseman asks .45 s at second and the pitcher 1.00 (the other three .12, as now, which is MLB's); home with the bases full asks .60, or .05 from the 7th on within a run.
 2. 🚩 **The part at home, as I built it, has a fault of its own.** His spread (.6 s) lets him throw home with no out there: 5 of 100 plays with the bases full end with nobody out, and hits there go 26.6 to 31.7 (MLB 29.8). *The mend I'd put in a sheet: never home with less than .12 s to spare. Then home is 18.7 of 100 (MLB 22.3). **Reckoned from the plays, not played.***
-3. **I'd build this with 622's three words and judge them in one verdict.** 618c keeps `clock.hits` off until the choice is mended. No A or B gate is about grounders. *Then 614's told numbers need the choice in them. Your call.*
+3. **When: before the one verdict on 585 to 590** (622a: it waits for 7b2r6's opening). 618c keeps `clock.hits` off until the choice is mended, and no A or B gate is about grounders. The three words of 622 are being built already, so this would be a build of its own. *Your call.*
 4. **What it doesn't mend, for the double plays' own step:** the third baseman's double plays (two of 100 throws to second, first alone: 40, MLB 59), and the first baseman's with men on first and second (28.7 of 100 plays end in two, MLB 9.8).
 5. **Our infield never comes in.** Nothing in the game does it. It shows with men on first and third: MLB goes home on 12 of 100, ours under 1. That is also the runner's own break for home, which I didn't separate.
 
