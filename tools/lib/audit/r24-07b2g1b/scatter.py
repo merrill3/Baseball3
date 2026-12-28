@@ -1,0 +1,8 @@
+# 7b2g1b: the bat's direction with the place held, inside a hitter: its own scatter by gap, and left- against right-handers; the same for the place itself.   python3 -W ignore scatter.py [2026]
+from lib import *
+Y=(2026,) if '2026' in sys.argv else (2024,2025); d=mlb(Y); d=d[(d.c>0)&d[['ins','z','ad','aa','v','pfx_z','pfx_x']].notna().all(axis=1)&(d.ad.abs()<60)].copy(); d['id']=d.batter*2+d.R; d=d[d.groupby('id').v.transform('size')>=100]; d['zz']=d.z-2.4; print('##',Y)
+for p in (0,.85): 
+    d['f']=(d.front-28.8)*(d.v/88)**p; X=['f','ins','zz']; Q=d[['ad']+X]-d.groupby('id')[['ad']+X].transform('mean'); b=np.linalg.lstsq(Q[X].values,Q.ad.values,rcond=None)[0]; r=Q.ad-Q[X].values@b; s=[np.polyfit(Q.f[(d.g==j).values],Q.ad[(d.g==j).values],1)[0] for j in range(9)]
+    print('  speed to the power %.2f: slope %.3f; left-over scatter (half of the 16th to 84th) by gap %s; its middle by gap %s; slope by gap %s'%(p,b[0],T([np.subtract(*np.quantile(r[d.g==j],[.84,.16]))/2 for j in range(9)],'%5.2f'),T([r[d.g==j].median() for j in range(9)],'%+5.2f'),T(s,'%5.2f')))
+y=d.front.values.astype(float); B=steps(d.gap.values,GB)+[d.ins.values,d.zz.values,d.ins.values*(d.gap>4),d.zz.values*(d.gap>4),d.pfx_z.values*12,np.where(d.R,-1,1)*d.pfx_x.values*12]; r=fit(y,B)[1]; b0,r2=fit(d.ad.values.astype(float),B)
+for l,q in (('near',d.g<=2),('4 up',d.g>=3)): print('  %-5s place, left-over: right-handers against right, left; left-handers against left, right: %s | direction %s'%(l,*[T([np.median(e[(q&(d.R==R)&(d.same==S)).values]) for R,S in ((True,True),(True,False),(False,True),(False,False))],'%+5.2f') for e in (r,r2)]))

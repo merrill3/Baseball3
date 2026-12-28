@@ -1,0 +1,62 @@
+## swings (2026,) 160000
+MLB by the chain: strikeouts 22.6, walks 9.0
+
+== base: misses less MLB by kind  +1.4  +1.3  +0.8  +0.2  +5.2  -1.0 all +1.0 | fouls 51.3 (MLB 51.7): glanced 37.6, past a line 13.6 | place less MLB, middle by gap: touched  -0.4  -0.5  -0.8  -2.4  -2.8  -2.8  -3.8  -5.0  -6.0; missed  -0.8  +0.3  +0.3  -3.3  -4.8  -4.5  -3.2  -1.6  -0.5
+     touched, 10:  -1.2  +0.2  +1.4  +0.9  +0.6  +1.2  +0.6  +0.1  -0.2
+     touched, 25:  -0.5  +0.1  +0.2  -1.0  -1.3  -0.9  -1.7  -2.7  -3.7
+     touched, 50:  -0.4  -0.5  -0.8  -2.4  -2.8  -2.8  -3.8  -5.0  -6.0
+     touched, 75:  -0.7  -0.6  -1.3  -3.4  -4.1  -4.5  -5.5  -6.7  -8.6
+     touched, 90:  -0.4  -0.6  -1.6  -4.0  -5.1  -5.5  -6.2  -7.5  -9.8
+     missed,  10:  -1.2  +1.3  +2.7  +1.8  +2.2  +3.1  +4.1  +1.3  -4.0
+     missed,  25:  -0.8  +1.0  +1.3  -1.6  -2.6  -2.0  -1.2  -2.2  -5.6
+     missed,  50:  -0.8  +0.3  +0.3  -3.3  -4.8  -4.5  -3.2  -1.6  -0.5
+     missed,  75:  -1.8  +0.7  +0.2  -3.7  -5.1  -5.1  -3.4  -1.3  +4.5
+     missed,  90:  -1.6  +4.5  -0.1  -2.9  -5.1  -4.6  -2.9  +0.7  +5.7
+  strikeouts 23.1 (less MLB +0.4), walks 9.1 (+0.1)
+  misses less MLB by type, FF SI FC SL ST CU CH FS:  +1.4  +1.3  +0.8  +0.2  +0.4  +5.2  -0.8  -1.4
+  misses less MLB, 0 1 2 strikes:  +1.4  +0.6  +1.0 | with two strikes by kind  +2.5  +0.1  -1.4  +0.8  +5.1  -2.1
+  place, touched, less MLB, by kind   10  -0.3  +0.7  +1.9  +1.2  +2.4  -0.4 | 50  -0.7  -0.1  -0.3  -2.7  -2.5  -4.3 | 90  -1.0  -0.1  -1.4  -5.4  -6.2  -6.9
+  direction, touched, right less MLB   10  -4.1  -1.2  +2.4  +1.5  +5.0  -1.9 | 50  -2.2  -0.0  +1.1  -0.9  +0.4  -4.7 | 90  -0.3  +2.3  +2.0  -1.8  -1.5  -5.3
+  direction, touched, left  less MLB   10  -5.1  -2.1  +3.7  +3.0  +8.0  -1.3 | 50  -2.1  +0.4  +2.0  +0.2  +3.2  -2.3 | 90  +0.9  +4.3  +3.7  -0.5  +1.8  -2.2
+  climb, fair, less MLB               10  -0.2  +1.5  +1.0  -0.4  +1.4  -2.1 | 50  -1.7  +0.1  -0.9  -2.1  -0.6  -3.6 | 90  -1.7  -0.1  -0.7  -2.3  -2.0  -4.0
+  by gap: direction, touched less MLB  -3.2  -1.2  -0.2  -0.9  -1.1  -0.1  -0.7  -1.6  -3.1 | climb, fair less MLB  -0.4  -1.0  -1.1  -2.5  -2.4  -2.0  -2.1  -3.0  -3.0
+  slow pitches by speed 60 76 79 82 85 88-91: direction less MLB  -7.1  -4.0  -2.4  -1.0  -0.3  -0.6 | climb  -4.3  -4.0  -2.9  -2.2  -2.2  -1.9 | place  -8.2  -6.2  -4.6  -3.4  -2.4  -2.4
+  slow pitches low to high: direction less MLB  -2.7  -2.2  -0.9  +0.6  +2.8  +5.1 | climb  -4.0  -2.5  -2.4  -1.8  -1.8  -1.5 | place  -4.9  -4.3  -3.3  -1.8  -0.1  +1.3
+  misses less MLB, kind by gap step: four-s  +0.0  +1.3  +5.1     .     .     .     .     .     . | sinker  +1.1  +1.3  +1.3     .     .     .     .     .     . | cutter     .  +3.1  +1.5  +0.4  -1.9     .     .     .     . | slider     .     .  -5.4  -3.7  -0.9  +1.3  +3.9  +2.3     . | curve     .     .     .     .  +1.6  +5.3  +6.0  +5.8  +2.8 | change     .     .  -0.2  -1.0  -0.4  -2.3  -0.4  -1.0     .
+  hard balls (95 up, 0 to 40): fouls 31.5 of 100, past a line 10.4 (MLB 13.3, all past) | exit speed, fair: 10 25 50 75 90   68.4   79.9   91.7   99.9  105.0 (MLB   68.9   80.1   91.2   99.2  104.2) | launch, fair  -22.5   -4.8   13.7   32.8   50.5 (MLB  -21.0   -4.0   14.0   32.0   51.0)
+  in the wrong place, of 100 fair: exit speed 2.6 (near 4.0, slow 3.7, slower 4.1), launch 3.2 | exit speed 25th by gap   79.4   82.1   82.6   80.2   78.0   78.1   75.3   75.5   74.8 (MLB   81.2   82.9   81.2   77.8   77.6   77.7   77.6   76.0   74.8)
+  four-seamers' misses by speed 88 91 93 95 97 up less MLB  +0.0  +1.6  +1.4  +1.7  +1.3 | slow pitches' misses by his fastballs' speed  -5.8  -1.7  +1.0  +2.4  +2.5
+  our hitters, true spread: misses on fastballs 5.8, on slow pitches 8.8 points; place 0.83 in
+  climb by launch 10 14 18 22 26 30 35: span   17.6   16.7   16.8   16.9   17.1   17.1   17.3 (MLB   21.0   20.4   19.9   19.0   18.4   18.0   18.2) | middle less MLB  -1.2  -1.1  -1.2  -0.6  -0.6  -1.3  -1.2
+  tie of climb to direction, right slope 0.38 (MLB 0.41), scatter 5.7 (6.7)  tie of climb to direction, left  slope 0.37 (MLB 0.46), scatter 5.7 (6.7)
+  landing by direction, of 100 in the wrong place (15 degree steps): low balls (under 10) right 9.0, left 8.4; above 10 2.6 | hard flies (95 up, over 25) past 30 the other way 10.8 (MLB 7.4) | climb from the opposite line to the pull line 8.3 (MLB 10.6)
+
+== f1: misses less MLB by kind  -0.3  +0.6  +0.6  -2.1  -0.5  +0.3 all -0.4 | fouls 51.4 (MLB 51.7): glanced 37.2, past a line 14.2 | place less MLB, middle by gap: touched  -0.3  -0.4  -0.8  -0.9  -0.6  -0.6  -1.1  -1.2  -2.7; missed  -0.6  -0.4  -2.1  -1.7  -2.0  -2.5  -0.8  +0.3  -0.7
+     touched, 10:  -1.1  -0.6  -0.2  +0.1  +0.2  +0.7  +0.1  +0.2  -1.2
+     touched, 25:  -0.8  -0.5  -0.7  -0.6  -0.4  -0.0  -0.4  -0.8  -2.6
+     touched, 50:  -0.3  -0.4  -0.8  -0.9  -0.6  -0.6  -1.1  -1.2  -2.7
+     touched, 75:  -0.0  -0.1  -0.7  -0.7  -0.7  -1.2  -1.2  -1.2  -2.6
+     touched, 90:  +0.5  +0.5  -0.5  -0.3  -0.9  -1.1  -0.9  -0.3  -2.2
+     missed,  10:  +1.5  +1.3  +0.8  +1.5  +0.5  +0.5  +2.1  +0.8  -2.1
+     missed,  25:  +0.6  +0.4  -0.5  -1.6  -2.9  -2.9  -0.2  -0.3  -1.7
+     missed,  50:  -0.6  -0.4  -2.1  -1.7  -2.0  -2.5  -0.8  +0.3  -0.7
+     missed,  75:  -1.5  -0.9  -1.2  +0.9  -0.4  -1.5  -0.5  +0.4  -0.2
+     missed,  90:  -2.9  -0.1  +2.6  +2.4  +0.3  -0.7  -0.5  +1.4  -0.6
+  strikeouts 22.0 (less MLB -0.6), walks 9.1 (+0.1)
+  misses less MLB by type, FF SI FC SL ST CU CH FS:  -0.3  +0.6  +0.6  -2.8  -1.1  -0.5  +0.1  +1.1
+  misses less MLB, 0 1 2 strikes:  +0.2  -0.5  -0.8 | with two strikes by kind  +0.8  -0.1  -1.7  -2.3  -0.5  -1.9
+  place, touched, less MLB, by kind   10  -0.2  -1.3  -0.4  +0.4  +0.4  -0.1 | 50  -0.0  -1.1  -0.7  -0.6  -1.1  -1.1 | 90  +0.8  -0.5  -0.5  -0.7  -1.6  -1.0
+  direction, touched, right less MLB   10  -2.3  -2.3  -0.4  +0.9  +1.3  -1.1 | 50  -1.0  -1.4  -1.4  -0.5  -0.8  -1.9 | 90  +0.3  -0.7  -1.5  -0.3  -1.5  -1.4
+  direction, touched, left  less MLB   10  -1.9  -3.2  +0.4  +0.8  +2.9  -1.1 | 50  -0.3  -1.4  -0.7  -0.5  -0.2  -0.2 | 90  +1.8  +0.8  -0.1  -0.8  -0.5  +1.3
+  climb, fair, less MLB               10  +1.0  +0.7  +0.8  +1.0  +1.7  +0.0 | 50  -0.5  -0.5  -0.4  +0.1  +0.6  -0.7 | 90  -0.1  -0.3  -0.0  +0.3  +0.7  -0.5
+  by gap: direction, touched less MLB  -2.0  -0.8  -1.3  -0.8  -0.3  -0.4  -0.8  -1.3  -4.2 | climb, fair less MLB  -0.1  -0.5  -0.8  -0.7  -0.1  +0.2  +0.9  +0.4  -0.3
+  slow pitches by speed 60 76 79 82 85 88-91: direction less MLB  -4.2  -1.4  -1.1  -0.6  -0.2  -0.4 | climb  -0.9  +0.4  +0.5  +0.4  -0.2  -0.2 | place  -2.9  -1.6  -1.2  -0.8  -0.6  -0.9
+  slow pitches low to high: direction less MLB  +1.8  -0.0  -0.8  -1.5  -0.9  +0.4 | climb  -0.3  +0.2  +0.0  -0.2  -0.3  -0.8 | place  +0.4  -0.7  -1.2  -1.4  -0.8  -0.3
+  misses less MLB, kind by gap step: four-s  -1.8  -0.6  +5.4     .     .     .     .     .     . | sinker  +2.1  +0.4  +1.0     .     .     .     .     .     . | cutter     .  -1.5  -0.6  +1.9  +1.8     .     .     .     . | slider     .     .  -7.4  -4.5  -2.7  -3.0  +0.2  +6.3     . | curve     .     .     .     .  +1.5  -2.4  -2.2  +1.8  +0.8 | change     .     .  -1.1  -1.7  +0.3  -0.4  +5.0 +13.3     .
+  hard balls (95 up, 0 to 40): fouls 31.9 of 100, past a line 12.7 (MLB 13.3, all past) | exit speed, fair: 10 25 50 75 90   68.9   80.7   92.2  100.2  105.3 (MLB   68.9   80.1   91.2   99.2  104.2) | launch, fair  -22.7   -4.5   14.7   33.8   51.8 (MLB  -21.0   -4.0   14.0   32.0   51.0)
+  in the wrong place, of 100 fair: exit speed 3.6 (near 3.6, slow 4.3, slower 6.0), launch 3.4 | exit speed 25th by gap   81.5   83.1   82.9   79.9   78.3   77.5   76.8   73.9   74.2 (MLB   81.2   82.9   81.2   77.8   77.6   77.7   77.6   76.0   74.8)
+  four-seamers' misses by speed 88 91 93 95 97 up less MLB  -0.5  +0.9  +0.1  -0.1  -2.0 | slow pitches' misses by his fastballs' speed  -0.3  +0.3  -0.9  -1.3  -3.6
+  our hitters, true spread: misses on fastballs 6.0, on slow pitches 6.5 points; place 0.82 in
+  climb by launch 10 14 18 22 26 30 35: span   19.0   17.9   17.9   17.7   18.4   18.0   18.6 (MLB   21.0   20.4   19.9   19.0   18.4   18.0   18.2) | middle less MLB  -0.3  +0.0  +0.1  +0.3  +0.6  +0.0  +0.0
+  tie of climb to direction, right slope 0.42 (MLB 0.41), scatter 6.0 (6.7)  tie of climb to direction, left  slope 0.40 (MLB 0.46), scatter 5.9 (6.7)
+  landing by direction, of 100 in the wrong place (15 degree steps): low balls (under 10) right 8.9, left 8.9; above 10 2.2 | hard flies (95 up, over 25) past 30 the other way 11.3 (MLB 7.4) | climb from the opposite line to the pull line 9.0 (MLB 10.6)
