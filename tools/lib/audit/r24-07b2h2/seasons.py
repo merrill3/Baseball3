@@ -1,0 +1,14 @@
+# 7b2h2 (557): the told rows on played seasons, a team-game, each arm less the first seed by seed. Montreal's games out. Runs: every pitch (each side's last score), as nomtl50.py. Infield hits: low balls (under 10 degrees) an infielder, pitcher or catcher had that were hits.   python3 -W ignore seasons.py "SEEDS" ARM ..
+import sys,glob; SE=sys.argv[1].split(); AR=sys.argv[2:]; sys.argv=['x']; import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/../r24-07b2f-reach'); from lib43 import *; from multiprocessing import Pool
+C='game_pk at_bat_number pitch_number inning_topbot home_team events foul bunt inplay post_bat_score launch_angle launch_speed'.split(); ROWS=['runs','singles','doubles','triples','homers','double plays','strikeouts','walks','low balls hit','hits on low balls','hits of 100 low balls','infield hits','infield hits of 1,000 low balls','pitcher of 1,000 low balls','through of 1,000 low balls','strikeouts of 100','walks of 100','fouls of 100 touched','exit speed']
+def one(j):
+    a,s=j; P=glob.glob('/root/b3-audit/ruled/pitches-%s-*'%s) if a=='MLB' else glob.glob('/root/w/r8/%s-%s/pitches-*'%(a,s)); d=pd.concat([pd.read_csv(p,sep='\t',usecols=lambda c:c in C,low_memory=False) for p in P])
+    d=d[d.home_team!='MTL'].sort_values(['game_pk','at_bat_number','pitch_number']); g=2*d.game_pk.nunique(); pa=d.groupby(['game_pk','at_bat_number']).tail(1); e=pa.events.fillna(''); e=e[(e!='')&~e.str.contains('caught_steal|pickoff|stolen|wild|other_out|truncated|intent')]; n=lambda *x:e.isin(x).sum()/g
+    q=d[(d.inplay==1)&(d.bunt!=1)]; f=((d.foul==1)&(d.bunt!=1)).sum(); lo=q[(q.launch_angle<10)&(q.events!='home_run')]; h=lo.events.isin(['single','double','triple']); K=e.str.startswith('strikeout'); W=e.eq('walk')
+    o=[np.nan if 'post_bat_score' not in d else d.groupby(['game_pk','inning_topbot']).post_bat_score.max().mean(),n('single'),n('double'),n('triple'),n('home_run'),n('grounded_into_double_play','double_play','sac_fly_double_play','triple_play'),K.sum()/g,W.sum()/g,len(lo)/g,h.sum()/g,100*h.mean()]
+    x=real((int(s),)) if a=='MLB' else season(a,(s,)); i=1000*((x.hit>0)&~x.thru).mean(); return a,s,o+[i*len(lo)/g/1000,i,1000*(x.pos==1).mean(),1000*x.thru.mean(),100*K.mean(),100*W.mean(),100*f/(f+len(q)),q.launch_speed.mean()]
+if __name__=='__main__':
+    with Pool(4) as P: R=P.map(one,[('MLB',y) for y in ('2024','2025','2026')]+[(a,s) for a in AR for s in SE],chunksize=1)
+    V={a:np.array([r[2] for r in R if r[0]==a]) for a in ['MLB']+AR}; b=V[AR[0]]
+    print('seeds',*SE); print('%-32s %8s'%('','MLB')+' '.join('%8s'%a for a in AR)+' | less %s (error, seed to seed)'%AR[0])
+    for i,r in enumerate(ROWS): print('%-32s %8.3f'%(r,V['MLB'][:,i].mean())+' '.join('%8.3f'%V[a][:,i].mean() for a in AR)+' | '+' | '.join('%+.3f (%.3f) by seed %s'%((V[a]-b)[:,i].mean(),(V[a]-b)[:,i].std(ddof=1)/len(SE)**.5,' '.join('%+.2f'%v for v in (V[a]-b)[:,i])) for a in AR[1:]))

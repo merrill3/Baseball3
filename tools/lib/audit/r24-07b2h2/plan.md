@@ -48,3 +48,17 @@ I know 553's rows for n8 and I tell from them: r1 differs from 553's base only i
 | Runs | +.03 (0 to +.07), read only |
 | Homers; strikeouts; walks | the same within luck |
 | The 15 step places of cutters, sweepers and splitters (r1, mean of four) | 13 to 15 pass: four leagues' luck is .1 to .25 a place; a splitter's place is the likeliest to miss |
+
+# Got, the try (104 to 107; `out/seasons-try.txt`), and told again for the judged seasons (written before they were played)
+One try; g2 isn't changed after it, so the second isn't used.
+| Row, a team-game | Told | Got on the try (error) | Told for 537 to 540 |
+|---|---|---|---|
+| Infield hits | -.25 | -.28 (.02) | -.28 |
+| Singles | 0 (-.05 to +.1) | -.12 (.04) | -.11 |
+| Doubles; triples | +.04; +.01 | +.09 (.02); **+.06 (.003)** | +.09; +.06 |
+| Double plays | +.06 | +.06 (.01) | +.06 |
+| Runs (read) | +.03 | +.11 (.05) | +.10 |
+| Homers; strikeouts; walks | the same | the same within luck | the same |
+| Through of 1,000 low balls (ours, too hard) | not told | +31 (194 to 225; MLB 194) | +31 |
+
+**I told the triples and doubles far too low.** I took 553's sum, which counts only balls launched under 14; balls hit 10 to 28 degrees up also roll longer now, and past an outfielder at 6, not 10.
