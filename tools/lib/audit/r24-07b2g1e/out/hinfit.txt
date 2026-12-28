@@ -1,0 +1,16 @@
+## (2024, 2025) angle across told by side, release side and break: r 0.999, slope 1.03, level -0.01
+   RvR        a foot inside near 3.77 slow 1.97 | a degree across x a foot: near -0.09 (0.03) slow -0.03 (0.03)
+   RvL        a foot inside near 4.90 slow 6.37 | a degree across x a foot: near -0.10 (0.05) slow +0.12 (0.03)
+   LvL        a foot inside near 3.88 slow 1.65 | a degree across x a foot: near +0.02 (0.07) slow -0.12 (0.07)
+   LvR        a foot inside near 5.69 slow 6.75 | a degree across x a foot: near -0.20 (0.04) slow +0.05 (0.03)
+   all        a foot inside near 4.51 slow 4.77 | a degree across x a foot: near +0.18 (0.02) slow +0.56 (0.01)
+   all, told  a foot inside near 4.50 slow 4.76 | a degree across x a foot: near +0.19 (0.02) slow +0.59 (0.01)
+   learned inside pairs only: near +0.50 (0.03) slow +0.56 (0.02); a foot inside then, by pair: RvR 4.65 3.35 | RvL 4.14 5.09 | LvL 4.55 3.31 | LvR 4.72 5.29
+## (2026,) angle across told by side, release side and break: r 0.999, slope 1.03, level -0.01
+   RvR        a foot inside near 3.72 slow 1.92 | a degree across x a foot: near -0.05 (0.05) slow -0.03 (0.04)
+   RvL        a foot inside near 4.82 slow 6.38 | a degree across x a foot: near -0.07 (0.07) slow +0.06 (0.05)
+   LvL        a foot inside near 3.69 slow 1.15 | a degree across x a foot: near +0.08 (0.09) slow -0.13 (0.08)
+   LvR        a foot inside near 5.56 slow 6.71 | a degree across x a foot: near -0.20 (0.05) slow +0.04 (0.04)
+   all        a foot inside near 4.43 slow 4.78 | a degree across x a foot: near +0.21 (0.02) slow +0.53 (0.01)
+   all, told  a foot inside near 4.43 slow 4.77 | a degree across x a foot: near +0.23 (0.02) slow +0.56 (0.02)
+   learned inside pairs only: near +0.53 (0.04) slow +0.50 (0.03); a foot inside then, by pair: RvR 4.59 3.33 | RvL 4.02 5.17 | LvL 4.47 2.87 | LvR 4.60 5.31

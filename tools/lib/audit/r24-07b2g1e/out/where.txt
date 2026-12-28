@@ -1,0 +1,56 @@
+## (2024, 2025) 444585
+nothing                                                    cells apart 1.18 | by pair RvR +0.28 RvL -0.53 LvL -0.57 LvR +0.12 | slopes 
+      four-seam  RvR +1.08  RvL -0.17  LvL +0.55  LvR +0.72
+      sinker     RvR -1.48  RvL -0.57  LvL -2.30  LvR +0.49
+      cutter     RvR +1.22  RvL -1.46  LvL +1.22  LvR -0.65
+      slider     RvR +0.60  RvL -1.65  LvL -0.15  LvR -1.02
+      curve      RvR -1.14  RvL -2.91  LvL -2.23  LvR -2.87
+      change     RvR +1.25  RvL +1.04  LvL +0.78  LvR +1.30
+rise                                                       cells apart 1.16 | by pair RvR +0.36 RvL -0.68 LvL -0.56 LvR +0.12 | slopes +0.21 +0.29
+break toward him                                           cells apart 1.15 | by pair RvR +0.68 RvL -1.30 LvL +0.42 LvR -0.09 | slopes -0.11 -0.07
+release side                                               cells apart 1.16 | by pair RvR +0.08 RvL -0.14 LvL -1.06 LvR +0.22 | slopes +0.11 +0.20
+the point's three: rise, break, release side               cells apart 1.08 | by pair RvR +0.58 RvL -1.11 LvL -0.03 LvR +0.01 | slopes +0.21 +0.29 -0.14 -0.07 +0.26 +0.10
+      four-seam  RvR +0.17  RvL -2.23  LvL -0.20  LvR -1.04
+      sinker     RvR +0.16  RvL -1.94  LvL -0.46  LvR -0.34
+      cutter     RvR +0.49  RvL -1.18  LvL +0.84  LvR -0.20
+      slider     RvR +0.76  RvL -0.13  LvL +0.16  LvR +0.74
+      curve      RvR +1.70  RvL +1.28  LvL +0.50  LvR +2.03
+      change     RvR +2.29  RvL +0.03  LvL +1.52  LvR +0.95
+... each its own for left-handed hitters                   cells apart 1.09 | by pair RvR +0.56 RvL -1.07 LvL +0.04 LvR -0.01 | slopes 
+      four-seam  RvR +0.12  RvL -2.06  LvL +0.01  LvR -1.12
+      sinker     RvR -0.19  RvL -1.52  LvL +0.06  LvR -0.78
+      cutter     RvR +0.70  RvL -1.40  LvL +0.59  LvR +0.11
+      slider     RvR +0.99  RvL -0.49  LvL -0.29  LvR +1.11
+      curve      RvR +1.92  RvL +0.93  LvL +0.02  LvR +2.36
+      change     RvR +2.09  RvL +0.12  LvL +1.75  LvR +0.71
+... and arm angle                                          cells apart 1.05 | by pair RvR +0.60 RvL -1.16 LvL +0.01 LvR -0.00 | slopes 
+... and arm angle, steps                                   cells apart 1.05 | by pair RvR +0.60 RvL -1.15 LvL +0.00 LvR -0.00 | slopes 
+... and release height                                     cells apart 1.03 | by pair RvR +0.60 RvL -1.15 LvL -0.01 LvR +0.00 | slopes 
+... and release side, steps                                cells apart 1.04 | by pair RvR +0.58 RvL -1.11 LvL +0.01 LvR -0.00 | slopes 
+... and break, steps                                       cells apart 1.06 | by pair RvR +0.57 RvL -1.08 LvL -0.08 LvR +0.02 | slopes 
+... and rise, steps                                        cells apart 1.07 | by pair RvR +0.60 RvL -1.14 LvL +0.01 LvR -0.00 | slopes 
+... and angle across at the plate                          cells apart 1.08 | by pair RvR +0.58 RvL -1.12 LvL -0.03 LvR +0.01 | slopes 
+... and angle across, steps                                cells apart 1.07 | by pair RvR +0.57 RvL -1.10 LvL -0.04 LvR +0.01 | slopes 
+... and angle down                                         cells apart 1.00 | by pair RvR +0.60 RvL -1.16 LvL -0.01 LvR +0.00 | slopes 
+... and break x inside                                     cells apart 1.07 | by pair RvR +0.59 RvL -1.13 LvL +0.03 LvR -0.01 | slopes 
+... and rise x height                                      cells apart 1.07 | by pair RvR +0.59 RvL -1.13 LvL +0.03 LvR -0.01 | slopes 
+... and angle across x inside                              cells apart 1.08 | by pair RvR +0.57 RvL -1.10 LvL +0.05 LvR -0.01 | slopes 
+... and release side x inside                              cells apart 1.12 | by pair RvR +0.57 RvL -1.08 LvL +0.02 LvR -0.00 | slopes 
+... and break x rise                                       cells apart 1.15 | by pair RvR +0.64 RvL -1.22 LvL +0.10 LvR -0.02 | slopes 
+... and surprise                                           cells apart 1.09 | by pair RvR +0.59 RvL -1.12 LvL -0.04 LvR +0.01 | slopes 
+... and kind just seen                                     cells apart 1.07 | by pair RvR +0.58 RvL -1.11 LvL -0.03 LvR +0.01 | slopes 
+... and times seen it                                      cells apart 1.09 | by pair RvR +0.58 RvL -1.12 LvL -0.02 LvR +0.00 | slopes 
+... and how far it has to come round: |release side| own side cells apart 1.05 | by pair RvR +0.60 RvL -1.16 LvL +0.09 LvR -0.02 | slopes 
+... and all of them                                        cells apart 1.02 | by pair RvR +0.63 RvL -1.20 LvL +0.16 LvR -0.03 | slopes 
+      four-seam  RvR +0.56  RvL -2.16  LvL +0.32  LvR -0.89
+      sinker     RvR +0.11  RvL -1.87  LvL -0.36  LvR -0.23
+      cutter     RvR +0.34  RvL -1.64  LvL +0.82  LvR -0.55
+      slider     RvR +0.63  RvL -0.67  LvL +0.16  LvR +0.37
+      curve      RvR +1.39  RvL +0.46  LvL +0.53  LvR +1.27
+      change     RvR +2.29  RvL +0.32  LvL +1.62  LvR +1.19
+  left hitters who face their own hand 0 to 18%: 184 hitters, own hand less other, held as the point has it: near +0.71, slow -1.34 in
+  left hitters who face their own hand 18 to 28%: 76 hitters, own hand less other, held as the point has it: near +0.97, slow -0.28 in
+  left hitters who face their own hand 28 to 60%: 31 hitters, own hand less other, held as the point has it: near +0.56, slow -0.40 in
+  right hitters who face their own hand 0 to 18%: 54 hitters, own hand less other, held as the point has it: near +3.23, slow -0.06 in
+  right hitters who face their own hand 28 to 60%: 76 hitters, own hand less other, held as the point has it: near +1.32, slow +1.07 in
+  right hitters who face their own hand 60 to 100%: 278 hitters, own hand less other, held as the point has it: near +1.72, slow +1.47 in

@@ -1,0 +1,41 @@
+## (2026,) known 0.99 | sideways past his fastball, in, by pair, slow: -14.7 +8.4 -16.6 +8.5
+gap /10 mph
+   RvR   a foot inside 3.78 | gap -1.99 (0.10)
+   RvL   a foot inside 4.74 | gap +1.62 (0.12)
+   LvL   a foot inside 3.66 | gap -2.11 (0.18)
+   LvR   a foot inside 5.39 | gap +1.27 (0.09)
+   all   a foot inside 4.51 | gap +0.14 (0.05)
+sideways past his fastball /10 in
+   RvR   a foot inside 3.85 | sideways +1.40 (0.05)
+   RvL   a foot inside 4.91 | sideways +1.04 (0.07)
+   LvL   a foot inside 3.64 | sideways +1.17 (0.09)
+   LvR   a foot inside 5.39 | sideways +1.04 (0.05)
+   all   a foot inside 4.51 | sideways +1.38 (0.03)
+both
+   RvR   a foot inside 3.90 | sideways +1.29 (0.08) gap -0.31 (0.14)
+   RvL   a foot inside 4.70 | sideways +0.71 (0.09) gap +0.88 (0.15)
+   LvL   a foot inside 3.76 | sideways +0.85 (0.14) gap -0.84 (0.28)
+   LvR   a foot inside 5.34 | sideways +0.95 (0.06) gap +0.24 (0.11)
+   all   a foot inside 4.52 | sideways +1.38 (0.03) gap -0.02 (0.05)
+both, and break itself /10
+   RvR   a foot inside 2.83 | sideways +0.45 (0.14) gap -0.09 (0.15) break +1.02 (0.14)
+   RvL   a foot inside 5.06 | sideways +0.40 (0.16) gap +0.83 (0.15) break +0.36 (0.16)
+   LvL   a foot inside 2.93 | sideways +0.25 (0.24) gap -0.62 (0.29) break +0.77 (0.24)
+   LvR   a foot inside 6.32 | sideways +0.08 (0.12) gap +0.08 (0.11) break +1.02 (0.12)
+   all   a foot inside 4.47 | sideways +1.54 (0.03) gap -0.02 (0.05) break -0.37 (0.03)
+all: + drop past his fastball /10, crossing angle, release side
+   RvR   a foot inside 2.97 | sideways +0.42 (0.15) gap -0.14 (0.19) break -2.29 (1.94) drop -0.04 (0.10) angle +3.36 (1.94) side +3.57 (2.11)
+   RvL   a foot inside 4.59 | sideways +0.28 (0.18) gap +0.61 (0.21) break +3.06 (1.94) drop -0.19 (0.12) angle -2.61 (1.93) side -3.12 (2.11)
+   LvL   a foot inside 3.61 | sideways +0.19 (0.27) gap -0.19 (0.36) break -3.60 (2.74) drop +0.37 (0.19) angle +4.47 (2.73) side +4.50 (2.99)
+   LvR   a foot inside 6.04 | sideways +0.16 (0.13) gap -0.41 (0.16) break +0.33 (1.73) drop -0.37 (0.09) angle +0.63 (1.73) side +0.59 (1.89)
+   all   a foot inside 4.40 | sideways +0.77 (0.06) gap -0.31 (0.08) break -2.83 (0.99) drop -0.26 (0.05) angle +3.22 (1.00) side +3.06 (1.09)
+does it take own hand x inside away between the pairs?
+  nothing                                      own hand x inside, in a ft: near -1.02 slow -4.43 | left in a swing without it 6.3525 | its slope 
+  sideways past his fastball x inside          own hand x inside, in a ft: near -0.91 slow -2.22 | left in a swing without it 6.3136 | its slope +1.373
+  sideways x inside, near and slow             own hand x inside, in a ft: near -0.81 slow -2.44 | left in a swing without it 6.3135 | its slope +1.626 +1.345
+  sideways x inside, steps by sideways         own hand x inside, in a ft: near -0.82 slow -2.37 | left in a swing without it 6.3119 | its slope +2.260 +2.918 +3.225 +3.494 +3.797 +4.651 +5.617
+steps: a foot inside by how far it moves past his fastball toward him, in, by pair (slope of place on side, cells of 1,500)
+   RvR from -30 -18 -12 -7 -3 3 7 12 18:  1.62  2.15  2.77  4.02  3.94  3.99  3.70    .     . 
+   RvL from -30 -18 -12 -7 -3 3 7 12 18:    .     .   6.14  5.72  4.96  4.96  6.34  6.18  7.11
+   LvL from -30 -18 -12 -7 -3 3 7 12 18:  1.00  1.69  2.55  4.16  3.68  3.69    .     .     . 
+   LvR from -30 -18 -12 -7 -3 3 7 12 18:    .     .   5.95  5.64  5.52  5.82  6.54  6.86  7.20

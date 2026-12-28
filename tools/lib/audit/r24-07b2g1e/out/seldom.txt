@@ -1,0 +1,15 @@
+## (2024, 2025) 444585 | own hand less other, inches out in front; hitter, gap, speed, side, height, count, kind, rise, break and release side held | error: hitters redrawn
+  hitters bat right slow | faces own hand 0 12 18 24 32 60% of pitches:         .         |         .         |         .         |         .         | +1.20 (0.32) n 68 | +1.30 (0.08) n 278 | ten points more: +0.05 (0.09)
+  hitters bat right near | faces own hand 0 12 18 24 32 60% of pitches:         .         |         .         |         .         |         .         | +1.93 (0.19) n 68 | +2.46 (0.08) n 284 | ten points more: +0.24 (0.08)
+  hitters bat left  slow | faces own hand 0 12 18 24 32 60% of pitches: -0.42 (0.44) n 23 | -0.20 (0.22) n 53 | -0.49 (0.20) n 48 | -0.03 (0.19) n 55 |         .         |         .         | ten points more: +0.24 (0.18)
+  hitters bat left  near | faces own hand 0 12 18 24 32 60% of pitches: +0.65 (0.52) n 27 | +0.24 (0.21) n 58 | +0.65 (0.23) n 51 | +1.03 (0.17) n 56 |         .         |         .         | ten points more: +0.30 (0.17)
+-- by kind: place against own hand less other, inside a hitter, 10 25 50 75 90 of his leftovers (n own hand)
+  four-seam  right +2.2 +2.2 +2.2 +2.2 +2.2 n 50715 | left +0.5 +0.7 +0.9 +1.2 +1.5 n 9862
+  sinker     right +2.5 +2.3 +2.1 +1.7 +1.5 n 37985 | left +0.0 -0.1 +0.0 +0.2 +0.5 n 9605
+  cutter     right +0.7 +1.3 +1.7 +1.8 +1.8 n 12228 | left -0.3 +0.7 +1.2 +1.7 +1.6 n 1829
+  slider     right +0.8 +1.0 +1.1 +1.0 +1.0 n 44063 | left -0.6 -0.3 -0.1 +0.1 +0.2 n 8936
+  curve      right +0.8 +0.8 +0.6 +0.4 +0.3 n 8197 | left -1.2 -1.2 -1.3 -0.9 -0.6 n 1738
+  change     right +1.7 +1.5 +1.3 +1.3 +1.2 n 12256 | left -0.6 -0.3 -0.1 +0.1 +0.1 n 1110
+-- the same swings: direction at the place, climb, swing length, bat speed, misses; own hand less other, inside a hitter, slow pitches
+  right bat_speed -0.70 | swing_length -0.08 | swing_path_tilt -1.32 | misses of 100 +0.5
+  left  bat_speed -1.35 | swing_length -0.13 | swing_path_tilt -1.67 | misses of 100 +4.6

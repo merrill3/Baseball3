@@ -1,0 +1,10 @@
+# 7b2g1e: (a) the angle across at the plate from what the engine has (side, release side, break); (b) inches a foot inside a degree of it, near and slow, inside each pair and all inside pairs; (c) with it, is one worth of a foot inside enough?   python3 -W ignore hinfit.py [2026]
+import io,contextlib
+with contextlib.redirect_stdout(io.StringIO()): src=open('cross.py').read().split("print('##'")[0]; exec(src); tow,rs,hin=V('tow'),V('rs'),V('hin')
+x=np.degrees(np.arctan((ins-rs+tow/12)/54.)); print('##',Y,'angle across told by side, release side and break: r %.3f, slope %.2f, level %+.2f'%(np.corrcoef(x,hin)[0,1],*np.polyfit(x,hin,1)))
+def one(m,l,H):
+    q=d[m]; gg=pd.factorize(q.id)[0]; nn=np.bincount(gg); dd=lambda M:M-np.column_stack([np.bincount(gg,M[:,j])/nn for j in range(M.shape[1])])[gg]; pp=np.column_stack([two((pair==p)*1.)[m] for p in range(1,4)]); B=np.column_stack([S(V('gap')[m],10),V('v')[m],two(V('z'))[m],two(V('z')**2)[m],two(V('rise'))[m],two(tow)[m],two(rs)[m],cnt[m],KDm[m],pp,two(ins)[m],two(H*ins)[m]]); b=np.linalg.lstsq(dd(B),dd(V('front')[m][:,None])[:,0],rcond=None)[0]; e=dd(V('front')[m][:,None])[:,0]-dd(B)@b; I=np.linalg.pinv(dd(B).T@dd(B)); s=np.sqrt(np.diag(I)*e.var()); print('   %-10s a foot inside near %.2f slow %.2f | a degree across x a foot: near %+.2f (%.2f) slow %+.2f (%.2f)'%(l,b[-4],b[-3],b[-2],s[-2],b[-1],s[-1])); return b
+for p,l in enumerate(['RvR','RvL','LvL','LvR']): one(pair==p,l,hin)
+one(pair>=0,'all',hin); one(pair>=0,'all, told',x)
+# all pairs together but each with its own worth of a foot inside: the product's slope learned only inside pairs
+Z=np.column_stack([base,*[two((pair==p)*ins) for p in range(1,4)],two(hin*ins)]); b=np.linalg.lstsq(dm(Z),yy,rcond=None)[0]; e=yy-dm(Z)@b; s=np.sqrt(np.diag(np.linalg.pinv(dm(Z).T@dm(Z)))[-2:]*e.var()); i0=S(V('gap'),12).shape[1]+3; ex=b[base.shape[1]:-2].reshape(3,2); print('   learned inside pairs only: near %+.2f (%.2f) slow %+.2f (%.2f); a foot inside then, by pair: %s'%(b[-2],s[0],b[-1],s[1],' | '.join('%s %.2f %.2f'%(l,*(b[i0:i0+2]+(0 if i==0 else ex[i-1]))) for i,l in enumerate(['RvR','RvL','LvL','LvR']))))
