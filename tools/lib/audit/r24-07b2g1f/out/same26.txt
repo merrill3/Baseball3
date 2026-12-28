@@ -1,0 +1,25 @@
+## (2026,)
+  all                                                              LHP less RHP -0.62 (0.22, pitchers) = gap -1.25 | n 42383, left-handers 160
+  pitchers with 40 touched to each side                            LHP less RHP -0.65 (0.30, pitchers) = gap -1.31 | n 26938, left-handers 49
+    each pitcher and side alike                                    LHP less RHP -0.63 (0.27, pitchers) = gap -1.26 | n 26938, left-handers 49
+  the others (one side mostly)                                     LHP less RHP -0.56 (0.28, pitchers) = gap -1.13 | n 15445, left-handers 111
+  low slot, arm under 32 degrees                                   LHP less RHP -0.66 (0.29, pitchers) = gap -1.32 | n 17360, left-handers 90
+  32 to 42                                                         LHP less RHP -0.60 (0.32, pitchers) = gap -1.21 | n 14437, left-handers 102
+  42 up                                                            LHP less RHP -0.62 (0.32, pitchers) = gap -1.25 | n 10721, left-handers 71
+  third or less of his pitches to that side sinkers                LHP less RHP -0.63 (0.22, pitchers) = gap -1.27 | n 22408, left-handers 130
+  more                                                             LHP less RHP -0.63 (0.37, pitchers) = gap -1.25 | n 19975, left-handers 72
+  away, side under -.2                                             LHP less RHP -0.15 (0.26, pitchers) = gap -0.30 | n 12358, left-handers 155
+  middle                                                           LHP less RHP -0.81 (0.24, pitchers) = gap -1.62 | n 17249, left-handers 156
+  in, over .4                                                      LHP less RHP -0.68 (0.27, pitchers) = gap -1.36 | n 12776, left-handers 153
+  0 strikes                                                        LHP less RHP -0.46 (0.26, pitchers) = gap -0.92 | n 16198, left-handers 159
+  1                                                                LHP less RHP -0.73 (0.23, pitchers) = gap -1.47 | n 15125, left-handers 157
+  2                                                                LHP less RHP -0.72 (0.24, pitchers) = gap -1.45 | n 11060, left-handers 155
+  without the 15 left-handers with most                            LHP less RHP -0.53 (0.21, pitchers) = gap -1.07 | n 38286, left-handers 145
+  late movement, degrees past the spin: RHP [8.269732174615184 13.790941871698323 19.60496530841516 25.811636301140325
+ 31.67153302729961] | LHP [4.287775161816455 11.340749338927878 17.57951513119646 24.215318228033624
+ 31.329352424873278]
+  sinkers with a spin axis, nothing more                     LHP less RHP -0.63 (hitters 0.10, pitchers 0.22) = gap -1.26 | worth 
+  (e) late movement                                          LHP less RHP -0.65 (hitters 0.11, pitchers 0.22) = gap -1.31 | worth -0.107 (0.074)
+      and spin rate, arm slot                                LHP less RHP -0.67 (hitters 0.11, pitchers 0.20) = gap -1.33 | worth -0.122 (0.072) +0.087 (0.047) +0.318 (0.059)
+  (d) sinker less four-seamer, LHP less RHP, hitter held              -0.38 (0.24, pitchers) | n 64924, left-handers 69
+  (d) sinker less four-seamer, LHP less RHP, hitter and pitcher held  -0.25 (0.19, pitchers) | n 64924, left-handers 69
