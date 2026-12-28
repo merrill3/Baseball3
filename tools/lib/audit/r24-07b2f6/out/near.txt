@@ -1,0 +1,9 @@
+speed, launch, direction   all            season 204.7, nearest tossed 202.1: +2.6 of 1,000 (+- 1.3)
+speed, launch, direction   close matches  season 276.4, nearest tossed 271.7: +4.8 of 1,000 (+- 2.2)
+and the climb              all            season 204.7, nearest tossed 199.2: +5.5 of 1,000 (+- 1.3)
+and the climb              close matches  season 280.8, nearest tossed 275.0: +5.8 of 1,000 (+- 2.2)
+and the bases              all            season 204.7, nearest tossed 198.5: +6.2 of 1,000 (+- 1.3)
+and the bases              close matches  season 274.3, nearest tossed 266.3: +8.0 of 1,000 (+- 2.1)
+climb 5 25 50 75 95: toss  -9.1   1.0   7.8  12.4  20.7 season  -7.1   0.3   5.2  10.1  16.9
+control: one season beside two other seasons  207.0 v 205.9: +1.1 of 1,000 (+- 1.6); speed of the matches -0.01 mph, launch -0.03 deg
+control: one season beside the tosses         207.0 v 203.7: +3.3 of 1,000 (+- 1.6); speed of the matches -0.05 mph, launch -0.00 deg

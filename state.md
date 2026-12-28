@@ -24540,3 +24540,168 @@ Published runs: [MLB.com's Statcast records](https://www.mlb.com/news/speediest-
 - **Checks after the merge:** paper only; the session's checksum `7aa3cff8`, 384 tests on its branch; on the merged tree `test.js --jobs=2` passed (387) before this merge and nothing in `js/` came with it.
 - **Decisions (each Claude's default):** (1) accepted; no try spent. (2) One last paper pass, 7b2g1h, by the same session, **after 7b2r4b reports** (two papers at a time; 7b2f6 takes the seat now because the next engine build waits on it). (3) Left-handers' speed is matched to MLB's in a step with the pitch speeds. (4) Bat speed and exit speed go to 7b2g2 together.
 - **Order now:** **7b2r4b (the pick-up on g4) and 7b2f6 (the infield to the side, soft balls met short) on paper** · 7b2g1h (the bat's last paper pass; `07b2g1h-angles.md`, report 568) at the next free seat · outside question 8 and a pitcher's own place with the owner · 7b2r5, the runner's clock, built · 7b2f5 · 7b2o · the infield's third pass · the bat's last try · 7b2p3 (left-handers' speed) with `k54` · the rest of the map.
+
+## 567. Step 7b2f6: the infield to the side, and soft balls met short (paper). Soft balls: our infielder takes the first point his legs allow, where MLB's keeps about half a second in hand; one arm mends the place met and passes every one-line gate, but not reach, and one of its numbers isn't measured well enough. Balls to the side: three faults, not one, and no build yet (Dec 28, 2026; a cloud session on `claude/r24-07b2f6`; paper and a scratch copy, nothing in `js/`)
+**Verdict**
+1. **No build is ready. My pick: ask the outside question in part 8 first.**
+2. **B, soft balls: the cause is measured.** On a 60 to 80 mph ball that isn't a chop, MLB's infielder has .5 to .8 s to spare where he meets it; ours, read the same way, .1 to .2. He never charges flat out unless he must.
+3. **The arm that mends it is `kt`** (keeps time in hand; hands .2 s quicker; throws turned back toward first slower). Place met -13.6 to **-4.0 ft**; it fails none of `judge.py`'s gates on 2024-25. 🚩 **It isn't clean:** reach on ten jitters stays 8.0 (gate 6), chops are then met too *deep*, and the .2 s is held by a range of about .1 to .6 s, not by a number.
+4. **A, balls to the side: my told cause was wrong.** Our reach numbers fit MLB's plays best as they are; cutting them only turns outs into infield hits. The surplus is three things: the third baseman gets to too many toward the hole, the shortstop's throw from the hole is too sure, and the pitcher's balls are charged to infielders in our reading only.
+5. 🚩 **A reading fault, for you to rule on:** the reach gate counts balls our *pitcher* had as the nearest infielder's outs; Savant's table doesn't. Without them g4 reads **5.9 on 2024-25 (gate 6), 8.3 on 2026**. I loosened nothing; both readings are below.
+6. **Hits on chops too few is a second cause,** not the place met.
+7. **Our own batters' balls (the 16 of 1,000):** it is the mix of the balls, not the field. Our seasons' balls tossed again give the seasons' count.
+
+**How each ball's place is read** (as before): an infielder's out, error or infield hit at Savant's tracked point, spread over its 15 ft cell; a hit an outfielder picks up as written; the pitcher's and catcher's balls as written; ours the same way on the same cells. No row reads a written out, and a written hit's distance isn't used.
+
+**1. g4's rows first:** all exact (reach 7.4, met -13.6, through -4.7, steep -1.9).
+
+**2. A, where and when** (measured; ours less MLB, outs of 100; the pitcher's and catcher's balls left out; mean of ten jitters; feet from his spot, minus is toward third; an error is about 3 a cell)
+| | -25 | -20 | -15 | -10 | -5 | 0 | 5 | 10 | 15 | 20 | 25 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Third, 90 up | +1 | +4 | +4 | +2 | 0 | 0 | +1 | +4 | **+8** | **+6** | -1 |
+| Third, 98 up | +2 | +4 | +4 | 0 | -3 | -3 | -1 | +6 | **+12** | **+9** | +1 |
+| Short, 90 up | +6 | +7 | **+9** | +5 | +2 | 0 | 0 | +1 | +1 | +2 | +2 |
+| Short, 98 up | +1 | +5 | **+9** | +6 | +1 | -2 | -3 | 0 | +2 | +2 | 0 |
+| Second, 90 up | +7 | +7 | +6 | +2 | -1 | -2 | 0 | +2 | +2 | -1 | -5 |
+| Second, 98 up | +4 | +4 | +3 | -2 | -4 | -4 | -1 | +3 | +4 | +3 | 0 |
+
+The full table (five speeds, both hands, by seconds he has) is `out/side.txt`; 2026 `out/side-2026.txt`.
+
+*By part* (7 to 22 ft aside; ours less MLB, of 100; `fit66.py`, three draws):
+| | Gets by, toward third | toward first | Hits on balls he has, toward third | toward first |
+|---|---|---|---|---|
+| Third | +.4 | **-6.4** | -2.4 | +2.3 |
+| Short | -1.1 | -.9 | **-4.1** | +.5 |
+| Second | -2.4 | -2.1 | -1.9 | +1.3 |
+
+2026 says the same (third toward first -6.5; short's throw from the hole -5.7).
+- **Third baseman, toward the hole:** has 12 to 16 of 100 too many when he has 1.0 to 1.6 s; worst on left-handers' balls (+18 to +20).
+- **Shortstop, from the hole:** he has the right share of balls, and makes the out too often.
+- MLB's third baseman and shortstop go better toward third, its second baseman toward first (543's puzzle, seen again). *Still no cause.*
+
+*Each part alone* (one draw; g4 is 7.6 cells on this draw without the pitcher's balls, 9.1 as 563 reads it):
+| Part | Arm | Reach cells (563's way / without) | What it breaks |
+|---|---|---|---|
+| Ground covered | `wide`: 1.9 / 1.35 | 2.8 / 3.2 | hits at launch, hits: infield hits +19.7 of 1,000 |
+| | the same, one pair of legs | 2.6 / 2.6 | balls through +45 |
+| Start | exponential .74 s | 11.0 / 9.4 | worse, as told |
+| | the same, .1 s later | 3.2 / 3.5 | the same hits as `wide` (+21.7) |
+| Dive | none | 5.5 / 6.1 | infield hits +15.7 |
+| Throw | slower when turned, .008 s a foot | 7.6 / 6.5 | nothing new |
+| | .016 | 6.7 / 5.2 | hits at -30 by a hair (one draw) |
+| Third's number toward first only | 2.4 | 9.9 / 8.1 | hits: he now lets go late (+11.8) |
+
+- *Misfit on who had it by seconds and feet:* g4 511, reach numbers cut 613 to 1,237, turned throw .008 483, .016 463. **So less reach is the wrong cure.**
+- *His first second:* MLB's covers 16 to 22 ft at 1.3 s, ours 18 to 25 (second, third, short; each way). Ours covers 1 to 4 ft too much. An exponential start covers more still early on, so it isn't the start's shape.
+
+**3. What becomes of a ball he doesn't reach** (measured, infield hits by an infielder of 1,000 low balls; ft from home at 10 25 50 75 90)
+| | All | Beaten out | Knocked down | Picked up past the infield |
+|---|---|---|---|---|
+| MLB | 60.1 (87 108 132 150 156) | | | 34.0 at 125 ft or more |
+| g4 | 63.7 (95 114 130 149 162) | 28.1 | 7.7 | 26.5 |
+| `wide` | 87.1 (100 120 134 150 160) | 28.6 | 7.4 | **49.7** |
+
+- All of 563's +20 is the last column: **a man ruled short of the ball by `BALL.after` runs on with his own, quicker legs and has it at 129 to 151 ft, too late to throw.** With one pair of legs that column falls to 3 and the balls go through.
+- 🚩 *But MLB has as many at 125 ft or more (34.0; ours 38.0).* The pick-ups stand in for balls MLB's man reaches and can't throw on, which we don't have. Mending the two pairs of legs alone makes it worse.
+
+**4. B, soft balls** (measured; third, short and second, nobody left out; under 80 mph, launch -30 to 10)
+| | Met at, ft (10 25 50 75 90) | Seconds to spare | Came in, ft (middle) |
+|---|---|---|---|
+| Third, MLB | 93 104 115 122 129 | -.08 .20 **.54** .92 1.35 | 6 |
+| Third, g4 | 89 96 104 111 119 | -.52 -.28 **.02** .34 .65 | 16 |
+| Short, MLB | 121 129 137 145 152 | .05 .33 **.66** 1.05 1.44 | 9 |
+| Short, g4 | 112 119 128 139 160 | -.40 -.15 **.18** .59 1.29 | 18 |
+| Second, MLB | 123 133 141 148 155 | .16 .43 **.78** 1.19 1.60 | 5 |
+| Second, g4 | 113 119 128 140 161 | -.43 -.17 **.15** .56 1.30 | 18 |
+
+By speed and launch: `out/spare.txt`; with `kt`: `out/spare-kt.txt`.
+| Candidate | Found |
+|---|---|
+| **He takes the first point his legs allow** | **The cause.** With "stay back while .75 s, or half the most he could have, is in hand" ours match MLB's: 60 to 70 mph at -30 to -15, .07 .33 .66 .99 1.32 s against .03 .35 .72 1.11 1.46; came in 13 ft against 12. Mends 9.5 of the 13.6 ft |
+| `chargeGain` | An outfielder's only; no infielder has a charge |
+| Where he starts | Not it: 1 to 3 ft at all four spots |
+| Whom he throws out | Hardly: 1.7 ft from the slowest fifth of batters to the fastest |
+| A chop over his reach (`fieldHeight` 3.5 or 7) | Moves nothing in the place met. Moves the pitcher's share: -9.5 and -.8 of 100 (g4 -5.1). *I found no source for how high MLB's chops are where they're met* |
+| Who takes it | On chops at 50 to 65 mph: pitcher 27 of 100 (MLB 45), catcher 0 (6.7). At 65 to 80: 9 (20). *Flat balls agree within 6* |
+| The ball's own speed | *Open:* flat balls at 65 to 75 mph seem to come .24 s sooner in MLB (read from the 4 of 100 that get by, 117 plays; a misread exit speed could do it). *Guess: worth about 4 ft* |
+
+- **Hits on chops are a second cause.** On chops MLB's man meets the ball about where ours does (102 to 106 ft; ours 108 to 109), has *less* in hand (10th percentile -.7 to -.9 s; ours -.45), and gives 30 to 45 of 100 hits whatever the time left. *Guess: our chop reaches him .2 to .4 s too soon, or too evenly.*
+
+**5. The two arms that went to every gate** (three draws). `t12`: g4 with the throw .012 s slower for each foot he runs with his back to first (*sized on the misfit above*). `kt`: `keep` [.75, .5], hands .2 s quicker, turned throw .016.
+| | Gate | g4 | `t12` | `kt` | 2026: g4 | `t12` | `kt` |
+|---|---|---|---|---|---|---|---|
+| Place met, mean ft | | -13.6 | -13.6 | **-4.0** | -14.9 | -14.9 | -4.8 |
+| Reach cells, 563's way | 6 | 7.4 | 6.5 | 8.0 | 10.0 | 8.8 | 10.6 |
+| Reach, without the pitcher's balls | 6 | 5.9 | **4.3** | 5.4 | 8.3 | 6.9 | 8.7 |
+| Through, of 1,000 | | -4.7 | -4.7 | -7.6 | -3.7 | -3.7 | -6.7 |
+| Double plays, of 100 | | -1.3 | -1.3 | -1.4 | -1.7 | -1.7 | -1.8 |
+| Infield hits, of 1,000 | | -2.9 | -.5 | -1.3 | -.4 | +2.6 | +1.7 |
+| Hits on chops 40 60 70 80 | | -6.5 -8.9 -5.4 -2.7 | -7.5 -9.6 -4.8 -1.7 | -4.3 -7.8 -4.1 -1.2 | | | |
+| `judge.py` fails | | met, reach | met | **none** | launch, met, reach | launch, met, reach | launch |
+
+(`judge.py` counts reach on one jitter; the ten-jitter rows are the gate.)
+
+*Where `kt`'s numbers come from:*
+| Number | Source | How sure |
+|---|---|---|
+| `keep` .75 s, half | MLB's seconds in hand | good to about .1 s, **if Savant's point is where he picks it up** |
+| Hands -.2 s | `hands.py`, MLB less ours. `kt` already has the .2, and MLB still reads quicker by .41 at second, .28 at third, .07 at short; by the written places by -.08, .83, -.06 | **.1 to .6 at second and short, more at third.** I chose .2 after seeing that double plays need it, so count it as fitted |
+| Turned throw .016 s a foot | misfit | Tracked places say hands are slower going away from first; the written places say a quarter as much |
+
+*What `kt` won't mend:* reach on 2026; the third baseman's hole; hits on chops; chops are then met at about 115 ft against MLB's 102 at 60 to 70 mph, so the mean -4.0 hides a miss each way. No season was played with it.
+
+**6. Our own batters' balls** (told, not gated; seasons 545 to 547 on g4, 158,172 low balls). Through, of 1,000: MLB 193.7, MLB's balls in our field 189.0, our seasons 205.3 (206 204 206).
+- **Not the field:** season 545's own balls tossed again 204.8, in the season 206.2 (error 1.8). Generated fielders instead of the average pair change MLB's tosses by .2.
+- **The mix:** reweighed by exit speed +.9, launch -1.2, direction and hand +2.1, all three +4.4 in wide cells. Laid beside the *nearest* tossed balls instead, all but +2.6 (1.3) of the 16 goes; +5.5 is left when the bat's climb is matched too. Finer cells leave 9 to 12. *So 4 to 14 of the 16 is the mix by the method used; I trust the nearest balls most, and the rest has no cause.*
+- **Who carries it:** 105 mph up (10.8 of 100 balls against 9.6; +3.1), right-handers' balls near the middle (+2.0), left-handers' pull at 16 to 24 degrees too rare (+1.4). *That is the bat's, not the infield's.*
+
+**7. Faults that cancel**
+| Pair | Mended? |
+|---|---|
+| Early to a soft ball, slow to let it go (double plays and hits came out right) | In `kt`, both or neither |
+| Third baseman and shortstop too good toward third's hole; first base and balls near the fielder at 98 up too poor | No |
+| Pick-ups past the infield, against no "reached it but no throw" | No |
+| The pitcher's balls charged to infielders, against a pitcher who takes too few chops | Reading only |
+| In `kt`: flat balls met a little short, chops too deep | No |
+| *Guess:* soft flat balls too slow, against an infielder who charges flat out | No |
+
+**Survivors.** An MLB infielder's plays are the ones he was placed for, and an error or a hit he never touched can be left off. It could bend: (a) the third baseman's hole, since with a left-hander up few third basemen stand at the usual spot; (b) hard low hits: Savant's table lacks at least 10 of 100 of those at 98 mph up, which flatters MLB's fielders, so **our true surplus may be larger**; (c) seconds in hand, if tracked plays lean to clean ones.
+
+**8. Without a cause, written for an outside question**
+1. **What does Savant's intercept point mark on a ground ball?** The first touch, the pick-up, or the release? On flat soft balls it is 5 to 11 ft deeper than the scorer's written place, and the same on chops; on caught flies the written place is right within 1 ft. Taken as the pick-up it gives MLB outs with .3 to .5 s left for hands and feet, which is too quick.
+2. **How long does a 65 to 75 mph flat grounder take to 125 ft, and a chop at -45 to -30 degrees?** Any tracked or filmed times.
+3. **How long from glove to release for each infielder,** straight on, to his glove side, and in the hole?
+4. **Why do MLB's third baseman and shortstop cover more ground toward third, and the second baseman toward first?**
+
+*Answer 1 settles `keep`: if the point is the release, about half of B is only the reading.* (Guess.)
+
+**What I told, and what came**
+| Told | Came | |
+|---|---|---|
+| A: 2 to 5 ft too much ground; 1.9 / 1.35 fits | 1 to 4 ft too much, but those numbers fit worse | **wrong** |
+| The start isn't it; exponential worse by 3 to 6 cells | worse by about 2 | right way, too much |
+| Dive at most a third of the surplus | 3.6 of 9.1 cells | a hair past |
+| Throw within 2 of 100 | short from the hole 4.1, third toward first the other way | **wrong** |
+| 60 to 90 of 100 new infield hits had at 125 ft up by the man ruled short | about all of them his; 125 up +19.6 of +23.4 | right |
+| B: MLB .2 to .4 s more in hand | .4 to .6 | more |
+| 2 to 4 ft by the batter's speed | 1.7 | less |
+| Start within 2 ft; chop over reach at most 3 ft | 1 to 3; 0 | about right |
+| Who takes it, 1 to 2 ft | shares measured; the feet weren't | open |
+| Chops: one cause with the place met | two | **wrong** |
+| Seasons: speed 4 to 8, direction 4 to 8 of 14 | alone .9 and 2.1; together 4.3 | **wrong** alone |
+
+**Decisions (each Claude's default)**
+1. The pitcher's and catcher's balls are left out in my own fits; the reach gate is told both ways and left to you.
+2. The third baseman, shortstop and second baseman only; first base read, not chased.
+3. Two arms to every gate, as set beforehand. `kt` was put together after the single parts were seen.
+4. Season 545 to 547 played on g4 for part 6; 2026 kept apart from every fit.
+
+**What I'm not sure of**
+- Three readings of the place met (tracked, written, the race to first) disagree by 5 to 11 ft. By the written places our soft balls are only 1 to 5 ft short.
+- The hands' .2 s and the turned throw.
+- Part 6's last few of 1,000: two methods disagree.
+- `judge.py` alone would have passed `kt` on reach; read `jit.py` beside it.
+
+**Checks:** nothing in `js/` changed; `gametest.js 1000 7` all checks passed, `7aa3cff8`; `test.js` TESTRESULT; boot check passed. The scratch copy without its words tosses g4 the same in every column but the three it writes. Montreal's park is out of every test.
+
+**How to read it again** (`tools/lib/audit/r24-07b2f6/`; MLB's files by `../r24-07b2f/fetch.sh`): `sh copy66.sh /root/w/c66`, `sh low.sh 3 t12 kt`, then `judge.py` (`../r24-07b2h3/`), `jit.py`, `fit66.py`, `side.py`, `spare.py`, `hands.py ARM SLOPE=.35`, `past.py`, `whose.py`, `ourballs.py`, `own.js` + `own.py`, `near.py`. Every table is in `out/`.
