@@ -26911,3 +26911,48 @@ The middles agree within 1 ft (2026: 2). MLB's third baseman against left-hander
 **To test it:** read the sheet, then `git apply --check tools/lib/audit/r24-07b2g1m/m9.patch`.
 **Next:** the architect's ruling, then the builder. **Branch:** `claude/r24-07b2g1b`.
 **Prompt for the next session:** "Read `state.md` 586 and the architect's note on it, then `tools/lib/audit/r24-07b2g1m/sheet.md` whole. Build the working bat from `m9.patch`, behind `TIMING.off`, off by default. Add the sheet's unit tests, show its six proofs, then play the read on seeds 567 to 572 for m9 and r1 and report it beside the told numbers. Change no number, and don't touch seeds 449 to 452."
+
+## 593. Outside answer 14, two of its claims about our own model (measured, paper). **Both are true on the bench, and neither is in the game. Stance and lean do work against each other, about -.31 (it reckoned -.40), because I tied them that way from MLB. Our spread between hitters does shrink on slow pitches, and all of the shrinking comes from the stance** (Dec 28, 2026; `claude/r24-07b2g1b`; nothing in `js/`)
+
+Run: `tools/lib/audit/r24-07b2g1m/clash.py`; `out/clash.txt`, `out/clash26.txt`. "Spread" is the true spread of hitters' own middles, in degrees, about each kind's line at the same place.
+
+**First, where they live**
+- **The lean is in the game:** `SWING.bat.lean`, 1.2 degrees for each ms a hitter leans early or late. It moves the ball.
+- **The stance isn't, and mustn't be.** It is 3.1 in of where a hitter stands, and it only blurs how the bench reads the place. *So the clash can't touch a ball in play. It touches how ours compares with MLB.*
+
+**1. Do they work against each other? Yes.**
+
+| Spread | Four-seam | Sinker | Slider | Curve | Change |
+|---|---|---|---|---|---|
+| MLB | 4.38 | 4.34 | 4.38 | 4.72 | 4.33 |
+| **Ours, as built** | 4.18 | 4.09 | 3.88 | 3.77 | 3.73 |
+| Stance alone; lean alone | 4.01; 2.97 | 3.81; 2.99 | 3.65; 3.00 | 3.42; 3.08 | 3.41; 2.99 |
+| What that asks for between them | -.31 | -.30 | -.33 | -.33 | -.33 |
+| Ours, stance untied from the lean | 5.28 | 5.26 | 4.98 | 5.17 | 4.92 |
+
+- 2026 the same: -.31 to -.39.
+- **It isn't a slip.** In 547b I set the stance to go with the lean at .49, because in MLB a hitter's average place and direction go together. Read at the *same* place, that tie has to cancel.
+- **Its size may be wrong.** With kind and pair held, hitters' average place and direction go together at **.44 in MLB, .63 in ours** and .26 with the tie off (2026: .44, .63, .27).
+- 🚩 **Untying isn't the mend.** The spread would go from about .5 under MLB to .6 or more over on every kind. *A smaller tie would raise both numbers toward MLB's; I tried none.*
+
+**2. Does our spread shrink on slow pitches where MLB's doesn't? Yes, on sliders and curves.** Slow less four-seam, the same hitters (error)
+
+| | MLB | Ours | Ours with no stance | Ours with no lean |
+|---|---|---|---|---|
+| Slider | +.06 (.07) | **-.24** (.03) | +.03 | -.24 |
+| Curve | +.31 (.20) | **-.20** (.06) | +.03 | -.17 |
+| Change-up | -.17 (.09) | -.28 (.04) | +.05 | -.32 |
+| 2026: slider, curve, change-up | +.07 +.23 -.07 | -.27 -.17 -.28 | +.03 +.07 +.05 | -.26 -.20 -.33 |
+
+- **On change-ups MLB's may shrink too,** so the claim is firm on sliders, and on curves only as far as 75 hitters can say.
+- **It is all in the stance part.** The lean gives 3.0 degrees on every kind. *Why the same 3.1 in counts for less on slow pitches I haven't found;* the line's slope is nearly the same on every kind (1.34 to 1.37 degrees an inch).
+
+**3. What it says about the bat**
+- **In the game itself hitters differ by 3.0 degrees at the same place, on every kind of pitch.** The rest of our 3.7 to 4.2 is the reading.
+- **The size of the missing spread hangs on my stance number** (3.1 in, 547b), so "ours 3.8, MLB's 4.4" (581c) isn't firm as a fault of the bat. *Whether MLB's own 4.4 is stance or swing can't be told from this.*
+- **By what the ball does, the gap is smaller:** batters' mean direction on low balls spreads 3.3 degrees in m9's seasons, MLB 3.5 (r1 2.1).
+
+**Beside it, the infield's row** (583, 586a; in `read.py` and the sheet): 🚩 **m9 mends the spread between batters but not the middle.** Right-handers' hard low balls stay **3.0 degrees** too much up the middle (r1 2.4). The infield's extra balls through should be expected to stay.
+
+**Claude's defaults:** hitters with 100 touched balls of a kind (60 in 2026); the tie and the lean taken off after the fact, on the same swings, since neither changes whether the ball is touched. **Checks:** nothing in `js/` changed since `7aa3cff8` was last printed (586); tests not rerun.
+**Next:** the architect's ruling on 593; then the read's help if the builder lacks MLB's files, and 7b2g2 after the read.
