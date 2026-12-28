@@ -27453,12 +27453,38 @@ I didn't see the aim's error coming. It is the main result.
 - **Told before the read (seeds 567 to 572; the sheet's own told numbers stand beside):** pair gates failed 9 to 14 (7 in 10); the three once-named misses: two of three pass (6 in 10; left v right curves' 10th is on the line); hitters' spread 3.9 to 4.3 (7 in 10); homers 1.28 to 1.36 (7 in 10); change-ups missed 33.5 to 35 (7 in 10); exit speed's fit 2.7 to 3.2 (6 in 10).
 - **Checks after the merge:** paper only; nothing in `js/` came with it; the tree searched for merge markers, none.
 
-## 592. Step 7b2g1n: the working bat m9 is in `js/` as the sheet has it, off by default, and **stopped on 586a's own extra proof: with the lever on, no pitcher in a game has `pit.usual`** (Dec 28, 2026; a stop for the architect's ruling)
-**The fault.** `ratings.js` works `pit.usual` out for every pitcher, but the game takes its inputs through `merge` (`js/core/tune.js`, `inputs`), which keeps only the names listed in the placeholder `PIT`, and `usual` isn't one. So it is dropped, and `gapOff` uses `pit.velo` for everybody without a word. `dropped.js`: 720 of 720 generated pitchers have it from their ratings, **0 of 720 in the game's own inputs.**
-- **The scratch build had it too:** the patch, as given, prints the sheet's own `a2292052` here. So the sheet's four scratch seasons, and its told numbers, were played on `pit.velo`. Proof 3 couldn't see it, because `proof.js` puts `usual` in by hand.
-- **Its size on the input:** his usual less `pit.velo` is -.15 mph on average (sd .29, from -2.00 to +.30); a sinker and no four-seamer, -.44; 10 of 100 pitchers are over half a mph apart. *What that does to the read isn't measured.*
-- **What would mend it** (tried on a scratch copy only, not in `js/`): one line in `PIT`, `usual: undefined`. Then 720 of 720 have it; lever off still `7aa3cff8`; r1 still `c8aedf25`; m9 prints **`02534c8c`**, problems 0, in place of `a2292052`.
+## 592. Step 7b2g1n: the working bat m9 is in `js/`, off by default. **586a's extra proof caught a fault the sheet and its scratch build shared: `pit.usual` never reached a game. It is mended on the architect's ruling, so m9's checksum is now `02534c8c`, and the sheet's told numbers for seasons are of a slightly different bat** (Dec 28, 2026; `claude/r24-07b2g1n`)
 
-**What holds:** lever off `7aa3cff8`, all checks passed; `gameson.js` with m9 `a2292052`, with r1 `c8aedf25`, problems 0. `tools/tests/workingbat.test.js`, seven tests: off and 546's arm play as before the step (the reference numbers come from the engine at `acbe37b6`), the middles, the read, the mirror for left-handers, `pit.usual` from the ratings, and `tie`.
+**1. The fault, and the mend**
+- `ratings.js` worked `pit.usual` out for every pitcher, but a game takes its inputs through `merge` (`js/core/tune.js`, `inputs`), which keeps only the names listed in the placeholder `PIT`. `usual` wasn't one, so `gapOff` used `pit.velo` for everybody without a word: 0 of 720 generated pitchers had it in a game.
+- **The scratch build had it too:** the patch as given prints the sheet's own `a2292052`. So 586's four scratch seasons were played on `pit.velo`. Proof 3 couldn't see it, because `proof.js` puts `usual` in by hand.
+- **Its size on the input:** his usual less `pit.velo` is -.15 mph on average (sd .29, from -2.00 to +.30); with a sinker and no four-seamer -.44; 10 of 100 pitchers are over half a mph apart. *What it does to the read isn't measured here.*
+- **The mend (the architect's ruling, on my proposal):** `usual: undefined` listed in `PIT`. The code comment and `ARCHITECTURE.md` say that any new input must be listed there. The rest of the patch is as given.
 
-**Not done:** the read. I had begun m9's seasons 567 to 570 and stopped them before one was finished; nothing was read, and the unfinished files are deleted. Also waiting: a test that a game's inputs hold `pit.usual`, the count in a played season (`usual.js`), `ARCHITECTURE.md`, the full test run. *MLB's files aren't on this machine, so proof 3 and `read.py` can't run here.*
+**2. The proofs** (the sheet's part 3, and 586a's)
+| Proof | Came |
+|---|---|
+| 1. Lever off, `gametest.js 1000 7` | `7aa3cff8`, all checks passed |
+| 2. Lever on, `gameson.js` with m9 | **`02534c8c`**, problems 0 (before the mend `a2292052`, the sheet's) |
+| ... with r1 | `c8aedf25`, problems 0, as the sheet's |
+| 3 and 4. The bench's m9 swing by swing; the table | **not run: MLB's files and `dump-v3.json` aren't on this machine.** The bat session's |
+| 5. Unit tests, `tools/tests/workingbat.test.js` | 8, all pass |
+| 6. `test.js`; boot check | all tests passed (399: 391 and the 8), run with `--jobs=3`; passed |
+| **586a's: `pit.usual` in a game's inputs** | 720 of 720 generated pitchers |
+| ... in a played season (m9, seed 104; `out/usual-104.json`) | 715,861 pitches, 611 pitchers, all of whom threw a four-seamer or a sinker: **0 without it** |
+
+- The tests' "as before the step" numbers (the timing, the swing, 546's arm, a pitcher's inputs) were made by the same test on the engine at `acbe37b6`.
+- The mirror test turns each of the three signs (side of the plate, break, release) alone and sees the timing move, since that is where the sheet's first try went wrong.
+
+**3. The read is the bat session's** (the architect's ruling): it tells the numbers again on 104 to 107 with the mended bat, then plays and reads 567 to 572. **m9 is unread on those seeds:** I had begun 567 to 570 before I found the fault, stopped them unfinished, looked at nothing and deleted the files. r1's six seasons were played here; `tools/lib/audit/r24-07b2g1n/out/r1-567-572.sha256` holds 60 hashes (each season's `.f32`, `.parks`, and its `.d` files without `manifest.json`, which holds the time it took), named as `play.sh` names them under `/root/w/ours`. *They were played on the patch before the mend, which r1 doesn't read: its checksum is the same on both.*
+
+**4. My own decisions (each Claude's default)**
+- I stopped at the fault and proposed the mend, and changed nothing in `js/` until it was ruled.
+- The tests read their levers from the committed arms (`m9.json`, 546's `a.json`), so they can't drift from them.
+- Swings that leave within 10 degrees of straight up or down are left out of the `tie` test: the launch is capped at 89 there, which hides part of the climb.
+
+**5. Not verified:** m9 against the bench or MLB after the mend (proof 3 sets `usual` by hand, so it should be untouched, but it wasn't run); hitters being early on a tired pitcher, as the sheet says.
+
+**To test it:** `node tools/lib/audit/r24-07b2g1m/gameson.js tools/lib/audit/r24-07b2g1m/arms/m9.json`; `node tools/lib/audit/r24-07b2g1n/dropped.js`; `node tools/test.js workingbat`.
+
+**For the architect:** `ARCHITECTURE.md` changed, so the docs version must be bumped; the sheet still names `a2292052`. Nothing merged, no pull request.
