@@ -1,0 +1,7 @@
+# 7b2f6f (583), 4: do MLB's men stand where this ball goes beyond the batter's rule? Slope of the ball's written direction on the charged man's start (degrees a degree), MLB's plays; ours with starts by the rule (F: no such knowledge) charged the same way and put on the same cells: the slope that charging alone makes.   python3 -W ignore lean.py ARMS.. [YEARS=2026]
+import sys; A_=[a for a in sys.argv[1:] if '=' not in a]; sys.argv=[sys.argv[0],A_[0]]+[a for a in sys.argv[1:] if '=' in a]
+from sec import *
+q=pd.read_pickle('/root/w/q.pkl').drop_duplicates('ab').set_index('ab').q; m=mlbj(); m['ab']=m.game_pk*1000+m.at_bat_number; print(YR)
+def sl(d,p,R): x=d[(d.pos==p)&(d.R==R)]; g=x.ab.map(q); k=g.notna()&x.ds.between(-50,50); x,g=x[k],g[k]; a=x.ds.clip(*np.percentile(x.ds,[1,99])); X=np.c_[np.ones(len(a)),a]; w=x.w.values; b=np.linalg.solve((X*w[:,None]).T@X,(X*w[:,None]).T@g.values); e=g.values-X@b; return b[1],(np.sum(w*w*e*e*(a-np.average(a,weights=w))**2)**.5/np.sum(w*(a-np.average(a,weights=w))**2))
+for n,d in [('MLB',m)]+[(a+c,ourj(oursown(a,near=t))) for a in A_ for c,t in (('',False),(' nearest',True))]: print('%-14s'%n,' | '.join('%s v %s %+.2f (%.2f)'%(PN[p],'LR'[R],*sl(d,p,R)) for p in (5,6,4) for R in (True,False)))
+s=season43('g4',(545,546,547)); s=s[s.b>=0]; print('g4 seasons, low balls past the infield of 1,000: %.0f; hits had by infielders %.0f; outs %.1f'%(1000*s.thru.mean(),1000*((s.hit>0)&~s.thru).mean(),100*s.out.mean()))

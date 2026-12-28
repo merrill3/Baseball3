@@ -1,0 +1,16 @@
+columns ['ev', 'la', 'sp', 'pull', 'L', 'aa', 'spinZ', 'cutZ', 'dragZ', 'airZ', 'park', 'hit', 'foul', 'p', 'hr', 'hrh', 'r', 'pd', 't', 'wall', 'wallh', 'fair', 'half', '_', 'who', 'x', 'yy', 'code', 'ad', 'ins', 'seed', 'e', 'l', 's', 'batter', 'R', 'pos', 'P', 'raw', 'q', 'Q', 'err', 'out', 'thru', 'sx', 'sy', 'ix', 'iy', 'b', 'x3', 'y3', 'x4', 'y4', 'x5', 'y5', 'x6', 'y6']
+shrink: true sd of batters 1.9 degrees, a batter counts half at 119 balls
+ours 3B v R, nobody on: a degree of his pull moves him +0.15 (0.01); quarters toward right less left +0.5; angle sd 3.5, 10 50 90 -41 -37 -32; depth sd 7.4, 10 50 90 113 122 132
+ours 3B v L, nobody on: a degree of his pull moves him +0.17 (0.01); quarters toward right less left +0.6; angle sd 3.4, 10 50 90 -29 -24 -20; depth sd 7.4, 10 50 90 115 124 134
+ours SS v R, nobody on: a degree of his pull moves him +0.18 (0.01); quarters toward right less left +0.6; angle sd 2.9, 10 50 90 -22 -18 -15; depth sd 7.4, 10 50 90 139 148 158
+ours SS v L, nobody on: a degree of his pull moves him +0.14 (0.01); quarters toward right less left +0.5; angle sd 2.8, 10 50 90 -8 -5 -1; depth sd 7.4, 10 50 90 144 153 163
+ours 2B v R, nobody on: a degree of his pull moves him +0.17 (0.01); quarters toward right less left +0.6; angle sd 2.8, 10 50 90 3 7 10; depth sd 7.4, 10 50 90 143 153 163
+ours 2B v L, nobody on: a degree of his pull moves him +0.16 (0.01); quarters toward right less left +0.6; angle sd 2.9, 10 50 90 16 20 23; depth sd 7.4, 10 50 90 139 148 158
+(2024, 2025) v0 through of 1,000: over MLB's balls 189 | our sides and speeds, MLB's directions 189 | our sides, speeds and directions 199
+(2024, 2025) b1L through of 1,000: over MLB's balls 231 | our sides and speeds, MLB's directions 232 | our sides, speeds and directions 243
+(2024, 2025) b1L-F through of 1,000: over MLB's balls 220 | our sides and speeds, MLB's directions 220 | our sides, speeds and directions 233
+(2024, 2025) b1G-F through of 1,000: over MLB's balls 208 | our sides and speeds, MLB's directions 207 | our sides, speeds and directions 220
+(2026,) v0 through of 1,000: over MLB's balls 188 | our sides and speeds, MLB's directions 191 | our sides, speeds and directions 201
+(2026,) b1L through of 1,000: over MLB's balls 230 | our sides and speeds, MLB's directions 234 | our sides, speeds and directions 246
+(2026,) b1L-F through of 1,000: over MLB's balls 220 | our sides and speeds, MLB's directions 223 | our sides, speeds and directions 236
+(2026,) b1G-F through of 1,000: over MLB's balls 207 | our sides and speeds, MLB's directions 209 | our sides, speeds and directions 222
