@@ -1,0 +1,21 @@
+MLB 2024-25: the climb swing to swing 7.60, seen 5.74, its own 4.98 | direction 11.33, seen 9.91, its own 5.49
+   launch of square balls (lost under 0.03, 18211) for a degree of climb: his usual 1.12, seen 1.25, its own 0.37 (errors 0.02 0.02 0.02) | its own against the rest 0.33
+   launch of square balls (lost under 0.06, 38743) for a degree of climb: his usual 1.11, seen 1.23, its own 0.39 (errors 0.02 0.01 0.01) | its own against the rest 0.35
+   direction of square balls (30841) for a degree of the bat's: his usual 1.64, seen 1.72, its own 0.79 (errors 0.01 0.01 0.01) | its own against the rest 0.48
+      balls 95 up lost under .06 with the bat read climbing -5 to 5: their launch 10 50 90  -13.9    4.3   19.8
+      balls 95 up lost under .06 with the bat read climbing 5 to 12: their launch 10 50 90   -4.5   12.3   27.2
+      balls 95 up lost under .06 with the bat read climbing 12 to 20: their launch 10 50 90    2.1   18.7   33.7
+MLB 2026: the climb swing to swing 7.60, seen 5.82, its own 4.88 | direction 11.34, seen 9.95, its own 5.43
+   launch of square balls (lost under 0.03, 6969) for a degree of climb: his usual 1.14, seen 1.32, its own 0.32 (errors 0.04 0.03 0.02) | its own against the rest 0.28
+   launch of square balls (lost under 0.06, 16778) for a degree of climb: his usual 1.08, seen 1.24, its own 0.39 (errors 0.02 0.02 0.02) | its own against the rest 0.36
+   direction of square balls (13434) for a degree of the bat's: his usual 1.61, seen 1.70, its own 0.76 (errors 0.01 0.01 0.01) | its own against the rest 0.47
+      balls 95 up lost under .06 with the bat read climbing -5 to 5: their launch 10 50 90  -13.3    4.0   18.8
+      balls 95 up lost under .06 with the bat read climbing 5 to 12: their launch 10 50 90   -3.9   11.9   26.6
+      balls 95 up lost under .06 with the bat read climbing 12 to 20: their launch 10 50 90    3.0   18.6   32.9
+r2: the climb swing to swing 6.36, seen 4.68, its own 4.31 | direction 11.66, seen 11.66, its own 0.00
+   launch of square balls (lost under 0.03, 49613) for a degree of climb: his usual 1.41, seen 1.44, its own 1.35 (errors 0.01 0.01 0.01) | its own against the rest 0.96
+   launch of square balls (lost under 0.06, 106151) for a degree of climb: his usual 1.36, seen 1.49, its own 1.29 (errors 0.01 0.01 0.01) | its own against the rest 0.95
+   direction of square balls (85017) for a degree of the bat's: his usual 1.44, seen 1.44, its own 25425.98 (errors 0.01 0.00 22123.85) | its own against the rest 17699.39
+      balls 95 up lost under .06 with the bat read climbing -5 to 5: their launch 10 50 90  -12.2    1.9   16.3
+      balls 95 up lost under .06 with the bat read climbing 5 to 12: their launch 10 50 90   -2.6   11.4   26.5
+      balls 95 up lost under .06 with the bat read climbing 12 to 20: their launch 10 50 90    5.4   21.4   37.1

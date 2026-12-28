@@ -1,0 +1,24 @@
+MLB 2024-25 631 hitter-seasons | true spread ad 3.06 aa 3.22 front 3.03 tl 3.82 pulled 7.88 rest 4.16
+          ad    aa  front    tl  pulled  rest
+ad      1.00  0.04   0.31 -0.05    0.71  0.44
+aa      0.04  1.00   0.14  0.31    0.60 -0.10
+front   0.31  0.14   1.00 -0.13    0.24 -0.72
+tl     -0.05  0.31  -0.13  1.00    0.19  0.09
+pulled  0.71  0.60   0.24  0.19    1.00  0.30
+rest    0.44 -0.10  -0.72  0.09    0.30  1.00
+MLB 2026 321 hitter-seasons | true spread ad 3.25 aa 3.22 front 3.12 tl 3.94 pulled 8.31 rest 4.23
+          ad    aa  front    tl  pulled  rest
+ad      1.00  0.02   0.35  0.01    0.71  0.43
+aa      0.02  1.00   0.19  0.28    0.55 -0.17
+front   0.35  0.19   1.00 -0.02    0.28 -0.69
+tl      0.01  0.28  -0.02  1.00    0.20  0.03
+pulled  0.71  0.55   0.28  0.20    1.00  0.28
+rest    0.43 -0.17  -0.69  0.03    0.28  1.00
+r2 1290 hitter-seasons | true spread ad 1.33 ad_path 1.58 aa 3.33 front 0.65 pulled 4.91 rest 0.48
+           ad  ad_path    aa  front  pulled  rest
+ad       1.00     0.57 -0.16   1.00    0.29  1.00
+ad_path  0.57     1.00  0.66   0.57    0.93  0.57
+aa      -0.16     0.66  1.00  -0.16    0.84 -0.17
+front    1.00     0.57 -0.16   1.00    0.29  1.00
+pulled   0.29     0.93  0.84   0.29    1.00  0.29
+rest     1.00     0.57 -0.17   1.00    0.29  1.00

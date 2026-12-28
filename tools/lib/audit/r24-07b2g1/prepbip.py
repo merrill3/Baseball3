@@ -1,0 +1,9 @@
+# 7b2g1: MLB's balls in play, 2024 to 2026 (fetch.sh bip), with the bat's readings, count and pitch: /root/w/b.pkl.   python3 -I prepbip.py     (fouls and misses come from the day files: prepall.py)
+import pandas as pd,numpy as np,glob; from multiprocessing import Pool
+C='game_pk game_date at_bat_number batter pitcher events des stand p_throws balls strikes launch_speed launch_angle hc_x hc_y hit_distance_sc attack_angle attack_direction swing_path_tilt intercept_ball_minus_batter_pos_y_inches intercept_ball_minus_batter_pos_x_inches plate_x plate_z release_speed pitch_type bat_speed swing_length pfx_x pfx_z'.split()
+def one(f): return pd.read_csv(f,low_memory=False,usecols=C)
+if __name__=='__main__':
+    with Pool(4) as P: d=pd.concat(P.map(one,sorted(glob.glob('/root/w/bip/bip-*.csv'))),ignore_index=True).drop_duplicates(['game_pk','at_bat_number'])
+    d=d[~d.des.fillna('').str.contains(r'\bbunt')].drop(columns='des'); d['y']=d.game_date.str[:4].astype(int); d['mo']=d.game_date.str[5:7].astype(int); d['R']=d.stand=='R'; s=np.where(d.R,-1.,1.); d['p']=np.degrees(np.arctan2(d.hc_x-126,205-d.hc_y))*s
+    d['ad']=-d.attack_direction; d['aa']=d.attack_angle; d['front']=d.intercept_ball_minus_batter_pos_y_inches; d['tl']=d.swing_path_tilt; d['ins']=d.plate_x*s; d['z']=d.plate_z; d['ev']=d.launch_speed; d['la']=d.launch_angle; d['same']=d.stand==d.p_throws; d['fair']=True; d['b']=d.balls; d['s']=d.strikes
+    d.drop(columns='stand p_throws balls strikes hc_x hc_y attack_angle attack_direction swing_path_tilt intercept_ball_minus_batter_pos_y_inches plate_x plate_z launch_speed launch_angle game_date'.split()).to_pickle('/root/w/b.pkl'); print(len(d)); print(d.groupby('y')[['ad','aa','front','tl','bat_speed']].agg(['mean','std',lambda x:x.notna().mean()]).round(2).T.to_string()); print(d.pitch_type.value_counts().to_dict())
