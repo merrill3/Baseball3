@@ -2,7 +2,7 @@
 import numpy as np,pandas as pd,json,os,subprocess,sys; HERE=os.path.dirname(os.path.abspath(__file__)); TMP='/root/w/h6'; os.makedirs(TMP,exist_ok=True)
 # the real parks' height over the sea, ft (public figures, rounded)
 ELEV=dict(AZ=1080,ATL=1050,BAL=30,BOS=20,CHC=600,CWS=595,CIN=490,CLE=660,COL=5190,DET=600,HOU=45,KC=860,LAA=160,LAD=510,MIA=10,MIL=600,MIN=815,NYM=10,NYY=40,ATH=25,PHI=20,PIT=730,SD=20,SEA=15,SF=10,STL=455,TB=45,TEX=545,TOR=270,WSH=25)
-IN='ev la p L aa spinZ cutZ dragZ airZ elev'.split(); OUT='r dir t r5 dir5 s0 hrs fence hr1 clear fence1 k1 top _a _b _c'.split()
+IN='ev la p L aa spinZ cutZ dragZ airZ elev'.split(); OUT='r dir t r5 dir5 s0 hrs fence hr1 clear fence1 k1 top t5 t2 _c'.split()
 def fly(d,name='x',levers=None,mul=None,aim=True,parks=4,seed=1,air=''):
     f='%s/%s.in'%(TMP,name); d[IN].values.astype('f4').tofile(f); e=dict(os.environ,LEVERS=json.dumps(levers or {}),MUL=json.dumps(mul or {}),AIM='1' if aim else '0',PARKS=str(parks),SEED=str(seed),AIR=air); P=[subprocess.Popen(['node',HERE+'/fly.js',f,f+'.out',str(i),'4'],env=e) for i in range(4)]
     assert all(p.wait()==0 for p in P); o=np.concatenate([np.fromfile('%s.out.%d'%(f,i),'f4') for i in range(4)]).reshape(-1,16).astype(float); assert len(o)==len(d); [os.remove('%s.out.%d'%(f,i)) for i in range(4)]; return pd.DataFrame(o,columns=OUT,index=d.index)
