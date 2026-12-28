@@ -1,0 +1,63 @@
+{
+ "asked": {
+  "from 2, an outfielder has it": {
+   "plays": 2743,
+   "clean": 0,
+   "luck": 0
+  },
+  "from 3, an infielder has it": {
+   "plays": 515,
+   "clean": 0,
+   "luck": 0
+  },
+  "from 2, an infielder has it": {
+   "plays": 1034,
+   "clean": 0,
+   "luck": 0
+  },
+  "from 1, an outfielder has it": {
+   "plays": 4037,
+   "clean": 0,
+   "luck": 0
+  },
+  "from 3, an outfielder has it": {
+   "plays": 1535,
+   "clean": 1535,
+   "luck": 0
+  },
+  "from 1, an infielder has it": {
+   "plays": 1483,
+   "clean": 0,
+   "luck": 0
+  }
+ },
+ "run": {
+  "from 2, an outfielder has it": {
+   "plays": 978,
+   "clean": 0,
+   "luck": 0
+  },
+  "from 3, an outfielder has it": {
+   "plays": 1243,
+   "clean": 0,
+   "luck": 1243
+  },
+  "from 3, an infielder has it": {
+   "plays": 5,
+   "clean": 0,
+   "luck": 0
+  }
+ },
+ "oddsAsked": 4740,
+ "oddsMovedLuck": 0,
+ "hits": 38188,
+ "elsewhere": {
+  "clean": 0,
+  "luck": 0
+ },
+ "inside": {
+  "clean": 1535,
+  "luck": 1243
+ },
+ "problems": 0
+}
