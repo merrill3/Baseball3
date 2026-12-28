@@ -1,0 +1,12 @@
+one  all    85 outs: largest gap 0.23 at +0.19 s, as large by luck 0.001; the whole line 0.002
+one  24-25  60 outs: largest gap 0.26 at +0.08 s, as large by luck 0.001; the whole line 0.002
+one  2026   25 outs: largest gap 0.16 at +0.10 s, as large by luck 0.493; the whole line 0.342
+     five bands, edges slid by | -0.20: 0.0044 -0.15: 0.0111 -0.10: 0.0025 -0.05: 0.0009 -0.00: 0.0002 +0.05: 0.0074 +0.10: 0.0732 +0.15: 0.0478 +0.20: 0.0134
+two  all    85 outs: largest gap 0.12 at +0.08 s, as large by luck 0.152; the whole line 0.107
+two  24-25  60 outs: largest gap 0.16 at +0.08 s, as large by luck 0.088; the whole line 0.133
+two  2026   25 outs: largest gap 0.19 at +0.43 s, as large by luck 0.269; the whole line 0.288
+     five bands, edges slid by | -0.20: 0.2121 -0.15: 0.3075 -0.10: 0.1069 -0.05: 0.0054 -0.00: 0.0006 +0.05: 0.0157 +0.10: 0.1596 +0.15: 0.0817 +0.20: 0.0436
+own  all    85 outs: largest gap 0.53 at +0.19 s, as large by luck 0.000; the whole line 0.000
+own  24-25  60 outs: largest gap 0.56 at +0.19 s, as large by luck 0.000; the whole line 0.000
+own  2026   25 outs: largest gap 0.48 at +0.23 s, as large by luck 0.000; the whole line 0.000
+     five bands, edges slid by | -0.20: 0.0000 -0.15: 0.0000 -0.10: 0.0000 -0.05: 0.0000 -0.00: 0.0000 +0.05: 0.0000 +0.10: 0.0000 +0.15: 0.0000 +0.20: 0.0000

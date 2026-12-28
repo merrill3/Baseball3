@@ -1,0 +1,11 @@
+saved at 6, 12, 21 ft/s: half 0.11 0.21 0.36 | whole 0.21 0.41 0.69
+  none                           +0.0; on 2026 +0.0 | home 0.32 luck 0.37 asks +0.04; speed worth 0.073 | width 0.42, inside distance 0.56
+      outs on its own seconds | one: MLB 12 42 26 18 2, read 23 41 18 16 3, misfit by luck 0.0936 | two: MLB 4 18 33 33 13, read 6 26 21 33 14, misfit by luck 0.0660
+  lets go nearer (half)          +4.8; on 2026 +4.3 | home 0.39 luck 0.40 asks +0.03; speed worth 0.080 | width 0.43, inside distance 0.58
+      outs on its own seconds | one: MLB 13 39 28 18 2, read 24 40 16 16 4, misfit by luck 0.0202 | two: MLB 4 20 26 38 13, read 7 25 20 32 16, misfit by luck 0.2840
+  + throw at half his speed      +3.1; on 2026 +6.8 | home 0.49 luck 0.44 asks +0.02; speed worth 0.083 | width 0.46, inside distance 0.59
+      outs on its own seconds | one: MLB 12 40 27 18 4, read 26 36 17 16 5, misfit by luck 0.0151 | two: MLB 5 18 26 38 14, read 8 23 19 32 18, misfit by luck 0.1515
+  + throw at all of it, runs on  -5.5; on 2026 +4.7 | home 0.66 luck 0.54 asks -0.00; speed worth 0.099 | width 0.53, inside distance 0.59
+      outs on its own seconds | one: MLB 12 34 26 19 9, read 28 31 15 18 8, misfit by luck 0.0059 | two: MLB 5 20 20 40 15, read 10 22 15 30 23, misfit by luck 0.0515
+  free, levels off               +7.4; on 2026 +8.4 | home 0.52 luck 0.45 asks +0.01; speed worth 0.085 | width 0.47, inside distance 0.59
+      outs on its own seconds | one: MLB 14 41 21 19 5, read 27 36 16 17 5, misfit by luck 0.1022 | two: MLB 6 20 28 32 14, read 9 25 19 30 17, misfit by luck 0.1600
