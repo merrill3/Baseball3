@@ -1,0 +1,41 @@
+price of a try after the catch (one gone, two gone): third 0.67 0.89, home 0.74 0.33
+
+third to home, a fly, 561's percentiles: the game's own clock (turn 0 to .5 home, none to third): 10 25 50 75 90 all: -0.18 0.30 0.94 1.39 1.71
+  220 to 250 ft: 246, went 28, out 16.2 | -0.69 -0.44 -0.17
+  250 to 280 ft: 683, went 74, out 8.3 | -0.29 +0.04 +0.39
+  280 to 310 ft: 1052, went 97, out 1.3 | +0.23 +0.67 +1.07
+  310 to 450 ft: 1977, went 100, out 0.0 | +0.95 +1.39 +1.88
+
+second to third, a fly, 561's percentiles: the game's own clock (turn 0 to .5 home, none to third): 10 25 50 75 90 all: -1.04 -0.66 -0.16 0.35 0.68
+  220 to 250 ft: 537, went 6, out 0.0 | -1.62 -1.05 -0.38
+  250 to 280 ft: 1508, went 14, out 6.1 | -1.26 -0.82 -0.04
+  280 to 310 ft: 2151, went 22, out 3.9 | -0.91 -0.44 +0.36
+  310 to 450 ft: 4269, went 56, out 1.1 | -0.41 +0.29 +0.84
+
+third to home, a fly, without its catch to release (the hand sum's): 10 25 50 75 90 all: -1.11 -0.63 0.01 0.46 0.78
+  220 to 250 ft: 246, went 28, out 16.2 | -1.62 -1.37 -1.10
+  250 to 280 ft: 683, went 74, out 8.3 | -1.22 -0.89 -0.54
+  280 to 310 ft: 1052, went 97, out 1.3 | -0.70 -0.26 +0.14
+  310 to 450 ft: 1977, went 100, out 0.0 | +0.02 +0.46 +0.95
+
+second to third, a fly, without its catch to release (the hand sum's): 10 25 50 75 90 all: -1.97 -1.59 -1.09 -0.58 -0.25
+  220 to 250 ft: 537, went 6, out 0.0 | -2.55 -1.98 -1.31
+  250 to 280 ft: 1508, went 14, out 6.1 | -2.19 -1.75 -0.97
+  280 to 310 ft: 2151, went 22, out 3.9 | -1.84 -1.37 -0.57
+  310 to 450 ft: 4269, went 56, out 1.1 | -1.34 -0.64 -0.09
+
+third to home, a fly, 561's build: + .42 home, turn on both, start .74: 10 25 50 75 90 all: 0.19 0.66 1.31 1.76 2.09
+  220 to 250 ft: 246, went 28, out 16.2 | -0.36 -0.06 +0.24
+  250 to 280 ft: 683, went 74, out 8.3 | +0.06 +0.42 +0.79
+  280 to 310 ft: 1052, went 97, out 1.3 | +0.58 +1.05 +1.45
+  310 to 450 ft: 1977, went 100, out 0.0 | +1.30 +1.76 +2.26
+
+second to third, a fly, 561's build: + .42 home, turn on both, start .74: 10 25 50 75 90 all: -0.98 -0.48 0.15 0.79 1.14
+  220 to 250 ft: 537, went 6, out 0.0 | -1.63 -1.04 -0.26
+  250 to 280 ft: 1508, went 14, out 6.1 | -1.25 -0.73 +0.16
+  280 to 310 ft: 2151, went 22, out 3.9 | -0.75 -0.22 +0.78
+  310 to 450 ft: 4269, went 56, out 1.1 | -0.06 +0.71 +1.31
+
+real	0m0.797s
+user	0m0.503s
+sys	0m0.294s

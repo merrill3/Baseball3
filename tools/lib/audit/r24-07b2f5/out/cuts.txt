@@ -1,0 +1,81 @@
+
+all
+  all                      | 24-25 under 10  1192: MLB  77, ours  48, +0.69 (0.03) s | 24-25 10 to 20  2100: MLB  79, ours  70, +0.44 (0.04) s | 2026 under 10   591: MLB  74, ours  48, +0.63 (0.04) s | 2026 10 to 20   966: MLB  77, ours  69, +0.37 (0.06) s
+
+launch
+  -90 to 0                 | 24-25 under 10   405: MLB  75, ours  41, +0.65 (0.05) s | 24-25 10 to 20     0: too few | 2026 under 10   217: MLB  70, ours  41, +0.55 (0.06) s | 2026 10 to 20     0: too few
+  0 to 5                   | 24-25 under 10   323: MLB  79, ours  48, +0.80 (0.06) s | 24-25 10 to 20     0: too few | 2026 under 10   161: MLB  74, ours  46, +0.64 (0.08) s | 2026 10 to 20     0: too few
+  5 to 10                  | 24-25 under 10   464: MLB  78, ours  55, +0.66 (0.06) s | 24-25 10 to 20     0: too few | 2026 under 10   213: MLB  79, ours  56, +0.78 (0.10) s | 2026 10 to 20     0: too few
+  10 to 14                 | 24-25 under 10     0: too few | 24-25 10 to 20   785: MLB  82, ours  69, +0.63 (0.07) s | 2026 under 10     0: too few | 2026 10 to 20   359: MLB  80, ours  66, +0.57 (0.09) s
+  14 to 20                 | 24-25 under 10     0: too few | 24-25 10 to 20  1315: MLB  77, ours  70, +0.32 (0.06) s | 2026 under 10     0: too few | 2026 10 to 20   607: MLB  76, ours  71, +0.23 (0.08) s
+
+exit speed
+  0 to 80                  | 24-25 under 10   113: MLB  71, ours  42, +0.46 (0.08) s | 24-25 10 to 20   194: MLB  50, ours  40, +0.18 (0.06) s | 2026 under 10    53: MLB  75, ours  46, +0.53 (0.11) s | 2026 10 to 20    89: MLB  43, ours  38, +0.09 (0.10) s
+  80 to 90                 | 24-25 under 10   191: MLB  69, ours  33, +0.68 (0.06) s | 24-25 10 to 20   380: MLB  65, ours  45, +0.54 (0.06) s | 2026 under 10    97: MLB  72, ours  34, +0.66 (0.09) s | 2026 10 to 20   185: MLB  63, ours  47, +0.41 (0.09) s
+  90 to 100                | 24-25 under 10   448: MLB  79, ours  44, +0.76 (0.05) s | 24-25 10 to 20   615: MLB  79, ours  64, +0.66 (0.07) s | 2026 under 10   232: MLB  70, ours  42, +0.65 (0.07) s | 2026 10 to 20   303: MLB  82, ours  66, +0.73 (0.11) s
+  100 to 105               | 24-25 under 10   270: MLB  76, ours  55, +0.68 (0.08) s | 24-25 10 to 20   455: MLB  89, ours  86, +0.46 (0.19) s | 2026 under 10   126: MLB  76, ours  50, +0.74 (0.11) s | 2026 10 to 20   188: MLB  89, ours  86, +0.38 (0.25) s
+  105 to 125               | 24-25 under 10   170: MLB  89, ours  72, +0.83 (0.13) s | 24-25 10 to 20   456: MLB  91, ours  93, -0.28 (0.12) s | 2026 under 10    83: MLB  83, ours  79, +0.23 (0.24) s | 2026 10 to 20   201: MLB  88, ours  93, -0.51 (0.12) s
+
+degrees out by the mark
+  -60 to -45               | 24-25 under 10    30: too few | 24-25 10 to 20    81: MLB  99, ours  97, +0.42 (1.20) s | 2026 under 10    16: too few | 2026 10 to 20    42: MLB  98, ours  97, +0.17 (1.33) s
+  -45 to -43               | 24-25 under 10   184: MLB  93, ours  70, +0.65 (0.09) s | 24-25 10 to 20   298: MLB  93, ours  84, +0.47 (0.11) s | 2026 under 10    88: MLB  91, ours  66, +0.70 (0.15) s | 2026 10 to 20   107: MLB  92, ours  87, +0.27 (0.19) s
+  -43 to -41               | 24-25 under 10   261: MLB  89, ours  51, +0.85 (0.07) s | 24-25 10 to 20   278: MLB  85, ours  72, +0.52 (0.09) s | 2026 under 10   121: MLB  86, ours  51, +0.78 (0.10) s | 2026 10 to 20   145: MLB  83, ours  69, +0.54 (0.14) s
+  -41 to -38               | 24-25 under 10   235: MLB  72, ours  24, +0.95 (0.05) s | 24-25 10 to 20   480: MLB  63, ours  56, +0.34 (0.09) s | 2026 under 10   123: MLB  59, ours  20, +0.76 (0.07) s | 2026 10 to 20   199: MLB  62, ours  49, +0.47 (0.10) s
+  38 to 41                 | 24-25 under 10   141: MLB  39, ours  17, +0.56 (0.08) s | 24-25 10 to 20   369: MLB  61, ours  52, +0.39 (0.10) s | 2026 under 10    72: MLB  40, ours  22, +0.41 (0.10) s | 2026 10 to 20   210: MLB  59, ours  59, +0.01 (0.16) s
+  41 to 43                 | 24-25 under 10   128: MLB  67, ours  45, +0.43 (0.08) s | 24-25 10 to 20   274: MLB  82, ours  70, +0.49 (0.10) s | 2026 under 10    64: MLB  72, ours  46, +0.57 (0.12) s | 2026 10 to 20   126: MLB  87, ours  75, +0.53 (0.15) s
+  43 to 45                 | 24-25 under 10   181: MLB  82, ours  66, +0.41 (0.08) s | 24-25 10 to 20   230: MLB  95, ours  83, +0.78 (0.17) s | 2026 under 10    85: MLB  86, ours  71, +0.49 (0.16) s | 2026 10 to 20   102: MLB  96, ours  85, +0.72 (0.26) s
+  45 to 60                 | 24-25 under 10    32: too few | 24-25 10 to 20    90: MLB  97, ours  98, -0.20 (0.24) s | 2026 under 10    22: too few | 2026 10 to 20    35: too few
+
+side, and pulled or not
+  left, pulled             | 24-25 under 10   508: MLB  92, ours  60, +0.95 (0.07) s | 24-25 10 to 20   895: MLB  84, ours  78, +0.37 (0.08) s | 2026 under 10   224: MLB  88, ours  60, +0.75 (0.08) s | 2026 10 to 20   385: MLB  84, ours  76, +0.42 (0.10) s
+  left, other way          | 24-25 under 10   202: MLB  66, ours  20, +0.80 (0.06) s | 24-25 10 to 20   242: MLB  59, ours  41, +0.48 (0.08) s | 2026 under 10   124: MLB  59, ours  19, +0.74 (0.07) s | 2026 10 to 20   108: MLB  56, ours  36, +0.53 (0.12) s
+  right, pulled            | 24-25 under 10   250: MLB  80, ours  68, +0.35 (0.08) s | 24-25 10 to 20   669: MLB  84, ours  80, +0.25 (0.09) s | 2026 under 10   146: MLB  78, ours  67, +0.33 (0.11) s | 2026 10 to 20   371: MLB  81, ours  80, +0.09 (0.11) s
+  right, other way         | 24-25 under 10   232: MLB  51, ours  26, +0.54 (0.06) s | 24-25 10 to 20   294: MLB  65, ours  43, +0.70 (0.08) s | 2026 under 10    97: MLB  56, ours  27, +0.57 (0.09) s | 2026 10 to 20   102: MLB  61, ours  41, +0.54 (0.12) s
+
+feet our man runs
+  0 to 40                  | 24-25 under 10     0: too few | 24-25 10 to 20     0: too few | 2026 under 10     0: too few | 2026 10 to 20     0: too few
+  40 to 60                 | 24-25 under 10    18: too few | 24-25 10 to 20    45: MLB  38, ours   5, +1.14 (0.11) s | 2026 under 10     4: too few | 2026 10 to 20    19: too few
+  60 to 80                 | 24-25 under 10   382: MLB  58, ours  16, +0.78 (0.04) s | 24-25 10 to 20   479: MLB  55, ours  31, +0.65 (0.05) s | 2026 under 10   209: MLB  54, ours  15, +0.73 (0.05) s | 2026 10 to 20   238: MLB  53, ours  32, +0.53 (0.07) s
+  80 to 100                | 24-25 under 10   636: MLB  87, ours  58, +0.63 (0.04) s | 24-25 10 to 20  1058: MLB  82, ours  77, +0.23 (0.05) s | 2026 under 10   294: MLB  83, ours  59, +0.53 (0.06) s | 2026 10 to 20   473: MLB  83, ours  78, +0.23 (0.07) s
+  100 to 200               | 24-25 under 10   156: MLB  89, ours  92, -0.14 (0.11) s | 24-25 10 to 20   518: MLB  96, ours  96, +0.05 (0.11) s | 2026 under 10    84: MLB  93, ours  92, +0.07 (0.19) s | 2026 10 to 20   236: MLB  94, ours  94, -0.05 (0.20) s
+
+degrees between his run and the ball's path (0: chasing it, 180: meeting it)
+  0 to 45                  | 24-25 under 10     0: too few | 24-25 10 to 20     0: too few | 2026 under 10     0: too few | 2026 10 to 20     0: too few
+  45 to 70                 | 24-25 under 10   147: MLB  94, ours  93, +0.07 (0.28) s | 24-25 10 to 20  1073: MLB  91, ours  93, -0.31 (0.09) s | 2026 under 10    81: MLB  90, ours  93, -0.29 (0.38) s | 2026 10 to 20   480: MLB  91, ours  93, -0.28 (0.15) s
+  70 to 90                 | 24-25 under 10   317: MLB  87, ours  68, +0.60 (0.08) s | 24-25 10 to 20   468: MLB  84, ours  65, +0.74 (0.08) s | 2026 under 10   147: MLB  89, ours  71, +0.63 (0.13) s | 2026 10 to 20   221: MLB  82, ours  65, +0.62 (0.11) s
+  90 to 110                | 24-25 under 10   398: MLB  78, ours  38, +0.76 (0.05) s | 24-25 10 to 20   334: MLB  61, ours  33, +0.64 (0.06) s | 2026 under 10   189: MLB  72, ours  36, +0.72 (0.07) s | 2026 10 to 20   149: MLB  64, ours  39, +0.49 (0.08) s
+  110 to 135               | 24-25 under 10   281: MLB  61, ours  20, +0.75 (0.05) s | 24-25 10 to 20   200: MLB  34, ours  18, +0.36 (0.07) s | 2026 under 10   150: MLB  57, ours  19, +0.64 (0.06) s | 2026 10 to 20   105: MLB  32, ours  17, +0.35 (0.09) s
+  135 to 181               | 24-25 under 10    49: MLB  51, ours  34, +0.34 (0.14) s | 24-25 10 to 20    25: too few | 2026 under 10    24: too few | 2026 10 to 20    11: too few
+
+seconds till ours has it
+  0 to 3.5                 | 24-25 under 10    20: too few | 24-25 10 to 20    51: MLB  39, ours   5, +1.10 (0.11) s | 2026 under 10     7: too few | 2026 10 to 20    23: too few
+  3.5 to 4                 | 24-25 under 10   229: MLB  52, ours  12, +0.82 (0.05) s | 24-25 10 to 20   257: MLB  48, ours  18, +0.73 (0.06) s | 2026 under 10   133: MLB  47, ours  10, +0.74 (0.06) s | 2026 10 to 20   113: MLB  42, ours  20, +0.53 (0.09) s
+  4 to 4.5                 | 24-25 under 10   451: MLB  79, ours  38, +0.72 (0.04) s | 24-25 10 to 20   442: MLB  66, ours  46, +0.48 (0.05) s | 2026 under 10   196: MLB  71, ours  37, +0.60 (0.06) s | 2026 10 to 20   224: MLB  67, ours  48, +0.43 (0.08) s
+  4.5 to 5                 | 24-25 under 10   320: MLB  88, ours  68, +0.48 (0.06) s | 24-25 10 to 20   664: MLB  84, ours  83, +0.04 (0.07) s | 2026 under 10   167: MLB  90, ours  69, +0.57 (0.09) s | 2026 10 to 20   302: MLB  86, ours  81, +0.21 (0.10) s
+  5 to 9                   | 24-25 under 10   172: MLB  90, ours  93, -0.16 (0.12) s | 24-25 10 to 20   686: MLB  96, ours  96, -0.00 (0.12) s | 2026 under 10    88: MLB  90, ours  94, -0.28 (0.20) s | 2026 10 to 20   304: MLB  94, ours  95, -0.19 (0.21) s
+
+the wall first, in ours (share of its tosses)
+  0 to 0.1                 | 24-25 under 10   832: MLB  71, ours  35, +0.71 (0.03) s | 24-25 10 to 20   659: MLB  56, ours  35, +0.49 (0.04) s | 2026 under 10   418: MLB  67, ours  34, +0.65 (0.04) s | 2026 10 to 20   311: MLB  51, ours  35, +0.35 (0.06) s
+  0.1 to 0.5               | 24-25 under 10   153: MLB  90, ours  67, +0.73 (0.12) s | 24-25 10 to 20   246: MLB  81, ours  56, +0.91 (0.10) s | 2026 under 10    72: MLB  92, ours  70, +0.79 (0.23) s | 2026 10 to 20   121: MLB  81, ours  58, +0.77 (0.15) s
+  0.5 to 1.01              | 24-25 under 10   207: MLB  92, ours  90, +0.17 (0.20) s | 24-25 10 to 20  1195: MLB  91, ours  92, -0.14 (0.10) s | 2026 under 10   101: MLB  89, ours  90, -0.10 (0.29) s | 2026 10 to 20   534: MLB  92, ours  91, +0.02 (0.17) s
+
+feet from home, ours
+  0 to 240                 | 24-25 under 10   110: MLB  61, ours  32, +0.48 (0.08) s | 24-25 10 to 20    86: MLB  41, ours  38, +0.05 (0.09) s | 2026 under 10    46: MLB  67, ours  35, +0.56 (0.12) s | 2026 10 to 20    36: too few
+  240 to 270               | 24-25 under 10   344: MLB  62, ours  23, +0.72 (0.05) s | 24-25 10 to 20   241: MLB  43, ours  21, +0.48 (0.06) s | 2026 under 10   194: MLB  59, ours  24, +0.65 (0.06) s | 2026 10 to 20   115: MLB  45, ours  23, +0.48 (0.09) s
+  270 to 300               | 24-25 under 10   392: MLB  83, ours  45, +0.82 (0.06) s | 24-25 10 to 20   362: MLB  70, ours  41, +0.74 (0.06) s | 2026 under 10   186: MLB  78, ours  45, +0.72 (0.08) s | 2026 10 to 20   177: MLB  67, ours  45, +0.51 (0.09) s
+  300 to 330               | 24-25 under 10   306: MLB  91, ours  81, +0.52 (0.11) s | 24-25 10 to 20   805: MLB  89, ours  81, +0.57 (0.09) s | 2026 under 10   148: MLB  89, ours  81, +0.40 (0.15) s | 2026 10 to 20   363: MLB  89, ours  80, +0.63 (0.14) s
+  330 to 420               | 24-25 under 10    40: MLB  92, ours  96, -0.66 (0.57) s | 24-25 10 to 20   606: MLB  90, ours  95, -0.55 (0.07) s | 2026 under 10    17: too few | 2026 10 to 20   275: MLB  89, ours  95, -0.61 (0.09) s
+
+feet from home, MLB's mark
+  0 to 215                 | 24-25 under 10   231: MLB  70, ours  49, +0.51 (0.07) s | 24-25 10 to 20   122: MLB  66, ours  60, +0.19 (0.12) s | 2026 under 10   136: MLB  66, ours  48, +0.44 (0.09) s | 2026 10 to 20    68: MLB  65, ours  56, +0.18 (0.12) s
+  215 to 245               | 24-25 under 10   234: MLB  66, ours  40, +0.57 (0.07) s | 24-25 10 to 20   251: MLB  71, ours  58, +0.37 (0.09) s | 2026 under 10   109: MLB  57, ours  40, +0.36 (0.09) s | 2026 10 to 20   135: MLB  67, ours  58, +0.30 (0.12) s
+  245 to 275               | 24-25 under 10   296: MLB  71, ours  43, +0.58 (0.06) s | 24-25 10 to 20   487: MLB  72, ours  64, +0.32 (0.08) s | 2026 under 10   124: MLB  73, ours  44, +0.65 (0.09) s | 2026 10 to 20   228: MLB  71, ours  63, +0.32 (0.11) s
+  275 to 305               | 24-25 under 10   212: MLB  84, ours  50, +0.95 (0.09) s | 24-25 10 to 20   562: MLB  75, ours  69, +0.33 (0.09) s | 2026 under 10   118: MLB  80, ours  47, +0.87 (0.12) s | 2026 10 to 20   238: MLB  76, ours  69, +0.39 (0.14) s
+  305 to 420               | 24-25 under 10   219: MLB 100, ours  63, +2.50 (0.00) s | 24-25 10 to 20   678: MLB  92, ours  80, +1.01 (0.10) s | 2026 under 10   104: MLB  97, ours  62, +1.65 (0.35) s | 2026 10 to 20   297: MLB  91, ours  82, +0.71 (0.17) s
+
+batter's speed
+  0 to 26                  | 24-25 under 10   154: MLB  65, ours  27, +1.02 (0.09) s | 24-25 10 to 20   330: MLB  71, ours  59, +0.68 (0.12) s | 2026 under 10    82: MLB  73, ours  24, +1.20 (0.12) s | 2026 10 to 20   159: MLB  72, ours  63, +0.52 (0.21) s
+  26 to 27                 | 24-25 under 10   272: MLB  75, ours  38, +0.79 (0.06) s | 24-25 10 to 20   472: MLB  75, ours  65, +0.46 (0.09) s | 2026 under 10   137: MLB  72, ours  38, +0.77 (0.08) s | 2026 10 to 20   212: MLB  76, ours  67, +0.43 (0.13) s
+  27 to 28                 | 24-25 under 10   334: MLB  78, ours  48, +0.65 (0.05) s | 24-25 10 to 20   601: MLB  80, ours  70, +0.44 (0.07) s | 2026 under 10   149: MLB  70, ours  51, +0.46 (0.08) s | 2026 10 to 20   261: MLB  79, ours  69, +0.40 (0.11) s
+  28 to 29                 | 24-25 under 10   309: MLB  83, ours  61, +0.51 (0.06) s | 24-25 10 to 20   498: MLB  83, ours  76, +0.31 (0.08) s | 2026 under 10   156: MLB  78, ours  57, +0.46 (0.08) s | 2026 10 to 20   238: MLB  79, ours  72, +0.27 (0.11) s
+  29 to 32                 | 24-25 under 10   123: MLB  83, ours  67, +0.39 (0.10) s | 24-25 10 to 20   199: MLB  85, ours  78, +0.30 (0.12) s | 2026 under 10    67: MLB  79, ours  69, +0.22 (0.12) s | 2026 10 to 20    96: MLB  82, ours  76, +0.22 (0.15) s

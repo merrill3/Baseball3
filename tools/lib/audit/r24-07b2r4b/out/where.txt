@@ -1,0 +1,18 @@
+under 10, lines  went  1385: MLB 186 265 319 | ours 247 286 327 | MLB less ours -109 -16 +37 | off our wall 21 of 100
+under 10, lines  held   434: MLB 185 238 279 | ours 235 262 306 | MLB less ours -85 -24 +11 | off our wall  7 of 100
+  left           went   888: MLB 179 263 319 | ours 245 284 327 | MLB less ours -112 -16 +35 | off our wall 19 of 100
+  left           held   190: MLB 174 225 276 | ours 228 257 304 | MLB less ours -98 -30 +8 | off our wall  6 of 100
+  right          went   497: MLB 195 271 319 | ours 251 290 327 | MLB less ours -103 -15 +38 | off our wall 26 of 100
+  right          held   244: MLB 195 250 284 | ours 241 267 306 | MLB less ours -76 -20 +12 | off our wall  8 of 100
+under 10, not    went   499: MLB 200 270 341 | ours 241 284 339 | MLB less ours -80 -10 +41 | off our wall  9 of 100
+under 10, not    held 13154: MLB 190 252 288 | ours 244 265 292 | MLB less ours -79 -14 +20 | off our wall  1 of 100
+10 to 20, lines  went  2628: MLB 233 292 334 | ours 275 326 335 | MLB less ours -75 -23 +15 | off our wall 63 of 100
+10 to 20, lines  held   745: MLB 215 269 310 | ours 236 276 333 | MLB less ours -54 -13 +15 | off our wall 23 of 100
+10 to 20, not    went  3431: MLB 285 347 386 | ours 295 356 386 | MLB less ours -50 -6 +35 | off our wall 62 of 100
+10 to 20, not    held 14524: MLB 235 280 317 | ours 248 277 323 | MLB less ours -43 +2 +28 | off our wall  7 of 100
+20 up, lines     went  1158: MLB 223 306 341 | ours 228 321 336 | MLB less ours -34 -4 +21 | off our wall 50 of 100
+20 up, lines     held   614: MLB 199 238 288 | ours 199 239 291 | MLB less ours -22 +1 +18 | off our wall  6 of 100
+20 up, not       went  2703: MLB 298 367 397 | ours 328 375 393 | MLB less ours -34 -2 +16 | off our wall 77 of 100
+20 up, not       held  3803: MLB 218 251 288 | ours 221 249 284 | MLB less ours -18 +3 +18 | off our wall  2 of 100
+
+under 10 at the lines, by feet from home MLB had it: 150 to 210: 261, went 69 | 210 to 240: 330, went 61 | 240 to 270: 440, went 72 | 270 to 300: 337, went 79 | 300 to 330: 343, went 97 | 330 to 400: 41, went 100

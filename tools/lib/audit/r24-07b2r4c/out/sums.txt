@@ -1,0 +1,4 @@
+a fly, home              share of a full turn 0.00 0.82 1.00 | ours, glove to hand 1.00 1.39 1.50 | what the plays say, glove to hand and anything more at the base 1.43 1.69 1.78 | the fit adds +0.33 in the middle
+a fly, third             share of a full turn 0.00 0.85 1.00 | ours, glove to hand 0.95 1.00 1.00 | what the plays say, glove to hand and anything more at the base 1.10 1.38 1.45 | the fit adds +0.34 in the middle
+a hit, home (two out)    share of a full turn 0.00 0.12 0.63 | ours, glove to hand 0.95 1.04 1.31 | what the plays say, glove to hand and anything more at the base 1.73 1.80 1.99 | the fit adds +0.75 in the middle
+a hit, third (two out)   share of a full turn 0.00 0.15 0.67 | ours, glove to hand 0.95 1.06 1.33 | what the plays say, glove to hand and anything more at the base 1.40 1.49 1.67 | the fit adds +0.41 in the middle

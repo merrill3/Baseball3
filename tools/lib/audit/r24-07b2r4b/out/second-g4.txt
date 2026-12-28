@@ -1,0 +1,19 @@
+g4x 
+(2024, 2025), the batter to second: MLB > the build, seconds that match > with a growing pick-up, seconds that match > ours
+  under 10  | lines 1192: 77 > 48 +0.69 > 49 +0.66 > 60 | gaps 5770: 4 > 2 +0.57 > 2 +0.50 > 3 | center 3195: 3 > 2 +0.26 > 2 +0.17 > 3 | all 10157: 12 > 7 +0.56 > 8 +0.50 > 9
+  10 to 20  | lines 2100: 79 > 70 +0.44 > 69 +0.45 > 75 | gaps 7660: 19 > 20 -0.08 > 20 -0.16 > 21 | center 3432: 15 > 14 +0.21 > 14 +0.16 > 15 | all 13192: 28 > 26 +0.22 > 26 +0.20 > 28
+  20 up     | lines 1330: 65 > 68 -0.10 > 65 -0.01 > 77 | gaps 3373: 45 > 45 +0.03 > 44 +0.07 > 47 | center 1589: 35 > 33 +0.15 > 33 +0.23 > 36 | all 6292: 46 > 47 -0.02 > 46 +0.05 > 51
+  all       | lines 4622: 74 > 64 +0.37 > 63 +0.39 > 72 | gaps 16803: 19 > 19 +0.17 > 19 +0.14 > 20 | center 8216: 14 > 13 +0.21 > 13 +0.18 > 14 | all 29641: 26 > 24 +0.27 > 24 +0.28 > 26
+(2026,), the batter to second: MLB > the build, seconds that match > with a growing pick-up, seconds that match > ours
+  under 10  | lines 591: 74 > 48 +0.63 > 49 +0.60 > 59 | gaps 2810: 4 > 2 +0.55 > 2 +0.47 > 3 | center 1568: 3 > 2 +0.22 > 2 +0.12 > 3 | all 4969: 12 > 7 +0.52 > 8 +0.46 > 9
+  10 to 20  | lines 966: 77 > 69 +0.37 > 69 +0.38 > 75 | gaps 3713: 18 > 18 -0.13 > 19 -0.22 > 20 | center 1654: 14 > 13 +0.22 > 13 +0.18 > 14 | all 6333: 26 > 25 +0.18 > 25 +0.15 > 27
+  20 up     | lines 637: 70 > 70 +0.03 > 67 +0.12 > 78 | gaps 1712: 44 > 43 +0.07 > 43 +0.12 > 46 | center 804: 35 > 34 +0.22 > 33 +0.31 > 36 | all 3153: 47 > 46 +0.08 > 45 +0.15 > 50
+  all       | lines 2194: 74 > 64 +0.37 > 63 +0.39 > 72 | gaps 8235: 18 > 18 +0.13 > 18 +0.11 > 19 | center 4026: 14 > 13 +0.22 > 13 +0.20 > 14 | all 14455: 26 > 23 +0.26 > 23 +0.27 > 26
+
+MLB > the build > with a growing pick-up > ours 
+(2024, 2025) first to third, a single   | 0 out 28 > 22 > 23 > 54 | 1 out 30 > 22 > 23 > 54 | 2 out 39 > 40 > 40 > 63
+(2024, 2025) second to home, a single   | 0 out 47 > 38 > 38 > 68 | 1 out 59 > 57 > 58 > 73 | 2 out 93 > 97 > 98 > 96
+(2024, 2025) first to home, a double    | 0 out 33 > 29 > 33 > 40 | 1 out 39 > 43 > 46 > 46 | 2 out 65 > 79 > 81 > 77
+(2026,) first to third, a single   | 0 out 30 > 22 > 23 > 53 | 1 out 28 > 22 > 23 > 53 | 2 out 41 > 41 > 42 > 65
+(2026,) second to home, a single   | 0 out 47 > 39 > 40 > 68 | 1 out 61 > 59 > 60 > 73 | 2 out 93 > 97 > 98 > 97
+(2026,) first to home, a double    | 0 out 27 > 29 > 32 > 40 | 1 out 41 > 44 > 48 > 46 | 2 out 64 > 78 > 80 > 76
