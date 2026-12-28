@@ -29399,3 +29399,88 @@ No seasons, so nothing on strikeouts, walks, runs, homers, outs, infield hits, t
 No sheet; every gate is **not** reached at once. **I'd do next:** (a) rule on the hang as a mechanism; (b) one more paper reading of link 1: how far under the ball by the swing's own hang, sized on the fifths above, hang held at Savant's 33; (c) if the upper tail comes back, write it in the scratch engine and spend 615 to 618. If it doesn't, the hang is refused for the turn and kept as the reason for the direction only.
 
 Files: `tools/lib/audit/r24-07b2g6/` (`plan.md` told and got; `link1.py`, `fit1.py`, `foul2.py`, `fit2.py`, `fit3.py`, `hang.py`, `hang2.py`, `blind.py`; `out/`). Lever off `7aa3cff8`, all checks passed.
+
+## 627. Step 7b2g7: the hung bat (paper). **On MLB's own balls the mechanism is real: MLB's bat and launch in, the hung collision gives the fair ball's direction with r .86, against .72 from where the bat points and .73 from a level bat, and it asks .95 of Savant's hang in each of three years. But the turn still asks .66, and the reason is now named: a bat hung at 33 degrees can't send a ball more than about 57 degrees up off its path, and MLB does that with 3 to 8 of 100 touched balls, ours with about 1. No word for how far under the bat goes can mend a ceiling.** The links don't agree: no seasons, 615 to 618 unopened. No sheet (Dec 28, 2026; a cloud session on `claude/r24-07b2g1b`; nothing in `js/`)
+
+🚩 **Slips, mended:** (1) part 2's first fit let near-vertical balls set the answer (size .23): void. (2) Its second kept balls by the swing's own hang only, which made "each swing's own hang" look worth far more than it is (r .85 against .69 scrambled). The fair control says .855 to .860 against .845 to .850. The numbers here are the fair ones.
+
+### 1. The hang in MLB (929,000 swings of 50 mph up; each year within .4 of the others)
+| | 5 10 25 50 75 90 95 |
+|---|---|
+| all | 21 23 28 **32** 37 41 43 (sd 6.8) |
+| pitch under 1.5 ft / 2 to 2.5 / over 3.5 | middle 37.7 / 33.3 / 23.0 |
+| far away / middle / far in | middle 29.2 / 32.2 / 35.4 |
+| four-seam / curve | middle 30.7 / 33.5 |
+| left / right; two strikes / fewer | 32.9 / 31.7; 31.8 / 32.5 |
+
+- **Between hitters a true spread of 3.9 degrees** (half on half .99); **inside one, place and kind out, 3.3** (told 3.5 to 5: a little under).
+- **Side matters more than told:** +3.8 a foot inward (told under 2: missed). Kind adds up to 3.3 inside a hitter, against a four-seamer (told under 1.5: missed). Speed and strikes add nothing.
+- Tied to depth and climb inside a hitter: met 1 in deeper goes with .15 steeper, a degree less climb with .08 steeper.
+- **Swings with none:** of the balls in play whose bat is tracked, at most .02 of 100 lack a hang, in every one of 59 files. In the last eight files 3 to 5 of 100 balls in play have no bat at all (half or more in the first two weeks of 2024), and they are picked: 1 to 4 mph harder, launch 6 to 11 degrees lower. *Misses and fouls with none can't be seen in the swing file, which holds only swings with one.* The camera's error in the hang isn't told by anything here.
+- **What our game would draw it from:** 32.3, plus the hitter's own (sd 3.9), -6.4 a foot of height (-1.1 a foot squared), +3.8 a foot in, sinker -.8, cutter -1.3, slider -2.5, curve -3.3, change -2.4, less .15 an inch further out and .08 a degree of climb (each against the hitter's usual), and chance of sd 3.0. *Drawn that way ours reads 21 24 28 32 37 41 43.*
+
+### 2. The mechanism on MLB alone (fair balls, launch -30 to 50; about 27,000 a year)
+| Direction given by | r, 2024 2025 2026 | Gain per 1,000 balls |
+|---|---|---|
+| where the bat points, sized | .717 .724 .727 | 368 380 380 |
+| a level bat's collision | .727 .733 .735 | 379 388 388 |
+| all hung at 32 | .848 .851 .853 | 650 656 658 |
+| hangs scrambled inside height and direction (control) | .845 .848 .850 | 631 639 643 |
+| **each swing's own** | **.855 .857 .860** | 673 677 680 |
+
+- **Hang asked, times Savant's: .95 .95 .95.** A made-up world where the truth is 1 reads .96 to .98; where it is .7, .71.
+- Each swing's own hang adds about 40 to the scrambled; the made-up world adds 25 where the hang is all true and nothing where it says nothing. **So the average hang does nearly all the work, and the swing's own is real but small.**
+- One number of ours, a middle of about +13 to the pull side. *A bat not square to its own path would do that (guess).*
+- Left over: sd 9.9; 7 on hard balls, 18 on weak ones. By hang, flat to steep, -1.2 to +2.2; by hand +1.9 left, -1.4 right; balls met pointing past 22 degrees run 10 less to the pull side than given.
+
+### 3. The turn with each swing's own hang
+| | Turn table | 2025 |
+|---|---|---|
+| hang at 1.00, off-center words fitted, .024 in further under a degree | 1,172 | 1,167 |
+| hang freed: asks **.66** (**.56** with unread fouls at the edge) | 338 | 330 |
+| **thin undercut balls (turn over 40) left out:** asks **.83** | 202 | |
+| the same, held at 1.00 | 245 | |
+
+- **Further under by hang is there but small** (.024 in a degree; .019 at the edge); the fifths go from 177 to 162 only.
+- **The ceiling (measured).** Of 100 touched balls, those turned more than 90 less their own swing's hang, flat to steep: **MLB 3.1 4.7 5.8 6.8 8.5; ours .3 .6 .7 .9 1.2.** Five degrees past it 1.1 to 4.4 against 0 to .3. A hang error of 3 put on ours changes nothing much (1.9 at most).
+- They are 78 of 100 fouls, weak (74 mph in the middle, 78 for other undercut balls), and come where the bat points -1 to 22. *Three causes would look alike from here (guess): the barrel hangs less at contact than the path Savant measures; thin contact lifts a ball more than a round bat and ball allow; Savant's launch or climb is wrong on them.*
+- Control: our own balls with a hang of 1.00 read back as 1.00.
+- **At the edge bound the partial tables ask .32 to .38,** because the unread fouls leave them at uneven rates by direction; I wouldn't use those.
+
+### 4. Foul or fair, and direction, on that
+| | MLB 2025 | `g8` played | hang 1.00 | hang .66 |
+|---|---|---|---|---|
+| direction table | | 798 | 790 | 1,958 |
+| stretch asked of the collision's turn sideways | 1 | | .90 | 1.32 |
+| foul table | | 1,057 | 400 | 560 |
+| fouls by depth | 76 59 45 40 55 72 | 66 52 45 45 58 81 | 69 50 36 38 66 87 | 70 52 40 38 61 85 |
+| fouls of 100 touched | 51.1 | 51.0 | 47.9 | 48.5 |
+| fair launch over 50 / over 60 / under 0 | 10.0 / 5.6 / 29.3 | 10.7 / 6.0 / 28.8 | 7.6 / 2.6 / 26.7 | 6.8 / 3.0 / 31.0 |
+| hard low direction 10 50 90 | -20 19 37 | -18 15 37 | **-18 15 39** | -16 14 39 |
+
+- **Fouls furthest out are the topped and level balls:** ours 93 89 88 79 62 48 of 100 by turn, MLB 80 69 67 64 62 65. The bats there point alike (27 and 26), so ours pull those balls too far: part 2's "10 less to the pull side than given" is the same thing seen on MLB alone.
+- Hard low balls the other way are nearly right.
+- Two numbers are not usable as they stand: the glance's slope ran off to 15 (a hard edge at 1.93 in) and the scatter's growth hadn't settled. MLB alone (part 2) gives the scatter better: about 12 plus 55 to 65 times the speed lost, on all launches.
+
+### Do the links agree?
+**No.** Turn .66 (.56 to .66 by bound), direction .95 on MLB alone and .90 in our replay. With the thin undercut balls out the turn asks .83 and pays little at 1.00. **So most of the gap is those thin balls (measured), not all of it.** By the brief: no seasons.
+
+### For an outside question
+1. Is Savant's `swing_path_tilt` the tilt of the sweet spot's path only? How far does the bat's own axis hang from that plane at contact, in degrees (vertical bat angle against path tilt), and does it differ for balls met under the center?
+2. On thin undercut contact, what is known of launch above the contact normal: friction, the ball flattening, the seams?
+3. How far off is Savant's launch angle on weak pop-ups and on balls fouled back?
+4. Does the bat trail or lead its path at contact by some 13 degrees?
+
+### Told and got
+Held: the hang's middle and spread; half on half; scrambled costs under a tenth; under by hang .01 to .03; over 50 under 8; the turn's hang under .85; the ceiling (told twice MLB over ours, got 5 to 10 times); fouls furthest out 80 or more; direction within 5 of 100 of 777. Missed: side and kind; the r's (both told too low); foul table under 350 (400); hard low 10th -15 (got -18, nearer MLB than told); the turn without thin balls .85 to 1.1 (.83); over-ceiling balls over 80 of 100 fouls (78).
+
+### Decisions (Claude's defaults)
+1. No seasons, no scratch engine: the links disagree. 2. How far under by hang sized on how the turn *changes* across the fifths, not its level. 3. Part 2 read on launch -30 to 50, in MLB and the made-up world alike. 4. The grip along the bat at the engine's own .714; freed, it doesn't bring the links together (925 at .38).
+
+### Not verified
+No strikeouts, runs, homers, outs, pair gates or hitters' spreads; exit speed still carried from `g8`. The camera's error in hang (0 and 3 tried). The three causes above the ceiling. The curve in flight is our game's own, taken off MLB's landings.
+
+### What a sheet would hold, and next (for a ruling)
+No sheet; every gate is **not** reached at once. **I'd do next:** the outside questions first, since question 1 could close the gap by itself: the bat could hang 21 to 28 degrees where the path hangs 33. Then, if nothing closes it, one paper trial of the hang at 1.00 with the thin undercut contact as its own named piece, sized on the ceiling's table alone.
+
+Files: `tools/lib/audit/r24-07b2g7/` (`plan.md`; `hang.py`, `none.py`, `mech.py` with the collision as `hit3`, `mech2.py`, `mech3.py`, `fit7.py`, `part3.py`, `part3b.py`, `part4.py`; `out/`). Lever off `7aa3cff8`, all checks passed.

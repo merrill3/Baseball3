@@ -29,3 +29,4 @@ Context at the start: a second compaction hasn't come; parts 1 to 4 should fit, 
 ### Told before two follow-ups are read
 - With the thin undercut balls set aside (turn over 35 left out of both), the turn asks .85 to 1.1 of Savant's hang (5 in 10).
 - The balls over the ceiling are mostly fouls (over 80 of 100) and weak (6 in 10).
+**Got (follow-ups and part 4):** thin balls out, the turn asks .83 (told .85 to 1.1: missed); over-ceiling balls 78 of 100 fouls (told over 80: missed). Foul table 400 (told under 350: missed); fouls furthest out 87 (held); direction 790 (held); hard low 10th -18 (better than told). **Links don't agree; no seasons; 615 to 618 unopened.** `state.md` 627.

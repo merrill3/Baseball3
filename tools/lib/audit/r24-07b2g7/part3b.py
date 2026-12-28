@@ -1,0 +1,11 @@
+from fit7 import *; x,D=our7(); E=EVEN(); E=E[E.swing_path_tilt.notna()]; one=np.ones(len(x)); c=cell1(x); S0=json.load(open(ME7+'/out/p3-%s.json'%HOW))['W1']; T1=hist1(E.u.values,cell1(E),E.w.values)
+B=['mid','sp','rise','hc']
+for top,lab in ((17,'all'),(12,'turn under 40'),(11,'under 35'),(9,'under 20')):
+    F=lambda v,W=S0:res1(hist1(turn7(x,D,mk7(v,B,W))[0],c,one)[:,:top],T1[:,:top]); W,f=fit(F,B,S0); g=[(res1(hist1(turn7(x,D,dict(W,hc=h))[0],c,one)[:,:top],T1[:,:top])**2).sum() for h in (.5,.7,.85,1.)]; W1,f1=fit(lambda v:F(np.r_[v,1.]),B[:3],S0); print('%s %-14s hang asked %.2f, left %.0f; held at 1: %.0f'%(HOW,lab,W['hc'],f,f1),{k:round(W[k],3) for k in B},flush=True)
+if HOW=='shared':
+    H=E.swing_path_tilt.values; k=(E.u.values>95-H); f=(E.c==1).values; w=E.w.values; r=np.random.default_rng(1)
+    # the camera's error in the climb and hang alone: how many can it lift over? put on again, and see what it adds
+    print('over the ceiling + 5: %.2f of 100 touched; with the camera\'s error put on a second time (climb 3.6, hang 3) %.2f'%(100*w[k].sum()/w.sum(),100*(w*(E.u.values+r.normal(0,3.6,len(E))>95-H+r.normal(0,3,len(E)))).sum()/w.sum()))
+    e=E.launch_speed.values; print('they are fouls %.0f of 100 (all undercut past 30: %.0f); speed 10 50 90 %s (past 30 %s)'%(100*w[k&f].sum()/w[k].sum(),100*w[(E.u>30)&f].sum()/w[E.u>30].sum(),T(np.nanquantile(e[k],[.1,.5,.9]),'%.0f'),T(np.nanquantile(e[(E.u>30)&~k],[.1,.5,.9]),'%.0f')))
+    print('of 100 touched over it, by where the bat points',T([100*w[k&(np.digitize(E.ad,AB)==i)].sum()/w[np.digitize(E.ad,AB)==i].sum() for i in range(7)]),'| ours',T([100*(turn7(x,D,S0)[0]>95-x.hm.values)[np.digitize(x.ad,AB)==i].mean() for i in range(7)])); print('   height',T([100*w[k&(np.digitize(E.z,ZB6)==i)].sum()/w[np.digitize(E.z,ZB6)==i].sum() for i in range(4)]),'kind',T([100*w[k&(E.t.map(KG)==i).values].sum()/w[(E.t.map(KG)==i).values].sum() for i in range(6)]))
+    q=E[(E.c==2)&E.land.notna()&(abs(E.land)<=45)]; kk=(q.u>95-q.swing_path_tilt).values; m=(q.u>30).values&~kk; print('fair ones: direction less pointing 10 50 90, over the ceiling',T((q.land-q.ad)[kk].quantile([.1,.5,.9]),'%.0f'),'| undercut past 30 but under it',T((q.land-q.ad)[m].quantile([.1,.5,.9]),'%.0f'))
