@@ -1,0 +1,10 @@
+# 7b2f6g (588), 3: MLB's deflected balls: who touched them first, by the written play; and MLB's plays charged to third short second, 85 up, had but a hit: how many the pitcher touched first, by feet aside.   python3 -W ignore defl.py [YEARS=2026]
+import sys; sys.argv=['x','v0']+[a for a in sys.argv[1:] if '=' in a]
+from sec import *; import re
+j=pd.read_pickle('/root/w/j.pkl'); j['ab']=j.game_pk*1000+j.at_bat_number; j=j.drop_duplicates('ab'); w='pitcher|catcher|first baseman|second baseman|third baseman|shortstop'
+j['by']=j.des.fillna('').str.extract(r'deflected by (%s)'%w)[0]; j['late']=j.des.fillna('').str.contains('nfield single|slow|soft'); n=j[j.y.isin(YR)&(j.launch_angle<10)&(j.launch_speed>=85)]
+print(YR,'low balls 85 up in Savant\'s plays',len(n),'| deflected, first touched by (of 1,000 of them):',{k:round(1000*v/len(n),1) for k,v in n.by.value_counts().items()}); d=n[n.by=='pitcher']; print('  the pitcher\'s: scored to position',d.hit_location.value_counts().sort_index().to_dict(),'| hits %.0f, outs %.0f of 100'%(100*d.hit.mean(),100*(d.out==1).mean()))
+m=pd.read_pickle('/root/w/same.pkl'); m=m[m.y.isin(YR)]; m['by']=m.ab.map(j.set_index('ab').by); m['P']=(m.by=='pitcher')*1.; m['O']=(m.by.notna()&(m.by!='pitcher'))*1.; h=m[(m.hit>0)&(m.st==1)]
+for p in (5,6,4):
+    x=h[h.pos==p]; print(' %s had but a hit, by feet aside 0 5 10 15 20 25-30: of all his balls %s | of them touched first by the pitcher, of 100 %s | by an infielder %s'%(PN[p],*[f5([100*np.average(z,weights=v) if len(v) else np.nan for z,v in r]) for r in ([(((m.hit>0)&(m.st==1))[k]*1.,m.w[k]) for k in [(m.pos==p)&(m.own.abs()>=a)&(m.own.abs()<a+5) for a in range(0,30,5)]],[(x.P[k],x.w[k]) for k in [(x.own.abs()>=a)&(x.own.abs()<a+5) for a in range(0,30,5)]],[(x.O[k],x.w[k]) for k in [(x.own.abs()>=a)&(x.own.abs()<a+5) for a in range(0,30,5)]])]))
+t=h[h.by.isna()].des.fillna(''); print(' not deflected, words:',{k:round(100*t.str.contains(k).mean()) for k in ('ground ball','line drive','soft','sharp','throwing error','fielding error')})

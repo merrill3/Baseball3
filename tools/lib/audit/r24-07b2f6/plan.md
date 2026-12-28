@@ -74,3 +74,41 @@
 4. Legs: MLB's plays ask for a first step .10 to .18 s later than ours at third; the speed isn't held apart from it (7 in 10).
 5. The bench: a later step alone lets 8 to 15 more of 1,000 through; the narrower start at third takes back 2 to 5; the floor's ball alone adds 4 to 8. Together with a start narrowed still 5 to 12 too many. "Close to him" isn't mended by any (8 in 10).
 **Rules set now.** Bench tosses are reads: each candidate at the size this paper measures, once, alone and together; no size moved after balls through are seen; none is an arm and none is judged against the gates. Fielders drawn again for errors. 2026 apart. Balls through charged both ways. Lateral balls (his run mostly to the side) are read apart from "In" where it matters.
+
+# 7b2f6f (report 583), the men or the balls: what I told, and when
+**Before any measuring of this step** (Dec 28, 2026). Read: the brief, 582a, the code of `defense()` and `inPlay()`. *Seen while reading, so not guesses:*
+- 🚩 **The bench throws MLB's own balls,** aimed along MLB's written direction. So 582's "our balls lie farther from our men" can't be the bat's doing there: directions are the same by construction. What differs is where the men stand, who is charged, Savant's point, and the hits its table lacks.
+- Our men lean .2 x 1.94 = .39 degrees for each SD of the hitter's Swing Path, and on the bench that hitter is a made-up one with no tie to the ball. In a season he is the man at bat.
+**Told:**
+1. The balls: our seasons' low balls match MLB's directions within 1.5 degrees at the 25th, 50th and 75th by side (7 in 10); the far pull end a little thinner in ours.
+2. The men: a batter whose grounders lie 1 degree more to the pull side moves the shortstop and second baseman .2 to .35 degrees, third .1 to .25; from the quarter who pull least to the most 1.5 to 3 degrees. Of the spread in angle (cells out): the batter 15 to 30 of 100, outs and bases 10 to 20 (depth far more), the fielder 5 to 10, the pitcher's hand and the count under 3 each; 40 or more left.
+3. Ours: the lean goes with a third or less of what MLB's does.
+4. Placed by the rule, .3 to .8 ft of the 2 to 3 closes (7 in 10). Savant's point and the missing hits make up another 1 to 1.5.
+5. Door, reach, third's start and starts by batter: 212 to 226 of 1,000 through (MLB 194); infield hits 40 to 48. MLB's 24 more are mostly slow rollers and balls knocked down (6 in 10).
+**Rules set now.** A batter's spray is never his own ball's: other games of the same season, shrunk to his side's middle by the number of balls. The rule for starts is sized on starts only; no number is moved after feet aside or balls through are read. One ceiling run beside it: the charged man put exactly on his Savant cell, to say what perfect starts would give. *My addition, flagged:* Savant's positioning pages by hitter (`fetch.sh hp`, used in 7b2f), which hold every man on every plate appearance, so no ball picks who is seen; a check on the slopes, not their source.
+
+# 7b2f6g (report 588), door B's bench for the whole infield: what I tell, and when
+**Before sizing any part and before any gate** (Dec 28, 2026). Read: the brief, 583a, `hot()`, `knocked()`, `firstStop()`, `inPlay()`. *Seen while reading, so not guesses:* `near2.py` (MLB's endings by seconds and feet), `defl.py`, `pc2.py`, and `ease.py`: on the very same balls, by OUR man's seconds to spare, MLB's lets half by at about -.04 s and ours (door shut) at about -.13; MLB's has it with no out on 18 of 100 at 0 to .1 s to spare, falling to 3 at .75, ours 2 above 0. Within 5 ft from .9 s up MLB's lets by 0 to 8 of 100, ours 5 to 14.
+**Rules set now.**
+- Sizing set: the plays run again of 2024-25 in games with an even number, third short second together. Judged on the odd games of 2024-25 and on all of 2026. The 66 cells are read on whole years as before.
+- The reach: one scale on 582's later steps (third .10, short .06, second .06 s), from who gets by at equal seconds to spare; positions apart only printed. The shorter dive likewise. Three readings: Savant's point as it is, .5 ft and 1 ft drawn in. **The main point is the one with Savant's point as it is, because both gates read Savant's distance as it is.** The other two and the dive are named beside it now: P0 (main), P5, P10, D0.
+- The hot ball: `at1 fall most past` and a new word, `edge` (a ball reached with little to spare is had with no out), sized on had-with-no-out and got-by among balls he has time for. The pitcher apart, on his own hits by speed. Errors aren't touched.
+- The starts are the rule of 583 (F).
+**Told:**
+1. The scale comes out .6 to 1 with Savant's point as it is, .4 to .7 at .5 ft, .2 to .5 at 1 ft (6 in 10). `past` falls from .66 to under .25 (8 in 10).
+2. The plays run again: P0 within 1.5 of 100 at short and second in both sets, third the likeliest to miss (all three: 5 in 10); feet within 1 at five of six sides or more (6 in 10).
+3. The 66 cells on Savant's ruler: 6 to 11 on 2024-25, so the gate of 6 is missed (6 in 10). Double plays fall (6 in 10).
+4. Infield hits 58 to 72 of 1,000 (MLB 71); outs of 100 70 to 71.5 on the bench.
+5. Seasons' own balls through with P0: 205 to 222; with our bat's directions swapped for MLB's, 195 to 210.
+
+**The sizes, pushed before any gate is read** (`size.py`, `size1.py`, `pit.py`; even games of 2024-25; nothing here has seen the plays run again's totals, the 66 cells, outs or infield hits' total):
+- Common: the back door shut (`way.one`); starts by 583's rule (F: third's spread is MLB's).
+- **P0 (main):** later steps x .74 (third .074, short and second .044 s); `quick` at1 .066, fall 5.53, past .55, most .45; `edge` .198 of balls reached with .052 s to spare or less, falling by e each .231 s. *Other half: scale .86, at1 .066, past .48, edge .20 .21; 2026: .96, .058, .52, .16 .23.* `most` isn't told by the plays (.3 to .8 the same).
+- **P5** (point .5 ft drawn in): x .37, .059 5.56 .62, edge .197 .239 .044. **P10** (1 ft): x .02, .050 5.57 .74, edge .195 .258 .032.
+- **D0** (no later step, dive 3 ft): .077 4.99 .69, edge .239 .225 .067. *The dive cut to 3, 2 or 1 ft fits worse the more it is cut (misfit 11,801 11,879 12,111; uncut 11,768; later step 11,584): MLB's plays now tell the two apart, for the later step.*
+- The pitcher, by his own hits by speed (15 10 13 21 27 of 100 at under 50, 50 70 85 98 mph): at1 .0057, fall 8, most .45, past 0, edge .09 flat. *`past` 0 is my default: MLB's files don't show balls that touch him and go on.*
+- First base takes the common numbers and keeps its legs (*guess*: Savant's first baseman isn't in the read).
+
+**A check on my own 583, told before it is run** (after the reads; P0 lets 228 of 1,000 of our seasons' own balls through, though those have no aim's error). If 583 is right that the bench's aim adds 14 to 20 of 1,000, then a second helping of the same error (`qJ`: every ball turned by 3.5 degrees sd more) must add about as much again to P0 with starts by the rule. If the error only spoils the tie between MLB's start and MLB's ball, it adds about 0 there. *I now tell 0 to 4 (8 in 10), so 583's "less the aim's error" column would be wrong for every arm whose starts don't know the ball.* Beside it: men who shade a share g of the way toward this ball (g .07 and .14): what g gives MLB's feet aside, and MLB's lean (`lean.py`)?
+
+**Paused here (asked by the architect), 7b2f6g.** Tossed, not yet read: `P0-FJ v0-FJ` (more aim error), `P0-G7 P0-G14 P0-sG14` (shading). *Next:* `all.py v0-F v0-FJ P0-F P0-FJ P0-G7 P0-G14`, `lean.py P0-F P0-G7 P0-G14`, `seas.py READ P0-sF P0-sG14`; then the checks' logs, section 588, merge, message. So far P0 misses both gates (cells 12 to 16 and 10 to 14 against 6; through on the plays run again -4.1 -1.7 -2.9), mends the shape close in and infield hits; what's left at third and short looks like the backhand. 583's "less the aim's error" column is in doubt until `FJ` is read.

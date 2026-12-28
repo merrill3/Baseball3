@@ -1,0 +1,110 @@
+v0-F (2024, 2025) feet aside less the true feet, our own men, balls had, 85 up (5 25 50 75 95): the cells -15.0  -6.3  +0.0  +6.2 +14.9 | Savant's distance and side -11.2  -3.1  +0.0  +3.2 +11.5 | our balls at 90 up Savant would call Back: 0.2 of 100
+v0-F   MLB (2024,) against MLB (2025,), cells past 8 of 66: on the cells 2.6, on Savant's own 3.1
+v0-F   MLB (2026,) against MLB (2024, 2025), cells past 8 of 66: on the cells 2.6, on Savant's own 0.8
+v0-F   our balls through charged by direction   the gate as it is                              past 8 of 66: 11.4 (9 to 14)
+v0-F   our balls through charged by direction   ... without our "Back" plays                   past 8 of 66: 11.6 (9 to 14)
+v0-F   our balls through charged by direction   on Savant's own distance and side, both alike  past 8 of 66: 31.8 (30 to 33)
+v0-F   our balls through charged by direction   ... if ours alone were read exactly            past 8 of 66: 27.1 (26 to 28)
+v0-F   our balls through charged to the nearest the gate as it is                              past 8 of 66: 11.8 (10 to 14)
+v0-F   our balls through charged to the nearest ... without our "Back" plays                   past 8 of 66: 13.7 (12 to 16)
+v0-F   our balls through charged to the nearest on Savant's own distance and side, both alike  past 8 of 66: 23.1 (22 to 24)
+v0-F   our balls through charged to the nearest ... if ours alone were read exactly            past 8 of 66: 21.8 (20 to 23)
+v0-F (2026,) feet aside less the true feet, our own men, balls had, 85 up (5 25 50 75 95): the cells -14.7  -6.2  +0.1  +6.3 +14.8 | Savant's distance and side -11.1  -3.0  +0.0  +3.2 +11.5 | our balls at 90 up Savant would call Back: 0.2 of 100
+v0-F   MLB (2024,) against MLB (2025,), cells past 8 of 66: on the cells 2.6, on Savant's own 3.1
+v0-F   MLB (2026,) against MLB (2024, 2025), cells past 8 of 66: on the cells 2.6, on Savant's own 0.8
+v0-F   our balls through charged by direction   the gate as it is                              past 8 of 66: 11.9 (9 to 15)
+v0-F   our balls through charged by direction   ... without our "Back" plays                   past 8 of 66: 12.0 (10 to 15)
+v0-F   our balls through charged by direction   on Savant's own distance and side, both alike  past 8 of 66: 29.4 (28 to 31)
+v0-F   our balls through charged by direction   ... if ours alone were read exactly            past 8 of 66: 27.2 (25 to 29)
+v0-F   our balls through charged to the nearest the gate as it is                              past 8 of 66: 13.1 (10 to 16)
+v0-F   our balls through charged to the nearest ... without our "Back" plays                   past 8 of 66: 14.1 (11 to 17)
+v0-F   our balls through charged to the nearest on Savant's own distance and side, both alike  past 8 of 66: 23.0 (22 to 25)
+v0-F   our balls through charged to the nearest ... if ours alone were read exactly            past 8 of 66: 22.0 (20 to 24)
+P0-F (2024, 2025) feet aside less the true feet, our own men, balls had, 85 up (5 25 50 75 95): the cells -14.9  -6.3  +0.0  +6.3 +14.9 | Savant's distance and side -11.5  -3.3  +0.0  +3.5 +11.7 | our balls at 90 up Savant would call Back: 0.1 of 100
+P0-F   MLB (2024,) against MLB (2025,), cells past 8 of 66: on the cells 2.6, on Savant's own 3.1
+P0-F   MLB (2026,) against MLB (2024, 2025), cells past 8 of 66: on the cells 2.6, on Savant's own 0.8
+P0-F   our balls through charged by direction   the gate as it is                              past 8 of 66: 3.0 (1 to 5)
+P0-F   our balls through charged by direction   ... without our "Back" plays                   past 8 of 66: 3.1 (1 to 5)
+P0-F   our balls through charged by direction   on Savant's own distance and side, both alike  past 8 of 66: 15.7 (14 to 18)
+P0-F   our balls through charged by direction   ... if ours alone were read exactly            past 8 of 66: 10.5 (9 to 12)
+P0-F   our balls through charged to the nearest the gate as it is                              past 8 of 66: 9.1 (7 to 12)
+P0-F   our balls through charged to the nearest ... without our "Back" plays                   past 8 of 66: 9.4 (7 to 12)
+P0-F   our balls through charged to the nearest on Savant's own distance and side, both alike  past 8 of 66: 12.3 (11 to 14)
+P0-F   our balls through charged to the nearest ... if ours alone were read exactly            past 8 of 66: 7.4 (7 to 8)
+P0-F (2026,) feet aside less the true feet, our own men, balls had, 85 up (5 25 50 75 95): the cells -14.8  -6.2  +0.0  +6.3 +15.1 | Savant's distance and side -11.4  -3.3  +0.0  +3.5 +11.8 | our balls at 90 up Savant would call Back: 0.1 of 100
+P0-F   MLB (2024,) against MLB (2025,), cells past 8 of 66: on the cells 2.6, on Savant's own 3.1
+P0-F   MLB (2026,) against MLB (2024, 2025), cells past 8 of 66: on the cells 2.6, on Savant's own 0.8
+P0-F   our balls through charged by direction   the gate as it is                              past 8 of 66: 5.9 (3 to 8)
+P0-F   our balls through charged by direction   ... without our "Back" plays                   past 8 of 66: 5.9 (3 to 8)
+P0-F   our balls through charged by direction   on Savant's own distance and side, both alike  past 8 of 66: 13.7 (12 to 17)
+P0-F   our balls through charged by direction   ... if ours alone were read exactly            past 8 of 66: 10.7 (9 to 14)
+P0-F   our balls through charged to the nearest the gate as it is                              past 8 of 66: 14.0 (12 to 16)
+P0-F   our balls through charged to the nearest ... without our "Back" plays                   past 8 of 66: 13.9 (12 to 17)
+P0-F   our balls through charged to the nearest on Savant's own distance and side, both alike  past 8 of 66: 9.6 (9 to 11)
+P0-F   our balls through charged to the nearest ... if ours alone were read exactly            past 8 of 66: 7.5 (6 to 9)
+P5-F (2024, 2025) feet aside less the true feet, our own men, balls had, 85 up (5 25 50 75 95): the cells -14.9  -6.3  +0.0  +6.3 +14.9 | Savant's distance and side -11.5  -3.3  +0.0  +3.4 +11.6 | our balls at 90 up Savant would call Back: 0.1 of 100
+P5-F   MLB (2024,) against MLB (2025,), cells past 8 of 66: on the cells 2.6, on Savant's own 3.1
+P5-F   MLB (2026,) against MLB (2024, 2025), cells past 8 of 66: on the cells 2.6, on Savant's own 0.8
+P5-F   our balls through charged by direction   the gate as it is                              past 8 of 66: 4.7 (2 to 7)
+P5-F   our balls through charged by direction   ... without our "Back" plays                   past 8 of 66: 4.7 (2 to 7)
+P5-F   our balls through charged by direction   on Savant's own distance and side, both alike  past 8 of 66: 20.1 (19 to 22)
+P5-F   our balls through charged by direction   ... if ours alone were read exactly            past 8 of 66: 11.5 (10 to 13)
+P5-F   our balls through charged to the nearest the gate as it is                              past 8 of 66: 9.7 (7 to 11)
+P5-F   our balls through charged to the nearest ... without our "Back" plays                   past 8 of 66: 10.2 (6 to 12)
+P5-F   our balls through charged to the nearest on Savant's own distance and side, both alike  past 8 of 66: 14.9 (13 to 17)
+P5-F   our balls through charged to the nearest ... if ours alone were read exactly            past 8 of 66: 8.8 (8 to 10)
+P5-F (2026,) feet aside less the true feet, our own men, balls had, 85 up (5 25 50 75 95): the cells -14.8  -6.2  +0.0  +6.3 +15.1 | Savant's distance and side -11.4  -3.3  +0.0  +3.5 +11.7 | our balls at 90 up Savant would call Back: 0.1 of 100
+P5-F   MLB (2024,) against MLB (2025,), cells past 8 of 66: on the cells 2.6, on Savant's own 3.1
+P5-F   MLB (2026,) against MLB (2024, 2025), cells past 8 of 66: on the cells 2.6, on Savant's own 0.8
+P5-F   our balls through charged by direction   the gate as it is                              past 8 of 66: 6.5 (4 to 9)
+P5-F   our balls through charged by direction   ... without our "Back" plays                   past 8 of 66: 6.7 (4 to 10)
+P5-F   our balls through charged by direction   on Savant's own distance and side, both alike  past 8 of 66: 16.8 (13 to 21)
+P5-F   our balls through charged by direction   ... if ours alone were read exactly            past 8 of 66: 12.9 (11 to 14)
+P5-F   our balls through charged to the nearest the gate as it is                              past 8 of 66: 13.7 (11 to 19)
+P5-F   our balls through charged to the nearest ... without our "Back" plays                   past 8 of 66: 14.0 (12 to 18)
+P5-F   our balls through charged to the nearest on Savant's own distance and side, both alike  past 8 of 66: 13.0 (11 to 16)
+P5-F   our balls through charged to the nearest ... if ours alone were read exactly            past 8 of 66: 8.6 (7 to 11)
+P10-F (2024, 2025) feet aside less the true feet, our own men, balls had, 85 up (5 25 50 75 95): the cells -14.9  -6.3  +0.0  +6.2 +14.9 | Savant's distance and side -11.4  -3.2  +0.0  +3.4 +11.6 | our balls at 90 up Savant would call Back: 0.1 of 100
+P10-F   MLB (2024,) against MLB (2025,), cells past 8 of 66: on the cells 2.6, on Savant's own 3.1
+P10-F   MLB (2026,) against MLB (2024, 2025), cells past 8 of 66: on the cells 2.6, on Savant's own 0.8
+P10-F   our balls through charged by direction   the gate as it is                              past 8 of 66: 6.9 (5 to 9)
+P10-F   our balls through charged by direction   ... without our "Back" plays                   past 8 of 66: 6.9 (5 to 9)
+P10-F   our balls through charged by direction   on Savant's own distance and side, both alike  past 8 of 66: 22.8 (21 to 24)
+P10-F   our balls through charged by direction   ... if ours alone were read exactly            past 8 of 66: 16.4 (14 to 18)
+P10-F   our balls through charged to the nearest the gate as it is                              past 8 of 66: 11.6 (9 to 13)
+P10-F   our balls through charged to the nearest ... without our "Back" plays                   past 8 of 66: 13.2 (11 to 16)
+P10-F   our balls through charged to the nearest on Savant's own distance and side, both alike  past 8 of 66: 17.6 (15 to 19)
+P10-F   our balls through charged to the nearest ... if ours alone were read exactly            past 8 of 66: 12.4 (11 to 14)
+P10-F (2026,) feet aside less the true feet, our own men, balls had, 85 up (5 25 50 75 95): the cells -14.8  -6.2  +0.0  +6.3 +15.1 | Savant's distance and side -11.3  -3.2  +0.0  +3.4 +11.7 | our balls at 90 up Savant would call Back: 0.1 of 100
+P10-F   MLB (2024,) against MLB (2025,), cells past 8 of 66: on the cells 2.6, on Savant's own 3.1
+P10-F   MLB (2026,) against MLB (2024, 2025), cells past 8 of 66: on the cells 2.6, on Savant's own 0.8
+P10-F   our balls through charged by direction   the gate as it is                              past 8 of 66: 8.5 (6 to 10)
+P10-F   our balls through charged by direction   ... without our "Back" plays                   past 8 of 66: 8.5 (6 to 10)
+P10-F   our balls through charged by direction   on Savant's own distance and side, both alike  past 8 of 66: 21.8 (20 to 25)
+P10-F   our balls through charged by direction   ... if ours alone were read exactly            past 8 of 66: 17.4 (15 to 19)
+P10-F   our balls through charged to the nearest the gate as it is                              past 8 of 66: 14.3 (12 to 18)
+P10-F   our balls through charged to the nearest ... without our "Back" plays                   past 8 of 66: 14.8 (12 to 18)
+P10-F   our balls through charged to the nearest on Savant's own distance and side, both alike  past 8 of 66: 16.8 (14 to 19)
+P10-F   our balls through charged to the nearest ... if ours alone were read exactly            past 8 of 66: 11.7 (11 to 14)
+D0-F (2024, 2025) feet aside less the true feet, our own men, balls had, 85 up (5 25 50 75 95): the cells -14.9  -6.3  +0.0  +6.3 +14.9 | Savant's distance and side -11.5  -3.3  +0.0  +3.4 +11.6 | our balls at 90 up Savant would call Back: 0.1 of 100
+D0-F   MLB (2024,) against MLB (2025,), cells past 8 of 66: on the cells 2.6, on Savant's own 3.1
+D0-F   MLB (2026,) against MLB (2024, 2025), cells past 8 of 66: on the cells 2.6, on Savant's own 0.8
+D0-F   our balls through charged by direction   the gate as it is                              past 8 of 66: 4.9 (2 to 7)
+D0-F   our balls through charged by direction   ... without our "Back" plays                   past 8 of 66: 4.8 (2 to 7)
+D0-F   our balls through charged by direction   on Savant's own distance and side, both alike  past 8 of 66: 19.7 (18 to 22)
+D0-F   our balls through charged by direction   ... if ours alone were read exactly            past 8 of 66: 11.0 (10 to 13)
+D0-F   our balls through charged to the nearest the gate as it is                              past 8 of 66: 11.2 (9 to 13)
+D0-F   our balls through charged to the nearest ... without our "Back" plays                   past 8 of 66: 11.7 (8 to 13)
+D0-F   our balls through charged to the nearest on Savant's own distance and side, both alike  past 8 of 66: 15.3 (14 to 17)
+D0-F   our balls through charged to the nearest ... if ours alone were read exactly            past 8 of 66: 9.4 (8 to 11)
+D0-F (2026,) feet aside less the true feet, our own men, balls had, 85 up (5 25 50 75 95): the cells -14.8  -6.2  +0.0  +6.3 +15.1 | Savant's distance and side -11.4  -3.3  +0.0  +3.4 +11.8 | our balls at 90 up Savant would call Back: 0.1 of 100
+D0-F   MLB (2024,) against MLB (2025,), cells past 8 of 66: on the cells 2.6, on Savant's own 3.1
+D0-F   MLB (2026,) against MLB (2024, 2025), cells past 8 of 66: on the cells 2.6, on Savant's own 0.8
+D0-F   our balls through charged by direction   the gate as it is                              past 8 of 66: 6.6 (4 to 9)
+D0-F   our balls through charged by direction   ... without our "Back" plays                   past 8 of 66: 6.6 (4 to 9)
+D0-F   our balls through charged by direction   on Savant's own distance and side, both alike  past 8 of 66: 18.3 (13 to 21)
+D0-F   our balls through charged by direction   ... if ours alone were read exactly            past 8 of 66: 13.5 (12 to 15)
+D0-F   our balls through charged to the nearest the gate as it is                              past 8 of 66: 14.5 (12 to 19)
+D0-F   our balls through charged to the nearest ... without our "Back" plays                   past 8 of 66: 14.7 (12 to 20)
+D0-F   our balls through charged to the nearest on Savant's own distance and side, both alike  past 8 of 66: 12.7 (11 to 15)
+D0-F   our balls through charged to the nearest ... if ours alone were read exactly            past 8 of 66: 8.9 (7 to 10)

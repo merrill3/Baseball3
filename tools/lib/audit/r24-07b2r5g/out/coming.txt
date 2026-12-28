@@ -1,0 +1,65 @@
+PART 1. Where the outs are. Each cell: outs of tries (what one luck, 585, expects); share of the outs and of the tries in that band
+ his speed toward home at the catch, ft/s (a guess) | under -.2 | -.2 to .2 | .2 to .4 | .4 to .8 | over .8
+   back to 0     0 of    0 ( 0.0) |  0 of    0 ( 0.0) |  1 of    1 ( 0.0) |  1 of   43 ( 0.9) |  2 of 2262 ( 1.3)
+      0 to 5     0 of    0 ( 0.0) |  0 of   12 ( 1.1) |  5 of   46 ( 3.0) |  8 of  241 ( 7.4) |  0 of  393 ( 2.1)
+      5 to 10    2 of    7 ( 0.8) |  6 of   67 (11.3) | 20 of  108 (10.0) |  7 of  168 ( 8.0) |  1 of   82 ( 0.7)
+     10 to 15    4 of   12 ( 6.1) | 10 of   49 (14.7) |  8 of   42 ( 5.2) |  2 of   61 ( 3.3) |  0 of   15 ( 0.1)
+     15 to up    2 of   13 ( 8.4) |  3 of   29 ( 9.1) |  1 of   19 ( 2.5) |  2 of   31 ( 1.7) |  0 of    6 ( 0.0)
+ feet run in | under -.2 | -.2 to .2 | .2 to .4 | .4 to .8 | over .8
+   back to 0     0 of    0 ( 0.0) |  0 of    0 ( 0.0) |  1 of    1 ( 0.0) |  1 of   43 ( 0.9) |  2 of 2262 ( 1.3)
+      0 to 20    0 of    0 ( 0.0) |  0 of   11 ( 0.9) |  4 of   34 ( 2.1) |  7 of  228 ( 7.0) |  0 of  418 ( 2.3)
+     20 to 40    0 of    2 ( 0.1) |  5 of   69 ( 9.0) | 18 of  122 (10.3) |  9 of  226 (10.3) |  1 of   77 ( 0.7)
+     40 to 60    3 of   10 ( 3.4) | 10 of   58 (15.5) | 12 of   54 ( 7.0) |  3 of   47 ( 3.1) |  0 of    1 ( 0.0)
+     60 to 90    5 of   16 ( 9.7) |  4 of   19 (10.2) |  0 of    5 ( 1.3) |  0 of    0 ( 0.0) |  0 of    0 ( 0.0)
+     90 to up    0 of    4 ( 2.2) |  0 of    0 ( 0.5) |  0 of    0 ( 0.0) |  0 of    0 ( 0.0) |  0 of    0 ( 0.0)
+  all    10 ft/s up toward home   .2 to .4 s: 9 of 35 outs, 28 of 100 tries; as many by luck 0.71 | outs of tries there 15, the others 17 | .4 to .8 s: 4.3, the others 3.5
+  all    ran in 40 ft up          .2 to .4 s: 12 of 35 outs, 27 of 100 tries; as many by luck 0.21 | outs of tries there 20, the others 15 | .4 to .8 s: 6.4, the others 3.4
+  24-25  10 ft/s up toward home   .2 to .4 s: 6 of 24 outs, 28 of 100 tries; as many by luck 0.73 | outs of tries there 15, the others 18 | .4 to .8 s: 3.3, the others 4.3
+  24-25  ran in 40 ft up          .2 to .4 s: 9 of 24 outs, 27 of 100 tries; as many by luck 0.15 | outs of tries there 24, the others 15 | .4 to .8 s: 3.6, the others 4.2
+  2026   10 ft/s up toward home   .2 to .4 s: 3 of 11 outs, 28 of 100 tries; as many by luck 0.65 | outs of tries there 14, the others 15 | .4 to .8 s: 6.5, the others 2.0
+  2026   ran in 40 ft up          .2 to .4 s: 3 of 11 outs, 28 of 100 tries; as many by luck 0.65 | outs of tries there 14, the others 15 | .4 to .8 s: 10.5, the others 1.9
+
+PART 2. A clock that levels off (seconds saved = most x (1 - e^(-x / scale))); points over no term
+  vin, luck free: most 0.46, scale 15, home 0.52 luck 0.45 asks +0.01 | saved at (6, 12, 21): 0.15 0.25 0.35 (errors 0.13 0.17 0.17; scales drawn 10 15 60 10 25 6 25 10) | +7.4 (a line +5.9, 0.20 at 15); on 2026 +8.5 | 2026 its own: scale 10, saved 0.33 0.52 0.65, +10.6
+      by scale: 3: 0.14 +1.5; 6: 0.31 +5.4; 10: 0.40 +7.1; 15: 0.46 +7.4; 25: 0.57 +7.1; 60: 1.01 +6.5
+  vin, luck .35: most 0.18, scale 25, home 0.37 luck 0.35 asks +0.04 | saved at (6, 12, 21): 0.04 0.07 0.10 | +1.7 (a line +1.5, 0.07 at 15); on 2026 +3.0 | 2026 its own: scale 10, saved 0.16 0.24 0.30, +4.9
+      by scale: 3: 0.02 +0.1; 6: 0.07 +0.9; 10: 0.11 +1.5; 15: 0.13 +1.6; 25: 0.18 +1.7; 60: 0.34 +1.6
+  fin, luck free: most 3.49, scale 250, home 0.80 luck 0.60 asks -0.04 | saved at (20, 50, 90): 0.27 0.63 1.06 (errors 0.01 0.03 0.05; scales drawn 250 250 250 250 250 250 250 250) | +23.7 (a line +24.4, 1.05 at 90); on 2026 +10.8 | 2026 its own: scale 60, saved 0.39 0.78 1.08, +13.7
+      by scale: 10: 0.04 +0.1; 20: 0.28 +3.9; 35: 0.84 +12.2; 60: 1.09 +17.9; 100: 1.65 +21.4; 250: 3.49 +23.7
+  fin, luck .35: most 0.63, scale 250, home 0.40 luck 0.35 asks +0.03 | saved at (20, 50, 90): 0.05 0.11 0.19 | +4.8 (a line +5.2, 0.20 at 90); on 2026 +5.5 | 2026 its own: scale 250, saved 0.09 0.21 0.35, +6.3
+      by scale: 10: -0.03 +0.2; 20: 0.04 +0.3; 35: 0.11 +1.7; 60: 0.19 +3.1; 100: 0.29 +4.0; 250: 0.63 +4.8
+ physics, not fitted (a man running straight back moves 4 ft/s at the middle: that costs .45): seconds saved at 260 ft, arm 88, by his speed toward home 6, 12, 21 ft/s
+  low   lets go nearer 0.04 0.09 0.15 + the throw 0.00 0.00 0.00 + no stop 0.00 0.00 0.00 = 0.04 0.09 0.15 | +4.8; on 2026 +4.3 | what a free term still wants (24-25): 0.10 more at 15 ft/s, +1.1
+  mid   lets go nearer 0.04 0.09 0.15 + the throw 0.06 0.12 0.21 + no stop 0.23 0.23 0.23 = 0.33 0.43 0.58 | -2.4; on 2026 +5.6 | what a free term still wants (24-25): -0.09 more at 15 ft/s, +0.7
+  high  lets go nearer 0.09 0.17 0.30 + the throw 0.12 0.24 0.39 + no stop 0.45 0.45 0.45 = 0.66 0.86 1.14 | -18.3; on 2026 +0.1 | what a free term still wants (24-25): -0.29 more at 15 ft/s, +5.0
+
+PART 3. With it in (24-25 fitted; outs over all three years). MLB 9 22 41 24 4 on part A's clock
+  none      home 0.32 (0.02) [2026 0.38] luck 0.37 (0.03) asks +0.04 | tries 81.8 outs of tries 2.6 | two lucks: seen 0.34 unseen 0.34 home 0.53 asks +0.25 +5.3
+     outs, one luck 16 37 21 22 4 (misfit by luck 0.0003), two 10 31 22 28 9 (0.0005) | on the new clock's own seconds: MLB 9 22 41 24 4, two lucks 10 31 22 28 9 (0.0005)
+     width pooled / inside distance: 24-25 0.40 / 0.53, 2026 0.41 / 0.49 | speed, change on the clock -0.051 (0.016; 2026 -0.070), so worth 0.073; with length 0.097; 2026 0.074 | length each 100 ft 0.800 (0.239; 2026 1.145), +13.1 points
+  low       home 0.39 (0.02) [2026 0.45] luck 0.40 (0.04) asks +0.03 | tries 81.8 outs of tries 2.6 | two lucks: seen 0.37 unseen 0.35 home 0.60 asks +0.24 +4.8
+     outs, one luck 15 37 21 23 5 (misfit by luck 0.0004), two 10 31 22 28 9 (0.0005) | on the new clock's own seconds: MLB 11 38 31 19 2, two lucks 15 34 19 24 8 (0.0146)
+     width pooled / inside distance: 24-25 0.43 / 0.52, 2026 0.44 / 0.52 | speed, change on the clock -0.044 (0.014; 2026 -0.066), so worth 0.080; with length 0.102; 2026 0.076 | length each 100 ft 0.762 (0.254; 2026 1.086), +10.2 points
+  mid       home 0.70 (0.03) [2026 0.75] luck 0.51 (0.02) asks +0.00 | tries 81.9 outs of tries 2.6 | two lucks: seen 0.47 unseen 0.39 home 0.93 asks +0.24 +4.5
+     outs, one luck 16 33 20 25 6 (misfit by luck 0.0003), two 11 29 21 29 10 (0.0002) | on the new clock's own seconds: MLB 36 45 6 11 2, two lucks 41 35 10 10 5 (0.2463)
+     width pooled / inside distance: 24-25 0.47 / 0.59, 2026 0.48 / 0.56 | speed, change on the clock -0.027 (0.016; 2026 -0.050), so worth 0.097; with length 0.136; 2026 0.082 | length each 100 ft 1.026 (0.657; 2026 0.355), +12.2 points
+  high      home 1.06 (0.03) [2026 1.13] luck 0.63 (0.04) asks -0.03 | tries 81.7 outs of tries 2.6 | two lucks: seen 0.60 unseen 0.41 home 1.30 asks +0.21 +2.7
+     outs, one luck 16 31 20 26 7 (misfit by luck 0.0001), two 12 28 20 29 11 (0.0001) | on the new clock's own seconds: MLB 79 9 6 4 2, two lucks 71 18 4 5 3 (0.2125)
+     width pooled / inside distance: 24-25 0.59 / 0.59, 2026 0.56 / 0.59 | speed, change on the clock -0.012 (0.021; 2026 -0.043), so worth 0.112; with length 0.198; 2026 0.114 | length each 100 ft 1.757 (0.920; 2026 0.705), +18.6 points
+  held luck home 0.38 (0.02) [2026 0.43] luck 0.39 (0.04) asks +0.03 | tries 81.8 outs of tries 2.6 | two lucks: seen 0.36 unseen 0.34 home 0.58 asks +0.25 +4.9
+     outs, one luck 15 37 21 22 4 (misfit by luck 0.0003), two 10 31 22 28 9 (0.0006) | on the new clock's own seconds: MLB 9 36 33 19 2, two lucks 14 34 19 24 8 (0.0076)
+     width pooled / inside distance: 24-25 0.42 / 0.52, 2026 0.42 / 0.50 | speed, change on the clock -0.046 (0.016; 2026 -0.069), so worth 0.078; with length 0.098; 2026 0.076 | length each 100 ft 0.759 (0.244; 2026 1.084), +10.9 points
+  free      home 0.52 (0.03) [2026 0.58] luck 0.45 (0.04) asks +0.01 | tries 81.7 outs of tries 2.6 | two lucks: seen 0.42 unseen 0.35 home 0.72 asks +0.22 +4.0
+     outs, one luck 15 35 21 24 5 (misfit by luck 0.0005), two 10 30 22 28 9 (0.0006) | on the new clock's own seconds: MLB 19 53 12 14 2, two lucks 26 36 16 16 6 (0.0200)
+     width pooled / inside distance: 24-25 0.47 / 0.59, 2026 0.46 / 0.54 | speed, change on the clock -0.038 (0.018; 2026 -0.048), so worth 0.086; with length 0.113; 2026 0.075 | length each 100 ft 0.759 (0.490; 2026 0.195), +8.8 points
+
+PART 4. By the turn's angle (0 = ran toward home), flies within .6 s of the price: MLB against one luck (24-25's numbers) on part A's clock, then with physics' middle in
+    0 to  30:  579 flies, tries 39.9, expected 41.8 (1.8), with it in 41.4 | 2026 44.8, 44.0 | outs 27, expected 39.1, with it in 36.2
+   30 to  60:  551 flies, tries 49.0, expected 49.6 (1.9), with it in 49.9 | 2026 47.8, 48.7 | outs 30, expected 35.7, with it in 33.8
+   60 to  90:  210 flies, tries 74.3, expected 66.5 (3.0), with it in 70.0 | 2026 73.5, 65.5 | outs 12, expected 10.3, with it in 9.4
+   90 to 120:    9 flies, tries 100.0, expected 79.1 (13.5), with it in 91.3 | 2026 100.0, 78.8 | outs 1, expected 0.3, with it in 0.1
+  120 to 180:    0 flies, tries nan, expected nan (nan), with it in nan | 2026 nan, nan | outs 0, expected 0.0, with it in 0.0
+  24-25  clock none: the turn wants +0.01 on its .45 s, +0.0 points
+  24-25  clock mid : the turn wants -0.32 on its .45 s, +4.1 points
+  2026   clock none: the turn wants +0.33 on its .45 s, +3.7 points
+  2026   clock mid : the turn wants -0.03 on its .45 s, +0.0 points
