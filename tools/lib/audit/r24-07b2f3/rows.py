@@ -1,7 +1,8 @@
+# (one at a time: get() copies its tosses to one shared file)
 # 7b2f3 (559): the judged rows for each arm, on MLB's balls that reached MLB's outfield (nobody on; r1, g2 from 557's tosses): to second of 100 hits by direction and exit speed (under 14 degrees, and 14 to 20), triples, seconds, and 548's eight bands.   python3 -W ignore rows.py ARM ..     Y=2026 for that season alone
 import sys,os,shutil; N=sys.argv[1:]; sys.argv=['x']; HD=os.path.dirname(os.path.abspath(__file__)); H=HD+'/../r24-07b2h-ground'
 src=open(H+'/out.py').read().split("D={n:get(n)")[0].split("N=sys.argv[1:]")[1]; src=src[src.index("sys.path.insert"):]; sys.path.insert(0,HD+'/../r24-07b2f2-turn'); src=src.replace("os.path.dirname(os.path.abspath(__file__))","H"); exec(src)
-YS=[int(y) for y in os.environ.get('Y','2024 2025').split()]; D={}
+SP=(30.,120.,float(os.environ.get('LV','0')),.5+float(os.environ.get('LV','0'))); YS=[int(y) for y in os.environ.get('Y','2024 2025').split()]; D={}
 for n in N: l,u=get(n); l=l[l.y.isin(YS)]; u=u[u.y.isin(YS)]; D[n]=(l,u)
 E5=((60,75),(75,85),(85,95),(95,105),(105,125)); G=(('lines',38,99),('32-38',32,38),('24-32',24,32),('gaps',12,24),('center',0,12)); one=lambda d:d.drop_duplicates('i')
 def tr(d): return 100*np.average(Z.pr(d.m2.values,0,0)*Z.pr(d.m3.values,0,0,.35),weights=1-d.pc.values) if len(d)>=40 else np.nan

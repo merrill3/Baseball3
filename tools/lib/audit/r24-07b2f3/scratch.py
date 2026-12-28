@@ -9,3 +9,7 @@ r("  function firstToBall(path, D, penalty, minR) {\n","  function firstToBall(p
 # HOP1: a liner's first hop on the grass by the ground's own rule (hop1: the friction there; null: its own rule stays)
 r("if (Q && !grass) { const o = hop(B,","if (Q && (!grass || Q.hop1)) { const o = hop(grass ? Object.assign({}, B, { bounceFric: Q.hop1 }) : B,")
 open(f,'w').write(s)
+s=open(f).read()
+# SPOT: BALL.spot.of as [feet deep, feet across], one SD, in place of one number each way
+r("      if (s) D[pos].at = [D[pos].at[0] + s * spread(g), D[pos].at[1] + s * spread(g)];","      if (Array.isArray(s)) { const a = s[0] * spread(g), b = s[1] * spread(g), p = D[pos].at, m = len(p[0], p[1]); D[pos].at = [p[0] + (a * p[0] + b * p[1]) / m, p[1] + (a * p[1] - b * p[0]) / m]; }\n      else if (s) D[pos].at = [D[pos].at[0] + s * spread(g), D[pos].at[1] + s * spread(g)];")
+open(f,'w').write(s)
