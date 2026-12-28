@@ -16,3 +16,4 @@ Fit on 2024 and 2025; 2026 apart. Settings named on every table.
 | **Plain air drag** for the flight: home less third moves by less than .05 | |
 | **On hits:** .25 to .35 of the pick-up's .33 is left | |
 | **7. Faults that cancel:** the runner's start from second and the exchange trade one for one at third; the plays can't tell them apart | |
+| *Added before playing it:* **561's price on tag-ups asks with the outs before the catch, a slip of mine.** With the outs after it and .15 s of care at third (both read off the paper above), four seasons (104 to 107): third on a fly by outs 40 and 28 (MLB 39 27; the build 35 34); home on a fly 85 (82; 81), outs 2 of 100 tries (2.3; 1.0) | |
