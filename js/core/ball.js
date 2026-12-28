@@ -169,7 +169,8 @@
         // (bounceOn; Session 21: every bounce took that share, so a skimming grounder slowed as much as a steep chop). An air ball's
         // first bounce on the outfield grass has a floor and a friction of its own (BALL.grassOn, grassFric; launched at 10+ degrees,
         // BALL.grassFrom ft or more out): a flat liner keeps more of its speed than a steep one (521).
-        const grass = first && c.la >= 10 && r >= B.grassFrom, floor = grass ? B.grassOn : B.bounceOn;
+        // With BALL.ground.first on, that bounce goes by the ground's rule like every other (559, 560).
+        const grass = first && c.la >= 10 && r >= B.grassFrom && !(Q && Q.first), floor = grass ? B.grassOn : B.bounceOn;
         const kept = Math.max(floor, 1 - (grass ? B.grassFric : B.bounceFric) * (1 + B.bounceUp) * Math.abs(vh) / Math.max(1, Math.abs(vr)));
         if (Q && !grass) { const o = hop(B, vr, Math.abs(vh), wall ? 0 : rim); vr = o[0]; vh = o[1]; rim = o[2]; }
         else { if (Q) rim += 2.5 * vr * (1 - kept); vh = -vh * B.bounceUp; vr *= kept; } // on the grass its own rule takes the speed, and that friction turns the ball
@@ -1221,13 +1222,19 @@
     // Where each fielder happens to stand on this pitch (BALL.spot, feet each way): not every one stands on MLB's average spot.
     for (const pos in D) {
       const s = pos === 'C' ? 0 : OUTF[pos] ? B.spot.of : B.spot.inf;
-      if (s) D[pos].at = [D[pos].at[0] + s * spread(g), D[pos].at[1] + s * spread(g)];
+      if (s && typeof s === 'object') D[pos].at = around(D[pos].at, s[pos] || s, spread(g), spread(g)); // [deep, across] (560)
+      else if (s) D[pos].at = [D[pos].at[0] + s * spread(g), D[pos].at[1] + s * spread(g)];
     }
     const S = new Script(D), play = playOut(g, contact, D, offense(g, steal, g.pitch, contact), flight(contact, g.park), S);
     play.script = S.done();
     // sp: the direction where the ball was fielded, as Savant has it (state.md 507); contact.sp stays the direction off the bat.
     if (!play.foul) play.sp = Math.round(S.dir * 10) / 10;
     return play;
+  }
+  // A spot moved by his own luck: two draws, one along the line from home, one across it, at sd [deep, across] feet.
+  function around(at, sd, deep, across) {
+    const m = len(at[0], at[1]), a = deep * sd[0] / m, b = across * sd[1] / m;
+    return [at[0] * (1 + a) + at[1] * b, at[1] * (1 + a) - at[0] * b];
   }
   function spread(g) { return Math.max(-2.5, Math.min(2.5, g.rng.normal(0, 1))); }
   // A foul at t: the ball is dead and the runners go back. extra: { err: the fielder who dropped it }.

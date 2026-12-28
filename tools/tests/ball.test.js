@@ -405,6 +405,33 @@ module.exports = function (t) {
     assert.deepStrictEqual(late(3, [0, 240], 'CF', 'LF'), [0, 0], 'not somebody who took it from the catcher of the ball');
   });
 
+  t.test('step 7b2f4 (lever, off): outfielders start at a spread of their own deep and across, by position', () => {
+    // Where each outfielder starts, less his spot without luck: [feet deeper, feet to the right], over 3,000 balls.
+    const list = fair().slice(0, 100), spread = (of) => {
+      const e = setup({ tune: (B3) => { B3.tune.BALL.spot.of = of; } }), z = setup({ tune: (B3) => { B3.tune.BALL.spot.of = 0; } }), sd = {};
+      const starts = (env) => { const o = []; for (let k = 0; k < 30; k++) plays(env, list).forEach((x) => o.push(x.p.script.fielders)); return o; };
+      const a = starts(e), b = starts(z);
+      for (const pos of ['LF', 'CF', 'RF']) { let d2 = 0, x2 = 0; a.forEach((f, i) => { const p = f[pos][0], q = b[i][pos][0], m = Math.hypot(q[1], q[2]), dx = p[1] - q[1], dy = p[2] - q[2]; d2 += Math.pow((dx * q[1] + dy * q[2]) / m, 2); x2 += Math.pow((dx * q[2] - dy * q[1]) / m, 2); }); sd[pos] = [Math.sqrt(d2 / a.length), Math.sqrt(x2 / a.length)]; }
+      return sd;
+    };
+    const near = (got, want, why) => got.forEach((v, i) => assert.ok(Math.abs(v - want[i]) < 0.08 * want[i], why + ': ' + got.map((x) => x.toFixed(1)) + ' for ' + want));
+    const one = spread([6, 12]), by = spread({ LF: [7, 10], CF: [6, 15], RF: [5, 9] });
+    for (const pos of ['LF', 'CF', 'RF']) near(one[pos], [6, 12], pos + ', one pair');
+    near(by.LF, [7, 10], 'left'); near(by.CF, [6, 15], 'center'); near(by.RF, [5, 9], 'right');
+  });
+
+  t.test('step 7b2f4 (lever, off): with BALL.ground.first a liner\'s first bounce on the grass goes by the ground\'s rule', () => {
+    const G = { spin: [-5314, -158, 138.8, 53.9], spinEnds: [-6000, 9000], loss: 0.15, roll: 6 };
+    const fly = (ground, over) => { const B3 = loadCore(); B3.tune.BALL.ground = ground; Object.assign(B3.tune.BALL, over || {}); return (la, ev) => { const p = B3.ball.flight({ ev: ev, la: la, sp: 0, L: false }); return [p.land.r, p.stop ? p.stop.r : p.pts[p.pts.length - 1][4], p.pts.find((q) => q[0] > p.land.t + 0.5)[4] - p.land.r]; }; };
+    const old = fly(G), on = fly(Object.assign({ first: true }, G)), odd = { grassOn: 0.9, grassFric: 0.1, grassFrom: 0 };
+    const o = old(14, 95), n = on(14, 95);
+    assert.ok(o[0] > 150 && o[0] === n[0], 'it lands at the same place');
+    assert.ok(n[2] < o[2] - 1, 'and has gone less far half a second later: ' + n[2].toFixed(1) + ' against ' + o[2].toFixed(1));
+    assert.deepStrictEqual(on(5, 95), old(5, 95), 'a grounder is the same');
+    assert.deepStrictEqual(fly(Object.assign({ first: true }, G), odd)(14, 95), n, 'the grass\'s own three numbers aren\'t read');
+    assert.notDeepStrictEqual(fly(G, odd)(14, 95), o, 'they are without it');
+  });
+
   t.test('Speed: more infield hits and more extra bases', () => {
     const ifh = (speed) => rate(plays(setup({ run: { 'AWY-CF': { speed: speed } } }), grounders()), (x) => x.p.code === '1B' && INFIELD.indexOf(x.p.fielder) >= 0);
     more(ifh(31), ifh(23), 0.01, 'infield hits');
