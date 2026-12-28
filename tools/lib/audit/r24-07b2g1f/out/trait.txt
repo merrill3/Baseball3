@@ -1,0 +1,16 @@
+2024-25 known 1.00 | right by a slope of FF 1.02 SI 1.22 FC 1.15 SL 1.02 CU 0.59 CH 0.92
+2026 known 0.88 | right by a slope of FF 0.82 SI 1.06 FC 1.22 SL 0.91 CU 0.22 CH 0.78
+2024-25 asked, in, right v right, right v left, left v left, left v right
+   FF -0.04 -0.12 -0.09 -0.04
+   SI +0.05 -0.04 -0.10 +0.10
+   FC +0.08 -0.12 -0.12 +0.02
+   SL +0.06 -0.15 -0.12 +0.08
+   CU -0.03 -0.06 -0.07 -0.00
+   CH -0.04 -0.15 -0.16 -0.01
+2026 asked, in, right v right, right v left, left v left, left v right
+   FF -0.05 -0.10 -0.07 -0.06
+   SI +0.01 -0.07 -0.08 +0.02
+   FC -0.06 -0.09 -0.08 -0.10
+   SL +0.02 -0.12 -0.08 +0.03
+   CU +0.05 -0.07 -0.12 +0.03
+   CH -0.08 -0.11 -0.18 -0.03

@@ -1,0 +1,26 @@
+## (2024, 2025) SI 76801 touched, 170 pitchers left-handed, 460 right-handed
+means RHP/LHP: {'fb': (np.float32(93.96), np.float32(93.07)), 'hu': (np.float64(94.52), np.float64(93.08)), 'fbrel': (np.float64(-0.55), np.float64(-0.02)), 'm_sl': (np.float64(0.25), np.float64(0.2)), 'm_si': (np.float64(0.34), np.float64(0.39)), 'm_ff': (np.float64(0.18), np.float64(0.14)), 'm_ch': (np.float64(0.1), np.float64(0.12)), 'dt': (np.float64(0.63), np.float64(-0.53)), 'si_ff': (np.float32(-0.28), np.float32(-0.25)), 'noff': (np.float64(0.19), np.float64(0.37)), 'rise': (np.float32(7.35), np.float32(7.8))}
+  nothing more                                               LHP less RHP -0.62 (hitters 0.09, pitchers 0.23) = gap -1.23 | worth 
+  his fastball as thrown                                     LHP less RHP -0.78 (hitters 0.09, pitchers 0.25) = gap -1.56 | worth -0.185 (0.083)
+  (g) his fastball against his hand's usual                  LHP less RHP -0.51 (hitters 0.09, pitchers 0.21) = gap -1.02 | worth -0.187 (0.084)
+  (a) sliders and sweepers to that side, a whole share       LHP less RHP -0.63 (hitters 0.09, pitchers 0.23) = gap -1.25 | worth -0.551 (0.555)
+      sinkers to that side                                   LHP less RHP -0.45 (hitters 0.09, pitchers 0.23) = gap -0.89 | worth -2.095 (0.624)
+      four-seamers                                           LHP less RHP -0.60 (hitters 0.09, pitchers 0.23) = gap -1.20 | worth +0.326 (0.617)
+      changeups                                              LHP less RHP -0.60 (hitters 0.09, pitchers 0.24) = gap -1.20 | worth +1.338 (1.089)
+      the four shares                                        LHP less RHP -0.44 (hitters 0.09, pitchers 0.22) = gap -0.88 | worth 
+  (b) the count, 11 numbers                                  LHP less RHP -0.60 (hitters 0.09, pitchers 0.22) = gap -1.21 | worth 
+  (c) bat speed (its own result)                             LHP less RHP -0.25 (hitters 0.07, pitchers 0.17) = gap -0.51 | worth +0.900 (0.009)
+  (f) sideways past his fastball x inside; and itself        LHP less RHP -0.59 (hitters 0.09, pitchers 0.23) = gap -1.18 | worth +1.007 (0.222) -0.966 (0.152)
+      where: side in steps x own hand                        LHP less RHP -0.61 (hitters 0.09, pitchers 0.23) = gap -1.21 | worth 
+      break toward x inside                                  LHP less RHP -0.62 (hitters 0.09, pitchers 0.23) = gap -1.23 | worth -0.039 (0.055)
+      crossing angle x inside                                LHP less RHP -0.59 (hitters 0.09, pitchers 0.23) = gap -1.19 | worth +0.390 (0.082)
+      rise                                                   LHP less RHP -0.70 (hitters 0.09, pitchers 0.20) = gap -1.39 | worth +0.138 (0.016)
+      drop at the plate                                      LHP less RHP -0.68 (hitters 0.09, pitchers 0.23) = gap -1.37 | worth -0.644 (0.196)
+      release height; extension                              LHP less RHP -0.69 (hitters 0.09, pitchers 0.22) = gap -1.39 | worth +0.781 (0.107) -0.061 (0.183)
+      mph under his four-seamer; has none                    LHP less RHP -0.58 (hitters 0.09, pitchers 0.24) = gap -1.17 | worth -0.198 (0.088) -0.187 (0.253)
+  all but bat speed                                          LHP less RHP -0.61 (hitters 0.09, pitchers 0.17) = gap -1.22 | worth 
+worth inside each pair (error by pitchers): his fastball against the usual; slider share; sinker share; rise
+    RvR fbrel -0.25 (0.08) | m_sl +0.31 (0.64) | m_si -1.22 (0.63) | rise +0.10 (0.02)
+    RvL fbrel -0.16 (0.08) | m_sl -1.06 (1.40) | m_si -1.90 (1.11) | rise +0.19 (0.03)
+    LvL fbrel -0.30 (0.08) | m_sl -1.36 (1.02) | m_si -1.12 (1.05) | rise +0.15 (0.04)
+    LvR fbrel -0.03 (0.16) | m_sl -1.20 (0.94) | m_si -3.79 (1.22) | rise +0.19 (0.03)

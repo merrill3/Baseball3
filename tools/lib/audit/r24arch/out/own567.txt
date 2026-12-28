@@ -1,0 +1,9 @@
+707400 touched swings
+FF: 24-25 halves: sd 1.30 in (r 0.79, 456 pitchers) | 2026 halves: 1.20 (r 0.61, 377) | 24-25 with 2026: sd carried 1.16 (r 0.69, 319) | all-swing scatter 6.2
+SI: 24-25 halves: sd 1.38 in (r 0.80, 249 pitchers) | 2026 halves: 1.56 (r 0.75, 252) | 24-25 with 2026: sd carried 1.26 (r 0.73, 176) | all-swing scatter 6.3
+FC: 24-25 halves: sd 1.22 in (r 0.74, 136 pitchers) | 2026 halves: 1.31 (r 0.65, 120) | 24-25 with 2026: sd carried 1.17 (r 0.64, 84) | all-swing scatter 6.5
+SL: 24-25 halves: sd 1.25 in (r 0.72, 360 pitchers) | 2026 halves: 1.13 (r 0.51, 277) | 24-25 with 2026: sd carried 1.13 (r 0.66, 237) | all-swing scatter 6.8
+CU: 24-25 halves: sd 1.10 in (r 0.65, 109 pitchers) | 2026 halves: 1.22 (r 0.65, 80) | 24-25 with 2026: sd carried 1.15 (r 0.71, 68) | all-swing scatter 6.6
+CH: 24-25 halves: sd 1.33 in (r 0.76, 211 pitchers) | 2026 halves: 1.30 (r 0.61, 191) | 24-25 with 2026: sd carried 1.19 (r 0.69, 154) | all-swing scatter 6.6
+four-seamer with sinker, the same pitcher: r 0.74 (167)
+four-seamer with slider: r 0.47 (325)
