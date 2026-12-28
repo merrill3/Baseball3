@@ -1,0 +1,4 @@
+the angle, 10 25 50 75 90:   20   48   91  131  157 | seconds added, the same:  0.00  0.10  0.34  0.50  0.50 mean 0.30
+as it is       goes 71.2 scores 67.9, out of 100 tries 4.7 | by outs 67 68 | left center right 65 80 57 | sprint speed 57 64 65 70 74 73 | over 50 degrees scores 8, out of 100 tries 28
+with the ramp  goes 76.4 scores 73.9, out of 100 tries 3.3 | by outs 73 74 | left center right 72 83 66 | sprint speed 67 71 71 76 79 77 | over 50 degrees scores 14, out of 100 tries 20
+as played      scores 67.9 | flies a team-game 0.341
