@@ -365,7 +365,8 @@ module.exports = function (t) {
 
   t.test('step 7b2r2 (levers, off): the lead at contact, a full count with two out, a tag on a high fly', () => {
     const c = { ev: 95, la: 3, sp: 10 }, on = (B3) => { B3.tune.BALL.contactLead = { at: [13.5, 17.2], per: [1, 1], walk: [2.5, 2.3] }; B3.tune.BALL.fullGo = true; B3.tune.CPU.tagup.anyFly = true; };
-    const off = setup({ bases: ['AWY-SS', 'AWY-2B', null] }), lev = setup({ bases: ['AWY-SS', 'AWY-2B', null], tune: on });
+    const none = (B3) => { B3.tune.BALL.contactLead = null; B3.tune.BALL.fullGo = false; B3.tune.CPU.tagup.anyFly = false; };
+    const off = setup({ bases: ['AWY-SS', 'AWY-2B', null], tune: none }), lev = setup({ bases: ['AWY-SS', 'AWY-2B', null], tune: on });
     const lead = (env, id, st) => { env.place(); const q = env.B3.ball.inPlay(env.g, c, st || null).script.runners.find((r) => r.id === id).path[0], b = env.B3.data.FIELD.bases[id === 'AWY-SS' ? 1 : 2]; return Math.hypot(q[1] - b[0], q[2] - b[1]); };
     near(lead(off, 'AWY-SS'), 18, 0.2, 'off first today'); near(lead(off, 'AWY-2B'), 26, 0.2, 'off second today');
     near(lead(lev, 'AWY-SS'), 16, 0.2, 'off first, on'); near(lead(lev, 'AWY-2B'), 19.5, 0.2, 'off second, on');

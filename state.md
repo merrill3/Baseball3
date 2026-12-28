@@ -21248,3 +21248,125 @@ Missed, of 100 swings, by the place (MLB):
 **7b2r2, the runner's lead and two rules** (brief `07b2r2-leads.md`, report 550). **Plan review** (5.10): earlier reports 549 (parts 2, 7, 8), 548a; locked: what he asks and how he judges (C, D), his quickness (B), every throw (E, I, t1), the bat; one goal (where a runner stands when the ball is hit, and two rules of when he may go); gates on Savant's leads with their percentiles and on the two rules' own plays, with every other row told and read; seeds 453 to 456; side effects (R6): steals and pickoffs (a lead is what a steal starts from), force outs at second and double plays, runs. **A prediction** (549's trials say most of it): first to third 60 to about 55, second to home 86 to about 79, third to home on a fly 68 to about 71 (G alone), first to third on a full count with two out from 66 toward 85, double plays +.01, runs -.05 to -.08. **Main risk:** steals. If their success hangs on the lead, a shorter lead off second cuts steals of third, and that must be told before the build or the lead must be split into the pitch's lead and the walk after it.
 
 **Order now:** **7b2r2** (the engine build) with **7b2g1c** (the bat's door, paper) beside it; 549b (the tag-up against the turn, a short read by the 7b2r session) · the bat's third and last try (Door B; seeds 449 to 452) · the runner's clock and choice, after the outside answer · the tag-up's throw, by 549b · double plays on balls in the air and soft grounders · 7b2g2, hard contact · `k54` · the ground's roll · and on as before. **Outside questions in line:** the ground's roll (out) · runners (`gemini/runners.md`) · the infield at second base · the outfield's rest.
+
+## 550. Step 7b2r2: the runner's lead when the ball is hit, and two rules. He now stands where Savant has MLB's, forced runners go on a full count with two out, and steals don't see any of it. One gate fails, as told: on flies over 50 degrees he scores on 8 of 100 (MLB 23), because our throw home is too quick, and that throw isn't this step's (Dec 28, 2026; a cloud session on `claude/r24-07b2r2`; three levers, off by default)
+**Verdict**
+1. **The three pieces are built and do what they were sized to do.** At release he stands 11.9 13.4 14.9 ft off first (Savant 11.9 13.5 15.1) and 15.6 17.1 18.7 off second (15.4 17.2 18.9), at the 10th, 50th and 90th percentile. On a full count with two out he makes third on a single 34 of 100 more often than on other counts (MLB 36), and scores on a double 31 more often (MLB 25).
+2. 🚩 **Every gate passes but one.** He may now tag on a high fly, but scores on 8 of 100, and the gate asks 17 or more. *Told before any season.* **What it needs is on your "not yours" list: the throw home on a tag-up (549's mend E).** With that throw .37 s slower, the same plays give 27 *(on paper)*.
+3. **Steals don't move.** The odds, read 54,000 times with the new lead on and off, never differ. The game's own chance of a try is 30.9 and 30.8 of 1,000 asks off first, 9.0 and 8.9 off second.
+4. 🚩 **A fault bared: with men on first and second our infield throws to third.** The shorter lead makes that out a sure one, so it takes 18 of 100 such grounders there (base 10, MLB 3) and turns fewer double plays (19 of 100, base 24, MLB 29). **Double plays fall by .016 a team-game;** I had told a small rise.
+5. **I would take `arms/l1.json` as the base.** Each piece is a published distance or a rule of the game, nothing at the bat moves, and first to third and second to home come nearer MLB, and the other three hold within 1.5 of 100. *The price is the double plays.*
+6. One try used of two, judged once. **No second try:** what fails or got worse lies in throws and the infield's choice, not in these numbers.
+
+**1. The judged rows** (453 to 456, once, beside the base and today's game)
+| Measure | MLB | Today | Base (t1) | **l1** | Passes at | |
+|---|---|---|---|---|---|---|
+| **Feet off first at release** (10th, 50th, 90th percentile) | 11.9 13.5 15.1 | 14.1 15.9 17.6 | 14.1 15.9 17.6 | **11.9 13.4 14.9** | each within 1 | pass |
+| **Feet off second at release** | 15.4 17.2 18.9 | 22.3 24.0 25.7 | 22.3 23.9 25.7 | **15.6 17.1 18.7** | each within 1 | pass |
+| ... at contact, first; second | not published | 16.1 17.9 19.6; 24.3 26.0 27.7 | 16.1 17.9 19.6; 24.3 25.9 27.7 | **14.4 15.9 17.4; 17.9 19.4 21.0** | read | |
+| **Scores from third, a fly over 50 degrees,** under two out | 23 (2) | 0 | 0 | **8** (1) | within 6 | **fail** (base too) |
+| **Full count, two out: first to third on a single;** other counts | 76, 40 | 73, 72 | 63, 65 | **98, 64** | the difference within a third: 24 to 48 | pass (34) |
+| **... first to home on a double;** other counts | 79, 54 | 52, 57 | 55, 57 | **86, 55** | 17 to 33 | pass (31) |
+| **Steals:** tries a team-game; safe of 100 | | .752; 77.7 | .766; 77.1 | **.746; 77.5** | luck of four seasons: .047; 2.7 | pass |
+| ... off first; off second | | .637; .115 | .649; .118 | **.634; .112** | | |
+| ... pickoffs | | | a fixed chance a pitch | **the same rule** | can't move | *not counted* |
+| **First to third, a single** (by outs) | 33.2 (28 29 42) | 64.6 (60 60 72) | 58.8 (55 55 65) | **56.8 (50 51 66)** | read | |
+| **Second to home, a single** | 68.3 (46 58 90) | 88.1 (78 82 98) | 85.1 (74 77 97) | **79.3 (68 69 93)** | read | |
+| **First to home, a double** | 39.8 (26 33 55) | 44.5 (33 38 56) | 45.0 (37 36 57) | **44.1 (34 35 58)** | read | |
+| **Third to home, a fly** | 80.4 (78 81) | 68.2 (70 68) | 66.2 (66 66) | **67.7 (68 68)** | read | |
+| **Second to third, a fly** | 30.2 (38 26) | 30.1 (30 30) | 30.6 (30 31) | **30.0 (30 30)** | read | |
+| ... outs of 100 tries, the five rows | 2.0 3.1 7.1 2.3 3.7 | 2.8 .8 3.9 3.9 5.5 | 3.2 1.1 3.8 3.7 6.4 | **3.0 1.7 4.1 3.6 6.2** | read | |
+| **Double plays; force outs and choices** a team-game | .73; .85 | .606; .615 | .574; .587 | **.559; .682** | read | |
+| Low bands (right-handers; left-handers) | 96 80 36 74; 79 48 68 91 | 80 43 20 50; 56 22 49 80 | 82 52 25 57; 64 28 51 86 | **83 55 24 55; 61 31 53 85** (errors 1 to 3) | unmoved within the error | pass |
+| ... left gap, center, right gap, -38, 32 | 11 5 10 15 9 | 14 5 12 7 7 | 14 5 10 10 8 | **14 6 10 9 8** | same | pass |
+| ... 14 to 28 degrees | 74 42 40 73 | 74 49 50 70 | 77 49 49 75 | **77 49 49 77** | same | pass |
+| Doubles, triples, homers | 1.58 .137 1.144 | 1.54 .130 1.084 | 1.54 .137 1.162 | **1.54 .131 1.162** | within .1 | pass |
+| Hits of 100 low balls | 26.6 | 26.6 | 28.5 | **28.4** | within .1 | pass (-.09, error .16) |
+| Exit speed, launch, direction in the wrong place | | 2.0 4.8 4.9 | 1.1 2.6 4.6 | **1.0 2.6 4.5** | within .1 | pass |
+| Fouls, strikeouts, walks | 50.8 22.4 8.2 | 50.8 22.3 8.3 | 51.2 22.4 8.3 | **51.3 22.5 8.3** | within .1 | pass (+.07, +.09, .00) |
+| `whole.py`; `hitspread.py` strikeouts, homers | 1; 5.57, 1.17 | 1.8; 5.31, 1.23 | 1.4; 5.11, 1.24 | **1.4; 5.20, 1.23** | 1.5; no worse | pass |
+| *Read:* runs, sacrifice flies | 4.45, .265 | 4.36, .233 | 4.54, .223 | **4.50, .226** | nothing is tuned to them | |
+
+*Errors: about .5 of 100 on each of the five runner rows. The five runner rows and 548's bands leave Montreal and Denver out; hits, homers, runs, fouls and double plays are with Montreal out. **`whole.py`, `hitspread.py`, the exit speed row, the steals and the leads still have Montreal in,** as in 548.*
+
+| By sprint speed (six steps); by field (left center right) | MLB | Base | **l1** |
+|---|---|---|---|
+| First to third | 22 25 31 37 40 44; 16 37 44 | 34 46 55 63 69 76; 37 65 73 | **30 44 52 62 67 75; 36 63 70** |
+| Second to home | 55 61 69 71 74 79; 62 76 66 | 72 80 85 88 88 91; 79 88 89 | **59 71 78 83 86 89; 75 82 81** |
+| First to home, a double | 21 26 37 44 54 58; 37 54 33 | 19 28 43 49 54 62; 45 59 35 | **20 30 40 48 54 63; 46 60 32** |
+| Third to home, a fly | 77 81 80 80 81 83; 78 87 75 | 53 59 66 67 72 75; 63 79 54 | **55 58 66 72 73 76; 63 79 59** |
+| Second to third, a fly | 24 26 30 31 35 36; 8 36 43 | 20 26 29 32 34 41; 6 39 46 | **19 26 30 31 35 37; 5 39 45** |
+
+**2. Paper** (`plan.md`, written before any season with the levers)
+- **Ours stood too far, and a little too wide:** off first 14.1 16.0 17.8 ft at release, off second 22.1 24.0 25.9. From the 10th to the 90th percentile that is 3.7 and 3.8 ft, MLB's 3.2 and 3.5. So a runner's own extra feet now count .88 off first and .93 off second.
+- 🚩 **The walk after release isn't published.** Savant gives two points: 10.4 ft at the pitcher's first move and 13.5 at release off first, 13.3 and 17.2 off second. If he keeps that pace while the pitch flies he adds 1.2 to 1.5 ft; if he is still gathering pace, 2.4 to 3.0. Your 16 and 19.5 make it 2.5 and 2.3, inside that. *It can be off by about 1 ft, or .04 s.*
+- **Third base isn't published either** (Savant's page has second and third as targets only), so ours stays.
+- **A steal starts from `lead` and `secondLead`; the new lead replaces `lead` + `shuffle` for a runner who stays.** A runner off with the pitch keeps the steal's start.
+- **G in MLB:** 11 of 100 flies an outfielder catches with a man on third are over 50 degrees (ours 12). He scores on 23 (18, 26, 25 by season), and 15 of 100 who try are out. From second he goes on 3.
+- **H in MLB:** 6 of 100 singles with a man on first and two out come on a full count (ours 7).
+
+**3. What was built** (`ball.js`, `game.js`, `manager.js`, `tune.js`; arm `r24-07b2r2/arms/l1.json`)
+| Lever | Off | Arm l1 | What it does |
+|---|---|---|---|
+| `BALL.contactLead` | `null` | at 13.5, 17.2; per .88, .93; walk 2.5, 2.3 | Feet off first and second at release, how much his own extra feet count, and the walk until the ball is hit |
+| `CPU.tagup.anyFly` | `false` | `true` | He may tag on a fly over 50 degrees if an outfielder caught it |
+| `BALL.fullGo` | `false` | `true` | Two out and a full count: forced runners leave with the pitch. Only a ball in play sees it, so it never counts as a steal |
+
+**4. Told and got**
+| Row | Told | Got, 104 to 107 | Judged | |
+|---|---|---|---|---|
+| Lead at release | 11.9 13.5 15.1; 15.5 17.2 19.0 | 11.8 13.4 15.1; 15.5 17.2 19.0 | 11.9 13.4 14.9; 15.6 17.1 18.7 | right |
+| Fly over 50 degrees | 8, fails | 8 | 8 | right |
+| Full count: single; double (the difference) | 37; 36, fails narrowly | 35; 35 | 34; 31 | single right; **the double passes, told to fail.** On the tries it was over, so call it borderline |
+| First to third; second to home | 56; 79.5 | 56.7; 79.7 | 56.8; 79.3 | right |
+| First to home, a double; the two flies | 44; 68.5, 30 | 44.5; 67.9, 31.2 | 44.1; 67.7, 30.0 | right |
+| Steals | the same | .800 (base .796) | .746 (.766) | right |
+| **Double plays** | .575, up a little | .554 (base .567) | .559 (.574) | **wrong way** (part 5) |
+| **Force outs** | a little up | +.10 | +.10 | **far more than told** |
+| Runs; sacrifice flies | -.08; .22 | +.05 (error .04); .227 | -.04 (error .01); .225 | runs fall by less than told, and the two sets disagree on the sign |
+
+- **Your prediction (549a):** first to third 55 and second to home 79: right. Third to home on a fly to 71: no, 68. The full count toward 85: it went to 98. Double plays up .01: no, down .016. Runs down .05 to .08: about half.
+
+**5. Faults bared**
+- 🚩 **The infield takes the out at third.** Its rule is "the runner furthest along who is a sure out", and with the old 26 ft lead he seldom was.
+
+| Of 100 grounders, men on first and second, under two out | MLB | Base | **l1** |
+|---|---|---|---|
+| Double play | 29.4 | 23.8 | **19.4** |
+| One out at third | 2.8 | 9.8 | **18.1** |
+
+  With a man on first only, double plays rise a little, as you expected (28.9 to 29.3, MLB 31.3). *The mend is the infield's choice, not the lead.*
+- **Force outs come nearer MLB** (.59 to .68, MLB .85), a third of it with two out (.07 to .11, MLB .26). *Part of the rise is the wrong out at third (about .03).*
+- 🚩 **On a full count he now goes too often outright** (98 of 100, MLB 76), as he does on every count (64, MLB 40). *The difference matches, but 98 is nearly the ceiling: the row says the rule is there, not that its size is right.*
+- **On high flies 24 of 100 who try are out** (MLB 15): the same quick throw.
+
+**Faults that cancel**
+- **The long lead hid the infield's choice at third.** Mend one and double plays fall.
+- **The quick throw home on flies was hidden above 50 degrees** by never going at all.
+- **The long lead paid for part of the extra runs;** the missing full-count start took a little back.
+
+**6. Decisions** (all Claude's default)
+- 🚩 **I didn't stop, though the high-fly gate can't be met without the throw (E).** The rule is right without it and the other two pieces don't depend on it. I built nothing on your "not yours" list.
+- **The spread is scaled (.88, .93)** so ours is as wide as Savant's, not only centered.
+- **The walk is one number for each base,** not a pace times the pitch's flight: the pace isn't published.
+- **A runner already stealing on a full count keeps his steal's start.** Unforced runners stay.
+- **G reaches an outfielder's catch only;** an infielder's pop-up is as before.
+- **A unit test for the three levers** went into `ball.test.js`.
+
+**Not sure**
+- **The walk's size,** by up to 1 ft.
+- **Savant's leads are of runners' season averages;** ours is the same runner's lead on every pitch. So ours has MLB's spread between runners, and none from pitch to pitch.
+- **Runs:** -.04 on the judged seeds, +.05 on the tries. I'd call it nothing to slightly down.
+
+**Checks** (on the final code). Levers off: `test.js` all 371 passed (370 and the new one), `gametest.js 1000 7` passed, **checksum `7aa3cff8`**, boot check passed, `seasontest.js` passed. `calibrate.js` not run: off, the game is unchanged. Levers on (l1): `gametest.js 1000 7` passed (checksum `6b22adcc`); **5 of 371 tests fail, the same five as the base's** (run beside it), none loosened. The new test failed there at first because it took the levers to be off; it now sets them itself, and passes both ways. The base's seasons on 104, played with 549's recorder and with mine, are the same ball for ball; so are l1's on 453 with the two versions of my recorder. **Not run:** `hr.py`, the homers' reader, as in 548 (homers are in the table). MLB's files stayed outside the repository.
+
+**How to read it again:** `tools/lib/audit/r24-07b2r2/`: `copy50.sh COPY`, `play50.sh DIR ARM arms/l1.json SEED ..` (seasons, with `rec50.js`), then `lead50.py`, `cases50.py` (the two rules), `rows50.py` (the runner rows and steals), `why50.py` (grounders with men on), `fo50.py` (force outs), `chance50.py` (the steal's own chance), `nomtl50.py` and `judge.sh`; `told50.py` for the told numbers. Tables in `out/`, what was told in `plan.md`. In the game: `LEVERS="$(cat tools/lib/audit/r24-07b2r2/arms/l1.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7`.
+
+**Next, for the architect**
+1. **Rule on l1 as the base.** My pick: yes, knowing it costs .016 double plays until the infield's choice is mended.
+2. **The throw home on a tag-up (E, after 549b).** It decides the high-fly gate, and most of what third to home lacks on every fly.
+3. 🚩 **The infield's choice with men on first and second** belongs in the double-play step: MLB takes the out at third on 3 of 100, ours on 18.
+
+**A prompt for the next session, if you agree:** *"Read `state.md` 550 and the ruling on it. Base: `tools/lib/audit/r24-07b2r2/arms/l1.json`. Paper first: with men on first and second and under two out, when does MLB's infield throw to third, and when does it turn two? Then one lever for that choice, off by default."*
+
+`docs/plan.md` and the map are left for the architect. Branch: `claude/r24-07b2r2`.
