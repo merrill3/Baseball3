@@ -26958,3 +26958,75 @@ Run: `tools/lib/audit/r24-07b2g1m/clash.py`; `out/clash.txt`, `out/clash26.txt`.
 
 **Claude's defaults:** hitters with 100 touched balls of a kind (60 in 2026); the tie and the lean taken off after the fact, on the same swings, since neither changes whether the ball is touched. **Checks:** nothing in `js/` changed since `7aa3cff8` was last printed (586); tests not rerun.
 **Next:** the architect's ruling on 593; then the read's help if the builder lacks MLB's files, and 7b2g2 after the read.
+
+## 595. The read of the working bat, seeds 567 to 572, from the mended build. **m9 does what I told: 8 of 60 pair gates fail where today's bat fails 32, and on 2026, which it never saw, 9 against 30. Hitters now differ in direction as MLB's do (4.1 degrees, MLB 3.9; today's bat 1.6). What it costs: homers 1.30 (r1 1.20), exit speed worse, left-handers' low balls worse** (Dec 28, 2026; `claude/r24-07b2g1b`; nothing in `js/` here)
+
+`js/` is the builder's (`claude/r24-07b2g1n`, `8104f3c3`). Output: `tools/lib/audit/r24-07b2g1p/out/read.txt`, `read26.txt`. The told table is `r24-07b2g1m/sheet.md` part 5.
+
+**Before the read**
+- **The mend works.** Checksums `7aa3cff8` off, `02534c8c` m9, `c8aedf25` r1. In my own season 611 of 611 pitchers carry `pit.usual` (before: 0 of 613).
+- **Proof 3 now goes through the game's own `inputs`** and stops if `usual` is lost. It stops on the faulty build and passes on the mended one: 200,000 of MLB's swings, same outcome on 99.99 of 100.
+- **r1's six seasons match the builder's:** 60 of 60 files. m9's hashes are in `out/m9-567-572.sha256`.
+- **The mend moved little on seeds 104 to 107:** 10 gates failed for 11, homers 1.31 for 1.32, runs the same.
+- 🚩 **An order slip, mine.** The told table was to be pushed first. My edit failed, so `fd476227` pushed only the raw outputs while saying it held the table, and the six seasons were then played. I pushed the table (`3a173936`) before opening any of them. *So it was told before the read, but not before the play.*
+
+**1. Told and got** (six seasons together; rates per team-game)
+
+| | Told, m9 | **Got, m9** | r1 | MLB, or the gate |
+|---|---|---|---|---|
+| **Pair gates failed, of 60** (past luck) | 10, 8 to 13 (8) | **8 (5)** | 32 (28) | 0 |
+| ... one season alone | 9 to 17 | 7 to 13 | 30 to 34 | |
+| ... right-handed hitters against left-handers | 5 | **5** | 8 | 0 |
+| ... against 2026 (past luck) | 10 (6) | **9 (2)** | 30 (28) | 0 |
+| Old rows: directions failed, of 36 | 2 or 3 | 3 | 22 | 0 |
+| ... climb and tie rows failed | 1 to 3 | 3 | 13 | 0 |
+| ... low balls wrong, right; left | 8.7; 8.3 | 8.9; 🚩 **8.4** | 8.8; 7.6 | no worse than r1 |
+| ... above 10 wrong | 6.4 | 6.7 | 6.4 | no worse than r1 |
+| ... exit speed wrong | 3.0 | 🚩 **2.8** | 2.0 | 1.8 |
+| ... launch wrong | 3.2 | 3.01 (error .04): on the line | 2.9 | 3.0 |
+| ... fouls of 100 touched | 51.2 | 51.1 | 51.7 | 50 to 51.5 |
+| Missed of 100 swings | 25.3 | **24.9** | 25.7 | 25.5 |
+| Strikeouts; walks | 22.8; 8.5 | 22.5; 8.3 | 23.2; 8.5 | 21.8 to 22.9; 7.9 to 8.6 |
+| Homers | 1.28 to 1.34 | 🚩 **1.30** (.012) | 1.20 (.019) | 1.10 to 1.19 |
+| Runs | 4.65 | **4.64** (.03) | 4.59 (.03) | 4.30 to 4.60 |
+| Singles, doubles, triples | 5.30 1.52 .137 | 5.36 1.55 .134 | 5.47 1.54 .126 | |
+| **Spread between hitters:** direction | 4.05 | **4.1** | 1.6 | 3.9 |
+| ... climb; misses | 3.3; 5.85 | 3.3; 6.0 | 3.3; 6.4 | 3.3; 6.0 |
+| ... exit speed; launch | 1.9; 4.1 | 2.0; 4.0 | 1.9; 3.6 | 2.3; 4.2 |
+
+- **Missed swings came in .4 under what I told and strikeouts .3 under.** r1 did the same on these seeds (.5 and .5), so most of it looks like the seasons, not the bat (*guess*).
+
+**2. What still fails** (degrees less MLB, pull plus; 10th, middle, 90th; the gates are 2, 1, 2)
+
+| | m9 | r1 | m9 against 2026 |
+|---|---|---|---|
+| Right v left, sinker | **+2.3 +1.8 +2.6** | -.9 +1.0 +4.2 | middle fails (+1.0) |
+| Right v left, slider: middle, 90th | **-1.9 -2.1** | -.6 -3.2 | **-2.6 -2.5** |
+| Left v right, slider: middle | **-1.8** | -.3 | **-1.4** |
+| Left v right, change-up: middle, 90th | **+1.1 +2.2** | -1.6 -1.6 | 90th fails (+2.1) |
+| Left v left, sinker: 10th (set aside) | +3.6 | +3.6 | +2.1 |
+
+- **2026 also fails** right v right sinkers' middle (-1.1), right v left cutters' 90th (-2.6), and both curves' 10th (+2.5, +2.2).
+- **Right-handed hitters against left-handers are the weak spot in every year:** 5 of 8, and 5 of 9 on 2026.
+- **Sliders fail in both years for both sides' hitters** against the other hand, always too little pulled.
+- The four misses the sheet named: three pass (+.8, +1.9, +.6), the last two nearer the line than told. The fourth, left v left sinkers, is set aside.
+
+**3. The infield's row** (low balls 85 mph up, right field plus)
+
+| Less MLB | 10th | 25th | Middle | 75th | 90th |
+|---|---|---|---|---|---|
+| Right-handed bat, m9 | +1.5 | +2.0 | 🚩 **+3.0** (.12) | +1.6 | +.5 |
+| ... r1 | +1.3 | +1.5 | +2.3 (.11) | +.9 | -.2 |
+| Left-handed bat, m9 | -1.1 | -1.0 | -1.5 (.04) | -1.1 | .0 |
+| ... r1 | -.2 | -.3 | -.7 (.08) | -.7 | +.2 |
+
+- **True spread between batters: 3.3 degrees, MLB 3.5, r1 2.0.** Mended.
+- 🚩 **The middle is worse than r1 for both bats, past luck** (+3.0 v +2.3; -1.5 v -.7). *So the infield's extra balls through shouldn't be expected to go with this bat.* In both, m9's hard low balls sit nearer the middle of the field than MLB's.
+
+**4. My reading**
+- **The bat is ready to stand on the direction gates.** It holds on fresh seasons and on a year it was never fitted to.
+- **Homers are the open cost:** +.095 a team-game over r1, past luck, and .11 over the gate's top. 586a sends them to 7b2g2.
+- **Exit speed's shape is the other:** 2.8 against a gate of 1.8, and r1 gives 2.0. Hard contact belongs to the same step.
+
+**Claude's defaults:** the told table counts as told before the read, given the slip above (the architect may rule otherwise); m9's season files stay out of the repository, hashes only. **Checks:** `node tools/gametest.js 1000 7` here prints `7aa3cff8`, all checks passed. The full test suite is the builder's.
+**Next:** the architect's ruling on the read; then 7b2g2 (hard contact on the working bat) when dispatched.
