@@ -30518,7 +30518,7 @@ Measured unless marked *guess*. Judged on 2024-25's even games and on 2026; no f
 
 *By single year:* short -1.2 (.4) in 2024, past the gate by itself; third -.6, second +.5. 2025: +.4 -.3 +.4. Cells 16.2 and 19.0.
 
-**1. The as-written ruler couldn't be made.** *One try, then I stopped.* What it lacked: errors borrowed from the very legs asked, not from `P0`'s. Zero then met (today's +.2 +.5 +.3; 2026 +.3 +.4 +.5), **but a known difference read .27 to .56 of itself** (floor .6). Fails.
+**1. The as-written ruler couldn't be made.** *One try, then I stopped.* What it lacked: errors borrowed from the very legs asked, not from `P0`'s. Zero then met (today's +.2 +.5 +.3; 2026 +.3 +.4 +.5), **but a known difference read .42 to .50 of itself** (both ways together; one way alone .28 to .67; floor .6). Fails.
 - *Told late:* I wrote what I expected before the try, but the push failed on a merge, so it went up with the result.
 - *The second try wasn't run:* Savant's distance and side would mend it on our plays, where the tracked and the written line are one. On MLB's they lie 5.9 degrees apart (sd), and this reading supposes the tracked one is wrong. It would pass by something MLB's rows contradict.
 - The cells' controls with balls as written: zero 0 and 1.5; known 15.2 for 21.2, 15.5 for 18.0. Met.
@@ -30560,7 +30560,7 @@ Measured unless marked *guess*. Judged on 2024-25's even games and on 2026; no f
 
 **6. What cancels, or may**
 1. **Third, near him and far (+) against 10 to 15 ft (-).** Still there.
-2. **Later step against backhand at short and second.** With the backhand up to .068 s the fit took the later step to nothing: backhand cells better, the other side worse. One number for both men and one common step is too stiff.
+2. **Later step against backhand at short and second.** With the backhand up to .068 s the fit took the later step to nothing: short's and second's backhand cells are no better than `Q0`'s, and short's other side is worse (-2.0, `Q0` -.3). One number for both men and one common step is too stiff.
 3. 🚩 **The two rulers disagree at second toward first:** the cells say ours has +10 to +19 too many outs at 15 to 20 ft, the plays run again are level there (-.4; -1.9 by feet, -1.0; -.7 by side). *Guess: who is charged when first base could have had it. Until that is known I wouldn't fit second to either.*
 4. **Odd games against even:** short -.1 on the fitted half, -.8 and -1.1 off it.
 5. **2025 against 2024:** 5 to 6 of 1,000 more through for any legs of ours; MLB's own 3.
