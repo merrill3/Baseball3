@@ -1,0 +1,36 @@
+
+## today {}
+  (2024, 2025) shape, ft off by cells: 3.28 (noise out 3.01); level {2024: 1.7, 2025: 4.3}
+  (2026,) shape, ft off by cells: 3.77 (noise out 3.35); level {2026: 1.6}
+  pulled past 30 less center (0 to 15) at launch 30 to 45, ours less MLB's: -9.7 | time in the air, change by launch 15 20 .. 60, s: +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+  homers of 100 fair at the same ball, less MLB: {2024: np.float64(-0.04), 2025: np.float64(0.27), 2026: np.float64(-0.16)} | hard flies, left to right opposite to pulled:  -0.5  -2.0  +0.3  +4.9  -0.4  -1.4 | over 40, 98 up -2.2
+
+## the flight's own numbers {'u0': 11.396543, 'a': 0.557572, 'k': 0.826615, 'W': 27.589816, 'drag': 0.619053, 'sat': 0.766933, 'm': 1.017677, 'lift': 0.002677, 'BALL.drag': 0.001486}
+  (2024, 2025) shape, ft off by cells: 2.85 (noise out 2.53); level {2024: 5.3, 2025: 8.0}
+  (2026,) shape, ft off by cells: 3.11 (noise out 2.62); level {2026: 5.2}
+  pulled past 30 less center (0 to 15) at launch 30 to 45, ours less MLB's: -6.3 | time in the air, change by launch 15 20 .. 60, s: -0.03 -0.03 -0.02 -0.01 -0.01 -0.01 -0.01 -0.01 -0.01 -0.01 -0.01
+  homers of 100 fair at the same ball, less MLB: {2024: np.float64(0.44), 2025: np.float64(0.75), 2026: np.float64(0.29)} | hard flies, left to right opposite to pulled:  +9.8  +3.3  +2.9  +7.8  +1.3  +1.9 | over 40, 98 up -1.1
+
+## by and a {'by': 0.017381, 'a': 0.510048}
+  (2024, 2025) shape, ft off by cells: 3.14 (noise out 2.87); level {2024: 1.7, 2025: 4.4}
+  (2026,) shape, ft off by cells: 3.68 (noise out 3.25); level {2026: 1.7}
+  pulled past 30 less center (0 to 15) at launch 30 to 45, ours less MLB's: -9.6 | time in the air, change by launch 15 20 .. 60, s: +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 -0.00 -0.00 -0.00 -0.00
+  homers of 100 fair at the same ball, less MLB: {2024: np.float64(-0.05), 2025: np.float64(0.26), 2026: np.float64(-0.16)} | hard flies, left to right opposite to pulled:  +0.3  -1.8  +0.3  +4.9  -0.6  -1.9 | over 40, 98 up -2.2
+
+## all with by {'by': 0.062622, 'u0': 11.220662, 'a': 0.379852, 'k': 0.833489, 'W': 28.832166, 'drag': 0.617529, 'sat': 0.740103, 'm': 1.052287, 'lift': 0.002676, 'BALL.drag': 0.001485}
+  (2024, 2025) shape, ft off by cells: 2.87 (noise out 2.58); level {2024: 5.8, 2025: 8.5}
+  (2026,) shape, ft off by cells: 3.15 (noise out 2.69); level {2026: 5.7}
+  pulled past 30 less center (0 to 15) at launch 30 to 45, ours less MLB's: -6.0 | time in the air, change by launch 15 20 .. 60, s: -0.03 -0.02 -0.00 +0.01 +0.01 -0.00 -0.01 -0.01 -0.01 -0.01 -0.01
+  homers of 100 fair at the same ball, less MLB: {2024: np.float64(0.49), 2025: np.float64(0.8), 2026: np.float64(0.34)} | hard flies, left to right opposite to pulled: +10.4  +3.7  +3.3  +8.1  +2.3  +2.6 | over 40, 98 up -1.2
+
+## today with the level: drag x 1.005 {'BALL.drag': 0.001532}
+  (2024, 2025) shape, ft off by cells: 3.33 (noise out 3.06); level {2024: 0.8, 2025: 3.4}
+  (2026,) shape, ft off by cells: 3.83 (noise out 3.42); level {2026: 0.8}
+  pulled past 30 less center (0 to 15) at launch 30 to 45, ours less MLB's: -9.9 | time in the air, change by launch 15 20 .. 60, s: -0.00 -0.00 -0.01 -0.01 -0.01 -0.01 -0.01 -0.01 -0.01 -0.01 -0.01
+  homers of 100 fair at the same ball, less MLB: {2024: np.float64(-0.18), 2025: np.float64(0.13), 2026: np.float64(-0.27)} | hard flies, left to right opposite to pulled:  -1.9  -3.0  -0.5  +3.7  -1.6  -2.2 | over 40, 98 up -2.5
+
+## today with the level: drag x 1.010 {'BALL.drag': 0.001539}
+  (2024, 2025) shape, ft off by cells: 3.38 (noise out 3.11); level {2024: -0.1, 2025: 2.6}
+  (2026,) shape, ft off by cells: 3.92 (noise out 3.51); level {2026: -0.1}
+  pulled past 30 less center (0 to 15) at launch 30 to 45, ours less MLB's: -9.9 | time in the air, change by launch 15 20 .. 60, s: -0.00 -0.01 -0.01 -0.01 -0.02 -0.02 -0.02 -0.01 -0.01 -0.01 -0.01
+  homers of 100 fair at the same ball, less MLB: {2024: np.float64(-0.3), 2025: np.float64(-0.02), 2026: np.float64(-0.4)} | hard flies, left to right opposite to pulled:  -3.3  -3.7  -1.3  +2.6  -2.9  -3.1 | over 40, 98 up -2.7

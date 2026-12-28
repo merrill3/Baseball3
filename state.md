@@ -28211,3 +28211,125 @@ Degrees of pull for each mph under his usual fastball, place held (error)
 - **A tired pitcher (a read):** MLB's hitters go two thirds of the way to today's slower fastball; m9's go none. Small (our tired pitchers lose .3 mph); logged for the misses' paper.
 - **Told by me before A's sheet (scratch seasons, 2024-25's rows):** exit speed's fit 1.6 to 2.1 (6 in 10; a rule won't reach the hand-set 1.4); squared up less MLB +1 to +2.5; inside third +3 to +7; homers 1.20 to 1.27 a team-game; pair gates failed within 2 of today's count; fouls of 100 touched 50.5 to 52. *2026: the fit stays over 1.8 (6 in 10).*
 - **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
+## 602. Step 7b2h6: is our flight wrong by launch and direction? (paper). **On an ordinary year's ball, hardly: our flight gives MLB's balls -.04 homers of 100 fair on 2024, -.16 on 2026 and +.27 on 2025. 🚩 The odd year is 2025, whose ball carried 3 ft less; "2024-25 against 2026" was the wrong split.** 🚩 Under it a pair cancels: our flight carries about 1.6 ft too far and our fences take the homers back. One shape fault is real in all three years (high pulled flies 5 to 9 ft short), was known, and no number of the flight mends it. **No candidate** (Dec 28, 2026; a cloud session on `claude/r24-07b2h3`; paper, nothing in `js/`)
+**Verdict**
+1. **The ruler holds.** Our own balls flown again read 0 (within .3 ft by launch, -.02 homers of 100). Drag 1 % up and lift 5 % up read back as their size, in feet and in homers.
+2. 🚩 **Savant's distance is a landing point for caught balls too,** not the glove. I had told the opposite. *Every carry map from 512 to 545 read outs 5 ft up, and that hid 3 to 7 ft on flies.*
+3. **The sets of years disagree because of 2025's ball.** Same parks, months and hitters: 3.0 ft less carry than 2024 (error .2); 2026 is .3 less. The ball's drag, read off pitches before any bat, says the same (+2.8 %).
+4. **596's +.23 is +.10 on this ruler with MLB's own bats, all of it 2025.** Over the three years it is +.02.
+5. 🚩 **What cancels:** on 2024-25 the flight gives +.24 and our fences -.16. *Mending either alone makes homers worse.* I would mend neither now.
+6. **What is left is one shape:** high pulled flies short, high flies to center long. It's tied to the pull side, alike for both hands. Cause unknown.
+
+Runs: `tools/lib/audit/r24-07b2h6/` (`plan.md` and `plan-b.md`, told before; `out/*.txt`). MLB 2024 to 2026 from Savant: 122,292 fair balls at 88 mph up and 10 to 60 degrees; Denver out of carry, in for homers. Each ball is flown by the game's own `flight()` on g4's ball, with its own bat, aimed to come down where MLB's did. Homers are in our 29 parks (Montreal out). **Every number is measured unless it says *guess* or *published*. "Less" is ours less MLB's.**
+
+**1. The ruler's controls**
+| Put in | Should read | Reads |
+|---|---|---|
+| Our own balls written down as Savant does, flown again (ft, middle, launch 10 to 60) | 0 | +.2 +.1 +.3 0 -.2 -.3 +.3 -.1 -.2 |
+| ... homers of 100 such balls | 0 | -.02 |
+| Drag 1 % up | +.5 .8 1.3 2.1 2.0 1.9 1.7 1.5 1.2 | +.4 1.5 2.0 1.9 1.7 1.4 2.1 1.8 .6 |
+| ... homers of 100 such balls | +.82 | +.83 |
+| Lift 5 % up | 0 -2.2 -2.5 -1.9 -.9 +.2 1.1 1.9 2.7 | -.7 -2.5 -2.8 -2.3 -1.4 -.5 +1.5 2.0 2.4 |
+| ... homers | -1.00 | -1.01 |
+| The split into flight and fences, on a made world | 0 | -.02 |
+
+*Launch bands 10 15 20 25 30 35 40 45 50 to 60. Single cells by direction are good to about 1 ft, a few to 1.7. The top cell by speed (106 up over 40 degrees) is too thin to use.*
+
+**What MLB's "distance" is.** Published wording conflicts (*second-hand: MLB's glossary counts the glove; others say ground level*), so I tested it without a flight.
+- **Caught balls.** Outfielders stand at three spots while carry changes smoothly with direction, so the chance of a catch shows what a catch does to the number (ft; launch 14, 18, 22, 26 up):
+
+| | 14 to 17 | 18 to 21 | 22 to 25 | 26 to 30 |
+|---|---|---|---|---|
+| Made world, read at the ground | -4.5 | -2.7 | -1.8 | -1.4 |
+| Made world, caught at 2.5 ft | -8.8 | -6.8 | -5.0 | -4.3 |
+| Made world, caught at 5 ft | -14.3 | -11.5 | -7.8 | -7.0 |
+| **MLB** (error 1.1, .8, .9, 1.4) | **-3.5** | **-1.4** | **-2.4** | **-1.9** |
+
+- **Homers against the same ball that stays in,** near fence against far: MLB +.5 ft (error .8). The made worlds read -1.2 with nothing put in, +2.8 with homers written 4 ft long, +4.3 with outs read 5 ft up. So a homer's estimate is within about 2 ft of a landing.
+- *So picking by outcome does little to these numbers: homers and outs are on one scale.* **Not covered:** under 14 degrees (error 5 ft).
+- **Two earlier forms of the homer test failed their controls and were thrown away** (5 ft put in didn't read back).
+
+🚩 **Who this touches:** 512 to 545 read outs 5 ft up (545's `read()`; 515's fit). That takes 7 5 4 4 3 3 ft off an out's distance at launch 20 to 50. With it our flight looks right to -1.5 ft; without it, it is 1.5 to 4 ft long. 515 had seen this: a flight fitted at the ground cost .22 homers and was dropped, *because the fences' share wasn't known.* 🚩 *Any step that took Savant's distance as the place of the catch has it 3 to 10 ft too deep on liners and flies; I haven't checked which do.*
+
+**2. The years**
+| | 2024 | 2025 | 2026 |
+|---|---|---|---|
+| Homers of 100 fair at the same ball, less MLB | **-.04** | **+.27** | **-.16** |
+| Split (another toss; sums within .02 of the row above): flight; our fences | +.02; -.10 | +.47; -.23 | +.02; -.18 |
+| Our carry less MLB's, 20 to 40 degrees, ft | +1.4 | **+4.3** | +1.7 |
+| Homers' own balls (98 up, 24 to 34), ft | +.1 | +3.0 | -.4 |
+| Drag of four-seamers put in play (only differences count) | .3350 | **.3445** | .3365 |
+| ... roofs mostly closed (Miami, Houston, Texas, Arizona) | .3494 | **.3595** | .3490 |
+
+- **The ball:** over 18 months carry follows the pitch's drag at r -.97 (-3.8 ft for .01), and -.99 with the month's warmth out (-3.2 ft).
+- **Not the weather:** the closed roofs lost 2.3 ft in 2025 (error .3). **Not the parks:** 25 of 27 parks fell. **Not the hitters:** the same 335 hitters lost 3.0 ft (.2), and the same 326 gained 2.8 back in 2026.
+- 🚩 **2026 changed inside the year:** under closed roofs drag fell from .3575 in April to .3403 in July, more than in 2024 (.3497 to .3468). Carry less our flight's went from -3.7 to +4.5 ft (2024: -2.0 to +3.1).
+- *Published, second-hand:* press reports of Savant's figures have 2025's drag about .005 over 2024's (mine reads .0095, and I don't know why it's larger) and balls about 4 ft shorter, and 2026's drag falling from April to June.
+- **So 2026 isn't "another ball" for homers; 2025 is.** *591a's rule on 2026 is about the hitters' rows, and I didn't test it.*
+- **By park:** closed roofs carry 2.5, .1 and 3.1 ft over the average by year, open parks .9, -2.4, 0. **Two parks moved outdoors or away** (Tampa Bay in 2025, the Athletics): 6 to 9 ft swings, left out of the comparisons of years.
+
+**3. The rows** (each year's ball taken out; 2024, 2025, 2026)
+| Row | Reads | Known? |
+|---|---|---|
+| Pulled past 30 degrees, launch 25; 30; 35; 40 | -6 -5 -5; -8 -9 -9; -9 -8 -9; -5 -6 -6 ft | **Known** (537: 5 short; 545: 2 to 7). *Larger here* |
+| Center on the pull side, hard flies, homers of 100 | +3.7 +6.4 +3.7 | **Known** (537: 4 to 6 too often) |
+| Over 40 degrees, 98 up, homers of 100 | -2.5 -1.0 -2.4 (MLB 8); pulled -5.1 -2.7 -4.5 (MLB 18) | **Known** (537's launch 40 to 50) |
+| Left-handers' pulled low liners | +11 at launch 10 to 20 (right-handers +1) | **Known** (545) |
+| Launch 20 to 28, 100 to 107 mph, homers of 100 | -.1 +4.9 +1.2 | 596's "3 to 7 more": **mostly 2025** (+2.0 over the three, error .4) |
+| Hard flies past 30 the other way, homers of 100 | -1.2 +4.0 -3.1 | 537's worst row: **0 on MLB's own balls,** so not the flight's |
+| **High flies to center, launch 40 to 50** | +3 to +8, +2 to +5, +1 to +4 ft | 🚩 **New:** hidden by the 5 ft |
+| **Low liners and flies, launch 15 to 25, any speed** | about 4 ft long before the year's ball is out | 🚩 **New:** hidden the same way |
+| **Hardest high balls (106 up, 35 to 40)** | -9 -5 -7 ft | 🚩 **New** as a row; few balls |
+
+- **By launch, whole shape,** 2024-25, 10th / middle / 90th less MLB, launch 10 to 60: +5 7 5 3 2 3 7 6 8 / +1 4 3 2 2 3 4 2 1 / -3 1 1 2 3 4 3 1 -2 ft. MLB spreads more at both ends; 545 named the likely reason (the climb counts too much).
+- 🚩 **Pairs that cancel:** (a) flight long, fences far; (b) pulled high short, center high long; (c) 20 to 28 degrees too often, over 35 too seldom; (d) 2025's dead ball against 2024 inside "2024-25".
+- **The fences:** half the balls go out at (left line to right, 7.5 degrees each) MLB 352 364 374 388 401 410 407 399 386 373 361 345; ours 349 364 376 389 399 409 409 400 388 376 362 348 ft. *Ours are about 2 ft farther through right field and nearer only at the left line.*
+
+**4. A candidate? No**
+| Tried (fitted on 2024-25, level out, hang time held) | Shape off, ft, 2024-25; 2026 | Homers, less MLB 24 25 26 | Hard flies past 30 the other way |
+|---|---|---|---|
+| Today | 3.3; 3.8 | -.04 .27 -.16 | -.5 |
+| The flight's nine numbers | 2.9; 3.1 | .44 .75 .29 | **+9.8** |
+| The same nine and 545's `by` | 2.9; 3.2 | .49 .80 .34 | **+10.4** |
+| `by` and the climb alone | 3.1; 3.7 | -.05 .26 -.16 | +.3 |
+| Drag 1 % up (the level right for 2024 and 2026) | 3.4; 3.9 | -.30 -.02 -.40 | -3.3 |
+
+- **The shape:** the best law keeps 2.9 of 3.3 ft, and the opposite line pays for it. *The two fits also raise carry 4 ft; the drag to undo that would take about .5 off their homers.* `k54` gets no new support.
+- **The level** has a size: .8 % of drag, 1.6 ft. It costs about .25 homers of 100 at the same ball, which only nearer fences (about 2 ft) would give back. **The two go together or not at all.** *Guess on what they would break: doubles off the wall and the wall table move with the fences; catches hardly at all.*
+- **My pick:** leave the flight, and read homers at the same ball **by single year or over all three, never on 2024-25 alone.**
+
+**Told and got**
+| Told | Got |
+|---|---|
+| A caught ball reads 4 to 8 ft short (7 in 10) | **Wrong:** 0 to 1 |
+| 596's way on our own balls reads +2 to +6 | **Wrong:** 0, so its way of reading distance was right |
+| Drag and lift within a fifth of their size | Homers yes; feet within .7 by launch |
+| Middle within 3 ft at 16 to 36; -2 to -5 over 40 | **Wrong:** up to +4.0; +1 to +4 over 40 |
+| Pulled high -4 to -6; center and the other way 0 to +3 | -2 to -5; mostly +1 to +8 |
+| Homers +.10 to +.20; 2026 -.05 to +.05 | +.10; **-.15, wrong** |
+| 2026's balls carry 1 to 3 ft farther (6 in 10) | +1.1 at 20 to 40, **but the cause is 2025** |
+| One new row at most | **Wrong:** three, two of them from the 5 ft |
+| No candidate (6 in 10) | Right |
+| `by` mends a quarter to a half of the shape | **Wrong:** an eighth, which the nine do without it |
+
+**Decisions** (all Claude's default)
+- 🚩 **Years are read one by one,** not as the brief's two sets: the two sets mix two balls.
+- **The ruler flies the game's own code,** not a copy, so no port can be wrong.
+- **MLB's own bats and directions, not our played balls:** the question is the flight. Our bats' share isn't read here (537 put their flatter climb at .07 of 100).
+- **Two tests that failed their controls were dropped** and are named above.
+- **The fit was told in its own file** before it ran, since the reading came first.
+- **No seeds were used.**
+
+**Not sure**
+- 🚩 **Why high pulled flies die early,** alike for both hands in all three years. *An outside question, if you want one.*
+- **The fences' -.16** leans on Savant's homer estimates; 1 ft there is about .14.
+- **596's other +.13:** *a guess:* our bats' flatter climb and wide cells, 537's two causes. It isn't checked on m9's balls, which are in that session's container.
+- **Pitch drag reads four-seamers put in play only,** with standard air, so its level means nothing and open parks hold some warmth.
+- **Under 14 degrees** nothing here says where a catch is read.
+
+**Checks:** `node tools/test.js` all 402 tests passed; `node tools/gametest.js 1000 7` all checks passed, checksum `7aa3cff8`; the boot check passed with no console errors. Nothing in `js/` differs from the work branch.
+
+**How to read it again** (Python with pandas, scipy, scikit-learn; MLB's files under `/root/w/bip`): `prep.py`; `glove.py` and `homer.py` (what the distance is); `ruler.py control`, then `ruler.py mlb`; `parts.py`; `years.py`; `drag.py`; `rows.py`; `fit.py`. `pick.py` is the test that failed.
+
+**Branch:** `claude/r24-07b2h3`. **Next session's prompt:** *Read `state.md` 602 and rule on it: (1) homers at the same ball are read by single year or over all three; (2) the flight and the fences stay, as a named pair; (3) which outfield steps took Savant's distance as the place of the catch.*
