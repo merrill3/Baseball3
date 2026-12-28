@@ -26258,3 +26258,121 @@ Tools and outputs: `tools/lib/audit/r24-07b2g1j/`. What I expected was pushed fi
 - **Next: paper 7b2r5d in the runner session** (brief `07b2r5d-home.md`): `home` sized again with the turn at .45 and every fly in; the clock and the asking read at three sizes of luck; the asking by score; the fact sheet for question 13. **Then** the luck is ruled, **then** the second try's sheet (seeds 555 to 560), and it isn't dispatched while a gated row sits within its own error of the gate (575a).
 - **Checks after the merge:** paper only; the built game `7aa3cff8`; nothing in `js/` came with it; the tree searched for merge markers, none. With it came the bat session's `q12-facts.md` (its folder only), and **outside question 12 is written** (`gemini/breaking-balls-direction.md`) and given to the owner.
 - **Told before 7b2r5d reports:** with the turn at .45 and every fly in, `home` reads .30 to .36 (7 in 10); high flies apart read .10 to .20 lower than the rest (6 in 10). With the luck held at the game's own size, the asking reads +.10 to +.15. By score: behind by 3 or more +.25 to +.30, within one run +.05 to +.12, ahead no lower than +.05 (5 in 10); a break-even made from the chance of winning gets the sign and under half the size (5 in 10).
+
+## 580. Step 7b2r5d: `home` sized again, three sizes of luck, the asking by score, and question 13's facts (paper). **`home` reads .32 s, not .42. One number does for high flies too.** 🚩 With the clock and the asking fitted, A1 and A2 come out right at *any* size of luck, so those gates can't choose between them; where the outs come can. MLB asks more only when behind by 3 or more (Dec 28, 2026; a cloud session on `claude/r24-07b2r4`; paper, nothing in `js/`, no arm, no seasons)
+
+**Readings, each with its error; nothing here is chosen for the game.** 2024-25 sets, 2026 stands beside. All on part A's clock with the turn at .45.
+
+### 1. `home` again
+| Turn at .45, luck free | 2024-25 | 2026 | All three | Plays (outs) |
+|---|---|---|---|---|
+| **Every fly** | **.32** (.02) | .36 (.03) | .34 (.02) | 4,508 (85) |
+| Launch 50 or less | .37 (.03) | .41 (.05) | .38 (.03) | 4,003 (66) |
+| Over 50 | .28 (.07) | .32 (.08) | .29 (.05) | 505 (19) |
+| High less the rest | -.09 (.08) | -.08 (.10) | **-.09** (.06) | |
+
+- **One number does.** High flies lean lower, but not past twice the error when read on their own. *With the luck and the asking shared by all flies the gap reads -.18 (.05); alone, half of that goes to their asking more (+.10). The plays don't settle which.*
+- 🚩 **What is seen on the play and carries more than height: how far he runs in to the catch.** +22 points of likelihood (height +8), and +20 on 2026 at 2024-25's size. **But it isn't a clock I'd believe:** it asks for a throw a second quicker after a long run in, `home` jumps to .74, and the luck *grows* (.37 to .57). *It says our seconds don't measure shallow balls as the runner does. Its cause isn't known. It goes to question 13.*
+- Not the turn (+.01), not his arm (+.04 per 5 mph, .02).
+
+### 2. The clock and the asking at sizes of luck
+**The built game carries .07 s** that this clock can't see (reads .045, spots .05), and his error is .23 s.
+
+| Luck, s | `home` | Asks over the price | Fits worse by (2026) |
+|---|---|---|---|
+| **.07, the game's own** | .40 (.03); 2026 .40 | **+.16** (.02); +.13 | **179** points (78) |
+| .20 | .34 (.02); .36 | +.08 (.01); +.08 | 46 (20) |
+| **.35** | **.33** (.02); .36 | +.04 (.02); +.04 | 0 (0) |
+| .50 | .36 (.03); .41 | +.01 (.02); +.02 | 19 (13) |
+
+**MLB's flies through the built game's parts, with each:**
+| | None out | One out | Left | Center | Right | Outs of tries |
+|---|---|---|---|---|---|---|
+| **MLB** | 79.3 | 83.4 | 79.5 | 88.2 | 77.4 | 2.3 |
+| Part A as built | 83.6 | 88.3 | 84.9 | 93.5 | 80.7 | 2.6 |
+| .07 | 78.4 | 83.7 | 79.4 | 90.4 | 74.6 | **1.3** |
+| .20 | 78.4 | 83.8 | 79.4 | 90.2 | 75.1 | 2.1 |
+| .35 | 78.6 | 83.7 | 79.4 | 89.7 | 75.5 | 2.5 |
+| .50 | 79.3 | 84.1 | 80.1 | 89.5 | 76.7 | 2.7 |
+
+**Where the outs come** (of 100 outs, by seconds over the price):
+| | under -.2 | -.2 to .2 | .2 to .4 | .4 to .8 | over .8 |
+|---|---|---|---|---|---|
+| **MLB** | 9 | 22 | 41 | 24 | 4 |
+| Part A as built | 18 | 73 | 8 | 1 | 0 |
+| .07 | 10 | 74 | 13 | 2 | 0 |
+| .20 | 12 | 53 | 23 | 12 | 0 |
+| **.35** | 15 | 39 | 21 | 21 | 4 |
+| .50 | 17 | 32 | 17 | 23 | 11 |
+
+- 🚩 **A1 and A2 can't tell the four apart:** every row is within 2.8 of MLB at every size. *They will pass whatever is ruled on the luck. The outs decide.*
+- **Without luck the outs are too few** (1.3; gate A3 is 2 wide, so it would still pass) and three in four stay on the edge.
+- **Even at .35 the outs aren't MLB's:** 39 of 100 on the edge to MLB's 22, 21 at .2 to .4 to MLB's 41. *That is 35 real outs in one bin, so past luck. A guess: part of what we call luck isn't seen by the runner either (a throw better than he expected). In my reading he sees all of it.*
+
+### 3. The asking by score
+Seconds over part A's price, the clock and the luck held (error):
+| | 2024-25 | 2026 | All three | What winning adds | Flies |
+|---|---|---|---|---|---|
+| **Behind by 3 or more** | **+.17** (.05) | +.22 (.05) | **+.18** (.03) | **+.17** | 526 |
+| Behind by 2 | -.04 (.04) | +.06 (.05) | -.01 (.05) | +.10 | 305 |
+| Behind by 1 | +.01 (.05) | +.13 (.08) | +.03 (.04) | -.02 | 498 |
+| Tied | -.01 (.04) | -.08 (.03) | -.04 (.04) | -.03 | 1,101 |
+| Ahead by 1 | -.01 (.04) | +.02 (.07) | -.01 (.05) | -.03 | 640 |
+| Ahead by 2 | -.01 (.05) | +.06 (.07) | .00 (.03) | -.04 | 472 |
+| Ahead by 3 or more | +.06 (.03) | +.05 (.05) | +.04 (.03) | -.05 | 826 |
+
+By thirds of the game: .00, +.03, +.03 (.02 to .03): nothing.
+| Behind by 3 or more | MLB asks | What winning adds | Flies |
+|---|---|---|---|
+| Innings 1 to 3 | +.07 (.09) | +.03 | 71 |
+| 4 to 6 | **+.21** (.05) | +.07 | 188 |
+| 7 on | +.19 (.05) | **+.29** | 267 |
+
+- **"What winning adds"** is a price made from Baseball Savant's own win expectancy (`bat_win_exp`, in its search files; the same state differs by .004), less part A's price in runs. 4,368 of 4,508 flies have one.
+- **For a side far behind it gives the size to .01 s. As a rule it doesn't fit:** put to every play it gets a weight of **.39** (.10; 2026 .51), where 1 is "he goes by it". It says ask more when behind by 2 (MLB doesn't), and wait for the 7th inning (MLB starts in the 4th).
+- **So MLB's runner has a habit, not a table: 3 or more behind, be surer.** That alone fits better than the whole table (+10.8 points against +6.1).
+
+**By speed: the clock's error, not his choice.** Put on the clock, .061 s less a ft/s (.006) adds 19.6 points; on the asking 8.5; with both, the asking gets nothing (-.002). 2026 the same (.064). *At the same seconds (0 to .3) fast runners are out 22 of 100 (10 outs), slow ones 6 (5 outs).* **Our clock gives a fast runner about twice what his speed is worth over these 90 ft** (.12 s a ft/s by its own arithmetic). Slowest group +.08 s, fastest two -.15 and -.14. *Cause not measured; a guess: a fast man takes longer to reach his top speed, and `tau` is one number for all.*
+
+### 4. Question 13's facts
+`tools/lib/audit/r24-07b2r5c/q13-facts.md`. *A search for published numbers on the exchange found definitions, no spread. Two or three public pieces on third base coaches turned up; I read only the search's summaries, and the sheet says so.*
+
+### Faults that cancel
+- **`home` and the asking trade:** less luck, longer clock and more asking, the same tries. *Either alone would look right.*
+- **Center +1.3 to +2.2 and right -.7 to -2.8 at every size:** a field each way, inside the gates, the same sign every time. *Total right, two fields a little off.*
+- **Speed cancels inside the league's mean** (slow ones shorted, fast ones favored): no gate reads tries by speed.
+
+### Told and got (`plan.md`)
+| Told | Got | |
+|---|---|---|
+| `home` .33 (.31 to .36); 2026 .36 | .32; .36 | right |
+| High flies .29, the rest .37, one number does | .28, .37; -.09 (.08) | right |
+| Coming in carries it better than height | +22 against +8 | right, but not as a clock |
+| The game's own luck .06 to .10 | .07 | right |
+| `home` .38 .35 .33; asking +.13 +.09 +.05 | .40 .34 .33; +.16 +.08 +.04 | near |
+| Rows within 2.5, center highest | within 2.8; center highest over MLB | near |
+| Outs 1.5 to 2, 2.0 to 2.4, 2.4 to 2.8 | 1.3, 2.1, 2.5 | first **wrong** |
+| Outs by seconds like MLB's at .35 | nearer, still 39 to 22 on the edge | **wrong** |
+| Behind by 3 or more +.20 to +.30 | +.17, +.18 | **just wrong** |
+| Ahead by 3 or more +.05 to +.12 | +.06; +.04 | near |
+| Late innings stronger | same from the 4th | **wrong** |
+| The chance of winning gives a third to a half of it | the whole size when far behind; .39 as a rule | **wrong**, and right |
+| Speed is the clock's | yes | right |
+
+*Yours (577a): `home` .30 to .36 right; high flies .10 to .20 lower, .09; asking +.10 to +.15 at the game's luck, +.16; behind +.25 to +.30, +.18; ahead no lower than +.05, wrong; the winning price under half the size, wrong for a side far behind.*
+
+### Not sure of
+- **Everything in part 2 rests on "he sees the luck".** If he doesn't see part of it, `home` and the outs move. The plays can't part them (570g).
+- Terms were tried one at a time on the same plays (9, then 16 sets), so a gain of 2 or 3 points means nothing. Coming in, length and speed hold on 2026.
+- The score's groups are thin in 2026 (116 to 363 flies). Fast and slow runners' outs: 10 and 5.
+- *Survivors:* as in 577: runners who went back, throws that held him, errors.
+
+### My defaults (the architect's to change)
+- The chance of winning from Savant's own column, not an older published table (ours to hand, same years).
+- By score only the asking is free; the clock and the luck are the league's.
+- A fourth size of luck (.50) shown, to see the curve turn.
+- `home` is given as 2024-25's .32; 2026 (.36) isn't mixed in.
+
+**For the second try, in my view (suggested, not decided):** the gates need one more row, the outs by seconds; A1 and A2 will pass either way. Speed is worth a row too.
+
+**Files:** `tools/lib/audit/r24-07b2r5d/`: `base.py`, `home.py`, `luck.py`, `come.py`, `we.py`, `score.py`, `out/`. **Checks:** no game code touched, so no game test was run.

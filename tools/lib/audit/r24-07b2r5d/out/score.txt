@@ -1,0 +1,60 @@
+flies with a price from the chance of winning: 4368 of 4508
+How sure he must be, of 100, from the chance of winning: none out 72, one out 37 (middle play); part A has 75 and 42
+all, 24-25: clock -0.10 asks +0.03 luck 0.36; held below: the clock and the luck, only the asking free in a group
+
+THE ASKING, s over part A's price (error): 24-25 | 2026 | all three || what the chance of winning adds to the price, s (and how sure, of 100) || flies 24-25, 2026; tries, outs of tries
+  behind by 3 or more              +0.17 (0.05) | +0.22 (0.05) | +0.18 (0.03) || +0.17 (74; part A 51) || 340 186; 80 1.0
+  behind by 2                      -0.04 (0.04) | +0.06 (0.05) | -0.01 (0.05) || +0.10 (64; part A 53) || 189 116; 85 2.3
+  behind by 1                      +0.01 (0.05) | +0.13 (0.08) | +0.03 (0.04) || -0.02 (48; part A 50) || 323 175; 82 2.5
+  tied                             -0.01 (0.04) | -0.08 (0.03) | -0.04 (0.04) || -0.03 (48; part A 52) || 738 363; 82 3.4
+  ahead by 1                       -0.01 (0.04) | +0.02 (0.07) | -0.01 (0.05) || -0.03 (47; part A 52) || 446 194; 83 2.2
+  ahead by 2                       -0.01 (0.05) | +0.06 (0.07) | +0.00 (0.03) || -0.04 (44; part A 51) || 317 155; 83 2.5
+  ahead by 3 or more               +0.06 (0.03) | +0.05 (0.05) | +0.04 (0.03) || -0.05 (43; part A 51) || 561 265; 83 1.8
+  innings 1 to 3                   +0.01 (0.02) | +0.04 (0.04) | +0.00 (0.02) || -0.01 (50; part A 52) || 966 479; 83 2.4
+  4 to 6                           +0.04 (0.03) | +0.03 (0.06) | +0.03 (0.03) || -0.02 (49; part A 51) || 956 502; 82 2.3
+  7 on                             +0.03 (0.03) | +0.04 (0.04) | +0.03 (0.02) || +0.03 (53; part A 51) || 992 473; 82 2.4
+  behind by 3+, innings 1 to 3     +0.06 (0.09) | +0.21 (0.12) | +0.07 (0.09) || +0.03 (58; part A 54) || 54 17; 79 3.6
+  behind by 3+, 4 to 6             +0.18 (0.08) | +0.26 (0.06) | +0.21 (0.05) || +0.07 (61; part A 50) || 119 69; 78 0.7
+  behind by 3+, 7 on               +0.18 (0.07) | +0.21 (0.09) | +0.19 (0.05) || +0.29 (86; part A 51) || 167 100; 81 0.5
+  behind by 1 or 2, innings 1 to 3 -0.06 (0.08) | +0.14 (0.09) | +0.00 (0.03) || -0.00 (51; part A 51) || 149 73; 84 1.6
+  behind by 1 or 2, 4 to 6         +0.00 (0.08) | +0.03 (0.05) | +0.00 (0.05) || +0.01 (53; part A 52) || 165 128; 82 2.9
+  behind by 1 or 2, 7 on           +0.01 (0.04) | +0.16 (0.07) | +0.04 (0.06) || +0.07 (58; part A 51) || 198 90; 82 2.5
+  tied or ahead by 1, innings 1 to 3 +0.00 (0.03) | -0.01 (0.03) | -0.01 (0.03) || -0.01 (50; part A 53) || 581 269; 83 2.5
+  tied or ahead by 1, 4 to 6       -0.03 (0.03) | +0.00 (0.07) | -0.03 (0.02) || -0.03 (46; part A 51) || 321 142; 82 2.9
+  tied or ahead by 1, 7 on         -0.01 (0.07) | -0.16 (0.04) | -0.07 (0.04) || -0.06 (42; part A 52) || 282 146; 82 4.0
+  ahead by 2+, innings 1 to 3      +0.04 (0.07) | +0.09 (0.05) | +0.04 (0.04) || -0.03 (45; part A 50) || 182 120; 81 2.4
+  ahead by 2+, 4 to 6              +0.04 (0.02) | -0.01 (0.07) | +0.02 (0.04) || -0.05 (45; part A 52) || 351 163; 84 1.9
+  ahead by 2+, 7 on                +0.01 (0.05) | +0.09 (0.08) | +0.02 (0.04) || -0.06 (41; part A 51) || 345 137; 84 2.0
+  behind by 3+, none out           +0.18 (0.05) | +0.27 (0.12) | +0.20 (0.05) || +0.16 (92; part A 75) || 99 49; 74 0.9
+  behind by 3+, one out            +0.16 (0.04) | +0.18 (0.06) | +0.17 (0.04) || +0.18 (66; part A 42) || 241 137; 82 1.0
+  within 2, none out               -0.01 (0.03) | -0.09 (0.03) | -0.05 (0.03) || -0.02 (72; part A 75) || 577 306; 80 1.7
+  within 2, one out                -0.00 (0.03) | +0.05 (0.03) | +0.00 (0.02) || -0.02 (39; part A 42) || 1436 697; 84 3.2
+  ahead by 3+, none out            +0.06 (0.07) | -0.04 (0.09) | +0.01 (0.04) || -0.05 (67; part A 75) || 162 66; 81 0.5
+  ahead by 3+, one out             +0.05 (0.05) | +0.08 (0.05) | +0.05 (0.04) || -0.05 (34; part A 42) || 399 199; 84 2.2
+
+DOES HE ASK WHAT THE CHANCE OF WINNING SAYS? asks = part A's price + a + k x (its price from winning less part A's); k 1: yes, 0: he goes by runs alone
+  24-25      k                    +0.33 (0.10) | +3.0 points | clock -0.10 asks +0.03 luck 0.36
+  24-25      behind by 3+ alone   +0.17 (0.04) | +6.0 points | clock -0.09 asks +0.01 luck 0.36
+  24-25      both                 +0.13 (0.11) +0.15 (0.05) | +6.2 points | clock -0.09 asks +0.01 luck 0.36
+  2026       k                    +0.51 (0.19) | +3.5 points | clock -0.06 asks +0.05 luck 0.32
+  2026       behind by 3+ alone   +0.21 (0.05) | +4.8 points | clock -0.06 asks +0.02 luck 0.32
+  2026       both                 +0.29 (0.25) +0.17 (0.07) | +5.5 points | clock -0.05 asks +0.03 luck 0.32
+  all three  k                    +0.39 (0.10) | +6.1 points | clock -0.08 asks +0.04 luck 0.34
+  all three  behind by 3+ alone   +0.18 (0.05) | +10.8 points | clock -0.08 asks +0.02 luck 0.34
+  all three  both                 +0.17 (0.10) +0.15 (0.05) | +11.6 points | clock -0.08 asks +0.02 luck 0.34
+
+BY SPEED: his legs on our clock, or his choice? The same slope (each ft/s over 27.5) put on the clock, or on the asking
+  24-25      on the clock   -0.060 (0.012) | +10.9 points
+  24-25      on the asking  +0.047 (0.006) | +5.9 points
+  24-25      both           -0.055 (0.020) +0.006 (0.015) | +10.9 points
+  2026       on the clock   -0.064 (0.015) | +7.7 points
+  2026       on the asking  +0.036 (0.008) | +2.3 points
+  2026       both           -0.077 (0.026) -0.018 (0.018) | +8.1 points
+  all three  on the clock   -0.061 (0.006) | +19.6 points
+  all three  on the asking  +0.043 (0.006) | +8.5 points
+  all three  both           -0.063 (0.012) -0.002 (0.011) | +19.6 points
+  under 26.5 ft/s  clock +0.08 (0.04) asks +0.08 (0.04) | 929 flies, tries 81, outs of tries 2.0
+  26.5 to 27.5     clock -0.07 (0.03) asks -0.02 (0.04) | 1125 flies, tries 82, outs of tries 3.1
+  27.5 to 28.5     clock -0.15 (0.04) asks +0.01 (0.03) | 1254 flies, tries 83, outs of tries 2.5
+  28.5 up          clock -0.14 (0.03) asks +0.07 (0.03) | 1060 flies, tries 84, outs of tries 1.8
+  outs of 100 tries at the same seconds (part A's clock over the price), slow (under 27) and fast (28.3 up): -0.6 to 0.0: 13 of 39, 29 of 14 | 0.0 to 0.3: 6 of 85, 22 of 45 | 0.3 to 0.6: 6 of 137, 7 of 96 | 0.6 to 1.0: 2 of 207, 1 of 183
