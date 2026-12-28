@@ -26979,7 +26979,7 @@ Run: `tools/lib/audit/r24-07b2g1m/clash.py`; `out/clash.txt`, `out/clash26.txt`.
 | ... right-handed hitters against left-handers | 5 | **5** | 8 | 0 |
 | ... against 2026 (past luck) | 10 (6) | **9 (2)** | 30 (28) | 0 |
 | Old rows: directions failed, of 36 | 2 or 3 | 3 | 22 | 0 |
-| ... climb and tie rows failed | 1 to 3 | 3 | 13 | 0 |
+| ... climb and tie rows failed | 1 to 3 | 3 | 12 | 0 |
 | ... low balls wrong, right; left | 8.7; 8.3 | 8.9; 🚩 **8.4** | 8.8; 7.6 | no worse than r1 |
 | ... above 10 wrong | 6.4 | 6.7 | 6.4 | no worse than r1 |
 | ... exit speed wrong | 3.0 | 🚩 **2.8** | 2.0 | 1.8 |
@@ -27009,7 +27009,7 @@ Run: `tools/lib/audit/r24-07b2g1m/clash.py`; `out/clash.txt`, `out/clash26.txt`.
 - **2026 also fails** right v right sinkers' middle (-1.1), right v left cutters' 90th (-2.6), and both curves' 10th (+2.5, +2.2).
 - **Right-handed hitters against left-handers are the weak spot in every year:** 5 of 8, and 5 of 9 on 2026.
 - **Sliders fail in both years for both sides' hitters** against the other hand, always too little pulled.
-- The four misses the sheet named: three pass (+.8, +1.9, +.6), the last two nearer the line than told. The fourth, left v left sinkers, is set aside.
+- The four misses the sheet named: three pass (+.8, +1.9, +.6), all nearer the line than told. The fourth, left v left sinkers, is set aside.
 
 **3. The infield's row** (low balls 85 mph up, right field plus)
 
