@@ -62,3 +62,6 @@ MLB's plays first to third under two out, in the air and on the ground apart, th
 
 ## Part 3's own control, before MLB
 `faults.py` is another fit (one base's tag-ups, one extra at a time), so it gets its own. **Zero:** each extra on our own plays, two sets of eight `hbf` seasons, within two errors of 0 in both. **A known difference:** arm `cD` (`legs` .03 s a ft/s, `one3` +.15 s), 591 to 594, read back within two errors. An extra that fails its zero isn't read on MLB; the raw rows still are. No planted difference for field, depth, across or score: said in the report. **Told:** speed and one out pass both (7 in 10); center, right and across are the likely ones to miss the zero (the scattered starts).
+
+## Part 2, what is still read: shapes (written before it is read)
+`shapes.py`: MLB and our sixteen `hbf` seasons in the same bands of the same reader (the first one, as built); tries and outs of 100 tries, MLB less ours, with the error of the made plays; each year; then the row in the air by launch, field, depth and speed, no reader in it. **Told:** in the air MLB tries less than ours nowhere by more than 3 of 100; outs of tries over ours in the two bands under 0 s (by 3 to 5), level above .4 s (6 in 10).
