@@ -1,0 +1,55 @@
+# Outside question 17: how Savant's two records of a ground ball's place are made (Dec 28, 2026)
+
+Written Dec 28, 2026 by the architect from the infield sessions' reports (`state.md` 540, 540a, 615, 624c, 631 and rulings 624d, 631a; tables from `tools/lib/audit/r24-07b2f/` and `r24-07b2f8/`). It adds no number of its own. **Not yet given to the owner:** questions 15 and 16 are both out, and the owner's routine is one at a time. It goes when one of them is back, or sooner at the owner's word. The answer is saved whole in `answers/` and tested before anything is built on it.
+
+```
+I'm building a baseball simulation whose infield defense is checked against MLB's public Statcast data (Baseball Savant, 2024 to 2026). To size how far an infielder can range, we throw MLB's own ground balls at our fielders, standing where MLB's stood. That needs each ball's true direction. Savant gives two different places for the same batted ball, they disagree by several degrees in a systematic way, and which one we believe moves our answer by as much as the fault we are trying to fix. We have tested which is right as far as public data lets us; what we can't learn from the data is HOW each number is produced. Please use web search (Baseball Savant's CSV documentation and glossary for hc_x, hc_y, hit_location and the bat-tracking and fielding fields; MLB Technology Blog and MLB.com on Hawk-Eye and Statcast tracking of batted balls and fielders; Tom Tango's blog and his posts on Outs Above Average for infielders, intercept points and fielder responsibility; Mike Petriello's explainers; Baseball Savant's infield OAA and fielder positioning pages; the pybaseball and baseballr documentation and their GitHub issues about spray angle and hit coordinates; FanGraphs, Baseball Prospectus, The Hardball Times, SABR, and academic work on spray-angle estimation from hc_x/hc_y; anything on MLBAM/Gameday stringers and how hit coordinates were and are recorded), and keep three things apart in your answer: (a) what is published, with the source; (b) your own reasoning; (c) guesses. Push back wherever our tables contradict our framing.
+
+Everything between the two lines is our fact sheet. Every number was taken from a run unless marked as a guess.
+
+----------------------------------------------------------------------
+THE TWO RECORDS
+- "Written": hc_x, hc_y in Savant's pitch-level search CSV (one row per ball in play), turned into a direction from home plate the usual way.
+- "Tracked": Savant's infield Outs Above Average play-level data (the JSON behind the infield OAA visual, type=Fielder, one row per play an infielder is charged with). It has intercept_point_x / intercept_point_y and intercept_fielder_starting_position_x / _y, in feet, all on a 15 ft grid (the positioning pages' per-plate-appearance starts are on a 10 ft grid). It includes hits that got through, charged to some infielder, with an intercept point for those too.
+- There is no play id shared by the two. We join on season, month, fielder, batter's side, home or away, result and exit speed, keeping plays that are alone on their key (about 103,000 of 159,000).
+
+WHAT WE MEASURED
+1. The same OUT in both records (70,732 outs). Written less tracked, in degrees toward first base: right-handed batters: third baseman +3.5, shortstop +.6, second baseman +5.9, first baseman +1.8; left-handed batters: third baseman -.1, shortstop -1.6, second baseman +3.6, first baseman -.4. The same in 2024-25 and in 2026 (within .8 degree). Between the two records the scatter is about 5.9 degrees (sd).
+2. Which is right, by the bat. Using bat-tracking (attack direction, contact point) and the pitch to predict a ball's direction, the spread left over is smaller against the tracked place than the written one in eight rows of eight for outs (for example 5.49 against 5.67 degrees for second basemen's outs against right-handers), although the tracked place is rounded to 15 ft.
+3. The same for HITS that got through the right side: tracked better by .30 degree (error .05) for right-handed batters and .21 (.03) for left-handed, in each of three years. (An earlier reading of ours said the opposite; it came from 1.2 of 100 wrongly joined pairs, and turns round in all eight rows without them.)
+4. A hit is written toward right field of its tracked place by 1.4 degrees on average (sd 6.0; percentiles 10 25 50 75 90: -4.8 -1.8 1.3 4.7 8.3); right-handers' hits 1.9, left-handers' .9.
+5. A landmark: hard hits (90 mph up) must be scarcest straight at a fielder. Measured from the second baseman's tracked starting place, the scarcest direction is +.6 to +.9 degrees off using tracked directions and +3.1 to +3.4 using written ones. In our own simulation, where the truth is known, it is +.6 to +.9. For the shortstop: -.1 to -.4 tracked, -.3 to -1.3 written.
+6. Another landmark: the infield shift rule keeps each middle infielder on his side of second base. In the tracked frame the second baseman against right-handers stands at x = 10 ft on 45 of 100 plate appearances and the shortstop against left-handers at x = -10 ft on 71 of 100: both just on their own side, as the rule wants. The written frame would need the whole picture moved about 12 ft there.
+7. Written directions put 18.5 of 1,000 hits through the infield outside a foul line; tracked under 1 (a fair ball can be picked up in foul ground, so this may mean little).
+8. For outfielders' caught fly balls the two frames agree (after a constant offset of about x +7 ft, y -6.5 ft).
+
+WHAT HANGS ON IT
+MLB's own low balls (launch under 10 degrees) thrown at our present infielders, balls through the infield per 1,000:
+  directions of outs tracked, hits written:   175 / 180 / 178   (2024 / 2025 / 2026)
+  everything written:                          190 / 197 / 192
+  everything tracked:                          178 / 183 / 181
+  MLB's real number:                           192 / 195 / 194
+So with tracked directions our infielders reach about 14 of 1,000 too many balls; with written ones they are level. Our tests above say tracked (we put it at 95 of 100 for outs, 90 for hits), but we could not price what the 15 ft grid's rounding does to the level: our control for that failed.
+
+A SECOND THING: WHO IS CHARGED WITH A HIT
+In the tracked data every ground-ball hit is charged to one infielder. On balls 15 to 20 ft toward first base from the second baseman's usual place, MLB charges 42 of 100 of the hits to the second baseman; a rule of ours that uses only the ball's direction charges 58. That one choice moves our comparison there by 5 to 20 outs per 100 chances. We don't know Savant's rule.
+----------------------------------------------------------------------
+
+WHAT I NEED
+
+1. hc_x and hc_y today. Who or what produces them in 2024 to 2026: a human stringer marking a spot on a diagram, or the tracking system? Do they mark where the ball was FIELDED (or first touched), where it landed, or where it came to rest? For a ground-ball out, is the mark where the infielder fielded it, where he stood, or a spot on the ball's line? Is there a known systematic offset or scatter for infield plays, by fielder or by side of the field (our +3.5 to +5.9 degrees toward first base for second and third basemen)? Did the method change in any year? Quote sources.
+
+2. The infield OAA data. How does Savant define and compute intercept_point for an infielder: the point where the fielder met the ball, or the nearest point on the ball's path to him that he could have reached? For a HIT that got through, what is the intercept point: a point on the tracked ball's path, or something worked out from exit speed and direction? Why is it on a 15 ft grid in the public data, and is there any public source with finer positions for starts and intercept points (per play)?
+
+3. The starting position. When is an infielder's "starting position" taken (at release, at contact)? How accurate is it? Is it the same measurement as the positioning pages' per-plate-appearance starts?
+
+4. Responsibility. For a ground ball that gets through for a hit, how does Savant choose which infielder is charged (nearest by distance at contact, by time to intercept, by the estimated catch probability, split among several)? Tom Tango has written about this: please find the rule and quote it. Are some balls charged to nobody, and which ground balls are left out of the infield OAA play list altogether (pitcher's and catcher's plays, bunts, balls with a shift before 2023, balls with missing tracking, errors, fielder's choices)?
+
+5. Spray angle. Is there any public Statcast field or documented method that gives a batted ball's initial horizontal direction off the bat (not where it ended up)? How far does a ground ball's fielded place differ in direction from its direction off the bat (sidespin, bounces), and how far does a hit's outfield pick-up place?
+
+6. The rounding. If positions are on a 15 ft grid, what is the right way to compare a simulation's exact positions with them: round ours the same way, or spread the grid's points over their cells? Is the public grid a rounding to the nearest 15 ft, a floor, or a binning with some other origin (we see an offset of about x +7, y -6.5 ft against the written frame in the outfield, which looks like half a cell)?
+
+7. A test we can run ourselves with what we hold (both records, bat tracking for every swing, fielders' starts per plate appearance, sprint speeds, the result of every play) that would tell us which frame is true more surely than the bat test and the two landmarks, or would price the grid's rounding.
+
+8. Anything we are not asking that we should.
+```
