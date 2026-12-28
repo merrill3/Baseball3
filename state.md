@@ -28793,6 +28793,70 @@ Runs: `tools/lib/audit/r24-07b2h6/` (`plan.md` and `plan-b.md`, told before; `ou
 - **To know (the builder's note):** the habit, like `plate`, is asked whoever caught the ball, an infielder too. *MLB's +.19 was sized on outfield flies; how often a runner tags on an infielder's catch isn't counted. To 7b2r6's list.*
 - **Next: the runner session,** on the work branch: proof 3 by set of years, and seeds 579 to 584 for `h8` and `a8` (report 608), as 603a has it.
 
+## 608. The runner session: the score habit's verdict: **every gate passes, and on MLB's own flies it does what it should in both sets of years** (proof 3; seeds 579 to 584; Dec 28, 2026; `r24-07b2r5e/v608/`)
+*Branch `claude/r24-07b2r4`. Measured only; nothing in `js/`. What I told was pushed before anything ran (`plan.md`), the seasons' hashes before they were opened (6ec166ad). Copy: `js/` at 1b06b68d with the recorders' hooks; `h8` `51818263`, off `7aa3cff8`; seasons 104 and 105 match 603's hashes file for file.*
+
+**1. Proof 3, the judge.** MLB's flies through the built parts; the asking is taken from the built `tagupAsk` itself for each fly's inning, score and outs. Tries of 100, a runner on third:
+
+| | MLB (luck) | `a8` | `h8` |
+|---|---|---|---|
+| **2024-25**, behind by 3+ from the 4th [306 flies] | 78.8 (2.3) | 83.9 | **79.2** |
+| every other score | 82.2 (.7) | 82.1 | 82.6 |
+| **2026**, behind by 3+ from the 4th [176] | 82.4 (2.9) | 85.7 | **81.8** |
+| every other score | 83.0 (1.0) | 82.4 | 82.9 |
+| all flies, all three years | 82.2 (.6) | 82.41 | 82.41 |
+
+- **Passes:** within .4 and .6 of MLB's, nearer than `a8` in both sets, and the level doesn't move.
+- 🚩 **How strong it is:** .18 was sized on 2024-25, so that row is partly a circle. 2026 didn't size it and sides with it, **but by itself it can't rule the habit out or in** (`a8` misses by 3.3, 1.1 times its luck).
+
+- **Read the other way, MLB's catches at the glove** (609a; 4.1 ft nearer in the middle, .068 s less to spare; nothing refitted; `out/proof3-glove.txt`):
+
+| Behind by 3+, 4th on | MLB | `a8` | `h8` | the row less the other scores' miss: `a8`, `h8` |
+|---|---|---|---|---|
+| 2024-25 | 78.8 | 81.8 | 76.7 | +5.1, **-.5** |
+| 2026 | 82.4 | 84.0 | 79.9 | +4.2, **-.5** |
+
+  - *All flies go 1.7 too seldom then (80.5; MLB 82.2), in both arms: `home` would want .60, as told.* So the bare row can't choose (`a8` 2.4 over, `h8` 2.3 under). **Less that shortage the habit still lands within .5 in both sets, and leaving it out misses by 4 to 5.** Still a pass.
+
+**2. The six seasons.** A1 to A7, E3, E4 as written; ours is `h8`:
+
+| Gate | MLB | `h8` | `a8` | Within | |
+|---|---|---|---|---|---|
+| A1 third to home, none out, one out | 79.3 83.5 | 79.7 83.7 | 78.2 82.5 | 5 | pass |
+| A2 left, center, right | 79.6 88.3 77.4 | 81.2 89.5 76.1 | 80.4 88.0 75.0 | 6 | pass |
+| A3 outs of tries | 2.3 | 2.9 | 2.4 | 2 | pass |
+| A4 second to third, none out | 39.2 | 37.5 | 39.2 | 5 | pass |
+| A5 left, center, right | 13.7 45.9 53.4 | 12.5 47.6 52.3 | 13.2 49.4 54.1 | 6 | pass |
+| A6 tries on hits, less `a8` | 0 | +.1 -.3 +.5 | | 3 | pass |
+| A7 singles, doubles, triples, double plays a team-game, less `a8` | 0 | +.017 +.002 .000 -.005 | | .06 .03 .012 .03 | pass (runs +.003) |
+| E3 other scores, none out, one out | 79.9 83.5 | 80.2 84.2 | 78.1 82.4 | 5 | pass |
+| E4 all tries, less `a8` | 0 | **+1.25 (.35)** | | 1.5 | pass, thin |
+
+- 🚩 **E4 passes by .25, and I had told +-.3.** Looked into (`level.py`, nothing played again): each recorded fly was asked with both arms' asks. **On the same flies the habit moves all tries by -.12 to -.15.** The rest is +.40 (.36) from other flies and runners and +.99 (.36) from the draws. Two arms of this size differ by .59 by luck alone, so this was a 2-error draw; seasons 104 to 107 gave +.21, with the draws the other way (-.37). *So it's luck, not a moved level; the gate's width (1.5) is only 2.5 times that luck.*
+- **Read, not proof:** E1 +.18 (.03) with the habit, -.03 (.02) without (on 104 to 107: +.13, +.05). E2 79.3 with, 82.1 without, MLB 80.1.
+- **Still open, as before:** second to third with one out (32.3; MLB 26.6), its outs (1.1; 3.7).
+
+**3. Savant's distance as a landing point (602a).** Done: the added part at the end of 603, just before 603a. In short: our reader puts MLB's catches about 4 ft too deep, by the chart's mark, which agrees with Savant's distance. No gate changes sides (A1 to A7 count plays, not places). `home` would fit at .60, not .53; both are on 7b2r6's list. *Not checked: hits.* Proof 3 above carries the same 4 ft in both arms.
+
+**4. An infielder's catch, a runner on third, under two out** (`infield.py`, `level.py`):
+
+| | Catches | He went | of 100 |
+|---|---|---|---|
+| MLB, 2024 to 2026 (no Denver) | 1,653 and 6 | **24** (18 scored, 6 thrown out at home) | 1.4; 5 or so of 100 from 180 ft out |
+| ours, 579 to 584, `a8` and `h8` | 6,384 | **0** | 0 |
+
+- **So the builder's open point changes nothing:** our runner is asked on 3 in 10 of them (the rest are pop-ups, never asked) and is never close: about 3 s short in the middle, .13 s at the nearest. With or without the habit he stays.
+- **MLB's +.19 was sized on outfielders' catches only.** It can't be measured on infielders': at that score 4 of 187 scored, 14 of 1,466 at the others.
+- *Ours never goes, MLB's about 8 times a season in the whole league,* most of the 12 I read on foul flies. Too small to build; named for 7b2r6.
+
+**What I told, and it was wrong:** E4 (told -.3 to +.3); the infield (told 2 to 5 of 100 in MLB, 40 to 90 a season; ours 1 to 4). Right: proof 3 in both sets, every gate. The least room of the A2s was left's (1.6 off), not right's as told. E1 came higher than I told (+.18 for +.13).
+
+**Checks:** `gametest.js 1000 7` off and `h8`: all checks passed. `node tools/test.js` not run by me (nothing in `js/`; 607a has 403 passed).
+**Decisions made here (Claude's defaults):** proof 3's gate is E2's width (6), set before; the look at E4 was added after the seasons and says so; infielders' catches counted without bunts and errors.
+**Test it:** `python3 -W ignore v608/proof3.py`, `SEEDS=579,580,581,582,583,584 python3 -W ignore v608/infield.py /root/w/r86`, `v608/level.py` (they need this machine's plays and seasons); outputs in `v608/out/`.
+**For the architect:** (1) is the score habit's step closed? (2) part B's paper (`r24-07b2r5b/report.md`) waits for a section number and a word on its one try.
+**Next session's prompt:** *Read `state.md` 608 and `tools/lib/audit/r24-07b2r5b/report.md` with the architect's rulings on both; if the paper's mend is approved, play it once on seeds 104 to 107 in a scratch copy and report every gate, B1 to B8 and A1 to A5. Nothing in `js/`.*
+
 ## 605. Step 7b2f6i, part 3: the one point (paper). **It misses, so there is no sheet.** On the plays run again it's level with MLB at short and second in both sets of years and at third in one (third +1.3 in 2026, gate 1.1). The 66 cells: 17 and 12 past 8, gate 4. 🚩 **And it makes our seasons much worse: 224 of 1,000 low balls through, not 198 (MLB 194), outs 67.9 of 100, not 71.5 (71.9).** Today's legs on the working bat are close to MLB there, for a mixed reason: legs a little too long, and a bat that sends too many balls near the middle (Dec 28, 2026; a cloud session on `claude/r24-07b2f6`; paper, nothing in `js/`)
 
 Measured unless marked *guess* or *sum*. Gates as ruled in 598a: 1.1 of 100, 4 cells, Savant's shares. **The point, Q0,** was named and pushed before the ruling, its open words settled and pushed before the toss (`plan.md`): the reach's later step at .57 of 582's (third .057 s, short and second .034), the backhand (.031 s more, no-outs near his limit 2.8 times), 594's hot ball, the back door shut.
@@ -29098,61 +29162,6 @@ MLB 65.1; `g8` 59.0; every form 58.1 to 58.7. The place along the bat hardly mov
 - **Ruled, the time in the air:** yes, worth a short test now, while the session holds the files: 515's time gate also read outs 5 ft up. **Step 7b2h6c (report 612):** what Savant's time in the air ends at (the glove or the ground), with a made world as the control, and what 515's time gate reads then. Paper only.
 - **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
 
-### 608. The runner session: the score habit's verdict: **every gate passes, and on MLB's own flies it does what it should in both sets of years** (proof 3; seeds 579 to 584; Dec 28, 2026; `r24-07b2r5e/v608/`)
-*Branch `claude/r24-07b2r4`. Measured only; nothing in `js/`. What I told was pushed before anything ran (`plan.md`), the seasons' hashes before they were opened (6ec166ad). Copy: `js/` at 1b06b68d with the recorders' hooks; `h8` `51818263`, off `7aa3cff8`; seasons 104 and 105 match 603's hashes file for file.*
-
-**1. Proof 3, the judge.** MLB's flies through the built parts; the asking is taken from the built `tagupAsk` itself for each fly's inning, score and outs. Tries of 100, a runner on third:
-
-| | MLB (luck) | `a8` | `h8` |
-|---|---|---|---|
-| **2024-25**, behind by 3+ from the 4th [306 flies] | 78.8 (2.3) | 83.9 | **79.2** |
-| every other score | 82.2 (.7) | 82.1 | 82.6 |
-| **2026**, behind by 3+ from the 4th [176] | 82.4 (2.9) | 85.7 | **81.8** |
-| every other score | 83.0 (1.0) | 82.4 | 82.9 |
-| all flies, all three years | 82.2 (.6) | 82.41 | 82.41 |
-
-- **Passes:** within .4 and .6 of MLB's, nearer than `a8` in both sets, and the level doesn't move.
-- 🚩 **How strong it is:** .18 was sized on 2024-25, so that row is partly a circle. 2026 didn't size it and sides with it, **but by itself it can't rule the habit out or in** (`a8` misses by 3.3, 1.1 times its luck).
-
-**2. The six seasons.** A1 to A7, E3, E4 as written; ours is `h8`:
-
-| Gate | MLB | `h8` | `a8` | Within | |
-|---|---|---|---|---|---|
-| A1 third to home, none out, one out | 79.3 83.5 | 79.7 83.7 | 78.2 82.5 | 5 | pass |
-| A2 left, center, right | 79.6 88.3 77.4 | 81.2 89.5 76.1 | 80.4 88.0 75.0 | 6 | pass |
-| A3 outs of tries | 2.3 | 2.9 | 2.4 | 2 | pass |
-| A4 second to third, none out | 39.2 | 37.5 | 39.2 | 5 | pass |
-| A5 left, center, right | 13.7 45.9 53.4 | 12.5 47.6 52.3 | 13.2 49.4 54.1 | 6 | pass |
-| A6 tries on hits, less `a8` | 0 | +.1 -.3 +.5 | | 3 | pass |
-| A7 singles, doubles, triples, double plays a team-game, less `a8` | 0 | +.017 +.002 .000 -.005 | | .06 .03 .012 .03 | pass (runs +.003) |
-| E3 other scores, none out, one out | 79.9 83.5 | 80.2 84.2 | 78.1 82.4 | 5 | pass |
-| E4 all tries, less `a8` | 0 | **+1.25 (.35)** | | 1.5 | pass, thin |
-
-- 🚩 **E4 passes by .25, and I had told +-.3.** Looked into (`level.py`, nothing played again): each recorded fly was asked with both arms' asks. **On the same flies the habit moves all tries by -.12 to -.15.** The rest is +.40 (.36) from other flies and runners and +.99 (.36) from the draws. Two arms of this size differ by .59 by luck alone, so this was a 2-error draw; seasons 104 to 107 gave +.21, with the draws the other way (-.37). *So it's luck, not a moved level; the gate's width (1.5) is only 2.5 times that luck.*
-- **Read, not proof:** E1 +.18 (.03) with the habit, -.03 (.02) without (on 104 to 107: +.13, +.05). E2 79.3 with, 82.1 without, MLB 80.1.
-- **Still open, as before:** second to third with one out (32.3; MLB 26.6), its outs (1.1; 3.7).
-
-**3. Savant's distance as a landing point (602a).** Done: the added part at the end of 603, just before 603a. In short: our reader puts MLB's catches about 4 ft too deep, by the chart's mark, which agrees with Savant's distance. No gate changes sides (A1 to A7 count plays, not places). `home` would fit at .60, not .53; both are on 7b2r6's list. *Not checked: hits.* Proof 3 above carries the same 4 ft in both arms.
-
-**4. An infielder's catch, a runner on third, under two out** (`infield.py`, `level.py`):
-
-| | Catches | He went | of 100 |
-|---|---|---|---|
-| MLB, 2024 to 2026 (no Denver) | 1,653 and 6 | **24** (18 scored, 6 thrown out at home) | 1.4; 5 or so of 100 from 180 ft out |
-| ours, 579 to 584, `a8` and `h8` | 6,384 | **0** | 0 |
-
-- **So the builder's open point changes nothing:** our runner is asked on 3 in 10 of them (the rest are pop-ups, never asked) and is never close: about 3 s short in the middle, .13 s at the nearest. With or without the habit he stays.
-- **MLB's +.19 was sized on outfielders' catches only.** It can't be measured on infielders': at that score 4 of 187 scored, 14 of 1,466 at the others.
-- *Ours never goes, MLB's about 8 times a season in the whole league,* most of the 12 I read on foul flies. Too small to build; named for 7b2r6.
-
-**What I told, and it was wrong:** E4 (told -.3 to +.3); the infield (told 2 to 5 of 100 in MLB, 40 to 90 a season; ours 1 to 4). Right: proof 3 in both sets, every gate. The least room of the A2s was left's (1.6 off), not right's as told. E1 came higher than I told (+.18 for +.13).
-
-**Checks:** `gametest.js 1000 7` off and `h8`: all checks passed. `node tools/test.js` not run by me (nothing in `js/`; 607a has 403 passed).
-**Decisions made here (Claude's defaults):** proof 3's gate is E2's width (6), set before; the look at E4 was added after the seasons and says so; infielders' catches counted without bunts and errors.
-**Test it:** `python3 -W ignore v608/proof3.py`, `SEEDS=579,580,581,582,583,584 python3 -W ignore v608/infield.py /root/w/r86`, `v608/level.py` (they need this machine's plays and seasons); outputs in `v608/out/`.
-**For the architect:** (1) is the score habit's step closed? (2) part B's paper (`r24-07b2r5b/report.md`) waits for a section number and a word on its one try.
-**Next session's prompt:** *Read `state.md` 608 and `tools/lib/audit/r24-07b2r5b/report.md` with the architect's rulings on both; if the paper's mend is approved, play it once on seeds 104 to 107 in a scratch copy and report every gate, B1 to B8 and A1 to A5. Nothing in `js/`.*
-
 ### 608a. The architect's ruling on 608: **the score habit passes and its step is closed.** It stays in `js/`, off, with the rest of step 7b2, and `h8.json` becomes the working base for the runner's next builds (Dec 28, 2026)
 - **Ruling: accepted, merged (nothing in `js/`).** Told numbers pushed before anything ran; the seasons' hashes pushed before they were opened.
 - **The judge (MLB's flies through the built `tagupAsk`):** tries of 100 behind by 3 or more from the 4th: **2024-25 MLB 78.8 (luck 2.3), with the habit 79.2, without 83.9; 2026 MLB 82.4 (2.9), with 81.8, without 85.7.** Every other score and the level of all flies (82.41 both ways) don't move.
@@ -29163,3 +29172,64 @@ MLB 65.1; `g8` 59.0; every form 58.1 to 58.7. The place along the bat hardly mov
 - **An infielder's catch (the builder's open point): changes nothing.** MLB's runner on third went 24 times in 1,659 such catches in three years (6 thrown out), about 8 a league season; ours never in 6,384, and is never close (.13 s at the nearest). Named for 7b2r6; too small to size.
 - **Not done as asked:** proof 3 with MLB's catches at the glove beside as read (the 4 ft is the same in both arms, so the habit's difference doesn't turn on it). Left to 7b2r6's resizing.
 - **Next for the runner session:** part B's scratch try as 609a rules it (report 611), on `h8`'s base.
+
+## 611. Step 7b2r5b, the ruled try: **the mend with asks +.11 is chosen by the reader, and then every gate passes, B1 to B8 and A1 to A5. The build sheet is written** (Dec 28, 2026; `r24-07b2r5b/`)
+*Branch `claude/r24-07b2r4`. Scratch copy; nothing in `js/`. Told and pushed before playing (4151fbe6); the choice pushed before the gates were read (0fe1cc27). Two arms on seeds 104 to 107, no third.*
+
+**1. A caution of mine was wrong, and your ruling rested on it.** I said the reader is off by -.11 to -.15 s on `b9`. That came from a reading with one more number left free (the clock's missing seconds). MLB's +.31 and +.23 were read with nothing missing. **Read that same way `b9` gives +.02 and +.03: there is no fault to correct for.** The like-against-like rule still chose.
+
+**2. The choice** (`like.py`, `out/like.txt`): second to home, how much more he asks than the reader's clock has him ask, seconds (error):
+
+| | none out | one out | gap to 2024-25 (squared, in errors) | to 2026 |
+|---|---|---|---|---|
+| MLB 2024-25 | +.31 (.03) | +.23 (.02) | | |
+| MLB 2026 | +.34 (.05) | +.19 (.04) | | |
+| `b9`, no mend | +.02 | +.03 | 129 | 53 |
+| **`b10`, asks +.11** | **+.34 (.02)** | **+.32 (.02)** | **13** | **10** |
+| `b11`, asks +.25 | +.47 | +.46 | 128 | 58 |
+
+- 🚩 **`b10` isn't a perfect match:** with one out it asks .09 too much (3 errors), in the air and on the ground alike. MLB's gap between none and one out (.08) isn't in our form. *Not sized again, as ruled.*
+
+**3. The gates on `b10`** (`out/season-b10.txt`, `out/sea-b10.txt`):
+
+| Gate | MLB | `b9` | **`b10`** | Within | |
+|---|---|---|---|---|---|
+| B1 first to third, left center right | 16.5 37.3 44.7 | 17.9 38.3 49.1 | 18.5 37.8 48.2 | 6 | pass |
+| B2 ... under two out, air, ground | 26.8 32.5 | 23.9 35.5 | 23.6 36.6 | 5 | pass; ground thin |
+| B3 second to home by outs, 2026 | 47.5 60.7 93.2 | 64.8 70.0 93.2 | **49.1 58.7 93.5** | 6 | pass |
+| B4 first to third; second to home | 33.8 70.5 | 35.6 79.1 | **35.6 72.0** | 5 | pass |
+| B5 outs of those tries | 2.0 3.1 | 2.1 2.9 | 2.5 2.5 | 2 | pass |
+| B6 outs, first to home on a double | 7.1 | 8.5 | 8.2 | 3 | pass |
+| B7 extra bases, 10 to 20 degrees, gaps, center | 19 15 | 21 15 | 22 15 | 5 | pass |
+| B8 under 10 degrees | 3 2 | 4 4 | 4 4 | 3 | pass |
+| A1 to A5 | | pass | pass (least room: A1 none out, 77.3 against 79.3) | | pass |
+
+*B3's 2026 numbers sized nothing; the mend was sized on 2024-25 plays. But seeds 104 to 107 have now been looked at many times: the proof is fresh seeds.*
+
+**4. The pairs you named**
+- 🚩 **First to third's outs of 100 tries: B5 still passes on a sum.** Two out 3.4 (MLB 1.2); none and one out 1.9, 1.7 (MLB 3.0, 2.3). Ours is put out too often with two out and too seldom before. MLB's runner asks +.16 more with two out (+.14 on 2026); ours nothing. To 7b2r6's list.
+- **Second to home, tries against outs:** in the air under two out 46 tries, 3.3 outs of 100 (MLB 47, 3.9); on the ground 66, 1.3 (MLB 66, 2.3). Both sides near; no pair hidden there. By field 69 78 69 (MLB 65 77 69).
+- **A team-game less `a8`** (error over four seasons): runs **-.145** (.004: too small to trust, four seasons happened to agree), doubles -.045 (.014), triples +.016 (.002), singles +.028 (.014), sacrifice flies -.008 (.008). *Runs fall as in `b9` (-.141), so the mend isn't what costs them: it's part B, which stops runners from taking bases MLB's don't take.*
+- 🚩 **Doubles stay short:** 1.403 a team-game, MLB about 1.52 to 1.59. The gap is at the lines (57 extra bases of 100 hits, MLB 69), and part B widens it (`a8` 64). A known item of the ball's own step, not the runner's.
+
+**5. The sheet:** `r24-07b2r5b/sheet.md`. Eight words in `clock.hits`, `ball.js` only, `unsure` gone. `build87.py` is the whole patch on today's `js/`; from it the seasons are the same 32 files, off `7aa3cff8`, `a8` `0798a1eb`, `h8` seed 8 `3e9e5df1`, `b10` `1cd9ea9a`, with the score habit on top (`hb10`) `929c1c8b`; all rule checks passed.
+
+**Told and wrong:** the choice's sum was told right (`b10`), but first to third's outs with two out (told unchanged, 2.8; now 3.4) moved, by luck I think: nothing here touches that play (its error is about .3).
+**Decisions made here (Claude's defaults):** `dear` acts on a runner from second only, where it was sized; the choice is judged on none out and one out together; the unused word dropped from the patch.
+**For the architect:** (1) the sheet's plan review; (2) the verdict's base, `b10` against `a8` (my pick) or `hb10` against `h8`; seeds 585 to 590 are untouched.
+**Test it:** `python3 -W ignore like.py b9:/root/w/r84 b10:/root/w/r87 b11:/root/w/r87`; `season75.py /root/w/r87 b10 a8`.
+**Next session's prompt:** *Read `state.md` 611 and its ruling. When the builder has built `r24-07b2r5b/sheet.md`, play seeds 585 to 590 once on the base ruled, read B1 to B8 and A1 to A7 once, and report under the number the architect gives. Nothing in `js/`.*
+
+### 611a. The architect's ruling on 611 and the plan review of part B's sheet (charter 5.10): accepted; **the runner's clock on hits is built as the sheet has it (eight words in `clock.hits`, `ball.js` only), off by default; its verdict is on seeds 585 to 590, `hb10` against `h8`** (Dec 28, 2026)
+- **Ruling: accepted, merged (scratch only; nothing in `js/`).** Told before playing; the choice pushed before the gates were read. *After the merge `state.md` held 608 twice (the session had added a part to its own copy); the older copy is taken out, and the one kept has every line of it and the added part.*
+- **My 609a rested on a caution that was wrong, and the session said so:** the reader's -.11 to -.15 came from another reading; read as MLB's was, `b9` gives +.02 +.03. **So the reader has its zero, and the like-against-like choice stood on firm ground anyway:** asks +.11 reads +.34 +.32 against MLB's +.31 +.23 (squared gap 13; +.25 reads 128; on 2026 10 against 58).
+- **The plan review:**
+  - *The gates on scratch seeds (104 to 107, looked at many times: no proof):* B1 to B8 and A1 to A5 all pass; B3 49.1 58.7 93.5 (47.5 60.7 93.2); B4 35.6 72.0 (33.8 70.5). Thinnest: B2 on the ground, 36.6 against 32.5, within 5.
+  - 🚩 *A pair inside a passing gate (named, not mended here):* **B5 passes on a sum.** First to third's outs of 100 tries: two out 3.4 (MLB 1.2); none and one out 1.9, 1.7 (3.0, 2.3). MLB's runner asks +.16 more with two out; ours nothing. **The verdict reads B5 by outs beside the gate, and it goes to 7b2r6 with a size already measured.** *I don't add it now: one more word would be one more try on seeds already looked at.*
+  - 🚩 *What part B uncovers:* doubles fall .045 a team-game against `a8` (1.403; MLB 1.52 to 1.59) and extra bases on hits at the lines go from 64 of 100 to 57 (MLB 69). **A too-daring batter had been hiding a ball that dies too soon at the lines. That is the ball's and the outfield's to mend (with 7b2h7's group), not a reason to keep the daring.** Runs -.145 a team-game against `a8`: a check, read when step 7b2 is switched on together.
+  - 🚩 *`clean` .72 s is a name and an upper limit.* **My own doubt, written down:** MLB's place of a fielded hit is a mark on a chart, and its error alone could be worth a large part of .72 s of "what the runner sees and our reader doesn't". For who goes and who is out the game comes to the same thing either way (the outs rest on the unseen luck, .34). **But on the screen an outfielder who sometimes takes 1.5 s more to pick a ball up would look wrong: when graphics returns it isn't to be drawn as a bobble without a second look.** The mark's error goes into the outside question on Savant's records.
+  - *One out asks .09 too much (3 errors); MLB's gap between none and one out isn't in the form.* Named; not sized again.
+  - *The base:* **`hb10` against `h8`** (as it will be switched on; 597a: the working base is one committed file). The habit touches no hit, so the B gates read the same.
+- **The build: step 7b2r5m, the builder (brief `07b2r5m-hits-build.md`, report 613).** Then the runner session: seeds 585 to 590, `hb10` and `h8`, B1 to B8 and A1 to A7 once (report 614).
+- **Told by me before the verdict:** every gate passes (7 in 10; if one misses it is B2 on the ground); B3 within 4 of MLB's at none and at one out; B5's split still off (two out over 2.5, under two out under 2.3); against `h8`: runs -.10 to -.18, doubles -.02 to -.07 a team-game; singles within .04.
+- **Checks after the merge:** nothing in `js/`; the tree searched for merge markers, none; `state.md`: 55 lines out, all of them the doubled 608.

@@ -24,3 +24,11 @@
 - **Told for `b9`:** B2 in the air 18 to 24 or 27 (passes, 6 in 10); on the ground 31 to 34. B5 first to third 2 to 3 outs of 100 tries; second to home's outs up from 1.5 to 2.5 or 3. B6 10.5 to 7 to 9. B4 passes again (second to home 71 to 74); two out 98.8 to 95 or 96. Doubles .03 to .06 up, triples up a little. *I had told that B2 wouldn't mend by this; the fit says it should: a wide scatter lifts the plays he seldom goes on.*
 - **What could cancel:** the draw also moves the batter (B7, B8): more doubles hit softly, fewer hit well.
 - Played once, whatever it says.
+
+## The ruled try (609a; state.md 611): told and set before it was played (Dec 28, 2026)
+- **Two arms on 104 to 107:** `b10` = `b9` + `wait` .72, `front` .44, **`dear` .11** (a new word: the runner on second asks that much more for home on a hit, under two out; not from first, where it wasn't sized); `b11` the same with **.25**. No third size.
+- **How the number is chosen (`like.py`):** the same reader, the same hold (seen .75 as read, unseen .34, error .23, nothing missing; its clock keeps `wait` .4, `front` .65) on MLB's plays and on each arm's. A later start and a bigger ask both read as "asks more". The arm with the smaller sum of squared gaps over their errors, none out and one out together, on 2024-25. 2026 is told beside it. B3 and B4 aren't looked at first.
+- 🚩 **A caution of mine was wrong:** I said the reader is off by -.11 to -.15 on this play in `b9`. That came from another reading (the clock's missing seconds left free, `known.py`). MLB's +.31 +.23 were read with nothing missing, and read that way **`b9` gives +.02 and +.03: the reader has no fault to speak of here** (`out/like-b9.txt`).
+- **Told, the reader:** `b10` +.36 and +.36, `b11` +.50 and +.50; so **`b10`** is chosen (9 in 10), and it reads too much with one out.
+- **Told, the gates on `b10`:** B3 53 60 93, pass (6 in 10; none out has the least room); B4 second to home 72 to 74, pass (7 in 10); B5's second to home 2.5 to 3; B1, B2, B6 to B8, A1 to A5 as `b9`, pass. `b11`: 47 55 93, B4 70.
+- **The pairs:** first to third's outs, two out 2.8 against 1.5 under two out: unchanged (nothing here touches it). Second to home in the air, under two out: tries 63 to 50, outs of tries 3.4 to 4. Runs .02 to .05 under `b9`'s; doubles and triples as `b9`'s.
