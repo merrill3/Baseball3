@@ -1,0 +1,28 @@
+ground u2
+  hb10 A [10497] asks -0.044 (0.007) | tries 36.0, reader 35.6 | outs 2.1 (0.2), reader 2.5 | both: sooner +0.050 (0.018) asks -0.006 (0.014)
+  hb12 A [10438] asks +0.044 (0.011) | tries 32.7, reader 32.5 | outs 1.2 (0.2), reader 1.5 | both: sooner +0.029 (0.016) asks +0.067 (0.013)
+  hb10 B [10657] asks -0.031 (0.010) | tries 35.5, reader 35.0 | outs 2.0 (0.2), reader 2.3 | both: sooner +0.043 (0.022) asks -0.001 (0.023)
+  hb13 B [10571] asks +0.041 (0.013) | tries 32.5, reader 32.3 | outs 1.3 (0.2), reader 1.6 | both: sooner +0.060 (0.019) asks +0.090 (0.026)
+    hb12 less hb10: asks +0.088 (0.013) [put in +.09]; both: sooner -0.021 (0.024) [0], asks +0.073 (0.019)
+    hb13 less hb10: asks +0.072 (0.016) [put in +.09]; both: sooner +0.018 (0.029) [0], asks +0.091 (0.034)
+two out
+  hb10 A [12496] asks -0.017 (0.014) | tries 41.9, reader 41.0 | outs 3.5 (0.3), reader 4.1 | both: sooner +0.051 (0.022) asks +0.017 (0.022)
+  hb12 A [12699] asks +0.053 (0.005) | tries 39.2, reader 38.3 | outs 2.2 (0.2), reader 3.0 | both: sooner +0.070 (0.021) asks +0.104 (0.016)
+  hb10 B [12507] asks -0.016 (0.006) | tries 42.5, reader 41.4 | outs 3.0 (0.2), reader 4.0 | both: sooner +0.074 (0.011) asks +0.036 (0.011)
+  hb13 B [12422] asks +0.080 (0.004) | tries 37.5, reader 37.0 | outs 2.3 (0.2), reader 2.6 | both: sooner +0.030 (0.019) asks +0.103 (0.012)
+    hb12 less hb10: asks +0.070 (0.015) [put in +.09]; both: sooner +0.018 (0.030) [0], asks +0.087 (0.027)
+    hb13 less hb10: asks +0.095 (0.008) [put in +.09]; both: sooner -0.044 (0.021) [0], asks +0.067 (0.016)
+two out, ground
+  hb10 A [6404] asks -0.041 (0.007) | tries 41.8, reader 40.5 | outs 3.4 (0.4), reader 4.8 | both: sooner +0.080 (0.025) asks +0.012 (0.012)
+  hb12 A [6474] asks +0.038 (0.013) | tries 38.1, reader 37.2 | outs 2.3 (0.3), reader 3.4 | both: sooner +0.101 (0.022) asks +0.111 (0.020)
+  hb10 B [6326] asks -0.025 (0.006) | tries 41.6, reader 40.5 | outs 3.2 (0.3), reader 4.4 | both: sooner +0.079 (0.021) asks +0.027 (0.016)
+  hb13 B [6421] asks +0.072 (0.011) | tries 36.6, reader 36.1 | outs 2.3 (0.3), reader 2.9 | both: sooner +0.060 (0.027) asks +0.115 (0.026)
+    hb12 less hb10: asks +0.078 (0.015) [put in +.09]; both: sooner +0.021 (0.033) [0], asks +0.099 (0.024)
+    hb13 less hb10: asks +0.097 (0.012) [put in +.09]; both: sooner -0.018 (0.035) [0], asks +0.088 (0.030)
+two out, air
+  hb10 A [6092] asks +0.006 (0.012) | tries 42.0, reader 41.6 | outs 3.6 (0.4), reader 3.5 | both: sooner +0.007 (0.030) asks +0.012 (0.013)
+  hb12 A [6225] asks +0.069 (0.019) | tries 40.4, reader 39.4 | outs 2.0 (0.3), reader 2.6 | both: sooner +0.050 (0.005) asks +0.108 (0.020)
+  hb10 B [6181] asks -0.003 (0.013) | tries 43.5, reader 42.3 | outs 2.9 (0.3), reader 3.6 | both: sooner +0.070 (0.035) asks +0.044 (0.036)
+  hb13 B [6001] asks +0.088 (0.009) | tries 38.5, reader 38.0 | outs 2.2 (0.3), reader 2.4 | both: sooner +0.030 (0.015) asks +0.111 (0.013)
+    hb12 less hb10: asks +0.062 (0.023) [put in +.09]; both: sooner +0.043 (0.030) [0], asks +0.096 (0.024)
+    hb13 less hb10: asks +0.091 (0.016) [put in +.09]; both: sooner -0.040 (0.038) [0], asks +0.067 (0.038)

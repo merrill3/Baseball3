@@ -79,21 +79,36 @@ hits: { pick: 0.33, round: 0.33, care: 0.3, wait: 0.72, front: 0.44, see: 0.5, c
 ## What the builder must not do
 Move a number. Put `dear` on a runner from first, or `clean` on an infielder. Keep `unsure`.
 
-# Added part, 7b2r5n (state.md 618): two more words, for a second small build. **Not to be built until the architect has ruled on 618's 🚩**
-**In plain words:** the runner on first going to third on a single asks **less** on a ball in the air with fewer than two out, and **more** on any other ball.
+# Added part, 7b2r5q (state.md 618, 620, 622; ruling 620a): three more words, for a second small build
+*(It replaces the first added part, `loose` .16 and `tight` .09, never built: wrong kind of word, sized by a reader that hadn't passed its controls.)*
+
+**In plain words:** three things about the **runner on first** only. On a ball in the air that clearly drops he leaves sooner. With two out he leaves almost at contact, and he asks more before he tries for third.
 
 | Word in `clock.hits` | Value | What it is | Sure of it? |
 |---|---|---|---|
-| `loose` | .16 s | less asked, first to third, in the air, under two out | the gap is measured; 🚩 that it's his ask and not his start is a guess, and the seasons speak against it |
-| `tight` | .09 s | more asked, first to third, on the ground, and on any ball with two out | measured (+.08 and +.10); why, a guess |
+| `jump` | .16 s | sooner, ball in the air that clearly drops, under two out | measured: .165 (.04); 2026 .184 |
+| `quick` | .15 s | sooner, two out | measured: .159 (.035); 2026 .147; capped at .15, since his read is .2 |
+| `tight` | .18 s | more asked at **third**, two out | measured with `quick`: .190 (.032), less .01 for the cap; 2026 .148. Why: a guess |
 
-**What changes, `ball.js` only** (`../r24-07b2r5n/build95.py`, on top of `build87.py`): in `hit`, one line before `askOf` and one term in it.
+**On the ground under two out: no word.** Measured, both sizes inside their errors.
+
+**What changes, `ball.js`, `hit` only** (`../r24-07b2r5q/build97.py` holds every old and new line; three lines):
 ```
-const third1 = !H ? 0 : inAir && g.outs < 2 ? -(H.loose || 0) : H.tight || 0;
-const askOf = (rn, nb) => (nb === 3 && rn.from === 1 ? third1 : 0) + clockAsk(...) + ...   (the rest as it is)
+start, two out:   t: Math.max(0, rn.run.read - (H && rn.from === 1 ? H.quick || 0 : 0))
+start, clearly drops:   t: Math.max(0, rn.run.read * B.airRead + (from 2: wait) - (H && rn.from === 1 ? H.jump || 0 : 0))
+askOf, with two out:   (nb === 3 && rn.from === 1 ? H.tight || 0 : 0)
 ```
-"In the air" is the code's own `inAir`. The batter's ask at third isn't touched. Either word absent: as it was.
+- `jump` and `quick` act on every hit `hit()` handles, doubles too (he can't know yet). Not in `groundBall`. Not on halfway plays. The batter's ask isn't touched.
+- **A word absent is 0, and does not stop the game** (unlike the eight): `hb10.json` must still play as it does.
 
-**Proofs:** `gametest.js 1000 SEED`: off `7aa3cff8` (7); `hb10.json` `929c1c8b` (7), so the words absent change nothing; **`../r24-07b2r5n/arms/hb12.json` `0de4a7ea` (7), `acd844fa` (8)**. Seasons 104 to 107 with `hb12.json`, file for file: `../r24-07b2r5n/out/hashes.txt`. Asks at third from first, seconds: in the air under two out **.283**, on the ground under two out **.533**, two out **.389** (without: .443 .443 .299).
+**Proofs:** `gametest.js 1000 SEED`, every rule check passed on the merged build:
 
-**Gates, eight seasons:** all pass, least room 3.3 errors (`../r24-07b2r5n/out/gates.txt`).
+| | seed 7 | seed 8 |
+|---|---|---|
+| lever off; `h8.json` | `7aa3cff8`; `51818263` | |
+| `hb10.json` (words absent) | `929c1c8b` | `b57b9d66` |
+| **`../r24-07b2r5q/arms/hb15.json`** | **`e53d1a7f`** | **`6e11bc86`** |
+
+Seasons 591 to 594 with `hb15.json`, file for file: `../r24-07b2r5q/out/hashes.txt`. Unit tests, average runner: asks at third from first .443 .443 **.479** (two out was .299), from second unchanged; starts: two out **.05 s**, clearly drops **.24 s**, on the ground .20 s, from second as before.
+
+**Gates, eight seasons (591 to 598):** state.md 622. **The builder must not** move a number, add a word for the ground, or give these to the runner on second.

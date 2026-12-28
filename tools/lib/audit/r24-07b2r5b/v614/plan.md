@@ -7,18 +7,19 @@
 4. Beside the gates: B5 by outs, extra bases at the lines, runs, doubles, triples.
 **A miss is a miss:** B2 on the ground included. No replay, no other seeds, nothing tuned.
 
-**Told (`hb10`, six seasons):**
-| | MLB | told |
-|---|---|---|
-| B1 | 16.5 37.3 44.7 | 18 38 48, pass |
-| B2 air, ground (5) | 26.8 32.5 | 22 to 24, **36.7 (36 to 38)**: pass 4 in 5 |
-| B3 (6) | 47.5 60.7 93.2 | 50 58 93.5, pass |
-| B4 (5) | 33.8 70.5 | 35.6 72, pass |
-| B5 (2); two out; none, one out | 2.0 3.1; 1.2; 3.0 2.3 | 2.5 2.6, pass; 2.8 to 3.3; 1.8 to 2.2 |
-| B6 (3) | 7.1 | 7.5 to 8.7, pass |
-| B7, B8 | 19 15; 3 2 | 22 15; 4 4, pass |
-| A1 to A5 | | pass; least room A5 center, 48 |
-| extra bases at the lines, all | 69 | 57 (`h8` 64) |
-| less `h8`, a team-game | | runs -.08 to -.16, doubles -.04 to -.06, triples +.015 to +.022, singles 0 to +.04, double plays -.005 to -.02 |
+## The arm is now `hb15` (7b2r5q, state.md 622). Told, before anything of 585 to 590 is played
+*Everything above that says `hb10` reads `hb15`; the build is the one with `jump`, `quick`, `tight`; replay `hb15` 591 and 592 against `../../r24-07b2r5q/out/hashes.txt` first.*
+**Gated as ruled in 620a:** B1 to B8, A1 to A5; **outs of 100 tries first to third by kind, within two errors (ours and MLB's together), all three kinds, since the reader passed for all.** 🚩 *One waits for a ruling: in the air, below.* **Read, not gated:** double plays, force plays and a runner only of 100 chances by men on base; runs, singles, doubles, triples.
 
-All pass: 3 in 4.
+| | MLB | told, six seasons | chance of a miss |
+|---|---|---|---|
+| B2 in the air; on the ground | 26.8; 32.5 | 26 to 28.5; 35 to 36.7 | 0; 1 in 100 |
+| B5 to third; to home | 2.0; 3.1 | 1.3 to 1.8; 2.3 to 2.9 | 0 |
+| 🚩 outs, in the air under two out | 3.0 (.5) | 1.2 to 2.3 | **73 in 100** |
+| on the ground under two out; two out | 2.2 (.4); 1.2 (.2) | 1.5 to 2.3; .8 to 1.6 | 5; 5 in 100 |
+| B6; tries | 7.1; 42.9 | 6.5 to 8.2; 45 to 47.5 | 0 |
+| A5 center | 45.9 | 47.5 to 52 | 5 in 100 |
+| the rest | | as 622's table | 2 in 100 together |
+| less `h8`, a team-game | | double plays -.005 to -.02, runs -.02 to -.12 | |
+
+**All pass: about 1 in 4 with the row in the air gated, 6 in 7 without it.**
