@@ -28510,3 +28510,76 @@ Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all chec
 - **Told and got (the session's):** zero within .5: right by shares; the loss moving it by .4 to .8: wrong (.1); the edge: nobody thought of it.
 - **Next, the same session, part 3 as the brief has it, with this ruling:** toss Q0 (named and pushed before this ruling: P0, the later step at .57, the backhand .031 s and 2.8 times, door, `edge`, hot ball) once on both rulers, gates 1.1 and 4 cells, both sets of years; and on the working bat's seasons (`g8.json`), through, outs, infield hits, with the launch edge right and beside it as it was. **A point that meets the gates and makes our seasons worse isn't a sheet. No second point.**
 - **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
+## 605. Step 7b2f6i, part 3: the one point (paper). **It misses, so there is no sheet.** On the plays run again it's level with MLB at short and second in both sets of years and at third in one (third +1.3 in 2026, gate 1.1). The 66 cells: 17 and 12 past 8, gate 4. 🚩 **And it makes our seasons much worse: 224 of 1,000 low balls through, not 198 (MLB 194), outs 67.9 of 100, not 71.5 (71.9).** Today's legs on the working bat are close to MLB there, for a mixed reason: legs a little too long, and a bat that sends too many balls near the middle (Dec 28, 2026; a cloud session on `claude/r24-07b2f6`; paper, nothing in `js/`)
+
+Measured unless marked *guess* or *sum*. Gates as ruled in 598a: 1.1 of 100, 4 cells, Savant's shares. **The point, Q0,** was named and pushed before the ruling, its open words settled and pushed before the toss (`plan.md`): the reach's later step at .57 of 582's (third .057 s, short and second .034), the backhand (.031 s more, no-outs near his limit 2.8 times), 594's hot ball, the back door shut.
+
+### 1. The plays run again: through of 100, ours less MLB's (error .2; 2026 .3)
+
+| | Third | Short | Second | Gate 1.1 |
+|---|---|---|---|---|
+| **The point, 2024-25** | +.5 | +.3 | +.2 | **met** |
+| **The point, 2026** | **+1.3** | -.3 | +.5 | **third misses** |
+| *P0, beside it* | +.8; +1.6 | +.2; -.3 | -.0; +.3 | |
+| *Today's legs, beside it* | -1.1; -.2 | -1.3; -1.7 | -1.6; -1.3 | |
+
+- **Today's legs are too long by 1 to 2 of 100 at short and second**, not 3 to 4 as this ruler said before its control (it reads differences up to a quarter small, so up to about 2).
+- **By feet aside third's level is a sum of misses.** Ours less MLB's at 0, 5, 10, 15, 20 ft and up: the point +2.8 -2.6 -3.6 +1.0 +6.2 (2026 +3.8 -2.6 -2.7 +1.4 +7.7). Today's legs +6.5 -.1 -11.2 -9.7 -1.5. Short and second stay within 2 (one 2.6).
+- By speed the point is within 1.3 everywhere (2026: third +2.4 at 85 to 95).
+
+### 2. The 66 cells (outs, past 8; 8 draws)
+
+| | 2024-25 | 2026 |
+|---|---|---|
+| **The point** | **16.8** (15 to 19) | **11.5** (10 to 14) |
+| *P0* | 15.6 | 13.8 |
+| *Today's legs* | 31.9 | 29.4 |
+| *MLB, one year against another* | 2 to 5 | 0 to 3 |
+
+- **The gate is a fair one:** MLB meets it against itself, or nearly.
+- **What the backhand mended:** short's side toward the hole, at 20 and 25 ft: +18 +16 became +12 +11 (2024-25, 90 up).
+- **What is left:** third on the backhand side at 10 to 15 ft, +9 to +17 (of balls there 85 up, MLB lets 50 of 100 through and ours 37); third toward the hole at 10 to 15 ft, +5 to +12; second toward first at 15 to 20 ft, +3 to +16; short on the backhand at 20 to 25 ft, +5 to +12. **Third is most of it.**
+
+### 3. Our own seasons on the working bat (`g8`; four each, seeds 545 to 548; error of the difference)
+
+| Low balls | Today's legs | The point | MLB (2024-25; 2026) |
+|---|---|---|---|
+| **Launch under 9.5: through of 1,000** | **198.3** | **224.5** (+26, error 1) | 193.7; 193.7 |
+| outs of 100 | 71.5 | 67.9 (-3.5, .1) | 71.9; 72.1 |
+| infield hits of 1,000 | 69.2 | 79.4 (+10, .3) | 70.6; 68.4 |
+| *Under 10, as it was read:* through | 205.3 | 230.8 | |
+| *outs; infield hits* | 70.9; 68.6 | 67.4; 79.2 | |
+| Hits of 1,000 on all balls in play, no home runs | 274.5 | 291.8 | *not read* |
+| Double plays of 100 chances | 29.3 | 27.5 | *not read* |
+
+- **With today's legs, outs by speed are near MLB's** (0, 70, 85, 95 mph and up: 84.7 85.6 74.6 56.5; MLB 84.5 85.4 74.6 57.9). *Through* isn't as even: 2 52 169 374 against 11 59 175 349.
+- 🚩 **Why the ruler and the seasons disagree: the balls.** On MLB's balls the point lets 204 through, today's legs 182. On our bat's they let 224 and 198: 16 to 20 more. That is the bat's shape by direction (598), not the legs. **Today's seasons are near MLB because two faults cancel: legs too long (-12), balls too near the middle (+16) (sum).**
+- **So when 7b2g4 mends the bat's directions, today's infield will start to let too few through: about 182 to 185 against MLB's 194 (guess: the bench's number).** Then a shorter reach is needed. The point would sit near 204, 10 too many. **MLB lies about half way between the two.** *That is a reading, not a second point.*
+
+### 4. What this leaves
+- **No sheet, and no second point.** The reach stays closed.
+- The backhand and the hot ball don't fail by themselves: short's backhand cells moved toward MLB's (the count of cells didn't fall in 2024-25, for second and third on the other side got worse with the smaller later step). But together they put infield hits at 76 to 78 of 1,000 on MLB's own balls (MLB 68 to 71), so the "no-outs near his limit" are too many when added to the rest. *P0 had 74 to 75.*
+- Third needs its own look: its backhand by itself measured .05 to .10 s (594), and I used one number for all three men.
+
+### 5. Told and got
+- Third short second -1.5 +.5 +1: **wrong at third** (+.5, +1.3; third misses on the other side), right at short.
+- Cells 6 to 10, missed: missed **right**, the number **wrong** (17, 12).
+- Seasons 215 to 222, outs 69, infield hits 76, worse than today's: **right in kind**, worse than told (224, 67.9, 79).
+
+### 6. Decisions (Claude's defaults)
+- The backhand is the ball toward third as he stands, full at 4 ft aside; third, short and second only. First base keeps P0's hot ball. `edge`'s other two numbers stay 588's.
+- P0 and today's legs read beside the point, for size only.
+- Seasons played whole with only the infield's three words changed. Montreal's games left out.
+
+### 7. What I'm not sure of
+- **The undone rounding on MLB's plays** still rests on our men's errors (598, part 7). Third's level is the weakest of the three.
+- *Through* by speed differs in our seasons (too few slow, too many past 95); part of it may be the bat's launch and direction. *Not looked into.*
+- The edge at 9.5 rests on MLB rounding to the nearest degree; both readings are above.
+
+### 8. Next (not decided)
+1. The bat's directions first (7b2g4), read by the shape and not the middle alone.
+2. Then the reach again as a new try, **on that bat**, with third by itself. That one is the owner's to OK.
+
+### 9. Checks and how to read it again
+Nothing in `js/`. `node tools/gametest.js 1000 7`: `7aa3cff8`, all checks passed; `node tools/test.js`: 402 passed; the boot check passed. Scratch copy `/root/w/c71`: today's `js/` with 7b2f6's words and `backhand.py`; all words off, `7aa3cff8`; P0's plays the same to the bit as on the older copy. In `tools/lib/audit/r24-07b2f6/`: `arms/Q0.json`, `arms/g8Q.json`, `COPY=/root/w/c71 sh same.sh 12 Q0:Kd`, `COPY=/root/w/c71 sh lowp.sh 6 Q0:F`, `gate605.py RUN|CELLS`, `all.py`, `rec5.js`, `seas605.py`; tables in `out/q-*`.
