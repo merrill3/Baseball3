@@ -9,7 +9,7 @@ def run(q,name='x',parts=4):
     q={**q,'levers':{**R2,**q.get('levers',{})}}; P=[]
     for i in range(parts): s='%s/%s%d.json'%(W,name,i); json.dump({**q,'seed':q.get('seed',7)*10+i},open(s,'w')); P.append(subprocess.Popen(['node',H+'/bench.js','%s/in%d.f32'%(W,i),'%s/%s%d.f32'%(W,name,i),s],stderr=subprocess.PIPE,text=True,cwd=H+'/../../../..'))
     for p in P: e=p.communicate()[1]; assert p.returncode==0,e[-1500:]
-    return pd.DataFrame(np.concatenate([np.fromfile('%s/%s%d.f32'%(W,name,i),'f4').reshape(-1,10) for i in range(parts)]).astype('f8'),columns='r front ad aa la ev tm land bat off'.split())
+    return pd.DataFrame(np.concatenate([np.fromfile('%s/%s%d.f32'%(W,name,i),'f4').reshape(-1,11) for i in range(parts)]).astype('f8'),columns='r front ad aa la ev tm land bat off hid'.split())
 def told(d,x):  # the swing's own columns with our result in place of MLB's
     e=d[['k','v','gap','g','ins','z','balls','strikes','R','same','fb','pitch_type']].copy(); e=pd.concat([e,x],axis=1); e['r']=np.where((e.r==2)&(np.random.default_rng(3).random(len(e))>np.interp(e.la,[8,12,23,27,48,52],[.9,.975,.975,.9,.9,.563])),3,e.r);   # caught, or dropped fair by the bases: landcheck.py's shares
     e['c']=np.array([0,1,1,2])[e.r.astype(int)]; return e

@@ -1,6 +1,6 @@
 # 7b2g1b part 1.1: what is he set for? Seven candidates, each as "mph slower than it", against the place in front (touched balls; then every swing).   python3 -I -W ignore cand.py [2026]
 import sys; sys.path.insert(0,'/home/user/Baseball3/tools/lib/audit/r24-07b2g1b'); from lib import *
-Y=(2026,) if '2026' in sys.argv else (2024,2025); D=mlb(Y); D=D[D.ins.notna()&D.z.notna()]
+Y=(2026,) if '2026' in sys.argv else (2024,2025); D=mlb(Y); D=D[D.ins.notna()&D.z.notna()&D.v.notna()]
 CA=dict(fb='his fastballs\' average',gday='... that day\'s',top='his fastest kind',p95='his 95th percentile',most='the kind he throws most',avg='the average of all he throws',avgc='... in this count',avgs='... to this side')
 def bins(x): q=np.unique(np.quantile(x,np.linspace(0,1,25))); q[0]-=1; q[-1]+=1; return q      # 24 steps for each, so no candidate has more room than another
 SP=[30,76,79,82,85,88,91,94,97,120]
