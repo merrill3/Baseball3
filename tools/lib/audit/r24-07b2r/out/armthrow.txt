@@ -1,0 +1,37 @@
+throws 249602 by year {2021: 41369, 2022: 42649, 2023: 43010, 2024: 41898, 2025: 40350, 2026: 40326}
+players with 50 throws up: top 10 of 100 average 87.7; middle throw 63.6; every throw 10 25 50 75 90   46   54   63   75   84
+Savant figure against the top 10 of 100 of its own list: mean gap -0.12 mph, sd 0.19, players 1195
+third to home flies 7445, a throw listed on 84 of 100 (tried 83, held 91)
+  all                           6237 | mph  66.2  74.7  82.9  89.2  93.2 | of his arm figure 0.76 0.86 0.95 1.01 1.04 | mean 0.923
+  tried                         5433 | mph  66.2  74.1  82.2  88.8  92.9 | of his arm figure 0.76 0.85 0.94 1.01 1.04 | mean 0.920
+  held                           804 | mph  66.6  80.4  86.5  91.2  94.4 | of his arm figure 0.76 0.92 0.99 1.02 1.05 | mean 0.945
+  out                            125 | mph  84.5  87.8  91.4  94.2  96.9 | of his arm figure 0.97 1.00 1.03 1.05 1.07 | mean 1.026
+  2024, 2025                    2048 | mph  66.3  74.8  83.4  89.2  93.3 | of his arm figure 0.76 0.86 0.95 1.01 1.04 | mean 0.924
+  2026                           997 | mph  66.4  73.9  82.4  89.2  93.5 | of his arm figure 0.76 0.85 0.95 1.01 1.04 | mean 0.920
+ close enough to matter (our clock within .75 s):
+  all                           4042 | mph  68.1  78.4  86.2  91.0  94.3 | of his arm figure 0.77 0.89 0.98 1.02 1.05 | mean 0.944
+  2024, 2025                    1315 | mph  68.1  78.6  86.4  91.2  94.2 | of his arm figure 0.78 0.89 0.99 1.03 1.05 | mean 0.945
+  2026                           634 | mph  67.8  77.3  86.0  91.3  94.8 | of his arm figure 0.76 0.88 0.98 1.02 1.05 | mean 0.941
+  tried                         3330 | mph  67.9  77.7  86.0  90.9  94.1 | of his arm figure 0.77 0.88 0.98 1.02 1.05 | mean 0.941
+  angle 0 to 30                  748 | mph  73.8  82.9  87.8  92.1  95.3 | of his arm figure 0.85 0.97 1.01 1.04 1.06 | mean 0.975
+  angle 30 to 60                 866 | mph  71.5  82.8  88.1  91.8  94.9 | of his arm figure 0.82 0.96 1.01 1.04 1.06 | mean 0.968
+  angle 60 to 90                1016 | mph  67.9  79.7  87.2  91.5  94.7 | of his arm figure 0.78 0.93 0.99 1.03 1.05 | mean 0.954
+  angle 90 to 120                828 | mph  66.6  74.7  82.7  89.3  93.2 | of his arm figure 0.75 0.85 0.94 1.00 1.03 | mean 0.914
+  angle 120 to 181               584 | mph  66.8  73.7  81.1  87.6  92.0 | of his arm figure 0.74 0.83 0.91 0.97 1.01 | mean 0.890
+  throw 170 to 230 ft             86 | mph  52.3  68.3  81.3  85.6  88.7 | of his arm figure 0.59 0.80 0.95 1.00 1.03 | mean 0.873
+  throw 230 to 260 ft            611 | mph  73.7  82.6  87.0  91.0  93.8 | of his arm figure 0.85 0.96 1.00 1.03 1.05 | mean 0.965
+  throw 260 to 290 ft           1359 | mph  71.1  82.7  88.4  92.1  95.1 | of his arm figure 0.83 0.96 1.01 1.04 1.06 | mean 0.975
+  throw 290 to 320 ft           1459 | mph  67.7  76.1  84.8  90.3  94.0 | of his arm figure 0.77 0.87 0.96 1.01 1.04 | mean 0.932
+  throw 320 to 400 ft            527 | mph  65.8  73.3  81.8  88.9  92.8 | of his arm figure 0.72 0.82 0.90 0.97 1.01 | mean 0.883
+  arm figure 0 to 84             450 | mph  63.7  74.4  81.1  85.3  87.7 | of his arm figure 0.78 0.90 0.99 1.04 1.06 | mean 0.952
+  arm figure 84 to 88           1454 | mph  68.0  77.5  84.9  88.6  91.0 | of his arm figure 0.78 0.90 0.99 1.03 1.06 | mean 0.948
+  arm figure 88 to 92           1375 | mph  69.2  80.0  88.0  91.9  94.3 | of his arm figure 0.77 0.89 0.98 1.02 1.05 | mean 0.943
+  arm figure 92 to 120           763 | mph  70.2  82.8  91.8  95.2  97.6 | of his arm figure 0.75 0.89 0.98 1.01 1.03 | mean 0.932
+  came in 15 up                 1971 | mph  71.5  82.7  87.8  91.8  95.1 | of his arm figure 0.82 0.96 1.00 1.04 1.06 | mean 0.969
+  went back 15 up                586 | mph  66.5  73.0  79.8  86.6  91.3 | of his arm figure 0.74 0.82 0.89 0.95 1.00 | mean 0.879
+seconds our throw home gains by taking his arm figure instead of what he threw (close ones): 10 25 50 75 90 -0.15 -0.07  0.05  0.40  0.99 | mean +0.27
+
+the fit again (throws of 170 to 360 ft, a throw listed): clock left, ours as it is | with the throw he made | and by the angle, with the throw he made
+  24-25   1725 | +0.35 (0.02) | +0.41 (0.02), asks +0.03 | 0 to 30 +0.29 (0.04) ; 30 to 60 +0.37 (0.04) ; 60 to 90 +0.56 (0.05) ; 90 to 120 +1.60 (1.70) ; 120 to 181 +0.45 (0.12)
+  2026     849 | +0.44 (0.03) | +0.49 (0.03), asks +0.07 | 0 to 30 +0.39 (0.05) ; 30 to 60 +0.46 (0.05) ; 60 to 90 +0.62 (0.08) ; 90 to 120 +0.75 (0.17) ; 120 to 181 +1.60 (4.93)
+  six     5283 | +0.33 (0.01) | +0.38 (0.01), asks +0.02 | 0 to 30 +0.25 (0.02) ; 30 to 60 +0.34 (0.02) ; 60 to 90 +0.54 (0.03) ; 90 to 120 +0.83 (0.12) ; 120 to 181 +0.58 (0.10)

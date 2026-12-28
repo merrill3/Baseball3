@@ -1,0 +1,31 @@
+zone top in 2026, spread inside a hitter (median) 0.0 ; bottom over top {'mean': 0.505, 'std': 0.0} ; 2026 with 2025 r 0.65
+## (2024, 2025) hitters 893 own place, true spread 3.27 in
+one at a time: share of the own place it takes; inches of place for one sd
+  how far off the plate (body)   sd  2.43  0.081  -0.93
+  how far back                   sd  3.68  0.057  +0.78
+  feet apart                     sd  5.74  0.058  -0.79
+  open stance                    sd 11.22  0.086  -0.96
+  height (zone top)              sd  2.10  0.003  -0.18
+  swing length, ft               sd  0.40  0.000  -0.01
+  swing tilt                     sd  3.90  0.009  -0.31
+  bat speed                      sd  2.71  0.011  +0.35
+  the body whole (five): 0.179 {'how far off the plate (body)': np.float64(-0.76), 'how far back': np.float64(0.41), 'feet apart': np.float64(-0.48), 'open stance': np.float64(-0.64), 'height (zone top)': np.float64(0.29)}
+  tilt and bat speed 0.018 [-0.3   0.35]
+  body, tilt and bat speed: 0.221 [-0.94  0.46 -0.45 -0.57  0.23 -0.41  0.56]
+  all, swing length too: 0.225 [-0.91  0.49 -0.46 -0.58  0.25 -0.28 -0.41  0.71]
+steps of the own place, 10 to 90 (tenths of hitters): place, then what goes with it
+what his balls do for an inch more of own place (halves crossed, so no shared luck): alone | bat speed and tilt held | and direction held; error by hitters drawn again
+  direction of the bat            +0.62  +0.61      . (0.04 0.04    .) | hitters' true spread 4.20
+  climb of the bat                +0.24  +0.27  +0.19 (0.04 0.04 0.05) | hitters' true spread 3.57
+  launch, fair                    +0.54  +0.56  +0.14 (0.05 0.05 0.05) | hitters' true spread 4.37
+  exit speed, fair                +0.02  -0.03  +0.05 (0.03 0.02 0.02) | hitters' true spread 2.13
+  95 mph up of 100 fair           +0.02  -0.17  +0.10 (0.09 0.06 0.07) | hitters' true spread 7.29
+  landing direction, fair         +0.39  +0.37  +0.09 (0.04 0.04 0.04) | hitters' true spread 3.13
+  pulled past 15 of 100 fair      +0.64  +0.61  +0.11 (0.07 0.07 0.06) | hitters' true spread 5.30
+  low balls pulled past 15        +0.87  +0.88  +0.27 (0.11 0.11 0.11) | hitters' true spread 8.01
+  flies past 15 the other way     -0.82  -0.78  -0.17 (0.09 0.09 0.09) | hitters' true spread 5.75
+  fouls of 100 touched            +0.01  +0.03  +0.04 (0.05 0.05 0.05) | hitters' true spread 3.29
+  misses of 100                   -0.03  -0.09  +0.02 (0.07 0.05 0.06) | hitters' true spread 5.67
+  swing length, ft                -0.00  -0.01  -0.03 (0.00 0.00 0.00) | hitters' true spread 0.40
+direction: own spread 4.20, with place 0.49
+fifths of own place, middle of each hitters' fifth: place  -4.5  -1.7  +0.1  +1.8  +4.6 | direction  -2.7  -0.9  +0.2  +0.9  +3.0 | climb  -1.0  -0.5  -0.2  +0.5  +1.2 | launch  11.3  13.0  13.5  14.6  16.2 | exit  88.8  88.6  88.7  89.1  88.8 | landing  +3.4  +4.2  +4.6  +5.2  +7.0 | fouls  51.2  51.5  50.9  51.2  51.2 | misses  +0.2  -0.3  -0.4  -0.3  -0.3 | bat speed  -0.4  -0.3  -0.1  +0.2  +0.2 | tilt  +0.5  +0.1  -0.3  -0.1  -0.6

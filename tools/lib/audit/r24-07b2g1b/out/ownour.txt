@@ -1,0 +1,2 @@
+MLB (own.py): place 3.27 direction 4.20 climb 3.57 launch 4.37 exit 2.13 low balls pulled past 15 8.0; place-direction .49 direction-climb .19
+h4     hitters 413 {'front': 3.58, 'ad': 4.23, 'aa': 3.48, 'la': 3.97, 'ev': 1.89, 'lowpull': 6.69} place-direction 0.61 place-climb 0.05 direction-climb 0.12
