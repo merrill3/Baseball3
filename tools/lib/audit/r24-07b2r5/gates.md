@@ -1,6 +1,6 @@
 # 7b2r5, the runner's clock, built: what the build must do. Written and pushed before a season of either part was scored (Dec 28, 2026)
 
-**The arms** (each on `g4`, 7b2h4's ball): `arms/a5.json` part A, caught flies; `arms/b5.json` part A with part B, hits; `arms/g4.json` neither. Seeds 104 to 107. MLB is 2024 to 2026, Denver and Montreal out, read by `season75.py`.
+**The arms** (each on `g4`, 7b2h4's ball): `arms/a5.json` part A, caught flies; `arms/b5.json` part A with part B, hits; `arms/g4.json` neither. *(Added after 570j: part B's arm is now `arms/b6.json`, one rule changed; every gate below stands as it was.)* Seeds 104 to 107. MLB is 2024 to 2026, Denver and Montreal out, read by `season75.py`.
 
 **What had been seen when this was written.** 570's scratch seasons (`g4o`: 104 to 107) are nearly `b5`: they had the turn at .50 (now .45, and now on hits too) and the wait from second at .45 (now .40). Part A alone had never been played. So for B these gates are 561's, kept at their width though `g4o` misses some; none was moved.
 

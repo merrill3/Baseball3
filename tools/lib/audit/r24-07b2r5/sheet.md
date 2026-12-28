@@ -14,7 +14,7 @@ Today our fielders are too quick and our runners are too quick, and each hides t
 One new word in `js/core/tune.js`, in `BALL`, after `pickTurn` : **`clock: null`** (off; the game must then be byte for byte what it is).
 ```
 clock: { tau: 0.74, turn: { from: 30, to: 120, least: 0, most: 0.45 }, home: 0.42, third: 0.15, sure: 0.2, hits: null }     part A   (arms/a5.json)
-  hits: { pick: 0.33, round: 0.33, unsure: 0.5, care: 0.3, wait: 0.4, front: 0.65, see: 0.5 }                              part B   (arms/b5.json)
+  hits: { pick: 0.33, round: 0.33, unsure: 0.5, care: 0.3, wait: 0.4, front: 0.65, see: 0.5 }                              part B   (arms/b6.json)
 ```
 All are seconds but `turn.from` and `turn.to` (degrees). `clock` holds all it needs: with it on, `pickTurn` and `catchTurn` aren't read where it acts.
 
@@ -53,6 +53,8 @@ All are seconds but `turn.from` and `turn.to` (degrees). `clock` holds all it ne
 **What it replaces:** `CPU.tagup.need` (.8 and .6), `BALL.catchTurn` (home only), and on tag-ups `accel` and `RUN.judge`'s size.
 
 ## Part B: hits
+🚩 **Changed after the sheet was first accepted (570j):** `home` goes on a hit **only at a runner who started on second.** It was on every throw to the plate (arm `b5`, gone). *Why:* only flies from third and singles from second measured it; a double's throw home is a relay in MLB, and 561 read such plays as asking about .4 s less. No number changed. The arm is **`b6`**; everything below is played with it.
+
 | Word | Value | What it is | Where it was measured | Sure of it? |
 |---|---|---|---|---|
 | `pick` | .33 s | more to pick a ball up off the ground than to throw a caught one | 561 part 2; 566 on `g4` (.32 to .37) | measured |
@@ -68,7 +70,7 @@ All are seconds but `turn.from` and `turn.to` (degrees). `clock` holds all it ne
 **What changes:**
 1. **`arrive`:** old `t0 + runTime(d, speed, v0) + bases rounded x turn`; new `t0 + clockRun(d, speed, v0, tau) - (batter only: tau - speed / (2 accel)) + bases rounded x round`. *The batter's part keeps home to first as long as it was (3.957 s against 3.960 at 27.5 ft/s).* 🚩 **Every runner on every ball in play uses `arrive`,** so force plays and double plays move too.
 2. **`runTrack`, drawing:** the same swap as A6.
-3. **`hit`, `readyFor`:** an outfielder's throw to any base, at any runner: `tp + xfer + pick + his turn + (home, to the plate)`. The old rules (`gather` less `chargeGain`, and `pickTurn` on some throws) stay for infielders and for the lever off.
+3. **`hit`, `readyFor`:** an outfielder's throw to any base, at any runner: `tp + xfer + pick + his turn + (home, to the plate, only at a runner who started on second: who === 2)`. The old rules (`gather` less `chargeGain`, and `pickTurn` on some throws) stay for infielders and for the lever off.
 4. **`hit`, `eff`:** an outfielder's arm is whole (old: `ofEffort`, 55 of 100 on a short throw).
 5. **`hit`, `start`:** the runner on second only: `+ wait` on both kinds of ball in the air; `- front` on a grounder in front; `+ see` on any other. Not when he is going, nor with two out.
 6. **`hit`, runners:** the error is `clockErr(run, sd)` for `RUN.judge`; the ask is `clockAsk(..) + care` for `dareFor`. `sd` is `unsure` under two out and first to home, else `sure`.
@@ -81,7 +83,9 @@ All are seconds but `turn.from` and `turn.to` (degrees). `clock` holds all it ne
 ## Three choices of mine (Claude's defaults) you may meet
 1. **`breakEven`'s own chances price a tag-up,** not the finer run table of 570 (third 67 and 89, home 74 and 33). One table for both parts; it moves what he asks by .05 s at most. It is what 570 played.
 2. **The turn is .45 on hits too.** 570a ruled it "on both bases"; 561 and 566 had .50 on hits. One outfielder, one turn.
-3. **`home` goes on the throw home on a double too.** 🚩 It is an outfielder's throw to the plate, but it was measured on flies and singles, not there. It gives the runner more time, so it makes a known miss worse (57 go, MLB 43). 561 found that doubles with two out ask for about .4 s less, or for a runner less sure (.7 s); the plays couldn't tell which. *I left it on, as every scratch season had it.*
+3. **`home` on hits only at a runner from second:** the architect's ruling (570j), in place of my first choice. A runner from third on a hit doesn't get it either; it doesn't matter (1 of 6,671 held at third).
+
+Choices 1 and 2 were ruled on in 570j: kept.
 
 ## How to build it
 1. Start from the work branch. Read `gates.md`: the misses named there are **left open: don't tune at them.**
@@ -90,7 +94,7 @@ All are seconds but `turn.from` and `turn.to` (degrees). `clock` holds all it ne
 4. **Prove it is the same game:** lever off, `node tools/gametest.js 1000 7` gives **`7aa3cff8`**. Lever on, a season from your `js/` must be the scratch copy's file for file (same seed; only `manifest.json` differs).
    `sh copy75.sh /root/w/built` then takes your built `js/` (don't run `clock75.py` on it again).
    **The quickest proof: 1,000 games with the lever on must print these checksums** (the scratch copy's own; every rule check passes on both):
-   `LEVERS="$(cat tools/lib/audit/r24-07b2r5/arms/a5.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7` gives **`76e46f2a`** (part A); with `b5.json`, **`a1139e8c`** (A with B).
+   `LEVERS="$(cat tools/lib/audit/r24-07b2r5/arms/a5.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7` gives **`76e46f2a`** (part A); with `b6.json`, **`9bf12b7e`** (A with B; it was `a1139e8c` with `b5`).
 5. **Tests to write** (`tools/tests/ball.test.js`; 7b2r3's test there is the pattern):
    - off: tag-up odds as today;
    - A: running away from the base, the throw leaves .45 s later to third and .45 + .42 to home; coming in, 0 and .42; an infielder, 0 and 0;
@@ -115,56 +119,59 @@ All are seconds but `turn.from` and `turn.to` (degrees). `clock` holds all it ne
 
 ## How to play and score it
 ```
-for a in g4 a5 b5; do COPY=/root/w/copy75 sh ../r24-07b2r2/play50.sh /root/w/r75 $a arms/$a.json 104 105 106 107; done     (twelve seasons, about 7 minutes on 4 processes)
-python3 -W ignore season75.py /root/w/r75 a5        python3 -W ignore season75.py /root/w/r75 b5        python3 -W ignore sea75.py b5 g4
+for a in g4 a5 b6; do COPY=/root/w/copy75 sh ../r24-07b2r2/play50.sh /root/w/r75 $a arms/$a.json 104 105 106 107; done     (twelve seasons, about 7 minutes on 4 processes)
+python3 -W ignore season75.py /root/w/r75 a5        python3 -W ignore season75.py /root/w/r75 b6        python3 -W ignore sea75.py b6 a5 g4
 ```
-The readers need MLB's plays on the machine (`/root/w9/m.pkl`, `/root/w/bip`, `/root/w/outparks`); without them, your numbers must match `out/season-a5.txt`, `out/season-b5.txt` and `out/second.txt`, which hold everything asked: tries and outs of every running play by outs and field, and a team-game's runs, doubles, triples, double plays and sacrifice flies. **Same seeds, same code: they match exactly, or the build differs.**
+The readers need MLB's plays on the machine (`/root/w9/m.pkl`, `/root/w/bip`, `/root/w/outparks`); without them, your numbers must match `out/season-a5.txt`, `out/season-b6.txt` and `out/second.txt`, which hold everything asked: tries and outs of every running play by outs and field, and a team-game's runs, doubles, triples, double plays and sacrifice flies. **Same seeds, same code: they match exactly, or the build differs.**
 
 ## Not in this build
 - **Only the lead runner may tag up** (`game.js`): a runner on second never moves up behind one on third. MLB's do. That is the next step, 7b2r6.
 - The low balls at the lines, the gaps, the wall: 7b2f5.
 
-## What the scratch build scored (seeds 104 to 107; gates written and pushed first; nothing was tuned)
+## What the scratch build scored (seeds 104 to 107; gates written and pushed first; none moved, nothing tuned)
 **Part A: every gate passes.** In brackets, `g4` without it.
 | Of 100 | MLB | Part A | A with B |
 |---|---|---|---|
-| Third to home, tries: none out, one out | 79 83 | 84 88 (77 76) | 84 86 |
-| ... by field, left center right | 80 88 77 | 85 93 81 (74 86 69) | 84 92 80 |
-| ... outs of tries | 2.3 | 2.6 (2.9) | 2.7 |
-| Second to third, tries: none out, one out | 39 27 | 37 **33** (33 34) | 39 **32** |
-| ... none out, by field | 14 46 53 | 12 47 51 (7 43 49) | 13 49 54 |
-| ... outs of tries | 3.7 | **.8** (5.0) | **1.0** |
+| Third to home, tries: none out, one out | 79 83 | 84 88 (77 76) | 83 88 |
+| ... by field, left center right | 80 88 77 | 85 93 81 (74 86 69) | 85 92 82 |
+| ... outs of tries | 2.3 | 2.6 (2.9) | 2.3 |
+| Second to third, tries: none out, one out | 39 27 | 37 **33** (33 34) | 38 **31** |
+| ... none out, by field | 14 46 53 | 12 47 51 (7 43 49) | 12 49 51 |
+| ... outs of tries | 3.7 | **.8** (5.0) | **1.2** |
 
-*All of home's tries are 3 to 5 high. Inside the gate, but one way.*
+*Nearly all of home's tries are 3 to 6 high. Inside the gates, but one way.*
 
-**A with B: two gates miss, both named beforehand.**
-| Of 100 | MLB | A with B | `g4` | |
-|---|---|---|---|---|
-| B1 first to third by field | 16 37 45 | 15 35 46 | 34 66 74 | pass |
-| **B2** ... under two out: in the air, on the ground | 27 33 | **19** 30 | 40 69 | **miss, 7.3 short (5)** |
-| B3 second to home by outs (2026) | 47 61 93 | 43 61 98 | 66 72 96 | pass |
-| B4 first to third; second to home | 34 71 | 33 73 | 59 81 | pass |
-| **B5** outs of tries, the same | 2.0 3.1 | **4.5** 2.0 | 3.4 1.7 | **miss, 2.6 over (2)** |
-| B6 first to home on a double, outs of tries | 7.1 | 7.3 | 3.5 | pass |
-| B7 extra bases, 10 to 20 degrees: gaps, center | 19 15 | 20 13 | 21 14 | pass |
-| B8 under 10 degrees: gaps, center | 3 2 | 2 2 | 2 3 | pass |
-| *open:* first to home on a double, tries | 43 | 56 | 50 | |
-| *open:* extra bases at the lines: under 10; 10 to 20; 20 up | 60 78 66 | 38 69 56 | 47 75 67 | |
+**A with B: three gates miss.** B2 and B5 were named beforehand. 🚩 **B6 is new: it passed with `b5` and misses with the changed rule.**
+| Of 100 | MLB | A with B (`b6`) | `b5` | `g4` | |
+|---|---|---|---|---|---|
+| B1 first to third by field | 16 37 45 | 15 35 45 | 15 35 46 | 34 66 74 | pass |
+| **B2** ... under two out: in the air, on the ground | 27 33 | **19** 30 | 19 30 | 40 69 | **miss, 7.5 short (5)** |
+| B3 second to home by outs (2026) | 47 61 93 | 43 61 98 | 43 61 98 | 66 72 96 | pass |
+| B4 first to third; second to home | 34 71 | 32 74 | 33 73 | 59 81 | pass |
+| **B5** outs of tries, the same | 2.0 3.1 | **4.1** 1.7 | 4.5 2.0 | 3.4 1.7 | **miss, 2.1 over (2)** |
+| **B6** first to home on a double, outs of tries | 7.1 | **11.0** | 7.3 | 3.5 | **miss, 3.9 over (3)** |
+| B7 extra bases, 10 to 20 degrees: gaps, center | 19 15 | 19 13 | 20 13 | 21 14 | pass |
+| B8 under 10 degrees: gaps, center | 3 2 | 2 2 | 2 2 | 2 3 | pass |
+| *open:* first to home on a double, tries | 43 | **44** | 56 | 50 | |
+| ... by outs | 28 35 60 | 22 32 63 | 33 47 74 | 38 40 65 | |
+| *open:* extra bases at the lines: under 10; 10 to 20; 20 up | 60 78 66 | 38 68 56 | 38 69 56 | 47 75 67 | |
 
-*First to third under two out is where B's outs are: 8 of 100 tries (MLB 2 to 3).*
+- **First to home on a double: he now goes as often as MLB's and is thrown out too often** (slow runners 26 of 100 tries, MLB 12; hits to right 16, MLB 7). *The extra time had hidden that: too many tries, but safe ones. Why the outs are high isn't measured. A guess: his .5 s error, which sends him on plays he should hold. Left open.*
+- *First to third under two out is where B5's outs are: 7 of 100 tries (MLB 2 to 3).*
 
 **A team-game** (less `g4`; in brackets the error from four seasons)
 | | `g4` | Part A | A with B | MLB 2024 25 26, Denver out |
 |---|---|---|---|---|
-| Runs | 4.312 | 4.335, +.023 (.032) | 4.157, **-.155** (.026) | |
-| Singles | 5.116 | +.006 (.016) | +.136 (.012) | 5.30 5.33 5.35 |
-| Doubles | 1.410 | +.009 (.001) | -.107 (.007) | 1.59 1.58 1.52 |
-| Triples | .090 | +.007 (.002) | -.041 (.004) | .14 .12 .13 |
-| Double plays | .578 | -.019 (.003) | -.017 (.005) | .72 .71 .73 |
-| Sacrifice flies | .226 | **+.025** (.004) | -.010 (.009) | .26 .27 .26 |
+| Runs | 4.312 | 4.335, +.023 (.032) | 4.184, **-.127** (.033) | |
+| Singles | 5.116 | +.006 (.016) | +.177 (.030) | 5.30 5.33 5.35 |
+| Doubles | 1.410 | +.009 (.001) | 1.303, -.106 (.007) | 1.59 1.58 1.52 |
+| Triples | .090 | +.007 (.002) | .048, -.042 (.002) | .14 .12 .13 |
+| Double plays | .578 | -.019 (.003) | -.029 (.006) | .72 .71 .73 |
+| Sacrifice flies | .226 | **+.025** (.004) | +.005 (.004) | .26 .27 .26 |
 
 - 🚩 **Those brackets are too small to trust alone:** four seasons happened to agree. By counting, two arms' double plays differ by .008 from luck, triples by .003.
-- **Part A's double plays (-.019) I hadn't told.** They fall on grounders with only a runner on first (31.6 to 30.6 of 100), where part A changes nothing. *So I read it as luck (2.6 of its errors); I haven't proven it: only these four seeds were allowed.*
+- **The rule's own change, `b6` less `b5`:** runs +.028 (.024), doubles +.001 (.012). *Nothing outside luck.*
+- **Part A's double plays (-.019) I hadn't told.** They fall on grounders with only a runner on first (31.6 to 30.6 of 100), where part A changes nothing. *So I read it as luck (2.6 of its errors); not proven.*
 - **With B, double plays with first and second on fall from 21 to 18 of 100:** a slower lead runner is taken too gladly by the infield (561 part 6). Known; it belongs to the infield's step.
-- **What I told and missed:** sacrifice flies in A (told 0 to +.02), triples in B (told about -.03), doubles 1.303 (told 1.31 to 1.33).
-- **Whole tables:** `out/season-a5.txt`, `out/season-b5.txt`, `out/second.txt` (the batter by launch and lines), `out/dp.txt`.
+- **What I told and missed, first time:** sacrifice flies in A (told 0 to +.02), triples in B (about -.03), doubles 1.303 (1.31 to 1.33). For `b6`: in `plan.md`.
+- **Whole tables:** `out/season-a5.txt`, `out/season-b6.txt`, `out/second.txt` (the batter by launch and lines), `out/dp.txt`; `out/season-b5.txt` is the old rule's, kept to compare.
