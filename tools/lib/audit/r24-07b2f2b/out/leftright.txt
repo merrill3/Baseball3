@@ -1,0 +1,56 @@
+second base, estimates 10 to 90, the angle (ramp), length, line, low held; left = the left half of the field. plays 8520
+  left: left +0.58 (0.06)
+  with the batter hits right-handed   left +0.71 (0.06) bR -0.45 (0.06)
+  with pulled                         left +0.61 (0.06) pull -0.37 (0.07)
+  with runner speed                   left +0.59 (0.06) vv +0.24 (0.02)
+  with arm                            left +0.60 (0.06) aa +0.05 (0.04)
+  with speed, arm, side               left +0.75 (0.07) bR -0.50 (0.06) vv +0.25 (0.02) aa +0.04 (0.04)
+  with center fielder has it          left +0.58 (0.06) cen +0.12 (0.07)
+  apart: 
+   right-handed batters       n  4713 left +0.38 (0.09)
+   left-handed                n  3807 left +1.18 (0.11)
+   by the lines               n  3289 left +0.81 (0.10)
+   32 to 38                   n  1100 left +0.66 (0.16)
+   10 to 32                   n  3061 left +0.44 (0.10)
+   0 to 10                    n  1070 left +0.35 (0.18)
+   corner men only            n  6150 left +0.67 (0.07)
+   the center fielder only    n  2370 left +0.39 (0.11)
+   low                        n  4092 left +0.63 (0.08)
+   14 up                      n  4428 left +0.55 (0.09)
+   estimate under 40          n  4331 left +0.59 (0.07)
+   60 up                      n  2844 left +0.51 (0.16)
+   batters under 27           n  3061 left +0.49 (0.10)
+   28 up                      n  3199 left +0.61 (0.10)
+   2021 to 2023               n  4365 left +0.60 (0.08)
+   2024 to 2026               n  4155 left +0.56 (0.09)
+  where it sits, tried less a fit without left (error) plays, by direction: -50: +6 (1) 1199 | -40: +4 (1) 1190 | -30: -0 (2) 289 | -20: +6 (1) 1129 | -10: -1 (1) 598 | 0: -4 (2) 472 | 10: -1 (1) 1273 | 20: -5 (3) 232 | 30: -7 (1) 935 | 40: -5 (1) 1203
+  and by direction and batter's side: R -50 +4 (1) -40 +2 (1) -30 -5 (3) -20 -1 (1) -10 -2 (2) 0 -7 (3) 10 +1 (2) 20 -11 (3) 30 -12 (2) 40 -7 (2) | L -50 +11 (2) -40 +12 (2) -30 +7 (3) -20 +18 (2) -10 +7 (4) 0 -3 (2) 10 -3 (1) 20 +1 (4) 30 -5 (1) 40 -3 (1)
+
+the throwing hand can't be read here; the side the fielder bats from stands in (a right-handed batter throws right, a left-handed one throws left about half the time). bats right less bats left, and that turned over between the fields:
+   left +0.82 (0.10) fr +0.07 (0.10) fl -0.16 (0.15) n 5499
+   lines only: left +0.90 (0.15) fr +0.13 (0.14) fl -0.10 (0.21) plays: left bats R 637 left bats L 828 right bats R 733 right bats L 745
+
+parks: left side's excess and the right side's, by park, 2021 to 2023 against 2024 to 2026
+   left side  parks 29, spread 4.2 points, what chance alone gives 3.0; first half against second r +0.17 | highest MIA +10 PHI +10 MIL +9 CLE +9
+   right side parks 29, spread 4.4 points, what chance alone gives 3.2; first half against second r +0.20 | highest MIA +6 AZ +5 CIN +1 TEX +1
+   left over right in 28 of 29 parks
+
+is it only at second? left half against right, the same terms, every kind of play:
+   second, the batter               left +0.60 (0.06) | corner men only: left +0.71 (0.08) n 8520
+   third, the batter                left -0.38 (0.11) | corner men only: left -0.48 (0.19) n 4483
+   first to third on a single       left -0.33 (0.05) | corner men only: left +0.34 (0.10) n 14572
+   second to home on a single       left -0.15 (0.04) | corner men only: left -0.24 (0.05) n 15397
+   first to home on a double        left +0.13 (0.06) | corner men only: left +0.16 (0.08) n 6359
+   third to home on a caught fly    left -0.30 (0.11) | corner men only: left -0.39 (0.14) n 2671
+
+Savant's own estimate, left against right on like balls (its logit; plain length, ramp, launch, exit speed, runner speed held; every estimate 3 to 97):
+   Savant  m +0.45 (0.02) rmp +1.39 (0.09) len +0.13 (0.04) line +0.60 (0.04) low -0.36 (0.04) e +0.15 (0.02) vv -0.09 (0.01) bR +0.15 (0.03) left +0.01 (0.03)
+   MLB     m +0.25 (0.03) left +0.46 (0.04)
+
+a guess made after those tables: the tag. T, 60 degrees more between the throw and the runner's last 90 ft (a throw that follows him in is caught on his side); the turn, length, line, low, speed, side held
+   second, the batter               T  68 to 166 | T +0.62 (0.05) | with left: T +0.37 (0.12) left +0.33 (0.15) | within the left half T +0.04 (0.33), the right T +0.37 (0.18)
+   third, the batter                T   9 to  61 | T -1.00 (0.18) | with left: T -1.54 (0.27) left +0.47 (0.18) | within the left half T -2.71 (0.63), the right T +0.02 (0.46)
+   first to third on a single       T   4 to  51 | T -0.07 (0.09) | with left: T +0.71 (0.14) left -0.63 (0.08) | within the left half T +1.15 (0.19), the right T +0.09 (0.22)
+   second to home on a single       T  15 to  77 | T +0.23 (0.06) | with left: T +0.28 (0.11) left +0.04 (0.08) | within the left half T -0.09 (0.19), the right T +0.84 (0.20)
+   first to home on a double        T   2 to  87 | T -0.10 (0.06) | with left: T -0.11 (0.13) left -0.00 (0.14) | within the left half T +0.90 (0.41), the right T -2.13 (0.45)
+   third to home on a caught fly    T  12 to  81 | T +0.46 (0.13) | with left: T +0.72 (0.27) left +0.27 (0.25) | within the left half T -2.99 (0.41), the right T +3.78 (0.39)
