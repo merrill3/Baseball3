@@ -1,0 +1,5 @@
+cutter   now 0.9506 1.63: less MLB +0.24 +0.13 -0.05 +0.06 -0.20, farthest 0.57 of its width | fitted to our draws 0.9499 1.76 (middle moves -0.07 mph): +0.03 +0.01 -0.10 +0.09 -0.11, farthest 0.44
+slider   now 0.9082 2.00: less MLB -0.01 +0.04 +0.07 +0.07 -0.09, farthest 0.33 of its width | fitted to our draws 0.9078 2.00 (middle moves -0.04 mph): -0.05 +0.00 +0.04 +0.03 -0.12, farthest 0.35
+sweeper  now 0.8772 1.87: less MLB -0.42 -0.20 -0.04 -0.04 -0.15, farthest 0.98 of its width | fitted to our draws 0.8789 1.77 (middle moves +0.16 mph): -0.12 +0.03 +0.11 +0.06 -0.10, farthest 0.34
+curve    now 0.8515 2.72: less MLB +0.20 +0.27 -0.10 +0.04 +0.05, farthest 0.59 of its width | fitted to our draws 0.8505 2.83 (middle moves -0.09 mph): -0.02 +0.12 -0.20 +0.02 +0.09, farthest 0.38
+splitter now 0.9130 2.30: less MLB -0.11 -0.14 +0.42 -0.01 -0.28, farthest 0.94 of its width | fitted to our draws 0.9126 2.35 (middle moves -0.04 mph): -0.22 -0.21 +0.40 -0.02 -0.26, farthest 0.88

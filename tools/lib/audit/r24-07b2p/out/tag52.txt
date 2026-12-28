@@ -1,0 +1,28 @@
+columns ['play', 'kind', 'frm', 'nb', 'outs', 'est', 'dare', 'true', 'atnb', 'atprev', 't0', 's0', 'v0', 'speed', 'sk', 'airm', 'ball', 'tp', 'ready', 'px', 'py', 'sx', 'sy', 'pos', 'arm', 'armSeen', 'ev', 'la', 'sp', 'L', 'inn', 'diff', 'occ', 'park', 'code', 'end', 'thr', 'go', 'err', 'steal', 'vb', 'dir', 'last', 'spare', 'seed', 'dist', 'asked', 'goal', 'v', 'p', 'far', 'to', 'took', 'out', 'tried']
+all: base 73.36 12050 with speeds 72.05 11593 change -1.31, error by count 0.58
+means (base, with speeds): {'play': (np.float64(79873.78), np.float64(79709.58)), 'est': (np.float64(0.69), np.float64(0.67)), 'true': (np.float64(0.69), np.float64(0.67)), 'atnb': (np.float64(9.06), np.float64(9.06)), 't0': (np.float64(5.1), np.float64(5.1)), 'speed': (np.float64(27.57), np.float64(27.55)), 'ball': (np.float64(9.63), np.float64(9.61)), 'tp': (np.float64(5.02), np.float64(5.02)), 'ready': (np.float64(6.25), np.float64(6.24)), 'px': (np.float64(3.49), np.float64(5.74)), 'py': (np.float64(272.71), np.float64(272.1)), 'sx': (np.float64(-0.19), np.float64(0.93)), 'sy': (np.float64(282.38), np.float64(282.45)), 'arm': (np.float64(87.46), np.float64(87.44)), 'armSeen': (np.float64(87.42), np.float64(87.42)), 'ev': (np.float64(91.85), np.float64(91.69)), 'la': (np.float64(35.43), np.float64(35.54)), 'sp': (np.float64(0.81), np.float64(1.34)), 'vb': (np.float64(27.46), np.float64(27.52)), 'dist': (np.float64(297.26), np.float64(296.66)), 'v': (np.float64(27.57), np.float64(27.55)), 'p': (np.float64(0.81), np.float64(1.34)), 'far': (np.float64(297.26), np.float64(296.66))}
+by play     from the balls -0.00, from his rate on the same ball -1.31 | base 73 74 74 73 73 74 74 71 77 72 | speeds 72 70 71 73 73 71 73 73 72 71
+by est      from the balls -1.42, from his rate on the same ball +0.11 | base 0 0 45 95 99 99 99 99 99 99 | speeds 0 0 46 94 98 99 100 99 99 99
+by true     from the balls -1.06, from his rate on the same ball -0.25 | base 0 1 44 95 98 99 99 99 99 99 | speeds 0 1 41 95 98 99 100 99 99 99
+by atnb     from the balls +0.03, from his rate on the same ball -1.34 | base 75 78 81 77 79 77 77 73 66 53 | speeds 74 77 77 74 75 78 76 70 64 54
+by t0       from the balls -0.01, from his rate on the same ball -1.30 | base 74 79 80 77 78 77 77 73 67 54 | speeds 73 77 78 74 76 77 77 70 64 56
+by speed    from the balls -0.08, from his rate on the same ball -1.23 | base 63 70 70 72 75 73 77 77 81 78 | speeds 66 69 70 70 74 74 73 75 76 77
+by ball     from the balls -0.27, from his rate on the same ball -1.04 | base 47 59 63 59 63 71 82 93 97 99 | speeds 44 56 61 60 64 67 83 92 97 99
+by tp       from the balls +0.02, from his rate on the same ball -1.33 | base 74 79 80 77 77 78 77 72 66 51 | speeds 73 78 78 75 75 78 76 70 63 52
+by ready    from the balls +0.06, from his rate on the same ball -1.37 | base 67 76 76 76 76 75 72 72 71 72 | speeds 66 74 74 73 75 75 72 70 68 72
+by px       from the balls +0.01, from his rate on the same ball -1.32 | base 88 69 69 78 73 75 69 62 67 84 | speeds 86 68 69 76 74 74 67 62 64 82
+by py       from the balls -0.37, from his rate on the same ball -0.94 | base 19 35 47 62 79 92 99 100 100 100 | speeds 16 33 43 61 80 93 99 100 100 100
+by sx       from the balls +0.03, from his rate on the same ball -1.34 | base 72 72 70 78 84 81 80 63 65 67 | speeds 71 73 70 77 82 81 76 59 67 64
+by sy       from the balls +0.03, from his rate on the same ball -1.34 | base 59 61 68 69 71 76 76 81 85 88 | speeds 56 63 65 67 71 74 76 80 82 87
+by arm      from the balls +0.00, from his rate on the same ball -1.31 | base 75 79 78 77 75 74 70 72 68 66 | speeds 73 75 78 75 75 74 69 69 65 66
+by armSeen  from the balls +0.05, from his rate on the same ball -1.36 | base 75 80 78 76 76 75 73 69 67 64 | speeds 75 75 78 77 74 74 70 67 66 63
+by ev       from the balls -0.61, from his rate on the same ball -0.69 | base 16 53 67 73 80 82 88 89 93 94 | speeds 14 53 67 72 79 84 83 89 93 94
+by la       from the balls -0.31, from his rate on the same ball -1.00 | base 83 90 87 88 89 85 82 73 49 8 | speeds 82 89 88 86 85 85 80 73 47 7
+by sp       from the balls -0.00, from his rate on the same ball -1.31 | base 69 71 77 82 78 79 79 70 65 64 | speeds 66 70 77 80 78 78 78 70 64 60
+by vb       from the balls -0.02, from his rate on the same ball -1.29 | base 73 74 75 71 74 73 73 74 73 74 | speeds 73 70 72 73 74 71 73 72 71 71
+by dist     from the balls -0.93, from his rate on the same ball -0.37 | base 3 7 45 82 97 100 100 100 100 100 | speeds 2 6 43 83 97 100 100 100 100 100
+by v        from the balls -0.08, from his rate on the same ball -1.23 | base 63 70 70 72 75 73 77 77 81 78 | speeds 66 69 70 70 74 74 73 75 76 77
+by p        from the balls -0.00, from his rate on the same ball -1.31 | base 69 71 77 82 78 79 79 70 65 64 | speeds 66 70 77 80 78 78 78 70 64 60
+by far      from the balls -0.93, from his rate on the same ball -0.37 | base 3 7 45 82 97 100 100 100 100 100 | speeds 2 6 43 83 97 100 100 100 100 100
+base feet from home where it is caught: mean 297.3 (error 0.5), 10 25 50 75 90 [235. 266. 301. 333. 358.] | under 250 ft 16.2 of 100
+speeds feet from home where it is caught: mean 296.7 (error 0.5), 10 25 50 75 90 [233. 264. 300. 333. 358.] | under 250 ft 17.5 of 100

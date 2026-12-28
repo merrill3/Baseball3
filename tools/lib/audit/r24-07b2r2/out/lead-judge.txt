@@ -1,0 +1,7 @@
+Savant at release, those who held (2024 to 2026, r24-07b2r/out/leads.txt): off first 11.9 13.5 15.1; off second 15.4 17.2 18.9; third not published (its pages are second and third base only)
+t1     base 1: release 14.14 15.89 17.57 | contact 16.14 17.89 19.57 | runners' own feet: mean -0.14 sd 1.36 | release by sprint speed (under 26, to 27, 28, 29, up): 15.9 15.8 15.9 15.8 15.8 | 193081
+t1     base 2: release 22.26 23.89 25.68 | contact 24.26 25.89 27.68 | runners' own feet: mean -0.07 sd 1.36 | release by sprint speed (under 26, to 27, 28, 29, up): 23.9 23.9 23.9 23.9 24.0 | 115324
+t1     base 3: release 13.26 15.00 16.68 | contact 15.26 17.00 18.68 | runners' own feet: mean -0.03 sd 1.37 | release by sprint speed (under 26, to 27, 28, 29, up): 14.9 14.9 15.0 15.0 15.1 | 63294
+l1     base 1: release 11.86 13.40 14.88 | contact 14.36 15.90 17.38 | runners' own feet: mean -0.13 sd 1.37 | release by sprint speed (under 26, to 27, 28, 29, up): 13.4 13.4 13.4 13.4 13.4 | 188739
+l1     base 2: release 15.58 17.09 18.66 | contact 17.88 19.39 20.96 | runners' own feet: mean -0.06 sd 1.37 | release by sprint speed (under 26, to 27, 28, 29, up): 17.1 17.1 17.2 17.2 17.2 | 115420
+l1     base 3: release 13.26 14.89 16.68 | contact 15.26 16.89 18.68 | runners' own feet: mean -0.04 sd 1.37 | release by sprint speed (under 26, to 27, 28, 29, up): 14.9 15.0 15.0 14.9 15.0 | 62189

@@ -1,0 +1,33 @@
+Where MLB's infielders start (2024, 2025; pitches-weighted mean of each fielder's mean): degrees from second base (+ toward first), feet from home; n in thousands
+ second baseman against right-handers:
+    all        nobody on  +6.5 deg, 153 ft (114) | first only  +6.5 deg, 149 ft (36) | other runners  +6.3 deg, 146 ft (49)
+    not shaded nobody on  +6.8 deg, 153 ft (106) | first only  +6.7 deg, 149 ft (34) | other runners  +6.5 deg, 146 ft (46)
+    shaded     nobody on  +2.8 deg, 154 ft (9) | first only  +2.5 deg, 151 ft (2) | other runners  +2.7 deg, 149 ft (3)
+ second baseman against left-handers:
+    all        nobody on +19.7 deg, 148 ft (88) | first only +19.9 deg, 143 ft (25) | other runners +19.3 deg, 143 ft (35)
+    not shaded nobody on +19.0 deg, 148 ft (36) | first only +18.9 deg, 143 ft (10) | other runners +18.9 deg, 142 ft (29)
+    shaded     nobody on +20.2 deg, 148 ft (51) | first only +20.6 deg, 143 ft (15) | other runners +21.0 deg, 145 ft (6)
+ shortstop against right-handers:
+    all        nobody on -18.4 deg, 148 ft (115) | first only -17.4 deg, 145 ft (36) | other runners -17.9 deg, 143 ft (50)
+    not shaded nobody on -18.3 deg, 148 ft (106) | first only -17.3 deg, 145 ft (34) | other runners -17.7 deg, 143 ft (47)
+    shaded     nobody on -20.3 deg, 147 ft (9) | first only -19.9 deg, 145 ft (2) | other runners -19.9 deg, 144 ft (3)
+ shortstop against left-handers:
+    all        nobody on  -4.7 deg, 153 ft (89) | first only  -4.4 deg, 150 ft (26) | other runners  -4.9 deg, 147 ft (37)
+    not shaded nobody on  -6.1 deg, 152 ft (37) | first only  -5.6 deg, 149 ft (11) | other runners  -5.5 deg, 146 ft (30)
+    shaded     nobody on  -3.7 deg, 153 ft (52) | first only  -3.5 deg, 150 ft (15) | other runners  -2.7 deg, 151 ft (7)
+ first baseman against right-handers:
+    all        nobody on +29.6 deg, 114 ft (114) | first only +40.5 deg,  88 ft (36) | other runners +30.5 deg, 108 ft (49)
+    not shaded nobody on +29.7 deg, 114 ft (106) | first only +40.5 deg,  88 ft (34) | other runners +30.5 deg, 108 ft (46)
+    shaded     nobody on +28.7 deg, 112 ft (9) | first only +41.0 deg,  87 ft (2) | other runners +29.5 deg, 109 ft (3)
+ first baseman against left-handers:
+    all        nobody on +37.9 deg, 125 ft (88) | first only +40.9 deg,  89 ft (26) | other runners +37.9 deg, 117 ft (36)
+    not shaded nobody on +37.7 deg, 124 ft (37) | first only +41.0 deg,  89 ft (10) | other runners +37.8 deg, 116 ft (30)
+    shaded     nobody on +38.1 deg, 125 ft (51) | first only +40.8 deg,  90 ft (15) | other runners +38.5 deg, 119 ft (6)
+ third baseman against right-handers:
+    all        nobody on -36.5 deg, 122 ft (114) | first only -36.6 deg, 119 ft (36) | other runners -36.5 deg, 117 ft (49)
+    not shaded nobody on -36.4 deg, 122 ft (106) | first only -36.5 deg, 119 ft (34) | other runners -36.5 deg, 117 ft (46)
+    shaded     nobody on -37.4 deg, 122 ft (9) | first only -37.6 deg, 119 ft (1) | other runners -37.4 deg, 117 ft (3)
+ third baseman against left-handers:
+    all        nobody on -23.8 deg, 125 ft (88) | first only -23.7 deg, 123 ft (25) | other runners -30.4 deg, 110 ft (36)
+    not shaded nobody on -27.1 deg, 116 ft (36) | first only -27.2 deg, 115 ft (10) | other runners -30.6 deg, 110 ft (29)
+    shaded     nobody on -21.7 deg, 131 ft (51) | first only -21.6 deg, 128 ft (15) | other runners -29.4 deg, 113 ft (6)

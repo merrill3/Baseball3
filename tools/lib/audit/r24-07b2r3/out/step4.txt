@@ -1,0 +1,18 @@
+2024, 2025 | to spare on our clock: [-9, -0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6, 9]
+    0 to  30    46 held  40 out  3 |   49 held  38 out  1 |   52 held  30 out  4 |   67 held  20 out  4 |   48 held  10 out  3 |   40 held   4 out  1 |   17 held   0 out  0 |   14 held   0 out  0
+   30 to  60    19 held  16 out  0 |   29 held  22 out  0 |   49 held  24 out  3 |   67 held  30 out  5 |   77 held  15 out  4 |   68 held   5 out  1 |   31 held   1 out  0 |   28 held   0 out  0
+   60 to  90     0 held   0 out  0 |    0 held   0 out  0 |   10 held   3 out  2 |   30 held   8 out  5 |   48 held   9 out  2 |   76 held   6 out  5 |   97 held   6 out  2 |  184 held   4 out  0
+   90 to 120     0 held   0 out  0 |    0 held   0 out  0 |    0 held   0 out  0 |    0 held   0 out  0 |    2 held   0 out  0 |   11 held   0 out  0 |   27 held   0 out  0 |  461 held   4 out  0
+  120 to 181     0 held   0 out  0 |    0 held   0 out  0 |    0 held   0 out  0 |    0 held   0 out  0 |    0 held   0 out  0 |    0 held   0 out  0 |    3 held   0 out  0 | 1029 held   1 out  2
+2026 | to spare on our clock: [-9, -0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6, 9]
+    0 to  30    19 held  19 out  0 |   18 held  12 out  0 |   37 held  20 out  4 |   25 held   7 out  1 |   30 held   1 out  2 |   20 held   0 out  0 |   10 held   2 out  0 |    6 held   0 out  0
+   30 to  60    17 held  13 out  0 |   11 held   9 out  2 |   17 held  12 out  1 |   27 held   7 out  2 |   35 held   9 out  1 |   32 held   2 out  1 |   18 held   0 out  0 |   21 held   0 out  0
+   60 to  90     0 held   0 out  0 |    2 held   1 out  0 |    5 held   2 out  0 |   10 held   5 out  2 |   26 held   4 out  1 |   30 held   2 out  0 |   46 held   2 out  0 |   85 held   3 out  0
+   90 to 120     0 held   0 out  0 |    0 held   0 out  0 |    0 held   0 out  0 |    0 held   0 out  0 |    2 held   0 out  1 |    7 held   0 out  1 |   21 held   0 out  1 |  240 held   0 out  0
+  120 to 181     0 held   0 out  0 |    0 held   0 out  0 |    0 held   0 out  0 |    0 held   0 out  0 |    0 held   0 out  0 |    0 held   0 out  0 |    2 held   0 out  0 |  505 held   1 out  0
+2021 to 2023 | to spare on our clock: [-9, -0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6, 9]
+    0 to  30    77 held  65 out  1 |   85 held  65 out  5 |   88 held  54 out  9 |  104 held  55 out 11 |   74 held  23 out  3 |   41 held   8 out  1 |   17 held   1 out  1 |   11 held   0 out  0
+   30 to  60    33 held  28 out  1 |   49 held  35 out  4 |   67 held  42 out  8 |  106 held  53 out  8 |  100 held  30 out 12 |   96 held   8 out  4 |   48 held   1 out  1 |   40 held   1 out  1
+   60 to  90     1 held   0 out  0 |    3 held   0 out  1 |   18 held   5 out  1 |   53 held  21 out  3 |   84 held  15 out  6 |  108 held  17 out  3 |  155 held   7 out  2 |  232 held   5 out  2
+   90 to 120     0 held   0 out  0 |    0 held   0 out  0 |    0 held   0 out  0 |    1 held   0 out  0 |    2 held   0 out  0 |    8 held   0 out  1 |   51 held   2 out  0 |  714 held  15 out  0
+  120 to 181     2 held   0 out  0 |    0 held   0 out  0 |    0 held   0 out  0 |    0 held   0 out  0 |    0 held   0 out  0 |    1 held   0 out  0 |    7 held   0 out  0 | 1431 held  24 out  0

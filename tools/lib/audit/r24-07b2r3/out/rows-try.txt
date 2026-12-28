@@ -1,0 +1,35 @@
+
+first to third, a single: took it (by outs), out of 100 tries | by sprint speed, six steps | left center right
+  MLB    33.2 (28 29 42) out 2.0, error 0.4 | 22 25 31 37 40 44 | 16 37 44
+  l1     56.7 (52 52 65) out 3.3, error 0.4 | 28 42 53 62 68 74 | 36 63 70
+  c1     57.5 (53 51 66) out 3.1, error 0.4 | 29 45 54 61 69 74 | 37 64 71
+
+second to home, a single: took it (by outs), out of 100 tries | by sprint speed, six steps | left center right
+  MLB    68.3 (46 58 90) out 3.1, error 0.5 | 55 61 69 71 74 79 | 62 76 66
+  l1     79.7 (68 70 93) out 1.7, error 0.4 | 61 72 79 83 86 89 | 74 84 81
+  c1     80.1 (67 71 93) out 1.9, error 0.4 | 61 71 78 84 87 90 | 75 84 82
+
+first to home, a double: took it (by outs), out of 100 tries | by sprint speed, six steps | left center right
+  MLB    39.8 (26 33 55) out 7.1, error 0.6 | 21 26 37 44 54 58 | 37 54 33
+  l1     44.5 (33 37 57) out 4.0, error 0.5 | 17 32 41 47 55 61 | 45 62 33
+  c1     45.0 (33 36 58) out 3.5, error 0.5 | 20 29 42 49 54 62 | 46 61 34
+
+third to home, a caught fly: took it (by outs), out of 100 tries | by sprint speed, six steps | left center right
+  MLB    80.4 (78 81) out 2.3, error 0.7 | 77 81 80 80 81 83 | 78 87 75
+  l1     67.9 (67 68) out 4.1, error 0.6 | 57 65 65 70 73 74 | 65 80 57
+  c1     73.8 (75 73) out 3.0, error 0.6 | 63 66 73 75 80 80 | 72 82 66
+
+second to third, a caught fly: took it (by outs), out of 100 tries | by sprint speed, six steps | left center right
+  MLB    30.2 (38 26) out 3.7, error 0.6 | 24 26 30 31 35 36 | 8 36 43
+  l1     31.2 (31 31) out 5.8, error 0.5 | 22 26 30 33 35 37 | 5 40 47
+  c1     30.6 (30 31) out 5.1, error 0.5 | 22 24 30 32 35 38 | 5 40 46
+
+a team-game: double plays, force outs and choices, sac flies, runs (the last for MLB is 4.45 by 24-26's own count)
+  MLB    0.728 0.849 0.265 nan
+  l1     0.554 0.675 0.227 4.620
+  c1     0.541 0.672 0.241 4.594 | against l1: -0.013 (0.005) -0.003 (0.002) +0.014 (0.003) -0.026 (0.014)
+
+steals a team-game off first, off second; safe of 100, the same; each season's tries | odds read with the new lead on and off: read, different; starts of runners off with the pitch: read, different
+  l1     0.672 0.128 | 79.3 77.1 | all 0.800, 78.9 safe | 0.786 0.768 0.810 0.836 | 54540, 0; 11579, 0
+  c1     0.673 0.126 | 79.4 76.5 | all 0.799, 78.9 safe | 0.768 0.792 0.804 0.834 | 54221, 0; 11551, 0
+  luck: one season's spread (sd) in l1: tries 0.030, safe 0.5; so two sets of 4 seasons differ by up to 0.042 and 0.8 (two errors)

@@ -1,0 +1,45 @@
+
+===== MLB 2024-25 | pitches 1419133 | seasons 2
+  average four-seamer by pitcher (50 up), 10 25 50 75 90: starters 91.10 92.19 93.75 95.27 96.28 (n 480) | relievers 91.91 93.32 94.71 96.15 97.49 (n 690)
+  relievers' 10th, season by season: 91.77 92.00
+  the step under his own fastball, by pitcher (50 of the kind up), 10 25 50 75 90; then the kind's own mean (10th, 90th) and its spread inside a game
+   FF: -0.03 0.00 0.00 0.14 0.34 | 94.4 (91.3 97.5) | 0.90
+   SI: -0.65 -0.33 -0.08 0.00 0.10 | 93.5 (90.1 96.9) | 0.90
+   FC: -6.80 -5.43 -4.26 -3.25 -2.28 | 89.6 (85.9 93.3) | 1.09
+   SL: -11.16 -9.76 -8.44 -7.20 -6.03 | 86.0 (82.3 89.5) | 1.13
+   ST: -13.97 -12.66 -11.36 -10.22 -9.06 | 82.3 (78.5 85.9) | 1.05
+   CU: -17.68 -15.64 -13.68 -12.18 -10.73 | 80.1 (75.4 84.9) | 1.18
+   CH: -10.62 -9.00 -7.37 -6.16 -5.10 | 85.7 (80.8 89.8) | 1.03
+   FS: -10.76 -9.31 -7.98 -6.58 -5.24 | 86.5 (82.5 90.8) | 0.95
+  misses of 100 swings 25.34 | strikeouts 22.42 % | walks 8.00 % | batters 364702
+  misses by kind: FF 21.8 SI 13.7 FC 23.0 SL 33.5 ST 31.6 CU 32.0 CH 30.9 FS 34.4
+
+===== c1 (104,105) | pitches 1440042 | seasons 2
+  average four-seamer by pitcher (50 up), 10 25 50 75 90: starters 90.47 91.91 93.08 94.31 95.82 (n 448) | relievers 91.03 92.60 93.88 95.09 96.66 (n 634)
+  relievers' 10th, season by season: 91.06 91.00
+  the step under his own fastball, by pitcher (50 of the kind up), 10 25 50 75 90; then the kind's own mean (10th, 90th) and its spread inside a game
+   FF: 0.00 0.00 0.16 0.31 0.42 | 93.5 (90.6 96.4) | 0.72
+   SI: -0.52 -0.44 -0.32 -0.21 0.00 | 93.0 (90.1 96.0) | 0.72
+   FC: -4.73 -4.60 -4.46 -4.26 -4.09 | 88.5 (85.8 91.3) | 0.72
+   SL: -9.63 -8.69 -7.70 -6.71 -5.80 | 85.9 (82.8 89.1) | 0.72
+   ST: -14.08 -12.88 -11.50 -10.30 -9.38 | 81.7 (78.4 85.0) | 0.71
+   CU: -17.62 -15.83 -14.14 -12.16 -10.24 | 79.0 (74.9 83.4) | 0.72
+   CH: -10.80 -9.45 -8.04 -6.47 -4.95 | 85.2 (81.3 89.3) | 0.72
+   FS: -9.54 -9.41 -9.20 -9.01 -8.82 | 84.5 (82.0 87.1) | 0.71
+  misses of 100 swings 25.45 | strikeouts 22.72 % | walks 8.40 % | batters 370009
+  misses by kind: FF 21.8 SI 13.9 FC 22.2 SL 33.2 ST 33.5 CU 35.1 CH 31.8 FS 32.7
+
+===== v3 (104,105) | pitches 1444854 | seasons 2
+  average four-seamer by pitcher (50 up), 10 25 50 75 90: starters 91.57 92.91 94.11 95.18 96.64 (n 453) | relievers 92.05 93.49 94.79 95.96 97.58 (n 631)
+  relievers' 10th, season by season: 92.17 92.04
+  the step under his own fastball, by pitcher (50 of the kind up), 10 25 50 75 90; then the kind's own mean (10th, 90th) and its spread inside a game
+   FF: -0.03 0.00 0.00 0.19 0.45 | 94.4 (91.4 97.4) | 0.96
+   SI: -0.67 -0.38 -0.14 0.00 0.09 | 94.0 (90.9 97.2) | 0.96
+   FC: -6.25 -5.23 -4.18 -3.29 -2.38 | 89.7 (86.1 93.3) | 1.13
+   SL: -11.21 -9.70 -8.23 -7.10 -6.08 | 86.1 (82.3 89.8) | 1.13
+   ST: -14.29 -12.53 -11.13 -9.98 -9.14 | 82.9 (79.2 86.4) | 1.13
+   CU: -17.57 -15.35 -13.62 -11.87 -10.54 | 80.3 (76.0 84.5) | 1.13
+   CH: -10.63 -9.06 -7.68 -6.30 -5.17 | 86.4 (82.5 90.4) | 0.96
+   FS: -11.55 -9.98 -7.91 -6.76 -5.62 | 86.4 (81.9 90.5) | 0.96
+  misses of 100 swings 26.22 | strikeouts 23.78 % | walks 8.47 % | batters 368097
+  misses by kind: FF 22.8 SI 14.7 FC 22.6 SL 34.4 ST 34.3 CU 36.2 CH 31.8 FS 31.9

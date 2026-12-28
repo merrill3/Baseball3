@@ -379,6 +379,8 @@
     // HAA medians near MLB's at their usual heights), gravity over the whole flight; the angles at the plate's front (17 in).
     approach: { breakFt: 42, g: 32.174, frontFt: 17 / 12 },
     speedSd: 0.7,      // pitch-to-pitch speed spread, mph
+    // Milestone R, step 7b2p (state.md 552; null: off, every kind has speedSd): the kinds listed scatter by their own, mph.
+    speedSdOf: null,
     // How far a pitch lands off its target (R2.4 steps 4b10b and 4b10e, state.md 525 to 531; Claude's default, fitted to where MLB 2024-2026's
     // pitches end up): two normals on a slanted axis, for MLB's misses lie along the throwing arm (B3.pitch.missSize, missOf).
     miss: {
@@ -512,6 +514,12 @@
     bridge: { step: 0.12, type: { SL: 0.957, ST: 0.957, CU: 0.869, CH: 1.06, FS: 0.974 } }, // the old grade's step (RATE.mastery.step x TYPE.gradeStep)
     min: 0.3,
     speedSd: { SL: 1.5, ST: 1.75, CU: 2.8 },
+    // Milestone R, step 7b2p (state.md 552; all three off). share: a kind's speed as a share of his fastball, in place of its PITCH.v
+    // (B3.data). lean: how far pitchers' own speeds for a kind stretch to the slow side, one number for every kind, as MLB's do (stepZ; 0: even).
+    // gap: a change-up's saved gap as it is thrown, { from: [mean, sd] as drawn (GEN.chGap), to: [mean, sd] mph }, leaning with the rest.
+    share: null,
+    lean: 0,
+    gap: null,
     air: 1.1,
     fadeSpin: 2,
     // R2.2s (Claude's default): the least rpm a pitch shows, so the models' low tail (a slow splitter with low Spin and a low own rpm draw
@@ -542,6 +550,21 @@
     scType: { SL: 0.13, ST: 0.13, FS: 0 },
     spinType: { FC: -4.04, FS: 42.5 }
   };
+  // A kind's speed as a share of his fastball (MOVE.share, else B3.data's PITCH.v).
+  function shareOf(type) { return MOVE.share && MOVE.share[type] !== undefined ? MOVE.share[type] : B3.data.PITCH[type].v; }
+  // A pitcher's draw z for a kind's own speed, stretched to the slow side by MOVE.lean (a shifted lognormal; mean 0 and sd 1 stay).
+  function stepZ(z) {
+    const k = MOVE.lean;
+    return k ? (Math.exp(k * k / 2) - Math.exp(-k * z)) / Math.sqrt(Math.exp(k * k) * (Math.exp(k * k) - 1)) : z;
+  }
+  // His own speed for a kind against the kind's usual, mph (R2.1c, MOVE.speedSd), from his draws (B3.ratings.residOf).
+  function ownSpeed(type, own) { return own && MOVE.speedSd[type] ? MOVE.speedSd[type] * stepZ(own.spd || 0) : 0; }
+  // A change-up's gap under his fastball as thrown, mph, from the one he was drawn with (MOVE.gap).
+  function gapOf(gap) {
+    const G = MOVE.gap;
+    return G ? Math.max(0, G.to[0] - G.to[1] * stepZ((G.from[0] - gap) / G.from[1])) : gap;
+  }
+  function speedSdOf(type) { const P = B3.tune.PITCH; return P.speedSdOf && P.speedSdOf[type] !== undefined ? P.speedSdOf[type] : P.speedSd; }
   // A type's model at a speed, arm angle and extension: [ivb, hb, rpm].
   function moveModel(type, speed, arm, ext) {
     const m = MOVE.model[type], a2 = (arm - 35) * (arm - 35);
@@ -1103,12 +1126,20 @@
     lead: [12, 18, 12], // feet: leads off first, second and third
     shuffle: [6, 8, 5], // feet a runner who isn't stealing adds on the pitch (his secondary lead), off each base
     shuffleV: 5,       // ft/s he is still moving toward the next base when the ball is hit
+    // Milestone R, step 7b2r2 (state.md 550; two levers, off: null and false). contactLead { at, per, walk }, each [off first, off second]: feet off
+    // the base at release for a runner who isn't stealing (Savant's leads), feet more for each foot his Baserunning adds to `lead`, and feet he
+    // walks until the ball is hit; it takes the place of lead + shuffle there (third base keeps them), never in a steal. fullGo: with two out and a
+    // full count, forced runners go with the pitch.
+    contactLead: null,
+    fullGo: false,
     chargeFt: 15,      // feet an outfielder must come in toward home to field a hit for it to count as charging it
     chargeGain: 0.3,   // seconds quicker his throw is then (momentum toward the infield)
     // Milestone R, step 7b2f2 (state.md 548; a lever, off: null). { from, to, least, most }: an outfielder's seconds from having a hit to starting
     // his throw, by the degrees between his run and the throw: least to `from`, most past `to`. It takes the place of gather and chargeGain on the
     // batter's try for second and on throws at runners behind a single; throws on doubles keep those two.
     pickTurn: null,
+    // Step 7b2r3 (state.md 551; a lever, off: false): pickTurn's rule on an outfielder's throw home after a catch too.
+    catchTurn: false,
     frontSp: 5,        // degrees: a grounder hit left of this is in front of a runner on second (he holds till it's through)
     armBlind: 0.5,     // share of a fielder's arm above (or below) his position's that runners don't see when they
                        // judge a throw (step 1.4: so a strong arm throws out runners who test it, not only holds them)
@@ -1234,7 +1265,8 @@
     steal: { min: [0.68, 0.78], full: [0.85, 0.92], rate: [0.067, 0.038], twoOut: 0.6, judge: 0.8, green: 0.42 },
     // Tag-ups (step 1.4): the lead runner goes when he judges his chance (B3.ball.tagupOdds, plus his own
     // Baserunning error) is at least this, from second or from third.
-    tagup: { need: { 2: 0.8, 3: 0.6 } },
+    // anyFly (step 7b2r2, state.md 550; a lever, off): he may tag on any fly an outfielder catches, one over 50 degrees up (PO) too.
+    tagup: { need: { 2: 0.8, 3: 0.6 }, anyFly: false },
     swing: {
       // A CPU hitter swings when the pitch looks to cross inside this line: feet from the edge of the zone
       // (below 0 inside), by balls (rows 0-3) and strikes (columns 0-2). He takes the corners early in the
@@ -1473,7 +1505,7 @@
 
   B3.tune = {
     BAT: BAT, PIT: PIT, STAMINA: STAMINA, FLD: FLD, POS: POS, RUN: RUN, BALL: BALL, ERR: ERR, WP: WP, STEAL: STEAL,
-    PITCH: PITCH, releaseOf: releaseOf, MOVE: MOVE, moveModel: moveModel, moveType: moveType, moveClear: moveClear, moveOf: moveOf, moveHook: moveHook, spinW: spinW, spinExtra: spinExtra, moveOwn: moveOwn, moveExpect: moveExpect, airBreak: airBreak, effOf: effOf, effBreak: effBreak, scatterOf: scatterOf, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
+    PITCH: PITCH, releaseOf: releaseOf, MOVE: MOVE, shareOf: shareOf, stepZ: stepZ, ownSpeed: ownSpeed, gapOf: gapOf, speedSdOf: speedSdOf, moveModel: moveModel, moveType: moveType, moveClear: moveClear, moveOf: moveOf, moveHook: moveHook, spinW: spinW, spinExtra: spinExtra, moveOwn: moveOwn, moveExpect: moveExpect, airBreak: airBreak, effOf: effOf, effBreak: effBreak, scatterOf: scatterOf, TYPE: TYPE, SWING: SWING, TIMING: TIMING, PLATOON: PLATOON, RATE: RATE, CPU: CPU,
     inputs: inputs
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

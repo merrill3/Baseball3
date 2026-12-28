@@ -42,3 +42,27 @@ Please answer each question separately, with numbers where they exist, and end w
 ```
 
 *What we'll do with the answer:* test each figure on MLB's balls (Savant's pick-up depths by exit speed and launch are the check), then fit the ground phase again as a step of its own. Nothing changes before that.
+
+## The answer (pasted by the owner, Dec 28, 2026), in short, with what is sourced and what is its own
+
+**Its three diagnoses**
+1. **We charge a no-spin bounce on every hop.** Our floor of .72 is a solid ball gripping with no spin (5/7). A real grounder leaves the bat with topspin and after its first bounce is already spinning near rolling, so later bounces cost little. *Physics from Rod Cross's papers (sourced); its size is the answer's own calculation.*
+2. **Our rolling loss, 17 ft/s a second at any speed, is 2.5 to 3 times too large at low speed.** EN 12234's ramp test gives 3 to 4 m of roll on natural baseball grass (Sports Builders Association, 2021): 4.2 to 7.7 ft/s a second at about 10 ft/s. *The test is sourced; the conversion is its own.*
+3. **Resistance grows with speed** (air drag stays on while rolling: Adair, 1 g at about 95 mph; the grass's own part rises with speed: Gabrielsen's note on the same test), **and the field has zones** (home plate's dirt circle to 13 ft, infield grass to about 95 to 110 ft, the dirt skin to about 135 to 155 ft, then outfield grass).
+
+**The model it recommends** (the formulas were lost in the paste; rebuilt from its text and checked against its own worked numbers, `r24arch/ground1.py`)
+- **A bounce** (spin carried from one to the next; R = .121 ft; slip = forward speed - R x spin): if friction can't stop the slip, forward speed falls by mu (1 + e) x the downward speed and the spin's rim speed rises by 2.5 times that; otherwise forward speed falls by 2/7 (1 + ex) x slip and the rim speed rises by 5/7 (1 + ex) x slip. Then a dent's loss, c (1 + e) x the downward speed.
+- **Up off the ground, e:** dirt .50; infield grass .43 - .0015 x downward speed (ft/s), kept in .30 to .43; outfield grass .39 - .0015 x, kept in .28 to .39; turf .46. *Penn State's cannon tests (Brosnan and McNitt, 2005 to 2011) give whole-speed rebounds of .56 dirt, .52 turf, .48 grass, lower on grass at 90 mph than at 70: sourced. The split into e, mu and c is its own.*
+- **mu, ex, c:** dirt .45, .05, .04; infield grass .65, 0, .12; outfield grass .70, 0, .14; turf .50, .05, .07. *Its own estimates.*
+- **Rolling** (once the rebound is under 4 ft/s): loss = a0 + b x speed + .00166 x speed squared. a0, b: dirt 3.0, .015; infield grass 5.5, .050; outfield grass 6.5, .060; turf 3.5, .025. *a0 from the ramp test (grass) or bounded (dirt); **b was fitted to our own evidence, so it proves nothing.***
+- **Topspin off the bat on grounders:** 1,800 to 3,500 rpm. *Its own; our engine has its own spin off the bat.*
+
+**Also from it:** Savant's point is where fielder and ball met (the real place when he made the play, a projected one when it got past him; Tango, 2020); the ball is still moving there, so the table is no stopping distance; pitchers' and catchers' plays aren't in that table. No one has published a grounder's speed along its way. Kagan (2018) models it as a loss in proportion to speed. Mowing height doesn't change the bounce; the soil under it does.
+
+## Tested (the architect, Dec 28; `r24arch/ground1.py`, `out/ground1.txt`)
+1. **Diagnosis 1 is true of our code:** `ball.js` takes the bounce's loss with the .72 floor on every hop and keeps no spin. *Measured.*
+2. **Its worked numbers replay** (a soft chop at 55 mph and -22 degrees: 31 mph at 111 ft and 29 at 130; it said 26 and 24. At 65 mph: 38 at 122 ft; it said 35). Untouched it rolls to 235 and 279 ft; it said 200 to 210 and 250 to 265. *So the arithmetic is honest, a little slow.*
+3. **Where the gain comes from:** forget the spin at every bounce and the same chop stops at 109 ft, not 235. For flatter soft balls (-10 degrees) the slower rolling does it (201 against 231).
+4. 🚩 **It doesn't mend the hard half of the outfield's sign.** A 105 mph grounder reaches 200 ft in 1.91 s (ours 1.99) and 250 ft in 2.60 (2.72): *sooner still, not later.* A hard grounder is bouncing, not rolling, through the infield, so the roll's rule hardly reaches it. An 80 mph one gains .4 s. So soft and hard come nearer each other by .3 s, and the hard ones' level stays.
+5. **Pitchers take 9 to 16 of 100 soft grounders (50 to 70 mph), catchers none in that file:** so the table's missing plays are few, and can't explain 40 ft. *Agrees with the answer.*
+6. **Not tested here, and the step's job:** whether the ball now runs too far or too fast (a 55 mph chop rolling 235 ft untouched), by MLB's fielders through our field.

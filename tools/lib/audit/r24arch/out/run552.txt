@@ -1,0 +1,31 @@
+player-seasons 1015 | sprint speed 10th 50th 90th [25.5 27.5 29. ]
+
+MLB batters: speed in each stretch as a share of the same runner's sprint speed (10th 50th 90th percentile of player-seasons)
+   5 to 10 ft: 0.550 0.579 0.617
+  10 to 15 ft: 0.661 0.689 0.718
+  15 to 20 ft: 0.735 0.766 0.798
+  20 to 30 ft: 0.819 0.845 0.872
+  30 to 40 ft: 0.893 0.919 0.945
+  40 to 50 ft: 0.948 0.971 0.997
+  50 to 60 ft: 0.982 1.005 1.030
+  60 to 70 ft: 1.003 1.025 1.050
+  70 to 80 ft: 1.008 1.032 1.058
+  80 to 90 ft: 0.936 0.984 1.019
+
+Seconds lost to getting up to speed (time over a stretch, less the stretch at sprint speed): MLB batters 10th 50th 90th; ours (20 ft/s a second, from rest); an exponential start with tau .95 and .60
+   0 to 90 ft: MLB 0.66 0.74 0.81 | ours 0.69 | tau .95: 0.94  tau .60: 0.60
+  10 to 90 ft: MLB 0.18 0.24 0.28 | ours 0.05 | tau .95: 0.33  tau .60: 0.16
+  15 to 90 ft: MLB 0.10 0.15 0.20 | ours 0.01 | tau .95: 0.25  tau .60: 0.11
+  20 to 90 ft: MLB 0.05 0.10 0.14 | ours 0.00 | tau .95: 0.19  tau .60: 0.07
+  30 to 90 ft: MLB -0.01 0.03 0.06 | ours 0.00 | tau .95: 0.12  tau .60: 0.04
+
+By sprint speed (thirds): seconds lost 10 to 90 ft, and 20 to 90 ft (50th)
+  slow (26.0 ft/s): 0.22  0.09
+  mid (27.5 ft/s): 0.23  0.09
+  fast (28.6 ft/s): 0.25  0.11
+
+A runner on first, 27.5 ft/s, 16 ft off at contact, 0.22 s to start: seconds to second base (74 ft), started at v0 ft/s
+  v0 0: ours 3.60 | tau .60: 3.51 | tau .95: 3.84 | at sprint speed all the way 2.91
+  v0 3: ours 3.46 | tau .60: 3.44 | tau .95: 3.74 | at sprint speed all the way 2.91
+  v0 5: ours 3.37 | tau .60: 3.40 | tau .95: 3.67 | at sprint speed all the way 2.91
+  v0 8: ours 3.26 | tau .60: 3.33 | tau .95: 3.56 | at sprint speed all the way 2.91
