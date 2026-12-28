@@ -28069,3 +28069,64 @@ Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all chec
 - **Open, and first in the runner session's order:** the sheet's proof 2 (MLB's flies through the game's own parts; right field was -1.9 against a line of 2). If a row passes 2, it stops and asks; nothing is tuned.
 - **Told before the verdict: in 597b.**
 - **Checks after the merge:** `state.md` lines added only; the tree searched for merge markers, none; `ARCHITECTURE.md` carries the row (docs version 553).
+
+## 600. The verdict on the runner's clock's second try (7b2r5j, seeds 555 to 560): **every gate passes, A1 to A7, none within its error. MLB's outs come where ours do, within luck. Two named faults stand: ours choose by their legs (75.6 of 100 slow, 86.7 fast; MLB 81.1, 83.1), and second to third with one out is 6 too high** (Dec 28, 2026; the runner session, `claude/r24-07b2r4`; paper, nothing in `js/`)
+- **Played once,** `a8` and `g8`, from the builder's `js/` (`df1ecf32`; the merged work branch's `js/` is the same, file for file). Hashes of the 96 files pushed before any was opened (`tools/lib/audit/r24-07b2r5j/out/hashes-555-560.txt`). Nothing fitted, no line moved. MLB: 2024 to 2026, Denver and Montreal out.
+
+**The gates, as written (`r24-07b2r5/gates.md`; "less `g4`" read less `g8`)**
+
+| | MLB | told (597) | **six seasons** (error) | within | room, in errors | |
+|---|---|---|---|---|---|---|
+| A1 home, none out | 79.3 | 78.1 | **78.5** (.8) | 5 | 5.1 | **pass** |
+| A1 home, one out | 83.5 | 82.4 | **83.4** (.5) | 5 | 10.3 | **pass** |
+| A2 left | 79.6 | 80.1 | **81.2** (.8) | 6 | 5.8 | **pass** |
+| A2 center | 88.3 | 88.3 | **89.5** (.6) | 6 | 8.5 | **pass** |
+| A2 right | 77.4 | 74.1 (eight seasons 74.7) | **74.6** (.8) | 6 | 4.0 | **pass** |
+| A3 home, outs of tries | 2.3 | 2.2 | **2.3** (.2) | 2 | 11.0 | **pass** |
+| A4 third, none out | 39.2 | 39.0 | **38.7** (.6) | 5 | 7.2 | **pass** |
+| A5 left | 13.7 | 12.5 | **12.3** (.7) | 6 | 6.1 | **pass** |
+| A5 center | 45.9 | 48.9 | **48.0** (1.1) | 6 | 3.6 | **pass** |
+| A5 right | 53.4 | 54.0 | **54.5** (1.8) | 6 | 2.8 | **pass** |
+| A6 first to third; second to home; first to home on a double | 0 | -.5 -.4 +.1 | **+.1 +.0 +.4** (.4 .7 .7) | 3 | 6.7 4.2 3.9 | **pass** |
+| A7 singles | 0 | +.017 (eight pairs) | **+.001** (.018) | .06 | 3.4 | **pass** |
+| A7 doubles | 0 | -.007 | **-.003** (.010) | .03 | 2.7 | **pass** |
+| A7 triples | 0 | -.000 | **+.002** (.003) | .012 | 2.9 | **pass** |
+| A7 double plays | 0 | -.003 | **+.010** (.006) | .03 | 3.3 | **pass** |
+
+*Beside the gate, never in its place: singles with a runner on third +.004 (.007).*
+*The first try (part A, seeds 549 to 554) missed A2 in left, and had every row high.*
+
+**The reads (not gates)**
+
+| | MLB | told | six seasons | without the clock (`g8`) |
+|---|---|---|---|---|
+| where the outs come, of 100: under -.2, -.2 to .2, .2 to .4, .4 to .8, over .8 | 9 22 41 24 4 | 7 35 22 34 3 | **5 34 24 25 12** (164 outs) | |
+| ... as one line, a gap as large by luck | | .51 | **.33** (part A: under 1 in 1,000) | |
+| the choice: half go at, width; width inside a distance | +.12, .41; .56 | +.13, .45; .59 | **+.14, .42; .46** | +.37, .20; .25 |
+| 🚩 tries: under 27 ft/s; 27 to 28.3; 28.3 up | 81.1 82.6 83.1 | 76.2 81.0 86.7 | **75.6 83.1 86.7** | 71.1 76.7 81.3 |
+| ... outs of their tries | 2.1 2.7 2.0 | 2.6 1.9 2.1 | **3.2 2.0 2.0** | 3.3 3.0 2.5 |
+| 🚩 tries across (60 to 90 degrees), within .6 s | 74.3 | 65.1 | **66.9** (2.2) | 51.2 |
+| 🚩 *open:* third, one out | 26.6 | 33.9 | **32.7** (.5): 6.0 over | 33.4 |
+| 🚩 *open:* third, outs of tries | 3.7 | 1.3 | **1.1** (.1) | 5.5 |
+| tries, caught 220 to 260 ft; 260 to 300 | 35.7; 87.4 | 40.4; 86.6 | **42.1; 86.5** | 11.0; 82.3 |
+| outs of tries home, left center right | 2.5 1.2 3.7 | 2.4 1.4 3.0 | **2.1 1.8 3.2** | 3.1 1.9 4.3 |
+
+- 🚩 **The speed fault cancels inside right means:** slow runners 5.5 of 100 too few, fast ones 3.6 too many; the climb is 11.1 (MLB 2.0). The clock didn't make it (`g8` climbs 10.2) and doesn't mend it.
+- 🚩 **At 220 to 260 ft ours still go 42.1 against 35.7,** on 1,295 flies. Part A went 53.4 there on today's bat.
+- **Runs +.058 (.026 by counting) and homers +.023 (.009) against `g8`:** past two errors, and the clock can't make a homer. The four told seasons said +.012 and -.011. *I read them as luck.* The clock's own mark, sacrifice flies: +.009 (.002).
+
+**Which columns each read uses (asked in the ruling).** The recorders write a fly's row at the catch, before `cleanCatch` draws, so their `true` and `est` lack how cleanly it was caught.
+- A1 to A6 and every try and out: whether the game sent the runner and where he ended, filled in after the play. **Whole.**
+- A7, runs, homers: the played pitches' file. **Whole.**
+- Seconds to spare (the choice, across, the outs' places): the reader's own, from the ball, the usual spot, the arm and the legs, the same way as MLB's. **They never held that draw, on either side.**
+- **No read of the verdict uses `true` or `est`,** so none had to be taken from the play itself. Proof 2 did need the draw, and took it from the built game.
+
+**Proof 2, and the architect's ruling to play** (`r24-07b2r5j/proof2.md`)
+- MLB's flies through the built game's own parts: right **-2.02** (.01), past the line of 2; none out -.40, one out +.43, left +.36, center +1.88. **I stopped and asked.** *My slip: 589's "-1.9" was a single run; on 16 runs it is -2.03.*
+- **The architect's ruling, not mine: play.** (1) Proof 2 is the sheet's own, that the built parts give what the fit gave, not one of gates A1 to A7, and that is shown (-2.02 against -2.03, the hashes match, the draws' sd .326). (2) The line of 2 was drawn beside a single run; the fit's truth was -2.0 all along, against MLB's own luck of 1.1; no gate's line moves and nothing is tuned. (3) Right field is judged by A2 in seasons, with 3.5 errors of room.
+- **Added by the architect to 7b2r6's named faults:** on MLB's own flies the fit tries too seldom to right (-2.0) and too often to center (+1.9). Something by field is missing (the arm by field, or how the throw's line crosses the runner's: a guess). *The verdict's seasons say the same: -2.7 and +1.3.*
+
+**Told and got.** Gates: 597's told rows all held within 1.4 errors of both sides together. Speed's climb, across, the open rows, the outs' line: as told. Outs over .8 s: told 3 of 100, got 12; MLB has 4 (as one line, inside luck).
+**My defaults:** the hashes pushed before the read; `pairs.py` is `eight.py` with the verdict's seeds.
+**What I'm not sure of:** whether what he "sees" is seen (589); the unseen luck's size (.34, error .09), which A1 to A3 can't judge; the cause of the speed fault.
+**Checks:** nothing in `js/`. The builder ran the tests (599) and the architect replayed the checksums; I ran neither `test.js` nor the boot check. **Next:** the architect's ruling on the try.

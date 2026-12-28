@@ -1,0 +1,6 @@
+A7 singles  +0.0007 | error by seasons 0.0177, by counting 0.0174 | gate 0.060, room 3.4 errors | by season -0.009 -0.052 +0.008 +0.042 -0.041 +0.056
+A7 doubles  -0.0034 | error by seasons 0.0083, by counting 0.0099 | gate 0.030, room 2.7 errors | by season -0.002 -0.033 +0.011 +0.026 -0.008 -0.014
+A7 triples  +0.0020 | error by seasons 0.0034, by counting 0.0025 | gate 0.012, room 2.9 errors | by season +0.009 +0.013 +0.005 -0.004 -0.007 -0.004
+A7 dp       +0.0098 | error by seasons 0.0059, by counting 0.0062 | gate 0.030, room 3.3 errors | by season -0.007 +0.008 -0.002 +0.028 +0.026 +0.006
+beside the gate: singles with a runner on third +0.0037 (0.0068)
+A2 right: MLB 77.4, ours 74.6 (0.81) on 2881 flies | -2.7 of 6, room 4.0 errors | by season 72.6 75.7 73.2 75.0 75.2 76.2
