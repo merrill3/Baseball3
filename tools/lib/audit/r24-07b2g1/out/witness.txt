@@ -1,0 +1,87 @@
+1. the climb's variance at each launch, 88 mph up, split by the ball: between landing places (free of the reading's error) and at one place
+   -10 to   0 MLB       all 8.06 | between places 5.41 | at one place 5.97
+   -10 to   0 MLB 2026  all 7.99 | between places 5.43 | at one place 5.85
+   -10 to   0 r2        all 6.37 | between places 3.93 | at one place 5.02
+     0 to  10 MLB       all 7.85 | between places 5.46 | at one place 5.64
+     0 to  10 MLB 2026  all 7.78 | between places 5.47 | at one place 5.53
+     0 to  10 r2        all 6.28 | between places 3.94 | at one place 4.90
+    10 to  14 MLB       all 7.50 | between places 5.34 | at one place 5.26
+    10 to  14 MLB 2026  all 7.40 | between places 5.25 | at one place 5.22
+    10 to  14 r2        all 6.12 | between places 3.78 | at one place 4.81
+    14 to  18 MLB       all 7.22 | between places 4.99 | at one place 5.22
+    14 to  18 MLB 2026  all 7.12 | between places 4.95 | at one place 5.11
+    14 to  18 r2        all 6.02 | between places 3.63 | at one place 4.80
+    18 to  22 MLB       all 7.02 | between places 4.60 | at one place 5.31
+    18 to  22 MLB 2026  all 6.97 | between places 4.83 | at one place 5.02
+    18 to  22 r2        all 5.99 | between places 3.62 | at one place 4.77
+    22 to  26 MLB       all 6.77 | between places 4.45 | at one place 5.10
+    22 to  26 MLB 2026  all 6.74 | between places 4.52 | at one place 5.00
+    22 to  26 r2        all 5.96 | between places 3.63 | at one place 4.72
+    26 to  30 MLB       all 6.52 | between places 4.15 | at one place 5.03
+    26 to  30 MLB 2026  all 6.60 | between places 4.27 | at one place 5.04
+    26 to  30 r2        all 6.02 | between places 3.60 | at one place 4.83
+    30 to  35 MLB       all 6.45 | between places 3.96 | at one place 5.09
+    30 to  35 MLB 2026  all 6.27 | between places 4.05 | at one place 4.78
+    30 to  35 r2        all 6.02 | between places 3.59 | at one place 4.84
+    35 to  40 MLB       all 6.29 | between places 3.82 | at one place 5.00
+    35 to  40 MLB 2026  all 6.30 | between places 3.99 | at one place 4.88
+    35 to  40 r2        all 5.94 | between places 3.42 | at one place 4.85
+2. the same for the bat's direction
+   -10 to   0 MLB       all 11.47 | between places 9.81 | at one place 5.94
+   -10 to   0 MLB 2026  all 11.26 | between places 9.75 | at one place 5.63
+   -10 to   0 r2        all 10.86 | between places 9.10 | at one place 5.92
+     0 to  10 MLB       all 11.26 | between places 9.76 | at one place 5.61
+     0 to  10 MLB 2026  all 11.20 | between places 9.85 | at one place 5.34
+     0 to  10 r2        all 10.58 | between places 8.96 | at one place 5.62
+    10 to  14 MLB       all 10.85 | between places 9.60 | at one place 5.05
+    10 to  14 MLB 2026  all 10.95 | between places 9.56 | at one place 5.35
+    10 to  14 r2        all 9.97 | between places 8.31 | at one place 5.50
+    14 to  18 MLB       all 10.64 | between places 9.04 | at one place 5.60
+    14 to  18 MLB 2026  all 10.27 | between places 9.02 | at one place 4.91
+    14 to  18 r2        all 9.75 | between places 8.00 | at one place 5.59
+    18 to  22 MLB       all 10.40 | between places 8.74 | at one place 5.64
+    18 to  22 MLB 2026  all 10.07 | between places 8.79 | at one place 4.92
+    18 to  22 r2        all 9.91 | between places 8.15 | at one place 5.64
+    22 to  26 MLB       all 10.24 | between places 8.54 | at one place 5.66
+    22 to  26 MLB 2026  all 9.92 | between places 8.51 | at one place 5.10
+    22 to  26 r2        all 10.03 | between places 8.25 | at one place 5.70
+    26 to  30 MLB       all 9.79 | between places 8.24 | at one place 5.28
+    26 to  30 MLB 2026  all 10.07 | between places 8.28 | at one place 5.74
+    26 to  30 r2        all 10.07 | between places 8.23 | at one place 5.80
+    30 to  35 MLB       all 9.76 | between places 8.09 | at one place 5.45
+    30 to  35 MLB 2026  all 9.70 | between places 8.15 | at one place 5.25
+    30 to  35 r2        all 10.04 | between places 8.08 | at one place 5.95
+    35 to  40 MLB       all 9.52 | between places 7.81 | at one place 5.44
+    35 to  40 MLB 2026  all 9.70 | between places 8.09 | at one place 5.35
+    35 to  40 r2        all 9.95 | between places 7.89 | at one place 6.06
+3. the rule on each side's own bats: the climb's middle from the opposite line to the pull line (told by the rule; as it landed)
+   -10 to   0 MLB       told  -5.8  -4.8  -2.1   0.3   2.5   5.2   7.6  10.0  12.5 rise 18.3 | landed  -9.2  -4.9  -2.5   0.3   2.6   5.2   7.7  10.6  13.2 rise 22.4
+   -10 to   0 MLB 2026  told  -5.5  -4.4  -2.5   0.1   2.5   5.5   7.7  10.3  12.6 rise 18.1 | landed  -8.9  -5.8  -2.0  -0.2   2.4   4.6   7.9  10.7  13.5 rise 22.4
+   -10 to   0 r2        told  -3.8  -3.2  -1.2   0.1   2.0   4.0   6.3   8.4  10.4 rise 14.2 | landed  -4.5  -3.6  -1.3   0.2   2.0   4.1   6.3   8.7  10.8 rise 15.3
+     0 to  10 MLB       told  -3.1  -2.1   0.1   2.3   4.8   6.9   9.6  12.1  14.0 rise 17.1 | landed  -5.4  -2.8   0.0   2.4   4.8   6.8   9.6  12.1  14.6 rise 20.0
+     0 to  10 MLB 2026  told  -2.9  -1.9   0.5   2.4   4.4   6.8   9.4  12.0  14.2 rise 17.1 | landed  -6.4  -2.8  -0.1   2.4   4.8   6.6   9.1  11.9  14.8 rise 21.2
+     0 to  10 r2        told  -2.1  -1.0   0.5   2.2   4.0   6.0   8.3  10.3  12.1 rise 14.2 | landed  -2.0  -1.1   0.8   2.3   4.2   6.2   8.2  10.3  12.3 rise 14.3
+    10 to  14 MLB       told  -2.0   0.4   2.3   3.8   6.0   8.1   9.8  12.3  14.2 rise 16.2 | landed  -3.9  -1.1   1.8   3.8   6.3   8.2  10.4  12.6  15.4 rise 19.2
+    10 to  14 MLB 2026  told  -2.1   0.2   2.2   3.7   6.1   8.0  10.2  12.4  14.0 rise 16.1 | landed  -3.2  -1.3   1.8   3.7   6.4   8.0  10.4  12.8  15.0 rise 18.1
+    10 to  14 r2        told  -0.2   0.8   2.2   3.8   5.3   7.3   8.9  10.6  12.3 rise 12.5 | landed  -0.8   1.1   2.7   4.0   5.6   7.2   8.8  10.6  12.4 rise 13.1
+    14 to  18 MLB       told  -0.1   1.9   2.9   5.2   7.1   8.5  10.6  12.4  14.4 rise 14.4 | landed  -1.6   0.9   2.6   5.1   6.8   8.8  11.0  13.3  16.1 rise 17.6
+    14 to  18 MLB 2026  told   0.5   1.3   3.1   5.2   6.7   8.7  10.3  12.4  14.5 rise 13.9 | landed  -1.6   0.3   2.4   4.5   7.1   8.9  10.8  13.2  15.7 rise 17.3
+    14 to  18 r2        told   0.8   1.9   3.2   4.7   6.1   7.9   9.4  10.9  12.7 rise 12.0 | landed   0.3   1.8   3.6   4.9   6.2   7.7   9.2  11.0  12.7 rise 12.4
+    18 to  22 MLB       told   1.3   3.3   4.6   6.3   8.1   9.7  11.3  12.7  15.1 rise 13.8 | landed  -0.2   1.8   4.2   6.1   7.9   9.8  11.6  13.7  16.0 rise 16.1
+    18 to  22 MLB 2026  told   1.2   3.6   4.8   5.8   7.5   9.6  11.4  13.4  15.1 rise 13.9 | landed  -0.6   1.6   4.1   5.4   8.0  10.1  11.8  13.9  15.9 rise 16.6
+    18 to  22 r2        told   1.3   3.1   4.1   5.5   7.0   8.7  10.1  11.8  13.4 rise 12.1 | landed   1.4   2.6   4.3   5.6   7.2   8.5  10.2  11.7  13.6 rise 12.2
+    22 to  26 MLB       told   2.7   4.5   5.8   7.5   9.2  10.6  12.5  13.8  15.8 rise 13.2 | landed   0.9   3.5   5.2   7.5   9.2  11.0  12.6  14.6  16.6 rise 15.7
+    22 to  26 MLB 2026  told   3.1   4.4   5.5   6.9   8.8  10.5  12.1  13.7  16.3 rise 13.2 | landed   0.7   2.7   5.1   6.8   8.9  10.5  12.3  14.3  17.1 rise 16.5
+    22 to  26 r2        told   2.5   3.7   5.4   6.8   8.0   9.6  11.2  12.6  13.9 rise 11.4 | landed   1.9   4.0   5.1   6.7   8.3   9.5  10.9  12.6  14.3 rise 12.4
+    26 to  30 MLB       told   4.3   6.0   6.7   8.7  10.2  11.7  13.2  14.7  16.1 rise 11.8 | landed   2.7   4.7   6.4   8.3  10.4  11.8  13.6  15.1  17.4 rise 14.7
+    26 to  30 MLB 2026  told   3.8   5.9   7.1   8.6   9.8  11.5  13.6  15.0  16.3 rise 12.5 | landed   2.3   4.9   5.5   8.3   9.7  11.7  13.7  15.6  16.9 rise 14.6
+    26 to  30 r2        told   3.6   4.8   6.0   7.5   9.0  10.5  12.0  13.4  15.0 rise 11.3 | landed   3.3   4.6   6.0   7.7   9.0  10.6  11.7  13.4  15.4 rise 12.1
+    30 to  35 MLB       told   5.8   6.9   8.5   9.9  11.0  12.7  14.2  15.7  16.8 rise 11.0 | landed   4.1   5.8   8.2   9.7  11.1  12.7  14.3  16.4  17.9 rise 13.8
+    30 to  35 MLB 2026  told   5.6   7.4   8.7   9.4  11.1  12.8  14.3  15.5  17.3 rise 11.7 | landed   3.8   5.8   7.6   9.5  10.8  12.7  14.6  16.5  17.8 rise 14.0
+    30 to  35 r2        told   4.8   5.8   7.0   8.5  10.2  11.4  12.7  14.5  16.1 rise 11.3 | landed   4.2   5.9   7.2   8.4   9.9  11.4  12.7  14.5  16.6 rise 12.4
+    35 to  40 MLB       told   7.4   8.6   9.7  11.2  12.8  13.9  15.4  16.7  18.3 rise 10.8 | landed   5.7   7.5   9.2  11.1  12.3  14.2  15.2  17.6  18.7 rise 13.0
+    35 to  40 MLB 2026  told   6.8   8.1   9.6  10.9  12.5  13.8  15.4  17.1  18.0 rise 11.3 | landed   4.7   7.7   9.0  11.1  12.5  13.7  15.5  17.4  19.0 rise 14.3
+    35 to  40 r2        told   5.9   6.8   8.3   9.7  10.9  12.3  13.7  15.2  16.6 rise 10.7 | landed   5.7   6.9   8.0   9.9  10.8  12.3  13.6  15.3  17.1 rise 11.5
+4. how much of what one hitter's swing differs from his own usual is seen by the ball: the ball's direction on square balls by the bat's two parts (his usual, nearly free of error; this swing less his usual). Equal slopes: no error
+   (2024, 2025) direction: his usual 1.62 (0.02), this swing 1.41 (0.01) 16591
+   (2026,) direction: his usual 1.62 (0.03), this swing 1.43 (0.01) 7461

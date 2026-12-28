@@ -1,0 +1,40 @@
+
+Place in front (inches), middle: rows the pitch's own speed, columns mph slower than his fastball (2024-25, contact)
+pitch mph  |   -9--1.5  -1.5-1.5     1.5-4     4-6.5     6.5-9    9-11.5   11.5-14     14-17     17-40
+(60, 76]   |     .         .         .         .         .         .      40.2      41.0      40.7    
+(76, 79]   |     .         .         .         .         .      37.8      38.3      38.8      39.3    
+(79, 82]   |     .         .         .         .      35.3      36.4      37.0      37.4         .    
+(82, 85]   |     .      22.6         .      33.5      34.9      35.4      35.5      36.8         .    
+(85, 88]   |     .      26.4      30.2      32.6      34.1      34.4      34.9         .         .    
+(88, 91]   |  23.8      27.1      29.5      31.9      33.2      34.3         .         .         .    
+(91, 94]   |  23.9      26.0      28.3      31.2      33.3         .         .         .         .    
+(94, 97]   |  23.0      25.0      27.4         .         .         .         .         .         .    
+(97, 110]  |  22.4      23.9      25.7         .         .         .         .         .         .    
+
+... 2026, never looked at before
+pitch mph  |   -9--1.5  -1.5-1.5     1.5-4     4-6.5     6.5-9    9-11.5   11.5-14     14-17     17-40
+(60, 76]   |     .         .         .         .         .         .         .      42.0      42.1    
+(76, 79]   |     .         .         .         .         .         .      38.8      40.0      40.2    
+(79, 82]   |     .         .         .         .      36.4      36.7      37.8      38.0         .    
+(82, 85]   |     .         .         .      35.2      35.0      35.8      36.4      37.7         .    
+(85, 88]   |     .      27.9      30.0      33.3      34.5      34.4      35.5         .         .    
+(88, 91]   |     .      27.6      29.8      32.4      33.8      34.1         .         .         .    
+(91, 94]   |  24.2      26.6      29.0      31.5      33.5         .         .         .         .    
+(94, 97]   |  23.4      25.4      28.0         .         .         .         .         .         .    
+(97, 110]  |  22.7      24.5         .         .         .         .         .         .         .    
+
+share of the place's spread taken (contact, 2024-25): by his own speed in steps 0.243; by slower-than-his-fastball in steps 0.260; both 0.267; kind alone 0.234; kind and both 0.270
+
+Place in front by count, middle (and 10th, 90th): fastballs within 1.5 mph of his own; pitches 6.5 to 11.5 slower; 11.5 up
+ahead         27.0 ( 17.5  36.3) n  49784 |  35.9 ( 24.3  46.1) n  17396 |  38.3 ( 26.7  48.6) n   6566
+even          25.6 ( 16.1  35.0) n  59642 |  34.8 ( 23.3  45.2) n  27278 |  37.4 ( 25.2  47.9) n  13344
+behind        24.2 ( 14.8  33.4) n  23995 |  34.3 ( 23.1  44.4) n  15166 |  37.1 ( 25.4  47.6) n   7001
+two strikes   24.5 ( 15.0  33.8) n  67651 |  34.3 ( 22.9  44.7) n  45833 |  37.2 ( 25.6  48.0) n  21712
+
+Place in front by the pitch before it in the at bat (among swings with a reading on both... the one before need only be a swing): after a fastball (within 1.5); after one 6.5 up slower
+fastball now             after a fastball  25.2 (n  40737) | after a slow one  24.1 (n  28956)
+6.5 to 11.5 slower now   after a fastball  34.5 (n  21686) | after a slow one  34.7 (n  22402)
+11.5 up slower now       after a fastball  37.2 (n   9783) | after a slow one  37.6 (n   9815)
+
+Misses, place in front, middle by slower-than-fastball steps:  17.3  20.0  26.7  38.7  43.7  46.7  48.2  49.8  52.4
+Contact:                                                   22.9  25.4  28.7  32.2  34.2  35.3  36.7  38.3  40.2

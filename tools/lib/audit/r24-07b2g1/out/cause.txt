@@ -1,0 +1,7 @@
+our when error at contact, ms, fair balls by kind: mean, spread; inches of front it makes; MLB hitters' own spread in front and ours
+  four-seam   93.4 mph | tm  +4.5, 17.4 | inches a ms -0.34 | front, swings: ours 6.0 MLB 5.9 | front middle ours 26.4 MLB 27.3
+  sinker      92.9 mph | tm  +5.3, 17.3 | inches a ms -0.34 | front, swings: ours 6.0 MLB 6.0 | front middle ours 26.5 MLB 26.3
+  cutter      88.4 mph | tm  -4.0, 15.0 | inches a ms -0.37 | front, swings: ours 5.6 MLB 6.2 | front middle ours 29.5 MLB 30.0
+  slider      84.4 mph | tm  -6.3, 13.2 | inches a ms -0.38 | front, swings: ours 5.2 MLB 6.8 | front middle ours 30.9 MLB 33.6
+  curve       78.8 mph | tm  -7.5, 11.5 | inches a ms -0.40 | front, swings: ours 5.0 MLB 7.4 | front middle ours 32.3 MLB 34.2
+  change      85.0 mph | tm  -4.9, 13.4 | inches a ms -0.38 | front, swings: ours 5.2 MLB 7.0 | front middle ours 30.2 MLB 33.5

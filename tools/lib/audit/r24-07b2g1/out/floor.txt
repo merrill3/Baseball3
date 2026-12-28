@@ -1,0 +1,17 @@
+MLB's bats as read               fair of touched in front 67.1 (MLB 51.8) | low balls wrong R 2.5 L 3.0 | air by direction 6.42 | hard flies past 30 opposite 6.1
+   steps less MLB R   -3   +0   -3   -6   +1   +1   -4   -2   -5   +7   -1   +2   +3  +10   +2   -0
+                  L   +2   -1   +1   -0   -4   +1   -5   +5   +0   -5  -11   -3   +8   +2  +11   -1
+
+spread of direction, fair, by kind: all, hitters, swings | front swings | rest given front
+  R four-seam 11.3 | 10.8 swings, front 5.8, slope 1.61, rest 5.3 | slope by thirds of front 1.56 1.67 1.34
+  R sinker    11.4 | 10.9 swings, front 5.8, slope 1.63, rest 5.4 | slope by thirds of front 1.49 1.78 1.47
+  R cutter    11.4 | 10.8 swings, front 6.3, slope 1.53, rest 5.0 | slope by thirds of front 1.57 1.48 1.40
+  R slider    11.6 | 11.2 swings, front 6.7, slope 1.48, rest 5.2 | slope by thirds of front 1.50 1.54 1.37
+  R curve     12.2 | 11.6 swings, front 7.2, slope 1.42, rest 5.5 | slope by thirds of front 1.50 1.33 1.41
+  R change    12.0 | 11.9 swings, front 7.1, slope 1.48, rest 5.5 | slope by thirds of front 1.51 1.55 1.38
+  L four-seam 11.1 | 10.6 swings, front 5.8, slope 1.59, rest 5.2 | slope by thirds of front 1.53 1.69 1.27
+  L sinker    11.3 | 10.7 swings, front 6.1, slope 1.54, rest 5.1 | slope by thirds of front 1.44 1.69 1.33
+  L cutter    11.3 | 11.1 swings, front 6.2, slope 1.61, rest 5.0 | slope by thirds of front 1.66 1.83 1.48
+  L slider    11.6 | 11.1 swings, front 6.7, slope 1.48, rest 5.2 | slope by thirds of front 1.51 1.55 1.41
+  L curve     12.5 | 11.9 swings, front 7.4, slope 1.46, rest 5.0 | slope by thirds of front 1.49 1.52 1.52
+  L change    11.4 | 10.9 swings, front 6.9, slope 1.43, rest 4.8 | slope by thirds of front 1.38 1.43 1.41
