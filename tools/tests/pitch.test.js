@@ -79,6 +79,25 @@ module.exports = function (t) {
     assert.ok(big.whiff > small.whiff + 0.03, 'whiffs ' + small.whiff + ' -> ' + big.whiff);
   });
 
+  t.test('MLB\'s speeds (state.md 552: MOVE.share, lean, gap, PITCH.speedSdOf): each lever does its own job, and off nothing changes', () => {
+    const usual = (f, o, type) => { const env = setup(o || {}); f(env.B3.tune); return trial(env, { type: type, x: 0, z: 2.5 }, null, 6000).map((x) => x.p.speed); };
+    const off = (T) => { T.MOVE.share = null; T.MOVE.lean = 0; T.MOVE.gap = null; T.PITCH.speedSdOf = null; };
+    const own = (z) => ({ pit: { resid: { FC: { v: 0, h: 0, s: 0, spd: z, e: 0, u: 0 } } } });
+    const T = loadCore().tune, sd0 = T.MOVE.speedSd;
+    // His step: the kind's share of his fastball, and his own draw stretched to the slow side.
+    const on = (T) => { off(T); T.MOVE.share = { FC: 0.96 }; T.MOVE.speedSd = Object.assign({}, sd0, { FC: 2 }); T.MOVE.lean = 0.2; };
+    const ff = T.PIT.velo, slow = avg(usual(on, own(-2), 'FC')) - 0.96 * ff, mid = avg(usual(on, own(0), 'FC')) - 0.96 * ff, fast = avg(usual(on, own(2), 'FC')) - 0.96 * ff;
+    assert.ok(slow < -4.3 && fast < 3.7 && fast > 3 && mid > 0.1 && mid < 0.3, 'leaning slow: ' + [slow, mid, fast]);
+    T.MOVE.lean = 0.2;
+    let m = 0, v = 0, w = 0; for (let z = -8; z <= 8; z += 0.01) { const d = Math.exp(-z * z / 2), x = T.stepZ(z); w += d; m += d * x; v += d * x * x; }
+    near(m / w, 0, 1e-6, 'the lean leaves the mean'); near(Math.sqrt(v / w), 1, 1e-6, 'and the spread');
+    // A change-up's drawn gap, thrown on the new line; the kinds' own scatter.
+    T.MOVE.lean = 0; T.MOVE.gap = { from: [8, 2], to: [7.5, 1] }; near(T.gapOf(10), 8.5, 1e-9, 'one sd more gap'); near(T.gapOf(8), 7.5, 1e-9, 'the middle');
+    const wide = (T) => { off(T); T.PITCH.speedSdOf = { SL: 1.4 }; };
+    near(sd(usual(wide, null, 'SL')), 1.4, 0.06, 'the slider\'s own scatter'); near(sd(usual(wide, null, 'FF')), T.PITCH.speedSd, 0.04, 'the rest as before');
+    off(T); assert.strictEqual(T.gapOf(9.3), 9.3); assert.strictEqual(T.stepZ(1.7), 1.7); assert.strictEqual(T.shareOf('FC'), loadCore().data.PITCH.FC.v); assert.strictEqual(T.speedSdOf('CU'), T.PITCH.speedSd);
+  });
+
   t.test('Command scatters pitches around the target; his fade (Session 17) widens it, costs speed and flattens his pitches', () => {
     // state.md 532: he misses along a slanted axis, by type (4b10b, B3.pitch.missSize), no longer commandSd feet both ways.
     const missing = (pit) => {

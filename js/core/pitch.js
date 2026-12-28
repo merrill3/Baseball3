@@ -116,7 +116,6 @@
 
   function throwPitch(g, a) {
     const r = g.rng, P = T().PITCH, w = who(g);
-    const type = B3.data.PITCH[a.type];
     // His fade wears down all three (the owner's choice, Session 16): speed, Command's scatter and the pitch's movement (its grade until R2.1c).
     const d = fade(w.p, w.live);
     // A draw nothing reads since 4b10's port (B3.tune.PITCH.wild says why it is still made).
@@ -131,8 +130,8 @@
     const gap = w.p.pit.gaps ? w.p.pit.gaps[a.type] : undefined;
     // R2.1c: the type's own speed for him (MOVE.speedSd, a fixed offset from his id: the league's slider and curve speeds spread).
     const own = w.p.pit.resid ? w.p.pit.resid[a.type] : undefined;
-    const spd = own && T().MOVE.speedSd[a.type] ? T().MOVE.speedSd[a.type] * own.spd : 0;
-    const speed = Math.round(((gap === undefined ? fastball(w, d) * type.v : fastball(w, d) - gap) + spd + r.normal(0, P.speedSd)) * 10) / 10;
+    const spd = T().ownSpeed(a.type, own);
+    const speed = Math.round(((gap === undefined ? fastball(w, d) * T().shareOf(a.type) : fastball(w, d) - gap) + spd + r.normal(0, T().speedSdOf(a.type))) * 10) / 10;
     // The movement (R2.1c): q0 inches against the type's norm from the ratings (Mastery's and Spin's, less the fade's).
     // R2.1d: the hooks read the break as thrown against the type's norm (B3.tune.moveHook): Spin, Mastery, his own draws and the air.
     const q0 = (w.p.pit.q[a.type] || 0) - P.fade.mastery * T().moveType(a.type).step * d;
@@ -333,7 +332,7 @@
     const type = B3.data.PITCH[pitch.type], ff = B3.data.PITCH.FF;
     // A change-up's speed gap (Session 34, step 2.1e item 8): the slower it comes in under his fastball, the farther it drops below
     // where he expected one, TYPE.gapDrop inches a mph of gap beyond the type's usual (its share of an average fastball).
-    const gd = kind.gapDrop ? kind.gapDrop * (fastball(w, pitch.fade) - pitch.speed - (1 - type.v) * T().PIT.velo) : 0;
+    const gd = kind.gapDrop ? kind.gapDrop * (fastball(w, pitch.fade) - pitch.speed - (1 - T().shareOf(pitch.type)) * T().PIT.velo) : 0;
     const surprise = unread(w, pitch) * (ff.vz - type.vz + gd); // above 0: the ball ends lower than he thought, so the bat is over it
     // The approach angle (R2.1d, SWING.vaa): a fastball flatter than its norm's ends above his bat (additive, X3).
     const V = S.vaa, va = V && V.types[pitch.type] && pitch.dvaa ? -V.in * pitch.dvaa : 0;
@@ -647,7 +646,7 @@
 
   // Feet a type falls on its way at an average pitcher's speed (4b10c): gravity over its flight, less its own lift.
   function fallOf(type) {
-    const D = B3.data.PITCH[type], t = flightMs(T().PIT.velo * D.v, T().PIT.ext) / 1000;
+    const D = B3.data.PITCH[type], t = flightMs(T().PIT.velo * T().shareOf(type), T().PIT.ext) / 1000;
     return 0.5 * T().PITCH.approach.g * t * t - D.vz / 12;
   }
 
