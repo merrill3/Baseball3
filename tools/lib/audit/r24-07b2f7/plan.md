@@ -34,3 +34,5 @@
 - **Words:** `BALL.after` 3B [.091, 1.33], SS [-.004, 1.2], 2B [.015, 1.2], first base and pitcher as today; `BALL.way.back` .068 s (third .062), no-outs near his limit 2.64 times, full at 4 ft; `BALL.quick` at1 .066, fall 4.69, past .42, edge .131 .232 .023; first base's and the pitcher's own as in `Q0`; the door shut. Scatter: deep; across, third 10; 5, short 4; 5.5, second 3.5; 6, first 6.5; 3.5.
 - *Seen on the odd rows, so known to miss there by feet aside:* third +2.0 near him, -2.3 at 10 to 15 ft, +5.5 past 20.
 **Told, gates:** the plays run again, even games: third +.3, short -.3, second 0, met (7 in 10); 2026: third +.9, short -.8, second +.2, met (5 in 10). Cells put right: 11 and 9 past 8, **missed** (8 in 10); as written 14 and 13, missed (9 in 10). Through of 1,000 on MLB's balls 195 to 198, infield hits 71 to 76, outs 71.
+
+**The end:** `N1` misses the 66 cells (17.4; 12.0, gate 4). No sheet, no second point. Report: `state.md` 624c.

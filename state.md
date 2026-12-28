@@ -30502,3 +30502,92 @@ Parts 3 to 7. No gate has been read. `node tools/test.js` and the boot check wer
 - **Ruled, the session's pick, with one condition:** it mends that ruler on our own plays only, MLB's unread, the mark unchanged, at most two tries, each reported. **A mend is a named thing the ruler lacked** (the session's guess: errors borrowed from `P0`'s like plays don't fit longer legs; Savant's distance and side). **A number added because it makes the zero read zero is not a mend.**
 - **If both tries fail:** the plays run again are judged with directions put right only; the as-written reading is judged by the 66 cells (which pass their controls both ways); and the report says in plain words that one of the four readings couldn't be made. I rule then on whether that is enough for a sheet.
 - **Then parts 3 to 7 as briefed.** Commit and push the worlds' recipes as it goes: the bench lives only in that container.
+
+### 624c. The rest of step 7b2f7 (parts 2 to 7). **One point, `N1`, and it misses: no sheet.** It is level with MLB on the plays run again (worst -1.09 against a gate of 1.1). 🚩 **On the 66 cells it has 17.4 past 8 in 2024-25 and 12.0 in 2026 (gate 4), no better than `Q0`.** 🚩 **First base was not the old tries' trouble: it was worth about one cell.** 🚩 **How MLB's directions are read moves balls through by 14 to 17 of 1,000: as written, today's legs let MLB's own 194 through** (Dec 28, 2026)
+
+Measured unless marked *guess*. Judged on 2024-25's even games and on 2026; no fitted row is in any 2024-25 gate.
+
+**The gates**
+
+| `N1` | Gate | 2024-25 | 2026 | |
+|---|---|---|---|---|
+| Plays run again, put right: third, short, second (error .3) | 1.1 | -.1 -.8 +.4 | +.6 **-1.09** +.4 | met, short barely |
+| Plays run again, as written | 1.1 | | | **no ruler: couldn't be made** |
+| Cells past 8 of 66, put right | 4 | **17.4** (15 to 20) | **12.0** (10 to 13) | **missed by 13 and 8** |
+| Cells, as written | 4 | **14.8** (12 to 19) | **8.5** (7 to 10) | **missed by 11 and 4** |
+
+*By single year:* short -1.2 (.4) in 2024, past the gate by itself; third -.6, second +.5. 2025: +.4 -.3 +.4. Cells 16.2 and 19.0.
+
+**1. The as-written ruler couldn't be made.** *One try, then I stopped.* What it lacked: errors borrowed from the very legs asked, not from `P0`'s. Zero then met (today's +.2 +.5 +.3; 2026 +.3 +.4 +.5), **but a known difference read .27 to .56 of itself** (floor .6). Fails.
+- *Told late:* I wrote what I expected before the try, but the push failed on a merge, so it went up with the result.
+- *The second try wasn't run:* Savant's distance and side would mend it on our plays, where the tracked and the written line are one. On MLB's they lie 5.9 degrees apart (sd), and this reading supposes the tracked one is wrong. It would pass by something MLB's rows contradict.
+- The cells' controls with balls as written: zero 0 and 1.5; known 15.2 for 21.2, 15.5 for 18.0. Met.
+
+**2. The old tries on the measured starts**
+
+| | Plays run again, put right: even games; 2026 | Cells put right | Cells as written | Through of 1,000, 2024 2025 2026: put right | As written |
+|---|---|---|---|---|---|
+| MLB | | | | 192 195 194 | |
+| `v0` | -1.1 -1.5 -1.5; -.3 -1.9 -1.6 | 30.1; 28.8 | 27.5; 27.4 | 175 180 178 | **190 197 192** |
+| `P0` | +.8 +.0 +.1; +1.4 -.4 +.2 | 14.4; 12.1 | 12.4; 11.0 | 196 201 199 | 214 220 214 |
+| `Q0` | +.5 +.1 +.4; +1.11 -.3 +.4 | 14.9; 10.9 | 11.9; 8.4 | 197 203 200 | 214 221 215 |
+| **`N1`** | -.1 -.8 +.4; +.6 -1.09 +.4 | 17.4; 12.0 | 14.8; 8.5 | 194 200 198 | 211 218 211 |
+
+- **What first base and the scatter were worth in the old misses:** on the same whole list, `v0` 31.9 became 31.2, `P0` 15.6 15.2, `Q0` 16.8 15.2 (2026: 29.4 28.8, 13.8 12.1, 11.5 10.9). Third's miss in 2026 fell by .2. So the misses are the legs'. *`P0` and `Q0` were sized on the even games: their even rows aren't clean.*
+- 🚩 **Directions.** 615 put this at 6 to 7, by weighting our balls. MLB's very balls tossed both ways: **14 to 17.** Put right, today's legs are about 16 too long; as written, about right in level (their cells still miss by 23). **How long the legs should be hangs on this more than on anything measured here.** *Put right has the better case (540a), but it leaves balls through as written and moves only those had, so the two halves aren't treated alike.*
+
+**3. The point.** Fitted on odd games, put right only (no as-written ruler to fit on). Six forms; the rule was the best half against half, fewer numbers if within 3. Third by itself won clearly (misfit 4,587 against 4,609 to 4,614).
+- **Words** (`arms/N1.json`; `arms/g8N1.json` with the scatter): `BALL.after` 3B [.091, 1.33] (today [-.1, 1.7]), SS [-.004, 1.2], 2B [.015, 1.2]; backhand .068 s, third .062; no-outs near his limit 2.64 times; `BALL.quick` at1 .066, fall 4.69, past .42, edge .131 .232 .023; first base and pitcher as `Q0`. Scatter: 621's pairs.
+- **What the data say of third:** he starts .19 s later than ours and then pays less for each foot aside. Halves, not proof: 2026 wasn't fitted apart.
+
+**4. The shapes beside the gates (put right; even games, then 2026)**
+- **By feet aside, 0 5 10 15 20 up.** Third +2.0 -2.1 -3.3 -1.1 +2.9 (+2.6 -1.8 -2.3 -.4 +4.2): better than `Q0`'s +2.6 -2.6 -3.7 +1.3 +5.3, **still a level made of misses that cancel.** Short +1.1 +.3 -1.5 -3.1 -1.9 (+.8 +.1 -2.4 -3.1 -2.0): **new, and mine.** Second +.8 +1.5 -1.2 -.4 +.8 (+1.4 +1.4 -.7 -1.9 +.9).
+- **Backhand; the other side:** short -.3; -2.0 (-1.0; -2.1), second +1.4; -1.0 (+1.0; -.7).
+- **By speed 85 95 102 up:** third +.8 -.2 -1.4 (+1.3 +.2 -.3), short -.7 -.8 -.8 (-1.2 -.2 -1.9), second -.6 +1.1 +.8 (-.3 +.5 +1.1).
+- **By hand, right; left:** third +.4; -2.0 (+1.0; -.7), short -.1; -2.0 (-.5; -2.2), second -.7; +1.2 (-.3; +.8).
+- **Outs of 100** 72.6; 72.7 (MLB 71.9; 72.1). **Infield hits** 77; 76 of 1,000 (MLB 71; 68): too many, as with `Q0`.
+- **The cells left (ours less MLB's outs, 90 up and 98 up):** second toward first at 15 to 20 ft +4 to +19; third to the line at 10 to 15 ft +7 to +14 and to the hole +4 to +11; short to the hole at 20 to 25 ft +3 to +12, toward the middle +5 to +10.
+
+**5. Seasons, a check only** (`g8`, seeds 607 to 610; launch under 9.5; Montreal out)
+
+| | Through | Outs of 100 | Infield hits | Outs by 1B 2B 3B SS | Runs; homers a team a game |
+|---|---|---|---|---|---|
+| Today's | 198.5 | 71.5 | 68.7 | 112 189 151 202 | 4.37; 1.27 |
+| `N1` and the scatter | **210.2** (+11.7, error 1.3) | 69.8 | 76.0 | 113 178 150 196 | 4.59; 1.30 |
+| MLB 2024 2025 2026 | 192 195 194 | 71.9 71.8 72.1 | 71 70 68 | 2026: 118 203 147 192 | |
+
+- **16 over MLB,** where the brief expected about 9. Against 605's `Q0` with the old scatter (224, other seeds) it is 14 fewer.
+
+**6. What cancels, or may**
+1. **Third, near him and far (+) against 10 to 15 ft (-).** Still there.
+2. **Later step against backhand at short and second.** With the backhand up to .068 s the fit took the later step to nothing: backhand cells better, the other side worse. One number for both men and one common step is too stiff.
+3. 🚩 **The two rulers disagree at second toward first:** the cells say ours has +10 to +19 too many outs at 15 to 20 ft, the plays run again are level there (-.4; -1.9 by feet, -1.0; -.7 by side). *Guess: who is charged when first base could have had it. Until that is known I wouldn't fit second to either.*
+4. **Odd games against even:** short -.1 on the fitted half, -.8 and -1.1 off it.
+5. **2025 against 2024:** 5 to 6 of 1,000 more through for any legs of ours; MLB's own 3.
+
+**7. Told and got**
+- Old tries hardly move on the plays run again; `v0` 177, `P0` 197, `Q0` 198 through: **right** (within 2).
+- About 2 fewer cells: **wrong**, about 1. As written 5 to 7 more through: **wrong**, 14 to 17.
+- `N1` on the plays run again, met: **right**, all six within .5. Cells missed: **right**; 11 and 9: **wrong** (17.4, 12.0). As written 14 and 13: 14.8 and 8.5.
+- Infield hits 71 to 76: **wrong by a little** (76 to 77). Outs 71: 72.6. Third's backhand .08 to .11: **wrong** (.062); his foot aside 1.2 to 1.5: **right** (1.33).
+
+**8. Decisions (Claude's defaults)**
+- Not running a second mend (above). Fitting put right only.
+- Third's later step -.013 s and second's +.010 set right once on the odd rows, before the point was named.
+- The pitcher's scatter left at 7.5; the bell for all pairs.
+
+**9. What isn't verified**
+- `N1` with no more than one fit behind it; its numbers' errors weren't measured.
+- Why the rulers part at second. Which reading of directions is true.
+- `node tools/test.js` and the boot check weren't run: `git diff` shows nothing in `js/` or `tools/tests/`.
+
+**10. What I'd do next (not decided)**
+1. **Settle the directions first.** Nothing sized on the legs holds until then: 14 to 17 of 1,000 is as large as the fault being mended.
+2. Find why the two rulers disagree at second toward first (whose ball it is).
+3. Only then another point, with backhand and later step by man at short and second. The reach stays closed; today's legs and scatter stay as they are.
+
+**11. To rebuild (adds to the hand-off's list; about half an hour here)**
+1. `fetch.sh bip oaa pos` (about 5 min) **and the three `sprint-YEAR.csv`** (the `g` lines of `r24-07b2f2b/fetch.sh`); `pip install scikit-learn scipy`; `ctx.py`; `prep.sh`; `parks606.js`.
+2. The scratch engine, then links `/root/w/c69` and `c70` to `c71`; `mkdir /root/w/t /root/w/s6`; for `N1`'s backhand by man the one line at `{ back: W.back }` in `after()` (it reads `W.back.by[fd.pos]` over `W.back`).
+3. In `r24-07b2f7/`: `bench.sh` (makes `c71/tools/lib/audit/f7`), `place.py` of the old folder, then from `f7` by `run.py`: `starts7.py`; `toss.sh 8 P0:q:st-M:M v0:q:st-M:M`; `same.py MAKE` (**only after a toss of `v0` exists**), `man.py MAKE`, `unblur.py`, `worlds7.py`, `odd7.py`.
+4. Controls `ctl7.py`, `mend7.py`, `cells7.py CTL [WRITTEN]`; reads `runs7.py`, `cells7.py`, `lev7.py`; fit `fit7.py ODD`, `FIT`, `arm7.py`; seasons `seas7.sh`, `seas7.py`. Tables in `out/`. The hitters' pages aren't needed.

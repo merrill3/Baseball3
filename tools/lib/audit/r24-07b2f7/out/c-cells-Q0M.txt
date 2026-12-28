@@ -1,0 +1,18 @@
+rows of the list 2024-25: 129360, joined to an odd game 34296, to an even one 34606
+Q0-M    2024-2025  no fitted row          cells past 8 of 66: 14.9 (12 to 17)
+    3B 90 up   +1   +3  +13  +10   +1   -2   -3   +5   +9   +5  -16
+    3B 98 up   -0   -2   +9  +17   -3  -11   -6  +11   +8   -2   -4
+    SS 90 up  +12  +12   +7   +1   -2   -1   -1   +0   +3   +6   +6
+    SS 98 up   +4  +12   +7   -1   -2   -3   -2   -1   +6   +3   +4
+    2B 90 up   +7   +4   -2   -4   -3   -3   -2   -1   +4   +8   +3
+    2B 98 up   +4   +3   -3   -8   -3   -4   -4   +1  +11  +13   -0
+Q0-M    2024       no fitted row          cells past 8 of 66: 14.2 (12 to 16)
+Q0-M    2025       no fitted row          cells past 8 of 66: 18.0 (16 to 20)
+Q0-M    2026       whole list             cells past 8 of 66: 10.9 (10 to 13)
+    3B 90 up    .   +3  +14  +11   -2   -5   -0   +6   +7   +3   -8
+    3B 98 up    .   +2   +8  +14   -6   -8   -5  +12   +5   -1   -3
+    SS 90 up   +9   +8   +2   -1   -2   -1   -2   -1   +4   +0   +1
+    SS 98 up   +8  +12  +10   -2   +0   -2   -0   +1   +4   +1   +1
+    2B 90 up   +3   +0   -2   -5   -4   -3   -2   -2   +4   +8   +0
+    2B 98 up   +5   +2   +1   -8   -4   -4   -3   -2   +8  +16   +3
+Q0-M    2024-2025  whole list             cells past 8 of 66: 15.2 (14 to 18)
