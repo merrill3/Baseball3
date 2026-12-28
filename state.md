@@ -25241,7 +25241,7 @@ In `tools/lib/audit/r24-07b2f5/plan.md`. Right: the mark, before the wall, left 
 4. Staying back was also tried in place of the pick-up: my own addition.
 
 ### Not sure of
-- Savant's chance: how it is made isn't known here. If it leans on distance more than on time, its two thirds is soft.
+- Savant's chance: its own page (`baseballsavant.mlb.com/leaderboard/baserunning-run-value`, read through a search summary, not opened) says it is made of the runner's speed, the arm, where the runner is, and how far the outfielder is from the ball and the bases. **So it reads places, and time only through them:** a delay after he reaches the ball could be missed, and its two thirds is soft for that reason. The weights aren't public.
 - First home is judged with the home throw's +.42, which was fitted on other plays.
 - The hook's size assumes balls are spread evenly up to the line where they pass the bag.
 - The parks' real side walls: I have no measure of them; 3 ft is a guess.
