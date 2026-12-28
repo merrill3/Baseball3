@@ -1176,6 +1176,9 @@
     // outfielder's throw to the plate only. plate: more a runner asks before he tags for home. clean: how cleanly it was caught, one draw's sd on
     // the throw's start, which the runner sees. luck: everything after, one draw's sd on the ball's arrival, which he doesn't. The four were
     // sized together on MLB's flies, and home, plate and luck trade against each other: never change one alone.
+    // Step 7b2r5k (state.md 603, 607), one word more, left out: off. behind: { by: 3, from: 4, more: 0.18 }: a runner on third asks `more` seconds
+    // more before he tags for home when his side is `by` runs or more behind in inning `from` or later. No draw, and nowhere else. It goes with
+    // plate: 0.23 (plate alone was sized on every score, these too): never move one without the other.
     // With the clock on, a tag-up reads neither pickTurn, catchTurn nor accel, nor the size of CPU.tagup.need (only that his base has one).
     clock: null,
     frontSp: 5,        // degrees: a grounder hit left of this is in front of a runner on second (he holds till it's through)
