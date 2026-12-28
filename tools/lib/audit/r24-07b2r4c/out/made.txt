@@ -1,0 +1,9 @@
+price of a try after the catch (one gone, two gone): third 0.67 0.89, home 0.74 0.33
+TRUE third +0.50, home +0.45, draw 0 > home +0.53 third +0.50 (home less third +0.03) turn 0.38 hits +0.32 | luck 0.52 0.74 | errs third 0.30 home 0.17 | asks fly home +0.15 -0.09, fly third +0.15 +0.43, hits -0.03 +0.43 | ll -5906.4
+TRUE third +0.50, home +0.45, draw 1 > home +0.45 third +0.44 (home less third +0.01) turn 0.40 hits +0.38 | luck 0.49 0.67 | errs third 0.32 home 0.26 | asks fly home +0.12 -0.09, fly third +0.15 +0.41, hits -0.04 +0.44 | ll -5820.8
+TRUE third +0.50, home +0.45, draw 2 > home +0.54 third +0.61 (home less third -0.07) turn 0.35 hits +0.24 | luck 0.47 0.62 | errs third 0.38 home 0.32 | asks fly home +0.23 -0.09, fly third +0.27 +0.50, hits -0.02 +0.46 | ll -5865.0
+TRUE third +0.50, home +0.45, draw 3 > home +0.45 third +0.48 (home less third -0.03) turn 0.41 hits +0.34 | luck 0.52 0.62 | errs third 0.33 home 0.22 | asks fly home +0.11 -0.13, fly third +0.15 +0.40, hits +0.02 +0.42 | ll -5915.6
+TRUE third +0.07, home +0.45, draw 0 > home +0.54 third +0.09 (home less third +0.45) turn 0.34 hits +0.25 | luck 0.51 0.68 | errs third 0.33 home 0.21 | asks fly home +0.15 -0.06, fly third +0.18 +0.43, hits -0.00 +0.38 | ll -5957.3
+TRUE third +0.07, home +0.45, draw 1 > home +0.46 third +0.08 (home less third +0.37) turn 0.40 hits +0.29 | luck 0.47 0.62 | errs third 0.36 home 0.19 | asks fly home +0.15 -0.07, fly third +0.19 +0.47, hits -0.06 +0.43 | ll -5849.9
+TRUE third +0.07, home +0.45, draw 2 > home +0.47 third +0.12 (home less third +0.35) turn 0.37 hits +0.31 | luck 0.47 0.64 | errs third 0.35 home 0.20 | asks fly home +0.18 -0.11, fly third +0.21 +0.46, hits -0.06 +0.45 | ll -5882.0
+TRUE third +0.07, home +0.45, draw 3 > home +0.45 third +0.15 (home less third +0.30) turn 0.35 hits +0.35 | luck 0.47 0.63 | errs third 0.36 home 0.22 | asks fly home +0.12 -0.11, fly third +0.21 +0.49, hits +0.00 +0.52 | ll -5810.9
