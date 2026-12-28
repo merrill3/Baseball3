@@ -1,0 +1,29 @@
+# 7b2g1k job 2: (1) MLB alone: at the same tracked place along the bat a corner ball keeps less exit speed than another; what does the rest go with? (2) misses, fouls and fair balls of 100 swings in the corner, ours beside MLB's, whole and by place in front.   python3 -W ignore why.py
+from jamlib import *
+def reg(y,X): M=np.column_stack([np.ones(len(y))]+X); b=np.linalg.lstsq(M,y,rcond=None)[0]; return b,y-M@b
+sp=lambda x,k:[np.clip(x-a,0,None) for a in k]
+for Y in ((2024,2025),(2026,)):
+    d=get(Y); K3=['game_pk','at_bat_number','pitch_number']; r_=pd.read_pickle('/root/w/rel.pkl')[K3+['vaa']]; r_[K3]=r_[K3].astype(d.game_pk.dtype); d['vaa']=d[K3].merge(r_,on=K3,how='left').vaa.fillna(-5.5).values
+    f=d[(d.c==2)&d.sq.notna()&d.al.notna()&d.swing_path_tilt.notna()&d.aa.notna()&d.la.notna()].copy(); mi,ec=missin(f.v.values,f.bat_speed.values,f.aa.values,f.la.values,f.vaa.values,f.pitch_type.values); f['mi']=mi; f['tl']=f.al/np.cos(np.radians(f.swing_path_tilt)); f=f[f.mi.abs()<2.4].reset_index(drop=True); print('##',Y,len(f),'MLB fair balls; tilt in the corner %s, not in it %s'%(T(f[f.corner].swing_path_tilt.quantile([.1,.5,.9])),T(f[~f.corner].swing_path_tilt.quantile([.1,.5,.9]))))
+    y=100*f.sq.values; own=np.clip(f.sq.values,0,1.1); C=f.corner.values; S=(f.k==1).values
+    KA=[20,24,28,32,36,40,44,48]; KT=[24,30,36,40,44,48,52,58]; miss=[f.mi.values]+sp(f.mi.values,[-1.5,-.7,0,.7,1.5]); al=[f.al.values]+sp(f.al.values,KA); tl=[f.tl.values]+sp(f.tl.values,KT); hv=f.groupby('batter').bat_speed.transform('mean'); 
+    print(' what a corner ball keeps less (points of the most a swing can give), over and above:')
+    for n,X in (('inches off center only',miss),('+ place along the bat (516)',miss+al),('+ place / cos(tilt), the bat\'s own line in three dimensions',miss+tl),('+ both places',miss+al+tl),('+ both, bat speed over usual',miss+al+tl+[(f.bat_speed-hv).values]),('+ place (516), side and height',miss+al+[f.ins.values,f.z.values]),('+ place (516), depth in front',miss+al+[f.front.values]+sp(f.front.values,[15,20,25,30,35,40])),('+ place (516), direction and climb',miss+al+[f.ad.values,f.aa.values]+sp(f.ad.values,[-20,-10,0,10])+sp(f.aa.values,[0,10,20])),('+ all of these',miss+al+tl+[f.ins.values,f.z.values,f.front.values,f.ad.values,f.aa.values,(f.bat_speed-hv).values]+sp(f.front.values,[15,20,25,30,35,40])+sp(f.ad.values,[-20,-10,0,10]))):
+        # the corner left out of the curve, then read off it
+        M=np.column_stack([np.ones(len(y))]+X); b=np.linalg.lstsq(M[~C],y[~C],rcond=None)[0]; e=y-M@b; se=lambda m:np.sqrt(sum(np.var([np.mean(np.concatenate([G[t] for t in rng.integers(0,len(G),len(G))])) for _ in range(60)]) for G in [[e[m][ix] for ix in pd.Series(range(m.sum())).groupby(f[k].values[m]).indices.values()] for k in ('pitcher','batter')]))
+        print('   %-62s corner sinkers %+5.1f (%.1f) four-seam %+5.1f (%.1f) the rest %+5.1f | spread left %.1f, of %.1f'%(n,e[C&S].mean(),se(C&S),e[C&(f.k==0).values].mean(),se(C&(f.k==0).values),e[C&(f.k>1).values].mean(),e[~C].std(),y[~C].std()))
+    b,e=reg(y,miss+al)
+    print(' MLB, points kept more (+) at the same place and inches, by side (rows, ft: <-.5 -.5-0 0-.25 .25-.5 .5-.75 .75+) and height (<1.75 -2.25 -2.75 -3.25 3.25+)')
+    for t,m in (('sinkers',S),('four-seamers',(f.k==0).values),('the rest',(f.k>1).values)):
+        i=np.digitize(f.ins,[-.5,0,.25,.5,.75]); h=np.digitize(f.z,[1.75,2.25,2.75,3.25]); print('  ',t); [print('     ',' '.join('%+5.1f(%4d)'%(e[m&(i==a)&(h==c)].mean(),(m&(i==a)&(h==c)).sum()) if (m&(i==a)&(h==c)).sum()>60 else '     .     ' for c in range(5))) for a in range(6)]
+    # misses
+    E=[ours(d,{**M8,'seed':s},'jw') for s in (1,2,3,4)]; J=[ours(d,{'levers':{},'seed':s},'jv',True) for s in (1,2)]
+    def out(x,m): c=x.c.values[m]; s=x.sq.values[m]; a=x.al.values[m]; N=m.sum()/100; return np.array([(c==0).sum(),(c==1).sum(),((c==2)&(s>=.8)).sum(),((c==2)&(s>=.6)&(s<.8)).sum(),((c==2)&(s<.6)).sum()])/N
+    print(' of 100 swings: missed, foul, fair squared up, fair .60 to .80, fair under .60')
+    for l,m in [('corner sinker',C2:=(d.corner&(d.k==1)).values),('  own hand',C2&d.p.isin([0,2]).values),('  over 3.25 ft',C2&(d.z>3.25).values),('  over .75 ft inside',C2&(d.ins>.75).values),('  two strikes',C2&(d.strikes==2).values),('  fewer',C2&(d.strikes<2).values),('corner four-seam',(d.corner&(d.k==0)).values),('corner, the rest',(d.corner&(d.k>1)).values),('sinker not in it',(~d.corner&(d.k==1)).values),('four-seam not in it',(~d.corner&(d.k==0)).values)]:
+        a=out(d,m); print('   %-24s n %6d MLB %s | m8 %s | js %s | m8 less MLB %s'%(l,m.sum(),T(a,'%4.1f'),T(np.mean([out(x,m) for x in E],0),'%4.1f'),T(np.mean([out(x,m) for x in J],0),'%4.1f'),T(np.mean([out(x,m) for x in E],0)-a,'%+4.1f')))
+    m=C2; mf=d.front.values; print(' corner sinkers by place in front (in), of all swings: share | missed there of 100: MLB, m8')
+    for a,b_ in ((-20,15),(15,20),(20,25),(25,30),(30,36),(36,42),(42,90)):
+        q=m&(mf>=a)&(mf<b_); r=[(m&(x.front.values>=a)&(x.front.values<b_)) for x in E]; print('   %3d-%-3d MLB %4.1f%% missed %4.1f fouls of touched %4.1f | m8 %4.1f%% missed %4.1f fouls %4.1f'%(a,b_,100*q.sum()/m.sum(),100*(d.c.values[q]==0).mean(),100*(d.c.values[q]==1).sum()/(d.c.values[q]>0).sum(),100*np.mean([z.sum() for z in r])/m.sum(),100*np.mean([(x.c.values[z]==0).mean() for x,z in zip(E,r)]),100*np.mean([(x.c.values[z]==1).sum()/(x.c.values[z]>0).sum() for x,z in zip(E,r)])))
+    pm=np.mean([(x.c==0).values for x in E],0)
+    print(' by place along the bat, corner sinkers, of 100 swings: touched (fair) MLB | m8:','; '.join('%d-%d %.1f (%.1f) | %.1f (%.1f)'%(a,b_,*[100*np.mean([((x.c.values>w)&m&(x.al.values>=a)&(x.al.values<b_)).sum() for x in L])/m.sum() for L in ([d],E) for w in (0,1)]) for a,b_ in ((-40,18),(18,24),(24,30),(30,36),(36,42),(42,90))))
