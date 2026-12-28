@@ -28652,3 +28652,43 @@ Runs: `tools/lib/audit/r24-07b2h6/` (`plan.md` and `plan-b.md`, told before; `ou
 - **For the owner, a thing to know and maybe to want:** MLB's ball changes by year, and inside a year (2026's drag fell from April to July). *Our game plays one ball. Whether seasons should differ by their ball belongs with weather, after R: logged, not designed.*
 - **Told and got (the session's): scored in 602; half were wrong, and it says so.** I told nothing for this paper.
 - **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
+## 603. Step 7b2r5e: the score habit's build sheet. **Behind by 3 or more from the 4th inning on, a runner on third asks .18 s more; `plate` goes from .25 to .23 with it so nobody counts it twice. On MLB's flies our runners there go 84.4 of 100 without it, 80.0 with it, MLB 80.1** (Dec 28, 2026; the runner session, `claude/r24-07b2r4`; paper and a scratch copy, nothing in `js/`)
+**The sheet:** `tools/lib/audit/r24-07b2r5e/sheet.md`. Gates and rules pushed first (`plan.md`). Base `a8.json`, new arm `h8.json`.
+
+**🚩 For the ruling**
+- **Ahead by 3 or more may be a habit too:** +.10 s (.04) on 2024-25, 2.8 points for one number; 2026 +.07 (.06), .6 points. *My own rule, 2 points on 2024-25, would take it. I kept the ruled form:* 600a says no other score, 2026 doesn't back it, and it is the best of about 18 forms looked at.
+- **Seasons can hardly see this habit.** Gate E2 passes with it and without it. So I'd not spend fresh seeds on it alone (suggested): its proofs are the unit tests and MLB's flies through the built parts, and the next seasons played for something else can carry A1 to A7.
+- **`gametest.js 1000 7` can't see it either** (the same checksum with and without): the sheet gives seed 8.
+- **My control sat at the edge of my own stopping line.** Our `a8` seasons, with no habit, read +.027: 2.1 errors by redraws (.013), 1.4 by the fit's own curve (.019). I went on because the game shows it directly: at the same seconds our runners go 79.8 of 100 at that score, 80.2 (.5) at others. *So the reader may add up to .03, and MLB's +.19 may be .16. .18 lies between.*
+
+**Measured** (the second try's reading: home .53, seen and unseen luck .34 held)
+
+| Asks more behind by 3+, 4th on | 2024-25 | 2026 | all three |
+|---|---|---|---|
+| seconds (error); points better than none | **+.19** (.05); 6.6 | +.20 (.08); 3.4 | +.19 (.04); 10.0 |
+
+- With everything free the other numbers don't move (home .54, seen .33, unseen .35, asks .24, habit .19).
+- Any inning fits as well (6.5); behind by 4 or more nearly (6.4); behind by 2 or more worse (2.9).
+- **Third:** at that score MLB's runners on second go 2.9 of 100 less (1.1) on the same fly, ours 0 (.4). Told, not built.
+
+**Gates, seeds 104 to 107, all as written, all pass:** E1 +.13 (.03; .18 within .10, room 1.6 errors; `a8` +.05); E2 77.2 (80.1 within 6, room 1.6; `a8` 78.0); E3 79.4 83.0 (79.9 83.5); E4 +.2 (.3) of 100 against `a8`; A1 to A7 pass (least room 1.5, singles -.011 (.033)). Open rows still out: third with one out 33.3 (26.6), its outs 1.5 (3.7).
+**What could cancel:** the habit and the level of tries. With `plate` left at .25 every runner's tries fall .5 of 100.
+**Told and got.** Right: the size (.17), any inning tied, the control within .04, the level, `plate`'s .5, sacrifice flies (-.003). **Wrong:** third (told nothing; 2.6 errors); tries in the group "fall by 5 to 8": 4.4 on the same flies, .8 (2.5) in seasons; margin 4 "worse by a point or more" (.2).
+**My defaults:** `plate` .23; the word's name, `behind`; seed 8 for the checksum; errors also taken from the fit's curve, since 16 redraws ran small.
+**Not sure of:** the habit's true size (.10 to .27 by its error); whether it is the score or something that goes with it (tired arms, late replacements), which I didn't test.
+**Checks:** scratch copy only: off, `a8` and `g8` checksums as before, `a8`'s four seasons file for file. `test.js` and the boot check weren't run (nothing in `js/`). **Next:** the ruling, then the builder; for me part B's paper as 600a orders it.
+
+### 603a. The architect's ruling on 603 and the plan review of its sheet (charter 5.10): accepted; **the score habit is built as ruled: one word, `behind` (by 3, from the 4th, .18 s more), and `plate` .25 to .23 so the habit isn't counted twice.** Its judge is MLB's flies through the built parts, by set of years; six fresh seasons (579 to 584) only show that nothing else moved (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`).**
+- **The measure (MLB's flies, the second try's reading):** a runner on third asks +.19 s (.05) when behind by 3 or more from the 4th, on 2024-25; **+.20 (.08) on 2026, which didn't size it;** +.19 (.04) on all three. With everything free the clock's other numbers don't move (home .54, seen .33, unseen .35, asks .24). Tries of 100 at that score, MLB's flies through the built parts: 84.4 without the habit, **80.0 with it, MLB 80.1** (luck 1.8); at every other score 82.7 against 82.5.
+- **The plan review:**
+  - *The form:* one word and one number moved, no draw, one function (`tagupAsk`). The smallest that fits. `from: 4` can't be told from any inning (.1 points; 75 flies are earlier): **kept as measured and proven, named as not shown.**
+  - 🚩 *What the seasons can and can't judge:* **E2 passes with the habit and without it, and E1's reader shows the habit at under half its size in seasons** (+.13 against +.05 without: a known .18 read as .08, two errors). **So neither is a proof, and I don't count them as one.** The judge is the sheet's proof 3, read by set of years, and the unit tests of what the runner asks. Six fresh seasons are still played (charter 5.11 R5), for A1 to A7, E3 and E4: that the level and everything else stayed.
+  - *What could cancel:* the habit against the level of tries; `plate` moved with it is the sheet's answer, and proof 3's "all" row (82.4 both ways) is its check.
+  - *The control at the edge* (+.027 with no habit, 2.1 errors by one count, 1.4 by the other; the session's stop was 2): it went on and said so, with the game's own tries beside it (79.8 against 80.2). **Accepted: the reader may add up to .03, so MLB's size is .16 to .19; .18 stands.**
+- **Not built, to 7b2r6's list:** ahead by 3 or more (+.10 on 2024-25, +.07 (.06) on 2026; the best of about 18 forms looked at, and 2026 doesn't back it); runners on second at that score go 2.9 of 100 less (1.1) in MLB, ours 0.
+- **Not tested (named):** whether it is the score or something that goes with it. The reader's seconds hold each fielder's own arm and each runner's own legs, so late replacements are in them; a tired outfielder's arm isn't.
+- **The build: step 7b2r5k, the builder (brief `07b2r5k-score-build.md`, report 607).** Then the runner session: proof 3 by set of years on the built parts, and seeds 579 to 584 for `h8` and `a8` (report 608).
+- **Told by me before the verdict:** A1 to A7, E3 and E4 pass on six seasons (8 in 10); all tries less `a8` within .8 of 100; tries at that score 75 to 81; proof 3 on 2026 alone within 4 of MLB's (6 in 10; few flies).
+- **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
