@@ -29,7 +29,7 @@ Read first: `state.md` 633, 631, 631a, 624c, 624d. Paper only; the reach is clos
 - **`prep43.py` drops balls past 45.3 degrees**, so hits written past a line were never tossed.
 - **Launch:** cut ours at 9.5. **Squares:** 15 ft; a start's middle is sx + 7, sy - 6.5. **First base's old scatter (`F`) is wrong:** use `M`.
 - `id` in `oaa.pkl` is the team. Don't run `bench.sh` during a toss. `toss.sh` skips files that exist: delete a stale one.
-- The old hand-off's "the bench reads 2.4 of 1,000 under seasons" **is the foul balls**, not the bench.
+- The old hand-off's "the bench reads 2.4 of 1,000 under seasons" **is most likely the foul balls**, not the bench (same size and sign; not rerun).
 
 ## 4. What the tries read, everything tracked (633)
 | Arm | Through less MLB's, the same balls | Cells past 8: 2024-25; 2026 | ... the 52 firm ones | Plays run again: third short second (2026) |

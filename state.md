@@ -31347,7 +31347,7 @@ Files: `tools/lib/audit/r24-07b2g8/` (`plan.md`; `over.py`, `month.py`, `slide.p
 | World A | -2.9 | **-1.1 (.7)** | .0 | -26 |
 | World B | -3.0 | **-1.3 (.7)** | .0 | -34 |
 - No number was added to make it zero. *Left over:* near a line, on the same balls, still -7 to -15, worth 1 of 1,000 or less in all.
-- The old hand-off's "the bench reads 2.4 under seasons" is this too.
+- The old hand-off's "the bench reads 2.4 under seasons" is most likely this too (same size and sign; I didn't rerun that reading).
 
 **2. The price of each reading** (world A, tracked true; today's legs on their own plays; two draws; error .7)
 | | 2024 2025 2026 | All |
@@ -31357,7 +31357,7 @@ Files: `tools/lib/audit/r24-07b2g8/` (`plan.md`; `over.py`, `month.py`, `slide.p
 | As written | +9.6 +11.1 +11.1 | **+10.6** |
 | ... the outs' marks at half; one and a half | | -5.3; +21.7 |
 - 🚩 **They are small because two errors cancel:** outs on squares alone +9.7, hits on squares alone -7.6. Legs that change one side more than the other would pay another price. It was measured on `v0` only.
-- *The half and one and a half rows leave the hits' error whole, so read them as slopes: about 3 of 1,000 for each tenth of the outs' error.*
+- *The half and one and a half rows leave the hits' error whole, so read them as slopes: 2 to 3 of 1,000 for each tenth of the outs' error.*
 - **On MLB's balls, `v0` less MLB, then with the price out:** everything tracked -9.3, **-12.5**; as written -1.0, **-11.6**; outs tracked and hits written -16.1, **-17.0**. Two of three agree. The third says the hits' written error isn't copied perfectly.
 - 🚩 **The mirror doesn't rule itself out.** With the written line true, everything tracked reads 6.2 too few, and today's legs would come out about level (-3.1). **The made-up world can't say which side is true; 631's bat and the hole in the hits say it.** The 12 stands on them.
 
@@ -31369,7 +31369,7 @@ Files: `tools/lib/audit/r24-07b2g8/` (`plan.md`; `over.py`, `month.py`, `slide.p
 | `Q0` | +12.9 +13.9 +14.0 | 13.4; 16.2; 8.0 | 10.4; 13.0; 9.2 | 6.4; 5.8 |
 | `N1` | +9.5 +10.9 +10.9 | 16.0; 18.2; 8.8 | 11.6; 13.4; 9.2 | 8.0; 6.0 |
 - **The 14 soft cells** (the same number in both sets of years, 13 of them the same): third at 0 (98 up) and at 20 to 25 ft into the hole; short at 15 to 25 ft into the hole; second at 15 to 25 ft toward first.
-- 🚩 **What is firm: third, 10 to 15 ft toward the line.** Too many outs in all four tries, both sets of years, under every rule (`N1` +8 to +16).
+- 🚩 **What is firm: third, 10 to 15 ft toward the line.** Too many outs in all four tries, both sets of years. Of those four cells every one stays past 8 under every rule in 2024-25; in 2026 three of four do (`N1` +8 to +16).
 - 🚩 **`P0`, `Q0`, `N1` let 10 to 14 too many through while their plays run again are level.** Taking 3 off leaves 7 to 10. The three men's own plays aren't the whole of it. *I don't know where the rest goes: first base, the pitcher, or balls Savant's list leaves out.*
 
 **4. The hand-off** is `r24-07b2f7/HANDOFF.md`: the rebuild as run, readers and controls, traps, what a next point needs.
