@@ -1,0 +1,22 @@
+== J1
+  MLB (2024,) against MLB (2025,), cells past 8 of 66: on the cells 2.6, on Savant's own 3.1
+  MLB (2026,) against MLB (2024, 2025), cells past 8 of 66: on the cells 2.6, on Savant's own 0.8
+  our balls through charged by direction   the gate as it is                              past 8 of 66: 3.7 (1 to 5)
+  our balls through charged by direction   ... without our "Back" plays                   past 8 of 66: 4.0 (2 to 5)
+  our balls through charged by direction   on Savant's own distance and side, both alike  past 8 of 66: 20.9 (19 to 22)
+  our balls through charged by direction   ... if ours alone were read exactly            past 8 of 66: 25.0 (24 to 27)
+  our balls through charged to the nearest the gate as it is                              past 8 of 66: 6.7 (5 to 8)
+  our balls through charged to the nearest ... without our "Back" plays                   past 8 of 66: 7.8 (6 to 10)
+  our balls through charged to the nearest on Savant's own distance and side, both alike  past 8 of 66: 12.5 (10 to 16)
+  our balls through charged to the nearest ... if ours alone were read exactly            past 8 of 66: 21.3 (20 to 22)
+== J2
+  MLB (2024,) against MLB (2025,), cells past 8 of 66: on the cells 2.6, on Savant's own 3.1
+  MLB (2026,) against MLB (2024, 2025), cells past 8 of 66: on the cells 2.6, on Savant's own 0.8
+  our balls through charged by direction   the gate as it is                              past 8 of 66: 6.7 (4 to 10)
+  our balls through charged by direction   ... without our "Back" plays                   past 8 of 66: 7.0 (5 to 10)
+  our balls through charged by direction   on Savant's own distance and side, both alike  past 8 of 66: 23.5 (22 to 26)
+  our balls through charged by direction   ... if ours alone were read exactly            past 8 of 66: 27.4 (26 to 29)
+  our balls through charged to the nearest the gate as it is                              past 8 of 66: 7.6 (5 to 12)
+  our balls through charged to the nearest ... without our "Back" plays                   past 8 of 66: 9.0 (7 to 12)
+  our balls through charged to the nearest on Savant's own distance and side, both alike  past 8 of 66: 16.3 (13 to 20)
+  our balls through charged to the nearest ... if ours alone were read exactly            past 8 of 66: 23.1 (22 to 24)
