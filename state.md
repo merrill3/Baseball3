@@ -29486,3 +29486,56 @@ Done in 604 part 9 (63ec2da8), added after your merge: no gated row moves enough
 - **So (the same practice: no verdict while a gated row sits within its own error of its line):** the build goes on (the eight words are needed either way; off by default), **but the verdict waits for one small paper, step 7b2r5n (report 618), the runner session:** what MLB's runner on first does on a single in the air and on the ground (his start and his ask), read by the same reader with its zero shown, sized on 2024-25 and tried on 2026, chosen like against like and not by B2; **and with it the two-out ask at third (+.16; 2026 +.14), already measured, which is the other pair on this play** (outs of 100 tries: two out 2.9 against 1.2; under two out 2.2 and 2.1 against 3.0 and 2.3). Then eight scratch seasons (104 to 107 and 112 to 115) on the mended arm; then an added part to the sheet, a second small build, and one verdict on the whole.
 - **Named, not mended:** double plays fall .020 (.005) a team-game against `h8`, the wrong way (MLB has more than ours already): the infield takes a slower lead runner too gladly (561). To the double plays' step.
 - *Why not play the verdict and see: a failed try is spent for good (charter 5.11), and the fault is known and has a size to measure. The owner's worry about packets wasted by bad planning is this case.*
+
+## 613. Step 7b2r5m: the runner's clock on hits is in `js/`, off by default. **Every proof came as the sheet and the brief say: the checksums on both seeds, the four seasons file for file, what each runner asks, and in a played season one draw for each of 26,937 balls an outfielder picked up and none anywhere else. A clock on hits that lacks a word stops the game and names it** (Dec 28, 2026; `claude/r24-07b2r5m`)
+
+**1. What is in `js/`**
+- `ball.js`: the sheet's patch, applied with its own `build87.py`. Nothing was tuned; `unsure` is gone.
+- **One addition, for the brief's rule on missing words:** `inPlay` throws an error naming the word if `hits` lacks one of its eight. *The patch alone would have played on: without `clean`, neither `clean` nor `luck` is drawn; without another word, a sum isn't a number and the runner just doesn't go.*
+- `tune.js`: the comment; `clock` stays `null`.
+
+**2. The proofs**
+| Proof | Came |
+|---|---|
+| 1. Lever off, `gametest.js 1000 7` | `7aa3cff8`, all checks passed |
+| ... `a8`; `h8` (hits null), seeds 7 and 8 | `0798a1eb`, `5dc8ff24`; `51818263`, `3e9e5df1` |
+| ... **`b10`**, seeds 7 and 8 | **`1cd9ea9a`, `1654035a`** |
+| ... **`hb10`**, seeds 7 and 8 | **`929c1c8b`, `b57b9d66`** |
+| ... problems in the eight runs with an arm | 0 |
+| 2. Seasons 104 to 107 with `b10` | **32 of 32 files the same** |
+| 3. What each runner asks (unit test) | the sheet's table: runners within .0015 s, the batter within .025 |
+| 4. The count in a played season | below |
+| ... a missing word | **fails loudly,** and a test takes each of the eight out in turn |
+| 5. `test.js`; boot check | all tests passed (407: 403 and 4 new); passed |
+
+**The count** (`hb10`, seed 104; `r24-07b2r5m/out/draws-hb10-104.json`)
+| Ball in play | Plays | `clean` drawn | Throws at a runner by an outfielder | `luck` drawn |
+|---|---|---|---|---|
+| **a hit an outfielder picks up** | 26,937 | **26,937** | 679 | **679** |
+| a hit an infielder has | 4,862 | 0 | | 0 |
+| over the fence; caught; foul; an out or a choice; an error | 126,676 | 0 | | 0 |
+
+- `dear` was asked on 3,013 plays: all hits, all under two out, all with a runner on second, once a play at most. **Never with nobody on second** (18,118 hits under two out), **never with two out.**
+- Off the ball in play, `clean` and `dear`: 0. `luck`: 1,191 times, all on tag-ups (part A's own).
+- **`h8`, the same season with hits null: neither draw on any ball in play.**
+
+**3. My own decisions (each Claude's default)**
+- The missing word throws in `inPlay`, once a ball in play, because every use of the eight words comes after it.
+- The tests read what a runner asks from outside: a swing is answered, the draws are set by hand, and the error that just makes the runner go is found by halving. Nobody throws at the batter, so that one is read from the drawn play, rounded to .01 s: hence the wider .025.
+- I broke the build four ways, and the tests failed each time: `dear` from first too, `clean` on infielders, a throw before the outfielder has the ball, no `care`.
+
+**4. Not verified, and what to know**
+- Seeds 585 to 590 weren't played here. I read no season's gates.
+- The four seasons were played on the patch before the missing-word check went in. The check draws nothing, and all nine checksums were the same after it.
+- *To know:* (1) `out/hashes-try.txt` also lists `b11`; the brief doesn't name it, so I didn't play it. (2) **With `hits` on, the new curve and `round` move runners on ground balls too,** since `arrive` serves both; the sheet's point 1 says it so. (3) A fly an outfielder drops goes down the error's own path, so its pick-up has no draw. (4) `clock.luck` left out is still simply off, as in part A.
+
+**To test it:** `node tools/lib/audit/r24-07b2g1m/gameson.js tools/lib/audit/r24-07b2r5b/arms/hb10.json 1000 8`; `node tools/test.js ball`; the count's command is at the top of `tools/lib/audit/r24-07b2r5m/draws.js`.
+
+**For the architect:** `ARCHITECTURE.md` changed, so the docs version must be bumped. Nothing merged, no pull request.
+
+### 613a. The architect's ruling on 613: accepted and merged; the runner's clock on hits is in `js/`, off by default. Its verdict waits (611b) (Dec 28, 2026)
+- **Replayed by me after the merge:** lever off `7aa3cff8`, all checks passed; `b10` `1cd9ea9a`, seed 8 `1654035a`; `hb10` `929c1c8b`, seed 8 `b57b9d66`; `h8` `51818263`, seed 8 `3e9e5df1`; `a8` `0798a1eb`; `g8` `eb4c1a9b`; no problems in any. `node tools/test.js`: all 407 tests passed. The boot check passed.
+- **The diff read against the sheet's seven points:** `ball.js` only (`arrive`, `runTrack`, `hit`: the draw and `readyFor`, `start`, `askOf`, the batter, the throw he makes); `tune.js` comments only. **One addition by the builder, as the brief's rule asked: `inPlay` throws an error naming a missing word of `hits`, and a test takes out each of the eight;** the sheet's patch alone played on silently. All nine checksums are the same after it.
+- **592a's practice, met (the builder's count, `hb10`, seed 104):** `clean` drawn once on each of 26,937 hits an outfielder picked up, `luck` once on each of 679 throws at a runner, neither on any other ball; `dear` only with a runner on second under two out; with `hits` null neither draw anywhere.
+- 🚩 **To know (the builder's note), and it may be why double plays fell (611b):** with `hits` on, `arrive` serves every runner, so **the clock's curve and `round` move runners on ground balls to the infield too** (the sheet's point 1 has it so). The B gates don't read that. **Added to 7b2r5n:** what the curve does to force plays, double plays and infield hits, against `h8`, and against MLB's time from first to second where the files give one.
+- **The verdict (seeds 585 to 590) is not played yet:** 611b.
