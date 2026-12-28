@@ -1,0 +1,47 @@
+## MLB's slopes, in a foot (24-25; error by pitchers) and the ball's angle toward the hitter, degrees
+  four-seam  RvR +4.22 (0.08) at -1.2 | RvL +4.56 (0.12) at +1.4 | LvL +4.29 (0.20) at -1.3 | LvR +5.19 (0.07) at +1.2
+  sinker     RvR +3.98 (0.10) at -0.4 | RvL +4.33 (0.18) at +0.6 | LvL +3.72 (0.24) at -0.6 | LvR +4.79 (0.13) at +0.5
+  cutter     RvR +2.03 (0.21) at -2.5 | RvL +6.30 (0.23) at +2.6 | LvL +1.99 (0.48) at -2.5 | LvR +6.66 (0.15) at +2.4
+  slider     RvR +1.23 (0.11) at -3.1 | RvL +7.25 (0.20) at +3.2 | LvL +1.40 (0.18) at -3.3 | LvR +7.36 (0.14) at +2.9
+  curve      RvR +2.20 (0.22) at -3.0 | RvL +6.82 (0.26) at +2.6 | LvL +2.12 (0.40) at -2.9 | LvR +7.37 (0.18) at +2.9
+  change     RvR +3.24 (0.33) at -0.6 | RvL +5.67 (0.19) at +0.6 | LvR +5.71 (0.14) at +0.5
+## forms, swing by swing: numbers x feet inside; what each leaves over in the slopes (rms, in a foot, cells alike) 24-25 | 2026 with the same numbers; most by one cell; then left over cell by cell (MLB less the form), RvR RvL LvL LvR
+  one slope                          1.95 | 1.91 | most 3.3, 3.4 | 1 = +4.53 (0.04)
+  (a) own hand                       1.12 | 1.20 | most 1.8, 1.9 | 1 own = +5.69 -2.62 (0.05 0.08)
+        24-25  four-s +1.1 -1.1 +1.2 -0.5 | sinker +0.9 -1.4 +0.6 -0.9 | cutter -1.0 +0.6 -1.1 +1.0 | slider -1.8 +1.6 -1.7 +1.7 | curve -0.9 +1.1 -1.0 +1.7 | change +0.2 -0.0     . +0.0
+        2026   four-s +1.1 -1.4 +0.8 -0.6 | sinker +1.1 -1.5 +0.8 -1.0 | cutter -1.5 +0.5     . +1.0 | slider -1.9 +1.6 -1.9 +1.7 | curve -0.8 +0.8     . +1.6 | change +0.8 -0.1     . +0.0
+  (a) own hand, sideways             0.49 | 0.54 | most 0.8, 1.1 | 1 own dt = +5.24 -1.49 +1.02 (0.05 0.08 0.04)
+        24-25  four-s +0.6 -0.8 +0.7 -0.1 | sinker +0.0 -0.7 -0.2 -0.2 | cutter -0.4 -0.1 -0.5 +0.2 | slider -0.7 +0.3 -0.5 +0.5 | curve +0.4 -0.1 +0.2 +0.3 | change -0.7 +0.7     . +0.8
+        2026   four-s +0.6 -1.1 +0.3 -0.2 | sinker +0.2 -0.8 -0.0 -0.2 | cutter -0.8 -0.2     . +0.3 | slider -0.7 +0.3 -0.6 +0.5 | curve +0.6 -0.4     . +0.1 | change -0.1 +0.6     . +0.8
+  (b) own hand, fast and slow        0.89 | 1.02 | most 1.7, 1.9 | 1 ofast osl = +5.70 -1.65 -4.04 (0.05 0.08 0.10)
+        24-25  four-s +0.2 -1.1 +0.3 -0.5 | sinker -0.0 -1.4 -0.3 -0.9 | cutter -0.7 +0.6 -0.4 +1.0 | slider -0.5 +1.6 -0.4 +1.7 | curve +0.5 +1.1 +0.5 +1.7 | change +1.3 -0.0     . +0.0
+        2026   four-s +0.1 -1.4 -0.2 -0.6 | sinker +0.2 -1.5 -0.1 -1.0 | cutter -1.1 +0.5     . +1.0 | slider -0.6 +1.6 -0.6 +1.7 | curve +0.6 +0.8     . +1.6 | change +1.9 -0.1     . +0.0
+  (b) and slow by itself             0.58 | 0.74 | most 1.3, 1.9 | 1 ofast osl slow = +4.96 -0.92 -5.11 +1.79 (0.06 0.09 0.13 0.10)
+        24-25  four-s +0.2 -0.4 +0.3 +0.2 | sinker -0.0 -0.7 -0.3 -0.2 | cutter -0.7 +0.4 -0.4 +0.8 | slider -0.5 +0.6 -0.3 +0.7 | curve +0.6 +0.1 +0.5 +0.6 | change +1.3 -1.0     . -0.8
+        2026   four-s +0.1 -0.7 -0.2 +0.1 | sinker +0.2 -0.8 -0.1 -0.3 | cutter -1.1 +0.4     . +0.9 | slider -0.6 +0.6 -0.5 +0.8 | curve +0.7 -0.2     . +0.5 | change +1.9 -1.1     . -0.8
+  (b) and sideways                   0.48 | 0.55 | most 0.8, 1.1 | 1 ofast osl dt = +5.32 -1.25 -2.34 +0.84 (0.05 0.08 0.13 0.04)
+        24-25  four-s +0.3 -0.8 +0.3 -0.2 | sinker -0.2 -0.8 -0.4 -0.3 | cutter -0.4 +0.0 -0.3 +0.4 | slider -0.3 +0.5 -0.1 +0.7 | curve +0.8 +0.1 +0.7 +0.5 | change -0.0 +0.6     . +0.7
+        2026   four-s +0.2 -1.1 -0.1 -0.3 | sinker -0.0 -0.9 -0.3 -0.3 | cutter -0.8 -0.1     . +0.4 | slider -0.3 +0.5 -0.2 +0.7 | curve +1.0 -0.2     . +0.4 | change +0.5 +0.5     . +0.7
+  (b), slow, sideways                0.35 | 0.46 | most 0.8, 0.9 | 1 ofast osl slow dt = +4.93 -0.86 -3.43 +1.17 +0.64 (0.06 0.09 0.18 0.11 0.05)
+        24-25  four-s +0.3 -0.4 +0.3 +0.2 | sinker -0.2 -0.5 -0.4 +0.0 | cutter -0.4 +0.0 -0.3 +0.4 | slider -0.3 +0.1 -0.2 +0.3 | curve +0.8 -0.3 +0.6 +0.1 | change +0.3 -0.2     . -0.0
+        2026   four-s +0.2 -0.7 -0.1 +0.1 | sinker +0.0 -0.6 -0.2 -0.0 | cutter -0.8 -0.0     . +0.5 | slider -0.4 +0.2 -0.3 +0.3 | curve +0.9 -0.7     . -0.0 | change +0.9 -0.3     . -0.1
+  (c) the angle                      0.54 | 0.57 | most 1.0, 1.2 | 1 haa = +4.37 +0.83 (0.04 0.02)
+        24-25  four-s +0.9 -0.9 +1.0 -0.2 | sinker -0.1 -0.5 -0.2 +0.0 | cutter -0.3 -0.2 -0.3 +0.3 | slider -0.6 +0.2 -0.3 +0.6 | curve +0.3 +0.3 +0.2 +0.6 | change -0.6 +0.8     . +0.9
+        2026   four-s +0.8 -1.2 +0.6 -0.3 | sinker +0.1 -0.7 +0.0 +0.0 | cutter -0.7 -0.5     . +0.3 | slider -0.7 +0.2 -0.4 +0.7 | curve +0.4 -0.0     . +0.6 | change -0.1 +0.7     . +0.9
+  (c) line and break apart           0.65 | 0.63 | most 1.5, 1.5 | 1 chord brk = +4.41 +0.82 +1.26 (0.03 0.02 0.04)
+        24-25  four-s +0.5 -0.6 +0.6 +0.1 | sinker -0.8 +0.1 -0.9 +0.6 | cutter -0.2 -0.3 -0.3 +0.2 | slider -0.3 -0.1 -0.0 +0.2 | curve +0.6 -0.1 +0.4 +0.2 | change -1.3 +1.4     . +1.5
+        2026   four-s +0.4 -0.9 +0.2 +0.0 | sinker -0.6 -0.1 -0.7 +0.6 | cutter -0.7 -0.5     . +0.2 | slider -0.4 -0.1 -0.1 +0.4 | curve +0.7 -0.4     . +0.1 | change -0.7 +1.3     . +1.5
+  (d) angle, line x slow             0.44 | 0.48 | most 0.8, 1.0 | 1 haa chslow = +4.37 +0.68 +0.03 (0.03 0.03 0.00)
+        24-25  four-s +0.7 -0.7 +0.8 -0.0 | sinker -0.2 -0.4 -0.3 +0.1 | cutter -0.4 -0.1 -0.3 +0.4 | slider -0.5 +0.1 -0.1 +0.5 | curve +0.5 +0.0 +0.4 +0.4 | change -0.4 +0.5     . +0.7
+        2026   four-s +0.6 -1.0 +0.4 -0.1 | sinker +0.1 -0.6 -0.1 +0.1 | cutter -0.9 -0.3     . +0.4 | slider -0.6 +0.1 -0.3 +0.6 | curve +0.6 -0.3     . +0.3 | change +0.2 +0.4     . +0.7
+  (d) apart, and slow by itself      0.61 | 0.60 | most 1.4, 1.4 | 1 chord brk chslow slow = +4.49 +0.73 +1.14 +0.01 -0.18 (0.04 0.03 0.05 0.00 0.07)
+        24-25  four-s +0.3 -0.6 +0.4 +0.1 | sinker -0.8 +0.0 -1.0 +0.6 | cutter -0.3 -0.2 -0.3 +0.3 | slider -0.2 -0.0 +0.1 +0.3 | curve +0.8 -0.1 +0.7 +0.2 | change -1.0 +1.3     . +1.4
+        2026   four-s +0.2 -0.9 +0.0 +0.0 | sinker -0.6 -0.1 -0.8 +0.5 | cutter -0.8 -0.4     . +0.3 | slider -0.3 -0.1 +0.0 +0.5 | curve +0.9 -0.4     . +0.2 | change -0.4 +1.1     . +1.4
+  (d) and own hand, fast and slow    0.57 | 0.60 | most 1.1, 1.2 | 1 haa chslow ofast osl = +4.45 +0.72 +0.00 +0.48 -1.09 (0.08 0.04 0.00 0.14 0.19)
+        24-25  four-s +0.2 -0.9 +0.3 -0.1 | sinker -0.7 -0.5 -0.8 -0.0 | cutter -0.2 -0.0 +0.0 +0.4 | slider +0.1 +0.4 +0.4 +0.7 | curve +1.1 +0.4 +1.0 +0.8 | change +0.2 +0.8     . +0.9
+        2026   four-s +0.1 -1.2 -0.1 -0.2 | sinker -0.5 -0.7 -0.6 -0.0 | cutter -0.6 -0.3     . +0.4 | slider +0.0 +0.4 +0.3 +0.8 | curve +1.2 +0.1     . +0.7 | change +0.7 +0.6     . +0.9
+## worth of a degree INSIDE cells (each cell its own slope; side squared held), in a foot: 24-25 | 2026 (error by pitchers); all, fastballs, slow
+  haa    +0.34 (0.05)  +0.46 (0.07)  +0.34 (0.06) | +0.24 (0.06)  +0.42 (0.08)  +0.19 (0.08)
+  line   +0.29 (0.05)  +0.29 (0.07)  +0.33 (0.08) | +0.19 (0.06)  +0.28 (0.08)  +0.10 (0.10)
+  brk    +0.42 (0.09)  +0.80 (0.13)  +0.42 (0.11) | +0.39 (0.12)  +0.76 (0.21)  +0.48 (0.14)
+  dt     +0.43 (0.08)  +1.17 (0.18)  +0.44 (0.09) | +0.44 (0.09)  +1.11 (0.20)  +0.49 (0.11)

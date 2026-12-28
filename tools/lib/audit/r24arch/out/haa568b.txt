@@ -1,0 +1,36 @@
+2024-25 23 cells; slopes about their mean 2.43 in a foot
+   slope ~ haa                    coefficients +4.17 +1.05 | left over 0.86
+   slope ~ chord                  coefficients +4.10 +0.85 | left over 1.29
+   slope ~ chord + brk            coefficients +4.17 +1.06 +1.01 | left over 0.87
+   slope ~ haa + slowc            coefficients +4.17 +0.48 +0.10 | left over 0.63
+   slope ~ chord + brk + slowc    coefficients +4.14 +0.43 +0.17 +0.11 | left over 0.60
+ k     p  haa  chord  brk   rel   s   e1   e3
+FF R v R -1.2   -2.0  0.7   0.2 3.7  0.8  0.2
+FF R v L  1.4    2.2 -0.8   0.2 4.4 -1.2 -0.5
+FF L v L -1.3   -2.1  0.8   0.2 3.9  1.1  0.5
+FF L v R  1.2    2.0 -0.8   0.2 5.2 -0.3  0.4
+SI R v R -0.3   -1.8  1.5  -0.1 3.5 -0.4 -0.1
+SI R v L  0.6    2.1 -1.5   0.0 3.8 -0.9 -0.9
+SI L v L -0.5   -2.0  1.5  -0.0 3.2 -0.4 -0.3
+SI L v R  0.4    1.9 -1.5  -0.0 4.2 -0.4 -0.5
+FC R v R -2.4   -2.2 -0.3  -4.2 0.7 -0.9 -1.5
+FC R v L  2.6    2.4  0.2  -4.0 6.1 -0.8 -0.1
+FC L v L -2.6   -2.4 -0.2  -5.1 1.5  0.1 -0.3
+FC L v R  2.4    2.2  0.2  -3.6 6.3 -0.4  0.3
+SL R v R -3.1   -2.3 -0.6  -9.3 0.6 -0.3 -0.1
+SL R v L  3.2    2.5  0.6  -9.4 7.7  0.1 -0.2
+SL L v L -3.3   -2.6 -0.6  -9.3 0.3 -0.5 -0.1
+SL L v R  2.9    2.2  0.6  -9.0 7.2 -0.0 -0.2
+CU R v R -2.9   -2.1 -0.9 -13.1 1.6  0.5  1.4
+CU R v L  2.6    1.9  0.7 -13.5 7.7  0.8 -0.2
+CU L v L -2.8   -2.1 -0.8 -13.1 1.4  0.2  1.3
+CU L v R  2.9    1.9  0.9 -13.5 8.1  0.9  0.2
+CH R v R -0.6   -1.8  1.3  -7.3 2.1 -1.4  0.0
+CH R v L  0.5    1.9 -1.4  -8.3 6.5  1.8  0.2
+CH L v R  0.5    1.8 -1.4  -7.2 6.5  1.8  0.4
+2026 21 cells; slopes about their mean 2.36 in a foot
+   slope ~ haa                    coefficients +4.11 +1.04 | left over 0.89
+   slope ~ chord                  coefficients +4.04 +0.84 | left over 1.29
+   slope ~ chord + brk            coefficients +4.09 +1.06 +0.96 | left over 0.91
+   slope ~ haa + slowc            coefficients +4.10 +0.45 +0.10 | left over 0.63
+   slope ~ chord + brk + slowc    coefficients +4.05 +0.39 +0.10 +0.11 | left over 0.58

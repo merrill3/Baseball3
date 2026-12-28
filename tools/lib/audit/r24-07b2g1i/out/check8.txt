@@ -1,0 +1,14 @@
+m6   place slope less MLB: mean +0.73, about the mean 0.59, over in 20 of 23
+m7   place slope less MLB: mean +0.89, about the mean 0.61, over in 22 of 23
+m8   place slope less MLB: mean +0.25, about the mean 0.63, over in 12 of 23
+m8b  place slope less MLB: mean +0.30, about the mean 1.60, over in 13 of 23
+m4   24-5 all kinds by pair (change LvL out): rms miss 10 50 90 [1.44 0.78 1.02] | with each percentile's league mean out [1.18 0.76 1.02] | slow, other hand, 10th mean +1.07
+m6   24-5 all kinds by pair (change LvL out): rms miss 10 50 90 [1.53 0.77 0.98] | with each percentile's league mean out [1.03 0.73 0.84] | slow, other hand, 10th mean +1.28
+m7   24-5 all kinds by pair (change LvL out): rms miss 10 50 90 [1.59 0.83 0.9 ] | with each percentile's league mean out [1.2  0.8  0.89] | slow, other hand, 10th mean +1.43
+m8   24-5 all kinds by pair (change LvL out): rms miss 10 50 90 [1.57 0.75 0.99] | with each percentile's league mean out [1.12 0.74 0.99] | slow, other hand, 10th mean +1.48
+m8b  24-5 all kinds by pair (change LvL out): rms miss 10 50 90 [1.69 0.75 1.03] | with each percentile's league mean out [1.26 0.73 1.03] | slow, other hand, 10th mean +2.07
+m4   2026 all kinds by pair (change LvL out): rms miss 10 50 90 [1.01 1.15 1.18] | with each percentile's league mean out [1.01 0.8  0.98] | slow, other hand, 10th mean +0.80
+m6   2026 all kinds by pair (change LvL out): rms miss 10 50 90 [0.94 1.22 1.  ] | with each percentile's league mean out [0.82 0.78 0.97] | slow, other hand, 10th mean +0.98
+m7   2026 all kinds by pair (change LvL out): rms miss 10 50 90 [1.08 1.23 1.1 ] | with each percentile's league mean out [1.04 0.84 0.93] | slow, other hand, 10th mean +1.15
+m8   2026 all kinds by pair (change LvL out): rms miss 10 50 90 [1.   1.12 1.27] | with each percentile's league mean out [0.94 0.77 0.98] | slow, other hand, 10th mean +1.15
+m8b  2026 all kinds by pair (change LvL out): rms miss 10 50 90 [1.33 1.16 1.23] | with each percentile's league mean out [1.26 0.79 0.95] | slow, other hand, 10th mean +1.82

@@ -1,0 +1,6 @@
+24-25 under 10 | lines  1192: MLB  77, ours  48, +0.69 (0.03) s | gaps  5770: MLB   4, ours   2, +0.57 (0.04) s | center  3195: MLB   3, ours   2, +0.26 (0.06) s
+24-25 10 to 20 | lines  2100: MLB  79, ours  70, +0.44 (0.04) s | gaps  7660: MLB  19, ours  20, -0.08 (0.14) s | center  3432: MLB  15, ours  14, +0.21 (0.13) s
+24-25 20 up | lines  1330: MLB  65, ours  68, -0.10 (0.05) s | gaps  3373: MLB  45, ours  45, +0.03 (0.11) s | center  1589: MLB  35, ours  33, +0.15 (0.14) s
+2026 under 10 | lines   591: MLB  74, ours  48, +0.63 (0.04) s | gaps  2810: MLB   4, ours   2, +0.55 (0.05) s | center  1568: MLB   3, ours   2, +0.22 (0.10) s
+2026 10 to 20 | lines   966: MLB  77, ours  69, +0.37 (0.06) s | gaps  3713: MLB  18, ours  18, -0.13 (0.18) s | center  1654: MLB  14, ours  13, +0.22 (0.18) s
+2026 20 up | lines   637: MLB  70, ours  70, +0.03 (0.06) s | gaps  1712: MLB  44, ours  43, +0.07 (0.14) s | center   804: MLB  35, ours  34, +0.22 (0.16) s

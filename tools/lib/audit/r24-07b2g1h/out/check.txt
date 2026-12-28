@@ -1,0 +1,4 @@
+m6 place slope, middle, ours less MLB, 23 cells: mean +0.73 (fastballs +0.78, slow +0.70; own hand +1.08, other +0.40), rms 0.94, rms about the mean 0.59, over in 20
+m7 place slope, middle, ours less MLB, 23 cells: mean +0.89 (fastballs +1.00, slow +0.83; own hand +1.27, other +0.53), rms 1.07, rms about the mean 0.61, over in 22
+m6 the miss 2026 less 24-25, 10 50 90: mean of the other 23 cells [-0.61 -0.72 -0.74] spread [0.66 0.56 0.67] | LvL sinker [-2.2 -0.9 -0.6] | middles that fell: 21 | LvL sinker less the others' mean: 24-25 [3.  2.  0.6] 2026 [1.4  1.82 0.74]
+m7 the miss 2026 less 24-25, 10 50 90: mean of the other 23 cells [-0.68 -0.69 -0.71] spread [0.67 0.53 0.56] | LvL sinker [-2.5 -1.1 -1. ] | middles that fell: 21 | LvL sinker less the others' mean: 24-25 [3.08 2.1  1.11] 2026 [1.26 1.69 0.82]

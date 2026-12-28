@@ -1,0 +1,15 @@
+(2024, 2025) feet farther than MLB at the same seconds (10 and 90 of plays drawn again) | d: our balls through charged by direction | n: to the nearest | c: no fielder of ours at all: MLB's own plays, balls through charged by direction, against MLB's as Savant charges them
+  85 up, all   3B hole   d  +4.0 (+3.3 +4.7) n 2442 | n  +4.4 (+3.9 +5.0) n 2442 | c  +1.9 (+1.4 +2.4) n 2442
+  85 up, all   3B line   d  +0.1 (-0.5 +0.7) n 1573 | n  +0.4 (-0.3 +1.1) n 1573 | c  -0.7 (-1.4 +0.1) n 1573
+  85 up, all   SS hole   d  +0.9 (+0.2 +1.7) n 1498 | n  -1.6 (-2.2 -0.9) n 1498 | c  -0.9 (-1.7 +0.1) n 1498
+  85 up, all   SS middle d  +1.5 (+0.8 +2.1) n 1677 | n  +0.3 (-0.3 +1.1) n 1677 | c  +0.4 (-0.2 +0.9) n 1677
+  85 up, all   2B middle d  +0.7 (+0.0 +1.4) n 1911 | n  -0.5 (-1.0 +0.0) n 1911 | c  -0.1 (-0.7 +0.4) n 1911
+  85 up, all   2B first  d  +2.0 (+1.3 +2.7) n 1553 | n  -1.6 (-2.5 -0.8) n 1553 | c  -0.1 (-1.0 +0.7) n 1553
+  85 up, vs R  3B hole   d  +3.1 (+2.4 +3.9) n 1982 | n  +4.0 (+3.2 +4.5) n 1982 | c  +1.3 (+0.8 +2.0) n 1982
+  85 up, vs R  3B line   d  +1.0 (+0.3 +1.6) n 1278 | n  +1.5 (+0.6 +2.2) n 1278 | c  +0.4 (-0.2 +1.1) n 1278
+  85 up, vs L  3B hole   d  +9.6 (+7.5 +11.5) n  460 | n  +6.4 (+4.4 +8.4) n  460 | c  +3.4 (+2.6 +4.5) n  460
+  85 up, vs L  3B line   d  -2.1 (-3.4 -0.9) n  295 | n  -2.4 (-3.8 -1.1) n  295 | c  -3.9 (-5.1 -2.7) n  295
+  85 to 98     3B hole   d  +3.6 (+2.8 +4.3) n 1284 | n  +3.8 (+3.2 +4.5) n 1284 | c  +3.0 (+2.1 +3.9) n 1284
+  85 to 98     3B line   d  +0.6 (-0.1 +1.4) n  872 | n  +0.9 (-0.1 +1.8) n  872 | c  -0.0 (-0.9 +0.9) n  872
+  98 up        3B hole   d  +4.2 (+3.3 +5.2) n 1158 | n  +4.8 (+4.0 +5.6) n 1158 | c  +1.4 (+0.8 +2.1) n 1158
+  98 up        3B line   d  -0.6 (-1.6 +0.4) n  701 | n  -0.2 (-1.1 +0.7) n  701 | c  -1.3 (-2.4 -0.3) n  701

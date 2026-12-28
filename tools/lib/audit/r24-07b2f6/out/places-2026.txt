@@ -1,0 +1,18 @@
+(2026,) nobody on; third short second; seconds left, from:   -9.0   0.0   0.3   0.5   0.7   0.9   1.1   1.3   1.6   2.0
+-30 to 10, 50 to 80 mph
+   tracked  hits of 100    .    20    13    16    10     8     5     4     4     5 | share    1    2    2    6   11   17   21   26   12    2 | middle left 1.21, met at  111  123  135  145  153
+   written  hits of 100    .    .     9    13    10    11    11     5     4     4 | share    1    1    2    4    6    9   14   24   25   15 | middle left 1.47, met at   96  111  125  137  147
+   ours     hits of 100   100    92    81    61    39    20    12     6     3     2 | share    0    0    0    1    3    6   11   27   36   14 | middle left 1.60, met at  100  109  121  131  139
+-30 to 10, 80 to 90
+   tracked  hits of 100    .    .    .    .    18     9     9     8     4     4 | share    0    0    0    1    2    7   14   33   34    9 | middle left 1.54, met at  115  127  141  150  155
+   written  hits of 100    .    .    .    .    18     8    12     9     4     3 | share    1    1    1    1    2    3    7   21   37   27 | middle left 1.75, met at  101  115  132  143  155
+   ours     hits of 100    .    .    .    74    62    37    24     9     5     3 | share    0    0    0    0    1    3    6   21   40   29 | middle left 1.79, met at  108  118  129  138  147
+-30 to 10, 90 up
+   tracked  hits of 100    .    .    .    .    .    21    14     9     6     7 | share    0    0    0    0    1    2    7   21   40   29 | middle left 1.78, met at  122  136  146  152  157
+   written  hits of 100    .    .    52    24    22    12    18    10     7     4 | share    0    1    1    1    1    2    4   13   31   45 | middle left 1.94, met at  108  124  138  148  164
+   ours     hits of 100    .    .    .    93    74    58    32    15     6     5 | share    0    0    0    0    0    1    3   12   36   47 | middle left 1.97, met at  114  125  135  145  153
+chops, 50 to 90
+   tracked  hits of 100    .    .    .    .    28    30    26    22    23    35 | share    0    0    1    2    4   10   15   31   28    7 | middle left 1.46, met at   84   96  109  121  132
+   written  hits of 100    .    .    .    15    21    16    29    22    22    35 | share    1    1    1    2    4    7   10   23   29   22 | middle left 1.61, met at   71   87  103  119  132
+   ours     hits of 100    .    .    60    56    43    34    22    14     7     5 | share    0    0    1    2    5   10   17   31   28    6 | middle left 1.45, met at   89   97  107  118  127
+where they start, middle feet from home (tracked plays; ours): 3B R: 124 123 3B L: 126 125 SS R: 146 148 SS L: 151 152 2B R: 152 153 2B L: 146 147 1B R: 117 114 1B L: 127 125

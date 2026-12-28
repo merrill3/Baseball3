@@ -1,0 +1,46 @@
+## 2024-25
+  MLB   all kinds, touched       mph an inch of place +0.246 (0.002) r +0.41 | place an mph +0.679 (0.007) r +0.41 | direction an mph +1.064 (0.013) r +0.38
+  MLB   all kinds, ALL swings    mph an inch of place +0.175 (0.002) r +0.31 | place an mph +0.608 (0.008) r +0.31 | direction an mph +0.956 (0.014) r +0.30
+  MLB   fastballs, touched       mph an inch of place +0.326 (0.003) r +0.53 | place an mph +0.873 (0.007) r +0.53 | direction an mph +1.433 (0.014) r +0.49
+  MLB   fastballs, ALL           mph an inch of place +0.291 (0.002) r +0.52 | place an mph +0.880 (0.007) r +0.52 | direction an mph +1.485 (0.014) r +0.49
+  MLB   slow, touched            mph an inch of place +0.162 (0.003) r +0.28 | place an mph +0.459 (0.008) r +0.28 | direction an mph +0.629 (0.015) r +0.25
+  MLB   slow, ALL                mph an inch of place +0.090 (0.003) r +0.14 | place an mph +0.354 (0.011) r +0.14 | direction an mph +0.445 (0.019) r +0.12
+  MLB   no strikes, touched      mph an inch of place +0.241 (0.003) r +0.43 | place an mph +0.731 (0.008) r +0.43 | direction an mph +1.167 (0.015) r +0.40
+  MLB   two strikes, touched     mph an inch of place +0.252 (0.003) r +0.40 | place an mph +0.637 (0.008) r +0.40 | direction an mph +0.981 (0.014) r +0.37
+  MLB   LvL, touched             mph an inch of place +0.268 (0.006) r +0.44 | place an mph +0.735 (0.017) r +0.44 | direction an mph +1.177 (0.032) r +0.42
+  MLB   speed against the usual by place (10 16 22 28 34 40): fastballs -4.7 -3.1 -1.6 +0.0 +1.6 +2.9 +3.7 | slow -5.5 -4.0 -2.5 -1.1 +0.0 +0.8 +0.5
+  ours  all kinds, touched       mph an inch of place +0.155 (0.002) r +0.20 | place an mph +0.362 (0.004) r +0.20 | direction an mph +0.575 (0.006) r +0.19
+  ours  all kinds, ALL swings    mph an inch of place +0.090 (0.001) r +0.13 | place an mph +0.292 (0.004) r +0.13 | direction an mph +0.467 (0.006) r +0.13
+  ours  fastballs, touched       mph an inch of place +0.245 (0.002) r +0.33 | place an mph +0.516 (0.005) r +0.33 | direction an mph +0.837 (0.008) r +0.29
+  ours  fastballs, ALL           mph an inch of place +0.179 (0.002) r +0.27 | place an mph +0.442 (0.004) r +0.27 | direction an mph +0.718 (0.007) r +0.24
+  ours  slow, touched            mph an inch of place +0.066 (0.002) r +0.06 | place an mph +0.170 (0.005) r +0.06 | direction an mph +0.243 (0.007) r +0.06
+  ours  slow, ALL                mph an inch of place +0.031 (0.001) r +0.01 | place an mph +0.128 (0.005) r +0.01 | direction an mph +0.184 (0.008) r +0.02
+  ours  no strikes, touched      mph an inch of place +0.150 (0.002) r +0.20 | place an mph +0.353 (0.005) r +0.20 | direction an mph +0.569 (0.009) r +0.18
+  ours  two strikes, touched     mph an inch of place +0.157 (0.002) r +0.20 | place an mph +0.359 (0.005) r +0.20 | direction an mph +0.566 (0.008) r +0.19
+  ours  LvL, touched             mph an inch of place +0.160 (0.004) r +0.21 | place an mph +0.373 (0.009) r +0.21 | direction an mph +0.613 (0.016) r +0.19
+  ours  speed against the usual by place (10 16 22 28 34 40): fastballs -3.1 -1.8 -0.7 +0.3 +1.0 +1.5 +1.7 | slow -4.0 -2.5 -1.3 -0.5 +0.1 +0.3 -0.2
+## 2026
+  MLB   all kinds, touched       mph an inch of place +0.252 (0.003) r +0.43 | place an mph +0.713 (0.007) r +0.43 | direction an mph +1.137 (0.015) r +0.40
+  MLB   all kinds, ALL swings    mph an inch of place +0.180 (0.002) r +0.33 | place an mph +0.636 (0.008) r +0.33 | direction an mph +1.018 (0.017) r +0.32
+  MLB   fastballs, touched       mph an inch of place +0.333 (0.003) r +0.55 | place an mph +0.925 (0.009) r +0.55 | direction an mph +1.540 (0.019) r +0.52
+  MLB   fastballs, ALL           mph an inch of place +0.299 (0.003) r +0.54 | place an mph +0.930 (0.009) r +0.54 | direction an mph +1.590 (0.019) r +0.53
+  MLB   slow, touched            mph an inch of place +0.164 (0.003) r +0.28 | place an mph +0.474 (0.009) r +0.28 | direction an mph +0.657 (0.017) r +0.26
+  MLB   slow, ALL                mph an inch of place +0.091 (0.003) r +0.14 | place an mph +0.361 (0.011) r +0.14 | direction an mph +0.455 (0.021) r +0.12
+  MLB   no strikes, touched      mph an inch of place +0.242 (0.003) r +0.44 | place an mph +0.757 (0.010) r +0.44 | direction an mph +1.239 (0.020) r +0.42
+  MLB   two strikes, touched     mph an inch of place +0.260 (0.003) r +0.42 | place an mph +0.670 (0.008) r +0.42 | direction an mph +1.046 (0.016) r +0.39
+  MLB   LvL, touched             mph an inch of place +0.266 (0.006) r +0.43 | place an mph +0.742 (0.016) r +0.43 | direction an mph +1.210 (0.029) r +0.42
+  MLB   speed against the usual by place (10 16 22 28 34 40): fastballs -5.1 -3.3 -1.7 -0.1 +1.6 +2.9 +3.7 | slow -5.8 -4.2 -2.7 -1.2 +0.1 +0.8 +0.5
+## exit speed by pair: fair balls, MLB; the bench's less it (10 50 90, 95 up of 100) | bat speed MLB 10 50 90, less it | then the bench's swings weighted to MLB's bat speed in that pair; and to its place too
+  all       RvR 68.8 91.2 104.6 | -0.2 +0.3 +0.0 +0.8 | bat 64.9 71.9 77.8 less -1.3 -0.7 -0.7 | same bat +0.9 +1.3 +0.6 +3.5 | bat and place +0.7 +1.1 +0.5 +3.1
+  all       RvL 70.4 91.7 104.7 | -1.3 +0.1 -0.2 +0.2 | bat 65.2 72.1 77.9 less -1.4 -0.8 -0.8 | same bat -0.2 +1.1 +0.4 +3.1 | bat and place -0.5 +1.0 +0.3 +2.7
+  all       LvL 67.5 89.9 104.0 | +0.7 +1.2 +0.2 +2.8 | bat 63.4 71.2 77.4 less +0.1 +0.0 -0.3 | same bat +0.6 +1.2 +0.3 +2.8 | bat and place +0.5 +1.1 +0.2 +2.4
+  all       LvR 70.9 91.9 104.7 | -0.4 +0.5 +0.2 +1.6 | bat 64.5 71.7 77.6 less -0.8 -0.4 -0.4 | same bat +0.2 +1.0 +0.5 +3.0 | bat and place +0.1 +0.9 +0.4 +2.6
+  fastballs RvR 70.5 93.4 105.4 | -0.1 -1.0 -0.3 -2.5 | bat 65.4 72.1 77.8 less -2.3 -1.2 -0.9 | same bat +1.9 +0.6 +0.6 +2.1 | bat and place +2.0 +0.6 +0.6 +2.1
+  fastballs RvL 73.3 93.6 105.4 | +0.1 +0.0 -0.0 -0.3 | bat 65.3 72.0 77.7 less -1.3 -0.7 -0.5 | same bat +1.1 +0.8 +0.5 +2.4 | bat and place +1.1 +0.8 +0.4 +2.3
+  fastballs LvL 67.8 91.6 104.9 | +1.2 +0.2 -0.2 +0.5 | bat 63.8 71.3 77.5 less -0.7 -0.4 -0.6 | same bat +2.0 +0.7 +0.2 +2.3 | bat and place +2.0 +0.8 +0.2 +2.2
+  fastballs LvR 74.2 93.6 105.4 | -0.2 +0.4 +0.3 +1.3 | bat 64.6 71.6 77.4 less -0.7 -0.3 -0.2 | same bat +0.4 +0.8 +0.6 +2.6 | bat and place +0.5 +0.8 +0.5 +2.5
+  slow      RvR 67.3 88.6 103.6 | -0.9 +1.4 +0.1 +3.2 | bat 64.1 71.6 77.7 less -0.3 -0.1 -0.4 | same bat -0.7 +1.6 +0.3 +3.9 | bat and place -0.8 +1.4 +0.2 +3.4
+  slow      RvL 68.0 89.2 103.5 | -2.9 +0.1 -0.3 -0.1 | bat 64.9 72.1 78.1 less -1.6 -0.8 -1.0 | same bat -1.9 +1.3 +0.4 +2.9 | bat and place -2.2 +1.1 +0.3 +2.4
+  slow      LvL 66.9 87.5 102.5 | -0.4 +2.3 +0.7 +4.4 | bat 62.5 70.9 77.3 less +1.3 +0.6 +0.1 | same bat -1.5 +1.5 +0.5 +2.5 | bat and place -1.3 +1.1 +0.2 +1.9
+  slow      LvR 68.7 89.9 103.7 | -1.3 +0.5 +0.1 +1.2 | bat 64.3 71.7 77.7 less -1.0 -0.4 -0.6 | same bat -0.8 +1.0 +0.4 +2.6 | bat and place -0.9 +0.9 +0.3 +2.1
+hitters' own bat speed, MLB, swings' mean by pair: RvR 70.91 (usual 71.07) RvL 71.14 (usual 70.83) LvL 70.04 (usual 71.04) LvR 70.77 (usual 70.56)

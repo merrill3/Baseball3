@@ -1,0 +1,18 @@
+24-25  under 10  left  listed  347: went 75, Savant's chance 65, ours 45: seconds missing by Savant's chance +0.45, by what they did +0.67 | listed, of those who went 43 of 100, of those held 81
+24-25  under 10  right listed  266: went 52, Savant's chance 48, ours 42: seconds missing by Savant's chance +0.16, by what they did +0.26 | listed, of those who went 44 of 100, of those held 78
+24-25  10 to 20  left  listed  575: went 70, Savant's chance 64, ours 67: seconds missing by Savant's chance -0.11, by what they did +0.13 | listed, of those who went 45 of 100, of those held 72
+24-25  10 to 20  right listed  480: went 66, Savant's chance 61, ours 63: seconds missing by Savant's chance -0.12, by what they did +0.14 | listed, of those who went 42 of 100, of those held 78
+2026   under 10  left  listed  189: went 68, Savant's chance 53, ours 43: seconds missing by Savant's chance +0.25, by what they did +0.57 | listed, of those who went 47 of 100, of those held 78
+2026   under 10  right listed  126: went 48, Savant's chance 44, ours 43: seconds missing by Savant's chance +0.04, by what they did +0.15 | listed, of those who went 36 of 100, of those held 87
+2026   10 to 20  left  listed  258: went 67, Savant's chance 58, ours 59: seconds missing by Savant's chance -0.03, by what they did +0.30 | listed, of those who went 45 of 100, of those held 78
+2026   10 to 20  right listed  236: went 65, Savant's chance 58, ours 66: seconds missing by Savant's chance -0.40, by what they did -0.03 | listed, of those who went 42 of 100, of those held 75
+all    under 10  left  listed  536: went 72, Savant's chance 61, ours 44: seconds missing by Savant's chance +0.38, by what they did +0.63 | listed, of those who went 44 of 100, of those held 80
+all    under 10  right listed  392: went 51, Savant's chance 47, ours 42: seconds missing by Savant's chance +0.12, by what they did +0.22 | listed, of those who went 41 of 100, of those held 81
+all    10 to 20  left  listed  833: went 69, Savant's chance 62, ours 64: seconds missing by Savant's chance -0.09, by what they did +0.19 | listed, of those who went 45 of 100, of those held 74
+all    10 to 20  right listed  716: went 66, Savant's chance 60, ours 64: seconds missing by Savant's chance -0.21, by what they did +0.08 | listed, of those who went 42 of 100, of those held 77
+
+crossed, all years: ours before the wall (under a tenth of its tosses at it) or at it (half up)
+  under 10  left  before   758: MLB  78, ours  35, +0.83 (0.04) s | at the wall   166: MLB  95, ours  90, +0.51 (0.22) s
+  under 10  right before   492: MLB  58, ours  33, +0.50 (0.04) s | at the wall   142: MLB  87, ours  91, -0.35 (0.23) s
+  10 to 20  left  before   536: MLB  55, ours  35, +0.45 (0.05) s | at the wall   892: MLB  92, ours  92, -0.02 (0.13) s
+  10 to 20  right before   434: MLB  53, ours  35, +0.44 (0.05) s | at the wall   837: MLB  90, ours  91, -0.16 (0.11) s

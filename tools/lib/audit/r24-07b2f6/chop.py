@@ -1,0 +1,4 @@
+# 7b2f6b (573), 4: chops (launch under -30, 50 to 90 mph) on one bounce arm, MLB's balls on that arm's own clock beside ours: where met, seconds to spare, hits of 100, by speed and by seconds left.   CLOCK=/root/w/time-ARM.pkl python3 -W ignore chop.py ARM [YEARS=2026]
+from lib66 import *; from margin import add; P=[.1,.25,.5,.75,.9]; LB=np.array([-9,.5,.7,.9,1.1,1.3,1.6,2.,9])
+for n,d in (('MLB',mlbplays()),(ARM[0],ourplays(ARM[0]))):
+    x=d[(d.la<-30)&(d.ev>=50)&(d.ev<90)&(d.pos>=4)]; t=100*wm(x.thru,x.w); x=x[~x.thru]; y=add(x); y=y[y.b==0]; k=np.digitize(y.left,LB)-1; print('%-5s met %s | to spare %s | hits %.1f; at 50 60 70 80 mph %s | gets by %.1f | hits by seconds left (under .5, .5 .7 .9 1.1 1.3 1.6 2) %s'%(n,f5(wq(x.pd,x.w,P)),f5(wq(x.spare,x.w,P),'%.2f'),100*wm(x.hit>0,x.w),f5([100*wm(x.hit[(x.ev>=a)&(x.ev<a+10)]>0,x.w[(x.ev>=a)&(x.ev<a+10)]) for a in (50,60,70,80)]),t,f5([wm(y.h[k==i],y.w[k==i]) if (k==i).sum()>=30 else np.nan for i in range(8)])))

@@ -1,0 +1,5 @@
+  m8's           numbers 1.616 1.616 1.616 1.616 | inches a ms -0.567 -0.524 -0.465 -0.444
+  by proportion  numbers 1.222 1.203 1.011 1.502 | inches a ms -0.430 -0.396 -0.305 -0.414
+  corrected      numbers 1.217 1.183 0.959 1.500 | inches a ms -0.429 -0.390 -0.291 -0.413
+  MLB -0.429 -0.390 -0.291 -0.413 (errors 0.016 0.030 0.021 0.028); error of the numbers 0.05 0.10 0.08 0.10
+  ms added to keep each class's middle [np.float64(-0.126), np.float64(-0.271), np.float64(0.287), np.float64(0.055)] | speed power 0.21

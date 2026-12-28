@@ -1,0 +1,40 @@
+22217 plays, 85 mph up
+
+The cells' distance less Savant's own, feet (5 25 50 75 95), by Savant's side:
+  hole   9705   -9.0  -3.0  +1.0  +6.2 +12.0
+  line   5352  -10.0  -3.0  -1.0  +6.2 +12.0
+  in     5456  -10.0  -5.0  +2.0  +7.0 +12.0
+  back   1704  -10.0  -3.9  +0.5  +4.6 +10.5
+
+In each cell of feet aside from the cells (plus: toward the hole), Savant's own: its distance 10 50 90, its side of 100 (hole line in back), outs of 100
+   -27 to  -20 24-25   973 |   10   16   25 |   0  75  16   9 |  30
+   -27 to  -20 2026   496 |   10   15   25 |   0  73  17   9 |  34
+   -20 to  -15 24-25   178 |   12   26   64 |   0  13  45  42 |  76
+   -20 to  -15 2026    85 |   12   24   53 |   0  16  48  35 |  80
+   -15 to  -10 24-25   736 |    4   11   19 |   1  81  11   7 |  48
+   -15 to  -10 2026   339 |    5   12   21 |   1  79   8  12 |  46
+   -10 to   -5 24-25  1563 |    4    9   18 |   0  33  62   4 |  79
+   -10 to   -5 2026   676 |    3    9   18 |   1  27  66   5 |  82
+    -5 to   +0 24-25    50 |   12   36   90 |   2   8  18  72 |  84
+    +0 to   +5 24-25  5304 |    1    5   12 |  39  32  27   1 |  83
+    +0 to   +5 2026  2382 |    1    5   12 |  38  31  30   1 |  82
+    +5 to  +10 24-25   822 |    4   10   18 |  82   2   6  10 |  68
+    +5 to  +10 2026   385 |    4    9   17 |  84   2   4  11 |  69
+   +10 to  +15 24-25  2503 |    5   13   20 |  70   0  28   2 |  56
+   +10 to  +15 2026  1070 |    5   13   20 |  70   0  28   2 |  54
+   +15 to  +20 24-25    83 |   19   30   79 |  20   0  29  51 |  65
+   +15 to  +20 2026    50 |   19   30   71 |  20   0  32  48 |  74
+   +20 to  +27 24-25  2237 |   10   17   24 |  89   0   8   3 |  32
+   +20 to  +27 2026   989 |   10   18   24 |  90   0   7   2 |  28
+
+By Savant's own side and distance: what the cells say of feet aside (10 50 90), and the share the cells put on the WRONG side
+  hole   0- 5 ft  1942 |  +0.0  +0.0 +11.5 | wrong side   1 of 100
+  hole   5-10 ft  2128 |  +0.0  +8.5 +20.6 | wrong side   0 of 100
+  hole  10-15 ft  2168 |  +0.0 +12.1 +21.1 | wrong side   0 of 100
+  hole  15-20 ft  2077 | +11.6 +20.7 +21.1 | wrong side   0 of 100
+  hole  20-30 ft  1344 | +12.1 +21.0 +32.7 | wrong side   0 of 100
+  line   0- 5 ft  1876 |  -0.0  -0.0  +8.9 | wrong side   1 of 100
+  line   5-10 ft  1265 |  -0.0  -0.0 +12.7 | wrong side   1 of 100
+  line  10-15 ft  1024 |  -0.0 +12.1 +21.0 | wrong side   0 of 100
+  line  15-20 ft   752 |  +8.9 +20.7 +21.0 | wrong side   0 of 100
+  line  20-30 ft   341 | +20.0 +21.0 +33.4 | wrong side   0 of 100

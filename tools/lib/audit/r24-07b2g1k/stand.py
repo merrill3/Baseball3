@@ -1,0 +1,12 @@
+# 7b2g1k job 2: the tracked place along the bat starts at the hitter's body, not at the hands.  How much of its spread is the hitter's own, and what does an inch cost once that is out?  MLB's fair balls; m8's beside.   python3 -W ignore stand.py
+from jamlib import *
+for Y in ((2024,2025),(2026,)):
+    d=get(Y); d['cell']=d.pt*30+np.digitize(d.ins,[-.5,0,.25,.5,.75])*5+np.digitize(d.z,[1.75,2.25,2.75,3.25]); e=ours(d,{**M8,'seed':1},'js2').assign(cell=d.cell.values,ins=d.ins.values,corner=d.corner.values); e['batter']=e.hid; e['bat_speed']=e.bat
+    print('##',Y)
+    for n,x in (('MLB',d),('m8',e)):
+        x=x[(x.c==2)&x.sq.notna()&x.al.notna()].copy(); x=x[x.groupby('batter').al.transform('size')>=100]; dm=lambda v:v-v.groupby(x.cell).transform('mean'); x['a']=dm(x.al); x['s']=100*dm(x.sq); h=x.groupby('batter').agg(a=('a','mean'),v=('a','var'),n=('a','size'),s=('s','mean')); own=np.sqrt(max(0,np.var(h.a)-(h.v/h.n).mean()))
+        x['aw']=x.a-x.a.groupby(x.batter).transform('mean'); x['al2']=x.al-x.a.groupby(x.batter).transform('mean'); x['sw']=x.s-x.s.groupby(x.batter).transform('mean'); f=lambda m,u,v:np.polyfit(x[u][m]-x[u][m].groupby(x.cell[m]).transform('mean'),x[v][m]-x[v][m].groupby(x.cell[m]).transform('mean'),1)[0]
+        I=(x.ins>.25)&(x.al2<34); print('  %-4s %d hitters: spread of the place inside a cell %.1f in: the hitter\'s own %.1f, from swing to swing %.1f'%(n,len(h),x.a.std(),own,x.aw.std())); print('       points kept an inch, over .25 ft inside and short of 34: ball by ball %.2f, inside one hitter %.2f; from hitter to hitter (all balls) %.2f'%(f(I,'a','s'),f(I,'aw','sw'),np.polyfit(h.a,h.s,1,w=np.sqrt(h.n))[0]))
+        for lab,m in (('corner sinkers',x.corner&(x.k==1)),('other sinkers',~x.corner&(x.k==1)),('corner four-seam',x.corner&(x.k==0)),('other four-seam',~x.corner&(x.k==0))):
+            y=x[m]; print('       %-17s place with the hitter\'s own taken out 5..95 %s | sq up by it: %s'%(lab,T(y.al2.quantile(Q7),'%4.1f'),' '.join('%d-%d %.0f'%(a,b,100*(w.sq>=.8).mean()) if len(w)>60 else '%d-%d .'%(a,b) for a,b in ((0,18),(18,22),(22,26),(26,30),(30,34),(34,38),(38,42),(42,46),(46,60)) for w in [y[(y.al2>=a)&(y.al2<b)]])))
+        r=np.corrcoef(x.groupby('batter').off.mean(),h.a)[0,1] if n=='MLB' else np.nan; print('       r of a hitter\'s own place with how far from the body that hitter meets the ball sideways: %.2f'%r) if n=='MLB' else None

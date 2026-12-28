@@ -1,0 +1,14 @@
+## exit speed by pair: fair balls, MLB; the bench's less it (10 50 90, 95 up of 100) | bat speed MLB 10 50 90, less it | then the bench's swings weighted to MLB's bat speed in that pair; and to its place too
+  all       RvR 68.8 91.2 104.6 | -0.4 +0.3 +0.1 +0.7 | bat 64.9 71.9 77.8 less -1.4 -0.7 -0.7 | same bat +0.7 +1.2 +0.6 +3.4 | bat and place +0.6 +1.1 +0.6 +3.0
+  all       RvL 70.4 91.7 104.7 | -1.6 +0.0 -0.2 -0.4 | bat 65.2 72.1 77.9 less -1.5 -0.8 -0.7 | same bat -0.5 +1.0 +0.4 +2.6 | bat and place -0.8 +0.8 +0.3 +2.3
+  all       LvL 67.5 89.9 104.0 | +0.5 +1.2 +0.3 +2.6 | bat 63.4 71.2 77.4 less +0.0 +0.0 -0.3 | same bat +0.5 +1.2 +0.4 +2.6 | bat and place +0.4 +1.1 +0.3 +2.2
+  all       LvR 70.9 91.9 104.7 | -0.7 +0.3 +0.2 +1.3 | bat 64.5 71.7 77.6 less -0.9 -0.4 -0.4 | same bat +0.0 +0.9 +0.5 +2.8 | bat and place -0.1 +0.7 +0.3 +2.4
+  fastballs RvR 70.5 93.4 105.4 | -0.1 -0.9 -0.2 -2.4 | bat 65.4 72.1 77.8 less -2.4 -1.3 -0.9 | same bat +2.1 +0.7 +0.7 +2.5 | bat and place +2.1 +0.7 +0.7 +2.5
+  fastballs RvL 73.3 93.6 105.4 | -0.2 -0.1 -0.0 -0.7 | bat 65.3 72.0 77.7 less -1.3 -0.7 -0.5 | same bat +1.0 +0.7 +0.5 +2.0 | bat and place +1.0 +0.7 +0.5 +2.0
+  fastballs LvL 67.8 91.6 104.9 | +1.4 +0.3 +0.0 +0.9 | bat 63.8 71.3 77.5 less -0.8 -0.5 -0.6 | same bat +2.4 +1.0 +0.4 +2.8 | bat and place +2.5 +1.0 +0.3 +2.6
+  fastballs LvR 74.2 93.6 105.4 | -0.4 +0.3 +0.3 +1.2 | bat 64.6 71.6 77.4 less -0.8 -0.4 -0.2 | same bat +0.2 +0.7 +0.6 +2.6 | bat and place +0.4 +0.7 +0.5 +2.5
+  slow      RvR 67.3 88.6 103.6 | -1.2 +1.1 +0.1 +2.7 | bat 64.1 71.6 77.7 less -0.3 -0.1 -0.4 | same bat -1.0 +1.3 +0.3 +3.3 | bat and place -1.1 +1.1 +0.1 +2.8
+  slow      RvL 68.0 89.2 103.5 | -3.1 -0.2 -0.4 -0.8 | bat 64.9 72.1 78.1 less -1.6 -0.9 -1.0 | same bat -2.2 +0.9 +0.4 +2.3 | bat and place -2.6 +0.7 +0.2 +1.7
+  slow      LvL 66.9 87.5 102.5 | -0.8 +2.0 +0.7 +3.4 | bat 62.5 70.9 77.3 less +1.2 +0.6 +0.0 | same bat -1.8 +1.3 +0.4 +1.5 | bat and place -1.8 +0.9 +0.3 +0.9
+  slow      LvR 68.7 89.9 103.7 | -1.6 +0.2 +0.0 +0.5 | bat 64.3 71.7 77.7 less -1.0 -0.4 -0.6 | same bat -1.1 +0.7 +0.4 +2.0 | bat and place -1.2 +0.6 +0.3 +1.5
+hitters' own bat speed, MLB, swings' mean by pair: RvR 70.91 (usual 71.07) RvL 71.14 (usual 70.83) LvL 70.04 (usual 71.04) LvR 70.77 (usual 70.56)

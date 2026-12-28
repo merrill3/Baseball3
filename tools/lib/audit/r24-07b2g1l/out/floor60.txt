@@ -1,0 +1,33 @@
+## (2024, 2025) m8 itself: fails 4, past the draws' luck 3 | touched swings a cell: least 6307, middle 12432
+  (whole spread, 10 25 50 75 90, of 200 redraws)
+  MLB alone, pitchers redrawn                                fails  0  0  0  0  1 (mean 0.2) | past the draws' luck  0  0  0  0  0 (mean 0.0) | without the LvL sinker  0  0  0  0  1 ;  0  0  0  0  0
+  MLB alone, hitters redrawn                                 fails  0  0  0  0  0 (mean 0.1) | past the draws' luck  0  0  0  0  0 (mean 0.0) | without the LvL sinker  0  0  0  0  0 ;  0  0  0  0  0
+  MLB alone, both: ONE sample against the truth              fails  0  0  1  1  2 (mean 0.8) | past the draws' luck  0  0  0  0  1 (mean 0.2) | without the LvL sinker  0  0  0  1  2 ;  0  0  0  0  1
+  paired, same pitches, both: ONE sample against the truth   fails  0  0  0  1  2 (mean 0.8) | past the draws' luck  0  0  0  0  1 (mean 0.1) | without the LvL sinker  0  0  0  1  2 ;  0  0  0  0  0
+  MLB alone, both: one redraw against another                fails  1  1  3  5  6 (mean 3.1) | past the draws' luck  0  0  1  2  3 (mean 1.1) | without the LvL sinker  0  1  2  4  6 ;  0  0  1  2  2
+  half the pitchers against the other half                   fails  1  2  4  5  7 (mean 3.8) | past the draws' luck  0  1  1  2  3 (mean 1.5) | without the LvL sinker  1  2  3  5  6 ;  0  0  1  2  3
+  half the batters against the other half                    fails  0  1  2  4  6 (mean 2.7) | past the draws' luck  0  0  0  1  3 (mean 0.9) | without the LvL sinker  0  0  2  3  5 ;  0  0  0  1  2
+  fails most often, MLB alone: RvL slider middle 12 of 100 | RvR curve middle 12 of 100 | LvL four-seam middle 10 of 100 | LvL sinker middle 9 of 100 | RvL curve middle 8 of 100 | RvR cutter middle 6 of 100 | RvR change middle 4 of 100 | LvL slider middle 3 of 100 | LvR slider middle 2 of 100 | LvL sinker 10th 2 of 100 | RvL cutter middle 2 of 100 | RvL curve 90th 2 of 100
+    by percentile, gates a draw: 10th 0.1, middle 0.8, 90th 0.0
+  fails most often, paired: LvL four-seam middle 12 of 100 | LvL sinker middle 10 of 100 | RvR curve middle 10 of 100 | LvL slider middle 9 of 100 | RvL curve middle 8 of 100 | RvL slider middle 5 of 100 | RvL sinker middle 3 of 100 | RvR cutter middle 2 of 100 | LvL sinker 10th 2 of 100 | RvR change middle 2 of 100 | LvR slider middle 2 of 100 | LvR change middle 2 of 100
+    by percentile, gates a draw: 10th 0.0, middle 0.7, 90th 0.0
+## (2026,) m8 itself: fails 10, past the draws' luck 4 | touched swings a cell: least 3023, middle 6673
+  (whole spread, 10 25 50 75 90, of 200 redraws)
+  MLB alone, pitchers redrawn                                fails  0  0  1  1  2 (mean 0.9) | past the draws' luck  0  0  0  1  1 (mean 0.3) | without the LvL sinker  0  0  1  1  2 ;  0  0  0  1  1
+  MLB alone, hitters redrawn                                 fails  0  0  0  1  1 (mean 0.4) | past the draws' luck  0  0  0  0  0 (mean 0.0) | without the LvL sinker  0  0  0  0  1 ;  0  0  0  0  0
+  MLB alone, both: ONE sample against the truth              fails  0  1  2  3  4 (mean 2.0) | past the draws' luck  0  0  0  1  2 (mean 0.7) | without the LvL sinker  0  1  2  3  3 ;  0  0  0  1  2
+  paired, same pitches, both: ONE sample against the truth   fails  0  1  2  3  4 (mean 2.0) | past the draws' luck  0  0  0  1  2 (mean 0.7) | without the LvL sinker  0  1  2  3  3 ;  0  0  0  1  2
+  MLB alone, both: one redraw against another                fails  2  3  5  7 10 (mean 5.7) | past the draws' luck  0  1  2  4  5 (mean 2.5) | without the LvL sinker  2  3  5  7  9 ;  0  1  2  3  5
+  half the pitchers against the other half                   fails  3  4  6  8 10 (mean 6.1) | past the draws' luck  1  2  3  4  5 (mean 3.1) | without the LvL sinker  3  4  5  8 10 ;  1  2  3  4  5
+  half the batters against the other half                    fails  1  2  3  6  8 (mean 4.1) | past the draws' luck  0  1  1  2  4 (mean 1.8) | without the LvL sinker  1  2  3  5  7 ;  0  1  1  2  4
+  fails most often, MLB alone: RvL curve middle 27 of 100 | RvR curve middle 26 of 100 | RvL slider middle 14 of 100 | LvL sinker middle 12 of 100 | RvR change middle 12 of 100 | RvL curve 10th 12 of 100 | RvL sinker middle 10 of 100 | LvL four-seam middle 10 of 100 | RvL cutter middle 10 of 100 | LvL slider middle 8 of 100 | RvR change 10th 6 of 100 | RvL change middle 6 of 100
+    by percentile, gates a draw: 10th 0.3, middle 1.6, 90th 0.1
+  fails most often, paired: RvL curve middle 20 of 100 | RvR curve middle 18 of 100 | LvL four-seam middle 14 of 100 | RvR cutter middle 12 of 100 | LvL sinker middle 11 of 100 | RvR change middle 11 of 100 | LvL slider middle 10 of 100 | RvL curve 10th 10 of 100 | RvL slider middle 8 of 100 | RvR curve 10th 7 of 100 | RvR sinker middle 7 of 100 | RvL change middle 6 of 100
+    by percentile, gates a draw: 10th 0.3, middle 1.5, 90th 0.2
+## real years, no redraw: the first as the model, judged by the second (the draws' errors of the second)
+  MLB 2024-25 judged by 2026                     fails 2 (10th 0, middle 2, 90th 0), past the draws' luck 0 | RvR cutter middle -1.2 | LvL slider middle -1.1
+  MLB 2024 judged by 2025                        fails 0 (10th 0, middle 0, 90th 0), past the draws' luck 0 | 
+  the move itself, 2024-25 less 2026: mean 10 50 90   -0.3   -0.4   -0.4, spread 0.75 0.39 0.44
+  a perfect model of 2024-25 on 2026: the league's mean move, and luck by people (paired): fails  1  1  3  5  7, past  0  0  1  2  3
+  the same gate failed in both sets of years, MLB alone:  0  0  0  0  0 (some in 8 of 100 draws); past luck in both, in 1.0 of 100; with the league's move, failed  0  0  0  0  0
+  the same gate failed in both sets of years, paired:  0  0  0  0  0 (some in 4 of 100 draws); past luck in both, in 0.5 of 100; with the league's move, failed  0  0  0  0  0

@@ -1,0 +1,7 @@
+price of a try after the catch (one gone, two gone): third 0.67 0.89, home 0.74 0.33
+third to home, a fly   all                     24-25: +0.42 (0.03), within half a point +0.40 to +0.45; 2679 plays, went 89, 46 out || 2026: +0.47 (0.04), within half a point +0.45 to +0.50; 1324 plays, went 90, 20 out
+third to home, a fly   none out                24-25: +0.35 (0.06), within half a point +0.35 to +0.35; 797 plays, went 85, 7 out || 2026: +0.38 (0.07), within half a point +0.35 to +0.40; 383 plays, went 86, 6 out
+third to home, a fly   one out                 24-25: +0.46 (0.03), within half a point +0.45 to +0.45; 1882 plays, went 91, 39 out || 2026: +0.51 (0.05), within half a point +0.50 to +0.55; 941 plays, went 92, 14 out
+second to third, a fly all                     24-25: +0.08 (0.02), within half a point +0.05 to +0.05; 5725 plays, went 37, 41 out || 2026: +0.10 (0.04), within half a point +0.10 to +0.10; 2823 plays, went 36, 16 out
+second to third, a fly none out                24-25: +0.16 (0.04), within half a point +0.10 to +0.20; 2078 plays, went 43, 19 out || 2026: +0.15 (0.05), within half a point +0.15 to +0.15; 1006 plays, went 44, 12 out
+second to third, a fly one out                 24-25: +0.05 (0.03), within half a point +0.05 to +0.05; 3647 plays, went 33, 22 out || 2026: +0.09 (0.06), within half a point +0.10 to +0.10; 1817 plays, went 32, 4 out

@@ -19,12 +19,12 @@ def setup(p,extra=None):
     g=[0,6,17]; f=lambda a,x:float(np.interp(x,g,[a+0 for a in a]))
     k=lambda n:[f([q[n+'0'],q.get(n+'6',q[n+'0']+(q.get(n+'17',q[n+'0'])-q[n+'0'])*6/17),q.get(n+'17',q[n+'0'])],x) for x in G5]
     X=[-4]+G5; mid=[q['m%d'%x] for x in G5]; mid=[mid[0]+(mid[0]-mid[1])*4/3]+mid; w=lambda n:[k(n)[0]]+k(n)
-    t={'g':X,'mid':mid,'sd':w('s'),'late':q['late'],'count':q['count']}
+    t={'g':X,'mid':mid,'sd':w('s'),'late':q['late'],'count':q['count'],**({'count0':q['count0']} if 'count0' in q else {})}
     if 'a0' in q: t.update({'at':w('a'),'early':w('e'),'lateCost':[q['lc']]*6})
     t.update({x:q[x] for x in ('rise','toward','same','rr') if x in q})
     if 'more' in q: t['more']=q['more']
-    if 'upN' in q: t.update(up=[q['upN'],q.get('upS',q['upN'])],tow=[q['towN'],q.get('towS',q['towN'])],side=[q['sideN'],q.get('sideS',q['sideN'])],ch=q['ch'],ll=q.get('ll',0),llN=q.get('llN',0),fam=q.get('fam',0),sweep=q.get('sweep',0),hand=q.get('hand',0),ownp=q.get('ownp',0))   # 7b2g1c
-    return {'levers':lev,'time':t,'stand':q.get('stand',0),'camera':[q.get('camD',0),q.get('camC',0)],'tie':q.get('tie',0)}
+    if 'upN' in q: t.update(up=[q['upN'],q.get('upS',q['upN'])],tow=[q['towN'],q.get('towS',q['towN'])],side=[q['sideN'],q.get('sideS',q['sideN'])],ch=q['ch'],ll=q.get('ll',0),llN=q.get('llN',0),fam=q.get('fam',0),sweep=q.get('sweep',0),hand=q.get('hand',0),ownp=q.get('ownp',0),os=q.get('os',0),ang=q.get('ang',0),angs=q.get('angs',0))   # 7b2g1c
+    return {'levers':lev,'time':t,'stand':q.get('stand',0),'camera':[q.get('camD',0),q.get('camC',0)],'tie':q.get('tie',0),'turnside':q.get('turnside',0),'turnup':q.get('turnup',0)}
 SR=R2['SWING.steer']; K0=R2['SWING.hit.keep']; AL,TR=json.loads(subprocess.run(['node','-e',"const B=require('./tools/lib/load.js').loadCore();const o={};for(const t in B.tune.TYPE)o[t]=B.tune.TYPE[t].reach;console.log(JSON.stringify([Object.assign({velo:B.tune.SWING.veloSd,hittop:B.tune.SWING.hit.top},B.tune.SWING.along),o]))"],cwd=H+'/../../../..',capture_output=True,text=True).stdout)
 VS=AL['velo']; AL.pop('hittop'); TOP=R2['SWING.hit.top']; AF,AP,AA=AL['foot'],AL['per'],AL['at']; EV0=None
 BAT=dict(per=1.49,fast=.85,foot=2.97,up=-.51,mean=-.9,sd=5.5,climb=dict(at=9.3,per=.87,up=2.72,foot=-1.72,noise=.68))   # the bat's angles by the place, MLB's slopes inside one hitter (inside.py): no kinds
@@ -105,5 +105,6 @@ if __name__=='__main__':
         if 'one' in sys.argv: [p.pop(k,None) for k in ('upS','towS','sideS')]
         if 'twos' in sys.argv: p.pop('s6',None)
         if 'widen' in sys.argv: p.setdefault('s17',p['s0'])
+    HOLD.update(k for k in os.environ.get('HELD','').split() if k in p)   # 7b2g1h: numbers held at the start's
     H0={k:p[k] for k in HOLD}
     p,r=go(p,d,nm); assert all(p[k]==v for k,v in H0.items()); print('sum of squares',round((r**2).sum(),1),'numbers',len(p)); json.dump({k:round(float(v),4) for k,v in p.items()},open('out/door-%s.json'%nm,'w'),indent=0); print({k:round(float(v),2) for k,v in p.items()}); score(d,told(d,run(setup(p),nm)),nm)

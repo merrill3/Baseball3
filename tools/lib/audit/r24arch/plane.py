@@ -1,11 +1,23 @@
-# Do the bat's rise, direction and tilt lie on one tilted plane? tan(rise) = tan(tilt) sin(pull + a0), one number (state.md 509g).   python3 -I plane.py YEAR
-import pandas as pd,numpy as np,glob,sys; from multiprocessing import Pool; from scipy.optimize import minimize_scalar
-W='batter plate_z swing bunt bat_speed attack_angle attack_direction swing_path_tilt intercept_ball_minus_batter_pos_y_inches'.split(); D,R=np.degrees,np.radians
-def load(p): return pd.read_csv(p,sep='\t',usecols=W,low_memory=False)
-with Pool(4) as p: d=pd.concat(p.map(load,sorted(glob.glob('/root/b3-audit/ruled/pitches-%s-*'%sys.argv[1]))))
-for c in W: d[c]=pd.to_numeric(d[c],errors='coerce').astype(float)
-d=d[(d.swing==1)&(d.bunt!=1)&(d.bat_speed>55)].dropna().reset_index(drop=True); d['p']=-d.attack_direction; r=d.attack_angle.values; t,p=np.tan(R(d.swing_path_tilt.values)),d.p.values; f=lambda a:D(np.arctan(t*np.sin(R(p+a)))); m=lambda e:(lambda e:'middle miss %.2f, spread %.2f, bias %+.2f'%(np.median(abs(e)),e.std(),e.mean()))(e[np.isfinite(e)])
-a=minimize_scalar(lambda a:np.median(abs(r-f(a))),bounds=(0,40),method='bounded').x; print(sys.argv[1],len(d),'swings; the rise itself: spread %.2f'%r.std()); print('  one plane, a0 = %.1f:'%a,m(r-f(a)))
-o=(lambda s:np.where(abs(s)<1,D(np.arcsin(np.clip(s,-1,1)))-p,np.nan))(np.tan(R(r))/t); d['a0']=o; b=d.groupby('batter').a0.agg(['median','size']); k=b[b['size']>300]['median']; print('  a0 by hitter: middle %.1f, 10th to 90th %.1f to %.1f (%d hitters)'%(k.median(),*k.quantile([.1,.9]),len(k))); q=d.batter.map(b['median']).values; print('  a0 by hitter used:',m(r-f(q)))
-X=np.column_stack([np.ones(len(d)),p,d.swing_path_tilt,p*d.swing_path_tilt]); print('  a straight fit on direction and tilt, 4 numbers:',m(r-X@np.linalg.lstsq(X,r,rcond=None)[0])); y=d[W[-1]].values
-print('  a0 by depth <20 -26 -32 -38 >38:',d.groupby(np.digitize(y,[20,26,32,38])).a0.median().round(1).tolist(),'| by height <1.8 -2.4 -3 >3:',d.groupby(np.digitize(d.plate_z,[1.8,2.4,3])).a0.median().round(1).tolist())
+# Which plane are a pitch file's plate_x and plate_z on?  python3 -I plane.py FILE.tsv.gz [more files]
+# Savant's CSV notes say: through 2025 the front of the plate, from 2026 on its middle (state.md 572b). A file fetched at one time
+# needn't agree with one fetched at another, so check before 2026 is set beside 2024-25 by height or side.
+# It works the ball back from the plate to its release with the file's own speeds and pulls, at three planes, and prints how far each
+# is from plate_x and plate_z (inches, median). The plane that reads 0 is the file's.
+import sys
+import numpy as np, pandas as pd
+need = ['plate_x', 'plate_z', 'vx0', 'vy0', 'vz0', 'ax', 'ay', 'az', 'release_pos_x', 'release_pos_z', 'release_extension', 'release_pos_y']
+for f in sys.argv[1:]:
+    d = pd.read_csv(f, sep=None, engine='python', usecols=lambda c: c in need).dropna()
+    yrel = d.release_pos_y if 'release_pos_y' in d.columns else 60.5 - d.release_extension
+    a, b = .5 * d.ay, d.vy0
+    t_at = lambda y: (-b - np.sqrt(b * b - 4 * a * (50 - y))) / (2 * a)   # seconds from y = 50 ft (before it: negative)
+    tr = t_at(yrel)
+    z50 = d.release_pos_z - d.vz0 * tr - .5 * d.az * tr * tr
+    x50 = d.release_pos_x - d.vx0 * tr - .5 * d.ax * tr * tr
+    out = []
+    for name, y in (('front', 17 / 12), ('middle', 8.5 / 12), ('back', 0)):
+        t = t_at(y)
+        rz = (d.plate_z - (z50 + d.vz0 * t + .5 * d.az * t * t)) * 12
+        rx = (d.plate_x - (x50 + d.vx0 * t + .5 * d.ax * t * t)) * 12
+        out.append('%s: height %+.2f, side %+.2f' % (name, rz.median(), rx.median()))
+    print(f.split('/')[-1], len(d), '|', ' | '.join(out))
