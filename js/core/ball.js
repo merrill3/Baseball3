@@ -1130,9 +1130,9 @@
     for (const p of path.pts) if (p[4] >= B.infield) { passT = p[0]; break; }
     const start = (rn) => {
       if (rn.going) return { t: 0, s: rn.s0, v: rn.v0 };
-      if (twoOut) return { t: rn.run.read, s: rn.s0, v: rn.v0 };
+      if (twoOut) return { t: Math.max(0, rn.run.read - (H && rn.from === 1 ? H.quick || 0 : 0)), s: rn.s0, v: rn.v0 };
       if (inAir) {
-        if (airMargin + g.rng.normal(0, rn.run.judge * B.dropJudge) < -B.dropSure) return { t: rn.run.read * B.airRead + (H && rn.from === 2 ? H.wait : 0), s: rn.s0, v: 0 };
+        if (airMargin + g.rng.normal(0, rn.run.judge * B.dropJudge) < -B.dropSure) return { t: Math.max(0, rn.run.read * B.airRead + (H && rn.from === 2 ? H.wait : 0) - (H && rn.from === 1 ? H.jump || 0 : 0)), s: rn.s0, v: 0 };
         return { t: landT + rn.run.read * B.dropRead + (H && rn.from === 2 ? H.wait : 0), s: Math.max(rn.s0, B.halfway * 90), v: rn.run.speed * 0.4 };
       }
       if (rn.from === 2 && !forced[1] && dir < B.frontSp) return { t: Math.max(rn.run.read, passT + rn.run.read - (H ? H.front : 0)), s: rn.s0, v: 0 };
@@ -1140,7 +1140,7 @@
       return { t: rn.run.read, s: rn.s0, v: rn.v0 };
     };
     // What a runner asks on a hit. Under two out: more for third, and more for home from second.
-    const askOf = (rn, nb) => clockAsk(nb, g.outs, CK.sure) + (g.outs > 1 ? 0 : nb === 3 ? H.care : nb === 4 && rn.from === 2 ? H.dear : 0);
+    const askOf = (rn, nb) => clockAsk(nb, g.outs, CK.sure) + (g.outs > 1 ? (nb === 3 && rn.from === 1 ? H.tight || 0 : 0) : nb === 3 ? H.care : nb === 4 && rn.from === 2 ? H.dear : 0);
     const plans = [];
     let aheadEnd = 5;
     for (let i = 2; i >= 0; i--) {

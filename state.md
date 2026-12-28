@@ -30728,3 +30728,58 @@ Files: `tools/lib/audit/r24-07b2g6/` (`plan.md` told and got; `link1.py`, `fit1.
 - **Left for the double plays' own step (measured, named):** the third baseman's double plays (two on 40 of 100 throws to second; MLB 59); the first baseman's with men on first and second (two on 28.7 of 100; MLB 9.8); MLB takes first twice as often on a full count (29 of 100 against 13 to 15: the runner has left with the pitch).
 - 🚩 **Our infield never comes in.** Men on first and third: MLB goes home on 12 of 100, ours under 1; 621 saw the same from the starts (short and second 16 ft apart in depth, in or back, with a man on third). **Nothing in the game does it.** *Matching MLB's clubs is inside "match MLB" (Claude's default: a step after the double plays' own). Whether the owner, as the manager, calls it from the dugout is product design: for the owner, logged in the report, not designed.*
 - **Told and got (mine):** none told for 623 (the brief was written before I took up telling again in 625a).
+
+## 626. Step 7b2r5s: the runner on first's three words are in `js/`, off by default. **Every proof came as the brief says: the checksums, the four seasons file for file, and in a played season each word acted only where the sheet puts it. Left out, each is 0 and `hb10` plays as it did** (Dec 28, 2026; `claude/r24-07b2r5s`)
+
+**1. What is in `js/`**
+- `ball.js`, `hit` only, three lines, applied with the sheet's own `build97.py`. All three are for the runner on first:
+  - `jump`: he leaves sooner on a ball in the air that clearly drops, under two out.
+  - `quick`: he leaves sooner with two out.
+  - `tight`: with two out he asks more before he tries for third.
+- `tune.js`: the comment; `clock` stays `null`. A row in `ARCHITECTURE.md`. No draw, no number moved.
+
+**2. The proofs**
+| Proof | Came |
+|---|---|
+| Lever off, `gametest.js 1000 7` | `7aa3cff8`, all checks passed |
+| `h8`; `a8`; `g8` | `51818263`; `0798a1eb`; `eb4c1a9b` |
+| `hb10` (words absent), seeds 7 and 8 | `929c1c8b`, `b57b9d66` |
+| **`hb15`, seeds 7 and 8** | **`e53d1a7f`, `6e11bc86`** |
+| ... problems in the seven runs with an arm | 0 |
+| Seasons 591 to 594 with `hb15` | **32 of 32 files the same** |
+| Unit tests, two new | the sheet's asks (within .0015 s) and starts (within .005 s); pass |
+| `test.js`; boot check | all tests passed (409: 407 and the 2); passed |
+
+**The count** (`hb15`, seed 104; `r24-07b2r5s/out/words-hb15-104.json`)
+| Balls in play | Plays | `jump` | `quick` | `tight` |
+|---|---|---|---|---|
+| a runner on first, under two out, a hit | 5,960 | **2,605** | 0 | 0 |
+| a runner on first, two out, a hit | 4,206 | 0 | **3,623** | **3,852** |
+| a runner on first, no hit | 38,122 | 0 | 0 | 0 |
+| nobody on first | 110,266 | 0 | 0 | 0 |
+
+- Of the 6,228 plays with `jump` or `quick`, the drawn play has the runner leaving when the word says on all 5,585 that can be read. On the other 643 the word puts his start at contact itself, which the drawing doesn't mark.
+- **`hb10`, the same season: none of the three, on any play.**
+
+**3. My own decisions (each Claude's default)**
+- I broke the build five ways, and the tests failed each time: `quick` and `jump` for the runner on second too, `tight` at home too, a missing word not taken as 0, and `quick` starting him before contact.
+- The counter's first run named 184 plays as wrong. They were infield hits, which `groundBall` plays and the sheet leaves out: my rule was too strict. I mended the counter, not the build.
+
+**4. Not verified, and what to know**
+- No verdict and no gates read; seeds 585 to 590 weren't played here.
+- **`quick` is cut short for quick readers:** 639 of the 3,623 runners (18 of 100) would have left before contact, so they leave at contact and gain less than .15 s. The sheet's cap was set on the average runner's read of .2.
+- `jump`, `quick` and `tight` also act on hits an infielder runs down that go through `hit` (164, 299 and 242 of the counts above). The sheet says "every hit `hit()` handles".
+- `tight` is counted by play, not by base: that it is only at third is the unit test's word.
+
+**To test it:** `node tools/lib/audit/r24-07b2g1m/gameson.js tools/lib/audit/r24-07b2r5q/arms/hb15.json 1000 8`; `node tools/test.js ball`; the count's command is at the top of `tools/lib/audit/r24-07b2r5s/words.js`.
+
+**For the architect:** `ARCHITECTURE.md` changed, so the docs version must be bumped. Nothing merged, no pull request.
+
+### 626a. The architect's ruling on 626: accepted and merged; the runner on first's three words (`jump`, `quick`, `tight`) are in `js/`, off by default. No verdict yet (622a) (Dec 28, 2026)
+- **Replayed by me after the merge:** lever off `7aa3cff8`, all checks passed; `hb15` `e53d1a7f`, seed 8 `6e11bc86`; `hb10` `929c1c8b`, seed 8 `b57b9d66` (words absent: unchanged); `h8` `51818263`; `g8` `eb4c1a9b`; no problems in any. `node tools/test.js`: all 409 tests passed. The boot check passed.
+- **The diff read against the sheet's added part:** three lines in `hit` (`ball.js`), as written there; `tune.js` a comment only; `clock` stays null. A word absent is 0.
+- **592a's practice, met (the builder's count, `hb15`, seed 104):** `jump` on 2,605 plays, all hits under two out with a runner on first; `quick` on 3,623 and `tight` on 3,852, all hits with two out and a runner on first; none on any other play; with `hb10` never.
+- **To know (the builder's notes), named for 7b2r6's opening:**
+  1. **`quick` is cut short for quick readers:** 639 of its 3,623 runners would leave before contact, so they leave at contact and gain less than .15 s. *The size was measured as MLB less ours on average (.159), so ours gets a little less than was measured; small, and now known.*
+  2. The words also act on hits an infielder runs down that go through `hit` (164, 299, 242 plays), as the sheet has it; not in `groundBall`.
+- **The working base for the runner's next steps is one committed file: `tools/lib/audit/r24-07b2r5q/arms/hb15.json`.**
