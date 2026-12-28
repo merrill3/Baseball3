@@ -463,10 +463,12 @@ module.exports = function (t) {
   // A caught fly through the game's own path: AWY-SS on `from`, a swing that puts the ball in play, B3.ball.inPlay handing back a catch by pos
   // (code '1B': a single), and the game asks. taken: the sds of the normal draws after the play came back.
   const ask = (clock, from, pos, o) => {
-    o = o || {}; const bases = [null, null, null]; bases[from - 1] = 'AWY-SS';
+    o = o || {}; const bases = [null, null, null]; bases[from - 1] = o.half ? 'HOM-SS' : 'AWY-SS';
     const e = setup({ bases: bases, tune: (B3) => { B3.tune.BALL.clock = clock; B3.tune.ERR.ci = 0; } }, o.seed), { B3, g } = e, at = SPOT[pos], F = {}, taken = [], hit = o.code === '1B', was = [B3.pitch.resolve, B3.ball.inPlay];
+    if (o.half) g.bases = [null, null, null];
+    if (o.half) while (g.half === 0) B3.game.answer(g, B3.manager.cpu[g.pending.kind](g.pending, g)); // the home side: the CPU plays the top half out
     for (let k = 0; g.pending.kind !== 'swing'; k++) { assert.ok(k < 9, 'the first pitch comes'); const d = g.pending; B3.game.answer(g, d.kind === 'pitch' ? { type: d.pitches[0], x: 0, z: 2.5 } : null); }
-    e.place(); for (const p of ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF']) F[p] = [[0, 0, 0]]; F[pos] = [[0, at[0] * 1.05, at[1] * 1.05]];
+    e.place(); if (o.at) o.at(g); for (const p of ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF']) F[p] = [[0, 0, 0]]; F[pos] = [[0, at[0] * 1.05, at[1] * 1.05]];
     const meta = { catchT: 4, back: [0, 0, 0], fielder: pos, dist: Math.round(Math.hypot(at[0], at[1])), free: { t: 4, at: at, pos: pos } };
     const runners = [null, null, null]; runners[from - 1] = hit ? 4 : from;
     B3.pitch.resolve = () => ({ r: 'X', contact: { ev: 90, la: 40, sp: 0 } });
@@ -507,6 +509,26 @@ module.exports = function (t) {
   t.test('step 7b2r5j (lever, off): he asks for `plate` more before he tags for home, and nothing more for third', () => {
     const two = clockEnv(CLOCK2), run = { judge: two.B3.tune.RUN.judge }, want = { 3: [0.407, 0.203], 2: [0.293, 0.449] };
     for (const from of [2, 3]) for (const outs of [0, 1]) { two.g.outs = outs; near(two.B3.ball.tagupAsk(two.g, from, run).ask, want[from][outs], 0.0006, 'from ' + from + ', ' + outs + ' out'); }
+  });
+
+  // The score habit (step 7b2r5k, state.md 603, 607).
+  const CLOCK3 = Object.assign({}, CLOCK2, { plate: 0.23, behind: { by: 3, from: 4, more: 0.18 } });
+  // What the CPU's runner asks when the game asks for the tag-up: the inning, the runs his side is ahead (behind: below 0), the outs before the catch, and whose side.
+  const asks = (clock, from, inning, lead, outs, half) => {
+    const q = ask(clock, from, 'CF', { half: half, at: (g) => { g.inning = inning; g.outs = outs; g.score[g.half] = 5 + Math.min(lead, 0); g.score[1 - g.half] = 5 - Math.max(lead, 0); } }), B = q.B3.ball, was = B.tagupAsk, seen = [];
+    assert.deepStrictEqual([q.g.pending.kind, q.g.pending.from, q.g.half], ['tagup', from, half]);
+    B.tagupAsk = function (g, f, run) { const s0 = state(g), x = was(g, f, run); assert.deepStrictEqual(was(g, f, run), x, 'asked twice'); assert.strictEqual(state(g), s0, 'no draw'); seen.push(x.ask); return x; };
+    q.B3.manager.cpu.tagup(q.g.pending, q.g); B.tagupAsk = was; assert.strictEqual(seen.length, 1); return seen[0];
+  };
+
+  t.test('step 7b2r5k (lever, off): behind by 3 or more from the 4th inning on, a runner on third asks .18 s more; at no other score, and not for third', () => {
+    const none = Object.assign({}, CLOCK3); delete none.behind;
+    for (const half of [0, 1]) for (const outs of [0, 1]) {
+      const usual = [0.387, 0.183][outs], third = [0.293, 0.449][outs], who = (half ? 'home side, ' : 'visitors, ') + outs + ' out';
+      for (const [inning, lead] of [[4, -3], [9, -4], [6, -5], [11, -3]]) { near(asks(CLOCK3, 3, inning, lead, outs, half), usual + 0.18, 0.0006, who + ': inning ' + inning + ', ' + lead); near(asks(none, 3, inning, lead, outs, half), usual, 0.0006, who + ': without the word'); near(asks(CLOCK2, 3, inning, lead, outs, half), [0.407, 0.203][outs], 0.0006, who + ': the second try as it was'); }
+      for (const [inning, lead] of [[9, -2], [3, -3], [1, -5], [9, 5], [4, 3], [6, 0]]) near(asks(CLOCK3, 3, inning, lead, outs, half), usual, 0.0006, who + ': inning ' + inning + ', ' + lead + ': no habit');
+      for (const [inning, lead] of [[4, -3], [9, -5], [6, 0]]) near(asks(CLOCK3, 2, inning, lead, outs, half), third, 0.0006, who + ': for third, inning ' + inning + ', ' + lead);
+    }
   });
 
   t.test('step 7b2r5a (lever, off): with hits left null, balls in play are what they were', () => {

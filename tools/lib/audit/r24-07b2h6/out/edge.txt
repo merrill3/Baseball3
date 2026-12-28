@@ -1,0 +1,34 @@
+barrels of 100 (Savant's own label) by written launch; the published edge at 98 mph is 26 to 30
+  98 mph 25:0(19) 26:100(25) 27:100(21) 28:100(23) 29:100(23) 30:100(25) 31:0(17)
+  99 mph 24:0(23) 25:100(21) 26:100(27) 27:100(26) 28:100(16) 29:100(22) 30:100(27) 31:100(23) 32:0(28)
+  100 mph 23:0(22) 24:100(20) 25:100(19) 26:100(16) 27:100(21) 28:100(19) 29:100(13) 30:100(17) 31:100(23) 32:100(15) 33:100(21) 34:0(13)
+  102 mph 21:0(28) 22:100(35) 23:100(34) 24:100(27) 25:100(23) 26:100(22) 27:100(15) 28:100(22) 29:100(18) 30:100(14) 31:100(18) 32:100(9) 33:100(17) 34:100(15) 35:100(11) 36:100(8) 37:0(10)
+  104 mph 19:0(25) 20:100(21) 21:100(26) 22:100(18) 23:100(17) 24:100(17) 25:100(18) 26:100(21) 27:100(21) 28:100(13) 29:100(21) 30:100(14) 31:100(18) 32:100(16) 33:100(10) 34:100(11) 35:100(4) 36:100(11) 37:100(14) 38:100(4) 39:100(4) 40:0(6)
+balls at -3..3 degrees {-3: 4378, -2: 4568, -1: 4726, 0: 4702, 1: 4976, 2: 4915, 3: 5152}
+
+rounded to the nearest (as 602 has it)
+  carry less MLB by launch  +1.4  +4.7  +3.9  +1.6  +1.1  +2.4  +3.7  +2.2  +0.8 | by year, 20 to 40  +1.6  +4.4  +1.6
+  homers of 100 fair, less MLB, by year -0.08 +0.24 -0.14
+  launch 20 to 28, 100 to 107, homers of 100      -0.2  +4.4  +1.6
+  over 40, 98 up, homers                          -2.2  -1.0  -2.3
+  center on the pull side, hard flies, homers     +2.2  +5.7  +3.7
+  launch 32 to 38, 98 up, homers                  -0.2  +1.5  -2.7
+  pulled past 30, launch 25 30 35 40, ft (three years, level in)  -2.4  -6.4  -5.0  -3.6 | center, launch 40 to 50  +6.7
+
+cut down (true launch half a degree higher)
+  carry less MLB by launch +10.1 +11.2  +7.3  +2.6  +0.3  +0.6  +1.2  -0.7  -2.8 | by year, 20 to 40  +2.4  +5.1  +2.3
+  homers of 100 fair, less MLB, by year +0.06 +0.43 +0.01
+  launch 20 to 28, 100 to 107, homers of 100      +3.4  +8.4  +5.3
+  over 40, 98 up, homers                          -3.2  -1.9  -3.3
+  center on the pull side, hard flies, homers     +2.8  +6.4  +4.4
+  launch 32 to 38, 98 up, homers                  -2.4  -0.5  -5.0
+  pulled past 30, launch 25 30 35 40, ft (three years, level in)  -0.8  -6.9  -7.0  -6.3 | center, launch 40 to 50  +4.0
+
+18 months: 75th percentile of exit speed m        4      5      6      7      8      9
+y                                            
+2024  99.4   99.5   99.3   99.2   99.4   99.2
+2025  99.9  100.3  100.0  100.0  100.0  100.2
+2026  99.6   99.3   99.3   99.0   98.9   99.2
+r: carry and drag -0.97; carry and exit speed -0.65; drag and exit speed 0.73
+within months, both together: .01 of drag -3.4 ft (0.3); 1 mph of exit speed read +0.3 ft (0.4)
+our flight: 1 mph is 4.6 ft at the same ball
