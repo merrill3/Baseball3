@@ -1,0 +1,27 @@
+## mlb: all 94.42
+   four-seam  owners 92% of pitches; owners faster by +0.01, and those who lean on it by +0.20 more | his share of it a mph of fastball, owners: +1.38 points
+   sinker     owners 70% of pitches; owners faster by -0.13, and those who lean on it by -0.01 more | his share of it a mph of fastball, owners: -0.06 points
+   cutter     owners 44% of pitches; owners faster by -0.35, and those who lean on it by +0.02 more | his share of it a mph of fastball, owners: +0.05 points
+   slider     owners 66% of pitches; owners faster by +0.27, and those who lean on it by +0.16 more | his share of it a mph of fastball, owners: +0.69 points
+   sweeper    owners 42% of pitches; owners faster by -0.34, and those who lean on it by -0.06 more | his share of it a mph of fastball, owners: -0.23 points
+   curve      owners 55% of pitches; owners faster by -0.06, and those who lean on it by -0.02 more | his share of it a mph of fastball, owners: -0.06 points
+   change     owners 65% of pitches; owners faster by -0.31, and those who lean on it by -0.17 more | his share of it a mph of fastball, owners: -0.64 points
+   splitter   owners 17% of pitches; owners faster by +0.47, and those who lean on it by -0.13 more | his share of it a mph of fastball, owners: -0.50 points
+   four-seam average, 250 batters up: [91.66 92.81 94.35 95.9  97.16] n 771
+   same pitcher, next season less this, by age: (0, 24] +0.22 (0.10, 73) | (24, 26] +0.04 (0.06, 167) | (26, 28] +0.04 (0.06, 180) | (28, 30] -0.05 (0.06, 162) | (30, 32] -0.14 (0.08, 119) | (32, 34] -0.19 (0.09, 95) | (34, 99] -0.25 (0.08, 77) | all -0.04
+   2024: pitched again next season 94.26 (589), did not 93.30 (213); by pitches 94.24 and 93.62
+        new in 2025 94.38 (215)
+   2025: pitched again next season 94.54 (590), did not 93.49 (214); by pitches 94.56 and 93.58
+        new in 2026 94.33 (222)
+   steps, this season and next, r: sinker 0.70 cutter 0.89 slider 0.85 sweeper 0.89 curve 0.92 change 0.92 splitter 0.92
+## t1: all 93.57
+   four-seam  owners 92% of pitches; owners faster by -0.01, and those who lean on it by -0.00 more | his share of it a mph of fastball, owners: -0.00 points
+   sinker     owners 70% of pitches; owners faster by +0.00, and those who lean on it by +0.03 more | his share of it a mph of fastball, owners: +0.16 points
+   cutter     owners 42% of pitches; owners faster by -0.33, and those who lean on it by -0.06 more | his share of it a mph of fastball, owners: -0.23 points
+   slider     owners 67% of pitches; owners faster by +0.22, and those who lean on it by +0.08 more | his share of it a mph of fastball, owners: +0.40 points
+   sweeper    owners 42% of pitches; owners faster by -0.07, and those who lean on it by +0.10 more | his share of it a mph of fastball, owners: +0.44 points
+   curve      owners 55% of pitches; owners faster by -0.20, and those who lean on it by +0.04 more | his share of it a mph of fastball, owners: +0.15 points
+   change     owners 65% of pitches; owners faster by -0.08, and those who lean on it by -0.01 more | his share of it a mph of fastball, owners: -0.03 points
+   splitter   owners 16% of pitches; owners faster by +0.10, and those who lean on it by +0.15 more | his share of it a mph of fastball, owners: +0.71 points
+   four-seam average, 250 batters up: [90.88 92.02 93.29 94.42 95.67] n 1027
+   made: rating mean 50.9 sd 12.6; a rating of 50 is 93.5; the ratings add +0.07 (all, sd 2.24; without age +0.07 sd 2.24), +0.07 (who pitched), +0.07 (by pitches) | measured less 93.5 +0.07

@@ -1,0 +1,18 @@
+## t1 less MLB (2026,), mph
+four-seam less sinker inside a pitcher: MLB 0.43 ours 0.66
+rest speed of the fastball, by pitches: all MLB 94.70 ours 93.57 (-1.13, err 0.12) | starters 94.60 93.33 (-1.26, 0.16) | relievers 94.84 93.91 (-0.93, 0.15) | starters' share of pitches 0.568 0.593
+  of it: starters slower -0.73, relievers slower -0.39, share of pitches -0.01
+kind        MLB   ours  whole | own fastball | who throws it | drop in a game | step under his fastball
+four-seam  94.77 93.43 -1.35 (0.14) | -1.13 (0.12) | -0.21 (0.06) | +0.00 (0.01) | -0.00 (0.01)   step MLB 0.00 ours -0.00; who MLB +0.20 ours -0.01
+sinker     94.14 92.83 -1.31 (0.18) | -1.13 (0.12) | +0.04 (0.12) | +0.00 (0.01) | -0.22 (0.01)   step MLB -0.44 ours -0.66; who MLB -0.00 ours +0.04
+cutter     89.77 88.39 -1.37 (0.20) | -1.13 (0.12) | -0.01 (0.16) | +0.01 (0.01) | -0.24 (0.13)   step MLB -4.41 ours -4.66; who MLB -0.38 ours -0.39
+slider     86.37 85.85 -0.52 (0.19) | -1.13 (0.12) | -0.02 (0.10) | -0.01 (0.01) | +0.65 (0.16)   step MLB -8.53 ours -7.89; who MLB +0.32 ours +0.30
+sweeper    82.82 81.62 -1.20 (0.24) | -1.13 (0.12) | +0.35 (0.16) | -0.01 (0.01) | -0.41 (0.16)   step MLB -11.45 ours -11.86; who MLB -0.31 ours +0.04
+curve      80.73 78.85 -1.88 (0.30) | -1.13 (0.12) | -0.11 (0.13) | +0.02 (0.01) | -0.65 (0.22)   step MLB -13.75 ours -14.40; who MLB -0.05 ours -0.16
+change     86.04 85.14 -0.90 (0.24) | -1.13 (0.12) | +0.36 (0.11) | +0.01 (0.01) | -0.14 (0.18)   step MLB -8.05 ours -8.19; who MLB -0.45 ours -0.09
+splitter   86.63 84.31 -2.32 (0.58) | -1.13 (0.12) | +0.03 (0.31) | +0.01 (0.02) | -1.22 (0.37)   step MLB -8.15 ours -9.37; who MLB +0.22 ours +0.25
+drop inside a game by pitch number, mph (share of pitches of 100)
+  starters  MLB  1-5 -0.20 (6) 6-10 +0.14 (6) 11-15 +0.06 (6) 16-25 -0.05 (12) 26-35 -0.15 (12) 36-45 -0.17 (11) 46-60 -0.29 (17) 61-75 -0.48 (15) 76-90 -0.52 (12) 91+ -0.37 (4)
+  starters  ours 1-5 +0.00 (6) 6-10 +0.00 (6) 11-15 -0.01 (6) 16-25 -0.02 (11) 26-35 -0.06 (11) 36-45 -0.10 (11) 46-60 -0.18 (17) 61-75 -0.30 (16) 76-90 -0.43 (12) 91+ -0.64 (4)
+  relievers MLB  1-5 -0.20 (25) 6-10 +0.11 (24) 11-15 +0.13 (18) 16-25 +0.11 (19) 26-35 -0.10 (14)
+  relievers ours 1-5 +0.03 (24) 6-10 +0.00 (22) 11-15 -0.04 (19) 16-25 -0.12 (24) 26-35 -0.28 (11)
