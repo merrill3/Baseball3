@@ -28315,3 +28315,17 @@ Degrees of pull for each mph under his usual fastball, place held (error)
 **My defaults:** `plate` .23; the word's name, `behind`; seed 8 for the checksum; errors also taken from the fit's curve, since 16 redraws ran small.
 **Not sure of:** the habit's true size (.10 to .27 by its error); whether it is the score or something that goes with it (tired arms, late replacements), which I didn't test.
 **Checks:** scratch copy only: off, `a8` and `g8` checksums as before, `a8`'s four seasons file for file. `test.js` and the boot check weren't run (nothing in `js/`). **Next:** the ruling, then the builder; for me part B's paper as 600a orders it.
+
+**Added: where our reader put MLB's catches (asked by the architect after 602a).** `r24-07b2r5e/place.py`, `out/place.txt`. *Nothing refitted; 600's verdict stands; for 7b2r6's list.*
+- **By the chart's mark** (`hc_x`, `hc_y`, home at 126, 205, 2.375 ft a unit: 507c), not Savant's distance. 🚩 **It comes to the same thing.** The mark reads -.1 -.1 -.2 -.1 +.1 +.4 +.9 ft against Savant's distance at launch under 20, 20 25 30 35 40, 50 up (middle flies). The scale could hide a level, but not the slope: marks at the glove would sit about 4 ft nearer the distance on high flies than on low ones, and they don't. **So our MLB catches are about 4 ft too deep** (7 low, 3 to 4 high), if 602's 7 5 4 4 3 3 is the glove. Ours are read at the glove.
+- **What 3 to 5 ft does:** the throw home is .04 to .07 s shorter, the seconds to spare .05 to .08 less (the turn moves a little too).
+- **`home` doesn't hold part of this; it is short by it.** With MLB's catches at the glove the same fit gives **.60, not .53** (3 ft .59, 5 ft .62; the rest held). .07 is under its own error (.11). *It trades with the asking and the unseen luck, so it isn't to be moved alone.*
+- 🚩 **The depth row was mostly this, and another opens:**
+
+| Tries of 100, by feet from home | MLB as read | MLB at the glove | ours (`a8`, 555 to 560) |
+|---|---|---|---|
+| 220 to 260 | 35.7 | **41.7** | 42.1 |
+| 260 to 300 | 87.3 | **90.4** | 86.5 |
+
+- *So "ours go too often on short flies" (600, 600a) should come off the list, and "ours go too seldom at 260 to 300, by about 4" go on it.* A `home` of .60 would lift that row, and the short one too: a guess, not run.
+- **Not touched:** A1 to A7 (counts of plays, no place in them). **Touched the same way:** every read by seconds to spare, MLB's side about .065 too high (the choice's halfway point +.13 reads +.07; the outs by seconds), and proof 2. Hits weren't checked here.
