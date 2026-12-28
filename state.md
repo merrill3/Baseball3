@@ -25853,6 +25853,6 @@ The catcher has 0 in every arm (MLB 6.7). Reach on ten jitters without the pitch
 
 **8. Not verified:** why home reads high everywhere, most in left; whether .42 at home, whose cause isn't known, is what does it. The drawing was tested by its numbers, not watched on the screen. The outs from second to third in left rest on 237 tries.
 
-**9. Checks:** `node tools/test.js` (run with `--jobs=3`): still running when this was pushed, see the next commit; `gametest.js 1000 7` as in part 3; boot check passed. **To test it:** the three commands in the brief; the lever on: `LEVERS="$(cat tools/lib/audit/r24-07b2r5/arms/a5.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7`. Tables: `tools/lib/audit/r24-07b2r5a/out/` (`verdict-a5.txt`, `dp-108.txt`, `check-104.txt`); `own75.py` and `dpmore.py` say how they are run.
+**9. Checks:** `node tools/test.js` `all tests passed (391)`, run with `--jobs=3` (387 before, and the four new); `gametest.js 1000 7` as in part 3; boot check passed. **To test it:** the three commands in the brief; the lever on: `LEVERS="$(cat tools/lib/audit/r24-07b2r5/arms/a5.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7`. Tables: `tools/lib/audit/r24-07b2r5a/out/` (`verdict-a5.txt`, `dp-108.txt`, `check-104.txt`); `own75.py` and `dpmore.py` say how they are run.
 
 **Branch:** `claude/r24-07b2r5a`; nothing merged, no pull request. **Next, the architect's:** rule on A2's miss and on whether `a5` becomes the base; bump the docs version.
