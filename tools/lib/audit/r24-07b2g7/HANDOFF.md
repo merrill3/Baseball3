@@ -35,6 +35,7 @@ Controls to run again after any change: ours against ours; a widening of 10 and 
 - **The bend in flight:** `lands` is where a ball comes down, `p` the direction off the bat; 8 to 15 degrees apart on lifted balls. MLB's direction is a landing.
 - **Speed:** the bare collision is 8 of 100 too fast; the game takes that off along the bat. It is carried over from `g8` here.
 - **Never pick the balls by one of the forms you compare** (`mech2.py` did). Near-vertical balls send `solve` to the bat's edge; stay within launch -30 to 50.
+- `gday` in `sw.pkl` is a pitcher's own fastball that day, **not a date**. Dates: the monthly file names in `ruled`.
 - Launch in Savant's files is a whole number; round ours before cutting.
 - 9 to 13 of 100 fouls have no launch at all: read everything with them shared among like fouls and at the ball's edge.
 - `fit2.py`'s glance slope and `fit3.py`'s scatter growth ran off to where the fit stopped: don't build on those two numbers.

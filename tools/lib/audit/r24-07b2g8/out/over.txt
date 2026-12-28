@@ -1,0 +1,42 @@
+### 1. whose speed
+2024 n over 5609 | over: pitch +0.15 (0.02) bat +0.59 (0.03) r2 0.12 | others, same cells: pitch +0.22 (0.02) bat +0.75 (0.02) r2 0.14 | fair flies 20 to 40: pitch +0.16 (0.01) bat +0.89 (0.01) r2 0.20
+2025 n over 5780 | over: pitch +0.14 (0.02) bat +0.69 (0.03) r2 0.16 | others, same cells: pitch +0.21 (0.02) bat +0.76 (0.02) r2 0.14 | fair flies 20 to 40: pitch +0.18 (0.01) bat +0.90 (0.01) r2 0.19
+2026 n over 5992 | over: pitch +0.14 (0.02) bat +0.67 (0.03) r2 0.15 | others, same cells: pitch +0.18 (0.02) bat +0.81 (0.02) r2 0.15 | fair flies 20 to 40: pitch +0.14 (0.01) bat +0.91 (0.01) r2 0.19
+2024 speed 5 to 95: over 56 61 67 74 80 84 87 | others 62 66 72 80 90 96 98 | over, less the pitch at the plate -29 -24 -16 -9 -3 3 6 | others -20 -16 -11 -3 8 15 18
+2025 speed 5 to 95: over 56 60 67 74 80 85 88 | others 62 66 72 80 90 96 99 | over, less the pitch at the plate -29 -24 -16 -9 -3 3 6 | others -20 -16 -11 -3 8 15 18
+2026 speed 5 to 95: over 56 61 68 74 80 84 87 | others 62 66 72 80 90 96 98 | over, less the pitch at the plate -29 -24 -16 -9 -3 2 5 | others -20 -17 -12 -3 7 14 18
+over, speed 10 50 90 by how far past (5, 10, 15, 20 up): 62 74 85 / 60 74 84 / 57 72 83 / 55 69 82 | by pitch at the plate to 74, 79, 84, 88, past: 71.5 72.8 74.0 74.7 74.5 | by bat to 64 68 72 76 past 67.6 70.7 72.8 75.6 78.9
+### 2. read or filled in
+2024 in pairs repeated 5 times past their neighbors, of 100: over 0.00, others 0.00, all touched 0.00; the most repeated [(9, np.float64(67.4), -49, np.float64(1.1))] | most repeated among over ((np.float32(78.2), np.float32(78.0)), 5, 5) | launch at 5s and 10s: over 19.7 others 20.0
+2025 in pairs repeated 5 times past their neighbors, of 100: over 0.00, others 0.00, all touched 0.00; the most repeated [] | most repeated among over ((np.float32(79.3), np.float32(81.0)), 6, 6) | launch at 5s and 10s: over 19.6 others 20.1
+2026 in pairs repeated 5 times past their neighbors, of 100: over 0.00, others 0.00, all touched 0.00; the most repeated [] | most repeated among over ((np.float32(72.5), np.float32(74.0)), 6, 5) | launch at 5s and 10s: over 19.6 others 20.0
+of 100 with a launch, by year 2.61 2.61 2.69
+no date, of 100: 0.29
+by month of the year
+ gday  2.0   3.0   4.0
+yr                   
+2024  NaN  2.53  2.62
+2025  NaN  2.63  2.60
+2026  0.0  2.68  2.69
+parks: middle 2.64, lowest 2.22 STL highest 3.05 TOR; year on year r 0.58 0.40; true spread 0.25
+  bat_speed    over 62.2 64.6 68.1 71.6 74.9 78.0 80.1 | others 62.7 65.1 68.7 72.1 75.2 78.1 79.9
+  aa           over -7.9 -3.9 1.7 7.1 12.3 16.7 19.0 | others -5.5 -1.0 5.1 10.6 15.7 20.1 22.8
+  front        over 21.4 23.5 27.0 31.2 35.7 40.1 42.8 | others 18.2 22.0 26.9 31.7 36.6 41.3 44.3
+  h            over 24.6 26.9 30.6 34.8 39.0 43.0 45.5 | others 23.7 26.8 30.3 34.4 38.3 41.2 43.0
+  ad           over -8.6 -5.4 -0.2 6.0 12.5 18.9 22.8 | others -18.2 -9.6 -1.1 5.7 12.5 18.8 23.4
+  swing_length over 6.0 6.3 6.7 7.2 7.7 8.1 8.3 | others 6.1 6.4 6.9 7.4 7.8 8.2 8.4
+### 3. where: over, of 100 touched with a launch (2024 2025 2026) ; of 100 undercut past 30
+  height to 1.7 2.2 2.7 3.2 3.7  1.5 1.7 1.5 / 2.4 2.1 2.4 / 3.0 2.9 3.0 / 3.2 3.3 3.2 / 2.1 2.3 2.5 / 0.8 1.1 1.1  ;  14.0 11.1 9.0 7.2 4.3 1.8
+  side away to in                0.5 0.5 0.5 / 1.1 1.1 1.1 / 2.2 2.1 2.3 / 3.8 3.7 4.1 / 5.0 5.1 4.8  ;  1.6 3.3 6.3 11.7 17.6
+  kind                           3.6 3.7 3.8 / 1.9 1.8 1.9 / 2.7 3.0 3.3 / 2.4 2.4 2.6 / 1.3 1.2 1.1 / 1.7 1.6 1.6  ;  7.7 6.6 9.2 9.5 7.7 8.8
+  depth to 17 23 30 38 46        0.3 0.4 0.3 / 1.1 1.3 1.2 / 3.1 3.2 3.2 / 3.8 3.7 3.9 / 2.8 2.6 2.7 / 1.3 1.1 1.3  ;  0.7 2.7 8.4 14.0 15.7 11.4
+  points to -16 -8 -1 6 14 22    0.1 0.2 0.1 / 0.7 0.8 0.8 / 2.4 2.5 2.5 / 4.1 4.1 4.3 / 4.6 4.7 4.8 / 4.3 3.7 3.9 / 2.5 2.5 2.2  ;  0.3 1.9 6.7 13.4 18.9 20.0 15.7
+  hang to 24 28 32 36 40         0.9 0.9 0.9 / 1.5 1.6 1.7 / 2.2 2.3 2.3 / 2.9 3.0 3.0 / 3.6 3.5 3.6 / 4.5 4.4 4.5  ;  2.3 4.4 6.7 9.3 12.3 17.2
+  climb to 0 5 10 15             2.5 2.6 2.5 / 3.1 3.5 3.3 / 3.2 3.3 3.4 / 2.9 2.7 3.0 / 1.6 1.5 1.6  ;  5.2 8.0 9.6 10.4 9.3
+  strikes                        2.8 2.7 2.9 / 2.5 2.6 2.7 / 2.5 2.5 2.6  ;  8.4 8.1 7.7
+  left right                     2.7 2.8 2.7 / 2.5 2.4 2.7  ;  8.4 7.8
+  pitch speed to 82 88 93 97     2.1 1.8 2.0 / 2.2 2.2 2.3 / 2.7 2.7 2.6 / 3.1 3.0 3.0 / 2.9 3.3 3.4  ;  9.1 9.2 8.2 7.4 7.4
+  foul fair                      4.1 4.2 4.3 / 1.2 1.2 1.2  ;  8.4 7.1
+how far past: of 100 touched with a launch, more than -10 -5 0 5 10 15 20 30 past: 2024 15.02 9.83 5.59 2.61 0.96 0.28 0.07 0.01 | 2025 15.00 9.91 5.61 2.61 0.96 0.29 0.08 0.01 | 2026 15.35 10.28 5.81 2.69 0.99 0.29 0.07 0.01
+the turn at 90 95 97.5 99 99.7 of 100 by hang 21 26 30 34 38 43 : 59 65 70 74 78 / 56 62 67 71 75 / 54 60 64 69 73 / 52 58 62 66 71 / 49 55 59 64 69 / 46 51 56 60 66 | falls a degree of hang 0.62 0.63 0.63 0.60 0.54
+  the same among undercut past 30 only: falls 0.33 0.45 0.52 0.52 0.46
