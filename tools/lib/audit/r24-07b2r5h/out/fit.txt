@@ -1,0 +1,27 @@
+THE FIT, 2024-25 (errors from 16 redraws); 2026 its own
+  home 0.530 (0.105) S 0.338 (0.047) U 0.338 (0.088) a 0.248 (0.109) | 2026 home 0.523 S 0.338 U 0.275 a 0.200
+  how they move together (home seen unseen asks): +1.00 -0.13 +0.96 +0.98 | -0.13 +1.00 -0.16 -0.28 | +0.96 -0.16 +1.00 +0.96 | +0.98 -0.28 +0.96 +1.00
+  seen, less our reader's own error in squares: .068 0.331; .086 (with a guess for the arm's and the speed's) 0.327
+  asks apart by outs: none out +0.01 more (0.03), +0.0 points; 2026 -0.11
+  the price struck with the unseen luck in his error (none out +0.28, one out -0.08): home 0.54 seen 0.35, still asks +0.24; -8.6 points against the fit
+
+THE TRADE. Unseen held (24-25; error): home, seen, asks; points under the best; then MLB's flies through the built game's parts, tries of 100 (MLB: none out 79.3 one out 83.4 left 79.5 center 88.2 right 77.4 all 82.2; outs of tries 2.3)
+  unseen 0.00: home 0.32 seen 0.37 asks +0.04 | 5.3 | 2026: 0.38 0.37 +0.05 | none out 78.7 one out 83.7 left 79.5 center 89.8 right 75.6 all 82.3 | outs of tries 2.5
+  unseen 0.15: home 0.37 (0.02) seen 0.36 asks +0.08 | 2.7 | 2026: 0.42 0.35 +0.09 | none out 78.7 one out 83.8 left 79.6 center 89.9 right 75.6 all 82.3 | outs of tries 2.4
+  unseen 0.25: home 0.45 seen 0.35 asks +0.16 | 0.6 | 2026: 0.50 0.34 +0.18 | none out 78.7 one out 83.8 left 79.5 center 89.9 right 75.6 all 82.3 | outs of tries 2.4
+  unseen 0.34: home 0.53 (0.02) seen 0.34 asks +0.25 | 0.0 | 2026: 0.60 0.33 +0.27 | none out 78.7 one out 83.8 left 79.5 center 89.9 right 75.5 all 82.3 | outs of tries 2.4
+  unseen 0.45: home 0.66 seen 0.33 asks +0.38 | 0.8 | 2026: 0.73 0.33 +0.41 | none out 78.7 one out 83.8 left 79.6 center 90.0 right 75.5 all 82.3 | outs of tries 2.3
+  unseen 0.55: home 0.80 (0.02) seen 0.33 asks +0.52 | 2.6 | 2026: 0.87 0.33 +0.55 | none out 78.8 one out 83.8 left 79.6 center 90.0 right 75.5 all 82.4 | outs of tries 2.3
+
+HIS ERROR IN PLACE OF WHAT HE SEES (24-25): seen held, his error by size: points under the best; home, unseen, asks
+  seen 0.07: error 0.23: 72.8; 0.97 0.65 +0.72 | error 0.30: 22.5; 0.99 0.66 +0.73 | error 0.35: 6.1; 0.99 0.66 +0.73 | error 0.40: 1.0; 0.99 0.66 +0.71 | error 0.45: 4.9; 1.00 0.67 +0.70
+  seen 0.34: error 0.23: 0.0; 0.53 0.34 +0.25 | error 0.30: 3.0; 0.66 0.43 +0.36 | error 0.35: 7.9; 0.71 0.45 +0.39 | error 0.40: 15.8; 0.75 0.48 +0.41 | error 0.45: 26.1; 0.78 0.49 +0.43
+
+ASKS HELD: +0.0: home 0.30 unseen 0.04 seen 0.38, 6.4 under | +0.1: home 0.39 unseen 0.20 seen 0.36, 1.7 under | +0.2: home 0.48 unseen 0.30 seen 0.34, 0.2 under | +0.3: home 0.58 unseen 0.38 seen 0.34, 0.1 under
+
+THE BUILT GAME'S PARTS ON MLB'S FLIES, row by row (sheet's rounding: home 0.53, seen 0.33, unseen 0.34, asks 0.25)
+  MLB            none out 79.3 one out 83.4 left 79.5 center 88.2 right 77.4 all 82.2 | across, within .6 s 74.3
+  part A         none out 83.6 one out 88.3 left 84.8 center 93.5 right 80.8 all 87.0 | across 85.3 | outs of tries 2.7; by field 3.2 1.5 3.9
+  the fit        none out 78.7 one out 83.8 left 79.5 center 89.9 right 75.5 all 82.3 | across 67.8 | outs of tries 2.3; by field 2.7 1.6 3.1
+  rounded        none out 78.7 one out 83.8 left 79.5 center 89.9 right 75.5 all 82.3 | across 67.7 | outs of tries 2.4; by field 2.7 1.6 3.1
+  MLB outs of tries by field 2.5 1.2 3.7 | MLB's luck on each row none out 1.1 one out 0.7 left 1.1 center 0.8 right 1.1 all 0.6
