@@ -1,0 +1,8 @@
+# Step 7b2g8: over the ceiling. Told and got (report: `state.md` 630)
+MLB alone; no fitting; no seasons. "Over" = launch less climb more than 95 less the swing's own hang (5 past, so the camera's error isn't most of it). "Others" = turn over 30, 5 or more under the ceiling, weighed to the same height, hang and direction.
+
+### Told, before any part is read
+**Part 1.** Holding how far past, an extra mph of pitch is worth .3 to .6 on over-ceiling balls, an extra mph of bat .3 to .7; the others less on the pitch and more on the bat (6 in 10). Control, fair flies: pitch .1 to .3, bat 1.0 to 1.3 (8 in 10). So a leaning to the pitch, but no clean "the pitch's speed only" (7 in 10).
+**Part 2.** Under 3 of 100 over-ceiling balls sit in pairs of speed and launch repeated far past their neighbors (7 in 10). By year within .5 of 100; by park a real spread, under a third of the mean (5 in 10). Bat numbers not odd (7 in 10).
+**Part 3.** They come most on high-middle pitches, four-seamers, steep hangs; with the pointing they rise to the pull side even among undercut balls alone (7 in 10). The excess falls off smoothly with no second hump (7 in 10). The turn's 99th of 100 falls .3 to .6 degrees for each degree of hang, where a true ceiling at Savant's hang would fall 1.0 (7 in 10).
+**Part 4, against the architect's guess, from the geometry alone (8 in 10):** taking the grip off in the plane of the bat's path adds under .3 of 100 touched balls over the ceiling, because every push in that plane, slide or grip, is tilted by the same hang: its sideways share is fixed. Only speed **along the bat** can lift a ball past it. Keeping all of that (bk 1) adds more, and only where the bat points to the pull side, but still under half of MLB's share (6 in 10).
