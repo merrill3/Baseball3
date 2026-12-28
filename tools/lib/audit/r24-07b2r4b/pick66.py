@@ -31,7 +31,7 @@ def zero(z):
 def job(a):
     ys,i=a; x=prep(ys); n,m=cells(x)[i]; z=x[m]; N=z.id.nunique()
     if N<60: return (n,N)+(np.nan,)*5
-    p,s=fit(z); r=np.random.default_rng(i); e=np.std([fit(z,r)[0] for _ in range(12)]); return n,N,p,e,s,zero(z),z.groupby('id').tried.first().mean()*100
+    p,s=fit(z); r=np.random.default_rng(i); e=np.std([fit(z,r)[0] for _ in range(int(os.environ.get("B","12")))]); return n,N,p,e,s,zero(z),z.groupby('id').tried.first().mean()*100
 if __name__=='__main__':
     q3,q4=Q('g3x'),Q('g4x'); k=['ab','kind','run','draw']; a=q3[q3.kind.isin(['s13','s2h'])&(q3.outs==2)]; b=q4[q4.kind.isin(['s13','s2h'])&(q4.outs==2)]; j=a[k+['t','landr','ev','p','w','pos']].merge(b[k+['t']],on=k,suffixes=('','4')); d=j.t4-j.t
     print('when he has the ball, g4 less g3 (s), 10 50 90 and mean:'); g=j.landr<130
