@@ -1,5 +1,5 @@
 # 7b2h7's shared parts: 515's gates read at the ground (606's and 612's own rows) for any flight.   from lib7 import *
-import sys; sys.path.insert(0,'/home/user/Baseball3/tools/lib/audit/r24-07b2h6'); from lib6 import *; O7=os.path.dirname(os.path.abspath(__file__))+'/out/'
+import sys; sys.path.insert(0,__import__('os').environ.get('H6','/home/user/Baseball3/tools/lib/audit/r24-07b2h6')); from lib6 import *; O7=os.path.dirname(os.path.abspath(__file__))+'/out/'
 def ready(d):
     d['has']=d.aa.between(-30,50); m=d.aa.where(d.has).groupby([d.la//3,d.p//10,d.R]).transform('mean'); d['aa']=d.aa.where(d.has,m.fillna(9.)); d['L']=(~d.R)*1.; d['la0']=d.la.astype(float); d['ev0']=d.ev; return d.reset_index(drop=True)
 D=pd.read_pickle('/root/w/f.pkl'); D=D[(D.ev>=64)&(D.ev<114)&D.la.between(10,60)&D.dist.notna()&D.p.notna()&(D.p.abs()<=45)&~D.foul&(D.park!='COL')&(D.dist>60)].copy(); D=ready(D); D['elev']=806.   # 606's balls for feet
