@@ -21024,6 +21024,328 @@ Missed, of 100 swings, by the place (MLB):
 
 **Order now:** **7b2g1c** (the bat's door, paper) and **7b2r** (runners, paper), both running · the bat's third and last try (Door B; seeds 449 to 452) · the runners' mend, if 7b2r shows a cause · 7b2g2, hard contact (with the glanced line balls and the bat's end) · `k54` · the ground's roll, after its outside answer · and on as before.
 
+## 549. Step 7b2r: runners on a hit and on a fly. Ours part from MLB's in the seconds before the choice is made: from first and second our runner has .4 to 1.0 s more to spare than MLB's runners act on. MLB's plays fix that total, but not how it divides between his start and his nerve. On flies the cause is clean: our throw home is .37 s too quick (Dec 28, 2026; a cloud session on `claude/r24-07b2r`; paper only, nothing in `js/`)
+**Verdict**
+1. **Hits: the first link that parts is at contact, and it is already there on grounders, where there is nothing to wait for.** By MLB's published leads our runner stands 2.4 ft too far off first and 6.8 ft too far off second when the ball is hit (.1 and .25 s). He is also .15 to .2 s too quick to top speed. *Leads measured; the .2 s is read off batters, so for runners it's a guess.*
+2. 🚩 **The rest of the total is a puzzle, and I say so rather than pick** (your stop rule, in part). On MLB's own balls, our runner matches MLB's tries only if his seconds to spare, less what he asks, fall by **.92, .88, .84 s** from first to third (none, one, two out) and **1.03, .70, .39 s** from second to home. *Measured.* The outs among those who try then allow anything from ".6 s slower and nearly our own margin" to "no slower, but he asks 1 s and misjudges by .65". **What can be ruled out:** that it's only the margin, with our runner's judgment as it is (no outs at all then; MLB 2 to 3 of 100 tries), and that the outs explain it from first.
+3. **"With two out ours match MLB" is mostly a ceiling.** Second to home it's 97 against 90. First to third with two out is 66 against 41, nearly as far off as with none out (57 against 28).
+4. **Flies: the margin isn't the cause; the throw is.** Third to home our clock favors the arm by **.37 s (error .03)** in 2024 and 2025, .41 in 2026, and MLB's runner asks 0 s, ours .03. Also, our runner never tags on a ball hit over 50 degrees up; MLB's scores on 24 of 100. *Measured. Which part of the throw is too quick is a guess.*
+5. **Second to third on a fly matches (30, 30) by two faults that cancel:** our throw is .20 s too quick and our runner asks .2 s too little.
+6. **Double plays: the runner from first isn't the reason.** In MLB .1 s more or less at second is worth .5 double plays of 100 chances. What we lack is 3 double plays of 100 chances, 5 of 100 of the chances themselves, and nearly every double play on a ball in the air.
+7. 🚩 **The mend I'd build: the published leads, the tag-up's clock and two plain rules first (A, B, E to H, part 8), and the margins on a hit fitted after them.** Tried whole over four seasons, with every number published or fitted on MLB's own balls and none on our seasons, it brings third on a single from 60 to 28 (MLB 33), home from second from 86 to 68 (68), and home on a fly from 68 to 82 (80). **Rows it wasn't fitted to come along:** by sprint speed, field and launch (part 7). *It overshoots on doubles (53, MLB 40), and runs fall by about .1.*
+
+**1. The table, made again, and its faults**
+- **Yours comes back digit for digit,** MLB's three seasons and ours (104, 105). A second source, the plays' own words, gives the same within 1 of 100.
+- *Three faults in it; none changes your reading of the direction.* The tag-up rows count pop-ups an infielder has (a quarter of them): with an outfielder's catches MLB's runner stays on 19 of 100, ours on 32, not 38 and 49. Plays that end the half inning drop out, so outs at a base with two out are missing. Infield singles are in.
+- **"Estimate of making it" is a misreading** (548a and the brief): Savant's figure is how often an average runner *takes* the base, not his chance to be safe if he goes. His chance has to be read from the outs among those who tried.
+- **Why the two readings of doubles disagreed:** on MLB's own balls ours scores less often (35 of 100 try, MLB 44), in our seasons more (44.5 against 39.8), because our seasons' doubles are hit further from the arms. By feet, ours goes from 3 to 80 of 100, MLB from 24 to 60.
+
+**MLB beside ours** (balls an outfielder had, no errors or bunts; Montreal and Denver out; of 100 runners, took the base; *in brackets, thrown out*)
+| | MLB 2024 | 2025 | 2026 (read) | Ours | By outs: MLB; ours |
+|---|---|---|---|---|---|
+| **First to third, a single** | 33.3 (.7) | 32.9 (.6) | 33.3 (.7) | **59.9** (1.7) | 28 29 42; 57 55 66 |
+| **Second to home, a single** | 69.1 (1.9) | 67.1 (2.5) | 68.7 (2.2) | **85.5** (1.0) | 46 58 90; 74 78 97 |
+| **First to home, a double** | 38.9 (2.7) | 40.8 (3.5) | 39.8 (2.9) | **44.5** (1.9) | 26 33 55; 35 37 56 |
+| **Third to home, a fly** | 79.0 (2.2) | 80.7 (1.9) | 81.3 (1.7) | **67.5** (2.1) | 78 81; 68 67 |
+| **Second to third, a fly** | 30.0 (1.2) | 30.7 (1.1) | 29.8 (1.1) | 30.4 (1.6) | **38 26; 30 30** |
+| Second alone, a ground out (under 10 degrees): to third | 62.3 | 63.1 | 68.0 | **72.6** | 61 67; 72 73 |
+| Third, not forced, a ground out: still there | 28.4 | 29.7 | 28.7 | **33.9** | **43 23; 33 34** |
+| First, only the batter out: to second | 88.1 | 89.8 | 90.1 | **81.8** | |
+
+| By his sprint speed (steps at the 10th, 25th, 50th, 75th, 90th percentile), 2024 and 2025; ours | |
+|---|---|
+| First to third | 22 25 30 37 40 47; **32 46 56 64 72 78** |
+| Second to home | 55 61 69 70 74 81; **72 78 85 88 91 92** |
+| First to home, a double | 21 25 37 45 55 57; 19 32 41 47 53 62 |
+| Third to home, a fly | 75 81 79 80 82 82; **57 62 66 68 71 75** |
+| Second to third, a fly | 23 26 32 31 35 34; 20 26 31 32 34 37 |
+
+- **By field** (left, center, right), first to third: MLB 15 36 44, ours 38 66 74.
+- **By launch** (under 0, 0 to 10, 10 to 20, 20 to 30): MLB 40 30 31 37, ours 72 64 51 62.
+- **Score and inning show a little:** MLB's runner goes to third on 27 of 100 when four or more behind and 35 when level; to home 71 of 100 in the middle innings and 59 from the ninth. Ours doesn't move.
+- **MLB's share has grown:** first to third .29 in 2021, .34 since 2024, nearly all of it with two out (.35 to .43). *Six seasons fit the shapes; the levels are 2024 and later.*
+- Depth, exit speed, direction and the rest: `out/table.txt`.
+
+**2. Each link, ours, in seconds from the bat** (10th, 50th, 90th percentile; `out/links.txt` has all five)
+| | First to third, two out | ... fewer | Second to home, two out | ... fewer | MLB |
+|---|---|---|---|---|---|
+| Feet off the bag as he leaves | 16 18 20 | 16 18 32 | 24 26 28 | 24 26 29 | **at release 11.9 13.5 15.1 off first; 15.4 17.2 18.9 off second.** Ours, walking, at release: 16 and 24 |
+| He leaves | .13 .20 .30 | .14 .29 .66 | .13 .20 .30 | .17 .37 1.43 | not published |
+| At the base before | 3.1 3.3 3.5 | 3.2 3.5 4.0 | 2.8 3.0 3.2 | 2.9 3.4 4.4 | 10 to 90 ft: 3.14 s at 27.6 ft/s, ours 2.95 *(batters)* |
+| At the base | 6.4 6.7 7.1 | 6.4 6.9 7.6 | 6.1 6.4 6.8 | 6.3 6.8 7.8 | not published |
+| Ball picked up | 2.8 3.4 4.2 | same | same | same | matches (544) |
+| Ball there | 6.2 7.1 8.0 | 6.2 7.1 8.1 | 6.8 7.6 8.5 | 6.8 7.6 8.5 | |
+| **Seconds to spare** | -.44 **.50** 1.54 | -.84 .25 1.40 | .46 **1.31** 2.26 | -.35 .85 1.92 | |
+| He asks | .15 | .07 | -.02 | .08 (one out), .18 (none) | |
+
+- **Not published by anyone I could find:** the runner's first step on contact, when he starts on a hit, his times first to third or second to home, the cost of a turn.
+- **Full counts with two out:** MLB's forced runners go with the pitch (first to third 75 of 100, against 40 on other counts; a double 80 against 55). **Our game has no such rule.** It is 6 of 100 of these plays.
+
+**3. The choice**
+| Savant's estimate (of a try), of 100 | 0-10 | 10-20 | 20-30 | 30-40 | 40-50 | 50-60 | 60-70 | 70 up |
+|---|---|---|---|---|---|---|---|---|
+| **First to third, under two out:** MLB tried (*out of 100 tries*) | 5 (9) | 16 (9) | 30 (5) | 42 (2) | 53 (2) | 64 (1) | 69 (0) | 77 (0) |
+| ... our rule on the same plays | 40 | 67 | 75 | 79 | 81 | 82 | 83 | 82 |
+| First to third, two out: MLB | 8 (7) | 16 (6) | 22 (5) | 38 (3) | 48 (2) | 60 (1) | 72 (1) | 91 (0) |
+| ... ours | 38 | 64 | 73 | 80 | 84 | 87 | 88 | 93 |
+| Second to home, under two out: MLB | 9 (20) | 20 (17) | 37 (8) | 47 (5) | 54 (3) | 65 (2) | 69 (1) | 79 (1) |
+| Second to home, two out: MLB | 38 *(few)* | 51 (37) | 66 (33) | 70 (26) | 80 (16) | 84 (11) | 90 (6) | 98 (0) |
+
+- **He goes half the time where 98 of 100 make third and 97 make home** (under two out). Ours asks 73 and 75 to 93. With two out MLB goes home at about 63 of 100 (ours 42).
+- **Where they part, MLB's own plays:** first to third, both hold or both go on 57 of 100; ours goes and MLB holds on **38**; the other way on 5. Second to home 73, 22, 5. A double 63, 14, 23.
+- **The third-base coach isn't the more careful one.** At the same seconds to spare more go home than to third (42 against 21 of 100 at 0 to .3 s, under two out), and more are out.
+- **By outs** (your question 6). *From first, the outs hardly matter to the fault:* .92, .88, .84 s after our own late start is counted, so our rule for waiting on a ball in the air is about right (MLB's runner loses .6 to .7 s by it, and .1 to .2 on grounders). *From second they do:* with none out MLB's runner needs .64 s more than with two, beyond our rule. *Start or choice: not told apart.*
+
+**4. The puzzle: slower, or more careful?** (`out/settle.txt`; each cell gives MLB's tries, and shows the outs of 100 tries that follow)
+| Taken off his clock | 0 | .2 | .4 | .6 | 0, misjudging by .4 more | .2, .4 more | .4, .4 more | 0, .6 more | **MLB** |
+|---|---|---|---|---|---|---|---|---|---|
+| First to third, none out | 0 | 0 | 0 | .6 | .4 | 1.2 | 3.2 | 1.8 | **2.5** |
+| ... two out | 0 | 0 | .1 | 1.0 | .4 | 1.4 | 3.6 | 1.7 | **1.8** |
+| Second to home, one out | 0 | 0 | .3 | 2.5 | .5 | 1.5 | 3.8 | 1.7 | **3.2** |
+| ... two out | 0 | .3 | 2.0 | 6.9 | .4 | 1.5 | 4.0 | .7 | **3.6** |
+
+- **The total is steady:** 2024 and 2025 give .93 .87 .81 and 1.02 .72 .36 s; 2026, read after, .87 .91 .80 and 1.03 .67 .35 (`out/years49.txt`).
+- **What narrows it:** second to home with two out needs .25 s or more off his clock even if he misjudges by .8. The published lead off second alone is .25 s. A second way, Savant's estimate turned into seconds by sprint speed, says he misjudges by .3 to .5 s, asks about .4 s at third, and gives flies nearly the answer above.
+- **My best reading, a guess:** the published pieces (.25 s from first, .4 to .45 from second), a runner who misjudges by about .4 s because the ball is behind him, and .6 to .7 s asked for third.
+- **It isn't a slower turn.** First to home on a double has two turns, and there our runner is *behind* MLB's by about .5 s with two out. *Measured.* So on doubles something else is wrong the other way, most likely our throw home (548's turned sign again, *a guess*).
+- **What would settle it:** the time at second base of MLB's runners on singles. One published table of runner splits, or a few dozen timed videos of first to third with two out.
+
+**5. Flies** (the same model finds our own settings again on our seasons: clock 0.00, asks .03 and .12)
+| | Our clock favors the arm by | MLB asks | Ours asks | Goes half the time at (our clock) |
+|---|---|---|---|---|
+| **Third to home, 2024 and 2025** | **.37 s (.03)** | .01 (.02) | .03 | -.36 |
+| ... 2026 (read) | .41 (.02) | .02 | .03 | -.39 |
+| ... none out, one out | .27, .38 | .06, -.03 | .03 | -.21, -.41 |
+| **Second to third, 2024 and 2025** | **.21 (.03)** | **.32 (.06)** | .12 | +.11 |
+| ... none out, one out | .23, .17 | **.23, .42** | .12 | -.01, +.26 |
+
+- **The flies and catches are the same in both games** (seconds to spare, 10 25 50 75 90: MLB -.53 -.08 .45 .86 1.20; ours -.53 -.04 .48 .90 1.21). So it isn't the catch's place.
+- From catch to release ours takes .93 s, then the arm throws at his hardest. *Which of the two is too quick isn't in MLB's files.*
+- Pop-ups (over 50 degrees) are 11 of 100 flies here and explain about 3 of the 13 points.
+
+**6. Double plays** (`out/dp.txt`, `out/line-dp.txt`)
+| A team-game | MLB | Ours | Missing |
+|---|---|---|---|
+| All | .73 | .57 | .16 |
+| On balls at 10 degrees up and more (runners doubled off, or thrown out on a fly) | .046 | .002 | **.04** |
+| Chances: a low ball, a runner on first, under two out | 2.19 | 2.09 | **.03** |
+| Double plays of 100 chances | 30 | 27 | **.06** |
+
+- **Time to second on a grounder:** ours 3.31 s at 27 ft/s; with MLB's lead 3.39, and with the slower first steps 3.56 (*guess*). That .1 to .25 s is worth .5 to 1.4 of 100. The batter's legs matter eight times as much.
+- **Shown in seasons:** with our runner 8 ft shorter off first (.3 s later at second), double plays go from .567 to .580 a team-game. That is a tenth of what is missing.
+- *Where the 3 of 100 are:* softly hit balls (under 70 mph 10 of 100, MLB 13; 70 to 80, 24 against 32), where ours takes only the batter.
+
+**7. Trial mends, whole seasons on 104 to 107** (a scratch copy, the same seeds; of 100, by outs in round brackets, *out of 100 tries in square ones*)
+| Arm | First to third | Second to home | First to home, double | Third, fly | Second, fly | Double plays | Sac flies | Runs |
+|---|---|---|---|---|---|---|---|---|
+| **MLB** | 33.2 (28 29 42) [2.0] | 68.3 (46 58 90) [3.1] | 39.8 (26 33 55) [7.1] | 80.4 (78 81) [2.3] | 30.2 (38 26) [3.7] | .73 | .265 | 4.45 |
+| Base (t1) | 59.9 (57 55 66) [2.7] | 85.5 (74 78 97) [1.2] | 44.5 (35 37 56) [4.0] | 67.5 (68 67) [3.1] | 30.4 (30 30) [4.9] | .57 | .226 | 4.57 |
+| What he asks, alone | 26.1 (21 22 33) [0.0] | 67.7 (41 57 90) [0.0] | 48.5 (36 43 59) [14.9] | 67.4 (68 67) [3.8] | 29.3 (30 29) [6.4] | .57 | .217 | 4.49 |
+| .5 s off his clock, alone | 34.9 (33 31 40) [5.0] | 70.8 (54 61 87) [3.0] | 31.4 (21 24 43) [6.5] | 66.0 (68 65) [3.3] | 30.6 (31 30) [4.4] | .57 | .216 | 4.44 |
+| Both, sized together | 26.0 (21 23 33) [0.6] | 66.4 (43 57 86) [2.3] | 33.8 (24 26 44) [19.6] | 65.5 (66 65) [4.3] | 30.4 (30 30) [5.6] | .58 | .214 | 4.39 |
+| Leads alone (16, 19.5 ft) | 54.6 (51 50 61) [3.8] | 79.3 (65 71 92) [2.0] | 42.2 (30 37 53) [4.2] | 65.8 (66 66) [4.4] | 30.2 (29 31) [7.1] | .55 | .217 | 4.49 |
+| Lead off first cut to 10 ft (a probe) | 46.5 (43 42 53) [4.0] | 85.7 (76 78 97) [1.2] | 37.2 (29 29 49) [5.4] | 67.0 (67 67) [3.3] | 31.8 (31 32) [5.5] | .58 | .216 | 4.51 |
+| Tag-ups: E, F, G | 58.9 (55 54 66) [3.0] | 84.7 (74 77 97) [1.4] | 44.2 (33 37 56) [4.8] | 82.1 (83 82) [2.9] | 30.5 (30 31) [1.4] | .56 | .249 | 4.59 |
+| Tag-ups: E, G, without F | 57.8 (53 53 65) [3.5] | 85.5 (75 77 97) [1.1] | 44.1 (34 37 56) [4.1] | 81.3 (82 81) [2.3] | 38.1 (38 38) [5.0] | .57 | .260 | 4.59 |
+| Full-count start alone | 59.9 (56 54 68) [3.0] | 85.0 (75 76 97) [1.3] | 46.4 (34 38 61) [3.5] | 64.7 (67 64) [3.8] | 29.1 (29 29) [6.4] | .56 | .213 | 4.56 |
+| Clock, asks, tag-ups, full count | 27.5 (21 22 37) [0.7] | 67.5 (41 59 88) [2.1] | 36.7 (25 29 49) [17.9] | 81.1 (82 81) [3.9] | 31.1 (31 31) [0.7] | .57 | .247 | 4.46 |
+| The same, with misjudging and I | 27.1 (21 21 37) [2.8] | 66.5 (43 57 87) [3.5] | 54.1 (37 47 68) [8.2] | 82.8 (84 82) [2.7] | 31.9 (32 32) [0.9] | .56 | .240 | 4.47 |
+| **The published pieces: A to I** | 28.0 (21 22 38) [1.5] | 67.6 (44 58 88) [4.1] | 53.2 (39 44 68) [9.7] | 81.8 (82 82) [2.7] | 31.1 (31 31) [0.8] | .54 | .239 | 4.49 |
+
+*Two seasons an arm (the base, the probe, and the last two: four). Runs carry an error of about .03 to .08, so read them as a direction.*
+
+- **The margin alone** gives the tries and no outs at all at third or home from second: ruled out, unless he also misjudges far more.
+- **The clock alone, our margins kept,** comes closest with one number: 35 and 71 of 100. But too many are out at third (5.0 of 100 tries, MLB 2.0), and doubles fall to 31.
+- **Leads alone** close 5 of the 27 points at third and 6 of the 17 at home.
+- **The published pieces, on rows that weren't fitted** (MLB 2024 and 2025; base; that arm; four seasons):
+
+| | MLB | Base | A to I |
+|---|---|---|---|
+| First to third by sprint speed | 22 25 30 37 40 47 | 32 46 56 64 72 78 | **11 17 24 31 37 42** |
+| ... by field; by launch (under 0, 0 to 10, 10 to 20, 20 to 30) | 15 37 44; 40 30 31 37 | 38 66 74; 72 64 51 63 | **15 31 38; 34 31 23 27** |
+| Second to home by sprint speed | 54 60 67 70 73 79 | 71 77 84 88 89 92 | **45 57 65 69 76 78** |
+| ... by field; by launch | 63 75 66; 82 68 65 62 | 81 88 88; 86 83 86 91 | **64 71 67; 70 67 65 75** |
+| Third to home on a fly, by sprint speed; by field | 75 81 77 83 81 81; 77 87 74 | 57 63 64 68 71 74; 65 78 58 | **70 76 81 83 85 87; 80 91 74** |
+
+- *What it still misses:* third on a single is 5 short, most of it on balls at 10 to 30 degrees and slow runners. Sized on MLB's balls it reads right there, so the shortfall is our own singles (or the misjudging is too large). Doubles are 13 over, because mend I was sized on MLB's balls and our doubles are hit further: **I would not build I as sized.**
+- **Sacrifice flies** close half their gap only (.23 to .24, MLB .265), though our runner now goes as often. *Partly because fewer runners reach third now:* 1,370 a season stand there on such a fly, before the mend 1,510, MLB 1,500.
+
+**8. The mends, with their numbers**
+| Mend | Numbers | Where MLB gives them | |
+|---|---|---|---|
+| **A. The lead at contact** | 2: 16 ft off first, 19.5 off second (now 18, 26) | Savant's leads, at release, plus our own walk | *measured* |
+| **B. Quickness to top speed, runners only** | 1: .17 s | Savant's 90 ft splits (batters) | *guess for runners* |
+| **C. He misjudges more on a hit** | 1: .38 s | fitted to outs among tries | *guess* |
+| **D. What he asks on a hit** | 6, by outs, at third and home (now 6 break-evens) | fitted to tries | *measured only with A to C* |
+| **E. The throw on a tag-up** | 2: .37 s home, .20 third | fitted to tries and outs on flies | *measured; its cause a guess* |
+| **F. What he asks for third on a fly** | 1: .32 s (now .10) | same | *measured* |
+| **G. Tag on an outfielder's catch at any launch** | 0 (a rule goes) | the plays | *measured* |
+| **H. Two out, full count: forced runners go with the pitch** | 0 (a rule comes) | the plays | *measured* |
+| **I. The throw home behind a runner from first on a double** | 1: .45 s | what is left once A and B are in | *guess; overshoots in seasons; don't build* |
+
+**Fourteen numbers, of which three are published, ten are fitted to runners' plays, and one (I) fills what A and B bare.** D replaces six that are there now.
+
+**9. Faults that cancel**
+- **Bold on hits, careful on flies:** in runs, the boldness is worth about .1 run a team-game (.08 to .19 in the trials), the care on flies about .01 to .02 the other way *(inside the luck)*. So they cancel far less than the table made it look, and most of what a mend takes off runs stays off.
+- **On flies to third:** the quick throw against the small margin. Mend only the throw and ours takes third on 38 of 100 (MLB 30).
+- **On doubles:** our runner's head start against a throw home that is too quick. Mend only the runner and he scores on 31 of 100 (MLB 40).
+- **The missing start on a full count** hides 2 to 3 points of the excess with two out.
+- **By outs on flies to third:** MLB 38 and 26, ours 30 and 30. F as one number leaves that.
+- **What the extra advances were paying for:** without them our seasons fall from 4.57 runs to about 4.45 to 4.5 (MLB 4.45). Double plays still missing hold runs up by a little.
+
+**10. Gates I'd write for the build** (seeds and numbers for you to rule on)
+- **Fitted, so they prove nothing alone:** the tries by outs for each of the five rows, on MLB's own balls; the outs of 100 tries.
+- **Only read, and these judge:** first to third by field (15 36 44) and by launch (40 30 31 37); each row by sprint speed, all six steps; the choice's curve by Savant's estimate, first under 20 and over 60; second to home by outs in seasons; third to home on a fly by feet of throw; full counts against others.
+- **2026 kept apart:** the tries within 3 of 100, on every row.
+- **Must not move:** doubles, triples, homers, hits on balls in play, batters to second (548's bands).
+- **Read, never tuned:** runs, double plays, sacrifice flies.
+- *A trap:* nearly any split of part 4 passes the fitted rows. Sprint speed and the curve are what tell a slower runner from a more careful one.
+
+**Not sure**
+- **How the .7 to 1.0 s divides** (part 4). Everything in mend C and D leans on it.
+- **Errors on doubles are large** (.15 to .3 s): on our own seasons the model misses our settings by that much there, and by .1 on singles.
+- **MLB's balls through our field carry our field's faults.** Left field's extra and the lines (548) are in the rows by field.
+- **A runner's sprint speed is his season's,** not that day's.
+- **I didn't test what happens to infield singles or errors,** or runners behind a triple.
+
+**Decisions** (all Claude's default)
+- 🚩 **I didn't stop at the puzzle.** The brief says stop if nothing tells the start from the choice. The leads are published and the total is firm, so I wrote the puzzle (part 4) and still sized the mends, marked as guesses where they are.
+- **Outs at home on a single count as third taken** in the first-to-third row.
+- **Six seasons for shapes and for the margins on a hit;** 2024 and 2025 for the tag-ups. *So on hits 2026 was inside the fit;* read alone it gives the same total (part 4).
+- **Fourteen numbers told, none built.** The levers live in `arms49.sh`, for a scratch copy only.
+- **Single arms got two seasons, not four,** to save time.
+- **The tag-up's .37 s is told as one number,** not as a slower release or a weaker arm, because the plays can't say which.
+
+**Checks.** Nothing in `js/` changed: `gametest.js 1000 7` passed, **checksum `7aa3cff8`**; `test.js` 370 passed; the boot check passed. `calibrate.js` and `seasontest.js` not run: the game has no edit. *The trial arms were not put through `test.js`*. The scratch copy with no lever set plays seed 104 ball for ball as the base. The model of clock and margin finds our own settings on our own seasons: flies within .01 s, singles within .12, doubles within .27. MLB's files stay outside the repository.
+
+**How to read it again:** `tools/lib/audit/r24-07b2r/`: `copy49.sh` (a scratch copy that hands out the numbers), `play49.sh` (seasons), `mlb.py` (MLB's plays), `table.py`, `links.py`, `savant49.py`, `choice.py`, `coach.py`, `start49.py`, `settle.py` (part 4), `tagfit.py`, `sec49.py`, `dp49.py`, `dpkind.py`, `arms49.sh` and `size49.py` (part 7). Tables in `out/`; what was told, and got, in `plan.md`.
+
+**Next, for the architect**
+1. **Rule on the split** (part 4). My pick: build A, B, E, F, G and H first, since those stand on measured or published numbers; fit C and D after them; leave I with the doubles' question.
+2. **An outside question, if you want it settled first:** *"When do MLB runners on first reach second base on a single, by sprint speed and outs?"*
+3. **Double plays are a step of their own:** runners doubled off on balls in the air, and softly hit balls to the infield. Not runners' starts.
+
+**A prompt for the next session, if you agree:** *"Read `state.md` 549 and the ruling on it. Base: `tools/lib/audit/r24-07b2f2-turn/arms/t1.json`. Build mends A, B, E, F, G and H as levers, off by default, in `js/core/ball.js`, `game.js` and `manager.js` (`arms49.sh` shows where each goes); tell sizes first; then fit C and D on 2024 and 2025 and judge on the rows part 10 marks as read."*
+
+`docs/plan.md` and the map are left for the architect. Branch: `claude/r24-07b2r`.
+
+### 549a. The architect's ruling on 549: accepted as measured. Our runner has .4 to 1.0 s too much to spare on a hit, and MLB's files can't split that between his start and his nerve: stop and ask outside. The pieces that stand on published or measured numbers are built first; the fitted ones wait (Dec 28, 2026)
+**Verdict** (Claude's defaults)
+1. **Accepted.** The total is measured and steady (first to third .92, .88, .84 s by outs; second to home 1.03, .70, .39; the same on 2026). The published leads take .1 s from first and .25 from second. **How the rest divides between a later runner and a more careful one isn't told by MLB's files:** a problem with no known cause after a measuring pass of our own, so by the owner's rule it goes outside (`gemini/runners.md`, second in line, before the infield's puzzle). **Nothing fitted to it (C, D, I) is built before the answer is tested.**
+2. **Built first, as a step of their own (7b2r2), the pieces with a measured or published cause:** A (the lead at the pitch: 16 ft off first, 19.5 off second, from Savant's leads), G (a runner tags on an outfielder's catch at any launch; ours never does above 50 degrees, MLB's scores on 24 of 100), H (two out and a full count: forced runners go with the pitch). *Each is a rule of the game or a published distance; none is fitted to how often runners go.*
+3. **Not built: B** (.17 s to top speed): it is read off batters leaving the box, a guess for runners, and 544 found Savant's 90 ft splits start their clock elsewhere. A guess is never a packet's input (R3).
+4. **E and F (the throw on a tag-up, .37 s home and .20 to third; what he asks for third on a fly) wait for one check:** an outfielder who catches a fly going back or sideways must turn to throw, as on a hit, and 548's rule doesn't reach catches. *If the .37 s goes with the angle of his run at the catch, E is the turn and needs no number of its own.* The 7b2r session reads that (549b). A second suspect for the outside question: Savant's "arm strength" may be the average of a fielder's hardest throws, and ours throws every ball at it.
+5. **Double plays are a step of their own** (runners doubled off on balls in the air: .046 a team-game in MLB, .002 in ours; softly hit balls where ours takes only the batter). Not the runner's start: 549 shows a tenth of the gap there. Logged after the runners.
+
+**My table's faults, found by the builder** (it came back digit for digit; the direction of every row stands): the tag-up rows counted infielders' pop-ups (with outfielders' catches only: MLB's runner stays on 19 of 100, ours on 32); plays that end the half inning drop out; and **Savant's "estimate" is how often an average runner takes the base, not his chance of being safe** (my misreading in 548a and the brief). "With two out ours match MLB" was mostly a ceiling: from first with two out it is 66 against 42.
+
+**My prediction, scored** (548a): MLB's runners try on a third of singles and under 2 of 100 tries are out: right (33; 2.0). The fault is in the choice and the start, not the legs: *half right, and the split is the puzzle.* On flies ours ask too wide a margin: **wrong**, the throw is .37 s too quick and the margin is MLB's. The start explains half the missing double plays: **wrong**, a tenth.
+
+**Faults that cancel, added** (549 part 9): bold on hits against careful on flies (.1 run against .01 to .02, so they cancel far less than my table made it look: **most of what a mend takes off runs stays off, about .1 a team-game**); on flies to third the quick throw against the small margin; on doubles the runner's head start against a throw home that is too quick (*the doubles' turned sign of 544b may be this*); the missing full-count start hides 2 to 3 points with two out.
+
+**What it means for runs** (a check, not a target): the base reads 4.57 to 4.63; with runners as MLB's it reads about 4.45 to 4.5 in the trial. *So most of what the infield's mend bared (543a) was the runners.* The trial's arms weren't put through the tests and stand for nothing but a direction.
+
+**7b2r2, the runner's lead and two rules** (brief `07b2r2-leads.md`, report 550). **Plan review** (5.10): earlier reports 549 (parts 2, 7, 8), 548a; locked: what he asks and how he judges (C, D), his quickness (B), every throw (E, I, t1), the bat; one goal (where a runner stands when the ball is hit, and two rules of when he may go); gates on Savant's leads with their percentiles and on the two rules' own plays, with every other row told and read; seeds 453 to 456; side effects (R6): steals and pickoffs (a lead is what a steal starts from), force outs at second and double plays, runs. **A prediction** (549's trials say most of it): first to third 60 to about 55, second to home 86 to about 79, third to home on a fly 68 to about 71 (G alone), first to third on a full count with two out from 66 toward 85, double plays +.01, runs -.05 to -.08. **Main risk:** steals. If their success hangs on the lead, a shorter lead off second cuts steals of third, and that must be told before the build or the lead must be split into the pitch's lead and the walk after it.
+
+**Order now:** **7b2r2** (the engine build) with **7b2g1c** (the bat's door, paper) beside it; 549b (the tag-up against the turn, a short read by the 7b2r session) · the bat's third and last try (Door B; seeds 449 to 452) · the runner's clock and choice, after the outside answer · the tag-up's throw, by 549b · double plays on balls in the air and soft grounders · 7b2g2, hard contact · `k54` · the ground's roll · and on as before. **Outside questions in line:** the ground's roll (out) · runners (`gemini/runners.md`) · the infield at second base · the outfield's rest.
+
+### 549b. The tag-up against the turn. At home the lost time does go with the outfielder's turn, in 548's own size; it leaves about a quarter second that is there with no turn at all, and for that I find no cause. At third the turn doesn't show (Dec 28, 2026; the 7b2r session; paper only)
+**Verdict**
+1. **Home: yes, the turn is part of it.** The time our clock misses grows with the angle: **.28, .34, .45, .57 s** (0 to 30, to 60, to 90, to 120 degrees; 2024 and 2025), and 2026 the same way (.31 .40 .47 .62). With the throw's length and his arm in the same fit, a full turn is worth **.40 s (error .13)**, 2026 .27 (.09); alone, .44 and .39. *Measured.*
+2. **548's ramp fits it without a new number.** On catches it improves the fit more at .5 s than at .25 or none, in both groups, and what is left is then level: .23 .24 .23 by step up to 90 degrees.
+3. 🚩 **What is left is .24 s (2026: .30), and it is there when he runs straight at home.** It isn't the turn, nor his arm, nor the throw's pace. **No cause shown.**
+4. 🚩 **Third: no.** The steps go .23 .14 .04 .22 .27, not up with the angle. A full turn is worth .10 to .18 s there and the .5 ramp overshoots by .1 to .3 s. *I can't say why the same men turn at one base and not at the other.*
+5. **Savant's arm figure is the average of the hardest 10% of an outfielder's throws** (its page says so; the figures come back from its own lists within .1 mph). **Your second suspect is out where it matters:** on close plays at home with no turn he throws at 1.01 of it (middle). *Measured, from each throw's own speed.*
+
+**1. By step** (launch to 50 degrees; seconds our clock favors the arm, *error in brackets*, plays; the last column is our own seasons, where 0 is right)
+| Third to home | 2024, 2025 | 2026 (read) | Six seasons | Ours |
+|---|---|---|---|---|
+| Angle 0 to 30 | .28 (.03) 337 | .31 (.04) 166 | .23 (.02) 997 | -.01 |
+| 30 to 60 | .34 (.03) 366 | .40 (.04) 177 | .31 (.02) 1,085 | .00 |
+| 60 to 90 | .45 (.03) 443 | .47 (.05) 207 | .47 (.02) 1,308 | .01 |
+| 90 to 120 | .57 (.08) 500 | .62 (.10) 269 | .75 (.08) 1,541 | .00 |
+| 120 up | .47 (.08) 1,033 | *can't tell* 505 | .67 (.10) 2,979 | .07 |
+| **Came in 15 ft or more** | .33 (.02) 836 | .37 (.03) 410 | .30 (.01) 2,515 | .00 |
+| **Stood (within 15)** | .51 (.04) 746 | .62 (.08) 377 | .53 (.03) 2,246 | .01 |
+| **Went back 15 to 40** | .37 (.07) 568 | *can't tell* 294 | .67 (.11) 1,639 | .04 |
+| Went back 40 up | *can't tell: everyone goes* | | | |
+| Ran 0 to 15, 15 to 30, 30 to 45 ft | .55 .35 .41 | . .42 .43 | .47 .35 .37 | .02 .03 -.01 |
+| 45 to 60, 60 to 80, 80 up | .38 .31 .35 | .40 .36 .38 | .33 .32 .36 | .01 .00 -.01 |
+
+| Second to third | 2024, 2025 | 2026 (read) | Six seasons | Ours |
+|---|---|---|---|---|
+| Angle 0 to 30 | .23 (.05) 481 | .22 (.06) 239 | .20 (.03) 1,382 | -.02 |
+| 30 to 60 | .14 (.04) 574 | .08 (.06) 281 | .12 (.03) 1,619 | -.04 |
+| 60 to 90 | .04 (.04) 678 | .07 (.05) 327 | .06 (.02) 1,988 | -.03 |
+| 90 to 120 | .22 (.02) 878 | .21 (.04) 445 | .22 (.01) 2,668 | .02 |
+| 120 up | .27 (.02) 1,765 | .27 (.03) 835 | .25 (.01) 5,282 | .02 |
+| Came in; stood; went back 15 to 40; 40 up | .20 .13 .31 .22 | .22 .10 .27 .27 | .20 .11 .28 .22 | -.01 .01 .02 .02 |
+| Ran 0 to 15, 15 to 30, 30 to 45, 45 to 60, 60 to 80, 80 up | .06 .13 .19 .23 .24 .32 | .07 -.01 .15 .22 .31 .30 | .06 .10 .17 .21 .25 .30 | .01 up to .03 |
+
+- **Feet run says nothing at home and something at third** (.06 to .32 s from 15 ft to 80). *A man at full speed takes longer to gather himself: a guess, and home doesn't agree.*
+- The angles are the same in both games (10 25 50 75 90, home: MLB 25 57 101 137 160; ours 25 61 102 136 160).
+- **Shape:** level steps up to about 100 degrees; past that nearly every runner goes, so the height past 120 is weakly held (six seasons alone would take .7 to .75).
+
+**2. The ramp on catches** (30 to 120 degrees, .5 s; what is left)
+| | 0 to 30 | 30 to 60 | 60 to 90 | 90 to 120 | 120 up | All |
+|---|---|---|---|---|---|---|
+| **Home,** 2024, 2025 | .23 | .24 | .23 | *can't tell* | .14 (.12) | **.24** (was .37) |
+| ... 2026 | .30 | .31 | .25 | .33 (.12) | *can't tell* | **.30** (.41) |
+| **Third,** 2024, 2025 | .08 | -.09 | -.30 | -.17 | -.16 | **-.16** (.21) |
+| ... 2026 | .09 | -.12 | -.25 | -.16 | -.15 | **-.15** (.20) |
+
+*Better in log likelihood than no ramp:* home 18.9 at .5 s (14.8 at .25), 2026 12.6 (8.7). Third 6.3 (11.9), 2026 6.6 (7.5): a small ramp at most.
+
+- **Told, in our seasons** (paper, `out/told-turn.txt`): of 100 flies with a runner on third ours go on 70 now, 75 with the ramp, 77 with G as well (MLB 82), and outs of 100 tries fall from 3.2 to 2.1. **To third the ramp would send 46 of 100 (now 32, MLB 32):** another reason to leave it out there.
+
+**3. What else goes with it**
+| | Home, 2024 and 2025 | Third | |
+|---|---|---|---|
+| **His arm** (figure under 84, to 88, to 92, over) | .30 .34 .40 .45 | .13 .14 .23 .37 | *both, but with the turn in, only .02 s for 5 mph at home; .08 (.02) at third* |
+| **The throw's length** (to 260, 290, 320 ft) | .33 .37 .47 | .09 .16 .41 | *home .16 s for 50 ft beside the turn, .02 on six seasons; third .08* |
+| Field (left, center, right) | .37 .27 .45 | .22 .17 .25 | center least at both |
+| Runner's speed (slow to fast) | .39 .44 .37 .32 .32 | .23 .22 .22 .19 .20 | hardly |
+| Launch (under 20, 30, 40, 50) | .32 .39 .37 .38 | .03 .11 .35 .23 | none at home |
+
+- **At third a strong arm is worth less in MLB than on our clock.** *Measured; why isn't.* It is the largest single thing there (21 of the 28 points of fit). At home it fades once the turn is in.
+
+**4. How hard they really throw** (Savant's list of 249,602 outfield throws, joined by play id to flies with a runner on third; none exists for second to third)
+| Share of his arm figure (10 25 50 75 90) | |
+|---|---|
+| All 6,237 with a throw listed | .76 .86 .95 1.01 1.04 |
+| **Close plays** (within .75 s on our clock) | .77 .89 **.98** 1.02 1.05 |
+| ... angle 0 to 30; 30 to 60; 60 to 90 | **1.01; 1.01; .99** (middles) |
+| ... 90 to 120; 120 up | **.94; .91** |
+| ... came in; went back | 1.00; .89 |
+| Runner thrown out | .97 1.00 **1.03** 1.05 1.07 |
+
+- **Our throw takes the whole figure every time.** Against what was thrown on the same close plays that is .05 s quick in the middle and .27 on average, because one throw in four is a soft one.
+- 🚩 **The soft throws don't explain the gap.** With each man's real throw in our clock the fit still leaves .41 s (as it is, .35 on the same plays): *he throws soft when the runner has it made, so it's an effect, not a cause.* That is why I wouldn't lower the arm on tag-ups.
+- **He throws softer after a turn or going back** (.91 and .89). *So part of "the turn" may be pace rather than time; the fit can't tell them apart.*
+- **The throw's flight is about right by physics:** 290 ft at 88 mph takes ours 3.30 s, a simulated ball 3.0 to 3.5 by its drag.
+
+**5. So, for E and F** (Claude's defaults, for you to rule on)
+- **E at home: `BALL.pickTurn` on the throw home after a catch,** no number of its own. It closes about a third of the .37 s. **Don't fit the other .24.** It joins the outside question: *how long does an outfielder take from catch to release on a sacrifice fly?* That time (.93 s in ours) is the last link nobody has shown us. *That it's the cause is a guess.*
+- **E at third: leave it out.** The turn isn't seen there.
+- **F stays coupled to E at third** (549 part 9): neither alone.
+
+**Not sure**
+- **The start is his average place,** not where he stood. On our own seasons the averaged start gives the true angle's middle in every step (22 46 77 107 143), so the steps hold, but short runs are blurred.
+- **The turn at home and the length of the throw go together.** The six-season fit gives it all to the turn, 2024 and 2025 split it.
+- **Errors come from the curve of the fit** with the asks held at the pooled value; where few hold or few are out they are too small.
+
+**Checks.** `js/` has no edit from this session: `gametest.js 1000 7` **checksum `7aa3cff8`** after merging your branch. The same steps on our own seasons read 0 within .04 s in every angle step, except 120 up at home (.07). `test.js` not run again (no code changed). MLB's files stay outside the repository.
+
+**How to read it again:** `tools/lib/audit/r24-07b2r/`: `turn49.py` (parts 1 to 3), `joint49.py` (all in one fit), `fetcharm.sh` then `armthrow.py` (part 4), `flight49.py`. Tables: `out/turn.txt`, `joint.txt`, `armthrow.txt`, `flight.txt`, `told-turn.txt`. Branch: `claude/r24-07b2r`.
+
+### 549c. The architect's ruling on 549b: accepted. The throw home after a catch loses time by the outfielder's turn, in the size 548 already has; a quarter second is left with no cause; third base is left alone (Dec 28, 2026)
+1. **Accepted as measured.** At home our clock favors the arm by .28, .34, .45, .57 s as the turn grows (2026: .31, .40, .47, .62), and 548's ramp (30 to 120 degrees, .5 s) levels the steps with no new number. **So `BALL.pickTurn` goes onto the throw home after a catch,** as a small build after 7b2r2 (told on paper: 70 of 100 score now, 75 with the ramp, 77 with G too; MLB 82).
+2. 🚩 **No cause: the .24 s that is there when he runs straight at home** (2026: .30). Not the turn, his arm, or the throw's pace; nothing is fitted to it. *One lead in the builder's own table, a guess:* a fielder who stood for the catch loses more (.51 s) than one who came in (.33), so what counts may be how fast he is moving toward the base, of which the turn is one part. It goes into the runners' outside question (catch to release on a sacrifice fly; point 6 there).
+3. **Third base is left alone:** the steps don't rise with the angle there (.23 .14 .04 .22 .27), the ramp would overshoot, and E and F stay coupled. *Why the same men turn for one base and not the other is unknown; logged with the doubles' turned sign, which may be one thing.*
+4. **My second suspect is out:** Savant's arm figure is the average of the hardest tenth of throws, but on close plays at home with no turn MLB's outfielders throw at 1.01 of it. *I guessed; the builder measured.*
+
+**Order now:** **7b2r2** (the engine build) with **7b2g1c** (the bat's door, paper) beside it · the bat's third and last try (Door B) · the turn on the throw home after a catch (one rule, no new number) · the runner's clock and choice, after the outside answer · double plays on balls in the air and soft grounders · 7b2g2 · `k54` · the ground's roll · and on as before.
+
 ### 547b. Step 7b2g1c, the bat's door (paper only): right against right has a cause, where the pitch is let go. The hitter's own place hardly matters; the bat's own direction does. The nearest point now passes 68 of 72 gates, and only one of the four misses is clear. By the written rule the door still isn't open (Dec 28, 2026; `claude/r24-07b2g1b`; nothing in `js/`)
 
 **Verdict**
@@ -21145,3 +21467,32 @@ It retires what 547 listed. It refits the eight reaches (.88 to 1.36 of today's)
 
 **Checks.** Nothing in `js/` changed by this session. After merging the work branch: `gametest.js 1000 7` passed, **checksum `7aa3cff8`**. `test.js` was last run before the merge (370 passed). MLB's files stay outside the repository. Players' heights couldn't be fetched (the host isn't allowed here).
 **How to read it again** (in `r24-07b2g1b/`): `rel.py` first, then `hand.py`, `hand2.py`, `hand3.py`, `hand4.py`, `side.py` (each but the last takes `2026`); `own.py`, `ownour.py`; `easier.py`; `camera.py h4`; `gates.py h4 all`; `bend.py`, `leftcu.py h4`. *`out/told.txt` and 547's rows were read before the two mends.*
+
+### 547c. The architect's ruling on 547b: accepted. The bat's door isn't open (68 of 72 gates on paper, 60 on 2026), so no third build now; three named facts would open it. Our pitchers throw 1 mph too slow and too much alike: a foundation fault, measured, and it goes first (Dec 28, 2026)
+**Verdict** (Claude's defaults; the first changes 547a's plan)
+1. 🚩 **No third build of the bat now** (charter 5.11 R2). Door B needs a point that meets every gate at once in a sandbox. 547b's point meets 68 of 72, and of the four misses three are real when six draws are averaged (*a gate inside one draw's luck after averaging isn't a miss; one outside it is: that is measuring, not loosening*). **On 2026, which the point never saw, it fails 12.** The third try is the last, so it isn't spent on a point that lags a season. **The base stays (t1's bat).** In the rule's words this is Door C with its limit named, and it reopens as Door B when all three hold:
+   - **(a) our pitchers' speeds are MLB's** (point 2): the bat's reaches were fitted against pitches 1 mph slow, and would be leveled twice;
+   - **(b) curves met late have a cause** (no cause now, mine neither, point 4): asked outside, `gemini/curves-late.md`;
+   - **(c) the point then meets every gate, six draws averaged, with 2026 read beside it and no worse than a draw's luck there.**
+2. 🚩 **Pitch speed: confirmed, and it's the spread too** (`r24arch/door547b.py`; MLB 2024 to 2026, ours t1 on 104 and 105; mean, then 10th to 90th percentile):
+
+| mph | Four-seam | Sinker | Cutter | Slider | Sweeper | Curve | Changeup | Splitter |
+|---|---|---|---|---|---|---|---|---|
+| MLB | 94.5; 91.4 to 97.7 | 93.8; 90.3 to 97.2 | 89.7; 86.0 to 93.3 | 86.1; 82.4 to 89.6 | 82.5; 78.6 to 86.2 | 80.3; 75.6 to 85.2 | 85.8; 80.9 to 90.0 | 86.5; 82.4 to 91.2 |
+| Ours | 93.5; 90.7 to 96.4 | 93.0; 90.2 to 95.9 | 88.5; 85.8 to 91.1 | 85.9; 82.8 to 89.1 | 81.7; 78.4 to 85.1 | 79.0; 74.9 to 83.3 | 85.2; 81.4 to 89.2 | 84.5; 82.0 to 87.2 |
+
+   **Every kind is slow (.2 to 2.0 mph) and the fast end is short everywhere** (90th percentile 1.0 to 4.0 mph under MLB's; splitters and cutters most). MLB's four-seamers by year: 94.3, 94.5, 94.8. *The target is 2024 to 2026 together, as for everything else.* **A step of its own, before the bat: 547d (paper: where the speed is lost) then a small build.**
+3. **Right against right has a cause: where the pitch is let go, sideways.** My check, inside one hitter: a foot toward the hitter's own side puts a slow pitch **.26 inch** farther out (2026: .31), with the same sign in all four pairings of hands in both groups of seasons (.41, .06, .17, .35; the builder .30, .17, .14, .34). *That it takes the whole of right against right depends on what else is held:* with my plainer fit it takes more than all of it (+.26 to -.76 inch). So the cause is real and its size is held to about half an inch. No outside question for it.
+4. **Curves met late: I tried one cause across kinds and found none** (`r24arch/bend547b.py`). A slope by depth for the gap, the speed or the rise doesn't hold inside the kinds: the gap's is -.11 inside four-seamers and +.84 inside curves; the rise's +.75 and -.39. With both in, the misfit only moves to sinkers and changeups. **No known cause: outside, third in line** (after the ground's roll and the runners), with the changeups' 1.1 inch.
+5. **What 547b calls the camera's error (3.9 of 5.0 degrees) is the part of a reading that doesn't turn the ball.** Some of it may be real bat that the ball doesn't follow. *For the ball that is the same thing; for the name it isn't.* Putting it on our reading and not on the bat is right either way. Asked outside with the curves (question 2 there).
+6. **The hitter's own place needs nothing; each hitter's own bat direction does** (4.2 degrees apart in MLB, 1.7 in ours; one number on the hidden lean): accepted, part of the door's mechanism.
+
+**My predictions, scored** (547a): the place goes with the release point sideways, and for left against left too: **right.** A hitter's own place goes with where he stands and his height: **mostly wrong** (.18 of it is his body). A point meets every gate: **wrong** (68).
+
+**Faults that cancel, added:** slow pitches hide bats that miss too much (speeds alone mended: misses up about a point; told for the speed step, read not tuned). 547's sandbox had two faults that flattered it (the bat read from a second draw; the camera's error on the bat): its gain in fouls past a line is gone, so which fouls they are is all 7b2g2's.
+
+**What this costs:** the bat's known faults by pitch kind stay in the base for now (direction's middle up to 4.5 degrees off for one kind and side, the late tenth up to 7.5); 7b2g2 (hard contact) and `k54` wait behind the bat, since both would be leveled twice. Nothing else waits on it: the runners, the throw home after a catch, double plays and the ground's roll don't touch the bat.
+
+**547d, where our pitchers' speed is lost** (paper; the 7b2g1b session, beside the engine build). **A prediction:** starters and relievers are slow alike (the rating's map to mph, not who pitches): 6 in 10. Cutters' and splitters' short fast end comes from a fixed step under the fastball with too little spread of its own: 7 in 10.
+
+**Order now:** **7b2r2** (the engine build) with **547d** (paper) beside it · the turn on the throw home after a catch · **pitch speeds, the mend** · the bat's door tested again on paper, and its third and last try if it opens · the runner's clock and choice, after its outside answer · double plays on balls in the air and soft grounders · 7b2g2, hard contact · `k54` · the ground's roll, after its outside answer · and on as before. **Outside questions in line:** the ground's roll (out) · runners · curves met late · the infield at second base · the outfield's rest.
