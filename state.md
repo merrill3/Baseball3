@@ -27389,3 +27389,8 @@ I didn't see the aim's error coming. It is the main result.
 - **Told before (587a) and got:** the reader's error .10 to .20 s: **wrong** (.068). Leaving .25 to .32 seen: just over (.33). Left within 3 of MLB's: right (+1.2). Outs of tries 1.8 to 2.8: right (2.4).
 - **Order:** the bat's build 7b2g1n first (one engine build at a time), its read, then the re-telling (7b2r5i, the runner session, scratch), then the clock's second try by the builder on seeds 555 to 560, then 7b2r5e (the score).
 - **Checks after the merge:** paper only; nothing in `js/` came with it; the tree searched for merge markers, none.
+
+### 591. Answer 14 is in and saved whole; a stop for the owner's usage (Dec 28, 2026)
+- **Gemini's answer to outside question 14** is saved word for word (`docs/overhaul/r24/gemini/answers/2026-12-28-1620-1.md`), its short form under the question (`gemini/deep-contact-and-hitters.md`). **Not yet tested; nothing is built on it.** First checks when work begins again: the 2026 step in right-handed hitters' direction (by park, switch hitters, spray against attack direction on squared-up balls); the side at contact in place of `plate_x`; the stance against the lean inside our model; and whether 2026's `plate_x` is the front (our files said so in 576).
+- **The owner asked to stop for about 40 minutes** (the five-hour allowance). The bat session (the m9 build sheet, 586) and the infield session (7b2f6g, 588) are asked to stop at a pushed commit and wait. The runner, ball and builder sessions are idle.
+- **When work begins again:** tell the bat and infield sessions to go on; test answer 14; then question 15 (`gemini/chop-first-bounce.md`) goes to the owner.
