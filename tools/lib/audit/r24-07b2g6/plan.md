@@ -21,3 +21,10 @@ A bat moving on Savant's tilted plane (33.1 degrees at 2.25 ft, 6.6 less a foot 
 - A bell widened by a known 10 of 100 in our own balls is read back within 2 of 100, a tilt of 21 put in within 1 degree (8 in 10).
 - With the unread fouls at the ball's edge the same words leave over 500 and ask a tilt 5 or more degrees flatter (6 in 10).
 - The three words that fitted to nothing (tilt's spread, side break, `fall`) can be dropped for under 30 of leftover (7 in 10).
+**Got (link 1, last):** controls held (a 10-of-100 widening read 9.4; a tilt of 21 read 20.8, 8 a foot read 7.8). At the edge the same words leave 488 (told over 500: just missed) and ask 17.1 degrees, 3.9 flatter (told 5: missed). `fall`, the tilt's spread and side break drop out for 6 (told under 30: held). **Kept, five numbers:** mid .0227, spread x.8869, rise -.0737 (610's tie, twice `cA`'s), tilt 20.97, 8.22 less a foot up; shared bound, 283.
+
+### Told for link 2 (chance of a foul by turn and where the bat points), before it is read
+- MLB's table is the same each year within 3 of 100 in cells of 300 or more (9 in 10). Once direction is in, depth moves the chance of a foul by under 4 of 100 between its thirds in the same cell (6 in 10).
+- The direction the three-dimension collision itself gives, one spread around it fitted, plus the glance by inches: gives back over half of what where-the-bat-points does to the undercut ball's half-foul turn (11 to 54), with no lean word (5 in 10); topped balls likewise pull side only (4 in 10).
+- The glance's undercut cut comes out further from center than cH's 1.64, its slope steeper than g8's 2.7, near MLB's own swings' 4.6 (6 in 10): the gentle slope was making up for direction.
+- The other bound (edge) moves the undercut cut by under .1 in (5 in 10).
