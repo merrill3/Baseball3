@@ -29810,3 +29810,85 @@ Proofs: lever off `7aa3cff8`, all checks passed; `g8` `eb4c1a9b`, 0 problems. Th
 
 **Checks:** merged build, checksums `hb10` `929c1c8b`, `hbg` `fbc2b63e`, every rule check passed; `hb10` 104 on the merged build matches the scratch copy's file for file, so 618's seasons stand. Nothing in `js/` changed by me; 585 to 590 untouched.
 **How to read it again:** `gb.py`, `sec.js`, `gates-hbg.py`, `ground.py` in `part5/`.
+
+## 620. Step 7b2r5p: the start in the air for the runner on first (paper). **The reader now reads our own plays in the air as zero (-.01 s), and MLB's runner there starts .165 s sooner than ours; he doesn't ask less. With that start B2 is 27.5 and 32.6 (MLB 26.8, 32.5) and every gate has 2.1 errors of room or more. 🚩 But outs by kind of ball miss, so there is no sheet: in the air 1.7 of 100 tries (MLB 3.0; 2.5 errors), with two out 2.1 (1.2; 2.9 errors)** (Dec 28, 2026; the runner session, `claude/r24-07b2r4`; paper and a scratch copy of the merged build, nothing in `js/`; `tools/lib/audit/r24-07b2r5p/`)
+
+**For the architect, first**
+1. 🚩 **I stop here by your rule (5): two rows are out, in the air and with two out.** The third, on the ground under two out (1.3 against 2.2), sits on the line at 2.0 errors.
+2. 🚩 **They don't miss in one direction.** Under two out ours are thrown out too seldom (1.5 of 100, MLB 2.6; 3.4 errors); with two out too often (2.1, MLB 1.2). `hb10` has the same two (2.0 and 2.8), so `jump` didn't make them.
+3. 🚩 **Thin rows no gate meant for this:** A5 center (second to third on a fly) has 2.1 errors of room, 1.8 at a verdict's six seasons; B8 center 2.5. `jump` and `tight` touch neither.
+
+**(1) The reader's zero.** I told that it was the start he made (7 in 10): **wrong.** On the game's own seconds our plays read +.01; with the game's own start they still read +.24. Three things the reader lacked, all in our own code:
+- when the outfielder bobbles it, the batter takes second and the play is no longer a single, so singles hold the clean pick-ups;
+- the batter can't do that while the man ahead stops at second, so it only takes away plays where the runner went;
+- nobody throws at a runner with .4 s or more to spare (`hit`: `m < 0.4`).
+
+| Our own plays, mended reader | asks (0) | tries, reader | outs, reader | `hb12`'s known change, read back (put in) |
+|---|---|---|---|---|
+| **in the air, under two out** | **-.01 (.01)** | 22.6, 22.7 | 2.0 (.4), 2.5 | -.18 (-.16) |
+| on the ground | -.05 (.01) | 37.2, 36.9 | 2.2 (.3), 2.5 | +.11 (+.09) |
+| two out | -.01 (.01) | 42.3, 41.4 | 3.1 (.3), 3.8 | 🚩 +.03 (+.09) |
+
+*In the air it passes. Off the air my own bar (.05, outs within two errors) is missed by a little, so nothing there is read from it.*
+
+**(2) MLB's runner in the air, under two out** (points: under both free)
+
+| | 2024-25 | 2026 | ours |
+|---|---|---|---|
+| starts sooner, alone | **+.190 (.03)**; 1.2 points | +.209 (.06); 0 | +.025 (.03) |
+| asks less, alone | -.163; **12 points** | -.163; 9.9 | -.013 |
+| both | +.168, -.040 | +.202, -.010 | +.059, +.032 |
+
+- **Size, MLB less ours: .165 (.04); 2026 .184.** With 2024-25's start 2026 is .5 point off its own best, tries 26.0 (26.3), outs 2.3 (2.8).
+- **So he goes about .24 s after contact on a ball that clearly drops; ours .40** (`airRead` 2 reads).
+- MLB's batter at second, read on the way: asks .14 s, the game's own .136. *Ours couldn't be read the same way: his rows aren't recorded.*
+
+**(3), (4) The arm, `hb13`** = `hb10` + `tight` .09 + **`jump` .16** (the runner on first, a ball that clearly drops, under two out). Seeds 120 to 127, merged build; told `b483f0a7`, hashes unopened `56fa80ad`.
+
+| | MLB | `hb10` | `hb13` (error) | within | room, errors |
+|---|---|---|---|---|---|
+| B1 left, center, right | 16.5 37.3 44.7 | 18.1 38.3 48.3 | 16.7 37.6 46.4 | 6 | 14.8 12.3 8.5 |
+| **B2 in the air; on the ground** | 26.8; 32.5 | 23.1; 35.5 | **27.5 (.4); 32.6 (.6)** | 5 | 10.1; 8.9 |
+| B3 none, one, two out | 47.5 60.7 93.2 | 50.0 57.5 94.0 | 49.7 58.1 93.7 | 6 | 5.8 4.6 18.6 |
+| B4 to third; home | 33.8; 70.5 | 35.4; 71.9 | 34.0; 71.9 | 5 | 18.5; 7.0 |
+| B5 to third; home | 2.0; 3.1 | 2.4; 2.7 | 1.7; 2.6 | 2 | 14.5; 12.8 |
+| 🚩 **outs, under two out, in the air** | 3.0 (.5) | 2.1 | **1.7 (.3)** | two errors | **out: 2.5 off** |
+| **... on the ground** | 2.2 (.4) | 2.0 | 1.3 (.2) | two errors | 2.0 off |
+| 🚩 **... two out** | 1.2 (.2) | 2.8 | **2.1 (.2)** | two errors | **out: 2.9 off** |
+| B6; tries | 7.1; 42.9 | 8.0; 43.2 | 8.0; 45.0 | 3; none | 6.4 |
+| B7; B8 | 19 15; 3 2 | 22 15; 4 4 | 22 15; 4 5 | 5; 3 | 12.3 16.6; 28.0 2.5 |
+| A1; A2 | 79.3 83.5; 79.6 88.3 77.4 | 77.8 83.1; 80.9 88.5 74.6 | 78.6 82.9; 80.6 88.1 75.2 | 5; 6 | 5.6 9.0; 7.4 9.6 5.3 |
+| A3; A4 | 2.3; 39.2 | 2.2; 38.7 | 2.3; 38.5 | 2; 5 | 12.5; 8.0 |
+| A5 | 13.7 45.9 53.4 | 13.1 49.4 52.9 | 12.1 50.0 51.9 | 6 | 6.0 **2.1** 4.5 |
+
+**The builder's note, beside it** (of 100 chances; MLB, `h8`, `hb10`, `hb13`): double plays 31.7, 28.9, 28.0, 28.5; a runner only 23.7, 29.0, 33.4, 33.2; infield hits of 1,000 low balls 69.0, 69.0, 68.6, 68.3. **618b holds on new seeds, and `jump` and `tight` don't touch it.** *Double plays a team-game against `h8` fell only .001 (.004) with `hb13` here and .007 (.009) with `hb10`; 611b's .020 was four seasons', 618b's .021 eight.*
+
+**Told and got**
+
+| Told | Got |
+|---|---|
+| the zero is the start he made | **Wrong** |
+| start .10 to .25 sooner, 1 to 5 points better than the ask | .165; **11 points** |
+| B2 25.5 to 27.5; 32 to 34 | 27.5; 32.6 |
+| outs in the air 1.7 to 2.5, within two errors | 1.7, **not within** |
+| on the ground 1.0 to 1.6; two out 1.8 to 2.4 | 1.3; 2.1 |
+| B6 7 to 8.2; first to home 44 to 46 | 8.0; 45.0 |
+| every gate with two errors of room (8 in 10) | yes, the thinnest 2.1 |
+| all of rule (5): 1 in 5 | **no** |
+| runs less `hb10` -.02 to +.05 | -.022 (.023) |
+
+**What I'd do next (a proposal; my reading, not tested).** `jump` is sound and I'd keep it. `tight` looks like the same mistake as `loose`: it mends tries by the ask where the outs speak for the start.
+- **On the ground:** `tight` took our outs from 2.0 to 1.3, away from MLB's 2.2, while mending the tries. A later start would mend the tries and leave the outs.
+- **With two out:** MLB goes less often and is out half as often; 618's reading was a start .14 s sooner with a bigger ask, both. `tight` gives the ask only.
+- **So: one more paper for these two rows,** the reader first brought inside its bar off the air (two out is the weak one), then start and ask sized together.
+- *Or* rule that outs by kind are read and not gated: then `hb13` passes everything written, and the sheet can be written as it is. **I'd rather not:** MLB's outs are few (42, 30, 25), but the two misses point in opposite directions and hide each other in B5.
+
+**Decisions** (Claude's default)
+- The reader was mended twice before any MLB play in the air was read with it; the first form expected twice our outs.
+- One number, `jump` .16, for .165. It also moves him on a double, since he can't know yet.
+- "Within two errors" = the gap over both errors together, ours and MLB's.
+- `tight` stayed in, as ruled, though I told that it might miss on the ground.
+
+**Checks:** `gametest.js 1000`, every rule check passed: `h8` `51818263`, `hb10` `929c1c8b` (as merged), `hb13` `43490e08`, seed 8 `0d8c566c`. `node tools/test.js` and the boot check weren't run: nothing in `js/` changed. Seeds 585 to 590 untouched; 614 not played.
+**How to read it again:** `plan.md` holds every rule and told number; `zero.py`, `parts.py`, `own.py`, `bat.py`, `jump.py`, `build96.py`, `gates.py`, `outs.py`, `gb.py`; outputs in `out/`.
+**Branch:** `claude/r24-07b2r4`. **Next session's prompt:** *Read `state.md` 618a and 620, then rule: one more paper for the runner on first on the ground and with two out (start and ask together), or `hb13`'s sheet as it is.*

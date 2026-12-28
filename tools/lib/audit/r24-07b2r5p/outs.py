@@ -1,7 +1,11 @@
-# 7b2r5p step 1b: why does the reader expect twice our outs? On the game's own seconds first.   python3 -W ignore outs.py
-from zero import *
-N=O[(O.steal==0)&(O.outs<3)].copy(); N['two']=N.outs==2
-for n,q in (('u2',N[~N.two]),('two out',N[N.two])):
-    t=q[q.tried==1]; m=t['true'].values; pr=lambda U:((1/(1+np.exp(np.clip((m[:,None]+U*G2[None])/.07,-60,60))))@W2)
-    print(n,len(t),'tries, outs %.1f'%(100*t.out.mean()),'| expected on the game\'s seconds with luck 0 %.1f, .34 %.1f'%(100*pr(0).mean(),100*pr(.34).mean()))
-    for a,b in ((-9,-.4),(-.4,-.2),(-.2,0),(0,.2),(.2,.4),(.4,.8),(.8,9)): k=(m>=a)&(m<b); print('   %+.1f to %+.1f: %4d tries, out %5.1f, expected .34 %5.1f'%(a,b,k.sum(),100*t.out.values[k].mean() if k.any() else 0,100*pr(.34)[k].mean() if k.any() else 0))
+# 7b2r5n: outs of 100 tries, first to third, by kind of ball (not a gate; read after the seasons).   python3 -W ignore outs.py > out/outs.txt
+import sys; sys.path[:0]=['../r24-07b2r']; import both,numpy as np
+S=[120,121,122,123,124,125,126,127]; M=both.mlb(); X={'MLB':M,'MLB 2026':M[M.y==2026],'hb10':both.ours('hb10',S,'/root/w/r620'),'hb13':both.ours('hb13',S,'/root/w/r620')}
+for n,f in (('air, under two out',lambda d:(d.outs<2)&(d.la>=10)),('ground, under two out',lambda d:(d.outs<2)&(d.la<10)),('both, under two out',lambda d:d.outs<2),('two out',lambda d:d.outs==2)):
+    print(n)
+    for k,d in X.items():
+        d=d[d.kind=='s13']; d=d[f(d)]; t=d.tried.sum(); p=d.out.sum()/t; e=100*np.sqrt(p*(1-p)/t); s=''
+        if k[:2]=='hb': v=[d[(d.seed==q)&(d.tried>0)].out.mean()*100 for q in S]; e=max(e,np.std(v,ddof=1)/8**.5); s=' | by season '+' '.join('%.1f'%x for x in v)
+        E_=globals().setdefault('E_',{}); E_[k]=(100*p,e)
+        if k=='hb13': s+=' | %.2f errors from MLB'%(abs(100*p-E_['MLB'][0])/np.hypot(e,E_['MLB'][1]))
+        print('   %-9s tries %5.1f of 100 | outs %4.1f of 100 tries (%.1f), %d outs%s'%(k,100*d.tried.mean(),100*p,e,d.out.sum(),s))
