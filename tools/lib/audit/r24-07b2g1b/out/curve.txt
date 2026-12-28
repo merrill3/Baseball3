@@ -1,0 +1,39 @@
+place, gap steps [0, 1, 2] inches a foot inside +3.96, a foot up -3.40
+place, gap steps [3, 4, 5] inches a foot inside +2.76, a foot up -6.78
+place, gap steps [6, 7, 8] inches a foot inside +2.90, a foot up -7.24
+
+## misses of 100 swings by the place (height and side taken out), kinds in one step of the gap
+                             6    12    18    24    30    36    42    48    54    60    66
+  -1.5-1.5  four-seam      53    41    32    22    14    10     7    13     .     .     . | all 21.5
+  -1.5-1.5  sinker         30    23    16    11     9     9    14    26     .     .     . | all 13.0
+  -1.5-1.5  cutter          .    44    28    21    13    11    13     .     .     .     . | all 20.6
+  1.5-4     four-seam       .    39    29    19    11     8     6    16     .     .     . | all 15.7
+  1.5-4     sinker          .    21    15    12     9     9    20     .     .     .     . | all 12.4
+  1.5-4     cutter         58    40    29    20    14    14    20    36     .     .     . | all 19.9
+  1.5-4     slider          .     .    25    19    19    25    32     .     .     .     . | all 24.5
+  1.5-4     change          .    22    22    20    22    30    45     .     .     .     . | all 26.9
+  4-6.5     cutter          .    45    30    23    18    18    24    38    61     .     . | all 22.9
+  4-6.5     slider          .    35    29    24    23    30    39    56    83     .     . | all 30.1
+  4-6.5     change         32    24    19    19    22    30    42    60    79     .     . | all 28.4
+  6.5-9     cutter          .     .    26    23    19    20    30    48     .     .     . | all 26.0
+  6.5-9     slider         36    32    25    20    22    28    42    61    81    95     . | all 31.7
+  6.5-9     curve           .     .    26    27    33    42    53     .     .     .     . | all 37.6
+  6.5-9     change          .    25    18    16    20    27    41    58    77    97     . | all 30.7
+  9-11.5    slider         42    31    23    19    18    24    37    59    82    94     . | all 31.6
+  9-11.5    curve           .    19    20    20    24    29    44    67    90     .     . | all 31.1
+  9-11.5    change          .     .    16    15    17    24    38    60    81    94     . | all 34.4
+  11.5-14   slider          .    28    22    17    16    18    29    50    74    93     . | all 29.2
+  11.5-14   curve           .    22    17    16    19    25    37    57    79     .     . | all 28.7
+  11.5-14   change          .     .    17    17    16    20    32    56    74    93     . | all 36.2
+  14-17     slider          .     .    19    17    14    15    26    45    68    89     . | all 29.7
+  14-17     curve           .     .    15    13    14    21    32    49    76     .     . | all 27.2
+  14-17     change          .     .     .     .    12    15    28    43    68     .     . | all 33.4
+
+## what each telling leaves of the misses by kind (seen less told, points: FF SI FC SL CU CH), and the share of the doubt it takes
+  nothing                                       -2.9 -11.2  -2.3  +6.6  +5.1  +6.9 | 0.000
+  the gap alone                                 +2.2  -5.9  -1.5  +0.5  -0.7  +1.7 | 0.016
+  the place alone, one curve in inches          +0.0  -8.8  -0.5  +3.3  +1.6  +3.6 | 0.069
+  the place, a curve for each step of the gap   +2.5  -6.7  -1.1  +0.6  +2.8  +0.1 | 0.083
+  ... and height and side                       +1.2  -3.0  +2.3  +3.4  +2.7  +1.7 | 0.213
+  height and side and gap, no place             +0.8  -2.4  +1.5  +1.2  -2.9  +0.2 | 0.122
+  the place, by gap, and kind                   +0.0  -0.0  +0.3  +0.3  +0.6  +0.4 | 0.094

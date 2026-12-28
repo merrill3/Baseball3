@@ -1,0 +1,53 @@
+MLB (2024, 2025) touched 465512: fair 48.8, foul with a launch 45.2, foul without 5.9 of 100 | ours: fair 48.7, past a line 13.0, glanced 38.3
+
+## 1. balls hit 95 mph up, launch 0 to 40: fouls of 100, by the place. No glanced ball leaves that fast (it keeps the pitch's speed, not the bat's), so in MLB each is past a line
+   how sure: MLB's fouls, speed with the bat's speed r: 95 up 0.28, 85-95 0.06, 70-85 0.04; with the pitch's: -0.03 -0.09 0.12
+  near  MLB     76   30    6    1    6   29   67    .    .    . | all 10.8  | n 41157
+  near  ours    96   69   35   24   28   64   96   97    .    . | all 33.4 | of them past a line   50   40   11    1    6   41   68   67    .    . | all 10.1 | n 112420
+  4-9   MLB      .   26    4    1    4   24   59   91    .    . | all 14.8  | n 16129
+  4-9   ours     .   67   30   20   25   61   95    .    .    . | all 31.4 | of them past a line    .   44   11    1    6   40   67    .    .    . | all 12.1 | n 48871
+  9 up  MLB      .   16    4    0    3   20   54   83    .    . | all 18.3  | n 15501
+  9 up  ours     .   58   27   19   25   63   94    .    .    . | all 33.6 | of them past a line    .   44   10    1    6   40   63    .    .    . | all 13.8 | n 35780
+        places        6   12   18   24   30   36   42   48   54   60
+
+## 2. the rule against the hard balls (95 up, launch 0 to 40), fouls of 100 by the place: seen, and told by the rule
+   seen   74   29    6    1    5   24   58   86    .    . | all 13.3
+   told   73   34   10    3    7   26   55   79    .    . | all 15.2
+
+## of 100 touched, by the place: fair, past a line, glanced (MLB by the rule: of the balls that stay in front the rule says how many miss the field; the rest of the fouls glanced; fouls without a launch counted as glanced). Cells where more were fair than the rule allows: 0.34
+  near
+    MLB fair       17.4  28.6  41.6  54.1  58.8  50.2  31.5  19.8     .     . | all 46.4
+    MLB past       11.2  11.1  11.5  10.7  11.8  20.5  35.2  42.6     .     . | all 12.3
+    MLB glanced    71.4  60.4  46.9  35.1  29.4  29.3  33.3  37.6     .     . | all 41.4
+    ours fair      16.2  30.2  44.6  53.5  52.1  36.2  17.4  10.7     .     . | all 45.9
+    ours past      38.9  26.0  12.5   5.0   7.6  24.6  43.3  39.8     .     . | all 12.3
+    ours glanced   45.0  43.7  42.8  41.5  40.3  39.2  39.2  49.5     .     . | all 41.7
+    MLB n           9.5  31.6  67.4  80.2  50.9  18.2   3.7   0.4     .     . | all 264.5
+  4-9
+    MLB fair       21.9  34.0  48.8  60.1  61.6  51.8  35.0  26.3  28.6     . | all 52.4
+    MLB past       11.6  10.7  10.3   9.8  12.8  23.7  38.1  46.4  47.3     . | all 17.9
+    MLB glanced    66.5  55.2  40.9  30.2  25.6  24.5  26.9  27.3  24.1     . | all 29.6
+    ours fair      22.3  37.2  54.2  61.2  57.3  38.6  17.4  11.1  14.5     . | all 53.0
+    ours past      44.3  28.2  11.9   5.5   9.8  27.9  43.1  33.9  16.5     . | all 13.3
+    ours glanced   33.3  34.7  33.9  33.3  32.9  33.5  39.5  55.0  69.0     . | all 33.7
+    MLB n           1.0   3.6  10.6  21.5  28.1  23.3  11.0   2.6   0.2     . | all 102.0
+  9 up
+    MLB fair       20.0  35.1  48.9  60.6  63.3  54.4  37.3  28.0  27.7     . | all 51.5
+    MLB past       11.9  11.8  10.7   9.7  12.1  22.4  37.8  45.7  47.4     . | all 21.3
+    MLB glanced    68.1  53.1  40.3  29.7  24.6  23.2  24.9  26.3  24.9     . | all 27.2
+    ours fair      22.2  38.5  53.7  61.6  57.6  38.4  17.9  10.3  10.0     . | all 51.3
+    ours past      44.4  28.3  12.9   5.3   9.5  27.5  42.9  31.4  14.8     . | all 14.7
+    ours glanced   33.3  33.1  33.4  33.1  33.0  34.1  39.2  58.3  75.2     . | all 33.9
+    MLB n           0.5   2.2   6.8  15.0  24.3  25.4  17.2   6.2   1.1     . | all 99.0
+  all
+    MLB fair       18.0  29.5  43.1  56.1  60.6  52.4  35.9  27.2  27.9     . | all 48.8
+    MLB past       11.3  11.1  11.3  10.4  12.1  22.3  37.6  45.7  47.2     . | all 15.4
+    MLB glanced    70.8  59.4  45.6  33.5  27.2  25.3  26.6  27.1  24.9     . | all 35.8
+    ours fair      16.3  30.9  46.7  56.6  55.2  37.8  17.6  10.7  11.6     . | all 48.7
+    ours past      39.0  26.2  12.5   5.2   8.8  26.7  43.1  34.8  18.9     . | all 13.0
+    ours glanced   44.7  42.9  40.9  38.2  36.1  35.5  39.3  54.5  69.5     . | all 38.3
+    MLB n          11.0  37.4  84.8 116.7 103.2  67.0  31.8   9.2   1.4     . | all 465.5
+    places            6    12    18    24    30    36    42    48    54    60
+
+  past a line of 100 touched in MLB: 15.4 if every foul without a launch was glanced, 21.4 if every one went past a line; ours 13.0
+  of balls that stayed in front, foul past a line: MLB 24.1, ours 21.1

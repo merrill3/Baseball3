@@ -1,0 +1,6 @@
+(2024, 2025) hitters 520 true spread of place 3.24 in | points of misses an inch his own place is farther out: fastballs -0.05 (error 0.08), slow +0.14 (error 0.11), slow less fast +0.19 (error 0.10)
+   told if it were all timing (every swing an inch farther out on the curve of misses by place), fastballs: -0.97
+   told if it were all timing (every swing an inch farther out on the curve of misses by place), slow: +1.81
+(2026,) hitters 375 true spread of place 3.28 in | points of misses an inch his own place is farther out: fastballs +0.02 (error 0.10), slow +0.14 (error 0.13), slow less fast +0.12 (error 0.12)
+   told if it were all timing (every swing an inch farther out on the curve of misses by place), fastballs: -0.93
+   told if it were all timing (every swing an inch farther out on the curve of misses by place), slow: +1.81
