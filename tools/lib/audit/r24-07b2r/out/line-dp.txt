@@ -1,0 +1,3 @@
+double plays a team-game by launch, MLB 2024 to 2026: (-90, 10]: 0.679 | (10, 20]: 0.021 | (20, 30]: 0.009 | (30, 90]: 0.016
+ours, 104 to 107:                                      (-90, 10]: 0.565 | (10, 20]: 0.002 | (20, 30]: nan | (30, 90]: nan
+MLB, 10 degrees up, who had it: infield 284, outfield 356

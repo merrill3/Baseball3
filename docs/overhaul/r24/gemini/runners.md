@@ -1,0 +1,45 @@
+# Outside question: what do MLB baserunners do between contact and the next base on a single, and how fast do outfielders really throw on a tag-up? (Dec 28, 2026; after 549)
+
+```
+I'm building a baseball simulation calibrated to MLB Statcast data (2024-2026). My baserunners take the extra base on hits far too often, and I have measured the size of the fault but cannot split it into its causes from the public data. I need published numbers, with sources. Please search the web and cite what you find (Baseball Savant / Statcast documentation and leaderboards: Baserunning Run Value, Extra Bases Taken, Lead Distance, Sprint Speed, 90-ft splits, Arm Strength; MLB.com glossary; Tom Tango's blog; FanGraphs, Baseball Prospectus and Hardball Times articles; SABR papers; coaching literature on baserunning and on outfield throwing). Say clearly what comes from a source and what is your own estimate.
+
+WHAT I MEASURED (MLB 2024-2026, balls fielded by an outfielder, no errors; "of 100 runners")
+Runner on first, single: reaches third    MLB 33 (out trying: 2 of 100 tries)   mine 60
+  by outs (0, 1, 2)                       MLB 28, 29, 42                         mine 57, 55, 66
+  by field (left, center, right)          MLB 15, 36, 44                         mine 38, 66, 74
+  by runner sprint speed (slow to fast)   MLB 22 25 30 37 40 47                  mine 32 46 56 64 72 78
+Runner on second, single: scores          MLB 68 (out: 3 of 100 tries)           mine 86
+  by outs                                 MLB 46, 58, 90                         mine 74, 78, 97
+Runner on first, double: scores           MLB 40                                 mine 45
+Runner on third, caught fly: scores       MLB 80                                 mine 68
+Runner on second, caught fly: to third    MLB 30                                 mine 30
+
+How often MLB runners on first TRY for third on a single (fewer than two out), by Savant's own estimate of how often an average runner takes that base, and how many of those who try are thrown out:
+estimate 0-10%: 5 try (9 of 100 tries out) | 10-20%: 16 (9) | 20-30%: 30 (5) | 30-40%: 42 (2) | 40-50%: 53 (2) | 50-60%: 64 (1) | 60-70%: 69 (0) | 70%+: 77 (0)
+So MLB runners hold very often on plays where nearly everyone who goes is safe.
+
+MY MODEL, in seconds from contact (runner on first, single, two out; 10th, 50th, 90th percentile)
+- Lead when the ball is hit: 16, 18, 20 ft off first; 24, 26, 28 ft off second. (Savant's published leads at pitch release: 11.9, 13.5, 15.1 ft off first; 15.4, 17.2, 18.9 ft off second.)
+- He starts running 0.13 to 0.30 s after contact with two out; later with fewer out, while he waits to see a ball in the air land.
+- He reaches second at about 3.3 s and third at about 6.7 s (a 27.5 ft/s runner). Top speed comes quickly: 10 ft to 90 ft takes 2.95 s.
+- The outfielder has the ball at about 3.4 s, and it reaches third at about 7.1 s.
+- The runner goes if his estimated margin beats a small threshold (0.07 to 0.18 s), with a judging error of about 0.25 s.
+To match MLB's tries on MLB's own batted balls, my runner would need 0.84 to 0.92 s LESS to spare going first to third, and 0.39 s (two out) to 1.03 s (none out) less going second to home. Published leads explain about 0.1 s from first and 0.25 s from second. The remaining 0.4 to 0.8 s is either (a) the real runner gets to the next base later than mine, or (b) the real runner demands a much bigger safety margin and misjudges more, or both. MLB's outs among tries (2 to 3 of 100) rule out "margin only" with my judging error.
+
+On caught flies, to match how often MLB runners tag and score, the throw home in my model must arrive 0.37 s later (0.20 s later to third). My outfielder releases 0.93 s after the catch and throws at his Statcast arm strength (about 87 mph).
+
+QUESTIONS
+1. Times on the bases: any published time for a runner going first to third, or second to home, on a single (by sprint speed if possible), or the time a runner on first reaches second base on a single. How much time does rounding a base cost compared with running straight (the arc, the slowdown)? Is there a standard figure for the extra distance or time of a turn at second or third?
+2. The start: how far off the base is a runner at CONTACT (the secondary lead), compared with Savant's lead at release? How long after contact does a runner on first or second commit to running at full speed on a ground ball, on a line drive, and on a fly ball, with fewer than two out and with two out? Any measured "reaction" or "jump" figures for runners on batted balls (not steals)?
+3. Acceleration: how long does a runner take to reach top speed from a walking secondary lead? Savant's 90-ft splits are for batters leaving the box; is there anything for runners already moving?
+4. The decision: how do runners and third-base coaches decide to try for third or home? What success rate do they require (break-even rates by outs from run expectancy; the "never make the first or third out at third" rule)? Is it documented that MLB runners are much more conservative than break-even says? What actual success rates are published for first-to-third and second-to-home attempts?
+5. Where the ball is: how much does it matter whether the play is in front of the runner (right field, he can see it) or behind him (left field, he relies on the coach)? Any numbers?
+6. Outfield throws: what exactly is Statcast "arm strength" (is it the average of a fielder's hardest throws, and which fraction)? How fast is a typical competitive throw home or to third, compared with that figure? How long does an outfielder take from catching a fly ball to releasing the throw on a tag-up play (the "exchange" or "transfer" time), and how much is added when he catches the ball moving away from the target instead of coming in behind it? How often are throws home cut off or off line, and how much time does a one-hop throw or a tag at the plate add?
+7. Tag-ups: any published data on sacrifice-fly attempts by fly ball depth: how deep must a fly be for runners to score 50% and 90% of the time, and how often are they thrown out?
+8. With two out and a full count, runners go on the pitch. Is there any measured effect on first-to-third or scoring from first on a double?
+9. For a simple simulation: what would you set for the runner's lead at contact, his delay before committing by batted ball type and outs, the time cost of rounding a base, the safety margin he demands by outs and base, and the outfielder's catch-to-release time and typical throw speed as a fraction of his Statcast arm strength? Please check your numbers against my table: they should produce about 33 of 100 first-to-third with about 2 of 100 tries thrown out.
+
+Please answer each question separately, with numbers where they exist and their sources, and say which of my two explanations (the runner is later than I model, or he demands more margin) the published evidence favors.
+```
+
+*What we'll do with the answer:* test each figure on MLB's plays (549's tables are the check), then build the runner's clock and choice as one step. Until then only the published and measured pieces are built (549a).

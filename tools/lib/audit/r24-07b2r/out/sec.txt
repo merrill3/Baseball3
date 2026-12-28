@@ -1,0 +1,34 @@
+
+== f3h: a ft/s is 0.65 of its logit (an mph of arm +0.150; r2 0.77), 0.12 s: 1 s is 5.4 of logit
+  none out        close plays +-0.07: asks +0.07 (0.02) s, knows it to 0.09; sig 0.27; never  0 | half go at S -0.05 | his M 0.63, ours on contact 0.45, as our runner starts 0.45: ours is ahead by -0.18 | 658.5
+  none out        close plays +-0.15: asks +0.29 (nan) s, knows it to 0.17; sig 0.22; never  0 | half go at S -0.05 | his M 0.84, ours on contact 0.45, as our runner starts 0.45: ours is ahead by -0.40 | 659.9
+  one out         close plays +-0.07: asks -0.03 (0.01) s, knows it to 0.17; sig 0.37; never  0 | half go at S -0.39 | his M 0.74, ours on contact 0.40, as our runner starts 0.40: ours is ahead by -0.34 | 1829.8
+  one out         close plays +-0.15: asks +0.11 (nan) s, knows it to 0.24; sig 0.33; never  0 | half go at S -0.39 | his M 0.87, ours on contact 0.40, as our runner starts 0.40: ours is ahead by -0.47 | 1834.1
+
+== s13: a ft/s is 0.44 of its logit (an mph of arm +0.050; r2 0.76), 0.22 s: 1 s is 2.1 of logit
+  two out         close plays +-0.07: asks +0.41 (0.05) s, knows it to 0.32; sig 0.78; never  0 | half go at S -0.11 | his M 0.12, ours on contact 0.74, as our runner starts 0.74: ours is ahead by +0.62 | 5059.7
+  two out         close plays +-0.15: asks +0.62 (nan) s, knows it to 0.39; sig 0.75; never  0 | half go at S -0.11 | his M 0.34, ours on contact 0.74, as our runner starts 0.74: ours is ahead by +0.40 | 5059.8
+  fewer           close plays +-0.07: asks +0.43 (0.04) s, knows it to 0.36; sig 0.79; never  0 | half go at S -0.10 | his M -0.27, ours on contact 0.78, as our runner starts 0.43: ours is ahead by +1.05 | 9239.5
+  fewer           close plays +-0.15: asks +0.62 (nan) s, knows it to 0.42; sig 0.76; never  0 | half go at S -0.10 | his M -0.08, ours on contact 0.78, as our runner starts 0.43: ours is ahead by +0.86 | 9239.8
+  fewer, 2024 on  close plays +-0.07: asks +0.58 (0.00) s, knows it to 0.45; sig 0.74; never  0 | half go at S -0.09 | his M -0.11, ours on contact 0.80, as our runner starts 0.45: ours is ahead by +0.90 | 4675.3
+  fewer, 2024 on  close plays +-0.15: asks +0.76 (nan) s, knows it to 0.50; sig 0.70; never  0 | half go at S -0.09 | his M 0.08, ours on contact 0.80, as our runner starts 0.45: ours is ahead by +0.72 | 4675.5
+
+== s2h: a ft/s is 0.35 of its logit (an mph of arm +0.047; r2 0.65), 0.21 s: 1 s is 1.7 of logit
+  two out         close plays +-0.07: asks -0.43 (0.03) s, knows it to 0.84; sig 0.75; never  1 | half go at S -1.08 | his M 1.82, ours on contact 1.52, as our runner starts 1.52: ours is ahead by -0.29 | 2901.3
+  two out         close plays +-0.15: asks -0.39 (nan) s, knows it to 0.87; sig 0.71; never  1 | half go at S -1.08 | his M 1.85, ours on contact 1.52, as our runner starts 1.52: ours is ahead by -0.33 | 2901.6
+  fewer           close plays +-0.07: asks +0.35 (0.07) s, knows it to 0.47; sig 0.77; never 10 | half go at S -0.39 | his M 0.69, ours on contact 1.56, as our runner starts 1.00: ours is ahead by +0.87 | 9253.8
+  fewer           close plays +-0.15: asks +0.48 (nan) s, knows it to 0.52; sig 0.73; never 10 | half go at S -0.39 | his M 0.82, ours on contact 1.56, as our runner starts 1.00: ours is ahead by +0.74 | 9253.7
+  fewer, 2024 on  close plays +-0.07: asks +0.37 (0.07) s, knows it to 0.51; sig 0.74; never 10 | half go at S -0.38 | his M 0.71, ours on contact 1.57, as our runner starts 1.02: ours is ahead by +0.86 | 4692.5
+  fewer, 2024 on  close plays +-0.15: asks +0.49 (nan) s, knows it to 0.56; sig 0.70; never 10 | half go at S -0.38 | his M 0.83, ours on contact 1.57, as our runner starts 1.02: ours is ahead by +0.73 | 4692.4
+
+== d1h: a ft/s is 0.39 of its logit (an mph of arm +0.044; r2 0.67), 0.34 s: 1 s is 1.1 of logit
+  two out         close plays +-0.07: asks -0.22 (0.02) s, knows it to 0.02; sig 1.43; never  0 | half go at S -0.88 | his M 0.46, ours on contact -0.10, as our runner starts -0.10: ours is ahead by -0.56 | 2933.5
+  two out         close plays +-0.15: asks -0.18 (nan) s, knows it to 0.03; sig 1.44; never  0 | half go at S -0.88 | his M 0.49, ours on contact -0.10, as our runner starts -0.10: ours is ahead by -0.59 | 2934.9
+  fewer           close plays +-0.07: asks -0.14 (0.04) s, knows it to 0.02; sig 1.07; never 28 | half go at S -1.14 | his M -0.43, ours on contact -0.01, as our runner starts -0.61: ours is ahead by +0.42 | 4983.4
+  fewer           close plays +-0.15: asks -0.06 (nan) s, knows it to 0.02; sig 1.06; never 28 | half go at S -1.14 | his M -0.35, ours on contact -0.01, as our runner starts -0.61: ours is ahead by +0.34 | 4983.4
+  fewer, 2024 on  close plays +-0.07: asks -0.10 (0.04) s, knows it to 0.05; sig 1.23; never 16 | half go at S -0.80 | his M -0.81, ours on contact -0.03, as our runner starts -0.60: ours is ahead by +0.77 | 2349.5
+  fewer, 2024 on  close plays +-0.15: asks -0.03 (nan) s, knows it to 0.08; sig 1.06; never 26 | half go at S -1.07 | his M -0.46, ours on contact -0.03, as our runner starts -0.60: ours is ahead by +0.43 | 2346.4
+
+== b2: a ft/s is 0.70 of its logit (an mph of arm +0.060; r2 0.72), 0.24 s: 1 s is 2.9 of logit
+  all             close plays +-0.07: asks -0.01 (0.00) s, knows it to 0.04; sig 0.62; never  0 | half go at S -0.24 | his M nan, ours on contact nan, as our runner starts nan: ours is ahead by +nan | 18469.5
+  all             close plays +-0.15: asks +0.15 (nan) s, knows it to 0.12; sig 0.61; never  0 | half go at S -0.24 | his M nan, ours on contact nan, as our runner starts nan: ours is ahead by +nan | 18474.1

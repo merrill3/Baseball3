@@ -1,0 +1,21 @@
+MLB 2024:
+  first to third on a single 30.7 (by outs 26 28 37)
+  second on a single: held at third 35.7, an out on the play  1.6 (by outs, held: 54 43 18)
+  first on a double: held at third 60.2 (by outs 71 66 46)
+  third, a caught fly at 20 degrees up, under two out: still at third 38.5
+  second, the same: took third 23.6
+  second alone, a ground out, under two out: took third 65.4
+MLB 2025:
+  first to third on a single 30.7 (by outs 25 28 39)
+  second on a single: held at third 36.8, an out on the play  1.7 (by outs, held: 57 44 18)
+  first on a double: held at third 58.9 (by outs 72 67 42)
+  third, a caught fly at 20 degrees up, under two out: still at third 37.9
+  second, the same: took third 24.4
+  second alone, a ground out, under two out: took third 65.8
+MLB 2026:
+  first to third on a single 30.6 (by outs 27 26 38)
+  second on a single: held at third 36.0, an out on the play  2.0 (by outs, held: 56 42 18)
+  first on a double: held at third 60.2 (by outs 75 65 46)
+  third, a caught fly at 20 degrees up, under two out: still at third 38.1
+  second, the same: took third 23.1
+  second alone, a ground out, under two out: took third 70.9

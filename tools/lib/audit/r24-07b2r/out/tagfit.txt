@@ -1,0 +1,24 @@
+
+== third to home, a caught fly (launch to 50 degrees)
+  ours, seasons               5301 | clock +0.00 (0.01) s | sig 0.05 | asks +0.03 (0.01) s, +- 0.15; never 1 of 100 | half go at +0.03 on our clock
+  MLB 2021 to 2025            6588 | clock +0.35 (0.03) s | sig 0.40 | asks +0.00 (0.02) s, +- 0.15; never 1 of 100 | half go at -0.35 on our clock
+  MLB 2024, 2025              2679 | clock +0.37 (0.03) s | sig 0.37 | asks +0.01 (0.02) s, +- 0.14; never 0 of 100 | half go at -0.36 on our clock
+  MLB 2026                    1324 | clock +0.41 (0.02) s | sig 0.34 | asks +0.02 (0.03) s, +- 0.16; never 0 of 100 | half go at -0.39 on our clock
+  MLB, none out               2330 | clock +0.27 (0.03) s | sig 0.35 | asks +0.06 (0.03) s, +- 0.11; never 0 of 100 | half go at -0.21 on our clock
+  MLB, one out                5582 | clock +0.38 (0.01) s | sig 0.40 | asks -0.03 (0.02) s, +- 0.14; never 1 of 100 | half go at -0.41 on our clock
+  MLB, slow (under 26.5)      1762 | clock +0.45 (0.02) s | sig 0.41 | asks +0.03 (0.01) s, +- 0.13; never 0 of 100 | half go at -0.42 on our clock
+  MLB, fast (28.5 up)         1689 | clock +0.33 (0.05) s | sig 0.43 | asks +0.02 (0.02) s, +- 0.16; never 1 of 100 | half go at -0.31 on our clock
+  MLB, throw under 270 ft     1441 | clock +0.17 (0.02) s | sig 0.60 | asks -0.11 (0.01) s, +- 0.02; never 0 of 100 | half go at -0.28 on our clock
+  MLB, throw over 270 ft      6469 | clock +0.44 (0.06) s | sig 0.38 | asks -0.00 (0.01) s, +- 0.21; never 1 of 100 | half go at -0.44 on our clock
+
+== second to third, a caught fly (launch to 50 degrees)
+  ours, seasons               8854 | clock +0.01 (0.01) s | sig 0.02 | asks +0.12 (0.01) s, +- 0.17; never 0 of 100 | half go at +0.11 on our clock
+  MLB 2021 to 2025           10814 | clock +0.20 (0.03) s | sig 0.39 | asks +0.35 (0.03) s, +- 0.32; never 6 of 100 | half go at +0.15 on our clock
+  MLB 2024, 2025              4376 | clock +0.21 (0.03) s | sig 0.38 | asks +0.32 (0.06) s, +- 0.30; never 8 of 100 | half go at +0.11 on our clock
+  MLB 2026                    2128 | clock +0.20 (0.02) s | sig 0.40 | asks +0.29 (0.03) s, +- 0.28; never 10 of 100 | half go at +0.09 on our clock
+  MLB, none out               4938 | clock +0.23 (0.03) s | sig 0.38 | asks +0.23 (0.04) s, +- 0.21; never 2 of 100 | half go at -0.01 on our clock
+  MLB, one out                8004 | clock +0.17 (0.03) s | sig 0.39 | asks +0.42 (0.05) s, +- 0.39; never 9 of 100 | half go at +0.26 on our clock
+  MLB, slow (under 26.5)      3054 | clock +0.23 (0.05) s | sig 0.40 | asks +0.32 (0.06) s, +- 0.31; never 9 of 100 | half go at +0.10 on our clock
+  MLB, fast (28.5 up)         2514 | clock +0.13 (0.09) s | sig 0.42 | asks +0.31 (0.08) s, +- 0.28; never 4 of 100 | half go at +0.18 on our clock
+  MLB, throw under 270 ft     7102 | clock +0.30 (0.09) s | sig 0.49 | asks +0.99 (0.10) s, +- 0.71; never 0 of 100 | half go at +0.69 on our clock
+  MLB, throw over 270 ft      5837 | clock +0.11 (0.02) s | sig 0.32 | asks +0.16 (0.02) s, +- 0.13; never 15 of 100 | half go at +0.04 on our clock
