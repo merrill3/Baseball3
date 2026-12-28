@@ -8,6 +8,7 @@ W3=[os.environ.get(a,b) for a,b in ()]; COL=OC+['aim','usual','lands']; JJ=('10t
 def season(a,s):
     x=pd.DataFrame(np.fromfile('/root/w/ours/%s-%d.f32'%(a,s),'f4').reshape(-1,47).astype('f8'),columns=COL); pk=json.load(open('/root/w/ours/%s-%d.parks'%(a,s))); x=x[~x.park.isin([i for i,p in enumerate(pk) if 'Vieux-Port' in p])].reset_index(drop=True)
     x['k']=np.array(TK)[x.t.astype(int)]; x['c']=np.array([0,1,1,2])[x.r.astype(int)]; x['R']=x.R==1; x['same']=x.R==(x.tR==1); x['pr']=(~x.R)*2+(~x.same)*1; x['pitch_type']=np.array('FF SI FC SL ST CU CH FS'.split())[x.t.astype(int)]; r=np.random.default_rng(s); new=a.startswith('m9'); x['ad']=x.aim+(r.normal(0,3.8,len(x)) if new else 0); x['aa']=x.aa+(r.normal(0,3.6,len(x)) if new else 0); x['land']=x.lands; x['bs']=x.bat
+    if not os.environ.get('RAW'): z=np.random.default_rng(s+900); x['la']=np.floor(x.la+z.uniform(-.05,.05,len(x))+.5)   # Savant writes launch to the nearest whole degree (602b, 604): ours is read the same way. RAW=1: as it was before
     f=x[x.k<2].groupby('pitcher').v.mean(); x['fm']=x.pitcher.map(f); x['gap']=x.fm-x.v; return x
 def true(x,c,least=150): g=x.groupby('batter')[c].agg(['mean','var','size']); g=g[g['size']>=least]; return np.sqrt(max(0,g['mean'].var()-(g['var']/g['size']).mean())),len(g)
 def pit(a,s):

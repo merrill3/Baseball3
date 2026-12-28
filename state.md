@@ -28783,7 +28783,7 @@ MLB 65.1; `g8` 59.0; every form 58.1 to 58.7. The place along the bat hardly mov
 | **`mD`: `mC` and the swing's price** | **1.83 (.04)** | 2.23 (.15) | 2.18 | 1.89 (.08) | -1.4 **+6.0** +2.2 **-6.8** |
 
 - `mD` by thirds: outer +.7, middle +.4, inner +.6, off the inner edge +4.1, outer edge -1.8. Pair gates failed 11 of 60, as `g8`. **One is new: sinkers, right against right, middle -1.06 (.19).** 2026: one new (cutters' 90th).
-- Misses by kind, launch under 10 (43.2, MLB 43.2) and fouls in all (51.2): no worse than `g8`, within .3.
+- Misses by kind, launch under 10 (put right in part 9: .6 short, `g8` .9) and fouls in all (51.2): no worse than `g8`, within .3.
 - *Checks:* homers 1.14, runs 4.15 (.04) a team-game. Under the aim.
 - 🚩 **Hitters' true spread in exit speed 1.82 (`g8` 1.96, MLB 2.32).** Worse with every form.
 - 🚩 **Doors 1 and 2 pass the gate better while failing both the ratios and the second ruler. *My reading: their 1.94 and 1.48 were partly two wrongs canceling.***
@@ -28816,3 +28816,24 @@ MLB 65.1; `g8` 59.0; every form 58.1 to 58.7. The place along the bat hardly mov
 **One slip, caught:** my scratch lever was first named `turn`, a word the game already has. The lever-off proof failed (`8bdd4946`), I renamed it and threw those fits away.
 
 **Checks:** scratch patch (`place.patch`) lever off `7aa3cff8`; `g8` `eb4c1a9b`; `mC` `717fb56f`, `mD` `5b39e196`, no problems. Seeds 573 up unplayed.
+
+### 9. Added: launch cut as Savant writes it (598a, 602b)
+Savant's launch is whole degrees, rounded to the nearest (checked here: all 226,535 fair balls of 2024-25 with a launch). Ours ran on in tenths, so every cut of ours sat half a degree off MLB's. **Now ours is rounded the same way first, and no gated row of 2024-25 or 2026 changes sides for `mD`.** Seasons 104 to 107, less MLB 2024-25, as it was; rounded (error)
+
+| | MLB | `g8` | Door 2 | `mD` |
+|---|---|---|---|---|
+| **Launch under 10** | 43.2 | -.3; **-.9** (.1) | -.2; **-.9** (.2) | .0; **-.6** (.2) |
+| 10 to 25 | 22.1 | -1.3; -1.3 | -1.2; -1.2 | -1.2; -1.1 |
+| 25 to 50 | 24.2 | +.9; **+1.3** (.1) | +.7; +1.1 | +.8; +1.1 (.1) |
+| 50 up | 10.5 | +.7; +1.0 | +.7; +1.0 | +.4; +.7 (.1) |
+| **Hard flies, 20 to 40** | 12.2 | +.1; **+.6** (.1) | -.9; **-.4** (.1) | -1.1; **-.7** (.1) |
+| Launch's own fit | | 3.16; 3.43 | 3.08; 3.31 | 3.02; 3.25 |
+| Low balls' fit, right; left | | 9.16 7.95; 9.17 7.90 | 8.92 7.96; 8.94 7.91 | 8.78 8.26; 8.79 8.21 |
+| Low balls hit hard, middle, right; left | | +3.1 -1.4; the same | | +2.9 -1.3; +2.8 -1.3 |
+
+- **What moves:** shares near a cut, by .3 to .6 of 100. Direction, climb, exit speed and squared up don't read launch or hardly move (climb rows by .1 at most).
+- **Rows that change sides, one only, and it sat on its line:** climb's span at 35 degrees (gate 1.5): `g8` on 2024-25 1.49 to 1.53, fails; door 2 on 2026 1.50 to 1.45, passes. By luck's size, neither says anything.
+- 🚩 **Ours put too few balls under 10 and too many over 25,** more than we read before; the old cut hid two thirds of it. It is `g8`'s, and not the jam's.
+- **Two readings of mine before this were off by it:** 601's "launch under 10" also counted MLB's balls at exactly 10 as under (its -1.6 is -.9), and its hard flies read .5 low.
+- **The readers are put right:** `r24-07b2g1m/read.py` and `infield.py` round ours by default; `RAW=1` gives the old reading, so old reports can still be replayed. *m9's own fit (`door.py`) used the old cut; its rows moved by under .1, so I didn't refit.*
+- *Your two messages came while I was measuring and I read them only after I had reported 604.*

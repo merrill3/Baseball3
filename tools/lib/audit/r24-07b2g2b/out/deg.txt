@@ -1,0 +1,37 @@
+MLB whole degrees: False
+
+g8a
+  launch -90 to 10     MLB  43.16 | as it is -0.30 | rounded -0.93 (0.11)
+  launch 10 to 25      MLB  22.08 | as it is -1.33 | rounded -1.30 (0.05)
+  launch 25 to 50      MLB  24.23 | as it is +0.94 | rounded +1.27 (0.12)
+  launch 50 to 91      MLB  10.53 | as it is +0.69 | rounded +0.96 (0.03)
+  hard flies 20 to 40  MLB  12.23 | as it is +0.12 | rounded +0.64 (0.07)
+  launch 10            MLB -22.00 | as it is +0.55 | rounded +0.50 (0.29)
+  launch 25            MLB  -4.00 | as it is +0.42 | rounded +0.50 (0.29)
+  launch 50            MLB  14.00 | as it is +1.02 | rounded +1.00 (0.00)
+  launch 75            MLB  32.00 | as it is +2.15 | rounded +2.00 (0.00)
+  launch 90            MLB  51.00 | as it is +1.00 | rounded +1.00 (0.00)
+
+jampl
+  launch -90 to 10     MLB  43.16 | as it is -0.22 | rounded -0.85 (0.19)
+  launch 10 to 25      MLB  22.08 | as it is -1.24 | rounded -1.22 (0.04)
+  launch 25 to 50      MLB  24.23 | as it is +0.74 | rounded +1.07 (0.17)
+  launch 50 to 91      MLB  10.53 | as it is +0.71 | rounded +1.00 (0.06)
+  hard flies 20 to 40  MLB  12.23 | as it is -0.85 | rounded -0.37 (0.14)
+  launch 10            MLB -22.00 | as it is +0.48 | rounded +0.75 (0.25)
+  launch 25            MLB  -4.00 | as it is +0.48 | rounded +0.50 (0.29)
+  launch 50            MLB  14.00 | as it is +0.95 | rounded +1.00 (0.00)
+  launch 75            MLB  32.00 | as it is +2.07 | rounded +2.00 (0.00)
+  launch 90            MLB  51.00 | as it is +1.15 | rounded +1.00 (0.00)
+
+mD
+  launch -90 to 10     MLB  43.16 | as it is +0.03 | rounded -0.63 (0.16)
+  launch 10 to 25      MLB  22.08 | as it is -1.16 | rounded -1.10 (0.10)
+  launch 25 to 50      MLB  24.23 | as it is +0.75 | rounded +1.08 (0.10)
+  launch 50 to 91      MLB  10.53 | as it is +0.38 | rounded +0.65 (0.06)
+  hard flies 20 to 40  MLB  12.23 | as it is -1.14 | rounded -0.65 (0.08)
+  launch 10            MLB -22.00 | as it is +0.40 | rounded +0.50 (0.29)
+  launch 25            MLB  -4.00 | as it is +0.28 | rounded +0.25 (0.25)
+  launch 50            MLB  14.00 | as it is +0.78 | rounded +1.00 (0.00)
+  launch 75            MLB  32.00 | as it is +1.77 | rounded +1.75 (0.25)
+  launch 90            MLB  51.00 | as it is +0.43 | rounded +0.25 (0.25)
