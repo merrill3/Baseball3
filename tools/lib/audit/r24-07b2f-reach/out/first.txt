@@ -1,0 +1,64 @@
+1B 80-90  MLB, all plays: out 90 of 1457
+     MLB  out  90 | past   6 | has it, hit   2 | no out, not a hit   2 | launch -11.6, seconds 1.68, start 116 ft, n 1003
+     i    out  90 | past   6 | has it, hit   3 | no out, not a hit   1 | launch -11.8, seconds 1.66, start 116 ft, n 1169
+     r    out  85 | past   9 | has it, hit   4 | no out, not a hit   1 | launch -12.1, seconds 1.70, start 116 ft, n 1094
+1B 90-98  MLB, all plays: out 82 of 1519
+     MLB  out  82 | past  12 | has it, hit   4 | no out, not a hit   2 | launch  -6.8, seconds 1.31, start 116 ft, n 1042
+     i    out  81 | past  14 | has it, hit   4 | no out, not a hit   1 | launch  -6.3, seconds 1.29, start 115 ft, n 1181
+     r    out  74 | past  21 | has it, hit   5 | no out, not a hit   1 | launch  -6.0, seconds 1.28, start 115 ft, n 1188
+1B 98-104  MLB, all plays: out 72 of 1123
+     MLB  out  73 | past  20 | has it, hit   6 | no out, not a hit   1 | launch  -3.5, seconds 1.12, start 117 ft, n 765
+     i    out  70 | past  22 | has it, hit   6 | no out, not a hit   1 | launch  -2.5, seconds 1.07, start 113 ft, n 933
+     r    out  61 | past  31 | has it, hit   7 | no out, not a hit   1 | launch  -2.3, seconds 1.07, start 114 ft, n 943
+1B 104-125  MLB, all plays: out 67 of 571
+     MLB  out  64 | past  27 | has it, hit   9 | no out, not a hit   1 | launch  -1.7, seconds 1.02, start 118 ft, n 422
+     i    out  63 | past  28 | has it, hit   8 | no out, not a hit   1 | launch  -1.2, seconds 0.95, start 113 ft, n 564
+     r    out  48 | past  43 | has it, hit   8 | no out, not a hit   1 | launch  -0.6, seconds 0.94, start 113 ft, n 571
+3B 80-90  MLB, all plays: out 87 of 2008
+     MLB  out  87 | past   4 | has it, hit   6 | no out, not a hit   3 | launch -12.2, seconds 1.77, start 119 ft, n 1248
+     i    out  92 | past   3 | has it, hit   3 | no out, not a hit   2 | launch -13.7, seconds 1.82, start 120 ft, n 1551
+     r    out  90 | past   5 | has it, hit   3 | no out, not a hit   2 | launch -13.8, seconds 1.81, start 120 ft, n 1535
+3B 90-98  MLB, all plays: out 81 of 2147
+     MLB  out  82 | past   9 | has it, hit   4 | no out, not a hit   5 | launch  -8.3, seconds 1.39, start 119 ft, n 1345
+     i    out  85 | past   8 | has it, hit   5 | no out, not a hit   2 | launch  -8.5, seconds 1.40, start 120 ft, n 1503
+     r    out  81 | past  13 | has it, hit   5 | no out, not a hit   2 | launch  -7.9, seconds 1.38, start 121 ft, n 1568
+3B 98-104  MLB, all plays: out 73 of 1521
+     MLB  out  74 | past  16 | has it, hit   7 | no out, not a hit   3 | launch  -4.2, seconds 1.18, start 120 ft, n 986
+     i    out  74 | past  17 | has it, hit   7 | no out, not a hit   2 | launch  -3.9, seconds 1.17, start 120 ft, n 1090
+     r    out  71 | past  22 | has it, hit   6 | no out, not a hit   2 | launch  -4.2, seconds 1.16, start 120 ft, n 1100
+3B 104-125  MLB, all plays: out 69 of 889
+     MLB  out  73 | past  18 | has it, hit   7 | no out, not a hit   2 | launch  -2.5, seconds 1.07, start 122 ft, n 601
+     i    out  67 | past  24 | has it, hit   8 | no out, not a hit   1 | launch  -2.0, seconds 1.04, start 120 ft, n 665
+     r    out  60 | past  33 | has it, hit   5 | no out, not a hit   1 | launch  -1.6, seconds 1.03, start 120 ft, n 623
+SS 80-90  MLB, all plays: out 93 of 1550
+     MLB  out  92 | past   1 | has it, hit   4 | no out, not a hit   2 | launch -10.8, seconds 2.61, start 146 ft, n 927
+     i    out  89 | past   2 | has it, hit   6 | no out, not a hit   3 | launch  -9.7, seconds 2.47, start 147 ft, n 1110
+     r    out  92 | past   2 | has it, hit   5 | no out, not a hit   2 | launch  -9.8, seconds 2.49, start 147 ft, n 1195
+SS 90-98  MLB, all plays: out 91 of 1901
+     MLB  out  90 | past   2 | has it, hit   4 | no out, not a hit   4 | launch  -8.1, seconds 1.90, start 147 ft, n 1070
+     i    out  86 | past   6 | has it, hit   6 | no out, not a hit   2 | launch  -7.1, seconds 1.84, start 147 ft, n 1665
+     r    out  91 | past   4 | has it, hit   3 | no out, not a hit   2 | launch  -8.0, seconds 1.88, start 147 ft, n 1716
+SS 98-104  MLB, all plays: out 88 of 1832
+     MLB  out  89 | past   4 | has it, hit   3 | no out, not a hit   4 | launch  -5.1, seconds 1.60, start 147 ft, n 961
+     i    out  83 | past   8 | has it, hit   7 | no out, not a hit   2 | launch  -4.7, seconds 1.58, start 147 ft, n 1549
+     r    out  87 | past   8 | has it, hit   4 | no out, not a hit   2 | launch  -4.7, seconds 1.59, start 148 ft, n 1572
+SS 104-125  MLB, all plays: out 83 of 1368
+     MLB  out  82 | past   9 | has it, hit   6 | no out, not a hit   4 | launch  -2.5, seconds 1.38, start 147 ft, n 864
+     i    out  76 | past  14 | has it, hit   9 | no out, not a hit   2 | launch  -1.7, seconds 1.37, start 148 ft, n 1099
+     r    out  81 | past  13 | has it, hit   4 | no out, not a hit   2 | launch  -2.0, seconds 1.37, start 147 ft, n 1108
+2B 80-90  MLB, all plays: out 95 of 1408
+     MLB  out  96 | past   1 | has it, hit   3 | no out, not a hit   1 | launch -10.0, seconds 2.54, start 146 ft, n 861
+     i    out  88 | past   3 | has it, hit   7 | no out, not a hit   2 | launch  -9.4, seconds 2.45, start 147 ft, n 1053
+     r    out  92 | past   2 | has it, hit   3 | no out, not a hit   2 | launch -10.4, seconds 2.52, start 147 ft, n 1189
+2B 90-98  MLB, all plays: out 93 of 1739
+     MLB  out  92 | past   5 | has it, hit   2 | no out, not a hit   1 | launch  -7.2, seconds 1.84, start 146 ft, n 1097
+     i    out  87 | past   6 | has it, hit   6 | no out, not a hit   2 | launch  -7.2, seconds 1.85, start 147 ft, n 1467
+     r    out  92 | past   3 | has it, hit   3 | no out, not a hit   2 | launch  -7.6, seconds 1.88, start 148 ft, n 1633
+2B 98-104  MLB, all plays: out 89 of 1641
+     MLB  out  89 | past   6 | has it, hit   3 | no out, not a hit   2 | launch  -4.1, seconds 1.56, start 147 ft, n 1043
+     i    out  82 | past  10 | has it, hit   7 | no out, not a hit   2 | launch  -4.4, seconds 1.58, start 148 ft, n 1359
+     r    out  86 | past   9 | has it, hit   4 | no out, not a hit   2 | launch  -4.7, seconds 1.59, start 148 ft, n 1485
+2B 104-125  MLB, all plays: out 86 of 1241
+     MLB  out  86 | past   9 | has it, hit   3 | no out, not a hit   2 | launch  -1.6, seconds 1.36, start 147 ft, n 861
+     i    out  76 | past  14 | has it, hit   8 | no out, not a hit   1 | launch  -2.0, seconds 1.38, start 148 ft, n 904
+     r    out  79 | past  14 | has it, hit   4 | no out, not a hit   2 | launch  -2.2, seconds 1.38, start 147 ft, n 1004

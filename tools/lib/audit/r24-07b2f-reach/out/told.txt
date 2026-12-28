@@ -1,0 +1,6 @@
+R base season less MLB   -8   +0   +1   -5   -4   +4   +7   -3   +7   +4   -1   -9  -18  -10   -9  -18 | told   -4   +4   +4   -2   -3   +4   +9   -9   -3   +3  +11   +1  -12   -4   -3  -17 | past 8: base 4, told 4 | of 1,000 base 186, told 199, MLB 191
+L base season less MLB  -17  -16   -0   -6  -10   +4   -0   -0   -2   +1   +1   +1   -1   -9   -1   -2 | told  -14  -16   +3   -3   -7   +8   +0   -0   -0   +4   +2   +0   +1   -5   +3   +1 | past 8: base 3, told 1 | of 1,000 base 180, told 201, MLB 197
+outs by P 1B 2B 3B SS: MLB   58  106  192  159  198 base   80  131  158  162  170 told   53  123  172  149  177
+hits by launch: MLB   7.9  17.8  27.0  33.7  39.5  45.0  51.6  55.5 base   9.8  11.9  31.1  36.1  38.3  41.6  48.9  57.7 told  11.6  14.3  34.2  39.2  42.1  46.0  51.4  58.1 | all 29.2
+infield hits: MLB 71 base 82 told 93
+hits by launch on sum7.py's bins, r less i:  +1.5  +2.5  +3.1  +4.2  +4.4  +3.5  +1.9  -0.3 | base judged in 542 10.2 19.3 32.3 35.6 39.2 44.1 53.1 73.6 | told  11.7  21.8  35.4  39.8  43.6  47.6  55.0  73.3

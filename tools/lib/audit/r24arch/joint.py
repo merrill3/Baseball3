@@ -19,7 +19,7 @@ def H(q):
 tv=lambda a,b:50*np.abs(a-b).sum()
 M={y:rd(sorted(glob.glob('/root/b3-audit/ruled/pitches-%d-*.gz'%y)),1) for y in (2024,2025)}
 O={}
-for n in ('d7n','d7g','d7h','d7i'):
+for n in ('d7n','d7i','d7r'):
     for s in (104,105):
         ps=sorted(glob.glob('%s/ec/%s-%d/pitches-*.gz'%(S,n,s)))
         if ps: O[(n,s)]=rd(ps)
@@ -31,7 +31,7 @@ def cellrate(q,col):
     n=np.zeros((len(L)-1,len(V)-1,len(D)-1)); h=n.copy(); i=np.digitize(q.la,L)-1; j=np.digitize(q.ev,V)-1; k=np.digitize(q.p,D)-1; np.add.at(n,(i,j,k),1.); np.add.at(h,(i,j,k),q[col].values); return h/np.maximum(n,1)
 MM=pd.concat([M[2024],M[2025]]); Rh=cellrate(MM,'hr'); Rw=cellrate(MM,'v')
 print('MLB: homers of 100 fair %.2f, value on contact %.0f'%(100*MM.hr.mean(),1000*MM.v.mean()))
-for n in ('d7n','d7g','d7h','d7i'):
+for n in ('d7n','d7i','d7r'):
     for s in (104,105):
         if (n,s) not in O: continue
         q=O[(n,s)]; o=H(q)

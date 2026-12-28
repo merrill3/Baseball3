@@ -1,0 +1,49 @@
+MLB (2024, 2025) | tossed {'r2old': 101268, 'r2': 101268}
+through of 100 by 6 degrees, from  -48  -42  -36  -30  -24  -18  -12   -6    0    6   12   18   24   30   36   42
+ R MLB   27    9   12   22   11    6   22   40   18    5   14   42   50   38   44   66
+   r2old  less MLB   -6   +3   +2   -3   -4   +1   +3  -10   -8   +1   +8   -4  -14   -5   -5  -12 | past 6: 4, worst 14 | of 1,000 175 (MLB 191)
+   r2     less MLB   -6   +3   +2   -3   -4   +1   +3  -10   -8   +1   +8   -4  -14   -5   -5  -12 | past 6: 5, worst 14 | of 1,000 174 (MLB 191)
+ L MLB   75   58   30   25   38   24   11    9   26   31   14    6   18   28   13   21
+   r2old  less MLB  -29  -11   -5   -6   -7   +2   -1   -2   -3   -1   -2   -1   -1   -6   +3   -3 | past 6: 3, worst 11 | of 1,000 178 (MLB 197)
+   r2     less MLB  -29  -11   -5   -6   -7   +2   -1   -2   -3   -1   -2   -1   -1   -6   +3   -3 | past 6: 3, worst 11 | of 1,000 178 (MLB 197)
+bases empty
+   R r2old    -5   +2   +1   -3   -3   +1   +3  -10   -6   +1   +6   -5  -15   -1   -5  -18 | farther out than the base by more than 2: 0, worst +0
+   R r2       -5   +2   +1   -3   -3   +1   +3  -10   -6   +1   +6   -5  -15   -1   -5  -17 | farther out than the base by more than 2: 0, worst +0
+   L r2old   -26  -12   -8   -9   -4   +5   -1   -1   -3   -1   -2   -0   -2   -6   +3   -2 | farther out than the base by more than 2: 0, worst +0
+   L r2      -26  -12   -7   -8   -4   +5   -1   -1   -3   -1   -2   -0   -2   -6   +3   -2 | farther out than the base by more than 2: 0, worst +0
+runners on
+   R r2old    -7   +3   +3   -3   -7   -0   +5  -10  -10   +0  +10   -2  -13   -9   -6   -6 | farther out than the base by more than 2: 0, worst +0
+   R r2       -7   +3   +3   -3   -7   -0   +5  -10  -10   +0  +10   -1  -13   -9   -6   -6 | farther out than the base by more than 2: 0, worst +0
+   L r2old   -33  -11   -3   -4  -10   -1   -2   -2   -3   -1   -2   -1   +0   -6   +1   -4 | farther out than the base by more than 2: 0, worst +0
+   L r2      -34  -11   -3   -4  -10   -1   -2   -2   -3   -1   -2   -1   +0   -6   +1   -4 | farther out than the base by more than 2: 0, worst +0
+who has them, out, of 1,000 (P 1B 2B 3B SS): MLB   58  106  192  159  198
+   r2old    58  132  177  161  174 | has them, P 75 (69)
+   r2       58  132  177  160  174 | has them, P 75 (69)
+hits of 100 by launch  -25  -10   -3    0    2    4    6    8: MLB   7.9  17.8  27.0  33.7  39.5  45.0  51.6  55.5 | all 26.4, infield hits of 1,000 71, errors 17.2
+   r2old   11.7  13.1  29.8  35.0  39.5  41.0  47.9  54.9 | less MLB  +3.8  -4.7  +2.8  +1.3  +0.0  -4.0  -3.6  -0.6 | all 27.0, infield 94, errors 17.6
+   r2      11.8  13.1  29.8  35.0  39.4  40.9  47.9  54.9 | less MLB  +3.9  -4.7  +2.8  +1.3  -0.1  -4.1  -3.7  -0.6 | all 27.0, infield 95, errors 17.6
+reach: outs of 100 by feet from the spot, middles  -25  -20  -15  -10   -5    0    5   10   15   20   25
+  3B 90 up MLB   35   45   62   72   81   82   79   70   55   48   40
+     r2old       +11   +6   +9   +6   +0   +2   +4   +9  +16  +15  +12 | past 8: 6 of 11, worst 16
+     r2          +10   +6   +9   +7   +1   +1   +4   +9  +16  +15  +12 | past 8: 6 of 11, worst 16
+  3B 98 up MLB   25   30   51   65   73   75   67   52   37   28   21
+     r2old        +0  +11   -1   +2   -3   -4   -1   +7   +9   +4   +1 | past 8: 2 of 11, worst 11
+     r2           +0  +11   -1   +2   -2   -3   -1   +7   +9   +3   +0 | past 8: 2 of 11, worst 11
+  SS 90 up MLB   56   64   75   83   90   91   91   86   79   69   58
+     r2old       +14  +14   +8   +8   +1   +0   +0   +0   +6   +7   +6 | past 8: 3 of 11, worst 14
+     r2          +14  +14   +8   +8   +1   +0   +0   +0   +6   +7   +6 | past 8: 3 of 11, worst 14
+  SS 98 up MLB   48   57   62   75   83   89   84   73   65   51   41
+     r2old        +6   +3   +9   +7   +0   -3   -3   +0   +1   +7   +7 | past 8: 1 of 11, worst 9
+     r2           +6   +3   +9   +7   +0   -3   -3   +0   +1   +7   +7 | past 8: 1 of 11, worst 9
+  2B 90 up MLB   52   66   74   83   90   96   92   89   85   80   74
+     r2old       +18  +12   +5   +3   -2   -3   +2   +0   +0   +3   -0 | past 8: 2 of 11, worst 18
+     r2          +18  +12   +5   +3   -2   -3   +2   +0   +0   +3   -0 | past 8: 2 of 11, worst 18
+  2B 98 up MLB   35   51   63   70   86   91   86   78   68   62   54
+     r2old        +9   +4   +4   +4   -7   -3   +1   +3   +4   +1   +1 | past 8: 1 of 11, worst 9
+     r2           +9   +4   +4   +4   -7   -3   +1   +3   +4   +1   +1 | past 8: 1 of 11, worst 9
+  1B 90 up MLB   22   29   42   61   79   84   83   82   76   54   49
+     r2old       +15  +25  +15  +10   -1   -8   -7   -5   -8   -2  -10 | past 8: 6 of 11, worst 25
+     r2          +15  +26  +14  +10   -1   -8   -7   -5   -8   -2  -11 | past 8: 6 of 11, worst 26
+  1B 98 up MLB    9   12   23   40   63   74   74   70   59   41   28
+     r2old        +2  +11  +11   +9   -5  -10   -5   -8   -7   -4   -2 | past 8: 5 of 11, worst 11
+     r2           +2  +11  +12   +9   -6  -10   -5   -8   -6   -3   -2 | past 8: 4 of 11, worst 12
