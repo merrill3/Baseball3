@@ -1,0 +1,21 @@
+MLB 2024                     n 25128 | gain per 1,000: points 379 (r 0.726, size 1.61); level 186 (r 0.447); all 32 215 (r 0.708); scrambled 226 (r 0.672); own 658 (r 0.850); own, sized 667 (r 0.847, size 0.86); all 32, sized 388 (r 0.757, size 0.21); scrambled, sized 394 (r 0.760, size 0.23)
+      hang times Savant's 0.4 0.6 0.8 1.0 1.2 1.4: -184 -91 -21 +0 -37 -130, best 0.95
+MLB 2025                     n 25357 | gain per 1,000: points 394 (r 0.734, size 1.64); level 201 (r 0.472); all 32 224 (r 0.693); scrambled 228 (r 0.678); own 672 (r 0.853); own, sized 683 (r 0.851, size 0.85); all 32, sized 397 (r 0.760, size 0.22); scrambled, sized 398 (r 0.761, size 0.23)
+      hang times Savant's 0.4 0.6 0.8 1.0 1.2 1.4: -185 -92 -21 +0 -38 -133, best 0.95
+MLB 2026                     n 25197 | gain per 1,000: points 399 (r 0.741, size 1.62); level 212 (r 0.498); all 32 218 (r 0.699); scrambled 253 (r 0.700); own 673 (r 0.858); own, sized 684 (r 0.855, size 0.84); all 32, sized 401 (r 0.767, size 0.21); scrambled, sized 416 (r 0.772, size 0.25)
+      hang times Savant's 0.4 0.6 0.8 1.0 1.2 1.4: -183 -90 -20 +0 -41 -136, best 0.95
+world, truth 1               n 30749 | gain per 1,000: points 294 (r 0.673, size 1.69); level 170 (r 0.451); all 32 200 (r 0.675); scrambled 206 (r 0.657); own 473 (r 0.785); own, sized 473 (r 0.785, size 0.95); all 32, sized 300 (r 0.705, size 0.25); scrambled, sized 302 (r 0.707, size 0.27)
+      hang times Savant's 0.4 0.6 0.8 1.0 1.2 1.4: -122 -64 -18 +0 -18 -74, best 0.98
+world, hang error 3          n 30267 | gain per 1,000: points 301 (r 0.679, size 1.69); level 172 (r 0.460); all 32 205 (r 0.671); scrambled 217 (r 0.658); own 472 (r 0.785); own, sized 473 (r 0.785, size 0.93); all 32, sized 306 (r 0.709, size 0.26); scrambled, sized 311 (r 0.714, size 0.29)
+      hang times Savant's 0.4 0.6 0.8 1.0 1.2 1.4: -114 -59 -15 +0 -21 -80, best 0.96
+world, hang .7 of it         n 31690 | gain per 1,000: points 367 (r 0.716, size 1.57); level 187 (r 0.468); all 32 161 (r 0.662); scrambled 170 (r 0.655); own 415 (r 0.756); own, sized 447 (r 0.765, size 0.62); all 32, sized 341 (r 0.724, size 0.15); scrambled, sized 343 (r 0.724, size 0.16)
+      hang times Savant's 0.4 0.6 0.8 1.0 1.2 1.4: -3 +26 +28 +0 -52 -123, best 0.71
+MLB all                      n 56756 | gain per 1,000: points 388 (r 0.733, size 1.61); level 189 (r 0.449); all 32 228 (r 0.715); scrambled 236 (r 0.688); own 664 (r 0.854); own, sized 675 (r 0.851, size 0.85); all 32, sized 399 (r 0.762, size 0.22); scrambled, sized 404 (r 0.765, size 0.24)
+      hang times Savant's 0.4 0.6 0.8 1.0 1.2 1.4: -181 -89 -21 +0 -38 -131, best 0.95
+left over (actual less told middle): sd 9.9
+   by turn    (to -30,-12,5,20,35,past): middle -2.8 -0.6 +0.9 +0.3 -0.5 -0.6 | sd 15.6 11.4 9.7 8.1 8.0 9.3
+   by hang    (fifths, flat to steep): middle -1.2 -0.9 -0.3 +0.5 +2.2 | sd 9.2 9.7 9.6 10.2 10.3
+   by points  (to -16 .. past 22): middle +1.8 +2.0 +1.4 -0.5 -1.6 -2.2 -10.0 | sd 9.8 9.8 9.2 9.0 9.0 10.7 17.4
+   by hand    (left, right): middle +1.9 -1.4 | sd 9.6 9.9
+   by speed   (to 75 85 95 102 past): middle -2.6 +1.5 +0.8 -0.1 -0.2 | sd 18.1 10.0 8.5 7.4 7.2
+   by height  (to 1.9 2.4 2.9 past): middle -1.8 -0.4 +1.0 +1.6 | sd 11.1 9.9 9.2 8.8
