@@ -954,7 +954,16 @@
     if (twoOut) {
       for (const o of options) if (o.force && o.margin > choice.margin) choice = o;
     } else {
-      for (const o of options) if (o.margin > (B.leadMargin !== undefined ? B.leadMargin : 0.12) && (choice === first || o.b > choice.b)) choice = o; // R2.3n1: leadMargin, a test-only key (absent = 0.12)
+      const PK = W.pick, base0 = B.leadMargin !== undefined ? B.leadMargin : 0.12;
+      const close = PK && g.inning >= 7 && Math.abs(g.score[0] - g.score[1]) <= 1;
+      const askAt = (o) => {
+        if (!PK || !o.force) return base0;
+        if (o.b === 3) return carries(3) ? base0 : Infinity;
+        if (o.b === 4) return Math.max(base0, PK.home - (close ? PK.late : 0) + PK.homeSd * g.rng.normal(0, 1));
+        const x = PK.at[fd.pos];
+        return x ? x[0] + x[1] * g.rng.normal(0, 1) : base0;
+      };
+      for (const o of options) if (o.margin > askAt(o) && (choice === first || o.b > choice.b)) choice = o; // R2.3n1: leadMargin, a test-only key (absent = 0.12)
     }
     // A wild throw: the out isn't made and everyone moves up.
     const throwD = dist(P0, base(choice.b));
@@ -1257,8 +1266,20 @@
   // ---- Entry points ----
 
   const HITS_WORDS = ['pick', 'round', 'care', 'wait', 'front', 'see', 'clean', 'dear']; // BALL.clock.hits (step 7b2r5m): a missing one would play on as if nothing were wrong
+  // BALL.two.pick (step 7b2q3): every word must be there, and `at` holds the pitcher and the first baseman only, [ask, spread] each; one of the two
+  // left out asks what the others do. A missing or misspelled one would play on as if nothing were wrong.
+  function pickWords(PK) {
+    const bad = (k) => { throw new Error('BALL.two.pick: ' + k + ' is missing or not a number'); };
+    for (const k of ['home', 'late', 'homeSd']) if (!Number.isFinite(PK[k])) bad(k);
+    if (!PK.at || typeof PK.at !== 'object') bad('at');
+    for (const pos in PK.at) {
+      if (pos !== 'P' && pos !== '1B') throw new Error('BALL.two.pick: at holds P and 1B only, not ' + pos);
+      if (!Array.isArray(PK.at[pos]) || !Number.isFinite(PK.at[pos][0]) || !Number.isFinite(PK.at[pos][1])) bad('at.' + pos);
+    }
+  }
   function inPlay(g, contact, steal) {
     const w = B3.pitch.who(g), D = defense(g, w.bats), B = T().BALL;
+    if (B.two.pick) pickWords(B.two.pick);
     if (B.clock && B.clock.hits) for (const k of HITS_WORDS) if (!Number.isFinite(B.clock.hits[k])) throw new Error('BALL.clock.hits: ' + k + ' is missing (all eight words must be there)');
     if (contact.L === undefined) contact.L = w.bats === 'L'; // a contact made by hand (B3.pitch sets it)
     // Where each fielder happens to stand on this pitch (BALL.spot, feet each way): not every one stands on MLB's average spot.

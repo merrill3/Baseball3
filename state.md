@@ -31170,3 +31170,62 @@ Files: `tools/lib/audit/r24-07b2g8/` (`plan.md`; `over.py`, `month.py`, `slide.p
   2. **The bat session waits.** When the answer is in and tested: one paper trial, launch from the barrel's own hang and sideways from the path's, each as measured, nothing fitted, read on the turn and the direction at once. **Nothing of the hung bat is built before the two readings agree** (625a).
   3. Seeds 449 to 452 (the direction's third try) and 615 to 618 stay unspent.
 - **The queue of outside questions now:** 15 the chop's first bounce (out), 16 the hung bat's ceiling (out), then Savant's records and directions (after 631), the pulled flies' shape, the collision along the bat's length and Savant's depth on a missed swing, high four-seamers.
+
+## 629. Step 7b2q3: the infield's choice on a grounder with a force is in `js/`, off by default. **Every proof came as the brief says: the checksums, the four seasons file for file, and the count, which is the sheet's to the play (2,236 throws to third refused, 316 home, 498 and 470 at second). A missing word stops the game and is named** (Dec 28, 2026; `claude/r24-07b2q3`)
+
+**1. What is in `js/`**
+- `ball.js`, `groundBall`: the sheet's lines, applied with its own `build100.py`. Under two out, with a runner forced:
+  - third is only for the fielder who can carry the ball there;
+  - the pitcher and the first baseman ask more time before they throw to second;
+  - home, with the bases full, is asked by how much the run matters, and never under the usual .12 s.
+- `ball.js`, `inPlay`: an error that names what is wrong with `pick`: one of its four words missing or not a number, or a position in `at` other than `P` and `1B`.
+- `tune.js`: `pick: null` in `BALL.two`, and its comment. A row in `ARCHITECTURE.md`. No number moved.
+
+**2. The proofs**
+| Proof | Came |
+|---|---|
+| Lever off, `gametest.js 1000 7` | `7aa3cff8`, all checks passed |
+| `g8`; `h8`; `hb10` | `eb4c1a9b`; `51818263`; `929c1c8b` |
+| `hb15` (no `pick`), seeds 7 and 8 | `e53d1a7f`, `6e11bc86` |
+| **`hbf`, seeds 7 and 8** | **`d6d13505`, `b2d7bfc8`** |
+| ... problems in the seven runs with an arm | 0 |
+| Seasons 619 to 622 with `hbf`, `.run` and `.hit` | **8 of 8 files the same** |
+| Unit tests, three new | the sheet's list and every missing word; pass |
+| `test.js`; boot check | all tests passed (412: 409 and the 3); passed |
+
+**The count** (`hbf`, seeds 619 to 622; `r24-07b2q3/out/acted-hbf-619-622.json`)
+| Where it acted | Plays | A team-game | The sheet |
+|---|---|---|---|
+| third refused | 2,236 | .115 | .115 |
+| home refused | 316 | .016 | .016 |
+| second refused by the pitcher | 498 | .026 | .026 |
+| ... by the first baseman | 470 | .024 | .024 |
+| the first baseman takes second where the old rule took first | 13 | .001 | 13 plays |
+
+- Of 26,850 plays with a force under two out, 3,533 changed.
+- **Throws home with .12 s or less to spare: 0 of 340.** Throws to third by anyone who couldn't carry it, on a force: 0.
+- **Draws: 6,941, one for each option that has a spread, on every play; none anywhere else in the choice.**
+- **`hb15`, season 619: no draw and no act** in 25,737 choices.
+
+**3. My own decisions (each Claude's default)**
+- A position in `at` other than `P` and `1B` is an error too: the brief says `at` may hold only those two, and a third would have quietly changed the draws.
+- `groundBall`'s choice can't be seen from outside, so the count runs on a copy with one line added that reports it (`hook.py`). The copy's four seasons gave the same pitch files as the build's own (28 of 28), so the line moved nothing.
+- I broke the build five ways, and the tests failed each time: anyone may throw to third, no floor at home, `late` from the 6th, `late` within two runs, no draw at second once home is chosen.
+
+**4. Not verified**
+- No gates read and no verdict; seeds 585 to 590 weren't played here.
+- The hash file's `.gb` files: they need the runner session's own recorder, and the brief asks for `.run` and `.hit`.
+
+**To test it:** `node tools/lib/audit/r24-07b2g1m/gameson.js tools/lib/audit/r24-07b2q2/arms/hbf.json 1000 8`; `node tools/test.js ball`; the count: `hook.py` on a copy, then the command at the top of `tools/lib/audit/r24-07b2q3/acted.js`.
+
+**For the architect:** `ARCHITECTURE.md` changed, so the docs version must be bumped. Nothing merged, no pull request.
+
+### 629a. The architect's ruling on 629: accepted and merged; the infield's choice on a forced grounder (`BALL.two.pick`) is in `js/`, off by default. No verdict yet (Dec 28, 2026)
+- **Replayed by me after the merge:** lever off `7aa3cff8`, all checks passed; `hbf` `d6d13505`, seed 8 `b2d7bfc8`; `hb15` `e53d1a7f`, seed 8 `6e11bc86` (no `pick`: unchanged); `hb10` `929c1c8b`; `h8` `51818263`; `g8` `eb4c1a9b`; no problems in any. `node tools/test.js`: all 412 tests passed. The boot check passed.
+- **The diff read against `r24-07b2q2/sheet.md`:** `groundBall`'s one line became the sheet's seven, word for word; `tune.js` `pick: null` and a comment; a named error for each missing word (`pickWords`), with tests.
+- **592a's practice, met (the builder's count over seasons 619 to 622):** third refused 2,236, home 316, second by the pitcher 498, by the first baseman 470: the sheet's .115, .016, .026, .024 a team-game, to the play. **Throws home with .12 s or less to spare: 0 of 340.** 6,941 draws, each where the sheet puts it. With `hb15`: no draw, no act. Seasons 619 to 622, `.run` and `.hit` files: 8 of 8 the same.
+- **The builder's default, kept:** any position in `at` other than the pitcher and the first baseman is an error.
+- **Not checked by the builder, and why it doesn't matter here:** the hash file's `.gb` files need the runner session's recorder; the `.run` and `.hit` files and both checksums already pin the plays.
+- **The working arm for the runner's side is one committed file: `tools/lib/audit/r24-07b2q2/arms/hbf.json`.** `BALL.clock.hits` may now be read with the choice mended (618c's condition is met in `js/`; nothing is switched on).
+- **Next: 7b2r6's opening, a fresh session** (brief `07b2r6-opening.md`, report 632): the clock sized again with catches at the glove; the row outs in the air under two out; the named faults sorted; one candidate on scratch seeds 623 to 630. **The verdict on 585 to 590 comes after it, once, for the clock on hits and the choice together, each against its own gates.**
+- **Mine for 632, told now:** sizing at the glove moves no clock number by more than two of its errors (3 in 5). The row in the air is reached by a split of `sure` or `luck` between air and ground with every A and B gate still met (2 in 5). The speed fault (10.7 against 2.0) turns out to be the largest of the named faults by plays moved (1 in 2).

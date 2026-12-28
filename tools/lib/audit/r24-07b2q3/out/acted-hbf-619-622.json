@@ -1,0 +1,17 @@
+{
+ "games": 9722,
+ "choices": 103713,
+ "forced": 26850,
+ "changed": 3533,
+ "homeThrows": 340,
+ "homeThrowsAtOrUnderTheOldAsk": 0,
+ "thirdByAThrow": 0,
+ "draws": 6941,
+ "drawProblems": 0,
+ "problems": 0,
+ "ACT second refused, 1B": 470,
+ "ACT third refused": 2236,
+ "ACT home refused": 316,
+ "ACT second refused, P": 498,
+ "ACT other, 1B: 1 to 2": 13
+}
