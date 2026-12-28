@@ -1,0 +1,12 @@
+climb rebuilt less the ball's: 1 10 50 90 99 -0.05 -0.04 0.00 0.04 0.05 over .1: 0.11 of 100
+depth of fewest misses, inches, by height (to 1.5 1.9 2.4 2.9 3.4, past)
+  2024           fastballs 29 30 39 40 44 36 | breaking 26 26 31 35 36 . | slow 26 26 28 32 34 .
+  2025           fastballs 25 31 37 38 41 41 | breaking 25 27 30 34 37 . | slow 28 22 26 32 34 .
+  2026           fastballs 27 26 33 38 45 34 | breaking 21 24 29 35 41 . | slow 28 25 26 33 30 .
+  ours, error 1.0 fastballs 40 38 36 35 34 33 | breaking 39 37 34 30 28 27 | slow 38 35 33 30 27 .
+  ours, error 0.66 fastballs 40 37 35 34 33 32 | breaking 39 37 34 31 29 27 | slow 38 35 33 30 28 .
+  ours, error 0.0 fastballs 39 37 35 34 33 32 | breaking 40 38 35 31 29 28 | slow 38 36 33 30 28 .
+missed of 100 by climb past what depth and pitch say (-8 -4 0 4 8), error on ours
+   1.0 20 23 25 27 28 28 share 10 16 24 24 16 10
+   0.66 17 22 25 27 28 27 share 7 16 27 27 16 7
+   0.0 13 20 25 28 28 26 share 4 15 32 31 15 4

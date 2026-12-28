@@ -1,0 +1,4 @@
+7d75b1d65a5bd534  /root/w/s7/g8-104.f32
+c5d5ae46fbbb378d  /root/w/s7/g8-105.f32
+026ba13162ba1eb6  /root/w/s7/g8-106.f32
+e5d4e511624a604e  /root/w/s7/g8-107.f32
