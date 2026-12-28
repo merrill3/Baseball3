@@ -1,0 +1,34 @@
+## (2024, 2025)
+  slow  release under -2.75   n  14430 |   -9.6   -5.1   -0.3   +4.4   +8.5 | right-handers -0.46 | left-handers -0.16
+  slow  release -2.75 to -2   n  40424 |   -9.5   -5.0   -0.3   +4.3   +8.2 | right-handers -0.48 | left-handers -0.18
+  slow  release -2 to -1.25   n  40402 |   -9.1   -4.7   -0.1   +4.5   +8.4 | right-handers -0.18 | left-handers -0.03
+  slow  release -1.25 to 0    n  17395 |   -9.0   -4.4   +0.4   +4.9   +8.9 | right-handers -0.03 | left-handers +0.61
+  slow  release 0 to 1.25     n  15062 |   -8.8   -4.2   +0.7   +5.4   +9.4 | right-handers +0.66 | left-handers +0.58
+  slow  release 1.25 to 2     n  32083 |   -9.0   -4.3   +0.6   +5.3   +9.3 | right-handers +0.62 | left-handers +0.78
+  slow  release 2 to 2.75     n  29492 |   -9.0   -4.2   +0.7   +5.4   +9.4 | right-handers +0.78 | left-handers +0.54
+  slow  release 2.75 up       n  10293 |   -9.1   -4.2   +0.9   +5.8   +9.8 | right-handers +0.78 | left-handers +1.13
+  near  release under -2.75   n  15615 |   -9.0   -4.9   -0.4   +3.8   +7.7 | right-handers -0.85 | left-handers -0.14
+  near  release -2.75 to -2   n  47712 |   -8.3   -4.4   -0.2   +3.9   +7.7 | right-handers -0.61 | left-handers +0.01
+  near  release -2 to -1.25   n  53246 |   -8.3   -4.3   -0.2   +3.9   +7.8 | right-handers -0.73 | left-handers +0.07
+  near  release -1.25 to 0    n  25625 |   -7.8   -3.9   +0.3   +4.5   +8.3 | right-handers -0.16 | left-handers +0.47
+  near  release 0 to 1.25     n  22967 |   -7.4   -3.5   +0.7   +4.8   +8.6 | right-handers +0.69 | left-handers +0.71
+  near  release 1.25 to 2     n  46535 |   -8.0   -4.0   +0.2   +4.5   +8.2 | right-handers +0.19 | left-handers +0.39
+  near  release 2 to 2.75     n  38333 |   -8.0   -3.9   +0.3   +4.5   +8.3 | right-handers +0.30 | left-handers +0.25
+  near  release 2.75 up       n  12277 |   -8.4   -4.2   +0.3   +4.7   +8.6 | right-handers +0.38 | left-handers +0.18
+## (2026,)
+  slow  release under -2.75   n   8798 |   -9.8   -5.3   -0.5   +3.9   +7.8 | right-handers -0.41 | left-handers -0.66
+  slow  release -2.75 to -2   n  19482 |   -9.4   -4.9   -0.3   +4.3   +8.1 | right-handers -0.49 | left-handers -0.22
+  slow  release -2 to -1.25   n  23169 |   -9.0   -4.6   +0.1   +4.4   +8.2 | right-handers -0.11 | left-handers +0.11
+  slow  release -1.25 to 0    n   9244 |   -8.7   -4.3   +0.4   +4.8   +8.5 | right-handers +0.53 | left-handers +0.33
+  slow  release 0 to 1.25     n   6382 |   -8.9   -4.3   +0.6   +5.2   +9.4 | right-handers +0.44 | left-handers +1.03
+  slow  release 1.25 to 2     n  14715 |   -8.8   -4.1   +0.8   +5.4   +9.5 | right-handers +0.71 | left-handers +0.99
+  slow  release 2 to 2.75     n  12230 |   -8.5   -4.0   +1.0   +5.6   +9.5 | right-handers +0.92 | left-handers +1.18
+  slow  release 2.75 up       n   5460 |   -8.9   -4.2   +1.0   +5.8   +9.7 | right-handers +0.88 | left-handers +1.17
+  near  release under -2.75   n   9704 |   -9.0   -4.9   -0.5   +3.7   +7.5 | right-handers -0.58 | left-handers -0.46
+  near  release -2.75 to -2   n  23451 |   -8.5   -4.5   -0.4   +3.7   +7.4 | right-handers -0.88 | left-handers -0.14
+  near  release -2 to -1.25   n  29444 |   -8.1   -4.1   -0.0   +4.0   +7.6 | right-handers -0.59 | left-handers +0.19
+  near  release -1.25 to 0    n  13674 |   -7.7   -3.8   +0.3   +4.5   +8.1 | right-handers -0.20 | left-handers +0.46
+  near  release 0 to 1.25     n  10764 |   -7.4   -3.4   +1.0   +5.0   +8.8 | right-handers +0.85 | left-handers +1.19
+  near  release 1.25 to 2     n  21708 |   -8.0   -4.0   +0.3   +4.4   +8.3 | right-handers +0.21 | left-handers +0.60
+  near  release 2 to 2.75     n  16822 |   -8.0   -3.9   +0.4   +4.7   +8.5 | right-handers +0.41 | left-handers +0.31
+  near  release 2.75 up       n   7228 |   -8.1   -4.0   +0.4   +4.7   +8.5 | right-handers +0.33 | left-handers +0.38

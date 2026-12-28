@@ -21023,3 +21023,125 @@ Missed, of 100 swings, by the place (MLB):
 **7b2g1c** (paper, the same session; brief `07b2g1c-door.md`, report 547b). **A prediction:** right against right is the pitch coming from behind the hitter's front shoulder (seen later, so swung at later and met with the bat more closed): it should show as a place by where the pitch is let go, sideways, not by hand, and should be there for left against left once that is held (*even odds*). The hitter's own place goes with how far from the plate and how tall he is more than with anything he does (*a guess*). A point that meets every gate exists once right against right has a cause (*two in three*).
 
 **Order now:** **7b2g1c** (the bat's door, paper) and **7b2r** (runners, paper), both running · the bat's third and last try (Door B; seeds 449 to 452) · the runners' mend, if 7b2r shows a cause · 7b2g2, hard contact (with the glanced line balls and the bat's end) · `k54` · the ground's roll, after its outside answer · and on as before.
+
+### 547b. Step 7b2g1c, the bat's door (paper only): right against right has a cause, where the pitch is let go. The hitter's own place hardly matters; the bat's own direction does. The nearest point now passes 68 of 72 gates, and only one of the four misses is clear. By the written rule the door still isn't open (Dec 28, 2026; `claude/r24-07b2g1b`; nothing in `js/`)
+
+**Verdict**
+1. **Right against right has a cause, so no outside question.** The farther to the hitter's own side the pitch is let go, the farther out he meets it. Hold that, the rise and the break, and his own-hand pitches differ by nothing on slow pitches (+1.07 inch before, -.01 after).
+2. 🚩 **I was wrong in 547: left-handers show it too.** I had compared all hitters. Inside one hitter, left against left is +.33 (error .15), and +.75 (.16) on 2026.
+3. **The hitter's own place needs nothing in the game.** With the bat's direction held, an inch of it moves no misses, no fouls and no exit speed. **What the game must carry is each hitter's own bat direction:** 4.2 degrees apart in MLB, 1.7 in ours.
+4. **Our seasons' swings are easier because our pitchers throw 1 mph too slow.** That is 1.06 of the 1.13 points.
+5. 🚩 **The door's test: 68 of 72 gates (547's point: 66), not all at once.** One miss is clear: left-handers' curves met late, 3.0 degrees off against 2.0. The other three are over by .1 to .3 of a degree, about one draw's luck or less (averaged over six draws, two of them are still real). *By the charter's words that is still a no. The gates aren't mine to loosen, and I haven't.*
+6. **Your predictions:** a place by the release point, sideways, and there for left against left: **right.** But he meets it farther *out* and more open, not later. Own place goes with distance from the plate and height: **mostly wrong** (.08 and 0 of it). A point that meets every gate: **not yet.**
+
+**1. Right against right**
+*The same hitter against his own hand less the other, inches of place* (gap, height, inside and count held; error .09 to .15)
+| Held as well | Right-handers: near his fastball, slow | Left-handers | 2026: right, left |
+|---|---|---|---|
+| nothing | -.21, +.93 | -.73, +.58 | -.11 +1.06, -.48 +1.12 |
+| rise and break | +2.41, +1.07 | +1.83, +.33 | +2.73 +1.05, +2.38 +.75 |
+| ... release height, or arm slot, or extension | the same, within .02 | the same | the same |
+| ... angle down across the plate | +2.48, +1.21 | +1.76, +.26 | the same |
+| ... angle sideways across the plate | +1.89, +.32 | +1.31, -.47 | +1.94 +.09, +1.59 -.28 |
+| **... release point, sideways** | +1.44, **-.01** | +.87, -.73 | +1.75 -.04, +1.45 -.30 |
+
+*Slow pitches by where they are let go* (feet to the hitter's own side; place left over, inside one hitter; 2024 and 2025)
+| | under -2.75 | -2.75 | -2 | -1.25 to 0 | 0 to 1.25 | 1.25 | 2 | 2.75 up |
+|---|---|---|---|---|---|---|---|---|
+| 10th | -9.6 | -9.5 | -9.1 | -9.0 | -8.8 | -9.0 | -9.0 | -9.1 |
+| 25th | -5.1 | -5.0 | -4.7 | -4.4 | -4.2 | -4.3 | -4.2 | -4.2 |
+| **middle** | **-.3** | **-.3** | **-.1** | **+.4** | **+.7** | **+.6** | **+.7** | **+.9** |
+| 75th | +4.4 | +4.3 | +4.5 | +4.9 | +5.4 | +5.3 | +5.4 | +5.8 |
+| 90th | +8.5 | +8.2 | +8.4 | +8.9 | +9.4 | +9.3 | +9.4 | +9.8 |
+| middle, 2026 | -.5 | -.3 | +.1 | +.4 | +.6 | +.8 | +1.0 | +1.0 |
+
+- **It isn't the hand in disguise.** Inside one hand, a foot is worth +.30 (right v right), +.17 (right v left), +.34 (left v left) and +.14 (left v right) on slow pitches, errors .04 to .08; +.44 +.20 +.28 +.25 on 2026. *Measured. Why a pitch from his own side is swung at sooner is a guess.*
+- **Near his fastball it's only half told.** Inside one hand a foot is worth +.02 to +.39, not enough for the 1.44 that stays. Both sides show it, so it isn't right against right. Break is why: an inch toward him is .12 to .20 deeper inside a hand, but between hands hitters seem to expect it (a guess).
+- **With rise, break and release side, one leftover: changeups, 1.07 inches farther out** (error .05; 1.16 on 2026). Then every kind by hand and side is within .8 inch. That beats a table by kind and hand. Being like his fastball sideways doesn't explain it. *No cause.*
+- **Chosen few?** No on slow pitches: hitters with 100 to 400, 400 to 900 and more touched balls show +1.06, +1.30, +1.11 before.
+
+**2. The hitter's own place** (893 hitters by side and year; true spread 3.27 inches, 3.34 on 2026)
+| Goes with | How far off the plate | How far back | Feet apart | Open stance | Height | Bat speed | Swing tilt | Swing length | All body | Everything |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Share of it | .08 | .06 | .06 | .09 | 0 | .01 | .01 | 0 | **.18** | **.22** |
+| 2026 | .09 | .06 | .06 | .04 | 0 | .02 | 0 | 0 | .16 | .22 |
+
+*What an inch of own place does to his balls* (split halves crossed)
+| | Bat's direction | Bat's climb | Launch | Landing | Low balls pulled, of 100 | Fouls | Misses | Exit speed |
+|---|---|---|---|---|---|---|---|---|
+| Alone | +.62 | +.24 | +.54 | +.39 | +.87 | +.01 | -.03 | +.02 |
+| Direction, bat speed and tilt held | | +.19 | +.14 | +.09 | +.27 | +.04 | +.02 | +.05 |
+
+- Fifths of hitters by own place, -4.5 to +4.6 inches: direction -2.7 to +3.0 degrees, launch 11.3 to 16.2, fouls 51.2 and 51.2. The same on 2026.
+- **So most of the place is where a body stands. What counts is where his bat points.** *What the other four fifths go with, I can't say.* Stride isn't in the files; bat length neither. Height is told by the strike zone's top.
+- **In ours:** direction 4.23 with one number, 1.2 degrees for each ms of the hidden lean a hitter already has (`SWING.bat.lean`). Low balls pulled then differ by 6.7 of 100 (base 4.4, MLB 8.0): nearer, not past. Climb is right already (3.5 against 3.6).
+
+**3. Why our swings are easier** (points of misses, MLB's swings less our seasons')
+| | Four-seam | Sinker | Cutter | Slider | Curve | Change | All |
+|---|---|---|---|---|---|---|---|
+| Whole | +1.9 | +1.1 | +1.7 | +1.2 | +2.0 | -1.6 | **+1.13** |
+| Speed | +1.5 | +1.0 | +1.1 | +1.3 | +.8 | -.1 | **+1.06** |
+| Where in the zone | 0 | +.1 | +1.0 | +.8 | -.1 | -.1 | +.25 |
+| Movement | +.3 | +.4 | +.5 | 0 | +.3 | +.4 | +.29 |
+| Count; times seen; left over | | | | | | | 0; -.1; -.4 |
+
+- Four-seamers swung at: ours 93.45 mph, MLB 94.53. Every kind is .4 to 1.5 slow. *An old fault (line 13284), now with a size.*
+- 🚩 **A pair that cancels:** slow pitchers hide bats that miss too much. Mend the speeds alone and misses go up by about a point.
+
+**4. The door's test** (point `out/door-h4.json`; six separate draws of 100,000 MLB swings; every row in `out/gates-h4.txt`)
+| Gate | Base | The point | Moves a draw | Passes at | |
+|---|---|---|---|---|---|
+| Misses by type, 8 | worst 4.1 | -.1 -.2 +.4 -.1 +.1 +.9 +.9 -.2 | .2 to 1.3 | the base | pass, 8 of 8 |
+| Direction's middle, 12 | worst 4.5 | worst .95 (changeups, right) | .2 to .4 | 1.0 | pass, 12 of 12 |
+| Direction's 10th and 90th, 24 | worst 7.5 | worst but one 1.98 | .2 to .9 | 2.0 | 23 of 24 |
+| ... **left-handers' curves, 10th** | +7.5 | **+3.0** | .90 | 2.0 | **fails by 1.1 of its draws** |
+| Climb's span by launch, 7 | worst 3.6 | -1.0 -1.1 +.2 +.4 +1.1 **+1.6 +1.8** | .4 to .7 | 1.5 | **two fail, by .3 and .9** |
+| Climb's middle, 7 | worst 1.1 | worst .23 | .1 to .4 | .7 | pass |
+| Climb, line to line | -2.4 | **-1.63** | .12 | 1.5 | **fails by 1.1** |
+| Tie, slope and scatter, 4 | worst .19 | worst .11 | .01 to .03 | .20 | pass |
+| Low balls, right; left; above 10; hard flies | 8.8 7.3 2.6 11.2 | 8.7 7.4 2.6 11.2 | .5 to 1.3 | the base | pass, inside luck |
+| Fouls; strikeouts; walks (told for seasons) | 51.3 22.7 8.4 | 51.2 21.9 8.4 | .1 .2 .1 | | pass |
+| Exit speed; launch, wrong place (told) | 1.0; 2.6 | 1.7; 2.4 | .4 .4 | 1.8; 3.0 | pass |
+
+- **On 2026 it fails 12 of 72** (three draws). The four are there again. New: sliders' and sweepers' misses 1.6 and 1.0 low, right-handers' four-seamers, cutters and changeups .3 to .9 past on direction, exit speed .2 over, and two by a hundredth or two. *Hitters met balls .4 to 1 inch farther out that year, so a point set on 2024 and 2025 lags.*
+- **What stops it:** *curves met late.* The place is right there (10th percentile within .3 inch), but MLB's bats point 2 to 3 degrees farther the other way than a straight line by place says, for both sides. Other kinds don't do it as much. **No cause found.** *Climb's ties:* they lean on how large the camera's error is, which I know to about half a degree.
+- 🚩 **Fouls: 547's gain past a line is gone.** With the bat's false scatter out, 13.4 of 100 touched go past a line, as in the base (547 said 14.2; MLB 15.4 to 21.4). *So the place alone doesn't mend which fouls they are. That is all 7b2g2's.*
+- **Two faults of mine in 547's sandbox, mended here.**
+  - It read the bat's direction from a second draw, not the one the ball used.
+  - It put the camera's error on the bat.
+- **The camera's share, measured a new way:** a real degree turns the ball, a misread one doesn't. Of 5.0 degrees of scatter at one place **3.9 are the camera's and 3.1 the bat's** (2026: 3.7 and 2.9); 546 said about 4. For climb 3.9 and 2.6. The error now goes on our *reading* only. *That moved no gate. It mended fouls and low balls, because the bat no longer sprays them.*
+- **Place's spread too:** 3.1 inches of standing go on the reading. So one timing error is **17 ms near his fastball and 22 at 17 under**, not a flat 20.
+
+**5. The numbers: 32 against arm a's 40**
+| | Numbers | Where MLB gives them |
+|---|---|---|
+| The gap's curve | 5: +11 +1 -14 -24 -43 ms at 0 3 6 11 17 under | the touched place by gap |
+| Spread | 2: 17 and 22 ms | the place's spread, less standing |
+| His fastball's lateness | 1: .17 | the place by pitchers' speed at one gap |
+| Rise, break, release side | 3: .57 ms an inch earlier, .41 an inch later, 1.3 a foot earlier | this section's part 1 |
+| Changeup | 1: 3.4 ms earlier | the same; no cause |
+| Inside, height near, height slow | 3 | the place by side and height |
+| Misses: the best timing, three early costs, one late | 5 | misses by place and gap |
+| The bat's direction | 7: inch, speed, inside, up, middle, scatter (3.1), lean (1.2) | slopes inside one hitter; the camera's test; hitters' spread |
+| The bat's climb | 5 | the same |
+
+It retires what 547 listed. It refits the eight reaches (.88 to 1.36 of today's), `veloSd`, two along the bat, the count's scale and `hit.keep`. *One number for each of rise, break and release side did as well as two.*
+
+**6. What I decided** (each Claude's default)
+- *The leaner point, not the one with the ball's direction refitted too:* that one failed five.
+- *I stopped at the curves.* A number for them would be a table by kind coming back.
+- *His own direction rides on the hidden lean,* so no new trait. In MLB place and direction go together at .49; ours .61.
+
+**7. What I'm not sure of**
+- *Release side near his fastball* is half told.
+- *Our hitters' lean also makes them early or late.* In MLB it hardly is timing. The size is 2.5 ms.
+- *The camera's error for climb* could be 3.5 to 4; the two failed spans turn on it.
+- *Six draws share the 2024 and 2025 swings the point was fitted on,* a sixth of them exactly. 2026 is the honest check.
+
+**8. For the architect**
+1. **The rule says no:** a point must reach every gate at once. It reaches 68.
+2. **My pick: ask the owner, not me.** Is a gate missed by less than a draw's luck a miss? If not, one clear failure is left: the latest tenth of a kind that is under 4 of 100 swings. *I'd build it then, with that cell named beforehand.* If it is, this is Door C with its limit named: curves met late.
+3. **The pitchers' speed** should be mended before or with the bat's reaches, or the reaches get leveled twice.
+
+**Checks.** Nothing in `js/` changed by this session. After merging the work branch: `gametest.js 1000 7` passed, **checksum `7aa3cff8`**. `test.js` was last run before the merge (370 passed). MLB's files stay outside the repository. Players' heights couldn't be fetched (the host isn't allowed here).
+**How to read it again** (in `r24-07b2g1b/`): `rel.py` first, then `hand.py`, `hand2.py`, `hand3.py`, `hand4.py`, `side.py` (each but the last takes `2026`); `own.py`, `ownour.py`; `easier.py`; `camera.py h4`; `gates.py h4 all`; `bend.py`, `leftcu.py h4`. *`out/told.txt` and 547's rows were read before the two mends.*

@@ -7,7 +7,7 @@ def setup(p,extra=None):
     q=p; lev={'SWING.along.reach.pow':0,'SWING.along.reach.inside':q['ins'],'SWING.along.reach.low':1,'SWING.hit.deep':{t:q['lowF'] if t in('FF','SI') else q['lowS'] for t in Z}}
     if 'velo' in q: lev['SWING.veloSd']=q['velo']
     lev['SWING.along.per']=AP*q.get('aper',1); lev['SWING.along.foot']=AF+AP*q.get('aper',1)*(q['ins']-1.9935); lev['SWING.along.at']=AA+q.get('spot',0)
-    lev['SWING.bat']={'ms':1,'pow':0,'same':Z,'other':Z,'left':Z,'lean':q.get('lean',0),**BAT,'mean':q.get('dm',BAT['mean']),'sd':q.get('dsd',BAT['sd']),'climb':{**BAT['climb'],'at':q.get('cat',BAT['climb']['at']),'noise':q.get('cn',BAT['climb']['noise'])}}
+    lev['SWING.bat']={'ms':1,'pow':0,'same':Z,'other':Z,'left':Z,'lean':q.get('lean',0),**BAT,'per':q.get('per',BAT['per']),'fast':q.get('fast',BAT['fast']),'foot':q.get('foot',BAT['foot']),'up':q.get('up',BAT['up']),'mean':q.get('dm',BAT['mean']),'sd':q.get('dsd',BAT['sd']),'climb':{**BAT['climb'],'at':q.get('cat',BAT['climb']['at']),'noise':q.get('cn',BAT['climb']['noise'])}}
     if 'sb' in q: lev['SWING.steer.bat']=SR['bat']*q['sb']; lev['SWING.steer.sd']=SR['sd']+q['ss']; lev['SWING.steer.A']=SR['A']+q['sA']   # 7b2g1c: the ball off the real bat, not the camera's
     if 'rFF' in q:
         for t in Z: lev['TYPE.%s.reach'%t]=TR[t]*q['r'+t]
@@ -27,7 +27,7 @@ VS=AL['velo']; AF,AP,AA=AL['foot'],AL['per'],AL['at']; EV0=None
 BAT=dict(per=1.49,fast=.85,foot=2.97,up=-.51,mean=-.9,sd=5.5,climb=dict(at=9.3,per=.87,up=2.72,foot=-1.72,noise=.68))   # the bat's angles by the place, MLB's slopes inside one hitter (inside.py): no kinds
 HOLD=set(); P1={}; E6=np.arange(9,58,6);
 def resid(M,e,i,parts=False):
-    s=score(M,e); ty=np.array(M.pitch_type.map(TM)); r=[(np.array([100*((e.c.values[ty==t]==0).mean()-(M.c.values[ty==t]==0).mean()) for t in range(8)]),np.array([.35,.35,.35,.35,.45,.45,.4,.7])),([s['missall']],.2),([s['foul']-s['foulM']],.12 if HOLD else .35),(s['place'][0,1:].ravel(),1.),(s['place'][1,1:].ravel(),2.)]
+    s=score(M,e); ty=np.array(M.pitch_type.map(TM)); r=[(np.array([100*((e.c.values[ty==t]==0).mean()-(M.c.values[ty==t]==0).mean()) for t in range(8)]),np.array([.35,.35,.35,.35,.45,.45,.4,.7])),([s['missall']],.2),([s['foul']-s['foulM']+(.35 if HOLD else 0)],.12 if HOLD else .35),(s['place'][0,1:].ravel(),1.),(s['place'][1,1:].ravel(),2.)]
     c=[]
     for gs in ([0,1,2],[3,4],[5,6],[7,8]):
         x=e[i&e.g.isin(gs)]; y=M[i&M.g.isin(gs)]
@@ -68,7 +68,7 @@ def go(p,d,name,n=6,extra=None):
     for it in range(n):
         Jm=np.stack([(f({**p,k:p[k]+ST.get(k,.02)})-r)/ST.get(k,.02) for k in ks],1); S=np.array([ST.get(k,.02) for k in ks]); Js=Jm*S; ok=False
         for _ in range(4):
-            st=np.linalg.solve(Js.T@Js+lam*np.diag(np.diag(Js.T@Js)+1e-6),-Js.T@r)*S; q={k:p[k]+np.clip(a,-6*s,6*s) for k,a,s in zip(ks,st,S)}
+            st=np.linalg.solve(Js.T@Js+lam*np.diag(np.diag(Js.T@Js)+1e-6),-Js.T@r)*S; q={**p,**{k:p[k]+np.clip(a,-6*s,6*s) for k,a,s in zip(ks,st,S)}}
             for k in ('e0','e6','e17','lc'): q[k]=max(q[k],0) if k in q else None
             q={k:v for k,v in q.items() if v is not None}; r1=f(q)
             if (r1**2).sum()<(r**2).sum(): ok=True; break
@@ -94,4 +94,5 @@ if __name__=='__main__':
         if 'one' in sys.argv: [p.pop(k,None) for k in ('upS','towS','sideS')]
         if 'twos' in sys.argv: p.pop('s6',None)
         if 'widen' in sys.argv: p.setdefault('s17',p['s0'])
-    p,r=go(p,d,nm); print('sum of squares',round((r**2).sum(),1),'numbers',len(p)); json.dump({k:round(float(v),4) for k,v in p.items()},open('out/door-%s.json'%nm,'w'),indent=0); print({k:round(float(v),2) for k,v in p.items()}); score(d,told(d,run(setup(p),nm)),nm)
+    H0={k:p[k] for k in HOLD}
+    p,r=go(p,d,nm); assert all(p[k]==v for k,v in H0.items()); print('sum of squares',round((r**2).sum(),1),'numbers',len(p)); json.dump({k:round(float(v),4) for k,v in p.items()},open('out/door-%s.json'%nm,'w'),indent=0); print({k:round(float(v),2) for k,v in p.items()}); score(d,told(d,run(setup(p),nm)),nm)
