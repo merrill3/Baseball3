@@ -1,0 +1,21 @@
+speed as thrown
+  FF  R v R +0.45 | R v L -0.95 | L v L -0.17 | L v R +0.18 || LHP less RHP -0.88 | R v L less L v R -1.12 | own hand less other: RIGHT +1.40 LEFT -0.35, gap +1.75
+  SI  R v R -0.43 | R v L +0.21 | L v L -0.99 | L v R +1.27 || LHP less RHP -0.81 | R v L less L v R -1.06 | own hand less other: RIGHT -0.64 LEFT -2.27, gap +1.63
+  FC  R v R +1.17 | R v L -1.43 | L v L +1.11 | L v R -0.40 || LHP less RHP -0.55 | R v L less L v R -1.03 | own hand less other: RIGHT +2.60 LEFT +1.51, gap +1.09
+  SL  R v R +0.63 | R v L -1.22 | L v L -0.09 | L v R -0.36 || LHP less RHP -0.80 | R v L less L v R -0.87 | own hand less other: RIGHT +1.86 LEFT +0.26, gap +1.60
+  CU  R v R +1.49 | R v L -0.98 | L v L -0.33 | L v R -0.33 || LHP less RHP -1.23 | R v L less L v R -0.65 | own hand less other: RIGHT +2.47 LEFT +0.01, gap +2.46
+  CH  R v R -0.17 | R v L -0.31 | L v L -0.75 | L v R +0.26 || LHP less RHP -0.58 | R v L less L v R -0.57 | own hand less other: RIGHT +0.14 LEFT -1.01, gap +1.16
+speed against his own fastball
+  FF  R v R +0.22 | R v L -0.34 | L v L +0.47 | L v R -0.07 || LHP less RHP -0.00 | R v L less L v R -0.27 | own hand less other: RIGHT +0.55 LEFT +0.55, gap +0.01
+  SI  R v R -0.53 | R v L +0.39 | L v L -0.70 | L v R +1.19 || LHP less RHP -0.48 | R v L less L v R -0.80 | own hand less other: RIGHT -0.92 LEFT -1.89, gap +0.97
+  FC  R v R +0.91 | R v L -0.73 | L v L +1.59 | L v R -0.57 || LHP less RHP +0.26 | R v L less L v R -0.16 | own hand less other: RIGHT +1.63 LEFT +2.16, gap -0.53
+  SL  R v R +0.42 | R v L -0.72 | L v L +0.60 | L v R -0.56 || LHP less RHP +0.01 | R v L less L v R -0.16 | own hand less other: RIGHT +1.14 LEFT +1.17, gap -0.02
+  CU  R v R +1.23 | R v L -0.31 | L v L +0.55 | L v R -0.63 || LHP less RHP -0.18 | R v L less L v R +0.32 | own hand less other: RIGHT +1.54 LEFT +1.18, gap +0.36
+  CH  R v R -0.27 | R v L +0.16 | L v L -0.02 | L v R +0.02 || LHP less RHP +0.19 | R v L less L v R +0.14 | own hand less other: RIGHT -0.42 LEFT -0.04, gap -0.38
+no speed at all
+  FF  R v R +0.20 | R v L -0.34 | L v L +0.46 | L v R -0.05 || LHP less RHP -0.01 | R v L less L v R -0.29 | own hand less other: RIGHT +0.53 LEFT +0.51, gap +0.02
+  SI  R v R -0.53 | R v L +0.37 | L v L -0.70 | L v R +1.20 || LHP less RHP -0.50 | R v L less L v R -0.82 | own hand less other: RIGHT -0.90 LEFT -1.90, gap +1.00
+  FC  R v R +1.01 | R v L -0.64 | L v L +2.22 | L v R -0.77 || LHP less RHP +0.67 | R v L less L v R +0.13 | own hand less other: RIGHT +1.65 LEFT +2.98, gap -1.33
+  SL  R v R +0.43 | R v L -0.49 | L v L +0.72 | L v R -0.75 || LHP less RHP +0.28 | R v L less L v R +0.27 | own hand less other: RIGHT +0.91 LEFT +1.48, gap -0.56
+  CU  R v R +1.04 | R v L -0.17 | L v L +0.25 | L v R -0.55 || LHP less RHP -0.21 | R v L less L v R +0.38 | own hand less other: RIGHT +1.21 LEFT +0.80, gap +0.41
+  CH  R v R -0.39 | R v L +0.65 | L v L +0.62 | L v R -0.23 || LHP less RHP +0.94 | R v L less L v R +0.88 | own hand less other: RIGHT -1.03 LEFT +0.85, gap -1.88

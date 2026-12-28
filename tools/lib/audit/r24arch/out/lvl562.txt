@@ -1,0 +1,99 @@
+swings with a contact point: 904253 (touched 707674); sign check, mean y: touched 29.5 missed 34.6
+
+1. Own less other, raw (nothing held but the hitter), touched swings, by kind; then with missed swings put back
+  FF touched                                     RIGHT +0.40 (0.08; 371 hitters, 74630) | LEFT +0.79 (0.12; 206 hitters, 16185) | gap -0.39 (0.15)
+  FF touched and missed                          RIGHT +0.45 (0.08; 393 hitters, 93271) | LEFT +0.69 (0.13; 214 hitters, 20035) | gap -0.24 (0.15)
+  SI touched                                     RIGHT +1.04 (0.12; 323 hitters, 55973) | LEFT -0.15 (0.15; 206 hitters, 16656) | gap +1.19 (0.19)
+  SI touched and missed                          RIGHT +1.43 (0.12; 337 hitters, 62991) | LEFT +0.16 (0.14; 214 hitters, 18992) | gap +1.27 (0.19)
+  FC touched                                     RIGHT -0.09 (0.16; 248 hitters, 17736) | LEFT +2.03 (0.25; 103 hitters, 2712) | gap -2.12 (0.29)
+  FC touched and missed                          RIGHT +0.59 (0.16; 278 hitters, 23498) | LEFT +3.36 (0.25; 121 hitters, 3869) | gap -2.77 (0.29)
+  SL touched                                     RIGHT -0.92 (0.12; 322 hitters, 62441) | LEFT -0.31 (0.14; 201 hitters, 15590) | gap -0.61 (0.19)
+  SL touched and missed                          RIGHT -0.54 (0.13; 356 hitters, 90068) | LEFT +0.55 (0.16; 221 hitters, 22893) | gap -1.08 (0.21)
+  CU touched                                     RIGHT +0.20 (0.17; 228 hitters, 10731) | LEFT -0.10 (0.25; 80 hitters, 2112) | gap +0.30 (0.30)
+  CU touched and missed                          RIGHT +0.30 (0.18; 264 hitters, 15544) | LEFT +0.26 (0.25; 99 hitters, 3164) | gap +0.04 (0.31)
+  CH touched                                     RIGHT +1.84 (0.13; 272 hitters, 17043) | LEFT +3.74 (0.24; 67 hitters, 1543) | gap -1.90 (0.27)
+  CH touched and missed                          RIGHT +1.34 (0.14; 309 hitters, 25439) | LEFT +4.09 (0.27; 89 hitters, 2567) | gap -2.74 (0.30)
+
+2. Matched sinkers, nothing regressed: over the middle (0.3 ft each side), 91 to 94 mph, rise 6 to 10 in, 13 to 17 in of run
+  sinkers in the box                             RIGHT too few | LEFT too few
+  a wider box                                    RIGHT -0.47 (0.21; 118 hitters, 6173) | LEFT -2.52 (0.23; 94 hitters, 2422) | gap +2.05 (0.31)
+  FF, -3.00 to -0.50 ft toward the hitter        RIGHT +1.30 (0.16; 211 hitters, 11861) | LEFT +2.28 (0.21; 77 hitters, 1761) | gap -0.98 (0.26)
+  FF, -0.50 to -0.17 ft toward the hitter        RIGHT +0.61 (0.14; 244 hitters, 15380) | LEFT +0.98 (0.20; 106 hitters, 2937) | gap -0.37 (0.24)
+  FF, -0.17 to +0.17 ft toward the hitter        RIGHT +0.71 (0.11; 268 hitters, 17949) | LEFT +0.60 (0.17; 123 hitters, 3773) | gap +0.10 (0.20)
+  FF, +0.17 to +0.50 ft toward the hitter        RIGHT +0.37 (0.12; 247 hitters, 13013) | LEFT +0.22 (0.19; 104 hitters, 2833) | gap +0.15 (0.23)
+  FF, +0.50 to +3.00 ft toward the hitter        RIGHT +0.24 (0.13; 222 hitters, 9560) | LEFT -0.19 (0.19; 86 hitters, 2101) | gap +0.43 (0.23)
+  SI, -3.00 to -0.50 ft toward the hitter        RIGHT -0.20 (0.28; 94 hitters, 1892) | LEFT -0.57 (0.48; 13 hitters, 192) | gap +0.37 (0.55)
+  SI, -0.50 to -0.17 ft toward the hitter        RIGHT -1.12 (0.21; 137 hitters, 4659) | LEFT -1.54 (0.31; 57 hitters, 1154) | gap +0.42 (0.38)
+  SI, -0.17 to +0.17 ft toward the hitter        RIGHT -1.40 (0.20; 151 hitters, 8402) | LEFT -2.69 (0.20; 102 hitters, 2872) | gap +1.30 (0.29)
+  SI, +0.17 to +0.50 ft toward the hitter        RIGHT -0.79 (0.29; 75 hitters, 5223) | LEFT -2.44 (0.21; 101 hitters, 3330) | gap +1.65 (0.36)
+  SI, +0.50 to +3.00 ft toward the hitter        RIGHT +0.29 (0.55; 10 hitters, 1328) | LEFT -1.04 (0.36; 46 hitters, 2688) | gap +1.33 (0.66)
+
+3. The four cells themselves (not inside a hitter): mean y at the same place, by kind; place = side toward the hitter, height, speed, held by a fit inside each kind
+  FF  R v R +0.45 (0.03) | R v L -0.95 (0.03) | L v L -0.17 (0.06) | L v R +0.18 (0.02) || other hand: R v L less L v R -1.12 | own hand: R v R less L v L +0.63
+  SI  R v R -0.43 (0.03) | R v L +0.21 (0.05) | L v L -0.99 (0.06) | L v R +1.27 (0.04) || other hand: R v L less L v R -1.06 | own hand: R v R less L v L +0.57
+  FC  R v R +1.17 (0.05) | R v L -1.43 (0.07) | L v L +1.10 (0.13) | L v R -0.40 (0.04) || other hand: R v L less L v R -1.03 | own hand: R v R less L v L +0.08
+  SL  R v R +0.63 (0.03) | R v L -1.20 (0.06) | L v L -0.07 (0.06) | L v R -0.37 (0.04) || other hand: R v L less L v R -0.83 | own hand: R v R less L v L +0.70
+  CU  R v R +1.46 (0.07) | R v L -0.93 (0.08) | L v L -0.29 (0.15) | L v R -0.34 (0.05) || other hand: R v L less L v R -0.59 | own hand: R v R less L v L +1.74
+  CH  R v R -0.17 (0.06) | R v L -0.30 (0.05) | L v L -0.74 (0.16) | L v R +0.26 (0.03) || other hand: R v L less L v R -0.56 | own hand: R v R less L v L +0.56
+
+4. Is the slower bat a different swing, or only a deeper meeting? Bat speed and swing length, own less other, raw; then with y held inside the hitter
+  slow kinds: bat_speed raw                      RIGHT -0.78 (0.04; 383 hitters, 93791) | LEFT -1.48 (0.07; 211 hitters, 20495) | gap +0.70 (0.08)
+  slow kinds: bat_speed, y held                  RIGHT -0.82 (0.04; 383 hitters, 93791) | LEFT -1.56 (0.06; 211 hitters, 20495) | gap +0.75 (0.07)
+  slow kinds: swing_length raw                   RIGHT -0.12 (0.01; 383 hitters, 93791) | LEFT -0.17 (0.01; 211 hitters, 20495) | gap +0.05 (0.01)
+  slow kinds: swing_length, y held               RIGHT -0.11 (0.00; 383 hitters, 93791) | LEFT -0.19 (0.01; 211 hitters, 20495) | gap +0.07 (0.01)
+  fastballs: bat_speed raw                       RIGHT -0.18 (0.04; 414 hitters, 152442) | LEFT -0.64 (0.05; 238 hitters, 36600) | gap +0.46 (0.06)
+  fastballs: bat_speed, y held                   RIGHT -0.36 (0.03; 414 hitters, 152442) | LEFT -0.71 (0.04; 238 hitters, 36600) | gap +0.35 (0.05)
+  fastballs: swing_length raw                    RIGHT +0.04 (0.01; 414 hitters, 152442) | LEFT -0.02 (0.01; 238 hitters, 36600) | gap +0.06 (0.01)
+  fastballs: swing_length, y held                RIGHT +0.01 (0.00; 414 hitters, 152442) | LEFT -0.03 (0.01; 238 hitters, 36600) | gap +0.04 (0.01)
+  sinkers: bat_speed raw                         RIGHT -0.13 (0.06; 323 hitters, 55973) | LEFT -0.96 (0.08; 206 hitters, 16656) | gap +0.83 (0.10)
+  sinkers: bat_speed, y held                     RIGHT -0.47 (0.05; 323 hitters, 55973) | LEFT -0.91 (0.06; 206 hitters, 16656) | gap +0.44 (0.08)
+  sinkers: swing_length raw                      RIGHT -0.02 (0.01; 323 hitters, 55973) | LEFT -0.14 (0.01; 206 hitters, 16656) | gap +0.12 (0.01)
+  sinkers: swing_length, y held                  RIGHT -0.08 (0.01; 323 hitters, 55973) | LEFT -0.13 (0.01; 206 hitters, 16656) | gap +0.05 (0.01)
+
+5. The bat's direction (+ pull) and the side where met, own less other: raw, then with y held inside the hitter
+  sinkers: direction raw                         RIGHT +2.81 (0.21; 323 hitters, 55973) | LEFT +0.01 (0.27; 206 hitters, 16656) | gap +2.80 (0.34)
+  sinkers: direction, y and place held           RIGHT -0.13 (0.09; 323 hitters, 55973) | LEFT -0.78 (0.12; 206 hitters, 16656) | gap +0.65 (0.15)
+  sinkers: inches across (ix) raw                RIGHT -5.49 (0.09; 323 hitters, 55973) | LEFT -5.42 (0.12; 206 hitters, 16656) | gap -0.07 (0.15)
+  four-seamers: direction raw                    RIGHT +1.18 (0.15; 371 hitters, 74630) | LEFT +1.07 (0.22; 206 hitters, 16185) | gap +0.11 (0.26)
+  four-seamers: direction, y and place held      RIGHT +0.69 (0.06; 371 hitters, 74630) | LEFT -0.26 (0.09; 206 hitters, 16185) | gap +0.95 (0.11)
+  four-seamers: inches across (ix) raw           RIGHT +1.11 (0.06; 371 hitters, 74630) | LEFT +0.46 (0.09; 206 hitters, 16185) | gap +0.64 (0.11)
+  sliders: direction raw                         RIGHT -2.68 (0.22; 322 hitters, 62441) | LEFT -2.03 (0.25; 201 hitters, 15590) | gap -0.66 (0.33)
+  sliders: direction, y and place held           RIGHT +0.25 (0.09; 322 hitters, 62441) | LEFT -0.22 (0.11; 201 hitters, 15590) | gap +0.47 (0.15)
+  sliders: inches across (ix) raw                RIGHT +4.50 (0.10; 322 hitters, 62441) | LEFT +3.88 (0.13; 201 hitters, 15590) | gap +0.62 (0.16)
+
+6. Full swings only (bat speed 72 mph up), raw, by kind
+  FF at 72 up                                    RIGHT +0.18 (0.09; 294 hitters, 33075) | LEFT +1.25 (0.15; 129 hitters, 6617) | gap -1.07 (0.18)
+  SI at 72 up                                    RIGHT +0.98 (0.13; 217 hitters, 26939) | LEFT +0.84 (0.17; 129 hitters, 6993) | gap +0.14 (0.21)
+  SL at 72 up                                    RIGHT -0.78 (0.13; 227 hitters, 27119) | LEFT +0.00 (0.17; 117 hitters, 6276) | gap -0.79 (0.21)
+  CU at 72 up                                    RIGHT +0.31 (0.20; 125 hitters, 4145) | LEFT +0.26 (0.35; 36 hitters, 721) | gap +0.05 (0.40)
+  CH at 72 up                                    RIGHT +1.69 (0.14; 193 hitters, 9354) | LEFT +3.81 (0.31; 31 hitters, 686) | gap -2.11 (0.34)
+
+7. Sinkers from pitchers who throw sliders or sweepers to their own hand on 25 % of pitches or more, against under 15 %
+  sinkers, own-hand pitchers with sliders 25 % up RIGHT +1.07 (0.12; 316 hitters, 36299) | LEFT -0.30 (0.16; 170 hitters, 9896) | gap +1.37 (0.20)
+  sinkers, own-hand pitchers with sliders under 15 % RIGHT +1.42 (0.15; 205 hitters, 6781) | LEFT +0.58 (0.22; 115 hitters, 3357) | gap +0.84 (0.26)
+
+8. Count and times through, sinkers and slow kinds, raw
+  sinkers, 0 strikes                             RIGHT +0.87 (0.14; 224 hitters, 18561) | LEFT +0.31 (0.19; 137 hitters, 5486) | gap +0.56 (0.24)
+  sinkers, 1 strikes                             RIGHT +1.59 (0.17; 196 hitters, 17884) | LEFT +0.03 (0.20; 140 hitters, 5747) | gap +1.56 (0.26)
+  sinkers, 2 strikes                             RIGHT +0.87 (0.19; 169 hitters, 10979) | LEFT -0.66 (0.20; 115 hitters, 3795) | gap +1.53 (0.27)
+  sinkers, time 1 through the order              RIGHT +0.77 (0.13; 281 hitters, 34046) | LEFT -0.05 (0.16; 191 hitters, 12291) | gap +0.82 (0.21)
+  sinkers, time 2 through the order              RIGHT +1.41 (0.23; 120 hitters, 8212) | LEFT +0.18 (0.25; 84 hitters, 2037) | gap +1.24 (0.34)
+  sinkers, time 3 through the order              RIGHT +1.59 (0.32; 41 hitters, 2147) | LEFT +0.45 (0.36; 47 hitters, 956) | gap +1.15 (0.48)
+  slow kinds, 0 strikes                          RIGHT -0.95 (0.14; 247 hitters, 18534) | LEFT -0.28 (0.19; 111 hitters, 3698) | gap -0.67 (0.24)
+  slow kinds, 1 strikes                          RIGHT +0.00 (0.11; 304 hitters, 30442) | LEFT +0.54 (0.18; 144 hitters, 6351) | gap -0.54 (0.21)
+  slow kinds, 2 strikes                          RIGHT +0.07 (0.11; 330 hitters, 41870) | LEFT +0.50 (0.15; 168 hitters, 9141) | gap -0.44 (0.18)
+  slow kinds, time 1 through the order           RIGHT -0.33 (0.10; 359 hitters, 58364) | LEFT +0.23 (0.13; 198 hitters, 13825) | gap -0.56 (0.17)
+  slow kinds, time 2 through the order           RIGHT +0.02 (0.13; 284 hitters, 22528) | LEFT +0.54 (0.22; 107 hitters, 3611) | gap -0.51 (0.25)
+  slow kinds, time 3 through the order           RIGHT +0.36 (0.16; 174 hitters, 9921) | LEFT +0.64 (0.26; 63 hitters, 1827) | gap -0.29 (0.31)
+
+9. By year, sinkers and four-seamers raw
+  SI 2024                                        RIGHT +1.03 (0.15; 206 hitters, 16962) | LEFT +0.16 (0.22; 113 hitters, 4229) | gap +0.87 (0.26)
+  FF 2024                                        RIGHT +0.21 (0.12; 267 hitters, 26001) | LEFT +0.81 (0.18; 121 hitters, 4718) | gap -0.60 (0.21)
+  SI 2025                                        RIGHT +1.19 (0.17; 171 hitters, 15840) | LEFT -0.38 (0.21; 109 hitters, 4736) | gap +1.57 (0.27)
+  FF 2025                                        RIGHT +0.48 (0.11; 257 hitters, 25798) | LEFT +0.89 (0.17; 116 hitters, 4890) | gap -0.41 (0.20)
+  SI 2026                                        RIGHT +1.09 (0.18; 180 hitters, 16321) | LEFT -0.09 (0.19; 142 hitters, 6819) | gap +1.18 (0.26)
+  FF 2026                                        RIGHT +0.58 (0.11; 247 hitters, 21245) | LEFT +0.81 (0.15; 133 hitters, 5804) | gap -0.22 (0.19)
+
+10. Jammed? Exit speed on fair balls, sinkers toward the hitter (0.17 ft in or more), own less other
+  exit speed                                     RIGHT -5.60 (0.61; 43 hitters, 4607) | LEFT -7.78 (0.48; 97 hitters, 3940) | gap +2.18 (0.78)
+  exit speed, all sinkers                        RIGHT -4.08 (0.24; 249 hitters, 28234) | LEFT -5.36 (0.35; 162 hitters, 8383) | gap +1.28 (0.43)
