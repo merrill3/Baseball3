@@ -3,6 +3,12 @@
 The first version of this question (`throw-home.md`) left the outfielder's catch-to-release out of what it told the reader, so its answer's main point answered a wrong input. This is the question again with every number taken from the session's logged runs and tables (570, 570b). The answer in short and the architect's tests go at the end when it comes back.
 
 ```
+FIRST, ABOUT YOUR LAST REPLY (it answered my short correction note; the full corrected question follows below)
+- "1.05 s against 1.8 s" was my rough hand sum, and it gave third no turn. The fitted totals are in the tables below: at the median 1.38 s at third and 1.69 s at home on caught flies. The fitted turn replaces my engine's own turn and applies to both bases.
+- The safety margin is NOT shared between bases. The fit has six free "how sure he wants to be" terms: fly home and fly third, each at none out and at one out, and hit home and hit third at two out. A second fit uses only out-or-safe among runners who tried, and separate fits at none out and at one out were run too; all give the same offsets (below).
+- Your point that runners trying for third survive negative margins better than runners going home is right, and it is in my tables: it is the "no play" share at third in item 8 below. I can't tell whether it is selection (a runner who must be safe 89 times in 100 goes only when he sees something my clock can't) or throws that never become a play.
+- Your physical check: on the fitted clock the median play from 250 to 280 ft gives the runner +0.39 s, and MLB's runners go 74 of 100 with 8 outs per 100 tries; from 220 to 250 ft it gives him -0.07 s, and they go 28 of 100 with 16 outs per 100 tries. What makes me believe the clock: with it, what runners going home ask for matches the run-expectancy price to 0.02 s at none out AND at one out (item 3). With home at +0.2 s instead, they would be asking 0.2 s more than the price at both. Please tell me if that argument is circular.
+
 I'm building a baseball simulation that is checked against MLB Statcast data (2024 to 2026). This is a corrected version of a question I asked you before: my first version left out part of my own defense clock, so please disregard that version and its answer. Please search for published measurements, keep what a source measured apart from your own reasoning, and push back if my framing is wrong.
 
 THE PUZZLE IN ONE LINE
