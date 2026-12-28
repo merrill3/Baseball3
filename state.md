@@ -20373,7 +20373,7 @@ The right side is in `out/links-ours.txt`. *The first two balls at the line get 
 ## 546. Step 7b2g1: the bat at contact. By pitch kind and side our bats now point and climb as MLB's do (direction within 1.0 degree, the base up to 3.0 off), and hitters differ in direction as MLB's do; but the step doesn't pass whole: low balls land a little worse, and by the pitch's own speed and place our bats still miss, because mending that needs the rule on which balls stay fair (Dec 28, 2026; a cloud session on `claude/r24-07b2g1`; levers, off by default)
 **Verdict**
 1. **The cause is found, and mended by kind.** Our *when* error grows with the cube of the speed (the strikeouts' fit), so slow pitches were met in too narrow a stretch and 2 to 4 inches too far back. The bat's direction and climb both hang on that place. The mend sits after misses are decided, so misses don't move.
-2. 🚩 **It doesn't pass whole.** Fail: low balls in the wrong place, climb from line to line, climb at 35 to 40 degrees, the tie's slope for right-handers (just), and hard flies the other way (.3 worse, within a tenth of what was told). The base fails the middle two of these too, and by more.
+2. 🚩 **It doesn't pass whole.** Fail: low balls in the wrong place, climb from line to line, climb at 35 to 40 degrees, the tie's slope for right-handers (just), and hard flies the other way (.3 worse, within a tenth of what was told). The base fails the two climb rows too, and by more.
 3. 🚩 **The goal's "speed and place" is not met, and I stop there, as the brief says.** Try 2 mended it: the slowest pitches went from 4.7 degrees off to .7. But fouls went to 52.4 (gate 51.5) and strikeouts to 23.2 (gate 22.9). **What must change is which balls stay fair** (`hit.keep`, not mine): ours sends back as fouls many early, topped balls that MLB's bats pull foul past the line. Part 5.
 4. **I would take `arms/a.json` (try 1) as the base.** Both angles and the hitters' spread are far nearer MLB, and exit speed, misses, fouls, walks and runs (4.67 on both) hold still. *The price:* .5 of 100 right-handers' low balls and .04 homers a team-game.
 5. Both tries used, judged once.
@@ -20394,15 +20394,13 @@ The right side is in `out/links-ours.txt`. *The first two balls at the line get 
 | Balls above 10 by direction, six steps (twelve) | .6 | 2.7 (3.1) | 2.3 (2.8) | **2.3 (2.9)** | no worse | pass |
 | Hard flies past 30 the other way | 5.0 | 9.2 | 8.4 | **8.7** | no worse; told 8.8 | **fail by .3** |
 | Fouls; strikeouts; walks | 50.8; 22.4; 8.2 | 50.8; 22.5; 8.3 | 51.3; 22.7; 8.4 | **51.3; 22.7; 8.4** | 51.5; 22.9; 8.6 | pass |
-| Misses of 100 swings, FF SI FC SL CU CH | 21.8 13.7 23.0 32.8 31.9 31.8 | 21.7 14.0 22.9 32.9 34.5 32.5 | 21.5 14.0 22.7 33.0 34.5 32.2 | **21.5 13.9 22.8 33.1 34.7 32.4** | the error | see below |
+| Misses of 100 swings, FF SI FC SL CU CH | 21.8 13.7 23.0 32.8 31.9 31.8 | 21.6 14.0 22.9 32.9 34.5 32.5 | 21.5 14.0 22.7 33.0 34.5 32.3 | **21.5 13.9 22.8 33.1 34.6 32.4** | the error | pass (worst .15, curves and changes, errors .19 and .16) |
 | Exit speed; launch, wrong place | 2.1; .6 | 1.9; 3.7 | .9; 2.3 | **1.0; 2.4** | 1.8; 3.0 | pass |
 | `whole.py`; `hitspread.py` strikeouts, homers | 1; 5.57, 1.17 | 1.7; 5.47, 1.32 | 1.3; 5.47, 1.30 | **1.5; 5.41, 1.35** | 1.5; no worse | pass, on the edge; homers .05 wider (chance, I think) |
 | *Read:* carry's shape, 95 to 101; worst cell | | 6.6; 17 | 5.7; 14 | **4.6; 10** | told 4.9 | |
 | ... its spread by launch | 56 56 45 34 30 31 34 | 72 62 49 36 32 34 37 | 70 57 48 35 31 34 36 | **71 58 49 37 33 34 36** | told 69 59 48 35 32 35 37 | |
 | *Read:* homers; doubles; runs a team-game | 1.144; 1.58; 4.45 | 1.12; 1.57; 4.48 | 1.20; 1.54; 4.67 | **1.24; 1.53; 4.67** | told 1.25; 1.53; 4.67 | |
 | *Read:* hits of 100 low balls | 26.6 | 26.7 | 28.9 | **28.6** | told 28.8 | |
-
-*Misses:* curves are .22 worse with an error of .21, changes .19 with .17, the rest within theirs. That is over the letter of the gate by a hair on two of six, with no cause in the code (the mend comes after misses are decided), so I read it as chance.
 
 **The bat by kind, less MLB** (FF SI FC SL CU CH; judged seasons)
 | | MLB | Base | Arm a |
@@ -20498,7 +20496,7 @@ Left-handers' climb: worst miss at the five points 1.6 1.1 1.1 1.2 1.1 (base 2.4
 - *Right-handers' low balls, .5 worse:* one season moves a step by about 1, but the tries showed .4 too, so I take it as real.
 - *`hit.keep` as the only thing in the way:* I showed that the bat can't do it alone. I didn't test a change there.
 
-**Checks.** Levers off: `test.js` 370 passed, `gametest.js 1000 7` passed, **checksum `7aa3cff8`**, boot check passed, `seasontest.js` passed. `calibrate.js` not run: off, the game is unchanged. Levers on (a): `gametest.js 1000 7` passed (checksum `4110f28c`); TESTS_ON. Montreal is out of the bat's rows, low balls, `whole.py`, `hitspread.py`, exit speed and launch; **still in** misses, fouls, strikeouts, walks, hits, homers and runs, balls above 10, hard flies and carry. Where I read one both ways it moved by .1 or less (fouls, strikeouts, walks, hits), and homers and runs a team-game by .01 (`out/*-nomtl.txt`; its per-game figures there read 3% low, because it divides by all the games). One Montreal-out season was cut short by a time limit; I made it again and checked all 84 files before reading any. MLB's files stayed outside the repository: balls in play from `fetch.sh bip`, fouls and misses the same way, one day at a time, with `fetchday.sh`.
+**Checks.** Levers off: `test.js` 370 passed, `gametest.js 1000 7` passed, **checksum `7aa3cff8`**, boot check passed, `seasontest.js` passed. `calibrate.js` not run: off, the game is unchanged. Levers on (a): `gametest.js 1000 7` passed (checksum `4110f28c`); TESTS_ON. Montreal is out of every gated row. Fouls, strikeouts, walks and hits move by .1 or less without it; homers and runs a team-game are given with it, because the reader without it divides by all the games and reads 3% low (put right, they move by .01; `out/*-nomtl.txt`). One Montreal-out season was cut short by a time limit; I made it again and checked all 84 files before reading any. MLB's files stayed outside the repository: balls in play from `fetch.sh bip`, fouls and misses the same way, one day at a time, with `fetchday.sh`.
 
 **How to read it again:** `tools/lib/audit/r24-07b2g1/`: `judge46.py "SEEDS" ARM ..` (the bat's rows), `cells46.py` (by speed, height and side), `miss46.py`, `carry46.py`, `judge.sh` (the rest); on paper `prepall.py`, `paper.py`, `tell46.py`, `fit2.py`, `foul46.py`. Tables in `out/`, what was told in `plan.md`. In the game: `LEVERS="$(cat tools/lib/audit/r24-07b2g1/arms/a.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7`.
 

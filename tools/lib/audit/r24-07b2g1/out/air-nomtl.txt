@@ -1,0 +1,15 @@
+
+above 10 | MLB of 100, six steps: 14.6 18.0 18.3 17.9 17.0 14.2 | 2024 against 2025: 0.6, 0.8
+nonex wrong place, six steps 2.62 (0.17), twelve 3.09 (0.17) | 14.0 16.5 17.7 18.2 17.8 15.7 | pull side 51.7 (0.2), MLB 49.1
+r2x  wrong place, six steps 2.33 (0.11), twelve 2.83 (0.04) | 15.7 17.1 18.9 17.1 16.4 14.8 | pull side 48.2 (0.1), MLB 49.1
+ax   wrong place, six steps 2.26 (0.07), twelve 2.88 (0.06) | 15.8 17.4 19.1 17.0 16.3 14.3 | pull side 47.6 (0.0), MLB 49.1
+
+10 to 14 | MLB of 100, six steps: 7.5 13.7 15.9 19.0 21.1 22.9 | 2024 against 2025: 0.8, 2.3
+nonex wrong place, six steps 2.69 (0.31), twelve 3.63 (0.14) | 9.6 13.5 16.2 19.0 20.8 21.0 | pull side 60.7 (0.6), MLB 62.9
+r2x  wrong place, six steps 1.98 (0.38), twelve 3.10 (0.28) | 7.5 12.7 16.6 18.8 22.1 22.4 | pull side 63.3 (0.3), MLB 62.9
+ax   wrong place, six steps 2.01 (0.05), twelve 3.00 (0.31) | 7.6 12.8 16.8 19.0 21.9 22.0 | pull side 62.9 (0.2), MLB 62.9
+
+above 14 | MLB of 100, six steps: 15.5 18.6 18.6 17.8 16.5 13.1 | 2024 against 2025: 0.7, 0.9
+nonex wrong place, six steps 3.21 (0.17), twelve 3.58 (0.13) | 14.6 16.9 17.9 18.1 17.5 15.0 | pull side 50.6 (0.2), MLB 47.4
+r2x  wrong place, six steps 2.60 (0.15), twelve 3.10 (0.04) | 16.7 17.6 19.2 16.8 15.7 13.8 | pull side 46.4 (0.1), MLB 47.4
+ax   wrong place, six steps 2.52 (0.08), twelve 3.07 (0.07) | 16.8 18.0 19.4 16.8 15.6 13.4 | pull side 45.8 (0.0), MLB 47.4
