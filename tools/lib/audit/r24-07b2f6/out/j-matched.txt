@@ -1,0 +1,11 @@
+g8 (tossed exactly with our starts) as it is: as played 198.2 | tossed exactly 195.8 | tossed as written 204.7
+  bat matched to MLB's (2024, 2025) on exact directions (610's way): as played 187.7 | tossed exactly 188.8 | tossed as written 197.2
+  bat matched on Savant's writing, both lists alike: as played 187.1 | tossed exactly 186.7 | tossed as written 193.0
+  control, a known bat: as played it lets 185.8 (its half as it is 197.5); the other half 198.9, laid on its written list, written alike 190.4, exact against written 191.6
+  bat matched to MLB's (2026,) on exact directions (610's way): as played 187.5 | tossed exactly 188.3 | tossed as written 196.7
+  bat matched on Savant's writing, both lists alike: as played 186.7 | tossed exactly 186.0 | tossed as written 192.7
+cA (tossed exactly with MLB's starts) as it is: as played 199.3 | tossed exactly 191.2 | tossed as written 205.8
+  bat matched to MLB's (2024, 2025) on exact directions (610's way): as played 186.2 | tossed exactly 180.9 | tossed as written 195.6
+  bat matched on Savant's writing, both lists alike: as played 185.7 | tossed exactly 178.9 | tossed as written 191.7
+  bat matched to MLB's (2026,) on exact directions (610's way): as played 187.6 | tossed exactly 182.1 | tossed as written 196.2
+  bat matched on Savant's writing, both lists alike: as played 186.7 | tossed exactly 179.8 | tossed as written 192.2

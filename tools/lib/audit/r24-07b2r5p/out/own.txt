@@ -1,0 +1,6 @@
+  hb10  air u2     [5241] asks -0.013 (0.012) | tries 22.6, reader 22.7 | outs 2.0 (0.4), reader 2.5 | both free: sooner +0.059 (0.061) asks +0.032 (0.059)
+  hb10  ground u2  [5276] asks -0.053 (0.014) | tries 37.2, reader 36.9 | outs 2.2 (0.3), reader 2.5 | both free: sooner +0.041 (0.014) asks -0.024 (0.012)
+  hb10  two out    [6212] asks -0.006 (0.009) | tries 42.3, reader 41.4 | outs 3.1 (0.3), reader 3.8 | both free: sooner +0.059 (0.014) asks +0.036 (0.015)
+  hb12  air u2     [5362] asks -0.197 (0.011) | tries 27.6, reader 27.6 | outs 5.1 (0.6), reader 5.9 | both free: sooner +0.091 (0.023) asks -0.138 (0.025)
+  hb12  ground u2  [5206] asks +0.053 (0.008) | tries 33.0, reader 32.7 | outs 0.9 (0.2), reader 1.4 | both free: sooner +0.072 (0.017) asks +0.114 (0.019)
+  hb12  two out    [6349] asks +0.028 (0.018) | tries 39.8, reader 39.1 | outs 2.7 (0.3), reader 3.4 | both free: sooner +0.071 (0.024) asks +0.076 (0.031)

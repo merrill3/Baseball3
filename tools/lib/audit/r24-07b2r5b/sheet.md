@@ -43,7 +43,7 @@ hits: { pick: 0.33, round: 0.33, care: 0.3, wait: 0.72, front: 0.44, see: 0.5, c
 | **`arms/b10.json`** | **`1cd9ea9a`** | **`1654035a`** |
 | **`arms/hb10.json`** | **`929c1c8b`** | **`b57b9d66`** |
 
-2. Seasons 104 to 107 with `b10.json`, file for file (`out/hashes-try.txt`; `manifest.json`, `ok` left out).
+2. Seasons 104 to 107 with `b10.json`, file for file (`out/hashes-try.txt`; `hb10.json`'s in `out/hashes-try-h8.txt`; `manifest.json`, `ok` left out).
 3. **What he asks, seconds** (unit tests): 
 
 | | none out | one out | two out |
@@ -57,23 +57,43 @@ hits: { pick: 0.33, round: 0.33, care: 0.3, wait: 0.72, front: 0.44, see: 0.5, c
 4. `node tools/test.js`, `node tools/e2e/boot-check.js`.
 
 ## Gates (scratch, seeds 104 to 107; what I tell for 585 to 590)
-| Gate | MLB | **`b10`** | Within | Told, six seasons |
-|---|---|---|---|---|
-| B1 first to third, left center right | 16.5 37.3 44.7 | **18.5 37.8 48.2** | 6 | pass |
-| B2 ... under two out, air, ground | 26.8 32.5 | **23.6 36.6** | 5 | pass, 🚩 **ground is the thinnest (4.1 of 5): 8 in 10** |
-| B3 second to home by outs (2026) | 47.5 60.7 93.2 | **49.1 58.7 93.5** | 6 | pass |
-| B4 first to third; second to home | 33.8 70.5 | **35.6 72.0** | 5 | pass |
-| B5 outs of those tries | 2.0 3.1 | **2.5 2.5** | 2 | pass |
-| B6 outs, first to home on a double | 7.1 | **8.2** | 3 | pass |
-| B7 extra bases, 10 to 20 degrees: gaps, center | 19 15 | **22 15** | 5 | pass |
-| B8 under 10 degrees | 3 2 | **4 4** | 3 | pass |
-| A1 to A5 | as written | pass | | pass |
+**Judged on `h8`'s base (608a): `hb10`.** `b10` on `a8` beside it.
+| Gate | MLB | **`hb10`** | `b10` | Within | Told, six seasons |
+|---|---|---|---|---|---|
+| B1 first to third, left center right | 16.5 37.3 44.7 | **18.2 39.1 47.7** | 18.5 37.8 48.2 | 6 | pass |
+| B2 ... under two out, air, ground | 26.8 32.5 | **22.6 37.2** | 23.6 36.6 | 5 | 🚩 ground 36 to 38: **passes 4 in 5** |
+| B3 second to home by outs (2026) | 47.5 60.7 93.2 | **50.2 57.8 93.8** | 49.1 58.7 93.5 | 6 | pass |
+| B4 first to third; second to home | 33.8 70.5 | **35.7 71.9** | 35.6 72.0 | 5 | pass |
+| B5 outs of those tries | 2.0 3.1 | **2.5 2.6** | 2.5 2.5 | 2 | pass |
+| B6 outs, first to home on a double | 7.1 | **8.0** | 8.2 | 3 | pass |
+| B7 extra bases, 10 to 20 degrees: gaps, center | 19 15 | **22 15** | 22 15 | 5 | pass |
+| B8 under 10 degrees | 3 2 | **4 4** | 4 4 | 3 | pass |
+| A1 to A5 | as written | pass | pass | | pass (A5 center has the least room, 49.5 against 45.9) |
 
 **What could cancel (watch these):** see 611, "the pairs".
 
 ## For the architect
-1. **Which base for the verdict:** `b10` against `a8`, as sized (my pick), or `hb10` against `h8`, as it will ship. The habit touches no hit, so the B gates can't tell them apart.
+1. **The verdict:** `hb10` against `h8` (608a). B2 on the ground may miss by luck: rule beforehand how that is read.
 2. B6 and doubles rest on a size read on singles (doubles can't size it).
 
 ## What the builder must not do
 Move a number. Put `dear` on a runner from first, or `clean` on an infielder. Keep `unsure`.
+
+# Added part, 7b2r5n (state.md 618): two more words, for a second small build. **Not to be built until the architect has ruled on 618's 🚩**
+**In plain words:** the runner on first going to third on a single asks **less** on a ball in the air with fewer than two out, and **more** on any other ball.
+
+| Word in `clock.hits` | Value | What it is | Sure of it? |
+|---|---|---|---|
+| `loose` | .16 s | less asked, first to third, in the air, under two out | the gap is measured; 🚩 that it's his ask and not his start is a guess, and the seasons speak against it |
+| `tight` | .09 s | more asked, first to third, on the ground, and on any ball with two out | measured (+.08 and +.10); why, a guess |
+
+**What changes, `ball.js` only** (`../r24-07b2r5n/build95.py`, on top of `build87.py`): in `hit`, one line before `askOf` and one term in it.
+```
+const third1 = !H ? 0 : inAir && g.outs < 2 ? -(H.loose || 0) : H.tight || 0;
+const askOf = (rn, nb) => (nb === 3 && rn.from === 1 ? third1 : 0) + clockAsk(...) + ...   (the rest as it is)
+```
+"In the air" is the code's own `inAir`. The batter's ask at third isn't touched. Either word absent: as it was.
+
+**Proofs:** `gametest.js 1000 SEED`: off `7aa3cff8` (7); `hb10.json` `929c1c8b` (7), so the words absent change nothing; **`../r24-07b2r5n/arms/hb12.json` `0de4a7ea` (7), `acd844fa` (8)**. Seasons 104 to 107 with `hb12.json`, file for file: `../r24-07b2r5n/out/hashes.txt`. Asks at third from first, seconds: in the air under two out **.283**, on the ground under two out **.533**, two out **.389** (without: .443 .443 .299).
+
+**Gates, eight seasons:** all pass, least room 3.3 errors (`../r24-07b2r5n/out/gates.txt`).

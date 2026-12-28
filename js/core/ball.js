@@ -417,6 +417,9 @@
   function arrive(rn, b, t0, s, v0) {
     const B = T().BALL;
     const d = (b - rn.from) * 90 - s;
+    const K = B.clock, H = K && K.hits;
+    // The batter's way to first stays as long as it was (boxTime was fitted on it), so his tau - speed / (2 accel) comes off.
+    if (H) return t0 + clockRun(d, rn.run.speed, v0, K.tau) - (rn.from ? 0 : K.tau - rn.run.speed / (2 * B.accel)) + Math.max(0, b - rn.from - 1) * H.round;
     return t0 + runTime(d, rn.run.speed, v0) + Math.max(0, b - rn.from - 1) * B.turn;
   }
 
@@ -529,7 +532,7 @@
     if (out) {
       // Where he is when the tag or force is made (never past the base).
       const cap = (out.base - rn.from) * 90 - 1.5;
-      const moved = lastT === t0 ? runDist(out.t - t0, rn.run.speed, v0) : rn.run.speed * Math.max(0, out.t - lastT);
+      const moved = lastT === t0 ? (T().BALL.clock && T().BALL.clock.hits ? clockDist(out.t - t0, rn.run.speed, v0, T().BALL.clock.tau) : runDist(out.t - t0, rn.run.speed, v0)) : rn.run.speed * Math.max(0, out.t - lastT);
       S.put(tr.path, out.t, pathPt(rn.from, Math.max(lastS, Math.min(cap, lastS + moved))));
       tr.end = 0;
     } else {
@@ -1104,10 +1107,14 @@
     // not by whether he came in. Only for the batter's try for second and for runners behind a single: on doubles (the batter to third or
     // home, the runner from first to home) MLB's plays don't show it, so those throws keep the clock above. who: the runner's base, 0 the batter.
     const PT = OUTF[fd.pos] ? B.pickTurn : null;
-    const readyFor = (b, who) => (!PT || (who === 0 && b !== 2) || (who === 1 && b === 4) ? ready : tp + fd.xfer + PT.least + (PT.most - PT.least) * turnShare(fd.at, pp, base(b), PT));
+    const CK = B.clock && B.clock.hits ? B.clock : null, H = CK && CK.hits, CO = OUTF[fd.pos] ? CK : null;
+    // How cleanly he picked it up: one draw a ball, which every runner and the batter see. He can't throw before he has it.
+    const clean = CO && H.clean ? g.rng.normal(0, H.clean) : 0;
+    const readyFor = (b, who) => (CO ? tp + Math.max(0, fd.xfer + H.pick + clean) + clockTurn(fd.at, pp, base(b), CO.turn) + (b === 4 && who === 2 ? CO.home : 0) :
+      !PT || (who === 0 && b !== 2) || (who === 1 && b === 4) ? ready : tp + fd.xfer + PT.least + (PT.most - PT.least) * turnShare(fd.at, pp, base(b), PT));
     // An outfielder's throw on a hit goes at a share of his top arm (Statcast's arm strength is his hardest throws).
     // The share fades to his full arm by throwFar: a long throw (a relay home on a double) is all-out anyway.
-    const eff = (d) => (OUTF[fd.pos] ? 1 - (1 - B.ofEffort) * Math.max(0, 1 - d / B.throwFar) : 1);
+    const eff = (d) => (OUTF[fd.pos] && !CO ? 1 - (1 - B.ofEffort) * Math.max(0, 1 - d / B.throwFar) : 1);
     const tBall = (b, seen, who) => { const d = dist(pp, base(b)); return Math.max(readyFor(b, who) + throwTime(d, (seen ? fd.armSeen : fd.arm) * eff(d)), cover(D, b, [fd.pos]).t); };
     const R = off.runners, bt = off.batter;
     const twoOut = g.outs === 2;
@@ -1125,12 +1132,15 @@
       if (rn.going) return { t: 0, s: rn.s0, v: rn.v0 };
       if (twoOut) return { t: rn.run.read, s: rn.s0, v: rn.v0 };
       if (inAir) {
-        if (airMargin + g.rng.normal(0, rn.run.judge * B.dropJudge) < -B.dropSure) return { t: rn.run.read * B.airRead, s: rn.s0, v: 0 };
-        return { t: landT + rn.run.read * B.dropRead, s: Math.max(rn.s0, B.halfway * 90), v: rn.run.speed * 0.4 };
+        if (airMargin + g.rng.normal(0, rn.run.judge * B.dropJudge) < -B.dropSure) return { t: rn.run.read * B.airRead + (H && rn.from === 2 ? H.wait : 0), s: rn.s0, v: 0 };
+        return { t: landT + rn.run.read * B.dropRead + (H && rn.from === 2 ? H.wait : 0), s: Math.max(rn.s0, B.halfway * 90), v: rn.run.speed * 0.4 };
       }
-      if (rn.from === 2 && !forced[1] && dir < B.frontSp) return { t: Math.max(rn.run.read, passT + rn.run.read), s: rn.s0, v: 0 };
+      if (rn.from === 2 && !forced[1] && dir < B.frontSp) return { t: Math.max(rn.run.read, passT + rn.run.read - (H ? H.front : 0)), s: rn.s0, v: 0 };
+      if (H && rn.from === 2) return { t: rn.run.read + H.see, s: rn.s0, v: rn.v0 };
       return { t: rn.run.read, s: rn.s0, v: rn.v0 };
     };
+    // What a runner asks on a hit. Under two out: more for third, and more for home from second.
+    const askOf = (rn, nb) => clockAsk(nb, g.outs, CK.sure) + (g.outs > 1 ? 0 : nb === 3 ? H.care : nb === 4 && rn.from === 2 ? H.dear : 0);
     const plans = [];
     let aheadEnd = 5;
     for (let i = 2; i >= 0; i--) {
@@ -1143,8 +1153,8 @@
       while (to < 4) {
         const nb = to + 1;
         if (nb >= aheadEnd && nb < 4) break;
-        const est = tBall(nb, true, rn.from) + B.tag - at(nb) + g.rng.normal(0, rn.run.judge);
-        if (est > dareFor(nb, g.outs)) to = nb; else break;
+        const est = tBall(nb, true, rn.from) + B.tag - at(nb) + g.rng.normal(0, H ? clockErr(rn.run, CK.sure) : rn.run.judge);
+        if (est > (H ? askOf(rn, nb) : dareFor(nb, g.outs))) to = nb; else break;
       }
       if (to < 4 && to >= aheadEnd) to = aheadEnd - 1;
       plans[i] = { rn: rn, to: to, at: at, st: st };
@@ -1159,6 +1169,10 @@
       const margin = tBall(nb, true, 0) + B.tag - bAt(nb);
       // R2.3j3b3 (6.3 item 1q): the stretch to third has its own margin, BALL.dareBat3 (j3t's scratch dareBat3 made a real key; moved
       // from RUN to BALL in R2.3j3s, so it isn't copied into players' run inputs).
+      if (H) { // the batter: careful at third, with any outs
+        if (margin + g.rng.normal(0, clockErr(bt.run, CK.sure)) > clockAsk(nb, g.outs, CK.sure) + (nb === 3 ? H.care : 0)) { bTo = nb; continue; }
+        break;
+      }
       const dB = nb === 3 && B.dareBat3 !== undefined ? B.dareBat3 : B.dare;
       if (margin > dB * 0.5 && margin + g.rng.normal(0, bt.run.judge) > dB) bTo = nb; else break;
     }
@@ -1196,12 +1210,13 @@
       S.event(readyFor(2, 0), 'error', { pos: fd.pos });
     }
     if (target) {
-      const tb = tBall(target.pl.to, false, target.i + 1), off = readyFor(target.pl.to, target.i + 1);
+      // What nobody could see before he went (BALL.clock.luck): the throw, the hop, the tag.
+      const off = readyFor(target.pl.to, target.i + 1), tb0 = tBall(target.pl.to, false, target.i + 1), tb = CO && H.clean && CO.luck ? Math.max(off + 0.5, tb0 + g.rng.normal(0, CO.luck)) : tb0;
       S.ballAt(off, pp, 5);
       S.event(off, 'throw', { pos: fd.pos, base: target.pl.to });
       S.throwTo(tb, base(target.pl.to));
       coverAt(S, cover(D, target.pl.to, [fd.pos]), target.pl.to, tb + B.tag);
-      if (!safeBy(g, target.m) && g.outs < 3) { outIdx = target.i; outT = tb + B.tag; }
+      if (!safeBy(g, target.m + (tb - tb0)) && g.outs < 3) { outIdx = target.i; outT = tb + B.tag; }
       // The batter takes an extra base on a throw home or to third, if it is open.
       if (target.pl.to >= 3 && bTo < 3) {
         const nb = bTo + 1;
@@ -1241,8 +1256,10 @@
 
   // ---- Entry points ----
 
+  const HITS_WORDS = ['pick', 'round', 'care', 'wait', 'front', 'see', 'clean', 'dear']; // BALL.clock.hits (step 7b2r5m): a missing one would play on as if nothing were wrong
   function inPlay(g, contact, steal) {
     const w = B3.pitch.who(g), D = defense(g, w.bats), B = T().BALL;
+    if (B.clock && B.clock.hits) for (const k of HITS_WORDS) if (!Number.isFinite(B.clock.hits[k])) throw new Error('BALL.clock.hits: ' + k + ' is missing (all eight words must be there)');
     if (contact.L === undefined) contact.L = w.bats === 'L'; // a contact made by hand (B3.pitch sets it)
     // Where each fielder happens to stand on this pitch (BALL.spot, feet each way): not every one stands on MLB's average spot.
     for (const pos in D) {

@@ -1,0 +1,7 @@
+ours, kinds: {'s13': 17169, 's2h': 13917, 'f2t': 10403, 'd1h': 7673, 'f3h': 5529}
+  MLB 24-25 all       b0 +0.144 bs 0.437 [6000] tried 25.3
+  MLB 2026  all       b0 +0.125 bs 0.399 [6000] tried 25.9
+  MLB 24-25 10 up     b0 +0.214 bs 0.491 [6000] tried 33.6
+  MLB 2026  10 up     b0 +0.136 bs 0.451 [6000] tried 33.3
+  MLB 24-25 under 10  b0 -0.101 bs 0.057 [6000] tried 12.4
+  MLB 2026  under 10  b0 -0.052 bs 0.032 [5070] tried 11.8

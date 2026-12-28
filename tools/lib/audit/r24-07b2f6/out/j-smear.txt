@@ -1,0 +1,27 @@
+
+both lists written Savant's way; legs v0 starts ours
+g8: our balls 204.7, MLB's balls 189.3
+     R +0.0 | g -6.4 | ev -2.8 | la -2.1 | aa -0.1 | b +0.5 | all laid on: 193.9, not in them -4.6
+     R +0.0 | ev -3.3 | la -2.5 | aa +2.1 | b +0.2 | g -7.3 | all laid on: 193.9, not in them -4.6
+     2026: MLB's balls 189.2, ours laid on them 191.2
+
+both lists written Savant's way; legs v0 starts MLB's
+g8: our balls 199.6, MLB's balls 181.5
+     R +0.2 | g -7.2 | ev -2.5 | la -2.3 | aa +0.8 | b +0.4 | all laid on: 188.9, not in them -7.4
+     R +0.2 | ev -2.0 | la -3.0 | aa +2.0 | b -0.2 | g -7.8 | all laid on: 188.9, not in them -7.4
+     2026: MLB's balls 181.9, ours laid on them 184.3
+
+both lists written Savant's way; legs P0 starts MLB's
+g8: our balls 225.0, MLB's balls 203.6
+     R +0.3 | g -9.3 | ev -2.8 | la -1.7 | aa +0.7 | b +0.5 | all laid on: 212.7, not in them -9.1
+     2026: MLB's balls 204.1, ours laid on them 210.4
+
+both lists written Savant's way; legs v0 starts ours
+cA: our balls 205.8, MLB's balls 189.3
+     R -0.0 | g -5.0 | ev -2.9 | la -4.8 | aa +0.4 | b +0.3 | all laid on: 193.7, not in them -4.4
+     2026: MLB's balls 189.2, ours laid on them 191.7
+
+both lists written Savant's way; legs v0 starts MLB's
+cA: our balls 200.7, MLB's balls 181.5
+     R +0.2 | g -5.9 | ev -2.7 | la -4.8 | aa +0.3 | b -0.0 | all laid on: 187.7, not in them -6.1
+     2026: MLB's balls 181.9, ours laid on them 187.4
