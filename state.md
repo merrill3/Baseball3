@@ -30013,3 +30013,86 @@ Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all chec
   5. Either way the sheet's added part is written, with outs by kind read beside B5 at the verdict, **gated only where the reader passed its controls.**
 - **Then, the same session: 7b2q, the infield's choice on a grounder with a force** (brief `07b2q-infield-choice.md`, report 623). 620's table by men on base sets its size: whenever a man is on second, double plays 15 to 18 of 100 chances against MLB's 27 to 32.
 - **Told and got (mine):** none told for 620. *I should have written what I expected of `tight` when I kept it.*
+
+## 622. Step 7b2r5q: the runner on first, on the ground and with two out (paper, the last on this). **The reader passes there after all. On the ground there's nothing to mend. With two out MLB's runner starts .16 s sooner and asks .19 s more, both. With that, two out lands on MLB: tries 42.3 (42.2), outs 1.1 of 100 (1.2). The sheet's added part is written: `jump` .16, `quick` .15, `tight` .18. 🚩 One row would probably fail the verdict as it's gated: outs in the air, 1.8 against 3.0** (Dec 28, 2026; the runner session, `claude/r24-07b2r4`; paper and a scratch copy of the merged build, nothing in `js/`; `tools/lib/audit/r24-07b2r5q/`)
+
+**For the architect, first**
+1. 🚩 **Outs in the air under two out, 1.7 of 100 tries over sixteen seasons (MLB 3.0, .5): gated at two errors it misses a six-season verdict 73 times of 100.** The reader passed there, so by 620a it is gated. **I need a ruling before 614:** I'd read it, name it for 7b2r6, and not gate it, because no size is left to take there (MLB's start is in, and his ask is inside its error). *That loosens a row, so it isn't mine to do; and I say it after seeing the seasons.*
+2. **Your doubt about a tail: no.** MLB's extra outs aren't made with time to spare. In the air they come where it looks worst.
+3. **B2 on the ground goes back to 35.8** (gate 37.5): over 32 seasons 35.80, 2.9 errors of room at six, 1 in 100 to miss.
+4. **A5 center read 51.1 here, .6 error of room.** Over the 24 seasons with these arms 49.8, over 24 of `hb10` 49.9, `h8` 48.5: 1.8 errors at six seasons, about 5 in 100 to miss. None of the three words touches it.
+
+**(1) MLB's outs by the reader's seconds to spare** (2024 to 2026; ours `hb13`; outs of 100 tries)
+
+| | under -.4 | -.4 to 0 | 0 to .4 | .4 to .8 | .8 up | over our rate at .4 up |
+|---|---|---|---|---|---|---|
+| in the air: MLB (40 outs) | 7.3 (2.0) | 3.9 | 3.1 | 2.7 | 1.0 | **-.4 outs (3.3)** |
+| ours | 2.4 (.7) | 1.9 | 1.4 | 2.6 | 1.1 | |
+| on the ground: MLB (30) | 1.9 | 8.0 (2.2) | 2.1 | 1.7 | .7 | +1.7 (3.0) |
+| ours | 6.1 | .9 | 1.6 | .7 | .9 | |
+| two out: MLB (21) | 5.4 | 1.8 | 1.7 | .9 | .5 | -9.6 (2.8) |
+| ours | 3.3 | 5.1 | 3.0 | 1.8 | 1.1 | |
+
+*The reader blurs: ours have 23, 17 and 39 outs read at .4 s or more though the game makes none there. So it is the difference that counts. A few of MLB's are odd (cutoff men, a rundown), five or six of 91.*
+
+**(2) The reader off the air: passes** (`hb10` on 16 seasons; `tight` .09 put in, 8 and 8)
+
+| | zero | the change read back | start (0 put in) |
+|---|---|---|---|
+| on the ground | -.04, -.03 | +.088, +.072 | -.02, +.02 |
+| two out | -.02, -.02 | +.070, +.095 | +.02, -.04 |
+
+*620's ".03 of a known .09" was four seasons' luck. Left over: with two out the reader expects 4.0 outs of 100 where ours have 3.0 to 3.5, so sizes are taken like for like.*
+
+**(3) MLB less ours, start and ask both free**
+
+| | sooner | asks more | alone, points worse | 2026 |
+|---|---|---|---|---|
+| on the ground | -.017 (.039) | +.010 (.043) | 0 | -.07 (.07), -.02 (.07) |
+| **two out** | **+.159 (.035)** | **+.190 (.032)** | ask 17, start 19 | +.147, +.148 |
+
+- **On the ground: nothing.** On MLB's own balls the game's rule gives 32.9 tries (MLB 32.6). **Ours go 35.8 because of the balls and the men in our seasons, not his choice.** `tight` there was the old reader's fault.
+
+**The arm, `hb15`,** told `98c298c1`, hashes unopened `48979010`. Seeds 591 to 598.
+
+| | MLB | `hb10` | `hb15` (error) | within | room, errors |
+|---|---|---|---|---|---|
+| B1 | 16.5 37.3 44.7 | 17.7 38.3 48.3 | 18.2 38.7 48.0 | 6 | 11.6 8.5 6.0 |
+| B2 in the air; on the ground | 26.8; 32.5 | 23.1; 35.7 | 27.2 (.5); 35.8 (.7) | 5 | 10.0; **2.5** |
+| B3 | 47.5 60.7 93.2 | 50.6 56.9 93.4 | 49.4 57.5 93.4 | 6 | 3.9 5.1 22.1 |
+| B4 to third; home | 33.8; 70.5 | 35.4; 71.7 | 35.6; 71.4 | 5 | 9.8; 10.9 |
+| B5 to third; home | 2.0; 3.1 | 2.6; 2.7 | 1.5; 2.6 | 2 | 10.0; 13.6 |
+| 🚩 outs, in the air under two out | 3.0 (.5) | 2.1 | **1.8 (.3)** | two errors | **out: 2.4 off** |
+| ... on the ground | 2.2 (.4) | 2.0 | 1.8 (.2) | two errors | in: .8 off |
+| **... two out; tries** | 1.2 (.2); 42.2 | 3.1; 44.9 | **1.1 (.2); 42.3** | two errors | in: .1 off |
+| B6; tries | 7.1; 42.9 | 7.7; 43.2 | 7.2; 46.4 | 3; none | 8.3 |
+| B7; B8 | 19 15; 3 2 | 22 15; 4 5 | 22 15; 3 5 | 5; 3 | 13.0 14.6; 24.1 3.2 |
+| A1; A2 | 79.3 83.5; 79.6 88.3 77.4 | 78.3 83.3; 80.7 88.6 75.6 | 78.0 83.2; 81.4 88.7 74.1 | 5; 6 | 5.2 11.2; 6.4 11.2 3.8 |
+| A3; A4 | 2.3; 39.2 | 2.5; 39.4 | 2.5; 39.3 | 2; 5 | 9.5; 7.7 |
+| A5 | 13.7 45.9 53.4 | 13.5 49.6 52.1 | 12.5 **51.1** 51.5 | 6 | 7.3 **.6** 4.2 |
+
+**By men on base** (of 100 chances; MLB, `h8`, `hb10`, `hb15`): double plays, first alone 32.6, 32.1, 31.7, 31.8; first and second 32.3, 21.9, 19.0, 18.8; first and third 26.6, 33.2, 33.3, 32.6; all three 27.2, 18.3, 14.3, 14.8. A runner only, first and second 24.9, 39.5, 44.7, 44.5. As 620.
+
+**Told and got**
+
+| Told | Got |
+|---|---|
+| a tail of 8 to 15, 5 to 12, 2 to 6 outs | **Wrong: none** |
+| ground passes, two out doesn't | **both pass** |
+| ground: start .03 to .10 later, or nothing | nothing |
+| two out: .08 to .18 sooner, asks +.12 to +.25 | .159, .190 |
+| outs in the air within two errors, 1 in 2 | **no** |
+| ground 1.9 to 2.4; two out .9 to 1.6 | **1.8**; 1.1 |
+| B2 27 to 28; 35 to 36.5 | 27.2; 35.8 |
+| B6 6.8 to 8; first to home 45 to 48 | 7.2; 46.4 |
+| every gate passes; with two errors of room (7 in 10) | yes; **no: A5 center** |
+| runs less `hb10` -.02 to +.06 | +.019 (.017) |
+
+**Decisions** (Claude's default)
+- `quick` capped at .15, so he never leaves before contact; .01 taken off `tight` for it.
+- `jump` and `quick` count on doubles too: first to home goes 46.4 (MLB 42.9), not gated.
+- The three words are optional in the code, so older arms still play.
+- The verdict's plan (`r24-07b2r5b/v614/plan.md`) is rewritten for `hb15` with new told numbers: all pass about 1 in 4 with the row in the air gated, 6 in 7 without.
+
+**Checks:** `gametest.js 1000`, every rule check passed: `hb10` `929c1c8b`; `hb15` `e53d1a7f`, seed 8 `6e11bc86`. `node tools/test.js` and the boot check weren't run: nothing in `js/` changed. Seeds 585 to 590 untouched.
+**How to read it again:** `tail.py`, `ctl.py`, `two.py`, `build97.py`, `gates.py`, `outs.py`, `gb.py`, `pool.py`; `out/`. **Branch:** `claude/r24-07b2r4`. **Next here:** 7b2q (623).
