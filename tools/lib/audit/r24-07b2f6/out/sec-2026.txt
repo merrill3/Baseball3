@@ -1,0 +1,31 @@
+(2026,) plays joined, 85 up, third short second: 15102 of 26966 of Savant's
+1. feet aside at which he stops half, by the seconds till the ball is level with him (our ball's clock): MLB (error) | ours by direction, nearest
+   3B hole          .        |        .        |  8.8 (0.4) 11.0 10.7 | 10.6 (0.4) 12.8 12.6 | 13.2 (0.3) 15.8 15.8 | 18.6 (0.6) 21.8 22.1
+   3B line          .        |        .        |        .        |        .        | 12.7 (0.3) 15.5 15.4 | 16.1 (0.9) 21.5 21.7
+   SS hole          .        |        .        |        .        |        .        | 13.8 (0.4) 15.7 15.1 | 18.5 (0.3) 21.3 20.4
+   SS middle        .        |        .        |        .        |        .        | 12.7 (0.3) 15.0 14.8 | 18.4 (0.5) 20.3 19.8
+   2B middle        .        |        .        |        .        | 10.3 (0.5) 11.7 11.7 | 12.6 (0.2) 14.6 14.4 | 18.0 (0.3) 19.7 19.3
+   2B first         .        |        .        |        .        |        .        | 13.6 (0.4) 15.8 15.2 | 19.2 (0.6) 21.2 20.2
+   seconds       0.70 to 0.90    |    0.90 to 1.00    |    1.00 to 1.10    |    1.10 to 1.20    |    1.20 to 1.35    |    1.35 to 1.60   
+2. feet ours reaches farther than MLB's, one shift (error by fielders); by direction, nearest
+   3B hole   85-98 n 992: speed only +3.5, ours given MLB's depths +3.7, at equal seconds +2.5 (0.4) | speed only +3.3, ours given MLB's depths +3.5, at equal seconds +2.4 (0.4)
+   3B hole   98-130 n 628: speed only +2.3, ours given MLB's depths +2.4, at equal seconds +1.6 (0.3) | speed only +2.1, ours given MLB's depths +2.3, at equal seconds +1.5 (0.3)
+   3B line   85-98 n 623: speed only +2.6, ours given MLB's depths +3.0, at equal seconds +3.0 (0.2) | speed only +2.6, ours given MLB's depths +3.1, at equal seconds +3.0 (0.2)
+   3B line   98-130 n 284: speed only +1.8, ours given MLB's depths +1.8, at equal seconds +1.9 (0.2) | speed only +1.9, ours given MLB's depths +2.0, at equal seconds +2.0 (0.2)
+   SS hole   85-98 n 958: speed only +3.1, ours given MLB's depths +2.8, at equal seconds +2.6 (0.4) | speed only +1.1, ours given MLB's depths +1.0, at equal seconds +1.8 (0.4)
+   SS hole   98-130 n 810: speed only +1.9, ours given MLB's depths +1.9, at equal seconds +2.1 (0.3) | speed only +0.6, ours given MLB's depths +0.6, at equal seconds +1.6 (0.3)
+   SS middle 85-98 n 1191: speed only +3.3, ours given MLB's depths +3.5, at equal seconds +2.6 (0.3) | speed only +2.3, ours given MLB's depths +2.4, at equal seconds +2.1 (0.3)
+   SS middle 98-130 n 1124: speed only +1.0, ours given MLB's depths +1.1, at equal seconds +1.6 (0.2) | speed only +0.5, ours given MLB's depths +0.5, at equal seconds +1.4 (0.2)
+   2B middle 85-98 n 1190: speed only +3.4, ours given MLB's depths +3.5, at equal seconds +2.7 (0.3) | speed only +2.4, ours given MLB's depths +2.7, at equal seconds +2.5 (0.3)
+   2B middle 98-130 n 1094: speed only +1.5, ours given MLB's depths +1.7, at equal seconds +1.4 (0.3) | speed only +0.9, ours given MLB's depths +1.1, at equal seconds +1.2 (0.3)
+   2B first  85-98 n 1132: speed only +1.7, ours given MLB's depths +1.6, at equal seconds +1.6 (0.5) | speed only -0.4, ours given MLB's depths -0.3, at equal seconds +0.8 (0.5)
+   2B first  98-130 n 934: speed only +2.0, ours given MLB's depths +2.1, at equal seconds +1.6 (0.3) | speed only +0.2, ours given MLB's depths +0.5, at equal seconds +1.1 (0.3)
+3. the shift at equal seconds by launch (balls through by direction; nearest); seconds ours loses on the ground (over air alone), middle
+   3B hole   +0.6 (1.3) +0.6 [0.57 s, n 361] | +3.7 (0.5) +3.5 [0.45 s, n 245] | +1.9 (0.5) +1.8 [0.34 s, n 245] | . | . | . | .
+   3B line   +0.2 (0.9) +0.0 [0.58 s, n 261] | . | . | . | . | . | .
+   SS hole   -4.2 (3.0) -4.3 [0.70 s, n 363] | +4.5 (0.9) +3.0 [0.60 s, n 301] | +0.5 (1.0) +0.1 [0.48 s, n 282] | +1.8 (0.5) +1.4 [0.39 s, n 250] | . | . | .
+   SS middle +3.2 (0.6) +2.8 [0.71 s, n 510] | +3.6 (0.7) +3.2 [0.59 s, n 376] | +1.1 (0.5) +0.7 [0.48 s, n 350] | +0.8 (0.7) +0.5 [0.38 s, n 335] | +2.2 (0.4) +2.1 [0.28 s, n 254] | +3.7 (0.5) +3.5 [0.16 s, n 237] | +0.5 (0.6) +0.5 [0.03 s, n 200]
+   2B middle +4.4 (0.9) +3.1 [0.71 s, n 430] | +3.5 (0.4) +3.5 [0.58 s, n 380] | +1.1 (0.5) +0.8 [0.48 s, n 345] | +0.6 (0.5) +0.4 [0.39 s, n 358] | +2.3 (0.3) +2.1 [0.27 s, n 265] | +2.6 (0.4) +2.5 [0.16 s, n 243] | +1.8 (0.3) +1.7 [0.03 s, n 234]
+   2B first  +1.7 (1.2) -0.0 [0.70 s, n 416] | +0.9 (0.7) -0.2 [0.60 s, n 364] | +0.6 (1.2) -0.1 [0.49 s, n 323] | +0.8 (0.5) +0.3 [0.39 s, n 284] | +2.2 (0.4) +1.7 [0.29 s, n 222] | +3.3 (0.4) +2.8 [0.17 s, n 226] | +1.0 (0.5) +0.4 [0.03 s, n 207]
+   all six   +1.9 (0.4) +1.4 [0.68 s, n 2341] | +3.6 (0.2) +3.0 [0.57 s, n 1804] | +1.5 (0.2) +1.2 [0.46 s, n 1661] | +1.5 (0.3) +1.3 [0.37 s, n 1552] | +2.3 (0.2) +2.1 [0.26 s, n 1188] | +3.0 (0.2) +2.8 [0.15 s, n 1158] | +0.8 (0.2) +0.6 [0.03 s, n 1041]
+   launch     -35 to -15 | -15 to -8 | -8 to -3 | -3 to 1 | 1 to 4 | 4 to 7 | 7 to 10

@@ -1,0 +1,33 @@
+(2026,) read: MLB
+3. feet from home, 10 25 50 75 90, both on the cells and spread over them | ours exactly
+   3B v R MLB  103  114  122  129  133 | ours  108  114  120  128  133 |  110  115  120  126  130
+   3B v L MLB   86   99  120  132  140 | ours  106  113  122  130  135 |  108  115  122  128  132
+   SS v R MLB  137  140  145  150  157 | ours  135  140  146  153  160 |  137  141  147  152  157
+   SS v L MLB  144  147  151  155  157 | ours  137  145  151  157  164 |  140  145  151  156  161
+   2B v R MLB  145  147  151  155  158 | ours  136  145  151  157  163 |  140  145  150  156  161
+   2B v L MLB  137  141  145  150  155 | ours  134  140  146  152  160 |  136  141  146  151  156
+   the shift at equal seconds inside bands of depth, 85 up (error), by direction; nearest
+   3B hole   95 to 112: +2.5 (0.4) +2.4 n 254 | 112 to 126: +1.4 (0.4) +1.3 n 665 | 126 to 140: +3.3 (0.4) +3.1 n 544 | . | .
+   3B line   . | 112 to 126: +2.9 (0.5) +3.0 n 364 | 126 to 140: +2.5 (0.5) +2.5 n 329 | . | .
+   SS hole   . | . | 126 to 140: +1.7 (0.8) +1.3 n 302 | 140 to 154: +2.1 (0.4) +1.4 n 1106 | 154 to 175: +3.4 (0.6) +2.8 n 329
+   SS middle . | . | 126 to 140: +1.3 (0.7) +0.9 n 324 | 140 to 154: +2.3 (0.3) +1.9 n 1475 | 154 to 175: +1.9 (0.5) +1.6 n 467
+   2B middle . | . | 126 to 140: +2.9 (0.3) +2.6 n 296 | 140 to 154: +1.5 (0.2) +1.3 n 1520 | 154 to 175: +2.6 (0.4) +2.4 n 423
+   2B first  . | . | 126 to 140: +2.0 (0.6) +1.4 n 306 | 140 to 154: +1.4 (0.2) +0.7 n 1339 | 154 to 175: +1.3 (0.5) +0.9 n 397
+4. what MLB's plays ask of ours, 85 up: first step later by (s); a foot to the side dearer by (of 100); the ball sooner by this share of what it loses on the ground; glove and dive shorter by (ft); worth = misfit taken away
+   3B hole   by direction   +0.18 s (0.02) worth 132 | +31 (4.98) worth 117 | -0.37 (0.07) worth 74 | -2.1 ft (0.23) worth 131 | +0.29 s (0.06) & -22 (14.44) worth 135 | +0.33 s (0.05) & +0.43 (0.17) worth 146 | +0.11 s (0.09) & -0.9 ft (0.94) worth 134
+   3B hole   to the nearest +0.18 s worth 118 | +30 worth 107 | -0.37 worth 69 | -2.0 ft worth 115 | +0.24 s & -14 worth 119 | +0.30 s & +0.36 worth 127 | +0.12 s & -0.6 ft worth 118
+   3B line   by direction   +0.25 s (0.02) worth 105 | +47 (4.62) worth 104 | -0.60 (0.07) worth 76 | -2.5 ft (0.23) worth 99 | +0.17 s (0.08) & +17 (17.51) worth 106 | +0.27 s (0.05) & +0.08 (0.16) worth 105 | +0.24 s (0.09) & -0.1 ft (0.81) worth 105
+   3B line   to the nearest +0.25 s worth 107 | +49 worth 106 | -0.64 worth 79 | -2.5 ft worth 100 | +0.14 s & +23 worth 108 | +0.26 s & +0.05 worth 107 | +0.25 s & -0.0 ft worth 107
+   SS hole   by direction   +0.13 s (0.02) worth 94 | +21 (2.99) worth 87 | -0.26 (0.05) worth 50 | -2.2 ft (0.25) worth 93 | +0.20 s (0.06) & -15 (11.81) worth 96 | +0.21 s (0.03) & +0.26 (0.10) worth 104 | +0.09 s (0.07) & -0.7 ft (1.10) worth 95
+   SS hole   to the nearest +0.09 s worth 53 | +15 worth 47 | -0.17 worth 23 | -1.7 ft worth 54 | +0.16 s & -12 worth 56 | +0.17 s & +0.25 worth 65 | +0.03 s & -1.2 ft worth 54
+   SS middle by direction   +0.11 s (0.01) worth 132 | +17 (1.55) worth 139 | -0.21 (0.02) worth 105 | -2.0 ft (0.18) worth 121 | -0.03 s (0.06) & +21 (8.16) worth 139 | +0.13 s (0.04) & +0.05 (0.09) worth 133 | +0.19 s (0.07) & +1.6 ft (1.17) worth 135
+   SS middle to the nearest +0.09 s worth 92 | +14 worth 96 | -0.17 worth 69 | -1.7 ft worth 87 | -0.01 s & +15 worth 96 | +0.13 s & +0.09 worth 94 | +0.13 s & +0.8 ft worth 93
+   2B middle by direction   +0.11 s (0.01) worth 129 | +17 (2.23) worth 134 | -0.21 (0.03) worth 101 | -2.0 ft (0.25) worth 125 | -0.01 s (0.06) & +18 (9.24) worth 134 | +0.13 s (0.03) & +0.07 (0.07) worth 130 | +0.10 s (0.05) & -0.0 ft (0.73) worth 129
+   2B middle to the nearest +0.09 s worth 103 | +15 worth 108 | -0.18 worth 79 | -1.8 ft worth 102 | -0.02 s & +18 worth 109 | +0.12 s & +0.07 worth 105 | +0.07 s & -0.4 ft worth 104
+   2B first  by direction   +0.08 s (0.02) worth 45 | +11 (2.86) worth 36 | -0.11 (0.04) worth 15 | -1.6 ft (0.30) worth 53 | +0.15 s (0.03) & -12 (3.31) worth 50 | +0.19 s (0.03) & +0.29 (0.04) worth 69 | -0.08 s (0.06) & -3.1 ft (0.84) worth 56
+   2B first  to the nearest +0.04 s worth 15 | +6 worth 10 | -0.04 worth 2 | -1.0 ft worth 20 | +0.10 s & -9 worth 19 | +0.15 s & +0.26 worth 37 | -0.14 s & -3.2 ft worth 28
+2c. n 8936: outs at first against the batter's 90 ft and our ball's seconds: one second of our ball is worth
+   all                -0.28 (0.20) of the batter's own seconds, n 8936
+   launch -30 to -8   0.06 (0.11) of the batter's own seconds, n 4168
+   -8 to 10           -0.35 (0.16) of the batter's own seconds, n 4768
+   met under 2 s      -1.01 (0.33) of the batter's own seconds, n 5887

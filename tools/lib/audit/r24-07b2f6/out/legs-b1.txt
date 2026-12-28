@@ -1,0 +1,14 @@
+   the shift at equal seconds inside bands of depth, 85 up (error), by direction; nearest
+4. what MLB's plays ask of ours, 85 up: first step later by (s); a foot to the side dearer by (of 100); the ball sooner by this share of what it loses on the ground; glove and dive shorter by (ft); worth = misfit taken away
+   3B hole   by direction   +0.08 s (0.02) worth 82 | +9 (3.14) worth 36 | -0.04 (0.04) worth 3 | -1.3 ft (0.19) worth 126 | +0.30 s (0.04) & -42 (8.37) worth 168 | +0.41 s (0.05) & +0.89 (0.10) worth 287 | -0.43 s (0.14) & -4.2 ft (0.56) worth 207
+   3B hole   to the nearest +0.07 s worth 58 | +7 worth 20 | -0.01 worth 0 | -1.1 ft worth 99 | +0.28 s & -40 worth 143 | +0.38 s & +0.85 worth 273 | -0.38 s & -4.0 ft worth 202
+   3B line   by direction   +0.12 s (0.01) worth 106 | +15 (1.40) worth 68 | -0.15 (0.02) worth 27 | -1.8 ft (0.06) worth 145 | +0.22 s (0.03) & -16 (6.43) worth 119 | +0.35 s (0.02) & +0.58 (0.06) worth 181 | -0.27 s (0.04) & -4.6 ft (0.24) worth 175
+   3B line   to the nearest +0.13 s worth 111 | +16 worth 72 | -0.16 worth 30 | -1.8 ft worth 150 | +0.22 s & -16 worth 123 | +0.35 s & +0.57 worth 182 | -0.20 s & -4.2 ft worth 179
+   SS hole   by direction   +0.08 s (0.01) worth 89 | +12 (1.24) worth 73 | -0.13 (0.02) worth 33 | -1.7 ft (0.14) worth 106 | +0.16 s (0.03) & -13 (4.46) worth 97 | +0.18 s (0.01) & +0.27 (0.03) worth 123 | -0.13 s (0.08) & -3.8 ft (1.34) worth 120
+   SS hole   to the nearest +0.05 s worth 35 | +7 worth 27 | -0.06 worth 7 | -1.1 ft worth 47 | +0.11 s & -10 worth 41 | +0.14 s & +0.24 worth 65 | -0.13 s & -3.3 ft worth 66
+   SS middle by direction   +0.04 s (0.01) worth 42 | +5 (1.79) worth 41 | -0.05 (0.03) worth 17 | -0.9 ft (0.26) worth 50 | +0.03 s (0.03) & +2 (3.47) worth 43 | +0.11 s (0.03) & +0.17 (0.05) worth 66 | -0.10 s (0.02) & -2.8 ft (0.27) worth 60
+   SS middle to the nearest +0.03 s worth 17 | +4 worth 20 | -0.02 worth 4 | -0.6 ft worth 23 | +0.00 s & +4 worth 20 | +0.10 s & +0.16 worth 41 | -0.11 s & -2.7 ft worth 36
+   2B middle by direction   +0.07 s (0.01) worth 108 | +10 (2.07) worth 116 | -0.12 (0.03) worth 82 | -1.3 ft (0.25) worth 108 | -0.02 s (0.02) & +12 (4.23) worth 117 | +0.08 s (0.01) & +0.04 (0.03) worth 110 | +0.04 s (0.06) & -0.6 ft (0.99) worth 109
+   2B middle to the nearest +0.05 s worth 72 | +8 worth 78 | -0.09 worth 51 | -1.0 ft worth 74 | -0.02 s & +10 worth 78 | +0.08 s & +0.06 worth 75 | -0.00 s & -1.1 ft worth 74
+   2B first  by direction   +0.06 s (0.01) worth 51 | +9 (1.92) worth 40 | -0.09 (0.03) worth 16 | -1.2 ft (0.22) worth 59 | +0.13 s (0.03) & -11 (3.60) worth 58 | +0.16 s (0.02) & +0.26 (0.04) worth 80 | -0.06 s (0.03) & -2.4 ft (0.63) worth 62
+   2B first  to the nearest +0.02 s worth 8 | +3 worth 4 | +0.00 worth 0 | -0.5 ft worth 13 | +0.07 s & -8 worth 14 | +0.11 s & +0.24 worth 40 | -0.14 s & -2.7 ft worth 26

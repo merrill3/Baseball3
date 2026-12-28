@@ -60,3 +60,17 @@
 6. **The missing 98 mph hits** lean to the holes, not to the line (5 in 10).
 7. **The shortstop's middle start** against right-handers is within 1 degree of MLB's; what differs is his spread (6 in 10).
 **Rules set now.** Nothing fitted to make ours match. Our side is named by cuts learned from MLB's plays only. Our balls through are charged both ways (by direction, to the nearest) and both are printed. Tables are 2024-25 and 2026 side by side.
+
+# 7b2f6e (report 582), legs, the ball's time or depth: what I told, and when
+**Before any measuring of this step** (Dec 28, 2026). Read: the brief, 579a, 571, the ball's code (`hop`, the roll), `BALL.after`, `side3.py`, `softclock.py`. *Known before, so not guesses:* 574's 4.0 ft toward the hole at equal seconds was on the cells; no MLB file here holds a time.
+🚩 **What "equal seconds" can and can't say.** MLB's plays have no clock, so both sides get OUR ball's seconds. Equal seconds then takes out the mix of speeds, launches and depths. It can't take out an error in our ball's time: that sits inside what is left. So part 2 needs its own witness. Three are planned:
+ (a) **a floor from the ball alone:** the same ball with no loss on the ground, only the air. No real ball can come sooner, so our time less the floor, times how fast his reach grows, is the MOST the ball can explain;
+ (b) **balls that hardly touch the ground** (launch over about 4) against balls that bounce early: legs show on both, a slow ground only on the second;
+ (c) **the batter's legs as a clock:** on slow balls, out or safe at first by his sprint and our ball's time: how many seconds of his one second of ours is worth. Our own plays through the same sum are the control (they must give 1).
+**Told:**
+1. At equal seconds, third stops half 3 to 4 ft farther out at 85 to 98 mph and 1.5 to 2.5 at 98 up (7 in 10), toward both sides within 1 ft of each other. Short and second 1 to 5, by the charging. So the gap hardly shrinks (against the architect's 1 to 2.5).
+2. The ball: ours is at most .05 to .12 s behind the floor at 120 ft (85 to 98 mph), so at most 1 to 1.5 ft of the 4 (7 in 10). Balls over 4 degrees show as much surplus as bouncing ones (6 in 10). The batter's clock gives .9 to 1.1 with an error too wide to settle it (7 in 10).
+3. Depth: the mix makes under .7 ft; the middles agree within 3 ft; MLB's spread is wider at third, narrower at short and second (579).
+4. Legs: MLB's plays ask for a first step .10 to .18 s later than ours at third; the speed isn't held apart from it (7 in 10).
+5. The bench: a later step alone lets 8 to 15 more of 1,000 through; the narrower start at third takes back 2 to 5; the floor's ball alone adds 4 to 8. Together with a start narrowed still 5 to 12 too many. "Close to him" isn't mended by any (8 in 10).
+**Rules set now.** Bench tosses are reads: each candidate at the size this paper measures, once, alone and together; no size moved after balls through are seen; none is an arm and none is judged against the gates. Fielders drawn again for errors. 2026 apart. Balls through charged both ways. Lateral balls (his run mostly to the side) are read apart from "In" where it matters.
