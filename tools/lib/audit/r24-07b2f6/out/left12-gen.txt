@@ -1,0 +1,20 @@
+bases: empty, first only, other: MLB's balls  56.7  18.6  24.7; seasons  56.6  19.5  23.9
+the bat's climb (aa) 10 25 50 75 90: toss  -5.2   1.0   7.8  12.4  17.6 | seasons  -4.3   0.3   5.2  10.1  14.4
+  R 3B nobody on: toss 122.3 ft (7.4), -36.8 deg (3.5) | seasons 122.3 ft (7.4), -36.6 deg (3.5)
+  R SS nobody on: toss 148.4 ft (7.4), -18.6 deg (2.9) | seasons 148.4 ft (7.4), -18.5 deg (2.9)
+  R 2B nobody on: toss 153.1 ft (7.4), 6.4 deg (2.8) | seasons 153.1 ft (7.4), 6.6 deg (2.8)
+  R 1B nobody on: toss 113.8 ft (7.4), 29.5 deg (3.8) | seasons 113.9 ft (7.4), 29.7 deg (3.8)
+  L 3B nobody on: toss 124.2 ft (7.4), -24.0 deg (3.5) | seasons 124.2 ft (7.4), -24.1 deg (3.4)
+  L SS nobody on: toss 153.1 ft (7.3), -4.6 deg (2.8) | seasons 153.1 ft (7.4), -4.8 deg (2.8)
+  L 2B nobody on: toss 148.2 ft (7.4), 19.7 deg (2.9) | seasons 148.2 ft (7.4), 19.5 deg (2.9)
+  L 1B nobody on: toss 124.9 ft (7.4), 38.0 deg (3.4) | seasons 124.8 ft (7.5), 37.8 deg (3.4)
+  all                                seasons less toss, same balls: +10.8 of 1,000 (balls 157582)
+  nobody on                          seasons less toss, same balls: +10.2 of 1,000 (balls 88421)
+  first only                         seasons less toss, same balls: +10.3 of 1,000 (balls 28989)
+  other                              seasons less toss, same balls: +14.3 of 1,000 (balls 36382)
+  the bat climbs -20 to 5            seasons less toss, same balls: +7.9 of 1,000 (balls 74639)
+  the bat climbs 5 to 8              seasons less toss, same balls: +11.8 of 1,000 (balls 23317)
+  the bat climbs 8 to 11             seasons less toss, same balls: +15.0 of 1,000 (balls 21441)
+  the bat climbs 11 to 14            seasons less toss, same balls: +19.9 of 1,000 (balls 14756)
+  the bat climbs 14 to 40            seasons less toss, same balls: +11.0 of 1,000 (balls 16423)
+  seconds when an infielder has it, less our clock: toss 0.007, seasons 0.014

@@ -1,0 +1,2 @@
+(2024, 2025)
+g4-3    mean 7.4; by jitter 9 5 8 8 6 10 5 8 9 6; passes 4 of 10

@@ -1,0 +1,13 @@
+balls 52668, foul when tossed again 0.06 of 100
+all                    n  52636 | season  206.2 tossed again  204.8 of 1,000 (+- 1.8)
+0 to 70 mph            n   7829 | season    1.7 tossed again    2.4 of 1,000 (+- 0.7)
+70 to 80 mph           n   7146 | season   38.6 tossed again   37.9 of 1,000 (+- 2.5)
+80 to 90 mph           n  10216 | season  115.7 tossed again  114.2 of 1,000 (+- 3.5)
+90 to 100 mph          n  14392 | season  257.8 tossed again  247.1 of 1,000 (+- 4.0)
+100 to 105 mph         n   7354 | season  385.6 tossed again  394.3 of 1,000 (+- 6.2)
+105 to 200 mph         n   5699 | season  498.2 tossed again  503.4 of 1,000 (+- 7.3)
+the bat climbs -90 to 5 n  25242 | season  200.5 tossed again  195.0 of 1,000 (+- 2.4)
+the bat climbs 5 to 8  n   8659 | season  216.2 tossed again  217.2 of 1,000 (+- 4.5)
+the bat climbs 8 to 11 n   7406 | season  215.1 tossed again  219.1 of 1,000 (+- 5.0)
+the bat climbs 11 to 14 n   5397 | season  215.1 tossed again  215.9 of 1,000 (+- 6.0)
+the bat climbs 14 to 90 n   5932 | season  197.1 tossed again  200.9 of 1,000 (+- 5.7)
