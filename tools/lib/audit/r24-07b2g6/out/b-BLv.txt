@@ -1,0 +1,2 @@
+## BLv (shared): start 555 fit 310 odd 318 2025 326 | fouls of 100 touched 51.9 (MLB 51.1), glanced 31.5 | {'cu': 1.7206, 'su': 2.9588, 'ct': 2.8758, 'st': 1.3491, 'lu': 0.1917, 'lt': -0.1213}
+   by depth 74 58 45 40 60 83  MLB 76 59 45 40 55 72

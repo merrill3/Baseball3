@@ -1,0 +1,2 @@
+## SLv (shared): start 783 fit 368 odd 370 2025 376 | fouls of 100 touched 50.2 (MLB 51.1), glanced 29.0 | {'cu': 1.7824, 'su': 3.2862, 'ct': 3.7758, 'st': 1.4499, 'lu': 0.1847, 'lt': -0.247}
+   by depth 73 56 42 38 60 84  MLB 76 59 45 40 55 72

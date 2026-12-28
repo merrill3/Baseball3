@@ -1,0 +1,2 @@
+## G7 (shared): start 847 fit 388 odd 386 2025 389 | fouls of 100 touched 51.0 (MLB 51.1), glanced 32.2 | {'cu': 1.5562, 'su': 3.8474, 'ct': 1.9412, 'st': 2.7221, 'sd': 11.0242, 'at': 9.1714, 'kg': 1.3445}
+   by depth 77 55 41 40 63 88  MLB 76 59 45 40 55 72

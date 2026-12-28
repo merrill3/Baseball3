@@ -1,0 +1,2 @@
+## N6 (shared): start 3735 fit 1019 odd 1019 2025 1006 | fouls of 100 touched 52.5 (MLB 51.1), glanced 44.3 | {'cu': 1.2479, 'su': 4.9268, 'ct': 1.3193, 'st': 3.6405, 'sd': 7.3991, 'at': 27.3258}
+   by depth 62 54 47 45 62 85  MLB 76 59 45 40 55 72
