@@ -28400,6 +28400,7 @@ Cutters +5.5 squared up; four-seamers -3.8; fouls off the inner edge; balls met 
 - **Next: paper 7b2g2b (brief `07b2g2b-per.md`, report 604), the bat session.**
 - **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
 
+
 ## 598. Step 7b2f6i: the infield's two rulers get their controls; the 11 of 1,000 (paper). **The 11 is found: half was a ruler's edge, and it sits in every reading of our seasons' balls through against MLB's.** MLB's launch angles are whole degrees, so "under 10" stops at 9.5; ours ran to 10. **With the edge right our seasons let 198 of 1,000 through, not 205 (MLB 194), and outs are 71.6, not 71.0 (71.9).** **The plays run again is remade and reads 0 on our own plays** (charged by Savant's shares; within .3 at all three), lost balls or not. 🚩 **But a known difference reads small, by as much as 1.8 of 100, more than the mark I set allows, so I have read MLB on neither ruler and tossed no point.** Your ruling is asked in part 2 (Dec 28, 2026; a cloud session on `claude/r24-07b2f6`; paper, nothing in `js/`)
 
 Measured unless marked *guess* or *sum*. P0, *through* as in 588; *today's* is today's legs. Two sets of years: 2024-25; 2026. The marks were written and pushed before measuring (`plan.md`).
@@ -28459,6 +28460,19 @@ P0 through: our seasons' balls 228; on MLB's directions 216; the bench of MLB's 
 - 🚩 **What the edge changes in old readings** (g4's seasons as played): through 205 is 198.5; on MLB's directions 196 is 190; outs 71.0 are 71.6; infield hits 68.4 are 69.0. Any read of ours "under 10 degrees" against MLB's has it, and any other cut on launch may. *I didn't go through the other sessions' tools.*
 - P0 on our seasons, edge right: 222 through, outs 68.6. **Still worse than today's there** (202 on the same bench).
 
+
+**Added after the architect's note on 596 (`middle.py`): how much of the bat's share is the middle, and how much the scatter? Neither.** Our seasons' balls moved by hand and speed, read by the bench's own model (220.3 as they are):
+
+| | All speeds | 85 up | Under 85 |
+|---|---|---|---|
+| to MLB's middle | 222.0 | 221.2 | 221.1 |
+| and to MLB's spread | 223.6 | 223.2 | 220.7 |
+| and to MLB's whole shape | **206.7** | **207.3** | 219.6 |
+
+- **All of it is the shape inside the spread, on balls 85 up:** too many a little left and right of second base, too few by both lines. Mending the middle alone would let 1 to 2 more through.
+- *These are the directions of all low balls together. 596's scatter is what the rule leaves over ball by ball; the two can both be true, and a refit of the rule may mend the shape. Not measured here.* Nothing is mended for it on the infield's side.
+- *Part 2's seasons are g4's as recorded, not g8's (the working bat). The point, if it is tossed, goes on `g8.json`, not on g4 with m9 laid over it as `plan.md` and part 8 say.*
+
 ### 4. The point: not tossed
 Part 3 runs only if both rulers' controls passed.
 
@@ -28498,3 +28512,9 @@ Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all chec
 - **Told and got (the session's):** zero within .5: right by shares; the loss moving it by .4 to .8: wrong (.1); the edge: nobody thought of it.
 - **Next, the same session, part 3 as the brief has it, with this ruling:** toss Q0 (named and pushed before this ruling: P0, the later step at .57, the backhand .031 s and 2.8 times, door, `edge`, hot ball) once on both rulers, gates 1.1 and 4 cells, both sets of years; and on the working bat's seasons (`g8.json`), through, outs, infield hits, with the launch edge right and beside it as it was. **A point that meets the gates and makes our seasons worse isn't a sheet. No second point.**
 - **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
+
+### 598b. The architect, on 598's added part (it crossed with 598a): accepted (Dec 28, 2026)
+- **The bat's share of the balls through is the shape of direction inside its spread, on balls 85 mph up (measured):** our seasons' low balls read 220 of 1,000 through on the bench's model; moved to MLB's middle 222; to MLB's spread too 224; laid on MLB's whole shape **207.** Too many a little left and right of second base, too few by both lines.
+- **So the middle and the spread were the wrong things to look at, and mending either alone lets more through:** the whole-distribution rule, once more. **7b2g4 (the direction rule's refit) is judged on the shape by direction, 5 degrees at a time, on hard low balls, and on balls through on the bench's model, not on a middle and a spread.**
+- Part 2 of 598 was measured on g4's seasons; part 3 goes on `g8.json`.
