@@ -1,0 +1,30 @@
+# 7b2r6, the opening (state.md 632): the runner's clock sized again, and the outs in the air. Paper and scratch (Dec 28, 2026)
+**Brief:** `docs/overhaul/r24/07b2r6-opening.md`. Everything here is written and pushed before the part it names is read. Told = what I expect.
+
+## Part 0, the rebuild: what the hand-off lacked (so far)
+- **Its engine is mine:** off `7aa3cff8`; `hbf` `d6d13505`, seed 8 `b2d7bfc8`; `hbf` seasons 619 to 622: 12 of 12 files (`.gb`, `.run`, `.hit`) match 628's hashes.
+- 🚩 **`copy61.sh` no longer runs on today's `js/`** (its hook looks for a line 7b2r5m changed). In its place: `copy75.sh` alone. The switches `copy61.sh` adds (7b2f3's `scratch.py`) aren't read by `g4`, and the one it is needed for (spots as two numbers) is in `js/` since 560.
+- `build97.py` and `build100.py` are not to be run: both are in `js/` now. Only `build98.py` (the recorder's hook).
+- `mlb.py` runs without 2021 to 2023 and gives the same rows for the gates. `fetch.sh`'s player pages (`br`) aren't needed by any reader here.
+- Check on MLB's hits: 78,045 to toss, which is 89,907,840 bytes at 12 draws, the hand-off's own number: **12 draws is confirmed.**
+
+## Controls, on our own seasons, before any row of MLB's is read with these readers
+Scratch levers: `build632.py` (absent: no draw moves). Arms on `hbf`, spent seeds 591 to 598:
+- **`cF`** (the clock moved in six places at once): home .53 to .70, the turn .45 to .30, unseen .34 to .50, seen .33 to .45, `plate` .23 to .35, `third` .15 to .30.
+- **`cS`**: on a hit in the air under two out, first to third: his error .2 to .5. **`cL`**: the same place: unseen .34 to .70.
+**Pass, the clock's reader (part 1):** on `hbf` each number within two of its own errors of what is in the game; `cF` less `hbf` within two errors of what was put in, and within a third of it where the error allows.
+**Pass, the reader in the air (part 2):** zero (`hbf`): error .23 and unseen .34 within two errors; `cS` and `cL` read apart from `hbf` and from each other, on tries and outs together.
+**Told:** `cF`: turn, home and `third` come back; seen and unseen come back but trade with `plate` (7 in 10 that all six pass at two errors). `cS` passes (7 in 10). `cL`'s size is read only to a third or worse, because no throw is made at .4 s or more (1 in 2 that it passes at MLB's number of outs).
+
+## Part 1, the clock sized again, how
+- One fit of everything the clock's numbers touch: tag-ups home and to third (one mark for both, MLB's catches as read, and at the glove: 602's 7 5 4 4 3 3 ft by launch off Savant's distance), and two-out singles, first to third and second to home (our own outfield's pick-up on MLB's ball: the glove doesn't move those).
+- Free together: `home`, the turn, `pick`, seen and unseen, the asks at home (`plate`) and at third (`third`). Held: the runner's curve (.74: 90-ft splits, no catch in it), `round`, his error.
+- 2024, 2025, 2026 each alone, 2024-25 (which sizes), all three. "Moves" = at the glove less as read, in errors of the number.
+- Then the words on hits that rest on them (`care`, `wait`, `front`, `see`, `dear`, `clean`, `jump`, `quick`, `tight`): read as MLB less ours on the old clock and on the re-sized one.
+- 608's proof 3, both ways, with the re-sized numbers beside the old.
+**Told:** `home` .53 to .60 (.6 of an error), `plate` moves less than .05, the turn, seen and unseen under half an error, `pick` and the words on hits not at all (under .02 s). **No number by more than two of its errors** (8 in 10). Proof 3 at the glove with the new numbers: all flies within 1 of 82.2, the row behind by 3 within 2 of 78.8 and 82.4.
+
+## Part 2, outs in the air under two out, how
+MLB's plays first to third under two out, in the air and on the ground apart, through the built rule on the re-sized clock: his error and the throw's unseen luck, one at a time and together, with the start and ask as built and free, on tries and outs together; then tries and outs of 100 by seconds to spare (under -.4, -.4 to 0, 0 to .4, .4 to .8, .8 up), MLB, ours, and the rule told on MLB's own balls. Each year.
+**Told:** his error in the air is larger than ours, .35 to .60 for .23 (6 in 10), and does most of it; the unseen luck isn't told apart from ours (6 in 10); on the ground both inside their errors of ours. With the error sized, the rule tells 2.6 to 3.4 outs of 100 tries on MLB's balls, tries within 1. The band under -.4 s goes from 2.4 to 5 or 6, not the whole 7.3.
+**If the control fails:** no size is taken and part 4 has no candidate from here.
