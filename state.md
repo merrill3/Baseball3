@@ -21721,7 +21721,7 @@ It retires what 547 listed. It refits the eight reaches (.88 to 1.36 of today's)
 - **MLB's fielder starts at his average place** in our seasons, by field and the batter's side: his real start isn't published.
 - **Runs:** down .03 in both sets, with no path from this rule.
 
-@@CHECKS@@
+**Checks** (on the final code). Lever off: `test.js` all 372 passed (371 and the new one), `gametest.js 1000 7` passed, **checksum `7aa3cff8`**, boot check passed, `seasontest.js` passed. `calibrate.js` not run: off, the game is unchanged. Levers on (c1): `gametest.js 1000 7` passed (checksum `23244675`); **6 of 372 tests fail: the base's five (run beside it) and one more.** 🚩 The new one is "runners going on the pitch ... doubled off on a catch": .090 of infielders' catches, its bar .100. **The rule isn't the cause:** on the same balls it reads the same with the rule on and off (.0897 and .0897; on the base's balls .1003 and .1003). The test takes its balls from simulated games, so any lever deals it others, and the base cleared the bar by .0003. *Not loosened: runners doubled off belong to the double-play step.* **Not run:** `hr.py`, as in 548 and 550 (homers are in the table). MLB's files stayed outside the repository.
 
 **How to read it again:** `tools/lib/audit/r24-07b2r3/`: `copy50.sh /root/w/copy51` (in `r24-07b2r2`), `judge.sh` (plays the seasons), `read51.sh` (every reader); `steps51.py` (the steps), `step4.py` (the plays behind them), `told51.py`. Tables in `out/`, what was told in `plan.md`. In the game: `LEVERS="$(cat tools/lib/audit/r24-07b2r3/arms/c1.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7`.
 
