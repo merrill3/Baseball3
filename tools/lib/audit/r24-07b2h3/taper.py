@@ -1,0 +1,4 @@
+# 7b2h3 (563): the bounce's taper, read only (no source for dirt).   python3 -W ignore taper.py
+from lib63 import *
+A=[('g3',{}),('g3, taper above 45 by .02',dict(taper=[45,.02])),('g3, taper above 30 by .02',dict(taper=[30,.02])),('square and circle',dict(rim=1,loss=.1125,by=[95,9],circle=[13,.1])),('... and taper above 45',dict(rim=1,loss=.1125,by=[95,9],circle=[13,.1],taper=[45,.02])),('... collision\'s own spin',dict(rim=1,loss=.1125,by=[95,9],circle=[13,.1],spin=[-160.5,-146.6,122.8,6.2])),('... rim as built',dict(loss=.1125,by=[95,9],circle=[13,.1])),('... circle of 10 ft',dict(rim=1,loss=.1125,by=[95,9],circle=[10,.1])),('... of 16 ft',dict(rim=1,loss=.1125,by=[95,9],circle=[16,.1])),('... of 20 ft',dict(rim=1,loss=.1125,by=[95,9],circle=[20,.1])),('... roll 5.5',dict(rim=1,loss=.1125,by=[95,9],circle=[13,.1],roll=5.5))]
+print(HEAD); [print(show(n,r)) for (n,_),r in zip(A,secs([a[1] for a in A],'h'))]
