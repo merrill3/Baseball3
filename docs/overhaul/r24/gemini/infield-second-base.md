@@ -47,3 +47,17 @@ QUESTIONS
 
 Please answer each question separately, with numbers and sources where they exist.
 ```
+
+## The answer (pasted by the owner, Dec 28, 2026), in short
+- **Its audit of our own table** (the useful part): our shortstop reaches 4 ft too far toward second on quick balls (17 against 13 ft at 1.05 to 1.20 s) and our second baseman 3 ft too far there on slow ones; -6 degrees is the exact middle of the hole between them (-5.6), so a few feet of reach there is the whole -10. **Our first baseman reaches 5, 9 and 11 ft too far toward second** (18, 27, 32 against 13, 18, 21), and that one fault would give three of our rows: too few through at +24, first base's 132 outs against 106, second base's 177 against 192.
+- **Its good reasoning:** glove side and the throw can't be why both middle infielders go better away from second (a shortstop going toward second is on his glove side with his weight toward first, and still reaches less). The mound, the bag and the pitcher sit in the middle for left-handed hitters too, where we match, so they can't be an 8 to 10 of 100 fault for right-handers only (1 to 3, it guesses).
+- **Sourced:** Savant's positioning page can be read by runners on (nobody, first only, other) and by shaded or not; under the shift rule 7 of 100 right-handers and 44 of 100 left-handers see a shaded infield; infield OAA uses the fielder's real start on each play, which isn't public play by play; first basemen break for the bag and leave the hole to the second baseman (coaching; Carleton on neighbors); Savant's OAA by direction.
+- **Its claims to test:** with a runner on first MLB's second baseman moves 2 to 3 degrees toward first; fielders shade by the batter (a ball's direction says where they stood, by about .04 degrees a degree).
+- **Its mends** (its own guesses): spots that go with the batter and with runners on; .25 to .35 s more on a backhand play moving away from first; a tenth of a second's lag on balls over the mound.
+
+## Tested (the architect, Dec 28; `r24arch/spots556.py`, `out/spots556.txt`: Savant's page, 2024 and 2025, by runners on)
+1. 🚩 **The second baseman doesn't move toward first with a runner on first:** +6.5 degrees with nobody on, +6.5 with first only, +6.3 with others. He comes in (153, 149, 146 ft). The shortstop moves a degree toward second (-18.4 to -17.4) and comes in 3 to 5 ft. *Its reading of our runners-on rows was wrong.*
+2. **The first baseman holds:** +29.6 degrees and 114 ft with nobody on, +40.5 and 88 ft with first only (left-handers +37.9 and 125, +40.9 and 89). **Our field already has all of this** (`BALL.spots`, from the same page, by nobody on, first only, other), **and already leans the fielders with the hitter's own pull** (`BALL.own`). So its first mend is in the game.
+3. **Shaded infields are a second hump, not a wider bell:** against right-handers 7 of 100 pitches have the second baseman at +2.8 (the rest +6.8) and the shortstop at -20.3. Ours draws one bell of the same spread. *Small; logged.*
+4. **Its audit of our table holds on our own numbers** (543's `cover-r2.txt`): the three over-reaches are there. *543 fitted reach by the seconds a fielder has; the quick steps of the middle two and the first baseman's far side came out too wide.*
+5. **Not tested:** the lag over the mound, the backhand's price (guesses).
