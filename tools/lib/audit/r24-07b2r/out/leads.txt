@@ -1,0 +1,15 @@
+off first  2024 Hold pitches 138388 | first move   8.9   9.6  10.4  11.0  11.5  mean 10.26 | release  11.9  12.6  13.5  14.4  15.1  mean 13.56
+off first  2024 All  pitches 141545 | first move   8.9   9.7  10.4  11.0  11.5  mean 10.29 | release  12.1  12.8  13.7  14.7  15.5  mean 13.76
+off first  2025 Hold pitches 139481 | first move   9.1   9.9  10.5  11.1  11.6  mean 10.41 | release  12.0  12.8  13.6  14.4  15.1  mean 13.59
+off first  2025 All  pitches 142622 | first move   9.1   9.9  10.5  11.1  11.6  mean 10.45 | release  12.1  12.9  13.8  14.7  15.5  mean 13.80
+off first  2026 Hold pitches 141906 | first move   9.0   9.7  10.6  11.0  11.6  mean 10.37 | release  11.7  12.6  13.5  14.4  15.1  mean 13.47
+off first  2026 All  pitches 144990 | first move   9.0   9.8  10.6  11.1  11.6  mean 10.41 | release  11.8  12.7  13.7  14.6  15.4  mean 13.67
+   at release by sprint speed (under 26, 26 to 27, 27 to 28, 28 to 29, 29 up): 12.8 13.1 13.7 14.1 14.2
+off second 2024 Hold pitches 105843 | first move  11.8  12.5  13.3  14.0  14.7  mean 13.27 | release  15.6  16.3  17.3  18.2  19.0  mean 17.26
+off second 2024 All  pitches 106426 | first move  11.8  12.6  13.3  14.0  14.7  mean 13.29 | release  15.6  16.3  17.3  18.3  19.1  mean 17.33
+off second 2025 Hold pitches 107325 | first move  11.9  12.7  13.3  14.0  14.6  mean 13.28 | release  15.4  16.3  17.2  18.1  18.9  mean 17.16
+off second 2025 All  pitches 107875 | first move  11.9  12.7  13.3  14.0  14.6  mean 13.29 | release  15.6  16.4  17.2  18.1  18.9  mean 17.22
+off second 2026 Hold pitches 107388 | first move  11.7  12.5  13.2  13.9  14.5  mean 13.17 | release  15.2  16.1  16.9  17.8  18.6  mean 16.93
+off second 2026 All  pitches 107881 | first move  11.7  12.5  13.2  13.9  14.5  mean 13.18 | release  15.2  16.2  17.0  17.9  18.6  mean 16.99
+   at release by sprint speed (under 26, 26 to 27, 27 to 28, 28 to 29, 29 up): 16.9 16.9 17.3 17.3 17.0
+ours at contact (.4 s after release): off first 18, off second 26 ft, +1 ft a SD of Baserunning, moving 5 ft/s; at release, as it walks, 16 and 24
