@@ -68,3 +68,7 @@ MLB's plays first to third under two out, in the air and on the ground apart, th
 - **Found by looking, not told:** in the air the miss is all in left field (outs 8.5 of 100 tries, ours 2.3; center 2.4 and 2.4; right 1.3 and 1.4). One of twelve splits, so it needs a second leg: each year alone, and left field on balls it wasn't found on (the ground, two out, second to home). **Told:** all three years over ours in the air (7 in 10); on the ground left field is over ours too, but by less (5 in 10).
 
 **Part 3's control PASSES** (`out/ctl3.txt`): speed +.035 (.014) for +.03, one out +.127 (.019) for +.15; zeros hold but for *caught 260 to 300 ft* and *one out, home*: those two aren't read on MLB.
+
+## A chain in place of the joint fit? (the architect's question; our own seasons only, told first)
+**Links, each on its own cause, the links before it held at what they read:** 1, second to third: the turn and `third` (nothing else acts there). 2, third to home: `home`, seen, unseen, `plate`, with link 1's turn. 3, two-out hits had with little turn (under .2 on average): `pick` alone. The reader is the one mended for the scattered starts; no new mend. Same rule, two errors, on `hbf` twice and `cF`; each link's error is its own only.
+**Told:** link 1 passes (6 in 10), link 2 passes (5 in 10), link 3 passes (6 in 10); all three at once 1 in 4. This reads no MLB row.
