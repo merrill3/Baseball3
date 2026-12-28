@@ -1,4 +1,4 @@
-# 571, part 3c: Savant's own chance of the extra base, a play, read back out of its running table (runner_runs: +.25 less E when safe, 0 less E when held, -.75 less E when out; E = .25 x the chance). It comes from tracking (where ball, fielder, runner were), not from whether he went.   python3 -W ignore sav71.py
+# CORRECTED: reads /root/w/br, which lacks thousands of tries; use full71.py. # 571, part 3c: Savant's own chance of the extra base, a play, read back out of its running table (runner_runs: +.25 less E when safe, 0 less E when held, -.75 less E when out; E = .25 x the chance). It comes from tracking (where ball, fielder, runner were), not from whether he went.   python3 -W ignore sav71.py
 from lib71 import *; import json,glob
 R=pd.DataFrame([x for f in glob.glob('/root/w/br/*.json') for x in json.load(open(f))['data']]).drop_duplicates('play_id')
 def back(d,c,s): v=d[c]*s; return np.clip(4*(np.select([d.result=='Safe',d.result=='Out'],[.25,-.75],0)-v),0,1)

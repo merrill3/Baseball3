@@ -24957,7 +24957,7 @@ Tool: `hard70.py`; printed in `out/hard.txt`. Nothing in `js/`.
 - **Its four requests** (asking free by base and outs; hits apart from flies; the parts behind the sums; outs by seconds to spare, home and third) **are all in the corrected question already.** A short opening was added to `gemini/throw-home-2.md` that answers its three points with our numbers.
 - **Nothing changes in the plan:** the corrected question goes out; 7b2r5 waits for its answer, tested.
 
-### 570g. The outside answer's six tests. **Its main claim fails: a delay the runner sees and our clock doesn't was already in the fit, and a longer-tailed one leaves the gap between home and third where it was.** Two things do move: home to about +.3 with a rare long delay beside it, and third to 0 once runners behind a man on third are left out (Dec 28, 2026; paper only)
+### 570g. The outside answer's six tests, and a seventh with Savant's own estimate. **Its main claim fails: a delay the runner sees and our clock doesn't was already in the fit, and a longer-tailed one leaves the gap between home and third where it was.** Two things do move: home to about +.3 with a rare long delay beside it, and third to 0 once runners behind a man on third are left out (Dec 28, 2026; paper only)
 *24-25 fitted, 2026 apart; seconds over 561's clock; "points" are log-likelihood. "Gap" is home less third.*
 
 **First, a word that hid it.** 561's "luck" isn't noise at the end. The true seconds are our clock's plus a bell of its own, **the runner chooses by the true ones** (with his own error), and the race is run on them. That is the answer's seen delay in its even form, .50 s wide on flies. *I should have said so in the question's tables.*
@@ -25034,11 +25034,50 @@ The race alone says the same within .03. *Home with none out has 7 outs; made-up
 | The hits' gap, each base alone, 24-25 | .30 | .28 | .25 | .21 |
 | 2026 | .33 | .31 | .28 | .24 |
 
+**7. Savant's own estimate on the same plays** (7b2f2b's reading, `/root/w9/pp.pkl`). **It leaves home's time where it was.**
+
+- **What it is:** *not free of boldness.* It foretells how often the base is taken, so it was fitted on runners: at home on a fly, of plays it gives 40 of 100, 67 went, and 91 of 100 of those were safe. It holds the average runner's boldness, not this runner's, and it doesn't seem to know the outs (below).
+- **What it can't see:** anything after the outfielder has the ball: a slow release, a bobble, a soft or wide throw, the catch and tag.
+- 🚩 **Second to third on a fly isn't in Savant's table at all.** Third is judged on singles only.
+
+**(a) Seconds our clock needs at the base, with nothing added,** if he asks the run table's price:
+
+| | Plays, 24-25; 2026 | Made it, of 100 | Savant | Our clock | Needs, by Savant | By what they did |
+|---|---|---|---|---|---|---|
+| Home, a fly, none out | 761; 373 | 84; 85 | 84; 82 | 72; 71 | +.37; +.37 | +.40; +.48 |
+| Home, a fly, one out | 1,823; 915 | 88; 90 | 81; 85 | 76; 78 | +.14; +.25 | +.45; +.49 |
+| Home, a single, two out | 2,654; 1,332 | 89; 90 | 82; 83 | 78; 79 | +.13; +.11 | +.45; +.45 |
+| **Third, a single, two out** | 2,930; 1,439 | 39; 41 | 40; 41 | 36; 38 | **+.11; +.09** | +.08; +.11 |
+
+At face value Savant asks for less at home (.1 to .4) and about .1 at third. **But where it asks for least it is wrong about the runners:** with one or two out they make it 5 to 8 of 100 more often than it says. It reads one curve for all outs, and that is worth about the difference.
+
+**By seconds to spare on our clock, home on a fly, one out, all years:**
+
+| Seconds | Plays | Made it | Savant | Ours, nothing | Ours, +.42 |
+|---|---|---|---|---|---|
+| -.6 to -.4 | 95 | 39 | 18 | 15 | 40 |
+| -.4 to -.2 | 130 | 43 | 30 | 25 | 55 |
+| -.2 to 0 | 175 | 70 | 48 | 39 | 70 |
+| 0 to .2 | 201 | 88 | 67 | 53 | 81 |
+| .2 to .4 | 222 | 94 | 80 | 68 | 89 |
+
+**(b) The better test: put what Savant tracks into our clock,** play by play, with its weight free, and fit the seconds at the base again (goes and outs):
+
+| | Without it | With it | Points gained | 2026: without, with |
+|---|---|---|---|---|
+| Home, a fly, none out | +.28 | **+.29** | 17 | +.34, +.35 |
+| Home, a fly, one out | +.42 | **+.39** | 50 | +.45, +.44 |
+| Home, a single, two out | +.40 | **+.41** | 79 | +.28, +.31 |
+| Third, a single, two out | +.13 | **+.15** | 280 | +.11, +.20 |
+
+- **Savant's places are worth a lot** (they shrink the luck, .45 to .36 on flies with one out, .67 to .56 on singles) **and don't touch home's seconds.** So home's time isn't in where the ball, the fielder or the runner were. *What is left is after he has the ball, or in the runner's last steps. The plays can't say which.*
+- **This is also the seen delay of test 1, partly measured:** some of what the runner saw and our clock didn't is these places. With them in, the offset stands.
+
 **What the plays can't settle:** whether the rare long delays with nobody else on are bobbles or plays our clock has wrong (12 runners in 24-25); whether home is +.3 with a tail or +.4 without (the same average, to .04 s); what the runner sees; second's lead with two out; where in the throw home the time sits.
 
 **For the build, my pick (not built, yours to rule):** home stays **+.42** as one number, third stays **0**. *New:* a runner on second tagging up behind a man on third has about .3 s more, since the throw goes home. If the game sends that throw home, it needs nothing; I haven't looked.
 
-**Decisions (each Claude's default):** the skew sits on flies only, not hits; the cells alone hold his error at 570's; the made-up runners use 570b's price for asking. **Not sure of:** fits are rough by about 2 points. **Checks:** nothing in `js/`; no test run again since none of it changed. **Tools** (`tools/lib/audit/r24-07b2r4c/`): `seen70.py prof|skew|cells|made`, `tail70.py`, `made70.py`, `feet70.py`; printed in `out/`.
+**Decisions (each Claude's default):** the skew sits on flies only, not hits; the cells alone hold his error at 570's; the made-up runners use 570b's price for asking. **Not sure of:** fits are rough by about 2 points. **Checks:** nothing in `js/`; no test run again since none of it changed. **Tools** (`tools/lib/audit/r24-07b2r4c/`): `seen70.py prof|skew|cells|made`, `tail70.py`, `made70.py`, `feet70.py`, `gauge70.py` (test 7); printed in `out/`.
 
 ## 567. Step 7b2f6: the infield to the side, and soft balls met short (paper). Soft balls: our infielder takes the first point his legs allow, where MLB's keeps about half a second in hand; one arm mends the place met and passes every one-line gate, but not reach, and one of its numbers isn't measured well enough. Balls to the side: three faults, not one, and no build yet (Dec 28, 2026; a cloud session on `claude/r24-07b2f6`; paper and a scratch copy, nothing in `js/`)
 **Verdict**
@@ -25221,7 +25260,7 @@ By speed and launch: `out/spare.txt`; with `kt`: `out/spare-kt.txt`.
 - **Next for the infield:** outside question 9 (what Savant's point marks; how long soft balls and chops take; glove to release by infielder), then the infield's third pass as one plan: time in hand, the third baseman's hole, the throw from the hole, who takes chops, first base. *Not before the answer is tested.*
 - **Dispatched after this ruling (the second paper seat):** 7b2f5's first part, the low balls at the lines (`docs/overhaul/r24/07b2f5-lines.md`, report 571), to the 7b2r4 session, which holds the plays. *Plan review (charter 5.10): one goal; its inputs are 566's measured rows, to be made again first; no number of mine in it; the other way of the pair (first to home on a double, high balls at the lines) is read in every candidate.* Told beforehand: the mark turns out to be where the ball was picked up or first touched by a fielder, not where it landed (6 in 10); the largest part of the .69 s is our outfielder having the ball before the wall or the corner where MLB's can't (.3 to .5 s); where he stands gives under .15; the turn .1 to .2; a build is named (5 in 10), else an outside question.
 
-## 571. Step 7b2f5, first part: the low balls at the lines (paper). **No build yet.** Under 10 degrees the missing time is real and it is the defense's: the runners from first, never fitted, ask for the same .69 s. From 10 to 20 degrees it is not the defense's. The hook, the side wall, a slower ball, staying back and a long run across are each tested and each fails. A new gauge: Savant's own chance of the extra base, play by play (Dec 28, 2026; a cloud session on `claude/r24-07b2r4`; paper and a scratch copy, nothing in `js/`)
+## 571. Step 7b2f5, first part: the low balls at the lines (paper). **No build yet.** Under 10 degrees the missing time is real and it is the defense's: the runners from first, never fitted, ask for the same .69 s. From 10 to 20 degrees it is not the defense's. The hook, the side wall, a slower ball, staying back and a long run across are each tested and each fails. *Part 4(b) corrected the same day* (Dec 28, 2026; a cloud session on `claude/r24-07b2r4`; paper and a scratch copy, nothing in `js/`)
 
 **How each ball's place is read.** MLB's: Savant's written point (`hc_x`, `hc_y`, home at 126, 205, 2.375 ft a unit). Ours: where our outfielder first has the same ball (exit speed, launch, sent through MLB's point) on arm g4 with 570's clock, no luck added. "At the line" is 38 degrees out by MLB's point. **Hits are survivors:** a single is a ball he had soon, a double one he had late, so runners' rows on singles lean early and on doubles late. Nobody on for the batter's rows; Montreal and Denver out. "Missing" is the seconds that bring ours to MLB's share. 24-25 unless said; 2026 apart.
 
@@ -25268,17 +25307,20 @@ To the digit: under 10 degrees MLB 77, ours 48, **.69 s** (.03); 10 to 20: 79, 7
 | Batter on to third | 6.9 > .5 > 2.7 | 4.5 > .6 > 3.4 | 5.2 > 1.2 > 3.9 | 4.3 > 1.0 > 3.5 |
 | First to third on a single, 2 out | 68 (7) > 73 > 87 | too few | 72 (6) > 74 > 84 | 69 > 72 > 83 |
 
-**(b) Savant's own chance, read back out of its running table (new).** Its `runner_runs` is +.25 less E when he makes it, 0 less E when he holds, -.75 less E when he is out, and E is .25 times the chance. *My reading of the numbers, not Savant's words.* It checks: every one of the plays falls inside 0 to 1, and of balls it gives 30, 50, 70, 90 of 100, 31, 51, 73, 88 went.
+**(b) Savant's own chance, read back out of its running table.**
+🚩 *Corrected the same day, after the architect's ruling. I first called this gauge new and said Savant lists only 43 of 100 who went. **Both were wrong.** 7b2f2b had read it before me (544; `savant.py`), and the plays I took for "not listed" were only missing from the folder I read; every one of them was a try. So my first table held the harder half. Below is every play that has a chance (35,250 of 44,096; those without went about as often, 23 against 27 of 100).*
 
-| Plays it lists | Went | Savant's chance | Ours | Seconds missing by Savant's chance |
-|---|---|---|---|---|
-| Under 10, left (347; 2026 189) | 75; 68 | 65; 53 | 45; 43 | **+.45; +.25** |
-| Under 10, right (266; 126) | 52; 48 | 48; 44 | 42; 43 | +.16; +.04 |
-| 10 to 20, left (575; 258) | 70; 67 | 64; 58 | 67; 59 | -.11; -.03 |
-| 10 to 20, right (480; 236) | 66; 65 | 61; 58 | 63; 66 | -.12; -.40 |
+It is made of the places at the pick-up (runner, ball, outfielder), his speed and the arm. It isn't quite a chance here: of balls it gives 30, 50, 70, 90 of 100, 44, 67, 83, 93 went (nobody on).
 
-- **Survivors:** it lists about 80 of 100 who held but only 43 of 100 who went, so these rows are the harder half.
-- **Read together:** *under 10 degrees* the ball really is late to second in MLB, for every runner but first to third on singles (50 plays, and singles are the balls he had soon). On the left Savant's chance holds two thirds of it in 24-25 and under half in 2026. *From 10 to 20 degrees* the ball isn't late: Savant's chance is ours, and .44 s more would break the runners from first. **There it is the batter's own: he goes more often than the chance says.** *Why, I don't know (guess: he sees a sure double off the bat).*
+| 24-25; 2026 | Plays | Went | Savant's chance | Ours | Seconds missing by Savant's chance | By what they did |
+|---|---|---|---|---|---|---|
+| Under 10, left | 622; 303 | 86; 80 | 74; 64 | 49; 46 | **+.55; +.40** | +.89; +.79 |
+| Under 10, right | 377; 203 | 66; 68 | 54; 57 | 46; 50 | +.22; +.18 | +.50; +.46 |
+| 10 to 20, left | 976; 427 | 82; 80 | 74; 69 | 72; 67 | +.10; +.08 | +.51; +.56 |
+| 10 to 20, right | 781; 393 | 79; 79 | 71; 68 | 69; 73 | +.10; -.22 | +.50; +.31 |
+| Gaps, 10 to 20 | 6,096; 3,011 | 20; 19 | 17; 16 | 20; 19 | | +.02; -.04 |
+
+- **Read together:** *under 10 degrees* the ball really is late to second in MLB, for every runner but first to third on singles (50 plays, and singles are the balls he had soon). Savant's places hold about half to two thirds of it on the left, about two fifths on the right. *From 10 to 20 degrees* they hold little or none, and .44 s more would break the runners from first. **There the batter goes more often than the places say.** *Why, I don't know (guess: he sees a sure double off the bat). At the lines under 10 degrees he does it too: 11 to 16 of 100 over the chance.*
 - **He isn't bold and lucky:** batters our clock has late by .5 to 1 s are out 3 of 100 tries under 10 degrees.
 
 ### 5. The candidates, each alone against g4
@@ -25305,7 +25347,7 @@ Batter to second, MLB > with it. The other way of the pair beside it.
 **Written so it can go outside:**
 > *On balls launched under 10 degrees within 7 degrees of either foul line that reach the outfield (nobody on, 2024-25, 1,192 plays), MLB's batter takes second 77 times in 100. Our model puts the outfielder on Savant's starting spot, lets him run to the first point where he can meet the ball, adds .33 s to pick it up, .95 s to release, up to .5 s to turn, and throws at his own Savant speed. It gives 48. It needs .69 s more, .83 on the left before the wall and .50 on the right. Runners from first on doubles down the line need the same. Runners on low singles in the gaps don't, even when he runs 45 to 60 ft toward the line. What does an outfielder do on a ground ball down the line that takes .5 to .8 s and that he doesn't do on a ball in the gap? Is there any published time from bat to glove, or glove to release, for balls at the lines, left against right? How far does a pulled ground ball turn after the bag, and how fast does it cross the grass?*
 
-**Next cheap step (my pick):** use Savant's chance on every running play. It is a tracked gauge of 94,000 plays and nobody has read it here before. It can judge the clock on first to third, second to home and tag-ups without the runner's boldness in it.
+**Next cheap step (my pick):** use Savant's chance on every running play. It is a tracked gauge. *(7b2f2b had read it before; and see 570g, test 7: it is fitted on what runners did, so it does hold the average runner's boldness.)* It can judge the clock on first to third, second to home and tag-ups without the runner's boldness in it.
 
 ### Faults that cancel
 1. Under 10 degrees the defense is early; from 10 to 20 the batter is too shy. They looked like one fault (.69 and .44) and aren't.
@@ -25324,7 +25366,7 @@ In `tools/lib/audit/r24-07b2f5/plan.md`. Right: the mark, before the wall, left 
 4. Staying back was also tried in place of the pick-up: my own addition.
 
 ### Not sure of
-- Savant's chance: its own page (`baseballsavant.mlb.com/leaderboard/baserunning-run-value`, read through a search summary, not opened) says it is made of the runner's speed, the arm, where the runner is, and how far the outfielder is from the ball and the bases. **So it reads places, and time only through them:** a delay after he reaches the ball could be missed, and its two thirds is soft for that reason. The weights aren't public.
+- Savant's chance: its own page (`baseballsavant.mlb.com/leaderboard/baserunning-run-value`, read through a search summary, not opened) says it is made of the runner's speed, the arm, where the runner is, and how far the outfielder is from the ball and the bases. **So it reads places, and time only through them:** a delay after he reaches the ball could be missed, and its share of the .69 is soft for that reason. The weights aren't public.
 - First home is judged with the home throw's +.42, which was fitted on other plays.
 - The hook's size assumes balls are spread evenly up to the line where they pass the bag.
 - The parks' real side walls: I have no measure of them; 3 ft is a guess.
@@ -25332,8 +25374,8 @@ In `tools/lib/audit/r24-07b2f5/plan.md`. Right: the mark, before the wall, left 
 
 **Checks:** nothing in `js/` changed (the merge brought none either); `gametest.js 1000 7` all checks passed, `7aa3cff8`; boot check passed. `test.js`, `calibrate.js` and `seasontest.js` not run, since no code changed. No seasons played.
 
-**How to read it again** (`tools/lib/audit/r24-07b2f5/`; needs 561's files in `/root/w9`): `rows71.py`, `mark71.py`, `cuts71.py`, `who71.py`, `sav71.py` then `sav2.py`, `spread71.py`, `tail71.py`, `last71.py`; the scratch copy: `copy71.py COPY`, `toss71.sh NAME '{..}'`, then `cand71.py`, `joint71.py`, `trip71.py`, `across71.py`, `hand71.py`. Tables in `out/`.
+**How to read it again** (`tools/lib/audit/r24-07b2f5/`; needs 561's files in `/root/w9`): `rows71.py`, `mark71.py`, `cuts71.py`, `who71.py`, `sav71.py` then `sav2.py`, `spread71.py`, `tail71.py`, **`full71.py` (4b, corrected; `sav71.py`, `sav2.py` and `last71.py` read the short folder)**; the scratch copy: `copy71.py COPY`, `toss71.sh NAME '{..}'`, then `cand71.py`, `joint71.py`, `trip71.py`, `across71.py`, `hand71.py`. Tables in `out/`.
 
-**Prompt for the next session:** *Read CLAUDE.md, part1-charter 5.11 and state.md 571. Read Savant's chance (571, 4b) for every running play in `/root/w/br`, tell first, and judge 570's clock against it by play, outs and launch, 2026 apart. Paper only.*
+**Prompt for the next session:** *Read CLAUDE.md, part1-charter 5.11 and state.md 571. Read Savant's chance for every running play in `/root/w9/pp.pkl` (not `/root/w/br`, which lacks tries), tell first, and judge 570's clock against it by play, outs and launch, 2026 apart. Paper only.*
 
 **Branch:** `claude/r24-07b2r4`.
