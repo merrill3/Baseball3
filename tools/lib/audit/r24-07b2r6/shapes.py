@@ -25,5 +25,5 @@ if __name__=='__main__':
         s=[]
         for d in (m,o): x=d[f(d)]; q=x.out.sum()/x.tried.sum(); s.append('%5.1f (%.1f), %4.1f (%.1f) [%d]'%(100*x.tried.mean(),er(x.tried.mean(),len(x)),100*q,er(q,x.tried.sum()),x.out.sum()))
         print('  %-18s '%n+' | '.join(s))
-    des=pd.read_pickle('/root/w9/m.pkl').drop_duplicates('ab').set_index('ab').des; k=m[m.out>0]; w=k.ab.map(des).fillna(''); print('  MLB\'s outs in the air, how: relay (three or more names in the throw) %d, one throw %d, of %d'%((w.str.count(' to ')>=2).sum(),(w.str.count(' to ')<2).sum(),len(k)))
+    des=pd.read_pickle('/root/w9/m.pkl').drop_duplicates('ab').set_index('ab').des; k=m[m.out>0]; w=k.ab.map(des).fillna(''); th=w.str.extract(r'on the throw, (.*?)(?:\. [A-Z]|\.$|$)')[0].fillna('').str.count(' to '); print('  MLB\'s outs in the air, how: straight to the base %d, by a cutoff %d, words don\'t say %d'%((th==1).sum(),(th>1).sum(),(th==0).sum()))
     for s_ in w.sample(14,random_state=1): print('     ',s_[:230])
