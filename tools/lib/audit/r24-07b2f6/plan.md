@@ -20,3 +20,13 @@
 **The read on our own batters' balls:** the 14 of 1,000 between MLB's balls and ours in seasons: exit speed 4 to 8 of it, direction 4 to 8, launch within 3.
 
 **Rules I set now.** A number is fitted only on who had the ball by seconds and feet (as 543) or on seconds to spare at the place met; reach cells, through, place met, hits and double plays only judge. Fit on 2024 and 2025, read 2026 apart. Each part alone before any two together. Two candidates at most go to every gate.
+
+# 7b2f6b (report 573): what I told, and when
+**Before any measuring of this step** (Dec 28, 2026). Read: 567b, 567c, the outside answer's short form, 498's bounce part, `hop()`. Already seen while writing the fact sheet, so not a guess: the file's distance field comes in single feet, and our cells' distance less it is -7.8 -4 +1 +6 +9.5 (10 25 50 75 90).
+1. **Cells.** The distance field is worked from the unbinned points. Our centering is right within 2 ft in x and in y; so it does not explain the +7 ft, and table B stays within 2 ft and .1 s. The spots agree with the positioning pages within 2 ft.
+2. **Slow rollers by the batter's fifth.** Against the fastest fifth met 2 to 5 ft nearer home than against the slowest, with .05 to .15 s less to spare.
+3. **Hands by the way he moved.** On a charge .05 to .2 s less left for hands on the quick outs (10th percentile) than to the side; to the third-base side the most.
+4. **Chops.** From the sums of one hop (paper): a 70 mph chop at -40 bounces up at about 22 ft/s today and 37 with the dirt's .56, so it hangs about 1 s longer on its first hop but goes farther on it too: **+.1 to +.4 s to 105 ft, not +.5 to 1.0.** It then peaks at about 20 ft, over the infield. So the published numbers together overshoot: hits on chops past MLB's at 80 mph up, the steep hard gate broken. Dirt alone does nearly all of it (the first bounce is by the plate). A number near .40 to .45 on the dirt would be the most the plays can bear. MLB's hits begin to fall with the seconds left, but don't match ours. Place met on chops moves under 6 ft.
+5. **The join.** The speed is rounded, not cut; the lost 35 of 100 are mostly plays that share their key with another, under 5 of them from the speed.
+
+**Rules set now.** A bounce number may be sized only on something other than the hits on chops by speed, by launch or by seconds left (they judge it): the tries are who has the chop, and where it's met, by speed and launch. Published numbers go in as published. Each part alone first; two arms at most to every gate. 2026 apart.
