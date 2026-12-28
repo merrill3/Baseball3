@@ -762,6 +762,7 @@
       for (let i = 2; i >= 0; i--) if (g.bases[i] && play.runners[i] === i + 1) { lead = i; break; }
       if (lead >= 0) {
         g.play = play;
+        B3.ball.cleanCatch(g, play, lead + 1);
         g.pending = { kind: 'tagup', side: g.half, runner: g.bases[lead].id, from: lead + 1, code: play.code, fielder: play.fielder,
           dist: play.meta ? play.meta.dist : null }; // dist: feet from home plate where the ball was caught
         return;

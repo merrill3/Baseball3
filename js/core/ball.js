@@ -1373,16 +1373,17 @@
     // show it there. Nor when somebody else has the ball by now.
     const B = T().BALL, PT = B.catchTurn && from === 3 && OUTF[free.pos] && free.pos === m.fielder ? B.pickTurn : null;
     // Step 7b2r5a (BALL.clock, state.md 575): on, in place of that, the outfielder who caught it turns to third as to home, and any
-    // outfielder's throw to the plate leaves `home` later. An infielder's throw has neither: no play of MLB's measured those (570h).
+    // outfielder's throw to the plate leaves `home` later, sooner or later by how cleanly it was caught (cleanCatch). An infielder's throw has neither: no play of MLB's measured those (570h).
     const own = OUTF[free.pos] && free.pos === m.fielder;
-    const tRel = CK ? free.t + fd.xfer + (own ? clockTurn(fd.at, free.at, base(from + 1), CK.turn) : 0) + (from === 3 && OUTF[free.pos] ? CK.home : 0) :
+    const tRel = CK ? free.t + fd.xfer + (own ? clockTurn(fd.at, free.at, base(from + 1), CK.turn) : 0) + (from === 3 && OUTF[free.pos] ? Math.max(-fd.xfer, CK.home + (m.clean || 0)) : 0) :
       free.t + fd.xfer + (PT ? PT.least + (PT.most - PT.least) * turnShare(fd.at, free.at, base(4), PT) : 0);
     const tBall = Math.max(tRel + throwTime(dist(free.at, base(from + 1)), seen ? fd.armSeen : fd.arm), cv.t);
     return { rn: rn, run: run, free: free, fd: fd, leave: leave, tRun: tRun, cv: cv, tRel: tRel, tBall: tBall };
   }
 
   // The chance a tag-up from `from` is safe, as the runner judges it: `err` seconds (his own error) added
-  // to the margin. For the CPU's choice.
+  // to the margin. For the CPU's choice. It never draws: it may be asked any number of times. With BALL.clock.luck on (off; state.md 599) it
+  // isn't a true chance: the race in tagup() has a draw this doesn't see, so good chances come out worse than it says and poor ones better.
   function tagupOdds(g, play, from, err) {
     const t = tagTimes(g, play, from, true);
     return logistic((t.tBall + T().BALL.tag - t.tRun + (err || 0)) / T().BALL.playSd);
@@ -1392,12 +1393,22 @@
   // price goes by the outs after the catch (state.md 570); the game asks before it counts that out, so g.outs + 1.
   function tagupAsk(g, from, run) {
     const K = T().BALL.clock;
-    return { ask: clockAsk(from + 1, g.outs + 1, K.sure) + (from === 2 ? K.third : 0), sd: clockErr(run, K.sure) };
+    return { ask: clockAsk(from + 1, g.outs + 1, K.sure) + (from === 2 ? K.third : K.plate || 0), sd: clockErr(run, K.sure) };
+  }
+
+  // Step 7b2r5j (BALL.clock.clean, left out: off; state.md 589, 599). The game calls this once, before the runner on third is asked: how
+  // cleanly the outfielder caught it, seconds on his throw home. One draw, kept with the play, that the asking and the race both read.
+  function cleanCatch(g, play, from) {
+    const K = T().BALL.clock, m = play.meta;
+    if (K && K.clean && from === 3 && m && OUTF[(m.free || { pos: m.fielder }).pos]) m.clean = g.rng.normal(0, K.clean);
   }
 
   function tagup(g, play, from) {
     const B = T().BALL;
-    const { rn, run, free, fd, leave, tRun, cv, tRel, tBall } = tagTimes(g, play, from);
+    const { rn, run, free, fd, leave, tRun, cv, tRel, tBall: ball } = tagTimes(g, play, from);
+    // Step 7b2r5j (BALL.clock.luck, left out: off): what the runner couldn't see, the exchange, the throw, the hop and the tag, as one draw of
+    // seconds on the ball's arrival. Only on an outfielder's throw to the plate, where MLB's plays measured it (589).
+    const LK = B.clock && B.clock.luck, tBall = LK && from === 3 && OUTF[free.pos] ? Math.max(tRel + 0.5, cv.t, ball + g.rng.normal(0, LK)) : ball;
     const safe = safeBy(g, tBall + B.tag - tRun);
     // The script: the runner leaves the bag, the throw comes in, the cover man waits on the bag.
     const S = play.script;
@@ -1439,6 +1450,7 @@
     goers: goers,
     tagupOdds: tagupOdds,
     tagupAsk: tagupAsk,
+    cleanCatch: cleanCatch,
     clockRun: clockRun,
     flight: flight,
     hop: hop,

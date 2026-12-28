@@ -27938,3 +27938,354 @@ Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all chec
 - **Next: paper 7b2f6i (brief `07b2f6i-rulers.md`, report 598), the infield session:** (1) both rulers rebuilt so their controls read 0 and a known difference reads as itself; (2) the 11 of 1,000 between seasons and bench; (3) then one point named beforehand on the bench, on the working bat's base. **A new try at the reach in `js/` is still the owner's to OK.**
 - **For an outside question, after question 15 is answered and tested:** which balls Savant's infield list leaves out, and when a fielder's start is written. It is a matter of record, not of physics, and nothing here can see it.
 - **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only (numstat 97 and this section); the tree searched for merge markers, none.
+
+## 597. Step 7b2r5i: the second try's told table, told again with the working bat (m9) under it (paper). **Every gate passes. 🚩 One gated row sits within its own error of its gate, so the build waits for a ruling: singles a team-game, +.049 (.022) against .06. It looks like luck: .006 of it comes with a runner on third, the only place the clock acts.** Tag-ups hardly move (Dec 28, 2026; the runner session, `claude/r24-07b2r4`; paper, nothing in `js/`)
+- **Files:** `tools/lib/audit/r24-07b2r5i/`: `plan.md` (pushed before a season was played), `arms/a8.json`, `arms/g8.json`, `told.py` (589's, with the arm it is read beside made a word), `flies.py`, `singles.py`, `out/`. Seeds 104 to 107; 555 to 560 unplayed; nothing fitted.
+- **The arms (Claude's default, flagged):** `a8` is 589's `a7` with **the 20 words m9 changed from r1**, not m9's whole file. m9's file sits on r1, whose `BALL.after` for the pitcher is 5; `g4`'s is 1, refitted on the new ground. No word clashes. `g8` is `g4` with the same 20, for the rows read "less `g4`". *The builder must make the arm the same way.*
+- **Checksums:** off `7aa3cff8`; m9 `02534c8c`; `a7` on the new `js/` still `6292362e`; **`a8` `0798a1eb`** (rules all pass; problems 0). 592a's practice: in a played season every one of 706,200 pitches had its pitcher's `usual`; that season from a clean copy is the recorders' copy's, file for file.
+
+**The gates (error: the larger of four seasons' and counting's)**
+
+| | MLB | **told on m9** (error) | 589 | within | room, in errors |
+|---|---|---|---|---|---|
+| A1 home, none out | 79.3 | **78.1** (1.0) | 78.0 | 5 | 3.7 |
+| A1 home, one out | 83.5 | **82.4** (.6) | 83.5 | 5 | 6.6 |
+| A2 left | 79.6 | **80.1** (.9) | 80.8 | 6 | 6.0 |
+| A2 center | 88.3 | **88.3** (.7) | 89.5 | 6 | 8.5 |
+| A2 right | 77.4 | **74.1** (1.5) | 74.7 | 6 | **1.8** |
+| A3 home, outs of tries | 2.3 | **2.2** (.4) | 2.4 | 2 | 5.1 |
+| A4 third, none out | 39.2 | **39.0** (.8) | 37.5 | 5 | 6.2 |
+| A5 left center right | 13.7 45.9 53.4 | **12.5 48.9 54.0** (1.0 1.3 1.5) | 12.2 46.9 52.6 | 6 | 4.9 2.2 3.7 |
+| A6 hits, less `g8` | 0 | **-.5 -.4 +.1** (.5 .5 .8) | -.0 +.2 +.3 | 3 | 4.8 5.3 3.7 |
+| 🚩 **A7 singles, less `g8`** | 0 | **+.049 (.022)** | -.015 (.025) | .06 | **.5** |
+| A7 doubles, triples, double plays | 0 | **+.000 -.003 -.002** (.011 .003 .008) | +.013 +.004 -.012 | .03 .012 .03 | 2.7 3 3.5 |
+
+*(Doubles' and double plays' errors are the wider ones of 589 and of counting; these four seasons agreed by chance to .003 and .006.)*
+
+- 🚩 **The singles row.** By season +.022 +.044 +.019 **+.112**. Where they fall: bases empty +.021, no runner on third +.022, **a runner on third +.006 (.005).** The clock acts only on a runner on third when a fly is caught (it draws nothing for the runner on second), so it can reach a single only through those plate appearances. `a7` read -.015; the eight pairs together +.017 (.019). Counting alone gives an error of .021. **I read it as luck; the ruling is the architect's.** *If the truth is none, six seasons miss .06 by luck about once in 2,000.*
+- **Beside the gates, open rows:** third with one out **33.9 (MLB 26.6), out by 7.2;** 589 said 31.1, part A 32.7. Third, outs of tries 1.3 (3.7).
+
+**The reads**
+
+| | MLB | on m9 | 589 |
+|---|---|---|---|
+| tries, runners under 27 ft/s; 27 to 28.3; 28.3 up | 81.1 82.6 83.1 | **76.2 81.0 86.7** | 76.4 82.2 87.1 |
+| tries across, within .6 s | 74.3 | **65.1** (2.6) | 62.9 |
+| tries, caught 220 to 260 ft; 260 to 300 | 35.7; 87.4 | 40.4; 86.6 | 42.3; 86.5 |
+| outs of tries, left center right | 2.5 1.2 3.7 | 2.4 1.4 3.0 | 2.6 2.0 2.7 |
+| the choice: half go at, width | +.12, .41 | +.13, .45 | +.13, .43 |
+| where the outs come, of 100 | 9 22 41 24 4 | 7 35 22 34 3 | 7 35 20 25 13 |
+| ... as one line, chance by luck | | **.51** | .26 |
+
+**What moved, and do the flies explain it?**
+- **More chances: 5,762 against 5,527 (+4 of 100),** center's share 36.0 of 100 (34.9; MLB 39.2). A foot shallower at the middle (300 ft, 301; MLB 303); in doubt 30.2 of 100 (29.5; MLB 29.9).
+- **Tries home 81.9 to 81.1 (-.8, error .7):** 589's own choice put on these flies gives -.3; by field -.6 -.9 +.2 against -.7 -1.2 -.6 seen. *Center's fall is mostly the flies; the rest is inside luck.*
+- **The speed fault stands: 10.5 from slow to fast (589: 10.7; MLB 2.0).**
+- *Not the clock's:* runs 4.44 a team-game and homers 1.28 are m9's (`g8` 4.43, 1.29).
+
+**Told and got.** Every gate passes: right. None out, left, right field, outs of tries, speed's climb, across, the outs' line: right. One out 83.5 to 85.5: **wrong (82.4);** center 89 to 92: **wrong (88.3): I told deeper flies and they are a foot shallower.** Least room center: wrong, singles, then right field. Third within 1.5 of 589's: wrong for center (+2.0) and one out (+2.8).
+
+**For the sheet, if the ruling lets it go:** the arm is `a8` and its checksum `0798a1eb`; the gates "less `g4`" are read less `g8`; this table replaces 589's. **I'd add one read to the verdict:** A7's singles apart by a runner on third or not. *Suggested, not decided.*
+**Checks:** nothing in `js/`; `test.js` and the boot check not run. **Next:** the architect's ruling.
+
+### 597, added after 597a: eight pairs (seeds 104 to 111). **The singles row has 2.5 errors of room: +.017 (.017) against .06. No gated row read here sits within its error** (Dec 28, 2026)
+- Four more scratch seasons of `a8` and of `g8` (108 to 111), read with the first four; the A7 rows and right field only, as ruled (`eight.py`, `out/eight.txt`). Seeds 555 to 560 unplayed; no arm changed.
+
+| | MLB | eight pairs (error, the larger of seasons' and counting's) | gate | room, in errors |
+|---|---|---|---|---|
+| **A7 singles, `a8` less `g8`** | 0 | **+.017 (.017)** | .06 | **2.5** |
+| A7 doubles | 0 | -.007 (.009) | .03 | 2.7 |
+| A7 triples | 0 | -.000 (.002) | .012 | 5.4 |
+| A7 double plays | 0 | -.003 (.005) | .03 | 5.0 |
+| **A2 right field, tries home** | 77.4 | **74.7 (1.0)** | 6 | **3.5** |
+
+- Singles by season: +.022 +.044 +.019 +.112 | -.007 -.027 +.017 -.044. **The new four alone: -.015.** *Beside the gate, never in its place: singles with a runner on third -.001 (.004).*
+- **The architect's told (597a):** eight pairs +.00 to +.04: right. Room over one error: right. *I told nothing new; I had called it luck in 597, and the four new seasons agree.*
+- **By 597a's own words the build can now be dispatched; the architect says when.**
+
+### 597a. The architect's ruling on 597: accepted; **the clock's told table holds with the working bat under it: every gate passes, tag-ups hardly move.** One gated row (singles a team-game, the clock on less off: +.049, error .022, gate .06) sits within its own error, so **the build waits as the rule says,** and the doubt is settled by more seasons, not by reading the gate another way (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`).** *Checked by me:* the arms. `g8.json` is g4 with exactly the 20 words m9 changed from r1, each at m9's value; `a8.json` is a7 with the same 20; a8 differs from g8 only in `BALL.clock`; `g8` plays 1,000 games with no rule broken (checksum `eb4c1a9b`).
+- 🚩 **A trap the session caught: m9's own file sits on r1, whose `BALL.after` for the pitcher is 5; g4's, refitted on the new ground, is 1.** "g4 with m9 on" laid whole over g4 would have put the old ball back for the pitcher. **From now the working base has one file: `tools/lib/audit/r24-07b2r5i/arms/g8.json` (g4's ball, the working bat). Nobody composes it again.** *My briefs for 7b2f6i and 7b2r5i said "g4 with m9.json on"; that wording was loose and mine. The bat's own read (595) was on r1's ball, as its base is; its gates are the bat's and stand.*
+- **The measures on the working bat (error; room to the gate in errors):** home, none out 78.1 (1.0; MLB 79.3; 3.7) and one out 82.4 (.6; 83.5; 6.6); left, center, right 80.1 88.3 74.1 (MLB 79.6 88.3 77.4; right has 1.8); outs of tries 2.2 (.4; 2.3); third, none out 39.0 (39.2); where the outs come, as one line: .51 by luck (589: .26). **What stays wrong and named:** speed (slow to fast 76.2 81.0 86.7; MLB 81.1 82.6 83.1), across 65.1 (74.3), third with one out 33.9 (26.6; it was 31.1), third's outs of tries 1.3 (3.7).
+- **The singles row.** By season +.022 +.044 +.019 +.112. With a runner on third, the only place the clock draws, +.006 (.005); the rest is the seasons parting after the first new draw. The same row on today's bat read -.015 (.025); eight pairs together +.017 (.019). **I read it as luck too (measured, as far as four pairs go). But the rule is that a build isn't dispatched on a row within its error, and the mend for a wide error is more seasons, not a narrower reading:** the session's suggestion to read singles apart by a runner on third is kept as a read beside the gate, never in its place. *A gate read another way after the number is seen is a gate changed.*
+- **So: four more scratch seasons, seeds 108 to 111, `a8` and `g8`, read with 104 to 107 as eight pairs: the A7 rows and right field only.** Told by me now: eight pairs' singles +.00 to +.04 (7 in 10), room over one error (8 in 10). If so, the build is dispatched. If the row still sits within its error, it comes back to me.
+- **What moved with the bat, and why (measured):** 4 of 100 more tag-up chances, a foot shallower, more to center; tries home -.8 (.7), of which the flies give -.3. *The session's own told numbers missed on center and on one out (it told deeper flies); scored in 597.*
+- **Checks after the merge:** nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
+### 597b. The architect: the singles row has room on eight pairs (+.017, error .017, gate .06: 2.5 errors; the four new seasons alone -.015). **The clock's second try is dispatched: step 7b2r5j, the builder; verdict on seeds 555 to 560, read by the runner session** (Dec 28, 2026)
+- **Told (597a) and got:** eight pairs' singles +.00 to +.04: right (+.017). Room over one error: right (2.5). Right field 74.7 (1.0) against 77.4: 3.5 errors of room. **No gated row sits within its error.**
+- **Plan review (charter 5.10), short, the sheet having been reviewed in 589a:** the sheet is `tools/lib/audit/r24-07b2r5h/sheet.md`; with it, 589a's additions (`tagupOdds` isn't a true chance once `luck` is on: comment and `ARCHITECTURE.md`), 592a's practices (a proof through the game's own path; a new word never falls back silently: an arm without the four words must be part A to the byte, and one with them must draw in a played game), and 597's base: **the arm is `tools/lib/audit/r24-07b2r5i/arms/a8.json` (`0798a1eb`), the rows "less g4" are read less `g8.json` (`eb4c1a9b`), the told table is 597's with its eight-pair part.** The builder holds no MLB files, so the read is the runner session's on the builder's branch, its replays checked by hashes, as the bat's was.
+- **The second try (charter 5.11 R2):** the gates are the first try's, A1 to A7 as 589 wrote them; six fresh seeds, 555 to 560, played once, by the runner session, after the builder's proofs are shown. If it fails: door A, B or C by the rule; a third try on fresh seeds would be the last.
+- **Told by me before the verdict (six seasons):** every gate passes (7 in 10). Home, none out 76.5 to 79.5; one out 81.5 to 83.5; right field 73 to 76.5; center 87 to 89.5; outs of tries 1.6 to 2.8; third, none out 37.5 to 40.5; singles' row within .04; the outs as one line by luck over .05 (7 in 10). **Named faults that stay: speed (slow to fast about 76, 81, 87), across about 65, third with one out about 34 (MLB 26.6).**
+- **Faults that could cancel, watched in the read:** `home` (.53 more on the throw) against `plate` (.25 more asked) in tries; `clean` (seen) against `luck` (unseen) in where the outs come; center a little high against right a little low in the mean.
+- **One engine build runs (this); two papers beside it (7b2g2, 7b2f6i), both begun before it, neither of which plays the engine being built.** *Claude's default: the rule's seat for a measuring session is for one that plays the engine under change; a paper on MLB's files or on a fixed arm doesn't take it. Flagged to the owner.*
+
+## 599. Step 7b2r5j: the runner's clock's second try is in `js/`, off by default. **Every proof this machine can run came as the sheet and the brief say, and the eight seasons are the runner session's, file for file. One proof is still open: the sheet's proof 2 needs MLB's flies, which aren't here, so it must be run before 555 to 560 are played** (Dec 28, 2026; `claude/r24-07b2r5j`)
+
+**1. What is in `js/`**
+- The sheet's part 3, applied with its own `clock78.py`: `ball.js`, `game.js` (one line). The rest of the change is comments (`tune.js` has nothing else).
+- `BALL.clock` may now carry `plate`, `clean` and `luck`; left out, each is off. Nothing was tuned.
+- `tagupOdds` isn't a true chance once `luck` is on: said in its comment and in `ARCHITECTURE.md`.
+
+**2. The proofs**
+| Proof | Came |
+|---|---|
+| 1. Lever off, `gametest.js 1000 7` | `7aa3cff8`, all checks passed |
+| ... `a5` (part A, without the new words) | `76e46f2a`, problems 0 |
+| ... `a7` | `6292362e`, problems 0 |
+| ... **`a8`, the verdict's arm** | **`0798a1eb`**, problems 0 |
+| ... `g8`; m9 alone | `eb4c1a9b`; `02534c8c`; problems 0 |
+| 2. MLB's flies through the game's own parts (`fit.py`) | 🚩 **not run: MLB's files aren't on this machine** |
+| 3. Seasons 104 to 107, `a8` and `g8`, against the runner session's hashes | **64 of 64 files the same** (`manifest.json` aside) |
+| 4. Unit tests, `tools/tests/ball.test.js` | 3 new, holding the sheet's list; all pass |
+| 5. `test.js`; boot check | all tests passed (402: 399 and the 3); passed |
+| 592a's count of the draws in a played season | below |
+
+**Where the draws fall** (`a8`, seed 104; `r24-07b2r5j/out/draws-104.json`)
+| Tag-up plays | Asked | `clean` drawn | Run | `luck` drawn |
+|---|---|---|---|---|
+| **from third, an outfielder has it** | 1,535 | **1,535** | 1,243 | **1,243** |
+| from third, an infielder has it | 515 | 0 | 5 | 0 |
+| from second, an outfielder; an infielder | 2,743; 1,034 | 0 | 978; 0 | 0 |
+| from first, an outfielder; an infielder | 4,037; 1,483 | 0 | 0 | 0 |
+
+- **Anywhere else in the season, hits included: 0 of either.** `tagupOdds` was asked 4,740 times and never moved the random stream.
+
+**3. My own decisions (each Claude's default)**
+- The unit tests ask through the game's own path (`B3.game.answer`, a fly put in play), not through a hand-set play, as 592a asks.
+- `draws.js` knows the two draws by their spread (.33 and .34), so another draw of the same spread would have shown under "anywhere else". None did.
+
+**4. Not verified**
+- 🚩 **Proof 2, on this build.** The sheet's own run has right field at -1.9, a tenth from its line of 2; it says to ask, not tune, if a rerun says -2.1. The runner session has the files.
+- The verdict itself. Seeds 555 to 560 weren't played here, and I didn't read seasons 104 to 107 for their numbers, only compared the files.
+
+**To test it:** `node tools/lib/audit/r24-07b2g1m/gameson.js tools/lib/audit/r24-07b2r5i/arms/a8.json`; `node tools/test.js ball`; the count's command is at the top of `tools/lib/audit/r24-07b2r5j/draws.js`.
+
+**For the architect:** `ARCHITECTURE.md` changed, so the docs version must be bumped. Nothing merged, no pull request.
+
+### 599a. The architect's ruling on 599: the build is accepted and merged, lever off. **The runner's clock's second try is in `js/` behind `BALL.clock`'s three new words; with them left out the game is today's to the byte.** The verdict (seeds 555 to 560) is the runner session's, after the sheet's proof 2, which the builder couldn't run (Dec 28, 2026)
+- **Replayed by me on the merged tree:** lever off `7aa3cff8`, all checks passed; `a5` `76e46f2a`; `a7` `6292362e`; **`a8` `0798a1eb`**; `g8` `eb4c1a9b`; m9 `02534c8c`; problems 0 in each; `node tools/test.js --jobs=4` all tests passed (402: 399 and 3 new); the boot check passed at both sizes. **The diff read against the sheet's part 3:** `cleanCatch` (one draw, a runner on third and an outfielder with the ball), `tagTimes` (`max(-xfer, home + clean)`), `tagup` (`luck` on the ball's arrival, an outfielder's throw to the plate only), `tagupAsk` (`plate`), one call in `game.js`; the rest is comments. Nothing else.
+- **592a's practices, kept by the builder:** the draws counted in a played season (1,535 of 1,535 asks from third with an outfielder's catch; 1,243 of 1,243 of those runs; 0 anywhere else, hits included; `tagupOdds` asked 4,740 times and never drew); the unit tests go through the game's own path; seasons 104 to 107 are the runner session's file for file (64 of 64).
+- **Open, and first in the runner session's order:** the sheet's proof 2 (MLB's flies through the game's own parts; right field was -1.9 against a line of 2). If a row passes 2, it stops and asks; nothing is tuned.
+- **Told before the verdict: in 597b.**
+- **Checks after the merge:** `state.md` lines added only; the tree searched for merge markers, none; `ARCHITECTURE.md` carries the row (docs version 553).
+
+## 596. Step 7b2g2: misses by kind and hard contact on the working bat (paper). **Misses: the timing's price charges what the hitter meant (the count), and a pitch's movement is charged twice, so each kind reads near MLB's while its parts are 10 points off both ways. Exit speed: nearly all of the miss is balls on the inner part of the plate, squared up 11 to 16 points of 100 too often. Homers: the working bat's extra is the balls it hits; the older extra is our flight on liners.** 🚩 And the ball leaves our bat more scattered than MLB's, hidden by a bat that varies less (Dec 28, 2026; `claude/r24-07b2g1b`; nothing in `js/`)
+
+Runs: `tools/lib/audit/r24-07b2g2/` (`out/*.txt`; the 2026 reads end in `-2026`). Seeds 567 to 572 read again as measurements; 104 to 107 for swaps and flight. Every number is measured unless it says *guess*. "Less" is ours less MLB, 2024-25. "Bench" is m9 on MLB's own pitches.
+
+### 1. Misses by kind (of 100 swings)
+| | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| MLB | 22.0 | 13.8 | 23.1 | 33.7 | 31.6 | 32.0 | 31.2 | 34.6 |
+| m9, our seasons | 20.2 | 13.7 | 22.5 | 32.2 | 32.2 | 32.8 | 33.7 | 33.7 |
+| Less: our pitches' part | -.4 | +.4 | -.1 | **-2.0** | .0 | +.4 | **+1.3** | -.6 |
+| Less: the bat's part | **-1.4** | -.5 | -.5 | +.6 | +.6 | +.4 | **+1.2** | -.3 |
+| 2026, the bat's part | -1.4 | -.3 | -1.9 | -.1 | +.3 | +.1 | **-.1** | -.9 |
+
+- **Four-seamers' shortage is the bat's, both sets of years.** Sliders' is our pitches (swung at too high).
+- 🚩 **Change-ups' excess isn't firm as the bat's: on 2026 all of it (+2.1) is our pitches.** 595a's guess about change-ups is right on 2024-25 only.
+- **Causes, by size:**
+  - **The count is in the price.** Hitters mean to be later with two strikes, and m9 bills them for it. Four-seamers: -3.6 at 0-0, +2.9 at 0-2. With the count left out of the price, their miss by strikes falls from 2.0 to 1.1 and change-ups' and splitters' from 2.5 to .8. **Breaking balls get worse (.9 to 2.0), sinkers too (1.0 to 1.5).**
+  - **Movement is charged twice:** once by the timing, again by the pitch's quality (`move`, the read). Change-ups less MLB by rise, low to high: +12 +7 +4 0 -4 -10. Sliders and sweepers -5 to +10. *r1 does it too.* With quality set to 1 and any read, slow pitches follow MLB within about 1.
+  - **MLB's four-seamers are missed when they rise past that pitcher's own usual:** -3.6 (4 in under it) to +6.1 (4 in over); 2026 -2.9 to +7.4. Ours is flat: -4.7 to -.2.
+  - **Too early is priced too high on the slowest pitches:** change-ups -4 at small gaps, +14 at 13 to 16 mph under his fastball. MLB is nearly flat, and so was r1. **This one is m9's own.**
+  - **No cause found: four-seamers above the zone, -8.5** (9 of 100 swings, about half of the kind's shortage; r1 -3.0). No price I tried moves it.
+- **Spread between hitters, MLB \| m9:** four-seam 7.1 \| 6.4, slider 6.6 \| 7.7, change 7.9 \| 8.3. **Between pitchers:** slider 7.4 \| 5.8, curve 7.4 \| 4.9, change 7.8 \| 8.2.
+
+### 2. Exit speed, squared up, homers
+- **The shape:** too few at 60 to 85 mph, too many at 90 to 110. Percentiles +.8 to +1.1 from the 10th to the 40th, +.3 at the 90th. The fit: m9 2.75, r1 1.83, bench 2.14. Of 100 fair balls:
+
+| | MLB | m9 less | r1 less |
+|---|---|---|---|
+| Squared up | 65.8 | **+4.1** | +1.8 |
+| 95 up | 39.3 | +2.3 | +.9 |
+| Hard flies (95 up, 20 to 40) | 12.1 | +.1 | -.8 |
+| Squared up, .3 to .8 ft inside | 59.9 | **+10.9** | +10.4 |
+| Squared up, .8 ft inside and more | 31.1 | **+15.5** | +21.3 |
+| Squared up, outer edge (.8 ft and more away) | 47.0 | -2.5 | -2.6 |
+
+- **It's the jam's price (578a), now sized on every swing.** With MLB's speeds on the .3 to .8 ft inside balls alone, m9's fit is **1.37**, under the 1.8 gate. *2026: 3.30 to 1.94, so not under it there.*
+- 🚩 **r1 looks better by two wrongs:** the same swap makes r1 worse (1.83 to 2.34). Its soft middle hid its kind inside.
+- By kind squared up: cutters +9.4, sinkers +6.4, sliders +5.7, curves -3.2. High balls (2.6 to 3.1 ft) alone mended: 1.68.
+- **Hitters' spread in exit speed 2.03, MLB 2.29: mostly bat speed** (on fair balls 2.45, MLB 2.72). The share they keep is close (1.56, 1.62).
+- **Homers of 100 fair balls: MLB 4.45, m9 5.00, r1 4.69.**
+
+| Less MLB | In all | The balls hit | The same ball leaves more |
+|---|---|---|---|
+| m9 | +.56 | **+.33** | +.23 |
+| r1 | +.25 | -.06 | **+.31** |
+| 2026: m9; r1 | +.55; +.23 | +.51; +.11 | +.04; +.12 |
+
+- **The bat's part:** too many balls at 97 to 107 mph, launch 28 to 40, pulled past 15 degrees or the other way past 15.
+- **The rest is the ball's, not the bat's:** at launch 20 to 28 and 100 to 107 mph ours leave 3 to 7 of 100 more. Hard flies on MLB's mix of balls: MLB 27.7, ours 29.9; **our flight +1.7, our fences +.4** (2026: +.8, +.3).
+- 🚩 **Three pairs cancel in our flight:** liners and flies carry 3 to 7 ft too far to center and the other way while high pulled flies fall 5 to 7 ft short; liners leave too often while flies over 40 degrees leave too seldom (-3 to -13 of 100); and those high hard balls are themselves too many (40 up: 2.5 of 100 fair, MLB 1.7).
+- Hard flies leave, pulled to the other way: MLB 71 56 24 13 17 21 of 100, m9 72 57 30 16 20 **33.**
+
+### 3. Hard low balls' direction (launch under 10, 85 up; infielders' marks put right)
+| Pulled, degrees, 10 25 50 75 90 | MLB | m9 less |
+|---|---|---|
+| Right-handed bats | -16.3 .0 17.5 29.4 37.9 | -1.7 -2.6 **-3.5** -2.6 -1.8 |
+| Left-handed bats | -14.5 1.6 18.1 30.6 37.9 | -2.0 -2.2 **-2.1** -1.8 -.4 |
+
+- **One fault for both hands: too much to the middle.** 2026: -3.3, -2.2. The two gates' opposite signs are only right field's sign.
+- **Where it comes from** (each part given MLB's share in turn): the bat's direction 1.4 of the 3.5 and 1.2 of the 2.1; how far off center it's met, about .7 and .4; **the rule that sends the ball on, 1.5 and .5.**
+- **By place:** the bat's part is high pitches (2.5 ft up): -1.7 to -2.7. Low ones are over-pulled (+1 to +3). On slow pitches our direction falls too fast with height: change-ups touched +4.0 low to -3.8 high. *A pair inside the kind; the middle hides it.* On cutters the shape is a bow: +3.8, -1.2, +3.0.
+- By speed: worst at 105 up (-5.7, -5.5).
+- **So it's only partly the pair gates' miss.** Those read all touched balls, and there the bat's middle is about right.
+- 🚩 **The rule scatters the ball too much.** What the bat doesn't explain: MLB **8.0 degrees**, Savant's own error included; ours **10.1 with no error added.** At 85 to 90 mph 8.6 against 12.2. **It cancels with a bat that varies less than MLB's (11.1 as played, 11.9 tracked),** so the low balls' whole spread reads right. *Guess at the cause: 534 fitted it on written directions, which scatter 8.6 where the same balls put right scatter 7.4.*
+
+### 4. Against the other hand: is the timing too flat by speed? **Yes, and too steep against the same hand**
+Degrees of pull for each mph under his usual fastball, place held (error)
+
+| | RvR | RvL | LvL | LvR |
+|---|---|---|---|---|
+| MLB | 1.05 (.02) | .95 (.02) | 1.02 (.04) | .87 (.03) |
+| m9 | 1.10 | **.81** | 1.13 | .80 |
+| MLB 2026 (m9's as above) | 1.06 | .91 | 1.06 | .83 |
+
+- **A pair by hand:** the four together look right. RvL is the firm one (6 errors; 2026 3). LvR isn't past luck on 2026.
+- **It is about half the story.** RvL sinkers: +1.7 in the seasons, +.6 on MLB's pitches, and most on inside ones (+2.7).
+- **Sliders too little pulled are partly our pitches.** RvL sliders' mean -1.1 = pitches -2.8, bat +1.8. LvR -1.5 = -.7 and -.7. *This split leans on a fitted curve; on 2026 it reads -1.7 and -.2, so the pitches' sign holds and the bat's size doesn't.*
+
+### 5. Short reads
+- **Deep contact as a held-back swing:** not tested further. It can't be seen in misses (no place), and the inside price above comes first. Open.
+- **A tired pitcher:** when his fastball is 1 mph under his usual that day, MLB's hitters meet his slow pitches .36 in deeper (.04); if they timed today's fastball it would be .54, if his usual, 0. **So hitters go about two thirds of the way to today's fastball** (2026 three quarters); m9's hitters go none. Small: our tired pitchers lose about .3 mph on average.
+- **578a's items:** the corner's jam is part 2's. The spread along the bat (5.9 against 4.6 in) and `per` (.753 against .62) weren't read again; both belong in one fit with the jam's price.
+- **The stance's tie** (.63 against .44, 593): the bench's only. It moves no ball. No build.
+- **The camera's error:** the gates add 3.8 degrees. With it a degree of the bat moves our low balls 1.08; MLB's 1.21 to 1.25; with none, 1.22. *That leans to a smaller error, as answer 14 says, but only if our rule's own slope is right, so it proves nothing alone.* A smaller one would make our 10ths worse (+1.1 to +1.5 at 2.5 degrees).
+
+### 6. Pairs that cancel (mend neither side alone)
+1. Four-seamers by strikes: too few early, too many at two.
+2. Slow pitches by rise: too many that drop most, too few that drop least.
+3. Change-ups by gap: too few near his fastball, too many far from it.
+4. **The double charge against pitchers' spread:** cutting quality on sliders and curves shrinks a spread already short (5.8 against 7.4).
+5. r1's exit speed: a soft middle against a kind inside. m9 mended one half.
+6. Flight: center and the other way too far, pulled high flies too short.
+7. Homers by launch: too many liners out, too few high flies; and too many high hard flies hit.
+8. The ball's scatter off the bat against the bat's own spread.
+9. The timing's slope: same hand too steep, other hand too flat.
+10. Direction by height on slow pitches: low over-pulled, high under-pulled.
+
+### 7. Candidates for a sheet (nothing built; what I'd tell is a bench reading or marked *guess*)
+| | Mends | Could break | I'd tell |
+|---|---|---|---|
+| **A. The jam's price,** refitted with `along`'s spread and `per` together, on averages by location | Squared up inside, the shape, part of homers | Fouls near the hands, r1's old balance, grounders | Fit 2.75 to about 1.4 (2026 about 1.9); squared up +4.1 to about +1; homers down, *size not told* |
+| **B. The count out of the price,** fastballs and change-ups only | Four-seamers and change-ups by strikes | Breaking balls and sinkers if done for all | By strikes 2.0 to 1.1, 2.5 to .8; levels unmoved |
+| **C. Movement charged once:** quality out of misses on slow pitches, a pitcher's own part put in its place | Slow pitches by rise | Pitchers' spread; what a "good" pitch is worth | Change-ups by rise from ±12 to about ±1 |
+| **D. A smaller price for very early** (.6 at 11 mph and more) | Change-ups by gap 4.4 to 2.3, curves 2.1 to 1.6 | Sweepers -2 | Change-ups' level -.7 |
+| **E. A four-seamer's rise against his own usual** | MLB's slope by it | The spread between pitchers | *No size: not tried* |
+| **F. The ball's direction rule** refitted on directions put right, the camera's error inside the fit, with the bat's spread | Low balls to the middle; scatter 10.1 to about 8 | Every pair gate's reading, the infield's rows | Low balls' middle about 1.5 and .5 nearer MLB; *the bat's share stays* |
+| **G. Liners' and high flies' carry** (the ball's, not mine) | Homers at 20 to 28 | Doubles, outfield catches | Homers about -.2 of 100 fair, r1 too |
+
+**My order (Claude's default): A, then B with D, then C, then F.** A mends the most and touches the fewest gates that pass.
+
+**Told before and got:** the step told nothing for seasons. 578a said the jam is the price: holds on all swings. 595a's two guesses: four-seamers right; change-ups right on one set of years only. The slope against the other hand: right for RvL.
+
+**Defaults (Claude's):** the pitch's and the bat's part of misses split by a smooth curve of MLB's own swings; "hard" is 95 up; low balls' MLB directions put right as 540a does (Savant's files fetched again, outside the repository); the distance of a homer read by flying the same ball with no fence.
+
+**Not sure of**
+- A's `2.75 to 1.4` puts MLB's speeds in by hand. A rule won't match that well.
+- The pitches' part leans on the curve, most on sweepers, splitters and cutters.
+- The low balls' three parts are taken in order, so they overlap a little.
+- Our flight was read on four seasons, all parks but Montreal's; MLB's distance is Savant's estimate.
+
+**For an outside question (no cause found):** four-seamers above the zone missed too seldom; why MLB's hitters miss a four-seamer by its rise past *that pitcher's* usual and not other kinds; cutters' direction by height.
+
+**Checks:** nothing in `js/` changed; `gametest.js 1000 7`: all checks passed, checksum `7aa3cff8`.
+
+### 596a. The architect's ruling on 596: accepted. **Three foundations under the totals now have causes with sizes: exit speed's shape is the jam's price (balls on the inner part squared up 11 to 16 of 100 too often); misses by kind are right in the middle and 10 points off both ways inside (the count billed as a mistake, movement charged twice); and the ball leaves our bat more scattered than MLB's (10.1 degrees against 8.0), hidden by a bat that varies less.** One goes to a sheet now: the jam's price. The flight's part goes to the ball session. The misses' price waits for one fit, not three patches (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`).** *Not replayed by me; the swings are in the session's container.*
+- **The measures, whole shapes:**
+  - **Exit speed:** too few at 60 to 85 mph, too many at 90 to 110; percentiles +.8 to +1.1 from the 10th to the 40th, +.3 at the 90th; fit 2.75 (r1 1.83; gate 1.8). Squared up of 100 fair: +4.1 in all; **+10.9 at .3 to .8 ft inside, +15.5 farther in,** -2.5 at the outer edge. MLB's speeds put on the inside balls alone: fit 1.37 (2026: 3.30 to 1.94). 🚩 **r1 looked better by two wrongs** (the same swap makes r1 worse, 1.83 to 2.34): m9 mended one of a pair, and this is the other.
+  - **Misses by kind, the bat's part:** four-seamers -1.4 in both sets of years; change-ups +1.2 on 2024-25 and -.1 on 2026 (**my 595a guess on change-ups holds on one set only**). Inside the kinds: four-seamers -3.6 at 0-0 and +2.9 at 0-2; change-ups +12 to -10 from most drop to least; change-ups -4 near his fastball and +14 far under it. Between pitchers our spread is short on sliders (5.8 against 7.4) and curves (4.9 against 7.4).
+  - **Homers of 100 fair balls +.56:** +.33 the balls hit (the bat: too many at 97 to 107 mph, 28 to 40 degrees), +.23 the same ball leaving more (the flight, in r1 too). On 2026 the split is +.51 and +.04, **so the flight's part isn't firm.**
+  - **Hard low balls:** one fault for both hands, 3.5 and 2.1 degrees too much to the middle, worst at 105 up. Of right-handers' 3.5: the bat's direction 1.4 (high pitches), off-center .7, **the rule that sends the ball on 1.5.**
+  - **The timing's slope by speed:** against the other hand too flat (RvL .81 a mph against .95), against the same hand a little steep (1.10 against 1.05). My guess in 595a holds for RvL and is about half of the sinkers' miss.
+- **Ten pairs that cancel are named in the report's part 6; I rule by them:**
+  - **A (the jam's price) goes to a sheet, alone, now.** It is the unmended half of a pair m9 half-mended, its cause was named in 578a and holds on every swing, and it sits under exit speed, the homers' bat part and squared-up. *It is 7b2g2's first try, on its own gate (exit speed's fit 1.8) and fresh seeds, not the bat's third try on direction.*
+  - **B, C, D and E (the misses' price) don't go as listed.** "The count out of the price, for fastballs and change-ups only" mends two kinds and worsens breaking balls and sinkers: a patch by kind, so the cause isn't whole yet. Movement charged twice (C) is real and touches what a pitch's quality is worth, **which is Mastery's job by the owner's choice; and cutting it shrinks pitchers' spread, already short.** They are one thing, the price of a miss, and get **one paper with one fit (7b2g3), after A,** with pitchers' and hitters' spreads as gates beside the levels.
+  - **F (the ball's direction rule refitted on directions put right, its scatter with the bat's spread)** is the infield's row and half of pair 8. **It waits for A and for the infield's rulers,** since it changes every direction gate's reading; queued as 7b2g4. *If the guess is right (534 fitted on written directions, which scatter 8.6 where the same balls put right scatter 7.4), it is the same mistake as the infield bench's aim: a written direction taken as the truth.*
+  - **G (the flight) is the ball session's: paper 7b2h6,** to check the reading on its own ruler with controls before anybody mends it. Three pairs cancel inside it (center and the other way too far against pulled high flies too short; liners out too often against high flies too seldom; too many high hard flies hit), and MLB's distance for a homer is Savant's estimate, not a landing.
+- **No cause found, for an outside question (after 15 and the infield's records question):** four-seamers above the zone are missed 8.5 of 100 too seldom (r1 -3.0), and MLB's hitters miss a four-seamer by how far it rises past *that pitcher's own* usual (-3.6 to +6.1), where ours is flat. *A gap MLB shows and our game lacks: a hitter's eye set to this pitcher's ball.*
+- **A tired pitcher (a read):** MLB's hitters go two thirds of the way to today's slower fastball; m9's go none. Small (our tired pitchers lose .3 mph); logged for the misses' paper.
+- **Told by me before A's sheet (scratch seasons, 2024-25's rows):** exit speed's fit 1.6 to 2.1 (6 in 10; a rule won't reach the hand-set 1.4); squared up less MLB +1 to +2.5; inside third +3 to +7; homers 1.20 to 1.27 a team-game; pair gates failed within 2 of today's count; fouls of 100 touched 50.5 to 52. *2026: the fit stays over 1.8 (6 in 10).*
+- **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
+## 600. The verdict on the runner's clock's second try (7b2r5j, seeds 555 to 560): **every gate passes, A1 to A7, none within its error. MLB's outs come where ours do, within luck. Two named faults stand: ours choose by their legs (75.6 of 100 slow, 86.7 fast; MLB 81.1, 83.1), and second to third with one out is 6 too high** (Dec 28, 2026; the runner session, `claude/r24-07b2r4`; paper, nothing in `js/`)
+- **Played once,** `a8` and `g8`, from the builder's `js/` (`df1ecf32`; the merged work branch's `js/` is the same, file for file). Hashes of the 96 files pushed before any was opened (`tools/lib/audit/r24-07b2r5j/out/hashes-555-560.txt`). Nothing fitted, no line moved. MLB: 2024 to 2026, Denver and Montreal out.
+
+**The gates, as written (`r24-07b2r5/gates.md`; "less `g4`" read less `g8`)**
+
+| | MLB | told (597) | **six seasons** (error) | within | room, in errors | |
+|---|---|---|---|---|---|---|
+| A1 home, none out | 79.3 | 78.1 | **78.5** (.8) | 5 | 5.1 | **pass** |
+| A1 home, one out | 83.5 | 82.4 | **83.4** (.5) | 5 | 10.3 | **pass** |
+| A2 left | 79.6 | 80.1 | **81.2** (.8) | 6 | 5.8 | **pass** |
+| A2 center | 88.3 | 88.3 | **89.5** (.6) | 6 | 8.5 | **pass** |
+| A2 right | 77.4 | 74.1 (eight seasons 74.7) | **74.6** (.8) | 6 | 4.0 | **pass** |
+| A3 home, outs of tries | 2.3 | 2.2 | **2.3** (.2) | 2 | 11.0 | **pass** |
+| A4 third, none out | 39.2 | 39.0 | **38.7** (.6) | 5 | 7.2 | **pass** |
+| A5 left | 13.7 | 12.5 | **12.3** (.7) | 6 | 6.1 | **pass** |
+| A5 center | 45.9 | 48.9 | **48.0** (1.1) | 6 | 3.6 | **pass** |
+| A5 right | 53.4 | 54.0 | **54.5** (1.8) | 6 | 2.8 | **pass** |
+| A6 first to third; second to home; first to home on a double | 0 | -.5 -.4 +.1 | **+.1 +.0 +.4** (.4 .7 .7) | 3 | 6.7 4.2 3.9 | **pass** |
+| A7 singles | 0 | +.017 (eight pairs) | **+.001** (.018) | .06 | 3.4 | **pass** |
+| A7 doubles | 0 | -.007 | **-.003** (.010) | .03 | 2.7 | **pass** |
+| A7 triples | 0 | -.000 | **+.002** (.003) | .012 | 2.9 | **pass** |
+| A7 double plays | 0 | -.003 | **+.010** (.006) | .03 | 3.3 | **pass** |
+
+*Beside the gate, never in its place: singles with a runner on third +.004 (.007).*
+*The first try (part A, seeds 549 to 554) missed A2 in left, and had every row high.*
+
+**The reads (not gates)**
+
+| | MLB | told | six seasons | without the clock (`g8`) |
+|---|---|---|---|---|
+| where the outs come, of 100: under -.2, -.2 to .2, .2 to .4, .4 to .8, over .8 | 9 22 41 24 4 | 7 35 22 34 3 | **5 34 24 25 12** (164 outs) | |
+| ... as one line, a gap as large by luck | | .51 | **.33** (part A: under 1 in 1,000) | |
+| the choice: half go at, width; width inside a distance | +.12, .41; .56 | +.13, .45; .59 | **+.14, .42; .46** | +.37, .20; .25 |
+| 🚩 tries: under 27 ft/s; 27 to 28.3; 28.3 up | 81.1 82.6 83.1 | 76.2 81.0 86.7 | **75.6 83.1 86.7** | 71.1 76.7 81.3 |
+| ... outs of their tries | 2.1 2.7 2.0 | 2.6 1.9 2.1 | **3.2 2.0 2.0** | 3.3 3.0 2.5 |
+| 🚩 tries across (60 to 90 degrees), within .6 s | 74.3 | 65.1 | **66.9** (2.2) | 51.2 |
+| 🚩 *open:* third, one out | 26.6 | 33.9 | **32.7** (.5): 6.0 over | 33.4 |
+| 🚩 *open:* third, outs of tries | 3.7 | 1.3 | **1.1** (.1) | 5.5 |
+| tries, caught 220 to 260 ft; 260 to 300 | 35.7; 87.4 | 40.4; 86.6 | **42.1; 86.5** | 11.0; 82.3 |
+| outs of tries home, left center right | 2.5 1.2 3.7 | 2.4 1.4 3.0 | **2.1 1.8 3.2** | 3.1 1.9 4.3 |
+
+- 🚩 **The speed fault cancels inside right means:** slow runners 5.5 of 100 too few, fast ones 3.6 too many; the climb is 11.1 (MLB 2.0). The clock didn't make it (`g8` climbs 10.2) and doesn't mend it.
+- 🚩 **At 220 to 260 ft ours still go 42.1 against 35.7,** on 1,295 flies. Part A went 53.4 there on today's bat.
+- **Runs +.058 (.026 by counting) and homers +.023 (.009) against `g8`:** past two errors, and the clock can't make a homer. The four told seasons said +.012 and -.011. *I read them as luck.* The clock's own mark, sacrifice flies: +.009 (.002).
+
+**Which columns each read uses (asked in the ruling).** The recorders write a fly's row at the catch, before `cleanCatch` draws, so their `true` and `est` lack how cleanly it was caught.
+- A1 to A6 and every try and out: whether the game sent the runner and where he ended, filled in after the play. **Whole.**
+- A7, runs, homers: the played pitches' file. **Whole.**
+- Seconds to spare (the choice, across, the outs' places): the reader's own, from the ball, the usual spot, the arm and the legs, the same way as MLB's. **They never held that draw, on either side.**
+- **No read of the verdict uses `true` or `est`,** so none had to be taken from the play itself. Proof 2 did need the draw, and took it from the built game.
+
+**Proof 2, and the architect's ruling to play** (`r24-07b2r5j/proof2.md`)
+- MLB's flies through the built game's own parts: right **-2.02** (.01), past the line of 2; none out -.40, one out +.43, left +.36, center +1.88. **I stopped and asked.** *My slip: 589's "-1.9" was a single run; on 16 runs it is -2.03.*
+- **The architect's ruling, not mine: play.** (1) Proof 2 is the sheet's own, that the built parts give what the fit gave, not one of gates A1 to A7, and that is shown (-2.02 against -2.03, the hashes match, the draws' sd .326). (2) The line of 2 was drawn beside a single run; the fit's truth was -2.0 all along, against MLB's own luck of 1.1; no gate's line moves and nothing is tuned. (3) Right field is judged by A2 in seasons, with 3.5 errors of room.
+- **Added by the architect to 7b2r6's named faults:** on MLB's own flies the fit tries too seldom to right (-2.0) and too often to center (+1.9). Something by field is missing (the arm by field, or how the throw's line crosses the runner's: a guess). *The verdict's seasons say the same: -2.7 and +1.3.*
+
+**Told and got.** Gates: 597's told rows all held within 1.4 errors of both sides together. Speed's climb, across, the open rows, the outs' line: as told. Outs over .8 s: told 3 of 100, got 12; MLB has 4 (as one line, inside luck).
+**My defaults:** the hashes pushed before the read; `pairs.py` is `eight.py` with the verdict's seeds.
+**What I'm not sure of:** whether what he "sees" is seen (589); the unseen luck's size (.34, error .09), which A1 to A3 can't judge; the cause of the speed fault.
+**Checks:** nothing in `js/`. The builder ran the tests (599) and the architect replayed the checksums; I ran neither `test.js` nor the boot check. **Next:** the architect's ruling on the try.
+
+### 600a. The architect's ruling on 600: **the runner's clock passes on its second try.** Every gate A1 to A7 is met on six fresh seasons (555 to 560), none within its error (least room 2.7 errors), and where the outs come is now MLB's within luck (.33; the first try's was under 1 in 1,000). The lever stays off with the rest of step 7b2 until all of it is switched on together. Two named faults stand and go to 7b2r6 (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`); the goal is passed** (charter 5.11 R5: six fresh, unfitted seeds, played once; hashes pushed before any was opened). *Replayed by me: the build's checksums and tests (599a), not the six seasons, whose files are the runner session's.*
+- **The measure (tries of 100 chances; error; MLB):** home, none out 78.5 (.8; 79.3), one out 83.4 (.5; 83.5); left, center, right 81.2 89.5 74.6 (79.6 88.3 77.4); outs of tries 2.3 (.2; 2.3); third, none out 38.7 (39.2), by field 12.3 48.0 54.5 (13.7 45.9 53.4). The choice itself: half go at +.14 s with a width of .42 (MLB +.12, .41; without the clock +.37, .20). **The width was the first try's fault and is mended; the middle follows.** Side-effects (clock on less off): singles +.001 (.018), doubles -.003, triples +.002, double plays +.010 (.006).
+- **Faults that cancel inside right means, named, not mended by this and not made by it:**
+  - **Speed:** slow runners try 75.6 (MLB 81.1), fast 86.7 (83.1): a climb of 11.1 against MLB's 2.0. Without the clock it is 10.2.
+  - **Field (on MLB's own flies, proof 2, and in seasons):** right too seldom (-2.0; -2.7), center too often (+1.9; +1.3).
+  - **Depth:** flies caught at 220 to 260 ft tried 42.1 against 35.7.
+  - **Where the outs come, at the far end:** 12 of 100 outs with over .8 s to spare (MLB 4), inside luck as one line; watched, since both lucks are plain bell curves.
+- **Open rows, out of the gates as written, to 7b2r6:** second to third with one out 32.7 (MLB 26.6); third's outs of tries 1.1 (3.7); across 66.9 (74.3).
+- **Checks only:** runs +.058 (.026) and homers +.023 (.009) over the same seasons without the clock. The clock can't make a homer, and the eight told pairs read +.012 and -.011; fourteen pairs together are inside luck. *Read as the seasons parting after the first new draw.*
+- **Told before (597b) and got:** every gate passes: right. None out 76.5 to 79.5: right (78.5). One out 81.5 to 83.5: right (83.4). Right field 73 to 76.5: right (74.6). Center 87 to 89.5: right, at the edge (89.5). Outs of tries 1.6 to 2.8: right (2.3). Third 37.5 to 40.5: right (38.7). Singles within .04: right. The outs' line over .05: right (.33). *All right, and no credit for it: I told them from eight seasons of the same arm. The useful telling was 589's, before any season.*
+- **What I take from the try:** the first try failed on a width nobody had measured (how much of MLB's scatter the runner sees); the second fitted the seen and unseen parts once, on MLB's flies, held the gates of the first, and told its table twice before it was played. **"Seen" is still a name, not a proof (589).**
+- **The working base for builds dispatched from now: `tools/lib/audit/r24-07b2r5i/arms/a8.json`** (g4's ball, the working bat, the clock). Papers under way stay on `g8.json`; the clock touches only tag-ups from third.
+- **Next for the runner, in order:** 7b2r5e (the score: +.18 s when behind by 3 or more from the 4th inning; a small sheet), then part B's paper (B2, B5, B6) and 7b2r5b, then 7b2r6 with the faults above. The runner session's context is nearly spent: it says first whether it can carry a sheet; if not, its hand-over note starts a fresh session.
+- **Seeds 555 to 560 are spent.**
+- **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.

@@ -1,0 +1,43 @@
+MLB fair balls 228271, homers of 100 4.45, distance known 100, homers' distance 10 50 90 364 398 429, sprays 10 50 90 -40 -6 33
+m9 fair balls 731150, homers of 100 5.00, distance known 0, homers' distance 10 50 90 . . ., sprays 10 50 90 -42 -7 33
+r1 fair balls 724055, homers of 100 4.69, distance known 0, homers' distance 10 50 90 . . ., sprays 10 50 90 -42 -6 34
+
+## homers of 100 fair: the balls' part and the flight's and fences' part (cells of speed, launch, direction; both orders averaged)
+  m9: +0.56 in all = the balls +0.33, the rate at the same ball +0.23
+     by speed [0, 88, 92, 95, 97.5, 100, 102.5, 105, 107.5, 110, 125]: balls -0.00 +0.00 +0.00 +0.03 +0.05 +0.10 +0.11 +0.08 +0.01 -0.04 | rate -0.00 -0.01 -0.02 -0.04 -0.01 +0.06 +0.11 +0.07 +0.05 +0.03
+     by launch [-90, 16, 20, 24, 28, 32, 36, 40, 45, 90]: balls -0.00 -0.01 -0.01 -0.03 +0.07 +0.14 +0.11 +0.05 +0.00 +0.00 | rate +0.00 +0.05 +0.18 +0.11 +0.03 -0.02 -0.06 -0.05 -0.01 +0.00
+     by direction, pull + [-90, -30, -15, 0, 15, 30, 90]: balls +0.23 +0.11 +0.01 -0.10 -0.06 +0.17 -0.03 | rate +0.03 -0.02 +0.05 +0.15 +0.03 -0.01 +0.00
+  r1: +0.25 in all = the balls -0.06, the rate at the same ball +0.31
+     by speed [0, 88, 92, 95, 97.5, 100, 102.5, 105, 107.5, 110, 125]: balls +0.00 -0.00 +0.00 +0.02 +0.02 +0.02 +0.00 -0.05 -0.04 -0.03 | rate -0.00 -0.01 -0.03 -0.03 -0.00 +0.06 +0.13 +0.10 +0.05 +0.03
+     by launch [-90, 16, 20, 24, 28, 32, 36, 40, 45, 90]: balls +0.00 -0.01 -0.05 -0.10 -0.06 +0.06 +0.07 +0.02 +0.00 +0.00 | rate +0.00 +0.07 +0.22 +0.12 +0.02 -0.01 -0.06 -0.05 -0.00 +0.00
+     by direction, pull + [-90, -30, -15, 0, 15, 30, 90]: balls +0.20 +0.09 -0.02 -0.15 -0.20 +0.04 -0.03 | rate +0.03 -0.01 +0.04 +0.13 +0.06 +0.06 +0.00
+
+## hard flies (95 up, 20 to 40): share of 100 fair; homers of 100 of them; distance, middle
+  MLB 12.14; 34.9; 373 | by direction (pull + 30 up, 15 30, 0 15, -15 0, -30 -15, under): share 17 20 21 20 14 7; homers 71.1 55.8 23.9 12.8 16.8 21.2; distance 375 385 383 373 356 338
+  m9 12.23; 38.7; nan | by direction (pull + 30 up, 15 30, 0 15, -15 0, -30 -15, under): share 18 19 18 19 15 11; homers 71.9 56.9 29.7 15.7 20.4 33.0; distance . . . . . .
+  r1 11.32; 39.0; nan | by direction (pull + 30 up, 15 30, 0 15, -15 0, -30 -15, under): share 18 19 18 19 15 11; homers 73.5 56.6 28.7 15.7 21.4 34.1; distance . . . . . .
+
+## the flight alone: distance at the same ball, ours less MLB's (ft), by speed and launch; direction within 45
+  launch 16 to 20 | +nan +nan  +0.0 | +nan +nan  +0.0 | +nan +nan  +0.1 | +nan +nan  +0.2 | +nan +nan  +0.1 | +nan +nan  +1.9 | +nan +nan  +2.5
+  launch 20 to 24 | +nan +nan  -0.6 | +nan +nan  -0.2 | +nan +nan  +2.3 | +nan +nan  +5.4 | +nan +nan  +6.6 | +nan +nan  +5.6 | +nan +nan  +2.7
+  launch 24 to 28 | +nan +nan  -1.4 | +nan +nan  +2.9 | +nan +nan  +7.4 | +nan +nan  +7.4 | +nan +nan  +3.9 | +nan +nan  +0.6 | +nan +nan  +0.7
+  launch 28 to 32 | +nan +nan  +0.7 | +nan +nan  +3.6 | +nan +nan  +6.1 | +nan +nan  +8.2 | +nan +nan  +5.0 | +nan +nan  +0.6 | +nan +nan  +0.1
+  launch 32 to 36 | +nan +nan  +0.6 | +nan +nan  +2.8 | +nan +nan  +3.1 | +nan +nan  +5.1 | +nan +nan  +1.4 | +nan +nan  +1.8 | +nan +nan  +3.4
+  launch 36 to 40 | +nan +nan  -1.4 | +nan +nan  +0.6 | +nan +nan  -0.8 | +nan +nan  -2.0 | +nan +nan  -2.6 | +nan +nan  -4.9 |      .        
+  launch 40 to 45 | +nan +nan  +0.1 | +nan +nan  -2.1 | +nan +nan  -2.4 | +nan +nan  -3.2 | +nan +nan -12.6 |      .         |      .        
+  (each: middle, 10-to-90 spread, homers of 100; speeds from [95, 97.5, 100, 102.5, 105, 107.5, 110])
+
+## the fences alone: homers of 100 by distance and direction in the field (left -45 to right 45)
+  -45 to -30 MLB     6    33    78    97   100   100   100 | m9     .     .     .     .     .     .     .
+  -30 to -15 MLB     0     2    16    52    87    98   100 | m9     .     .     .     .     .     .     .
+  -15 to +0 MLB     0     0     0     3    21    70    98 | m9     .     .     .     .     .     .     .
+  +0 to +15 MLB     0     0     0     2    26    74    92 | m9     .     .     .     .     .     .     .
+  +15 to +30 MLB     0     2    16    57    89    98   100 | m9     .     .     .     .     .     .     .
+  +30 to +45 MLB    11    43    80    99   100   100   100 | m9     .     .     .     .     .     .     .
+
+## where our 95 up balls go by launch, of 100 fair
+  MLB 21.38  3.21  3.13  2.93  2.48  1.91  1.40  1.14  1.73
+  m9 22.03  3.20  3.05  2.80  2.50  2.12  1.71  1.65  2.54
+  r1 22.33  3.05  2.90  2.65  2.26  1.92  1.55  1.44  2.13
+
+parks: homers of 100 fair 0 25 50 75 100: m9 4.12 4.82 5.02 5.23 6.04 | MLB 3.21 4.12 4.52 4.76 5.77

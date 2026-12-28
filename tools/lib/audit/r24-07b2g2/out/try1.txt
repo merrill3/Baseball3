@@ -1,0 +1,158 @@
+[-4, 0, 3, 6, 11, 17] [9.7787, 9.7787, 16.777050000000003, 23.7754, 18.037081818181818, 11.1511]
+m9                              21.58  14.11  22.81  33.45  32.12  31.87  31.47  34.72
+the count left out              21.54  14.33  22.75  33.41  32.42  31.91  31.50  34.90
+count, half the rise            21.92  14.29  22.80  33.76  33.50  33.71  31.63  35.11
+count, all the rise             22.34  14.29  22.87  34.34  34.68  36.67  31.88  35.67
+count, all rise and break       22.69  13.85  22.84  34.32  34.47  36.76  31.67  35.58
+early price down past 9 mph     21.58  14.11  22.73  32.88  30.15  30.59  30.82  34.17
+count; early price down         21.54  14.33  22.64  32.85  30.50  30.63  30.79  34.26
+
+FF by strikes [0, 1, 2, 3]
+   MLB                              22.0   23.2   21.4
+   m9                               -2.4   -1.9   +1.9 | rms 2.0
+   the count left out               +0.5   -1.9   -0.5 | rms 1.1
+   count, half the rise             +0.9   -1.6   -0.1 | rms 1.0
+   count, all the rise              +1.3   -1.2   +0.4 | rms 1.0
+   count, all rise and break        +1.6   -0.8   +0.7 | rms 1.1
+   early price down past 9 mph      -2.4   -1.9   +1.9 | rms 2.0
+   count; early price down          +0.5   -1.9   -0.5 | rms 1.1
+
+SI by strikes [0, 1, 2, 3]
+   MLB                              13.7   13.9   13.3
+   m9                               -0.4   +1.6   +0.1 | rms 1.0
+   the count left out               +1.9   +1.0   -1.5 | rms 1.5
+   count, half the rise             +1.9   +1.0   -1.6 | rms 1.5
+   count, all the rise              +1.8   +1.0   -1.4 | rms 1.4
+   count, all rise and break        +1.4   +0.1   -1.4 | rms 1.1
+   early price down past 9 mph      -0.4   +1.6   +0.1 | rms 1.0
+   count; early price down          +1.9   +1.0   -1.5 | rms 1.5
+
+FC by strikes [0, 1, 2, 3]
+   MLB                              24.1   22.0   23.1
+   m9                               +0.1   +0.0   -1.0 | rms 0.5
+   the count left out               -0.1   +0.2   -1.3 | rms 0.7
+   count, half the rise             +0.0   +0.2   -1.2 | rms 0.6
+   count, all the rise              +0.2   +0.3   -1.2 | rms 0.7
+   count, all rise and break        +0.2   +0.3   -1.3 | rms 0.7
+   early price down past 9 mph      +0.1   -0.1   -1.1 | rms 0.6
+   count; early price down          -0.1   +0.1   -1.5 | rms 0.8
+
+SL+ST+CU by strikes [0, 1, 2, 3]
+   MLB                              37.5   33.3   29.6
+   m9                               -0.7   -0.9   +1.1 | rms 0.9
+   the count left out               -2.6   -0.7   +2.1 | rms 2.0
+   count, half the rise             -1.8   +0.3   +3.0 | rms 2.2
+   count, all the rise              -0.8   +1.7   +4.4 | rms 3.1
+   count, all rise and break        -0.7   +1.7   +4.3 | rms 3.0
+   early price down past 9 mph      -2.1   -2.0   +0.2 | rms 1.6
+   count; early price down          -3.7   -1.8   +1.0 | rms 2.2
+
+CH+FS by strikes [0, 1, 2, 3]
+   MLB                              38.1   32.4   28.9
+   m9                               +4.2   +0.4   -2.5 | rms 2.5
+   the count left out               +0.4   +0.9   -0.8 | rms 0.8
+   count, half the rise             +0.3   +1.1   -0.5 | rms 0.7
+   count, all the rise              +0.6   +1.4   -0.1 | rms 0.9
+   count, all rise and break        +0.2   +1.2   -0.2 | rms 0.8
+   early price down past 9 mph      +3.3   -0.3   -2.8 | rms 2.4
+   count; early price down          -0.3   +0.1   -1.3 | rms 0.9
+
+FF by vz [5, 10, 13, 15, 17, 19, 24]
+   MLB                              18.5   19.9   20.2   21.3   24.2   26.5
+   m9                               +1.1   +0.2   +0.8   +0.2   -1.7   -3.7 | rms 1.6
+   the count left out               +1.0   +0.0   +0.6   +0.3   -1.6   -3.9 | rms 1.6
+   count, half the rise             -0.1   -0.4   +0.6   +0.7   -0.7   -2.7 | rms 1.1
+   count, all the rise              -1.1   -0.9   +0.6   +1.1   +0.2   -1.3 | rms 0.9
+   count, all rise and break        +0.7   +0.3   +1.1   +1.4   +0.3   -1.9 | rms 1.1
+   early price down past 9 mph      +1.1   +0.2   +0.8   +0.2   -1.7   -3.7 | rms 1.6
+   count; early price down          +1.0   +0.0   +0.6   +0.3   -1.6   -3.9 | rms 1.6
+
+SI by vz [-4, 2, 6, 10, 14, 18]
+   MLB                              14.1   13.1   12.6   13.3   17.4
+   m9                               +1.1   +1.0   +1.5   +0.1   -4.5 | rms 1.6
+   the count left out               +1.4   +1.4   +1.8   +0.3   -4.7 | rms 1.8
+   count, half the rise             +0.1   +0.7   +1.8   +1.0   -3.2 | rms 1.5
+   count, all the rise              -1.3   +0.0   +1.8   +1.8   -1.5 | rms 1.5
+   count, all rise and break        -1.1   +0.3   +1.2   +0.4   -2.2 | rms 1.0
+   early price down past 9 mph      +1.1   +1.0   +1.5   +0.1   -4.5 | rms 1.6
+   count; early price down          +1.4   +1.4   +1.8   +0.3   -4.7 | rms 1.8
+
+FF by tow [-20, -12, -6, 0, 6, 12, 20]
+   MLB                              24.1   21.8   19.3   25.4   22.8   19.3
+   m9                               -4.0   -0.1   +2.1   -4.2   -0.5   +3.0 | rms 2.3
+   the count left out               -4.4   -0.2   +2.1   -4.1   -0.5   +2.9 | rms 2.3
+   count, half the rise             -4.7   +0.3   +2.7   -3.7   -0.0   +2.7 | rms 2.4
+   count, all the rise              -4.9   +0.9   +3.4   -3.4   +0.4   +2.7 | rms 2.6
+   count, all rise and break        +3.4   +5.4   +4.4   -6.3   -5.4   -5.2 | rms 5.2
+   early price down past 9 mph      -4.0   -0.1   +2.1   -4.2   -0.5   +3.0 | rms 2.3
+   count; early price down          -4.4   -0.2   +2.1   -4.1   -0.5   +2.9 | rms 2.3
+
+FF by z [1.2, 1.8, 2.4, 3.0, 3.6, 4.4]
+   MLB                              13.9   12.0   17.3   27.5   46.8
+   m9                               -3.1   +0.2   +0.8   -0.4   -7.6 | rms 2.4
+   the count left out               -2.7   +0.7   +1.1   -0.8   -9.0 | rms 2.9
+   count, half the rise             -2.2   +1.1   +1.6   -0.4   -9.1 | rms 3.0
+   count, all the rise              -1.7   +1.6   +2.0   +0.0   -9.0 | rms 3.1
+   count, all rise and break        -1.6   +2.1   +2.6   +0.3   -9.3 | rms 3.3
+   early price down past 9 mph      -3.1   +0.2   +0.8   -0.4   -7.6 | rms 2.4
+   count; early price down          -2.7   +0.7   +1.1   -0.8   -9.0 | rms 2.9
+
+CU by vz [-22, -15, -11, -7, -3, 2]
+   MLB                              33.9   31.4   32.1   30.0   32.6
+   m9                               -1.4   +0.3   -0.2   +1.2   -0.1 | rms 0.8
+   the count left out               -1.0   +0.5   -0.3   +1.0   -0.4 | rms 0.7
+   count, half the rise             +2.0   +2.9   +1.4   +2.0   -0.2 | rms 2.1
+   count, all the rise              +7.5   +7.0   +4.0   +3.2   +0.3 | rms 5.4
+   count, all rise and break        +7.7   +7.2   +4.1   +3.2   +0.2 | rms 5.5
+   early price down past 9 mph      -1.7   -0.7   -1.5   -0.9   -1.7 | rms 1.3
+   count; early price down          -2.0   -0.4   -1.7   -0.5   -1.8 | rms 1.3
+
+CH by vz [-6, -1, 2, 5, 8, 12, 17]
+   MLB                              35.0   32.2   29.8   30.9   30.8   32.4
+   m9                               -0.3   -1.3   -0.6   -0.5   +1.0   +4.5 | rms 1.4
+   the count left out               -0.2   -1.1   -0.7   -0.7   +1.4   +4.4 | rms 1.5
+   count, half the rise             +1.3   +0.1   -0.1   -0.5   +0.6   +1.1 | rms 0.6
+   count, all the rise              +3.2   +1.4   +0.6   -0.5   -0.4   -1.5 | rms 1.3
+   count, all rise and break        +3.4   +1.2   +0.4   -0.6   -0.8   -1.7 | rms 1.3
+   early price down past 9 mph      +0.1   -1.2   -0.6   -1.1   -0.7   +0.5 | rms 0.8
+   count; early price down          +0.0   -1.2   -0.7   -1.2   -0.5   +0.6 | rms 0.9
+
+CH by gap [2, 5, 7, 9, 11, 13, 16]
+   MLB                              28.0   30.1   31.2   33.7   35.7   33.0
+   m9                               -5.2   -2.8   -0.5   +2.5   +6.3  +16.7 | rms 4.4
+   the count left out               -5.6   -2.8   -0.2   +2.7   +5.9  +16.6 | rms 4.4
+   count, half the rise             -5.7   -2.5   -0.1   +2.7   +6.3  +16.7 | rms 4.4
+   count, all the rise              -6.0   -1.9   +0.1   +2.9   +6.3  +17.7 | rms 4.6
+   count, all rise and break        -5.7   -2.0   -0.2   +2.5   +6.0  +16.7 | rms 4.3
+   early price down past 9 mph      -3.9   -1.5   -0.6   +0.4   +1.1   +8.4 | rms 2.3
+   count; early price down          -4.4   -1.7   -0.3   +0.2   +1.2   +9.0 | rms 2.5
+
+SL by gap [2, 5, 7, 9, 11, 13, 16]
+   MLB                              29.1   33.2   33.6   34.8   34.4   37.8
+   m9                               -2.3   -1.3   -0.3   +0.3   +1.6   +1.2 | rms 1.0
+   the count left out               -2.3   -1.3   -0.3   +0.2   +1.8   +1.2 | rms 1.1
+   count, half the rise             -3.4   -1.7   +0.0   +1.0   +2.8   +3.3 | rms 1.7
+   count, all the rise              -4.3   -1.8   +0.6   +2.0   +4.6   +5.5 | rms 2.5
+   count, all rise and break        -4.5   -1.9   +0.6   +2.0   +4.6   +5.9 | rms 2.6
+   early price down past 9 mph      -1.3   -0.4   -0.1   -0.9   -2.0   -4.2 | rms 1.2
+   count; early price down          -1.1   -0.4   -0.1   -1.1   -2.1   -3.7 | rms 1.2
+
+CU by gap [7, 9, 11, 13, 16, 21]
+   MLB                              42.6   33.7   32.4   29.7   30.2
+   m9                               -4.7   -1.0   -2.0   +1.4   +2.7 | rms 2.1
+   the count left out               -5.3   -1.1   -1.9   +1.5   +2.9 | rms 2.2
+   count, half the rise             -6.4   -1.9   -1.3   +4.3   +6.9 | rms 4.3
+   count, all the rise              -6.8   -1.5   +0.6   +8.2  +12.8 | rms 7.5
+   count, all rise and break        -6.8   -1.4   +0.7   +8.2  +12.9 | rms 7.6
+   early price down past 9 mph      -3.4   -0.7   -2.6   -0.4   -0.4 | rms 1.6
+   count; early price down          -3.7   -0.5   -2.4   -0.4   -0.5 | rms 1.5
+
+FF by v [88, 91, 93, 95, 97, 99, 104]
+   MLB                              16.9   19.2   21.4   23.5   26.1   29.3
+   m9                               -1.1   -1.6   -0.9   -0.1   +0.8   +0.6 | rms 1.0
+   the count left out               -0.7   -1.5   -0.9   -0.2   +0.4   +0.2 | rms 0.9
+   count, half the rise             -0.6   -1.2   -0.5   +0.2   +0.8   +0.6 | rms 0.7
+   count, all the rise              -0.6   -0.8   -0.1   +0.8   +1.3   +1.3 | rms 0.8
+   count, all rise and break        +0.6   +0.2   +0.3   +0.8   +1.1   +0.6 | rms 0.6
+   early price down past 9 mph      -1.1   -1.6   -0.9   -0.1   +0.8   +0.6 | rms 1.0
+   count; early price down          -0.7   -1.5   -0.9   -0.2   +0.4   +0.2 | rms 0.9

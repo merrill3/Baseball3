@@ -1,0 +1,67 @@
+
+first to third, a single (tries of 100, outs of 100 tries)
+  MLB    14405 all  34  2.0 | 0 out  29  3.0 | 1 out  30  2.3 | 2 out  42  1.2 | left  16  4.6 | center  37  1.5 | right  45  1.6 | ground u2  33  2.2 | air u2  27  3.0 | slow  25  2.6 | fast  42  1.9
+  2026    4880 all  34  2.0 | 0 out  30  2.7 | 1 out  28  2.5 | 2 out  43  1.2 | left  17  4.1 | center  37  1.0 | right  44  2.0 | ground u2  32  2.4 | air u2  27  2.7 | slow  25  2.8 | fast  41  1.7
+  a8     26490 all  58  3.2 | 0 out  55  4.0 | 1 out  53  4.2 | 2 out  64  2.1 | left  33  5.3 | center  65  2.9 | right  73  2.7 | ground u2  67  3.5 | air u2  39  5.0 | slow  36  4.9 | fast  71  2.6
+  g8     26351 all  58  3.2 | 0 out  54  3.7 | 1 out  53  4.1 | 2 out  65  2.3 | left  33  4.9 | center  65  3.3 | right  72  2.5 | ground u2  67  3.3 | air u2  39  5.1 | slow  37  5.0 | fast  71  2.3
+
+second to home, a single (tries of 100, outs of 100 tries)
+  MLB    11455 all  71  3.1 | 0 out  47  2.3 | 1 out  60  3.4 | 2 out  93  3.2 | left  65  4.5 | center  77  1.5 | right  69  3.6 | ground u2  66  2.3 | air u2  47  3.9 | slow  61  5.0 | fast  75  2.1
+  2026    3886 all  71  3.1 | 0 out  47  2.0 | 1 out  61  3.7 | 2 out  93  3.0 | left  65  4.4 | center  79  1.0 | right  69  4.4 | ground u2  68  2.4 | air u2  46  4.2 | slow  61  4.6 | fast  74  2.3
+  a8     19747 all  81  1.9 | 0 out  66  1.1 | 1 out  72  2.6 | 2 out  96  1.6 | left  74  2.0 | center  84  1.0 | right  85  2.7 | ground u2  68  1.6 | air u2  71  2.6 | slow  68  4.3 | fast  88  1.1
+  g8     19928 all  81  1.9 | 0 out  66  1.3 | 1 out  72  2.8 | 2 out  96  1.5 | left  74  2.0 | center  84  1.0 | right  85  2.6 | ground u2  69  1.7 | air u2  70  2.7 | slow  68  4.1 | fast  87  1.0
+
+first to home, a double (tries of 100, outs of 100 tries)
+  MLB     6256 all  43  7.1 | 0 out  28  6.5 | 1 out  35  6.4 | 2 out  60  7.6 | left  40  7.0 | center  58  7.2 | right  35  7.0 | ground u2  27  3.3 | air u2  33  7.1 | slow  27 12.2 | fast  57  4.0
+  2026    2078 all  43  6.9 | 0 out  25  4.3 | 1 out  36  6.8 | 2 out  60  7.5 | left  40  7.5 | center  59  7.1 | right  35  5.7 | ground u2  25  5.0 | air u2  33  6.3 | slow  29 12.6 | fast  56  2.8
+  a8     11787 all  51  3.8 | 0 out  36  3.3 | 1 out  43  4.4 | 2 out  67  3.7 | left  51  4.1 | center  69  2.3 | right  40  5.3 | ground u2  36  1.7 | air u2  41  4.5 | slow  29  7.2 | fast  64  3.0
+  g8     11778 all  51  3.6 | 0 out  37  3.0 | 1 out  42  4.3 | 2 out  66  3.5 | left  51  3.9 | center  69  2.2 | right  38  4.9 | ground u2  35  1.8 | air u2  41  4.2 | slow  29  7.0 | fast  64  2.4
+
+third to home, a caught fly (tries of 100, outs of 100 tries)
+  MLB     4509 all  82  2.3 | 0 out  79  1.4 | 1 out  83  2.7 | left  80  2.6 | center  88  1.2 | right  77  3.7 | slow  81  1.9 | fast  83  2.1
+  2026    1491 all  83  2.0 | 0 out  79  1.7 | 1 out  84  2.1 | left  80  3.0 | center  88  0.7 | right  79  3.0 | slow  82  1.5 | fast  84  2.4
+  a8      8622 all  82  2.3 | 0 out  79  1.2 | 1 out  83  2.7 | left  81  2.1 | center  90  1.8 | right  75  3.2 | slow  74  3.1 | fast  86  2.2
+  g8      8698 all  76  2.9 | 0 out  76  2.4 | 1 out  76  3.2 | left  73  3.1 | center  86  1.9 | right  69  4.3 | slow  69  3.2 | fast  80  2.5
+
+second to third, a caught fly (tries of 100, outs of 100 tries)
+  MLB     7246 all  31  3.7 | 0 out  39  3.2 | 1 out  27  4.0 | left   9 11.2 | center  37  3.1 | right  44  2.8 | slow  26  5.5 | fast  35  3.4
+  2026    2397 all  31  3.5 | 0 out  40  3.6 | 1 out  25  3.4 | left   9 10.0 | center  38  3.6 | right  43  2.2 | slow  26  3.2 | fast  35  4.0
+  a8     15414 all  35  1.1 | 0 out  39  1.8 | 1 out  33  0.5 | left  10  3.8 | center  44  0.9 | right  50  0.7 | slow  26  1.4 | fast  40  0.9
+  g8     15656 all  34  5.5 | 0 out  34  5.2 | 1 out  33  5.7 | left   6 13.4 | center  43  5.0 | right  50  5.1 | slow  26  7.4 | fast  39  4.8
+
+a team-game:
+     runs  singles  doubles  triples  homers    dps  sacfly         n
+a8  4.499    5.091    1.479    0.095   1.318  0.572   0.241  4862.667
+g8  4.441    5.090    1.482    0.093   1.295  0.562   0.232  4862.667
+a8 less g8: runs +0.058 (0.019), singles +0.001 (0.018), doubles -0.003 (0.008), triples +0.002 (0.003), homers +0.023 (0.006), dps +0.010 (0.006), sacfly +0.009 (0.002)
+
+tag-ups by field (left center right), outs apart: tries of 100, outs of 100 tries
+  f3h  0 out  MLB     372  77  1.4 |   503  86  1.6 |   432  73  1.3
+  f3h  0 out  2026    128  76  3.1 |   162  87  1.4 |   144  74  0.9
+  f3h  0 out  a8      813  78  0.8 |   862  87  1.2 |   881  70  1.8
+  f3h  0 out  g8      817  73  2.5 |   937  87  1.7 |   833  67  3.2
+  f3h  1 out  MLB     927  80  3.1 |  1262  89  1.1 |  1013  79  4.6
+  f3h  1 out  2026    287  82  3.0 |   445  89  0.5 |   325  81  3.8
+  f3h  1 out  a8     1892  82  2.7 |  2174  90  2.0 |  2000  77  3.8
+  f3h  1 out  g8     1884  73  3.3 |  2230  85  1.9 |  1997  69  4.7
+  f2t  0 out  MLB     772  14  7.5 |  1046  46  2.9 |   885  53  2.5
+  f2t  0 out  2026    244  14  8.6 |   363  48  3.4 |   284  52  2.7
+  f2t  0 out  a8     1919  12  6.8 |  2131  48  1.4 |  1961  54  1.2
+  f2t  0 out  g8     1962   7 11.3 |  2112  43  3.9 |  1963  52  5.5
+  f2t  1 out  MLB    1357   7 15.4 |  1785  33  3.3 |  1401  38  3.0
+  f2t  1 out  2026    453   6 12.0 |   587  32  3.8 |   466  37  1.8
+  f2t  1 out  a8     2990   8  0.8 |  3305  42  0.6 |  3108  46  0.3
+  f2t  1 out  g8     2990   5 15.3 |  3490  43  5.6 |  3139  49  4.8
+
+the gates, a8 (MLB, ours, within)
+  A1 third to home by outs                             MLB 79.3 83.5 | 78.5 83.4 | pass within 5
+  A2 third to home by field                            MLB 79.6 88.3 77.4 | 81.2 89.5 74.6 | pass within 6
+  A3 third to home, outs of tries                      MLB 2.3 | 2.3 | pass within 2
+  A4 second to third, none out                         MLB 39.2 | 38.7 | pass within 5
+  A5 second to third by field, none out                MLB 13.7 45.9 53.4 | 12.3 48.0 54.5 | pass within 6
+  A6 tries on hits less g8 (s13 s2h d1h)               MLB 57.7 81.1 51.0 | 57.8 81.1 51.5 | pass within 3
+  open: second to third, one out                       MLB 26.6 | 32.7 | MISS within 5: +6.0
+  open: second to third, outs of tries                 MLB 3.7 | 1.1 | MISS within 2: -2.6
+
+a8 less g8, a team-game: singles +0.0007 (0.0177), doubles -0.0034 (0.0083), triples +0.0020 (0.0034), dp +0.0098 (0.0059), dp_ground +0.0096 (0.0059), dp_air +0.0002 (0.0003), sacfly +0.0085 (0.0024)
+  A7 singles pass, doubles pass, triples pass, dp pass

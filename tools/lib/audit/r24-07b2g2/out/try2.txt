@@ -1,0 +1,72 @@
+misses less the curve, all: 
+   the seasons               -0.72  +0.08  +0.07  +1.01  +0.99  +0.67  +1.60  +0.50
+   bench, its move and read  -0.38  -0.10  -0.20  +0.73  +0.77  +0.42  +1.55  -0.03
+   its move, any read        -0.38  -0.30  -0.50  -0.12  -0.05  +0.32  -0.18  -0.36
+   move 1, its read          -0.83  -0.42  -0.55  +0.54  +0.16  +0.44  +1.32  +0.66
+   move 1, any read          -0.83  -0.59  -0.72  +0.26  -0.02  +0.62  +0.64  +0.70
+
+FF by rise [5, 10, 13, 15, 17, 19, 24]; the curve  19.1  20.0  20.2  21.1  22.7  26.6
+   the seasons                -1.8   -1.4   -1.1   -0.5   +0.0   -0.7
+   bench, its move and read   -1.9   -0.9   -0.5   +0.0   -0.1   -0.3
+   its move, any read         -1.9   -0.9   -0.5   +0.0   -0.1   -0.3
+   move 1, its read           -0.0   +0.0   -0.3   -0.4   -1.5   -3.0
+   move 1, any read           -0.0   +0.0   -0.3   -0.4   -1.5   -3.0
+
+SI by rise [-4, 2, 6, 10, 14, 18]; the curve  15.5  14.1  13.3  14.0  16.5
+   the seasons                +0.3   +0.7   +0.8   -0.4   -2.3
+   bench, its move and read   -0.3   +0.9   +0.5   -0.6   -3.1
+   its move, any read         -1.4   +0.6   +0.6   -0.7   -3.3
+   move 1, its read           -1.9   +0.1   +0.3   -0.5   -2.7
+   move 1, any read           -2.6   -0.0   +0.4   -0.7   -3.1
+
+FC by rise [-2, 3, 6, 9, 12, 16]; the curve  24.8  24.3  23.2  22.0  21.8
+   the seasons                -1.0   -1.7   -0.8   +1.0   +3.1
+   bench, its move and read   -0.6   -1.9   -1.4   +1.4   +2.0
+   its move, any read         -2.2   -2.2   -1.5   +1.2   +1.8
+   move 1, its read           -3.8   -3.4   -1.7   +1.8   +3.2
+   move 1, any read           -4.2   -3.3   -1.6   +1.6   +2.6
+
+SL by rise [-9, -4, -1, 2, 5, 8, 12]; the curve  30.8  30.5  31.7  32.2  33.2  34.0
+   the seasons                +8.7   +4.4   +0.8   -0.6   -2.2   -3.7
+   bench, its move and read   +8.5   +4.2   +0.8   -1.2   -2.9   -3.4
+   its move, any read         +3.5   +2.4   +0.3   -1.1   -2.9   -3.9
+   move 1, its read           +3.5   +2.2   +0.4   -0.5   -1.0   -0.2
+   move 1, any read           +0.4   +0.9   +0.2   +0.1   -0.4   +0.1
+
+ST by rise [-9, -4, -1, 2, 5, 8, 12]; the curve  30.6  30.9  31.0  32.3  34.0  37.9
+   the seasons                +4.9   +2.0   +1.2   -0.6   -3.0   -2.5
+   bench, its move and read   +4.6   +2.3   +0.3   -1.1   -2.0   -3.4
+   its move, any read         +0.8   +1.6   -0.0   -1.3   -1.7   -3.4
+   move 1, its read           +0.3   +0.9   +0.2   -0.4   -0.2   -1.2
+   move 1, any read           -1.9   +0.4   +0.0   -0.0   +1.3   +0.0
+
+CU by rise [-22, -15, -11, -7, -3, 2]; the curve  35.3  32.1  31.5  30.7  32.5
+   the seasons                +4.3   +1.3   +0.5   -0.1   -0.8
+   bench, its move and read   +4.0   +0.9   +0.5   -0.4   -0.9
+   its move, any read         +1.4   +0.4   +0.6   +0.1   -0.1
+   move 1, its read           +0.8   -0.2   +0.4   +0.9   +1.1
+   move 1, any read           -1.2   -0.6   +0.6   +1.8   +3.0
+
+CH by rise [-6, -1, 2, 5, 8, 12, 17]; the curve  31.4  31.3  30.9  31.6  33.7  37.8
+   the seasons               +12.3   +7.1   +4.1   +0.1   -3.7   -9.6
+   bench, its move and read  +11.6   +7.1   +4.1   +0.2   -4.3   -8.4
+   its move, any read         +4.5   +3.0   +1.9   -0.3   -3.7   -7.3
+   move 1, its read           +5.9   +3.6   +2.6   +0.6   -1.2   -3.2
+   move 1, any read           +0.8   +1.1   +1.3   +0.7   +0.1   -0.5
+
+FS by rise [-6, -1, 2, 5, 8, 12, 17]; the curve  33.0  33.9  34.5  36.0  37.1  39.6
+   the seasons                +5.8   +2.8   -0.6   -2.3   -2.4   -6.0
+   bench, its move and read   +5.6   +1.7   -0.7   -1.6   -5.0   -5.8
+   its move, any read         +4.2   +1.1   -0.5   -1.4   -4.9   -6.2
+   move 1, its read           +4.2   +1.5   -0.1   -0.1   -2.1   -1.3
+   move 1, any read           +3.2   +1.2   +0.4   +0.2   -1.4   -0.7
+
+by the pitch's move, 10 25 50 75 90 of its type
+  FF move 0.58 0.81 1.01 1.21 1.41 | season less curve  -3.4  -2.2  -0.5  +0.6  +1.5 | move 1, any read  -0.6  -0.7  -0.5  -1.1  -1.9
+  SI move 0.60 0.81 0.99 1.17 1.36 | season less curve  -1.8  -0.9  +0.2  +0.8  +2.0 | move 1, any read  -1.7  -1.4  -0.2  -0.1  -0.3
+  FC move 0.55 0.79 1.01 1.21 1.43 | season less curve  +2.4  +0.8  -0.1  -1.5  -0.1 | move 1, any read  +2.6  +1.8  -0.8  -2.8  -4.6
+  SL move 0.73 0.86 0.99 1.11 1.27 | season less curve  -4.8  -2.8  +0.8  +3.7  +9.8 | move 1, any read  +0.3  +0.2  +0.2  -0.0  +1.1
+  ST move 0.70 0.85 1.00 1.15 1.34 | season less curve  -5.1  -2.9  +0.6  +4.2  +9.8 | move 1, any read  +0.7  -0.8  +0.6  -0.7  -0.3
+  CU move 0.76 0.88 0.99 1.09 1.19 | season less curve  -1.7  +0.3  +0.7  +0.9  +3.1 | move 1, any read  +3.0  +2.5  +1.1  -2.0  -2.4
+  CH move 0.60 0.81 1.00 1.17 1.34 | season less curve -11.4  -5.4  +1.6  +7.7 +16.3 | move 1, any read  -1.3  +0.5  +0.9  +1.2  +0.8
+  FS move 0.74 0.87 0.97 1.10 1.22 | season less curve  -8.3  -3.0  +1.3  +2.7  +8.7 | move 1, any read  +0.3  +0.4  +0.9  -0.2  +2.7
