@@ -1,0 +1,12 @@
+plays 3412
+ramp   0 to 120: log likelihood -1584.1, height +3.29 (0.22)
+ramp  30 to 120: log likelihood -1581.5, height +2.58 (0.17)
+ramp  45 to 120: log likelihood -1582.2, height +2.27 (0.15)
+ramp  60 to 120: log likelihood -1585.1, height +1.98 (0.13)
+ramp  30 to 100: log likelihood -1590.0, height +2.53 (0.18)
+ramp  60 to 100: log likelihood -1587.9, height +1.85 (0.12)
+ramp  30 to 140: log likelihood -1598.8, height +2.50 (0.18)
+ramp  60 to 140: log likelihood -1606.9, height +1.98 (0.14)
+ramp  75 to 120: log likelihood -1593.4, height +1.73 (0.12)
+free steps (under 30 is 0): log likelihood -1578.8; 30-45 45-60 60-75 75-90 90-105 105-120 120 up: +0.13 (0.40) +0.69 (0.33) +0.84 (0.31) +1.29 (0.30) +1.89 (0.30) +2.51 (0.31) +2.28 (0.30)
+plays by step: [117, 195, 359, 617, 623, 458, 931] under 30: 112

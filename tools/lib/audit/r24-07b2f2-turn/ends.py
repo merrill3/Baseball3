@@ -1,0 +1,13 @@
+# 7b2f2: are the ramp's ends real? The same profile with the throw's length free to take any shape (steps), without throws under 140 ft, low and high, old and new seasons, by side; then the free steps of the angle themselves.   python3 -W ignore ends.py
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/../r24-07b2f2b'); from years_lib import *
+LB={'b2':[0,130,145,160,175,190,205,220,240,260,500],'s13':[0,150,170,190,210,230,250,270,290,320,500],'s2h':[0,190,210,230,250,270,290,320,500]}; W=[(0,90),(0,105),(0,120),(15,90),(15,105),(15,120),(30,90),(30,105),(30,120),(45,90),(45,105),(45,120),(60,90),(60,105),(60,120),(75,120),(0,180)]
+def st(d,c,b,t): q=pd.get_dummies(pd.cut(d[c],b,labels=False,include_lowest=True),dtype=float).iloc[:,1:]; q=q.loc[:,q.sum()>=30]; q.columns=[t+str(int(i)) for i in q.columns]; return pd.concat([d,q],axis=1),list(q.columns)
+print('ends:'.ljust(34),' '.join('%4d-%-3d'%w for w in W)); print('(short of the best; then the best\'s own height)')
+for k in ('b2','s13','s2h'):
+    B=mid(J[J.kind==k]); c=['lg','lg2']+([] if k=='b2' else ['two'])
+    for n,m in (('all',B.la<99),('throws of 140 ft up',B.L>=140),('low',B.low==1),('14 up',B.low==0),('low, 140 up',(B.low==1)&(B.L>=140)),('2021 to 2023',B.old==1),('2024 to 2026',B.old==0),('left',B.left==1),('right',B.left==0),('inside 32',B.p.abs()<32),('lines',B.p.abs()>=38)):
+        d,l=st(B[m],'L',LB[k],'l'); r=[fit(d.assign(rmp=np.clip((d.A-a)/(b-a),0,1)),c+l+['rmp']) for a,b in W]; z=max(x[2] for x in r); i=[x[2] for x in r].index(z); print('  %-4s %-20s n %5d   '%(k,n,len(d)),' '.join('%8.1f'%(z-x[2]) for x in r),'| %d-%d %+.2f (%.2f); 60-120 %+.2f (%.2f)'%(*W[i],r[i][0]['rmp'],r[i][1]['rmp'],r[W.index((60,120))][0]['rmp'],r[W.index((60,120))][1]['rmp']))
+AB=[0,20,35,50,65,80,95,110,125,181]; print('\nfree steps of the angle (logit over 50 to 65 degrees; length in steps too); plays'); print('                               '+' '.join('%11s'%('%d-%d'%x) for x in zip(AB,AB[1:])))
+for k in ('b2','s13','s2h','b3','d1h'):
+    for n,f in (('all',lambda d:d.la<99),('low',lambda d:d.low==1),('14 up',lambda d:d.low==0)):
+        B=mid(J[J.kind==k]); B=B[f(B)]; d,l=st(B,'L',LB.get(k,[0,200,230,260,290,320,350,600]),'l'); g=pd.cut(d.A,AB,labels=False,include_lowest=True); q=pd.DataFrame({'a%d'%i:(g==i)*1. for i in range(9) if i!=3}); d=pd.concat([d,q],axis=1); u=[x for x in q if d[x].sum()>=20]; b,e,_=fit(d,['lg','lg2']+(['two'] if k in('s13','s2h','d1h') else [])+l+u); print('  %-4s %-6s n %5d            '%(k,n,len(d)),' '.join('%11s'%('0' if i==3 else '%+.2f (%.2f)'%(b['a%d'%i],e['a%d'%i]) if 'a%d'%i in u else '.') for i in range(9)),'|',' '.join('%d'%x for x in g.value_counts().reindex(range(9)).fillna(0)))
