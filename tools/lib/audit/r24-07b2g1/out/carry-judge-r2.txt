@@ -1,0 +1,11 @@
+MLB homers of 100, six directions  33.6  25.2  18.1  30.8  65.0  76.3 | by launch   0.6  18.7  53.0  54.0  36.0  12.6 | past 30 the other way 5.0
+
+## base | the rule's turn table by  0.66  1.95  3.50  5.75  7.90 10.20 14.70 18.60 23.60 21.40 16.40
+shape off, mean/middle(worst), all R L:
+   88 to 95: 4.2/4.6(13) center -0.5   4.2  -0.3  -0.8  -1.0  -0.0   2.2 spread   63    51    40    31    26    28    31 MLB   47    49    41    31    26    25    30 | 3.9/4.4(9) 5.6/6.4(18)
+   95 to 101: 5.7/6.4(14) center  0.0  -1.0  -2.6   0.1  -1.6   0.0   3.7 spread   70    57    48    35    31    34    36 MLB   56    56    45    34    30    31    34 | 4.8/5.4(12) 7.5/8.7(20)
+   101 up: 7.6/8.8(21) center -5.1  -7.7  -2.8   0.7   1.2   1.3   5.0 spread   78    73    61    42    37    40     - MLB   69    66    54    41    34    34     - | 5.7/6.4(17) 11.8/13.1(29)
+meant fair of 100 above 10 degrees 74.03 | fair of 100 above 10 degrees 74.19 | six landing steps, wrong place 2.56 (as landed) | hard flies past 30 the other way 8.4
+exit speed of fair balls above 10 degrees, 10th 50th 90th  72.2  92.8 105.0 | 98 up of 100 32.68
+homers of 100, six directions  47.9  28.7  21.0  37.3  66.4  81.3 | by launch less MLB   0.9  10.3   6.6   3.1  -1.3  -4.2 | homers against the base x 1.000 | opposite, center, pull third x 1.000 1.000 1.000
+told, of 1,000 fair balls above 10 degrees: hits +0.0 doubles +0.0 triples +0.0 | liners (10 to 20): hits by opposite, center, pull third   0.0   0.0   0.0

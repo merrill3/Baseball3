@@ -1,0 +1,4 @@
+MLB (829): true sd: strikeouts 5.57, walks 2.42, misses a swing 5.91, homers 1.17, wOBA 0.024, wOBA on contact 0.043 | ties: K-HR 0.53, K-contact 0.68, K-wOBA 0.06, K-BB 0.26, BB-wOBA 0.54 | K % at 5/10/25/50/75/90/95: 12 14 17 22 26 29 32
+nonex (1119): true sd: strikeouts 5.47, walks 2.17, misses a swing 6.26, homers 1.32, wOBA 0.027, wOBA on contact 0.052 | ties: K-HR 0.57, K-contact 0.71, K-wOBA 0.18, K-BB 0.14, BB-wOBA 0.39 | K % at 5/10/25/50/75/90/95: 14 16 18 22 26 30 32
+r2x (1132): true sd: strikeouts 5.47, walks 2.18, misses a swing 6.47, homers 1.30, wOBA 0.026, wOBA on contact 0.048 | ties: K-HR 0.50, K-contact 0.66, K-wOBA 0.03, K-BB 0.14, BB-wOBA 0.41 | K % at 5/10/25/50/75/90/95: 14 16 19 22 26 30 32
+ax (1130): true sd: strikeouts 5.41, walks 2.09, misses a swing 6.42, homers 1.35, wOBA 0.025, wOBA on contact 0.047 | ties: K-HR 0.51, K-contact 0.66, K-wOBA 0.01, K-BB 0.12, BB-wOBA 0.39 | K % at 5/10/25/50/75/90/95: 14 16 19 22 26 30 33

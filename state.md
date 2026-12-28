@@ -20369,3 +20369,142 @@ The right side is in `out/links-ours.txt`. *The first two balls at the line get 
 5. *Seeds:* tries on 104 to 107, two at most; judged once on 441 to 444.
 6. *What it may bare:* the flight counts the climb too much (.52; MLB's balls say .30 to .4), so a wider climb widens low liners' carry before `k54`; a truer timing by pitch moves fouls and which balls stay fair, and exit speed among balls in play (538).
 7. **A prediction:** our timing has too little to do with the pitch: off-speed pitches are met too late (right-handers .3 degrees to the pull side, MLB 3.2) and fastballs 1.7 to 2.4 late. Mended, right-handers' low balls in the wrong place fall from 4.0 to about 3.2, hard flies far to the opposite field from 8.7 toward 7. The climb's spread reaches 19 only if the climb is tied to the timing as MLB's is; if it is a separate draw in ours, that is the finding. **Main risk:** the timing's error by pitch is one cause with the strikeouts' and fouls' fits (4b's), and can't move without them. Then the builder stops and says so.
+
+## 546. Step 7b2g1: the bat at contact. By pitch kind and side our bats now point and climb as MLB's do (direction within 1.0 degree, the base up to 3.0 off), and hitters differ in direction as MLB's do; but the step doesn't pass whole: low balls land a little worse, and by the pitch's own speed and place our bats still miss, because mending that needs the rule on which balls stay fair (Dec 28, 2026; a cloud session on `claude/r24-07b2g1`; levers, off by default)
+**Verdict**
+1. **The cause is found, and mended by kind.** Our *when* error grows with the cube of the speed (the strikeouts' fit), so slow pitches were met in too narrow a stretch and 2 to 4 inches too far back. The bat's direction and climb both hang on that place. The mend sits after misses are decided, so misses don't move.
+2. 🚩 **It doesn't pass whole.** Fail: low balls in the wrong place, climb from line to line, climb at 35 to 40 degrees, the tie's slope for right-handers (just), and hard flies the other way (.3 worse, within a tenth of what was told). The base fails the middle two of these too, and by more.
+3. 🚩 **The goal's "speed and place" is not met, and I stop there, as the brief says.** Try 2 mended it: the slowest pitches went from 4.7 degrees off to .7. But fouls went to 52.4 (gate 51.5) and strikeouts to 23.2 (gate 22.9). **What must change is which balls stay fair** (`hit.keep`, not mine): ours sends back as fouls many early, topped balls that MLB's bats pull foul past the line. Part 5.
+4. **I would take `arms/a.json` (try 1) as the base.** Both angles and the hitters' spread are far nearer MLB, and exit speed, misses, fouls, walks and runs (4.67 on both) hold still. *The price:* .5 of 100 right-handers' low balls and .04 homers a team-game.
+5. Both tries used, judged once.
+6. **Your two predictions were wrong.** Low balls in the wrong place didn't fall to 3.2 (4.2 to 4.7), and hard flies the other way didn't fall toward 7 (8.4 to 8.7).
+
+**1. The judged seasons (441 to 444, once), beside the base and today's game**
+| Measure | MLB | Today | Base (r2) | **Arm a** | Passes at | |
+|---|---|---|---|---|---|---|
+| Direction by kind, middle, worst miss, right; left | | 3.1; 4.7 | 2.4; 3.0 | **.6; 1.0** (.98) | 1.0 | pass, left barely |
+| ... 10th, worst; 90th, worst (both sides) | | 5.4; 6.3 | 6.3; 3.3 | **1.4; .9** | 2.0 | pass |
+| Climb, 10-90 span by launch, 10 14 18 22 26 30 35 | 19.4 18.6 17.8 17.1 16.5 16.2 15.9 | 16.8 16.3 16.3 16.0 16.0 15.7 15.7 | 16.1 15.8 15.7 15.7 15.7 15.7 15.5 | **16.9 16.6 16.6 16.4 16.5 16.6 16.7** | 1.5, less noise | pass with noise (about 3 at 10 to 14); **as read the first two fail** (2.5, 2.0) |
+| ... its middle | 8.2 8.5 8.9 9.8 10.5 11.2 12.4 | 7.0 7.4 7.7 8.4 9.1 9.7 10.6 | 7.1 7.4 8.1 8.5 9.4 9.8 10.5 | **7.8 8.1 8.8 9.4 10.0 10.6 11.4** | .7 | six pass (base: none); **35 to 40 fails** (1.0) |
+| Climb, opposite line to pull line | 15.9 | 9.1 | 12.2 | **12.9** | 1.5 | **fail** |
+| Tie of the two, slope, right; left | .38; .44 | .35; .35 | .40; .40 | **.46; .45** | a fifth | **right fails, just** (21%); left passes |
+| ... scatter | 7.1; 6.8 | 5.4; 5.5 | 5.4; 5.5 | **5.8; 5.9** | a fifth | pass |
+| Hitters' spread in pulled low balls | 7.1 (2026: 7.6) | 3.9 | 4.5 | **6.1** | nearer, not past | pass |
+| Low balls in the wrong place, right; left | | 5.2; 5.8 | 4.2; 3.4 | **4.7; 3.7** | no worse | **fail** |
+| Balls above 10 by direction, six steps (twelve) | .6 | 2.7 (3.1) | 2.3 (2.8) | **2.3 (2.9)** | no worse | pass |
+| Hard flies past 30 the other way | 5.0 | 9.2 | 8.4 | **8.7** | no worse; told 8.8 | **fail by .3** |
+| Fouls; strikeouts; walks | 50.8; 22.4; 8.2 | 50.8; 22.5; 8.3 | 51.3; 22.7; 8.4 | **51.3; 22.7; 8.4** | 51.5; 22.9; 8.6 | pass |
+| Misses of 100 swings, FF SI FC SL CU CH | 21.8 13.7 23.0 32.8 31.9 31.8 | 21.7 14.0 22.9 32.9 34.5 32.5 | 21.5 14.0 22.7 33.0 34.5 32.2 | **21.5 13.9 22.8 33.1 34.7 32.4** | the error | see below |
+| Exit speed; launch, wrong place | 2.1; .6 | 1.9; 3.7 | .9; 2.3 | **1.0; 2.4** | 1.8; 3.0 | pass |
+| `whole.py`; `hitspread.py` strikeouts, homers | 1; 5.57, 1.17 | 1.7; 5.47, 1.32 | 1.3; 5.47, 1.30 | **1.5; 5.41, 1.35** | 1.5; no worse | pass, on the edge; homers .05 wider (chance, I think) |
+| *Read:* carry's shape, 95 to 101; worst cell | | 6.6; 17 | 5.7; 14 | **4.6; 10** | told 4.9 | |
+| ... its spread by launch | 56 56 45 34 30 31 34 | 72 62 49 36 32 34 37 | 70 57 48 35 31 34 36 | **71 58 49 37 33 34 36** | told 69 59 48 35 32 35 37 | |
+| *Read:* homers; doubles; runs a team-game | 1.144; 1.58; 4.45 | 1.12; 1.57; 4.48 | 1.20; 1.54; 4.67 | **1.24; 1.53; 4.67** | told 1.25; 1.53; 4.67 | |
+| *Read:* hits of 100 low balls | 26.6 | 26.7 | 28.9 | **28.6** | told 28.8 | |
+
+*Misses:* curves are .22 worse with an error of .21, changes .19 with .17, the rest within theirs. That is over the letter of the gate by a hair on two of six, with no cause in the code (the mend comes after misses are decided), so I read it as chance.
+
+**The bat by kind, less MLB** (FF SI FC SL CU CH; judged seasons)
+| | MLB | Base | Arm a |
+|---|---|---|---|
+| **Direction, right:** 10th | -17.8 -20.5 -14.6 -11.0 -11.1 -11.4 | -1.9 +1.3 +1.3 +.5 +4.3 -.4 | +.1 -.3 +.4 +.2 +.5 +1.4 |
+| 25th | -10.7 -13.5 -7.1 -3.5 -3.2 -3.5 | -1.8 +1.4 +.6 -.4 +2.9 -1.6 | -.2 -.4 -.2 -.3 +.1 +.8 |
+| middle | -2.9 -5.6 .8 4.6 5.2 4.9 | -1.7 +1.7 +.6 -.9 +1.5 -2.4 | -.5 -.6 -.4 -.4 0 +.4 |
+| 75th | 4.8 2.3 8.4 12.2 13.1 12.7 | -.7 +2.3 +.9 -1.1 +.4 -2.8 | -.7 -.6 -.2 -.4 -.3 -.2 |
+| 90th | 11.3 9.0 14.7 18.5 20.1 19.2 | +.3 +3.0 +1.3 -1.3 -.9 -3.3 | -.3 -.4 +.1 -.3 -.9 -.4 |
+| **Direction, left:** 10th | -18.1 -20.4 -15.5 -11.4 -13.4 -12.1 | -1.9 0 +2.1 +.7 +6.3 -.9 | -.5 -.6 -.2 -.2 +.9 0 |
+| 25th | -11.0 -13.3 -8.4 -4.0 -5.6 -5.0 | -1.8 +.2 +1.9 -.1 +4.8 -1.3 | -.8 -.8 -.6 -.5 +.4 +.1 |
+| middle | -3.2 -5.5 -.5 3.8 3.3 2.8 | -1.7 +.6 +2.0 -.2 +3.0 -1.4 | -1.0 -.7 -.6 -.4 -.1 0 |
+| 75th | 4.2 2.1 6.8 11.1 11.1 10.3 | -.6 +1.6 +2.4 0 +1.9 -1.4 | -.8 -.6 -.1 -.3 0 0 |
+| 90th | 10.4 8.6 12.9 17.6 18.1 16.9 | +.6 +2.7 +3.0 -.4 +.8 -1.9 | -.2 -.1 +.5 -.5 -.4 -.1 |
+| **Climb, right:** 10th | -3.0 -5.9 -.9 .4 .5 1.2 | -.3 +2.4 0 -.4 +.2 -2.3 | +.6 +.8 +.4 +.8 0 -.1 |
+| 25th | 2.6 -.5 4.5 5.7 5.5 6.3 | -1.2 +1.5 -.9 -1.5 -.6 -3.1 | -.3 -.1 -.2 +.3 +.1 -.3 |
+| middle | 8.2 5.3 9.8 11.1 10.8 11.6 | -1.8 +.7 -1.3 -2.2 -1.2 -3.7 | -.9 -.7 -.4 +.2 +.4 -.4 |
+| 75th | 13.4 10.7 14.8 16.0 15.7 16.6 | -2.0 +.3 -1.6 -2.6 -1.8 -4.1 | -1.1 -1.0 -.2 +.4 +.8 -.2 |
+| 90th | 17.8 15.2 19.2 20.4 20.2 20.8 | -2.0 +.1 -1.9 -2.9 -2.3 -4.3 | -1.1 -1.0 -.2 +.7 +1.0 0 |
+
+Left-handers' climb: worst miss at the five points 1.6 1.1 1.1 1.2 1.1 (base 2.4 3.5 4.0 4.2 4.4). MLB 2026, never fitted on, is within .7 of 2024-25 in every direction cell.
+
+**Hitter to hitter, and swing to swing** (kind taken out; right; left)
+| | MLB | Base | Arm a |
+|---|---|---|---|
+| Direction, hitters | 3.0; 3.0 | 1.4; 1.5 | **2.7; 2.8** |
+| ... swings | 11.5; 11.2 | 11.6; 11.6 | 11.1; 11.0 |
+| Climb, hitters | 3.5; 3.1 | 3.4; 3.6 | 3.4; 3.6 |
+| ... swings | 7.4; 7.8 | 6.3; 6.3 | 6.8; 6.9 |
+| 🚩 Inches in front, hitters | 3.0; 3.3 | .7; .7 | **.6; .6** |
+| Direction with climb, across hitters | .03 | .56 | **.38** |
+
+**2. Paper** (MLB 2024 and 2025: every ball in play and every foul with a bat reading; 2026 read)
+- **Direction hangs on the place in front:** 1.6 degrees an inch on fastballs, 1.45 on slow pitches. Then 2.6 degrees more to the pull side for each foot inside, and .8 less for each foot up.
+- **Hand against hand matters:** MLB's bats meet cutters from their own hand 1.4 to 3.6 inches farther out, and sinkers .7 to 1.7 nearer. Both are in.
+- **Noise.** MLB's readings carry about 4 degrees of error in each angle. *How I know:* a degree of the bat's own climb should raise a square ball by about as much as a degree of a hitter's usual climb does. It raises it a third as much (.35; direction .48). On our bats, which have no error, the same test gives .95 to .98.
+  - *Climb:* noise explains the whole missing span at launch 10 to 14 (about 3 degrees), so I added no spread.
+  - *Direction:* its own scatter is 5.45 as read and about 3.8 without the error. I kept 5.45, because the rule that turns bats into landing places was itself fitted on readings. With 3.8, low balls landed worse on paper (5.8; 5.1 against 5.4; 4.4).
+- **No chosen few:** hitters with few swings and regulars look alike.
+- **MLB's own bats through our direction rule** put low balls 2.5 and 3.0 wrong. So the map is sound, and the rest is which bats top the ball.
+- *Tried and left out:* a topped ball met farther from his usual place. It is real in MLB, but low balls landed no better with it.
+
+**3. What was built** (`SWING.bat` in `js/core/tune.js`, used in `resolve` in `js/core/pitch.js`; `null`: off)
+| Part | Arm a | What it does |
+|---|---|---|
+| `ms`, `pow` | 1.177, 4.15 | Inches a ms of the *when* error is worth, by speed (the base: 1, .886) |
+| `same`, `other`, `left` | -2.3 to 7.6 inches | Each pitch type's own place in front, for a pitcher of his own hand and of the other; a left-hander's more |
+| `per`, `fast`, `foot`, `up`, `mean` | 1.6, .85, 2.62, -.79, -2.19 | Direction by the place in front, inside and height |
+| `lean`, `sd` | .8, 5.45 | A hitter's early or late habit (his hidden timing lean); the direction's own scatter |
+| `climb` | .915 an inch, 2.45 a foot up, -2.0 a foot inside, noise x.68 | The climb, tied to the same place |
+| `slower`, `higher`, `inside` | only in arm b | The place in front by the pitch's own speed, height and side |
+
+**4. Told and got** (judged): nearly every row landed within .3 of what was told before the build, and carry's shape and hits on low balls came out better than told. Told in `plan.md`; tries in `out/*-tries.txt`.
+
+**The two tries** (104 to 107)
+| | Base | Try 1 (a) | Try 2 (b) | Passes at |
+|---|---|---|---|---|
+| Direction by kind, middle; 10th; 90th, worst | 3.1; 6.3; 3.3 | .7; 1.4; 1.2 | .8; 1.3; 1.1 | 1; 2; 2 |
+| Direction on slow pitches, slowest to fastest, less MLB | -1.8 -1.5 -1.1 -.3 +.3 +.1 | **-4.7 -2.6** -.7 +.9 +1.5 +1.3 | +.7 -.8 +.2 +.6 -.6 -1.9 | not gated |
+| ... low to high | -.9 -.3 -.2 0 +.5 +.6 | -.7 0 +.1 +.7 +1.6 **+2.4** | +1.2 +1.0 +.2 -.2 -.4 -.5 | not gated |
+| Low balls wrong, right; left | 4.1; 3.6 | 4.5; 3.6 | 4.4; 3.3 | no worse |
+| Hitters' pulled spread (MLB 7.1) | 4.6 | 6.3 | 5.7 | |
+| Balls above 10 by direction | 2.4 | 2.4 | 2.7 | no worse |
+| Fouls; strikeouts; walks | 51.3; 22.7; 8.4 | 51.2; 22.6; 8.4 | **52.4; 23.2**; 8.6 | 51.5; 22.9; 8.6 |
+
+*On slow pitches at one speed, try 1 is worse than the base at the slow end* (on the judged seasons -5.1 against -2.9 under 76 mph). The middles by kind hide that; the climb there is a little better (-4.4 against -5.1).
+
+**5. 🚩 What stops the goal: which balls stay fair**
+- MLB's bats meet a pitch farther out the slower (.3 to .7 inch a mph), the lower (1 to 4.7 inches a foot) and the more inside (1.8 to 4.1 inches a foot) it is, within one kind. Putting that in brings both angles' slopes near MLB's with no numbers of their own: one cause for both.
+- It then sends more slow pitches foul past the pull line. **MLB's do go there:** of balls hit forward, about a third go foul past a line, ours a quarter. We make up the total with balls glanced back, 38 of 100 touched. So the new fouls look right and the old ones are too many.
+- I sized seven fits on paper, with weaker speed slopes and smaller scatters. All of them told .8 to 1.4 more fouls of 100. No setting of the bat alone avoids it.
+- **What would settle it:** 7b2g2 cuts the glanced balls by about one of 100 touched, then arm b's three slopes go on.
+
+**6. Faults bared**
+1. **The flight counts the climb too much, and our climbs were too alike.** The climbs now differ by kind, so carry's spread grows by about 1 ft at most launches, and its shape by direction gets *better* (5.7 to 4.6). The flight's own fault stands (71 ft against MLB's 56 at the lowest launch).
+2. **Climb from line to line is mostly not the bat's gap to close.** MLB's own bats, sent through our direction rule, give 13 to 16 degrees where MLB's balls show 16 to 19. So about 2.5 of the 3.0 missing is the rule's.
+3. **Which bats top the ball.** On low balls hit from in front, MLB's middle direction is +2.1, ours -1.2 (paper). Our fastball bats were too scattered, and that hid it. This is why right-handers' low balls got worse.
+4. **Sinkers** still leave the bat about 3 degrees too high (base 4 to 5), with their climb now right.
+5. 🚩 **Our hitters all meet the ball at the same place** (.6 inch apart, MLB's 3). I gave them MLB's spread in direction through the lean, not through the place, so direction and climb still go together too much across hitters (.38, MLB .03).
+
+**7. What I decided** (each Claude's default)
+- *The mend sits after misses are decided,* so the strikeouts' fit stays as it is.
+- *Try 1 judged, not try 2:* try 2 breaks two gates that try 1 passes, and one of them is strikeouts.
+- *Hand against hand is in,* though the brief doesn't name it: without it cutters and sinkers miss on one side.
+- *The hitter's habit rides on his timing lean,* so no new hidden rating is needed.
+- *Direction's scatter as read (5.45), not as cleaned (3.8).*
+- *Arm b stays in the code,* off, for the step after `hit.keep`.
+- *Swing Path's pull* (owner's choice) counts in the direction, as it does for the ball.
+
+**8. What I'm not sure of**
+- *The noise.* "About 4 degrees" rests on the ball following a hitter's own usual climb fully. If a swing-to-swing change truly moves the ball less, the noise is smaller, and some of the climb's missing span at low launch is real.
+- *Direction's scatter* is partly MLB's reading error, put into our game on purpose. If the direction rule is ever fitted again, take it down with it.
+- *Right-handers' low balls, .5 worse:* one season moves a step by about 1, but the tries showed .4 too, so I take it as real.
+- *`hit.keep` as the only thing in the way:* I showed that the bat can't do it alone. I didn't test a change there.
+
+**Checks.** Levers off: `test.js` 370 passed, `gametest.js 1000 7` passed, **checksum `7aa3cff8`**, boot check passed, `seasontest.js` passed. `calibrate.js` not run: off, the game is unchanged. Levers on (a): `gametest.js 1000 7` passed (checksum `4110f28c`); TESTS_ON. Montreal is out of the bat's rows, low balls, `whole.py`, `hitspread.py`, exit speed and launch; **still in** misses, fouls, strikeouts, walks, hits, homers and runs, balls above 10, hard flies and carry. Where I read one both ways it moved by .1 or less (fouls, strikeouts, walks, hits), and homers and runs a team-game by .01 (`out/*-nomtl.txt`; its per-game figures there read 3% low, because it divides by all the games). One Montreal-out season was cut short by a time limit; I made it again and checked all 84 files before reading any. MLB's files stayed outside the repository: balls in play from `fetch.sh bip`, fouls and misses the same way, one day at a time, with `fetchday.sh`.
+
+**How to read it again:** `tools/lib/audit/r24-07b2g1/`: `judge46.py "SEEDS" ARM ..` (the bat's rows), `cells46.py` (by speed, height and side), `miss46.py`, `carry46.py`, `judge.sh` (the rest); on paper `prepall.py`, `paper.py`, `tell46.py`, `fit2.py`, `foul46.py`. Tables in `out/`, what was told in `plan.md`. In the game: `LEVERS="$(cat tools/lib/audit/r24-07b2g1/arms/a.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7`.
+
+**Next, for the architect**
+1. **Rule on arm a as the base.** My pick: yes.
+2. **7b2g2: which balls stay fair** (`hit.keep`): fewer glanced back, more pulled past the line. Then try arm b's three slopes again.
+3. **Where hitters meet the ball** (fault 5): MLB's hitters stand 3 inches apart in it, ours .6.
+
+`docs/plan.md` and the map are left for the architect. Branch: `claude/r24-07b2g1`.
