@@ -405,6 +405,62 @@ module.exports = function (t) {
     assert.deepStrictEqual(late(3, [0, 240], 'CF', 'LF'), [0, 0], 'not somebody who took it from the catcher of the ball');
   });
 
+  // BALL.clock as measured (step 7b2r5a, state.md 575).
+  const CLOCK = { tau: 0.74, turn: { from: 30, to: 120, least: 0, most: 0.45 }, home: 0.42, third: 0.15, sure: 0.2, hits: null };
+  // One tag-up from `from` by AWY-SS on a catch at 4 s (at: where; start: where the fielder stood; by: who caught it, if not pos, who throws):
+  // when the throw goes in the play, the seconds to spare the runner reads, and the play as drawn.
+  const tagOne = (e, from, start, pos, by, at) => { const F = {}, BL = e.B3.tune.BALL; at = at || [0, 280]; ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF'].forEach((p) => { F[p] = [[0, 0, 0]]; }); F[pos] = [[0].concat(start)];
+    const play = { script: { t: 4, fielders: F, runners: [{ id: 'AWY-SS', path: [[0, 0, 0]] }], ball: [[0, 0, 0, 3]], events: [] }, meta: { catchT: 4, back: [0, 0, 0], fielder: by || pos, free: { t: 4, at: at, pos: pos } } };
+    e.g.bases = [null, null, null]; e.g.bases[from - 1] = { id: 'AWY-SS', resp: 'HOM-SP', earned: true };
+    const p = e.B3.ball.tagupOdds(e.g, play, from), safe = e.B3.ball.tagup(e.g, play, from);
+    return { t: play.script.events.find((x) => x.e === 'throw').t, spare: BL.playSd * Math.log(p / (1 - p)), safe: safe, S: play.script }; };
+  const clockEnv = (clock, run) => setup({ run: { 'AWY-SS': run || {} }, tune: (B3) => { B3.tune.BALL.clock = clock; } });
+
+  t.test('step 7b2r5a (lever, off): with BALL.clock the throw on a tag-up leaves by the way the outfielder ran, to third and home', () => {
+    assert.strictEqual(loadCore().tune.BALL.clock, null, 'off by default');
+    const off = clockEnv(null), lev = clockEnv(CLOCK), late = (from, start, pos, by) => +(tagOne(lev, from, start, pos, by).t - tagOne(off, from, start, pos, by).t).toFixed(2);
+    // The center fielder's catch at 280 ft, from a start in front of it (his run goes away from the base), behind it (toward it) or beside it.
+    assert.deepStrictEqual([late(2, [0, 240], 'CF'), late(3, [0, 240], 'CF')], [0.45, 0.87], 'running away: the whole turn, and home its .42 more');
+    assert.deepStrictEqual([late(2, [0, 320], 'CF'), late(3, [0, 320], 'CF')], [0, 0.42], 'coming in: no turn');
+    assert.strictEqual(late(3, [40, 280], 'CF'), 0.72, 'from the side, 90 degrees: two thirds of it');
+    assert.deepStrictEqual([late(2, [0, 240], 'SS'), late(3, [0, 240], 'SS')], [0, 0], 'an infielder has neither');
+    assert.deepStrictEqual([late(2, [0, 240], 'CF', 'LF'), late(3, [0, 240], 'CF', 'LF')], [0, 0.42], 'an outfielder who took it from another: no turn');
+    // On, the clock stands in for BALL.catchTurn: turning that on as well moves nothing.
+    const two = clockEnv(CLOCK); two.B3.tune.BALL.catchTurn = true; two.B3.tune.BALL.pickTurn = { from: 30, to: 120, least: 0, most: 0.5 };
+    assert.strictEqual(tagOne(two, 3, [0, 240], 'CF').t, tagOne(lev, 3, [0, 240], 'CF').t);
+  });
+
+  t.test('step 7b2r5a (lever, off): the runner\'s run times and his drawing on the clock\'s curve', () => {
+    const B3 = loadCore(), V = [25, 27.5, 30];
+    V.forEach((v, i) => { near(B3.ball.clockRun(90, v, 0, 0.74), [4.338, 4.009, 3.735][i], 0.0006, '90 ft at ' + v); near(B3.ball.runTime(90, v, 0), [4.225, 3.960, 3.750][i], 0.0006, 'as before, 90 ft at ' + v);
+      near(B3.ball.clockRun(70, v, 5, 0.74), [3.386, 3.142, 2.938][i], 0.0006, '70 ft at ' + v + ', already moving'); near(B3.ball.runTime(70, v, 5), [3.200, 3.006, 2.854][i], 0.0006, 'as before, 70 ft at ' + v);
+      // The tag-up reads it: to third with the fielder coming in, his run is all that moves the seconds to spare.
+      const r = { speed: v }, d = tagOne(clockEnv(CLOCK, r), 2, [0, 320], 'CF').spare - tagOne(clockEnv(null, r), 2, [0, 320], 'CF').spare;
+      near(d, B3.ball.runTime(90, v, 0) - B3.ball.clockRun(90, v, 0, 0.74), 1e-6, 'seconds to spare at ' + v); });
+    assert.strictEqual(B3.ball.clockRun(0, 27.5, 0, 0.74), 0);
+    // A slow runner put out from second on a short fly: drawn where the curve has him.
+    const run = { speed: 23 }, e = clockEnv(CLOCK, run), o = tagOne(e, 2, [-60, 190], 'LF', null, [-60, 170]), q = o.S.runners[0].path, a = q[q.length - 2], z = q[q.length - 1];
+    assert.strictEqual(o.safe, false); near(e.B3.ball.clockRun(Math.hypot(z[1] - a[1], z[2] - a[2]), 23, 0, 0.74), z[0] - a[0], 0.02, 'feet drawn against seconds run');
+  });
+
+  t.test('step 7b2r5a (lever, off): what a runner asks before he tags up goes by the outs after the catch, his error by his Baserunning', () => {
+    const lev = clockEnv(CLOCK), off = clockEnv(null), run = { judge: lev.B3.tune.RUN.judge };
+    const ask = (from, outs) => { lev.g.outs = outs; return lev.B3.ball.tagupAsk(lev.g, from, run).ask; };
+    near(ask(2, 0), 0.293, 0.0006, 'to third, none out'); near(ask(2, 1), 0.449, 0.0006, 'to third, one out'); near(ask(3, 0), 0.157, 0.0006, 'home, none out'); near(ask(3, 1), -0.047, 0.0006, 'home, one out');
+    near(lev.B3.ball.tagupAsk(lev.g, 3, run).sd, 0.2, 1e-9, 'average Baserunning'); near(lev.B3.ball.tagupAsk(lev.g, 3, { judge: run.judge * 1.5 }).sd, 0.3, 1e-9, 'half as much error again');
+    // The CPU goes from the chance that ask is worth; off, from CPU.tagup.need, as before.
+    const goes = (e, from, outs, p) => { const g = e.g, was = e.B3.ball.tagupOdds; g.outs = outs; g.bases = [null, null, null]; g.bases[from - 1] = { id: 'AWY-SS', resp: 'HOM-SP', earned: true }; g.play = { code: 'FO', fielder: 'CF', meta: {} };
+      e.B3.ball.tagupOdds = () => p; const r = e.B3.manager.cpu.tagup({ code: 'FO', from: from, runner: 'AWY-SS', side: g.half, fielder: 'CF' }, g).go; e.B3.ball.tagupOdds = was; return r; };
+    for (const from of [2, 3]) for (const outs of [0, 1]) { const at = 1 / (1 + Math.exp(-ask(from, outs) / lev.B3.tune.BALL.playSd)), need = off.B3.tune.CPU.tagup.need[from];
+      assert.deepStrictEqual([goes(lev, from, outs, at - 0.001), goes(lev, from, outs, at + 0.001)], [false, true], 'on: from ' + from + ', ' + outs + ' out'); assert.deepStrictEqual([goes(off, from, outs, need - 0.001), goes(off, from, outs, need + 0.001)], [false, true], 'off: from ' + from + ', ' + outs + ' out'); }
+    assert.strictEqual(goes(lev, 1, 0, 0.99), false, 'from first there is no need: never');
+  });
+
+  t.test('step 7b2r5a (lever, off): with hits left null, balls in play are what they were', () => {
+    const list = fair().slice(0, 1500), all = (clock) => JSON.stringify(plays(setup({ bases: ['AWY-SS', 'AWY-2B', null], tune: (B3) => { B3.tune.BALL.clock = clock; } }), list).map((x) => x.p));
+    assert.ok(all(CLOCK) === all(null));
+  });
+
   t.test('step 7b2f4 (lever, off): outfielders start at a spread of their own deep and across, by position', () => {
     // Where each outfielder starts, less his spot without luck: [feet deeper, feet to the right], over 3,000 balls.
     const list = fair().slice(0, 100), spread = (of) => {
