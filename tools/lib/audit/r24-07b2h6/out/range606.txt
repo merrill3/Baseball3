@@ -1,0 +1,17 @@
+chances 107637 time given 107637 steps of .1: 1.0 caught 0.8824474855300687 chance 0 among drops 0.0
+joined 94729 of 107637 | landing marks less the distance, ft        count  mean   std    min   25%   50%   75%    max
+out                                                     
+0    11224.0 -3.02  3.62 -14.25 -5.74 -2.99 -0.40  14.02
+1    83505.0 -3.05  3.58 -13.74 -5.79 -3.02 -0.44  10.92
+y     out
+2024  0       3729
+      1      27625
+2025  0       3823
+      1      27943
+2026  0       3672
+      1      27937
+share of balls over 150 ft that are on the list, by launch, drops and outs
+ L      (7, 12]  (12, 16]  (16, 20]  (20, 25]  (25, 30]  (30, 35]  (35, 40]  (40, 50]  (50, 62]
+isout                                                                                         
+False     0.01      0.10      0.22      0.33      0.41      0.41      0.45      0.46      0.34
+True      0.04      0.71      0.84      0.86      0.87      0.86      0.85      0.82      0.52

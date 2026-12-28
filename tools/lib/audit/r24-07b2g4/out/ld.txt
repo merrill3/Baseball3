@@ -1,0 +1,5 @@
+MLB through of 1,000 194
+ R g8a  launch alone -0.8, speed -1.6, direction +0.2; all three with MLB's ties -1.6; together +3.7; so the ties +5.4
+ R cA   launch alone +2.3, speed -2.1, direction -1.6; all three with MLB's ties -1.0; together +4.0; so the ties +5.0
+ L g8a  launch alone -0.7, speed +2.2, direction -2.0; all three with MLB's ties -0.7; together +2.3; so the ties +3.0
+ L cA   launch alone +1.1, speed +2.2, direction -2.2; all three with MLB's ties +1.1; together +4.2; so the ties +3.1

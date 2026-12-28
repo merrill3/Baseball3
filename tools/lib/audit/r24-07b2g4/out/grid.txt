@@ -1,0 +1,15 @@
+
+#### g8a low 85 up; of 1,000 in the wrong 5 degrees, years 24 25 26
+  right as they are 71 70 73 | read as MLB's are 69 69 72 | the cells alone move ours 9 | roughness ours 1.6, in cells 2.4, MLB 5.0
+     cells: less MLB   -3   +1   -2   -6   +4  +12   +4   +5   +6   +6  +20  +12   -4   -3   -6   -9  -23  -13
+     plain: less MLB   -3   +1   -2   -6   +4  +11   +4   +7   +7   +3  +21  +13   -4   -3   -8   -6  -25  -13
+     cells less plain   +0   -0   -0   +0   +0   +1   -0   -1   -1   +3   -1   -2   +0   +1   +2   -3   +2   -1
+     10 25 50 75 90 less: plain +0.5 -1.5 -3.2 -2.6 -1.8 | cells +0.3 -1.5 -3.3 -2.7 -1.7
+  left as they are 57 59 53 | read as MLB's are 52 54 51 | the cells alone move ours 10 | roughness ours 1.7, in cells 2.0, MLB 5.3
+     cells: less MLB   +0   -2   +2   +1   -4   +6   +0   -1   +9  +14   +6   +6  -16   -0   +8  -10  -18   -1
+     plain: less MLB   +0   -2   +2   +1   -4   +5   -0   -1  +13  +11   +5   +7  -18   +3   +8  -10  -20   -0
+     cells less plain   +0   +0   -0   -0   +0   +1   +1   -0   -3   +2   +1   -2   +2   -3   -0   +0   +2   -1
+     10 25 50 75 90 less: plain -0.1 -1.1 -1.5 -1.7 -0.4 | cells -0.3 -1.0 -1.4 -1.7 -0.4
+  soft  right plain 49 50 42 cells 42 44 40 | left plain 51 55 45 cells 45 50 39
+  firm  right plain 64 52 63 cells 63 50 61 | left plain 50 52 43 cells 47 46 41
+  hard  right plain 78 89 82 cells 77 88 81 | left plain 67 69 68 cells 64 68 68
