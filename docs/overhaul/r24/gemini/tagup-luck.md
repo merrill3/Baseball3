@@ -95,3 +95,13 @@ ONE MORE FACT, AND TWO MORE QUESTIONS
    8. Which of our numbers or readings is most likely to be misleading us, and what one check on public data would you run first?
 
 ```
+
+**Given to the owner Dec 28, 2026; answered the same day.**
+
+## The answer in short (whole in `answers/2026-12-28-1535-1.md`), and what is being tested (`state.md` 580b)
+
+- **Its verdict:** the .35 s is a mix of real variation and our clock's own error; don't put it into the game's throws yet. One size of luck can't move the outs a quarter-second from the price.
+- **Its pushback from our tables:** (1) luck the runner sees before he goes (the fielder's true depth, the catch coming in or off balance) widens the choice; luck after the catch (the exchange, the throw, the hop, the tag) makes outs on good margins and doesn't; (2) Savant's outfield arm strength is the average of the top 10% of throws, so our throw is too fast by an amount that grows with distance, and a flat .42 s can't stand in for it; (3) that one tilt would make the run-in pattern, fast runners' outs (they sit on shallower flies in the same band of seconds), the swing by launch angle and the outs at .2 to .4 s; (4) the price's label (.2 s) doesn't give +.16 and -.05; (5) the Baseball Prospectus piece is from 2025.
+- **Published, as it reports:** no public measure of outfielders' catch-to-release, throw speed by throw, or accuracy at the plate; physics pieces on the cutoff and the bounce throw (The Hardball Times); coaches read as too careful on sacrifice flies (FanGraphs community 2021, 3,174 flies; Baseball Prospectus 2025). Its sizes for the exchange, the throw and the tag are guesses.
+- **Its one check:** going and outs by the catch's distance from home, with launch, speed, arm and outs in one reading; the width inside fixed bands.
+- **Checked by the architect:** the top 10% is on Savant's own page: true. The price: the code uses hypot(.2, .12) = .233, which gives +.157 and -.047; the sheet's words left the .12 out. **The rest goes to paper 7b2r5f.**

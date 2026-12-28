@@ -1,0 +1,25 @@
+(2024, 2025)
+plays 31203 with a direction 31003
+3B all      n  8618 aside 25 50 75 90: Savant    4    8   14   20 | point cells    4    9   17   24 | written    4   10   17   26 | written less point, degrees: middle -0.1, sd (middle half) 2.6, 10 90 -3.5 +3.2
+3B stopped  n  6518 aside 25 50 75 90: Savant    3    5    9   13 | point cells    3    7   13   19 | written    3    8   14   20 | written less point, degrees: middle -0.1, sd (middle half) 2.3, 10 90 -2.9 +2.8
+3B got by   n  2100 aside 25 50 75 90: Savant   12   16   20   25 | point cells   11   17   23   30 | written   10   17   26   35 | written less point, degrees: middle -0.5, sd (middle half) 4.4, 10 90 -6.8 +4.8
+SS all      n 10896 aside 25 50 75 90: Savant    6   12   19   25 | point cells    6   13   21   29 | written    6   13   22   32 | written less point, degrees: middle -0.0, sd (middle half) 2.2, 10 90 -2.6 +2.5
+SS stopped  n  9151 aside 25 50 75 90: Savant    5    9   15   20 | point cells    5   10   18   23 | written    5   11   18   25 | written less point, degrees: middle -0.0, sd (middle half) 2.1, 10 90 -2.4 +2.3
+SS got by   n  1745 aside 25 50 75 90: Savant   18   22   27   31 | point cells   16   24   31   36 | written   18   26   35   43 | written less point, degrees: middle -0.4, sd (middle half) 3.5, 10 90 -6.2 +3.9
+2B all      n 11489 aside 25 50 75 90: Savant    6   12   20   26 | point cells    6   14   21   30 | written    6   13   22   30 | written less point, degrees: middle -0.3, sd (middle half) 2.3, 10 90 -3.0 +2.3
+2B stopped  n  9323 aside 25 50 75 90: Savant    5    9   15   20 | point cells    5   11   18   23 | written    5   11   18   25 | written less point, degrees: middle -0.0, sd (middle half) 2.1, 10 90 -2.3 +2.3
+2B got by   n  2166 aside 25 50 75 90: Savant   18   22   27   31 | point cells   15   23   31   36 | written   15   23   32   41 | written less point, degrees: middle -2.2, sd (middle half) 3.7, 10 90 -8.0 +2.3
+ours v0 3B all    5    9   15   20 stopped    4    7   11   15 got by   12   17   21   26 || SS all    7   14   22   28 stopped    5   11   17   23 got by   19   24   29   33 || 2B all    7   14   22   29 stopped    5   10   17   23 got by   20   25   30   35
+ours v0-S 3B all    4    9   14   19 stopped    3    7   11   15 got by   11   15   20   25 || SS all    7   14   21   27 stopped    5   11   17   23 got by   19   24   29   33 || 2B all    7   14   22   29 stopped    5   11   17   23 got by   20   25   30   34
+ours v0-F 3B all    4    9   14   19 stopped    3    7   11   15 got by   11   15   19   25 || SS all    7   13   21   27 stopped    5   11   17   23 got by   19   24   28   32 || 2B all    7   14   22   29 stopped    5   11   17   23 got by   20   25   30   34
+ours v0-T 3B all    4    9   14   19 stopped    3    7   11   15 got by   11   16   20   26 || SS all    6   13   21   27 stopped    5   10   17   23 got by   19   24   28   33 || 2B all    7   14   22   28 stopped    5   10   17   23 got by   19   24   30   34
+same balls in both, v0-T 30984
+3B MLB stopped, ours of 100: same man has it 78, another 7, through 15 | MLB got by, ours: same man 26, another 20, through 54
+   MLB stopped, ours through  n   963 of 1,000 plays 112: feet aside 25 50 75 90 by Savant    3    5    8   11, by the written direction    6   12   18   22
+   MLB got by, ours has it    n   967 of 1,000 plays 112: feet aside 25 50 75 90 by Savant   12   16   19   23, by the written direction    8   15   26   34
+SS MLB stopped, ours of 100: same man has it 84, another 4, through 11 | MLB got by, ours: same man 25, another 12, through 64
+   MLB stopped, ours through  n  1009 of 1,000 plays  93: feet aside 25 50 75 90 by Savant    6   10   16   20, by the written direction   11   18   24   31
+   MLB got by, ours has it    n   634 of 1,000 plays  58: feet aside 25 50 75 90 by Savant   17   22   27   31, by the written direction   11   21   35   47
+2B MLB stopped, ours of 100: same man has it 84, another 4, through 12 | MLB got by, ours: same man 33, another 7, through 60
+   MLB stopped, ours through  n  1101 of 1,000 plays  96: feet aside 25 50 75 90 by Savant    5   10   15   21, by the written direction   11   17   24   31
+   MLB got by, ours has it    n   865 of 1,000 plays  75: feet aside 25 50 75 90 by Savant   18   22   27   31, by the written direction    9   16   25   36

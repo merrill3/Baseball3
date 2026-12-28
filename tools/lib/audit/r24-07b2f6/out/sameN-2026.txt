@@ -1,0 +1,30 @@
+(2026,) plays 14965
+of 100 of these plays, by feet aside 0 5 10 15 20 25-30, then all: past the infield | had but a hit
+ 3B MLB        1   13   48   76   84   77 = 30.7 |    5    6    7    3    3    9 =  5.4
+    v0-E       8   13   34   57   61   54 = 26.1 |    5    3    5    9    8    9 =  5.3 | had by another  6.0
+    v0-N      16   21   29   42   54   52 = 27.4 |    5    8    8    9    8   13 =  7.4 | had by another  7.1
+    b1L-E      8   14   43   67   69   64 = 30.5 |    5    3    1    2    3    4 =  3.1 | had by another  5.6
+    b1L-N     20   30   38   50   62   64 = 34.4 |    4    3    4    4    4    4 =  3.7 | had by another  6.4
+    b1G-E      8   13   38   65   67   60 = 28.6 |    5    3    1    2    3    3 =  3.1 | had by another  5.2
+    b1G-N     18   26   33   47   61   61 = 31.4 |    4    4    4    4    3    4 =  3.7 | had by another  6.3
+ SS MLB        1    2   13   32   53   76 = 22.0 |    3    4    7   11   13    5 =  6.9
+    v0-E       4    5    9   25   40   61 = 18.3 |    4    3    1    3    8   10 =  4.0 | had by another  8.2
+    v0-N       7   11   15   26   37   53 = 20.4 |    3    3    4    6    8    7 =  4.9 | had by another  9.5
+    b1L-E      4    5   11   30   49   69 = 21.3 |    3    3    1    2    6    4 =  2.8 | had by another  7.6
+    b1L-N      9   14   20   32   44   58 = 24.6 |    3    3    2    4    5    4 =  3.2 | had by another  8.7
+    b1G-E      4    5   10   28   46   67 = 20.0 |    4    3    1    1    4    5 =  2.6 | had by another  8.0
+    b1G-N      8   12   17   29   41   56 = 22.8 |    3    2    2    3    4    4 =  3.0 | had by another  9.1
+ 2B MLB        0    2   12   35   56   76 = 24.1 |    2    3    3    6    9    7 =  4.4
+    v0-E       4    5    9   26   46   60 = 20.5 |    3    2    1    2    5    9 =  3.3 | had by another  7.4
+    v0-N       8   11   15   32   45   54 = 23.8 |    3    3    3    4    7    8 =  4.1 | had by another  9.2
+    b1L-E      5    6   11   33   53   69 = 24.1 |    3    2    1    1    1    4 =  1.8 | had by another  7.2
+    b1L-N     10   13   19   37   51   62 = 27.9 |    3    2    2    2    3    2 =  2.2 | had by another  8.6
+    b1G-E      4    5    9   29   51   67 = 22.5 |    3    2    1    1    1    4 =  1.8 | had by another  7.2
+    b1G-N      9   12   18   35   49   60 = 26.3 |    3    2    1    1    3    2 =  2.0 | had by another  8.7
+feet farther (less: shorter) than MLB's on the very same balls, at equal seconds (error by fielders); all balls 5 to 30 aside past him (another's ball out)
+  v0-E    3B hole +2.3 (0.2) | 3B line +2.3 (0.3) | SS hole +2.2 (0.4) | SS middle +1.9 (0.2) | 2B middle +2.7 (0.2) | 2B first +1.6 (0.2)
+  v0-N    3B hole +9.0 (0.3) | 3B line +0.0 (0.3) | SS hole -0.2 (0.5) | SS middle +1.6 (0.3) | 2B middle -0.4 (0.2) | 2B first -1.6 (0.1)
+  b1L-E   3B hole -0.8 (0.2) | 3B line +0.0 (0.3) | SS hole +0.4 (0.4) | SS middle -0.2 (0.1) | 2B middle +0.5 (0.2) | 2B first -0.6 (0.1)
+  b1L-N   3B hole +4.7 (0.2) | 3B line -3.3 (0.3) | SS hole -3.2 (0.6) | SS middle -1.1 (0.3) | 2B middle -1.9 (0.2) | 2B first -3.9 (0.1)
+  b1G-E   3B hole +0.2 (0.2) | 3B line +0.9 (0.3) | SS hole +1.2 (0.4) | SS middle +0.5 (0.1) | 2B middle +1.4 (0.2) | 2B first +0.3 (0.1)
+  b1G-N   3B hole +6.6 (0.2) | 3B line -2.4 (0.3) | SS hole -1.8 (0.5) | SS middle +0.2 (0.3) | 2B middle -1.4 (0.2) | 2B first -3.1 (0.1)
