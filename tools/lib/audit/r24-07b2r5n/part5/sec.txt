@@ -1,0 +1,4 @@
+runners 110919 lead at contact 15.9 ft, speed 27.4 | after his read: steady 3.16 s, curve 3.30 s, later by 0.139
+  26.5 to 28 53599 3.17 3.31
+  28 up 35236 3.07 3.18
+  under 26.5 22084 3.32 3.50

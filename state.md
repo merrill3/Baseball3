@@ -29753,3 +29753,47 @@ Proofs: lever off `7aa3cff8`, all checks passed; `g8` `eb4c1a9b`, 0 problems. Th
 **How to read it again:** `r24-07b2r5n/`: `first.py`, `size.py`, `forms.py`, `zero.py`, `going.py`, `gates.py`, `outs.py`; outputs in `out/`.
 
 **Branch:** `claude/r24-07b2r4`. **Next session's prompt:** *Read `state.md` 611b and 618, then rule on 618's first two points: build `loose` as it is, or size the runner's start instead.*
+
+### 618b. Part 5: the clock on ground balls to the infield (asked for in 613a). **As it stands, no: our infield answers a runner .14 s slower by taking him instead of two. Force plays rise from 29.4 to 33.4 of 100 chances (MLB 23.7). The curve is half of the .020 double plays; the other half is who is on base. 🚩 The deeper fault is the infield's choice, and it was there before the clock** (Dec 28, 2026; the merged build 09b5864f; told and pushed first, `fd27d168`; hashes unopened, `0007d57a`; `r24-07b2r5n/part5/`)
+
+**How:** `hbg` = `hb10` with the old steady run in `groundBall` only (scratch). Eight seasons each. *Curve* = `hb10` less `hbg`; *the rest* = `hbg` less `h8`. Low balls (MLB's whole degrees, so ours under 9.5), no bunts, Denver and Montreal out.
+
+| Of 100 chances (a man on first, under two out) | MLB | `h8` | `hbg` | `hb10` | curve (error) | the rest |
+|---|---|---|---|---|---|---|
+| double plays | 31.7 | 29.3 | 28.4 | 27.8 | -.6 (.3) | -.9 (.2) |
+| **a runner only** | 23.7 | 29.0 | 29.4 | **33.4** | **+3.9 (.4)** | +.5 (.2) |
+| the batter only | 15.5 | 11.7 | 11.7 | 9.0 | -2.8 (.2) | 0 (.1) |
+| hits | 28.4 | 28.5 | 28.9 | 28.4 | -.5 (.2) | +.4 (.3) |
+| 🚩 men on first and second: double plays | 32.3 | **21.2** | 20.9 | 18.5 | -2.3 (.3) | -.3 (.5) |
+| ... a runner only | 24.9 | 39.4 | 39.1 | 45.1 | +6.0 (.6) | -.3 (.4) |
+| a man on first alone: double plays | 32.6 | 31.8 | 31.2 | 31.4 | +.1 (.3) | -.6 (.3) |
+| infield hits of 1,000 low balls | 69.0 | 69.3 | 69.6 | 67.7 | -1.8 (.6) | +.3 (.5) |
+| two out: force plays a team-game | .25 | .11 | .11 | **.22** | +.12 (.003) | 0 |
+| double plays a team-game, every park | | .567 | .557 | .546 | -.011 (.004) | -.010 (.004) |
+
+- **The runner's time, contact to second** (our own leads, 15.9 ft, moving at 5 ft/s; his .2 s read comes on top): steady 3.16 s, curve 3.30 s, **.14 later**.
+- 🚩 **MLB's time from first to second: my files have none.** The curve was sized on batters' 90-ft splits. A runner with a lead runs by it as a guess.
+- **Why it hurts:** the infield takes the lead runner whenever it has him by .12 s, the farthest base first (`groundBall`, `leadMargin`), and never weighs two outs. With men on first and second it goes to third and loses two. That is 11 double plays of 100 short in `h8` already; a slower runner makes it 14.
+- **What the curve mends:** the force with two out, .11 to .22 (MLB .25). So taking it off grounders isn't free.
+- **By my rule (told first): it doesn't belong there as it stands,** since force plays go away from MLB by 11 errors. I size nothing.
+
+**For the architect: a ruling.**
+- **My pick: leave the curve on, and mend the infield's choice in the double plays' step before `hits` is switched on in the game.** The runner's clock is probably right; the choice is what's wrong.
+- *Or* take the curve off grounders until then (`hbg`). Every gate still passes on these eight seasons, but B2 on the ground is thin (36.3, 2.2 errors of room; 1.9 at six seasons). That is `hb10`'s own fault from 611b, not `hbg`'s.
+- **Either way the verdict's gates don't read any of this.** Force plays and double plays of 100 chances should be read beside it.
+
+**Told and got**
+
+| Told | Got |
+|---|---|
+| .13 to .17 s later | .14 |
+| force plays +1 to +3 | **+3.9** |
+| the batter only the same less | -2.8 |
+| double plays of 100 within 1 | -.6 |
+| infield hits within 1 of 1,000 | **-1.8** (toward none: 67.7, MLB 69.0) |
+| most of the .020 is who is on base | **Wrong: half and half** |
+
+**Decisions** (Claude's default): the third arm `hbg`, to tell the curve from the men on base; reading by who is on; `hbg` through the gates, not asked for.
+
+**Checks:** merged build, checksums `hb10` `929c1c8b`, `hbg` `fbc2b63e`, every rule check passed; `hb10` 104 on the merged build matches the scratch copy's file for file, so 618's seasons stand. Nothing in `js/` changed by me; 585 to 590 untouched.
+**How to read it again:** `gb.py`, `sec.js`, `gates-hbg.py`, `ground.py` in `part5/`.
