@@ -1,0 +1,6 @@
+starters L 512 Velocity mean 48.99 sd 12.43
+starters R 1288 Velocity mean 50.08 sd 11.94
+relievers R 2029 Velocity mean 55.31 sd 12.15
+relievers L 851 Velocity mean 54.76 sd 12.58
+fastball mph, L 93.88 sd 2.27
+fastball mph, R 94.01 sd 2.15
