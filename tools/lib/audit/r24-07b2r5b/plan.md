@@ -17,3 +17,10 @@
 - Second to home's outs (1.7; MLB 3.1) rise toward MLB's by the unseen part.
 - **What could cancel:** fewer mistaken tries lower the count of tries (B4, B1), and a smaller ask would hide it. Slow runners' outs (25.6 of 100 on doubles against 12.2) are the place where the error shows most: a read beside the gates.
 **Wrong if:** the control reads as much "seen" in our own hits as in MLB's; the error free comes out over .4.
+
+## Added after the fits, before the candidate was played (Dec 28, 2026)
+- **Read:** MLB's runners under two out show an error of about .25 and .75 s they see; our own (error .5 put in) reads .6 and .1. The batter going to second sees the same (.63 on the ground, .86 all), so it is the outfielder's pick-up. It doesn't grow with the time the ball is out (my guess, wrong). One size for the singles: .75 on 2024-25, .75 on 2026; less the reader's own .2: **.72**. Unseen: .15 to .25 best, **.34 (the flies' own) within 2 points: no new number.**
+- **The candidate, `b9`:** `hits.unsure` gone (his error is `sure`, .2, everywhere), **`hits.clean: 0.72`**: one draw a ball an outfielder picks up, on when he throws, never before he has it; every runner and the batter see it. `clock.luck` (.34) on the arrival of the throw he makes. `pick`, `round`, `care`, `wait`, `front`, `see`, `home` as they were.
+- **Told for `b9`:** B2 in the air 18 to 24 or 27 (passes, 6 in 10); on the ground 31 to 34. B5 first to third 2 to 3 outs of 100 tries; second to home's outs up from 1.5 to 2.5 or 3. B6 10.5 to 7 to 9. B4 passes again (second to home 71 to 74); two out 98.8 to 95 or 96. Doubles .03 to .06 up, triples up a little. *I had told that B2 wouldn't mend by this; the fit says it should: a wide scatter lifts the plays he seldom goes on.*
+- **What could cancel:** the draw also moves the batter (B7, B8): more doubles hit softly, fewer hit well.
+- Played once, whatever it says.
