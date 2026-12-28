@@ -74,3 +74,15 @@
 4. Legs: MLB's plays ask for a first step .10 to .18 s later than ours at third; the speed isn't held apart from it (7 in 10).
 5. The bench: a later step alone lets 8 to 15 more of 1,000 through; the narrower start at third takes back 2 to 5; the floor's ball alone adds 4 to 8. Together with a start narrowed still 5 to 12 too many. "Close to him" isn't mended by any (8 in 10).
 **Rules set now.** Bench tosses are reads: each candidate at the size this paper measures, once, alone and together; no size moved after balls through are seen; none is an arm and none is judged against the gates. Fielders drawn again for errors. 2026 apart. Balls through charged both ways. Lateral balls (his run mostly to the side) are read apart from "In" where it matters.
+
+# 7b2f6f (report 583), the men or the balls: what I told, and when
+**Before any measuring of this step** (Dec 28, 2026). Read: the brief, 582a, the code of `defense()` and `inPlay()`. *Seen while reading, so not guesses:*
+- 🚩 **The bench throws MLB's own balls,** aimed along MLB's written direction. So 582's "our balls lie farther from our men" can't be the bat's doing there: directions are the same by construction. What differs is where the men stand, who is charged, Savant's point, and the hits its table lacks.
+- Our men lean .2 x 1.94 = .39 degrees for each SD of the hitter's Swing Path, and on the bench that hitter is a made-up one with no tie to the ball. In a season he is the man at bat.
+**Told:**
+1. The balls: our seasons' low balls match MLB's directions within 1.5 degrees at the 25th, 50th and 75th by side (7 in 10); the far pull end a little thinner in ours.
+2. The men: a batter whose grounders lie 1 degree more to the pull side moves the shortstop and second baseman .2 to .35 degrees, third .1 to .25; from the quarter who pull least to the most 1.5 to 3 degrees. Of the spread in angle (cells out): the batter 15 to 30 of 100, outs and bases 10 to 20 (depth far more), the fielder 5 to 10, the pitcher's hand and the count under 3 each; 40 or more left.
+3. Ours: the lean goes with a third or less of what MLB's does.
+4. Placed by the rule, .3 to .8 ft of the 2 to 3 closes (7 in 10). Savant's point and the missing hits make up another 1 to 1.5.
+5. Door, reach, third's start and starts by batter: 212 to 226 of 1,000 through (MLB 194); infield hits 40 to 48. MLB's 24 more are mostly slow rollers and balls knocked down (6 in 10).
+**Rules set now.** A batter's spray is never his own ball's: other games of the same season, shrunk to his side's middle by the number of balls. The rule for starts is sized on starts only; no number is moved after feet aside or balls through are read. One ceiling run beside it: the charged man put exactly on his Savant cell, to say what perfect starts would give. *My addition, flagged:* Savant's positioning pages by hitter (`fetch.sh hp`, used in 7b2f), which hold every man on every plate appearance, so no ball picks who is seen; a check on the slopes, not their source.
