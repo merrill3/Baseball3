@@ -1,0 +1,18 @@
+## (2024, 2025) 465421 touched | hitter-sides with 100 up: 979 
+  hitter to hitter, true (split halves), the pitch and count taken out: place 3.30 in, direction 4.16, climb 3.56 deg | together: place-direction 0.48, place-climb 0.23, direction-climb 0.19
+  swing to swing inside a hitter: place 6.78, direction 11.81, climb 8.29 | together 0.89 0.79 0.74 | slope of direction on place: inside 1.55, across hitters 0.61; climb on place inside 0.97, across 0.24
+  with a stance reading: 979. How far back he stands: sd 3.77 in; season-place of the body and of the bat: place (from the body) with how far back r 0.24, slope 0.21; place from the PLATE sd 4.39, with how far back r -0.68
+  front   hitters' spread 3.32; taken by how far back he stands 0.057 (+0.79 an sd); by the whole stance (back, off the plate, feet apart, open) 0.167
+  ad      hitters' spread 4.21; taken by how far back he stands 0.008 (+0.35 an sd); by the whole stance (back, off the plate, feet apart, open) 0.075
+  aa      hitters' spread 3.59; taken by how far back he stands 0.002 (+0.11 an sd); by the whole stance (back, off the plate, feet apart, open) 0.011
+  his place on fastballs with his place on pitches 6.5 to 14 under: true r 0.87 (sd 3.24 and 3.40), hitters 678
+
+## regulars and hitters with few swings: touched balls a season with a reading; place, the pitch taken out; then raw by gap (near, 6.5-11.5, 11.5 up)
+     0-  60 n   8473 |  -10.0   -5.5   -0.5    4.3    8.6 | near   14.6   19.6   24.6   29.3   33.9 | slow   22.4   27.9   33.9   39.4   44.2 | slower   23.9   30.5   36.7   43.0   47.9
+    60- 200 n  40923 |   -9.7   -5.0   -0.0    4.9    9.2 | near   15.3   20.0   25.1   30.1   34.6 | slow   23.0   28.6   34.4   39.9   44.6 | slower   24.4   30.4   36.6   42.6   47.3
+   200- 400 n  82111 |   -9.7   -4.9    0.2    5.2    9.7 | near   15.4   20.3   25.4   30.4   34.9 | slow   22.8   28.4   34.5   40.1   44.9 | slower   24.7   30.9   37.0   42.9   47.8
+   400- 700 n 174533 |   -9.6   -4.8    0.2    5.1    9.4 | near   15.5   20.2   25.3   30.3   34.8 | slow   22.8   28.5   34.5   40.1   44.9 | slower   25.0   30.8   37.0   42.8   47.6
+   700-5000 n 159381 |   -9.5   -4.7    0.2    5.1    9.4 | near   15.5   20.3   25.3   30.2   34.7 | slow   22.8   28.4   34.5   40.1   44.8 | slower   25.5   31.5   37.6   43.5   48.2
+
+## the same hitters season to season: place, direction, climb
+  r {'front': np.float64(0.87), 'ad': np.float64(0.84), 'aa': np.float64(0.86)} hitters 298
