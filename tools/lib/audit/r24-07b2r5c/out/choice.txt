@@ -1,0 +1,69 @@
+THE CURVE: half of them go at so many seconds over what the price says, width (error)
+  MLB                +0.12 (0.01), width 0.41 (0.02)
+  MLB 2024 and 2025  +0.14 (0.01), width 0.41 (0.02)
+  MLB 2026           +0.10 (0.03), width 0.41 (0.03)
+  ours               -0.00 (0.01), width 0.24 (0.01)
+
+PART 3a: ours less MLB, tries of 100 = the mix + the choice (error); and our flies weighted to MLB's mix
+  all       MLB 82.2 ours 86.7: +4.5 = mix +0.0 (0.5) + choice +4.5 (0.4) | weighted (field, depth, seconds; 0.0 of 100 of MLB's without a match) 86.9, outs of tries 2.5
+  none out  MLB 79.3 ours 83.1: +3.8 = mix -0.2 (1.1) + choice +4.0 (0.8) | weighted (field, depth, seconds; 0.5 of 100 of MLB's without a match) 83.8, outs of tries 1.7
+  one out   MLB 83.4 ours 88.3: +4.9 = mix +0.3 (0.6) + choice +4.6 (0.5) | weighted (field, depth, seconds; 0.1 of 100 of MLB's without a match) 88.2, outs of tries 2.8
+  left      MLB 79.5 ours 86.1: +6.6 = mix +0.7 (1.1) + choice +5.9 (0.9) | weighted (field, depth, seconds; 0.0 of 100 of MLB's without a match) 85.7, outs of tries 2.8
+  center    MLB 88.2 ours 92.7: +4.5 = mix -0.5 (0.8) + choice +4.9 (0.6) | weighted (field, depth, seconds; 0.1 of 100 of MLB's without a match) 93.2, outs of tries 1.5
+  right     MLB 77.4 ours 80.7: +3.3 = mix +0.4 (1.1) + choice +2.9 (0.8) | weighted (field, depth, seconds; 0.0 of 100 of MLB's without a match) 80.3, outs of tries 3.6
+
+PART 3b: MLB's own flies, through (tries of 100, outs of 100 tries):  MLB did 82.2, 2.3
+  the paper's parts (his arm, his legs), our runner's choice           86.6 2.7 | none out 84 one out 88 left 86 center 93 right 81
+  the game's arms, legs, exchange, spots                               86.9 2.7 | none out 83 one out 88 left 85 center 93 right 81
+  ... + luck 0.34 s, so our curve is as wide as MLB's                  85.7 2.6 | none out 82 one out 87 left 83 center 92 right 80
+  ... + he asks +0.12 s more, no luck                                  83.6 1.6 | none out 80 one out 85 left 81 center 91 right 76
+  ... + both                                                           82.7 1.5 | none out 79 one out 84 left 80 center 90 right 75
+  ... + 561's luck, .50 s                                              84.3 2.4 | none out 81 one out 85 left 82 center 91 right 79
+  ... + 561's luck, and the turn 570 fitted (.34, not the ruled .45)   83.9 2.8 | none out 80 one out 85 left 81 center 91 right 78
+  our own flies, with both (a check, not a candidate)                  82.7 1.4 | none out 79 one out 84 left 82 center 89 right 77   (MLB 79 83 80 88 77)
+
+PART 4: the surplus by kind of fly. Share of flies (MLB, ours) | tries (MLB, ours) | at MLB's mix of seconds inside the kind, ours less MLB (error) | half and width, MLB | what the kind adds to the 4.5
+  under 250 ft                 14.8 15.6 |  18.2  29.5 |  +8.3 (1.8) | +0.38 0.61 | +1.3
+  250 to 290                   24.7 24.7 |  78.7  90.8 | +12.0 (1.1) | +0.03 0.48 | +3.0
+  290 to 330                   31.6 32.0 |  98.9  99.9 |  +1.0 (0.3) | -1.13 0.96 | +0.4
+  330 up                       28.9 27.8 |  99.8 100.0 |  +0.2 (0.1) | -0.24 0.59 | -0.2
+  launch 20 or less            13.1 10.8 |  92.5  96.4 |  +4.2 (1.1) | -0.21 0.72 | +0.2
+  20 to 35                     41.7 39.3 |  94.5  96.2 |  +2.1 (0.4) | +0.02 0.45 | +0.4
+  35 to 50                     34.0 38.6 |  81.5  88.3 |  +5.1 (0.8) | +0.11 0.35 | +2.6
+  over 50                      11.2 11.2 |  26.5  39.0 | +11.2 (2.1) | +0.21 0.36 | +1.4
+  ran under 35 ft              23.6 21.7 |  94.9  97.9 |  +2.5 (0.7) | -0.04 0.46 | +0.4
+  35 to 65                     41.1 40.2 |  87.4  92.9 |  +5.4 (0.6) | +0.09 0.46 | +2.2
+  65 up                        35.3 38.2 |  67.7  73.9 |  +4.8 (0.7) | +0.18 0.41 | +1.9
+  ran in (angle under 45)      24.6 23.5 |  46.0  57.3 | +11.1 (1.3) | +0.16 0.36 | +3.1
+  across (45 to 120)           41.2 43.7 |  89.3  92.6 |  +4.1 (0.6) | +0.01 0.49 | +1.6
+  back (over 120)              34.2 32.8 |  99.9 100.0 |  +0.1 (0.1) | -0.39 0.23 | -0.2
+  foul or on the line (42 up)   3.7  6.5 |  75.0  74.3 |  -2.1 (2.7) | -0.10 0.37 | -0.2
+  corner (30 to 42)            20.9 20.1 |  77.4  82.1 |  +2.7 (0.8) | +0.06 0.45 | +1.0
+  gap (10 to 30)               45.8 45.8 |  82.5  87.6 |  +5.1 (0.6) | +0.16 0.41 | +2.3
+  straight (under 10)          29.7 27.6 |  86.1  91.6 |  +5.4 (0.7) | +0.21 0.32 | +1.4
+  slow runner (under 27)       34.2 27.3 |  81.1  81.2 |  +2.7 (0.8) | +0.04 0.34 | +0.1
+  27 to 28.3                   35.2 46.3 |  82.6  87.8 |  +4.8 (0.7) | +0.15 0.36 | +2.4
+  fast (28.3 up)               30.5 26.4 |  83.1  90.6 |  +6.1 (0.9) | +0.21 0.44 | +2.0
+  arm under 86                 28.2 31.8 |  85.0  88.1 |  +4.3 (0.7) | +0.13 0.51 | +1.1
+  86 to 90                     43.1 44.6 |  81.4  87.0 |  +4.4 (0.6) | +0.13 0.40 | +2.5
+  90 up                        28.7 23.6 |  80.8  84.5 |  +4.7 (0.8) | +0.10 0.31 | +0.9
+  behind by 3 or more          12.4 14.5 |  79.7  86.9 | +10.1 (1.4) | +0.28 0.39 | +1.0
+  within 2                     66.9 67.2 |  82.8  87.0 |  +3.2 (0.5) | +0.09 0.38 | +2.9
+  ahead by 3 or more           20.7 18.2 |  82.0  85.6 |  +5.0 (0.9) | +0.16 0.42 | +0.7
+  a man on second too          51.2 42.2 |  81.4  86.0 |  +4.3 (0.6) | +0.13 0.41 | +2.0
+  second empty                 48.8 57.8 |  83.1  87.3 |  +4.5 (0.6) | +0.12 0.40 | +2.5
+
+PART 5: outs of 100 tries, and of all the outs how many come at so many seconds over his ask
+  -9.0 to -0.2 MLB: tries  8.6 of 100 flies here, outs of tries 25.0,  9.4 of 100 outs | ours: tries  5.9 of 100 flies here, outs of tries 62.5, 13.8 of 100 outs
+  -0.2 to  0.2 MLB: tries 35.2 of 100 flies here, outs of tries 12.1, 22.4 of 100 outs | ours: tries 53.0 of 100 flies here, outs of tries 32.1, 79.0 of 100 outs
+   0.2 to  0.4 MLB: tries 70.8 of 100 flies here, outs of tries 16.2, 41.2 of 100 outs | ours: tries 92.0 of 100 flies here, outs of tries  2.4,  6.6 of 100 outs
+   0.4 to  0.8 MLB: tries 89.8 of 100 flies here, outs of tries  3.7, 23.5 of 100 outs | ours: tries 98.2 of 100 flies here, outs of tries  0.1,  0.6 of 100 outs
+   0.8 to  9.0 MLB: tries 99.3 of 100 flies here, outs of tries  0.1,  3.5 of 100 outs | ours: tries 100.0 of 100 flies here, outs of tries  0.0,  0.0 of 100 outs
+  all       MLB 2.3 [85]  ours 2.5 [181]
+  none out  MLB 1.4 [14]  ours 1.6 [34]
+  one out   MLB 2.7 [71]  ours 2.9 [147]
+  left      MLB 2.5 [26]  ours 2.8 [64]
+  center    MLB 1.2 [18]  ours 1.5 [42]
+  right     MLB 3.7 [41]  ours 3.5 [75]
+
+The ball loose after the catch (someone else throws): 59 of 8276 flies; tries 24 of 100, outs 0
