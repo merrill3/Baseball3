@@ -14,3 +14,5 @@
 - Cells, 2024-25 and 2026: `v0` 31 and 28, `P0` 14 and 12, `Q0` 15 and 10: about 2 fewer, from second's side toward first (6 in 10). Still far over 4.
 - Through of 1,000 low balls (MLB 194): `v0` 177, `P0` 197, `Q0` 198, put right. As written 5 to 7 more each.
 - As written, the plays run again read ours 1 to 3 of 100 higher than put right at all three (5 in 10). If so **no legs pass both readings at a gate of 1.1** unless the two sit either side of zero: I tell now that this gate is missed (6 in 10).
+
+**Stopped at part 2 (Dec 28, 2026): one control failed.** The as-written reading of the plays run again (my own construction, `worlds7.py`) reads today's legs on their own plays as -1.1 -.3 -.8 (2026 -1.0 -.8 -.8); mark .5 or 2 errors. Everything else passed. MLB's plays haven't been read with any legs on the remade worlds, and no fit has been run.

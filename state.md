@@ -30106,3 +30106,46 @@ Nothing in `js/`: `git diff` against the work branch shows none, so the game's t
 - `tools/lib/audit/r24-07b2f6/HANDOFF.md` is merged, with what lived only in that container (`pair.patch`, the scratch engine; `ctx.py`; `seas.sh`). *The rebuild from an empty disk wasn't run end to end by its author.*
 - **Two flags from it, both taken:** `BALL.spot.inf` already takes `[deep, across]` by man, so the scatter needs no new code (621 corrected in place: one line); **598's and 605's worlds were made with first base at 7.5, so P0's and Q0's readings are remade before any new point** (part of their misses may be first base).
 - **The infield session stops here** (335,000 of 400,000). The pair's paper, step 7b2f7 (brief `07b2f7-legs-and-scatter.md`, report 624), goes to a fresh session on `claude/r24-07b2f7`.
+
+## 624. Step 7b2f7: the infield's legs and scatter, one paper for the pair. **Stopped at part 2: one control failed, so no old try is read again, nothing is fitted and there is no candidate.** With MLB's directions put right, both rulers pass on the measured starts. 🚩 **With directions as written, the plays run again doesn't read zero: today's legs on their own plays read -1.1 at third and -.8 at second (mark .5)** (Dec 28, 2026; a cloud session on `claude/r24-07b2f7`; paper, nothing in `js/`)
+
+Measured unless marked *guess*. Told numbers pushed first (`tools/lib/audit/r24-07b2f7/plan.md`, 6b08cb79). MLB's rows on the remade worlds were made; they haven't been read with any legs.
+
+### 1. The rebuild works
+- **Proofs:** levers off `7aa3cff8`; `g8` `eb4c1a9b` (repository and scratch copy). `Q0`, `P0`, `v0` on the old starts: 205, 204, 182 of 1,000 through in 2024-25 and 206, 205, 182 in 2026, recorded 204 204 182 and 205 204 182 (2 draws here, more there). MLB's own rows come out as recorded. `g8`'s seasons 545 to 548: 198.3 through, outs 71.5, infield hits 69.2, as in 605.
+- **What the hand-off's list lacked:** the three sprint-speed files (`sprint-YEAR.csv`, `r24-07b2f2b/fetch.sh`), without which `prep.sh` stops; `place.py` wants an engine at `/root/w/c69` (a link to `c71` does); `same.py MAKE` needs a toss of `v0` first; `pip install scikit-learn scipy`. The hitters' pages weren't fetched: only `hp.py` and `cross621.py` use them.
+
+### 2. The worlds remade, and their controls
+Starts `M`: 583's rule for the place, 621's pairs for the scatter, first base 6.5; 3.5.
+
+| Through of 100, third short second | 2024-25 | 2026 | Mark .5 (or 2 errors) |
+|---|---|---|---|
+| **Put right:** `P0` on its own plays | +.2 +.3 +.1 | -.2 +.2 +.5 | met |
+| today's on its own | +.1 +.5 +.2 | +.2 +.1 -.1 | met |
+| **As written:** `P0` on its own | +.2 +.5 +.4 | -.3 +.4 +.2 | met |
+| 🚩 **today's on its own** | **-1.1** -.3 **-.8** | **-1.0 -.8 -.8** | **fails** |
+| Known difference, of itself: put right | .76 .75 .80 | .76 .85 1.01 | met |
+| as written | .75 .73 .77 | .74 .82 .93 | met |
+
+(Errors .1 to .4. By single year in `out/b-runctl.txt`: as written, today's third -.8 in 2024, -1.4 in 2025.)
+
+- **The 66 cells:** zero .5 and 2.2 cells (mark 3); a known difference 14.5 for 18.8 and 17.5 for 23.0, .77 and .76 of itself. **Met.** Read with every row joined to an odd game taken out, so no row a fit would use is judged.
+- **What failed is new.** 598's ruler had only one reading, Savant's tracked points. The as-written one is mine: the ball along its written direction, feet aside from that and his start, the start's square undone by the error of a like play of `P0`'s.
+- **Why it fails isn't known.** *Guess: today's longer legs have more far balls on their own list than `P0`'s, so the borrowed errors don't fit them; the put-right ruler also borrows by Savant's distance and side, which this one lacks.*
+- **What it would do:** read legs like today's about 1 of 100 too long, as large as the gate itself.
+
+### 3. Told and got
+- Checksums, and the zero put right: **right** (told within .3; the worst is .5). `Q0` within .2 of the record: **wrong** by a little (within 1 of 1,000, on fewer draws).
+- As written, third the likeliest to miss: **right**; second within .5: **wrong**.
+
+### 4. Decisions (Claude's defaults)
+- Stopping at the failed control, though the ruler is my own and MLB is unread: the brief says so.
+- The pairs drawn as a bell, both sides of the plate alike. The odd games' rows found by `join.py` with the list's row kept (`odd7.py`).
+- A backhand by man put into the scratch copy only (`BALL.way.back.by`), not used yet.
+
+### 5. Not done
+Parts 3 to 7. No gate has been read. `node tools/test.js` and the boot check weren't run: nothing in `js/` changed.
+
+### 6. Next (the architect's ruling)
+1. **My pick:** mend the as-written ruler on our own plays only, MLB unread, the mark unchanged; at most two tries, each one named here. Then parts 3 to 7 as briefed.
+2. Or judge the as-written reading by the 66 cells alone, with the plays run again put right only.
