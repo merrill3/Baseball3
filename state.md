@@ -26258,3 +26258,109 @@ Tools and outputs: `tools/lib/audit/r24-07b2g1j/`. What I expected was pushed fi
 - **Next: paper 7b2r5d in the runner session** (brief `07b2r5d-home.md`): `home` sized again with the turn at .45 and every fly in; the clock and the asking read at three sizes of luck; the asking by score; the fact sheet for question 13. **Then** the luck is ruled, **then** the second try's sheet (seeds 555 to 560), and it isn't dispatched while a gated row sits within its own error of the gate (575a).
 - **Checks after the merge:** paper only; the built game `7aa3cff8`; nothing in `js/` came with it; the tree searched for merge markers, none. With it came the bat session's `q12-facts.md` (its folder only), and **outside question 12 is written** (`gemini/breaking-balls-direction.md`) and given to the owner.
 - **Told before 7b2r5d reports:** with the turn at .45 and every fly in, `home` reads .30 to .36 (7 in 10); high flies apart read .10 to .20 lower than the rest (6 in 10). With the luck held at the game's own size, the asking reads +.10 to +.15. By score: behind by 3 or more +.25 to +.30, within one run +.05 to +.12, ahead no lower than +.05 (5 in 10); a break-even made from the chance of winning gets the sign and under half the size (5 in 10).
+
+## 578. Step 7b2g1k: the jam in the high inside corner, and question 12's fact sheet. **The price, not the place, carries it: of the 20 balls in 100 our hitters square up too often there, the place along the bat carries 2 and the exit speed lost at a given place carries 18.** The balls we wrongly miss are the ones MLB fouls off near the hands (Dec 28, 2026; `claude/r24-07b2g1b`; paper only, nothing in `js/`)
+
+Tools and outputs: `tools/lib/audit/r24-07b2g1k/`; told first in `plan.md` there. The sheet: `tools/lib/audit/r24-07b2g1j/q12-facts.md`. Nothing fitted, no point scored. "Corner" is over 2.75 ft high and over .25 ft inside. "m8" is the held bat; "the game" is `js/` as it is. All measured unless marked a guess.
+
+**1. Does the bench carry `SWING.along`? Yes, the mechanism; m8 changes three of its numbers.** An inch farther out moves the place .376 in (the game .753), `at` is 35.61 (36.3), `foot` 10.62 (9.71). The spread, height, price and the bat's end are the game's.
+
+**2. The place along the bat, in the corner** (inches from the body, 5 10 25 50 75 90 95; `out/place.txt`; errors of MLB's .2 to .5)
+
+| Touched, 2024-25 | MLB | m8 | the game | m8 less MLB, 10 50 90 | 2026 |
+|---|---|---|---|---|---|
+| Sinkers | 14.4 16.9 21.1 25.9 30.8 35.5 38.3 | 15.1 17.9 22.3 27.0 31.7 36.0 38.4 | 14.0 17.2 22.5 28.2 33.8 38.8 41.8 | **+1.0 +1.1 +.5** | +1.2 +1.0 +.4 |
+| Right v right | 14.6 17.0 21.2 26.0 30.8 35.5 38.3 | 14.8 17.5 22.0 26.7 31.4 35.7 38.2 | | +.5 +.7 +.3 | +.7 +.5 -.3 |
+| Left v left | 12.5 15.2 19.6 24.6 29.5 34.0 36.8 | 14.6 17.4 21.7 26.4 31.1 35.4 37.9 | | +2.2 +1.8 +1.4 | +2.3 +1.9 +1.6 |
+| Four-seamers | 17.9 20.2 24.1 28.6 33.4 37.8 40.6 | 17.3 19.8 23.9 28.5 33.1 37.2 39.6 | 14.5 17.7 23.0 28.6 34.1 39.0 41.9 | -.4 -.1 -.7 | -.1 +.1 -.7 |
+| The rest | 18.1 20.6 25.3 30.8 36.8 43.0 46.9 | 18.3 20.9 25.1 29.9 34.5 38.7 41.2 | 18.6 21.6 26.6 32.1 37.4 42.3 45.1 | +.2 -.9 -4.3 | +.6 -.8 -4.5 |
+
+- **The straight lines hold in the corner within about an inch** (left v left 2). They fail elsewhere:
+- 🚩 **Slow pitches and cutters on the inside third, all heights but worst low:** m8 meets them 5.5 in too near the hands when low (-4.4 -5.5 -7.1), 4.0 at mid height; 2026 the same. The game's own -4.3 and -2.2. *Part of it is m8's .376 an inch, where MLB's own is .62 to .65 (measured slopes; that this is the cause is a guess).*
+- **Sinkers and four-seamers on the outside third:** m8 is 1.4 to 2.1 in too far toward the end. Both spreads are too wide.
+- By pair and by thirds, both sets of years: `out/place.txt`.
+
+**3. The price at a given place** (exit speed as a share of the most that swing can give; fair balls; `out/price.txt`, `out/blur.txt`)
+
+| Sinkers, met at | corner: MLB 10 50 90 | corner: m8 | squared up, MLB / m8 | not in it: MLB | m8 | MLB / m8 |
+|---|---|---|---|---|---|---|
+| under 18 in | .41 .61 .82 | .29 .52 .63 | 12 / 0 | .47 .69 .91 | .34 .52 .63 | 30 / 0 |
+| 18 to 22 | .49 .67 .87 | .59 .68 .75 | 19 / 0 | .55 .76 .94 | .59 .68 .75 | 42 / 1 |
+| 22 to 26 | .54 .71 .89 | .69 .78 .85 | 28 / 38 | .60 .80 .96 | .69 .79 .85 | 52 / 42 |
+| 26 to 30 | .59 .77 .93 | .76 .87 .92 | **41 / 83** | .66 .86 .98 | .75 .87 .92 | 67 / 82 |
+| 30 to 34 | .65 .80 .95 | .81 .92 .97 | **51 / 92** | .72 .89 .98 | .80 .93 .97 | 79 / 90 |
+
+- **Our price is one narrow curve.** At a given place MLB's balls run from jammed to squared up; ours are nearly all one or the other. That is the "misses it or hits it well" of 576.
+- **In MLB a corner sinker keeps 6.7 points less (.4) than another ball met at the same tracked place,** 2026 6.8 (.4); four-seamers 2.7, the rest 4.9. It grows with the feet inside, on every kind of pitch (over .75 ft in and high: -5 to -10). The depth in front, the bat's direction and climb, and its tilt don't explain it.
+- **Why (part measured, part a guess): the tracked place starts at the hitter's body, not at the hands.**
+  - Measured: a hitter's own place is steady (one half of the balls tells the other, r .93), differs by 2.5 in from hitter to hitter, and costs nothing (.08 points an inch, .09). Ours has none (.1).
+  - Measured: across averages by location MLB loses **1.8 points an inch** short of 34 in, ball by ball only .3 to .7, inside one hitter .95. The corner sits within 1.0 of the averages' line. Averages carry no blur, so this is the clean comparison:
+
+| Average place of the cell, in | 23-25 | 25-27 | 27-29 | 29-31 | 31-33 | 33-35 | 35-37 |
+|---|---|---|---|---|---|---|---|
+| MLB keeps | .690 | .725 | .784 | .808 | .837 | .857 | .874 |
+| m8 | .744 | .775 | .817 | .841 | .858 | .868 | .872 |
+
+  - Guess: so there is one jam price in MLB, steeper than ours and starting farther out, seen through a blur. It needs no term for the corner. *What is left is that a hitter's jams may truly cost more on inside balls at one place; the averages can't tell the two apart, since inside balls are the ones met near the hands.*
+- 🚩 **516's spread of 5.9 in is too wide, measured.** MLB's fair balls leave 4.6 in around the lines, not 6.0: the rest was swings under 50 mph (1,777 of 228,954 balls), whose tracked place is junk (26 in of spread). Of the 4.6, about 2.5 is where the hitter stands. And its `per` of .753 is called MLB's own slope, but its own file reads .629 (mine .621). *I don't know where .753 came from.*
+
+**4. Misses, of 100 swings at corner sinkers** (`out/why.txt`)
+
+| | missed | foul | fair, squared up | fair, .60 to .80 | fair, under .60 |
+|---|---|---|---|---|---|
+| MLB | 13.1 | 44.4 | 15.8 | 19.0 | 7.5 |
+| m8 | 17.8 | 39.3 | 24.7 | 13.6 | 4.6 |
+| m8 less MLB, 2024-25 | +4.8 | **-5.1** | +8.8 | -5.4 | -2.9 |
+| 2026 | +4.5 | -4.5 | +9.1 | -5.1 | -3.9 |
+
+- **What MLB touches and ours doesn't is fouls, near the hands.** Fair balls are 42 and 43 of 100 swings. Of the balls touched under 24 in along the bat, MLB has 34 in 100 swings and ours 27; nearly the whole difference is fouls. Met 15 to 20 in out front, ours miss 31 of 100 and MLB 20; past 30 in they agree.
+- Slow pitches and cutters in the corner do the same (+6.5 missed, -8.0 fouls). **Four-seamers there don't** (+.6, -2.3).
+
+**5. What carries 58 against 37** (corner sinkers, balls of 100 fair; every order, averaged; error by people)
+
+| | MLB | m8 | place | inches off center | price |
+|---|---|---|---|---|---|
+| **Corner sinkers** | 37.4 | 57.3 | **+1.7 (.8)** | +.4 (.3) | **+17.9 (1.2)** |
+| 2026 | 36.5 | 58.2 | +.8 | +1.4 | +19.8 (1.3) |
+| Left v left | 33.6 | 54.7 | +4.2 (1.5) | .0 | +16.7 (2.4) |
+| Corner four-seamers | 51.7 | 63.7 | -3.3 | +1.6 | +13.8 |
+| Corner, the rest | 46.3 | 67.8 | -2.0 | +2.6 | +21.0 |
+| Sinkers not in it | 69.9 | 72.7 | -3.2 | -1.1 | +7.2 |
+| **Four-seamers not in it** | 76.1 | 75.7 | -3.3 | -2.3 | **+5.2** |
+
+- The misses carry about none of it: the balls ours lose there are fouls in MLB.
+- **So it isn't the sinker's fault or the corner's. Every kind of pitch in the corner has it.**
+- **Pairs that cancel, named:** outside the corner a price too kind hides behind a place too spread out (four-seamers read 76 against 76). Along the bat, ours is too harsh under 22 in and too kind past 26. In 100 corner swings, 5 misses too many and 5 fouls too few, so fair balls read right.
+- **Survivors:** a place is seen only on a touched ball, and our missing fouls near the hands make our place read too far from the hands in the corner; so part of its +1.1 in is that. Fair balls alone are used for the price.
+
+**6. Question 12's sheet: three leads the cuts gave, in every pair and not only in the three cells** (measured, both sets of years; causes not known)
+- **The count:** with two strikes our bats turn farther the opposite way than with none, by mostly 1 to 4.5 degrees more than MLB's, which hardly change.
+- **Speed inside a kind:** right v right slow curves -2.3 -3.4 -2.4, fast +2.8 +.4 +.2. They cancel in the whole.
+- **Height:** high sliders, cutters and changeups at the 90th are mostly 2 to 5 degrees too little to the pull side; low ones too much. They cancel too.
+- *So the 63 gates pass cells that are wrong in halves. That is worth knowing before the try reopens.*
+
+**Told and got:** 3 in nearer the hands: **wrong, 1.1.** MLB's spread wider by 2 to 4: **wrong, the same.** The whole inside edge, sinkers most: half right (the inside edge, but slow pitches). The game's own lines nearer MLB: **wrong, farther (2.2).** Price right outside the corner and too kind in it: right in direction, larger than told. Two in three of the extra touches are fouls: more, all of them. Place 11 and price 6 of 21: **wrong, 2 and 18.** I had written that place under 5 would show me wrong. It did. *Your own told (place, not price) falls with mine.*
+
+**Decisions I made (Claude's defaults):** place read on 516's line, so both sides are read alike; squared up at .80, as in 576; ten bands of place and seven of inches for the split, and every order averaged; the game's own swing read beside m8, since m8 moves three of the numbers.
+
+**Not sure of:** how much of the corner's extra price is blur and how much is real; whether narrowing the spread to 4.6 with a steeper price would close it (not tried: nothing was to be fitted); why four-seamers in the corner don't miss too often when sinkers do.
+
+**What it changes, suggested, not decided:** when hard contact (7b2g2) is built, refit the jam price against location averages, with the spread at MLB's 4.6 less the hitter's own 2.5, and read four-seamers and sinkers in and out of the corner. The fouls near the hands go with it.
+
+**How to test:** `node tools/gametest.js 1000 7` prints `7aa3cff8`; `node tools/test.js`.
+
+**Next:** rest, until the architect rules. **Branch:** `claude/r24-07b2g1b`. **Prompt for the next session:** "Read CLAUDE.md, then state.md section 578 and the architect's ruling after it, and do only the step the ruling names, on the branch it names."
+
+### 578a. The architect's ruling on 578: accepted as measured; no build. **In the high inside corner it is the price of a jam, not the place along the bat** (I told the opposite and was wrong): at a given place MLB's balls run from jammed to squared up and ours are nearly all one or the other. Two of 516's numbers in today's game are off. It all goes to the hard-contact step (7b2g2), not to the bat's direction (Dec 28, 2026)
+- **Ruling: accepted, merged (paper only; nothing in `js/`).** *Not replayed by me: the bench is the session's. Told first in its `plan.md`; nothing fitted, no point scored.*
+- **The measure: exit speed kept at a given place along the bat** (a share of the most that swing can give; fair balls; 10 50 90). Corner sinkers met 26 to 30 in: MLB **.59 .77 .93**, ours **.76 .87 .92**; squared up of 100: **41 against 83.** Met under 18 in: MLB .41 .61 .82, ours .29 .52 .63 (squared up 12 against 0). **Ours is one narrow curve, too harsh under 22 in and too kind past 26.** Across averages by location MLB loses **1.8 points an inch** short of 34 in, ours 1.3.
+- **What carries 58 against 37** (of 20 balls in 100, every order averaged): **place +1.7 (.8), inches off center +.4, price +17.9 (1.2);** 2026 +.8, +1.4, +19.8. The place is right within about an inch (MLB's corner sinkers are met 1.1 in nearer the hands; left v left 1.8).
+- **It isn't the sinker's or the corner's alone:** corner four-seamers +13.8 from price, the rest +21.0; outside the corner sinkers +7.2 and four-seamers +5.2.
+- 🚩 **Faults that cancel, measured:** **outside the corner a price too kind hides behind a place too spread out: four-seamers read 76 squared up against MLB's 76.** In 100 corner swings ours has 5 misses too many and 5 fouls too few, so fair balls read right (42 against 43). The balls ours misses are the ones MLB fouls off near the hands (met 15 to 20 in out front: ours miss 31 of 100, MLB 20).
+- 🚩 **Two numbers in today's game (516, `SWING.along`) are off, measured:** the spread **5.9 in should be about 4.6** (the rest was 1,777 swings under 50 mph whose tracked place is junk), and of that about 2.5 in is where each hitter stands, steady from half to half (r .93) and costing nothing, which ours doesn't have; and `per` .753, called MLB's own slope, **reads .62 to .63 in MLB's file.** *Where .753 came from isn't known. Neither is touched now: they are fitted with the price, and one changed alone is 577a's slip over again.*
+- **A place miss elsewhere, logged:** slow pitches and cutters on the inside third are met 5.5 in too near the hands when low (m8; the game's own 4.3), both sets of years.
+- **Where it goes (Claude's default): step 7b2g2, hard contact,** which already owns exit speed at the top. Its brief will carry: the jam's price sized against averages by location (no blur in those), the spread at MLB's 4.6 with a hitter's own part apart, `per` from MLB's file, fouls near the hands, and four-seamers against sinkers in and out of the corner as the read that a cancelling pair can't pass. **Nothing of this reopens the bat's direction** (576a's door C stands; the high inside sinker's direction is still step 7d's).
+- **For the try when it reopens (576a's rule, a read added, no gate changed):** the 63 pair gates pass cells that are wrong in halves, so each failing or suspect cell is also read by count, by speed inside the kind, and by height. Question 12 carries the three leads.
+- **Told before (576a) and got:** the bench carries `SWING.along`: right, with three numbers changed. MLB's corner sinkers 2 to 4 in nearer the hands: **wrong, 1.1.** The price about right at a given place: **wrong; the price is nearly all of it.** *Second time today I told the mix or the place and it was the rule (577a: the choice, not the flies).*
+- **Survivors:** a place is seen only on a touched ball; our missing fouls near the hands make our place read too far from the hands. Part of the corner's extra price may be blur (the tracked place starts at the body, not the hands), which the averages can't part from a real extra cost on inside balls.
+- **Checks after the merge:** paper only; the session's checksum `7aa3cff8`, 391 tests; nothing in `js/` came with it; the tree searched for merge markers, none. **The bat session rests.**
