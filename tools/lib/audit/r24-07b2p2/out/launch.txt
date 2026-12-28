@@ -1,0 +1,9 @@
+la  on d1, a spread is worth: loft +0.95 (0.07), high or low ball -0.15 (0.07), early or late -0.84 (0.07), steady timing +0.05 (0.08), swing varies -0.04 (0.08)
+la  on v3, a spread is worth: loft +0.87 (0.07), high or low ball -0.15 (0.07), early or late -0.82 (0.07), steady timing -0.11 (0.07), swing varies +0.08 (0.07)
+   the deal moved by loft +0.124, high or low ball -0.051, early or late +0.064, steady timing +0.038, swing varies +0.020: should bring +0.067; played +0.020
+ev  on d1, a spread is worth: loft +0.05 (0.04), high or low ball -0.15 (0.04), early or late -0.11 (0.04), steady timing -0.07 (0.04), swing varies -0.26 (0.04)
+ev  on v3, a spread is worth: loft +0.11 (0.04), high or low ball -0.11 (0.04), early or late -0.07 (0.04), steady timing -0.14 (0.04), swing varies -0.29 (0.04)
+   the deal moved by loft +0.124, high or low ball -0.051, early or late +0.064, steady timing +0.038, swing varies +0.020: should bring +0.001; played -0.040
+hr  on d1, a spread is worth: loft +0.41 (0.04), high or low ball -0.06 (0.04), early or late -0.30 (0.04), steady timing +0.04 (0.04), swing varies -0.04 (0.05)
+hr  on v3, a spread is worth: loft +0.43 (0.04), high or low ball -0.03 (0.04), early or late -0.26 (0.04), steady timing +0.00 (0.04), swing varies -0.09 (0.05)
+   the deal moved by loft +0.124, high or low ball -0.051, early or late +0.064, steady timing +0.038, swing varies +0.020: should bring +0.036; played +0.040

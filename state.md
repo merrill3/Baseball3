@@ -22355,6 +22355,209 @@ It retires what 547 listed. It refits the eight reaches (.88 to 1.36 of today's)
 - **Checks after the merge:** paper only, nothing in `js/`; `gametest` pass, checksum `7aa3cff8`.
 - **Order now:** **7b2p2** (the engine build, running) with **7b2g1d, the bat's door on paper** (`07b2g1d-door.md`, report 554) beside it · **7b2h2, the ground's build** with the pitcher · then on paper, one at a time: 7b2r4, the runner's clock and choice · the outfielders to the gaps and hard grounders, with outside question 5 · 7b2o, the census · the infield's reach, second pass · the builds they open.
 
+### 544d. The outside answers on the outfield's rest, read and tested: the runner's wait on a ball in the air is real and large, and Savant's estimate doesn't see it; my question was wrong in two places (Dec 28, 2026)
+- **The answers in short, and my tests:** `docs/overhaul/r24/gemini/outfield-rest.md` (the second half); `r24arch/rest557.py`.
+- 🚩 **Measured: a runner waits on a ball in the air with under two out, and the estimate doesn't know.** Tries against the estimate, balls launched 18 degrees up: first to home on a double **-.99 logit (.09)** with under two out, **+.04 (.11)** with two out; first to third on a single **-1.16 (.08)** and **+.12 (.10)**. On singles launched 32 up: 42 of 100 fewer tries than the estimate. **So 544b's doubles (the sign that turned) must be read again with "in the air, under two out" held:** balls over an outfielder's head are the big turns.
+- **Not explained by it:** the batter's own try for third (he doesn't wait; -8 of 100 at most by launch).
+- 🚩 **My faults in the question:** "third" on doubles was the batter's try, not the runner's; and left field's excess is only the batter's try for second (544b's own table by base). *Both were in the builder's tables; I wrote the question from my summary of them. New rule: an outside question is written from the tables, not from my ruling's words.*
+- **Leads taken, each for its step:** (a) **the runner's paper (7b2r4) gets a gate:** our runners' tries on balls in the air by outs and launch, beside MLB's (our game has the wait; its size was never measured); (b) **hard grounders "too soon" and the gaps' too many doubles are one fault** (a batter needs 8 s to second, so only balls hit away from the fielder decide it): the outfielders' measuring step; (c) left field: the tag at second, and the throwing hand untested; (d) the estimate itself may have changed for 2024: raw rates by year before anything is built on 2021 to 2023.
+- **The outside queue is empty.** Five asked; all read and tested.
+
+## 555. Step 7b2p2: a player's hidden draws can now differ from league to league. On eight leagues that really differ, the pitch speeds hold: 54 of 55 gates pass on their mean. The one miss has no hidden draw in it. Cutters pass only narrowly (Dec 28, 2026; a cloud session on `claude/r24-07b2p2`; one lever, off by default)
+**Verdict**
+1. **The lever works.** With `RATE.deal` on, every hidden trait is dealt afresh in each league, stays with the player for good, and is saved with the player. Each is still a fair draw (mean 0, spread 1). Off, the game is today's to the digit (`7aa3cff8`).
+2. **552's speeds were not a trick of the shared draws.** On the mean of eight leagues 54 of 55 gates pass, and all 35 places on the steps are among them.
+3. 🚩 **One gate fails: the middle reliever's average four-seamer, 94.52 against MLB's 94.75 (-.23; the gate is .20).** It fails with v3 alone too (-.22), so it isn't this step's. *The cause is measured (part 3): our relievers throw as hard as MLB's, but in MLB the hard throwers use the four-seamer more.*
+4. 🚩 **Cutters pass, but only just, and they are really about .2 mph too slow.** Their 25th percentile reads -.21 at a gate of .23. On the four try leagues the same arm fails three cutter places. 552 fitted cutters through our fixed draws, and that fit is now a small error. **The refit wasn't triggered, so I didn't use it.** I'd ask you to allow it (part 5).
+5. **Nothing else moved:** misses, strikeouts, walks, runs, homers, exit speed and the spreads between hitters are the same within luck.
+6. **I would take `arms/d1.json` (v3 and this lever) as the base.**
+
+**1. The gates** (465 to 472, once; each league less MLB; bold is outside the gate; Montreal's park out)
+| Place (mph) | MLB | Gate | 465 | 466 | 467 | 468 | 469 | 470 | 471 | 472 | **Mean of eight, less MLB** (error) | v3, same seeds | |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Rested fastball, all | 94.42 | 0.2 | -0.03 | -0.12 | -0.09 | +0.17 | -0.15 | +0.09 | **+0.21** | +0.09 | **+0.02** (0.05) | +0.01 | pass |
+| ... starters | 94.20 | 0.3 | -0.05 | -0.22 | -0.19 | +0.30 | -0.27 | +0.14 | **+0.35** | +0.15 | **+0.03** (0.08) | -0.01 | pass |
+| ... relievers | 94.72 | 0.3 | +0.00 | +0.02 | +0.06 | -0.00 | +0.04 | +0.02 | +0.03 | +0.01 | **+0.02** (0.01) | +0.05 | pass |
+| Relievers less starters | 0.52 | 0.3 | +0.05 | +0.24 | +0.25 | -0.30 | **+0.31** | -0.12 | **-0.31** | -0.14 | **-0.00** (0.09) | +0.07 | pass |
+| Average four-seamer, starters, 10th | 91.26 | 0.5 | -0.50 | **-0.80** | **-0.53** | +0.24 | -0.33 | -0.29 | **+0.59** | **-0.83** | **-0.31** (0.17) | -0.33 | pass |
+| Average four-seamer, starters, 50th | 93.84 | 0.3 | +0.09 | -0.09 | -0.10 | **+0.40** | -0.04 | **+0.30** | **+0.58** | +0.04 | **+0.15** (0.09) | +0.16 | pass |
+| Average four-seamer, starters, 90th | 96.48 | 0.5 | +0.12 | +0.14 | +0.20 | +0.42 | -0.25 | +0.28 | +0.45 | +0.29 | **+0.20** (0.08) | +0.19 | pass |
+| ... relievers, 10th | 91.93 | 0.4 | +0.05 | **-0.63** | -0.18 | -0.17 | **-0.45** | -0.30 | +0.17 | +0.04 | **-0.18** (0.10) | -0.29 | pass |
+| ... relievers, 50th | 94.75 | 0.2 | **-0.26** | **-0.26** | **-0.22** | **-0.28** | **-0.30** | -0.13 | -0.11 | **-0.28** | **-0.23** (0.03) | -0.22 | 🚩 **fails** |
+| ... relievers, 90th | 97.50 | 0.4 | -0.18 | +0.02 | +0.28 | -0.14 | +0.12 | -0.02 | -0.21 | -0.06 | **-0.02** (0.06) | +0.03 | pass |
+| Step, sinker 10th | -0.81 | 0.2 | +0.01 | -0.01 | +0.07 | -0.01 | -0.05 | +0.01 | +0.06 | -0.01 | **+0.01** (0.01) | +0.01 | pass |
+| Step, sinker 25th | -0.54 | 0.2 | -0.05 | -0.07 | -0.01 | -0.06 | -0.07 | -0.03 | -0.01 | -0.05 | **-0.04** (0.01) | -0.02 | pass |
+| Step, sinker 50th | -0.41 | 0.2 | -0.03 | -0.08 | -0.03 | -0.06 | -0.06 | -0.04 | -0.02 | -0.07 | **-0.05** (0.01) | -0.02 | pass |
+| Step, sinker 75th | -0.28 | 0.2 | -0.02 | -0.04 | -0.03 | +0.01 | -0.02 | -0.00 | +0.02 | -0.03 | **-0.01** (0.01) | +0.02 | pass |
+| Step, sinker 90th | -0.10 | 0.2 | -0.01 | -0.04 | +0.03 | +0.04 | -0.01 | +0.04 | +0.02 | +0.01 | **+0.01** (0.01) | -0.00 | pass |
+| Step, cutter 10th | -6.71 | 0.48 | +0.07 | +0.20 | **-0.71** | -0.28 | -0.11 | -0.15 | -0.37 | **-0.68** | **-0.25** (0.12) | +0.18 | pass |
+| Step, cutter 25th | -5.48 | 0.23 | -0.01 | -0.00 | **-0.31** | **-0.31** | **-0.27** | +0.05 | -0.13 | **-0.66** | **-0.21** (0.08) | +0.19 | pass |
+| Step, cutter 50th | -4.30 | 0.23 | -0.01 | -0.05 | **-0.32** | **-0.41** | -0.16 | +0.02 | +0.06 | **-0.45** | **-0.17** (0.07) | -0.05 | pass |
+| Step, cutter 75th | -3.43 | 0.2 | -0.04 | **+0.25** | -0.09 | -0.03 | +0.00 | **+0.32** | +0.19 | **-0.42** | **+0.02** (0.08) | +0.05 | pass |
+| Step, cutter 90th | -2.37 | 0.43 | -0.18 | -0.02 | -0.36 | **-0.46** | -0.38 | +0.01 | -0.08 | **-0.50** | **-0.25** (0.07) | -0.19 | pass |
+| Step, slider 10th | -11.24 | 0.37 | -0.11 | -0.06 | -0.05 | -0.13 | +0.11 | -0.25 | -0.04 | -0.25 | **-0.10** (0.04) | -0.06 | pass |
+| Step, slider 25th | -9.85 | 0.23 | **-0.25** | -0.04 | -0.08 | -0.13 | -0.03 | **-0.31** | -0.03 | -0.11 | **-0.12** (0.04) | -0.02 | pass |
+| Step, slider 50th | -8.53 | 0.22 | +0.02 | +0.00 | +0.01 | +0.09 | **+0.31** | **-0.29** | -0.13 | -0.10 | **-0.01** (0.06) | -0.03 | pass |
+| Step, slider 75th | -7.26 | 0.22 | -0.02 | -0.00 | -0.02 | -0.10 | +0.13 | **-0.26** | +0.05 | -0.06 | **-0.04** (0.04) | +0.01 | pass |
+| Step, slider 90th | -6.11 | 0.36 | -0.09 | -0.20 | -0.18 | -0.18 | +0.05 | **-0.42** | -0.18 | -0.19 | **-0.17** (0.05) | -0.21 | pass |
+| Step, sweeper 10th | -13.96 | 0.43 | -0.05 | **+0.55** | +0.23 | +0.21 | +0.18 | +0.00 | **+0.49** | -0.01 | **+0.20** (0.08) | -0.07 | pass |
+| Step, sweeper 25th | -12.78 | 0.33 | +0.01 | **+0.34** | **+0.41** | **+0.50** | **+0.53** | +0.10 | **+0.34** | +0.21 | **+0.30** (0.07) | +0.11 | pass |
+| Step, sweeper 50th | -11.46 | 0.35 | +0.30 | +0.33 | **+0.41** | +0.23 | +0.24 | -0.05 | +0.31 | -0.00 | **+0.22** (0.06) | +0.21 | pass |
+| Step, sweeper 75th | -10.27 | 0.39 | +0.12 | +0.23 | +0.11 | +0.27 | +0.25 | -0.18 | +0.16 | +0.07 | **+0.13** (0.05) | +0.12 | pass |
+| Step, sweeper 90th | -9.26 | 0.31 | +0.04 | +0.03 | +0.19 | -0.00 | +0.03 | -0.28 | +0.03 | +0.10 | **+0.02** (0.05) | +0.00 | pass |
+| Step, curve 10th | -17.62 | 0.8 | +0.04 | +0.42 | +0.20 | **-0.93** | +0.04 | -0.01 | -0.03 | -0.35 | **-0.08** (0.14) | +0.11 | pass |
+| Step, curve 25th | -15.66 | 0.46 | -0.03 | +0.38 | -0.40 | **-0.53** | +0.32 | -0.20 | **+0.47** | -0.10 | **-0.01** (0.13) | +0.29 | pass |
+| Step, curve 50th | -13.71 | 0.52 | +0.03 | +0.23 | -0.29 | -0.26 | -0.05 | -0.17 | +0.16 | +0.10 | **-0.03** (0.07) | +0.07 | pass |
+| Step, curve 75th | -12.13 | 0.51 | +0.18 | +0.28 | +0.13 | +0.17 | +0.17 | +0.11 | +0.21 | +0.06 | **+0.16** (0.02) | +0.14 | pass |
+| Step, curve 90th | -10.66 | 0.73 | -0.40 | +0.34 | +0.24 | -0.11 | -0.16 | -0.22 | +0.13 | +0.10 | **-0.01** (0.09) | +0.05 | pass |
+| Step, change 10th | -10.70 | 0.52 | +0.29 | +0.34 | +0.19 | +0.26 | +0.36 | -0.31 | +0.13 | +0.11 | **+0.17** (0.08) | +0.10 | pass |
+| Step, change 25th | -9.15 | 0.37 | +0.16 | -0.00 | +0.17 | +0.14 | +0.18 | +0.13 | -0.03 | -0.17 | **+0.07** (0.04) | +0.05 | pass |
+| Step, change 50th | -7.55 | 0.29 | -0.11 | -0.11 | +0.23 | -0.16 | -0.03 | +0.04 | -0.04 | **-0.34** | **-0.07** (0.06) | -0.06 | pass |
+| Step, change 75th | -6.31 | 0.23 | -0.22 | +0.02 | +0.19 | **-0.23** | +0.08 | +0.14 | +0.05 | -0.07 | **-0.00** (0.06) | -0.02 | pass |
+| Step, change 90th | -5.39 | 0.34 | -0.08 | +0.03 | +0.25 | -0.21 | +0.25 | +0.30 | +0.07 | +0.10 | **+0.09** (0.06) | +0.02 | pass |
+| Step, splitter 10th | -11.11 | 0.67 | -0.44 | -0.54 | **-0.80** | **-1.27** | -0.02 | -0.65 | **-0.68** | +0.42 | **-0.50** (0.18) | -0.15 | pass |
+| Step, splitter 25th | -9.55 | 0.77 | -0.00 | -0.70 | **-0.80** | -0.68 | +0.33 | -0.70 | -0.50 | +0.11 | **-0.37** (0.16) | +0.08 | pass |
+| Step, splitter 50th | -8.16 | 0.45 | -0.06 | **-0.75** | **-0.62** | +0.03 | **+0.55** | +0.27 | -0.26 | +0.24 | **-0.08** (0.16) | +0.37 | pass |
+| Step, splitter 75th | -6.61 | 0.49 | -0.25 | **-0.50** | -0.23 | +0.03 | +0.14 | -0.11 | -0.09 | -0.48 | **-0.19** (0.08) | -0.03 | pass |
+| Step, splitter 90th | -5.30 | 0.49 | -0.23 | -0.35 | -0.44 | +0.07 | +0.29 | +0.04 | -0.45 | +0.12 | **-0.12** (0.10) | -0.16 | pass |
+| Spread inside a game, four-seam | 0.94 | 0.1 | +0.03 | +0.03 | +0.03 | +0.02 | +0.03 | +0.03 | +0.03 | +0.03 | **+0.03** (0.00) | +0.03 | pass |
+| Spread inside a game, sinker | 0.90 | 0.1 | +0.06 | +0.06 | +0.06 | +0.06 | +0.06 | +0.06 | +0.06 | +0.06 | **+0.06** (0.00) | +0.06 | pass |
+| Spread inside a game, cutter | 1.06 | 0.1 | +0.08 | +0.07 | +0.07 | +0.07 | +0.07 | +0.06 | +0.07 | +0.07 | **+0.07** (0.00) | +0.07 | pass |
+| Spread inside a game, slider | 1.13 | 0.1 | -0.00 | -0.00 | +0.00 | -0.00 | -0.00 | -0.00 | -0.01 | -0.00 | **-0.00** (0.00) | -0.00 | pass |
+| Spread inside a game, sweeper | 1.06 | 0.1 | +0.06 | +0.06 | +0.07 | +0.06 | +0.07 | +0.07 | +0.07 | +0.07 | **+0.07** (0.00) | +0.07 | pass |
+| Spread inside a game, curve | 1.20 | 0.1 | -0.07 | -0.07 | -0.07 | -0.07 | -0.07 | -0.07 | -0.07 | -0.07 | **-0.07** (0.00) | -0.07 | pass |
+| Spread inside a game, change | 1.01 | 0.1 | -0.05 | -0.05 | -0.05 | -0.04 | -0.05 | -0.04 | -0.05 | -0.05 | **-0.05** (0.00) | -0.05 | pass |
+| Spread inside a game, splitter | 0.97 | 0.1 | -0.00 | -0.01 | -0.01 | -0.01 | -0.00 | -0.00 | -0.01 | -0.01 | **-0.01** (0.00) | -0.00 | pass |
+| Spread inside a game, fastballs | 0.93 | 0.1 | +0.04 | +0.04 | +0.04 | +0.04 | +0.04 | +0.04 | +0.04 | +0.04 | **+0.04** (0.00) | +0.04 | pass |
+| Spread inside a game, the rest | 1.09 | 0.1 | +0.00 | +0.00 | +0.00 | -0.00 | -0.00 | +0.00 | -0.00 | -0.00 | **+0.00** (0.00) | +0.00 | pass |
+
+*Rows only read (25th and 75th percentiles of the four-seamer, each kind's mean and spread) are in `out/gates-d1.txt`, v3's leagues in `out/gates-v3.txt`.*
+
+| | 465 | 466 | 467 | 468 | 469 | 470 | 471 | 472 | Mean |
+|---|---|---|---|---|---|---|---|---|---|
+| **Gates failed by each league alone, of 55** | 2 | 8 | 10 | 10 | 7 | 6 | 9 | 8 | 7.5 |
+| ... v3 on the same seeds | 4 | 8 | 6 | 4 | 8 | 2 | 7 | 3 | 5.3 |
+| **Relievers' four-seamer, 10th** (MLB 91.93, gate .4) | 91.98 | **91.30** | 91.75 | 91.76 | **91.48** | 91.63 | 92.10 | 91.97 | **91.75: passes** |
+| ... v3 | 91.61 | 91.57 | 91.58 | 91.77 | **91.50** | **91.51** | 91.82 | 91.73 | 91.64: passes |
+
+- **552's one miss was luck of the leagues.** On the mean it is -.18, inside .4. Two leagues of eight miss alone.
+- **A league alone is no test of these gates:** cutters miss somewhere in 6 leagues of 8, sweepers and splitters in 5, sliders in 3, curves and changeups in 2, sinkers in none.
+- **The fixed deal hid that luck.** From league to league a cutter's places now vary 2.4 times as much as under v3, curves 1.8, sliders 1.5, changeups 1.2. Sinkers, sweepers and splitters are about the same.
+
+**2. Told, then read** (d1 less v3 on the same eight seeds; the error is from league to league)
+| Measure | MLB | v3 | **d1** | Change (error) | Told | |
+|---|---|---|---|---|---|---|
+| Gates failed in a league alone | | 5.3 | **7.5** | | 3 to 6 | 🚩 **told too few** |
+| Kinds that miss alone, leagues of 8: cutter, sweeper, splitter, slider, changeup, curve | | 4 5 5 1 1 1 | **6 5 5 3 2 2** | | 5 4 4 3 2 1 | as told |
+| The mean of the eight | | 54 of 55 | **54 of 55** | | all pass, or a cutter place fails (4 in 10) | 🚩 the miss was elsewhere |
+| Cutters, middle; 25th | | -.05; +.19 | **-.17; -.21** | | -.21; -.17 | as told |
+| Sweepers, 25th; splitters, 10th | | +.11; -.15 | **+.30; -.50** | | +.27; -.45 | as told |
+| Relievers' four-seamer, 10th | 91.93 | 91.64 | **91.75** | +.11 | about 91.7 | as told |
+| Misses of 100 swings | 25.3 | 25.8 | **25.9** | +.12 (.09) | within .15 | as told |
+| Strikeouts; walks, % | 22.3; 8.5 | 23.4; 8.5 | **23.5; 8.5** | +.07 (.08); +.06 (.05) | within .15; .1 | as told |
+| Runs; homers a team-game | 4.45; 1.14 | 4.52; 1.19 | **4.54; 1.20** | +.02 (.02); +.01 (.01) | within .05; +.01 to +.02 | as told |
+| Exit speed, mean; 90th | 88.4; 104.6 | 88.6; 105.1 | **88.6; 105.1** | -.04 (.02); -.02 (.02) | not told | |
+| Launch, mean (10 25 50 75 90) | | 14.1 (-21.8 -4.2 14.0 32.8 50.6) | **14.1** | +.02 (.05); +.12 -.01 +.02 +.04 -.01 | +.15 | 🚩 **told too much** |
+| Wrong place, of 100: launch, speed, direction (`joint.py`) | 0 | 2.3 1.2 3.5 | **2.3 1.2 3.5** | 0 | the same within .2 | as told |
+| True spread between hitters: strikeouts; homers | 5.57; 1.17 | 5.35; 1.27 | **5.33; 1.26** | -.02; -.01 | the same | as told |
+| `whole.py`: exit speed; launch; direction | | 1.7 2.6 4.6 | **1.7 2.6 4.5** | | the same | as told |
+
+- **Where I was wrong on the count:** I told it from the steps alone and left out the fastball's own ten gates, where starters' and relievers' percentiles miss too (about 2.4 a league).
+- **Where I was wrong on launch:** the fixed deal gave every league's hitters a loft draw of -.11 of a spread, now 0. I counted 1.2 degrees for a spread, the swing's own number. On the balls a spread is worth .9, and half of that was undone by the early-or-late draw, which was off too (`out/launch.txt`). *That makes +.07 told properly, +.02 (.05) played.* The same sum told homers +.036 of 100 fair balls; they moved +.040.
+
+**3. The one miss: relievers' middle four-seamer** (`out/rp50.txt`; nothing refitted)
+| Relievers | MLB | d1 |
+|---|---|---|
+| Own rested fastball, over all their pitches | 94.72 | 94.74 |
+| ... over their four-seamers only | 94.98 | 94.76 |
+| **So: how much harder the four-seam throwers are** | **+.27** (.04) | **+.02** (.02) |
+| Middle own fastball: of those with 50 four-seamers; of those with fewer | 94.77; 93.90 | 94.59; 94.42 |
+| Relievers with fewer than 50 four-seamers, of 100 | 34 | 19 |
+| Average four-seamer by pitcher (10 25 50 75 90) | 91.94 93.33 94.77 96.15 97.48 | 91.75 93.23 94.52 95.88 97.48 |
+
+- *Measured:* the level is right, and who throws the pitch is not. In MLB a third of relievers hardly throw a four-seamer, and they are the softer throwers (middle 93.90). Ours throw it whatever their speed.
+- It is the same family as 552a's point 7 (who throws which kind). **Not a speed number, so nothing here should be tuned for it.**
+
+**4. Every draw made from an id** (all of `js/`; the numbers are 30 new leagues, `out/draws.txt`)
+| Trait | Where | Who reads it | By league now | Mean today, fixed | Mean and spread, lever on |
+|---|---|---|---|---|---|
+| A kind's own speed; rise; side break; rpm; spin efficiency (a draw for each kind) | `ratings.js` `residOf` | every pitch, the player card | yes | .01 .00 -.01 -.02 .00 | .00 1.00; .00 1.00; .00 1.00; .00 1.00; .00 1.00 |
+| Liking for a pitch (each kind) | `residOf`, `likingOf` | pitch choice, the overall | yes | .01 | .00 1.00 |
+| Spot on the rubber | `rubberZ` | release point | yes | .01 | -.01 .99 |
+| Where a pitcher aims (all pitches, by batter's side, kind, count, ahead) | `ownOf` | the aim | yes | -.06 to .06 | .00 to .01, .99 to 1.01 |
+| How a pitcher misses (long, wide, by kind) | `idZ` | the miss | yes | -.02 to .02 | .00 .99 to 1.00 |
+| Early or late; steady timing | `timingOf` | the swing | yes | -.06; -.05 | -.01 .99; .00 .99 |
+| **Lofts the ball**; high or low ball; how much swings vary | `hiddenZ` | the swing | yes | **-.11**; .00; .00 | .00 1.00; .00 1.00; -.01 1.00 |
+| Game Calling | `players.js`, at creation, then saved | shown; no effect in games yet | yes | +.10 (**regular catchers +.46**) | -.01 1.00 |
+| How often a regular rests | `staff.js` `share` | the day's lineup | yes | .02 | .00 1.00 |
+| Injury proneness | `injury.js` `prone` | injuries | **was already** | | |
+| The card's cloud of dots | `pitchcard.js` | the look only | no, left: it only has to be steady | | |
+
+- **The count of shared ids, remade:** a new league always has the same 1,200 ids, each the same kind of player in all of them. Among those who play, 1,039 to 1,067 of 1,108 to 1,141 are shared by two leagues: *yours (1,038 of about 1,100) stands.*
+- **The same id in two leagues:** its draws agreed entirely (r 1.00); now not at all (r -.03 to .02 in every row).
+- **No two traits of one player come from the same hash.** Over 5,130 pairs of traits the ties are what luck gives (.99 of it). One text is shared today, a hitter's rest habit and a pitcher's rubber spot, but no player uses both.
+- 🚩 **The shared draws were a fault of 7b2's seasons, not of every step.** `rule/season.js` and several 4b steps (4b9, 4b21, 4b22) played "loose leagues", with a salt in a test copy (pitches first, hitters' hidden draws from 513). The copy `play50.sh` plays from, and so 552's seasons, has none. *So 552a's "any step before it" is too wide. I didn't list which step used which.*
+
+**5. For you to decide: cutters, sweepers and splitters**
+| Less MLB (10 25 50 75 90) | Gate | 552's numbers, paper | Judged, eight leagues | Tries, four leagues | MLB's plain fit, paper |
+|---|---|---|---|---|---|
+| Cutter | .48 .23 .23 .20 .43 | -.11 -.17 -.21 -.07 -.33 | -.25 -.21 -.17 +.02 -.25 | -.13 **-.25 -.29** -.17 **-.46** | +.04 -.01 -.05 +.08 -.18 |
+| Sweeper | .43 .33 .35 .39 .31 | +.16 +.27 +.20 +.11 -.01 | +.20 +.30 +.22 +.13 +.02 | +.26 +.20 +.24 +.21 +.02 | -.13 +.05 +.05 +.03 -.06 |
+| Splitter | .67 .77 .45 .49 .49 | -.45 -.26 +.04 -.02 -.14 | -.50 -.37 -.08 -.19 -.12 | -.55 -.42 -.08 -.10 -.26 | -.15 -.05 +.17 +.04 -.14 |
+
+- 552 bent these three to undo our fixed draws' luck. With fair draws there is nothing to undo, so the bend itself is the error: *all three lean the way the paper told.*
+- **The plain fit is written and unplayed: `arms/r1.json`** (cutters .9522 of the fastball; sweepers .8772, spread 1.87; splitters .9130, spread 2.30). No draw of ours is in it.
+- **My pick: take it with the next build,** as the numbers that belong with this lever. *I didn't, because your rule allows a refit only if the judged mean fails there, and it passed.*
+
+**6. What was built** (`RATE.deal`, off by default)
+- **How the league's seed gets there.** When a league is made, a short tag worked out from its seed is put on each player (`deal`, about seven letters). The hash then takes the tag and the id. The tag travels with the player, so trades, new seasons, saves and two leagues open at once need nothing more.
+- **The lever is read only when a league is made.** After that the players carry the answer, so a franchise can't change its draws halfway.
+- **An old save has no tag and keeps today's draws,** also for players it signs later. The save's version number stays.
+- **No draw from a league's or a game's rng is added or moved.** Names, ages, hands, tendencies and the schedule are the same on and off (tested). Ratings and arsenals can differ a little, because they are balanced and picked by numbers that read the hidden draws.
+- **The rubber spot gets the better hash when there is a tag.** The plain one, with a tag, gave leagues whose spread varied 2.8 times as much as luck.
+- **Cost:** a save grows 2.5 % before it is packed.
+
+**7. What I decided** (each Claude's default)
+- *A tag on the player,* not a setting for the whole game: a setting would mix up two leagues open at once.
+- *The rest habit and Game Calling count as traits,* so they change too.
+- *The card's cloud stays,* since it is no trait.
+- *The mean of each league's own percentiles is judged,* as your brief says, not the percentile of all eight leagues' pitchers together.
+- *No refit,* though the tries miss at cutters: the judged reading decides.
+- *v3 played beside d1 on the same eight seeds,* so that the told rows have a base.
+
+**8. What I'm not sure of**
+- **Whether cutters pass by luck.** Over all twelve leagues their 25th is -.22 (gate .23) and their middle -.21 (.23).
+- **Exit speed fell .04 (.02).** The hidden draws don't explain it (they told 0). It is two errors, one row of many: *I take it for luck, not shown.*
+- **How much other 7b2 steps leaned on the fixed deal.** The hitters' small tilt (loft -.11, early or late -.06) is in every season since the salt was dropped. Its worth is about .07 degrees of launch and .04 homers of 100 fair balls: *too small to have turned a gate I know of, but I didn't go back to look.*
+
+**Checks** (on the final code). Levers off: `test.js` all 382 passed (373 and nine new ones), `gametest.js 1000 7` passed, **checksum `7aa3cff8`**, boot check passed, `seasontest.js` passed. `calibrate.js` not run: off, the game is unchanged. Levers on (d1): `gametest.js 1000 7` passed (checksum `92e9e15a`, v3's own: its teams belong to no league, so they carry no tag); `seasontest.js` passed. **`test.js` with d1: 10 of 382 fail:** v3's own nine (run beside it: two in `ball`, one in `bridge`, five in `pitch`, one in `ratings`) and the new test that the lever is off by default, which is on there. **With `RATE.deal` alone:** one of 382 fails, that same test. The nine new tests: off by default; today's numbers written down and held; same league twice; two leagues; no rng moved; a season, a trade, a new season and a reload; an old save; a player signed in midseason; every trait on a text of its own.
+
+**How to read it again** (in `tools/lib/audit/r24-07b2p2/`): `plan.md` (written before the seasons), `draws55.js` the draws, `paper55.py` the paper, `judge.sh` the seasons, `gates55.py` the gates, `rp50.py` the miss, `loft55.js` and `launch55.py` the launch, `big55.sh` 552's whole-game readers. Tables in `out/`.
+
+**Next, for the architect**
+1. **Rule on d1 as the base,** and on the plain fit for the three kinds.
+2. **Log who throws the four-seamer among relievers,** with 552a's point 7.
+3. **`ARCHITECTURE.md` needs a line** on `RATE.deal` and a player's `deal`; I left it, since it moves the Docs version in `docs/plan.md`.
+
+**A prompt for the next session, if you agree:** *"Read `state.md` 552a, 555 and the ruling on it. Base: `tools/lib/audit/r24-07b2p2/arms/d1.json`, with r1's three kinds if the ruling takes them. Then the bat's door on paper, with 547f's two leads."*
+
+`docs/plan.md` and the map are left for the architect. Branch: `claude/r24-07b2p2`.
+
+### 555a. The architect's ruling on 555: accepted. A player's hidden draws are now a league's own (`RATE.deal`); the pitch speeds hold on leagues that really differ. The base is `r24-07b2p2/arms/r1.json` (v3, the lever, and MLB's plain fit for three kinds). Two faults of my own readers found (Dec 28, 2026)
+**My numbers first** (written before my replay): the rested fastball within .2 of 94.42 in each league; misses 25.6 to 26.6, strikeouts 23.2 to 24.2, walks 8.3 to 8.7; runs within .12 of v3's own; the same pitcher's step agreeing r under .1 between v3 and d1; r1 less d1: cutters +.1 to +.2, sweepers -.3 to -.05, splitters +.3 to 0, nothing else past luck.
+**Got** (seeds 104 and 105; `r24arch/speed552.py`, `out/speed555.txt`): fastball 94.4 both; misses 26.5, strikeouts 23.7, walks 8.65; runs +.12 and +.09 on v3's; **the step agrees r .20** (told under .1: *the gap rating is shared, the draw isn't*; with the same deal r 1.00); r1 less d1: cutters +.11 +.18 +.12 +.24 +.12, sweepers -.31 -.19 -.15 -.11 -.05, splitters +.64 +.31 +.13 -.04 +.08. **Seven right of eight.**
+1. **Accepted: the lever works and the speeds weren't a trick of the shared draws.** 54 of 55 gates on the mean of eight leagues; every step's place among them. Levers off: `7aa3cff8`.
+2. **The base is `tools/lib/audit/r24-07b2p2/arms/r1.json`** (Claude's default): v3, `RATE.deal`, and MLB's plain fit for cutters, sweepers and splitters. *The builder kept my rule (a refit only if the judged mean fails) and asked; I allow it, because 552's three numbers were fitted through draws that no longer exist, and the plain fit holds no number of ours. On my seeds the shift is the one told, and sweepers and splitters come nearer MLB (sweepers' five places from +.4 to +.2). **It is unplayed on judged seeds: the ground's build reads these 15 places on its base seasons, as a mean.***
+3. 🚩 **The one miss is real, small and not speed's:** relievers' middle four-seamer -.23 (gate .20; eight of eight leagues under). Our relievers throw as hard as MLB's (94.74, 94.72), but in MLB the harder throwers are the ones who use the four-seamer (+.27 mph; ours +.02). *Logged with "who throws which kind" (552a point 7), for the pitch-mix step. No number is tuned for it.*
+4. 🚩 **Two faults of my own readers, found because the builder's numbers and mine wouldn't agree.**
+   - **Runs: my quick reader left out runs that score with no batted ball or walk** (wild pitches, passed balls, balks, steals of home): about .14 a team-game. **Every run level I quoted from my own replays since 543 was that much low** (c1: 4.52 and 4.58, not 4.38 and 4.44; v3: 4.40 and 4.47). The changes between arms were right. Mended (`quick543.py`). On the builder's eight leagues the base reads **4.54 (MLB 4.45; the gate 4.35 to 4.54)**: at the gate's top, a check, not a target.
+   - **Montreal's games were in my speed reads** (I filtered the wrong team code). Mended; nothing moved past .03.
+   - And one difference that wasn't a fault: the builder reads "relievers" by the pitch (thrown in relief), I by the pitcher. In MLB the two agree (10th 91.93, 91.92); in ours they don't (91.75, 92.0): **our starters who pitch in relief don't throw harder there, and MLB's do.** *That was 552's "miss". Logged for the stamina step; small.*
+5. **552a's "any step before it never tested the hidden draws" was too wide** (the builder's point, taken): several 4b steps played loose leagues with a salt. It holds for 7b2's seasons.
+6. **Cancelling faults looked for:** the fixed deal gave every league's hitters a loft draw of -.11 of a spread and early-or-late -.06; both are 0 now, worth +.07 degrees of launch and +.04 homers of 100 fair balls. *Too small to have turned a gate; not gone back over.*
+- **Checks after the merge** (levers off): `test.js` all tests passed (382); `gametest.js 1000 7` passed, **checksum `7aa3cff8`**; boot check passed. `ARCHITECTURE.md` has the new line.
+- **Order now:** **7b2h2, the ground's build with the pitcher** (the engine build; seeds 537 to 540) with **7b2g1d, the bat's door on paper** beside it · then on paper, one at a time: 7b2r4, the runner's clock and choice (with 544d's gate, and **how much our runners, fielders and arms differ from each other, beside MLB's**: the owner's question of Dec 28) · the outfielders to the gaps · 7b2o, the census · the infield's reach, second pass · the builds they open.
+
 ## 554. Step 7b2g1d: the bat's door, tested again on paper. Open by the written rule, by a hair. Neither lead was it: how much the pitch rises turns the bat, measured, and one point now meets 71 of 72 gates, the last one over by .04, inside luck. On 2026 nine fail, five of them past luck (Dec 28, 2026; `claude/r24-07b2g1b`; paper only, nothing in `js/`)
 
 **Verdict**
@@ -22501,3 +22704,12 @@ It retires what 547 listed. It refits the eight reaches (.88 to 1.36 of today's)
 
 **Checks.** Nothing in `js/` changed by this session; `gametest.js 1000 7` all checks passed, **checksum `7aa3cff8`** (after merging the work branch). `test.js` and the browser check weren't run (no game file changed). MLB's files stay outside the repository. Seeds 104 to 107 only.
 **How to read it again** (`r24-07b2g1d/`; `. ./env.sh` first): `frame.py`, then `lead.py`, `surp.py`, `rise.py`, `ball.py`, `scat.py`, `left.py`, `slope.py`, `climb.py` (each takes `2026`); `tie.py k6`, `evwhy.py k2`, `pairs.py k6`, `pairs2.py k6`, `easier3.py`, `types3.py`; and in `r24-07b2g1b/`: `gates.py k6 all`, `told.py k6`.
+
+### 554a. The architect's ruling on 554: accepted as measured, and the door stays shut for one more paper pass. The rise's worth inside cells is real (my own check finds it), but that it explains the differences between kinds depends on the place's shape, and the last try shouldn't be built on that (Dec 28, 2026)
+**My numbers first** (547f, the leads I sent): surprise takes about half of curves' leftover; the arc takes the rest. **Both wrong** (the builder: surprise takes nothing, .90 to .90; at the same place and length curves still lean 2.4 to 3.8). *My "gone with length held" came from one line fitted across all kinds: the fault 544c named, made again.*
+1. **Accepted as measured:** the two leads are closed; **the pitch's rise turns the bat** (a pitch that rises more is met with the bat farther to pull at the same place). **My own check** (`r24arch/rise558.py`, 492,088 touched swings of 2024 and 2025; 2026 beside): inside cells **.126 a degree an inch** (error .004; 2026 .129), in every kind (.09 to .18), in one pitcher's own pitch from throw to throw .154, and the ball itself turns .162. *The builder's .113, .156 and .173. It stands.*
+2. 🚩 **Not shown: that the rise is why the kinds differ.** The builder's cells come from .90 to .43 apart with the engine's plain place. With a second-order place, learned inside cells as the rise is, mine are **.57 apart with no rise and .68 with it** (2026: .53 and .73): curves turn from -1.0 to +1.1, four-seamers from +.5 to -.8, sliders to +.8. Inside cells an inch is worth about twice what the differences between kinds ask for. **Either my place soaks up rise, or the engine's place is the wrong shape and the rise mends it between kinds: two faults that would cancel, in the last try.** I can't tell which from here.
+3. **So the door isn't opened on this report** (Claude's default; 🚩 a judgment, not the letter). By the written rule the builder is right: 71 of 72, the last inside luck, every new term measured inside cells. I hold it for one pass because (a) point 2; (b) a pair that cancels sits inside the gates (left-handers' sinkers +3.2 and -2.8 by the pitcher's hand); (c) 2026 fails 9, five past luck; (d) left against left the place has no cause; and **this is the bat's last try: a fourth needs the owner.** *Cost: one paper pass. If the owner would rather build now, the build is 554's part 7 as written.*
+4. **Taken from 554 as it stands:** with MLB's pitch speeds our bats are as hard to miss as MLB's (+1.13 to +.05 points): 547b's reading, confirmed. **Sweepers' 2.4 too many misses are our sweepers, not our bats** (on MLB's own sweepers our bats read +.2): logged for movement's last try (step 7). Missed swings point more to pull in every kind; the gates don't need the two drawn together.
+5. **Next: 7b2g1e** (`docs/overhaul/r24/07b2g1e-door-check.md`, report 558, the same session): the three forms scored on 2026; the gates by hand pair; left against left's place, or its outside question with full tables; then the door again by the same rule.
+- **Checks after the merge:** paper only, nothing in `js/`; `gametest.js 1000 7` passed, checksum `7aa3cff8`.
