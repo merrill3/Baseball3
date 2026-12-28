@@ -28727,3 +28727,53 @@ Runs: `tools/lib/audit/r24-07b2h6/` (`plan.md` and `plan-b.md`, told before; `ou
 - **So:** every reading against MLB's cuts ours as rounded to the nearest. **The infield's edge stands: 198.5 of 1,000 through, outs 71.6.** The ball session's "cut down" column is set aside; its "rounded" column stands (homers at the same ball -.08 +.24 -.14). The sessions needn't carry both readings.
 - **602's added part, accepted (not replayed):** no row of 602 had the edge fault (the same balls, banded by MLB's written degree); **2025's harder balls were really harder, not a fast radar** (drag takes all of the 3 ft: -3.4 ft for .01 (.3); a mph of exit speed +.3 ft (.4); *the two move together, r .73, so a small part stays possible*); none of 7b2h3, 7b2h4 or 7b2h5a reads Savant's distance. **Still owed in 606: the gates of 515, 537 and 545 read with the landing point.**
 - **Told and got:** I had told nothing; my lean in 598a ("no way on our files") was wrong: there was one, on Savant's own page.
+
+## 607. Step 7b2r5k: the score habit is in `js/`, off by default. **Every proof that is mine came as the sheet says: seed 8 sees the habit, the four seasons match file for file, and in a played season it was asked for 209 times of 209 and nowhere else** (Dec 28, 2026; `claude/r24-07b2r5k`)
+
+**1. What is in `js/`**
+- The sheet's one change, applied with its own `clock83.py`: `ball.js` `tagupAsk`. `tune.js` gets a comment and nothing else. Nothing was tuned.
+- `BALL.clock` may now carry `behind: { by: 3, from: 4, more: 0.18 }`, which goes with `plate: 0.23`. Left out, it is off.
+
+**2. The proofs**
+| Proof | Came |
+|---|---|
+| 1. Lever off, `gametest.js 1000 7` | `7aa3cff8`, all checks passed |
+| ... `a8`, seeds 7 and 8 | `0798a1eb`, `5dc8ff24` |
+| ... **`h8`, seeds 7 and 8** | `51818263`, **`3e9e5df1`** |
+| ... `h8-keep`, seeds 7 and 8 | `0798a1eb`, **`829c2fd5`** |
+| ... `h8-zero`, seed 7; `g8`, seed 7 | `0798a1eb`; `eb4c1a9b` |
+| ... problems in the eight runs with an arm | 0 |
+| 2. What the runner asks (unit test, one new) | the sheet's six numbers, both sides; passes |
+| 3. MLB's flies through the built parts | *not mine: the runner session's, on this branch* |
+| 4. Seasons 104 to 107 with `h8` | **32 of 32 files the same** |
+| 5. The count in a played season | below |
+| 6. `test.js`; boot check | all tests passed (403: 402 and the 1); passed |
+
+**The count** (`h8`, seed 104; `r24-07b2r5k/out/asked-104.json`)
+| Asked by | Times | with the habit |
+|---|---|---|
+| **a runner on third, behind by 3 or more, 4th on** | 209 (visitors 105, home side 104) | **209** |
+| a runner on third, any other score or inning | 1,435 | 0 |
+| ... of them behind by 3 or more before the 4th | 35 | 0 |
+| a runner on second | 3,024 | 0 |
+
+- All 4,668 askings came while the game waited for a tag-up, after a caught ball: **none on a hit, none on a steal.** None drew.
+
+**3. My own decisions (each Claude's default)**
+- The unit test reads what the CPU's runner asks in a game that reached the tag-up by itself; for the home side the CPU plays the top half out first.
+- I broke the build four ways to see the test fail, and it did each time: the habit on second too, from the 5th, at 4 runs, and with the sides fixed instead of by who bats.
+
+**4. Not verified, and one thing to know**
+- Proof 3, and seeds 579 to 584, which weren't played here. I read no season's tries.
+- *To know, not a fault of the build:* **the habit, like `plate`, is asked whoever caught the ball,** an infielder too. `home`, `clean` and `luck` are for an outfielder's throw only. The sheet's lines say it that way; how often it falls on an infielder's catch I didn't count.
+
+**To test it:** `node tools/lib/audit/r24-07b2g1m/gameson.js tools/lib/audit/r24-07b2r5e/arms/h8.json 1000 8`; `node tools/test.js ball`; the count's command is at the top of `tools/lib/audit/r24-07b2r5k/asked.js`.
+
+**For the architect:** `ARCHITECTURE.md` changed, so the docs version must be bumped. Nothing merged, no pull request.
+
+### 607a. The architect's ruling on 607: accepted and merged; the score habit is in `js/`, off by default (Dec 28, 2026)
+- **Replayed by me after the merge:** lever off `7aa3cff8`, all checks passed; `h8` `51818263`, seed 8 `3e9e5df1`; `h8-keep` seed 8 `829c2fd5`; `h8-zero` `0798a1eb`; `a8` `0798a1eb`, seed 8 `5dc8ff24`; `g8` `eb4c1a9b`; no problems in any. `node tools/test.js`: all 403 tests passed. The boot check passed.
+- **The diff read against the sheet:** one function, `tagupAsk`: a runner on third (`from === 3`), `g.inning >= from`, the other side's score less the batting side's (`g.score[1 - g.half] - g.score[g.half]`, and `g.score[g.half]` is the side that scores when it bats) at least `by`: `more` is added to what the runner asks. No draw; nothing else touched. `tune.js` a comment only. One row in `ARCHITECTURE.md`.
+- **592a's practice, met (the builder's count, seed 104):** the habit asked for on 209 of 209 askings from third at that score and inning (visitors 105, home side 104), on none of 4,459 others; none on a hit or a steal. The builder broke the build four ways to see its test fail.
+- **To know (the builder's note):** the habit, like `plate`, is asked whoever caught the ball, an infielder too. *MLB's +.19 was sized on outfield flies; how often a runner tags on an infielder's catch isn't counted. To 7b2r6's list.*
+- **Next: the runner session,** on the work branch: proof 3 by set of years, and seeds 579 to 584 for `h8` and `a8` (report 608), as 603a has it.
