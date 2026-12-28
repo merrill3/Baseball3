@@ -30225,6 +30225,8 @@ Nothing in `js/`: `git diff` against the work branch shows none, so the game's t
 
 **Checks:** `node tools/test.js` and `node tools/gametest.js 1000 7`: all tests passed (407); all checks passed, checksum `7aa3cff8`, after merging the work branch at cf737e1e. With `g8`: `eb4c1a9b`, before that merge; the seasons were played on the code before it too. The boot check wasn't run: nothing in `js/` is mine.
 
+🚩 **Correction to "size with speed" (the ball session, after 617a; found while proving the patch):** the scratch copy also let the sideways turn grow with the full power. Fitted again: power .28, drag x .942, lift x .909; the pull line -5.9 and -7.0 ft (not -4.9 and -6.0), homers -.30 and -.35 (not -.40 and -.46), 2025's feet out in 5 cells (not 1). **Every conclusion stands;** the candidate and the seasons never used that copy. The rows marked *size with speed* above are the old ones; the right ones are in `HANDOFF.md`, `out/power.txt` and `out/fences-size.txt`.
+
 **How to read it again** (`tools/lib/audit/r24-07b2h7/`, Python as in 602, 606's and 612's tables first): `level.py`, `level2.py`, `shape.py`, `fences.py`, `hands7.py`; seasons: `copy75.sh COPY`, `fence.sh COPY`, then `play50.sh` with `arms/` (`c1` with `FENCE="$(cat arms/c1.fence)"`), `seasons7.py`; the size: `power.py` and `fences-size.py` in a scratch copy (their heads say how). Outputs in `out/`.
 
 **Branch:** `claude/r24-07b2h3`. **Next session's prompt:** *Read `state.md` 617 and rule: (1) is the drag's power by speed a lever to build, off by default, before the level is fitted again; (2) do the pulled flies' 5 ft go in the same step; (3) the fences and the hands wait for both.*
@@ -30347,3 +30349,7 @@ Proofs: lever off `7aa3cff8`, all checks passed; `g8` `eb4c1a9b`; `cH` `d6790ee9
   4. **Then put together once and read blind** on rows no link was sized on: fair balls' launch as a whole shape, pop-ups, direction by hand (exact and written Savant's way), fouls by depth, strikeouts, exit speed's fit and spread, the pair gates, low balls through. **If a row misses, the link that fails is named; nothing is refitted on the row.**
 - **For the owner, when a sheet exists (flagged before, 610a):** this would be either the direction's third and last try or a second revision of the working bat.
 - **Told and got (mine, 616a):** "foul or fair bends the direction": right for flies, wrong for the hard low balls.
+
+### 617b. The ball session's hand-off, and a correction to numbers 617a quotes (Dec 28, 2026)
+- `tools/lib/audit/r24-07b2h7/HANDOFF.md` is merged, with `dragpower.patch` (proven by its author: `7aa3cff8` with levers off, `eb4c1a9b` with `g8`) and `out/pulled.csv` (2,015 rows: the pulled flies' shape by year, hand, direction, launch and exit speed, feet and seconds) for the outside question. **The ball session has stopped.**
+- **Correction, found by the session while proving the patch:** its scratch copy for "the size with speed" had also changed the sideways turn. Fitted again: drag's power .28, drag x .942, lift x .909. **Where 617a quotes the pull line at -4.9 and -6.0 ft, read -5.9 and -7.0; homers .30 and .35 low, not .4; 2025's feet miss 5 cells, not 1.** The ruling's grounds stand: the size still doesn't reach every gate at once, and the pulled flies' shape is the larger for it.

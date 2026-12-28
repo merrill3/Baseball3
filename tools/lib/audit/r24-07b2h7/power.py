@@ -1,6 +1,5 @@
-# 7b2h7, 1c: the size of the number the level lacks: how fast drag, and lift, grow as the ball slows (the game: both by the 1/8 power, in the code, no lever). Not a candidate: a scratch copy (/root/w/copyP) whose ball.js reads BALL.powD and BALL.powL. lift, drag, the drag's power and the lift's, fitted as level2.py (feet, seconds, the five sides' mean), even games of 2024 and 2026.   H6=/root/w/copyP/tools/lib/audit/r24-07b2h6 python3 -W ignore power.py
-import os; p=os.environ['H6']+'/../../../../js/core/ball.js'; s=open(p).read(); a="slow = land ? 1 : Math.sqrt(Math.sqrt(Math.sqrt(dragRef / (s > 20 ? s : 20)))), up = land ? 0 : lift * slow, pull = drag * slow;"
-if a in s: open(p,'w').write(s.replace(a,"slow = land ? 1 : dragRef / (s > 20 ? s : 20), up = land ? 0 : lift * Math.pow(slow, B.powL), pull = drag * Math.pow(slow, B.powD);"))
+# 7b2h7, 1c: the size of the number the level lacks: how fast drag, and lift, grow as the ball slows (the game: both by the 1/8 power, in the code, no lever). Not a candidate: a scratch copy (/root/w/copyP) with dragpower.patch: BALL.powD and BALL.powL. lift, drag, the drag's power and the lift's, fitted as level2.py (feet, seconds, the five sides' mean), even games of 2024 and 2026.   H6=/root/w/copyP/tools/lib/audit/r24-07b2h6 python3 -W ignore power.py
+import os; assert 'powD' in open(os.environ['H6']+'/../../../../js/core/ball.js').read(),'the copy lacks dragpower.patch'
 from level2 import *
 ev=lambda k: (k=='PD')or(k=='PL')
 def run(x): return fl({'BALL.powD':.125+x.get('PD',0),'BALL.powL':.125+x.get('PL',0)},{n:1+a for n,a in x.items() if not ev(n)})

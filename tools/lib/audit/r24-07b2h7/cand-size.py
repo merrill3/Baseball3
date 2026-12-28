@@ -1,0 +1,1 @@
+CAND={'BALL.lift':.002626*.9089,'BALL.drag':.001524*.9424,'BALL.powD':.2814,'BALL.powL':.125}
