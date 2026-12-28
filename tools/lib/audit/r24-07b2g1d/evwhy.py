@@ -1,0 +1,11 @@
+# 7b2g1d: why the point's exit speed is too fast at the top: each group of the point's numbers put back to the base's; and bat speed and exit speed by place beside MLB's.   python3 -W ignore evwhy.py POINT
+import os; os.chdir('../r24-07b2g1b'); import sys; sys.path.insert(0,'.'); from door import *
+nm=sys.argv[1]; p=json.load(open('out/door-%s.json'%nm)); d=swings(400000,seed=9); write(d); i=(d.bat_speed>=50).values; y=d[(d.c==2)&d.launch_speed.notna()]; 
+def one(l,q):
+    e=told(d,run(q,'why')); f=e[e.c==2]; b=e[i&(e.c==2)].bat; B=d[i&(d.c==2)].bat_speed; print('  %-34s wrong %.2f | exit 10 25 50 75 90 97 less MLB %s | bat speed less MLB %s | misses %+.1f fouls %+.1f'%(l,wrong(f.ev,y.launch_speed,EB),T(np.quantile(f.ev,[.1,.25,.5,.75,.9,.97])-np.quantile(y.launch_speed,[.1,.25,.5,.75,.9,.97]),'%+5.1f'),T(q5(b)-q5(B),'%+5.1f'),100*((e.c==0).mean()-(d.c==0).mean()),100*((e[e.c>0].c==1).mean()-(d[d.c>0].c==1).mean()))); return e
+b=one('base',{}); k=one(nm,setup(p)); 
+for l,c in (('veloSd as the base',dict(velo=VS)),('along the bat: slope as the base',dict(aper=1.,spot=0.)),('spot only',dict(spot=0.)),('keep as the base',dict(kc=1.)),('reaches as the base',{'r'+t:1. for t in Z})): one(l,setup({**p,**c}))
+q=setup(p); q['time']=None; one('its own timing (no door)',q)
+g=lambda D,c:' '.join('%5.1f'%D[(D.c==2)&i&(D.front>=u)&(D.front<u+6)][c].median() for u in range(12,54,6)); print('  exit middle by place 12..48: MLB',g(d,'launch_speed'),'| base',g(b,'ev'),'|',nm,g(k,'ev')); print('  exit 90th by place: MLB',' '.join('%5.1f'%d[(d.c==2)&i&(d.front>=u)&(d.front<u+6)].launch_speed.quantile(.9) for u in range(12,54,6)),'| base',' '.join('%5.1f'%b[(b.c==2)&i&(b.front>=u)&(b.front<u+6)].ev.quantile(.9) for u in range(12,54,6)),'|',' '.join('%5.1f'%k[(k.c==2)&i&(k.front>=u)&(k.front<u+6)].ev.quantile(.9) for u in range(12,54,6)))
+print('  share of fair balls by place: MLB',T([100*((d.front>=u)&(d.front<u+6))[i&(d.c==2)].mean() for u in range(12,54,6)],'%4.1f'),'| base',T([100*((b.front>=u)&(b.front<u+6))[i&(b.c==2)].mean() for u in range(12,54,6)],'%4.1f'),'|',T([100*((k.front>=u)&(k.front<u+6))[i&(k.c==2)].mean() for u in range(12,54,6)],'%4.1f'))
+print('  bat speed middle by place: MLB',g(d,'bat_speed'),'| base',g(b,'bat'),'|',nm,g(k,'bat'))

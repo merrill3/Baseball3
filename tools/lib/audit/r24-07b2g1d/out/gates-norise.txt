@@ -1,0 +1,5 @@
+## nr2, 6 draws of 100,000 swings of (2024, 2025)
+  direction 10 left curve         +2.25 (moves 0.67 a draw; base +7.50) within 2 | FAILS by 0.25, 0.4 of its errors
+  climb span 30                   +1.52 (moves 0.25 a draw; base -0.64) within 1.5 | FAILS by 0.02, 0.1 of its errors
+  climb span 35                   +1.86 (moves 0.39 a draw; base -0.61) within 1.5 | FAILS by 0.36, 0.9 of its errors
+  gates failed: 3 of 72; past a line 13.9 (base 13.5)
