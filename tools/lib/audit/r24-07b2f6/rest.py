@@ -1,19 +1,12 @@
-# 7b2f6f (583), 4: what is left once the starts are MLB's: the SAME MLB plays (85 up) measured three ways: Savant's own distance and side, the cells of start and point (blurred 15 ft), and the written direction the bench throws along, past the same start; then ours by the same written direction.   python3 -W ignore rest.py ARM-3 [YEARS=2026]
-from sec import *; W=[.25,.5,.75,.9]; m=mlbj(); q=pd.read_pickle('/root/w/q.pkl').drop_duplicates('ab').set_index('ab'); print(YR)
-if 'ab' not in m: m['ab']=m.game_pk*1000+m.at_bat_number
-m['y']=m.ab.map(q.q); print('plays',len(m),'with a direction',m.y.notna().sum()); m=m[m.y.notna()].copy(); r=np.random.default_rng(4); jx,jy=r.uniform(-7.5,7.5,(2,len(m))); sx,sy=m.sx+7+jx,m.sy-6.5+jy
-m['wr']=np.hypot(sx,sy)*np.sin(np.radians(m.y)-np.arctan2(sx,sy)); m['pt']=np.hypot(sx,sy)*np.sin(np.arctan2(m.ix+7,m.iy-6.5)-np.arctan2(sx,sy))
-sd=lambda x:1.4826*np.median(np.abs(x-np.median(x)))
-for p in (5,6,4):
-    for t,k in (('all',m.st>=0),('stopped',m.st==1),('got by',m.st==0)):
-        x=m[(m.pos==p)&k]; d=np.degrees(np.arctan2(x.ix+7,x.iy-6.5))-x.y; print('%s %-8s n %5d aside 25 50 75 90: Savant %s | point cells %s | written %s | written less point, degrees: middle %+.1f, sd (middle half) %.1f, 10 90 %s'%(PN[p],t,len(x),f5(wq(x.own.abs(),x.w,W)),f5(wq(x.pt.abs(),x.w,W)),f5(wq(x.wr.abs(),x.w,W)),d.median(),sd(d),f5(np.percentile(d,[10,90]),'%+.1f')))
-for a in ('v0','v0-S','v0-F','v0-T'):
-    if 1:
-        o=ourj(oursown(a,near=True)); print('ours',a,' || '.join('%s all %s stopped %s got by %s'%(PN[p],*[f5(wq(o[(o.pos==p)&k].true.abs(),o[(o.pos==p)&k].w,W)) for k in (o.st>=0,o.st==1,o.st==0)]) for p in (5,6,4)))
-# the same balls, ours v0-T (the charged man on his Savant cell): what does ours have by the point he meets it, against the direction it was thrown
-o=toss('v0-T',YR); x=m.merge(o[['ab','r','sx','sy','ix','iy','thru','hit','out']].rename(columns={k:'o'+k for k in ('sx','sy','ix','iy','thru','hit','out','r')}),on='ab'); print('same balls in both, v0-T',len(x))
-for p in (5,6,4):
-    z=x[x.pos==p]; own=(z.or_ if 'or_' in z else z['or'])+1==p; T=z.othru.values.astype(bool)
-    print(PN[p],'MLB stopped, ours of 100: same man has it %.0f, another %.0f, through %.0f | MLB got by, ours: same man %.0f, another %.0f, through %.0f'%(*[100*np.average(v[z.st==1],weights=z.w[z.st==1]) for v in ((~T&own),(~T&~own),T)],*[100*np.average(v[z.st==0],weights=z.w[z.st==0]) for v in ((~T&own),(~T&~own),T)]))
-    for t,k in (('MLB stopped, ours through',(z.st==1)&T),('MLB got by, ours has it',(z.st==0)&~T)):
-        print('   %-26s n %5d of 1,000 plays %3.0f: feet aside 25 50 75 90 by Savant %s, by the written direction %s'%(t,k.sum(),1000*k.mean(),f5(wq(z[k].own.abs(),z[k].w,W)),f5(wq(z[k].wr.abs(),z[k].w,W))))
+# 7b2f6i (598), part 2, the rest after the edge (launch under 9.5 on both): our seasons' balls weighted to MLB's mix in finer and finer cells; beside it what the bench itself would let through of the very same balls (a model of the bench, out of fold), so that what the mix does and what the field does come apart.   python3 -W ignore rest.py [ARM=v0]
+import sys; import builtins; exec(open('eleven.py').read().split("def w(cols")[0]); A=A.reset_index(drop=True); X=['ev','la','g','R','b']; F_=A.i.values.astype(int)%5; A['e']=0.; B['e']=0.
+for f in range(5):
+    m=GB(max_iter=250,max_leaf_nodes=48,min_samples_leaf=150,learning_rate=.08,random_state=f).fit(A[F_!=f][X],A.t[F_!=f]); A.loc[F_==f,'e']=m.predict_proba(A[F_==f][X])[:,1]; B['e']+=m.predict_proba(B[X])[:,1]/5
+print(ARMN,'bench %.1f, its model %.1f | seasons %.1f, the bench\'s model on the seasons\' balls %.1f'%tuple(1000*v for v in (A.t.mean(),A.e.mean(),B.t.mean(),B.e.mean())))
+E8=[0,70,80,85,90,94,98,102,130]
+def c(d,g=5,la=None,R=True,b=False,ev=True): k=np.digitize(d.ev,E8) if ev else np.zeros(len(d),int); k=k*100+np.clip((d.g+46)//g,0,60).astype(int) if g else k; k=k*20+(np.digitize(d.la,la) if la else 0); return k*10+(d.R if R else 0)*5+(np.minimum(d.b,2) if b else 0)
+def on(k):
+    a,z=pd.Series(np.asarray(k(A),float)).round().value_counts(normalize=True),pd.Series(np.asarray(k(B),float)).round().value_counts(normalize=True); w=pd.Series(np.asarray(k(B),float)).round().map(a/z).fillna(0).values; cov=a[a.index.isin(z.index)].sum(); return 1000*np.average(B.t,weights=w),1000*np.average(B.e,weights=w),100*cov
+L4=[-40,-20,-10,-5,-1,2,5,7.5]
+for n,k in (('nothing',lambda d:c(d,0,R=False,ev=False)),('speed',lambda d:c(d,0,R=False)),('speed, side',lambda d:c(d,0)),('+ direction, 5 degrees',lambda d:c(d)),('+ direction, 2.5',lambda d:c(d,2.5)),('+ 5 degrees, launch',lambda d:c(d,5,L4)),('+ 2.5, launch',lambda d:c(d,2.5,L4)),('+ 5, launch, bases',lambda d:c(d,5,L4,b=True))): print('  seasons on MLB\'s %-26s through %.1f | the bench on those balls %.1f | the field\'s own part %+.1f | cells held %.1f'%((n,)+(lambda r:(r[0],r[1],r[0]-r[1],r[2]))(on(k))))
+G=np.arange(-46,47,4); h=lambda d,v:s4([1000*d[v][(d.g>=a)&(d.g<a+4)].mean() for a in G[:-1]],'%4.0f'); print('  by 4 degrees from -46: bench',h(A,'t'),'\n     seasons',h(B,'t'),'\n     share of balls, of 1,000: MLB',s4([1000*((A.g>=a)&(A.g<a+4)).mean() for a in G[:-1]],'%4.0f'),'\n     seasons',s4([1000*((B.g>=a)&(B.g<a+4)).mean() for a in G[:-1]],'%4.0f'))
