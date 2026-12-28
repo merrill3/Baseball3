@@ -456,6 +456,59 @@ module.exports = function (t) {
     assert.strictEqual(goes(lev, 1, 0, 0.99), false, 'from first there is no need: never');
   });
 
+  // The second try's words (step 7b2r5j, state.md 589, 599).
+  const CLOCK2 = Object.assign({}, CLOCK, { home: 0.53, plate: 0.25, clean: 0.33, luck: 0.34 });
+  const words = (...ks) => { const c = Object.assign({}, CLOCK); for (const k of ks) c[k] = CLOCK2[k]; return c; };
+  const SPOT = { LF: [-150, 240], CF: [0, 300], RF: [150, 240], SS: [-50, 180] };
+  // A caught fly through the game's own path: AWY-SS on `from`, a swing that puts the ball in play, B3.ball.inPlay handing back a catch by pos
+  // (code '1B': a single), and the game asks. taken: the sds of the normal draws after the play came back.
+  const ask = (clock, from, pos, o) => {
+    o = o || {}; const bases = [null, null, null]; bases[from - 1] = 'AWY-SS';
+    const e = setup({ bases: bases, tune: (B3) => { B3.tune.BALL.clock = clock; B3.tune.ERR.ci = 0; } }, o.seed), { B3, g } = e, at = SPOT[pos], F = {}, taken = [], hit = o.code === '1B', was = [B3.pitch.resolve, B3.ball.inPlay];
+    for (let k = 0; g.pending.kind !== 'swing'; k++) { assert.ok(k < 9, 'the first pitch comes'); const d = g.pending; B3.game.answer(g, d.kind === 'pitch' ? { type: d.pitches[0], x: 0, z: 2.5 } : null); }
+    e.place(); for (const p of ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF']) F[p] = [[0, 0, 0]]; F[pos] = [[0, at[0] * 1.05, at[1] * 1.05]];
+    const meta = { catchT: 4, back: [0, 0, 0], fielder: pos, dist: Math.round(Math.hypot(at[0], at[1])), free: { t: 4, at: at, pos: pos } };
+    const runners = [null, null, null]; runners[from - 1] = hit ? 4 : from;
+    B3.pitch.resolve = () => ({ r: 'X', contact: { ev: 90, la: 40, sp: 0 } });
+    B3.ball.inPlay = () => { const n = g.rng.normal; g.rng.normal = function (m, s) { taken.push(s); return n.call(g.rng, m, s); };
+      return hit ? { code: '1B', fielder: pos, batter: 1, runners: runners, meta: meta } : { code: 'FO', fielder: pos, caught: true, batter: 0, runners: runners, meta: meta, script: { t: 4, fielders: F, runners: [], ball: [[0, 0, 0, 3]], events: [] } }; };
+    B3.game.answer(g, { swing: true, timing: 0 });
+    [B3.pitch.resolve, B3.ball.inPlay] = was;
+    return { e: e, g: g, B3: B3, meta: meta, taken: taken };
+  };
+  const state = (g) => JSON.stringify(g.rng.save());
+
+  t.test('step 7b2r5j (lever, off): the catch\'s draw is made once, by the game, only for a runner on third and an outfielder\'s catch', () => {
+    for (const [name, clock] of [['off', null], ['part A, without the new words', CLOCK]]) { const q = ask(clock, 3, 'CF'); assert.strictEqual(q.g.pending.kind, 'tagup'); assert.deepStrictEqual(q.taken, [], name + ': no draw'); assert.ok(!('clean' in q.meta)); }
+    assert.strictEqual(state(ask(CLOCK, 3, 'CF').g), state(ask(null, 3, 'CF').g), 'the game\'s luck stands where it did');
+    for (const pos of ['LF', 'CF', 'RF']) { const q = ask(CLOCK2, 3, pos); assert.strictEqual(q.g.pending.kind, 'tagup'); assert.deepStrictEqual(q.taken, [0.33], pos); assert.ok(Number.isFinite(q.meta.clean) && q.meta.clean !== 0); }
+    const second = ask(CLOCK2, 2, 'CF'), short = ask(CLOCK2, 3, 'SS'), hit = ask(CLOCK2, 3, 'CF', { code: '1B' });
+    assert.strictEqual(second.g.pending.kind, 'tagup'); assert.deepStrictEqual(second.taken, [], 'a runner on second');
+    assert.strictEqual(short.g.pending.kind, 'tagup'); assert.deepStrictEqual(short.taken, [], 'an infielder\'s catch');
+    assert.notStrictEqual(hit.g.pending.kind, 'tagup'); assert.ok(!hit.taken.includes(0.33) && !hit.taken.includes(0.34), 'a hit');
+  });
+
+  t.test('step 7b2r5j (lever, off): asking never draws; the catch moves the odds and the throw alike, the luck moves the race alone', () => {
+    const SD = loadCore().tune.BALL.playSd, spare = (q, from) => { const p = q.B3.ball.tagupOdds(q.g, q.g.play, from, 0); return SD * Math.log(p / (1 - p)); };
+    const q = ask(CLOCK2, 3, 'CF'), s0 = state(q.g), one = spare(q, 3);
+    assert.strictEqual(spare(q, 3), one); assert.strictEqual(state(q.g), s0, 'asked twice: the same answer, no draw');
+    // When the throw goes and when it gets there, as the race has them: from the script, the ball's last two points.
+    const race = (q, from) => { const b = q.g.play.script.ball, S = q.g.play.script; q.B3.ball.tagup(q.g, q.g.play, from); return { leaves: S.events.find((x) => x.e === 'throw').t, comes: b[b.length - 1][0] }; };
+    // clean alone, by hand: a catch .4 s cleaner or worse moves what he reads and when the throw goes by the same .4.
+    const byHand = (clean) => { const r = ask(words('home', 'plate', 'clean'), 3, 'CF'); r.meta.clean = clean; const s = spare(r, 3); return Object.assign({ spare: s }, race(r, 3)); }, mid = byHand(0);
+    for (const c of [-0.4, 0.4]) { const x = byHand(c); near(x.spare - mid.spare, c, 1e-6, 'he sees it'); near(x.leaves - mid.leaves, c, 0.0101, 'the throw has it'); near(x.comes - mid.comes, c, 0.0101, 'and so its arrival'); }
+    near(byHand(-9).leaves, 4, 0.0101, 'coming in: at the soonest as he has it');
+    // luck alone: the same odds as without it; the throw goes at the same moment and comes in .34 s (sd) sooner or later.
+    const d = []; for (let k = 0; k < 400; k++) { const a = ask(words('home', 'plate'), 3, 'CF', { seed: 'luck ' + k }), b = ask(words('home', 'plate', 'luck'), 3, 'CF', { seed: 'luck ' + k }); if (k < 20) assert.strictEqual(spare(a, 3), spare(b, 3), 'the odds'); const x = race(a, 3), y = race(b, 3); assert.strictEqual(x.leaves, y.leaves); d.push(y.comes - x.comes); assert.ok(b.taken.filter((s) => s === 0.34).length === 1 && !a.taken.includes(0.34), 'one draw'); }
+    const mean = d.reduce((x, y) => x + y, 0) / d.length; near(mean, 0, 0.06, 'even'); near(Math.sqrt(d.reduce((x, y) => x + y * y, 0) / d.length), 0.34, 0.04, 'its size');
+    for (const [from, pos] of [[2, 'CF'], [3, 'SS']]) { const r = ask(CLOCK2, from, pos), p = ask(CLOCK, from, pos); assert.strictEqual(spare(r, from), spare(p, from)); assert.deepStrictEqual(race(r, from), race(p, from)); assert.deepStrictEqual(r.taken, p.taken, 'from ' + from + ', ' + pos + ': as part A'); }
+  });
+
+  t.test('step 7b2r5j (lever, off): he asks for `plate` more before he tags for home, and nothing more for third', () => {
+    const two = clockEnv(CLOCK2), run = { judge: two.B3.tune.RUN.judge }, want = { 3: [0.407, 0.203], 2: [0.293, 0.449] };
+    for (const from of [2, 3]) for (const outs of [0, 1]) { two.g.outs = outs; near(two.B3.ball.tagupAsk(two.g, from, run).ask, want[from][outs], 0.0006, 'from ' + from + ', ' + outs + ' out'); }
+  });
+
   t.test('step 7b2r5a (lever, off): with hits left null, balls in play are what they were', () => {
     const list = fair().slice(0, 1500), all = (clock) => JSON.stringify(plays(setup({ bases: ['AWY-SS', 'AWY-2B', null], tune: (B3) => { B3.tune.BALL.clock = clock; } }), list).map((x) => x.p));
     assert.ok(all(CLOCK) === all(null));
