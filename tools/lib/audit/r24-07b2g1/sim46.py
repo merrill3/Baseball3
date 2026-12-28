@@ -13,6 +13,7 @@ def bats(d,q,seed=11):   # -> front, ad, aa under the levers q
     if q.get('st'): T0=d.ms.values*q['G']*v**q['pow']; f=f+(np.exp(-q['st']*np.clip(d.xo.values,-2,2))-1)*(T0-q.get('st0',0.))   # a ball topped is met farther from his usual place, one under nearer (x: inches off the ball's middle, minus topped)
     if q['by'] is not None: f=f+d.attrs['W']@np.array(q['by'],float)
     if q.get('by2') is not None: f=f+np.where(d.same.values[:,None],d.attrs['W']*np.array(q['by2'][0]),d.attrs['W']*np.array(q['by2'][1])).sum(1)+np.where(d.R.values,0,d.attrs['W']@np.array(q['left'],float))   # same or other hand; left-handers
+    if q.get('mph') is not None: W=d.attrs['W']; f=f+(W@np.array(q['mph']))*np.clip(88-d.release_speed.values,-15,15)+(W@np.array(q['high']))*np.clip(d.z.values-2.4,-1.2,1.2)+(W@np.array(q['inch']))*np.clip(d.ins.values,-1.2,1.2)   # within a kind: speed, height, inside
     ad=q['per']*(d.release_speed.values/88)**q.get('ppow',0.)*(f-28.8)+q['foot']*d.ins.values+q['mean']+q['up']*(d.z.values-2.4)+q['own']*d.zl.values+q['sd']*z
     H=SW['hit']; fix=H['at']+H['per']*(d.front.values-30)+H['up']*(d.z.values-2.55)+H['own']*np.clip(d.dv.values,-16,8)+SW['k']*d.path.values+d.loft.values*SW['loft']; own=d.aa.values-fix   # his Launch rating's noise and the pitch's shape
     aa=d.aa.values+(q['cper']*(f-30)-H['per']*(d.front.values-30))+(q['cup']-H['up'])*(d.z.values-2.55)+q['cfoot']*d.ins.values+q['cat']+(q['cw']-1)*own+q['ct']*z; return f,ad,aa

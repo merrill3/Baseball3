@@ -527,10 +527,12 @@
     const front = met0 - H.back - A.reach.low * H.deep[pitch.type] * clamp(pitch.z - 2.4, -1.2, 1.2), out0 = front + H.back;
     // Where the bat meets it for its two angles, and which way it points there (7b2g1, SWING.bat, null: off; state.md 546). A ms is worth more
     // inches on a slow pitch than `reach` gives, each type is met at its own place (by a hitter of the pitcher's own hand, then the other; a
-    // left-hander's more), a hitter leans early or late by habit, and the bat's direction scatters by itself. Misses and the place along the bat keep `front`.
+    // left-hander's more), farther out the slower, lower and more inside it is (left out: no more than `reach` has it), a hitter leans early or
+    // late by habit, and the bat's direction scatters by itself. Misses and the place along the bat keep `front`.
     const J = S.bat, lefty = w.bats === 'L';
     const meets = !J ? front : front + (depth - 30) * A.reach.share * (J.ms * Math.pow(86 / pitch.speed, J.pow) - Math.pow(86 / pitch.speed, A.reach.pow)) +
-      near(w, pitch, '', w.bats === w.throws ? J.same : J.other) + (lefty ? near(w, pitch, '', J.left) : 0);
+      near(w, pitch, '', w.bats === w.throws ? J.same : J.other) + (lefty ? near(w, pitch, '', J.left) : 0) + (!J.slower ? 0 :
+      near(w, pitch, '', J.slower) * clamp(88 - pitch.speed, -15, 15) + near(w, pitch, '', J.higher) * clamp(pitch.z - 2.4, -1.2, 1.2) + near(w, pitch, '', J.inside) * clamp(inside, -1.2, 1.2));
     const points = !J ? 0 : J.per * Math.pow(pitch.speed / 88, J.fast) * (meets - S.dir.at) + J.foot * inside + J.up * (pitch.z - 2.4) + J.mean -
       J.lean * (hitter.timingLean || 0) + r.normal(0, J.sd);
     // Then where along the bat, inches from the body (516, SWING.along): an early bat has turned past the ball and meets it toward its end,

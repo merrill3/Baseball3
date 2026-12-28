@@ -47,3 +47,24 @@
 1. Base bats spread too *wide* on fastballs (12.4 against 11.6) and that hid the low balls' missing early bats; with the right spread the low balls look worse.
 2. Sinkers leave the bat about 5 degrees too high and four-seamers about right only because sinkers' climb was 1 too high and four-seamers' 1.3 too flat; the climbs now right, sinkers remain about 2 high on paper.
 3. The flight counts the climb too much (545) while our climbs were alike by kind: the climbs now differ as MLB's do, so carry's spread grows a little.
+
+## Try 1 (`arms/a.json`, 104 to 107): got what was told, and what it missed
+Every bat row landed within .3 of its told number (`out/judge-t1.txt`). One table it doesn't meet, which the gates don't ask for but the goal does: **the pitch's own speed and place.** Inside one kind, MLB's bats meet the ball farther out the slower (.3 to .6 inch a mph), the lower (1 to 4.6 inches a foot) and the more inside (2 to 4 inches a foot) it is. Ours do so a third as much. So the slowest curves are 4.7 degrees too late, and high slow pitches 2.4 too early.
+
+## Try 2 (`arms/b.json`): three slopes more, `slower`, `higher`, `inside`, by type
+- **One cause for both angles:** with the place in front's slopes put right, the direction's and the climb's come right with no number of their own (`fit2.py`: a mph slower, direction .52 .38 .74 .60 .78 .73 in MLB, .69 .54 .78 .61 .77 .83 told; the climb .38 .21 .44 .33 .54 .42, .39 .27 .50 .42 .57 .54).
+- **The rest is fitted again:** `ms` 1.12, `pow` 3.2 (the slopes now carry part of the spread), the scatter 4.6 (MLB's rest holds the pitch's place too, about 1.6).
+- 🚩 **Fouls pay.** Told **+.9 of 100**: 52.2, past the gate's 51.5. Slow pitches met farther out go past the pull line more (15.4 to 16.0 of 100 touched). MLB's do as well: a third of MLB's balls hit forward go foul past a line, a quarter of ours, and we make it up with balls glanced back (38 of 100 touched). *So the extra fouls are right ones, and the surplus sits in the glanced balls: `hit.keep`, not this step's.*
+
+| Row | Try 1, told | Try 2, told | Passes at |
+|---|---|---|---|
+| Direction by kind, middle; 10th; 90th, worst | .7; 1.5; 1.1 | .8; 1.2; 1.0 | 1.0; 2.0; 2.0 |
+| Climb: span by band less MLB; middle | -2.8 to .2; 35 to 40 at -1.0 | -2.7 -2.4 -1.6 -1.2 -.5 0 .1; 35 to 40 at -.8 | 1.5 and noise; .7 |
+| Climb, line to line (MLB 15.9 on `judge46.py`) | 13 | 13 | 1.5: **fail** |
+| Tie: slope; scatter | .46, .45; 5.5 | .47, .45; 5.3 | right slope **fails** just; scatter **fails as read** |
+| Hitters' spread in pulled low balls | 6.2 | 5.6 | up to 6.9 |
+| Low balls in the wrong place, right; left | 4.6; 3.9 | 4.3; 3.2 | 4.0; 3.4: right on the edge |
+| Fouls | 51.4 | **52.2** | 51.5: **fail** |
+| Balls above 10; hard flies past 30 opposite | 2.2; 8.8 | 2.6; 8.7 | 2.4; 8.7: even or just over |
+| Exit speed; launch | 1.4; 2.4 | 1.4; 2.4 | 1.8; 3.0 |
+| Homers; hits on low balls; doubles; runs | 1.25; 28.8; 1.53; 4.67 | 1.25; 28.9; 1.53; 4.68 | read |
