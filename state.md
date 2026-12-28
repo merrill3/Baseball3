@@ -26032,3 +26032,92 @@ The catcher has 0 in every arm (MLB 6.7). Reach on ten jitters without the pitch
 - **Totals, as checks only:** runs +.040 (.021) and sacrifice flies +.027 a team-game against `g4`; singles, doubles, triples, double plays unmoved. Nothing was tuned to any of them.
 - **Checks after the merge:** `js/` and `tools/tests/` are the session's to the byte (`git diff` empty); the tree searched for merge markers, none. `ARCHITECTURE.md` carries the lever's row (docs version 528).
 - **Told before 7b2r5c reports (written Dec 28, before the paper started):** the choice at the same seconds is within 3 of 100 of MLB's in most bins (6 in 10), so the mix carries more than half of the lean; our caught flies with a man on third give the runner more seconds at the middle, by .1 to .2 s in left; weighted to MLB's mix, home's tries fall by 2 to 4 of 100 and left comes inside its gate. Liners carry under 1 of 100 (7 in 10). Our flies with a man on third are 3 to 8 of 100 fewer than MLB's. No single cause closes all five rows (5 in 10).
+
+## 576. Step 7b2g1j: the verdict sheet for the bat's last try. **The floor is low: a perfect model fails 0 to 2 of the 63 pair gates in 2024-25, and meets them all half the time. m8 fails 5 to 7, so its misses are its own, not MLB's noise.** Under any rule I'd call honest, m8 doesn't pass (Dec 28, 2026; `claude/r24-07b2g1b`; paper only, nothing in `js/`)
+
+Tools and outputs: `tools/lib/audit/r24-07b2g1j/`. What I expected was pushed first (`plan.md` there). No gate's width and no number of m8 changed.
+
+**0. The plane** (`out/plane.txt`): six of my files, two from each year, all read the FRONT of the plate within .01 in, 2026 too. No stop needed.
+
+**1. The gates' own floor** (`out/floor.txt`, `out/odds.txt`; 400 redraws)
+
+| fails of 63, 10 25 50 75 90 | 2024-25 | past the draws' luck | 2026 | past the draws' luck |
+|---|---|---|---|---|
+| **One sample against the truth, MLB alone** | **0 0 1 1 2** (mean .9) | 0 0 0 0 1 | **0 1 2 3 4** (2.0) | 0 0 1 1 2 |
+| the same, paired on the bench's own pitches | 0 0 0 1 2 (.8) | 0 0 0 0 1 | 0 1 2 3 4 (2.0) | 0 0 0 1 2 |
+| one redraw against another | 1 1 3 4 7 (3.3) | 0 0 1 2 3 | 2 4 5 7 10 (5.7) | 1 1 2 4 5 |
+| half the pitchers against the other half | 1 2 4 6 7 (4.0) | 0 1 1 3 4 | 3 5 6 8 10 (6.5) | 1 2 3 4 6 |
+| half the hitters against the other half | 0 1 2 4 7 (2.7) | 0 0 0 1 3 | 1 2 5 8 10 (5.4) | 0 1 2 4 6 |
+
+- **Which row is the floor (Claude's default, written before measuring): the first two.** A model is judged by one MLB sample. Redraw against redraw holds two samples' noise, and halves hold two samples of half the size, so both make a perfect model look worse than it would.
+- **Real years, nothing redrawn:** MLB's 2024-25 judged by its 2026 fails 2, none past luck; 2024 by 2025 fails none. *The gates are fair as they stand.*
+- **What fails most in the floor is the middles** of left v left sinkers and four-seamers and the curves (8 to 12 of 100 draws). **The 10ths and 90ths almost never do.** Nearly no gate fails in both sets of years by luck (some gate in 5 of 100 draws; past luck in both, .2).
+- **m8 against it, 2024-25:** as many fails as m8's 6 come up in .8 of 100 perfect models; 4 without the left v left sinker in 1.8. **2026:** 13 never came up. *But 2026 holds a real move of the league: m8's middles shift by .7 there. With that added, a perfect 2024-25 model fails 2 to 13 (10th to 90th), and m8's 13 sits at the edge.*
+
+**2. Outside answer 10's one check: its main idea doesn't hold** (`out/lever.txt`, `out/tiers.txt`)
+- **In MLB alone, no model:** high inside sinkers met under 20 in, at the same place, side, height and speed. The idea says jammed balls should read 6 to 8 degrees more the other way than squared-up ones. Squared up less not squared up (fair): **-1.0 (.9); 2026 +.7 (1.4).** Nothing.
+- **Fouls do read more the other way:** -3.2 (.6), 2026 -3.8 (.9), on balls met late; on balls met over 25 in they turn to pull, +3.5 in both. *That is what a foul is, so it's a sorting and not a reading fault (my reading, not a measurement).*
+- **Ours less MLB at the same place, 10 50 90, met under 20 in:**
+
+| | right v right | left v left |
+|---|---|---|
+| all touched | +4.0 +2.1 +.8 | +5.5 +3.2 +1.6 |
+| fouls | +4.4 +2.2 +.9 | +6.0 +3.9 +2.7 |
+| fair, not squared up | +.7 +.6 -1.0 | +1.7 +1.0 -1.8 |
+| fair, squared up | **+4.3 +2.5 +2.6** (142 balls) | too few (50); at 20 to 25 in +3.7 +2.7 +.1 (80, errors over 2) |
+
+  - The errors are .8 to 1.6 on most rows. The idea wanted the gap gone on squared-up balls; it is there. 2026 the same way. Right v left has too few to say, and left v right shows no steady gap.
+  - *Weak side of the test:* "squared up" is exit speed against bat and pitch speed, so a ball hit thin on top or under also reads as not squared up.
+- 🚩 **New miss: our hitters square up too many of these balls,** 58 of 100 fair ones against MLB's 37, both years; exit speed 60 87 103 against 55 79 99. With the too many misses (572) it reads as one fault: ours either misses or hits it well, and MLB's gets jammed. *The one fault is a guess; the two numbers are measured.*
+- **Arm angle, not width, on balls met under 25 in:** 10 degrees lower adds +.45 (.13 by people), 2026 +.48 (.21). A foot wider with the arm held adds +.19 (.31), 2026 +.59 (.38): not told apart from nothing. **So 572's "release width" was standing in for the arm at a given place.** It is small: arms run from 22 to 50 degrees, so about 1.3 degrees between the ends. It doesn't explain left v left against right v right, whose arms are alike.
+
+**3. The pass rule, written out for your ruling (suggested)**
+1. The 63 pair gates at their own widths, six draws on 2024-25, three on 2026.
+2. The left v left sinker's gate (10th, middle, 90th) is set aside, named, for step 7d (owner's choice, 572b).
+3. **2024-25, the other 60: no more fails than the floor's 90th, 2; no more than 1 past the draws' luck.**
+4. **2026, told apart and never fitted: no more than 4, and 2 past luck.** If the league's own move is allowed: 13 and 6. *Which of the two is yours to say. The second passes almost anything.*
+5. **No gate failed the same way in both sets of years.**
+6. The old 72 as they stand.
+
+| m8 on the draws I hold | reads | rule | |
+|---|---|---|---|
+| 2024-25, without the sinker | 4, 1 past luck | 2 and 1 | **fails** the first |
+| 2026 | 13, 3 past luck | 4 and 2 | **fails** (passes with the league's move) |
+| both years, the same gate | right v right curve, middle (-1.4, -2.1) | none | **fails** |
+| old 72 | 3, none past luck | | as in 572 |
+
+- **What a fresh set should read** (m8 unchanged on 8 fresh sets; `out/fresh.txt`): 2024-25 without the sinker fails **3 to 5**, past luck **0 to 3**; 2026 13 to 16, and 3 to 8. **None of the eight meets line 3.** So a build would most likely fail, as you feared.
+- **All 48 draws of 2024-25 together,** over their gates: left v left sinker (+3.5, +1.8), **right v left slider's 10th (+2.6), left v right curve's 10th (+2.3), right v right curve's middle (-1.4).** The last three are the misses with no cause; the people's errors can't say they are truly past the gate (.7 to 1.3 errors over on the held draws), but they say the first and third aren't noise about nought (4.6 and 2.5 errors).
+- **By your own words in 572b** (2 to 4: the softer rule; none: door C): the floor reads 0 to 2, mean .9, so it is nearer "none". **My suggestion: door C until the slider's and the curve's cells have a cause.**
+- 🚩 **What door C costs, so the owner sees both sides:** the game's own bat today fails 32 of these 63, 29 past luck (558's bench). m8 fails 6. It is far better and still not a pass. *Whether "far better" should count is the owner's rule to change, not mine or the bench's.*
+
+**Told and got:** a perfect model fails 2 (0 to 4): it is 0 to 1 (0 to 2), **too high**; 2026 4: it is 2, too high. MLB's 2024-25 by its 2026, 12: **wrong, 2.** Squared-up balls keep the miss: right. Fouls carry the most: right. A lower arm adds under 1 degree: right (.45). Width still adds with the arm held: **not shown.** m8 inside the floor by the count past luck on 2024-25: right (1 against 1), and it is no pass.
+
+**572 corrected**
+- "It goes with how wide the pitcher releases the ball": at a given place it is the arm angle.
+- "No gate is past luck in both years" was true of those draws, but the right v right curve's middle FAILS in both years on every fresh set. I should have said so.
+
+**Decisions I made (Claude's defaults):** the first two rows as the floor; the floor's 90th as the rule's line; squared up at .80 of the most a bat and ball could give (Savant's line, my form of its sum); the eight fresh sets, which re-read m8 and score no new point.
+
+**Not sure of:** how much of 2026 is the league and how much is m8; whether the slider's and the curve's misses share a cause; the squared-up test where balls are few.
+
+**How to test:** `node tools/gametest.js 1000 7` prints `7aa3cff8`; `node tools/test.js`.
+
+**Next:** the architect's ruling on part 3. **Branch:** `claude/r24-07b2g1b`. **Prompt for the next session:** "Read CLAUDE.md, then state.md section 576 and the architect's ruling after it, and do only the step the ruling names, on the branch it names."
+
+### 576a. The architect's ruling on 576: accepted as measured. **The bat's last try is not built now.** The gates are fair (a perfect model fails 0 to 2 of 63 and meets them all half the time), m8 fails 4 with the sinker set aside, and none of eight fresh sets meets the rule. The try stays unspent and the goal waits by door C until three cells have a cause. A new miss is measured: ours square up far too many high inside sinkers (Dec 28, 2026)
+- **Ruling: accepted, merged (paper only; nothing in `js/`).** *Not replayed by me: the bench and MLB's swings are the session's. Its numbers were told before they were read (`plan.md`), and no gate's width or number of m8 changed.*
+- **The measure, the gates' own floor** (400 redraws; fails of 63, 10 25 50 75 90): one MLB sample against MLB's truth **0 0 1 1 2 on 2024-25** (past the draws' luck 0 0 0 0 1), 2026 0 1 2 3 4. Real years, nothing redrawn: MLB's 2024-25 judged by its 2026 fails 2, none past luck; 2024 by 2025 none. **The gates are fair as written.** The middles fail by luck (8 to 12 of 100 draws); the 10ths and 90ths almost never do.
+- **m8 against it:** on the held draws 6 fail (4 without the left v left sinker, 1 past luck); **on eight fresh sets 3 to 5 fail and 0 to 3 are past luck: none of the eight would pass.** As many fails as m8's come up in 1 or 2 of 100 perfect models. Without a cause: **right v left slider's 10th (+2.6), left v right curve's 10th (+2.3), right v right curve's middle (-1.4), and that last one fails on 2026 too on every set.** 2026: 13 fail, but with the league's own move (.7 degrees) a perfect 2024-25 model fails 2 to 13 there, so 2026's count can't judge by itself.
+- 🚩 **Ruled (my pick, as the owner left it to me in 572b, and reported to them): the last try isn't spent on a build the bench says would fail.** By 572b's own branch (a floor near none: the try waits). **Door C for now; the third try is unspent, not failed.** It reopens when the slider's and the curves' cells have a cause that a scratch point shows closing them.
+- **The pass rule for that day, set now (Claude's default; 576 part 3):** the 63 pair gates at their own widths, six draws on 2024-25; the left v left sinker's gate set aside for step 7d (owner's choice, 572b); **of the other 60, at most 2 fail and at most 1 past the draws' luck; no gate fails the same way in both sets of years;** the old 72 as they stand. **2026's own count is read beside its floor with the league's move (2 to 13), not gated:** a count that fails a perfect model can't judge ours, and the both-years line does that work.
+- 🚩 **What this costs, plainly (for the owner):** today's bat in the game fails **32 of the 63, 29 past luck**; m8 fails 6. m8 is far better and is not in the game. *Whether "far better" should stand in as the base while the goal waits is a change to the owner's written rule, so it is theirs. It isn't pressing: the steps now running judge MLB's balls on our field and don't use our bat. I'll ask when a step that does (7b2g2, hard contact) comes up.*
+- **Outside answer 10, tested.** Its main idea (jammed balls read more the other way "at the same place" because the two fields are measured at different spots on the bat) **fails in MLB alone:** squared up less not squared up, same place, -1.0 degree (.9), 2026 +.7 (1.4), where it wanted 6 to 8. Our miss stays on squared-up balls (right v right +4.3 +2.5 +2.6 at 10 50 90). Its pushback from our tables was right (the left-hander's part; height). **Release width was standing in for arm angle:** 10 degrees lower adds +.45 (.13), 2026 +.48; a foot wider with the arm held +.19 (.31). Small (1.3 degrees end to end), and no answer to left v left against right v right.
+- 🚩 **New, measured in both years: on high inside sinkers ours square up 58 of 100 fair balls and MLB 37** (exit speed 10 50 90: 60 87 103 against 55 79 99), beside 572's too many misses (18.5 against 12.5). *The session's reading, a guess: ours either misses or hits it well, where MLB's gets jammed.*
+- **A line of mine in 572b was wrong:** "our model meets every ball on the sweet spot" was the outside answer's picture, which I repeated without reading the code. **The game does place the ball along the bat** (`SWING.along`, 516: `at` 36.3 in, .753 an inch farther out, **9.71 in nearer the hands a foot inside,** .63 a foot higher, spread 5.9; a ball short of 37.7 in loses exit speed by `hand`). *So the question isn't whether jams exist but whether straight lines hold in the high inside corner on a sinker, and whether the bench carries them.*
+- **Told before (572b) and got:** the floor 2 to 4: **wrong, 0 to 2** (I thought the gates noisier than they are; had I been right the softer rule would have passed m8, so the error ran in the bat's favour). The miss falls under +2 on squared-up balls: **wrong, +4.3.** It stays in fouls: right. The left-hander's part stays larger: right (+5.5 against +4.0 at the 10th). A lower arm, a larger miss: right, and small. The session's files on the front plane: right.
+- **Faults that cancel, named:** too many misses against too many squared-up balls in the same box (the middle, MLB's jammed ball, is what is missing, so an average of exit speed or of contact rate there could read right); 2026's fails against the league's own move; a foul's direction is a sorting (balls sent the other way late *are* fouls), so "fouls carry the most" is no cause.
+- **Survivors:** the bench reads swings that touched the ball; where ours miss and MLB's foul it off, the place met is seen for MLB's and not for ours. Squared up is worked out from exit speed, so a ball hit thin reads as not squared up.
+- **Next for the bat session, two short jobs, then it rests:** (1) the fact sheet for **outside question 12** (the three cells without a cause: by the owner's rule they go outside; it waits its turn behind question 11); (2) **paper 7b2g1k, the jam in the corner** (brief `07b2g1k-jam.md`).
+- **Checks after the merge:** paper only; the session's checksum `7aa3cff8` and its tests; nothing in `js/` came with it; the tree searched for merge markers, none.
+- **Told before 7b2g1k reports:** the bench does carry `SWING.along` (8 in 10). In the high inside corner on sinkers MLB's balls are met 2 to 4 in nearer the hands than our straight lines put them (6 in 10), with a wider spread; the exit speed lost on a jam is about right at a given place (6 in 10). So the place, not the price, carries most of 58 against 37.
