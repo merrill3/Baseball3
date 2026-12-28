@@ -34,3 +34,25 @@ First mended form: +.03 in the air, -.03 ground, +.01 two out, but it expected 3
 - 2026 is tried with that size: points against its own best, tries and outs expected.
 - One number at most: `clock.hits.jump`, seconds sooner for the runner on first on a ball in the air that clearly drops, under two out. Halfway plays aren't touched.
 **Told:** start alone .10 to .25 s sooner, error .03 to .05; start against ask 1 to 5 points for the start; 2026 within 2 points.
+
+## Step 2, got, and the arm: told before it was played
+- MLB's batter at second asks .14 s (2024-25; 2026 .13): the game's own number is .136. *Ours couldn't be fitted the same way: his rows aren't recorded.*
+- **In the air under two out it is the start:** sooner by **.165 s (.04)** on 2024-25 less ours (+.190 less +.025); 2026 +.184. Start alone is 1.2 points under both free, the ask alone 12 (2026: 0 and 10). With 2024-25's start 2026 is .5 point off its own best, tries 26.0 (26.3), outs 2.3 (2.8).
+- **So MLB's runner goes about .24 s after contact on a ball that clearly drops, ours .40.**
+- **The arm, `hb13`** = `hb10` + `tight` .09 (as ruled) + **`jump` .16** (no `loose`). `jump` also moves him on a double (he can't know yet which it is): B6 is watched.
+
+**Told, eight seasons, 120 to 127:**
+| | MLB | told |
+|---|---|---|
+| B2 in the air; on the ground | 26.8; 32.5 | 25.5 to 27.5; 32 to 34 |
+| outs of 100 tries, under two out: in the air | 3.0 (.5) | 1.7 to 2.5: within two errors |
+| **... on the ground** | 2.2 (.4) | **1.0 to 1.6: within two errors only 1 in 2** (`tight` makes him more careful; it read 1.2 with `hb12`) |
+| **... two out** | 1.2 (.2) | **1.8 to 2.4: within two errors only 1 in 3** |
+| B5 to third; B6 | 2.0; 7.1 | 1.7 to 2.2; 7 to 8.2 |
+| first to home on a double, tries | 43 | 44 to 46 |
+| every gate, two errors of room | | 8 in 10 |
+| double plays, force plays, infield hits against `h8` | | as 618b: -1.5, +4.4 of 100; -1.6 of 1,000 |
+| runs less `hb10` | | -.02 to +.05 |
+
+**So all of rule (5): about 1 in 5.** Nothing is sized again after the seasons.
+"Within two errors": the gap over the two errors together, ours (the larger of the seasons' scatter and counting) and MLB's counting.

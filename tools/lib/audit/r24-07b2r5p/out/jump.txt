@@ -1,0 +1,42 @@
+MLB 24-25 [3360] tries 26.8, outs 3.0 (0.6)
+   nothing  sooner +0.000         asks +0.000         | 50.9 points under both | tries 21.3 outs 2.5
+   ask      sooner +0.000         asks -0.163 (0.020) | 12.0 points under both | tries 26.0 outs 5.4
+   start    sooner +0.190 (0.031) asks +0.000         | 1.2 points under both | tries 26.8 outs 2.2
+   both     sooner +0.168 (0.052) asks -0.040 (0.040) | 0.0 points under both | tries 27.4 outs 2.7
+MLB 24-25, game's batter [3360] tries 26.8, outs 3.0 (0.6)
+   nothing  sooner +0.000         asks +0.000         | 68.4 points under both | tries 20.7 outs 2.6
+   ask      sooner +0.000         asks -0.184 (0.020) | 17.4 points under both | tries 26.1 outs 6.2
+   start    sooner +0.239 (0.026) asks +0.000         | 0.6 points under both | tries 27.8 outs 2.1
+   both     sooner +0.189 (0.054) asks -0.041 (0.047) | 0.0 points under both | tries 27.5 outs 2.8
+MLB 2026 [1779] tries 26.3, outs 2.8 (0.8)
+   nothing  sooner +0.000         asks +0.000         | 31.7 points under both | tries 20.5 outs 2.6
+   ask      sooner +0.000         asks -0.163 (0.034) | 9.9 points under both | tries 25.2 outs 5.7
+   start    sooner +0.209 (0.057) asks +0.000         | 0.0 points under both | tries 26.6 outs 2.2
+   both     sooner +0.202 (0.056) asks -0.010 (0.034) | 0.0 points under both | tries 26.7 outs 2.3
+MLB 2026, game's batter [1779] tries 26.3, outs 2.8 (0.8)
+   nothing  sooner +0.000         asks +0.000         | 34.9 points under both | tries 20.5 outs 2.6
+   ask      sooner +0.000         asks -0.163 (0.036) | 11.1 points under both | tries 25.3 outs 5.7
+   start    sooner +0.225 (0.044) asks +0.000         | 0.2 points under both | tries 27.3 outs 2.2
+   both     sooner +0.209 (0.063) asks -0.006 (0.035) | 0.0 points under both | tries 26.9 outs 2.3
+ours, hb10 [5241] tries 22.6, outs 2.0 (0.4)
+   nothing  sooner +0.000         asks +0.000         | 1.6 points under both | tries 22.4 outs 2.3
+   ask      sooner +0.000         asks -0.013 (0.022) | 1.4 points under both | tries 22.7 outs 2.5
+   start    sooner +0.025 (0.026) asks +0.000         | 0.4 points under both | tries 23.1 outs 2.3
+   both     sooner +0.059 (0.056) asks +0.032 (0.053) | 0.0 points under both | tries 23.1 outs 1.9
+MLB 24-25, clearly drops [2914] tries 27.4, outs 3.1 (0.6)
+   nothing  sooner +0.000         asks +0.000         | 31.0 points under both | tries 22.5 outs 2.5
+   ask      sooner +0.000         asks -0.134 (0.020) | 5.6 points under both | tries 26.6 outs 4.9
+   start    sooner +0.163 (0.016) asks +0.000         | 0.9 points under both | tries 27.5 outs 2.2
+   both     sooner +0.131 (0.027) asks -0.040 (0.031) | 0.0 points under both | tries 27.8 outs 2.8
+MLB 2026, clearly drops [1569] tries 27.3, outs 3.0 (0.8)
+   nothing  sooner +0.000         asks +0.000         | 26.1 points under both | tries 21.7 outs 2.6
+   ask      sooner +0.000         asks -0.150 (0.026) | 7.5 points under both | tries 26.4 outs 5.5
+   start    sooner +0.206 (0.040) asks +0.000         | -0.0 points under both | tries 28.2 outs 2.2
+   both     sooner +0.192 (0.061) asks -0.005 (0.036) | 0.0 points under both | tries 28.0 outs 2.3
+ours, hb10, clearly drops [4544] tries 23.5, outs 2.2 (0.4)
+   nothing  sooner +0.000         asks +0.000         | 0.2 points under both | tries 23.8 outs 2.3
+   ask      sooner +0.000         asks +0.009 (0.020) | 0.0 points under both | tries 23.6 outs 2.2
+   start    sooner +0.000 (0.015) asks +0.000         | 0.2 points under both | tries 23.8 outs 2.3
+   both     sooner +0.010 (0.033) asks +0.016 (0.037) | 0.0 points under both | tries 23.7 outs 2.2
+SIZE, start alone, MLB 24-25 less ours: +0.165 (0.040); 2026 less ours: +0.184
+2026 with 24-25's start: 0.5 points under its own best start; tries 26.0 outs 2.3
