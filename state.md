@@ -29163,3 +29163,92 @@ MLB 65.1; `g8` 59.0; every form 58.1 to 58.7. The place along the bat hardly mov
 - **An infielder's catch (the builder's open point): changes nothing.** MLB's runner on third went 24 times in 1,659 such catches in three years (6 thrown out), about 8 a league season; ours never in 6,384, and is never close (.13 s at the nearest). Named for 7b2r6; too small to size.
 - **Not done as asked:** proof 3 with MLB's catches at the glove beside as read (the 4 ft is the same in both arms, so the habit's difference doesn't turn on it). Left to 7b2r6's resizing.
 - **Next for the runner session:** part B's scratch try as 609a rules it (report 611), on `h8`'s base.
+
+## 612. Step 7b2h6c: what does Savant's time in the air end at? (paper). **The ground, on a catch as on a hit. 🚩 So our flies hang about .1 s too long as well as carrying too far: 515's time gate, passed with catches read 5 ft up, fails in 7 of 9 cells, in every year from 25 degrees up. Drag alone can't mend it; the seconds hang on the lift.** Nothing refitted, no candidate (Dec 28, 2026; a cloud session on `claude/r24-07b2h3`; paper, nothing changed in `js/`; told first in `r24-07b2h6/plan-c.md`)
+
+**Verdict**
+1. **Savant's clock runs from the pitcher's release to where the ball would land, caught or not.** Three things agree: MLB's own articles call it the projected landing (*2017; read through a search summary, not whole*), our test on 83,721 chances, and all three years alone.
+2. 🚩 **515's time gate fails on it.** At like distance our balls stay up .06 to .12 s too long from launch 25 to 60 (gate .05). Read 5 ft up it gives 515's pass back.
+3. 🚩 **7b2h7 can't be a matter of drag alone.** Taking 3.5 ft off by drag takes .03 s off. The missing .1 s sits in how hard the ball is held up (`BALL.lift`, `bend.W`, `bend.sat`).
+4. 🚩 **606's third leg shrinks.** I said flies caught at 28 to 50 would read +2.1 over MLB with the carry right. That left out the seconds. **With both right, about +1.6 (gate 1.5): on the edge,** and 14 to 28 about .4 under.
+
+**1. The test** (`range606.py`, `clock612.py`). Savant's list of outfielders' chances, 2024 to 2026: 107,637, of which 94,729 were joined to their ball and 83,721 read (walls, Denver, and under 10 or over 60 degrees out). **A:** a catch's time less a drop's, with exit speed, launch, distance, direction, climb and park held.
+
+| A, seconds, catches less drops | Launch 10 to 16 | 17 to 21 | 22 to 27 | 28 to 35 | 36 to 45 | 46 to 60 | All |
+|---|---|---|---|---|---|---|---|
+| Made world, read at the ground | +.014 | +.027 | +.041 | +.024 | +.005 | +.003 | +.026 |
+| ... at 2.5 ft | -.068 | -.043 | -.022 | -.033 | -.047 | -.043 | -.039 |
+| ... at 5 ft | -.141 | -.105 | -.075 | -.081 | -.090 | -.079 | -.096 |
+| **MLB** (error .002 to .009) | **+.013** | **+.032** | **+.066** | **+.066** | **+.031** | **+.042** | **+.042** |
+| Height read, ft: 2024; 2025; 2026 | -.2 .1 .2 | 0 -.2 -.4 | -1.2 -1.2 -1.1 | -2.3 -2.5 -1.2 | -1.5 -1.8 -.6 | -2.0 -1.9 -3.0 | **-.7 -.7 -.6** |
+
+- **The control holds:** the 2.5 ft world reads 2.6 to 2.8, and a cut of .10 s put on the ground world's catches reads .099. Made worlds that keep drops only when they were catchable, as Savant's list does, read the same within .01.
+- **The small plus in a made world** is choosing: a ball that hangs longer is caught more.
+- 🚩 **MLB sits a little past the ground** (.02 to .04 s from 22 degrees up), as its distance did (606). *Not explained. A guess: like balls in MLB differ in hang more than ours, so catches are chosen harder.* It points away from the glove either way.
+- **Test B is void on MLB.** It was to tell catches by where the outfielder stood, but the list gives one usual spot a man and season, not the play's. Its error is .12 s and up. *A stands alone, with the article.*
+
+**2. 515's gate, replayed** (`gate612.py`; seconds, ours less MLB's at like distance; today's flight, launch 15 to 60 in fives; gate .05)
+
+| | 15 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 55 | Out |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Catches 5 ft up, as passed (515 printed -.03 to +.05) | -.016 | +.014 | +.019 | +.011 | +.021 | +.033 | +.044 | +.037 | +.042 | 0 |
+| **At the ground, three years** | -.014 | +.021 | **+.064** | **+.089** | **+.103** | **+.112** | **+.121** | **+.112** | **+.114** | **7** |
+| ... 2024 | -.002 | +.028 | +.061 | +.079 | +.091 | +.103 | +.111 | +.101 | +.096 | 7 |
+| ... 2025 | -.028 | +.004 | +.048 | +.094 | +.112 | +.122 | +.133 | +.130 | +.131 | 6 |
+| ... 2026 | -.009 | +.033 | +.082 | +.094 | +.105 | +.113 | +.119 | +.104 | +.115 | 7 |
+
+- g4's ball is the same within .01.
+- **Under 25 degrees the gate hides a fault:** as the balls really fall, ours stay up .10 s long there too. "At like distance" pays it back, because they also fly 5 ft far.
+- **By sides, launch 20 to 40, other line to pull line:** +.21 +.12 +.02 +.01 +.07 s (5 ft up: +.15 +.06 -.03 -.03 +.02). *515 named "other-field flies hang .18 s too long" as open; it stands, and the opposite gap joins it.*
+
+**3. Other gates and numbers that used the time**
+
+| | What it read | Changes sides? |
+|---|---|---|
+| 515's clock start, at the pitch's release | fitted with outs 5 ft up, so it leans on it | the article says release too: **stands** |
+| 515's `lift`, `W`, `sat`, power .125 | fitted on this time | 🚩 **they carry the .1 s** |
+| 512b and 514, "our flies hang too long" (what 515 was to mend) | both readings | 🚩 **more than half of it is still there** at 40 to 60 (.16 to .20 then, .11 to .12 now) |
+| 537's and 545's refits ("today's time in the air held") | held our own time | no gate; they held the fault |
+| Outfielders' legs (`BALL.legs`, 515); seconds to spare and `BALL.miss` (521's `spare.py`) | Savant's time as it stands, and our balls' time to the ground | **no** |
+| The game's own catch | seconds to spare are counted at the best point down to the ground | agrees with the legs |
+
+**4. What each number moves** (`sens612.py`; MLB's balls at 85 mph up, launch 15 20 25 30 35 40 45 50 to 60)
+
+| | Seconds | Feet |
+|---|---|---|
+| Drag +1 % | -.005 -.010 -.012 -.015 -.015 -.015 -.014 -.013 | -1.2 -1.6 -1.8 -1.8 -1.7 -1.5 -1.3 -1.0 |
+| **Lift -5 %** | **-.036 -.058 -.070 -.072 -.067 -.058 -.049 -.036** | -2.4 -2.9 -2.5 -1.4 -.3 +.7 +1.5 +2.4 |
+| `sat` +10 % | -.004 -.009 -.016 -.024 -.030 -.034 -.034 -.030 | -.2 -.4 -.5 -.4 0 +.5 +1.1 +2.1 |
+| `W` +10 % | -.044 -.066 -.072 -.062 -.047 -.031 -.020 -.008 | -1.7 -1.6 -.3 +1.2 +2.3 +2.7 +2.7 +2.5 |
+
+- **The two faults ask for two numbers:** less lift takes the seconds off and most of the feet under 30 degrees; a little drag takes the rest of the feet above it. *Sizes only; no fit was run.*
+
+**5. What the seconds are worth in catches** (`hang612.py`; MLB's own chance for the feet and seconds; inferred, not played). At like distance our extra time gives about .5 of 100 at 28 to 50 and .4 at 14 to 28; 606's extra feet take .9 off and add .2. So the flight's two faults nearly pay for each other in the outfield, and of 560's +1.2, about +1.6 is the hands'.
+
+**Told and got**
+
+| Told | Got |
+|---|---|
+| The ground, 9 in 10; within 1.5 ft | The ground. -.7 ft over all launches; **-1.1 to -2.3 from 22 degrees up, past what I told** |
+| Made ground world +.01 to +.05 in A; 5 ft .08 to .14 lower | 0 to +.04; .08 to .155 lower |
+| B would count | **Wrong:** void |
+| 515's gate: 15 to 25 moves under .03 | Right (.002, .007) |
+| From 30 up +.06 to +.09, out from 35 up | +.07 to +.08, but **out from 25 up:** 5 ft up it was near the edge already |
+| 521's seconds to spare unchanged; the clock's start stands | Right |
+
+**Decisions** (all Claude's default)
+- 🚩 **I fetched Savant's list again** (992 public pages): the files 515 used were in a container that is gone.
+- **"At like distance" uses 515's own seconds a foot,** so the replay is its gate and not a new one.
+- **B is reported and not used.**
+- **606's verdict 4 is corrected here,** not rewritten there.
+
+**Not sure**
+- **Why MLB sits past the ground** in feet and in seconds alike.
+- **Under 14 degrees** the list holds few drops (10 of 100), so the first column leans on those.
+- **The catches' sizes** come from balls on the list, away from the wall.
+
+**Checks:** `node tools/test.js` and `node tools/gametest.js 1000 7`: all tests passed (403); all checks passed, checksum `7aa3cff8`. The boot check wasn't run: this step changes nothing in `js/`.
+
+**How to read it again** (`tools/lib/audit/r24-07b2h6/`): `range606.py ids`, fetch each `YEAR-ID` from Savant's `player-services/range` into `/root/w/range`, `range606.py join`; then `clock612.py`, `gate612.py`, `hang612.py`, `sens612.py`. Outputs in `out/`.
+
+**Branch:** `claude/r24-07b2h3`. **Next session's prompt:** *Read `state.md` 602, 606 and 612 and write 7b2h7's brief: the flight's lift and drag, the fences and the outfielders' hands, fitted once, on landing distance and time to the ground, judged by single year and over all three.*
