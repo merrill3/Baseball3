@@ -1,0 +1,20 @@
+## m5 (2026,), 3 draws: fails 13 of 63, 8 of them past luck
+   RvR four-seam middle -1.67 (error 0.33, size 1.00)
+   LvR sinker 10th -2.63 (error 0.21, size 2.00)
+   LvR sinker middle -1.56 (error 0.26, size 1.00)
+   RvR cutter middle -1.64 (error 0.20, size 1.00)
+   RvL cutter middle -2.59 (error 0.05, size 2.08)
+   RvL cutter 90th -3.07 (error 0.53, size 2.35) inside luck
+   RvR slider middle -1.48 (error 0.18, size 1.00)
+   RvL slider middle -2.27 (error 0.03, size 1.00)
+   RvR curve middle -1.61 (error 0.34, size 1.00) inside luck
+   RvL curve middle -1.76 (error 0.71, size 1.00) inside luck
+   RvR change middle -2.22 (error 0.57, size 1.00)
+   RvR change 90th -2.11 (error 0.59, size 2.00) inside luck
+   RvL change middle -1.12 (error 0.11, size 1.00) inside luck
+   four-seam  RvR  -1.7  -1.7  -1.5 | RvL  +0.6  -0.2  -0.8 | LvL  -1.0  -0.5  -0.8 | LvR  -0.4  -0.4  -0.1
+   sinker     RvR  -0.4  -1.0  -1.7 | RvL  -0.3  -0.7  -0.9 | LvL  +1.4  +0.9  -0.0 | LvR  -2.6  -1.6  -0.1
+   cutter     RvR  -1.4  -1.6  -1.1 | RvL  +1.2  -2.6  -3.1 | LvL  -0.2  -1.4  -2.3 | LvR  +0.7  -0.9  -1.6
+   slider     RvR  -0.7  -1.5  -0.5 | RvL  +0.6  -2.3  -1.7 | LvL  -0.2  +0.2  +1.2 | LvR  +0.8  -0.4  -0.6
+   curve      RvR  -0.6  -1.6  -1.0 | RvL  +2.0  -1.8  -1.7 | LvL  +1.9  +0.4  +0.8 | LvR  +1.7  -0.2  +0.2
+   change     RvR  -0.6  -2.2  -2.1 | RvL  -0.2  -1.1  -0.4 | LvL  +2.5  +0.9  +1.4 | LvR  -0.7  -0.1  +1.0

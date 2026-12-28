@@ -23887,3 +23887,158 @@ Published runs: [MLB.com's Statcast records](https://www.mlb.com/news/speediest-
 - **Checks after the merge:** paper only; `gametest.js 1000 7` all checks passed, checksum `7aa3cff8`.
 - **Decisions (each Claude's default):** (1) accepted as measured; the build waits for the three above. (2) The .42 goes outside, after my own test of it. (3) 7b2g1f, the sinker, takes the free measuring seat now. (4) The re-read of the pick-up and the start's size go back to the 7b2r4 session after 7b2h3 reports.
 - **Order now:** 7b2h3 (the first hop) and 7b2g1f (the sinker) on paper · outside question 8 with the owner · when 7b2h3 reports: its ruling, the hop's build if it names one, and 7b2r4b (the pick-up re-read on it; the start) · **7b2r5, the runner's clock, built** (step 1 flies, step 2 hits; never one side alone) · 7b2f5, balls over an outfielder's head, the wall, the carom and the doubles we cut off · 7b2o · the infield's second pass (with the lead runner) · the bat's last try · the rest of the map.
+
+## 562. Step 7b2g1f: the sinker, left on left. The door stays shut on the same cell. The sinker itself isn't special: left-handed pitchers who throw both fastballs are met deeper on both. Pitchers each have a place of their own, a real spread the game doesn't have (Dec 28, 2026; `claude/r24-07b2g1b`; paper only, nothing in `js/`)
+
+**Verdict**
+1. **Shut.** The one point, m5, fails 6 of 63, **2 past luck: the left v left sinker again** (10th +3.8 against 2.0, middle +1.9 against 1.0). The old 72: 2, both inside luck. 🚩 On 2026 it does worse than m4: 13 of 63 (8 past luck) and 11 of 72 (5 past), though that cell passes there.
+2. **What made 558's gap in every kind was speed as thrown.** Not break or release point, as 558b says; not what I expected either (I said release side).
+3. **The share of a hand seen goes out.** With speed read right it makes a gap where there is none. m5 does without it and reaches the same count.
+4. **No cause for the sinker's gap, and it is less sure than it looked.** With the hitter held it is only "left-handers' sinkers are met .62 in deeper, by both sides of hitter". By pitchers the error is **.23**, not the .09 the hitters give.
+5. **The sinker isn't special.** Among pitchers who throw 40 of each, weighed alike, left-handers are met deeper on sinkers (-.63) *and* four-seamers (-.43). With the pitcher held, the sinker's own part is -.10 (.19).
+6. **New and solid: each pitcher has a place of their own.** At the same speed, movement and spot, one pitcher's balls are met 1.0 to 1.3 in (one SD) farther out or deeper than another's. It carries to 2026 almost whole.
+7. **For the owner's choice:** building with this cell wrong touches 1.9 of 100 swings (2.7 in 2026). Part 5 has the cost. It is small.
+
+**Your three cuts, made again:** all come back to .01 to .03 (my copy has 140 fewer touched swings). **Where they are wrong, or say more than they can:**
+- *`lvl562c.py`, speed against the pitcher's own fastball: right.* Its reading, "a hitter times the pitcher, not the speed", is half right (part 1).
+- *558b's "because it held break and release point": wrong.* Neither moves the gap by more than .1; speed as thrown moves it 1.0 to 1.7 in on every kind but the sinker (.4).
+- *"The contrast is the left-handed hitter's, not one cell's" can't be told.* Once a hitter is held, right-handed hitters' own-less-other minus left-handed hitters' **is** left-handed pitchers less right-handed ones, twice over. Which side of hitter it sits in is only a level.
+- *Your errors redraw hitters.* This is a contrast of 170 left-handed pitchers with 460 right-handed ones.
+
+**1. Which hold makes the gap** (touched, 60 mph up, hitter held, each kind its own fit; right-handed hitters' own less other minus left-handed hitters', inches; error .14 to .30)
+| Held | Four-seam | Sinker | Cutter | Slider | Curve | Change |
+|---|---|---|---|---|---|---|
+| Nothing | -.50 | +1.27 | -2.50 | -.28 | -.11 | -1.45 |
+| Place | +.08 | +1.22 | -1.14 | +.02 | +.20 | -1.82 |
+| **Place, mph under that pitcher's fastball** | +.13 | **+1.19** | -.03 | +.44 | +.29 | -.34 |
+| and break | +.13 | +1.17 | -.06 | +.41 | +.40 | -.39 |
+| and release side | +.13 | +1.19 | -.03 | +.44 | +.34 | -.37 |
+| and rise | +.17 | +1.34 | -.23 | +.48 | +.86 | +.42 |
+| **and speed as thrown** | **+1.42** | +1.56 | +.97 | +1.83 | +1.98 | +.99 |
+| All of them (558's table A) | +1.52 | +1.93 | +.60 | +1.57 | +2.75 | +1.59 |
+| *2026, the third row* | -.07 | +1.25 | -.65 | -.36 | +1.09 | -.64 |
+
+- **Why** *(measured)*: inside every hand pair, a pitcher with a fastball 1 mph faster is met deeper, by .32 to .45 in on four-seamers and .34 to .49 on sliders. Left-handers throw 1.6 mph slower, so they "should" be met farther out. **They aren't.** Holding speed takes off something that never happened.
+- **So a hitter is set for that hand's usual fastball** *(a guess at why; the pattern is measured)*.
+- **Which table is right for the engine: the third row.** But our engine reads the pitcher's fastball in plain mph (`late`), so it does what 558's table did. The mend is one number: read it against that hand's usual (left-handers 93.1, right-handers 94.5).
+- **The share of a hand seen:** with the third row held, a whole share still reads +1.06 near the fastball, but it turns four-seamers' gap from +.17 to -.77 and changeups' from -.42 to -.84 (2026: -.06 to -1.44 and -1.21 to -2.15). *It was standing in for speed. Out.*
+
+**2. The sinkers' four cells, MLB beside m4** (ours less MLB, 10 50 90: place in inches; direction in degrees)
+| | Right v right | Right v left | Left v left | Left v right |
+|---|---|---|---|---|
+| All | -.7 -.2 +.8; +.5 +.1 -.5 | +.7 -.1 .0; -.1 -.1 +.2 | +.5 +.4 +.7; **+3.9 +2.0 +.8** | +.5 -.2 -.1; -1.2 -.8 +.4 |
+| 0 strikes | +.4 +.5 +1.3; +2.3 +1.3 +.4 | +.6 +.1 +.1; -.3 +.3 .0 | +1.5 +.9 +1.1; +4.5 +2.5 +1.0 | +1.3 +.4 +.4; -.8 +.2 +1.2 |
+| 1 | -.6 -.2 +.8; +1.0 +.2 -.3 | +.8 .0 +.1; +.1 +.1 +1.1 | +.8 +.7 +.9; +4.6 +2.6 +1.2 | +.7 -.2 -.2; -1.2 -.7 +1.0 |
+| 2 | -2.1 -1.4 -.5; -1.9 -1.9 -2.4 | +.3 -.4 -.3; -.1 -.6 -1.1 | -.4 -.6 -.2; +2.4 +.4 .0 | -.2 -.8 -.8; -1.5 -2.2 -1.8 |
+| Side, ft in: -3 to -.6 | -2.3 -1.9 -1.5; -7.5 -5.4 -4.6 | +1.3 .0 +.3; -2.3 -1.8 .0 | -2.3 -1.1 -1.3; -7.6 -4.1 -3.0 | +1.5 +.6 +.6; -3.2 -1.6 +1.1 |
+| -.6 to -.2 | -1.5 -1.5 -1.2; -3.4 -2.6 -1.9 | +.7 -.2 +.2; .0 -.1 +1.2 | -.4 -1.5 -2.4; -1.3 -2.0 -2.1 | +.3 -.5 -.4; -1.6 -.9 +.5 |
+| -.2 to .2 | -1.0 -1.0 -.5; +.3 -.5 -.5 | +.1 -.5 -.4; +1.1 -.2 -.5 | +.3 -.5 -.9; +3.3 +.6 -.4 | -.1 -.8 -.2; -.7 -1.1 +.4 |
+| .2 to .6 | -.3 -.3 +.3; +2.3 +.2 -.3 | +1.2 +.4 +.7; +3.8 +.1 +.3 | +.9 +.2 -.1; +6.1 +2.5 +.2 | +1.0 .0 -.3; +1.2 -.9 +.1 |
+| .6 to 3 | +.8 +1.4 +2.2; +4.4 +1.1 -.5 | +1.6 +1.6 +2.0; +5.5 +1.2 +1.4 | +2.2 +2.2 +2.5; **+9.5 +4.4 +1.1** | +1.5 +1.5 +2.3; +3.7 +1.5 +.5 |
+| Sliders to that side under 15 % | -.7 +.1 +.9; +1.3 +.8 -.1 | +.4 -.2 .0; -.1 -.1 +.2 | +.6 +.1 -.1; +3.4 +.8 -.4 | +.7 -.1 -.1; -1.3 -.6 +.5 |
+| 15 to 25 % | -.5 +.1 +.9; +1.1 +.8 +.1 | +1.9 +.4 +.7; +.9 +.8 +1.1 | -.1 +.6 +1.9; +3.3 +1.9 +2.4 | +.3 -.3 +.1; -.9 -.6 +.6 |
+| 25 % up | -.8 -.4 +.7; +.1 -.2 -.7 | +.2 -.5 -.5; -.9 -.7 -.3 | +.6 +.5 +.9; +4.1 +2.5 +1.0 | +.5 -.4 -.5; -1.6 -1.3 -.2 |
+| Bat 3 mph under the hitter's usual | +4.2 +5.4 +7.4; +10.1 +11.0 +10.0 | +5.0 +5.2 +5.4; +7.7 +8.3 +7.4 | +5.7 +6.9 +8.3; +14.5 +15.4 +14.6 | +5.6 +5.5 +6.3; +6.8 +8.0 +8.5 |
+| Within 3 | -1.7 +.1 +2.0; -1.7 +.7 +1.5 | -.4 +.2 +1.4; -2.0 +.6 +1.7 | -.7 +1.1 +2.7; +.9 +3.4 +3.9 | +.6 +.9 +1.5; -1.8 +.8 +2.3 |
+| 3 over | -5.4 -3.7 -1.8; -8.0 -6.0 -4.6 | -4.0 -3.2 -1.7; -7.2 -4.5 -2.4 | -5.0 -3.5 -1.7; -8.0 -5.0 -2.9 | -3.7 -2.6 -1.2; -7.6 -4.0 -1.2 |
+
+- **The miss is left v left's:** +2.0 at the middle there, -.8 left v right.
+- 🚩 **Two faults cancel inside the gates, in every pair.** *By side:* against their own hand's sinkers, ours turn too far to pull inside and too far the other way outside. Right-handed hitters do it too (-7.5 to +4.4 at the 10th), and it averages out for them. **The left v left 10th comes mostly from inside sinkers** (+9.5). *By bat speed:* MLB's slow swings are the deep ones, and ours aren't tied that way. *Neither is one cell's; I tried no mend (one point only).*
+
+**3. The candidates, each alone, one worth for all four pairs** (left-handers' sinkers less right-handers', inches; the gap is twice this; errors by pitchers)
+| Held | 24-25 | 2026 | Its own worth | Verdict |
+|---|---|---|---|---|
+| Nothing more | **-.62 (.23)** | -.62 (.22) | | |
+| (a) Slider share to that side | -.63 | -.62 | -.55 in a whole share (.56) | **No** |
+| ... sinker share | -.45 | -.53 | -2.1 (.6); 2026 -1.9 (.7) | A lead: a quarter of it, but nothing inside left v left on 2026 |
+| (b) The count | -.60 | -.63 | | **No** as a cause; the gap grows with strikes (-.37 -.72 -.90) |
+| (c) Bat speed | -.25 | -.33 | .9 in a mph | Its own result, not a cause: a deeper meeting is a slower bat |
+| (e) Late movement, degrees past the spin | -.66 | -.65 | -.13 in 10 degrees | **No** |
+| (f) Side in steps, by hand; sideways past the fastball | -.61; -.59 | -.62; -.62 | | **No** |
+| The fastball against that hand's usual | -.51 | -.54 | -.19 in a mph (.08) | A small part |
+| Rise; drop; release height and extension | -.70; -.68; -.69 | -.64; -.75; -.70 | | **No** |
+| All but bat speed | -.61 (.17) | -.62 (.17) | | |
+
+**(d) The same pitcher**
+| Left- less right-handers, inches | 24-25 | 2026 |
+|---|---|---|
+| Sinkers, pitchers with 40 touched to each side | -.74 (.29) | -.65 (.30) |
+| ... each pitcher and side alike | -.70 (.27) | -.63 (.27) |
+| Sinkers, pitchers with 40 of both fastballs, weighed alike | -.63 (.21) | -.53 (.20) |
+| **Four-seamers, the same pitchers and weights** | **-.43 (.22)** | **-.38 (.21)** |
+| **Sinker less four-seamer, hitter and pitcher held** | **-.10 (.19)** | **-.23 (.18)** |
+| Sinkers without the 15 left-handers who throw most | -.31 (.23) | -.53 (.21) |
+
+- **Not specialists:** it is no bigger among pitchers who face mostly one side (-.30), nor from low arm slots (-.69 low, -.95 middle, -.37 high; 2026 all about -.6).
+- *A slip of mine, caught:* I first read "-.70 to -.09 with the pitcher held" as the whole gap gone. Half of that was only which pitchers got weight. The table is after that check.
+- *What is left:* a left-handers' level of about half an inch in those who throw sinkers, two to three errors from nothing, picked as the worst of six kinds. **It may be luck of who pitches left-handed. I can't tell.**
+
+**A pitcher's own place** (one SD, inches, from halves of games; speed, rise, break, side, height and hitter held)
+| | Four-seam | Sinker | Cutter | Slider | Curve | Change |
+|---|---|---|---|---|---|---|
+| 24-25 | 1.15 | 1.27 | 1.14 | 1.25 | 1.03 | 1.15 |
+| 2026 | 1.12 | 1.31 | 1.24 | 1.05 | .97 | 1.30 |
+| Carried from one to the other | 1.08 | 1.22 | 1.17 | 1.12 | 1.04 | 1.12 |
+
+- **It is the pitcher's, not only the pitch's:** four-seamer with sinker .71 alike, with slider .46, with changeup .37.
+- Told for a kind from the pitcher's *other* kinds, it is right on 2026 by .8 to 1.2 of its size (curves .2).
+- **It doesn't mend the cell:** it asks only -.10 in for left v left sinkers, +.05 right v right. *It is worth having for its own sake:* pitchers who are hard to time at the same speed. *Why (a hidden ball, arm action) is a guess.*
+
+**4. The door** (m5: form A, sideways past the fastball, the fastball against that hand's usual, each pitcher's own place; written down and pushed before scoring; one try)
+| Point | 63 pair gates: fail (past luck) | 2026 | Old 72 | 2026 |
+|---|---|---|---|---|
+| m4 | 7 (2) | 9 (4) | 2 (0) | 10 (2) |
+| **m5** | **6 (2)** | **13 (8)** | **2 (0)** | **11 (5)** |
+
+| m5 less MLB, 10 50 90 | Right v right | Right v left | Left v left | Left v right |
+|---|---|---|---|---|
+| Four-seam | -1.6 -1.0 -.4 | +1.4 +.8 +.3 | +.9 +.6 +.3 | -.1 +.1 +.5 |
+| Sinker | .0 -.1 -.6 | .0 -.1 +.4 | **+3.8 +1.9 +.8** | -1.4 -1.1 +.3 |
+| Cutter | +.1 -.6 -.8 | +2.5 -.3 -1.7 | +.2 -1.3 -.4 (told) | +.7 -.4 -1.1 |
+| Slider | +.1 -.7 .0 | +2.1 -1.4 -1.8 | +1.6 +1.0 +1.6 | +.9 -.7 -.7 |
+| Curve | +.2 -.7 -.5 | +1.4 -.9 -.6 | +2.1 +.9 +2.8 (told) | +1.8 -.2 .0 |
+| Change | +.6 -1.3 -1.0 | +.6 -.1 +1.0 | +3.0 +2.7 +2.2 (told) | -.2 +.4 +1.2 |
+
+- **m5 isn't better than m4.** It swaps the weak share for two measured terms at the same count, and loses four gates on 2026. *All eight of its past-luck misses there read too little to pull: the year's shift, as in 558.*
+- **The gate's luck counts swings, not people.** With pitchers redrawn the left v left sinker moves .43 at the middle and .58 at the 10th; with hitters redrawn .50 and .63. Counted so, the middle is 1.6 errors over its gate and the 10th 2.2. *I changed no gate. It says how sure the miss is, not that it passes.*
+
+**5. Shut on the same cell with no cause: what building m4 would cost**
+- **How often:** left v left sinkers are 1.9 of 100 swings (2.7 in 2026), and 25 of 100 swings left-handed hitters take against left-handers.
+| Left v left, m4 less MLB (MLB in brackets) | Sinkers | All other kinds | **The whole line** |
+|---|---|---|---|
+| Misses of 100 swings | -.1 (14.9) | -1.4 (30.4) | **-1.0** (26.5) |
+| Fouls of 100 touched | -1.9 (47.3) | -.6 (51.5) | **-1.0** (50.3) |
+| Direction, middle | +2.1 (-7.7) | +.6 (.5) | **+1.0** (-1.8) |
+| Exit speed, 10 50 90 | +3.3 +1.6 -.1 (62.9 89.3 104.5) | +1.1 +1.5 +.6 | **+1.8 +1.5 +.3** |
+| Hit 95 up, of 100 fair | +2.5 (35.6) | +4.0 (35.0) | **+3.6** (35.2) |
+| Fair balls to pull, middle, other way | -1.6 +4.2 -2.6 (41.5 33.4 25.2) | +1.3 +1.6 -2.9 | **+.4 +2.4 -2.8** |
+
+- **The sinker's own cost is 2 degrees of direction and about 3 balls of 100 moved from the other field to the middle.** Misses are right.
+- 🚩 **The larger fault left v left isn't the sinker's:** exit speed runs 1.5 mph high and hard balls 4 of 100 too many on *every* kind. *Left-handed hitters swing slower against left-handers (558), and I guess that is what's missing.* No gate reads it.
+- *No season was run, so I don't give runs.*
+
+**6. What I told, and what came**
+| Told | Came |
+|---|---|
+| Release side makes the gap in every kind | **Wrong:** speed as thrown |
+| The share of a hand falls under a third and goes | Its worth fell only to 1.06, but it goes: it makes gaps |
+| The miss is left v left's, grows with strikes and inside | Left v left and inside: yes. Strikes: **no**, it is smallest with two |
+| Sliders under a quarter; count under 15 %; late movement under 10 % | Right: about nothing each |
+| The same pitcher's sinker to each side keeps the gap | Right (-.74); what I hadn't told is the four-seamers |
+| Shut on the 10th, the middle might come in | Shut on both |
+| 1.1 of 100 swings | **Low:** 1.9 |
+
+**7. What I decided** (each Claude's default)
+- *m5's make-up, before scoring:* measured terms only, and the share out, because part 1 says so.
+- *No second point after it,* by your brief. The side and bat-speed faults of part 2 are leads, not tries.
+- *Errors by pitchers wherever pitchers' hands are compared.*
+- **My pick:** if the owner would build, build **m4's or m5's form without the share, with this cell named.** Take the "hand's usual" mend either way: it is an engine fault with a measured size. *Letting the gate through is the owner's to allow.*
+
+**8. What I'm not sure of**
+- *Whether the sinker's gap is real or luck of who pitches.* 2026 has mostly the same pitchers, so it isn't a fresh check.
+- *Why m5 loses on 2026.* The year's shift is my guess; the place told from 24-25 may add to it.
+- *A pitcher's own place* could hold a park or a camera in part. I didn't take parks out.
+- *Late movement:* I read it as the angle between spin and movement; a finer reading might say more.
+
+**Checks.** Nothing in `js/` changed; `gametest.js 1000 7` all checks passed, **checksum `7aa3cff8`** (with 558b and all since merged in). `test.js`: all tests passed (384). The browser check wasn't run (no game file changed). MLB's files stay outside the repository; no season run.
+**How to read it again** (`r24-07b2g1f/`; `. ../r24-07b2g1d/env.sh` first): `holds.py`, `sinker0.py`, `cand.py`, `same.py`, `samechk.py` (each takes `2026`), `own.py`, `trait.py`; `cell.py m4` with `SWEEP=1 MEAS=` 558's `meas-sweep.json`; for m5 `SWEEP=1 OWNP=1 MEAS=out/meas-m5.json`, then `cell.py m5`, and 558's `pairgates.py`, `placepair.py` and `gates.py`. What I expected: `out/expected.txt`.
