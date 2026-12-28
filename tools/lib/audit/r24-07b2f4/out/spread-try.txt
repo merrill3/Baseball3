@@ -1,0 +1,12 @@
+MLB                    left   deep  7.2 across 10.4 | 10 25 50 75 90 deep  -10.1   -5.2   -0.0    5.4   10.3 | across  -14.0   -7.4   -0.1    6.9   14.5 | 16676
+MLB                    center deep  6.6 across 14.6 | 10 25 50 75 90 deep   -9.4   -6.0   -0.1    6.1    9.2 | across  -20.1  -11.1    0.3    9.9   20.4 | 21343
+MLB                    right  deep  6.8 across 10.1 | 10 25 50 75 90 deep  -10.2   -5.0    0.3    5.3    9.5 | across  -14.1   -6.5   -0.3    6.8   13.9 | 17438
+MLB                    all    deep  6.9 across 12.1 | 10 25 50 75 90 deep   -9.7   -5.5    0.1    5.8    9.6 | across  -16.2   -7.9    0.0    8.1   16.2 | 55457
+g3, as MLB is read     left   deep  7.2 across 10.4 | 10 25 50 75 90 deep  -10.7   -6.0   -0.0    5.8   10.8 | across  -14.3   -8.0    0.1    7.8   14.5 | 73171
+g3, as MLB is read     center deep  6.5 across 14.6 | 10 25 50 75 90 deep  -10.9   -4.0   -0.2    4.5   11.4 | across  -20.4  -10.6    0.4    9.8   19.5 | 69320
+g3, as MLB is read     right  deep  6.8 across 10.1 | 10 25 50 75 90 deep  -10.5   -5.7    0.1    5.6   10.3 | across  -14.4   -7.5   -0.1    7.7   14.5 | 70548
+g3, as MLB is read     all    deep  6.9 across 11.8 | 10 25 50 75 90 deep  -10.6   -5.4   -0.1    5.5   10.8 | across  -15.9   -8.3    0.3    8.5   15.9 | 213039
+g3, cells, our own spot left   deep  7.2 across 10.4 | 10 25 50 75 90 deep  -10.4   -5.2    0.4    4.7   10.7 | across  -14.6   -7.8   -0.9    7.0   13.4 | 73171
+g3, cells, our own spot center deep  6.9 across 14.5 | 10 25 50 75 90 deep   -7.8   -6.9   -4.6    7.9    8.8 | across  -16.1  -13.4    0.0   13.9   16.9 | 69320
+g3, cells, our own spot right  deep  6.7 across 10.1 | 10 25 50 75 90 deep  -10.6   -5.2   -0.1    5.2   10.2 | across  -13.6   -6.6    0.0    7.4   14.0 | 70548
+g3, cells, our own spot all    deep  6.9 across 11.8 | 10 25 50 75 90 deep   -9.3   -6.4    0.1    7.1    9.6 | across  -15.3   -7.7   -0.1    7.9   15.5 | 213039

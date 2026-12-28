@@ -1,0 +1,4 @@
+#!/bin/sh
+# 7b2f4 (560): seasons with spot60.js, four at once, in /root/w/r8 and the copy /root/w/copy60 (../r24-07b2r2/copy50.sh, then spot60.js).   sh play60.sh "SEEDS" ARM ..
+H=$(cd "$(dirname "$0")" && pwd); C=/root/w/copy60; D=/root/w/r8; [ -d $C ] || { mkdir $C; sh $H/../r24-07b2r2/copy50.sh $C; }; mkdir -p $C/tools/lib/audit/r24-07b2f4; cp $H/spot60.js $C/tools/lib/audit/r24-07b2f4/; S=$1; shift; cd $C
+for a in "$@"; do for s in $S; do echo $a $s; done; done | H=$H D=$D C=$C xargs -P 4 -L1 sh -c 'd=$D/$0-$1; [ -e $d/ok ] && exit 0; mkdir -p $d; OUT=$d.f32 LEVERS="$(cat $H/arms/$0.json)" B3_TWEAK=$C/tools/lib/audit/r24-07b2f4/spot60.js node tools/audit.js engine-cache --seasons=1 --seed=$1 --out=$d > $d.log 2>&1 && touch $d/ok && echo "$0 $1 done" || { echo "FAILED $0 $1"; tail -3 $d.log; }'

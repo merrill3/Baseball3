@@ -1,0 +1,21 @@
+What a pitcher throws to his own hand, of 100 pitches (FF SI FC SL CU CH):
+  RHP to RHH: FF 28.3 SI 20.7 FC 7.7 SL 30.0 CU 5.9 CH 7.4 | fastball mph 94.7 | n 744744
+  RHP to LHH: FF 34.9 SI 10.5 FC 9.0 SL 16.1 CU 10.2 CH 19.3 | fastball mph 94.7 | n 782902
+  LHP to RHH: FF 33.4 SI 13.6 FC 7.3 SL 16.6 CU 9.4 CH 19.7 | fastball mph 93.3 | n 412565
+  LHP to LHH: FF 26.9 SI 26.0 FC 5.8 SL 32.2 CU 5.7 CH 3.5 | fastball mph 93.1 | n 184244
+
+Switch hitters (42 with 150 touched swings each side): the same body in the two other-hand cells. y with the place held (side toward him, height, speed; fitted on all hitters inside each kind)
+  FF  batting right v LHP less batting left v RHP: place held -0.79 (0.37) | raw +0.17 (0.36) | bat speed +0.72 (0.26) | 42 hitters, 6913 and 17307 swings
+  SI  batting right v LHP less batting left v RHP: place held -0.49 (0.38) | raw -0.25 (0.36) | bat speed +0.69 (0.26) | 42 hitters, 2974 and 5336 swings
+  FC  batting right v LHP less batting left v RHP: place held -0.30 (0.50) | raw +1.31 (0.49) | bat speed +1.10 (0.30) | 41 hitters, 1604 and 4452 swings
+  SL  batting right v LHP less batting left v RHP: place held -0.45 (0.39) | raw +0.73 (0.39) | bat speed +0.94 (0.30) | 42 hitters, 3149 and 7454 swings
+  CU  batting right v LHP less batting left v RHP: place held -0.31 (0.42) | raw +0.57 (0.44) | bat speed +1.04 (0.30) | 39 hitters, 1367 and 3468 swings
+  CH  batting right v LHP less batting left v RHP: place held -0.05 (0.41) | raw +1.04 (0.42) | bat speed +0.86 (0.29) | 42 hitters, 3438 and 8676 swings
+
+All hitters, the pitcher's hand alone at the same place (mean of the two sides of hitter, each side weighted the same), LHP less RHP, by kind and by year:
+  FF  2024-25 -0.92 | 2026 -0.84
+  SI  2024-25 -0.83 | 2026 -0.86
+  FC  2024-25 -0.47 | 2026 -0.80
+  SL  2024-25 -0.89 | 2026 -0.68
+  CU  2024-25 -0.97 | 2026 -1.59
+  CH  2024-25 -0.71 | 2026 -0.52
