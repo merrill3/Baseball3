@@ -24702,6 +24702,6 @@ By speed and launch: `out/spare.txt`; with `kt`: `out/spare-kt.txt`.
 - Part 6's last few of 1,000: two methods disagree.
 - `judge.py` alone would have passed `kt` on reach; read `jit.py` beside it.
 
-**Checks:** nothing in `js/` changed; `gametest.js 1000 7` all checks passed, `7aa3cff8`; `test.js` TESTRESULT; boot check passed. The scratch copy without its words tosses g4 the same in every column but the three it writes. Montreal's park is out of every test.
+**Checks:** nothing in `js/` changed; `gametest.js 1000 7` all checks passed, `7aa3cff8`; `test.js --jobs=4` all tests passed (387); boot check passed. The scratch copy without its words tosses g4 the same in every column but the three it writes. Montreal's park is out of every test.
 
 **How to read it again** (`tools/lib/audit/r24-07b2f6/`; MLB's files by `../r24-07b2f/fetch.sh`): `sh copy66.sh /root/w/c66`, `sh low.sh 3 t12 kt`, then `judge.py` (`../r24-07b2h3/`), `jit.py`, `fit66.py`, `side.py`, `spare.py`, `hands.py ARM SLOPE=.35`, `past.py`, `whose.py`, `ourballs.py`, `own.js` + `own.py`, `near.py`. Every table is in `out/`.
