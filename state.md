@@ -24286,3 +24286,92 @@ Published runs: [MLB.com's Statcast records](https://www.mlb.com/news/speediest-
 - **Checks after the merge:** paper only; the session's checksum `7aa3cff8`, 384 tests, boot check.
 - **Decisions (each Claude's default):** (1) accepted; built as levers, off. (2) .1125 and .1, no cap, no taper. (3) Fresh seeds 545 to 548 read the seasons, told not gated. (4) g3 stays the field's ball; g4 becomes it only with the reach measured.
 - **Order now:** **7b2h4, the first hop, built** (engine) with 7b2g1g (the bat by side and by bat speed) on paper · outside question 8 with the owner · then on paper, on g4: the runner's pick-up re-read (7b2r4b), the infield's reach, second pass, 7b2f5 (balls over an outfielder's head) · 7b2r5, the runner's clock, built · 7b2o · the bat's last try · the rest of the map.
+
+## 565. Step 7b2h4: the first hop, built (three words of `BALL.ground`, off by default). It is 563's rule to the digit on every ball tried; off, the game is unchanged. On fresh seeds singles fall .31 and runs .18 a team-game. Nothing was tuned (Dec 28, 2026; a cloud session on `claude/r24-07b2h3`)
+**Verdict**
+1. **Built as briefed, and it is a transcription.** 20,000 flights, 454,428 tosses of MLB's low balls and every toss to the outfield are the scratch copy's with 563's `m11`, to the digit.
+2. **All that must hold, holds.** Levers off, checksum `7aa3cff8`. With g3's words only, season 104 is the old code's byte for byte.
+3. 🚩 **So 563's two misses are here too, as named beforehand:** reach (7.4 cells past 8 on average; gate 6) and soft balls met 13.6 ft short (g2 12.5). On 2026 also hits at -10 degrees. *Not tuned.*
+4. **Seasons 545 to 548:** singles -.31, runs -.18, balls through of 1,000 from 223 to 203 (MLB 194).
+5. **The tools' outs are mended,** and one draw and three now agree on double plays.
+6. **My pick:** accept; keep it off, as you ruled, until the infielders' reach is measured on g4.
+
+**1. What was built** (`hop()` in `ball.js`; told in `tune.js`; each word left out: off)
+| Word | g4's | What it does |
+|---|---|---|
+| `by` | 95 | `loss` is as written at 95 ft/s forward and grows with the square of that speed; no cap |
+| `circle` | [13, .1] | A hop inside 13 ft of home loses .1 more |
+| `rim` | true | After a hop the rim never turns faster than the ball goes |
+
+- `loss` is .1125 in g4 (.15 in g3). 🚩 *The old limit stays: a hop never takes more than half the forward speed by this loss. 563 ran with it as well.*
+- `B3.ball.hop` is handed out so the tests can check the sums. The taper and the cap weren't built.
+
+**2. Must hold**
+| Check | Got |
+|---|---|
+| `gametest.js 1000 7`, levers off | all checks passed, `7aa3cff8` |
+| g3's words: 20,000 flights; season 104, old code and new | the same to the digit; the same byte for byte (pitches and all nine side files) |
+| g4 against `m11` on MLB's low balls, one draw and three | the same bytes, so every row of 563's gates |
+| g4 against `m11`, balls to the outfield (560's rows) | the same bytes: gaps at 105 up +3.0, 32 to 38 at most 5.8 off, flies caught 50.5 and 93.0 |
+
+**3. The tools' fault** (`toss43.js`, `met.py`). The toss now writes which draw a ball is, and the reader counts the outs from it. Double plays of 100, less MLB's:
+| Arm, draws | 40 60 70 80 90 100 up | All |
+|---|---|---|
+| g3, one | +.1 +2.2 +.5 +.5 -1.0 -3.7 | -.8 |
+| g3, three | +.5 +1.7 +1.2 +1.0 -1.4 -4.5 | -1.0 |
+| g4, one | -.1 +1.5 -2.1 -.6 -1.0 -2.5 | -1.2 |
+| g4, three | +.9 +.5 -.9 -.8 -1.4 -3.1 | -1.3 |
+
+- Tosses made before this step with more than one draw must be made again before `met.py` reads their double plays. One-draw files read as before.
+- **A smaller fault, mine, in 563's `jitter.py`:** a table was kept from one jitter to the next, so a count could move by one from run to run. Mended: m11 still 7.4 (2026: 10.0, was 9.8), s10k 6.3 (was 6.2; 2026 9.1, was 9.3), g3 2.0 (was 2.1). *No conclusion moves.*
+
+**4. Fresh seasons** (545 to 548, once; a team-game; told, not gated; MLB's column is 560's)
+| Row | MLB | g3 | g4 | Less g3 (error) | By seed | I told | |
+|---|---|---|---|---|---|---|---|
+| Singles | 5.36 | 5.521 | 5.215 | -.306 (.012) | -.29 -.29 -.30 -.34 | -.24 to -.30 | a hair past |
+| Doubles | 1.578 | 1.455 | 1.450 | -.005 (.013) | +.02 -.03 +.01 -.02 | -.03 to +.01 | right |
+| Triples | .137 | .092 | .091 | -.001 (.004) | +.01 0 0 -.01 | -.01 to 0 | right |
+| Homers | 1.144 | 1.181 | 1.162 | -.019 (.010) | 0 -.01 -.02 -.05 | within .03 | right |
+| Runs | 4.45 | 4.502 | 4.325 | -.177 (.025) | -.15 -.15 -.16 -.25 | -.08 to -.18 | right, at the edge |
+| Double plays | .728 | .601 | .579 | -.022 (.014) | -.06 -.02 -.01 0 | -.03 to 0 | right |
+| Infield hits | .783 | .787 | .766 | -.021 (.005) | -.02 -.03 -.01 -.03 | -.01 to +.03 | **wrong** (104 to 107: +.009) |
+| Through of 1,000 low balls | 193.7 | 222.8 | 203.2 | -19.6 (1.7) | -16 -18 -21 -24 | -18 to -24 | right |
+| Strikeouts; walks | 8.41; 3.09 | 8.73; 3.26 | 8.67; 3.24 | -.06 (.06); -.02 (.02) | | within .06 | right |
+
+- *Yours (563a): singles, runs, double plays, balls through, doubles and triples right; infield hits just past.*
+- **Balls through read 9 over in seasons but 5 under on MLB's own balls.** *My reading, not tested here: our batters' low balls aren't MLB's (560a: more to the lines). That part is the bat's.*
+
+**Decisions (each Claude's default)**
+1. `by` is one number, with no place for a cap; `rim` is true or left out.
+2. `hop` is handed out for the tests.
+3. The draw is written in the toss row's spare column, so old one-draw files still read right.
+4. `judge.py` uses `met.py`'s mended outs instead of its own.
+
+**Told and got, the rest.** *Right:* the rows to the digit; season 104; one draw and three on double plays within 1.5 a step (got 1.2 at most) and .4 in all (.2). *A slip:* my first push held two failing tests, a rounding and a comparison across two loaded engines; the tests were at fault, not the engine, and the next push mended them.
+
+**Not sure of:** all that 563 lists, unchanged. The seasons' MLB column comes from 560's table, not read again.
+
+**Checks.** `gametest.js 1000 7`: all checks passed, **checksum `7aa3cff8`**. `test.js`: all tests passed (387). Boot check passed at both sizes. `calibrate.js` and `seasontest.js` not run: levers off, the game is unchanged. MLB's files stay outside the repository.
+
+**How to read it again:** `tools/lib/audit/r24-07b2h4/`: `plan.md` (what I told, and when), `arms/g4.json`, `same.js` (flight by flight), `low.sh`, `air.sh`, `play.sh`; read with `r24-07b2h3/judge.py`, `jitter.py`, `seasons.py`, `caught.py` and `r24-07b2f3/gate.py`. Tables in `out/`.
+
+**Next, for the architect:** rule on the build; then your order: on g4, on paper, the runner's pick-up, the infield's reach, and balls over an outfielder's head.
+
+**A prompt for the next session, if you agree:** *"Read `state.md` 563, 563a, 565 and the ruling on it. Ball: `tools/lib/audit/r24-07b2h4/arms/g4.json`. On paper: the infield's reach, second pass. Why do our third basemen, shortstops and second basemen make 3 to 11 of 100 too many outs 15 to 25 ft to the side at 90 mph up, and what becomes of a ball they don't reach? And why are soft balls met 13.6 ft short? Judge reach with `jitter.py`. Change nothing in `js/`."*
+
+`docs/plan.md`, the map and `ARCHITECTURE.md` are left for the architect. Branch: `claude/r24-07b2h3`.
+
+### 565a. The architect's ruling on 565: accepted as built and merged, off by default. It is 563's rule to the digit; the game with levers off is unchanged. g4 is the ball the next papers read on; g3 stays the field's ball until the infielders' reach is measured (Dec 28, 2026)
+- **Ruling: accepted, merged.** Three words of `BALL.ground` (`by` 95, `circle` [13, .1], `rim` true; with `loss` .1125 they are arm **g4**, `tools/lib/audit/r24-07b2h4/arms/g4.json`). I read the change line by line against 563's scratch rule: the same sums; the old limit (a hop never takes more than half the forward speed) stays, as 563 ran it.
+- **The measure it holds** (MLB's low balls through our field; the same bytes as 563's m11): balls through of 1,000 from 16.3 over to 4.7 under; hard steep balls an infielder has 79 to 88 of 100 (MLB 90); by exit speed within 1.2 of 100 everywhere.
+- **Still missed, as named beforehand, and not tuned:** reach 7.4 cells past 8 (gate 6; 2026 10.0); soft balls met 13.6 ft short; 2026's hits at -10 degrees.
+- **My replay** (the merged code with g4, seeds 104 and 105, less g3; told first in `ec/d7w-told.txt`): singles -.27 and -.27 (told -.22 to -.30), runs -.18 and -.12 (-.08 to -.20), double plays -.03 and 0 (-.04 to +.01), doubles -.01 and -.01, triples 0 and -.01 (within .03); hits of 100 low balls 28.8 to 26.8 and 29.2 to 27.0. **All inside what I told.**
+- **Fresh seasons 545 to 548, scored against 563a's told numbers** (g4 less g3): singles -.31 (told -.23 to -.31), runs -.18 (-.09 to -.18), double plays -.02, balls through -20 of 1,000, doubles -.01, triples 0: right, two at the edge. **Infield hits -.02 (told -.01 to +.03): wrong by a hair.**
+- 🚩 **Faults that cancel, bared by this step:**
+  1. **The quick ball against infielders who cover too much ground** (563a). Bare now; 7b2f6.
+  2. **On MLB's own balls 4.7 too few of 1,000 get through; in our seasons 9 too many** (203 against 194). *So our batters' low balls aren't MLB's in exit speed, launch or direction (560a: a fifth more to the lines). The session's reading, not tested; a read in 7b2f6, and the bat's to mend.*
+  3. **Runs:** with g4 they read 4.33 (MLB 4.45; 510c's gate 4.35 to 4.54), singles 5.22 (5.36). *Too many balls through held runs up. What is short behind them: strikeouts .26 a team-game over, hits on balls 20 degrees up (560a). Read as checks, tuned by nothing.*
+- **Tools mended in the build:** `toss43.js` writes which draw a ball is and `met.py` counts outs from it (one draw and three now agree on double plays within 1.2 of 100 a step). **Tosses made before this with more than one draw must be made again before their double plays are read.** The session's `jitter.py` slip moved 563's reach by .2 at most; no conclusion changed.
+- **Checks after the merge, levers off:** `gametest.js 1000 7` all checks passed, checksum `7aa3cff8`; boot check passed at both sizes; `test.js`: see the line added below.
+- **Decisions (each Claude's default):** (1) accepted. (2) g4 is the ball for the papers on the runner's pick-up, the infield's reach and the outfield's high balls; g3 stays the field's ball in the order's sense until reach is measured. (3) With no engine build running, two papers at a time, no more: 7b2g1g (running) and 7b2r4b now; 7b2f6 takes the next free seat. (4) The infield's second pass is cut in two: 7b2f6 (to the side, and soft balls met short) now; which runner the infield takes, first base and the catcher after it.
+- **Order now:** 7b2g1g (the bat by side and bat speed) and **7b2r4b (the pick-up on g4;** `07b2r4b-pickup.md`, report 566) on paper · **7b2f6, the infield to the side and soft balls met short** (`07b2f6-infield-side.md`, report 567) at the next free seat · outside question 8 and a pitcher's own place with the owner · 7b2r5, the runner's clock, built · 7b2f5, balls over an outfielder's head · 7b2o · the infield's third pass (the lead runner, first base, the catcher) · the bat's last try · the rest of the map.
