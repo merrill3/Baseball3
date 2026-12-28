@@ -1,0 +1,26 @@
+## (2026,) our lean: sd 2.55 ms, x 1.2 = 3.06 degrees; stance 3.1 in; tie made by hand -.49 of the lean
+true spread of hitters' own middles  four-seam     sinker     slider      curve     change    (hitters: [416, 303, 314, 50, 241])
+MLB                                      4.54       4.64       4.64       4.44       4.37
+ours, as built                           4.13       4.03       3.87       3.29       3.68
+stance untied from the lean              5.35       5.27       5.04       5.59       5.02
+no stance                                2.96       3.00       3.02       2.88       3.02
+no lean (stance still tied)              3.94       3.76       3.65       3.09       3.41
+neither                                  0.06       0.07       0.00       0.33       0.07
+sum: stance alone and lean alone, and what the two together ask for between them (r)
+  four-seam  stance 3.94, lean 2.96, together 4.13; r -0.31; if untied 4.93
+  sinker     stance 3.76, lean 3.00, together 4.03; r -0.31; if untied 4.81
+  slider     stance 3.65, lean 3.02, together 3.87; r -0.34; if untied 4.74
+  curve      stance 3.07, lean 2.87, together 3.29; r -0.39; if untied 4.21
+  change     stance 3.41, lean 3.02, together 3.68; r -0.35; if untied 4.56
+spread on slow pitches less on four-seamers, the same hitters (error by hitters; n)
+  slider   MLB +0.07 (0.09; 313) | ours as built -0.27 (0.03; 317) | no stance +0.03 (0.03; 317) | no lean -0.26 (0.03; 317)
+  curve    MLB +0.23 (0.20; 50) | ours as built -0.17 (0.12; 46) | no stance +0.07 (0.11; 46) | no lean -0.20 (0.12; 46)
+  change   MLB -0.07 (0.09; 241) | ours as built -0.28 (0.04; 273) | no stance +0.05 (0.04; 273) | no lean -0.33 (0.04; 273)
+the line's slope, degrees an inch (spread of the place, in): MLB | ours | ours with no stance
+  four-seam  1.36 (7.7) | 1.37 (7.8) | 1.61 (7.0)
+  sinker     1.40 (7.7) | 1.37 (7.8) | 1.61 (7.0)
+  slider     1.39 (8.7) | 1.35 (8.6) | 1.55 (7.9)
+  curve      1.39 (9.3) | 1.36 (8.9) | 1.53 (8.3)
+  change     1.37 (8.6) | 1.34 (8.4) | 1.55 (7.8)
+middles, four-seam v slider: r MLB 0.95, ours 0.99
+hitters' mean place with mean direction (kind and pair held): r, spreads: MLB 0.44, 3.2 in, 3.9 deg (328) | ours as built 0.63, 3.6, 4.4 (323) | untied 0.27, 3.1, 4.4 (323)

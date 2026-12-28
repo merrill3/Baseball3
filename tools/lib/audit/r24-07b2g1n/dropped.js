@@ -1,0 +1,9 @@
+// 7b2g1n: is pit.usual in a game's inputs with TIMING.off on, and how far is it from pit.velo?   node tools/lib/audit/r24-07b2g1n/dropped.js [checkout]
+const R = process.argv[2] ? require('path').resolve(process.argv[2]) : process.cwd(), { loadCore } = require(R + '/tools/lib/load'), TT = require(R + '/tools/lib/testteams'), B3 = loadCore(), T = B3.tune;
+process.env.LEVERS = require('fs').readFileSync(__dirname + '/../r24-07b2g1m/arms/m9.json', 'utf8'); require('../r24arch/tweak.js')(B3);
+let n = 0, inHooks = 0, inGame = 0, fast = 0; const d = [], s = [];
+for (let k = 0; k < 40; k++) { const p = TT.generatedPair(B3, B3.rng.create('usual ' + k)), g = B3.game.create(Object.assign(p, { type: 'regular', rng: B3.rng.create('g' + k) }));
+  g.teams.forEach((t, i) => { const P = (i ? p.home : p.away).players; for (const id in P) { const x = P[id]; if (!x.pitches || !x.pitches.length) continue; n++; const h = B3.ratings.hooks(x).pit, u = t.inp[id].pit; if (x.pitches.includes('FF') || x.pitches.includes('SI')) fast++; inHooks += Number.isFinite(h.usual); inGame += Number.isFinite(u.usual); if (Number.isFinite(h.usual)) { d.push(h.usual - h.velo); if (!x.pitches.includes('FF') && x.pitches.includes('SI')) s.push(h.usual - h.velo); } } }); }
+const m = (v) => v.reduce((a, b) => a + b, 0) / v.length, sd = (v) => Math.sqrt(m(v.map((x) => (x - m(v)) ** 2)));
+console.log('pitchers ' + n + ', with a four-seamer or a sinker ' + fast + '; pit.usual from his ratings (B3.ratings.hooks) ' + inHooks + ', in the game\'s own inputs ' + inGame);
+console.log('his usual fastball less pit.velo, mph: mean ' + m(d).toFixed(3) + ', sd ' + sd(d).toFixed(3) + ', from ' + Math.min(...d).toFixed(2) + ' to ' + Math.max(...d).toFixed(2) + '; over .5 apart ' + (100 * d.filter((x) => Math.abs(x) > .5).length / d.length).toFixed(1) + ' of 100; a sinker and no four-seamer: ' + s.length + ', mean ' + (s.length ? m(s).toFixed(2) : '-'));

@@ -1,0 +1,12 @@
+(2026,)
+MLB     through  194 (R 193 L 194) | aside 25 50 75 90, 3B SS 2B  4  9 15 20 /  6 12 19 25 /  6 13 19 26 | farther at equal seconds +0.0 +0.0 +0.0 +0.0 +0.0 +0.0 | within 5 ft   99   99  100 | outs 72.1 | infield hits 68, 85 up 35
+v0-F    through  182 (R 177 L 187) | aside 25 50 75 90, 3B SS 2B  6 10 14 19 /  8 14 21 27 /  8 14 22 28; exactly  4  9 14 19 /  7 14 21 27 /  7 14 22 28 | farther at equal seconds +2.1 +2.7 +1.9 +1.7 +1.9 +0.9 | within 5 ft   93   98   98 | outs 73.7 | infield hits 63, 85 up 33
+P0-F    through  204 (R 198 L 211) | aside 25 50 75 90, 3B SS 2B  6 10 14 19 /  8 14 21 27 /  8 14 22 28; exactly  4  9 14 19 /  7 14 21 27 /  7 14 22 28 | farther at equal seconds +0.6 +1.0 +0.6 +0.2 +0.4 -0.2 | within 5 ft   96   99   99 | outs 70.6 | infield hits 74, 85 up 39
+P5-F    through  197 (R 190 L 205) | aside 25 50 75 90, 3B SS 2B  6 10 14 19 /  8 14 21 27 /  8 14 22 28; exactly  4  9 14 19 /  7 14 21 27 /  7 14 22 28 | farther at equal seconds +0.9 +1.3 +0.9 +0.6 +0.7 +0.2 | within 5 ft   96   99   99 | outs 71.4 | infield hits 72, 85 up 38
+D0-F    through  197 (R 189 L 206) | aside 25 50 75 90, 3B SS 2B  6 10 14 19 /  8 14 21 27 /  8 14 22 28; exactly  4  9 14 19 /  7 14 21 27 /  7 14 22 28 | farther at equal seconds +1.1 +1.5 +1.0 +0.6 +0.8 +0.2 | within 5 ft   95   99   99 | outs 70.9 | infield hits 77, 85 up 42
+of 100 balls 85 up, by feet aside 0 5 10 15 20 25-30
+  MLB     3B held but a hit  5  7  8  3  4  5, through   1  14  48  75  84  80 | SS held but a hit  3  4  7 12 11  7, through   1   2  12  31  52  77 | 2B held but a hit  2  3  3  6  8  8, through   0   2  12  35  55  75
+  v0-F    3B held but a hit  4  4  5 13 17 14, through   7  14  30  49  60  73 | SS held but a hit  2  2  3  6 11 13, through   2   5  10  26  44  62 | 2B held but a hit  2  2  3  4  6 10, through   2   5  11  28  48  66
+  P0-F    3B held but a hit  6  8  6  6  6  4, through   4  13  38  63  76  88 | SS held but a hit  3  4  5  8 11 10, through   1   3  12  33  52  72 | 2B held but a hit  4  4  6  6  6  6, through   1   3  13  34  57  73
+  P5-F    3B held but a hit  5  7  6  6  6  4, through   4  12  35  60  75  87 | SS held but a hit  3  4  5  8 10 10, through   1   3  11  31  50  71 | 2B held but a hit  3  4  5  6  6  6, through   1   3  12  32  55  72
+  D0-F    3B held but a hit  6  8  7  7  7  5, through   5  12  33  59  74  84 | SS held but a hit  3  5  6  9 11  9, through   1   3  10  30  50  71 | 2B held but a hit  4  4  6  7  6  6, through   1   4  12  31  55  72

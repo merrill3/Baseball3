@@ -1,0 +1,10 @@
+swings 200000; same hitter 1.000; same outcome (miss, glanced, past a line, fair) 0.99990
+  tm     apart: middle 0.0025, 99th of 100 0.0049, 99.9th 0.0050, most 0.005 | not a number in one only 0
+  bat    apart: middle 0.0000, 99th of 100 0.0000, 99.9th 0.1000, most 0.100 | not a number in one only 0
+  off    apart: middle 0.0000, 99th of 100 0.0000, 99.9th 0.0000, most 0.000 | not a number in one only 0
+  front  apart: middle 0.0010, 99th of 100 0.0025, 99.9th 0.0027, most 0.003 | not a number in one only 0
+  ad     apart: middle 0.0015, 99th of 100 0.0038, 99.9th 0.0044, most 0.005 | not a number in one only 0
+  aa     apart: middle 0.0000, 99th of 100 0.0000, 99.9th 0.1000, most 0.100 | not a number in one only 0
+  la     apart: middle 0.0000, 99th of 100 0.1000, 99.9th 0.3000, most 5.900 | not a number in one only 0
+  ev     apart: middle 0.0000, 99th of 100 0.1000, 99.9th 0.1000, most 2.100 | not a number in one only 0
+  land   apart: middle 0.0000, 99th of 100 0.1276, 99.9th 0.1523, most 1.921 | not a number in one only 0

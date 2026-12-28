@@ -1,0 +1,22 @@
+(2024, 2025) plays 15445
+of 100 of these plays, by feet aside 0 5 10 15 20 25-30, then all: past the infield | had but a hit
+ 3B MLB        2   12   49   76   79   84 = 29.7 |    5    6    6    5    1    1 =  5.2
+    P0-E       5    8   41   65   62   75 = 25.9 |    4    7    7    7    9    8 =  5.9 | had by another  5.6
+    P5-E       5    8   38   62   61   75 = 25.0 |    4    6    7    7    8    8 =  5.5 | had by another  5.6
+    P10-E      5    8   35   61   60   75 = 24.3 |    3    5    7    7    7    8 =  5.0 | had by another  5.5
+    D0-E       6    8   36   62   60   75 = 25.0 |    4    6    8    8    8    8 =  6.1 | had by another  5.4
+ SS MLB        1    2   10   33   54   75 = 21.5 |    3    3    5   11   12    5 =  6.0
+    P0-E       2    3    8   29   48   66 = 19.3 |    3    4    8   10   10    6 =  6.5 | had by another  8.2
+    P5-E       2    3    7   27   46   65 = 18.5 |    3    4    7   10   10    7 =  6.3 | had by another  8.3
+    P10-E      2    3    7   26   45   64 = 17.9 |    3    4    7   10    9    7 =  6.0 | had by another  8.4
+    D0-E       3    3    7   27   46   65 = 18.5 |    3    4    9   10   10    7 =  6.9 | had by another  8.4
+ 2B MLB        1    2   13   32   53   76 = 23.3 |    3    3    4    8    9    6 =  4.9
+    P0-E       3    3   10   29   50   66 = 21.1 |    3    5    8    8    7    7 =  6.2 | had by another  7.9
+    P5-E       3    3    9   28   49   65 = 20.4 |    3    5    7    8    6    7 =  5.9 | had by another  8.0
+    P10-E      2    3    8   27   47   63 = 19.7 |    3    4    7    7    7    8 =  5.8 | had by another  8.0
+    D0-E       3    3    9   28   49   64 = 20.5 |    4    5    9    9    7    8 =  6.7 | had by another  8.0
+feet farther (less: shorter) than MLB's on the very same balls, at equal seconds (error by fielders); all balls 5 to 30 aside past him (another's ball out)
+  P0-E    3B hole -0.2 (0.2) | 3B line +0.6 (0.3) | SS hole +0.8 (0.2) | SS middle +0.4 (0.1) | 2B middle +0.5 (0.2) | 2B first +0.2 (0.3)
+  P5-E    3B hole +0.3 (0.2) | 3B line +1.1 (0.4) | SS hole +1.4 (0.2) | SS middle +0.8 (0.1) | 2B middle +1.0 (0.2) | 2B first +0.5 (0.3)
+  P10-E   3B hole +0.7 (0.2) | 3B line +1.6 (0.4) | SS hole +1.8 (0.2) | SS middle +1.3 (0.1) | 2B middle +1.4 (0.2) | 2B first +0.9 (0.3)
+  D0-E    3B hole +0.6 (0.2) | 3B line +1.4 (0.4) | SS hole +1.5 (0.2) | SS middle +1.0 (0.2) | 2B middle +1.0 (0.2) | 2B first +0.6 (0.3)

@@ -1,0 +1,106 @@
+--- a/js/core/pitch.js
++++ b/js/core/pitch.js
+@@ -515,8 +515,8 @@
+     // ms away costs the reach, as MLB's misses show; a bat far ahead of a slow pitch misses nearly every time. It depends on who swings too
+     // (4b10f), as in MLB, where hitters differ more the worse they are timed: x (e.own)^own, and x e^(path x his Swing Path) for a steep swing.
+     // R2.3j3b (s2's reach per type, state.md 257): the bat's reach x TYPE[t].reach; R2.4 step 4b21: and by how near the pitch is to each type.
+-    const L = S.mistime, u0 = (tm - L.at[i]) / S.missMs, late = Math.exp(U.late[i] * push) * (Math.pow(e.own, L.own[i]) * Math.exp(L.path[i] * (hitter.swingPath || 0)));
+-    const reach = S.radius * T().TYPE[pitch.type].reach * Math.exp(near(w, pitch, 'reach') + hand(w, pitch, 'miss')) * Math.exp(-L.cost[i] * late * u0 * u0);
++    const O = T().TIMING.off, G0 = O ? gapOff(w, pitch) : 0, L = S.mistime, at = O ? O.at : L.at[i], cost = O ? (tm < at ? knots(O.gap, O.early, G0) : O.lateCost) : L.cost[i], u0 = (tm - at) / S.missMs, late = Math.exp(U.late[i] * push) * (Math.pow(e.own, L.own[i]) * Math.exp(L.path[i] * (hitter.swingPath || 0)));
++    const reach = S.radius * T().TYPE[pitch.type].reach * Math.exp(near(w, pitch, 'reach') + hand(w, pitch, 'miss')) * Math.exp(-cost * late * u0 * u0);
+     if (Math.abs(tm) > S.missMs || Math.abs(off) > reach) return out; // whiff
+     // The contact (R2.4's joint build, state.md 509 to 516). First how far out front it is met: MLB's depth for this *when* error, fewer
+     // inches a ms for a faster pitch; farther out for an inside pitch and, by type, a low one (hit.deep); less what our contact reads too
+@@ -532,8 +532,12 @@
+     const meets = !J ? front : front + (depth - 30) * A.reach.share * (J.ms * Math.pow(86 / pitch.speed, J.pow) - Math.pow(86 / pitch.speed, A.reach.pow)) +
+       near(w, pitch, '', w.bats === w.throws ? J.same : J.other) + (lefty ? near(w, pitch, '', J.left) : 0) + (!J.slower ? 0 :
+       near(w, pitch, '', J.slower) * clamp(88 - pitch.speed, -15, 15) + near(w, pitch, '', J.higher) * clamp(pitch.z - 2.4, -1.2, 1.2) + near(w, pitch, '', J.inside) * clamp(inside, -1.2, 1.2));
+-    const points = !J ? 0 : J.per * Math.pow(pitch.speed / 88, J.fast) * (meets - S.dir.at) + J.foot * inside + J.up * (pitch.z - 2.4) + J.mean -
+-      J.lean * (hitter.timingLean || 0) + r.normal(0, J.sd);
++    // 7b2g1n (state.md 581, 586): the bat turns more an inch on inside and on high balls (`side`, `high`: [fastballs, cutters, slow pitches], a share a
++    // foot), farther to the pull side on a pitch that rises (`rise`), and its own draw of direction lifts its climb (`tie`).
++    const m = pitch.type === 'FC' ? 1 : i === 0 ? 0 : 2, turn = !J || !J.side ? 1 : 1 + J.side[m] * clamp(inside, -1.5, 1.5) + J.high[m] * clamp(pitch.z - 2.4, -1.5, 1.5);
++    const swung = J ? r.normal(0, J.sd) : 0;
++    const points = !J ? 0 : J.per * turn * Math.pow(pitch.speed / 88, J.fast) * (meets - S.dir.at) + J.foot * inside + J.up * (pitch.z - 2.4) + J.mean +
++      (J.rise ? knots(J.rise.x, J.rise.y, pitch.vz) : 0) - J.lean * (hitter.timingLean || 0) + swung;
+     // Then where along the bat, inches from the body (516, SWING.along): an early bat has turned past the ball and meets it toward its end,
+     // a late one toward the hands. One draw, for exit speed, miss and direction together. end: how far into the bat's end, 0 to 1.
+     const zA = r.normal(0, 1), spot = A.at + A.per * (out0 - 30) - A.foot * inside - A.up * (pitch.z - 2.4) + A.sd * zA, end = 1 / (1 + Math.exp(-(spot - A.end[0]) / A.end[1]));
+@@ -547,7 +551,7 @@
+     // (loft: hidden, from the id), less for a ground-ball shape (step 1.3); the rest is his Launch rating's noise.
+     const path = hitter.swingPath || 0; // Swing path (Session 11): Lift raises his launch angle and pulls more
+     const G = J ? J.climb : H; // `foot`: a foot inside; `noise`: the share of his Launch rating's noise that is left (7b2g1)
+-    const climb = G.at + G.per * (meets - 30) + G.up * (pitch.z - 2.55) + (J ? G.foot * inside : 0) + H.own * clamp(dv, -16, 8) + S.pathLA * path + (hitter.loft || 0) * S.loft -
++    const climb = G.at + (J ? (J.tie || 0) * swung + (J.rise ? J.rise.climb * (pitch.vz - 6) : 0) : 0) + G.per * (meets - 30) + G.up * (pitch.z - 2.55) + (J ? G.foot * inside : 0) + H.own * clamp(dv, -16, 8) + S.pathLA * path + (hitter.loft || 0) * S.loft -
+       (pitch.shape || 0) + r.normal(0, hitter.launchSd * (J ? G.noise : 1));
+     const vb = 0.915 * pitch.speed, fall = -pitch.vaa, spin = H.spin * pitch.vz, line = closing(vb, bat, fall, climb);
+     const met = collide(Math.asin(x) + line, vb, bat, fall, climb, spin), square = collide(line, vb, bat, fall, climb, spin);
+@@ -621,10 +625,29 @@
+     return out;
+   }
+ 
++  // 7b2g1n (TIMING.off, null: off; the working bat m9, state.md 581 and 586): a hitter is set for this pitcher's usual fastballs, so how many mph
++  // under them the pitch is (gap) sets the middle of his *when* error and its spread, whether he picked the pitch up or not.
++  function gapOff(w, pitch) { return (w.p.pit.usual === undefined ? w.p.pit.velo : w.p.pit.usual) - pitch.speed; }
++  function offTiming(g, pitch, w, O) {
++    const M = T().TIMING, bat = w.b.bat, G = gapOff(w, pitch), right = w.bats === 'R', k = pitch.type === 'FF' || pitch.type === 'SI' ? 0 : pitch.type === 'FC' ? 1 : pitch.type === 'CH' || pitch.type === 'FS' ? 3 : 2;
++    const inside = right ? -pitch.x : pitch.x, toward = right ? -pitch.hx : pitch.hx, side = right ? -pitch.rx : pitch.rx, slow = clamp((G - 1.5) / 5, 0, 1), mix = (q) => q[0] + slow * (q[1] - q[0]);
++    // What this pitcher's fastball makes him late by, over an average hitter's against 94 mph, less what he gears up for.
++    const lateAt = (mph) => { const x = mph / M.lateSoft; return M.latePerMph * M.lateSoft * (x > 30 ? x : Math.log(1 + Math.exp(x))); };
++    const late = (lateAt((pitch.speed + G + (w.throws === 'L' ? O.left : 0)) * feel(w) - bat.timingTop) - lateAt(2)) * (1 - M.gearUp);
++    // The way the ball comes, degrees toward the hitter: from the release, and what its break adds.
++    const line = Math.atan(-side / (60.5 - pitch.ext - 17 / 12)) / RAD;
++    const mid = knots(O.gap, O.mid, G) + O.late * late + mix(O.up) * (pitch.vz - 8) + mix(O.toward) * toward + mix(O.side) * side -
++      (O.angle * (line + O.bend * toward) + O.slow * line * G) * inside + (k === 3 ? O.change : 0) + (bat.timingLean || 0) +
++      O.count[k] * M.wait[Math.min(g.balls, 3)][Math.min(g.strikes, 2)] + O.keep[k];
++    const sd = knots(O.gap, O.sd, G) * bat.timingSd * (bat.timingCons || 1) / T().BAT.timingSd * familiar(w).timingSd;
++    return Math.round((mid + g.rng.normal(0, sd)) * 100) / 100;
++  }
++
+   // A CPU hitter's *when* error. He times the fastball unless he reads the pitch, so slower pitches he
+   // doesn't read make him early; faster pitches make him late and widen his spread (Velocity against Timing).
+   function cpuTiming(g, pitch) {
+     const w = who(g), M = T().TIMING;
++    if (M.off) return offTiming(g, pitch, w, M.off); // 7b2g1n: set for this pitcher's fastballs
+     const ff = fastball(w, pitch.fade), fe = feel(w), ext = w.p.pit.ext;
+     const expected = pitch.speed + unread(w, pitch) * (Math.max(pitch.speed, ff) - pitch.speed);
+     // ms early: he swings for a faster pitch. Measured against a fastball at refMph (step 1.4), so the speed
+--- a/js/core/ratings.js
++++ b/js/core/ratings.js
+@@ -362,6 +362,12 @@
+       }
+       pit.relief = !!player.role && player.role !== 'SP';
+       pit.putAway = e.putAway; // chosen from the Mastery as rated (before the curve and the cap)
++      if (T.TIMING.off) { // 7b2g1n: his usual fastball, mph: his four-seamer and sinker, as often as he throws each
++        const mix = usualMix(pitches, pit.relief, pitches.map((x) => usePull(x, T.moveExpect(x, pit.q[x] || 0, pit.spin, pit.resid[x]), pit.resid[x] && pit.resid[x].u)), pit.putAway);
++        let s = 0, v = 0;
++        pitches.forEach((x, n) => { if (x === 'FF' || x === 'SI') { s += mix[n]; v += mix[n] * (pit.velo * T.shareOf(x) + T.ownSpeed(x, pit.resid[x])); } });
++        pit.usual = s ? v / s : pit.velo;
++      }
+     }
+     return { bat: bat, pit: pit, fld: fld, run: run };
+   }
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -924,6 +924,8 @@
+                        // under its center goes the other way, a topped one to the pull side
+     },
+     steer: null,       // MLB's own rule for the direction in place of `dir` (7b2a, state.md 534; tools/lib/audit/r24-07b2a/arms); null: off. It may carry `open` and `turn.pow` (7b2e, state.md 538)
++    // The working bat's parts (7b2g1n, state.md 586), all left out in 546's arm: rise (degrees by the pitch's rise in inches, x and y; climb: degrees an inch over 6),
++    // side and high (the turn an inch, a share more a foot inside, a foot over 2.4; [fastballs, cutters, slow pitches]), tie (climb x the bat's own draw of direction).
+     bat: null,         // where the bat meets the ball for its two angles, by pitch type, and how it points and climbs there, as MLB's bats do (7b2g1, state.md 546;
+                        // tools/lib/audit/r24-07b2g1/arms); null: off, and the direction and climb hang on SWING.along's place alone. It works with `steer`.
+     pathPull: 1.938,   // R2.3j3b (K1, state.md 298; owner's choice, Dec 18): degrees toward the pull side a SD of Swing Path; Lift pulls more
+@@ -954,6 +956,12 @@
+     cons: 0.045,
+     // Ms later (below 0: earlier) by count, [balls][strikes] (4b10d, 527): he looks for a fastball early in the count and waits with two strikes.
+     wait: [[-2.6, 1.31, 3.6], [-3.03, 0.66, 2.84], [-4.88, -1.08, 1.97], [-4.88, -4.34, -0.64]],
++    off: null,         // the working bat's *when* error (7b2g1n; m9, state.md 581 and 586): set for the pitcher's own fastballs (pit.usual); null: off.
++                       // gap: mph under them; mid, sd: ms at each gap. late: a ms for each ms his fastball makes the hitter late; left: mph a left-hander's
++                       // fastball counts more, OUR league's gap between the hands (.13; MLB's own is 1.44). up, toward, side: ms an inch of rise over 8, an
++                       // inch of break toward the hitter, a foot of release side, [near the fastball, 6.5 mph under]. angle, slow: ms a degree the ball
++                       // comes across, a foot inside (bend: degrees an inch of break; slow: x the gap). change: ms on change-ups and splitters. count:
++                       // x `wait` and keep: ms, [fastballs, cutters, breaking, offspeed]. at, early, lateCost: SWING.mistime's, early by gap.
+     readShare: 0.45    // share of an unread speed change that shows up as timing error (hitters adjust mid-swing)
+   };
+ 
