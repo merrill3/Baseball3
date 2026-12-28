@@ -1,0 +1,33 @@
+MLB balls {2024: 114869, 2025: 115300, 2026: 114554} low 85 up 96098
+
+controls, low balls 85 up, of 1,000 in the wrong 5 degrees
+  right: other luck 14 | a shift of 2: true 42, read 51, middle moved 2.55 | shape changed, middle and spread held: true 121, read 123 (middle 0.00, spread 0.00)
+     MLB: one year against another 20 15 16 ; half against half 14 ; as written against put right 104
+     MLB's own error put on ours moves it 8; ours so blurred against MLB 67, plain 67
+  left: other luck 19 | a shift of 2: true 45, read 53, middle moved 2.80 | shape changed, middle and spread held: true 122, read 120 (middle 0.00, spread 0.00)
+     MLB: one year against another 19 31 27 ; half against half 12 ; as written against put right 97
+     MLB's own error put on ours moves it 13; ours so blurred against MLB 55, plain 56
+
+#### g8a: of 1,000 in the wrong 5 degrees, 2024 2025 2026
+  low  85 up right  71  70  73 (n 75340) | left   57  59  53 (n 52699)
+  low  soft  right  49  50  42 (n 44100) | left   51  55  45 (n 29735)
+  low  firm  right  64  52  63 (n 28674) | left   50  52  43 (n 20285)
+  low  hard  right  78  89  82 (n 46666) | left   67  69  68 (n 32414)
+  mid  soft  right  65  64  56 (n 12363) | left   62  47  60 (n 8624)
+  mid  firm  right  43  35  43 (n 13579) | left   53  56  52 (n 10046)
+  mid  hard  right  47  58  37 (n 35280) | left   40  37  37 (n 25172)
+  air  soft  right  69  59  56 (n 26892) | left   61  54  64 (n 19215)
+  air  firm  right  59  72  59 (n 28815) | left   53  47  47 (n 21652)
+  air  hard  right  68  60  76 (n 33960) | left   64  66  67 (n 25101)
+  by 5 degrees from the other way to the pull side, low 85 up [-45 -40 -35 -30 -25 -20 -15 -10  -5   0   5  10  15  20  25  30  35  40
+  45]
+   right MLB     9    9   20   28   26   23   38   50   57   64   60   75  104  102   95   83   89   67
+        less 2024   -3   +1   -0   -7   +3  +11   +3   +7   +6   +4  +21  +14   -8   -3   -6   -5  -28  -11
+        less 2025   -4   +1   -4   -5   +4  +12   +4   +6   +7   +2  +21  +13   -1   -3  -10   -8  -22  -14
+        less 2026   -3   +3   -3   -6   +6  +12   +5   +8   +4   +2  +22  +12   -6   -2   -7   -7  -25  -15
+        5 10 25 50 75 90 95 less: +1.6 +0.5 -1.5 -3.2 -2.6 -1.8 -0.7; spread 20.1, MLB 20.9
+   left  MLB     7    9   13   18   31   28   37   51   49   55   65   77  109  101   89   97   95   70
+        less 2024   +1   -3   +3   +3   -5   +5   -1   -0  +15  +11   +4   +6  -18   +4   +7  -11  -17   -2
+        less 2025   -1   -2   +2   +0   -4   +5   +0   -1  +11  +12   +6   +9  -19   +3   +9   -9  -24   +2
+        less 2026   -1   -2   +3   +1   +1   +7   +2   +1  +16   +6   +1   +6  -14   -0   +3  -15  -20   +6
+        5 10 25 50 75 90 95 less: -0.3 -0.1 -1.1 -1.5 -1.7 -0.4 +0.1; spread 20.2, MLB 20.4
