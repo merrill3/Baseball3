@@ -24730,6 +24730,7 @@ Scored line by line in `r24-07b2r4b/plan.md`. **The main one was wrong:** I said
 - **Told again before 570, on the right sums:** home less third stays .3 to .45 s in the race alone (outs against safe among those who tried); a profile widens third's error to .10 to .20 but doesn't move it past +.3; one free exchange for both bases comes out .85 to 1.05 (ours); so the throw home is still without a cause after 570 (6 in 10), and a corrected outside question follows, written from the session's tables.
 - **Nothing from 569 part 2 goes into 7b2r5.** Part 1 (Deception) stands as written.
 
+
 ## 570. Step 7b2r4c: the outfielder's catch-to-release (paper). The game already has one, .93 s, and MLB's plays ask for the same. Third's clock isn't hiding anything: four tests agree the tag-up to third is timed right. **Home is still the odd one, by .33 s or more, and still has no cause.** Found on the way, a slip of mine in 561: its price for a tag-up counted the outs before the catch (Dec 28, 2026; a cloud session on `claude/r24-07b2r4`; paper and a scratch copy, nothing in `js/`)
 
 **The question behind this step rested on a misreading** (the architect's, checked and agreed by them): `tagTimes` (`ball.js:1355`) has `free.t + fd.xfer + turn`, and `xfer` is .95 s in left and right, .90 in center. The .05 s in 569 is only the constant inside `throwTime`.
@@ -24866,3 +24867,60 @@ Line by line in `r24-07b2r4c/plan.md`: mostly right. Wrong: how often he goes to
 - **Still without a cause, besides the throw home:** third with one out is tried 27 of 100 in MLB and 35 by a runner who asks the price and .15; outs on a tag-up to third 1.0 of 100 tries (3.7).
 - **Checks after the merge:** paper only; the session's checksum `7aa3cff8`; nothing in `js/` came with it; the tree searched for merge markers, none.
 - **Order now:** 7b2f6 (the infield) on paper, with 570b (ten minutes) and then **7b2g1h (the bat's last paper pass)** · outside question 8, corrected, to the owner after 570b · 7b2r5 built when it is answered and tested · 7b2f5 · the rest as 569.
+
+### 570b. A slow throw home, or many throws home that never become a play? **The plays can't tell the two apart.** Home's seconds can be anything from 0 to +.4 if enough throws are no play. What does stop a big share is the runners' own choices (Dec 28, 2026; the architect's candidate; paper only)
+**First, a word that misled:** the fit's "never" is the share of *runners who never go*, whatever the seconds. It isn't a ceiling on outs. The share of throws that never become a play was **0 at both bases** in 561 and 570. Below both are free at each base, with no cap. Runners who never go: about 1 of 100 at home and 2 at third; it matters little.
+
+**1. "No play" free.** Points over 570's fit; the last column is 24-25's numbers on 2026, untouched.
+
+| | Home | Third | No play, home and third, of 100 | 24-25 | On 2026 |
+|---|---|---|---|---|---|
+| 570 | +.43 | +.10 | 0, 0 | 0 | 0 |
+| Free at home only | +.40 | +.11 | 16, 0 | **+.3** | +1.5 |
+| Free at third only | +.35 | +.02 | 0, 60 | +13 | +6 |
+| **Both free, home held at 0** | 0 | -.12 | **72**, 81 | +18 | +7 |
+| at +.1 | +.1 | -.11 | 65, 80 | +21 | +9 |
+| at +.2 | +.2 | -.04 | 59, 79 | +22 | +11 |
+| at +.3 | +.3 | -.04 | 50, 82 | +21 | +10 |
+| at +.4 | +.4 | .00 | 18, 75 | +18 | +10 |
+| at +.5 | +.5 | +.02 | 16, 73 | +8 | +5 |
+
+- **They lean on each other almost completely:** from 0 to +.4 the fit moves 4 points (2026 fitted alone: 4, best at +.3). Home less third is then .12 to .40.
+- 🚩 **The ceiling the plays do ask for is at third, not home,** and it is large. *Third has few outs, and all of it comes from tries our clock calls lost by .6 s or more: 8 out of 86. Those may be plays our clock has wrong, not throws that went astray.*
+
+**2. A share p of throws home costs X more, the rest nothing.** Left free it goes back to the shift: home +.35, 16 of 100 costing 1.0 s more, +1.6 points (2026 -.5). With home held at +.1 it takes 78 of 100 costing .4 s, which is the shift again, 2 points worse (2026: 3). **No better than the plain +.42.**
+
+**3. The picture.** Outs of 100 tries by seconds to spare on the game's own clock, all three years (the luck in brackets):
+
+| Seconds | Tries, home on a fly | MLB | +.43, no ceiling | +.1 and 65 of 100 no play | Tries, home on a hit, two out | MLB | +.43 | +.1, 65 |
+|---|---|---|---|---|---|---|---|---|
+| -.6 to -.4 | 22 | 14 (8) | 17 | 22 | | | | |
+| -.4 to -.2 | 80 | 15 (4) | 13 | 18 | 20 | 21 (10) | 16 | 13 |
+| -.2 to 0 | 143 | **14 (3)** | 9 | 13 | 69 | 13 (4) | 12 | 10 |
+| 0 to .2 | 233 | 6.0 (1.6) | 5.8 | 8.7 | 157 | 11.6 (2.7) | 9.8 | 8.3 |
+| .2 to .4 | 258 | 3.1 (1.1) | 3.6 | 5.1 | 271 | 9.0 (1.8) | 7.5 | 6.5 |
+| .4 to .6 | 258 | 1.6 (.8) | 2.1 | 2.6 | 393 | 6.0 (1.2) | 5.5 | 4.8 |
+
+| Seconds | Tries, third on a fly | MLB | 570 | With the ceiling | Tries, third on a hit, two out | MLB | 570 | With the ceiling |
+|---|---|---|---|---|---|---|---|---|
+| under -.6 | 86 | **9 (3)** | 15 to 36 | 13 to 19 | 12 | 1 (8) | 7 | 7 |
+| -.6 to -.4 | 60 | 10 (4) | 11 | 10 | 22 | 5 (5) | 6 | 6 |
+| -.4 to -.2 | 135 | 8.9 (2.6) | 6.8 | 7.1 | 39 | 4.5 (3.4) | 4.6 | 4.7 |
+| -.2 to 0 | 263 | 5.7 (1.5) | 3.8 | 4.0 | 74 | 2.4 (1.8) | 3.5 | 3.7 |
+| 0 to .2 | 387 | 2.1 (.7) | 1.9 | 1.8 | 111 | 2.2 (1.4) | 2.7 | 2.8 |
+
+**Home does look level, 14 to 15 of 100 from -.6 s to 0, as a ceiling would. But the plain shift passes within the luck in every row but one** (-.2 to 0: 14 against 9, 1.6 errors), because a runner who goes at -.5 s usually has a reason our clock can't see. On hits the shift is the nearer of the two in all but the last rows. *A few hundred more tries from -.8 to -.2 s would tell; three seasons have about 100.*
+
+**What speaks against a big share, outside the fit:** with one out a runner on third needs to be safe only 33 times in 100. If 65 of 100 throws home were no play he should go on every fly. MLB's hold on about half at -.4 to -.2 s and a third at -.2 to 0. **With no ceiling, his choice matches the price to .02 s (570); with one, he'd be throwing runs away.** *So I'd keep +.42 as a time, and a small share of no-play throws (under 20 of 100) is as good. That is a judgment from the runners' choices, not a measurement of throws.*
+
+**For the outside question:** ask for a count, since the plays can't give one: **of throws home on tag-ups and singles, how many are cut off, go up the line or go to another base?**
+
+**Not sure of:** the search is rough by about 2 points. Tools: `ceil70.py`, `ceil2.py`, `ceil3.py`; printed in `out/`. Nothing in `js/`; no test run again.
+
+### 570c. The architect's ruling on 570b, and outside question 8 written again (Dec 28, 2026)
+- **570b accepted and merged (paper).** **My candidate (a ceiling read as time) can't be told from a slow throw by the plays:** with "no play" free at both bases, home's seconds fit anywhere from 0 to +.4 within 4 points (72 down to 18 no-play throws of 100; 2026 the same). **Scored against what I told (570a):** "home's no-play .3 to .5 and its seconds +.15 to +.30": inside the range the plays allow, but they don't choose it; "they can't tell them apart, 5 in 10": so it is. **A word of mine misled:** the fit's "never" is runners who never go, not throws with no play (that share was 0 at both bases).
+- **What speaks against a big share, the session's judgment and a good one:** with one out a runner needs to be safe 33 of 100, so with 65 no-play throws of 100 he should go on every fly; MLB's hold on half at -.4 to -.2 s, and with no ceiling his choice matches the price to .02 s.
+- 🚩 **Bared at third:** the plays do ask for a ceiling there (60 to 80 of 100; +13 to +21 points, +6 to +11 on 2026 untouched), but it rests on 8 outs in 86 tries our clock calls lost by .6 s or more. *Those may be plays our clock has wrong (a runner who saw the fielder stumble), not throws that went astray. Not built on.*
+- **Outside question 8, corrected:** `docs/overhaul/r24/gemini/throw-home-2.md`, every number from 570 and 570b's logged runs, with what is ruled out and how. **A new candidate of mine in it, untested (no data of mine can test it):** a runner to third must stop on the bag and one going home needn't; our runner slows for neither, so the fit may have put .1 to .15 s of his stopping into third's clock as a quicker defense, and the true gap at the plate would be smaller.
+- **A merge marker caught by the new search:** `r24-07b2r4c/plan.md` conflicted in this merge; the session's file taken.
+- **Order now:** 7b2f6 (the infield) and **7b2g1h (the bat's last paper pass)** on paper · outside question 8, corrected, with the owner · 7b2r5 built when it is answered and tested · 7b2f5 · the rest as 569.
