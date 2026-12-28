@@ -19,3 +19,13 @@
 | Right v left slider's 10th; left v right curve's 10th; right v right curve's middle | +1.7; +1.4; -1.0 | 5 in 10 |
 | m9 meets the whole rule | no: a middle fails the same way in both years | 6 in 10 |
 | The halves by count | half as far apart as m8's | 7 in 10 |
+
+## m9 as fixed before any gate was read
+| | m8 | m9 | From |
+|---|---|---|---|
+| The count's number: fastballs, cutters, breaking, offspeed | 1.616 for all | 1.217, 1.183, .959, 1.500 (errors .05 .10 .08 .10) | MLB's place against the count table, inside hitter and cell; checked by reading m9's own place back (`out/size.txt`, `out/back.txt`) |
+| ms that keep each class's own middle | none | -.126, -.271, +.287, +.055 | the table's mean over each class's swings |
+| The turn's speed power | .55 | .21 (.03) | MLB reads .11 where the bench built with .55 reads .40 and with .13 reads .04 (`out/ruler.txt`); 2026 alone .25 |
+| The turn a foot inside, slow pitches | .086 | .086, unchanged | MLB .090 (.004), breaking .088, offspeed .091 |
+
+**One doubt already:** a single power is a poor form. Inside one kind MLB's power is about .3 to .5, near m8's; it is flat over all because MLB's slow kinds turn more an inch than fastballs do. A slope a kind would be a new term, so it isn't opened.
