@@ -605,6 +605,27 @@ module.exports = function (t) {
     for (const k in HITS5M) { const h = Object.assign({}, HITS5M); delete h[k]; assert.throws(() => go(h), new RegExp('BALL.clock.hits: ' + k + ' is missing')); }
   });
 
+  t.test('step 7b2r5s (lever, off): the runner on first leaves sooner on a ball that clearly drops and with two out, and asks more at third with two out; the runner on second as before', () => {
+    const W = { jump: 0.16, quick: 0.15, tight: 0.18 }, G = { ev: 104, la: 1, sp: 18 }, GAP = { ev: 98, la: 13, sp: 13 };
+    for (const [from, to, w] of [[1, 3, [0.443, 0.443, 0.479]], [1, 4, [0.344, 0.157, -0.047]], [2, 4, [0.454, 0.267, -0.047]]]) for (const outs of [0, 1, 2]) near(runnerAsks(W, from, to, outs), w[outs], 0.0015, 'from ' + from + ' to ' + to + ', ' + outs + ' out');
+    near(runnerAsks({}, 1, 3, 2), 0.299, 0.0015, 'without the words');
+    const go = (h, ball, from, outs) => { const bases = [null, null, null]; bases[from - 1] = 'AWY-SS'; const p = onHit(withHits(h), ball, bases, outs, [], {}); assert.ok(HITS.includes(p.play.code), 'a hit'); return start(p, from); };
+    for (const [name, ball, outs, on, off] of [['clearly drops', GAP, 0, 0.24, 0.4], ['not clear: halfway', LINER.CF, 0, 1.9, 1.9], ['in the air, two out', LINER.CF, 2, 0.05, 0.2], ['on the ground', G, 0, 0.2, 0.2], ['on the ground, two out', G, 2, 0.05, 0.2]]) {
+      near(go(W, ball, 1, outs), on, 0.0051, name); near(go({}, ball, 1, outs), off, 0.0051, name + ', without the words'); assert.strictEqual(go(W, ball, 2, outs), go({}, ball, 2, outs), name + ', from second');
+    }
+    for (const [w, ball, outs, read] of [['quick', LINER.CF, 2, 0.2], ['jump', GAP, 0, 0.4]]) assert.strictEqual(go({ [w]: 9 }, ball, 1, outs), go({ [w]: read }, ball, 1, outs), w + ': at contact at the soonest, never before');
+  });
+
+  t.test('step 7b2r5s (lever, off): left out, each of the three is 0 and the game goes on; none of them acts on a ball the infield plays or on the batter', () => {
+    const list = fair().slice(0, 1200), all = (h, bases) => plays(setup({ bases: bases, tune: (B3) => { B3.tune.BALL.clock = Object.assign({}, CLOCK4, { hits: Object.assign({}, HITS5M, h) }); } }), list).map((x) => x.p), on = ['AWY-SS', null, null], str = JSON.stringify;
+    const had = all({}, on), W = { jump: 0.16, quick: 0.15, tight: 0.18 }; assert.ok(str(all({ jump: 0, quick: 0, tight: 0 }, on)) === str(had), '0 is the same as left out');
+    assert.ok(str(all(W, [null, null, null])) === str(all({}, [null, null, null])), 'nobody on: nothing moves'); assert.ok(str(all(W, [null, 'AWY-SS', null])) === str(all({}, [null, 'AWY-SS', null])), 'a runner on second: nothing moves');
+    // Ball by ball, each game from the same luck: with a runner on first, only hits change.
+    let hits = 0, other = 0; const one = (h, c, outs) => plays(setup({ bases: on, outs: outs, tune: (B3) => { B3.tune.BALL.clock = Object.assign({}, CLOCK4, { hits: Object.assign({}, HITS5M, h) }); } }), [c])[0].p;
+    for (const c of list.slice(0, 160)) for (const outs of [0, 2]) { const a = one({}, c, outs), b = one(W, c, outs); if (['GO', 'FC', 'DP', 'E'].includes(a.code)) { other++; assert.ok(str(a) === str(b), a.code + ', ' + outs + ' out'); } else if (str(a) !== str(b)) { hits++; assert.ok(HITS.includes(a.code), a.code); } }
+    assert.ok(hits > 10 && other > 30, hits + ' ' + other);
+  });
+
   t.test('step 7b2r5a (lever, off): with hits left null, balls in play are what they were', () => {
     const list = fair().slice(0, 1500), all = (clock) => JSON.stringify(plays(setup({ bases: ['AWY-SS', 'AWY-2B', null], tune: (B3) => { B3.tune.BALL.clock = clock; } }), list).map((x) => x.p));
     assert.ok(all(CLOCK) === all(null));

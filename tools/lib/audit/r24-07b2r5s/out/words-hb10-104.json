@@ -1,0 +1,93 @@
+{
+ "words": {
+  "jump": "absent",
+  "quick": "absent",
+  "tight": "absent"
+ },
+ "plays": {
+  "a runner on first, under two out, no hit": {
+   "plays": 22585,
+   "jump": 0,
+   "quick": 0,
+   "tight": 0
+  },
+  "nobody on first, two out, no hit": {
+   "plays": 25241,
+   "jump": 0,
+   "quick": 0,
+   "tight": 0
+  },
+  "nobody on first, under two out, no hit": {
+   "plays": 62876,
+   "jump": 0,
+   "quick": 0,
+   "tight": 0
+  },
+  "nobody on first, two out, a hit, first to it: an outfielder": {
+   "plays": 5280,
+   "jump": 0,
+   "quick": 0,
+   "tight": 0
+  },
+  "a runner on first, two out, no hit": {
+   "plays": 15974,
+   "jump": 0,
+   "quick": 0,
+   "tight": 0
+  },
+  "nobody on first, under two out, a hit, first to it: an outfielder": {
+   "plays": 12982,
+   "jump": 0,
+   "quick": 0,
+   "tight": 0
+  },
+  "a runner on first, under two out, a hit, first to it: an outfielder": {
+   "plays": 5122,
+   "jump": 0,
+   "quick": 0,
+   "tight": 0
+  },
+  "nobody on first, two out, a hit, first to it: an infielder": {
+   "plays": 1023,
+   "jump": 0,
+   "quick": 0,
+   "tight": 0
+  },
+  "a runner on first, under two out, a hit, first to it: an infielder": {
+   "plays": 861,
+   "jump": 0,
+   "quick": 0,
+   "tight": 0
+  },
+  "a runner on first, two out, a hit, first to it: an outfielder": {
+   "plays": 3553,
+   "jump": 0,
+   "quick": 0,
+   "tight": 0
+  },
+  "nobody on first, under two out, a hit, first to it: an infielder": {
+   "plays": 2470,
+   "jump": 0,
+   "quick": 0,
+   "tight": 0
+  },
+  "a runner on first, two out, a hit, first to it: an infielder": {
+   "plays": 508,
+   "jump": 0,
+   "quick": 0,
+   "tight": 0
+  }
+ },
+ "outsideAPlay": 0,
+ "onAnyOtherPlay": 0,
+ "leftWhenItSays": {
+  "jump": 0,
+  "quick": 0
+ },
+ "leftAtContact": {
+  "jump": 0,
+  "quick": 0
+ },
+ "problems": 0,
+ "first": []
+}
