@@ -1,9 +1,7 @@
 # 7b2f7 (624): the 66 cells (outs of 100, past 8; 598a's gate 4) with the rows a fit has seen taken out: 2024-25's list less every row joined to an odd game, those joined to an even one twice; 2024 and 2025 also alone; the whole list beside. Controls: CTL (P0 for MLB, another draw; today's against it).   run.py cells7.py ARM-NAME .. [CTL]
 import sys; V_=[a for a in sys.argv[1:] if a!='CTL']; CT='CTL' in sys.argv; sys.argv=['x','P0-M','YEARS=2024,2025,2026']
 from sec import *; import ruler
-A0=pd.read_pickle('/root/w/oaa.pkl'); J=pd.read_pickle('/root/w/j.pkl'); KEY=['y','id','pos','sx','sy','ix','iy','ft','side','ev','hit','out','err']; J=J.rename(columns={'stand':'side'}); J['ev']=J.mph; J['odd']=J.game_pk%2
-k=lambda d:pd.util.hash_pandas_object(d[KEY].assign(**{c:pd.to_numeric(d[c]).astype(float) for c in KEY if c!='side'}),index=False).values
-g=pd.Series(J.odd.values,k(J)); g=g[~g.index.duplicated(keep=False)]; h=k(A0); o=g.reindex(h).values; dup=pd.Series(h).duplicated(keep=False).values; o=np.where(dup,np.nan,o)   # 1 odd, 0 even, nan: not joined
+A0=pd.read_pickle('/root/w/oaa.pkl'); o=pd.read_pickle('/root/w/oddrow.pkl').values   # 1 odd, 0 even, nan: not joined (odd7.py)
 def lst(y,clean):
     a=A0.assign(o=o); a=a[a.y.isin(y)&(a.way!='Back')&a.ft.notna()]; a=pd.concat([a[a.o!=1],a[a.o==0]]) if clean else a; a=a.copy(); a['R']=a.side=='R'; a['out']=(a.out==1)*1.; return a
 def mlb_(a,j): return put(a,[a.sx+7,a.sy-6.5,a.ix+7,a.iy-6.5],a.ft,a.way,j)
