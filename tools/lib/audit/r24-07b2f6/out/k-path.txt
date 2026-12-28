@@ -1,0 +1,10 @@
+through of 1,000, today's legs (error about .7): MLB's balls 2024-25, 2026 | g8's balls
+  the bare rule                                           167.4 168.1 ih 54.7 | 179.0 ih 57.8
+  rule and 579's left-over, a bell (615's MLB starts)     181.5 181.9 ih 63.7 | 190.1 ih 65.5
+  rule and MLB's left-over as shaped, first base too      176.9 176.4 ih 61.1 | 186.1 ih 63.4
+  our rule, scatter 0                                     168.0 168.3 ih 54.7 | 179.1 ih 57.7
+  4                                                       175.3 175.6 ih 58.0 | 183.9 ih 61.1
+  5                                                       178.7 179.2 ih 59.6 | 186.5 ih 62.9
+  6                                                       183.1 182.9 ih 61.7 | 190.1 ih 64.9
+  7.5                                                     189.8 189.1 ih 66.1 | 195.8 ih 69.0
+  7.5 (615)                                               189.3 189.2 ih 66.8 | 195.8 ih 69.0

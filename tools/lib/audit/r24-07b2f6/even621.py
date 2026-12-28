@@ -1,0 +1,6 @@
+# 7b2f6k (621): is the SPREAD about the rule the same whatever the pitch, count, score, outs, men on? across; deep, feet, squares out, both sides together.   python3 -W ignore even621.py
+import sys; sys.argv=['x']; from scat621 import *
+j=load((2024,2025,2026)); j['ph']=(j.ph=='R')*1.; j['k2']=j.k2*1.; j['st']=j.bs*10+j.outs_when_up; j=j[(j.d>40)&j.ph.notna()].copy(); z=c.reindex(j.ab); j['gap']=np.abs(z.bat_score.values-z.fld_score.values); j['late']=z.inning.values>=7; j['sp']=j.sp.fillna(27.)
+G=(('nobody on',lambda x:x.bs==0),('first only',lambda x:x.bs==1),('third on, under 2 outs',lambda x:(x.bs>=4)&(x.outs_when_up<2)),('two strikes',lambda x:x.k2==1),('fewer',lambda x:x.k2==0),('pitch 92 up',lambda x:x.release_speed>=92),('under 86',lambda x:x.release_speed<86),('late, within 1',lambda x:x.late&(x.gap<=1)),('4 runs apart',lambda x:x.gap>=4),('fast hitter 29 up',lambda x:x.sp>=29),('slow under 26',lambda x:x.sp<26),('ball through',lambda x:x.hit_location>=7))
+for p in (5,6,4,3):
+    x=pd.concat([(lambda y:y.assign(**dict(zip(('ra','rd'),rule(y)))))(j[(j.pos==p)&(j.R==s)&~((j.pos==3)&(j.bs%2==1)&(j.bs<4))].copy()) for s in (True,False)]); print(PS[p],'all %.1f; %.1f |'%(sd(x.ra),sd(x.rd)),' | '.join('%s %.1f; %.1f'%(n,sd(x.ra[g(x)]),sd(x.rd[g(x)])) for n,g in G if g(x).sum()>300))
