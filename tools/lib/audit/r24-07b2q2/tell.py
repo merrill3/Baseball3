@@ -1,5 +1,5 @@
-# 7b2q: the candidate's choice on the plays recorded in hb15 599 to 602 (nothing played): what to expect.   python3 -W ignore tell.py > out/tell.txt
-from hand import *; from math import erf
+# 7b2q2: tell.py of 7b2q with the floor at home, on hb15 599 to 606 as recorded (nothing played).   python3 -W ignore tell.py > out/tell.txt
+import sys; sys.path[:0]=['../r24-07b2q']; from hand import *; from math import erf
 Ph=np.vectorize(lambda z:.5*(1+erf(z/2**.5))); O=ours('hb15',[599,600,601,602,603,604,605,606]); T=O.nout.sum()
 r=np.random.default_rng(1); e=r.normal(size=(2,len(O))); late=(O.inning>=7)&(O['diff'].abs()<=1); f3=O.occ.isin([3,7]); f4=O.occ==7
 a2=O.pos.map({1:1.,3:.45}).fillna(.12)+O.pos.map({1:.4,3:.3}).fillna(0)*e[0]; new=np.where(f4&(O.m4>np.maximum(.12,.6-.55*late+.6*e[1])),4,np.where(f3&(O.c3==1)&(O.m3>.12),3,np.where(O.m2>a2,2,1)))
