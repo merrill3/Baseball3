@@ -1,0 +1,102 @@
+
+(2024, 2025) 3B 85 to 98 mph, our balls through charged by direction | outs of 100: MLB, ours, ours less MLB (error, MLB by fielders), MLB plays; feet for the fielder 0-5, 5-10, 10-15, 15-20, 20-30, all
+  hole     92   3 -89 (1)  457 |  83  26 -57 (2)  539 |  58  36 -23 (3)  457 |  23  15  -8 (3)  391 |  13   1 -12 (2)  222 |  59  15 -44 (1) 2070
+  line     90   0 -90 (1)  459 |  78  20 -58 (3)  339 |  36  34  -2 (3)  235 |   7  10  +3 (2)  152 |   2   0  -2 (1)  105 |  54  11 -43 (2) 1378
+  in       94  94  -1 (2)  188 |  91  92  +2 (1)  560 |  88  95  +6 (2)  452 |  90  96  +6 (2)  282 |  87  95  +8 (3)  181 |  89  95  +6 (1) 1722
+
+(2024, 2025) 3B 85 to 98 mph, our balls through charged to the nearest | outs of 100: MLB, ours, ours less MLB (error, MLB by fielders), MLB plays; feet for the fielder 0-5, 5-10, 10-15, 15-20, 20-30, all
+  hole     92   7 -85 (1)  457 |  83  26 -57 (2)  539 |  58  36 -22 (3)  457 |  23  15  -7 (3)  391 |  13   1 -12 (2)  222 |  59  17 -42 (1) 2070
+  line     90   0 -90 (2)  459 |  78  22 -56 (2)  339 |  36  36  +0 (3)  235 |   7  11  +4 (2)  152 |   2   0  -2 (1)  105 |  54  11 -43 (2) 1378
+  in       94  83 -11 (2)  188 |  91  92  +1 (1)  560 |  88  95  +6 (2)  452 |  90  96  +6 (2)  282 |  87  95  +8 (3)  181 |  89  94  +6 (1) 1722
+
+(2024, 2025) 3B 98 to 130 mph, our balls through charged by direction | outs of 100: MLB, ours, ours less MLB (error, MLB by fielders), MLB plays; feet for the fielder 0-5, 5-10, 10-15, 15-20, 20-30, all
+  hole     86  10 -76 (2)  474 |  76  38 -38 (2)  442 |  22  22  -0 (2)  385 |   9   5  -3 (2)  327 |   4   0  -4 (1)  239 |  40  12 -28 (2) 1871
+  line     88   5 -83 (2)  446 |  62  35 -27 (4)  219 |  13  23 +10 (2)  137 |   6   5  -1 (2)  100 |   3   0  -3 (2)   57 |  49  13 -36 (2) 1000
+  in       92  93  +0 (2)  170 |  86  92  +6 (2)  322 |  93  94  +1 (2)  175 |  87  97 +10 (4)   76 |          .          |  88  93  +5 (1)  773
+
+(2024, 2025) 3B 98 to 130 mph, our balls through charged to the nearest | outs of 100: MLB, ours, ours less MLB (error, MLB by fielders), MLB plays; feet for the fielder 0-5, 5-10, 10-15, 15-20, 20-30, all
+  hole     86  24 -63 (2)  474 |  76  42 -35 (2)  442 |  22  23  +0 (3)  385 |   9   5  -3 (1)  327 |   4   0  -3 (1)  239 |  40  15 -25 (1) 1871
+  line     88  11 -77 (2)  446 |  62  38 -24 (4)  219 |  13  24 +11 (2)  137 |   6   5  -1 (2)  100 |   3   0  -3 (2)   57 |  49  14 -35 (2) 1000
+  in       92  83  -9 (2)  170 |  86  91  +5 (2)  322 |  93  94  +1 (2)  175 |  87  97 +10 (4)   76 |          .          |  88  92  +4 (1)  773
+
+(2024, 2025) 3B, 85 up: his distance, 10 25 50 75 90 | share of his balls by side
+  all  hole        MLB    2    5   11   17   21 (46) | ours, by direction    8   12   17   22   28 (25) | nearest    9   12   16   20   24 (21)
+  all  line        MLB    1    3    8   15   23 (27) | ours, by direction    7   12   17   22   30 (17) | nearest    9   13   18   24   32 (17)
+  all  in          MLB    4    6   10   15   20 (26) | ours, by direction    7   10   12   16   19 (59) | nearest    7    9   12   16   19 (62)
+  all  every side  MLB    2    5   10   16   21 (100) | ours, by direction    7   10   14   18   24 (100) | nearest    8   10   14   18   23 (100)
+  v R  hole        MLB    2    5   11   16   20 (46) | ours, by direction    8   12   17   22   27 (24) | nearest    9   12   16   20   23 (20)
+  v R  line        MLB    1    3    7   13   17 (26) | ours, by direction    7   11   15   20   24 (14) | nearest    8   12   16   21   25 (14)
+  v R  in          MLB    4    6   10   15   20 (28) | ours, by direction    7   10   12   16   19 (62) | nearest    7   10   12   16   19 (66)
+  v R  every side  MLB    2    5    9   15   19 (100) | ours, by direction    7   10   14   18   22 (100) | nearest    8   10   13   17   21 (100)
+  v L  hole        MLB    3    7   13   19   24 (50) | ours, by direction    8   12   17   24   31 (28) | nearest    9   12   17   21   26 (26)
+  v L  line        MLB    2    5   14   30   39 (32) | ours, by direction   10   15   22   31   39 (25) | nearest   11   16   24   33   42 (25)
+  v L  in          MLB    4    7   10   15   22 (18) | ours, by direction    7    9   13   17   22 (46) | nearest    7    9   13   17   22 (49)
+  v L  every side  MLB    3    6   12   20   28 (100) | ours, by direction    8   11   16   23   31 (100) | nearest    8   11   15   22   29 (100)
+
+(2024, 2025) SS 85 to 98 mph, our balls through charged by direction | outs of 100: MLB, ours, ours less MLB (error, MLB by fielders), MLB plays; feet for the fielder 0-5, 5-10, 10-15, 15-20, 20-30, all
+  hole             .          |  88   3 -84 (3)  188 |  76  43 -33 (3)  209 |  51  47  -5 (4)  225 |  21  10 -11 (3)  208 |  61  14 -47 (2) 1020
+  middle   93   0 -93 (2)  135 |  93   5 -89 (2)  182 |  87  39 -47 (2)  244 |  78  44 -34 (2)  252 |  35  15 -20 (2)  558 |  56  13 -42 (1) 1565
+  in       99  14 -85 (1)  114 |  96  89  -8 (1)  598 |  96  96  -0 (1)  728 |  94  97  +3 (1)  757 |  89  97  +8 (1)  639 |  93  96  +2 (1) 2981
+
+(2024, 2025) SS 85 to 98 mph, our balls through charged to the nearest | outs of 100: MLB, ours, ours less MLB (error, MLB by fielders), MLB plays; feet for the fielder 0-5, 5-10, 10-15, 15-20, 20-30, all
+  hole             .          |  88   3 -85 (2)  188 |  76  38 -38 (3)  209 |  51  46  -5 (4)  225 |  21   9 -12 (3)  208 |  61  13 -48 (2) 1020
+  middle           .          |  93   5 -88 (2)  182 |  87  41 -45 (2)  244 |  78  46 -31 (3)  252 |  35  15 -20 (2)  558 |  56  13 -42 (1) 1565
+  in       99  14 -85 (1)  114 |  96  88  -9 (1)  598 |  96  96  -0 (1)  728 |  94  97  +3 (1)  757 |  89  97  +8 (1)  639 |  93  95  +2 (1) 2981
+
+(2024, 2025) SS 98 to 130 mph, our balls through charged by direction | outs of 100: MLB, ours, ours less MLB (error, MLB by fielders), MLB plays; feet for the fielder 0-5, 5-10, 10-15, 15-20, 20-30, all
+  hole     90   1 -90 (2)  339 |  83  21 -61 (2)  380 |  68  45 -22 (3)  308 |  27  35  +7 (3)  236 |   8   5  -2 (2)  208 |  57  18 -39 (1) 1476
+  middle   94   2 -92 (2)  346 |  89  25 -63 (2)  382 |  75  41 -34 (3)  326 |  40  29 -11 (3)  337 |  14   8  -6 (2)  579 |  47  13 -34 (1) 2135
+  in       93  81 -12 (2)  174 |  93  92  -1 (1)  470 |  95  95  +1 (1)  481 |  93  97  +4 (2)  360 |  86  97 +10 (3)  216 |  92  95  +3 (1) 1721
+
+(2024, 2025) SS 98 to 130 mph, our balls through charged to the nearest | outs of 100: MLB, ours, ours less MLB (error, MLB by fielders), MLB plays; feet for the fielder 0-5, 5-10, 10-15, 15-20, 20-30, all
+  hole     90   2 -88 (2)  339 |  83  21 -62 (2)  380 |  68  42 -26 (3)  308 |  27  31  +4 (3)  236 |   8   4  -4 (2)  208 |  57  16 -41 (1) 1476
+  middle   94   5 -89 (2)  346 |  89  28 -61 (2)  382 |  75  43 -32 (3)  326 |  40  30 -10 (3)  337 |  14   7  -7 (1)  579 |  47  13 -33 (1) 2135
+  in       93  63 -29 (2)  174 |  93  92  -2 (1)  470 |  95  95  +1 (1)  481 |  93  97  +4 (1)  360 |  86  97 +10 (3)  216 |  92  95  +3 (1) 1721
+
+(2024, 2025) SS, 85 up: his distance, 10 25 50 75 90 | share of his balls by side
+  all  hole        MLB    3    6   12   19   22 (24) | ours, by direction   12   17   22   29   35 (14) | nearest   13   18   23   28   33 (15)
+  all  middle      MLB    4   10   18   25   30 (37) | ours, by direction   14   19   25   32   39 (19) | nearest   14   20   25   31   36 (19)
+  all  in          MLB    5    9   14   19   24 (40) | ours, by direction   11   14   18   23   27 (67) | nearest   11   14   18   23   27 (66)
+  all  every side  MLB    4    8   15   21   27 (100) | ours, by direction   11   15   20   25   31 (100) | nearest   11   15   20   25   31 (100)
+  v R  hole        MLB    2    6   12   18   21 (23) | ours, by direction   12   17   22   27   33 (14) | nearest   13   17   22   27   32 (16)
+  v R  middle      MLB    4    9   17   25   30 (36) | ours, by direction   13   19   25   32   39 (17) | nearest   14   19   25   30   35 (16)
+  v R  in          MLB    5    9   13   18   23 (42) | ours, by direction   11   14   18   22   26 (69) | nearest   11   14   18   22   26 (68)
+  v R  every side  MLB    4    8   14   20   26 (100) | ours, by direction   11   15   19   24   30 (100) | nearest   11   15   19   24   30 (100)
+  v L  hole        MLB    3    7   12   20   24 (26) | ours, by direction   13   18   25   32   40 (14) | nearest   14   19   25   31   36 (14)
+  v L  middle      MLB    4   11   20   27   31 (38) | ours, by direction   14   20   26   33   39 (24) | nearest   15   21   27   32   37 (24)
+  v L  in          MLB    6    9   14   20   25 (36) | ours, by direction   11   14   19   24   29 (62) | nearest   11   14   19   24   29 (62)
+  v L  every side  MLB    4    9   16   23   28 (100) | ours, by direction   11   15   21   27   34 (100) | nearest   12   15   21   27   33 (100)
+
+(2024, 2025) 2B 85 to 98 mph, our balls through charged by direction | outs of 100: MLB, ours, ours less MLB (error, MLB by fielders), MLB plays; feet for the fielder 0-5, 5-10, 10-15, 15-20, 20-30, all
+  middle   96   0 -96 (1)  229 |  93   6 -87 (1)  323 |  86  46 -40 (2)  309 |  63  45 -18 (4)  330 |  25  18  -8 (2)  537 |  56  16 -40 (2) 1926
+  first    98   2 -96 (1)  224 |  94  12 -82 (2)  283 |  90  40 -50 (2)  334 |  78  47 -31 (3)  323 |  52  32 -20 (3)  382 |  78  23 -55 (1) 1592
+  in               .          |  99  93  -6 (0)  385 |  99  97  -3 (0)  471 |  99  98  -1 (1)  471 |  95  98  +3 (1)  588 |  97  97  +0 (0) 2175
+
+(2024, 2025) 2B 85 to 98 mph, our balls through charged to the nearest | outs of 100: MLB, ours, ours less MLB (error, MLB by fielders), MLB plays; feet for the fielder 0-5, 5-10, 10-15, 15-20, 20-30, all
+  middle           .          |  93   7 -87 (2)  323 |  86  47 -38 (2)  309 |  63  47 -17 (3)  330 |  25  17  -8 (2)  537 |  56  16 -40 (2) 1926
+  first            .          |  94  12 -83 (1)  283 |  90  38 -52 (2)  334 |  78  43 -34 (2)  323 |  52  26 -27 (3)  382 |  78  19 -59 (1) 1592
+  in      100  23 -77 (0)  132 |  99  93  -6 (1)  385 |  99  97  -3 (0)  471 |  99  98  -1 (1)  471 |  95  98  +3 (1)  588 |  97  97  +0 (0) 2175
+
+(2024, 2025) 2B 98 to 130 mph, our balls through charged by direction | outs of 100: MLB, ours, ours less MLB (error, MLB by fielders), MLB plays; feet for the fielder 0-5, 5-10, 10-15, 15-20, 20-30, all
+  middle   94   3 -90 (1)  444 |  89  32 -57 (2)  524 |  74  38 -36 (3)  395 |  39  25 -13 (3)  419 |   7   8  +1 (1)  661 |  47  13 -34 (1) 2628
+  first    96   4 -91 (1)  398 |  92  25 -68 (1)  479 |  80  43 -37 (2)  403 |  50  34 -15 (3)  327 |  21  17  -4 (3)  309 |  68  20 -48 (1) 1950
+  in       98  81 -18 (1)  107 |  99  93  -5 (1)  335 |  97  95  -2 (1)  323 |  98  97  -0 (1)  242 |  94  97  +3 (2)  201 |  97  96  -1 (1) 1220
+
+(2024, 2025) 2B 98 to 130 mph, our balls through charged to the nearest | outs of 100: MLB, ours, ours less MLB (error, MLB by fielders), MLB plays; feet for the fielder 0-5, 5-10, 10-15, 15-20, 20-30, all
+  middle   94   9 -85 (1)  444 |  89  36 -53 (2)  524 |  74  40 -33 (2)  395 |  39  27 -12 (3)  419 |   7   7  +0 (1)  661 |  47  14 -33 (1) 2628
+  first    96  11 -85 (1)  398 |  92  24 -69 (1)  479 |  80  40 -40 (2)  403 |  50  30 -19 (3)  327 |  21  12  -9 (2)  309 |  68  16 -52 (1) 1950
+  in       98  66 -32 (1)  107 |  99  93  -6 (1)  335 |  97  95  -2 (1)  323 |  98  97  -0 (1)  242 |  94  97  +3 (2)  201 |  97  96  -1 (1) 1220
+
+(2024, 2025) 2B, 85 up: his distance, 10 25 50 75 90 | share of his balls by side
+  all  middle      MLB    4    8   17   24   30 (42) | ours, by direction   13   18   25   31   38 (21) | nearest   14   19   25   31   36 (20)
+  all  first       MLB    3    7   13   19   24 (31) | ours, by direction   13   18   24   31   38 (14) | nearest   14   19   25   32   39 (16)
+  all  in          MLB    5    9   14   20   25 (27) | ours, by direction   10   13   18   23   27 (65) | nearest   10   13   18   23   27 (63)
+  all  every side  MLB    4    8   15   22   27 (100) | ours, by direction   11   15   20   25   32 (100) | nearest   11   15   20   26   32 (100)
+  v R  middle      MLB    4    9   18   26   30 (41) | ours, by direction   14   19   26   33   39 (25) | nearest   15   20   26   32   37 (25)
+  v R  first       MLB    3    8   14   22   27 (31) | ours, by direction   14   20   27   35   43 (14) | nearest   15   21   28   36   44 (16)
+  v R  in          MLB    6    9   15   22   27 (28) | ours, by direction   11   14   19   24   29 (61) | nearest   11   14   19   24   29 (59)
+  v R  every side  MLB    4    9   16   23   29 (100) | ours, by direction   11   15   21   28   35 (100) | nearest   12   16   21   28   35 (100)
+  v L  middle      MLB    3    8   15   23   29 (43) | ours, by direction   12   17   24   30   37 (19) | nearest   13   18   23   29   34 (17)
+  v L  first       MLB    3    6   12   18   22 (30) | ours, by direction   12   17   22   28   34 (13) | nearest   13   18   23   29   34 (17)
+  v L  in          MLB    5    9   14   19   24 (27) | ours, by direction   10   13   17   22   26 (68) | nearest   10   13   17   22   26 (67)
+  v L  every side  MLB    4    7   14   20   26 (100) | ours, by direction   11   14   19   24   30 (100) | nearest   11   14   19   24   29 (100)

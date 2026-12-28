@@ -122,3 +122,4 @@ TWO MORE QUESTIONS
   - **The damper is too strong, but it isn't nought:** MLB's degrees an inch from 73 to 94 mph go 1.41 to 1.51 (2026: 1.47 to 1.49, flat); the rule's go 1.37 to 1.57.
   - **No arc:** MLB's steps between bands of place don't steepen at the ends (right v left slider 1.65 1.62 1.61 1.60 1.54 from deep to far out).
   - **2026's plane:** our files and the bat session's are on the front plane in every year (572b, 576), so that part doesn't apply.
+- **Corrected after the bench (581, 581a):** with the pitch and hitter held, breaking balls move two thirds as far as fastballs by count (the raw middles above overstate it); inside one kind of pitch MLB's speed power is .3 to .5, so the damper is wrong over all kinds and not inside one; ours makes slow swings too (4.6 of 100 at 50 to 60 mph against MLB's 3.6). m9, built from the sizes on MLB alone, fails the rule; the two 10ths didn't move.
