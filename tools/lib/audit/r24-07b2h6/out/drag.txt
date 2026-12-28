@@ -1,0 +1,9 @@
+drag of four-seamers put in play (only differences count), by year: all but Tampa Bay, Athletics, Denver | roofs mostly closed (MIA HOU TEX AZ)
+   2024 35445 0.3350 (0.0001) | 0.3494 (0.0003)
+   2025 35524 0.3445 (0.0002) | 0.3595 (0.0004)
+   2026 34511 0.3365 (0.0002) | 0.3490 (0.0004)
+by month 3/4 5 6 7 8 9
+   2024 0.3421 0.3375 0.3323 0.3296 0.3325 0.3351 | roofs 0.3497 0.3538 0.3473 0.3468 0.3478 0.3509 (error .001)
+   2025 0.3505 0.3489 0.3436 0.3392 0.3403 0.3433 | roofs 0.3595 0.3638 0.3627 0.3610 0.3539 0.3561 (error .001)
+   2026 0.3481 0.3389 0.3290 0.3269 0.3342 0.3393 | roofs 0.3575 0.3511 0.3443 0.3403 0.3476 0.3499 (error .001)
+18 months: carry against drag, r -0.97, -3.8 ft for .01 of drag; within each month of the year (warmth out) r -0.99, -3.2 ft

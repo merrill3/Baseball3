@@ -1,0 +1,11 @@
+# 7b2h6 (602): MLB's fair balls in the air, 2024 to 2026, no bunts, with Savant's distance, the bat's climb, park, date, what became of them: /root/w/f.pkl.   python3 -I prep.py
+import pandas as pd,numpy as np,glob; from multiprocessing import Pool
+C='game_pk game_date at_bat_number batter pitcher events des stand home_team launch_speed launch_angle hc_x hc_y hit_distance_sc hit_location attack_angle attack_direction swing_path_tilt bat_speed bb_type type game_type'.split()
+def one(f): d=pd.read_csv(f,low_memory=False,encoding='utf-8-sig',usecols=C); return d[d.type=='X']
+if __name__=='__main__':
+    with Pool(4) as P: d=pd.concat(P.map(one,sorted(glob.glob('/root/w/bip/bip-*.csv'))),ignore_index=True).drop_duplicates(['game_pk','at_bat_number'])
+    d=d[~d.des.fillna('').str.contains(r'\bbunt')&(d.game_type=='R')].copy(); d['y']=d.game_date.str[:4].astype(int); d['mo']=d.game_date.str[5:7].astype(int); d['R']=d.stand=='R'; s=np.where(d.R,-1.,1.); g=np.degrees(np.arctan2(d.hc_x-126,205-d.hc_y)); d['f']=g; d['p']=g*s; d['far']=2.375*np.hypot(d.hc_x-126,205-d.hc_y)
+    d['aa']=d.attack_angle; d['ev']=d.launch_speed; d['la']=d.launch_angle; d['dist']=pd.to_numeric(d.hit_distance_sc,errors='coerce'); d['hit']=d.events.map({'single':1,'double':2,'triple':3,'home_run':4}).fillna(0).astype(int); d['hr']=(d.hit==4)*1; d['err']=d.events.eq('field_error'); d['out']=(d.hit==0)&~d.err; d['loc']=d.hit_location; d['park']=d.home_team; d['offwall']=d.des.fillna('').str.contains('wall')
+    d['foul']=d.des.fillna('').str.contains('foul territory')
+    print('all balls in play by year',d.groupby('y').size().to_dict(),'homers of 100',(100*d.groupby('y').hr.mean()).round(2).to_dict()); d.attrs={}
+    d=d[d.ev.notna()&d.la.between(8,62)].drop(columns='stand hc_x hc_y hit_distance_sc launch_speed launch_angle attack_angle home_team hit_location type game_type'.split()).reset_index(drop=True); d.to_pickle('/root/w/f.pkl'); q=d[d.ev>=85]; print(len(d),len(q)); print(q.groupby('events').agg(n=('ev','size'),known=('dist',lambda x:round(100*x.notna().mean())),less=('dist',lambda x:(x-q.far[x.index]).median())).query('n>50')); print(q.groupby('y')[['dist','p','aa']].agg(lambda x:x.notna().mean()).round(3)); print(q.park.value_counts().to_dict())

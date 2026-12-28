@@ -1,0 +1,27 @@
+all, year less the three years' middle: {2024: ' +1.0 (0.1)', 2025: ' -1.9 (0.1)', 2026: ' +0.9 (0.1)'}
+by launch, 14-20 20-25 25-30 30-35 35-40 40-50 50-60, MLB less ours
+   2024  -3.0  -1.7  +0.1  -0.9  -1.9  -2.8  -0.8
+   2025  -4.8  -5.0  -3.5  -3.1  -4.4  -4.2  -1.5
+   2026  -4.2  -3.5  -0.9  -0.5  -0.6  -1.5  +1.5
+homers' own country, 98 up, 24 to 34: middle, 10th, 90th
+   2024  -0.1  +0.3  -1.6
+   2025  -3.0  -4.0  -3.5
+   2026  +0.4  -0.6  -0.5
+by month 3/4 5 6 7 8 9
+   2024  -2.0 (0.2)  -0.6 (0.3)  +2.3 (0.3)  +3.1 (0.3)  +2.7 (0.2)  +0.9 (0.3)
+   2025  -4.9 (0.3)  -4.2 (0.3)  -1.1 (0.3)  +0.6 (0.3)  -0.1 (0.3)  -0.9 (0.3)
+   2026  -3.7 (0.3)  -0.8 (0.3)  +4.0 (0.3)  +4.5 (0.3)  +2.4 (0.3)  +0.2 (0.3)
+parks
+  roof mostly closed (MIA HOU TEX AZ)     +2.5 (0.2)  +0.1 (0.3)  +3.1 (0.3)
+  sometimes (TOR MIL SEA)                 -0.1 (0.3)  -2.1 (0.3)  +0.3 (0.3)
+  open, same park all three years         +0.9 (0.1)  -2.4 (0.1)  +0.0 (0.1)
+  Tampa Bay                               +3.3 (0.5)  -5.8 (0.6)  +5.2 (0.5)
+  Athletics                               -2.3 (0.6)  +6.3 (0.7)  +7.0 (0.7)
+  2025 less the other two, each park, ft: 0 25 50 75 100 -5.6 -4.3 -3.0 -1.7 +2.1 parks below 0: 25 of 27
+same hitter: 2025 less 2024 -3.0 (0.2) on 335 hitters | 2026 less 2025 +2.8 (0.2) on 326 hitters | 2026 less 2024 -0.1 (0.2) on 279 hitters
+held: the ball only 2025 less 2024 -3.03 (0.16); 2026 less 2024 -0.49 (0.16)
+held: park x month 2025 less 2024 -2.99 (0.15); 2026 less 2024 -0.44 (0.15)
+held: park x month and hitter 2025 less 2024 -3.04 (0.16); 2026 less 2024 -0.32 (0.17)
+  roofed parks 2025 less 2024 -2.33 (0.34); 2026 less 2024 +0.77 (0.35)
+error with games as the unit: about 0.24
+the bat's climb by year (it feeds the flight), middle {2024: np.float64(11.06), 2025: np.float64(11.01), 2026: np.float64(11.08)} ; carry with one climb for all: spread of year means would move under .5 ft a degree at 20 to 25 only
