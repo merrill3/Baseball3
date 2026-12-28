@@ -4,7 +4,7 @@ H=os.path.dirname(os.path.abspath(__file__)); q=pd.read_pickle('/root/w/q.pkl');
 CE=[(40,60,-91,-30),(60,70,-91,-30),(70,80,-91,-30),(80,90,-91,-30),(60,70,-30,-15),(70,80,-30,-15),(80,90,-30,-15),(90,100,-91,-15)]; q=q[(q.la<=-30)|(q.la<-15)&(q.ev>=60)].reset_index(drop=True)
 q[['ev','lj','q','aa','R','b','far']].assign(R=lambda x:1.-x.R).values.astype('f4').tofile('/root/w/t/race.in')
 def H_(off,T1,h,s=.5,b0=.05):
-    a=off-T1; y=h.astype(bool); G=np.arange(-3,3.01,.02); p=b0+(1-b0)*norm.cdf((a[:,None]+G)/s); v=-np.where(y[:,None],np.log(p),np.log1p(-p+1e-12)).sum(0); return G[v.argmin()]
+    a=off-T1; y=h.astype(bool); G=np.arange(-1,6.01,.02); p=b0+(1-b0)*norm.cdf((a[:,None]+G)/s); v=-np.where(y[:,None],np.log(p),np.log1p(-p+1e-12)).sum(0); return G[v.argmin()]
 print('mph, launch | arm: plays, hits of 100; the clock\'s ball + hands, the truth, the lean | our hands: catch to release (middle), and all of it past the ball (with what the throw takes over 110 ft/s)')
 for n in sys.argv[1:]:
     J=[subprocess.Popen(['node',H+'/race.js','/root/w/c65-race',n,'/root/w/t/race.in','/root/w/t/race.%d'%i,str(i),'4']) for i in range(4)]; assert not any(p.wait() for p in J)

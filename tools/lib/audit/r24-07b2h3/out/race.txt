@@ -1,5 +1,5 @@
 mph, launch | arm: plays, hits of 100; the clock's ball + hands, the truth, the lean | our hands: catch to release (middle), and all of it past the ball (with what the throw takes over 110 ft/s)
-  g3     40- 60, -91 to -30:  1067 43.2 | 3.00 3.33 -0.33 | 1.13; ball 2.20, hands by the clock 0.80
+  g3     40- 60, -91 to -30:  1067 43.2 | 3.32 3.33 -0.01 | 1.13; ball 2.20, hands by the clock 1.12
   g3     60- 70, -91 to -30:  1712 22.2 | 3.00 3.12 -0.12 | 1.05; ball 2.10, hands by the clock 0.90
   g3     70- 80, -91 to -30:  1886 11.4 | 2.68 2.95 -0.27 | 0.98; ball 1.96, hands by the clock 0.72
   g3     80- 90, -91 to -30:  1806  7.6 | 2.50 2.82 -0.32 | 0.92; ball 1.90, hands by the clock 0.60
@@ -7,11 +7,27 @@ mph, launch | arm: plays, hits of 100; the clock's ball + hands, the truth, the 
   g3     70- 80, -30 to -15:  1868  3.5 | 2.16 2.69 -0.53 | 0.90; ball 1.80, hands by the clock 0.36
   g3     80- 90, -30 to -15:  2716  3.9 | 2.30 2.52 -0.22 | 0.83; ball 1.70, hands by the clock 0.60
   g3     90-100, -91 to -15:  3711  3.7 | 2.24 2.42 -0.18 | 0.80; ball 1.65, hands by the clock 0.59
-  s125   40- 60, -91 to -30:  1188 22.1 | 2.96 3.09 -0.13 | 1.04; ball 2.05, hands by the clock 0.91
-  s125   60- 70, -91 to -30:  1820  9.0 | 2.58 2.92 -0.34 | 0.98; ball 1.95, hands by the clock 0.63
-  s125   70- 80, -91 to -30:  1911  5.3 | 2.38 2.79 -0.41 | 0.94; ball 1.86, hands by the clock 0.52
-  s125   80- 90, -91 to -30:  1809  4.5 | 2.30 2.74 -0.44 | 0.90; ball 1.86, hands by the clock 0.44
-  s125   60- 70, -30 to -15:  1486  5.3 | 2.36 2.84 -0.48 | 0.95; ball 1.90, hands by the clock 0.46
-  s125   70- 80, -30 to -15:  1876  3.9 | 2.22 2.69 -0.47 | 0.89; ball 1.80, hands by the clock 0.42
-  s125   80- 90, -30 to -15:  2747  3.6 | 2.28 2.55 -0.27 | 0.85; ball 1.70, hands by the clock 0.58
-  s125   90-100, -91 to -15:  3884  3.8 | 2.24 2.51 -0.27 | 0.82; ball 1.70, hands by the clock 0.54
+  sk     40- 60, -91 to -30:  1093 41.3 | 3.30 3.30 +0.00 | 1.12; ball 2.20, hands by the clock 1.10
+  sk     60- 70, -91 to -30:  1700 22.9 | 3.00 3.15 -0.15 | 1.06; ball 2.10, hands by the clock 0.90
+  sk     70- 80, -91 to -30:  1876 14.7 | 2.80 3.02 -0.22 | 1.01; ball 2.00, hands by the clock 0.80
+  sk     80- 90, -91 to -30:  1819 10.6 | 2.68 2.98 -0.30 | 0.98; ball 2.00, hands by the clock 0.68
+  sk     60- 70, -30 to -15:  1461  8.3 | 2.56 2.95 -0.39 | 0.99; ball 1.95, hands by the clock 0.61
+  sk     70- 80, -30 to -15:  1872  4.1 | 2.26 2.80 -0.54 | 0.93; ball 1.85, hands by the clock 0.41
+  sk     80- 90, -30 to -15:  2798  3.4 | 2.24 2.68 -0.44 | 0.89; ball 1.80, hands by the clock 0.44
+  sk     90-100, -91 to -15:  4061  3.7 | 2.24 2.65 -0.41 | 0.87; ball 1.80, hands by the clock 0.44
+  s15    40- 60, -91 to -30:  1188 22.7 | 2.98 3.11 -0.13 | 1.05; ball 2.05, hands by the clock 0.93
+  s15    60- 70, -91 to -30:  1817 10.3 | 2.64 2.94 -0.30 | 0.99; ball 1.95, hands by the clock 0.69
+  s15    70- 80, -91 to -30:  1913  5.8 | 2.40 2.83 -0.43 | 0.95; ball 1.90, hands by the clock 0.50
+  s15    80- 90, -91 to -30:  1825  5.0 | 2.36 2.80 -0.44 | 0.92; ball 1.90, hands by the clock 0.46
+  s15    60- 70, -30 to -15:  1478  5.5 | 2.38 2.87 -0.49 | 0.96; ball 1.90, hands by the clock 0.48
+  s15    70- 80, -30 to -15:  1883  3.6 | 2.22 2.72 -0.50 | 0.91; ball 1.85, hands by the clock 0.37
+  s15    80- 90, -30 to -15:  2773  3.2 | 2.24 2.60 -0.36 | 0.86; ball 1.75, hands by the clock 0.49
+  s15    90-100, -91 to -15:  3987  3.5 | 2.22 2.56 -0.34 | 0.84; ball 1.75, hands by the clock 0.47
+  a15    40- 60, -91 to -30:  1021 48.7 | 3.40 3.37 +0.03 | 1.14; ball 2.25, hands by the clock 1.15
+  a15    60- 70, -91 to -30:  1680 25.0 | 3.04 3.15 -0.11 | 1.06; ball 2.10, hands by the clock 0.94
+  a15    70- 80, -91 to -30:  1893 13.0 | 2.74 2.98 -0.24 | 0.99; ball 1.96, hands by the clock 0.78
+  a15    80- 90, -91 to -30:  1819  8.5 | 2.56 2.83 -0.27 | 0.93; ball 1.90, hands by the clock 0.66
+  a15    60- 70, -30 to -15:  1467  7.8 | 2.52 2.92 -0.40 | 0.98; ball 1.95, hands by the clock 0.57
+  a15    70- 80, -30 to -15:  1880  3.6 | 2.24 2.73 -0.49 | 0.91; ball 1.85, hands by the clock 0.39
+  a15    80- 90, -30 to -15:  2750  3.6 | 2.26 2.54 -0.28 | 0.84; ball 1.70, hands by the clock 0.56
+  a15    90-100, -91 to -15:  3761  3.6 | 2.22 2.44 -0.22 | 0.81; ball 1.65, hands by the clock 0.57
