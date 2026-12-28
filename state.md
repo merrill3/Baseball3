@@ -24731,6 +24731,7 @@ Scored line by line in `r24-07b2r4b/plan.md`. **The main one was wrong:** I said
 - **Nothing from 569 part 2 goes into 7b2r5.** Part 1 (Deception) stands as written.
 
 
+
 ## 570. Step 7b2r4c: the outfielder's catch-to-release (paper). The game already has one, .93 s, and MLB's plays ask for the same. Third's clock isn't hiding anything: four tests agree the tag-up to third is timed right. **Home is still the odd one, by .33 s or more, and still has no cause.** Found on the way, a slip of mine in 561: its price for a tag-up counted the outs before the catch (Dec 28, 2026; a cloud session on `claude/r24-07b2r4`; paper and a scratch copy, nothing in `js/`)
 
 **The question behind this step rested on a misreading** (the architect's, checked and agreed by them): `tagTimes` (`ball.js:1355`) has `free.t + fd.xfer + turn`, and `xfer` is .95 s in left and right, .90 in center. The .05 s in 569 is only the constant inside `throwTime`.
@@ -24868,6 +24869,7 @@ Line by line in `r24-07b2r4c/plan.md`: mostly right. Wrong: how often he goes to
 - **Checks after the merge:** paper only; the session's checksum `7aa3cff8`; nothing in `js/` came with it; the tree searched for merge markers, none.
 - **Order now:** 7b2f6 (the infield) on paper, with 570b (ten minutes) and then **7b2g1h (the bat's last paper pass)** · outside question 8, corrected, to the owner after 570b · 7b2r5 built when it is answered and tested · 7b2f5 · the rest as 569.
 
+
 ### 570b. A slow throw home, or many throws home that never become a play? **The plays can't tell the two apart.** Home's seconds can be anything from 0 to +.4 if enough throws are no play. What does stop a big share is the runners' own choices (Dec 28, 2026; the architect's candidate; paper only)
 **First, a word that misled:** the fit's "never" is the share of *runners who never go*, whatever the seconds. It isn't a ceiling on outs. The share of throws that never become a play was **0 at both bases** in 561 and 570. Below both are free at each base, with no cap. Runners who never go: about 1 of 100 at home and 2 at third; it matters little.
 
@@ -24924,3 +24926,25 @@ Line by line in `r24-07b2r4c/plan.md`: mostly right. Wrong: how often he goes to
 - **Outside question 8, corrected:** `docs/overhaul/r24/gemini/throw-home-2.md`, every number from 570 and 570b's logged runs, with what is ruled out and how. It says what the first answer already gave (no published tag time or count of cut throws; a slide costs .05 s; a one-hop throw about nothing) and what of it fell with the wrong input, and asks for a new split, for anything indirect that bounds the catcher's part and the no-play throws, and for a way to measure it ourselves. *A runner having to stop on third while one going home needn't was in the first question too; no data of mine can size it (.05 to .15 s would come off the gap).*
 - **A merge marker caught by the new search:** `r24-07b2r4c/plan.md` conflicted in this merge; the session's file taken.
 - **Order now:** 7b2f6 (the infield) and **7b2g1h (the bat's last paper pass)** on paper · outside question 8, corrected, with the owner · 7b2r5 built when it is answered and tested · 7b2f5 · the rest as 569.
+
+### 570d. Do outfielders throw softer to the plate than to third? **No: a little harder,** on singles. On flies Savant's running plays don't list second to third, so I can't say. And few close throws home are soft (Dec 28, 2026; the architect's question; read off files already here, 2024 to 2026)
+**How it's read.** Savant lists each throw's speed, not its base. I take the base from plays where one lone runner could be thrown out at only one place (a runner on third alone, second alone, first alone), he tried, and the game's clock had it within .75 s. *So some throws in it went to second behind him.* Share of the thrower's listed arm strength, 10 50 90:
+
+| Throw | Home | To third | Home less third, mean |
+|---|---|---|---|
+| **A single, all** | 971: .62 **.97** 1.06 | 1,546: .63 **.85** 1.01 | **+.058 (.007)** |
+| under 230 ft | 27: .50 .94 1.04 | 735: .59 .82 1.01 | +.025 (.042) |
+| 230 to 270 | 588: .61 .98 1.06 | 720: .69 .86 1.01 | +.037 (.009) |
+| 270 up | 356: .67 .94 1.05 | 91: .78 .91 .98 | +.006 (.012) |
+| **Thrown out there** (the base is sure) | 197: .97 1.03 1.08 | 80: .92 1.00 1.05 | +.034 (.007) |
+| **A caught fly** | 224: .80 **1.02** 1.07 | not listed | |
+
+- **So a softer throw isn't home's .33 to .42 s.** At 250 ft, .037 harder makes the ball arrive about .1 s *sooner*, so on singles the puzzle grows by that much.
+- **Soft throws (under .75 of his figure) are few on close flies home:** 6 of 100 within .2 s (71 throws), 10 of 100 from .2 to .6 s (103); 28 of 100 when he makes it easily (248). *A throw lobbed in or to a cutoff man is a "no play"; a hard one that is cut off or off line isn't seen here. It leans the way 570b did: a small share.*
+
+Tool: `hard70.py`; printed in `out/hard.txt`. Nothing in `js/`.
+
+### 570e. The architect's ruling on 570d, and the question checked by the session that holds the plays before it goes out (Dec 28, 2026)
+- **570d accepted and merged (paper).** **Throws home aren't softer: on singles, at the same length, they are .01 to .04 of the thrower's listed arm harder than throws to third** (medians .97 and .85 of his figure; thrown out there 1.03 and 1.00). On caught flies home 1.02; no throws to third on flies to compare. Soft throws home on close flies: 6 to 10 of 100. *My guess (a softer or flatter throw home) is out on singles, and at 250 ft the puzzle grows by about .1 s there.*
+- 🚩 **"Check, don't trust" turned on my own question, and it found six things** (the session's list): a gather of .5 s on hits that isn't in the fitted clock; "singles or doubles" where the table is singles; two tables printed on the game's clock under a description of the fitted one; depth rows that cover 3,958 plays, not 4,508; "65 of 100 no play at home fits as well" without saying it needs 80 of 100 at third too; the turn's rule (30 to 120 degrees off his run). **All six are mended in `gemini/throw-home-2.md`.** *From here every outside question is read against the tables by the session that made them before the owner gets it.*
+- **Not checked by anybody but me:** the arm-strength percentiles by field, and that tries and outs at one depth don't change with other runners on (`r24arch/home566.py`).
