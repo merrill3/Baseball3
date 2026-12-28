@@ -20,3 +20,7 @@ Fit on 2024 and 2025; 2026 apart. Settings named on every table.
 
 **570b, told before measuring** (a slow throw home, or many throws home that never become a play): with a no-play share free at each base, home falls from +.43 to +.25 to +.40 with a share of 10 to 40 of 100; 0 to 5 points better; they lean on each other hard. A share that costs X fits like the ceiling. The outs by seconds: too few tries under -.4 s to tell for sure.
 *Got:* home anywhere from 0 to +.4 fits within 4 points, with 72 down to 18 no-play throws of 100 (wider than told); they lean on each other hard: right. The gain is at **third** (+13 to +21), not home (+.3): not told. A share that costs X: no better than the shift, right. The outs by seconds can't tell: right.
+
+**570g, told before measuring** (the outside answer's six tests):
+1. An even delay the runner sees and our clock doesn't is already in 561's fit: its "luck" (about .5 s on flies) moves both his choice and the race. So the old fit gives made-up runners with it back at home +.2 and third +.1 within .06; only with the luck held at nothing does it climb to +.4 and order the cells by boldness. A skewed one: home and third each fall by its average (about .1), the gap moves under .08, under 4 points gained, and the plays can't fix its size.
+2. By field: no order the reader's way that both spans of years show. Without a man on third, third's offset rises by up to .1. The bases' feet: home -.10, third -.08, the gap -.02. Second's lead 4 to 6 ft over first's instead of 3.5: .02 to .1 s.
