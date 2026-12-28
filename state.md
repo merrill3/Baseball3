@@ -29277,6 +29277,18 @@ Turn at which half the undercut balls are foul, by where the bat points (-21 -11
 
 Fair balls' launch holds (over 50: 10.9, 10.9, 10.6 of 100). The pair gates' moves are luck: they read the bat, which this doesn't touch.
 
+### 5b. The same rows written the way MLB's are (ruling 615a: infielders' balls on their 15 ft squares; `written.py`, every ball of 24 seasons matched)
+| of 1,000 in the wrong 5 degrees, 2024 25 26 | `g8` | `cA` | `cH` | `cHA` |
+|---|---|---|---|---|
+| hard low, right: exact | 70 70 73 | 52 52 56 | 68 68 70 | 52 53 55 |
+| **written as MLB's** | **79 79 83** | **65 59 69** | **77 76 80** | **67 61 70** |
+| hard low, left: exact | 56 59 53 | 54 57 50 | 56 60 52 | 51 58 48 |
+| **written as MLB's** | **64 68 65** | **58 65 58** | **61 66 61** | **55 64 55** |
+
+- **Touched: only low balls' wrong 5 degrees,** 3 to 15 worse. So 610's 52 to 56 for `cA` reads 59 to 69; its gain stays (14 to 20 right, 3 to 7 left). `cF`'s 52 49 52 reads 62 55 62.
+- **Not touched:** line drives and flies (within 1); the middle direction by the pitch's height (within .5 degrees); balls within 5 degrees of a line (within 6 of 1,000, low balls only); every foul-or-fair row (a foul has no mark). No comparison between candidates changes.
+- By the way, hard flies within 5 degrees of the other line, right: 36 of 1,000 on `g8`, 26 with the word, MLB 20 24 17.
+
 ### 6. What cancels
 - **Direction against launch.** Refit the steer rule with the word and hard low balls reach 52 49 52 (with `cA` 45 40 46), **but 15 of 100 fair balls go up past 50 degrees against 11, and runs fall to 4.01: refused (`cF`).** Weigh launch in the same fit and low balls go back to 93. So today's launch matches MLB partly because the wrong balls are kept: **who is met how far off center (`hit.broad`, `hit.top`, the slip) must be fitted again together with this.**
 - Deep against far out in fouls; topped (too many) against undercut (too few) among deep ones; hard flies better against soft flies worse; `cA`'s extra strikeouts against this one's fewer.
