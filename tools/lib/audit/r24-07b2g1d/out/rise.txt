@@ -1,0 +1,34 @@
+## (2024, 2025) touched: degrees an inch of rise | an inch of break toward him | a mph (each beside the others)
+   four-seam  RvR +0.18(0.01) -0.02 +0.12 | RvL +0.24(0.01) -0.11 +0.11 | LvL +0.18(0.02) -0.03 +0.12 | LvR +0.20(0.01) -0.12 +0.16
+   sinker     RvR +0.09(0.01) -0.04 +0.20 | RvL +0.19(0.01) -0.05 +0.16 | LvL +0.12(0.01) -0.05 +0.13 | LvR +0.16(0.01) -0.06 +0.20
+   cutter     RvR +0.13(0.01) +0.00 +0.08 | RvL +0.12(0.02) -0.02 +0.02 | LvL      .                | LvR +0.10(0.01) +0.01 +0.05
+   slider     RvR +0.08(0.01) -0.02 +0.08 | RvL +0.11(0.01) -0.00 +0.14 | LvL +0.08(0.02) -0.04 +0.14 | LvR +0.06(0.01) -0.00 +0.15
+   curve      RvR +0.04(0.01) -0.03 +0.23 | RvL +0.07(0.02) +0.03 +0.27 | LvL      .                | LvR +0.06(0.01) +0.00 +0.26
+   change     RvR +0.08(0.01) +0.07 +0.06 | RvL +0.11(0.01) +0.01 +0.19 | LvL      .                | LvR +0.10(0.01) +0.00 +0.08
+## (2024, 2025) missed: degrees an inch of rise | an inch of break toward him | a mph (each beside the others)
+   four-seam  RvR +0.15(0.02) +0.01 +0.61 | RvL +0.14(0.02) -0.06 +0.39 | LvL      .                | LvR +0.14(0.02) -0.09 +0.28
+   sinker     RvR +0.08(0.02) -0.05 +0.22 | RvL      .                | LvL      .                | LvR      .               
+   cutter     RvR +0.06(0.03) -0.00 +0.09 | RvL      .                | LvL      .                | LvR +0.11(0.03) -0.08 -0.07
+   slider     RvR +0.07(0.01) +0.04 +0.11 | RvL +0.08(0.02) +0.02 +0.12 | LvL +0.10(0.02) +0.04 +0.17 | LvR +0.04(0.02) -0.00 +0.20
+   curve      RvR +0.02(0.03) +0.07 +0.40 | RvL      .                | LvL      .                | LvR +0.01(0.02) +0.00 +0.62
+   change     RvR +0.01(0.02) +0.09 +0.14 | RvL +0.11(0.02) -0.02 +0.40 | LvL      .                | LvR +0.08(0.01) +0.01 +0.23
+## (2024, 2025) all swings: degrees an inch of rise | an inch of break toward him | a mph (each beside the others)
+   four-seam  RvR +0.18(0.01) -0.02 +0.19 | RvL +0.24(0.01) -0.12 +0.17 | LvL +0.18(0.02) -0.04 +0.16 | LvR +0.20(0.01) -0.12 +0.19
+   sinker     RvR +0.08(0.01) -0.04 +0.24 | RvL +0.18(0.01) -0.03 +0.20 | LvL +0.11(0.01) -0.07 +0.20 | LvR +0.14(0.01) -0.05 +0.22
+   cutter     RvR +0.11(0.01) -0.01 +0.09 | RvL +0.10(0.02) -0.02 -0.00 | LvL      .                | LvR +0.11(0.01) -0.00 +0.02
+   slider     RvR +0.08(0.01) +0.00 +0.14 | RvL +0.09(0.01) +0.01 +0.20 | LvL +0.10(0.01) -0.02 +0.20 | LvR +0.06(0.01) +0.00 +0.23
+   curve      RvR +0.03(0.01) +0.01 +0.32 | RvL +0.06(0.01) +0.06 +0.44 | LvL      .                | LvR +0.04(0.01) +0.01 +0.39
+   change     RvR +0.05(0.01) +0.06 +0.17 | RvL +0.12(0.01) +0.00 +0.30 | LvL      .                | LvR +0.09(0.01) +0.03 +0.17
+his usual rise for the kind +0.098 (0.003), this throw against it +0.156 (0.004) | break toward: usual -0.038, this throw -0.036
+  held as well: nothing more       rise +0.113 (0.002) | break -0.034 | speed +0.053
+  held as well: angle down         rise +0.117 (0.002) | break -0.034 | speed +0.057 | itself -0.063
+  held as well: climb of the bat   rise +0.105 (0.002) | break -0.043 | speed +0.043 | itself +0.195
+  held as well: swing tilt         rise +0.102 (0.002) | break -0.028 | speed +0.064 | itself +0.112
+  held as well: bat speed          rise +0.112 (0.002) | break -0.035 | speed +0.048 | itself +0.087
+  held as well: swing length       rise +0.040 (0.002) | break -0.096 | speed -0.024 | itself +10.295
+  held as well: side where met     rise +0.112 (0.002) | break -0.036 | speed +0.055 | itself -0.229
+  held as well: surprise           rise +0.113 (0.002) | break -0.034 | speed +0.053 | itself -0.008
+  held as well: two strikes        rise +0.113 (0.002) | break -0.034 | speed +0.052 | itself +0.049
+steps of rise (cells held), direction, middle taken off:
+   touched     -30: -1.79 -12: -1.64 -8: -1.39 -4: -0.98 0: -0.69 4: -0.34 8: -0.02 11: +0.42 14: +0.91 17: +1.55
+   all swings  -30: -1.82 -12: -1.59 -8: -1.24 -4: -0.90 0: -0.63 4: -0.33 8: +0.01 11: +0.39 14: +0.89 17: +1.61

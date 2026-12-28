@@ -1,0 +1,93 @@
+## (2026,) 226249 touched swings, error of a cell about 0.07
+nothing                                        cells apart 0.91 degrees (rms); worst -1.6 curve LvR | a swing left 5.610
+      four-seam  RvR +1.33  RvL +0.48  LvL +0.95  LvR +1.25
+      sinker     RvR -0.46  RvL +0.03  LvL -0.92  LvR +0.51
+      cutter     RvR -0.10  RvL -0.54  LvL -0.35  LvR -0.09
+      slider     RvR -0.47  RvL -0.28  LvL -1.02  LvR -0.51
+      curve      RvR -0.86  RvL -1.26  LvL -1.80  LvR -1.59
+      change     RvR +0.59  RvL -1.21  LvL -0.60  LvR -1.06
+surprise, -log his share in the count          cells apart 0.91 degrees (rms); worst -1.6 curve LvR | a swing left 5.610
+      four-seam  RvR +1.32  RvL +0.47  LvL +0.94  LvR +1.24
+      sinker     RvR -0.46  RvL +0.04  LvL -0.92  LvR +0.52
+      cutter     RvR -0.10  RvL -0.53  LvL -0.35  LvR -0.08
+      slider     RvR -0.47  RvL -0.27  LvL -1.02  LvR -0.50
+      curve      RvR -0.84  RvL -1.25  LvL -1.78  LvR -1.58
+      change     RvR +0.61  RvL -1.21  LvL -0.58  LvR -1.07
+his share in the count                         cells apart 0.91 degrees (rms); worst -1.6 curve LvR | a swing left 5.610
+his share all counts                           cells apart 0.90 degrees (rms); worst -1.6 curve LvR | a swing left 5.609
+mph under what he expects in the count         cells apart 0.78 degrees (rms); worst -1.3 curve LvR | a swing left 5.609
+chance of a fastball in the count              cells apart 0.91 degrees (rms); worst -1.6 curve LvR | a swing left 5.609
+kind just seen                                 cells apart 0.91 degrees (rms); worst -1.6 curve LvR | a swing left 5.610
+surprise and two strikes                       cells apart 0.91 degrees (rms); worst -1.6 curve LvR | a swing left 5.608
+surprise x how slow                            cells apart 0.83 degrees (rms); worst -1.3 curve LvR | a swing left 5.609
+ -- how the pitch comes in
+gap to his fastball                            cells apart 0.80 degrees (rms); worst -1.3 curve LvR | a swing left 5.609
+speed                                          cells apart 0.64 degrees (rms); worst -1.1 sinker LvL | a swing left 5.605
+rise                                           cells apart 0.45 degrees (rms); worst +1.1 change RvR | a swing left 5.594
+break toward him                               cells apart 0.96 degrees (rms); worst -1.7 change RvL | a swing left 5.607
+angle across, toward him                       cells apart 0.92 degrees (rms); worst -1.4 slider LvL | a swing left 5.608
+angle down                                     cells apart 0.76 degrees (rms); worst +1.1 four-seam RvR | a swing left 5.606
+release point sideways                         cells apart 0.90 degrees (rms); worst -1.6 curve LvR | a swing left 5.609
+angle across, angle down, speed                cells apart 0.65 degrees (rms); worst -1.4 sinker LvL | a swing left 5.601
+      four-seam  RvR +0.69  RvL +0.37  LvL +0.34  LvR +0.82
+      sinker     RvR -0.97  RvL -0.22  LvL -1.45  LvR -0.00
+      cutter     RvR -0.32  RvL -0.07  LvL -0.54  LvR +0.07
+      slider     RvR -0.21  RvL +0.71  LvL -0.77  LvR +0.22
+      curve      RvR -0.12  RvL +0.15  LvL -1.16  LvR -0.35
+      change     RvR +0.89  RvL -0.58  LvL -0.26  LvR -0.76
+... and surprise                               cells apart 0.65 degrees (rms); worst -1.4 sinker LvL | a swing left 5.601
+rise, break, gap, release                      cells apart 0.59 degrees (rms); worst +1.5 change RvR | a swing left 5.590
+      four-seam  RvR +0.63  RvL -0.78  LvL +0.43  LvR +0.14
+      sinker     RvR -0.04  RvL -0.59  LvL -0.30  LvR +0.12
+      cutter     RvR +0.06  RvL -0.31  LvL +0.07  LvR +0.22
+      slider     RvR +0.08  RvL +0.80  LvL -0.30  LvR +0.68
+      curve      RvR +0.15  RvL +0.38  LvL -0.61  LvR +0.23
+      change     RvR +1.53  RvL -1.33  LvL +0.39  LvR -0.97
+... and surprise, two strikes                  cells apart 0.59 degrees (rms); worst +1.5 change RvR | a swing left 5.588
+      four-seam  RvR +0.64  RvL -0.77  LvL +0.44  LvR +0.15
+      sinker     RvR +0.01  RvL -0.53  LvL -0.25  LvR +0.18
+      cutter     RvR +0.07  RvL -0.31  LvL +0.07  LvR +0.22
+      slider     RvR +0.04  RvL +0.76  LvL -0.35  LvR +0.64
+      curve      RvR +0.12  RvL +0.35  LvL -0.64  LvR +0.21
+      change     RvR +1.48  RvL -1.36  LvL +0.31  LvR -0.99
+ -- with the rise held, what more helps
+rise                                           cells apart 0.45 degrees (rms); worst +1.1 change RvR | a swing left 5.592
+      four-seam  RvR +0.33  RvL -0.44  LvL -0.03  LvR +0.32
+      sinker     RvR -0.41  RvL +0.10  LvL -0.84  LvR +0.66
+      cutter     RvR +0.05  RvL -0.40  LvL -0.12  LvR -0.02
+      slider     RvR +0.25  RvL +0.45  LvL -0.30  LvR +0.20
+      curve      RvR +0.54  RvL +0.12  LvL -0.46  LvR -0.21
+      change     RvR +1.11  RvL -0.82  LvL -0.26  LvR -0.59
+rise and speed                                 cells apart 0.48 degrees (rms); worst +1.3 change RvR | a swing left 5.590
+rise and gap                                   cells apart 0.45 degrees (rms); worst +1.1 change RvR | a swing left 5.592
+rise and break toward him                      cells apart 0.59 degrees (rms); worst +1.5 change RvR | a swing left 5.589
+rise and surprise                              cells apart 0.45 degrees (rms); worst +1.1 change RvR | a swing left 5.592
+rise and mph under what he expects             cells apart 0.45 degrees (rms); worst +1.2 change RvR | a swing left 5.592
+rise and release sideways                      cells apart 0.45 degrees (rms); worst +1.1 change RvR | a swing left 5.592
+rise and angle across                          cells apart 0.47 degrees (rms); worst +1.1 change RvR | a swing left 5.591
+rise and two strikes                           cells apart 0.44 degrees (rms); worst +1.1 change RvR | a swing left 5.591
+rise, speed                                    cells apart 0.48 degrees (rms); worst +1.3 change RvR | a swing left 5.590
+      four-seam  RvR +0.05  RvL -0.60  LvL -0.17  LvR +0.05
+      sinker     RvR -0.67  RvL -0.09  LvL -0.98  LvR +0.41
+      cutter     RvR +0.10  RvL -0.22  LvL +0.08  LvR +0.02
+      slider     RvR +0.52  RvL +0.80  LvL +0.07  LvR +0.48
+      curve      RvR +0.86  RvL +0.51  LvL -0.05  LvR +0.15
+      change     RvR +1.32  RvL -0.48  LvL +0.12  LvR -0.37
+rise, one slope                                cells apart 0.50 degrees (rms); worst +1.1 curve RvR | a swing left 5.592
+rise x how fast                                cells apart 0.51 degrees (rms); worst +1.3 curve RvR | a swing left 5.590
+ -- the arc (what the swing did, not what the pitch was)
+swing length                                   cells apart 0.72 degrees (rms); worst -1.1 cutter RvL | a swing left 4.916
+      four-seam  RvR +0.71  RvL -0.00  LvL +0.79  LvR +0.76
+      sinker     RvR -1.03  RvL +0.20  LvL -1.14  LvR +0.90
+      cutter     RvR +0.21  RvL -1.14  LvL +0.29  LvR -0.55
+      slider     RvR +0.54  RvL -0.46  LvL +0.22  LvR -0.77
+      curve      RvR +0.86  RvL -0.55  LvL -0.06  LvR -1.04
+      change     RvR +0.78  RvL -0.66  LvL -0.22  LvR -0.64
+tilt                                           cells apart 0.88 degrees (rms); worst -1.5 curve LvR | a swing left 5.606
+length and tilt                                cells apart 0.70 degrees (rms); worst -1.2 cutter RvL | a swing left 4.912
+      four-seam  RvR +0.70  RvL -0.06  LvL +0.78  LvR +0.72
+      sinker     RvR -0.98  RvL +0.15  LvL -1.08  LvR +0.86
+      cutter     RvR +0.20  RvL -1.15  LvL +0.29  LvR -0.55
+      slider     RvR +0.56  RvL -0.45  LvL +0.27  LvR -0.74
+      curve      RvR +0.93  RvL -0.52  LvL +0.02  LvR -0.99
+      change     RvR +0.81  RvL -0.68  LvL -0.15  LvR -0.62
