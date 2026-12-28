@@ -1,0 +1,15 @@
+v0 MLB la whole degrees: 1.000 of rows; most 9.0; seasons most 9.90. Seasons' balls from 9.5 to 10: 1.6 of 100, through 604 of 1,000; without them the seasons read 201.7, not 208.1
+  share of low balls by launch, one degree each, 4 to 9 (MLB; seasons rounded to whole): 3.22 3.34 3.21 3.27 3.37 3.38 3.37 | 3.15 3.24 3.25 3.30 3.40 3.34 3.22
+v0 bench through 182, balls 303915; seasons 202, 152096
+  order R b ev la g : bench 182 | R -0.5 | b +0.3 | ev +0.4 | la -0.0 | g +7.8 | all five laid on: 189.6 | what the same balls still differ by +12.1
+  order g la ev b R : bench 182 | g +1.3 | la -1.0 | ev +1.9 | b -0.0 | R +5.9 | all five laid on: 189.6 | what the same balls still differ by +12.1
+  order ev la R g b : bench 182 | ev +0.7 | la -0.0 | R -0.6 | g +7.4 | b +0.5 | all five laid on: 189.6 | what the same balls still differ by +12.1
+means and spread: ev, la, |direction|:
+   MLB ev   66   78   91  100  105 la  -37  -20   -7    2    7 dir  -35  -23   -3   20   33 R 0.575 bases 0 1 more   57   19   25
+   seasons ev   65   78   91  100  105 la  -35  -20   -7    2    6 dir  -34  -23   -4   18   32 R 0.616 bases 0 1 more   57   19   24
+seasons less what the bench says for the same ball, of 1,000 in the band:
+   ev 0: -0 (n 10459) | 60: -1 (n 11920) | 70: +2 (n 20473) | 80: +9 (n 22405) | 88: +11 (n 26589) | 95: +6 (n 31403) | 102: +6 (n 28847)
+   la -90: -0 (n 11226) | -40: +2 (n 26990) | -20: +8 (n 27180) | -10: +3 (n 18303) | -5: +5 (n 21705) | 0: +8 (n 24076) | 5: +13 (n 22616)
+   g -46: +35 (n 14949) | -34: +1 (n 26950) | -21: +6 (n 26333) | -8: +3 (n 14894) | 0: -0 (n 20714) | 12: +9 (n 21840) | 25: +0 (n 26380)
+   b 0: +5 (n 86141) | 1: +7 (n 29627) | 2: +6 (n 36328)
+   R 0: +1 (n 58474) | 1: +9 (n 93622)

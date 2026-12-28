@@ -1,0 +1,24 @@
+feet that not leaving the park takes off the distance (error), and in the made worlds what I put in on those balls
+  own_ground all               +1.2 (1.3)  put in  -0.0 |  53870 balls, homers 26 of 100
+  own_ground launch 18 to 23  +13.8 (20.2)  put in  -0.0 |   6869 balls, homers 12 of 100
+  own_ground 24 to 28          +3.4 (3.7)  put in  -0.0 |   9461 balls, homers 25 of 100
+  own_ground 29 to 33          +0.5 (4.2)  put in  -0.0 |   6047 balls, homers 23 of 100
+  own_ground 34 to 40          +4.5 (11.5)  put in  -0.0 |   4965 balls, homers 9 of 100
+  own_5ft    all               +0.4 (1.5)  put in  -3.4 |  50316 balls, homers 27 of 100
+  own_5ft    launch 18 to 23  +17.5 (25.9)  put in  -3.9 |   5222 balls, homers 12 of 100
+  own_5ft    24 to 28          +3.3 (3.6)  put in  -3.6 |   8833 balls, homers 25 of 100
+  own_5ft    29 to 33          -2.5 (4.1)  put in  -3.3 |   5694 balls, homers 22 of 100
+  own_5ft    34 to 40         +21.7 (13.8)  put in  -3.1 |   4102 balls, homers 8 of 100
+  own_10ft   all               -2.5 (1.6)  put in  -6.6 |  46766 balls, homers 29 of 100
+  own_10ft   launch 18 to 23  +15.7 (30.5)  put in  -7.5 |   3670 balls, homers 11 of 100
+  own_10ft   24 to 28          +1.7 (4.0)  put in  -7.0 |   7635 balls, homers 25 of 100
+  own_10ft   29 to 33          +3.1 (5.7)  put in  -6.5 |   4788 balls, homers 22 of 100
+  own_10ft   34 to 40         +26.0 (36.3)  put in  -6.2 |   3346 balls, homers 8 of 100
+  mlb        all               -1.4 (0.7)  put in  -0.0 |  51386 balls, homers 27 of 100
+  mlb        launch 18 to 23   +1.4 (5.0)  put in  -0.0 |   6331 balls, homers 10 of 100
+  mlb        24 to 28          -0.6 (1.7)  put in  -0.0 |   9237 balls, homers 24 of 100
+  mlb        29 to 33          +4.0 (2.3)  put in  -0.0 |   5736 balls, homers 21 of 100
+  mlb        34 to 40          -0.2 (4.3)  put in  -0.0 |   4059 balls, homers 9 of 100
+  mlb        2024              -1.8 (1.5)
+  mlb        2025              -2.5 (1.5)
+  mlb        2026              -1.1 (1.9)
