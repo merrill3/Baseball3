@@ -23983,6 +23983,7 @@ Published runs: [MLB.com's Statcast records](https://www.mlb.com/news/speediest-
 - **It is the pitcher's, not only the pitch's:** four-seamer with sinker .71 alike, with slider .46, with changeup .37.
 - Told for a kind from the pitcher's *other* kinds, it is right on 2026 by .8 to 1.2 of its size (curves .2).
 - **It doesn't mend the cell:** it asks only -.10 in for left v left sinkers, +.05 right v right. *It is worth having for its own sake:* pitchers who are hard to time at the same speed. *Why (a hidden ball, arm action) is a guess.*
+- 🚩 **It touches an owner's choice.** The game once had a rating like this, Deception, and the owner retired it (`tune.js`: how much a pitcher fools hitters now comes from the pitches). *Deception was how well a pitch was read, this is only when it is met, but bringing in a pitcher's own trait is the owner's to decide.* I build nothing on it.
 
 **4. The door** (m5: form A, sideways past the fastball, the fastball against that hand's usual, each pitcher's own place; written down and pushed before scoring; one try)
 | Point | 63 pair gates: fail (past luck) | 2026 | Old 72 | 2026 |
