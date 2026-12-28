@@ -1,0 +1,8 @@
+// 7b2h2 (557): the lever reads the topspin off launch, climb and exit speed (spin.py's line, from bats drawn as MLB's). Is that what our own collision gives in games? The collision said again for every fair ball under 20 degrees in a day of games, its rim speed as rpm, beside the line's.   node spinread.js ARM.json [GAMES]
+const fs=require('fs'),path=require('path'),R=path.join(__dirname,'../../../..'),{loadCore}=require(R+'/tools/lib/load.js');let src=null;
+const rf=fs.readFileSync;fs.readFileSync=function(p,...a){let s=rf.call(fs,p,...a);if(String(p).endsWith('js/core/pitch.js')){s=String(s);const put=(x,y)=>{if(s.split(x).length!==2)throw Error('place '+x);s=s.replace(x,y);};
+put("return { la: Math.atan2(oz, ox) / RAD, ev: Math.hypot(ox, oz) };","return { la: Math.atan2(oz, ox) / RAD, ev: Math.hypot(ox, oz), rim: spin + 2.5 * slip };");put("    out.contact = { ev:","    out.rim57 = met.rim; out.metEv57 = met.ev; if (globalThis.see57) globalThis.see57(met, la, la - lift, ev);\n    out.contact = { ev:");}return s;};
+const B3=loadCore(),J=JSON.parse(rf(process.argv[2]));for(const k in J){const p=k.split('.'),l=p.pop();let o=B3.tune;for(const x of p)o=o[x];o[l]=J[k];}
+const Q=B3.tune.BALL.ground,O={};globalThis.see57=(m,la,aa,ev)=>{if(la>=20||ev<40)return;const c=m.rim*1.46667/.121*30/Math.PI,f=Math.max(Q.spinEnds[0],Math.min(Q.spinEnds[1],Q.spin[0]+Q.spin[1]*la+Q.spin[2]*aa+Q.spin[3]*ev)),b=la<-30?0:la<-15?1:la<-5?2:la<5?3:la<10?4:5;(O[b]=O[b]||[]).push([c,f]);};
+module.exports={B3,O};
+const {gameAt}=require(R+'/tools/replay.js');const g=[gameAt(B3,'R','toss'),gameAt(B3,'L','toss-L')];if(process.env.PLAY)require(process.env.PLAY);
