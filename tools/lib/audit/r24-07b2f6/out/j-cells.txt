@@ -1,0 +1,2 @@
+exact directions as played 198.2 | 610's cells: direction 193.6, with speed 192.3, with launch 189.8 | finer speed and launch 189.3 | the model 187.7
+Savant's writing as played 198.2 | 610's cells: direction 191.2, with speed 189.3, with launch 186.9 | finer speed and launch 186.1 | the model 187.1
