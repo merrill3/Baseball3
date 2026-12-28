@@ -1,0 +1,28 @@
+## (2024, 2025)
+  MLB  501 hitters: spread of the place inside a cell 6.4 in: the hitter's own 2.5, from swing to swing 5.9
+       points kept an inch, over .25 ft inside and short of 34: ball by ball 0.70, inside one hitter 0.95; from hitter to hitter (all balls) -0.20
+       corner sinkers    place with the hitter's own taken out 5..95 16.2 18.4 22.0 26.2 30.4 34.0 36.3 | sq up by it: 0-18 10 18-22 18 22-26 26 26-30 42 30-34 56 34-38 73 38-42 87 42-46 . 46-60 .
+       other sinkers     place with the hitter's own taken out 5..95 22.3 24.7 28.9 33.5 38.1 42.0 44.2 | sq up by it: 0-18 21 18-22 32 22-26 49 26-30 67 30-34 79 34-38 82 38-42 75 42-46 58 46-60 30
+       corner four-seam  place with the hitter's own taken out 5..95 19.6 21.8 25.3 29.2 33.1 36.6 38.7 | sq up by it: 0-18 11 18-22 21 22-26 32 26-30 46 30-34 65 34-38 78 38-42 87 42-46 83 46-60 .
+       other four-seam   place with the hitter's own taken out 5..95 25.0 27.4 31.2 35.4 39.6 43.4 45.6 | sq up by it: 0-18 31 18-22 33 22-26 51 26-30 67 30-34 79 34-38 86 38-42 85 42-46 72 46-60 43
+       r of a hitter's own place with how far from the body that hitter meets the ball sideways: 0.79
+  m8   418 hitters: spread of the place inside a cell 6.5 in: the hitter's own 0.1, from swing to swing 6.5
+       points kept an inch, over .25 ft inside and short of 34: ball by ball 2.13, inside one hitter 2.13; from hitter to hitter (all balls) -0.15
+       corner sinkers    place with the hitter's own taken out 5..95 15.3 18.2 22.4 27.1 31.7 36.0 38.2 | sq up by it: 0-18 0 18-22 1 22-26 39 26-30 82 30-34 93 34-38 94 38-42 91 42-46 . 46-60 .
+       other sinkers     place with the hitter's own taken out 5..95 20.8 23.8 28.7 34.2 39.6 44.5 47.4 | sq up by it: 0-18 0 18-22 1 22-26 41 26-30 81 30-34 90 34-38 92 38-42 90 42-46 79 46-60 16
+       corner four-seam  place with the hitter's own taken out 5..95 17.3 19.8 24.0 28.6 33.0 36.9 39.4 | sq up by it: 0-18 0 18-22 0 22-26 38 26-30 80 30-34 92 34-38 95 38-42 93 42-46 83 46-60 .
+       other four-seam   place with the hitter's own taken out 5..95 22.9 25.7 30.4 35.5 40.7 45.3 48.0 | sq up by it: 0-18 0 18-22 0 22-26 38 26-30 80 30-34 91 34-38 94 38-42 92 42-46 80 46-60 17
+## (2026,)
+  MLB  390 hitters: spread of the place inside a cell 6.4 in: the hitter's own 2.6, from swing to swing 5.8
+       points kept an inch, over .25 ft inside and short of 34: ball by ball 0.71, inside one hitter 0.95; from hitter to hitter (all balls) -0.20
+       corner sinkers    place with the hitter's own taken out 5..95 16.7 18.7 22.4 26.3 30.4 34.2 36.4 | sq up by it: 0-18 10 18-22 16 22-26 26 26-30 41 30-34 55 34-38 74 38-42 80 42-46 . 46-60 .
+       other sinkers     place with the hitter's own taken out 5..95 22.5 25.1 29.3 33.7 38.1 42.1 44.3 | sq up by it: 0-18 16 18-22 33 22-26 51 26-30 65 30-34 78 34-38 82 38-42 71 42-46 53 46-60 27
+       corner four-seam  place with the hitter's own taken out 5..95 19.7 21.9 25.4 28.9 33.0 36.4 38.7 | sq up by it: 0-18 11 18-22 19 22-26 30 26-30 44 30-34 60 34-38 75 38-42 79 42-46 . 46-60 .
+       other four-seam   place with the hitter's own taken out 5..95 24.8 27.2 30.9 35.1 39.3 43.0 45.2 | sq up by it: 0-18 22 18-22 32 22-26 48 26-30 64 30-34 78 34-38 84 38-42 84 42-46 69 46-60 42
+       r of a hitter's own place with how far from the body that hitter meets the ball sideways: 0.79
+  m8   356 hitters: spread of the place inside a cell 6.5 in: the hitter's own 0.1, from swing to swing 6.5
+       points kept an inch, over .25 ft inside and short of 34: ball by ball 2.17, inside one hitter 2.16; from hitter to hitter (all balls) 0.14
+       corner sinkers    place with the hitter's own taken out 5..95 15.6 18.0 22.2 26.9 31.7 35.8 38.2 | sq up by it: 0-18 0 18-22 0 22-26 37 26-30 80 30-34 94 34-38 96 38-42 92 42-46 . 46-60 .
+       other sinkers     place with the hitter's own taken out 5..95 21.0 23.9 29.0 34.5 39.9 44.7 47.4 | sq up by it: 0-18 0 18-22 1 22-26 40 26-30 81 30-34 91 34-38 92 38-42 90 42-46 80 46-60 18
+       corner four-seam  place with the hitter's own taken out 5..95 17.4 20.0 24.2 28.7 33.2 37.3 39.7 | sq up by it: 0-18 0 18-22 1 22-26 34 26-30 77 30-34 93 34-38 96 38-42 96 42-46 79 46-60 .
+       other four-seam   place with the hitter's own taken out 5..95 22.9 25.7 30.4 35.4 40.4 45.0 47.7 | sq up by it: 0-18 0 18-22 1 22-26 38 26-30 80 30-34 92 34-38 94 38-42 93 42-46 80 46-60 16

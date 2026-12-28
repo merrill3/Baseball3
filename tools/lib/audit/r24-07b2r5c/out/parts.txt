@@ -1,0 +1,22 @@
+MLB's flies through the game's parts: tries of 100, outs of 100 tries (MLB did 82.2, 2.3)
+  part A as built                                            86.9 2.6 | none out +4.3 one out +4.9 left +5.2 center +5.2 right +3.1  (less MLB)
+  luck .35 alone                                             85.7 2.6 | none out +2.8 one out +3.5 left +3.6 center +4.0 right +2.5  (less MLB)
+  the clock .08 s shorter alone                              84.8 3.0 | none out +2.0 one out +3.0 left +2.9 center +4.1 right +0.3  (less MLB)
+  he asks .04 s more alone                                   85.9 2.2 | none out +3.0 one out +3.9 left +4.0 center +4.5 right +1.7  (less MLB)
+  luck and clock                                             83.7 2.9 | none out +0.8 one out +1.6 left +1.6 center +2.6 right -0.2  (less MLB)
+  all three                                                  82.6 2.4 | none out -0.4 one out +0.5 left +0.5 center +2.0 right -1.4  (less MLB)
+  the turn at 570's fitted .34 (not the ruled .45) alone     86.6 2.8 | none out +3.8 one out +4.5 left +4.5 center +5.2 right +2.8  (less MLB)
+  the turn at .34 and luck .35                               85.1 2.7 | none out +2.3 one out +3.1 left +3.2 center +3.6 right +1.4  (less MLB)
+  the turn at .34, luck .35, over 50 degrees .12 shorter     84.3 2.7 | none out +1.4 one out +2.2 left +2.0 center +3.1 right +0.3  (less MLB)
+
+Statcast's distance less the chart's spot, ft: -1 -1 -0 1 1 (10 25 50 75 90), sd without the far 2 of 100 6.4; 4501 of 4508 flies have it
+  seconds to spare by the one less the other: sd 0.15, middle -0.00; the spread of plays 0.80 (chart) 0.81 (Statcast)
+  the chart (as all above)   clock -0.08 asks +0.04 luck 0.35 | ll -1170.5 | half go at +0.12, width 0.41
+  Statcast's distance        clock -0.10 asks +0.04 luck 0.34 | ll -1105.1 | half go at +0.14, width 0.40
+  the two halved             clock -0.10 asks +0.03 luck 0.34 | ll -1120.2 | half go at +0.14, width 0.38
+  launch 50 or less  chart     clock -0.04 asks +0.01 luck 0.41 | ll -929.2 | off by -1 -1 0 1 1 ft
+  launch 50 or less  Statcast  clock -0.08 asks +0.01 luck 0.38 | ll -877.6 | off by -1 -1 0 1 1 ft
+  launch 50 or less  halved    clock -0.07 asks +0.01 luck 0.38 | ll -891.7 | off by -1 -1 0 1 1 ft
+  over 50            chart     clock -0.13 asks +0.10 luck 0.32 | ll -225.2 | off by -9 -2 -1 -0 0 ft
+  over 50            Statcast  clock -0.12 asks +0.09 luck 0.33 | ll -222.5 | off by -9 -2 -1 -0 0 ft
+  over 50            halved    clock -0.12 asks +0.10 luck 0.32 | ll -220.8 | off by -9 -2 -1 -0 0 ft

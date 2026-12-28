@@ -1,0 +1,35 @@
+  TRUE clock -.12 asks 0 luck .34        clock -0.14 (0.01) asks -0.02 (0.02) luck 0.32 (0.01) | 4508 flies 132 outs | ll -1183.1
+  TRUE clock 0 asks +.12 luck .34        clock +0.00 (0.02) asks +0.10 (0.01) luck 0.32 (0.01) | 4508 flies  69 outs | ll -1047.9
+  TRUE clock 0 asks 0 luck .50           clock +0.01 (0.01) asks +0.02 (0.02) luck 0.51 (0.01) | 4508 flies  99 outs | ll -1392.3
+  ours, 549 to 554                       clock +0.01 (0.01) asks +0.01 (0.01) luck 0.03 (0.01) | 8217 flies 181 outs | ll -1136.6
+  MLB                                    clock -0.08 (0.02) asks +0.04 (0.02) luck 0.35 (0.03) | 4508 flies  85 outs | ll -1170.7
+  MLB 2024 and 2025                      clock -0.09 (0.02) asks +0.04 (0.02) luck 0.37 (0.02) | 3017 flies  60 outs | ll -803.8
+  MLB 2026                               clock -0.06 (0.04) asks +0.04 (0.04) luck 0.33 (0.03) | 1491 flies  25 outs | ll -365.2
+  MLB, luck held at 0.10                 clock -0.04 (0.03) asks +0.13 (0.02) luck 0.10 (0.00) | 4508 flies  85 outs | ll -1377.4
+  MLB, luck held at 0.25                 clock -0.08 (0.02) asks +0.07 (0.02) luck 0.25 (0.00) | 4508 flies  85 outs | ll -1197.1
+  MLB, luck held at 0.34                 clock -0.08 (0.02) asks +0.05 (0.02) luck 0.34 (0.00) | 4508 flies  85 outs | ll -1171.1
+  MLB, luck held at 0.42                 clock -0.07 (0.02) asks +0.03 (0.02) luck 0.42 (0.00) | 4508 flies  85 outs | ll -1176.9
+  MLB, luck held at 0.50                 clock -0.05 (0.02) asks +0.01 (0.02) luck 0.50 (0.00) | 4508 flies  85 outs | ll -1201.6
+  launch 50 or less (what 561 and 570 read) clock -0.04 (0.03) asks +0.01 (0.02) luck 0.41 (0.02) | 4003 flies  66 outs | ll -929.3
+  launch over 50 (they left out)         clock -0.12 (0.04) asks +0.11 (0.03) luck 0.31 (0.03) |  505 flies  19 outs | ll -225.4
+  launch 35 to 50                        clock -0.06 (0.03) asks +0.04 (0.03) luck 0.31 (0.04) | 1652 flies  36 outs | ll -487.2
+  launch 35 or less                      clock +0.03 (0.04) asks -0.03 (0.03) luck 0.50 (0.05) | 2471 flies  32 outs | ll -455.5
+  ran in (under 45)                      clock -0.06 (0.02) asks +0.10 (0.02) luck 0.31 (0.02) | 1111 flies  44 outs | ll -603.4
+  ... launch 35 or less                  clock +0.01 (0.04) asks +0.05 (0.05) luck 0.42 (0.05) |  370 flies  14 outs | ll -222.7
+  ... launch over 35                     clock -0.09 (0.03) asks +0.11 (0.03) luck 0.30 (0.03) |  741 flies  30 outs | ll -373.3
+  across or back (45 up)                 clock -0.03 (0.04) asks -0.04 (0.03) luck 0.44 (0.03) | 3397 flies  41 outs | ll -551.3
+  across (45 to 120)                     clock -0.03 (0.03) asks -0.02 (0.02) luck 0.43 (0.04) | 1857 flies  39 outs | ll -516.8
+  left                                   clock -0.08 (0.04) asks +0.06 (0.03) luck 0.42 (0.05) | 1299 flies  26 outs | ll -395.9
+  center                                 clock -0.10 (0.04) asks +0.08 (0.04) luck 0.27 (0.03) | 1765 flies  18 outs | ll -299.3
+  right                                  clock -0.06 (0.03) asks +0.01 (0.03) luck 0.35 (0.03) | 1444 flies  41 outs | ll -464.2
+  none out                               clock -0.11 (0.05) asks -0.01 (0.03) luck 0.34 (0.03) | 1307 flies  14 outs | ll -318.7
+  one out                                clock -0.07 (0.02) asks +0.05 (0.02) luck 0.38 (0.03) | 3201 flies  71 outs | ll -850.2
+  behind by 3 or more                    clock -0.09 (0.07) asks +0.18 (0.07) luck 0.38 (0.03) |  557 flies   4 outs | ll -151.9
+  not behind by 3                        clock -0.08 (0.02) asks +0.02 (0.02) luck 0.34 (0.03) | 3951 flies  81 outs | ll -1008.7
+  slow (under 27)                        clock +0.02 (0.04) asks +0.06 (0.04) luck 0.38 (0.05) | 1542 flies  26 outs | ll -401.1
+  27 to 28.3                             clock -0.14 (0.03) asks +0.01 (0.03) luck 0.30 (0.02) | 1735 flies  41 outs | ll -427.7
+  fast (28.3 up)                         clock -0.15 (0.02) asks +0.07 (0.04) luck 0.35 (0.04) | 1377 flies  23 outs | ll -359.3
+  arm under 86                           clock -0.06 (0.06) asks +0.05 (0.05) luck 0.49 (0.07) | 1271 flies  20 outs | ll -327.9
+  arm 90 up                              clock -0.09 (0.03) asks +0.01 (0.02) luck 0.29 (0.03) | 1293 flies  33 outs | ll -336.8
+  under 250 ft                           clock -0.40 (0.17) asks +0.04 (0.06) luck 0.64 (0.15) |  669 flies  24 outs | ll -341.5
+  250 to 290 ft                          clock -0.06 (0.03) asks -0.02 (0.02) luck 0.42 (0.03) | 1112 flies  56 outs | ll -663.9

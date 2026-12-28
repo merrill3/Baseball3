@@ -1,0 +1,2 @@
+MLB   balls in play a team-game 10.93; with a man on third under two out 1.2977 (a man on second too: 49 of 100; launch over 20: 38.1 of 100); an outfielder catches 0.3199 a team-game, 24.7 of 100 of them
+ours  balls in play a team-game 25.19; with a man on third under two out 1.1325 (a man on second too: 42 of 100; launch over 20: 40.9 of 100); an outfielder catches 0.2933 a team-game, 25.9 of 100 of them
