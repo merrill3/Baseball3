@@ -1,0 +1,41 @@
+10 25 50 75 90, ft
+  caught by an outfielder, 20 degrees up        79166 | mark 238 268 305 339 365 | hit distance 239 270 307 341 366 | mark less it -1 -0 +0 +1 +1 | they go together r 0.93
+  caught, 5 to 20 degrees                       11022 | mark 271 288 309 332 352 | hit distance 276 291 311 333 353 | mark less it -1 -1 -0 +0 +1 | they go together r 0.83
+  hits, 20 to 35 degrees, singles, lines          972 | mark 206 228 254 278 306 | hit distance 175 202 233 258 292 | mark less it -1 +1 +24 +35 +46 | they go together r 0.90
+  hits, 20 to 35 degrees, singles, rest          7351 | mark 221 237 255 275 298 | hit distance 194 213 234 254 279 | mark less it -0 +2 +23 +34 +46 | they go together r 0.84
+  hits, 20 to 35 degrees, doubles, triples, lines   2230 | mark 243 278 310 331 344 | hit distance 222 258 294 326 340 | mark less it -1 -0 +1 +32 +47 | they go together r 0.84
+  hits, 20 to 35 degrees, doubles, triples, rest   5488 | mark 317 345 366 384 397 | hit distance 324 348 368 385 399 | mark less it -27 -1 -0 +0 +26 | they go together r 0.76
+  hits, 10 to 20, singles, lines                 1314 | mark 216 240 267 289 309 | hit distance 157 177 204 236 266 | mark less it +1 +39 +56 +77 +94 | they go together r 0.73
+  hits, 10 to 20, singles, rest                 24813 | mark 232 254 277 298 315 | hit distance 168 195 223 252 274 | mark less it +1 +37 +52 +74 +93 | they go together r 0.63
+  hits, 10 to 20, doubles, triples, lines        4534 | mark 229 256 287 315 331 | hit distance 169 189 221 259 289 | mark less it +0 +35 +58 +86 +115 | they go together r 0.55
+  hits, 10 to 20, doubles, triples, rest         5279 | mark 282 313 344 366 384 | hit distance 232 269 309 344 369 | mark less it -1 +0 +34 +58 +85 | they go together r 0.68
+  hits, 5 to 10, singles, lines                   311 | mark 198 221 248 271 290 | hit distance 92 107 127 151 172 | mark less it +61 +87 +114 +145 +173 | they go together r 0.26
+  hits, 5 to 10, singles, rest                  10087 | mark 214 236 257 275 292 | hit distance 98 113 135 163 194 | mark less it +65 +88 +114 +140 +161 | they go together r 0.38
+  hits, 5 to 10, doubles, triples, lines         1105 | mark 199 233 267 301 320 | hit distance 90 107 127 154 179 | mark less it +62 +92 +135 +172 +199 | they go together r 0.18
+  hits, 5 to 10, doubles, triples, rest           560 | mark 221 252 291 325 351 | hit distance 108 131 164 198 223 | mark less it +63 +92 +123 +151 +186 | they go together r 0.47
+  hits, 0 to 5, singles, lines                    248 | mark 186 219 246 267 280 | hit distance 48 54 66 84 96 | mark less it +105 +150 +176 +198 +215 | they go together r 0.19
+  hits, 0 to 5, singles, rest                    6816 | mark 186 227 250 267 282 | hit distance 48 55 68 83 97 | mark less it +108 +148 +177 +200 +217 | they go together r 0.12
+  hits, 0 to 5, doubles, triples, lines           851 | mark 182 240 276 307 321 | hit distance 48 54 65 81 92 | mark less it +115 +169 +207 +237 +258 | they go together r 0.08
+  hits, 0 to 5, doubles, triples, rest            178 | mark 179 230 257 286 319 | hit distance 51 59 74 93 105 | mark less it +87 +149 +179 +211 +235 | they go together r 0.20
+  hits, under 0, singles, lines                   363 | mark 182 208 236 256 275 | hit distance 6 9 18 30 39 | mark less it +163 +190 +214 +235 +255 | they go together r 0.20
+  hits, under 0, singles, rest                   8103 | mark 176 221 245 263 278 | hit distance 7 11 19 31 39 | mark less it +154 +199 +224 +242 +259 | they go together r -0.03
+  hits, under 0, doubles, triples, lines         1006 | mark 179 228 264 302 319 | hit distance 6 10 18 28 37 | mark less it +161 +208 +244 +279 +298 | they go together r 0.08
+  hits, under 0, doubles, triples, rest           143 | mark 163 217 246 270 293 | hit distance 5 7 15 28 37 | mark less it +146 +203 +228 +254 +277 | they go together r 0.10
+
+MLB's mark less where ours has it, by launch, lines and rest; before the wall in ours
+  under 5   lines   938 | -83 -41 -10 +15 +37 | r 0.31, a foot of ours is 0.68 ft of the mark | mark by exit speed, middle: 235 247 259 257; ours 231 254 273 284
+  under 5   rest   7780 | -98 -43 -14 +5 +19 | r 0.14, a foot of ours is 0.38 ft of the mark | mark by exit speed, middle: 231 241 247 250; ours 225 244 256 267
+  5 to 10   lines   403 | -70 -39 -12 +16 +40 | r 0.33, a foot of ours is 0.55 ft of the mark | mark by exit speed, middle: 222 243 266 275; ours 240 259 281 290
+  5 to 10   rest   5602 | -56 -33 -12 +8 +23 | r 0.36, a foot of ours is 0.64 ft of the mark | mark by exit speed, middle: 232 242 256 266; ours 235 252 266 277
+  10 to 20  lines  1113 | -56 -32 -11 +9 +24 | r 0.49, a foot of ours is 0.75 ft of the mark | mark by exit speed, middle: 237 260 282 298; ours 253 276 288 294
+  10 to 20  rest  13004 | -35 -13 +5 +19 +30 | r 0.58, a foot of ours is 0.88 ft of the mark | mark by exit speed, middle: 247 269 285 295; ours 248 265 281 287
+  20 to 35  lines   829 | -31 -16 -3 +10 +21 | r 0.79, a foot of ours is 0.92 ft of the mark | mark by exit speed, middle: 252 281 310 nan; ours 255 287 302 nan
+  20 to 35  rest   4142 | -19 -7 +4 +13 +21 | r 0.84, a foot of ours is 0.91 ft of the mark | mark by exit speed, middle: 258 283 332 379; ours 254 280 334 374
+
+low balls at the lines by the mark, how thick (a 15 ft step) and went: 120: 19, 63 | 135: 22, 68 | 150: 34, 91 | 165: 60, 70 | 180: 66, 68 | 195: 101, 60 | 210: 141, 63 | 225: 189, 59 | 240: 224, 70 | 255: 216, 74 | 270: 163, 71 | 285: 174, 87 | 300: 199, 95 | 315: 144, 99 | 330: 36, 100
+left by park: plays, went, mark under 215 ft of 100, middle mark
+   PIT 34 79 50 220 | NYM 37 76 38 229 | MIN 35 83 37 226 | ATH 49 82 37 240 | HOU 35 69 31 233 | SEA 36 92 31 239 | CLE 37 76 30 264 | AZ 44 89 30 304 | SD 42 88 29 264 | LAD 25 88 28 259 | CIN 40 88 25 268 | DET 32 88 25 237 | BAL 52 83 25 246 | NYY 34 94 24 251 | MIL 37 73 22 248 | BOS 28 71 21 262 | CHC 42 64 19 249 | LAA 37 89 19 287 | STL 32 75 19 268 | PHI 27 85 19 290 | TB 38 87 18 259 | KC 46 93 17 264 | TOR 35 71 17 265 | CWS 43 88 14 279 | SF 36 86 14 262 | TEX 40 72 12 293 | WSH 34 85 12 254 | MIA 39 85 10 302 | ATL 32 88 9 247
+   spread of parks, chi-square over 28: went 45, near marks 52
+right by park: plays, went, mark under 215 ft of 100, middle mark
+   NYY 28 64 46 219 | NYM 23 57 39 240 | WSH 18 72 28 246 | LAA 16 75 25 292 | AZ 25 64 24 253 | PHI 17 65 24 266 | ATH 34 65 24 257 | TOR 23 78 22 264 | HOU 19 37 21 248 | PIT 31 61 19 235 | DET 27 78 19 249 | CIN 28 64 18 273 | STL 23 70 17 271 | BOS 25 64 16 264 | CLE 26 81 15 257 | KC 33 76 15 265 | LAD 20 70 15 291 | MIA 29 69 14 266 | MIL 15 67 13 277 | SD 26 77 12 287 | CWS 37 70 11 267 | BAL 32 72 9 264 | MIN 26 77 8 250 | TEX 26 77 8 266 | CHC 27 41 7 262 | SEA 29 69 7 256 | TB 24 71 4 270 | ATL 35 51 3 262 | SF 19 63 0 251
+   spread of parks, chi-square over 28: went 34, near marks 54
