@@ -1,0 +1,5 @@
+line: -160.5, -146.6, 122.8, 6.2 | balls 7008 | left over (sd) 293
+-80 to -30  collision   5415  6188  7201  8276  9238 | new line   5317  6127  7161  8606 10295 | 557's line   4173  4975  6010  7292  8894 | over 5,000 rpm: collision 95 of 100
+-30 to -15  collision   2892  3634  4514  5321  5968 | new line   2843  3552  4387  5168  5832 | 557's line   1912  2762  3586  4293  4916 | over 5,000 rpm: collision 35 of 100
+-15 to -5   collision   1287  1932  2693  3447  4096 | new line   1331  1947  2684  3360  3928 | 557's line    333  1237  2070  2746  3301 | over 5,000 rpm: collision 2 of 100
+-5 to 5     collision   -334   374  1188  1966  2655 | new line   -159   554  1286  1980  2609 | 557's line  -1247  -162   752  1537  2176 | over 5,000 rpm: collision 0 of 100

@@ -1,0 +1,13 @@
+(2024, 2025) MLB: through of 100 at 60 70 80 90 100 up 1.6 4.1 11.4 24.1 39.4; of 1,000 193.7 (R 191.2 L 197.0) | steep 89.7; 90-100, 100 up steep, -15 to -5, -5 to 5: 90.1 89.1 77.3 60.7 | met 114 116 123 127 124 136 134 | hits an infielder has 18.3 10.3 7.1 6.7 7.2 8.9 | hits of all balls at -25 -10 -3 0: 7.8 17.7 27.0 33.6; an infielder's 4.5 6.2 6.0 7.3 | double plays 11.0 21.7 31.6 35.9 36.3 32.2; all 31.8 | P 69.2 | hits 26.4, infield 70.6 | hits on chops 40 60 70 80 29.9 22.3 14.1 8.7
+== g3     fails: thr_by, steep, launch, launch_all
+   through -1.3 -0.8 +0.9 +2.7 +3.6* | of 1,000 +15.8 (R +18.7 L +11.7) | steep -10.8; -8.3 -15.6 -5.2 +0.4 | met -13 -19 -11 -14 -7 -13 -10, mean -12.3
+   hits an infielder has, 40 60 70 80 90 100 up +3.9 -1.2 +0.4 +1.8 +1.0 -1.4 | by launch, all balls +7.7* +4.0* +2.3 +0.4; an infielder's +3.5* +1.2 +2.2 +0.9 | double plays +0.1 +2.2 +0.5 +0.5 -1.0 -3.7; all -0.8 | who, worst +4.0 | P -5.7 | reach 3 of 66, first 11 of 22
+   hits of 100 low balls +1.3, infield hits of 1,000 -3.1; by launch -91 -30 -15 -5 5 -5.3 +3.9 +1.5 -1.1 -2.2 | hits on chops -4.7 -8.7 -5.8 -2.5
+== m11    fails: met
+   through -1.2 -0.9 -0.4 -0.5 -0.1 | of 1,000 -4.9 (R -2.1 L -8.8) | steep -2.1; -1.5 -3.3 -0.2 +1.5 | met -14 -19 -13 -15 -10 -13 -11, mean -13.5
+   hits an infielder has, 40 60 70 80 90 100 up +2.4 -1.2 +0.4 +0.7 +0.8 -1.1 | by launch, all balls +1.9 +1.6 +1.7 +0.1; an infielder's +2.4 +1.5 +2.4 +1.0 | double plays -0.1 +1.5 -2.1 -0.6 -1.0 -2.5; all -1.2 | who, worst +4.4 | P -5.1 | reach 5 of 66, first 12 of 22
+   hits of 100 low balls -0.9, infield hits of 1,000 -3.7; by launch -91 -30 -15 -5 5 -5.8 +3.3 +2.1 -0.9 -2.3 | hits on chops -7.6 -9.2 -5.2 -3.3
+== m11r   fails: launch, launch_all, met, hits
+   through -1.2 -0.9 -0.3 +0.0 +0.6 | of 1,000 -1.6 (R +1.2 L -5.4) | steep -2.2; -1.5 -3.5 -0.5 +0.4 | met -13 -19 -13 -14 -10 -12 -11, mean -13.2
+   hits an infielder has, 40 60 70 80 90 100 up +2.9 -0.3 +2.7 +4.2 +5.0 +2.9 | by launch, all balls +4.6* +4.5* +4.6* +3.7*; an infielder's +5.4* +4.9* +6.0* +5.3* | double plays -0.1 +1.2 -2.7 -2.0 -2.7 -4.2; all -2.5 | who, worst +4.5 | P -5.1 | reach 3 of 66, first 12 of 22
+   hits of 100 low balls +1.8, infield hits of 1,000 +19.7; by launch -91 -30 -15 -5 5 -4.7 +7.9 +9.1 +7.2 +0.2 | hits on chops -7.2 -8.6 -4.4 -1.7

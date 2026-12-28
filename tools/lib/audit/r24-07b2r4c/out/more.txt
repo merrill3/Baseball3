@@ -1,0 +1,8 @@
+24-25 a hit's throw home over a fly's: -0.30 ll -5845.7 | -0.15 ll -5842.1 | +0.00 ll -5842.0 | +0.15 ll -5845.1 | +0.30 ll -5852.6 | best -0.07 (0.08)
+   at 0: home +0.43 third +0.10 (home less third +0.33) turn 0.35 hits +0.35 | luck 0.50 0.68 | errs third 0.33 home 0.16 | asks fly home +0.15 -0.08, fly third +0.30 +0.55, hits -0.18 +0.49 | ll -5842.0
+2026 a hit's throw home over a fly's: -0.30 ll -2742.0 | -0.15 ll -2739.9 | +0.00 ll -2741.1 | +0.15 ll -2741.9 | +0.30 ll -2745.9 | best -0.09 (0.12)
+   at 0: home +0.43 third +0.08 (home less third +0.35) turn 0.45 hits +0.33 | luck 0.48 0.67 | errs third 0.33 home 0.17 | asks fly home +0.09 -0.06, fly third +0.31 +0.66, hits -0.19 +0.46 | ll -2741.1
+24-25 third asks the price, no care | care +0.00 | home +0.44 third -0.04 (home less third +0.48) turn 0.36 hits +0.40 | luck 0.53 0.68 | errs third 0.31 home 0.24 | asks fly home +0.14 -0.08, fly third +0.00 +0.53, hits -0.18 +0.47 | ll -5873.2
+2026 third asks the price, no care | care +0.00 | home +0.43 third -0.15 (home less third +0.58) turn 0.49 hits +0.47 | luck 0.52 0.72 | errs third 0.31 home 0.20 | asks fly home +0.14 -0.08, fly third +0.00 +0.53, hits -0.18 +0.47 | ll -2768.0
+24-25 third asks the price + care | care +0.12 | home +0.41 third +0.10 (home less third +0.31) turn 0.35 hits +0.41 | luck 0.50 0.66 | errs third 0.33 home 0.21 | asks fly home +0.14 -0.08, fly third +0.12 +0.53, hits -0.18 +0.47 | ll -5859.3
+2026 third asks the price + care | care +0.14 | home +0.40 third +0.06 (home less third +0.34) turn 0.43 hits +0.47 | luck 0.47 0.69 | errs third 0.35 home 0.20 | asks fly home +0.14 -0.08, fly third +0.14 +0.53, hits -0.18 +0.47 | ll -2758.3

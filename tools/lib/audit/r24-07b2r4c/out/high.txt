@@ -1,0 +1,11 @@
+price of a try after the catch (one gone, two gone): third 0.67 0.89, home 0.74 0.33
+third to home, a fly   all                     24-25: +0.42 (0.03), within half a point +0.40 to +0.45; 2679 plays, went 89, 46 out || 2026: +0.47 (0.04), within half a point +0.45 to +0.50; 1324 plays, went 90, 20 out
+third to home, a fly   high and easy           24-25: +0.44 (0.07), within half a point +0.40 to +0.50; 323 plays, went 89, 8 out || 2026: +0.65 (0.12), within half a point +0.55 to +0.75; 151 plays, went 95, 2 out
+third to home, a fly   the rest                24-25: +0.42 (0.03), within half a point +0.40 to +0.45; 2356 plays, went 89, 38 out || 2026: +0.44 (0.04), within half a point +0.45 to +0.45; 1173 plays, went 89, 18 out
+third to home, a fly   high and easy, none out 24-25: +0.44 (0.15), within half a point +0.30 to +0.55; 97 plays, went 86, 1 out || 2026: +0.50 (0.19), within half a point +0.35 to +0.70; 45 plays, went 91, 1 out
+third to home, a fly   high and easy, one out  24-25: +0.46 (0.08), within half a point +0.40 to +0.50; 226 plays, went 91, 7 out || 2026: +0.73 (0.16), within half a point +0.60 to +0.85; 106 plays, went 96, 1 out
+second to third, a fly all                     24-25: +0.08 (0.02), within half a point +0.05 to +0.05; 5725 plays, went 37, 41 out || 2026: +0.10 (0.04), within half a point +0.10 to +0.10; 2823 plays, went 36, 16 out
+second to third, a fly high and easy           24-25: +0.12 (0.07), within half a point +0.10 to +0.10; 708 plays, went 30, 6 out || 2026: +0.17 (0.13), within half a point +0.05 to +0.25; 346 plays, went 29, 1 out
+second to third, a fly the rest                24-25: +0.07 (0.03), within half a point +0.05 to +0.05; 5017 plays, went 38, 35 out || 2026: +0.08 (0.04), within half a point +0.10 to +0.10; 2477 plays, went 37, 15 out
+second to third, a fly high and easy, none out 24-25: +0.12 (0.10), within half a point +0.05 to +0.20; 258 plays, went 31, 3 out || 2026: +0.17 (0.17), within half a point +0.05 to +0.30; 125 plays, went 38, 1 out
+second to third, a fly high and easy, one out  24-25: +0.11 (0.09), within half a point +0.05 to +0.20; 450 plays, went 29, 3 out || 2026: +0.99 (0.09), within half a point +0.15 to +1.10; 221 plays, went 24, 0 out

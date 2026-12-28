@@ -1,0 +1,13 @@
+spin | shape | best by the stopwatch read against itself: rule, misfit, steep cell less its target, MLB's hands at 40 60 70 80 | best as first written: rule, misfit
+557's line                 | constant          | 0.25                          10.1 -0.21 | -0.35 0.18 0.19 0.08 || 0.15                          11.6
+557's line                 | square            | 0.15 [95, 9]                   7.3 -0.14 | 0.92 1.00 0.79 0.49 || 0.1 95                        21.1
+557's line                 | flat, then square | 0.15 [95, 9, 2, 0.15]          6.3 -0.12 | 0.48 0.73 0.62 0.43 || 0.15 [120, 9, 2, 0.15]        10.2
+557's line                 | square and circle | 0.125 95 [13, 0.1]             3.3 -0.06 | 0.63 0.75 0.55 0.27 || 0.075 95 [13, 0.15]           13.7
+collision's own            | constant          | 0.3                            5.3 -0.09 | -0.10 0.20 0.10 -0.06 || 0.25                          11.9
+collision's own            | square            | 0.15 [95, 9]                  18.7 -0.12 | 1.10 1.12 0.88 0.54 || 0.1 95                        32.3
+collision's own            | flat, then square | 0.15 [90, 9, 2, 0.15]         16.0 -0.04 | 0.74 0.90 0.72 0.46 || 0.15 [110, 9, 2, 0.15]        16.5
+collision's own            | square and circle | 0.125 95 [13, 0.1]            12.3 -0.04 | 0.86 0.91 0.66 0.34 || 0.075 95 [13, 0.15]           25.3
+collision's, at most 5,000 | constant          | 0.3                            5.3 -0.08 | -96.08 -1.16 -0.50 -0.32 || 0.1                           24.6
+collision's, at most 5,000 | square            | 0.15 [95, 9]                  18.7 -0.12 | 0.72 0.87 0.68 0.45 || 0.1 95                        16.6
+collision's, at most 5,000 | flat, then square | 0.15 [90, 9, 2, 0.15]         16.2 -0.03 | 0.07 0.53 0.52 0.35 || 0.15 [110, 9, 2, 0.15]        27.1
+collision's, at most 5,000 | square and circle | 0.125 95 [13, 0.1]            12.1 -0.03 | 0.34 0.58 0.42 0.21 || 0.1 95 [13, 0.1]              13.1

@@ -1,0 +1,22 @@
+# 7b2r4c (570): the outfielder's catch-to-release, and third against home: what I expected, written before any fit (Dec 28, 2026)
+
+**Found before measuring (from the code and a played copy, so not told):** the game already has a catch-to-release of .95 s in left and right and .90 in center on every outfielder's throw (`fd.xfer`, `ball.js:1355`), and 561's clock has it too (`XF`). In 300 games a caught fly left the hand .88 to .97 s after the catch. The brief's "ours: .05 s" is only the constant inside `throwTime`. So test 6's "a real exchange in it" means: the .93 made free, one number for both bases.
+
+Fit on 2024 and 2025; 2026 apart. Settings named on every table.
+
+| Told | Got |
+|---|---|
+| **1. The mismatch:** the hand sum left the .93 out. With it, at 250 to 280 ft, the middle runner has +.1 to +.3 s to spare on 561's clocks (turn in) | The cause right; **the size under what I told:** the middle is +.04 (10th -.29, 90th +.39), +.42 on the build's. Without the .93: -.89 |
+| **2a. The profile:** home's error grows from .02 to about .05, third's from .01 to .08 | Home's .03 (2026 .05): right. Third's .05 (.08): right |
+| **2b. Made-up runners with third at +.5:** the fit gives +.4 to +.55 back, not +.07 | **Right:** +.44 to +.61 in four draws (and +.08 to +.15 where +.07 was put in) |
+| **3. The race alone** (outs among those who tried): home +.2 to +.5, third 0 to +.5 with an error of .15 or more: too few outs to settle it | Home +.42 (.02), 2026 +.47 (.03): right. Third +.09 (.03), +.11 (.04): **tighter than I told; it does settle it**, with his error and luck held |
+| **4. None out and one out apart:** home the same within .1; third within .15 | Home .35 and .46 (2026 .38 .51), third .16 and .05 (.15 .09): **right on third, home by .01 to .03 over** |
+| **5. Second to third on high flies only:** .1 s more of the defense than on all flies (+.15 against +.07) | **Right:** +.12 (.07) against +.08; 2026 +.17 (.13) |
+| **6. One exchange for both bases:** comes out .95 to 1.05 s (ours .93); held at .65 it fits worse by far; home less third stays .3 to .4, not .15 to .25 | 1.03 s, 2026 .89 to 1.03: right. At .65 worse by 28 points (2026: 3 to 5). Home less third .33 and .35: **right** |
+| **Plain air drag** for the flight: home less third moves by less than .05 | Right: .35 (24-25); 2026 .43 from .35, over. And it fits worse by 28 points |
+| **On hits:** .25 to .35 of the pick-up's .33 is left | **Right:** .35, .30 to .33 |
+| **7. Faults that cancel:** the runner's start from second and the exchange trade one for one at third; the plays can't tell them apart | Right by the sums (one clock); not tested by a play |
+| *Added before playing it:* **561's price on tag-ups asks with the outs before the catch, a slip of mine.** With the outs after it and .15 s of care at third (both read off the paper above), four seasons (104 to 107): third on a fly by outs 40 and 28 (MLB 39 27; the build 35 34); home on a fly 85 (82; 81), outs 2 of 100 tries (2.3; 1.0) | Third 39 and 35: **none out right, one out wrong.** Home 87, outs 2.3: tries 2 over what I told, outs right |
+
+**570b, told before measuring** (a slow throw home, or many throws home that never become a play): with a no-play share free at each base, home falls from +.43 to +.25 to +.40 with a share of 10 to 40 of 100; 0 to 5 points better; they lean on each other hard. A share that costs X fits like the ceiling. The outs by seconds: too few tries under -.4 s to tell for sure.
+*Got:* home anywhere from 0 to +.4 fits within 4 points, with 72 down to 18 no-play throws of 100 (wider than told); they lean on each other hard: right. The gain is at **third** (+13 to +21), not home (+.3): not told. A share that costs X: no better than the shift, right. The outs by seconds can't tell: right.

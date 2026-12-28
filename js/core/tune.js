@@ -1050,6 +1050,9 @@
     // The arm's: { spin: [-5314, -158, 138.8, 53.9], spinEnds: [-6000, 9000], loss: 0.15, roll: 6 }.
     // first: true (step 7b2f4, state.md 559 and 560): a liner's first bounce on the grass goes by this rule too, and grassOn, grassFric and
     // grassFrom aren't read. Left out: that bounce keeps its own rule.
+    // Three words for a hop (step 7b2h4, state.md 563 and 565; each left out: off). by: ft/s forward at which loss is as written; it grows
+    // with the square of the forward speed. circle: [feet from home, how much more loss a hop inside it takes], the plate's dirt circle.
+    // rim: true: after a hop the ball's rim never turns faster than the ball goes. That arm's: loss 0.1125, by 95, circle [13, 0.1], rim true.
     ground: null,
     wallBack: 0.1,     // share of speed a ball keeps bouncing off the wall. R2.3j3b3 (the architect's named setting, 6.3 item 1q; j3t's, state.md 324): 0.1, was 0.2
     maxTime: 12,       // seconds: a guard

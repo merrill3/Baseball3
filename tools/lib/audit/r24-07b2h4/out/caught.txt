@@ -1,0 +1,2 @@
+g3    hh: MLB 50.3, ours 50.5 | hf: MLB 91.8, ours 93.0
+g4    hh: MLB 50.3, ours 50.5 | hf: MLB 91.8, ours 93.0

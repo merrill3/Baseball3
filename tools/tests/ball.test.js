@@ -432,6 +432,36 @@ module.exports = function (t) {
     assert.notDeepStrictEqual(fly(G, odd)(14, 95), o, 'they are without it');
   });
 
+  // BALL.ground's three words for a hop (step 7b2h4, state.md 563 and 565).
+  const GROUND = { spin: [-5314, -158, 138.8, 53.9], spinEnds: [-6000, 9000], loss: 0.1125, roll: 6, first: true };
+  const hopOf = (words) => { const B3 = loadCore(), B = B3.tune.BALL; B.ground = Object.assign({}, GROUND, words); return (vr, vh, rim, far) => Array.from(B3.ball.hop(B, vr, vh, rim, far)); };
+  const close = (a, b, why) => assert.ok(Math.abs(a - b) < 1e-9, why + ': ' + a + ' for ' + b);
+
+  t.test('step 7b2h4 (lever, off): with BALL.ground.by a hop\'s loss grows with the square of the forward speed', () => {
+    const old = hopOf({}), on = hopOf({ by: 95 }), none = hopOf({ loss: 0 }), lost = (f, vr) => none(vr, 20, vr, 50)[0] - f(vr, 20, vr, 50)[0];
+    close(lost(on, 95), lost(old, 95), 'as written at 95 ft/s'); close(lost(old, 47.5), lost(old, 95), 'without it, the same at any speed');
+    close(lost(on, 47.5), lost(old, 95) / 4, 'a quarter at half the speed'); close(lost(on, 142.5), lost(old, 95) * 2.25, 'no cap');
+    close(on(-47.5, 20, -47.5, 50)[0], -on(47.5, 20, 47.5, 50)[0], 'the same coming back off the wall');
+  });
+
+  t.test('step 7b2h4 (lever, off): BALL.ground.circle takes more on a hop near home, BALL.ground.rim holds the spin at the ball\'s speed', () => {
+    const old = hopOf({}), on = hopOf({ circle: [13, 0.1] }), more = hopOf({ loss: 0.2125 }), held = hopOf({ rim: true });
+    on(90, 40, 60, 12.9).forEach((v, i) => close(v, more(90, 40, 60, 12.9)[i], 'inside 13 ft: .1 more')); assert.ok(on(90, 40, 60, 12.9)[0] < old(90, 40, 60, 12.9)[0] - 1, 'and it costs speed');
+    assert.deepStrictEqual(on(90, 40, 60, 13), old(90, 40, 60, 13), 'from 13 ft out: as without it');
+    const a = old(60, 20, 60, 50), b = held(60, 20, 60, 50);
+    assert.ok(a[2] > a[0], 'without it the rim outruns the ball'); assert.deepStrictEqual(b, [a[0], a[1], a[0]], 'with it, no faster than the ball');
+    assert.deepStrictEqual(held(90, 5, 10, 50), old(90, 5, 10, 50), 'a rim slower than the ball is left alone');
+  });
+
+  t.test('step 7b2h4 (lever, off): without the three words the path is the old one, and each word moves it', () => {
+    const path = (words) => { const B3 = loadCore(); B3.tune.BALL.ground = Object.assign({}, GROUND, words); return JSON.parse(JSON.stringify([[-25, 100], [-10, 95], [-40, 65], [3, 100], [15, 95]].map((c) => B3.ball.flight({ la: c[0], ev: c[1], sp: 5, L: false }).pts))); };
+    const old = path({});
+    assert.deepStrictEqual(path({ by: null, circle: null, rim: false }), old, 'off is left out');
+    for (const w of [{ by: 95 }, { circle: [13, 0.1] }, { rim: true }]) assert.notDeepStrictEqual(path(w), old, JSON.stringify(w));
+    const slow = path({ by: 95, circle: [13, 0.1], rim: true }), when = (pts) => pts.find((q) => q[4] >= 110)[0];
+    assert.ok(when(slow[0]) > when(old[0]) + 0.05, 'a hard ball hit steeply down reaches the infielders later');
+  });
+
   t.test('Speed: more infield hits and more extra bases', () => {
     const ifh = (speed) => rate(plays(setup({ run: { 'AWY-CF': { speed: speed } } }), grounders()), (x) => x.p.code === '1B' && INFIELD.indexOf(x.p.fielder) >= 0);
     more(ifh(31), ifh(23), 0.01, 'infield hits');
