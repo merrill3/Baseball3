@@ -28768,6 +28768,7 @@ Runs: `tools/lib/audit/r24-07b2h6/` (`plan.md` and `plan-b.md`, told before; `ou
 | 545 | Shape, left-handers 101 up, within 6 | 11.4 played | 9.1 | **7.7** | 8.5; 9.8; 8.5 | stays out |
 | 545 | `k54`'s numbers | told in its favour | center in 5 of 7 | **center in 5 of 7;** shape gains .2 ft at 101 up, none at 95 | | no new support |
 
+- *515's two cells at +3.0 (25 to 30, 50 to 55) are on the gate itself (3.02 each); I count them as in.*
 - 545's "5 ft, replayed" is its own script and gives its own printed numbers back (2024-25: 4.8 ft, worst 11, the same seven centers within .4). *Its gate was told on our played balls, which aren't in this container; on them I'd add 1 to 7 ft at center (a guess from the rows above), so about five of its seven would fall out.*
 - **2025 is again the worst year** (602's draggy ball), but these don't hang on it: 515's two gates fail on 2024 and on 2026 too.
 
