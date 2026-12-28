@@ -41,3 +41,14 @@ if NB:
     B=[]
     for _ in range(NB): c=rg.integers(0,len(m),len(m)); d=rg.integers(0,len(g),len(g)); B.append(fit({k:v[d] for k,v in z.items()},MT(mc[c],(m.out*1.).values[c],m.w.values[c])).x)
     print('spread by plays drawn again, 10 50 90:',' | '.join('%s %.2f %.2f %.2f'%(n,*np.percentile([b[i] for b in B],[10,50,90])) for i,n in enumerate(('in','first','third','back','2B','3B','SS')))); print('third less first, 10 50 90: %.2f %.2f %.2f'%tuple(np.percentile([b[2]-b[1] for b in B],[10,50,90])))
+
+# one number only: c less toward first and c more toward third than today's 1.65 (in and back as today), hands and never free
+f1=lambda y:np.r_[1.65,1.65-y[0],1.65+y[0],1.65,y[1:4]/5,y[4]]
+def fit1(z,M): return minimize(lambda y:loss(f1(y),z,M,0.),[1.,0,0,0,1.],method='L-BFGS-B',bounds=[(-6,8)]+[(-3,5)]*3+[(0,12)],options=dict(eps=.02,maxiter=100))
+for b in BL:
+    z=blur(b); r=fit1(z,M); C=[]; H=[]
+    for _ in range(int(next((a[4:] for a in sys.argv if a[:4]=='ONE='),0))): c=rg.integers(0,len(m),len(m)); d=rg.integers(0,len(g),len(g)); q=fit1({k:v[d] for k,v in z.items()},MT(mc[c],(m.out*1.).values[c],m.w.values[c])); C.append(q.x[0]); H.append(q.x[1:4]/5)
+    G=[]
+    for tr in (0.,1.6):
+        x=f1(np.array([tr,0,0,0,2.])); i=rg.random(len(g))<len(m)/len(g); j=~i; o=(rg.random(i.sum())<ours(x,{k:v[i] for k,v in z.items()}))*1.; G.append(fit1({k:v[j] for k,v in z.items()},table(None,o,z['cell'][i],np.ones(i.sum()),3*NC)).x[0])
+    print('ONE number, blur %.2f: c %.2f (misfit %.0f) hands %s never %.1f'%(b,r.x[0],r.fun,f5(r.x[1:4]/5,'%+.2f'),r.x[4]),'| drawn again 10 50 90: %s; hands 2B 3B SS 10 90 %s'%(f5(np.percentile(C,[10,50,90]),'%.2f'),' '.join('%+.2f %+.2f'%tuple(np.percentile(np.array(H)[:,i],[10,90])) for i in range(3))) if C else '','| control 0 gives %.2f, 1.6 gives %.2f'%tuple(G))

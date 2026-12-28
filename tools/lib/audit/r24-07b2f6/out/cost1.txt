@@ -1,0 +1,18 @@
+(2024, 2025) plays MLB 20370 ours 87699; of ours with a race to first 0.91
+check, hits of 100 by our own margin -.3 -.1 0 .1 .3: [98, 84, 51, 17, 2]
+blur 0.00 s: misfit as today 2340, best 1384: in -0.79 first -6.00 third -3.27 back 1.64 | hands 2B +0.97 3B +0.16 SS -0.59 | never 0.4
+blur 0.15 s: misfit as today 2203, best 1347: in -0.71 first -6.00 third -2.89 back 1.61 | hands 2B -0.56 3B +0.20 SS -0.60 | never 0.4
+blur 0.30 s: misfit as today 1871, best 1329: in -0.34 first -6.00 third -2.00 back 1.64 | hands 2B -0.46 3B +0.47 SS -0.56 | never 0.2
+blur 0.45 s: misfit as today 1772, best 1391: in 3.87 first 0.63 third 5.50 back 1.63 | hands 2B +1.00 3B +0.85 SS +0.56 | never 0.0
+control, put in in 1.65 first 1.65 third 1.65 back 1.65 | hands 2B +0.00 3B +0.00 SS +0.00 | never 2.0
+   got, middle   in 0.80 first 0.26 third 0.47 back 1.65 | hands 2B -0.23 3B -0.18 SS -0.16 | never 2.0
+   its spread    in 0.00 first 0.00 third 0.00 back 0.00 | hands 2B +0.00 3B +0.00 SS +0.00 | never 0.0
+   toward third less toward first: put in 0.00, got 0.21 (spread 0.00)
+control, put in in 0.50 first 1.70 third 3.00 back 1.65 | hands 2B +0.20 3B +0.20 SS +0.20 | never 3.0
+   got, middle   in 0.81 first 1.05 third 2.03 back 1.65 | hands 2B -0.02 3B +0.05 SS -0.02 | never 2.9
+   its spread    in 0.00 first 0.00 third 0.00 back 0.00 | hands 2B +0.00 3B +0.00 SS +0.00 | never 0.0
+   toward third less toward first: put in 1.30, got 0.98 (spread 0.00)
+ONE number, blur 0.00: c 1.67 (misfit 1423) hands +1.00 +1.00 +0.55 never 0.7 | drawn again 10 50 90: 1.19 1.59 2.09; hands 2B 3B SS 10 90 +1.00 +1.00 +1.00 +1.00 +0.47 +0.78 | control 0 gives -0.15, 1.6 gives 1.51
+ONE number, blur 0.15: c 2.25 (misfit 1384) hands +0.97 +1.00 +0.45 never 0.5 | drawn again 10 50 90: 1.88 2.23 2.48; hands 2B 3B SS 10 90 +0.83 +1.00 +1.00 +1.00 +0.34 +0.50 | control 0 gives -0.12, 1.6 gives 1.56
+ONE number, blur 0.30: c 2.39 (misfit 1351) hands +0.84 +0.93 +0.31 never 0.3 | drawn again 10 50 90: 1.99 2.33 2.75; hands 2B 3B SS 10 90 +0.70 +1.00 +0.78 +1.00 +0.22 +0.44 | control 0 gives -0.28, 1.6 gives 1.42
+ONE number, blur 0.45: c 2.01 (misfit 1421) hands +0.55 +1.00 +0.16 never 0.1 | drawn again 10 50 90: 1.42 1.88 2.44; hands 2B 3B SS 10 90 +0.39 +0.72 +0.17 +1.00 +0.09 +0.25 | control 0 gives 0.03, 1.6 gives 1.54
