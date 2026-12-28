@@ -100,3 +100,11 @@
 3. The 66 cells on Savant's ruler: 6 to 11 on 2024-25, so the gate of 6 is missed (6 in 10). Double plays fall (6 in 10).
 4. Infield hits 58 to 72 of 1,000 (MLB 71); outs of 100 70 to 71.5 on the bench.
 5. Seasons' own balls through with P0: 205 to 222; with our bat's directions swapped for MLB's, 195 to 210.
+
+**The sizes, pushed before any gate is read** (`size.py`, `size1.py`, `pit.py`; even games of 2024-25; nothing here has seen the plays run again's totals, the 66 cells, outs or infield hits' total):
+- Common: the back door shut (`way.one`); starts by 583's rule (F: third's spread is MLB's).
+- **P0 (main):** later steps x .74 (third .074, short and second .044 s); `quick` at1 .066, fall 5.53, past .55, most .45; `edge` .198 of balls reached with .052 s to spare or less, falling by e each .231 s. *Other half: scale .86, at1 .066, past .48, edge .20 .21; 2026: .96, .058, .52, .16 .23.* `most` isn't told by the plays (.3 to .8 the same).
+- **P5** (point .5 ft drawn in): x .37, .059 5.56 .62, edge .197 .239 .044. **P10** (1 ft): x .02, .050 5.57 .74, edge .195 .258 .032.
+- **D0** (no later step, dive 3 ft): .077 4.99 .69, edge .239 .225 .067. *The dive cut to 3, 2 or 1 ft fits worse the more it is cut (misfit 11,801 11,879 12,111; uncut 11,768; later step 11,584): MLB's plays now tell the two apart, for the later step.*
+- The pitcher, by his own hits by speed (15 10 13 21 27 of 100 at under 50, 50 70 85 98 mph): at1 .0057, fall 8, most .45, past 0, edge .09 flat. *`past` 0 is my default: MLB's files don't show balls that touch him and go on.*
+- First base takes the common numbers and keeps its legs (*guess*: Savant's first baseman isn't in the read).
