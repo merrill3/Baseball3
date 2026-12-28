@@ -1,0 +1,124 @@
+## (2024, 2025) the scatter about the line, degrees: spread (standard deviation), then 10 50 90 of 100
+four-seam
+  all                      n 160240 | MLB  6.84   -8.6  -0.0  +8.6 | ours  6.50   -8.4  +0.1  +8.3
+sinker
+  all                      n  79969 | MLB  6.88   -8.6  -0.0  +8.6 | ours  6.47   -8.3  +0.0  +8.2
+cutter
+  all                      n  37255 | MLB  6.94   -8.8  +0.0  +8.7 | ours  6.43   -8.3  +0.1  +8.2
+slider
+  all                      n  93755 | MLB  6.92   -8.7  -0.0  +8.7 | ours  6.30   -8.1  +0.1  +8.0
+curve
+  all                      n  30861 | MLB  6.98   -8.8  +0.0  +8.7 | ours  6.24   -8.0  +0.0  +8.0
+changeup
+  all                      n  61190 | MLB  6.70   -8.4  -0.0  +8.5 | ours  6.27   -8.1  +0.0  +8.0
+sliders and curves
+  all                      n 124616 | MLB  6.93   -8.7  -0.0  +8.7 | ours  6.29   -8.1  +0.1  +8.0
+  RvR                      n  54649 | MLB  6.77   -8.4  -0.1  +8.6 | ours  6.28   -8.1  +0.0  +8.0
+  RvL                      n  20160 | MLB  6.98   -8.9  +0.1  +8.7 | ours  6.31   -8.1  +0.0  +8.1
+  LvL                      n  11426 | MLB  6.96   -8.8  -0.1  +8.7 | ours  6.28   -8.1  +0.1  +8.1
+  LvR                      n  38381 | MLB  7.13   -9.0  +0.0  +8.9 | ours  6.28   -8.1  +0.1  +8.0
+  met 0 to 20 in           n   7064 | MLB  7.14   -9.2  -0.2  +8.9 | ours  6.36   -8.0  +0.3  +8.4
+  met 20 to 26 in          n  14026 | MLB  7.10   -9.3  -0.2  +8.6 | ours  6.35   -8.2  -0.1  +8.1
+  met 26 to 32 in          n  26054 | MLB  7.07   -9.0  -0.1  +8.9 | ours  6.26   -8.1  -0.0  +7.9
+  met 32 to 38 in          n  32948 | MLB  6.97   -8.6  +0.1  +8.8 | ours  6.21   -8.0  +0.1  +7.9
+  met 38 to 44 in          n  26961 | MLB  6.76   -8.3  +0.2  +8.7 | ours  6.31   -8.1  +0.1  +8.0
+  met 44 to 60 in          n  17563 | MLB  6.68   -8.5  -0.3  +8.0 | ours  6.37   -8.3  +0.1  +8.1
+    the same, 60 mph up    n   5897 | MLB  6.94   -8.6  +0.2  +9.2 | ours  6.35   -7.9  +0.4  +8.5
+    the same, 60 mph up    n  13092 | MLB  6.98   -9.0  -0.1  +8.6 | ours  6.35   -8.2  +0.0  +8.2
+  0 strikes                n  27934 | MLB  6.81   -8.5  +0.1  +8.6 | ours  6.31   -7.9  +0.2  +8.2
+  1 strikes                n  39843 | MLB  6.82   -8.8  -0.3  +8.3 | ours  6.28   -8.1  +0.1  +8.1
+  2 strikes                n  56839 | MLB  7.07   -8.7  +0.1  +9.0 | ours  6.28   -8.2  -0.1  +7.9
+  swing 50 to 60           n   4878 | MLB  8.27  -11.1  -0.5  +9.6 | ours  6.28   -8.5  -0.5  +7.5
+  swing 60 to 66           n  16979 | MLB  7.37   -9.4  -0.1  +9.3 | ours  6.32   -8.5  -0.2  +7.7
+  swing 66 to 72           n  46469 | MLB  6.83   -8.6  -0.0  +8.6 | ours  6.31   -8.1  -0.0  +8.0
+  swing 72 to 78           n  45367 | MLB  6.61   -8.3  +0.0  +8.4 | ours  6.25   -7.9  +0.2  +8.1
+  swing 78 up              n  10923 | MLB  7.29   -8.6  +0.2  +9.3 | ours  6.23   -7.8  +0.3  +8.2
+  fouls                    n  60604 | MLB  7.00   -7.9  +0.9  +9.7 | ours  6.33   -7.8  +0.4  +8.4
+  fair                     n  64012 | MLB  6.75   -9.3  -0.9  +7.6 | ours  6.22   -8.3  -0.3  +7.6
+  low (under 2 ft)         n  49872 | MLB  6.73   -8.4  +0.0  +8.4 | ours  6.19   -8.0  +0.0  +7.9
+  mid                      n  66573 | MLB  7.02   -8.9  -0.1  +8.8 | ours  6.33   -8.1  +0.1  +8.1
+  high (over 3 ft)         n   8171 | MLB  7.46   -8.9  +0.2  +9.9 | ours  6.55   -8.6  -0.1  +8.1
+fastballs
+  all                      n 240209 | MLB  6.85   -8.6  -0.0  +8.6 | ours  6.49   -8.4  +0.1  +8.3
+  RvR                      n  91560 | MLB  6.86   -8.6  -0.1  +8.7 | ours  6.50   -8.4  +0.1  +8.3
+  RvL                      n  46673 | MLB  6.73   -8.5  -0.0  +8.4 | ours  6.47   -8.3  +0.1  +8.2
+  LvL                      n  20511 | MLB  7.21   -9.2  +0.1  +9.0 | ours  6.56   -8.5  +0.1  +8.4
+  LvR                      n  81465 | MLB  6.83   -8.6  +0.0  +8.5 | ours  6.46   -8.3  +0.0  +8.2
+  met 0 to 20 in           n  58309 | MLB  6.92   -8.8  -0.1  +8.6 | ours  6.46   -8.3  +0.1  +8.3
+  met 20 to 26 in          n  71081 | MLB  6.90   -8.7  -0.0  +8.6 | ours  6.39   -8.2  +0.0  +8.1
+  met 26 to 32 in          n  66653 | MLB  6.82   -8.5  +0.1  +8.7 | ours  6.50   -8.4  +0.0  +8.3
+  met 32 to 38 in          n  33499 | MLB  6.71   -8.3  +0.1  +8.7 | ours  6.61   -8.5  +0.1  +8.5
+  met 38 to 44 in          n   9110 | MLB  6.64   -8.7  -0.3  +8.0 | ours  6.74   -8.8  +0.0  +8.6
+  met 44 to 60 in          n   1557 | MLB  7.47  -10.1  -1.4  +6.8 | ours  6.89   -8.9  +0.0  +8.8
+    the same, 60 mph up    n  52450 | MLB  6.77   -8.3  +0.2  +8.8 | ours  6.44   -8.1  +0.2  +8.4
+    the same, 60 mph up    n  69231 | MLB  6.85   -8.5  +0.1  +8.6 | ours  6.37   -8.2  +0.1  +8.1
+  0 strikes                n  78010 | MLB  6.71   -8.1  +0.3  +8.7 | ours  6.48   -8.1  +0.3  +8.5
+  1 strikes                n  77793 | MLB  6.80   -8.8  -0.2  +8.3 | ours  6.48   -8.3  +0.1  +8.3
+  2 strikes                n  84406 | MLB  7.03   -8.9  -0.1  +8.7 | ours  6.49   -8.6  -0.2  +8.0
+  swing 50 to 60           n   8479 | MLB  7.92  -12.5  -2.8  +7.0 | ours  6.58   -9.8  -1.2  +7.0
+  swing 60 to 66           n  33421 | MLB  7.26  -10.3  -1.2  +8.0 | ours  6.55   -9.1  -0.6  +7.7
+  swing 66 to 72           n  95704 | MLB  6.71   -8.6  -0.2  +8.3 | ours  6.48   -8.4  -0.1  +8.1
+  swing 72 to 78           n  85392 | MLB  6.53   -7.6  +0.5  +8.9 | ours  6.42   -7.8  +0.5  +8.6
+  swing 78 up              n  17213 | MLB  7.08   -7.2  +1.4 +10.2 | ours  6.32   -7.3  +1.0  +8.9
+  fouls                    n 128995 | MLB  7.00   -8.6  +0.2  +9.1 | ours  6.55   -8.5  -0.1  +8.3
+  fair                     n 111214 | MLB  6.67   -8.7  -0.3  +8.1 | ours  6.42   -8.2  +0.2  +8.3
+  low (under 2 ft)         n  28624 | MLB  6.47   -7.8  +0.3  +8.3 | ours  6.27   -8.0  +0.0  +8.0
+  mid                      n 144580 | MLB  6.76   -8.6  -0.1  +8.4 | ours  6.45   -8.3  +0.1  +8.2
+  high (over 3 ft)         n  67005 | MLB  7.19   -9.0  +0.1  +9.2 | ours  6.65   -8.5  +0.0  +8.5
+## inside one hitter (own middle by kind held, corrected for it) and between hitters (what is left of the whole): whole, inside, between: MLB | ours
+  four-seam  6.84 5.10 4.55 | 6.50 4.97 4.18
+  sinker     6.88 5.20 4.50 | 6.47 5.00 4.11
+  cutter     6.94 5.13 4.67 | 6.43 5.04 3.99
+  slider     6.92 5.16 4.60 | 6.30 4.97 3.87
+  curve      6.98 5.17 4.69 | 6.24 5.00 3.73
+  change     6.70 5.02 4.43 | 6.27 5.00 3.78
+## inside one hitter, sliders and curves, by where met (spread MLB | ours)
+  0-20 in 5.56, 4.91 | 20-26 in 5.19, 4.91 | 26-32 in 5.10, 4.90 | 32-38 in 5.04, 4.89 | 38-44 in 4.97, 4.94 | 44-60 in 5.17, 4.87 (not corrected for the middles)
+## each hitter's own middle about the line, degrees: MLB hitters' true spread, fastballs 4.36, sliders and curves 4.43 (421, 407 hitters); the two agree r 0.95; the breaking-ball middle moves 0.97 a degree of the fastball one
+   ours: fastballs 3.98, sliders and curves 3.81
+   MLB sliders and curves, hitters at 10 50 90 of 100: -5.5 +0.1 +5.4
+## what ours is made of: the same spread with one part taken out (sliders; curves)
+  as built                                           6.30 ; 6.25
+  no draw of direction (3.1 degrees)                 5.47 ; 5.42
+  no camera error (3.8 degrees)                      5.04 ; 4.98
+  no stance (3.1 in, in the reading of the place)    5.78 ; 5.72
+  no lean by hitter (1.2 a ms)                       6.34 ; 6.30
+  none of the four                                   0.39 ; 0.31
+## pairs' offsets, direction less left v right, degrees (error by people): RvR RvL LvL | ours
+  four-seam place, side, height, speed           +0.3 -0.4 -0.4 (0.4 0.4 0.3) | ours +0.1 -0.1 -0.1
+  four-seam and rise, break toward the hitter    +1.8 -0.5 +1.1 (0.5 0.4 0.4) | ours +0.5 -0.1 +0.3
+  four-seam and bat speed, strikes               +1.8 -0.6 +1.2 (0.5 0.4 0.4)
+  four-seam fair balls                           +0.4 -0.4 -0.1 (0.4 0.4 0.3)
+  four-seam swings 60 mph up                     +0.3 -0.4 -0.4 (0.4 0.4 0.3)
+  four-seam not switch hitters                   +0.5 -0.2 -0.3 (0.5 0.5 0.3)
+  sinker    place, side, height, speed           -0.8 -0.2 -1.7 (0.5 0.4 0.4) | ours -0.3 +0.2 -0.2
+  sinker    and rise, break toward the hitter    +0.8 -0.5 -0.2 (0.7 0.4 0.6) | ours +0.4 -0.0 +0.4
+  sinker    and bat speed, strikes               +0.6 -0.6 -0.1 (0.6 0.4 0.6)
+  sinker    fair balls                           -0.9 -0.4 -1.8 (0.4 0.4 0.4)
+  sinker    swings 60 mph up                     -0.8 -0.2 -1.7 (0.5 0.4 0.4)
+  sinker    not switch hitters                   -0.6 -0.1 -1.6 (0.5 0.5 0.3)
+  cutter    place, side, height, speed           +0.8 +0.0 +0.3 (0.5 0.5 0.4) | ours +0.3 -0.3 +0.1
+  cutter    and rise, break toward the hitter    +0.8 +0.0 +0.4 (0.5 0.5 0.4) | ours +0.3 -0.3 +0.1
+  cutter    and bat speed, strikes               +0.8 -0.1 +0.5 (0.5 0.5 0.4)
+  cutter    fair balls                           +0.9 +0.1 +0.7 (0.5 0.4 0.5)
+  cutter    swings 60 mph up                     +0.8 +0.0 +0.3 (0.5 0.5 0.4)
+  cutter    not switch hitters                   +0.8 +0.2 +0.4 (0.5 0.6 0.4)
+  slider    place, side, height, speed           +0.4 -0.2 -0.4 (0.5 0.4 0.3) | ours +0.3 -0.0 +0.2
+  slider    and rise, break toward the hitter    -0.2 -0.2 -1.0 (0.5 0.4 0.4) | ours +0.3 -0.1 +0.2
+  slider    and bat speed, strikes               -0.2 -0.2 -0.9 (0.5 0.4 0.4)
+  slider    fair balls                           +0.7 -0.2 -0.0 (0.4 0.4 0.3)
+  slider    swings 60 mph up                     +0.4 -0.2 -0.4 (0.5 0.4 0.3)
+  slider    not switch hitters                   +0.6 +0.1 -0.2 (0.5 0.5 0.3)
+  curve     place, side, height, speed           +1.3 +0.2 -0.1 (0.5 0.4 0.4) | ours +0.3 +0.0 +0.2
+  curve     and rise, break toward the hitter    +0.6 -0.0 -0.9 (0.6 0.4 0.5) | ours +0.3 -0.1 +0.0
+  curve     and bat speed, strikes               +0.6 -0.1 -0.9 (0.6 0.4 0.5)
+  curve     fair balls                           +1.5 +0.3 +0.0 (0.5 0.4 0.5)
+  curve     swings 60 mph up                     +1.3 +0.2 -0.3 (0.5 0.4 0.4)
+  curve     not switch hitters                   +1.5 +0.4 +0.1 (0.5 0.5 0.4)
+  change    place, side, height, speed           +1.1 -0.1 -0.8 (0.5 0.4 0.5) | ours -0.0 +0.1 +0.0
+  change    and rise, break toward the hitter    +1.2 -0.2 -0.9 (0.6 0.4 0.6) | ours +0.0 -0.1 -0.1
+  change    and bat speed, strikes               +1.2 -0.3 -0.9 (0.6 0.4 0.6)
+  change    fair balls                           +0.8 -0.1 -0.9 (0.5 0.4 0.5)
+  change    swings 60 mph up                     +1.2 -0.1 -0.8 (0.5 0.4 0.5)
+  change    not switch hitters                   +1.3 +0.1 -0.6 (0.5 0.5 0.5)
+  touched balls: RvR curve 8602 RvL curve 6861 LvL curve 1853 LvR curve 13661 RvR change 12634 RvL change 16675 LvL change 1157 LvR change 31233
