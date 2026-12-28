@@ -27168,7 +27168,7 @@ I didn't see the aim's error coming. It is the main result.
 **What I found, plainly**
 1. **The spin a bat gives, worked out from MLB's own balls** (their push alone; no fielding in it): middle 6,060 rpm at -45 to -30 degrees, 7,610 at -60 to -45, 9,035 under -60. Today's line gives 5,470, 7,380 and 9,000.
 2. 🚩 **"Stop at -30" would need a bat almost without friction** (.07 to .08; the lab's floor is .15). It fits the fielders for another reason: **on a steep chop it makes the same clock as the bat's full spin on ground that never pushes the ball forward** (60 mph at -60: 1.33 and 1.37 s to 40 ft; today .87).
-3. **The physics form on the bench does nothing for chops** (hits 8, 11, 6 and 3 of 100 short by speed; today 7, 9, 5 and 3). It passes every gate on 2024-25 and fails four on 2026 (today two and three).
+3. **The physics form on the bench does nothing for chops** (hits 8, 11, 6 and 3 of 100 short by speed; today 7, 9, 5 and 3). As the gates are written it passes all on 2024-25 and fails four on 2026 (today two and three); *with balls through read fairly it is at the edge or out in both (part 7).*
 4. **What is missing: a measurement of a fast-spinning ball's bounce on infield dirt.** I found none. One published effect on clay goes the right way and mends hits on chops, but not the catcher's share.
 
 **1. Today, function by function** (`js/core/ball.js`; all off in the game, `BALL.ground: null`; on in `g4`)
@@ -27233,7 +27233,7 @@ I didn't see the aim's error coming. It is the main result.
 
 | Three draws | 2024-25: today | Bat's | Stop at -30 | 2026: today | Bat's | Stop at -30 |
 |---|---|---|---|---|---|---|
-| Gates failed | met, reach | **none** | met, reach, pitcher | launch, met, reach | launch, launch (all), reach, double plays | launch, met, double plays, pitcher |
+| Gates failed as written (through against 194; see part 7) | met, reach | none | met, reach, pitcher | launch, met, reach | launch, launch (all), reach, double plays | launch, met, double plays, pitcher |
 | Balls through of 1,000, less MLB | -4.7 | +1.0 | -4.8 | -3.7 | +2.2 | -3.8 |
 | Hits on chops an infielder has, 40 60 70 80 | -6.5 -8.9 -5.4 -2.7 | -7.8 -10.5 -6.1 -3.2 | -1.9 -2.4 -.8 +1.0 | -7.3 -8.9 -6.2 -2.3 | -9.2 -10.1 -6.7 -2.6 | -1.6 -4.1 -2.0 +.6 |
 | Infield hits of 1,000, less MLB | -2.9 | -4.2 | -1.5 | -.4 | -1.3 | +.9 |
@@ -27253,6 +27253,20 @@ I didn't see the aim's error coming. It is the main result.
 - **The first bounce of a steep, fast-spinning ball on dirt.** The ground may push it forward at most a little: "no push" gives the catcher too many (31 29 16 of 100 by speed against 19 19 9), today's push none. The truth lies between, and *I have no number from physics for where.*
 - **The best lead, clay's push ahead of the middle, has the very form of our `loss`:** a loss of .1125 is 5.8 mm, the circle's .1 is 5.2 mm. But 563 fitted ours to grow with forward speed, so a steep chop gets almost none of it. With 17 mm hits on chops are right in every speed band within about 5 (2026 about 4), **but 17 is past clay's most, and the catcher still gets nothing.** *A guess:* a ball driven steeply into soft dirt also loses its spin by digging in.
 - **A question for outside, if you want one:** *"A baseball lands on infield dirt at 40 to 70 degrees with 6,000 to 9,000 rpm of topspin. What are its forward speed and spin after the bounce? Any high-speed video or test?"*
+
+**7. Corrected after the architect's note: the bench's aim (583, 583a), and where each input comes from**
+- 🚩 **Balls through should be read against about 208 to 214 of 1,000, not 194,** since the bench's aim is worth about 14 more. Then on 2024-25 today (189) is 19 to 25 short, the bat's spin (195) 13 to 19, stop at -30 (189) 19 to 25; the gate is 16. 2026, *if the aim costs the same there*: 18 to 24, 12 to 18, 18 to 24. **So no arm clearly passes, and my "none failed" leaned on the wrong mark.** The bat's spin stays the nearest, by 6. *The gates by speed carry the same fault, and I haven't sized it there.*
+- **Chops aren't touched by it** (measured, `aim.sh`: the error laid on once more, 3.1 degrees sd, 2024-25): who has them and hits of 100 move by 1 at most at every speed, on all three arms.
+
+| Input from MLB | Where from | Error |
+|---|---|---|
+| Exit speed; launch | Savant's pitch file | Launch rounded to a degree, spread by half a degree here. The radar's own error on steep balls isn't known to me |
+| Direction | The written hit location | **About 7 ft sd at the infielder on balls had, 12 on balls by** (583) |
+| Distance it is aimed at | The same; 27 of 100 low balls have none and get 60 or 200 ft | Not sized |
+| Bat's climb | Savant's attack angle; missing on 6 of 100 (4 of chops), set to 9 | 5 degrees moves a chop's spin by about 550 rpm |
+| Bat speed, pitch | *Bench:* one for all. *Part 3's spin:* each ball's own, balls without them left out | 5 mph of bat: 350 rpm |
+| Men on | Pitch file | None known; outs are dealt, not MLB's |
+| Who had it, hits | Pitch file | Who: as scored |
 
 **Told and got** (`plan.md`, pushed first)
 | Told | Got |
