@@ -362,6 +362,12 @@
       }
       pit.relief = !!player.role && player.role !== 'SP';
       pit.putAway = e.putAway; // chosen from the Mastery as rated (before the curve and the cap)
+      if (T.TIMING.off) { // 7b2g1n: his usual fastball, mph: his four-seamer and sinker, as often as he throws each
+        const mix = usualMix(pitches, pit.relief, pitches.map((x) => usePull(x, T.moveExpect(x, pit.q[x] || 0, pit.spin, pit.resid[x]), pit.resid[x] && pit.resid[x].u)), pit.putAway);
+        let s = 0, v = 0;
+        pitches.forEach((x, n) => { if (x === 'FF' || x === 'SI') { s += mix[n]; v += mix[n] * (pit.velo * T.shareOf(x) + T.ownSpeed(x, pit.resid[x])); } });
+        pit.usual = s ? v / s : pit.velo;
+      }
     }
     return { bat: bat, pit: pit, fld: fld, run: run };
   }

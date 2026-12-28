@@ -1,4 +1,4 @@
-// 7b2g1m: the builder's proof. MLB's swings (the bench's input file) through the engine's OWN B3.pitch.cpuTiming and resolve with arms/m9.json on, on the bench's own luck, so that a right build gives the bench's swings one by one.
+// 7b2g1m: the builder's proof. MLB's swings (the bench's input file) through the engine's OWN B3.pitch.cpuTiming and resolve with arms/m9.json on, through the game's own B3.tune.inputs, on the bench's own luck, so that a right build gives the bench's swings one by one.
 //   node proof.js IN.f32 OUT.f32 ARM.json SEED DUMP.json      run from a checkout (or copy) that holds the build; same columns as r24-07b2g1b/bench.js
 const fs = require('fs'), path = require('path'), [I, O, AF, SEED, DF] = process.argv.slice(2), R = process.cwd(), B3 = require(R + '/tools/lib/load.js').loadCore(), D = JSON.parse(fs.readFileSync(DF)), TY = 'FF SI FC SL ST CU CH FS'.split(' '), W = 16, V = 11;
 process.env.LEVERS = fs.readFileSync(AF, 'utf8'); require(R + '/tools/lib/audit/r24arch/tweak.js')(B3);
@@ -13,7 +13,7 @@ const camR = B3.rng.create('camera' + seed);
 for (let i = 0; i < n; i++) {
   r.load(B3.rng.create(seed + ':' + i).save());
   const o = i * W, t = TY[a[o]], v = a[o + 1], ext = a[o + 11] > 4 ? a[o + 11] : nr.ext, h = pick(), q = D.pit[t][Math.floor(r.next() * D.pit[t].length)], L = a[o + 9] === 1 ? 'R' : 'L', PL = a[o + 10] === 1 ? 'R' : 'L';
-  g.balls = a[o + 7]; g.strikes = a[o + 8]; g.teams[0].inp.b = { bats: L, bat: h }; g.teams[1].inp.p = { throws: PL, pit: { velo: a[o + 2], usual: v + a[o + 13], perc: (60.5 - nr.ext) / (60.5 - ext), ext: ext, soft: D.soft, relief: false } }; g.teams[1].live.p = { seen: { b: a[o + 12] }, day: 0, pitches: 0 };
+  g.balls = a[o + 7]; g.strikes = a[o + 8]; g.teams[0].inp.b = { bats: L, bat: h }; g.teams[1].inp.p = T.inputs({ throws: PL }, { pit: { velo: a[o + 2], usual: v + a[o + 13], perc: (60.5 - nr.ext) / (60.5 - ext), ext: ext, soft: D.soft, relief: false } }); if (g.teams[1].inp.p.pit.usual !== v + a[o + 13]) throw new Error('pit.usual lost on the way in'); g.teams[1].live.p = { seen: { b: a[o + 12] }, day: 0, pitches: 0 };
   const p = { type: t, speed: v, x: a[o + 3], z: a[o + 4], hx: a[o + 5], vz: a[o + 6], move: q[0], shape: q[1], dvaa: q[2], fade: 0, ext: ext, throws: PL, vaa: 0, rx: a[o + 14] }, D0 = 60.5 - ext - 17 / 12, A = T.PITCH.approach, v0 = v * 5280 / 3600, sh = T.PITCH.avgSpeedShare, tt = D0 / (v0 * sh), tb = tt * Math.min(1, (A.breakFt - A.frontFt) / D0), az = -A.g + 2 * (p.vz / 12) / (tb * tb); p.vaa = Math.atan(((p.z - nr.relZ) / tt + 0.5 * az * tt) / (v0 * (2 * sh - 1))) * 180 / Math.PI;
   p.read = r.chance(B3.pitch.expect(g, p).rec);
   nm(0, 1);   // the bench asks today's cpuTiming first and throws its answer away: one draw
