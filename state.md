@@ -30222,6 +30222,8 @@ Nothing in `js/`: `git diff` against the work branch shows none, so the game's t
 
 **Checks:** `node tools/test.js` and `node tools/gametest.js 1000 7`: all tests passed (407); all checks passed, checksum `7aa3cff8`, after merging the work branch at cf737e1e. With `g8`: `eb4c1a9b`, before that merge; the seasons were played on the code before it too. The boot check wasn't run: nothing in `js/` is mine.
 
+🚩 **Correction to "size with speed" (the ball session, after 617a; found while proving the patch):** the scratch copy also let the sideways turn grow with the full power. Fitted again: power .28, drag x .942, lift x .909; the pull line -5.9 and -7.0 ft (not -4.9 and -6.0), homers -.30 and -.35 (not -.40 and -.46), 2025's feet out in 5 cells (not 1). **Every conclusion stands;** the candidate and the seasons never used that copy. The rows marked *size with speed* above are the old ones; the right ones are in `HANDOFF.md`, `out/power.txt` and `out/fences-size.txt`.
+
 **How to read it again** (`tools/lib/audit/r24-07b2h7/`, Python as in 602, 606's and 612's tables first): `level.py`, `level2.py`, `shape.py`, `fences.py`, `hands7.py`; seasons: `copy75.sh COPY`, `fence.sh COPY`, then `play50.sh` with `arms/` (`c1` with `FENCE="$(cat arms/c1.fence)"`), `seasons7.py`; the size: `power.py` and `fences-size.py` in a scratch copy (their heads say how). Outputs in `out/`.
 
 **Branch:** `claude/r24-07b2h3`. **Next session's prompt:** *Read `state.md` 617 and rule: (1) is the drag's power by speed a lever to build, off by default, before the level is fitted again; (2) do the pulled flies' 5 ft go in the same step; (3) the fences and the hands wait for both.*
