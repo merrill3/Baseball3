@@ -26867,6 +26867,7 @@ The middles agree within 1 ft (2026: 2). MLB's third baseman against left-hander
 
 
 
+
 ### 581c. The bat session's facts for outside question 14, and a correction to 581: **MLB's wider scatter on sliders and curves is mostly between hitters, and it isn't what makes the two 10ths** (Dec 28, 2026)
 - **The sheet:** `tools/lib/audit/r24-07b2g1l/q14-facts.md` (runs: `q14.py`, `q14b.py`; both sets of years in `out/`).
 - **Correction (measured).** 581 said no cause for the scatter was shown. With each hitter's own middle held, MLB and ours scatter nearly alike (sliders 5.16 against 4.97; 2026 4.97 against 5.02). Between hitters MLB's is wider (4.60 against 3.87; 2026 4.73 against 3.84). A hitter's own middle is a trait: fastballs against breaking balls agree at r .95 and move one for one; its true spread on breaking balls is 4.4 degrees, ours 3.8 (2026 4.8, 3.5).
@@ -27400,6 +27401,8 @@ I didn't see the aim's error coming. It is the main result.
 
 ## 586. Step 7b2g1m: the build sheet for the working bat, m9 (paper). **The code is written and gives the bench's m9 swing by swing. In our own seasons it fails about 11 of the 60 pair gates where today's bat fails 30; the bench had said 2 to 5. 🚩 Homers rise from 1.20 to 1.32 a team-game** (Dec 28, 2026; `claude/r24-07b2g1b`; nothing in `js/`)
 
+🚩 **Correction (Dec 28, 2026, after the builder's proof):** in my patch no pitcher carried `pit.usual` into a game (0 of 613 in my season), so every m9 number from seasons below is for a bat that timed from `pit.velo`. That covers the 11 of 60, the homers, the strikeouts and the told table, and 593's infield row. They will be written again from the mended build. The bench numbers and the proof against the bench stand.
+
 **The sheet:** `tools/lib/audit/r24-07b2g1m/sheet.md`. Beside it: `m9.patch` (the code, not applied), `arms/m9.json`, the proof (`proof.py`, `gameson.js`), the read (`play.sh`, `read.py`), and `out/`.
 
 **Read first**
@@ -27687,3 +27690,136 @@ A teammate or the pitcher of ours has 5 to 9 of 100 of these plays, where MLB's 
 - **Told before the read (586a) stands,** now for the mended bat: pair gates failed 9 to 14; two of the three once-named misses pass; hitters' spread 3.9 to 4.3; homers 1.28 to 1.36; change-ups missed 33.5 to 35; exit speed's fit 2.7 to 3.2. *Added: the mend moves the pair gates' count by 2 or fewer (7 in 10).*
 - **The engine seat is free.** Next in it: the runner's clock's second try, after its re-telling on the working bat (589a); that waits for the read.
 - **Checks after the merge:** `state.md` lines added only (numstat); the tree searched for merge markers, none; `ARCHITECTURE.md` carries the levers' row (docs version 548).
+
+## 593. Outside answer 14, two of its claims about our own model (measured, paper). **Both are true on the bench, and neither is in the game. Stance and lean do work against each other, about -.31 (it reckoned -.40), because I tied them that way from MLB. Our spread between hitters does shrink on slow pitches, and all of the shrinking comes from the stance** (Dec 28, 2026; `claude/r24-07b2g1b`; nothing in `js/`)
+
+Run: `tools/lib/audit/r24-07b2g1m/clash.py`; `out/clash.txt`, `out/clash26.txt`. "Spread" is the true spread of hitters' own middles, in degrees, about each kind's line at the same place.
+
+**First, where they live**
+- **The lean is in the game:** `SWING.bat.lean`, 1.2 degrees for each ms a hitter leans early or late. It moves the ball.
+- **The stance isn't, and mustn't be.** It is 3.1 in of where a hitter stands, and it only blurs how the bench reads the place. *So the clash can't touch a ball in play. It touches how ours compares with MLB.*
+
+**1. Do they work against each other? Yes.**
+
+| Spread | Four-seam | Sinker | Slider | Curve | Change |
+|---|---|---|---|---|---|
+| MLB | 4.38 | 4.34 | 4.38 | 4.72 | 4.33 |
+| **Ours, as built** | 4.18 | 4.09 | 3.88 | 3.77 | 3.73 |
+| Stance alone; lean alone | 4.01; 2.97 | 3.81; 2.99 | 3.65; 3.00 | 3.42; 3.08 | 3.41; 2.99 |
+| What that asks for between them | -.31 | -.30 | -.33 | -.33 | -.33 |
+| Ours, stance untied from the lean | 5.28 | 5.26 | 4.98 | 5.17 | 4.92 |
+
+- 2026 the same: -.31 to -.39.
+- **It isn't a slip.** In 547b I set the stance to go with the lean at .49, because in MLB a hitter's average place and direction go together. Read at the *same* place, that tie has to cancel.
+- **Its size may be wrong.** With kind and pair held, hitters' average place and direction go together at **.44 in MLB, .63 in ours** and .26 with the tie off (2026: .44, .63, .27).
+- 🚩 **Untying isn't the mend.** The spread would go from about .5 under MLB to .6 or more over on every kind. *A smaller tie would raise both numbers toward MLB's; I tried none.*
+
+**2. Does our spread shrink on slow pitches where MLB's doesn't? Yes, on sliders and curves.** Slow less four-seam, the same hitters (error)
+
+| | MLB | Ours | Ours with no stance | Ours with no lean |
+|---|---|---|---|---|
+| Slider | +.06 (.07) | **-.24** (.03) | +.03 | -.24 |
+| Curve | +.31 (.20) | **-.20** (.06) | +.03 | -.17 |
+| Change-up | -.17 (.09) | -.28 (.04) | +.05 | -.32 |
+| 2026: slider, curve, change-up | +.07 +.23 -.07 | -.27 -.17 -.28 | +.03 +.07 +.05 | -.26 -.20 -.33 |
+
+- **On change-ups MLB's may shrink too,** so the claim is firm on sliders, and on curves only as far as 75 hitters can say.
+- **It is all in the stance part.** The lean gives 3.0 degrees on every kind. *Why the same 3.1 in counts for less on slow pitches I haven't found;* the line's slope is nearly the same on every kind (1.34 to 1.37 degrees an inch).
+
+**3. What it says about the bat**
+- **In the game itself hitters differ by 3.0 degrees at the same place, on every kind of pitch.** The rest of our 3.7 to 4.2 is the reading.
+- **The size of the missing spread hangs on my stance number** (3.1 in, 547b), so "ours 3.8, MLB's 4.4" (581c) isn't firm as a fault of the bat. *Whether MLB's own 4.4 is stance or swing can't be told from this.*
+- **By what the ball does, the gap is smaller:** batters' mean direction on low balls spreads 3.3 degrees in m9's seasons, MLB 3.5 (r1 2.1).
+
+**Beside it, the infield's row** (583, 586a; in `read.py` and the sheet; *m9's numbers here are from the faulty build, see 586's correction*): 🚩 **m9 mends the spread between batters but not the middle.** Right-handers' hard low balls stay **3.0 degrees** too much up the middle (r1 2.4). The infield's extra balls through should be expected to stay.
+
+**Claude's defaults:** hitters with 100 touched balls of a kind (60 in 2026); the tie and the lean taken off after the fact, on the same swings, since neither changes whether the ball is touched. **Checks:** nothing in `js/` changed since `7aa3cff8` was last printed (586); tests not rerun.
+**Next:** the architect's ruling on 593; then the read's help if the builder lacks MLB's files, and 7b2g2 after the read.
+
+## 595. The read of the working bat, seeds 567 to 572, from the mended build. **m9 does what I told: 8 of 60 pair gates fail where today's bat fails 32, and on 2026, which it never saw, 9 against 30. Hitters now differ in direction as MLB's do (4.1 degrees, MLB 3.9; today's bat 1.6). What it costs: homers 1.30 (r1 1.20), exit speed worse, left-handers' low balls worse** (Dec 28, 2026; `claude/r24-07b2g1b`; nothing in `js/` here)
+
+`js/` is the builder's (`claude/r24-07b2g1n`, `8104f3c3`). Output: `tools/lib/audit/r24-07b2g1p/out/read.txt`, `read26.txt`. The told table is `r24-07b2g1m/sheet.md` part 5.
+
+**Before the read**
+- **The mend works.** Checksums `7aa3cff8` off, `02534c8c` m9, `c8aedf25` r1. In my own season 611 of 611 pitchers carry `pit.usual` (before: 0 of 613).
+- **Proof 3 now goes through the game's own `inputs`** and stops if `usual` is lost. It stops on the faulty build and passes on the mended one: 200,000 of MLB's swings, same outcome on 99.99 of 100.
+- **r1's six seasons match the builder's:** 60 of 60 files. m9's hashes are in `out/m9-567-572.sha256`.
+- **The mend moved little on seeds 104 to 107:** 10 gates failed for 11, homers 1.31 for 1.32, runs the same.
+- 🚩 **An order slip, mine.** The told table was to be pushed first. My edit failed, so `fd476227` pushed only the raw outputs while saying it held the table, and the six seasons were then played. I pushed the table (`3a173936`) before opening any of them. *So it was told before the read, but not before the play.*
+
+**1. Told and got** (six seasons together; rates per team-game)
+
+| | Told, m9 | **Got, m9** | r1 | MLB, or the gate |
+|---|---|---|---|---|
+| **Pair gates failed, of 60** (past luck) | 10, 8 to 13 (8) | **8 (5)** | 32 (28) | 0 |
+| ... one season alone | 9 to 17 | 7 to 13 | 30 to 34 | |
+| ... right-handed hitters against left-handers | 5 | **5** | 8 | 0 |
+| ... against 2026 (past luck) | 10 (6) | **9 (2)** | 30 (28) | 0 |
+| Old rows: directions failed, of 36 | 2 or 3 | 3 | 22 | 0 |
+| ... climb and tie rows failed | 1 to 3 | 3 | 12 | 0 |
+| ... low balls wrong, right; left | 8.7; 8.3 | 8.9; 🚩 **8.4** | 8.8; 7.6 | no worse than r1 |
+| ... above 10 wrong | 6.4 | 6.7 | 6.4 | no worse than r1 |
+| ... exit speed wrong | 3.0 | 🚩 **2.8** | 2.0 | 1.8 |
+| ... launch wrong | 3.2 | 3.01 (error .04): on the line | 2.9 | 3.0 |
+| ... fouls of 100 touched | 51.2 | 51.1 | 51.7 | 50 to 51.5 |
+| Missed of 100 swings | 25.3 | **24.9** | 25.7 | 25.5 |
+| Strikeouts; walks | 22.8; 8.5 | 22.5; 8.3 | 23.2; 8.5 | 21.8 to 22.9; 7.9 to 8.6 |
+| Homers | 1.28 to 1.34 | 🚩 **1.30** (.012) | 1.20 (.019) | 1.10 to 1.19 |
+| Runs | 4.65 | **4.64** (.03) | 4.59 (.03) | 4.30 to 4.60 |
+| Singles, doubles, triples | 5.30 1.52 .137 | 5.36 1.55 .134 | 5.47 1.54 .126 | |
+| **Spread between hitters:** direction | 4.05 | **4.1** | 1.6 | 3.9 |
+| ... climb; misses | 3.3; 5.85 | 3.3; 6.0 | 3.3; 6.4 | 3.3; 6.0 |
+| ... exit speed; launch | 1.9; 4.1 | 2.0; 4.0 | 1.9; 3.6 | 2.3; 4.2 |
+
+- **Missed swings came in .4 under what I told and strikeouts .3 under.** r1 did the same on these seeds (.5 and .5), so most of it looks like the seasons, not the bat (*guess*).
+
+**2. What still fails** (degrees less MLB, pull plus; 10th, middle, 90th; the gates are 2, 1, 2)
+
+| | m9 | r1 | m9 against 2026 |
+|---|---|---|---|
+| Right v left, sinker | **+2.3 +1.8 +2.6** | -.9 +1.0 +4.2 | middle fails (+1.0) |
+| Right v left, slider: middle, 90th | **-1.9 -2.1** | -.6 -3.2 | **-2.6 -2.5** |
+| Left v right, slider: middle | **-1.8** | -.3 | **-1.4** |
+| Left v right, change-up: middle, 90th | **+1.1 +2.2** | -1.6 -1.6 | 90th fails (+2.1) |
+| Left v left, sinker: 10th (set aside) | +3.6 | +3.6 | +2.1 |
+
+- **2026 also fails** right v right sinkers' middle (-1.1), right v left cutters' 90th (-2.6), and both curves' 10th (+2.5, +2.2).
+- **Right-handed hitters against left-handers are the weak spot in every year:** 5 of 8, and 5 of 9 on 2026.
+- **Sliders fail in both years for both sides' hitters** against the other hand, always too little pulled.
+- The four misses the sheet named: three pass (+.8, +1.9, +.6), all nearer the line than told. The fourth, left v left sinkers, is set aside.
+
+**3. The infield's row** (low balls 85 mph up, right field plus)
+
+| Less MLB | 10th | 25th | Middle | 75th | 90th |
+|---|---|---|---|---|---|
+| Right-handed bat, m9 | +1.5 | +2.0 | 🚩 **+3.0** (.12) | +1.6 | +.5 |
+| ... r1 | +1.3 | +1.5 | +2.3 (.11) | +.9 | -.2 |
+| Left-handed bat, m9 | -1.1 | -1.0 | -1.5 (.04) | -1.1 | .0 |
+| ... r1 | -.2 | -.3 | -.7 (.08) | -.7 | +.2 |
+
+- **True spread between batters: 3.3 degrees, MLB 3.5, r1 2.0.** Mended.
+- 🚩 **The middle is worse than r1 for both bats, past luck** (+3.0 v +2.3; -1.5 v -.7). *So the infield's extra balls through shouldn't be expected to go with this bat.* In both, m9's hard low balls sit nearer the middle of the field than MLB's.
+
+**4. My reading**
+- **The bat is ready to stand on the direction gates.** It holds on fresh seasons and on a year it was never fitted to.
+- **Homers are the open cost:** +.095 a team-game over r1, past luck, and .11 over the gate's top. 586a sends them to 7b2g2.
+- **Exit speed's shape is the other:** 2.8 against a gate of 1.8, and r1 gives 2.0. Hard contact belongs to the same step.
+
+**Claude's defaults:** the told table counts as told before the read, given the slip above (the architect may rule otherwise); m9's season files stay out of the repository, hashes only. **Checks:** `node tools/gametest.js 1000 7` here prints `7aa3cff8`, all checks passed. The full test suite is the builder's.
+**Next:** the architect's ruling on the read; then 7b2g2 (hard contact on the working bat) when dispatched.
+
+### 595a. The architect's ruling on 595 and 593: accepted. **The working bat holds on six fresh seasons and on a year it never saw: 8 of 60 pair gates fail where today's bat fails 32 (2026: 9 against 30), and hitters differ in direction as MLB's do (4.1 degrees; MLB 3.9; today 1.6).** It stays "not passed, far better, with named misses" (the owner's choice, 581b): no gate moves, the third try stays unspent, the lever stays off. What it costs is named below and goes to 7b2g2 (Dec 28, 2026)
+- **Ruling: accepted, merged (papers; nothing in `js/`).** *Not replayed by me:* the seasons (m9's files stay in the bat session; hashes only). *Checked by me:* the read's own output (`tools/lib/audit/r24-07b2g1p/out/read.txt`) against the report's table, the rows I quote here; the commit times of the told table.
+- **Does the told table count as told? Yes, with the slip written down.** The raw outputs that fix every told number (seeds 104 to 107, the mended build) were pushed at 17:14 UTC (`fd476227`), before a season of 567 to 572 was played; the table made from them went up at 17:20 (`3a173936`), before any of those seasons was opened; the read came at 17:23. *Told before the read, not before the play. A played season nobody opened tells nobody anything, so the verdict stands. The session reported its own slip unasked.*
+- **The measures, six seasons (error), the whole spread:** pair gates at the 10th, the middle and the 90th: 8 of 60 fail, 5 past luck (r1 32, 28). Spread between hitters: direction 4.10 (MLB 3.91), climb 3.29 (3.28), misses 5.98 (5.99), exit speed 2.02 (2.32), launch 4.01 (4.19); r1's were 1.62, 3.30, 6.43, 1.93, 3.56. **Three of five spreads are now MLB's; exit speed's is still short.**
+- 🚩 **A pair that cancels, found in the read's own lines and not in the report:** misses of 100 swings come to 24.9 against MLB's 25.5, which looks right. **By kind it isn't: four-seamers 20.2 against 22.0 (r1 21.9, so m9 moved it the wrong way), sliders 32.2 against 33.7, change-ups 33.7 against 31.2, curves 32.8 against 32.0.** A hitter set for the pitcher's usual fastball misses it too seldom and the change-up too often. *Guess at the cause: the timing's spread when he is set and right is too small, or its cost in misses too flat.* **To 7b2g2, first on its list, since misses by kind are a foundation and strikeouts ride on them.**
+- **What still fails (degrees less MLB; gates 2, 1, 2):** right-handed hitters against left-handers are 5 of the 8 (sinkers +2.3 +1.8 +2.6: too much pulled across the whole spread; sliders' middle and 90th -1.9 -2.1: too little); left against right sliders' middle -1.8, change-ups' middle and 90th +1.1 +2.2. **Sliders are too little pulled for both sides against the other hand, in both sets of years.** *A fast pitch too much pulled and a slow one too little, in the same pair, reads as the timing's slope by speed being too flat against the other hand (a guess; 7b2g2 measures it).*
+- **What it costs, each against r1 past luck:** exit speed's fit 2.8 (r1 2.0; gate 1.8); left-handers' low balls wrong 8.4 (7.6); the infield's row: right-handers' hard low balls +3.0 degrees toward the middle (r1 +2.3), left-handers' -1.5 (-.7). **So the infield's extra balls through won't go with this bat, and may grow.** As checks only: homers 1.30 a team-game (r1 1.20; band to 1.19), runs 4.64 (4.59; band to 4.60). *Not tuned; they follow from hard contact (squared up too often, homers for each hard fly too many before and after).*
+- **593, accepted:** the stance against the lean is true on the bench (-.31; the outside answer reckoned -.40), set so from MLB in 547b, and only the lean is in the game (3.0 degrees between hitters at the same place, on every kind). Our spread shrinks on sliders and curves where MLB's doesn't, all of it in the stance's part, cause not found. **So "ours 3.8, MLB 4.4 at the same place" hangs on the bench's stance number and isn't a firm fault of the bat; by what the ball does the gap is small** (low balls' spread between batters 3.3, MLB 3.5). The tie's size may be off (place with direction .63 in ours, .44 in MLB): **a bench matter, to 7b2g2 as a read, not a build.**
+- **Told before (586a) and got:** pair gates failed 9 to 14: **just outside, on the good side (8).** Two of the three once-named misses pass: all three (**wrong, the good way**). Hitters' spread 3.9 to 4.3: right (4.1). Homers 1.28 to 1.36: right (1.30). Change-ups missed 33.5 to 35: right (33.7). Exit speed's fit 2.7 to 3.2: right (2.8). The mend moves the gates' count by 2 or fewer: right (11 to 10). *I didn't tell four-seamers' misses, and should have: the form sets him for that pitch.*
+- **Seeds 567 to 572 are spent** (a read, not a try). Seeds 449 to 452 stay for the bat's third try, unspent.
+- **Next, three papers, no engine build running:**
+  - **7b2g2** (hard contact and misses by kind on the working bat; the bat session; brief `07b2g2-hard-contact.md`; report 596).
+  - **7b2r5i** (the runner's clock's told table told again with the working bat under it; the runner session; brief `07b2r5i-retell.md`; report 597). The clock's build is dispatched after it, if no gated row sits within its error.
+  - 7b2f6h runs (the infield; report 594).
+- **Checks after the merge:** nothing in `js/` or `tools/tests`; `state.md` lines added only (numstat; one header my own conflict-mending had doubled was put back to one); the tree searched for merge markers, none.
