@@ -1,0 +1,16 @@
+# 7b2f7 (report 624): the infield's legs and scatter, one paper for the pair: what I tell, and when
+**Before anything is read or tossed on MLB's plays** (Dec 28, 2026). Read: the brief, the hand-off, 621 and 621a, 615 and 615a, 605 and 605a, 598 and 598a, charter 5.11. *Seen while reading, so not guesses:* 594's fits by half (`out/h-hand*.txt` of 7b2f6). They print third's own backhand as .096 s on 2024-25's odd games, .069 on the even ones, .045 on 2026, and the common later step as .36, .56, .61 of 582's. So I know, before my fit, about what the judging rows would like.
+
+**Words fixed now (Claude's defaults).**
+- **Starts `M`:** MLB's rule for the man's place (583: batter's pull, pitcher's hand, two strikes) and 621's pairs as the scatter, a bell drawn anew each toss: third 10 deep, 5 across; short 4; 5.5; second 3.5; 6; first 6.5; 3.5. These are the very pairs a game would hold, so the gates are read on them. `E` (621's: MLB's left-over as shaped, by batter's side) stands beside it as a check.
+- **Two readings of MLB's directions.** *Put right* (r24-07b2a2): a fielded ball at Savant's tracked point, a ball through as written. *As written:* every ball along its written direction (`hc_x`, `hc_y`), feet aside worked from it and his start. Each reading of the plays run again gets its own worlds of our plays, written the same way, and its own zero and known difference. The 66 cells as written: the balls we toss lie as written; MLB's list is Savant's own either way.
+- **Judging rows.** 2024-25's even games and 2026. The plays run again know their game. Savant's whole list, which the cells use, doesn't: every row joined to an odd game is taken out, and every row joined to an even one counts twice. The whole list as 598 read it stands beside it.
+- **Controls' marks, 598's:** zero within .5 at third, short, second (or 2 errors); known difference about three quarters of the same difference simply played on the same rows (.6 to 1.05 passes); cells zero 3 or fewer, a known difference within 3 of three quarters. Both readings; both sets of years. A control that fails: stop.
+
+**Told, part 1 (the rebuild).** `7aa3cff8` and `eb4c1a9b`: yes (9 in 10). Q0 tossed on 605's balls and starts reads as recorded within .2 (9 in 10; the files may have been revised by Savant since).
+**Told, part 2.** Zero, put right: within .3 everywhere (8 in 10). As written: within .5 at short and second, third the likeliest to miss (6 in 10). Known difference -2.3 to -3.4 (8 in 10). Cells: zero 0 to 2; known 14 to 17.
+**Told, part 3 (`v0`, `P0`, `Q0` on `M`).**
+- The plays run again hardly move from 605's: under .3 at third and short, up to .5 at second (7 in 10): the man himself stands on Savant's start there; only his neighbours move. So third's miss in 2026 was *not* first base.
+- Cells, 2024-25 and 2026: `v0` 31 and 28, `P0` 14 and 12, `Q0` 15 and 10: about 2 fewer, from second's side toward first (6 in 10). Still far over 4.
+- Through of 1,000 low balls (MLB 194): `v0` 177, `P0` 197, `Q0` 198, put right. As written 5 to 7 more each.
+- As written, the plays run again read ours 1 to 3 of 100 higher than put right at all three (5 in 10). If so **no legs pass both readings at a gate of 1.1** unless the two sit either side of zero: I tell now that this gate is missed (6 in 10).
