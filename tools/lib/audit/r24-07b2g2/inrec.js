@@ -1,0 +1,8 @@
+// 7b2g2: every swing of a season as bench.js takes it (16 columns), then what the game had beside it: usual fastball, day, fade, move, shape, dvaa, extension, the hitter's hidden lean, spread, top, steadiness, contact, the where error's middle and spread, timing, result.   OUT=f LEVERS=.. B3_TWEAK=inrec.js node tools/audit.js engine-cache --seasons=1 --seed=104 --out=DIR
+const fs = require('fs'), W = 40, TY = 'FF SI FC SL ST CU CH FS'.split(' ');
+module.exports = function (B3) {
+  require('../r24arch/tweak.js')(B3); if (B3.inr) return; B3.inr = 1; const fd = fs.openSync(process.env.OUT, 'w'), buf = new Float32Array(W * 8192); let n = 0; const flush = () => { fs.writeSync(fd, Buffer.from(buf.buffer, 0, n * W * 4)); n = 0; }; process.on('exit', flush);
+  const res = B3.pitch.resolve; B3.pitch.resolve = function (g, p, s) {
+    if (!s.swing) return res(g, p, s); const w = B3.pitch.who(g), h = w.b.bat, q = w.p.pit, bt = g.teams[g.half], bl = g.balls, st = g.strikes, e = B3.pitch.expect(g, p), o = res(g, p, s), u = q.usual === undefined ? q.velo : q.usual, day = w.live && w.live.day ? w.live.day : 0;
+    buf.set([TY.indexOf(p.type), p.speed, q.velo + day - B3.tune.PITCH.fade.velo * (p.fade || 0), p.x, p.z, p.hx, p.vz, bl, st, w.bats === 'R' ? 1 : 0, w.throws === 'R' ? 1 : 0, p.ext, w.seen, u - p.speed, p.rx, 0, u, day, p.fade || 0, p.move, p.shape || 0, p.dvaa || 0, q.perc === undefined ? 1 : q.perc, q.ext, h.timingLean || 0, h.timingSd * (h.timingCons || 1), h.timingTop, h.batSpeed, h.contactSd, e.mean, e.sd, e.own, s.timing, o.r === 'S' ? 0 : 1, o.off, +String(bt.lineup[bt.spot]).replace(/\D/g, ''), +String(g.teams[1 - g.half].pitcher).replace(/\D/g, ''), q.relief ? 1 : 0, q.soft, p.read ? 1 : 0], W * n); if (++n === 8192) flush(); return o; };
+};

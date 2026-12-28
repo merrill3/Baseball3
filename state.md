@@ -28069,3 +28069,145 @@ Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all chec
 - **Open, and first in the runner session's order:** the sheet's proof 2 (MLB's flies through the game's own parts; right field was -1.9 against a line of 2). If a row passes 2, it stops and asks; nothing is tuned.
 - **Told before the verdict: in 597b.**
 - **Checks after the merge:** `state.md` lines added only; the tree searched for merge markers, none; `ARCHITECTURE.md` carries the row (docs version 553).
+
+## 596. Step 7b2g2: misses by kind and hard contact on the working bat (paper). **Misses: the timing's price charges what the hitter meant (the count), and a pitch's movement is charged twice, so each kind reads near MLB's while its parts are 10 points off both ways. Exit speed: nearly all of the miss is balls on the inner part of the plate, squared up 11 to 16 points of 100 too often. Homers: the working bat's extra is the balls it hits; the older extra is our flight on liners.** 🚩 And the ball leaves our bat more scattered than MLB's, hidden by a bat that varies less (Dec 28, 2026; `claude/r24-07b2g1b`; nothing in `js/`)
+
+Runs: `tools/lib/audit/r24-07b2g2/` (`out/*.txt`; the 2026 reads end in `-2026`). Seeds 567 to 572 read again as measurements; 104 to 107 for swaps and flight. Every number is measured unless it says *guess*. "Less" is ours less MLB, 2024-25. "Bench" is m9 on MLB's own pitches.
+
+### 1. Misses by kind (of 100 swings)
+| | FF | SI | FC | SL | ST | CU | CH | FS |
+|---|---|---|---|---|---|---|---|---|
+| MLB | 22.0 | 13.8 | 23.1 | 33.7 | 31.6 | 32.0 | 31.2 | 34.6 |
+| m9, our seasons | 20.2 | 13.7 | 22.5 | 32.2 | 32.2 | 32.8 | 33.7 | 33.7 |
+| Less: our pitches' part | -.4 | +.4 | -.1 | **-2.0** | .0 | +.4 | **+1.3** | -.6 |
+| Less: the bat's part | **-1.4** | -.5 | -.5 | +.6 | +.6 | +.4 | **+1.2** | -.3 |
+| 2026, the bat's part | -1.4 | -.3 | -1.9 | -.1 | +.3 | +.1 | **-.1** | -.9 |
+
+- **Four-seamers' shortage is the bat's, both sets of years.** Sliders' is our pitches (swung at too high).
+- 🚩 **Change-ups' excess isn't firm as the bat's: on 2026 all of it (+2.1) is our pitches.** 595a's guess about change-ups is right on 2024-25 only.
+- **Causes, by size:**
+  - **The count is in the price.** Hitters mean to be later with two strikes, and m9 bills them for it. Four-seamers: -3.6 at 0-0, +2.9 at 0-2. With the count left out of the price, their miss by strikes falls from 2.0 to 1.1 and change-ups' and splitters' from 2.5 to .8. **Breaking balls get worse (.9 to 2.0), sinkers too (1.0 to 1.5).**
+  - **Movement is charged twice:** once by the timing, again by the pitch's quality (`move`, the read). Change-ups less MLB by rise, low to high: +12 +7 +4 0 -4 -10. Sliders and sweepers -5 to +10. *r1 does it too.* With quality set to 1 and any read, slow pitches follow MLB within about 1.
+  - **MLB's four-seamers are missed when they rise past that pitcher's own usual:** -3.6 (4 in under it) to +6.1 (4 in over); 2026 -2.9 to +7.4. Ours is flat: -4.7 to -.2.
+  - **Too early is priced too high on the slowest pitches:** change-ups -4 at small gaps, +14 at 13 to 16 mph under his fastball. MLB is nearly flat, and so was r1. **This one is m9's own.**
+  - **No cause found: four-seamers above the zone, -8.5** (9 of 100 swings, about half of the kind's shortage; r1 -3.0). No price I tried moves it.
+- **Spread between hitters, MLB \| m9:** four-seam 7.1 \| 6.4, slider 6.6 \| 7.7, change 7.9 \| 8.3. **Between pitchers:** slider 7.4 \| 5.8, curve 7.4 \| 4.9, change 7.8 \| 8.2.
+
+### 2. Exit speed, squared up, homers
+- **The shape:** too few at 60 to 85 mph, too many at 90 to 110. Percentiles +.8 to +1.1 from the 10th to the 40th, +.3 at the 90th. The fit: m9 2.75, r1 1.83, bench 2.14. Of 100 fair balls:
+
+| | MLB | m9 less | r1 less |
+|---|---|---|---|
+| Squared up | 65.8 | **+4.1** | +1.8 |
+| 95 up | 39.3 | +2.3 | +.9 |
+| Hard flies (95 up, 20 to 40) | 12.1 | +.1 | -.8 |
+| Squared up, .3 to .8 ft inside | 59.9 | **+10.9** | +10.4 |
+| Squared up, .8 ft inside and more | 31.1 | **+15.5** | +21.3 |
+| Squared up, outer edge (.8 ft and more away) | 47.0 | -2.5 | -2.6 |
+
+- **It's the jam's price (578a), now sized on every swing.** With MLB's speeds on the .3 to .8 ft inside balls alone, m9's fit is **1.37**, under the 1.8 gate. *2026: 3.30 to 1.94, so not under it there.*
+- 🚩 **r1 looks better by two wrongs:** the same swap makes r1 worse (1.83 to 2.34). Its soft middle hid its kind inside.
+- By kind squared up: cutters +9.4, sinkers +6.4, sliders +5.7, curves -3.2. High balls (2.6 to 3.1 ft) alone mended: 1.68.
+- **Hitters' spread in exit speed 2.03, MLB 2.29: mostly bat speed** (on fair balls 2.45, MLB 2.72). The share they keep is close (1.56, 1.62).
+- **Homers of 100 fair balls: MLB 4.45, m9 5.00, r1 4.69.**
+
+| Less MLB | In all | The balls hit | The same ball leaves more |
+|---|---|---|---|
+| m9 | +.56 | **+.33** | +.23 |
+| r1 | +.25 | -.06 | **+.31** |
+| 2026: m9; r1 | +.55; +.23 | +.51; +.11 | +.04; +.12 |
+
+- **The bat's part:** too many balls at 97 to 107 mph, launch 28 to 40, pulled past 15 degrees or the other way past 15.
+- **The rest is the ball's, not the bat's:** at launch 20 to 28 and 100 to 107 mph ours leave 3 to 7 of 100 more. Hard flies on MLB's mix of balls: MLB 27.7, ours 29.9; **our flight +1.7, our fences +.4** (2026: +.8, +.3).
+- 🚩 **Three pairs cancel in our flight:** liners and flies carry 3 to 7 ft too far to center and the other way while high pulled flies fall 5 to 7 ft short; liners leave too often while flies over 40 degrees leave too seldom (-3 to -13 of 100); and those high hard balls are themselves too many (40 up: 2.5 of 100 fair, MLB 1.7).
+- Hard flies leave, pulled to the other way: MLB 71 56 24 13 17 21 of 100, m9 72 57 30 16 20 **33.**
+
+### 3. Hard low balls' direction (launch under 10, 85 up; infielders' marks put right)
+| Pulled, degrees, 10 25 50 75 90 | MLB | m9 less |
+|---|---|---|
+| Right-handed bats | -16.3 .0 17.5 29.4 37.9 | -1.7 -2.6 **-3.5** -2.6 -1.8 |
+| Left-handed bats | -14.5 1.6 18.1 30.6 37.9 | -2.0 -2.2 **-2.1** -1.8 -.4 |
+
+- **One fault for both hands: too much to the middle.** 2026: -3.3, -2.2. The two gates' opposite signs are only right field's sign.
+- **Where it comes from** (each part given MLB's share in turn): the bat's direction 1.4 of the 3.5 and 1.2 of the 2.1; how far off center it's met, about .7 and .4; **the rule that sends the ball on, 1.5 and .5.**
+- **By place:** the bat's part is high pitches (2.5 ft up): -1.7 to -2.7. Low ones are over-pulled (+1 to +3). On slow pitches our direction falls too fast with height: change-ups touched +4.0 low to -3.8 high. *A pair inside the kind; the middle hides it.* On cutters the shape is a bow: +3.8, -1.2, +3.0.
+- By speed: worst at 105 up (-5.7, -5.5).
+- **So it's only partly the pair gates' miss.** Those read all touched balls, and there the bat's middle is about right.
+- 🚩 **The rule scatters the ball too much.** What the bat doesn't explain: MLB **8.0 degrees**, Savant's own error included; ours **10.1 with no error added.** At 85 to 90 mph 8.6 against 12.2. **It cancels with a bat that varies less than MLB's (11.1 as played, 11.9 tracked),** so the low balls' whole spread reads right. *Guess at the cause: 534 fitted it on written directions, which scatter 8.6 where the same balls put right scatter 7.4.*
+
+### 4. Against the other hand: is the timing too flat by speed? **Yes, and too steep against the same hand**
+Degrees of pull for each mph under his usual fastball, place held (error)
+
+| | RvR | RvL | LvL | LvR |
+|---|---|---|---|---|
+| MLB | 1.05 (.02) | .95 (.02) | 1.02 (.04) | .87 (.03) |
+| m9 | 1.10 | **.81** | 1.13 | .80 |
+| MLB 2026 (m9's as above) | 1.06 | .91 | 1.06 | .83 |
+
+- **A pair by hand:** the four together look right. RvL is the firm one (6 errors; 2026 3). LvR isn't past luck on 2026.
+- **It is about half the story.** RvL sinkers: +1.7 in the seasons, +.6 on MLB's pitches, and most on inside ones (+2.7).
+- **Sliders too little pulled are partly our pitches.** RvL sliders' mean -1.1 = pitches -2.8, bat +1.8. LvR -1.5 = -.7 and -.7. *This split leans on a fitted curve; on 2026 it reads -1.7 and -.2, so the pitches' sign holds and the bat's size doesn't.*
+
+### 5. Short reads
+- **Deep contact as a held-back swing:** not tested further. It can't be seen in misses (no place), and the inside price above comes first. Open.
+- **A tired pitcher:** when his fastball is 1 mph under his usual that day, MLB's hitters meet his slow pitches .36 in deeper (.04); if they timed today's fastball it would be .54, if his usual, 0. **So hitters go about two thirds of the way to today's fastball** (2026 three quarters); m9's hitters go none. Small: our tired pitchers lose about .3 mph on average.
+- **578a's items:** the corner's jam is part 2's. The spread along the bat (5.9 against 4.6 in) and `per` (.753 against .62) weren't read again; both belong in one fit with the jam's price.
+- **The stance's tie** (.63 against .44, 593): the bench's only. It moves no ball. No build.
+- **The camera's error:** the gates add 3.8 degrees. With it a degree of the bat moves our low balls 1.08; MLB's 1.21 to 1.25; with none, 1.22. *That leans to a smaller error, as answer 14 says, but only if our rule's own slope is right, so it proves nothing alone.* A smaller one would make our 10ths worse (+1.1 to +1.5 at 2.5 degrees).
+
+### 6. Pairs that cancel (mend neither side alone)
+1. Four-seamers by strikes: too few early, too many at two.
+2. Slow pitches by rise: too many that drop most, too few that drop least.
+3. Change-ups by gap: too few near his fastball, too many far from it.
+4. **The double charge against pitchers' spread:** cutting quality on sliders and curves shrinks a spread already short (5.8 against 7.4).
+5. r1's exit speed: a soft middle against a kind inside. m9 mended one half.
+6. Flight: center and the other way too far, pulled high flies too short.
+7. Homers by launch: too many liners out, too few high flies; and too many high hard flies hit.
+8. The ball's scatter off the bat against the bat's own spread.
+9. The timing's slope: same hand too steep, other hand too flat.
+10. Direction by height on slow pitches: low over-pulled, high under-pulled.
+
+### 7. Candidates for a sheet (nothing built; what I'd tell is a bench reading or marked *guess*)
+| | Mends | Could break | I'd tell |
+|---|---|---|---|
+| **A. The jam's price,** refitted with `along`'s spread and `per` together, on averages by location | Squared up inside, the shape, part of homers | Fouls near the hands, r1's old balance, grounders | Fit 2.75 to about 1.4 (2026 about 1.9); squared up +4.1 to about +1; homers down, *size not told* |
+| **B. The count out of the price,** fastballs and change-ups only | Four-seamers and change-ups by strikes | Breaking balls and sinkers if done for all | By strikes 2.0 to 1.1, 2.5 to .8; levels unmoved |
+| **C. Movement charged once:** quality out of misses on slow pitches, a pitcher's own part put in its place | Slow pitches by rise | Pitchers' spread; what a "good" pitch is worth | Change-ups by rise from ±12 to about ±1 |
+| **D. A smaller price for very early** (.6 at 11 mph and more) | Change-ups by gap 4.4 to 2.3, curves 2.1 to 1.6 | Sweepers -2 | Change-ups' level -.7 |
+| **E. A four-seamer's rise against his own usual** | MLB's slope by it | The spread between pitchers | *No size: not tried* |
+| **F. The ball's direction rule** refitted on directions put right, the camera's error inside the fit, with the bat's spread | Low balls to the middle; scatter 10.1 to about 8 | Every pair gate's reading, the infield's rows | Low balls' middle about 1.5 and .5 nearer MLB; *the bat's share stays* |
+| **G. Liners' and high flies' carry** (the ball's, not mine) | Homers at 20 to 28 | Doubles, outfield catches | Homers about -.2 of 100 fair, r1 too |
+
+**My order (Claude's default): A, then B with D, then C, then F.** A mends the most and touches the fewest gates that pass.
+
+**Told before and got:** the step told nothing for seasons. 578a said the jam is the price: holds on all swings. 595a's two guesses: four-seamers right; change-ups right on one set of years only. The slope against the other hand: right for RvL.
+
+**Defaults (Claude's):** the pitch's and the bat's part of misses split by a smooth curve of MLB's own swings; "hard" is 95 up; low balls' MLB directions put right as 540a does (Savant's files fetched again, outside the repository); the distance of a homer read by flying the same ball with no fence.
+
+**Not sure of**
+- A's `2.75 to 1.4` puts MLB's speeds in by hand. A rule won't match that well.
+- The pitches' part leans on the curve, most on sweepers, splitters and cutters.
+- The low balls' three parts are taken in order, so they overlap a little.
+- Our flight was read on four seasons, all parks but Montreal's; MLB's distance is Savant's estimate.
+
+**For an outside question (no cause found):** four-seamers above the zone missed too seldom; why MLB's hitters miss a four-seamer by its rise past *that pitcher's* usual and not other kinds; cutters' direction by height.
+
+**Checks:** nothing in `js/` changed; `gametest.js 1000 7`: all checks passed, checksum `7aa3cff8`.
+
+### 596a. The architect's ruling on 596: accepted. **Three foundations under the totals now have causes with sizes: exit speed's shape is the jam's price (balls on the inner part squared up 11 to 16 of 100 too often); misses by kind are right in the middle and 10 points off both ways inside (the count billed as a mistake, movement charged twice); and the ball leaves our bat more scattered than MLB's (10.1 degrees against 8.0), hidden by a bat that varies less.** One goes to a sheet now: the jam's price. The flight's part goes to the ball session. The misses' price waits for one fit, not three patches (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`).** *Not replayed by me; the swings are in the session's container.*
+- **The measures, whole shapes:**
+  - **Exit speed:** too few at 60 to 85 mph, too many at 90 to 110; percentiles +.8 to +1.1 from the 10th to the 40th, +.3 at the 90th; fit 2.75 (r1 1.83; gate 1.8). Squared up of 100 fair: +4.1 in all; **+10.9 at .3 to .8 ft inside, +15.5 farther in,** -2.5 at the outer edge. MLB's speeds put on the inside balls alone: fit 1.37 (2026: 3.30 to 1.94). 🚩 **r1 looked better by two wrongs** (the same swap makes r1 worse, 1.83 to 2.34): m9 mended one of a pair, and this is the other.
+  - **Misses by kind, the bat's part:** four-seamers -1.4 in both sets of years; change-ups +1.2 on 2024-25 and -.1 on 2026 (**my 595a guess on change-ups holds on one set only**). Inside the kinds: four-seamers -3.6 at 0-0 and +2.9 at 0-2; change-ups +12 to -10 from most drop to least; change-ups -4 near his fastball and +14 far under it. Between pitchers our spread is short on sliders (5.8 against 7.4) and curves (4.9 against 7.4).
+  - **Homers of 100 fair balls +.56:** +.33 the balls hit (the bat: too many at 97 to 107 mph, 28 to 40 degrees), +.23 the same ball leaving more (the flight, in r1 too). On 2026 the split is +.51 and +.04, **so the flight's part isn't firm.**
+  - **Hard low balls:** one fault for both hands, 3.5 and 2.1 degrees too much to the middle, worst at 105 up. Of right-handers' 3.5: the bat's direction 1.4 (high pitches), off-center .7, **the rule that sends the ball on 1.5.**
+  - **The timing's slope by speed:** against the other hand too flat (RvL .81 a mph against .95), against the same hand a little steep (1.10 against 1.05). My guess in 595a holds for RvL and is about half of the sinkers' miss.
+- **Ten pairs that cancel are named in the report's part 6; I rule by them:**
+  - **A (the jam's price) goes to a sheet, alone, now.** It is the unmended half of a pair m9 half-mended, its cause was named in 578a and holds on every swing, and it sits under exit speed, the homers' bat part and squared-up. *It is 7b2g2's first try, on its own gate (exit speed's fit 1.8) and fresh seeds, not the bat's third try on direction.*
+  - **B, C, D and E (the misses' price) don't go as listed.** "The count out of the price, for fastballs and change-ups only" mends two kinds and worsens breaking balls and sinkers: a patch by kind, so the cause isn't whole yet. Movement charged twice (C) is real and touches what a pitch's quality is worth, **which is Mastery's job by the owner's choice; and cutting it shrinks pitchers' spread, already short.** They are one thing, the price of a miss, and get **one paper with one fit (7b2g3), after A,** with pitchers' and hitters' spreads as gates beside the levels.
+  - **F (the ball's direction rule refitted on directions put right, its scatter with the bat's spread)** is the infield's row and half of pair 8. **It waits for A and for the infield's rulers,** since it changes every direction gate's reading; queued as 7b2g4. *If the guess is right (534 fitted on written directions, which scatter 8.6 where the same balls put right scatter 7.4), it is the same mistake as the infield bench's aim: a written direction taken as the truth.*
+  - **G (the flight) is the ball session's: paper 7b2h6,** to check the reading on its own ruler with controls before anybody mends it. Three pairs cancel inside it (center and the other way too far against pulled high flies too short; liners out too often against high flies too seldom; too many high hard flies hit), and MLB's distance for a homer is Savant's estimate, not a landing.
+- **No cause found, for an outside question (after 15 and the infield's records question):** four-seamers above the zone are missed 8.5 of 100 too seldom (r1 -3.0), and MLB's hitters miss a four-seamer by how far it rises past *that pitcher's own* usual (-3.6 to +6.1), where ours is flat. *A gap MLB shows and our game lacks: a hitter's eye set to this pitcher's ball.*
+- **A tired pitcher (a read):** MLB's hitters go two thirds of the way to today's slower fastball; m9's go none. Small (our tired pitchers lose .3 mph); logged for the misses' paper.
+- **Told by me before A's sheet (scratch seasons, 2024-25's rows):** exit speed's fit 1.6 to 2.1 (6 in 10; a rule won't reach the hand-set 1.4); squared up less MLB +1 to +2.5; inside third +3 to +7; homers 1.20 to 1.27 a team-game; pair gates failed within 2 of today's count; fouls of 100 touched 50.5 to 52. *2026: the fit stays over 1.8 (6 in 10).*
+- **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
