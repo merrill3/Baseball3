@@ -2,7 +2,8 @@
 **Waits for the architect's word that the builder (7b2r5m, report 613) is done.** Seeds 585 to 590, `hb10` and `h8`, once.
 1. The builder's `js/` by the work branch; checksums off `7aa3cff8`, `h8` seed 8 `3e9e5df1`, `hb10` `929c1c8b`, seed 8 `b57b9d66`. `copy75.sh` copy, **no patch**; `hb10` 104 and 105 against `../out/hashes-try-h8.txt`.
 2. Play both arms; push the hashes unopened; then read once: `season75.py DIR hb10 h8`, `sea75.py hb10 h8` (`DIR`), `../r24-07b2r5i/told.py DIR hb10 h8` (`REF=h8`), all with `SEEDS`.
-3. Gates B1 to B8, A1 to A7 as written. A6 and A7 ask that part A moves no hit; part B is meant to move hits, so against `h8` they can't pass as written: **they are read for `h8`'s own flies only through A1 to A5, and the hits' moves are reported, not judged.** *If the architect means otherwise, say so before the seasons are opened.*
+3. Gates **B1 to B8 and A1 to A5** as written (ruled by the architect, Dec 28, 2026): A6 and A7 were part A's "nothing on hits moved" and don't apply. The moves on hits (singles, doubles, triples, double plays, runs, extra bases at the lines) are reported beside MLB's own rates, read and not judged.
+   **On hold (611b, 618):** the told numbers below are `hb10`'s; a mended arm gets a new told note here before it is played.
 4. Beside the gates: B5 by outs, extra bases at the lines, runs, doubles, triples.
 **A miss is a miss:** B2 on the ground included. No replay, no other seeds, nothing tuned.
 

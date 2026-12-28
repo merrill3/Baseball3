@@ -78,3 +78,22 @@ hits: { pick: 0.33, round: 0.33, care: 0.3, wait: 0.72, front: 0.44, see: 0.5, c
 
 ## What the builder must not do
 Move a number. Put `dear` on a runner from first, or `clean` on an infielder. Keep `unsure`.
+
+# Added part, 7b2r5n (state.md 618): two more words, for a second small build. **Not to be built until the architect has ruled on 618's 🚩**
+**In plain words:** the runner on first going to third on a single asks **less** on a ball in the air with fewer than two out, and **more** on any other ball.
+
+| Word in `clock.hits` | Value | What it is | Sure of it? |
+|---|---|---|---|
+| `loose` | .16 s | less asked, first to third, in the air, under two out | the gap is measured; 🚩 that it's his ask and not his start is a guess, and the seasons speak against it |
+| `tight` | .09 s | more asked, first to third, on the ground, and on any ball with two out | measured (+.08 and +.10); why, a guess |
+
+**What changes, `ball.js` only** (`../r24-07b2r5n/build95.py`, on top of `build87.py`): in `hit`, one line before `askOf` and one term in it.
+```
+const third1 = !H ? 0 : inAir && g.outs < 2 ? -(H.loose || 0) : H.tight || 0;
+const askOf = (rn, nb) => (nb === 3 && rn.from === 1 ? third1 : 0) + clockAsk(...) + ...   (the rest as it is)
+```
+"In the air" is the code's own `inAir`. The batter's ask at third isn't touched. Either word absent: as it was.
+
+**Proofs:** `gametest.js 1000 SEED`: off `7aa3cff8` (7); `hb10.json` `929c1c8b` (7), so the words absent change nothing; **`../r24-07b2r5n/arms/hb12.json` `0de4a7ea` (7), `acd844fa` (8)**. Seasons 104 to 107 with `hb12.json`, file for file: `../r24-07b2r5n/out/hashes.txt`. Asks at third from first, seconds: in the air under two out **.283**, on the ground under two out **.533**, two out **.389** (without: .443 .443 .299).
+
+**Gates, eight seasons:** all pass, least room 3.3 errors (`../r24-07b2r5n/out/gates.txt`).
