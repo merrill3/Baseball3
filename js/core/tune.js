@@ -1172,6 +1172,10 @@
     // and 120 are a choice). home: more on an outfielder's throw to the plate (561, 570, 570g: measured; its cause isn't known). third: more a
     // runner asks before he tags for third (570). sure: his error in judging at average Baserunning (561), which with the outs after the catch
     // also sets the seconds he asks for. hits: the same clock on hits, not built yet; nothing reads it.
+    // Step 7b2r5j (state.md 589, 597, 599), three words more, each left out: off. { .., home: 0.53, plate: 0.25, clean: 0.33, luck: 0.34 }: on an
+    // outfielder's throw to the plate only. plate: more a runner asks before he tags for home. clean: how cleanly it was caught, one draw's sd on
+    // the throw's start, which the runner sees. luck: everything after, one draw's sd on the ball's arrival, which he doesn't. The four were
+    // sized together on MLB's flies, and home, plate and luck trade against each other: never change one alone.
     // With the clock on, a tag-up reads neither pickTurn, catchTurn nor accel, nor the size of CPU.tagup.need (only that his base has one).
     clock: null,
     frontSp: 5,        // degrees: a grounder hit left of this is in front of a runner on second (he holds till it's through)

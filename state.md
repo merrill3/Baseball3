@@ -26645,6 +26645,8 @@ They go missing where nobody stands: both lines, the hole at -25 to -15, over th
 - **Checks after the merge:** paper only; nothing in `js/` or `tools/tests/` came with it; the tree searched for merge markers, none.
 
 ## 582. Step 7b2f6e: why our infielders stop balls farther out (paper). **It's the man, not the ball and not his depth.** At equal seconds ours still stops half 2 to 3.5 ft farther out at third, 1 to 3 at short and second. About 1 ft of it is a back door in our own code: a man ruled too slow for a ball picks it up behind on quicker legs. **But mending the reach alone lets 37 more of 1,000 through than MLB,** because our balls also lie 2 to 3 ft farther from our men (Dec 28, 2026; a cloud session on `claude/r24-07b2f6`; paper, nothing in `js/`)
+
+🚩 *Corrected in 594: the plays run again read 2 to 4 of 100 low by themselves (our own plays do too), and there is no lean: "our men stand 1 to 3 ft too far from the balls" and most of "our reach is too long" came from that and from balls through missing in Savant's list.*
 **Verdict**
 1. **Feet at equal seconds** (third, 85 to 98 mph; 98 up): toward the hole **2.5 and 2.4** (error .2), toward the line **3.4 and 2.8** (.3, .2). 2026: 2.5, 1.6; 3.0, 1.9. Short 1.4 to 2.9, second 1.0 to 3.0, by the charging.
 2. **The ball: none of it that I can show.** Balls that reach him almost without touching the ground, where our clock is only the air's, show the surplus too (1.4 ft, and 2.5 with one late bounce). It doesn't grow with what the ground takes until the steep balls. Given a choice, MLB's plays take his legs over the ball at every position and side, both sets of years.
@@ -27479,6 +27481,8 @@ I didn't see the aim's error coming. It is the main result.
 
 ## 588. Step 7b2f6g: door B's bench for the whole infield at once (paper). **No point meets both gates, and I must take back part of 583.** The hot ball near a man and the infield hits are mended, and stay mended on plays that didn't size them. What is left is two things MLB's plays show and our game lacks: **the backhand**, and **men who stand where this very ball goes.** 🚩 Don't mend the reach without the second: in our own seasons it would let 228 of 1,000 through and drop outs from 71 to 68 of 100 (Dec 28, 2026; a cloud session on `claude/r24-07b2f6`; paper, nothing in `js/`)
 
+🚩 *Corrected in 594: the plays run again read 2 to 4 of 100 low by themselves (our own plays do too), and there is no lean: "our men stand 1 to 3 ft too far from the balls" and most of "our reach is too long" came from that and from balls through missing in Savant's list.*
+
 Measured unless marked *guess* or *sum*. *Through*, *aside* and "the plays run again" as in 583.
 
 ### 🚩 1. What I take back from 583
@@ -27824,6 +27828,248 @@ Run: `tools/lib/audit/r24-07b2g1m/clash.py`; `out/clash.txt`, `out/clash26.txt`.
   - 7b2f6h runs (the infield; report 594).
 - **Checks after the merge:** nothing in `js/` or `tools/tests`; `state.md` lines added only (numstat; one header my own conflict-mending had doubled was put back to one); the tree searched for merge markers, none.
 
+## 594. Step 7b2f6h: do MLB's middle infielders lean with the pitch, or is the start written late? (paper). **Neither. There is no lean to build: most of the "men who go with the ball" is balls through missing from Savant's list.** 🚩 And the ruler behind "our reach is too long and our men stand too far" (the plays run again) reads about 3 of 100 low by itself; with that taken off, P0 is within 1.5 at short and second and close at third. **The backhand has a size: .03 to .05 s more, and no-outs three times as likely.** Door B's bench was not run: part 1 gave no lean to put in (Dec 28, 2026; a cloud session on `claude/r24-07b2f6`; paper, nothing in `js/`)
+
+Measured unless marked *guess* or *sum*. *Through*, *aside*, P0, E as in 583 and 588. Two sets of years: 2024-25; 2026.
+
+### 1. Is it in the pitch? No (`lean2.py`)
+Degrees of ball that go with a degree of his start, 85 up, the batter's rule held, third short second (against right-handers, left-handers):
+
+| | Third | Short | Second |
+|---|---|---|---|
+| MLB | .14 .19 | .34 .32 | .48 .34 |
+| MLB, the pitch's side, height, kind and speed held too | .13 .20 | .32 .31 | .47 .34 |
+| Ours by the rule, charged by direction; to the nearest | .03 .12; .06 .21 | .10 .08; .18 .25 | .11 .14; .24 .21 |
+
+- **The pitch carries .00 to .02** (2026 the same). His start moves by .5 degrees at most with the kind of pitch, .3 with 5 mph, .15 with a foot of side at short and second.
+- *How much scatter weakens this:* where the pitch went is a poor stand-in for where it was meant, so side and height alone prove little. **Kind and speed have no such scatter** (he sees the sign), and they carry nothing either.
+- By count and bases: no strikes .32, one .34, two .41; empty .39, first .35, a man on second .31 (error .02 to .04). 2026: .40 .33 .39; .36 .49 .30. No steady order; a man on second doesn't raise it.
+
+### 2. Is it a step already taken? No sign of it at short and second (`lean2.py`, `lean3.py`)
+- **What he can't know before contact doesn't go with his start.** His depth against exit speed, 20 to 125 mph: within .5 ft at short and second, no order. *At third* slow balls find him 3.4 ft shallower (2026 5.4; ours by the rule 1.2 and .8): not settled, and third is where the tie is smallest.
+- **A tie read without charging.** The slope above is mostly *who gets charged*. In the directions where the ball is one man's 9 times in 10, charging can't make a slope (ours reads .00 to .02 there). MLB's start goes with the ball by only **.02 to .07 of a degree a degree (2026 .06 to .08; third against left-handers .14, error .06)**, third as much as short. It is **nothing under 80 mph (-.01 to .05)** and .03 to .11 past 95. A step taken would show on slow balls too.
+- Within one batter's season most of it stays; within one game the plays are too few to say.
+
+### 3. 🚩 What it is: Savant's list lacks balls through (`gone.py`, `cover3.py`)
+- **The list holds 90 to 95 of 100 hard balls through** and as good as all the balls stopped past 70 mph. Of balls through that went within 5 ft of where the rule puts a man, 87 of 100; at 15 ft and more, 96 to 100. A ball through right where he usually stands is mostly a ball for which he stood elsewhere.
+- **Our own plays, where there is no tie, with 10 of 100 balls through taken out, farthest first,** then read .03 to .04 (third .04 and .08): nothing on slow balls, .04 to .06 past 95, and the balls stopped untouched and like MLB's (.07 to .08). That is MLB's pattern. Taken out at random: .01 to .02.
+- **What is left for a true lean: about .01 to .03 (sum), worth 3 to 7 of 1,000.** Not worth building.
+- *That the missing ones are the farthest is a guess the coverage supports; nobody can see a start Savant didn't write.* The join is fair (joined plays' feet as all of Savant's, within .9 ft at the middle; 2026's hits within 1.8).
+- **Balls through against balls stopped** (short and second): .19 against .44. Ours -.50 and -.13 against .36. Same cause.
+
+### 4. 🚩 The control the plays run again never had (`same2.py`, `same3.py`): **the ruler reads 2 to 4 of 100 low by itself**
+588a's rule (a ruler gets its control) put on my own ruler. OUR plays run again by the very legs that made them must read 0.
+
+| Through of 100, less what those plays were | Third | Short | Second |
+|---|---|---|---|
+| **P0's own plays, run again by P0** | **-3.1; -3.4** | **-2.4; -2.5** | **-3.8; -3.2** |
+| The same, balls through charged to the nearest | -.7; -.4 | -2.1; -2.6 | -4.1; -4.3 |
+| Today's own plays by today's legs | -3.2; -4.4 | -2.3; -2.6 | -3.3; -3.3 |
+| MLB's plays by P0 | -4.7; -4.4 | -2.0; -2.8 | -2.5; -2.0 |
+| MLB's plays by today's legs | -6.5; -5.5 | -3.2; -3.7 | -4.0; -3.6 |
+| **MLB's less the control: P0** | **-1.6; -1.0** | **+.4; -.3** | **+1.3; +1.2** |
+| **MLB's less the control: today's legs** | -3.3; -1.1 | -.9; -1.1 | -.7; -.3 |
+
+- **Why it reads low:** the plays are picked as his. A teammate placed afresh takes 5 to 9 of 100 of them, and nothing comes back the other way (588 saw the first half of this and I didn't draw the conclusion).
+- **It still tells legs apart:** P0's plays played by today's legs read 2.3 to 4.8 further down.
+- **So:** P0 meets the 1.5 gate at short and second in both sets, and at third misses by .1 in one. *At third the control hangs on who is charged (-3.1 or -.7), so third is not cleared.* Today's legs are too long by about 1 at short and second, not 3; at third by 1 to 3.
+- **582's pair mostly goes.** On the very same balls, on the written direction, MLB's real starts against the rule's change through by -1.1 +.1 +1.0 (2026 -1.1 +.5 +.9). Our men are not 1 to 3 ft too far from the balls in any way that lets balls by. The bench says the same: P0 204 against 194 plus 5.
+- *Not explained:* MLB's plays on the written line read 4 of 100 higher than on Savant's. Ours with that same error put on rise .5 to 1.5, and so do MLB's when the error is dealt out anew (-1.4 to +1.4). So the written line's error isn't plain noise: it goes with the play (balls through at short are written 2 to 4 ft farther aside than Savant's point).
+
+### 5. The backhand's size (`hand.py`; 588's fit with a side added; even games, read on odd games and 2026)
+
+| | Even | Odd | 2026 |
+|---|---|---|---|
+| **Seconds more he needs, one number** | **.031** | .054 | .045 |
+| **No-outs near his limit, times** | **2.8** | 2.7 | 3.2 |
+| By man, third short second: seconds | .07 .02 .03 | .10 .04 .04 | .05 .04 .05 |
+| times | 2.2 3.5 2.5 | 2.8 3.7 1.9 | 3.1 4.3 2.2 |
+| Misfit: no side; one number each; by man | 11,584; 11,438; 11,424 | 11,535; 11,346; 11,299 | 11,466; 11,276; 11,247 |
+| The later step, share of 582's, beside it (it was .74 .86 .96) | .57 | .39 | .61 |
+
+- **The form (Claude's default): one number of seconds and one factor for all three men.** By man it fits better by 14 to 47, mostly third's seconds, which don't hold (.07 .10 .05).
+- **It doesn't grow with feet aside** (fit with both: .031 and .000; odd .057 and -.003; 2026 .023 and .022).
+- **The no-outs are the pick-up, not the longer throw.** The throw is 10 to 14 ft longer from there. With the batter's seconds left after a plain throw held, the odds of no out stay 1.8 to 2.8 times at third, 2.1 to 2.9 at short, 2.2 to 2.6 at second (before: 2.0 to 2.8, 2.3 to 3.0, 2.8 to 3.1). *The throw is a plain sum (1 s to get it away, 115 ft a second): a guess, the same for both sides.*
+- 🚩 **Part of 588's later step was the backhand.** The two must be put in together, at the sizes above.
+
+### 6. The bench: not run
+The brief runs it only if part 1 gives a size. It gave none, so there is no point to name. No gate was re-read as met: the table in part 4 is a reading for the architect to rule on.
+
+### 7. Told and got
+- The pitch takes .02 to .06 off the tie, most is left: **right in kind**, less than told (.00 to .02).
+- The start is written late (55 to 45): **wrong**; the architect's guess (the pitch) too. I hadn't listed the third reading.
+- The charge-free tie .10 to .15: **wrong** (.02 to .07). It flattens past 6 degrees aside: seen, but lost balls would do that too.
+- The control reads 0 within .5: **wrong, and it matters most** (-2.3 to -4.4).
+- The backhand .05 to .08 s, no-outs twice: **wrong** (.03 to .05; three times). The longer throw at third and short: **wrong**.
+
+### 8. Decisions (Claude's defaults)
+- Ours beside MLB in every tie; the 9-in-10 directions as the charge-free read; 10 of 100 lost as the case to compare with (measured loss 5 to 10; 13 where he usually stands).
+- The control run on P0's and today's own plays, charged both ways, and kept as part of the ruler from now on.
+- One number and one factor for the backhand. The bench left alone.
+
+### 9. What I'm not sure of
+- Third: its depth with slow balls, and its control's 2.4 between two ways of charging.
+- The 66 cells were not given a control for the lost balls. They may read P0 too harshly or not.
+- 🚩 **Our seasons' own balls are now the open gap:** P0 lets 215 of 1,000 through there on MLB's directions against 204 on the bench. 588 laid that on the lean. It isn't the lean.
+- P0's sizes were fitted with teammates' balls left out, so the control's fault shouldn't touch them (*not checked*).
+
+### 10. What I'd do next (not decided)
+1. Rule on the plays run again with its control in it, and give the 66 cells theirs.
+2. Find why our seasons let 11 of 1,000 more through than the bench on the same directions.
+3. Then one point: P0 with the later step at .57 and the backhand (.031 s, 2.8 times), door, `edge` and hot ball with it. No lean.
+
+### 11. Checks and how to read it again
+Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all checks passed. `node tools/test.js`: 391 passed; the boot check passed. In `tools/lib/audit/r24-07b2f6/`: `lean2.py lean3.py gone.py cover3.py near3.py same2.py same3.py hand.py`, tables in `out/h-*`; `same.sh` tosses the worlds `Ec Nc Gn Vc Ns V VE` that `same2.py` and `same3.py` MAKE (`V`, `VE`: `swap.py`).
+
+### 594a. The architect's ruling on 594: accepted. **There is no lean to build, and my guess (they lean with the pitch called) was wrong: the pitch carries .00 to .02 of the tie. Most of "MLB's men stand where this ball goes" is Savant's list lacking 5 to 10 of 100 hard balls through: survivors.** 🚩 And the ruler I have ruled on since 582 (the plays run again) reads 2 to 4 of 100 low on our own plays, where the truth is 0. **Its readings are void as sizes, the failed gate with them. No gate is read as met either.** The backhand has a size. Next: both rulers get their controls before anything is read on them (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`).** *Not replayed by me; the plays are in the session's container.*
+- **The measures, on MLB alone:**
+  - The tie between his start and this ball's direction, the batter's rule held: third .14 .19, short .34 .32, second .48 .34 a degree. With the pitch's side, height, kind and speed held too: .13 .20, .32 .31, .47 .34. **Kind and speed, which he sees in the sign, carry nothing.** No order by count or bases.
+  - No step already taken: his depth doesn't follow exit speed at short and second (within .5 ft, 20 to 125 mph). *Third: slow balls find him 3.4 ft shallower; not settled.*
+  - Where one man has the ball 9 times in 10, so that who is charged can't make a tie: **.02 to .07**, nothing under 80 mph, .03 to .11 past 95.
+  - **Savant's list holds 90 to 95 of 100 hard balls through, 87 where he usually stands, 96 to 100 at 15 ft and more, and nearly all balls stopped.** Our own plays with 10 of 100 through taken out, farthest first, read .03 to .04: MLB's pattern. *That the farthest are the lost ones is a guess the coverage supports.* Left for a true lean: 3 to 7 of 1,000 (a sum). **Not built.**
+- 🚩 **The ruler's control (the session's own, on my 588a rule; the finding of the day):** our plays run again by the very legs that made them read -3.1 -2.4 -3.8 through of 100 (2026 -3.4 -2.5 -3.2), not 0. *Cause, measured: the plays are picked as his; a teammate placed afresh takes 5 to 9 of 100 of the balls that went through, and nothing comes back the other way. A picked sample read as if it weren't.*
+  - **What I rule:** a ruler that reads -3 on a known zero can't carry a gate of 1.5. **Void as sizes: 582's "reach too long by about 3 of 100", 583a's table of plays run again, 588's gate on it, and what I told the owner from them.** It still tells legs apart (P0's plays by today's legs read 2.3 to 4.8 lower), so the direction of 582 stands: today's legs are too long, by about 1 of 100 at short and second and 1 to 3 at third, *as a reading, not a gate.*
+  - **What I don't rule:** that P0 meets the gate. "MLB's less our control" (-1.6 +.4 +1.3; 2026 -1.0 -.3 +1.2) takes the bias on MLB's picked plays to be the size of the bias on ours; that isn't shown, and third's control swings by 2.4 with who is charged. **The gate stays 1.5 and stays unread until the ruler reads 0 on our own plays by its making.** *This is mending a ruler, not loosening a gate: it could as well have hidden a miss as made one. Told to the owner as mine to be overturned.*
+  - **582's second half goes:** our men aren't 1 to 3 ft too far from the balls in a way that lets balls by (MLB's real starts against the rule's, same balls: -1.1 +.1 +1.0 through of 100). 588a's "pairs that cancel: reach too long against men too far" is taken back. *Three rulings of mine on the infield in a day have each rested on a ruler without its control (583a the aim, 588a the pair, the gate itself). The practice is now whole: **no ruler reads MLB before it has read our own plays as zero and a known difference as itself.***
+- **The backhand, sized on even games, held on odd games and 2026:** .031 s more (.054; .045) and no-outs near his limit 2.8 times as likely (2.7; 3.2), one number for all three men; it doesn't grow with feet aside; the no-outs are the pick-up, not the longer throw (the throw's seconds are a plain sum, a guess). **Part of 588's later step was the backhand:** beside it the step falls from .74 to .57 (.39; .61). *A pair that would have cancelled had the step gone in alone.* The two go in together.
+- **Open, no cause yet:** our seasons' own balls let 215 of 1,000 through on MLB's directions where the bench lets 204 (MLB 194 and about 5); it isn't the lean. The 66 cells have no control for the balls Savant lacks, so "12 to 16 against 6" may be too harsh or not. MLB's written direction errs with the play, not as noise (balls through at short are written 2 to 4 ft farther aside).
+- **Told and got:** my guess (the pitch): **wrong.** The session's (written late): wrong. Neither of us listed lost balls, which the owner's standing warning names.
+- **Next: paper 7b2f6i (brief `07b2f6i-rulers.md`, report 598), the infield session:** (1) both rulers rebuilt so their controls read 0 and a known difference reads as itself; (2) the 11 of 1,000 between seasons and bench; (3) then one point named beforehand on the bench, on the working bat's base. **A new try at the reach in `js/` is still the owner's to OK.**
+- **For an outside question, after question 15 is answered and tested:** which balls Savant's infield list leaves out, and when a fielder's start is written. It is a matter of record, not of physics, and nothing here can see it.
+- **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only (numstat 97 and this section); the tree searched for merge markers, none.
+
+## 597. Step 7b2r5i: the second try's told table, told again with the working bat (m9) under it (paper). **Every gate passes. 🚩 One gated row sits within its own error of its gate, so the build waits for a ruling: singles a team-game, +.049 (.022) against .06. It looks like luck: .006 of it comes with a runner on third, the only place the clock acts.** Tag-ups hardly move (Dec 28, 2026; the runner session, `claude/r24-07b2r4`; paper, nothing in `js/`)
+- **Files:** `tools/lib/audit/r24-07b2r5i/`: `plan.md` (pushed before a season was played), `arms/a8.json`, `arms/g8.json`, `told.py` (589's, with the arm it is read beside made a word), `flies.py`, `singles.py`, `out/`. Seeds 104 to 107; 555 to 560 unplayed; nothing fitted.
+- **The arms (Claude's default, flagged):** `a8` is 589's `a7` with **the 20 words m9 changed from r1**, not m9's whole file. m9's file sits on r1, whose `BALL.after` for the pitcher is 5; `g4`'s is 1, refitted on the new ground. No word clashes. `g8` is `g4` with the same 20, for the rows read "less `g4`". *The builder must make the arm the same way.*
+- **Checksums:** off `7aa3cff8`; m9 `02534c8c`; `a7` on the new `js/` still `6292362e`; **`a8` `0798a1eb`** (rules all pass; problems 0). 592a's practice: in a played season every one of 706,200 pitches had its pitcher's `usual`; that season from a clean copy is the recorders' copy's, file for file.
+
+**The gates (error: the larger of four seasons' and counting's)**
+
+| | MLB | **told on m9** (error) | 589 | within | room, in errors |
+|---|---|---|---|---|---|
+| A1 home, none out | 79.3 | **78.1** (1.0) | 78.0 | 5 | 3.7 |
+| A1 home, one out | 83.5 | **82.4** (.6) | 83.5 | 5 | 6.6 |
+| A2 left | 79.6 | **80.1** (.9) | 80.8 | 6 | 6.0 |
+| A2 center | 88.3 | **88.3** (.7) | 89.5 | 6 | 8.5 |
+| A2 right | 77.4 | **74.1** (1.5) | 74.7 | 6 | **1.8** |
+| A3 home, outs of tries | 2.3 | **2.2** (.4) | 2.4 | 2 | 5.1 |
+| A4 third, none out | 39.2 | **39.0** (.8) | 37.5 | 5 | 6.2 |
+| A5 left center right | 13.7 45.9 53.4 | **12.5 48.9 54.0** (1.0 1.3 1.5) | 12.2 46.9 52.6 | 6 | 4.9 2.2 3.7 |
+| A6 hits, less `g8` | 0 | **-.5 -.4 +.1** (.5 .5 .8) | -.0 +.2 +.3 | 3 | 4.8 5.3 3.7 |
+| 🚩 **A7 singles, less `g8`** | 0 | **+.049 (.022)** | -.015 (.025) | .06 | **.5** |
+| A7 doubles, triples, double plays | 0 | **+.000 -.003 -.002** (.011 .003 .008) | +.013 +.004 -.012 | .03 .012 .03 | 2.7 3 3.5 |
+
+*(Doubles' and double plays' errors are the wider ones of 589 and of counting; these four seasons agreed by chance to .003 and .006.)*
+
+- 🚩 **The singles row.** By season +.022 +.044 +.019 **+.112**. Where they fall: bases empty +.021, no runner on third +.022, **a runner on third +.006 (.005).** The clock acts only on a runner on third when a fly is caught (it draws nothing for the runner on second), so it can reach a single only through those plate appearances. `a7` read -.015; the eight pairs together +.017 (.019). Counting alone gives an error of .021. **I read it as luck; the ruling is the architect's.** *If the truth is none, six seasons miss .06 by luck about once in 2,000.*
+- **Beside the gates, open rows:** third with one out **33.9 (MLB 26.6), out by 7.2;** 589 said 31.1, part A 32.7. Third, outs of tries 1.3 (3.7).
+
+**The reads**
+
+| | MLB | on m9 | 589 |
+|---|---|---|---|
+| tries, runners under 27 ft/s; 27 to 28.3; 28.3 up | 81.1 82.6 83.1 | **76.2 81.0 86.7** | 76.4 82.2 87.1 |
+| tries across, within .6 s | 74.3 | **65.1** (2.6) | 62.9 |
+| tries, caught 220 to 260 ft; 260 to 300 | 35.7; 87.4 | 40.4; 86.6 | 42.3; 86.5 |
+| outs of tries, left center right | 2.5 1.2 3.7 | 2.4 1.4 3.0 | 2.6 2.0 2.7 |
+| the choice: half go at, width | +.12, .41 | +.13, .45 | +.13, .43 |
+| where the outs come, of 100 | 9 22 41 24 4 | 7 35 22 34 3 | 7 35 20 25 13 |
+| ... as one line, chance by luck | | **.51** | .26 |
+
+**What moved, and do the flies explain it?**
+- **More chances: 5,762 against 5,527 (+4 of 100),** center's share 36.0 of 100 (34.9; MLB 39.2). A foot shallower at the middle (300 ft, 301; MLB 303); in doubt 30.2 of 100 (29.5; MLB 29.9).
+- **Tries home 81.9 to 81.1 (-.8, error .7):** 589's own choice put on these flies gives -.3; by field -.6 -.9 +.2 against -.7 -1.2 -.6 seen. *Center's fall is mostly the flies; the rest is inside luck.*
+- **The speed fault stands: 10.5 from slow to fast (589: 10.7; MLB 2.0).**
+- *Not the clock's:* runs 4.44 a team-game and homers 1.28 are m9's (`g8` 4.43, 1.29).
+
+**Told and got.** Every gate passes: right. None out, left, right field, outs of tries, speed's climb, across, the outs' line: right. One out 83.5 to 85.5: **wrong (82.4);** center 89 to 92: **wrong (88.3): I told deeper flies and they are a foot shallower.** Least room center: wrong, singles, then right field. Third within 1.5 of 589's: wrong for center (+2.0) and one out (+2.8).
+
+**For the sheet, if the ruling lets it go:** the arm is `a8` and its checksum `0798a1eb`; the gates "less `g4`" are read less `g8`; this table replaces 589's. **I'd add one read to the verdict:** A7's singles apart by a runner on third or not. *Suggested, not decided.*
+**Checks:** nothing in `js/`; `test.js` and the boot check not run. **Next:** the architect's ruling.
+
+### 597, added after 597a: eight pairs (seeds 104 to 111). **The singles row has 2.5 errors of room: +.017 (.017) against .06. No gated row read here sits within its error** (Dec 28, 2026)
+- Four more scratch seasons of `a8` and of `g8` (108 to 111), read with the first four; the A7 rows and right field only, as ruled (`eight.py`, `out/eight.txt`). Seeds 555 to 560 unplayed; no arm changed.
+
+| | MLB | eight pairs (error, the larger of seasons' and counting's) | gate | room, in errors |
+|---|---|---|---|---|
+| **A7 singles, `a8` less `g8`** | 0 | **+.017 (.017)** | .06 | **2.5** |
+| A7 doubles | 0 | -.007 (.009) | .03 | 2.7 |
+| A7 triples | 0 | -.000 (.002) | .012 | 5.4 |
+| A7 double plays | 0 | -.003 (.005) | .03 | 5.0 |
+| **A2 right field, tries home** | 77.4 | **74.7 (1.0)** | 6 | **3.5** |
+
+- Singles by season: +.022 +.044 +.019 +.112 | -.007 -.027 +.017 -.044. **The new four alone: -.015.** *Beside the gate, never in its place: singles with a runner on third -.001 (.004).*
+- **The architect's told (597a):** eight pairs +.00 to +.04: right. Room over one error: right. *I told nothing new; I had called it luck in 597, and the four new seasons agree.*
+- **By 597a's own words the build can now be dispatched; the architect says when.**
+
+### 597a. The architect's ruling on 597: accepted; **the clock's told table holds with the working bat under it: every gate passes, tag-ups hardly move.** One gated row (singles a team-game, the clock on less off: +.049, error .022, gate .06) sits within its own error, so **the build waits as the rule says,** and the doubt is settled by more seasons, not by reading the gate another way (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`).** *Checked by me:* the arms. `g8.json` is g4 with exactly the 20 words m9 changed from r1, each at m9's value; `a8.json` is a7 with the same 20; a8 differs from g8 only in `BALL.clock`; `g8` plays 1,000 games with no rule broken (checksum `eb4c1a9b`).
+- 🚩 **A trap the session caught: m9's own file sits on r1, whose `BALL.after` for the pitcher is 5; g4's, refitted on the new ground, is 1.** "g4 with m9 on" laid whole over g4 would have put the old ball back for the pitcher. **From now the working base has one file: `tools/lib/audit/r24-07b2r5i/arms/g8.json` (g4's ball, the working bat). Nobody composes it again.** *My briefs for 7b2f6i and 7b2r5i said "g4 with m9.json on"; that wording was loose and mine. The bat's own read (595) was on r1's ball, as its base is; its gates are the bat's and stand.*
+- **The measures on the working bat (error; room to the gate in errors):** home, none out 78.1 (1.0; MLB 79.3; 3.7) and one out 82.4 (.6; 83.5; 6.6); left, center, right 80.1 88.3 74.1 (MLB 79.6 88.3 77.4; right has 1.8); outs of tries 2.2 (.4; 2.3); third, none out 39.0 (39.2); where the outs come, as one line: .51 by luck (589: .26). **What stays wrong and named:** speed (slow to fast 76.2 81.0 86.7; MLB 81.1 82.6 83.1), across 65.1 (74.3), third with one out 33.9 (26.6; it was 31.1), third's outs of tries 1.3 (3.7).
+- **The singles row.** By season +.022 +.044 +.019 +.112. With a runner on third, the only place the clock draws, +.006 (.005); the rest is the seasons parting after the first new draw. The same row on today's bat read -.015 (.025); eight pairs together +.017 (.019). **I read it as luck too (measured, as far as four pairs go). But the rule is that a build isn't dispatched on a row within its error, and the mend for a wide error is more seasons, not a narrower reading:** the session's suggestion to read singles apart by a runner on third is kept as a read beside the gate, never in its place. *A gate read another way after the number is seen is a gate changed.*
+- **So: four more scratch seasons, seeds 108 to 111, `a8` and `g8`, read with 104 to 107 as eight pairs: the A7 rows and right field only.** Told by me now: eight pairs' singles +.00 to +.04 (7 in 10), room over one error (8 in 10). If so, the build is dispatched. If the row still sits within its error, it comes back to me.
+- **What moved with the bat, and why (measured):** 4 of 100 more tag-up chances, a foot shallower, more to center; tries home -.8 (.7), of which the flies give -.3. *The session's own told numbers missed on center and on one out (it told deeper flies); scored in 597.*
+- **Checks after the merge:** nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
+### 597b. The architect: the singles row has room on eight pairs (+.017, error .017, gate .06: 2.5 errors; the four new seasons alone -.015). **The clock's second try is dispatched: step 7b2r5j, the builder; verdict on seeds 555 to 560, read by the runner session** (Dec 28, 2026)
+- **Told (597a) and got:** eight pairs' singles +.00 to +.04: right (+.017). Room over one error: right (2.5). Right field 74.7 (1.0) against 77.4: 3.5 errors of room. **No gated row sits within its error.**
+- **Plan review (charter 5.10), short, the sheet having been reviewed in 589a:** the sheet is `tools/lib/audit/r24-07b2r5h/sheet.md`; with it, 589a's additions (`tagupOdds` isn't a true chance once `luck` is on: comment and `ARCHITECTURE.md`), 592a's practices (a proof through the game's own path; a new word never falls back silently: an arm without the four words must be part A to the byte, and one with them must draw in a played game), and 597's base: **the arm is `tools/lib/audit/r24-07b2r5i/arms/a8.json` (`0798a1eb`), the rows "less g4" are read less `g8.json` (`eb4c1a9b`), the told table is 597's with its eight-pair part.** The builder holds no MLB files, so the read is the runner session's on the builder's branch, its replays checked by hashes, as the bat's was.
+- **The second try (charter 5.11 R2):** the gates are the first try's, A1 to A7 as 589 wrote them; six fresh seeds, 555 to 560, played once, by the runner session, after the builder's proofs are shown. If it fails: door A, B or C by the rule; a third try on fresh seeds would be the last.
+- **Told by me before the verdict (six seasons):** every gate passes (7 in 10). Home, none out 76.5 to 79.5; one out 81.5 to 83.5; right field 73 to 76.5; center 87 to 89.5; outs of tries 1.6 to 2.8; third, none out 37.5 to 40.5; singles' row within .04; the outs as one line by luck over .05 (7 in 10). **Named faults that stay: speed (slow to fast about 76, 81, 87), across about 65, third with one out about 34 (MLB 26.6).**
+- **Faults that could cancel, watched in the read:** `home` (.53 more on the throw) against `plate` (.25 more asked) in tries; `clean` (seen) against `luck` (unseen) in where the outs come; center a little high against right a little low in the mean.
+- **One engine build runs (this); two papers beside it (7b2g2, 7b2f6i), both begun before it, neither of which plays the engine being built.** *Claude's default: the rule's seat for a measuring session is for one that plays the engine under change; a paper on MLB's files or on a fixed arm doesn't take it. Flagged to the owner.*
+
+## 599. Step 7b2r5j: the runner's clock's second try is in `js/`, off by default. **Every proof this machine can run came as the sheet and the brief say, and the eight seasons are the runner session's, file for file. One proof is still open: the sheet's proof 2 needs MLB's flies, which aren't here, so it must be run before 555 to 560 are played** (Dec 28, 2026; `claude/r24-07b2r5j`)
+
+**1. What is in `js/`**
+- The sheet's part 3, applied with its own `clock78.py`: `ball.js`, `game.js` (one line). The rest of the change is comments (`tune.js` has nothing else).
+- `BALL.clock` may now carry `plate`, `clean` and `luck`; left out, each is off. Nothing was tuned.
+- `tagupOdds` isn't a true chance once `luck` is on: said in its comment and in `ARCHITECTURE.md`.
+
+**2. The proofs**
+| Proof | Came |
+|---|---|
+| 1. Lever off, `gametest.js 1000 7` | `7aa3cff8`, all checks passed |
+| ... `a5` (part A, without the new words) | `76e46f2a`, problems 0 |
+| ... `a7` | `6292362e`, problems 0 |
+| ... **`a8`, the verdict's arm** | **`0798a1eb`**, problems 0 |
+| ... `g8`; m9 alone | `eb4c1a9b`; `02534c8c`; problems 0 |
+| 2. MLB's flies through the game's own parts (`fit.py`) | 🚩 **not run: MLB's files aren't on this machine** |
+| 3. Seasons 104 to 107, `a8` and `g8`, against the runner session's hashes | **64 of 64 files the same** (`manifest.json` aside) |
+| 4. Unit tests, `tools/tests/ball.test.js` | 3 new, holding the sheet's list; all pass |
+| 5. `test.js`; boot check | all tests passed (402: 399 and the 3); passed |
+| 592a's count of the draws in a played season | below |
+
+**Where the draws fall** (`a8`, seed 104; `r24-07b2r5j/out/draws-104.json`)
+| Tag-up plays | Asked | `clean` drawn | Run | `luck` drawn |
+|---|---|---|---|---|
+| **from third, an outfielder has it** | 1,535 | **1,535** | 1,243 | **1,243** |
+| from third, an infielder has it | 515 | 0 | 5 | 0 |
+| from second, an outfielder; an infielder | 2,743; 1,034 | 0 | 978; 0 | 0 |
+| from first, an outfielder; an infielder | 4,037; 1,483 | 0 | 0 | 0 |
+
+- **Anywhere else in the season, hits included: 0 of either.** `tagupOdds` was asked 4,740 times and never moved the random stream.
+
+**3. My own decisions (each Claude's default)**
+- The unit tests ask through the game's own path (`B3.game.answer`, a fly put in play), not through a hand-set play, as 592a asks.
+- `draws.js` knows the two draws by their spread (.33 and .34), so another draw of the same spread would have shown under "anywhere else". None did.
+
+**4. Not verified**
+- 🚩 **Proof 2, on this build.** The sheet's own run has right field at -1.9, a tenth from its line of 2; it says to ask, not tune, if a rerun says -2.1. The runner session has the files.
+- The verdict itself. Seeds 555 to 560 weren't played here, and I didn't read seasons 104 to 107 for their numbers, only compared the files.
+
+**To test it:** `node tools/lib/audit/r24-07b2g1m/gameson.js tools/lib/audit/r24-07b2r5i/arms/a8.json`; `node tools/test.js ball`; the count's command is at the top of `tools/lib/audit/r24-07b2r5j/draws.js`.
+
+**For the architect:** `ARCHITECTURE.md` changed, so the docs version must be bumped. Nothing merged, no pull request.
+
+### 599a. The architect's ruling on 599: the build is accepted and merged, lever off. **The runner's clock's second try is in `js/` behind `BALL.clock`'s three new words; with them left out the game is today's to the byte.** The verdict (seeds 555 to 560) is the runner session's, after the sheet's proof 2, which the builder couldn't run (Dec 28, 2026)
+- **Replayed by me on the merged tree:** lever off `7aa3cff8`, all checks passed; `a5` `76e46f2a`; `a7` `6292362e`; **`a8` `0798a1eb`**; `g8` `eb4c1a9b`; m9 `02534c8c`; problems 0 in each; `node tools/test.js --jobs=4` all tests passed (402: 399 and 3 new); the boot check passed at both sizes. **The diff read against the sheet's part 3:** `cleanCatch` (one draw, a runner on third and an outfielder with the ball), `tagTimes` (`max(-xfer, home + clean)`), `tagup` (`luck` on the ball's arrival, an outfielder's throw to the plate only), `tagupAsk` (`plate`), one call in `game.js`; the rest is comments. Nothing else.
+- **592a's practices, kept by the builder:** the draws counted in a played season (1,535 of 1,535 asks from third with an outfielder's catch; 1,243 of 1,243 of those runs; 0 anywhere else, hits included; `tagupOdds` asked 4,740 times and never drew); the unit tests go through the game's own path; seasons 104 to 107 are the runner session's file for file (64 of 64).
+- **Open, and first in the runner session's order:** the sheet's proof 2 (MLB's flies through the game's own parts; right field was -1.9 against a line of 2). If a row passes 2, it stops and asks; nothing is tuned.
+- **Told before the verdict: in 597b.**
+- **Checks after the merge:** `state.md` lines added only; the tree searched for merge markers, none; `ARCHITECTURE.md` carries the row (docs version 553).
+
 ## 596. Step 7b2g2: misses by kind and hard contact on the working bat (paper). **Misses: the timing's price charges what the hitter meant (the count), and a pitch's movement is charged twice, so each kind reads near MLB's while its parts are 10 points off both ways. Exit speed: nearly all of the miss is balls on the inner part of the plate, squared up 11 to 16 points of 100 too often. Homers: the working bat's extra is the balls it hits; the older extra is our flight on liners.** 🚩 And the ball leaves our bat more scattered than MLB's, hidden by a bat that varies less (Dec 28, 2026; `claude/r24-07b2g1b`; nothing in `js/`)
 
 Runs: `tools/lib/audit/r24-07b2g2/` (`out/*.txt`; the 2026 reads end in `-2026`). Seeds 567 to 572 read again as measurements; 104 to 107 for swaps and flight. Every number is measured unless it says *guess*. "Less" is ours less MLB, 2024-25. "Bench" is m9 on MLB's own pitches.
@@ -27947,3 +28193,21 @@ Degrees of pull for each mph under his usual fastball, place held (error)
 **For an outside question (no cause found):** four-seamers above the zone missed too seldom; why MLB's hitters miss a four-seamer by its rise past *that pitcher's* usual and not other kinds; cutters' direction by height.
 
 **Checks:** nothing in `js/` changed; `gametest.js 1000 7`: all checks passed, checksum `7aa3cff8`.
+
+### 596a. The architect's ruling on 596: accepted. **Three foundations under the totals now have causes with sizes: exit speed's shape is the jam's price (balls on the inner part squared up 11 to 16 of 100 too often); misses by kind are right in the middle and 10 points off both ways inside (the count billed as a mistake, movement charged twice); and the ball leaves our bat more scattered than MLB's (10.1 degrees against 8.0), hidden by a bat that varies less.** One goes to a sheet now: the jam's price. The flight's part goes to the ball session. The misses' price waits for one fit, not three patches (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`).** *Not replayed by me; the swings are in the session's container.*
+- **The measures, whole shapes:**
+  - **Exit speed:** too few at 60 to 85 mph, too many at 90 to 110; percentiles +.8 to +1.1 from the 10th to the 40th, +.3 at the 90th; fit 2.75 (r1 1.83; gate 1.8). Squared up of 100 fair: +4.1 in all; **+10.9 at .3 to .8 ft inside, +15.5 farther in,** -2.5 at the outer edge. MLB's speeds put on the inside balls alone: fit 1.37 (2026: 3.30 to 1.94). 🚩 **r1 looked better by two wrongs** (the same swap makes r1 worse, 1.83 to 2.34): m9 mended one of a pair, and this is the other.
+  - **Misses by kind, the bat's part:** four-seamers -1.4 in both sets of years; change-ups +1.2 on 2024-25 and -.1 on 2026 (**my 595a guess on change-ups holds on one set only**). Inside the kinds: four-seamers -3.6 at 0-0 and +2.9 at 0-2; change-ups +12 to -10 from most drop to least; change-ups -4 near his fastball and +14 far under it. Between pitchers our spread is short on sliders (5.8 against 7.4) and curves (4.9 against 7.4).
+  - **Homers of 100 fair balls +.56:** +.33 the balls hit (the bat: too many at 97 to 107 mph, 28 to 40 degrees), +.23 the same ball leaving more (the flight, in r1 too). On 2026 the split is +.51 and +.04, **so the flight's part isn't firm.**
+  - **Hard low balls:** one fault for both hands, 3.5 and 2.1 degrees too much to the middle, worst at 105 up. Of right-handers' 3.5: the bat's direction 1.4 (high pitches), off-center .7, **the rule that sends the ball on 1.5.**
+  - **The timing's slope by speed:** against the other hand too flat (RvL .81 a mph against .95), against the same hand a little steep (1.10 against 1.05). My guess in 595a holds for RvL and is about half of the sinkers' miss.
+- **Ten pairs that cancel are named in the report's part 6; I rule by them:**
+  - **A (the jam's price) goes to a sheet, alone, now.** It is the unmended half of a pair m9 half-mended, its cause was named in 578a and holds on every swing, and it sits under exit speed, the homers' bat part and squared-up. *It is 7b2g2's first try, on its own gate (exit speed's fit 1.8) and fresh seeds, not the bat's third try on direction.*
+  - **B, C, D and E (the misses' price) don't go as listed.** "The count out of the price, for fastballs and change-ups only" mends two kinds and worsens breaking balls and sinkers: a patch by kind, so the cause isn't whole yet. Movement charged twice (C) is real and touches what a pitch's quality is worth, **which is Mastery's job by the owner's choice; and cutting it shrinks pitchers' spread, already short.** They are one thing, the price of a miss, and get **one paper with one fit (7b2g3), after A,** with pitchers' and hitters' spreads as gates beside the levels.
+  - **F (the ball's direction rule refitted on directions put right, its scatter with the bat's spread)** is the infield's row and half of pair 8. **It waits for A and for the infield's rulers,** since it changes every direction gate's reading; queued as 7b2g4. *If the guess is right (534 fitted on written directions, which scatter 8.6 where the same balls put right scatter 7.4), it is the same mistake as the infield bench's aim: a written direction taken as the truth.*
+  - **G (the flight) is the ball session's: paper 7b2h6,** to check the reading on its own ruler with controls before anybody mends it. Three pairs cancel inside it (center and the other way too far against pulled high flies too short; liners out too often against high flies too seldom; too many high hard flies hit), and MLB's distance for a homer is Savant's estimate, not a landing.
+- **No cause found, for an outside question (after 15 and the infield's records question):** four-seamers above the zone are missed 8.5 of 100 too seldom (r1 -3.0), and MLB's hitters miss a four-seamer by how far it rises past *that pitcher's own* usual (-3.6 to +6.1), where ours is flat. *A gap MLB shows and our game lacks: a hitter's eye set to this pitcher's ball.*
+- **A tired pitcher (a read):** MLB's hitters go two thirds of the way to today's slower fastball; m9's go none. Small (our tired pitchers lose .3 mph); logged for the misses' paper.
+- **Told by me before A's sheet (scratch seasons, 2024-25's rows):** exit speed's fit 1.6 to 2.1 (6 in 10; a rule won't reach the hand-set 1.4); squared up less MLB +1 to +2.5; inside third +3 to +7; homers 1.20 to 1.27 a team-game; pair gates failed within 2 of today's count; fouls of 100 touched 50.5 to 52. *2026: the fit stays over 1.8 (6 in 10).*
+- **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
