@@ -1,0 +1,6 @@
+words ['rise', 'from', 'fall'] moved [0, 1, 2] by [-0.02537301  1.35278636 -0.08903881] -> from base [-1.070e-02  4.200e+01  1.766e-01]
+misfit before 3.12 after 1.78 of 100 (weighted)
+rise alone by -0.011911665064343536 after 2.59
+words ['rise', 'from', 'fall'] moved [0, 1] by [-0.02596947  2.89860833] -> from base [-1.070e-02  4.200e+01  1.766e-01]
+misfit before 3.12 after 1.92 of 100 (weighted)
+rise alone by -0.011911665064343461 after 2.59

@@ -1,0 +1,4 @@
+full25 left over 60663 -36.9 -32.0 -23.4 -15.5 -8.7 -0.5 7.3 16.9 27.7 38.4 49.0 left 2.84 {'sd': 1.515, 'lost': 2.643, 'turned': 1.564, 'topped': 0.561, 'inside': 9.761} at -5.24 | front by turn 1.00 1.00 0.05 1.00 1.00 1.00 0.96 0.94 0.43 lost 3.94
+  even  wrong place, hard right left, soft right left: 46 58 47 44; fair of the low hard ones touched 0.759, MLB 0.761
+  odd   wrong place, hard right left, soft right left: 42 71 38 43; fair of the low hard ones touched 0.763, MLB 0.765
+  2026  wrong place, hard right left, soft right left: 43 45 30 38; fair of the low hard ones touched 0.755, MLB 0.754

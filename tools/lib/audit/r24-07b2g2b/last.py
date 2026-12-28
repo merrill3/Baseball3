@@ -1,0 +1,11 @@
+# 7b2g2b: the ruler's control; the leftover by cell; fouls off the inner edge.   PLACE=1 python3 -W ignore last.py
+import sys,os; HB_=os.path.dirname(os.path.abspath(__file__)); ARG_=['x','odd']; s_=open(HB_+'/read2.py').read().split("print('##'")[0].replace("sys.argv,ARG_=['x'],list(sys.argv)","sys.argv=['x']"); exec(compile(s_,HB_+'/read2.py','exec'))
+pp=lambda n:json.load(open(HB_+'/out/fit-%s.json'%n)); ev=lambda p,s,n:bench(p,n,s)
+a,b=fair(ev(pp('g8x'),2000,'r')),fair(ev(pp('g8x'),3000,'r2')); z=lambda x:pd.DataFrame({q:[x[x.front.between(s,t)].kp.quantile(q) for s,t in zip(FB,FB[1:])] for q in QQ})
+print('control: ours against ours, other luck, most apart %.3f, by band'%(z(a)-z(b)).abs().values.max(),T((z(a)-z(b)).abs().max(axis=1),'%.3f'))
+c=a.copy(); c.loc[c.front>=43,'kp']*=.95; n=c.front+np.random.default_rng(2).normal(0,2,len(c)); print('control: kept x .95 past 43 in reads',T((z(c)[.5]/z(a)[.5]).values,'%.3f')); e=c.copy(); e['front']=n; print('  the same with 2 in of error put on the place met',T((z(e)[.5]/z(a)[.5]).values,'%.3f'))
+for nm in ('p62','mD'):
+    x=fair(ev(pp(nm),2000,'r')); print('\n'+nm,'kept, middle less MLB, rows side',SD,'cols height',HT); [print('   %.1f'%s,T([x[x.ins.between(s,t)&x.z.between(u,v)].kp.median()-m[m.ins.between(s,t)&m.z.between(u,v)].kp.median() for u,v in zip(HT,HT[1:])],'%+.3f'),'sq',T([100*((x[x.ins.between(s,t)&x.z.between(u,v)].kp>=.8).mean()-(m[m.ins.between(s,t)&m.z.between(u,v)].kp>=.8).mean()) for u,v in zip(HT,HT[1:])],'%+.0f')) for s,t in zip(SD,SD[1:])]
+x=ev(pp('mD'),2000,'r'); f=lambda D,k:100*(D[k&(D.c>0)].c==1).mean(); i1,i2=d.ins.between(.85,2),x.ins.between(.85,2)
+print('\nfouls of touched, off the inner edge: MLB then ours, by kind',T([f(d,i1&(d.t==t)) for t in range(8)],'%.0f'),T([f(x,i2&(x.t==t)) for t in range(8)],'%.0f'),'by hands',T([f(d,i1&(d.pr==t)) for t in range(4)],'%.0f'),T([f(x,i2&(x.pr==t)) for t in range(4)],'%.0f'),'by height',T([f(d,i1&d.z.between(u,v)) for u,v in zip(HT,HT[1:])],'%.0f'),T([f(x,i2&x.z.between(u,v)) for u,v in zip(HT,HT[1:])],'%.0f'))
+q=d[i1&(d.c==1)]; print('MLB fouls there with an exit speed',len(q),'of',int((i1&(d.c==1)).sum())); g8=ev(pp('g8x'),2000,'r'); print('g8x all %.1f, mD %.1f, MLB %.1f'%(f(g8,g8.ins.between(.85,2)),f(x,i2),f(d,i1)))

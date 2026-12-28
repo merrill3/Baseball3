@@ -1,0 +1,19 @@
+MLB with a bat 211828 ours 462573
+  ours as played                               right wrong place  76 | less MLB   -3   +3   +0   -4   +5  +12   +5   +8   +8   +3  +20  +12   -6   -5  -10   -8  -27  -14 | 10 50 90 -1.4 -3.6 -1.9 sd 20.1
+  ours as played                               left  wrong place  61 | less MLB   +1   -1   +3   +3   -3   +7   +1   -0  +14  +12   +5   +8  -20   +1   +7  -12  -23   -3 | 10 50 90 -1.7 -2.0 -0.6 sd 20.2
+  the rule on ours, no path                    right wrong place  86 | less MLB   -2   +1   -2   -5   +5  +12   +6   +8  +11   +6  +22  +16   -0   +0  -11  -10  -35  -21 | 10 50 90 -0.6 -4.0 -3.0 sd 19.6
+  the rule on ours, no path                    left  wrong place  81 | less MLB   +2   -2   +1   +3   -3   +6   +4   -0  +15  +16   +7  +12  -14   +6   +9  -17  -30  -15 | 10 50 90 -1.2 -2.6 -1.7 sd 19.7
+  the rule on MLB's, as tracked                right wrong place  49 | less MLB   -1   +2   -2   -5   +1   +9   +1   +6   +2   -2  +14  +10   -3   +2   -4   +3  -23   -9 | 10 50 90 -0.1 -1.6 -1.4 sd 20.1
+  the rule on MLB's, as tracked                left  wrong place  66 | less MLB   +3   -2   +1   +3   -4   +4   +1   -5  +11  +10   +5   +9  -16   +2  +15  -12  -25   -3 | 10 50 90 -1.1 -1.4 -0.7 sd 20.1
+  the rule on MLB's, error 2.5 off             right wrong place  50 | less MLB   -2   -0   -2   -6   +1   +9   +2   +1   +5   +1  +15  +11   -4   +4   -0   +2  -24  -11 | 10 50 90 +0.4 -1.7 -1.6 sd 19.8
+  the rule on MLB's, error 2.5 off             left  wrong place  66 | less MLB   +2   -2   -0   +3   -5   +3   +1   -6  +12  +10   +3  +14  -16   +5  +13   -8  -24   -5 | 10 50 90 -0.3 -1.3 -0.7 sd 19.8
+  the rule on MLB's, error 3.8 off             right wrong place  53 | less MLB   -3   -0   -4   -8   +0   +9   +0   +2   +3   +2  +16  +13   -2   +5   +3   -0  -25  -12 | 10 50 90 +1.3 -1.5 -1.7 sd 19.5
+  the rule on MLB's, error 3.8 off             left  wrong place  66 | less MLB   +1   -3   -1   +0   -5   +1   +1   -6  +10  +10   +4  +17  -14   +7  +15   -6  -24   -8 | 10 50 90 +0.7 -1.0 -1.0 sd 19.4
+
+scatter of what the bat leaves, low 85 up: land on ad (as each has it), u, inside
+  MLB slope on the bat 1.21, sd left 8.3, middle half 7.7
+  ours, true slope on the bat 1.18, sd left 10.1, middle half 8.1
+  ours, tracked slope on the bat 1.06, sd left 11.2, middle half 9.7
+  the rule on MLB's slope on the bat 1.27, sd left 9.2, middle half 7.8
+  bat points, 10 25 50 75 90, sd: MLB          -19.6 -11.9 -3.2 4.8 11.2 11.8 | -19.4 -12.0 -3.7 3.8 9.7 11.3
+  bat points, 10 25 50 75 90, sd: ours tracked -20.1 -12.9 -4.6 3.6 10.6 11.8 | -20.4 -13.2 -4.9 3.3 10.1 11.7

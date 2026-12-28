@@ -1,0 +1,136 @@
+(1) OUR OWN HITS (b8), the reader's seconds less the game's own, where he was asked about the base in question
+  s13 under two out, ground   5226: mean +0.01 sd 0.35, middle half sd 0.31 | a play's own spread over the tosses 0.29
+  s13 under two out, air      5138: mean +0.12 sd 0.68, middle half sd 0.46 | a play's own spread over the tosses 0.46
+  s13 two out                 6147: mean +0.04 sd 0.42, middle half sd 0.34 | a play's own spread over the tosses 0.32
+  s2h under two out, ground   4060: mean +0.03 sd 0.37, middle half sd 0.32 | a play's own spread over the tosses 0.30
+  s2h under two out, air      4098: mean +0.09 sd 0.67, middle half sd 0.46 | a play's own spread over the tosses 0.47
+  s2h two out                 5791: mean +0.03 sd 0.43, middle half sd 0.34 | a play's own spread over the tosses 0.33
+  d1h under two out, ground    551: mean -0.08 sd 0.82, middle half sd 0.66 | a play's own spread over the tosses 0.65
+  d1h under two out, air      2965: mean -0.21 sd 1.02, middle half sd 0.70 | a play's own spread over the tosses 0.73
+  d1h two out                 2654: mean -0.02 sd 0.68, middle half sd 0.54 | a play's own spread over the tosses 0.50
+
+(2) THE FITS (asked: the table's price at an error of .2, and .3 of care at third under two out; a: more than that). d + : more missing than part B's clock has
+  s13 u2         ours  10364 plays, tries 22, outs of tries 8.7 [196]
+      one error (part B's way)   d +0.03 seen 0.05 unseen 0.00 error 0.75 asks +0.39 | +60.1 points | told 22, 10.7
+      seen, unseen, error .23    d -0.69 seen 0.70 unseen 0.01 error 0.23 asks -0.35 | +0.0 points | told 22, 8.2 | errors d 0.05 seen 0.05 unseen 0.00 asks 0.01
+      ... all free               d -0.03 seen 0.30 unseen 0.06 error 0.70 asks +0.34 | +92.5 points | told 22, 9.8
+      ... nothing missing        d +0.00 seen 0.69 unseen 0.80 error 0.23 asks +0.33 | -51.1 points | told 23, 7.4
+  s13 u2         24-25 6153 plays, tries 29, outs of tries 2.5 [46]
+      one error (part B's way)   d +0.80 seen 0.05 unseen 0.00 error 0.94 asks +0.92 | -332.7 points | told 29, 2.5
+      seen, unseen, error .23    d -0.18 seen 1.02 unseen 0.29 error 0.23 asks -0.03 | +0.0 points | told 29, 2.6 | errors d 0.07 seen 0.02 unseen 0.09 asks 0.05
+      ... all free               d -0.13 seen 1.02 unseen 0.28 error 0.28 asks +0.03 | +0.0 points | told 29, 2.6
+      ... nothing missing        d +0.00 seen 1.02 unseen 0.43 error 0.23 asks +0.15 | -0.2 points | told 29, 2.5
+  s13 u2         2026  3194 plays, tries 29, outs of tries 2.6 [24]
+      one error (part B's way)   d +0.92 seen 0.05 unseen 0.00 error 1.05 asks +1.11 | -122.1 points | told 29, 2.2
+      seen, unseen, error .23    d -0.18 seen 1.04 unseen 0.31 error 0.23 asks +0.01 | +0.0 points | told 29, 2.5
+      ... all free               d +0.17 seen 0.91 unseen 0.07 error 0.58 asks +0.36 | +3.2 points | told 29, 2.7
+      ... nothing missing        d +0.00 seen 1.04 unseen 0.46 error 0.23 asks +0.18 | -0.6 points | told 29, 2.6
+  s13 u2 ground  ours  5226 plays, tries 28, outs of tries 7.5 [109]
+      one error (part B's way)   d +0.01 seen 0.05 unseen 0.00 error 0.59 asks +0.20 | +43.4 points | told 28, 8.0
+      seen, unseen, error .23    d -0.47 seen 0.49 unseen 0.00 error 0.23 asks -0.30 | +0.0 points | told 28, 6.9 | errors d 0.01 seen 0.02 unseen 0.01 asks 0.02
+      ... all free               d +0.02 seen 0.13 unseen 0.14 error 0.58 asks +0.22 | +48.9 points | told 28, 7.7
+      ... nothing missing        d +0.00 seen 0.50 unseen 0.57 error 0.23 asks +0.17 | -32.9 points | told 28, 6.1
+  s13 u2 ground  24-25 2793 plays, tries 33, outs of tries 2.1 [19]
+      one error (part B's way)   d +0.60 seen 0.05 unseen 0.00 error 0.83 asks +0.70 | -103.5 points | told 32, 2.7
+      seen, unseen, error .23    d -0.08 seen 0.81 unseen 0.27 error 0.23 asks +0.02 | +0.0 points | told 32, 2.1 | errors d 0.05 seen 0.04 unseen 0.04 asks 0.04
+      ... all free               d -0.07 seen 0.81 unseen 0.26 error 0.26 asks +0.04 | +0.0 points | told 32, 2.1
+      ... nothing missing        d +0.00 seen 0.81 unseen 0.34 error 0.23 asks +0.10 | -0.0 points | told 32, 2.1
+  s13 u2 ground  2026  1415 plays, tries 32, outs of tries 2.4 [11]
+      one error (part B's way)   d +0.57 seen 0.05 unseen 0.00 error 0.79 asks +0.68 | -35.0 points | told 32, 2.6
+      seen, unseen, error .23    d -0.27 seen 0.74 unseen 0.09 error 0.23 asks -0.16 | +0.0 points | told 32, 2.5
+      ... all free               d +0.04 seen 0.66 unseen 0.01 error 0.44 asks +0.16 | +1.2 points | told 32, 2.5
+      ... nothing missing        d +0.00 seen 0.75 unseen 0.36 error 0.23 asks +0.11 | -0.7 points | told 32, 2.4
+  s13 u2 air     ours  5138 plays, tries 16, outs of tries 10.9 [87]
+      one error (part B's way)   d +0.07 seen 0.05 unseen 0.00 error 1.08 asks +0.87 | -6.9 points | told 16, 16.1
+      seen, unseen, error .23    d -1.22 seen 1.07 unseen 0.01 error 0.23 asks -0.44 | +0.0 points | told 16, 10.4 | errors d 0.08 seen 0.08 unseen 0.00 asks 0.03
+      ... all free               d -0.10 seen 0.60 unseen 0.02 error 1.01 asks +0.76 | +33.7 points | told 16, 12.8
+      ... nothing missing        d +0.00 seen 1.11 unseen 1.43 error 0.23 asks +0.81 | -18.9 points | told 16, 9.6
+  s13 u2 air     24-25 3360 plays, tries 27, outs of tries 3.0 [27]
+      one error (part B's way)   d +2.09 seen 0.05 unseen 0.00 error 1.32 asks +2.38 | -195.9 points | told 26, 0.1
+      seen, unseen, error .23    d -0.42 seen 1.23 unseen 0.18 error 0.23 asks -0.18 | +0.0 points | told 27, 3.0 | errors d 0.59 seen 0.07 unseen 0.37 asks 0.57
+      ... all free               d -0.28 seen 1.22 unseen 0.30 error 0.26 asks -0.05 | -0.0 points | told 27, 3.0
+      ... nothing missing        d +0.00 seen 1.23 unseen 0.55 error 0.23 asks +0.23 | -0.2 points | told 27, 3.1
+  s13 u2 air     2026  1779 plays, tries 26, outs of tries 2.8 [13]
+      one error (part B's way)   d +1.23 seen 0.05 unseen 0.00 error 1.29 asks +1.51 | -62.2 points | told 26, 2.1
+      seen, unseen, error .23    d -0.52 seen 1.28 unseen 0.06 error 0.23 asks -0.24 | +0.0 points | told 26, 2.8
+      ... all free               d -0.10 seen 1.21 unseen 0.02 error 0.51 asks +0.19 | +1.1 points | told 26, 2.8
+      ... nothing missing        d +0.00 seen 1.28 unseen 0.56 error 0.23 asks +0.27 | -0.8 points | told 26, 2.7
+  s13 two out    ours  6147 plays, tries 40, outs of tries 1.8 [45]
+      one error (part B's way)   d +0.14 seen 0.05 unseen 0.00 error 0.36 asks +0.19 | -25.9 points | told 40, 2.2
+      seen, unseen, error .23    d -0.04 seen 0.30 unseen 0.01 error 0.23 asks +0.01 | +0.0 points | told 40, 1.9 | errors d 0.07 seen 0.02 unseen 0.09 asks 0.07
+      ... all free               d +0.17 seen 0.24 unseen 0.20 error 0.30 asks +0.21 | +0.7 points | told 40, 2.0
+      ... nothing missing        d +0.00 seen 0.29 unseen 0.10 error 0.23 asks +0.04 | -0.3 points | told 40, 1.8
+  s13 two out    24-25 3144 plays, tries 39, outs of tries 1.1 [13]
+      one error (part B's way)   d +0.68 seen 0.05 unseen 0.00 error 0.73 asks +0.79 | -73.3 points | told 39, 1.4
+      seen, unseen, error .23    d +0.00 seen 0.72 unseen 0.15 error 0.23 asks +0.12 | +0.0 points | told 39, 1.1 | errors d 0.02 seen 0.05 unseen 0.03 asks 0.01
+      ... all free               d -0.01 seen 0.73 unseen 0.22 error 0.16 asks +0.10 | +0.3 points | told 39, 1.1
+      ... nothing missing        d +0.00 seen 0.72 unseen 0.15 error 0.23 asks +0.11 | -0.0 points | told 39, 1.1
+  s13 two out    2026  1561 plays, tries 41, outs of tries 1.3 [8]
+      one error (part B's way)   d +0.81 seen 0.05 unseen 0.00 error 0.76 asks +0.91 | -33.6 points | told 40, 0.8
+      seen, unseen, error .23    d +2.37 seen 0.74 unseen 1.49 error 0.23 asks +2.48 | +0.0 points | told 40, 1.3
+      ... all free               d -0.10 seen 0.80 unseen 0.23 error 0.03 asks +0.02 | -0.7 points | told 40, 1.2
+      ... nothing missing        d +0.00 seen 0.76 unseen 0.19 error 0.23 asks +0.11 | -1.8 points | told 40, 1.4
+  s2h u2         ours  8194 plays, tries 58, outs of tries 2.7 [129]
+      one error (part B's way)   d +0.01 seen 0.05 unseen 0.00 error 0.67 asks +0.29 | -30.7 points | told 58, 3.1
+      seen, unseen, error .23    d -0.31 seen 0.63 unseen 0.00 error 0.23 asks -0.03 | +0.0 points | told 59, 2.4 | errors d 0.01 seen 0.05 unseen 0.00 asks 0.01
+      ... all free               d +0.21 seen 0.27 unseen 0.31 error 0.64 asks +0.49 | +43.0 points | told 59, 2.6
+      ... nothing missing        d +0.00 seen 0.63 unseen 0.38 error 0.23 asks +0.28 | -14.1 points | told 59, 2.3
+  s2h u2         24-25 4437 plays, tries 54, outs of tries 2.9 [69]
+      one error (part B's way)   d +0.10 seen 0.05 unseen 0.00 error 1.02 asks +0.38 | -263.3 points | told 54, 4.4
+      seen, unseen, error .23    d -0.13 seen 1.06 unseen 0.34 error 0.23 asks +0.12 | +0.0 points | told 55, 2.8 | errors d 0.17 seen 0.06 unseen 0.17 asks 0.17
+      ... all free               d +0.05 seen 0.96 unseen 0.16 error 0.56 asks +0.30 | +3.6 points | told 55, 2.9
+      ... nothing missing        d +0.00 seen 1.06 unseen 0.44 error 0.23 asks +0.25 | -0.1 points | told 55, 2.8
+  s2h u2         2026  2314 plays, tries 56, outs of tries 3.2 [41]
+      one error (part B's way)   d +0.09 seen 0.05 unseen 0.00 error 0.94 asks +0.35 | -137.6 points | told 56, 4.0
+      seen, unseen, error .23    d -0.22 seen 0.96 unseen 0.25 error 0.23 asks +0.03 | +0.0 points | told 57, 3.0
+      ... all free               d -0.17 seen 0.93 unseen 0.11 error 0.38 asks +0.07 | +0.2 points | told 57, 3.1
+      ... nothing missing        d +0.00 seen 0.96 unseen 0.45 error 0.23 asks +0.24 | -0.3 points | told 57, 3.1
+  s2h two out    ours  5791 plays, tries 99, outs of tries 0.5 [31]
+      one error (part B's way)   d +0.03 seen 0.05 unseen 0.00 error 0.40 asks -0.15 | +0.6 points | told 99, 0.6
+      seen, unseen, error .23    d +0.11 seen 0.26 unseen 0.00 error 0.23 asks -0.01 | +0.0 points | told 99, 0.5 | errors d 0.03 seen 0.02 unseen 0.00 asks 0.02
+      ... all free               d +0.15 seen 0.04 unseen 0.21 error 0.41 asks -0.06 | +4.6 points | told 99, 0.6
+      ... nothing missing        d +0.00 seen 0.20 unseen 0.00 error 0.23 asks -0.04 | -4.8 points | told 99, 0.7
+  s2h two out    24-25 2836 plays, tries 93, outs of tries 3.4 [88]
+      one error (part B's way)   d -0.38 seen 0.05 unseen 0.00 error 1.41 asks -1.19 | -167.1 points | told 93, 4.9
+      seen, unseen, error .23    d +0.18 seen 1.01 unseen 0.02 error 0.23 asks -0.17 | +0.0 points | told 93, 3.3 | errors d 0.04 seen 0.06 unseen 0.01 asks 0.02
+      ... all free               d +0.27 seen 0.78 unseen 0.02 error 1.27 asks -0.67 | +14.9 points | told 93, 3.5
+      ... nothing missing        d +0.00 seen 0.87 unseen 0.00 error 0.23 asks -0.15 | -2.5 points | told 92, 3.6
+  s2h two out    2026  1426 plays, tries 93, outs of tries 3.2 [42]
+      one error (part B's way)   d -0.44 seen 0.05 unseen 0.00 error 0.80 asks -0.49 | -51.5 points | told 93, 4.6
+      seen, unseen, error .23    d -0.11 seen 0.72 unseen 0.01 error 0.23 asks -0.12 | +0.0 points | told 93, 3.2
+      ... all free               d -0.06 seen 0.50 unseen 0.22 error 0.73 asks -0.22 | +5.5 points | told 93, 3.3
+      ... nothing missing        d +0.00 seen 0.79 unseen 0.04 error 0.23 asks -0.12 | -0.8 points | told 93, 2.9
+  d1h u2         ours  3516 plays, tries 25, outs of tries 9.8 [86]
+      one error (part B's way)   d +0.25 seen 0.05 unseen 0.00 error 1.14 asks +0.81 | -402.5 points | told 24, 11.6
+      seen, unseen, error .23    d -1.11 seen 1.78 unseen 0.13 error 0.23 asks -0.30 | +0.0 points | told 25, 9.5 | errors d 0.11 seen 0.10 unseen 0.12 asks 0.06
+      ... all free               d -0.64 seen 1.69 unseen 0.03 error 0.74 asks +0.20 | +3.1 points | told 25, 9.5
+      ... nothing missing        d +0.00 seen 1.78 unseen 1.42 error 0.23 asks +0.79 | -6.3 points | told 25, 9.5
+  d1h u2         24-25 2440 plays, tries 33, outs of tries 6.9 [55]
+      one error (part B's way)   d +3.00 seen 0.05 unseen 0.00 error 2.00 asks +2.83 | -409.6 points | told 34, 1.2
+      seen, unseen, error .23    d +1.16 seen 2.00 unseen 1.48 error 0.23 asks +1.00 | +0.0 points | told 34, 6.6 | errors d 0.59 seen 0.00 unseen 0.63 asks 0.56
+      ... all free               d +1.16 seen 2.00 unseen 1.49 error 0.18 asks +1.01 | -0.2 points | told 33, 6.6
+      ... nothing missing        d +0.00 seen 2.00 unseen 0.44 error 0.23 asks -0.13 | -4.1 points | told 33, 6.8
+  d1h u2         2026  1226 plays, tries 33, outs of tries 6.0 [24]
+      one error (part B's way)   d +3.00 seen 0.05 unseen 0.00 error 2.00 asks +2.91 | -170.0 points | told 33, 1.1
+      seen, unseen, error .23    d -0.21 seen 2.00 unseen 0.04 error 0.23 asks -0.25 | +0.0 points | told 33, 5.7
+      ... all free               d +1.29 seen 2.00 unseen 0.00 error 1.68 asks +1.44 | +4.6 points | told 33, 6.1
+      ... nothing missing        d +0.00 seen 2.00 unseen 0.40 error 0.23 asks -0.07 | +0.9 points | told 33, 5.5
+  d1h two out    ours  2654 plays, tries 62, outs of tries 12.2 [201]
+      one error (part B's way)   d +0.10 seen 0.05 unseen 0.00 error 0.90 asks -0.03 | -270.5 points | told 62, 13.0
+      seen, unseen, error .23    d -0.07 seen 0.83 unseen 0.01 error 0.23 asks -0.22 | +0.0 points | told 63, 11.9 | errors d 0.02 seen 0.04 unseen 0.00 asks 0.02
+      ... all free               d +0.24 seen 0.59 unseen 0.43 error 0.75 asks +0.08 | +14.2 points | told 62, 12.1
+      ... nothing missing        d +0.00 seen 0.84 unseen 0.02 error 0.23 asks -0.20 | -3.0 points | told 64, 10.9
+  d1h two out    24-25 1430 plays, tries 58, outs of tries 7.8 [65]
+      one error (part B's way)   d +2.15 seen 0.05 unseen 0.00 error 2.00 asks +1.51 | -471.1 points | told 58, 2.9
+      seen, unseen, error .23    d +0.62 seen 1.94 unseen 0.55 error 0.23 asks -0.02 | +0.0 points | told 58, 7.8 | errors d 0.46 seen 0.06 unseen 0.51 asks 0.46
+      ... all free               d +0.44 seen 1.88 unseen 0.00 error 0.03 asks -0.21 | +2.2 points | told 59, 7.5
+      ... nothing missing        d +0.00 seen 2.00 unseen 0.07 error 0.23 asks -0.28 | -18.6 points | told 52, 10.8
+  d1h two out    2026  692 plays, tries 59, outs of tries 7.6 [31]
+      one error (part B's way)   d +2.71 seen 0.05 unseen 0.00 error 2.00 asks +1.90 | -213.5 points | told 60, 1.1
+      seen, unseen, error .23    d +0.67 seen 2.00 unseen 0.35 error 0.23 asks -0.12 | +0.0 points | told 60, 7.2
+      ... all free               d +0.64 seen 2.00 unseen 0.33 error 0.03 asks -0.15 | +1.2 points | told 60, 7.1
+      ... nothing missing        d +0.00 seen 2.00 unseen 0.04 error 0.23 asks -0.30 | -15.2 points | told 52, 11.3
+
+real	0m32.335s
+user	1m52.276s
+sys	0m1.156s

@@ -1,0 +1,3 @@
+// 608: what the BUILT tagupAsk asks of a runner on third, by inning 1 to 9, runs behind -10 to 10, and outs, for one arm.   LEVERS=.. B3_TWEAK=..r24arch/tweak.js node asks.js REPO > file.json
+const p = require('path'), R = p.resolve(process.argv[2]); process.chdir(R); const G = require(p.join(R, 'tools/lib/load.js')).loadCore();
+const o = {}; for (let inn = 1; inn <= 9; inn++) for (let d = -10; d <= 10; d++) for (const outs of [0, 1]) { const g = { inning: inn, half: 1, score: [20 + d, 20], outs, teams: [] }; o[[inn, d, outs]] = G.ball.tagupAsk(g, 3, { judge: 0.3 }).ask; } console.log(JSON.stringify(o));

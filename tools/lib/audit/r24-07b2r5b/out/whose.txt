@@ -1,0 +1,39 @@
+THE BATTER (part B's clock; error .23, then everything free, then one error only)
+  24-25  second, all                 29641 plays, tries 26, outs of tries 2.4: d +1.87 seen 0.86 unseen 1.47 asks +1.87 | free: seen 0.88 unseen 1.27 error 0.04, +0.1 | one error 0.89, -1231.8
+  24-25  second, under 10 degrees    10157 plays, tries 12, outs of tries 3.2: d +1.05 seen 0.63 unseen 0.63 asks +0.70 | free: seen 0.67 unseen 0.14 error 0.06, -0.5 | one error 0.66, -223.3
+  24-25  second, 10 to 20            14073 plays, tries 29, outs of tries 2.5: d +1.62 seen 0.96 unseen 1.40 asks +1.68 | free: seen 1.00 unseen 0.30 error 0.03, -2.7 | one error 1.00, -631.9
+  24-25  second, over 20              5411 plays, tries 46, outs of tries 1.8: d +1.63 seen 0.74 unseen 1.33 asks +1.73 | free: seen 0.78 unseen 0.30 error 0.03, -2.5 | one error 0.77, -370.6
+  24-25  second, center (under 12)    8216 plays, tries 14, outs of tries 1.8: d +0.12 seen 0.82 unseen 0.40 asks +0.37 | free: seen 0.84 unseen 0.26 error 0.17, -0.1 | one error 0.86, -89.7
+  24-25  second, gaps (12 to 38)     16803 plays, tries 19, outs of tries 3.1: d +1.52 seen 0.99 unseen 1.50 asks +1.74 | free: seen 1.05 unseen 0.36 error 0.03, -5.1 | one error 1.02, -663.9
+  24-25  second, lines                4622 plays, tries 74, outs of tries 1.9: d +1.70 seen 1.26 unseen 1.05 asks +1.09 | free: seen 1.29 unseen 0.01 error 0.09, -0.9 | one error 1.19, -386.2
+  24-25  third                        7630 plays, tries 9, outs of tries 3.8: d -2.78 seen 3.76 unseen 0.98 asks +0.54 | free: seen 3.67 unseen 0.01 error 0.76, -1.3 | one error 1.50, -612.0
+  2026   second, all                 14455 plays, tries 26, outs of tries 2.8: d +0.93 seen 0.81 unseen 0.92 asks +0.90 | free: seen 0.84 unseen 0.26 error 0.03, -1.1 | one error 0.84, -640.0
+  2026   second, under 10 degrees     4969 plays, tries 12, outs of tries 4.2: d +1.11 seen 0.62 unseen 0.79 asks +0.81 | free: seen 0.43 unseen 1.50 error 0.48, +1.2 | one error 0.59, -128.4
+  2026   second, 10 to 20             6794 plays, tries 27, outs of tries 2.9: d +0.65 seen 0.93 unseen 0.81 asks +0.69 | free: seen 0.95 unseen 0.28 error 0.03, +0.4 | one error 0.95, -305.8
+  2026   second, over 20              2692 plays, tries 47, outs of tries 1.9: d +1.11 seen 0.70 unseen 1.02 asks +1.16 | free: seen 0.75 unseen 0.26 error 0.03, -0.5 | one error 0.74, -195.5
+  2026   second, center (under 12)    4026 plays, tries 14, outs of tries 3.2: d -0.14 seen 0.86 unseen 0.32 asks +0.15 | free: seen 0.86 unseen 0.34 error 0.15, +0.2 | one error 0.89, -68.8
+  2026   second, gaps (12 to 38)      8235 plays, tries 18, outs of tries 2.8: d +0.75 seen 0.94 unseen 0.96 asks +0.97 | free: seen 0.96 unseen 0.36 error 0.03, +1.1 | one error 0.98, -260.3
+  2026   second, lines                2194 plays, tries 74, outs of tries 2.6: d +0.44 seen 1.13 unseen 0.10 asks -0.13 | free: seen 1.13 unseen 0.17 error 0.06, +0.9 | one error 1.01, -226.2
+  2026   third                        3612 plays, tries 9, outs of tries 5.2: d -2.59 seen 3.26 unseen 0.78 asks +0.18 | free: seen 3.35 unseen 0.73 error 0.34, +0.1 | one error 1.75, -232.5
+
+ONE SIZE FOR THE SINGLES (error .23; missing and asks free in each): points under the best
+  24-25, all four: seen across  0.50  0.60  0.65  0.70  0.75  0.80  0.90
+     unseen 0.00  125.1  38.6  16.6   4.6   0.3   0.9  12.9
+     unseen 0.15  121.6  37.1  15.6   4.0   0.0   0.7  12.9
+     unseen 0.25  118.4  35.9  15.0   3.8   0.0   0.9  13.4
+     unseen 0.35  116.4  35.5  15.0   4.1   0.6   1.6  14.2
+     unseen 0.50  115.7  36.2  16.1   5.5   2.1   3.3  15.9
+     s13 u2 ground  best over unseen:  53.7  20.3  10.8   4.7   1.3   0.0   1.9
+     s13 two out    best over unseen:  31.6   7.5   2.1   0.0   0.4   2.7  11.4
+     s2h u2 ground  best over unseen:   8.2   0.8   0.0   0.5   2.0   4.2  10.1
+     s2h two out    best over unseen:  33.1  16.7  11.6   8.3   6.2   4.0   0.0
+  2026, all four: seen across  0.50  0.60  0.65  0.70  0.75  0.80  0.90
+     unseen 0.00   70.3  22.0   9.6   2.7   0.0   0.6   8.5
+     unseen 0.15   69.8  21.8   9.6   2.9   0.3   0.9   8.9
+     unseen 0.25   68.7  21.9  10.0   3.4   0.9   1.6   9.6
+     unseen 0.35   68.5  22.5  10.7   4.2   1.8   2.5  10.5
+     unseen 0.50   69.3  23.9  12.3   5.9   3.5   4.2  12.1
+     s13 u2 ground  best over unseen:  19.8   5.9   2.5   0.6   0.0   0.4   3.2
+     s13 two out    best over unseen:  24.5   7.5   3.1   0.8   0.0   0.4   3.8
+     s2h u2 ground  best over unseen:  15.4   5.7   3.0   1.3   0.4   0.0   0.5
+     s2h two out    best over unseen:   6.5   1.4   0.4   0.0   0.1   0.7   2.5
