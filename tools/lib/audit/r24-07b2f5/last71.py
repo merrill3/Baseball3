@@ -1,4 +1,4 @@
-# 571: Savant's chance as seconds of ours on the plays it lists; the top two cuts crossed (before the wall or at it in ours; the side), and the listing.   python3 -W ignore last71.py
+# CORRECTED: reads /root/w/br, which lacks thousands of tries; use full71.py. # 571: Savant's chance as seconds of ours on the plays it lists; the top two cuts crossed (before the wall or at it in ours; the side), and the listing.   python3 -W ignore last71.py
 from lib71 import *
 s=pd.read_pickle('/root/w9/sav2.pkl').drop_duplicates('ab').set_index('ab'); q=get('g4x'); x=b2(q); x=x[(x.la<20)&x.ln].copy(); x['has']=x.ab.map(s.has).fillna(False); x['sr']=x.ab.map(s.sr); x['wl']=((x.wall>0)*x.w).groupby(x.id).transform('sum'); x['side']=np.where(x.p<0,'left','right')
 def to(z,t0):

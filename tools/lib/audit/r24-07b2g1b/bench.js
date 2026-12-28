@@ -10,6 +10,8 @@ const knots = (xs, ys, x) => { if (x <= xs[0]) return ys[0]; const m = xs.length
 const unread = (g, w, p) => { const e = p.read === undefined ? 1 : p.read ? 0 : 1; return e; }, st = { b: {}, p: {} };
 const g = { rng: r, half: 0, balls: 0, strikes: 0, airZ: 0, park: null, teams: [{ lineup: ['b'], spot: 0, inp: { b: null } }, { pitcher: 'p', inp: { p: null, c: { fld: { framing: 0 } } }, byPos: { C: 'c' }, live: { p: null } }] };
 const nr = T.releaseOf(50, 50, 0), B = Q.time;
+// 7b2g1i: a turn's extra may be one number or three (fastballs, cutters, slow balls)
+const byK = (q, t) => Array.isArray(q) ? q[t === 'FF' || t === 'SI' ? 0 : t === 'FC' ? 1 : 2] : q || 0;
 const PER0 = S.bat ? S.bat.per : 0, MEAN0 = S.bat ? S.bat.mean : 0, AT0 = S.bat ? S.bat.climb.at : 0; let atNow = AT0, turned = 0; const nm = r.normal.bind(r); r.normal = (m, s) => { const x = nm(m, s); if (S.bat && s === S.bat.sd) { turned = x; if (Q.tie) S.bat.climb.at = atNow + Q.tie * x; } return x; };   // 7b2g1c: the bat's own draw of direction as the ball had it (before: a second draw of the same size, right in spread but not tied to the ball)
 const camR = B3.rng.create('camera' + (Q.seed || 7)), cam = Q.camera || [0, 0];   // the camera's error, degrees, on the reading alone: direction, climb
 for (let i = 0; i < n; i++) {
@@ -27,7 +29,7 @@ for (let i = 0; i < n; i++) {
     if (B.at) { S.mistime.at = [knots(B.g, B.at, G), knots(B.g, B.at, G)]; S.mistime.cost = tm < S.mistime.at[0] ? [knots(B.g, B.early, G), knots(B.g, B.early, G)] : [knots(B.g, B.lateCost, G), knots(B.g, B.lateCost, G)]; }
   }
   if (S.bat && S.bat.rise) { S.bat.mean = MEAN0 + knots(S.bat.rise.x, S.bat.rise.y, p.vz); S.bat.climb.at = atNow = AT0 + (S.bat.rise.climb || 0) * (p.vz - 6); }   // 7b2g1d: the rise turns the bat, so the ball too (not only the reading)
-  if (S.bat && (Q.turnside || Q.turnup)) S.bat.per = PER0 * (1 + (Q.turnside || 0) * Math.max(-1.5, Math.min(1.5, L === 'R' ? -p.x : p.x)) + (Q.turnup || 0) * Math.max(-1.5, Math.min(1.5, p.z - 2.4)));   // 7b2g1g: os (above): ms later a foot inside from his own hand; turnside: the bat turns this share more an inch of place for each foot inside
+  if (S.bat && (Q.turnside || Q.turnup)) S.bat.per = PER0 * (1 + byK(Q.turnside, t) * Math.max(-1.5, Math.min(1.5, L === 'R' ? -p.x : p.x)) + byK(Q.turnup, t) * Math.max(-1.5, Math.min(1.5, p.z - 2.4)));   // 7b2g1g: os (above): ms later a foot inside from his own hand; turnside: the bat turns this share more an inch of place for each foot inside
   const e = B3.pitch.resolve(g, p, { swing: true, timing: tm }), k = e.contact, ins = L === 'R' ? -p.x : p.x, dep = knots(S.depthMap.tm, S.depthMap.depth, tm), R = S.along.reach, J = S.bat;
   const f = 30 + (dep - 30) * R.share * Math.pow(86 / v, R.pow) + R.inside * ins - S.hit.back - R.low * S.hit.deep[t] * Math.max(-1.2, Math.min(1.2, p.z - 2.4)), cd = camR.normal(0, 1) * cam[0], cc = camR.normal(0, 1) * cam[1]; let land = NaN, ad = J ? J.per * Math.pow(v / 88, J.fast) * (f - S.dir.at) + J.foot * ins + J.up * (p.z - 2.4) + J.mean - J.lean * (h.timingLean || 0) + turned : C.per * (f - S.dir.at) + C.foot * ins + C.mean;
   if (k) { const Dn = C.turn; let j = 1; while (j < Dn.la.length - 1 && Dn.la[j] < k.la) j++; const y = Math.max(0, Math.min(1, (k.la - Dn.la[j - 1]) / (Dn.la[j] - Dn.la[j - 1]))), T1 = Dn.by[j - 1] + y * (Dn.by[j] - Dn.by[j - 1]), u = (k.pull - Dn.at) / Dn.W; land = k.pull + T1 * u / Math.sqrt(1 + u * u); }

@@ -1,0 +1,24 @@
+third to home, a fly 2.92 ft less: 0.100 0.106 0.114 s
+second to third, a fly 2.25 ft less: 0.078 0.082 0.088 s
+24-25 as 570                                                 home +0.43 third +0.10 gap +0.33 | turn 0.35 hits +0.35 | luck flies 0.50 hits 0.68 | skew: 0 of 100 cost 0.00 | errs 0.33 0.16 | asks home +0.15 -0.08 third +0.30 +0.55 | -5842.0
+24-25 edges on flies                                         home +0.35 third +0.06 gap +0.29 | turn 0.33 hits +0.40 | luck flies 0.49 hits 0.66 | skew: 0 of 100 cost 0.00 | errs 0.34 0.17 | asks home +0.17 -0.06 third +0.32 +0.57 | -5841.2
+24-25 edges on flies, the last edge on hits                  home +0.32 third -0.02 gap +0.34 | turn 0.39 hits +0.39 | luck flies 0.52 hits 0.67 | skew: 0 of 100 cost 0.00 | errs 0.33 0.17 | asks home +0.14 -0.09 third +0.29 +0.55 | -5840.9
+24-25 f2t with nobody on third                               home +0.38 third -0.04 gap +0.42 | turn 0.45 hits +0.42 | luck flies 0.45 hits 0.69 | skew: 0 of 100 cost 0.00 | errs 0.31 0.17 | asks home +0.15 -0.08 third +0.26 +0.59 | -5033.7
+24-25 the same, and third to home with nobody on second      home +0.36 third -0.02 gap +0.38 | turn 0.43 hits +0.41 | luck flies 0.42 hits 0.68 | skew: 0 of 100 cost 0.00 | errs 0.31 0.17 | asks home +0.18 -0.10 third +0.27 +0.58 | -4677.9
+2026 as 570                                                  home +0.42 third -0.03 gap +0.45 | turn 0.52 hits +0.35 | luck flies 0.52 hits 0.69 | skew: 0 of 100 cost 0.00 | errs 0.30 0.16 | asks home +0.05 -0.06 third +0.26 +0.62 | -2739.8
+2026 edges on flies                                          home +0.32 third -0.02 gap +0.34 | turn 0.45 hits +0.41 | luck flies 0.49 hits 0.66 | skew: 0 of 100 cost 0.00 | errs 0.32 0.17 | asks home +0.04 -0.05 third +0.30 +0.65 | -2739.9
+2026 edges on flies, the last edge on hits                   home +0.31 third -0.05 gap +0.36 | turn 0.52 hits +0.38 | luck flies 0.50 hits 0.67 | skew: 0 of 100 cost 0.00 | errs 0.33 0.17 | asks home +0.06 -0.05 third +0.32 +0.68 | -2738.8
+2026 f2t with nobody on third                                home +0.40 third -0.03 gap +0.43 | turn 0.55 hits +0.33 | luck flies 0.46 hits 0.67 | skew: 0 of 100 cost 0.00 | errs 0.30 0.17 | asks home +0.07 -0.05 third +0.30 +0.72 | -2381.4
+2026 the same, and third to home with nobody on second       home +0.40 third -0.05 gap +0.45 | turn 0.54 hits +0.35 | luck flies 0.48 hits 0.67 | skew: 0 of 100 cost 0.00 | errs 0.28 0.18 | asks home +0.04 -0.07 third +0.28 +0.70 | -2243.6
+
+hits, two out, each base alone: seconds more over the clock (leads at contact 16 first, 19.5 second)
+  (2024, 2025) first 16.0, second 19.5 (3.5 longer): home +0.77 (0.03), third +0.47 (0.04), gap +0.30
+  (2024, 2025) first 16.0, second 20.0 (4.0 longer): home +0.75 (0.03), third +0.47 (0.04), gap +0.28
+  (2024, 2025) first 16.0, second 21.0 (5.0 longer): home +0.72 (0.03), third +0.47 (0.04), gap +0.25
+  (2024, 2025) first 16.0, second 22.0 (6.0 longer): home +0.68 (0.03), third +0.47 (0.04), gap +0.21
+  (2024, 2025) first 17.0, second 19.5 (2.5 longer): home +0.77 (0.03), third +0.42 (0.04), gap +0.35
+  (2026,) first 16.0, second 19.5 (3.5 longer): home +0.77 (0.04), third +0.44 (0.06), gap +0.33
+  (2026,) first 16.0, second 20.0 (4.0 longer): home +0.75 (0.04), third +0.44 (0.06), gap +0.31
+  (2026,) first 16.0, second 21.0 (5.0 longer): home +0.71 (0.04), third +0.44 (0.06), gap +0.28
+  (2026,) first 16.0, second 22.0 (6.0 longer): home +0.68 (0.04), third +0.44 (0.06), gap +0.24
+  (2026,) first 17.0, second 19.5 (2.5 longer): home +0.77 (0.04), third +0.40 (0.05), gap +0.37

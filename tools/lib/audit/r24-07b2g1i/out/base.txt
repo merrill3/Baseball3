@@ -1,0 +1,9 @@
+  2024-25 m8: base, a degree, a degree of line x mph under +4.409 +0.568 +0.038 (0.034 0.029 0.004)
+  2024-25 m8b: base +4.532 (0.037)
+  2026 m8: base, a degree, a degree of line x mph under +4.370 +0.572 +0.033 (0.041 0.039 0.005)
+  2026 m8b: base +4.621 (0.042)
+every swing
+  2024-25 m8: base, a degree, a degree of line x mph under +4.380 +0.818 +0.042 (0.036 0.030 0.004)
+  2024-25 m8b: base +4.555 (0.041)
+  2026 m8: base, a degree, a degree of line x mph under +4.324 +0.839 +0.034 (0.045 0.039 0.005)
+  2026 m8b: base +4.650 (0.046)
