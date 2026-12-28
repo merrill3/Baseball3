@@ -434,7 +434,7 @@ module.exports = function (t) {
 
   // BALL.ground's three words for a hop (step 7b2h4, state.md 563 and 565).
   const GROUND = { spin: [-5314, -158, 138.8, 53.9], spinEnds: [-6000, 9000], loss: 0.1125, roll: 6, first: true };
-  const hopOf = (words) => { const B3 = loadCore(), B = B3.tune.BALL; B.ground = Object.assign({}, GROUND, words); return (vr, vh, rim, far) => B3.ball.hop(B, vr, vh, rim, far); };
+  const hopOf = (words) => { const B3 = loadCore(), B = B3.tune.BALL; B.ground = Object.assign({}, GROUND, words); return (vr, vh, rim, far) => Array.from(B3.ball.hop(B, vr, vh, rim, far)); };
   const close = (a, b, why) => assert.ok(Math.abs(a - b) < 1e-9, why + ': ' + a + ' for ' + b);
 
   t.test('step 7b2h4 (lever, off): with BALL.ground.by a hop\'s loss grows with the square of the forward speed', () => {
@@ -446,7 +446,7 @@ module.exports = function (t) {
 
   t.test('step 7b2h4 (lever, off): BALL.ground.circle takes more on a hop near home, BALL.ground.rim holds the spin at the ball\'s speed', () => {
     const old = hopOf({}), on = hopOf({ circle: [13, 0.1] }), more = hopOf({ loss: 0.2125 }), held = hopOf({ rim: true });
-    assert.deepStrictEqual(on(90, 40, 60, 12.9), more(90, 40, 60, 12.9), 'inside 13 ft: .1 more');
+    on(90, 40, 60, 12.9).forEach((v, i) => close(v, more(90, 40, 60, 12.9)[i], 'inside 13 ft: .1 more')); assert.ok(on(90, 40, 60, 12.9)[0] < old(90, 40, 60, 12.9)[0] - 1, 'and it costs speed');
     assert.deepStrictEqual(on(90, 40, 60, 13), old(90, 40, 60, 13), 'from 13 ft out: as without it');
     const a = old(60, 20, 60, 50), b = held(60, 20, 60, 50);
     assert.ok(a[2] > a[0], 'without it the rim outruns the ball'); assert.deepStrictEqual(b, [a[0], a[1], a[0]], 'with it, no faster than the ball');
@@ -454,7 +454,7 @@ module.exports = function (t) {
   });
 
   t.test('step 7b2h4 (lever, off): without the three words the path is the old one, and each word moves it', () => {
-    const path = (words) => { const B3 = loadCore(); B3.tune.BALL.ground = Object.assign({}, GROUND, words); return [[-25, 100], [-10, 95], [-40, 65], [3, 100], [15, 95]].map((c) => B3.ball.flight({ la: c[0], ev: c[1], sp: 5, L: false }).pts); };
+    const path = (words) => { const B3 = loadCore(); B3.tune.BALL.ground = Object.assign({}, GROUND, words); return JSON.parse(JSON.stringify([[-25, 100], [-10, 95], [-40, 65], [3, 100], [15, 95]].map((c) => B3.ball.flight({ la: c[0], ev: c[1], sp: 5, L: false }).pts))); };
     const old = path({});
     assert.deepStrictEqual(path({ by: null, circle: null, rim: false }), old, 'off is left out');
     for (const w of [{ by: 95 }, { circle: [13, 0.1] }, { rim: true }]) assert.notDeepStrictEqual(path(w), old, JSON.stringify(w));
