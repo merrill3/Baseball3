@@ -23584,7 +23584,7 @@ It retires what 547 listed. It refits the eight reaches (.88 to 1.36 of today's)
 
 **What I'd build:** ten numbers, two of them bounded by something published; four old rules go (soft short throws, the charging bonus, the batter's own margin at third, the tag-up's needed odds). In two steps, each holding both sides of the pair. **On 2026 its misses are a seventh of ours** (76 against 554, a sum of squared misses). *The three numbers of the choice never saw 2026; the clocks' sizes were rounded with both year sets in view.*
 
-🚩 **What it doesn't do.** (1) First to home on a double: 57 of 100 in our seasons (MLB 43); it was 50. **It gets worse.** (2) Doubles 1.31 a team-game (from 1.42; MLB about 1.58) and triples .056 (from .090; MLB .137). Our clock sends the batter to second right on MLB's own balls, so the shortage is in the balls and the field, and this lays it barer. (3) Low drives to the gaps: on MLB's balls the batter goes to third 2 to 4 times too often. **No cause found: I think the carom off the wall, and that is a guess.** (4) Double plays down .032.
+🚩 **What it doesn't do.** (1) First to home on a double: 57 of 100 in our seasons (MLB 43); it was 50. **It gets worse.** (2) Doubles 1.31 a team-game (from 1.42; MLB about 1.58) and triples .056 (from .090; MLB .137). **Corrected in part 7:** part of this is the build's own doing. As the game would play it, it sends the batter to second 23 to 24 of 100 times on MLB's own balls (MLB 26, ours now 26 to 27). (3) Low drives to the gaps: on MLB's balls the batter goes to third 2 to 4 times too often (with the fit's luck; see part 7). **No cause found: I think the carom off the wall, and that is a guess.** (4) Double plays down .032.
 
 ### Part 1. Every kind of play on our clocks as they stand
 **Measured.** MLB 2024 to 2026, Savant's plays with a chance, Denver and Montreal out; each ball put through our own outfield 12 times (559's `fin0`). A toss counts for more where our batter would have got as far as MLB's did. The whole table (tries and outs of 100 tries at 14 widths of seconds, by outs, field, ground or air, speed, in front or behind) is `out/table.txt`, too wide for here. Its heads, with 10 25 50 75 90 of the seconds:
@@ -23836,6 +23836,84 @@ c1 less c0: runs -0.099 (0.042), singles +0.108 (0.013), doubles -0.104 (0.011),
 
 **Told and got:** runs -.10 to -.20: **-.10 (.04)**, right at the edge. Doubles -.05 to -.10: **-.10**. Triples up .01 to .04: **wrong way, -.034.** Double plays up .02 to .05: **wrong way, -.032 (.009)**; the cause is the table's last row (`out/dp.txt`). First to home about 45: **no, 57.** *What I told before any toss, scored line by line, is in `plan.md`: about half right.*
 
+### Part 7. Added after the merge: on `g3`, and a correction (Dec 28, 2026)
+**Everything above was measured on `fin0`.** 560 has since built the outfield (`g3`, spots by position), so I merged the work branch and read it again on `g3` (12 tosses; the lever on `g3` is `arms/c3.json`; seeds 104 to 107). 541 to 544 were read in 560, not played, and nothing is fitted to them.
+
+**On MLB's balls nothing moves:** the build's tries change by 1 of 100 at most, its outs by .1; the joint fit gives home +.44 and +.44, the ball off the ground +.34 and +.35, the turn .37 and .51; the scan's best three are the same.
+
+🚩 **A correction: I was wrong about the batter's second.** My paper tables add luck to a play's seconds (.5 to 1.1 s), for what we can't see in MLB's. *The game has none of it.* On most plays that changes little. On the batter's second it hid a miss: of 100, with that luck and then as the game plays it (`noluck61.py`, all years; MLB > the build with the luck > the build > ours now):
+
+```
+the batter, second         | 0 out 27 > 27 > 24 > 27 | 1 out 26 > 26 > 23 > 26 | 2 out 26 > 26 > 23 > 26
+the batter, third          | 0 out 10 > 14 > 6 > 8 | 1 out 10 > 14 > 6 > 8 | 2 out 7 > 10 > 3 > 9
+first to third, a single   | 0 out 29 > 27 > 22 > 54 | 1 out 30 > 27 > 22 > 53 | 2 out 40 > 43 > 40 > 64
+second to home, a single   | 0 out 47 > 41 > 38 > 68 | 1 out 60 > 56 > 58 > 73 | 2 out 93 > 91 > 97 > 96
+first to home, a double    | 0 out 31 > 33 > 30 > 42 | 1 out 40 > 43 > 45 > 47 | 2 out 65 > 71 > 79 > 77
+third to home, a fly       | 0 out 85 > 81 > 83 > 78 | 1 out 91 > 86 > 89 > 82
+second to third, a fly     | 0 out 43 > 38 > 38 > 38 | 1 out 32 > 38 > 38 > 39
+
+the batter, second: MLB > the build > ours, no luck added; seconds more that match
+
+24-25
+  launch under 10  | left line 710: 85 > 50 > 62, +0.87 | left 2664: 6 > 2 > 3, +0.72 | center 3195: 3 > 2 > 3, +0.21 | right 3106: 3 > 2 > 3, +0.33 | right line 482: 66 > 49 > 60, +0.45 | all 10157: 12 > 8 > 10, +0.54
+  launch 10 to 20  | left line 1137: 79 > 68 > 75, +0.46 | left 3855: 20 > 18 > 19, +0.30 | center 3432: 15 > 13 > 15, +0.32 | right 3805: 19 > 19 > 21, -0.03 | right line 963: 78 > 67 > 73, +0.51 | all 13192: 28 > 25 > 27, +0.33
+  launch 20 up     | left line 696: 68 > 67 > 77, +0.02 | left 1623: 46 > 46 > 49, +0.08 | center 1589: 35 > 33 > 37, +0.13 | right 1750: 44 > 44 > 47, -0.09 | right line 629: 61 > 68 > 78, -0.20 | all 6287: 46 > 47 > 52, -0.02
+  launch all       | left line 2543: 78 > 63 > 72, +0.48 | left 8142: 20 > 18 > 20, +0.36 | center 8216: 14 > 13 > 14, +0.22 | right 8661: 18 > 18 > 20, +0.03 | right line 2074: 70 > 63 > 72, +0.25 | all 29636: 26 > 24 > 26, +0.29
+2026
+  launch under 10  | left line 348: 78 > 46 > 58, +0.75 | left 1313: 5 > 2 > 3, +0.67 | center 1568: 3 > 2 > 3, +0.17 | right 1497: 3 > 2 > 3, +0.26 | right line 243: 69 > 52 > 62, +0.46 | all 4969: 12 > 8 > 10, +0.51
+  launch 10 to 20  | left line 493: 78 > 65 > 73, +0.50 | left 1784: 18 > 17 > 18, +0.29 | center 1654: 14 > 12 > 14, +0.32 | right 1929: 18 > 18 > 19, -0.14 | right line 473: 77 > 69 > 76, +0.32 | all 6333: 26 > 24 > 26, +0.28
+  launch 20 up     | left line 318: 73 > 71 > 81, +0.07 | left 834: 43 > 43 > 46, +0.04 | center 804: 35 > 34 > 37, +0.18 | right 878: 44 > 44 > 47, +0.04 | right line 317: 68 > 68 > 78, -0.03 | all 3151: 47 > 46 > 51, +0.06
+  launch all       | left line 1159: 76 > 61 > 71, +0.49 | left 3931: 19 > 18 > 19, +0.33 | center 4026: 14 > 13 > 14, +0.23 | right 4304: 18 > 18 > 19, +0.01 | right line 1033: 72 > 65 > 74, +0.25 | all 14453: 26 > 23 > 26, +0.28
+```
+- **Without the luck the build is .28 s too hard on the batter going to second** (both year sets), nearly all of it on balls under 20 degrees: at the left line .5 to .9 s, the right line .3 to .5. **From 20 degrees up it is right.** Ours now is right in all, because its short throw is soft and its turn at first is cheap.
+- **First to third under two out is 22 (MLB 29 and 30),** not the 27 I showed; the seasons said so already (24, 25).
+- The batter's third reads 6 6 3 (MLB 10 10 7; ours now 8 8 9): in the game it is **too seldom, not too often**. The gaps' excess in part 5 is a matter of *where*, and needs the luck to show at that size.
+- *559's lines (doubles too seldom there) are the same thing.* **No cause yet.** The low ball down the line is where the pick-up's .33 s, fitted on singles, looks too small.
+
+**Four seasons on `g3`, with the lever (`g3c`) and without:**
+```
+first to third, a single (tries of 100, outs of 100 tries)
+  MLB    14405 all  34  2.0 | 0 out  29  3.0 | 1 out  30  2.3 | 2 out  42  1.2 | left  16  4.6 | center  37  1.5 | right  45  1.6 | ground u2  33  2.2 | air u2  27  3.0 | slow  25  2.6 | fast  42  1.9
+  2026    4880 all  34  2.0 | 0 out  30  2.7 | 1 out  28  2.5 | 2 out  43  1.2 | left  17  4.1 | center  37  1.0 | right  44  2.0 | ground u2  32  2.4 | air u2  27  2.7 | slow  25  2.8 | fast  41  1.7
+  g3c    18988 all  33  4.3 | 0 out  25  6.9 | 1 out  24  7.5 | 2 out  46  1.8 | left  16  7.0 | center  35  4.8 | right  46  3.2 | ground u2  30  6.8 | air u2  19  8.0 | slow  18  5.5 | fast  45  3.1
+  g3     18708 all  59  3.4 | 0 out  54  4.4 | 1 out  55  4.2 | 2 out  66  2.2 | left  34  6.0 | center  67  3.2 | right  74  2.5 | ground u2  67  3.8 | air u2  41  5.2 | slow  37  6.1 | fast  73  2.3
+
+second to home, a single (tries of 100, outs of 100 tries)
+  MLB    11455 all  71  3.1 | 0 out  47  2.3 | 1 out  60  3.4 | 2 out  93  3.2 | left  65  4.5 | center  77  1.5 | right  69  3.6 | ground u2  66  2.3 | air u2  47  3.9 | slow  61  5.0 | fast  75  2.1
+  2026    3886 all  71  3.1 | 0 out  47  2.0 | 1 out  61  3.7 | 2 out  93  3.0 | left  65  4.4 | center  79  1.0 | right  69  4.4 | ground u2  68  2.4 | air u2  46  4.2 | slow  61  4.6 | fast  74  2.3
+  g3c    16041 all  73  2.1 | 0 out  42  2.1 | 1 out  61  4.7 | 2 out  98  0.8 | left  71  2.4 | center  79  1.4 | right  69  2.7 | ground u2  58  2.8 | air u2  49  5.4 | slow  59  5.2 | fast  80  0.8
+  g3     14265 all  81  1.6 | 0 out  66  0.7 | 1 out  72  2.5 | 2 out  97  1.4 | left  76  2.3 | center  84  1.0 | right  85  1.7 | ground u2  68  1.2 | air u2  72  2.5 | slow  69  3.5 | fast  87  0.7
+
+first to home, a double (tries of 100, outs of 100 tries)
+  MLB     6256 all  43  7.1 | 0 out  28  6.5 | 1 out  35  6.4 | 2 out  60  7.6 | left  40  7.0 | center  58  7.2 | right  35  7.0 | ground u2  27  3.3 | air u2  33  7.1 | slow  27 12.2 | fast  57  4.0
+  2026    2078 all  43  6.9 | 0 out  25  4.3 | 1 out  36  6.8 | 2 out  60  7.5 | left  40  7.5 | center  59  7.1 | right  35  5.7 | ground u2  25  5.0 | air u2  33  6.3 | slow  29 12.6 | fast  56  2.8
+  g3c     7307 all  55  6.3 | 0 out  33  2.2 | 1 out  46  6.6 | 2 out  74  7.0 | left  55  7.0 | center  71  3.3 | right  44  8.4 | ground u2  37  5.9 | air u2  41  5.0 | slow  36 10.9 | fast  66  4.7
+  g3      7827 all  49  4.2 | 0 out  37  2.4 | 1 out  40  5.3 | 2 out  62  4.2 | left  49  4.1 | center  68  2.4 | right  37  6.3 | ground u2  37  2.4 | air u2  40  4.6 | slow  29  9.3 | fast  60  2.2
+
+third to home, a caught fly (tries of 100, outs of 100 tries)
+  MLB     4509 all  82  2.3 | 0 out  79  1.4 | 1 out  83  2.7 | left  80  2.6 | center  88  1.2 | right  77  3.7 | slow  81  1.9 | fast  83  2.1
+  2026    1491 all  83  2.0 | 0 out  79  1.7 | 1 out  84  2.1 | left  80  3.0 | center  88  0.7 | right  79  3.0 | slow  82  1.5 | fast  84  2.4
+  g3c     5267 all  81  1.1 | 0 out  78  0.6 | 1 out  82  1.4 | left  81  1.6 | center  88  0.4 | right  74  1.5 | slow  74  0.9 | fast  85  1.5
+  g3      5684 all  76  2.7 | 0 out  78  2.9 | 1 out  75  2.5 | left  73  3.0 | center  86  2.0 | right  69  3.2 | slow  69  3.1 | fast  81  2.2
+
+second to third, a caught fly (tries of 100, outs of 100 tries)
+  MLB     7246 all  31  3.7 | 0 out  39  3.2 | 1 out  27  4.0 | left   9 11.2 | center  37  3.1 | right  44  2.8 | slow  26  5.5 | fast  35  3.4
+  2026    2397 all  31  3.5 | 0 out  40  3.6 | 1 out  25  3.4 | left   9 10.0 | center  38  3.6 | right  43  2.2 | slow  26  3.2 | fast  35  4.0
+  g3c    10572 all  34  0.6 | 0 out  33  0.4 | 1 out  34  0.6 | left   9  1.9 | center  43  0.3 | right  47  0.6 | slow  26  0.8 | fast  39  0.5
+  g3      9972 all  33  5.1 | 0 out  33  4.7 | 1 out  32  5.4 | left   6 16.1 | center  43  4.5 | right  49  4.4 | slow  26  6.6 | fast  37  4.9
+
+a team-game:
+      runs  singles  doubles  triples  homers    dps  sacfly       n
+g3   4.451    5.392    1.418    0.096   1.196  0.591   0.229  4861.5
+g3c  4.316    5.543    1.309    0.057   1.189  0.577   0.223  4861.5
+g3c less g3: runs -0.135 (0.033), singles +0.151 (0.022), doubles -0.108 (0.005), triples -0.039 (0.003), homers -0.007 (0.007), dps -0.014 (0.007), sacfly -0.005 (0.005)
+```
+**The gates again:** J1, J3, J5, J6 pass. J2 misses as before (19 in the air, MLB 27). G1: first to home on a double 55 (MLB 43). G2 now misses twice: third on a fly (.6, MLB 3.7) and **first to third, 4.3 outs of 100 tries (MLB 2.0, gate 2)**. Doubles -.108 (.005), triples -.039, runs -.135 (.033), double plays -.014 (.007).
+
+**`g3f` against the build** (560's rows, other seeds): `g3f`'s later throw to second and home gives first to third 66 and doubles 1.58; the build gives 33 and 1.31. *Each is right where the other is wrong. That is the .28 s above.*
+
+🚩 **So I change my pick** (Claude's default): **build step 1 (caught flies) now. Hold step 2 (hits) until the low ball down the line is settled,** or build it behind the lever and don't make it the base. Before step 2: a paper pass on the batter's second under 20 degrees at the lines, judged without the added luck.
+
 ### Decisions I made (each Claude's default)
 - **Name a build and not a puzzle,** because one set holds on every kind and on 2026. The two pieces with no cause are marked.
 - **Ours stays at .5 s for the turn** (MLB .35 and .54): one number fewer to change.
@@ -23866,6 +23944,6 @@ Published runs: [MLB.com's Statcast records](https://www.mlb.com/news/speediest-
 3. **The infield's choice with two on** (550 point 5 again) goes with the infield's second pass.
 4. **An outside question, if you want one:** why a throw home costs .4 s more than one to third.
 
-**Prompt for the next session:** *"Diamond Dash, step 7b2r5: build the runner's clock. Read `state.md` 561 and its ruling, `tools/lib/audit/r24-07b2r4/gates.md` and `clock62.py`. Build `BALL.clock` in `js/` as one lever, off by default (checksum `7aa3cff8` with it off), step 1 (caught flies) then step 2 (hits), never one side alone. Commit the gates before scoring, use fresh seeds the architect names, and tell doubles, triples, double plays and runs beside MLB's. Don't tune first to home on a double or the gaps' triples."*
+**Prompt for the next session** (changed by part 7: step 1 only)**:** *"Diamond Dash, step 7b2r5: build the runner's clock on caught flies. Read `state.md` 561 and its ruling, `tools/lib/audit/r24-07b2r4/gates.md` and `clock62.py`. Build `BALL.clock` in `js/` as one lever, off by default (checksum `7aa3cff8` with it off), step 1 (caught flies) only; base `g3`; step 2 (hits) waits for part 7's question. Commit the gates before scoring, use fresh seeds the architect names, and tell sacrifice flies, double plays and runs beside MLB's."*
 
 **Branch:** `claude/r24-07b2r4`. Nothing merged; no pull request.
