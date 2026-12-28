@@ -1,0 +1,20 @@
+seasons 579 to 584
+  flies of a8 [8548]: went 81.31 (behind 3+ 82.1, others 81.2) | told with a8's ask 82.27 (behind 3+ 82.0, others 82.3) | with h8's 82.12 (behind 3+ 77.2, others 82.8) | h8's ask less a8's, same flies -0.15
+  flies of h8 [8595]: went 82.56 (behind 3+ 79.3, others 83.0) | told with a8's ask 82.68 (behind 3+ 82.8, others 82.7) | with h8's 82.56 (behind 3+ 78.4, others 83.2) | h8's ask less a8's, same flies -0.12
+  h8 less a8: +1.25 = other flies and runners +0.40 (0.36) + the habit on its own flies -0.12 + the draws +0.99 (0.36); by counting two arms' tries differ by luck 0.59
+  a8, infielder's catches, third: 3222; asked 981 (30 of 100); never asked, a pop-up 2219; seconds to spare past the ask, of those asked: middle -3.1, most -0.13; went 0 | caught 180 ft up: 366, asked 111
+  h8, infielder's catches, third: 3162; asked 959 (30 of 100); never asked, a pop-up 2187; seconds to spare past the ask, of those asked: middle -3.1, most -0.59; went 0 | caught 180 ft up: 336, asked 92
+  a8, pop-ups he is never asked on: 2219; would have gone by the clock: 1 (0 a league season, before his error and the catch's luck)
+  h8, pop-ups he is never asked on: 2187; would have gone by the clock: 3 (0 a league season, before his error and the catch's luck)
+seasons 104 to 107
+  flies of a8 [5762]: went 81.12 (behind 3+ 78.0, others 81.6) | told with a8's ask 81.78 (behind 3+ 79.0, others 82.2) | with h8's 81.67 (behind 3+ 74.4, others 82.8) | h8's ask less a8's, same flies -0.11
+  flies of h8 [5655]: went 81.33 (behind 3+ 77.2, others 81.9) | told with a8's ask 82.49 (behind 3+ 82.0, others 82.6) | with h8's 82.36 (behind 3+ 77.5, others 83.1) | h8's ask less a8's, same flies -0.13
+  h8 less a8: +0.21 = other flies and runners +0.72 (0.29) + the habit on its own flies -0.13 + the draws -0.37 (0.40); by counting two arms' tries differ by luck 0.72
+
+MLB, infielder's catch, the runner on third out in a double play: 21; thrown out at home 6
+   Jake Cronenworth flies into a double play, shortstop Bobby Witt Jr. to catcher Salvador Perez. Fernando Tatis Jr. out at home.
+   Jarren Duran pops into a double play, second baseman Jake Cronenworth to first baseman Luis Arraez to third baseman Manny Machado to catcher Elias Diaz. Connor Wong out at home.
+   Colson Montgomery pops into a double play in foul territory, third baseman Royce Lewis to catcher Ryan Jeffers. Miguel Vargas out at home.
+   Jordan Walker pops into a double play, shortstop Elly De La Cruz to pitcher Andrew Abbott to catcher Jose Trevino to second baseman Matt McLain to catcher Jose Trevino. Ivan Herrera out at home.
+   Nelson Velazquez flies into a double play, shortstop Geraldo Perdomo to catcher Gabriel Moreno. Ivan Herrera out at home.
+   Vladimir Guerrero Jr. pops into a double play, first baseman Christian Walker to catcher Yainer Diaz. Myles Straw out at home.

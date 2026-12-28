@@ -1,0 +1,35 @@
+MLB events, caught or not, third occupied, under two out, infielder: {'field_out': np.int64(1496), 'single': np.int64(74), 'double_play': np.int64(61), 'force_out': np.int64(38), 'grounded_into_double_play': np.int64(18), 'sac_fly': np.int64(16), 'sac_bunt': np.int64(16), 'fielders_choice_out': np.int64(12), 'fielders_choice': np.int64(7), 'double': np.int64(6), 'field_error': np.int64(3), 'triple_play': np.int64(1), 'triple': np.int64(1)}
+MLB 2024 to 2026: 1653 catches with a runner on third, he went on 18 (1.1 of 100), 0 of them out; 0.0012 goes a team-game, 6 a league season (4,860)
+      0 to 100 ft:   477, went 1 (0.2)
+    100 to 140 ft:   505, went 1 (0.2)
+    140 to 180 ft:   480, went 6 (1.2)
+    180 to 220 ft:   183, went 9 (4.9)
+    220 to 400 ft:     8, went 1 (12.5)
+    behind by 3+ from the 4th: 187, went 4; other scores: 1466, went 14
+    out on it (doubled off third or thrown out at home), all: 50; by event: {'double_play': np.int64(50)}
+      Eugenio Suarez out on a sacrifice fly to first baseman Nathaniel Lowe in foul territory. Pavin Smith scores. Jake McCarthy to 3rd.
+      Lane Thomas out on a sacrifice fly to first baseman Mark Canha in foul territory. CJ Abrams scores.
+      Casey Schmitt out on a sacrifice fly to second baseman Brendan Rodgers. Mike Yastrzemski scores.
+      Leo Jimenez out on a sacrifice fly to second baseman Michael Stefanic. Ernie Clement scores.
+      Will Wagner lines out, second baseman Jackson Holliday to first baseman Coby Mayo. Ernie Clement scores.
+      Brett Harris out on a sacrifice fly to second baseman Luke Keaschall. Tyler Soderstrom scores. Lawrence Butler to 3rd.
+      Cubs challenged (stadium boundary call), call on the field was upheld: Mark Vientos pops out to shortstop Dansby Swanson in foul territory. Francisco Lindor scores. Pete 
+      Alex Bregman pops out to second baseman Brandon Lowe on the infield fly rule. Dansby Swanson scores.
+      Evan Carter out on a sacrifice fly to second baseman Cole Young in foul territory. Wyatt Langford scores.
+      Cole Young out on a sacrifice fly to third baseman Tristan Gray in foul territory. J.P. Crawford scores. Mitch Garver to 2nd.
+      Tristan Gray out on a sacrifice fly to third baseman Miguel Vargas in foul territory. Austin Martin scores. Victor Caratini to 2nd.
+      Alec Burleson pops out, third baseman Alex Bregman to first baseman Michael Busch. Ivan Herrera scores. Nelson Velazquez to 2nd.
+ours a8: 3222 catches with a runner on third, he went on 0 (0.0 of 100), 0 of them out; 0.0000 goes a team-game, 0 a league season (4,860)
+      0 to 100 ft:  1129, went 0 (0.0)
+    100 to 140 ft:   928, went 0 (0.0)
+    140 to 180 ft:   799, went 0 (0.0)
+    180 to 220 ft:   360, went 0 (0.0)
+    220 to 400 ft:     6, went 0 (0.0)
+    behind by 3+ from the 4th: 383, went 0; other scores: 2839, went 0
+ours h8: 3162 catches with a runner on third, he went on 0 (0.0 of 100), 0 of them out; 0.0000 goes a team-game, 0 a league season (4,860)
+      0 to 100 ft:  1105, went 0 (0.0)
+    100 to 140 ft:   920, went 0 (0.0)
+    140 to 180 ft:   801, went 0 (0.0)
+    180 to 220 ft:   333, went 0 (0.0)
+    220 to 400 ft:     3, went 0 (0.0)
+    behind by 3+ from the 4th: 385, went 0; other scores: 2777, went 0
