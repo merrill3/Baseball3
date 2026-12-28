@@ -14,7 +14,7 @@ def atglove(d):   # MLB's catches moved in: Savant's distance less 602's feet wh
 FC=['ab','kind','x','y_','v','L','occ','pos','arm','to','outs','inn','diff','tried','out','la','y']
 def mlbfly(glove=False):
     q=pd.read_pickle('/root/w9/q-g4x.pkl'); q=q[q.kind.isin(['f3h','f2t'])&~((q.kind=='f2t')&(q.occ.astype(int)&4>0))].drop_duplicates(['ab','frm']).copy(); q['y_']=q.yy; q['inn']=q.inning; q['occ']=q.occ.astype(int); d=q[FC]; return flygeo(atglove(d) if glove else d)
-def ourfly(arm,S,D): d=both.ours(arm,S,D); d=d[d.kind.isin(['f3h','f2t'])&(d.outs<2)].copy(); d['x']=d.px; d['y_']=d.py; d['ab']=d.seed*1000000+d.play; d['y']=d.seed; d['pos']=d.pos.astype(int); return flygeo(d[FC])
+def ourfly(arm,S,D): d=both.ours(arm,S,D); d=d[d.kind.isin(['f3h','f2t'])&(d.outs<2)&(d.spare==d.pos)].copy(); d['x']=d.px; d['y_']=d.py; d['ab']=d.seed*1000000+d.play; d['y']=d.seed; d['pos']=d.pos.astype(int); return flygeo(d[FC])
 r=pickle.load(open('/root/w9/r84.pkl','rb'))
 def hitgeo(x): # a row a toss: m0 (clock without turn, pick and home; quick in it), ramp, m2 of the batter
     x=x.copy(); x['w']=1-x.pc; x['m2']=m2_(x); P=dict(P0,one=True,ramp=(30.,120.,0.),tau=.74,eff=1.,turn=.33,rel=0.); x['m0']=np.where(x.kind=='s13',.15,0.); 
