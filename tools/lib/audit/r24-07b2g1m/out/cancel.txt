@@ -1,0 +1,25 @@
+                              swings  missed  foul  fair  squared up of 100 fair  exit speed, middle
+four-seam        corner  MLB   21194    28.3    45.7    26.0    50.2    83.3
+own-hand sinker  corner  MLB    5520    18.1    46.6    35.3    30.3    74.3
+slow             corner  MLB    3486    21.1    47.4    31.5    47.6    80.7
+all              corner  MLB   34253    25.3    46.2    28.6    45.1    81.0
+four-seam        rest    MLB  176579    21.2    45.1    33.7    74.0    94.3
+own-hand sinker  rest    MLB   49600    13.1    39.3    47.6    63.5    92.3
+slow             rest    MLB  262498    32.7    32.2    35.2    62.5    89.0
+all              rest    MLB  565747    25.5    37.9    36.6    66.7    91.7
+four-seam        corner  r1    21194    29.4    42.2    28.4    62.7    89.3
+own-hand sinker  corner  r1     5520    25.1    37.7    37.2    56.4    87.4
+slow             corner  r1     3486    28.1    39.2    32.7    70.4    91.5
+all              corner  r1    34253    28.6    40.6    30.8    62.4    89.4
+four-seam        rest    r1   176579    22.7    45.1    32.2    71.1    93.2
+own-hand sinker  rest    r1    49600    13.4    40.9    45.8    67.8    92.4
+slow             rest    r1   262498    33.3    31.3    35.3    65.2    89.5
+all              rest    r1   565747    26.3    37.6    36.1    67.8    91.5
+four-seam        corner  m9    21194    26.2    43.1    30.7    61.0    88.4
+own-hand sinker  corner  m9     5520    22.9    37.2    40.0    51.6    84.5
+slow             corner  m9     3486    25.1    35.5    39.3    65.5    89.2
+all              corner  m9    34253    25.4    40.8    33.8    60.0    88.1
+four-seam        rest    m9   176579    21.5    44.0    34.5    75.2    94.1
+own-hand sinker  rest    m9    49600    14.6    37.8    47.6    68.5    91.7
+slow             rest    m9   262498    32.8    32.5    34.7    65.6    90.0
+all              rest    m9   565747    25.7    37.3    37.0    69.8    92.1
