@@ -30892,7 +30892,7 @@ Files: `tools/lib/audit/r24-07b2g6/` (`plan.md` told and got; `link1.py`, `fit1.
 
 **3. My own decisions (each Claude's default)**
 - A position in `at` other than `P` and `1B` is an error too: the brief says `at` may hold only those two, and a third would have quietly changed the draws.
-- `groundBall`'s choice can't be seen from outside, so the count runs on a copy with one line added that reports it (`hook.py`). The copy's four seasons gave the same pitch and player files as the build's own (28 of 28), so the line moved nothing.
+- `groundBall`'s choice can't be seen from outside, so the count runs on a copy with one line added that reports it (`hook.py`). The copy's four seasons gave the same pitch files as the build's own (28 of 28), so the line moved nothing.
 - I broke the build five ways, and the tests failed each time: anyone may throw to third, no floor at home, `late` from the 6th, `late` within two runs, no draw at second once home is chosen.
 
 **4. Not verified**
