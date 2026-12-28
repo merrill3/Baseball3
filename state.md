@@ -24978,8 +24978,8 @@ Tool: `hard70.py`; printed in `out/hard.txt`. Nothing in `js/`.
 
 - The plays hold its size well: .50 (.40 to .60 costs 14). **Home hardly moves with it; third does.**
 - **The skewed one is real, and it is rare and long: 3 of 100 catches cost 2.4 s** (2026: 5 cost 1.7), not a share that costs a little. On average it is .07 s, so home's average is still .39. *My told "under 4 points" was wrong.*
-- **Where its points are:** second to third, 56 of 78. 42 runners went with our clock .8 s or more against them, and across all years **32 of 44 such runners had a man on third ahead of them: the throw went home.** Without those plays the gain is 24 (2026: 9), and with one runner only on both kinds 16 (3).
-- **How low can home go?** With the skew free, home held at 0 is 72 points worse than at +.3, at +.1 30, at +.2 10 (2026: 32, 16, 2). **Home is +.2 to +.4 on any shape I tried.**
+- **Where its points are:** second to third, 56 of 78. 42 runners went with our clock .8 s or more against them, and with the turn (.35) in the clock, all three years, **32 of 44 such runners had a man on third ahead of them: the throw went home.** Without those plays the gain is 24 (2026: 9), and with one runner only on both kinds 16 (3).
+- **How low can home go?** With the skew free, home held at 0 is 72 points worse than at +.3, at +.1 30, at +.2 10 (2026: 32, 16, 2). **Home is +.2 to +.4 on every shape that fits.**
 
 **The order by outs doesn't flatten** (each cell alone, goes and outs together):
 
@@ -25034,7 +25034,7 @@ The race alone says the same within .03. *Home with none out has 7 outs; made-up
 | The hits' gap, each base alone, 24-25 | .30 | .28 | .25 | .21 |
 | 2026 | .33 | .31 | .28 | .24 |
 
-**What the plays can't settle:** whether the rare long delays with nobody else on are bobbles or plays our clock has wrong (12 runners); whether home is +.3 with a tail or +.4 without (the same average, to .04 s); what the runner sees; second's lead with two out; where in the throw home the time sits.
+**What the plays can't settle:** whether the rare long delays with nobody else on are bobbles or plays our clock has wrong (12 runners in 24-25); whether home is +.3 with a tail or +.4 without (the same average, to .04 s); what the runner sees; second's lead with two out; where in the throw home the time sits.
 
 **For the build, my pick (not built, yours to rule):** home stays **+.42** as one number, third stays **0**. *New:* a runner on second tagging up behind a man on third has about .3 s more, since the throw goes home. If the game sends that throw home, it needs nothing; I haven't looked.
 
