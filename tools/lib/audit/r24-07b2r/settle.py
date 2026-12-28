@@ -12,4 +12,4 @@ def ask(x,D,J,t):
 for k in ('s13','s2h','d1h'):
     for n,m in (('none out',d.outs==0),('one out',d.outs==1),('two out',d.outs==2)):
         x=d[(d.kind==k)&m]; t=100*np.average(x.tried,weights=x.w); y=x[x.tried==1]; o=100*np.average(y.out,weights=y.w); r=go(x,0,0,0); print('\n%s, %s: MLB tried %.1f, out %.1f of 100 tries (+-%.1f); ours tried %.1f'%(KN[k],n,t,o,100*np.sqrt(o/100*(1-o/100)/y.ab.nunique()),100*np.average(x.ugo,weights=x.w)))
-        for J in (0,.25,.4): print('  knows it %.2f worse: '%J+' | '.join('off %.1f: asks %+.2f, out %.1f'%(D,a,go(x,D,J,a)[1]) for D in (0,.2,.4,.6,.8,1.) for a in [ask(x,D,J,t)]))
+        for J in (0,.25,.4,.6,.8): print('  knows it %.2f worse: '%J+' | '.join('off %.1f: asks %+.2f, out %.1f'%(D,a,go(x,D,J,a)[1]) for D in (0,.2,.4,.6,.8,1.) for a in [ask(x,D,J,t)]))

@@ -2,20 +2,20 @@
 == first to third, a single
   OURS on these balls, two out        9158 tried  70 out  1.6 | clock -0.12 (0.00) | sig 0.52 | asks +0.05 (0.00), +- 0.02; never  2 | half go at +0.17
   OURS, fewer (its own start in)     17335 tried  62 out  3.0 | clock -0.05 (0.01) | sig 0.48 | asks +0.01 (0.01), +- 0.03; never  3 | half go at +0.05
-  MLB, two out                        9158 tried  37 out  2.7 | clock -0.82 (0.04) | sig 0.82 | asks +0.02 (0.01), +- 0.02; never 17 | half go at +0.84
-    2024, 2025                        3147 tried  39 out  1.7 | clock -0.72 (0.03) | sig 0.78 | asks +0.07 (0.02), +- 0.02; never 17 | half go at +0.80
-    2026                              1561 tried  41 out  2.3 | clock -0.81 (0.09) | sig 0.82 | asks +0.03 (0.03), +- 0.02; never  9 | half go at +0.84
-    slow (under 26.5)                 2523 tried  27 out  2.8 | clock -0.81 (0.04) | sig 0.81 | asks +0.03 (0.01), +- 0.02; never 21 | half go at +0.84
-    fast (28.5 up)                    1452 tried  47 out  2.5 | clock -0.81 (0.07) | sig 0.86 | asks +0.02 (0.01), +- 0.02; never 16 | half go at +0.83
-  MLB, fewer than two                17335 tried  28 out  2.9 | clock -0.92 (0.01) | sig 0.82 | asks +0.02 (0.00), +- 0.02; never 35 | half go at +0.94
-    none out                          7514 tried  27 out  2.6 | clock -0.88 (0.07) | sig 0.78 | asks +0.03 (0.02), +- 0.02; never 37 | half go at +0.91
-    one out                           9821 tried  28 out  3.1 | clock -0.87 (0.02) | sig 0.85 | asks +0.01 (0.01), +- 0.02; never 37 | half go at +0.88
-    2024, 2025                        5747 tried  28 out  2.8 | clock -0.85 (0.03) | sig 0.79 | asks +0.04 (0.02), +- 0.02; never 37 | half go at +0.89
+  MLB, two out                        9158 tried  37 out  1.9 | clock -0.74 (0.03) | sig 0.74 | asks +0.06 (0.01), +- 0.02; never 19 | half go at +0.80
+    2024, 2025                        3147 tried  39 out  1.1 | clock -0.58 (0.03) | sig 0.64 | asks +0.11 (0.02), +- 0.02; never 22 | half go at +0.69
+    2026                              1561 tried  41 out  1.4 | clock -0.72 (0.05) | sig 0.73 | asks +0.09 (0.03), +- 0.03; never 11 | half go at +0.82
+    slow (under 26.5)                 2523 tried  27 out  2.0 | clock -0.74 (0.04) | sig 0.79 | asks +0.07 (0.02), +- 0.02; never 22 | half go at +0.81
+    fast (28.5 up)                    1452 tried  47 out  1.9 | clock -0.78 (0.06) | sig 0.76 | asks +0.05 (0.02), +- 0.02; never 17 | half go at +0.83
+  MLB, fewer than two                17335 tried  28 out  2.8 | clock -0.92 (0.00) | sig 0.82 | asks +0.02 (0.00), +- 0.02; never 35 | half go at +0.94
+    none out                          7514 tried  27 out  2.6 | clock -0.88 (0.08) | sig 0.78 | asks +0.03 (0.02), +- 0.02; never 37 | half go at +0.91
+    one out                           9821 tried  28 out  3.0 | clock -0.87 (0.01) | sig 0.86 | asks +0.02 (0.01), +- 0.02; never 37 | half go at +0.89
+    2024, 2025                        5747 tried  28 out  2.6 | clock -0.82 (0.01) | sig 0.78 | asks +0.04 (0.02), +- 0.04; never 38 | half go at +0.86
     2026                              2983 tried  28 out  2.7 | clock -0.71 (0.05) | sig 0.73 | asks +0.07 (0.11), +- 0.11; never 42 | half go at +0.78
-    on the ground (under 5)           4934 tried  34 out  2.6 | clock -0.91 (0.05) | sig 0.89 | asks +0.03 (0.01), +- 0.02; never 20 | half go at +0.94
-    10 to 30                          8806 tried  26 out  3.2 | clock -0.99 (0.03) | sig 0.85 | asks +0.03 (0.04), +- 0.05; never 35 | half go at +1.02
-    two out, on the ground            2463 tried  36 out  2.0 | clock -0.69 (0.07) | sig 0.75 | asks +0.05 (0.01), +- 0.02; never 26 | half go at +0.74
-    two out, 10 to 30                 4787 tried  37 out  3.0 | clock -0.84 (0.02) | sig 0.82 | asks +0.01 (0.01), +- 0.02; never 18 | half go at +0.85
+    on the ground (under 5)           4934 tried  34 out  2.6 | clock -0.91 (0.06) | sig 0.89 | asks +0.03 (0.01), +- 0.02; never 20 | half go at +0.94
+    10 to 30                          8806 tried  26 out  3.1 | clock -0.99 (0.03) | sig 0.85 | asks +0.03 (0.05), +- 0.05; never 35 | half go at +1.02
+    two out, on the ground            2463 tried  36 out  1.4 | clock -0.66 (0.07) | sig 0.76 | asks +0.09 (0.01), +- 0.02; never 26 | half go at +0.75
+    two out, 10 to 30                 4787 tried  37 out  2.3 | clock -0.76 (0.03) | sig 0.70 | asks +0.05 (0.01), +- 0.02; never 20 | half go at +0.81
 
 == second to home, a single
   OURS on these balls, two out        8462 tried  98 out  0.6 | clock +0.01 (0.04) | sig 0.39 | asks -0.02 (0.01), +- 0.11; never  0 | half go at -0.03

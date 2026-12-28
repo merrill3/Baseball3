@@ -1,3 +1,4 @@
+# superseded (unstable, and run before the accents were mended): only its helpers nm, F, Z and PZ are used, by tagfit.py, hitfit.py and sec49.py
 # 7b2r (549): the clock and the choice, told apart by two things MLB's plays show at each of our margins: how often he tried, and how many who tried were out. Model: his true seconds to spare M = a + b x ours + N(0, sig) (sig: what our copy of the ball can't know); he goes if M + N(0, tau) > ask; if he goes he is out by the game's own close-play curve (sd .07 s). Three outcomes a play (held, safe, out), fitted whole by likelihood.
 #   clock: the mean of M less the mean of ours on the same plays (+: MLB's runner has more to spare than ours says). ask: seconds he wants, with his chance to be safe there. No full counts. Fielders who don't throw count as a runner with time.   python3 -W ignore apart49.py [NAME]
 from start49 import *

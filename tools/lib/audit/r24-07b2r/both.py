@@ -13,4 +13,5 @@ def ours(arm='t1',S=(104,105,106,107),D='/root/w/r9'):
     for k,m in (('s13',(q==0)&(d.code==1)&(d.frm==1)&(d.occ&2==0)),('s2h',(q==0)&(d.code==1)&(d.frm==2)),('d1h',(q==0)&(d.code==2)&(d.frm==1)),('f3h',(q==1)&(d.frm==3)&(d.pos>=7)),('f2t',(q==1)&(d.frm==2)&(d.occ&4==0)&(d.pos>=7))): d.loc[m,'kind']=k
     d=d[d.kind!=''].copy(); d['v']=d.speed; d['p']=d.sp; d['far']=d.dist; return fin(d)
 def fin(d):
-    T={'s13':3,'s2h':4,'d1h':4,'f3h':4,'f2t':3}; d['to']=d.kind.map(T); d['took']=(d.end>=d.to)*1.; d['out']=(d.end==0)*1.; d['tried']=((d.took==1)|(d.out==1))*1.; return d.reset_index(drop=True)
+    T={'s13':3,'s2h':4,'d1h':4,'f3h':4,'f2t':3}; d['to']=d.kind.map(T); home=(d.kind=='s13')&(d.end==0)&(d['ob' if 'ob' in d else 'thr']==4); d['took']=((d.end>=d.to)|home)*1.; d['out']=((d.end==0)&~home)*1.;   # out at home on a single: he had made third
+    d['tried']=((d.took==1)|(d.out==1))*1.; return d.reset_index(drop=True)
