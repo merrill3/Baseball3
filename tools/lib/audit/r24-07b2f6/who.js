@@ -1,0 +1,4 @@
+// 7b2f6c (574), 3: one chop: seconds, feet, height along its path, and what the pitcher and catcher need.   node who.js COPY
+const path=require('path'),fs=require('fs'),{loadCore}=require(path.resolve(process.argv[2],'tools/lib/load.js')),B3=loadCore(),J=JSON.parse(fs.readFileSync(__dirname+'/arms/base.json'));for(const k in J){const p=k.split('.'),l=p.pop();let o=B3.tune;for(const x of p)o=o[x];o[l]=J[k];}
+for(const [ev,la] of [[55,-75],[55,-65],[55,-50],[60,-40],[70,-65],[70,-50]]){const f=B3.ball.flight({ev,la,sp:-5,pull:5,L:false,aa:7,spinZ:0,cutZ:0,dragZ:0,airZ:0}).pts;console.log(ev,la,[.3,.5,.7,.9,1.1,1.3,1.5,1.8,2.1,2.5].map(t=>{const p=f.find(v=>v[0]>=t)||f[f.length-1];return t+'s '+p[4].toFixed(0)+'ft h'+p[3].toFixed(1)}).join(' | '));}
+const B=B3.tune.BALL;console.log(JSON.stringify(B.spots&&{p:B.spots.empty&&B.spots.empty.R}),B3.tune.POS.C,B3.tune.POS.P,B3.tune.RUN.speed,B3.tune.FLD.route,JSON.stringify(B.spot));

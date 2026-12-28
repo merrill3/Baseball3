@@ -1,0 +1,7 @@
+(2026,)
+  MLB   nobody on              n  2799 | started  118  133  145  151  156 | met  111  123  135  145  153 | to spare 0.05 0.32 0.66 1.05 1.44 | against like balls nobody on: spare -0.00 (0.01) met -0.0 started +0.0 ft
+  MLB   first, under two out   n   993 | started  112  128  141  147  152 | met  107  120  131  139  146 | to spare -0.01 0.24 0.58 0.94 1.30 | against like balls nobody on: spare -0.12 (0.02) met -5.8 started -5.0 ft
+  MLB   two out, first on      n   635 | started  119  132  144  151  156 | met  113  122  135  145  153 | to spare 0.05 0.30 0.66 1.02 1.44 | against like balls nobody on: spare -0.00 (0.02) met +0.3 started +0.0 ft
+  MLB   nobody on, two out     n   712 | started  119  133  145  151  156 | met  112  122  134  145  153 | to spare 0.04 0.32 0.64 0.99 1.35 | against like balls nobody on: spare -0.02 (0.02) met +0.1 started +0.3 ft
+  MLB   man on, first empty    n   616 | started  107  123  143  151  156 | met  100  117  133  143  153 | to spare 0.02 0.30 0.63 1.05 1.44 | against like balls nobody on: spare -0.04 (0.02) met -4.7 started -5.1 ft
+     3B spare: nobody on -0.04 0.22 0.52 0.89 1.22, first under two out -0.07 0.16 0.48 0.83 1.22
