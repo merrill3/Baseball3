@@ -2,7 +2,7 @@
 import sys,numpy as np,pandas as pd; from scipy.spatial import cKDTree
 MK,Z=sys.argv[1],sys.argv[2]; DR=[int(a) for a in sys.argv[3:]]; B_=dict(A=('M','q.f32'),B=('W','qw.f32'))[Z]
 q=pd.read_pickle('/root/w/q.pkl').reset_index(drop=True); X0=np.fromfile('/root/w/'+B_[1],'f4').reshape(-1,7); S0=np.fromfile('/root/w/st-M.f32','f4').reshape(-1,16); dg=lambda x,y:np.degrees(np.arctan2(x,y))
-RT={'A':['X','T','W.5','W1','W1.5','Wshift','Wscat'],'B':['X','T']}[Z]; HT={'A':['h=','h+','hT=','hT+'],'B':['h=','hT=']}[Z]
+RT={'A':['X','T','W.5','W1','W1.5','Wshift','Wscat'],'B':['X','T']}[Z]; HT={'A':['h=','h+','hm','hT=','hT+'],'B':['h=','hT=']}[Z]
 def truth(d):
     o=np.memmap('/root/w/t/v0-%s.f32'%B_[0],'f4','r').reshape(-1,28); L=[]
     n=len(o)//4   # four parts, each its own balls draw by draw
@@ -27,13 +27,18 @@ def make(d):
     z=q[q.how.gt(0)&q.pos.between(3,6)]; assert np.allclose(GX(z.cx),z.cx) and np.allclose(GY(z.cy),z.cy),'squares differ'
     o=truth(d); o['pos']=(o.who+1).astype(int); o['hit']=((o.tb>0)&(o.code!=7))*1; o['R']=q.R.values[o.i].astype(bool); o['cx'],o['cy']=GX(o.x),GY(o.y); inf=o.pos.between(3,6).values; pc=o.pos.isin([1,2]).values; th=(o.pos>=7).values; rng=np.random.default_rng(100+d+50*(Z=='B')); g=dg(o.x,o.y).values; g0=X0[o.i.values][:,2]; far=np.hypot(o.x,o.y).values; sp=lambda:dg(o.cx+rng.uniform(-7.5,7.5,len(o)),o.cy+rng.uniform(-7.5,7.5,len(o))).values
     # a hit's own line at the men's depth, for Savant's estimate: where the ball is nearest the asked man (ix, iy) of the toss
-    a=np.memmap('/root/w/t/v0-%s.f32'%B_[0],'f4','r').reshape(-1,28); a=np.asarray(a[a[:,19]==d][:,[0,12,13,15]]); a=a[a[:,3]==0]; a=a[np.argsort(a[:,0],kind='stable')]; assert (a[:,0].astype(int)==o.i.values).all(); hx,hy=GX(a[:,1]),GY(a[:,2])
+    a=np.memmap('/root/w/t/v0-%s.f32'%B_[0],'f4','r').reshape(-1,28); a=np.asarray(a[a[:,19]==d][:,[0,12,13,15]]); a=a[a[:,3]==0]; a=a[np.argsort(a[:,0],kind='stable')]; assert (a[:,0].astype(int)==o.i.values).all(); hx,hy=GX(a[:,1]),GY(a[:,2]); hg=dg(a[:,1],a[:,2]); g0=np.where(th,g,g0)   # 7b2f8's one mend: a hit through is read where our outfielder picked it up, not on the line it was aimed along
     s_,c_=marks(o,rng); F=shift3(); sh=lambda t:np.where(o.R,np.interp(t,*F[True]),np.interp(t,*F[False])); fT=np.where(inf,np.hypot(o.cx,o.cy).clip(90,180),60.); cell=sp()
+    def hmark():   # a hit's written place from a like alone pair (2024-25's odd games, side, nearest place): shift and scatter, the square's part out
+        E=pd.read_pickle('/root/w/ht.pkl'); k=(E.htr==1)&(q.y<2026)&(q.game_pk%2==1); e_=np.zeros(len(o))
+        for s in (True,False):
+            z=E[k&(q.R==s)]; d=(q.p[z.index]-dg(z.hx,z.hy)).values; m=th&(o.R==s).values; jt=lambda n:rng.uniform(-7,7,n); j=cKDTree(np.c_[z.hx+jt(len(z)),z.hy+jt(len(z))]).query(np.c_[hx[m]+jt(m.sum()),hy[m]+jt(m.sum())],k=40)[1]; loc=d[j].mean(1); e=d[j[np.arange(len(j)),rng.integers(0,40,len(j))]]-loc; own=np.degrees(15/12**.5/np.hypot(hx[m],hy[m])); e_[m]=loc+e*np.sqrt(np.clip(1-(own/e.std())**2,0,1))
+        return e_
     D={}
     if Z=='A':
         fx=np.where(pc,g,0); W=lambda a,b:np.where(inf,g+a*s_+b*c_,g)
         D={'X':(g,far.clip(20,180)),'T':(np.where(inf,cell,g),fT)}; D.update({n:(W(a,b),fT) for n,a,b in (('W.5',.5,.5),('W1',1,1),('W1.5',1.5,1.5),('Wshift',1,0),('Wscat',0,1))})
-        H={'h=':(g0,np.full(len(o),200.)),'h+':(g0+sh(g0),np.full(len(o),200.)),'hT=':(dg(hx+rng.uniform(-7.5,7.5,len(o)),hy+rng.uniform(-7.5,7.5,len(o))),np.hypot(hx,hy).clip(90,180))}; H['hT+']=(H['hT='][0]-sh(H['hT='][0]),H['hT='][1])
+        H={'h=':(g0,np.full(len(o),200.)),'h+':(g0+sh(g0),np.full(len(o),200.)),'hm':(hg+hmark(),np.full(len(o),200.)),'hT=':(dg(hx+rng.uniform(-7.5,7.5,len(o)),hy+rng.uniform(-7.5,7.5,len(o))),np.hypot(hx,hy).clip(90,180))}; H['hT+']=(H['hT='][0]-sh(H['hT='][0]),H['hT='][1])
     else:
         D={'X':(g,far.clip(20,180)),'T':(np.where(inf,g-s_-c_,g),fT)}; t=dg(hx+rng.uniform(-7.5,7.5,len(o)),hy+rng.uniform(-7.5,7.5,len(o))); H={'h=':(g0,np.full(len(o),200.)),'hT=':(t-sh(t),np.hypot(hx,hy).clip(90,180))}
     P=[];Q=[];K_=[]
@@ -53,7 +58,7 @@ def pieces(d):
 if __name__=='__main__':
     if MK=='MAKE': [make(d) for d in DR]; sys.exit()
     P=[pieces(d) for d in DR]; print('world %s, draws %s. Through of 1,000 fair balls: 2024 2025 2026 all | less the truth | of 1,000 put foul'%(Z,DR)); tr=np.array([p[1] for p in P]).sum(0); T0=1000*tr[:,1]/tr[:,0]; print('  THE TRUTH%30s %s'%('',' '.join('%6.1f'%v for v in T0)))
-    HN={'A':(('h=','true, as written'),('h+','written off, 540.3'),('hT=','Savant\'s estimate, true'),('hT+','Savant\'s estimate, off')),'B':(('h=','true, as written'),('hT=','Savant\'s estimate, off'))}[Z]
+    HN={'A':(('h=','true, as written'),('h+','written off, 540.3'),('hm','written off, shift+scatter'),('hT=','Savant\'s estimate, true'),('hT+','Savant\'s estimate, off')),'B':(('h=','true, as written'),('hT=','Savant\'s estimate, off'))}[Z]
     for n in RT:
         for h,hn in HN:
-            v=np.array([np.array(p[0][n])+np.array(p[0][h]) for p in P]); s=v.sum(0); r=1000*s[:,1]/s[:,0]; each=[1000*(u[3,1]/u[3,0])-1000*p[1][3][1]/p[1][3][0] for u,p in zip(v,P)]; print('  %-7s hits %-26s %s | %s | by draw %s | foul %.1f'%(n,hn,' '.join('%6.1f'%x for x in r),' '.join('%+5.1f'%x for x in r-T0),' '.join('%+.1f'%x for x in each),1000*s[3,2]/(s[3,0]+s[3,2])))
+            v=np.array([np.array(p[0][n])+np.array(p[0][h]) for p in P]); s=v.sum(0); r=1000*s[:,1]/s[:,0]; each=[1000*(u[3,1]/u[3,0])-1000*p[1][3][1]/p[1][3][0] for u,p in zip(v,P)]; print('  %-7s hits %-28s %s | %s | by draw %s | foul %.1f'%(n,hn,' '.join('%6.1f'%x for x in r),' '.join('%+5.1f'%x for x in r-T0),' '.join('%+.1f'%x for x in each),1000*s[3,2]/(s[3,0]+s[3,2])))
