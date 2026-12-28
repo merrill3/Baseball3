@@ -1,0 +1,86 @@
+balls with everything measured 347222 by year {2025: 117539, 2026: 117432, 2024: 112251}
+percentiles 10 25 50 75 90. Topspin, rpm, + over the top
+(2024, 2025) launch -90 to -60: 2368 balls, exit     46     51     58     66     74 | bat speed 68, pitch at the plate 82
+   today's line           6963   8266   9000   9000   9000
+   stop at -30             968   2299   3753   4989   5874
+   rolls (2/7)            6468   7813   9035   9993  10680 | slides   3 of 100 | off centre, deg  -47  -43  -38  -34  -30 | speed given back -0.15 -0.05  0.06  0.20  0.36
+   lab grip (e .405)      9795  11376  12993  14284  15152 | slides  38 of 100 | off centre, deg  -54  -50  -46  -42  -37 | speed given back -0.09  0.03  0.19  0.39  0.60
+   ... slides at .3       6785   8400   9990  11180  12016 | slides  83 of 100 | off centre, deg  -45  -43  -40  -37  -34 | speed given back -0.12 -0.04  0.07  0.19  0.31
+   ... at .15             2801   4630   5911   6788   7342 | slides  99 of 100 | off centre, deg  -37  -35  -32  -29  -27 | speed given back -0.18 -0.11 -0.03  0.06  0.14
+(2024, 2025) launch -60 to -45: 3976 balls, exit     52     59     66     75     83 | bat speed 70, pitch at the plate 83
+   today's line           5270   6285   7379   8378   9000
+   stop at -30            1836   2829   3916   4853   5648
+   rolls (2/7)            5590   6606   7610   8439   9106 | slides   0 of 100 | off centre, deg  -36  -33  -29  -26  -24 | speed given back -0.09 -0.02  0.06  0.14  0.22
+   lab grip (e .405)      8619  10303  11858  13070  13985 | slides  10 of 100 | off centre, deg  -44  -40  -36  -32  -29 | speed given back -0.04  0.04  0.13  0.24  0.37
+   ... slides at .3       7492   8853  10400  11574  12384 | slides  48 of 100 | off centre, deg  -39  -36  -34  -31  -28 | speed given back -0.06  0.02  0.10  0.19  0.28
+   ... at .15             3515   5351   6750   7563   8096 | slides  95 of 100 | off centre, deg  -32  -30  -28  -25  -23 | speed given back -0.10 -0.04  0.03  0.11  0.18
+(2024, 2025) launch -45 to -30: 7611 balls, exit     58     67     77     86     92 | bat speed 71, pitch at the plate 83
+   today's line           3384   4473   5468   6372   7161
+   stop at -30            2328   3408   4407   5219   5891
+   rolls (2/7)            4006   5066   6059   6896   7608 | slides   0 of 100 | off centre, deg  -26  -24  -21  -18  -16 | speed given back -0.04  0.03  0.10  0.16  0.22
+   lab grip (e .405)      5844   7685   9358  10855  12046 | slides   1 of 100 | off centre, deg  -33  -29  -26  -22  -19 | speed given back -0.01  0.06  0.14  0.21  0.27
+   ... slides at .3       5843   7607   9054  10256  11210 | slides  17 of 100 | off centre, deg  -31  -29  -25  -22  -19 | speed given back -0.02  0.06  0.13  0.20  0.26
+   ... at .15             3913   5228   6906   7924   8540 | slides  70 of 100 | off centre, deg  -26  -24  -22  -20  -18 | speed given back -0.04  0.03  0.10  0.17  0.22
+(2024, 2025) launch -30 to -15: 18270 balls, exit     66     76     87     95    101 | bat speed 71, pitch at the plate 83
+   today's line           1658   2629   3575   4432   5185
+   stop at -30            1658   2629   3575   4432   5185
+   rolls (2/7)            2325   3229   4162   5053   5771 | slides   0 of 100 | off centre, deg  -17  -14  -12   -9   -7 | speed given back  0.00  0.06  0.14  0.19  0.22
+   lab grip (e .405)      2933   4479   6176   7780   9129 | slides   0 of 100 | off centre, deg  -21  -18  -14  -11   -8 | speed given back  0.02  0.08  0.15  0.20  0.24
+   ... slides at .3       2933   4479   6176   7774   9051 | slides   2 of 100 | off centre, deg  -21  -18  -14  -11   -8 | speed given back  0.01  0.08  0.15  0.20  0.24
+   ... at .15             2927   4227   5432   6730   7634 | slides  28 of 100 | off centre, deg  -18  -16  -13  -11   -8 | speed given back  0.01  0.07  0.15  0.20  0.23
+(2024, 2025) launch -15 to -5: 21474 balls, exit     71     82     92     99    104 | bat speed 72, pitch at the plate 83
+   today's line            253   1282   2167   2936   3558
+   stop at -30             253   1282   2167   2936   3558
+   rolls (2/7)             960   1791   2673   3467   4131 | slides   0 of 100 | off centre, deg   -8   -6   -4   -2   -1 | speed given back  0.02  0.09  0.16  0.19  0.22
+   lab grip (e .405)       703   2146   3731   5180   6470 | slides   0 of 100 | off centre, deg  -11   -8   -5   -3   -0 | speed given back  0.03  0.09  0.16  0.20  0.22
+   ... slides at .3        703   2146   3731   5180   6470 | slides   0 of 100 | off centre, deg  -11   -8   -5   -3   -0 | speed given back  0.03  0.09  0.16  0.20  0.22
+   ... at .15              703   2146   3711   4922   5826 | slides  11 of 100 | off centre, deg  -10   -8   -5   -3   -0 | speed given back  0.03  0.09  0.16  0.20  0.22
+(2024, 2025) launch -5 to 5: 29007 balls, exit     74     85     96    102    106 | bat speed 72, pitch at the plate 83
+   today's line          -1098    -73    896   1700   2363
+   stop at -30           -1098    -73    896   1700   2363
+   rolls (2/7)            -402    414   1289   2094   2779 | slides   0 of 100 | off centre, deg   -1    1    3    5    6 | speed given back  0.04  0.10  0.17  0.20  0.22
+   lab grip (e .405)     -1522   -114   1454   3007   4289 | slides   0 of 100 | off centre, deg   -3   -0    2    5    7 | speed given back  0.04  0.10  0.17  0.21  0.23
+   ... slides at .3      -1522   -114   1454   3007   4289 | slides   0 of 100 | off centre, deg   -3   -0    2    5    7 | speed given back  0.04  0.10  0.17  0.21  0.23
+   ... at .15            -1522   -114   1454   3006   4221 | slides   3 of 100 | off centre, deg   -3   -0    2    5    7 | speed given back  0.04  0.10  0.17  0.21  0.23
+(2026,) launch -90 to -60: 1155 balls, exit     45     51     58     66     74 | bat speed 69, pitch at the plate 82
+   today's line           7255   8268   9000   9000   9000
+   stop at -30            1130   2360   3781   5133   6019
+   rolls (2/7)            6818   7854   9055  10135  10956 | slides   3 of 100 | off centre, deg  -48  -43  -38  -34  -31 | speed given back -0.14 -0.05  0.07  0.21  0.37
+   lab grip (e .405)     10132  11588  13095  14331  15271 | slides  41 of 100 | off centre, deg  -54  -50  -46  -42  -38 | speed given back -0.08  0.03  0.19  0.40  0.60
+   ... slides at .3       6889   8495  10146  11322  12130 | slides  84 of 100 | off centre, deg  -45  -43  -40  -37  -35 | speed given back -0.12 -0.04  0.08  0.19  0.30
+   ... at .15             2837   4700   5949   6817   7328 | slides  99 of 100 | off centre, deg  -37  -35  -32  -29  -27 | speed given back -0.18 -0.12 -0.03  0.06  0.13
+(2026,) launch -60 to -45: 1902 balls, exit     50     58     66     75     82 | bat speed 70, pitch at the plate 83
+   today's line           5087   6215   7318   8319   9000
+   stop at -30            1636   2677   3825   4802   5607
+   rolls (2/7)            5452   6567   7569   8444   9086 | slides   0 of 100 | off centre, deg  -35  -33  -30  -26  -23 | speed given back -0.10 -0.03  0.05  0.13  0.21
+   lab grip (e .405)      8288  10287  11904  13127  13996 | slides   9 of 100 | off centre, deg  -44  -41  -36  -32  -28 | speed given back -0.06  0.03  0.13  0.23  0.34
+   ... slides at .3       7504   8727  10370  11558  12347 | slides  49 of 100 | off centre, deg  -39  -36  -34  -31  -28 | speed given back -0.07  0.00  0.10  0.18  0.27
+   ... at .15             3433   5345   6670   7540   8052 | slides  94 of 100 | off centre, deg  -32  -30  -28  -25  -23 | speed given back -0.12 -0.05  0.02  0.10  0.17
+(2026,) launch -45 to -30: 3744 balls, exit     58     66     76     85     91 | bat speed 71, pitch at the plate 83
+   today's line           3393   4457   5518   6383   7132
+   stop at -30            2331   3406   4401   5229   5846
+   rolls (2/7)            4034   5098   6122   6951   7667 | slides   0 of 100 | off centre, deg  -26  -24  -21  -19  -16 | speed given back -0.04  0.02  0.09  0.16  0.21
+   lab grip (e .405)      5869   7752   9481  10938  12254 | slides   1 of 100 | off centre, deg  -34  -30  -26  -22  -19 | speed given back -0.01  0.06  0.13  0.20  0.26
+   ... slides at .3       5869   7661   9117  10277  11242 | slides  18 of 100 | off centre, deg  -31  -29  -25  -22  -19 | speed given back -0.02  0.05  0.12  0.19  0.25
+   ... at .15             3909   5236   6891   7899   8545 | slides  72 of 100 | off centre, deg  -26  -24  -22  -20  -18 | speed given back -0.05  0.02  0.09  0.16  0.21
+(2026,) launch -30 to -15: 9012 balls, exit     66     76     87     95    101 | bat speed 71, pitch at the plate 84
+   today's line           1635   2611   3560   4394   5170
+   stop at -30            1635   2611   3560   4394   5170
+   rolls (2/7)            2307   3210   4158   5048   5772 | slides   0 of 100 | off centre, deg  -17  -14  -11   -9   -7 | speed given back -0.00  0.06  0.14  0.18  0.22
+   lab grip (e .405)      2943   4513   6159   7744   9120 | slides   0 of 100 | off centre, deg  -21  -18  -14  -11   -8 | speed given back  0.01  0.08  0.15  0.20  0.23
+   ... slides at .3       2943   4513   6159   7730   9025 | slides   3 of 100 | off centre, deg  -21  -18  -14  -11   -8 | speed given back  0.01  0.08  0.15  0.20  0.23
+   ... at .15             2927   4225   5427   6759   7644 | slides  28 of 100 | off centre, deg  -18  -16  -13  -11   -8 | speed given back  0.01  0.07  0.14  0.19  0.23
+(2026,) launch -15 to -5: 10926 balls, exit     71     81     92     99    103 | bat speed 72, pitch at the plate 83
+   today's line            187   1173   2131   2896   3514
+   stop at -30             187   1173   2131   2896   3514
+   rolls (2/7)             881   1727   2637   3457   4129 | slides   0 of 100 | off centre, deg   -8   -6   -4   -2   -1 | speed given back  0.02  0.08  0.15  0.19  0.21
+   lab grip (e .405)       593   2069   3674   5182   6425 | slides   0 of 100 | off centre, deg  -11   -8   -5   -2   -0 | speed given back  0.02  0.09  0.16  0.19  0.22
+   ... slides at .3        593   2069   3674   5182   6425 | slides   0 of 100 | off centre, deg  -11   -8   -5   -2   -0 | speed given back  0.02  0.09  0.16  0.19  0.22
+   ... at .15              593   2069   3656   4918   5838 | slides  10 of 100 | off centre, deg  -10   -8   -5   -2   -0 | speed given back  0.02  0.09  0.16  0.19  0.22
+(2026,) launch -5 to 5: 14903 balls, exit     74     85     95    102    106 | bat speed 72, pitch at the plate 84
+   today's line          -1151   -117    863   1692   2346
+   stop at -30           -1151   -117    863   1692   2346
+   rolls (2/7)            -420    387   1269   2113   2802 | slides   0 of 100 | off centre, deg   -1    1    3    5    6 | speed given back  0.03  0.10  0.16  0.20  0.22
+   lab grip (e .405)     -1566   -163   1437   2975   4293 | slides   0 of 100 | off centre, deg   -3   -0    2    5    7 | speed given back  0.03  0.10  0.16  0.20  0.22
+   ... slides at .3      -1566   -163   1437   2975   4293 | slides   0 of 100 | off centre, deg   -3   -0    2    5    7 | speed given back  0.03  0.10  0.16  0.20  0.22
+   ... at .15            -1566   -163   1437   2975   4236 | slides   3 of 100 | off centre, deg   -3   -0    2    5    7 | speed given back  0.03  0.10  0.16  0.20  0.22
