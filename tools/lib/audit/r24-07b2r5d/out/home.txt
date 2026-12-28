@@ -1,0 +1,32 @@
+What the built game carries that our clock can't see (reads, spots), s: sd 0.068; his error with his view of the arm, sd 0.229
+
+PART 1. `home` with the turn at .45 (.42 as built), the asking over the price, luck free; errors by drawing the plays again 30 times
+  24-25      every fly        home 0.32 (0.02) asks +0.03 (0.02) luck 0.37 (0.03) | 3017 flies 60 outs
+  24-25      50 or less only  home 0.37 (0.03) asks +0.02 (0.03) luck 0.41 (0.05) | 2679 flies 46 outs
+  24-25      over 50 only     home 0.28 (0.07) asks +0.10 (0.06) luck 0.30 (0.03) | 338 flies 14 outs
+  24-25      over 50 less the rest: -0.09 (0.08)
+  2026       every fly        home 0.36 (0.03) asks +0.05 (0.04) luck 0.33 (0.04) | 1491 flies 25 outs
+  2026       50 or less only  home 0.41 (0.05) asks +0.01 (0.04) luck 0.39 (0.05) | 1324 flies 20 outs
+  2026       over 50 only     home 0.32 (0.08) asks +0.14 (0.08) luck 0.35 (0.07) | 167 flies 5 outs
+  2026       over 50 less the rest: -0.08 (0.10)
+  all three  every fly        home 0.34 (0.02) asks +0.04 (0.02) luck 0.35 (0.03) | 4508 flies 85 outs
+  all three  50 or less only  home 0.38 (0.03) asks +0.01 (0.02) luck 0.41 (0.04) | 4003 flies 66 outs
+  all three  over 50 only     home 0.29 (0.05) asks +0.10 (0.05) luck 0.32 (0.04) | 505 flies 19 outs
+  all three  over 50 less the rest: -0.09 (0.06)
+
+  One more term on the clock (home less by): its size (error), points of likelihood it adds; the same term at 2024-25's size, on 2026
+  launch over 50                                       -0.183 (0.045) +8.2 | 2026 its own -0.196 (0.077); at 24-25's numbers +4.9
+  ran in (under 45 degrees)                            -0.061 (0.031) +1.5 | 2026 its own -0.130 (0.065); at 24-25's numbers +2.0
+  set under it (ran under 10 ft a second in the air)   +0.176 (0.052) +10.3 | 2026 its own +0.214 (0.071); at 24-25's numbers +6.4
+  comes in, by how far (90 ft = 1)                     -1.046 (0.260) +22.4 | 2026 its own -1.449 (0.311); at 24-25's numbers +19.8
+  seconds in the air, each over 4                      -0.022 (0.008) +1.5 | 2026 its own -0.032 (0.031); at 24-25's numbers +1.2
+  the throw's length, each 100 ft over 300             +0.858 (0.371) +13.5 | 2026 its own +1.192 (0.370); at 24-25's numbers +10.3
+  the turn, more of it (.45 s = 1)                     +0.011 (0.107) +0.0 | 2026 its own +0.324 (0.137); at 24-25's numbers +0.2
+  the runner's speed, each ft/s over 27.5              -0.056 (0.016) +10.1 | 2026 its own -0.069 (0.016); at 24-25's numbers +9.6
+  his arm, each 5 mph over 88                          +0.042 (0.024) +1.8 | 2026 its own +0.026 (0.027); at 24-25's numbers +0.5
+
+PART 2. three sizes of luck, read on 2024 and 2025 (2026 beside); then MLB's flies of all three years through the game's parts
+  seconds to spare over the price: under -.2, -.2 to .2, .2 to .4, .4 to .8, over .8
+  MLB, 2024 to 2026                  tries all 82.2 none out 79.3 one out 83.4 left 79.5 center 88.2 right 77.4 | outs of tries 2.3 | outs by seconds: 9 22 41 24 4 | tries by seconds: 9 35 71 90 99
+  MLB, 2026                          tries all 83.0 none out 79.3 one out 84.5 left 80.0 center 88.1 right 78.9 | outs of tries 2.0 | outs by seconds: 16 20 44 20 0 | tries by seconds: 11 33 71 92 99
+  ours, part A in seasons            tries all 86.7 none out 83.1 one out 88.3 left 86.1 center 92.7 right 80.7 | outs of tries 2.5 | outs by seconds: 14 79 7 1 0 | tries by seconds: 6 53 92 98 100
