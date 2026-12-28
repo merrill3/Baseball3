@@ -30853,3 +30853,52 @@ Files: `tools/lib/audit/r24-07b2g6/` (`plan.md` told and got; `link1.py`, `fit1.
   2. **The runner session has handed off and stopped** (`tools/lib/audit/r24-07b2q/HANDOFF.md`; its rebuild steps were read from the scripts, not run from nothing).
   3. **Next for a fresh session on the runner's side (two papers, in this order):** 7b2r6's opening (622a), then the infield coming in (when MLB does it, by score, inning, outs and men on; how deep; what it costs and buys: hits through, outs at home; the runner's own break from third beside it).
 - **The working arm with both builds:** `tools/lib/audit/r24-07b2q2/arms/hbf.json` (`d6d13505`, seed 8 `b2d7bfc8`).
+
+## 629. Step 7b2q3: the infield's choice on a grounder with a force is in `js/`, off by default. **Every proof came as the brief says: the checksums, the four seasons file for file, and the count, which is the sheet's to the play (2,236 throws to third refused, 316 home, 498 and 470 at second). A missing word stops the game and is named** (Dec 28, 2026; `claude/r24-07b2q3`)
+
+**1. What is in `js/`**
+- `ball.js`, `groundBall`: the sheet's lines, applied with its own `build100.py`. Under two out, with a runner forced:
+  - third is only for the fielder who can carry the ball there;
+  - the pitcher and the first baseman ask more time before they throw to second;
+  - home, with the bases full, is asked by how much the run matters, and never under the usual .12 s.
+- `ball.js`, `inPlay`: an error that names what is wrong with `pick`: one of its four words missing or not a number, or a position in `at` other than `P` and `1B`.
+- `tune.js`: `pick: null` in `BALL.two`, and its comment. A row in `ARCHITECTURE.md`. No number moved.
+
+**2. The proofs**
+| Proof | Came |
+|---|---|
+| Lever off, `gametest.js 1000 7` | `7aa3cff8`, all checks passed |
+| `g8`; `h8`; `hb10` | `eb4c1a9b`; `51818263`; `929c1c8b` |
+| `hb15` (no `pick`), seeds 7 and 8 | `e53d1a7f`, `6e11bc86` |
+| **`hbf`, seeds 7 and 8** | **`d6d13505`, `b2d7bfc8`** |
+| ... problems in the seven runs with an arm | 0 |
+| Seasons 619 to 622 with `hbf`, `.run` and `.hit` | **8 of 8 files the same** |
+| Unit tests, three new | the sheet's list and every missing word; pass |
+| `test.js`; boot check | all tests passed (412: 409 and the 3); passed |
+
+**The count** (`hbf`, seeds 619 to 622; `r24-07b2q3/out/acted-hbf-619-622.json`)
+| Where it acted | Plays | A team-game | The sheet |
+|---|---|---|---|
+| third refused | 2,236 | .115 | .115 |
+| home refused | 316 | .016 | .016 |
+| second refused by the pitcher | 498 | .026 | .026 |
+| ... by the first baseman | 470 | .024 | .024 |
+| the first baseman takes second where the old rule took first | 13 | .001 | 13 plays |
+
+- Of 26,850 plays with a force under two out, 3,533 changed.
+- **Throws home with .12 s or less to spare: 0 of 340.** Throws to third by anyone who couldn't carry it, on a force: 0.
+- **Draws: 6,941, one for each option that has a spread, on every play; none anywhere else in the choice.**
+- **`hb15`, season 619: no draw and no act** in 25,737 choices.
+
+**3. My own decisions (each Claude's default)**
+- A position in `at` other than `P` and `1B` is an error too: the brief says `at` may hold only those two, and a third would have quietly changed the draws.
+- `groundBall`'s choice can't be seen from outside, so the count runs on a copy with one line added that reports it (`hook.py`). The copy's four seasons gave the same pitch and player files as the build's own (28 of 28), so the line moved nothing.
+- I broke the build five ways, and the tests failed each time: anyone may throw to third, no floor at home, `late` from the 6th, `late` within two runs, no draw at second once home is chosen.
+
+**4. Not verified**
+- No gates read and no verdict; seeds 585 to 590 weren't played here.
+- The hash file's `.gb` files: they need the runner session's own recorder, and the brief asks for `.run` and `.hit`.
+
+**To test it:** `node tools/lib/audit/r24-07b2g1m/gameson.js tools/lib/audit/r24-07b2q2/arms/hbf.json 1000 8`; `node tools/test.js ball`; the count: `hook.py` on a copy, then the command at the top of `tools/lib/audit/r24-07b2q3/acted.js`.
+
+**For the architect:** `ARCHITECTURE.md` changed, so the docs version must be bumped. Nothing merged, no pull request.
