@@ -1,0 +1,17 @@
+  ... he scores, off: 1490
+  ... he scores, on: 1488
+  ... he scores, only off: 4
+  ... he scores, only on: 2
+  ... something ends elsewhere: 2
+  double only off, man on first: 46
+  double only on, man on first: 99
+  double up both ways: 19407
+  double, man on first, off: 3080
+  double, man on first, on: 3133
+  from 1 to 1: 28560
+  from 1 to 2: 327
+  from 2 to 1: 172
+  from 2 to 2: 10102
+  from 3 to 3: 850
+  from 4 to 4: 8455
+  hits: 48466

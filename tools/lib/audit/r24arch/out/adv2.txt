@@ -1,0 +1,56 @@
+MLB 2024:
+  first to third on a single 30.7 (by outs 26 28 37)
+  second on a single: held at third 35.7, an out on the play  1.6 (by outs, held: 54 43 19)
+  first on a double: held at third 60.2 (by outs 71 66 46)
+  third, a caught fly at 20 degrees up, under two out: still at third 38.5
+  second, the same: took third 23.6
+  second alone, a ground out, under two out: took third 65.4
+MLB 2025:
+  first to third on a single 30.7 (by outs 25 28 39)
+  second on a single: held at third 36.8, an out on the play  1.7 (by outs, held: 57 44 18)
+  first on a double: held at third 58.9 (by outs 72 67 42)
+  third, a caught fly at 20 degrees up, under two out: still at third 37.9
+  second, the same: took third 24.4
+  second alone, a ground out, under two out: took third 65.9
+MLB 2026:
+  first to third on a single 30.6 (by outs 27 26 38)
+  second on a single: held at third 36.0, an out on the play  2.0 (by outs, held: 56 42 18)
+  first on a double: held at third 60.2 (by outs 75 65 46)
+  third, a caught fly at 20 degrees up, under two out: still at third 38.1
+  second, the same: took third 23.1
+  second alone, a ground out, under two out: took third 70.9
+d7n-104:
+  first to third on a single 51.9 (by outs 48 48 58)
+  second on a single: held at third 26.4, an out on the play  1.2 (by outs, held: 35 31 18)
+  first on a double: held at third 54.7 (by outs 63 62 43)
+  third, a caught fly at 20 degrees up, under two out: still at third 45.2
+  second, the same: took third 25.1
+  second alone, a ground out, under two out: took third 72.5
+d7r-104:
+  first to third on a single 50.3 (by outs 46 45 58)
+  second on a single: held at third 26.9, an out on the play  0.8 (by outs, held: 34 31 20)
+  first on a double: held at third 52.9 (by outs 63 58 42)
+  third, a caught fly at 20 degrees up, under two out: still at third 50.6
+  second, the same: took third 23.8
+  second alone, a ground out, under two out: took third 71.4
+d7r-105:
+  first to third on a single 52.5 (by outs 48 49 58)
+  second on a single: held at third 26.0, an out on the play  0.8 (by outs, held: 35 30 19)
+  first on a double: held at third 51.6 (by outs 62 57 42)
+  third, a caught fly at 20 degrees up, under two out: still at third 51.8
+  second, the same: took third 23.3
+  second alone, a ground out, under two out: took third 71.9
+d7t-104:
+  first to third on a single 46.7 (by outs 45 43 52)
+  second on a single: held at third 28.4, an out on the play  1.2 (by outs, held: 38 32 21)
+  first on a double: held at third 53.0 (by outs 64 59 42)
+  third, a caught fly at 20 degrees up, under two out: still at third 48.3
+  second, the same: took third 23.3
+  second alone, a ground out, under two out: took third 71.7
+d7t-105:
+  first to third on a single 47.9 (by outs 44 45 53)
+  second on a single: held at third 27.7, an out on the play  1.0 (by outs, held: 37 33 19)
+  first on a double: held at third 54.0 (by outs 63 62 42)
+  third, a caught fly at 20 degrees up, under two out: still at third 49.7
+  second, the same: took third 23.6
+  second alone, a ground out, under two out: took third 72.1

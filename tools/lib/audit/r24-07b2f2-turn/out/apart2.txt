@@ -1,0 +1,140 @@
+1. steps of each (free of any shape): log likelihood gained by the angle's steps, the length's, both; what each adds to the other (chi square, terms; 2 a term is luck's edge)
+  b2   all    n  8520 | angle   +722 length   +697 both   +794 | angle over length   97 on 7 terms; length over angle   71 on 7
+  b2   low    n  4092 | angle   +380 length   +342 both   +424 | angle over length   82 on 7 terms; length over angle   45 on 7
+  b2   14 up  n  4428 | angle   +430 length   +445 both   +481 | angle over length   36 on 7 terms; length over angle   51 on 7
+  b3   all    n  4483 | angle   +129 length    +57 both   +175 | angle over length  118 on 7 terms; length over angle   46 on 8
+  b3   low    n  1062 | angle    +14 length    +22 both    +39 | angle over length   17 on 7 terms; length over angle   25 on 8
+  b3   14 up  n  3421 | angle    +75 length    +32 both   +105 | angle over length   73 on 7 terms; length over angle   30 on 8
+  s13  all    n 14572 | angle   +456 length   +323 both   +496 | angle over length  173 on 7 terms; length over angle   40 on 8
+  s13  low    n  9586 | angle   +211 length   +115 both   +225 | angle over length  110 on 7 terms; length over angle   14 on 8
+  s13  14 up  n  4986 | angle   +286 length   +264 both   +348 | angle over length   84 on 7 terms; length over angle   61 on 8
+  s2h  all    n 15397 | angle   +103 length    +16 both   +138 | angle over length  122 on 7 terms; length over angle   34 on 9
+  s2h  low    n 10183 | angle    +84 length    +30 both    +94 | angle over length   64 on 7 terms; length over angle   11 on 9
+  s2h  14 up  n  5214 | angle    +81 length    +18 both   +125 | angle over length  108 on 7 terms; length over angle   45 on 9
+  d1h  all    n  6359 | angle    +74 length    +40 both   +100 | angle over length   61 on 7 terms; length over angle   27 on 9
+  d1h  low    n  1987 | angle    +16 length    +15 both    +26 | angle over length   11 on 7 terms; length over angle   11 on 9
+  d1h  14 up  n  4372 | angle    +28 length     +3 both    +48 | angle over length   45 on 7 terms; length over angle   20 on 9
+
+2. the angle as a ramp (none to 60 degrees, whole at 120), with length
+  b2   all    n  8520 r 0.89 | rmp +1.57 (0.18) len +0.23 (0.08) | with line low left: rmp +1.38 (0.21) len +0.42 (0.09)
+  b2   low    n  4092 r 0.82 | rmp +1.54 (0.22) len +0.43 (0.10) | with line low left: rmp +0.75 (0.26) len +0.66 (0.12)
+  b2   14 up  n  4428 r 0.92 | rmp +1.92 (0.32) len +0.17 (0.14) | with line low left: rmp +2.12 (0.35) len +0.09 (0.15)
+  s13  all    n 14572 r 0.56 | rmp +1.28 (0.10) len +0.19 (0.03) | with line low left: rmp +1.50 (0.11) len +0.06 (0.04)
+  s13  low    n  9586 r 0.49 | rmp +1.50 (0.14) len +0.05 (0.04) | with line low left: rmp +1.76 (0.16) len -0.13 (0.05)
+  s13  14 up  n  4986 r 0.64 | rmp +1.03 (0.15) len +0.45 (0.06) | with line low left: rmp +0.78 (0.17) len +0.55 (0.08)
+  s2h  all    n 15397 r 0.68 | rmp +0.26 (0.14) len -0.00 (0.05) | with line low left: rmp +0.37 (0.14) len +0.07 (0.05)
+  s2h  low    n 10183 r 0.56 | rmp +1.15 (0.27) len +0.05 (0.06) | with line low left: rmp +0.86 (0.27) len +0.10 (0.06)
+  s2h  14 up  n  5214 r 0.79 | rmp +0.57 (0.20) len -0.08 (0.09) | with line low left: rmp +0.36 (0.20) len +0.00 (0.09)
+  b3   all    n  4483 r 0.79 | rmp -1.07 (0.19) len +0.13 (0.06) | with line low left: rmp -0.62 (0.22) len +0.02 (0.09)
+  b3   low    n  1062 r 0.80 | rmp -0.53 (0.36) len +0.33 (0.12) | with line low left: rmp -0.46 (0.45) len +0.20 (0.19)
+  b3   14 up  n  3421 r 0.75 | rmp -1.00 (0.24) len +0.06 (0.08) | with line low left: rmp -0.72 (0.26) len -0.09 (0.10)
+  d1h  all    n  6359 r 0.87 | rmp -0.58 (0.19) len +0.01 (0.07) | with line low left: rmp -0.57 (0.21) len +0.14 (0.09)
+  d1h  low    n  1987 r 0.88 | rmp -0.12 (0.35) len -0.13 (0.16) | with line low left: rmp +0.38 (0.43) len -0.37 (0.20)
+  d1h  14 up  n  4372 r 0.81 | rmp -0.61 (0.24) len +0.17 (0.08) | with line low left: rmp -0.78 (0.25) len +0.30 (0.10)
+
+3. first to third on a single, the angle and the length with rivals held
+  nothing else                 ang +0.74 (0.05) len +0.12 (0.03)
+  the fielder (center, right)  ang +0.58 (0.06) len +0.25 (0.05) cf -0.56 (0.08) rf -0.37 (0.09)
+  feet he ran to the ball      ang +0.74 (0.05) len +0.12 (0.04) ran +0.01 (0.04)
+  low, line                    ang +0.74 (0.05) len +0.12 (0.03) low +0.19 (0.04) line +0.35 (0.10)
+  a man on second too          ang +0.74 (0.05) len +0.12 (0.03) r2 -0.33 (0.58)
+  runner speed, arm            ang +0.82 (0.05) len +0.10 (0.03) vv +0.23 (0.02) aa +0.04 (0.03)
+  all of them                  ang +0.48 (0.08) len +0.46 (0.08) cf -0.71 (0.10) rf -0.60 (0.11) ran +0.20 (0.05) low +0.19 (0.04) line +0.22 (0.11) r2 -0.25 (0.58) vv +0.23 (0.02) aa +0.05 (0.03)
+  left field           n  2228 r +0.73 | ang +0.41 (0.14) len +0.50 (0.10)
+  center               n  5641 r +0.73 | ang +0.63 (0.09) len +0.35 (0.09)
+  right field          n  6703 r +0.75 | ang +0.57 (0.09) len +0.10 (0.07)
+  nobody on second     n 14558 r +0.58 | ang +0.74 (0.05) len +0.12 (0.03)
+  a man on second      n    14 r +0.53 | ang +1.11 (2.11) len +0.77 (1.90)
+  no or one out        n  9104 r +0.61 | ang +0.62 (0.06) len +0.10 (0.04)
+  two out              n  5468 r +0.52 | ang +0.94 (0.08) len +0.16 (0.06)
+  low                  n  9586 r +0.53 | ang +0.79 (0.06) len -0.02 (0.04)
+  14 up                n  4986 r +0.65 | ang +0.71 (0.08) len +0.37 (0.06)
+  2021 to 2023         n  6941 r +0.57 | ang +0.73 (0.07) len +0.07 (0.05)
+  2024 to 2026         n  7631 r +0.59 | ang +0.75 (0.07) len +0.16 (0.05)
+  estimate under 40    n  8198 r +0.46 | ang +0.82 (0.06) len +0.07 (0.04)
+  40 up                n  6374 r +0.69 | ang +0.63 (0.08) len +0.19 (0.05)
+
+4. second to home on a single, the same
+  nothing else                 ang +0.41 (0.06) len -0.18 (0.05)
+  all of them                  ang +0.47 (0.09) len -0.06 (0.09) cf +0.14 (0.07) rf +0.22 (0.05) ran +0.10 (0.06) low +0.81 (0.05) line +0.87 (0.14) vv +0.21 (0.02) aa -0.03 (0.03)
+  left field           n  5229 r +0.72 | ang +0.40 (0.11) len +0.12 (0.09)
+  center               n  4825 r +0.69 | ang +0.43 (0.12) len -0.25 (0.11)
+  right field          n  5343 r +0.77 | ang +0.30 (0.12) len -0.30 (0.10)
+  no or one out        n 11059 r +0.71 | ang +0.41 (0.07) len -0.19 (0.05)
+  two out              n  4338 r +0.65 | ang +0.33 (0.15) len -0.02 (0.15)
+  low                  n 10183 r +0.60 | ang +0.56 (0.08) len -0.06 (0.06)
+  14 up                n  5214 r +0.78 | ang +0.71 (0.10) len -0.38 (0.09)
+
+5. second base with rivals held
+  nothing else                 ang +0.58 (0.13) len +0.50 (0.08) | ramp: rmp +1.57 (0.18) len +0.23 (0.08)
+  feet he ran                  ang +0.49 (0.17) len +0.56 (0.11) ran +0.05 (0.06) | ramp: rmp +1.85 (0.22) len +0.11 (0.10)
+  the wall, deep               ang +0.63 (0.14) len +0.78 (0.09) wl -0.79 (0.17) deep -0.37 (0.15) | ramp: rmp +1.40 (0.18) len +0.55 (0.09)
+  runner speed, arm            ang +0.67 (0.13) len +0.52 (0.08) vv +0.23 (0.02) aa -0.06 (0.04) | ramp: rmp +1.70 (0.18) len +0.27 (0.08)
+  all                          ang +0.37 (0.17) len +1.10 (0.13) cf -0.29 (0.08) rf -0.73 (0.08) ran +0.12 (0.07) low +0.49 (0.06) line +0.41 (0.09) wl -1.03 (0.18) deep -0.11 (0.16) vv +0.23 (0.02) aa +0.06 (0.04) | ramp: rmp +1.29 (0.28) len +0.72 (0.15)
+
+6. on doubles (third, home): balls that reach the wall apart, and by who has it
+  b3   no wall              n  2887 r +0.74 | ang -1.21 (0.14) len +0.46 (0.08)
+  b3   off or to the wall   n  1596 r +0.19 | ang -1.65 (0.28) len +0.56 (0.15)
+  b3   left field           n   760 r +0.78 | ang -0.99 (0.24) len +0.32 (0.14)
+  b3   center               n  1725 r +0.83 | ang -0.93 (0.21) len +0.14 (0.15)
+  b3   right field          n  1998 r +0.88 | ang -1.30 (0.27) len +0.25 (0.18)
+  b3   low                  n  1062 r +0.79 | ang -0.69 (0.26) len +0.43 (0.12)
+  b3   14 up                n  3421 r +0.73 | ang -1.24 (0.14) len +0.38 (0.08)
+  b3   length under 300     n  1926 r +0.53 | ang -0.99 (0.13) len +0.51 (0.09)
+  b3   300 up               n  2557 r +0.50 | ang -2.10 (0.22) len +0.26 (0.18)
+  d1h  no wall              n  3912 r +0.86 | ang -0.87 (0.17) len +0.19 (0.11)
+  d1h  off or to the wall   n  2447 r +0.70 | ang -1.91 (0.25) len +0.84 (0.15)
+  d1h  left field           n  2607 r +0.92 | ang -1.00 (0.28) len +0.24 (0.16)
+  d1h  center               n  1902 r +0.86 | ang -1.28 (0.23) len +0.58 (0.15)
+  d1h  right field          n  1850 r +0.89 | ang -1.13 (0.24) len +0.55 (0.15)
+  d1h  low                  n  1987 r +0.90 | ang -0.26 (0.32) len -0.05 (0.17)
+  d1h  14 up                n  4372 r +0.83 | ang -1.28 (0.15) len +0.66 (0.09)
+  d1h  length under 300     n  1804 r +0.70 | ang +0.32 (0.29) len -0.44 (0.17)
+  d1h  300 up               n  4555 r +0.73 | ang -1.70 (0.15) len +0.71 (0.09)
+
+7. doubles only: are those plays picked by where the ball really went? kept: balls our plain ball makes a clear double or more (ball back .5 s or more after the batter; both our own figures)
+  b3   ours short of a double   n  1210, angle  37 to 124 | ang -0.86 (0.20) len +0.40 (0.14) | tried less Savant +13
+  b3   0 to .5                  n   566, angle  86 to 148 | ang -1.73 (0.36) len +0.45 (0.16) | tried less Savant +14
+  b3   .5 to 1.2                n   817, angle  93 to 164 | ang -3.02 (0.39) len +0.70 (0.18) | tried less Savant +9
+  b3   1.2 up                   n  1890, angle 123 to 165 | ang -1.82 (0.24) len +0.46 (0.11) | tried less Savant +9
+  d1h  ours short of a double   n  1903, angle  58 to 127 | ang -0.33 (0.22) len +0.08 (0.18) | tried less Savant +19
+  d1h  0 to .5                  n   891, angle  72 to 143 | ang -2.06 (0.44) len +0.96 (0.27) | tried less Savant +18
+  d1h  .5 to 1.2                n  1116, angle  83 to 159 | ang -1.88 (0.34) len +0.62 (0.20) | tried less Savant +14
+  d1h  1.2 up                   n  2449, angle 115 to 157 | ang -2.11 (0.25) len +0.86 (0.14) | tried less Savant +15
+  s13  ours a clear single (-.5) n 11820, angle   8 to  83 | ang +0.66 (0.06) len +0.25 (0.05)
+  s13  nearer than that         n  2752, angle  20 to 127 | ang +0.75 (0.13) len +0.01 (0.07)
+  s2h  ours a clear single (-.5) n 13589, angle   6 to  72 | ang +0.49 (0.07) len -0.06 (0.07)
+  s2h  nearer than that         n  1808, angle  10 to 131 | ang -0.24 (0.23) len +0.05 (0.14)
+
+8. time or willingness? among runners who TRIED, the chance to be safe, Savant's estimate held (every estimate under 97). If the angle only made runners bolder, more would be out; if it costs the fielder time, as many or fewer
+  b2   tries  8216, out  301 | ramp alone rmp -0.16 (0.19) | len alone len -0.18 (0.09) | both rmp +0.94 (0.41) len -0.55 (0.19) | left left +0.02 (0.12) | out of 100, by angle 0 60 90 120 up: 10 (341; Savant 63) 6 (1481; Savant 51) 4 (2714; Savant 43) 4 (3680; Savant 27)
+        estimate  3 to 30: out of 100 tries, angle under 90 | 90 up: 12 (663) | 12 (1095) ; left half | right half: 12 (1018) | 12 (740)
+        estimate 30 to 70: out of 100 tries, angle under 90 | 90 up: 6 (619) | 6 (1566) ; left half | right half: 6 (1198) | 6 (987)
+        estimate 70 to 97: out of 100 tries, angle under 90 | 90 up: 0 (540) | 1 (3733) ; left half | right half: 1 (2259) | 1 (2014)
+  s13  tries  7652, out  154 | ramp alone rmp +0.83 (0.34) | len alone len +0.33 (0.10) | both rmp +0.47 (0.37) len +0.27 (0.12) | left left +0.47 (0.23) | out of 100, by angle 0 60 90 120 up: 3 (4031; Savant 50) 1 (2270; Savant 41) 1 (978; Savant 40) 1 (373; Savant 40)
+        estimate  3 to 30: out of 100 tries, angle under 90 | 90 up: 7 (1440) | 4 (237) ; left half | right half: 7 (689) | 7 (988)
+        estimate 30 to 70: out of 100 tries, angle under 90 | 90 up: 1 (2739) | 1 (498) ; left half | right half: 1 (900) | 1 (2337)
+        estimate 70 to 97: out of 100 tries, angle under 90 | 90 up: 0 (2122) | 0 (616) ; left half | right half: 0 (489) | 0 (2249)
+  s2h  tries 12370, out  468 | ramp alone rmp +0.61 (0.35) | len alone len +0.21 (0.12) | both rmp +0.41 (0.40) len +0.12 (0.14) | left left -0.11 (0.10) | out of 100, by angle 0 60 90 120 up: 4 (9103; Savant 34) 2 (2399; Savant 30) 1 (588; Savant 27) 2 (280; Savant 28)
+        estimate  3 to 30: out of 100 tries, angle under 90 | 90 up: 16 (1032) | 17 (29) ; left half | right half: 15 (494) | 17 (567)
+        estimate 30 to 70: out of 100 tries, angle under 90 | 90 up: 6 (4000) | 3 (207) ; left half | right half: 6 (2059) | 5 (2148)
+        estimate 70 to 97: out of 100 tries, angle under 90 | 90 up: 1 (6470) | 1 (632) ; left half | right half: 1 (3434) | 0 (3668)
+  d1h  tries  4265, out  273 | ramp alone rmp -1.34 (0.25) | len alone len -0.54 (0.09) | both rmp -0.31 (0.48) len -0.44 (0.18) | left left -0.26 (0.14) | out of 100, by angle 0 60 90 120 up: 6 (239; Savant 60) 4 (813; Savant 54) 6 (1334; Savant 51) 7 (1879; Savant 42)
+        estimate  3 to 30: out of 100 tries, angle under 90 | 90 up: 9 (351) | 17 (593) ; left half | right half: 15 (516) | 12 (428)
+        estimate 30 to 70: out of 100 tries, angle under 90 | 90 up: 3 (526) | 6 (1820) ; left half | right half: 5 (1406) | 6 (940)
+        estimate 70 to 97: out of 100 tries, angle under 90 | 90 up: 0 (175) | 1 (800) ; left half | right half: 1 (580) | 0 (395)
+  b3   tries  2500, out   58 | ramp alone rmp -0.47 (0.51) | len alone len -0.06 (0.16) | both rmp -0.88 (0.75) len +0.17 (0.23) | left left -0.39 (0.38) | out of 100, by angle 0 60 90 120 up: 1 (194; Savant 36) 2 (298; Savant 53) 3 (685; Savant 58) 2 (1323; Savant 49)
+        estimate  3 to 30: out of 100 tries, angle under 90 | 90 up: 4 (132) | 6 (660) ; left half | right half: 7 (215) | 6 (577)
+        estimate 30 to 70: out of 100 tries, angle under 90 | 90 up: 1 (171) | 1 (802) ; left half | right half: 2 (242) | 1 (731)
+        estimate 70 to 97: out of 100 tries, angle under 90 | 90 up: 0 (189) | 0 (546) ; left half | right half: 0 (227) | 0 (508)
+
+9. fair to the length: the angle's ramp with the length free in steps; the length with the angle free in steps, under 200 ft and over it (a long throw should cost over 200, 230 ft); and only the balls he runs away from (angle 100 up)
+  b2   all    ramp, length free: rmp +1.87 (0.24) | angle free: up to 200 ft near +0.63 (0.10) farr +0.33 (0.24) | up to 200, 200 on (50 ft each) with the ramp: rmp +1.51 (0.18) near +0.65 (0.10) farr -0.37 (0.11) | angle 100 up n 3944: len +0.18 (0.10)
+  b2   low    ramp, length free: rmp +2.36 (0.31) | angle free: up to 200 ft near +0.53 (0.11) farr +0.30 (0.54) | up to 200, 200 on (50 ft each) with the ramp: rmp +1.65 (0.23) near +0.55 (0.11) farr -0.22 (0.22) | angle 100 up n 1194: len +0.66 (0.17)
+  b2   14 up  ramp, length free: rmp +1.32 (0.40) | angle free: up to 200 ft near +1.50 (0.25) farr +0.34 (0.27) | up to 200, 200 on (50 ft each) with the ramp: rmp +0.69 (0.38) near +1.54 (0.26) farr -0.15 (0.14) | angle 100 up n 2750: len +0.01 (0.12)
+  s13  all    ramp, length free: rmp +1.28 (0.12) | angle free: up to 200 ft near -0.17 (0.07) farr +0.32 (0.05) | up to 200, 200 on (50 ft each) with the ramp: rmp +1.07 (0.11) near -0.16 (0.07) farr +0.40 (0.05) | angle 100 up n  996: len +0.31 (0.10)
+  s13  low    ramp, length free: rmp +1.51 (0.18) | angle free: up to 200 ft near -0.22 (0.08) farr +0.13 (0.07) | up to 200, 200 on (50 ft each) with the ramp: rmp +1.30 (0.16) near -0.22 (0.08) farr +0.25 (0.07) | angle 100 up n  365: len +0.24 (0.16)
+  s13  14 up  ramp, length free: rmp +1.16 (0.18) | angle free: up to 200 ft near +0.17 (0.14) farr +0.51 (0.08) | up to 200, 200 on (50 ft each) with the ramp: rmp +0.94 (0.16) near +0.20 (0.14) farr +0.55 (0.08) | angle 100 up n  631: len +0.38 (0.13)
+  s2h  all    ramp, length free: rmp +0.58 (0.19) | angle free: up to 200 ft near -0.27 (0.29) farr -0.11 (0.06) | up to 200, 200 on (50 ft each) with the ramp: rmp +0.23 (0.14) near -0.25 (0.29) farr +0.02 (0.05) | angle 100 up n  668: len +0.10 (0.20)
+  s2h  low    ramp, length free: rmp +1.28 (0.34) | angle free: up to 200 ft near +0.07 (0.28) farr -0.09 (0.07) | up to 200, 200 on (50 ft each) with the ramp: rmp +1.15 (0.27) near +0.03 (0.28) farr +0.05 (0.07) | angle 100 up n  175: len +0.15 (0.47)
+  s2h  14 up  ramp, length free: rmp +0.85 (0.24) | angle free: up to 200 ft near +0.80 (4.05) farr -0.28 (0.09) | up to 200, 200 on (50 ft each) with the ramp: rmp +0.59 (0.20) near +1.37 (4.43) farr -0.09 (0.09) | angle 100 up n  493: len +0.17 (0.24)
