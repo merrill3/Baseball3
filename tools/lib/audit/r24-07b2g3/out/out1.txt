@@ -1,0 +1,16 @@
+of 100 swings: missed, foul, fair (bunts apart)
+2024 all 25.4 38.0 36.5 read 90.64 of 100: 24.3 38.9 36.8 | under 50 2.59 of 100: 64.5 25.2 10.3 | no bat 6.76 of 100: 26.3 31.2 42.5
+2025 all 25.4 37.8 36.8 read 94.45 of 100: 24.3 38.6 37.1 | under 50 2.97 of 100: 67.5 23.4 9.1 | no bat 2.58 of 100: 15.3 25.9 58.8
+2026 all 25.2 38.2 36.6 read 94.41 of 100: 24.2 38.9 36.9 | under 50 3.00 of 100: 66.1 23.2 10.7 | no bat 2.58 of 100: 16.5 30.2 53.3
+under 50 mph, bat speed 5 10 25 50 75 90 95 17 25 32 38 44 48 49 | by speed 0-20 20-30 30-40 40-50 missed 12 65 76 66 n 1728 3985 10779 12178
+
+by strikes, side, height, kind: share left out (no bat | under 50), and misses of 100: all less read
+  strikes                    no bat 4.1 4.0 3.9 | under 50 3.0 2.9 2.7 | all less read +1.0 +1.2 +1.1
+  kind                       no bat 3.8 4.3 4.1 4.0 4.0 4.2 3.7 4.0 | under 50 2.0 2.0 2.6 4.4 4.6 4.7 2.2 2.8 | all less read +0.5 +0.6 +0.9 +1.9 +2.3 +2.7 +0.6 +0.9
+  inside ft -.8 -.4 0 .4 .8  no bat 3.2 3.6 3.9 4.1 4.3 5.3 | under 50 6.8 2.1 1.5 1.6 2.7 8.2 | all less read +3.1 +0.6 +0.3 +0.6 +1.0 +3.1
+  height 1.5 1.9 2.4 2.9 3.4 no bat 4.0 3.8 4.0 3.9 3.9 4.5 | under 50 9.2 2.4 1.2 1.1 2.0 7.3 | all less read +3.3 +0.8 +0.3 +0.1 +0.0 +1.0
+
+fair balls with no bat: exit 10 50 90 66.4 96.1 107.1 read 69.7 91.4 104.5 launch -25 9 44 read -21 14 51
+no bat by park, least and most of 100 1.6 2.0 5.8 7.1 7.3
+ours: all 25.3 38.2 36.5 | under 50 mph 0.40 of 100
+climb rebuilt less the ball's own, 1 50 99: 0.00 0.00 0.00

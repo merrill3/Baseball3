@@ -29034,7 +29034,7 @@ Folder `tools/lib/audit/r24-07b2g4/`; told numbers first, 4ebcef12. "Wrong place
 
 - So our hard low fair balls come from bats 1.5 and 1.2 degrees short of the pull side in the middle, while over all swings the direction is right within .4.
 - **By kind** (bat's direction, middle, right and left): fastballs -1.3 -1.4, sinkers -1.5 -.8, cutters -1.2 -2.4, breaking -1.4 -1.2, changes and splitters +1.3 +1.0. By side of the plate -.6 to -1.7, all alike. Early and late: within 1.4.
-- 🚩 **By height, a second fault: high pitches -2.6 -2.5, low ones +2.1 +2.5, and 44 of 100 of these balls come off high pitches (MLB 33 34).** On all swings our tie to height is nearly MLB's; on MLB's *touched* balls the bat's climb hardly changes with height at the low end, on ours it does. *My reading: MLB's misses pick out the odd swings and ours don't. Giving our balls MLB's direction by height too did not mend more (50, 51), so it isn't the shape's cause.*
+- 🚩 **By height, a second fault: high pitches -2.6 -2.5, low ones +2.1 +2.5, and 44 of 100 of these balls come off high pitches (MLB 33 34).** On all swings our tie to height is nearly MLB's; on MLB's *touched* balls the bat's climb hardly changes with height at the low end, on ours it does. **[Corrected in 616: this row is on *fair* balls. On all touched balls our direction's tie to height is near MLB's, and the misses are not what bends it; which touched balls stay fair is.]** *My reading: MLB's misses pick out the odd swings and ours don't. Giving our balls MLB's direction by height too did not mend more (50, 51), so it isn't the shape's cause.*
 
 ### 3. Candidates
 **The steer rule refitted** (`fit5.py`: map, scatter, stray, slopes; even games; fouls in): on MLB's swings 2026 goes from 47, 50 to 48, 50 (map) and 51, 48 (everything). **It earns nothing, so it is dropped.** *`fit4.py` and `told4.py` (fair balls only) showed a third off; superseded.*
@@ -29096,3 +29096,133 @@ Done in 604 part 9 (63ec2da8), added after your merge: no gated row moves enough
 - MLB's fouls have no direction, so the rule's fit guesses which touched balls stay in front.
 - MLB's humps being the marks' fault; why MLB's touched balls differ by height; exit spread's error.
 - `cA` with `mD`, with the mended legs, or on real seeds. Lever-off proof: `7aa3cff8`, all checks passed; `g8` `eb4c1a9b`. Season hashes: `out/hashes.txt`.
+
+## 616. Step 7b2g3: which swings miss (paper). **Our misses are picked wrongly, and the cause has a name: in MLB the best place to meet a high pitch is farther out front, and ours has it the other way round. But that picking bends almost none of the open rows. Which *touched* balls stay fair bends the direction's.** 🚩 My 610 sent us here on a wrong word: its row was fair balls, not touched ones (Dec 28, 2026; a cloud session on `claude/r24-07b2g1b`; paper, nothing in `js/`)
+
+Folder `tools/lib/audit/r24-07b2g3/`; told first, e012643c. `g8`, seeds 104 to 107, 1.31 million swings; MLB 929 thousand with a bat read at 50 mph up. Ours carries the camera's error (direction 3.8 degrees, climb 3.6, depth 3.1 in; speed .6 mph, *guess*). Every number is measured unless it says otherwise.
+
+### 1. The ruler
+**Controls** (`rule.py`, `weigh.py`)
+
+| | Got |
+|---|---|
+| Zero: two halves of ours, misses of 100 in a usual cell | **.3 to .8** (told .5) |
+| A change put in: a tenth of touched high fastballs made misses | four-seamers +3.3, sinkers +1.8, other kinds 0; high pitches +5.3 to +5.7, low ones 0 |
+| Weighting, zero: our seasons 104-105 pick for 106-107 | direction .05 to .09 degrees; hard low share of high pitches .2; fouls inside .2 |
+| Weighting, a known picking put in: true, read (touched, right, low to high) | -2.0 -1.6 +.1 +.2; -2.0 -1.5 +.1 +.2 |
+
+**What MLB's bat tracking leaves out** (`out1.py`), and it is a picking:
+
+| Of 100 swings | 2024 | 2025 | 2026 | Missed, of 100 of them |
+|---|---|---|---|---|
+| No bat read | 6.8 | 2.6 | 2.6 | 26, 15, 17 (more of them fair) |
+| Read under 50 mph (check swings, mostly) | 2.6 | 3.0 | 3.0 | **65, 68, 66** |
+| All swings missed; those read at 50 up | 25.4; 24.3 | 25.4; 24.3 | 25.2; 24.2 | |
+
+- 🚩 **A pair inside our total.** Ours misses 25.3, MLB's figure *with* the slow swings, but ours has almost none (.4 of 100). **On full swings ours misses about 1 of 100 too often.** The slow ones sit on low, high, far inside and far outside pitches and on breaking balls (+2 to +3 of 100 there).
+
+### 2. Where ours differs (`rule.py`; ours less MLB, 2024 2025 2026)
+By the edges of MLB's 5 10 25 50 75 90 95. The years agree within 2 in nearly every cell.
+
+| Missed of 100 | MLB 2024 | Less 2024 | Less 2026 |
+|---|---|---|---|
+| **Climb**, flat to steep | 20 21 19 17 18 32 51 67 | **+8.8 +6.1 +4.7** +2.1 -.7 **-5.5 -7.3 +5.5** | +6.6 +6.0 +4.5 +2.5 -.1 -5.0 -5.9 +4.2 |
+| Direction, other way to pull | 44 30 20 13 14 28 52 80 | -2.1 +4.7 +4.7 +2.6 +1.3 .0 -2.1 -4.3 | -2.5 +4.3 +4.7 +2.9 +1.8 +.7 -1.1 -5.2 |
+| Height, low to high | 70 46 28 16 14 20 30 41 | +2.1 +3.5 +2.3 +1.5 +1.3 +.6 -2.0 -4.5 | +.8 +.8 +.9 +1.7 +1.9 +.4 -2.3 -5.9 |
+| Own speed, slow to fast | 32 26 25 24 24 25 23 17 | -2.6 +.4 +.1 +.9 +1.7 +1.6 +.9 +4.4 | -5.5 -.2 +.5 +.8 +2.3 +2.3 +.9 +4.7 |
+| Gap under his fastball | 22 21 20 17 28 32 30 29 | +2.0 +.2 +.1 -.1 -.1 +1.5 +5.4 +8.7 | +1.1 -.2 +.1 +.1 -.1 +2.0 +5.8 +9.1 |
+
+- **Fouls:** a hitter's own slow swings foul too seldom (-3 to -6), his fast ones too often (+4); flat bats too seldom (-7 to -10). By any reading of the *pitch* fouls are within about 2, but for the inner edge (-5 to -6) and 97.6 mph up (-5).
+
+**Downstream: our balls given MLB's picking** (`weigh.py`). "Touch": weighed by MLB's chance of touching with the same bat on the same pitch. "Fair": by its chance of a fair ball.
+
+| | Ours less MLB | With MLB's touch | With MLB's fair | Closed by touch; by fair |
+|---|---|---|---|---|
+| **Direction by height, hard low fair, right** (usual miss, degrees) | 1.95 1.91 1.81 | 1.75 1.71 1.64 | **.61 .65 .67** | **10 of 100; 66** |
+| Left | 2.15 1.85 2.09 | 1.75 1.47 1.56 | 1.08 .84 .95 | 21; 53 |
+| High pitches among those, right, of 100 | +11.4 +10.3 +9.2 | +8.1 +7.0 +5.8 | +5.3 +4.5 +3.1 | 32; 58 |
+| Speed kept by his own swing speed, middle (x1000) | 19 18 26 | 18 17 24 | 17 16 23 | 7; 11 |
+| ... at the 90th | 9 8 11 | 9 8 11 | 9 8 11 | 0; 0 |
+| Hitters' spread in exit speed (MLB 2.1 this way) | -.21 -.16 -.19 | -.20 -.15 -.18 | -.16 -.13 -.11 | 5; 28 |
+| Hitters' spread in the share kept (x1000, MLB 16 to 17) | -.6 -1.7 -1.8 | +.1 -1.0 -1.1 | +.4 -.7 -.6 | 40 to 70; more |
+| Fouls off the inner edge, by kind | 6.0 5.8 6.1 | 5.3 5.1 5.5 | *the same* | 11 |
+| **Hard low balls in the wrong 5 degrees, right** | 73 73 76 | 74 73 75 | **57 57 58** | **0; 23** |
+| Left | 60 61 51 | 59 61 49 | 54 60 50 | 1; 4 |
+
+- **So the misses aren't upstream of the open rows, as 610 and 610a had it.** On *all touched* balls our direction's tie to height is already near MLB's (.4 to .8 degrees off). It breaks at the next step, foul or fair.
+- **Who keeps their speed is not a picking at all.** Neither step moves it.
+- The inner fouls: neither, too. It is what the bat does to the ball there.
+- With the camera's error at 2.5 degrees: the same (right's direction .63 .68 .67, wrong place 56 56 58).
+
+### 3. Hitters (`cause.py`)
+| Spread of misses of 100, seasons of 300 swings up | Ours | MLB 2024 2025 2026 |
+|---|---|---|
+| Whole | 5.81 | 5.95 5.88 6.10 |
+| At the same pitch and bat | **4.99** | **5.15 5.03 4.98** |
+| ... its 10 25 75 90 from the middle | -5.6 -3.1 +3.4 +6.9 | -7.0 -3.6 +3.2 +6.0; -6.9 -3.2 +3.1 +5.4; -6.1 -3.2 +3.2 +6.5 |
+
+- **The spread is right.** Ours leans a little to those who miss most; MLB's to those who miss least.
+- 🚩 **The picking by bat speed isn't.** Ours less MLB on the very same swing, his slow to fast swings, 2024 (2026 alike within 2): slow bats +2.1 .0 -1.8 -2.9; middling +3.4 +1.7 -.2 -1.6; **fast bats +5.8 +4.8 +2.2 +1.0**. So a fast bat misses too often, a slow one's hard swing too seldom. **They cancel in the total.**
+
+### 4. The cause, in the engine's words
+**A miss is decided by two things in `resolve`:** how far over or under the bat passes (`SWING.pass`, `push`) against a reach, and the reach shrinks with the *when* error alone: e^(-cost x ((tm - `at`) / 80)^2), `at` one number (-20.1 ms). **The bat's own direction and climb are drawn, but no miss reads them, and `at` doesn't know the pitch's height.**
+
+| Depth where the bat misses least, inches, low to high pitches | MLB 2024, 2025, 2026 | Ours |
+|---|---|---|
+| **Fastballs** | 29 30 39 40 44; 25 31 37 38 41; 27 26 33 38 45 | **40 38 36 35 34** |
+| **Breaking** | 26 26 31 35 36; 25 27 30 34 37; 21 24 29 35 41 | **39 37 34 30 28** |
+| **Slow** | 26 26 28 32 34; 28 22 26 32 34; 28 25 26 33 30 | **38 35 33 30 27** |
+
+- 🚩 **MLB's place moves out with height, ours moves in.** Low pitches met 17 to 23 in out: MLB misses 17, ours 36. High pitches met 38 to 46 in out: MLB 9, ours 36. High pitches met deep: MLB 30, ours 29. *Ours moves in because the depth itself is set nearer for a high pitch (`reach.low`) while `at` stays put (my reading of the code).*
+- **Climb past what the depth and the pitch say** (under -8 to past 8 degrees): MLB misses 12 17 22 27 32 33, ours 20 23 25 27 28 28.
+- *My picture (guess): MLB's bat comes up through a line, so a steep, early bat still meets a high ball and passes over a low one.*
+
+**596's four parts: the same fault or others?** Ours less MLB at the same pitch, then with the bat told too:
+
+| | Same pitch, 2024 | And same bat | So |
+|---|---|---|---|
+| **Four-seamers by strikes** | -3.4 -1.6 +1.4 | -3.2 -4.3 -2.4 | **the same**: the tilt by strikes goes; a level of -3 stays |
+| Changes and splitters by strikes | +6.5 +3.3 +1.0 | +9.1 +4.8 +2.5 | other |
+| Change-ups by gap | -.6 +2.7 +6.1 +13.2 | +2.7 +4.6 +7.4 +7.8 | partly: the tilt falls from 14 to 5; the level rises |
+| **Movement twice** (change-ups by rise) | +10.0 +3.7 +.4 -2.2 -4.2 | +12.9 +5.6 +1.8 -1.9 -5.3 | **other**, firm each year; sliders the same |
+| **High four-seamers** (3.4 ft up) | -4.3 | -6.3 | **other**, still no cause |
+
+**And foul or fair** (the step that does bend the direction's rows): at the same bat and pitch, ours stay fair by depth met +9.8 +8.0 +.2 -5.8 -4.3 -11.6 of 100, deep to far out (2026 +9.3 to -11.0). Deep bats foul too seldom, early ones too often. By launch, low balls (-20 to 0) stay fair 63 of 100, MLB's 74. *Whether that is the steer rule or the glanced ball (`hit.keep`): not split.*
+
+### 5. What cancels
+1. **Check swings against full swings** in the total of misses (1 of 100).
+2. **Flat bats against steep,** +9 against -7.
+3. **Fast bats against slow.**
+4. **Low pitches met deep (too many) against high pitches met far out (too many)** against the rest: by height alone the row looks within 3.
+5. **Deep against early** in fouls: the total of fouls is within .3.
+6. Curves and sweepers +3, change-ups +4, against four-seamers -.5: smaller once MLB's slow swings are back (+.5, +1.2, +3.4).
+
+### 6. Told and got
+| | |
+|---|---|
+| Zero within .5; the put-in change | wrong by a little (to .8); right |
+| Left out 1 to 4 of 100; under 50 mph 2 to 5, missing 40 up; +1 to 2 on the total | right but for 2024's 6.8; right; right |
+| MLB misses *more* on low pitches with the bat steep and far round | right for steep; the bigger thing, the place moving with height, I didn't tell |
+| **Direction's tie to height closes 60 up by touch** | **wrong: 10 and 21** |
+| Speed kept, under 25; inner fouls, under 30 | right (7; 11). The spread in the share kept: wrong (40 to 70) |
+| **Wrong place 71 to 62 by touch** | **wrong: nothing.** By fair, 57 |
+| Hitters within .7 | right |
+| Too early and high four-seamers partly this fault; count and movement others | **count by strikes is this fault on four-seamers; too early partly; high four-seamers not** |
+
+### 7. My decisions (Claude's defaults)
+- MLB's swings at 50 mph up are the ruler wherever the bat is read, as in every 7b2g step; the pitch's readings are also given on all swings.
+- The chances told by boosted trees (scikit-learn, installed outside the repository; not in any commit), each half of the games told by the other.
+- Two pickings, touch and fair. The brief asked for the first; it closed so little that I read the next step too.
+- A line of 610 corrected in place, marked.
+
+### 8. Not verified
+- 🚩 **MLB's depth on a *missed* swing** is where Savant says bat and ball were nearest. If that is read differently on high pitches than on low ones, part of the moving place is the camera's. The climb's row leans on the same reading.
+- The camera's error on ours is the gates' guess; bat speed's .6 is mine.
+- A hitter's stance and the park's camera aren't told to the trees.
+- "The same swing" can't hold what isn't recorded, so a row that didn't close may still be a picking by something unseen.
+- Weights ran .6 to 1.4 for touch and .4 to 1.7 for fair, 5th to 95th.
+
+### 9. What I'd do next (Claude's default, for a ruling)
+**Foul or fair before the misses' price**, since that is what bends the direction's rows: split it between the steer rule and the glanced ball. Then the misses: `at` moving with height, checked first against Savant's reading of depth on misses. No fit was made here.
+
+Proofs: lever off `7aa3cff8`, all checks passed; `g8` `eb4c1a9b`, 0 problems. The new recorder (`rec7.js`) plays the same seasons row for row; season hashes in `out/hashes.txt`.
