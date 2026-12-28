@@ -1,0 +1,7 @@
+
+#### P5n: left over 3000 to 1812 | keep -0.396 2.008 5.368 1.703 2.309 0.273 0.000 graze 15 | {'under': 1.022, 'topped': 0.843, 'bat': 1.694, 'sd': 1.757, 'A': 15.957}
+  fouls of 100 touched 50.8; glanced 34.2 | MLB 51.4 51.0 51.3
+  odd 24-25  left over 1765 | foul by depth MLB 76 59 45 40 55 71 less -3.4 -1.3 +0.2 -0.4 -0.7 +6.8 | by height, low mid high +5 +1 -1 -3 +1 +9 / -4 -1 +0 +1 -0 +5 / -6 -4 -0 -1 -10 -2 | by turn +0 -0 +9 +6 +2 -1 +5 +7 -3 -8 -7
+  2026       left over 1642 | foul by depth MLB 76 59 45 40 55 72 less -3.4 -1.2 +0.0 -0.6 -1.3 +5.9 | by height, low mid high +6 +3 -1 -5 -1 +9 / -3 -1 -0 +1 -1 +3 / -6 -3 +0 -2 -11 -1 | by turn -0 -2 +7 +4 +2 -1 +4 +8 -3 -7 -7
+   low R, 85 up, wrong 5 degrees: 60 58 63 |   low L, 85 up, wrong 5 degrees: 46 51 50 |   mid R, 85 up, wrong 5 degrees: 35 49 38 |   mid L, 85 up, wrong 5 degrees: 36 41 42 |   air R, 85 up, wrong 5 degrees: 34 41 33 |   air L, 85 up, wrong 5 degrees: 22 34 35 |
+  fair balls by launch (-20 0 10 25 40 60) ours 12.0 18.4 12.8 19.2 16.7 13.9 6.9 was 10.8 18.6 13.7 20.7 17.2 12.7 6.3 MLB 10.8 18.7 13.7 22.0 17.5 11.2 6.1 / 10.5 18.8 13.9 22.1 17.7 10.9 6.0 / 10.2 18.7 13.8 22.1 17.6 11.3 6.3

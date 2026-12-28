@@ -1,0 +1,6 @@
+
+#### lean: left over 2619 to 1929 | keep -0.032 1.529 2.675 1.676 1.835 0.398 0.074 graze 15 | {}
+  fouls of 100 touched 52.8; glanced 40.5 | MLB 51.4 51.0 51.3
+  odd 24-25  left over 2060 | foul by depth MLB 76 59 45 40 55 71 less -4.5 +0.4 +3.8 +2.2 -1.5 +8.3 | by height, low mid high +5 +4 +3 -2 -1 +10 / -5 +1 +4 +4 -1 +7 / -7 -3 +3 +2 -9 +1 | by turn +1 +2 +14 +9 +1 -1 +8 +11 -1 -6 +2
+  2026       left over 1908 | foul by depth MLB 76 59 45 40 55 72 less -4.5 +0.5 +3.7 +2.0 -2.1 +7.5 | by height, low mid high +6 +6 +4 -3 -2 +11 / -4 +1 +4 +4 -1 +5 / -7 -2 +3 +2 -10 +2 | by turn +0 +1 +12 +7 -0 -2 +8 +12 -0 -5 +3
+   low R, 85 up, wrong 5 degrees: 72 72 76 |   low L, 85 up, wrong 5 degrees: 58 60 46 |   mid R, 85 up, wrong 5 degrees: 61 60 49 |   mid L, 85 up, wrong 5 degrees: 54 60 43 |   air R, 85 up, wrong 5 degrees: 48 50 40 |   air L, 85 up, wrong 5 degrees: 52 49 44 |

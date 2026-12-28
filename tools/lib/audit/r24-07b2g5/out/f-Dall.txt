@@ -1,0 +1,7 @@
+
+#### Dall: left over 3004 to 1457 | keep -0.571 3.170 29.781 1.400 3.958 0.555 0.008 graze 15 | {'under': 1.2, 'topped': 0.809, 'bat': 1.36, 'sd': 2.046, 'at': -3.915, 'sturned': 0.158, 'lost': -0.017, 'turned': 2.196, 'inside': 20.536, 'A': 18.301}
+  fouls of 100 touched 51.2; glanced 29.3 | MLB 51.4 51.0 51.3
+  odd 24-25  left over 1418 | foul by depth MLB 76 59 45 40 55 71 less -1.8 -0.2 +0.1 +0.7 -1.4 +5.3 | by height, low mid high +6 +2 -1 -3 -2 +7 / -2 +0 +0 +2 -1 +4 / -4 -2 -1 +0 -7 -2 | by turn -1 -4 +6 +6 +3 -1 +3 +5 -4 -5 +2
+  2026       left over 1295 | foul by depth MLB 76 59 45 40 55 72 less -1.9 -0.2 -0.1 +0.4 -2.0 +4.5 | by height, low mid high +7 +4 -0 -4 -3 +8 / -1 -0 -0 +2 -1 +2 / -4 -2 -1 -0 -8 -0 | by turn -1 -5 +4 +5 +3 -1 +3 +6 -3 -5 +2
+   low R, 85 up, wrong 5 degrees: 52 50 55 |   low L, 85 up, wrong 5 degrees: 56 58 53 |   mid R, 85 up, wrong 5 degrees: 29 41 33 |   mid L, 85 up, wrong 5 degrees: 26 33 29 |   air R, 85 up, wrong 5 degrees: 41 46 41 |   air L, 85 up, wrong 5 degrees: 38 42 40 |
+  fair balls by launch (-20 0 10 25 40 60) ours 12.7 18.6 12.6 19.0 17.0 14.0 6.2 was 19.4 15.5 8.7 18.4 15.5 15.0 7.5 MLB 10.8 18.7 13.7 22.0 17.5 11.2 6.1 / 10.5 18.8 13.9 22.1 17.7 10.9 6.0 / 10.2 18.7 13.8 22.1 17.6 11.3 6.3

@@ -29264,6 +29264,7 @@ Savant's launch is whole degrees, rounded to the nearest (checked here: all 226,
 - **Checks after the merge:** nothing in `js/`; the tree searched for merge markers, none; `state.md`: 55 lines out, all of them the doubled 608.
 
 
+
 ## 610. Step 7b2g4: the direction's shape (paper). **No sheet. The cause I told was wrong: it is mostly not `SWING.steer`. MLB's hitters top more balls the farther the bat already points to the pull side, and ours hardly do.** Two words that exist already (`SWING.along.climb`) mend that tie and take right-handers from 71 70 73 to 53 52 56 of 1,000 in the wrong place; left-handers barely move, soft balls get a little worse, and strikeouts rise by .5 of 100 batters. 🚩 **Low balls through did not fall to 182 to 185: 196.9 to 199.2.** (Dec 28, 2026; a cloud session on `claude/r24-07b2g1b`; paper, nothing in `js/`)
 
 Folder `tools/lib/audit/r24-07b2g4/`; told numbers first, 4ebcef12. "Wrong place": of 1,000 balls, how many would have to change their 5 degrees. Hard low balls: 85 mph up, under 9.5 (ours rounded). Scratch seeds 104 to 107.
@@ -29308,6 +29309,7 @@ Folder `tools/lib/audit/r24-07b2g4/`; told numbers first, 4ebcef12. "Wrong place
 
 - So our hard low fair balls come from bats 1.5 and 1.2 degrees short of the pull side in the middle, while over all swings the direction is right within .4.
 - **By kind** (bat's direction, middle, right and left): fastballs -1.3 -1.4, sinkers -1.5 -.8, cutters -1.2 -2.4, breaking -1.4 -1.2, changes and splitters +1.3 +1.0. By side of the plate -.6 to -1.7, all alike. Early and late: within 1.4.
+
 
 - 🚩 **By height, a second fault: high pitches -2.6 -2.5, low ones +2.1 +2.5, and 44 of 100 of these balls come off high pitches (MLB 33 34).** On all swings our tie to height is nearly MLB's; on MLB's *touched* balls the bat's climb hardly changes with height at the low end, on ours it does. **[Corrected in 616: this row is on *fair* balls. On all touched balls our direction's tie to height is near MLB's, and the misses are not what bends it; which touched balls stay fair is.]** *My reading: MLB's misses pick out the odd swings and ours don't. Giving our balls MLB's direction by height too did not mend more (50, 51), so it isn't the shape's cause.*
 
@@ -29542,6 +29544,7 @@ Done in 604 part 9 (63ec2da8), added after your merge: no gated row moves enough
 - **592a's practice, met (the builder's count, `hb10`, seed 104):** `clean` drawn once on each of 26,937 hits an outfielder picked up, `luck` once on each of 679 throws at a runner, neither on any other ball; `dear` only with a runner on second under two out; with `hits` null neither draw anywhere.
 - 🚩 **To know (the builder's note), and it may be why double plays fell (611b):** with `hits` on, `arrive` serves every runner, so **the clock's curve and `round` move runners on ground balls to the infield too** (the sheet's point 1 has it so). The B gates don't read that. **Added to 7b2r5n:** what the curve does to force plays, double plays and infield hits, against `h8`, and against MLB's time from first to second where the files give one.
 - **The verdict (seeds 585 to 590) is not played yet:** 611b.
+
 
 ## 616. Step 7b2g3: which swings miss (paper). **Our misses are picked wrongly, and the cause has a name: in MLB the best place to meet a high pitch is farther out front, and ours has it the other way round. But that picking bends almost none of the open rows. Which *touched* balls stay fair bends the direction's.** 🚩 My 610 sent us here on a wrong word: its row was fair balls, not touched ones (Dec 28, 2026; a cloud session on `claude/r24-07b2g1b`; paper, nothing in `js/`)
 
@@ -30240,3 +30243,107 @@ Nothing in `js/`: `git diff` against the work branch shows none, so the game's t
   4. **Not sized, and waiting with it:** `BALL.miss`, `legs.wall`, `miss.wall`, the 36 cells by time and distance; the outfield's steps after them.
 - **Played, as a check only:** the failed candidate with today's fences: homers -.227, runs -.33 a team-game. *That is what a level would have cost.*
 - **Told and got (mine):** none written for 617. *A lapse: I write them before the next report of this size.*
+
+## 619. Step 7b2g5: foul or fair (paper). **The cause is found and it is one word: our glance (`hit.keep`) reads how far under the ball the bat was, never where the bat points. MLB's undercut balls go foul by both. One number, played with `cA`, takes the fouls' shape by depth from -10 -7 0 +5 +3 +10 of 100 to -3 0 +2 +2 -2 +6. But it does not move the low balls in the wrong place: my hope for them, and 616's, was wrong.** No sheet (Dec 28, 2026)
+Files: `tools/lib/audit/r24-07b2g5/` (told first in `plan.md`, pushed before any reading). Nothing in `js/`; the lever is in `lever.patch`, played in a scratch copy only. Fitted on seeds 116 to 119, read on 104 to 107.
+
+### 1. First row asked: exit speed's true spread between hitters (mph; MLB 2.32, 2026 2.37)
+`g8` 1.94; `cA` -.07 (error .05); **the candidate -.06 (.04); both -.05 (.03).** Small and at the edge of luck, but every form tried today came out lower (six of six). It was short before and stays short.
+
+### 2. The ruler and what a foul holds
+- **Controls (measured):** ours against ours .4 of 100 a cell (66 cells, turn by depth); MLB year against year .8; ours against MLB 10. Deep fair balls made foul, 3.3 and 4.9 of 100: read 4.1 and 5.2, of which .8 and .3 is the zero's own.
+- **An MLB foul holds an exit speed and a launch 88 of 100 times (11.3, 12.4, 12.3 have nothing) and never a direction.** *610 and my plan said 99: wrong.* The missing ones are picked: low pitches (22 to 25 of 100), steep and fast bats (14 to 20), against 6 to 9 for flat and slow ones. No filled-in pairs of numbers were found. Every fit was made with them shared out among like fouls, and once with all of them put at the edge of the ball: the answer stands.
+
+### 3. The split, fouls of 100 touched by depth met (17 23 30 38 46 in edges), 2025
+| | flush (turn within 10) | undercut | topped | nothing written |
+|---|---|---|---|---|
+| MLB | 3 2 3 4 7 11 | 63 48 31 17 11 12 | 2 3 6 14 29 39 | 7 6 5 6 8 10 |
+| ours | 3 2 2 4 10 11 | 57 44 33 24 17 8 | 6 7 9 16 32 62 | none |
+| of ours, glanced | 1 2 2 2 3 1 | 35 33 29 23 14 5 | 5 6 7 10 18 39 | |
+| of ours, steered | 2 0 0 2 7 10 | 22 11 5 2 2 3 | 1 1 2 6 15 23 | |
+
+(Turn: launch less the bat's climb.) 74 of 100 of our fouls are glanced. **MLB's cannot be told apart by rule; only by what the foul shows.** What that says:
+- **Deep: the undercut balls carry it.** Flush balls met deep are right (3 and 3), so the direction the steer rule gives a clean hit there is right.
+- **Far out: the topped balls** (62 against 39), glanced and steered alike. **A little early, flush balls foul 2 of 100 touched too often: that part is the steer rule's.**
+- By height: topped too often at every height (38 against 30 lowest, 4 against 1 highest), undercut too often on low pitches (11 against 9; 17 against 13).
+
+### 4. The cause (measured)
+Turn at which half the undercut balls are foul, by where the bat points (-21 -11 0 13 25, + pull): **MLB 11 23 34 48 54 (each year within 1); ours 1 22 30 38, then none.** Inside one depth it still moves with direction (30 inches: 34 41 45), so depth alone is not the reason. In words: getting under the ball sends it the other way; a bat already pointing the other way loses it over the line, a pulling one keeps it. `resolve` draws the glance from inches alone; only the steer rule knows direction, and it sees only what was not glanced.
+- **With the word against without it:** left over (foul or fair, direction, launch), glance refitted 3,724 without, 2,644 with; glance and steer rule refitted 3,198 without, 2,528 with. The same word for topped balls comes out at nothing.
+- *What the bat physically does there is a guess; that MLB's fouls read both is measured.*
+- **610's tie sits beside this, not inside:** `cA` moves which balls are topped, this moves which undercut ones stay. Played together both gains hold.
+
+### 5. The candidate: `hit.keep` -.203, 1.641, 3.982, 1.521, 1.849, and the new .212 (every 10 degrees of pull, 21 of 100 wider)
+| | MLB 24 25 26 | `g8` | `cA` | candidate `cH` | both `cHA` |
+|---|---|---|---|---|---|
+| fouls by depth, 2025's: 76 59 45 40 55 72 | | 66 52 45 45 58 81 | 70 54 45 45 59 81 | 70 56 46 41 53 78 | **74 59 47 42 54 78** |
+| fouls of 100 touched | 51.5 | 51.2 | 52.2 | 50.8 | 52.0 |
+| low balls (-20 to 0) fair | 74 74 73 | 64.0 | 63.1 | 66.7 | 65.8 |
+| hard low, wrong 5 degrees, right | | 71 70 73 | 53 52 56 | 68 68 71 | 52 53 55 |
+| the same, left | | 57 59 53 | 53 57 49 | 57 60 52 | 51 58 48 |
+| hard flies, right | | 68 60 76 | 76 67 85 | 46 39 47 | **50 39 53** |
+| hard flies, left | | 64 66 67 | 71 73 75 | 32 34 38 | **33 31 37** |
+| soft flies, left (worse) | | 61 54 64 | 67 60 67 | 75 70 60 | 67 67 64 |
+| pair gates failing, 2024-25 / 2026 | | 11 / 9 | 11 / 11 | 9 / 10 | 10 / 10 |
+| K a hundred PA | | 22.84 | 23.32 | 22.55 | 23.10 |
+| runs | | 4.43 | 4.43 | 4.38 | 4.42 |
+| low balls through of 1,000, less `g8` (error) | | 196.9 | +2.3 | -1.6 (.6) | -.6 (.9) |
+| outs of 100 / infield hits, less `g8` | | 71.7 / 68.7 | | +.3 / -1.3 | 0 / -.1 |
+| launch's spread between hitters | 4.19 (2026 4.28) | 4.03 | 4.06 | 4.44 | 4.43 |
+| fair balls' exit speed, wrong of 100 | | 2.8 | 2.9 | 3.7 | 3.7 |
+
+Fair balls' launch holds (over 50: 10.9, 10.9, 10.6 of 100). The pair gates' moves are luck: they read the bat, which this doesn't touch.
+
+### 5b. The same rows written the way MLB's are (ruling 615a: infielders' balls on their 15 ft squares; `written.py`, every ball of 24 seasons matched)
+| of 1,000 in the wrong 5 degrees, 2024 25 26 | `g8` | `cA` | `cH` | `cHA` |
+|---|---|---|---|---|
+| hard low, right: exact | 70 70 73 | 52 52 56 | 68 68 70 | 52 53 55 |
+| **written as MLB's** | **79 79 83** | **65 59 69** | **77 76 80** | **67 61 70** |
+| hard low, left: exact | 56 59 53 | 54 57 50 | 56 60 52 | 51 58 48 |
+| **written as MLB's** | **64 68 65** | **58 65 58** | **61 66 61** | **55 64 55** |
+
+- **Touched: only low balls' wrong 5 degrees,** 3 to 15 worse. So 610's 52 to 56 for `cA` reads 59 to 69; its gain stays (14 to 20 right, 3 to 7 left). `cF`'s 52 49 52 reads 62 55 62.
+- **Not touched:** line drives and flies (within 1); the middle direction by the pitch's height (within .5 degrees); balls within 5 degrees of a line (within 6 of 1,000, low balls only); every foul-or-fair row (a foul has no mark). No comparison between candidates changes.
+- By the way, hard flies within 5 degrees of the other line, right: 36 of 1,000 on `g8`, 26 with the word, MLB 20 24 17.
+
+### 6. What cancels
+- **Direction against launch.** Refit the steer rule with the word and hard low balls reach 52 49 52 (with `cA` 45 40 46), **but 15 of 100 fair balls go up past 50 degrees against 11, and runs fall to 4.01: refused (`cF`).** Weigh launch in the same fit and low balls go back to 93. So today's launch matches MLB partly because the wrong balls are kept: **who is met how far off center (`hit.broad`, `hit.top`, the slip) must be fitted again together with this.**
+- Deep against far out in fouls; topped (too many) against undercut (too few) among deep ones; hard flies better against soft flies worse; `cA`'s extra strikeouts against this one's fewer.
+
+### 7. Told and got
+1. Ruler held; the missing fouls told 5 to 10 of 100, got 11 to 12, with nothing written rather than filled in. 2. "The steer rule carries most of both ends": **wrong**; undercut balls deep, topped ones far out, both rules in each. 3. "The cause is in `steer`": **wrong**, it is the glance. 4. Both ends cut by half: deep yes, far out no (+10 to +6); hard low balls right told 62, got 68: **wrong**; exit spread within .03: got -.06; strikeouts within .2: got -.3. 5. Not every gate at once: right.
+
+### 8. A fault of mine, found and mended
+**My replay called every ball past a line a foul; one that is caught is a ball in play, in MLB's files and in ours.** Past 60 degrees it told 53 fouls where the game plays 24. It bent the first two fits: `cF` and a first glance-only one (`cG`, runs 4.24). Found because `cG` played 1.6 fouls of 100 off its fit. Mended, the replay reads 21.55 against the game's 21.72 (by depth within 4 deep, 1 elsewhere), and all of section 4 was run again. `cF`'s direction and launch are as *played*, so they stand; its numbers are not to be used. In `out/`, the `f-P*` files are the good fits, the other `f-*` the old ones.
+
+### 9. My own decisions (Claude's defaults)
+- **Three candidates read, not one:** the first broke launch, the second was bent by my fault. So `cH` is **not a blind read** of 104 to 107, though it was fitted on none of them.
+- **The fit saw fair balls' direction and launch as well as foul or fair:** the brief said never on the shape. Foul or fair alone lets pop-ups in. Hard flies' direction is therefore partly fitted (on MLB's even games of 2024-25; it holds in 2026).
+- The word is for undercut balls only: the topped half fitted to nothing.
+
+### 10. Not verified
+Whether depth itself, not only direction, belongs in the word; why topped balls far out foul too often; the exit speed row's rise (2.8 to 3.7); whether the balls with nothing written lean one way; MLB's camera error put on ours is still a guess.
+
+### 11. What a sheet would hold, and what's next (for a ruling)
+A sheet: `hit.keep` with six numbers, one line in `resolve`, with or without `cA`. **Not every gate is reached at once:** ten or so pair gates, exit speed's spread and the low balls stay open. **I'd keep the word and not build it alone (Claude's default):** next, one joint fit of how far off center the bat meets the ball, this glance and the steer rule, read on launch and direction together. That is where the low balls' 52 and right run scoring would have to come from at once.
+
+Proofs: lever off `7aa3cff8`, all checks passed; `g8` `eb4c1a9b`; `cH` `d6790ee9`, `cHA` `db58ed6a`, 0 problems each. Season hashes: `out/hashes.txt`.
+
+### 619a. The architect's ruling on 619: accepted. **The cause of the fouls' shape is found (measured): our glance (`hit.keep`) reads only how far off center the ball was met, never where the bat points; MLB's undercut balls go foul by both. The word that mends it is kept and not built alone. And a deeper pair is uncovered: our launch matches MLB's partly because the wrong balls are kept fair** (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`; no sheet).** Told first; the ruler held (ours against ours .4 of 100 a cell; a known change read as itself less the zero's .3 to .8).
+- **What is measured:**
+  - **The turn at which half the undercut balls go foul, by where the bat points** (other way to pull): **MLB 11 23 34 48 54 degrees, each year within 1; ours 1 22 30 38, then none.** Getting under the ball sends it the other way: a bat already pointing that way loses it over the line, a pulling one keeps it.
+  - **With the one word** (and `cA`): fouls by depth less MLB's -10 -7 0 +5 +3 +10 → -3 0 +2 +2 -2 +6 of 100; hard flies in the wrong 5 degrees 68 60 76 → 50 39 53 of 1,000 (right), 64 66 67 → 33 31 37 (left).
+  - **It doesn't move the hard low balls** (68 68 71 alone). My 616a hoped it would: wrong. Refitting the steer rule too does (52 49 52), **but then 15 of 100 fair balls go up past 50 degrees against 11 and runs fall to 4.01: the session refused it. Right.**
+  - **An MLB foul holds a speed and launch 88 of 100 times, not 99,** and the ones with nothing are picked (low pitches, steep and fast bats). Every fit was run both ways about them.
+  - **Written Savant's way (615a):** only the low balls' wrong 5 degrees moves (`g8` 70 70 73 → 79 79 83; `cA` 52 52 56 → 65 59 69); `cA`'s gain stays; no comparison between candidates changes.
+  - **Exit speed's spread between hitters: 1.94 (MLB 2.32), lower with all six forms tried today** (-.05 to -.07, each at the edge of luck). It was short before and stays short: its cause is not here (who keeps their speed; the collision's outside question).
+- 🚩 **The pair this uncovers (the session's finding, and the weightiest line of the report):** direction and launch cancel. **Today's launch of fair balls matches MLB's partly because balls that should be foul are kept.** The words that say how far off center the bat meets the ball (`hit.keep`'s place, `broad`, `top`, the slip) were sized on *fair* balls (511, 535, 536): on survivors (610a). Mend the keeping and the launch moves.
+- **The session's own departures, said by itself and accepted as said:** three candidates were read on seeds 104 to 107, so `cH` is not a blind read; the fit saw fair balls' direction and launch, against the brief's "never on the shape" (foul or fair alone let pop-ups in); its replay counted caught fouls as fouls (found by itself, mended, everything rerun). **So `cH`'s numbers are sizes seen, not a verdict.**
+- **Ruled: not a joint fit read on launch and direction together (the session's proposal): that fits several words to the rows that judge them.** In its place a chain, each link sized on its own cause and on nothing else, step 7b2g6 (brief `07b2g6-chain-on-touched.md`, report 625):
+  1. **How far off center the bat meets the ball: from the turn (launch less the bat's climb) of *all touched balls*, fair and foul together,** with the 12 of 100 fouls that hold nothing bounded both ways. No foul-or-fair, no direction.
+  2. **The glance: the chance of a foul by turn and by where the bat points** (619's table), given link 1. Nothing else.
+  3. **The steer rule: a fair ball's direction by where the bat points and the turn,** given links 1 and 2.
+  4. **Then put together once and read blind** on rows no link was sized on: fair balls' launch as a whole shape, pop-ups, direction by hand (exact and written Savant's way), fouls by depth, strikeouts, exit speed's fit and spread, the pair gates, low balls through. **If a row misses, the link that fails is named; nothing is refitted on the row.**
+- **For the owner, when a sheet exists (flagged before, 610a):** this would be either the direction's third and last try or a second revision of the working bat.
+- **Told and got (mine, 616a):** "foul or fair bends the direction": right for flies, wrong for the hard low balls.
