@@ -1,0 +1,12 @@
+# 7b2h6 (602), 5: the ball's drag, read off the pitch and not off the hit: four-seamers that were put in play, 2024 to 2026 (Nathan's way: the slowing along the path over the speed squared; air taken as standard).   python3 -I -W ignore drag.py
+import pandas as pd,numpy as np,glob; from multiprocessing import Pool
+C='game_pk game_date home_team pitch_type type vx0 vy0 vz0 ax ay az release_speed release_extension pfx_x pfx_z game_type'.split()
+def one(f): d=pd.read_csv(f,low_memory=False,encoding='utf-8-sig',usecols=C); return d[(d.type=='X')&d.pitch_type.eq('FF')&(d.game_type=='R')]
+if __name__=='__main__':
+    with Pool(4) as P: d=pd.concat(P.map(one,sorted(glob.glob('/root/w/bip/bip-*.csv'))),ignore_index=True).drop_duplicates()
+    d=d.dropna(subset=['vx0','ay','az']); d=d[d.home_team!='COL']; g=32.174; vy=-np.sqrt(d.vy0**2-2*d.ay*(50-17/12)); t=(vy-d.vy0)/d.ay; V=np.c_[(2*d.vx0+d.ax*t)/2,(2*d.vy0+d.ay*t)/2,(2*d.vz0+d.az*t)/2]; v=np.sqrt((V**2).sum(1)); A=np.c_[d.ax,d.ay,d.az+g]; k=-(A*V).sum(1)/v**3; d['cd']=k/.005383*(1.225/1.194)*.97; d['y']=d.game_date.str[:4].astype(int); d['m']=d.game_date.str[5:7].astype(int).clip(4,9); d=d[d.cd.between(.2,.5)]
+    W=lambda x:'%.4f (%.4f)'%(x.mean(),x.std()/np.sqrt(max(1,len(x)))); hold=d.home_team.isin(['MIA','HOU','TEX','AZ']); mv=d.home_team.isin(['TB','ATH'])
+    print('drag of four-seamers put in play (only differences count), by year: all but Tampa Bay, Athletics, Denver | roofs mostly closed (MIA HOU TEX AZ)'); [print('  ',y,len(d[d.y==y]),W(d.cd[(d.y==y)&~mv]),'|',W(d.cd[(d.y==y)&hold])) for y in (2024,2025,2026)]
+    print('by month 3/4 5 6 7 8 9'); [print('  ',y,' '.join('%.4f'%d.cd[(d.y==y)&(d.m==m)&~mv].mean() for m in range(4,10)),'| roofs',' '.join('%.4f'%d.cd[(d.y==y)&(d.m==m)&hold].mean() for m in range(4,10)),'(error .001)') for y in (2024,2025,2026)]
+    f=pd.read_pickle('/root/w/h6/pair.pkl'); f=f[(f.park!='COL')&f.la0.between(20,40)&(f.ev0>=92)&~f.park.isin(['TB','ATH'])].copy(); f['x']=f.B.clip(-60,60); f['m']=f.mo.clip(4,9); a=d[~mv].groupby(['y','m']).cd.mean(); b=f.groupby(['y','m']).x.mean(); n=f.groupby(['y','m']).x.size(); z=pd.concat([a,b],axis=1).dropna(); z['w']=z.index.get_level_values(1)
+    print('18 months: carry against drag, r %.2f, %.1f ft for .01 of drag; within each month of the year (warmth out) r %.2f, %.1f ft'%(z.corr().iloc[0,1],np.polyfit(z.cd,z.x,1)[0]*.01,*(lambda u:(u.cd.corr(u.x),np.polyfit(u.cd,u.x,1)[0]*.01))(z[['cd','x']]-z.groupby('w')[['cd','x']].transform('mean'))))

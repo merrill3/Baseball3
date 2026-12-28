@@ -1,0 +1,10 @@
+feet a homer reads longer than the same ball that stays in (error)
+  made world, nothing put in                     -1.16 (0.60, six worlds) | true at these fences +0.00
+  made world, balls that stay in read 5 ft up    +4.30 (0.60, six worlds) | true at these fences +5.46
+  made world, homers written 4 ft long           +2.84 (0.60, six worlds) | true at these fences +4.00
+  MLB all                  +0.52 (0.81) | 57576 balls
+  MLB 2024                 -0.41 (1.52) | 17933 balls
+  MLB 2025                 -0.52 (1.62) | 18722 balls
+  MLB 2026                 +2.96 (1.63) | 17828 balls
+  MLB launch 18 to 27      -0.82 (1.52) | 27390 balls
+  MLB launch 28 to 42      +1.08 (0.98) | 29934 balls
