@@ -1,0 +1,3 @@
+// 7b2p (552), paper: who is made with which kind, twelve new leagues, by the levers (who throws what is not this step's, so a shift is told).   LEVERS="$(cat arms/X.json)" B3_TWEAK=../r24arch/tweak.js node kindsmade.js
+const {loadCore}=require('../../load.js'),B3=loadCore(),n={};let N=0,v=0;for(let s=1;s<=12;s++){const L=B3.league.create(s);for(const t of L.teams)for(const p of t.org.starters.concat(t.org.relievers)){N++;v+=B3.ratings.hooks(p).pit.velo;for(const k of p.pitches)n[k]=(n[k]||0)+1;}}
+console.log(N,'pitchers, mean fastball',(v/N).toFixed(2),Object.entries(n).map(([k,x])=>k+' '+(100*x/N).toFixed(1)).join(' '));

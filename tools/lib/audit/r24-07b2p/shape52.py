@@ -2,7 +2,7 @@
 #   python3 -W ignore shape52.py MLB|547d     (547d: its printed tables, before MLB's files are here)
 import sys,json,os,numpy as np,pandas as pd; from scipy.optimize import minimize
 P=[10,25,50,75,90]; KD=['four-seam','sinker','cutter','slider','sweeper','curve','change','splitter']; C=[None,'SI','FC','SL','ST','CU','CH','FS']; H=os.path.dirname(os.path.abspath(__file__))
-r=np.random.default_rng(3); N=400000; z=np.clip(r.standard_normal(N),-3,3); A=94.4+2.25*r.standard_normal(N); e=r.standard_normal(N)*.12   # e: what 50 to 700 pitches leave of his own scatter
+r=np.random.default_rng(3); N=150000; z=np.clip(r.standard_normal(N),-3,3); A=94.4+2.25*r.standard_normal(N); e=r.standard_normal(N)*.12   # e: what 50 to 700 pitches leave of his own scatter
 def lean(z,k): return z if abs(k)<1e-6 else (np.exp(k*k/2)-np.exp(-k*z))/np.sqrt(np.exp(k*k)*(np.exp(k*k)-1))
 def pct(k,m,s,l): return np.percentile((0 if k==6 else -(m/94.4)*(A-94.4))-m+s*lean(z,l)+e*(k!=1),P)
 def fit(k,T,W,free,l0=0):
@@ -19,4 +19,4 @@ if __name__=='__main__':
         for n,fr,l in (('even',0,0),('leaning',1,0)):
             x,c,q=fit(k,T,W[k],fr,l); print('          %-7s %s   mean step %.2f (share %.4f), spread %.2f, lean %.2f | farthest %.2f of its width'%(n,f(q),-x[0],1-x[0]/94.4,x[1],x[2],np.abs((q-T)/W[k]).max()))
     print('one lean for every kind: worst of its width, by kind'); 
-    for l in (.1,.15,.2,.25,.3,.35): print('  %.2f'%l,' '.join('%s %.2f'%(C[k],np.abs((fit(k,np.array(M[k]),W[k],0,l)[2]-M[k])/W[k]).max()) for k in range(1,8)))
+    for l in (.15,.2,.25): print('  %.2f'%l,' '.join('%s %.2f'%(C[k],np.abs((fit(k,np.array(M[k]),W[k],0,l)[2]-M[k])/W[k]).max()) for k in range(1,8)))

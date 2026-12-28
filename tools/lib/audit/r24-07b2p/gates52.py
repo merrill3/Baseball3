@@ -14,7 +14,7 @@ def rows(name,ys=None,boot=True):
     # by pitches: every pitch of his at his own rested fastball (547d's row)
     al=a.assign(x=a.A*a.n).groupby(['id','sp'])[['n','x']].sum().reset_index()
     u=d[d.k==0].groupby(['yr','pitcher','sp']).v.agg(['mean','size']).reset_index(); u=u[u['size']>=50]; u['id']=u.pitcher.astype('int64')*10000+u.yr
-    S=a.assign(st=a.r-a.n*a.A).groupby(['id','k'])[['st','n']].sum(); S=S[S.n>=50]; S['s']=S.st/S.n; S=S.reset_index()
+    S=a.assign(st=a.r-a.n*a.A).groupby(['id','k'])[['st','n']].sum(); S=S[S.n>=50]; S['s']=S.st/S.n; S=S.reset_index(); S['A']=S.id.map(a.groupby('id').A0.first())
     y=d[d.k>=0].copy(); g=y.groupby(['yr','game_pk','pitcher','k']).v; y['w']=(y.v-g.transform('mean'))**2; y['one']=1/g.transform('size'); y['id']=y.pitcher.astype('int64')*10000+y.yr
     y=y[y.one<1]; W=y.groupby(['id','k']).agg(ss=('w','sum'),n=('w','size'),gr=('one','sum')).reset_index(); W['df']=W.n-W.gr
     sets=[al,u,S,W]; ids=[who(t.id) for t in sets]; allp=np.unique(np.concatenate(ids)); ix=[np.searchsorted(allp,i) for i in ids]
@@ -41,7 +41,7 @@ def rows(name,ys=None,boot=True):
 def width(b):
     m,o=pd.read_pickle('/root/w/v/g-mlb.pkl'),pd.read_pickle('/root/w/v/g-%s.pkl'%b); W={}
     for k in range(1,8):
-        for p in P: n='step %s %d'%(KD[k],p); W[n]=round(max(2*float(np.hypot(m['e'][n],o['e'][n])),.05),2)
+        for p in P: n='step %s %d'%(KD[k],p); W[n]=round(min(.8,max(2*float(np.hypot(m['e'][n],o['e'][n])),.2)),2)   # 547d's widths: .2 to .8
     W.update({'rest all':.2,'rest SP':.3,'rest RP':.3,'RP less SP':.3,'FF SP 10':.5,'FF SP 50':.3,'FF SP 90':.5,'FF RP 10':.4,'FF RP 50':.2,'FF RP 90':.4})
     W.update({'inside '+n:.1 for n in KD+['fastballs','the rest']}); json.dump(W,open(H+'/out/widths.json','w'),indent=1); return W
 if __name__=='__main__':
