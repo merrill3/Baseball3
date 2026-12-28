@@ -1,0 +1,202 @@
+one of 100 plays: MLB error at 50: 1.3 of 1,400
+ON 1
+  MLB    12713 | home  0.0 third  0.0 second 75.0 first 21.5 none  3.5 | two 46.4
+  hb15   16217 | home  0.0 third  0.0 second 89.9 first  9.7 none  0.4 | two 47.3
+  hbf    16320 | home  0.0 third  0.0 second 86.7 first 13.0 none  0.3 | two 47.0
+ON 12
+  MLB     4212 | home  0.0 third  6.2 second 68.7 first 20.5 none  4.6 | two 44.2
+  hb15    5086 | home  0.0 third 44.1 second 48.3 first  6.6 none  1.0 | two 27.3
+  hbf     5085 | home  0.0 third  7.7 second 80.3 first 11.5 none  0.4 | two 47.7
+ON 13
+  MLB     1653 | home 12.2 third  0.0 second 62.6 first 18.1 none  7.0 | two 37.4
+  hb15    1825 | home  0.5 third  0.0 second 89.7 first  9.4 none  0.4 | two 46.5
+  hbf     1874 | home  0.6 third  0.0 second 85.2 first 13.8 none  0.5 | two 47.2
+ON 123
+  MLB     1401 | home 22.3 third  3.6 second 52.5 first 16.0 none  5.6 | two 39.5
+  hb15    1657 | home 36.5 third 18.1 second 37.5 first  6.2 none  1.8 | two 21.5
+  hbf     1563 | home 18.7 third  4.4 second 66.9 first  9.1 none  0.8 | two 43.6
+MLB 2024 1: 0 0 76 21 3 47 12: 0 6 70 19 5 45 13: 11 0 67 15 7 40 123: 19 4 56 16 5 40
+MLB 2025 1: 0 0 74 22 4 46 12: 0 6 69 22 4 44 13: 12 0 61 21 7 35 123: 24 3 50 17 5 38
+MLB 2026 1: 0 0 75 22 3 46 12: 0 7 68 21 5 43 13: 14 0 61 18 8 37 123: 23 4 51 15 6 40
+ON 1 by who has it
+1   MLB      909 | home  0.0 third  0.0 second 47.0 first 47.6 none  5.4 | two 30.5
+1   hb15    1374 | home  0.0 third  0.0 second 93.4 first  6.6 none  0.1 | two 64.1
+1   hbf     1326 | home  0.0 third  0.0 second 63.7 first 36.3 none  0.0 | two 52.7
+2   MLB       99 | home  0.0 third  0.0 second 15.2 first 80.8 none  4.0 | two  5.1
+2   hb15       9 | home  0.0 third  0.0 second 44.4 first 55.6 none  0.0 | two  0.0
+2   hbf        6 | home  0.0 third  0.0 second 50.0 first 50.0 none  0.0 | two  0.0
+3   MLB     1615 | home  0.0 third  0.0 second 64.8 first 31.3 none  3.9 | two 35.6
+3   hb15    1623 | home  0.0 third  0.0 second 91.1 first  8.8 none  0.1 | two 37.2
+3   hbf     1616 | home  0.0 third  0.0 second 77.0 first 22.6 none  0.4 | two 37.8
+4   MLB     3645 | home  0.0 third  0.0 second 77.1 first 20.0 none  2.9 | two 45.5
+4   hb15    4714 | home  0.0 third  0.0 second 87.2 first 12.2 none  0.6 | two 48.4
+4   hbf     4791 | home  0.0 third  0.0 second 88.5 first 11.2 none  0.3 | two 48.5
+5   MLB     2921 | home  0.0 third  0.0 second 76.9 first 19.5 none  3.7 | two 45.5
+5   hb15    3600 | home  0.0 third  0.0 second 88.7 first 10.8 none  0.5 | two 33.9
+5   hbf     3700 | home  0.0 third  0.0 second 89.2 first 10.3 none  0.5 | two 36.0
+6   MLB     3524 | home  0.0 third  0.0 second 85.0 first 11.7 none  3.2 | two 58.5
+6   hb15    4897 | home  0.0 third  0.0 second 92.1 first  7.7 none  0.2 | two 54.8
+6   hbf     4881 | home  0.0 third  0.0 second 92.6 first  7.1 none  0.3 | two 55.2
+ON 1 by speed off the bat
+0-70   MLB     2291 | home  0.0 third  0.0 second 51.3 first 45.2 none  3.5 | two 21.2
+0-70   hb15    3058 | home  0.0 third  0.0 second 77.6 first 21.7 none  0.7 | two 21.5
+0-70   hbf     3076 | home  0.0 third  0.0 second 64.0 first 35.2 none  0.8 | two 17.5
+70-85   MLB     3615 | home  0.0 third  0.0 second 74.2 first 22.7 none  3.1 | two 40.2
+70-85   hb15    4286 | home  0.0 third  0.0 second 90.3 first  9.3 none  0.5 | two 39.1
+70-85   hbf     4482 | home  0.0 third  0.0 second 87.5 first 12.3 none  0.2 | two 40.2
+85-95   MLB     2973 | home  0.0 third  0.0 second 80.0 first 16.0 none  3.9 | two 51.7
+85-95   hb15    4128 | home  0.0 third  0.0 second 93.2 first  6.6 none  0.2 | two 52.9
+85-95   hbf     4099 | home  0.0 third  0.0 second 92.8 first  6.9 none  0.3 | two 53.1
+95-125   MLB     3815 | home  0.0 third  0.0 second 86.6 first 10.0 none  3.5 | two 63.7
+95-125   hb15    4745 | home  0.0 third  0.0 second 94.6 first  5.2 none  0.2 | two 66.4
+95-125   hbf     4663 | home  0.0 third  0.0 second 95.6 first  4.3 none  0.2 | two 67.5
+ON 1 by outs
+0   MLB     5700 | home  0.0 third  0.0 second 76.2 first 20.0 none  3.8 | two 46.7
+0   hb15    6944 | home  0.0 third  0.0 second 89.7 first 10.0 none  0.3 | two 47.2
+0   hbf     7230 | home  0.0 third  0.0 second 86.5 first 13.2 none  0.3 | two 47.2
+1   MLB     7013 | home  0.0 third  0.0 second 74.1 first 22.7 none  3.3 | two 46.2
+1   hb15    9273 | home  0.0 third  0.0 second 90.0 first  9.6 none  0.4 | two 47.4
+1   hbf     9090 | home  0.0 third  0.0 second 86.9 first 12.8 none  0.3 | two 46.8
+ON 12 by who has it
+1   MLB      314 | home  0.0 third  3.2 second 42.0 first 46.5 none  8.3 | two 28.0
+1   hb15     422 | home  0.0 third 90.5 second  3.3 first  5.7 none  0.5 | two 42.2
+1   hbf      404 | home  0.0 third  0.0 second 67.8 first 32.2 none  0.0 | two 55.9
+2   MLB       26 | home  0.0 third  7.7 second  3.8 first 80.8 none  7.7 | two  0.0
+2   hb15       4 | home  0.0 third 25.0 second 25.0 first 50.0 none  0.0 | two  0.0
+2   hbf        2 | home  0.0 third  0.0 second  0.0 first 100.0 none  0.0 | two  0.0
+3   MLB      673 | home  0.0 third  0.0 second 52.5 first 42.9 none  4.6 | two  9.8
+3   hb15     788 | home  0.0 third 23.2 second 63.6 first 12.2 none  1.0 | two 16.4
+3   hbf      807 | home  0.0 third  0.0 second 71.6 first 28.0 none  0.4 | two 32.3
+4   MLB     1108 | home  0.0 third  0.1 second 81.3 first 15.9 none  2.7 | two 50.2
+4   hb15    1310 | home  0.0 third 26.5 second 65.0 first  7.5 none  1.1 | two 33.7
+4   hbf     1325 | home  0.0 third  0.0 second 92.4 first  7.3 none  0.3 | two 55.1
+5   MLB      916 | home  0.0 third 23.5 second 58.3 first 13.1 none  5.1 | two 51.4
+5   hb15    1071 | home  0.0 third 39.2 second 54.2 first  5.5 none  1.0 | two 34.3
+5   hbf     1086 | home  0.0 third 36.3 second 58.0 first  5.2 none  0.6 | two 35.5
+6   MLB     1175 | home  0.0 third  2.8 second 82.7 first  9.4 none  5.0 | two 57.9
+6   hb15    1491 | home  0.0 third 61.0 second 33.9 first  3.9 none  1.1 | two 18.2
+6   hbf     1461 | home  0.0 third  0.0 second 94.3 first  5.2 none  0.5 | two 56.5
+ON 12 by speed off the bat
+0-70   MLB      771 | home  0.0 third  6.2 second 41.5 first 47.0 none  5.3 | two 19.7
+0-70   hb15     985 | home  0.0 third 32.0 second 47.5 first 19.5 none  1.0 | two 16.3
+0-70   hbf      979 | home  0.0 third 13.6 second 53.3 first 32.0 none  1.1 | two 19.4
+70-85   MLB     1204 | home  0.0 third  7.6 second 65.3 first 22.8 none  4.3 | two 37.5
+70-85   hb15    1355 | home  0.0 third 33.9 second 59.8 first  5.5 none  0.8 | two 30.3
+70-85   hbf     1441 | home  0.0 third 10.3 second 79.5 first  9.7 none  0.5 | two 42.1
+85-95   MLB     1024 | home  0.0 third  6.5 second 76.1 first 13.1 none  4.3 | two 51.1
+85-95   hb15    1299 | home  0.0 third 46.3 second 49.3 first  3.3 none  1.1 | two 30.9
+85-95   hbf     1280 | home  0.0 third  6.4 second 87.4 first  6.0 none  0.2 | two 53.7
+95-125   MLB     1208 | home  0.0 third  4.5 second 83.4 first  7.3 none  4.8 | two 60.8
+95-125   hb15    1447 | home  0.0 third 59.8 second 37.0 first  1.9 none  1.2 | two 28.6
+95-125   hbf     1385 | home  0.0 third  2.2 second 93.6 first  4.1 none  0.0 | two 68.2
+ON 12 by outs
+0   MLB     1446 | home  0.0 third  7.5 second 68.0 first 18.3 none  6.2 | two 44.2
+0   hb15    1833 | home  0.0 third 43.8 second 48.6 first  6.6 none  1.0 | two 28.1
+0   hbf     1843 | home  0.0 third  7.2 second 80.4 first 12.2 none  0.3 | two 47.9
+1   MLB     2766 | home  0.0 third  5.5 second 69.0 first 21.7 none  3.8 | two 44.2
+1   hb15    3253 | home  0.0 third 44.3 second 48.0 first  6.6 none  1.0 | two 26.8
+1   hbf     3242 | home  0.0 third  8.1 second 80.3 first 11.2 none  0.5 | two 47.7
+ON 13 by who has it
+1   MLB      156 | home 32.1 third  0.0 second 34.0 first 25.6 none  8.3 | two 22.4
+1   hb15     128 | home  0.0 third  0.0 second 93.8 first  6.2 none  0.0 | two 60.2
+1   hbf      171 | home  0.0 third  0.0 second 67.3 first 32.7 none  0.0 | two 51.5
+2   MLB       15 | home 33.3 third  0.0 second  6.7 first 60.0 none  0.0 | two  0.0
+2   hb15       0 | home  nan third  nan second  nan first  nan none  nan | two  nan
+2   hbf        1 | home  0.0 third  0.0 second 100.0 first  0.0 none  0.0 | two  0.0
+3   MLB      233 | home 27.0 third  0.0 second 40.3 first 21.0 none 11.6 | two 21.9
+3   hb15     316 | home  0.9 third  0.0 second 85.8 first 13.3 none  0.0 | two 33.9
+3   hbf      304 | home  1.3 third  0.0 second 68.4 first 29.6 none  0.7 | two 32.2
+4   MLB      419 | home  2.1 third  0.0 second 71.6 first 21.5 none  4.8 | two 38.4
+4   hb15     462 | home  0.4 third  0.0 second 89.0 first 10.2 none  0.4 | two 54.8
+4   hbf      455 | home  0.7 third  0.0 second 91.2 first  7.9 none  0.2 | two 54.1
+5   MLB      363 | home 16.8 third  0.0 second 58.4 first 17.6 none  7.2 | two 35.5
+5   hb15     397 | home  1.0 third  0.0 second 88.7 first  9.8 none  0.5 | two 32.5
+5   hbf      364 | home  0.3 third  0.0 second 91.2 first  8.2 none  0.3 | two 36.8
+6   MLB      467 | home  3.0 third  0.0 second 80.3 first 10.3 none  6.4 | two 51.8
+6   hb15     522 | home  0.0 third  0.0 second 92.5 first  6.9 none  0.6 | two 54.2
+6   hbf      579 | home  0.5 third  0.0 second 90.7 first  7.9 none  0.9 | two 54.9
+ON 13 by speed off the bat
+0-70   MLB      344 | home 27.0 third  0.0 second 33.1 first 31.7 none  8.1 | two 14.5
+0-70   hb15     327 | home  0.0 third  0.0 second 78.0 first 21.1 none  0.9 | two 17.1
+0-70   hbf      354 | home  0.6 third  0.0 second 59.6 first 38.4 none  1.4 | two 16.4
+70-85   MLB      486 | home 10.3 third  0.0 second 61.5 first 20.6 none  7.6 | two 32.3
+70-85   hb15     514 | home  0.6 third  0.0 second 89.7 first  9.5 none  0.2 | two 39.1
+70-85   hbf      494 | home  0.2 third  0.0 second 85.8 first 13.8 none  0.2 | two 38.3
+85-95   MLB      373 | home  8.3 third  0.0 second 74.5 first 11.3 none  5.9 | two 46.9
+85-95   hb15     452 | home  0.7 third  0.0 second 93.8 first  5.1 none  0.4 | two 56.4
+85-95   hbf      506 | home  0.6 third  0.0 second 91.1 first  7.9 none  0.4 | two 54.2
+95-125   MLB      448 | home  6.2 third  0.0 second 76.8 first 10.5 none  6.5 | two 52.7
+95-125   hb15     532 | home  0.6 third  0.0 second 93.4 first  5.8 none  0.2 | two 63.3
+95-125   hbf      520 | home  1.0 third  0.0 second 96.2 first  2.7 none  0.2 | two 69.8
+ON 13 by outs
+0   MLB      493 | home 14.2 third  0.0 second 55.8 first 21.7 none  8.3 | two 28.0
+0   hb15     575 | home  0.7 third  0.0 second 90.8 first  8.0 none  0.5 | two 45.0
+0   hbf      586 | home  0.7 third  0.0 second 84.6 first 14.2 none  0.5 | two 46.2
+1   MLB     1160 | home 11.4 third  0.0 second 65.5 first 16.6 none  6.5 | two 41.4
+1   hb15    1250 | home  0.4 third  0.0 second 89.2 first 10.1 none  0.3 | two 47.2
+1   hbf     1288 | home  0.5 third  0.0 second 85.4 first 13.6 none  0.5 | two 47.6
+ON 123 by who has it
+1   MLB      119 | home 65.5 third  0.0 second  9.2 first 21.8 none  3.4 | two 34.5
+1   hb15     136 | home 94.1 third  1.5 second  1.5 first  2.2 none  0.7 | two 69.9
+1   hbf      112 | home 69.6 third  0.0 second  9.8 first 20.5 none  0.0 | two 62.5
+2   MLB       10 | home 70.0 third  0.0 second  0.0 first 20.0 none 10.0 | two 40.0
+2   hb15       2 | home 100.0 third  0.0 second  0.0 first  0.0 none  0.0 | two 100.0
+2   hbf        2 | home 100.0 third  0.0 second  0.0 first  0.0 none  0.0 | two 100.0
+3   MLB      210 | home 35.2 third  0.0 second 24.8 first 31.9 none  8.1 | two 12.4
+3   hb15     271 | home 49.1 third  0.7 second 39.5 first 10.3 none  0.4 | two  5.2
+3   hbf      235 | home 29.4 third  0.0 second 44.7 first 25.5 none  0.4 | two 20.0
+4   MLB      378 | home  8.7 third  0.3 second 66.9 first 19.0 none  5.0 | two 41.5
+4   hb15     430 | home 17.4 third 12.8 second 62.6 first  5.8 none  1.4 | two 29.8
+4   hbf      398 | home  6.8 third  0.0 second 89.4 first  3.3 none  0.5 | two 54.3
+5   MLB      297 | home 27.6 third 14.8 second 42.1 first  9.1 none  6.4 | two 40.7
+5   hb15     331 | home 51.7 third 15.4 second 24.5 first  6.0 none  2.4 | two 12.4
+5   hbf      329 | home 25.8 third 21.0 second 41.9 first  8.8 none  2.4 | two 24.9
+6   MLB      387 | home  9.8 third  1.3 second 76.2 first  7.8 none  4.9 | two 53.0
+6   hb15     487 | home 19.5 third 39.0 second 33.3 first  5.5 none  2.7 | two 15.8
+6   hbf      487 | home  6.6 third  0.0 second 89.3 first  3.7 none  0.4 | two 54.4
+ON 123 by speed off the bat
+0-70   MLB      293 | home 33.1 third  5.1 second 27.6 first 28.7 none  5.5 | two 23.9
+0-70   hb15     329 | home 25.5 third 12.2 second 42.6 first 18.2 none  1.5 | two 16.7
+0-70   hbf      288 | home 16.7 third  8.0 second 42.7 first 31.2 none  1.4 | two 18.1
+70-85   MLB      367 | home 21.5 third  5.4 second 49.3 first 16.6 none  7.1 | two 33.5
+70-85   hb15     428 | home 28.0 third 16.4 second 48.6 first  5.8 none  1.2 | two 27.6
+70-85   hbf      461 | home 14.8 third  6.9 second 69.6 first  7.8 none  0.9 | two 40.3
+85-95   MLB      336 | home 22.0 third  1.2 second 60.7 first 11.3 none  4.8 | two 46.4
+85-95   hb15     442 | home 40.7 third 16.3 second 38.0 first  2.7 none  2.3 | two 23.1
+85-95   hbf      389 | home 19.8 third  3.1 second 73.5 first  2.6 none  1.0 | two 50.6
+95-125   MLB      403 | home 14.9 third  2.7 second 67.0 first 10.2 none  5.2 | two 50.9
+95-125   hb15     458 | home 48.0 third 25.8 second 22.9 first  1.3 none  2.0 | two 17.9
+95-125   hbf      425 | home 23.5 third  0.5 second 74.1 first  1.6 none  0.2 | two 58.1
+ON 123 by outs
+0   MLB      476 | home 29.0 third  3.8 second 44.7 first 15.8 none  6.7 | two 34.2
+0   hb15     507 | home 37.5 third 18.1 second 33.9 first  7.3 none  3.2 | two 19.9
+0   hbf      511 | home 19.0 third  5.1 second 68.1 first  6.8 none  1.0 | two 43.6
+1   MLB      925 | home 18.8 third  3.5 second 56.5 first 16.1 none  5.1 | two 42.3
+1   hb15    1150 | home 36.0 third 18.1 second 39.0 first  5.7 none  1.1 | two 22.3
+1   hbf     1052 | home 18.6 third  4.1 second 66.3 first 10.3 none  0.8 | two 43.6
+who has the ball, of 100, by men on (P C 1B 2B 3B SS)
+1 MLB   7.2   0.8  12.7  28.7  23.0  27.7 | middle of ft from home 127 | mph 84.5 launch -15.7
+1 hb15   8.5   0.1  10.0  29.1  22.2  30.2 | middle of ft from home 119 | mph 84.1 launch -15.9
+1 hbf   8.1   0.0   9.9  29.4  22.7  29.9 | middle of ft from home 119 | mph 83.8 launch -16.0
+12 MLB   7.5   0.6  16.0  26.3  21.7  27.9 | middle of ft from home 125 | mph 84.2 launch -15.5
+12 hb15   8.3   0.1  15.5  25.8  21.1  29.3 | middle of ft from home 117 | mph 83.7 launch -16.0
+12 hbf   7.9   0.0  15.9  26.1  21.4  28.7 | middle of ft from home 116 | mph 83.5 launch -15.9
+13 MLB   9.4   0.9  14.1  25.3  22.0  28.3 | middle of ft from home 119 | mph 82.4 launch -17.6
+13 hb15   7.0   0.0  17.3  25.3  21.8  28.6 | middle of ft from home 116 | mph 84.2 launch -15.9
+13 hbf   9.1   0.1  16.2  24.3  19.4  30.9 | middle of ft from home 116 | mph 83.8 launch -16.1
+123 MLB   8.5   0.7  15.0  27.0  21.2  27.6 | middle of ft from home 119 | mph 83.6 launch -16.6
+123 hb15   8.2   0.1  16.4  26.0  20.0  29.4 | middle of ft from home 116 | mph 83.7 launch -15.9
+123 hbf   7.2   0.1  15.0  25.5  21.0  31.2 | middle of ft from home 117 | mph 83.4 launch -15.7
+third baseman, ft from home, men on third: middle, 10, 90
+1 MLB [ 89. 130. 149.]
+1 hb15 [ 88. 122. 143.]
+1 hbf [ 88. 121. 142.]
+12 MLB [101. 128. 147.]
+12 hb15 [ 93. 119. 141.]
+12 hbf [ 93. 118. 141.]
+13 MLB [ 84. 123. 146.]
+13 hb15 [ 94. 118. 140.]
+13 hbf [ 93. 119. 141.]
+123 MLB [ 89. 122. 146.]
+123 hb15 [ 93. 119. 141.]
+123 hbf [ 94. 118. 141.]

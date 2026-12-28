@@ -1,0 +1,13 @@
+plays read 26850 (1.38 a team-game); choice changed 3533 (0.182 a team-game)
+  third refused (he cannot step on it)    2236, 0.115 a team-game; goes to: {2.0: 2110, 1.0: 126}; by {'SS': 1127, '2B': 419, 'P': 392, '1B': 240, '3B': 58}
+  home refused                             316, 0.016 a team-game; goes to: {2.0: 261, 3.0: 32, 1.0: 23}; by {'3B': 86, 'SS': 82, '1B': 69, '2B': 54, 'P': 25}
+  second refused, first baseman            470, 0.024 a team-game; goes to: {1.0: 470}; by {'1B': 470}
+  second refused, pitcher                  498, 0.026 a team-game; goes to: {1.0: 498}; by {'P': 498}
+  anything else                             13, 0.001 a team-game; goes to: {2.0: 13}; by {'1B': 13}
+home, full: throws 312, with .12 s or less 0; nobody out 0.3 of 100 full plays
+thin rows: MLB, within | hb15, with the choice: 603-606 | 619-622 | all eight, choice less hb15 (error)
+  A4 third, none out   39.2 5 | 38.3 40.2 | 38.5 38.5 | +0.9 (0.6) | both arms, sixteen seasons 38.8 (0.3), room at six seasons 9.5 errors
+  A5 center            45.9 6 | 48.5 51.0 | 47.9 48.9 | +1.7 (1.4) | both arms, sixteen seasons 49.1 (0.7), room at six seasons 2.6 errors
+  A5 right             53.4 6 | 51.7 53.8 | 54.0 51.5 | -0.2 (1.2) | both arms, sixteen seasons 52.7 (0.5), room at six seasons 7.0 errors
+  B1 right             44.7 6 | 49.6 50.6 | 48.7 48.3 | +0.3 (0.9) | both arms, sixteen seasons 49.3 (0.4), room at six seasons 2.1 errors
+  B2 on the ground     32.5 5 | 35.9 35.8 | 36.3 35.6 | -0.4 (0.7) | both arms, sixteen seasons 35.9 (0.3), room at six seasons 2.9 errors

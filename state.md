@@ -30728,3 +30728,58 @@ Files: `tools/lib/audit/r24-07b2g6/` (`plan.md` told and got; `link1.py`, `fit1.
 - **Left for the double plays' own step (measured, named):** the third baseman's double plays (two on 40 of 100 throws to second; MLB 59); the first baseman's with men on first and second (two on 28.7 of 100; MLB 9.8); MLB takes first twice as often on a full count (29 of 100 against 13 to 15: the runner has left with the pitch).
 - 🚩 **Our infield never comes in.** Men on first and third: MLB goes home on 12 of 100, ours under 1; 621 saw the same from the starts (short and second 16 ft apart in depth, in or back, with a man on third). **Nothing in the game does it.** *Matching MLB's clubs is inside "match MLB" (Claude's default: a step after the double plays' own). Whether the owner, as the manager, calls it from the dugout is product design: for the owner, logged in the report, not designed.*
 - **Told and got (mine):** none told for 623 (the brief was written before I took up telling again in 625a).
+
+## 628. Step 7b2q2: the infield's choice with its floor at home, and its sheet. **The floor mends the fault: he never throws home without a chance, and hits with the bases full read 26.9 of 100 (31.7 before; MLB 29.8). Double plays read 32.1 of 100 chances (MLB 31.7). The thin rows are the seeds, not the choice. 🚩 One gate of 623a can't be passed by this change: men on first and third, the first out at home (MLB 12.2, ours .6)** (Dec 28, 2026; the runner session, `claude/r24-07b2r4`; nothing in `js/`; `tools/lib/audit/r24-07b2q2/`)
+
+**For the architect, first**
+1. 🚩 **The gate on first and third needs your ruling before the verdict.** I said it would miss before playing (`plan.md`, `f8004dd0`). The runner on third isn't forced there, so `pick` never acts on him; 623a itself puts the infield coming in, and I'd add his own break for home, in a later step. *My own suggestion in 623 ("four states") was careless: I should have left that cell out. I don't change the gate.*
+2. **Hits with the bases full pass by .1** (2.9 off, within 3). Without the choice `hb15` reads 26.6 and 28.4 on the two sets, so part of that is our balls. At a verdict it's near a coin flip.
+3. **The sheet is written:** `r24-07b2q2/sheet.md`. The hand-off is `r24-07b2q/HANDOFF.md`; its rebuild steps are read from the scripts, not run from nothing.
+
+**The gates of 623a.** Arm `hbf` (`hbq`'s numbers, home never under .12 s), seeds 619 to 622, hashes unopened at `beb8c4a2`.
+
+| Of 100 | MLB | `hb15` | `hbf` | within | |
+|---|---|---|---|---|---|
+| first out at third: first and second; full | 6.2; 3.6 | 44.1; 18.1 | 7.7; 4.4 | 6 | pass |
+| first out at home: full | 22.3 | 36.5 | 18.7 | 6 | pass |
+| 🚩 **first out at home: first and third** | **12.2** | .5 | **.6** | 6 | **miss** |
+| double plays: first and second | 32.3 | 18.8 | 33.5 | 5 | pass |
+| full | 27.2 | 14.7 | 30.3 | 5 | pass |
+| first alone | 32.6 | 31.6 | 31.8 | 3 | pass |
+| a runner only, over all | 23.7 | 33.3 | 27.5 | 5 | pass |
+| **hits, full** | 29.8 | 28.4 | **26.9** | 3 | pass, by .1 |
+| infield hits of 1,000 | 69.0 | 67.4 | 67.8 | 3 | pass |
+| errors a team-game, less `hb15` | | | -.002 (.007) | .01 | pass |
+| A1 to A5, B1 to B8 | | | least room 2.3 errors (A5 center) | as written | pass |
+
+- **Over all:** double plays 32.1 of 100 (31.7; `hb15` 28.0), the batter only 11.2 (15.5; 8.8). First and third, not gated: double plays 32.3 (26.6). A team-game: double plays +.072 (.006), runs -.009 (.041), singles -.013 (.017).
+- **At home:** 312 throws with the bases full, none with .12 s or less; nobody out on .3 of 100 full plays (5.2 before).
+- **Where it acts** (a team-game, of 1.38 such plays): third refused .115, home refused .016, second refused by the pitcher .026 and by the first baseman .024.
+
+**The thin rows: the seeds, not the choice**
+
+| | MLB, within | 603 to 606: `hb15`, choice | 619 to 622 | choice less `hb15`, eight pairs | all sixteen; room at six seasons |
+|---|---|---|---|---|---|
+| B1 right | 44.7, 6 | 49.6, 50.6 | 48.7, 48.3 | +.3 (.9) | 49.3; 2.1 errors |
+| A5 center | 45.9, 6 | 48.5, 51.0 | 47.9, 48.9 | +1.7 (1.4) | 49.1; 2.6 |
+| B2 on the ground | 32.5, 5 | 35.9, 35.8 | 36.3, 35.6 | -.4 (.7) | 35.9; 2.9 |
+| A4 | 39.2, 5 | 38.3, 40.2 | 38.5, 38.5 | +.9 (.6) | 38.8; 9.5 |
+| A5 right | 53.4, 6 | 51.7, 53.8 | 54.0, 51.5 | -.2 (1.2) | 52.7; 7.0 |
+
+*A4 and A5 right moved in 623; here they don't. Five other rows of 23 pass two errors this time (A1, A2 left, B2 in the air, B3 one out, second to home). With four pairs about three are expected by luck, and I read it as that; it isn't proof.*
+
+**Told and got**
+
+| Told | Got |
+|---|---|
+| third 7 to 9; 4.5 to 8. Home, full 16.5 to 21.5 | 7.7; **4.4**. 18.7 |
+| first and third at home: 0 to 1, misses | .6, misses |
+| double plays 31 to 34; 26 to 31; first alone 30 to 32 | 33.5; 30.3; 31.8 |
+| a runner only 26.5 to 28; hits, full 25 to 29 | 27.5; 26.9 |
+| infield hits 67 to 69.5; errors -.004 to +.006 | 67.8; -.002 |
+| B1 right 47.5 to 50; A5 center 48 to 51.5; arms within two errors | 48.3; 48.9; yes |
+| double plays +.05 to +.07; runs -.07 to +.02 | **+.072**; -.009 |
+
+**Decisions** (Claude's default): the floor is the game's own .12, not a new number; nothing else of `hbq` was changed or sized again; the lever is off by default, and off it takes no draw.
+**Checks:** `gametest.js 1000`, every rule check passed, on a clean copy without the recorder: off `7aa3cff8`; `hb10` `929c1c8b`; `hb15` `e53d1a7f`; `hbf` `d6d13505`, seed 8 `b2d7bfc8`. 585 to 590 untouched. `node tools/test.js` and the boot check weren't run: nothing in `js/` changed.
+**How to read it again:** `build100.py`, `tell.py`, `beside.py`, `gb.py`, `gates.py`, `pairs.py`, `runs.py`, `acts.py`; `out/`. **Branch:** `claude/r24-07b2r4`. **Next:** this session stops here (623a); 7b2r6 goes to a fresh one.
