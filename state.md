@@ -22126,3 +22126,231 @@ It retires what 547 listed. It refits the eight reaches (.88 to 1.36 of today's)
 - **False:** that the second baseman moves toward first with a runner on first (Savant's page: +6.5 either way). **Already ours:** spots by runners on and the lean with the hitter.
 - **Measured for later:** infielders come in with runners on (second base 153 to 146 ft, short 148 to 143); shaded infields are a second hump (7 of 100 against right-handers).
 - **So the step "the infield's puzzle at second base" becomes "the infield's reach, second pass":** after the ground's build (it changes the seconds a fielder has), refit the middle two at quick times and the first baseman toward second, with *why* he stops (the bag) tried as the cause rather than a narrower reach; judged on what gets through by direction, which no reach number is fitted to. **Outside question 5 written** (`gemini/outfield-rest.md`).
+
+## 553. Step 7b2h: the ground phase on MLB's balls. Carried spin is right and does nearly all the work; taken whole, the answer's phase makes hard grounders too quick. Our own ground with three changes (spin carried, a small loss per hop into the dirt, a light roll) comes nearer MLB than the answer's dozen numbers. It bares the pitcher and the gaps (Dec 28, 2026; a cloud session on `claude/r24-07b2h`; paper and a scratch copy, nothing in `js/`)
+**Verdict**
+1. **Carrying the spin is right, and it's the part that works.** Alone, it takes the place where infielders meet soft grounders from 25 ft short of MLB's to 10. No other part does more than 4. *Measured.*
+2. 🚩 **I would not build the phase as given.** Its hard grounders are too quick: 35 of 100 get through at 90 to 100 mph and 50 at 100 up (MLB 24 and 39; ours now 21 and 39), and hits on low balls go from 27.0 to 35.4 of 100 (MLB 26.4).
+3. 🚩 **The hard half: something does make hard grounders lose more, but only as far as the infield.** On MLB's plays a hard grounder hit 5 to 30 degrees down arrives *later* than every arm that carries the full spin, and *sooner* than ours. A bigger loss per hop (the dent) explains it down to about -10. Steeper than that part is unexplained. **Past the infield: no cause.** No part brings a hard ball to 125 ft or to the outfielder later.
+4. **What I'd build is arm n8:** one surface, our bounce and friction, the engine's own spin carried, a dent of .15 to .20, and one roll (6 ft/s² and the air). Two new numbers; four of ours go. Reach cells more than 8 off fall from 26 of 88 to 16 (2026, unseen: 24 to 13), double plays rise from 28.1 to 31.0 of 100 chances (MLB 31.9), infield hits fall from 94 to 76 of 1,000 (71). *None of those was fitted.*
+5. 🚩 **It doesn't pass whole, and it bares three faults:** the pitcher has too few (47 of 1,000, MLB 69), balls in the gaps give too many doubles when hit at 95 mph up, and hard chops still get through too often.
+6. **Turf is not faster than grass in MLB,** as far as I can measure. So nothing asks for surfaces.
+
+**1. Each arm, every row on one line** (MLB's 101,000 low balls of 2024 and 2025 through our field; `out/each.txt`)
+| Arm | Met, ft from MLB's (seven soft cells) | Hits of 100 an infielder has, at 40 60 70 80 90 100 up | Through of 100, at 80 90 100 up | Pitcher of 100, at 50, 60; of 1,000 | Double plays of 100 | Hits of 100 low balls | Infield hits of 1,000 | Reach cells past 8, of 88 |
+|---|---|---|---|---|---|---|---|---|
+| **MLB** | 0 | 18 10 7 7 7 9 | 11 24 39 | 34 18; 69 | 31.9 | 26.4 | 71 | |
+| Ours (c1) | -25 | 35 26 12 7 7 9 | 10 21 39 | 51 18; 75 | 28.1 | 27.0 | 94 | 26 |
+| **Spin carried**, alone | **-10** | **18 7** 9 9 8 7 | 18 33 48 | 10 7; 38 | **32.0** | 31.6 | **66** | 23 |
+| Zones, alone | -29 | 30 27 12 7 7 9 | 9 20 38 | 63 27; 89 | 27.6 | 26.2 | 94 | 26 |
+| Roll by speed, alone | -22 | 52 26 11 7 7 9 | 9 21 38 | 28 15; 60 | 28.5 | 26.4 | 93 | 25 |
+| Livelier dirt, alone | -22 | 46 23 11 **11 11 12** | 9 21 40 | 26 10; 48 | 27.2 | 29.0 | **113** | 17 |
+| **Whole, as given** | -9 | 20 11 13 14 10 8 | **20 35 50** | **6 5; 25** | 27.8 | **35.4** | 85 | **43** |
+| ... spin forgotten | -18 | 48 23 12 11 10 10 | 14 27 45 | 27 14; 47 | 26.6 | 32.7 | 106 | 20 |
+| ... all one grass | -11 | 25 10 8 9 8 7 | 16 30 47 | 15 9; 42 | 30.7 | 30.8 | 71 | 18 |
+| ... our roll | -9 | 21 10 13 14 10 8 | 20 35 51 | 6 5; 26 | 27.7 | 35.6 | 86 | 43 |
+| ... dirt no livelier | -9 | 18 8 8 9 8 7 | 18 33 48 | 11 7; 37 | 31.0 | 32.1 | 65 | 22 |
+| n2: ours, spin, dent .15 | -15 | 32 12 9 9 8 7 | 12 27 44 | 14 9; 49 | 30.7 | 28.8 | 79 | **14** |
+| **n8: n2 and one roll of 6** | -12 | 29 11 8 9 8 7 | 13 27 43 | 16 9; 47 | 31.0 | 28.5 | 76 | 16 |
+| n6: dent .20, the answer's roll | -15 | 35 13 9 9 8 8 | 11 24 41 | 17 11; 51 | 30.4 | 27.3 | 82 | 17 |
+| *2026, unseen:* MLB | 0 | 19 10 7 7 7 8 | 12 25 40 | 32 17; 67 | 31.5 | 26.2 | 69 | |
+| *... ours* | -25 | 32 24 12 7 7 9 | 9 22 39 | 52 17; 76 | 27.5 | 26.8 | 93 | 24 |
+| *... whole* | -9 | 21 10 12 13 9 9 | 19 35 50 | 6 5; 26 | 27.4 | 34.8 | 84 | 43 |
+| *... n8* | -13 | 28 10 7 9 8 8 | 12 27 43 | 16 9; 48 | 30.4 | 28.1 | 75 | 13 |
+
+*The brief's "18 hits of 100 at 60 to 70 mph" is from our seasons. On MLB's own balls ours gives 26, I think because MLB's soft balls are steeper (a guess).*
+
+**Feet from home where an infielder has it** (10 25 **50** 75 90; `out/met.txt`, `out/met-mend.txt`)
+| Cell (mph, launch) | MLB | Ours | Spin | Zones | Roll | Livelier dirt | Whole | n8 |
+|---|---|---|---|---|---|---|---|---|
+| 50 to 60, -30 to -15 | 91 101 **113** 124 133 | 65 71 **77** 82 87 | 86 93 **103** 115 127 | 62 66 **72** 77 82 | 72 78 **85** 91 96 | 73 79 **86** 91 96 | 86 96 **105** 118 127 | 82 89 **100** 110 122 |
+| 50 to 60, -15 to -5 | 96 105 **118** 126 137 | 74 79 **85** 92 98 | 82 89 **97** 104 115 | 67 72 **80** 87 92 | 78 85 **92** 100 106 | 74 78 **85** 91 97 | 87 94 **101** 111 120 | 82 89 **97** 107 119 |
+| 60 to 70, -30 to -15 | 98 112 **123** 133 142 | 80 86 **92** 98 105 | 97 106 **118** 127 135 | 76 82 **88** 94 98 | 81 88 **95** 102 109 | 86 93 **100** 107 112 | 96 105 **117** 126 134 | 93 102 **112** 122 129 |
+| 60 to 70, -15 to -5 | 102 115 **127** 137 144 | 85 92 **100** 107 113 | 95 103 **115** 125 133 | 82 88 **95** 102 108 | 87 94 **103** 110 118 | 85 91 **99** 106 112 | 97 106 **117** 127 134 | 93 102 **113** 123 130 |
+| 70 to 80, -30 to -15 | 101 113 **124** 135 143 | 89 95 **103** 110 116 | 100 110 **122** 132 140 | 87 94 **101** 107 113 | 89 96 **103** 110 118 | 94 101 **110** 118 125 | 100 110 **122** 131 139 | 96 106 **117** 127 135 |
+| 70 to 80, -5 to 5 | 112 121 **136** 147 154 | 102 111 **122** 133 142 | 103 113 **125** 134 143 | 99 107 **119** 130 139 | 101 111 **123** 133 142 | 102 111 **122** 133 142 | 104 114 **126** 136 144 | 102 111 **123** 133 142 |
+| 80 to 90, -15 to -5 | 111 120 **135** 146 153 | 99 108 **118** 129 137 | 106 115 **127** 137 146 | 97 106 **116** 126 135 | 99 107 **118** 129 138 | 99 108 **118** 127 136 | 105 115 **127** 137 146 | 103 113 **125** 135 143 |
+| 90 up, all | 113 126 **141** 150 155 | 107 118 **130** 141 151 | 110 121 **134** 144 152 | 107 117 **130** 140 150 | 107 118 **130** 141 150 | 110 122 **134** 144 155 | 111 123 **136** 146 155 | 108 120 **132** 142 151 |
+
+- **How a place is recorded:** an infielder's ball at Savant's tracked point (`low.py`, a 15 ft cell; ours spread the same way). A hit an outfielder picks up is as written, direction only.
+- **The survivors:** infielders had 80 to 92 of 100 balls in MLB's soft cells. Ours had only 51 of 100 at 50 to 60 mph, -30 to -15 (the pitcher took the rest), so our 77 ft is the *longer* half and the true gap is larger. At 90 up MLB's infielders have 66 of 100, ours 68, the whole's 57: the whole's 136 is a survivors' number, and it flatters the arm.
+- 🚩 **About 10 ft is not the ball.** Flat balls at 70 mph and up hardly change with any arm (0 to 4 ft), and ours still has them 10 to 14 ft nearer home. Our infielder takes a ball at the first point he can reach; MLB's lets it come. *The rule is in the code; that it explains the 10 ft is a guess.*
+
+**2. Seconds from the bat.** Savant's play file has no time, so I built two clocks on MLB's plays alone. They agree only roughly.
+| | Steep chops (-30 and steeper): the ball and the fielder's hands together, by the batters' race to first (error .03 to .04) | Hard low balls: when the ball is where he stood, by how many get by at each time and distance |
+|---|---|---|
+| Cells | 40 to 60, 60 to 70, 70 to 80, 80 to 90 mph | 80 to 90, -15 to -5; 90 to 100, -20 to -10; 90 to 100, -10 to -5; 100 up, -20 to -10; 100 up, -10 to -5 |
+| **MLB** | 2.92 2.84 2.56 2.34 | 1.77 to 1.90; 1.58 to 1.82; 1.52 to 1.63; 1.58 to 1.74; 1.41 to 1.50 |
+| Ours: ball alone | **never there, never there,** 2.67 2.20 | 2.11 2.02 1.73 1.80 1.56 **(late)** |
+| Spin | 1.87 1.66 1.54 1.54 | 1.62 1.48 1.45 1.40 1.36 **(soon)** |
+| Whole | 1.99 1.78 1.66 1.65 | 1.62 1.52 1.48 1.41 1.38 **(soon)** |
+| Whole, spin forgotten | never, 4.07 2.51 2.22 | 1.76 1.62 1.56 1.45 1.42 |
+| n2 | 2.36 2.06 1.90 1.86 | 1.73 1.60 1.53 1.50 1.42 |
+| **n8** | 2.31 2.06 1.90 1.86 | 1.74 1.60 1.55 1.51 1.45 |
+
+- **Chops need the spin.** Hands left over: ours less than nothing; whole .7 to 1.1 s; n8 .5 to .8. *What an infielder's hands take on a chop isn't published, so both could be right.*
+- 🚩 **The second clock leans on the ball it is read against,** by up to .24 s from arm to arm. That's why the ranges are wide. Read on n8 itself, hard balls at -20 to -5 want .06 to .22 s more.
+- It can't be had for balls an infielder has with no race and no one getting by (soft and flat). *Said, not guessed.*
+
+**3. Who has it first, of 100** (P, C, 1B, 2B, 3B, SS, through)
+| mph | MLB | Ours | Spin | Whole | n8 |
+|---|---|---|---|---|---|
+| 40 to 50 | 40 13 14 6 20 7 0 | 65 24 7 0 4 1 0 | 22 0 32 9 32 7 0 | 15 0 32 12 33 8 0 | 25 0 34 4 34 4 0 |
+| 50 to 60 | 34 6 13 11 24 11 1 | 51 10 17 2 18 3 0 | 10 0 25 18 33 15 0 | 6 0 23 21 32 17 0 | 16 0 28 12 35 10 0 |
+| 60 to 70 | 18 1 15 20 25 20 2 | 18 1 27 12 31 10 0 | 7 0 18 26 25 24 1 | 5 0 17 28 24 25 2 | 9 0 20 23 27 20 0 |
+| 70 to 80 | 8 0 16 22 26 23 4 | 7 0 22 20 31 18 2 | 5 0 15 26 23 26 5 | 4 0 15 27 23 26 7 | 6 0 17 25 25 25 3 |
+| 80 to 90 | 4 0 14 23 23 25 11 | 4 0 17 23 25 22 10 | 3 0 13 23 19 24 18 | 2 0 12 24 18 25 20 | 4 0 14 24 21 25 13 |
+| 90 to 100 | 3 0 10 22 16 25 24 | 3 0 11 24 16 25 21 | 2 0 9 20 13 22 33 | 1 0 9 21 12 23 35 | 3 0 10 22 14 24 27 |
+| 100 up | 3 0 6 20 10 22 39 | 2 0 7 21 10 22 39 | 1 0 6 18 8 19 48 | 1 0 6 17 7 18 50 | 2 0 7 19 9 20 43 |
+
+*From 60 mph up n8 has each infielder within 5 of 100 of MLB in every row; ours is up to 11 off at 60 to 70. Below 60 the first and third basemen take what MLB's pitchers and catchers do.*
+
+**4. Hits of 100 balls an infielder has, by launch** (-90 -30 -15 -5 0 5 to 10): MLB 16 5 6 7 9 12; ours 22 10 8 8 8 11; spin 11 8 8 8 8 10; whole **28** 9 8 8 8 9; n8 17 8 8 8 8 10. By exit speed: part 1.
+
+**5. 543's nine gates** (the six that can be tossed; `out/gates43*.txt`)
+| | Passes at | Ours | Spin | Whole | n2 | n8 |
+|---|---|---|---|---|---|---|
+| Through by 6 degrees, steps past 6 (worst), right; left | 0 | 5 (14); 3 (11) | 8 (16); 5 (13) | 7 (17); 8 (14) | 5 (11); 3 (9) | **5 (10); 3 (7)** |
+| Through of 1,000, right; left (MLB 191; 197) | within 5 | 174; 178 | 249; 251 | 270; 269 | 207; 212 | 207; 212 |
+| Outs of 1,000, P 1B 2B 3B SS (MLB 58 106 192 159 198) | within 12 | 58 132 177 160 174 | 35 108 191 141 194 | 23 101 190 126 188 | 44 121 190 150 190 | 44 **118 193 149 194** (P fails) |
+| Reach cells past 8: 3B SS 2B 1B at 90; at 98 up, of 11 | 0 | 6 4 2 6; 2 1 1 4 | 4 2 1 7; 1 1 1 6 | 8 1 2 8; 6 5 6 7 | 0 2 0 5; 1 0 0 6 | **2 3 0 6; 0 0 0 5** |
+| Hits by launch, -25 -10 -3 0 2 4 6 8, less MLB | 2.5 | +4 -5 +3 +1 0 -4 -4 -1 | +15 +10 +5 +2 +1 -3 -3 0 | +17 +9 +8 +4 +4 0 -1 +1 | +8 +6 +2 0 -2 -5 -4 -1 | **+8 +5** +1 -1 -2 **-5 -4** -1 |
+| Runners on or off, steps farther out than the base's by more than 2 | 0 | the base | 28 | 34 | 14 | 12 |
+
+*The other three (low balls in the wrong place, balls above 10 degrees, fouls and the like) are about the bat; no ball on the ground can move them.*
+
+**6 and 7. The outfield, doubles and triples** (`out/out.txt`, `out/out-mend.txt`; Denver out)
+| Low balls to the outfield, mph | 60 to 75 | 75 to 85 | 85 to 95 | 95 to 105 | 105 up |
+|---|---|---|---|---|---|
+| Picked up, s (10 25 **50** 75 90), ours | 4.10 4.45 **4.95** 5.72 7.01 | 3.50 3.75 **4.10** 4.55 5.10 | 3.05 3.35 **3.70** 4.15 4.75 | 2.80 3.05 **3.40** 3.85 4.50 | 2.60 2.85 **3.16** 3.75 4.98 |
+| ... whole | 3.75 3.95 **4.30** 4.70 5.05 | 3.30 3.50 **3.80** 4.10 4.45 | 2.95 3.20 **3.45** 3.80 4.20 | 2.70 2.95 **3.20** 3.60 4.40 | 2.55 2.75 **3.05** 3.70 5.42 |
+| ... n8 | 3.95 4.21 **4.55** 4.95 5.39 | 3.40 3.65 **3.95** 4.25 4.60 | 3.05 3.25 **3.55** 3.90 4.25 | 2.76 3.00 **3.30** 3.65 4.40 | 2.60 2.80 **3.10** 3.70 5.40 |
+| Feet from home, ours | 148 188 **206** 219 231 | 213 226 **238** 250 260 | 226 242 **255** 270 283 | 240 255 **271** 288 306 | 254 268 **284** 306 338 |
+| ... n8 | 197 207 **219** 231 243 | 224 233 **246** 258 271 | 238 249 **262** 277 293 | 249 261 **276** 294 326 | 258 271 **288** 315 352 |
+| Batters to second of 100, MLB; ours, whole, n2, n8 | **22**; 41 21 41 27 | **14**; 15 11 13 11 | **12**; 12 10 10 10 | **12**; 11 14 12 13 | **19**; 18 23 20 21 |
+| ... the lines (38 degrees up) | 63; 83 62 87 71 | 69; 59 51 56 53 | 70; 54 54 53 54 | 77; 61 66 63 65 | 87; 72 82 79 81 |
+| ... the gaps (12 to 24) | 3; 12 1 12 4 | 1; 3 2 2 2 | 1; 4 4 4 4 | **7; 9 13 11 13** | **21; 22 31 26 28** |
+| ... center | 3; 24 5 17 9 | 0; 5 1 4 2 | 1; 5 3 3 3 | 3; 5 6 5 6 | 9; 10 13 10 12 |
+| **548's eight bands, mean miss,** ours; spin, whole, roll, n2, n8 | *few balls* | 13.1; 19.5 21.6 14.9 16.4 19.9 | 14.6; 15.5 14.7 15.2 15.6 15.2 | 16.4; 13.3 12.0 17.2 15.4 13.2 | **12.8; 3.7 3.2 12.9 5.2 3.6** |
+
+- All speeds, the eight bands: ours 12.4, spin 10.6, whole 11.1, roll 13.7, n8 11.1 (548's gate: 8).
+- **Low-ball triples of 100, left line, gaps, right line:** MLB .8 .4 8.8; ours .1 .6 3.3; whole .3 1.5 7.1; n8 .3 1.5 7.3.
+- *Survivors here:* only balls that got through in MLB are thrown, so a ball our infield would have stopped is in the row. Same balls in every arm, so the arms compare fairly.
+
+**8. By surface in MLB** (AZ, MIA, TB, TEX, TOR against grass, on like balls; error by the parks' scatter; `out/turf.txt`)
+| Turf less grass | 2024 and 2025 | 2026 |
+|---|---|---|
+| Feet where met | -.30 (.32) | -.25 (.43) |
+| Hits of 100 an infielder has | +.31 (.29) | +.54 (.45) |
+| Through of 100 | +.16 (.52) | +.10 (.48) |
+| Hits of 100 low balls | +.26 (.53) | +.43 (.57) |
+
+*Medians by cell, turf and grass: 113 112, 118 116, 125 122, 124 128, 125 124, 135 136, 133 135; 90 up 140 141.* A few cells go past two errors, on both sides, about as many as chance gives. (Tampa Bay's 2025 park was grass, and counts as grass.) *It can't see less than about 1 of 100, and fielders may play deeper on turf, which would hide a little.*
+
+**9. Double plays of 100 chances, less MLB** (40 60 70 80 90 100 up; MLB 11 22 32 36 36 32): ours -6 -8 -7 -4 -1 -3; spin +5 +9 +6 +2 -2 -6; whole 0 +4 +1 -4 -6 -9; **n8 0 +1 +1 +1 -1 -4.** So 549's missing double plays on soft balls were the ball stopping short.
+
+**The six points**
+
+**1. Which part does the work.** *Your replay is half right.*
+- **Spin carried does nearly all of it, in every soft cell,** flat ones too: at 60 to 70 mph it adds 26 ft on steep balls and 15 on flat ones; the roll adds 3 and 3.
+- **The roll** adds 7 or 8 ft at 50 to 60 mph and little else in the infield. In the outfield it does as much as spin on soft balls (batters to second at 60 to 75 mph: 41 to 33 by either, MLB 22), and they add up.
+- **Zones** take 2 to 5 ft away. **Livelier dirt** adds 8 to 9 ft on steep balls, but costs infield hits under 60 mph and from 80 up (94 to 113 of 1,000 in all). *Hops coming up too high is my reading, a guess.* **MLB's plays speak against it.**
+
+**2. The hard half.** 105 mph at -5 reaches 200 ft at 2.21 s in our engine, 2.02 with spin, **2.32 with the roll by speed,** 2.07 whole.
+- *A small cause you didn't have:* inside 125 ft our roll has no air drag, and at 130 ft/s the air alone takes about 28 ft/s² where we charge 17. It is worth .1 s at 200 ft and .2 at 250, and carried spin takes back more. On MLB's hard balls it changes the pick-up by 0 to .04 s.
+- **To the infield:** yes, the dent (part 4). **To the outfielder: no cause.** Hard balls pass 125 ft at 1.06 and .96 s in *every* arm.
+- **But the hard rows move anyway,** another way: more hard balls get past the outfielder. On Savant's plays our .21 and .33 s too soon at 95 and 105 up become .10 and -.19 with n8. *That is the right total partly for a wrong reason: too few still at the lines, too many in the gaps.*
+
+**3. Too far or too fast anywhere?** Yes, three places.
+- **Hard, steep balls through the infield.** At 90 up, -30 to -15, MLB's infielders have 90 of 100; ours 95, whole and spin 69, n8 79.
+- **The gaps at 95 up** (table above). The 90th percentile at 105 up goes from 338 ft and 4.98 s to 352 and 5.40.
+- **Medium balls at 75 to 85 come back about .2 s too soon** with n8 and with the whole, where ours is right now.
+- Soft balls through: no (n8 0 of 100 at 60 to 70, MLB 2).
+
+**4. The numbers: which matter, and the range MLB's balls allow** (one at a time on the whole; `out/each.txt`, `out/need.txt`)
+| Number (as given) | Tried | What turns on it | Range |
+|---|---|---|---|
+| **c, the dent** (.04 dirt, .12 to .14 grass) | x0, 1, 2, 3, 4 | *Everything hard.* Through at 90 to 100, at x0, 1, 3: 38, 35, **28** (MLB 24); reach cells 58, 43, 22. *x2 and x4 on the seconds only* | **x2.5 to 4** on the answer's ground. On one surface **.10 to .20:** under .10 hard balls are too soon, over .20 chops die before MLB's fielders have them |
+| **k, our topspin** (x1; 10th to 90th percentile below) | x0, .5, 1, and a top of 3,500 rpm | Soft depth; through at 90 to 100: 29, 31, 35. *The top of 3,500 on the seconds only* | **.5 to 1.** At 0 soft chops never arrive. .75 with a dent of .10 reads the same seconds as 1 with .15: *the two trade* |
+| **mu** (.45, .65) | x.7, 1, 1.5 | Reach cells 62, 43, 32; hard flat balls only | .65 or more; ours (1.07) does as well. *Above that the ball grips and it stops mattering* |
+| **Rebound on dirt** (.50) | .33 | Infield hits 85, 65 (MLB 71); 80 to 90 mph 14, 9 (MLB 7) | **no livelier than our .33,** the only other value tried. The home circle does nearly all of it |
+| **ex, b, a0 on dirt** | ex 0.2; b x0, x2; a0 1.5, 6 | Nothing past 1 to 2 of 100, and 6 reach cells (ex); under .02 s for the infield (b, a0; *read on the seconds only, not tossed*) | can't be bounded, don't matter |
+| **Roll on grass** (5.5 to 6.5, sourced) | 17 and 10 (ours) | Soft balls in the outfield | stands as sourced |
+
+- **Our spin off the bat, rpm** (10 25 50 75 90; the answer says 1,800 to 3,500): -45 to -30, 5,153 5,866 6,641 7,399 8,054; -30 to -15, 3,021 3,793 **4,647** 5,481 6,214; -15 to -5, 1,245 1,993 **2,823** 3,646 4,378; -5 to 5, -318 444 **1,286** 2,131 2,884. *Ours is above the answer's on chops, below it on flat balls. Nobody publishes it for grounders.*
+- **The puzzle inside c:** steep chops ask for .15 or less and hard balls at -20 to -5 for .2 or more. One number just covers both.
+
+**5. Faults that cancel, that it would bare**
+- 🚩 **The pitcher.** 543 cut him to 75 of 1,000 against balls that died in front of him. With the ball rolling he has 47 (MLB 69), short at 40 to 80 mph. His start and reach (`BALL.after` P) must be read again on the new ball, first. That is also most of the hits left over at -25 and at 40 to 60 mph.
+- 🚩 **The gaps.** Doubles there matched because our ball was slow *and* our outfielders late to the gaps (544). Mend the ball and 28 of 100 reach second at 105 up (MLB 21).
+- **`BALL.quick` and `BALL.after`** go by seconds, and those seconds came from our slow clock. Third, short and second come out *better* on the new ball (16 cells to 5), so I'd leave them. **First base doesn't** (10 to 11 cells): his puzzle isn't the ball.
+- **Too few through (174, 178) against low balls hit too hard:** 543's closed holes were partly the slow ball. With n8 207 and 212 get through (MLB 191, 197), so our own too-hard balls (7b2g2) will show more.
+- **The ground map of 542** isn't touched: a grounder's direction doesn't change. *By reading the code.*
+
+**6. The mend: n8**
+| Number | Now | n8 | Where it comes from |
+|---|---|---|---|
+| Spin off the bat, carried from hop to hop | forgotten | 0 new: the collision's own | *the engine's; the bounce rule is textbook* |
+| **Dent:** lost per hop, of the speed into the ground | none | **.15** (.15 to .20) | *read from MLB's plays by the two clocks, not from holes or hits* |
+| **Roll** | 17 to 125 ft with no air, 10 and air past it | **6 and air, everywhere** | *sourced (the ramp test's 5.5 to 6.5)* |
+| Rebound .33, friction 1.07 | stay | stay | ours |
+| The .72 floor, `rollDecel`, `turf`, `infield` | 4 numbers | **go,** for a ball on the ground | *the builder should check who else reads them* |
+
+*Liners' first hop on the grass (its own rule) stays as it is; I didn't test it.*
+
+**Gates I'd write** (each beside the base; 2026 kept apart)
+- **Not to be fitted, they judge:** infielders' reach by feet (3B, SS, 2B: 6 of 66 cells past 8 or fewer); double plays by exit speed, every step within 5; who has it at 60 mph up, each infielder within 5; hits of 100 an infielder has from 60 mph up within 2.
+- **Must be told before the build:** where infielders meet it, seven soft cells, middle 8 to 15 ft short and the 10th and 90th percentile by the same.
+- **Must hold:** through of 1,000 within 16 of MLB before the pitcher is read again; batters to second at the lines no worse; **the gaps at 95 up no more than 6 over, or the outfielders' step comes first.**
+- *A trap:* the dent can be turned to give any number through. It may be set only on the clocks.
+
+**Told for seasons** (read, never tuned; a team-game; *worked out from MLB's balls, no season played*): infield hits -.2; singles +.1; doubles +.03 to .05; triples +.01; double plays +.06; runs +.05 to +.08, or about none with the dent at .20.
+
+**Your prediction (543b)**
+| | Told | Got |
+|---|---|---|
+| Middle of the soft cells within 5 ft | yes | **no:** 2 to 17 short (mean 9) |
+| Hits at 60 to 70 mph | 18 to 11 | **right:** 10.5 (from 26 on MLB's balls) |
+| The pitcher | about 66 of 1,000 | **no:** 25 |
+| Spin does chops, roll flat soft balls | | **half:** spin does both |
+| The hard half doesn't move | | **no:** it moves too far in the infield; at the outfielder it arrives no later |
+| Something of 543's comes loose, more up the middle | | **right,** at nearly every step; the pitcher most |
+
+**Decisions** (all Claude's default)
+- 🚩 **I didn't stop at the whole failing.** The brief says stop if a part has no cause. The parts have causes; what has none is written above (hard balls past the infield; the steep hard rest).
+- 🚩 **I tried mends of my own** (`n1` to `n8`) after seeing the arms. Their dent was picked on the clocks before I looked at the gates; n8 over n2 for its sourced roll. *I had seen the other arms' gates by then, and the clocks stand on the same two seasons as the gates; 2026 is the clean check.* I later found the second clock's lean and widened its ranges; by the wider ones .20 reads a little better than .15.
+- **No scratch seasons.** Every row could be judged on MLB's balls.
+- **The roll's slope and dirt's level weren't tossed,** since their seconds don't move and the whole with our roll plays the same.
+- **Zones "alone"** keeps our total loss and splits it as the answer does.
+- **A flaw of mine, mended:** my roll gave one bad point in 1 of 100 balls. Every arm was thrown again after it.
+- *The base, said over in the new code, plays within 1 of 100 of c1 except 40 to 60 mph (35 and 34 hits; pitcher 51 and 53).*
+
+**Not sure**
+- **The seconds.** Two clocks of my own, one leaning on the ball it's read against. On balls steeper than -30 at 80 mph up they disagree flatly: the race says n8 is right or slow, the other wants .6 s more. *I trust the race there, because fewer than 1 of 100 get by.*
+- **Whether the dent is a dent.** It stands for whatever takes speed on a hop. Less spin off the bat would look nearly the same.
+- **The 10 ft of depth left** (part 1): a rule of his, I think, not the ball.
+- **Why the gaps overshoot:** the ball, or our outfielders' line to it. Not told apart.
+
+**Checks.** Nothing in `js/` changed. `gametest.js 1000 7` passed, **checksum `7aa3cff8`**; `test.js` all 372 passed; the boot check passed. `calibrate.js` and `seasontest.js` not run: no edit to the game. *The scratch arms weren't put through `test.js`.* Your `ground1.py` table made again: the same, line for line. MLB's files stay outside the repository.
+
+**How to read it again:** `tools/lib/audit/r24-07b2h-ground/`: `prep.sh` (MLB's tables), `ground.sh COPY` (the scratch copy), `arms.py` (every arm), `toss.sh`, `field.sh` (MLB's balls through our field), then `met.py`, `each.py`, `out.py`, `clock.py` and `stop2.py` (the two clocks), `need.py`, `turf.py`. Tables in `out/`.
+
+**Next, for the architect**
+1. **Rule on n8.** My pick: build it as one lever, with the pitcher read again on the new ball in the same step.
+2. **The gaps** (outfielders' line to a hard ball) need a measuring step before or beside it.
+3. **An outside question, if you want one:** *"How much topspin does a hard, steep grounder have, and what share of its speed into the ground does it lose per hop on infield dirt and grass?"*
+
+**A prompt for the next session, if you agree:** *"Read `state.md` 553 and the ruling on it. Base: `tools/lib/audit/r24-07b2r3/arms/c1.json`. Build arm n8 (`tools/lib/audit/r24-07b2h-ground/arms.py`) as one lever, off by default, in `js/core/ball.js`: spin carried, a dent of .15, one roll of 6. Tell sizes first. Then read the pitcher's start and reach again on the new ball, and judge on part 6's gates."*
+
+`docs/plan.md` and the map are left for the architect. Branch: `claude/r24-07b2h`.
+
+### 553a. The architect's ruling on 553: accepted as measured. Carrying the spin from hop to hop is the mend; the outside answer's whole phase is not built. Arm n8 (our ground, spin carried, a loss of .15 per hop, one roll) is the build, with the pitcher read again; the gaps and the first baseman are bared and owned (Dec 28, 2026)
+**My numbers first** (543b): middle of the soft cells within 5 ft; hits at 60 to 70 mph 18 to about 11; the pitcher about 66 of 1,000; spin for chops, the roll for flat balls; the hard half unmoved; something of 543's fit comes loose. **Scored by the builder: two right of six.** The pitcher I had backwards (a ball that keeps rolling runs past him: 25 to 47, not 66), and spin does the flat balls too.
+1. **Accepted as measured.** The underlying measure is found on MLB's own balls and has its cause: *our grounder forgot its spin at every hop.* With it carried, soft grounders are met 10 ft short of MLB's, not 25; double plays on soft balls come back with no number of theirs touched (28.1 to 31.0 of 100 chances, MLB 31.9; every step by exit speed within 1 but the hardest, -4); infield hits fall from 94 to 76 of 1,000 (71).
+2. 🚩 **The outside answer's phase as given is not built,** and three of its parts are dropped on MLB's evidence: surface zones (worse; and MLB's turf parks play like grass within .3 of 100), livelier dirt (worse), the roll's slope with speed (nothing turns on it). **Its diagnosis was right and its dozen numbers were not needed.**
+3. **n8 is the build (7b2h2,** `07b2h2-ground-build.md`, after 7b2p2): two new numbers, four of ours go. *The loss per hop (.15, range .15 to .20) is the soft spot:* it is read on two clocks the builder made from MLB's plays, one of which leans by up to .24 s, and it trades with the spin's size. **So it may be set only on the clocks, and the gates that judge it (reach by feet, double plays by exit speed, who has the ball) are ones it wasn't fitted to.** One outside witness: the outside answer's own guess for grass was .12 to .14.
+4. **My sandbox ran about a tenth fast** (a 105 mph grounder at 200 ft: mine 1.99 s, the engine 2.21). My "the phase brings hard balls sooner" stands in sign (2.07 whole) and the builder's fuller answer replaces it: hard balls lose more per hop as far as the infield; **past the infield no part brings them later: still no cause, and it is in outside question 5.**
+5. **Faults that cancelled, now bared** (the builder's list, taken): the pitcher (543 cut his reach against balls that died at his feet: 47 of 1,000 on the new ball, MLB 69: read again inside the build); **the gaps at 95 mph up** (doubles matched because the ball was slow *and* outfielders late: 28 of 100 to second at 105 up, MLB 21: the outfielders' step, measured beside the build); too few through against balls hit too hard (207 and 212 of 1,000 get through on MLB's balls, MLB 191 and 197; our own too-hard low balls will show more until 7b2g2); first base (not the ball: 543c's second pass).
+6. **Logged:** about 10 ft of depth is not the ball (our infielder takes it at the first point he can; MLB's lets it come: a guess, for the reach's second pass); the dent may not be a dent (less spin off the bat reads the same); hard chops steeper than -10 ask for more than one number gives; medium balls (75 to 85 mph) come back .2 s too soon with n8.
+- **Checks after the merge:** paper only, nothing in `js/`; `gametest` pass, checksum `7aa3cff8`.
+- **Order now:** **7b2p2** (the engine build, running) with **7b2g1d, the bat's door on paper** (`07b2g1d-door.md`, report 554) beside it · **7b2h2, the ground's build** with the pitcher · then on paper, one at a time: 7b2r4, the runner's clock and choice · the outfielders to the gaps and hard grounders, with outside question 5 · 7b2o, the census · the infield's reach, second pass · the builds they open.
