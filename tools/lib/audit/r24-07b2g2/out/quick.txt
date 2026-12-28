@@ -1,0 +1,3 @@
+MLB    true spread between hitters: place 3.20 in, direction 4.24 deg; tie of the two 0.51 (n 654 hitters)
+bench  true spread between hitters: place 0.21 in, direction 0.33 deg; tie of the two 0.86 (n 659 hitters)
+m9     true spread between hitters: place 0.48 in, direction 2.49 deg; tie of the two 0.94 (n 602 hitters)
