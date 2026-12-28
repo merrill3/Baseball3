@@ -28,7 +28,7 @@ All are seconds but `turn.from` and `turn.to` (degrees). `clock` holds all it ne
 | `home` | .42 s | more on an outfielder's throw to the plate | 561, 570, 570g: six ways, .38 to .43 | size measured; **the cause is a guess** (570h) |
 | (third) | 0 | nothing more on a throw to third | 570g: .00 (.03) | measured |
 | `third` | .15 s | more a runner asks before he tags for third | 570: .13 to .23 | measured; why, a guess |
-| `sure` | .20 s | his error in judging | 561 part 3 (the fit says .17 home, .33 third) | measured, rounded |
+| `sure` | .20 s | his error in judging (the price is struck at hypot(.2, .12) = .23 s: +.16 s none out, -.05 s one out) | 561 part 3 (the fit says .17 home, .33 third) | measured, rounded |
 | the price | by outs **after** the catch | how sure he must be to go | 570 (561 read it with the outs before: a slip, mended) | worked out from the run table |
 | catch to release | .95 .90 .95 | **not changed:** `POS`'s own | 570: MLB asks 1.03 (2026 .89) | measured |
 

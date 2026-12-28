@@ -1,0 +1,60 @@
+PART 1. by the catch's distance from home (it is the throw's length too)
+  under 220  MLB    222 flies, tries   6.8, outs of tries 13.3 [2] | seconds over the price 10 50 90: -0.85 -0.52 -0.23 | half go at +3.96, width 3.00
+  under 220  2026    80 flies, tries   8.8, outs of tries 28.6 [2] | seconds over the price 10 50 90: -0.86 -0.51 -0.25 | half go at +3.55, width 3.00
+  under 220  ours   446 flies, tries   8.5, outs of tries 57.9 [22] | seconds over the price 10 50 90: -1.44 -0.53 -0.21 | half go at +3.47, width 3.00
+  220 to 260 MLB    669 flies, tries  35.7, outs of tries 15.9 [38] | seconds over the price 10 50 90: -0.35 0.01 0.35 | half go at +0.18, width 0.39
+  220 to 260 2026   204 flies, tries  35.8, outs of tries 16.4 [12] | seconds over the price 10 50 90: -0.35 -0.00 0.34 | half go at +0.18, width 0.41
+  220 to 260 ours  1243 flies, tries  51.9, outs of tries 19.8 [128] | seconds over the price 10 50 90: -0.36 0.03 0.35 | half go at +0.00, width 0.22
+  260 to 300 MLB   1251 flies, tries  87.4, outs of tries  4.0 [44] | seconds over the price 10 50 90: 0.23 0.68 1.16 | half go at -0.03, width 0.51
+  260 to 300 2026   399 flies, tries  87.7, outs of tries  3.1 [11] | seconds over the price 10 50 90: 0.23 0.68 1.13 | half go at -0.08, width 0.54
+  260 to 300 ours  2299 flies, tries  96.0, outs of tries  1.4 [31] | seconds over the price 10 50 90: 0.25 0.70 1.17 | half go at -0.15, width 0.34
+  300 up     MLB   2366 flies, tries  99.7, outs of tries  0.0 [1] | seconds over the price 10 50 90: 1.10 1.62 2.17 | half go at -6.85, width 3.00
+  300 up     2026   808 flies, tries  99.9, outs of tries  0.0 [0] | seconds over the price 10 50 90: 1.06 1.61 2.17 | half go at -0.20, width 0.05
+  300 up     ours  4288 flies, tries 100.0, outs of tries  0.0 [0] | seconds over the price 10 50 90: 1.14 1.66 2.17 | half go at -0.20, width 0.05
+
+`home` read in each band alone (error)
+  under 220  24-25: luck free: home -0.57 (0.88) asks +0.60 (0.82) luck 1.30 | luck .35: home 1.23 (0.32) asks +1.06 (0.22) luck 0.35 || 2026: luck free: home -0.98 (0.46) asks -0.13 (0.12) luck 1.30 | luck .35: home 0.62 (0.16) asks +0.26 (0.10) luck 0.35 || all: luck free: home -0.94 (0.42) asks +0.10 (0.21) luck 1.30 | luck .35: home 0.65 (0.25) asks +0.40 (0.24) luck 0.35
+  220 to 260 24-25: luck free: home 0.34 (0.06) asks +0.10 (0.04) luck 0.33 | luck .35: home 0.33 (0.04) asks +0.10 (0.03) luck 0.35 || 2026: luck free: home 0.25 (0.08) asks +0.03 (0.05) luck 0.40 | luck .35: home 0.28 (0.04) asks +0.04 (0.04) luck 0.35 || all: luck free: home 0.31 (0.04) asks +0.08 (0.02) luck 0.35 | luck .35: home 0.31 (0.02) asks +0.08 (0.02) luck 0.35
+  260 to 300 24-25: luck free: home 0.38 (0.06) asks -0.06 (0.04) luck 0.45 | luck .35: home 0.31 (0.03) asks -0.04 (0.04) luck 0.35 || 2026: luck free: home 0.46 (0.11) asks -0.01 (0.05) luck 0.46 | luck .35: home 0.38 (0.06) asks +0.02 (0.04) luck 0.35 || all: luck free: home 0.40 (0.05) asks -0.05 (0.02) luck 0.45 | luck .35: home 0.33 (0.02) asks -0.02 (0.02) luck 0.35
+  300 up     24-25: luck free: home 2.50 (0.43) asks -0.00 (0.39) luck 1.30 | luck .35: home 0.30 (0.31) asks +0.03 (0.29) luck 0.35 || 2026: luck free: home 1.27 (0.09) asks -0.84 (0.16) luck 0.06 | luck .35: home 3.26 (0.30) asks -3.21 (0.23) luck 0.35 || all: luck free: home 2.62 (0.28) asks +0.05 (0.34) luck 1.30 | luck .35: home 0.88 (0.40) asks +0.51 (0.39) luck 0.35
+
+THE FORMS, every band together, 24-25: sizes in seconds on the clock (plus: the throw takes longer); points over flat; on 2026 with 24-25's numbers; 2026's own
+  flat                                 home 0.32 (0.02) S 0.37 (0.04) a 0.04 (0.02) | +0.0; on 2026 +0.0
+                                         2026: home 0.38 S 0.37 a 0.05, +0.0 | luck held at .35 (24-25): home 0.32 a 0.04, +0.0
+  share of his arm                     home -1.14 (0.69) share 0.66 (0.10) S 0.56 (0.10) a -0.02 (0.04) | +9.7; on 2026 +6.6
+                                         2026: home -1.99 share 0.54 S 0.60 a -0.03, +8.1 | luck held at .35 (24-25): home 0.22 share 0.96 a 0.04, +0.4
+  seconds a foot (each 100)            home 0.40 (0.02) S 0.56 (0.10) a -0.02 (0.04) len 0.80 (0.41) | +13.1; on 2026 +8.4
+                                         2026: home 0.48 S 0.57 a -0.03 len 1.14, +9.5 | luck held at .35 (24-25): home 0.33 a 0.04 len 0.10, +1.3
+  by band                              home 0.44 (0.07) S 0.48 (0.11) a -0.00 (0.04) under 220 -0.40 (0.23) 220 to 260 -0.24 (0.14) 300 up 0.09 (0.13) | +10.9; on 2026 +8.2
+                                         2026: home 0.50 S 0.50 a 0.00 under 220 -0.29 220 to 260 -0.31 300 up 1.17, +14.5 | luck held at .35 (24-25): home 0.36 a 0.04 under 220 -0.10 220 to 260 -0.08 300 up -0.06, +3.1
+  share and by band under 220          home -1.19 (0.59) share 0.65 (0.09) S 0.57 (0.09) a -0.02 (0.04) under 220 -0.05 (0.18) | +9.8; on 2026 +6.4
+                                         2026: home -2.03 share 0.54 S 0.57 a -0.02 under 220 0.26, +9.2 | luck held at .35 (24-25): home 0.25 share 0.97 a 0.04 under 220 -0.03, +0.5
+  late or slow: length and arm         home 0.41 (0.03) S 0.57 (0.10) a -0.02 (0.04) len 0.86 (0.38) arm5 -0.02 (0.03) | +13.2; on 2026 +8.7
+                                         2026: home 0.52 S 0.63 a -0.04 len 1.41 arm5 -0.06, +10.2 | luck held at .35 (24-25): home 0.32 a 0.04 len 0.08 arm5 0.04, +3.0
+  length, asks by length too           home 0.38 (0.02) S 0.52 (0.09) a -0.03 (0.04) len 0.50 (0.39) ask len -0.26 (0.10) | +15.7; on 2026 +6.7
+                                         2026: home 0.49 S 0.58 a -0.02 len 1.19 ask len 0.05, +9.5 | luck held at .35 (24-25): home 0.32 a 0.01 len -0.14 ask len -0.33, +7.5
+  run-in                               home 0.82 (0.23) S 0.61 (0.14) a -0.04 (0.04) inft -1.23 (0.46) | +28.8; on 2026 +19.7
+                                         2026: home 1.00 S 0.62 a -0.04 inft -1.45, +20.5 | luck held at .35 (24-25): home 0.42 a 0.03 inft -0.25, +6.9
+  length + run-in                      home 0.86 (0.16) S 0.70 (0.15) a -0.07 (0.05) len 0.41 (0.57) inft -1.23 (0.34) | +30.5; on 2026 +19.6
+                                         2026: home 1.03 S 0.66 a -0.06 len 0.19 inft -1.45, +20.8 | luck held at .35 (24-25): home 0.48 a 0.03 len -0.24 inft -0.46, +9.7
+  speed                                home 0.32 (0.02) S 0.37 (0.05) a 0.03 (0.02) fast -0.051 (0.017) | +8.4; on 2026 +6.4
+                                         2026: home 0.35 S 0.32 a 0.05 fast -0.070, +7.9 | luck held at .35 (24-25): home 0.31 a 0.04 fast -0.050, +9.0
+  length + speed                       home 0.38 (0.03) S 0.51 (0.12) a -0.01 (0.04) len 0.61 (0.42) fast -0.027 (0.024) | +14.0; on 2026 +9.6
+                                         2026: home 0.43 S 0.47 a 0.00 len 0.67 fast -0.050, +11.0 | luck held at .35 (24-25): home 0.32 a 0.04 len 0.04 fast -0.049, +9.2
+  length + launch + speed + arm + outs home 0.39 (0.04) S 0.51 (0.13) a -0.02 (0.04) len 0.54 (0.44) hi -0.04 (0.02) fast -0.027 (0.028) arm5 0.01 (0.03) ask none 0.04 (0.04) | +16.0; on 2026 +7.8
+                                         2026: home 0.40 S 0.41 a 0.06 len 0.43 hi -0.00 fast -0.057 arm5 0.00 ask none -0.12, +12.8 | luck held at .35 (24-25): home 0.32 a 0.04 len -0.06 hi -0.03 fast -0.052 arm5 0.05 ask none -0.00, +13.7
+  ... + run-in                         home 1.21 (0.30) S 0.96 (0.22) a -0.17 (0.05) len 0.98 (0.64) hi -0.03 (0.04) fast 0.043 (0.047) arm5 -0.09 (0.05) inft -1.82 (0.59) ask none 0.15 (0.07) | +34.0; on 2026 +18.6
+                                         2026: home 1.34 S 0.88 a -0.10 len 0.63 hi -0.02 fast 0.011 arm5 -0.14 inft -1.98 ask none -0.03, +22.4 | luck held at .35 (24-25): home 0.47 a 0.03 len -0.38 hi -0.02 fast -0.052 arm5 0.06 inft -0.45 ask none 0.01, +21.8
+  ... + run-in + speed on the asking   home 1.16 (0.28) S 0.91 (0.21) a -0.16 (0.05) len 0.85 (0.61) hi -0.03 (0.04) fast 0.043 (0.048) arm5 -0.08 (0.05) inft -1.74 (0.55) ask none 0.14 (0.07) ask fast 0.01 (0.02) | +34.1; on 2026 +18.4
+                                         2026: home 1.09 S 0.71 a -0.05 len 0.26 hi -0.02 fast -0.026 arm5 -0.08 inft -1.54 ask none -0.05 ask fast -0.02, +22.8 | luck held at .35 (24-25): home 0.47 a 0.03 len -0.38 hi -0.02 fast -0.045 arm5 0.06 inft -0.45 ask none 0.00 ask fast 0.01, +22.1
+
+PART 2. Fast (28.3 ft/s up) and slow (under 27) runners in a band of seconds over the price: feet from home 10 50 90; outs of tries
+  -0.3 to 0.0: fast  71 flies, 211 225 242 ft, tries 15, outs 4 of 11 | slow 116 flies, 231 245 265 ft, tries 27, outs 3 of 31
+   0.0 to 0.3: fast 125 flies, 229 247 264 ft, tries 36, outs 10 of 45 | slow 144 flies, 250 265 284 ft, tries 61, outs 5 of 88
+   0.3 to 0.6: fast 125 flies, 247 261 279 ft, tries 78, outs 7 of 98 | slow 152 flies, 268 282 300 ft, tries 92, outs 8 of 140
+   0.6 to 1.0: fast 196 flies, 264 279 297 ft, tries 95, outs 2 of 187 | slow 220 flies, 283 297 316 ft, tries 97, outs 5 of 214
+
+PART 4. The width of the choice, each cell with its own half point; in brackets the same with the cells' names shuffled (what the cutting does alone)
+  24-25  pooled 0.40 (0.40) | distance 0.53 (0.40) | launch 0.43 (0.40) | field 0.39 (0.40) | outs 0.40 (0.40) | distance and launch 0.51 (0.39) | distance, launch, field, outs 0.40 (0.37)
+  2026   pooled 0.41 (0.41) | distance 0.49 (0.41) | launch 0.44 (0.40) | field 0.41 (0.41) | outs 0.40 (0.40) | distance and launch 0.45 (0.40) | distance, launch, field, outs 0.34 (0.35)
+  all    pooled 0.42 (0.42) | distance 0.56 (0.41) | launch 0.45 (0.40) | field 0.40 (0.40) | outs 0.40 (0.40) | distance and launch 0.51 (0.41) | distance, launch, field, outs 0.42 (0.37)
