@@ -19,3 +19,9 @@
 3. The bat for hits through the right side: margins under .15 degree, not decided (6 in 10). Lines: written puts more low balls foul than tracked (6 in 10). The hole in the hits: at the man within 1.5 degrees as tracked, 2 to 4 off toward first as written, second base (6 in 10).
 4. Second toward first: balls had there by the first baseman in MLB but by our second baseman (5 in 10).
 5. I expect to judge on everything tracked, 8 in 10 sure for outs, 6 in 10 for hits.
+
+**Stopped in part 1 (Dec 28, 2026): the control failed.** Every ball re-read on its exact line: world A -2.1 of 1,000 (told within 1, mark 1.5), world B -2.6; one draw each (`out/world-0.txt`). Nothing of part 1 counts until it is met.
+**The cause, as I see it (not tested):** a ball had was re-read on the line it really ran, a ball through on the line it was *aimed* along before the game's own draws bent it. So balls had sit a little nearer the men than they should beside balls through. MLB's hits are written where they were picked up, so a hit should be re-read at the place our outfielder picked it up (the toss keeps it), and the control should read both kinds where they were met.
+**The mend asked for, one try, mark unchanged at 1.5, two draws:** those two readings of a hit through. Added with it, because MLB's pairs show it: a hit's written place with the pairs' own scatter as well as their shift.
+**Seen already, so not a guess any more:** in this unmended world put right reads about 10 over the truth, as written about 18 over at 540's size, everything tracked about 1 over; the mirror (B) reads put right 8 OVER its truth, not under: what I told for B was wrong.
+**Told for the mended run:** control within 1 (7 in 10); as written less put right +6 to +11 (8 in 10; MLB's own is +14 to +17); everything tracked within 3 of the truth (7 in 10).
