@@ -28443,7 +28443,7 @@ Middle; 75th, ours less MLB (bench, odd games), inches out front
 - **No one price does all kinds:** four-seamers come right (-1.4 in seasons), sliders +2.2, sweepers +.1, change-ups -.1.
 
 ### 4. Fouls off the inner edge: another cause
-MLB 65.1; `g8` 59.0; every form 58.1 to 58.7. The place along the bat hardly moves them. The most is missing low (MLB 81, ours 67) and on four-seamers to splitters alike but for sinkers. *Not found.*
+MLB 65.1; `g8` 59.0; every form 58.1 to 58.7. The place along the bat hardly moves them. **Four-seamers are right there (MLB 59, ours 58); every other kind is 8 to 16 short,** most on cutters (73, 57), and most on low pitches (81, 67). *So it's about how pitches that move are met inside, not the jam. Cause not found.*
 
 ### 5. The gate, each year alone (seasons 104 to 107; error)
 | | Pool | 2024 | 2025 | 2026 | Squared up FF, FC, SL, CU |
@@ -28458,7 +28458,7 @@ MLB 65.1; `g8` 59.0; every form 58.1 to 58.7. The place along the bat hardly mov
 - Misses by kind, launch under 10 (43.2, MLB 43.2) and fouls in all (51.2): no worse than `g8`, within .3.
 - *Checks:* homers 1.14, runs 4.15 (.04) a team-game. Under the aim.
 - 🚩 **Hitters' true spread in exit speed 1.82 (`g8` 1.96, MLB 2.32).** Worse with every form.
-- 🚩 **Doors 1 and 2 pass the gate better while failing both the ratios and the second ruler. So their 1.94 and 1.48 were partly two wrongs canceling.**
+- 🚩 **Doors 1 and 2 pass the gate better while failing both the ratios and the second ruler. *My reading: their 1.94 and 1.48 were partly two wrongs canceling.***
 
 ### 6. What is missing, plainly
 1. **Which swings keep their speed.** I put both of MLB's own spreads into ours (the share kept, and the most each swing could give) and kept only our pairing of the two: the fit was still 2.2 to 2.8. MLB's slow swings keep more of their best (90th: .99 at 50 to 60 mph, ours .97), fast ones alike (.92; .92). Slow pitches (76 to 80 mph) keep .85, ours .83. The game's own words for this (`hard`, `barrelCost`, `barrelSlip`, `plateShare`) mend about half: `mC` to `mD`.
