@@ -16,7 +16,7 @@ if A_[0]=='MAKE':
 M=real(YR); q=pd.read_pickle('/root/w/q.pkl').drop_duplicates('ab').set_index('ab').q; mc=pd.Series(cell(M.R,M.ev,M.ab.map(q))).value_counts(normalize=True); sc=pd.Series(cell(s.R,s.ev,s.q)).value_counts(normalize=True); nd=lambda w:w.groupby(w.index//50).transform('sum'); mix=((mc/nd(mc))*pd.Series(mc.index//50,mc.index).map(sc.groupby(sc.index//50).sum())).fillna(0)
 hi=lambda d:s4([1000*((d.hit>0)&~d.thru&(d.ev>=a)&(d.ev<b)).sum()/len(d) for a,b in ((0,70),(70,85),(85,130))],'%.0f')
 def row(n,d,c):
-    r=pd.Series(d.thru.values*1.).groupby(c).mean(); f=lambda w:1000*np.nansum(w*r.reindex(w.index))/np.nansum(w*r.reindex(w.index).notna()); g=d.q0 if 'q0' in d else d.q; Z=((-46,-34),(-34,-21),(-21,-8),(-8,0),(0,12),(12,25),(25,46)); t=s4([1000*(d.thru&(g>=a)&(g<b)).sum()/len(d) for a,b in Z],'%.0f')
+    c=np.zeros(len(d),int) if c is None else c; r=pd.Series(d.thru.values*1.).groupby(c).mean(); f=lambda w:1000*np.nansum(w*r.reindex(w.index))/np.nansum(w*r.reindex(w.index).notna()); g=d.q0 if 'q0' in d else d.q; Z=((-46,-34),(-34,-21),(-21,-8),(-8,0),(0,12),(12,25),(25,46)); t=s4([1000*(d.thru&(g>=a)&(g<b)).sum()/len(d) for a,b in Z],'%.0f')
     print('%-9s through %4.0f (R %.0f L %.0f), by direction %s%s | outs %.1f | infield hits %.0f, to 70 to 85 up %s | who has it 1B 2B 3B SS P %s'%(n,1000*d.thru.mean(),*[1000*d[d.R==x].thru.mean() for x in (True,False)],t,'' if n=='MLB' else ', on MLB\'s directions %.0f'%f(mix),100*d.out.mean(),1000*((d.hit>0)&~d.thru).mean(),hi(d),s4([100*(d.pos==p).mean() for p in (3,4,5,6,1)],'%.1f')))
 M['q0']=M.ab.map(q); print('by direction: -46 -34 -21 -8 0 12 25 46'); row('MLB',M,None); s['pos']=s.pos.astype(int); s['q0']=s.q; row('seasons',s,cell(s.R,s.ev,s.q))
 for a in A_[1:]:

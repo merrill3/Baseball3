@@ -1,1 +1,7 @@
 by direction: -46 -34 -21 -8 0 12 25 46
+MLB       through  194 (R 191 L 197), by direction 17 34 20 23 27 22 50 | outs 71.9 | infield hits 71, to 70 to 85 up 18 16 37 | who has it 1B 2B 3B SS P 11.5 20.7 18.6 22.3 6.9
+seasons   through  205 (R 205 L 206), by direction 20 33 27 25 26 28 44, on MLB's directions 196 | outs 71.0 | infield hits 68, to 70 to 85 up 19 16 34 | who has it 1B 2B 3B SS P 12.2 20.3 17.8 22.4 6.6
+v0-sT     through  208 (R 207 L 209), by direction 18 35 28 26 28 29 44, on MLB's directions 199 | outs 70.6 | infield hits 69, to 70 to 85 up 18 15 35 | who has it 1B 2B 3B SS P 11.6 20.7 17.2 22.8 6.7
+b1L-sT    through  250 (R 249 L 250), by direction 24 45 34 30 33 34 51, on MLB's directions 239 | outs 68.8 | infield hits 45, to 70 to 85 up 18 10 18 | who has it 1B 2B 3B SS P 11.2 19.3 15.6 22.0 6.7
+P0-sF     through  228 (R 225 L 233), by direction 16 42 30 29 31 31 48, on MLB's directions 215 | outs 68.0 | infield hits 76, to 70 to 85 up 20 15 40 | who has it 1B 2B 3B SS P 11.5 19.5 16.3 22.4 7.4
+P5-sF     through  221 (R 216 L 227), by direction 16 40 29 29 30 30 48, on MLB's directions 208 | outs 68.9 | infield hits 74, to 70 to 85 up 20 15 39 | who has it 1B 2B 3B SS P 11.5 19.8 16.7 22.5 7.4
