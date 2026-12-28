@@ -26031,3 +26031,108 @@ The catcher has 0 in every arm (MLB 6.7). Reach on ten jitters without the pitch
 - **Next: paper 7b2r5c in the runner session** (it holds MLB's plays): brief `07b2r5c-lean.md`. The engine seat is free; the bat's last try takes it after 7b2g1j is ruled. Part B's paper waits behind this one.
 - **Totals, as checks only:** runs +.040 (.021) and sacrifice flies +.027 a team-game against `g4`; singles, doubles, triples, double plays unmoved. Nothing was tuned to any of them.
 - **Checks after the merge:** `js/` and `tools/tests/` are the session's to the byte (`git diff` empty); the tree searched for merge markers, none. `ARCHITECTURE.md` carries the lever's row (docs version 528).
+
+## 577. Step 7b2r5c: where the lean at home comes from (paper). **Not the flies: the choice.** Our caught flies with a man on third match MLB's, and the mix is worth 0.0 of the 4.5 too many tries. At the same seconds to spare ours goes too often. Three pieces add up to it: MLB's plays vary in a way ours don't, the clock at home is about .08 s long, and he asks .04 s more (Dec 28, 2026; a cloud session on `claude/r24-07b2r4`; paper, nothing in `js/`, no arm)
+
+**How it was read.** Seeds 549 to 554, `a5` from the built game: 8,276 flies (Montreal out). MLB: 4,508 (2024 to 2026, Denver out). One clock for both, part A's own. *Seconds to spare* below means over what the price says he should ask.
+
+### The measure
+| | MLB | Ours |
+|---|---|---|
+| Seconds to spare on the clock, 10 25 50 75 90 | -.10 .42 1.14 1.65 2.00 | -.10 .42 1.15 1.69 2.01 |
+| ... left | -.14 .34 1.00 1.56 1.87 | -.11 .38 1.08 1.62 1.89 |
+| Feet from home | 239 269 303 336 362 | 237 268 302 334 359 |
+| **Half of them go at** (0: exactly the price) | **+.12 s** (.01); 2026 +.10 (.03) | **.00** (.01) |
+| **Width of the choice** (one sd) | **.41 s** (.02); 2026 .41 | **.24 s** (.01) |
+
+| Seconds to spare | Tries of 100: MLB, ours | Outs of 100 tries: MLB, ours | Share of all outs: MLB, ours |
+|---|---|---|---|
+| under -.2 | 9, 6 | 25, 62 | 9, 14 |
+| -.2 to .2 | 35, **53** | 12, 32 | 22, **79** |
+| .2 to .4 | 71, **92** | 16, 2 | **41**, 7 |
+| .4 to .8 | 90, 98 | 4, 0 | 24, 1 |
+| .8 up | 99, 100 | 0, 0 | 4, 0 |
+
+### What carries the lean, tries of 100
+| | Ours less MLB | The mix | The choice | Our flies weighted to MLB's mix |
+|---|---|---|---|---|
+| **All** | **+4.5** | **+.0** (.5) | **+4.5** (.4) | 86.9 (ours 86.7, MLB 82.2) |
+| None out | +3.8 | -.2 (1.1) | +4.0 (.8) | 83.8 |
+| One out | +4.9 | +.3 (.6) | +4.6 (.5) | 88.2 |
+| **Left** | **+6.6** | +.7 (1.1) | **+5.9** (.9) | 85.7 |
+| Center | +4.5 | -.5 (.8) | +4.9 (.6) | 93.2 |
+| Right | +3.3 | +.4 (1.1) | +2.9 (.8) | 80.3 |
+
+**MLB's own flies through the built game's arms, legs, exchange and spots: 86.9.** The lean is there without our ball or our outfield. *Left isn't a cause of its own: it is the same choice, plus a little of the mix (inside its error).*
+
+**Is it his asking, or the clock?** Outs part the two: a long clock moves tries and outs, more asking moves tries only. Read together (made-up runners gave back what I put in, within .02 s):
+
+| MLB's plays, over part A as built | Clock | Asks | Luck our clock can't see |
+|---|---|---|---|
+| All | **-.08** (.02) | +.04 (.02) | **.35** (.03) |
+| 2024-25; 2026 | -.09 (.02); -.06 (.04) | +.04; +.04 | .37; .33 |
+| Launch 50 or less | -.04 (.03) | +.01 | .41 |
+| **Launch over 50** | **-.12** (.04) | +.11 (.03) | .31 |
+| *Ours, the same reading* | +.01 | +.01 | *.03* |
+
+**What each is worth** (MLB's flies, the game's parts; MLB 82.2 tries, 2.3 outs):
+| | Tries | Outs of tries |
+|---|---|---|
+| Part A as built | 86.9 | 2.6 |
+| Luck alone | 85.7 | 2.6 |
+| The clock alone | 84.8 | 3.0 |
+| The asking alone | 85.9 | 2.2 |
+| **All three** | **82.6** | **2.4** |
+
+*By row, all three together: none out -.4, one out +.5, left +.5, center +2.0, right -1.4.* **These are readings, not a candidate.**
+
+### Where the .08 s comes from
+1. 🚩 **The turn and `home` were sized together, then only one was changed.** 570's fit had a turn of .34 with home at .42. The ruling took the turn at .45 (570a) and home stayed. *My sheet should have said that home then comes down.* Worth .3 of 100 tries alone.
+2. 🚩 **561 and 570 read only flies launched at 50 degrees or less.** The game applies the clock to all of them. The high ones are 11 of 100 flies, and ours goes 39 of 100 to MLB's 26. *Why MLB's throw is quicker there is a guess: he is set under the ball and moving in.*
+
+### Where the luck comes from: half known
+- **Known: the paper had it, the game doesn't.** 561's fit carried .5 s of it. In the game, all that our ruler can't see (reads and spots) is under .1 s. *I wrote in 570 that the game's runners lack the paper's luck, and didn't name it on the sheet as a risk to A2.*
+- 🚩 **Not known: is it real?** It may be real (a clean or a slow exchange, a throw off line, an outfielder who stood elsewhere) or our own error in reading MLB's plays. Statcast's distance can't tell: it's the same measurement as the chart's spot (within 1 ft on most). **If it is only our error, putting it in the game would be wrong.**
+
+### Which flies make the surplus
+- **Those he ran in on** (under 45 degrees): 24 of 100 flies, +3.1 of the 4.5. **250 to 290 ft:** +3.0. **Launch over 35:** +4.0. *These overlap: one kind of ball, a medium-deep high fly in front of him.*
+- **Over 290 ft: nothing** (+.2). Both go.
+- **Liners** (20 or less): +4.2 (1.1) at the same seconds, but few, so +.2 of the 4.5. *Ours does wait for the bag; he was never late back. MLB's words don't say whether theirs was.*
+- **Behind by 3 or more, MLB's runner asks .28 s over the price** (all: .12); ours doesn't look at the score. +10 (1.4) at the same seconds; 14 of 100 flies, so +1.0 of the 4.5.
+- Fast runners: MLB's ask as if the clock gave them too much (half at +.21; slow ones +.04).
+
+### Pairs that cancel
+1. **Outs at home (2.5 against 2.3) are right for the wrong reason.** Ours are out on hopeless tries: 79 of 100 outs come within .2 s of the price. MLB's come on good tries that go wrong: 68 of 100 come over .2 s.
+2. **Sacrifice flies** (.248 scored a team-game, MLB .257): 8 of 100 fewer flies, against the tries being high. **With the tries right they'd read about .236.**
+3. 🚩 **Why fewer flies, found on the way:** ours puts 1.13 balls in play a team-game with a man on third under two out, MLB 1.30 (**13 of 100 fewer**); a few more of ours are caught in the outfield (25.9 of 100, MLB 24.7). A man on second too: 42 of 100, MLB 49. *We have too few men on third with fewer than two out. Not the clock's; a hole of its own. Cause not measured.*
+
+### Told and got (`plan.md`, pushed before a fly was read)
+| Told | Got | |
+|---|---|---|
+| The choice differs, not the mix | mix +.0, choice +4.5 | right |
+| Flies 5 to 12 of 100 fewer; middles within 6 ft and .1 s | 8 fewer; 1 ft, .01 s | right |
+| Same place at half, within .1 s | .12 off | **wrong** |
+| Ours steeper: .4 s from 20 to 80 of 100, MLB .9 | .40 and .69 | **half right** |
+| Weighted to MLB's mix, the lean falls by 1 or less | rises .2 | right |
+| MLB's flies through the game's parts 86 to 88 | 86.9 | right |
+| With .5 s of luck 81 to 84 | 84.3 | **just wrong: luck isn't all of it** |
+| Nothing special about the fly | high flies he runs in on | **wrong** |
+| Liners +3 to +8 | +4.2 | right |
+| A third or more of MLB's outs over .4 s | 27 of 100 | **wrong** |
+
+### Not sure of
+- **Luck, real or ours** (above). It is worth 1.2 tries alone; the clock and the asking hold either way within about .1 s, but not to the hundredth.
+- **The three aren't fully apart:** with luck held anywhere from .10 to .50 the clock reads -.04 to -.08 and the asking +.13 to +.01.
+- **Few outs:** 85 in MLB in three years, 19 over 50 degrees.
+- **Survivors:** a runner who broke and went back, a throw that held him, or an error on the throw isn't in MLB's tables as a try. MLB's caught spot is the chart's, its outfielder's start is the usual one.
+- MLB's left has an error of 1.1 of its own, so +6.6 is good to about 1.3.
+
+### Decisions I made (Claude's defaults, for the architect to keep or change)
+- **No fact sheet for an outside question:** a cause shows. *If luck is to go in the game, one question is worth asking first: how much an outfielder's catch-to-release and throw vary from play to play.*
+- One clock on both sides, with the outfielder's usual spot (our own spots differ from it by .05 s).
+- The width of a choice is read as a normal curve's; luck as even on both sides.
+- 59 flies where someone else threw (the ball loose) are kept in the counts, left out of the game's parts.
+
+**What the second try has to settle, in my view (suggested, not decided):** (1) size `home` again with the turn held at .45 and every fly in, high ones too; (2) rule on luck before the build, since it moves A1 and A2 by about 1; (3) leave the score alone or name it as a third step. *The clock by itself brings the total to about 84.8, inside A1 and A2 on paper, but leans the outs up to 3.0.*
+
+**Files:** `tools/lib/audit/r24-07b2r5c/`: `lean.py` (one clock for both), `mix.py`, `choice.py`, `race.py`, `parts.py`, `few.py`, `out/`. **Checks:** the built game's 1,000 games at `7aa3cff8`, all passed; `test.js` and the boot check not run (nothing in `js/` changed).
