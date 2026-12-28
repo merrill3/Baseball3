@@ -28692,3 +28692,46 @@ Runs: `tools/lib/audit/r24-07b2h6/` (`plan.md` and `plan-b.md`, told before; `ou
 - **The build: step 7b2r5k, the builder (brief `07b2r5k-score-build.md`, report 607).** Then the runner session: proof 3 by set of years on the built parts, and seeds 579 to 584 for `h8` and `a8` (report 608).
 - **Told by me before the verdict:** A1 to A7, E3 and E4 pass on six seasons (8 in 10); all tries less `a8` within .8 of 100; tries at that score 75 to 81; proof 3 on 2026 alone within 4 of MLB's (6 in 10; few flies).
 - **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
+## 607. Step 7b2r5k: the score habit is in `js/`, off by default. **Every proof that is mine came as the sheet says: seed 8 sees the habit, the four seasons match file for file, and in a played season it was asked for 209 times of 209 and nowhere else** (Dec 28, 2026; `claude/r24-07b2r5k`)
+
+**1. What is in `js/`**
+- The sheet's one change, applied with its own `clock83.py`: `ball.js` `tagupAsk`. `tune.js` gets a comment and nothing else. Nothing was tuned.
+- `BALL.clock` may now carry `behind: { by: 3, from: 4, more: 0.18 }`, which goes with `plate: 0.23`. Left out, it is off.
+
+**2. The proofs**
+| Proof | Came |
+|---|---|
+| 1. Lever off, `gametest.js 1000 7` | `7aa3cff8`, all checks passed |
+| ... `a8`, seeds 7 and 8 | `0798a1eb`, `5dc8ff24` |
+| ... **`h8`, seeds 7 and 8** | `51818263`, **`3e9e5df1`** |
+| ... `h8-keep`, seeds 7 and 8 | `0798a1eb`, **`829c2fd5`** |
+| ... `h8-zero`, seed 7; `g8`, seed 7 | `0798a1eb`; `eb4c1a9b` |
+| ... problems in the eight runs with an arm | 0 |
+| 2. What the runner asks (unit test, one new) | the sheet's six numbers, both sides; passes |
+| 3. MLB's flies through the built parts | *not mine: the runner session's, on this branch* |
+| 4. Seasons 104 to 107 with `h8` | **32 of 32 files the same** |
+| 5. The count in a played season | below |
+| 6. `test.js`; boot check | all tests passed (403: 402 and the 1); passed |
+
+**The count** (`h8`, seed 104; `r24-07b2r5k/out/asked-104.json`)
+| Asked by | Times | with the habit |
+|---|---|---|
+| **a runner on third, behind by 3 or more, 4th on** | 209 (visitors 105, home side 104) | **209** |
+| a runner on third, any other score or inning | 1,435 | 0 |
+| ... of them behind by 3 or more before the 4th | 35 | 0 |
+| a runner on second | 3,024 | 0 |
+
+- All 4,668 askings came while the game waited for a tag-up, after a caught ball: **none on a hit, none on a steal.** None drew.
+
+**3. My own decisions (each Claude's default)**
+- The unit test reads what the CPU's runner asks in a game that reached the tag-up by itself; for the home side the CPU plays the top half out first.
+- I broke the build four ways to see the test fail, and it did each time: the habit on second too, from the 5th, at 4 runs, and with the sides fixed instead of by who bats.
+
+**4. Not verified, and one thing to know**
+- Proof 3, and seeds 579 to 584, which weren't played here. I read no season's tries.
+- *To know, not a fault of the build:* **the habit, like `plate`, is asked whoever caught the ball,** an infielder too. `home`, `clean` and `luck` are for an outfielder's throw only. The sheet's lines say it that way; how often it falls on an infielder's catch I didn't count.
+
+**To test it:** `node tools/lib/audit/r24-07b2g1m/gameson.js tools/lib/audit/r24-07b2r5e/arms/h8.json 1000 8`; `node tools/test.js ball`; the count's command is at the top of `tools/lib/audit/r24-07b2r5k/asked.js`.
+
+**For the architect:** `ARCHITECTURE.md` changed, so the docs version must be bumped. Nothing merged, no pull request.
