@@ -29212,10 +29212,17 @@ MLB 65.1; `g8` 59.0; every form 58.1 to 58.7. The place along the bat hardly mov
 - **A team-game less `a8`** (error over four seasons): runs **-.145** (.004: too small to trust, four seasons happened to agree), doubles -.045 (.014), triples +.016 (.002), singles +.028 (.014), sacrifice flies -.008 (.008). *Runs fall as in `b9` (-.141), so the mend isn't what costs them: it's part B, which stops runners from taking bases MLB's don't take.*
 - 🚩 **Doubles stay short:** 1.403 a team-game, MLB about 1.52 to 1.59. The gap is at the lines (57 extra bases of 100 hits, MLB 69), and part B widens it (`a8` 64). A known item of the ball's own step, not the runner's.
 
+**4b. The same try on `h8`'s base (608a; your message crossed with this report, which had played it on `a8`).** Same two sizes, same reader, same rule, seeds 104 to 107. *What I told was written before playing, but its push failed on a merge conflict, so it reached the branch only after (7ed17b4a, still before the gates were read).*
+- **The reader chooses +.11 again:** +.33 and +.32, gap 9.7 against 92 for +.25 (2026: 9.1, 50).
+- **`hb10`, every gate passes:** B1 18.2 39.1 47.7; B2 22.6 **37.2**; B3 50.2 57.8 93.8; B4 35.7 71.9; B5 2.5 2.6; B6 8.0; B7 22 15; B8 4 4; A1 79.1 85.2; A2 82.6 90.3 76.1; A3 2.0; A4 39.2; A5 13.4 49.5 53.2.
+- 🚩 **B2 on the ground passes by .3 (37.2; MLB 32.5, within 5).** Three arms in a row read high (35.5 36.6 37.2), so it is a real 4 or so over, not luck. **On fresh seasons it could miss by luck alone: about 1 in 5.** *It isn't tuned here. In the air he goes 3 to 4 too seldom, so under two out the two sides partly cancel: named.*
+- **Less `h8`, a team-game:** runs -.099 (.016), doubles -.056 (.016), triples +.021 (.002), singles +.034 (.035), **double plays -.020 (.005)** (`b10` -.008; MLB has more than ours already, so it's the wrong way: the infield takes a slower lead runner too gladly, 561 part 6).
+- First to third's outs of 100 tries: two out 2.9, under two out 2.2 and 2.1 (MLB 1.2; 3.0 2.3): the same pair, smaller.
+
 **5. The sheet:** `r24-07b2r5b/sheet.md`. Eight words in `clock.hits`, `ball.js` only, `unsure` gone. `build87.py` is the whole patch on today's `js/`; from it the seasons are the same 32 files, off `7aa3cff8`, `a8` `0798a1eb`, `h8` seed 8 `3e9e5df1`, `b10` `1cd9ea9a`, with the score habit on top (`hb10`) `929c1c8b`; all rule checks passed.
 
 **Told and wrong:** the choice's sum was told right (`b10`), but first to third's outs with two out (told unchanged, 2.8; now 3.4) moved, by luck I think: nothing here touches that play (its error is about .3).
 **Decisions made here (Claude's defaults):** `dear` acts on a runner from second only, where it was sized; the choice is judged on none out and one out together; the unused word dropped from the patch.
-**For the architect:** (1) the sheet's plan review; (2) the verdict's base, `b10` against `a8` (my pick) or `hb10` against `h8`; seeds 585 to 590 are untouched.
+**For the architect:** (1) the sheet's plan review; (2) the verdict's base is `hb10` against `h8` by 608a; seeds 585 to 590 are untouched; (3) B2 on the ground may miss by luck: say now how a thin miss there would be read.
 **Test it:** `python3 -W ignore like.py b9:/root/w/r84 b10:/root/w/r87 b11:/root/w/r87`; `season75.py /root/w/r87 b10 a8`.
 **Next session's prompt:** *Read `state.md` 611 and its ruling. When the builder has built `r24-07b2r5b/sheet.md`, play seeds 585 to 590 once on the base ruled, read B1 to B8 and A1 to A7 once, and report under the number the architect gives. Nothing in `js/`.*
