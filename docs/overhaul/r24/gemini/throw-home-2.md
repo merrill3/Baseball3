@@ -82,3 +82,22 @@ WHAT I NEED FROM YOU
 ```
 
 *Every number is from 570, 570b and 570d (`tools/lib/audit/r24-07b2r4c/out/`) or 561's table; the session that holds the plays read this text against its tables and six corrections of its are in (570e). Not checked by it: the arm-strength percentiles by field and item 2 of the ruled-out list (the architect's, `r24arch/home566.py`).*
+
+## The answer in short (Dec 28, 2026; asked in a fresh chat, so the opening block above wasn't needed), and what is being tested (`state.md` 570g)
+
+**Its main point, from our own table by outs:** home less third is .19 s with none out and .41 with one out, and nothing physical at the plate changes with the outs. The four offsets go in the order of how bold the runner is (home one out +.46, home none out +.35, third none out +.16, third one out +.05). Its reading: a real gap of about .25 to .35 s at the median play, and .08 to .15 s made by the fit, because our catch-to-release is nearly one number (.88 .93 .97) where real catches vary, the runner sees the bad ones and our clock doesn't, so tries at -.5 s are the ones with a hidden delay. The made-up runners couldn't show it: they were drawn from the same model.
+
+**Its split of .33 to .42 (all reasoning, it says so):** the catcher's tag on a throw on line +.10 to +.16 (down from its earlier .15 to .25); stopping on third against sliding past home +.05 to +.10; throws off line costing more at the plate +.05 to +.10; no-play throws +.03 to +.08 (10 to 18 of 100); made by the fit +.08 to +.12.
+
+**Published, as it reports them (the architect checked only the first):**
+- Savant's arm strength is the average of a fielder's hardest throws: outfielders the top 10 of 100, second, short and third the top 5, first the top 1. *Checked on Savant's own page.* So a hard throw home sits at or over 1.0 of the figure and routine throws under it (570d's .97 and 1.02 against .85).
+- With 18 in bases (2023 on) the runner's way is 87 ft 1 in from third to the plate's front and 87 ft 9 in from second to third, edge to edge; our clock runs 90.0 ft, and Savant's 90 ft splits are home to first after a swing.
+- Replays: plays at the plate are reviewed far more than plays at third (2014: 225 against 134), and blocking the plate is reviewable where blocking third isn't.
+- Hosey 2003 (200 frames a second, 20 college players): head first 3.65 s, feet first 3.67, running through quicker than both.
+- No published count of throws home cut off, and no published speed, height or hops of throws home against third.
+
+**Its own guesses of other differences:** a runner on third starts on the coach's word facing home, one on second can't see a catch in right field behind him (.08 to .18; test by field); on two-out singles the runner on second has 4 to 6 ft more lead than the one on first (.12 to .20, hits only); the catcher sees ball and runner across each other (.05 to .10); check that second-to-third tag-ups with a runner also on third aren't in third's pool.
+
+**Ways to measure it, as it gives them:** SMT's minor league tracking (*for its entrants; not ours to fetch*), and counting frames on MLB's own video for 40 close plays at each base (catch, release, the receiver's catch, the tag).
+
+**Being tested by the session that holds the plays (570g):** a delay the runner sees and our clock doesn't, in the fit and in made-up runners fitted without it; both fits by field; third without a runner on third; the true feet; the leads on singles.
