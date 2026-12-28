@@ -1,0 +1,12 @@
+launch under 9.5 : through | outs of 100 | infield hits | hits | errors of 100 | double plays of 100 chances
+  g8   196.9 | 71.7 | 68.7 | 265.6 | 1.8 | 29.5
+  cGA  195.9 | 71.7 | 69.6 | 265.5 | 1.8 | 29.4
+  less  -1.0 (1.0) | +0.0 (0.1) | +0.9 (0.6) | -0.1 (0.8) | -0.0 (0.1) | -0.1 (0.2)
+launch under 10 : through | outs of 100 | infield hits | hits | errors of 100 | double plays of 100 chances
+  g8   203.7 | 71.1 | 68.2 | 271.9 | 1.7 | 29.1
+  cGA  202.5 | 71.1 | 69.1 | 271.6 | 1.7 | 29.0
+  less  -1.2 (1.0) | +0.0 (0.1) | +0.9 (0.6) | -0.3 (0.7) | -0.0 (0.1) | -0.1 (0.2)
+balls in play | hits of 1,000 | without homers | homers a team-game | doubles
+  g8   119427.500 | 309.469 | 272.349 | 1.254 | 1.401
+  cGA  120022.000 | 302.390 | 264.631 | 1.268 | 1.362
+  less  +594.500 (114.436) | -7.079 (0.701) | -7.719 (0.492) | +0.015 (0.009) | -0.039 (0.005)
