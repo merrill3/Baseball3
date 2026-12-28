@@ -23,16 +23,16 @@ HOW OUR CLOCK IS MADE (six lines)
 THE TABLES
 A. The choice and the outs by seconds over the price (out/mix.txt). MLB: 4,508 flies, 85 outs. Ours: 8,276 flies in six of our seasons, 181 outs.
    seconds over the price   MLB: flies, tries of 100, outs of 100 tries   2026 alone: flies, tries      ours: flies, tries, outs of tries
-   -.6 to -.4                116    3   33 (1 out)                           34    3                       190    1  100 (2)
-   -.4 to -.2                169   14   25 (6)                               59   17                       231    9   95 (19)
-   -.2 to 0                  201   24   13 (6)                               65   22                       327   35   66 (75)
-   0 to .2                   245   45   12 (13)                              68   44                       414   66   18 (49)
-   .2 to .4                  305   71   16 (35)                             106   71                       489   92    2 (11)
-   .4 to .6                  313   85    3 (9)                              104   89                       470   97    0 (1)
-   .6 to .8                  293   95    4 (11)                              91   96                       470   99    0
-   .8 to 1.0                 320   98    0 (1)                              108   98                       548  100    0
-   1.0 to 1.2                352   99    0 (1)                              117   98                       565  100    0
-   1.2 up                   2105  100    0 (1)                              705  100                      3516  100    0
+   -.6 to -.4                116    3   33 (1 out)                           34    3                       207    1  100 (2)
+   -.4 to -.2                169   14   25 (6)                               59   17                       263    9   96 (22)
+   -.2 to 0                  201   24   13 (6)                               65   22                       375   36   66 (89)
+   0 to .2                   245   45   12 (13)                              68   44                       466   67   17 (54)
+   .2 to .4                  305   71   16 (35)                             106   71                       547   92    2 (12)
+   .4 to .6                  313   85    3 (9)                              104   89                       528   97    0 (1)
+   .6 to .8                  293   95    4 (11)                              91   96                       530   99    0
+   .8 to 1.0                 320   98    0 (1)                              108   98                       611  100    0
+   1.0 to 1.2                352   99    0 (1)                              117   98                       622  100    0
+   1.2 up                   2105  100    0 (1)                              705  100                      3919  100    0
    The flies themselves match: seconds to spare, 10 25 50 75 90th: MLB -.10 .42 1.14 1.65 2.00, ours -.10 .42 1.15 1.69 2.01.
 
 B. Of all outs at home, how many of 100 come at each distance from the price (out/luck.txt)

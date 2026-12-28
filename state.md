@@ -26361,6 +26361,9 @@ By thirds of the game: .00, +.03, +.03 (.02 to .03): nothing.
 
 *Yours (577a): `home` .30 to .36 right; high flies .10 to .20 lower, .09; asking +.10 to +.15 at the game's luck, +.16; behind +.25 to +.30, +.18; ahead no lower than +.05, wrong; the winning price under half the size, wrong for a side far behind.*
 
+### 🚩 A slip of mine in 577, found adding up the fact sheet
+**`mix.py` ran while the last two seasons were still playing**, so its file held 7,410 of our 8,276 flies. *Run again: nothing moves past a last digit* (flies .2935 a team-game, was .2933; tries 86.7; scored .2481, the same; left's middle play 1.08, the same). 577's findings stand. The other 577 files were made after the seasons were done and have all 8,276. `out/mix.txt` is now the full one, and question 13's table A is from it.
+
 ### Not sure of
 - **Everything in part 2 rests on "he sees the luck".** If he doesn't see part of it, `home` and the outs move. The plays can't part them (570g).
 - Terms were tried one at a time on the same plays (9, then 16 sets), so a gain of 2 or 3 points means nothing. Coming in, length and speed hold on 2026.
