@@ -393,6 +393,26 @@
     return B.batterBox - B.boxPer * (speed - T().RUN.speed) - (bats === 'L' ? B.lefty : 0);
   }
 
+  // The runner's clock (BALL.clock; milestone R, step 7b2r5a, state.md 575; off: null). MLB's runners take longer to get up to speed than
+  // runTime's steady push (state.md 561, 90-ft splits): speed grows along a curve of tau seconds from v0 toward v.
+  // clockDist: feet covered in t seconds. clockRun: seconds for d feet, its inverse (no closed form: Newton's steps).
+  function clockDist(t, v, v0, tau) { v0 = Math.min(v0 || 0, v); return t <= 0 ? 0 : v * t - tau * (v - v0) * (1 - Math.exp(-t / tau)); }
+  function clockRun(d, v, v0, tau) {
+    if (d <= 0) return 0;
+    v0 = Math.min(v0 || 0, v);
+    let t = d / v + tau * 0.8;
+    for (let i = 0; i < 12; i++) t -= (clockDist(t, v, v0, tau) - d) / Math.max(1e-6, v - (v - v0) * Math.exp(-t / tau));
+    return t;
+  }
+  // The seconds to spare a runner asks before he tries for base b: his error (sd seconds, with the play's own .12) times how sure he must be,
+  // as a normal's z by outs. Third and home are BALL.breakEven's chances (73 73 90, 93 75 42 of 100); second's 72 is from the run table (561).
+  const SURE = { 2: [0.583, 0.583, 0.583], 3: [0.613, 0.613, 1.282], 4: [1.476, 0.674, -0.202] };
+  function clockAsk(b, outs, sd) { return Math.hypot(sd, 0.12) * SURE[b][Math.min(2, outs)]; }
+  // His own error, seconds: sd for average Baserunning, more or less with his.
+  function clockErr(run, sd) { return run.judge / T().RUN.judge * sd; }
+  // An outfielder's turn before his throw, seconds: at his start, p where he has the ball, b the base he throws to, W the clock's `turn`.
+  function clockTurn(at, p, b, W) { return W.least + (W.most - W.least) * turnShare(at, p, b, W); }
+
   // Seconds for a runner who starts at time t0 (at s feet past his base, moving at v0) to reach base b.
   function arrive(rn, b, t0, s, v0) {
     const B = T().BALL;
@@ -1346,13 +1366,17 @@
     const free = m.free || { t: m.catchT, at: m.catchAt, pos: m.fielder };
     const fd = D[free.pos];
     const leave = Math.max(m.catchT, m.back[from - 1] || 0) + run.read * 0.5;
-    const tRun = leave + runTime(90, run.speed, 0);
+    const CK = T().BALL.clock, tRun = leave + (CK ? clockRun(90, run.speed, 0, CK.tau) : runTime(90, run.speed, 0));
     const cv = cover(D, from + 1, [m.fielder, free.pos]);
     // Milestone R, step 7b2r3 (BALL.catchTurn, state.md 551; off: false): the outfielder who caught it turns from his run to home by
     // BALL.pickTurn's own rule, as on a hit. The runner reads the same clock (seen changes the arm alone). Not to third: MLB's plays don't
     // show it there. Nor when somebody else has the ball by now.
     const B = T().BALL, PT = B.catchTurn && from === 3 && OUTF[free.pos] && free.pos === m.fielder ? B.pickTurn : null;
-    const tRel = free.t + fd.xfer + (PT ? PT.least + (PT.most - PT.least) * turnShare(fd.at, free.at, base(4), PT) : 0);
+    // Step 7b2r5a (BALL.clock, state.md 575): on, in place of that, the outfielder who caught it turns to third as to home, and any
+    // outfielder's throw to the plate leaves `home` later. An infielder's throw has neither: no play of MLB's measured those (570h).
+    const own = OUTF[free.pos] && free.pos === m.fielder;
+    const tRel = CK ? free.t + fd.xfer + (own ? clockTurn(fd.at, free.at, base(from + 1), CK.turn) : 0) + (from === 3 && OUTF[free.pos] ? CK.home : 0) :
+      free.t + fd.xfer + (PT ? PT.least + (PT.most - PT.least) * turnShare(fd.at, free.at, base(4), PT) : 0);
     const tBall = Math.max(tRel + throwTime(dist(free.at, base(from + 1)), seen ? fd.armSeen : fd.arm), cv.t);
     return { rn: rn, run: run, free: free, fd: fd, leave: leave, tRun: tRun, cv: cv, tRel: tRel, tBall: tBall };
   }
@@ -1362,6 +1386,13 @@
   function tagupOdds(g, play, from, err) {
     const t = tagTimes(g, play, from, true);
     return logistic((t.tBall + T().BALL.tag - t.tRun + (err || 0)) / T().BALL.playSd);
+  }
+
+  // With BALL.clock on: what a runner on `from` asks before he tags up, { ask: seconds to spare, sd: his own error in judging them }. The
+  // price goes by the outs after the catch (state.md 570); the game asks before it counts that out, so g.outs + 1.
+  function tagupAsk(g, from, run) {
+    const K = T().BALL.clock;
+    return { ask: clockAsk(from + 1, g.outs + 1, K.sure) + (from === 2 ? K.third : 0), sd: clockErr(run, K.sure) };
   }
 
   function tagup(g, play, from) {
@@ -1379,7 +1410,7 @@
       };
       const tr = S.runners.find((r) => r.id === rn.id);
       const end = safe ? tRun : tBall + B.tag;
-      const p = safe ? base(from + 1) : pathPt(from, Math.min(88.5, runDist(end - leave, run.speed, 0)));
+      const p = safe ? base(from + 1) : pathPt(from, Math.min(88.5, B.clock ? clockDist(end - leave, run.speed, 0, B.clock.tau) : runDist(end - leave, run.speed, 0)));
       if (tr) {
         push(tr.path, leave, base(from));
         push(tr.path, end, p);
@@ -1407,6 +1438,8 @@
     tagup: tagup,
     goers: goers,
     tagupOdds: tagupOdds,
+    tagupAsk: tagupAsk,
+    clockRun: clockRun,
     flight: flight,
     hop: hop,
     runTime: runTime,
