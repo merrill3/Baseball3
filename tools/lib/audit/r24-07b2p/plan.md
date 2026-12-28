@@ -49,3 +49,9 @@ Base: `r24-07b2r3/arms/c1.json`. With the levers: `arms/v1.json`. Written after 
 - **Splitters weren't the only kind near the fastballs: changeups are 1.01.** So in v2 .95 is for four-seamers, sinkers, changeups and splitters, and 1.12 for the four that break (cutters, sliders, sweepers, curves). Told: .96 and 1.13; the farthest kind .07 off.
 - **Sinkers read .16 of spread where .27 was built** (`sinker52.py`): his own sinkers are part of the fastball they are measured against, so only his share of four-seamers shows. Built .55 it should read MLB's places (told -.82 -.57 -.43 -.25 -.12; MLB -.81 -.54 -.41 -.28 -.10).
 - Everything else in v2 is v1's, and told the same as v1 got it.
+
+**After the second try (v2), before the judged seasons**
+- v2 passes 53 of 55. Sweepers' slowest tenth is .44 under (gate .43) and splitters' middle .47 over (.45). *Neither kind's numbers changed between the tries;* who has 50 pitches did. Both were told near the edge.
+- It is point 4 and 5's luck again: our 617 pitchers' own draws, the same in every league, run wide to the slow side for sweepers and fast in the middle for splitters.
+- **So sweepers and splitters get what cutters got: their two numbers fitted to MLB's places through our own pitchers' draws** (`ourpool.py`): sweepers .8789 and 1.77 (were .8772, 1.87), splitters .9115 and 2.42 (were .9130, 2.30). *Price: a pitcher who joins later draws afresh, and his sweeper comes .16 mph fast, his splitter .14 slow, his cutter .15 slow, on average.* Sliders, curves, changeups and sinkers keep MLB's own fit.
+- **This arm, `arms/v3.json`, is judged without a try of its own.** Two tries are used. Told for its steps: `out/told-v3.txt` (farthest .7 of a width). Everything else is told as v2 got it on the tries, except splitters' misses: 0 to .3 fewer.
