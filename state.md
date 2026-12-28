@@ -31369,7 +31369,7 @@ Files: `tools/lib/audit/r24-07b2g8/` (`plan.md`; `over.py`, `month.py`, `slide.p
 | `Q0` | +12.9 +13.9 +14.0 | 13.4; 16.2; 8.0 | 10.4; 13.0; 9.2 | 6.4; 5.8 |
 | `N1` | +9.5 +10.9 +10.9 | 16.0; 18.2; 8.8 | 11.6; 13.4; 9.2 | 8.0; 6.0 |
 - **The 14 soft cells** (the same number in both sets of years, 13 of them the same): third at 0 (98 up) and at 20 to 25 ft into the hole; short at 15 to 25 ft into the hole; second at 15 to 25 ft toward first.
-- 🚩 **What is firm: third, 10 to 15 ft toward the line.** Too many outs in all four tries, both sets of years. Of those four cells every one stays past 8 under every rule in 2024-25; in 2026 three of four do (`N1` +8 to +16).
+- 🚩 **What is firm: third, 10 to 15 ft toward the line.** Too many outs in all four tries, both sets of years. Of those four cells every one stays past 8 under every rule in 2024-25; in 2026 at least three of four do (`N1` +8 to +16).
 - 🚩 **`P0`, `Q0`, `N1` let 10 to 14 too many through while their plays run again are level.** Taking 3 off leaves 7 to 10. The three men's own plays aren't the whole of it. *I don't know where the rest goes: first base, the pitcher, or balls Savant's list leaves out.*
 
 **4. The hand-off** is `r24-07b2f7/HANDOFF.md`: the rebuild as run, readers and controls, traps, what a next point needs.
