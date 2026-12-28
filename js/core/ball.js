@@ -1392,8 +1392,10 @@
   // With BALL.clock on: what a runner on `from` asks before he tags up, { ask: seconds to spare, sd: his own error in judging them }. The
   // price goes by the outs after the catch (state.md 570); the game asks before it counts that out, so g.outs + 1.
   function tagupAsk(g, from, run) {
-    const K = T().BALL.clock;
-    return { ask: clockAsk(from + 1, g.outs + 1, K.sure) + (from === 2 ? K.third : K.plate || 0), sd: clockErr(run, K.sure) };
+    const K = T().BALL.clock, L = K.behind;
+    // The score habit (BALL.clock.behind, left out: off): far enough behind, late enough, he asks more before he tags for home.
+    const far = L && from === 3 && g.inning >= L.from && g.score[1 - g.half] - g.score[g.half] >= L.by ? L.more : 0;
+    return { ask: clockAsk(from + 1, g.outs + 1, K.sure) + (from === 2 ? K.third : K.plate || 0) + far, sd: clockErr(run, K.sure) };
   }
 
   // Step 7b2r5j (BALL.clock.clean, left out: off; state.md 589, 599). The game calls this once, before the runner on third is asked: how

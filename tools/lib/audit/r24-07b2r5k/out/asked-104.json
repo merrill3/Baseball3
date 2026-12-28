@@ -1,0 +1,55 @@
+{
+ "calls": 4668,
+ "waitingFor": {
+  "tagup": 4668
+ },
+ "play": {
+  "PO": 575,
+  "LO": 1213,
+  "FO": 2880
+ },
+ "from": {
+  "from 2, none": 3024,
+  "from 3, none": 1435,
+  "from 3, habit": 209
+ },
+ "thirdBy": {
+  "visitors, 4th on, tied, none": 92,
+  "home, 4th on, behind by 1 or 2, none": 121,
+  "visitors, 4th on, ahead, none": 282,
+  "visitors, 4th on, behind by 1 or 2, none": 118,
+  "visitors, 4th on, behind by 3+, habit": 105,
+  "visitors, 1st to 3rd, ahead, none": 124,
+  "visitors, 1st to 3rd, tied, none": 113,
+  "home, 1st to 3rd, ahead, none": 87,
+  "home, 4th on, ahead, none": 207,
+  "home, 1st to 3rd, tied, none": 84,
+  "home, 4th on, tied, none": 87,
+  "home, 1st to 3rd, behind by 3+, none": 22,
+  "home, 1st to 3rd, behind by 1 or 2, none": 63,
+  "home, 4th on, behind by 3+, habit": 104,
+  "visitors, 1st to 3rd, behind by 3+, none": 13,
+  "visitors, 1st to 3rd, behind by 1 or 2, none": 22
+ },
+ "habitWanted": 209,
+ "habitGiven": 209,
+ "habitOnSecond": 0,
+ "habitOutsideATagup": 0,
+ "drew": 0,
+ "problems": 0,
+ "inPlay": {
+  "DP": 2745,
+  "FO": 24130,
+  "LO": 10725,
+  "PO": 13893,
+  "GO": 30115,
+  "undefined": 34385,
+  "1B": 24354,
+  "HR": 6281,
+  "2B": 7032,
+  "E": 1041,
+  "FC": 3173,
+  "3B": 443
+ },
+ "stealsAsked": 257032
+}
