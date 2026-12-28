@@ -1,0 +1,15 @@
+all 5241 standing 5052 waits of 100 standing 15.3, reader 9.0
+  standing  a the game's seconds         [5052] tries 20.2 outs 2.3 | asks +0.013 (0.012)
+  standing  b reader, game's start       [5052] tries 20.2 outs 2.3 | asks +0.237 (0.027)
+  standing  c reader as it is            [5052] tries 20.2 outs 2.3 | asks +0.237 (0.032)
+  standing  b, went at once              [4278] tries 23.3 outs 2.3 | asks +0.203 
+  standing  c, went at once              [4278] tries 23.3 outs 2.3 | asks +0.144 
+  standing  b, halfway                   [771] tries 3.0 outs 0.0 | asks +0.900 
+  standing  c, halfway                   [771] tries 3.0 outs 0.0 | asks +2.250 
+  all       c reader as it is            [5241] tries 22.6 outs 2.0 | asks +0.150 (0.029)
+reader less game, seconds, game's start: at once +0.171, halfway +0.060
+   at once, game's seconds -9.0 to -1.0: 1069 plays, reader less game +0.845
+   at once, game's seconds -1.0 to +0.0: 1557 plays, reader less game +0.228
+   at once, game's seconds +0.0 to +0.5: 746 plays, reader less game -0.170
+   at once, game's seconds +0.5 to +1.0: 497 plays, reader less game -0.384
+   at once, game's seconds +1.0 to +9.0: 409 plays, reader less game -0.513

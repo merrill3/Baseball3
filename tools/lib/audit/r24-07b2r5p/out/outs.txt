@@ -1,0 +1,16 @@
+u2 2831 tries, outs 2.4 | expected on the game's seconds with luck 0 0.6, .34 3.7
+   -9.0 to -0.4:    1 tries, out 100.0, expected .34  94.4
+   -0.4 to -0.2:    3 tries, out 100.0, expected .34  74.6
+   -0.2 to +0.0:    6 tries, out  66.7, expected .34  53.7
+   +0.0 to +0.2:   49 tries, out  38.8, expected .34  35.5
+   +0.2 to +0.4:  169 tries, out  23.7, expected .34  19.6
+   +0.4 to +0.8:  850 tries, out   0.0, expected .34   5.3
+   +0.8 to +9.0: 1753 tries, out   0.0, expected .34   0.2
+two out 2415 tries, outs 3.4 | expected on the game's seconds with luck 0 1.8, .34 5.7
+   -9.0 to -0.4:    0 tries, out   0.0, expected .34   0.0
+   -0.4 to -0.2:    4 tries, out  50.0, expected .34  80.8
+   -0.2 to +0.0:   28 tries, out  46.4, expected .34  57.9
+   +0.0 to +0.2:   81 tries, out  34.6, expected .34  37.8
+   +0.2 to +0.4:  230 tries, out  17.4, expected .34  19.6
+   +0.4 to +0.8:  702 tries, out   0.0, expected .34   5.5
+   +0.8 to +9.0: 1370 tries, out   0.0, expected .34   0.2

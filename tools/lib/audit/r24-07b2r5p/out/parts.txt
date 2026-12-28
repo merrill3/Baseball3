@@ -1,0 +1,9 @@
+ground         5087 | ball there +0.035 = pick-up -0.043 (0.003), throw +0.028 (0.002) (+2.1 ft), hands and turn +0.049 (0.009) | runner there -0.018 (0.002) | he ran -1.660 (0.098) ft | sides: who has it the same 96%
+      pick-up difference by toss: 10 25 50 75 90: -0.40 -0.20 -0.05 0.15 0.30 | game wall balls? tp over 5 s: reader 0.3%, game 0.0%
+air, at once   4281 | ball there +0.141 = pick-up +0.017 (0.004), throw +0.033 (0.002) (+2.4 ft), hands and turn +0.091 (0.010) | runner there -0.029 (0.003) | he ran -0.829 (0.123) ft | sides: who has it the same 95%
+      pick-up difference by toss: 10 25 50 75 90: -0.36 -0.20 0.00 0.20 0.40 | game wall balls? tp over 5 s: reader 1.4%, game 0.4%
+air, halfway    771 | ball there +0.014 = pick-up -0.101 (0.016), throw -0.014 (0.007) (-0.9 ft), hands and turn +0.129 (0.023) | runner there -0.046 (0.011) | he ran +2.341 (0.450) ft | sides: who has it the same 91%
+      pick-up difference by toss: 10 25 50 75 90: -0.66 -0.33 -0.10 0.14 0.40 | game wall balls? tp over 5 s: reader 13.4%, game 17.9%
+la: (10, 14]: 1801, pick-up -0.01, all +0.10 | (14, 18]: 1259, pick-up +0.05, all +0.20 | (18, 22]: 638, pick-up +0.04, all +0.26 | (22, 26]: 301, pick-up +0.01, all +0.23 | (26, 30]: 140, pick-up -0.00, all +0.17 | (30, 40]: 96, pick-up +0.01, all +0.28 | (40, 90]: 9, pick-up +0.14, all +0.79
+ev: (0, 70]: 201, pick-up -0.03, all +0.16 | (70, 80]: 820, pick-up -0.01, all +0.15 | (80, 90]: 982, pick-up +0.01, all +0.15 | (90, 100]: 1260, pick-up +0.02, all +0.20 | (100, 125]: 1018, pick-up +0.05, all +0.18
+far: (180, 220]: 62, pick-up -0.01, all +0.22 | (220, 250]: 689, pick-up +0.01, all +0.20 | (250, 280]: 2002, pick-up +0.03, all +0.17 | (280, 320]: 1344, pick-up +0.04, all +0.20 | (320, 450]: 184, pick-up -0.29, all -0.15
