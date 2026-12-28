@@ -26643,3 +26643,128 @@ They go missing where nobody stands: both lines, the hole at -25 to -15, over th
 - **My own slip, named:** I ruled on four infield papers (567a to 574b) with reach read on the cells, and 567a's "5.9 against a gate of 6" was a near pass on a ruler that couldn't see the fault. 574c's practice (list a public file's columns in the brief) is what found it.
 - **Told before 7b2f6e reports:** in seconds the gap shrinks but doesn't close: at equal seconds ours still stops half 1 to 2.5 ft farther at third (6 in 10); the ball's time carries 1 to 2 ft of the 4 at 85 to 98 mph (5 in 10); depth under 1 ft (6 in 10).
 - **Checks after the merge:** paper only; nothing in `js/` or `tools/tests/` came with it; the tree searched for merge markers, none.
+
+## 582. Step 7b2f6e: why our infielders stop balls farther out (paper). **It's the man, not the ball and not his depth.** At equal seconds ours still stops half 2 to 3.5 ft farther out at third, 1 to 3 at short and second. About 1 ft of it is a back door in our own code: a man ruled too slow for a ball picks it up behind on quicker legs. **But mending the reach alone lets 37 more of 1,000 through than MLB,** because our balls also lie 2 to 3 ft farther from our men (Dec 28, 2026; a cloud session on `claude/r24-07b2f6`; paper, nothing in `js/`)
+**Verdict**
+1. **Feet at equal seconds** (third, 85 to 98 mph; 98 up): toward the hole **2.5 and 2.4** (error .2), toward the line **3.4 and 2.8** (.3, .2). 2026: 2.5, 1.6; 3.0, 1.9. Short 1.4 to 2.9, second 1.0 to 3.0, by the charging.
+2. **The ball: none of it that I can show.** Balls that reach him almost without touching the ground, where our clock is only the air's, show the surplus too (1.4 ft, and 2.5 with one late bounce). It doesn't grow with what the ground takes until the steep balls. Given a choice, MLB's plays take his legs over the ball at every position and side, both sets of years.
+3. **Depth: under .5 ft, and the wrong way** (toward the line MLB's depths make the gap larger).
+4. **The legs, in two parts.** 🚩 (a) *The back door:* `BALL.after` makes an infielder slower on grounders, but a ball he misses by it he may still pick up a step behind **on his own quicker legs**. Shut it (567's `one`) and .8 to 1 ft goes at short and second, 1.1 to 1.4 at third. (b) *The rest,* 1 to 1.8 ft at third and .5 to 1.1 elsewhere: a first step .08 to .12 s later at third and .04 to .08 at short and second, **or** a reach (glove and dive) 1 to 1.8 ft shorter. MLB's plays can't tell those two apart.
+5. 🚩 **The pair is reach against where the balls are.** Today balls through come out right (189 of 1,000, MLB 194) only because two faults cancel. With his reach mended 231 get through. *Put MLB's balls in front of our mended men and they let by what MLB's do* (short 225 of 1,000 against 217, second 250 and 244, third 327 and 305). **So no build of the legs until the starts are understood.**
+
+🚩 **What "equal seconds" can't say.** No MLB file here has a clock, so both sides run on our ball's seconds. That takes out the mix of speeds, launches and depths, not an error in our ball's time. Part 2 is the witness for that.
+**Joined to the pitch files:** 31,203 of Savant's 55,692 plays at 85 mph up, third, short and second (2026: 15,102 of 26,966), weighted to stand for all of them as in 567.
+
+**1. Seconds** (measured, `sec.py`; Savant's own distance; seconds till the ball is level with him; MLB (error, by fielders) > ours, by direction)
+| Stops half at, ft | .9 to 1.0 s | 1.0 to 1.1 | 1.1 to 1.2 | 1.2 to 1.35 | 1.35 to 1.6 |
+|---|---|---|---|---|---|
+| Third, hole | 7.6 (.3) > 9.3 | 9.3 (.3) > 11.1 | 10.7 (.3) > 13.1 | 12.7 (.3) > 15.9 | 17.8 (.4) > 21.9 |
+| Third, line | | | 10.0 (.4) > 12.7 | 12.1 (.4) > 15.7 | 16.8 (.5) > 21.2 |
+| Short, hole | | | 10.6 (.4) > 12.8 | 13.3 (.3) > 16.0 | 18.8 (.4) > 21.5 |
+| Short, middle | | | 10.9 (.4) > 12.4 | 13.7 (.4) > 15.0 | 18.5 (.2) > 20.4 |
+| Second, middle | | | 11.6 (.3) > 12.0 | 12.7 (.2) > 14.5 | 17.7 (.3) > 19.8 |
+| Second, first | | | 11.5 (.4) > 12.7 | 13.6 (.3) > 15.7 | 18.9 (.3) > 21.3 |
+
+*The gap grows with the seconds at third (1.7 to 4.1 ft). To the nearest: third within .2 of these; the others .1 to 1.1 less.*
+| One shift, ft | By speed only | Ours given MLB's depths | **At equal seconds** (error) | the same, nearest |
+|---|---|---|---|---|
+| Third, hole: 85-98; 98 up | 3.5; 2.0 | 3.5; 2.0 | **2.5 (.2); 2.4 (.2)** | 2.3; 2.2 |
+| Third, line | 2.7; 2.2 | 3.2; 2.7 | **3.4 (.3); 2.8 (.2)** | 3.4; 2.9 |
+| Short, hole | 3.1; 2.1 | 2.8; 2.2 | 2.9 (.3); 2.3 (.2) | 2.2; 1.8 |
+| Short, middle | 3.0; 1.4 | 2.9; 1.5 | 1.9 (.3); 1.6 (.2) | 1.4; 1.4 |
+| Second, middle | 4.0; 1.4 | 4.0; 1.4 | 3.0 (.4); 1.9 (.2) | 2.7; 1.6 |
+| Second, first | 2.9; 2.1 | 2.7; 2.2 | 2.7 (.3); 1.6 (.2) | 1.7; 1.0 |
+
+*(579's 4 ft at third is this 3.5 and 2.7, read there as the point where he stops half.)*
+
+**2. The ball's time**
+- **What the ground takes** (our clock less the same ball in the air alone, seconds to 120 ft, 95 mph): -10 degrees .40, -5 .34, 0 .23, 4 .11, 8 .005. *Most of it is a ball that must start to roll, which no ground gives back.* Our own extra loss (`loss`, `roll`) is .13, .08, .05, .02, 0.
+- **The surplus by launch, all six sides together** (feet at equal seconds):
+
+| Launch | 7 to 10 | 4 to 7 | 1 to 4 | -3 to 1 | -8 to -3 | -15 to -8 | -35 to -15 |
+|---|---|---|---|---|---|---|---|
+| The ground took, s | **.03** | .15 | .26 | .36 | .46 | .57 | .68 |
+| 2024-25 (error .1 to .3) | **1.4** | 2.5 | 2.4 | 2.0 | 1.9 | 3.3 | 3.3 |
+| 2026 (.2 to .4) | **.8** | 3.0 | 2.3 | 1.5 | 1.5 | 3.6 | 1.9 |
+| Third alone, hole | 2.0 | 3.5 | 2.3 | 2.1 | 2.6 | 3.7 | 1.1 |
+
+  *Were the ball the cause, the first column would be near 0 and the row would climb about 20-fold. It hardly climbs from .15 to .46 s.* The first column's own dip leaves room for a small part (*a guess: up to .5 ft*). Steep balls, 3.3: `loss` may be a little high there; 2026 doesn't agree.
+- **One fault at a time, fitted to MLB's stops** (misfit taken away, third's hole, third's line, short's hole, middle, second's middle, first): a later step 395 343 235 190 371 154; **a sooner ball 210 263 140 145 351 93.** Both together: the ball's part comes out 0 or *the other way* (our ball a little too soon), but at second's middle (.09).
+- **A sooner ball on the bench** (our own extra loss taken off): 248 of 1,000 through against MLB's 194. *There is no room for a faster infield, on today's legs or on mended ones (293).*
+- **Beside it:** 7b2f5b's "faster grass" is about the outfield's grass and the lines; nothing here speaks for it in the infield. 574's chops are under -30 degrees, and nearly all of this is above.
+- **The batter's legs as a clock: failed.** Outs at first by his sprint and our ball's seconds give a second of the ball the wrong sign (-.2). *He takes a late ball where he can still make the play, so the survivors decide it.* Not used.
+
+**3. Depth** (feet from home, 10 25 50 75 90, both on the cells; 2026 within 6 ft, most within 2)
+| | MLB | Ours |
+|---|---|---|
+| Third v right; left | 105 114 122 129 133; 91 105 122 134 143 | 108 114 121 128 133; 107 113 121 130 135 |
+| Short v right; left | 137 141 146 151 158; 144 147 151 155 157 | 135 140 146 153 160; 137 145 151 157 164 |
+| Second v right; left | 144 147 151 155 158; 137 141 145 150 155 | 136 145 151 157 163; 134 140 146 152 160 |
+
+The middles agree within 1 ft (2026: 2). MLB's third baseman against left-handers is far more spread. **Inside one band the surplus stays:** third's hole 1.2 (95 to 112 ft), 2.4 (112 to 126), 3.3 (126 to 140); third's line 2.9, 2.9, 3.5; short and second 1.0 to 1.9, 1.8 to 2.5, 2.1 to 2.6 from shallow to deep.
+
+**4. What is left for the legs** (measured on MLB's plays with the back door shut, `legs.py`; each alone; 2024-25 | 2026; error .01 to .02 s, .1 to .3 ft)
+| | First step later, s | *or* glove and dive shorter, ft | *or* a foot aside dearer, of 100 |
+|---|---|---|---|
+| Third, hole; line | .08; .12 · .07; .08 | 1.3; 1.8 · 1.0; 1.2 | 9; 15 · 8; 8 |
+| Short, hole; middle | .08; .04 · .09; .05 | 1.7; .9 · 1.7; 1.0 | 12; 5 · 13; 7 |
+| Second, middle; first | .07; .06 · .06; .03 | 1.3; 1.2 · 1.3; .7 | 10; 9 · 9; 3 |
+
+- **Our numbers beside:** first step .24 s at third (.14 for "does he stop it", where a foot aside counts 1.7), .27 and .29 at short and second (a foot counts 1.2); 20 ft/s a second; glove 4.4 ft and a dive of 4.
+- **The reader was tried on our own men with a known fault put in.** Door shut: a step .12 s later reads .10 to .12; a foot dearer by 26 to 29 of 100 reads 26 to 32. 🚩 **Door open: the same two faults read .02 to .04 s and 2 to 6.** *So with the door open, `BALL.after`'s numbers hardly do anything to who is stopped. Every try at reach so far that moved them without `one` was turning a loose knob* (567 saw the late pick-ups; 574's 2.2 and 2.6 are the same).
+- The step and the shorter reach differ by 0 to 45 of misfit in favor of the reach: *too little to pick one, as our curve is less steep than MLB's anyway.* Top speed isn't held: he hardly gets there on these balls.
+
+**5. The pairs, on the bench** (one draw of MLB's balls; reads, no arm kept)
+| | Through of 1,000 | Third v right, -45 to -38; -32 to -26 | Third inside 5 ft | Feet farther: third hole, line; short; second | Outs of 100 | Infield hits |
+|---|---|---|---|---|---|---|
+| **MLB** | **194** | 16; 24 | 98 | 0 | 71.9 | 71 |
+| Today (g4) | 189 | 18; 26 | 94 | 2.2, 3.2; 1.9, 1.4; 1.9, 1.4 | 72.7 | 67 |
+| Third's start narrowed to MLB's | 185 | 13; 27 | 94 | 2.2, 3.3; the same | 73.4 | 64 |
+| Later step, door open | 193 | 18; 27 | 94 | 1.9, 2.9; 1.7, 1.1; 1.6, 1.0 | 70.8 | **82** |
+| Our ball's extra loss off | **248** | 25; 38 | 93 | -.3, .6; -.8, -2.0; -1.3, -1.5 | 67.4 | 61 |
+| Door shut | 212 | 22; 31 | 94 | 1.1, 1.8; 1.1, .6; 1.0, .5 | 72.7 | **43** |
+| **Door shut, later step** | **231** | 25; 36 | 94 | **.1, .9; .2, -.4; .1, -.5** | 70.8 | 44 |
+| ... and third's start | 224 | 19; 36 | 94 | .2, .9; .2, -.4; .2, -.5 | 71.6 | 42 |
+| ... and the ball | 293 | 26; 51 | 91 | past MLB's by 1.4 to 3.6 | 65.7 | 34 |
+
+2026 the same within 3 of 1,000 and .6 ft, but third's line (.5 to .8 less: 2.4 today, .1 mended).
+- **Close to him:** 94 of 100 against 98 at third, whatever is mended. Its cause is elsewhere (hands, or how it's charged).
+- 🚩 **Infield hits fall from 67 to 43 (MLB 71) with the door shut:** the late pick-ups it takes away were standing in for MLB's knock-downs and late throws. That is a second pair.
+- **Where the extra 37 come from** (`pair.py`; got by of 1,000 at 85 mph up, by direction):
+
+| | MLB | Ours, mended | **MLB's balls, our mended reach** | Our balls, MLB's reach | Feet aside 25 50 75 90: MLB; ours |
+|---|---|---|---|---|---|
+| Third | 305 | 399 | **327** | 409 | 4 8 14 20; 6 11 16 23 |
+| Short | 217 | 281 | **225** | 279 | 6 12 19 25; 8 14 21 30 |
+| Second | 244 | 296 | **250** | 295 | 6 12 20 26; 8 14 22 30 |
+
+  With third's start narrowed too, 367. *Savant's table lacks 10 of 100 hits at 98 up (579), mostly far ones: that would close perhaps a fifth of it (a guess).*
+- **Or is it Savant's point?** If it were drawn a few feet toward the man, both faults would show at once, exactly like this. Tested on the search file's own marks: on balls that got by, the ball's line passes about 1 ft farther out than Savant's point (.8, 2026 1.3; the two sides averaged, for the marks lean to first base; error about .5); on balls he had, .3 to .6. **So up to 1 ft of both could be the measure; not 2 to 3.**
+- *Why MLB's balls lie nearer its men (a guess):* they are placed for each batter, and ours by his side and a small tilt.
+
+**Told and got**
+| Told | Got |
+|---|---|
+| Equal seconds, third 3 to 4 ft at 85 to 98, 1.5 to 2.5 at 98 up | 2.5 and 3.4; 2.4 and 2.8: near |
+| Short and second 1 to 5 | 1 to 3 |
+| Our ball at most .05 to .12 s behind the floor | **Wrong:** .1 to .5 behind the air alone; the test by launch had to carry it |
+| Over 4 degrees as much surplus as bouncing | Yes at 4 to 7, about half at 7 to 10 |
+| The batter's clock too wide to settle it | Worse: the wrong sign |
+| Depth under .7 ft | Under .5 |
+| A first step .10 to .18 s later at third | .08 to .12 with the door shut (.21 and .31 as the code stands) |
+| Later step 8 to 15 more through; start takes back 2 to 5; the ball 4 to 8 | **Wrong:** 4 with the door open, 42 with it shut; 4 to 7; **59** |
+| "Close to him" mended by none | Right |
+| *Architect:* 1 to 2.5 ft at equal seconds; the ball 1 to 2 of the 4; depth under 1 | Low by about 1; **wrong**; right |
+
+**Decisions** (Claude's defaults): (1) steps tossed at .10 s (third) and .06 s (short, second), between their two sides' readings. (2) The ball's candidate is our own extra loss off, not a number sized from MLB, as none could be. (3) The back door shut by 567's word `one` on the scratch copy. (4) One draw a ball on the bench: through moves by about 1 of 1,000 between draws (*a guess*).
+
+**What I'm not sure of**
+- *The ball:* the test rests on balls at 4 to 10 degrees being fielded like grounders. Some are caught as liners.
+- *The gap growing with the seconds* fits a later step, a dearer foot and a too-high top speed alike.
+- *Our near-him curve is flatter than MLB's,* so one shift in feet is a summary, not the whole difference.
+- *The .8 to 1.3 ft in Savant's point* isn't taken off any number above.
+
+**What I'd do** (your ruling; anything built is the owner's to OK): a paper on where MLB's infielders stand **for each batter** (his spray against their start, by Savant's starts), as it is the other half of the pair. Then one try with all three together: the door shut, the reach, the starts, with infield hits watched. *None of them alone: each breaks balls through or infield hits.*
+
+**Checks:** nothing in `js/` changed; `gametest.js 1000 7` `7aa3cff8`, all passed; 391 tests passed; boot check passed.
+**How to read it again** (`tools/lib/audit/r24-07b2f6/`): `plan.md`; `sec.py` (equal seconds, launch, depths), `legs.py` (depth bands, legs, the reader's control: `OF=ARM`), `point.py`, `bench.py`, `pair.py`; arms `b1` (door shut), `b0L`, `b1L`, `bS`, `b1S`, `b1LS`, `nl`, `b1LSB`, controls `eR eS e1R e1S`; tables `out/sec*`, `legs*`, `point*`, `bench*`, `pair*`. *`eR` and `eS` against `v0` in `legs-control.txt` are the open door's reading.*
