@@ -1,0 +1,29 @@
+## (2026,) swings under 60 mph, of 100 touched: MLB 3.2 | ours {'m8': np.float64(4.57), 'm9': np.float64(4.49)} | bat speed at 5 10 50 of 100: MLB   61.7   64.3   71.7 ours   60.3   63.3   71.1
+## m8 (2026,), as the gates stand: of 60, fails 16 14 16 13 13 13 15 15 | past the draws' luck 4 8 6 6 6 3 6 6 | sets that meet 2 and 1: 0 of 8
+   RvR four-seam middle 8 of 8 (-1.19) | LvR sinker middle 8 of 8 (-1.22) | RvR slider middle 8 of 8 (-1.47) | RvL slider middle 8 of 8 (-1.49) | RvR curve middle 8 of 8 (-2.21) | RvR curve 90th 8 of 8 (-2.75) | RvL curve middle 8 of 8 (-1.77) | RvR change middle 8 of 8 (-1.62) | RvL curve 90th 7 of 8 (-2.43) | RvR change 90th 7 of 8 (-2.49) | LvR curve 10th 6 of 8 (+2.15) | RvL change middle 6 of 8 (-1.04) | RvR sinker middle 5 of 8 (-1.03) | RvL cutter 90th 5 of 8 (-2.40) | RvL curve 10th 5 of 8 (+2.26) | RvR cutter middle 4 of 8 (-0.96) | RvL slider 10th 3 of 8 (+1.68) | RvL slider 90th 3 of 8 (-1.96)
+   all sets together fails 15: RvR four-seam middle -1.19 | RvR sinker middle -1.03 | LvR sinker middle -1.22 | RvL cutter 90th -2.40 | RvR slider middle -1.47 | RvL slider middle -1.49 | RvR curve middle -2.21 | RvR curve 90th -2.75 | RvL curve 10th +2.26 | RvL curve middle -1.77 | RvL curve 90th -2.43 | LvR curve 10th +2.15 | RvR change middle -1.62 | RvR change 90th -2.49 | RvL change middle -1.04
+   LvL sinker (set aside) +2.09 +0.59 +0.58 | mean size of miss over its gate, 60 gates: 0.59
+   four-seam  RvR  -1.3  -1.2  -0.8 | RvL  +0.2  -0.3  -0.0 | LvL  -0.2  -0.2  -0.2 | LvR  -0.9  -0.4  +0.7
+   sinker     RvR  -0.1  -1.0  -1.3 | RvL  +0.7  -0.2  +0.3 | LvL  +2.1  +0.6  +0.6 | LvR  -1.4  -1.2  +0.2
+   cutter     RvR  -0.4  -1.0  -1.1 | RvL  +1.7  -1.4  -2.4 | LvR  +0.1  -0.3  -0.1
+   slider     RvR  +0.0  -1.5  -1.0 | RvL  +1.7  -1.5  -2.0 | LvL  +0.9  -0.0  +0.4 | LvR  +1.5  -0.4  -0.4
+   curve      RvR  -0.4  -2.2  -2.7 | RvL  +2.3  -1.8  -2.4 | LvR  +2.2  -0.5  -0.6
+   change     RvR  +0.9  -1.6  -2.5 | RvL  +0.5  -1.0  -1.0 | LvR  +0.1  -0.1  +0.5
+## m8 (2026,), 60 mph up, both sides: of 60, fails 11 12 15 13 13 11 12 12 | past the draws' luck 4 8 5 4 4 4 8 5 | sets that meet 2 and 1: 0 of 8
+   LvR sinker middle 8 of 8 (-1.17) | RvR slider middle 8 of 8 (-1.61) | RvL slider middle 8 of 8 (-1.55) | RvR curve middle 8 of 8 (-2.47) | RvR curve 90th 8 of 8 (-2.88) | RvL curve middle 8 of 8 (-1.87) | RvR change middle 8 of 8 (-1.72) | RvR change 90th 8 of 8 (-2.69) | RvR four-seam middle 6 of 8 (-1.04) | RvR cutter middle 6 of 8 (-1.03) | RvL curve 90th 6 of 8 (-2.40) | RvL cutter 90th 4 of 8 (-2.40) | RvL change middle 4 of 8 (-0.97) | RvL slider 90th 3 of 8 (-1.99) | RvL curve 10th 3 of 8 (+1.66) | RvR sinker middle 2 of 8 (-0.91) | RvL cutter middle 1 of 8 (-1.55)
+   all sets together fails 12: RvR four-seam middle -1.04 | LvR sinker middle -1.17 | RvR cutter middle -1.03 | RvL cutter 90th -2.40 | RvR slider middle -1.61 | RvL slider middle -1.55 | RvR curve middle -2.47 | RvR curve 90th -2.88 | RvL curve middle -1.87 | RvL curve 90th -2.40 | RvR change middle -1.72 | RvR change 90th -2.69
+   LvL sinker (set aside) +1.34 +0.48 +0.56 | mean size of miss over its gate, 60 gates: 0.59
+## m9 (2026,), as the gates stand: of 60, fails 13 11 14 14 11 10 12 12 | past the draws' luck 2 2 3 3 2 2 4 2 | sets that meet 2 and 1: 0 of 8
+   LvR sinker middle 8 of 8 (-1.23) | RvR slider middle 8 of 8 (-1.35) | RvL slider middle 8 of 8 (-1.32) | RvR curve middle 8 of 8 (-1.74) | RvR change middle 8 of 8 (-1.55) | RvL curve middle 7 of 8 (-1.34) | LvR curve 10th 7 of 8 (+2.24) | RvR change 90th 7 of 8 (-2.29) | RvL cutter 90th 6 of 8 (-2.50) | RvR four-seam middle 5 of 8 (-1.00) | RvL curve 10th 5 of 8 (+2.32) | RvR sinker middle 4 of 8 (-0.97) | RvR cutter middle 4 of 8 (-0.98) | RvR curve 90th 4 of 8 (-1.92) | RvL slider 10th 3 of 8 (+1.70) | RvL slider 90th 2 of 8 (-1.50) | RvL change middle 2 of 8 (-0.93) | RvL curve 90th 1 of 8 (-1.60)
+   all sets together fails 11: RvR four-seam middle -1.00 | LvR sinker middle -1.23 | RvL cutter 90th -2.50 | RvR slider middle -1.35 | RvL slider middle -1.32 | RvR curve middle -1.74 | RvL curve 10th +2.32 | RvL curve middle -1.34 | LvR curve 10th +2.24 | RvR change middle -1.55 | RvR change 90th -2.29
+   LvL sinker (set aside) +2.49 +0.65 +0.22 | mean size of miss over its gate, 60 gates: 0.54
+   four-seam  RvR  -0.5  -1.0  -1.1 | RvL  +0.8  -0.2  -0.3 | LvL  +0.4  -0.0  -0.5 | LvR  -0.2  -0.2  +0.4
+   sinker     RvR  +0.5  -1.0  -1.7 | RvL  +1.1  -0.2  -0.1 | LvL  +2.5  +0.6  +0.2 | LvR  -1.0  -1.2  -0.2
+   cutter     RvR  -0.2  -1.0  -1.2 | RvL  +1.9  -1.4  -2.5 | LvR  +0.3  -0.3  -0.3
+   slider     RvR  +0.1  -1.4  -0.8 | RvL  +1.7  -1.3  -1.5 | LvL  +1.0  +0.2  +0.8 | LvR  +1.5  -0.4  -0.3
+   curve      RvR  -0.2  -1.7  -1.9 | RvL  +2.3  -1.3  -1.6 | LvR  +2.2  -0.1  +0.1
+   change     RvR  +0.9  -1.5  -2.3 | RvL  +0.5  -0.9  -0.7 | LvR  +0.1  -0.0  +0.6
+## m9 (2026,), 60 mph up, both sides: of 60, fails 9 9 10 11 10 8 11 10 | past the draws' luck 2 6 3 3 4 2 7 5 | sets that meet 2 and 1: 0 of 8
+   LvR sinker middle 8 of 8 (-1.20) | RvR slider middle 8 of 8 (-1.52) | RvL slider middle 8 of 8 (-1.38) | RvR curve middle 8 of 8 (-1.99) | RvR change middle 8 of 8 (-1.65) | RvR change 90th 8 of 8 (-2.51) | RvL curve middle 7 of 8 (-1.49) | RvL cutter 90th 6 of 8 (-2.49) | RvR curve 90th 6 of 8 (-2.04) | RvR cutter middle 5 of 8 (-1.06) | RvL curve 10th 3 of 8 (+1.77) | RvL slider 90th 2 of 8 (-1.55) | RvL curve 90th 1 of 8 (-1.62)
+   all sets together fails 10: LvR sinker middle -1.20 | RvR cutter middle -1.06 | RvL cutter 90th -2.49 | RvR slider middle -1.52 | RvL slider middle -1.38 | RvR curve middle -1.99 | RvR curve 90th -2.04 | RvL curve middle -1.49 | RvR change middle -1.65 | RvR change 90th -2.51
+   LvL sinker (set aside) +1.74 +0.47 +0.17 | mean size of miss over its gate, 60 gates: 0.53
