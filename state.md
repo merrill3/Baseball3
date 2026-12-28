@@ -30015,6 +30015,7 @@ Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all chec
 - **Then, the same session: 7b2q, the infield's choice on a grounder with a force** (brief `07b2q-infield-choice.md`, report 623). 620's table by men on base sets its size: whenever a man is on second, double plays 15 to 18 of 100 chances against MLB's 27 to 32.
 - **Told and got (mine):** none told for 620. *I should have written what I expected of `tight` when I kept it.*
 
+
 ## 621. Step 7b2f6k: what MLB's infielders' starts do about their rule (paper). **`BALL.spot.inf` as one number: 4.5 ft (4 to 5), not 7.5.** MLB's men stand 4 to 7 ft off their rule across and mostly 2 to 6 deep; third stands 9 to 14 deep. 🚩 **The starts' part of the 198 is larger than 615 said, not smaller: 10 to 13 of 1,000 (was 6 to 8). So today's legs are to be held against 177, not 182: about 17 too long.** 615's "MLB starts" already held MLB's left-over scatter, but I had left first base at our 7.5 (Dec 28, 2026; a cloud session on `claude/r24-07b2f6`; paper, nothing in `js/`)
 
 Measured unless marked *guess* or *sum*. Told numbers pushed first (`plan.md`). Left over = a man's start less the rule's place for that play (batter's side and pull, pitcher's hand, two strikes, outs and bases). SDs in feet, Savant's squares taken out.
@@ -30060,7 +30061,8 @@ Measured unless marked *guess* or *sum*. Told numbers pushed first (`plan.md`). 
 
 ### 5. The answer
 - **One number: 4.5 ft each way** (4.2 to 4.8 by where our rule lets through what MLB's starts do: 4.5 and 4.2 on MLB's balls, 4.8 on `g8`'s; I'd say 4 to 5 with the rest unknown).
-- **Across and deep differ, and positions do.** By man, deep; across (*both sides together, `even621.py`*): third 10; 5. Short 4; 5.5. Second 3.5; 6. First 6.5; 3.5. The pitcher isn't in the files. `BALL.spot` already takes such pairs by man in the outfield.
+
+- **Across and deep differ, and positions do.** By man, deep; across (*both sides together, `even621.py`*): third 10; 5. Short 4; 5.5. Second 3.5; 6. First 6.5; 3.5. The pitcher isn't in the files. `BALL.spot.inf` already takes such pairs by man (`{'3B': [deep, across], ..}`; name the pitcher too), so no new code is needed.
 - **What one number loses:** third's depth. It matters there for slow balls and bunts, which I didn't toss apart.
 
 ### 6. What changes in the ruling
@@ -30098,3 +30100,9 @@ Nothing in `js/`: `git diff` against the work branch shows none, so the game's t
   1. **The infield session is at 335,000 of 400,000:** it writes a hand-off note (`tools/lib/audit/r24-07b2f6/HANDOFF.md`: how the bench and the two rulers are rebuilt and run, which tools matter, the traps) and stops there.
   2. **A fresh session then writes the pair's paper, step 7b2f7:** one candidate for the legs with the scatter by man, judged by 598's two rulers with 598a's gates (1.1 of 100; 4 cells) on MLB's own plays, **with MLB's directions both as written and put right: it must pass both ways** (615's weak place made a gate). A sheet only if every gate is reached at once.
   3. **The build is a new try at the infield's reach in `js/`: the owner's OK first,** asked when the sheet exists.
+
+
+### 621b. The infield session's hand-off (Dec 28, 2026)
+- `tools/lib/audit/r24-07b2f6/HANDOFF.md` is merged, with what lived only in that container (`pair.patch`, the scratch engine; `ctx.py`; `seas.sh`). *The rebuild from an empty disk wasn't run end to end by its author.*
+- **Two flags from it, both taken:** `BALL.spot.inf` already takes `[deep, across]` by man, so the scatter needs no new code (621 corrected in place: one line); **598's and 605's worlds were made with first base at 7.5, so P0's and Q0's readings are remade before any new point** (part of their misses may be first base).
+- **The infield session stops here** (335,000 of 400,000). The pair's paper, step 7b2f7 (brief `07b2f7-legs-and-scatter.md`, report 624), goes to a fresh session on `claude/r24-07b2f7`.
