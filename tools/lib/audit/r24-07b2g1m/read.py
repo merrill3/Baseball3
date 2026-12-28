@@ -11,7 +11,7 @@ def season(a,s):
     f=x[x.k<2].groupby('pitcher').v.mean(); x['fm']=x.pitcher.map(f); x['gap']=x.fm-x.v; return x
 def true(x,c,least=150): g=x.groupby('batter')[c].agg(['mean','var','size']); g=g[g['size']>=least]; return np.sqrt(max(0,g['mean'].var()-(g['var']/g['size']).mean())),len(g)
 def pit(a,s):
-    d=pd.concat([pd.read_csv(f,sep='\t',usecols=['events','description','inning_topbot','game_pk','type'],low_memory=False) for f in sorted(glob.glob('/root/w/ours/%s-%d.d/pitches*.gz'%(a,s)))]); e=d.events[d.events.notna()&(d.events!='')]; n=len(e); g=d.game_pk.nunique(); c=lambda *k:e.isin(k).sum(); return dict(K=100*c('strikeout','strikeout_double_play')/n,BB=100*c('walk','intent_walk')/n,HR=c('home_run')/g/2,singles=c('single')/g/2,doubles=c('double')/g/2,triples=c('triple')/g/2,PA=n/g/2)
+    d=pd.concat([pd.read_csv(f,sep='\t',usecols=['events','description','inning_topbot','game_pk','type','post_bat_score'],low_memory=False) for f in sorted(glob.glob('/root/w/ours/%s-%d.d/pitches*.gz'%(a,s)))]); e=d.events[d.events.notna()&(d.events!='')]; n=len(e); g=d.game_pk.nunique(); c=lambda *k:e.isin(k).sum(); return dict(K=100*c('strikeout','strikeout_double_play')/n,BB=100*c('walk','intent_walk')/n,HR=c('home_run')/g/2,singles=c('single')/g/2,doubles=c('double')/g/2,triples=c('triple')/g/2,PA=n/g/2,runs=d.groupby(['game_pk','inning_topbot']).post_bat_score.max().mean())
 ty=np.array(M.pitch_type.map(TM)); MM=swings(None,Y); mt=np.array(MM.pitch_type.map(TM)); mpr=((~M.R)*2+(~M.same.astype(bool))*1).values; mw=(M.c>0)&M.ad.notna(); G0={(k,p):M[mw&(M.k==k)&(mpr==p)].ad.quantile(Q).values for k,p in CE}; Mm=M.assign(bat=M.bat_speed)
 def old72(e):
     o={}; t=lambda D:D[D.c>0]; a,b=t(e),M[mw]
