@@ -27988,6 +27988,21 @@ Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all chec
 **For the sheet, if the ruling lets it go:** the arm is `a8` and its checksum `0798a1eb`; the gates "less `g4`" are read less `g8`; this table replaces 589's. **I'd add one read to the verdict:** A7's singles apart by a runner on third or not. *Suggested, not decided.*
 **Checks:** nothing in `js/`; `test.js` and the boot check not run. **Next:** the architect's ruling.
 
+### 597, added after 597a: eight pairs (seeds 104 to 111). **The singles row has 2.5 errors of room: +.017 (.017) against .06. No gated row read here sits within its error** (Dec 28, 2026)
+- Four more scratch seasons of `a8` and of `g8` (108 to 111), read with the first four; the A7 rows and right field only, as ruled (`eight.py`, `out/eight.txt`). Seeds 555 to 560 unplayed; no arm changed.
+
+| | MLB | eight pairs (error, the larger of seasons' and counting's) | gate | room, in errors |
+|---|---|---|---|---|
+| **A7 singles, `a8` less `g8`** | 0 | **+.017 (.017)** | .06 | **2.5** |
+| A7 doubles | 0 | -.007 (.009) | .03 | 2.7 |
+| A7 triples | 0 | -.000 (.002) | .012 | 5.4 |
+| A7 double plays | 0 | -.003 (.005) | .03 | 5.0 |
+| **A2 right field, tries home** | 77.4 | **74.7 (1.0)** | 6 | **3.5** |
+
+- Singles by season: +.022 +.044 +.019 +.112 | -.007 -.027 +.017 -.044. **The new four alone: -.015.** *Beside the gate, never in its place: singles with a runner on third -.001 (.004).*
+- **The architect's told (597a):** eight pairs +.00 to +.04: right. Room over one error: right. *I told nothing new; I had called it luck in 597, and the four new seasons agree.*
+- **By 597a's own words the build can now be dispatched; the architect says when.**
+
 ### 597a. The architect's ruling on 597: accepted; **the clock's told table holds with the working bat under it: every gate passes, tag-ups hardly move.** One gated row (singles a team-game, the clock on less off: +.049, error .022, gate .06) sits within its own error, so **the build waits as the rule says,** and the doubt is settled by more seasons, not by reading the gate another way (Dec 28, 2026)
 - **Ruling: accepted, merged (paper; nothing in `js/`).** *Checked by me:* the arms. `g8.json` is g4 with exactly the 20 words m9 changed from r1, each at m9's value; `a8.json` is a7 with the same 20; a8 differs from g8 only in `BALL.clock`; `g8` plays 1,000 games with no rule broken (checksum `eb4c1a9b`).
 - 🚩 **A trap the session caught: m9's own file sits on r1, whose `BALL.after` for the pitcher is 5; g4's, refitted on the new ground, is 1.** "g4 with m9 on" laid whole over g4 would have put the old ball back for the pitcher. **From now the working base has one file: `tools/lib/audit/r24-07b2r5i/arms/g8.json` (g4's ball, the working bat). Nobody composes it again.** *My briefs for 7b2f6i and 7b2r5i said "g4 with m9.json on"; that wording was loose and mine. The bat's own read (595) was on r1's ball, as its base is; its gates are the bat's and stand.*
