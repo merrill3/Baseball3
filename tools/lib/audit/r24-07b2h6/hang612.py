@@ -1,0 +1,4 @@
+# 612, 3: what our flight's extra time in the air is worth in catches, by MLB's own chance for the feet and seconds (listed balls away from the wall).   python3 -W ignore hang612.py
+from clock612 import *
+P=lambda r,t:(lambda q:mc.predict_proba(np.c_[q[0],q[1],t])[:,1])(togo(r,d.f)); p0=P(d.dist.values,tf); GT=np.interp(d.la0,[17,22,27,32,37,42,47],[0,.02,.064,.089,.103,.112,.12]); GR=np.interp(d.la0,[17,22,27,32,37,42,47],[5.5,4.8,3,2.8,3.5,4.7,3.9]); GT2=np.interp(d.la0,[12,17,22,27,32,37,42,47],[.01,.103,.111,.103,.109,.117,.12,.115])
+for n_,k in (('14 to 28',d.la0.between(14,27)),('28 to 50',d.la0.between(28,50))): print(n_,'catches of 100 chances: our extra seconds as our balls fall %+.1f, our extra feet %+.1f, both %+.1f | seconds at like distance %+.1f | balls %d'%(*[100*(x-p0)[k].mean() for x in (P(d.dist.values,tf+GT2),P(d.dist.values+GR,tf),P(d.dist.values+GR,tf+GT2),P(d.dist.values,tf+GT))],k.sum()))
