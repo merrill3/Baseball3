@@ -28349,6 +28349,18 @@ P0 through: our seasons' balls 228; on MLB's directions 216; the bench of MLB's 
 - 🚩 **What the edge changes in old readings** (g4's seasons as played): through 205 is 198.5; on MLB's directions 196 is 190; outs 71.0 are 71.6; infield hits 68.4 are 69.0. Any read of ours "under 10 degrees" against MLB's has it, and any other cut on launch may. *I didn't go through the other sessions' tools.*
 - P0 on our seasons, edge right: 222 through, outs 68.6. **Still worse than today's there** (202 on the same bench).
 
+**Added after the architect's note on 596 (`middle.py`): how much of the bat's share is the middle, and how much the scatter? Neither.** Our seasons' balls moved by hand and speed, read by the bench's own model (220.3 as they are):
+
+| | All speeds | 85 up | Under 85 |
+|---|---|---|---|
+| to MLB's middle | 222.0 | 221.2 | 221.1 |
+| and to MLB's spread | 223.6 | 223.2 | 220.7 |
+| and to MLB's whole shape | **206.7** | **207.3** | 219.6 |
+
+- **All of it is the shape inside the spread, on balls 85 up:** too many a little left and right of second base, too few by both lines. Mending the middle alone would let 1 to 2 more through.
+- *These are the directions of all low balls together. 596's scatter is what the rule leaves over ball by ball; the two can both be true, and a refit of the rule may mend the shape. Not measured here.* Nothing is mended for it on the infield's side.
+- *Part 2's seasons are g4's as recorded, not g8's (the working bat). The point, if it is tossed, goes on `g8.json`, not on g4 with m9 laid over it as `plan.md` and part 8 say.*
+
 ### 4. The point: not tossed
 Part 3 runs only if both rulers' controls passed.
 
