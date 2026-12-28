@@ -1,0 +1,8 @@
+## (2024, 2025) 219530
+  climb: an inch of place 0.892, a foot inside -1.86, a foot up 2.34, an inch of rise 0.077 (without the rise: 0.898 -1.87 2.44); left sd 4.89, 10 to 90 over 2.56 4.46
+  all fair                 n 219530: climb a degree of direction read 0.101 (launch held 0.098), r 0.11 | by the ball: climb with its spray 0.036, direction with its spray 0.058, so climb a REAL degree 0.62 (launch held) | camera share check: direction real 0.58 of what is read
+  hard, launch -5 to 25    n 67253: climb a degree of direction read 0.034 (launch held 0.034), r 0.04 | by the ball: climb with its spray 0.188, direction with its spray 0.263, so climb a REAL degree 0.71 (launch held) | camera share check: direction real 0.69 of what is read
+## (2026,) 111885
+  climb: an inch of place 0.916, a foot inside -1.95, a foot up 2.49, an inch of rise 0.080 (without the rise: 0.923 -1.96 2.60); left sd 4.68, 10 to 90 over 2.56 4.31
+  all fair                 n 111885: climb a degree of direction read 0.144 (launch held 0.142), r 0.16 | by the ball: climb with its spray 0.034, direction with its spray 0.054, so climb a REAL degree 0.63 (launch held) | camera share check: direction real 0.60 of what is read
+  hard, launch -5 to 25    n 33286: climb a degree of direction read 0.087 (launch held 0.086), r 0.09 | by the ball: climb with its spray 0.186, direction with its spray 0.260, so climb a REAL degree 0.72 (launch held) | camera share check: direction real 0.76 of what is read

@@ -1,0 +1,15 @@
+## (2026,)
+place, side, height held
+   four-seam  seldom +0.78 mid +0.78 often +0.83 (rise 14.9 15.7 16.1 in, 94.4 94.8 95.1 mph) | inside one pitcher, a unit of surprise +0.10 (0.09) | two strikes less fewer +0.08
+   sinker     seldom +0.03 mid -0.37 often -0.65 (rise 8.8 7.8 6.1 in, 94.2 94.2 94.2 mph) | inside one pitcher, a unit of surprise +0.61 (0.06) | two strikes less fewer +0.17
+   cutter     seldom -0.22 mid -0.22 often -0.26 (rise 7.8 7.9 7.8 in, 89.8 89.9 89.8 mph) | inside one pitcher, a unit of surprise +0.19 (0.12) | two strikes less fewer +0.25
+   slider     seldom -0.31 mid -0.42 often -0.11 (rise 1.5 1.2 1.0 in, 84.9 85.1 85.0 mph) | inside one pitcher, a unit of surprise -0.05 (0.06) | two strikes less fewer +0.26
+   curve      seldom -1.11 mid -1.09 often -0.83 (rise -9.7 -10.2 -10.0 in, 80.4 80.6 81.8 mph) | inside one pitcher, a unit of surprise +0.09 (0.14) | two strikes less fewer +0.28
+   change     seldom -0.32 mid -0.53 often -0.56 (rise 4.0 4.1 3.5 in, 86.8 86.1 85.9 mph) | inside one pitcher, a unit of surprise +0.67 (0.08) | two strikes less fewer +0.51
+... and the rise
+   four-seam  seldom +0.18 mid +0.02 often -0.03 (rise 14.9 15.7 16.1 in, 94.4 94.8 95.1 mph) | inside one pitcher, a unit of surprise +0.17 (0.09) | two strikes less fewer +0.21
+   sinker     seldom +0.18 mid -0.11 often -0.26 (rise 8.8 7.8 6.1 in, 94.2 94.2 94.2 mph) | inside one pitcher, a unit of surprise +0.65 (0.06) | two strikes less fewer +0.24
+   cutter     seldom -0.00 mid +0.01 often -0.06 (rise 7.8 7.9 7.8 in, 89.8 89.9 89.8 mph) | inside one pitcher, a unit of surprise +0.27 (0.12) | two strikes less fewer +0.35
+   slider     seldom +0.17 mid +0.06 often +0.38 (rise 1.5 1.2 1.0 in, 84.9 85.1 85.0 mph) | inside one pitcher, a unit of surprise -0.03 (0.06) | two strikes less fewer +0.29
+   curve      seldom -0.12 mid -0.11 often +0.15 (rise -9.7 -10.2 -10.0 in, 80.4 80.6 81.8 mph) | inside one pitcher, a unit of surprise +0.10 (0.13) | two strikes less fewer +0.25
+   change     seldom -0.14 mid -0.38 often -0.39 (rise 4.0 4.1 3.5 in, 86.8 86.1 85.9 mph) | inside one pitcher, a unit of surprise +0.67 (0.08) | two strikes less fewer +0.52

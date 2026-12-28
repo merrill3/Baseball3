@@ -1,7 +1,7 @@
 # 7b2g1b: bench.js from Python: run(setup, d) -> d's swings as ours took them; score(x, d) -> every row the door is judged by, beside MLB's.   from benchlib import *
 from lib import *; import subprocess,tempfile
 def rel(d): K=['game_pk','at_bat_number','pitch_number']; d[K]=d[K].astype('i4'); return d.merge(pd.read_pickle('/root/w/rel.pkl')[K+['release_pos_x']],on=K,how='left')   # rel.py
-H=os.path.dirname(os.path.abspath(__file__)); R2=json.load(open(H+'/../r24-07b2f-reach/arms/r2.json')); NT={t:i for i,t in enumerate('FF SI FC SL ST CU CH FS'.split())}; TM=dict(FF=0,FA=0,SI=1,FC=2,SL=3,ST=4,SV=4,CU=5,KC=5,CS=5,CH=6,FS=7,FO=7,SC=6); W=os.environ.get('BENCH','/root/w/bench')
+H=os.path.dirname(os.path.abspath(__file__)); R2=json.load(open(os.environ.get('BASELEV',H+'/../r24-07b2f-reach/arms/r2.json'))); NT={t:i for i,t in enumerate('FF SI FC SL ST CU CH FS'.split())}; TM=dict(FF=0,FA=0,SI=1,FC=2,SL=3,ST=4,SV=4,CU=5,KC=5,CS=5,CH=6,FS=7,FO=7,SC=6); W=os.environ.get('BENCH','/root/w/bench')
 def swings(n=200000,y=(2024,2025),seed=1): d=rel(mlb(y,least=0)); d=d[d[['ins','z','pfx_x','pfx_z','v','fb','release_pos_x']].notna().all(axis=1)]; return d.sample(n,random_state=seed).reset_index(drop=True) if n and n<len(d) else d.reset_index(drop=True)
 def write(d,parts=4):
     os.makedirs(W,exist_ok=True); L=np.where(d.R,-1.,1.); a=np.column_stack([d.pitch_type.map(TM),d.v,d.ff.fillna(d.fb),d.ins*L,d.z,d.pfx_x*12,d.pfx_z*12,d.balls.clip(0,3),d.strikes.clip(0,2),d.R,(d.p_throws=='R'),d.release_extension.fillna(0),(d.n_thruorder_pitcher.fillna(1)-1).clip(0,4),d.gap,d.release_pos_x]).astype('f4')
