@@ -351,7 +351,7 @@
         if (has(arsenal, type) && has(arsenal[type], 'gap')) {
           const gap = arsenal[type].gap;
           if (typeof gap !== 'number' || !(gap >= 0 && gap <= 25)) fail((player.id || 'player') + ' ' + type + ' gap must be from 0 to 25 mph, not ' + gap);
-          pit.gaps[type] = gap;
+          pit.gaps[type] = T.gapOf(gap); // as thrown (step 7b2p, MOVE.gap; off: as drawn)
         }
       }
       pit.relief = !!player.role && player.role !== 'SP';

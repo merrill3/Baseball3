@@ -1,0 +1,11 @@
+first to third, a single     MLB 33.2 out 2.0 | c1 55.8 (0.4) out 3.4 | v3 56.7 (0.4) out 3.3 +0.88 (0.73) | today 64.5 (0.4) out 2.9 +8.64 (0.58)
+second to home, a single     MLB 68.3 out 3.1 | c1 78.9 (0.4) out 1.8 | v3 79.7 (0.4) out 1.8 +0.80 (0.44) | today 88.1 (0.4) out 1.0 +9.16 (0.45)
+first to home, a double      MLB 39.8 out 7.1 | c1 44.2 (0.5) out 4.1 | v3 43.8 (0.5) out 4.5 -0.45 (0.40) | today 45.4 (0.5) out 4.4 +1.18 (0.89)
+third to home, a caught fly  MLB 80.4 out 2.3 | c1 72.9 (0.6) out 3.2 | v3 71.5 (0.7) out 3.4 -1.36 (0.17) | today 67.6 (0.6) out 3.6 -5.25 (0.57)
+second to third, a caught fly MLB 30.2 out 3.7 | c1 29.9 (0.5) out 6.5 | v3 30.2 (0.5) out 6.3 +0.30 (0.52) | today 29.7 (0.5) out 7.2 -0.27 (0.82)
+steals c1     tries 0.775 a team-game, safe 77.8 | change +0.000 (0.000), +0.00 (0.00) | the odds of a try, summed: off first: goes 31.70 of 1,000 asks; off second: goes 9.32 of 1,000 asks;
+steals v3     tries 0.755 a team-game, safe 76.8 | change -0.020 (0.007), -1.03 (0.52) | the odds of a try, summed: off first: goes 31.00 of 1,000 asks; off second: goes 8.81 of 1,000 asks;
+steals today  tries 0.769 a team-game, safe 77.0 | change -0.006 (0.006), -0.86 (0.36) | the odds of a try, summed: off first: goes 31.60 of 1,000 asks; off second: goes 9.26 of 1,000 asks;
+c1 off first: asked 667306, goes 31.70 of 1,000, his speed 27.40, two out 39.5 of 100; steals tried 12717 | off second: asked 418006, goes 9.32 of 1,000, his speed 27.45, two out 43.1 of 100; steals tried 2350 | odds read with the new lead on and off 54264, different 0
+v3 off first: asked 666142, goes 31.00 of 1,000, his speed 27.40, two out 39.4 of 100; steals tried 12546 | off second: asked 414080, goes 8.81 of 1,000, his speed 27.45, two out 43.3 of 100; steals tried 2137 | odds read with the new lead on and off 54009, different 0
+today off first: asked 661705, goes 31.60 of 1,000, his speed 27.39, two out 39.4 of 100; steals tried 12760 | off second: asked 398657, goes 9.26 of 1,000, his speed 27.46, two out 42.5 of 100; steals tried 2191 | odds read with the new lead on and off 53017, different 0

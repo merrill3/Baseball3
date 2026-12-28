@@ -52,14 +52,14 @@
       const d = B3.data.PITCH[code];
       const own = pit.resid && pit.resid[code] ? pit.resid[code] : { v: 0, h: 0, s: 0, spd: 0 };
       const gap = pit.gaps ? pit.gaps[code] : undefined;
-      const spd = T.MOVE.speedSd[code] ? T.MOVE.speedSd[code] * (own.spd || 0) : 0;
-      const speed = (gap === undefined ? pit.velo * (d ? d.v : 1) : pit.velo - gap) + spd;
+      const spd = T.ownSpeed(code, own);
+      const speed = (gap === undefined ? pit.velo * (d ? T.shareOf(code) : 1) : pit.velo - gap) + spd;
       const q = pit.q && pit.q[code] !== undefined ? pit.q[code] : 0;
       const br = B3.pitch.breakOf(g, w, code, speed, q, 0, own);
       const a = player.arsenal && player.arsenal[code] ? player.arsenal[code] : {};
       const sample = [], m = pit.scat ? pit.scat[code] : undefined;
       for (let i = 0; i < SAMPLE; i++) {
-        const v = speed + rng.normal(0, P.speedSd) + (P.daySd ? rng.normal(0, P.daySd) : 0);
+        const v = speed + rng.normal(0, T.speedSdOf(code)) + (P.daySd ? rng.normal(0, P.daySd) : 0);
         const b = B3.pitch.breakOf(g, w, code, v, q, 0, own, B3.pitch.scatter(rng, code, m));
         sample.push([round(-mirror * b.hb, 1), round(b.ivb, 1)]);
       }
