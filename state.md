@@ -28692,3 +28692,38 @@ Runs: `tools/lib/audit/r24-07b2h6/` (`plan.md` and `plan-b.md`, told before; `ou
 - **The build: step 7b2r5k, the builder (brief `07b2r5k-score-build.md`, report 607).** Then the runner session: proof 3 by set of years on the built parts, and seeds 579 to 584 for `h8` and `a8` (report 608).
 - **Told by me before the verdict:** A1 to A7, E3 and E4 pass on six seasons (8 in 10); all tries less `a8` within .8 of 100; tries at that score 75 to 81; proof 3 on 2026 alone within 4 of MLB's (6 in 10; few flies).
 - **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
+### 602, added part: the launch edge and 2025's exit speed (the architect's two notes, read after 602 was sent; Dec 28, 2026; `r24-07b2h6/edge.py`, `out/edge.txt`)
+**Verdict:** 602 stands. No row there had the band-edge fault, but one thing is open: **if Savant cuts launch down instead of rounding, our low liners are 10 ft long, not 1 to 5.** 2025 is the ball's drag, not a faster reading of exit speed.
+
+**1. The launch edge.** 602 has no edge fault: ours and MLB's are *the same balls*, put in a band by MLB's written degree, and flown with launch spread half a degree either way. **What it did assume is rounding to the nearest.**
+- **Which one Savant does, I couldn't tell.** Its own barrel label is worked out from the whole degree (at 98 mph: none at 25, all at 26 to 30, none at 31), so it can't show the fraction. It isn't cut toward zero (4,726, 4,702 and 4,976 balls at -1, 0 and 1). Rounding down stays possible.
+
+| Ours less MLB's (2024 2025 2026 where three) | Rounded to the nearest | Cut down |
+|---|---|---|
+| Carry by launch 10 15 20 25 30 35 40 45 50 to 60, ft | +1 5 4 2 1 2 4 2 1 | 🚩 **+10 11 7 3 0 1 1 -1 -3** |
+| Homers of 100 fair | -.08 +.24 -.14 | +.06 +.43 +.01 |
+| Launch 20 to 28, 100 to 107 mph, homers of 100 | -.2 +4.4 +1.6 | 🚩 **+3.4 +8.4 +5.3** |
+| Launch 32 to 38, 98 up, homers of 100 | -.2 +1.5 -2.7 | -2.4 -.5 -5.0 |
+| Over 40, 98 up, homers of 100 | -2.2 -1.0 -2.3 | -3.2 -1.9 -3.3 |
+| Center on the pull side, hard flies, homers of 100 | +2.2 +5.7 +3.7 | +2.8 +6.4 +4.4 |
+| Pulled past 30, launch 25 30 35 40, ft | -2 -6 -5 -4 | -1 -7 -7 -6 |
+| High flies to center, launch 40 to 50, ft | +7 | +4 |
+
+- **What changes with it:** the row at 20 to 28 degrees (small, or 3 to 8 in every year), and homers in the ordinary years (a little under, or level). **What doesn't:** 2025 is the odd year, high pulled flies die early, over 40 leaves too seldom, center carries long.
+- *A guess: rounding is likelier, since cut down leaves every low liner 10 ft long. But our flight was fitted as if rounded, so that is weak evidence.*
+- **"32 to 38 degrees 5 to 6 low" on MLB's own balls:** not there on 2024 or 2025, -2.7 on 2026 (cut down: -5.0). "Flies caught at 28 to 50" needs played balls; not read.
+
+**2. 2025's exit speed.** Balls read .7 mph harder in 2025 (601a). If that were the radar reading fast, our flight would call them 3 ft too long by itself (it gives 4.6 ft a mph), which is the whole gap. **So I tested it:** over 18 months, warmth out, .01 of drag is worth -3.4 ft (error .3) and a mph of exit speed +.3 ft (.4). **Drag takes all of it; the harder balls were really harder.** *Drag and exit speed move together (r .73), so 18 months can't rule out a small part.*
+
+**3. The 5 ft (602a, ruled 3), my own steps.** None of 7b2h3, 7b2h4 or 7b2h5a's scripts reads Savant's distance, so nothing there moves. The flight's own fits (515, 537, 545) did read outs 5 ft up; that is 602's named pair. *I haven't replayed their gates.*
+
+### 602b. The architect, on 602's added part and on rounding: accepted, and **Savant rounds launch to the nearest degree (measured by me), so the launch edge at 9.5 (598a) stands and "cut down" is set aside** (Dec 28, 2026)
+- **The test (`tools/lib/audit/r24arch/round598.py`, `out/round598.txt`):** Savant's own leaderboard gives each hitter's average launch angle to a tenth of a degree. If it is worked out from the true angles, the average of the written whole degrees sits level with it when they are rounded, and half a degree under it when they are cut down. 237 hitters of 2025 whose count of balls in my files is within 3 of Savant's:
+  - **Written average less Savant's: -.24 as it stands, but the two lists of balls aren't the same** (exit speed differs by -.43 mph too, and the two differences go together, r .87). **Where exit speed agrees, the angle's difference is +.03 (error .02). Rounded would be 0; cut down -.5.**
+  - **That the leaderboard is worked from true angles (measured):** my "8 to 32 degrees" share on the written degrees is 1.5 of 100 over Savant's for nearly every hitter (spread .6), which is what a band one degree wider gives; from the written degrees it would be level.
+  - Not cut toward zero either: 0 degrees holds no more balls than its neighbours (1,554 1,575 1,568 1,613 at -2 to 1).
+  - *Not sure of: why the two lists differ by .4 mph (which balls Savant's averages leave out or fill in). The answer rests on a line through 237 hitters, read where the lists agree, well inside the data.*
+- **So:** every reading against MLB's cuts ours as rounded to the nearest. **The infield's edge stands: 198.5 of 1,000 through, outs 71.6.** The ball session's "cut down" column is set aside; its "rounded" column stands (homers at the same ball -.08 +.24 -.14). The sessions needn't carry both readings.
+- **602's added part, accepted (not replayed):** no row of 602 had the edge fault (the same balls, banded by MLB's written degree); **2025's harder balls were really harder, not a fast radar** (drag takes all of the 3 ft: -3.4 ft for .01 (.3); a mph of exit speed +.3 ft (.4); *the two move together, r .73, so a small part stays possible*); none of 7b2h3, 7b2h4 or 7b2h5a reads Savant's distance. **Still owed in 606: the gates of 515, 537 and 545 read with the landing point.**
+- **Told and got:** I had told nothing; my lean in 598a ("no way on our files") was wrong: there was one, on Savant's own page.

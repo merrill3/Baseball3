@@ -1,0 +1,4 @@
+exit speed last digit share: [0.099, 0.099, 0.1, 0.099, 0.1, 0.101, 0.099, 0.103, 0.1, 0.1]
+da = -0.239(0.017) + 0.61(0.30)*(share negative, centred at 0.291) + 0.627(0.023)*(exit diff, centred at -0.429); left sd 0.266
+da = 0.146 + -1.324*share negative  (cut toward zero would be -.5 + 1.0; floor -.5 + 0; nearest 0 + 0)
+corr(da, de)=0.87  corr(da,neg)=-0.14
