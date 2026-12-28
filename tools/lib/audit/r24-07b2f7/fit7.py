@@ -1,4 +1,4 @@
-# 7b2f7 (624): the legs fitted on 2024-25's ODD games only, both readings of the directions at equal weight, on the plays run again's own terms (his ball against his ball, one through counts by its chance of being charged to him). Per man: a later step, how much a foot aside costs (BALL.after's two words), seconds more on the backhand; the hot ball and no-outs near his limit as 588 and 594. Shapes of ours from tosses with no hot ball (n4, EASE).   run.py fit7.py ODD (writes the odd rows' worlds) | FIT
+# 7b2f7 (624): the legs fitted on 2024-25's ODD games only, directions put right (624a's fallback), on the plays run again's own terms (his ball against his ball, one through counts by its chance of being charged to him). Per man: a later step, how much a foot aside costs (BALL.after's two words), seconds more on the backhand; the hot ball and no-outs near his limit as 588 and 594. Shapes of ours from tosses with no hot ball (n4, EASE).   run.py fit7.py ODD (writes the odd rows' worlds) | FIT
 import sys; what=sys.argv[1]; sys.argv=['man.py','READ']; exec(open('man.py').read().split("if __name__")[0]); from scipy.optimize import minimize
 if what=='ODD':
     for w in ('Kd','Kw'):
@@ -20,7 +20,7 @@ def parts(q,d,cv,F):   # q by name
     T=1-S+S*h*past; Hd=S*(1-h*past); hit=S*(h*(1-past)+(1-h)*(u+(1-u)*L)); c=np.maximum(d.c.values,.02); z=c*T+Hd; return np.clip(c*T/z,.002,.998),np.clip(hit/z,.002,.99)
 def nll(q,W):
     s=0
-    for d,cv in W: by,hit=parts(q,d,cv,None); rest=np.clip(1-by-hit,.002,1); s-=.5*np.sum(d.wt.values*(d.MT.values*np.log(by)+d.MH.values*np.log(hit)+(1-d.MT.values-d.MH.values)*np.log(rest)))
+    for d,cv in W: by,hit=parts(q,d,cv,None); rest=np.clip(1-by-hit,.002,1); s-=np.sum(d.wt.values*(d.MT.values*np.log(by)+d.MH.values*np.log(hit)+(1-d.MT.values-d.MH.values)*np.log(rest)))
     return s+50*(min(0,q['fall'])**2+max(0,q['fall']-9)**2)
 BASE=dict(L5=.057,L6=.034,L4=.034,S5=1.7,S6=1.2,S4=1.2,B5=.031,B6=.031,B4=.031,H5=-2.63,H6=-2.63,H4=-2.63,P5=0.,P6=0.,P4=0.,K5=1.03,K6=1.03,K4=1.03,fall=5.56,E0=-2.02,sc=-1.465,at=.052)
 def run(W,free,q0=BASE,rep=2):   # free: tuples of names moved together (one number for all in the tuple)
@@ -53,7 +53,7 @@ def resid(q,W):
         print('      %-10s third, short, second (by feet aside): %s'%(n,' | '.join(o)))
 if __name__=='__main__':
     import json; from multiprocessing import Pool
-    W=[world('Kd'),world('Kw')]; H4=lambda w,j:[(d[(d.ab//1000//2%2==j).values],cv) for d,cv in w]; names=list(FORMS); print('odd rows',[len(d) for d,_ in W],'misfit in full; and in each half of the odd games by the other half\'s fit (summed)')
+    W=[world('Kd')]; H4=lambda w,j:[(d[(d.ab//1000//2%2==j).values],cv) for d,cv in w]; names=list(FORMS); print('odd rows',[len(d) for d,_ in W],'misfit in full; and in each half of the odd games by the other half\'s fit (summed)')
     print('  Q0 itself: %.1f'%nll(BASE,W)); resid(BASE,W)
     def job(n): q,f=run(W,FORMS[n]); a=[run(H4(W,j),FORMS[n],q,1)[0] for j in (0,1)]; return n,q,f,sum(nll(a[j],H4(W,1-j)) for j in (0,1))
     globals()['job']=job
