@@ -1,0 +1,7 @@
+(2024, 2025) speeds (0, 50, 70, 85, 98, 130)
+MLB    pitcher has   8.0  28.3  14.4  10.0   8.5 = 69 | hits   1.0   3.0   1.6   1.8   2.2 = 9.7
+MLB    catcher has   2.5   2.9   0.2   0.0   0.0 = 6 | hits   0.2   0.4   0.0   0.0   0.0 = 0.6
+deflected: 1827 by whom it was scored {1: 474, 2: 2, 3: 250, 4: 336, 5: 401, 6: 359, 8: 2, 9: 3} hits 1.0
+P0-F columns ['who', 'r', 'pos']
+P0-F   pitcher has   9.8  22.5  15.6  13.9   8.6 = 70 | hits   1.2   2.6   2.3   2.6   1.6 = 10.3
+P0-F   catcher has   0.2   0.0   0.0   0.0   0.0 = 0 | hits   0.0   0.0   0.0   0.0   0.0 = 0.0
