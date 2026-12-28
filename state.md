@@ -27168,6 +27168,7 @@ I didn't see the aim's error coming. It is the main result.
 **What I found, plainly**
 1. **The spin a bat gives, worked out from MLB's own balls** (their push alone; no fielding in it): middle 6,060 rpm at -45 to -30 degrees, 7,610 at -60 to -45, 9,035 under -60. Today's line gives 5,470, 7,380 and 9,000.
 2. 🚩 **"Stop at -30" would need a bat almost without friction** (.07 to .08; the lab's floor is .15). It fits the fielders for another reason: **on a steep chop it makes the same clock as the bat's full spin on ground that never pushes the ball forward** (60 mph at -60: 1.33 and 1.37 s to 40 ft; today .87).
+3. **The physics form on the bench does nothing for chops** (hits 8, 11, 6 and 3 of 100 short by speed; today 7, 9, 5 and 3). As the gates are written it passes all on 2024-25 and fails four on 2026 (today two and three); *with balls through read fairly it is at the edge or out in both (part 7).*
 3. **The physics form on the bench does nothing for chops** (hits 8, 11, 6 and 3 of 100 short by speed; today 7, 9, 5 and 3). It passes every gate on 2024-25 and fails four on 2026 (today two and three).
 4. **What is missing: a measurement of a fast-spinning ball's bounce on infield dirt.** I found none. One published effect on clay goes the right way and mends hits on chops, but not the catcher's share.
 
@@ -27233,6 +27234,7 @@ I didn't see the aim's error coming. It is the main result.
 
 | Three draws | 2024-25: today | Bat's | Stop at -30 | 2026: today | Bat's | Stop at -30 |
 |---|---|---|---|---|---|---|
+| Gates failed as written (through against 194; see part 7) | met, reach | none | met, reach, pitcher | launch, met, reach | launch, launch (all), reach, double plays | launch, met, double plays, pitcher |
 | Gates failed | met, reach | **none** | met, reach, pitcher | launch, met, reach | launch, launch (all), reach, double plays | launch, met, double plays, pitcher |
 | Balls through of 1,000, less MLB | -4.7 | +1.0 | -4.8 | -3.7 | +2.2 | -3.8 |
 | Hits on chops an infielder has, 40 60 70 80 | -6.5 -8.9 -5.4 -2.7 | -7.8 -10.5 -6.1 -3.2 | -1.9 -2.4 -.8 +1.0 | -7.3 -8.9 -6.2 -2.3 | -9.2 -10.1 -6.7 -2.6 | -1.6 -4.1 -2.0 +.6 |
@@ -27253,6 +27255,20 @@ I didn't see the aim's error coming. It is the main result.
 - **The first bounce of a steep, fast-spinning ball on dirt.** The ground may push it forward at most a little: "no push" gives the catcher too many (31 29 16 of 100 by speed against 19 19 9), today's push none. The truth lies between, and *I have no number from physics for where.*
 - **The best lead, clay's push ahead of the middle, has the very form of our `loss`:** a loss of .1125 is 5.8 mm, the circle's .1 is 5.2 mm. But 563 fitted ours to grow with forward speed, so a steep chop gets almost none of it. With 17 mm hits on chops are right in every speed band within about 5 (2026 about 4), **but 17 is past clay's most, and the catcher still gets nothing.** *A guess:* a ball driven steeply into soft dirt also loses its spin by digging in.
 - **A question for outside, if you want one:** *"A baseball lands on infield dirt at 40 to 70 degrees with 6,000 to 9,000 rpm of topspin. What are its forward speed and spin after the bounce? Any high-speed video or test?"*
+
+**7. Corrected after the architect's note: the bench's aim (583, 583a), and where each input comes from**
+- 🚩 **Balls through should be read against about 208 to 214 of 1,000, not 194,** since the bench's aim is worth about 14 more. Then on 2024-25 today (189) is 19 to 25 short, the bat's spin (195) 13 to 19, stop at -30 (189) 19 to 25; the gate is 16. 2026, *if the aim costs the same there*: 18 to 24, 12 to 18, 18 to 24. **So no arm clearly passes, and my "none failed" leaned on the wrong mark.** The bat's spin stays the nearest, by 6. *The gates by speed carry the same fault, and I haven't sized it there.*
+- **Chops aren't touched by it** (measured, `aim.sh`: the error laid on once more, 3.1 degrees sd, 2024-25): who has them and hits of 100 move by 1 at most at every speed, on all three arms.
+
+| Input from MLB | Where from | Error |
+|---|---|---|
+| Exit speed; launch | Savant's pitch file | Launch rounded to a degree, spread by half a degree here. The radar's own error on steep balls isn't known to me |
+| Direction | The written hit location | **About 7 ft sd at the infielder on balls had, 12 on balls by** (583) |
+| Distance it is aimed at | The same; 27 of 100 low balls have none and get 60 or 200 ft | Not sized |
+| Bat's climb | Savant's attack angle; missing on 6 of 100 (4 of chops), set to 9 | 5 degrees moves a chop's spin by about 550 rpm |
+| Bat speed, pitch | *Bench:* one for all. *Part 3's spin:* each ball's own, balls without them left out | 5 mph of bat: 350 rpm |
+| Men on | Pitch file | None known; outs are dealt, not MLB's |
+| Who had it, hits | Pitch file | Who: as scored |
 
 **Told and got** (`plan.md`, pushed first)
 | Told | Got |
@@ -27299,3 +27315,46 @@ I didn't see the aim's error coming. It is the main result.
 - **Next:** (1) the ball session writes **question 15's fact sheet** (`q15-facts.md`, word for word from its runs) with the one toss of the bounce up; a file and a short note, section 590. (2) I write question 15 from it. **It goes to the owner after question 14's answer is in and under test** (the owner's rule: one at a time, an answer tested before the next). (3) Seeds 561 to 566 stay unspent.
 - **Told before (581a) and got:** a published most of 3,000 to 5,000 rpm: **wrong** (none published; the reckoning gives 6,000 to 9,000). The form levels off between -25 and -40 degrees: **wrong** (nowhere). The physics form is near "stop at -30" on who has chops: **wrong** (it changes nothing). Hits at 50 to 60 mph still 8 too many: **wrong** (the 13 isn't seen on every chop an infielder had; hits are too few). No build sheet from this paper: right. *One of five: I told it as if the bat were the fault.*
 - **Checks after the merge:** paper only; nothing in `js/` came with it; the tree searched for merge markers, none. The session's: `7aa3cff8`, 391 tests, boot check.
+
+## 590. Question 15's fact sheet, and one toss of the bounce up (paper). **The height of the bounce moves hits, on hard chops above all; it doesn't move who has the soft ones. So it isn't what hides the push, and .598 can't be right for a chop as our rule uses it.** The sheet is `tools/lib/audit/r24-07b2h5a/q15-facts.md` (Dec 28, 2026; `claude/r24-07b2h3`; nothing in `js/`)
+**The toss** (first bounce only, balls under -30 degrees; the bat's spin under all; one draw; 2024-25)
+| Exit speed 30 40 50 60 70 80 | Hits of 100 | Pitcher | Catcher |
+|---|---|---|---|
+| **MLB** | 19.7 18.8 19.1 18.5 13.3 8.8 | 49 51 49 33 16 4 | 19 19 9 2 1 0 |
+| Up .33 (today), push | 15 16 15 10 7 6 | 55 42 28 14 4 1 | 3 0 0 0 0 0 |
+| .45, push | 14 18 18 15 14 15 | 55 41 22 7 2 0 | 3 0 0 0 0 0 |
+| .598, push | 14 21 **34 39 50 64** | 54 40 18 6 2 0 | 2 0 0 0 0 0 |
+| .33, no push | 9 10 13 13 9 7 | 60 49 45 28 13 3 | 31 29 16 5 1 0 |
+| .45, no push | 8 10 13 15 14 15 | 59 47 45 27 12 3 | 31 31 16 3 0 0 |
+| .598, no push | 8 12 **29 41 49 63** | 59 53 58 30 14 4 | 31 25 3 0 0 0 |
+
+- **Feet out, pitcher's middle at 50 to 70 mph:** MLB 47 53. With the push .45 has him at 67 77 and .598 at 82 93 (today's bounce 55 61); without it 50 60 and 52 69 (47 52).
+- **2026 the same** (`out/facts-2026.txt`).
+- **.598 is ruled out for a hard chop:** half or more would be hits at 70 mph up. By hand, a 60 mph ball at -60 would bounce 33 ft high; today's 10. *Penn State's number is second-hand, and I couldn't see whether it is upward speed only.*
+- **The architect's pair (low bounce against a fast ball on):** half there. A bounce of .45 with today's push lifts hits to within 6 of MLB's at every speed, but takes the pitcher's chops away and gives the catcher none. **Who has a soft chop goes with the push; whether a hard one is a hit goes with the height.** They are two faults, or one, not one hiding the other in both rulers.
+- *A guess:* one share up for every landing may itself be wrong. Under 50 mph no height gives enough hits without the push; over 70 anything above .33 gives too many.
+
+**Told and got** (`plan.md`)
+| Told | Got |
+|---|---|
+| The pitcher falls 5 to 15 of 100 in all four, 40 to 70 mph | **Wrong:** with the push 1 to 10; without it 0 to 2 at .45, and *up* 2 to 13 at .598 |
+| The catcher under 5 with the push; without it down a third or more | First right; **second wrong** at .45 (31 31 16 against 31 29 16); at .598 only from 50 mph |
+| Hits up in all four, 3 to 10 at .598; past MLB at 60 to 80 with no push | **Far too low** (19 to 58 from 50 mph); none under 50 without the push; past MLB, right at .598 |
+| Pitcher's feet farther by 2 to 6 | With the push 12 to 32; without it 3 to 17 |
+| No arm right on all three | Right |
+| The pair cancels on hits, not on who | Right |
+
+🚩 **A slip of mine:** I wrote these numbers down before the toss, but the commit failed on a merge conflict in `state.md` and I tossed without seeing it. **They were pushed after the toss, not before.** Nothing in them was changed.
+**A thing you may have missed:** 584's part 7 (the bench's aim, and the inputs) was pushed after your merge took 584, so 584a's ruling was made without it. It takes back "passes every gate on 2024-25". It is on this branch.
+
+**Decisions** (Claude's defaults): (1) the bat's spin under all four arms, to sit beside 584's push and no push. (2) Friction and loss grow with the bounce, as the rule has it. (3) The sheet marks every paper second-hand; one article was read in part. (4) I added a second line to the question, on how much of its downward speed a ball keeps.
+**Checks:** nothing in `js/` changed by me; the tests weren't run again (584's stand; only docs and scratch tools since).
+**How to read it again:** `copy84.sh` (word `rise`), arms `u45 u60 u45n u60n`, `facts.py`, `out/facts-*.txt`.
+
+### 590a. The architect's ruling on 590, and 584's part 7 taken in: accepted. **The height of the bounce and the push are two faults, not one hiding the other.** Question 15 is written and held behind question 14 (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`).** 584's part 7 came with it: the session re-read its own gates with the bench's aim in, and **"the bat's form passes every gate on 2024-25" is taken back** (13 to 19 of 1,000 short against a gate of 16; today's line and stop at -30 19 to 25). 584a didn't lean on that pass; nothing in it changes.
+- **The toss (measured on the bench; one draw):** with .598 up, half or more of chops at 70 mph up are hits (MLB 13 and 9), so that number can't be the share of downward speed a hard chop keeps. With .45 and today's push, hits come within 6 of 100 of MLB's at every speed, but the pitcher has 22 and 7 of 100 at 50 and 60 mph (MLB 49 and 33) and the catcher none above 40. **Who has a soft chop goes with the push; whether a hard one is a hit goes with the height.**
+- **My worry, scored:** I wrote that too low a bounce with too fast a ball on "would cancel in who has it and not in hits". **The wrong way round:** it cancels on hits and not on who. The pair is real; one share up for every landing is itself in doubt (under 50 mph no height gives enough hits without the push; over 70 anything above .33 gives too many).
+- **The session's slip, its own to name:** its told numbers were written before the toss and pushed after it (a failed commit). Taken as told; most were wrong anyway, so nothing leans on them.
+- **Question 15** is `docs/overhaul/r24/gemini/chop-first-bounce.md`: the sheet word for word, my opening and seven asks with no number added (the bounce; the push on a ground that gives; the bounce up and what Penn State's number is; spin on balls hit down; how Statcast reads a ball that lands at once; the fielders; the one check). **Held until question 14's answer is in and under test.**
+- **Nothing is built for the chop. Seeds 561 to 566 unspent. The ball session is idle.**

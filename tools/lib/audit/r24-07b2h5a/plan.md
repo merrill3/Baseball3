@@ -28,3 +28,15 @@ Arms: the bat's spin, the first 13 ft's loss at least that of 11, 17 and 22 mm (
 | 11 mm | a third of the way from today to MLB in the catcher's share |
 | The offset chops ask for | 15 to 20 mm: past what clay showed |
 | Balls through of 1,000, bat's spin | up 5 to 10 (all low balls spin about 500 rpm more) |
+
+## 590, the bounce up (the architect's one toss, after 584a): told before it is tossed
+Balls under -30 degrees, first bounce only, give back .45 or .598 of the downward speed (today .33); friction and `loss` go with 1 + the bounce, as the rule has it. The bat's own spin under all four, so they sit beside `dB` (today's push) and `dBn` (no push). Arms `u45`, `u60`, `u45n`, `u60n`; one draw. A question, not a proposal; no second round.
+
+| | I expect |
+|---|---|
+| The pitcher's share | falls in all four, by 5 to 15 of 100 at 40 to 70 mph: the ball goes over the glove |
+| The catcher's | with the push still under 5; with none, falls by a third or more |
+| Hits on chops | up in all four, 3 to 10 of 100 at .598; at 60 to 80 mph past MLB with no push |
+| Feet out | the pitcher's farther by 2 to 6 |
+| One arm right on hits, pitcher and catcher together | no (8 in 10) |
+| A pair that cancels (low bounce, fast ball on) | yes on hits, no on who has them (6 in 10) |
