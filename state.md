@@ -24350,7 +24350,7 @@ Published runs: [MLB.com's Statcast records](https://www.mlb.com/news/speediest-
 
 **Not sure of:** all that 563 lists, unchanged. The seasons' MLB column comes from 560's table, not read again.
 
-**Checks.** `gametest.js 1000 7`: all checks passed, **checksum `7aa3cff8`**. `test.js`: still running at this commit. Boot check passed at both sizes. `calibrate.js` and `seasontest.js` not run: levers off, the game is unchanged. MLB's files stay outside the repository.
+**Checks.** `gametest.js 1000 7`: all checks passed, **checksum `7aa3cff8`**. `test.js`: all tests passed (387). Boot check passed at both sizes. `calibrate.js` and `seasontest.js` not run: levers off, the game is unchanged. MLB's files stay outside the repository.
 
 **How to read it again:** `tools/lib/audit/r24-07b2h4/`: `plan.md` (what I told, and when), `arms/g4.json`, `same.js` (flight by flight), `low.sh`, `air.sh`, `play.sh`; read with `r24-07b2h3/judge.py`, `jitter.py`, `seasons.py`, `caught.py` and `r24-07b2f3/gate.py`. Tables in `out/`.
 
