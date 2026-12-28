@@ -1,0 +1,3 @@
+# 7b2g1: every ball MLB's bats touched, fair and foul, as paper.py wants it, no bunts: from prep7.py's m.pkl to /root/w/m46.pkl.   python3 -I -W ignore prepall.py
+import pandas as pd,numpy as np
+m=pd.read_pickle('/root/w/m.pkl'); m=m[(m.ad.abs()<60)&(m.bat_speed>45)]; m['front']=m.intercept_ball_minus_batter_pos_y_inches; m['b'],m['s']=m.balls,m.strikes; m.drop(columns=[c for c in m if c in ('src','hin','miss_distance','swing_length','outs_when_up','on_1b','on_2b','on_3b','home_team','description','intercept_ball_minus_batter_pos_x_inches','top')]).to_pickle('/root/w/m46.pkl'); print(len(m),m.groupby(['y','fair']).size().to_dict())

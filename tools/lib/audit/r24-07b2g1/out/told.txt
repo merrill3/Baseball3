@@ -1,0 +1,19 @@
+MLB          pulled low balls, hitters' spread as written 7.4
+
+base     fair of touched 46.87, in front 62.24, past a line 15.37 | launch wrong 3.18, speed wrong 4.23, air by direction 1.76, hard flies past 30 opposite 7.67 | low balls wrong R 4.0 L 3.5 | hitters' spread in pulled 4.6
+   of 100 fair: low 45.5 (MLB 44.1) | 10 to 25 21.8 (MLB 22.0) | 25 to 50 24.7 (MLB 23.7) | above 8.0 (MLB 10.2) | 98 up 33.4 (MLB 29.9) | 98 up at 15 to 40 12.9 (MLB 12.1) | 98 up low 14.6 (MLB 13.0)
+   low share by kind less MLB  R  +5.0  -5.4  +2.5  +2.8  -0.1  +2.9  L  +3.4  -4.4  +1.5  +1.7  -0.7  +0.8 | launch mean less MLB R  -3.5  +3.2  -1.7  -1.9  +0.1  -2.1 L  -2.3  +3.0  -0.9  -1.4  +1.2  -0.3
+   steps of low balls less MLB (of 1,000)  R   -3   -0   -3   -8   +2   +3   +0   +3   +3  +15   +8   +3   +1   +1  -17   -8
+                                           L   +0   -3   -2   -1   -7   +1   -4  +10   +6   -1   -6   +5  +10   -4   +3   -8
+   climb by launch, 88 up: middle, span, rise from line to line (ours MLB): 0: 6.6 7.9, 16.4 20.1, 15.0 20.0 | 10: 7.1 8.2, 16.1 19.4, 14.0 19.2 | 14: 7.6 8.5, 15.8 18.6, 13.1 17.6 | 18: 8.1 8.9, 15.8 17.8, 13.4 16.1 | 22: 8.7 9.8, 15.4 17.1, 12.8 15.7 | 26: 9.3 10.5, 15.7 16.5, 13.0 14.7 | 30: 9.9 11.2, 15.8 16.2, 12.7 13.8 | 35: 10.6 12.4, 15.4 15.9, 12.1 13.0
+   climb on direction, slope and left:  R 0.37 5.6 (MLB 0.38 7.1) L 0.37 5.6 (MLB 0.44 6.8)
+   exit speed by the bat's direction, 0 to 45 degrees, middles at -60 -10 -2 6 14 60:   94.0   96.5   97.1   96.8   93.3 (MLB   93.0   94.5   96.3   96.8   92.1)
+
+z        fair of touched 46.91, in front 62.05, past a line 15.14 | launch wrong 2.96, speed wrong 4.68, air by direction 1.56, hard flies past 30 opposite 7.76 | low balls wrong R 4.6 L 4.0 | hitters' spread in pulled 6.3
+   of 100 fair: low 44.7 (MLB 44.1) | 10 to 25 21.8 (MLB 22.0) | 25 to 50 25.2 (MLB 23.7) | above 8.3 (MLB 10.2) | 98 up 33.6 (MLB 29.9) | 98 up at 15 to 40 13.5 (MLB 12.1) | 98 up low 14.0 (MLB 13.0)
+   low share by kind less MLB  R  +3.0  -2.2  +2.0  +0.6  +0.7  -0.8  L  +1.9  -2.7  +3.1  +0.8  +1.9  -2.8 | launch mean less MLB R  -2.3  +0.9  -1.5  -0.6  -0.8  +0.2 L  -1.4  +1.8  -2.1  -0.8  -0.7  +1.8
+   steps of low balls less MLB (of 1,000)  R   -4   -1   -4   -7   +3   +4   +2   +2   +6  +16  +10   +3   -2   -1  -18  -10
+                                           L   -0   -4   -3   -2   -5   -0   -3  +12   +8   +3   -5   +5  +11   -6   +2  -11
+   climb by launch, 88 up: middle, span, rise from line to line (ours MLB): 0: 7.3 7.9, 16.9 20.1, 15.6 20.0 | 10: 7.9 8.2, 16.6 19.4, 14.1 19.2 | 14: 8.4 8.5, 16.5 18.6, 13.8 17.6 | 18: 8.8 8.9, 16.3 17.8, 13.6 16.1 | 22: 9.5 9.8, 15.9 17.1, 12.9 15.7 | 26: 10.1 10.5, 16.2 16.5, 13.2 14.7 | 30: 10.7 11.2, 16.3 16.2, 13.2 13.8 | 35: 11.4 12.4, 16.1 15.9, 12.6 13.0
+   climb on direction, slope and left:  R 0.46 5.5 (MLB 0.38 7.1) L 0.45 5.5 (MLB 0.44 6.8)
+   exit speed by the bat's direction, 0 to 45 degrees, middles at -60 -10 -2 6 14 60:   94.3   96.5   97.3   96.9   93.8 (MLB   93.0   94.5   96.3   96.8   92.1)
