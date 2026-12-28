@@ -1,0 +1,50 @@
+1. THE PLANE: median inches between plate_x and the ball's x at the plate's front, middle and back (a fifth of pitches)
+             n  front  middle   back
+yr                                  
+2024  141648.0   0.03   0.249  0.496
+2025  141964.0   0.03   0.245  0.485
+2026  142727.0   0.03   0.239  0.475
+
+   touched, 50 mph up: {'2024': 231362, '2025': 239809, '2026': 241129} | the sign of pull against place, by hand: {'R': 0.88, 'L': 0.87}
+
+2. RIGHT-HANDED LESS LEFT-HANDED HITTERS, degrees to the pull side at the same place, side, height and speed (the line fitted on 2024-25, both hands):
+   kind      2024-25   2026    step | with the side at contact (Savant's intercept x) in place of plate_x: 2024-25, 2026, step | raw middles of pull, R and L: 2024-25; 2026 | place R, L: 2024-25; 2026
+   four      +0.13   +0.66   +0.53 |  +0.20   +0.76   +0.56 | -6.2 -6.3 -5.9 -6.1 | +25.2 +25.1 +25.3 +25.7
+   sinker    +0.16   +0.82   +0.66 |  +0.31   +0.99   +0.68 | -6.2 -6.9 -5.7 -6.1 | +25.5 +25.3 +25.7 +26.2
+   cutter    +0.44   +0.83   +0.40 |  +0.37   +0.85   +0.49 | +0.3 +0.4 +1.2 +0.7 | +29.9 +29.5 +30.4 +30.1
+   slider    +0.36   +1.34   +0.98 |  +0.26   +1.35   +1.10 | +6.0 +6.7 +7.0 +6.8 | +34.3 +34.4 +34.5 +35.1
+   curve     +0.78   +1.61   +0.83 |  +0.70   +1.64   +0.94 | +8.8 +7.5 +9.3 +7.6 | +36.5 +36.0 +36.5 +36.3
+   change    +0.53   +1.37   +0.84 |  +0.79   +1.65   +0.86 | +7.9 +4.6 +8.2 +5.1 | +35.3 +33.9 +35.4 +34.7
+   all       +0.30   +1.00   +0.70 |  +0.35   +1.10   +0.75 | -0.8 -1.1 -0.2 -0.8 | +29.0 +28.9 +29.2 +29.5
+   by the pitcher's hand, all kinds: vR +0.37 +1.06 step +0.70; vL +0.47 +1.18 step +0.71
+   switch hitters only (43 of them, 150 touched from each side): -0.88  -0.62  step +0.26
+   ... the same hitter, his right side less his left, 2026 less 2024-25: 39 hitters, mean +0.32, sd 1.80, error 0.29
+   by month of 2026 (R less L): 03 +0.88 04 +0.93 05 +1.07 06 +1.33 07 +0.97 08 +0.88 09 +0.82
+   by year (R less L): 2024 +0.12 2025 +0.46 2026 +1.00
+   by park (30 parks): the step's 10 25 50 75 90: -0.99 -0.02 +0.78 +1.54 +2.31; sd 1.12; parks with a step under 0: 8
+   each hand's own level against 2024-25 (mean of the line's leftover in 2026): R +0.25, L -0.74
+   spread inside a hitter (sd of the leftover, hitters with 150 touched), middle by year: 2024 5.41 2025 5.42 2026 5.31
+
+3. SQUARED-UP BALLS (95 mph up, 0 to 25 degrees): {'2024': 22127, '2025': 24408, '2026': 23314}
+   hand: spray to the pull side, middle, 2024-25 and 2026 | the bat's direction, middle | spray less what the 2024-25 line gives for that direction (mean, error)
+   R: +11.13 +12.51 | -0.60 -0.04 | slope 1.91; 2026 leftover +0.35 (0.11)
+   L: +15.88 +16.98 | -0.83 -0.32 | slope 1.94; 2026 leftover +0.36 (0.12)
+   R less L, spray's middle: -4.75, -4.47 (step +0.28) | the bat's direction: +0.23, +0.28 (step +0.06)
+
+4. WHO MOVED
+   the same R-handed hitters (150 touched in 2024-25 and in 2026): 210, their own change +0.20 (error 0.13), sd 1.86
+   the same L-handed hitters (150 touched in 2024-25 and in 2026): 165, their own change -0.16 (error 0.15), sd 1.90
+   hitters not in both: the leftover's mean, R and L, 2024-25: -0.04 +0.35; 2026: -0.43 -1.52
+   share of touched balls from left-handed hitters: 2024 0.427 2025 0.443 2026 0.490
+   the step (R less L, 2026 less 2024-25) by ball: fair +0.70; foul +0.68; bat under 66 +0.73; 66 to 72 +0.78; 72 up +0.54; met under 22 in +0.32; 22 to 34 +0.72; 34 up +0.88; inside third +0.58; middle +0.69; outside +0.82
+   each hand's own level in 2026 by ball (R, L): fair -0.39 -1.36; foul +0.87 -0.17; 2025 alone, all +0.11 -0.36
+   share of touched balls that have a bat direction, by year, hand, kind of ball:
+stand            L                    R              
+description   foul hit_into_play   foul hit_into_play
+yr                                                   
+2024         0.945         0.919  0.942         0.919
+2025         0.983         0.957  0.982         0.957
+2026         0.982         0.962  0.978         0.959
+   the side at contact (intercept x), in, middle, R and L by year: 2024 36.88 36.50 | 2025 36.66 36.41 | 2026 36.45 36.04
+   place, in, middle, R and L by year: 2024 29.03 28.79 | 2025 28.96 29.04 | 2026 29.23 29.55
+   bat speed, middle, R and L by year: 2024 71.30 70.80 | 2025 71.60 71.30 | 2026 71.90 71.50
