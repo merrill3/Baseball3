@@ -1,0 +1,15 @@
+732925 touched swings | MLB slope of the place met, in a foot inside: 2024-25 (2026)
+               R v R           R v L           L v L           L v R
+FF        3.7 ( 3.6)      4.4 ( 4.1)      4.0 ( 3.5)      5.2 ( 5.2)
+SI        3.5 ( 3.5)      3.8 ( 3.9)      3.2 ( 3.1)      4.2 ( 4.4)
+FC        0.7 ( 0.8)      6.1 ( 6.0)      1.5 ( nan)      6.3 ( 6.4)
+SL        0.6 ( 0.4)      7.7 ( 7.0)      0.3 ( 0.1)      7.2 ( 7.3)
+CU        1.6 ( 1.5)      7.7 ( 7.8)      1.4 ( nan)      8.1 ( 7.5)
+CH        2.1 ( 2.4)      6.5 ( 6.4)      nan ( nan)      6.5 ( 6.6)
+own hand x feet inside, hitter (his mean and his own slope by side) and the rest held; error by redrawing pitchers
+  all kinds, 24-25             -2.80 in a foot (0.08), 453590 swings
+  all kinds, 2026              -2.84 in a foot (0.11), 234109 swings
+  fastballs (FF SI), 24-25     -0.72 in a foot (0.09), 237821 swings
+  slow (FC SL CU CH), 24-25    -5.14 in a foot (0.14), 215769 swings
+  left-handed hitters, 24-25   -3.10 in a foot (0.13), 198925 swings
+  right-handed hitters, 24-25  -2.32 in a foot (0.11), 254665 swings

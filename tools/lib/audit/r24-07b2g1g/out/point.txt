@@ -1,0 +1,8 @@
+7b2g1g, the one point (m6), written and pushed before anything of it is scored.
+Form A (558), the pitch's sideways movement past the fastball (sweep, -2.9), no share of a hand seen, no pitcher's own place, plus:
+- hand 1.44 mph: the fastball read against that hand's usual (562 part 1). Our own left-handers throw no slower (93.9 v 94.0), so in the game each hand's usual must be OUR league's.
+- (1) os 3.7 ms later a foot inside, from the hitter's own hand. Source: cause.py and guard.py, MLB alone. -1.56 in a foot (error by pitchers .08) with sweep held, 2026 -1.47 (.10); missed swings -2.65 (.16), 2026 -2.46. 1.5 in over .40 in a ms.
+- (2) turnside .13: the bat turns 13 % more an inch of place for each foot inside. Source: turn.py and guard.py. +.199 degrees an inch a foot (.004 by hitters; under .005 by pitchers), 2026 +.199; over ours, 1.505 degrees an inch.
+Fitted as m4 and m5 were (place by hand pair, never the direction), from m4. m6 is the named point and the only one judged. No third variant.
+m6a = the same without (2): READ, NOT THE NAMED POINT.
+Told beside, no gate changed: the pair gates cut by side in three (outside under -.25 ft, middle, inside over .25), the same sizes, luck by people (pitchers and hitters redrawn, the two added in squares; past luck: over the size by more than 2 of these errors). Cells with 400 of MLB's touched balls or more.

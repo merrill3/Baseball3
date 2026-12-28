@@ -1,0 +1,12 @@
+## m6a, 3 draws of 100,000 swings of (2026,)
+  misses FC                       -0.76 (moves 0.23 a draw; base -0.24) no worse than the base, by its error | FAILS by 0.52, 2.2 of its errors
+  misses SL                       -1.72 (moves 0.22 a draw; base +0.32) no worse than the base, by its error | FAILS by 1.41, 6.4 of its errors
+  misses ST                       -0.98 (moves 0.08 a draw; base -0.42) no worse than the base, by its error | FAILS by 0.56, 6.8 of its errors
+  direction 50 right cutter       -1.61 (moves 0.12 a draw; base +0.48) within 1 | FAILS by 0.61, 5.1 of its errors
+  direction 50 right slider       -1.58 (moves 0.32 a draw; base -0.63) within 1 | FAILS by 0.58, 1.8 of its errors
+  direction 50 right curve        -2.01 (moves 0.62 a draw; base +0.50) within 1 | FAILS by 1.01, 1.6 of its errors
+  direction 90 right curve        -2.19 (moves 0.48 a draw; base -1.70) within 2 | FAILS by 0.19, 0.4 of its errors
+  direction 50 right change       -1.16 (moves 0.25 a draw; base -4.86) within 1 | FAILS by 0.16, 0.6 of its errors
+  climb span 30                   +1.60 (moves 0.30 a draw; base -1.02) within 1.5 | FAILS by 0.10, 0.3 of its errors
+  climb span 35                   +1.79 (moves 0.33 a draw; base -0.70) within 1.5 | FAILS by 0.29, 0.9 of its errors
+  gates failed: 10 of 72; past a line 13.9 (base 13.7)
