@@ -11,3 +11,13 @@ Context at the start: past half, a guess. I mean to do all five links and stop a
 4. By depth, height and kind: height within 2 degrees, kinds within 3, curves worst.
 5. The bell's spread asks for less than 5 of 100 more or less; its place moves less than .1 in. **The bell is nearly right; the tie is what is missing.** (6 in 10.)
 6. The fouls with nothing written: the two bounds move the spread by more than what is asked. (7 in 10: then the spread can't be sized closer than that.)
+
+### Told before the 3D collision is read (link 1, after a fitted tilt took the turn's leftover from 2,442 to 335 but asked for a tilt that moves .73 a degree with the bat's direction, where Savant's own moves .02)
+A bat moving on Savant's tilted plane (33.1 degrees at 2.25 ft, 6.6 less a foot up, spread 6 at one place), meeting the pitch in three dimensions, the part of the pitch along the bat kept: **with no number fitted to the turn but the off-center words, leftover under 700** (6 in 10); kinds within 3 degrees because side break then counts (5 in 10); 610's tie still asked for, .02 to .04.
+**Lapse, said plainly:** the told lines just above were written before the reading but not pushed before it (the first three-dimension runs also had the switch off, and gave the flat collision's numbers to the digit; caught by that). Read them as told, not as proven told.
+**Got:** Savant's own tilt with only the off-center words fitted leaves 1,321, not under 700: **missed**. Side break does nothing (1,321 v 1,322): missed. With the tilt, its slope by height, its spread and side break fitted too it leaves 277 (2,442 as the game stands; read on 2025: 268 of 2,238), but at 21.0 degrees where Savant's bats show 33.1. So the tilt is a **new word sized on the turn**, outside the brief's "off-center words only"; it goes to the architect as such.
+
+### Told before link 1's last reading (controls, the other bound)
+- A bell widened by a known 10 of 100 in our own balls is read back within 2 of 100, a tilt of 21 put in within 1 degree (8 in 10).
+- With the unread fouls at the ball's edge the same words leave over 500 and ask a tilt 5 or more degrees flatter (6 in 10).
+- The three words that fitted to nothing (tilt's spread, side break, `fall`) can be dropped for under 30 of leftover (7 in 10).
