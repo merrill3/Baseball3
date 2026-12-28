@@ -18,3 +18,9 @@ Misfit: each stopwatch cell off the middle of its range, over half its range (ne
 - **Doubles down the lines:** fewer still (the lines are already 15 to 19 short).
 - **Hits by launch at -25:** +7 to about +4 with candidate 2: may miss its gate of 3.
 - About even odds that everything passes at once.
+
+**After the fits, before any judging row of a candidate was read** (I had seen the stopwatch's own by-shares for g3, a15, s10, s125).
+- By the rule as written the five stopwatch cells can't tell the shapes apart (each reaches 2 to 4), and the race, held to one size of hands, prefers a constant.
+- **A fault in my rule:** one size of hands isn't true even on our own field (`out/race.txt`: the clock reads .80 .90 .72 .60 s where our hands are 1.13 1.05 .98 .92). So both clocks are now read less their lean on ourselves. The stopwatch then asks the same seconds of every arm: 1.875 1.77 1.62 1.725 1.51, steep 1.98.
+- Set by that: square alone .15 at 95 ft/s (s15); **2b, mine: flat .15, growing with the square above 95 ft/s (f95)**; square and circle .125 and .1 (sk); constant and circle .2 and .1 (k20); constant alone .275 (a27).
+- Told: s15 through 197, hard steep 88, but infield hits on chops far too few (52 of 1,000; MLB 71); **f95** through 198, hard steep 87, infield hits 68, soft cells as g3 or 1 ft worse, hits at -25 +4, double plays at 100 up 30. a27 and k20 too many infield hits (95 up).
