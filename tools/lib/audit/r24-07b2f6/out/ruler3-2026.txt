@@ -1,0 +1,43 @@
+(2026,)
+(a) feet aside by the cells (mean) less Savant's distance, plays it calls Lateral, 85 up, by its distance; third short second; had / got by (error)
+    5- 8 ft: had -0.2 (0.2) n 1827 | got by -0.9 (0.7) n 177
+    8-11 ft: had -0.6 (0.2) n 1611 | got by -0.1 (0.5) n 309
+   11-14 ft: had -0.8 (0.2) n 1339 | got by +0.7 (0.4) n 652
+   14-17 ft: had -0.8 (0.2) n 980 | got by -0.4 (0.2) n 963
+   17-20 ft: had -0.6 (0.3) n 705 | got by -0.2 (0.2) n 1267
+   20-25 ft: had -0.8 (0.3) n 642 | got by -0.6 (0.2) n 1983
+(b) feet aside at which he stops half (a straight-line logistic in feet, 2.5 ft up; error: MLB by fielders drawn again)
+   3B to right  85-98: MLB 16.2 (0.4) | ours by direction 20.2, nearest 20.7
+   3B to right  98-130: MLB 10.7 (0.4) | ours by direction 12.4, nearest 12.4
+   3B to left   85-98: MLB 16.4 (0.8) | ours by direction 20.1, nearest 20.1
+   3B to left   98-130: MLB 11.2 (0.4) | ours by direction 13.1, nearest 13.3
+   SS to right  85-98: MLB 24.6 (0.6) | ours by direction 29.7, nearest 28.2
+   SS to right  98-130: MLB 18.3 (0.4) | ours by direction 20.0, nearest 19.3
+   SS to left   85-98: MLB 25.6 (1.1) | ours by direction 31.9, nearest 29.0
+   SS to left   98-130: MLB 18.2 (0.6) | ours by direction 21.2, nearest 19.5
+   2B to right  85-98: MLB 29.3 (1.3) | ours by direction 30.8, nearest 27.1
+   2B to right  98-130: MLB 18.8 (0.5) | ours by direction 22.1, nearest 19.7
+   2B to left   85-98: MLB 22.9 (0.3) | ours by direction 28.4, nearest 27.2
+   2B to left   98-130: MLB 17.4 (0.3) | ours by direction 19.4, nearest 18.8
+(c) ours against ours, third baseman, 85 up, balls stopped of 100: exactly / by the cells; feet aside 0-5 5-10 10-15 15-20 20-27
+   all                    hole   92   88   70   39   17 /   82   80   71   62   47
+   all                    line   91   87   66   38   24 /   83   82   75   64   48
+   v R, start -45 to -38  hole   90   85   71   36   13 /   84   85   75   65   44
+   v R, start -45 to -38  line   92   90   84    .    . /   85   89   88   79  100
+   v R, start -38 to -34  hole   93   89   67   42   18 /   82   81   69   57   51
+   v R, start -38 to -34  line   91   88   71   51   31 /   83   81   77   72   66
+   v R, start -34 to -28  hole   93   93   81   66   39 /   84   78   74   71   64
+   v R, start -34 to -28  line   93   86   62   36   25 /   84   83   76   66   46
+   depth 100 to 114       hole   90   84   49   17    5 /   77   78   68   50   35
+   depth 100 to 114       line   89   80   43   14    8 /   76   76   68   63   39
+   depth 114 to 124       hole   92   87   72   35   12 /   82   80   70   63   44
+   depth 114 to 124       line   89   88   68   40   21 /   84   82   75   60   49
+   depth 124 to 140       hole   93   94   80   55   30 /   86   83   75   69   60
+   depth 124 to 140       line   96   91   78   48   32 /   88   86   80   70   54
+(d) hits, low balls 98 mph up: search file (not Denver, launch under 10) against the fielder table (all parks, not Back); by direction
+   from       -45   -40   -35   -30   -25   -20   -15   -10    -5     0     5    10    15    20    25    30    35    40
+   search     246   199   322   494   403   262   294   424   501   490   427   321   293   302   503   528   237   197 6459
+   table      218   258   125   642   356   216   518   649     0   388   549   582   333   400   522   330   213   133 6432
+   table of 100   89  130   39  130   88   82  176  153    0   79  129  181  114  132  104   62   90   68 all 100
+   outs, the same: search 8185 table 8932 (search counts outs by an infielder: 7919)
+   table of 100   27  177   64   90  110  126  132  123    0  127  128  134  138  123   80   46  178   86

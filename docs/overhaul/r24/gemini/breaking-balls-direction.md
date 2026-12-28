@@ -109,3 +109,17 @@ TWO MORE QUESTIONS
    7. Which of our numbers or readings is most likely to be misleading us, and what one check on public data would you run first?
 
 ```
+
+## The answer in short (Dec 28, 2026; whole in `answers/2026-12-28-1458-1.md`), and what is being tested (`state.md` 576b)
+
+- **Its pushback from our own tables:** (1) not one cause but two: on fair balls alone the right v left slider's and left v right curve's misses halve (they live in fouls), the right v right curve's doesn't; (2) our fix for lead A was aimed wrong: ours matches MLB with two strikes and is 5 degrees off with none, so taking the two-strike shift off breaking balls without mending the start makes it worse; (3) our rule's damper, direction an inch times (mph / 88)^.55, squeezes the spread on slow pitches, and a bat's turn an inch is geometry, not the pitch's speed; (4) at the same place ours pulls right v right curves .7 to 1.4 degrees less than left v right, MLB doesn't: our inside/outside terms; (5) 2026's plate plane again.
+- **Published, as it reports:** hitters swing 1.6 mph slower and shorter with two strikes (MLB.com; Albert; Powers and Yurko on timing confounding bat speed and swing length). Nothing public splits swing timing or direction by count and kind of pitch. Savant's leaderboards drop each hitter's slowest swings; the pitch files don't.
+- **Its ideas (reasoning):** MLB's 10th is pinned at the back of the zone by fooled fouls at any count; a real bat's direction against place is an arc (steeper at both ends); swings under 60 mph are junk that our model doesn't make.
+- **Its one check:** the three cells by fair and foul and by swings under and over 60 mph; place by strikes for fastballs against breaking balls; the slope by pitch speed on competitive swings.
+- **Checked by the architect on MLB alone (`tools/lib/audit/r24arch/cut12.py`, `out/cut12-*.txt`; my MLB spreads match the sheet's):**
+  - **The count moves fastballs, hardly breaking balls.** Where met, middle, none to two strikes: four-seamers 26.9 to 23.8 in (-3.1; left v right -2.8; 2026 -4.2), right v left sliders 35.4 to 34.9 (-.5; 2026 -1.1), curves -.6 and -.5 (2026 -.9, -.8). *So the session's lead A was right about MLB, and Gemini's caution stands beside it: ours is already MLB's at two strikes.*
+  - **Swings under 60 mph are 4 to 6 of 100 touched balls and carry about half of the two 10th-percentile misses:** dropping them moves MLB's 10th by 1.1 (right v left slider), 1.3 (left v right curve), 1.4 (right v right curve); 2026 1.5, 1.5, 2.0.
+  - **The damper is too strong, but it isn't nought:** MLB's degrees an inch from 73 to 94 mph go 1.41 to 1.51 (2026: 1.47 to 1.49, flat); the rule's go 1.37 to 1.57.
+  - **No arc:** MLB's steps between bands of place don't steepen at the ends (right v left slider 1.65 1.62 1.61 1.60 1.54 from deep to far out).
+  - **2026's plane:** our files and the bat session's are on the front plane in every year (572b, 576), so that part doesn't apply.
+- **Corrected after the bench (581, 581a):** with the pitch and hitter held, breaking balls move two thirds as far as fastballs by count (the raw middles above overstate it); inside one kind of pitch MLB's speed power is .3 to .5, so the damper is wrong over all kinds and not inside one; ours makes slow swings too (4.6 of 100 at 50 to 60 mph against MLB's 3.6). m9, built from the sizes on MLB alone, fails the rule; the two 10ths didn't move.

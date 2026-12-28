@@ -1,0 +1,13 @@
+right-handed | pull side + for both hands | 0.637 an inch out, -9.60 a foot inside, -0.53 a foot higher, at 36.79, left 4.56
+right-handed | one sign for the field | 0.637 an inch out, -9.60 a foot inside, -0.53 a foot higher, at 36.79, left 4.56
+right-handed | the other sign | -0.709 an inch out, -12.21 a foot inside, +0.38 a foot higher, at 34.24, left 5.21
+left-handed | pull side + for both hands | 0.598 an inch out, -9.46 a foot inside, -0.71 a foot higher, at 36.33, left 4.73
+left-handed | one sign for the field | -0.623 an inch out, -12.06 a foot inside, +0.38 a foot higher, at 34.16, left 5.34
+left-handed | the other sign | 0.598 an inch out, -9.46 a foot inside, -0.71 a foot higher, at 36.33, left 4.73
+both | pull side + for both hands | 0.621 an inch out, -9.55 a foot inside, -0.60 a foot higher, at 36.59, left 4.64
+both | one sign for the field | 0.102 an inch out, -11.08 a foot inside, +0.11 a foot higher, at 35.73, left 7.08
+both | the other sign | -0.153 an inch out, -10.59 a foot inside, -0.34 a foot higher, at 35.06, left 7.25
+every fair ball, any bat speed 228954 | 0.621 an inch out, -9.53 a foot inside, -0.71 a foot higher, at 36.48, left 5.40
+under 50 mph 1777 | -0.337 an inch out, -5.33 a foot inside, -10.10 a foot higher, at 17.04, left 26.51
+50 to 62 11131 | 0.537 an inch out, -10.48 a foot inside, -1.46 a foot higher, at 34.97, left 5.46
+62 up 216046 | 0.620 an inch out, -9.47 a foot inside, -0.53 a foot higher, at 36.66, left 4.58

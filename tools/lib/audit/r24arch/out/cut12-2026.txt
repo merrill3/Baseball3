@@ -1,0 +1,90 @@
+['2026'] 144625 touched balls with bat tracking; the sign of direction against place, by hand: {'R': -0.8, 'L': -0.76}
+
+RvL slider: 7555 touched; swings under 60 mph 3.6 of 100 (fouls 4.2, fair 3.0); fouls 55 of 100
+  direction 10 50 90, and place 10 50 90, and degrees an inch (a straight line):
+    all touched    7555 |  -28.6   -9.0  +13.8 |  22.3  35.2  46.9 | -1.503
+    60 mph up      7281 |  -28.5   -9.4  +12.3 |  23.2  35.4  47.0 | -1.488
+    under 60        274 |  -33.6  +12.6  +48.0 |   6.4  22.9  43.5 | -1.744
+    fair           3424 |  -20.4   -4.5  +12.8 |  23.2  33.1  43.8 | -1.320
+    fair, 60 up    3322 |  -20.1   -4.6  +12.2 |  23.5  33.2  43.8 | -1.344
+    foul           4131 |  -31.9  -14.6  +15.1 |  21.1  37.6  48.4 | -1.568
+    foul, 60 up    3959 |  -32.0  -15.1  +12.6 |  22.9  37.8  48.5 | -1.525
+  by strikes: direction 10 50 90 | place 10 50 90 | the same on swings 60 mph up | share under 60
+    0 strikes   1740 |  -30.2  -10.5  +11.9 |  23.5  35.7  47.3 |  -29.7  -10.8   +9.8 |  24.8  36.0  47.5 |  3.8
+    1 strikes   2244 |  -28.5   -9.0  +14.2 |  22.8  35.5  46.9 |  -28.4   -9.2  +13.3 |  23.4  35.7  47.0 |  2.5
+    2 strikes   3571 |  -27.8   -8.3  +14.2 |  21.3  34.6  46.7 |  -27.8   -8.7  +12.7 |  22.4  34.9  46.7 |  4.2
+  degrees an inch by where met (swings 60 mph up; middle of the direction in each band, then the step between bands over the inches between their middles):
+    0-20: +20.1  20-25: +11.3 (-1.38)  25-30: +3.1 (-1.69)  30-36: -5.8 (-1.71)  36-42: -14.7 (-1.55)  42-99: -25.7 (-1.54)
+
+LvR curve: 7554 touched; swings under 60 mph 4.0 of 100 (fouls 4.6, fair 3.4); fouls 51 of 100
+  direction 10 50 90, and place 10 50 90, and degrees an inch (a straight line):
+    all touched    7554 |  -25.7   -7.5  +13.8 |  22.9  36.3  47.6 | -1.387
+    60 mph up      7250 |  -25.7   -7.8  +12.3 |  23.8  36.5  47.6 | -1.387
+    under 60        304 |  -26.3  +10.5  +39.9 |   7.7  24.5  43.3 | -1.582
+    fair           3718 |  -18.1   -3.3  +13.8 |  23.0  34.0  44.2 | -1.215
+    fair, 60 up    3590 |  -17.9   -3.4  +12.9 |  23.5  34.2  44.2 | -1.242
+    foul           3836 |  -29.5  -13.2  +13.7 |  22.7  39.0  49.4 | -1.452
+    foul, 60 up    3660 |  -29.6  -13.6  +11.2 |  24.5  39.3  49.5 | -1.423
+  by strikes: direction 10 50 90 | place 10 50 90 | the same on swings 60 mph up | share under 60
+    0 strikes   1842 |  -26.7   -8.6  +11.7 |  23.8  36.7  48.0 |  -26.4   -8.7  +10.9 |  24.6  37.0  48.1 |  2.9
+    1 strikes   2170 |  -26.0   -7.7  +12.9 |  23.7  36.5  47.6 |  -25.8   -7.8  +11.8 |  24.4  36.6  47.7 |  2.5
+    2 strikes   3542 |  -24.7   -6.8  +15.4 |  21.9  35.8  47.1 |  -24.8   -7.3  +13.5 |  23.1  36.2  47.3 |  5.5
+  degrees an inch by where met (swings 60 mph up; middle of the direction in each band, then the step between bands over the inches between their middles):
+    0-20: +22.1  20-25: +11.3 (-1.74)  25-30: +4.2 (-1.39)  30-36: -3.4 (-1.47)  36-42: -11.5 (-1.39)  42-99: -21.8 (-1.43)
+
+RvR curve: 3588 touched; swings under 60 mph 5.5 of 100 (fouls 6.5, fair 4.6); fouls 47 of 100
+  direction 10 50 90, and place 10 50 90, and degrees an inch (a straight line):
+    all touched    3588 |  -26.3   -9.3   +9.8 |  25.1  36.5  47.4 | -1.360
+    60 mph up      3391 |  -26.4   -9.9   +7.8 |  26.0  36.9  47.5 | -1.347
+    under 60        197 |  -22.4   +5.1  +30.8 |  12.4  27.6  42.5 | nan
+    fair           1888 |  -20.0   -6.2   +9.2 |  25.2  34.8  44.8 | -1.169
+    fair, 60 up    1801 |  -20.0   -6.5   +8.3 |  25.6  35.0  45.0 | -1.206
+    foul           1700 |  -30.3  -14.9  +10.6 |  25.0  39.1  49.1 | -1.459
+    foul, 60 up    1590 |  -30.4  -15.6   +6.6 |  26.7  39.6  49.3 | -1.406
+  by strikes: direction 10 50 90 | place 10 50 90 | the same on swings 60 mph up | share under 60
+    0 strikes    652 |  -27.3  -10.4   +9.2 |  25.6  37.0  47.8 |  -26.5  -10.6   +7.4 |  26.3  37.3  47.8 |  3.8
+    1 strikes    998 |  -26.2   -9.0   +8.3 |  26.0  36.9  47.5 |  -26.2   -9.4   +7.1 |  26.5  37.1  47.7 |  4.0
+    2 strikes   1938 |  -26.0   -9.1  +10.8 |  24.4  36.2  47.1 |  -26.4   -9.8   +8.5 |  25.3  36.6  47.3 |  6.8
+  degrees an inch by where met (swings 60 mph up; middle of the direction in each band, then the step between bands over the inches between their middles):
+    0-20: +18.0  20-25: +10.0 (-1.50)  25-30: +2.4 (-1.60)  30-36: -4.6 (-1.30)  36-42: -12.3 (-1.37)  42-99: -22.6 (-1.47)
+
+RvR four: 22065 touched; swings under 60 mph 4.5 of 100 (fouls 5.6, fair 2.9); fouls 59 of 100
+  direction 10 50 90, and place 10 50 90, and degrees an inch (a straight line):
+    all touched   22065 |  -11.8   +5.6  +23.6 |  15.2  25.4  35.2 | -1.512
+    60 mph up     21070 |  -12.0   +5.0  +21.7 |  16.1  25.8  35.4 | -1.479
+    under 60        995 |   +5.2  +27.2  +48.7 |   4.6  15.0  24.9 | -1.366
+    fair           9107 |  -12.1   +2.2  +17.5 |  19.1  27.8  36.1 | -1.375
+    fair, 60 up    8844 |  -12.1   +1.9  +16.8 |  19.4  28.0  36.2 | -1.371
+    foul          12958 |  -11.3   +8.6  +26.7 |  13.4  23.5  34.1 | -1.586
+    foul, 60 up   12226 |  -11.8   +7.8  +24.3 |  14.5  24.0  34.4 | -1.547
+  by strikes: direction 10 50 90 | place 10 50 90 | the same on swings 60 mph up | share under 60
+    0 strikes   6403 |  -14.8   +2.0  +19.3 |  17.8  27.8  37.3 |  -14.8   +1.5  +17.7 |  18.5  28.0  37.4 |  3.4
+    1 strikes   6443 |  -11.7   +5.4  +22.6 |  15.9  25.7  35.2 |  -11.7   +5.0  +21.3 |  16.5  25.9  35.3 |  3.5
+    2 strikes   9219 |   -9.0   +8.4  +26.2 |  13.6  23.6  33.1 |   -9.3   +7.6  +23.9 |  14.6  24.1  33.4 |  5.9
+  degrees an inch by where met (swings 60 mph up; middle of the direction in each band, then the step between bands over the inches between their middles):
+    0-20: +19.7  20-25: +9.8 (-1.62)  25-30: +2.6 (-1.53)  30-36: -5.3 (-1.55)  36-42: -13.8 (-1.54)  42-99: -22.1 (-1.41)
+
+LvR four: 35341 touched; swings under 60 mph 5.4 of 100 (fouls 6.7, fair 3.7); fouls 57 of 100
+  direction 10 50 90, and place 10 50 90, and degrees an inch (a straight line):
+    all touched   35341 |  -10.8   +6.4  +24.2 |  15.1  25.4  35.2 | -1.459
+    60 mph up     33421 |  -11.0   +5.6  +22.2 |  16.1  25.9  35.4 | -1.436
+    under 60       1920 |   +1.4  +25.6  +45.2 |   4.3  15.3  25.0 | -2.376
+    fair          15163 |  -10.6   +3.2  +18.0 |  18.9  27.5  35.7 | -1.191
+    fair, 60 up   14604 |  -10.4   +3.0  +17.3 |  19.3  27.7  35.9 | -1.296
+    foul          20178 |  -11.2   +9.3  +27.7 |  13.0  23.5  34.5 | -1.566
+    foul, 60 up   18817 |  -11.9   +8.3  +24.9 |  14.4  24.1  34.9 | -1.519
+  by strikes: direction 10 50 90 | place 10 50 90 | the same on swings 60 mph up | share under 60
+    0 strikes  10982 |  -13.3   +3.5  +20.3 |  17.0  27.1  36.7 |  -13.1   +3.2  +19.3 |  17.6  27.3  36.9 |  3.4
+    1 strikes  10885 |  -10.7   +6.4  +23.8 |  15.4  25.4  35.0 |  -10.8   +5.9  +22.3 |  16.2  25.8  35.2 |  4.5
+    2 strikes  13474 |   -8.4   +8.8  +27.0 |  13.5  24.1  33.8 |   -9.0   +7.6  +24.1 |  15.1  24.7  34.1 |  7.8
+  degrees an inch by where met (swings 60 mph up; middle of the direction in each band, then the step between bands over the inches between their middles):
+    0-20: +20.0  20-25: +10.3 (-1.57)  25-30: +3.2 (-1.50)  30-36: -4.4 (-1.50)  36-42: -12.1 (-1.38)  42-99: -20.0 (-1.35)
+
+Degrees an inch by the pitch's speed (swings 60 mph up, met 22 to 40 in; every pair and kind of pitch together, then fair balls only):
+   70 to  76 mph     830 | -1.532 | fair -1.412 | m8's rule would give 1.365
+   76 to  80 mph    4754 | -1.471 | fair -1.319 | m8's rule would give 1.416
+   80 to  84 mph   15188 | -1.436 | fair -1.274 | m8's rule would give 1.455
+   84 to  88 mph   28432 | -1.438 | fair -1.289 | m8's rule would give 1.494
+   88 to  92 mph   32632 | -1.473 | fair -1.315 | m8's rule would give 1.532
+   92 to  96 mph   49571 | -1.485 | fair -1.322 | m8's rule would give 1.569
+   96 to 105 mph   22934 | -1.487 | fair -1.326 | m8's rule would give 1.628

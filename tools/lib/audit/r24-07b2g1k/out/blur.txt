@@ -1,0 +1,24 @@
+## (2024, 2025)
+  MLB, cell averages (side x height x pitch), place against the share of the most kept:
+     23-25 in 0.690, sq up 25 (3 cells) ; 25-27 in 0.725, sq up 33 (7 cells) ; 27-29 in 0.784, sq up 48 (7 cells) ; 29-31 in 0.808, sq up 57 (11 cells) ; 31-33 in 0.837, sq up 67 (12 cells) ; 33-35 in 0.857, sq up 75 (12 cells) ; 35-37 in 0.874, sq up 80 (9 cells) ; 37-39 in 0.852, sq up 73 (7 cells) ; 39-41 in 0.851, sq up 72 (12 cells) ; 41-44 in 0.842, sq up 68 (5 cells) ; 44-60 in 0.796, sq up 51 (4 cells)
+     points kept an inch, short of 34 in: across cells 1.82 (left 2.8); ball by ball inside one cell, over .25 ft inside 0.33; corner cells off the line of the cells -1.0
+  m8, cell averages (side x height x pitch), place against the share of the most kept:
+     23-25 in 0.744, sq up 43 (4 cells) ; 25-27 in 0.775, sq up 51 (9 cells) ; 27-29 in 0.817, sq up 63 (9 cells) ; 29-31 in 0.841, sq up 71 (12 cells) ; 31-33 in 0.858, sq up 76 (10 cells) ; 33-35 in 0.868, sq up 80 (11 cells) ; 35-37 in 0.872, sq up 80 (10 cells) ; 37-39 in 0.871, sq up 80 (7 cells) ; 39-41 in 0.851, sq up 73 (5 cells) ; 41-44 in 0.835, sq up 66 (10 cells) ; 44-60 in 0.781, sq up 48 (3 cells)
+     points kept an inch, short of 34 in: across cells 1.29 (left 0.9); ball by ball inside one cell, over .25 ft inside 1.17; corner cells off the line of the cells +0.4
+  js, cell averages (side x height x pitch), place against the share of the most kept:
+     23-25 in 0.746, sq up 47 (1 cells) ; 25-27 in 0.755, sq up 48 (7 cells) ; 27-29 in 0.803, sq up 61 (10 cells) ; 29-31 in 0.828, sq up 68 (13 cells) ; 31-33 in 0.845, sq up 73 (12 cells) ; 33-35 in 0.855, sq up 75 (10 cells) ; 35-37 in 0.858, sq up 75 (11 cells) ; 37-39 in 0.856, sq up 75 (6 cells) ; 39-41 in 0.841, sq up 69 (5 cells) ; 41-44 in 0.827, sq up 63 (10 cells) ; 44-60 in 0.784, sq up 49 (4 cells)
+     points kept an inch, short of 34 in: across cells 1.18 (left 0.9); ball by ball inside one cell, over .25 ft inside 1.04; corner cells off the line of the cells +0.3
+  hitters (300), balls over .25 ft inside: points kept an inch, one half told by the other: 0.08 (0.09); place of the two halves r 0.93
+  the same balls, spread of the place inside a cell: MLB 6.4 in, m8 6.4, js 7.5
+## (2026,)
+  MLB, cell averages (side x height x pitch), place against the share of the most kept:
+     23-25 in 0.679, sq up 22 (3 cells) ; 25-27 in 0.705, sq up 29 (5 cells) ; 27-29 in 0.774, sq up 45 (5 cells) ; 29-31 in 0.802, sq up 56 (11 cells) ; 31-33 in 0.831, sq up 65 (12 cells) ; 33-35 in 0.848, sq up 72 (10 cells) ; 35-37 in 0.866, sq up 79 (8 cells) ; 37-39 in 0.849, sq up 73 (10 cells) ; 39-41 in 0.844, sq up 70 (10 cells) ; 41-44 in 0.825, sq up 63 (3 cells) ; 44-60 in 0.791, sq up 50 (4 cells)
+     points kept an inch, short of 34 in: across cells 1.87 (left 2.7); ball by ball inside one cell, over .25 ft inside 0.33; corner cells off the line of the cells -1.0
+  m8, cell averages (side x height x pitch), place against the share of the most kept:
+     23-25 in 0.745, sq up 43 (4 cells) ; 25-27 in 0.772, sq up 50 (8 cells) ; 27-29 in 0.810, sq up 60 (7 cells) ; 29-31 in 0.840, sq up 70 (14 cells) ; 31-33 in 0.861, sq up 77 (11 cells) ; 33-35 in 0.867, sq up 79 (10 cells) ; 35-37 in 0.873, sq up 81 (10 cells) ; 37-39 in 0.870, sq up 80 (7 cells) ; 39-41 in 0.852, sq up 73 (6 cells) ; 41-44 in 0.835, sq up 66 (9 cells) ; 44-60 in 0.784, sq up 49 (3 cells)
+     points kept an inch, short of 34 in: across cells 1.30 (left 1.1); ball by ball inside one cell, over .25 ft inside 1.16; corner cells off the line of the cells +0.5
+  js, cell averages (side x height x pitch), place against the share of the most kept:
+     23-25 in 0.734, sq up 42 (2 cells) ; 25-27 in 0.759, sq up 49 (6 cells) ; 27-29 in 0.803, sq up 61 (7 cells) ; 29-31 in 0.828, sq up 67 (13 cells) ; 31-33 in 0.845, sq up 72 (11 cells) ; 33-35 in 0.851, sq up 74 (11 cells) ; 35-37 in 0.859, sq up 75 (11 cells) ; 37-39 in 0.855, sq up 74 (6 cells) ; 39-41 in 0.845, sq up 70 (4 cells) ; 41-44 in 0.831, sq up 65 (9 cells) ; 44-60 in 0.785, sq up 49 (4 cells)
+     points kept an inch, short of 34 in: across cells 1.16 (left 1.0); ball by ball inside one cell, over .25 ft inside 1.00; corner cells off the line of the cells +0.4
+  hitters (126), balls over .25 ft inside: points kept an inch, one half told by the other: 0.09 (0.13); place of the two halves r 0.93
+  the same balls, spread of the place inside a cell: MLB 6.5 in, m8 6.4, js 7.5

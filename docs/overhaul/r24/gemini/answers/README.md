@@ -40,3 +40,5 @@ Every document the owner pasted into the architect session, kept whole so nothin
 - `2026-12-28-1307-1.md`: Two findings up front before going question by question: * Tango's published model rules out "relea
 - `2026-12-28-1346-1.md`: answer to outside question 10 (the high inside sinker)
 - `2026-12-28-1427-1.md`: answer to outside question 11 (the third baseman toward the hole)
+- `2026-12-28-1458-1.md`: answer to outside question 12 (the bat's direction on sliders and curves)
+- `2026-12-28-1535-1.md`: answer to outside question 13 (is the "luck" on tag-ups real?)
