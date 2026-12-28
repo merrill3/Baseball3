@@ -1,0 +1,9 @@
+{1.0: 5955, 5.0: 5093, 2.0: 4284, 3.0: 768}
+air u2 5055 | reader less game: seconds to spare +0.21 (sd 0.93) | start -0.16 (sd 0.91) feet -1.44 (sd 8.08) | pick-up -0.00 (sd 0.32) | tries 20.3
+     start kind 2:  4284, reader says may-be-caught 5%; seconds +0.08 (sd 0.83) start +0.13 (sd 0.47) feet +1.28 (sd 3.59) pick-up +0.02 (sd 0.28); tries 23.3
+     start kind 3:   768, reader says may-be-caught 32%; seconds +0.93 (sd 1.12) start -1.75 (sd 1.12) feet -16.63 (sd 9.23) pick-up -0.12 (sd 0.45); tries 3.0
+     start kind 5:     3, reader says may-be-caught 0%; seconds -0.18 (sd 1.10) start -0.01 (sd 0.24) feet +1.80 (sd 2.18) pick-up -0.06 (sd 0.19); tries 33.3
+ground u2 5090 | reader less game: seconds to spare +0.05 (sd 0.74) | start -0.01 (sd 0.07) feet +0.08 (sd 1.26) | pick-up -0.04 (sd 0.24) | tries 35.3
+     start kind 5:  5090, reader says may-be-caught 0%; seconds +0.05 (sd 0.74) start -0.01 (sd 0.07) feet +0.08 (sd 1.26) pick-up -0.04 (sd 0.24); tries 35.3
+two out 5955 | reader less game: seconds to spare +0.10 (sd 0.78) | start -0.02 (sd 0.07) feet +0.09 (sd 1.27) | pick-up -0.01 (sd 0.27) | tries 40.2
+     start kind 1:  5955, reader says may-be-caught 0%; seconds +0.10 (sd 0.78) start -0.02 (sd 0.07) feet +0.09 (sd 1.27) pick-up -0.01 (sd 0.27); tries 40.2

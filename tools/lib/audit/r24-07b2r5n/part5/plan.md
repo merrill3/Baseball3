@@ -1,0 +1,9 @@
+# 7b2r5n, part 5: the clock on ground balls to the infield (asked for in 613a). Told before anything was read or played (Dec 28, 2026)
+**Question:** with `hits` on, the clock's curve moves runners on infield grounders too. Does it belong there, and did it make double plays fall .020 a team-game?
+1. **The merged build** (work branch 09b5864f), no patch, for `h8` and `hb10`. Seasons 104 to 107 and 112 to 115; those I have were played on the same code by checksum (`hb10` 104 is replayed on the merged build and compared file for file). `h8` 112 to 115 is new.
+2. **One arm to tell the cause:** `hbg` = `hb10` with the old steady run in `groundBall` only (scratch, `ground.py`). `hb10` less `hbg` is what the curve does on grounders; `hbg` less `h8` is what the rest of the clock does by changing who is on base.
+3. **Read** (`gb.py`; under 10 degrees, no bunts, Denver and Montreal out; MLB from the balls-in-play files): chances (a man on first, under two out); of 100: double plays, the runner only, the batter only, hits; by who is on; infield hits of 1,000 low balls; and the runner's seconds from contact to second base by both curves on our own leads (`sec.js`).
+4. **MLB's time from first to second:** my files have none. Only batters' 90-ft splits, which the curve was sized on.
+5. **Rule:** the curve belongs on these plays if `hb10` less `hbg` doesn't move double plays, force plays or infield hits away from MLB by more than two errors. If it does, I name it and stop: no number is sized here.
+
+**Told:** the runner reaches second .13 to .17 s later. Force plays at second +1 to +3 of 100 chances, the batter only the same less. Double plays of 100 chances within 1 either way. Infield hits the same within 1 of 1,000. **Most of the .020 comes from who is on base** (fewer runners on third, more on second, so the force at third is taken instead of two): `hbg` less `h8` -.010 to -.020, `hb10` less `hbg` -.010 to +.010 (6 in 10).

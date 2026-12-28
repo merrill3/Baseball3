@@ -1171,7 +1171,7 @@
     // caught it before he throws to third or home, by the degrees between his run and the throw, as in pickTurn (570: the size is measured, the 30
     // and 120 are a choice). home: more on an outfielder's throw to the plate (561, 570, 570g: measured; its cause isn't known). third: more a
     // runner asks before he tags for third (570). sure: his error in judging at average Baserunning (561), which with the outs after the catch
-    // also sets the seconds he asks for. hits: the same clock on hits, not built yet; nothing reads it.
+    // also sets the seconds he asks for. hits: the same clock on hits (step 7b2r5m, below).
     // Step 7b2r5j (state.md 589, 597, 599), three words more, each left out: off. { .., home: 0.53, plate: 0.25, clean: 0.33, luck: 0.34 }: on an
     // outfielder's throw to the plate only. plate: more a runner asks before he tags for home. clean: how cleanly it was caught, one draw's sd on
     // the throw's start, which the runner sees. luck: everything after, one draw's sd on the ball's arrival, which he doesn't. The four were
@@ -1179,6 +1179,14 @@
     // Step 7b2r5k (state.md 603, 607), one word more, left out: off. behind: { by: 3, from: 4, more: 0.18 }: a runner on third asks `more` seconds
     // more before he tags for home when his side is `by` runs or more behind in inning `from` or later, whoever caught it (as plate). No draw, and nowhere else. It goes with
     // plate: 0.23 (plate alone was sized on every score, these too): never move one without the other.
+    // Step 7b2r5m (state.md 611, 613), the same clock on hits. hits: { pick: 0.33, round: 0.33, care: 0.3, wait: 0.72, front: 0.44, see: 0.5,
+    // clean: 0.72, dear: 0.11 }, seconds; null: off; on, all eight must be there (inPlay throws if one isn't). pick: more an outfielder needs to
+    // pick a ball up than to throw a caught one. round: lost at each base rounded. care: more a runner asks at third under two out, and the batter
+    // there always. dear: more the runner on second asks for home under two out. wait: he goes later on a ball in the air; front: sooner on a
+    // grounder in front of him; see: he sees any other grounder through (all three the runner on second, under two out). clean: how cleanly the
+    // outfielder picked it up, one draw's sd a ball, which every runner sees (clock.clean is the catch of a fly: another word, another draw).
+    // sure and luck are the clock's own, on hits too: luck on an outfielder's throw at a runner. wait, front and dear go together: never one alone.
+    // On, a hit reads neither BALL.turn, ofEffort, dareBat3 nor dareFor, nor on an outfielder's ball gather, chargeGain or pickTurn.
     // With the clock on, a tag-up reads neither pickTurn, catchTurn nor accel, nor the size of CPU.tagup.need (only that his base has one).
     clock: null,
     frontSp: 5,        // degrees: a grounder hit left of this is in front of a runner on second (he holds till it's through)
