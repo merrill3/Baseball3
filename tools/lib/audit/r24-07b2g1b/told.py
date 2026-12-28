@@ -19,6 +19,7 @@ for nm in sys.argv[1].split(','):
     if nm =='base': su={}
     else: p=json.load(open('out/door-%s.json'%nm)); su=setup(p)
     e=told(d,run(su,'told')); print(); s=score(d,e,nm); kk=chain(e); print('  strikeouts %.1f (less MLB %+.1f), walks %.1f (%+.1f)'%(kk[0],kk[0]-km[0],kk[1],kk[1]-km[1]))
+    ty=np.array(d.pitch_type.map(TM)); print('  misses less MLB by type, FF SI FC SL ST CU CH FS: %s'%T([100*((e.c.values[ty==j]==0).mean()-(d.c.values[ty==j]==0).mean()) for j in range(8)],'%+5.1f'))
     t=lambda D,c=None:D[i&((D.c>0) if c is None else (D.c==c))]
     print('  misses less MLB, 0 1 2 strikes: %s'%T([100*((e[e.strikes==s].c==0).mean()-(d[d.strikes==s].c==0).mean()) for s in range(3)],'%+5.1f'),'| with two strikes by kind',T([100*((e[(e.strikes==2)&(e.k==k)].c==0).mean()-(d[(d.strikes==2)&(d.k==k)].c==0).mean()) for k in range(6)],'%+5.1f'))
     a,b=t(e),t(d); print('  place, touched, less MLB, by kind   10 %s | 50 %s | 90 %s'%tuple(T([a[a.k==k].front.quantile(q)-b[b.k==k].front.quantile(q) for k in range(6)],'%+5.1f') for q in Q3))
@@ -36,3 +37,11 @@ for nm in sys.argv[1].split(','):
     z=np.random.default_rng(1).integers(0,2,len(e)); o=[]
     for q in ([0,1],[3,4,5]): h=e[e.k.isin(q)].assign(m=(e.c==0)*100.,z=z[e.k.isin(q).values]).groupby(['hid','z']).m.agg(['mean','size']).unstack(); h=h[(h['size']>=60).all(axis=1)]; o.append(np.sqrt(max(0,np.cov(h['mean'][0],h['mean'][1])[0,1])))
     h=e[e.c>0].assign(z=z[(e.c>0).values]).groupby(['hid','z']).front.agg(['mean','size']).unstack(); h=h[(h['size']>=60).all(axis=1)]; print('  our hitters, true spread: misses on fastballs %.1f, on slow pitches %.1f points; place %.2f in'%(*o,np.sqrt(max(0,np.cov(h['mean'][0],h['mean'][1])[0,1]))))
+    x,y=e[i&(e.c==2)].dropna(subset=['aa','ad']),d[i&(d.c==2)&d.aa.notna()&d.ad.notna()&d.launch_angle.notna()&d.p.notna()]; LB2=[(8,12),(12,16),(16,20),(20,24),(24,28),(28,32),(32,38)]
+    sp=lambda D,c:[np.subtract(*D[D[c].between(u,w)].aa.quantile([.9,.1])) for u,w in LB2]; md=lambda D,c:[D[D[c].between(u,w)].aa.median() for u,w in LB2]
+    print('  climb by launch 10 14 18 22 26 30 35: span %s (MLB %s) | middle less MLB %s'%(T(sp(x,'la')),T(sp(y,'launch_angle')),T(np.array(md(x,'la'))-md(y,'launch_angle'),'%+5.1f')))
+    for sd,R in (('right',True),('left',False)): p1,p2=x[x.R==R],y[y.R==R]; b1,b2=np.polyfit(p1.ad,p1.aa,1),np.polyfit(p2.ad,p2.aa,1); print('  tie of climb to direction, %-5s slope %.2f (MLB %.2f), scatter %.1f (%.1f)'%(sd,b1[0],b2[0],(p1.aa-np.polyval(b1,p1.ad)).std(),(p2.aa-np.polyval(b2,p2.ad)).std()),end='')
+    print()
+    x,y=e[(e.c==2)&(e.land.abs()<=45)],d[(d.c==2)&d.p.notna()&d.launch_angle.notna()&(d.p.abs()<=45)]; D6=np.arange(-45,46,15); print('  landing by direction, of 100 in the wrong place (15 degree steps): low balls (under 10) right %.1f, left %.1f; above 10 %.1f | hard flies (95 up, over 25) past 30 the other way %.1f (MLB %.1f) | climb from the opposite line to the pull line %.1f (MLB %.1f)'%(
+      *[wrong(x[(x.la<10)&(x.R==R)].land,y[(y.launch_angle<10)&(y.R==R)].p,D6) for R in (True,False)],wrong(x[x.la>=10].land,y[y.launch_angle>=10].p,D6),100*(x[(x.ev>=95)&(x.la>25)].land<-30).mean(),100*(y[(y.launch_speed>=95)&(y.launch_angle>25)].p<-30).mean(),
+      *[D[D[c]>30].aa.median()-D[D[c]<-30].aa.median() for D,c in ((x,'land'),(y,'p'))]))
