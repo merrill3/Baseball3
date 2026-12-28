@@ -50,6 +50,7 @@ def N(c,k): g=ours(); g.update(spin=1,k=k); [s.update(c=c) for s in g['S']]; ret
 A['n1']=N(.1,1); A['n2']=N(.15,1); A['n3']=N(.1,.75); A['n4']=N(.2,1)   # ours, spin carried, a dent: two numbers
 def R(g): [s.update(a=5.5,b=.05,air=1) for s in g['S'][:3]]; g['S'][3].update(a=6.5,b=.06); return g
 A['n5']=R(N(.15,1)); A['n6']=R(N(.2,1)); A['n7']=R(N(.2,1.25))   # and the answer's roll
+g=N(.15,1); [s.update(a=6.,b=0,air=1) for s in g['S']]; A['n8']=g   # one roll for every place: 6 ft/s2 (the ramp test's 5.5 to 6.5) and the air
 if __name__=='__main__':
     json.dump(C1,open(H+'/arms/c1.json','w'))
     for n,g in A.items(): json.dump({**C1,'BALL.gp':g},open(H+'/arms/%s.json'%n,'w'))

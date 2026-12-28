@@ -1,0 +1,81 @@
+MLB (2026,) | tossed {'c1': 49908, 'spin': 49905, 'whole': 49904, 'n2': 49905}
+through of 100 by 6 degrees, from  -48  -42  -36  -30  -24  -18  -12   -6    0    6   12   18   24   30   36   42
+ R MLB   25    9   13   24   11    6   23   40   17    5   16   43   50   34   43   62
+   c1     less MLB   -4   +3   +2   -4   -4   +1   +2  -10   -6   +1   +5   -4  -14   -5   -9  -10 | past 6: 3, worst 14 | of 1,000 174 (MLB 193)
+   spin   less MLB   +9   +9   +8   +8   -3   +4  +14   +1   -4   +3  +12   +4   -8   +0   -2   -6 | past 6: 7, worst 14 | of 1,000 242 (MLB 193)
+   whole  less MLB  +13  +13  +12   +8   -2   +5  +14   +3   -2   +3  +15   +8   -4   +5   +2   -5 | past 6: 7, worst 15 | of 1,000 263 (MLB 193)
+   n2     less MLB   +3   +6   +5   +2   -4   +2   +7   -5   -6   +2   +8   -0  -11   -3   -8  -12 | past 6: 4, worst 11 | of 1,000 204 (MLB 193)
+ L MLB   74   58   28   26   39   23   10    8   30   31   12    6   18   27   11   21
+   c1     less MLB  -14  -14   +2   -7  -11   +0   -2   -2   -4   +2   -0   -0   -2   -5   +3   -4 | past 6: 2, worst 11 | of 1,000 178 (MLB 194)
+   spin   less MLB   -5   +1   +6   -4   -5   +5   +0   -1   +3  +15   +5   +2   +7   +6  +10   +9 | past 6: 5, worst 15 | of 1,000 248 (MLB 194)
+   whole  less MLB   -1   +5   +6   -1   -4   +7   +2   -0   +5  +17   +6   +3   +7   +8  +14  +13 | past 6: 8, worst 17 | of 1,000 267 (MLB 194)
+   n2     less MLB  -13   -5   +3   -5   -8   +1   -1   -2   -2   +7   +2   +0   +2   +1   +7   +5 | past 6: 3, worst 8 | of 1,000 209 (MLB 194)
+bases empty
+   R c1       -4   +2   +1   -3   -3   +0   +3   -8   -2   +2   +3   -4  -14   -0  -10  -19 | farther out than the base by more than 2: 0, worst +0
+   R spin    +10   +8   +7   +7   -1   +3  +14   +4   -1   +3  +10   +1   -9   +2   -6  -11 | farther out than the base by more than 2: 7, worst +11
+   R whole   +14  +11  +10   +7   -0   +5  +15   +6   +1   +4  +13   +5   -6   +5   -0  -10 | farther out than the base by more than 2: 8, worst +13
+   R n2       +3   +5   +4   +1   -2   +1   +9   -3   -2   +2   +5   -2  -11   -2  -10  -17 | farther out than the base by more than 2: 3, worst +6
+   L c1      -22  -14   -3   -7   -7   +4   -3   -3   -3   +3   -0   -1   -2   -3   +4   -3 | farther out than the base by more than 2: 0, worst +0
+   L spin     -8   -1   +4   -5   -3   +8   -2   -2   +5  +14   +5   +1   +5   +5   +9   +8 | farther out than the base by more than 2: 7, worst +11
+   L whole    -5   +2   +3   -2   -4  +11   +0   -2   +6  +16   +6   +2   +6   +7  +12  +11 | farther out than the base by more than 2: 8, worst +13
+   L n2       -8  -10   -1   -6   -7   +5   -3   -3   -2   +7   +1   -1   +1   +1   +7   +5 | farther out than the base by more than 2: 3, worst +4
+runners on
+   R c1       -4   +3   +3   -4   -7   +1   +2  -12  -11   +1   +7   -4  -15  -10   -8   -1 | farther out than the base by more than 2: 0, worst +0
+   R spin     +9  +11   +9   +8   -5   +4  +14   -4   -8   +3  +14  +10   -7   -1   +2   -2 | farther out than the base by more than 2: 9, worst +12
+   R whole   +11  +16  +14   +8   -3   +6  +13   -1   -7   +3  +17  +12   -3   +4   +4   +0 | farther out than the base by more than 2: 9, worst +13
+   R n2       +2   +8   +6   +2   -7   +2   +6   -7  -10   +1  +11   +3  -11   -5   -5   -7 | farther out than the base by more than 2: 4, worst +5
+   L c1       -1  -12  +11   -8  -14   -6   -0   -1   -5   +1   -0   +0   -1   -7   +1   -5 | farther out than the base by more than 2: 0, worst +0
+   L spin     -1   +3   +9   -2   -8   +1   +3   -0   +1  +16   +6   +3   +8   +6  +11   +9 | farther out than the base by more than 2: 7, worst +14
+   L whole    +6   +8  +12   +1   -3   +1   +4   +1   +4  +18   +8   +3  +10   +9  +17  +15 | farther out than the base by more than 2: 7, worst +16
+   L n2      -15   +0  +10   -5   -9   -4   +1   -1   -3   +7   +3   +1   +3   +0   +6   +5 | farther out than the base by more than 2: 4, worst +5
+who has them, out, of 1,000 (P 1B 2B 3B SS): MLB   56  118  203  147  192
+   c1       60  142  181  150  170 | has them, P 76 (67)
+   spin     35  118  196  133  189 | has them, P 38 (67)
+   whole    24  111  197  119  184 | has them, P 26 (67)
+   n2       45  132  195  140  186 | has them, P 50 (67)
+hits of 100 by launch  -25  -10   -3    0    2    4    6    8: MLB   8.2  17.1  29.5  35.0  39.0  45.8  51.1  56.2 | all 26.2, infield hits of 1,000 69, errors 17.0
+   c1      10.3  13.6  30.7  36.3  38.3  43.9  49.0  54.2 | less MLB  +2.1  -3.5  +1.1  +1.3  -0.7  -1.9  -2.1  -2.0 | all 26.8, infield 93, errors 16.8
+   spin    22.6  27.2  32.9  36.8  39.0  44.7  49.7  55.0 | less MLB +14.4 +10.1  +3.4  +1.8  +0.0  -1.1  -1.4  -1.2 | all 31.3, infield 67, errors 16.0
+   whole   23.5  26.1  34.4  38.7  41.6  48.1  52.4  56.5 | less MLB +15.3  +9.0  +4.9  +3.7  +2.6  +2.3  +1.4  +0.3 | all 34.8, infield 84, errors 15.6
+   n2      15.2  21.7  29.1  34.8  36.9  43.2  48.4  54.0 | less MLB  +7.0  +4.6  -0.4  -0.2  -2.1  -2.6  -2.7  -2.2 | all 28.5, infield 78, errors 16.6
+reach: outs of 100 by feet from the spot, middles  -25  -20  -15  -10   -5    0    5   10   15   20   25
+  3B 90 up MLB   37   42   55   81   77   81   76   69   52   52   42
+     c1           -2  +13   +8   -5   +4   +2   +4   +2  +21  +10  +13 | past 8: 5 of 11, worst 21
+     spin        -10   -1   -6  -15  -11   +1   -8  -10   -1   -3  -17 | past 8: 6 of 11, worst 17
+     whole       -20   -7   -7  -21  -11  -11  -13  -12   -2  -24  -13 | past 8: 8 of 11, worst 24
+     n2          -11   -6   +2  -10   -2   -9   +2   +1  +13   -8  -10 | past 8: 6 of 11, worst 13
+  3B 98 up MLB   20   32   47   67   68   73   67   50   35   21   22
+     c1           +6   +6  +10   -9   +0   -1   -0   +5   +8  +11   -2 | past 8: 4 of 11, worst 11
+     spin         -3   -1   -3   -3   -1   -5   -9   -1   -5   +1  -10 | past 8: 2 of 11, worst 10
+     whole        -8   -8   -5  -16   -6  -10  -13   -3   -3   -3   -6 | past 8: 4 of 11, worst 16
+     n2           +1   +6   -1   -2   -0   -9   -2   +3   +0   +5  -10 | past 8: 2 of 11, worst 10
+  SS 90 up MLB   66   70   77   83   86   95   93   86   77   74   59
+     c1           +4   +8   +4   +3   +2   -1   +2   +2   +5   -1   +7 | past 8: 0 of 11, worst 8
+     spin        -10   -0   +3   -1   +5   -2   -2   -3   -2   -9   -9 | past 8: 3 of 11, worst 10
+     whole       -10   -8   -4   +1   -0   -6   -8   -2   -8  -17  -16 | past 8: 5 of 11, worst 17
+     n2           -2   +4   +5   +5   +6   -2   -3   +0   +5   -4   +3 | past 8: 0 of 11, worst 6
+  SS 98 up MLB   45   58   60   68   84   87   85   77   66   50   38
+     c1           +9   +8   +8  +10   +1   -1   -2   -1   -0   +3  +10 | past 8: 4 of 11, worst 10
+     spin         -2   -1   +5   +5   -5   -2   -4   -7   -4   -2   -5 | past 8: 0 of 11, worst 7
+     whole        -7  -12   -3   +7   -6   -3  -12   -8   -7   -7   -6 | past 8: 3 of 11, worst 12
+     n2           +9   +2   +4   +9   -2   +0   -3   -5   -1   +2   -1 | past 8: 2 of 11, worst 9
+  2B 90 up MLB   52   67   79   83   89   95   94   88   85   82   73
+     c1          +10  +13   -3   +5   -1   -2   -3   +4   -3   +3   +4 | past 8: 2 of 11, worst 13
+     spin         -7   -7   -5   -4   -3   -5   -1   -1   -8   -8  -13 | past 8: 2 of 11, worst 13
+     whole       -10   -7   -7   -9   -4   -5   -3   -4   -7   -9   -9 | past 8: 4 of 11, worst 10
+     n2           +7   +3   -6   -2   -4   -1   -4   +2   -3   -3   -2 | past 8: 0 of 11, worst 7
+  2B 98 up MLB   27   47   60   74   86   93   86   79   72   59   48
+     c1          +16   +9   +6   -7   -6   -4   -5   +1   -3   +1   +3 | past 8: 2 of 11, worst 16
+     spin         +5   +1   -2   -8  -15   -8   -7   -3  -11   -8  -12 | past 8: 4 of 11, worst 15
+     whole        -1   -2   -5  -15  -11  -11   -7   -6   -8  -10  -10 | past 8: 6 of 11, worst 15
+     n2           +7   +5   +1   -6   -6  -10   -4   +2   -6   +2   -5 | past 8: 1 of 11, worst 10
+  1B 90 up MLB   20   26   44   66   76   85   89   84   63   64   49
+     c1          +16  +24  +17   +2   -4   -7   -7   +0   +8   -6   +5 | past 8: 4 of 10, worst 24
+     spin         +1   +1   +3  -10  -13  -15  -17  -18   -4  -18  -13 | past 8: 6 of 10, worst 18
+     whole        -2   +2   +0  -13  -16  -19  -25  -15   -7  -19  -19 | past 8: 6 of 10, worst 25
+     n2           +9  +13   +6   -4   -8  -12  -16   -9   -1   -4  -13 | past 8: 5 of 10, worst 16
+  1B 98 up MLB   11   10   26   41   65   71   78   75   55   41   39
+     c1           +2  +13   +7  +12   -7   -7  -15   -4   +2   +1  -18 | past 8: 3 of 10, worst 15
+     spin         +2  +10   +2   -0  -12  -13  -12  -17  -10   -4  -22 | past 8: 6 of 10, worst 17
+     whole        -1   +8   +5   -3  -18  -13  -23  -19   -9  -12  -19 | past 8: 7 of 11, worst 23
+     n2           -1  +13   +5   -1   -5   -6  -13  -10   +1  -10  -19 | past 8: 4 of 10, worst 13
