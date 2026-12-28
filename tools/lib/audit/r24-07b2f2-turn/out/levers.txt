@@ -11,11 +11,4 @@ turn .63, charge mended, gather .25          89   64   38   73   73   44   64   
 turn .48 for second only, gather .25         80   54   28   60   60   33   57   84  2 14.0 |   12    6   12   12   11 |  0.1  0.3  2.0 |   16    3   12 |   69   44   45   71
 gather .25                                   68   42   19   45   46   26   44   74  0 25.6 |    9    5   10    9    7 |  0.1  0.3  2.0 |   16    3   12 |   60   41   42   63
 wait on the line .35 s (inside 30 ft)        88   64   39   71   73   48   63   90  7  5.4 |   12    7   12   12   11 |  0.5  0.6  6.2 |   26    3   21 |   76   44   45   78
-Traceback (most recent call last):
-  File "/home/user/Baseball3/tools/lib/audit/r24-07b2f2b/levers.py", line 21, in <module>
-    D,h=(load(f),None) if isinstance(f,str) else (L,H); g=(lambda d,b:0.) if isinstance(f,str) else f; o=[rate(q(D,a,b,R),g) for R,a,b in E8]; m=np.abs(np.array(o)-M8)
-         ~~~~^^^
-  File "/home/user/Baseball3/tools/lib/audit/r24-07b2f2b/lib.py", line 7, in load
-    L=pd.read_pickle('/root/w/%s.pkl'%base); o=pd.DataFrame(np.fromfile('/root/w/t/%s.f32'%name,'f4').reshape(-1,32).astype('f8'),columns=COL); o=o[o.who>=0].reset_index(drop=True); q=L.iloc[o.i.astype(int).values].reset_index(drop=True)
-                                                            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/root/w/t/bend2.f32'
+(544's two bend rows were not played again.)

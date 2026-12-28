@@ -20692,3 +20692,105 @@ Left-handers' climb: worst miss at the five points 1.6 1.1 1.1 1.2 1.1 (base 2.4
 5. *Seeds:* tries on 104 to 107, two at most; judged once on 445 to 448.
 6. *What it may bare:* the gaps' late pick-up (.35 s), once the turn no longer pays for it; left field's unexplained .3 s; how much the batter's speed counts.
 7. **A prediction:** the eight line bands' mean miss falls from about 16 to 7 or 8, seven of eight within 10, and right-handers' -42 stays about 18 short (left field). The gaps stay within 3. In seasons, doubles a team-game rise by .03 to .05, triples at the right line from 3.3 toward 5 of 100, runs by .01 to .02. **Main risk:** the paper's meter has no infield and plain spots; with our own infield, luck and the roll's fault (soft balls back too late, hard too soon) the season's bands may not follow it.
+
+## 548. Step 7b2f2: the outfield's throw on a low hit. The time lost now goes by the angle he must turn through, in the size Savant's plays ask for, and throws on doubles don't move; but the step doesn't pass whole: it closes about a quarter of what the lines lack (mean miss 16.2 to 12.3 of 100, the gate 8), and the rest isn't the turn (Dec 28, 2026; a cloud session on `claude/r24-07b2f2-turn`; a lever, off by default)
+**Verdict**
+1. **The rule is built and does what it was sized to do.** `BALL.pickTurn`: an outfielder's throw starts at once if his run already points at the base (up to 30 degrees), and .5 s later if he must turn 120 degrees or more. On these throws it replaces `gather`'s flat .5 s and `chargeGain`'s .3 s. Two numbers in, two out.
+2. 🚩 **It doesn't pass whole: seven of ten gates pass** (the base misses the first two below and first to third's growth). What fails: the seconds late, the eight line bands, and the seasons' balls at 14 to 28 degrees. *I told the first two to fail before any season was played; the third I didn't.*
+3. **The rest isn't the turn.** With the rule in, our batters go for second as often as Savant's own estimate says at every angle from 40 degrees up (within .13 s). MLB's batters go *more* often than that estimate, by .26 s at 80 degrees to .63 s past 120. A longer turn would fill that at second base, but it would be a size taken from doubles, and first to third, where angle and distance come apart, asks for .39 s, not more. **The goal can't be met without something on your "not yours" list or something unknown:** left field's extra is part of it (.24 s at the left line, .01 at the right).
+4. **I would take `arms/t1.json` as the base.** It removes a rule that had the angle backwards, and first to third grows with the angle as in MLB (+1.32, MLB +1.28; base +.57). *The price: balls at 14 to 28 degrees by the lines, which were even in the seasons, are now 3 of 100 over.*
+5. One try used of two, judged once. **No second try:** the sizes come from Savant, and nothing measured after try 1 gave a reason to change them.
+6. 🚩 **A fault of the base I didn't look for: our runners on first take third on a single twice as often as MLB's** (66 of 100, MLB 33). It isn't the throw (part 5).
+
+**1. The judged rows** (445 to 448, once, beside the base and today's game; the first six gates on MLB's own balls through our field)
+| Measure | MLB | Today | Base (r2) | **t1** | Passes at | |
+|---|---|---|---|---|---|---|
+| **Seconds late by the angle,** low balls (0 to 60, 60 to 80, 80 to 100, 100 to 120, 120 up) | 0 | | -.50 -.13 .17 .56 .41 | **-.38 -.13 .13 .50 .40** | each within .15 | **fail** (two of five; base one) |
+| ... by the lines | 0 | | . -.17 .50 .73 .90 | **. -.22 .39 .62 .85** | | |
+| ... the time given, 10th, middle, 90th percentile | | | .2 .2 .2; .2 .2 .5; .2 .2 .5; .2 .5 .5; .2 .5 .5 | **0 .02 .21; .06 .22 .37; .16 .32 .48; .25 .42 .50; .31 .50 .50** | read | |
+| **Batters to second of 100, low,** right-handers -46 -42 38 42; left-handers | 96 81 34 72; 78 50 68 90 | | 78 51 27 56; 57 35 53 82 | **82 55 30 62; 63 38 55 85** | seven of eight within 10; mean miss 8 | **fail** (two; 12.3; base two; 16.2) |
+| ... left gap, center, right gap, -38, 32 | 10 4 9 15 8 | | 12 7 12 12 11 | **11 6 11 13 11** | within 4; no worse by 2 | pass |
+| ... 14 to 28 degrees: line, gap, gap, line | 70 41 40 70 | | 67 44 45 69 | **70 43 44 71** | within 5 | pass |
+| **First to third on a single,** growth with the angle | +1.28 | | +.57 | **+1.32** | within a third | pass |
+| Second to home on a single, low, growth | +1.15 | | +3.77 | **+4.02** | read | *ours is too sharp to say much* |
+| **Throws on doubles:** the runner from first scores (left line, gaps, right line) | 31 3 25 | | 20 3 15 | **20 3 15** | within 1 | pass (part 3) |
+| Flies by the lines to second | 70; 70 | | 67; 69 | **70; 71** | no more than 5 over | pass |
+| Triples of 100: left line, gaps, right line | .8 .4 8.6 | | .1 .6 3.3 | **.1 .6 3.3** | read | |
+| **Seasons:** low bands (right; left) | 96 80 36 74; 79 48 68 91 | 80 49 20 45; 55 22 42 80 | 78 48 18 58; 56 24 53 80 | **84 51 22 58; 64 22 55 86** (errors 1 to 3) | no band worse by more than its error | pass |
+| ... left gap, center, right gap, -38, 32 | 11 5 10 15 9 | 13 5 12 9 6 | 15 6 11 8 8 | **13 6 10 9 8** | same | pass |
+| ... 14 to 28 | 74 42 40 73 | 75 50 50 71 | 74 47 49 72 | **77 49 48 76** (error 1) | same | **fail** (both lines 3 over, left gap 7 over; base 0, 1, 5) |
+| ... exit speed, launch, direction in the wrong place; fouls, strikeouts, walks | | 1.7 4.7 5.0; 50.6 22.6 8.2 | 1.3 2.5 4.5; 51.3 22.9 8.3 | **1.3 2.6 4.6; 51.2 22.8 8.4** | within .1 | pass |
+| ... `whole.py`; `hitspread.py` strikeouts, homers | 1; 5.57, 1.17 | 1.7; 5.26, 1.33 | 1.4; 5.07, 1.28 | **1.4; 5.08, 1.26** | 1.5; no worse | pass |
+| *Read:* on singles, first to third; second to home, low | 33; 70 | 66; 82 | 66; 82 | **59; 78** | | |
+| *Read:* outs at second, third, home of 1,000 hits | | 0 3.7 2.5 | 0 4.9 2.5 | **0 4.7 3.0** | | |
+| *Read:* doubles, triples, runs, homers; hits of 100 low balls | 1.58 .137 4.45 1.144; 26.6 | 1.56 .132 4.48 1.149; 26.7 | 1.51 .133 4.63 1.206; 28.8 | **1.54 .127 4.60 1.207; 28.6** | nothing is tuned to them | |
+
+*Mean miss of the eight line bands in the seasons:* today 22.4, base 19.6, **t1 16.3**.
+
+**2. Paper** (`plan.md`; tables in `out/`)
+- **Nothing moved since 544.** Its meter, turn, links and estimates come back line for line on r2. r2 differs from arm i in the infield only, and the meter has no infield.
+- 🚩 **The ramp is 30 to 120 degrees, not 60 to 120.** At second base and on first to third together, 60 to 120 is 68 short in log likelihood. In seconds the misfit is 36 for 30 to 120 and 56 for 60 to 120. *With 60, MLB's balls read worse too (14.5 against 12.3), but that isn't why.*
+- **Its height: .44 s (.03) in our own clock.** Second base on low balls .64, at 14 up .31, first to third .39, second to home .44. By the runner's speed, .35 to .75. I took .5, which is `gather`'s own size.
+- **Its level: 0 s for a man running at the base.** Savant's estimate asks +.04. *Matched to how often MLB's batters go, it would ask +.22. That is a total of doubles, so I left it.*
+- **544's paper row counted the angle twice:** .48 s of turn on top of the .3 s charge is .78 s from end to end. That is why it read 7.4 and this reads 12.3.
+- **The angle in our own plays** (middle, by band from the left line): 111, 101, 74, 56, 39, 57, 73, 105, 114 degrees. The charge's .3 s went to 58 of 100 balls by the lines.
+- **The way to the ball in the gaps.** The first step carries most: .2 s sooner there is .31 s sooner to the ball on gap balls past 80 degrees. But our first steps and speeds already match MLB's published ones. The pace of the grass moves it as much, the other way for hard and soft balls. *So no link is shown to be at fault, and I left it alone.*
+
+**3. What was built** (`js/core/ball.js`, `js/core/tune.js`; a lever, off: `null`)
+| Lever | Arm t1 | What it does |
+|---|---|---|
+| `BALL.pickTurn` | from 30, to 120 degrees; least 0, most .5 s | Seconds from the pick-up to the throw's start, by the angle between his run and the line to that base. Only for the batter's try for second and for runners behind a single. |
+
+- **Throws on doubles keep the old clock by construction:** the batter to third and home, the runner from first to home.
+- **Shown on the same balls** (`same48.js`: 48,466 hits, each played twice off the same luck, with and without the rule). Of 19,407 that were a double or more both ways, **2** ended differently. 327 singles became doubles, 172 doubles became singles.
+- 🚩 **One season total does move by a little over 1:** the runner from first scores on 44.8 of 100 doubles, base 46.0 (on 104 to 107: 44.5, 45.5). *It's the new doubles, not the throws: he scores on 2 of 99 of them.*
+
+**4. Told and got**
+| Row | Told | Got, 104 to 107 | Judged | |
+|---|---|---|---|---|
+| Low bands | 88 52 22 67; 61 21 53 87 | 82 53 23 60; 58 21 51 82 | 84 51 22 58; 64 22 55 86 | right-handers' lines told high (by 4 and 9), the rest within 3 |
+| Gaps and near | 12 5 11 11 9 | 13 6 11 9 8 | 13 6 10 9 8 | right |
+| 14 to 28 | 77 47 48 76 | 79 49 49 75 | 77 49 48 76 | right; **I didn't see that it fails the gate** |
+| First to third; second to home, of 100 singles, all launches | 60; 82 | 60; 81 | 59; 81 | right |
+| Doubles; triples; runs | 1.54; .138; 4.58 | 1.41; .122 *(outfielders' hits only)*; not read | 1.54; .127; 4.60 | doubles and runs right; triples told high |
+| Hits of 100 low balls; balls, fouls, strikeouts, walks | 28.8; the same | not read | 28.6; the same | right |
+
+- **Your prediction (546's plan review, point 7):** mean miss to 7 or 8: **no, 12.3** (it stood on the angle counted twice). Right-handers' -42 about 18 short: no, 26. Gaps within 3: yes. Doubles up .03 to .05: yes, .03. Triples at the right line toward 5: only in the seasons (4.7 to 5.6), not on MLB's balls. Runs up .01 to .02: no, .03 down, inside the luck.
+
+**5. Faults bared**
+- 🚩 **Our runners behind a single are far too bold, or too quick.** First to third on low singles: 66 of 100 in the base, MLB 33. By field (left, center, right): 42 75 80, MLB 14 37 43. Second to home: 82, MLB 70; at 14 to 28 degrees 91 against 68. In seconds, .7 to .9 at third. It is the same fielder and the same throw as at second base, where our throws are if anything too quick, so it must be the runner: his start, his way round second, or his nerve. *It was there before this step and in today's game. The rule takes 7 of the 33 off.* **It puts runs in our seasons that MLB doesn't have, so it may be part of the 4.6.**
+- **The late pick-up in the gaps against the missing turn** (the pair you asked about): it cancels less than 544 read. With the rule in, the gaps are 1 to 2 of 100 over, the base 2 to 3. They didn't open, because the men who run at the base now throw *sooner*.
+- **What the lines still lack,** split against Savant's estimate (low balls by the lines, seconds):
+
+| Angle | Short of Savant's estimate, no rule; with the rule | MLB's batters past the estimate |
+|---|---|---|
+| 80 to 100 | .42; **.08** | .33 |
+| 100 to 120 | .63; **.23** | .42 |
+| 120 up | .55; **.10** | .66 |
+
+- 🚩 **The weak point in my size.** Angle and distance go together at r .91 at second base, so Savant's estimate may hold some of the turn already, through the distance. Then .5 is too small there. First to third (r .58) is the cleaner witness and asks .39. *I can't separate them further with these files.*
+
+**6. Decisions** (all Claude's default)
+- 🚩 **30 degrees instead of the ruling's 60** (544c), because the plays refuse 60.
+- 🚩 **I judged t1 though I had told it would fail two gates,** for clean numbers.
+- **No second try.** A taller ramp (.65 with .2 s for everyone) reads 7.0 on MLB's balls and passes the bands. *I wrote it down and didn't use it: it is a fit to doubles, it opens center and 32 by 5 and 7 (gate 4), and it makes first to third .2 s worse.*
+- **Home behind a single has the rule at every launch,** though 544b shows it on low balls only: one rule for a throw, not two.
+- **The runner's boldness and the gaps' first step are logged, not touched.**
+
+**Not sure**
+- **Why MLB's batters beat the estimate by the lines.** Left's extra is part; the batter who sees the fielder's back is a guess.
+- **The angle at the pick-up is our fielder's.** We draw a straight run; MLB's may curve in at the end, which would make our angles a little large. *A guess.*
+- **The 14 to 28 failure** is 3 of 100 with an error of 1, and on MLB's balls the same rows pass. I think it is our own balls (harder, and differently placed). *Not shown.*
+
+**Checks** (on the final code). Levers off: `test.js` 370 passed, `gametest.js 1000 7` passed, **checksum `7aa3cff8`**, boot check passed, `seasontest.js` passed (alone; beside three other jobs its first run broke only the time cap, 105 s against 90). `calibrate.js` not run: off, the game is unchanged. Levers on (t1): `gametest.js 1000 7` passed (checksum `7b9d6b40`); **5 of 370 tests fail, all five the base's own** (run beside it: 6), none loosened; the sixth, *an outfielder's error on a hit*, passes by chance. The base's and today's judged seasons, played with 7b2f's recorder and again with mine, are the same ball for ball. **Not run:** `hr.py`, the homers' reader (its file of MLB's balls wasn't built here); the rule can't touch a homer, and homers a team-game are in the table. Montreal and Denver are out of the outfield rows; `sum7`, `whole` and `hitspread` include Montreal. MLB's files stayed outside the repository.
+
+**How to read it again:** `tools/lib/audit/r24-07b2f2-turn/`: `rows.py base 30,120,0,.5` (Part 3's rows on MLB's balls), `size.py`, `ends.py`, `height.py`, `level.py` (the size), `bysteps.py` (seconds by the angle), `way.sh` (the gaps), `play48.sh`, then `season48.py`, `adv.py` (runners behind a single) and `judge.sh`; `same48.js` (each hit twice). Tables in `out/`, what was told in `plan.md`. In the game: `LEVERS="$(cat tools/lib/audit/r24-07b2f2-turn/arms/t1.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7`.
+
+**Next, for the architect**
+1. **Rule on t1 as the base.** My pick: yes.
+2. 🚩 **The runner behind a single** deserves a step of its own, and soon: 33 of 100 too many at third is larger than anything left at the lines. Start with MLB's clocks for his start and his way round second.
+3. **The lines' remaining .4 to .6 s:** no build until there is a cause. It joins left's extra in the queue for outside questions.
+
+**A prompt for the next session, if you agree:** *"Read `state.md` 548 and the ruling on it. Base: `tools/lib/audit/r24-07b2f2-turn/arms/t1.json`. Paper only: why do our runners on first reach third on 66 of 100 low singles, MLB's on 33? Split it into his start, his way round second, and his choice; `adv.py` has the rows."*
+
+`docs/plan.md` and the map are left for the architect. Branch: `claude/r24-07b2f2-turn`.

@@ -29,3 +29,5 @@ Places as 540a and 541a say. Montreal and Denver out. Base: `r24-07b2f-reach/arm
 | ... doubles, triples, runs, hits of 100 low balls | 1.53 .138 4.61 28.8 | 1.54 .138 4.58 28.8 | read |
 
 **So I expect the step not to pass whole:** the lines stay late by .4 to .85 s past 80 degrees. The turn as Savant's plays size it carries about a quarter of what they lack.
+
+**Got:** `state.md` 548, part 4. No second try: nothing measured after the first asked for another size.
