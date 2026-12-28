@@ -1,6 +1,6 @@
 # 7b2g7 part 3: link 1 with each swing's own hang in our replay (rule from hang.py), how far under by hang sized on the fifths only, then the turn table; and the ceiling.   from fit7 import *
 import os,sys; ME7=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[ME7,ME7+'/../r24-07b2g6']; AR7=list(sys.argv); sys.argv=['x']
-from mech import *
+HOME7=ME7; from mech import *; ME7=HOME7
 KR={0:0.,1:-.82,2:-1.27,3:-2.47,4:-2.47,5:-3.28,6:-2.36,7:-2.36}
 def expect(z,ins,t): z=np.clip(z-2.25,-1.6,2.2); return -6.42*z-1.14*z*z+3.82*ins+np.vectorize(KR.get)(t)
 def our7(n=300000,s=1,a='g8',s0=70):   # g8's swings, each with its own hang: hitter 3.9, place, kind, tie to depth and climb, chance 2.97
