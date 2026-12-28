@@ -1,17 +1,17 @@
 ## (2024, 2025)
-  MLB    all                n  454189 | an inch 1.170 (0.011) | a foot inside +2.77 (0.08) | an inch more, each foot inside +0.199 (0.004) = +17 % | left over 5.2
-  MLB    fastballs own      n  109719 | an inch 1.053 (0.018) | a foot inside +2.97 (0.10) | an inch more, each foot inside +0.305 (0.008) = +29 % | left over 5.2
-  MLB    fastballs other    n  126858 | an inch 1.060 (0.017) | a foot inside +2.98 (0.10) | an inch more, each foot inside +0.233 (0.008) = +22 % | left over 5.1
-  MLB    slow own           n   77808 | an inch 1.214 (0.018) | a foot inside +3.00 (0.12) | an inch more, each foot inside +0.137 (0.007) = +11 % | left over 5.1
-  MLB    slow other         n  103332 | an inch 1.167 (0.015) | a foot inside +3.31 (0.12) | an inch more, each foot inside +0.140 (0.007) = +12 % | left over 5.1
-  ours   all                n  450004 | an inch 1.505 (0.004) | a foot inside +3.01 (0.02) | an inch more, each foot inside +0.015 (0.002) = +1 % | left over 4.9
-  ours   fastballs own      n  108797 | an inch 1.566 (0.010) | a foot inside +2.94 (0.04) | an inch more, each foot inside +0.005 (0.004) = +0 % | left over 4.9
-  ours   fastballs other    n  125758 | an inch 1.561 (0.009) | a foot inside +3.02 (0.04) | an inch more, each foot inside +0.004 (0.004) = +0 % | left over 4.9
-  ours   slow own           n   74384 | an inch 1.531 (0.012) | a foot inside +2.83 (0.06) | an inch more, each foot inside +0.021 (0.005) = +1 % | left over 4.9
-  ours   slow other         n  105108 | an inch 1.488 (0.009) | a foot inside +3.10 (0.05) | an inch more, each foot inside +0.005 (0.004) = +0 % | left over 4.9
+  MLB    all                n  454189 | an inch 1.170 (0.011) | a foot inside +2.77 (0.08) | an inch more, each foot inside +0.199 (0.004) = +17 % | an inch more, each foot HIGHER +0.162 (0.004) | a foot higher -1.07 | left over 5.2
+  MLB    fastballs own      n  109719 | an inch 1.053 (0.018) | a foot inside +2.97 (0.10) | an inch more, each foot inside +0.305 (0.008) = +29 % | an inch more, each foot HIGHER +0.206 (0.006) | a foot higher -0.86 | left over 5.2
+  MLB    fastballs other    n  126858 | an inch 1.060 (0.017) | a foot inside +2.98 (0.10) | an inch more, each foot inside +0.233 (0.008) = +22 % | an inch more, each foot HIGHER +0.196 (0.006) | a foot higher -0.67 | left over 5.1
+  MLB    slow own           n   77808 | an inch 1.214 (0.018) | a foot inside +3.00 (0.12) | an inch more, each foot inside +0.137 (0.007) = +11 % | an inch more, each foot HIGHER +0.146 (0.006) | a foot higher -1.08 | left over 5.1
+  MLB    slow other         n  103332 | an inch 1.167 (0.015) | a foot inside +3.31 (0.12) | an inch more, each foot inside +0.140 (0.007) = +12 % | an inch more, each foot HIGHER +0.161 (0.005) | a foot higher -1.39 | left over 5.1
+  ours   all                n  451043 | an inch 1.509 (0.004) | a foot inside +2.87 (0.03) | an inch more, each foot inside +0.187 (0.003) = +12 % | an inch more, each foot HIGHER +0.010 (0.001) | a foot higher -0.86 | left over 4.9
+  ours   fastballs own      n  109079 | an inch 1.570 (0.010) | a foot inside +2.66 (0.05) | an inch more, each foot inside +0.172 (0.005) = +11 % | an inch more, each foot HIGHER +0.003 (0.004) | a foot higher -0.87 | left over 4.9
+  ours   fastballs other    n  126280 | an inch 1.565 (0.009) | a foot inside +2.77 (0.04) | an inch more, each foot inside +0.170 (0.005) = +11 % | an inch more, each foot HIGHER +0.003 (0.003) | a foot higher -0.86 | left over 4.9
+  ours   slow own           n   74516 | an inch 1.530 (0.012) | a foot inside +2.92 (0.07) | an inch more, each foot inside +0.183 (0.005) = +12 % | an inch more, each foot HIGHER -0.016 (0.005) | a foot higher -0.74 | left over 4.9
+  ours   slow other         n  105186 | an inch 1.493 (0.009) | a foot inside +3.19 (0.06) | an inch more, each foot inside +0.168 (0.005) = +11 % | an inch more, each foot HIGHER -0.007 (0.004) | a foot higher -0.83 | left over 4.9
 ## (2026,)
-  MLB    all                n  233094 | an inch 1.176 (0.013) | a foot inside +2.76 (0.09) | an inch more, each foot inside +0.199 (0.005) = +17 % | left over 5.0
-  MLB    fastballs own      n   52360 | an inch 1.058 (0.024) | a foot inside +2.72 (0.12) | an inch more, each foot inside +0.292 (0.010) = +28 % | left over 5.0
-  MLB    fastballs other    n   69270 | an inch 1.067 (0.020) | a foot inside +3.02 (0.11) | an inch more, each foot inside +0.232 (0.010) = +22 % | left over 4.9
-  MLB    slow own           n   35011 | an inch 1.210 (0.026) | a foot inside +3.10 (0.13) | an inch more, each foot inside +0.123 (0.008) = +10 % | left over 4.9
-  MLB    slow other         n   57134 | an inch 1.189 (0.016) | a foot inside +3.40 (0.14) | an inch more, each foot inside +0.140 (0.009) = +12 % | left over 4.8
+  MLB    all                n  233094 | an inch 1.176 (0.013) | a foot inside +2.76 (0.09) | an inch more, each foot inside +0.199 (0.005) = +17 % | an inch more, each foot HIGHER +0.161 (0.005) | a foot higher -1.08 | left over 5.0
+  MLB    fastballs own      n   52360 | an inch 1.058 (0.024) | a foot inside +2.72 (0.12) | an inch more, each foot inside +0.292 (0.010) = +28 % | an inch more, each foot HIGHER +0.208 (0.009) | a foot higher -0.95 | left over 5.0
+  MLB    fastballs other    n   69270 | an inch 1.067 (0.020) | a foot inside +3.02 (0.11) | an inch more, each foot inside +0.232 (0.010) = +22 % | an inch more, each foot HIGHER +0.197 (0.007) | a foot higher -0.60 | left over 4.9
+  MLB    slow own           n   35011 | an inch 1.210 (0.026) | a foot inside +3.10 (0.13) | an inch more, each foot inside +0.123 (0.008) = +10 % | an inch more, each foot HIGHER +0.147 (0.009) | a foot higher -1.08 | left over 4.9
+  MLB    slow other         n   57134 | an inch 1.189 (0.016) | a foot inside +3.40 (0.14) | an inch more, each foot inside +0.140 (0.009) = +12 % | an inch more, each foot HIGHER +0.153 (0.006) | a foot higher -1.36 | left over 4.8

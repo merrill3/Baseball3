@@ -24151,3 +24151,152 @@ Published runs: [MLB.com's Statcast records](https://www.mlb.com/news/speediest-
 - **Told before 7b2g1g:** the side's slope is wrong on fastballs from the batter's own hand in both hands (6 to 12 degrees end to end at the 10th), small on breaking balls; one number in the engine's form sets it; with it mended the left against left sinker's 10th comes from +3.9 to between +1.5 and +2.8 (gate 2.0). About 4 in 10 that the door opens whole; 7 in 10 that it opens but for cells within luck by people.
 - **Decisions (each Claude's default):** (1) accepted; no try spent. (2) One more paper pass, 7b2g1g, by the same session (140k of 400k of its context). (3) A pitcher's own place is a step of its own later, not in the bat's last try. (4) The question of setting a gate aside goes to the owner only if 7b2g1g leaves the cell shut.
 - **Order now:** 7b2h3 (the first hop) and 7b2g1g (the bat by side and by bat speed) on paper · outside question 8 with the owner · the rest as 561a.
+
+## 564. Step 7b2g1g: the faults that cancel inside the bat's door. Two are named and measured: against the hitter's own hand ours meet inside balls too far out, and our bat doesn't turn more on inside balls. Mended, the door still stays shut on the left v left sinker (Dec 28, 2026; `claude/r24-07b2g1b`; paper only, nothing in `js/`)
+
+**Verdict**
+1. **Shut.** m6 fails 6 of 63, 3 past luck: the left v left sinker (10th +4.1 against 2.0, middle +1.8 against 1.0) and right-handed hitters against left-handers' sliders (10th +2.5 against 2.0). The old 72: 3, none past luck. 2026: 11 of 63 (6), 10 of 72; there the sinker cell passes.
+2. **The sinker's miss isn't the side's.** Mending the side took its inside 10th from +7.2 to +5.7, but its whole 10th stayed (+3.9 to +4.1). What is left sits on **high** sinkers (+7.1 +5.4 +2.6; low ones -.9 -.8 .0).
+3. **The side's fault is real, in every kind, and it is the hand's.** Ours are 1 to 2 in a foot too steep against the hitter's own hand and near right against the other (four-seamers right v left +.9).
+4. **Two numbers, each from MLB alone, the same in 2026.** With both, the own-hand fastballs' slope at the 10th comes from +6.0 degrees a foot over to +2.3, at the middle from +2.7 to +.7.
+5. **Bat speed is a second fault that cancels, not mended here.** Our slow swings are deep by half of MLB's tie.
+6. **The exit speed left v left is a general fault that shows there.** At the same bat speed ours are .9 to 1.3 mph too hard in *every* pair; elsewhere our slower bats hide it.
+7. **Our left-handers don't throw slower** (93.9 mph v 94.0; MLB's 93.1 v 94.5). The hand's usual must be read from our own league; then it does nothing in the game.
+
+**1. The side** (m4 without the share of a hand; slope a foot of side within 1 ft, touched; MLB's, then ours less it; the middle, the 10th beside it for direction)
+| | Place, in: right v right | right v left | left v left | left v right |
+|---|---|---|---|---|
+| Four-seam | 3.7 +1.1 | 4.3 +.9 | 3.9 +1.0 | 5.1 -.1 |
+| Sinker | 3.5 +2.1 | 3.8 +.5 | 3.1 +2.3 | 4.2 +.3 |
+| Cutter | 1.1 +1.8 | 5.9 +.5 | 1.8 +2.0 | 6.3 +.3 |
+| Slider | .7 +2.2 | 7.5 -.5 | .3 +2.1 | 7.1 +.2 |
+| Curve | 1.7 +1.1 | 7.7 -.2 | 1.6 +2.0 | 8.0 -.2 |
+| Change | 2.0 +1.5 | 6.5 -.7 | *(too few)* | 6.4 -.6 |
+
+| Direction, degrees, ours less MLB: 10th, middle | right v right | right v left | left v left | left v right |
+|---|---|---|---|---|
+| Four-seam | +4.5 +2.1 | +3.4 +1.5 | +5.5 +2.5 | +2.5 +.6 |
+| Sinker | +6.0 +3.2 | +4.6 +1.2 | **+9.0 +4.2** | +3.5 +.7 |
+| Cutter | +5.6 +3.2 | +.6 -.7 | +7.5 +2.5 | -.5 -.9 |
+| Slider | +6.0 +2.9 | -.7 -1.8 | +7.2 +3.3 | -.4 -1.4 |
+| Curve | +3.4 -.2 | -1.0 -2.7 | +2.1 +.4 | -.9 -1.5 |
+| Change | +3.3 -.1 | +.1 -.5 | *(too few)* | +1.3 -.7 |
+
+- **Errors by people** (pitchers redrawn; hitters much the same): place .1 to .4 (left v left cutters and curves .8 to .9); direction .2 to .7 at the middle, .3 to .9 at the 10th (left v left cutters and curves 1.1 to 2.1, right v left cutters up to 1.3).
+- **Fastballs only? No:** sliders are as bad. **Own hand only?** *In place, nearly* (right v left four-seamers are +.9). In direction the other hand's fastballs are over at the 10th too. **The same slope everywhere? Far from it:** MLB's runs from 0 to 8 in a foot.
+- **2026 says the same** in place: own hand +.9 to +2.7, other hand -.9 to +1.3 (right v left cutter +1.3, four-seam +1.1).
+- **Height:** place is within 1.2 in at most steps, but the direction is not: high sliders run +3.0 to +7.2 at the 10th and -2.5 to -8.2 at the 90th, and low ones run +1.3 to +4.5 at the 90th. High left v left sinkers +8.7 +6.6 +3.3.
+- *The five steps and three heights, 10 50 90, for every kind and pair: `out/side-m4n.txt` (24-25) and `side-m4n26.txt`.*
+
+**2. Where the slope comes from** (one term changed at a time on the bench; ours less MLB, degrees a foot, 10th and middle)
+| | Own-hand fastballs | Other hand's | Own-hand slow | Other hand's |
+|---|---|---|---|---|
+| m4 as it is | +6.0 +2.7 | +2.8 +1.0 | +5.3 +1.4 | +.1 -1.5 |
+| Place's `inside` 5.1 to 3.1 in | +2.8 -.5 | -.4 -2.1 | +2.4 -1.6 | -2.9 -4.5 |
+| Sideways term off | +5.9 +2.6 | +2.8 +1.1 | +6.8 +2.9 | -1.2 -2.4 |
+| Bat's own `foot` 3.0 to 2.0 degrees | +4.9 +1.6 | +1.8 .0 | +4.3 +.3 | -1.0 -2.5 |
+| `steer`'s `inside` x .8 | as it is | as it is | as it is | as it is |
+| **(1) Own hand x side** | **+3.8 +.7** | +2.8 +1.0 | **+3.7 .0** | +.1 -1.5 |
+| **(2) The turn by side** | +3.9 +2.0 | **+.7 +.3** | +4.8 +2.4 | -.5 -.4 |
+| **Both** | **+1.7 .0** | **+.7 +.3** | +3.3 +1.1 | -.5 -.4 |
+
+- **The place's `inside`, one number for both hands, carries it.** No single value sets both. `steer`'s only moves the ball, never the bat.
+- **(1) The hitter's own hand: 1.56 in less a foot inside (.08 by pitchers), 2026 1.47 (.10).** With it, one form tells MLB's 24 slopes to .50 in, from .75 (2026 .54, from .74).
+  - *Not survivors:* missed swings give 2.65 (.16). *It is larger for left-handed hitters* (1.79 v 1.19; 2026 1.90 v .96) and smaller with two strikes (1.33).
+  - *Why is a guess:* a hitter is slower to open on a ball coming from behind.
+- **(2) The turn: +.199 degrees an inch more for each foot inside** (our bat turns 1.505 an inch, so +13 %); 2026 +.199. Missed swings +.14.
+  - **It is a tie our engine lacks, not a number it has wrong:** `SWING.bat` adds place and side and never multiplies them. Ours read +.015.
+- 🚩 **The sideways term (558's sweep) is not a cause.** Across the cells it is worth 1.34 in; *inside* a cell only .20 (.08). It stands in for "a slow pitch from that hand". It tells the slopes, so I kept it.
+- **What each moves elsewhere** (400,000 swings, less m4):
+| | Misses | Fouls | Exit speed 10 50 90 | To pull, middle, other way of 100 fair |
+|---|---|---|---|---|
+| (1) | +.23 | -.06 | -.2 .0 .0 | -.13 +.13 -.01 |
+| (2) | .00 | -.06 | -.1 .0 .0 | -.34 +.22 +.11 |
+
+**3. Bat speed inside a hitter** (against that hitter's usual; hitter, kind and pair, count, side, height held)
+| An mph faster, inches farther out | MLB | 2026 | Ours |
+|---|---|---|---|
+| Fastballs, touched | +.87 | +.93 | +.52 |
+| Fastballs, every swing | +.88 | +.93 | +.43 |
+| Slow kinds, touched | +.46 | +.47 | +.18 |
+| Slow kinds, every swing | +.35 | +.36 | +.12 |
+| No strikes; two strikes (touched) | +.73; +.64 | +.76; +.67 | +.35; +.37 |
+| Direction, degrees, all touched | +1.06 | +1.14 | +.57 |
+
+- **Survivors:** I read every swing, misses too, beside the touched. Fastballs don't change; slow kinds lose a quarter. *So it isn't made by what gets touched.*
+- **Which way it runs is a guess:** the bat is still speeding up when it meets a deep ball. *I'd mend it through the speed (`SWING.slow`'s late part), not the place.*
+- **Speed by place, fastballs** (10 16 22 28 34 40 in): MLB -4.7 -3.1 -1.6 .0 +1.6 +2.9 +3.7; ours -3.1 -1.8 -.7 +.3 +1.0 +1.5 +1.7.
+- **Exit speed by pair** (fair; ours less MLB, 10 50 90, then 95 up of 100):
+| | As it is | Our bats less MLB's, middle | At MLB's bat speed |
+|---|---|---|---|
+| Right v right | -.1 +.3 .0; +.7 | -.7 | +.9 +1.3 +.6; +3.4 |
+| Right v left | -1.5 .0 -.2; -.3 | -.8 | -.4 +1.0 +.4; +2.7 |
+| **Left v left** | **+.9 +1.4 +.3; +3.2** | **.0** | +.9 +1.3 +.4; +3.1 |
+| Left v right | -.6 +.3 +.1; +1.1 | -.4 | +.1 +.9 +.4; +2.8 |
+
+- **So is it one thing? Half.** *Left-handed hitters swing 1.0 mph under their usual against left-handers (70.0 v 71.0); our bench doesn't have that, so its bats aren't slow there.* That is why it shows left v left. The 1 mph itself is everywhere.
+
+**4. The hand's usual.** In the bench at 1.44 mph. It moves the line by less than .1 of anything. In 12 of our own leagues left-handers throw 93.88 mph, right-handers 94.01. *Built with MLB's 1.44, it would push every left-hander's pitches about .5 in the wrong way.* **For you:** that our left-handers lack MLB's 1.4 mph is a gap in how we make pitchers, not in the bat.
+
+**5. The door** (m6 written and pushed at `0ca22560` before scoring; fitted as m4 and m5)
+| Point | 63 pair gates: fail (past luck) | 2026 | Old 72 | 2026 |
+|---|---|---|---|---|
+| m4 | 7 (2) | 9 (4) | 2 | 10 |
+| **m6** | **6 (3)** | **11 (6)** | **3** | **10** |
+| *m6a, (1) alone: read, not the named point* | 6 (2) | 16 (7) | 3 | 10 |
+
+| Told beside: by side, past luck by people (over the size) | Whole | Outside | Middle | Inside |
+|---|---|---|---|---|
+| m4 | 0 (7) | 6 (14) | 0 (10) | 11 (22) |
+| **m6** | **0 (5)** | **1 (8)** | **0 (9)** | **10 (24)** |
+| *m6a* | 1 (6) | 1 (11) | 0 (8) | 9 (23) |
+| m4, 2026 | 0 (13) | 7 (24) | 2 (11) | 7 (23) |
+| **m6, 2026** | **0 (12)** | **2 (19)** | **2 (12)** | **3 (21)** |
+
+- **Which does the work:** (1) clears the outside; (2) mends the ends on other-hand fastballs and spares five failures in 2026. *Neither clears the inside.*
+- **What is left inside** (10th, middle): left v left sliders +7.1 +4.1, right v right cutters +5.9 +2.7 and sliders +5.8 +2.4, left v left sinkers +5.7 +2.8, right v left sinkers +4.7 +1.4. *(1) is one number for all kinds; own-hand slow pitches need about 1.5 in a foot more.*
+- 🚩 **The fit ate part of the mend.** It reads the side's slope with both hands pooled, so it raised `inside` from 5.13 to 5.49 to make up for (1). *A build should hold `inside` at 5.1.* I didn't refit: one point.
+- **How sure is the shut cell?** With people redrawn the left v left sinker's 10th is +3.7 (.9): four errors from nothing, 1.9 over its gate's edge. The middle is +1.7 (.7), one error over.
+
+**6. Faults that cancel inside a gate**
+| Pair of faults | Size | Mended in m6? |
+|---|---|---|
+| Side, own hand (place) | 1 to 2 in a foot | Half: +.3 fastballs, +1.2 to 1.4 sinkers, +1.6 sliders left |
+| Side, the ends of the direction | 3 to 4 degrees a foot at the 10th | Fastballs mostly |
+| 🚩 **Height, the ends** *(new)*: MLB's bat turns +.16 degrees an inch more for each foot higher (2026 the same), ours +.01 | High sliders 3 to 8 degrees too narrow at each end | **No. The same missing tie as (2)** |
+| Height, left v left sinkers: high +7.1, low -.9 | 8 degrees | No |
+| Bat speed and depth | Half the tie | No |
+| Slow bats and too much exit speed | .4 to .8 mph against 1 | No |
+| Fastballs of the other hand, inside too far out | +.3 to +1.3 in a foot | No; m6 made it a little worse |
+
+**The bat's last try: what it can be held to**
+- **Would mend** (m6's form): misses by kind (24-25), both hands' four-seamers in direction, own-hand balls outside, the ends on fastballs by side.
+- **Would not mend:** left v left sinkers (high ones most), own-hand sliders and cutters inside, height's ends, bat speed's tie to depth, 1 mph of exit speed at the same bat, 2026's shift to pull (about 1 degree on right-handed hitters' slow kinds).
+- **My pick: don't spend it on m6.** The turn by side and by height is one missing tie with two halves, and only one was tried. *A form with both, (1) split by fastball and slow, and `inside` held, has four measured numbers and no guess. I'd measure those first. Whether that is worth another pass is yours.*
+
+**7. What I told, and what came**
+| Told | Came |
+|---|---|
+| Own-hand sinkers' middle +4 degrees a foot, four-seamers +2 to 3, breaking balls within 1 | Sinkers +3.2 and +4.2, four-seamers +2.1 and +2.5: right. **Breaking balls wrong:** sliders +3 |
+| Place 1.5 to 2 in too steep on own-hand sinkers | +2.1 and +2.3; and on sliders as much |
+| Place's own `inside` most of it; no one number | Right |
+| Sideways term under a tenth on sinkers | Right |
+| MLB .8 to 1.0 in an mph, ours a tenth | Fastballs right, slow kinds half that; **ours half, not a tenth** |
+| Left-handers' slower bat worth .5 of 1.5 mph | It is why it shows there; the 1 mph is everywhere |
+| Our left-handers within .3 mph | Right (.13) |
+| Left v left sinker's 10th to +2.6; shut 60 to 40 | **Wrong on the size** (+4.1); shut |
+| By side: m4 about 35 of 190, m6 about 22 | 46 and **41** |
+
+**8. What I decided** (each Claude's default)
+- *Both numbers in m6*, on your answer before scoring. m6a is read beside and judged nothing.
+- *`turnside` .13:* MLB's extra degrees over our own per inch. *`os` 3.7 ms:* 1.5 in over .40 in a ms. As timing, not place, so a late ball is late in every way.
+- *Side cut at a quarter foot each way; cells of 400 balls or more; luck by pitchers and hitters added in squares.*
+- *The sideways term kept,* as your brief names it.
+
+**9. What I'm not sure of**
+- *(2)'s size.* Held inside a hitter, MLB's bat turns 1.17 degrees an inch by this reading and ours 1.51. 558 read 1.49 for MLB by another. The place's own reading error would lower MLB's, and I didn't settle it.
+- *Whether inside balls from the own hand that MLB's hitters swing at are chosen ones.* Every swing agrees, but takes aren't in it.
+- *The left v left sinker still has no cause.* That it sits on high ones is measured; I haven't tried why.
+
+**Checks.** Nothing in `js/` changed; `gametest.js 1000 7` all checks passed, **checksum `7aa3cff8`**. `test.js`: all tests passed (384). The browser check wasn't run (no game file changed). MLB's files stay outside the repository; no season run.
+**How to read it again** (`r24-07b2g1g/`; `. ../r24-07b2g1d/env.sh; export SWEEP=1` first): `side.py`, `cause.py`, `guard.py`, `turn.py`, `terms.py`, `speed.py`, `hands.js`; the point: `bash fit6.sh m6 b1`, then `sidegates.py m6 [2026]` with `MEAS=$PWD/out/meas-m6.json`. What I expected: `out/expected.txt`; the point as written: `out/point.txt`.
