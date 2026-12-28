@@ -16,7 +16,7 @@ Error held at .23 (the flies'), 2024-25, less than two out unless said. "Seen" =
 | second to home, two out | .78 to 1.0 | .70 |
 
 - **The control:** b8, with none put in, reads .04 to .30 on the singles with the error free (doubles from first aside); b9 reads near its .72 on grounders and two-out plays, too high in the air.
-- **The reader finds what was put in there, and the kinds differ in MLB as they do in b9.** So one size does for all the singles; the high reading in the air is the reader's own. Fitted together: .75 on 2024-25, .75 on 2026; less the reader's own .2, **.72**.
+- **The reader finds what was put in there, and the kinds differ in MLB about as they do in b9.** One size is taken for all the singles. My own rule (all kinds within two errors) isn't fully met: second to home with two out wants more (.9 or so; .75 is 6 points under its best on 2024-25, level on 2026), the others are within 2 points; the high reading in the air is the reader's own. Fitted together: .75 on 2024-25, .75 on 2026; less the reader's own .2, **.72**.
 - **Unseen luck is badly read** (.06 to .41 where .34 was put in). The flies' .34 is within 2 points of the best: used as it is, no new number.
 - **Doubles can't size it** (1.2 to 2.0 read where .72 was put in; MLB at the search's limit).
 - **One error only, part B's way, fits MLB worse by 100 to 470 points.**
