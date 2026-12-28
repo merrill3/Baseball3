@@ -28289,3 +28289,29 @@ Degrees of pull for each mph under his usual fastball, place held (error)
 - **Next for the runner, in order:** 7b2r5e (the score: +.18 s when behind by 3 or more from the 4th inning; a small sheet), then part B's paper (B2, B5, B6) and 7b2r5b, then 7b2r6 with the faults above. The runner session's context is nearly spent: it says first whether it can carry a sheet; if not, its hand-over note starts a fresh session.
 - **Seeds 555 to 560 are spent.**
 - **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
+## 603. Step 7b2r5e: the score habit's build sheet. **Behind by 3 or more from the 4th inning on, a runner on third asks .18 s more; `plate` goes from .25 to .23 with it so nobody counts it twice. On MLB's flies our runners there go 84.4 of 100 without it, 80.0 with it, MLB 80.1** (Dec 28, 2026; the runner session, `claude/r24-07b2r4`; paper and a scratch copy, nothing in `js/`)
+**The sheet:** `tools/lib/audit/r24-07b2r5e/sheet.md`. Gates and rules pushed first (`plan.md`). Base `a8.json`, new arm `h8.json`.
+
+**🚩 For the ruling**
+- **Ahead by 3 or more may be a habit too:** +.10 s (.04) on 2024-25, 2.8 points for one number; 2026 +.07 (.06), .6 points. *My own rule, 2 points on 2024-25, would take it. I kept the ruled form:* 600a says no other score, 2026 doesn't back it, and it is the best of about 18 forms looked at.
+- **Seasons can hardly see this habit.** Gate E2 passes with it and without it. So I'd not spend fresh seeds on it alone (suggested): its proofs are the unit tests and MLB's flies through the built parts, and the next seasons played for something else can carry A1 to A7.
+- **`gametest.js 1000 7` can't see it either** (the same checksum with and without): the sheet gives seed 8.
+- **My control sat at the edge of my own stopping line.** Our `a8` seasons, with no habit, read +.027: 2.1 errors by redraws (.013), 1.4 by the fit's own curve (.019). I went on because the game shows it directly: at the same seconds our runners go 79.8 of 100 at that score, 80.2 (.5) at others. *So the reader may add up to .03, and MLB's +.19 may be .16. .18 lies between.*
+
+**Measured** (the second try's reading: home .53, seen and unseen luck .34 held)
+
+| Asks more behind by 3+, 4th on | 2024-25 | 2026 | all three |
+|---|---|---|---|
+| seconds (error); points better than none | **+.19** (.05); 6.6 | +.20 (.08); 3.4 | +.19 (.04); 10.0 |
+
+- With everything free the other numbers don't move (home .54, seen .33, unseen .35, asks .24, habit .19).
+- Any inning fits as well (6.5); behind by 4 or more nearly (6.4); behind by 2 or more worse (2.9).
+- **Third:** at that score MLB's runners on second go 2.9 of 100 less (1.1) on the same fly, ours 0 (.4). Told, not built.
+
+**Gates, seeds 104 to 107, all as written, all pass:** E1 +.13 (.03; .18 within .10, room 1.6 errors; `a8` +.05); E2 77.2 (80.1 within 6, room 1.6; `a8` 78.0); E3 79.4 83.0 (79.9 83.5); E4 +.2 (.3) of 100 against `a8`; A1 to A7 pass (least room 1.5, singles -.011 (.033)). Open rows still out: third with one out 33.3 (26.6), its outs 1.5 (3.7).
+**What could cancel:** the habit and the level of tries. With `plate` left at .25 every runner's tries fall .5 of 100.
+**Told and got.** Right: the size (.17), any inning tied, the control within .04, the level, `plate`'s .5, sacrifice flies (-.003). **Wrong:** third (told nothing; 2.6 errors); tries in the group "fall by 5 to 8": 4.4 on the same flies, .8 (2.5) in seasons; margin 4 "worse by a point or more" (.2).
+**My defaults:** `plate` .23; the word's name, `behind`; seed 8 for the checksum; errors also taken from the fit's curve, since 16 redraws ran small.
+**Not sure of:** the habit's true size (.10 to .27 by its error); whether it is the score or something that goes with it (tired arms, late replacements), which I didn't test.
+**Checks:** scratch copy only: off, `a8` and `g8` checksums as before, `a8`'s four seasons file for file. `test.js` and the boot check weren't run (nothing in `js/`). **Next:** the ruling, then the builder; for me part B's paper as 600a orders it.
