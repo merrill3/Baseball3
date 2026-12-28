@@ -28809,6 +28809,15 @@ Runs: `tools/lib/audit/r24-07b2h6/` (`plan.md` and `plan-b.md`, told before; `ou
 - **Passes:** within .4 and .6 of MLB's, nearer than `a8` in both sets, and the level doesn't move.
 - 🚩 **How strong it is:** .18 was sized on 2024-25, so that row is partly a circle. 2026 didn't size it and sides with it, **but by itself it can't rule the habit out or in** (`a8` misses by 3.3, 1.1 times its luck).
 
+- **Read the other way, MLB's catches at the glove** (609a; 4.1 ft nearer in the middle, .068 s less to spare; nothing refitted; `out/proof3-glove.txt`):
+
+| Behind by 3+, 4th on | MLB | `a8` | `h8` | the row less the other scores' miss: `a8`, `h8` |
+|---|---|---|---|---|
+| 2024-25 | 78.8 | 81.8 | 76.7 | +5.1, **-.5** |
+| 2026 | 82.4 | 84.0 | 79.9 | +4.2, **-.5** |
+
+  - *All flies go 1.7 too seldom then (80.5; MLB 82.2), in both arms: `home` would want .60, as told.* So the bare row can't choose (`a8` 2.4 over, `h8` 2.3 under). **Less that shortage the habit still lands within .5 in both sets, and leaving it out misses by 4 to 5.** Still a pass.
+
 **2. The six seasons.** A1 to A7, E3, E4 as written; ours is `h8`:
 
 | Gate | MLB | `h8` | `a8` | Within | |
@@ -29152,3 +29161,50 @@ MLB 65.1; `g8` 59.0; every form 58.1 to 58.7. The place along the bat hardly mov
   - *Moving fences by about 2 ft is a calibration inside "match MLB" (the parks' shapes, the owner's, aren't touched): Claude's default, flagged.*
 - **Ruled, the time in the air:** yes, worth a short test now, while the session holds the files: 515's time gate also read outs 5 ft up. **Step 7b2h6c (report 612):** what Savant's time in the air ends at (the glove or the ground), with a made world as the control, and what 515's time gate reads then. Paper only.
 - **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
+## 611. Step 7b2r5b, the ruled try: **the mend with asks +.11 is chosen by the reader, and then every gate passes, B1 to B8 and A1 to A5. The build sheet is written** (Dec 28, 2026; `r24-07b2r5b/`)
+*Branch `claude/r24-07b2r4`. Scratch copy; nothing in `js/`. Told and pushed before playing (4151fbe6); the choice pushed before the gates were read (0fe1cc27). Two arms on seeds 104 to 107, no third.*
+
+**1. A caution of mine was wrong, and your ruling rested on it.** I said the reader is off by -.11 to -.15 s on `b9`. That came from a reading with one more number left free (the clock's missing seconds). MLB's +.31 and +.23 were read with nothing missing. **Read that same way `b9` gives +.02 and +.03: there is no fault to correct for.** The like-against-like rule still chose.
+
+**2. The choice** (`like.py`, `out/like.txt`): second to home, how much more he asks than the reader's clock has him ask, seconds (error):
+
+| | none out | one out | gap to 2024-25 (squared, in errors) | to 2026 |
+|---|---|---|---|---|
+| MLB 2024-25 | +.31 (.03) | +.23 (.02) | | |
+| MLB 2026 | +.34 (.05) | +.19 (.04) | | |
+| `b9`, no mend | +.02 | +.03 | 129 | 53 |
+| **`b10`, asks +.11** | **+.34 (.02)** | **+.32 (.02)** | **13** | **10** |
+| `b11`, asks +.25 | +.47 | +.46 | 128 | 58 |
+
+- 🚩 **`b10` isn't a perfect match:** with one out it asks .09 too much (3 errors), in the air and on the ground alike. MLB's gap between none and one out (.08) isn't in our form. *Not sized again, as ruled.*
+
+**3. The gates on `b10`** (`out/season-b10.txt`, `out/sea-b10.txt`):
+
+| Gate | MLB | `b9` | **`b10`** | Within | |
+|---|---|---|---|---|---|
+| B1 first to third, left center right | 16.5 37.3 44.7 | 17.9 38.3 49.1 | 18.5 37.8 48.2 | 6 | pass |
+| B2 ... under two out, air, ground | 26.8 32.5 | 23.9 35.5 | 23.6 36.6 | 5 | pass; ground thin |
+| B3 second to home by outs, 2026 | 47.5 60.7 93.2 | 64.8 70.0 93.2 | **49.1 58.7 93.5** | 6 | pass |
+| B4 first to third; second to home | 33.8 70.5 | 35.6 79.1 | **35.6 72.0** | 5 | pass |
+| B5 outs of those tries | 2.0 3.1 | 2.1 2.9 | 2.5 2.5 | 2 | pass |
+| B6 outs, first to home on a double | 7.1 | 8.5 | 8.2 | 3 | pass |
+| B7 extra bases, 10 to 20 degrees, gaps, center | 19 15 | 21 15 | 22 15 | 5 | pass |
+| B8 under 10 degrees | 3 2 | 4 4 | 4 4 | 3 | pass |
+| A1 to A5 | | pass | pass (least room: A1 none out, 77.3 against 79.3) | | pass |
+
+*B3's 2026 numbers sized nothing; the mend was sized on 2024-25 plays. But seeds 104 to 107 have now been looked at many times: the proof is fresh seeds.*
+
+**4. The pairs you named**
+- 🚩 **First to third's outs of 100 tries: B5 still passes on a sum.** Two out 3.4 (MLB 1.2); none and one out 1.9, 1.7 (MLB 3.0, 2.3). Ours is put out too often with two out and too seldom before. MLB's runner asks +.16 more with two out (+.14 on 2026); ours nothing. To 7b2r6's list.
+- **Second to home, tries against outs:** in the air under two out 46 tries, 3.3 outs of 100 (MLB 47, 3.9); on the ground 66, 1.3 (MLB 66, 2.3). Both sides near; no pair hidden there. By field 69 78 69 (MLB 65 77 69).
+- **A team-game less `a8`** (error over four seasons): runs **-.145** (.004: too small to trust, four seasons happened to agree), doubles -.045 (.014), triples +.016 (.002), singles +.028 (.014), sacrifice flies -.008 (.008). *Runs fall as in `b9` (-.141), so the mend isn't what costs them: it's part B, which stops runners from taking bases MLB's don't take.*
+- 🚩 **Doubles stay short:** 1.403 a team-game, MLB about 1.52 to 1.59. The gap is at the lines (57 extra bases of 100 hits, MLB 69), and part B widens it (`a8` 64). A known item of the ball's own step, not the runner's.
+
+**5. The sheet:** `r24-07b2r5b/sheet.md`. Eight words in `clock.hits`, `ball.js` only, `unsure` gone. `build87.py` is the whole patch on today's `js/`; from it the seasons are the same 32 files, off `7aa3cff8`, `a8` `0798a1eb`, `h8` seed 8 `3e9e5df1`, `b10` `1cd9ea9a`, with the score habit on top (`hb10`) `929c1c8b`; all rule checks passed.
+
+**Told and wrong:** the choice's sum was told right (`b10`), but first to third's outs with two out (told unchanged, 2.8; now 3.4) moved, by luck I think: nothing here touches that play (its error is about .3).
+**Decisions made here (Claude's defaults):** `dear` acts on a runner from second only, where it was sized; the choice is judged on none out and one out together; the unused word dropped from the patch.
+**For the architect:** (1) the sheet's plan review; (2) the verdict's base, `b10` against `a8` (my pick) or `hb10` against `h8`; seeds 585 to 590 are untouched.
+**Test it:** `python3 -W ignore like.py b9:/root/w/r84 b10:/root/w/r87 b11:/root/w/r87`; `season75.py /root/w/r87 b10 a8`.
+**Next session's prompt:** *Read `state.md` 611 and its ruling. When the builder has built `r24-07b2r5b/sheet.md`, play seeds 585 to 590 once on the base ruled, read B1 to B8 and A1 to A7 once, and report under the number the architect gives. Nothing in `js/`.*
