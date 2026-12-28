@@ -289,7 +289,7 @@
         }
         const out = B3.pitch.resolve(g, g.pitch, a);
         if (out.r === 'X') {
-          const play = B3.ball.inPlay(g, out.contact, g.steal);
+          const play = B3.ball.inPlay(g, out.contact, B3.ball.goers(g));
           if (play.foul) { out.r = 'F'; out.fe = play.err; g.lastPlay = { i: g.inning, h: g.half, b: batterId(g), res: 'F', script: play.script }; }
           else out.play = play;
         }

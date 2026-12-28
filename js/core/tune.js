@@ -1103,6 +1103,12 @@
     lead: [12, 18, 12], // feet: leads off first, second and third
     shuffle: [6, 8, 5], // feet a runner who isn't stealing adds on the pitch (his secondary lead), off each base
     shuffleV: 5,       // ft/s he is still moving toward the next base when the ball is hit
+    // Milestone R, step 7b2r2 (state.md 550; two levers, off: null and false). contactLead { at, per, walk }, each [off first, off second]: feet off
+    // the base at release for a runner who isn't stealing (Savant's leads), feet more for each foot his Baserunning adds to `lead`, and feet he
+    // walks until the ball is hit; it takes the place of lead + shuffle there (third base keeps them), never in a steal. fullGo: with two out and a
+    // full count, forced runners go with the pitch.
+    contactLead: null,
+    fullGo: false,
     chargeFt: 15,      // feet an outfielder must come in toward home to field a hit for it to count as charging it
     chargeGain: 0.3,   // seconds quicker his throw is then (momentum toward the infield)
     // Milestone R, step 7b2f2 (state.md 548; a lever, off: null). { from, to, least, most }: an outfielder's seconds from having a hit to starting
@@ -1234,7 +1240,8 @@
     steal: { min: [0.68, 0.78], full: [0.85, 0.92], rate: [0.067, 0.038], twoOut: 0.6, judge: 0.8, green: 0.42 },
     // Tag-ups (step 1.4): the lead runner goes when he judges his chance (B3.ball.tagupOdds, plus his own
     // Baserunning error) is at least this, from second or from third.
-    tagup: { need: { 2: 0.8, 3: 0.6 } },
+    // anyFly (step 7b2r2, state.md 550; a lever, off): he may tag on any fly an outfielder catches, one over 50 degrees up (PO) too.
+    tagup: { need: { 2: 0.8, 3: 0.6 }, anyFly: false },
     swing: {
       // A CPU hitter swings when the pitch looks to cross inside this line: feet from the edge of the zone
       // (below 0 inside), by balls (rows 0-3) and strikes (columns 0-2). He takes the corners early in the

@@ -325,6 +325,10 @@
       const lead = B.lead[i] + (inp.lead || 0); // Baserunning: a bigger lead (step 1.4)
       // Not stealing: his secondary lead, still moving toward the next base as the ball is hit (Session 6).
       let s0 = lead + B.shuffle[i], v0 = B.shuffleV;
+      // Milestone R, step 7b2r2 (BALL.contactLead, state.md 550; null: off): MLB's lead at release off first and second, plus his walk
+      // until the bat meets the ball. A stealing runner's start and the steal itself (stealMargin) never read it.
+      const CL = B.contactLead;
+      if (CL && CL.at[i] !== undefined) s0 = CL.at[i] + CL.per[i] * (inp.lead || 0) + CL.walk[i];
       if (going) {
         // He broke with the pitcher's first move: by contact he is well down the line at full speed.
         const tRun = T().STEAL.delivery + (pitch ? pitch.ms / 1000 : 0.4) - inp.jump;
@@ -337,6 +341,15 @@
     const late = mishitLate(contact);
     const batter = { from: 0, id: id, run: inp, going: false, s0: 0, v0: 0, box: boxTime(inp.speed, w.bats) + late, late: late, bats: w.bats };
     return { runners: out, batter: batter };
+  }
+
+  // Milestone R, step 7b2r2 (BALL.fullGo, state.md 550; off: false): with two out and a full count every forced runner goes with the pitch.
+  // It costs nothing (a strikeout ends the inning, a walk moves them up), so it isn't a steal: only a ball in play sees it.
+  function goers(g) {
+    if (!T().BALL.fullGo || g.outs !== 2 || g.balls !== 3 || g.strikes !== 2) return g.steal;
+    const out = (g.steal || []).slice(), f = forcedOn(g);
+    for (let i = 0; i < 3; i++) if (g.bases[i] && f[i] && !out.some((s) => s.from === i)) out.push({ from: i, runner: g.bases[i] });
+    return out.length ? out : g.steal;
   }
 
   // R2.3f5 (owner's choice, Dec 14): a mishit slows the batter out of the box. Seconds added to his start: BALL.mishitBox x (the
@@ -1362,6 +1375,7 @@
     steal: steal,
     stealOdds: stealOdds,
     tagup: tagup,
+    goers: goers,
     tagupOdds: tagupOdds,
     flight: flight,
     runTime: runTime,
