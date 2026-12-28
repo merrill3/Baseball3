@@ -2,7 +2,7 @@
 
 **One goal:** each pitcher's fastball, and each kind's step under his own fastball, are MLB's, with their spreads from pitcher to pitcher and inside a game. **Nothing at the bat is refitted.** Report in `state.md` section 552. Branch `claude/r24-07b2p`. Opus, medium. You are the only session changing `js/`.
 
-**Always on:** the base arm named in the dispatch message (550a's `l1.json`, or its successor).
+**Always on:** `tools/lib/audit/r24-07b2r3/arms/c1.json` (the base, 551a).
 
 **Read only:** `CLAUDE.md`; `docs/overhaul/part1-charter.md` 5.11; `state.md` 547e (all), 547d (all), 547c point 2; `tools/lib/audit/r24-07d/` (`play.sh`, `frame.py`, `split.py`, `spread.py`, `more.py`, `arms.sh`, `judge.py`, `kinds.py`, `out/`); `tools/lib/audit/r24arch/step547d.py`; in `js/core/tune.js` `PIT.velo`, each kind's share of the fastball, `MOVE.speedSd`, `PITCH.speedSd`, and where each is read. Copy scripts, don't rewrite. Remake 547d's tables of the fastball and the steps before you build: check, don't trust.
 
@@ -32,8 +32,8 @@
 | The table by kind (mean; 10th to 90th percentile) | 547c point 2 | *read* |
 | 2026 alone, every row above | | *read beside* |
 | **Told, then read (nothing tuned):** misses of 100 swings, all and by kind; strikeouts; walks; fouls | 25.3; 22.3; 8.5; base 25.2; 22.7; 8.3 | |
-| ... exit speed (mean, 90th percentile), launch and direction in the wrong place; homers; hits of 100 low balls; runs | base 1.0 2.6 4.5; 1.16; 28.4; 4.50 | |
-| Steals (tries, safe of 100); the runner rows of 550 | as the base | unmoved within their luck: **show why a faster pitch doesn't move them, or tell by how much** |
+| ... exit speed (mean, 90th percentile), launch and direction in the wrong place; homers; hits of 100 low balls; runs | base .8 2.3 3.4; 1.21; 28.6; 4.57 | |
+| Steals (tries, safe of 100); the runner rows of 551 | as the base | unmoved within their luck: **show why a faster pitch doesn't move them, or tell by how much** |
 | `whole.py`; `hitspread.py` | 1.4 | *read* |
 
 **Stop and ask** if a gate on speed can't be met without touching something on the "not yours" list, or if anything is off and you can't show why.

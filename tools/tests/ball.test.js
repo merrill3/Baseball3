@@ -386,6 +386,25 @@ module.exports = function (t) {
     assert.deepStrictEqual([sends(lev, 'CF'), sends(lev, 'SS'), sends(off, 'CF')], [true, false, false]);
   });
 
+  t.test('step 7b2r3 (lever, off): the outfielder turns before his throw home after a catch, and the runner reads it', () => {
+    const PT = { from: 30, to: 120, least: 0, most: 0.5 };
+    const env = (on) => setup({ bases: [null, null, 'AWY-SS'], tune: (B3) => { B3.tune.BALL.pickTurn = PT; B3.tune.BALL.catchTurn = on; } });
+    const off = env(false), lev = env(true);
+    // The center fielder's catch at 280 ft, from a start in front of it (his run goes away from home), behind it (toward home) or beside it.
+    const t = (e, from, start, pos, by) => { const at = [0, 280], F = {}, BL = e.B3.tune.BALL; ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF'].forEach((p) => { F[p] = [[0, 0, 0]]; }); F[pos] = [[0].concat(start)];
+      const play = { script: { t: 4, fielders: F, runners: [], ball: [[0, 0, 0, 3]], events: [] }, meta: { catchT: 4, back: [0, 0, 0], fielder: by || pos, free: { t: 4, at: at, pos: pos } } };
+      e.g.bases = [null, null, null]; e.g.bases[from - 1] = { id: 'AWY-SS', resp: 'HOM-SP', earned: true };
+      const p = e.B3.ball.tagupOdds(e.g, play, from); e.B3.ball.tagup(e.g, play, from); // his seconds to spare as he reads them; when the throw goes in the play
+      return [play.script.events.find((x) => x.e === 'throw').t, BL.playSd * Math.log(p / (1 - p))]; };
+    const late = (from, start, pos, by) => { const a = t(off, from, start, pos, by), b = t(lev, from, start, pos, by); return [0, 1].map((i) => +(b[i] - a[i]).toFixed(2)); };
+    assert.deepStrictEqual(late(3, [0, 240], 'CF'), [0.5, 0.5], 'running away from home: the play and the runner both have it');
+    assert.deepStrictEqual(late(3, [0, 320], 'CF'), [0, 0], 'coming in');
+    assert.deepStrictEqual(late(3, [40, 280], 'CF'), [0.33, 0.33], 'from the side, 90 degrees');
+    assert.deepStrictEqual(late(2, [0, 240], 'CF'), [0, 0], 'not to third');
+    assert.deepStrictEqual(late(3, [0, 240], 'SS'), [0, 0], 'not an infielder');
+    assert.deepStrictEqual(late(3, [0, 240], 'CF', 'LF'), [0, 0], 'not somebody who took it from the catcher of the ball');
+  });
+
   t.test('Speed: more infield hits and more extra bases', () => {
     const ifh = (speed) => rate(plays(setup({ run: { 'AWY-CF': { speed: speed } } }), grounders()), (x) => x.p.code === '1B' && INFIELD.indexOf(x.p.fielder) >= 0);
     more(ifh(31), ifh(23), 0.01, 'infield hits');

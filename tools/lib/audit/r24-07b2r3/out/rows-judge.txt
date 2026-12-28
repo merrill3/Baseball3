@@ -1,0 +1,42 @@
+
+first to third, a single: took it (by outs), out of 100 tries | by sprint speed, six steps | left center right
+  MLB    33.2 (28 29 42) out 2.0, error 0.4 | 22 25 31 37 40 44 | 16 37 44
+  l1     56.4 (51 51 65) out 3.3, error 0.4 | 29 42 52 61 69 76 | 36 62 70
+  c1     56.6 (51 52 65) out 3.2, error 0.4 | 29 43 51 63 68 76 | 37 62 70
+  today  64.5 (60 60 72) out 2.8, error 0.4 | 35 49 63 70 76 81 | 44 72 77
+
+second to home, a single: took it (by outs), out of 100 tries | by sprint speed, six steps | left center right
+  MLB    68.3 (46 58 90) out 3.1, error 0.5 | 55 61 69 71 74 79 | 62 76 66
+  l1     79.1 (68 69 93) out 1.9, error 0.4 | 60 71 78 83 86 90 | 73 83 81
+  c1     78.9 (65 70 93) out 1.9, error 0.4 | 60 69 78 83 86 89 | 73 83 80
+  today  88.1 (78 82 98) out 1.0, error 0.4 | 76 83 87 90 92 95 | 84 90 91
+
+first to home, a double: took it (by outs), out of 100 tries | by sprint speed, six steps | left center right
+  MLB    39.8 (26 33 55) out 7.1, error 0.6 | 21 26 37 44 54 58 | 37 54 33
+  l1     42.6 (33 33 57) out 4.9, error 0.5 | 15 27 38 48 54 59 | 44 57 32
+  c1     43.7 (34 34 57) out 4.2, error 0.5 | 16 29 38 48 56 63 | 44 59 34
+  today  44.5 (34 37 57) out 4.2, error 0.5 | 17 35 39 50 55 60 | 45 58 35
+
+third to home, a caught fly: took it (by outs), out of 100 tries | by sprint speed, six steps | left center right
+  MLB    80.4 (78 81) out 2.3, error 0.7 | 77 81 80 80 81 83 | 78 87 75
+  l1     67.4 (69 67) out 4.5, error 0.6 | 56 62 64 71 73 76 | 63 80 57
+  c1     73.0 (75 72) out 2.8, error 0.6 | 62 67 72 77 74 80 | 69 84 65
+  today  68.3 (69 68) out 3.1, error 0.6 | 54 64 66 70 75 77 | 65 79 60
+
+second to third, a caught fly: took it (by outs), out of 100 tries | by sprint speed, six steps | left center right
+  MLB    30.2 (38 26) out 3.7, error 0.6 | 24 26 30 31 35 36 | 8 36 43
+  l1     30.5 (31 30) out 6.0, error 0.5 | 21 26 28 33 33 39 | 5 40 46
+  c1     30.4 (30 31) out 5.9, error 0.5 | 21 26 29 32 35 38 | 5 40 46
+  today  29.1 (28 30) out 6.1, error 0.5 | 18 24 27 32 35 35 | 5 37 45
+
+a team-game: double plays, force outs and choices, sac flies, runs (the last for MLB is 4.45 by 24-26's own count)
+  MLB    0.728 0.849 0.265 nan
+  l1     0.553 0.682 0.223 4.593
+  c1     0.555 0.686 0.238 4.568 | against l1: +0.002 (0.003) +0.004 (0.009) +0.014 (0.002) -0.026 (0.031)
+  today  0.603 0.620 0.229 4.522 | against l1: +0.050 (0.008) -0.062 (0.009) +0.006 (0.007) -0.071 (0.042)
+
+steals a team-game off first, off second; safe of 100, the same; each season's tries | odds read with the new lead on and off: read, different; starts of runners off with the pitch: read, different
+  l1     0.647 0.115 | 78.9 76.5 | all 0.761, 78.5 safe | 0.715 0.818 0.780 0.731 | 54284, 0; 11246, 0
+  c1     0.639 0.113 | 79.0 77.3 | all 0.752, 78.8 safe | 0.675 0.815 0.785 0.731 | 53899, 0; 11396, 0
+  today  0.651 0.115 | 78.3 75.1 | all 0.767, 77.8 safe | 0.717 0.816 0.773 0.761 | 53167, 0; 5620, 0
+  luck: one season's spread (sd) in l1: tries 0.047, safe 1.7; so two sets of 4 seasons differ by up to 0.066 and 2.4 (two errors)
