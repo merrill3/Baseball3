@@ -1042,6 +1042,15 @@
     rollDecel: 17,     // ft/s per second a rolling ball slows in the infield (508, was 9.2: slow balls stop)
     turf: 10,          // ... and on the outfield grass, where the air's drag comes on top (521: at one rate for every speed, slow balls
                        // died 25 ft short of where MLB's are picked up and hard ones ran 25 ft too far)
+    // The ground (milestone R, step 7b2h2, state.md 553 and 557; null: off, the four numbers above). On: the ball keeps its spin from hop to
+    // hop, so only its slip against the ground costs it speed (the textbook's bounce: a solid ball that slides or grips), with bounceUp and
+    // bounceFric as they are; bounceOn, rollDecel and turf aren't read. spin: the topspin the bat's collision gave it, rpm: [level, per degree
+    // of launch, per degree of the bat's climb, per mph of exit speed], between spinEnds; loss: the share of its speed into the ground that
+    // every hop also takes from its speed forward; roll: ft/s per second it slows once it rolls, anywhere, with the air's drag on top.
+    // The arm's: { spin: [-5314, -158, 138.8, 53.9], spinEnds: [-6000, 9000], loss: 0.15, roll: 6 }.
+    // first: true (step 7b2f4, state.md 559 and 560): a liner's first bounce on the grass goes by this rule too, and grassOn, grassFric and
+    // grassFrom aren't read. Left out: that bounce keeps its own rule.
+    ground: null,
     wallBack: 0.1,     // share of speed a ball keeps bouncing off the wall. R2.3j3b3 (the architect's named setting, 6.3 item 1q; j3t's, state.md 324): 0.1, was 0.2
     maxTime: 12,       // seconds: a guard
     reach: 8.3,        // feet: a fielder can catch a ball this high (with a reach or jump; Session 21: was 8)
@@ -1182,7 +1191,9 @@
     // They lean toward a Lift hitter's pull side too (507): inf and of, the infield's and the outfield's share of the degrees a SD of his
     // Swing Path pulls his grounders (gb) and his balls in the air (air).
     own: { inf: 0.2, of: 0.2, gb: 1.94, air: 1.94 },
-    spot: { of: 17, inf: 7.5 }, // feet, one SD each way: where he happens to stand on this pitch (498)
+    // Feet, one SD each way: where he happens to stand on this pitch (498). of may also be [deep, across], one pair for all three outfielders,
+    // or a pair for each: { LF: [deep, across], CF: .., RF: .. } (step 7b2f4, a lever: state.md 560).
+    spot: { of: 17, inf: 7.5 },
     ofEffort: 0.55,    // share of an outfielder's top arm speed on a short throw after a hit, rising to all of it by
                        // throwFar (Statcast arm strength is his hardest throws; Session 7, provisional)
     halfway: 0.45,     // share of the way a runner goes on a fly ball that may be caught

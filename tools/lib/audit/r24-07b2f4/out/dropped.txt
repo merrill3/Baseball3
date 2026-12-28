@@ -1,0 +1,4 @@
+MLB's balls through our outfield, of 100, by launch 14 17 20 24 28 34 40 to 50: he had time and dropped it (BALL.miss) | caught
+  r1s  dropped  0.67  1.02  1.22  1.35  1.13  0.63  0.35 | caught  22.5  38.5  52.8  70.5  84.2  93.2  96.9
+  g2s  dropped  0.67  1.02  1.22  1.35  1.13  0.63  0.35 | caught  22.5  38.5  52.8  70.5  84.2  93.2  96.9
+  g3   dropped  0.70  1.08  1.31  1.39  1.08  0.59  0.33 | caught  23.6  40.6  56.2  73.4  86.7  94.3  97.6

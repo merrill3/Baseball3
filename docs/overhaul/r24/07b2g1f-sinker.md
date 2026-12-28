@@ -1,0 +1,18 @@
+# Step 7b2g1f: the bat's door, the sinker (paper; nothing in `js/`). Waits for a measuring seat (after 7b2r4)
+
+**One goal:** the door is shut on one contrast, left-handed hitters' sinkers by the pitcher's hand. Find its cause on MLB's swings or say plainly that there is none; then judge the door once more by the same rule. Paper only. Report in `state.md` section 562 (or the next free number). The 7b2g1d session carries it on, on `claude/r24-07b2g1b`. Opus, medium.
+
+**Why** (558b): the outside answer's framing check and my tests narrow the puzzle. With nothing held but the hitter, or with the place and speed against the pitcher's own fastball held, right- and left-handed hitters are mirror images on every kind but the sinker (+1.0 to +1.2 in; +2.05 in a matched box). 558's table A showed a gap in every kind because it held break and release point across hands that don't overlap.
+
+**Read only:** `state.md` 558 (parts 2 to 4), 558a, 558b; `docs/overhaul/r24/gemini/left-on-left-place.md` (the end); `tools/lib/audit/r24arch/lvl562.py`, `lvl562b.py`, `lvl562c.py` and their outputs (**remake them first: check, don't trust; say where they are wrong**, as you did with `rise558.py`).
+
+**Do**
+1. **Square my cut with yours.** Which of your holds makes the gap appear in every kind? Say which table is right for the engine's question, and whether (b), the share of a hand seen, still earns its place in m3 and m4 once the general gap is gone.
+2. **The sinker's four cells, MLB beside point m4:** place and direction, the 10th, 50th and 90th, by strikes (0, 1, 2), by side of the plate (five steps), by the pitcher's share of sliders and sweepers to that hand, and by bat speed against the hitter's own usual. *Is the miss left v left's, or left v right's (at the same place left-handed hitters meet right-handers' sinkers 1.19 in out, right-handed hitters meet left-handers' .39)?*
+3. **Candidates, each alone, each for both hands of hitter (never a number for one cell):** (a) what he is set for by the pitcher's mix to his hand (the slider share: .88 in for left-handed hitters, .35 for right); (b) the count (the gap is .56 with no strikes, 1.5 with one or two); (c) the swing itself at the same depth (.44 mph slower, .65 degrees less to pull); (d) **the same pitcher's sinker to each hand of hitter** (a left-hander's to left- and right-handed hitters, beside a right-hander's: it holds everything about the pitcher, and shows whether left-handers who throw sinkers to left-handers are a different sort: low slots, specialists; survivors named); (e) late movement (spin axis against movement); (f) where the sinker is thrown to each hand and what that does through (a) of 558.
+4. **The door once more, by the same rule:** the 63 gates by hand pair and the old 72, on six draws, 2026 beside; gate sizes as committed in 558. One point. Open, or shut and on what.
+5. **If it is shut on the same cell with no cause: stop there.** Say what building m4 with that cell wrong would cost in the game (how many swings in 100 it touches; what it does to left-handed hitters' line against left-handers: misses, fouls, direction, exit speed), so the architect can take the choice to the owner.
+
+**Rules:** percentiles beside every middle; measured or guess on every claim; no gate loosened; nothing fitted to one hand pair; out of sample on 2026; survivors named; seeds 104 to 107 only, never 449 to 452; base `tools/lib/audit/r24-07b2p2/arms/r1.json`; MLB's files stay outside the repository; checksum `7aa3cff8`.
+
+**Report** in 558's style; leave `docs/plan.md` and the map to the architect; merge nothing; no pull request. Message the architect in ten lines or fewer when done.

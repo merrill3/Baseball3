@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/user/Baseball3/tools/lib/audit/r24-07b2r2/rows50.py", line 5, in <module>
+    M=mlb(); vs={k:M[M.kind==k].v.quantile([0,.1,.25,.5,.75,.9,1]).values.copy() for k in KN}
+  File "/home/user/Baseball3/tools/lib/audit/r24-07b2r2/../r24-07b2r/both.py", line 7, in mlb
+    R=pd.read_pickle('/root/w9/m.pkl'); R=R[R.y.isin(ys)&(R.home_team!='COL')&(R.end>=0)&~R.bunt&~R.err&~R.dgr&R.la.notna()&R.ev.notna()].copy(); R['kind']=''; of=R.pos>=7; f=of&(R.outs<2)&R.events.isin(['field_out','sac_fly','sac_fly_double_play','double_play'])
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/pickle.py", line 220, in read_pickle
+    with get_handle(
+         ~~~~~~~~~~^
+        filepath_or_buffer,
+        ^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        storage_options=storage_options,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as handles:
+    ^
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/common.py", line 939, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/root/w9/m.pkl'

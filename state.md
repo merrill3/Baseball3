@@ -22714,6 +22714,277 @@ It retires what 547 listed. It refits the eight reaches (.88 to 1.36 of today's)
 5. **Next: 7b2g1e** (`docs/overhaul/r24/07b2g1e-door-check.md`, report 558, the same session): the three forms scored on 2026; the gates by hand pair; left against left's place, or its outside question with full tables; then the door again by the same rule.
 - **Checks after the merge:** paper only, nothing in `js/`; `gametest.js 1000 7` passed, checksum `7aa3cff8`.
 
+## 557. Step 7b2h2: the ground, built (`BALL.ground`, off), and the pitcher read again on the new ball. Every gate that judges passes. Of those that must hold, two miss: 16.1 more balls of 1,000 get through than in MLB (the gate is 16), and batters get to second too seldom on balls at 75 to 85 mph down the lines. The triples go from right to a third too many (Dec 28, 2026; a cloud session on `claude/r24-07b2h2`; one lever, off by default)
+**Verdict**
+1. **The ground is built as 553's n8**, one lever of four numbers. Off, the game is today's to the digit (`7aa3cff8`). On, MLB's balls read as n8 did in every row.
+2. **The four gates that judge all pass:** hits of the balls an infielder has, double plays by exit speed, who has the ball, and reach by feet. 🚩 *Reach passes with nothing to spare on MLB's balls (6 of 66 cells; the gate is 6). In the judged seasons it reads 4, the base 13.*
+3. **The pitcher:** starts .05 s late, as before. A foot to his side now counts as 1 foot, not 5. **So he needs no sideways limit of his own: the 5 stood in for a ball that died at his feet.** He has 64 of 1,000 (MLB 69; told 67).
+4. 🚩 **Two that must hold, miss.** *Balls through:* 209.7 of 1,000, MLB 193.6: 16.1 over at a gate of 16 (right-handers 17.4 over, left-handers 14.3; error about 1.3; 2026: 17.1). *Batters to second at the lines:* better at 60 to 75 mph and from 95 up, worse at 75 to 85 (53 of 100, base 59, MLB 69) and by 1 at 85 to 95. **I tuned nothing to mend them:** the loss may be set only on the clocks.
+5. 🚩 **The price in the seasons:** triples .126 to .184 a team-game (MLB .137), doubles 1.52 to 1.63 (1.58), runs +.14 (4.53 to 4.67). The extra triples are balls hit under 20 degrees up the middle and in the gaps, past our outfielders. *The spin does it, not the lighter roll (part 5).*
+6. **My pick: take `arms/g2.json` as the base, still off in the game, and send the outfielders to the gaps next.** The two misses and the triples are yours to rule on.
+
+**1. What was built.** `BALL.ground` (null: off). On, the ball keeps its spin from hop to hop, so only its slip against the ground costs it speed.
+| Number | Value | From |
+|---|---|---|
+| Topspin off the bat, rpm: at 0; per degree of launch; per degree of the bat's climb; per mph of exit speed | -5,314; -158; 138.8; 53.9, kept between -6,000 and 9,000 | A line through our own collision, as in 553 |
+| `loss`: share of its speed into the ground lost forward, times 1 plus the bounce | .15 | 553's two clocks |
+| `roll`, ft/s², plus the air | 6, everywhere | 553's ramp test (5.5 to 6.5) |
+
+- `bounceUp` and `bounceFric` stay. With it on, `bounceOn`, `rollDecel` and `turf` aren't read. 🚩 **That is three numbers idle, not 553's four:** the infield's 125 ft no longer sets the roll, but other code still reads it (which throws can be held, who takes a ball that stops).
+- **A liner's first hop on the grass keeps its own rule.** The spin that hop gives the ball is carried on from there.
+- **553's table made again first:** c1 and n8 come back within luck, not to the digit, because Savant's file now holds 101,509 low balls (553: 101,419) and that shifts the draws. The base r1 reads as c1 and the build as n8. *On 20,000 balls the build and 553's scratch copy differ by 1.1 ft at worst on the way and .45 ft at the stop (n8 rolled in steps of .01 s; mine is exact).*
+
+**2. MLB's low balls through our field** (2024 and 2025: 101,509; Montreal out; `out/each.txt`, `met.txt`, `gates43.txt`). r1 is the base, g1 the ground alone, **g2 the ground and the pitcher**.
+| Row | MLB | r1 | g1 | **g2** | *2026: MLB* | *r1* | *g2* | Gate |
+|---|---|---|---|---|---|---|---|---|
+| Place met, mean of seven soft cells, ft | 0 | -25 | -13 | **-13** | *0* | *-25* | *-14* | read |
+| Hits of 100 an infielder has, 60 to 70 mph | 10.3 | 26.0 | 10.4 | **8.8** | *10.0* | *23.4* | *9.4* | 2: pass |
+| ... 70 to 80 | 7.2 | 12.2 | 7.8 | **7.4** | *7.0* | *12.0* | *7.8* | pass |
+| ... 80 to 90 | 6.7 | 6.6 | 8.3 | **8.3** | *6.6* | *6.6* | *8.3* | pass |
+| ... 90 to 100 | 7.2 | 7.2 | 8.2 | **8.2** | *6.9* | *7.3* | *8.2* | pass |
+| ... 100 up | 8.9 | 8.9 | 7.4 | **7.4** | *8.2* | *9.6* | *7.6* | pass |
+| ... 40 to 60 | 18.3 | 35.3 | 28.4 | **20.9** | *18.6* | *32.7* | *20.2* | no gate |
+| Double plays of 100 chances, 40 to 60 mph | 11.0 | 5.6 | 10.0 | **11.7** | *9.3* | *6.3* | *12.9* | 5: pass |
+| ... 60 to 70 | 21.8 | 14.0 | 23.0 | **24.7** | *26.4* | *15.9* | *24.8* | pass |
+| ... 70 to 80 | 31.5 | 24.8 | 32.6 | **32.8** | *31.9* | *23.6* | *32.1* | pass |
+| ... 80 to 90 | 36.0 | 33.3 | 36.6 | **36.7** | *38.5* | *32.6* | *36.9* | pass |
+| ... 90 to 100 | 36.3 | 35.5 | 36.4 | **36.4** | *34.7* | *33.1* | *33.5* | pass |
+| ... 100 up | 32.2 | 28.9 | 27.7 | **27.7** | *29.9* | *27.3* | *26.4* | pass (-4.5) |
+| ... all | 31.8 | 28.4 | 31.1 | **31.3** | *31.5* | *27.1* | *30.2* | read |
+| The pitcher of 1,000 | 69 | 75 | 47 | **64** | *67* | *76* | *64* | 12: pass |
+| **Through of 1,000** | 193.6 | 177.2 | | **209.7** | *193.7* | | *210.8* | 16: 🚩 **misses by .1** |
+| ... right-handers; left-handers | 191.2; 196.9 | 175.8; 179.1 | 209; 211 | **208.6; 211.2** | *193; 194* | *178; 181* | *211; 211* | +17.4; +14.3 |
+| Hits of 100 low balls | 26.4 | 27.2 | 28.3 | **27.6** | *26.2* | *27.2* | *27.8* | read |
+| Infield hits of 1,000 | 71 | 95 | 74 | **66** | *68* | *93* | *67* | read |
+| Hard steep balls an infielder has, of 100 (90 up, -30 to -15) | 90 | 94 | 79 | 🚩 **79** | *90* | *95* | *79* | read |
+
+**Who has it first, of 100**
+| mph | | P | C | 1B | 2B | 3B | SS | Through |
+|---|---|---|---|---|---|---|---|---|
+| 40 to 50 | MLB | 40.5 | 12.9 | 13.5 | 6.0 | 20.2 | 6.8 | .1 |
+| | r1 | 64.7 | 24.3 | 7.1 | .3 | 3.6 | .1 | 0 |
+| | **g2** | 49.7 | 0 | 24.3 | 1.6 | 23.0 | 1.4 | 0 |
+| 50 to 60 | MLB | 34.5 | 5.6 | 13.1 | 11.1 | 24.3 | 10.9 | .5 |
+| | r1 | 50.5 | 9.5 | 16.6 | 2.7 | 18.3 | 2.3 | 0 |
+| | **g2** | 28.7 | 0 | 24.0 | 9.8 | 30.1 | 7.4 | 0 |
+| 60 to 70 | MLB | 17.8 | .9 | 15.5 | 19.7 | 24.9 | 19.6 | 1.6 |
+| | r1 | 18.0 | 1.3 | **26.3** | **12.4** | **31.3** | **10.8** | 0 |
+| | **g2** | 13.3 | 0 | 19.7 | 21.7 | 25.7 | 19.3 | .3 |
+| 70 to 80 | MLB | 7.6 | .1 | 16.3 | 22.2 | 26.5 | 23.1 | 4.1 |
+| | r1 | 6.4 | .1 | **22.0** | 20.4 | 31.1 | **18.0** | 1.9 |
+| | **g2** | 6.7 | 0 | 16.5 | 25.0 | 24.5 | 23.9 | 3.4 |
+| 80 to 90 | MLB | 3.7 | 0 | 14.4 | 22.9 | 22.8 | 24.8 | 11.4 |
+| | r1 | 3.9 | 0 | 17.2 | 22.2 | 25.1 | 22.1 | 9.6 |
+| | **g2** | 4.1 | 0 | 14.0 | 23.8 | 20.6 | 25.2 | 12.3 |
+| 90 to 100 | MLB | 3.1 | 0 | 10.1 | 22.1 | 16.1 | 24.5 | 24.1 |
+| | r1 | 3.2 | 0 | 11.0 | 23.4 | 16.3 | 24.5 | 21.6 |
+| | **g2** | 3.3 | 0 | 10.1 | 21.8 | 14.5 | 23.6 | 26.8 |
+| 100 up | MLB | 2.7 | 0 | 6.2 | 19.7 | 10.4 | 21.6 | 39.4 |
+| | r1 | 1.7 | 0 | 7.1 | 20.9 | 9.6 | 21.8 | 38.9 |
+| | **g2** | 1.8 | 0 | 6.8 | 19.0 | 9.2 | 20.1 | 43.2 |
+
+*The gate (each infielder within 5 of 100, from 60 mph up) passes everywhere; the worst is first base, 4.2 over at 60 to 70. The base was up to 10.8 off; bold is outside the gate.* 🚩 **Our catcher has no low ball at all on the new ground** (MLB 13 of 100 at 40 to 50 mph, 6 at 50 to 60); first base has them.
+
+**Feet from home where an infielder has it** (10 25 **50** 75 90; in brackets his share of the cell's balls)
+| Cell (mph, launch) | MLB | r1 | **g2** |
+|---|---|---|---|
+| 50 to 60, -30 to -15 | 91 101 **112** 124 132 (82) | 67 71 **77** 83 88 (53) | 84 90 **100** 110 122 (82) |
+| 50 to 60, -15 to -5 | 97 106 **116** 126 137 (92) | 73 79 **86** 92 97 (78) | 82 90 **97** 106 113 (82) |
+| 60 to 70, -30 to -15 | 98 111 **123** 133 141 (89) | 80 86 **92** 99 104 (86) | 93 102 **112** 121 128 (89) |
+| 60 to 70, -15 to -5 | 103 116 **127** 137 144 (90) | 85 92 **100** 107 113 (90) | 94 102 **113** 123 130 (89) |
+| 70 to 80, -30 to -15 | 101 113 **124** 135 143 (92) | 89 95 **103** 109 116 (93) | 96 105 **117** 127 135 (91) |
+| 70 to 80, -5 to 5 | 111 122 **137** 148 154 (91) | 101 111 **122** 132 141 (91) | 102 112 **123** 133 142 (89) |
+| 80 to 90, -15 to -5 | 111 121 **135** 146 153 (89) | 99 107 **118** 128 137 (94) | 103 113 **124** 135 143 (87) |
+| 90 up, -30 to -15 | 111 124 **136** 146 154 (90) | 105 115 **126** 135 144 (94) | 107 118 **130** 139 147 (79) |
+| 90 up, -15 to -5 | 115 127 **141** 150 156 (77) | 106 117 **129** 138 147 (85) | 108 120 **131** 141 150 (72) |
+| 90 up, -5 to 5 | 115 128 **144** 151 156 (61) | 109 121 **134** 144 152 (59) | 109 121 **133** 144 152 (61) |
+
+- **The survivors:** these are balls an infielder has, not every ball. In the soft cells g2's share is now MLB's or near it, so those rows compare like with like; r1's top row was the longer half of its balls. At 90 up and steep, g2's infielders have 79 of 100 and MLB's 90, so its true gap is larger than the feet say.
+- **Still 10 to 14 ft short on flat and quick balls, with any ground:** ours takes the ball at the first point he can, as 553 said. *Why is still a guess.*
+
+**Reach: outs of 100 by feet from his spot, less MLB** (middles; bold is past 8)
+| | -25 | -20 | -15 | -10 | -5 | 0 | 5 | 10 | 15 | 20 | 25 | Past 8 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Third, 90 up: r1 | +6 | **+14** | **+9** | +8 | +2 | -1 | +5 | **+9** | **+16** | **+16** | **+13** | 6 |
+| ... **g2** | -8 | +1 | +2 | +3 | -4 | -2 | -1 | +1 | **+11** | -1 | **-9** | 3 as read |
+| Third, 98 up: r1 | 0 | +6 | 0 | -1 | +2 | -6 | -2 | +8 | **+14** | +7 | +1 | 2 as read |
+| ... **g2** | -3 | +6 | +2 | -7 | -3 | -3 | -3 | +2 | +8 | +2 | 0 | 1 as read |
+| Short, 90 up: r1 | **+10** | **+14** | +6 | +4 | +2 | +1 | -1 | 0 | +3 | +6 | **+10** | 3 |
+| ... **g2** | **+11** | **+9** | +4 | +5 | 0 | +1 | 0 | -2 | +2 | +2 | -2 | 2 |
+| Short, 98 up: r1 | +4 | +5 | **+9** | +3 | +1 | -2 | -1 | +1 | +1 | +7 | +6 | 1 |
+| ... **g2** | +2 | -1 | +5 | +1 | 0 | -3 | -2 | 0 | -1 | +4 | -6 | 0 |
+| Second, 90 up: r1 | **+17** | **+10** | +5 | +3 | 0 | -1 | 0 | 0 | 0 | -1 | -2 | 2 |
+| ... **g2** | +3 | +7 | +3 | 0 | +1 | -5 | 0 | 0 | -1 | -2 | -4 | 0 |
+| Second, 98 up: r1 | **+11** | +5 | +2 | +2 | -7 | -4 | -3 | +1 | +2 | +3 | -4 | 1 |
+| ... **g2** | +2 | +3 | +1 | 0 | -7 | -7 | -3 | 0 | -2 | +1 | -2 | 0 |
+| *First, 90 up (read):* r1 | **+18** | **+19** | **+16** | **+11** | -6 | -6 | -7 | -5 | **-13** | -5 | **-21** | 6 |
+| ... **g2** | +4 | **+9** | +4 | -2 | **-10** | -7 | **-11** | -7 | **-16** | **-13** | **-22** | 6 |
+| *First, 98 up (read):* r1 | +3 | **+12** | **+9** | +7 | -4 | -8 | -7 | -3 | **-9** | -6 | -5 | 3 |
+| ... **g2** | +4 | +7 | +7 | +2 | -7 | **-12** | **-9** | -8 | **-13** | -3 | -7 | 3 |
+
+- **Third, short and second together: 15 of 66 for the base, 3 for g1, 6 for g2.** "As read" counts a cell that rounds to 8 but is a little over. The pitcher barely touches these balls: g1's 3 and g2's 6 differ mostly by the luck of the draws, so take it as "3 to 6". On 2026 the three have 18 in the base and 10 in g2 (one season, about twice the luck, and no gate).
+- 🚩 **First base is the other way round:** too much toward second base is mended (+19 to +9), and too little toward the line and straight on is bared (to -22). It goes to the infield's second pass.
+
+**Through by direction** (of 100, by 6 degrees from the left line, less MLB)
+| | -48 | -42 | -36 | -30 | -24 | -18 | -12 | -6 | 0 | 6 | 12 | 18 | 24 | 30 | 36 | 42 | Past 6 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Right: MLB | 27 | 9 | 13 | 22 | 11 | 6 | 22 | 40 | 18 | 5 | 14 | 42 | 51 | 38 | 45 | 66 | |
+| r1 | -7 | +3 | +2 | -2 | -5 | +1 | +3 | -10 | -8 | +1 | +7 | -2 | -13 | -6 | -8 | -10 | 7 |
+| **g2** | +1 | +6 | +6 | +3 | -4 | +2 | +9 | -5 | -8 | +1 | +9 | +3 | -8 | -3 | -3 | -6 | 5 |
+| Left: MLB | 78 | 57 | 30 | 25 | 38 | 24 | 10 | 9 | 26 | 31 | 14 | 6 | 18 | 28 | 13 | 20 | |
+| r1 | -29 | -12 | -7 | -7 | -6 | +2 | -1 | -2 | -4 | 0 | -1 | 0 | -2 | -5 | +1 | +1 | 4 |
+| **g2** | -13 | -6 | -2 | -5 | -5 | +4 | -2 | -3 | 0 | +6 | 0 | 0 | +3 | 0 | +5 | +7 | 2 |
+
+- **Told and got on MLB's balls (g2):** the pitcher 67, got 64; through 205 and 210 (right, left), got 209 and 211; hits of 100 low balls 27.8, got 27.6; infield hits 70, got 66; reach cells 5, got 6. *Wrong: I told his feet aside as 2.5, and got 1.*
+- Steps past 6 off fall from 11 to 7. 🚩 **But 15 of 64 steps (bases empty 7, runners on 8) are farther from MLB than the base's by more than 2, the worst by 7,** so 543's "no worse than the base" doesn't hold step by step.
+- **Hits of 100 by launch, less MLB** (from -25 -10 -3 0 2 4 6 8): r1 +3.8 -5.2 +2.6 +2.3 -1.2 -2.9 -3.2 0; **g2 +7.1 +3.3 +.9 +.1 -2.9 -3.7 -3.5 -.1**. *Steep balls are the worse part.*
+- **Outs of 1,000** (pitcher, first, second, third, short): MLB 58 107 191 159 198; r1 58 132 176 161 172; **g2 59 115 192 150 191**.
+- **The two clocks:** off by .09 s on the hard cells (base .21). 🚩 Steep hard balls (100 up, -30 to -20) still come .35 s too soon, as in 553. That is the balls an infielder should have and doesn't (79 of 100, MLB 90), and part of the 16. *Known, no cause found; I didn't go past it.*
+
+**3. The pitcher's refit** (one, on his share of balls by exit speed and by feet from the mound, 45 cells; `out/pfit.txt`, `pfit-fine.txt`)
+| Misfit (in brackets: from 50 mph up) | A foot aside counts 1 | 1.25 | 1.5 | 2 | 5 |
+|---|---|---|---|---|---|
+| Starts 0 s late | 109 (43) | 108 (42) | 108 (42) | 120 (48) | |
+| **.05** | **105 (39)** | 106 (40) | 110 (44) | 123 (51) | 229 (202) |
+| .10 | 144 (78) | 150 (84) | 160 (88) | 165 (97) | |
+| .15 | 176 (104) | 182 (109) | 184 (114) | 189 (123) | |
+
+| Of 100 going there he has, by feet from the mound | 0 | 2 | 4 | 6 | 8 | 11 | 15 |
+|---|---|---|---|---|---|---|---|
+| Under 50 mph: MLB, g2 less MLB | 72 +20 | 77 +12 | 71 +17 | 61 +24 | 58 +29 | 48 +33 | 39 +21 |
+| 50 to 60 | 72 -4 | 67 0 | 64 -1 | 52 +8 | 47 +3 | 37 +2 | 34 -11 |
+| 60 to 70 | 46 -1 | 53 -3 | 41 +2 | 33 -3 | 26 +3 | 19 -3 | 13 -5 |
+| 70 to 80 | 27 +1 | 30 -1 | 24 +4 | 25 -3 | 15 +1 | 9 -1 | 5 -2 |
+| 80 to 90 | 14 +7 | 15 +4 | 15 +1 | 13 +1 | 8 +2 | 4 +2 | 2 -1 |
+| 90 to 98 | 11 +3 | 10 +3 | 12 +1 | 8 +1 | 6 +1 | 4 0 | 2 -1 |
+| 98 up | 8 -2 | 9 -1 | 9 -3 | 7 0 | 4 -1 | 3 -1 | 1 0 |
+
+*He fits from 50 mph up. Under 50 he has 12 to 33 too many of 100, where MLB's catchers have theirs. No late start at all reads nearly as well (109), so the .05 isn't proven.*
+
+**4. The outfield** (MLB's balls to MLB's outfielders; `out/out.txt`)
+| Batters to second of 100 hits, at 60 75 85 95 105 mph up | MLB | r1 | **g2** |
+|---|---|---|---|
+| **At the lines (38 degrees up)** | 62 69 70 77 87 | 83 59 55 61 72 | 72 **53 54** 66 82 |
+| 32 to 38 | 14 9 8 10 18 | 47 16 8 8 17 | 25 7 7 11 23 |
+| The gaps (12 to 24) | 3 1 1 7 21 | 13 3 4 9 23 | 4 2 4 🚩 **13 28** |
+| Center | 3 0 1 3 9 | 26 5 5 5 10 | 11 2 3 6 12 |
+| All | 22 14 12 13 19 | 42 15 12 11 18 | 28 12 10 13 22 |
+
+- **The gate at the lines misses in two of five steps** (-16 against -10 at 75 to 85; -16 against -15 at 85 to 95). The five together are nearer: 12 off on average, the base 15.
+- **Triples of 100 hits on low balls** (left line, gaps, right line): MLB .8 .4 8.7; r1 .2 .5 3.6; **g2 .3 1.3 7.4**. The right line is mended; the gaps are bared.
+- Where he has it (feet, 10 25 **50** 75 90): at 95 to 105, r1 240 255 **271** 288 306, g2 249 261 **276** 295 327; at 105 up, 254 268 **284** 306 338 and 258 271 **288** 316 352. *The middle moves 5 ft and the 90th 14 to 21: it's the balls past him that changed. MLB's written places aren't trusted for depth.*
+
+**5. What a liner does on the new ground** (launch 10 to 28; `out/liner.txt`). Its first hop is the same; from there it keeps its spin and runs.
+| Launch, mph | | Seconds till an outfielder has it, 10 25 **50** 75 90 | To second of 100: lines; gaps; center | Triples of 100 |
+|---|---|---|---|---|
+| 10 to 14, 85 to 95 | r1 | 2.90 3.15 **3.45** 3.80 4.20 | 54; 4; 3 (MLB 71; 2; 2) | .0 (MLB .4) |
+| | **g2** | 2.85 3.05 **3.35** 3.70 4.15 | 60; 6; 5 | .6 |
+| 10 to 14, 95 to 105 | r1 | 2.65 2.85 **3.15** 3.65 4.40 | 62; 15; 6 (83; 14; 6) | .7 (1.1) |
+| | **g2** | 2.60 2.80 **3.10** 3.65 **5.45** | 74; 23; 10 | 2.3 |
+| 10 to 14, 105 up | r1 | 2.50 2.70 **3.06** 4.40 5.58 | 74; 40; 18 (88; 38; 18) | 2.5 (2.1) |
+| | **g2** | 2.46 2.66 **3.00** 5.09 5.70 | 86; 47; 22 | 3.3 |
+| 14 to 20, 95 to 105 | r1 | 2.80 3.10 **3.86** 5.07 5.67 | 79; 52; 35 (85; 51; 37) | 3.3 (3.3) |
+| | **g2** | 2.80 3.10 **4.15** 5.43 5.90 | 83; 55; 37 | 5.3 |
+| 20 to 28, 95 to 105 | r1 | 4.39 4.86 **5.26** 5.63 5.92 | 95; 96; 95 (90; 96; 96) | 9.6 (10.1) |
+| | **g2** | 4.40 4.89 **5.28** 5.66 5.95 | 95; 96; 95 | 10.4 |
+
+- **One in front of him he has .05 to .10 s sooner; one past him runs much longer.**
+- **The spin or the roll?** At 10 to 14 degrees and 95 to 105 mph, triples of 100: base .7; a light roll alone 1.0; **spin and loss with our old roll 1.9**; all of it 2.3. At 14 to 20: 3.3, 3.6, **5.3**, 5.3. *So a heavier roll wouldn't mend the triples. ("A light roll" here is 553's other one, 5.5 and rising with speed, not the 6.)*
+
+**6. The judged seasons** (537 to 540, once; a team-game; the change's error is from seed to seed). Told after the one try on 104 to 107. That try's changes are beside; the second try wasn't used.
+| Row | MLB | r1 | **g2** | Change (error) | By seed | Told | The try |
+|---|---|---|---|---|---|---|---|
+| Infield hits | .783 | 1.034 | **.772** | -.261 (.008) | -.28 -.25 -.25 -.27 | -.28 | -.278 |
+| Singles | 5.360 | 5.423 | **5.346** | -.077 (.013) | -.05 -.06 -.09 -.11 | -.11 | -.115 |
+| Doubles | 1.578 | 1.517 | **1.633** | +.116 (.013) | +.15 +.09 +.10 +.13 | +.09 | +.086 |
+| Triples | .137 | .126 | 🚩 **.184** | +.059 (.004) | +.05 +.07 +.06 +.06 | +.06 | +.061 |
+| Double plays | .728 | .548 | **.584** | +.036 (.004) | +.04 +.02 +.04 +.03 | +.06 | +.056 |
+| Runs (read only) | 4.45 | 4.527 | **4.669** | +.142 (.022) | +.20 +.15 +.09 +.12 | +.10 | +.113 |
+| Homers (read only) | 1.144 | 1.197 | **1.199** | +.003 (.005) | -.01 0 +.01 +.01 | same | +.003 |
+| Strikeouts; walks | 8.41; 3.09 | 8.91; 3.25 | **8.93; 3.22** | +.02 (.02); -.04 (.02) | +.01 +.02 -.02 +.07; +.01 -.03 -.05 -.07 | same | -.07; +.03 |
+| Hits of 100 low balls | 26.6 | 28.6 | **29.3** | +.66 (.06) | +.69 +.71 +.76 +.50 | | +.61 |
+| Through of 1,000 | 193.7 | 193.9 | 🚩 **224.1** | +30.2 (.6) | +32 +30 +30 +29 | +31 | +30.8 |
+| The pitcher of 1,000 | 68 | 76 | **64** | -12.2 (1.1) | -12 -9 -13 -14 | | -13.1 |
+| Fouls of 100 touched; exit speed | 50.8; 88.4 | 51.9; 88.6 | **51.8; 88.6** | -.09 (.02); 0 (.04) | | same | -.04; +.03 |
+
+| Of 1,000 team-games, by launch under 10; 10 14 20 28 45 up; all | MLB | r1 | **g2** |
+|---|---|---|---|
+| Triples | 17 15 31 43 23 1; 130 | 11 14 35 45 21 0; 126 | **29 29 55** 49 23 0; 184 |
+| Doubles | 279 209 459 453 133 21; 1,554 | 247 211 498 424 124 13; 1,517 | 314 243 504 430 129 12; 1,633 |
+
+- **Told and got.** Right: infield hits, triples, balls through, and what stays the same. A little low: doubles and runs, each by about two errors. **Too high: double plays** (+.06 told, +.036 got). *Before the try I told triples +.01, doubles +.04 and runs +.03, all far too low: I counted only balls under 14 degrees and forgot that liners run too.*
+- **Reach cells past 8 in the seasons** (third, short, second; of 66): 13 to **4**. First base: 12 and 12 of 22.
+- 🚩 **Two faults were cancelling.** In our seasons the base lets 194 of 1,000 through, MLB's number to the digit. On MLB's own balls it lets 177. So our own low balls are harder to field than MLB's by about 15 of 1,000 (194 against 177; 224 against 210), and a slow ground hid it.
+
+**7. The 15 step places of the cutters, sweepers and splitters** (the base on 537 to 540, mean of four, less MLB; `out/gates-r1.txt`): **all 15 pass**, told 13 to 15.
+| | 10th | 25th | 50th | 75th | 90th |
+|---|---|---|---|---|---|
+| Cutter (gate) | +.07 (.48) | -.01 (.23) | -.08 (.23) | +.07 (.20) | -.21 (.43) |
+| Sweeper | -.21 (.43) | -.05 (.33) | -.02 (.35) | -.09 (.39) | -.14 (.31) |
+| Splitter | -.10 (.67) | +.15 (.77) | +.19 (.45) | -.13 (.49) | -.15 (.49) |
+
+*Of all 55 gates one fails: the middle reliever's four-seamer, 555's known miss.*
+
+**8. A thing I found: the spin line isn't our collision.** In our own games the line gives less topspin than the bat's collision in the same swing: 613 rpm less in the middle at -15 to -5 degrees (10 25 75 90: -1,792 -1,229 -266 -45), 846 at -30 to -15 (-2,023 -1,470 -493 -291), 382 at -5 to 5 (-1,605 -1,001 -35 +169). *Why, I think: our topped balls lose more exit speed than the collision says, and the line reads that exit speed.* I kept the line: a ball then flies the same whether MLB hit it or we did, and it's what n8 was judged on. With the collision's own spin our grounders would be quicker still, and more would get through.
+
+**9. The gates in one place**
+| Gate | Result |
+|---|---|
+| Judge: reach, third, short and second, 6 of 66 or fewer | **Pass, exactly 6** |
+| Judge: double plays, each step within 5 | **Pass** (worst -4.5, 100 up) |
+| Judge: who has it from 60 up, each infielder within 5 | **Pass** (worst +4.2) |
+| Judge: hits of 100 an infielder has from 60 up, within 2 | **Pass** (worst +1.6 and -1.5) |
+| Judge: the pitcher within 12 | **Pass** (-5) |
+| Hold: through within 16 | 🚩 **Misses** (+16.1; right +17.4, left +14.3) |
+| Hold: to second at the lines, no worse | 🚩 **Misses** at 75 to 85 and, by 1, at 85 to 95; better in the other three |
+| Hold: 543's gates no worse than the base | **Mixed:** cells past the line fall (24 to 15 of 88; steps 11 to 7), but 15 of 64 steps are worse by more than 2 |
+
+**Decisions** (each Claude's default)
+1. **One lever, `BALL.ground`, holding all its numbers.** *Off is one word, and the four can't be half on.*
+2. **The pitcher at .05 s and 1.** *The best of the grid, and the plainer model: no limit of his own. The number under him isn't fitted to his total.*
+3. **No second refit and no second try,** though the pitcher under 50 mph and the triples asked for one. *The first is the catcher's, the second the outfielders'.*
+4. **The loss stays .15** though the balls through miss by a hair. *A bigger loss would mend it, and that is the fit you forbade.*
+5. **The line for the spin, not the collision's own** (part 8).
+6. **A liner's first hop keeps its own rule.** *It was measured on liners; n8 was too.*
+7. **The roll solved exactly, not in steps.** *Faster, and the same within .45 ft.*
+
+**Not sure of**
+- **The balls through:** 16.1 with an error of 1.3 is neither a clear pass nor a clear miss. 2026 leans to a miss (17.1).
+- **Reach's 6 of 66** could be 3 or 8 on another draw.
+- **How much spin a real grounder has:** nobody has measured it in public that 553 could find. Part 8 makes it matter more.
+- **Why the steep hard ball comes too soon:** no cause found.
+- **Whether outfielders alone mend the triples:** they were near right (126, MLB 130) while the ball died in the grass. I think so, because the extra ones are where ours lets a ball past; I haven't tested it.
+
+**Checks** (levers off). `gametest.js 1000 7`: all checks passed, **checksum `7aa3cff8`**. `test.js`: all tests passed (382). `boot-check.js` passed, no console errors at either size. With g2's levers on, `gametest.js 1000 7` passes too (checksum `652d7e3e`). `calibrate.js` and `seasontest.js` not run: the game as played is unchanged. MLB's files and the packages stay outside the repository.
+
+**How to read it again:** `tools/lib/audit/r24-07b2h2/`: `plan.md` (what I told, and when), `arms/` (r1, g1, g2), `toss.sh` and `field.sh`, `pfit.py`, `read.sh`, `liner.py`, `spinread.js`, `judge.sh`, `seasons.py`, `extra.py`. Tables in `out/`.
+
+**Next, for the architect**
+1. **Rule on g2 with its two misses.** My pick: the base, off in the game.
+2. **The outfielders to the gaps, next:** the triples (.184), the doubles in the gaps and most of the runs wait on it.
+3. **The infield's second pass:** first base toward the line, and the steep hard ball.
+4. **The catcher on a dead ball in front of the plate:** ours never has one now; MLB's have 13 of 100 at 40 to 50 mph.
+5. **Our own low balls** are about 15 of 1,000 harder to field than MLB's. I'd put it beside the bat's door.
+6. `ARCHITECTURE.md` has no line for the lever yet; I left it with the plan and the map.
+
+**A prompt for the next session, if you agree:** *"Read `state.md` 557 and the ruling on it. Base: `tools/lib/audit/r24-07b2h2/arms/g2.json`. On paper: where MLB's outfielders go to cut off a hard ball in the gaps, beside ours, on the new ground. Judge on batters to second and to third by direction and exit speed; tell sizes first; fit nothing to runs."*
+
+`docs/plan.md` and the map are left for the architect. Branch: `claude/r24-07b2h2`.
+
+### 557a. The architect's ruling on 557: accepted as built. The ground is right where it was wrong (soft grounders, double plays, infield hits, who has the ball), and what it bares is now the next work: outfielders in the gaps, and the hard steep ball. By the rule written before it, g2 isn't the base until the outfielders' step (Dec 28, 2026)
+**My numbers first** (written before my replay, g2 less r1 on seeds 104 and 105): triples +.05 to +.07; doubles +.09 to +.15; double plays +.02 to +.05; runs +.09 to +.20; hits of 100 low balls +.5 to +.8; singles -.05 to -.11; strikeouts, walks, homers the same.
+**Got** (`quick543.py`, my own code): triples **+.058, +.059**; doubles +.13, +.04; double plays +.04, +.05; runs +.13, -.01; hits of 100 low balls +.6, +.3; **singles -.17, -.18** (soft low singles -.28, harder low ones +.22, liners' -.10: they became doubles and triples); strikeouts and walks the same. *Triples and double plays as the builder read them. Singles fell twice what was told on my seeds (the builder's try on 104 to 107: -.115; judged -.077): seed families differ more than one family's error says.*
+1. **Accepted as built: `BALL.ground`, off.** The underlying measures, on MLB's own balls, none of them fitted: soft grounders met 13 ft short of MLB's (25); hits of 100 balls an infielder has at 60 to 70 mph 8.8 (MLB 10.3; base 26.0); double plays by exit speed within 3 of 100 below 100 mph; each infielder's share within 4.2 of 100 from 60 mph; reach cells past 8: 15 to 6 of 66 (seasons 13 to 4). **The pitcher needed no sideways limit of his own:** 543's "a foot aside counts 5" stood in for a ball that died at his feet.
+2. 🚩 **Two that must hold, miss, and stay misses** (no gate loosened): balls through the infield 16.1 of 1,000 over MLB (gate 16; 2026: 17.1), and batters to second at the lines at 75 to 95 mph (53 and 54 of 100; MLB 69 and 70; base 59 and 55).
+3. 🚩 **g2 is not the base yet** (Claude's default, by the rule written in 553a's brief: "the gaps at 95 up no more than 6 over, or the outfielders' step comes first"; they read 6 and 7 over). **It is the ball for the field's steps** (the outfielders, the infield's second pass, the runners): they can't be measured on a ball that dies in the grass. The base for everything else stays r1 until the outfielders' build lands and g2 is judged whole with it. *In seasons g2 alone reads triples .184 a team-game (MLB .137) and runs 4.67 (the band ends at 4.54): told, and not to be tuned away.*
+4. **Faults that were cancelling, bared** (the builder's, taken): (a) **outfielders and a hard low ball:** doubles and triples matched because the ball was slow *and* ours let it past; now the gaps read 13 and 28 of 100 to second (MLB 7 and 21) and low-ball triples in the gaps 1.3 of 100 (.4). *It is the carried spin after a liner's first hop, not the lighter roll.* → **7b2f3, on paper, now.** (b) **Our own low balls are about 15 of 1,000 harder to field than MLB's** (194 through in our seasons on the old ground was MLB's number; on MLB's balls the same field let 177 through) → 7b2g2, hard contact. (c) **The catcher has no ball in front of the plate** (MLB's have 13 of 100 at 40 to 50 mph): the pitcher takes them → the infield's second pass. (d) **First base:** too much toward second is mended (+19 to +9), too little toward the line is bared (to -22) → the same pass, with 543c.
+5. 🚩 **No cause, twice now (553, 557): the hard steep ball.** At 90 mph up and -30 to -15 degrees ours has 79 of 100 fielded, MLB 90; at 100 up and -30 to -20 it comes .35 s too soon; it is most of the 16 through. The loss per hop can't mend it without killing soft chops. **By the owner's rule this goes outside: question 6, `docs/overhaul/r24/gemini/hard-steep-grounders.md`.**
+6. **Logged:** the spin line gives 400 to 850 rpm less topspin than our own collision on the same swing (the builder kept the line, so MLB's balls and ours fly alike: right, and it is another reason question 6 asks how much spin a topped ball has); the .05 s of the pitcher's late start isn't proven; 15 of 64 of 543's steps are farther from MLB than the base by more than 2 (the worst 7), though the count past 6 falls from 11 to 7.
+7. **The 15 step places of cutters, sweepers and splitters all pass on r1** (555a's open point: closed).
+- **Checks after the merge** (levers off): `test.js` all tests passed (382); `gametest.js 1000 7` passed, **checksum `7aa3cff8`**; boot check passed. `ARCHITECTURE.md` has the lever's line.
+- **Order now:** on paper, **7b2f3, the outfielders and a hard low ball** (`07b2f3-outfield-gaps.md`, report 559) beside **7b2g1e, the bat's door check** (558) · then the engine build the first of them opens (the outfielders' build, judged whole with g2; or the bat's last try) · on paper after: 7b2r4, the runner's clock and choice · 7b2o, the census · the infield's reach, second pass (with question 6's answer) · the builds they open.
+**Told for 7b2f3** (mine, before it): our outfielder goes to the nearest point of the ball's path he can reach in time, and a ball he can't cut off he chases from behind; MLB's will read .2 to .4 s sooner to a hard ball in the gaps at the 75th and 90th percentile and about the same at the middle; a deeper cut-off line alone mends about half of the gaps and none of the lines; the lines want the ball itself (side spin on the ground, or the corner). *Each a guess until 559.*
+
 ## 558. Step 7b2g1e: the bat's door, checked once more. The rise is real and carries the kinds; the door is shut, on one cell: left-handers' sinkers against left-handers (Dec 28, 2026; `claude/r24-07b2g1b`; paper only, nothing in `js/`)
 
 **Verdict**
@@ -22851,3 +23122,768 @@ It retires what 547 listed. It refits the eight reaches (.88 to 1.36 of today's)
 
 **Checks.** Nothing in `js/` changed; `gametest.js 1000 7` all checks passed, **checksum `7aa3cff8`** (with your 554a merged in). `test.js`: all tests passed (382). The browser check wasn't run (no game file changed). No season was run. MLB's files stay outside the repository.
 **How to read it again** (`r24-07b2g1e/`; `. ../r24-07b2g1d/env.sh` first): `grid.py`, `forms.py`, `sizes.py`, `where.py`, `seldom.py`, `hand.py`, `cross.py`, `hinfit.py`, `sweep.py`, `question.py` (most take `2026`); `pairgates.py k6 all`. For m3 add `MEAS=out/meas-fam.json`; for m4 `SWEEP=1 MEAS=out/meas-sweep.json`, then `pairgates.py`, `placepair.py` and, in `r24-07b2g1b/`, `gates.py`. `mkq.py` writes the question from the outputs.
+
+### 558a. The architect's ruling on 558: accepted as measured. The rise stands, and my doubt of it was my own reader's fault; the door is shut by the gates I asked for, on one cell with no cause. The bat's last try waits for the outside answer (Dec 28, 2026)
+**My numbers first** (554a): either my place soaks up rise, or the engine's place is the wrong shape; "I can't tell which from here". **It was a third thing: my check didn't hold the hitter.** Made again with each hitter held (`r24arch/rise558b.py`, my own code): the cells are **.90 apart on place alone and .31 with the rise** (2026: .89 and .34); not held, .57 and .68, as I had it. *The builder's .96 and .39. Where each hitter stands waters down the place's slope, and the kinds differ in who swings at them.* **So 554a's point 2 was wrong, and the rise is the cause between kinds as well as inside them** (an inch worth .117 between, .108 inside).
+1. **Accepted as measured.** The rise stays in form A, the engine's plain place (best on 2026, fewest numbers: .41 apart; a curved place and no rise .53).
+2. **The hold was right for its second reason.** By hand pair, 554's point k6 fails **17 of 63 gates, 11 past luck**; the old 72 hid it. *The gate sizes were set and committed before scoring.*
+3. **The door is shut** (the written rule; nothing loosened). The best point, m4, fails 7 of 63, **2 past luck, both left-handers' sinkers from left-handers** (10th +3.9 against 2.0; middle +1.95 against 1.0); on 2026, 9 of 63 (4 past luck). **And m4 is the best of four tries, kinder to itself than to k6; left v left changeups, too few to gate, got worse (+1.8 to +2.9).**
+4. **Two parts of the place, found on the way** (taken as leads until the last try's brief): **how far a pitch moves sideways past the pitcher's own fastball** sets what a foot inside is worth (1.0 to 1.2 inches out in front a foot and 10 inches; measured inside all four pairs, and in 2026) : solid. **How much of the pitcher's hand a hitter sees** (right-handed hitters 64 % own hand, left-handed 19 %) : weak; one hitter from year to year says a third of it; it may be who is let to face them. *Survivors: named by the builder, and it stays a lead.*
+5. 🚩 **No cause for left against left** (the same left-handed hitters meet left-handers' sinkers and slow pitches no farther out, where right-handed hitters meet their own hand's 1 to 2.4 inches farther; they also swing 1.35 mph slower and miss 4.6 more of 100). **By the owner's rule it goes outside: question 7, `docs/overhaul/r24/gemini/left-on-left-place.md`** (the builder's, written from the tables; read by me: it holds the tables by kind, slice and year, what was tried, and asks what could prove each cause wrong). **The bat's third and last try waits for its answer and my test of it.** Seeds 449 to 452 stay held.
+6. **Faults that cancel, named:** the old 72 pooled the hands of pitchers (left-handers' sinkers +3.4 and -2.8); 554's ".90 to .43" counted pitch speed's part as the rise's (with speed held the cells start at .51 to .65); my .57 to .68.
+7. **Logged for the last try's brief:** the game would need each pitcher's fastball movement at the plate and the league's share of left-handed pitches (not checked whether it has them to hand); the gates by hand pair replace the pooled ones; left v left cutters, curves and changeups are told beside (too few to gate).
+- **Checks after the merge:** paper only, nothing in `js/`; `gametest.js 1000 7` passed, checksum `7aa3cff8`.
+
+## 559. Step 7b2f3: the outfielders and a hard low ball, on the new ground (paper). Our outfielder already cuts the ball off as soon as anyone could. Three things are wrong around him: his starting spot scatters twice as much as MLB's, a liner's first hop keeps too much speed, and his throw leaves a quarter second too soon. Together they mend 16 of the 20 cells (the base 10). The price: runners behind a single go even more too often (Dec 28, 2026; a cloud session on `claude/r24-07b2h2`; paper only, nothing in `js/`)
+**Verdict**
+1. **The gaps weren't his route.** The code takes the *first* point of the ball's path he can reach. A deeper line only gets him the ball later, and it makes the gaps worse (13 and 28 of 100 to second become 17 and 31; MLB 7 and 21).
+2. **The build I name, arm `fin`, has three numbers in and four out:**
+   - **His spot scatters 7 ft deep and 12 ft across,** not 17 each way. *Measured on 55,457 of Savant's plays.*
+   - **A liner's first hop on grass follows the ground's own rule,** like every later hop. Three numbers go.
+   - **His throw leaves .24 s later** (`pickTurn` .24 to .74, now 0 to .5). *The quarter second 551 found on throws home after a catch, with no cause. It wasn't sized on second base.*
+3. **On MLB's balls:** 4 of the 20 cells are outside the gates (r1 10, g2 7). Three of the four are balls at 60 to 75 mph with 36 to 79 hits each. 🚩 **The fourth is real: the gaps at 105 mph up, 27.0 against 21.1 (gate 5), and 4.1 farther off than r1 (gate 3).** 548's eight bands: 6.1 off on average (r1 13.0). On 2026, which nothing was chosen on, it's as good or better (part 5).
+4. 🚩 **The gates aren't all met, so this isn't a clean pass.** Triples down the right line also miss: 4.3 of 100, MLB 10.0 (gate 1). The other directions are within 1.
+5. 🚩 **The level has a price: runners behind a single.** They go too often already; with `fin`, first to third goes from 57 to 68 of 100 (MLB 33). I told 3 to 5 worse; it's 11. *That's the runner's own fault from 549 laid barer, but the .24 makes it bigger.*
+6. 🚩 **Triples go from too many to too few in our seasons:** .186 (g2) to .095 a team-game (MLB .137). `fin` leaves the throw to third on the old clock. With the .24 there too they are .162. **I couldn't settle that from MLB's plays, and I fitted nothing to it.**
+7. **My pick: build `fin` as one lever beside `BALL.ground`,** and judge the runners' rows in 7b2r4, not here. If you don't want the runners worse in between, build the first two parts alone: the gaps and center then pass whole, and the lines stay 15 to 19 short at 75 to 105 mph.
+
+**1. What ours does, from the code**
+- `firstToBall` walks along the ball's path and takes the **soonest** point he can reach in time, with the ball under 5 ft and a glove's reach of 4.4 ft. That's a perfect cut-off line, with no wrong first step and no slowing to gather.
+- **A ball is "past him" only when no point can be reached** before it stops or meets the wall. Then he runs to where it ends.
+- He starts at `BALL.spots` (by batter's side and bases), plus the park's depth and a shade for the hitter, plus luck of 17 ft each way (`BALL.spot.of`). *The 17 was fitted in 498 to let flies fall; 539 already saw it was too wide.*
+- **His throw:** `pickTurn` (0 to .5 s by the turn) for the batter's second and for runners behind a single. The old clock (`gather` .5, less `chargeGain` .3 if he came in) for third, and for home on a double.
+
+**2. What MLB's do, as far as public data shows**
+| His spot, feet, one SD | Deep | Across | Plays |
+|---|---|---|---|
+| Ours | 17 | 17 | |
+| MLB, by side and position only | 9.1 | 13.4 | 109,541 |
+| **MLB, within one park, side, position and season** | **6.9** | **12.1** | 55,457 |
+| ... 2024; 2025; 2026 | 6.9; 6.9; 6.7 | 12.1; 12.4; 11.9 | 18,408; 18,657; 18,392 |
+| ... left; center; right | 7.2; 6.6; 6.8 | 10.4; 14.6; 10.1 | |
+| ... within one fielder too | 6.4 | 12.0 | 36,239 |
+
+- *Savant rounds spots to cells of 15 ft; I took that rounding out (4.3 ft).* The second row still holds each park's own depth, which our game adds itself, so the third is the one to use. *Measured.*
+- **Survivors:** Savant lists plays with a chance to catch (12,602 of the 109,541 were hits). Within a park, hits and outs scatter alike (7.2 12.4; 7.3 12.5).
+- **Middles:** center is ours to the foot in depth. The corners start 4 to 8 ft shallower than ours, and right field 12 ft shallower with a right-hander up.
+- **Deeper for hard contact? Barely:** -2.6 ft at 50 to 75 mph, +2.3 at 105 up.
+- **Where a hit is written is no use for depth.** At 95 to 105 mph MLB's file says 211 240 **264** 287 308 (10 25 50 75 90), ours 252 261 **274** 289 311. MLB's 10th percentile is short of where any outfielder stands to take it. *So no gate uses depth.*
+- **Nobody publishes how soon he has a hit,** so MLB has no seconds to set beside ours. The clock below is worked back from what MLB's batters did, and it leans on ours for everything but the time.
+- *The jump page:* 544 already set his first steps and top speed by it. I didn't size them again; part 3 shows what a slower one does.
+
+**The clock at second: seconds ours is too soon** (errors .03 to .20, g2's in the gaps up to .5; launch under 14; before the .24)
+| Degrees from center | -47 | -42 | -38 | -32 | -24 | center | 12 | 24 | 32 | 38 | 42 to 47 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| g2, MLB's batters | .58 | .60 | .17 | .22 | **-1.27** | -.72 | **-1.60** | -1.42 | -.51 | .23 | .28 |
+| **With the spot and the hop,** MLB's batters | .42 | .53 | .42 | .69 | -.05 | .06 | -.39 | .53 | .16 | .26 | .20 |
+| ... Savant's plays, as they went | .49 | .62 | .51 | .70 | .19 | .25 | -.03 | .56 | .26 | .34 | .17 |
+
+- **With g2 the balls past him hid it.** Once they're mended, ours is too soon almost everywhere, by .2 to .7 s. *Measured, on two clocks that agree.*
+- **Left field is .2 to .3 s worse than right,** and 24 to 32 degrees is the worst on both sides. *No cause found.*
+
+**3. Each candidate alone, on g2** (launch under 14; to second of 100 hits)
+| Candidate | Lines at 75 85 95 105 up (MLB 70 70 79 88) | Gaps at 95, 105 up (7, 21) | Triples of 100: gaps; right line (.5; 10.0) | 548's bands, mean miss | Verdict |
+|---|---|---|---|---|---|
+| r1 | 59 55 62 71 | 9, 23 | .9; 3.8 | 13.0 | |
+| g2 | 53 54 67 81 | 13, 28 | 2.1; 7.8 | 11.5 | |
+| (a) A deeper line, .2 s of slack | 61 62 73 83 | **17, 31** | 2.1; 8.0 | 5.5 | Mends the lines, breaks the gaps |
+| (b1) His spot's spread (first at 9 and 13) | 52 53 65 82 | 11, 28 | 1.6; 5.0 | 13.2 | **Real:** triples; flies caught of 100 at 14 to 28 go 48.0 to 50.2 (MLB 50.3) |
+| (b2) Deeper for hard contact | 50 54 67 81 | 13, 27 | 1.8; 7.6 | 11.9 | No |
+| (c) First step .1 s later, or 1 ft/s slower | 57 58 70 84; 56 57 69 83 | 16, 32; 15, 31 | 2.8; 9.9 and 10.3 | 7.6; 8.7 | Moves both wrong ways; 544's speeds are MLB's |
+| (d1) First hop by the ground's rule | 52 53 65 80 | 11, 27 | 1.8; 7.4 | 12.8 | **Real,** and takes three numbers out |
+| (d1b) Topspin capped after it | nothing | | | 11.7 | No |
+| (d2) Side bend, 2 degrees | 54 57 70 84 | 12, 27 | 2.2; 12.6 | 8.7 | MLB's balls bend no more than ours (544) |
+| (e) Side wall 10 ft nearer | nothing | | | 11.5 | No |
+| (f) Left against right | read only: above | | | | Left's extra has no cause |
+| **The .24 on his throw** (on g2) | 64 63 72 84 | 15, 30 | same | 5.1 | **The lines' cause, or it stands in for it** |
+
+**4. Together: the 20 cells** (launch under 14; nobody on; 2024 and 2025; Montreal and Denver out; ours less MLB; **bold is outside the gate**: 8 at the lines and at 32 to 38, 5 in the gaps and center; MLB's hits in brackets)
+| | mph | MLB | r1 | g2 | Spot and hop | **`fin`** |
+|---|---|---|---|---|---|---|
+| Lines | 60 to 75 | 62.0 (79) | **+19.6** | **+9.0** | **+8.7** | **+19.9** |
+| | 75 to 85 | 69.9 (173) | **-11.4** | **-17.4** | **-18.4** | -4.0 |
+| | 85 to 95 | 70.3 (465) | **-15.2** | **-16.2** | **-18.9** | -6.7 |
+| | 95 to 105 | 79.3 (869) | **-17.5** | **-12.7** | **-15.3** | -7.7 |
+| | 105 up | 88.3 (369) | **-17.0** | -7.2 | -6.7 | -2.9 |
+| 32 to 38 | 60 to 75 | 19.4 (36) | **+27.7** | **+9.3** | +2.2 | **+17.3** |
+| | 75 to 85 | 8.2 (134) | **+8.9** | -1.5 | -4.3 | +1.0 |
+| | 85 to 95 | 8.0 (388) | +.1 | -1.1 | -5.4 | -2.5 |
+| | 95 to 105 | 9.9 (941) | -1.9 | +.8 | -5.4 | -2.7 |
+| | 105 up | 17.3 (435) | -1.1 | +6.0 | +.6 | +3.1 |
+| Gaps | 60 to 75 | 2.6 (39) | **+7.4** | -.1 | -.5 | +3.6 |
+| | 75 to 85 | 1.1 (187) | +1.8 | +.7 | -.8 | +.6 |
+| | 85 to 95 | 1.9 (692) | +2.4 | +2.2 | -.5 | +1.5 |
+| | 95 to 105 | 7.2 (1,858) | +1.4 | **+5.9** | +1.1 | +3.3 |
+| | 105 up | 21.1 (972) | +1.8 | **+7.1** | +3.8 | 🚩 **+5.9** |
+| Center | 60 to 75 | 3.9 (51) | **+21.9** | +4.5 | +2.0 | **+11.1** |
+| | 75 to 85 | 0 (247) | **+5.2** | +2.4 | +.5 | +2.8 |
+| | 85 to 95 | 1.3 (934) | +4.1 | +2.4 | +.1 | +1.7 |
+| | 95 to 105 | 3.6 (2,493) | +2.0 | +2.6 | -.1 | +1.4 |
+| | 105 up | 9.3 (1,279) | +.5 | +2.7 | -.8 | +.6 |
+| **Outside; worse than r1 by over 3** | | | 10 | 7; 4 | 4; 4 | **4; 1** |
+
+*MLB's own error: 1.4 to 3.5 at the lines from 75 mph up, .4 to 1.3 in the gaps and center from 85 up, 2.5 to 7 at 60 to 75.*
+
+| Other judged rows | MLB | r1 | g2 | Spot and hop | **`fin`** | Gate |
+|---|---|---|---|---|---|---|
+| Triples of 100: left line | 1.0 | .1 | .3 | 0 | **0** | 1: at the edge |
+| ... right line | 10.0 | 3.8 | 7.8 | 4.3 | 🚩 **4.3** | 1: **misses** |
+| ... gaps; center; all | .5 .3 .8 | .9 .3 .5 | 2.1 .8 1.2 | 1.2 .2 .5 | **1.2 .2 .5** | 1: pass |
+| 548's bands, less MLB (right-handers -46 -42 38 42; left-handers) | 96 83 32 72; 81 50 73 91 | -13 -27 -2 -12; -16 -13 -15 -5 | -10 -20 -5 -12; -18 -18 -5 -4 | -7 -22 -13 -14; -22 -27 -11 +1 | **-2 -12 -2 -3; -9 -14 -2 +5** | no worse than r1: pass on average (6.1 against 13.0). *By band, seven better or level; left-handers' -42 is 1 worse (error about 3)* |
+
+| Seconds till he has it (10th **50th** 90th; MLB's aren't published) | r1 | g2 | **`fin`** |
+|---|---|---|---|
+| 75 to 85 mph | 3.45 **4.10** 5.05 | 3.40 **3.95** 4.60 | 3.55 **3.95** 4.55 |
+| 85 to 95 | 3.10 **3.70** 4.70 | 3.05 **3.55** 4.30 | 3.15 **3.55** 4.15 |
+| 95 to 105 | 2.80 **3.40** 4.50 | 2.76 **3.30** 4.45 | 2.85 **3.30** 4.05 |
+| 105 up | 2.60 **3.15** 5.02 | 2.60 **3.10** 5.41 | 2.65 **3.05** 5.19 |
+
+- **Read beside: balls at 14 to 20 degrees** (75 85 95 105 up). Lines: MLB 54 69 85 86, `fin` 61 66 85 95. Gaps: MLB 0 7 51 86, `fin` 1 11 55 87. Center: MLB 1 5 36 83, `fin` 2 4 32 78.
+- **Balls at 20 to 28:** at 24 to 32 degrees we are too low at 85 to 95 mph (17, MLB 19) and too high at 95 up (97, MLB 81). In the gaps and center at 85 to 95, 51 and 37 (MLB 42 and 29). *r1 and g2 are off there too, and I didn't look for why.*
+
+**5. 2026, chosen on by nothing** (the 16 cells from 75 mph up; below that under 30 hits each. Outside the gates: r1 3, g2 5, `fin` 1)
+| | Lines 75 85 95 105 up | 32 to 38 | Gaps | Center | Bands, mean miss | Triples, all |
+|---|---|---|---|---|---|---|
+| MLB | 67 70 74 84 | 10 7 11 19 | 0 0 8 21 | 1 1 3 7 | | .6 |
+| r1, less MLB | -8 **-14 -14 -11** | +4 +1 -3 -1 | +4 +3 +2 +2 | +4 +4 +2 +2 | 9.5 | .5 |
+| g2 | **-15 -15 -9** -1 | -1 -1 -1 +4 | +2 +4 **+6 +8** | +1 +2 +3 +4 | 9.5 | 1.1 |
+| **`fin`** | 0 -7 -3 +5 | 0 -2 -2 -3 | +3 +3 +3 🚩 **+8** | +2 +3 +2 +2 | **4.9** | .5 |
+
+*🚩 I chose among about 18 arms on 2024 and 2025, the same rows that judge them. So 2026 is the fairer test (only the starting spots drew on it, and each year gives the same). The gain holds up, and so does the miss: the gaps at 105 up.*
+
+**6. What else it moves**
+| Row | MLB | r1 | g2 | **`fin`** |
+|---|---|---|---|---|
+| **The infield** (557's judge gates, MLB's balls): through of 1,000; reach cells past 8 | 193.6; 0 | 177; 15 | 209; 6 | **209; 6** |
+| ... outs of 1,000 (P 1B 2B 3B SS) | 58 107 191 159 198 | 58 132 176 161 172 | 59 115 192 150 191 | **the same as g2** |
+| Caught of 100, 14 to 28 degrees | 50.3 | 48.0 | 48.0 | **50.5** (not fitted) |
+| 🚩 Caught of 100, 28 to 50 degrees | 91.8 | | 91.6 | **93.0** (too many) |
+
+**A try on seeds 104 to 107** (a team-game; read, never fitted; `all` is `fin` with the .24 on throws to third and home too)
+| Row | MLB | r1 | g2 | Spot and hop | **`fin`** | `all` | `fin` less g2 (error), by seed |
+|---|---|---|---|---|---|---|---|
+| Triples | .137 | .124 | .186 | .091 | 🚩 **.095** | .162 | -.091 (.005): -.08 -.09 -.10 -.09 |
+| Doubles | 1.578 | 1.519 | 1.604 | 1.418 | **1.564** | 1.505 | -.040 (.017): -.05 0 -.03 -.08 |
+| Singles | 5.360 | 5.408 | 5.292 | 5.399 | **5.244** | 5.267 | -.048 (.017): -.04 -.03 -.03 -.10 |
+| Homers | 1.144 | 1.201 | 1.204 | 1.190 | **1.181** | 1.183 | -.023 (.017): -.04 +.01 -.06 0 |
+| Runs | 4.45 | 4.564 | 4.677 | 4.441 | **4.502** | 4.563 | -.175 (.021): -.16 -.12 -.19 -.22 |
+| Infield hits; double plays | .783; .728 | 1.037; .532 | .759; .589 | .753; .600 | **.762; .579** | the same | inside the luck |
+| 548's low bands (right-handers; left-handers) | 96 80 36 74; 79 48 68 91 | 84 57 25 60; 65 22 52 82 | 84 60 25 66; 64 29 54 86 | | **95 66 29 71; 76 29 65 95** | 95 63 26 74; 78 29 69 93 | errors 1 to 3 |
+| Runner on first scores on a double | 39.8 | 44.1 | 51.4 | | **40.8** | 47.3 | mended |
+| Third to home on a fly, tries of 100 | about 82 | 75.9 | 75.5 | | **82.8** | | mended |
+| 🚩 First to third on a single | 33.2 | 57.3 | 56.9 | | **67.6** | 67.3 | **worse** |
+| 🚩 Second to home on a single | 68.3 | 75.7 | 72.8 | | **81.1** | 81.0 | **worse** |
+
+*MLB's five runner figures are 551's; I counted ours with 551's readers. Its file for MLB isn't in this container, so I couldn't run both sides again.*
+
+**7. Triples: what's left, and why I stop there**
+| Triples of 100 hits, by launch | MLB | `fin` | with .24 to third | Seconds that would match (error) | *2026* |
+|---|---|---|---|---|---|
+| Under 14 | .8 | .5 | 1.0 | +.18 (.04) | *+.10 (.05)* |
+| 14 to 20 | 2.3 | 1.5 | 2.8 | +.16 (.04) | *+.08 (.04)* |
+| 20 to 28 | 4.8 | 1.8 | 3.4 | +.38 (.03) | *+.32 (.04)* |
+| Right line, under 14 | 10.0 | 4.3 | 7.3 | +.42 (.07) | *+.18 (.08)* |
+| Right gap, under 14 | .8 | 1.9 | 3.0 | **-.36 (.09)** | *-.06 (.11)* |
+| Center, 20 to 28 | 6.9 | 1.2 | 2.5 | **+.64 (.05)** | *+.44 (.07)* |
+
+- **Third asks for part of the same quarter second** on balls under 20 degrees. *Measured.* But it asks for less in the right gap and far more on balls hit over the center fielder. **One number can't be right for both.**
+- **In our seasons `fin` has too few and `all` too many.** Any size between would hit .137, and that would be the fit you forbade.
+- *My guess:* balls over his head and off the wall take MLB's outfielder longer than ours, and the 17 ft was standing in for that.
+
+**8. Faults that cancel: numbers fitted while the ball died in the grass**
+| Number | What it hid |
+|---|---|
+| `spot.of` 17 ft (498) | Flies caught 1.2 of 100 too many at 28 to 50 degrees with MLB's spread; most of our triples |
+| `grassOn`, `grassFric`, `grassFrom` (521) | Speed a liner kept on its first hop because it lost it all later. Idle in `fin` |
+| `pickTurn` 0 to .5 (548), sized on Savant's estimate with the old ground | The level. 548 saw +.22 asked for and left it, as it came from a total of doubles. Tag-ups now give the same number |
+| `chargeGain` .3, `gather` .5 | Only third, and home on a double, still read them. `gather` is where `all` adds its .24 |
+| `throwLong`, the long throw | Not touched. First to home on a double comes right without it |
+| `dareBat3` .35 | How bold the batter is at third, fitted with too few triples in the gaps. Read it again with whichever arm you take |
+| `BALL.miss` (521), `rollDecel` (510's doubles) | Dropped flies, fitted against the 17 ft; the second is idle on the new ground |
+
+**9. The build, if you take it**
+| Number | From | Now |
+|---|---|---|
+| `BALL.spot.of` [7, 12] ft, deep and across | Savant's starting spots, 2024 to 2026 | 17 |
+| A liner's first hop by `BALL.ground`'s rule | No number: `grassOn`, `grassFric`, `grassFrom` go idle | .55, .7, a distance |
+| .24 s more in `pickTurn` (.24 to .74) | 551: throws home on caught flies, .23 .24 .23 s (2026: .29 .32 .25) | 0 to .5 |
+
+- **Its gates, none a number the fit was given:** the 20 cells and triples by direction as here, *with the two misses kept as misses*; 548's bands in our seasons no farther off than g2's; the infield's rows as in 557; flies caught at 14 to 28 degrees within 1 of 100, at 28 to 50 within 1.5; first to home on a double within 3. *Third to home on a fly can't be a gate: the .24 comes from it.*
+- **Told for four fresh seasons, less g2, a team-game:** triples -.09, doubles -.04, singles -.05, homers -.02, runs -.17; first to third +11 of 100, second to home +8; first to home on a double -10; third to home on a fly +7.
+
+**Told and got**
+| Told (mine, before) | Got | |
+|---|---|---|
+| A deeper line mends nothing in the gaps | Worse there | right |
+| ... and lifts the lines by 1 to 3 | 2 to 8 | wrong |
+| MLB's spots scatter 12 to 14 ft | 7 and 12 | half right |
+| Capping the topspin takes .1 to .3 off triples | Nothing | wrong |
+| The .24: lines 58 58 70 85; gaps 11 26; bands' miss 8 | 66 63 71 84; 11 27; 6.2 | right, lines low at the slow end |
+| Flies caught, 28 to 50: 1 to 2 more | 1.4 more | right |
+| Seasons: triples -.05; doubles 0 to +.04; runs -.05 to -.15 | -.09; -.04; -.175 | wrong on size, and on the sign of doubles |
+| Third to home on a fly up 7 | Up 7 | right |
+| 🚩 First to third 3 to 5 worse | 11 worse | wrong |
+| `all`: triples .13 | .162 | wrong |
+
+**Your numbers** (557a): *He goes to the nearest point he can reach in time:* right. *Sooner by .2 to .4 s at the 75th and 90th percentile, the middle the same:* MLB's own can't be read; from g2 to `fin` the 90th falls .4 and .2 s at 95 and 105 mph up, the 75th .05 at 95 to 105, the middle 0 to .05. *A deeper line mends half the gaps and none of the lines:* **the other way round.** *The lines want the ball itself:* no, a later throw does it; the bend helps, but MLB's balls don't bend more.
+
+**Decisions** (each Claude's default)
+1. **The spread within one park and season,** not the plain one. *Our game adds the park's depth itself; the plain one counts it twice.*
+2. **One spread for all three outfielders,** though center scatters wider across (14.6 against 10). *Fewer numbers.*
+3. **.24 from 551's three steps on 2024 and 2025.** *Not sized on second base or on doubles.*
+4. **It stays off the throw to third** in `fin`. *548's rule gives that throw no turn, and `all` overshoots.*
+5. **32 to 38 degrees has the lines' gate (8), and 24 to 32 isn't among the 20 cells.** *The brief names lines, gaps and center; 557's table has these four.*
+6. **Two tries on seeds 104 to 107** (`fin` with and without the .24, then `all`). *Nothing was sized on them.*
+
+**Not sure of**
+- 🚩 **What the .24 is.** Two kinds of play ask for it (a catch and a throw home; a hit and the batter's second). A third kind, runners behind a single, asks for the opposite, -.8 s with it in. I think that's the runner, as 549 does. *It could also be that our batter and tagging runner are slow by the same quarter second.*
+- **551's own doubt carries over:** 2021 to 2023 read .13 .16 .30 .50, not level.
+- **The gaps at 105 up** miss by about 1 of 100, with an error of 1.3. 2026 misses by 3.
+- **Left field's extra .2 to .3 s and the right line's triples:** no cause found.
+- **At 60 to 75 mph** the .24 makes too many doubles, on few balls (36 to 79 hits a cell).
+
+**Checks.** `js/` has no edit from this step. `gametest.js 1000 7` passed, **checksum `7aa3cff8`**; `test.js` all tests passed (382); boot check passed. `calibrate.js` and `seasontest.js` not run: the game is unchanged. The scratch copy with every switch off replays g2's season 104 byte for byte. MLB's files stay outside the repository.
+
+**How to read it again:** `tools/lib/audit/r24-07b2f3/`: `plan.md` (what I told, and when), `spots.py`, `scratch.py` (the scratch copy's switches), `arms/`, `toss.sh`, `gate.py` (the 20 cells; `fin+.24`), `rows.py`, `clocks.py`, `third.py`, `runners.py`, `highfly.py`, `flies.py`, `try.sh`. Tables in `out/`.
+
+**Next, for the architect**
+1. **Rule on `fin`:** all three parts (my pick), or the first two alone.
+2. **The runner's clock and choice (7b2r4) right after it.** *With the .24 in, he needs about .24 s more than the .92 of 549.*
+3. **Balls over the outfielder's head and off the wall:** too few triples and too many catches there. Its own small step on paper, before anyone touches `dareBat3`.
+4. **Third base's throw waits for that step.**
+
+**A prompt for the next session, if you agree:** *"Read `state.md` 559 and the ruling on it. Build arm `fin` (`tools/lib/audit/r24-07b2f3/arms/fin.json`; `scratch.py` shows the edits) as one lever beside `BALL.ground`, off by default. Tell the sizes first, judge it whole with g2 on fresh seeds by 559's gates, and tune nothing to triples, doubles or runs."*
+
+`docs/plan.md` and the map are left for the architect. Branch: `claude/r24-07b2h2`.
+
+### 559a. The architect's ruling on 559: accepted as measured, and built in part. The spots and the hop stand on direct measures and are built now; the throw's quarter second is not built alone, because it is one side of a pair that cancels (Dec 28, 2026)
+**My numbers first** (557a): he goes to the nearest point he can reach: **right.** A deeper line mends half the gaps and none of the lines: **the other way round** (it breaks the gaps and lifts the lines). The lines want the ball itself: **wrong**, a later throw does it. MLB's sooner by .2 to .4 s at the 75th and 90th: can't be read; nobody publishes it. *One of four.*
+1. **Accepted as measured.** **Our outfielder's starting spot scatters 17 ft each way; MLB's 6.9 deep and 12.1 across** within a park, side and position. **My own check** (the same 109,541 plays of Savant's, my code): by side and position 10.1 and 14.1 ft before the 15 ft rounding is taken out, 9.1 and 13.4 after (the builder's 9.1 and 13.4); by fielding team, which holds half of each park, 8.2 and 12.4; center 14.9 across, the corners 10.4 to 10.7; near a bell (kurtosis .4 to .7). *The 17 was fitted in 498 to let flies fall: a stand-in, and `BALL.miss` was fitted against it.*
+2. 🚩 **One thing the report doesn't hold:** MLB's 6.9 and 12.1 are everything but park, side and position, so they hold the shade for the hitter and the shift with runners on, which our game adds itself beside the luck. **The build sets the luck so our total, read back as MLB's is, equals MLB's**, by position.
+3. 🚩 **Built now (7b2f4): the spots and the hop. Not built: the .24 on the throw** (Claude's default; the builder's pick was all three). Why: (a) it has no cause (551); (b) **549d already named it one side of a cancelling pair** ("our throw home is early and our runner is early... mending the throw alone would widen the runner's gap"), and 559 shows just that: first to third 57 to 68 of 100 (MLB 33); (c) one physical act can't have two clocks: `fin` puts it on throws to second and home and not to third, and with it on third triples overshoot (.162; without, .095; MLB .137); (d) the arm was chosen among about 18 on the rows that judge it. **For it:** three kinds of play it wasn't sized on agree (the batter's second at the lines, 548's bands, first to home on a double 51 to 41, MLB 40), and 2026 holds. *So it is probably real, and it goes to 7b2r4 to be settled with the runner's clock, on every kind of play at once.* It is read beside on the build's seeds as an arm.
+4. **Named beforehand as not 7b2f4's** (so they are told, not misses): the lines stay 15 to 19 of 100 short at 75 to 105 mph; right-line triples 4.3 of 100 (MLB 10.0); in seasons triples about .09 a team-game and doubles about 1.42 (MLB .137 and 1.58). **None is to be tuned.** g2 with the two becomes the field's ball; **the base for the bat and the pitch stays r1 until the throw and the runner land.**
+5. **No cause, logged with their steps:** left field's extra .2 to .3 s (544d's throwing hand and the tag side are still untested: 7b2r4); balls over the center fielder's head and off the wall (too few triples at 20 to 28 degrees, 1.2 of 100 against 6.9; too many flies caught at 28 to 50, 93.0 against 91.8): 7b2r4's part 5, then a step of its own if it shows; the gaps at 105 mph up (+3.8 with the two, +5.9 with the .24; 2026 +8).
+6. **Faults that cancel** (the builder's table, taken whole): the 17 ft against dropped flies and triples; a liner's fast first hop against a dead roll; `pickTurn`'s level against Savant's estimate on the old ground; `dareBat3` against too few triples in the gaps.
+**7b2f4, the spots and the hop** (brief `07b2f4-outfield-spots.md`, report 560; the engine build). **Plan review** (5.10): earlier reports 559, 557, 544, 498, 521; locked: every throw's clock, the runner, the infield, the ground's four numbers, the bat; one goal (where he starts and a liner's first hop); gates on the spread itself read back from our plays, on the gaps and center of MLB's balls, on flies caught by launch, with the infield's rows held and the lines, triples and season totals told; seeds 541 to 544; side effects (R6): flies and liners caught (so average on balls in the air), dropped flies, sacrifice flies' depth, doubles and triples, runs. **A prediction** (mine; g3 less g2 on fresh seeds, a team-game): triples -.08 to -.11; doubles -.14 to -.22; singles +.08 to +.14; runs -.18 to -.28; homers within .03; flies caught of 100 at 14 to 28 degrees 50 to 51, at 28 to 50 about 93; the infield's rows the same; the luck that makes our total MLB's is a foot or so under 7 and 12 (the shade for the hitter is small). **Main risk:** catches on high flies, fitted against the 17 ft, move the average on balls in the air: read, not refitted.
+**7b2r4, the runner's clock and choice, and whose quarter second it is** (brief `07b2r4-runner-clock.md`, report 561; paper, a new session, beside the build). **Told** (mine): the release is the larger part of the quarter second and belongs on every throw (.2 to .3 s); with it on, the runner's missing seconds read about 1.1 to 1.2 from first and the choice carries most of that, by the outs; tries on balls in the air with under two out are too many in ours by 15 to 30 of 100; at the same seconds MLB's runners go home more than to third (the coach) by 5 to 10 of 100; MLB's runners differ from each other less than ours once speed is held (our Baserunning rating is too wide); outfield arms' 10th to 90th in MLB about 82 to 93 mph. *Each a guess until 561.*
+- **Checks after the merge:** paper only, nothing in `js/`; `gametest.js 1000 7` passed, checksum `7aa3cff8`.
+- **Order now:** **7b2f4** (the engine build) with **7b2r4** (paper) beside it · the builds 7b2r4 opens (the throw's release and the runner, never one alone) · on paper: 7b2o, the census · the infield's reach, second pass (with outside question 6) · the bat's third and last try (after outside question 7) · the rest as before.
+
+### 558b. The outside answer on left against left, read and tested: its framing check was the useful part. The gap "in every kind" isn't there; what is left is the sinker. Its first cause (left-handers picked up late by everyone) fails; the defensive swing shows in part (Dec 28, 2026)
+- **The answer in short, and my tests:** `docs/overhaul/r24/gemini/left-on-left-place.md` (the end); `r24arch/lvl562.py`, `lvl562b.py`, `lvl562c.py`.
+- 🚩 **Measured: the puzzle is narrower than the question said.** Inside the same hitter with nothing else held, right-handed hitters' own-less-other is 1.19 in (.19) more than left-handed hitters' **on sinkers, and nil or the other way on every other kind.** With the place held and speed taken against the pitcher's own fastball: sinker +.97; four-seam +.01, slider -.02, the rest within .5. *558's table A showed 1 to 2 inches in every kind because it held break and release point across hands that don't overlap: the answer's own warning, and it is right in kind.* In a matched box with nothing regressed the sinker reads +2.05 (.31): real.
+- 🚩 **A fault of my own, caught before it went anywhere:** my first cut said left-handers' pitches are met .6 to 1.2 in deeper by everyone at the same speed, which would have "confirmed" the answer's first cause. **With speed against the pitcher's own fastball it is gone** (four-seam .00, slider +.01): left-handers throw 1.5 mph slower and a hitter times the pitcher. *547's Door B again; an absolute speed in a place fit makes a hand effect out of nothing.*
+- **Fails:** a late pick-up of left-handers (above; and the sinker gap is smallest with no strikes and doesn't close the second and third time through). **Small:** missed swings left out (.5 in on sliders for left-handed hitters, nothing on sinkers).
+- **Leads, measured, for the sinker:** the gap grows with strikes (.56, 1.56, 1.53) and toward the hitter (+.4 away to +1.65 in); left-handed hitters meet sinkers .88 in (.27) deeper from left-handers who throw them many sliders (right-handed hitters .35 (.19)); at the same depth the left-on-left swing is .44 mph slower and .65 degrees less to pull; inside sinkers come off 2.2 mph softer. *A set-for-the-slider, protect-the-plate swing: the answer's second and third causes in part. It still doesn't say why left-handed hitters do it more.* In levels the own-hand cells are alike and the other-hand ones differ (L v R +1.19, R v L +.39): the contrast is the left-handed hitter's, not one cell's.
+- **Faults that cancel, named:** an absolute pitch speed against a hand of pitcher who throws slower; break and release side held across hands (a line carried 31 inches past its data); a hitter-side level in the fit that moves a miss between left v left and left v right.
+- **Next for the bat: 7b2g1f, the sinker, on paper** (`07b2g1f-sinker.md`), when a measuring seat is free (after 7b2r4). It remakes my cuts, tries each lead for both hands of hitter, holds the pitcher (the same pitcher's sinker to each hand), and judges the door once more. 🚩 **If it is shut on the same contrast with no cause, the choice goes to the owner:** build the bat's last try with left-handed hitters' sinkers named as a known miss (about 2 of 100 pitches), or keep the bat parked. *Claude's pick then would be to build, named; a gate set aside is the owner's to allow.*
+- **The outside queue:** question 6 (the hard steep grounder) is with the owner.
+
+### 557b. The outside answer on the hard steep grounder, read and tested: it shows why one loss can't serve every ball, finds a give-back in our hop, and names a rule with the right shape. Its spin point misses, through a fault in my question (Dec 28, 2026)
+- **The answer in short, and my tests:** `docs/overhaul/r24/gemini/hard-steep-grounders.md` (the end); `r24arch/hop563.js`, `out/hop563.txt` (the engine's own flight in scratch copies).
+- 🚩 **Why 553 and 557 found no one number** (its algebra, checked): a loss that is a share of the speed into the ground takes the same share of forward speed at 60 mph as at 105, and a 70 mph chop at -30 degrees hits the ground harder than a 100 mph ball at -15 yet needs less loss. *So no rule in the speed into the ground can do it; the forward speed, or the place of the hop, has to come in.*
+- **A give-back in `hop()`, confirmed in the code:** the loss comes off the forward speed and not off the rim, so the next hop returns 2/7 of it. Worth .20 s on the softest chops and .01 to .02 s on hard balls. *Real; not this fault's cause; the .15 was fitted with it in.*
+- 🚩 **A rule with the right shape** (its numbers, unfitted): loss x (forward speed / 95 ft/s)², with the rim held. Hard steep balls +.20 to +.26 s to 130 ft (the clock asks +.35), hard ones at -20 to -10 +.15 (asks +.07 to +.23), hard flat +.04 to +.08 (asks -.04 to +.05), and the softest chops .21 s quicker (they were 13 ft short). *One run of mine up the middle, not MLB's balls: a lead.*
+- **A second candidate, sourced:** the first hop of a ball hit 15 to 30 degrees down lands inside home plate's dirt circle, at -10 on its edge, at -5 on the grass, which is the shape of our miss; a groundskeeper's account says that dirt is kept soft for just this. *Soft chops land there too.*
+- **Misses:** the spin cap (the ground reads the line, 2,000 to 4,400 rpm here; **my question quoted the collision's spins, which the ground doesn't use**; the 5,000 rpm ceiling is logged for the collision, 7b2g2); the high hop (only the steepest hardest balls pass above 5 ft in ours); the bounce's taper (no source for dirt).
+- **Next: 7b2h3, the first hop, on paper** (`07b2h3-first-hop.md`), by the ground's builder after 7b2f4, when a measuring seat is free. Numbers set only on the clocks.
+- **The outside queue is empty again.** Seven asked; all read and tested.
+
+## 560. Step 7b2f4: where an outfielder starts and a liner's first hop, built (two levers, off by default). Every gate on MLB's balls passes and the infield doesn't move. The spread of our outfielders' spots matches MLB's to a tenth of a foot or two; two of its 24 percentiles miss by .1 and .3 ft (Dec 28, 2026; a cloud session on `claude/r24-07b2h2`)
+**Verdict**
+1. **Both parts are built.** Off, the game is today's to the digit (`7aa3cff8`). The arm is `r24-07b2f4/arms/g3.json`: g2 and the two.
+2. **The luck I set, feet deep and across:** left 7.2 and 10.3, center 6.6 and 14.6, right 6.8 and 10.0. **Read back from our seasons the way MLB's is read:** 7.2 10.4, 6.6 14.5, 6.8 10.1. MLB: 7.2 10.4, 6.6 14.6, 6.8 10.1.
+3. 🚩 **One gate isn't met whole:** the percentiles of the spots, within 2 ft. 22 of 24 pass. Center's depth misses at the 25th (2.1 ft off) and the 90th (2.3). *I put it down to Savant's 15 ft cells: in true feet our own percentiles are all within 2 ft of MLB's. I count it as a miss.*
+4. **On MLB's balls all the other gates pass:** gaps and center 10 of 10 (the worst +2.9), 32 to 38 degrees 5 of 5 (worst -6.3), triples in the gaps and center, flies caught (50.5 and 93.0 of 100; MLB 50.3 and 91.8).
+5. **The infield's rows are g2's** to the digit or within .1.
+6. **One pair for all three doesn't do:** it reads the same on MLB's balls, but center would scatter 12 ft across (MLB 14.6, gate 1.5). So it's by position.
+7. **Told, not gated, and as you named them:** triples .095 a team-game (MLB .137), doubles 1.43 (1.58), the lines 15 to 19 short at 75 to 105 mph. Runs 4.43 (4.45).
+8. **My pick: take g3 as the field's ball for 7b2r4 and what follows.** One try, judged once.
+
+**1. What was built**
+| Lever | On | Off | From |
+|---|---|---|---|
+| `BALL.spot.of` | A pair [deep, across], or a pair for each: `{ LF: [7.2, 10.3], CF: [6.6, 14.6], RF: [6.8, 10] }` | 17 each way | Savant's starting spots, 55,457 plays |
+| `BALL.ground.first: true` | A liner's first hop on grass goes by the ground's rule; `grassOn`, `grassFric`, `grassFrom` aren't read | Left out | No number |
+
+- **How the luck was set.** Without luck our shade for the hitter, the shift with runners on and the park already spread him 1.0 1.1 .8 ft deep and 1.9 2.1 1.9 across (left, center, right; g2, seed 104). The luck is what brings the total to MLB's. *The draws are cut at 2.5 SD, which takes back about what the shade adds, so the luck comes out nearly equal to MLB's total.*
+- Each fielder still takes two draws, in the same order.
+- Two new tests: the spread by position, in both forms; and the first hop (a liner loses more, a grounder is the same, the three grass numbers aren't read).
+
+**2. The spots, read back** (541 to 544; the outfielder who had a ball launched 10 up; less the mean of his park, batter's side and position; Montreal out)
+| | Spread, deep; across | Deep: 10 25 75 90 | Across: 10 25 75 90 | Plays |
+|---|---|---|---|---|
+| Left: MLB | 7.2; 10.4 | -10.1 -5.2 5.4 10.3 | -14.0 -7.4 6.9 14.5 | 16,676 |
+| ... **g3** | 7.2; 10.4 | -10.7 -5.9 5.8 10.7 | -14.3 -8.1 8.0 14.4 | 73,373 |
+| Center: MLB | 6.6; 14.6 | -9.4 -6.0 6.1 9.2 | -20.1 -11.1 9.9 20.4 | 21,343 |
+| ... **g3** | 6.6; 14.5 | -11.0 🚩 **-3.9** 4.3 🚩 **11.5** | -20.0 -10.4 9.8 19.4 | 68,473 |
+| ... g3 in true feet | 6.6; 14.5 | -8.6 -4.5 4.5 8.6 | -18.7 -9.9 9.9 18.8 | |
+| Right: MLB | 6.8; 10.1 | -10.2 -5.0 5.3 9.5 | -14.1 -6.5 6.8 13.9 | 17,438 |
+| ... **g3** | 6.8; 10.1 | -10.4 -5.6 5.5 10.4 | -14.1 -7.4 7.7 14.4 | 70,267 |
+| *g2, one season* | *16.6; 16.9* | *-22 -11 10 23* | *-22 -13 13 22* | |
+
+- 🚩 **I mended the reader between the try and the judged seeds; the arm didn't change.** Savant's spots come in 15 ft cells, whose edges fall elsewhere for every team. Our average spot is the same in every park, so all our cells lined up, and center across read up to 4 ft off at every percentile. Now our scatter is laid at MLB's own teams' average spots before it is rounded. *By the first reader, center across misses at all four percentiles on the judged seeds and everything else passes.* Both are in `out/spread-judge.txt`.
+- **Survivors:** MLB's list has the balls an outfielder had a chance to catch; ours the balls he had in the air or on a hop. With every ball in play counted, our spread without luck is the same within .1 ft.
+
+**3. MLB's balls through our outfield** (launch under 14, nobody on; ours less MLB; to second of 100 hits)
+| | mph | MLB (hits) | r1 | g2 | **g3** | *2026: MLB* | *g3* | Gate |
+|---|---|---|---|---|---|---|---|---|
+| Gaps | 60 to 75 | 2.6 (39) | +7.4 | -.1 | **-.8** | *3.8* | *-3.7* | 5: pass |
+| | 75 to 85 | 1.1 (187) | +1.8 | +.7 | **-1.0** | *0* | *+.7* | pass |
+| | 85 to 95 | 1.9 (692) | +2.4 | +2.2 | **-.6** | *.3* | *+1.0* | pass |
+| | 95 to 105 | 7.2 (1,858) | +1.4 | +5.9 | **+.7** | *7.6* | *+.6* | pass |
+| | 105 up | 21.1 (972) | +1.8 | +7.1 | **+2.9** | *21.2* | 🚩 *+6.2* | pass |
+| Center | 60 to 75 | 3.9 (51) | +21.9 | +4.5 | **+1.5** | | | pass |
+| | 75 to 85 | 0 (247) | +5.2 | +2.4 | **+.7** | *.9* | *-.2* | pass |
+| | 85 to 95 | 1.3 (934) | +4.1 | +2.4 | **+.4** | *.8* | *+1.0* | pass |
+| | 95 to 105 | 3.6 (2,493) | +2.0 | +2.6 | **+.6** | *2.6* | *+1.0* | pass |
+| | 105 up | 9.3 (1,279) | +.5 | +2.7 | **+.3** | *7.4* | *+1.2* | pass |
+| 32 to 38 | 60 to 75 | 19.4 (36) | +27.7 | +9.3 | **+.6** | | | 8: pass |
+| | 75 to 85 | 8.2 (134) | +8.9 | -1.5 | **-4.8** | *10.0* | *-6.2* | pass |
+| | 85 to 95 | 8.0 (388) | +.1 | -1.1 | **-6.0** | *7.2* | *-5.7* | pass |
+| | 95 to 105 | 9.9 (941) | -1.9 | +.8 | **-6.3** | *10.8* | *-5.7* | pass |
+| | 105 up | 17.3 (435) | -1.1 | +6.0 | **-.7** | *18.9* | *-6.3* | pass |
+| *Lines, told* | 60 to 75 | 62.0 (79) | +19.6 | +9.0 | *+8.4* | *61.5* | *+14.4* | not gated |
+| | 75 to 85 | 69.9 (173) | -11.4 | -17.4 | *-18.1* | *67.1* | *-15.1* | |
+| | 85 to 95 | 70.3 (465) | -15.2 | -16.2 | *-18.5* | *69.9* | *-19.2* | |
+| | 95 to 105 | 79.3 (869) | -17.5 | -12.7 | *-14.7* | *73.6* | *-9.4* | |
+| | 105 up | 88.3 (369) | -17.0 | -7.2 | *-5.3* | *83.9* | *+4.0* | |
+
+- **None of the ten in the gaps and center is worse than r1 by more than 3** (the worst, 105 up in the gaps, by 1.1).
+- 🚩 **At 32 to 38 we are now 5 to 6 too low at 75 to 105 mph,** where r1 and g2 were near right. It passes, but it belongs with the lines: a throw that leaves too soon. With the .24 on it reads +.4 -3.3 -3.9.
+- **Triples of 100:** gaps 1.2 (MLB .5; g2 2.1), center .3 (.3; g2 .8): pass. *Told: right line 3.8 (10.0), left line 0 (1.0), all .6 (.8).*
+
+**Flies caught of 100** (MLB's balls; those that stayed in)
+| Launch | 14 | 17 | 20 | 24 | 28 | 34 | 40 to 50 | 14 to 28 | 28 to 50 |
+|---|---|---|---|---|---|---|---|---|---|
+| MLB | 24.2 | 40.5 | 55.7 | 72.7 | 85.6 | 92.8 | 96.3 | 50.3 | 91.8 |
+| r1, g2 | 22.5 | 38.5 | 52.8 | 70.5 | 84.2 | 93.2 | 96.9 | 48.0 | 91.6 |
+| **g3** | 23.6 | 40.6 | 56.2 | 73.4 | 86.7 | 94.3 | 97.6 | **50.5: pass** | **93.0: pass** (gate 1.5) |
+| Dropped with time to spare, g2 | .67 | 1.02 | 1.22 | 1.35 | 1.13 | .63 | .35 | | |
+| ... g3 | .70 | 1.08 | 1.31 | 1.39 | 1.08 | .59 | .33 | | |
+
+- **`BALL.miss` barely moves,** by .1 of 100 at most. So the high flies we catch too often are balls he now reaches, not balls he stopped dropping. *2026: 14 to 28 degrees 50.3 (MLB 50.1).* I refitted nothing.
+- **In seasons,** hits of 100 balls in play (no homers) at 20 28 34 40 degrees up: MLB 39.7 16.5 8.9 4.8; g2 40.2 17.0 8.4 3.9; **g3 37.5 15.2 7.8 3.6.** All balls: 29.0, 29.4, **28.8**.
+
+**4. Must hold: the infield** (MLB's low balls through the whole field)
+| Row | MLB | g2 | **g3** | *2026: g2, g3* |
+|---|---|---|---|---|
+| Through of 100 at 80 90 100 up | 11.4 24.1 39.4 | 12.3 26.8 43.2 | **the same** | *the same* |
+| Reach cells past 8 (third, short, second; of 66) | | 6 | **6** | |
+| Outs of 1,000 (P 1B 2B 3B SS) | 58 107 191 159 198 | 59 115 192 150 191 | **the same** | |
+| Who has it first, by exit speed (49 cells) | | | **the same but two, by .1** | |
+| Double plays of 100: 40 60 70 80 90 100 up; all | 11.0 21.8 31.5 36.0 36.3 32.2; 31.8 | 11.7 24.7 32.8 36.7 36.4 27.7; 31.3 | **the same** | *30.2, 30.2* |
+| Hits of 100 an infielder has, 40 60 70 80 90 100 up | 18.3 10.3 7.2 6.7 7.2 8.9 | 20.9 8.8 7.4 8.3 8.2 7.4 | **20.9 8.7 7.4 8.3 8.2 7.4** | *the same* |
+
+**5. The judged seasons** (541 to 544, once; a team-game; read, never tuned). `g3f` is g3 and the .24 s on `pickTurn`, for 7b2r4.
+| Row | MLB | r1 | g2 | **g3** | g3 less g2 (error) | By seed | Told | `g3f` |
+|---|---|---|---|---|---|---|---|---|
+| Triples | .137 | .133 | .189 | **.095** | -.094 (.005) | -.09 -.11 -.09 -.10 | -.09 | .095 |
+| Doubles | 1.578 | 1.506 | 1.617 | **1.427** | -.190 (.010) | -.17 -.21 -.20 -.18 | -.18 | 1.582 |
+| Singles | 5.360 | 5.374 | 5.303 | **5.411** | +.109 (.027) | +.03 +.11 +.13 +.16 | +.10 | 5.265 |
+| Homers | 1.144 | 1.197 | 1.187 | **1.191** | +.004 (.009) | 0 +.01 +.03 -.02 | -.01 | 1.176 |
+| Runs | 4.45 | 4.501 | 4.613 | **4.432** | -.181 (.037) | -.28 -.18 -.14 -.12 | -.22 | 4.494 |
+| Double plays | .728 | .545 | .586 | **.601** | +.015 (.002) | +.02 +.01 +.02 +.01 | same | .591 |
+| Infield hits | .783 | 1.036 | .759 | **.763** | +.004 (.009) | 0 +.02 +.01 -.02 | same | .761 |
+| Through of 1,000 low balls | 193.7 | 194.0 | 224.7 | **222.7** | -2.0 (1.8) | -5 -4 -1 +3 | same | 224.6 |
+| Strikeouts; walks | 8.41; 3.09 | 8.99; 3.23 | 8.97; 3.23 | **8.93; 3.25** | -.05 (.02); +.01 (.05) | | same | 8.92; 3.21 |
+
+| Of 1,000 team-games, by launch under 10; 10 14 20 28 45 up; all | MLB | g2 | **g3** | `g3f` |
+|---|---|---|---|---|
+| Triples | 17 15 31 43 23 1; 130 | 27 31 55 52 23 0; 189 | **14 15 30 27 9 0; 95** | 14 15 30 26 10 0; 95 |
+| Doubles | 279 209 459 453 133 21; 1,554 | 310 241 503 425 125 13; 1,617 | **282 209 466 376 86 8; 1,427** | 348 230 503 403 89 8; 1,582 |
+
+- **Below 20 degrees triples and doubles are now MLB's.** What's missing is in balls hit higher: 31 of the 35 triples, and all the doubles (137 short from 20 degrees up, 10 over below). *That is the step you named, for balls over his head and off the wall.*
+
+**The runners and 548's bands, read** (for 7b2r4)
+| Row | MLB | r1 | g2 | **g3** | `g3f` |
+|---|---|---|---|---|---|
+| First to third on a single | 33.2 | 55.9 | 57.2 | **55.7** | 🚩 66.4 |
+| Second to home on a single | 68.3 | 73.7 | 72.6 | **73.5** | 🚩 79.7 |
+| First to home on a double | 39.8 | 44.0 | 50.3 | **46.2** | 41.2 |
+| Third to home on a fly, tries of 100; outs of 100 on base | about 82 | 74.6; 2.2 | 75.2; 2.3 | **75.0; 2.6** | 82.9; 2.1 |
+| Second to third on a fly | 30.2 | 32.7 | 32.0 | **32.4** | 32.5 |
+| Bands, right-handers -46 -42 38 42 | 96 80 36 74 | 85 51 21 58 | 88 60 25 65 | **91 56 17 55** | 97 65 23 74 |
+| ... left-handers | 79 48 68 91 | 61 21 52 86 | 66 24 57 86 | **66 19 56 92** | 79 30 70 96 |
+| ... left gap, center, right gap, -38, 32 | 11 5 10 15 9 | 13 6 11 11 9 | 17 7 13 11 11 | **13 5 10 5 5** | 14 6 11 7 6 |
+
+*MLB's runner figures are 548's and 551's; its plays for them aren't in this container.*
+- **On `g3f`** first to home on a double and third to home on a fly come within 2 of MLB's, the lines come nearer (the worst still 18 short), and both runners behind a single move 6 to 11 farther from it. *The same split as in 559, on fresh seeds.*
+- *On MLB's balls* `g3f` has 17 of the 20 cells inside. The three out are all at 60 to 75 mph (36 to 79 hits). 548's bands miss by 5.9 on average (g3 14.8). *2026: 5.1 against 11.7; its gaps at 105 up miss by 7.9.*
+
+**6. Faults that cancel**
+- **The 17 ft hid 1.4 of 100 catches on flies at 28 to 50 degrees and, with the fast first hop, half of our triples.** Both are bared now and nothing was put in their place.
+- **g2's doubles were near MLB's (1.62 against 1.55 to 1.58) for a wrong reason:** 107 of 1,000 team-games too many on balls under 20 degrees stood against 44 too few above. In g3 the low ones are right, so the total falls to 1.43. *By direction it's another pair: our batters hit a fifth more balls to the lines than MLB's (3.76 a team-game, MLB 3.12), so our doubles there read 770 of 1,000 (MLB 734) though each such hit is a double too seldom.*
+- 🚩 **Runs read 4.43, MLB 4.45. That isn't proof of anything:** too few doubles and triples stand against runners who take too many bases. *Mend the runner alone and runs fall under MLB's.*
+- **`dareBat3`, `chargeGain`, `gather`:** as 559 part 8 lists them; none touched.
+
+**Told and got**
+| Told | Got | |
+|---|---|---|
+| Mine: triples -.09, doubles -.18, singles +.10, homers -.01 | -.094, -.190, +.109, +.004 | right |
+| ... runs -.22 | -.181 (error .037) | right within the error, a little high |
+| ... luck 6.6 deep everywhere; across 10.0 14.2 9.7 | 7.2 6.6 6.8; 10.3 14.6 10.0 | wrong by up to .6: I forgot the cut at 2.5 SD |
+| ... the shift with runners on is 1 to 3 ft | under 1 | wrong |
+| ... `g3f` less g2: triples -.08, doubles -.03, singles -.05, runs -.16; first to third 67; second to home 81; first to home 41; tag-ups 83 | -.094, -.036, -.037, -.119; 66; 80; 41; 83 | right, runs too low |
+| **Yours (559a):** triples -.08 to -.11; doubles -.14 to -.22; singles +.08 to +.14; homers within .03 | -.094; -.190; +.109; +.004 | right |
+| ... runs -.18 to -.28 | -.181 | right, at the edge |
+| ... caught 50 to 51, and about 93; the infield the same | 50.5, 93.0; the same | right |
+| ... the luck a foot or so under 7 and 12 | Equal to MLB's within .1 | wrong: the cut takes back what the shade adds |
+
+**Decisions** (each Claude's default)
+1. **By position, not one pair.** *Center's 14.6 across can't be had with one pair inside the gate.*
+2. **The first hop is a word inside `BALL.ground`,** not a lever of its own. *It has no meaning without the ground's rule.*
+3. **`BALL.spot.of` takes three forms** (one number, a pair, a pair for each). *The pair costs one short test in the code and served as the comparison.*
+4. **The reader laid at MLB's teams' spots,** decided before the judged seeds were played.
+5. **No second try.** *Nothing in the first failed for a cause in the arm.*
+6. **Averages like the hitter's shade weren't touched,** though right field starts about 12 ft too deep for right-handers (559). *The brief builds the spread only.*
+
+**Not sure of**
+- **The two percentiles of center's depth:** I think it's the cells, but I can't prove it without MLB's unrounded spots.
+- **The gaps at 105 up on 2026** (+6.2, error 2.0) would fail the gate the two older seasons pass.
+- **Whether MLB's spread is luck at all.** It also holds what teams plan by hitter and pitcher, which ours draws at random. *A ball hit where he was moved to would be caught more often; I didn't test it.*
+- **The high flies,** 93.0 against 91.8: inside the gate, but bared, with no cause found.
+
+**Checks** (levers off). `gametest.js 1000 7`: all checks passed, **checksum `7aa3cff8`**. `test.js`: all tests passed (384, two new). Boot check passed at both sizes. With g3's levers on `gametest.js 1000 7` passes too (checksum `cf8f8574`). With g2's levers the new code replays season 104 byte for byte. `calibrate.js` and `seasontest.js` not run: the game as played is unchanged. MLB's files stay outside the repository.
+
+**How to read it again:** `tools/lib/audit/r24-07b2f4/`: `plan.md` (what I told, and when), `arms/` (g3; g3p one pair; g3f; r1s and g2s are r1 and g2), `play60.sh` (seasons, with `spot60.js`), `spread.py`, `toss.sh` and `r24-07b2f3/gate.py`, `infield.sh`, `caught.py`, `dropped.sh`. Tables in `out/`.
+
+**Next, for the architect**
+1. **Rule on g3** with the two percentiles that miss. My pick: the field's ball.
+2. **7b2r4 should run on g3,** with `g3f` as its first arm; both are played on 541 to 544.
+3. **Balls at 20 degrees up** now hold nearly all the missing triples and doubles: over his head, off the wall, and where right field starts.
+
+**A prompt for the next session, if you agree:** *"Read `state.md` 560 and the ruling on it. Base for the field: `tools/lib/audit/r24-07b2f4/arms/g3.json`. On paper: MLB's balls launched 20 to 50 degrees that get over or past an outfielder, beside ours: where he starts, how he goes back, the wall, and how long he takes to have it. Judge on flies caught, doubles and triples by feet from the wall; tell sizes first; fit nothing to a season total."*
+
+`docs/plan.md`, the map and `ARCHITECTURE.md` are left for the architect. Branch: `claude/r24-07b2h2`.
+
+### 560a. The architect's ruling on 560: accepted as built. The outfielders' spots and a liner's first hop are in, off by default, and g3 is the field's ball. The two missed percentiles stay a miss, not chased. What it bares is on balls hit 20 degrees up (Dec 28, 2026)
+- **Ruling: accepted, merged, off by default** (`BALL.spot.of` as pairs by position; `BALL.ground.first`). **`tools/lib/audit/r24-07b2f4/arms/g3.json` replaces g2 as the ball for the field's steps.** The base for the bat and the pitch stays r1. One try, judged once on 541 to 544 (spent).
+- **The measure it mends:** where an outfielder starts scatters as MLB's does (feet deep and across, read the same way: 7.2 10.4, 6.6 14.5, 6.8 10.1; MLB 7.2 10.4, 6.6 14.6, 6.8 10.1; before 17 each way), and a hard liner's first hop no longer skips. On MLB's balls: to second of 100 hits in the gaps and center, all ten cells within 2.9 (g2: up to 7.1); flies caught at 14 to 28 degrees 50.5 (MLB 50.3).
+- 🚩 **The gate that missed stays a miss:** center's depth at the 25th and 90th percentile, 2.1 and 2.3 ft off (gate 2). **My check** (`r24arch/spot564.py`; my read of Savant's plays gives the builder's MLB numbers to the digit): MLB's own three seasons differ on those two by 1.6 and 1.8 ft (25th: -4.9 -6.0 -6.5; 90th: 10.5 9.0 8.7), and halves of its teams by up to 1.9. Ours (-3.9, 11.5) lie about 1 ft outside MLB's own seasons. *So it is at the edge of what the 15 ft cells can read, and a little past it. Not chased: a second try would fit the reader. The builder mended its reader between the try and the judged seeds; both reads are printed, and by either the miss is in center alone.*
+- **The shape, beyond the gate:** MLB's corner outfielders have heavier tails than our draw (excess kurtosis .5 to .9 deep and across; center .2 and -.2; ours is a bell cut at 2.5 SD, about -.1). *The planned deep and shallow spots (no doubles, a play at the plate) are not luck. Logged for the outfield's rest; the 10th and 90th percentiles are within .6 ft at the corners.*
+- **My replay** (104 and 105; g3 less g2, my own seasons `d7v` and `d7u`): triples -.088 and -.083; doubles -.20 and -.16; singles +.12 and +.16; runs -.18 and -.16; double plays +.03 and 0. **Told beforehand** (559a, and again before the replay): triples -.08 to -.11, doubles -.14 to -.22, singles +.08 to +.14, runs -.18 to -.28. *Right; singles and runs at the edges. My guess that the luck would come a foot under MLB's spread was wrong: the draw's cut takes back what the shade adds.*
+- **Checks after the merge, levers off:** `test.js` all tests passed (384); `gametest.js 1000 7` all checks passed, checksum `7aa3cff8`; boot check passed.
+- 🚩 **Faults that cancel, now bared:**
+  - **Runs read 4.43 (MLB 4.45) for two wrong reasons:** too few doubles and triples (1.43 and .095 a team-game; MLB 1.58 and .137) against runners who take too many bases (first to third 56 of 100, MLB 33). *Runs are not evidence here. The runner is never mended alone.*
+  - **g2's doubles were right by a pair:** too many on balls under 20 degrees against too few above. Under 20 degrees doubles and triples are now MLB's (282 209 against 279 209 of 1,000 team-games; triples 14 15 against 17 15). **What is missing is on balls 20 degrees up:** all the doubles (137 of 1,000 team-games) and 31 of the 35 triples.
+  - **By direction another pair:** our batters hit a fifth more balls to the lines than MLB's (3.76 a team-game against 3.12), each a double too seldom. *The first is the bat's (its third try); the second the throw's release (7b2r4).*
+- **Bared, no cause yet:** 32 to 38 degrees to the side at 75 to 105 mph now reads 5 to 6 of 100 low (r1 and g2 were near right; inside the gate of 8; it mends with the throw's quarter second, so it goes with the lines to 7b2r4); the gaps at 105 mph up on 2026 (+6.2); flies caught at 28 to 50 degrees 93.0 against 91.8; right field starts about 12 ft too deep for right-handers (559).
+- **Not sure of, the builder's and mine:** whether MLB's scatter is luck at all. It holds what clubs plan by hitter and pitcher; ours is drawn at random, so a ball hit where he was moved to is caught no more often. *Flies caught match with it as luck; logged for the outfield's rest.*
+- **Decisions (each Claude's default):** (1) accepted with the percentile miss named. (2) g3 is the field's ball; r1 stays the base for the bat and the pitch until the throw and the runner land. (3) **With no engine build running, two papers run** (7b2r4 and 7b2h3): the rule is one session that changes the engine and one that measures; two that measure change nothing in `js/`. (4) **7b2h3, the first hop, goes before the outfield's high balls,** because a liner's first hop now rides on the ground's rule: that rule is settled first. (5) 7b2h3 runs in a new session (the builder's is at 350k of 400k of its context). (6) 7b2r4 is told to take g3 where its brief says `fin0`, and `g3f` where it says `fin`.
+- **Told before 7b2h3** (charter 5.10): fitted only on the two clocks, a loss that grows with the square of the forward speed, with the rim held, brings balls through of 1,000 from 16 over to 6 to 10 over and hard steep balls an infielder has from 79 to 85 to 88 of 100 (MLB 90); the plate's dirt circle alone fails on the soft chops; the gaps at 105 mph up come 1 to 3 nearer; double plays at 100 mph up rise from 27.7 toward 32.2. About 6 in 10 that it names a build.
+- **Order now:** 7b2r4 and 7b2h3 on paper · when 7b2r4 reports: 7b2g1f, the sinker, on paper; the throw's release and the runner, built together · when 7b2h3 reports: its build, if it names one · 7b2f5, balls over an outfielder's head and off the wall (20 degrees up: where he starts, how he goes back, the wall, how long he takes to have it) · 7b2o, the census · the infield's reach, second pass · the bat's last try · the rest of the map.
+
+## 561. Step 7b2r4: the runner's clock and choice (paper). One set of clocks does fit every kind of running play. The "quarter second" is two things: a ball picked up off the ground costs a third of a second more than ours, and a throw home costs .4 s more. Our runner is early too, by the start and by the turn at each base. With two out nothing else is missing; with fewer out MLB's runner is simply less sure. **I name a build.** In four of our own seasons it brings first to third from 60 tries of 100 to 33 (MLB 34). It costs doubles and triples, already short (Dec 28, 2026; a cloud session on `claude/r24-07b2r4`; paper and a scratch copy, nothing in `js/`)
+
+**In plain words.**
+- **Everybody was early.** Our fielder was early, and our runner was early. Each hid the other, as 549d said.
+- **The runner** takes .15 s longer to get up to speed than ours (Savant's own split times), and loses about .33 s at each base he rounds, not .12 (two published runs with their speed on the play).
+- **The fielder** takes .33 s longer to pick a ball up off the ground and throw it than to throw one he caught; a throw to the plate costs .42 s more than one to third. Ours has neither.
+- **The choice.** Put those in and the two-out plays fall into place. With fewer than two out the same clocks still hold, but he is less sure (error about .5 s, against .2). With that error the run table's own price is what MLB's runners ask, going home and to second. **Third is the exception: they ask .3 s more than the price.**
+
+**What I'd build:** ten numbers, two of them bounded by something published; four old rules go (soft short throws, the charging bonus, the batter's own margin at third, the tag-up's needed odds). In two steps, each holding both sides of the pair. **On 2026 its misses are a seventh of ours** (76 against 554, a sum of squared misses). *The three numbers of the choice never saw 2026; the clocks' sizes were rounded with both year sets in view.*
+
+🚩 **What it doesn't do.** (1) First to home on a double: 57 of 100 in our seasons (MLB 43); it was 50. **It gets worse.** (2) Doubles 1.31 a team-game (from 1.42; MLB about 1.58) and triples .056 (from .090; MLB .137). Our clock sends the batter to second right on MLB's own balls, so the shortage is in the balls and the field, and this lays it barer. (3) Low drives to the gaps: on MLB's balls the batter goes to third 2 to 4 times too often. **No cause found: I think the carom off the wall, and that is a guess.** (4) Double plays down .032.
+
+### Part 1. Every kind of play on our clocks as they stand
+**Measured.** MLB 2024 to 2026, Savant's plays with a chance, Denver and Montreal out; each ball put through our own outfield 12 times (559's `fin0`). A toss counts for more where our batter would have got as far as MLB's did. The whole table (tries and outs of 100 tries at 14 widths of seconds, by outs, field, ground or air, speed, in front or behind) is `out/table.txt`, too wide for here. Its heads, with 10 25 50 75 90 of the seconds:
+
+```
+== the batter, second: 45071 plays, 26.2 tried, 2.6 out of 100 tries. Seconds to spare on our clocks, 10 25 50 75 90: -2.05 -1.64 -1.04 0.20 1.97; those who tried -0.89 0.14 1.43 2.16 2.64; held -2.14 -1.78 -1.33 -0.78 -0.07; out -1.43 -0.78 0.28 1.32 2.03
+== the batter, third: 11496 plays, 8.6 tried, 4.1 out of 100 tries. Seconds to spare on our clocks, 10 25 50 75 90: -3.34 -2.33 -1.25 -0.44 0.13; those who tried -2.79 -1.42 -0.43 0.19 0.63; held -3.36 -2.39 -1.32 -0.52 0.05; out -2.30 -1.43 -0.55 0.18 0.60
+== first to third, a single: 14348 plays, 33.7 tried, 1.9 out of 100 tries. Seconds to spare on our clocks, 10 25 50 75 90: -0.73 -0.26 0.26 0.81 1.40; those who tried -0.14 0.29 0.78 1.32 1.94; held -0.88 -0.43 0.03 0.49 0.94; out -0.55 -0.09 0.31 0.74 1.24
+== second to home, a single: 11394 plays, 70.5 tried, 3.1 out of 100 tries. Seconds to spare on our clocks, 10 25 50 75 90: -0.28 0.29 0.79 1.32 1.88; those who tried 0.07 0.51 0.96 1.47 2.02; held -0.80 -0.19 0.34 0.83 1.35; out -0.21 0.13 0.45 0.80 1.18
+== first to home, a double: 5950 plays, 43.3 tried, 7.1 out of 100 tries. Seconds to spare on our clocks, 10 25 50 75 90: -2.39 -1.42 -0.18 0.75 1.39; those who tried -1.77 -0.66 0.49 1.19 1.74; held -2.68 -1.80 -0.69 0.28 0.93; out -1.91 -0.80 0.31 0.93 1.39
+== third to home, a fly: 4508 plays, 82.2 tried, 2.3 out of 100 tries. Seconds to spare on our clocks, 10 25 50 75 90: -0.46 0.06 0.82 1.33 1.68; those who tried 0.03 0.45 1.01 1.42 1.73; held -0.95 -0.72 -0.48 -0.19 0.06; out -0.46 -0.28 -0.08 0.06 0.33
+== second to third, a fly: 9552 plays, 33.1 tried, 1.9 out of 100 tries. Seconds to spare on our clocks, 10 25 50 75 90: -1.21 -0.79 -0.25 0.30 0.65; those who tried -0.19 0.11 0.41 0.66 0.87; held -1.35 -0.98 -0.58 -0.18 0.18; out -0.98 -0.48 -0.19 0.01 0.26
+== first to second, a fly: 12397 plays, 2.7 tried, 9.8 out of 100 tries. Seconds to spare on our clocks, 10 25 50 75 90: -1.77 -1.46 -1.09 -0.70 -0.40; those who tried -1.52 -1.14 -0.59 -0.34 -0.15; held -1.78 -1.47 -1.10 -0.72 -0.42; out -1.67 -1.32 -0.78 -0.56 -0.34
+```
+
+- **Runners' speed is used rightly:** at the same seconds, a foot per second more changes little (-.06 to +.10 s), but for the batter's second (-.12: slow batters go a little more than told).
+- 🚩 **A quarter of MLB's doubles never reach our wall.** Our outfielder cuts them off in most tosses, so our seconds there mean nothing (runners with 1.5 s too few on our clock went 38 of 100 times). Doubles are read below only where our own ball reaches the wall: a cut by the ball, not by what he did. The list in full: `out/noise.txt`.
+
+### Part 2. Whose quarter second
+**The bounds that exist.**
+| Number | Ours | MLB | From |
+|---|---|---|---|
+| The start's shape | 20 ft/s per second to top speed (misses Savant's splits by 57 ms) | an exponential, .74 s (10th to 90th .65 to .85; misses by 18 ms) | **measured**, 1,573 batter-seasons of 90-ft splits |
+| A turn at a base | .12 s | **.29 and .34** | **worked out** from two published runs with the speed on the play: Buxton's triple, 10.52 s at 30.8 ft/s, and his inside-the-park homer, 13.85 s at 30.9. Two more whose speed is his season's: .40 and .34 |
+| The turn before a throw | .5 s at most, on some throws | .35 (24-25), .54 (2026) | fitted; **ours stays at .5, and goes on every throw** |
+| The arm on a hit | 55 of 100 of it on a short throw | .86 to 1.0 of the figure on close plays | **measured**, Savant's speed of every throw: he throws as hard on a hit as on a fly |
+| A ball off the ground | 0 | **+.33** (24-25), **+.36** (2026) | fitted on two-out singles; no published bound |
+| A throw home | 0 | **+.45** (24-25), **+.43** (2026); built at .42 | fitted, mostly on flies; no published bound; its cause is a guess (below) |
+| A throw to third | 0 | +.07, -.08 | nothing |
+
+**Which play each one moves** (s more to spare than now; two-out plays for the runners on hits):
+| Play | one turn on every throw | full arm on hits | pick-up +.33 | home +.42 | the start's shape | a turn at a base .33 | all | all, 10 25 50 75 90 |
+|---|---|---|---|---|---|---|---|---|
+| the batter, second | +0.00 | -0.35 | +0.33 | +0.00 | +0.00 | -0.21 | -0.23 | -0.29 -0.28 -0.26 -0.22 -0.07 |
+| the batter, third | -0.01 | -0.07 | +0.33 | +0.00 | +0.00 | -0.42 | -0.17 | -0.37 -0.27 -0.09 -0.09 -0.09 |
+| first to third, a single | +0.00 | -0.28 | +0.33 | +0.00 | -0.15 | -0.21 | -0.31 | -0.43 -0.39 -0.32 -0.25 -0.18 |
+| second to home, a single | +0.00 | -0.15 | +0.33 | +0.42 | -0.15 | -0.21 | +0.24 | 0.12 0.18 0.23 0.30 0.37 |
+| first to home, a double | -0.01 | -0.00 | +0.33 | +0.42 | -0.15 | -0.42 | +0.16 | 0.11 0.15 0.17 0.19 0.21 |
+| third to home, a fly | +0.00 | +0.00 | +0.00 | +0.42 | -0.05 | +0.00 | +0.37 | 0.32 0.35 0.37 0.39 0.41 |
+| second to third, a fly | +0.34 | +0.00 | +0.00 | +0.00 | -0.05 | +0.00 | +0.29 | -0.03 0.13 0.37 0.44 0.47 |
+
+*So no kind of play sees one alone. On first to third the full arm (-.28) and the pick-up (+.33) nearly cancel: keep our soft short throw and the pick-up reads +.13, but that fits worse by 22 and 7 in log likelihood.*
+
+**The joint fit** (caught flies and two-out hits at once, the runner's two clocks held at the published numbers), and **the check of the fit itself**: made-up runners on MLB's plays, whose clocks I knew. It gives them back within .08 s, most within .05. *The errors printed in brackets are too small: read .04.*
+
+```
+24-25, full arm on hits            home +0.45 (0.02) third +0.07 (0.01) turn 0.35 (0.01) | hits: home +0.33 (0.02) third +0.33 (10.00) | luck fly 0.51 hit 0.69 | errs third 0.31 home 0.17 never 1.0 | asks fly home +0.16 -0.08, fly third +0.28 +0.52, two out home -0.18, third +0.45 | ll -5853.3
+     fitted tries, outs: 86 0.6; 90 2.5; 43 3.6; 34 1.1; 93 3.3; 39 1.4;
+24-25, our pace on hits            home +0.45 (0.02) third +0.01 (0.01) turn 0.41 (0.01) | hits: home +0.13 (0.02) third +0.13 (10.00) | luck fly 0.53 hit 0.68 | errs third 0.31 home 0.17 never 1.1 | asks fly home +0.16 -0.07, fly third +0.25 +0.50, two out home -0.19, third +0.48 | ll -5875.4
+     fitted tries, outs: 86 0.6; 90 2.4; 43 3.9; 34 1.1; 93 3.5; 39 1.1;
+2026, full arm                     home +0.43 (0.03) third -0.08 (0.02) turn 0.54 (0.02) | hits: home +0.36 (0.02) third +0.36 (10.00) | luck fly 0.53 hit 0.71 | errs third 0.28 home 0.20 never 1.0 | asks fly home +0.05 -0.06, fly third +0.24 +0.58, two out home -0.19, third +0.36 | ll -2750.1
+     fitted tries, outs: 87 1.4; 91 2.1; 44 3.2; 32 0.4; 93 3.0; 41 1.6;
+2026, our pace                     home +0.43 (0.03) third -0.09 (0.02) turn 0.62 (0.02) | hits: home +0.16 (0.02) third +0.16 (10.00) | luck fly 0.53 hit 0.69 | errs third 0.32 home 0.18 never 1.1 | asks fly home +0.08 -0.05, fly third +0.26 +0.64, two out home -0.19, third +0.45 | ll -2756.8
+     fitted tries, outs: 86 1.1; 91 1.9; 45 3.4; 32 0.5; 93 3.1; 40 1.4;
+MADE UP 0 (true +.40 +.05 .45 | +.30 | .50 .65 | .33 .17) home +0.46 (0.02) third +0.08 (0.01) turn 0.46 (0.01) | hits: home +0.24 (0.02) third +0.24 (10.00) | luck fly 0.50 hit 0.63 | errs third 0.34 home 0.20 never 0.2 | asks fly home +0.14 -0.03, fly third +0.34 +0.55, two out home -0.16, third +0.46 | ll -5616.7
+     fitted tries, outs: 88 0.8; 91 2.0; 44 2.8; 36 1.0; 93 3.3; 37 1.8;
+MADE UP 1 (true +.40 +.05 .45 | +.30 | .50 .65 | .33 .17) home +0.41 (0.02) third +0.05 (0.01) turn 0.49 (0.01) | hits: home +0.32 (0.02) third +0.32 (10.00) | luck fly 0.49 hit 0.65 | errs third 0.33 home 0.21 never 0.2 | asks fly home +0.11 -0.01, fly third +0.34 +0.57, two out home -0.15, third +0.53 | ll -5526.1
+     fitted tries, outs: 87 1.1; 90 2.0; 44 2.6; 35 0.8; 93 3.0; 36 1.0;
+MADE UP 2 (true +.40 +.05 .45 | +.30 | .50 .65 | .33 .17) home +0.48 (0.02) third +0.02 (0.01) turn 0.47 (0.01) | hits: home +0.31 (0.02) third +0.31 (10.00) | luck fly 0.50 hit 0.66 | errs third 0.32 home 0.27 never 0.4 | asks fly home +0.19 -0.04, fly third +0.28 +0.51, two out home -0.13, third +0.48 | ll -5563.1
+     fitted tries, outs: 87 0.9; 91 2.3; 44 3.4; 36 1.1; 93 2.7; 36 1.3;
+MADE UP 3 (true +.40 +.05 .45 | +.30 | .50 .65 | .33 .17) home +0.43 (0.02) third +0.04 (0.01) turn 0.53 (0.01) | hits: home +0.29 (0.02) third +0.29 (10.00) | luck fly 0.51 hit 0.63 | errs third 0.34 home 0.26 never 0.3 | asks fly home +0.11 -0.05, fly third +0.35 +0.59, two out home -0.10, third +0.50 | ll -5603.2
+     fitted tries, outs: 88 1.3; 90 2.5; 44 2.6; 36 0.8; 92 2.7; 36 1.4;
+```
+
+**Then the plays the fit never saw.** Seconds still missing: the batter's second **0** and **-.1**; first to home on a double **-.4** with two out (both year sets), or 0 if his error is .7 s; the batter's third -.5 to 0, likewise not told apart. Neither grows with the throw's length (`out/long.txt`), so **not the relay**.
+- **Left field's extra .2 to .3 s** is not needed once the turn is on every throw (first to third on hits to left: MLB 15 and 16, told 16 and 16).
+- 🚩 **The throw home's .42 s has no proven cause.** It isn't the arm (measured) nor the flight (our law beats plain drag). **Guesses:** a runner may run through the plate but must stop at third, so our time to third is short and home's isn't; or the catcher's tag on a throw off the line. *Either way it sits on the base, not on the outfielder.* A dozen timed videos would tell.
+
+### Part 3. The choice
+**What is missing, his error and what he asks, free together** (`out/miss.txt`). Two out: nothing missing, error about .25, home and third alike. Under two out: nothing much missing at an error of .5 to .7; an error of .17 to .35 fits worse by 9 to 66 on singles in 24-25. The exception is a grounder not in front of the runner on second: a small error and .5 s missing, which is why he gets time to see it through. *An error and a wait that differs from play to play look the same here, and part of it is the throw's own luck.*
+
+**The wait under two out**, by launch (s, MLB in 24-25 none out and one out, then ours; `out/wait.txt` has 2026 and the errors):
+| Launch | first to third | ours | second to home | ours |
+|---|---|---|---|---|
+| 10 to 14 | .25, .10 | .34 | .70, .65 | .34 |
+| 14 to 18 | .35, .30 | .42 | .80, .90 | .44 |
+| 18 to 22 | .45, .45 | .56 | .90, 1.20 | .55 |
+| 22 to 26 | .65, .50 | .65 | 1.55, 1.30 | .85 |
+| 26 to 32 | .70, .75 | .92 | 1.45, 1.65 | 1.13 |
+| 32 to 40 | 1.30, 1.30 | 1.3 | 2.00, 1.90 | 1.35 |
+| on the ground, in front of him | | | .60, .75 | 1.34 |
+- **From first our wait is right. From second he waits about .45 s longer than ours** on a ball in the air, at every launch. On a grounder in front of him ours waits .65 s too long. On any other grounder he takes about .5 s to see it through. *Measured sizes; the reasons are guesses.*
+- **The coach:** the same .3 s of care at third shows on tag-ups, singles and the batter's own third, so it reads as one habit. *Without it (tried at an error of .6), first to third under two out reads 34 of 100 with 10.5 outs, against MLB's 29 and 2.5.*
+
+**The smallest build beside ours, by outs** (sure .20, unsure .50, care .30, chosen on 24-25; what he asks is the run table's price for that error; tries of 100, outs of 100 tries):
+| Play | Years | Out | Plays | MLB tries (luck), outs of tries (luck) | Build | Ours now |
+|---|---|---|---|---|---|---|
+| the batter, second | 24-25 | 0 | 13284 | 27 (0.4), 2.1 (0.2) | 27, 1.8 | 31, 2.2 |
+| the batter, second | 24-25 | 1 | 9519 | 26 (0.4), 2.7 (0.3) | 27, 1.9 | 31, 2.2 |
+| the batter, second | 24-25 | 2 | 6833 | 26 (0.5), 2.5 (0.4) | 26, 1.9 | 30, 2.2 |
+| the batter, second | 2026 | 0 | 6514 | 26 (0.5), 2.0 (0.3) | 26, 1.9 | 31, 2.2 |
+| the batter, second | 2026 | 1 | 4595 | 25 (0.6), 3.0 (0.5) | 26, 1.9 | 31, 2.3 |
+| the batter, second | 2026 | 2 | 3344 | 25 (0.8), 4.0 (0.7) | 26, 2.0 | 30, 2.3 |
+| the batter, third | 24-25 | 0 | 2601 | 10 (0.6), 3.1 (1.1) | 14, 4.7 | 19, 0.3 |
+| the batter, third | 24-25 | 1 | 1779 | 10 (0.7), 4.5 (1.6) | 14, 4.7 | 19, 0.3 |
+| the batter, third | 24-25 | 2 | 1257 | 7 (0.7), 4.7 (2.4) | 9, 1.5 | 19, 0.3 |
+| the batter, third | 2026 | 0 | 1250 | 9 (0.8), 5.9 (2.2) | 14, 4.8 | 19, 0.3 |
+| the batter, third | 2026 | 1 | 830 | 10 (1.0), 2.4 (1.7) | 14, 4.6 | 19, 0.3 |
+| the batter, third | 2026 | 2 | 576 | 8 (1.1), 4.4 (3.1) | 10, 1.4 | 21, 0.3 |
+| first to third, a single | 24-25 | 0 | 2731 | 28 (0.9), 3.1 (0.6) | 27, 4.0 | 53, 3.2 |
+| first to third, a single | 24-25 | 1 | 3422 | 30 (0.8), 2.1 (0.5) | 27, 3.9 | 53, 3.2 |
+| first to third, a single | 24-25 | 2 | 3144 | 39 (0.9), 1.1 (0.3) | 43, 1.0 | 61, 1.4 |
+| first to third, a single | 2026 | 0 | 1370 | 30 (1.2), 2.7 (0.8) | 26, 4.0 | 53, 3.2 |
+| first to third, a single | 2026 | 1 | 1824 | 28 (1.1), 2.5 (0.7) | 27, 3.9 | 53, 3.2 |
+| first to third, a single | 2026 | 2 | 1561 | 41 (1.2), 1.3 (0.4) | 44, 1.0 | 62, 1.3 |
+| second to home, a single | 24-25 | 0 | 1710 | 47 (1.2), 2.3 (0.5) | 41, 1.3 | 63, 0.9 |
+| second to home, a single | 24-25 | 1 | 2729 | 59 (0.9), 3.2 (0.4) | 56, 4.1 | 68, 2.0 |
+| second to home, a single | 24-25 | 2 | 2838 | 93 (0.5), 3.3 (0.4) | 91, 2.1 | 87, 2.3 |
+| second to home, a single | 2026 | 0 | 821 | 47 (1.7), 1.8 (0.7) | 41, 1.2 | 63, 0.9 |
+| second to home, a single | 2026 | 1 | 1494 | 61 (1.3), 3.7 (0.6) | 57, 3.9 | 68, 2.0 |
+| second to home, a single | 2026 | 2 | 1426 | 93 (0.7), 3.2 (0.5) | 91, 1.9 | 88, 2.2 |
+| first to home, a double | 24-25 | 0 | 732 | 33 (1.7), 8.2 (1.8) | 33, 1.1 | 41, 1.0 |
+| first to home, a double | 24-25 | 1 | 1036 | 39 (1.5), 6.7 (1.3) | 43, 3.8 | 44, 2.3 |
+| first to home, a double | 24-25 | 2 | 1044 | 65 (1.5), 7.8 (1.1) | 72, 6.7 | 68, 3.0 |
+| first to home, a double | 2026 | 0 | 323 | 28 (2.5), 4.3 (2.2) | 34, 1.1 | 41, 1.0 |
+| first to home, a double | 2026 | 1 | 560 | 41 (2.1), 7.5 (1.8) | 44, 3.7 | 45, 2.2 |
+| first to home, a double | 2026 | 2 | 483 | 65 (2.2), 8.0 (1.6) | 71, 7.1 | 67, 3.1 |
+| third to home, a fly | 24-25 | 0 | 797 | 85 (1.3), 1.0 (0.4) | 81, 0.2 | 76, 0.6 |
+| third to home, a fly | 24-25 | 1 | 1882 | 91 (0.7), 2.3 (0.4) | 86, 0.8 | 79, 1.5 |
+| third to home, a fly | 2026 | 0 | 383 | 86 (1.8), 1.8 (0.7) | 79, 0.2 | 75, 0.7 |
+| third to home, a fly | 2026 | 1 | 941 | 92 (0.9), 1.6 (0.4) | 87, 0.7 | 81, 1.4 |
+| second to third, a fly | 24-25 | 0 | 2078 | 43 (1.1), 2.1 (0.5) | 38, 0.3 | 39, 5.1 |
+| second to third, a fly | 24-25 | 1 | 3647 | 33 (0.8), 1.8 (0.4) | 38, 0.3 | 40, 5.1 |
+| second to third, a fly | 2026 | 0 | 1006 | 44 (1.6), 2.7 (0.8) | 38, 0.3 | 39, 5.1 |
+| second to third, a fly | 2026 | 1 | 1817 | 32 (1.1), 0.7 (0.3) | 38, 0.3 | 40, 5.0 |
+*The scan is flat: .4 and .5 for the unsure error, .20 and .25 for the sure one, all score within 5 (`out/scan.txt`). Below .4 wasn't tried.*
+
+### Part 4. How much players differ
+
+```
+the batter, second         speed still worth -0.124 s a ft/s
+the batter, third          speed still worth +0.081 s a ft/s
+first to home, a double    speed still worth +0.096 s a ft/s
+second to third, a fly     speed still worth -0.035 s a ft/s
+third to home, a fly       speed still worth -0.062 s a ft/s
+first to third, a single   speed still worth -0.031 s a ft/s
+second to home, a single   speed still worth +0.005 s a ft/s
+all kinds            783 runners: he asks this many s more or less than the rest, luck taken out: sd 0.158 (10th to 90th 0.40 s); half against half 0.21 (682) | outs of his tries: spread left, share of the mean, sd 0.00 (468 runners with 20 tries; variance -0.019)
+on the bases (hits)  697 runners: he asks this many s more or less than the rest, luck taken out: sd 0.211 (10th to 90th 0.54 s); half against half 0.17 (571) | outs of his tries: spread left, share of the mean, sd 0.32 (296 runners with 20 tries; variance +0.101)
+tag-ups              594 runners: he asks this many s more or less than the rest, luck taken out: sd 0.127 (10th to 90th 0.33 s); half against half 0.16 (409) | outs of his tries: spread left, share of the mean, sd 0.75 (91 runners with 20 tries; variance +0.558)
+the batter           669 runners: he asks this many s more or less than the rest, luck taken out: sd 0.193 (10th to 90th 0.49 s); half against half 0.25 (538) | outs of his tries: spread left, share of the mean, sd 0.46 (253 runners with 20 tries; variance +0.210)
+arms, lf: MLB 10 50 90 82.5 86.6 90.5 (208 seasons)
+arms, cf: MLB 10 50 90 83.0 87.4 93.0 (206 seasons)
+arms, rf: MLB 10 50 90 84.2 88.6 93.3 (233 seasons)
+```
+
+- **Runners differ** at the same seconds and the same speed: 10th to 90th about **.4 s of asking on all plays, .5 on hits, .3 on tag-ups.** *It is real but thin: one half of a runner's plays tells little of the other half (.16 to .25).*
+- **Ours:** Baserunning from 30 to 70 is .22 s of read and .17 s of lead, **.38 s**: about MLB's on hits, **nothing on tag-ups**. It also changes his error, and MLB can't show that: outs among a runner's tries aren't told from luck over all kinds. **So the rating isn't too wide.** *(You told narrower; so did I.)*
+- **Arms:** a field's 10th to 90th is 8 to 10 mph; ours from 30 to 70 is 12. **A little wide.**
+- **Release:** nobody publishes it. At the same ball and arm, runners get .28 s more or less from one outfielder than another, 10th to 90th (382 of them). *His release, his place and his name with the runners, all together.*
+
+### Part 5. Third base and triples
+**On MLB's own doubles and triples: MLB (luck) > the build > ours, went for third of 100.**
+
+```
+(2024, 2025): 7807 doubles and triples, 75% off the wall on our field, 79% of MLB's triples there
+  off our wall     launch -90 to 14 | left line 574: 1 (0.4) > 3 > 6 | left 24-38 58: 2 (1.7) > 2 > 3 | left gap 133: 3 (1.5) > 13 > 18 | center 117: 3 (1.7) > 16 > 22 | right gap 129: 11 (2.7) > 21 > 28 | right 24-38 47: 9 (4.1) > 9 > 13 | right line 424: 16 (1.8) > 18 > 24 | all 1482: 7 (0.6) > 11 > 15
+  off our wall     launch  14 to 20 | left line 426: 1 (0.5) > 3 > 6 | left 24-38 145: 3 (1.5) > 2 > 4 | left gap 330: 3 (0.9) > 13 > 18 | center 325: 11 (1.7) > 18 > 24 | right gap 361: 11 (1.6) > 22 > 29 | right 24-38 126: 7 (2.3) > 12 > 16 | right line 361: 11 (1.6) > 17 > 22 | all 2074: 7 (0.6) > 13 > 18
+  off our wall     launch  20 to 28 | left line 211: 2 (1.0) > 3 > 6 | left 24-38 165: 4 (1.6) > 3 > 6 | left gap 362: 6 (1.3) > 13 > 19 | center 409: 20 (2.0) > 19 > 25 | right gap 387: 12 (1.7) > 23 > 30 | right 24-38 155: 8 (2.2) > 13 > 18 | right line 203: 12 (2.3) > 16 > 22 | all 1892: 11 (0.7) > 15 > 20
+  off our wall     launch  28 to 60 | left line 45: 4 (3.1) > 5 > 9 | left 24-38 30: 10 (5.5) > 9 > 15 | left gap 68: 16 (4.5) > 20 > 27 | center 77: 29 (5.1) > 25 > 33 | right gap 82: 35 (5.3) > 34 > 44 | right 24-38 49: 29 (6.5) > 20 > 26 | right line 59: 22 (5.4) > 23 > 30 | all 410: 23 (2.1) > 21 > 29
+  cut off by ours  launch -90 to 14 | left line 387: 2 (0.6) > 0 > 0 | left 24-38 105: 3 (1.6) > 0 > 0 | left gap 46: 0 (0.0) > 0 > 1 | center 95: 9 (3.0) > 0 > 0 | right gap 40: 5 (3.4) > 1 > 1 | right 24-38 46: 4 (3.0) > 0 > 0 | right line 190: 11 (2.3) > 2 > 3 | all 909: 5 (0.7) > 1 > 1
+  cut off by ours  launch  14 to 20 | left line 121: 3 (1.6) > 0 > 0 | left 24-38 35: 20 (6.8) > 0 > 0 | left gap 37: 0 (0.0) > 1 > 1 | center 62: 15 (4.5) > 0 > 1 | right gap 35: 9 (4.7) > 1 > 2 | right 24-38 . | right line 102: 9 (2.8) > 4 > 5 | all 416: 10 (1.5) > 1 > 2
+  cut off by ours  launch  20 to 28 | left line 106: 4 (1.9) > 0 > 1 | left 24-38 . | left gap 48: 4 (2.9) > 2 > 3 | center 43: 14 (5.3) > 3 > 4 | right gap 33: 18 (6.7) > 2 > 3 | right 24-38 . | right line 66: 12 (4.0) > 3 > 4 | all 336: 9 (1.6) > 2 > 2
+  cut off by ours  launch  28 to 60 | left line 106: 5 (2.1) > 1 > 2 | left 24-38 31: 6 (4.4) > 4 > 7 | left gap . | center 34: 15 (6.1) > 7 > 11 | right gap . | right 24-38 . | right line 51: 10 (4.2) > 5 > 8 | all 285: 10 (1.8) > 5 > 7
+(2026,): 3689 doubles and triples, 75% off the wall on our field, 81% of MLB's triples there
+  off our wall     launch -90 to 14 | left line 245: 1 (0.6) > 3 > 6 | left 24-38 . | left gap 58: 9 (3.7) > 14 > 20 | center 47: 11 (4.5) > 18 > 24 | right gap 62: 13 (4.3) > 22 > 30 | right 24-38 . | right line 203: 9 (2.0) > 16 > 21 | all 660: 6 (0.9) > 11 > 16
+  off our wall     launch  14 to 20 | left line 161: 1 (0.6) > 3 > 6 | left 24-38 63: 0 (0.0) > 3 > 5 | left gap 154: 3 (1.3) > 12 > 17 | center 150: 7 (2.1) > 20 > 26 | right gap 157: 10 (2.3) > 23 > 30 | right 24-38 58: 7 (3.3) > 10 > 14 | right line 199: 7 (1.8) > 16 > 21 | all 942: 5 (0.7) > 14 > 19
+  off our wall     launch  20 to 28 | left line 106: 0 (0.0) > 3 > 7 | left 24-38 85: 2 (1.6) > 4 > 6 | left gap 180: 6 (1.8) > 13 > 19 | center 208: 22 (2.9) > 17 > 23 | right gap 186: 13 (2.5) > 23 > 31 | right 24-38 75: 13 (3.9) > 13 > 18 | right line 105: 10 (3.0) > 16 > 22 | all 945: 11 (1.0) > 14 > 20
+  off our wall     launch  28 to 60 | left line . | left 24-38 . | left gap 36: 11 (5.2) > 19 > 26 | center 42: 40 (7.6) > 32 > 41 | right gap 51: 37 (6.8) > 34 > 43 | right 24-38 . | right line . | all 203: 30 (3.2) > 25 > 33
+  cut off by ours  launch -90 to 14 | left line 180: 1 (0.6) > 0 > 0 | left 24-38 54: 0 (0.0) > 0 > 0 | left gap . | center . | right gap . | right 24-38 . | right line 89: 9 (3.0) > 2 > 3 | all 409: 4 (1.0) > 1 > 1
+  cut off by ours  launch  14 to 20 | left line 61: 0 (0.0) > 0 > 1 | left 24-38 . | left gap . | center 38: 21 (6.6) > 0 > 1 | right gap . | right 24-38 . | right line 42: 19 (6.1) > 3 > 4 | all 195: 12 (2.3) > 1 > 1
+  cut off by ours  launch  20 to 28 | left line 59: 5 (2.9) > 0 > 1 | left 24-38 . | left gap . | center . | right gap . | right 24-38 . | right line 43: 7 (3.9) > 4 > 5 | all 176: 7 (1.9) > 2 > 3
+  cut off by ours  launch  28 to 60 | left line 47: 2 (2.1) > 1 > 2 | left 24-38 . | left gap . | center . | right gap . | right 24-38 . | right line 45: 16 (5.4) > 5 > 9 | all 153: 7 (2.1) > 4 > 6
+```
+
+- **Center and high balls come right** (20 and 19; 29 and 25; 23 and 21): 559's balls over the center fielder's head are mended by the clocks.
+- 🚩 **Low drives to the gaps don't** (left gap 3 against 13, right gap 11 against 22, under 20 degrees). Worked back that is .5 to .9 s sooner to the ball. **No cause; a guess is the carom.** It wants a step of its own.
+- **Balls our field cuts off short of the wall** hold 1 in 5 of MLB's triples, and our batter almost never tries on them (1 to 5, MLB 5 to 10). *In our seasons these are singles. This is why triples fall while the rate on MLB's balls is too high.*
+
+### Part 6. Faults that cancel, and what the build moves
+| Ours | Cancels | The build |
+|---|---|---|
+| Fast start, cheap turns | the throw that leaves early | mends both |
+| `ofEffort` (soft short throws) | no time to pick the ball up | removes it, adds .33 |
+| `dareBat3` .35 | the batter's third too quick, and too few low triples | removes it: price and care. **Lays the gaps bare** |
+| `gather` .5 less `chargeGain` .3 on third and on home from a double | the turn missing there | both go; one turn on every throw |
+| `RUN.judge` .14 | too sure, with clocks that gave him too much time | .2 and .5; the rating still scales it |
+| `CPU.tagup.need` .8 and .6 | the tag-up's quick throw home | removes it: the same price |
+| `throwLong` | nothing seen: missing seconds don't grow with length | stays |
+| `halfway`, `dropRead` | right from first, wrong from second | stay, +.45 from second |
+| The lead's walk, steals, `RUN.jump` | not read here | not moved |
+| **The infield takes the lead runner too gladly** (550, point 5) | a lead runner who was too quick | **not moved, and laid bare**: with two on, outs at the base ahead go from 38 to 44 of 100 and double plays from 21 to 18 |
+
+### The build
+**Step 1, caught flies** (alone they hold both sides): the start's shape .74; the turn on every throw; home +.42; error .20; the price in place of `need`; care .30 at third under two out.
+**Step 2, hits** (right after; not to be shipped without step 1): the ball off the ground +.33 and the full arm; a base's turn .33; error .50 under two out and two bases ahead; care on the batter's third; from second, wait +.45 in the air, .65 sooner on a grounder in front, .5 to see any other through.
+*It exists as one lever, `BALL.clock`, in a scratch copy (`clock62.py`); off, the checksum is still `7aa3cff8`.* **Guesses in it, said plainly:** why home costs .42, and why the runner on second waits. **Two misses I'd leave open, not tune:** first to home on a double, and low drives to the gaps.
+
+**The gates, and how the scratch build does in four seasons (104 to 107).** Written and committed before any season was scored (`gates.md`). *MLB's rates here are the season reader's (tag-ups at every height), a little under the ones I wrote in the gates.*
+| Gate | MLB | Build | Without | Within | |
+|---|---|---|---|---|---|
+| J1 first to third by field | 16 37 45 | 16 35 46 | 34 66 75 | 6 | **pass** |
+| J2 the same under two out, air and ground | 27, 33 | 19, 31 | 41, 67 | 5 | **miss: air 8 short** |
+| J3 second to home by outs, 2026 | 47 61 93 | 44 61 98 | 67 73 97 | 6 | **pass** |
+| J5 home on a fly by outs | 79 83 | 78 82 | 76 75 | 5 | **pass** |
+| J6 third on a fly by field | 9 37 44 | 9 43 48 | 6 43 49 | 6 | **pass** (center at the edge) |
+| G1 tries, five kinds | 34 71 43 82 31 | 33 74 **57** 81 34 | 60 82 50 75 33 | 5 | **four of five; first to home misses** |
+| G2 outs of 100 tries | 2.0 3.1 7.1 2.3 3.7 | 3.4 1.9 5.7 1.1 **.7** | 3.2 1.7 4.7 2.7 6.2 | 2 (3) | **four of five; third on a fly too safe** (against the 1.9 I had written it would pass) |
+
+**The seasons whole:**
+
+```
+first to third, a single (tries of 100, outs of 100 tries)
+  MLB    14405 all  34  2.0 | 0 out  29  3.0 | 1 out  30  2.3 | 2 out  42  1.2 | left  16  4.6 | center  37  1.5 | right  45  1.6 | ground u2  33  2.2 | air u2  27  3.0 | slow  25  2.6 | fast  42  1.9
+  2026    4880 all  34  2.0 | 0 out  30  2.7 | 1 out  28  2.5 | 2 out  43  1.2 | left  17  4.1 | center  37  1.0 | right  44  2.0 | ground u2  32  2.4 | air u2  27  2.7 | slow  25  2.8 | fast  41  1.7
+  c1     18869 all  33  3.4 | 0 out  25  5.1 | 1 out  25  6.4 | 2 out  45  1.3 | left  16  5.7 | center  35  4.2 | right  46  2.3 | ground u2  31  5.8 | air u2  19  6.1 | slow  18  5.6 | fast  44  2.9
+  c0     19058 all  60  3.2 | 0 out  55  5.1 | 1 out  55  3.4 | 2 out  67  2.0 | left  34  4.7 | center  66  3.2 | right  75  2.7 | ground u2  67  3.1 | air u2  41  6.1 | slow  38  4.5 | fast  72  2.5
+
+second to home, a single (tries of 100, outs of 100 tries)
+  MLB    11455 all  71  3.1 | 0 out  47  2.3 | 1 out  60  3.4 | 2 out  93  3.2 | left  65  4.5 | center  77  1.5 | right  69  3.6 | ground u2  66  2.3 | air u2  47  3.9 | slow  61  5.0 | fast  75  2.1
+  2026    3886 all  71  3.1 | 0 out  47  2.0 | 1 out  61  3.7 | 2 out  93  3.0 | left  65  4.4 | center  79  1.0 | right  69  4.4 | ground u2  68  2.4 | air u2  46  4.2 | slow  61  4.6 | fast  74  2.3
+  c1     15832 all  74  1.9 | 0 out  44  2.2 | 1 out  61  4.1 | 2 out  98  0.8 | left  71  2.3 | center  80  0.9 | right  69  2.8 | ground u2  60  2.8 | air u2  49  4.5 | slow  61  5.1 | fast  81  0.8
+  c0     14477 all  82  1.7 | 0 out  67  1.0 | 1 out  73  2.6 | 2 out  97  1.5 | left  76  2.5 | center  85  1.1 | right  85  1.7 | ground u2  68  1.7 | air u2  72  2.3 | slow  70  4.2 | fast  87  0.9
+
+first to home, a double (tries of 100, outs of 100 tries)
+  MLB     6256 all  43  7.1 | 0 out  28  6.5 | 1 out  35  6.4 | 2 out  60  7.6 | left  40  7.0 | center  58  7.2 | right  35  7.0 | ground u2  27  3.3 | air u2  33  7.1 | slow  27 12.2 | fast  57  4.0
+  2026    2078 all  43  6.9 | 0 out  25  4.3 | 1 out  36  6.8 | 2 out  60  7.5 | left  40  7.5 | center  59  7.1 | right  35  5.7 | ground u2  25  5.0 | air u2  33  6.3 | slow  29 12.6 | fast  56  2.8
+  c1      7365 all  57  5.7 | 0 out  34  3.7 | 1 out  47  4.4 | 2 out  74  6.8 | left  57  7.0 | center  73  1.3 | right  45  8.5 | ground u2  41  4.5 | air u2  42  4.1 | slow  37 12.2 | fast  67  3.7
+  c0      7901 all  50  4.7 | 0 out  39  2.7 | 1 out  42  6.1 | 2 out  63  4.6 | left  50  4.7 | center  68  2.8 | right  38  6.7 | ground u2  37  3.2 | air u2  42  5.2 | slow  29  9.5 | fast  62  3.1
+
+third to home, a caught fly (tries of 100, outs of 100 tries)
+  MLB     4509 all  82  2.3 | 0 out  79  1.4 | 1 out  83  2.7 | left  80  2.6 | center  88  1.2 | right  77  3.7 | slow  81  1.9 | fast  83  2.1
+  2026    1491 all  83  2.0 | 0 out  79  1.7 | 1 out  84  2.1 | left  80  3.0 | center  88  0.7 | right  79  3.0 | slow  82  1.5 | fast  84  2.4
+  c1      5184 all  81  1.1 | 0 out  78  0.5 | 1 out  82  1.4 | left  79  1.5 | center  88  0.6 | right  74  1.5 | slow  71  1.4 | fast  87  1.1
+  c0      5584 all  75  2.7 | 0 out  76  2.3 | 1 out  75  2.8 | left  72  3.1 | center  85  2.0 | right  67  3.1 | slow  68  3.1 | fast  79  2.7
+
+second to third, a caught fly (tries of 100, outs of 100 tries)
+  MLB     7246 all  31  3.7 | 0 out  39  3.2 | 1 out  27  4.0 | left   9 11.2 | center  37  3.1 | right  44  2.8 | slow  26  5.5 | fast  35  3.4
+  2026    2397 all  31  3.5 | 0 out  40  3.6 | 1 out  25  3.4 | left   9 10.0 | center  38  3.6 | right  43  2.2 | slow  26  3.2 | fast  35  4.0
+  c1     10815 all  34  0.7 | 0 out  34  0.6 | 1 out  34  0.7 | left   9  3.7 | center  43  0.3 | right  48  0.4 | slow  25  1.6 | fast  40  0.5
+  c0     10108 all  33  6.2 | 0 out  33  6.5 | 1 out  33  6.0 | left   6 16.6 | center  43  5.7 | right  49  5.5 | slow  25  8.0 | fast  37  6.1
+
+a team-game:
+     runs  singles  doubles  triples  homers    dps  sacfly       n
+c0  4.434    5.399    1.415    0.090   1.187  0.599   0.223  4863.0
+c1  4.335    5.507    1.311    0.056   1.195  0.567   0.221  4862.0
+c1 less c0: runs -0.099 (0.042), singles +0.108 (0.013), doubles -0.104 (0.011), triples -0.034 (0.004), homers +0.008 (0.017), dps -0.032 (0.009), sacfly -0.002 (0.005)
+```
+
+**Told and got:** runs -.10 to -.20: **-.10 (.04)**, right at the edge. Doubles -.05 to -.10: **-.10**. Triples up .01 to .04: **wrong way, -.034.** Double plays up .02 to .05: **wrong way, -.032 (.009)**; the cause is the table's last row (`out/dp.txt`). First to home about 45: **no, 57.** *What I told before any toss, scored line by line, is in `plan.md`: about half right.*
+
+### Decisions I made (each Claude's default)
+- **Name a build and not a puzzle,** because one set holds on every kind and on 2026. The two pieces with no cause are marked.
+- **Ours stays at .5 s for the turn** (MLB .35 and .54): one number fewer to change.
+- **The run table's price, not asks fitted by outs:** six fitted numbers fewer; it costs a few of 100 going home on flies.
+- **`unsure` .50, not .40** (a tie): it does better on doubles and on 2026.
+- **Doubles read only off our wall,** since the rest never were doubles in our field.
+- **I played eight scratch seasons** (104 to 107, with and without), which the brief left open, so the season numbers are measured and not told.
+- **The start's shape also on infield plays:** one runner, one clock. That is what moves the double plays.
+
+### Not sure of
+- **The .42 at home and the .45 from second are sizes without causes.**
+- **A turn's .33 rests on two runs by one of the fastest players there is.** The other two lack the speed on the play.
+- **Doubles:** missing seconds and a bigger error can't be told apart there.
+- **Savant lists plays with a chance,** and fast runners are the ones sent: held by speed, not proven away.
+- **How many triples and doubles the ball and the field owe** once this is in: not read.
+- **`sure`, `unsure` and `care` saw 24-25's tries.** 2026 tests those three; **no year is clean for the clocks' sizes**, since I looked at both before rounding them. The seasons' gates are the better test.
+
+### The checks
+`js/` has no edit. `gametest.js 1000 7`: all checks passed, **checksum `7aa3cff8`**; the scratch copy with the lever off gives the same. Boot check passed at both sizes, no console errors. `test.js`: all tests passed (382). `calibrate.js` and `seasontest.js` not run: the game is unchanged. MLB's files stay outside the repository.
+
+### How to read it again
+From `tools/lib/audit/r24-07b2r4/`: `sh copy61.sh COPY`; `sh toss61.sh fin0x ../r24-07b2f3/arms/fin0.json 12`; `prep61.py`; `t1.py`; then `table62.py` (part 1), `turn61.py`, `startshape.py`, `joint2.py`, `long61.py`, `wall61.py` (2), `wait61.py`, `miss61.py`, `scan61.py`, `build61.py` (3), `men61.py` (4), `trip61.py` (5), `all61.py` (every kind on one set). Seasons: `cp -r COPY COPY62; python3 -I clock62.py COPY62`, `COPY=COPY62 sh ../r24-07b2r2/play50.sh DIR c1 arms/c1.json 104 105 106 107`, `season61.py DIR c1 c0`, `dp61.py`. About a minute each at most; eight seasons about six.
+Published runs: [MLB.com's Statcast records](https://www.mlb.com/news/speediest-plays-in-statcast-history), [Buxton's inside-the-park homer](https://mlb.com/news/byron-buxton-breaks-his-own-statcast-record-c249286074), [2017's fastest runs](https://www.mlb.com/news/the-fastest-statcast-running-plays-of-2017/c-263905446).
+
+### Next for the architect
+1. **Rule on the build,** and whether its price in doubles and triples waits for the ball or ships first. *I'd build it behind a lever and leave the bat's base alone until doubles are mended.*
+2. **A step for the wall and the gaps:** the carom, and the quarter of MLB's doubles our outfielder cuts off.
+3. **The infield's choice with two on** (550 point 5 again) goes with the infield's second pass.
+4. **An outside question, if you want one:** why a throw home costs .4 s more than one to third.
+
+**Prompt for the next session:** *"Diamond Dash, step 7b2r5: build the runner's clock. Read `state.md` 561 and its ruling, `tools/lib/audit/r24-07b2r4/gates.md` and `clock62.py`. Build `BALL.clock` in `js/` as one lever, off by default (checksum `7aa3cff8` with it off), step 1 (caught flies) then step 2 (hits), never one side alone. Commit the gates before scoring, use fresh seeds the architect names, and tell doubles, triples, double plays and runs beside MLB's. Don't tune first to home on a double or the gaps' triples."*
+
+**Branch:** `claude/r24-07b2r4`. Nothing merged; no pull request.
+
+### 561a. The architect's ruling on 561: accepted as measured; the build is named and not started yet. Three things come first: a cause for the throw home's .42 s (outside question 8), the ball off the ground re-read on the mended first hop, and the start's .15 s squared with Savant's splits (Dec 28, 2026)
+- **Ruling: the measuring is accepted and merged (paper; nothing in `js/`).** One set of clocks for all seven kinds of running play, with both sides of the cancelling pair in it (our fielder early, our runner early), is the right shape for the build, and its misses on 2026 are a seventh of ours. **The build (7b2r5) is not dispatched yet.**
+- **The measure it would mend** (tries of 100, four of our seasons, with the scratch lever and without; MLB): first to third on a single 33 and 60 (34), by field 16 35 46 (16 37 45); second to home 74 and 82 (71), by outs 44 61 98 (47 61 93); home on a fly 81 and 75 (82); third on a fly 34 and 33 (31).
+- 🚩 **Why not yet, each a fault in the build's inputs and not in its totals:**
+  1. **The throw home's +.42 s has no cause, and step 1 rests on it.** The owner's rule: no known cause, stop and ask outside. **My own candidate, tested and failed** (`r24arch/home566.py`, Savant's plays joined to the bases): if the defense let the run score to hold other runners, a runner on third alone would go less and be out more at the same depth. He isn't: at 250 to 280 ft 83 of 100 tried and 8 out of 100 tries with third only, 78 and 8 to 12 with others on; second to home on a single is the same with and without a runner on first. *561's own second fit says the time may sit before the throw (a turn of .66 to .81 s home against .18 to .29 to third) as well as at the plate.* **Outside question 8** is written (`gemini/throw-home.md`).
+  2. **The ball off the ground, +.33 s, was fitted on a ground that 7b2h3 is re-measuring.** Hard grounders reach the infield .35 s too soon (557); if they reach the outfielder too soon as well, part of the .33 is the ball's, and building it now would count it twice once the hop is mended. *Step 2 waits for 7b2h3 and one re-read of that number.*
+  3. **The start's shape is confirmed; its size on hits isn't.** My remake on Savant's 90 ft splits (`r24arch/start565.py`, 1,082 batter-seasons, top speed held at each player's sprint speed): our steady 20 ft/s per second misses by 71 ms, an exponential at .74 s by 26 ms; free for each player the middle is .79 (10th to 90th .68 to .88; 561: .74, .65 to .85). **From rest that costs .06 s at 27 ft/s (.11 at 25, .01 at 29), as 561 has on tag-ups (.05). On hits 561 books .15.** *Asked.*
+  4. It was measured on `fin0`; the field's ball is now g3 (the spread by position): small, read again with the rest.
+- **Not reasons to wait** (totals, read as checks): the build takes doubles to 1.31, triples to .056 and runs to 4.34 a team-game. *That bares the ball and the field, it doesn't fault the clocks: on MLB's own balls the batter's second is right (27, MLB 26 to 27).* 🚩 **A quarter of MLB's doubles never reach our wall: our outfielder cuts them off** (561 part 1), and low drives to the gaps send the batter to third 2 to 4 times too often off our wall. Both go to 7b2f5.
+- **Named misses of the build, not to be tuned:** tries in the air under two out 19 (MLB 27); first to home on a double 57 (43; today 50); outs on a fly to third .7 of 100 tries (3.7; today 6.2); outs first to third under two out 5 to 6 (2 to 3).
+- **How much players differ** (the owner's question): at the same seconds and the same speed MLB's runners differ by .4 s of asking, 10th to 90th (.5 on hits, .3 on tag-ups; thin: half of a runner's plays tells little of the other half). **Ours: .38 s on hits, and nothing on tag-ups.** Arms: 8 to 10 mph 10th to 90th at each field; ours 12 from 30 to 70, a little wide. Release: nobody publishes it; at the same ball and arm one outfielder gives runners .28 s more or less than another. *The rating reaching tag-ups goes into the build's brief.*
+- **My told numbers** (559a), scored: the release .2 to .3 s "on every throw": half right (off the ground .33, home .42, nothing on a caught fly to third); tries in the air under two out 15 to 30 too many: right (14 and 25); third asks more than home at the same seconds: right (.3 s); arms 82 to 93 mph: right; "MLB's runners differ less than ours": wrong. **And my own candidate for the .42 failed.**
+- **Faults that cancel:** 561's part 6 stands as the list (fast start and cheap turns against the early throw; `ofEffort` against no pick-up; `dareBat3` against too few low triples; `gather` less `chargeGain` against the missing turn; `RUN.judge` against clocks with too much time; `CPU.tagup.need` against the quick throw home). **New:** the infield takes the lead runner too gladly (550) against a lead runner who was too quick: with two on, outs at the base ahead 38 to 44 of 100 and double plays 21 to 18. *To the infield's second pass; double plays are already short (.60 against .73).*
+- **Also to check, mine:** fielders use the same `BALL.accel` as runners. If a runner's start is an exponential, an outfielder's first three seconds should be read against Savant's jump (feet covered in the first 3 s) before 7b2f5 trusts how he goes back.
+- **Checks after the merge:** paper only; `gametest.js 1000 7` all checks passed, checksum `7aa3cff8`.
+- **Decisions (each Claude's default):** (1) accepted as measured; the build waits for the three above. (2) The .42 goes outside, after my own test of it. (3) 7b2g1f, the sinker, takes the free measuring seat now. (4) The re-read of the pick-up and the start's size go back to the 7b2r4 session after 7b2h3 reports.
+- **Order now:** 7b2h3 (the first hop) and 7b2g1f (the sinker) on paper · outside question 8 with the owner · when 7b2h3 reports: its ruling, the hop's build if it names one, and 7b2r4b (the pick-up re-read on it; the start) · **7b2r5, the runner's clock, built** (step 1 flies, step 2 hits; never one side alone) · 7b2f5, balls over an outfielder's head, the wall, the carom and the doubles we cut off · 7b2o · the infield's second pass (with the lead runner) · the bat's last try · the rest of the map.

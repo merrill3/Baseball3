@@ -1,0 +1,13 @@
+all, by side and position                               deep 10.1 across 14.1 | the 15 ft cells taken out: 9.1 13.4 | n 109541
+home fielders, within park, side, position and season   deep 8.1 across 12.9 | the 15 ft cells taken out: 6.9 12.1 | n 55457
+... and within one fielder                              deep 7.7 across 12.8 | the 15 ft cells taken out: 6.4 12.0 | n 36239
+2024 within park, cells out: 6.9 12.1 18408
+2025 within park, cells out: 6.9 12.4 18657
+2026 within park, cells out: 6.7 11.9 18392
+position 7 7.2 10.4
+position 8 6.6 14.6
+position 9 6.8 10.1
+hits 7.2 12.4 4872
+outs 7.3 12.5 49110
+sure outs 7.3 12.5 36090
+values used by Savant (x): [np.float64(-187.0), np.float64(-172.0), np.float64(-157.0), np.float64(-142.0), np.float64(-127.0), np.float64(-112.0), np.float64(-97.0), np.float64(-67.0), np.float64(-52.0), np.float64(-37.0), np.float64(-22.0), np.float64(-7.0)] (y): [np.float64(203.0), np.float64(218.0), np.float64(233.0), np.float64(248.0), np.float64(263.0), np.float64(278.0), np.float64(293.0), np.float64(308.0), np.float64(323.0), np.float64(338.0), np.float64(353.0)]
