@@ -1,0 +1,26 @@
+## (2024, 2025)
+  MLB              one line 1.544, power +0.11 (0.02)
+                   and a bend 1.546, power +0.03 (0.03)
+                   own slope a kind 1.503, power +0.29 (0.04); kinds over four-seam +0.044 +0.056 +0.064 +0.078 +0.045
+                   own slope a kind, and a bend 1.498, power +0.22 (0.04); kinds over four-seam +0.043 +0.063 +0.076 +0.089 +0.060
+  m8, power 0.55   one line 1.518, power +0.40 (0.02)
+                   and a bend 1.518, power +0.41 (0.02)
+                   own slope a kind 1.505, power +0.49 (0.02); kinds over four-seam +0.008 +0.005 +0.019 +0.029 +0.031
+                   own slope a kind, and a bend 1.505, power +0.48 (0.02); kinds over four-seam +0.008 +0.005 +0.020 +0.030 +0.032
+  m8, power 0.13   one line 1.516, power +0.04 (0.01)
+                   and a bend 1.516, power +0.05 (0.02)
+                   own slope a kind 1.505, power +0.11 (0.02); kinds over four-seam +0.008 +0.003 +0.016 +0.024 +0.028
+                   own slope a kind, and a bend 1.504, power +0.10 (0.02); kinds over four-seam +0.008 +0.003 +0.017 +0.025 +0.029
+## (2026,)
+  MLB              one line 1.546, power +0.16 (0.03)
+                   and a bend 1.548, power +0.08 (0.03)
+                   own slope a kind 1.500, power +0.37 (0.05); kinds over four-seam +0.039 +0.067 +0.071 +0.092 +0.048
+                   own slope a kind, and a bend 1.497, power +0.30 (0.05); kinds over four-seam +0.039 +0.074 +0.083 +0.102 +0.063
+  m8, power 0.55   one line 1.517, power +0.42 (0.02)
+                   and a bend 1.517, power +0.43 (0.02)
+                   own slope a kind 1.506, power +0.49 (0.03); kinds over four-seam +0.005 -0.003 +0.014 +0.026 +0.032
+                   own slope a kind, and a bend 1.506, power +0.49 (0.03); kinds over four-seam +0.005 -0.002 +0.015 +0.026 +0.033
+  m8, power 0.13   one line 1.515, power +0.05 (0.02)
+                   and a bend 1.515, power +0.06 (0.02)
+                   own slope a kind 1.506, power +0.11 (0.03); kinds over four-seam +0.005 -0.004 +0.011 +0.021 +0.029
+                   own slope a kind, and a bend 1.505, power +0.11 (0.03); kinds over four-seam +0.005 -0.004 +0.012 +0.022 +0.030

@@ -1,0 +1,113 @@
+## (2024, 2025) ours less MLB, direction at 10 50 90 of 100, touched balls
+RvL slider | m8 +2.5 -0.5 -1.1 | count alone +2.6 -0.6 -1.1 | speed alone +2.5 -0.3 -0.7 | m9 +2.5 -0.4 -0.6 | error 0.5 0.4 0.5
+   the place, inches: m8 +0.3 -0.4 +0.1 | m9 +0.4 -0.4 +0.1
+   0 strikes       m8  +4.7  +0.0  -0.9 | m9  +3.8  -0.7  -1.1 (error 1.1 0.8 0.8) | place m9  +1.3  -0.2  -0.3
+   1 strike        m8  +3.3  -0.1  -0.9 | m9  +3.2  +0.1  -0.3 (error 0.7 0.5 0.7) | place m9  +0.6  -0.3  +0.2
+   2 strikes       m8  +1.0  -1.4  -1.4 | m9  +1.4  -0.8  -0.6 (error 0.5 0.5 0.5) | place m9  -0.2  -0.6  +0.3
+   slow third      m8  +2.7  -1.4  -1.1 | m9  +2.7  -0.9  +0.0 (error 0.9 0.6 0.7) | place m9  +0.6  -0.8  +0.4
+   mid             m8  +2.3  -0.7  -1.3 | m9  +2.3  -0.6  -0.9 (error 0.6 0.6 0.6) | place m9  +0.3  -0.4  +0.3
+   fast third      m8  +2.9  +0.4  -1.3 | m9  +2.9  +0.5  -1.1 (error 1.0 0.8 0.7) | place m9  +0.5  -0.0  +0.5
+   low             m8  +1.5  -0.3  +0.2 | m9  +1.8  -0.0  +0.8 (error 0.7 0.3 0.5) | place m9  +0.7  +0.0  +1.0
+   mid height      m8  +2.7  -0.8  -2.8 | m9  +2.6  -0.7  -2.2 (error 0.7 0.6 0.7) | place m9  +0.3  -0.8  -1.0
+   high            m8  +6.9  +1.7  -6.4 | m9  +6.7  +1.8  -6.4 (error 1.8 1.8 1.8) | place m9  +2.4  +1.1  -2.2
+   outside         m8  +2.9  +0.1  -1.3 | m9  +2.8  +0.2  -0.9 (error 0.9 0.7 0.8) | place m9  +1.1  +0.1  -0.6
+   over the middle m8  +2.8  -0.3  -1.1 | m9  +2.9  -0.2  -0.7 (error 0.6 0.6 0.7) | place m9  +0.2  -0.7  -0.2
+   inside          m8  +1.6  -1.9  -1.3 | m9  +1.6  -1.6  -0.7 (error 1.1 0.5 0.5) | place m9  +0.5  -0.3  +0.4
+   at one place: 0-20 in (6, ours 5 of 100): MLB -35 -22 -10 ours -29 -19 -9 | 20-26 in (12, ours 12 of 100): MLB -21 -10 -0 ours -18 -9 +0 | 26-32 in (19, ours 21 of 100): MLB -11 -1 +9 ours -9 -0 +9 | 32-38 in (24, ours 26 of 100): MLB -2 +9 +19 ours -1 +9 +18 | 38-44 in (22, ours 20 of 100): MLB +7 +17 +28 ours +7 +17 +26 | 44-60 in (16, ours 16 of 100): MLB +18 +27 +39 ours +17 +28 +39
+LvR curve | m8 +2.3 -0.2 -0.8 | count alone +2.4 -0.1 -0.8 | speed alone +2.1 +0.1 -0.0 | m9 +2.3 +0.2 -0.0 | error 0.4 0.4 0.4
+   the place, inches: m8 +0.7 -0.3 +0.0 | m9 +0.9 -0.2 -0.0
+   0 strikes       m8  +4.8  +2.1  +1.0 | m9  +4.0  +1.7  +1.0 (error 0.8 0.7 0.7) | place m9  +1.8  +0.6  +0.9
+   1 strike        m8  +2.7  +0.3  -0.2 | m9  +2.7  +0.7  +0.6 (error 0.9 0.6 0.6) | place m9  +1.0  -0.1  +0.2
+   2 strikes       m8  +1.1  -1.5  -2.3 | m9  +1.5  -0.8  -1.2 (error 0.7 0.5 0.6) | place m9  +0.5  -0.8  -0.6
+   slow third      m8  +1.4  -1.5  -1.4 | m9  +1.4  -0.9  -0.4 (error 0.8 0.8 0.7) | place m9  +0.2  -1.4  +0.1
+   mid             m8  +1.9  -0.3  -0.9 | m9  +2.0  +0.1  -0.1 (error 0.8 0.6 0.6) | place m9  +0.5  -0.3  +0.2
+   fast third      m8  +3.6  +1.0  +0.6 | m9  +3.8  +1.3  +0.9 (error 0.8 0.5 0.7) | place m9  +1.7  +0.9  +1.0
+   low             m8  +0.3  -1.0  -1.0 | m9  +0.4  -0.6  -0.2 (error 0.7 0.5 0.4) | place m9  -0.3  -0.7  -0.3
+   mid height      m8  +2.8  +0.4  -0.4 | m9  +2.7  +0.8  +0.1 (error 0.8 0.6 0.8) | place m9  +0.9  +0.2  +0.8
+   high            m8  +6.1  +5.1  -0.5 | m9  +5.7  +5.3  +0.2 (error 1.9 1.6 1.9) | place m9  +3.9  +2.5  +0.4
+   outside         m8  +1.9  +0.4  +0.3 | m9  +2.0  +0.7  +1.0 (error 0.6 0.6 0.7) | place m9  +0.9  +0.2  +0.6
+   over the middle m8  +3.3  +0.5  +0.4 | m9  +3.3  +0.9  +0.9 (error 0.5 0.4 0.5) | place m9  +0.8  +0.0  +0.2
+   inside          m8  -0.2  -2.2  -1.4 | m9  -0.0  -1.6  -0.5 (error 1.0 0.7 1.0) | place m9  +0.1  -0.7  -0.2
+   at one place: 0-20 in (6, ours 4 of 100): MLB -34 -22 -12 ours -30 -19 -10 | 20-26 in (10, ours 10 of 100): MLB -20 -10 -1 ours -19 -10 -1 | 26-32 in (18, ours 20 of 100): MLB -12 -2 +8 ours -10 -1 +8 | 32-38 in (24, ours 25 of 100): MLB -3 +7 +17 ours -2 +7 +15 | 38-44 in (23, ours 22 of 100): MLB +5 +15 +25 ours +6 +15 +24 | 44-60 in (19, ours 18 of 100): MLB +13 +24 +36 ours +15 +25 +37
+RvR curve | m8 +0.3 -1.5 -1.7 | count alone +0.6 -1.3 -1.5 | speed alone +0.3 -1.1 -0.9 | m9 +0.6 -1.0 -0.7 | error 0.6 0.5 0.5
+   the place, inches: m8 +0.5 -0.2 +0.2 | m9 +0.7 -0.0 +0.3
+   0 strikes       m8  +3.3  +0.6  +0.5 | m9  +2.7  +0.4  +0.8 (error 0.8 0.6 0.9) | place m9  +1.6  +0.8  +1.0
+   1 strike        m8  +0.7  -1.3  -0.9 | m9  +0.8  -0.9  -0.1 (error 0.8 0.6 0.8) | place m9  +0.9  -0.3  +0.7
+   2 strikes       m8  -0.5  -2.4  -2.9 | m9  +0.1  -1.6  -1.7 (error 0.7 0.5 0.6) | place m9  +0.2  -0.3  -0.2
+   slow third      m8  -2.7  -3.5  -3.1 | m9  -2.4  -2.8  -1.6 (error 1.2 0.7 0.7) | place m9  -1.4  -1.4  +0.5
+   mid             m8  -0.2  -1.0  -0.8 | m9  -0.0  -0.6  -0.2 (error 1.0 0.7 0.5) | place m9  -0.2  +0.3  +0.7
+   fast third      m8  +3.0  +0.3  +0.2 | m9  +3.3  +0.6  +0.6 (error 0.7 0.8 0.7) | place m9  +1.8  +0.9  +1.2
+   low             m8  -0.5  -1.6  -1.5 | m9  -0.2  -1.1  -0.7 (error 0.7 0.6 0.6) | place m9  +0.1  -0.2  +0.4
+   mid height      m8  +0.8  -1.5  -1.9 | m9  +1.0  -1.2  -0.9 (error 0.7 0.7 0.6) | place m9  +0.7  -0.2  +0.2
+   high            m8  +4.8  +1.2  -2.0 | m9  +5.2  +1.9  -1.0 (error 1.8 1.6 2.2) | place m9  +2.5  +1.5  +0.2
+   outside         m8  +0.5  -1.1  -0.8 | m9  +0.7  -0.7  +0.1 (error 0.8 0.5 0.7) | place m9  +0.5  +0.2  +1.0
+   over the middle m8  +0.2  -1.7  -1.6 | m9  +0.3  -1.2  -0.7 (error 1.0 0.5 0.6) | place m9  +0.5  -0.6  +0.0
+   inside          m8  +2.6  -1.6  -2.2 | m9  +2.9  -1.1  -1.3 (error 1.2 0.8 0.8) | place m9  +1.7  +0.5  -0.0
+   at one place: 0-20 in (4, ours 3 of 100): MLB -31 -19 -7 ours -29 -18 -9 | 20-26 in (8, ours 8 of 100): MLB -20 -10 -0 ours -18 -9 -1 | 26-32 in (19, ours 19 of 100): MLB -10 -1 +9 ours -10 -1 +7 | 32-38 in (26, ours 27 of 100): MLB -2 +7 +17 ours -2 +6 +15 | 38-44 in (25, ours 24 of 100): MLB +5 +15 +24 ours +5 +14 +23 | 44-60 in (19, ours 18 of 100): MLB +14 +24 +34 ours +14 +24 +35
+RvL curve | m8 +1.1 -1.1 -1.9 | count alone +1.3 -1.0 -1.9 | speed alone +1.0 -0.7 -1.0 | m9 +1.2 -0.6 -1.1 | error 0.6 0.5 0.6
+   the place, inches: m8 -0.1 -0.5 -0.1 | m9 -0.0 -0.5 -0.1
+   0 strikes       m8  +4.4  +0.0  -0.9 | m9  +3.7  +0.1  -0.4 (error 1.6 0.9 1.2) | place m9  +0.9  -0.2  +0.1
+   1 strike        m8  +1.7  -0.6  -0.8 | m9  +1.7  -0.2  +0.1 (error 0.9 0.6 1.2) | place m9  +0.7  -0.3  +0.2
+   2 strikes       m8  -0.2  -1.9  -2.7 | m9  +0.1  -1.1  -1.4 (error 1.0 0.7 0.6) | place m9  -0.6  -0.9  -0.5
+   slow third      m8  +0.7  -1.8  -2.6 | m9  +0.9  -1.1  -1.3 (error 0.9 0.8 1.0) | place m9  -1.0  -1.3  -0.6
+   mid             m8  +0.7  -0.9  -1.1 | m9  +0.7  -0.4  -0.5 (error 0.8 0.6 0.8) | place m9  +0.0  -0.2  +0.2
+   fast third      m8  +2.2  +0.1  -1.9 | m9  +2.3  +0.4  -1.1 (error 0.9 0.7 0.8) | place m9  +0.9  +0.1  +0.3
+   low             m8  -0.3  -2.2  -3.0 | m9  +0.1  -1.5  -1.9 (error 0.7 0.7 0.7) | place m9  -0.5  -1.1  -0.4
+   mid height      m8  +1.5  +0.1  -1.0 | m9  +1.4  +0.3  -0.1 (error 0.9 0.6 0.9) | place m9  +0.0  -0.1  +0.6
+   high            m8  +8.5  +2.5  -1.2 | m9  +8.4  +2.7  -0.4 (error 2.3 2.2 3.0) | place m9  +1.9  +1.0  +0.8
+   outside         m8  +1.1  +0.3  -0.8 | m9  +1.1  +0.6  +0.3 (error 1.3 0.8 0.8) | place m9  +0.3  -0.2  +0.3
+   over the middle m8  +1.3  -0.7  -0.8 | m9  +1.3  -0.2  +0.2 (error 0.8 0.6 0.6) | place m9  -0.5  -0.6  +0.4
+   inside          m8  +0.5  -2.5  -2.0 | m9  +0.7  -1.8  -0.9 (error 1.3 0.7 0.7) | place m9  -0.8  -0.9  -0.8
+   at one place: 0-20 in (5, ours 4 of 100): MLB -34 -21 -9 ours -29 -19 -10 | 20-26 in (9, ours 10 of 100): MLB -21 -10 -1 ours -19 -10 -0 | 26-32 in (18, ours 19 of 100): MLB -13 -3 +8 ours -11 -1 +7 | 32-38 in (24, ours 25 of 100): MLB -4 +6 +17 ours -2 +7 +16 | 38-44 in (23, ours 22 of 100): MLB +6 +15 +25 ours +6 +15 +24 | 44-60 in (21, ours 19 of 100): MLB +15 +25 +36 ours +15 +25 +37
+LvL slider | m8 +2.0 +0.9 +1.0 | count alone +2.2 +1.1 +1.1 | speed alone +1.9 +1.0 +1.5 | m9 +2.1 +1.2 +1.6 | error 0.6 0.6 0.6
+   the place, inches: m8 +1.3 +0.3 +0.4 | m9 +1.5 +0.4 +0.5
+   0 strikes       m8  +4.3  +2.3  +1.2 | m9  +3.5  +2.0  +1.2 (error 1.0 0.7 0.9) | place m9  +2.5  +0.6  +1.0
+   1 strike        m8  +2.0  +0.9  +1.3 | m9  +2.0  +1.2  +1.7 (error 0.7 0.6 0.7) | place m9  +1.1  +0.1  +0.3
+   2 strikes       m8  +1.3  +0.5  +0.5 | m9  +1.8  +1.1  +1.4 (error 0.7 0.5 0.6) | place m9  +1.3  +0.6  +0.5
+   slow third      m8  +1.8  +0.5  +0.7 | m9  +2.0  +1.0  +1.8 (error 0.9 0.6 0.9) | place m9  +1.1  +0.3  +0.9
+   mid             m8  +1.9  +1.5  +1.4 | m9  +2.1  +1.9  +1.8 (error 0.7 0.7 0.6) | place m9  +1.8  +0.7  +0.6
+   fast third      m8  +2.2  +1.0  +1.2 | m9  +2.3  +1.1  +1.4 (error 0.7 0.7 0.7) | place m9  +1.4  +0.5  +0.7
+   low             m8  +1.6  +1.8  +2.5 | m9  +1.8  +2.1  +3.0 (error 0.8 0.7 0.7) | place m9  +1.6  +1.3  +1.6
+   mid height      m8  +1.9  +0.6  +0.2 | m9  +2.0  +0.9  +0.8 (error 0.7 0.6 0.7) | place m9  +1.3  +0.1  -0.2
+   high            m8  +4.8  +0.7  -2.3 | m9  +4.9  +1.0  -1.7 (error 1.8 1.3 1.4) | place m9  +2.8  +0.7  -1.2
+   outside         m8  +0.5  -0.1  +1.4 | m9  +0.7  +0.3  +1.9 (error 0.8 0.6 0.8) | place m9  +0.8  +0.2  +1.1
+   over the middle m8  +2.4  +0.9  +0.0 | m9  +2.4  +1.0  +0.5 (error 0.9 0.6 0.7) | place m9  +1.2  -0.2  -0.3
+   inside          m8  +6.7  +3.9  +0.9 | m9  +6.8  +4.0  +1.6 (error 1.2 0.9 1.0) | place m9  +3.8  +2.0  +0.7
+   at one place: 0-20 in (6, ours 4 of 100): MLB -30 -19 -9 ours -27 -17 -7 | 20-26 in (12, ours 12 of 100): MLB -18 -9 +0 ours -18 -9 -0 | 26-32 in (23, ours 23 of 100): MLB -10 -1 +9 ours -10 -1 +8 | 32-38 in (27, ours 28 of 100): MLB -3 +6 +15 ours -2 +7 +15 | 38-44 in (21, ours 20 of 100): MLB +4 +13 +23 ours +5 +14 +23 | 44-60 in (11, ours 12 of 100): MLB +13 +21 +32 ours +14 +23 +34
+RvR slider | m8 +1.0 -0.7 -0.5 | count alone +1.1 -0.7 -0.6 | speed alone +1.0 -0.6 -0.2 | m9 +1.1 -0.6 -0.3 | error 0.4 0.4 0.3
+   the place, inches: m8 +0.5 -0.3 +0.1 | m9 +0.6 -0.2 +0.0
+   0 strikes       m8  +2.8  +0.5  +0.7 | m9  +2.0  -0.2  +0.2 (error 0.5 0.3 0.5) | place m9  +1.1  -0.1  -0.1
+   1 strike        m8  +1.1  -0.6  -0.3 | m9  +1.2  -0.5  +0.0 (error 0.4 0.4 0.4) | place m9  +0.3  -0.4  -0.0
+   2 strikes       m8  +0.1  -1.4  -1.5 | m9  +0.6  -0.9  -0.8 (error 0.4 0.4 0.4) | place m9  +0.6  -0.2  +0.2
+   slow third      m8  -0.5  -1.6  -0.7 | m9  -0.4  -1.3  -0.0 (error 0.5 0.4 0.4) | place m9  -0.2  -0.5  +0.4
+   mid             m8  +1.3  -0.3  -0.1 | m9  +1.4  -0.1  +0.1 (error 0.5 0.4 0.4) | place m9  +0.7  +0.1  +0.1
+   fast third      m8  +1.8  -0.1  -0.3 | m9  +1.8  -0.1  -0.4 (error 0.5 0.4 0.5) | place m9  +1.2  +0.0  +0.1
+   low             m8  +1.7  +0.4  +1.2 | m9  +1.8  +0.7  +1.6 (error 0.5 0.4 0.4) | place m9  +1.3  +0.8  +1.5
+   mid height      m8  +0.6  -1.2  -1.5 | m9  +0.7  -1.0  -1.2 (error 0.4 0.4 0.4) | place m9  +0.3  -0.6  -0.7
+   high            m8  +2.5  -0.8  -3.5 | m9  +2.6  -0.7  -3.2 (error 0.9 0.6 0.7) | place m9  +1.6  +0.0  -1.7
+   outside         m8  -0.2  -1.4  -1.2 | m9  -0.1  -1.2  -0.9 (error 0.3 0.3 0.3) | place m9  +0.0  -0.5  -0.1
+   over the middle m8  +1.5  -1.0  -0.9 | m9  +1.5  -1.0  -0.7 (error 0.5 0.3 0.4) | place m9  +0.5  -0.7  -0.4
+   inside          m8  +5.6  +2.2  +1.2 | m9  +5.6  +2.2  +1.4 (error 0.7 0.5 0.4) | place m9  +2.9  +1.8  +1.0
+   at one place: 0-20 in (6, ours 4 of 100): MLB -31 -19 -9 ours -28 -18 -8 | 20-26 in (12, ours 13 of 100): MLB -19 -9 +0 ours -18 -9 -0 | 26-32 in (23, ours 24 of 100): MLB -11 -1 +9 ours -10 -1 +8 | 32-38 in (28, ours 29 of 100): MLB -2 +7 +16 ours -2 +7 +15 | 38-44 in (21, ours 20 of 100): MLB +6 +15 +23 ours +5 +14 +23 | 44-60 in (11, ours 11 of 100): MLB +14 +23 +33 ours +13 +23 +34
+RvR change | m8 +1.4 -0.7 -1.3 | count alone +1.4 -0.7 -1.2 | speed alone +1.4 -0.6 -1.1 | m9 +1.4 -0.6 -1.0 | error 0.5 0.4 0.5
+   the place, inches: m8 +1.1 +0.2 +0.4 | m9 +1.2 +0.3 +0.4
+   0 strikes       m8  +2.9  -0.2  -1.5 | m9  +2.8  -0.2  -1.4 (error 1.6 0.8 1.2) | place m9  +1.9  +0.6  -0.4
+   1 strike        m8  +2.1  -0.4  -1.5 | m9  +2.2  -0.3  -1.2 (error 0.7 0.5 0.6) | place m9  +1.5  +0.2  +0.3
+   2 strikes       m8  +0.5  -0.9  -1.1 | m9  +0.7  -0.8  -0.8 (error 0.5 0.4 0.5) | place m9  +0.9  +0.3  +0.7
+   slow third      m8  +0.1  -2.1  -2.6 | m9  +0.1  -1.8  -1.9 (error 0.9 0.6 0.7) | place m9  -0.2  -0.8  -0.1
+   mid             m8  +2.0  -0.4  -0.9 | m9  +2.1  -0.3  -0.8 (error 0.7 0.5 0.6) | place m9  +1.3  +0.6  +0.6
+   fast third      m8  +1.9  +0.8  +0.5 | m9  +1.9  +0.8  +0.3 (error 1.2 0.6 0.7) | place m9  +1.5  +1.1  +1.6
+   low             m8  +1.6  +0.4  +0.2 | m9  +1.7  +0.5  +0.5 (error 0.6 0.4 0.6) | place m9  +1.4  +0.9  +1.3
+   mid height      m8  +0.6  -2.0  -2.7 | m9  +0.6  -1.9  -2.4 (error 0.7 0.5 0.7) | place m9  +0.3  -0.5  -0.7
+   high            m8  +5.7  -0.5  -4.7 | m9  +5.5  -0.5  -4.7 (error 2.2 1.4 1.6) | place m9  +2.5  +0.7  -2.2
+   outside         m8  +1.3  +0.2  +0.4 | m9  +1.4  +0.4  +0.7 (error 0.7 0.5 0.8) | place m9  +1.0  +0.6  +1.4
+   over the middle m8  +1.4  -0.2  -0.7 | m9  +1.4  -0.2  -0.5 (error 0.8 0.6 0.6) | place m9  +0.8  -0.1  +0.4
+   inside          m8  +1.6  -1.1  -1.7 | m9  +1.6  -1.0  -1.4 (error 0.6 0.4 0.6) | place m9  +1.6  +0.4  +0.3
+   at one place: 0-20 in (3, ours 2 of 100): MLB -32 -17 -6 ours -27 -15 -7 | 20-26 in (9, ours 7 of 100): MLB -18 -7 +4 ours -16 -7 +2 | 26-32 in (19, ours 19 of 100): MLB -9 +2 +12 ours -8 +1 +10 | 32-38 in (27, ours 28 of 100): MLB +0 +10 +20 ours +0 +9 +18 | 38-44 in (25, ours 26 of 100): MLB +8 +18 +28 ours +8 +17 +26 | 44-60 in (17, ours 17 of 100): MLB +17 +27 +38 ours +16 +26 +37
+## at one place, side, height, speed: direction right v right less left v right, and the others less left v right, by kind, degrees (MLB, error by people; m9)
+  four-seam  RvR RvL LvL less LvR: MLB +0.3 -0.4 -0.4 (0.4 0.4 0.3) | m9 +0.1 -0.1 -0.1 | scatter about it: MLB 6.8, m9 6.5
+  sinker     RvR RvL LvL less LvR: MLB -0.8 -0.2 -1.7 (0.5 0.4 0.4) | m9 -0.3 +0.2 -0.2 | scatter about it: MLB 6.9, m9 6.5
+  cutter     RvR RvL LvL less LvR: MLB +0.8 +0.0 +0.3 (0.5 0.5 0.4) | m9 +0.3 -0.3 +0.1 | scatter about it: MLB 6.9, m9 6.4
+  slider     RvR RvL LvL less LvR: MLB +0.4 -0.2 -0.4 (0.5 0.4 0.3) | m9 +0.3 -0.0 +0.2 | scatter about it: MLB 6.9, m9 6.3
+  curve      RvR RvL LvL less LvR: MLB +1.3 +0.2 -0.1 (0.5 0.4 0.4) | m9 +0.3 +0.0 +0.2 | scatter about it: MLB 7.0, m9 6.2
+  change     RvR RvL LvL less LvR: MLB +1.1 -0.1 -0.8 (0.5 0.4 0.5) | m9 -0.0 +0.1 +0.0 | scatter about it: MLB 6.7, m9 6.3

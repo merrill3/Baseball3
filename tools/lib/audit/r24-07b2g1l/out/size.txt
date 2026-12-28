@@ -1,0 +1,144 @@
+## (2024, 2025) 1a. inches the ball is met deeper for each ms of the count table, touched balls; m8's number is 1.6156
+  fastballs  all  MLB -0.429 (0.016), 60 mph up -0.383 | m8 -0.567 | so the number is 1.22 (0.05) | MLB middle place 0 1 2 strikes   26.7   25.3   23.9, m8   27.2   25.4   23.3
+  fastballs  RvR  MLB -0.430 (0.023), 60 mph up -0.394 | m8 -0.566 | so the number is 1.23 (0.06) | MLB middle place 0 1 2 strikes   26.7   25.6   24.1, m8   27.1   25.4   23.2
+  fastballs  RvL  MLB -0.478 (0.027), 60 mph up -0.428 | m8 -0.566 | so the number is 1.36 (0.08) | MLB middle place 0 1 2 strikes   26.7   25.0   23.6, m8   27.3   25.4   23.6
+  fastballs  LvL  MLB -0.486 (0.043), 60 mph up -0.441 | m8 -0.576 | so the number is 1.36 (0.12) | MLB middle place 0 1 2 strikes   26.8   25.2   23.8, m8   27.4   25.5   23.4
+  fastballs  LvR  MLB -0.396 (0.024), 60 mph up -0.343 | m8 -0.579 | so the number is 1.11 (0.07) | MLB middle place 0 1 2 strikes   26.5   25.1   24.0, m8   27.2   25.4   23.3
+  cutters    all  MLB -0.390 (0.030), 60 mph up -0.348 | m8 -0.523 | so the number is 1.20 (0.09) | MLB middle place 0 1 2 strikes   30.9   29.7   28.8, m8   31.3   29.4   27.9
+  cutters    RvR  MLB -0.507 (0.054), 60 mph up -0.466 | m8 -0.507 | so the number is 1.61 (0.17) | MLB middle place 0 1 2 strikes   31.1   29.9   28.4, m8   31.5   29.6   28.3
+  cutters    RvL  MLB -0.405 (0.050), 60 mph up -0.370 | m8 -0.545 | so the number is 1.20 (0.15) | MLB middle place 0 1 2 strikes   30.9   30.1   29.7, m8   31.3   29.6   28.6
+  cutters    LvL  MLB -0.471 (0.110), 60 mph up -0.432 | m8 -0.522 | so the number is 1.46 (0.34) | MLB middle place 0 1 2 strikes   32.4   32.4   30.8, m8   32.8   31.3   29.8
+  cutters    LvR  MLB -0.355 (0.041), 60 mph up -0.312 | m8 -0.552 | so the number is 1.04 (0.12) | MLB middle place 0 1 2 strikes   30.5   29.1   28.5, m8   30.9   28.8   26.9
+  breaking   all  MLB -0.291 (0.021), 60 mph up -0.258 | m8 -0.465 | so the number is 1.01 (0.07) | MLB middle place 0 1 2 strikes   35.3   34.9   34.5, m8   35.7   34.3   33.5
+  breaking   RvR  MLB -0.357 (0.030), 60 mph up -0.319 | m8 -0.461 | so the number is 1.25 (0.10) | MLB middle place 0 1 2 strikes   34.8   34.7   34.0, m8   35.3   34.2   33.4
+  breaking   RvL  MLB -0.348 (0.042), 60 mph up -0.320 | m8 -0.500 | so the number is 1.13 (0.14) | MLB middle place 0 1 2 strikes   36.2   35.6   35.4, m8   36.1   34.9   33.8
+  breaking   LvL  MLB -0.264 (0.050), 60 mph up -0.220 | m8 -0.432 | so the number is 0.99 (0.19) | MLB middle place 0 1 2 strikes   34.8   34.5   33.7, m8   35.7   34.3   33.7
+  breaking   LvR  MLB -0.287 (0.033), 60 mph up -0.252 | m8 -0.523 | so the number is 0.89 (0.10) | MLB middle place 0 1 2 strikes   35.6   34.9   35.0, m8   36.0   34.3   33.5
+    sliders  all  MLB -0.308 (0.022), 60 mph up -0.277 | m8 -0.446 | so the number is 1.11 (0.08) | MLB middle place 0 1 2 strikes   34.8   34.4   34.0, m8   35.2   33.9   33.2
+    sliders  RvR  MLB -0.373 (0.031), 60 mph up -0.336 | m8 -0.456 | so the number is 1.32 (0.11) | MLB middle place 0 1 2 strikes   34.6   34.4   33.5, m8   35.0   33.9   33.0
+    sliders  RvL  MLB -0.400 (0.050), 60 mph up -0.375 | m8 -0.490 | so the number is 1.32 (0.16) | MLB middle place 0 1 2 strikes   35.6   35.2   35.0, m8   35.4   34.4   33.6
+    sliders  LvL  MLB -0.286 (0.054), 60 mph up -0.235 | m8 -0.430 | so the number is 1.07 (0.20) | MLB middle place 0 1 2 strikes   34.5   34.2   33.3, m8   35.3   34.0   33.4
+    sliders  LvR  MLB -0.318 (0.036), 60 mph up -0.291 | m8 -0.511 | so the number is 1.00 (0.11) | MLB middle place 0 1 2 strikes   35.2   34.2   34.6, m8   35.4   33.7   33.2
+    curves   all  MLB -0.233 (0.037), 60 mph up -0.191 | m8 -0.530 | so the number is 0.71 (0.11) | MLB middle place 0 1 2 strikes   36.8   36.5   36.0, m8   37.5   35.7   34.5
+    curves   RvR  MLB -0.253 (0.062), 60 mph up -0.207 | m8 -0.487 | so the number is 0.84 (0.20) | MLB middle place 0 1 2 strikes   36.9   37.0   36.1, m8   38.1   36.2   35.2
+    curves   RvL  MLB -0.261 (0.067), 60 mph up -0.230 | m8 -0.542 | so the number is 0.78 (0.20) | MLB middle place 0 1 2 strikes   37.5   36.5   36.2, m8   37.4   35.7   34.4
+    curves   LvL  MLB -0.218 (0.119), 60 mph up -0.216 | m8 -0.504 | so the number is 0.70 (0.38) | MLB middle place 0 1 2 strikes   36.6   36.7   35.6, m8   39.0   36.5   35.0
+    curves   LvR  MLB -0.210 (0.049), 60 mph up -0.162 | m8 -0.539 | so the number is 0.63 (0.15) | MLB middle place 0 1 2 strikes   36.5   36.0   35.8, m8   37.2   35.2   33.9
+  offspeed   all  MLB -0.413 (0.028), 60 mph up -0.383 | m8 -0.444 | so the number is 1.50 (0.10) | MLB middle place 0 1 2 strikes   35.7   34.7   34.0, m8   35.2   34.2   33.7
+  offspeed   RvR  MLB -0.393 (0.061), 60 mph up -0.361 | m8 -0.405 | so the number is 1.57 (0.24) | MLB middle place 0 1 2 strikes   36.6   36.5   36.0, m8   36.8   36.2   35.9
+  offspeed   RvL  MLB -0.382 (0.040), 60 mph up -0.362 | m8 -0.456 | so the number is 1.35 (0.14) | MLB middle place 0 1 2 strikes   36.0   34.8   33.6, m8   35.3   33.8   33.0
+  offspeed   LvL  MLB -0.315 (0.154), 60 mph up -0.296 | m8 -0.429 | so the number is 1.19 (0.58) | MLB middle place 0 1 2 strikes   35.8   36.9   36.0, m8   38.0   38.1   36.8
+  offspeed   LvR  MLB -0.370 (0.036), 60 mph up -0.344 | m8 -0.417 | so the number is 1.43 (0.14) | MLB middle place 0 1 2 strikes   35.2   34.0   33.0, m8   34.7   33.6   32.7
+  mean of the table over fastballs: all swings -0.315
+  mean of the table over cutters: all swings -0.627
+  mean of the table over breaking: all swings +0.437
+  mean of the table over sliders: all swings +0.357
+  mean of the table over curves: all swings +0.686
+  mean of the table over offspeed: all swings +0.474
+  fastballs MLB inches: one strike -1.65 (0.07), two -2.47 (0.11), a ball +0.95 (0.03)
+  cutters   MLB inches: one strike -1.28 (0.14), two -2.39 (0.20), a ball +0.88 (0.07)
+  breaking  MLB inches: one strike -0.79 (0.10), two -1.74 (0.14), a ball +0.74 (0.04)
+  offspeed  MLB inches: one strike -1.16 (0.13), two -2.43 (0.18), a ball +0.83 (0.05)
+## 1b. the speed power: direction against place with m8's turns by side and height held
+  all, 50 mph up                               n 463270: 1.539 at 88 mph, power +0.13 (0.02)
+  60 mph up                                    n 446976: 1.533 at 88 mph, power +0.14 (0.02)
+  60 mph up, met 22 to 40 in                   n 295470: 1.552 at 88 mph, power +0.13 (0.04)
+  inside fastballs                             n 240209: 1.565 at 88 mph, power -0.18 (0.13)
+  inside cutters                               n  37255: 1.567 at 88 mph, power +0.04 (0.13)
+  inside breaking                              n 124616: 1.587 at 88 mph, power +0.49 (0.03)
+  inside sliders                               n  93755: 1.585 at 88 mph, power +0.55 (0.05)
+  inside curves                                n  30861: 1.623 at 88 mph, power +0.60 (0.05)
+  inside offspeed                              n  61190: 1.536 at 88 mph, power +0.39 (0.06)
+  RvR                                          n 171359: 1.549 at 88 mph, power +0.16 (0.03)
+  RvL                                          n  90171: 1.555 at 88 mph, power +0.10 (0.04)
+  LvL                                          n  34998: 1.521 at 88 mph, power +0.25 (0.06)
+  LvR                                          n 166742: 1.526 at 88 mph, power +0.11 (0.04)
+  m8's own swings read the same way (built with 1.513 and .55): 1.361, power +0.37
+## 1c. the turn's extra a foot inside and a foot higher (share of an inch's turn; m8 slow .086, .103)
+  slow, all       n 181140 an inch 1.563; inside +0.090 (0.004), higher +0.101 (0.004) | foot +3.28 up -1.14
+  breaking        n 122103 an inch 1.568; inside +0.088 (0.005), higher +0.100 (0.004) | foot +3.34 up -1.16
+  sliders         n  91630 an inch 1.570; inside +0.088 (0.005), higher +0.099 (0.005) | foot +3.26 up -1.07
+  sliders    RvR  n  44778 an inch 1.571; inside +0.085 (0.007), higher +0.089 (0.007) | foot +2.99 up -0.75
+  sliders    RvL  n  13065 an inch 1.592; inside +0.085 (0.016), higher +0.115 (0.010) | foot +3.38 up -1.87
+  sliders    LvL  n   9382 an inch 1.501; inside +0.085 (0.015), higher +0.093 (0.013) | foot +2.51 up -0.94
+  sliders    LvR  n  24405 an inch 1.570; inside +0.102 (0.011), higher +0.109 (0.008) | foot +3.37 up -1.22
+  curves          n  30473 an inch 1.561; inside +0.086 (0.009), higher +0.108 (0.006) | foot +3.60 up -1.44
+  curves     RvR  n   8441 an inch 1.581; inside +0.084 (0.015), higher +0.115 (0.012) | foot +3.79 up -1.45
+  curves     RvL  n   6767 an inch 1.579; inside +0.067 (0.018), higher +0.106 (0.014) | foot +3.52 up -1.71
+  curves     LvL  n   1821 an inch 1.491; inside +0.092 (0.029), higher +0.109 (0.025) | foot +2.92 up -1.50
+  curves     LvR  n  13444 an inch 1.551; inside +0.091 (0.014), higher +0.107 (0.010) | foot +3.62 up -1.31
+  offspeed        n  59037 an inch 1.550; inside +0.091 (0.007), higher +0.101 (0.005) | foot +3.14 up -1.12
+  curves, right v right less left v right at the same place, side, height and speed: MLB +1.32 degrees (0.49)
+    the same, m8: +0.26
+## (2026,) 1a. inches the ball is met deeper for each ms of the count table, touched balls; m8's number is 1.6156
+  fastballs  all  MLB -0.472 (0.019), 60 mph up -0.429 | m8 -0.571 | so the number is 1.34 (0.05) | MLB middle place 0 1 2 strikes   27.2   25.6   24.2, m8   27.1   25.2   23.3
+  fastballs  RvR  MLB -0.510 (0.030), 60 mph up -0.471 | m8 -0.583 | so the number is 1.41 (0.08) | MLB middle place 0 1 2 strikes   27.3   25.8   24.0, m8   27.0   25.1   23.1
+  fastballs  RvL  MLB -0.521 (0.035), 60 mph up -0.484 | m8 -0.566 | so the number is 1.49 (0.10) | MLB middle place 0 1 2 strikes   26.7   25.2   23.7, m8   27.0   25.3   23.5
+  fastballs  LvL  MLB -0.462 (0.044), 60 mph up -0.411 | m8 -0.586 | so the number is 1.28 (0.12) | MLB middle place 0 1 2 strikes   27.3   25.9   25.0, m8   27.1   25.3   23.3
+  fastballs  LvR  MLB -0.429 (0.027), 60 mph up -0.380 | m8 -0.570 | so the number is 1.22 (0.08) | MLB middle place 0 1 2 strikes   27.3   25.6   24.5, m8   27.2   25.3   23.4
+  cutters    all  MLB -0.477 (0.033), 60 mph up -0.445 | m8 -0.524 | so the number is 1.47 (0.10) | MLB middle place 0 1 2 strikes   31.5   29.8   29.2, m8   31.1   29.3   27.6
+  cutters    RvR  MLB -0.640 (0.057), 60 mph up -0.617 | m8 -0.476 | so the number is 2.17 (0.19) | MLB middle place 0 1 2 strikes   31.9   30.4   29.4, m8   31.7   30.0   28.5
+  cutters    RvL  MLB -0.519 (0.069), 60 mph up -0.492 | m8 -0.539 | so the number is 1.55 (0.21) | MLB middle place 0 1 2 strikes   31.5   29.6   28.7, m8   30.3   28.8   26.8
+  cutters    LvL  MLB -0.587 (0.141), 60 mph up -0.530 | m8 -0.507 | so the number is 1.87 (0.45) | MLB middle place 0 1 2 strikes   32.6   31.7   30.6, m8   31.5   30.0   29.0
+  cutters    LvR  MLB -0.405 (0.049), 60 mph up -0.371 | m8 -0.576 | so the number is 1.14 (0.14) | MLB middle place 0 1 2 strikes   31.1   29.4   29.1, m8   30.9   29.2   27.2
+  breaking   all  MLB -0.360 (0.025), 60 mph up -0.335 | m8 -0.483 | so the number is 1.20 (0.08) | MLB middle place 0 1 2 strikes   35.9   35.3   34.7, m8   35.5   34.1   33.3
+  breaking   RvR  MLB -0.429 (0.041), 60 mph up -0.398 | m8 -0.455 | so the number is 1.52 (0.14) | MLB middle place 0 1 2 strikes   35.5   35.0   34.1, m8   35.1   33.9   33.3
+  breaking   RvL  MLB -0.408 (0.052), 60 mph up -0.388 | m8 -0.545 | so the number is 1.21 (0.15) | MLB middle place 0 1 2 strikes   36.2   35.9   35.1, m8   36.2   34.6   33.4
+  breaking   LvL  MLB -0.313 (0.058), 60 mph up -0.303 | m8 -0.452 | so the number is 1.12 (0.21) | MLB middle place 0 1 2 strikes   35.7   35.1   34.9, m8   35.5   34.5   33.7
+  breaking   LvR  MLB -0.368 (0.037), 60 mph up -0.338 | m8 -0.528 | so the number is 1.12 (0.11) | MLB middle place 0 1 2 strikes   36.2   35.6   35.2, m8   35.6   33.8   33.0
+    sliders  all  MLB -0.378 (0.027), 60 mph up -0.356 | m8 -0.466 | so the number is 1.31 (0.09) | MLB middle place 0 1 2 strikes   35.6   34.9   34.2, m8   35.1   33.8   33.0
+    sliders  RvR  MLB -0.448 (0.042), 60 mph up -0.416 | m8 -0.441 | so the number is 1.64 (0.15) | MLB middle place 0 1 2 strikes   35.3   34.7   33.5, m8   34.9   33.6   32.9
+    sliders  RvL  MLB -0.445 (0.061), 60 mph up -0.427 | m8 -0.546 | so the number is 1.32 (0.18) | MLB middle place 0 1 2 strikes   35.9   35.6   34.6, m8   35.7   34.4   33.4
+    sliders  LvL  MLB -0.329 (0.060), 60 mph up -0.328 | m8 -0.456 | so the number is 1.17 (0.21) | MLB middle place 0 1 2 strikes   35.4   35.0   34.7, m8   35.2   34.4   33.4
+    sliders  LvR  MLB -0.413 (0.046), 60 mph up -0.387 | m8 -0.530 | so the number is 1.26 (0.14) | MLB middle place 0 1 2 strikes   35.9   35.0   34.7, m8   35.0   33.4   32.7
+    curves   all  MLB -0.272 (0.044), 60 mph up -0.243 | m8 -0.544 | so the number is 0.81 (0.13) | MLB middle place 0 1 2 strikes   37.0   36.6   36.0, m8   36.9   35.1   34.1
+    curves   RvR  MLB -0.313 (0.095), 60 mph up -0.290 | m8 -0.509 | so the number is 0.99 (0.30) | MLB middle place 0 1 2 strikes   37.2   37.1   36.4, m8   36.7   36.0   35.0
+    curves   RvL  MLB -0.298 (0.097), 60 mph up -0.275 | m8 -0.568 | so the number is 0.85 (0.27) | MLB middle place 0 1 2 strikes   37.0   36.5   35.6, m8   37.4   34.9   33.3
+    curves   LvL  MLB -0.168 (0.157), 60 mph up -0.111 | m8 -0.459 | so the number is 0.59 (0.55) | MLB middle place 0 1 2 strikes   37.1   36.1   35.6, m8   38.4   35.7   35.3
+    curves   LvR  MLB -0.253 (0.058), 60 mph up -0.216 | m8 -0.534 | so the number is 0.77 (0.18) | MLB middle place 0 1 2 strikes   36.9   36.5   35.9, m8   36.7   34.7   33.7
+  offspeed   all  MLB -0.478 (0.033), 60 mph up -0.454 | m8 -0.448 | so the number is 1.72 (0.12) | MLB middle place 0 1 2 strikes   36.3   35.2   34.3, m8   35.0   34.0   33.6
+  offspeed   RvR  MLB -0.527 (0.090), 60 mph up -0.508 | m8 -0.397 | so the number is 2.15 (0.37) | MLB middle place 0 1 2 strikes   37.2   37.3   35.7, m8   37.0   36.3   35.7
+  offspeed   RvL  MLB -0.447 (0.055), 60 mph up -0.438 | m8 -0.444 | so the number is 1.63 (0.20) | MLB middle place 0 1 2 strikes   36.6   35.1   33.9, m8   35.1   33.7   33.1
+  offspeed   LvL  MLB -0.227 (0.201), 60 mph up -0.203 | m8 -0.462 | so the number is 0.80 (0.70) | MLB middle place 0 1 2 strikes   39.2   38.5   38.1, m8   36.4   37.6   37.4
+  offspeed   LvR  MLB -0.436 (0.041), 60 mph up -0.413 | m8 -0.440 | so the number is 1.60 (0.15) | MLB middle place 0 1 2 strikes   36.0   34.6   33.7, m8   34.6   33.6   32.6
+  mean of the table over fastballs: all swings -0.319
+  mean of the table over cutters: all swings -0.684
+  mean of the table over breaking: all swings +0.443
+  mean of the table over sliders: all swings +0.376
+  mean of the table over curves: all swings +0.652
+  mean of the table over offspeed: all swings +0.555
+  fastballs MLB inches: one strike -1.79 (0.08), two -2.81 (0.13), a ball +0.95 (0.03)
+  cutters   MLB inches: one strike -1.77 (0.17), two -2.92 (0.23), a ball +0.90 (0.08)
+  breaking  MLB inches: one strike -1.00 (0.13), two -2.23 (0.16), a ball +0.77 (0.05)
+  offspeed  MLB inches: one strike -1.32 (0.17), two -2.84 (0.21), a ball +0.93 (0.07)
+## 1b. the speed power: direction against place with m8's turns by side and height held
+  all, 50 mph up                               n 237165: 1.541 at 88 mph, power +0.18 (0.03)
+  60 mph up                                    n 229723: 1.534 at 88 mph, power +0.19 (0.03)
+  60 mph up, met 22 to 40 in                   n 151793: 1.559 at 88 mph, power +0.13 (0.05)
+  inside fastballs                             n 123273: 1.566 at 88 mph, power -0.12 (0.16)
+  inside cutters                               n  19651: 1.575 at 88 mph, power +0.23 (0.14)
+  inside breaking                              n  61129: 1.590 at 88 mph, power +0.55 (0.04)
+  inside sliders                               n  45944: 1.589 at 88 mph, power +0.62 (0.05)
+  inside curves                                n  15185: 1.621 at 88 mph, power +0.63 (0.07)
+  inside offspeed                              n  33112: 1.532 at 88 mph, power +0.37 (0.07)
+  RvR                                          n  73107: 1.551 at 88 mph, power +0.19 (0.05)
+  RvL                                          n  47783: 1.560 at 88 mph, power +0.18 (0.05)
+  LvL                                          n  23050: 1.525 at 88 mph, power +0.27 (0.06)
+  LvR                                          n  93225: 1.531 at 88 mph, power +0.15 (0.05)
+  m8's own swings read the same way (built with 1.513 and .55): 1.362, power +0.40
+## 1c. the turn's extra a foot inside and a foot higher (share of an inch's turn; m8 slow .086, .103)
+  slow, all       n  92145 an inch 1.567; inside +0.086 (0.005), higher +0.098 (0.004) | foot +3.36 up -1.14
+  breaking        n  60040 an inch 1.576; inside +0.087 (0.006), higher +0.096 (0.005) | foot +3.39 up -1.12
+  sliders         n  45023 an inch 1.578; inside +0.086 (0.007), higher +0.091 (0.006) | foot +3.29 up -0.97
+  sliders    RvR  n  18114 an inch 1.579; inside +0.080 (0.011), higher +0.083 (0.010) | foot +2.94 up -0.72
+  sliders    RvL  n   7186 an inch 1.607; inside +0.072 (0.014), higher +0.088 (0.013) | foot +3.61 up -1.36
+  sliders    LvL  n   6479 an inch 1.512; inside +0.082 (0.017), higher +0.092 (0.015) | foot +2.89 up -0.67
+  sliders    LvR  n  13244 an inch 1.581; inside +0.114 (0.014), higher +0.103 (0.010) | foot +3.23 up -1.19
+  curves          n  15017 an inch 1.568; inside +0.088 (0.010), higher +0.117 (0.009) | foot +3.68 up -1.65
+  curves     RvR  n   3427 an inch 1.558; inside +0.080 (0.021), higher +0.137 (0.019) | foot +3.93 up -1.95
+  curves     RvL  n   3310 an inch 1.601; inside +0.078 (0.023), higher +0.122 (0.020) | foot +3.26 up -2.24
+  curves     LvL  n    936 an inch 1.544; inside +0.075 (0.042), higher +0.114 (0.032) | foot +2.90 up -1.49
+  curves     LvR  n   7344 an inch 1.558; inside +0.093 (0.016), higher +0.109 (0.013) | foot +3.86 up -1.34
+  offspeed        n  32105 an inch 1.541; inside +0.077 (0.009), higher +0.101 (0.006) | foot +3.38 up -1.15
+  curves, right v right less left v right at the same place, side, height and speed: MLB +2.23 degrees (0.55)
+    the same, m8: +0.27

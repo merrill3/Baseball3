@@ -26785,3 +26785,65 @@ The middles agree within 1 ft (2026: 2). MLB's third baseman against left-hander
 - **Told before (579a) and got:** at equal seconds 1 to 2.5 ft at third: **low by about 1** (2.5 and 3.4). The ball carries 1 to 2 ft of the 4: **wrong** (none shown; at most .5 as a guess). Depth under 1 ft: right.
 - **Told before 7b2f6f reports:** our grounders' directions match MLB's within 1.5 degrees at the 25th, 50th and 75th by batter's side (6 in 10), so it is the men. An MLB infielder's start moves with the batter's pull by 1 to 2.5 degrees between the quarter who pull least and most (6 in 10); placing ours so closes 1 to 1.5 ft of the 2 to 3 (5 in 10), not all. Door, reach and starts together: through 205 to 220 of 1,000 (5 in 10), infield hits still under 50.
 - **Checks after the merge:** paper only; nothing in `js/` or `tools/tests/` came with it; the tree searched for merge markers, none.
+
+## 581. Step 7b2g1l: door B's test on the bench. **m9 fails 576a's rule: 2 to 5 of the 60 gates fail (one of eight sets meets the count), and left v right curves' 10th fails the same way in both sets of years (+2.3, +2.2). The door stays shut.** The speed mend was real and did most of the good; the count mend is real but smaller than told; the two 10ths didn't move (Dec 28, 2026)
+**Folder:** `tools/lib/audit/r24-07b2g1l/` (`plan.md`: told first, and m9's numbers pushed before any gate was read). Paper only: nothing in `js/`. The bench gained one lever (the count's number by class). Errors are by pitchers and hitters together unless said.
+
+**1. The three sizes, on MLB alone (measured; 2024-25, 2026 beside)**
+| | MLB | m8 | In m9 |
+|---|---|---|---|
+| a. Inches deeper for each ms of the count table (hitter, cell, side, height and gap held): fastballs, cutters, breaking, offspeed | -.43 -.39 -.29 -.41 (errors .02 to .03); 2026 -.47 -.48 -.36 -.48 | -.57 -.52 -.47 -.44 | the count's number 1.22, 1.18, .96, 1.50 (errors .05 .10 .08 .10) for 1.62; each class keeps its own middle |
+| b. The turn's speed power, m8's other terms held | reads .11 (.02); 2026 .16 | built with .55, reads .40; with .13, .04 | **.21** (2026 alone: .25) |
+| c. The turn's extra a foot inside, slow pitches | .090 (.004); breaking .088, offspeed .091 | .086 | unchanged |
+- **A correction to 576b:** the raw middles by strikes (-.5 in on breaking balls against -3.1 on four-seamers) overstate it. With the pitch and hitter held, breaking balls move two thirds as far as fastballs, not a sixth to a quarter. At two strikes: -1.7 in against -2.5. Curves alone move least (their number would be .71).
+- **The single power is a poor form (measured).** Inside one kind MLB's power is .29 (.04) with a slope of its own for each kind (2026 .37), and .5 to .6 inside sliders or curves alone, as steep as m8's. It is flat over all because MLB's slow kinds turn .05 to .08 a degree more an inch than four-seamers. So **lead B (slow curves one way, fast the other) isn't the damper's fault.**
+- **Right v right less left v right curves at one place, side, height and speed: MLB +1.3 degrees (.5), 2026 +2.2 (.6); ours +.3.** True on changeups too (+1.1, +1.8; ours 0). Outside answer 12's fourth point stands. It is the miss told another way, not a cause, and would be a new term: not in m9.
+
+**0. Junk swings, and the gates read both ways**
+- The gates already leave out swings under 50 mph (MLB's bat). Of the rest, **50 to 60 mph is 3.6 of 100 touched balls in MLB (2026 3.2) and 4.6 in ours.** Ours' slowest 5 of 100 end at 60.3 mph, MLB's at 61.1. *I told under 1 for ours: wrong.* Ours are ordinary swings from the slow end of a bell; MLB's are met deep: 13 to 25 of 100 balls met under 20 in, against 2 to 7 of all.
+- **On 60 mph up, both sides:** left v right curves' 10th falls from +2.3 to +1.8 (inside its gate), right v left sliders' only to +2.3. m9 then meets "2 and 1" in **7 of 8 sets, and still fails the rule**: right v right curves' middle misses in both years (-1.1, -2.0). MLB's own floor on such swings (m8's draws' errors; 10 25 50 75 90): 0 0 0 1 2. So changing the sample wouldn't open the door; if it is wanted anyway, that's the owner's.
+
+**3. m9 against the rule (the same eight fresh sets for both points)**
+| Of the 60 | m8 | m9 |
+|---|---|---|
+| 2024-25: fail; past the draws' luck | 4 5 3 4 4 4 3 4; 0 1 1 2 2 1 3 1 | **5 4 4 4 3 2 4 4; 0 0 0 1 1 1 2 1** |
+| Sets that meet "2 and 1" | 0 of 8 | **1 of 8** |
+| 2026: fail; past (576a's floor with the league's move: 2 to 13) | 13 to 16; 3 to 8 | 10 to 14; 2 to 4 |
+| Right v left slider, 10th (2026) | +2.6 (+1.7), fails 8 of 8 | +2.6 (+1.7), 8 of 8 |
+| Left v right curve, 10th | +2.3 (+2.2), 8 of 8 | **+2.3 (+2.2), 7 of 8: both years** |
+| Right v right curve, middle | -1.4 (-2.2), 8 of 8 | -.9 (-1.7), 4 of 8 |
+| Left v left slider, 10th | +1.95, 2 of 8 | +2.02, 3 of 8 |
+| The old 72 | 3 fail | 3 fail: climb span at 30 and 35 as before; exit speed 1.84 against 1.8, a tenth of its error |
+- **Which half did what (each alone, measured):** the speed power moved right v right curves from +.3 -1.5 -1.7 to +.3 -1.1 -.9; the count alone to +.6 -1.3 -1.5. Neither moved the two 10ths by more than .2.
+- **The halves:** by count, none less two strikes, the 10th: right v left sliders 3.7 apart → 2.4, left v right curves 3.7 → 2.5, right v right curves 3.8 → 2.6: a third closer, not half. **By speed inside curves nothing closed** (right v right middle, slow and fast third: -3.5 +.3 → -2.8 +.6). By height nothing closed: in 2024-25 high ones' 10th is +5 to +8 in every breaking-ball cell read but right v right sliders (+2.6), a small share of the balls (4 to 9 of 100). All in `out/left.txt`, `out/left2026.txt`.
+- **Faults that cancel in m9:** no strikes against two; slow curves against fast; high against low.
+
+**4. What is left, and whether MLB alone shows a cause (no m10)**
+- **Slow curves are met too deep in ours and fast ones too far out: a cause measured in the place, both years.** A mph slower inside the kind, MLB meets curves **.75 in (.03) farther out (2026 .82), m9 .50**; sliders .62 against .52, changeups .67 against .52, four-seamers .48 against .29. It is about where the ball is met, so it belongs to the timing's knots by gap, not the bat's turn. *That it would close the curves' middles is a guess: untested, and found after reading m9's cells.*
+- **The two 10ths are mostly the bat's turn at a given place, not the place.** Right v left sliders +2.5 = +.6 where met, +1.9 turn at a place (2026 +.1, +1.5); left v right curves +2.3 = +.9, +1.4 (+.2, +1.6). MLB's bat scatters more about the line on curves and sliders (6.9 to 7.0 degrees against 6.2 to 6.3; four-seamers 6.8, 6.5), and most on balls met under 20 in (their 10th -34; ours -30). **No cause for that scatter is shown.** Junk swings are part of it on left v right curves, little on right v left sliders.
+- **Right v right's extra pull** (1b's last line): real in both years, no cause shown.
+
+**Told and got.** Right: the speed power (.25, got .21); slow pitches' inside turn; m9 fails the rule; 2 to 4 fail (got 2 to 5); right v right curves' middle (-1.0, got -.9). Wrong: ours' slow swings; breaking balls' count number (.3, got .96), offspeed's (.7, 1.5); right v right against left v right curves within .5 of a degree (1.3); the two 10ths (+1.7 and +1.4, got +2.6 and +2.3); the halves by count half as far apart (a third closer); the right v left slider's 10th falling .8 on 60 up (.3; left v right curves .5).
+
+**Claude's defaults:** a class keeps its own middle when its count number shrinks (only the spread between counts was sized); cutters sized apart (they came out as fastballs); the numbers corrected once by reading m9's own place back against MLB's, before any gate; the turn at 88 mph kept at 1.513; one speed power, as briefed, though MLB doubts the form; the "both years" line read on all eight sets together.
+
+**Not sure of:** only touched balls have a direction, so all of it is about survivors; the single power's stated error leaves out the form's own fault; the 2026 sets are reshuffles of nearly the same swings, so their spread is too small; the split in part 4 uses 2-inch bands.
+
+**Told for the next step (guess):** the place by speed inside the kind would mend the curves' middles in 2026 and leave both 10ths where they are. By 576a the bat still waits.
+
+### 581a. The architect's ruling on 581: accepted as measured. **m9 fails 576a's rule (2 to 5 of the 60 gates fail; one set of eight meets the count; left v right curves' 10th fails the same way in both sets of years). The door stays shut and the bat's third try stays unspent.** Two of my 576b readings were too strong and are corrected. What is left has one measured cause and two without (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`; the bench gained one lever).** *Not replayed by me: the bench runs in the session's container. The MLB side of its part 1 I had read raw myself (576b), and the session's fuller reading corrects mine, below.*
+- **The measure, sized on MLB alone:** the count's number by class, fastballs 1.22, cutters 1.18, breaking .96, offspeed 1.50 (m8: 1.62 for all); the turn's speed power **.21** (m8 .55); the turn a foot inside on slow pitches unchanged (.090 against .086).
+- **m9 against the rule:** fails 5 4 4 4 3 2 4 4 of 60 (past luck 0 0 0 1 1 1 2 1); m8 4 5 3 4 4 4 3 4. 2026: 10 to 14 against m8's 13 to 16. **Right v right curves' middle -1.4 → -.9 (2026 -2.2 → -1.7); the two 10ths didn't move (+2.6, +2.3).** The old 72: 3 fail, as m8.
+- 🚩 **My 576b, corrected:**
+  - *"The count moves fastballs and hardly breaking balls" was the raw middles.* With the pitch and the hitter held, breaking balls move **two thirds** as far as fastballs, not a sixth to a quarter. **My slip: I called a raw difference a measured cause. Who throws a breaking ball with two strikes, and where, isn't who throws one with none.** I had flagged the slope as raw and not the count.
+  - *"The damper is too strong" is true over all kinds and not inside one:* inside a kind MLB's power is .3 to .5. So lead B (slow curves one way, fast the other) isn't the damper.
+  - *Junk swings:* MLB's 50 to 60 mph swings are 3.6 of 100 and **ours 4.6**, so ours does make slow swings; MLB's are met deep (13 to 25 of 100 under 20 in), ours are the slow end of ordinary ones. On 60 mph up both sides m9 meets the count in 7 of 8 sets **and still fails** (right v right curves' middle, both years). *So the sample doesn't open the door, and I don't ask the owner to change it.*
+- **What is left:**
+  - **With a cause measured in MLB's place:** a mph slower inside a kind is met farther out in MLB than in ours: curves .75 in (.03) against .50, sliders .62 against .52, changeups .67 against .52, four-seamers .48 against .29; 2026 alike. It belongs to the timing's knots by speed gap. *That it mends the curves' middles is a guess, found after reading m9's cells; it leaves both 10ths.*
+  - **No cause (two):** the bat's turn scatters more about its line at a given place on sliders and curves in MLB (6.9 to 7.0 degrees against 6.2 to 6.3), most on balls met under 20 in; and right v right curves pull 1.3 degrees (2026 2.2) more than left v right at one place, side, height and speed (ours .3; changeups too).
+- **Faults that cancel in m9 (kept):** no strikes against two; slow curves against fast; high against low.
+- **Ruled:** door C stands; no m10 (the session's own guess is that the place by speed leaves both 10ths, so it can't open the door alone). **By the owner's rule the two without a cause go outside: question 14, after question 13 (one at a time); the bat session writes its fact sheet.**
+- 🚩 **For the owner now (theirs to decide; my pick given):** the bench has stopped moving on the last cells. m9 fails 2 to 5 of 60 gates where today's bat fails 32 of 63 (576a), and every number in it is sized on MLB alone. **May m9 be built as the working bat (lever, off by default like the rest), recorded as "not passed, far better, with named misses", so the steps that sit on the bat (hard contact, 7b2g2) can go on?** The goal isn't called passed, no gate moves, the third try stays unspent for when the misses have a cause.
+- **Told before (576b) and got:** MLB's side holds swings under 60 and ours makes under 1 of 100: **wrong** (4.6). The two 10ths under +1.5 with m9: **wrong** (unmoved). Right v right curves' middle stays out at -1.0 or worse: near (-.9, and out in 2026). m9 fails the both-years line, door shut: right. Fails 1 to 3 of 60: low (2 to 5).
+- **Checks after the merge:** paper only; nothing in `js/` came with it; the tree searched for merge markers, none; the session's heading for 581 set to two hashes like the rest.

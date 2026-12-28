@@ -19,7 +19,7 @@ def setup(p,extra=None):
     g=[0,6,17]; f=lambda a,x:float(np.interp(x,g,[a+0 for a in a]))
     k=lambda n:[f([q[n+'0'],q.get(n+'6',q[n+'0']+(q.get(n+'17',q[n+'0'])-q[n+'0'])*6/17),q.get(n+'17',q[n+'0'])],x) for x in G5]
     X=[-4]+G5; mid=[q['m%d'%x] for x in G5]; mid=[mid[0]+(mid[0]-mid[1])*4/3]+mid; w=lambda n:[k(n)[0]]+k(n)
-    t={'g':X,'mid':mid,'sd':w('s'),'late':q['late'],'count':q['count']}
+    t={'g':X,'mid':mid,'sd':w('s'),'late':q['late'],'count':q['count'],**({'count0':q['count0']} if 'count0' in q else {})}
     if 'a0' in q: t.update({'at':w('a'),'early':w('e'),'lateCost':[q['lc']]*6})
     t.update({x:q[x] for x in ('rise','toward','same','rr') if x in q})
     if 'more' in q: t['more']=q['more']
