@@ -16,3 +16,8 @@ Ball: `r24-07b2h2/arms/g2.json`. Base for "no worse": r1. I know 557's tables (g
 
 **I think no one of them is enough;** (b1) with (b2) and (d1) together: gaps 8 and 23, inside 5. The lines stay 10 or more short: no cause that I can name.
 The infield's rows can't move under (a) to (c); under (d1) they can't either (it only touches balls launched 10 up that land 150 ft out).
+
+# Added after the first tosses (g2, spot, cap, line2), before the next
+**Got so far:** MLB's spread is 9 deep and 13 across (I told 12 to 14). With it, triples fall more than I told (low 1.2 to .7 of 100, MLB .8), the gaps less (13 28 to 11 28; told 2 to 4 down). The cap moves nothing I'd call real (told .1 to .3 of triples, 2 at 14 to 28: wrong). A deeper line is worse in the gaps, as told, but it lifts the lines by 6 to 8 (I told 1 to 3).
+**A candidate I hadn't listed (d3):** the liner's first hop has its own rule (`grassOn`, `grassFric`, 521), fitted while everything after it died. By the ground's own hop a ball that slides or grips loses more there: about 35 ft/s of 110, now 28. Arm `hop1`: the first hop by the ground's rule like every other (three numbers go). **Told:** gaps at 95 up down 3 to 5; triples of 100 at 14 to 20 down .5; lines the same or down 2; balls launched 14 to 20 to second at 95 to 105 down 3 to 5 (they're about right now, so this may break them).
+**The rest, told:** `ev` nothing over 1; `late` .1 s: lines up 2 to 3, gaps up 1; `top` a foot/s slower: the same as `late`; `bend` 2 degrees: lines up 2 to 4; `side` (side wall 10 ft nearer): lines down 0 to 2.
