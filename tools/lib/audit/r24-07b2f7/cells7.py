@@ -1,5 +1,5 @@
 # 7b2f7 (624): the 66 cells (outs of 100, past 8; 598a's gate 4) with the rows a fit has seen taken out: 2024-25's list less every row joined to an odd game, those joined to an even one twice; 2024 and 2025 also alone; the whole list beside. Controls: CTL (P0 for MLB, another draw; today's against it).   run.py cells7.py ARM-NAME .. [CTL]
-import sys; V_=[a for a in sys.argv[1:] if a!='CTL']; CT='CTL' in sys.argv; sys.argv=['x','P0-M','YEARS=2024,2025,2026']
+import sys; V_=[a for a in sys.argv[1:] if a!='CTL']; CT='CTL' in sys.argv; Z_='W' if 'WRITTEN' in sys.argv else 'M'; V_=[a for a in V_ if a!='WRITTEN']; sys.argv=['x','P0-M','YEARS=2024,2025,2026']
 from sec import *; import ruler
 A0=pd.read_pickle('/root/w/oaa.pkl'); o=pd.read_pickle('/root/w/oddrow.pkl').values   # 1 odd, 0 even, nan: not joined (odd7.py)
 def lst(y,clean):
@@ -9,7 +9,7 @@ YS=(((2024,2025),True),((2024,),True),((2025,),True),((2026,),False),((2024,2025
 if __name__=='__main__':
     print('rows of the list 2024-25: %d, joined to an odd game %d, to an even one %d'%tuple(((A0.y<2026).sum(),((A0.y<2026)&(o==1)).sum(),((A0.y<2026)&(o==0)).sum())))
     if CT:
-        O={a:toss(a+'-M',(2024,2025,2026)) for a in ('P0','v0')}
+        O={a:toss(a+'-'+Z_,(2024,2025,2026)) for a in ('P0','v0')}
         for y,cl in (((2024,2025),True),((2026,),False)):
             n=int((lst(y,cl).ev>=90).sum()*(1/1.5 if cl else 1)); R=[]
             for j in range(1,5):
