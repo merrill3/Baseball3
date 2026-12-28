@@ -1,0 +1,8 @@
+throws home 407; with .12 s or less there 114 (28 of 100); nobody out 82, of those with .12 s or less 81; of all bases-full plays read, nobody out by such a throw 5.2 of 100
+home if those are left out: 18.7 of 100 (MLB 22.3)
+two made of throws to second, by who, first alone: ours, MLB
+  pitcher     MLB 65 (427) hb15 69 (1357) hbq 78 (949)
+  first base  MLB 55 (1047) hb15 43 (1513) hbq 46 (1313)
+  second base MLB 59 (2809) hb15 56 (4030) hbq 55 (4145)
+  third base  MLB 59 (2245) hb15 39 (3136) hbq 40 (3249)
+  short       MLB 69 (2997) hb15 60 (4563) hbq 59 (4520)

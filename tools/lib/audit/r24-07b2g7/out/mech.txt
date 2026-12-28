@@ -1,0 +1,36 @@
+2024 balls 40000; launch not reached within 1 degree: 3.0 of 100
+   a middle only                        gain per 1,000 balls     0 | r 0.158 | middle +17.4 spread 29.2 + 43 x lost sizes 
+   where the bat points, sized          gain per 1,000 balls   252 | r 0.588 | middle +13.4 spread 12.9 + 106 x lost sizes 1.60
+   level bat                            gain per 1,000 balls    79 | r 0.461 | middle +22.9 spread 28.1 + 179 x lost sizes 
+   all hung at 32                       gain per 1,000 balls   163 | r 0.628 | middle +26.1 spread 26.9 + 63 x lost sizes 
+   average for height and direction     gain per 1,000 balls   159 | r 0.618 | middle +26.2 spread 27.6 + 62 x lost sizes 
+   scrambled in height and direction    gain per 1,000 balls   168 | r 0.612 | middle +25.3 spread 26.9 + 64 x lost sizes 
+   scrambled throughout                 gain per 1,000 balls   166 | r 0.601 | middle +25.8 spread 27.1 + 66 x lost sizes 
+   each swing its own                   gain per 1,000 balls   172 | r 0.631 | middle +25.6 spread 26.4 + 62 x lost sizes 
+   its own, sideways turn sized         gain per 1,000 balls   309 | r 0.688 | middle +13.0 spread 12.1 + 55 x lost sizes 0.23
+   its own, turn and pointing sized     gain per 1,000 balls   332 | r 0.681 | middle +14.4 spread 12.3 + 67 x lost sizes 1.40 0.23
+   hang asked, times Savant's (.4 to 1.3, gain less at 1.00): -64 -42 -21 -10 +0 +14 +23 best 1.75
+2025 balls 40000; launch not reached within 1 degree: 3.1 of 100
+   a middle only                        gain per 1,000 balls     0 | r 0.169 | middle +18.0 spread 30.0 + 35 x lost sizes 
+   where the bat points, sized          gain per 1,000 balls   259 | r 0.593 | middle +13.5 spread 12.8 + 108 x lost sizes 1.60
+   level bat                            gain per 1,000 balls    83 | r 0.468 | middle +22.8 spread 28.1 + 183 x lost sizes 
+   all hung at 32                       gain per 1,000 balls   169 | r 0.635 | middle +25.9 spread 26.4 + 65 x lost sizes 
+   average for height and direction     gain per 1,000 balls   172 | r 0.640 | middle +25.1 spread 25.9 + 68 x lost sizes 
+   scrambled in height and direction    gain per 1,000 balls   164 | r 0.608 | middle +26.3 spread 27.6 + 62 x lost sizes 
+   scrambled throughout                 gain per 1,000 balls   165 | r 0.607 | middle +26.6 spread 27.6 + 61 x lost sizes 
+   each swing its own                   gain per 1,000 balls   181 | r 0.631 | middle +25.1 spread 25.7 + 65 x lost sizes 
+   its own, sideways turn sized         gain per 1,000 balls   318 | r 0.692 | middle +13.1 spread 12.0 + 56 x lost sizes 0.24
+   its own, turn and pointing sized     gain per 1,000 balls   340 | r 0.684 | middle +14.5 spread 12.2 + 68 x lost sizes 1.39 0.23
+   hang asked, times Savant's (.4 to 1.3, gain less at 1.00): -69 -53 -36 -20 +0 +7 +14 best 1.91
+2026 balls 40000; launch not reached within 1 degree: 3.0 of 100
+   a middle only                        gain per 1,000 balls     0 | r 0.178 | middle +18.3 spread 29.7 + 31 x lost sizes 
+   where the bat points, sized          gain per 1,000 balls   266 | r 0.601 | middle +13.7 spread 12.3 + 101 x lost sizes 1.60
+   level bat                            gain per 1,000 balls    79 | r 0.468 | middle +24.2 spread 28.3 + 161 x lost sizes 
+   all hung at 32                       gain per 1,000 balls   168 | r 0.632 | middle +26.8 spread 26.5 + 60 x lost sizes 
+   average for height and direction     gain per 1,000 balls   167 | r 0.636 | middle +26.5 spread 26.4 + 62 x lost sizes 
+   scrambled in height and direction    gain per 1,000 balls   167 | r 0.599 | middle +26.7 spread 27.4 + 60 x lost sizes 
+   scrambled throughout                 gain per 1,000 balls   168 | r 0.599 | middle +26.7 spread 27.0 + 61 x lost sizes 
+   each swing its own                   gain per 1,000 balls   173 | r 0.621 | middle +26.5 spread 26.5 + 58 x lost sizes 
+   its own, sideways turn sized         gain per 1,000 balls   317 | r 0.694 | middle +13.3 spread 11.8 + 53 x lost sizes 0.23
+   its own, turn and pointing sized     gain per 1,000 balls   343 | r 0.688 | middle +14.7 spread 11.9 + 65 x lost sizes 1.41 0.22
+   hang asked, times Savant's (.4 to 1.3, gain less at 1.00): -65 -37 -28 -5 +0 +10 +17 best 1.44

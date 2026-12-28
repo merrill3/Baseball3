@@ -1186,6 +1186,9 @@
     // grounder in front of him; see: he sees any other grounder through (all three the runner on second, under two out). clean: how cleanly the
     // outfielder picked it up, one draw's sd a ball, which every runner sees (clock.clean is the catch of a fly: another word, another draw).
     // sure and luck are the clock's own, on hits too: luck on an outfielder's throw at a runner. wait, front and dear go together: never one alone.
+    // Step 7b2r5s (state.md 622, 626), three words more in hits, for the runner on first only; each left out: 0, and the game goes on without it.
+    // { .., jump: 0.16, quick: 0.15, tight: 0.18 }: jump: he goes sooner on a ball in the air that clearly drops, under two out; quick: sooner
+    // with two out; tight: with two out he asks more before he tries for third. Never before contact. Not on ground balls the infield plays.
     // On, a hit reads neither BALL.turn, ofEffort, dareBat3 nor dareFor, nor on an outfielder's ball gather, chargeGain or pickTurn.
     // With the clock on, a tag-up reads neither pickTurn, catchTurn nor accel, nor the size of CPU.tagup.need (only that his base has one).
     clock: null,

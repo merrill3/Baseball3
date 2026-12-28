@@ -1,0 +1,7 @@
+## hang 1: direction left 790, 2025 824 (stretch asked 0.90) | foul table 400, 2025 398 {'at': 15.22, 'sd': 7.85, 'sl': 23.53, 'cu': 1.93, 'su': 15.4}
+   hang 1 fair launch 5 10 25 50 75 90 95 -28 -18 -2 16 34 47 55, over 50 7.6, over 60 2.6, under 0 26.7 | fouls of 100 47.9 by depth 69 50 36 38 66 87 | hard low 10 50 90 -18 15 39
+   furthest out, fouls of 100 by turn (to -30 -12 5 20 35 past): ours 93 89 88 79 62 48 MLB 80 69 67 64 62 65 | where the bat points there 10 50 90: ours 16 27 40 MLB 16 26 37
+## hang freed by the turn: direction left 1958, 2025 1961 (stretch asked 1.32) | foul table 560, 2025 517 {'at': 13.58, 'sd': 8.49, 'sl': 21.18, 'cu': 1.54, 'su': 3.85}
+   hang freed by the turn fair launch 5 10 25 50 75 90 95 -33 -22 -5 13 30 46 54, over 50 6.8, over 60 3.0, under 0 31.0 | fouls of 100 48.5 by depth 70 52 40 38 61 85 | hard low 10 50 90 -16 14 39
+control, truth 1 (spread .9), top bin 17: hang read 1.00 spread 0.90
+control, truth 1 (spread .9), top bin 12: hang read 1.00 spread 0.92

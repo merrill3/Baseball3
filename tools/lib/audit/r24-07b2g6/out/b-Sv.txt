@@ -1,0 +1,2 @@
+## Sv (shared): start 783 fit 444 odd 448 2025 439 | fouls of 100 touched 49.2 (MLB 51.1), glanced 26.6 | {'cu': 1.6624, 'su': 3.681, 'ct': 3.7758, 'st': 2.1149}
+   by depth 68 52 40 40 62 85  MLB 76 59 45 40 55 72
