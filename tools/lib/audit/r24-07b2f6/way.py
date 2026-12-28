@@ -16,6 +16,9 @@ r("    return Math.max(0, dist(fd.at, pt) - T().BALL.glove - runDist(t - fd.reac
 r("    const A = T().BALL.after && T().BALL.after[fd.pos];\n    return A ? Object.assign({}, fd, { react: fd.react + A[0], side: A[1] }) : fd;","    const A = T().BALL.after && T().BALL.after[fd.pos], W = T().BALL.way, S = W && W.start && fd.pos !== 'P' && fd.pos !== 'C' ? { tau: W.start[0] } : null;\n    return A ? Object.assign({}, fd, { react: fd.react + A[0] + (S ? W.start[1] : 0), side: A[1] }, S) : fd;")
 r("  function firstStop(g, path, D, not) {\n    const B = T().BALL;","  function firstStop(g, path, D, not) {\n    const B = T().BALL, W = B.way || {}, dive = W.dive !== undefined ? W.dive : B.diveReach;")
 r("diveGap(D[pos], [p[1], p[2]], p[0])) <= B.diveReach) {","diveGap(D[pos], [p[1], p[2]], p[0])) <= dive) {")
+# a foot aside counts by which way he goes: BALL.way.toFirst { POS: feet } takes the place of after's number on balls to the first-base side
+r("    return q > 0 ? Math.sqrt(1 + (fd.side * fd.side - 1) * a * a / q) : 1;","    const s = a > 0 && fd.sideF ? fd.sideF : fd.side; return q > 0 ? Math.sqrt(1 + (s * s - 1) * a * a / q) : 1;")
+r("side: A[1] }, S) : fd;","side: A[1] }, S, W && W.toFirst && W.toFirst[fd.pos] ? { sideF: W.toFirst[fd.pos] } : null) : fd;")
 # where he takes it
 r("          const j = first === null ? k : first, q = path.pts[j]; // whether","          let j = first === null ? k : first;\n          if (W.keep && pos !== 'P' && pos !== 'C' && B3.see66.la >= (W.keep[2] === undefined ? -91 : W.keep[2])) j = keepAt(path, D[pos], j, W.keep);\n          const q = path.pts[j]; // whether")
 r("  function firstStop(g, path, D, not) {","""  // From the first point his legs allow (j) on: the first one with enough to spare, never past where the most is.
@@ -33,10 +36,10 @@ r("  function firstStop(g, path, D, not) {","""  // From the first point his leg
   }
   function firstStop(g, path, D, not) {""")
 # past the infield on his own legs
-r("    const got = firstToBall(path, D, penalty, ground ? B.infield : 0);","    let E = D; if (ground && B.way && B.way.one) { E = {}; for (const z in D) E[z] = OUTF[z] ? D[z] : after(D[z]); }\n    const got = firstToBall(path, E, penalty, ground ? B.infield : 0);\n    got.fd = D[got.fd.pos]; B3.see66.how = OUTF[got.fd.pos] ? 4 : 3;")
+r("    const got = firstToBall(path, D, penalty, ground ? B.infield : 0);","    let E = D; if (ground && B.way && B.way.one) { E = {}; for (const z in D) E[z] = OUTF[z] ? D[z] : after(D[z]); }\n    const pen = ground && B.way && B.way.past ? Object.assign({}, penalty) : penalty; if (pen !== penalty) for (const z in D) if (!OUTF[z] && z !== 'P' && z !== 'C') pen[z] = (pen[z] || 0) + B.way.past;\n    const got = firstToBall(path, E, pen, ground ? B.infield : 0);\n    got.fd = D[got.fd.pos]; B3.see66.how = OUTF[got.fd.pos] ? 4 : 3;")
 r("      if (missed === 1) return knocked(g, contact, D, off, S, path, stop.fd, stop.k);","      B3.see66.how = missed === 1 ? 2 : 1;\n      if (missed === 1) return knocked(g, contact, D, off, S, path, stop.fd, stop.k);")
 r("  function playOut(g, contact, D, off, path, S) {","  function playOut(g, contact, D, off, path, S) {\n    B3.see66 = B3.see66 || {}; B3.see66.la = contact.la;")
 # hands
-r("    const ready = (b) => (b === 2","    const wy = B.way || {}, toF = [base(1)[0] - P0[0], base(1)[1] - P0[1]], mF = Math.max(1, len(toF[0], toF[1])), awayFt = -((Q0[0] - fd.at[0]) * toF[0] + (Q0[1] - fd.at[1]) * toF[1]) / mF;\n    const more = (b) => (fd.pos === 'P' || fd.pos === 'C' ? 0 : (b === 1 && wy.away ? wy.away * awayFt : 0) - (wy.hands || 0));\n    const ready0 = (b) => (b === 2")
+r("    const ready = (b) => (b === 2","    const wy = B.way || {}, toF = [base(1)[0] - P0[0], base(1)[1] - P0[1]], mF = Math.max(1, len(toF[0], toF[1])), awayFt = -((Q0[0] - fd.at[0]) * toF[0] + (Q0[1] - fd.at[1]) * toF[1]) / mF;\n    const more = (b) => (fd.pos === 'P' || fd.pos === 'C' ? 0 : (b === 1 && wy.away ? wy.away * awayFt : 0) + (b === 1 && wy.turn ? wy.turn * -((Q0[0] - fd.at[0]) * fd.at[1] - (Q0[1] - fd.at[1]) * fd.at[0]) / len(fd.at[0], fd.at[1]) : 0) - (wy.hands || 0));\n    const ready0 = (b) => (b === 2")
 r("    // When the ball can be at base b: thrown, or carried","    const ready = (b) => Math.max(up + 0.3, ready0(b) + more(b));\n    B3.see66 = B3.see66 || {}; B3.see66.tb = tb; B3.see66.go = ready(1) - hurry;\n    // When the ball can be at base b: thrown, or carried")
 open(p,'w').write(s)

@@ -19,4 +19,4 @@ if __name__=='__main__':
         r=np.random.default_rng(1); N=len(zm['y']); B=[run(sub(zm,r.integers(0,N,N)))[0] for _ in range(NB)]; e=np.nanstd(B,0)
     print(YR,'the feet covered at 1.3 s, 2B 3B SS toward third, first: MLB',f5(xa[:6]),'ours',f5(xo[:6]),'| feet a second more: MLB %.0f ours %.0f'%(xa[6],xo[6]))
     for c,u,v,s in zip(C,a,o,e):
-        k=lambda z:(z['ev']>=c[0])&(z['ev']<c[1])&(z['la']>=c[2])&(z['la']<c[3]); n=int(zm['y'][k(zm)].sum()); print('%3d to %3d mph, %3d to %3d: through of 100 MLB %5.1f ours %5.1f (MLB plays %d) | the ball sooner by, s: MLB %+.2f ours %+.2f | MLB less ours %+.2f (+- %.2f)'%(*c,100*np.average(zm['y'][k(zm)],weights=zm['w'][k(zm)]),100*zo['y'][k(zo)].mean(),n,-u,-v,v-u,s))
+        k=lambda z:(z['ev']>=c[0])&(z['ev']<c[1])&(z['la']>=c[2])&(z['la']<c[3]); n=int(zm['y'][k(zm)].sum()); print('%3d to %3d mph, %3d to %3d: through of 100 MLB %5.1f ours %5.1f (MLB plays %d) | more time than the clock says, s (plus = the ball comes later): MLB %+.2f ours %+.2f | MLB less ours %+.2f (+- %.2f)'%(*c,100*np.average(zm['y'][k(zm)],weights=zm['w'][k(zm)]),100*zo['y'][k(zo)].mean(),n,-u,-v,v-u,s))

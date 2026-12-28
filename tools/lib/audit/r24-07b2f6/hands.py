@@ -21,7 +21,8 @@ def fit(z,x0=(.8,.9,.9,1.,0,0,.6,-1.5,-3.)):
 sub=lambda z,i:{k:v[i] for k,v in z.items()}
 if __name__=='__main__':
     print(YR,'launch from',LO_,'| h1 and h2 in hundredths of a second a foot; k: how much of a batter\'s own speed counts; never: of 100 balls, not made whatever the time'); print('%-8s'%''+' '.join('%14s'%n for n in NM)+'      n')
-    for n,d in (('MLB',mlbplays()),*((a,ourplays(a)) for a in ARM)):
+    mm=mlbplays(); ww=mm.copy(); ww['pd']=np.hypot(ww.wx,ww.wy).clip(20,200); ww['dp']=ww.dp; ww=clock(ww[ww.wx.notna()])
+    for n,d in (('MLB',mm),('written',ww),*((a,ourplays(a)) for a in ARM)):
         z=prep(d); x,y=fit(z); N=len(z['out']); e=''
         if NB: r=np.random.default_rng(1); B=np.array([fit(sub(z,r.integers(0,N,N)),x)[1] for _ in range(NB)]); e='\n      +- '+' '.join('%14.3f'%v for v in B.std(0))
         print('%-8s'%n+' '.join('%14.3f'%v for v in y)+'  %6d%s'%(N,e),flush=True)
