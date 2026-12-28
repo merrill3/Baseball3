@@ -1,0 +1,4 @@
+(2024, 2025) matched bat, tossed exactly: today's legs, our starts 186.7 (unmatched 195.8) | today's legs, MLB's starts 179.9 (unmatched 190.1) | P0, MLB's starts 202.3 (unmatched 214.3)
+   MLB's balls, today's legs: our starts 189.3, MLB's spreads without the batter 182.9, with the batter 181.5
+(2026,) matched bat, tossed exactly: today's legs, our starts 186.0 (unmatched 195.8) | today's legs, MLB's starts 179.5 (unmatched 190.1) | P0, MLB's starts 202.3 (unmatched 214.3)
+   MLB's balls, today's legs: our starts 189.2, MLB's spreads without the batter 183.0, with the batter 181.9

@@ -1,0 +1,11 @@
+P0 g8's balls tossed 214.3, MLB's 203.6
+   model of MLB's bench: our balls as they are 213.1, MLB's shape by hand and speed 204.9, by launch too 204.2 | zero, half our seasons laid on the other half's shape 213.4 from 213.3
+   model of OUR balls on the bench: as they are 214.3, MLB's shape 205.9, by launch too 205.2; MLB's balls read by it 204.3
+   weighting: direction by hand and speed 206.1, with launch 205.0
+v0 g8's balls tossed 190.1, MLB's 181.5
+   model of MLB's bench: our balls as they are 189.4, MLB's shape by hand and speed 182.7, by launch too 182.5 | zero, half our seasons laid on the other half's shape 189.5 from 189.5
+   model of OUR balls on the bench: as they are 190.1, MLB's shape 183.4, by launch too 183.1; MLB's balls read by it 181.7
+   weighting: direction by hand and speed 182.7, with launch 181.1
+2024 MLB's true through 192.3; today's legs on those balls 178.6; share past 95 mph 38.8
+2025 MLB's true through 195.1; today's legs on those balls 184.5; share past 95 mph 40.9
+2026 MLB's true through 193.7; today's legs on those balls 181.9; share past 95 mph 39.0
