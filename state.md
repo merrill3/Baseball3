@@ -24719,3 +24719,127 @@ Scored line by line in `r24-07b2r4b/plan.md`. **The main one was wrong:** I said
 - **Checks after the merge:** paper only; the session's `gametest.js 1000 7` checksum `7aa3cff8`, `test.js` 387 passed; nothing in `js/` came with it.
 - **Decisions (each Claude's default):** (1) accepted; +.33, one number; the wait +.40. (2) The lines and the high balls go to 7b2f5. (3) 7b2r4c next, same session.
 - **Order now:** **7b2r4c (the catch-to-release; `07b2r4c-exchange.md`, report 570) and 7b2f6 (the infield) on paper** · 7b2g1h at the next free seat · 7b2r5 built · 7b2f5 (first: low balls at the lines; then balls 20 up, the wall, the carom) · the rest as 569.
+
+## 570. Step 7b2r4c: the outfielder's catch-to-release (paper). The game already has one, .93 s, and MLB's plays ask for the same. Third's clock isn't hiding anything: four tests agree the tag-up to third is timed right. **Home is still the odd one, by .33 s or more, and still has no cause.** Found on the way, a slip of mine in 561: its price for a tag-up counted the outs before the catch (Dec 28, 2026; a cloud session on `claude/r24-07b2r4`; paper and a scratch copy, nothing in `js/`)
+
+**The question behind this step rested on a misreading** (the architect's, checked and agreed by them): `tagTimes` (`ball.js:1355`) has `free.t + fd.xfer + turn`, and `xfer` is .95 s in left and right, .90 in center. The .05 s in 569 is only the constant inside `throwTime`.
+
+**Logged in play** (1,500 games, a copy that writes its clock down; 10 50 90):
+
+| Catch to release, s | To third | Home |
+|---|---|---|
+| The game as it ships (no turn on a caught fly) | .88 .93 .97 | .88 .93 .98 |
+| With g4 (the turn home in, `catchTurn`) | .88 .93 .97 | 1.02 1.37 1.46 |
+
+**The four clocks added up** (glove to hand, and anything more at the base; 10 50 90; in the last two columns the turn is .35 s at full, on both bases):
+
+| | Ours on g4 | What MLB's plays ask | The fit adds, mean |
+|---|---|---|---|
+| A fly, third | .95 1.00 1.00 | 1.10 **1.38** 1.45 | +.34 (a turn .24, +.10) |
+| A fly, home | 1.00 1.39 1.50 | 1.43 **1.69** 1.78 | +.33 (+.43, less a smaller turn) |
+| A hit, third, two out | .95 1.06 1.33 | 1.40 **1.49** 1.67 | +.41 |
+| A hit, home, two out | .95 1.04 1.31 | 1.73 **1.80** 1.99 | +.75 |
+
+*The one tracked outfield exchange in the outside answer is .93 s. Ours is that, before any turn.*
+
+### The tests (fitted on 2024 and 2025; 2026 apart; g4; every number is seconds over 561's clock)
+**1. The mismatch in the prompt.** 561's percentiles (-.46 .06 .82 1.33 1.68) were printed on the game's own clock: exchange .93, turn 0 to .5 home, tag .12, balls of every height. I get them back to the digit. **The hand sum left out the .93.** At 265 ft, 89 mph, turn .35, it gives -.71 without it and +.22 with it. Third to home by depth, 10 50 90:
+
+| Feet | Went (out of 100 tries) | The game's clock | Without the .93 | 561's build |
+|---|---|---|---|---|
+| 220 to 250 | 28 (16) | -.69 -.44 -.17 | -1.62 -1.37 -1.10 | -.36 -.06 .24 |
+| 250 to 280 | 74 (8) | -.29 .04 .39 | -1.22 -.89 -.54 | .06 .42 .79 |
+| 280 to 310 | 97 (1) | .23 .67 1.07 | -.70 -.26 .14 | .58 1.05 1.45 |
+| 310 up | 100 (0) | .95 1.39 1.88 | .02 .46 .95 | 1.30 1.76 2.26 |
+
+**2. Is third's clock told apart from third's asking? Yes.**
+- With all else free to move: home +.42 (.03), third +.09 (.05); 2026 +.41 (.05) and -.04 (.08). They do lean on each other (.2 s more of clock is about .1 more of asking), but the plays stop it: third at +.4 fits 16 points worse, at +.6 50 (2026: 14 and 32).
+- **Made-up runners with third at +.5, asking at MLB's price:** the fit gives back .50 .44 .61 .48. With +.07 put in: .09 .08 .12 .15. *If third were hiding half a second, this fit would have found it.*
+
+**3 to 5. Other ways to the same number** (his error, luck and the turn held as fitted):
+
+| | Home, 24-25 | Home, 2026 | Third, 24-25 | Third, 2026 |
+|---|---|---|---|---|
+| The whole fit | .43 | .43 to .45 | .10 | .08 to .10 |
+| **The race alone** (out or safe among those who tried) | **.42 (.02)** | .47 (.03) | **.09 (.03)** | .11 (.04) |
+| None out | .35 (.06) | .38 (.07) | .16 (.04) | .15 (.05) |
+| One out | .46 (.03) | .51 (.05) | .05 (.03) | .09 (.06) |
+| High and easy flies only (about 4.8 s up, no long run) | .44 (.07) | .65 (.12) | .12 (.07) | .17 (.13) |
+
+*The words of a play never say whether the runner was on the bag at the catch, so the last row is the nearest I can get. It's thin: 6 outs and 1.*
+
+**6. One exchange for both bases, free:** it comes out **1.03 s** (2026: .89 to 1.03, flat). Held shorter it fits worse:
+
+| Exchange | 24-25, points worse | Home less third | On hits, more |
+|---|---|---|---|
+| 1.03 (free) | 0 | **.33** (2026 .35) | .35 (.33) |
+| .95 (ours) | 2 | .40 (.41) | .38 (.33) |
+| .80 | 12 | .53 (.52) | .44 (.41) |
+| .65 (a set catcher's) | 28 | .67 (.65) | .48 (.50) |
+| 1.23, nothing more at the plate | 15 (2026: 11) | 0 | .38 (.34) |
+
+- **What is left at the plate isn't .15 to .25; it is .33 to .40,** and the shorter the exchange the more it grows.
+- **It is the same on hits:** a hit's throw home costs -.07 (.08) over a fly's; 2026 -.09 (.12).
+- **The pick-up's .33 stays whole.**
+- Plain air drag in place of our flight rule: home less third .35 (2026 .43), and it fits 28 points worse. The two agree within .12 s to 300 ft (89 mph, 250 ft: 2.66 ours, 2.54 drag). *The drag's numbers (.34, a little lift) are my guess.*
+
+**7. Faults that cancel.** Third wasn't hiding an exchange. What remains: a runner off second who starts .1 s sooner than ours is the same thing in the plays as a throw to third .1 s slower. *No test here parts them.*
+
+### 🚩 A slip of mine in 561, on paper and in its scratch build
+**The price of a tag-up was read with the outs before the catch. The runner decides after it.** He needs to be safe this often to go:
+
+| | Third, none out, one out | Home, none out, one out |
+|---|---|---|
+| 561 had | .73 .73 | .93 .75 |
+| **Right** | **.67 .89** | **.74 .33** |
+
+- **With the right price MLB's runners going home ask exactly it:** fitted +.15 and -.08 s, the price +.15 and -.10. *561 had fitted those two and never saw that they didn't match its own price.*
+- **At third half of the "care" was the slip:** .15 s more than the price, not .30 (2026: .16 and .23).
+- **Played** (four seasons, 104 to 107, g4 and the clock; only this changed, the care at .15):
+
+| Tries of 100 (outs of 100 tries) | MLB | Outs mended | 561's build |
+|---|---|---|---|
+| Home on a fly | 82 (2.3) | 87 (**2.3**) | 81 (1.0) |
+| none out, one out | 79 83 | 81 89 | 80 82 |
+| Third on a fly | 31 (3.7) | 36 (1.0) | 34 (.7) |
+| none out, one out | **39 27** | **39** 35 | 35 34 |
+
+*It mends the outs at home and third with none out. It goes 5 too often home (561's gate is 5) and 8 too often to third with one out. Not tuned. 561's 81 of 100 at home was two faults meeting: too strict a price, and runners without the luck of the paper fit.* Runs -.06 (.03) a team-game.
+
+### What 7b2r5 should be built with
+| Number | Build | |
+|---|---|---|
+| Catch to release | .95 .90 .95, **as the game has it** | measured: 1.03 (.05); 2026 .89 (.08) |
+| The turn, full, on both bases | .45 s (was .5, home only) | measured with the exchange at .95: .41; 2026 .49 |
+| More on a throw home | **+.42 s** | the size measured six ways (.35 to .51; .65 on one thin cell); **no cause** |
+| More on a throw to third | 0 | measured: +.02 to +.10 |
+| The ball off the ground | +.33 s | measured (566), unmoved here |
+| The runner from second on a fly | as ours | measured only together with the throw (within .1) |
+| His error on a fly | .20 s | 561; the fit says .17 home, .33 third |
+| The price of a tag-up | **by the outs after the catch** | worked out from the run table |
+| Care at third on a fly | +.15 s | measured, .13 to .23; plays 8 too often with one out |
+
+**Still without a cause:** (1) the throw home's .33 to .42 s; (2) why third with one out is tried so little (27); (3) outs on a tag-up to third, 1.0 of 100 tries (3.7).
+
+**For a corrected outside question** *(the architect's to write)*: our outfielder has .93 s from catch to release plus 0 to .5 s of turn, a tag of .12 s, and 2.66 s of flight for 250 ft at 89 mph. MLB's plays fit that to third within .1 s; home needs .33 to .42 more, on flies and on hits alike. What takes it?
+
+### Told and got
+Line by line in `r24-07b2r4c/plan.md`: mostly right. Wrong: how often he goes to third with one out once the outs were mended (28; it is 35), and plain drag moving home less third under .05 (2026: .08). **569's told numbers:** the exchange .7 to 1.0 (1.03: just over); home less third .10 to .25 (**wrong, .33**); routine flies .4 to .7 more (**wrong, .04**); made-up runners back within .15 (right); on hits 0 to .15 left (**wrong, .33**).
+
+### Decisions (each Claude's default)
+1. **I warned the architect before measuring,** since 7b2r5 and a question outside were resting on it.
+2. **I played the outs slip in four seasons** though the brief is paper: it is a fault in a build I had recommended.
+3. **I didn't tune the care** to the 27: one number can't be chosen by the row that judges it.
+
+### Not sure of
+- **2026's fit is flat:** its best third moves from -.04 to +.10 by where the search starts (2 points of likelihood). 24-25 isn't.
+- **The race alone still leans on his error and luck,** held as fitted.
+- **The price is a rounded run table's,** for a runner alone on base.
+
+**Checks:** nothing in `js/` changed. `gametest.js 1000 7`: all checks passed, checksum `7aa3cff8` (the tree, and the scratch copy with its lever off); boot check passed. `test.js` not run again: no game or test code has changed since it passed (387) for 566. `calibrate.js`, `seasontest.js` not run.
+
+**How to read it again:** `tools/lib/audit/r24-07b2r4c/`: `ex70.py` (parts depth, profile, made, race, outs, high, exchange), `more70.py`, `sums70.py`, `log70.js` (the logged clock; it needs a copy whose `tagTimes` fills `B3.TT`); printed in `out/`.
+
+**Prompt for the next session:** *"Diamond Dash: rule on `state.md` 570 (7b2r4c). Correct outside question 8 with its tables, and put its 'What 7b2r5 should be built with' and the outs-after-the-catch price into 7b2r5's brief."*
+
+**Branch:** `claude/r24-07b2r4`. Nothing merged into the work branch; no pull request.
