@@ -1,0 +1,87 @@
+OURS, seconds from the bat (10 25 50 75 90 of 100), seeds 104 to 107
+
+first to third, a single, two out (7030)
+  he leaves                               0.13  0.16  0.20  0.25  0.30
+  feet off the bag then                  16.14 16.97 18.00 18.90 20.01
+  at the base before                      3.11  3.19  3.29  3.40  3.50
+  at the base                             6.35  6.52  6.68  6.87  7.08
+  the ball is picked up (flies: caught)   2.80  3.05  3.40  3.80  4.15
+  the throw leaves                        3.81  4.08  4.49  4.89  5.26
+  the ball is there                       6.20  6.61  7.07  7.56  8.00
+  seconds to spare                       -0.44 -0.00  0.50  1.05  1.54
+  he asks                                 0.15  0.15  0.15  0.15  0.15
+
+first to third, a single, under two out (11181)
+  he leaves                               0.14  0.20  0.29  0.43  0.66
+  feet off the bag then                  16.14 17.20 18.22 19.34 32.24
+  at the base before                      3.15  3.28  3.51  3.76  4.01
+  at the base                             6.43  6.65  6.92  7.22  7.56
+  the ball is picked up (flies: caught)   2.80  3.10  3.45  3.85  4.25
+  the throw leaves                        3.80  4.11  4.50  4.95  5.34
+  the ball is there                       6.22  6.63  7.11  7.62  8.11
+  seconds to spare                       -0.84 -0.31  0.25  0.84  1.40
+  he asks                                 0.07  0.07  0.07  0.07  0.07
+
+second to home, a single, two out (6158)
+  he leaves                               0.13  0.16  0.20  0.25  0.30
+  feet off the bag then                  24.14 25.08 26.00 27.01 27.90
+  at the base before                      2.83  2.89  2.98  3.09  3.19
+  at the base                             6.06  6.21  6.37  6.54  6.75
+  the ball is picked up (flies: caught)   2.76  3.05  3.40  3.80  4.16
+  the throw leaves                        3.77  4.06  4.46  4.88  5.25
+  the ball is there                       6.80  7.14  7.58  8.04  8.46
+  seconds to spare                        0.46  0.85  1.31  1.81  2.26
+  he asks                                -0.02 -0.02 -0.02 -0.02 -0.02
+
+second to home, a single, under two out (7969)
+  he leaves                               0.17  0.23  0.37  0.66  1.43
+  feet off the bag then                  24.26 25.20 26.22 27.34 28.57
+  at the base before                      2.92  3.10  3.36  3.73  4.38
+  at the base                             6.25  6.46  6.76  7.24  7.81
+  the ball is picked up (flies: caught)   2.76  3.05  3.40  3.80  4.16
+  the throw leaves                        3.76  4.06  4.46  4.90  5.27
+  the ball is there                       6.77  7.13  7.58  8.06  8.48
+  seconds to spare                       -0.35  0.22  0.85  1.42  1.92
+  he asks                                 0.08  0.08  0.08  0.18  0.18
+
+first to home, a double, two out (3511)
+  he leaves                               0.13  0.16  0.20  0.25  0.31
+  feet off the bag then                  16.02 16.97 18.00 18.90 19.90
+  at the base before                      6.36  6.51  6.68  6.87  7.07
+  at the base                             9.59  9.81 10.07 10.36 10.68
+  the ball is picked up (flies: caught)   4.20  4.56  5.05  5.49  5.85
+  the throw leaves                        5.51  5.90  6.42  6.89  7.27
+  the ball is there                       8.83  9.38 10.32 11.06 11.56
+  seconds to spare                       -1.22 -0.59  0.32  1.12  1.73
+  he asks                                -0.02 -0.02 -0.02 -0.02 -0.02
+
+first to home, a double, under two out (4847)
+  he leaves                               0.19  0.27  0.39  0.54  2.84
+  feet off the bag then                  16.14 17.20 18.22 19.68 40.50
+  at the base before                      6.61  6.84  7.09  7.39  8.43
+  at the base                             9.87 10.17 10.49 10.90 11.91
+  the ball is picked up (flies: caught)   4.20  4.55  5.05  5.53  5.93
+  the throw leaves                        5.53  5.88  6.42  6.95  7.34
+  the ball is there                       8.81  9.39 10.33 11.12 11.62
+  seconds to spare                       -1.83 -1.19 -0.34  0.54  1.25
+  he asks                                 0.08  0.08  0.08  0.18  0.18
+
+third to home, a caught fly, under two out (6032)
+  he leaves                               3.49  4.34  5.30  6.01  6.45
+  feet off the bag then                   0.00  0.00  0.00  0.00  0.00
+  at the base                             7.44  8.29  9.25  9.97 10.41
+  the ball is picked up (flies: caught)   3.36  4.26  5.20  5.90  6.36
+  the throw leaves                        4.31  5.18  6.14  6.85  7.30
+  the ball is there                       7.60  8.52  9.52 10.30 10.88
+  seconds to spare                       -0.53 -0.04  0.48  0.90  1.21
+  he asks                                 0.03  0.03  0.03  0.03  0.03
+
+second to third, a caught fly, under two out (10117)
+  he leaves                               3.50  4.31  5.25  6.02  6.44
+  feet off the bag then                   0.00  0.00  0.00  0.00  0.00
+  at the base                             7.46  8.28  9.23  9.99 10.42
+  the ball is picked up (flies: caught)   3.40  4.20  5.16  5.90  6.36
+  the throw leaves                        4.33  5.13  6.07  6.84  7.27
+  the ball is there                       6.83  7.77  8.83  9.64 10.25
+  seconds to spare                       -1.25 -0.81 -0.29  0.27  0.67
+  he asks                                 0.10  0.10  0.10  0.10  0.10

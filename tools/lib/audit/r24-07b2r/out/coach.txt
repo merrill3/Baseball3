@@ -1,0 +1,35 @@
+MLB's own plays, 2021 to 2026, of 100 (ours: our rule, our field): both go | MLB goes, ours holds | MLB holds, ours goes | both hold | agree | plays
+  first to third, a single   all        27.2 |   5.1 |  37.6 |  30.1 |  57.3 | 28399
+  first to third, a single   none out   22.9 |   4.9 |  39.2 |  33.0 |  55.9 | 8076
+  first to third, a single   one out    23.8 |   5.2 |  38.1 |  32.8 |  56.7 | 10533
+  first to third, a single   two out    34.4 |   5.1 |  35.7 |  24.8 |  59.2 | 9790
+  second to home, a single   all        65.0 |   4.6 |  22.5 |   7.9 |  72.9 | 22636
+  second to home, a single   none out   40.3 |   5.8 |  38.2 |  15.6 |  55.9 | 5068
+  second to home, a single   one out    52.0 |   7.4 |  29.2 |  11.4 |  63.4 | 8378
+  second to home, a single   two out    90.4 |   1.3 |   7.8 |   0.5 |  90.9 | 9190
+  first to home, a double    all        21.2 |  22.9 |  14.0 |  41.8 |  63.0 | 11853
+  first to home, a double    none out   10.5 |  19.9 |  15.8 |  53.8 |  64.3 | 2970
+  first to home, a double    one out    13.5 |  23.0 |  14.4 |  49.1 |  62.6 | 4361
+  first to home, a double    two out    35.6 |  24.9 |  12.5 |  27.0 |  62.6 | 4522
+
+The coach: at the same seconds to spare on our clock, of 100: tried (out of 100 tries)
+ under two out
+    -9.0 to -0.6: s13  10 ( 7.2) | s2h  24 ( 6.3) | d1h  29 ( 6.7)
+    -0.6 to -0.3: s13  13 ( 4.7) | s2h  38 ( 3.5) | d1h  32 ( 8.0)
+    -0.3 to  0.0: s13  17 ( 4.1) | s2h  41 ( 5.1) | d1h  30 ( 7.4)
+     0.0 to  0.3: s13  21 ( 3.2) | s2h  42 ( 4.9) | d1h  35 ( 6.2)
+     0.3 to  0.6: s13  27 ( 3.2) | s2h  46 ( 4.3) | d1h  40 ( 8.5)
+     0.6 to  0.9: s13  34 ( 2.3) | s2h  51 ( 3.7) | d1h  41 ( 7.5)
+     0.9 to  1.2: s13  40 ( 2.3) | s2h  57 ( 2.9) | d1h  50 ( 6.0)
+     1.2 to  1.5: s13  46 ( 1.6) | s2h  63 ( 2.2) | d1h  52 ( 7.9)
+     1.5 to  2.0: s13  54 ( 2.2) | s2h  69 ( 1.8) | d1h  54 ( 4.3)
+ two out
+    -9.0 to -0.6: s13   8 ( 4.2) | s2h  46 (27.8) | d1h  47 ( 7.0)
+    -0.6 to -0.3: s13  13 ( 6.5) | s2h  65 (17.0) | d1h  54 ( 5.9)
+    -0.3 to  0.0: s13  20 ( 2.9) | s2h  69 (13.3) | d1h  51 ( 8.1)
+     0.0 to  0.3: s13  25 ( 3.6) | s2h  80 (11.5) | d1h  55 ( 6.5)
+     0.3 to  0.6: s13  33 ( 3.2) | s2h  83 ( 8.8) | d1h  66 ( 9.1)
+     0.6 to  0.9: s13  42 ( 2.4) | s2h  88 ( 5.8) | d1h  70 ( 9.2)
+     0.9 to  1.2: s13  49 ( 2.1) | s2h  91 ( 4.7) | d1h  73 ( 7.0)
+     1.2 to  1.5: s13  59 ( 2.5) | s2h  95 ( 3.0) | d1h  79 ( 7.9)
+     1.5 to  2.0: s13  68 ( 2.4) | s2h  95 ( 1.5) | d1h  84 ( 3.4)

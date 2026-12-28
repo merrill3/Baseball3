@@ -1,0 +1,28 @@
+
+MLB 2024: double plays a team-game 0.725, on balls under 10 degrees 0.666; chances (a runner on first, under two out, under 10 degrees) 2.16 a team-game; of 100 chances: double play 30.8 | runner out at second only 23.1 | batter out only 14.2 | hit 28.4
+  double plays of 100 by exit speed: (0, 70]: 14 of 1884 | (70, 80]: 33 of 1418 | (80, 90]: 37 of 1885 | (90, 100]: 36 of 2754 | (100, 125]: 32 of 2190
+  second out only, of 100, the same: 27 | 33 | 29 | 19 | 13  batter only: 28 | 20 | 14 | 8 | 7
+  second alone, a ground out: to third 62.3 of 100 (none out 61.3, one 63.1; 1808)
+  third, not forced, a ground out: still there 28.4 of 100 (none out 41.2, one 23.3; 1143)
+  first, the batter out at first: to second 88.1 of 100 (1067)
+
+MLB 2025: double plays a team-game 0.712, on balls under 10 degrees 0.648; chances (a runner on first, under two out, under 10 degrees) 2.17 a team-game; of 100 chances: double play 29.8 | runner out at second only 22.4 | batter out only 15.3 | hit 28.4
+  double plays of 100 by exit speed: (0, 70]: 12 of 1850 | (70, 80]: 30 of 1403 | (80, 90]: 35 of 1789 | (90, 100]: 36 of 2669 | (100, 125]: 32 of 2468
+  second out only, of 100, the same: 24 | 34 | 28 | 20 | 13  batter only: 29 | 23 | 16 | 9 | 7
+  second alone, a ground out: to third 63.1 of 100 (none out 58.8, one 66.0; 1738)
+  third, not forced, a ground out: still there 29.7 of 100 (none out 41.6, one 24.6; 1194)
+  first, the batter out at first: to second 89.8 of 100 (1147)
+
+MLB 2026: double plays a team-game 0.726, on balls under 10 degrees 0.662; chances (a runner on first, under two out, under 10 degrees) 2.24 a team-game; of 100 chances: double play 29.6 | runner out at second only 23.1 | batter out only 14.7 | hit 27.9
+  double plays of 100 by exit speed: (0, 70]: 13 of 2166 | (70, 80]: 32 of 1392 | (80, 90]: 39 of 1926 | (90, 100]: 34 of 2855 | (100, 125]: 30 of 2157
+  second out only, of 100, the same: 25 | 36 | 28 | 20 | 13  batter only: 25 | 20 | 13 | 10 | 8
+  second alone, a ground out: to third 68.0 of 100 (none out 63.8, one 70.9; 1599)
+  third, not forced, a ground out: still there 28.7 of 100 (none out 47.3, one 21.6; 1131)
+  first, the batter out at first: to second 90.1 of 100 (1136)
+
+t1: double plays a team-game 0.567, on balls under 10 degrees 0.565; chances (a runner on first, under two out, under 10 degrees) 2.09 a team-game; of 100 chances: double play 27.0 | runner out at second only 24.0 | batter out only 17.3 | hit 30.2
+  double plays of 100 by exit speed: (0, 70]: 10 of 5993 | (70, 80]: 24 of 5564 | (80, 90]: 32 of 7777 | (90, 100]: 34 of 11368 | (100, 125]: 27 of 9931
+  second out only, of 100, the same: 23 | 35 | 34 | 22 | 13  batter only: 41 | 25 | 15 | 10 | 8
+  second alone, a ground out: to third 72.6 of 100 (none out 72.2, one 72.8; 7616)
+  third, not forced, a ground out: still there 33.9 of 100 (none out 33.0, one 34.2; 4794)
+  first, the batter out at first: to second 81.8 of 100 (5409)
