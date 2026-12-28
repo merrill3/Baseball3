@@ -7,7 +7,7 @@ THE PROBLEM
 
 THE WORDS
    - "Seconds to spare": when the tag would be put on him, less when he would get home, had he gone. Plus: he is there first. OUR clock, worked out for each play. No MLB tracking of the throw or the runner was read.
-   - "The price": how sure he must be for the try to pay in runs: 75 of 100 with none out, 42 with one out, turned into seconds with an error of .2 s: +.16 s and -.05 s. "Over the price": seconds to spare less that.
+   - "The price": how sure he must be for the try to pay in runs: 75 of 100 with none out, 42 with one out, turned into seconds with an error of .23 s (his own .2 s and the play's .12 s together; this line said .2 s until section 585): +.16 s and -.05 s. "Over the price": seconds to spare less that.
    - "Tries": he went for home, safe or out. "Outs of tries": thrown out there, of 100 tries.
    - "Luck": seconds that change from play to play and that our clock can't see. In the reading, the runner sees them (he watches the play) and then judges with an error of .23 s of his own.
    - "Asks": how many seconds over the price he wants before he goes.
