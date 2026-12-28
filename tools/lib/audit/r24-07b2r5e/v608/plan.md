@@ -11,3 +11,6 @@
 
 **An infielder's catch, runner on third, under two out** (`infield.py`): MLB's from the same plays (2024 to 2026, no Denver, bunts and errors out), ours from the recorders. Counted by where it was had.
 - **Told:** MLB's runner goes on 2 to 5 of 100 of such catches, some 40 to 90 a season in the league, nearly all on the deep ones behind the infield. Ours: 1 to 4 of 100. The habit was sized on **outfielders' catches only** (`both.py` keeps position 7 to 9): so +.19 wasn't measured there; too few to size (error of .3 or more).
+
+## Added on 609a's word: proof 3 with MLB's catches at the glove (told before it ran)
+MLB's flies moved in by 7 5 4 4 3 3 ft (602's, by launch), nothing refitted, `home` still .53. **Told:** all tries 2 to 3 of 100 too few in both arms (the seconds to spare fall .065; `home` would want .60); the habit's own pull the same, -4 to -5; behind by 3+ `h8` 1 to 4 under MLB, so on the row alone `a8` may look as near. The fair read there is the row less every other score's miss.

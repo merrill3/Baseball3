@@ -1,0 +1,4 @@
+map left over 84780 -38.0 -32.3 -23.0 -15.0 -7.7 0.8 8.8 18.7 29.9 40.9 51.3 left 3.01 {} at -4.38 | front by turn 1.00 0.94 0.09 1.00 1.00 0.99 0.96 0.98 0.01 lost 3.35
+  even  wrong place, hard right left, soft right left: 48 47 64 51; fair of the low hard ones touched 0.760, MLB 0.761
+  odd   wrong place, hard right left, soft right left: 43 66 50 48; fair of the low hard ones touched 0.766, MLB 0.765
+  2026  wrong place, hard right left, soft right left: 48 50 38 46; fair of the low hard ones touched 0.756, MLB 0.754
