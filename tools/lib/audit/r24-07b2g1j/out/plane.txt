@@ -1,0 +1,6 @@
+pitches-2024-04.tsv.gz 116329 | front: height -0.00, side -0.00 | middle: height +0.96, side -0.13 | back: height +1.92, side -0.26
+pitches-2024-05.tsv.gz 118126 | front: height -0.00, side -0.00 | middle: height +0.95, side -0.14 | back: height +1.91, side -0.28
+pitches-2025-05.tsv.gz 119792 | front: height -0.00, side -0.00 | middle: height +0.95, side -0.14 | back: height +1.91, side -0.27
+pitches-2025-09.tsv.gz 109957 | front: height -0.00, side -0.00 | middle: height +0.94, side -0.12 | back: height +1.90, side -0.24
+pitches-2026-05.tsv.gz 121417 | front: height -0.00, side -0.00 | middle: height +0.93, side -0.11 | back: height +1.88, side -0.22
+pitches-2026-08.tsv.gz 122859 | front: height -0.00, side +0.00 | middle: height +0.93, side -0.10 | back: height +1.87, side -0.20

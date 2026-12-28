@@ -39,3 +39,4 @@ Every document the owner pasted into the architect session, kept whole so nothin
 - `2026-12-28-1244-1.md`: Before splitting 0.33 to 0.42 s into physical buckets, your own numbers contain a strong clue that n
 - `2026-12-28-1307-1.md`: Two findings up front before going question by question: * Tango's published model rules out "relea
 - `2026-12-28-1346-1.md`: answer to outside question 10 (the high inside sinker)
+- `2026-12-28-1427-1.md`: answer to outside question 11 (the third baseman toward the hole)
