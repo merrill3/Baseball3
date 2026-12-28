@@ -2,7 +2,7 @@
 from benchlib import *; A=json.load(open(H+'/../r24-07b2g1/arms/a.json'))['SWING.bat']; Z={t:0 for t in 'FF SI FC SL ST CU CH FS'.split()}; G5=[0,3,6,11,17]
 PER,FOOT0=None,None
 P0=dict(m0=0,m3=-6,m6=-14,m11=-20,m17=-28, s0=14,s6=19,s17=18, late=1.,count=1.,ins=3.4,lowF=3.4,lowS=6.5, a0=-28,a6=-15,a17=-14, e0=4,e6=15,e17=5, lc=.9)
-ST=dict(m0=1,m3=1,m6=1,m11=1,m17=1,s0=.8,s6=.8,s17=.8,late=.3,count=.4,ins=.5,lowF=.5,lowS=.5,a0=1.5,a6=1.5,a17=1.5,e0=.8,e6=.8,e17=.8,lc=.3,kc=.05,top=.004,rise=.08,toward=.08,aper=.08,same=.5,rr=.4,dm=.4,dsd=.4,cat=.4,velo=.25,upN=.08,upS=.08,towN=.05,towS=.05,sideN=.25,sideS=.25,ch=.4,cn=.05,sb=.03,ss=.04,sA=.4,spot=.4,kw=.1,**{'r'+t:.02 for t in Z})
+ST=dict(m0=1,m3=1,m6=1,m11=1,m17=1,s0=.8,s6=.8,s17=.8,late=.3,count=.4,ins=.5,lowF=.5,lowS=.5,a0=1.5,a6=1.5,a17=1.5,e0=.8,e6=.8,e17=.8,lc=.3,kc=.05,top=.004,rise=.08,toward=.08,aper=.08,same=.5,rr=.4,dm=.4,dsd=.4,cat=.4,velo=.25,upN=.08,upS=.08,towN=.05,towS=.05,sideN=.25,sideS=.25,ch=.4,cn=.05,ll=.4,llN=.4,sb=.03,ss=.04,sA=.4,spot=.4,kw=.1,**{'r'+t:.02 for t in Z})
 MEAS=json.load(open(os.environ['MEAS'])) if 'MEAS' in os.environ else {}   # 7b2g1d: measured inside MLB's cells (r24-07b2g1d/slope.py), never fitted
 EQ=[.1,.25,.5,.75]+([.9,.97] if 'EW' in os.environ else []); EW=float(os.environ.get('EW','.6')); FT=float(os.environ.get('FT','.35'))
 def setup(p,extra=None):
@@ -23,7 +23,7 @@ def setup(p,extra=None):
     if 'a0' in q: t.update({'at':w('a'),'early':w('e'),'lateCost':[q['lc']]*6})
     t.update({x:q[x] for x in ('rise','toward','same','rr') if x in q})
     if 'more' in q: t['more']=q['more']
-    if 'upN' in q: t.update(up=[q['upN'],q.get('upS',q['upN'])],tow=[q['towN'],q.get('towS',q['towN'])],side=[q['sideN'],q.get('sideS',q['sideN'])],ch=q['ch'])   # 7b2g1c
+    if 'upN' in q: t.update(up=[q['upN'],q.get('upS',q['upN'])],tow=[q['towN'],q.get('towS',q['towN'])],side=[q['sideN'],q.get('sideS',q['sideN'])],ch=q['ch'],ll=q.get('ll',0),llN=q.get('llN',0),fam=q.get('fam',0),sweep=q.get('sweep',0))   # 7b2g1c
     return {'levers':lev,'time':t,'stand':q.get('stand',0),'camera':[q.get('camD',0),q.get('camC',0)],'tie':q.get('tie',0)}
 SR=R2['SWING.steer']; K0=R2['SWING.hit.keep']; AL,TR=json.loads(subprocess.run(['node','-e',"const B=require('./tools/lib/load.js').loadCore();const o={};for(const t in B.tune.TYPE)o[t]=B.tune.TYPE[t].reach;console.log(JSON.stringify([Object.assign({velo:B.tune.SWING.veloSd,hittop:B.tune.SWING.hit.top},B.tune.SWING.along),o]))"],cwd=H+'/../../../..',capture_output=True,text=True).stdout)
 VS=AL['velo']; AL.pop('hittop'); TOP=R2['SWING.hit.top']; AF,AP,AA=AL['foot'],AL['per'],AL['at']; EV0=None
@@ -58,6 +58,12 @@ def resid(M,e,i,parts=False):
         r.append(([slope(x.front,x.land,x)-slope(y.front,y.p,y)],.12))
     if HOLD:   # 7b2g1c: the climb's middle by launch
         x,y=e[i&(e.c==2)&e.aa.notna()],M[i&(M.c==2)&M.aa.notna()&M.launch_angle.notna()]; r.append(([x[x.la.between(u,w)].aa.median()-y[y.launch_angle.between(u,w)].aa.median() for u,w in LB3],.4)); r.append(([np.subtract(*x[x.la.between(u,w)].aa.quantile([.9,.1]))-np.subtract(*y[y.launch_angle.between(u,w)].aa.quantile([.9,.1])) for u,w in LB3],.9))
+    if 'PAIR' in os.environ:   # 7b2g1e: the place (never the direction) by kind and hand pair, 25 50 75
+        pr=((~M.R)*2+(~M.same.astype(bool))*1).values
+        for k in range(6):
+            for z in range(4):
+                u,v=i&(e.c>0).values&(M.k==k).values&(pr==z),i&(M.c>0).values&(M.k==k).values&(pr==z)
+                if v.sum()>=250: r.append((np.quantile(e.front[u],[.25,.5,.75])-np.quantile(M.front[v],[.25,.5,.75]),.6*max(1,(1500/v.sum())**.5)))
     for a in ('ins',):
         for gs in ([0,1,2],[3,4,5],[6,7,8]):
             w=lambda D:np.polyfit(*[D[i&D.g.isin(gs)&D[a].between(*((-1.,1.) if a=='ins' else (1.4,3.4)))][x] for x in (a,'front')],1)[0]; r.append(([w(e)-w(M)],.6))
@@ -85,6 +91,7 @@ if __name__=='__main__':
     if len(sys.argv)>2 and sys.argv[2]!='-' and os.path.exists('out/door-%s.json'%sys.argv[2]): p.update(json.load(open('out/door-%s.json'%sys.argv[2])))
     p.setdefault('rise',.45); p.setdefault('spot',0.); p.setdefault('aper',.8); p.setdefault('toward',.15); p.setdefault('velo',VS); EV0=np.quantile((lambda e:e[e.c==2].ev)(told(d,run({},'t'))),[.1,.25,.5])
     if 'reach' in sys.argv: p.update({k:v for k,v in {'r'+t:1. for t in Z}.items() if k not in p})
+    if 'll' in sys.argv: p.setdefault('ll',.5); p.setdefault('llN',.1)   # 7b2g1e, a diagnosis only: left against left, no cause
     if 'top' in sys.argv: p.setdefault('top',1.)
     if 'keep' in sys.argv: p.setdefault('kc',1.)
     if 'flat' in sys.argv: p.pop('s6',None); p.pop('s17',None)

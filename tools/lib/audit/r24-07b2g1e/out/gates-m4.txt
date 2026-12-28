@@ -1,0 +1,4 @@
+## m4, 6 draws of 100,000 swings of (2024, 2025)
+  climb span 30                   +1.61 (moves 0.12 a draw; base -0.64) within 1.5 | FAILS by 0.11, 0.9 of its errors
+  climb span 35                   +1.71 (moves 0.29 a draw; base -0.61) within 1.5 | FAILS by 0.21, 0.7 of its errors
+  gates failed: 2 of 72; past a line 13.8 (base 13.5)

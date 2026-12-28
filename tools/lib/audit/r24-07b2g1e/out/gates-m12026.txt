@@ -1,0 +1,12 @@
+## m1, 3 draws of 100,000 swings of (2026,)
+  misses SL                       -1.55 (moves 0.29 a draw; base +0.83) no worse than the base, by its error | FAILS by 0.71, 2.4 of its errors
+  misses ST                       -0.78 (moves 0.35 a draw; base +0.34) no worse than the base, by its error | FAILS by 0.44, 1.3 of its errors
+  direction 50 right four-seam    -1.35 (moves 0.31 a draw; base -1.93) within 1 | FAILS by 0.35, 1.1 of its errors
+  direction 50 right sinker       -1.04 (moves 0.25 a draw; base +0.46) within 1 | FAILS by 0.04, 0.1 of its errors
+  direction 50 right cutter       -1.59 (moves 0.41 a draw; base +0.41) within 1 | FAILS by 0.59, 1.4 of its errors
+  direction 50 right change       -1.65 (moves 0.25 a draw; base -4.81) within 1 | FAILS by 0.65, 2.5 of its errors
+  direction 10 left curve         +2.77 (moves 1.18 a draw; base +8.05) within 2 | FAILS by 0.77, 0.7 of its errors
+  climb span 30                   +1.51 (moves 0.39 a draw; base -0.79) within 1.5 | FAILS by 0.01, 0.0 of its errors
+  climb line to line              -1.61 (moves 0.35 a draw; base -2.55) within 1.5 | FAILS by 0.11, 0.3 of its errors
+  fouls                          +51.60 (moves 0.29 a draw; base +51.30) 50 to 51.5, told for seasons | FAILS by 0.10, 0.3 of its errors
+  gates failed: 10 of 72; past a line 13.4 (base 13.6)

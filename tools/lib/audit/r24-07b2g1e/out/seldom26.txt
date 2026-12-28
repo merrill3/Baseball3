@@ -1,0 +1,15 @@
+## (2026,) 226249 | own hand less other, inches out in front; hitter, gap, speed, side, height, count, kind, rise, break and release side held | error: hitters redrawn
+  hitters bat right slow | faces own hand 0 12 18 24 32 60% of pitches:         .         |         .         |         .         |         .         | +0.65 (0.23) n 89 | +1.21 (0.10) n 181 | ten points more: +0.25 (0.09)
+  hitters bat right near | faces own hand 0 12 18 24 32 60% of pitches:         .         |         .         |         .         |         .         | +2.14 (0.19) n 91 | +2.66 (0.11) n 181 | ten points more: +0.31 (0.09)
+  hitters bat left  slow | faces own hand 0 12 18 24 32 60% of pitches: -0.12 (0.53) n 14 | -0.44 (0.37) n 34 | -0.50 (0.28) n 30 | +0.07 (0.18) n 59 | +0.20 (0.35) n 28 |         .         | ten points more: +0.44 (0.20)
+  hitters bat left  near | faces own hand 0 12 18 24 32 60% of pitches: +0.53 (0.51) n 18 | +0.07 (0.28) n 37 | -0.24 (0.28) n 32 | +1.32 (0.15) n 60 | +1.42 (0.24) n 28 |         .         | ten points more: +0.73 (0.15)
+-- by kind: place against own hand less other, inside a hitter, 10 25 50 75 90 of his leftovers (n own hand)
+  four-seam  right +2.0 +2.1 +2.1 +2.1 +2.2 n 20610 | left +0.5 +0.7 +1.2 +1.5 +1.7 n 5815
+  sinker     right +3.1 +2.7 +2.4 +2.1 +1.8 n 18065 | left +0.4 +0.4 +0.4 +0.5 +0.5 n 6877
+  cutter     right +0.9 +1.1 +1.6 +1.6 +1.4 n 5527 | left -0.0 +0.9 +1.1 +1.5 +1.9 n 1160
+  slider     right +0.5 +0.6 +0.7 +0.8 +0.7 n 17689 | left -0.7 -0.4 -0.1 +0.2 +0.4 n 6189
+  curve      right +1.2 +0.9 +1.0 +0.3 +0.6 n 3321 | left -1.6 -1.4 -1.0 -0.8 -0.4 n 909
+  change     right +1.3 +1.5 +1.1 +1.2 +1.0 n 5074 | left +0.4 +0.2 +0.2 +0.5 +0.9 n 912
+-- the same swings: direction at the place, climb, swing length, bat speed, misses; own hand less other, inside a hitter, slow pitches
+  right bat_speed -0.68 | swing_length -0.08 | swing_path_tilt -1.27 | misses of 100 +1.4
+  left  bat_speed -1.39 | swing_length -0.11 | swing_path_tilt -1.47 | misses of 100 +3.5

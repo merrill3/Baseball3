@@ -1,0 +1,2 @@
+## m3, 6 draws of 100,000 swings of (2024, 2025)
+  gates failed: 0 of 72; past a line 14.0 (base 13.5)
