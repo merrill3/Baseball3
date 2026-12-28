@@ -6,15 +6,15 @@ Known when this was written: 549, 551, 559 and their rulings, the code, and the 
 
 | Told | Got |
 |---|---|
-| **The start's shape** (Savant's splits: an exponential with tau near .75, not a steady 20 ft/s per second) costs a runner off a moving lead about .15 s more than ours, a tagging runner about .05, a batter 0 (his time to first is already MLB's). *Worked out by hand from the two laws* | |
-| **The release** (with the tag, which can't be told from it at one base): .2 to .3 s on second, home and tag-ups home | |
-| **Third asks for less than home:** about .1 s on tag-ups, .1 to .4 on the batter's third | |
-| **Rounding** costs .2 to .3 s, not .12: it shows as doubles (two turns) against singles (one) | |
-| With the arm's quarter second in and the start's shape in, a runner behind a single still has .8 to 1.0 s more than MLB's act on; the choice carries .5 or more of it | |
-| **The choice by the run table alone isn't enough:** MLB's runners ask for more than the table's price to third with any outs, about the table's price home with two out | |
-| **Balls in the air, under two out:** ours go 20 of 100 too often there beyond what they do on grounders | |
-| **In front or behind:** at the same seconds, little (within 5 of 100) to third by field; home against third 10 to 20 more of 100 | |
-| **Runners differ** by less than ours: 10th to 90th in tries at the same seconds and speed about 12 of 100 in MLB | |
-| **Arms** 10th to 90th: 82 to 93 mph in MLB, ours near it | |
-| **Triples:** the same release on third mends the low ones; balls over the center fielder's head still want .3 s or more, off the wall most | |
-| **One set for every kind of play:** even odds that it holds everywhere but the tag-up from second | |
+| **The start's shape** (Savant's splits: an exponential with tau near .75, not a steady 20 ft/s per second) costs a runner off a moving lead about .15 s more than ours, a tagging runner about .05, a batter 0 (his time to first is already MLB's). *Worked out by hand from the two laws* | **Right:** +.15, +.06, 0 (tau .74, 10th to 90th .65 to .85; misses the splits by 18 ms, ours 57) |
+| **The release** (with the tag, which can't be told from it at one base): .2 to .3 s on second, home and tag-ups home | **Half right:** +.33 on a ball picked up off the ground (to every base), +.42 home on every throw, **nothing on a caught fly to third**. So no release for all: two causes, not one |
+| **Third asks for less than home:** about .1 s on tag-ups, .1 to .4 on the batter's third | Third asks for *more* than home and its throw costs ~.4 s less: +.3 s beyond the price (tag-ups and hits under two out alike) |
+| **Rounding** costs .2 to .3 s, not .12: it shows as doubles (two turns) against singles (one) | **Right, and bounded:** .29 and .34 from two published runs with their speed (.34, .40 more where the speed is a season's) |
+| With the arm's quarter second in and the start's shape in, a runner behind a single still has .8 to 1.0 s more than MLB's act on; the choice carries .5 or more of it | **No:** nothing is missing with two out; under two out the same clocks hold and he is *less sure* (error .5 s against .2) |
+| **The choice by the run table alone isn't enough:** MLB's runners ask for more than the table's price to third with any outs, about the table's price home with two out | **Half:** with that error the price is right home and to second; third asks .3 more (under two out, and the batter's third) |
+| **Balls in the air, under two out:** ours go 20 of 100 too often there beyond what they do on grounders | **Half right:** from first to third our wait is MLB's by launch (.1 to .2 either way); from second it is .45 s short |
+| **In front or behind:** at the same seconds, little (within 5 of 100) to third by field; home against third 10 to 20 more of 100 | A grounder in front of him: ours waits .65 s too long. Home against third: 14 to 20 more at the same seconds, from the ask |
+| **Runners differ** by less than ours: 10th to 90th in tries at the same seconds and speed about 12 of 100 in MLB | The ask differs by .4 to .5 s 10th to 90th at the same seconds and speed (*about* ours, .38 s in read and lead); outs of tries: not told apart from luck |
+| **Arms** 10th to 90th: 82 to 93 mph in MLB, ours near it | 82.5 to 93.3 by field (a field alone 8 to 10 mph wide; ours 12 from rating 30 to 70) |
+| **Triples:** the same release on third mends the low ones; balls over the center fielder's head still want .3 s or more, off the wall most | **No:** center and high balls come right; low drives to the gaps are now sent 2 to 4 times too often (`out/trip.txt`); a fifth to a quarter of doubles never reach our wall |
+| **One set for every kind of play:** even odds that it holds everywhere but the tag-up from second | **It holds** on all seven kinds, both year sets; not on doubles' outs, nor the gaps' triples |
