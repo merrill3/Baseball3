@@ -1322,7 +1322,11 @@
     const leave = Math.max(m.catchT, m.back[from - 1] || 0) + run.read * 0.5;
     const tRun = leave + runTime(90, run.speed, 0);
     const cv = cover(D, from + 1, [m.fielder, free.pos]);
-    const tRel = free.t + fd.xfer;
+    // Milestone R, step 7b2r3 (BALL.catchTurn, state.md 551; off: false): the outfielder who caught it turns from his run to home by
+    // BALL.pickTurn's own rule, as on a hit. The runner reads the same clock (seen changes the arm alone). Not to third: MLB's plays don't
+    // show it there. Nor when somebody else has the ball by now.
+    const B = T().BALL, PT = B.catchTurn && from === 3 && OUTF[free.pos] && free.pos === m.fielder ? B.pickTurn : null;
+    const tRel = free.t + fd.xfer + (PT ? PT.least + (PT.most - PT.least) * turnShare(fd.at, free.at, base(4), PT) : 0);
     const tBall = Math.max(tRel + throwTime(dist(free.at, base(from + 1)), seen ? fd.armSeen : fd.arm), cv.t);
     return { rn: rn, run: run, free: free, fd: fd, leave: leave, tRun: tRun, cv: cv, tRel: tRel, tBall: tBall };
   }

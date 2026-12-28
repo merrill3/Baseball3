@@ -1115,6 +1115,8 @@
     // his throw, by the degrees between his run and the throw: least to `from`, most past `to`. It takes the place of gather and chargeGain on the
     // batter's try for second and on throws at runners behind a single; throws on doubles keep those two.
     pickTurn: null,
+    // Step 7b2r3 (state.md 551; a lever, off: false): pickTurn's rule on an outfielder's throw home after a catch too.
+    catchTurn: false,
     frontSp: 5,        // degrees: a grounder hit left of this is in front of a runner on second (he holds till it's through)
     armBlind: 0.5,     // share of a fielder's arm above (or below) his position's that runners don't see when they
                        // judge a throw (step 1.4: so a strong arm throws out runners who test it, not only holds them)
