@@ -178,6 +178,24 @@ r1 has no `SWING.bat`; its direction comes from `SWING.steer` alone. 546 built t
 | ... climb; misses | 3.35; 5.8 | 3.3; 6.25 | 3.3; 6.0 |
 | ... exit speed; launch | 1.9; 4.0 | 1.95; 3.7 | 2.3; 4.2 |
 
+**The infield's row** (583; added by 586a; `read.py` prints it, `infield.py` alone gives it too). Low balls (launch under 10) hit 85 mph up; degrees, toward right field plus; seeds 104 to 107.
+
+| | 5 | 10 | 25 | 50 | 75 | 90 | 95 |
+|---|---|---|---|---|---|---|---|
+| Right-handed bat, MLB | -40.7 | -37.8 | -29.1 | -17.1 | +1.0 | +18.3 | +27.7 |
+| ... r1 less MLB | +.3 | +1.2 | +1.6 | +2.4 | +1.0 | +.1 | -.6 |
+| ... **told, m9 less MLB** | +.4 | +1.4 | +2.1 | 🚩 **+3.0** | +1.6 | +.5 | -.3 |
+| Left-handed bat, MLB | -24.3 | -16.1 | +.4 | +17.7 | +30.3 | +37.8 | +40.7 |
+| ... r1 less MLB | -.3 | +.4 | +.1 | -.5 | -.5 | +.4 | +.8 |
+| ... **told, m9 less MLB** | -1.1 | -.9 | -.9 | **-1.0** | -.9 | +.3 | +.9 |
+
+| True spread between batters of the mean direction | MLB | r1 | told, m9 |
+|---|---|---|---|
+| All low balls, degrees | 3.5 (2026: 3.6) | 2.1 | **3.3** |
+
+- **m9 mends the spread between batters and not the middle.** Right-handers' hard low balls stay about 3 degrees too much up the middle (told 2.5 to 3.5). *So don't expect the infield's extra singles to go with this bat.*
+- **`read.py` also names the failing gates of right-handed hitters against left-handers:** told 6 of the 11.
+
 - **The owner's rule on misses and strikeouts:** I expect it met. Misses and strikeouts are nearer MLB, and curves and splitters much nearer. **Change-ups get worse** (3.2 over, r1 1.3), four-seamers swing from .4 over to 1.4 under, and sliders from .7 over to 1.1 under.
 - **Why the seasons differ from the bench.** The code is the same, so it is what is thrown (measured as a whole; `play.sh`'s pitches). Two parts I can name: our left-handers throw every kind .8 to 2.1 mph harder than MLB's (7b2p3's job), and our pitches' side of the plate hardly goes with their break (r .02 on four-seamers, MLB .20). *How much each is worth is a guess.*
 - **If 7b2p3 is built first,** measure `left` again: it is our league's own gap between the hands.
