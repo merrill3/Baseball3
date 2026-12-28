@@ -86,3 +86,17 @@
 4. Placed by the rule, .3 to .8 ft of the 2 to 3 closes (7 in 10). Savant's point and the missing hits make up another 1 to 1.5.
 5. Door, reach, third's start and starts by batter: 212 to 226 of 1,000 through (MLB 194); infield hits 40 to 48. MLB's 24 more are mostly slow rollers and balls knocked down (6 in 10).
 **Rules set now.** A batter's spray is never his own ball's: other games of the same season, shrunk to his side's middle by the number of balls. The rule for starts is sized on starts only; no number is moved after feet aside or balls through are read. One ceiling run beside it: the charged man put exactly on his Savant cell, to say what perfect starts would give. *My addition, flagged:* Savant's positioning pages by hitter (`fetch.sh hp`, used in 7b2f), which hold every man on every plate appearance, so no ball picks who is seen; a check on the slopes, not their source.
+
+# 7b2f6g (report 588), door B's bench for the whole infield: what I tell, and when
+**Before sizing any part and before any gate** (Dec 28, 2026). Read: the brief, 583a, `hot()`, `knocked()`, `firstStop()`, `inPlay()`. *Seen while reading, so not guesses:* `near2.py` (MLB's endings by seconds and feet), `defl.py`, `pc2.py`, and `ease.py`: on the very same balls, by OUR man's seconds to spare, MLB's lets half by at about -.04 s and ours (door shut) at about -.13; MLB's has it with no out on 18 of 100 at 0 to .1 s to spare, falling to 3 at .75, ours 2 above 0. Within 5 ft from .9 s up MLB's lets by 0 to 8 of 100, ours 5 to 14.
+**Rules set now.**
+- Sizing set: the plays run again of 2024-25 in games with an even number, third short second together. Judged on the odd games of 2024-25 and on all of 2026. The 66 cells are read on whole years as before.
+- The reach: one scale on 582's later steps (third .10, short .06, second .06 s), from who gets by at equal seconds to spare; positions apart only printed. The shorter dive likewise. Three readings: Savant's point as it is, .5 ft and 1 ft drawn in. **The main point is the one with Savant's point as it is, because both gates read Savant's distance as it is.** The other two and the dive are named beside it now: P0 (main), P5, P10, D0.
+- The hot ball: `at1 fall most past` and a new word, `edge` (a ball reached with little to spare is had with no out), sized on had-with-no-out and got-by among balls he has time for. The pitcher apart, on his own hits by speed. Errors aren't touched.
+- The starts are the rule of 583 (F).
+**Told:**
+1. The scale comes out .6 to 1 with Savant's point as it is, .4 to .7 at .5 ft, .2 to .5 at 1 ft (6 in 10). `past` falls from .66 to under .25 (8 in 10).
+2. The plays run again: P0 within 1.5 of 100 at short and second in both sets, third the likeliest to miss (all three: 5 in 10); feet within 1 at five of six sides or more (6 in 10).
+3. The 66 cells on Savant's ruler: 6 to 11 on 2024-25, so the gate of 6 is missed (6 in 10). Double plays fall (6 in 10).
+4. Infield hits 58 to 72 of 1,000 (MLB 71); outs of 100 70 to 71.5 on the bench.
+5. Seasons' own balls through with P0: 205 to 222; with our bat's directions swapped for MLB's, 195 to 210.

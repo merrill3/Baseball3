@@ -1,0 +1,18 @@
+(2024, 2025) seconds to spare, edges (-3, -0.8, -0.6, -0.45, -0.35, -0.25, -0.15, -0.05, 0.05, 0.15, 0.25, 0.4, 0.6, 0.9, 3)
+MLB   3B        got by  99  98  97  94  92  85  70  54  19   9   3   2   1   1 | had, a hit   1   2   1   1   4   3   9  11  16  13   9   8   5   3 | error   0   0   0   0   0   0   1   2   3   4   5   5   6   5
+MLB   SS        got by  98  99  99  96  95  86  73  30  10   6   2   1   1   0 | had, a hit   1   1   0   3   4   8  10  26  24  18  10   4   3   2 | error   0   0   0   0   0   0   1   1   3   3   4   4   4   3
+MLB   2B        got by  98 100  99  99  95  88  67  33  15   6   2   1   1   0 | had, a hit   1   0   0   0   2   5  13  17  15  11   7   3   1   1 | error   0   0   0   0   0   0   0   2   1   1   3   2   1   1
+MLB   all       got by  98  99  99  97  94  86  70  39  13   7   2   1   1   0 | had, a hit   1   1   0   2   3   6  11  18  19  14   8   4   3   2 | error   0   0   0   0   0   0   1   2   2   3   3   3   3   3
+ours  3B        got by  89  81  85  78  77  63  40  17   7   6   6   6   7   5 | had, a hit   1   2   2   3   3   7  10   8   3   3   3   3   4   3 | error   0   1   0   1   1   1   2   3   3   3   2   3   2   2
+ours  SS        got by  95  97  96  95  90  75  40  14   3   3   3   2   2   2 | had, a hit   0   0   0   0   1   4  14  11   2   1   2   2   2   2 | error   0   0   0   0   0   2   2   1   2   2   3   2   2   2
+ours  2B        got by  95  95  93  93  92  76  41  14   5   4   3   2   3   2 | had, a hit   0   0   1   0   0   2   9   7   1   1   1   2   2   2 | error   0   1   0   0   0   1   3   2   2   2   2   2   2   2
+ours  all       got by  92  91  91  89  87  72  40  15   5   4   3   3   4   3 | had, a hit   1   1   1   1   1   4  11   9   2   2   2   2   3   2 | error   0   1   0   0   0   2   3   2   2   2   2   2   2   2
+MLB by our seconds at the easiest point, balls with .15 to spare and more: got by, had but a hit, error
+   0.40 n     7  MLB    .     | ours (at level)    .    
+   0.70 n    25  MLB    .     | ours (at level) 20  6  5
+   0.80 n    83  MLB 10 13  3 | ours (at level) 15  5  2
+   0.90 n   193  MLB  7  7  3 | ours (at level) 14  7  1
+   1.00 n   453  MLB  6 10  5 | ours (at level) 12  6  1
+   1.10 n   826  MLB  3  7  4 | ours (at level) 12  5  2
+   1.20 n  2241  MLB  2  5  4 | ours (at level)  7  4  2
+   1.35 n  4921  MLB  1  3  4 | ours (at level)  3  1  2
