@@ -1,0 +1,4 @@
+true start less the rule's spot, ft: across +0.2 (sd 11.7), deep +0.1 (sd 8.0)
+share of the turn, rule against true: slope of true on rule 0.960, of rule on true 0.957; means 0.626 0.622; hits: toss start
+hbf true home 0.547 (0.017) turn 0.426 (0.010) pick 0.358 (0.009) S 0.345 (0.010) U 0.355 (0.020) plate 0.256 (0.019) third 0.143 (0.009)
+cF true home 0.727 (0.018) turn 0.322 (0.015) pick 0.354 (0.010) S 0.460 (0.012) U 0.516 (0.020) plate 0.382 (0.022) third 0.341 (0.014)

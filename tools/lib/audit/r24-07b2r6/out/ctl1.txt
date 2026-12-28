@@ -1,0 +1,19 @@
+hbf: 56365 plays
+   number: put in, read (error), errors off: home 0.530 0.547 (0.017) +1.0 | turn 0.450 0.406 (0.010) -4.5 | pick 0.330 0.364 (0.009) +3.6 | S 0.337 0.348 (0.010) +1.1 | U 0.340 0.348 (0.020) +0.4 | plate 0.230 0.250 (0.019) +1.1 | third 0.150 0.131 (0.009) -2.1
+   third's own too, +2.9 points: home 0.548 (0.017) turn 0.412 (0.013) pick 0.362 (0.010) S 0.349 (0.010) U 0.351 (0.020) plate 0.253 (0.019) third 0.135 (0.013) S3 0.088 (0.008) U3 0.046 (0.041) one3 0.001 (0.009)
+     home none out              tries 79.3, fit 78.6 | outs 1.9, fit 1.3 [3252]
+     home one out               tries 83.1, fit 83.5 | outs 2.5, fit 2.7 [7748]
+     third none out             tries 38.7, fit 38.6 | outs 1.8, fit 2.0 [8011]
+     third one out              tries 32.7, fit 32.7 | outs 0.8, fit 0.7 [12843]
+     first to third, two out    tries 40.5, fit 40.6 | outs 1.1, fit 1.3 [12768]
+     second to home, two out    tries 93.2, fit 93.0 | outs 3.0, fit 2.8 [11743]
+cF: 56507 plays
+   number: put in, read (error), errors off: home 0.700 0.726 (0.018) +1.5 | turn 0.300 0.308 (0.015) +0.5 | pick 0.330 0.358 (0.010) +2.8 | S 0.455 0.459 (0.012) +0.4 | U 0.500 0.512 (0.020) +0.6 | plate 0.350 0.377 (0.022) +1.3 | third 0.300 0.331 (0.014) +2.2
+   third's own too, +3.1 points: home 0.727 (0.018) turn 0.314 (0.017) pick 0.356 (0.010) S 0.461 (0.012) U 0.514 (0.021) plate 0.379 (0.022) third 0.336 (0.017) S3 0.011 (0.060) U3 0.063 (0.049) one3 0.001 (0.008)
+     home none out              tries 78.7, fit 78.4 | outs 1.9, fit 2.0 [3209]
+     home one out               tries 82.9, fit 83.0 | outs 3.2, fit 3.3 [7237]
+     third none out             tries 27.9, fit 27.8 | outs 0.8, fit 0.6 [8066]
+     third one out              tries 21.8, fit 21.8 | outs 0.2, fit 0.1 [13000]
+     first to third, two out    tries 40.3, fit 40.2 | outs 1.8, fit 1.7 [12932]
+     second to home, two out    tries 95.1, fit 95.1 | outs 2.5, fit 2.4 [12063]
+cF less hbf: home put in +0.17 read +0.180 (0.024) +0.4 | turn put in -0.15 read -0.099 (0.018) +2.9 | pick put in +0.00 read -0.006 (0.014) -0.4 | S put in +0.12 read +0.112 (0.015) -0.4 | U put in +0.16 read +0.164 (0.028) +0.1 | plate put in +0.12 read +0.127 (0.029) +0.2 | third put in +0.15 read +0.200 (0.017) +3.0

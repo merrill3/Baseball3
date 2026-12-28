@@ -31396,3 +31396,155 @@ Files: `tools/lib/audit/r24-07b2g8/` (`plan.md`; `over.py`, `month.py`, `slide.p
   2. **No new point for the infield's reach until outside question 17 is answered and tested:** who is charged with a hit, which balls the list leaves out, how the squares are cut. Those three decide 14 cells, 7 to 10 of 1,000 and 3 of 1,000. *A point sized before them would be sized on our guesses about Savant's rules.*
   3. **Then a fresh session:** where the 7 to 10 go (first base, pitcher, unlisted balls), third's 10 to 15 ft toward the line as the first firm row, the price on each candidate's own legs; a sheet only if every gate is reached at once; **a build of the reach in `js/` needs the owner's OK** (a new try).
   4. **Question 17 is brought up to date with 633** (`docs/overhaul/r24/gemini/savant-ground-ball-records.md`) and still held: 15 and 16 are with the owner.
+
+## 632. Step 7b2r6, the opening: the runner's clock sized again, and the outs in the air. **No sheet and no candidate: the controls failed for both sizing readers, so no clock number, no `sure` and no `luck` is taken from MLB. But two things are found. The row in the air is one place: left field, where 9.2 of 100 MLB tries are out and 2.3 of ours; center and right already match. 🚩 And the largest named fault is a missing rule: the runner behind the lead never tags up in our game, and MLB's does about 375 times a season** (Dec 28, 2026; `claude/r24-07b2r6`; paper and a scratch copy, nothing in `js/`; `tools/lib/audit/r24-07b2r6/`)
+
+**1. The answer, part by part**
+| Part | Came |
+|---|---|
+| 0 Rebuild | good: checksums, and 12 of 12 season files of `hbf` the same |
+| 1 The clock at the glove | **stopped: its control failed, before and after one named mend.** `size.py` never ran on MLB |
+| 2 Outs in the air | **sizing stopped, same reason.** Read as shapes and raw counts instead: left field |
+| 3 Named faults | its own control passed; read and sorted (section 5) |
+| 4 One candidate | **none. Seeds 623 to 630 weren't played: they are still clean** |
+
+**2. The controls (our own plays, before any row of MLB's was read by them)**
+| Part 1, put in | `hbf`: put in, read (error), errors off | after the mend, same seasons | after the mend, eight fresh seasons |
+|---|---|---|---|
+| `home` | .530, .547 (.017), 1.0 | .541, .6 | **.590, 3.4** |
+| the turn | .450, **.406 (.010), 4.5** | **.423, 2.5** | .438, 1.0 |
+| `pick` | .330, **.364 (.009), 3.6** | **.373, 3.4** | **.373, 3.4** |
+| seen | .337, .348 (.010), 1.1 | .347, 1.0 | .339, .2 |
+| unseen | .340, .348 (.020), .4 | .350, .5 | **.393, 2.6** |
+| `plate` | .230, .250 (.019), 1.1 | .252, 1.1 | **.281, 2.5** |
+| `third` | .150, **.131 (.009), 2.1** | .143, .7 | .157, .7 |
+
+- **The known difference** (`cF` less `hbf`): `home`, seen, unseen and `plate` come back within .4 of an error; the turn (2.9) and `third` (3.0) don't, and still don't after the mend.
+- **The mend, and why:** on tag-ups, with the outfielder's true start, the reader's seconds are the game's within .01 s. It lacked the scatter of where he stood. On hits our tosses put a ball that got by him too late (0 s off at no turn, +.23 s at half, +1.5 s at a full one). Both were put in; not enough.
+- **In plain size** the misses are .02 to .06 s, under the errors 589 had on MLB's plays (.05 to .11). I set the rule before I saw them, so it stands.
+- **Part 2:** his error on a hit in the air reads **.346 (.013) for .23** on `hbf`. With his drop judgment (`dropJudge`) in the reader, **.310, still 6 errors off**. One at a time the known differences do come back: error +.304 (.022) for +.283, luck +.19 (.11) for +.36. Free together they run apart. On the ground the control passes.
+- **A mend to a reader made earlier, by name:** .8 of 100 of our tag-up-home rows were throws behind a runner on first. MLB's files have no such plays; they are left out (`spare == pos`).
+
+**3. Part 1, what can still be said**
+- **Nothing moves: the clock's numbers stay as in `hbf`.** Whether the glove moves them isn't answered. 603's own fit (`home` .60, .6 of an error) is still the only word on it.
+- **608's proof 3, both ways, stands as it was,** since no number changed: as read, all flies 82.4 of 100 (MLB 82.2) and behind by 3 or more 80.0 (80.1); at the glove 80.5 and 77.8. I didn't run it again.
+- **The three words (`jump`, `quick`, `tight`):** the clock under them didn't move, so nothing here speaks against them; nothing new speaks for them either.
+
+**4. Part 2: first to third on a hit in the air, under two out**
+MLB beside our sixteen `hbf` seasons (591 to 598, 603 to 606, 619 to 622), tries of 100, then outs of 100 tries (error) [outs]:
+| Field | 2024 | 2025 | 2026 | MLB, all | Ours |
+|---|---|---|---|---|---|
+| **left** | 13.1, **11.3** (3.8) [8] | 15.8, **9.2** (3.1) [8] | 14.7, **7.3** (2.9) [6] | 14.5, **9.2** (1.9) [22] | 13.8, **2.3** (.5) |
+| center | 27.5, 2.5 (1.2) [4] | 26.6, 2.6 (1.3) [4] | 26.5, 1.9 (1.1) [3] | 26.8, 2.3 (.7) [11] | 28.8, 2.4 (.3) |
+| right | 40.6, .4 (.4) [1] | 36.7, 1.9 (.9) [4] | 36.9, 1.7 (.8) [4] | 38.0, 1.3 (.4) [9] | 40.3, 1.4 (.2) |
+
+- **22 outs of 240 tries where our rate gives 5.5.** I found it by looking at 12 splits, not by telling it; luck doesn't reach it even so, and each year shows it.
+- **Second leg, second to home on balls to left:** under two out 3.9 (.6) against 2.7, two out 4.9 (.6) against 3.3. On the ground to left 3.6 (1.6) against 3.0: too few to say. With two out 1.8 against 1.9: level.
+- **By depth in left:** had at 220 to 260 ft 15.6 of 100 tries are out (ours 1.4), 260 to 300 ft 10.2 (3.4), 300 ft up 2.8 (1.4). 38 of the 40 MLB outs in the air whose count wasn't full are one straight throw, 2 by a cutoff.
+
+By seconds to spare, the same reader on both (so its fault is in both; shapes, not sizes):
+| Seconds | under -.4 | -.4 to 0 | 0 to .4 | .4 to .8 | .8 up | all |
+|---|---|---|---|---|---|---|
+| tries, MLB 2024 / 2025 / 2026 | 6 8 8 | 19 17 19 | 24 28 27 | 42 40 36 | 65 61 63 | 27.0 26.6 26.3 |
+| tries, MLB / ours | 7.3 / 8.4 | 18.6 / 18.9 | 26.2 / 30.9 | 39.3 / 43.6 | **62.9 / 51.7** | 26.6 / 27.2 |
+| outs of tries, 2024 / 2025 / 2026 | 9.7 6.5 10.4 | 5.2 0 3.0 | 5.6 6.0 2.5 | 1.2 3.6 4.1 | .5 2.2 .5 | 2.7 3.3 2.8 |
+| outs of tries, MLB (error) / ours | **8.8 (2.5) / 3.7** | 2.7 (1.2) / 2.3 | **4.7 (1.4) / 2.2** | 2.9 (1.1) / 2.0 | 1.0 (.4) / 1.1 | 2.9 (.5) / 1.9 |
+
+- **The two totals hid a second fault:** at .8 s or more to spare MLB goes 63 of 100 and ours 52, and between 0 and .8 s ours goes more. All tries match (26.6, 27.2) because these cancel. The runner's speed does the same: MLB 22 to 32 of 100 from slow to fast, ours 17 to 40.
+- **Which word is missing:** not named. One `sure` or `luck` for all hits in the air would put outs in center and right that MLB doesn't have, so **the split of air against ground, the brief's idea, is the wrong split.** Whether left field is the runner's doing (he misreads it) or the throw's (short and quick) isn't told apart here.
+- **On the ground** 2.2 (.4) against 1.7: nothing to mend; tries 32.5 against 35.8 (gate within 5). **Two out:** 1.1 and 1.1.
+
+**5. Part 3: the named faults, sorted**
+"Asks" is MLB's extra seconds asked at the same seconds to spare, less ours read the same way (catches at the glove). Planted differences came back: speed +.035 (.014) for +.03, one out +.127 (.019) for +.15.
+| Fault | 2024, 2025, 2026 | All, less ours (errors) | Plays a season | Sorted |
+|---|---|---|---|---|
+| **The runner behind the lead never tags up** | both move, second and third: 42 41 44 of 100; full: 38 37 35 | ours 0 of 2,760 | **about 375** | **another step's: a new rule. The largest** |
+| **Second to third, one out** (25.9 of 100, ours 33.1) | +.16 +.18 +.25 | **+.196 s (7.7)** | 108 | **mend: one number, sized** |
+| **First to home on a double, left field** (39.9, ours 47.4) | 38 42 40 | raw count only | 68 of the row's 71 | mend, not sized |
+| **Speed, third to home** (81.1 82.6 83.1 slow to fast; ours 75.8 83.5 86.7) | +.053 +.050 +.051 | **+.057 s a ft/s (5.2)** | 48 | **mend: one number, sized** |
+| Across, third to home (92.0, ours 83.2) | -.07 -.05 -.12 | -.102 (2.7) | 44, half of them this row's own | mend, last; read again after speed |
+| Right field, third to home (77.4, ours 75.6) | -.10 -.09 -.05 | -.086 (2.8) | 22, a gate (A2) | mend, small; the gate passes |
+| Center, third to home (88.2, ours 89.3) | +.06 +.04 +.06 | +.061 (1.8) | under 10 | too small |
+| Right field, second to third | -.09 -.11 -.11 | -.089 (3.6) | hidden by one out | read again after one out |
+| Ahead by 3 or more, second to third (27.5, ours 35.7) | +.03 +.17 +.11 | +.105 (3.5) | 36 | too small |
+| Ahead by 3 or more, third to home | +.06 +.12 +.06 | +.065 (1.8) | 7 | too small |
+| The runner on second, behind by 3 or more | +.12 .00 +.06 | +.050 (1.3) | 21, all of it the row's level | too small |
+| Third's outs of tries (1.9, .3; ours 1.2) | 1.8 2.3 1.5 | .7 of 100 tries | 5 outs | too small. The brief's 3.7 isn't what I count |
+| Outs with more than .8 s to spare | 3 3 0 | 6 outs in three years | 2 | too small |
+| `quick` cut short | | at most .026 s a runner, 1 of 100 tries | under 15 | too small |
+| An infielder's catch | | 18 goes in three years (608) | 6 | too small, again |
+| Depth 260 to 300 ft (90.3, ours 85.7) | | its zero failed: not read | 20 | open |
+
+- **A5 center and B1 right:** ours are over MLB everywhere on the ground to right (47.1 against 41.8) and with two out (56.7 against 53.5), so B1 right's thin room is a level, not luck. A5 center is 48.6 on these seasons (MLB 45.9 by the gate, 45.6 at the glove).
+
+**6. What could cancel**
+- **Tries against outs:** kept apart. In left field tries match and outs don't, so nothing there may be mended through how much he asks.
+- **Air against ground; two out against under two:** the ground and two out are level; the miss is in the air to left only.
+- **Fast against slow, long against short to spare:** both cancel in our totals today (section 4). Named, not mended.
+- **Right against center:** the two misses at home have opposite signs (-.086, +.061) and hide in A2's total.
+- **The reader's blur against a real spread:** this is what failed part 2. The blur is the same size in the air and on the ground (.71 and .73 s); what the reader misses is who waits halfway (14 of 100 of ours; it saw 9).
+
+**7. Told and got**
+| Told | Got |
+|---|---|
+| Part 1's control passes (7 in 10); after the mend (6 in 10) | **wrong, twice** |
+| Part 2's control: error passes (7 in 10) | **wrong**; the mend "helps but isn't enough" was right (.310, told .30) |
+| Outs in the air: over ours in the two bands under 0 s, level above .4 | half right: under -.4 s and 0 to .4 s |
+| Left field over in all three years | right |
+| One out at second, +.1 to +.25 s | right (+.196) |
+| Speed, +.02 to +.05 s a ft/s | direction right, a little more (+.057) |
+| Center is the field that shows at home | **wrong: right field** |
+| Across, -.05 to -.10 | right, at the edge (-.102) |
+| Both runners move on 8 to 15 of 100 flies | **far too low: 42 and 37 of 100** with men on second and third, or full |
+| `quick`: under .3 of 100 tries | **wrong: up to 1**; still too small |
+
+**8. My own decisions (each Claude's default)**
+- Pass for a control: two errors, on the zero and on the known difference, set before the seasons were opened. Kept though the misses are small in seconds.
+- One named mend to each failed reader, then stop. A second would have been fitting the reader to its own test.
+- No season of 623 to 630 played: with the row in the air unmended, a candidate was known beforehand to miss (622a's rule).
+- The sorting rule: mend at two errors, the same sign each year, and a gate or 40 plays a season; else too small; a new rule is another step's.
+- `copy75.sh` in place of `copy61.sh`, which no longer runs on today's `js/`.
+
+**9. What the hand-off lacked**
+- `copy61.sh` stops on today's `js/` (it looks for a line 7b2r5m changed): use `copy75.sh` alone. `build97.py` and `build100.py` aren't to be run: both are in `js/`. The tosses are 12 a ball: 78,045 hits, 89,907,840 bytes.
+
+**10. Not verified**
+- Whether the glove moves the clock, and by how much.
+- What makes left field: the runner or the throw. The left-field row was found by looking; its proof is that each year has it and that second to home to left leans the same way.
+- The planted differences covered speed and one out only. Field, across and score have a zero but no planted difference.
+- First to home on a double was counted, not put through a reader.
+- No gate was read: nothing new to read it on. `node tools/test.js` and the boot check weren't run: `js/` is untouched. `gametest.js 1000 7`: `7aa3cff8`, all checks passed.
+- Two early commits on this branch lack the usual two closing lines.
+
+**11. What a sheet would hold, and why there is none**
+- Ready, sized with a control behind them: **second to third with one out asks .17 s more** (2024-25: +.170, .030; 2026 alone +.245, .044), and **a tag-up for home asks .05 s more for each ft/s over 27.5** (2024-25 +.051, .012; 2026 +.051, .016). Neither has been played.
+- Missing: left field's outs in the air. Without it the row fails, and the brief wants all rows at once.
+
+**12. What I'd do next (for the architect)**
+1. **The runner behind the lead** (a new rule in `game.js` and `ball.js`): what the owner sees on the field changes, about .08 a team-game.
+2. **Left field, on its own:** the runner against the throw, by depth, with second to home as its second leg. Count tries and outs by where the ball was had; no toss is needed for that.
+3. Then the candidate: left field, one out at second, speed at home, on 623 to 626.
+
+**To test it:** in `tools/lib/audit/r24-07b2r6/`, `out/ctl1.txt`, `ctl1b.txt`, `ctl2.txt`, `ctl2b.txt` (controls), `left.txt` and `shapes.txt` (part 2), `faults.txt`, `extra.txt` and `counts.txt` (part 3). Each script's first line has its command; they need the data under `/root`, rebuilt by the hand-off. `plan.md` holds what was told, pushed before each reading.
+
+**Branch:** `claude/r24-07b2r6`. Nothing merged, no pull request, `docs/plan.md` untouched.
+
+**Prompt for the next session (if the architect agrees):** "Read `CLAUDE.md`, `state.md` 632 and `tools/lib/audit/r24-07b2q/HANDOFF.md`. Work on a new branch from the work branch. Paper and scratch only: size the left fielder's outs on first to third in the air (runner or throw, by depth; second to home as the second leg), controls first; then play one candidate with it, one out at second (+.17 s) and speed at home (+.05 s a ft/s) on seeds 623 to 626, and read 627 to 630 once."
+
+### 632a. The architect's ruling on 632: accepted. **No sheet; nothing of the clock is re-sized, because both sizing readers failed their controls and the session took no number from them. What it found instead is worth more than what I asked for: the row in the air is one field, left (outs of 100 tries: MLB 9.2, ours 2.3; center and right match), and the largest named fault is a missing rule: the runner behind the lead never tags up (ours 0 of 2,760; MLB's about 375 times a season)** (Dec 28, 2026)
+- **Ruling: accepted, merged (paper and scratch; nothing in `js/`; seeds 623 to 630 unplayed and clean).** Told first; one named mend to each failed reader, then stop; no candidate played that was known beforehand to miss (622a). **All three are the wanted practice.**
+- **My brief was wrong in two places (said plainly):**
+  1. **"`sure` and `luck` in the air against on the ground" was the wrong split.** One word for all hits in the air would put outs in center and right that MLB doesn't have. *I split by what our code has words for, not by where MLB's outs are.*
+  2. **"Third's outs of tries 1.1 (MLB 3.7)" isn't what the session counts** (MLB 1.9, .3; ours 1.2: too small). *The 3.7 came from 600a's open rows; I carried it without its definition. It is struck from the list until someone reproduces it.*
+- **What is measured (raw counts and shapes; the same reader on both sides where one is used):**
+  - **First to third on a hit in the air, under two out, by field, tries then outs of 100 tries:** left MLB 14.5, **9.2 (1.9)**, ours 13.8, **2.3**; center 26.8, 2.3 and 28.8, 2.4; right 38.0, 1.3 and 40.3, 1.4. Left in each year: 11.3, 9.2, 7.3. By depth in left: had at 220 to 260 ft 15.6 of 100 tries are out (ours 1.4), 260 to 300 ft 10.2 (3.4), 300 up 2.8 (1.4). **Tries match and outs don't: nothing there may be mended through how much he asks.** *Found by looking at 12 splits, said so; each year has it, and second to home on balls to left leans the same way (3.9 against 2.7).*
+  - 🚩 **A pair inside the tries' total:** with .8 s or more to spare MLB goes 63 of 100, ours 52; between 0 and .8 s ours goes more; all tries match (26.6, 27.2). By the runner's speed MLB goes 22 to 32 of 100 from slow to fast, ours 17 to 40. *The speed fault of part A (10.7 against 2.0) is on hits too.*
+  - **The runner behind the lead:** with men on second and third, or the bases full, both move on 42 and 37 of 100 caught flies where the lead runner goes; ours never (0 of 2,760). **About 375 plays a season; the largest.**
+  - **Two mends sized with a control behind them, not played:** second to third with one out asks +.17 s (2024-25 +.170 (.030); 2026 +.245 (.044)); a tag-up for home asks +.05 s more for each ft/s over 27.5 (+.051 both periods).
+  - **Too small, by the session's rule (two errors, the same sign each year, and a gate or 40 plays a season):** center at home, ahead by 3 or more, the runner on second when behind, outs with .8 s to spare, `quick` cut short (at most .026 s a runner), an infielder's catch. **B1 right's thin room is a level, not luck** (ours over MLB on the ground to right, 47.1 against 41.8).
+- **Not answered:** whether catches at the glove move the clock (603's own fit, `home` .60 within .6 of an error, is still the only word); what makes left field, the runner or the throw.
+- **Told and got (mine, 629a):** at the glove no clock number moves by two errors: **not answered.** The row is reached by a split between air and ground: **wrong, the wrong split.** The speed fault is the largest named fault: **wrong; the runner behind the lead is, by eight times.**
+- **Ruled:**
+  1. **Step 7b2r6b, the same session (brief `07b2r6b-left-field.md`, report 634): left field alone,** by counts where no reader is needed and with a control where one is: the runner against the throw, by depth and side, tries and outs apart, second to home as the second leg. **If it is sized with its control met: one candidate (left field, one out at second +.17, speed at home +.05 a ft/s) on seeds 623 to 626, read once on 627 to 630; a sheet only if every gate is reached at once.**
+  2. **Step 7b2r7, after it, a paper of its own: the runner behind the lead tags up** (when MLB's goes, by where the throw goes, depth, outs and score; how often he is put out; what the lead runner's throw costs the defense). **A new rule in `game.js` and `ball.js`.** *Matching MLB's play is inside the owner's standing rule. Claude's default, flagged: the runner behind decides by the clock himself, and the manager is asked about the lead runner only, as now. Whether the manager is asked about him too is the owner's (what the player sees).*
+  3. **The verdict on 585 to 590 still waits** (622a): the row in the air is real, has a place now, and is unmended.
