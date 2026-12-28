@@ -1,0 +1,8 @@
+  MLB 24-25      direction a inch 1.47 | the ball turns, a degree told by the place 2.08, a degree beside it 0.81: share real 0.39 | scatter beside the place 4.95, camera 3.86, real 3.10 | n 66078
+  MLB 24-25      climb     a inch 0.91 | the ball turns, a degree told by the place 1.48, a degree beside it 0.44: share real 0.30 | scatter beside the place 4.70, camera 3.94, real 2.58 | n 131716
+  MLB 26         direction a inch 1.48 | the ball turns, a degree told by the place 2.05, a degree beside it 0.80: share real 0.39 | scatter beside the place 4.71, camera 3.68, real 2.94 | n 31753
+  MLB 26         climb     a inch 0.94 | the ball turns, a degree told by the place 1.46, a degree beside it 0.46: share real 0.31 | scatter beside the place 4.50, camera 3.73, real 2.52 | n 65584
+  base           direction a inch 2.04 | the ball turns, a degree told by the place 1.66, a degree beside it -17677.25: share real -10654.07 | scatter beside the place 0.00, camera 0.00, real 0.00 | n 48212
+  base           climb     a inch 0.82 | the ball turns, a degree told by the place 1.69, a degree beside it 1.11: share real 0.66 | scatter beside the place 4.21, camera 2.46, real 3.41 | n 101699
+  h4             direction a inch 1.48 | the ball turns, a degree told by the place 1.78, a degree beside it 0.55: share real 0.31 | scatter beside the place 4.86, camera 4.04, real 2.71 | n 50119
+  h4             climb     a inch 0.89 | the ball turns, a degree told by the place 1.50, a degree beside it 0.37: share real 0.24 | scatter beside the place 4.37, camera 3.80, real 2.16 | n 106108

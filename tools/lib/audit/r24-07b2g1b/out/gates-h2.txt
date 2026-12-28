@@ -1,0 +1,6 @@
+## h2, 6 draws of 100,000 swings of (2024, 2025)
+  direction 10 left curve         +3.00 (moves 0.87 a draw; base +7.54) within 2 | FAILS by 1.00, 1.2 of its errors
+  climb span 10                   -1.58 (moves 0.45 a draw; base -3.63) within 1.5 | FAILS by 0.08, 0.2 of its errors
+  exit wrong                      +1.87 (moves 0.29 a draw; base +1.00) 0 to 1.8, told for seasons | FAILS by 0.07, 0.2 of its errors
+  fouls                          +51.67 (moves 0.14 a draw; base +51.30) 50 to 51.5, told for seasons | FAILS by 0.17, 1.2 of its errors
+  gates failed: 4 of 72; past a line 13.3 (base 13.4)

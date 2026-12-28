@@ -1,0 +1,6 @@
+## h1, 6 draws of 100,000 swings of (2024, 2025)
+  direction 50 right four-seam    -1.09 (moves 0.17 a draw; base -1.35) within 1 | FAILS by 0.09, 0.5 of its errors
+  direction 10 right curve        +2.03 (moves 0.68 a draw; base +4.48) within 2 | FAILS by 0.03, 0.0 of its errors
+  direction 10 left curve         +2.82 (moves 0.86 a draw; base +7.54) within 2 | FAILS by 0.82, 1.0 of its errors
+  fouls                          +51.78 (moves 0.19 a draw; base +51.30) 50 to 51.5, told for seasons | FAILS by 0.28, 1.4 of its errors
+  gates failed: 4 of 72; past a line 13.5 (base 13.4)

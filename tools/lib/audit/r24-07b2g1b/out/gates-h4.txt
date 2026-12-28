@@ -1,0 +1,74 @@
+## h4, 6 draws of 100,000 swings of (2024, 2025)
+  misses FF                       -0.13 (moves 0.41 a draw; base +1.28) no worse than the base, by its error | passes
+  misses SI                       -0.19 (moves 0.21 a draw; base +0.99) no worse than the base, by its error | passes
+  misses FC                       +0.39 (moves 0.62 a draw; base +0.82) no worse than the base, by its error | passes
+  misses SL                       -0.08 (moves 0.35 a draw; base +2.28) no worse than the base, by its error | passes
+  misses ST                       +0.11 (moves 0.63 a draw; base +0.66) no worse than the base, by its error | passes
+  misses CU                       +0.91 (moves 0.46 a draw; base +4.10) no worse than the base, by its error | passes
+  misses CH                       +0.93 (moves 0.44 a draw; base -0.88) no worse than the base, by its error | passes
+  misses FS                       -0.18 (moves 1.32 a draw; base -2.68) no worse than the base, by its error | passes
+  direction 10 right four-seam    -1.07 (moves 0.30 a draw; base -3.44) within 2 | passes
+  direction 50 right four-seam    -0.70 (moves 0.17 a draw; base -1.35) within 1 | passes
+  direction 90 right four-seam    -0.41 (moves 0.20 a draw; base +0.83) within 2 | passes
+  direction 10 right sinker       -0.08 (moves 0.24 a draw; base +0.08) within 2 | passes
+  direction 50 right sinker       +0.04 (moves 0.26 a draw; base +1.63) within 1 | passes
+  direction 90 right sinker       -0.04 (moves 0.39 a draw; base +3.71) within 2 | passes
+  direction 10 right cutter       +0.18 (moves 0.45 a draw; base +2.09) within 2 | passes
+  direction 50 right cutter       -0.70 (moves 0.40 a draw; base +1.11) within 1 | passes
+  direction 90 right cutter       -1.06 (moves 0.55 a draw; base +2.38) within 2 | passes
+  direction 10 right slider       +1.31 (moves 0.26 a draw; base +1.89) within 2 | passes
+  direction 50 right slider       -0.23 (moves 0.28 a draw; base -0.16) within 1 | passes
+  direction 90 right slider       -0.08 (moves 0.37 a draw; base -0.70) within 2 | passes
+  direction 10 right curve        +1.98 (moves 0.62 a draw; base +4.48) within 2 | passes
+  direction 50 right curve        -0.28 (moves 0.32 a draw; base +0.60) within 1 | passes
+  direction 90 right curve        -0.79 (moves 0.33 a draw; base -1.47) within 2 | passes
+  direction 10 right change       +0.46 (moves 0.35 a draw; base -1.47) within 2 | passes
+  direction 50 right change       -0.95 (moves 0.44 a draw; base -4.45) within 1 | passes
+  direction 90 right change       -1.03 (moves 0.31 a draw; base -5.40) within 2 | passes
+  direction 10 left four-seam     -0.20 (moves 0.46 a draw; base -3.69) within 2 | passes
+  direction 50 left four-seam     -0.10 (moves 0.17 a draw; base -1.45) within 1 | passes
+  direction 90 left four-seam     +0.25 (moves 0.32 a draw; base +1.15) within 2 | passes
+  direction 10 left sinker        -0.04 (moves 0.26 a draw; base +0.03) within 2 | passes
+  direction 50 left sinker        -0.33 (moves 0.24 a draw; base +1.35) within 1 | passes
+  direction 90 left sinker        +0.56 (moves 0.66 a draw; base +4.36) within 2 | passes
+  direction 10 left cutter        +1.07 (moves 0.38 a draw; base +4.10) within 2 | passes
+  direction 50 left cutter        -0.31 (moves 0.32 a draw; base +2.06) within 1 | passes
+  direction 90 left cutter        -1.19 (moves 0.52 a draw; base +2.06) within 2 | passes
+  direction 10 left slider        +1.82 (moves 0.53 a draw; base +3.32) within 2 | passes
+  direction 50 left slider        -0.19 (moves 0.17 a draw; base +0.45) within 1 | passes
+  direction 90 left slider        -0.92 (moves 0.23 a draw; base -1.21) within 2 | passes
+  direction 10 left curve         +3.03 (moves 0.90 a draw; base +7.54) within 2 | FAILS by 1.03, 1.1 of its errors
+  direction 50 left curve         -0.06 (moves 0.40 a draw; base +3.06) within 1 | passes
+  direction 90 left curve         -0.94 (moves 0.32 a draw; base +0.19) within 2 | passes
+  direction 10 left change        +0.23 (moves 0.80 a draw; base -1.41) within 2 | passes
+  direction 50 left change        +0.46 (moves 0.27 a draw; base -2.28) within 1 | passes
+  direction 90 left change        +1.07 (moves 0.32 a draw; base -2.17) within 2 | passes
+  climb span 10                   -0.96 (moves 0.66 a draw; base -3.63) within 1.5 | passes
+  climb middle 10                 -0.06 (moves 0.14 a draw; base -1.10) within 0.7 | passes
+  climb span 14                   -1.08 (moves 0.56 a draw; base -3.55) within 1.5 | passes
+  climb middle 14                 -0.13 (moves 0.32 a draw; base -1.04) within 0.7 | passes
+  climb span 18                   +0.18 (moves 0.62 a draw; base -2.82) within 1.5 | passes
+  climb middle 18                 -0.08 (moves 0.35 a draw; base -0.76) within 0.7 | passes
+  climb span 22                   +0.44 (moves 0.50 a draw; base -2.25) within 1.5 | passes
+  climb middle 22                 +0.23 (moves 0.26 a draw; base -0.66) within 0.7 | passes
+  climb span 26                   +1.13 (moves 0.46 a draw; base -1.50) within 1.5 | passes
+  climb middle 26                 +0.05 (moves 0.39 a draw; base -0.77) within 0.7 | passes
+  climb span 30                   +1.61 (moves 0.37 a draw; base -0.74) within 1.5 | FAILS by 0.11, 0.3 of its errors
+  climb middle 30                 -0.10 (moves 0.25 a draw; base -0.89) within 0.7 | passes
+  climb span 35                   +1.83 (moves 0.36 a draw; base -0.61) within 1.5 | FAILS by 0.33, 0.9 of its errors
+  climb middle 35                 +0.17 (moves 0.16 a draw; base -0.95) within 0.7 | passes
+  tie slope right, share          +0.04 (moves 0.03 a draw; base -0.04) within 0.2 | passes
+  tie scatter right, share        -0.05 (moves 0.01 a draw; base -0.19) within 0.2 | passes
+  tie slope left, share           -0.11 (moves 0.02 a draw; base -0.16) within 0.2 | passes
+  tie scatter left, share         -0.02 (moves 0.01 a draw; base -0.16) within 0.2 | passes
+  climb line to line              -1.63 (moves 0.12 a draw; base -2.40) within 1.5 | FAILS by 0.13, 1.1 of its errors
+  low balls wrong right           +8.69 (moves 0.89 a draw; base +8.78) no worse than the base | passes
+  low balls wrong left            +7.44 (moves 1.32 a draw; base +7.25) no worse than the base | passes
+  above 10 wrong                  +2.57 (moves 0.52 a draw; base +2.55) no worse than the base | passes
+  hard flies the other way       +11.24 (moves 0.60 a draw; base +11.15) no worse than the base | passes
+  exit wrong                      +1.71 (moves 0.37 a draw; base +1.00) 0 to 1.8, told for seasons | passes
+  launch wrong                    +2.39 (moves 0.40 a draw; base +2.60) 0 to 3, told for seasons | passes
+  fouls                          +51.24 (moves 0.12 a draw; base +51.30) 50 to 51.5, told for seasons | passes
+  strikeouts                     +21.92 (moves 0.17 a draw; base +22.70) 21.8 to 22.9, told for seasons | passes
+  walks                           +8.36 (moves 0.05 a draw; base +8.40) 7.9 to 8.6, told for seasons | passes
+  gates failed: 4 of 72; past a line 13.4 (base 13.4)
