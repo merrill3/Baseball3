@@ -1,0 +1,4 @@
+B. Buxton, triple, 2017                      10.52 s: a turn costs 0.29 (0.24 to 0.34 with the start .85 to .65); ours .12
+B. Buxton, inside the park, 2017             13.85 s: a turn costs 0.34 (0.31 to 0.37 with the start .85 to .65); ours .12
+C. Carroll, triples, 2023-24 *               10.85 s: a turn costs 0.40 (0.34 to 0.44 with the start .85 to .65); ours .12
+P. Crow-Armstrong, inside the park, 2024 *   14.08 s: a turn costs 0.34 (0.30 to 0.37 with the start .85 to .65); ours .12

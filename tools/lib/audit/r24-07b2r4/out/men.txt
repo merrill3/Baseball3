@@ -1,0 +1,14 @@
+the batter, second         speed still worth -0.124 s a ft/s
+the batter, third          speed still worth +0.081 s a ft/s
+first to home, a double    speed still worth +0.096 s a ft/s
+second to third, a fly     speed still worth -0.035 s a ft/s
+third to home, a fly       speed still worth -0.062 s a ft/s
+first to third, a single   speed still worth -0.031 s a ft/s
+second to home, a single   speed still worth +0.005 s a ft/s
+all kinds            783 runners: he asks this many s more or less than the rest, luck taken out: sd 0.158 (10th to 90th 0.40 s); half against half 0.21 (682) | outs of his tries: spread left, share of the mean, sd 0.00 (468 runners with 20 tries; variance -0.019)
+on the bases (hits)  697 runners: he asks this many s more or less than the rest, luck taken out: sd 0.211 (10th to 90th 0.54 s); half against half 0.17 (571) | outs of his tries: spread left, share of the mean, sd 0.32 (296 runners with 20 tries; variance +0.101)
+tag-ups              594 runners: he asks this many s more or less than the rest, luck taken out: sd 0.127 (10th to 90th 0.33 s); half against half 0.16 (409) | outs of his tries: spread left, share of the mean, sd 0.75 (91 runners with 20 tries; variance +0.558)
+the batter           669 runners: he asks this many s more or less than the rest, luck taken out: sd 0.193 (10th to 90th 0.49 s); half against half 0.25 (538) | outs of his tries: spread left, share of the mean, sd 0.46 (253 runners with 20 tries; variance +0.210)
+arms, lf: MLB 10 50 90 82.5 86.6 90.5 (208 seasons)
+arms, cf: MLB 10 50 90 83.0 87.4 93.0 (206 seasons)
+arms, rf: MLB 10 50 90 84.2 88.6 93.3 (233 seasons)
