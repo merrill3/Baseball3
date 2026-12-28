@@ -1,0 +1,11 @@
+## m8b, 3 draws of 100,000 swings of (2026,)
+  misses FC                       -0.87 (moves 0.24 a draw; base -0.24) no worse than the base, by its error | FAILS by 0.63, 2.6 of its errors
+  misses SL                       -1.60 (moves 0.33 a draw; base +0.32) no worse than the base, by its error | FAILS by 1.28, 3.9 of its errors
+  direction 50 right cutter       -1.38 (moves 0.25 a draw; base +0.48) within 1 | FAILS by 0.38, 1.6 of its errors
+  direction 50 right slider       -1.42 (moves 0.28 a draw; base -0.63) within 1 | FAILS by 0.42, 1.5 of its errors
+  direction 50 right curve        -2.00 (moves 0.53 a draw; base +0.50) within 1 | FAILS by 1.00, 1.9 of its errors
+  direction 90 right curve        -2.27 (moves 0.73 a draw; base -1.70) within 2 | FAILS by 0.27, 0.4 of its errors
+  direction 50 right change       -1.27 (moves 0.18 a draw; base -4.86) within 1 | FAILS by 0.27, 1.5 of its errors
+  direction 10 left curve         +2.44 (moves 1.20 a draw; base +7.90) within 2 | FAILS by 0.44, 0.4 of its errors
+  climb span 35                   +1.75 (moves 0.61 a draw; base -0.70) within 1.5 | FAILS by 0.25, 0.4 of its errors
+  gates failed: 9 of 72; past a line 13.9 (base 13.7)

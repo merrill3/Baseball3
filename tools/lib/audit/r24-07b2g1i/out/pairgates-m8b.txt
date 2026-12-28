@@ -1,0 +1,13 @@
+## m8b (2024, 2025), 6 draws: fails 6 of 63, 5 of them past luck
+   LvL sinker 10th +3.84 (error 0.54, size 2.00)
+   LvL sinker middle +1.85 (error 0.19, size 1.00)
+   RvL slider 10th +3.59 (error 0.28, size 2.00)
+   RvR curve middle -1.70 (error 0.23, size 1.00)
+   RvL curve 10th +2.35 (error 0.39, size 2.00) inside luck
+   LvR curve 10th +2.74 (error 0.22, size 2.01)
+   four-seam  RvR  -1.1  -0.7  +0.2 | RvL  +1.1  +0.5  +0.4 | LvL  +1.1  +0.7  +1.3 | LvR  -0.3  -0.2  +0.4
+   sinker     RvR  +0.1  -0.3  -0.2 | RvL  +1.2  +0.4  +0.5 | LvL  +3.8  +1.9  +1.5 | LvR  -0.2  -0.7  +0.4
+   cutter     RvR  +0.5  -0.2  -0.3 | RvL  +2.5  -0.0  -1.3 | LvL  +1.5  -0.4  +0.2 | LvR  +0.0  -0.5  -0.7
+   slider     RvR  -0.1  -1.0  -0.2 | RvL  +3.6  -0.8  -1.8 | LvL  +1.5  +0.8  +1.5 | LvR  +1.9  -0.3  -0.9
+   curve      RvR  -0.5  -1.7  -1.4 | RvL  +2.4  -0.7  -1.2 | LvL  +1.0  +0.1  +2.3 | LvR  +2.7  -0.2  -0.9
+   change     RvR  +1.3  -0.9  -0.8 | RvL  +1.4  +0.0  +0.5 | LvL  +4.0  +3.4  +3.4 | LvR  +0.4  +0.4  +0.8

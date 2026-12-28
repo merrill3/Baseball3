@@ -1,0 +1,5 @@
+## m8, 6 draws of 100,000 swings of (2024, 2025)
+  direction 50 right curve        -1.19 (moves 0.48 a draw; base +0.76) within 1 | FAILS by 0.19, 0.4 of its errors
+  climb span 30                   +1.58 (moves 0.21 a draw; base -0.64) within 1.5 | FAILS by 0.08, 0.4 of its errors
+  climb span 35                   +1.76 (moves 0.26 a draw; base -0.61) within 1.5 | FAILS by 0.26, 1.0 of its errors
+  gates failed: 3 of 72; past a line 13.6 (base 13.5)
