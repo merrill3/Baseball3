@@ -26874,6 +26874,8 @@ The middles agree within 1 ft (2026: 2). MLB's third baseman against left-hander
 
 ## 586. Step 7b2g1m: the build sheet for the working bat, m9 (paper). **The code is written and gives the bench's m9 swing by swing. In our own seasons it fails about 11 of the 60 pair gates where today's bat fails 30; the bench had said 2 to 5. 🚩 Homers rise from 1.20 to 1.32 a team-game** (Dec 28, 2026; `claude/r24-07b2g1b`; nothing in `js/`)
 
+🚩 **Correction (Dec 28, 2026, after the builder's proof):** in my patch no pitcher carried `pit.usual` into a game (0 of 613 in my season), so every m9 number from seasons below is for a bat that timed from `pit.velo`. That covers the 11 of 60, the homers, the strikeouts and the told table, and 593's infield row. They will be written again from the mended build. The bench numbers and the proof against the bench stand.
+
 **The sheet:** `tools/lib/audit/r24-07b2g1m/sheet.md`. Beside it: `m9.patch` (the code, not applied), `arms/m9.json`, the proof (`proof.py`, `gameson.js`), the read (`play.sh`, `read.py`), and `out/`.
 
 **Read first**
@@ -26952,7 +26954,7 @@ Run: `tools/lib/audit/r24-07b2g1m/clash.py`; `out/clash.txt`, `out/clash26.txt`.
 - **The size of the missing spread hangs on my stance number** (3.1 in, 547b), so "ours 3.8, MLB's 4.4" (581c) isn't firm as a fault of the bat. *Whether MLB's own 4.4 is stance or swing can't be told from this.*
 - **By what the ball does, the gap is smaller:** batters' mean direction on low balls spreads 3.3 degrees in m9's seasons, MLB 3.5 (r1 2.1).
 
-**Beside it, the infield's row** (583, 586a; in `read.py` and the sheet): 🚩 **m9 mends the spread between batters but not the middle.** Right-handers' hard low balls stay **3.0 degrees** too much up the middle (r1 2.4). The infield's extra balls through should be expected to stay.
+**Beside it, the infield's row** (583, 586a; in `read.py` and the sheet; *m9's numbers here are from the faulty build, see 586's correction*): 🚩 **m9 mends the spread between batters but not the middle.** Right-handers' hard low balls stay **3.0 degrees** too much up the middle (r1 2.4). The infield's extra balls through should be expected to stay.
 
 **Claude's defaults:** hitters with 100 touched balls of a kind (60 in 2026); the tie and the lean taken off after the fact, on the same swings, since neither changes whether the ball is touched. **Checks:** nothing in `js/` changed since `7aa3cff8` was last printed (586); tests not rerun.
 **Next:** the architect's ruling on 593; then the read's help if the builder lacks MLB's files, and 7b2g2 after the read.

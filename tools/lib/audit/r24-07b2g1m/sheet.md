@@ -2,6 +2,11 @@
 
 Owner's choice (581b, Dec 28, 2026): build m9 as the working bat. It goes behind a lever, off by default, and is recorded as **not passed, far better, with named misses**. This sheet stands alone. Report: `state.md` 586. *Everything here was run on a scratch copy outside the repository. `js/` is untouched.*
 
+> 🚩 **Corrected Dec 28, 2026, after the build began. `m9.patch` has a fault, found by the builder:** `inputs` in `tune.js` keeps only the names listed in the placeholder `PIT`, and `usual` isn't one. So no pitcher carried `pit.usual` into a game, and every gap was measured from `pit.velo`. I checked my own season: 0 of 613 pitchers had it.
+> - **Use the builder's branch (`claude/r24-07b2g1n`), not this patch.** With the mend, m9's checksum should be `02534c8c`, not `a2292052` (the builder's number, not rerun by me).
+> - **Part 5's told numbers for m9 are for the faulty build.** They are to be written again from the mended one, before seeds 567 to 572 are read.
+> - **Proof 3 couldn't see it,** because `proof.js` sets `usual` by hand. The bench numbers in part 4 don't use the patch and stand.
+
 **Read first**
 1. **The code is written and proven: `m9.patch` in this folder.** Apply it, add the tests in part 3, run the read in part 5.
    - On 200,000 of MLB's pitches it gives the bench's m9 swing by swing: 99.99 of 100 end the same way (`out/proof.txt`).
@@ -86,7 +91,7 @@ r1 has no `SWING.bat`; its direction comes from `SWING.steer` alone. 546 built t
 | `pit.usual` | `js/core/ratings.js`, after `pit.putAway` | only worked out with `TIMING.off` on |
 
 - The comments are in the patch. **`arms/m9.json` is r1 with the working bat on.** `7b2g1n` in the comments is my guess at your step's name; change it to the real one.
-- **`pit.usual`** is his four-seamer and sinker, weighted by how often he throws each. The bench used each pitcher's season average of the two. In our seasons the two differ by .18 mph (sd). *Don't use `fastball()` for this:* it is the four-seamer alone and moves with the day and with fatigue.
+- **`pit.usual`** is his four-seamer and sinker, weighted by how often he throws each. The bench used each pitcher's season average of the two. *(The .18 mph once given here compared `pit.velo`, not `usual`: wrong.)* *Don't use `fastball()` for this:* it is the four-seamer alone and moves with the day and with fatigue.
 
 ## 3. Proofs to show
 1. **Lever off:** `node tools/gametest.js 1000 7` prints `7aa3cff8`.
