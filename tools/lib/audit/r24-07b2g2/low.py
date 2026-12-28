@@ -1,5 +1,5 @@
-# 7b2g2 part 3: hard low balls' direction (launch under 10, 85 mph up; right field +): the bat's, or the ball's off the bat? By kind and place.   python3 -W ignore low.py [2026]
-from g2 import *; M=real(); E=pd.read_pickle('/root/w/g2-bench%s.pkl'%YY[0]); A={'MLB':M,'bench':E,'m9':played('m9'),'r1':played('r1')}; L={}
+# 7b2g2 part 3: hard low balls' direction (launch under 10, 85 mph up; infielders' marks put right by lowfix.py, Denver out): the bat's, or the ball's off the bat? By kind and place.   python3 -W ignore low.py [2026]
+from g2 import *; M=real(); E=pd.read_pickle('/root/w/g2-bench%s.pkl'%YY[0]); fx=pd.read_pickle('/root/w/g2-low.pkl')[['game_pk','at_bat_number','q']]; k_=list(zip(M.game_pk.astype(int),M.at_bat_number.astype(int))); q_=pd.Series(fx.q.values,index=pd.MultiIndex.from_arrays([fx.game_pk.astype(int),fx.at_bat_number.astype(int)])).reindex(pd.MultiIndex.from_tuples(k_)).values; q_=np.where(M.c.values==2,q_*np.where(M.R,-1,1),np.nan); M['written']=M.land; M['land']=np.where(M.la<10,q_,M.land); print('low balls 85 up put right:',round(100*M[(M.c==2)&(M.la<10)&(M.ev>=85)].land.notna().mean(),1),'of 100'); M=M[M.home_team!='COL']; A={'MLB':M,'bench':E,'m9':played('m9'),'r1':played('r1')}; L={}
 for n,D in A.items(): x=D[(D.c==2)&(D.la<10)&(D.ev>=85)&D.land.notna()&(D.land.abs()<=45)&(D.ad.notna())&((D.bat>=50))].copy(); x['u']=x.la-x.aa; L[n]=x
 rg=np.random.default_rng(3)
 for R,l in ((True,'right-handed'),(False,'left-handed')):
