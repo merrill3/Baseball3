@@ -20845,7 +20845,7 @@ Missed, of 100 swings, by the place (MLB):
 - *Rise:* seen in both sets of seasons, but one camera system.
 - *Direction's 10th and 90th* carry MLB's reading error, so .1 to .3 past the gate may be nothing. Curves' .9 is not.
 
-**Checks.** No file in `js/` changed; `gametest.js 1000 7` passed, **checksum `7aa3cff8`**. The boot check passed at both sizes, no console errors. `test.js`: still running when this was written. MLB's files stayed outside the repository: 2,140,588 pitches, 631 fewer than the older cache, all in 2025. `fetchday.sh` needs its full path to run; by a relative one it stops at once.
+**Checks.** No file in `js/` changed; `gametest.js 1000 7` passed, **checksum `7aa3cff8`**. The boot check passed at both sizes, no console errors. `test.js`: all 370 passed (about 11 minutes here). MLB's files stayed outside the repository: 2,140,588 pitches, 631 fewer than the older cache, all in 2025. `fetchday.sh` needs its full path to run; by a relative one it stops at once.
 **How to read it again:** `tools/lib/audit/r24-07b2g1b/`: `prep.py`, then `tab.py mlb|mlb26|r2|a`, `cand.py`, `curve.py`, `hitters.py` (`stance.sh` first), `habit.py`, `foul.py`, `move.py`, `inside.py`, `scatter.py`, `hard.py` (each takes `2026`). Ours: `play.sh`. The sandbox: `dump.js`, `door.py`, then `told.py base,f1`, `luck.py f1`, `eight.py f1`. Tables in `out/`.
 
 **Next, for the architect**
