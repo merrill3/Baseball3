@@ -47,23 +47,30 @@ WHAT I HAVE RULED OUT, WITH THE TEST
 2. The defense conceding the run to hold other runners. With a runner on third alone, at 250 to 280 ft he goes 83 of 100 with 8 outs per 100 tries; with other runners on, 78 and 8 to 12. Second to home on a single is the same with and without a runner on first.
 3. The runner's caution. With the price of a tag-up read from a run-expectancy table (after the catch: home must be safe 74 of 100 with none out and 33 with one out; third 67 and 89), MLB's runners going home ask for exactly that price (fitted +0.15 and -0.08 s; priced +0.15 and -0.10). Runners to third ask about 0.15 s more than the price.
 4. The throw's flight rule. With plain air drag in place of my rule the gap between home and third is 0.35 s (2026: 0.43).
-5. Throw length: the gap is the same on short and long throws, and on high easy flies.
-6. One thing the plays CANNOT settle: whether the throw home is slow, or whether a share of throws home never become a play at the plate (cut off, up the line, thrown to another base). A fit with home +0.1 s and 65 of 100 throws "no play" fits as well as home +0.42 and none. The out rate at home does look level (14 to 15 of 100 from -0.6 s to 0 on my clock). Against a big share: with one out a runner needs to be safe only 33 times in 100, so if most throws were no play he should go on nearly every fly, yet MLB's runners hold on about half of the flies at -0.4 to -0.2 s.
+5. Throw length: the missing time doesn't grow with the length of the throw, within plays to home or within plays to third; and it is there on high easy flies.
+6. Arm strength: Savant's measured speed of throws on these plays matches the outfielders' listed arm strength, to home and to third alike.
+7. A hidden error at third: see the made-up runners above.
+8. One thing the plays CANNOT settle: whether the throw home is slow, or whether a share of throws home never become a play at the plate (cut off, up the line, thrown to another base). A fit with home +0.1 s and 65 of 100 throws "no play" fits as well as home +0.42 and none. The out rate at home does look level (14 to 15 of 100 from -0.6 s to 0 on my clock). Against a big share: with one out a runner needs to be safe only 33 times in 100, so if most throws were no play he should go on nearly every fly, yet MLB's runners hold on about half of the flies at -0.4 to -0.2 s.
+
+WHAT YOUR EARLIER ANSWER ALREADY GAVE ME (so you needn't repeat it)
+- No public leaderboard or paper measures a catcher's catch-to-tag time, or how often throws home are cut off or bounced.
+- Slide studies (Ficklin and Dapena 2016; Hosey et al. 2003): a head-first slide costs about 0.05 s against running through, and running to a stop without sliding is clearly the slowest.
+- A clean one-hop throw is about as fast as an air throw.
+- Your own reasoning put the catcher's setup and sweep tag at +0.15 to +0.25 s.
+Your other two pieces (a missing baseline exchange of 0.4 to 0.55 s, and a fitting artifact of 0.2 to 0.3 s at third) came from my wrong description and are ruled out by tests 1 and 7 above.
 
 MY REMAINING GUESSES (none measured)
-a. The catcher's tag: he must leave the lane open, catch the ball in front of the plate and sweep back, and the runner can slide wide or past the plate, where at third the fielder straddles a fixed bag. Your earlier estimate for this was +0.15 to +0.25 s, from reasoning.
-b. Holding the bag: a runner going to third has to stop ON the bag (a slide that holds it, or slowing down), while a runner going home can cross the plate at full speed. My runner clock slows for neither. If stopping at third costs him 0.1 to 0.15 s, my fit would have put that into third's clock as "the defense is quicker there", so the true gap at the plate would be smaller than 0.33 to 0.42 s.
-c. Throws home being lower-effort or lower-trajectory than throws to third at the same length (aimed through a cutoff man), so that a player's Statcast arm strength overstates his typical throw home more than his typical throw to third.
-d. Accuracy: the plate is a harder target from the outfield than third base (longer on average, and the catcher can't leave the plate), so more throws pull the catcher off.
+a. The catcher's tag: he must leave the lane open, catch the ball in front of the plate and sweep back, and the runner can slide wide or past the plate, where at third the fielder straddles a fixed bag.
+b. Holding the bag: a runner going to third has to stop ON the bag, while a runner going home can cross the plate at full speed. My runner clock slows for neither. If stopping at third costs him 0.05 to 0.15 s, my fit would have put that into third's clock as "the defense is quicker there", and the true gap at the plate would be that much smaller.
+c. Accuracy: the plate is a harder target (the catcher can't leave it, and the throw is aimed through a cutoff man), so more throws pull the catcher off line. That is a spread of extra time, not one number.
 
 WHAT I NEED FROM YOU
-1. Any published MEASUREMENT of the time from a catcher receiving a throw from the outfield to the tag, or of where the catcher receives it relative to the plate; and the same for a third baseman. If there is none, say so plainly.
-2. Any published COUNT of throws home from the outfield that are cut off, bounce, arrive up the line, or go to another base, on sacrifice-fly chances or on singles with a runner on second; and the same for throws to third. Team or college tracking studies count too.
-3. How Statcast defines "arm strength" (which throws it averages), and any published speed of outfielders' throws home against throws to third or second, so I can tell whether my release speed is too high for one base more than the other.
-4. Any measurement of what it costs a runner to arrive at a base he must hold (third) against one he can run or slide past (home, or first base): the last 10 to 20 ft, sliding against running through.
-5. Statcast or other tracked times for a tag-up from third to home, and from second to third, against the runner's sprint speed, so I can check whether my runner clock is off at one base and not the other.
-6. With those, how would you split 0.33 to 0.42 s between the catcher, the runner at third, the throw's speed and accuracy, and "no play" throws? Where you are reasoning and not citing, say so.
-7. Which number above is most likely to be misleading me this time?
+1. With the corrected clock, how would you now split 0.33 to 0.42 s between the catcher's tag, the runner stopping at third, off-line throws, and "no play" throws? Say where you are reasoning and not citing. Does a +0.15 to +0.25 s sweep tag still look right to you, or too small or too large?
+2. Anything INDIRECT that bounds the catcher's part: frame-by-frame or broadcast studies of plays at the plate, college or amateur tracking, catcher-coaching timing drills, replay-review data on plays at the plate against plays at third, or studies of tag plays on steals of home.
+3. Anything that bounds "no play" throws: how often the cutoff man cuts a throw home, how often a throw home is off line enough that no tag is tried, from any level of baseball.
+4. Is there a difference between home and third that I haven't listed and that could be worth 0.1 s or more? For example the runner's start (a runner on third watching the catch with the coach beside him), where the runner's path ends (the back of the plate against the near edge of third base), the third baseman's position on a tag-up (already at the bag) against the catcher's, or anything in how Statcast or the scorer records these plays.
+5. Is there a public data source I could use to MEASURE it myself: tracked throw arrival times, tag times, or the position of the ball when the runner reaches the base?
+6. Which number above is most likely to be misleading me this time?
 ```
 
-*Every number is from 570 and 570b (`tools/lib/audit/r24-07b2r4c/out/`) or 561; items 2 and b are the architect's (`r24arch/home566.py`; b untested).*
+*Every number is from 570 and 570b (`tools/lib/audit/r24-07b2r4c/out/`) or 561 and the first question; item 2 of the ruled-out list is the architect's (`r24arch/home566.py`).*
