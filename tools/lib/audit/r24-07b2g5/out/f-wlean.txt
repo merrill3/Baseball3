@@ -1,0 +1,6 @@
+
+#### wlean: left over 2619 to 1661 | keep -0.032 1.946 2.675 2.214 1.835 0.559 0.031 graze 15 | {}
+  fouls of 100 touched 49.2; glanced 35.2 | MLB 51.4 51.0 51.3
+  odd 24-25  left over 1794 | foul by depth MLB 76 59 45 40 55 71 less -4.8 -1.4 -0.1 -3.0 -5.4 +5.7 | by height, low mid high +4 +1 -2 -7 -5 +7 / -5 -1 +0 -2 -5 +4 / -7 -4 -1 -3 -14 -2 | by turn -4 -3 +8 +6 -0 -3 +5 +6 -7 -10 -2
+  2026       left over 1691 | foul by depth MLB 76 59 45 40 55 72 less -4.8 -1.3 -0.3 -3.2 -5.9 +4.8 | by height, low mid high +5 +3 -1 -8 -6 +8 / -4 -1 -0 -2 -5 +2 / -7 -4 -0 -4 -15 -0 | by turn -5 -5 +7 +4 -1 -3 +4 +7 -6 -10 -1
+   low R, 85 up, wrong 5 degrees: 66 66 70 |   low L, 85 up, wrong 5 degrees: 55 58 46 |   mid R, 85 up, wrong 5 degrees: 60 60 49 |   mid L, 85 up, wrong 5 degrees: 54 60 43 |   air R, 85 up, wrong 5 degrees: 41 43 36 |   air L, 85 up, wrong 5 degrees: 39 45 39 |
