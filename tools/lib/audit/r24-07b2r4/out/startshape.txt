@@ -1,0 +1,15 @@
+batter-seasons with 25 runs or more: 1573 | speed 10 50 90: 25.5 27.5 29.0
+all                seconds behind a running start at 10 20 30 40 60 90 ft: MLB 0.50 0.64 0.71 0.74 0.75 0.73 | exponential tau 0.74, off the mark at 0.01 s (misses by 18 ms) | ours off at 0.02 s (misses by 57 ms)
+slow, under 26.5   seconds behind a running start at 10 20 30 40 60 90 ft: MLB 0.50 0.63 0.69 0.72 0.72 0.71 | exponential tau 0.71, off the mark at 0.02 s (misses by 18 ms) | ours off at 0.05 s (misses by 55 ms)
+26.5 to 28.5       seconds behind a running start at 10 20 30 40 60 90 ft: MLB 0.50 0.64 0.70 0.74 0.75 0.73 | exponential tau 0.74, off the mark at 0.02 s (misses by 18 ms) | ours off at 0.02 s (misses by 57 ms)
+fast, 28.5 up      seconds behind a running start at 10 20 30 40 60 90 ft: MLB 0.51 0.65 0.72 0.76 0.77 0.76 | exponential tau 0.77, off the mark at 0.02 s (misses by 17 ms) | ours off at 0.00 s (misses by 60 ms)
+tau by batter-season, 10 25 50 75 90: 0.65 0.70 0.75 0.80 0.85
+
+what that shape costs (s more than ours), at 27.5 ft/s, tau .65 .75 .85
+  off first to third (164 ft, moving at 5)     ours 6.42 s | +0.07 +0.15 +0.23
+  off second to home (160.5 ft, moving at 5)   ours 6.30 s | +0.07 +0.15 +0.23
+  the same from a stand                        ours 6.52 s | -0.04 +0.06 +0.16
+  off first to home                            ours 9.70 s | +0.07 +0.15 +0.24
+  a tag-up, from the bag                       ours 3.96 s | -0.04 +0.06 +0.16
+  from halfway, moving at 11 (49.5 ft)         ours 2.05 s | +0.13 +0.18 +0.23
+  batter, from the box to second               ours 7.23 s | -0.04 +0.06 +0.16
