@@ -1,0 +1,4 @@
+(2024, 2025) v0-3    past 8 of 66: the gate 5.9 (6 4 7 6 5 9 4 7 6 5) | charged to the nearest 6.9 (6 6 7 7 5 10 6 8 7 7)
+(2024, 2025) C1      past 8 of 66: the gate 5.8 (7 5 6 7 7 8 3 6 4 5) | charged to the nearest 6.8 (8 5 7 4 6 9 7 6 9 7)
+(2024, 2025) J1      past 8 of 66: the gate 3.4 (4 2 5 2 6 6 2 2 3 2) | charged to the nearest 6.8 (7 7 7 4 9 6 8 8 6 6)
+(2024, 2025) J2      past 8 of 66: the gate 6.0 (4 4 8 7 9 8 5 5 5 5) | charged to the nearest 7.1 (9 6 9 5 9 8 7 5 7 6)

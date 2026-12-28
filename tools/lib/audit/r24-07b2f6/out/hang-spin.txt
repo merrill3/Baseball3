@@ -1,0 +1,16 @@
+v0    60 -45 down at 4 ft 0.06 s | first hop top 6.5 ft, lasts 1.24 s, comes down at 64 ft | 105 ft at 2.25 s, height 0.0
+v0    70 -45 down at 4 ft 0.06 s | first hop top 8.6 ft, lasts 1.44 s, comes down at 81 ft | 105 ft at 2.00 s, height 0.0
+v0    80 -45 down at 5 ft 0.06 s | first hop top 11.1 ft, lasts 1.64 s, comes down at 97 ft | 105 ft at 1.86 s, height 0.9
+v0    95 -45 down at 5 ft 0.06 s | first hop top 15.2 ft, lasts 1.94 s, comes down at 120 ft | 105 ft at 1.76 s, height 5.9
+v0    60 -35 down at 4 ft 0.06 s | first hop top 4.5 ft, lasts 1.10 s, comes down at 61 ft | 105 ft at 2.15 s, height 0.0
+v0    70 -35 down at 5 ft 0.06 s | first hop top 6.0 ft, lasts 1.24 s, comes down at 75 ft | 105 ft at 1.90 s, height 0.0
+v0    80 -35 down at 5 ft 0.06 s | first hop top 7.5 ft, lasts 1.34 s, comes down at 88 ft | 105 ft at 1.76 s, height 0.6
+v0    95 -35 down at 6 ft 0.06 s | first hop top 10.3 ft, lasts 1.60 s, comes down at 112 ft | 105 ft at 1.56 s, height 1.9
+s5    60 -45 down at 3 ft 0.06 s | first hop top 6.5 ft, lasts 1.30 s, comes down at 57 ft | 105 ft at 2.70 s, height 0.0
+s5    70 -45 down at 4 ft 0.06 s | first hop top 8.7 ft, lasts 1.44 s, comes down at 70 ft | 105 ft at 2.35 s, height 0.0
+s5    80 -45 down at 4 ft 0.06 s | first hop top 11.2 ft, lasts 1.64 s, comes down at 85 ft | 105 ft at 2.16 s, height 0.7
+s5    95 -45 down at 5 ft 0.06 s | first hop top 15.4 ft, lasts 1.94 s, comes down at 104 ft | 105 ft at 2.06 s, height 0.5
+s5    60 -35 down at 4 ft 0.06 s | first hop top 4.5 ft, lasts 1.10 s, comes down at 58 ft | 105 ft at 2.25 s, height 0.0
+s5    70 -35 down at 5 ft 0.06 s | first hop top 6.0 ft, lasts 1.24 s, comes down at 72 ft | 105 ft at 2.00 s, height 0.0
+s5    80 -35 down at 5 ft 0.06 s | first hop top 7.5 ft, lasts 1.34 s, comes down at 84 ft | 105 ft at 1.80 s, height 0.4
+s5    95 -35 down at 6 ft 0.06 s | first hop top 10.3 ft, lasts 1.60 s, comes down at 105 ft | 105 ft at 1.66 s, height 0.0

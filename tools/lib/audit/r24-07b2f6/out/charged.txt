@@ -1,0 +1,25 @@
+(2024, 2025) feet from the spot: under -30, then  -30  -25  -20  -15  -10   -5    0    5   10   15   20   25   30 over
+  3B against R MLB           n   2973 (17.5 of 100 charged) |    1    1    4    6    7    6    6    8    9   12   13   14   10    5    2 | 10 50 90 of feet  -18   10   25
+  3B against R by direction  n   2713 (16.6 of 100 charged) |    1    3    5    6    6    5    6    7    7    8   11   11   10    6    8 | 10 50 90 of feet  -21   11   31
+  3B against R nearest       n   2270 (13.9 of 100 charged) |    3    3    5    7    7    8    7    7    8    9   11   11    9    4    2 | 10 50 90 of feet  -23    5   25
+  3B against L MLB           n    846 ( 5.0 of 100 charged) |   19    6    6    5    4    4    3    3    6    8   11    9    6    5    4 | 10 50 90 of feet  -41    2   27
+  3B against L by direction  n   1029 ( 6.3 of 100 charged) |   12    6    7    6    6    5    4    4    5    8   10    9    6    5    8 | 10 50 90 of feet  -34    3   30
+  3B against L nearest       n    993 ( 6.1 of 100 charged) |   12    8    7    7    5    5    5    5    6    9    9   11    7    3    3 | 10 50 90 of feet  -34   -1   24
+  SS against R MLB           n   3488 (20.5 of 100 charged) |    2    3    6    8    7    7    5    3    3    5    8   10   11   10   13 | 10 50 90 of feet  -23   14   35
+  SS against R by direction  n   2780 (17.0 of 100 charged) |    8    4    6    5    6    4    4    3    4    5    6    8    8   10   20 | 10 50 90 of feet  -30   14   39
+  SS against R nearest       n   3127 (19.1 of 100 charged) |    8    6    8    7    8    6    4    3    3    5    6    7    7    9   12 | 10 50 90 of feet  -31    5   34
+  SS against L MLB           n   1839 (10.8 of 100 charged) |    4    3    5    5    6    5    3    2    4    6    8    9   11   14   17 | 10 50 90 of feet  -23   18   36
+  SS against L by direction  n   1421 ( 8.7 of 100 charged) |   11    5    5    4    4    4    3    2    3    5    7    7    9   11   21 | 10 50 90 of feet  -33   17   40
+  SS against L nearest       n   1560 ( 9.5 of 100 charged) |    8    5    6    5    5    4    3    2    2    4    7    9   11   12   17 | 10 50 90 of feet  -29   17   37
+  2B against R MLB           n   2581 (15.2 of 100 charged) |   16   14   12   10    8    6    4    2    3    3    5    5    4    4    4 | 10 50 90 of feet  -36  -19   25
+  2B against R by direction  n   2154 (13.2 of 100 charged) |   21   10   10    8    7    6    4    2    1    3    3    4    5    5   12 | 10 50 90 of feet  -40  -17   35
+  2B against R nearest       n   2477 (15.1 of 100 charged) |   16   11   10    8    7    6    3    2    2    2    4    4    5    5   14 | 10 50 90 of feet  -35  -14   36
+  2B against L MLB           n   2522 (14.8 of 100 charged) |   16   11   11   10   10    6    4    2    3    6    7    6    4    2    2 | 10 50 90 of feet  -35  -17   21
+  2B against L by direction  n   2116 (12.9 of 100 charged) |   18    9    9    9    8    7    4    3    3    4    4    5    5    4    8 | 10 50 90 of feet  -39  -15   30
+  2B against L nearest       n   2470 (15.1 of 100 charged) |   10    7    8    9    8    5    4    3    3    6    6    7    8    7    8 | 10 50 90 of feet  -33   -5   31
+  1B against R MLB           n    958 ( 5.6 of 100 charged) |    7    6   10   15   14   12    8    4    4    4    3    4    4    2    2 | 10 50 90 of feet  -30  -13   20
+  1B against R by direction  n   1857 (11.3 of 100 charged) |   12    8   11   11   12    8    7    6    4    5    4    4    3    3    2 | 10 50 90 of feet  -35  -14   20
+  1B against R nearest       n   1630 (10.0 of 100 charged) |    5    6   10   14   14   10    8    7    5    5    5    5    3    3    3 | 10 50 90 of feet  -28  -12   21
+  1B against L MLB           n   1805 (10.6 of 100 charged) |    2    4    9   15   15   13   11    8    6    4    4    4    3    1    0 | 10 50 90 of feet  -25  -11   16
+  1B against L by direction  n   2298 (14.0 of 100 charged) |    7    7   11   13   14   10    7    7    6    5    5    5    2    1    1 | 10 50 90 of feet  -30  -13   16
+  1B against L nearest       n   1841 (11.2 of 100 charged) |    2    4   10   12   13   11    9    8    8    7    6    5    3    2    1 | 10 50 90 of feet  -26   -8   18

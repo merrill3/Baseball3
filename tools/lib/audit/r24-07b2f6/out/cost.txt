@@ -1,0 +1,14 @@
+(2024, 2025) plays MLB 20370 ours 87699; of ours with a race to first 0.91
+check, hits of 100 by our own margin -.3 -.1 0 .1 .3: [98, 84, 51, 17, 2]
+blur 0.00 s: misfit as today 2340, best 1384: in -0.79 first -6.00 third -3.27 back 1.64 | hands 2B +0.97 3B +0.16 SS -0.59 | never 0.4
+blur 0.15 s: misfit as today 2203, best 1347: in -0.71 first -6.00 third -2.89 back 1.61 | hands 2B -0.56 3B +0.20 SS -0.60 | never 0.4
+blur 0.30 s: misfit as today 1871, best 1329: in -0.34 first -6.00 third -2.00 back 1.64 | hands 2B -0.46 3B +0.47 SS -0.56 | never 0.2
+blur 0.45 s: misfit as today 1772, best 1391: in 3.87 first 0.63 third 5.50 back 1.63 | hands 2B +1.00 3B +0.85 SS +0.56 | never 0.0
+control, put in in 1.65 first 1.65 third 1.65 back 1.65 | hands 2B +0.00 3B +0.00 SS +0.00 | never 2.0
+   got, middle   in 1.67 first 1.47 third 1.59 back 1.65 | hands 2B -0.04 3B -0.04 SS -0.05 | never 2.0
+   its spread    in 0.48 first 0.70 third 0.62 back 0.00 | hands 2B +0.17 3B +0.15 SS +0.12 | never 0.2
+   toward third less toward first: put in 0.00, got -0.11 (spread 0.25)
+control, put in in 0.50 first 1.70 third 3.00 back 1.65 | hands 2B +0.20 3B +0.20 SS +0.20 | never 3.0
+   got, middle   in 0.12 first 1.87 third 2.89 back 1.65 | hands 2B +0.13 3B +0.17 SS +0.15 | never 3.0
+   its spread    in 0.69 first 0.58 third 0.39 back 0.00 | hands 2B +0.13 3B +0.11 SS +0.11 | never 0.2
+   toward third less toward first: put in 1.30, got 1.06 (spread 0.19)

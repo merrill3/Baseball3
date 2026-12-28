@@ -102,3 +102,11 @@ TWO MORE QUESTIONS
    5. Which of my numbers or readings is most likely to be misleading me, and what one check on public data would you run first?
 
 ```
+
+## The answer in short (Dec 28, 2026; whole in `answers/2026-12-28-1346-1.md`), and what is being tested (`state.md` 572b)
+
+- **Its pushback from our own tables:** (1) it is a left-handed pitcher's effect more than a same-hand one (10th: left v left +6.8, right v left +5.0, right v right +2.6, left v right +.5); (2) height drives it at least as much as inside (over 3 ft and middle +6 at the 10th; under 2 ft and inside nothing); (3) MLB's sinker and four-seamer part only on balls met deep (table C), and ours is 1.5 to 2.3 degrees too far to pull on balls met 36 in out on both kinds.
+- **Published, as it reports:** Savant's CSV notes say `plate_x` and `plate_z` are the front of the plate through 2025 and its middle from 2026. **Checked by the architect: the notes do say so (Savant's page, read Dec 28). But our own files are on the front plane in every year, 2026 too** (the ball worked back to its release fits the front plane within .03 in in six months of three years; `tools/lib/audit/r24arch/plane.py`). *So our 2026 isn't shifted; a file fetched at another time should be checked before use.*
+- **Its main idea (reasoning, not published): a lever-arm in the two fields.** The intercept point is where ball met bat; the attack direction is the sweet spot's. On a late, jammed swing the ball meets the bat nearer the hands, which are farther forward than the barrel, so at "the same place" the sweet spot is 4 to 5 in deeper and reads 6 to 8 degrees more the other way. Our model puts contact on the sweet spot.
+- **Its one check:** high inside sinkers, the four pairs apart, balls met under 20 in and 20 to 25 in, in three tiers: fouls; fair and not squared up; fair and squared up. If the gap is gone on squared-up balls it is the fields' geometry and survivors (MLB fouls off balls ours miss); if it stays, read it against arm angle (a column in Savant's file), release height and the ball's angle down.
+- **Also:** no published size for release width or arm angle on where sinkers are met; arm angle and release width are different things (a pitcher's place on the rubber, his stride across, his slot).

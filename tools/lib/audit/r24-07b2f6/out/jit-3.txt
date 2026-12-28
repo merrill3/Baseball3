@@ -1,0 +1,4 @@
+(2024, 2025) r22     past 8 of 66: the gate 6.2 (5 5 4 7 6 9 6 5 7 8) | charged to the nearest 9.0 (7 11 7 9 10 13 7 9 10 7)
+(2024, 2025) L30     past 8 of 66: the gate 8.3 (11 6 9 11 8 12 7 8 6 5) | charged to the nearest 8.6 (8 10 9 7 10 10 10 8 6 8)
+(2026,) r22     past 8 of 66: the gate 9.1 (9 10 10 13 10 11 8 6 7 7) | charged to the nearest 11.9 (14 12 12 13 10 13 10 9 14 12)
+(2026,) L30     past 8 of 66: the gate 10.5 (12 8 12 10 14 12 9 10 10 8) | charged to the nearest 11.1 (10 13 13 10 9 15 10 9 12 10)

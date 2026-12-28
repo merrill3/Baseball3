@@ -1155,6 +1155,15 @@
     pickTurn: null,
     // Step 7b2r3 (state.md 551; a lever, off: false): pickTurn's rule on an outfielder's throw home after a catch too.
     catchTurn: false,
+    // Milestone R, step 7b2r5a (state.md 561, 570, 570h, 575; a lever, off: null). The runner's clock on caught flies, in seconds:
+    //   { tau: 0.74, turn: { from: 30, to: 120, least: 0, most: 0.45 }, home: 0.42, third: 0.15, sure: 0.2, hits: null }
+    // tau: how he gets up to speed, a curve in place of `accel`'s steady push (561: MLB's 90-ft splits). turn: the turn of the outfielder who
+    // caught it before he throws to third or home, by the degrees between his run and the throw, as in pickTurn (570: the size is measured, the 30
+    // and 120 are a choice). home: more on an outfielder's throw to the plate (561, 570, 570g: measured; its cause isn't known). third: more a
+    // runner asks before he tags for third (570). sure: his error in judging at average Baserunning (561), which with the outs after the catch
+    // also sets the seconds he asks for. hits: the same clock on hits, not built yet; nothing reads it.
+    // With the clock on, a tag-up reads neither pickTurn, catchTurn nor accel, nor the size of CPU.tagup.need (only that his base has one).
+    clock: null,
     frontSp: 5,        // degrees: a grounder hit left of this is in front of a runner on second (he holds till it's through)
     armBlind: 0.5,     // share of a fielder's arm above (or below) his position's that runners don't see when they
                        // judge a throw (step 1.4: so a strong arm throws out runners who test it, not only holds them)
