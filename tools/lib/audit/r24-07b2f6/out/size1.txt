@@ -1,0 +1,8 @@
+P0 (2024, 2025) HALF=1 most 0.45   misfit 11535.4 | scale 0.86 at1 0.066 fall 4.80 past 0.48 edge 0.201 s 0.210 at +0.063
+P0 (2026,)  most 0.45              misfit 11465.7 | scale 0.96 at1 0.058 fall 5.80 past 0.52 edge 0.158 s 0.228 at +0.118
+P0 (2024, 2025) HALF=0 most 0.80   misfit 11616.3 | scale 0.73 at1 0.065 fall 5.55 past 0.57 edge 0.199 s 0.234 at +0.052
+P0 (2024, 2025) HALF=0 most 0.30   misfit 11582.1 | scale 0.76 at1 0.067 fall 5.59 past 0.53 edge 0.199 s 0.230 at +0.052
+P5 (2024, 2025) HALF=1 most 0.45   misfit 11601.4 | scale 0.48 at1 0.059 fall 5.03 past 0.56 edge 0.198 s 0.217 at +0.061
+P5 (2026,)  most 0.45              misfit 11574.2 | scale 0.56 at1 0.054 fall 5.68 past 0.58 edge 0.157 s 0.231 at +0.115
+P5 (2024, 2025) HALF=0 most 0.30   misfit 11668.9 | scale 0.39 at1 0.060 fall 5.53 past 0.59 edge 0.197 s 0.237 at +0.043
+P5 (2024, 2025) HALF=0 most 0.80   misfit 11696.4 | scale 0.28 at1 0.060 fall 5.63 past 0.66 edge 0.203 s 0.240 at +0.045

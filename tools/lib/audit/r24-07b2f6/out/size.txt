@@ -1,0 +1,12 @@
+(2024, 2025) HALF=0 plays 15445
+3B ours has it, by seconds to spare -.5 to .3: 0.00 0.00 0.03 0.20 0.50 0.87 0.98 0.98 0.99 | late 0.00 0.00 0.03 0.07 0.13 0.06 0.00 0.00 0.00
+SS ours has it, by seconds to spare -.5 to .3: 0.00 0.00 0.00 0.13 0.57 0.89 0.97 0.98 0.99 | late 0.00 0.00 0.03 0.17 0.29 0.12 0.00 0.00 0.00
+2B ours has it, by seconds to spare -.5 to .3: 0.00 0.00 0.00 0.13 0.56 0.88 0.97 0.99 0.99 | late 0.00 0.00 0.00 0.10 0.14 0.07 0.00 0.00 0.00
+P0, point as it is                 misfit 11584.3 | scale 0.74 at1 0.066 fall 5.53 past 0.55 edge 0.198 s 0.231 at +0.052
+P5, .5 ft drawn in                 misfit 11667.1 | scale 0.37 at1 0.059 fall 5.56 past 0.62 edge 0.197 s 0.239 at +0.044
+P10, 1 ft drawn in                 misfit 11802.2 | scale 0.02 at1 0.050 fall 5.57 past 0.74 edge 0.195 s 0.258 at +0.032
+P0, positions free                 misfit 11578.6 | later 3B 0.056 SS 0.049 2B 0.043 at1 0.068 fall 5.58 past 0.57 edge 0.207 s 0.232 at +0.043
+no later step at all               misfit 11767.8 | scale -0.31 at1 0.077 fall 4.98 past 0.69 edge 0.240 s 0.225 at +0.066
+no later step, dive to 3 ft        misfit 11800.9 | scale 1.12 at1 0.077 fall 4.99 past 0.69 edge 0.239 s 0.225 at +0.067
+no later step, dive to 2 ft        misfit 11878.7 | scale 1.15 at1 0.076 fall 5.01 past 0.69 edge 0.240 s 0.225 at +0.066
+no later step, dive to 1 ft        misfit 12111.2 | scale -0.81 at1 0.073 fall 5.05 past 0.68 edge 0.235 s 0.228 at +0.067

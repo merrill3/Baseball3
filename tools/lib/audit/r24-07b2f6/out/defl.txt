@@ -1,0 +1,6 @@
+(2024, 2025) low balls 85 up in Savant's plays 39192 | deflected, first touched by (of 1,000 of them): {'third baseman': 3.7, 'second baseman': 3.7, 'shortstop': 3.0, 'first baseman': 3.0, 'pitcher': 0.3}
+  the pitcher's: scored to position {1.0: 10} | hits 100, outs 0 of 100
+ 3B had but a hit, by feet aside 0 5 10 15 20 25-30: of all his balls    5    7    7    5    3    1 | of them touched first by the pitcher, of 100    0    0    1    0    0    0 | by an infielder   46   37   26   29   35    0
+ SS had but a hit, by feet aside 0 5 10 15 20 25-30: of all his balls    3    4    6   11   12    7 | of them touched first by the pitcher, of 100    0    0    0    1    0    0 | by an infielder   50   49   21   14   11   14
+ 2B had but a hit, by feet aside 0 5 10 15 20 25-30: of all his balls    2    3    4    7    7    6 | of them touched first by the pitcher, of 100    0    4    0    1    4    0 | by an infielder   61   59   59   28   12   22
+ not deflected, words: {'ground ball': 99, 'line drive': 1, 'soft': 1, 'sharp': 8, 'throwing error': 3, 'fielding error': 0}
