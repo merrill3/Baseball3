@@ -28835,5 +28835,5 @@ Savant's launch is whole degrees, rounded to the nearest (checked here: all 226,
 - **Rows that change sides, one only, and it sat on its line:** climb's span at 35 degrees (gate 1.5): `g8` on 2024-25 1.49 to 1.53, fails; door 2 on 2026 1.50 to 1.45, passes. By luck's size, neither says anything.
 - 🚩 **Ours put too few balls under 10 and too many over 25,** more than we read before; the old cut hid two thirds of it. It is `g8`'s, and not the jam's.
 - **Two readings of mine before this were off by it:** 601's "launch under 10" also counted MLB's balls at exactly 10 as under (its -1.6 is -.9), and its hard flies read .5 low.
-- **The readers are put right:** `r24-07b2g1m/read.py` and `infield.py` round ours by default; `RAW=1` gives the old reading, so old reports can still be replayed. *m9's own fit (`door.py`) used the old cut; its rows moved by under .1, so I didn't refit.*
+- **The readers are put right:** `r24-07b2g1m/read.py` and `infield.py` round ours by default; `RAW=1` gives the old reading, so old reports can still be replayed. *m9's own fit (`door.py`) used the old cut; I didn't run that again. The like rows in `read.py` moved by .15 at most (direction over 10 degrees), so I expect little; not measured.*
 - *Your two messages came while I was measuring and I read them only after I had reported 604.*
