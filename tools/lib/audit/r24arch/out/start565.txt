@@ -1,0 +1,28 @@
+A steady 16 ft/s2: miss  37.0 ms | top speed middle 26.4 | wait -0.19 | by distance 5 15 30 60 90 ft: +50 +47 -29 -25 +33
+A steady 20 ft/s2: miss  50.1 ms | top speed middle 26.1 | wait -0.05 | by distance 5 15 30 60 90 ft: +106 +43 -47 -27 +47
+A steady 24 ft/s2: miss  57.8 ms | top speed middle 25.9 | wait 0.05 | by distance 5 15 30 60 90 ft: +139 +33 -56 -28 +54
+A steady 30 ft/s2: miss  64.1 ms | top speed middle 25.7 | wait 0.15 | by distance 5 15 30 60 90 ft: +168 +23 -63 -28 +61
+B tau 0.50 s:        miss  41.1 ms | top speed middle 26.5 | wait 0.15 | by distance: +104 +16 -38 -19 +38
+B tau 0.60 s:        miss  32.9 ms | top speed middle 26.9 | wait 0.09 | by distance: +81 +13 -31 -15 +28
+B tau 0.70 s:        miss  25.5 ms | top speed middle 27.3 | wait 0.04 | by distance: +60 +10 -23 -11 +18
+B tau 0.74 s:        miss  22.7 ms | top speed middle 27.5 | wait 0.02 | by distance: +53 +9 -21 -10 +14
+B tau 0.80 s:        miss  18.9 ms | top speed middle 27.8 | wait -0.01 | by distance: +42 +8 -17 -7 +8
+B tau 0.90 s:        miss  13.5 ms | top speed middle 28.4 | wait -0.05 | by distance: +25 +5 -11 -3 -1
+B tau 1.00 s:        miss  10.0 ms | top speed middle 29.0 | wait -0.09 | by distance: +9 +3 -6 +0 -10
+B, tau free for each: tau 10 25 50 75 90: 0.93 0.99 1.07 1.14 1.20 | wait -0.14 -0.11 -0.09 | top 27.0 29.3 31.2
+from rest at top speed 25: 90 ft ours 4.22, exponential 4.34 (+0.11) | 180 ft 7.83, 7.94 (+0.11)
+from rest at top speed 27: 90 ft ours 4.01, exponential 4.07 (+0.06) | 180 ft 7.34, 7.41 (+0.06)
+from rest at top speed 29: 90 ft ours 3.83, exponential 3.84 (+0.01) | 180 ft 6.93, 6.95 (+0.01)
+--- top speed held at his sprint speed
+1082 batter-seasons
+A steady 12: miss  29.2 ms | wait -0.41 | by distance 5 15 30 60 90: -48 +39 +21 -18 -7
+A steady 14: miss  39.0 ms | wait -0.26 | by distance 5 15 30 60 90: +33 +70 +10 -32 -20
+A steady 16: miss  52.3 ms | wait -0.15 | by distance 5 15 30 60 90: +92 +89 +1 -40 -29
+A steady 20: miss  71.1 ms | wait 0.01 | by distance 5 15 30 60 90: +170 +106 -8 -50 -39
+B tau 0.60: miss  41.5 ms | wait 0.13 | by distance: +116 +40 -16 -25 -9
+B tau 0.70: miss  29.2 ms | wait 0.05 | by distance: +69 +18 -19 -14 +7
+B tau 0.74: miss  26.2 ms | wait 0.02 | by distance: +51 +9 -21 -9 +13
+B tau 0.80: miss  25.2 ms | wait -0.03 | by distance: +24 -5 -24 -2 +24
+B tau 0.90: miss  33.1 ms | wait -0.11 | by distance: -22 -29 -29 +10 +43
+B, tau free for each, top speed his own: tau 10 25 50 75 90: 0.68 0.73 0.79 0.84 0.88 | wait 10 50 90: -0.05 -0.02 0.01 | tau against sprint speed r 0.24
+A, the pace free for each: ft/s2 10 50 90: 10.8 12.0 13.2 | wait -0.46 -0.41 -0.37
