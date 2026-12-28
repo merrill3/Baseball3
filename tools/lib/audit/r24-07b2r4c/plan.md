@@ -17,3 +17,5 @@ Fit on 2024 and 2025; 2026 apart. Settings named on every table.
 | **On hits:** .25 to .35 of the pick-up's .33 is left | **Right:** .35, .30 to .33 |
 | **7. Faults that cancel:** the runner's start from second and the exchange trade one for one at third; the plays can't tell them apart | Right by the sums (one clock); not tested by a play |
 | *Added before playing it:* **561's price on tag-ups asks with the outs before the catch, a slip of mine.** With the outs after it and .15 s of care at third (both read off the paper above), four seasons (104 to 107): third on a fly by outs 40 and 28 (MLB 39 27; the build 35 34); home on a fly 85 (82; 81), outs 2 of 100 tries (2.3; 1.0) | Third 39 and 35: **none out right, one out wrong.** Home 87, outs 2.3: tries 2 over what I told, outs right |
+
+**570b, told before measuring** (a slow throw home, or many throws home that never become a play): with a no-play share free at each base, home falls from +.43 to +.25 to +.40 with a share of 10 to 40 of 100; 0 to 5 points better; they lean on each other hard. A share that costs X fits like the ceiling. The outs by seconds: too few tries under -.4 s to tell for sure.
