@@ -28290,6 +28290,116 @@ Degrees of pull for each mph under his usual fastball, place held (error)
 - **Seeds 555 to 560 are spent.**
 - **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
 
+## 601. Step 7b2g2a: the jam's price, a build sheet (paper). **The price is found and it is in today's own words: a high pitch is met nearer the hands. Balls on the inner third squared up go from 11.0 of 100 too many to 1.6. But alone it takes exit speed's fit from 2.97 to 1.94, not under 1.8, so I stop as the rule says.** It uncovers a second wrong: our bat's speed by place. With both, 1.48. 🚩 **And MLB's own 2024 and 2025 are 2.84 apart by that same measure, so 1.94 and 1.48 are closer than they look** (Dec 28, 2026; `claude/r24-07b2g1b`; nothing in `js/`)
+
+Folder `tools/lib/audit/r24-07b2g2a/`: `sheet.md` (forms, code, proofs), `arms/`, `jam.patch`, `out/`. Base `g8` (`eb4c1a9b`). Fitted on even games of 2024-25, on the bench of MLB's pitches; read on odd games, 2026, and seasons 104 to 107. All measured unless it says *guess*.
+
+### 1. MLB's shape, and what the price needed
+Share of the swing's most speed kept, fair balls, 10 25 50 75 90; squared up of 100
+
+| Feet inside | MLB | m9 | MLB sq. | m9 less |
+|---|---|---|---|---|
+| -2 to -.8 | .63 .69 .79 .89 .95 | .61 .68 .77 .89 .95 | 47 | -3 |
+| -.4 to 0 | .71 .80 .89 .94 .98 | .72 .81 .90 .95 .98 | 76 | +2 |
+| .3 to .6 | .67 .76 .85 .92 .96 | .69 .79 .88 .93 .97 | 64 | +9 |
+| .6 to .9 | .60 .69 .79 .88 .95 | .62 .74 .84 .92 .96 | 48 | +15 |
+| .9 to 2 | .49 .58 .69 .81 .90 | .51 .65 .77 .87 .93 | 26 | +17 |
+
+- **Height is the key, and nobody had it.** Off the inner edge, high balls (2.9 ft up) are squared up 16 of 100 in MLB, low ones (under 1.9) 49. Ours read +23 and +4. On the outer edge it turns round: MLB 66 high, 33 low.
+- **So one number does most of it: `along.up`,** .63 to 2.82 inches nearer the hands a foot higher. The other seven words were refitted with it. No new form.
+- On odd games the inner third goes from +10.2 to +1.1, off the inner edge from +15.4 to +3.6. By height inside: +23 +19 to +3 0.
+- By hand all four within 1.1 of 100 (were +2.3 to +4.1).
+- 🚩 **`per` went the other way from 578a.** MLB's place slope is .62; averages by location want .15. Held at .62 the fit is as good only by doubling the spread (10 in) and the slope inside (19), which I don't believe. *Told by me in 578a that both belong in one fit: they do, and they disagree.*
+
+### 2. Told, from four scratch seasons (each arm less MLB 2024-25; error in brackets is the change against `g8`)
+| | MLB | g8 | Door 1: price | Door 2: price and bat by place |
+|---|---|---|---|---|
+| **Exit fit, gate 1.8** | | 2.97 | **1.94 (.12), over by .14** | **1.48 (.07), room 4 errors** |
+| 2026's, not gated | | 3.55 | 1.65 | 1.84 |
+| Exit 10 25 50 75 90 | 69.7 80.5 91.5 99.5 104.6 | +.4 +1.0 +.8 +.5 +.4 | -.5 -.3 -.6 -.4 -.2 | -.5 -.3 -.4 -.2 .0 |
+| 95 up | 39.6 | +2.2 | -1.7 (.1) | -1.0 (.1) |
+| Hard flies | 12.2 | +.1 | -1.0 (.1) | -.9 (.1) |
+| Squared up | 65.8 | +4.1 | **+.7** (.1) | +.6 (.1) |
+| outer edge; outer third | 45.3; 67.7 | -3.4; .0 | -2.3; +.8 | -2.3; +.7 |
+| middle third | 75.4 | +3.9 | +1.0 (.2) | +.9 (.2) |
+| **inner third** | 59.6 | +11.0 | **+1.6** (.3) | +1.6 (.2) |
+| **off the inner edge** | 28.6 | +15.8 | **+3.0** (.4) | +3.1 (.4) |
+| Pair gates failed of 60 (2026) | | 11 (9) | 9 (11) | 11 (9) |
+| Misses by kind | | | all within .3 of g8, under 3 errors | the same |
+| Fouls of touched | 51.5 | -.3 | -.3 | -.4 |
+| Fouls off the inner edge | 65.1 | -6.1 | -7.0 (.4 worse, 2 errors) | -7.0 |
+| Launch under 10 | 44.6 | -1.6 | -1.7 | -1.5 |
+| Low balls' middle, right; left | | +3.1; -1.4 | +3.3; -1.1 | +2.8; -.9 |
+| Hitters' spread in exit speed | 2.32 | 1.96 | 1.86 | 1.92 |
+| *Checks:* homers; runs | | 1.29; 4.43 | 1.15; 4.19 | 1.19; 4.26 |
+
+- **No pair gate that passes today fails on 2024-25, either door.** On 2026 two are new with door 1 (cutters' 90th, change-ups' middle), one with door 2 (cutters'), and as many or more go.
+- 🚩 **Runs fall under the 4.3 to 4.6 aim** with either door. *A check, not a target; homers were .56 of 100 fair too many, and now they're short.*
+
+### 3. The second wrong: our bat's speed by place
+- **MLB's bats are fastest low and over the middle (73.3 mph) and slowest high and away (64.9).** Ours at the same spots: -3.5 mph low and middle, +3 at the high corners. In all swings together it cancels: middle -.1. **Ours only slows for reaching off the plate; MLB's slows by height too.**
+- Fair balls come from the good spots, so our fair balls' bat is .4 to .5 mph slow, and the kind jam price hid it.
+- Six numbers mend it on the bench (nothing left over .001). In seasons fair balls' bat goes from -.4 to -.2. **What's left is not place:** inside a hitter, MLB's fair swings run .8 mph over his usual and his misses .5 under; ours hardly differ. *Slow swings miss and foul more in MLB. That belongs to the misses' price, 7b2g3.*
+
+### 4. 🚩 The gate's own ruler
+- Exit speed by year, middle; 95 up: **2024 91.4; 39.4. 2025 92.0; 41.5. 2026 91.4; 39.2** (every fair ball, no filter).
+- By the gate's measure 2024 and 2025 are **2.84** apart, 2025 and 2026 2.36, 2024 and 2026 .75. Luck alone (half a year against the other half) is .78.
+- The arms against each year alone:
+
+| | 2024 | 2025 | 2026 |
+|---|---|---|---|
+| g8 | 4.19 | 2.23 | 3.55 |
+| Door 1 | **1.35** | 3.06 | 1.65 |
+| Door 2 | 1.54 | 2.38 | 1.84 |
+
+- **So 2025 is the odd year, and "2024-25" is a middle no season had.** Both doors sit on 2024 and 2026. Which of the two is better can't be told by this gate; squared up by place can't part them either. *I don't propose moving the gate; I say what it can see. Why 2025 was harder hit isn't known (the bats were .3 faster, the balls livelier besides).*
+
+### 5. Pairs that could cancel
+1. The kind jam price against the slow bat on fair balls (part 3). **Door 1 mends one side alone.**
+2. Four-seamers squared up: +1.8 becomes **-3.8**; sliders, sweepers and cutters stay +3.5 to +5.5, curves -4. By kind the total is right and the kinds aren't. *One price for all kinds can't do both.*
+3. Fouls off the inner edge: 6 to 7 too few, with fair balls too many there. Not mended, a little worse.
+4. The outer edge: too few squared up, -2.3 now.
+5. High inside too many (+3), high away right; low away too few (-7), low and inside too many (+8).
+
+### 6. What stays wrong, named
+Cutters +5.5 squared up; four-seamers -3.8; fouls off the inner edge; balls met very far out (over 40 in) keep .05 to .10 too much; hitters' spread in exit speed (1.9, MLB 2.3); 95 up on 2025's scale.
+
+### 7. Where I stop, and what I'd choose
+- **By the brief's rule: the price alone doesn't get under 1.8. I built no sheet past it as if it did.** Its miss is .14, about one error.
+- **For a ruling: door 2** (my pick, Claude's default). It passes with room, breaks nothing, and mends both sides of a pair instead of one. Its second part is measured on all swings and never saw an exit speed. The code is one word, off by default.
+- *Against it:* it widens A from numbers to a new word; on 2026 it reads .2 worse than door 1; its lead over door 1 comes from 2025.
+
+**Your told numbers and got (door 1; door 2):** fit 1.6 to 2.1: right (1.94), low by .1 (1.48). Squared up +1 to +2.5: too careful (+.7; +.6). Inner third +3 to +7: too careful (+1.6). Homers 1.20 to 1.27: **wrong, 1.15; 1.19.** Pair gates within 2: right. Fouls 50.5 to 52: right (51.2; 51.0). 2026 over 1.8: wrong on door 1 (1.65), right by a hair on door 2 (1.84). **I told nothing before the seasons myself; I should have.**
+
+**Defaults (Claude's):** cells of side by height by kind, 400 balls or more; squared up is .8 of the most, as Savant's; the bat's speed as a plain curve of six numbers; `hit.top`, the off-center loss and the bat's end tried in the fit and left alone (they gave under .1 of the 1.4 left).
+
+**Not sure of**
+- `per` .15 against MLB's .62 (part 1). Exit speed at a given place met is the read it would fail, and past 40 in it does.
+- Whether the runs' fall is right. The flight (7b2h6) and the misses (7b2g3) both move it again.
+- 2025: if it was the ball, exit speed's gate should say which year's ball our game plays with. *That may be the owner's question.*
+
+**Checks:** nothing in `js/`; `gametest.js 1000 7` on the merged tree `7aa3cff8`, all checks passed. Seeds 573 up unplayed.
+
+### 601a. The architect's ruling on 601: accepted as a paper; **neither door is built yet.** The price is found (a high pitch is met nearer the hands: `along.up` .63 to 2.82 in a foot), the inner third's squared-up goes from 11.0 of 100 too many to 1.6, and the other half of the pair is found too (our bat's speed by place). **But the fit wants `per` at .15 where MLB's own read is .62, and it fails the second ruler (speed kept by where the ball is met) past 40 in. A number fitted against a measured one is a cancelling pair by its making.** One more paper settles it before a sheet. The gate is not moved (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`).** Stopping where the price alone missed 1.8 was the rule kept.
+- **Replayed by me on MLB's files (`tools/lib/audit/r24arch/yr601.py`, `out/yr601.txt`):**
+  - **2025 was hit harder in every month.** Fair balls' exit speed 10 25 50 75 90: 2024 68.5 80.0 91.2 99.3 104.5; **2025 68.8 80.4 91.9 100.0 105.1**; 2026 68.1 79.9 91.1 99.2 104.3. 95 up of 100: 39.0, **41.1**, 38.7 (by month 2025 is 1.0 to 3.1 over both others, March to September).
+  - **It isn't the bats (measured):** swings' mean bat speed 70.67, 70.99, **71.27**; fair balls' 71.29, 71.62, 71.87. 2026's bats are the fastest and its balls are hit as in 2024. *So 2025's extra is the ball or the tracking, not the swing: the session's "the bats were .3 faster" doesn't carry it.*
+  - Homers of 100 fair balls: 4.40, 4.54, **4.49**: 2026 leaves as often as 2025 on slower balls. *To the flight check (7b2h6): 2026's ball carries farther for its speed, or its mix of launch differs.*
+  - **MLB's bats do slow by height:** mean of swings low, middle, high: away 68.8 70.1 68.5; over the middle 71.8 72.4 69.7; inside 71.6 71.8 68.5. The session's part 3 holds.
+- **The gate (exit speed's fit 1.8 on 2024-25):** MLB's own 2024 and 2025 stand 2.84 apart on it, and luck alone is .78. **Not moved and not set aside.** *Claude's default, flagged to the owner, who gave me the choice of years by how much they move (Dec 23): from now it is read against each year alone beside the pool, and no finding may rest on 2025 alone. Which year's ball the game plays with is decided where the totals are set, not here.* Door 1 against the three years alone: 1.35, 3.06, 1.65; door 2: 1.54, 2.38, 1.84; `g8`: 4.19, 2.23, 3.55. **Both doors stand on 2024 and 2026, where today's bat stands on 2025 alone. That is the real gain, and the gate as written half hides it.**
+- **Why no build yet:**
+  1. **`per`.** 578a named `per` .753 against MLB's .62; the fit now wants .15, and with it held at .62 it fits only with a spread and a slope the session doesn't believe. **The form lacks something, and the fit pays for it with `per`.**
+  2. **The second ruler fails.** Speed kept by where the ball is met: past 40 in ours keep .05 to .10 too much. Squared-up by where the pitch is and speed kept by where it is met must both hold.
+  3. **A new pair by kind:** four-seamers squared up go from +1.8 to -3.8 while cutters, sliders and sweepers stay +3.5 to +5.5 and curves -4. *Guess, to test: where along the bat the ball is met goes with how deep it is met, and that goes with the timing m9 just changed (a fastball met deep is met nearer the hands; a slow pitch met out front, farther out). m9's `reach` by kind was fitted beside the old `along.up`.*
+  4. Fouls off the inner edge 7 of 100 too few (a little worse); hitters' spread in exit speed 1.9 against 2.3 (a little worse).
+  5. The session told nothing of its own before the seasons, as it says.
+- **Door 2 is right in kind** (both halves of the pair; its second half measured on all swings and never shown an exit speed) and is what gets built if the next paper clears 1 to 3.
+- **Told (596a) and got:** fit 1.6 to 2.1: right for the price alone (1.94), low for both (1.48). Squared up +1 to +2.5: too careful (+.7). Inner third +3 to +7: too careful (+1.6). **Homers 1.20 to 1.27: wrong (1.15; 1.19).** Pair gates within 2: right. Fouls: right. 2026 over 1.8: wrong on door 1, right by a hair on door 2. *I told the homers as if the bat's part were a third of the excess; it was more than all of it.*
+- 🚩 **Checks, not targets, but said plainly:** with either door homers fall to 1.15 to 1.19 a team-game (band 1.10 to 1.19) and **runs to 4.19 to 4.26, under the aim of 4.3 to 4.6.** Nothing is tuned for it. The flight, the misses' price, the infield and the chop each move runs again; they are read together when 7b2's levers go on.
+- **Next: paper 7b2g2b (brief `07b2g2b-per.md`, report 604), the bat session.**
+- **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
 ## 598. Step 7b2f6i: the infield's two rulers get their controls; the 11 of 1,000 (paper). **The 11 is found: half was a ruler's edge, and it sits in every reading of our seasons' balls through against MLB's.** MLB's launch angles are whole degrees, so "under 10" stops at 9.5; ours ran to 10. **With the edge right our seasons let 198 of 1,000 through, not 205 (MLB 194), and outs are 71.6, not 71.0 (71.9).** **The plays run again is remade and reads 0 on our own plays** (charged by Savant's shares; within .3 at all three), lost balls or not. 🚩 **But a known difference reads small, by as much as 1.8 of 100, more than the mark I set allows, so I have read MLB on neither ruler and tossed no point.** Your ruling is asked in part 2 (Dec 28, 2026; a cloud session on `claude/r24-07b2f6`; paper, nothing in `js/`)
 
 Measured unless marked *guess* or *sum*. P0, *through* as in 588; *today's* is today's legs. Two sets of years: 2024-25; 2026. The marks were written and pushed before measuring (`plan.md`).
@@ -28387,3 +28497,16 @@ Part 3 runs only if both rulers' controls passed.
 
 ### 9. Checks and how to read it again
 Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all checks passed. `node tools/test.js`: 402 passed; the boot check passed. In `tools/lib/audit/r24-07b2f6/`: `man.py MAKE`, `unblur.py`, `same.sh 12 ARM:WORLD` (worlds `Ud Un` P0's, `Wd Wn` today's, `Xd Xn` exact, `Kd Kn` MLB's, made and not tossed), `zero.py`, `known.py`, `cellctl.py`, `eleven.py`, `rest.py`; tables in `out/i-*`.
+
+### 598a. The architect's ruling on 598: accepted. **Both of the infield's rulers now read zero on our own plays, with Savant's lost balls on or off; a known difference reads small (three quarters or more of itself), which can hide a miss and can't make one. So both may carry their gates, tightened by what they hide: 1.1 of 100 for 1.5, 4 cells for 6.** And half of "our seasons let 11 of 1,000 more through than the bench" was a ruler's edge (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`).** Stopping at the failed control and asking was right.
+- **The plays run again, remade (his ball against his ball; each play answered by its own 12 replays; charged by Savant's shares):** zero on P0's and on today's own plays within .3 at third, short and second in both sets of years (mark .5); with Savant's loss put on, moved by .1. **A known difference, the two legs laid on the same plays:** true -3.8 -2.6 -3.4, read -3.0 -2.4 -2.5 (2026: -3.3 -2.2 -3.2, read -3.4 -2.2 -2.6): .74 to 1.0 of itself. *Charged to the nearest, third fails its zero (+.6 to +1.2): not used.*
+- **The 66 cells:** zero 0 to 1.8 (mark 3); Savant's loss adds nothing, **so 588's 12 to 16 wasn't too harsh;** a known difference reads 16 to 17 for 20 to 25: about three quarters.
+- **My ruling on the gates:** a ruler that reads three quarters of a difference turns a gate of 1.5 into one of 2.0. **Tightening to 1.1 and to 4 cells keeps the gates what they were meant to be; nothing is loosened, and the gates' meaning is the first try's** (charter 5.11 R2). Third is read by Savant's shares only. *Named risk: the shrinking needn't be even across the field; a miss in one place can hide better than in another. The reads by feet aside and by speed stand beside the gates for that.*
+- 🚩 **The edge (measured, with one guess in it).** MLB's launch angles are whole degrees (checked by me: every one of 372,000 fair balls in our files, and Savant's own game feed for one game too). If they are rounded to the nearest, "under 10" in MLB stops at 9.5 where ours ran to 10, and those half-degree balls go through 603 times of 1,000. **With the edge right, g4's seasons let 198.5 of 1,000 low balls through, not 205 (MLB 194); outs 71.6 of 100, not 71.0 (71.9); infield hits 69.0, not 68.4.** *If the angles are cut down instead of rounded, the edge is nothing and the 6 comes back. I looked for a way to tell on our files (how scorers call ground balls by written angle: 48 of 100 at 8 degrees, 31 at 9, 21 at 10: smooth, so it can't tell) and found none. **It goes to the outside question on Savant's records.** Until then both readings are carried.*
+  - **Every reading of ours against MLB's cut on launch may have it** (low balls under 10; the bat's "launch under 10"; hard flies 20 to 40; flies caught at 28 to 50). **Each session is told to check its own readers and say what moves.**
+- **The rest of the 11 (measured):** finer direction and launch-with-direction, the bat's (too many low balls from -10 to +6 degrees: 45 to 54 of 1,000 each 4 degrees against MLB's 43 to 50; too few past 26 to the right and at the left line); the field's own answer to the same ball differs by .5 to .8 of 1,000. **So the bench and our seasons agree about the field; what differs is the balls the bat sends it.** To 7b2g4 with 596's scatter.
+- 🚩 **Against building the infield now (measured):** with the edge right, P0 on our seasons' balls lets 222 of 1,000 through and outs fall to 68.6, where today's legs give 202 on the same bench. *The backhand and the later step at .57 aren't in P0; Q0 has them.*
+- **Told and got (the session's):** zero within .5: right by shares; the loss moving it by .4 to .8: wrong (.1); the edge: nobody thought of it.
+- **Next, the same session, part 3 as the brief has it, with this ruling:** toss Q0 (named and pushed before this ruling: P0, the later step at .57, the backhand .031 s and 2.8 times, door, `edge`, hot ball) once on both rulers, gates 1.1 and 4 cells, both sets of years; and on the working bat's seasons (`g8.json`), through, outs, infield hits, with the launch edge right and beside it as it was. **A point that meets the gates and makes our seasons worse isn't a sheet. No second point.**
+- **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.

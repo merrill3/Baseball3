@@ -1,0 +1,16 @@
+diff --git a/js/core/pitch.js b/js/core/pitch.js
+index e31f7835..d19cba59 100644
+--- a/js/core/pitch.js
++++ b/js/core/pitch.js
+@@ -500,7 +500,10 @@
+       W.reach * Math.pow(Math.max(0, B3.data.zoneEdge(pitch.x, pitch.z) + W.near), W.pow) + (two ? W.two : 0);
+     const over = (y) => Math.exp(W.own * (hitter.steady || 0)) * (W.up[i] + y - W.tail * Math.pow(Math.max(0, -y - W.tip), W.bend));
+     const dv = over(S.batSd * z - lost) + hand(w, pitch, 'swing');
+-    const bat = hitter.batSpeed + dv;
++    // 7b2g2a (SWING.slow.place, left out: off): MLB's bats are fastest on a pitch low and over the middle and slower high and away, whatever the swing:
++    // mph by feet inside (a) and feet over 2.2 (h): at + a, a^2, h, h^2, a x h. Not a harder or softer swing, so `dv` (climb, misses, hard) doesn't see it.
++    const V = W.place, vi = V ? clamp(w.bats === 'R' ? -pitch.x : pitch.x, -1.5, 1.5) : 0, vh = V ? clamp(pitch.z - 2.2, -1.4, 1.8) : 0;
++    const bat = hitter.batSpeed + dv + (V ? V[0] + V[1] * vi + V[2] * vi * vi + V[3] * vh + V[4] * vh * vh + V[5] * vi * vh : 0);
+     // R2.4 steps 4b10d and 4b10f (SWING.pass, [fastballs, slow pitches]): since his timing decides many of the misses (SWING.mistime, below), what
+     // decides the rest is `share` of the *where* error's middle, moved `mid` inches up, and a spread that differs more from place to place (its
+     // size against the group's usual `sd`, to the power 1 + wider) and from hitter to hitter (the hitter's part, e.own, to the power `own`).
