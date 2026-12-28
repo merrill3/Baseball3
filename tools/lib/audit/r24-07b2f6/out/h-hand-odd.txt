@@ -1,0 +1,13 @@
+===== (2024, 2025) HALF=1 plays 14918 backhand past 4 ft 5608
+  none   K 0 misfit 11535.4 | later 0.86 | backhand s  | no-outs times  | at1 0.066 fall 4.80 past 0.48 edge 0.201
+  one    K 0 misfit 11428.0 | later 0.34 | backhand s +0.070 | no-outs times  | at1 0.072 fall 5.00 past 0.46 edge 0.207
+  one    K 1 misfit 11345.6 | later 0.39 | backhand s +0.054 | no-outs times 2.67 | at1 0.072 fall 5.04 past 0.48 edge 0.120
+  man    K 1 misfit 11326.7 | later 0.36 | backhand s +0.096 +0.051 +0.038 | no-outs times 2.72 | at1 0.070 fall 4.78 past 0.46 edge 0.122
+  foot   K 1 misfit 11359.5 | later 0.43 | backhand s +0.024 | no-outs times 2.90 | at1 0.074 fall 4.99 past 0.49 edge 0.113
+  oneft  K 1 misfit 11345.0 | later 0.39 | backhand s +0.057 -0.003 | no-outs times 2.66 | at1 0.072 fall 5.05 past 0.48 edge 0.121
+  man    K 3 misfit 11298.9 | later 0.36 | backhand s +0.095 +0.039 +0.042 | no-outs times 2.78 3.71 1.90 | at1 0.071 fall 4.80 past 0.46 edge 0.123
+  none   K 1 misfit 11385.6 | later 0.86 | backhand s  | no-outs times 3.73 | at1 0.068 fall 4.92 past 0.47 edge 0.094
+no-outs among balls he had: the batter's seconds left after a plain throw (sprint; 1 s to get it away; 115 ft/s): logit on side, seconds to spare, that slack
+  3B side alone odds times 2.77 (2.27 to 3.37) | with the slack held odds times 2.81 (2.39 to 3.31) | backhand: throw 140 ft, slack 0.92 s, no out 14.6; forehand: throw 130 ft, slack 0.93 s, no out 8.5
+  SS side alone odds times 2.88 (2.54 to 3.26) | with the slack held odds times 2.86 (2.40 to 3.40) | backhand: throw 132 ft, slack 0.72 s, no out 14.3; forehand: throw 118 ft, slack 0.78 s, no out 6.5
+  2B side alone odds times 3.08 (2.59 to 3.65) | with the slack held odds times 2.43 (1.94 to 3.05) | backhand: throw 90 ft, slack 1.05 s, no out 9.1; forehand: throw 77 ft, slack 1.17 s, no out 3.7
