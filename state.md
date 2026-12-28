@@ -23584,8 +23584,6 @@ It retires what 547 listed. It refits the eight reaches (.88 to 1.36 of today's)
 
 **What I'd build:** ten numbers, two of them bounded by something published; four old rules go (soft short throws, the charging bonus, the batter's own margin at third, the tag-up's needed odds). In two steps, each holding both sides of the pair. **On 2026 its misses are a seventh of ours** (76 against 554, a sum of squared misses). *The three numbers of the choice never saw 2026; the clocks' sizes were rounded with both year sets in view.*
 
-🚩 **What it doesn't do.** (1) First to home on a double: 57 of 100 in our seasons (MLB 43); it was 50. **It gets worse.** (2) Doubles 1.31 a team-game (from 1.42; MLB about 1.58) and triples .056 (from .090; MLB .137). Our clock sends the batter to second right on MLB's own balls, so the shortage is in the balls and the field, and this lays it barer. (3) Low drives to the gaps: on MLB's balls the batter goes to third 2 to 4 times too often. **No cause found: I think the carom off the wall, and that is a guess.** (4) Double plays down .032.
-
 🚩 **What it doesn't do.** (1) First to home on a double: 57 of 100 in our seasons (MLB 43); it was 50. **It gets worse.** (2) Doubles 1.31 a team-game (from 1.42; MLB about 1.58) and triples .056 (from .090; MLB .137). **Corrected in part 7:** part of this is the build's own doing. As the game would play it, it sends the batter to second 23 to 24 of 100 times on MLB's own balls (MLB 26, ours now 26 to 27). (3) Low drives to the gaps: on MLB's balls the batter goes to third 2 to 4 times too often (with the fit's luck; see part 7). **No cause found: I think the carom off the wall, and that is a guess.** (4) Double plays down .032.
 
 ### Part 1. Every kind of play on our clocks as they stand
@@ -23838,7 +23836,6 @@ c1 less c0: runs -0.099 (0.042), singles +0.108 (0.013), doubles -0.104 (0.011),
 
 **Told and got:** runs -.10 to -.20: **-.10 (.04)**, right at the edge. Doubles -.05 to -.10: **-.10**. Triples up .01 to .04: **wrong way, -.034.** Double plays up .02 to .05: **wrong way, -.032 (.009)**; the cause is the table's last row (`out/dp.txt`). First to home about 45: **no, 57.** *What I told before any toss, scored line by line, is in `plan.md`: about half right.*
 
-
 ### Part 7. Added after the merge: on `g3`, and a correction (Dec 28, 2026)
 **Everything above was measured on `fin0`.** 560 has since built the outfield (`g3`, spots by position), so I merged the work branch and read it again on `g3` (12 tosses; the lever on `g3` is `arms/c3.json`; seeds 104 to 107). 541 to 544 were read in 560, not played, and nothing is fitted to them.
 
@@ -23947,7 +23944,7 @@ Published runs: [MLB.com's Statcast records](https://www.mlb.com/news/speediest-
 3. **The infield's choice with two on** (550 point 5 again) goes with the infield's second pass.
 4. **An outside question, if you want one:** why a throw home costs .4 s more than one to third.
 
-**Prompt for the next session:** *"Diamond Dash, step 7b2r5: build the runner's clock. Read `state.md` 561 and its ruling, `tools/lib/audit/r24-07b2r4/gates.md` and `clock62.py`. Build `BALL.clock` in `js/` as one lever, off by default (checksum `7aa3cff8` with it off), step 1 (caught flies) then step 2 (hits), never one side alone. Commit the gates before scoring, use fresh seeds the architect names, and tell doubles, triples, double plays and runs beside MLB's. Don't tune first to home on a double or the gaps' triples."*
+**Prompt for the next session** (changed by part 7: step 1 only)**:** *"Diamond Dash, step 7b2r5: build the runner's clock on caught flies. Read `state.md` 561 and its ruling, `tools/lib/audit/r24-07b2r4/gates.md` and `clock62.py`. Build `BALL.clock` in `js/` as one lever, off by default (checksum `7aa3cff8` with it off), step 1 (caught flies) only; base `g3`; step 2 (hits) waits for part 7's question. Commit the gates before scoring, use fresh seeds the architect names, and tell sacrifice flies, double plays and runs beside MLB's."*
 
 **Branch:** `claude/r24-07b2r4`. Nothing merged; no pull request.
 
@@ -24554,3 +24551,171 @@ Published runs: [MLB.com's Statcast records](https://www.mlb.com/news/speediest-
 - **Told before 7b2r4c:** with one exchange free for both bases it comes out .7 to 1.0 s; home less third falls from .38 to .10 to .25; second to third on routine flies with the runner on the bag asks .4 to .7 s more of the defense than all plays do; made-up runners with third at +.5 come back within .15 (so the fit itself isn't the whole reason; 5 in 10); on hits .0 to .15 of the pick-up's .33 is left.
 - **Faults that cancel, if it holds:** no exchange after a catch against a runner from second who starts later or asks more than ours; and on the throw home the turn (551) and the fitted .42 standing in for the exchange.
 - **Order now:** 7b2r4b, then **7b2r4c** (the same session), and 7b2f6 (the infield) on paper · 7b2g1h (the bat's last paper pass) at the next free seat · 7b2r5, the runner's clock, built · 7b2f5 · 7b2o · the infield's third pass · the bat's last try · **7d, Deception** and 7b2p3 with the pitch steps · the rest of the map.
+
+## 566. Step 7b2r4b: the ball off the ground, read again on g4 (paper). None of the .33 s was the ball's: it reads .36 on g3 and .36 on g4. One number holds for every kind of ball. Part 7's miss is still there: the batter goes to second too seldom on low balls down the lines. The clock as a whole makes about a third of the build's shortage of doubles and triples; the rest is there without it (Dec 28, 2026; a cloud session on `claude/r24-07b2r4`; paper and a scratch copy, nothing in `js/`)
+
+**The three answers.**
+1. **How much of the .33 was the ball's? None that I can measure.** The same plays, the same draws: +.36 s on g3 (.01, from 4 re-draws), +.36 (.02) on g4; 2026 alone +.37 (.03). The mended hop does bring hard grounders to the outfielder later (100 mph and up: .05 s in the middle, .15 at the 90th), but balls that land in the outfield come .03 s sooner, and there are nearly twice as many.
+2. **What is it on g4?** **Keep .33, one number** *(measured: .36 and .37 alone; .34 and .32 when fitted with the flies, the throw home and the turn).* No split by kind does better on 2026.
+3. **Is part 7's miss still there? Yes, the same size:** .27 s (2026: .26), against .29 and .28 on g3. It sits on low balls at the lines, .69 s under 10 degrees and .44 s from 10 to 20. **The hop isn't its cause, and I haven't found the cause.**
+
+🚩 **For the architect, before step 2:** the build costs 114 extra-base hits a thousand team-games. The rest of our shortage, about 210, is there without the clock and is mostly balls hit 20 degrees up.
+
+### Part 1. The pick-up, by the kind of ball
+**Measured.** First to third and second to home on singles with two out (nothing else is missing there, 561), 561's way: its error, turn, start and throw held, the pick-up and the luck free. Fitted on 2024 and 2025; 2026 apart. In brackets its error, from 12 re-draws of the plays. "Left over" is the 10th and 90th of what one play still differs by, luck included, so it is wide for every row. MLB's balls through our field, 12 tosses, Denver and Montreal out.
+
+| Seconds more than ours | Plays 24-25 | g3 | **g4** | Left over, 10th 90th | **2026, g4** |
+|---|---|---|---|---|---|
+| **All** | 5,980 | .36 | **.36 (.02)** | -.53 1.26 | **.37 (.03)** |
+| Grounder through the infield | 2,085 | .46 | .44 (.02) | -.46 1.33 | .40 (.04) |
+| Lands in the outfield | 3,895 | .30 | .32 (.03) | -.58 1.21 | .36 (.03) |
+| Under 80 mph | 1,154 | .25 | .29 (.04) | -.60 1.19 | .34 (.05) |
+| 80 to 90 | 1,089 | .27 | .27 (.05) | -.63 1.17 | .35 (.05) |
+| 90 to 100 | 1,739 | .38 | .37 (.03) | -.53 1.27 | .36 (.04) |
+| 100 up | 1,998 | .46 | .45 (.02) | -.45 1.34 | .41 (.05) |
+| The lines (38 degrees out) | 363 | .50 | .40 (.08) | -.69 1.49 | .67 (.15) |
+| The rest | 5,617 | .36 | .36 (.02) | -.53 1.26 | .37 (.02) |
+| Left | 1,846 | .25 | .25 (.05) | -.64 1.15 | .32 (.06) |
+| Center | 1,966 | .45 | .45 (.03) | -.45 1.35 | .40 (.04) |
+| Right | 2,168 | .37 | .37 (.02) | -.52 1.27 | .38 (.03) |
+
+**One number or by kind? One.** Each rule fitted on 2024 and 2025, then read on 2026 (points of log likelihood over one number; in brackets the error):
+
+| Rule | 24-25 | **2026** |
+|---|---|---|
+| More with exit speed (.05 s a 10 mph) | +6.2 | **-2.3 (2.3)** |
+| Through the infield or landing | +5.6 | **-.8 (2.1)** |
+| The lines apart | 0 | **0 (.3)** |
+| Left, center, right | +9.5 | **+.2 (3.0)** |
+
+*Center reads highest and left lowest in both sets, so there may be something real under a tenth of a second. It isn't enough to build.*
+
+**With no luck added the pick-up reads smaller:** +.24 (2026: +.25) matches the two-out share. So .33 is right only with the luck beside it, and the seasons are the judge: with .33 they give first to third 33 (MLB 34) and second to home 73 (71). *Measured. That is why I keep .33 and don't go to .36.*
+
+### Part 2. The batter to second, as the game plays it
+**On MLB's own balls, no luck added** (none on base; tries of 100; 24-25, then 2026). "Missing" is the seconds that would match MLB.
+
+| | MLB | The build, g4 | Missing, g4 | Missing, g3 | Ours now, g4 |
+|---|---|---|---|---|---|
+| Under 10 degrees | 12, 12 | 7, 7 | .56, .52 | .54, .51 | 9, 9 |
+| 10 to 20 | 28, 26 | 26, 25 | .22, .18 | .33, .28 | 28, 27 |
+| 20 up | 46, 47 | 47, 46 | -.02, .08 | -.02, .06 | 51, 50 |
+| **All** | **26, 26** | **24, 23** | **.27, .26** | .29, .28 | 26, 26 |
+| **Under 10, lines** | **77, 74** | **48, 48** | **.69, .63** | .69, .63 | 60, 59 |
+| **10 to 20, lines** | 79, 77 | 70, 69 | .44, .37 | .49, .42 | 75, 75 |
+| 20 up, lines | 65, 70 | 68, 70 | -.10, .03 | -.09, .02 | 77, 78 |
+| Gaps, under 10 | 4, 4 | 2, 2 | .57, .55 | .55, .52 | 3, 3 |
+| Gaps, 10 to 20 | 19, 18 | 20, 18 | -.08, -.13 | .15, .11 | 21, 20 |
+| Gaps, 20 up | 45, 44 | 45, 43 | .03, .07 | .00, .04 | 47, 46 |
+
+- **The mended hop took the gap balls from 10 to 20 degrees off the list.** It did nothing at the lines.
+- **A pick-up that grows with exit speed doesn't mend it:** .27 s missing becomes .28.
+- **It is there without the clock too** (60 against 77 under 10 degrees). The build makes it worse; it didn't make it.
+- **Where the ball is had, no cause but a hint:** on those balls our outfielder has it 247 286 327 ft from home (10 50 90), MLB's mark is 186 265 319. *Savant's mark is where the ball was touched or fielded, and I can't tell which.* Even on balls MLB marks 150 to 210 ft out, its batter goes 69 of 100. **My guess, untested:** the ball off the stands beside the line, or an outfielder who starts farther from the line than ours. For 7b2f5.
+
+**In our own seasons** (104 to 107, Montreal out; no luck). Of 100 hits in play, how many went for extra bases; in brackets extra-base hits a thousand team-games. *This counts infield hits and men on, so its rates aren't the table's above.*
+
+| | MLB 24-25 | MLB 2026 | **g4, clock** | g4 | g3, clock | g3 |
+|---|---|---|---|---|---|---|
+| Under 10 | 10 (308) | 9 (278) | **8 (232)** | 9 (268) | 8 (246) | 9 (298) |
+| 10 to 20 | 28 (733) | 26 (688) | **28 (699)** | 30 (728) | 27 (670) | 29 (725) |
+| 20 up | 47 (674) | 47 (683) | **39 (456)** | 43 (506) | 38 (454) | 42 (494) |
+| **All** | 24 (1715) | 24 (1649) | **21 (1387)** | 23 (1501) | 20 (1370) | 22 (1517) |
+| **Under 10, lines** | 60 (232) | 59 (215) | **41 (181)** | 47 (206) | 40 (191) | 47 (226) |
+| 10 to 20, lines | 78 (342) | 77 (322) | **69 (345)** | 75 (361) | 67 (334) | 74 (368) |
+| 20 up, lines | 66 (218) | 68 (230) | **57 (179)** | 67 (213) | 55 (173) | 64 (201) |
+| All gaps | 17 (682) | 16 (651) | **14 (514)** | 15 (537) | 13 (503) | 14 (537) |
+
+- **Of 328 extra-base hits missing with the clock, 114 are the clock's and 214 aren't.** 168 of those 214 are balls 20 degrees up.
+- 🚩 **Balls 20 degrees up are the field's or the ball's, not the runner's:** on MLB's own balls the batter's rate there is right (47 against 46); on ours it is 39 against 47. *So our high balls that fall are a different set from MLB's: 560a's question, and 7b2f5's.*
+
+### Part 3. The other running plays in seasons
+| Tries of 100 (outs of 100 tries) | MLB | **g4, clock** | g4 | g3, clock |
+|---|---|---|---|---|
+| First to third | 34 (2.0) | **33 (4.6)** | 59 (3.4) | 33 (4.3) |
+| by outs | 29 30 42 | **26 25 45** | 55 54 66 | 25 24 46 |
+| by field | 16 37 45 | **16 35 47** | 34 66 74 | 16 35 46 |
+| under two out, ground and air | 33 27 | **31 20** | 69 40 | 30 19 |
+| Second to home | 71 (3.1) | **73 (2.0)** | 81 (1.7) | 73 (2.1) |
+| by outs | 47 60 93 | **40 60 98** | 66 72 96 | 42 61 98 |
+| First to home, a double | 43 (7.1) | **57 (6.6)** | 50 (3.5) | 55 (6.3) |
+| Home on a fly | 82 (2.3) | **81 (1.0)** | 77 (2.9) | 81 (1.1) |
+| Third on a fly | 31 (3.7) | **34 (.7)** | 34 (5.0) | 34 (.6) |
+
+A team-game, g4 with the clock less without: runs -.095 (.023; 4.22 from 4.31), singles +.146 (.015; 5.26), doubles -.085 (.012; 1.325 from 1.410), triples -.031 (.004; .059 from .090), double plays -.014 (.003).
+
+**Second to home with none out is now 7 short** (40, MLB 47): it was 5 on g3, and gate J3 allows 6. **A miss, by one.**
+
+### Part 4. What else of the clock moves on g4
+- **The throw home:** no. +.44 (.02), 2026 +.47 (.03); on g3 +.44 both.
+- **The turn at a base:** can't say. .34 and .42, on g3 .37 and .51. On made-up plays with .45 in them the fit gives back .45 to .56, so a tenth is within what it can miss by. *Leave it.*
+- **The wait from second under two out: a little less.** On balls in the air (10 to 32 degrees) MLB's runner asks .05 to .10 s less than on g3 (errors .03 to .05 a cell); none or one out, most cells the same way. **I'd build +.40 where 561 had +.45.** *Measured on paper; not played. It should bring some of the 7 back.*
+
+### Part 5. Faults that cancel
+- **561's pairs:** the hop changes none I read again (the start and the turns against the early throw; the pick-up against `ofEffort`). **Not read here:** the infield taking the lead runner against a quick lead runner. Grounders now reach infielders later too, so that one belongs with 7b2f6.
+- 🚩 **A new pair: ours goes to second 26 of 100 on MLB's balls, exactly MLB's 26, by two faults.** Too seldom at the lines on low balls (60 against 77), too often at the lines on balls 20 up (77 against 65). The clock mends the second and bares the first. *A gate on the total alone would pass today's game and fail the build.*
+
+### What step 2 of 7b2r5 (hits) should be built with
+| Number | Build | |
+|---|---|---|
+| The ball off the ground, over a caught one | **+.33 s, one number** | measured, g4; .32 to .37 |
+| The outfielder's full arm on hits | in | measured (561) |
+| A turn at each base | .33 s | measured (561: two published runs); our fit can't sharpen it |
+| Start's shape | .74 s | measured (561, 561a) |
+| Already moving at contact | 5 ft/s | **a guess**: our own number |
+| Error, two out; under two out | .20; .50 | measured (561), not re-fitted |
+| Care, the batter's third | +.30 s | measured (561), not re-fitted |
+| Wait from second, in the air | **+.40 s** (was .45) | measured on paper; **not played**; why he waits is a guess |
+| Grounder in front; other grounders | .65 s sooner; .5 s to see it through | measured (561), not re-fitted |
+| Throw home | +.42 s | the size measured; **the cause a guess** (outside question 8) |
+
+**What it would still miss (hold the build to this list; none of it to be tuned away):**
+1. **Low balls at the lines:** under 10 degrees 41 of 100 hits for extra bases (MLB 60); on MLB's balls the batter goes 48 of 100 (77). No cause found.
+2. **Balls 20 degrees up:** 39 of 100 hits for extra bases (47). Not the runner's.
+3. **Doubles 1.33 a team-game (about 1.58), triples .06 (.14).** About a third of the shortage is the clock's.
+4. **First to home on a double: 57 (43).** Today's 50 is nearer.
+5. **First to third under two out on balls in the air: 20 (27); outs 7 to 8 of 100 tries under two out (2 to 3).**
+6. **Second to home, none out: 40 (47); two out: 98 (93).**
+7. **Outs on a fly to third: .7 of 100 tries (3.7).** Step 1's, listed so it isn't lost.
+
+**Read the batter's second by launch and by the lines, never the total alone.**
+
+### Told and got
+Scored line by line in `r24-07b2r4b/plan.md`. **The main one was wrong:** I said .28, with .05 of it the ball's. I also had the exit-speed trend backwards and grounders low (.20; it is .44). The seasons, the batter's rates and the lines came as told.
+
+### Decisions (each Claude's default)
+1. **.33 stays, not .36:** the fit with everything in it says .32 to .34, and the seasons are right with it.
+2. **One number,** though the hardest balls read a tenth more: no split held on 2026.
+3. **The wait to +.40;** nothing else re-fitted, since nothing else moved by more than its error.
+4. **The lines' cause isn't chased here:** it needs what the ball does beside the line, which is 7b2f5's.
+5. *A slip caught on the way:* my season table first put home plate at Savant's (125.42, 198.27). The project's (126, 205) is right: with it 1.3 of 100 low hits read past 45.5 degrees, with the other 8.4. Only the corrected table is kept.
+
+### Not sure of
+- **The pick-up and the luck lean on each other** (.24 with none, .36 with .7 s of it). The seasons say .33 plays right; they don't prove it is an outfielder's third of a second.
+- **The lines on singles are thin and biased:** most balls there are doubles, so the singles left are the quick ones. Their .40 says little.
+- **Four seasons a side;** rates by launch and line are good to about 1 of 100.
+
+**Checks:** paper only. `gametest.js 1000 7`: all checks passed, checksum `7aa3cff8` (the tree, and the scratch copy with the lever off); boot check passed; `test.js`: all tests passed (387). `calibrate.js` and `seasontest.js` not run (the game is unchanged).
+
+**How to read it again:** `tools/lib/audit/r24-07b2r4b/` (each tool's first line says how; what they printed is in `out/`): `pick66.py` part 1, `one66.py` one number or not, `second66.py` and `where66.py` part 2 on MLB's balls, `sea66.py` part 2 in seasons, 561's `season61.py`, `joint2.py`, `wait61.py` parts 3 and 4. Arm: `arms/c4.json`.
+
+**Next (the architect's to order):** the clock's step 2 can be built with the table above once step 1 is. The lines and the high balls go to 7b2f5.
+
+**Prompt for the next session:** *"Diamond Dash: rule on `state.md` 566 (7b2r4b, the pick-up on g4). Read its table 'What step 2 should be built with' and the seven misses under it; put both into 7b2r5's brief, and give 7b2f5 the low balls at the lines and the balls 20 degrees up."*
+
+**Branch:** `claude/r24-07b2r4`. Nothing merged; no pull request.
+
+### 566a. The architect's ruling on 566: accepted as measured. The pick-up stays +.33 s, one number; none of it was the ball's, so one of my reasons for holding the build was wrong. The low balls at the lines have no cause yet and go to 7b2f5 (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`).** *Not replayed by me: the plays and the scratch lever are the session's. I read the tables against 561's and against each other; they agree (g3's rows are 561 part 7's).*
+- **The measure:** an outfielder picking a ball up off the ground takes .36 s more than ours on g3 and .36 (.02) on g4; 2026 alone .37 (.03); .32 to .34 fitted with everything else. **One number:** by exit speed, through the infield or landing, the lines, or the field, no split does better on 2026 than on the years it was fitted on. Whole spread of what is left a play: 10th -.53, 90th +1.26 s (luck in it).
+- **My reasons, scored.** 561a held step 2 because the .33 was fitted on a ground being re-measured, and 561b said the low ball down the line "fits" that. **Both wrong:** none of the .33 was the ball's, and the hop does nothing at the lines (.69 s missing under 10 degrees there, on g3 and g4 alike). *The check was cheap and the hold cost nothing (step 1 waits on the throw anyway), but the reason was mine and it was wrong.* The hop did mend one cell: gap balls from 10 to 20 degrees (.15 s missing to none).
+- 🚩 **Faults that cancel, new:** the batter goes to second 26 of 100 on MLB's balls, exactly MLB's 26, by two faults: too seldom on low balls at the lines (60 against 77), too often at the lines on balls 20 degrees up (77 against 65). **From here the batter's second is gated by launch and by lines against gaps, never by the total.**
+- **Where the missing extra-base hits are** (a thousand team-games, g4 with the clock, against MLB's 1,715): 328 short; **114 are the clock's, 214 are there without it, and 168 of those are balls 20 degrees up**, where the runner is right on MLB's balls (47 against 46) and wrong on ours (39 against 47): *our high balls that fall aren't MLB's set.* To 7b2f5, with 560a's rows.
+- **The low balls at the lines, a hint only:** our outfielder has them 247 286 327 ft from home (10 50 90); MLB's mark reads 186 265 319, and even on balls marked 150 to 210 ft MLB's batter takes second 69 of 100. *Whether Savant's mark is where the ball was touched isn't known. No cause; 7b2f5's first question (the corner, the stands beside the line, where the corner outfielder starts).*
+- **One number changed for the build:** the wait from second on a ball in the air +.40 s (was .45); measured on paper, not played.
+- **Named misses step 2 is held to** (566's seven): low balls at the lines 41 of 100 for extra bases (60); balls 20 up 39 (47); doubles 1.33 and triples .06 (1.58, .14); first to home on a double 57 (43); first to third in the air under two out 20 (27), outs there 7 to 8 of 100 tries (2 to 3); second to home, none out 40 (47; gate J3 missed by one) and two out 98 (93); outs on a fly to third .7 (3.7).
+- **Read with 569:** the throw home's +.44 doesn't move on g4, and "the throw home +.42" in 566's build table is not what step 1 gets: 7b2r4c first.
+- **A fault of mine on the work branch, found by the session:** two tools of 561 (`r24-07b2r4/t1.py`, `field61.js`) were left holding merge markers by my 561b merge; my routine mended `state.md` only. **Mended here** (the session's files taken), and the tree searched: no other file holds any. *From now on every merge is searched for markers before it is committed.*
+- **Checks after the merge:** paper only; the session's `gametest.js 1000 7` checksum `7aa3cff8`, `test.js` 387 passed; nothing in `js/` came with it.
+- **Decisions (each Claude's default):** (1) accepted; +.33, one number; the wait +.40. (2) The lines and the high balls go to 7b2f5. (3) 7b2r4c next, same session.
+- **Order now:** **7b2r4c (the catch-to-release; `07b2r4c-exchange.md`, report 570) and 7b2f6 (the infield) on paper** · 7b2g1h at the next free seat · 7b2r5 built · 7b2f5 (first: low balls at the lines; then balls 20 up, the wall, the carom) · the rest as 569.
