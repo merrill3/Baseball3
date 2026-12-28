@@ -6,7 +6,8 @@ def swings(n=200000,y=(2024,2025),seed=1): d=rel(mlb(y,least=0)); d=d[d[['ins','
 def sweep(d):   # 7b2g1e: inches toward the hitter past this pitcher's own fastballs to that side of hitters; nought where he threw under 15
     f=pd.read_pickle('/root/w/lead.pkl')[['yr','pitcher','R','k','tow']]; f=f[f.k.isin([0,1])].groupby(['yr','pitcher','R']).tow.agg(['mean','size']); f=f[f['size']>=15]['mean']; y=d.yr if 'yr' in d else d.game_year; return np.nan_to_num(np.where(d.R,-1,1)*d.pfx_x*12-f.reindex(pd.MultiIndex.from_arrays([y,d.pitcher,d.R])).values)
 def write(d,parts=4):
-    os.makedirs(W,exist_ok=True); L=np.where(d.R,-1.,1.); a=np.column_stack([d.pitch_type.map(TM),d.v,d.ff.fillna(d.fb),d.ins*L,d.z,d.pfx_x*12,d.pfx_z*12,d.balls.clip(0,3),d.strikes.clip(0,2),d.R,(d.p_throws=='R'),d.release_extension.fillna(0),(d.n_thruorder_pitcher.fillna(1)-1).clip(0,4),d.gap,d.release_pos_x]+([sweep(d)] if 'SWEEP' in os.environ else [])).astype('f4')
+    os.makedirs(W,exist_ok=True); L=np.where(d.R,-1.,1.); a=np.column_stack([d.pitch_type.map(TM),d.v,d.ff.fillna(d.fb),d.ins*L,d.z,d.pfx_x*12,d.pfx_z*12,d.balls.clip(0,3),d.strikes.clip(0,2),d.R,(d.p_throws=='R'),d.release_extension.fillna(0),(d.n_thruorder_pitcher.fillna(1)-1).clip(0,4),d.gap,d.release_pos_x]+([sweep(d)] if 'SWEEP' in os.environ else [])+([pd.read_pickle('/root/w/trait.pkl').reindex(pd.MultiIndex.from_arrays([d.pitcher,d.k])).fillna(0).values] if 'OWNP' in os.environ else [])).astype('f4')   # 7b2g1f: OWNP=1 (with SWEEP=1), the pitcher's own place in inches, told by that pitcher's other kinds in 2024-25 (r24-07b2g1f/trait.py)
+   
     for i,x in enumerate(np.array_split(a,parts)): x.tofile('%s/in%d.f32'%(W,i))
 def run(q,name='x',parts=4):
     q={**q,'levers':{**R2,**q.get('levers',{})}}; P=[]
