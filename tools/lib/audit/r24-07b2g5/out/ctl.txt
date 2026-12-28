@@ -1,0 +1,6 @@
+glanced told 37.09 got 37.76
+unglanced past a line: replay 21.55 game 21.72
+ by depth 43.6 21.2 10.2 14.0 41.2 72.6 game 47.9 22.8 9.5 13.3 41.6 73.4
+ by launch 34.3 19.5 15.2 18.8 19.0 24.5 24.2 game 32.9 18.9 15.3 19.8 19.9 25.0 24.2
+ by exit 39.5 31.1 27.8 21.7 13.1 game 36.7 30.5 27.8 21.9 14.0
+ replay past the pull line 13.50, the other 11.60 of 100 | game fair by 5 degrees less replay +35 -2 -1 -1 -2 -3 -2 -3 -4 -2 -2 -2 -3 -3 -2 -3 -2 +2

@@ -1,0 +1,4 @@
+ours against ours, mean size of a cell 0.42 of 100, weighed; deep to far out -0.8 -0.3 -0.5 +0.1 -0.2 -0.1
+put in 3.3 4.9 0.0 0.0 0.0 0.0 read 4.1 5.2 0.5 -0.1 0.2 0.1
+MLB 2024 against 2025 0.76 | ours less MLB 10.12
+MLB 2025 against 2026 0.78 | ours less MLB 9.92

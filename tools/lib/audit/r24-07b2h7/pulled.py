@@ -1,0 +1,11 @@
+# 7b2h7, for the outside question: the pulled flies' shape in full. A row a cell: hand, direction (six, pull +), launch, exit speed, each year and all three: balls, MLB's mean feet, ours less MLB's feet (median and mean, error of the mean), seconds (612's chances: fewer balls, no wall) with their count, and the bat's climb. Today's flight, g8's ball, at the ground; no Denver.   python3 -W ignore pulled.py -> out/pulled.csv
+from lib7 import *
+a,b=fl(); DB=(-45,-30,-15,0,15,30,45.1); LA=(14,20,25,30,35,40,50,61); EV=(76,88,95,101,114); S['R']=S.L==0; D['g']=(a.r-D.dist).clip(-90,90); S['g']=(b.t-S.t).clip(-1,1); S['gl']=(b.t-(S.t-SL*(S.dist-b.r))).clip(-1,1)
+c=lambda x:x.assign(d=pd.cut(x.p,DB,right=False,labels=False),l=pd.cut(x.la0,LA,right=False,labels=False),e=pd.cut(x.ev0,EV,right=False,labels=False)).dropna(subset=['d','l','e']); D1,S1=c(D[a.r.notna()]),c(S[S.has]); O=[]
+for y in ('2024','2025','2026','all'):
+    q,z=(D1,S1) if y=='all' else (D1[D1.y==int(y)],S1[S1.y==int(y)])
+    for h in ('R','L','both'):
+        u,v=(q,z) if h=='both' else (q[q.R==(h=='R')],z[z.R==(h=='R')]); G=u.groupby(['d','l','e']); t=G.agg(balls=('g','size'),mlb_ft=('dist','mean'),gap_ft_median=('g','median'),gap_ft_mean=('g','mean'),sd=('g','std'),climb=('aa','mean')); t['gap_ft_error']=t.sd/np.sqrt(t.balls); w=v.groupby(['d','l','e']).agg(balls_s=('g','size'),gap_s_as_it_falls=('g','mean'),gap_s_like_distance=('gl','mean')); t=t.drop(columns='sd').join(w).reset_index(); t.insert(0,'hand',h); t.insert(0,'year',y); O.append(t)
+o=pd.concat(O); o['d']=o.d.astype(int).map(lambda i:'%d to %d'%(DB[i],DB[i+1])); o['l']=o.l.astype(int).map(lambda i:'%d to %d'%(LA[i],LA[i+1]-1)); o['e']=o.e.astype(int).map(lambda i:'%d to %d'%(EV[i],EV[i+1])); o=o.rename(columns=dict(d='direction_pull_plus',l='launch',e='exit_mph')); o.round(3).to_csv(O7+'pulled.csv',index=False); print(len(o),'rows')
+k=(D1.ev0>=95)&(D1.la0>=20)
+for h in (True,False): print('right' if h else 'left','95 up, all years, median ft: launch 20 25 30 35 40 50 (rows) by direction'); [print('  ',T([D1.g[k&(D1.R==h)&(D1.l==i)&(D1.d==j)].median() for j in range(6)],'%+5.1f'),'| balls',T([(k&(D1.R==h)&(D1.l==i)&(D1.d==j)).sum() for j in range(6)],'%5.0f')) for i in range(1,7)]

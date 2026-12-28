@@ -1,0 +1,4 @@
+# 7b2f7 (624): which rows of Savant's own list are plays of an odd game, an even one, or not joined to a game: join.py again with the list's row kept: /root/w/oddrow.pkl.   run.py odd7.py
+s=open('../r24-07b2f/join.py').read(); s=s.replace("a=a[a.way!='Back']; n=len(a)","a['row']=a.index; a=a[a.way!='Back']; n=len(a)"); s=s[:s.index("; print('by result")] if "; print('by result" in s else s; s=s[:s.index("    j['tx']")] if "    j['tx']" in s else s
+exec(s+"\n    J_=j")
+import pandas as pd; o=pd.read_pickle('/root/w/oaa.pkl'); r=J_.set_index('row').game_pk%2; assert r.index.is_unique; k=o.loc[r.index]; assert (k.ft.values==J_.ft.values).all() and (k.sx.values==J_.sx.values).all(); assert len(J_)==len(pd.read_pickle('/root/w/j.pkl')); r.reindex(o.index).to_pickle('/root/w/oddrow.pkl'); print('rows',len(o),'odd',int((r==1).sum()),'even',int((r==0).sum()))

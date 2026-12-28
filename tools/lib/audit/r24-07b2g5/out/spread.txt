@@ -1,0 +1,6 @@
+g8a   exit speed 1.94 (each season 1.90 1.95 1.85 2.04) less the first +0.00 (0.00) | launch 4.03, +0.00 (0.00)
+cA    exit speed 1.87 (each season 1.76 2.01 1.80 1.91) less the first -0.07 (0.05) | launch 4.06, +0.04 (0.04)
+cF    exit speed 1.89 (each season 1.91 1.91 1.77 1.98) less the first -0.04 (0.02) | launch 5.38, +1.35 (0.09)
+cG    exit speed 1.87 (each season 1.80 1.90 1.80 2.00) less the first -0.06 (0.01) | launch 4.54, +0.52 (0.09)
+cH    exit speed 1.87 (each season 1.85 1.86 1.89 1.89) less the first -0.06 (0.04) | launch 4.44, +0.41 (0.07)
+cHA   exit speed 1.89 (each season 1.93 1.89 1.81 1.92) less the first -0.05 (0.03) | launch 4.43, +0.41 (0.09)

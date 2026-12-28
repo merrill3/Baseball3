@@ -1,0 +1,2 @@
+# 7b2f7 (624): runs a script of the bench under python3 -I (the brief's rule), with only the script's own folder added to where Python looks.   python3 -I -W ignore run.py SCRIPT.py ARGS..
+import sys,os,runpy; f=os.path.abspath(sys.argv[1]); sys.path.insert(0,os.path.dirname(f)); os.chdir(os.path.dirname(f)); sys.argv=sys.argv[1:]; sys.argv[0]=f; import warnings; warnings.filterwarnings('ignore'); runpy.run_path(f,run_name='__main__')

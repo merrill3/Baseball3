@@ -1,0 +1,57 @@
+
+undercut balls, turn at which half are foul, by where the bat points (-21 -11 0 13 25, + pull)
+  MLB 2024     11 22 33 48 54 .
+  MLB 2025     11 23 34 48 54 .
+  MLB 2026     11 23 34 48 53 .
+  MLB 25 back  10 23 34 45 40 -153
+  ours         1 22 30 38 . .
+  ours odd     0 22 31 39 . .
+
+topped balls, turn at which half are foul, by where the bat points (-21 -11 0 13 25, + pull)
+  MLB 2024     129 67 50 37 6 .
+  MLB 2025     124 71 52 37 5 .
+  MLB 2026     124 69 51 36 2 .
+  MLB 25 back  55 55 48 36 7 .
+  ours         54 50 44 33 -1 .
+  ours odd     55 50 44 33 -0 .
+
+undercut balls, turn at which half are foul, by depth (17 23 30 38 46)
+  MLB 2024     10 20 33 48 60 -22
+  MLB 2025     10 21 34 47 59 .
+  MLB 2026     10 21 33 48 56 .
+  MLB 25 back  9 21 33 45 44 2
+  ours         6 22 29 36 . .
+  ours odd     6 22 30 37 . .
+
+topped balls, turn at which half are foul, by depth (17 23 30 38 46)
+  MLB 2024     102 62 47 36 17 .
+  MLB 2025     100 66 49 35 17 -135
+  MLB 2026     101 63 48 35 15 .
+  MLB 25 back  50 51 44 34 17 -75
+  ours         53 49 42 31 6 -217
+  ours odd     54 49 42 31 6 -166
+
+undercut, by direction inside a depth (bat -21..-5 | -5..8 | 8..25)
+  depth 17-25 MLB 2024  23 29 .
+  depth 17-25 MLB 2025  24 30 .
+  depth 17-25 MLB 2026  24 29 .
+  depth 17-25 MLB 25 back 24 29 .
+  depth 17-25 ours      24 31 33
+  depth 25-33 MLB 2024  33 42 44
+  depth 25-33 MLB 2025  34 41 45
+  depth 25-33 MLB 2026  33 41 46
+  depth 25-33 MLB 25 back 34 41 42
+  depth 25-33 ours      28 34 38
+  depth 33-42 MLB 2024  42 51 56
+  depth 33-42 MLB 2025  42 51 57
+  depth 33-42 MLB 2026  42 52 55
+  depth 33-42 MLB 25 back 42 49 47
+  depth 33-42 ours      33 40 56
+
+flush balls (turn -10 to 10), foul of 100 by depth; ours glanced
+  MLB 2024     30 16 15 17 38 65
+  MLB 2025     28 16 15 17 37 65
+  MLB 2026     28 15 15 17 39 66
+  ours         23 12 13 22 47 75
+  ours odd     22 12 13 22 48 75
+  glanced      7 9 11 12 12 9

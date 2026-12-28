@@ -1,0 +1,105 @@
+MLB balls {2024: 114869, 2025: 115300, 2026: 114554} low 85 up 96098
+
+controls, low balls 85 up, of 1,000 in the wrong 5 degrees
+  right: other luck 14 | a shift of 2: true 42, read 51, middle moved 2.55 | shape changed, middle and spread held: true 121, read 123 (middle 0.00, spread 0.00)
+     MLB: one year against another 20 15 16 ; half against half 14 ; as written against put right 104
+     MLB's own error put on ours moves it 8; ours so blurred against MLB 67, plain 67
+  left: other luck 19 | a shift of 2: true 45, read 53, middle moved 2.80 | shape changed, middle and spread held: true 122, read 120 (middle 0.00, spread 0.00)
+     MLB: one year against another 19 31 27 ; half against half 12 ; as written against put right 97
+     MLB's own error put on ours moves it 13; ours so blurred against MLB 55, plain 56
+
+#### g8a: of 1,000 in the wrong 5 degrees, 2024 2025 2026
+  low  85 up right  71  70  73 (n 75340) | left   57  59  53 (n 52699)
+  low  soft  right  49  50  42 (n 44100) | left   51  55  45 (n 29735)
+  low  firm  right  64  52  63 (n 28674) | left   50  52  43 (n 20285)
+  low  hard  right  78  89  82 (n 46666) | left   67  69  68 (n 32414)
+  mid  soft  right  65  64  56 (n 12363) | left   62  47  60 (n 8624)
+  mid  firm  right  43  35  43 (n 13579) | left   53  56  52 (n 10046)
+  mid  hard  right  47  58  37 (n 35280) | left   40  37  37 (n 25172)
+  air  soft  right  69  59  56 (n 26892) | left   61  54  64 (n 19215)
+  air  firm  right  59  72  59 (n 28815) | left   53  47  47 (n 21652)
+  air  hard  right  68  60  76 (n 33960) | left   64  66  67 (n 25101)
+  by 5 degrees from the other way to the pull side, low 85 up [-45 -40 -35 -30 -25 -20 -15 -10  -5   0   5  10  15  20  25  30  35  40
+  45]
+   right MLB     9    9   20   28   26   23   38   50   57   64   60   75  104  102   95   83   89   67
+        less 2024   -3   +1   -0   -7   +3  +11   +3   +7   +6   +4  +21  +14   -8   -3   -6   -5  -28  -11
+        less 2025   -4   +1   -4   -5   +4  +12   +4   +6   +7   +2  +21  +13   -1   -3  -10   -8  -22  -14
+        less 2026   -3   +3   -3   -6   +6  +12   +5   +8   +4   +2  +22  +12   -6   -2   -7   -7  -25  -15
+        5 10 25 50 75 90 95 less: +1.6 +0.5 -1.5 -3.2 -2.6 -1.8 -0.7; spread 20.1, MLB 20.9
+   left  MLB     7    9   13   18   31   28   37   51   49   55   65   77  109  101   89   97   95   70
+        less 2024   +1   -3   +3   +3   -5   +5   -1   -0  +15  +11   +4   +6  -18   +4   +7  -11  -17   -2
+        less 2025   -1   -2   +2   +0   -4   +5   +0   -1  +11  +12   +6   +9  -19   +3   +9   -9  -24   +2
+        less 2026   -1   -2   +3   +1   +1   +7   +2   +1  +16   +6   +1   +6  -14   -0   +3  -15  -20   +6
+        5 10 25 50 75 90 95 less: -0.3 -0.1 -1.1 -1.5 -1.7 -0.4 +0.1; spread 20.2, MLB 20.4
+
+#### cA: of 1,000 in the wrong 5 degrees, 2024 2025 2026
+  low  85 up right  53  52  56 (n 74625) | left   53  57  49 (n 51605)
+  low  soft  right  54  53  48 (n 43853) | left   59  63  52 (n 29240)
+  low  firm  right  46  39  49 (n 28417) | left   60  58  50 (n 19843)
+  low  hard  right  63  71  62 (n 46208) | left   62  67  63 (n 31762)
+  mid  soft  right  62  57  51 (n 12517) | left   75  64  65 (n 8600)
+  mid  firm  right  42  42  51 (n 13713) | left   53  54  44 (n 9759)
+  mid  hard  right  44  56  37 (n 35611) | left   41  40  37 (n 25478)
+  air  soft  right  74  65  65 (n 26359) | left   67  60  67 (n 18804)
+  air  firm  right  55  68  57 (n 28389) | left   66  64  60 (n 21242)
+  air  hard  right  76  67  85 (n 33672) | left   71  73  75 (n 25202)
+  by 5 degrees from the other way to the pull side, low 85 up [-45 -40 -35 -30 -25 -20 -15 -10  -5   0   5  10  15  20  25  30  35  40
+  45]
+   right MLB     9    9   20   28   26   23   38   50   57   64   60   75  104  102   95   83   89   67
+        less 2024   -3   +1   -2   -8   +1   +7   -0   +3   +4   +3  +17  +14   -6   +2   -1   +0  -24   -8
+        less 2025   -4   +0   -5   -6   +2   +9   +1   +2   +5   +1  +17  +13   +0   +1   -5   -3  -18  -11
+        less 2026   -3   +2   -5   -7   +4   +9   +2   +3   +2   +1  +19  +13   -4   +2   -2   -2  -21  -12
+        5 10 25 50 75 90 95 less: +2.2 +1.6 -0.1 -1.9 -1.8 -1.3 -0.4; spread 19.9, MLB 20.9
+   left  MLB     7    9   13   18   31   28   37   51   49   55   65   77  109  101   89   97   95   70
+        less 2024   +1   -3   +1   +3   -8   +1   -3   -5  +12  +10   +1   +5  -17   +3  +11   -6  -12   +5
+        less 2025   -1   -2   +1   +0   -7   +1   -2   -6   +8  +11   +4   +8  -18   +2  +13   -3  -19   +9
+        less 2026   -1   -2   +1   +1   -2   +4   -0   -3  +13   +5   -1   +5  -13   -1   +7   -9  -15  +14
+        5 10 25 50 75 90 95 less: +0.1 +1.2 +0.2 -0.3 -0.7 +0.3 +0.4; spread 20.1, MLB 20.4
+
+#### cF: of 1,000 in the wrong 5 degrees, 2024 2025 2026
+  low  85 up right  52  49  52 (n 72810) | left   53  56  59 (n 49436)
+  low  soft  right  39  41  35 (n 44908) | left   47  51  44 (n 30160)
+  low  firm  right  50  39  42 (n 28296) | left   55  44  46 (n 19310)
+  low  hard  right  60  65  60 (n 44514) | left   63  72  77 (n 30126)
+  mid  soft  right  70  71  63 (n 10520) | left   71  58  58 (n 7091)
+  mid  firm  right  42  49  54 (n 11262) | left   48  44  38 (n 8238)
+  mid  hard  right  36  50  35 (n 31678) | left   37  36  48 (n 22229)
+  air  soft  right  63  59  60 (n 29060) | left   58  54  56 (n 20790)
+  air  firm  right  52  59  48 (n 32101) | left   50  47  42 (n 24243)
+  air  hard  right  89  78  97 (n 36941) | left   85  86  87 (n 27465)
+  by 5 degrees from the other way to the pull side, low 85 up [-45 -40 -35 -30 -25 -20 -15 -10  -5   0   5  10  15  20  25  30  35  40
+  45]
+   right MLB     9    9   20   28   26   23   38   50   57   64   60   75  104  102   95   83   89   67
+        less 2024   -2   +3   +2   -5   +5  +11   +4   +5   +2   -1  +11   +5  -16   -7   -4   +2  -17   +1
+        less 2025   -3   +3   -2   -3   +6  +12   +5   +4   +4   -3  +11   +4   -9   -8   -7   -1  -11   -2
+        less 2026   -2   +4   -1   -4   +8  +12   +6   +6   +0   -3  +12   +3  -14   -6   -5   +0  -14   -4
+        5 10 25 50 75 90 95 less: +0.2 -0.9 -2.1 -2.1 -0.8 -0.5 +0.2; spread 21.0, MLB 20.9
+   left  MLB     7    9   13   18   31   28   37   51   49   55   65   77  109  101   89   97   95   70
+        less 2024   +2   -2   +4   +7   -2   +6   +1   -2  +11   +9   -2   -1  -24   -2   +5   -9   -9   +9
+        less 2025   +1   -1   +4   +4   -0   +7   +2   -4   +7  +10   +1   +2  -25   -3   +7   -7  -16  +12
+        less 2026   +0   -1   +4   +4   +4   +9   +3   -1  +12   +4   -4   -1  -20   -6   +1  -13  -12  +17
+        5 10 25 50 75 90 95 less: -1.9 -1.8 -1.8 -1.0 -0.6 +0.5 +0.6; spread 21.0, MLB 20.4
+
+#### cFA: of 1,000 in the wrong 5 degrees, 2024 2025 2026
+  low  85 up right  45  40  46 (n 71387) | left   48  51  50 (n 49048)
+  low  soft  right  43  47  42 (n 44476) | left   51  52  46 (n 29918)
+  low  firm  right  45  36  41 (n 27345) | left   55  51  45 (n 19088)
+  low  hard  right  53  54  53 (n 44042) | left   54  62  63 (n 29960)
+  mid  soft  right  69  71  60 (n 10539) | left   89  67  57 (n 7082)
+  mid  firm  right  40  39  44 (n 11576) | left   55  63  56 (n 8381)
+  mid  hard  right  34  46  36 (n 31592) | left   32  40  42 (n 22579)
+  air  soft  right  63  55  55 (n 28250) | left   53  51  55 (n 20414)
+  air  firm  right  52  61  48 (n 31587) | left   51  47  45 (n 23818)
+  air  hard  right  96  85 105 (n 36671) | left   92  97  94 (n 26908)
+  by 5 degrees from the other way to the pull side, low 85 up [-45 -40 -35 -30 -25 -20 -15 -10  -5   0   5  10  15  20  25  30  35  40
+  45]
+   right MLB     9    9   20   28   26   23   38   50   57   64   60   75  104  102   95   83   89   67
+        less 2024   -2   +2   +0   -6   +3  +10   -0   +3   +0   -4  +12   +6  -13   -6   -3   +4  -13   +4
+        less 2025   -2   +1   -3   -3   +4  +12   +1   +2   +2   -5  +12   +5   -6   -6   -6   +1   -7   +1
+        less 2026   -2   +3   -2   -4   +6  +11   +2   +3   -2   -6  +13   +4  -11   -5   -4   +2  -11   -0
+        5 10 25 50 75 90 95 less: +0.7 -0.1 -1.0 -1.3 -0.3 -0.1 +0.3; spread 20.8, MLB 20.9
+   left  MLB     7    9   13   18   31   28   37   51   49   55   65   77  109  101   89   97   95   70
+        less 2024   +2   -2   +3   +5   -5   +4   -1   -5  +10   +6   -1   +0  -24   -2   +7   -4   -5  +12
+        less 2025   +0   -1   +3   +2   -4   +4   -0   -6   +6   +7   +2   +3  -25   -3   +9   -1  -12  +16
+        less 2026   -1   -1   +3   +3   +1   +6   +1   -3  +11   +1   -4   +0  -20   -6   +3   -8   -8  +21
+        5 10 25 50 75 90 95 less: -1.3 -0.6 -0.7 -0.1 +0.1 +0.9 +0.8; spread 20.8, MLB 20.4
