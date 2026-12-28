@@ -21248,3 +21248,92 @@ Missed, of 100 swings, by the place (MLB):
 **7b2r2, the runner's lead and two rules** (brief `07b2r2-leads.md`, report 550). **Plan review** (5.10): earlier reports 549 (parts 2, 7, 8), 548a; locked: what he asks and how he judges (C, D), his quickness (B), every throw (E, I, t1), the bat; one goal (where a runner stands when the ball is hit, and two rules of when he may go); gates on Savant's leads with their percentiles and on the two rules' own plays, with every other row told and read; seeds 453 to 456; side effects (R6): steals and pickoffs (a lead is what a steal starts from), force outs at second and double plays, runs. **A prediction** (549's trials say most of it): first to third 60 to about 55, second to home 86 to about 79, third to home on a fly 68 to about 71 (G alone), first to third on a full count with two out from 66 toward 85, double plays +.01, runs -.05 to -.08. **Main risk:** steals. If their success hangs on the lead, a shorter lead off second cuts steals of third, and that must be told before the build or the lead must be split into the pitch's lead and the walk after it.
 
 **Order now:** **7b2r2** (the engine build) with **7b2g1c** (the bat's door, paper) beside it; 549b (the tag-up against the turn, a short read by the 7b2r session) · the bat's third and last try (Door B; seeds 449 to 452) · the runner's clock and choice, after the outside answer · the tag-up's throw, by 549b · double plays on balls in the air and soft grounders · 7b2g2, hard contact · `k54` · the ground's roll · and on as before. **Outside questions in line:** the ground's roll (out) · runners (`gemini/runners.md`) · the infield at second base · the outfield's rest.
+
+### 549b. The tag-up against the turn. At home the lost time does go with the outfielder's turn, in 548's own size; it leaves about a quarter second that is there with no turn at all, and for that I find no cause. At third the turn doesn't show (Dec 28, 2026; the 7b2r session; paper only)
+**Verdict**
+1. **Home: yes, the turn is part of it.** The time our clock misses grows with the angle: **.28, .34, .45, .57 s** (0 to 30, to 60, to 90, to 120 degrees; 2024 and 2025), and 2026 the same way (.31 .40 .47 .62). With the throw's length and his arm in the same fit, a full turn is worth **.40 s (error .13)**, 2026 .27 (.09); alone, .44 and .39. *Measured.*
+2. **548's ramp fits it without a new number.** On catches it improves the fit more at .5 s than at .25 or none, in both groups, and what is left is then level: .23 .24 .23 by step up to 90 degrees.
+3. 🚩 **What is left is .24 s (2026: .30), and it is there when he runs straight at home.** It isn't the turn, nor his arm, nor the throw's pace. **No cause shown.**
+4. 🚩 **Third: no.** The steps go .23 .14 .04 .22 .27, not up with the angle. A full turn is worth .10 to .18 s there and the .5 ramp overshoots by .1 to .3 s. *I can't say why the same men turn at one base and not at the other.*
+5. **Savant's arm figure is the average of the hardest 10% of an outfielder's throws** (its page says so; the figures come back from its own lists within .1 mph). **Your second suspect is out where it matters:** on close plays at home with no turn he throws at 1.01 of it (middle). *Measured, from each throw's own speed.*
+
+**1. By step** (launch to 50 degrees; seconds our clock favors the arm, *error in brackets*, plays; the last column is our own seasons, where 0 is right)
+| Third to home | 2024, 2025 | 2026 (read) | Six seasons | Ours |
+|---|---|---|---|---|
+| Angle 0 to 30 | .28 (.03) 337 | .31 (.04) 166 | .23 (.02) 997 | -.01 |
+| 30 to 60 | .34 (.03) 366 | .40 (.04) 177 | .31 (.02) 1,085 | .00 |
+| 60 to 90 | .45 (.03) 443 | .47 (.05) 207 | .47 (.02) 1,308 | .01 |
+| 90 to 120 | .57 (.08) 500 | .62 (.10) 269 | .75 (.08) 1,541 | .00 |
+| 120 up | .47 (.08) 1,033 | *can't tell* 505 | .67 (.10) 2,979 | .07 |
+| **Came in 15 ft or more** | .33 (.02) 836 | .37 (.03) 410 | .30 (.01) 2,515 | .00 |
+| **Stood (within 15)** | .51 (.04) 746 | .62 (.08) 377 | .53 (.03) 2,246 | .01 |
+| **Went back 15 to 40** | .37 (.07) 568 | *can't tell* 294 | .67 (.11) 1,639 | .04 |
+| Went back 40 up | *can't tell: everyone goes* | | | |
+| Ran 0 to 15, 15 to 30, 30 to 45 ft | .55 .35 .41 | . .42 .43 | .47 .35 .37 | .02 .03 -.01 |
+| 45 to 60, 60 to 80, 80 up | .38 .31 .35 | .40 .36 .38 | .33 .32 .36 | .01 .00 -.01 |
+
+| Second to third | 2024, 2025 | 2026 (read) | Six seasons | Ours |
+|---|---|---|---|---|
+| Angle 0 to 30 | .23 (.05) 481 | .22 (.06) 239 | .20 (.03) 1,382 | -.02 |
+| 30 to 60 | .14 (.04) 574 | .08 (.06) 281 | .12 (.03) 1,619 | -.04 |
+| 60 to 90 | .04 (.04) 678 | .07 (.05) 327 | .06 (.02) 1,988 | -.03 |
+| 90 to 120 | .22 (.02) 878 | .21 (.04) 445 | .22 (.01) 2,668 | .02 |
+| 120 up | .27 (.02) 1,765 | .27 (.03) 835 | .25 (.01) 5,282 | .02 |
+| Came in; stood; went back 15 to 40; 40 up | .20 .13 .31 .22 | .22 .10 .27 .27 | .20 .11 .28 .22 | -.01 .01 .02 .02 |
+| Ran 0 to 15, 15 to 30, 30 to 45, 45 to 60, 60 to 80, 80 up | .06 .13 .19 .23 .24 .32 | .07 -.01 .15 .22 .31 .30 | .06 .10 .17 .21 .25 .30 | .01 up to .03 |
+
+- **Feet run says nothing at home and something at third** (.06 to .32 s from 15 ft to 80). *A man at full speed takes longer to gather himself: a guess, and home doesn't agree.*
+- The angles are the same in both games (10 25 50 75 90, home: MLB 25 57 101 137 160; ours 25 61 102 136 160).
+- **Shape:** level steps up to about 100 degrees; past that nearly every runner goes, so the height past 120 is weakly held (six seasons alone would take .7 to .75).
+
+**2. The ramp on catches** (30 to 120 degrees, .5 s; what is left)
+| | 0 to 30 | 30 to 60 | 60 to 90 | 90 to 120 | 120 up | All |
+|---|---|---|---|---|---|---|
+| **Home,** 2024, 2025 | .23 | .24 | .23 | *can't tell* | .14 (.12) | **.24** (was .37) |
+| ... 2026 | .30 | .31 | .25 | .33 (.12) | *can't tell* | **.30** (.41) |
+| **Third,** 2024, 2025 | .08 | -.09 | -.30 | -.17 | -.16 | **-.16** (.21) |
+| ... 2026 | .09 | -.12 | -.25 | -.16 | -.15 | **-.15** (.20) |
+
+*Better in log likelihood than no ramp:* home 18.9 at .5 s (14.8 at .25), 2026 12.6 (8.7). Third 6.3 (11.9), 2026 6.6 (7.5): a small ramp at most.
+
+- **Told, in our seasons** (paper, `out/told-turn.txt`): of 100 flies with a runner on third ours go on 70 now, 75 with the ramp, 77 with G as well (MLB 82), and outs of 100 tries fall from 3.2 to 2.1. **To third the ramp would send 46 of 100 (now 32, MLB 32):** another reason to leave it out there.
+
+**3. What else goes with it**
+| | Home, 2024 and 2025 | Third | |
+|---|---|---|---|
+| **His arm** (figure under 84, to 88, to 92, over) | .30 .34 .40 .45 | .13 .14 .23 .37 | *both, but with the turn in, only .02 s for 5 mph at home; .08 (.02) at third* |
+| **The throw's length** (to 260, 290, 320 ft) | .33 .37 .47 | .09 .16 .41 | *home .16 s for 50 ft beside the turn, .02 on six seasons; third .08* |
+| Field (left, center, right) | .37 .27 .45 | .22 .17 .25 | center least at both |
+| Runner's speed (slow to fast) | .39 .44 .37 .32 .32 | .23 .22 .22 .19 .20 | hardly |
+| Launch (under 20, 30, 40, 50) | .32 .39 .37 .38 | .03 .11 .35 .23 | none at home |
+
+- **At third a strong arm is worth less in MLB than on our clock.** *Measured; why isn't.* It is the largest single thing there (21 of the 28 points of fit). At home it fades once the turn is in.
+
+**4. How hard they really throw** (Savant's list of 249,602 outfield throws, joined by play id to flies with a runner on third; none exists for second to third)
+| Share of his arm figure (10 25 50 75 90) | |
+|---|---|
+| All 6,237 with a throw listed | .76 .86 .95 1.01 1.04 |
+| **Close plays** (within .75 s on our clock) | .77 .89 **.98** 1.02 1.05 |
+| ... angle 0 to 30; 30 to 60; 60 to 90 | **1.01; 1.01; .99** (middles) |
+| ... 90 to 120; 120 up | **.94; .91** |
+| ... came in; went back | 1.00; .89 |
+| Runner thrown out | .97 1.00 **1.03** 1.05 1.07 |
+
+- **Our throw takes the whole figure every time.** Against what was thrown on the same close plays that is .05 s quick in the middle and .27 on average, because one throw in four is a soft one.
+- 🚩 **The soft throws don't explain the gap.** With each man's real throw in our clock the fit still leaves .41 s (as it is, .35 on the same plays): *he throws soft when the runner has it made, so it's an effect, not a cause.* That is why I wouldn't lower the arm on tag-ups.
+- **He throws softer after a turn or going back** (.91 and .89). *So part of "the turn" may be pace rather than time; the fit can't tell them apart.*
+- **The throw's flight is about right by physics:** 290 ft at 88 mph takes ours 3.30 s, a simulated ball 3.0 to 3.5 by its drag.
+
+**5. So, for E and F** (Claude's defaults, for you to rule on)
+- **E at home: `BALL.pickTurn` on the throw home after a catch,** no number of its own. It closes about a third of the .37 s. **Don't fit the other .24.** It joins the outside question: *how long does an outfielder take from catch to release on a sacrifice fly?* That time (.93 s in ours) is the last link nobody has shown us. *That it's the cause is a guess.*
+- **E at third: leave it out.** The turn isn't seen there.
+- **F stays coupled to E at third** (549 part 9): neither alone.
+
+**Not sure**
+- **The start is his average place,** not where he stood. On our own seasons the averaged start gives the true angle's middle in every step (22 46 77 107 143), so the steps hold, but short runs are blurred.
+- **The turn at home and the length of the throw go together.** The six-season fit gives it all to the turn, 2024 and 2025 split it.
+- **Errors come from the curve of the fit** with the asks held at the pooled value; where few hold or few are out they are too small.
+
+**Checks.** `js/` has no edit from this session: `gametest.js 1000 7` **checksum `7aa3cff8`** after merging your branch. The same steps on our own seasons read 0 within .04 s in every angle step, except 120 up at home (.07). `test.js` not run again (no code changed). MLB's files stay outside the repository.
+
+**How to read it again:** `tools/lib/audit/r24-07b2r/`: `turn49.py` (parts 1 to 3), `joint49.py` (all in one fit), `fetcharm.sh` then `armthrow.py` (part 4), `flight49.py`. Tables: `out/turn.txt`, `joint.txt`, `armthrow.txt`, `flight.txt`, `told-turn.txt`. Branch: `claude/r24-07b2r`.
