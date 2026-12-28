@@ -1,0 +1,8 @@
+hits of 100 balls in play but homers, by launch from   -91     0    10    14    20    28    34    40    50   all | errors of 1,000, 28 up
+  MLB                                              17.2  47.3  75.9  66.4  39.7  16.5   8.9   4.8   1.5  29.0 | 2.2
+  g2                                               20.2  48.4  77.8  64.9  39.5  16.7   8.2   4.1   0.5  29.2 | 1.9
+  g3                                               20.1  48.0  78.6  63.9  36.9  14.5   7.5   3.6   0.4  28.7 | 2.1
+MLB's balls through our outfield, caught of 100 (28 up: balls that stayed in), by launch 14 17 20 24 28 34 40 to 50
+  MLB     24.2  40.5  55.7  72.7  85.6  92.8  96.3
+  g2      22.5  38.5  52.8  70.5  84.2  93.2  96.9
+  g3      23.6  40.6  56.2  73.4  86.7  94.3  97.6

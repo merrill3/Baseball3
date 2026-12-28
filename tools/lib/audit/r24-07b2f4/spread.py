@@ -6,13 +6,18 @@ def base(d):
 def sd(d,cell=1):
     k=d.groupby(PK).ngroups; f=lambda v:(max(0,(v**2).sum()/(len(v)-k)-(c2 if cell else 0)))**.5; return f(d.dr),f(d.da)
 M=pd.read_pickle('/root/w/ofs.pkl'); M=M[M.home==1]; m=base(M)
-def ours(a,cells=True,luck=True):
+# where MLB's teams put each fielder on average (team, side, position, season): ours are laid there before the cells are put on, since the cells' edges fall elsewhere for every team while our average spot is the same in every park
+G={k:v[['sx','sy']].values for k,v in m.groupby(PK)[['sx','sy']].mean().reset_index().groupby(['side','pos'])}
+def ours(a,cells=True,luck=True,laid=True):
     R=[]
     for s in S:
         o=np.fromfile('/root/w/r8/%s-%s.spots'%(a,s),'f4').reshape(-1,19).astype(float); K=json.load(open('/root/w/r8/%s-%s.parks'%(a,s))); t=np.repeat([k[1] for k in K],np.diff([k[0] for k in K]+[len(o)]))
         for i,p in enumerate((7,8,9)):
             w=np.ones(len(o),bool) if os.environ.get('WHO')=='all' else (o[:,6]==p)&(o[:,4]>=10); j=(13 if luck else 7)+2*i; R.append(pd.DataFrame(dict(sx=o[w,j],sy=o[w,j+1],side=np.where(o[w,0]>0,'L','R'),pos=p,team=t[w],y=s,on=o[w,1])))
     d=pd.concat(R); d=d[d.team!='MTL'].reset_index(drop=True)
+    if cells and laid:
+        g=d.groupby(PK); n=g.ngroup().values; mx=g.sx.transform('mean').values; my=g.sy.transform('mean').values; k=np.array([G[x][i%len(G[x])] for x,i in zip(zip(d.side,d.pos),n)]); 
+        t0=np.degrees(np.arctan2(k[:,0],k[:,1])-np.arctan2(mx,my))/57.29578; ex,ey=d.sx-mx,d.sy-my; d['sx']=k[:,0]+ex*np.cos(t0)+ey*np.sin(t0); d['sy']=k[:,1]+ey*np.cos(t0)-ex*np.sin(t0)
     if cells: d['sx']=np.round((d.sx+7)/15)*15-7; d['sy']=np.round((d.sy-7.5-8)/15)*15+8+7.5
     return base(d)
 q=lambda v:' '.join('%6.1f'%x for x in np.percentile(v,P))
@@ -20,4 +25,4 @@ def line(n,d,cell=1):
     for t,e in (('left',d[d.pos==7]),('center',d[d.pos==8]),('right',d[d.pos==9]),('all',d)): r,a=sd(e,cell); print('%-22s %-6s deep %4.1f across %4.1f | 10 25 50 75 90 deep %s | across %s | %d'%(n,t,r,a,q(e.dr),q(e.da),len(e)))
 line('MLB',m)
 for a in A:
-    line(a+', as MLB is read',ours(a)); line(a+', true feet',ours(a,False),0); line(a+', without the luck',ours(a,False,False),0)
+    line(a+', as MLB is read',ours(a)); line(a+', cells, our own spot',ours(a,laid=False)); line(a+', true feet',ours(a,False),0); line(a+', without the luck',ours(a,False,False),0)
