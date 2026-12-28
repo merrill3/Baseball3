@@ -1,7 +1,7 @@
 # 7b2f6 (567): shared parts: every infielder's ball, MLB's (Savant's play joined to the search file) and MLB's balls through our field, with the seconds on g4's own clock: when it is met, what his legs needed, what he had to spare.   from lib66 import *
 import sys,os; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H+'/../r24-07b2f-reach']; from lib43 import *; from scipy.interpolate import RegularGridInterpolator as I
-YR=next((tuple(map(int,a[6:].split(','))) for a in sys.argv if a[:6]=='YEARS='),(2024,2025)); ARM=[a for a in sys.argv[1:] if '=' not in a]
-T_=pd.read_pickle('/root/w/time.pkl'); tt=I((T_['ev'],T_['la'],T_['r']),T_['t'],bounds_error=False,fill_value=None); RC={3:.28,4:.29,5:.24,6:.27}   # g4's first steps (POS.2B, POS.SS)
+YR=next((tuple(map(int,a[6:].split(','))) for a in sys.argv if a[:6]=='YEARS='),(2024,2025)); ARM=[a for a in sys.argv[1:] if '=' not in a and a[0]!='-']
+T_=pd.read_pickle(os.environ.get('CLOCK','/root/w/time.pkl')); tt=I((T_['ev'],T_['la'],T_['r']),T_['t'],bounds_error=False,fill_value=None); RC={3:.28,4:.29,5:.24,6:.27}   # g4's first steps (POS.2B, POS.SS)
 def legs(d,react,v=27.5,a=20.,glove=4.4): d=np.maximum(np.asarray(d,float)-glove,0); k=v*v/(2*a); return np.asarray(react)+np.where(d<=k,np.sqrt(2*d/a),v/a+(d-k)/v)
 def clock(a):   # a: ev la deep pd ds dp feet pos -> seconds to where he has it, feet run, feet in, seconds to spare
     a=a.copy(); a['t']=tt(np.c_[a.ev,a.la,a.pd]); g=np.radians(a.dp-a.ds); a['in']=a.deep*np.cos(g)-a.pd; a['ran']=np.hypot(a.deep*np.cos(g)-a.pd,a.deep*np.sin(g)); a['tline']=tt(np.c_[a.ev,a.la,a.deep*np.cos(g)]); a['need']=legs(a.ran,a.pos.map(RC)); a['spare']=a.t-a.need; return a

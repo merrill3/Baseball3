@@ -1,0 +1,57 @@
+(1) seconds missing from our defense (+: MLB's is slower) by each runner, asks and errors held at 570's, no luck; two outs for the runners
+  the batter, second         under 10  | 24-25 lines 1192: MLB 77, ours 48, +0.69 | 24-25 gaps 5770: MLB 4, ours 2, +0.57 | 2026 lines 591: MLB 74, ours 48, +0.63 | 2026 gaps 2810: MLB 4, ours 2, +0.55 | all lines 1783: MLB 76, ours 48, +0.67 | all gaps 8580: MLB 4, ours 2, +0.57
+  the batter, second         10 to 20  | 24-25 lines 2100: MLB 79, ours 70, +0.44 | 24-25 gaps 7660: MLB 19, ours 20, -0.08 | 2026 lines 966: MLB 77, ours 69, +0.37 | 2026 gaps 3713: MLB 18, ours 18, -0.13 | all lines 3066: MLB 78, ours 69, +0.41 | all gaps 11373: MLB 19, ours 19, -0.10
+  first to third, a single, 2 out under 10  | 24-25 lines 51: MLB 69, ours 73, -0.20 | 24-25 gaps 918: MLB 32, ours 28, +0.11 | 2026 lines 27: too few | 2026 gaps 469: MLB 35, ours 31, +0.10 | all lines 78: MLB 73, ours 76, -0.12 | all gaps 1387: MLB 33, ours 29, +0.11
+  first to third, a single, 2 out 10 to 20  | 24-25 lines 65: MLB 72, ours 71, +0.04 | 24-25 gaps 826: MLB 35, ours 28, +0.18 | 2026 lines 38: MLB 71, ours 72, -0.04 | 2026 gaps 379: MLB 35, ours 26, +0.26 | all lines 103: MLB 72, ours 72, +0.01 | all gaps 1205: MLB 35, ours 27, +0.20
+  second to home, a single, 2 out under 10  | 24-25 lines 37: MLB 92, ours 99, -1.05 | 24-25 gaps 737: MLB 92, ours 97, -0.23 | 2026 lines 17: too few | 2026 gaps 339: MLB 90, ours 97, -0.32 | all lines 54: MLB 94, ours 99, -0.96 | all gaps 1076: MLB 92, ours 97, -0.26
+  second to home, a single, 2 out 10 to 20  | 24-25 lines 65: MLB 97, ours 98, -0.45 | 24-25 gaps 792: MLB 87, ours 96, -0.37 | 2026 lines 29: too few | 2026 gaps 417: MLB 91, ours 96, -0.30 | all lines 94: MLB 98, ours 99, -0.30 | all gaps 1209: MLB 88, ours 96, -0.35
+  first to home, a double, 2 out under 10  | 24-25 lines 162: MLB 43, ours 29, +0.63 | 24-25 gaps 47: MLB 34, ours 25, +0.73 | 2026 lines 78: MLB 51, ours 33, +0.70 | 2026 gaps 20: too few | all lines 240: MLB 45, ours 30, +0.65 | all gaps 67: MLB 37, ours 24, +0.90
+  first to home, a double, 2 out 10 to 20  | 24-25 lines 321: MLB 46, ours 58, -0.36 | 24-25 gaps 284: MLB 62, ours 71, -0.45 | 2026 lines 153: MLB 47, ours 59, -0.40 | 2026 gaps 143: MLB 56, ours 66, -0.47 | all lines 474: MLB 46, ours 58, -0.37 | all gaps 427: MLB 60, ours 70, -0.46
+  first to home, a double, 1 out under 10  | 24-25 lines 219: MLB 35, ours 28, +0.33 | 24-25 gaps 56: MLB 23, ours 15, +1.02 | 2026 lines 105: MLB 32, ours 29, +0.15 | 2026 gaps 22: too few | all lines 324: MLB 34, ours 29, +0.26 | all gaps 78: MLB 21, ours 17, +0.49
+  first to home, a double, 1 out 10 to 20  | 24-25 lines 314: MLB 31, ours 38, -0.21 | 24-25 gaps 266: MLB 46, ours 49, -0.10 | 2026 lines 179: MLB 37, ours 36, +0.02 | 2026 gaps 147: MLB 41, ours 43, -0.07 | all lines 493: MLB 33, ours 37, -0.13 | all gaps 413: MLB 44, ours 47, -0.09
+  first to home, a double, 0 out under 10  | 24-25 lines 171: MLB 26, ours 18, +0.44 | 24-25 gaps 43: MLB 21, ours 16, +0.99 | 2026 lines 71: MLB 24, ours 17, +0.35 | 2026 gaps 16: too few | all lines 242: MLB 26, ours 18, +0.42 | all gaps 59: MLB 20, ours 16, +0.62
+  first to home, a double, 0 out 10 to 20  | 24-25 lines 197: MLB 25, ours 24, +0.04 | 24-25 gaps 197: MLB 35, ours 35, -0.01 | 2026 lines 94: MLB 19, ours 22, -0.09 | 2026 gaps 85: MLB 34, ours 39, -0.16 | all lines 291: MLB 23, ours 23, -0.00 | all gaps 282: MLB 35, ours 36, -0.06
+
+(2) the batter who tried, by seconds to spare on the clock (570's): plays, went, and outs of 100 tries; MLB | what the clock says
+  under 10  lines  | -4.0 to -1.0: 150, went 48 (0), out 6.7 (16.8) | -1.0 to -0.5: 288, went 57 (0), out 3.0 (100.0) | -0.5 to +0.0: 385, went 72 (4), out 2.6 (73.7) | +0.0 to +0.5: 338, went 84 (67), out 2.8 (6.7) | +0.5 to +1.0: 205, went 89 (99), out 1.6 (0.0) | +1.0 to +4.0: 418, went 91 (99), out 0.7 (0.0)
+  under 10  gaps   | -4.0 to -1.0: 7556, went 3 (0), out 7.5 (95.5) | -1.0 to -0.5: 652, went 12 (0), out 4.5 (100.0) | -0.5 to +0.0: 189, went 19 (3), out 5.1 (76.6) | +0.0 to +0.5: 45, went 22 (61), out 5.9 (9.1) | +0.5 to +1.0: 21, went 25 (99), out 1.6 (0.0) | +1.0 to +4.0: 117, went 26 (99), out 5.2 (0.0)
+  10 to 20  lines  | -4.0 to -1.0: 224, went 42 (0), out 4.3 (19.3) | -1.0 to -0.5: 283, went 49 (0), out 1.6 (100.0) | -0.5 to +0.0: 332, went 61 (5), out 3.5 (73.6) | +0.0 to +0.5: 303, went 74 (68), out 2.7 (6.3) | +0.5 to +1.0: 317, went 84 (99), out 3.2 (0.0) | +1.0 to +4.0: 1607, went 91 (99), out 1.0 (0.0)
+  10 to 20  gaps   | -4.0 to -1.0: 7807, went 7 (0), out 4.7 (100.0) | -1.0 to -0.5: 937, went 18 (0), out 5.6 (100.0) | -0.5 to +0.0: 376, went 27 (3), out 3.7 (76.2) | +0.0 to +0.5: 185, went 40 (67), out 5.3 (6.7) | +0.5 to +1.0: 234, went 50 (99), out 4.9 (0.0) | +1.0 to +4.0: 1833, went 63 (99), out 2.7 (0.0)
+
+(3) the throw: listed on, share of his arm figure 10 50 90, soft (under .75) of 100
+  under 10  left line  went                             777 plays, listed on  67 | 0.62 0.81 0.97 | soft 33
+  under 10  left line  held                             148 plays, listed on  80 | 0.68 0.88 0.97 | soft 21
+  under 10  left line  went, within .5 s                362 plays, listed on  72 | 0.58 0.79 0.97 | soft 40
+  under 10  left line  held, within .5 s                 72 plays, listed on  82 | 0.67 0.92 0.98 | soft 20
+  under 10  left line  ours says late by .5 up, went     99 plays, listed on  69 | 0.68 0.88 0.98 | soft 24
+  under 10  left line  thrown out                        17 plays, listed on  82 | 0.87 0.98 1.02 | soft 0
+  under 10  right line went                             388 plays, listed on  64 | 0.73 0.89 0.98 | soft 12
+  under 10  right line held                             192 plays, listed on  74 | 0.61 0.79 0.95 | soft 40
+  under 10  right line went, within .5 s                165 plays, listed on  67 | 0.72 0.89 0.98 | soft 12
+  under 10  right line held, within .5 s                 84 plays, listed on  67 | 0.63 0.78 0.96 | soft 38
+  under 10  right line ours says late by .5 up, went     41 plays, listed on  61 | 0.72 0.90 0.98 | soft 20
+  under 10  right line thrown out                         8 plays, listed on  75 | too few
+  under 10  gaps       went                             313 plays, listed on  68 | 0.65 0.91 0.99 | soft 16
+  under 10  gaps       held                            6545 plays, listed on  79 | 0.58 0.69 0.83 | soft 73
+  under 10  gaps       went, within .5 s                 66 plays, listed on  68 | 0.80 0.92 1.00 | soft 4
+  under 10  gaps       held, within .5 s                154 plays, listed on  80 | 0.62 0.78 0.95 | soft 38
+  under 10  gaps       ours says late by .5 up, went    229 plays, listed on  69 | 0.63 0.91 0.99 | soft 19
+  under 10  gaps       thrown out                        20 plays, listed on  75 | 0.80 0.95 1.00 | soft 7
+  10 to 20  left line  went                            1143 plays, listed on  62 | 0.70 0.84 0.97 | soft 20
+  10 to 20  left line  held                             260 plays, listed on  79 | 0.75 0.91 0.98 | soft 10
+  10 to 20  left line  went, within .5 s                223 plays, listed on  65 | 0.67 0.87 0.97 | soft 26
+  10 to 20  left line  held, within .5 s                112 plays, listed on  83 | 0.78 0.92 0.98 | soft 5
+  10 to 20  left line  ours says late by .5 up, went     45 plays, listed on  47 | 0.73 0.88 0.98 | soft 14
+  10 to 20  left line  thrown out                        16 plays, listed on  69 | too few
+  10 to 20  right line went                             928 plays, listed on  61 | 0.78 0.90 0.98 | soft 5
+  10 to 20  right line held                             246 plays, listed on  75 | 0.63 0.82 0.95 | soft 29
+  10 to 20  right line went, within .5 s                179 plays, listed on  61 | 0.77 0.88 0.98 | soft 7
+  10 to 20  right line held, within .5 s                 87 plays, listed on  68 | 0.65 0.82 0.94 | soft 29
+  10 to 20  right line ours says late by .5 up, went     37 plays, listed on  59 | 0.78 0.92 0.96 | soft 5
+  10 to 20  right line thrown out                        23 plays, listed on  65 | 0.91 0.97 0.99 | soft 0
+  10 to 20  gaps       went                            1811 plays, listed on  61 | 0.78 0.90 0.98 | soft 6
+  10 to 20  gaps       held                            7296 plays, listed on  76 | 0.59 0.72 0.88 | soft 62
+  10 to 20  gaps       went, within .5 s                371 plays, listed on  61 | 0.77 0.91 0.98 | soft 6
+  10 to 20  gaps       held, within .5 s                526 plays, listed on  75 | 0.66 0.81 0.94 | soft 32
+  10 to 20  gaps       ours says late by .5 up, went    393 plays, listed on  61 | 0.77 0.90 0.98 | soft 6
+  10 to 20  gaps       thrown out                        77 plays, listed on  71 | 0.88 0.96 1.00 | soft 2

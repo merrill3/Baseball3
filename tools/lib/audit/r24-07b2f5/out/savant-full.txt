@@ -1,0 +1,26 @@
+plays 44096, with a chance 35250; went, with 27.0, without 22.9 of 100
+is it a chance? 0: went 2, made it 1 (22869) | 10: went 16, made it 14 (2336) | 20: went 35, made it 32 (801) | 30: went 44, made it 41 (435) | 40: went 64, made it 57 (338) | 50: went 67, made it 62 (355) | 60: went 76, made it 71 (334) | 70: went 83, made it 79 (351) | 80: went 89, made it 86 (498) | 90: went 93, made it 92 (1009) | 100: went 99, made it 99 (5924)
+24-25  under 10  left line    622 of   710 | went  86, Savant  74 (fielder's  72), ours  49 | missing by Savant +0.55, by what they did +0.89 | outs of 100 tries 1.7
+24-25  under 10  right line   377 of   482 | went  66, Savant  54 (fielder's  54), ours  46 | missing by Savant +0.22, by what they did +0.50 | outs of 100 tries 2.0
+24-25  under 10  gaps        4622 of  5770 | went   5, Savant   4 (fielder's   4), ours   2 | missing by Savant +0.50, by what they did +0.61 | outs of 100 tries 6.6
+24-25  under 10  center      2562 of  3195 | went   3, Savant   4 (fielder's   5), ours   2 | missing by Savant +0.41, by what they did +0.31 | outs of 100 tries 10.1
+24-25  10 to 20  left line    976 of  1137 | went  82, Savant  74 (fielder's  72), ours  72 | missing by Savant +0.10, by what they did +0.51 | outs of 100 tries 1.1
+24-25  10 to 20  right line   781 of   963 | went  79, Savant  71 (fielder's  71), ours  69 | missing by Savant +0.10, by what they did +0.50 | outs of 100 tries 2.4
+24-25  10 to 20  gaps        6096 of  7660 | went  20, Savant  17 (fielder's  17), ours  20 | missing by Savant -0.83, by what they did +0.02 | outs of 100 tries 4.0
+24-25  10 to 20  center      2718 of  3432 | went  15, Savant  13 (fielder's  13), ours  14 | missing by Savant -0.56, by what they did +0.18 | outs of 100 tries 2.0
+24-25  20 up     left line    579 of   700 | went  69, Savant  66 (fielder's  64), ours  68 | missing by Savant -0.07, by what they did +0.04 | outs of 100 tries 2.2
+24-25  20 up     right line   484 of   630 | went  63, Savant  64 (fielder's  64), ours  68 | missing by Savant -0.11, by what they did -0.15 | outs of 100 tries 3.0
+24-25  20 up     gaps        2640 of  3373 | went  45, Savant  44 (fielder's  44), ours  45 | missing by Savant -0.15, by what they did +0.03 | outs of 100 tries 2.4
+24-25  20 up     center      1220 of  1589 | went  32, Savant  33 (fielder's  34), ours  31 | missing by Savant +0.27, by what they did +0.13 | outs of 100 tries 0.8
+2026   under 10  left line    303 of   348 | went  80, Savant  64 (fielder's  63), ours  46 | missing by Savant +0.40, by what they did +0.79 | outs of 100 tries 3.3
+2026   under 10  right line   203 of   243 | went  68, Savant  57 (fielder's  57), ours  50 | missing by Savant +0.18, by what they did +0.46 | outs of 100 tries 2.2
+2026   under 10  gaps        2236 of  2810 | went   5, Savant   4 (fielder's   4), ours   2 | missing by Savant +0.51, by what they did +0.60 | outs of 100 tries 5.9
+2026   under 10  center      1223 of  1568 | went   3, Savant   3 (fielder's   4), ours   2 | missing by Savant +0.29, by what they did +0.22 | outs of 100 tries 11.8
+2026   10 to 20  left line    427 of   493 | went  80, Savant  69 (fielder's  67), ours  67 | missing by Savant +0.08, by what they did +0.56 | outs of 100 tries 2.1
+2026   10 to 20  right line   393 of   473 | went  79, Savant  68 (fielder's  68), ours  73 | missing by Savant -0.22, by what they did +0.31 | outs of 100 tries 2.6
+2026   10 to 20  gaps        3011 of  3713 | went  19, Savant  16 (fielder's  16), ours  19 | missing by Savant -0.88, by what they did -0.04 | outs of 100 tries 4.7
+2026   10 to 20  center      1321 of  1654 | went  14, Savant  11 (fielder's  12), ours  14 | missing by Savant -1.26, by what they did +0.12 | outs of 100 tries 5.3
+2026   20 up     left line    260 of   319 | went  75, Savant  72 (fielder's  68), ours  71 | missing by Savant +0.03, by what they did +0.15 | outs of 100 tries 3.1
+2026   20 up     right line   243 of   318 | went  69, Savant  66 (fielder's  68), ours  68 | missing by Savant -0.06, by what they did +0.01 | outs of 100 tries 4.2
+2026   20 up     gaps        1363 of  1712 | went  45, Savant  42 (fielder's  42), ours  44 | missing by Savant -0.22, by what they did +0.13 | outs of 100 tries 1.3
+2026   20 up     center       590 of   804 | went  33, Savant  33 (fielder's  34), ours  30 | missing by Savant +0.25, by what they did +0.24 | outs of 100 tries 1.5

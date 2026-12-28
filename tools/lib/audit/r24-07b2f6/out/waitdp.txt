@@ -1,0 +1,11 @@
+(2024, 2025)
+  MLB   nobody on              n  5700 | started  119  132  145  151  156 | met  112  122  135  145  153 | to spare 0.05 0.33 0.68 1.09 1.49 | against like balls nobody on: spare +0.00 (0.01) met +0.0 started +0.0 ft
+  MLB   first, under two out   n  1936 | started  112  125  140  147  153 | met  106  117  129  138  144 | to spare -0.05 0.24 0.55 0.89 1.29 | against like balls nobody on: spare -0.16 (0.01) met -6.7 started -5.2 ft
+  MLB   two out, first on      n  1243 | started  118  132  145  151  156 | met  113  122  135  144  151 | to spare 0.06 0.31 0.66 1.01 1.41 | against like balls nobody on: spare -0.06 (0.01) met -0.5 started -0.4 ft
+  MLB   nobody on, two out     n  1507 | started  121  133  145  151  156 | met  113  122  135  146  153 | to spare 0.02 0.34 0.69 1.10 1.46 | against like balls nobody on: spare -0.00 (0.01) met +0.1 started +0.2 ft
+  MLB   man on, first empty    n  1278 | started  107  120  141  149  155 | met  101  115  131  143  150 | to spare -0.02 0.27 0.62 1.04 1.39 | against like balls nobody on: spare -0.08 (0.01) met -5.5 started -5.8 ft
+     3B spare: nobody on -0.06 0.20 0.52 0.89 1.24, first under two out -0.14 0.14 0.42 0.77 1.13
+     SS spare: nobody on 0.07 0.34 0.67 1.07 1.45, first under two out -0.02 0.32 0.63 0.95 1.37
+     2B spare: nobody on 0.21 0.52 0.85 1.27 1.68, first under two out 0.01 0.29 0.58 0.91 1.29
+  ours  nobody on              n 21369 | started  118  129  143  153  160 | met  100  109  121  130  140 | to spare -0.48 -0.23 0.06 0.35 0.63 | against like balls nobody on: spare -0.00 (0.00) met +0.0 started +0.0 ft
+  ours  first, under two out   n 12513 | started  114  126  140  149  156 | met   98  107  119  128  138 | to spare -0.48 -0.23 0.05 0.35 0.63 | against like balls nobody on: spare -0.01 (0.00) met -2.2 started -4.4 ft
