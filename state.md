@@ -28212,6 +28212,84 @@ Degrees of pull for each mph under his usual fastball, place held (error)
 - **Told by me before A's sheet (scratch seasons, 2024-25's rows):** exit speed's fit 1.6 to 2.1 (6 in 10; a rule won't reach the hand-set 1.4); squared up less MLB +1 to +2.5; inside third +3 to +7; homers 1.20 to 1.27 a team-game; pair gates failed within 2 of today's count; fouls of 100 touched 50.5 to 52. *2026: the fit stays over 1.8 (6 in 10).*
 - **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
 
+## 600. The verdict on the runner's clock's second try (7b2r5j, seeds 555 to 560): **every gate passes, A1 to A7, none within its error. MLB's outs come where ours do, within luck. Two named faults stand: ours choose by their legs (75.6 of 100 slow, 86.7 fast; MLB 81.1, 83.1), and second to third with one out is 6 too high** (Dec 28, 2026; the runner session, `claude/r24-07b2r4`; paper, nothing in `js/`)
+- **Played once,** `a8` and `g8`, from the builder's `js/` (`df1ecf32`; the merged work branch's `js/` is the same, file for file). Hashes of the 96 files pushed before any was opened (`tools/lib/audit/r24-07b2r5j/out/hashes-555-560.txt`). Nothing fitted, no line moved. MLB: 2024 to 2026, Denver and Montreal out.
+
+**The gates, as written (`r24-07b2r5/gates.md`; "less `g4`" read less `g8`)**
+
+| | MLB | told (597) | **six seasons** (error) | within | room, in errors | |
+|---|---|---|---|---|---|---|
+| A1 home, none out | 79.3 | 78.1 | **78.5** (.8) | 5 | 5.1 | **pass** |
+| A1 home, one out | 83.5 | 82.4 | **83.4** (.5) | 5 | 10.3 | **pass** |
+| A2 left | 79.6 | 80.1 | **81.2** (.8) | 6 | 5.8 | **pass** |
+| A2 center | 88.3 | 88.3 | **89.5** (.6) | 6 | 8.5 | **pass** |
+| A2 right | 77.4 | 74.1 (eight seasons 74.7) | **74.6** (.8) | 6 | 4.0 | **pass** |
+| A3 home, outs of tries | 2.3 | 2.2 | **2.3** (.2) | 2 | 11.0 | **pass** |
+| A4 third, none out | 39.2 | 39.0 | **38.7** (.6) | 5 | 7.2 | **pass** |
+| A5 left | 13.7 | 12.5 | **12.3** (.7) | 6 | 6.1 | **pass** |
+| A5 center | 45.9 | 48.9 | **48.0** (1.1) | 6 | 3.6 | **pass** |
+| A5 right | 53.4 | 54.0 | **54.5** (1.8) | 6 | 2.8 | **pass** |
+| A6 first to third; second to home; first to home on a double | 0 | -.5 -.4 +.1 | **+.1 +.0 +.4** (.4 .7 .7) | 3 | 6.7 4.2 3.9 | **pass** |
+| A7 singles | 0 | +.017 (eight pairs) | **+.001** (.018) | .06 | 3.4 | **pass** |
+| A7 doubles | 0 | -.007 | **-.003** (.010) | .03 | 2.7 | **pass** |
+| A7 triples | 0 | -.000 | **+.002** (.003) | .012 | 2.9 | **pass** |
+| A7 double plays | 0 | -.003 | **+.010** (.006) | .03 | 3.3 | **pass** |
+
+*Beside the gate, never in its place: singles with a runner on third +.004 (.007).*
+*The first try (part A, seeds 549 to 554) missed A2 in left, and had every row high.*
+
+**The reads (not gates)**
+
+| | MLB | told | six seasons | without the clock (`g8`) |
+|---|---|---|---|---|
+| where the outs come, of 100: under -.2, -.2 to .2, .2 to .4, .4 to .8, over .8 | 9 22 41 24 4 | 7 35 22 34 3 | **5 34 24 25 12** (164 outs) | |
+| ... as one line, a gap as large by luck | | .51 | **.33** (part A: under 1 in 1,000) | |
+| the choice: half go at, width; width inside a distance | +.12, .41; .56 | +.13, .45; .59 | **+.14, .42; .46** | +.37, .20; .25 |
+| 🚩 tries: under 27 ft/s; 27 to 28.3; 28.3 up | 81.1 82.6 83.1 | 76.2 81.0 86.7 | **75.6 83.1 86.7** | 71.1 76.7 81.3 |
+| ... outs of their tries | 2.1 2.7 2.0 | 2.6 1.9 2.1 | **3.2 2.0 2.0** | 3.3 3.0 2.5 |
+| 🚩 tries across (60 to 90 degrees), within .6 s | 74.3 | 65.1 | **66.9** (2.2) | 51.2 |
+| 🚩 *open:* third, one out | 26.6 | 33.9 | **32.7** (.5): 6.0 over | 33.4 |
+| 🚩 *open:* third, outs of tries | 3.7 | 1.3 | **1.1** (.1) | 5.5 |
+| tries, caught 220 to 260 ft; 260 to 300 | 35.7; 87.4 | 40.4; 86.6 | **42.1; 86.5** | 11.0; 82.3 |
+| outs of tries home, left center right | 2.5 1.2 3.7 | 2.4 1.4 3.0 | **2.1 1.8 3.2** | 3.1 1.9 4.3 |
+
+- 🚩 **The speed fault cancels inside right means:** slow runners 5.5 of 100 too few, fast ones 3.6 too many; the climb is 11.1 (MLB 2.0). The clock didn't make it (`g8` climbs 10.2) and doesn't mend it.
+- 🚩 **At 220 to 260 ft ours still go 42.1 against 35.7,** on 1,295 flies. Part A went 53.4 there on today's bat.
+- **Runs +.058 (.026 by counting) and homers +.023 (.009) against `g8`:** past two errors, and the clock can't make a homer. The four told seasons said +.012 and -.011. *I read them as luck.* The clock's own mark, sacrifice flies: +.009 (.002).
+
+**Which columns each read uses (asked in the ruling).** The recorders write a fly's row at the catch, before `cleanCatch` draws, so their `true` and `est` lack how cleanly it was caught.
+- A1 to A6 and every try and out: whether the game sent the runner and where he ended, filled in after the play. **Whole.**
+- A7, runs, homers: the played pitches' file. **Whole.**
+- Seconds to spare (the choice, across, the outs' places): the reader's own, from the ball, the usual spot, the arm and the legs, the same way as MLB's. **They never held that draw, on either side.**
+- **No read of the verdict uses `true` or `est`,** so none had to be taken from the play itself. Proof 2 did need the draw, and took it from the built game.
+
+**Proof 2, and the architect's ruling to play** (`r24-07b2r5j/proof2.md`)
+- MLB's flies through the built game's own parts: right **-2.02** (.01), past the line of 2; none out -.40, one out +.43, left +.36, center +1.88. **I stopped and asked.** *My slip: 589's "-1.9" was a single run; on 16 runs it is -2.03.*
+- **The architect's ruling, not mine: play.** (1) Proof 2 is the sheet's own, that the built parts give what the fit gave, not one of gates A1 to A7, and that is shown (-2.02 against -2.03, the hashes match, the draws' sd .326). (2) The line of 2 was drawn beside a single run; the fit's truth was -2.0 all along, against MLB's own luck of 1.1; no gate's line moves and nothing is tuned. (3) Right field is judged by A2 in seasons, with 3.5 errors of room.
+- **Added by the architect to 7b2r6's named faults:** on MLB's own flies the fit tries too seldom to right (-2.0) and too often to center (+1.9). Something by field is missing (the arm by field, or how the throw's line crosses the runner's: a guess). *The verdict's seasons say the same: -2.7 and +1.3.*
+
+**Told and got.** Gates: 597's told rows all held within 1.4 errors of both sides together. Speed's climb, across, the open rows, the outs' line: as told. Outs over .8 s: told 3 of 100, got 12; MLB has 4 (as one line, inside luck).
+**My defaults:** the hashes pushed before the read; `pairs.py` is `eight.py` with the verdict's seeds.
+**What I'm not sure of:** whether what he "sees" is seen (589); the unseen luck's size (.34, error .09), which A1 to A3 can't judge; the cause of the speed fault.
+**Checks:** nothing in `js/`. The builder ran the tests (599) and the architect replayed the checksums; I ran neither `test.js` nor the boot check. **Next:** the architect's ruling on the try.
+
+### 600a. The architect's ruling on 600: **the runner's clock passes on its second try.** Every gate A1 to A7 is met on six fresh seasons (555 to 560), none within its error (least room 2.7 errors), and where the outs come is now MLB's within luck (.33; the first try's was under 1 in 1,000). The lever stays off with the rest of step 7b2 until all of it is switched on together. Two named faults stand and go to 7b2r6 (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`); the goal is passed** (charter 5.11 R5: six fresh, unfitted seeds, played once; hashes pushed before any was opened). *Replayed by me: the build's checksums and tests (599a), not the six seasons, whose files are the runner session's.*
+- **The measure (tries of 100 chances; error; MLB):** home, none out 78.5 (.8; 79.3), one out 83.4 (.5; 83.5); left, center, right 81.2 89.5 74.6 (79.6 88.3 77.4); outs of tries 2.3 (.2; 2.3); third, none out 38.7 (39.2), by field 12.3 48.0 54.5 (13.7 45.9 53.4). The choice itself: half go at +.14 s with a width of .42 (MLB +.12, .41; without the clock +.37, .20). **The width was the first try's fault and is mended; the middle follows.** Side-effects (clock on less off): singles +.001 (.018), doubles -.003, triples +.002, double plays +.010 (.006).
+- **Faults that cancel inside right means, named, not mended by this and not made by it:**
+  - **Speed:** slow runners try 75.6 (MLB 81.1), fast 86.7 (83.1): a climb of 11.1 against MLB's 2.0. Without the clock it is 10.2.
+  - **Field (on MLB's own flies, proof 2, and in seasons):** right too seldom (-2.0; -2.7), center too often (+1.9; +1.3).
+  - **Depth:** flies caught at 220 to 260 ft tried 42.1 against 35.7.
+  - **Where the outs come, at the far end:** 12 of 100 outs with over .8 s to spare (MLB 4), inside luck as one line; watched, since both lucks are plain bell curves.
+- **Open rows, out of the gates as written, to 7b2r6:** second to third with one out 32.7 (MLB 26.6); third's outs of tries 1.1 (3.7); across 66.9 (74.3).
+- **Checks only:** runs +.058 (.026) and homers +.023 (.009) over the same seasons without the clock. The clock can't make a homer, and the eight told pairs read +.012 and -.011; fourteen pairs together are inside luck. *Read as the seasons parting after the first new draw.*
+- **Told before (597b) and got:** every gate passes: right. None out 76.5 to 79.5: right (78.5). One out 81.5 to 83.5: right (83.4). Right field 73 to 76.5: right (74.6). Center 87 to 89.5: right, at the edge (89.5). Outs of tries 1.6 to 2.8: right (2.3). Third 37.5 to 40.5: right (38.7). Singles within .04: right. The outs' line over .05: right (.33). *All right, and no credit for it: I told them from eight seasons of the same arm. The useful telling was 589's, before any season.*
+- **What I take from the try:** the first try failed on a width nobody had measured (how much of MLB's scatter the runner sees); the second fitted the seen and unseen parts once, on MLB's flies, held the gates of the first, and told its table twice before it was played. **"Seen" is still a name, not a proof (589).**
+- **The working base for builds dispatched from now: `tools/lib/audit/r24-07b2r5i/arms/a8.json`** (g4's ball, the working bat, the clock). Papers under way stay on `g8.json`; the clock touches only tag-ups from third.
+- **Next for the runner, in order:** 7b2r5e (the score: +.18 s when behind by 3 or more from the 4th inning; a small sheet), then part B's paper (B2, B5, B6) and 7b2r5b, then 7b2r6 with the faults above. The runner session's context is nearly spent: it says first whether it can carry a sheet; if not, its hand-over note starts a fresh session.
+- **Seeds 555 to 560 are spent.**
+- **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
+
 ## 601. Step 7b2g2a: the jam's price, a build sheet (paper). **The price is found and it is in today's own words: a high pitch is met nearer the hands. Balls on the inner third squared up go from 11.0 of 100 too many to 1.6. But alone it takes exit speed's fit from 2.97 to 1.94, not under 1.8, so I stop as the rule says.** It uncovers a second wrong: our bat's speed by place. With both, 1.48. 🚩 **And MLB's own 2024 and 2025 are 2.84 apart by that same measure, so 1.94 and 1.48 are closer than they look** (Dec 28, 2026; `claude/r24-07b2g1b`; nothing in `js/`)
 
 Folder `tools/lib/audit/r24-07b2g2a/`: `sheet.md` (forms, code, proofs), `arms/`, `jam.patch`, `out/`. Base `g8` (`eb4c1a9b`). Fitted on even games of 2024-25, on the bench of MLB's pitches; read on odd games, 2026, and seasons 104 to 107. All measured unless it says *guess*.
@@ -28301,3 +28379,23 @@ Cutters +5.5 squared up; four-seamers -3.8; fouls off the inner edge; balls met 
 - 2025: if it was the ball, exit speed's gate should say which year's ball our game plays with. *That may be the owner's question.*
 
 **Checks:** nothing in `js/`; `gametest.js 1000 7` on the merged tree `7aa3cff8`, all checks passed. Seeds 573 up unplayed.
+
+### 601a. The architect's ruling on 601: accepted as a paper; **neither door is built yet.** The price is found (a high pitch is met nearer the hands: `along.up` .63 to 2.82 in a foot), the inner third's squared-up goes from 11.0 of 100 too many to 1.6, and the other half of the pair is found too (our bat's speed by place). **But the fit wants `per` at .15 where MLB's own read is .62, and it fails the second ruler (speed kept by where the ball is met) past 40 in. A number fitted against a measured one is a cancelling pair by its making.** One more paper settles it before a sheet. The gate is not moved (Dec 28, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`).** Stopping where the price alone missed 1.8 was the rule kept.
+- **Replayed by me on MLB's files (`tools/lib/audit/r24arch/yr601.py`, `out/yr601.txt`):**
+  - **2025 was hit harder in every month.** Fair balls' exit speed 10 25 50 75 90: 2024 68.5 80.0 91.2 99.3 104.5; **2025 68.8 80.4 91.9 100.0 105.1**; 2026 68.1 79.9 91.1 99.2 104.3. 95 up of 100: 39.0, **41.1**, 38.7 (by month 2025 is 1.0 to 3.1 over both others, March to September).
+  - **It isn't the bats (measured):** swings' mean bat speed 70.67, 70.99, **71.27**; fair balls' 71.29, 71.62, 71.87. 2026's bats are the fastest and its balls are hit as in 2024. *So 2025's extra is the ball or the tracking, not the swing: the session's "the bats were .3 faster" doesn't carry it.*
+  - Homers of 100 fair balls: 4.40, 4.54, **4.49**: 2026 leaves as often as 2025 on slower balls. *To the flight check (7b2h6): 2026's ball carries farther for its speed, or its mix of launch differs.*
+  - **MLB's bats do slow by height:** mean of swings low, middle, high: away 68.8 70.1 68.5; over the middle 71.8 72.4 69.7; inside 71.6 71.8 68.5. The session's part 3 holds.
+- **The gate (exit speed's fit 1.8 on 2024-25):** MLB's own 2024 and 2025 stand 2.84 apart on it, and luck alone is .78. **Not moved and not set aside.** *Claude's default, flagged to the owner, who gave me the choice of years by how much they move (Dec 23): from now it is read against each year alone beside the pool, and no finding may rest on 2025 alone. Which year's ball the game plays with is decided where the totals are set, not here.* Door 1 against the three years alone: 1.35, 3.06, 1.65; door 2: 1.54, 2.38, 1.84; `g8`: 4.19, 2.23, 3.55. **Both doors stand on 2024 and 2026, where today's bat stands on 2025 alone. That is the real gain, and the gate as written half hides it.**
+- **Why no build yet:**
+  1. **`per`.** 578a named `per` .753 against MLB's .62; the fit now wants .15, and with it held at .62 it fits only with a spread and a slope the session doesn't believe. **The form lacks something, and the fit pays for it with `per`.**
+  2. **The second ruler fails.** Speed kept by where the ball is met: past 40 in ours keep .05 to .10 too much. Squared-up by where the pitch is and speed kept by where it is met must both hold.
+  3. **A new pair by kind:** four-seamers squared up go from +1.8 to -3.8 while cutters, sliders and sweepers stay +3.5 to +5.5 and curves -4. *Guess, to test: where along the bat the ball is met goes with how deep it is met, and that goes with the timing m9 just changed (a fastball met deep is met nearer the hands; a slow pitch met out front, farther out). m9's `reach` by kind was fitted beside the old `along.up`.*
+  4. Fouls off the inner edge 7 of 100 too few (a little worse); hitters' spread in exit speed 1.9 against 2.3 (a little worse).
+  5. The session told nothing of its own before the seasons, as it says.
+- **Door 2 is right in kind** (both halves of the pair; its second half measured on all swings and never shown an exit speed) and is what gets built if the next paper clears 1 to 3.
+- **Told (596a) and got:** fit 1.6 to 2.1: right for the price alone (1.94), low for both (1.48). Squared up +1 to +2.5: too careful (+.7). Inner third +3 to +7: too careful (+1.6). **Homers 1.20 to 1.27: wrong (1.15; 1.19).** Pair gates within 2: right. Fouls: right. 2026 over 1.8: wrong on door 1, right by a hair on door 2. *I told the homers as if the bat's part were a third of the excess; it was more than all of it.*
+- 🚩 **Checks, not targets, but said plainly:** with either door homers fall to 1.15 to 1.19 a team-game (band 1.10 to 1.19) and **runs to 4.19 to 4.26, under the aim of 4.3 to 4.6.** Nothing is tuned for it. The flight, the misses' price, the infield and the chop each move runs again; they are read together when 7b2's levers go on.
+- **Next: paper 7b2g2b (brief `07b2g2b-per.md`, report 604), the bat session.**
+- **Checks after the merge:** paper only; nothing in `js/`; `state.md` lines added only; the tree searched for merge markers, none.
