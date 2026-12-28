@@ -28019,3 +28019,46 @@ Nothing in `js/`. `node tools/gametest.js 1000 7`: checksum `7aa3cff8`, all chec
 - **Told by me before the verdict (six seasons):** every gate passes (7 in 10). Home, none out 76.5 to 79.5; one out 81.5 to 83.5; right field 73 to 76.5; center 87 to 89.5; outs of tries 1.6 to 2.8; third, none out 37.5 to 40.5; singles' row within .04; the outs as one line by luck over .05 (7 in 10). **Named faults that stay: speed (slow to fast about 76, 81, 87), across about 65, third with one out about 34 (MLB 26.6).**
 - **Faults that could cancel, watched in the read:** `home` (.53 more on the throw) against `plate` (.25 more asked) in tries; `clean` (seen) against `luck` (unseen) in where the outs come; center a little high against right a little low in the mean.
 - **One engine build runs (this); two papers beside it (7b2g2, 7b2f6i), both begun before it, neither of which plays the engine being built.** *Claude's default: the rule's seat for a measuring session is for one that plays the engine under change; a paper on MLB's files or on a fixed arm doesn't take it. Flagged to the owner.*
+
+## 599. Step 7b2r5j: the runner's clock's second try is in `js/`, off by default. **Every proof this machine can run came as the sheet and the brief say, and the eight seasons are the runner session's, file for file. One proof is still open: the sheet's proof 2 needs MLB's flies, which aren't here, so it must be run before 555 to 560 are played** (Dec 28, 2026; `claude/r24-07b2r5j`)
+
+**1. What is in `js/`**
+- The sheet's part 3, applied with its own `clock78.py`: `ball.js`, `game.js` (one line). The rest of the change is comments (`tune.js` has nothing else).
+- `BALL.clock` may now carry `plate`, `clean` and `luck`; left out, each is off. Nothing was tuned.
+- `tagupOdds` isn't a true chance once `luck` is on: said in its comment and in `ARCHITECTURE.md`.
+
+**2. The proofs**
+| Proof | Came |
+|---|---|
+| 1. Lever off, `gametest.js 1000 7` | `7aa3cff8`, all checks passed |
+| ... `a5` (part A, without the new words) | `76e46f2a`, problems 0 |
+| ... `a7` | `6292362e`, problems 0 |
+| ... **`a8`, the verdict's arm** | **`0798a1eb`**, problems 0 |
+| ... `g8`; m9 alone | `eb4c1a9b`; `02534c8c`; problems 0 |
+| 2. MLB's flies through the game's own parts (`fit.py`) | 🚩 **not run: MLB's files aren't on this machine** |
+| 3. Seasons 104 to 107, `a8` and `g8`, against the runner session's hashes | **64 of 64 files the same** (`manifest.json` aside) |
+| 4. Unit tests, `tools/tests/ball.test.js` | 3 new, holding the sheet's list; all pass |
+| 5. `test.js`; boot check | all tests passed (402: 399 and the 3); passed |
+| 592a's count of the draws in a played season | below |
+
+**Where the draws fall** (`a8`, seed 104; `r24-07b2r5j/out/draws-104.json`)
+| Tag-up plays | Asked | `clean` drawn | Run | `luck` drawn |
+|---|---|---|---|---|
+| **from third, an outfielder has it** | 1,535 | **1,535** | 1,243 | **1,243** |
+| from third, an infielder has it | 515 | 0 | 5 | 0 |
+| from second, an outfielder; an infielder | 2,743; 1,034 | 0 | 978; 0 | 0 |
+| from first, an outfielder; an infielder | 4,037; 1,483 | 0 | 0 | 0 |
+
+- **Anywhere else in the season, hits included: 0 of either.** `tagupOdds` was asked 4,740 times and never moved the random stream.
+
+**3. My own decisions (each Claude's default)**
+- The unit tests ask through the game's own path (`B3.game.answer`, a fly put in play), not through a hand-set play, as 592a asks.
+- `draws.js` knows the two draws by their spread (.33 and .34), so another draw of the same spread would have shown under "anywhere else". None did.
+
+**4. Not verified**
+- 🚩 **Proof 2, on this build.** The sheet's own run has right field at -1.9, a tenth from its line of 2; it says to ask, not tune, if a rerun says -2.1. The runner session has the files.
+- The verdict itself. Seeds 555 to 560 weren't played here, and I didn't read seasons 104 to 107 for their numbers, only compared the files.
+
+**To test it:** `node tools/lib/audit/r24-07b2g1m/gameson.js tools/lib/audit/r24-07b2r5i/arms/a8.json`; `node tools/test.js ball`; the count's command is at the top of `tools/lib/audit/r24-07b2r5j/draws.js`.
+
+**For the architect:** `ARCHITECTURE.md` changed, so the docs version must be bumped. Nothing merged, no pull request.
