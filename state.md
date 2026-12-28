@@ -26543,7 +26543,7 @@ By thirds of the game: .00, +.03, +.03 (.02 to .03): nothing.
 | Left v left slider, 10th | +1.95, 2 of 8 | +2.02, 3 of 8 |
 | The old 72 | 3 fail | 3 fail: climb span at 30 and 35 as before; exit speed 1.84 against 1.8, a tenth of its error |
 - **Which half did what (each alone, measured):** the speed power moved right v right curves from +.3 -1.5 -1.7 to +.3 -1.1 -.9; the count alone to +.6 -1.3 -1.5. Neither moved the two 10ths by more than .2.
-- **The halves:** by count, none less two strikes, the 10th: right v left sliders 3.7 apart → 2.4, left v right curves 3.7 → 2.5, right v right curves 3.8 → 2.6: a third closer, not half. **By speed inside curves nothing closed** (right v right middle, slow and fast third: -3.5 +.3 → -2.8 +.6). By height nothing closed: high ones' 10th +5 to +8 in every breaking-ball cell read but right v right sliders (+2.6), a small share of the balls (4 to 9 of 100). All in `out/left.txt`, `out/left2026.txt`.
+- **The halves:** by count, none less two strikes, the 10th: right v left sliders 3.7 apart → 2.4, left v right curves 3.7 → 2.5, right v right curves 3.8 → 2.6: a third closer, not half. **By speed inside curves nothing closed** (right v right middle, slow and fast third: -3.5 +.3 → -2.8 +.6). By height nothing closed: in 2024-25 high ones' 10th is +5 to +8 in every breaking-ball cell read but right v right sliders (+2.6), a small share of the balls (4 to 9 of 100). All in `out/left.txt`, `out/left2026.txt`.
 - **Faults that cancel in m9:** no strikes against two; slow curves against fast; high against low.
 
 **4. What is left, and whether MLB alone shows a cause (no m10)**
