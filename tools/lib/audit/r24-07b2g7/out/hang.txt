@@ -1,0 +1,52 @@
+swings 928886; none written, of 1,000 by year 0.0 0.0 0.0
+   touched with none v all: of 1,000 by r {0: 0.0, 1: 0.0, 2: 0.0, 3: 0.0}
+2024 whole 20.9 23.5 27.7 32.3 36.9 40.9 43.3 | sd 6.83
+2025 whole 20.8 23.4 27.6 32.2 36.8 40.8 43.2 | sd 6.84
+2026 whole 21.0 23.6 27.7 32.3 36.8 40.8 43.2 | sd 6.76
+height (feet)
+   to 1.5     28.7 30.7 34.0 37.7 41.5 44.8 46.9 (middle by year apart 0.1)
+   2          26.2 28.2 31.6 35.4 39.2 42.7 44.8 (middle by year apart 0.1)
+   2.5        24.1 26.1 29.5 33.3 37.2 40.7 42.9 (middle by year apart 0.2)
+   3          21.6 23.6 26.9 30.6 34.5 38.0 40.3 (middle by year apart 0.1)
+   3.5        18.2 20.2 23.5 27.2 31.0 34.7 37.0 (middle by year apart 0.2)
+   past       13.2 15.4 19.0 23.0 27.0 30.8 33.2 (middle by year apart 0.4)
+side (inside +, feet)
+   far away   19.2 21.5 25.2 29.2 33.1 36.6 38.7 (middle by year apart 0.1)
+   away       20.2 22.6 26.6 30.9 35.0 38.6 40.6 (middle by year apart 0.2)
+   middle     20.9 23.5 27.7 32.2 36.6 40.3 42.5 (middle by year apart 0.2)
+   in         21.9 24.6 29.0 33.7 38.1 42.0 44.2 (middle by year apart 0.3)
+   far in     23.5 26.2 30.7 35.4 40.0 43.9 46.2 (middle by year apart 0.4)
+kind
+   1 four     18.9 21.5 25.9 30.7 35.5 39.8 42.3 (middle by year apart 0.3)
+   2 sink     22.3 24.7 28.7 33.2 37.7 41.6 43.9 (middle by year apart 0.3)
+   3 cut      21.3 23.6 27.6 32.1 36.4 40.4 42.8 (middle by year apart 0.3)
+   4 slide    22.2 24.5 28.4 32.7 37.0 40.9 43.2 (middle by year apart 0.2)
+   5 curve    23.3 25.6 29.3 33.5 37.8 41.6 43.8 (middle by year apart 0.1)
+   6 change   22.6 25.0 28.9 33.3 37.8 41.7 44.0 (middle by year apart 0.2)
+speed
+   to 82      22.3 24.6 28.4 32.7 37.1 41.0 43.2 (middle by year apart 0.2)
+   88         22.3 24.7 28.6 32.9 37.3 41.2 43.5 (middle by year apart 0.1)
+   93         21.1 23.6 27.7 32.3 36.9 40.9 43.3 (middle by year apart 0.3)
+   97         19.7 22.4 26.7 31.5 36.3 40.5 42.9 (middle by year apart 0.2)
+   past       19.4 22.1 26.5 31.4 36.3 40.5 43.0 (middle by year apart 0.3)
+hand
+   left       21.6 24.2 28.3 32.9 37.4 41.4 43.8 (middle by year apart 0.3)
+   right      20.4 23.0 27.1 31.7 36.3 40.4 42.7 (middle by year apart 0.1)
+two strikes
+   False      21.8 24.2 28.1 32.5 36.8 40.7 43.0 (middle by year apart 0.2)
+   True       19.6 22.4 26.9 31.8 36.8 41.1 43.6 (middle by year apart 0.1)
+same hand
+   False      21.2 23.8 28.1 32.8 37.4 41.4 43.8 (middle by year apart 0.3)
+   True       20.6 23.1 27.2 31.6 36.1 40.1 42.4 (middle by year apart 0.1)
+2024 hitters 427 true spread 3.86, half on half 0.995 | inside one: a foot up -6.50 (squared -1.14), in +3.88, both -0.05, 10 mph +0.11, two strikes -0.20, sinker cutter slider curve change -0.81 -1.29 -2.47 -3.31 -2.35 | left over sd 3.26 (10 90: -4.0 4.0) | hitters' own slope by height, spread 1.04
+      left over tied to climb, direction, depth, bat speed: r -0.37 -0.32 -0.38 -0.07 | a degree/inch/mph together -0.077 +0.038 -0.161 +0.050 | then left 2.99
+      left over by result (r) {0: np.float64(-0.03), 1: np.float64(0.48), 2: np.float64(0.23), 3: np.float64(-0.25)}
+      same hitter same game: share of the left-over variance 0.14
+2025 hitters 435 true spread 3.87, half on half 0.994 | inside one: a foot up -6.41 (squared -1.11), in +3.82, both -0.02, 10 mph +0.16, two strikes -0.08, sinker cutter slider curve change -0.81 -1.26 -2.49 -3.31 -2.40 | left over sd 3.28 (10 90: -4.1 4.1) | hitters' own slope by height, spread 1.04
+      left over tied to climb, direction, depth, bat speed: r -0.39 -0.34 -0.39 -0.09 | a degree/inch/mph together -0.090 +0.032 -0.145 +0.045 | then left 2.98
+      left over by result (r) {0: np.float64(-0.03), 1: np.float64(0.55), 2: np.float64(0.22), 3: np.float64(-0.25)}
+      same hitter same game: share of the left-over variance 0.14
+2026 hitters 446 true spread 3.96, half on half 0.996 | inside one: a foot up -6.34 (squared -1.16), in +3.75, both +0.03, 10 mph +0.25, two strikes -0.11, sinker cutter slider curve change -0.92 -1.27 -2.46 -3.22 -2.33 | left over sd 3.26 (10 90: -4.0 4.0) | hitters' own slope by height, spread 0.98
+      left over tied to climb, direction, depth, bat speed: r -0.39 -0.35 -0.40 -0.09 | a degree/inch/mph together -0.081 +0.030 -0.154 +0.049 | then left 2.95
+      left over by result (r) {0: np.float64(-0.04), 1: np.float64(0.52), 2: np.float64(0.21), 3: np.float64(-0.23)}
+      same hitter same game: share of the left-over variance 0.13

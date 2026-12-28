@@ -1,0 +1,9 @@
+shared all            hang asked 0.66, left 338; held at 1: 1172 {'mid': -0.013, 'sp': 0.849, 'rise': -0.059, 'hc': 0.663}
+shared turn under 40  hang asked 0.83, left 202; held at 1: 245 {'mid': -0.166, 'sp': 0.857, 'rise': -0.068, 'hc': 0.829}
+shared under 35       hang asked 0.84, left 208; held at 1: 247 {'mid': -0.156, 'sp': 0.866, 'rise': -0.069, 'hc': 0.838}
+shared under 20       hang asked 0.83, left 231; held at 1: 271 {'mid': -0.027, 'sp': 0.897, 'rise': -0.076, 'hc': 0.825}
+over the ceiling + 5: 2.69 of 100 touched; with the camera's error put on a second time (climb 3.6, hang 3) 3.26
+they are fouls 78 of 100 (all undercut past 30: 75); speed 10 50 90 61 74 84 (past 30 66 78 91)
+of 100 touched over it, by where the bat points    0.1    0.8    2.5    4.4    5.0    3.9    2.1 | ours    0.0    0.0    0.0    0.0    0.3    0.7    0.7
+   height    1.9    2.7    3.3    2.6 kind    3.8    1.9    3.0    2.5    1.2    1.7
+fair ones: direction less pointing 10 50 90, over the ceiling -52 -34 3 | undercut past 30 but under it -37 -19 9

@@ -1,0 +1,4 @@
+edge all            hang asked 0.56, left 545; held at 1: 1669 {'mid': -0.069, 'sp': 0.877, 'rise': -0.058, 'hc': 0.559}
+edge turn under 40  hang asked 0.37, left 194; held at 1: 444 {'mid': -0.1, 'sp': 0.843, 'rise': -0.065, 'hc': 0.367}
+edge under 35       hang asked 0.32, left 197; held at 1: 464 {'mid': -0.058, 'sp': 0.859, 'rise': -0.066, 'hc': 0.324}
+edge under 20       hang asked 0.38, left 198; held at 1: 521 {'mid': 0.218, 'sp': 0.936, 'rise': -0.087, 'hc': 0.376}
