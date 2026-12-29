@@ -1,0 +1,37 @@
+# 7b2q6: the man on second on a ground ball. What I expect, before each part is read (Dec 29, 2026)
+Brief: `docs/overhaul/r24/07b2q6-ask-at-third.md`. Nothing in `js/` or `tools/tests`. **Seen before (639, 640), so not blind:** MLB's man on second alone goes on 95 of 100 balls behind him, 46 in front; thrown at on 5.5 of 100 goes, out on 90 of 100 throws; by who has it: second 98, first 99, pitcher 72, short 60, third 26; 78 outs a season. In 640, ask + start came back within .04 s at third.
+**Read before this was written:** the whole of `groundBall`, `arrive`, `offense` (part 3 asks for it), and Savant's lead page's columns. No season of mine and no row of MLB's.
+
+## Part 1. The control
+**The reader is 640's (`lib640.py`), at third only, with three named changes:**
+1. *The mend the brief names:* the start is held (0 in the fit, not fitted).
+2. **Each runner's own lead goes into the seconds:** feet at contact is a column the reader learns with. Ours: `s0` as the game has it. MLB's: Savant's lead at release off second for runners who held (`runner_moved=Hold`, target third, his own season, weighted over his clubs) + the same 2.3 ft walk; the league's own middle that season where he has none.
+3. **How sure the runner must be (`d`) may differ by who has the ball** (pitcher, corners apart, middle): MLB's goes on 98 at second and 26 at third (639), so one number for all can't fit, and a poor fit there could lean on the ask. The control runs with it.
+
+**What is measured of the start (550):** the lead at release is Savant's. **The walk from release to contact isn't published:** 2.3 ft is 550's own estimate between 1.2 and 3.0. That Savant's "secondary lead" is taken at release is also 550's reading. How fast he moves at contact (5 ft/s) isn't measured either.
+
+**Rows:** second alone (`occ` 2), under two out, low balls an infielder had, no errors, thin-air parks out, as 640. Sets are drawn at MLB's size.
+**Gate (the brief's, in numbers):** in each of six rows the ask within two of its errors of the truth and its error .5 s or less; planted rows also have the mean of ten draws within .05 s.
+- *Planted, on `nearR`'s recorded plays:* ask .32 and ask .12, with the runner going at a rate and by the race: four rows.
+- *As played:* `hbfw` and `nearR`, true ask .12.
+**Beside the gate, not in it (named now):** the same planted rows with a fielder who never looks at him 70 times of 100, which is nearer MLB's 5.5 thrown at. If they fail, an ask read from MLB with a large "never looks" is reported as not read, whatever the gate says.
+**The shift:** each planted and played row again with the held start 2 ft out either way; the ask's move is carried into the error. The error of the ask: over the plays (curvature), over the seasons, and the shift: the largest.
+
+**Told (chance):** the four planted rows pass, 3 in 4. `nearR` passes, 3 in 4. `hbfw` passes, 1 in 2 (few throws: 9 outs a season, and errors large). The rows with "never" .7: 1 in 2. 2 ft moves the ask by .06 to .09 s, the other way about (he starts nearer, he asks less), 4 in 5.
+
+## Part 2. MLB's ask at third (read only if part 1 passes)
+**Outs at third are not all throws at him.** Retrosheet's codes name every hand on the ball, so I part them first: (a) the infielder's first throw goes to the man covering third, or he carries it there or tags him himself; (b) the out at first is made and the first baseman throws across; (c) a rundown by way of second or short. **Only (a) is an answer to what the infielder asks.** 639 and 640 counted all three as "thrown at". *A double play that starts with him counts as (a).*
+**Told:** (a) is 60 to 85 of 100 outs at third with second alone (3 in 5); (b) under 25 (2 in 3).
+**The curve:** of 100 who go, thrown at by seconds to spare as our clock has them: under 5 where the ball loses by any time, rising to under 50 even past .5 s (3 in 5): **MLB's infielder mostly doesn't look.** So: "never looks" .5 to .9 (3 in 5), ask .1 to .5 s with an error of .1 or more (3 in 5). Each year's ask within two errors of the others (3 in 4).
+- By who has it: first and second base hardly ever, with time to spare; short, third and pitcher do (3 in 4).
+- Third taken: outs at third 1 to 2.5 of 100; the ask there not readable (3 in 4), since the words don't say at whom an all-safe choice was thrown.
+- Throws nobody wrote down: a throw to third too late is scored a choice only if the batter could have been out. If a third of late throws are missing, the ask falls by under .1 s (1 in 2).
+
+## Part 3. Our man on second (our own plays, no reader)
+From the code, before any season is opened: he goes if `est > B.dare`, where `est` is the throw **straight to third by whoever has it**, less his own run, with his error; nothing asks whether that fielder would throw there. So I expect **no hidden rule on a ball behind him: the race itself holds him, because he answers a throw MLB's fielder doesn't make.**
+- Of his holds on balls to first and second base: `est` under .08 on all of them with third empty (certain, by the line); true seconds to spare under .08 on 85 to 95 of 100 (3 in 5); the `open` line holds him only with a man on third.
+- What he had: the throw beats him by .1 to .3 s at the middle hold (3 in 5).
+- Of the pieces: his start (19.5 ft) and his read (.2 s) can't close it at 98 of 100: with 8 ft more he goes on under 85 of 100 (3 in 5).
+- In front, level overall and not cell by cell: too often to third base and in the hole, too seldom up the middle (4 in 5).
+
+## Part 4. The candidate: written here before it is played, once parts 1 to 3 have their numbers.
