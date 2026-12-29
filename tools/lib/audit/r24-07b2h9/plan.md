@@ -55,3 +55,15 @@
 |---|---|
 | Hidden bunts among slow chops by fast batters | under 3 of 100 |
 | Batters left out for having no speed | under 2 of 100 balls, slower than the rest |
+
+## Parts 1 and 2, seen so far (`out/one.txt`, `out/two.txt`), and what I tell before the next toss
+**Seen:** within one kind of ball MLB 1.23 (.09) hits of 100 a ft/s, ours .30 (.07); at `adapt` .35 .63, at 0 .97. So `adapt` is most of it and not all. At 0 ours is past MLB on slow balls (under 60 mph 4.0 against 2.7) and short of it on hard ones (90 up .2 to .4 against .5 to .8). Of our 6.7 infield hits in 100 low balls only 2.8 come from a throw that raced the batter; 1.0 are balls knocked down (always a hit) and 2.7 were picked up past the infield (nobody throws): neither asks how fast the batter is.
+**So there are two faults, and one can hide behind the other.** Next, as levers only: the luck at first made wider (`BALL.playSd` .07 today; .15 and .25) at `adapt` .35 and 0, to see whether a softer edge puts the slope right by speed off the bat.
+| | I expect |
+|---|---|
+| Wider luck, slow balls | the slope falls toward MLB's (from 4.0 to about 3 at .25, `adapt` 0) |
+| Hard balls | up a little (.1 to .2), not enough: the hits that ask nobody how fast he is stay |
+| The hits' level | up .5 to 1.5 of 100: so it can't be mended alone |
+| Session 20's yardstick read today (infield hits of balls in play) | MLB .4 to .5 a ft/s, not .34; ours at `adapt` 0 about .4, not the 1.2 it was |
+| MLB's infield hits picked up past 125 ft | under 25 of 100, and they rise with the batter's speed too |
+| Throwing errors against fielding errors, slope on speed | both rise; throwing more: the nearest thing to a sign of hurrying |
