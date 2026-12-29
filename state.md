@@ -31994,6 +31994,7 @@ By seconds to spare, the same reader on both (so its fault is in both; shapes, n
   2. **The fresh-seed check (sixteen seasons an arm, one row named beforehand) is not played now.** It belongs to the verdict of a sheet, and there is no sheet.
   3. **A rule for every count from now on (the session's own slip, which I half caught):** an error taken over a few seasons is set beside the error over the plays themselves, and the larger is used.
 
+
 ## 637. Step 7b2o: the census of plays that aren't routine (paper only). **Bunts are the largest kind we lack (1,344 plays a league-season), then intentional walks (537). The largest thing we have wrong is one nobody was looking for: our wild pitches and passed balls come to 2,500 a season, MLB's 1,669. And our errors put as many batters on as MLB's (1,006 and 1,051) but they aren't the same plays** (Dec 29, 2026; `claude/r24-07b2o`; nothing in `js/`; `tools/lib/audit/r24-07b2o/`, told first in `plan.md`)
 
 A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the working arm `hbf`, seasons 623 to 626.
@@ -32211,7 +32212,7 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
 | Man on first, a single | **18, 6** | **18, 6** | **17, 6** |
 | Man on first, a double (nearly all by one relay man) | 22, 25 | 22, 15 | 15, 20 |
 
-  - So the same lack is in **right field** at home, and in **every field** for the man on first, whose outs are mostly at third. On the relay we are level.
+  - So the same lack is in **right field** at home, and in **every field** for the man on first, whose outs are mostly at third. *(Read 637b before using this: under two out with second empty, center and right are level; the lack is behind a man on second.)* On the relay we are level.
 - **Third after a catch:** 64 outs in three years, 48 of them one straight throw, 15 with a middleman. That fits a race lost, but the words don't show it.
 
 **Doubled off: our engine does it, as often, but on the wrong balls**
@@ -32312,3 +32313,92 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
      - **The running game** (steals of second 420 short, caught at third 51 over, two at once 60 over), read after the wild pitches are right, since both move the same runners.
   4. **For the owner, logged and not designed (what the player sees, or a rule in `DESIGN.md`):** the batter is never thrown out stretching a hit (MLB 279 a season, -120 runs) and no runner is picked off (369, -171; our pickoff throws do get away as often as MLB's, so today a throw over can only lose): the two largest outs we lack. Bunts (1,344) and intentional walks (537) stay "not now" by the owner's word of Dec 24; ground-rule doubles (418), the infield fly and a fielder's choice are words in the log. New questions to the manager it would mean: bunt, walk the batter, throw over, let the steal go, challenge, infield in.
 - **Told, for 638:** a scale of 1 (named) reads within .02 of .34 a team-game, 3 in 5; by place our share of wild pitches in the lowest row is within a tenth of MLB's, 1 in 2; `k3` needs to come down by a tenth or more, 3 in 5. **For 637b:** the two counts differ by what is counted (two out, or grounders, or outs at another base), and under two out in the air center and right stay level, 2 in 3.
+
+### 637b. Runners put out on singles: 637's count beside 632's and 634's. **Both are right and count different plays. Under two out with second base empty, center and right are level, as 632 said; left is short. What 637 saw in every field is a man 632 leaves out: the man on first with a man on second ahead of him. MLB has him put out on 5.9 of 100 tries for third, ours on .6** (Dec 29, 2026; `claude/r24-07b2o`; counts only, no season played; `singles.py`, `behind.py`, told first in `plan-b.md`)
+
+**1. What each counts**
+
+| | 637 | 632 and 634 |
+|---|---|---|
+| Unit | outs a season | outs of 100 tries |
+| Outs in the inning | any | none or one |
+| Second base | empty or taken | **empty** |
+| In the air | Savant's word for the ball | angle 9.5 degrees or more |
+| Put out at | any base | short of home (out at home had made third) |
+| Errors, parks | all in | no error or bunt; Denver out (ours Montreal and Denver) |
+| Ours | `hbf` 623 to 626 | `hbf`, sixteen seasons |
+
+**Check, met:** with 632's conditions my rows give its MLB outs back exactly: left 8, 8, 6; center 4, 4, 3; right 1, 4, 4 (22, 11, 9).
+
+**2. From one to the other** (`out/singles.txt`; the man on first, a single in the air, three fields together; outs a season)
+
+| | MLB | Ours | Short |
+|---|---|---|---|
+| 637's count | 54 | 18 | 36 |
+| Errors, bunts, parks out; by the angle, not the word | 45 | 18 | 27 |
+| of these: **second base taken** | 23 | 4 | **19** |
+| second empty, under two out (632's) | 14 | 8 | 6, of which left 5 |
+| second empty, two out | 8 | 6 | 2 |
+
+- *The 9 of the first step are mostly the word:* our game calls fewer balls liners than Savant does. By the angle ours still has 14 of 100 fewer such plays, so **outs a season also carry how many plays there are.** That is why a gate shouldn't read them.
+
+**3. 632's cell, each year** (outs of 100 tries, one error in brackets)
+
+| | 2024 2025 2026 | MLB | Ours, my four | Ours, 632's sixteen | MLB less my four |
+|---|---|---|---|---|---|
+| Left | 11.3 9.2 7.3 | 9.2 (1.9) | 3.0 (1.0) | 2.3 (.5) | +2.9 errors |
+| Center | 2.5 2.6 1.9 | 2.3 (.7) | 1.4 (.5) | 2.4 (.3) | +1.1 |
+| Right | .4 1.9 1.7 | 1.3 (.4) | 1.6 (.4) | 1.4 (.2) | -.4 |
+
+- **So yes: center and right are level under two out, second empty.** With two out and second empty all three are level too (1.3 and 1.0 together).
+
+**4. The man 632 leaves out** (`out/behind.txt`; second taken, three fields, put out short of home)
+
+| | 2024 2025 2026 | MLB [outs] | Ours [outs] | Tries of 100, MLB and ours |
+|---|---|---|---|---|
+| Under two out | 7.5 4.1 5.6 | 5.7 (1.2) [22] | 1.4 (.6) [6] | 21, 21 |
+| Two out | 6.7 7.5 3.7 | 5.9 (.9) [42] | **.1 (.1) [1]** | 55, 44 |
+| **All** | 7.0 6.4 4.4 | **5.9 (.7) [64]** | **.6 (.2) [7]** | 35, 31 |
+
+- **7 errors, and every year has it.** By field: left, center and right are all short with two out (3.1 to 4.2 errors); under two out right by 2.6, left by 2.0, center by 1.5.
+- **On the ground too:** 7.1, 4.4 and 4.0 of 100 tries, left to right; ours 2.8, 1.4 and .6.
+- **Why, as far as counts go: our outfielder hardly ever throws at him.** On 1,091 of our plays where the run scored and he made third, a throw to any base is written on 50, and to third on 34. In MLB 53 of his 64 outs came with the run scoring, and the ball went straight from the outfielder to a base on 33 of the 64 (25 to the third baseman); only 3 went through the catcher.
+- *Savant names no throw on a play where nobody is out, so how often MLB's outfielder throws at him isn't known.*
+- **It is one family with 636's runner behind the lead,** seen from the defense's side.
+
+**5. The man on second, home on a single** (637's other half: right 24 against 8)
+
+| Outs of 100 tries | 2024 2025 2026 | MLB | Ours | Errors |
+|---|---|---|---|---|
+| Right, in the air | 2.4 4.3 4.9 | 3.9 (.5) | 2.0 (.4) | **+3.0** |
+| Right, on the ground | 2.4 3.7 3.8 | 3.3 (.5) | 3.3 (.4) | 0 |
+| Right, both: 634's count | 2.4 4.0 4.4 | 3.6 (.4) | 2.7 (.3); 634's sixteen 3.1 | +2.0 |
+| Left, in the air | 4.5 4.3 4.5 | 4.4 (.5) | 2.7 (.4) | +2.5 |
+| Left, on the ground | 4.4 4.8 4.4 | 4.5 (.7) | 2.6 (.4) | +2.5 |
+| Center, both | 1.2 2.4 1.0 | 1.5 (.2) | 1.9 (.2) | -1.1 |
+
+- **Right in the air is a lean, not proved:** 2024 has no miss, and 634's total put the air and the ground together, which hides it. Left is short both ways; center is level.
+
+**6. Which reading a gate should use**
+- **632's: outs of tries, second empty, under two out, by field.** It stands as written, and nothing in center or right is to be mended there.
+- **A second row of its own, never pooled with it: the man on first with second taken,** outs of 100 tries for third, fields together, the two halves by outs (MLB 5.7 and 5.9). *Not a gate until the architect says so.*
+- **Not outs a season,** and not Savant's word for the ball beside ours.
+
+**Told and got**
+- **Right:** the three counts came back; second taken is the largest step; center and right level; ours out less often of tries there in every field; right at home still short in the air; part of the gap is fewer plays.
+- **Wrong:** two out as the next largest step (it is the smallest; next is the word and the angle, then left field).
+- **The architect's (637a):** they differ by what is counted: **yes,** though the largest cause, second taken, wasn't on that list. Center and right stay level: **yes.**
+
+**What this changes in 637:** its line "the same lack is in every field for the man on first" is true as a count and wrong as a reading of 632's play. Read it as: left field with second empty, and every field with second taken.
+
+**Decisions (Claude's defaults):** a man put out at home on his way from first counts as having made third (632's rule); the two halves by outs are shown apart. **Not verified:** ours here is four seasons; `behind.py` was written after `singles.txt` was seen; `js/` was not read for why the outfielder doesn't throw.
+
+### 637c. The architect's ruling on 637b: accepted. **Both counts are right. Under two out with second base empty, center and right are level and left is short, as 632 said. What the census saw in every field is a runner 632 left out: the man on first with a man on second ahead of him. MLB puts him out on 5.9 of 100 tries for third, ours on .6, because our outfielder hardly ever throws at him** (Dec 29, 2026)
+- **Ruling: accepted, merged by squash (counts only). The census session has ended** (hand-off `tools/lib/audit/r24-07b2o/HANDOFF.md`). 632's outs came back exactly from the census's rows (22, 11, 9): two sessions, two ways, one count.
+- **Told and got (mine, 637a):** they differ by what is counted (2 in 3): **yes; but the largest cause, second base taken, wasn't among the ones I named.** Center and right level under two out: **yes.**
+- **What is measured:** the man on first, second taken, on a single: tries for third 35 of 100 (ours 31); **outs of 100 tries 5.9 (.7) [64], by year 7.0, 6.4, 4.4; ours .6 (.2) [7]: seven errors.** With two out 5.9 against .1. On the ground too (7.1, 4.4, 4.0 by field; ours 2.8, 1.4, .6). Of 1,091 of our plays where the run scored and he made third, a throw to third is written on 34; 33 of MLB's 64 outs were one throw straight from the outfielder to a base. The man on second going home: right in the air 3.9 against 2.0 (three errors, but none in 2024: a lean), left short in the air and on the ground (4.4 and 4.5 against 2.7 and 2.6), center level.
+- 🚩 **635c's family has its largest member, and it has a name:** tries level, outs a tenth of MLB's, and the cause is not the race's spread here but **the defense's choice: with two runners going, ours throws at the lead and MLB's also throws at the runner behind.** It is the same rule 636 wrote for caught flies, seen on hits. *So 635c's "our race is surer than MLB's" is narrowed: for the man behind a lead it is the throw's target; for left field with second empty and for third on a tag-up it is still open.*
+- **Ruled:**
+  1. **632's reading stays the gate's (outs of tries, second empty, under two out, by field).** Nothing in center or right is to be mended there.
+  2. **The man on first with second taken is a row of its own, never pooled with it; it belongs to the runner behind the lead,** whose step now covers hits and caught flies together (one rule for where the defense throws with two runners going). It waits on outside question 18, which is widened by one paragraph to hits (done in the question's file; still not sent).
+  3. **A gate never reads outs a season, nor Savant's word for a ball beside ours** (ours calls fewer balls liners; by the angle ours still has 14 of 100 fewer such plays).

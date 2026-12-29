@@ -28,6 +28,9 @@ WHAT OUR RULE DOES (nothing fitted; it uses only throw and running times the sim
 - Also too high on deep flies to left (+16) and on 320 to 350 ft to center (+16).
 - Our runner on first is thrown out on 17 of 100 tries (MLB 6.5).
 
+THE SAME THING ON HITS
+- On a single with men on first and second, the man on first tries for third on 35 of 100 (ours 31) and MLB puts him out on 5.9 of 100 tries (standard error .7; by season 7.0, 6.4, 4.4; 64 outs in three seasons). Ours: .6. With two out: MLB 5.9, ours .1. Of MLB's 64 outs, 53 came with the run scoring, and on 33 the ball went straight from the outfielder to a base (25 to the third baseman); only 3 went through the catcher. In our simulation the outfielder throws at the lead runner and almost never at the man behind (a throw to third on 34 of 1,091 such plays).
+
 WHAT WE CHECKED AND COULDN'T GET
 - Statcast's public throw data gives a throw's speed and the play, but not which base it went to and no times.
 - Retrosheet's event files record the advance (for example SF/F9.3-H;2-3) with no mark of where the throw went.
@@ -38,7 +41,8 @@ QUESTIONS
 2. Cutoff positioning on a throw home from each outfield spot: who is the cutoff man (I believe the third baseman from left and the first baseman from center and right), where does he stand (feet from the plate), and how long does a cut and redirect take, from his catch to his release? Any measured exchange times for infielders on relays would help.
 3. What is the runner on second taught to read: the height of the throw (above the cutoff man's reach or not), the outfielder's body, the third-base coach? Does anything published explain the U shape in point 4: few advances at 290 to 320 ft in left and center, many on both shorter and deeper flies? My guess (a guess): on medium flies the run scores without a throw and the fielder throws to third to hold the runner; on short ones the throw must go home; on deep ones he beats any throw.
 4. Why would a runner on FIRST go mostly on short flies with a man on third (point 6)? Is that reading the throw home, and is there doctrine or data on it?
-5. Is there any public data set I've missed that records the target base of an outfield throw, play by play, for 2021 to 2026?
+5. The same question on hits: on a single with men on first and second, how does the outfielder choose between home and third (or the cutoff)? Is it decided before the pitch by the score and the outs, or on the ball? Any counts?
+6. Is there any public data set I've missed that records the target base of an outfield throw, play by play, for 2021 to 2026?
 
 Please separate what is measured and published (with the source) from what is coaching doctrine and from your own reasoning. If a number is a guess, say so. If you'd model the defense's choice differently from "home when the play there is close, else at the runner behind", say how, and what in the tables above supports it.
 ```

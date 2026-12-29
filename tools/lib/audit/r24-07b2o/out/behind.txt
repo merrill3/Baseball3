@@ -1,0 +1,35 @@
+MLB then ours; out short of home; all three fields
+second empty, under two out       | plays  1726  1415 | tries of 100 26.8 28.2 | outs a season  14.0  7.0 | of 100 tries, by year 2.8 3.5 2.7 ; 3.0 (0.5) [42] , ours 1.8 (0.3) [28] ; +2.3 errors
+second empty, two out             | plays   930   875 | tries of 100 44.4 43.3 | outs a season   5.3  3.7 | of 100 tries, by year 2.6 0.7 0.5 ; 1.3 (0.3) [16] , ours 1.0 (0.3) [15] ; +0.7 errors
+second taken, under two out       | plays   606   501 | tries of 100 21.1 20.8 | outs a season   7.3  1.5 | of 100 tries, by year 7.5 4.1 5.6 ; 5.7 (1.2) [22] , ours 1.4 (0.6) [6] ; +3.2 errors
+second taken, two out             | plays   431   398 | tries of 100 54.8 43.9 | outs a season  14.0  0.2 | of 100 tries, by year 6.7 7.5 3.7 ; 5.9 (0.9) [42] , ours 0.1 (0.1) [1] ; +6.4 errors
+second taken                      | plays  1038   899 | tries of 100 35.1 31.1 | outs a season  21.3  1.7 | of 100 tries, by year 7.0 6.4 4.4 ; 5.9 (0.7) [64] , ours 0.6 (0.2) [7] ; +7.0 errors
+  the man ahead tried for home    | plays   673   600 | tries of 100 53.5 46.5 | outs a season  17.7  1.7 | of 100 tries, by year 5.6 5.3 3.9 ; 4.9 (0.7) [53] , ours 0.6 (0.2) [7] ; +6.1 errors
+  and made it                     | plays   653   586 | tries of 100 54.6 47.5 | outs a season  17.7  1.7 | of 100 tries, by year 5.6 5.4 3.9 ; 5.0 (0.7) [53] , ours 0.6 (0.2) [7] ; +6.1 errors
+  the man ahead stopped at third  | plays   364   299 | tries of 100  1.0  0.0 | outs a season   3.7  0.0 | of 100 tries, by year 100.0 100.0 100.0 ; 100.0 (3.0) [11] , ours 0.0 (70.7) [0] ; +1.4 errors
+
+MLB's outs there [64], by the hands the ball went through (first the fielder):
+1
+OF to 3B                      25
+OF to 1B to 3B                 6
+OF to SS                       4
+OF to 3B to SS                 4
+OF to 1B to SS                 3
+OF to 2B                       3
+OF to SS to 3B                 3
+OF to 3B to 2B                 2
+OF to 3B to 2B to SS           2
+OF to 2B to 3B                 2
+C to 3B                        1
+OF to 3B to 2B to 3B           1
+OF to SS to C to SS            1
+OF to C to 3B                  1
+OF to 1B to 3B to 2B to 1B     1
+OF to 1B to 2B to 3B           1
+OF to 1B                       1
+OF to SS to 2B                 1
+OF to P to 3B                  1
+OF to SS to 3B to SS           1
+through the catcher first: 3
+ours [7]: bases thrown to by the outfielder {3: 7}
+ours, both moved up safe [1091]: base the outfielder threw to {0: 1041, 3: 34, 4: 16}
