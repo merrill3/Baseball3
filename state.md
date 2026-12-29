@@ -34840,3 +34840,114 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
 ### 653b. Step 7b2t dispatched (paper: the runner behind the throw, the throw in two stages; fitted on 2024 and 2025, judged once on 2026; report 657), with what I expect (the architect, Dec 29, 2026)
 - **Told, for 657:** our man on third tags within 5 of 100 of MLB's on short flies in every field, 1 in 2; the two-stage form mends short right to within 15 of 100 on the judged year, 1 in 2; it gives a sheet (every judged row inside, no pair trading freely), 1 in 5; the cushion and the outfielder's error trade freely on going rates and out rates don't part them, 3 in 5.
 - Running: 655 (the bat's lead), 654 (the infield's level), 657. No engine build.
+
+## 657. Step 7b2t: the runner behind the throw, thrown in two stages (paper). **No sheet. On flies the two-stage throw does what 636's rule didn't: on 2026, read once, 13 of 15 cells are in (636's rule on the same bench: 7). But short right is still 32 of 100 short (19 with numbers of its own), and singles fail: under two out he goes far too often. And two of the five unknowns can never be told apart by who went and who was out** (Dec 29, 2026; `claude/r24-07b2t`; nothing in `js/`; `tools/lib/audit/r24-07b2t/`, told first in `plan.md`)
+
+🚩 **Read these first**
+1. **Our man on third tags too seldom on short flies to right:** 50.9 of 100 under 290 ft for MLB's 59.2 (2.5 errors), and at 260 to 275 ft 69 for 83. So the outside answer's upstream point holds, for right only. *The bench uses MLB's own leads, so I went on; but short right can't be mended behind him in the game before he is.*
+2. **2026 wasn't unseen.** 636 had printed its shares by cell, and I had read them. It was kept out of every fit and choice, and opened once.
+3. **I changed two things after seeing the fitted years, 2026 still closed.** (a) Singles are read only where the lead scored, since the bench sends him home too often under two out in the air (58 for MLB's 46). (b) My first cut rule never cut a throw (0 of 100); now the cut man cuts when the lead beats the throw. The first fits are in `out/before/`.
+4. **The mended cut is wrong for the lead:** he is put out on .3 of 100 tries where MLB's is on 2.4.
+5. **I ran past the 250,000 tokens** the brief sets as the stop (last line).
+
+**1. The man on third** (flies, under two out; tries of 100; MLB 2024 and 2025, ours `hbf` on 623 to 626; `out/part1.txt`)
+
+| Under 290 ft | MLB (error) | Ours | Outs of 100 tries, MLB and ours |
+|---|---|---|---|
+| Left | 61.5 (2.2) | 62.3 (2.6) | 5.2 (1.3), 8.9 (2.0) |
+| Center | 55.3 (2.9) | 62.5 (4.9) | 8.1 (2.1), 5.8 (2.1) |
+| **Right** | **59.2 (2.1)** | **50.9 (2.6)** | 8.8 (1.6), 6.7 (1.8) |
+
+- All flies: 81.9 and 81.3, outs 2.4 and 2.4. **Level by misses that cancel:** right -8 against center +7; and inside center, too many under 275 ft (+12 to +20).
+- *MLB's end is from the play's words, ours from the engine's record; depth at the glove on both.* 2026's MLB right is lower, 50.9 (3.8).
+
+**2. The rule on the bench** (Claude's defaults where the brief was open)
+- The lead goes by the game's rule. The outfielder gives him up when the lead's seconds to spare, with an error E, are over X. Else he throws for the lead, and it is cut 50 ft short.
+- The runner behind goes if he beats a throw straight at him by C; or, once the throw is for the lead, D later, if he beats the cut throw by C. From the cut man's glove to his release: T.
+- Everything else is the game's own number.
+- **Controls:** the lead's going on flies came back within 3 of 100 by state. Planted X, E and C came back within .05 s or so, also with 12 ft of noise on the places (E .10 low once); D and T only loosely.
+
+**3. The fit, on 2024 and 2025** (fitted, not measured; seconds, one error in brackets)
+
+| | X | E | C | D less T | Misfit |
+|---|---|---|---|---|---|
+| The answer's guess | .8 to 1.0 (hits .6 to .9) | .35 to .50 | .45 to .65 | | |
+| **Flies** | .68 (.13) | .14 (.19) | **.41 (.05)** | .08 (.15) | 122 on 25 |
+| Singles | .15 (.56) | .02 (2.7) | .33 (.14) | not held | 82 on 7 |
+| One set | .37 (.26) | .41 (.25) | **.42 (.05)** | -.13 (.22) | 300 on 37 |
+
+- **Drawn plays give about 30 on 37, so no fit is good, even on its own rows.** Flies and singles ask for different X, so one rule for both doesn't hold as written.
+- **2024 alone judged on 2025:** from second 44.1 for 49.3; from first 11.5 for 12.1; singles under two out 58.6 for 46.0, two out 52.2 for 58.7.
+- **Pinned: the cushion.** At .65 the flies' fit loses 15 points. **Loose:** X (.6 to 1.0 costs under 4 points) and E (0 to .5 costs about 2).
+- **D and T trade freely, by the rule's own form:** T makes the cut throw later, D makes him later, and only the difference shows, in goes and in outs.
+
+**4. 2026, read once** (he goes, of 100, where the lead made it; `out/judge.txt` has every row and its told range)
+
+| | MLB 24-25 | MLB 2026 (error) [plays] | One set | Own numbers | 636's rule |
+|---|---|---|---|---|---|
+| Second, left under 290 | 20.0 | 10.9 (4.2) [55] | 11.8 | 11.6 | 15.5 |
+| 290 to 320 | 4.7 | 5.2 (2.9) [58] | 4.2 | 3.2 | 1.3 |
+| 320 up | 40.3 | 41.9 (7.5) [43] | 28.2 | 29.0 | 25.6 out |
+| Center under 290 | 26.3 | 29.0 (8.2) [31] | 23.5 | 31.5 | 23.0 |
+| 290 to 320 | 16.0 | 10.1 (3.4) [79] | 14.1 | 17.8 out | 8.1 |
+| 320 up | 71.3 | 67.1 (3.6) [173] | 73.1 | 73.7 | 63.1 |
+| **Right under 290** | 70.2 | **72.0 (6.3) [50]** | **39.6 out** | **52.7 out** | 29.1 out |
+| 290 to 320 | 66.0 | 74.7 (4.8) [83] | 76.4 | 78.2 | 64.3 out |
+| 320 up | 89.2 | 83.6 (4.7) [61] | 95.9 out | 96.1 out | 90.6 |
+| First, third ahead, under 290 | 19.9 | 26.9 (5.0) [78] | 23.0 | 34.0 | 17.3 |
+| 290 to 320 | 11.3 | 10.9 (3.0) [110] | 7.7 | 10.8 | 2.6 out |
+| 320 up | 8.1 | 6.8 (2.1) [147] | 3.8 | 3.7 | 12.3 out |
+| First, second ahead, under 290 | 7.7 | 7.7 (5.2) [26] | 6.4 | 3.6 | 80.8 out |
+| 290 to 320 | 6.1 | 7.2 (3.1) [69] | 8.0 | 7.0 | 33.3 out |
+| 320 up | 12.4 | 14.6 (2.3) [239] | 16.2 | 18.3 | 28.1 out |
+| **Singles, under two out** | 46.0 | **46.4 (2.0) [619]** | **62.3 out** | **58.5 out** | |
+| Singles, two out | 58.7 | 54.8 (2.0) [641] | 54.2 | 53.8 | |
+
+- **The man on first behind a lead on flies is the clear gain:** from second ahead 12.6 of 100, told 13.7; 636's rule 33.3.
+- **Total from second 48.8, told 48.6: not a pass.** Short right is 32 short, against center and deep right 4 to 12 over. Several "in" cells have 30 to 60 plays, where 13 of 100 off still counts as in.
+- **By his speed, slowest fifth to fastest:** MLB 39 42 45 60 53; one set 33 39 53 57 57. All five in, but ours still leans on speed more.
+- **Outs from second:** 5 of 309 tries, told 2.6 (own 4.7). From first, third ahead: 4 of 43, told .9 (own 2.2). Too few to judge on.
+- **Outs on singles** (short of home, the lead scored): under two out 18 of 287 tries, told 9.2, out; two out 13 of 351, told 9.8, in. *On the fitted years two out had 35 and the fit gave 17, so that "in" is a low year.*
+- **Two out against under two:** MLB's man behind a lead who scores goes more with two out (54.8 against 46.4), ours less (54.2 against 62.3). Where the throw goes doesn't explain it here.
+- **Ends on third or past, over every single:** MLB 24.7 under two out and 47.3 with two; the bench 38.2 and 48.5 (the lead's own miss is in it).
+- 🚩 **The batter's second:** MLB 6.9 of 100 (598), told 62: the rule can't be stretched to him. **And 651e's 16 of 100 isn't what the words say:** 10.4 in 2024 and 2025 (126 of 1,206). Where the next batter put his first pitch in play, the words and the bases agree; where he didn't, steals come in. *That steals make the 16 is my reading, not checked.*
+
+**5. The lead's rows** (2024 and 2025). The rule doesn't touch his choice (from third, bench 79.9, MLB 82.0). His outs of 100 tries: MLB 2.4; thrown at every time 2.7; with no cut 2.5; **with the mended cut .3.** MLB's cut man must let some close ones through: how sure he is that the run is in would be a sixth unknown. *Short right isn't read here (flag 1).*
+
+**6. What cancels, and whether outs tell it apart**
+
+| Pair | Do they trade? | Do outs part them? |
+|---|---|---|
+| Cushion and the outfielder's error | No (-.05 on flies) | Not needed: goes alone pin the cushion |
+| X and the outfielder's error | Partly (-.53 flies, -.75 one set) | No |
+| Read's delay and the cut's time | Fully (1.00) | **No, never** |
+| Not cut, or a slow relay | Yes, in goes | **Yes, by the lead's outs:** no cut keeps his 2.4 and misfits the man behind (178); the cut fits him better (122) and loses the lead's outs |
+| Deep doubt and the cushion | Not fitted: deep right is too high and deep left too low, so one doubt for all won't do | Not with 1 out on deep flies from second in two years |
+| Field against field | Yes: the level total from second | The cells do, not outs |
+
+- **What the misfit hangs on** (`out/sens.txt`, the fitted years only): the cut at 40 or 60 ft, the luck on the throw behind, how the catch is weighed, or giving the lead up where third is nearer: none fills short right (39 to 54 for MLB's 70).
+- **Short right against short left:** the lead has the same seconds to spare (.49 and .62 in the middle), yet MLB's man behind goes on 70 and 20. The rule can part them only by the cut throw's race (1.59 and 1.12).
+
+**7. Verdict**
+- **It reaches the judged year on flies in 13 of 15 cells and misses short right and deep right. It doesn't reach it on singles.**
+- **Pinned:** the cushion, about .4 s on flies. **Half pinned:** X, about .7 on flies. **Loose:** the outfielder's error; D and T, but for their difference.
+- **No sheet:** rows are out, a pair trades freely, and the fit misses its own years. 627 to 630 are unopened.
+
+**Told and got**
+- **Right:** no sheet; right under 260 ft; the cushion under the answer's; D and T; flies and singles apart on X; a deep cell over by more than 10; the batter's second far too high.
+- **Wrong:** center's lead (+7); short right within 15; 2024 on 2025 within 4 (5 off from second, 13 on singles); the cushion and the error parted by outs (goes do it); singles more with two out in the bench; outs on singles 3 to 7 (told 2 to 3); own numbers in more rows than one set (38 of 49 each, sums and cells together).
+- **The architect's (653b):** the lead within 5 in every field, no; short right within 15, no; a sheet, no; the cushion and the error trading freely, no: it is D and T.
+
+**Decisions (Claude's defaults):** the cut 50 ft short, by the third baseman from left, the first baseman from center and right, the shortstop on a throw to third; one cushion whatever the outs; no luck on a throw to second or third from a catch, as in the game; the bases-full man on first left out; two-out full counts left out of the scored singles; a row passes within two errors or inside its told 5 to 95; going on with parts 2 to 4 after flag 1.
+
+**Not verified:** where any throw went; the cut's place; why singles under two out are too high (the bench's lead is part of it); part 1 rests on four seasons of ours. `js/` is untouched.
+
+**What a build would change:** `DESIGN.md`'s "trailing runners hold". Nothing is proposed for it now.
+
+**My advice:** (1) mend the man on third on short flies to right first; (2) take flies and singles as two questions; (3) if flies go on, take the cushion as about .4 s, D and T as one number, and find a rule for the cut that keeps the lead's outs. 2026 is spent for this question, so a new verdict needs our own seasons against all three years.
+
+**To test it:** `HANDOFF.md`, in order; outputs in `out/`. **Branch:** `claude/r24-07b2t`; nothing merged, no pull request, `docs/plan.md` untouched.
+
+**Prompt for the next session (if the architect agrees):** "Read `CLAUDE.md`, `state.md` 657 and the architect's ruling on it, then `tools/lib/audit/r24-07b2t/HANDOFF.md`. Do only what the ruling names; write what you expect before each part is read; 627 to 630 stay unopened."
+
+**The session's context at the end: about 325,000 tokens** (from the session's own usage record; 311,000 just after 2026 was read). The brief's stop was 250,000; I noticed only after the judge.
