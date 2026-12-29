@@ -18,7 +18,7 @@ def nxt(d,c): j=d[['id','y',c]]; j=j.merge(j.assign(y=j.y-1),on=['id','y'],suffi
 if __name__=='__main__':
   for b in ('2B','3B'):
     p=load(b); p['po1']=100*p.po/p.n_init; al=list(NM); print('\n==== TARGET %s: pitcher-seasons %d, joined to his other measures %d'%(b,len(p),p.velo.notna().sum()))
-    for lab,y,n,q in tuple(('GAIN ALLOWED ON PITCHES THE RUNNER STAYED ON (Hold), 162 opportunities or more','HG','nh',p[(p.n_init>=162)&p.HG.notna()]),('GAIN ALLOWED ON TRIES, 5 tries or more','TG','t',p[(p.t>=(5 if b=='2B' else 3))&p.TG.notna()]),('FIRST LEAD ALLOWED, Hold','H1','nh',p[(p.n_init>=162)&p.H1.notna()]))[:3 if b=='2B' else 1]:
+    for lab,y,n,q in (('GAIN ALLOWED ON PITCHES THE RUNNER STAYED ON (Hold), 162 opportunities or more','HG','nh',p[(p.n_init>=162)&p.HG.notna()]),('GAIN ALLOWED ON TRIES, 5 tries or more','TG','t',p[(p.t>=(5 if b=='2B' else 3))&p.TG.notna()]),('FIRST LEAD ALLOWED, Hold','H1','nh',p[(p.n_init>=162)&p.H1.notna()]))[:3 if b=='2B' else 1]:
         q=q.dropna(subset=al+['relz','arm']).reset_index(drop=True); print(' --',lab)
         w=q[n].values.astype(float); m=[np.average(q[y][q.left==i],weights=w[q.left==i]) for i in (0,1)]; A=np.column_stack([np.ones(len(q)),q.left]); ra=q[y].values-A@wls(A,q[y].values,w); T,_=noise(q[y],w); W,_=noise(ra,w)
         f=lambda d:np.average(d[y][d.left==0],weights=d[n][d.left==0])-np.average(d[y][d.left==1],weights=d[n][d.left==1])
@@ -26,12 +26,12 @@ if __name__=='__main__':
         for i,nm in ((0,'right'),(1,'left')):
             d=q[q.left==i].reset_index(drop=True); w=d[n].values.astype(float)
             if len(d)<60: continue
-            s,r=share(d,al,y,n); se=boot(d,lambda e:share(e,al,y,n)[0]); s2,_=share(d,al+['relz','arm','age'],y,n); se2=boot(d,lambda e:share(e,al+['relz','arm','age'],y,n)[0],100); d['res']=r; a,ae,k=nxt(d,y); b0=d[y].std()*max(a,0)**.5
+            s,r=share(d,al,y,n); se=boot(d,lambda e:share(e,al,y,n)[0]); s2,_=share(d,al+['relz','arm','age'],y,n); se2=boot(d,lambda e:share(e,al+['relz','arm','age'],y,n)[0],100); d['res']=r; a,ae,npair=nxt(d,y); b0=d[y].std()*max(a,0)**.5
             print('   %s-handers [%d pitcher-seasons, %d pitchers] 10 50 90: %s | lasting sd %.2f'%(nm,len(d),d.id.nunique(),pc(d[y],'%.2f'),b0))
             for k,l in list(NM.items())+list(MORE.items()):
                 g=lambda e:wcorr(e[k].values,e[y].values,e[n].values.astype(float)); o=wls(Z(d,[k])[:,:2],d[y].values,w)[1]; print('      %-38s r %+.2f (%.2f); from its 10th to its 90th %+.2f ft'%(l,g(d),boot(d,g,100),o*(np.percentile(d[k],90)-np.percentile(d[k],10))))
             c,ce,_=nxt(d,'res'); print('      ALL SIX TOGETHER explain %.0f of 100 (%.0f) of the spread as read, %.0f (%.0f) of what lasts. With release height, arm angle, age: %.0f (%.0f) as read'%(100*s,100*se,100*s/a,100*se/a,100*s2,100*se2))
-            print('      next year r: as it is %.2f (%.2f); with the six taken out %.2f (%.2f) [%d pairs]; what is left, 10 50 90: %s'%(a,ae,c,ce,k,pc(r,'%+.2f')))
+            print('      next year r: as it is %.2f (%.2f); with the six taken out %.2f (%.2f) [%d pairs]; what is left, 10 50 90: %s'%(a,ae,c,ce,npair,pc(r,'%+.2f')))
             print('      by season, share explained as read: '+' '.join('%d: %.0f'%(yy,100*share(d[d.y==yy].reset_index(drop=True),al,y,n)[0]) for yy in Y))
             q.loc[q.left==i,'res']=r
         if y=='HG':

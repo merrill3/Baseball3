@@ -1,2 +1,138 @@
 
 ==== TARGET 2B: pitcher-seasons 2554, joined to his other measures 2386
+ -- GAIN ALLOWED ON PITCHES THE RUNNER STAYED ON (Hold), 162 opportunities or more
+   hand: right 3.92 less left 1.46 = +2.46 ft (0.05); true sd over all pitchers 1.20, inside a hand 0.37: his hand explains 90 of 100
+   right-handers [717 pitcher-seasons, 414 pitchers] 10 50 90: 3.27 3.91 4.54 | lasting sd 0.44
+      fastball speed, mph                    r +0.08 (0.06); from its 10th to its 90th +0.10 ft
+      fastballs, % of pitches                r -0.07 (0.05); from its 10th to its 90th -0.09 ft
+      extension, ft                          r +0.07 (0.05); from its 10th to its 90th +0.09 ft
+      share of games started                 r +0.13 (0.04); from its 10th to its 90th +0.15 ft
+      strikeouts, % of batters               r +0.12 (0.04); from its 10th to its 90th +0.15 ft
+      walks, % of batters                    r +0.00 (0.05); from its 10th to its 90th +0.00 ft
+      release height, ft                     r +0.05 (0.07); from its 10th to its 90th +0.05 ft
+      arm angle, degrees                     r +0.04 (0.07); from its 10th to its 90th +0.04 ft
+      age                                    r +0.07 (0.05); from its 10th to its 90th +0.09 ft
+      throws to first of 100 opportunities   r +0.22 (0.06); from its 10th to its 90th +0.24 ft
+      ALL SIX TOGETHER explain 4 of 100 (2) of the spread as read, 5 (3) of what lasts. With release height, arm angle, age: 5 (3) as read
+      next year r: as it is 0.75 (0.03); with the six taken out 0.72 (0.03) [286 pairs]; what is left, 10 50 90: -0.63 +0.01 +0.60
+      by season, share explained as read: 2024: 2 2025: 4 2026: 3
+   left-handers [295 pitcher-seasons, 162 pitchers] 10 50 90: 0.91 1.47 1.99 | lasting sd 0.37
+      fastball speed, mph                    r +0.14 (0.07); from its 10th to its 90th +0.17 ft
+      fastballs, % of pitches                r +0.05 (0.07); from its 10th to its 90th +0.06 ft
+      extension, ft                          r +0.26 (0.07); from its 10th to its 90th +0.31 ft
+      share of games started                 r +0.01 (0.07); from its 10th to its 90th +0.01 ft
+      strikeouts, % of batters               r +0.16 (0.06); from its 10th to its 90th +0.19 ft
+      walks, % of batters                    r +0.04 (0.07); from its 10th to its 90th +0.05 ft
+      release height, ft                     r +0.07 (0.07); from its 10th to its 90th +0.08 ft
+      arm angle, degrees                     r +0.02 (0.08); from its 10th to its 90th +0.03 ft
+      age                                    r -0.07 (0.09); from its 10th to its 90th -0.08 ft
+      throws to first of 100 opportunities   r -0.19 (0.09); from its 10th to its 90th -0.22 ft
+      ALL SIX TOGETHER explain 8 of 100 (5) of the spread as read, 11 (7) of what lasts. With release height, arm angle, age: 8 (5) as read
+      next year r: as it is 0.68 (0.07); with the six taken out 0.65 (0.08) [118 pairs]; what is left, 10 50 90: -0.52 -0.01 +0.50
+      by season, share explained as read: 2024: 21 2025: 1 2026: 6
+   tries against him, log odds a ft: of the gain NOT explained by the six +0.68 (0.04), of the part they explain +0.58 (0.16); habit 0.50 to 0.39
+   gain on tries against the same pitcher's gain on Hold, hand held: r +0.39 (0.05) [572]
+   SELECTION: opportunities a man he put on first (singles and walks)    -3.7 of 100 (1.0) a foot of gain allowed, his other measures held
+   SELECTION: opportunities a batter faced                               -2.9 of 100 (0.8) a foot of gain allowed, his other measures held
+   SELECTION: batters faced a game                                       -0.2 of 100 (0.8) a foot of gain allowed, his other measures held
+   SELECTION: men he put on first a batter faced                         +0.9 of 100 (0.7) a foot of gain allowed, his other measures held
+   back the next year with 162 opportunities or more, by thirds of gain allowed, low to high: 62 (3) 60 (3) 57 (3)
+ -- GAIN ALLOWED ON TRIES, 5 tries or more
+   hand: right 11.00 less left 11.00 = -0.01 ft (0.16); true sd over all pitchers 1.11, inside a hand 1.12: his hand explains -0 of 100
+   right-handers [530 pitcher-seasons, 334 pitchers] 10 50 90: 8.96 10.78 12.66 | lasting sd 0.94
+      fastball speed, mph                    r +0.19 (0.05); from its 10th to its 90th +0.73 ft
+      fastballs, % of pitches                r -0.08 (0.05); from its 10th to its 90th -0.31 ft
+      extension, ft                          r +0.18 (0.06); from its 10th to its 90th +0.67 ft
+      share of games started                 r -0.15 (0.05); from its 10th to its 90th -0.53 ft
+      strikeouts, % of batters               r +0.15 (0.06); from its 10th to its 90th +0.57 ft
+      walks, % of batters                    r +0.17 (0.04); from its 10th to its 90th +0.67 ft
+      release height, ft                     r -0.03 (0.07); from its 10th to its 90th -0.10 ft
+      arm angle, degrees                     r -0.03 (0.07); from its 10th to its 90th -0.10 ft
+      age                                    r +0.05 (0.05); from its 10th to its 90th +0.19 ft
+      throws to first of 100 opportunities   r +0.08 (0.06); from its 10th to its 90th +0.29 ft
+      ALL SIX TOGETHER explain 8 of 100 (3) of the spread as read, 22 (8) of what lasts. With release height, arm angle, age: 10 (3) as read
+      next year r: as it is 0.37 (0.07); with the six taken out 0.29 (0.07) [181 pairs]; what is left, 10 50 90: -1.95 -0.27 +1.59
+      by season, share explained as read: 2024: 12 2025: 5 2026: 4
+   left-handers [163 pitcher-seasons, 103 pitchers] 10 50 90: 9.11 10.78 12.75 | lasting sd 1.00
+      fastball speed, mph                    r +0.19 (0.10); from its 10th to its 90th +0.69 ft
+      fastballs, % of pitches                r +0.11 (0.07); from its 10th to its 90th +0.35 ft
+      extension, ft                          r +0.02 (0.07); from its 10th to its 90th +0.05 ft
+      share of games started                 r -0.29 (0.08); from its 10th to its 90th -0.98 ft
+      strikeouts, % of batters               r +0.13 (0.07); from its 10th to its 90th +0.51 ft
+      walks, % of batters                    r +0.16 (0.08); from its 10th to its 90th +0.61 ft
+      release height, ft                     r +0.16 (0.08); from its 10th to its 90th +0.61 ft
+      arm angle, degrees                     r +0.16 (0.08); from its 10th to its 90th +0.57 ft
+      age                                    r +0.10 (0.08); from its 10th to its 90th +0.41 ft
+      throws to first of 100 opportunities   r -0.08 (0.07); from its 10th to its 90th -0.30 ft
+      ALL SIX TOGETHER explain 8 of 100 (7) of the spread as read, 20 (16) of what lasts. With release height, arm angle, age: 11 (6) as read
+      next year r: as it is 0.42 (0.12); with the six taken out 0.28 (0.13) [51 pairs]; what is left, 10 50 90: -1.77 -0.25 +1.97
+      by season, share explained as read: 2024: 7 2025: 6 2026: 6
+ -- FIRST LEAD ALLOWED, Hold
+   hand: right 10.30 less left 10.27 = +0.03 ft (0.03); true sd over all pitchers 0.22, inside a hand 0.23: his hand explains -5 of 100
+   right-handers [717 pitcher-seasons, 414 pitchers] 10 50 90: 9.92 10.32 10.76 | lasting sd 0.22
+      fastball speed, mph                    r +0.12 (0.04); from its 10th to its 90th +0.10 ft
+      fastballs, % of pitches                r -0.01 (0.04); from its 10th to its 90th -0.01 ft
+      extension, ft                          r +0.03 (0.04); from its 10th to its 90th +0.03 ft
+      share of games started                 r -0.23 (0.04); from its 10th to its 90th -0.18 ft
+      strikeouts, % of batters               r +0.07 (0.04); from its 10th to its 90th +0.06 ft
+      walks, % of batters                    r +0.13 (0.04); from its 10th to its 90th +0.11 ft
+      release height, ft                     r -0.02 (0.04); from its 10th to its 90th -0.02 ft
+      arm angle, degrees                     r -0.03 (0.05); from its 10th to its 90th -0.02 ft
+      age                                    r -0.04 (0.06); from its 10th to its 90th -0.03 ft
+      throws to first of 100 opportunities   r -0.11 (0.06); from its 10th to its 90th -0.08 ft
+      ALL SIX TOGETHER explain 6 of 100 (2) of the spread as read, 14 (5) of what lasts. With release height, arm angle, age: 5 (2) as read
+      next year r: as it is 0.39 (0.07); with the six taken out 0.35 (0.06) [286 pairs]; what is left, 10 50 90: -0.39 +0.00 +0.41
+      by season, share explained as read: 2024: 9 2025: 3 2026: 3
+   left-handers [295 pitcher-seasons, 162 pitchers] 10 50 90: 9.80 10.26 10.71 | lasting sd 0.26
+      fastball speed, mph                    r +0.06 (0.08); from its 10th to its 90th +0.05 ft
+      fastballs, % of pitches                r +0.03 (0.07); from its 10th to its 90th +0.03 ft
+      extension, ft                          r +0.08 (0.06); from its 10th to its 90th +0.08 ft
+      share of games started                 r -0.00 (0.07); from its 10th to its 90th -0.00 ft
+      strikeouts, % of batters               r +0.07 (0.06); from its 10th to its 90th +0.06 ft
+      walks, % of batters                    r -0.02 (0.06); from its 10th to its 90th -0.02 ft
+      release height, ft                     r +0.05 (0.07); from its 10th to its 90th +0.04 ft
+      arm angle, degrees                     r -0.09 (0.08); from its 10th to its 90th -0.08 ft
+      age                                    r +0.05 (0.07); from its 10th to its 90th +0.04 ft
+      throws to first of 100 opportunities   r -0.12 (0.07); from its 10th to its 90th -0.11 ft
+      ALL SIX TOGETHER explain -0 of 100 (2) of the spread as read, -1 (4) of what lasts. With release height, arm angle, age: 3 (4) as read
+      next year r: as it is 0.51 (0.07); with the six taken out 0.50 (0.06) [118 pairs]; what is left, 10 50 90: -0.46 +0.01 +0.46
+      by season, share explained as read: 2024: 4 2025: 3 2026: -5
+
+==== TARGET 3B: pitcher-seasons 2512, joined to his other measures 2368
+ -- GAIN ALLOWED ON PITCHES THE RUNNER STAYED ON (Hold), 162 opportunities or more
+   hand: right 3.91 less left 3.92 = -0.02 ft (0.05); true sd over all pitchers 0.38, inside a hand 0.38: his hand explains 0 of 100
+   right-handers [571 pitcher-seasons, 353 pitchers] 10 50 90: 3.28 3.84 4.52 | lasting sd 0.42
+      fastball speed, mph                    r -0.04 (0.06); from its 10th to its 90th -0.04 ft
+      fastballs, % of pitches                r -0.07 (0.04); from its 10th to its 90th -0.09 ft
+      extension, ft                          r +0.11 (0.06); from its 10th to its 90th +0.13 ft
+      share of games started                 r +0.12 (0.06); from its 10th to its 90th +0.13 ft
+      strikeouts, % of batters               r +0.08 (0.05); from its 10th to its 90th +0.10 ft
+      walks, % of batters                    r +0.01 (0.05); from its 10th to its 90th +0.01 ft
+      release height, ft                     r -0.03 (0.05); from its 10th to its 90th -0.04 ft
+      arm angle, degrees                     r -0.05 (0.06); from its 10th to its 90th -0.06 ft
+      age                                    r +0.12 (0.05); from its 10th to its 90th +0.13 ft
+      throws to first of 100 opportunities   r +0.05 (0.06); from its 10th to its 90th +0.06 ft
+      ALL SIX TOGETHER explain 3 of 100 (2) of the spread as read, 4 (3) of what lasts. With release height, arm angle, age: 5 (3) as read
+      next year r: as it is 0.77 (0.03); with the six taken out 0.75 (0.03) [199 pairs]; what is left, 10 50 90: -0.61 -0.05 +0.62
+      by season, share explained as read: 2024: 3 2025: 2 2026: 1
+   left-handers [225 pitcher-seasons, 136 pitchers] 10 50 90: 3.25 3.91 4.46 | lasting sd 0.31
+      fastball speed, mph                    r +0.08 (0.09); from its 10th to its 90th +0.08 ft
+      fastballs, % of pitches                r +0.04 (0.07); from its 10th to its 90th +0.05 ft
+      extension, ft                          r +0.15 (0.08); from its 10th to its 90th +0.18 ft
+      share of games started                 r +0.12 (0.08); from its 10th to its 90th +0.12 ft
+      strikeouts, % of batters               r +0.10 (0.07); from its 10th to its 90th +0.12 ft
+      walks, % of batters                    r +0.05 (0.08); from its 10th to its 90th +0.06 ft
+      release height, ft                     r +0.05 (0.07); from its 10th to its 90th +0.06 ft
+      arm angle, degrees                     r -0.07 (0.08); from its 10th to its 90th -0.08 ft
+      age                                    r -0.01 (0.08); from its 10th to its 90th -0.01 ft
+      throws to first of 100 opportunities   r +0.08 (0.08); from its 10th to its 90th +0.08 ft
+      ALL SIX TOGETHER explain 3 of 100 (4) of the spread as read, 6 (8) of what lasts. With release height, arm angle, age: 6 (4) as read
+      next year r: as it is 0.48 (0.08); with the six taken out 0.44 (0.09) [79 pairs]; what is left, 10 50 90: -0.60 -0.02 +0.55
+      by season, share explained as read: 2024: 9 2025: 6 2026: -1
+   tries against him, log odds a ft: of the gain NOT explained by the six +0.52 (0.09), of the part they explain +0.37 (0.41); habit 0.59 to 0.55
+   gain on tries against the same pitcher's gain on Hold, hand held: r +0.05 (0.20) [24]
+   SELECTION: opportunities a man he put on first (singles and walks)    +6.0 of 100 (1.3) a foot of gain allowed, his other measures held
+   SELECTION: opportunities a batter faced                               +5.6 of 100 (1.1) a foot of gain allowed, his other measures held
+   SELECTION: batters faced a game                                       -0.2 of 100 (0.9) a foot of gain allowed, his other measures held
+   SELECTION: men he put on first a batter faced                         -0.4 of 100 (0.8) a foot of gain allowed, his other measures held
+   back the next year with 162 opportunities or more, by thirds of gain allowed, low to high: 51 (4) 54 (4) 54 (4)

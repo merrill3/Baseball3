@@ -1,0 +1,34 @@
+
+==== TARGET 2B: tries 14427, out of 100 21.3; by season 23.2 22.2 20.5 19.3
+   by catcher-season, as part 2: a tenth of a second slower -1.078 (0.039) log odds = -18.1 points (0.6); by season -19.5 -17.2 -19.4 -15.7
+   fifths of his time, quick to slow: 38.3 at 1.98 s | 24.8 at 2.03 s | 19.2 at 2.07 s | 15.3 at 2.09 s | 9.1 at 2.14 s
+   a foot at release, by runner-season, speed held: -0.505 (0.023) log odds = -8.5 points (0.4); so a foot stands for 0.047 s of the catcher's time
+   the race's whole spread as part 2 works it out: from the catcher 0.16 s (0.16 to 0.17); from a foot at 28 ft/s 0.12 s (0.12 to 0.13)
+   what it is by the numbers: the margin's own sd over tries 0.077 s, luck 0.088 and the close play's curve 0.127: whole 0.173 s
+   pieces, s: 10 50 90 over tries, sd over tries | between players (seasons of 10 tries or more; 3 for third): 10 50 90, sd | within a player, sd
+      delivery                    1.050 1.050 1.050, 0.000 | 1.050 1.050 1.050, 0.000 | 0.000
+      the pitch's flight          0.391 0.418 0.462, 0.029 | 0.407 0.424 0.444, 0.015 | 0.026
+      exchange (xfer)             0.690 0.725 0.759, 0.027 | 0.684 0.722 0.757, 0.029 | 0.000
+      the throw                   1.264 1.339 1.404, 0.053 | 1.256 1.335 1.399, 0.054 | 0.000
+      catcher's time (pop)        1.985 2.064 2.134, 0.060 | 1.979 2.060 2.131, 0.063 | 0.000
+      tag                         0.120 0.120 0.120, 0.000 | 0.120 0.120 0.120, 0.000 | 0.000
+      runner, first move to base  3.473 3.518 3.577, 0.041 | 3.473 3.515 3.567, 0.038 | 0.000
+      the margin                  0.034 0.135 0.229, 0.077 | 0.082 0.140 0.184, 0.041 | 0.065
+   what a pitcher can change today: his fastball's flight alone; 10th to 90th pitcher 0.042 s; the cover man was later than the throw on 0.0 of 100 tries
+
+==== TARGET 3B: tries 2060, out of 100 25.4; by season 26.4 25.6 25.4 24.3
+   by catcher-season, as part 2: a tenth of a second slower -1.081 (0.125) log odds = -20.5 points (2.4); by season -22.5 -25.3 -15.6 -19.5
+   fifths of his time, quick to slow: 39.0 at 1.59 s | 33.0 at 1.63 s | 23.0 at 1.66 s | 17.1 at 1.68 s | 15.3 at 1.72 s
+   a foot at release, by runner-season, speed held: -0.558 (0.063) log odds = -10.6 points (1.2); so a foot stands for 0.052 s of the catcher's time
+   the race's whole spread as part 2 works it out: from the catcher 0.16 s (0.14 to 0.18); from a foot at 28 ft/s 0.11 s (0.10 to 0.12)
+   what it is by the numbers: the margin's own sd over tries 0.069 s, luck 0.088 and the close play's curve 0.127: whole 0.169 s
+   pieces, s: 10 50 90 over tries, sd over tries | between players (seasons of 10 tries or more; 3 for third): 10 50 90, sd | within a player, sd
+      delivery                    1.050 1.050 1.050, 0.000 | 1.050 1.050 1.050, 0.000 | 0.000
+      the pitch's flight          0.393 0.424 0.465, 0.029 | 0.401 0.427 0.449, 0.020 | 0.025
+      exchange (xfer)             0.693 0.730 0.759, 0.026 | 0.688 0.725 0.759, 0.028 | 0.000
+      the throw                   0.885 0.928 0.980, 0.037 | 0.872 0.928 0.969, 0.036 | 0.000
+      catcher's time (pop)        1.600 1.660 1.715, 0.046 | 1.592 1.652 1.708, 0.047 | 0.000
+      tag                         0.120 0.120 0.120, 0.000 | 0.120 0.120 0.120, 0.000 | 0.000
+      runner, first move to base  3.102 3.154 3.211, 0.041 | 3.103 3.149 3.206, 0.039 | 0.000
+      the margin                  0.008 0.100 0.185, 0.069 | 0.031 0.105 0.167, 0.051 | 0.052
+   what a pitcher can change today: his fastball's flight alone; 10th to 90th pitcher 0.048 s; the cover man was later than the throw on 0.0 of 100 tries
