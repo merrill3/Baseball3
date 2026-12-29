@@ -31946,3 +31946,301 @@ By seconds to spare, the same reader on both (so its fault is in both; shapes, n
   4. **The runner's side now waits on three things, none of them mine to hurry:** the owner's word on left field's gate (634a), outside question 18, and 636b.
 - **Told, for 636b:** the lead's own choice on the same flies is the same in both arms (9 in 10); the move comes with a changed mix of who is alone on third (1 in 2); on fresh seeds it would not repeat at two errors (1 in 2: I don't know).
 - **Meanwhile, since nothing on the runner's side can move (636a): step 7b2o, the census of plays that aren't routine, starts now** (the owner's point of Dec 28, placed in 551b and waiting since; brief `07b2o-census.md`, report 637; a fresh session, Opus, medium; paper only). It leans on no pending answer, and it is asked three things the day's findings raise: how MLB's extra outs on the bases happen (635c's family), how often runners are doubled off, and whether our errors are the same plays as MLB's. **Told, for 637:** the largest kind we lack, by plays a league-season, is an out on the bases that isn't a throw's race (doubled off, picked off, off the bag), 2 in 5; at least one kind over 300 plays a league-season that the engine lacks and that is on none of my lists (the runner behind, the infield in, cut throws, rundowns, deflections), 1 in 2; our thrown errors within a fifth of MLB's a game, 1 in 2.
+
+## 637. Step 7b2o: the census of plays that aren't routine (paper only). **Bunts are the largest kind we lack (1,344 plays a league-season), then intentional walks (537). The largest thing we have wrong is one nobody was looking for: our wild pitches and passed balls come to 2,500 a season, MLB's 1,669. And our errors put as many batters on as MLB's (1,006 and 1,051) but they aren't the same plays** (Dec 29, 2026; `claude/r24-07b2o`; nothing in `js/`; `tools/lib/audit/r24-07b2o/`, told first in `plan.md`)
+
+A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the working arm `hbf`, seasons 623 to 626.
+
+**The five largest kinds we lack**
+
+| | Plays a season | Runs a season | |
+|---|---|---|---|
+| 1. Bunts that end an at bat | **1,344** (1,169, 1,251, 1,612) | +27 | 565 sacrifices, 404 hits, 357 other outs, 15 third strikes. Rising: 2026 is 38 of 100 above 2024 |
+| 2. Intentional walks | **537** | +101 | |
+| 3. Ground-rule doubles | **418** | -22 | Next to nothing in runs; we may call them plain doubles |
+| 4. Runners picked off | **369** | -171 | 163 of them while breaking for the next base |
+| 5. Nobody tries to stop the steal | **289** | +31 | |
+
+- **Next, and worth more than 3 and 5: the batter thrown out stretching a hit, 279 plays, -120 runs.** By runs the largest we lack are outs on the bases: picked off, then stretching.
+- **Left off this list because the result is the same without them:** reviews (1,820, half of them turned), a dropped third strike thrown to first (455), the infield fly call (285).
+- 🚩 **Most of this is the owner's own order, not an oversight.** On Dec 24 the owner said of intentional walks and bunts "Dont add em now, but consider them when setting your parameters" (`map.md`); `DESIGN.md` has bunts and pickoffs after the release and the batter never thrown out stretching.
+
+**The five largest we have wrong**
+
+| | Ours | MLB | Off by |
+|---|---|---|---|
+| 1. 🚩 Wild pitches and passed balls | 2,500 (2,124 and 376) | 1,669 (1,431 and 238) | **+831**, about +285 runs, .06 a team-game |
+| 2. Hits off a fielder's glove or body | 651 | 1,289 | **-638**, but partly a matter of names (below) |
+| 3. Steals of second | 2,586 | 3,006 | **-420** |
+| 4. A runner thrown out at the next base when he wasn't forced (the grounder to third, the man on second out there) | 15 | 319 | **-304**, 221 runs of outs |
+| 5. An error on a try for another runner (a fielder's choice with nobody out) | 27 | 294 | **-267** |
+
+- **Two are level in the count and wrong in what they are:** errors on hits (654 against 537: ours are all outfielders', MLB's half infielders' throws) and runners doubled off (258 against 272: ours on flies, MLB's on liners). Part 5.
+
+🚩 **Read this first: the wild pitches**
+- **Not `hbf`'s doing.** The game as it is, same seeds: 2,444 to 2,666 a season (`out/offwp.txt`).
+- **Why, as far as I read it:** `WP.scale` (1.576, `tune.js` line 1282) was fitted in R2.3 to .34 a team-game, on where our pitches went *then*. The pitch steps since have put them where MLB's go: the game's own grid gives .00941 a pitch on ours and .00975 on MLB's (`out/shapes.txt`). So a scale that made up for too few balls in the dirt is now paid twice. It reads .51 a team-game.
+- **`map.md` already asks for a guard at .34 on every step that moves places.** Not sized, not changed: the architect's.
+- *A calculation with the scale changed was not run, so the cause is a reading.*
+
+**How it was counted**
+- **Words:** every play's own text from Savant, 7,288 games, 550,519 plate appearances, none missing. Names and numbers out, phrases counted (`out/phrases.txt`), then 43 groups made from the phrases (told 25 to 45).
+- **Everything else: 38 plays a season,** .4 of 100 of the plays that are in a kind. **5.8 of 100 plate appearances hold a kind;** .4 hold two or more.
+- **Codes:** Savant's words cover only what happened with the last pitch. For steals, wild pitches and pickoffs I used Retrosheet's event files (a public mirror; its own site is refused here and was left alone). (*The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.*) Where both tell the same thing they agree: batters out stretching 279 and 280, triple plays 2 and 2.
+- **30 plays of each group read by eye.** All are one thing but two: "throws among four or more" holds a few plain two-man relays among the rundowns, so read the codes' 107 rundowns (46 on steals and pickoffs, 61 on batted balls); and one "out advancing after a catch" of 30 was a ball dropped on purpose or by accident.
+- **Runs:** a plain table of the runs to the end of the half from each of the 24 states, 2024 to 2026, innings to the ninth, the home side's last half out. The same table prices ours. **"Against"** (marked \*): the same bases and outs without the kind.
+
+**1. The table of kinds** (`out/kinds.txt`, `out/retro.txt`, `out/beside.txt`). A play can hold two kinds, so rows don't add up. Ours has the seasons' spread in brackets; the mean's error is half of it.
+
+| Kind | 2024 | 2025 | 2026 | All | Per 10,000 PA | Runs a play | Runs a season | Ours (sd of a season) |
+|---|---|---|---|---|---|---|---|---|
+| Error: batter reaches, a grounder misplayed \* | 572 | 496 | 533 | **534** | 29.1 | 0.68 | 361 | 628 (18) |
+| Error: batter reaches, a ball in the air dropped \* | 118 | 114 | 100 | **111** | 6.0 | 0.88 | 97 | 94 (5) |
+| Error: batter reaches, thrown \* | 353 | 351 | 358 | **354** | 19.3 | 0.67 | 237 | 284 (23) |
+| Error: batter reaches, catch of a throw missed \* | 67 | 45 | 44 | **52** | 2.8 | 0.66 | 34 | 0 |
+| Error on a hit, an extra base \* | 553 | 547 | 510 | **537** | 29.2 | 0.31 | 169 | 654 (37) |
+| Fielder's choice, nobody out, with an error | 290 | 286 | 306 | **294** | 16.0 | 0.77 | 227 | 27 (4) |
+| Error on an out | 124 | 140 | 136 | **133** | 7.2 | 0.23 | 31 | 75 (2) |
+| Error on a strikeout or walk | 21 | 20 | 23 | **21** | 1.1 | 0.24 | 5 | 0 |
+| Batter out trying for more on his hit \* | 293 | 264 | 281 | **279** | 15.2 | -0.43 | -120 | 0 |
+| Runner out on a hit \* | 235 | 272 | 272 | **260** | 14.2 | -1.01 | -262 | 178 (8) |
+| Runner hit by a batted ball | 8 | 12 | 12 | **11** | 0.6 | -0.34 | -4 | 0 |
+| Runner doubled off after a catch \* | 250 | 276 | 289 | **272** | 14.8 | -0.49 | -135 | 258 (27) |
+| Runner out advancing after a catch \* | 73 | 78 | 62 | **71** | 3.9 | -0.70 | -50 | 40 (7) |
+| Fielder's choice, nobody out, no error | 88 | 101 | 102 | **97** | 5.3 | 0.64 | 62 | 100 (8) |
+| Runner out at the next base, not forced | 313 | 325 | 318 | **319** | 17.4 | -0.69 | -221 | 15 (3) |
+| Ground double play not through second | 64 | 83 | 83 | **77** | 4.2 | -1.31 | -100 | 59 (7) |
+| Infield fly \* | 287 | 270 | 299 | **285** | 15.5 | -0.14 | -40 | 0 |
+| Ball in the air falls, runner forced | 52 | 63 | 54 | **56** | 3.1 | -0.34 | -19 | 0 |
+| Deflected, a hit | 1268 | 1329 | 1272 | **1289** | 70.2 | 0.53 | 685 | 651 (11) |
+| Deflected, an out by two fielders | 182 | 171 | 176 | **176** | 9.6 | -0.22 | -38 | 0 |
+| Sacrifice bunt | 452 | 560 | 682 | **565** | 30.8 | -0.09 | -51 | 0 |
+| Bunt hit | 371 | 341 | 499 | **404** | 22.0 | 0.50 | 201 | 0 |
+| Bunt, an out, no sacrifice | 333 | 329 | 408 | **357** | 19.4 | -0.32 | -116 | 0 |
+| Strikeout on a foul bunt | 10 | 16 | 19 | **15** | 0.8 | -0.46 | -7 | 0 |
+| Intentional walk | 509 | 556 | 545 | **537** | 29.2 | 0.19 | 101 | 0 |
+| Ground-rule double \* | 416 | 435 | 402 | **418** | 22.8 | -0.05 | -22 | 0 |
+| Fan interference | 17 | 17 | 8 | **14** | 0.8 | 0.49 | 7 | 0 |
+| Batter interference | 26 | 26 | 21 | **24** | 1.3 | -0.38 | -9 | 0 |
+| Obstruction | 2 | 1 | 3 | **2** | 0.1 | 1.00 | 2 | 0 |
+| Catcher interference | 100 | 86 | 83 | **90** | 4.9 | 0.35 | 32 | 102 (4) |
+| Strike three gets away, batter on first \* | 49 | 56 | 52 | **52** | 2.8 | 0.56 | 29 | 62 (8) |
+| Strike three dropped, out at first | 471 | 424 | 469 | **455** | 24.8 | -0.24 | -111 | 0 |
+| Strikeout and a runner out \* | 111 | 125 | 100 | **112** | 6.1 | -0.33 | -37 | 122 (16) |
+| Batter takes second on the throw \* | 287 | 316 | 289 | **297** | 16.2 | 0.21 | 62 | 158 (16) |
+| Inside-the-park home run | 8 | 9 | 15 | **11** | 0.6 | 1.42 | 15 | 0 |
+| Triple play | 2 | 3 | 1 | **2** | 0.1 | -1.61 | -3 | 2 (1) |
+| Double play by one fielder | 83 | 100 | 103 | **95** | 5.2 | -0.88 | -84 | 15 (3) |
+| Throws among four or more (a rundown) | 85 | 71 | 85 | **80** | 4.4 | -0.25 | -20 | 0 |
+| Automatic strike or ball ends it | 37 | 22 | 28 | **29** | 1.6 | -0.20 | -6 | 0 |
+| Review, call turned | 463 | 458 | 1782 | **901** | 49.1 | -0.06 | -50 | 0 |
+| Review, call stands | 431 | 426 | 1901 | **919** | 50.1 | 0.05 | 45 | 0 |
+| ***Between pitches, by the codes*** | | | | | | | | |
+| Steal of second | 3127 | 3011 | 2880 | **3006** | 163.7 | 0.17 | 506 | 2586 (201) |
+| Steal of third | 466 | 414 | 386 | **422** | 23.0 | 0.25 | 104 | 444 (61) |
+| Steal of home | 25 | 14 | 23 | **21** | 1.1 | 0.76 | 16 | 0 |
+| Two or more steal at once | 154 | 143 | 145 | **147** | 8.0 | 0.42 | 61 | 207 (28) |
+| Caught stealing second | 675 | 702 | 715 | **698** | 38.0 | -0.40 | -280 | 639 (38) |
+| Caught stealing third | 78 | 89 | 77 | **81** | 4.4 | -0.58 | -47 | 132 (3) |
+| Caught stealing home | 33 | 22 | 15 | **23** | 1.3 | -0.58 | -13 | 0 |
+| Caught stealing, safe on an error | 11 | 8 | 18 | **12** | 0.7 | 0.30 | 4 | 0 |
+| Picked off, out, by the pitcher | 157 | 160 | 188 | **168** | 9.2 | -0.46 | -78 | 0 |
+| Picked off, out, by the catcher | 32 | 50 | 33 | **38** | 2.1 | -0.59 | -23 | 0 |
+| Picked off while breaking for the next base, out | 164 | 168 | 157 | **163** | 8.9 | -0.43 | -70 | 0 |
+| Pickoff throw gets away | 164 | 139 | 159 | **154** | 8.4 | 0.24 | 37 | 152 (11) |
+| Steal, then more on a bad throw | 162 | 145 | 170 | **159** | 8.7 | 0.42 | 67 | 47 (5) |
+| Wild pitch | 1440 | 1430 | 1423 | **1431** | 77.9 | 0.26 | 370 | 2124 (37) |
+| Passed ball | 239 | 233 | 242 | **238** | 13.0 | 0.25 | 60 | 376 (12) |
+| Balk | 197 | 181 | 157 | **178** | 9.7 | 0.26 | 46 | 170 (6) |
+| No try to stop the steal (indifference) | 279 | 289 | 300 | **289** | 15.7 | 0.11 | 31 | 0 |
+| Out trying for a base on a ball in the dirt | 58 | 60 | 34 | **51** | 2.8 | -0.49 | -25 | 0 |
+| Foul fly dropped | 25 | 35 | 31 | **30** | 1.6 | 0.00 | 0 | 8 (3) |
+| Runner out on a wild pitch or passed ball | 2 | 4 | 4 | **3** | 0.2 | -0.33 | -1 | 0 |
+| Wild pitch or passed ball, a runner takes two | 28 | 18 | 17 | **21** | 1.1 | 0.63 | 13 | 0 |
+| A rundown on a steal or pickoff (four hands or more) | 51 | 40 | 46 | **46** | 2.5 | -0.47 | -21 | 0 |
+| A rundown on a batted ball (a runner out by four hands or more) | 60 | 52 | 70 | **61** | 3.3 | -0.03 | -2 | 0 |
+| Bunt put in play | 1191 | 1268 | 1644 | **1368** | 74.5 | 0.02 | 31 | 0 |
+| Interference by a runner | 13 | 13 | 9 | **12** | 0.7 | -1.45 | -17 | 0 |
+| Error, any | 2566 | 2422 | 2467 | **2485** | 135.3 | 0.31 | 775 | 2046 (28) |
+
+- **The years:** past a fifth between 2024 and 2026 on kinds over 100 plays: reviews (463 to 1,782 turned: 2026's challenges of balls and strikes are worded, 1,255 of them turned), sacrifice bunts (+51 of 100), bunt hits (+34), other bunt outs (+23). Balks fell by 20. The rest hold.
+- **Our strikeout-and-runner-out row and steals share one count:** our caught stealing is a row of its own in the log.
+
+**The shapes, where a rate hangs on something** (`out/shapes.txt`; of 1,000 plate appearances unless it says)
+- **Bunts:** first and second with none out 97, second alone 54, first alone 30; with one out 1 to 8, but 26 with men on the corners; two out 1 to 3. **In extra innings, first and second with none out: 224.** A bunt with nobody on is worth +.10 runs, with a man on first and none out -.06.
+- **Intentional walks:** second and third 44 with one out, 37 with two, 16 with none; third alone 23 with one out, 24 with two; second alone 23 with two out. Never with first taken, but for a handful.
+- **Hits off a glove,** of 1,000 grounders: 14 under 90 mph, 24 from 95 up. Ours rises too (7 to 16) and is half as high. On liners MLB is flat at 8 to 11; ours falls from 4 to under 1. By who: pitcher 249, third 244, shortstop 220, second 220, first 162, outfielders 191 (ours 0).
+- **Ground-rule doubles by park:** none of 100 doubles in Toronto, 10 in St. Louis.
+- **The batter out stretching,** of 1,000 singles: left 12, right 12, center 6; nearly all at second. On doubles right 8, center 6, left 3.
+- **The batter takes second on a throw,** of 100 outfield singles: man on second 6.6 (ours 3.3), first and second 3.8 (1.2), second and third 7.0 (4.0), man on first 1.4 (1.3). **So ours is half where the throw goes home.**
+- **Infield fly:** called on 86 of 100 fair pops an infielder caught with first and second taken and under two out.
+- **Picked off:** second base's side 170 (most while breaking), first 162, third 33.
+- **Reviews of plays (not pitches):** the play at first 382 a season with 264 turned, tags 226 with 100, home runs 79 with 18.
+
+**2. Sorted**
+
+**(a) In the engine and level** (within a tenth, or within two errors of the count)
+
+| | Ours | MLB |
+|---|---|---|
+| Fielder's choice, all safe, no error (we score it a single) | 100 | 97 |
+| Doubled off, the total only | 258 | 272 |
+| Steals of third | 444 | 422 |
+| Caught stealing second | 639 | 698 |
+| Balks; pickoff throws away | 170; 152 | 178; 154 |
+| Catcher's interference | 102 | 90 |
+| Third strike gets away, batter on | 62 | 52 |
+| Strikeout and a runner out | 122 | 112 |
+| Triple plays | 2 | 2 |
+
+**(b) In the engine and off**
+
+| | Ours | MLB | Off by |
+|---|---|---|---|
+| Wild pitches; passed balls | 2,124; 376 | 1,431; 238 | +693; +138 |
+| Hits off a glove or body | 651 | 1,289 | -638 |
+| Steals of second | 2,586 | 3,006 | -420 |
+| Out at the next base, not forced | 15 | 319 | -304 |
+| Fielder's choice with an error | 27 | 294 | -267 |
+| Batter to second on the throw | 158 | 297 | -139 |
+| Error on a hit | 654 | 537 | +117, and by the wrong people |
+| A steal, then more on a bad throw | 47 | 159 | -112 |
+| Grounder misplayed, batter on | 628 | 534 | +94 |
+| Runner out on a hit | 178 | 260 | -82 (-70 runs) |
+| Double play by one fielder | 15 | 95 | -80 |
+| Thrown error, batter on | 284 | 354 | -70 |
+| Two steal at once | 207 | 147 | +60 |
+| Error on an out | 75 | 133 | -58 |
+| Caught stealing third | 132 | 81 | +51 |
+| Runner out after a catch, advancing | 40 | 71 | -31 |
+| Foul fly dropped | 8 | 30 | -22 |
+| Ground double play not through second | 59 | 77 | -18 |
+| Ball in the air dropped, batter on | 94 | 111 | -17 |
+
+- **Hits off a glove:** ours counts a ball the engine knocked down. MLB's words count any touch, so a liner off a glove into left is theirs and, in our game, a clean hit. The hits themselves aren't missing; how many of the 638 are only the name I can't say.
+- **The runner not forced is the plainest gap in play:** on a grounder our defense goes for a force or for first, and hardly ever for the man on second going to third or the man on third going home.
+
+**(c) Not in the engine**
+
+| | Plays a season | Runs a season |
+|---|---|---|
+| Bunts | 1,344 | +27 (hits +201, outs and sacrifices -174) |
+| Intentional walks | 537 | +101 |
+| Strike three dropped, out at first | 455 | the same out |
+| Ground-rule doubles | 418 | -22 |
+| Picked off | 369 | -171 |
+| Nobody tries to stop the steal | 289 | +31 |
+| Infield fly | 285 | the same out unless the ball is dropped |
+| Batter out stretching | 279 | -120 |
+| Out made by two fielders (off the pitcher to second) | 176 | the same out |
+| Rundowns | 107 | -23; the out is mostly counted above already |
+| Ball in the air falls, runner forced | 56 | -19 |
+| The catch of a throw missed, batter on | 52 | +34 |
+| Out trying for a base on a ball in the dirt | 51 | -25 |
+| Pitch-clock strike or ball that ends an at bat | 29 | -6 |
+| Batter's interference; a runner's; obstruction | 24; 12; 2 to 4 | -9; -17; +2 |
+| Steal of home; caught at home | 21; 23 | +16; -13 |
+| A wild pitch for two bases | 21 | +13 |
+| Fans | 14 | +7 |
+| Inside-the-park home run; runner hit by the ball | 11; 11 | +15; -4 |
+| Reviews | 1,820, half turned | none as a kind |
+
+- **None in three years by the codes:** a runner passing another, batting out of turn, an appeal under a code of its own.
+
+**(d) What the player would see** (named for the owner, not designed)
+- **A new question to the manager:** bunt, walk the batter on purpose, throw over to first, let the steal go, challenge a call, bring the infield in (the runner not forced lives there).
+- **A new animation:** a rundown; a ball off the pitcher picked up by the second baseman; the batter tagged at second; a ball hopping the wall; the umpire's arm up on an infield fly; a review.
+- **Only a word in the log:** ground-rule double, fielder's choice (today a single), infield fly.
+
+**3. The three questions**
+
+**635c's family: the words can't say how, but the counts say where** (`out/three.txt`, `out/lfhome.txt`)
+- **No slide, stumble, cut throw or runner who slowed is ever worded.** Only who threw, and through how many hands. I read 45 of the 148 outs at home on hits in the air to left, and 45 of the 64 at third after a catch.
+- **Left field: the miss is the straight throw on a single, not the relay.** Runners put out on hits in the air, a season:
+
+| | Left MLB, ours | Center | Right |
+|---|---|---|---|
+| Man on second, a single | **27, 12** | 11, 10 | **24, 8** |
+| Man on first, a single | **18, 6** | **18, 6** | **17, 6** |
+| Man on first, a double (nearly all by one relay man) | 22, 25 | 22, 15 | 15, 20 |
+
+  - So the same lack is in **right field** at home, and in **every field** for the man on first, whose outs are mostly at third. On the relay we are level.
+- **Third after a catch:** 64 outs in three years, 48 of them one straight throw, 15 with a middleman. That fits a race lost, but the words don't show it.
+
+**Doubled off: our engine does it, as often, but on the wrong balls**
+
+| A season, and of 1,000 such catches with a man on first | MLB | Ours |
+|---|---|---|
+| Liner to an infielder, off first; second; third | 126; 63; 17 (off first 232 of 1,000) | 40; 11; 4 (69) |
+| Liner to an outfielder, off first; second | 19; 11 (14) | 22; 6 (17) |
+| Fly to an outfielder, off first; second | 18; 6 (4) | **71; 23 (17)** |
+| Pop to an infielder, off first; second | 10; 4 (6) | **45; 11 (29)** |
+| Pop to an outfielder, off first; second | 0; 0 | **21; 4 (26)** |
+
+- **85 of 100 of ours had left with the pitch.** MLB's runner looks up and gets back on a fly or a pop; ours doesn't. MLB's is caught by the liner at a man standing near the bag; ours is a third as often.
+- **Level by two misses that cancel:** about 150 too few on liners to infielders, about 135 too many in the air.
+
+**Errors' cost: as many, near the same price, not the same plays**
+- **Who, batter on base** (fielded; thrown):
+
+| | P | 1B | 2B | 3B | SS |
+|---|---|---|---|---|---|
+| MLB | 30; 40 | 77; 23 | 102; 31 | 159; 144 | 154; 122 |
+| Ours | 47; 18 | 98; 16 | **160; 58** | 142; **89** | 181; 101 |
+
+  - Too many by the second baseman, too few throws by the third baseman and the pitcher. MLB also has 52 missed catches of a throw, half of them the pitcher covering first.
+- **Where the batter ends:** second or better on 6 of 100 fumbles, 24 of 100 throws, 51 of 100 drops. **Ours is 17 for all three.** A dropped fly is where ours costs too little (.48 runs against .60); the others are within .04.
+- **The runners:** ours always move one base (two on a dropped outfield fly from second). MLB's man on first takes two or more on 23 of 100 fumbles, 55 of 100 throws, 51 of 100 drops.
+- **On hits:** MLB's 537 are 281 by outfielders and 256 by infielders, pitchers and catchers, nearly all throws. **Ours are 654, every one an outfielder's.** An infield hit thrown away isn't in our game.
+- **Scorers:** the spread between parks and years is .132 errors a game where chance alone gives .102; the same park a year on, .33 and .36. A small lean, too small to make any row above.
+
+**4. Told and got**
+- **Right:** all errors 2,400 to 2,700 (2,485); passed balls; balks; the batter out stretching; doubled off; pickoffs; bunts in play (1,368 by the codes; 2026 above my range); intentional walks; ground-rule doubles; fans; interference; triple plays; 2026's reviews; errors the costliest kind; rundowns, cut throws, slides and stumbles unworded; ours not in the engine, all as read; our errors' bases too even; our infielders' errors on batters within a fifth (910 against 940, missed catches in); the outs on doubles to left are relays; doubled off mostly on liners to infielders; ours giving the batter second too often on fumbles and too seldom on throws.
+- **Wrong:**
+  - Batters on by an error 1,200 to 1,500: 1,051.
+  - Wild pitches 1,500 to 1,800: 1,431.
+  - Runners out on a hit 350 to 500: 260.
+  - Third strikes reached 60 to 200: 52.
+  - Reviews turned in 2024 and 2025, 600 to 900: 460.
+  - Deflections 1,500 to 2,500: 1,465, just short.
+  - A third of the bunts sacrifices: 42 of 100.
+  - Infield flies are worded.
+  - **Ours more than MLB's off a glove (half); ours doubled off under half (level).**
+  - Doubled off by an outfielder's catch 60 to 120: 55.
+  - Our five largest lacks: I had stretching and the runner moving up on a throw, not ground-rule doubles and indifference.
+- **The architect's (636a):**
+  - The largest lack an out on the bases that isn't a throw's race (2 in 5): **no,** bunts. In runs, among single kinds of one sign, picked off is the largest: **yes.** Doubled off isn't lacking.
+  - A kind over 300 we lack on none of your lists (1 in 2): **yes, two:** intentional walks and ground-rule doubles. Bunts too, though `map.md` has them.
+  - Our thrown errors within a fifth (1 in 2): **yes, by a hair:** 284 against 354 with the batter on, 19.7 of 100 fewer, and six errors of the count. Don't lean on it: with the throws on hits by infielders counted (MLB 243, ours none) it is far outside.
+
+**5. Decisions (Claude's defaults)**
+- **The kinds and their edges are mine,** made from the phrases (`kinds.py`). *Why: the words name 43 things, not a list of ours.*
+- **A play counts once in each kind it holds.** *Why: an error on a bunt is both.*
+- **Words for what ends an at bat, codes for what happens between pitches.** *Why: each is silent where the other speaks.*
+- **"Lack" leaves out what changes nothing** (reviews, the thrown-out third strike, the infield fly). *Why: else the list is led by paperwork. All are in the table.*
+- **Ours from the recorder, tied to the log play by play** (no faults in four seasons). *Why: the log alone doesn't name the thrower.*
+- **Our single with a throw elsewhere and all safe is set beside MLB's fielder's choice.**
+- **"Level" is within a tenth or two errors of the count.** *Why: at a fifth, steals of second would pass while 420 short.*
+
+**6. Not verified**
+- **The wild-pitch cause:** the scale was not changed and played.
+- **Counts of ours are four seasons of build seeds** (623 to 626), Denver's and Montreal's parks in.
+- **Words are the scorer's.** A ball off a glove that nobody noted isn't in 1,289.
+- **What happens between pitches has one witness,** Retrosheet's codes.
+- **The outs in part 3 are counts of outs, not of tries,** so they say where they are missing, not whether our runners try as often.
+- `lfhome.py` and `offwp.py` were written after I had seen the results they look into.
+- `node tools/test.js` and the browser check were not run: `js/` is untouched. The scratch copy gave `d6d13505` on `gametest 1000 7`, all checks passed, with and without the recorder.
+
+**A slip of mine:** two early output files on this branch held MLB's play texts, about 500 lines with names. They are taken out, but the branch's earlier commits (`git log -- out/three.txt out/phrases.txt`) still hold them. *I didn't rewrite the branch. Whoever merges can squash it to leave them behind.*
+
+**What I'd do with it (advice, nothing built):**
+1. **The wild-pitch scale first:** one number, about .06 runs a team-game, and it sits inside every runs reading until it is put right.
+2. **The defense's choice on a grounder with a man on second or third not forced:** two of the five largest misses (304 and 267) look like that one play, made and thrown away.
+3. **Our runner going with the pitch should get back on a fly.** Do it together with the liners, or the total falls out of level.
+4. The batter out stretching and pickoffs are the largest outs we lack; they change rules in `DESIGN.md`, so the owner's.
+
+**To test it:** the run order is at the top of each script: `fetch.sh`, `words.py`, `extract.py`, `retro.py`, the copy with `rec637.js`, `play637.sh`, `ours.py`, then `kinds`, `retro_kinds`, `beside`, `three`, `shapes`, `lfhome`, `offwp`, `eye`. The outputs are in `out/`.
+
+**Branch:** `claude/r24-07b2o`. Nothing merged, no pull request, `docs/plan.md` untouched, none of the five docs changed, so no sync is needed.
+
+**Prompt for the next session (if the architect agrees):** "Read `CLAUDE.md`, `state.md` 637 and the architect's ruling on it. Work on a new branch from the work branch. Do only what the ruling names: size `WP.scale` again on where our pitches go now, to MLB's .34 wild pitches and passed balls a team-game; write what you expect first; play only the seeds the ruling gives."
