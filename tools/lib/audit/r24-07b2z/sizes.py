@@ -28,8 +28,9 @@ if __name__=='__main__':
     for i,k in enumerate(K):
         least={'grounder':10,'1toH':6,'tag3':8,'tag2':8,'steal':50,'mark':50}.get(k,12); q=d[d.kind==k]; ix=pd.factorize(q.who.astype(str)+'/'+q.y.astype(str))[0]; n=np.bincount(ix); m=n>=least; f=lambda y:np.percentile(100*(np.bincount(ix,y-q.p.values)/n)[m],[10,50,90]); s=f(q.go.values); c=np.mean([f((r.random(len(q))<q.p.values)*1.) for _ in range(400)],0); raw=np.percentile(100*(np.bincount(ix,q.go.values)/n)[m],[10,50,90])
         I=t.I[:,i]; rel=np.mean((I*(V0:=max(np.diag(link(*t.parts())[0])[i],0))/(1+I*V0))[t.n[:,i]>=least]); print('  %-16s %d or more chances: %4d | tries of 100 as counted %5.1f %5.1f %5.1f | less expected %+6.1f %+5.1f %+5.1f; chance alone %+6.1f %+5.1f %+5.1f | such a season\'s figure is %.0f of 100 his own'%(NM[k],least,m.sum(),*raw,*s,*c,100*rel))
-    print('\nPUT OUT, of 100 tries: runners who try more than expected (upper third by the lean of their OTHER seasons and plays of this kind left out: by this season\'s other games), and less')
-    for i,k in enumerate(K[:-1]):
-        q=d[d.kind==k].copy(); q['e']=q.go-q.p; q['f']=q.p*(1-q.p); w=q.who.astype(str)+'/'+q.y.astype(str); g=w+q.gid.astype(str); q['l']=(q.groupby(w).e.transform('sum')-q.groupby(g).e.transform('sum'))/(q.groupby(w).f.transform('sum')-q.groupby(g).f.transform('sum')+2); a,b=q.l.quantile([1/3,2/3]); o=[]
-        for m in (q.l>=b,q.l<=a): x=q[m]; o+=[100*x.go.mean(),100*x.out.sum()/x.go.sum(),100*(x.out.sum())**.5/x.go.sum(),100*x.out.mean()]
-        print('  %-16s more: tries %4.1f, put out %4.1f (%.1f) of 100 tries, %.2f of 100 chances | less: tries %4.1f, put out %4.1f (%.1f), %.2f'%(NM[k],*o))
+    for p in ('p','pv'):
+        print('\nPUT OUT, of 100 tries: runners who try more than expected (upper third by the lean in this season\'s OTHER games) against those who try less'+('' if p=='p' else '; speed out of the lean'))
+        for i,k in enumerate(K[:-1]):
+            q=d[(d.kind==k)&d[p].notna()].copy(); q['e']=q.go-q[p]; q['f']=q[p]*(1-q[p]); w=q.who.astype(str)+'/'+q.y.astype(str); g=w+q.gid.astype(str); q['l']=(q.groupby(w).e.transform('sum')-q.groupby(g).e.transform('sum'))/(q.groupby(w).f.transform('sum')-q.groupby(g).f.transform('sum')+2); a,b=q.l.quantile([1/3,2/3]); o=[]
+            for m in (q.l>=b,q.l<=a): x=q[m]; o+=[100*x.go.mean(),100*x.out.sum()/x.go.sum(),100*(x.out.sum())**.5/x.go.sum(),100*x.out.mean()]
+            print('  %-16s more: tries %4.1f, put out %4.1f (%.1f) of 100 tries, %.2f of 100 chances | less: tries %4.1f, put out %4.1f (%.1f), %.2f'%(NM[k],*o))

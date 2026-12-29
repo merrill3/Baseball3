@@ -6,7 +6,7 @@ K=['grounder','1to3','2toH','1toH','tag3','tag2','steal','mark']; NM=dict(zip(K,
 class R:
     """built from rows kind, who, y, gid, go, p"""
     def __init__(s,d,p='p',k2=None,kinds=K):
-        d=d[d[p].notna()&d.kind.isin(kinds)]; s.kinds=[k for k in kinds if k in set(d.kind)]; n=len(s.kinds); s.w,s.y=[np.array(x) for x in zip(*sorted(set(zip(d.who,d.y))))]; key={z:i for i,z in enumerate(zip(s.w,s.y))}; i=np.array([key[z] for z in zip(d.who,d.y)]); k=d.kind.map({a:b for b,a in enumerate(s.kinds)}).values
+        d=d[d[p].notna()&d.kind.isin(kinds)].reset_index(drop=True); s.kinds=[k for k in kinds if k in set(d.kind)]; n=len(s.kinds); s.w,s.y=[np.array(x) for x in zip(*sorted(set(zip(d.who,d.y))))]; key={z:i for i,z in enumerate(zip(s.w,s.y))}; i=np.array([key[z] for z in zip(d.who,d.y)]); k=d.kind.map({a:b for b,a in enumerate(s.kinds)}).values
         pv=d[p].values; f=pv*(1-pv); N=len(s.w); g=pd.factorize(pd.Series(i).astype(str)+'/'+d.gid.astype(str))[0]; G=g.max()+1; own=np.zeros(G,int); own[g]=i
         s.I=np.zeros((N,n)); np.add.at(s.I,(i,k),f); s.n=np.zeros((N,n)); np.add.at(s.n,(i,k),1); s.go=np.zeros((N,n)); np.add.at(s.go,(i,k),d.go.values); s.ex=np.zeros((N,n)); np.add.at(s.ex,(i,k),pv)
         s.k2=np.full(n,.4) if k2 is None else np.asarray(k2); s.U=np.zeros((N,n)); ug=np.zeros((G,n)); ig=np.zeros((G,n)); np.add.at(ug,(g,k),d.go.values-pv); np.add.at(ig,(g,k),f)
@@ -27,4 +27,7 @@ def link(t,q,B=None):
     if B is None: return C,corr(C)
     n=t.shape[1]; Cb=(B@t.reshape(len(t),-1)/(B@q.reshape(len(q),-1))).reshape(-1,n,n); return C,corr(C),Cb,corr(Cb)
 def err(rb): return np.nanstd(np.clip(rb,-2,2),axis=0)
-def show(M,E,names,f='%+.2f (%.2f)',w=15): print(' '*18+''.join('%*s'%(w,n[:w-1]) for n in names)); [print('  %-16s'%a+''.join('%*s'%(w,f%(M[i,j],E[i,j]) if j!=i else '.') for j in range(len(names)))) for i,a in enumerate(names)]
+def show(M,E,names,f='%+.2f (%.2f)',w=15):
+    """a link whose own error is over .45 can't be read: a dash"""
+    print(' '*18+''.join('%*s'%(w,n[:w-1]) for n in names))
+    for i,a in enumerate(names): print('  %-16s'%a+''.join('%*s'%(w,'.' if j==i else '-' if E[i,j]>.45 or abs(M[i,j])>1.6 else f%(M[i,j],E[i,j])) for j in range(len(names))))

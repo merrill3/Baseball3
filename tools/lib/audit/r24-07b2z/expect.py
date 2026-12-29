@@ -16,7 +16,7 @@ def irls(y,X,off=0):
 def one(q):
     n,d=q; from sklearn.ensemble import HistGradientBoostingClassifier as G; d=d.reset_index(drop=True); X=d[F[n]].astype(float).values; y=d.go.values; r=np.random.default_rng(5); u,ix=np.unique(d.who,return_inverse=True); fold=r.permutation(len(u))[ix]%5; p=np.zeros(len(d)); big=len(d)>60000
     for f in range(5):
-        for s in range(1 if big else 4): p[fold==f]+=G(learning_rate=.05,max_iter=120 if big else 90,max_leaf_nodes=12,min_samples_leaf=100 if big else 40,l2_regularization=5,max_features=.6,random_state=s,early_stopping=False).fit(X[fold!=f],y[fold!=f]).predict_proba(X[fold==f])[:,1]/(1 if big else 4)
+        for s in range(1 if big else 4): p[fold==f]+=G(learning_rate=.05,max_iter=120 if big else 220,max_leaf_nodes=12,min_samples_leaf=100 if big else 40,l2_regularization=5,max_features=.6,random_state=s,early_stopping=False).fit(X[fold!=f],y[fold!=f]).predict_proba(X[fold==f])[:,1]/(1 if big else 4)
     Y=np.array([(d.y==k)*1. for k in (2024,2025,2026)]).T; b,_,p0=irls(y,np.c_[Y,lo(p)]); d['p']=p0; d['v']=speed(d); k=d.v.notna().values; v=np.where(k,d.v-27.5,0); b1,C1,p1=irls(y[k],np.c_[Y,lo(p),v,v**2][k]); d['pv']=np.nan; d.loc[k,'pv']=p1
     b2,C2,_=irls(y[k],np.c_[Y,lo(p),v][k]); ys=[irls(y[k&(d.y==t)],np.c_[np.ones(len(d)),lo(p),v][k&(d.y==t)]) for t in (2024,2025,2026)]; dv=lambda p:-2*np.sum(y*np.log(p)+(1-y)*np.log(1-p)); c=np.quantile(p0,np.linspace(0,1,11)); s=np.clip(np.digitize(p0,c)-1,0,9)
     t=['%-8s chances %6d, tried %5.1f of 100 | the ball and state explain %.0f of 100 of the misfit | slope %.2f'%(n,len(d),100*y.mean(),100*(1-dv(p0)/dv(np.full(len(d),y.mean()))),b[3]),

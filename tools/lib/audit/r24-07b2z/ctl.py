@@ -9,7 +9,7 @@ def world(q):
 if __name__=='__main__':
     with Pool(4) as p: Z=list(p.map(world,[(100+s,z) for s in range(12) for z in ('linked','none')]))
     for z,tr in (('linked',TR),('none',np.eye(8))):
-        X=[x for x in Z if x[0]==z]; sdv=np.array([x[1] for x in X]); c=np.array([x[2] for x in X]); e=np.array([x[3] for x in X]).mean(0); print('\nPLANTED',z,'| 12 leagues of three seasons'); print('  one sd, planted and read (mean of the leagues): '+', '.join('%s %.2f %.2f'%(NM[k],SD[i],np.nanmean(sdv[:,i])) for i,k in enumerate(K)))
+        X=[x for x in Z if x[0]==z]; sdv=np.array([x[1] for x in X]); c=np.array([x[2] for x in X]); c[abs(c)>3]=np.nan; e=np.array([x[3] for x in X]).mean(0); print('\nPLANTED',z,'| 12 leagues of three seasons'); print('  one sd, planted and read (mean of the leagues): '+', '.join('%s %.2f %.2f'%(NM[k],SD[i],np.nanmean(sdv[:,i])) for i,k in enumerate(K)))
         print('  links read, mean of the leagues (how far one league strays):'); show(np.nanmean(c,0),np.nanstd(c,0,ddof=1),[NM[k] for k in K]); 
         if z=='linked': print('  planted:'); show(tr,tr*0,[NM[k] for k in K],'%+.2f%.0s')
-        o=~np.eye(8,dtype=bool); print('  read less planted, mean over the links %+.3f, largest %.2f; how far a league strays over the error the reader gives: %.2f'%((np.nanmean(c,0)-tr)[o].mean(),abs(np.nanmean(c,0)-tr)[o].max(),np.median((np.nanstd(c,0,ddof=1)/e)[o])))
+        o=~np.eye(8,dtype=bool); o[4]=o[:,4]=False; print('  the tag from third left out (too few open plays to read): read less planted, mean over the links %+.3f, largest %.2f; how far a league strays over the error the reader gives: %.2f'%((np.nanmean(c,0)-tr)[o].mean(),abs(np.nanmean(c,0)-tr)[o].max(),np.median((np.nanstd(c,0,ddof=1)/e)[o])))

@@ -1,0 +1,52 @@
+
+THE BALL AND THE STATE TAKEN OUT: one sd between runner-seasons, log-odds
+  play             by pairs       years alone          season to season largest likelihood     misfit won of 100, a chance; on open plays (p .2 to .8)
+  grounder         0.81 (0.08)      0.97  0.62  0.76     0.80 (0.06)     0.90 (0.07)              69.7     8.8; 16.6 (2009 of 5474 plays)
+  first to third   0.63 (0.03)      0.69  0.54  0.65     0.61 (0.04)     0.69 (0.03)             284.2     8.8; 12.6 (8156 of 17257 plays)
+  second to home   0.56 (0.04)      0.60  0.52  0.55     0.55 (0.04)     0.59 (0.04)             105.0     6.7; 10.7 (5449 of 14217 plays)
+  first to home    0.69 (0.04)      0.66  0.76  0.64     0.67 (0.04)     0.77 (0.05)             139.6     13.4; 13.9 (4966 of 6705 plays)
+  tag from third   0.59 (0.16)      0.72  0.48  0.55     0.53 (0.14)     0.70 (0.14)               8.7     3.1; 17.0 (653 of 4716 plays)
+  tag from second  0.84 (0.07)      0.75  0.88  0.88     0.65 (0.07)     0.97 (0.07)             116.2     7.6; 17.3 (1939 of 7494 plays)
+  steal            1.01 (0.04)      1.02  1.02  0.97     0.93 (0.05)     1.10 (0.02)            7854.6     7.3; 11.9 (690 of 130267 plays)
+  going mark       1.03 (0.05)      1.10  1.03  0.96     0.94 (0.05)     1.12 (0.04)            1578.1     2.7; nan (0 of 97478 plays)
+  season to season over within a season (1 is wholly lasting): grounder 0.99, first to third 0.93, second to home 0.99, first to home 0.94, tag from third 0.81, tag from second 0.60, steal 0.86, going mark 0.84
+
+HIS SPEED TAKEN OUT TOO: one sd between runner-seasons, log-odds
+  play             by pairs       years alone          season to season largest likelihood     misfit won of 100, a chance; on open plays (p .2 to .8)
+  grounder         0.78 (0.07)      0.95  0.59  0.74     0.78 (0.07)     0.87 (0.08)              62.3     8.5; 16.3 (1987 of 5458 plays)
+  first to third   0.46 (0.04)      0.51  0.38  0.47     0.43 (0.04)     0.48 (0.03)              85.8     6.2; 9.6 (7749 of 17219 plays)
+  second to home   0.30 (0.06)      0.33  0.19  0.36     0.29 (0.05)     0.31 (0.06)               9.4     3.4; 7.0 (5150 of 14188 plays)
+  first to home    0.36 (0.06)      0.42  0.37  0.27     0.34 (0.06)     0.39 (0.06)              14.1     7.0; 8.2 (4382 of 6694 plays)
+  tag from third   0.48 (0.19)      0.58  0.48  0.35     0.41 (0.19)     0.58 (0.16)               4.2     2.5; 16.5 (631 of 4712 plays)
+  tag from second  0.75 (0.07)      0.69  0.79  0.74     0.55 (0.07)     0.85 (0.07)              71.7     6.5; 15.1 (1929 of 7482 plays)
+  steal            0.77 (0.08)      0.70  0.80  0.81     0.64 (0.07)     0.71 (0.02)            2492.8     4.9; 8.8 (11251 of 129972 plays)
+  going mark       0.71 (0.05)      0.78  0.73  0.62     0.62 (0.06)     0.74 (0.03)             479.2     2.0; nan (10 of 97280 plays)
+  season to season over within a season (1 is wholly lasting): grounder 0.99, first to third 0.87, second to home 0.92, first to home 0.91, tag from third 0.74, tag from second 0.55, steal 0.70, going mark 0.75
+
+THE SHAPE: tries less expected, of 100 chances, a runner-season; seen, and by chance alone (each play at the average runner's share, 400 leagues)
+  grounder         10 or more chances:   70 | tries of 100 as counted  49.6  70.0  90.9 | less expected  -16.9  +0.1 +16.2; chance alone  -12.0  -0.0 +11.9 | such a season's figure is 44 of 100 his own
+  first to third   12 or more chances:  661 | tries of 100 as counted  14.3  30.4  50.0 | less expected  -15.5  -0.8 +16.4; chance alone  -11.5  -0.2 +11.8 | such a season's figure is 50 of 100 his own
+  second to home   12 or more chances:  500 | tries of 100 as counted  45.0  64.0  80.0 | less expected  -13.7  +0.6 +13.4; chance alone  -11.3  +0.2 +11.1 | such a season's figure is 38 of 100 his own
+  first to home    6 or more chances:  481 | tries of 100 as counted  16.7  42.9  71.4 | less expected  -26.4  -0.3 +26.7; chance alone  -19.6  -0.2 +20.4 | such a season's figure is 43 of 100 his own
+  tag from third   8 or more chances:   95 | tries of 100 as counted  66.7  83.3 100.0 | less expected   -9.1  -0.0  +7.0; chance alone   -9.1  +0.4  +8.6 | such a season's figure is 14 of 100 his own
+  tag from second  8 or more chances:  333 | tries of 100 as counted  11.1  33.3  55.4 | less expected  -13.9  +1.1 +15.9; chance alone  -11.7  -0.2 +11.4 | such a season's figure is 39 of 100 his own
+  steal            50 or more chances: 1025 | tries of 100 as counted   0.7   6.0  20.0 | less expected   -7.8  -2.4 +11.5; chance alone   -3.5  -0.1  +3.6 | such a season's figure is 88 of 100 his own
+  going mark       50 or more chances:  850 | tries of 100 as counted   0.0   1.7   7.3 | less expected   -3.1  -1.0  +4.5; chance alone   -2.2  -0.2  +2.4 | such a season's figure is 71 of 100 his own
+
+PUT OUT, of 100 tries: runners who try more than expected (upper third by the lean in this season's OTHER games) against those who try less
+  grounder         more: tries 76.5, put out  5.7 (0.6) of 100 tries, 4.38 of 100 chances | less: tries 64.6, put out  4.4 (0.6), 2.85
+  first to third   more: tries 38.3, put out  3.0 (0.4) of 100 tries, 1.15 of 100 chances | less: tries 25.4, put out  2.2 (0.4), 0.56
+  second to home   more: tries 66.1, put out  2.8 (0.3) of 100 tries, 1.86 of 100 chances | less: tries 58.8, put out  3.8 (0.4), 2.22
+  first to home    more: tries 50.4, put out  4.6 (0.6) of 100 tries, 2.33 of 100 chances | less: tries 32.5, put out  9.4 (1.1), 3.04
+  tag from third   more: tries 83.8, put out  2.1 (0.4) of 100 tries, 1.72 of 100 chances | less: tries 80.9, put out  2.9 (0.4), 2.34
+  tag from second  more: tries 35.7, put out  1.8 (0.4) of 100 tries, 0.64 of 100 chances | less: tries 26.6, put out  1.4 (0.5), 0.36
+  steal            more: tries 17.1, put out 20.5 (0.5) of 100 tries, 3.50 of 100 chances | less: tries  2.5, put out 30.1 (1.7), 0.74
+
+PUT OUT, of 100 tries: runners who try more than expected (upper third by the lean in this season's OTHER games) against those who try less; speed out of the lean
+  grounder         more: tries 76.0, put out  5.7 (0.6) of 100 tries, 4.34 of 100 chances | less: tries 65.7, put out  4.6 (0.6), 3.02
+  first to third   more: tries 34.8, put out  3.0 (0.4) of 100 tries, 1.05 of 100 chances | less: tries 28.8, put out  2.4 (0.4), 0.70
+  second to home   more: tries 64.6, put out  3.0 (0.3) of 100 tries, 1.92 of 100 chances | less: tries 61.8, put out  3.4 (0.3), 2.07
+  first to home    more: tries 45.1, put out  5.4 (0.7) of 100 tries, 2.42 of 100 chances | less: tries 38.8, put out  7.7 (0.9), 3.00
+  tag from third   more: tries 83.8, put out  2.0 (0.4) of 100 tries, 1.65 of 100 chances | less: tries 80.9, put out  2.9 (0.4), 2.38
+  tag from second  more: tries 35.0, put out  1.8 (0.5) of 100 tries, 0.64 of 100 chances | less: tries 27.7, put out  1.3 (0.4), 0.36
+  steal            more: tries 13.7, put out 20.7 (0.6) of 100 tries, 2.84 of 100 chances | less: tries  4.4, put out 25.9 (1.2), 1.14
