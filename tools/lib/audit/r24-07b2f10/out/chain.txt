@@ -1,0 +1,4 @@
+MLB low balls 154172; outs with three in the chain 3.86 of 1,000 (3.99 3.57 4.03); first touched by: {'pitcher': 3.16, 'first baseman': 0.41, 'third baseman': 0.12, 'shortstop': 0.11, 'second baseman': 0.06}
+the first in the chain is the first to touch it by hit_location: 100.0 of 100
+errors on balls an infielder touched first 22.6 of 1,000: a throw 7.5; a ball not held 12.7 (the most that can have run through to an outfielder)
+of those not held, by speed 0 80 90 98: 13.0 14.8 13.5 10.8 of 1,000 such balls

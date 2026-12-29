@@ -1,0 +1,21 @@
+low balls 154131: tracked 87.7 of 100, by the written place 5.0, pitcher and catcher 7.3
+MLB, of 1,000 low balls: "deflected" in the words 17.7; then an outfielder had it 9.6; another of the infield 8.1 (of 100 of these an out: 0); errors in all 22.6 (the most that could have run through and be counted as the infield's)
+  first touched, then an outfielder had it, by P C 1B 2B 3B SS: P 0.7 C 0.0 1B 1.5 2B 2.5 3B 2.3 SS 2.5
+hbfw, of 1,000 low balls, four seasons: got by a man who had reached it 27.0 (27.3 28.2 26.2 26.1); then an outfielder had it 17.6 (17.5 18.0 17.4 17.6); another of the infield 9.3 (9.8 10.3 8.8 8.5); of those an out 73 of 100
+  by the first man it got by, then an outfielder's: P C 1B 2B 3B SS P 1.7 C 0.0 1B 4.3 2B 3.0 3B 5.2 SS 3.4
+  0 to 80 mph: MLB off a glove to an outfielder 2.0, ours past one 2.4 of 1,000 such
+  80 to 90 mph: MLB off a glove to an outfielder 6.5, ours past one 12.8 of 1,000 such
+  90 to 98 mph: MLB off a glove to an outfielder 11.7, ours past one 20.9 of 1,000 such
+  98 to 140 mph: MLB off a glove to an outfielder 16.6, ours past one 32.1 of 1,000 such
+tight, of 1,000 low balls, four seasons: got by a man who had reached it 27.1 (28.7 25.5 26.9 27.2); then an outfielder had it 17.8 (19.6 16.7 17.5 17.6); another of the infield 9.2 (9.2 8.8 9.3 9.6); of those an out 71 of 100
+  by the first man it got by, then an outfielder's: P C 1B 2B 3B SS P 1.7 C 0.0 1B 4.3 2B 3.1 3B 5.3 SS 3.5
+  0 to 80 mph: MLB off a glove to an outfielder 2.0, ours past one 2.4 of 1,000 such
+  80 to 90 mph: MLB off a glove to an outfielder 6.5, ours past one 12.2 of 1,000 such
+  90 to 98 mph: MLB off a glove to an outfielder 11.7, ours past one 21.6 of 1,000 such
+  98 to 140 mph: MLB off a glove to an outfielder 16.6, ours past one 32.5 of 1,000 such
+meas, of 1,000 low balls, four seasons: got by a man who had reached it 26.9 (27.6 28.1 25.9 26.2); then an outfielder had it 18.2 (18.3 18.9 17.7 17.8); another of the infield 8.8 (9.3 9.2 8.2 8.4); of those an out 73 of 100
+  by the first man it got by, then an outfielder's: P C 1B 2B 3B SS P 1.7 C 0.0 1B 4.7 2B 3.0 3B 5.3 SS 3.5
+  0 to 80 mph: MLB off a glove to an outfielder 2.0, ours past one 2.3 of 1,000 such
+  80 to 90 mph: MLB off a glove to an outfielder 6.5, ours past one 12.0 of 1,000 such
+  90 to 98 mph: MLB off a glove to an outfielder 11.7, ours past one 21.4 of 1,000 such
+  98 to 140 mph: MLB off a glove to an outfielder 16.6, ours past one 34.0 of 1,000 such

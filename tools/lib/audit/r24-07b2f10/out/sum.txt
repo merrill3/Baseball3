@@ -1,0 +1,16 @@
+low balls 154131: tracked 87.7 of 100, by the written place 5.0, pitcher and catcher 7.3
+of 1,000 low balls, ours less MLB (error); by year: near 0 to 10 ft | wide 10 up
+  hbfw  an outfielder ended with it   +12.9 (0.7); +12.3 +12.5 +14.0 |  -20.8 (1.1); -21.7 -19.1 -21.7
+  hbfw  infield, nobody out            -3.2 (0.6); -3.8 -2.7 -3.0 |   +1.5 (0.7); +1.7 +1.7 +1.2
+  hbfw  an out                         -9.8 (0.9); -8.6 -9.8 -10.9 |  +19.3 (1.2); +20.1 +17.4 +20.6
+  tight an outfielder ended with it    +3.3 (0.7); +2.9 +2.8 +4.2 |  -22.2 (1.1); -23.1 -20.3 -23.2
+  tight infield, nobody out            -5.7 (0.6); -6.4 -5.3 -5.6 |   -0.8 (0.7); -0.8 -0.6 -1.1
+  tight an out                         +2.4 (0.8); +3.5 +2.5 +1.3 |  +23.0 (1.2); +23.9 +20.9 +24.3
+  like  an outfielder ended with it    +8.4 (0.7); +7.9 +8.0 +9.3 |  -21.0 (1.1); -22.0 -19.1 -22.0
+  like  infield, nobody out            -3.7 (0.6); -4.3 -3.2 -3.6 |   +1.7 (0.7); +1.9 +1.9 +1.4
+  like  an out                         -4.7 (0.8); -3.6 -4.8 -5.8 |  +19.3 (1.2); +20.0 +17.2 +20.6
+low balls 154131: tracked 87.7 of 100, by the written place 5.0, pitcher and catcher 7.3
+of 1,000 low balls, ours less MLB (error); by year: near 0 to 10 ft | wide 10 up
+  meas  an outfielder ended with it    -1.1 (0.6); -1.5 -1.7 -0.1 |  -22.4 (1.1); -23.4 -20.4 -23.2
+  meas  infield, nobody out            -6.7 (0.6); -7.3 -6.3 -6.5 |   -2.6 (0.7); -2.5 -2.4 -2.9
+  meas  an out                         +7.8 (0.8); +8.8 +8.0 +6.6 |  +24.9 (1.2); +25.9 +22.7 +26.1

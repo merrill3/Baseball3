@@ -1,0 +1,5 @@
+# 7b2f10 (654), part 5: infield hits of 1,000 low balls as 649d counted them (each side on its own balls), and the same with ours on MLB's mix of speed, launch, side and first held: how much of the gap is the balls. No bunts, Denver out, an infielder ended with it.   python3 -I -W ignore raw10.py ARM ..
+import sys; MYARMS=sys.argv[1:]; sys.argv=['glove10.py','NONE']; exec(open('glove10.py').read().split("if W=='BANDS'")[0])
+m=b.assign(g=0.); print('MLB: infield hits %.1f; errors %.1f; through %.1f; outs %.1f | share of the low balls 0 80 90 98 up: %s'%(*[1000*m[c].mean() for c in ('H','E','thru','out')],' '.join('%.0f'%(100*((m.ev>=l)&(m.ev<h)).mean()) for l,h in SPD)))
+for a in MYARMS:
+    o=ends(ours(a,SEEDS)[0]); o['g']=0.; print('%-5s its own balls: %s | on MLB\'s mix: %s | speeds %s | by season, infield hits: %s'%(a,' '.join('%.1f'%(1000*o[c].mean()) for c in ('H','E','thru','out')),' '.join('%.1f'%(10*share(m,o,c)[1]) for c in ('H','E','thru','out')),' '.join('%.0f'%(100*((o.ev>=l)&(o.ev<h)).mean()) for l,h in SPD),' '.join('%.1f'%(1000*o.H[o.s==s].mean()) for s in SEEDS)))

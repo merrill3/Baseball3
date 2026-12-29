@@ -1,0 +1,7 @@
+weights {"(np.str_('0'), np.True_)": 0.312, "(np.str_('0'), np.False_)": 0.253, "(np.str_('27'), np.True_)": 0.14, "(np.str_('27'), np.False_)": 0.108, "(np.str_('1'), np.True_)": 0.106, "(np.str_('1'), np.False_)": 0.081}
+left, across; deep: as read, all states | the count, outs and bases off | nobody on only
+  third  3.7; 10.0 | 3.4; 7.5 | 3.6; 10.1
+  short  3.5; 5.5 | 3.4; 3.7 | 3.3; 0.7
+  second 4.2; 5.5 | 4.1; 4.3 | 4.0; 1.0
+  first  3.7; 6.9 | 2.5; 4.3 | 2.3; 3.0
+{'P': [7.5, 7.5], '3B': [np.float64(7.5), np.float64(3.4)], 'SS': [np.float64(3.7), np.float64(3.4)], '2B': [np.float64(4.3), np.float64(4.1)], '1B': [np.float64(4.3), np.float64(2.5)]}
