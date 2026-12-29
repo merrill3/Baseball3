@@ -32500,3 +32500,128 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
   3. **Queued with the pitch steps, as measured tables and not now:** a factor by pitch kind (five numbers, measured above); catchers' Blocking reading wild pitches (`DESIGN.md`: "Catchers' Blocking waits for wild pitches"), in R2.5; third strikes in the dirt (3 in 10 short) with strikeouts by pitch kind.
   4. **Next, in 637a's order: step 7b2q4, the runner who isn't forced, on a grounder** (brief `07b2q4-runner-not-forced.md`, report 639; a fresh session, Opus, medium; paper).
 - **Told, for 639:** our runner on third goes home on a grounder under two out far less often than MLB's (under half as often), 3 in 4; our runner on second moves up on a grounder hit behind him within 10 of 100 of MLB's, 1 in 2; MLB's infield "in" can be told from "back" on the 15 ft grid, 3 in 5; a candidate with no missing number comes out, 1 in 4.
+
+## 639. Step 7b2q4: the runner who isn't forced, on a ground ball (paper, and one candidate on a scratch copy). **The runner is what's missing: MLB's takes a risk, ours goes only when he's sure to be safe. The infield coming in is real and now measured, but alone it adds no outs. 🚩 The candidate built from MLB's own rates misses: 668 outs on him a league-season, MLB 299, ours 15. So no sheet** (Dec 29, 2026; `claude/r24-07b2q4`; nothing in `js/`; `tools/lib/audit/r24-07b2q4/`, told first in `plan.md`)
+
+**The answer, in plays a league-season** (outs on a man not forced, an infielder's low ball, under two out; seeds 631 to 634)
+
+| | Man on third, out at home | Man on second, out at third | Both |
+|---|---|---|---|
+| MLB (2024, 2025, 2026: 268, 297, 302 counted) | 217 | 82 | **299** |
+| Ours, `hbfw` | 6 | 9 | **15** |
+| Only the infield comes in (`nearD`) | 3 | 8 | 11 |
+| Only the runner goes at MLB's rates (`nearR`) | 234 | 373 | 607 |
+| Both (`near`) | 313 | 355 | **668** |
+
+- **All of the lack is the runner's.** With the infield in and our runner as he is, he sees it and holds.
+- **The infield's place counts only once he goes:** 79 more outs at home. Alone it lets more hits through: 26.5 to 32.3 of 100 low balls (MLB 30.6).
+- 🚩 **Then our defense is wrong the other way: it throws at him too often and too well.** Man on second alone, of 100 who go: thrown at 27 times, MLB 6. Man on third: 39 times, MLB 30, and our throw gets him 97 of 100 times, MLB's 71.
+
+**For the architect, first**
+1. **No sheet.** The rule for *where the infield stands* and *when he goes* is measured and simple (below). What is missing is **what the infielder asks before he throws at a man not forced.** 623 read that for forced runners from the words; the same reader could do this one.
+2. 🚩 **The 294 choices with an error mostly aren't this play.** Only about 46 a season have a man not forced on second or third (24 with men on the corners); 155 have a man on first alone. They belong with the errors' shape. *637a put them here.*
+3. **The batter to second on a throw:** about 70 a season of MLB's 297 are this play (errors out), ours 5.
+4. **Our runner on third isn't too shy in all:** he goes on 65 of 100, MLB's 76. He is wrong ball by ball.
+
+**1. The code as it is:** fifteen lines, in `plan.md`. In short: a man not forced goes only if he believes he beats a throw straight to him by .08 s; the fielder takes him only with .12 s to spare; so an out needs the runner to misjudge. The infield stands in one place for any runner on second or third.
+
+**2. MLB by counts** (18,680 plays, Denver out; of 100, one error in brackets; each year in `out/tables.txt`)
+- **Two witnesses:** the plays' words and Retrosheet's codes agree within 3.6 of 100 in every cell (`out/witness.txt`), most within 1.
+
+| On; out; the man | Goes, MLB | Out, MLB 2024 2025 2026 | Out, all | Goes, ours | Out, ours |
+|---|---|---|---|---|---|
+| Second; none | 69 | 3.6 4.8 4.2 | 4.2 (.4) | 56 | .5 |
+| Second; one | 73 | 3.8 3.5 3.1 | 3.5 (.3) | 55 | .4 |
+| Third; none | **33** | 3.3 0 3.8 | 2.3 (1.2) | **64** | .6 |
+| Third; one | 64 | 17.3 19.9 21.3 | **19.3 (1.3)** | 67 | .4 |
+| First and third; none | **87** | 10.4 11.9 15.9 | **12.8 (1.6)** | 63 | 1.0 |
+| First and third; one \* | **96** | 9.4 10.2 11.4 | **10.4 (.9)** | 73 | .3 |
+| Second and third; none | 56 | 5.7 9.4 5.0 | 6.9 (1.4) | 61 | .7 |
+| Second and third; one | **84** | 18.7 21.0 22.8 | **20.9 (1.3)** | 59 | .4 |
+| ... the man on second; none, one | 40, 68 | | 2.1, 1.5 | 41, 41 | .5, .2 |
+
+*\* "Goes" leaves out plays the inning ended on (37 of 100: a double play), where his end means nothing.*
+- **The man on second goes on the side of the ball:** behind him 95 of 100 (ours 66), in front 47 (47). By who has it: second 98, first 99, pitcher 73, short 60, third 26. At short it turns on direction: from 21 deep in the hole to 98 up the middle.
+- **How hard it's hit hardly matters to the man on third** (he scores on 40 to 44 of 100 at every speed, third alone). Ours falls from 79 to 51.
+- **Score:** with the defense ahead by three or more he scores 89 of 100 (third alone); level, 31; late and close, 25. Ours is flat, 65 to 70.
+- **Two out:** nobody plays him (9 outs a season, all on the man on second).
+- **The defense:** the batter only on 72.5 of 100, ours 83.7; on second and third with one out 57 against 90.
+
+**3. Where MLB's infield stands** (`out/starts.txt`)
+- **In can be told from back, plainly.** With nobody on, short and second start 143 to 157 ft deep and never under 118 (0 of 28,510). With a man on third and under two out there's a second hump at 90 to 110 ft, and a small group half way. First and third base spread too widely by themselves.
+
+| Short or second is in, of 100 | 2024 2025 2026 | All | Half way |
+|---|---|---|---|
+| Third; none, one out | 58 71 56; 68 69 70 | 61; **69** | 19; 10 |
+| Second and third; none, one | 36 35 34; 44 43 51 | 35; 46 | 16; 9 |
+| First and third; none, one | 11 8 23; 2 5 4 | 14; **4** | 23; 25 |
+| Defense ahead by 3 or more | 1 0 0 | **.4** | 6 |
+| Level, innings 1 to 3; 4 to 6; 7 on | | 26; 50; **72** | 16; 15; 21 |
+
+- **The runner reads it** (balls to short and second): **back, he goes 99 to 100 of 100.** In or half way: third alone 21 with none out, 46 with one; second and third 23 and 79; with a man on first 84 and 98 (a double play is waiting, so he goes).
+- **The cost:** a ball to short or second is a hit 28.3 (1.8) of 100 when he's in, 17.8 (1.3) when back.
+- *Which plays join: 65 of 100, and "all safe on a choice" isn't among them, so the depth rows show a few too few throws home.*
+
+**5. The rule, in plain words**
+- **The infield comes in** with a man on third and under two out, unless ahead by three or a double play is in order; more often late and level.
+- **The man on third** goes on anything if they're back or there's a man on first. If they're in he waits with none out and gambles with one.
+- **The man on second** goes if the ball is behind him or up the middle; not on one to third or in the hole.
+- **The defense** takes first unless the man is theirs. It hardly ever throws to third.
+
+| Number | |
+|---|---|
+| How often they're in, by score, inning, outs, men on; where they stand | measured |
+| How often each man goes, by who has it, direction, outs | measured |
+| The lead off third (17 ft), the tag, the .12 s | in the game, **not measured** |
+| Seconds an infielder asks before throwing at a man not forced | **missing** |
+| When the man on third breaks; why MLB's throw home fails 3 in 10 | **missing** |
+
+*I played it because each number it used was measured or already in the game. The reading showed that the game's .12 s doesn't stand in for the missing one.*
+
+**The candidate, read once** (`out/gates.txt`, `out/beside.txt`; hashes pushed unopened at `57b37444`)
+
+| | MLB | `hbfw` | `near` | |
+|---|---|---|---|---|
+| Held, up, out within 8 of 100, cells of 10 | | 1 | 1 | miss (8 needed) |
+| First out at home, first and third | 12.2 | .5 | **31.6** | miss |
+| Out of 100 who go: at the pitcher; second; short (man on second) | 17; .3; 12 | 3; 1; 1 | **76; 13; 41** | miss |
+| Every other gate of 628a, every A and B gate | | pass | pass | |
+| Double plays: first alone; first and second; full | 32.6; 32.3; 27.2 | 30.3; 32.4; 25.6 | 31.0; 31.6; 28.5 | pass |
+| Double plays, first and third (not gated) | 26.6 | 30.3 | 22.4 | past MLB |
+| Runs a team-game | | 4.318 | 4.316 | -.002 (.023) |
+
+**6. What it would move elsewhere**
+- Double plays with men on the corners fall 7.9 of 100 chances (.9), because the throw goes home. Hits with a man on third rise by 6.7. **Runs don't move: more hits and more outs at home cancel.**
+- Hits with the bases full (26.1; MLB 29.8) are untouched: I left the infield back there, since that runner is forced.
+
+**What could cancel, looked at**
+- **It does cancel today:** our runner on third goes nearly as often in all (65 against 76), too much with none out, too little with a man on first or with one out and two on.
+- Balls behind and in front of the man on second: in front level (47, 47), behind 29 short.
+- **At second base the runner's choice can't explain the outs:** MLB's goes on 98 of 100 there and is thrown at .4 times, ours 13. There it's the fielder's choice or the runner's start, and I can't tell which.
+
+**Told and got**
+- **Right:** out at third 2 to 5; two out under 2; home the larger part (73 of 100); in told from back at short and second, not at the corners; in least when ahead; ours put out on 1 of 100 at most; the infield alone under 30 outs; hits up 4 to 10; the A and B gates and runs.
+- **Wrong:** MLB's man on second on balls behind (95, told 75 to 88) and in front (47, told 20 to 38); the man on third scoring alone (42, told 45 to 60) and out there (16, told 6 to 12); softer balls (no effect); half the choices with an error (a sixth); in 35 of 100, a hair under 35 to 55; **ours holds too often (64 of 100 score alone, told 20 to 40)**; the runner's rule alone a third to two thirds of the outs at home (three quarters); **the candidate's outs (150 to 260 at home: 313; 50 to 160 at third: 355), its cells (8 of 10: one), and first and third (7 to 14: 31.6)**; double plays there -1 to -4 (-7.9).
+- **The architect's (638a):** ours home under half as often as MLB's (3 in 4): **no, about as often, on the wrong balls.** Behind him within 10 (1 in 2): **no, 29 short.** In told from back (3 in 5): **yes.** A candidate with no missing number (1 in 4): **one could be played, and it showed one was missing: no.**
+
+**Decisions (Claude's defaults)**
+- **"In" is under 118 ft, half way from there to the line.** *Why: that's where the humps part. Set after I saw them, unlike the line itself.*
+- **All four infielders come in together.** *Why: Savant shows one man a play. Can't be checked.*
+- **No second candidate.** *Why: told so beforehand; a size chosen now would be fitted to these four seasons.*
+- **Four arms instead of two.** *Why: it's the only way to tell runner from defense.*
+- **Computer clubs would bring it in by MLB's habit; whether you're asked from the dugout is the owner's.** Nothing designed.
+
+**Not verified**
+- `tries.py` and `last.py` were written after the result was seen; "in" and "half way" were named after the humps.
+- MLB's throws at him are those the words name; a throw nobody mentioned isn't counted, so 6 and 30 may be a little low.
+- In the candidate he goes at a rate, without looking at the race. A real one picks his balls, so part of the extra outs at short and at the pitcher is mine.
+- Four seasons of ours. New Mexico's park is out beside Montreal's (thin air), except in 628's double-play rows, which keep their own rule.
+- `node tools/test.js` and the browser check weren't run: `js/` is untouched. The scratch copy gave `7aa3cff8` off and `8044a012` on `hbfw`; `near` `3b52b6bd`; all rule checks passed.
+
+**What I'd do next (advice):**
+1. **7b2q5, a paper:** 623's reader on MLB's throws at men not forced: what each infielder asks at third and at home. Then this candidate again on fresh seeds, with that one number.
+2. **An outside question, not sent:** how far off third is MLB's runner when a grounder is hit, how soon does he break (going on contact against reading it), and how often does a throw home that is in time fail to get him?
+
+**To test it:** run order at the top of each script and in `HANDOFF.md`. *(The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.)*
+**Branch:** `claude/r24-07b2q4`. No pull request, `docs/plan.md` untouched, none of the five docs changed, so no sync is needed.
+**Prompt for the next session (if the architect agrees):** "Read `CLAUDE.md`, `state.md` 639 and the ruling on it, and `tools/lib/audit/r24-07b2q4/HANDOFF.md`. Do step 7b2q5: read what MLB's infielders ask, in seconds, before they throw at a man not forced, with 623's reader and its controls. Paper first; tell before reading; seeds only as the ruling gives."

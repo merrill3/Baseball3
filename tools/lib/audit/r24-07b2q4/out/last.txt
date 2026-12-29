@@ -1,0 +1,17 @@
+MLB   man on third, all               3983 goes  75.6 (0.7) by season 76.4 74.2 76.2 | up  59.9 out 15.8
+MLB     short or second had it        1963 goes  79.8 (0.9) by season 79.0 81.3 79.3 | up  69.7 out 10.1
+MLB     pitcher or corner             1977 goes  72.0 (1.9) by season 74.4 68.2 73.5 | up  50.6 out 21.3
+MLB   man on second alone             5707 goes  71.1 (1.6) by season 69.0 70.4 74.2 | up  67.3 out  3.8
+MLB     behind him                    2904 goes  94.8 (0.5) by season 94.0 95.7 94.8 | up  92.8 out  2.0
+MLB     in front                      2803 goes  46.5 (2.3) by season 44.3 44.5 51.4 | up  40.9 out  5.6
+MLB   man on second behind third      1408 goes  59.7 (1.3) by season 60.8 59.6 58.6 | up  58.0 out  1.7
+ours  man on third, all               4163 goes  65.0 (1.3) by season 65.1 62.3 63.9 68.5 | up  64.4 out  0.6
+ours    short or second had it        2229 goes  81.7 (1.2) by season 82.6 81.4 78.7 84.2 | up  81.3 out  0.4
+ours    pitcher or corner             1931 goes  45.7 (1.3) by season 45.5 42.4 46.3 48.9 | up  45.1 out  0.7
+ours  man on second alone             6916 goes  55.0 (0.9) by season 54.6 53.0 57.1 54.9 | up  54.5 out  0.4
+ours    behind him                    3033 goes  65.7 (1.2) by season 66.3 62.9 68.6 64.7 | up  65.3 out  0.4
+ours    in front                      3883 goes  46.6 (0.8) by season 44.9 45.8 48.2 47.3 | up  46.1 out  0.5
+ours  man on second behind third      1308 goes  41.1 (1.6) by season 40.8 41.2 37.6 45.3 | up  40.8 out  0.3
+batter to second a season: by event {'fielders_choice_out': 31.0, 'field_error': 23.0, 'single': 23.0, 'fielders_choice': 11.0, 'force_out': 4.0, 'double_play': 1.0, 'field_out': 0.0}
+ours {'E': 27.0, 'FC': 5.0}
+MLB the batter only 72.5 of 100, ours 83.7
