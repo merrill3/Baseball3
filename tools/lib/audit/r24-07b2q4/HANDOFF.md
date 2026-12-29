@@ -16,6 +16,24 @@ Nothing under `/root/w` survives the machine. From nothing about 40 minutes, mos
 - **A recorder doesn't put the levers in by itself:** chain it to `rec50.js` (as `rec639.js`, `rec640.js` do) and check that the arms differ.
 
 ## 7b2q5 (`state.md` 640): the reader failed its controls; MLB unread
+**From nothing to `ctl640.py`, in this order** (from this folder; the copy must be `/root/w/c639`, the scripts name it). *Checked: steps 2 and 3 on a new copy gave the same `js/` as the one used. Downloads and seasons weren't repeated.*
+```
+mkdir -p /root/w; sh ../r24-07b2f/fetch.sh bip oaa                                  # Savant: 59 and 90 files
+for y in 2024 2025 2026; do curl -sL -m 90 -A Mozilla/5.0 -o /root/w/sprint-$y.csv "https://baseballsavant.mlb.com/leaderboard/sprint_speed?min_season=$y&max_season=$y&position=&team=&min=0&csv=true"; done   # only mlbn() needs these
+sed 's#/root/w9/#/root/w/#; s#lowc623#lowc640#' ../r24-07b2q/low623.py > /tmp/low640.py; python3 -I -W ignore /tmp/low640.py     # lowc640.pkl: the blur
+C=/root/w/c639; sh ../r24-07b2r5/copy75.sh $C; python3 -I ../r24-07b2q/build98.py $C; python3 -I build639.py $C; python3 -I build640.py $C
+mkdir -p $C/tools/lib/audit/r24-07b2q4; cp rec640.js $C/tools/lib/audit/r24-07b2q4/
+(cd $C; node tools/gametest.js 200 7)                                              # f69aa325 (1000 7: 7aa3cff8)
+sh play640.sh /root/w/n640 hbfw ../r24-07b2w/arms/hbfw.json 631 632 633 634
+for a in near nearD nearR; do sh play640.sh /root/w/n640 $a arms/$a.json 631 632 633 634; done     # 12 minutes in all; run in the background
+python3 -I -W ignore ctl640.py > out/ctl640.txt; python3 -I -W ignore info640.py > out/info640.txt
+```
+- **MLB's rows (`mlbn()`)** also need `m639.pkl`, `s639.pkl` and `bunt639.pkl` (steps 1 and 2 at the top). For men not forced only; `ctl640.py` needs none of them.
+- **Check the arms:** outs on the man on third a season, errors out: `hbfw` 6, `near` 292, `nearD` 3. If all are alike the levers aren't in.
+- **`js/` as it was at docs version 592.** A build in `groundBall` since then can break the patches: they stop with an assert, not silently.
+- **Ask + start:** no script adds them; add the `ten:` means in `out/ctl640.txt`. At third all eight are within .04 s of the truth. The reader's fault at home: `nearR`'s runner goes by a table, so `d` runs to its limit in `fit()`.
+- **To hold the start:** `fit(m, o, {'start': x})`; any of the eight sizes can be held that way (names in `N`).
+
 1. After step 4 above: `build640.py COPY` (the hook), `rec640.js` into the copy's `r24-07b2q4`. `sh play640.sh /root/w/n640 ARM FILE 631 632 633 634` for `hbfw`, `near`, `nearD`, `nearR` (12 minutes in all). Proof: `.run` files the same as 639's; off `7aa3cff8`.
 2. `sprint-YEAR.csv` (Savant's sprint speeds, `../r24-07b2f2b/fetch.sh`'s first line); `../r24-07b2q/low623.py` writing `/root/w/lowc640.pkl` instead of `w9`.
 3. `ctl640.py` (75 seconds), then `info640.py` (it reads `H640.pkl`, which `ctl640.py` writes).
