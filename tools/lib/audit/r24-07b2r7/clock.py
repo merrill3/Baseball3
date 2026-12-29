@@ -2,6 +2,7 @@
 import sys; sys.path[:0]=['../r24-07b2r6']; import joint
 from joint import *
 import importlib.util as iu; sp=iu.spec_from_file_location('beh','behind.py'); beh=iu.module_from_spec(sp); sp.loader.exec_module(beh)
+ONE=.17   # 632: a man on second asks this much more with one out (the mend; MLB only)
 Phi=np.vectorize(NormalDist().cdf); HBF=[('hbf',[591,592,593,594,595,596,597,598],'/root/w/r632'),('hbf',[603,604,605,606],'/root/w/r632'),('hbf',[619,620,621,622],'/root/w/r619')]
 def geo(d,to):   # seconds to spare at base `to` for a man one base back
     if to==2: keep=joint.BS[3]; joint.BS[3]=joint.BS[2] if 2 in joint.BS else (0,127.28)
@@ -34,11 +35,11 @@ if __name__=='__main__':
     o=ourrows(); lone=o[(o.frm==2)&(o.occ&4==0)].reset_index(drop=True); s=geo(lone,3); ask=askof(lone.outs.values); t=(lone.end!=2)*1.
     print('CONTROL 1, our lone men on second [%d, %d go]: the reader\'s seconds less the game\'s own %+.3f sd %.3f; ask, the game\'s taken off'%(len(lone),t.sum(),(s-lone.true).mean(),(s-lone.true).std())); p,e,_=fit(s-ask,t.values); print(say('ask over the game\'s (told 0 within .03)',p,e))
     rg=np.random.default_rng(1); t2=(lone.true+rg.normal(0,.23,len(lone))>=ask); t3=(lone.true+.10+rg.normal(0,.23,len(lone))>=ask); a2=fit(s-ask,t2.values*1.)[0][0]; a3=fit(s-ask,t3.values*1.)[0][0]; print('CONTROL 2, .10 s planted: comes back %+.3f'%(a2-a3))
-    m=mlbrows(); ml=m[(m.frm==2)&(m.occ&4==0)&m.v.notna()&m.arm.notna()].reset_index(drop=True); sm=geo(ml,3); am=askof(ml.outs.values); p0,e0,_=fit(sm-am,ml.tried.values); print('CONTROL 3, MLB\'s lone men on second [%d, %d go]'%(len(ml),ml.tried.sum())); print(say('ask over the built (told 0 within .06)',p0,e0)); 
+    m=mlbrows(); ml=m[(m.frm==2)&(m.occ&4==0)&m.v.notna()&m.arm.notna()].reset_index(drop=True); sm=geo(ml,3); am=askof(ml.outs.values)+ONE*(ml.outs.values==1); p0,e0,_=fit(sm-am,ml.tried.values); print('CONTROL 3, MLB\'s lone men on second [%d, %d go]'%(len(ml),ml.tried.sum())); print(say('ask over the built (told 0 within .06)',p0,e0)); 
     for y in (2024,2025,2026): k=(ml.y==y).values; q=fit((sm-am)[k],ml.tried.values[k]); print(say(str(y),q[0],q[1]))
     ok=abs(p[0])<.03 and abs(a2-a3-.1)<.03 and abs(p0[0])<.06; print('CONTROLS '+('PASS' if ok else 'FAIL'))
     if not ok: sys.exit()
-    R=beh.R[~beh.R.off]; q=m[m.frm==2]; b=R[R.st.isin(['2nd & 3rd','full, from 2nd'])].merge(q.drop(columns=['y','outs','pos','la','v','kind']),on='ab'); b=b[b.v.notna()&b.arm.notna()].reset_index(drop=True); b['to']=3; b['s3']=geo(b,3); L=b.assign(v=b.vl.fillna(27.5)); b['s4']=geo(L,4); b['ask']=askof(b.outs.values); A=b[b.lead=='made'].reset_index(drop=True); print('\nTHE ONE ON SECOND, a man on third who went and made it [%d]: his seconds at third on a throw straight there; goes of 100, beside MLB\'s lone man at the same seconds'%len(A))
+    R=beh.R[~beh.R.off]; q=m[m.frm==2]; b=R[R.st.isin(['2nd & 3rd','full, from 2nd'])].merge(q.drop(columns=['y','outs','pos','la','v','kind']),on='ab'); b=b[b.v.notna()&b.arm.notna()].reset_index(drop=True); b['to']=3; b['s3']=geo(b,3); L=b.assign(v=b.vl.fillna(27.5)); b['s4']=geo(L,4); b['ask']=askof(b.outs.values)+ONE*(b.outs.values==1); A=b[b.lead=='made'].reset_index(drop=True); print('\nTHE ONE ON SECOND, a man on third who went and made it [%d]: his seconds at third on a throw straight there; goes of 100, beside MLB\'s lone man at the same seconds'%len(A))
     for o_ in (0,1):
         for n,d,s_,g in (('lone',ml,sm,ml.tried),('behind',A,A.s3.values,A.go)):
             k=(d.outs==o_).values; print('  outs %d %-7s '%(o_,n)+' | '.join('%s %3.0f [%d]'%(l,100*g.values[k&(s_>=a)&(s_<z)].mean(),(k&(s_>=a)&(s_<z)).sum()) for l,a,z in (('<-1',-9,-1),('-1',-1,-.5),('-.5',-.5,-.2),('-.2',-.2,0),('0',0,.2),('.2',.2,.4),('.4',.4,.7),('.7',.7,1),('1 up',1,9)) if (k&(s_>=a)&(s_<z)).sum()>4))

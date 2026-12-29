@@ -1,0 +1,34 @@
+CONTROL 1, our lone men on second [42135, 14858 go]: the reader's seconds less the game's own +0.011 sd 0.080; ask, the game's taken off
+  ask over the game's (told 0 within .03)      ask +0.019 (0.003) width +0.251 (0.002)
+CONTROL 2, .10 s planted: comes back +0.104
+CONTROL 3, MLB's lone men on second [7245, 2228 go]
+  ask over the built (told 0 within .06)       ask -0.033 (0.012) width +0.551 (0.010)
+  2024                                         ask -0.020 (0.020) width +0.555 (0.017)
+  2025                                         ask -0.053 (0.019) width +0.548 (0.017)
+  2026                                         ask -0.025 (0.020) width +0.548 (0.019)
+CONTROLS PASS
+
+THE ONE ON SECOND, a man on third who went and made it [1832]: his seconds at third on a throw straight there; goes of 100, beside MLB's lone man at the same seconds
+  outs 0 lone    <-1   0 [442] | -1   3 [472] | -.5  10 [329] | -.2  22 [212] | 0  38 [194] | .2  56 [178] | .4  80 [306] | .7  93 [294] | 1 up  96 [275]
+  outs 0 behind  <-1  19 [31] | -1  16 [83] | -.5  20 [81] | -.2  27 [55] | 0  41 [37] | .2  65 [43] | .4  85 [67] | .7  94 [98] | 1 up  92 [65]
+  outs 1 lone    <-1   1 [774] | -1   1 [780] | -.5   4 [544] | -.2   9 [347] | 0  15 [346] | .2  33 [323] | .4  52 [458] | .7  71 [497] | 1 up  77 [474]
+  outs 1 behind  <-1  17 [96] | -1  17 [174] | -.5  20 [165] | -.2  32 [110] | 0  33 [97] | .2  51 [111] | .4  70 [162] | .7  80 [192] | 1 up  88 [165]
+  his ask over a lone man's built              ask -0.380 (0.030) width +0.892 (0.034)
+    none out                                   ask -0.252 (0.045) width +0.713 (0.045)
+    one out                                    ask -0.427 (0.038) width +0.953 (0.045)
+    2nd & 3rd                                  ask -0.478 (0.046) width +0.955 (0.059)
+    full                                       ask -0.305 (0.039) width +0.842 (0.040)
+    2024                                       ask -0.421 (0.056) width +0.969 (0.066)
+    2025                                       ask -0.407 (0.054) width +0.942 (0.065)
+    2026                                       ask -0.318 (0.045) width +0.772 (0.050)
+    left                                       ask +0.418 (0.209) width +1.563 (0.209)
+    center                                     ask -0.276 (0.040) width +0.767 (0.042)
+    right                                      ask -1.039 (0.134) width +1.326 (0.175)
+  with the lead's seconds at home, one out, full ask -0.268 (0.044) per s at home +0.481 (0.033) one out -0.200 (0.044) full +0.102 (0.039) width +0.577 (0.025) | better by 64.2
+  the lead's seconds at home, 10 50 90: 0.45 1.37 2.14; the two seconds go together 0.75
+    2024                                       ask -0.321 (0.084) per s at home +0.488 (0.059) one out -0.193 (0.083) full +0.120 (0.075) width +0.630 (0.054)
+    2025                                       ask -0.209 (0.071) per s at home +0.529 (0.056) one out -0.263 (0.073) full +0.051 (0.065) width +0.546 (0.039)
+    2026                                       ask -0.284 (0.072) per s at home +0.423 (0.057) one out -0.131 (0.074) full +0.128 (0.065) width +0.546 (0.044)
+  got and told by it, of 100: left 21 21 | center 51 52 | right 76 74 | 0-260 ft 56 36 | 260-290 ft 38 33 | 290-320 ft 30 43 | 320-350 ft 54 58 | 350-999 ft 83 72 | slow 44 40 | fast 54 59 | 7th on 47 49
+  his outs: seconds at third -1.62 -1.41 -1.15 -1.11 -1.08 -0.95 -0.94 -0.86 -0.66 -0.47 -0.40 -0.26 -0.24 0.10 0.19 0.25 0.25
+  the built rule for a lone man would send him on 35.4 of 100; he goes on 50.1

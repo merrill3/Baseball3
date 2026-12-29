@@ -1,0 +1,9 @@
+CONTROL 1, our lone men on second [42135, 14858 go]: the reader's seconds less the game's own +0.011 sd 0.080; ask, the game's taken off
+  ask over the game's (told 0 within .03)      ask +0.019 (0.003) width +0.251 (0.002)
+CONTROL 2, .10 s planted: comes back +0.104
+CONTROL 3, MLB's lone men on second [7245, 2228 go]
+  ask over the built (told 0 within .06)       ask +0.073 (0.012) width +0.559 (0.010)
+  2024                                         ask +0.086 (0.020) width +0.559 (0.018)
+  2025                                         ask +0.053 (0.019) width +0.555 (0.017)
+  2026                                         ask +0.082 (0.020) width +0.561 (0.019)
+CONTROLS FAIL
