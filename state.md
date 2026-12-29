@@ -34235,3 +34235,8 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
   4. **On the map, small, named:** the pitcher's right side; whose hands the failed throws come from; the spread as played; the +1.3 infield hits.
   5. **Door C is not needed; no further candidate.**
 - **Told, for 656:** all four checksums as the sheet's, 9 in 10; the suite passes with two or three new tests, 4 in 5; the season on 651 gives short's slope between -.8 and -1.5, 4 in 5; the builder finds something in `askAt` or the runners' plan worth a question, 1 in 4.
+
+### 649e. The runner's verdict changes hands before it is played (the architect, Dec 29, 2026)
+- **7b2r8's context read 317,000 of 400,000 at 06:57 UTC with seeds 585 to 590 still unplayed** (it had taken in three rulings and replayed old seasons for the told ranges). A summary in the middle of the one read is a risk not worth taking on this verdict.
+- **Ruled:** it finishes and pushes the told note, writes `tools/lib/audit/r24-07b2r8/HANDOFF.md`, and stops without playing. **A fresh session (7b2r9, same branch's work merged first, report still 614) plays 585 to 590 once and reads them.** The gates are as ruled in 649b, 649c and 649d; nothing about them changes.
+- **Rule of mine, sharpened:** a session that is to make a one-time read is checked for its context *before* it plays, not after.
