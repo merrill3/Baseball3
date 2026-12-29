@@ -1,9 +1,9 @@
-# 7b2f11 (664), part 4's readings on place11.py.   python3 -I -W ignore place11b.py CHECK | PLACE | HOLD | CLOCK
+# 7b2f11 (664), part 4's readings on place11.py.   python3 -I -W ignore place11b.py CHECK | PLACE | HOLD | CLOCK | SECOND
 import sys; W=sys.argv[1]; exec(open('place11.py').read()); FN=['0-3','3-6','6-10','10-15','15-20','20+']
 if W=='CHECK':
-    th,rm,t1,sp,lost,i=work('today'); rec=o0.thru.values; first=G[:,16]; k=(first>=2)&(G[:,19]==0)&~ends; print('the paper against the seasons, today: through of 1,000 paper %.1f, recorded %.1f'%(1000*th.mean(),1000*rec.mean())); same=(i+2==first)&~np.isnan(rm); print('stopped standing by an infielder %d: the same man %.1f of 100, his place within 5 ft %.1f, middle difference %.1f ft'%(k.sum(),100*same[k].mean(),100*(np.abs(rm-G[:,17])<=5)[k&same].mean(),np.nanmedian((rm-G[:,17])[k&same])))
+    th,rm,t1,sp,lost,i=work('today'); rec=o0.thru.values; first=G[:,16]; k=(first>=2)&(G[:,19]==0)&~ENDS_; print('the paper against the seasons, today: through of 1,000 paper %.1f, recorded %.1f'%(1000*th.mean(),1000*rec.mean())); same=(i+2==first)&~np.isnan(rm); print('stopped standing by an infielder %d: the same man %.1f of 100, his place within 5 ft %.1f, middle difference %.1f ft'%(k.sum(),100*same[k].mean(),100*(np.abs(rm-G[:,17])<=5)[k&same].mean(),np.nanmedian((rm-G[:,17])[k&same])))
     for l,h in ((-91,-5),(-5,0),(0,3),(3,5),(5,8),(8,10)): m=(np.floor(o0.la+.5)>=l)&(np.floor(o0.la+.5)<h); print('  launch %d to %d: paper %.1f recorded %.1f of 100'%(l,h,100*th[m].mean(),100*rec[m].mean()))
-if W in('PLACE','HOLD'): OO,MM=ruler(),mlbs()
+if W in('PLACE','HOLD','SECOND'): OO,MM=ruler(),mlbs()
 if W in('PLACE','HOLD','CLOCK'): PL=place_of()
 def table(th,sel=lambda z:np.ones(len(z),bool)):
     R=[]
@@ -15,7 +15,7 @@ def table(th,sel=lambda z:np.ones(len(z),bool)):
 if W=='PLACE':
     print('through of 100 by feet from the nearest man\'s usual spot (%s), ours on MLB\'s speeds; last: ours less MLB of 1,000 low balls, 0-10 ft; 10-20; 20+; all'%' '.join(FN)); w=None
     def line(n,th,base=None):
-        R=table(th); g=lambda a,b:(R[a:b,2]*(R[a:b,1]-R[a:b,0])/100).sum(); print('  %-34s'%n,' '.join('%5.1f'%v for v in R[:,1]),'| %+5.1f %+5.1f %+5.1f; %+5.1f'%(g(0,3),g(3,5),g(5,6),g(0,6)),'' if base is None else '| hands changed, of 1,000 of ours: to an outfielder %.1f, away %.1f'%(1000*np.maximum(th-base,0).mean(),1000*np.maximum(base-th,0).mean())); return R
+        R=table(th); g=lambda a,b:(R[a:b,2]*(R[a:b,1]-R[a:b,0])/100).sum(); print('  %-34s'%n,' '.join('%5.1f'%v for v in R[:,1]),'| %+5.1f %+5.1f %+5.1f; %+5.1f'%(g(0,3),g(3,5),g(5,6),g(0,6)),'' if base is None else '| hands changed, of 1,000 of ours (error, four seasons): to an outfielder %.1f (%.1f), away %.1f (%.1f)'%tuple(w for f_ in (lambda q:np.maximum(th-base,0)[q],lambda q:np.maximum(base-th,0)[q]) for v in [[1000*f_(o0.s.values==q).mean() for q in SEEDS]] for w in (np.mean(v),np.std(v,ddof=1)/2))); return R
     R=table(o0.thru.values*1.); print('  %-34s'%'MLB',' '.join('%5.1f'%v for v in R[:,0]),'| balls of 1,000:',' '.join('%.0f'%v for v in R[:,2])); line('the seasons themselves',o0.thru.values*1.)
     for f in FORM:
         MG=margins(f); a=work(f,MG=MG); line(f+', our place',a[0])
@@ -60,3 +60,11 @@ if W=='CLOCK':   # 664a's row: the same men at MLB's place: how many outs at fir
     for nme,lo,hi in (('<75',0,75),('75-85',75,85),('85-95',85,95),('95+',95,140),('all',0,140)):
         z=ok&(ev>=lo)&(ev<hi); dt=a1-a0; rn=.0165*(np.maximum(0,d1-12.4)-np.maximum(0,d0-12.4)); th_=dt-(t1-t0)-rn; P0_,P1=race(m0,h0),race(m1,h1); s_=1000*np.array([(P1-P0_)[z&(o0.s.values[I]==q_)].sum()/((o0.bases.values==0)&(o0.s.values==q_)).sum() for q_ in SEEDS]); e=np.array([100*(P1-P0_)[z&(o0.s.values[I]==q_)].sum()/(1-P0_)[z&(o0.s.values[I]==q_)].sum() for q_ in SEEDS])
         print('  %-6s %6d | %.1f | %.2f | %+.2f | %+.2f | %.2f %.2f %.2f | %.1f -> %.1f | %.1f (%.2f); %.1f (%.2f)'%(nme,z.sum(),np.median((r[k1]-r[k0])[z]),np.median((t1-t0)[z]),rn[z].mean(),th_[z].mean(),*np.quantile(dt[z],[.1,.5,.9]),100*P0_[z].mean(),100*P1[z].mean(),e.mean(),e.std(ddof=1)/2,s_.mean(),s_.std(ddof=1)/2))
+
+if W=='SECOND':   # balls nobody could stop by BALL.after's legs (firstStop gave none) that an infielder then ran down past 125 ft by his own (firstToBall), counted in the seasons as played
+    sec=(G[:,16]==-1)&o0.who.between(2,5).values&(o0.caught.values==0)&~ENDS_&(o0.code.values!=3); D_=np.hypot(o0.x,o0.y).values; per=[1000*sec[o0.s.values==q].mean() for q in SEEDS]; hits=(o0.who.between(1,5)&o0.hit).values|((o0.who.values==0)&o0.hit.values)
+    print('of 1,000 low balls %.1f (seasons %s); infield hits among them %.0f of 100; they are %.0f of 100 of all infield hits (%.1f of 1,000); picked up at 10 50 90: %.0f %.0f %.0f ft; by 1B 2B 3B SS %s'%(1000*sec.mean(),' '.join('%.1f'%q for q in per),100*o0.hit.values[sec].mean(),100*(sec&hits).sum()/hits.sum(),1000*hits.mean(),*np.quantile(D_[sec],[.1,.5,.9]),' '.join('%.1f'%(1000*(sec&(o0.who.values==q)).mean()) for q in (2,3,4,5))))
+    f0=OO[0].f.values; print('of 100 low balls, by feet (%s): '%' '.join(FN),' '.join('%.1f'%(100*sec[(f0>=l)&(f0<h)].mean()) for l,h in zip(F6,F6[1:]))); w=np.floor(o0.la.values+.5); print('by launch, of 1,000 low balls:',' '.join('%s %.1f'%(q,1000*(sec&(w>=l)&(w<h)).mean()) for q,(l,h) in zip(LN,LB)))
+    g=lambda R,a,b:(R[a:b,2]*(R[a:b,1]-R[a:b,0])/100).sum()
+    for nm,th in (('as played',o0.thru.values*1.),('those counted as through',(o0.thru.values|sec)*1.)): R=table(th); print('  %-26s'%nm,' '.join('%5.1f'%v for v in R[:,1]),'| ours less MLB, 0-10; 10-20; 20+; all: %+.1f %+.1f %+.1f; %+.1f'%(g(R,0,3),g(R,3,5),g(R,5,6),g(R,0,6)))
+    print('  %-26s'%'MLB',' '.join('%5.1f'%v for v in R[:,0]))

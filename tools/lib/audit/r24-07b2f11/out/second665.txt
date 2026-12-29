@@ -1,0 +1,6 @@
+of 1,000 low balls 23.5 (seasons 23.6 23.3 23.5 23.8); infield hits among them 100 of 100; they are 35 of 100 of all infield hits (68.2 of 1,000); picked up at 10 50 90: 126 140 160 ft; by 1B 2B 3B SS 3.8 6.4 7.0 6.3
+of 100 low balls, by feet (0-3 3-6 6-10 10-15 15-20 20+):  1.1 1.0 1.5 2.5 3.2 3.6
+by launch, of 1,000 low balls: < -5 11.6 -5..0 4.1 0..3 2.5 3..5 1.4 5..8 2.4 8..10 1.6
+  as played                   10.2  10.8  13.9  19.4  22.8  33.1 | ours less MLB, 0-10; 10-20; 20+; all: +10.2 -9.2 -9.3; -8.3
+  those counted as through    11.2  11.9  15.5  21.8  26.1  36.6 | ours less MLB, 0-10; 10-20; 20+; all: +15.6 +1.7 -2.5; +14.7
+  MLB                          7.3   8.1  12.2  20.3  26.7  38.0

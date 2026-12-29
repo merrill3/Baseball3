@@ -1,0 +1,23 @@
+through of 100 by feet from the nearest man's usual spot (0-3 3-6 6-10 10-15 15-20 20+), ours on MLB's speeds; last: ours less MLB of 1,000 low balls, 0-10 ft; 10-20; 20+; all
+  MLB                                  7.3   8.1  12.2  20.3  26.7  38.0 | balls of 1,000: 134 129 161 195 190 191
+  the seasons themselves               7.2   8.1  12.0  18.2  22.3  34.4 |  -0.4 -12.5  -6.9; -19.8 
+  today, our place                     7.0   7.8  11.5  17.7  21.7  34.2 |  -1.9 -14.5  -7.1; -23.5 
+    MLB's place, or deeper if late     6.2   7.1  10.9  17.3  21.5  34.1 |  -4.9 -15.8  -7.3; -28.0 | hands changed, of 1,000 of ours (error, four seasons): to an outfielder 0.0 (0.0), away 4.3 (0.0)
+    MLB's place only                   6.4   7.2  11.2  17.8  21.9  34.4 |  -3.9 -14.2  -6.8; -24.9 | hands changed, of 1,000 of ours (error, four seasons): to an outfielder 3.9 (0.1), away 5.1 (0.1)
+  legs alone (nothing lost): place changes 0.00 of 1,000; middle place ours 122, MLB's 138 ft; lost near the man (0-6 ft) 4.2 -> 2.8 of 100
+  today, no second try, our place      7.4   8.4  12.6  19.9  24.8  38.0 |  +1.1  -4.5  +0.1;  -3.3 
+    MLB's place, or deeper if late     6.6   7.6  12.0  19.4  24.5  37.9 |  -2.0  -5.9  -0.2;  -8.0 | hands changed, of 1,000 of ours (error, four seasons): to an outfielder 0.0 (0.0), away 4.5 (0.0)
+    MLB's place only                   7.0   8.1  12.8  21.0  26.6  40.1 |  +0.6  +1.1  +4.1;  +5.8 | hands changed, of 1,000 of ours (error, four seasons): to an outfielder 15.2 (0.2), away 5.2 (0.1)
+  legs alone (nothing lost): place changes 0.00 of 1,000; middle place ours 122, MLB's 138 ft; lost near the man (0-6 ft) 4.2 -> 2.8 of 100
+  P0, our place                        5.9   7.1  12.0  20.5  26.3  39.7 |  -3.5  -0.5  +3.4;  -0.7 
+    MLB's place, or deeper if late     5.6   6.8  11.8  20.3  26.2  39.7 |  -4.5  -0.9  +3.3;  -2.0 | hands changed, of 1,000 of ours (error, four seasons): to an outfielder 0.0 (0.0), away 1.3 (0.0)
+    MLB's place only                   6.2   7.4  12.8  22.1  28.4  42.1 |  -1.3  +6.7  +7.8; +13.2 | hands changed, of 1,000 of ours (error, four seasons): to an outfielder 16.4 (0.1), away 1.7 (0.0)
+  legs alone (nothing lost): place changes 0.00 of 1,000; middle place ours 120, MLB's 138 ft; lost near the man (0-6 ft) 3.2 -> 2.6 of 100
+  Q0, our place                        5.9   7.0  12.0  20.6  26.5  39.9 |  -3.5  +0.1  +3.7;  +0.2 
+    MLB's place, or deeper if late     5.7   6.8  11.8  20.5  26.4  39.9 |  -4.5  -0.3  +3.7;  -1.1 | hands changed, of 1,000 of ours (error, four seasons): to an outfielder 0.0 (0.0), away 1.3 (0.0)
+    MLB's place only                   6.2   7.4  12.8  22.2  28.7  42.2 |  -1.4  +7.3  +8.1; +14.1 | hands changed, of 1,000 of ours (error, four seasons): to an outfielder 16.4 (0.1), away 1.7 (0.0)
+  legs alone (nothing lost): place changes 0.00 of 1,000; middle place ours 120, MLB's 138 ft; lost near the man (0-6 ft) 3.4 -> 2.9 of 100
+  N1, our place                        5.9   7.0  11.8  20.3  26.0  39.3 |  -3.8  -1.4  +2.5;  -2.7 
+    MLB's place, or deeper if late     5.7   6.8  11.7  20.2  25.9  39.3 |  -4.7  -1.7  +2.5;  -3.9 | hands changed, of 1,000 of ours (error, four seasons): to an outfielder 0.0 (0.0), away 1.2 (0.0)
+    MLB's place only                   6.3   7.5  12.7  22.0  28.3  41.7 |  -1.3  +6.2  +7.1; +12.0 | hands changed, of 1,000 of ours (error, four seasons): to an outfielder 17.0 (0.1), away 1.6 (0.0)
+  legs alone (nothing lost): place changes 0.00 of 1,000; middle place ours 120, MLB's 138 ft; lost near the man (0-6 ft) 3.4 -> 2.9 of 100
