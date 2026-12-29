@@ -1,0 +1,8 @@
+base 1 MLB  habit beyond states and speed, log odds, by season 0.70 0.75 0.65: 0.70 (0.03)
+base 1 ours habit beyond states and speed, log odds, by season 0.50 0.45 0.55 0.50: 0.50 (0.02)
+   with the jump in (1.51 log odds for .1 s quicker, below the middle), left: 0.10 0.15 0.10 0.15: 0.12; jump's sd between runners .045 s
+   out of 100 of our tries by jump, quick to slow: 10.9 19.8 32.2
+base 2 MLB  habit beyond states and speed, log odds, by season 1.00 1.05 1.15: 1.07 (0.04)
+base 2 ours habit beyond states and speed, log odds, by season 0.55 0.70 0.70 0.60: 0.64 (0.04)
+   with the jump in (2.70 log odds for .1 s quicker, below the middle), left: 0.00 0.25 0.05 0.20: 0.12; jump's sd between runners .044 s
+   out of 100 of our tries by jump, quick to slow: 12.0 23.2 42.5

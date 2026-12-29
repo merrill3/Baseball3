@@ -37,3 +37,9 @@ Seen before writing: 637's league counts, 649's and 653's tables, the whole of `
 | A runner already stealing third is looked at by `BALL.second` | under 15 times a season | |
 | Ours, runners' rates 10th to 90th, first to third, second to home | 12 to 48; 40 to 80 | |
 | 628a's rows on `hbfw2` | as 646 read `second3`: 7.9, 4.9, 19.7; a runner only 26.8 | within 2 |
+
+## Told for the runners' part and what cancels (written after `out/cells.txt` was read, so not told from nothing)
+- Beyond states and speed a runner's own lean on tries of second is .65 in log odds (.5 to .8) in MLB, .15 or less in ours; .7 of it is there the next year (.55 to .85); a club's part is a fifth of it.
+- Our chances put through MLB's own rates (a fit) give about 3,800 tries a season, so the gap is choice and not chances. Two out is the largest cell (-800), none out runs the other way (+100), behind by four or more +240.
+- Of 100 goes from first, MLB's end in a steal try about 55, ours 55; ours lose some to wild pitches, MLB's don't.
+- After one throw over MLB's runner goes more by pitch, after two much more (the limit), 3 in 5.
