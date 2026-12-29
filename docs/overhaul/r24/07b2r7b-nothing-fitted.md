@@ -1,6 +1,6 @@
 # Step 7b2r7b: the runner behind the lead, a trial with nothing fitted (scratch copy; nothing in `js/`)
 
-**For:** a fresh session, on a new branch `claude/r24-07b2r7b` from the work branch. **Report:** `state.md` section 636 (two hashes). **Based on:** docs version 586; 632, 632a, 634, 634a, 635, 635a.
+**For:** a fresh session, on a new branch `claude/r24-07b2r7b` from the work branch. **Report:** `state.md` section 636 (two hashes). **Based on:** docs version 587; 632, 632a, 634, 634a, 635, 635a, 635b, 635c.
 
 ## Read first
 `CLAUDE.md`; `state.md` 635 and 635a (then 632, 634 as needed); `tools/lib/audit/r24-07b2q/HANDOFF.md` and the runner session's own hand-off in `tools/lib/audit/r24-07b2r7/HANDOFF.md` (how to rebuild the data and the scratch copy, the arms, the traps). `node tools/docs-index.js --grep=word` finds a section without reading the file.
@@ -11,7 +11,7 @@ MLB's runner behind the lead tags up about 420 times a season; ours never. Two r
 ## Tell first (pushed before each part is read; a script written after its result was seen is named as such).
 
 ## Parts
-0. **Rebuild** by the hand-offs. Lever off `7aa3cff8`; `hbf` `d6d13505`. `hbm` (with 632's two mends) as 635 built it: its checksum from the hand-off.
+0. **Rebuild** by the hand-offs (the newer one says it hasn't been run from nothing in one go: say what it lacked). Lever off `7aa3cff8` (seed 8 `7bb6f478`); `hbf` `d6d13505`, `b2d7bfc8`; `hbm` `d98c698d`, `833731b3`. **The recorder (`rec49.js`) writes no row for a man on first and none for a runner doubled off: add both on the scratch copy first, and prove on `hbf` that the rows it already wrote are unchanged.** An out on a try is a runner put out at the base ahead or past it; a runner doubled off is no try (635b, 635c).
 1. **The rule, on the scratch copy, as an arm of its own on `hbf` (call it `hbr`), with no new number:**
    - **The defense:** as today it throws at the lead runner when it would today. **When it wouldn't throw at him (he has too much to spare) and a runner behind is going, it throws at the runner behind.** When nobody behind goes, as today.
    - **The runner behind** (from second with a man on third; from second and from first with the bases full; from first with a man on third or second): he goes only if the lead goes. **If the throw is for the lead, he has until that throw could be turned back at him:** the game's own seconds for a throw that is cut and sent on to his base, if the game has them (read `ball.js` whole: the throw's seconds, the cutoff in its comment at line 68, the relay). **If it has no such seconds, say so and stop that branch: don't make a number.** If the throw is for him, he runs the race the game already runs for a lone man at that base, with the same ask (`tagupAsk`) and his own error.

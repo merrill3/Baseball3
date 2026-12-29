@@ -31736,7 +31736,7 @@ By seconds to spare, the same reader on both (so its fault is in both; shapes, n
 
 - **Every row of A1 to A5 and B1 to B8 is within its gate in both arms.** Room under two errors at four seasons: A5 center (51.2 against 45.9, .5), B1 right (1.8), B2 on the ground (1.8). A5 center is with none out, which the mend at third doesn't touch.
 - **The row in the air is missed by both:** 1.8 and 1.4 outs of 100 tries (MLB 3.0, within 1.0). That's left field (634).
-- **Outs at third on tag-ups are far under MLB's:** .6 of 100 tries against 3.7, and .1 against 4.0 with one out. No gate reads it.
+- **(Wrong, struck in 635b: 3.7 and 4.0 count runners doubled off at second; it is 1.9 and 1.4.)** **Outs at third on tag-ups are far under MLB's:** .6 of 100 tries against 3.7, and .1 against 4.0 with one out. No gate reads it.
 - **Runs:** -.046 (.019) a team-game. A check only, not tuned.
 
 **7. No sheet:** the row in the air is missed, and the rule has no size.
@@ -31775,3 +31775,37 @@ By seconds to spare, the same reader on both (so its fault is in both; shapes, n
   2. **Step 7b2r7b, a fresh session (Opus, medium; brief `07b2r7b-nothing-fitted.md`, report 636).**
   3. **The two mends wait** for third's outs to be settled; home by speed may go in a sheet alone if the pair is real.
 - **Told, for 636 (before it is read):** third's outs: the two counts differ by what is counted and 3.7 stands for tag-ups, 2 in 3. The rule with nothing fitted puts right over center over left in ours, 4 in 5; lands within 10 of 100 in ten or more of the fifteen cells, 1 in 3; shows the low at 290 to 320 ft, 1 in 2; a sheet comes of it, 1 in 4.
+
+## 635b. Outs at third on tag-ups: 632's 1.9 and 635's 3.7 side by side. **1.9 is right. 3.7 was a wrong count: 40 of its 83 outs are runners doubled off at second, who never tried for third. The pair is still there, but far smaller** (Dec 29, 2026; `claude/r24-07b2r6`; counts only; `tools/lib/audit/r24-07b2r7/thirdouts.py`, `out/thirdouts.txt`; nothing told first)
+
+- **The same flies in both:** a man on second and nobody on third, an outfielder's catch, under two out, no error, Denver out: 7,246 in three years. No fielding position enters either count, so the glove doesn't matter here.
+- **635 (`both.py`):** an out is any runner who ended out, and each out counts as a try. So a runner caught off second is both a try for third and an out there.
+- **632 (`prep61.py`):** an out is a runner put out at third or past it.
+- **Ours never had the slip:** our recorder writes no row for a runner doubled off. So 635 set two unlike counts side by side.
+
+| Goes of 100, outs of 100 tries (error) [outs] | 2024 | 2025 | 2026 | MLB | `hbf`, 16 seasons | `hbf` 623-6 | `hbm` 623-6 |
+|---|---|---|---|---|---|---|---|
+| All, as 635 | 31.3, 4.0 | 31.8, 3.5 | 30.9, 3.5 | 31.3, 3.7 [83] | | | |
+| **All, as 632** | 30.6, 2.0 | 31.4, 2.3 | 30.2, 1.5 | **30.8, 1.9 (.3) [43]** | 35.3, 1.2 (.1) | 35.5, .9 (.2) | 32.0, .6 (.1) |
+| None out | 38.1, 1.8 | 38.7, 3.0 | 39.8, 2.5 | 38.9, 2.5 (.5) [26] | 38.7, 1.8 (.2) | 39.1, 1.8 | 39.2, 1.2 |
+| **One out** | 26.2, 2.1 | 27.0, 1.7 | 24.6, .5 | **25.9, 1.4 (.3) [17]** | 33.1, .7 (.1) | 33.3, .2 | 27.6, .1 |
+
+- **Which one a gate should read: 632's.** On it MLB's goes are 38.9 with none out (A4 has 39.2) and 25.9 with one out (635 had 26.6). Neither moves a verdict.
+- **Other gates:** the same slip is 2 of 87 outs at home and 7 of 539 on hits. They stand.
+- **A second slip of mine:** 635 set MLB beside `hbm`'s .6 and .1. The game as it was, `hbf`, has .9 and .2 on those seeds, and 1.2 and .7 over sixteen seasons.
+
+**Is the pair real? Yes in his goes, only just in the outs.**
+- **Goes with one out:** 25.9 against 33.1, about ten errors, every year.
+- **Outs with one out:** 1.4 (.3) against .7 (.1), about two errors, and 2026 alone (.5) is under ours. That is about 3 outs a season.
+- **With the mend** the goes come right (27.6) and the outs fall to .1 on four seasons, so about 5 outs a season short.
+- **What this says of +.17 s:** it mends about 100 plays a season and costs about 2 outs a season. It does move the outs the wrong way, so it isn't a full answer. *But the reason the mend was held, MLB out "far more" than ours, was mostly my wrong count.* **My advice: let it go in, with third's outs written down as a known small miss.** The ruling is the architect's.
+
+### 635c. The architect's ruling on 635b: accepted. **Third's outs are 1.9 of 100 tries, as 632 counted; 3.7 counted runners doubled off at second as tries for third. The +.17 s mend may go into the next sheet. The outs it leaves short (about 5 a season) are written down as a known small miss, and with left field they look like one family** (Dec 29, 2026)
+- **Ruling: accepted, merged (counts only; nothing in `js/`).** The session found its own wrong count, marked it in place in 635, and named a second slip (`hbm` set beside MLB where `hbf` belonged).
+- **Told and got (mine, 635a):** 3.7 stands for tag-ups (2 in 3): **wrong.** **My strike of 3.7 in 632a was right, and 635a's taking it back is itself taken back.** *What I did right was to build on neither number until they were side by side; what I did wrong was to lean toward the newer one.*
+- **What is measured (the same 7,246 flies; an out is a runner put out at third or past it):** goes of 100 and outs of 100 tries, MLB 30.8 and 1.9 (.3), `hbf` on sixteen seasons 35.3 and 1.2 (.1). With one out: 25.9 and 1.4 (.3) [17 outs; by year 2.1, 1.7, .5], `hbf` 33.1 and .7 (.1); with the mend on four seasons 27.6 and .1. None out: 38.9 and 2.5, `hbf` 38.7 and 1.8.
+- **Ruled:**
+  1. **The +.17 s mend at third with one out may go into the next sheet:** his goes are off by ten errors every year and it puts them right; his outs are off by two errors and it costs about 2 more a season. **Third's outs on tag-ups are a read row at that sheet's verdict, written down as a known small miss (about 5 a season); no gate reads them today, so none is set aside.**
+  2. **A gate that reads outs on a tag-up reads 632's count** (put out at the base ahead or past it; a runner doubled off is no try).
+  3. 🚩 **One family, named so it isn't mended in three places:** where our runners' tries match MLB's, our outs are too few: left field on hits in the air (2.3 against 9.2), third on tag-ups (1.2 against 1.9; one out .7 against 1.4), and 632's readers couldn't size `sure` or `luck`. **Each is small; together they say the race in our game is surer than MLB's** (a throw's seconds, or what the runner knows, vary less). *Not a cause yet: a direction. The outside question queued on left field's throw is widened to ask it (how much a throw's seconds from glove to bag vary, by field and depth, and whether anyone has measured it).*
+  4. **The runner session has ended** (hand-off `tools/lib/audit/r24-07b2r7/HANDOFF.md`). **7b2r7b goes to a fresh session now.** From the hand-off: our recorder writes no row for a man on first or for a runner doubled off; the trial adds them on the scratch copy before anything is counted.
