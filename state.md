@@ -34507,3 +34507,136 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
 - **654's slope, -.64, is the odd one:** 1.8 errors from the rule's -1.15 alone, ordinary among four.
 - **Told and got** (`plan656b.md`, pushed as `3f6fed78` before the seasons were played): new three near 58, 50 to 67: **yes, 55.7.** All four 60 to 71: **yes, 62.7.** The worth 55 to 62 in every season: **no, 51 to 59;** I had leaned on 651's own 59, which was the highest.
 - **Not verified:** as in 656. 628a's gates were not read, nor how often a man already running is looked at.
+## 652. Step 7b2h9: who takes a ball two can reach, and what a fast batter is worth on a grounder (paper and the bench). **One ft/s of the batter's speed is worth 1.23 hits of 100 low balls in MLB and .30 in ours. `BALL.adapt` hides about 7 tenths of the missing part; at 0 ours is .97. The rest is that over half our infield hits never ask how fast the batter is. On the third baseman: MLB's pitcher lets him have a ball even when he'd get there about a second later; ours never waits** (Dec 29, 2026; `claude/r24-07b2h9`; nothing in `js/`; no candidate, no new seeds; `tools/lib/audit/r24-07b2h9/`, told first in `plan.md`)
+
+**Hits of 100 low balls for each ft/s of the batter's sprint speed** (under 10 degrees, bunts and Denver out; the same 151,066 balls of MLB's both sides; error in brackets, from dealing batters again)
+| One kind of ball | MLB (2024 2025 2026) | Ours, today (`adapt` .7) | `adapt` .35 | `adapt` 0 |
+|---|---|---|---|---|
+| **All hits** | **1.23 (.09)** (1.32 1.15 1.23) | **.30 (.07)** (.34 .31 .25) | .63 (.07) | .97 (.07) |
+| The infield's hits | 1.08 (.06) (1.05 1.06 1.12) | .30 | .63 | .97 |
+| The outfield's hits | .17 (.07) (.26 .11 .13) | 0 | 0 | 0 |
+| All hits, raw | 1.07 (.14) (1.25 .91 1.04) | .03 (.10) | .37 | .72 |
+| Level: hits of 100, all; the infield's | 26.2; 6.0 | 25.7; 6.7 | 25.8 | 25.9 |
+
+*"One kind of ball": the hit's chance from exit speed, launch, direction, side, man on first and outs is taken out first, fitted on other batters. Our played seasons (631 to 634, replayed) say .35 (.06), so the bench is a fair stand-in.*
+*What the counts hold: MLB's infield hits come from `hit_location`, the first man to touch the ball. Those that went off a glove to an outfielder are moved to the outfield, as ours counts them: 9.9 of 1,000 balls by the play's text (651c counts 9.6 on nearly the same balls; 649d's 8.5 was an older cut). A fielder's choice with an error is an error on both sides. Errors aren't hits.*
+
+**Three things to know first**
+1. 🚩 **`adapt` .7 no longer stands.** Session 20 sized it on infield hits of balls in play: MLB .34 a ft/s, the engine of that day 1.2 with no `adapt`. Read again today: MLB **.53 (.03)**, ours **.18**, and with `adapt` at 0 only **.46**. The engine underneath changed; the number stayed.
+2. 🚩 **Setting it to 0 is not the fix.** Slow balls would go past MLB (under 60 mph 4.0 against 2.7) while hard ones stay short (over 98 mph .21 against .54). The total looks near only because the two cancel.
+3. 🚩 **Third base can't be mended on today's ground.** The wait puts third's share right only with the ground's push gone (648); with the push still in, it makes shares worse.
+
+**1. The slope, everywhere** (infield hits, one kind of ball; level in brackets)
+| Who has it | MLB | Today | | Exit speed | MLB | Today | .35 | 0 |
+|---|---|---|---|---|---|---|---|---|
+| Pitcher | 1.77 (12.8) | -.37 (5.0) | | under 60 | 2.68 | 1.31 | 2.74 | 4.02 |
+| Catcher | 1.43, error .97 (11.2) | 41 balls only | | 60-70 | 1.92 | .92 | 1.91 | 2.85 |
+| First | .92 (3.8) | -.05 (5.6) | | 70-80 | 1.43 | .46 | .86 | 1.33 |
+| Second | 1.10 (5.1) | .28 (6.9) | | 80-90 | 1.14 | .31 | .56 | .85 |
+| Third | 1.46 (10.1) | .86 (11.7) | | 90-98 | .77 | .04 | .21 | .38 |
+| Short | 1.56 (7.6) | .49 (9.2) | | 98 up | .54 | .03 | .12 | .21 |
+
+| Launch | MLB | Today | 0 | | Direction | MLB | Today | 0 |
+|---|---|---|---|---|---|---|---|---|
+| -90 to -30 | 2.72 | 1.26 | 3.60 | | -46 to -27 (third) | 1.26 | .58 | 1.58 |
+| -30 to -15 | .97 | .09 | .84 | | -27 to -15 | 1.22 | .56 | 1.53 |
+| -15 to -5 | .88 | .41 | .90 | | -15 to 5 | 1.27 | .26 | 1.2 |
+| -5 to 3 | .84 | .05 | .37 | | 5 to 27 | .90 | .12 | .5 |
+| 3 to 10 | .57 | .01 | .14 | | 27 to 46 (first) | .69 | -.01 | .07 |
+
+- **The spread, slowest tenth of balls by batter speed (25.0 ft/s) to fastest (29.6):** MLB **23.8 to 29.4** hits of 100 (years 24.2 to 30.0, 24.2 to 29.0, 23.1 to 29.2), its infield's 3.8 to 8.8. Ours 25.4 to 26.8, infield's 6.1 to 7.1. Over players of 170 at bats up, infield hits of 100 balls in play, 10th to 90th: MLB 1.0 to 4.2, ours 1.5 to 4.3 (much of ours is luck of the draw).
+- **Side:** right-handed 1.29 (.11), left-handed 1.15 (.13); ours .21, .43.
+- **The outfield's part** sits in the hole between short and third against left-handers (2.6, error .54). It comes from where third stands (part 4).
+- **Seconds to first for each ft/s:** MLB's 90-foot splits -.111, its home-to-first page -.126; ours -.132. The running isn't the fault.
+
+**2. `adapt`'s part**
+- **Why 0 isn't enough.** Of our 6.7 infield hits of 100, only **2.8** come from a throw that raced the batter. **1.0** are knocked down (always a hit) and **2.7** are picked up past the infield (nobody throws). Those 3.7 are the same for the slowest man and the fastest. MLB's hits rise with speed even at 98 mph.
+- **What else moves:** the level hardly (25.7 to 25.9). Double plays not at all (34.0 of 100 chances, MLB 31.8; a ft/s takes off 6.1, MLB 4.6).
+- **Our luck at first is narrow** (`playSd` .07 s). A lever, not a candidate: .25 with `adapt` .35 gives 2.56 2.18 1.59 1.07 .42 .35 by the speed bands above, close to MLB's, **but 2.4 hits of 100 too many.** Nothing I tried gets slope and level together.
+- **Our men take a ball about 11 ft too near home** (middle of outs, ours, MLB: third 107, 118; short 132, 143; second 132, 143; first 105, 118): about .1 s more in hand than MLB's. Making them wait for the easier hop (567's `keep`) lifts the slope to 1.16 at `adapt` 0.
+- **Do MLB's infielders hurry for fast men? It can't be read.** Arm-strength pages list throws by fielder, not batter. The nearest thing: errors rise .17 (.03) of 100 a ft/s, throwing .08 and fielding .09 alike, so no sign that it is the throw. Ours don't rise.
+
+**3. Who has it when two can**
+- **The brief's "fixed list" isn't what the code does** (nor 648's words): `firstStop()` gives the ball to whoever is there first, and the list only breaks ties. Changing the tie-break, or giving it to the better play at first, moves under 1 of 100.
+- **MLB waits for its third baseman.** At the places slow balls are picked up, MLB's shares cross half where, on our legs, third would come 1.24 to 1.28 s after the pitcher (years 1.21 to 1.31). The same reader on our bench, where the true wait is 0, says .30. **So the wait is about .95 s.** At first there is none (.14 to .27 against our own .16 to .20). The catcher takes one from the pitcher only when he is .7 to .9 s sooner.
+- **Where pitcher and third split evenly, MLB:** 30 degrees toward third at 40 to 50 ft from home, 25 at 50 to 60, 18 at 60 to 70, 11 at 70 to 85 (years within about 2). Pitcher and catcher: about 21 ft.
+- **The pitcher's fall** explains little: the wait reads 1.34 behind right-handers, 1.13 behind left-handers.
+
+| Chops at 30-50 mph (share of 100, his hits of 100) | Pitcher | Catcher | Third | First | All hits |
+|---|---|---|---|---|---|
+| **MLB** | 50, 13 | 18, 10 | **17, 48** | 9, 10 | 19.1 (20.9 17.4 19.3) |
+| Today | 49, 4 | 0 | 23, 51 | 23, 3 | 16.0 |
+| No push, 648's men (`F`) | 62, 14 | 19, 8 | 8, 66 | 10, 4 | 16.9 (15.3 16.9 18.2) |
+| **`F` and the wait** | 52, 9 | 19, 8 | **17, 78** | 11, 6 | 20.6 (19.2 20.1 22.2) |
+| ... and third lets go .2 s, .4 s sooner | | | 17, 65; 17, 50 | | 18.3; 15.9 |
+
+- **Shares right, his hits not.** 78 of 100 are hits against 48, yet at 60 to 70 mph he is about right (36, MLB 33). A quicker release that mends the first breaks the second (22 or 14). Nor does a nearer start, earlier break or faster legs mend every speed.
+- **Balls under 70 mph with another man than MLB's:** `F` 14.0 of 100, with the wait 11.0 (MLB's own years differ by 7.0 to 7.8). **On today's ground the wait takes chops from 25.1 to 28.1.** Over 70 mph no rule matters.
+
+**4. The third baseman's start and charge** (positioning pages, 488,000 plate appearances)
+| Nobody on, feet from home | Slowest fifth to fastest | Feet for a ft/s, how the batter hits taken out (years) | 10 25 50 75 90, slowest; fastest |
+|---|---|---|---|
+| Against right-handers | **125 to 120** | -1.4 (.11) (-1.5 -1.2 -1.5) | 120 122 122 128 130; 108 114 122 128 128 |
+| Against left-handers | **131 to 118** | -2.9 (.26) (-2.7 -2.9 -3.1) | 112 125 134 139 143; 89 98 121 134 139 |
+
+- **Only third does this.** First moves .3 to .6 ft, short and second under .2. Ours: nobody moves. With his bunts taken out too it is -.8 and -2.0: part is the bunt. It hardly changes with outs (-2.4 -2.0 -1.9), and is less with men on past first (-.9, -1.4).
+- **Worth:** 1.4 ft is about half of a ft/s on a slow roller, a fifth on a hard grounder.
+- **Put on our bench with `adapt` 0:** third's own slope falls from 2.15 to **1.26** (MLB 1.45), short's and second's stay, the outfield's hits go from 0 to **.20** (MLB .17), all hits **1.02**. **With `adapt` left at .7 it only makes third worse** (.86 to 0), so the two go together.
+- **What his pick-up feet ask for (30 to 50 mph; MLB 48 60 79 94 103):** ours with the wait 60 68 76 84 89. The middle is right and both ends are short, so the thing missing is *spread* (sometimes well in, sometimes back), more than one nearer start.
+
+**5. What cancels**
+- **`adapt` against the hits nobody races:** together they keep the level right while the batter's speed disappears.
+- **At `adapt` 0, slow balls too steep against hard balls too flat:** a total of .97 that looks nearer than it is.
+- **Narrow luck at first against taking the ball too near home:** one makes slow balls steep, the other flattens every ball.
+- **Third's missing balls against his too many hits:** under `F` the total is only 2 short with 8 balls where MLB has 17.
+- **By fielder:** first, second, short and third have 1.6 to 1.8 too many infield hits of 100 each, the pitcher and catcher 8 too few.
+- **Carried from 648:** the push against quick men; heavy braking against height.
+- **Left out:** batters with no speed .2 of 100 balls; batters under 50 timed runs 7.7, and dropping them changes nothing (1.24 to 1.29).
+- **Hidden bunts: none.** Bat speed on slow chops is the same in every fifth of batter speed, and swings of 55 mph up give the same slope (3.15 against 3.12). **The same batter** in a faster year against a slower one: the infield's 1.57 (.19).
+
+**6. The verdict: what a build would need. No candidate.**
+| | Number | State |
+|---|---|---|
+| Slope by exit speed and fielder, to aim at | part 1 | **Measured** |
+| Seconds to first for a ft/s | -.111 to -.126 | **Measured** |
+| Third's place by the batter's speed and side | part 4 | **Measured** |
+| How much infielders make up on a fast man | .35 fits only beside a wide luck | **Missing** |
+| The spread of the play at first | .25 s, 2.4 hits too many | **Fitted, doesn't hold** |
+| Balls knocked down or picked up past the infield: when is there still a throw | now never | **Missing: the largest gap on hard balls** |
+| Why MLB takes a ball 11 ft further out | the feet are measured | **Cause missing** |
+| The pitcher's wait for third | .95 s, on our legs | **Fitted**; needs the push gone |
+| Pitcher's and catcher's first step (648) | | **Missing** |
+| Third's hits on the softest chops (78, MLB 48) | | **Missing** |
+
+**Told and got** (`plan.md`; 648a's four first)
+| 648a told | Got |
+|---|---|
+| Our slope is under two thirds of MLB's | **Right**: a quarter |
+| `adapt` at 0 puts chops within .5 of 3.3 | **Wrong**: 4.5, past it (.35 gives 3.15) |
+| Pitcher and third: "who gets there first" gives MLB's split within 5 | **Wrong**: he waits about .95 s |
+| Third 3 ft or more nearer for the fastest fifth | **Right**: 5.3 and 13.3 |
+
+- **Mine, right:** MLB's slope raw and within a kind; the outfield within .2 of nothing; the sides; bench against seasons; seconds to first; the level hardly moves; .7 doesn't stand; the wait's share and hits; bunts and missing speeds; third against right-handers; third's slope falls when he moves (to 1.26, further than my 1.5).
+- **Mine, wrong:** ours .4 to .6 (.30); `adapt` .35 near MLB (.63) and 0 past it (.97); hard balls worth near nothing (.54); pitcher the shallowest (the steepest); first under .8 (.92); third and short 2 to 2.5 (1.5); "better play" would help (no); third v left-handers 4 to 7 ft (13).
+
+**Decisions I made** (all Claude's defaults; none touches the game)
+- Slopes read within one kind of ball, since fast batters hit other balls than slow ones; raw printed beside.
+- Off-glove hits moved to the outfield on MLB's side, so both sides count alike.
+- Extra levers beyond the brief (`playSd`, `keep`, third's place, quicker release), told before each was read: `adapt` alone left a question open.
+- Seeds 631 to 634 replayed because the kept rows lack the batter's speed. No new seed opened.
+
+**Corrected after the report** (the architect's note, 651c): the tables by fielder first gave MLB's off-glove balls to the man who touched them, while their hits were already the outfield's. Read again with every ball given to who ended with it, both sides (`one-ended.txt`, `who-ended.txt`, `gap-ended.txt`): slopes by fielder move .04 at most, levels .1, shares of chops under 80 mph .1, the wait not at all. **No finding changes.** The tables above keep the first reading. Ours loses 17.6 of 1,000 low balls past a glove to an outfielder, MLB 9.6 (651c's count, not mine).
+
+**Not verified**
+- 🚩 **The .95 s wait is read through our fielders' legs and starts.** If those are off, so is it.
+- Pitchers' and catchers' places are marks set by hand (648), not tracked.
+- One toss a ball (two on chops). A slope's own error is .07 to .09, so gaps under .15 aren't firm.
+- `playSd`, `keep` and the release are levers, only tried on the bench.
+- Session 20's .34 came from a page I didn't fetch again; I rebuilt its measure from play data (its level by speed is close, 2.1 and 2.5 then, 2.1 and 2.9 now).
+- `test.js`, `gametest` and `boot-check` weren't run: nothing in `js/` or `tools/tests` changed. The control against 648 agrees: chop hits a season MLB 1,012 (648 had 1,009), ours 707 (710).
+
+**Reading it again:** `HANDOFF.md` in the folder has the order of the scripts. **Context at the end:** summarized once on the way, at roughly 200,000 tokens (my estimate); no hand-off was needed.
+
+**What I'd do next (suggested, not decided):** a paper step on **what becomes of a ball knocked down or picked up past the infield** (how often MLB still throws, and gets the man, by the batter's speed). It is the gap that keeps hard balls flat, and `adapt` can't be sized until it is filled. Third's place by the batter's speed is ready to build with it.
+
+**Branch:** `claude/r24-07b2h9`. **Next prompt:** the architect's, after it rules on this section.

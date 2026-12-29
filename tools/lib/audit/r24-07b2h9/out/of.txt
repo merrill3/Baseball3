@@ -1,0 +1,6 @@
+off a glove to an outfielder   0.99 of 100, slope -0.02 (0.02), by year  0.05 (0.04) -0.03 (0.04) -0.08 (0.04)
+through untouched              19.17 of 100, slope  0.19 (0.07), by year  0.23 (0.10)  0.14 (0.13)  0.20 (0.09)
+hits and errors                28.42 of 100, slope  1.41 (0.09), by year  1.58 (0.13)  1.21 (0.16)  1.45 (0.14)
+through untouched, by direction, minus toward third: -46 to -27  0.03 (0.14) -27 to -15  0.53 (0.18) -15 to -5 -0.10 (0.19) -5 to 5  0.41 (0.20) 5 to 15 -0.38 (0.22) 15 to 27  0.29 (0.16) 27 to 46  0.48 (0.15)
+  right-handed batters -46 to -27  0.18 (0.13) -27 to -15  0.13 (0.18) -15 to -5  0.05 (0.25) -5 to 5  0.01 (0.27) 5 to 15  0.11 (0.22) 15 to 27  0.10 (0.35) 27 to 46  0.79 (0.38)
+  left-handed batters -46 to -27 -1.37 (0.57) -27 to -15  2.60 (0.54) -15 to -5 -0.47 (0.27) -5 to 5  1.01 (0.31) 5 to 15 -0.80 (0.31) 15 to 27  0.36 (0.16) 27 to 46  0.41 (0.16)

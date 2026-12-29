@@ -1,0 +1,17 @@
+balls without a speed 267 of 151066 | hits of 100: without 15.4, with 26.2; infield hits 3.0 6.0
+runs behind a batter's speed, by ball, 10 25 50 75 90: 60 108 163 212 247 | balls by batters of under 10, 30, 50 runs, of 100: 0.4 3.2 7.7
+slope, batters of 0 runs or more: hits  1.23 (0.09) infield  1.08 (0.06) n 150773
+slope, batters of 30 runs or more: hits  1.24 (0.08) infield  1.08 (0.06) n 145951
+slope, batters of 100 runs or more: hits  1.25 (0.09) infield  1.05 (0.07) n 117539
+slope, batters of 150 runs or more: hits  1.29 (0.12) infield  1.08 (0.09) n 86806
+
+slow chops (under -30, under 70 mph): bat speed read of 100, and 10 25 50 75 90 of it; under 50 mph of 100
+  slowest fifth  n 2008, read 97.2, 57 64 69 73 77, under 50 mph 6.0; by year 4.5 6.5 6.9
+  middle         n 6153, read 96.6, 57 64 69 73 77, under 50 mph 5.6; by year 5.6 4.9 6.2
+  fastest fifth  n 2400, read 96.8, 57 64 69 73 77, under 50 mph 5.2; by year 4.5 5.0 6.0
+  the slope on them: all  3.12 (0.27); swings of 55 mph or more  3.15 (0.27) (n 9358); by year  2.91 (0.47)  3.01 (0.49)  3.52 (0.40)
+  hits of 100 for the fastest fifth: all 26.0, swings of 55 up 26.3, slower or unread 23.5
+
+bunts left out by the text: 1271 a season; hits of 100 30; of the fastest fifth 480 a season
+the same batter, a faster year against a slower one: infield hits 1.57 (0.19) a ft/s (813 batter-seasons; his speed moves 0.28 sd)
+the same batter, a faster year against a slower one: all hits 0.82 (0.30) a ft/s (813 batter-seasons; his speed moves 0.28 sd)
