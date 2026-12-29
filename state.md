@@ -33814,3 +33814,120 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
 - **Told (644b) and got:** the catcher's hits under half MLB's, 3 in 5: **right** (1 against 9 to 12). Filled-in records under 5 of 100, 3 in 5: **right** (none). The coupled 17 mm near "no push", 4 in 5: **wrong** on the field. The plate shows in high chops' hits, 2 in 5: **half** (+7.1 with an error of 3.0 at 70 mph up; about 8 hits a season). 2.5 of 4. *I was surest where I was wrong: I took one ball's arithmetic for the field's.*
 - **Ruled.** (1) No candidate for the chop; seeds 561 to 566 stay unspent. (2) **Step 7b2h9, paper and the bench** (brief `07b2h9-who-yields-and-hurry.md`, report 652): the slope on the batter's speed on every grounder and `adapt`'s part in it; who has a ball two can reach; third's start and charge. Queued behind 7b2f9. (3) **Outside question 23** (`gemini/weak-chop-who-and-how-fast.md`: catcher's and pitcher's times, who yields, no-throw hits, the height's spread), held. (4) `adapt` (.7) is Claude's default from Session 20, not an owner's choice: a paper may read it at other values.
 - **Told, for 652:** on all grounders our slope is under two thirds of MLB's, 3 in 5; with `adapt` at 0 the chops' slope comes within .5 of MLB's 3.3, 2 in 5; MLB's split between pitcher and third at the same place is "who gets there first" within 5 of 100, 2 in 5; MLB's third stands 3 ft or more nearer for the fastest fifth of batters, 3 in 5.
+
+## 651. Step 7b2f9: Savant's two records, the outside answer's tests (paper). **The tracked place is the true one, for outs and hits: about 97 and 95 of 100 sure. Today's legs reach about 8 to 10 of 1,000 low balls too many, give or take 3: a little under 633a's 12 to 13. In the game it doesn't show, because our infielders stand more scattered than MLB's, and that hides it** (Dec 29, 2026; `claude/r24-07b2f9`; nothing in `js/`; no candidate; `tools/lib/audit/r24-07b2f9b/`, told first in `plan.md`)
+*The folder ends in `b` because `r24-07b2f9/` holds 633's scripts. "Through" is of 1,000 low balls; minus means ours lets too few through (reaches too many). Errors are in brackets, the larger of games and seasons.*
+
+**Verdict**
+1. **Everything tracked stands, and firmer.** Joined afresh, the bat's own prediction fits the tracked place better in 16 of 16 rows. The parks' lean and the pull toward the fielder's usual spot are both in the written place. *97 and 95 are my judgment, not a count.*
+2. **Tracked's own error is 2.1 degrees on outs and 1.8 on hits,** hardly more than the 15 ft square alone (1.9, 2.0). So 633's price stands, and 631's "95 and 90 of 100" lose nothing to it.
+3. 🚩 **The level is -8.1 (1.4) on every low ball, -10.5 (1.1) on ground balls under 7 degrees,** by a ruler that never asks who is charged. **It hangs on one number we don't have from outside: how scattered MLB's infielders really stand.** With 621's it is -8; with a scatter a bit too wide, -2.
+4. 🚩 **Today's own seasons read +3.2 (.9) by the same ruler.** Legs too long and men too scattered cancel. Mend either alone and the game moves by 8 to 11 of 1,000.
+5. 🚩 **The grid ruling in 647b is wrong:** a square's number is its corner, not its middle. The shift we have always used (+7, -6.5) is right, so no number moves.
+
+**1. Park by park** (`parks.py`)
+| True spread between the 30 parks, degrees | 2024 | 2025 | 2026 | Kept to the next year (r) |
+|---|---|---|---|---|
+| Written less tracked (chance .14 to .15) | .52 | .52 | .55 | .72, .72 |
+| Tracked less the bat | .19 | .28 | .28 | .49, .57 |
+| Written less the bat | .57 | .54 | .55 | .71, .71 |
+- Beyond all 200 chance deals. A park's lean goes with written less the bat (r .89), not tracked less the bat (-.26). **It is the written record's.**
+- It is small beside the fault every park shares: right-handers' balls to second lean +5.0 to +6.8 (10th to 90th park), to third +2.5 to +4.5.
+
+**2. Three records in one cell** (`three.py`)
+| Own error, degrees | Outs | Hits |
+|---|---|---|
+| Tracked (2024 2025 2026) | **2.08** (.06): 2.08 2.07 2.06 | **1.81** (.09): 1.83 1.92 1.71 |
+| The square alone | 1.88 | 1.98 |
+| Written | 3.85 (.02) | 3.56 (.05) |
+- It falls with depth as a square's would: 3.7 at 60 to 100 ft, 2.1, 1.95, 1.8 at 140 to 160 (the square: 2.8 2.2 1.9 1.7). The outside answer's 4.0 mixes in the balls' own spread.
+- *Controls:* a planted 2.5 came back within .1; seven of eight planted rows met the .3 mark and one missed (.34).
+- The plan's mark for pricing the made-up world again was 1 degree over the square. The most is .2 overall, so **it wasn't worked again.**
+
+**3. The map and the grid** (`map3.py`, `grid.py`)
+- Formula: atan2(hc_x - 126, 205 - hc_y), 2.375 ft a unit, no .75. Fitted on 54,876 outfield catches (2026's 27,712 the same): shift -.4 and +.2 ft, scales 1.009 and 1.007, turn .02 degrees. **On the infield it removes .1 to .2 degree:** second v right +5.9 to +5.8, third +3.5 to +3.3. A map for each park does no better.
+- Written keeps only .74 .84 .85 .70 (third, short, second, first) of a ball's distance from the man's usual spot: it is drawn toward him.
+- **The grid:** numbers run 15k + 8 across and 15k + 7 deep. Savant's own positioning pages sit +6.9 (.1), -6.3 (.1) ft off them over 983 man-seasons; the outfield map says +7.4, -6.7. Second basemen and shortstops share a square that must straddle second base.
+
+**4. The join** (`join651.py`, `keep.py`, `old4.py`)
+- **A better key is open:** Savant serves the same plays by batter. Also mended: a ball at exactly .5 mph is listed at either whole number; its April holds March; its errors hold a fielder's choice with an error.
+- **It keeps 95.9 of 100 infield plays (96.0 95.8 95.9), the old one 51.8.** The old kept least of hits at 95 mph up (39 to 47). Hit pairs over 25 degrees apart: 1.26 of 100 before, **.09** now.
+- **No average of 631, 633 or 540 moves by .5 degree.** Written less tracked, old, then weighed back, then new:
+
+| | Third | Short | Second | First |
+|---|---|---|---|---|
+| Outs, right-handers | +3.5 +3.5 +3.5 | +.6 +.6 +.5 | +5.9 +5.9 +5.9 | +1.8 +1.8 +1.9 |
+| Outs, left-handers (all three alike) | -.1 | -1.6 | +3.6 | -.4 |
+- Hits through: +1.53 +1.53 +1.59. **What moves is their spread: sd 6.0 to 4.4** (10 25 50 75 90: -3.5 -1.2 1.4 4.2 7.2).
+- **How much better the bat fits tracked than written** (errors .02 to .04): outs +.12 +.22 +.18 +.07 v right (third short second first), +.26 +.12 +.32 +.13 v left; hits +.18 +.12 +.13 +.25, +.05 +.16 +.21 +.12. Hits by year: right .27 .26 .30, left .24 .25 .22.
+
+**5. Balls on nobody's list** (`none5.py`, `left7.py`)
+- Of 1,000 low balls **107 (107.9 107.4 106.2)**: the pitcher's 65.8, the catcher's 5.6, bunts 11.0, infielders' own 6.0, **hits through 18.5 (18.0 19.6 18.1).** Filled-in records: 35 balls in all. None is on an outfielder's list (the outside answer said so).
+- **The missing hits are liners that clear the infield:** at 8 to 10 degrees 29 of 100 are off the list at 95 mph, 50 at 105, 64 at 110 up; under 7 degrees 3 to 5 at any speed. Counting ours and not MLB's adds 7 to 13.
+- On MLB's mix of speeds, ours and MLB's of 1,000: pitcher's outs 56.0 and 59.1; **his hits and errors 11.3 and 5.1; the catcher 5.8 and .6;** third 185 and 165; first 124 and 131; second 208 and 216; short 217 and 224.
+
+**6. Who is charged with a hit** (`charge6.py`)
+| Named rightly, of 100 | Third or short | Short or second | Second or first |
+|---|---|---|---|
+| Nearest by angle | 75 | 79 | 65 |
+| **Nearest by feet to the ball's line** | **80** | **79** | **81** |
+| Our fielders' clock, throw in | 74 | 79 | 62 |
+| Savant's own success rate, as learned | 46 | 76 | 43 |
+- Feet is best but isn't the rule: were it, it would score 88. **No rule gives the 42:** MLB now charges second on 45 of 100 there (92 with a man on first, 37 without); feet says 90.
+
+**7. Our seasons on Savant's grid** (`seas7.py`, `dir7.py`; seeds 631 to 634)
+- 🚩 **My first reading was +4.6 and wrong:** our missing-type liners were counted and MLB's weren't (633's survivors' fault the other way about). Named, mended, and given its own control (met: -.6). *So everything below was read after that, not blind.*
+- **From each man's own start, ground balls under 7 degrees, the level turns on who we charge:** feet -3.9, angle -3.1, clock -4.5, a rule fitted to MLB's shares -7.6, MLB's own shares dealt -9.3. Charging one side by another rule makes -4 to -4.5 out of nothing.
+- 🚩 **Squares turn unlike scatter into a false level:** the same legs with a tighter scatter read -2.7 (.9) exact and -8.2 on squares. With the two scatters set alike (the fitted rule): **-10.4 (1.6); -11.6 -7.3 -12.2.** Third -5.5, short -13.2, second -12.6, first -9.6 of 1,000 of their own.
+- **So the main reading asks nobody who was charged** (batter's side, first held, speed, launch, 3 degrees of direction):
+
+| Our legs, with our men scattered as | Under 10 degrees | Under 7 |
+|---|---|---|
+| **621's leftover for MLB** | **-8.1 (1.4): -9.4 -6.3 -8.6** | **-10.5 (1.1): -12.1 -8.3 -11.1** |
+| MLB's listed starts in all (a bit too wide) | -2.3 (1.0): -3.5 -.5 -2.8 | -4.4 (1.2) |
+| Today's 7.5 ft | +3.2 (.9): +1.8 +5.0 +2.8 | +.8 (1.2) |
+- The first row by speed: under 80 mph -9.3, 80 to 90 -11.2, 90 to 98 -15.1, **98 up -.6.** Man on first -8.8, none -7.9. Right -6.9, left -9.7.
+- *Controls:* men starting .06 s later read +4.4 exact and +4.4 on squares. Ours against ours first missed its mark (+2.3 against 1.5); one season against the rest has an sd of 2.6, and seeds 607 to 610 against these read 0. Tracked's extra error put on ours moves it .2.
+- **The shape by feet from the man to the ball's line** (scatter set alike, `out/cells-like.txt`): at 98 mph up ours lets more through close to the man (third +5 to +7 of 100, short +2 to +4, second +3 to +4, first +9 to +10), and at 90 to 98 fewer through 10 to 20 ft toward first from third (-7, -8) and past 25 ft toward third from second (-10).
+- **Outs by the way he goes** (`cells7.py`; written after the level was seen, nothing told). To the sides, ours less MLB's of 100: 30 to 45 ft with 1.4 to 1.8 s **+16 to +20**; within 10 ft with 1.0 to 1.8 s **-8 to -11.** 🚩 *In and back can't be read:* a hit has no meeting point, so it is put level with the man, and only outs lie truly in or back.
+- First base with a man held stands wrong: ours at 39.4 to 40.5 degrees and 90 to 93 ft, MLB 43.4 to 43.7 and 88. The other men's middles are within about 1 degree and 1.5 ft.
+
+**8. For the reach to be opened again**
+- **The owner's OK:** a new try in `js/` is theirs to allow.
+- Legs and scatter changed together, and hard balls at the man mended with the wide ones.
+- A size for MLB's scatter from outside this fit. *On balls they had, ours at 621's is tighter than MLB's at short and second, and the widest arm is a bit wide, so the truth lies between.*
+- Gates on the charge-free ruler with the liners in; no gate on cells between second and first. First base's held spot put right.
+
+**What cancels**
+- **Legs too long (-8 to -10) against men too scattered (+11).** The largest.
+- **Hard balls leaking at the man against wide ones reached too often.** At 98 mph up the sum is -.6.
+- **The liners off the list against the charging rule:** together they made +4.6 look sound.
+- **Squares on outs against squares on hits** (633).
+- **The pitcher's too many hits against his too few outs;** the catcher's extra plays beside them.
+- **Starts at release against contact:** not read. The main ruler doesn't use MLB's starts, but 621's scatter comes from them.
+
+**Told and got**
+| Told | Got |
+|---|---|
+| Join 95 up; wrong pairs under .5; no row moves .5; bat 16 of 16 | Right, all four |
+| Parks spread .8 to 1.5; keep r over .6; tracked less bat under .4 | **Wrong (.5)**; right; right |
+| Tracked's error 1.8 to 2.6 on outs, falls with depth; 2 to 3.5 on hits | Right; **a little under (1.8)** |
+| The map takes under a third | Right |
+| 130 to 190 on nobody's list, bunts out; mostly pitcher and catcher | **Wrong (96)**; right |
+| Under 10 of 100 hits through are off it; most on an outfielder's | Right (9.7); **wrong, none** |
+| Feet best, over 80; second charged more with a man held | Two pairs of three, 79 to 81; right |
+| Level -7 to -14, middle -10; known difference met | Right on the sound rulers, **wrong from the start by feet (-3.9)**; right |
+| Charging moves it 1 to 4 | **Wrong: 5 to 6** |
+| 621's scatter -8 to -13; today's -2 to -6 | Right; **wrong, +3.2** |
+| Scatter alike: from the start -8 to -13, by direction 4 to 9 above | Right, both |
+| *Yours (647b):* parks differ and keep their lean | Right |
+| *Yours:* tracked's error over 2.5 | **Wrong** (2.1, 1.8) |
+| *Yours:* unlisted balls hold half the "too many through" | Not shown: big enough (7 to 13), but the old bench wasn't rerun |
+| *Yours:* level 8 to 16 | Right, at its edge |
+
+**Decisions, all Claude's default:** (1) the join by batter, and its 25 degree cut; (2) each record's error from the three together, not the outside answer's formula, because the bat's prediction is shrunk; (3) under 7 degrees as a second reading, where few balls are off the list; (4) the charge-free ruler as the main one, because the charging rule isn't known; (5) scatter arms from 621 and from MLB's listed starts; (6) seeds 607 to 610, spent before, to settle one control.
+**Not verified:** MLB's true scatter, which moves the level between -2 and -8. Savant's charging rule. Starts at release. 5.0 of 100 low balls in the main ruler stand on written places, and 7.3 are the pitcher's and catcher's. The price of 633 on the old bench wasn't rerun, nor `P0`, `Q0`, `N1` on the new ruler. **The two levels aren't the same reading:** 633a's 12 to 13 has a bench price in it, mine none; its raw -9.3 and my -8.1 agree.
+**Checks:** `gametest.js 1000 7` on the scratch copy with the working arm and my recorder: `8044a012`, all checks passed. `node tools/test.js` and `boot-check.js` not run (nothing in `js/` or `tools/tests` changed). **New seeds: none.** The context reached about 248,000 tokens once and was summarized there; the measuring was then done but for one cut, and the writing followed at about 130,000.
+**How to read it again:** `tools/lib/audit/r24-07b2f9b/HANDOFF.md`.
+**What I'd do (your ruling):** no new point for the reach yet. First, on paper, MLB's infield scatter from a source that isn't this fit, since the whole level hangs on it.
+**Branch:** `claude/r24-07b2f9`. **Prompt for the next session:** *"Read `state.md` 651 and its ruling. Do only what the architect's next brief names; nothing in `js/` without it."*
