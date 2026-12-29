@@ -1,0 +1,338 @@
+weights {(3.0, 'e'): 1.56, (3.0, 'h'): 1.18, (3.0, 'o'): 1.35, (4.0, 'e'): 1.55, (4.0, 'h'): 1.24, (4.0, 'o'): 1.44, (5.0, 'e'): 1.54, (5.0, 'h'): 1.2, (5.0, 'o'): 1.44, (6.0, 'e'): 1.63, (6.0, 'h'): 1.25, (6.0, 'o'): 1.58}
+
+===== FUMBLES, first, second, third and short together =====
+
+by exit speed  (of 1,000; one error; years or seeds; MLB then ours)
+  0 to 70            MLB  11.8 (0.8) [12 12 12]           ours  15.1 (0.8) [16 14 15 15]
+  70 to 80           MLB  13.5 (0.8) [14 12 14]           ours  14.9 (1.1) [12 16 17 15]
+  80 to 90           MLB  16.4 (1.4) [17 14 18]           ours  15.9 (0.7) [17 15 15 17]
+  90 to 95           MLB  17.2 (1.2) [19 18 15]           ours  15.6 (0.9) [16 14 18 14]
+  95 to 100          MLB  19.8 (1.1) [18 20 21]           ours  17.0 (0.9) [18 15 17 18]
+  100 to 105         MLB  18.1 (1.1) [19 17 18]           ours  17.2 (1.7) [19 18 19 12]
+  105 to 130         MLB  18.7 (1.6) [21 17 18]           ours  19.1 (1.5) [20 19 21 16]
+
+by exit speed, 1B  (of 1,000; one error; years or seeds; MLB then ours)
+  0 to 80            MLB  12.1 (1.2) [11 13 12]           ours  16.5 (1.2) [14 16 18 19]
+  80 to 95           MLB  14.4 (1.8) [18 13 12]           ours  16.5 (3.2) [23 7 18 18]
+  95 to 105          MLB  13.2 (2.1) [9 16 14]            ours  18.5 (2.2) [21 20 15 20]
+  105 to 130         MLB  15.1 (4.5) [14 14 18]           ours  23.3 (5.9) [24 20 30 19]
+
+by exit speed, 2B  (of 1,000; one error; years or seeds; MLB then ours)
+  0 to 80            MLB  10.1 (1.1) [12 10 9]            ours  14.7 (1.2) [16 13 14 15]
+  80 to 95           MLB  11.9 (1.2) [12 14 10]           ours  15.3 (1.2) [18 13 16 14]
+  95 to 105          MLB  14.4 (1.2) [15 15 14]           ours  16.7 (1.2) [15 17 20 15]
+  105 to 130         MLB  14.3 (2.3) [14 16 13]           ours  17.4 (2.2) [21 14 19 15]
+
+by exit speed, 3B  (of 1,000; one error; years or seeds; MLB then ours)
+  0 to 80            MLB  13.0 (1.0) [11 14 14]           ours  14.3 (0.9) [13 15 16 13]
+  80 to 95           MLB  24.4 (2.0) [26 21 27]           ours  16.1 (1.4) [12 16 19 17]
+  95 to 105          MLB  28.5 (2.1) [31 29 24]           ours  17.0 (1.8) [17 18 17 16]
+  105 to 130         MLB  24.8 (4.5) [27 24 24]           ours  16.7 (4.4) [20 10 24 13]
+
+by exit speed, SS  (of 1,000; one error; years or seeds; MLB then ours)
+  0 to 80            MLB  15.7 (2.1) [19 12 17]           ours  15.0 (1.1) [14 16 16 13]
+  80 to 95           MLB  15.9 (1.7) [16 13 19]           ours  15.7 (0.9) [15 18 15 15]
+  95 to 105          MLB  20.4 (3.1) [19 16 26]           ours  16.9 (1.7) [21 14 18 14]
+  105 to 130         MLB  21.2 (3.3) [27 16 21]           ours  20.6 (2.4) [19 26 20 18]
+
+by how far he went, feet  (of 1,000; one error; years or seeds; MLB then ours)
+  0 to 5             MLB  19.0 (1.2) [19 17 21]           ours  13.8 (5.6) [18 11 19 8]
+  5 to 10            MLB  20.4 (1.8) [24 17 21]           ours  19.3 (2.4) [18 17 26 16]
+  10 to 15           MLB  17.0 (1.8) [18 14 19]           ours  16.2 (0.8) [15 17 17 16]
+  15 to 20           MLB  16.4 (1.1) [17 15 16]           ours  16.1 (0.8) [18 15 16 15]
+  20 to 30           MLB  15.9 (1.0) [17 16 15]           ours  15.2 (0.5) [16 14 15 16]
+  30 to 99           MLB  13.8 (1.4) [13 13 14]           ours  16.2 (0.8) [16 16 17 15]
+
+by how far, 2B  (of 1,000; one error; years or seeds; MLB then ours)
+  0 to 8             MLB  11.9 (1.5) [12 11 12]           ours   9.5 (5.5) [14 0 22 0]
+  8 to 16            MLB  11.0 (1.4) [14 10 9]            ours  17.4 (2.2) [18 18 23 12]
+  16 to 99           MLB  15.5 (2.0) [17 18 12]           ours  15.3 (0.8) [17 13 15 16]
+
+by how far, 3B  (of 1,000; one error; years or seeds; MLB then ours)
+  0 to 8             MLB  30.6 (2.3) [35 27 30]           ours  18.5 (3.8) [16 20 27 12]
+  8 to 16            MLB  20.5 (2.3) [24 16 22]           ours  16.2 (1.2) [16 14 18 17]
+  16 to 99           MLB  14.5 (1.4) [13 16 14]           ours  14.8 (1.0) [12 16 16 14]
+
+by how far, SS  (of 1,000; one error; years or seeds; MLB then ours)
+  0 to 8             MLB  19.4 (2.5) [21 15 22]           ours  24.0 (11.1) [27 52 14 0]
+  8 to 16            MLB  21.4 (4.7) [21 14 30]           ours  15.2 (1.3) [14 16 19 13]
+  16 to 99           MLB  17.0 (2.3) [18 12 20]           ours  16.5 (0.7) [18 17 16 15]
+
+by which way he went (Savant's word), MLB: toward third is the backhand for second, third and short (all throw right)
+   2B {'In': ' 10.8 (1.7) [12 13 8]', 'Lateral-3B': ' 16.6 (1.7) [19 17 14]', 'Lateral-1B': ' 15.4 (1.6) [18 13 15]'}
+   3B {'In': ' 17.0 (1.4) [17 14 19]', 'Lateral-3B': ' 28.1 (2.8) [31 27 26]', 'Lateral-1B': ' 28.4 (2.3) [33 26 26]'}
+   SS {'In': ' 18.0 (2.7) [19 13 22]', 'Lateral-3B': ' 20.8 (3.1) [24 15 24]', 'Lateral-1B': ' 19.8 (4.6) [18 13 29]'}
+   far only (10 ft or more):
+   2B {'In': ' 11.4 (1.7) [13 13 8]', 'Lateral-3B': ' 18.8 (2.5) [21 18 17]', 'Lateral-1B': ' 18.1 (2.6) [23 16 15]'}
+   3B {'In': ' 14.4 (1.3) [15 12 16]', 'Lateral-3B': ' 21.2 (5.3) [18 22 24]', 'Lateral-1B': ' 20.9 (5.3) [19 31 13]'}
+   SS {'In': ' 18.0 (2.9) [19 12 22]', 'Lateral-3B': ' 17.9 (3.0) [17 17 19]', 'Lateral-1B': ' 19.5 (7.3) [15 10 34]'}
+
+by Savant's own chance that the ball is an out
+
+chance of an out, of 100  (of 1,000; one error; years or seeds; MLB then ours)
+  0 to 0.5           MLB  15.0 (1.8) [16 12 17]           ours       -         
+  0.5 to 0.7         MLB  20.4 (2.9) [26 16 19]           ours       -         
+  0.7 to 0.85        MLB  19.5 (1.3) [20 19 20]           ours       -         
+  0.85 to 0.95       MLB  19.4 (1.5) [21 16 21]           ours       -         
+  0.95 to 1.01       MLB  13.2 (0.8) [13 13 13]           ours       -         
+
+by the batter's speed, ft/s  (of 1,000; one error; years or seeds; MLB then ours)
+  20 to 26           MLB  12.9 (1.1) [13 15 11]           ours  15.9 (1.0) [18 17 13 16]
+  26 to 27           MLB  15.5 (0.8) [17 15 14]           ours  15.2 (0.8) [14 15 17 15]
+  27 to 28           MLB  16.3 (1.3) [17 14 18]           ours  16.3 (0.6) [17 15 18 15]
+  28 to 29           MLB  17.7 (0.8) [18 17 18]           ours  16.2 (0.7) [16 16 17 15]
+  29 to 31           MLB  18.2 (2.0) [21 14 19]           ours  16.0 (1.0) [17 15 16 16]
+
+by the time he had left when he had it (the batter's time to first less the ball's), s  (of 1,000; one error; years or seeds; MLB then ours)
+  -9 to 2            MLB  12.5 (2.3) [15 8 15]            ours  13.9 (2.0) [10 15 17 14]
+  2 to 2.4           MLB  14.2 (1.0) [16 14 13]           ours  16.8 (1.0) [19 17 16 15]
+  2.4 to 2.8         MLB  15.1 (1.5) [15 13 18]           ours  15.1 (0.6) [16 13 15 16]
+  2.8 to 3.2         MLB  20.9 (1.1) [23 19 21]           ours  16.3 (0.6) [16 16 18 15]
+  3.2 to 9           MLB  21.3 (1.3) [23 19 22]           ours  17.1 (0.9) [17 17 19 16]
+
+by our ball's time to him, s  (of 1,000; one error; years or seeds; MLB then ours)
+  0 to 0.9           MLB  13.8 (3.7) [17 7 19]            ours  24.6 (4.3) [31 22 24 21]
+  0.9 to 1.2         MLB  24.1 (3.1) [28 26 18]           ours  16.4 (1.5) [14 15 21 15]
+  1.2 to 1.5         MLB  25.4 (2.6) [27 20 29]           ours  16.3 (0.6) [17 17 17 15]
+  1.5 to 2           MLB  15.5 (0.8) [15 14 17]           ours  15.7 (0.5) [16 15 16 16]
+  2 to 9             MLB  13.0 (1.6) [16 11 11]           ours  15.9 (0.9) [17 15 17 14]
+
+===== WILD THROWS, a throw to first by second, third, short (no fumble; lost the out or on an infield hit) =====
+first the plays he got or lost by an error (no hits), then with every infield hit he fielded in (a floor: on some no throw was made)
+
+-- outs and errors
+
+by length, ft  (of 1,000; one error; years or seeds; MLB then ours)
+  60 to 90           MLB   2.0 (0.4) [1 2 3]              ours   6.6 (0.7) [5 9 7 6]
+  90 to 105          MLB   8.2 (1.2) [8 9 7]              ours   8.3 (0.8) [8 8 10 8]
+  105 to 120         MLB  12.3 (1.2) [12 11 14]           ours  10.8 (0.7) [11 11 11 11]
+  120 to 135         MLB  16.6 (1.3) [17 18 15]           ours  10.4 (0.7) [9 11 11 10]
+  135 to 170         MLB  26.7 (1.8) [25 26 29]           ours  13.9 (1.3) [14 14 15 12]
+
+by the time to spare on our clock, s  (of 1,000; one error; years or seeds; MLB then ours)
+  -9 to -0.3         MLB       -                          ours       -         
+  -0.3 to 0          MLB  16.7 (9.1) [16 32 0]            ours  11.3 (5.0) [8 18 10 9]
+  0 to 0.3           MLB  20.2 (3.5) [22 17 22]           ours  12.0 (2.4) [10 17 12 8]
+  0.3 to 0.6         MLB  20.9 (1.8) [19 19 25]           ours   9.8 (1.2) [12 10 7 11]
+  0.6 to 0.9         MLB  15.8 (1.2) [15 16 15]           ours  10.8 (1.1) [10 12 13 8]
+  0.9 to 1.3         MLB   9.9 (0.8) [10 10 10]           ours   8.8 (0.6) [8 10 10 8]
+  1.3 to 9           MLB   5.5 (0.8) [5 5 6]              ours   8.3 (0.5) [8 9 8 9]
+
+by the angle between his run and the throw (0 toward first, 180 away), 8 ft or more  (of 1,000; one error; years or seeds; MLB then ours)
+  0 to 45            MLB  11.3 (1.0) [12 11 11]           ours   8.6 (0.7) [7 10 8 9]
+  45 to 90           MLB  11.9 (1.0) [13 12 12]           ours   9.5 (0.7) [9 10 11 8]
+  90 to 135          MLB  13.6 (1.3) [11 14 16]           ours   7.6 (0.8) [6 7 10 7]
+  135 to 181         MLB  22.5 (2.8) [22 18 28]           ours  23.7 (3.2) [28 19 29 19]
+
+by how far he went, ft  (of 1,000; one error; years or seeds; MLB then ours)
+  0 to 8             MLB  11.0 (1.0) [11 12 10]           ours  10.9 (2.8) [17 12 9 6]
+  8 to 16            MLB  12.5 (0.9) [13 12 13]           ours   9.9 (0.6) [8 11 11 9]
+  16 to 24           MLB  13.7 (1.1) [13 13 15]           ours   9.3 (0.5) [9 10 9 9]
+  24 to 99           MLB  13.0 (1.2) [12 13 14]           ours   8.6 (0.6) [8 10 10 8]
+
+-- with infield hits
+
+by length, ft  (of 1,000; one error; years or seeds; MLB then ours)
+  60 to 90           MLB   3.9 (0.6) [3 5 4]              ours   6.6 (0.7) [5 9 7 6]
+  90 to 105          MLB  12.8 (1.4) [14 13 11]           ours   8.3 (0.8) [8 8 10 8]
+  105 to 120         MLB  16.1 (1.4) [14 15 19]           ours  10.8 (0.7) [11 11 11 11]
+  120 to 135         MLB  18.4 (1.3) [19 20 17]           ours  10.4 (0.7) [9 11 11 10]
+  135 to 170         MLB  28.4 (1.7) [28 27 30]           ours  13.9 (1.3) [14 14 15 12]
+
+by the time to spare on our clock, s  (of 1,000; one error; years or seeds; MLB then ours)
+  -9 to -0.3         MLB  32.0 (13.9) [18 53 20]          ours       -         
+  -0.3 to 0          MLB  17.5 (6.5) [10 23 19]           ours  11.3 (5.0) [8 18 10 9]
+  0 to 0.3           MLB  25.3 (3.4) [28 22 26]           ours  12.0 (2.4) [10 17 12 8]
+  0.3 to 0.6         MLB  24.8 (2.4) [23 22 30]           ours   9.8 (1.2) [12 10 7 11]
+  0.6 to 0.9         MLB  19.3 (1.2) [19 21 18]           ours  10.8 (1.1) [10 12 13 8]
+  0.9 to 1.3         MLB  12.5 (0.8) [13 12 12]           ours   8.8 (0.6) [8 10 10 8]
+  1.3 to 9           MLB   7.1 (0.8) [7 7 7]              ours   8.3 (0.5) [8 9 8 9]
+
+by the angle between his run and the throw (0 toward first, 180 away), 8 ft or more  (of 1,000; one error; years or seeds; MLB then ours)
+  0 to 45            MLB  15.1 (1.1) [16 15 15]           ours   8.6 (0.7) [7 10 8 9]
+  45 to 90           MLB  16.0 (1.1) [17 16 15]           ours   9.5 (0.7) [9 10 11 8]
+  90 to 135          MLB  17.7 (1.3) [15 19 19]           ours   7.6 (0.8) [6 7 10 7]
+  135 to 181         MLB  23.3 (3.0) [22 19 29]           ours  23.7 (3.2) [28 19 29 19]
+
+by how far he went, ft  (of 1,000; one error; years or seeds; MLB then ours)
+  0 to 8             MLB  11.1 (1.0) [12 11 10]           ours  10.9 (2.8) [17 12 9 6]
+  8 to 16            MLB  14.4 (1.0) [15 14 14]           ours   9.9 (0.6) [8 11 11 9]
+  16 to 24           MLB  16.9 (1.2) [16 17 18]           ours   9.3 (0.5) [9 10 9 9]
+  24 to 99           MLB  20.4 (1.3) [20 20 22]           ours   8.6 (0.6) [8 10 10 8]
+
+by length within a position (outs and errors)
+
+2B  (of 1,000; one error; years or seeds; MLB then ours)
+  60 to 95           MLB   2.6 (0.9) [2 2 4]              ours   6.6 (0.6) [6 8 7 6]
+  95 to 115          MLB   9.2 (1.9) [7 9 11]             ours   9.0 (1.7) [5 12 11 8]
+  115 to 135         MLB   8.7 (5.9) [0 13 13]            ours  21.8 (7.2) [9 28 25 25]
+  135 to 170         MLB       -                          ours       -         
+
+3B  (of 1,000; one error; years or seeds; MLB then ours)
+  60 to 95           MLB   3.7 (3.8) [0 11 0]             ours   5.5 (3.7) [0 16 0 7]
+  95 to 115          MLB  16.7 (3.1) [17 12 22]           ours  10.2 (1.3) [10 8 11 12]
+  115 to 135         MLB  16.6 (1.7) [18 18 13]           ours  10.1 (0.9) [10 11 11 7]
+  135 to 170         MLB  28.4 (2.2) [27 26 33]           ours  12.8 (1.7) [12 12 14 13]
+
+SS  (of 1,000; one error; years or seeds; MLB then ours)
+  60 to 95           MLB   6.0 (3.4) [6 12 0]             ours   6.2 (1.6) [8 10 5 3]
+  95 to 115          MLB  10.1 (1.7) [11 12 8]            ours  10.5 (0.9) [10 9 10 12]
+  115 to 135         MLB  14.4 (1.4) [14 15 14]           ours  10.4 (0.8) [9 12 10 10]
+  135 to 170         MLB  23.5 (3.0) [20 26 24]           ours  15.4 (2.1) [17 18 16 11]
+
+by time to spare within a position (outs and errors; then with infield hits)
+
+2B  (of 1,000; one error; years or seeds; MLB then ours)
+  -9 to 0.2          MLB       -                          ours       -         
+  0.2 to 0.6         MLB   8.9 (2.9) [12 6 9]             ours   6.4 (5.9) [0 24 0 0]
+  0.6 to 1           MLB   5.8 (2.1) [4 4 10]             ours   7.8 (1.4) [6 9 11 5]
+  1 to 9             MLB   2.6 (0.5) [2 3 3]              ours   6.4 (0.5) [5 8 7 6]
+
+2B with hits  (of 1,000; one error; years or seeds; MLB then ours)
+  -9 to 0.2          MLB       -                          ours       -         
+  0.2 to 0.6         MLB  16.1 (3.5) [16 11 21]           ours   6.4 (5.9) [0 24 0 0]
+  0.6 to 1           MLB   8.5 (2.1) [6 7 13]             ours   7.8 (1.4) [6 9 11 5]
+  1 to 9             MLB   4.7 (0.6) [4 5 5]              ours   6.4 (0.5) [5 8 7 6]
+
+3B  (of 1,000; one error; years or seeds; MLB then ours)
+  -9 to 0.2          MLB  28.3 (11.5) [18 50 14]          ours   8.6 (2.9) [3 17 7 7]
+  0.2 to 0.6         MLB  28.5 (5.0) [23 24 38]           ours   9.9 (2.0) [15 7 6 12]
+  0.6 to 1           MLB  19.9 (1.9) [21 17 21]           ours  11.1 (1.1) [10 12 14 9]
+  1 to 9             MLB  17.8 (1.9) [21 17 15]           ours  10.3 (0.9) [10 11 11 9]
+
+3B with hits  (of 1,000; one error; years or seeds; MLB then ours)
+  -9 to 0.2          MLB  30.4 (8.4) [22 47 21]           ours   8.6 (2.9) [3 17 7 7]
+  0.2 to 0.6         MLB  30.5 (4.9) [28 24 40]           ours   9.9 (2.0) [15 7 6 12]
+  0.6 to 1           MLB  24.3 (1.9) [27 22 24]           ours  11.1 (1.1) [10 12 14 9]
+  1 to 9             MLB  19.9 (1.9) [22 19 18]           ours  10.3 (0.9) [10 11 11 9]
+
+SS  (of 1,000; one error; years or seeds; MLB then ours)
+  -9 to 0.2          MLB  12.7 (6.5) [21 0 17]            ours  23.7 (12.7) [25 59 12 0]
+  0.2 to 0.6         MLB  18.9 (2.4) [19 19 19]           ours  10.1 (1.7) [10 7 12 11]
+  0.6 to 1           MLB  15.6 (2.1) [14 20 13]           ours  11.0 (1.0) [10 13 12 9]
+  1 to 9             MLB  10.3 (1.5) [10 10 10]           ours  10.1 (0.7) [10 10 9 11]
+
+SS with hits  (of 1,000; one error; years or seeds; MLB then ours)
+  -9 to 0.2          MLB  16.1 (5.8) [22 4 21]            ours  23.7 (12.7) [25 59 12 0]
+  0.2 to 0.6         MLB  23.7 (2.5) [24 23 25]           ours  10.1 (1.7) [10 7 12 11]
+  0.6 to 1           MLB  17.8 (2.6) [16 23 14]           ours  11.0 (1.0) [10 13 12 9]
+  1 to 9             MLB  11.9 (1.5) [12 12 12]           ours  10.1 (0.7) [10 10 9 11]
+
+===== ALL AT ONCE (logistic; each step's effect on the odds, with one error; every year alone, then together) =====
+
+MLB fumbles
+  const                              -4.24 (0.08)   years -4.12 -4.35 -4.31
+  exit speed, 10 mph over 90         +0.04 (0.05)   years +0.12 +0.07 -0.05
+  exit speed, 10 mph under 90        -0.13 (0.03)   years -0.13 -0.13 -0.13
+  feet he went, 10                   +0.00 (0.05)   years -0.00 +0.08 -0.08
+  came in                            -0.19 (0.06)   years -0.19 -0.15 -0.23
+  backhand                           +0.05 (0.07)   years +0.09 +0.15 -0.08
+  batter 1 ft/s faster               +0.10 (0.03)   years +0.15 +0.05 +0.11
+  third                              +0.58 (0.09)   years +0.56 +0.45 +0.75
+  short                              +0.38 (0.24)   years +0.30 -0.02 +0.80
+  first                              +0.23 (0.10)   years +0.05 +0.33 +0.35
+  a man on first                     +0.36 (0.07)   years +0.28 +0.29 +0.50
+  two out                            -0.19 (0.05)   years -0.25 -0.23 -0.10
+
+our fumbles
+  const                              -4.20 (0.10)   years -4.33 -4.28 -4.03 -4.16
+  exit speed, 10 mph over 90         +0.06 (0.05)   years +0.09 +0.13 +0.10 -0.08
+  exit speed, 10 mph under 90        +0.01 (0.03)   years -0.03 +0.04 +0.05 -0.02
+  feet he went, 10                   -0.02 (0.04)   years +0.05 -0.03 -0.10 -0.01
+  batter 1 ft/s faster               +0.01 (0.02)   years -0.00 +0.00 +0.03 -0.01
+  third                              +0.01 (0.07)   years -0.18 +0.15 +0.05 -0.00
+  short                              +0.01 (0.05)   years +0.02 +0.16 -0.03 -0.09
+  first                              +0.04 (0.07)   years +0.12 -0.03 -0.05 +0.12
+  a man on first                     +0.03 (0.05)   years +0.05 -0.04 +0.03 +0.07
+  a dive                             +0.68 (0.07)   years +0.80 +0.53 +0.71 +0.63
+  Hands (log of the multiplier)      +1.16 (0.09)   years +1.15 +1.05 +1.24 +1.22
+
+MLB wild throws to first (outs and errors)
+  const                              -5.18 (0.15)   years -5.33 -5.36 -5.02
+  length, 10 ft                      +0.29 (0.04)   years +0.24 +0.27 +0.36
+  time to spare, each .1 s less under .8 +0.04 (0.02)   years +0.05 +0.05 +0.03
+  running away from first (angle, 45 deg) +0.12 (0.07)   years +0.03 +0.07 +0.26
+  feet he went, 10                   +0.31 (0.08)   years +0.20 +0.27 +0.47
+  third                              +0.41 (0.25)   years +0.79 +0.64 -0.04
+  short                              +0.18 (0.32)   years +0.53 +0.55 -0.42
+  two out                            +0.01 (0.07)   years -0.04 -0.07 +0.14
+
+MLB wild throws to first (with infield hits)
+  const                              -5.04 (0.11)   years -5.25 -5.04 -4.92
+  length, 10 ft                      +0.18 (0.03)   years +0.13 +0.21 +0.19
+  time to spare, each .1 s less under .8 +0.01 (0.01)   years +0.01 -0.00 +0.01
+  running away from first (angle, 45 deg) +0.12 (0.07)   years +0.08 +0.03 +0.26
+  feet he went, 10                   +0.30 (0.03)   years +0.24 +0.31 +0.36
+  third                              +0.59 (0.20)   years +1.00 +0.42 +0.38
+  short                              +0.31 (0.19)   years +0.64 +0.34 -0.02
+  two out                            +0.11 (0.06)   years +0.06 +0.12 +0.16
+
+our wild throws to first
+  const                              -4.57 (0.14)   years -4.87 -4.24 -4.59 -4.70
+  length, 10 ft                      +0.09 (0.03)   years +0.05 +0.09 +0.13 +0.06
+  time to spare, each .1 s less under .8 +0.00 (0.03)   years +0.00 +0.08 -0.09 +0.01
+  running away from first (angle, 45 deg) +0.06 (0.06)   years +0.15 -0.10 +0.14 +0.08
+  feet he went, 10                   -0.03 (0.05)   years -0.07 -0.11 +0.12 -0.08
+  third                              +0.05 (0.18)   years +0.51 -0.30 -0.06 +0.23
+  short                              +0.11 (0.16)   years +0.50 -0.08 -0.16 +0.36
+  two out                            +0.03 (0.07)   years +0.13 -0.11 +0.09 +0.03
+
+===== IS A WILD THROW (OR A FUMBLE) A HURRIED ONE? The batter's own time to first does not move the ball or the fielder, so it stands alone =====
+
+MLB wild throws to first (outs and errors)
+  const                              -5.14 (0.15)   years -5.29 -5.37 -4.93
+  batter .1 s quicker to first       +0.09 (0.02)   years +0.11 +0.07 +0.08
+  the ball .1 s longer on its way    +0.01 (0.01)   years +0.01 +0.02 -0.00
+  length, 10 ft                      +0.34 (0.04)   years +0.30 +0.31 +0.40
+  feet he went, 10                   +0.35 (0.09)   years +0.26 +0.28 +0.53
+  running away from first (angle, 45 deg) +0.10 (0.07)   years -0.00 +0.06 +0.24
+  third                              +0.32 (0.26)   years +0.65 +0.60 -0.16
+  short                              +0.07 (0.33)   years +0.39 +0.49 -0.54
+
+MLB wild throws to first (with infield hits)
+  const                              -4.95 (0.11)   years -5.14 -4.96 -4.82
+  batter .1 s quicker to first       +0.08 (0.02)   years +0.11 +0.07 +0.07
+  the ball .1 s longer on its way    +0.00 (0.01)   years -0.01 -0.00 +0.01
+  length, 10 ft                      +0.20 (0.03)   years +0.17 +0.23 +0.21
+  feet he went, 10                   +0.31 (0.03)   years +0.27 +0.32 +0.35
+  running away from first (angle, 45 deg) +0.10 (0.07)   years +0.04 +0.01 +0.24
+  third                              +0.49 (0.17)   years +0.85 +0.34 +0.31
+  short                              +0.21 (0.18)   years +0.50 +0.26 -0.10
+
+MLB fumbles, the same
+  const                              -4.04 (0.14)   years -3.84 -4.01 -4.31
+  batter .1 s quicker to first       +0.07 (0.01)   years +0.09 +0.05 +0.07
+  the ball .1 s longer on its way    -0.07 (0.01)   years -0.08 -0.08 -0.05
+  length, 10 ft                      +0.05 (0.03)   years +0.08 +0.08 -0.00
+  feet he went, 10                   +0.07 (0.06)   years +0.09 +0.14 -0.04
+  running away from first (angle, 45 deg) +0.09 (0.04)   years +0.11 +0.02 +0.13
+  third                              +0.17 (0.25)   years -0.01 -0.14 +0.67
+  short                              +0.16 (0.36)   years -0.04 -0.38 +0.82
+
+wild throws to first by the batter's time to first, s (outs and errors; with hits)
+
+outs and errors  (of 1,000; one error; years or seeds; MLB then ours)
+  3.9 to 4.25        MLB  12.2 (1.5) [13 12 12]           ours   8.1 (1.0) [6 11 7 8]
+  4.25 to 4.35       MLB  12.5 (1.3) [10 14 13]           ours   9.4 (0.8) [11 11 8 7]
+  4.35 to 4.45       MLB  15.7 (1.3) [16 14 17]           ours   8.4 (0.8) [7 9 10 7]
+  4.45 to 4.55       MLB  10.5 (1.9) [14 8 11]            ours   9.0 (0.6) [9 10 8 9]
+  4.55 to 4.7        MLB  11.2 (1.5) [9 14 11]            ours  10.3 (0.8) [10 10 12 9]
+  4.7 to 5.2         MLB  12.1 (1.4) [11 11 14]           ours  11.2 (1.1) [9 11 13 12]
+
+with hits  (of 1,000; one error; years or seeds; MLB then ours)
+  3.9 to 4.25        MLB  17.0 (1.6) [18 17 17]           ours   8.1 (1.0) [6 11 7 8]
+  4.25 to 4.35       MLB  15.5 (1.3) [13 16 17]           ours   9.4 (0.8) [11 11 8 7]
+  4.35 to 4.45       MLB  18.9 (1.3) [20 18 19]           ours   8.4 (0.8) [7 9 10 7]
+  4.45 to 4.55       MLB  13.5 (1.8) [17 11 14]           ours   9.0 (0.6) [9 10 8 9]
+  4.55 to 4.7        MLB  14.3 (1.2) [13 16 14]           ours  10.3 (0.8) [10 10 12 9]
+  4.7 to 5.2         MLB  13.5 (1.4) [12 14 16]           ours  11.2 (1.1) [9 11 13 12]
+
+MLB wild throws to first, nobody on (with infield hits)
+  const                              -4.89 (0.16)   years -4.93 -5.20 -4.64
+  batter .1 s quicker to first       +0.09 (0.02)   years +0.12 +0.06 +0.11
+  the ball .1 s longer on its way    +0.02 (0.01)   years +0.01 +0.03 +0.00
+  length, 10 ft                      +0.23 (0.03)   years +0.24 +0.18 +0.27
+  feet he went, 10                   +0.21 (0.04)   years +0.17 +0.20 +0.28
+  running away from first (angle, 45 deg) +0.15 (0.07)   years +0.06 +0.12 +0.29
+  third                              +0.39 (0.21)   years +0.57 +0.54 +0.09
+  short                              +0.12 (0.25)   years +0.21 +0.52 -0.33
