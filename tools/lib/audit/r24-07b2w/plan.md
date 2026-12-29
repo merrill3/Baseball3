@@ -29,3 +29,9 @@ Written and pushed before any part is read. Brief: `docs/overhaul/r24/07b2w-wild
 
 ## Play
 `hbf`, `hbf` + the scale, off, off + the scale: seeds 631 to 634, one season each, `rec638.js`. Each file's sha256 pushed before any is read; read once. 585 to 590 and 627 to 630 are not touched.
+
+## The choice, made before 631 to 634 were played (part 1 read; `out/part1.txt`, `out/old.txt`)
+- MLB, grid at 1 on its own rule pitches: .330, .318, .358 (pooled .335). Rule A comes to .960.
+- Ours at scale 1, computed on `hbf`'s 623 to 626: .3254, .3234, .3413, .3307; mean .3302, sd .0081; .343 is 1.6 sd off, inside two. **So the value is 1.** (.960 is what rule A would have given.)
+- `arms/hbfw.json` is `hbf` with `WP.scale` 1; `arms/offw.json` is that lever alone.
+- `k3`: not played with a change; the reading and MLB's chance are in the report.

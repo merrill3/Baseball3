@@ -1,0 +1,37 @@
+MLB, a team-game
+ year   all WP+PB   on ball four / strike three / hit batter   mid at bat   (joined to a rule pitch)   grid at 1   rule pitches
+ 2024   0.3454 (1678)      0.0216 (105; K 69, W 36, HP 0)        0.3238 (1573)    0.3193 (1551)          0.3300     34.52
+ 2025   0.3422 (1663)      0.0224 (109; K 78, W 31, HP 0)        0.3198 (1554)    0.3160 (1536)          0.3177     35.01
+ 2026   0.3425 (1664)      0.0208 (101; K 69, W 32, HP 0)        0.3217 (1563)    0.3162 (1536)          0.3579     35.41
+ all    0.3434          terminal share 6.3 of 100                     0.3218                               0.3352
+
+RULE A: MLB mid-at-bat WP+PB / grid at 1 on MLB rule pitches = 0.3218 / 0.3352 = 0.9600
+passed balls share: all 0.143, mid at bat 0.134
+MLB actual on rule pitches: in the core (the grid gives 0) 3.0 of 100; no location 0.0
+
+MLB pooled: actual chance per non-core rule pitch, rows depth (deepest first), columns width (over the plate first)
+col       0       1       2       3       4
+row                                        
+0    0.1026  0.1227  0.1566  0.2063  0.2841
+1    0.0201  0.0279  0.0405  0.0584  0.1283
+2    0.0023  0.0056  0.0139  0.0432  0.1128
+3    0.0014  0.0028  0.0040  0.0205  0.0705
+4    0.0034  0.0031  0.0058  0.0177  0.0765
+grid
+        0       1       2       3       4
+0  0.1169  0.1367  0.1673  0.2230  0.3138
+1  0.0266  0.0377  0.0538  0.0703  0.1400
+2  0.0010  0.0055  0.0199  0.0534  0.1284
+3  0.0000  0.0000  0.0040  0.0235  0.0848
+4  0.0033  0.0021  0.0050  0.0201  0.0904
+pitches a team-game by cell
+col      0      1      2      3      4
+row                                   
+0    0.499  0.267  0.181  0.086  0.048
+1    1.036  0.444  0.259  0.100  0.044
+2    2.245  0.888  0.436  0.156  0.053
+3    1.743  1.095  0.619  0.188  0.052
+4    3.123  4.022  2.607  0.715  0.177
+
+k3: batters on by a third strike that got away (K+WP, K+PB), a league-season {2024: 50, 2025: 50, 2026: 50}; eligible dirt third strikes a season 1988; chance 0.0252
+   (any K with WP or PB, the batter moving: 150; all K with WP/PB, batter on or not: 216)
