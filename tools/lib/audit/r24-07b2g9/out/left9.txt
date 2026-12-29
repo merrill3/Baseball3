@@ -1,0 +1,33 @@
+words of the lead: {'led a, in the plane': [9.13, 0, 0], 'led a b c, in the plane': [9.18, -1.77, 3.54], 'led a b c, round the vertical': [11.25, -2.03, 4.93], 'led a b c, in the plane, 3 flatter': [9.18, -1.77, 3.54], 'led a b c, round the vertical, 3 flatter': [11.25, -2.03, 4.93]}
+### MLB's balls more than 5 past the highest the form gives that swing, of 100 touched: by year (error); by pointing to -16 -8 -1 6 14 22; side away to in; front to 17 23 30 38 46; kind; fouls, fair
+  square to its travel                       7.26 7.46 7.53 (0.08) | 9.0 11.0 10.1 8.0 4.6 2.2 0.7 | 3.0 5.9 8.1 9.4 8.5 | 7.5 11.1 10.3 6.0 2.0 0.5 | 11.2 6.9 8.1 5.2 3.3 3.2 | 13.7 1.6
+       those balls: speed over (1.2 bat + .2 pitch) 0.74, other balls over by 5 0.76; climb 3.8 ; 14.2; pointing -5.9 ; 11.4; tilt 33.2 ; 33.3
+  led a, in the plane                        1.81 1.88 1.89 (0.03) | 1.7 2.9 2.7 2.1 1.1 0.6 0.4 | 0.1 0.7 1.6 2.9 3.5 | 1.2 2.5 2.9 1.5 0.6 0.3 | 2.8 1.7 2.3 1.3 0.8 0.7 | 3.3 0.5
+       those balls: speed over (1.2 bat + .2 pitch) 0.70, other balls over by 5 0.75; climb 3.0 ; 12.0; pointing -5.3 ; 7.2; tilt 34.1 ; 33.7
+  led a b c, in the plane                    1.38 1.49 1.55 (0.05) | 1.1 2.1 2.1 1.9 1.1 0.6 0.4 | 0.4 0.9 1.4 2.1 2.1 | 0.7 1.5 2.2 1.5 0.7 0.3 | 2.0 1.2 1.9 1.3 0.8 0.8 | 2.6 0.4
+       those balls: speed over (1.2 bat + .2 pitch) 0.70, other balls over by 5 0.75; climb 4.0 ; 11.7; pointing -3.8 ; 6.8; tilt 33.9 ; 33.8
+  led a b c, round the vertical              2.06 2.19 2.33 (0.08) | 1.0 2.7 3.1 3.2 2.1 1.1 0.5 | 0.7 1.3 2.1 3.1 3.2 | 0.5 1.7 3.3 2.6 1.2 0.3 | 2.9 1.7 2.9 2.1 1.3 1.2 | 3.9 0.6
+       those balls: speed over (1.2 bat + .2 pitch) 0.71, other balls over by 5 0.75; climb 6.7 ; 11.9; pointing -1.7 ; 7.6; tilt 34.9 ; 33.3
+  led a b c, in the plane, 3 flatter         0.46 0.48 0.45 (0.01) | 0.2 0.5 0.7 0.6 0.4 0.2 0.4 | 0.1 0.2 0.4 0.6 0.9 | 0.2 0.3 0.7 0.5 0.3 0.3 | 0.6 0.4 0.7 0.4 0.2 0.2 | 0.8 0.2
+       those balls: speed over (1.2 bat + .2 pitch) 0.67, other balls over by 5 0.75; climb 4.7 ; 11.2; pointing -1.9 ; 6.0; tilt 33.5 ; 33.9
+  led a b c, round the vertical, 3 flatter   0.76 0.78 0.80 (0.01) | 0.2 0.8 1.1 1.2 0.8 0.5 0.4 | 0.1 0.4 0.6 1.1 1.6 | 0.2 0.4 1.2 1.0 0.6 0.3 | 1.0 0.6 1.1 0.7 0.4 0.4 | 1.3 0.3
+       those balls: speed over (1.2 bat + .2 pitch) 0.69, other balls over by 5 0.75; climb 7.2 ; 11.3; pointing -0.1 ; 6.3; tilt 35.7 ; 33.6
+  square, 5 flatter                          2.34 2.50 2.54 (0.06) | 2.3 3.8 3.6 2.9 1.6 0.6 0.3 | 0.2 1.0 2.2 3.8 4.2 | 1.5 3.4 3.7 2.1 0.7 0.3 | 3.8 2.2 3.1 1.7 0.9 0.8 | 4.5 0.6
+       those balls: speed over (1.2 bat + .2 pitch) 0.71, other balls over by 5 0.75; climb 4.3 ; 12.1; pointing -5.1 ; 7.8; tilt 34.1 ; 33.6
+### controls: made-up balls of one form, the tracker's errors on, read by each: out of reach by 5; share over by 0 5 10 the reader's replay gives (truth's own first)
+  truth: square                           6.1 3.2 1.3
+      read by square to its travel           out of reach 0.83 | 6.0 3.0 1.3
+      read by led a b c, in the plane        out of reach 0.19 | 6.7 3.7 1.7
+      read by led a b c, round the vertical  out of reach 0.12 | 6.5 3.5 1.5
+  truth: square, errors doubled           5.7 3.0 1.3
+      read by square to its travel           out of reach 3.21 | 5.4 2.8 1.2
+      read by led a b c, in the plane        out of reach 0.96 | 6.6 3.7 1.8
+      read by led a b c, round the vertical  out of reach 0.95 | 6.3 3.4 1.6
+  truth: led a b c, in the plane          8.4 5.0 2.6
+      read by square to its travel           out of reach 6.34 | 6.5 3.4 1.4
+      read by led a b c, in the plane        out of reach 0.66 | 8.4 4.9 2.5
+      read by led a b c, round the vertical  out of reach 1.05 | 8.1 4.6 2.3
+  truth: led a b c, round the vertical    8.1 4.7 2.2
+      read by square to its travel           out of reach 5.60 | 6.4 3.4 1.4
+      read by led a b c, in the plane        out of reach 0.51 | 8.1 4.7 2.3
+      read by led a b c, round the vertical  out of reach 0.54 | 8.0 4.5 2.1

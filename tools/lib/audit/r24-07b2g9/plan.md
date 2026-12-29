@@ -27,3 +27,4 @@ Paper only, on MLB's own swings. No seasons of ours, nothing in `js/`.
 2. The tracker's errors twice as large put under 4 of 100 out of the square bat's reach by 5 (7 in 10).
 3. What the led bat still can't reach sits on inside pitches (taper) more than elsewhere, 1.5 times or more (5 in 10).
 4. Part 4 with the lead in: fast less slow still +2.5 to +4 at the 99th (8 in 10), and balls over where the bat points the other way appear, 1 to 3 of 100 (MLB 3.7 fast, 2.2 slow) (6 in 10). Part 5: the led bat gives over half of inside's excess among the near ones (5 in 10).
+**Told before one last follow-up (`flat9.py`):** with the lead in, high balls ask about 3 degrees flatter still (seen in `left9.txt`). Does direction allow it? Told: direction with the lead refitted at each flatness is best at 0 to 3 steeper, and 3 flatter costs it 2 to 15 per 1,000 (6 in 10).

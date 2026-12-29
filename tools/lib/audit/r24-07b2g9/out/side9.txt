@@ -1,12 +1,21 @@
 like depth, height, pointing, climb, tilt, hard or soft; inside = .35 ft in and more against -.05 and further out. Each pair inside ; other
+MLB
   against the middle, -.35 to .05    over 0 9.6 ; 11.3 | over 5 6.6 ; 7.0 | near the ceiling or over 20.7 ; 27.0 | of those over 5 32.2 ; 25.6 | exit speed over (1.2 bat + .2 pitch), x100: square balls 86.3 ; 90.3, undercut 72.3 ; 78.9 | 99th less ceiling 18.8 ; 16.9 (weight 22490 a year)
      inside less other by year: over 0 -1.66 -1.76 -1.67 (0.03), over 5 -0.44 -0.31 -0.46 (0.05), of the near +6.88 +6.50 +6.24 (0.19), square balls' speed -4.00 -4.08 -4.03 (0.02), undercut's -6.73 -6.48 -6.42 (0.10)
   against the outside, past -.35     over 0 8.5 ; 8.7 | over 5 5.6 ; 4.8 | near the ceiling or over 19.2 ; 24.8 | of those over 5 29.7 ; 18.6 | exit speed over (1.2 bat + .2 pitch), x100: square balls 86.2 ; 87.0, undercut 72.3 ; 79.4 | 99th less ceiling 17.4 ; 13.9 (weight 16876 a year)
      inside less other by year: over 0 -0.37 -0.16 +0.13 (0.14), over 5 +0.70 +0.92 +0.96 (0.08), of the near +10.41 +11.55 +11.45 (0.36), square balls' speed -0.80 -0.76 -0.89 (0.04), undercut's -7.32 -6.93 -6.93 (0.13)
-### hang asked, of Savant's, by fair balls' direction: with a middle of ours by year (error) ; with a lead and no middle
-  all                                    n 9000 9000 9000: 0.96 0.96 0.95 (0.00) ; 1.10 1.08 1.07 (0.01) | made-up world, truth 1 with a middle reads 0.99, with a lead of 8 reads 1.01
-  early (30 in up) and inside (.25 up)   n 9000 9000 9000: 1.00 1.00 0.95 (0.02) ; 1.21 1.19 1.11 (0.03) | made-up world, truth 1 with a middle reads 1.01, with a lead of 8 reads 1.03
-  very early (34 up) and inside          n 4803 5195 5407: 1.02 1.02 0.97 (0.02) ; 1.20 1.22 1.13 (0.03) | made-up world, truth 1 with a middle reads 1.00, with a lead of 8 reads 1.03
-  early, not inside                      n 9000 9000 9000: 0.98 0.97 0.96 (0.01) ; 1.07 1.06 1.05 (0.01) | made-up world, truth 1 with a middle reads 1.02, with a lead of 8 reads 1.05
-  not early, inside                      n 8071 8197 7912: 0.90 0.89 0.87 (0.01) ; 1.03 1.02 1.00 (0.01) | made-up world, truth 1 with a middle reads 0.99, with a lead of 8 reads 0.99
-  not early, not inside                  n 9000 9000 9000: 0.99 0.97 0.98 (0.01) ; 1.09 1.07 1.09 (0.01) | made-up world, truth 1 with a middle reads 1.02, with a lead of 8 reads 1.01
+square to its travel
+  against the middle, -.35 to .05    over 0 6.6 ; 7.4 | over 5 3.4 ; 3.9 | near the ceiling or over 21.0 ; 24.0 | of those over 5 16.1 ; 15.8 | exit speed over (1.2 bat + .2 pitch), x100: square balls 86.3 ; 90.9, undercut 73.2 ; 78.9 | 99th less ceiling 11.3 ; 11.8 (weight 22490 a year)
+     inside less other by year: over 0 -0.94 -0.76 -0.78 (0.06), over 5 -0.48 -0.32 -0.49 (0.06), of the near +0.15 +0.30 +0.44 (0.08), square balls' speed -4.65 -4.76 -4.31 (0.13), undercut's -5.69 -5.75 -5.59 (0.05)
+  against the outside, past -.35     over 0 5.9 ; 5.7 | over 5 2.9 ; 2.7 | near the ceiling or over 20.2 ; 20.9 | of those over 5 13.6 ; 12.3 | exit speed over (1.2 bat + .2 pitch), x100: square balls 85.9 ; 87.9, undercut 72.9 ; 79.8 | 99th less ceiling 10.2 ; 9.7 (weight 16876 a year)
+     inside less other by year: over 0 +0.14 +0.35 +0.10 (0.08), over 5 +0.19 +0.21 +0.17 (0.01), of the near +1.40 +1.22 +1.38 (0.06), square balls' speed -1.93 -2.24 -1.66 (0.17), undercut's -6.78 -6.98 -6.68 (0.09)
+led a b c, in the plane
+  against the middle, -.35 to .05    over 0 9.7 ; 9.7 | over 5 6.2 ; 5.7 | near the ceiling or over 22.6 ; 25.2 | of those over 5 27.2 ; 22.2 | exit speed over (1.2 bat + .2 pitch), x100: square balls 86.2 ; 90.9, undercut 73.2 ; 78.8 | 99th less ceiling 16.3 ; 15.2 (weight 22490 a year)
+     inside less other by year: over 0 -0.10 +0.10 +0.21 (0.09), over 5 +0.47 +0.60 +0.29 (0.09), of the near +5.21 +5.28 +4.60 (0.22), square balls' speed -4.70 -4.84 -4.40 (0.13), undercut's -5.52 -5.61 -5.50 (0.03)
+  against the outside, past -.35     over 0 8.9 ; 7.3 | over 5 5.5 ; 3.9 | near the ceiling or over 21.6 ; 22.1 | of those over 5 25.1 ; 16.9 | exit speed over (1.2 bat + .2 pitch), x100: square balls 85.8 ; 87.9, undercut 73.0 ; 79.7 | 99th less ceiling 15.0 ; 12.2 (weight 16876 a year)
+     inside less other by year: over 0 +1.54 +1.66 +1.75 (0.06), over 5 +1.49 +1.67 +1.37 (0.08), of the near +8.18 +8.86 +7.62 (0.36), square balls' speed -2.11 -2.45 -1.81 (0.18), undercut's -6.71 -6.91 -6.59 (0.09)
+led a b c, round the vertical
+  against the middle, -.35 to .05    over 0 9.5 ; 9.3 | over 5 5.7 ; 5.3 | near the ceiling or over 22.7 ; 25.1 | of those over 5 25.1 ; 20.7 | exit speed over (1.2 bat + .2 pitch), x100: square balls 86.3 ; 90.8, undercut 73.2 ; 78.8 | 99th less ceiling 14.6 ; 13.9 (weight 22490 a year)
+     inside less other by year: over 0 +0.00 +0.18 +0.22 (0.07), over 5 +0.32 +0.62 +0.25 (0.11), of the near +4.27 +4.96 +4.01 (0.29), square balls' speed -4.65 -4.71 -4.37 (0.11), undercut's -5.53 -5.59 -5.50 (0.02)
+  against the outside, past -.35     over 0 8.7 ; 7.0 | over 5 5.1 ; 3.7 | near the ceiling or over 21.9 ; 22.0 | of those over 5 23.1 ; 15.6 | exit speed over (1.2 bat + .2 pitch), x100: square balls 85.9 ; 87.9, undercut 73.0 ; 79.7 | 99th less ceiling 13.6 ; 11.2 (weight 16876 a year)
+     inside less other by year: over 0 +1.70 +1.77 +1.80 (0.03), over 5 +1.47 +1.59 +1.23 (0.10), of the near +7.66 +8.13 +6.82 (0.38), square balls' speed -1.98 -2.26 -1.74 (0.15), undercut's -6.68 -6.88 -6.58 (0.09)
