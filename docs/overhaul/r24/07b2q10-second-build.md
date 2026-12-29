@@ -1,0 +1,17 @@
+# Step 7b2q10: build the man on second on a grounder in `js/`, under one lever, off (the one engine build running)
+
+**For:** a fresh session, on a new branch `claude/r24-07b2q10` from the work branch. **Report:** `state.md` section 656. **Based on:** docs version 607; `state.md` 646 and 646a; **`tools/lib/audit/r24-07b2q9/sheet.md`, which is the build sheet: read it whole.**
+
+## What you do
+1. **Read** `CLAUDE.md`, 646, 646a, the sheet, and in `js/core/ball.js` the whole of `groundBall`, `askAt` and what they call, before you patch. *You aren't asked to choose a number, and you change no rule.* If something in the patch looks wrong against the code you read, **say so in the report and build it as written**; if it can't be built as written, stop and message the architect.
+2. **Apply the sheet's patch** to `js/` (`python3 -I tools/lib/audit/r24-07b2q9/sheetpatch.py .` after trying it on a copy). The lever is `BALL.second`, `null` in `tune.js`. `RUN.daring` must be listed (the sheet's trap).
+3. **Tests in `tools/tests`** (small, plain): with the lever on, `inputs(player).run.daring` is a number, not 0 for every player, with an sd between .8 and 1.2 over a league's hitters, and the same for one player a season older and on another club; with it off, it isn't there and a player's inputs are what they were; the lever `null` leaves a ground ball's play as it was.
+4. **Run and report each:** `node tools/test.js` (all pass; say the new count); `node tools/gametest.js 1000 7` and `1000 8` with no levers (**`7aa3cff8`, `7bb6f478`**), with the working arm `tools/lib/audit/r24-07b2w/arms/hbfw.json` (**`8044a012`, `dc3a3d83`**), and with `tools/lib/audit/r24-07b2q9/arms/second3-js.json` (**`39096a04`, `5010a477`**), each as `LEVERS="$(cat ARM.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js node tools/gametest.js 1000 7` (without `B3_TWEAK` levers are silently ignored); `node tools/e2e/boot-check.js`. **If a checksum differs, stop: don't mend toward it; report what you see** (the sheet says where to look first).
+5. **One season on build seed 651** with the lever-on arm, read with 646's own scripts (`tools/lib/audit/r24-07b2q9/`, `../r24-07b2q7/HANDOFF.md`): short's slope by the clock, the infielder's own outs, the runners' spread. **This is a check that the build is the rule that was judged, not a new judgment;** nothing is tuned whatever it reads.
+6. **An old save:** make a league with the lever off, save it, load it with the lever on, and show a player has a Daring and plays.
+
+## Rules
+Only `js/core/tune.js`, `js/core/ratings.js`, `js/core/ball.js` and the new tests change in the game; **the lever stays off**; no other lever's default moves; no number is chosen or tuned; no seeds but 651 and gametest's 7 and 8. Game text never calls a player "he". `docs/plan.md` and the five docs untouched: list in the report what `DESIGN.md` or `ARCHITECTURE.md` should say, and the architect writes it. Commit and push after each step, each commit ending with the two closing lines your environment gives; no model names in files; nothing to `main`; no pull request. **Say in the report how full your context was at the end.**
+
+## Report (section 656)
+The answer first: built or not, with the six checksums and the test count. Then anything in the code that looked wrong; the season's three reads beside 646's; the old save; decisions (Claude's defaults); what isn't verified. Message the architect (session_01TDepaaN9sM23LKyEYRNoph) in eight lines or fewer.

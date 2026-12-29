@@ -1,0 +1,111 @@
+seeds (655, 656, 657, 658) | plays with the man on second not forced, under two out: {'second3': 7508, 'second3s': 7458, 'hbfw': 7479}
+
+1. SHORT BY THE CLOCK, second alone: log-odds a second the ball beats him by (error); slices of direction, his speed and a habit in the fit (clock642.py's simple()). MLB -1.15 (.16)
+  second3   -1.17 (0.14), plays 1827, sd of the seconds 0.52 | from MLB's: -0.1 of the pair's errors, -0.1 of MLB's alone | pass
+  second3s  -1.35 (0.16), plays 1674, sd of the seconds 0.48 | from MLB's: -0.9 of the pair's errors, -1.2 of MLB's alone | pass
+  hbfw      -6.23 (0.88), plays 1806, sd of the seconds 0.51 | from MLB's: -5.7 of the pair's errors, -31.7 of MLB's alone | MISS
+   goes of 100 at short by the seconds (plays): 
+  second3   (-9.0, -0.5] 88 (265) | (-0.5, -0.25] 72 (213) | (-0.25, 0.0] 66 (288) | (0.0, 0.25] 60 (367) | (0.25, 0.5] 50 (329) | (0.5, 1.0] 40 (359) | (1.0, 9.0] 17 (23)
+  second3s  (-9.0, -0.5] 92 (289) | (-0.5, -0.25] 77 (224) | (-0.25, 0.0] 70 (296) | (0.0, 0.25] 60 (369) | (0.25, 0.5] 59 (311) | (0.5, 1.0] 40 (298) | (1.0, 9.0] 17 (18)
+  hbfw      (-9.0, -0.5] 100 (261) | (-0.5, -0.25] 97 (218) | (-0.25, 0.0] 61 (298) | (0.0, 0.25] 11 (362) | (0.25, 0.5] 0 (337) | (0.5, 1.0] 0 (337) | (1.0, 9.0] 0 (20)
+
+2. EACH ARM AGAINST ITS OWN CHANCES, the way open: plays, went of 100, expected (its draws' error), errors apart | thrown at him, expected, errors
+  second3
+    all                   6271  69.9  69.8 (0.4) +0.4 |  250 262.5 -0.9
+    pitcher, catcher       542  70.1  67.2 (1.8) +1.6 |   39  40.4 -0.2
+    first                  965  98.7  98.4 (0.4) +0.6 |    5   5.1 -0.0
+    second                1613  97.6  97.3 (0.4) +0.8 |    6   8.8 -1.0
+    third                 1307  28.4  26.1 (1.1) +2.1 |   34  37.4 -0.6
+    short                 1844  60.1  62.5 (0.9) -2.6 |  166 170.8 -0.4
+    short, in the hole    1003  44.5  46.1 (1.4) -1.2 |  118 116.4 +0.2
+    short, nearer          841  78.8  82.1 (1.2) -2.8 |   48  54.4 -0.9
+  second3s
+    all                   6223  70.1  70.3 (0.4) -0.4 |  252 246.2 +0.4
+    pitcher, catcher       508  67.9  69.2 (2.0) -0.7 |   38  36.2 +0.3
+    first                  974  98.8  98.9 (0.3) -0.6 |    4   4.7 -0.3
+    second                1606  98.0  98.1 (0.3) -0.4 |    7   8.7 -0.6
+    third                 1330  23.3  23.9 (1.1) -0.5 |   33  28.7 +0.9
+    short                 1805  65.0  64.5 (0.9) +0.5 |  170 167.8 +0.2
+    short, in the hole     929  46.7  44.6 (1.5) +1.4 |  102 107.2 -0.6
+    short, nearer          876  84.4  85.5 (1.1) -1.1 |   68  60.6 +1.0
+
+3. THE RUNNERS' GOING RATES, 10th 50th 90th percentile, beside chance alone (one shared habit by slice, 1,000 drawn leagues)
+  MLB, three seasons together, 15 chances or more: 113 runners:  50.0  73.3  89.5 | chance alone  55.3  71.0  85.3; as wide in 0.0 of 100
+  a runner's one season, 15 chances or more
+    MLB         2 runners:  54.0  56.7  59.3 | chance alone  61.0  65.3  69.6; as wide in 67.7 of 100
+    second3     2 runners:  60.9  69.4  77.9 | chance alone  56.0  60.6  65.2; as wide in 13.7 of 100
+    second3s    1 runners:  87.5  87.5  87.5 | chance alone  77.8  77.8  77.8; as wide in 100.0 of 100
+    hbfw        4 runners:  50.9  58.8  67.5 | chance alone  42.9  53.5  63.3; as wide in 61.6 of 100
+  a runner's one season, 8 chances or more
+    MLB       152 runners:  45.5  72.7 100.0 | chance alone  49.4  71.0  89.3; as wide in 0.0 of 100
+    second3   170 runners:  37.5  66.7  92.3 | chance alone  46.7  69.6  90.0; as wide in 0.6 of 100
+    second3s  170 runners:  50.0  75.0  90.2 | chance alone  46.7  70.2  90.2; as wide in 72.5 of 100
+    hbfw      165 runners:  25.9  55.6  77.8 | chance alone  31.4  52.1  75.2; as wide in 0.8 of 100
+  an arm's rule put on MLB's own runners' own balls (their direction, their speed; no clock: it moves no share), 15 or more, 1,000 leagues drawn
+    second3   113 runners:  52.0  72.1  89.1 (sd   2.2   1.6   1.6)
+    second3s  113 runners:  55.4  71.7  86.2 (sd   1.8   1.2   1.5)
+
+4. WHO HAS IT, BY SIDE, second alone: goes of 100 (error); * more than two of the pair's errors from MLB; weight: that cell's share of the side
+  front   pitcher, catcher  MLB  73.8 (3.9) weight 0.05 | second3  78.1 (2.5)  0.08 | second3s  70.8 (2.7)  0.08 | hbfw   5.7 (1.4)* 0.08
+  front   second            MLB  96.1 (2.7) weight 0.02 | second3  94.0 (2.0)  0.04 | second3s  94.6 (1.8)  0.05 | hbfw  78.7 (3.3)* 0.04
+  front   third             MLB  24.3 (1.3) weight 0.42 | second3  28.4 (1.2)* 0.38 | second3s  23.3 (1.2)  0.38 | hbfw  57.2 (1.4)* 0.38
+  front   short             MLB  57.4 (1.3) weight 0.51 | second3  57.4 (1.2)  0.50 | second3s  62.8 (1.2)* 0.49 | hbfw  35.1 (1.2)* 0.50
+  behind  pitcher, catcher  MLB  72.6 (2.3) weight 0.13 | second3  61.4 (3.0)* 0.09 | second3s  64.5 (3.1)* 0.08 | hbfw   6.7 (1.7)* 0.08
+  behind  first             MLB  98.5 (0.4) weight 0.33 | second3  98.7 (0.4)  0.34 | second3s  98.8 (0.4)  0.35 | hbfw  69.6 (1.5)* 0.35
+  behind  second            MLB  98.5 (0.3) weight 0.51 | second3  98.0 (0.4)  0.52 | second3s  98.4 (0.3)  0.52 | hbfw  69.8 (1.2)* 0.52
+  behind  short             MLB  99.0 (1.0) weight 0.03 | second3  95.5 (1.8)  0.05 | second3s  97.3 (1.5)  0.04 | hbfw  76.4 (3.8)* 0.04
+  the infielder's own outs of 100 who go
+  front   pitcher, catcher  MLB   9.4 (3.1) | second3   9.5 (2.1)  | second3s  10.7 (2.3)  | hbfw   0.0 (6.7) 
+  front   second            MLB   2.0 (2.0) | second3   0.0 (0.7)  | second3s   0.6 (0.6)  | hbfw   0.0 (0.8) 
+  front   third             MLB   7.0 (1.6) | second3   7.3 (1.4)  | second3s   7.8 (1.6)  | hbfw   0.7 (0.3)*
+  front   short             MLB  11.3 (1.2) | second3  12.3 (1.1)  | second3s  12.6 (1.1)  | hbfw   1.7 (0.5)*
+  behind  pitcher, catcher  MLB   7.7 (1.7) | second3   9.4 (2.4)  | second3s  10.1 (2.6)  | hbfw   0.0 (6.7) 
+  behind  first             MLB   0.3 (0.2) | second3   0.5 (0.2)  | second3s   0.2 (0.1)  | hbfw   0.9 (0.4) 
+  behind  second            MLB   0.1 (0.1) | second3   0.2 (0.1)  | second3s   0.4 (0.2)  | hbfw   0.9 (0.3)*
+  behind  short             MLB   0.0 (1.1) | second3   3.1 (1.6)  | second3s   4.5 (2.0)  | hbfw   0.0 (1.1) 
+  second3   front  no pair cancels (outside two errors: [('third', np.float64(4.061291589983252))])
+  second3   behind no pair cancels (outside two errors: [('pitcher, catcher', np.float64(-11.21642158876201))])
+  second3s  front  no pair cancels (outside two errors: [('short', np.float64(5.46128885128666))])
+  second3s  behind no pair cancels (outside two errors: [('pitcher, catcher', np.float64(-8.104218476558898))])
+  hbfw      front  A PAIR THAT CANCELS: [('third', np.float64(32.85214626391097))] against [('pitcher, catcher', np.float64(-68.16433566433567)), ('second', np.float64(-17.411764705882362)), ('short', np.float64(-22.276050952122574))]
+  hbfw      behind no pair cancels (outside two errors: [('pitcher, catcher', np.float64(-65.87992557962026)), ('first', np.float64(-28.867778526002397)), ('second', np.float64(-28.64599640134439)), ('short', np.float64(-22.535569105691067))])
+  the failed throw a season (scorer's count), by who: MLB pitcher and catcher 3.4, first 0, second .7, third .3, short 2.7 (643)
+    second3   pitcher, catcher 0.8 (0.5) first 0.0 (0.3) second 0.8 (0.5) third 1.6 (0.7) short 10.4 (1.7) | hole 6.4 nearer 4.0
+    second3s  pitcher, catcher 0.5 (0.4) first 0.5 (0.4) second 0.3 (0.3) third 2.1 (0.8) short 8.0 (1.5) | hole 3.5 nearer 4.6
+    hbfw      pitcher, catcher 0.0 (0.3) first 0.0 (0.3) second 0.0 (0.3) third 0.5 (0.4) short 0.5 (0.4) | hole 0.3 nearer 0.3
+
+5. ROW BY ROW: second3 less second3s (error of the two together)
+  2, 0 out: held                          29.6 (0.3) |  29.8 (0.9) | -0.2 (0.9)
+  2, 0 out: up                            67.0 (0.6) |  66.6 (1.1) | +0.4 (1.2)
+  2, 0 out: out                            3.4 (0.3) |   3.6 (0.2) | -0.2 (0.3)
+  2, 1 out: held                          30.1 (0.2) |  29.5 (0.6) | +0.6 (0.6)
+  2, 1 out: up                            67.0 (0.2) |  67.4 (0.4) | -0.4 (0.5)
+  2, 1 out: out                            2.9 (0.2) |   3.1 (0.3) | -0.2 (0.4)
+  23, 0 out: held                         56.3 (1.9) |  55.2 (5.8) | +1.2 (6.1)
+  23, 0 out: up                           42.6 (1.7) |  43.1 (5.0) | -0.4 (5.3)
+  23, 0 out: out                           1.1 (0.4) |   1.8 (1.0) | -0.7 (1.1)
+  23, 1 out: held                         53.4 (1.0) |  56.6 (1.0) | -3.2 (1.4)  <-- over two
+  23, 1 out: up                           44.5 (1.0) |  42.3 (0.9) | +2.3 (1.3)
+  23, 1 out: out                           2.1 (0.7) |   1.1 (0.6) | +0.9 (0.9)
+  goes: line to -30                       25.0 (1.7) |  20.3 (0.5) | +4.7 (1.8)  <-- over two
+  goes: -30 to -22                        38.2 (2.2) |  36.3 (1.1) | +1.9 (2.5)
+  goes: -22 to -15                        48.7 (0.5) |  50.4 (2.4) | -1.7 (2.5)
+  goes: -15 to -8                         72.7 (0.3) |  76.4 (0.5) | -3.8 (0.6)  <-- over two
+  goes: -8 to 0                           86.0 (1.5) |  87.9 (1.6) | -1.9 (2.1)
+  goes: 0 to 8                            88.4 (1.6) |  89.6 (1.6) | -1.1 (2.3)
+  goes: 8 to 15                           89.7 (0.8) |  91.8 (0.3) | -2.1 (0.8)  <-- over two
+  goes: 15 to 22                          97.9 (0.4) |  98.3 (0.2) | -0.4 (0.4)
+  goes: 22 to 30                          99.0 (0.5) |  99.6 (0.2) | -0.6 (0.5)
+  goes: 30 to line                        98.4 (0.2) |  98.3 (0.5) | +0.1 (0.6)
+  goes: pitcher, catcher                  70.1 (2.2) |  67.9 (1.6) | +2.2 (2.7)
+  goes: first                             98.7 (0.2) |  98.8 (0.3) | -0.1 (0.4)
+  goes: second                            97.6 (0.2) |  98.0 (0.2) | -0.4 (0.3)
+  goes: third                             28.4 (1.1) |  23.3 (0.6) | +5.1 (1.2)  <-- over two
+  goes: short                             60.1 (0.7) |  65.0 (1.3) | -4.8 (1.5)  <-- over two
+  short, hole: own outs of 100 who go     20.5 (2.0) |  20.3 (2.5) | +0.2 (3.2)
+  short, nearer: own outs of 100 who go    5.1 (0.7) |   6.9 (0.2) | -1.8 (0.7)  <-- over two
+  own outs                                58.1 (3.8) |  59.7 (3.9) | -1.6 (5.4)
+  the failed throw                        13.7 (2.5) |  11.5 (1.7) | +2.1 (3.0)
+  ... scored a hit                         0.8 (0.5) |   0.5 (0.4) | +0.3 (0.6)
+  fast less slow, in front                 7.9 (2.2) |   9.1 (0.1) | -1.3 (2.2)
+  between runners                          9.7 (1.2) |   3.7 (1.7) | +6.0 (2.1)  <-- over two

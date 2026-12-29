@@ -1,0 +1,11 @@
+new hbfw.json 7: checksum 8044a012 all checks passed 
+new hbfw.json 8: checksum dc3a3d83 all checks passed 
+new off 7: checksum 7aa3cff8 all checks passed 
+new off 8: checksum 7bb6f478 all checks passed 
+new second3-js.json 7: checksum 39096a04 all checks passed 
+new second3-js.json 8: checksum 5010a477 all checks passed 
+new second3s-js.json 7: checksum 6b00f59a all checks passed 
+new second3s-js.json 8: checksum 61f7385b all checks passed 
+old second3-js.json 7: checksum c770531a all checks passed 
+old second3-js.json 8: checksum ef268d36 all checks passed 
+old second3s-js.json 7: checksum 6b00f59a all checks passed 

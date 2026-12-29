@@ -1,0 +1,54 @@
+arms: hbfw (outs on him at third 31), second3 (outs on him at third 217), second3s (outs on him at third 223)
+judged: second3
+
+held / up / out at third, of 100: MLB | hbfw | second3 | second3s
+  on 2   0 out |  31.0  65.1   3.6 |  46.8  52.8   0.4 |  29.9  66.9   3.2 |  30.0  66.7   3.3 | pass
+  on 2   1 out |  27.2  69.1   3.5 |  44.6  54.9   0.5 |  30.6  66.7   2.7 |  29.5  67.7   2.9 | pass
+  on 23  0 out |  59.3  38.2   2.1 |  62.7  37.0   0.2 |  55.3  43.7   1.0 |  54.5  43.8   1.7 | pass
+  on 23  1 out |  31.5  66.4   1.5 |  57.6  42.4   0.0 |  52.1  46.0   1.9 |  54.9  44.0   1.1 | read, not gated
+
+GOES BY DIRECTION, second alone (plays)
+  line to -30   24.4 ( 896) |  44.6 ( 944) |  25.0 ( 969) |  20.3 (1002) | within 10
+  -30 to -22    33.1 ( 502) |  57.0 ( 595) |  38.2 ( 587) |  36.3 ( 593) | within 10
+  -22 to -15    49.7 ( 600) |  30.5 ( 748) |  48.7 ( 795) |  50.4 ( 699) | within 10
+  -15 to -8     73.2 ( 425) |  41.5 ( 617) |  72.7 ( 637) |  76.4 ( 641) | within 10
+  -8 to 0       88.5 ( 226) |  43.7 ( 487) |  86.0 ( 456) |  87.9 ( 521) | within 10
+  0 to 8        81.1 ( 227) |  44.4 ( 568) |  88.4 ( 579) |  89.6 ( 517) | within 10
+  8 to 15       84.8 ( 269) |  63.7 ( 488) |  89.7 ( 524) |  91.8 ( 524) | within 10
+  15 to 22      94.3 ( 366) |  70.5 ( 536) |  97.9 ( 516) |  98.3 ( 526) | within 10
+  22 to 30      97.1 ( 558) |  76.6 ( 488) |  99.0 ( 480) |  99.6 ( 457) | within 10
+  30 to line    98.5 (1405) |  70.1 ( 752) |  98.4 ( 728) |  98.3 ( 743) | within 10
+  within 10: 10 of 10: pass
+GOES BY WHO; the infielder's own outs, of 100 who go
+  pitcher, catcher   72.9   8.1 |   6.2   0.0 |  70.1   9.5 |  67.9  10.4 | within 10
+  first              98.5   0.3 |  69.6   0.9 |  98.7   0.5 |  98.8   0.2 | within 10
+  second             98.4   0.2 |  70.6   0.8 |  97.6   0.2 |  98.0   0.4 | within 10
+  third              24.3   7.0 |  57.2   0.7 |  28.4   7.3 |  23.3   7.7 | within 10
+  short              60.1  10.1 |  37.9   1.4 |  60.1  11.3 |  65.0  11.8 | within 10
+  within 10: 5 of 5: pass
+  short in the hole (past -15), nearer: own outs of 100 who go: MLB  18.2   4.2 |   1.9   1.2 |  20.5   5.1 |  20.3   6.9
+
+A LEAGUE-SEASON (error)
+  outs by the infielder's own play: MLB 55.5 (4.3)
+    hbfw        8.3 (2.5) seasons 14 2 8 10 | -9.5 errors
+    second3    58.1 (3.8) seasons 52 60 59 61 | +0.5 errors | pass
+    second3s   59.7 (3.9) seasons 59 52 60 68 | +0.7 errors
+  a choice, nobody out, second alone: MLB 7.2 (1.8), of them with an error 3.8, none 3.4
+    hbfw        1.1 (0.5) seasons 1 1 1 1 | -3.3 errors | wild 0.3, not 0.8 | scored a hit (the batter safe anyway) 0.0
+    second3    13.7 (2.5) seasons 20 13 13 9 | +2.1 errors | MISS | wild 1.3, not 12.3 | scored a hit (the batter safe anyway) 0.8
+    second3s   11.5 (1.7) seasons 9 12 16 10 | +1.7 errors | wild 0.5, not 11.0 | scored a hit (the batter safe anyway) 0.5
+
+FAST THIRD LESS SLOW THIRD (cut over the plays), goes of 100 as counted; on one mix of balls (error) | the spread between runners beyond chance, by pairs, sd of 100: every ball; in front; variance (error)
+  MLB       every ball  +5.0;  +4.0 (1.1) | in front  +6.3;  +6.9 (2.1) ||   8.7;  15.3; 0.00755 (0.00124) | sd of speed 1.31
+  hbfw      every ball +13.7; +14.4 (1.4) | in front +12.3; +12.4 (2.0) ||  10.2;   8.4; 0.01044 (0.00243) | sd of speed 1.26
+  second3   every ball  +4.3;  +5.1 (1.1) | in front  +8.2;  +7.9 (1.9) ||   9.7;  15.3; 0.00941 (0.00163) | sd of speed 1.24
+  second3s  every ball  +4.8;  +5.9 (1.0) | in front  +9.8;  +9.1 (1.8) ||   3.7;   4.8; 0.00135 (0.00104) | sd of speed 1.23
+  fast less slow, on one mix, in front, within 6: pass | the spread within a third: pass
+  wild pitches and passed balls a team-game (.343): hbfw      0.336 (0.005)
+  wild pitches and passed balls a team-game (.343): second3   0.325 (0.008)
+  wild pitches and passed balls a team-game (.343): second3s  0.337 (0.007)
+  all safe, no error   a man on second not forced: MLB 247 | 178 | 187 | 191
+  the batter only      a man on second not forced: MLB 1941 | 1925 | 1876 | 1859
+
+GATES OF THIS PLAY, second3: 8 of 9
+  MISS: the failed throw
