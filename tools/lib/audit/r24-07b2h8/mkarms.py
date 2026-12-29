@@ -9,3 +9,12 @@ for n,w in A.items():
 for p in 'CP':
     for w,V in (('late',(.2,.4,.6,.8,1.)),('pace',(.9,.8,.7,.6,.5)),('pick',(.2,.4,.6,.8,1.))):
         for v in V: json.dump(dict(W,**{'BALL.way':dict(bat=bat,push=0,man={p:{w:v}})}),open(H+'/arms/N%s%s%d.json'%(p,w,round(10*v)),'w'))
+# the men together: catcher late, catcher's pickup, pitcher's pickup
+def men(cl,cp,pp): return dict(C=dict(late=cl,pick=cp),P=dict(pick=pp))
+def put(n,**w): json.dump(dict(W,**{'BALL.way':dict(bat=bat,**w)}),open(H+'/arms/%s.json'%n,'w'))
+put('F1',push=0,man=men(.57,.3,.27)); put('F2',push=0,man=men(.57,.5,.27)); put('F3',push=0,man=men(.57,.7,.27))
+put('F',push=0,man=men(.57,.34,.13)); put('Fl',push=0,man=dict(C=dict(late=.57,pick=.34),P=dict(late=.15)))   # F: the pair as fitted on 2024; Fl: the pitcher late instead
+mm_=lambda x:x/304.8
+put('F11',ahead=mm_(11),over=13,man=men(.57,.34,.13)); put('F17',ahead=mm_(17),over=13,man=men(.57,.34,.13)); put('FB',man=men(.57,.34,.13))   # the same men on Cross's ground, and on today's bounce
+# part 6: the share kept upward on the first bounce, under F
+for e in (37,41,45,50): put('H%d'%e,push=0,rise=[-30,e/100],man=men(.57,.34,.13))
