@@ -1,5 +1,5 @@
 # 7b2u6: 614's rows, an arm less `who` on the same build seeds, in the noise of a lever that does nothing (r24-07b2u2/sd614.json).   python3 -W ignore r614.py DIR ARM SAVED.json SEED ..
-import sys; from judge662 import *
+import sys,os; sys.path[:0]=[os.path.dirname(os.path.abspath(__file__))+'/../r24-07b2u4']; from judge662 import *
 if __name__=='__main__':
     A=sys.argv[2]; S=sys.argv[4:]; d=load614(sys.argv[3]); sd=json.load(open(H+'/../r24-07b2u2/sd614.json')); z={}
     for n in names614():
