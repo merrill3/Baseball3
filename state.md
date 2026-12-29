@@ -32913,7 +32913,7 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
 | Pitcher; first; second | 8.1; .3; .2 | |
 
 - **The failed throw: 21 in three seasons (10, 4, 7), 7.2 a league-season (1.8).** 11 have an error on the play, 10 none (3.4). Two rundowns are left out. Savant and Retrosheet agree on all 40 choices with nobody out. *641's "9" left out the ones with an error.*
-- **What that scoring hides:** a late throw when the batter would have been safe is a hit, and 148 infield hits a season move him to third with nothing said of a throw. If a scorer gives a hit on some we count as a choice, MLB's true number is above 7. **All-safe plays point that way: MLB 247 a season, ours 175.** *So the gate may be too tight; I can't show it.*
+- **What that scoring hides:** a late throw when the batter would have been safe is a hit, and 148 infield hits a season move him to third, nine in ten with no throw or choice in the words. If a scorer gives a hit on some we count as a choice, MLB's true number is above 7. **All-safe plays point that way: MLB 247 a season, ours 175.** *So the gate may be too tight; I can't show it.*
 
 **3. The rule** (nothing fitted to our outs; `out/habit.txt`, `out/look.txt`)
 - **Where the ball goes,** a smooth line: infielders' balls, of 100: 22 at the third-base line, 36 at 26 degrees, 47 at 19, 75 at 11, 97 from up the middle on. The pitcher's ball apart.
