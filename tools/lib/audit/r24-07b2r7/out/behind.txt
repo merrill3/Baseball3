@@ -1,0 +1,214 @@
+flies 6919; with an error, left out 58; a runner unread, left out 0; a runner doubled off, kept apart 46
+
+HOW OFTEN THE ONE BEHIND GOES, by what the lead did: of 100 (error) [flies]; his outs of tries
+  2nd & 3rd       lead stayed   1.5   1.5   0.0 |   1.0 (0.7) [195] | outs 2 of 2
+  2nd & 3rd       lead made    57.3  51.7  54.3 |  54.3 (1.7) [827] | outs 8 of 449
+  2nd & 3rd       lead out      7.7  33.3   0.0 |  13.0 (7.0) [23] | outs 0 of 3
+  full, from 2nd  lead stayed   0.0   1.4   0.0 |   0.4 (0.4) [227] | outs 1 of 1
+  full, from 2nd  lead made    48.8  47.0  44.4 |  46.7 (1.6) [1009] | outs 9 of 471
+  full, from 2nd  lead out     14.3  20.0  33.3 |  22.2 (9.8) [18] | outs 0 of 4
+  full, from 1st  lead stayed   0.0   0.0   0.0 |   0.0 (0.0) [778] | outs 0 of 0
+  full, from 1st  lead made    28.5  18.4  25.0 |  24.0 (2.0) [466] | outs 3 of 112
+  full, from 1st  lead out     50.0  25.0   0.0 |  30.0 (14.5) [10] | outs 0 of 3
+  1st & 3rd       lead stayed   5.2   2.8   7.8 |   5.2 (1.5) [212] | outs 2 of 11
+  1st & 3rd       lead made     9.6  14.0  12.8 |  12.2 (1.0) [1035] | outs 12 of 126
+  1st & 3rd       lead out      0.0   0.0  25.0 |   8.7 (5.9) [23] | outs 0 of 2
+  1st & 2nd       lead stayed   0.0   0.0   0.1 |   0.0 (0.0) [2284] | outs 1 of 1
+  1st & 2nd       lead made    11.5  10.1  12.6 |  11.4 (1.0) [1001] | outs 5 of 114
+  1st & 2nd       lead out      0.0  20.0  33.3 |  15.8 (8.4) [19] | outs 1 of 3
+
+WHERE THE LEAD MADE IT: the one behind goes, 2024 2025 2026 | all (error) [flies]
+ 2nd & 3rd
+   all                    57.3  51.7  54.3 |  54.3 (1.7) [827]
+   outs       none        57.8  53.3  53.7 |  54.9 (3.1) [255]
+   outs       one         57.0  51.0  54.5 |  54.0 (2.1) [572]
+   field      left        31.1  19.2  26.7 |  25.3 (3.1) [194]
+   field      center      55.3  49.2  49.6 |  51.2 (2.6) [379]
+   field      right       80.0  82.0  81.2 |  81.1 (2.5) [254]
+   depth      <260        73.3  68.2  53.8 |  66.0 (6.7) [50]
+   depth      260-        48.9  39.3  41.0 |  43.0 (4.2) [142]
+   depth      290-        33.8  30.7  38.0 |  34.4 (3.0) [256]
+   depth      320-        62.9  56.8  51.6 |  57.0 (3.5) [200]
+   depth      350 up      79.4  88.0  89.4 |  85.5 (2.6) [179]
+   his speed  <26.2       48.7  61.0  45.1 |  51.1 (4.4) [131]
+   his speed  26.2-       61.7  53.1  48.9 |  55.0 (3.8) [171]
+   his speed  27.1-       54.2  45.3  43.8 |  47.7 (4.1) [149]
+   his speed  27.8-       58.6  49.3  65.8 |  58.0 (3.4) [207]
+   his speed  28.6 up     60.0  52.5  60.0 |  57.4 (3.8) [169]
+   inning     1-3         57.7  51.6  58.8 |  55.7 (3.2) [246]
+   inning     4-6         64.0  53.6  53.6 |  56.6 (2.9) [295]
+   inning     7 on        51.0  50.0  51.1 |  50.7 (3.0) [286]
+   score      2+ behind   52.5  41.2  50.0 |  48.1 (4.8) [108]
+   score      1 behind    57.5  43.5  54.1 |  51.7 (4.1) [147]
+   score      tied        52.4  64.5  53.2 |  57.2 (3.8) [166]
+   score      1-2 ahead   55.3  52.4  55.2 |  54.2 (3.3) [225]
+   score      3+ ahead    66.7  50.0  56.9 |  57.5 (3.7) [181]
+ full, from 2nd
+   all                    48.8  47.0  44.4 |  46.7 (1.6) [1009]
+   outs       none        56.7  53.5  48.5 |  52.9 (2.9) [306]
+   outs       one         45.1  44.1  42.7 |  44.0 (1.9) [703]
+   field      left        24.1  16.9  11.5 |  17.8 (2.2) [297]
+   field      center      58.9  47.5  44.5 |  50.0 (2.5) [414]
+   field      right       65.2  73.0  73.4 |  70.8 (2.6) [298]
+   depth      <260        28.6  53.3  52.9 |  45.7 (7.3) [46]
+   depth      260-        42.4  33.8  28.4 |  34.8 (3.3) [207]
+   depth      290-        24.5  25.3  29.2 |  26.6 (2.5) [301]
+   depth      320-        53.8  52.4  50.6 |  52.2 (3.2) [245]
+   depth      350 up      82.9  80.9  78.8 |  81.0 (2.7) [210]
+   his speed  <26.2       49.1  41.1  34.4 |  41.3 (3.6) [189]
+   his speed  26.2-       35.3  50.0  36.5 |  40.7 (3.3) [216]
+   his speed  27.1-       51.5  39.3  46.2 |  45.8 (3.7) [179]
+   his speed  27.8-       52.9  54.1  53.7 |  53.5 (3.2) [241]
+   his speed  28.6 up     56.4  50.0  47.5 |  50.8 (3.7) [181]
+   inning     1-3         49.0  50.9  40.4 |  46.7 (2.8) [321]
+   inning     4-6         51.1  54.0  44.2 |  49.4 (2.8) [314]
+   inning     7 on        47.0  37.3  48.4 |  44.4 (2.6) [374]
+   score      2+ behind   52.4  50.0  39.1 |  46.7 (4.6) [120]
+   score      1 behind    48.2  36.1  44.4 |  42.8 (3.7) [180]
+   score      tied        43.8  48.7  32.9 |  42.0 (3.2) [231]
+   score      1-2 ahead   56.5  46.6  48.7 |  50.6 (3.2) [249]
+   score      3+ ahead    43.3  53.6  52.7 |  50.2 (3.3) [229]
+ full, from 1st
+   all                    28.5  18.4  25.0 |  24.0 (2.0) [466]
+   outs       none        28.1  30.2  27.5 |  28.6 (3.6) [161]
+   outs       one         28.7  12.1  23.8 |  21.6 (2.4) [305]
+   field      left        44.0  58.3  58.3 |  51.0 (7.1) [49]
+   field      center      32.9  28.4  30.8 |  30.8 (3.2) [208]
+   field      right       15.8   2.7  15.2 |  11.0 (2.2) [209]
+   depth      <260         0.0  28.6  30.0 |  23.8 (9.3) [21]
+   depth      260-        30.8   8.3  16.7 |  19.1 (4.8) [68]
+   depth      290-        22.7   0.0  17.1 |  13.9 (3.9) [79]
+   depth      320-        23.3  25.0  29.3 |  25.8 (3.9) [128]
+   depth      350 up      34.9  23.6  28.8 |  29.4 (3.5) [170]
+   his speed  <26.2       24.1  28.6  19.2 |  23.7 (4.9) [76]
+   his speed  26.2-       30.6  15.8  22.9 |  22.9 (4.0) [109]
+   his speed  27.1-       20.0  18.8  33.3 |  23.9 (4.4) [92]
+   his speed  27.8-       33.3  21.2  24.2 |  26.5 (4.4) [102]
+   his speed  28.6 up     33.3  11.1  25.0 |  23.3 (4.6) [86]
+   inning     1-3         20.0  11.1  25.0 |  18.2 (3.2) [148]
+   inning     4-6         32.6  17.0  23.1 |  23.8 (3.5) [151]
+   inning     7 on        32.3  28.9  26.7 |  29.3 (3.5) [167]
+   score      2+ behind   30.4  18.8  11.1 |  21.1 (5.4) [57]
+   score      1 behind    40.7  15.0  33.3 |  31.1 (5.4) [74]
+   score      tied        21.2  12.8  19.2 |  17.3 (3.8) [98]
+   score      1-2 ahead   30.4  25.0  21.6 |  26.0 (4.0) [123]
+   score      3+ ahead    20.7  18.9  31.2 |  24.6 (4.0) [114]
+ 1st & 3rd
+   all                     9.6  14.0  12.8 |  12.2 (1.0) [1035]
+   outs       none         8.2  12.1  11.6 |  10.8 (1.7) [316]
+   outs       one         10.2  14.7  13.5 |  12.8 (1.2) [719]
+   field      left        13.4  16.5  13.9 |  14.6 (2.1) [295]
+   field      center       9.2  14.2  13.7 |  12.3 (1.6) [439]
+   field      right        6.5  11.5  10.5 |   9.6 (1.7) [301]
+   depth      <260        35.3  32.3  21.1 |  29.9 (5.6) [67]
+   depth      260-         8.2  21.0  28.8 |  19.2 (2.9) [182]
+   depth      290-         9.9  12.8  10.9 |  11.1 (1.8) [305]
+   depth      320-         3.2   4.3   2.2 |   3.3 (1.1) [276]
+   depth      350 up      12.9  13.9  14.3 |  13.7 (2.4) [205]
+   his speed  <26.2        6.6  13.0   8.2 |   9.5 (1.9) [241]
+   his speed  26.2-        7.3  18.1   6.8 |  11.4 (2.2) [211]
+   his speed  27.1-       14.5  13.8  21.3 |  16.0 (2.7) [188]
+   his speed  27.8-       11.8  10.0  12.8 |  11.6 (2.1) [232]
+   his speed  28.6 up      7.0  14.6  19.6 |  13.7 (2.7) [161]
+   inning     1-3          5.4  14.8  10.2 |  10.4 (1.6) [366]
+   inning     4-6         11.0  13.0  13.8 |  12.6 (1.8) [333]
+   inning     7 on        12.3  13.9  15.2 |  13.7 (1.9) [336]
+   score      2+ behind    4.3   3.0   4.0 |   3.9 (1.7) [129]
+   score      1 behind    12.8  19.0  12.3 |  14.9 (2.7) [175]
+   score      tied        10.4  18.4  15.0 |  14.6 (2.1) [274]
+   score      1-2 ahead   13.8  13.3  14.1 |  13.7 (2.2) [255]
+   score      3+ ahead     5.5   9.5  16.4 |   9.9 (2.1) [202]
+ 1st & 2nd
+   all                    11.5  10.1  12.6 |  11.4 (1.0) [1001]
+   outs       none        14.5  10.4  17.1 |  14.0 (1.7) [421]
+   outs       one          9.5   9.8   9.0 |   9.5 (1.2) [580]
+   field      left        36.0  23.3  19.2 |  25.9 (4.9) [81]
+   field      center      16.6  10.9  16.6 |  14.6 (1.6) [479]
+   field      right        2.6   6.3   6.9 |   5.2 (1.1) [441]
+   depth      <260         0.0  16.7   0.0 |   5.3 (5.1) [19]
+   depth      260-         0.0  15.8  10.5 |   8.5 (3.6) [59]
+   depth      290-         2.8  10.0   7.2 |   6.5 (1.7) [201]
+   depth      320-        13.2   7.0  13.1 |  10.9 (1.7) [320]
+   depth      350 up      17.6  11.7  15.7 |  14.9 (1.8) [402]
+   his speed  <26.2        4.4   5.1   4.2 |   4.5 (1.5) [198]
+   his speed  26.2-        6.6   7.2   8.2 |   7.2 (1.8) [208]
+   his speed  27.1-       21.5   7.3   9.8 |  13.3 (2.5) [181]
+   his speed  27.8-       16.7  14.3  23.3 |  18.1 (2.4) [248]
+   his speed  28.6 up      7.0  16.1  13.4 |  12.7 (2.6) [166]
+   inning     1-3          9.9   9.1  13.1 |  10.7 (1.7) [319]
+   inning     4-6         13.9  12.7  15.3 |  14.0 (1.8) [358]
+   inning     7 on        10.3   8.2   9.2 |   9.3 (1.6) [324]
+   score      2+ behind    7.7   5.8  11.5 |   8.5 (2.2) [165]
+   score      1 behind     7.5  10.1  18.4 |  11.3 (2.3) [195]
+   score      tied        15.8   9.8  12.9 |  12.5 (2.1) [248]
+   score      1-2 ahead   12.2  10.8  11.1 |  11.4 (2.1) [229]
+   score      3+ ahead    13.1  15.4  10.9 |  12.8 (2.6) [164]
+
+FROM SECOND, 3rd & full together, field by depth (<260 260- 290- 320- 350 up), then by outs
+  none  left     28.6 [7] |  21.6 [37] |   5.4 [56] |  35.3 [34] |  79.2 [24]
+  none  center   33.3 [3] |  14.8 [27] |  19.0 [63] |  58.6 [58] |  94.0 [84]
+  none  right    76.9 [13] |  58.1 [43] |  76.8 [56] |  87.8 [41] |  93.3 [15]
+  one   left     25.9 [27] |  11.7 [94] |   4.6 [108] |  25.0 [68] |  50.0 [36]
+  one   center   50.0 [8] |  29.4 [51] |  11.3 [141] |  44.3 [158] |  83.0 [200]
+  one   right    78.9 [38] |  72.2 [97] |  66.9 [133] |  84.9 [86] |  90.0 [30]
+  both  left     26.5 [34] |  14.5 [131] |   4.9 [164] |  28.4 [102] |  61.7 [60]
+  both  center   45.5 [11] |  24.4 [78] |  13.7 [204] |  48.1 [216] |  86.3 [284]
+  both  right    78.4 [51] |  67.9 [140] |  69.8 [189] |  85.8 [127] |  91.1 [45]
+
+EVERY PLAY WHERE A RUNNER WAS PUT OUT ADVANCING, by who: words
+st                            
+1st & 2nd       the lead          18
+                the one behind     7
+1st & 3rd       the lead          23
+                the one behind    14
+2nd & 3rd       the lead          23
+                the one behind    10
+full, from 1st  the lead          10
+                the one behind     3
+full, from 2nd  the lead          18
+                the one behind    10
+  2nd & 3rd outs 1 lead made | Jung Hoo Lee flies into a sacrifice double play, center fielder Jackson Merrill to first baseman Jake Cronenworth to shortstop Ha-Seong Kim. Michael Conforto scores. Nick Ahmed out at 3rd.
+  2nd & 3rd outs 1 lead made | Romy Gonzalez flies into a sacrifice double play, left fielder Wyatt Langford to third baseman Josh Jung to shortstop Corey Seager. Dominic Smith scores. Nick Sogard out at 3rd.
+  2nd & 3rd outs 1 lead stayed | Salvador Perez flies into a double play, left fielder Steven Kwan to third baseman Jose Ramirez. Bobby Witt Jr. out at 3rd.
+  2nd & 3rd outs 1 lead made | Ryan Jeffers flies into a sacrifice double play, center fielder Bryce Teodosio to third baseman Brandon Drury to shortstop Zach Neto. Trevor Larnach scores. Carlos Santana out at 3rd.
+  2nd & 3rd outs 1 lead made | Matt Olson flies into a sacrifice double play, left fielder Steven Kwan to third baseman Jose Ramirez. Nick Allen scores. Jurickson Profar out at 3rd.
+  2nd & 3rd outs 1 lead stayed | Eugenio Suarez flies into a double play, center fielder Andy Pages to third baseman Enrique Hernandez. Josh Naylor out at 3rd.
+  2nd & 3rd outs 1 lead made | Will Robertson flies into a sacrifice double play, right fielder Dylan Crews to first baseman Josh Bell to third baseman Paul DeJong. Edgar Quero scores. Lenyn Sosa out at 3rd.
+  2nd & 3rd outs 1 lead made | Jorge Soler flies into a sacrifice double play, center fielder TJ Friedl to catcher P.J. Higgins to third baseman Eugenio Suarez. Mike Trout scores. Jo Adell out at 3rd.
+  2nd & 3rd outs 0 lead made | Brice Matthews flies into a sacrifice double play, left fielder Jarren Duran to catcher Carlos Narvaez to third baseman Caleb Durbin. Christian Walker scores. Jose Altuve out at 3rd.
+  2nd & 3rd outs 0 lead made | Jazz Chisholm Jr. flies into a sacrifice double play, left fielder Steven Kwan to third baseman Jose Ramirez. Paul Goldschmidt scores. Cody Bellinger out at 3rd.
+  full, from 2nd outs 0 lead made | Michael A. Taylor flies into a sacrifice double play, left fielder Bryan De La Cruz to third baseman Jonah Bride. Henry Davis scores. Oneil Cruz out at 3rd. Jared Triolo to 2nd.
+  full, from 2nd outs 0 lead made | Dairon Blanco flies into a sacrifice double play, right fielder Jonny DeLuca to first baseman Jonathan Aranda to third baseman Amed Rosario. Adam Frazier scores. Garrett Hampson out at 3rd.
+  full, from 2nd outs 0 lead made | Royce Lewis out on a sacrifice fly to left fielder Jurickson Profar. Max Kepler scores. Austin Martin out at home. Manuel Margot to 2nd. Austin Martin out at home, pitcher Martin Perez to catcher Luis Campusano
+  full, from 2nd outs 1 lead made | Reds challenged (timing play), call on the field was upheld: Jonathan India flies into a sacrifice double play, center fielder JJ Bleday to third baseman Max Schuemann. Dominic Smith scores. Santiago Espinal ou
+  full, from 2nd outs 1 lead made | Nolan Gorman flies into a sacrifice double play, left fielder Jesse Winker to catcher Luis Torrens to second baseman Jeff McNeil to catcher Luis Torrens. Brendan Donovan scores. Nolan Arenado out at home.
+  full, from 2nd outs 1 lead made | Brice Turang flies into a sacrifice double play, left fielder Will Benson to third baseman Garrett Hampson to second baseman Gavin Lux. Andruw Monasterio scores. Jake Bauers out at 3rd.
+  full, from 2nd outs 1 lead stayed | Jake Meyers flies into a double play, right fielder Jhonkensy Noel to first baseman Carlos Santana. Jose Altuve out at 3rd.
+  full, from 2nd outs 0 lead made | Mickey Gasper flies into a sacrifice double play, left fielder Andrew Benintendi to third baseman Bryan Ramos. Kody Clemens scores. Austin Martin out at 3rd. James Outman to 2nd.
+  full, from 2nd outs 1 lead made | Nathan Lukes flies into a sacrifice double play, right fielder Tristan Peters to first baseman Munetaka Murakami to third baseman Miguel Vargas. Myles Straw scores. Tyler Heineman out at 3rd.
+  full, from 2nd outs 0 lead made | A.J. Ewing flies into a sacrifice double play, right fielder Jase Bowen to third baseman Manny Machado. Bo Bichette scores. Juan Soto out at 3rd.
+  full, from 1st outs 0 lead made | Yandy Diaz flies into a sacrifice double play, left fielder Teoscar Hernandez to second baseman Gavin Lux. Josh Lowe scores. Jose Caballero to 3rd. Alex Jackson out at 2nd.
+  full, from 1st outs 1 lead made | Mike Trout flies into a sacrifice double play, center fielder Victor Scott II to shortstop Masyn Winn to second baseman Brendan Donovan. Kyren Paris scores. Taylor Ward to 3rd. Nolan Schanuel out at 2nd.
+  full, from 1st outs 1 lead made | Edgar Quero out on a sacrifice fly. Chase Meidroth scores. Jarred Kelenic to 3rd. Randal Grichuk out at 2nd. Edgar Quero to 1st.
+  1st & 3rd outs 1 lead made | Phillies challenged (tag play), call on the field was overturned: Rowdy Tellez flies into a sacrifice double play, left fielder Weston Wilson to second baseman Edmundo Sosa. Bryan Reynolds scores. Oneil Cruz ou
+  1st & 3rd outs 0 lead made | Gleyber Torres flies into a sacrifice double play, center fielder Johan Rojas to first baseman Bryce Harper to shortstop Trea Turner. Austin Wells scores. Jazz Chisholm Jr. out at 2nd.
+  1st & 3rd outs 1 lead made | Athletics challenged (tag play), call on the field was upheld: Jacob Wilson flies into a sacrifice double play, center fielder TJ Friedl to first baseman Ty France to shortstop Elly De La Cruz. Zack Gelof score
+  1st & 3rd outs 1 lead made | Patrick Bailey flies into a sacrifice double play, center fielder Garrett Mitchell to first baseman Rhys Hoskins to second baseman Brice Turang. LaMonte Wade Jr. scores. Wilmer Flores out at 2nd.
+  1st & 3rd outs 0 lead made | Colt Keith flies into a sacrifice double play, left fielder Brendan Donovan to third baseman Nolan Arenado to second baseman Nolan Gorman. Riley Greene scores. Spencer Torkelson out at 2nd.
+  1st & 3rd outs 0 lead made | Geraldo Perdomo flies into a sacrifice double play, right fielder Dominic Canzone to shortstop J.P. Crawford. Corbin Carroll scores. Ketel Marte out at 2nd.
+  1st & 3rd outs 1 lead made | Chandler Simpson flies into a sacrifice double play, left fielder Harrison Bader to shortstop Carlos Correa to first baseman Kody Clemens to second baseman Willi Castro. Jake Mangum scores. Taylor Walls out at 
+  1st & 3rd outs 1 lead made | Brady House flies into a sacrifice double play, center fielder Kevin Alcantara to first baseman Carlos Santana to shortstop Dansby Swanson. Daylen Lile scores. Luis Garcia Jr. out at 2nd.
+  1st & 3rd outs 1 lead made | Rece Hinds flies into a sacrifice double play, center fielder Ryan Kreidler to first baseman Kody Clemens to shortstop Brooks Lee to second baseman Luke Keaschall. Eugenio Suarez scores. Matt McLain out at 2nd.
+  1st & 3rd outs 1 lead made | Starling Marte out on a sacrifice fly. Bobby Witt Jr. scores. Lane Thomas out at 2nd. Starling Marte to 1st.
+  1st & 3rd outs 1 lead stayed | Mariners challenged (timing play), call on the field was overturned: Samuel Basallo flies into a double play, center fielder Julio Rodriguez to second baseman Ryan Bliss. Blaze Alexander out at 2nd.
+  1st & 3rd outs 0 lead made | Otto Lopez out on a sacrifice fly to right fielder Gavin Sheets. Esteury Ruiz scores. Jakob Marsee out at 2nd. Jakob Marsee out at 2nd, pitcher Randy Vasquez to shortstop Xander Bogaerts.
+  1st & 3rd outs 1 lead made | Chandler Simpson flies into a sacrifice double play, center fielder Henry Bolte to first baseman Jeff McNeil to second baseman Donovan Walton. Junior Caminero scores. Liam Hicks out at 2nd.
+  1st & 3rd outs 1 lead stayed | Andy Pages flies into a double play, right fielder Starling Marte to first baseman Jac Caglianone to shortstop Bobby Witt Jr. to first baseman Jac Caglianone. Shohei Ohtani out at 2nd.
+  1st & 2nd outs 1 lead made | Freddie Freeman flies into a double play, right fielder Fernando Tatis Jr. to first baseman Jake Cronenworth to shortstop Ha-Seong Kim. Mookie Betts to 3rd. Shohei Ohtani out at 2nd.
+  1st & 2nd outs 1 lead out | Heston Kjerstad grounds into a double play, left fielder MJ Melendez to third baseman Jonathan India to second baseman Cavan Biggio. Cedric Mullins out at 3rd. Ramon Laureano out at 2nd.
+  1st & 2nd outs 1 lead made | Derek Hill flies into a double play, right fielder Josh Lowe to shortstop Jose Caballero to second baseman Brandon Lowe. Eric Wagaman to 3rd. Ronny Simon out at 2nd.
+  1st & 2nd outs 0 lead made | Gavin Sheets flies into a double play, right fielder Jordan Walker to second baseman Brendan Donovan. Jackson Merrill to 3rd. Xander Bogaerts out at 2nd.
+  1st & 2nd outs 0 lead made | George Springer flies into a double play, center fielder Cedric Mullins to shortstop Ben Williamson. Andres Gimenez to 3rd. Brandon Valenzuela out at 2nd.
+  1st & 2nd outs 1 lead stayed | Taylor Trammell flies into a double play, center fielder Cedric Mullins to shortstop Taylor Walls. Cam Smith out at 2nd.
+  1st & 2nd outs 1 lead made | White Sox challenged (tag play), call on the field was overturned: Willson Contreras flies into a double play, center fielder Brenton Doyle to shortstop Luisangel Acuna. Nick Sogard to 3rd. Wilyer Abreu out at 
+  lead out advancing: the one behind also went and was safe 14 of 93
