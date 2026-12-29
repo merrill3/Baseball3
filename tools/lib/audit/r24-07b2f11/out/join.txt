@@ -1,0 +1,2 @@
+listed plays 303634; with a ball on the key 98.3 %; alone 89.5 %; settled by the fielder named 6.3 %
+balls in play 373726, speed read 372393; paired 291011 {2024: 96716, 2025: 97213, 2026: 97082}
