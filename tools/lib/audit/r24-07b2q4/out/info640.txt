@@ -1,0 +1,9 @@
+best errors, seconds: start, ask, their sum; about 4400 plays a set
+home   as planted, both (ask .32, his race .07, top .95)  as built 1.770 1.830 0.241 | top known 1.321 1.395 0.241 | top and race known 0.237 0.399 0.238 | his dare known 0.011 0.236 0.236 | seconds known exactly 0.385 0.388 0.048
+home   ask .12                                            as built 0.129 0.190 0.103 | top known 0.128 0.187 0.101 | top and race known 0.048 0.109 0.096 | his dare known 0.011 0.098 0.097 | seconds known exactly 0.039 0.044 0.020
+home   a wide race .30                                    as built 1.080 1.210 0.508 | top known 0.090 0.517 0.508 | top and race known 0.089 0.481 0.477 | his dare known 0.011 0.503 0.503 | seconds known exactly 0.392 0.422 0.157
+home   wide race, ask 0                                   as built 0.784 0.807 0.214 | top known 0.057 0.205 0.214 | top and race known 0.044 0.201 0.200 | his dare known 0.011 0.212 0.211 | seconds known exactly 0.251 0.257 0.057
+third  as planted, both (ask .32, his race .07, top .95)  as built 1.379 1.424 0.169 | top known 0.989 1.053 0.169 | top and race known 0.177 0.290 0.165 | his dare known 0.009 0.166 0.166 | seconds known exactly 0.272 0.273 0.029
+third  ask .12                                            as built 0.114 0.154 0.066 | top known 0.108 0.149 0.066 | top and race known 0.037 0.078 0.061 | his dare known 0.009 0.060 0.059 | seconds known exactly 0.029 0.032 0.014
+third  a wide race .30                                    as built 0.726 0.789 0.315 | top known 0.073 0.330 0.315 | top and race known 0.065 0.307 0.303 | his dare known 0.009 0.315 0.315 | seconds known exactly 0.260 0.281 0.107
+third  wide race, ask 0                                   as built 0.476 0.482 0.115 | top known 0.037 0.115 0.115 | top and race known 0.034 0.114 0.111 | his dare known 0.009 0.115 0.114 | seconds known exactly 0.172 0.176 0.041
