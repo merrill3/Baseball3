@@ -32353,7 +32353,7 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
 - 🚩 **By kind: wrong, and it is the rule, not our places.** Share of all, fastballs (FF, SI, FC): **ours 16, MLB 27 to 30**; sliders and sweepers **ours 41, MLB 29 to 34**. The grid reads place only. On MLB's own pitches, fastballs get away **1.53 (FF) and 1.69 (SI)** times what place says, sliders .76, sweepers .70, curves .85 (`out/kinds.txt`). Named, not mended.
 - **By count: leans to two strikes.** 0-2 and 1-2 hold ours 38 of 100, MLB 28; 0-0 ours 17, MLB 24. About half is the same place-only rule (on MLB's pitches it gives 28.0 at 0-2 where 22.6 happened), the rest our places at those counts (33 a 1,000 against the grid's 28 on MLB's).
 - **A runner takes two bases: ours none, MLB 21 a season** (28, 18, 17). Not mended.
-- **By pitcher** (wild pitches a season; 10th, 50th, 90th, top): all pitchers, ours 0, 2, 5.0, 15.8; MLB 0, 1, 4 to 4.6, 12 to 14. At 40 innings or more, per 9 innings: ours 0, .24, .63, **1.42**; MLB 0, .22 to .24, .65 to .76, **1.79 to 2.38**. So our rates stop at about 1.4 where MLB's wildest reach 2; our top season count is higher because more pitches are thrown by each of fewer pitchers (607 a season against 855 to 873). The owner's Dec 26 leave covers the outliers.
+- **By pitcher** (wild pitches a season; 10th, 50th, 90th, top): all pitchers, ours 0, 2, 5.0, 15.8; MLB 0, 1, 4 to 4.6, 12 to 14. At 40 innings or more, per 9 innings: ours 0, .24, .63, **1.42**; MLB 0, .22 to .24, .65 to .76, **1.79 to 2.38**. So our rates stop at about 1.4 where MLB's wildest reach 2; our top season count is higher, I guess because each of fewer pitchers throws more (607 pitchers a season against 855 to 873; not checked). The owner's Dec 26 leave covers the outliers.
 - **By catcher** (400 innings or more; wild pitches and passed balls per 9): ours .24, .34, .43, .56; MLB .22 to .23, .31 to .35, .48 to .51, .56 to .82. Narrower, as no rating reads it. Passed balls a season: ours 1.7, 5.3, 8.6, 12.8; MLB 0.8 to 1, 3 to 4, 6 to 8, 10 to 19.
 
 **Part 5, the neighbours**
@@ -32361,7 +32361,7 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
 - **Balks and pickoff throws away: level** (ours 171 to 184 and 150 to 162; MLB 178 and 154). Nothing changed.
 
 **What could cancel, looked at**
-- **Wild pitches against steals:** taking 650 wild pitches and passed balls a season out of the running game raised steals tried by only .015 and .006 a team-game. **The lack of steals of second (637) isn't made by the wild pitches, and now has nothing moving bases in its place.**
+- **Wild pitches against steals:** taking about 940 wild pitches and passed balls a season out of the running game raised steals tried by only .015 and .006 a team-game. **The lack of steals of second (637) isn't made by the wild pitches, and now has nothing moving bases in its place.**
 - Passed balls stay their named share of the one total. A few pitchers against the rest: above.
 
 **Told and got**
