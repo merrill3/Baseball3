@@ -51,7 +51,7 @@ def season(f):
             if k == 'pa':
                 if e.get('k3'): n['k3'] += 1
                 if any(b) and o < 2: n['dpchance'] += bool(b[0])
-                if e.get('tag') == 'dp' or e['res'] == 'GIDP': n['gidp'] += 1
+                if e['res'] == 'DP': n['gidp'] += 1
                 b = list(e['bs']); o = e['o']; continue
             n['other:' + k] += 1
     return f, P, n, dict(pit), dict(cat)
