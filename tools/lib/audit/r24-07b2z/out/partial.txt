@@ -1,0 +1,105 @@
+sprint speed: one season apart 0.908 (all), of the 394 men with all three: one apart 0.911 0.913, two apart 0.903 -> a season's figure is 0.921 true (the rest its own noise)
+burst over the first 30 ft (column seconds_since_hit_030), sprint speed out: known 1518, steadiness 0.87, with speed before 0.75
+
+#### FOUR LEANS, same season
+ sprint speed taken as it stands | left to the runner, of 100 of each lean's difference: grounder 96 (3) hits 32 (4) tagging up 72 (6) steal and mark 51 (2)
+                         grounder           hits     tagging up steal and mark
+  grounder                      .   +0.38 (0.11)   +0.22 (0.14)   +0.15 (0.08)
+  hits               +0.38 (0.11)              .   +0.20 (0.11)   +0.32 (0.06)
+  tagging up         +0.22 (0.14)   +0.20 (0.11)              .   +0.18 (0.08)
+  steal and mark     +0.15 (0.08)   +0.32 (0.06)   +0.18 (0.08)              .
+    years: hits with grounder +0.31 +0.56 +0.36; tagging up with grounder +0.17 +0.17 +0.33; tagging up with hits +0.18 +0.33 +0.10; steal and mark with grounder +0.20 +0.13 +0.10; steal and mark with hits +0.37 +0.29 +0.29; steal and mark with tagging up +0.22 +0.03 +0.31
+    one factor: grounder 0.46 (0.13), hits 0.76 (0.15), tagging up 0.34 (0.12), steal and mark 0.42 (0.10) | misfit 1.1 on 2 free
+ its noise out too, 0.92 true | left to the runner, of 100 of each lean's difference: grounder 96 (3) hits 26 (4) tagging up 69 (6) steal and mark 47 (3)
+                         grounder           hits     tagging up steal and mark
+  grounder                      .   +0.40 (0.13)   +0.21 (0.14)   +0.14 (0.08)
+  hits               +0.40 (0.13)              .   +0.14 (0.12)   +0.23 (0.07)
+  tagging up         +0.21 (0.14)   +0.14 (0.12)              .   +0.14 (0.09)
+  steal and mark     +0.14 (0.08)   +0.23 (0.07)   +0.14 (0.09)              .
+    years: hits with grounder +0.32 +0.58 +0.37; tagging up with grounder +0.17 +0.16 +0.33; tagging up with hits +0.12 +0.28 +0.03; steal and mark with grounder +0.19 +0.11 +0.09; steal and mark with hits +0.29 +0.20 +0.20; steal and mark with tagging up +0.18 -0.02 +0.27
+    one factor: grounder 0.54 (0.19), hits 0.69 (0.19), tagging up 0.30 (0.15), steal and mark 0.32 (0.12) | misfit 0.9 on 2 free
+ ... 0.91 true (one season apart, so real change counted as noise) | left to the runner, of 100 of each lean's difference: grounder 95 (3) hits 25 (4) tagging up 69 (6) steal and mark 46 (3)
+                         grounder           hits     tagging up steal and mark
+  grounder                      .   +0.40 (0.13)   +0.21 (0.14)   +0.14 (0.08)
+  hits               +0.40 (0.13)              .   +0.13 (0.13)   +0.21 (0.07)
+  tagging up         +0.21 (0.14)   +0.13 (0.13)              .   +0.13 (0.09)
+  steal and mark     +0.14 (0.08)   +0.21 (0.07)   +0.13 (0.09)              .
+    years: hits with grounder +0.32 +0.59 +0.38; tagging up with grounder +0.17 +0.16 +0.33; tagging up with hits +0.10 +0.27 +0.02; steal and mark with grounder +0.19 +0.10 +0.09; steal and mark with hits +0.27 +0.17 +0.18; steal and mark with tagging up +0.17 -0.03 +0.27
+    one factor: grounder 0.57 (0.21), hits 0.67 (0.20), tagging up 0.29 (0.16), steal and mark 0.30 (0.13) | misfit 0.8 on 2 free
+
+#### FOUR LEANS, one season with another
+ sprint speed taken as it stands | left to the runner, of 100 of each lean's difference: grounder 96 (3) hits 23 (5) tagging up 48 (16) steal and mark 43 (4)
+                         grounder           hits     tagging up steal and mark
+  grounder                      .   +0.62 (0.15)   +0.47 (0.36)   +0.19 (0.11)
+  hits               +0.62 (0.15)              .   +0.47 (0.33)   +0.32 (0.10)
+  tagging up         +0.47 (0.36)   +0.47 (0.33)              .   +0.41 (0.29)
+  steal and mark     +0.19 (0.11)   +0.32 (0.10)   +0.41 (0.29)              .
+    one factor: grounder 0.66 (0.15), hits 0.92 (0.12), tagging up 0.64 (0.24), steal and mark 0.34 (0.10) | misfit 0.7 on 2 free
+ its noise out too, 0.92 true | left to the runner, of 100 of each lean's difference: grounder 95 (3) hits 17 (5) tagging up 43 (17) steal and mark 38 (4)
+                         grounder           hits     tagging up steal and mark
+  grounder                      .   +0.69 (0.23)   +0.47 (0.40)   +0.18 (0.12)
+  hits               +0.69 (0.23)              .   +0.37 (0.42)   +0.17 (0.14)
+  tagging up         +0.47 (0.40)   +0.37 (0.42)              .   +0.34 (0.34)
+  steal and mark     +0.18 (0.12)   +0.17 (0.14)   +0.34 (0.34)              .
+    one factor: grounder 0.85 (0.24), hits 0.79 (0.24), tagging up 0.57 (0.29), steal and mark 0.23 (0.13) | misfit 0.4 on 2 free
+ ... 0.91 true (one season apart, so real change counted as noise) | left to the runner, of 100 of each lean's difference: grounder 95 (3) hits 16 (5) tagging up 42 (17) steal and mark 37 (4)
+                         grounder           hits     tagging up steal and mark
+  grounder                      .   +0.71 (0.26)   +0.47 (0.41)   +0.18 (0.12)
+  hits               +0.71 (0.26)              .   +0.35 (0.45)   +0.14 (0.16)
+  tagging up         +0.47 (0.41)   +0.35 (0.45)              .   +0.32 (0.35)
+  steal and mark     +0.18 (0.12)   +0.14 (0.16)   +0.32 (0.35)              .
+    one factor: grounder 0.92 (0.31), hits 0.76 (0.34), tagging up 0.55 (0.29), steal and mark 0.20 (0.12) | misfit 0.4 on 2 free
+
+#### EACH PLAY, same season
+ sprint speed taken as it stands | left to the runner, of 100 of each lean's difference: grounder 96 (3) first to third 42 (5) second to home 26 (10) first to home 24 (8) tag from second 76 (5) steal 52 (3)
+                         grounder first to third second to home  first to home tag from secon          steal
+  grounder                      .   +0.32 (0.13)   +0.42 (0.28)   +0.40 (0.24)   +0.28 (0.14)   +0.14 (0.08)
+  first to third     +0.32 (0.13)              .   +0.94 (0.33)   +0.89 (0.27)   +0.16 (0.13)   +0.29 (0.08)
+  second to home     +0.42 (0.28)   +0.94 (0.33)              .   +1.01 (0.41)   +0.30 (0.28)   +0.27 (0.18)
+  first to home      +0.40 (0.24)   +0.89 (0.27)   +1.01 (0.41)              .   -0.01 (0.23)   +0.37 (0.16)
+  tag from second    +0.28 (0.14)   +0.16 (0.13)   +0.30 (0.28)   -0.01 (0.23)              .   +0.19 (0.07)
+  steal              +0.14 (0.08)   +0.29 (0.08)   +0.27 (0.18)   +0.37 (0.16)   +0.19 (0.07)              .
+ its noise out too, 0.92 true | left to the runner, of 100 of each lean's difference: grounder 96 (3) first to third 37 (6) second to home 20 (11) first to home 18 (8) tag from second 74 (6) steal 48 (3)
+                         grounder first to third second to home  first to home tag from secon          steal
+  grounder                      .   +0.32 (0.14)   +0.45 (0.36)   +0.43 (0.33)   +0.28 (0.14)   +0.13 (0.08)
+  first to third     +0.32 (0.14)              .   +0.95 (0.42)   +0.88 (0.39)   +0.11 (0.14)   +0.22 (0.09)
+  second to home     +0.45 (0.36)   +0.95 (0.42)              .              -   +0.26 (0.34)   +0.16 (0.20)
+  first to home      +0.43 (0.33)   +0.88 (0.39)              -              .   -0.11 (0.32)   +0.28 (0.19)
+  tag from second    +0.28 (0.14)   +0.11 (0.14)   +0.26 (0.34)   -0.11 (0.32)              .   +0.15 (0.08)
+  steal              +0.13 (0.08)   +0.22 (0.09)   +0.16 (0.20)   +0.28 (0.19)   +0.15 (0.08)              .
+ ... 0.91 true (one season apart, so real change counted as noise) | left to the runner, of 100 of each lean's difference: grounder 95 (3) first to third 37 (6) second to home 19 (11) first to home 16 (8) tag from second 73 (6) steal 47 (3)
+                         grounder first to third second to home  first to home tag from secon          steal
+  grounder                      .   +0.32 (0.14)   +0.46 (0.39)   +0.44 (0.35)   +0.28 (0.14)   +0.13 (0.08)
+  first to third     +0.32 (0.14)              .   +0.95 (0.44)   +0.88 (0.41)   +0.10 (0.14)   +0.20 (0.09)
+  second to home     +0.46 (0.39)   +0.95 (0.44)              .              -   +0.25 (0.36)   +0.13 (0.20)
+  first to home      +0.44 (0.35)   +0.88 (0.41)              -              .   -0.14 (0.34)   +0.26 (0.19)
+  tag from second    +0.28 (0.14)   +0.10 (0.14)   +0.25 (0.36)   -0.14 (0.34)              .   +0.14 (0.08)
+  steal              +0.13 (0.08)   +0.20 (0.09)   +0.13 (0.20)   +0.26 (0.19)   +0.14 (0.08)              .
+
+#### EACH PLAY, one season with another
+ sprint speed taken as it stands | left to the runner, of 100 of each lean's difference: grounder 96 (3) first to third 38 (7) second to home 25 (9) first to home 18 (9) tag from second 60 (11) steal 43 (4)
+                         grounder first to third second to home  first to home tag from secon          steal
+  grounder                      .   +0.47 (0.14)   +0.55 (0.25)   +0.66 (0.37)   +0.47 (0.23)   +0.22 (0.11)
+  first to third     +0.47 (0.14)              .   +0.51 (0.24)   +0.71 (0.35)   +0.43 (0.21)   +0.29 (0.11)
+  second to home     +0.55 (0.25)   +0.51 (0.24)              .              -   +0.09 (0.36)   +0.15 (0.18)
+  first to home      +0.66 (0.37)   +0.71 (0.35)              -              .              -   +0.42 (0.22)
+  tag from second    +0.47 (0.23)   +0.43 (0.21)   +0.09 (0.36)              -              .   +0.25 (0.16)
+  steal              +0.22 (0.11)   +0.29 (0.11)   +0.15 (0.18)   +0.42 (0.22)   +0.25 (0.16)              .
+ its noise out too, 0.92 true | left to the runner, of 100 of each lean's difference: grounder 95 (3) first to third 33 (7) second to home 19 (9) first to home 11 (10) tag from second 56 (12) steal 39 (4)
+                         grounder first to third second to home  first to home tag from secon          steal
+  grounder                      .   +0.49 (0.16)   +0.60 (0.35)              -   +0.47 (0.24)   +0.21 (0.12)
+  first to third     +0.49 (0.16)              .   +0.40 (0.35)              -   +0.38 (0.24)   +0.19 (0.13)
+  second to home     +0.60 (0.35)   +0.40 (0.35)              .              -              -   -0.03 (0.30)
+  first to home                 -              -              -              .              -   +0.29 (0.29)
+  tag from second    +0.47 (0.24)   +0.38 (0.24)              -              -              .   +0.19 (0.17)
+  steal              +0.21 (0.12)   +0.19 (0.13)   -0.03 (0.30)   +0.29 (0.29)   +0.19 (0.17)              .
+ ... 0.91 true (one season apart, so real change counted as noise) | left to the runner, of 100 of each lean's difference: grounder 95 (3) first to third 32 (7) second to home 18 (10) first to home 10 (10) tag from second 56 (12) steal 38 (4)
+                         grounder first to third second to home  first to home tag from secon          steal
+  grounder                      .   +0.49 (0.16)   +0.62 (0.37)              -   +0.47 (0.24)   +0.21 (0.12)
+  first to third     +0.49 (0.16)              .   +0.37 (0.39)              -   +0.37 (0.25)   +0.17 (0.14)
+  second to home     +0.62 (0.37)   +0.37 (0.39)              .              -              -   -0.07 (0.34)
+  first to home                 -              -              -              .              -   +0.26 (0.31)
+  tag from second    +0.47 (0.24)   +0.37 (0.25)              -              -              .   +0.17 (0.17)
+  steal              +0.21 (0.12)   +0.17 (0.14)   -0.07 (0.34)   +0.26 (0.31)   +0.17 (0.17)              .
+
+BURST with each lean, speed out of both: grounder +0.04 (0.16), extra base, hits +0.20 (0.06), tagging up +0.05 (0.07), steal +0.20 (0.04), going mark +0.20 (0.05)

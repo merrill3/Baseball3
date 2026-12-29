@@ -33821,3 +33821,151 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
 - **The known miss stays on the list** (map, the runner's row): left field's outs on hits in the air, with 635c's family (tries level, outs short).
 - **Outside question 21** (where a thrown-away ball ends) is written up with its context and the plain-text line: `gemini/wild-throw-where-it-ends.md`. Held with 18, 19, 20, 23; 22 is with the owner.
 - **Told, for 614:** every gate is reached, 1 in 2 (the plan's 6 in 7 was `hb15`'s; `hbfw` adds the choice's gates and two arms' drift); B2 on the ground or A5 center is the miss if there is one, 3 in 5; the row in the air reads 1.2 to 2.3, 4 in 5.
+## 649. Step 7b2z: Daring across plays (paper, MLB only). **Mostly a habit for each play, with a thin shared thread. Who goes on a grounder also takes the extra base on hits a little more (.40, error .13, speed out) and hardly steals more (.14, .08). On hits most of the lean is speed and good baserunning; on grounders neither explains it. Nowhere are those who try more put out more, so MLB doesn't show that this is daring and not skill** (Dec 29, 2026; `claude/r24-07b2z`; nothing in `js/`; no seasons; `tools/lib/audit/r24-07b2z/`, told first in `plan.md`)
+
+**For the architect, first**
+1. **One Daring for every play would be wrong if it were all of it.** The shared thread is 29 of 100 of what is the runner's own on a grounder, 47 on hits, 9 on tag-ups, 10 on steals (speed out; loose). The rest belongs to that play.
+2. **642's "those who go more are put out more (15 against 6): daring, not judgment" doesn't hold.** That sorted runners by the same plays it then counted. Sorted by their other games, in front of him: 13.3 against 10.9 of 100 tries, and on like balls +1.4 (3.9). *Not told from nothing, either way.*
+3. **The steal is hardly the manager's.** Two men of one club share 3 of 100 of the difference (8 with speed out, error 3), and a runner who changes clubs keeps the lean. The going mark (hit and run) is part the club's: 31 of 100 with speed out (9).
+4. **If ratings are shown, "Daring" needs one meaning.** My pick: one shown Daring, the shared thread, plus a hidden habit for each play. *Yours or the owner's to settle; nothing is built.*
+
+**What a lean is:** how much more often a runner tries than an average runner would on that ball in that state, on the log-odds. .4 is about 10 of 100 on an even ball. "Corrected" means each measure's own noise taken out. *The reader was tested first on planted runners: links came back within .01 on average, .11 at worst; the tag from third fails that test, so its links aren't read.*
+
+**1. The leans** (2024 to 2026; `out/chances.txt`, `out/sizes.txt`)
+
+| Play | Chances | Tried, of 100 | One sd between runners (error) | Years | Speed out | Season to season, share kept |
+|---|---|---|---|---|---|---|
+| Grounder, second to third (642's) | 5,474 | 70.8 | .81 (.08) | .97 .62 .76 | .78 | .99 |
+| First to third on a single | 17,257 | 31.4 | .63 (.03) | .69 .54 .65 | .46 | .93 |
+| Second to home on a single | 14,217 | 62.8 | .56 (.04) | .60 .52 .55 | .30 | .99 |
+| First to home on a double | 6,705 | 42.5 | .69 (.04) | .66 .76 .64 | .36 | .94 |
+| Tag from third | 4,716 | 82.5 | .59 (.16) | .72 .48 .55 | .48 (.19) | .81 |
+| Tag from second, third empty | 7,494 | 31.2 | .84 (.07) | .75 .88 .88 | .75 | .60 |
+| Steal of second, a plate appearance | 130,267 | 8.5 | 1.01 (.04) | 1.02 1.02 .97 | .77 | .86 |
+| Going mark, a pitch hit or fouled | 97,478 | 2.8 | 1.03 (.05) | 1.10 1.03 .96 | .71 | .84 |
+
+- **The rebuild gives 642 again exactly:** 5,474 plays, 8.7 of 100, years 10.6 6.6 8.9.
+- **Who scored it:** the grounder from Savant's words; the rest from Retrosheet's codes; where the ball went from Savant. A try is a go, safe or out. *Bunts and 1,658 plays with an error are left out, so tries that drew a wild throw are missing.*
+- **Put out, of 100 tries:** grounder 5.2, first to third 2.6, second to home 3.3, first to home 6.9, tag from third 2.3, tag from second 1.8, steal 22.4.
+- **The spread is widest where the runner likely decides alone** (grounder, tag from second, steal) and narrowest where the third-base coach waves him home. *My reading; no data says who decided.*
+
+**The 10th, 50th and 90th runner, speed out:** tries less expected, of 100 chances
+
+| | Seen | Chance alone | True, beneath the noise |
+|---|---|---|---|
+| Grounder (10 chances or more) | -17 0 +17 | -12 0 +12 | -11 0 +11 |
+| Hits (25) | -9 0 +11 | -8 0 +8 | -7 0 +7 |
+| Tag-ups (12) | -10 +1 +11 | -9 0 +9 | -6 0 +6 |
+| Steal (50) | -6 -1 +7 | -3 0 +3 | -5 0 +10 |
+
+**2. Lean against lean** (`out/links.txt`, `out/partial.txt`). Raw uses runner-seasons with a fair number of both.
+
+| | Raw | Corrected | Raw, speed out | **Corrected, speed and its noise out** | Years | One season with another |
+|---|---|---|---|---|---|---|
+| Grounder and hits | .19 | .38 (.08) | .12 | **.40 (.13)** | .32 .58 .37 | .69 (.23) |
+| Grounder and tag-ups | .15 | .29 (.13) | .10 | **.21 (.14)** | .17 .16 .33 | .47 (.40) |
+| Grounder and steal | .26 | .24 (.08) | .18 | **.14 (.08)** | .19 .11 .09 | .18 (.12) |
+| Hits and tag-ups | .25 | .54 (.07) | .07 | **.14 (.12)** | .12 .28 .03 | .37 (.42) |
+| Hits and steal | .53 | .70 (.03) | .20 | **.23 (.07)** | .29 .20 .20 | .17 (.14) |
+| Tag-ups and steal | .28 | .49 (.06) | .13 | **.14 (.09)** | .18 -.02 .27 | .34 (.34) |
+
+*In the last columns the steal and the going mark are put together.*
+- **Speed's own noise matters.** A season's sprint speed is 92 of 100 true. Taken as it stands it leaves hits and steal at .32; with the noise out, .23.
+- **The three plays on hits are one lean:** .94 to 1.00 with each other (.58 to .79 with speed out, season to season).
+- **The going mark is the steal seen another way:** .94 (.02); .87 with speed out.
+
+**3. What goes with it** (corrected; error)
+
+| | Grounder | Hits | Tag-ups | Steal |
+|---|---|---|---|---|
+| **Sprint speed** | .21 (.07) | .87 (.02) | .56 (.06) | .73 (.02) |
+| ... its share of the difference, of 100 | 4 | 74 | 31 | 53 |
+| ... log-odds a ft/s | .13 (.03) | .37 to .50 | .27, .33 | .59 (.01) |
+| **Good baserunning** (Savant's extra-base runs, another season) | .29 (.09) | .82 (.06) | .67 (.13) | .71 (.06) |
+| ... speed out | .21 (.13) | **.74 (.13)** | .36 (.26) | .34 (.09) |
+| **Age** | -.27 (.06) | -.35 (.04) | -.12 (.06) | -.26 (.03) |
+| ... speed out | **-.21 (.07)** | -.10 (.06) | +.07 (.06) | -.03 (.04) |
+| Lead off first, speed out | .07 (.07) | .37 (.06) | .06 (.08) | .43 (.05) |
+| Lead off second, speed out | .12 (.09) | .17 (.06) | .03 (.08) | .10 (.05) |
+| Times on base | .06 (.08) | .04 (.05) | .16 (.07) | .07 (.04) |
+| The burst over 30 ft, speed out | .04 (.16) | .20 (.06) | .05 (.07) | .20 (.04) |
+
+- **Savant's runs of the same season are made of the same plays on hits,** so another season's are used.
+- **Position, speed out:** middle infielders go more on grounders (+.35, error .10); catchers steal less (-.45, .10), first basemen and DHs too.
+- **Age on grounders, speed out:** 24 and under +.31 (.11); 28 to 30 -.21 (.10).
+
+**Fifths: the others' tries, of 100 chances** (`out/factor.txt` has every cut)
+
+| Cut by | Lowest fifth | Highest fifth |
+|---|---|---|
+| Grounder, speed out (152 runner-seasons) | hits +1.8, steals 0 | hits +4.8 (1.5), steals +3.0 (1.2) |
+| Hits, speed out (1,016) | grounders -3.5 (1.2), steals -1.7 | grounders +2.3 (1.3), steals +1.7 |
+| Steal, speed out (1,140) | grounders -1.6 (1.3), hits -2.7 | grounders +1.9 (1.1), hits +2.9 |
+
+*Cut by the grounder, only the top fifth stands out; the other four are alike. That is few runners.*
+
+**4. One trait or several**
+- **One factor is enough for the links, but it's thin.** With speed in, it is mostly speed. With speed and its noise out it holds the grounder at .54 (.19), hits .69 (.19), tag-ups .30 (.15), steal .32 (.12).
+- **Of what the leans share, one factor carries 89 of 100 (speed out).** *A weak test: six loose links can hardly show a second factor.*
+- **Nothing sits wholly outside.** The steal and tag-ups are the loosest.
+- **Clubs' steal tries differ** by 2 of 100 chances, speed out, and that lasts (.47, .60 from year to year).
+
+**Daring or skill?** Runners who try more in their other games against those who try less, speed out, put out on like balls, of 100 tries: hits -.8 (.4), tag-ups -.1 (.4), grounders +.3 (1.8), steals -5.3 (1.2). **On steals those who go more are better at it. On hits the lean goes with good baserunning. On grounders the error is too wide to say.**
+
+**5. Who isn't in it** (`out/missing.txt`)
+- **Runners seldom on base:** 780 of 1,832 runner-seasons have 60 times on base or fewer. They are as fast (27.0 to 27.4 against 27.5) and lean the same inside two errors but on steals (up to 20 times: -.14, error .06). *Hits with steal reads .73 among those with 110 times or fewer and .69 among the rest, so no bend is seen; the grounder's links can't be read among them.*
+- **Slow runners:** a third of the runner-seasons, 26 of 100 grounder chances and 32 of the hits'. Fast half against slow half: hits with steal .59 and .54; grounder with hits .40 and .32; **hits with tag-ups .25 and .52** (not told apart). *Both halves read lower than the whole because speed is most of the link.*
+- **The green light:** after being caught, a runner tries 1.9 fewer of 100 (.3) in his next ten chances than after a steal. On hits +.4 (.9), tag-ups -.5 (1.9), grounders +1.4 (1.9): none told. *So the steal's lean is part permission. Which way that bends its links isn't bounded.*
+- **The coach's hold on hits narrows that lean** and can't be taken out: a runner held is counted as holding.
+
+**6. What it means for the build** (nothing built)
+- **A shared Daring, one draw a player, and a habit of his own for each play.** Log-odds, one sd each, speed out:
+
+| | Shared Daring | That play's own | Daring alone, on an even ball |
+|---|---|---|---|
+| Grounder | .43 | .67 | 11 of 100 |
+| Hits | .21 | .22 | 5 |
+| Tag-ups | .19 | .59 | 5 |
+| Steal | .22 | .66 | 2 of 100 chances |
+
+*The split's error is about a third to a half of each shared number. The two together are firm.*
+- **Free of Speed,** once each play has speed's own effect (section 3's row). Speed must not do the same work twice.
+- **On hits, Baserunning should do most of it.** It goes .74 with that lean; what is left is about 5 of 100 on an even ball. Daring as a second big number there would count one thing twice.
+- **Age:** a little more daring on grounders when young. On the other plays, none told with speed out.
+- **Measured:** every size above, three seasons each. **Missing:** who decides, runner or coach; any extra risk taken by those who go more; the tag from third's links; anything on wild pitches or behind another runner.
+
+**Told and got**
+- **Right:** the rebuild; the steal's lean near the top; hits' sizes; speed small on grounders; grounder with first to third (.36) and with steal (.24); age mostly speed; the club's share under a tenth; movers keep it; hits with steal falling to .2 to .3 with speed's noise out; the burst.
+- **Wrong:** speed goes with hits far more than I said (.8 to .9; I said .5 to .6); the tag from second is as wide as the grounder; the steal doesn't sit outside the factor; half the runner-seasons have under 5 chances on tag-ups and doubles only, not on every play; after being caught he does steal less.
+- **The architect's (644b):** grounder with hits .4 or more, 1 in 2: **on the line** (.38 with speed in, .40 out, error .13). Steal under .3, 3 in 5: **yes.** One factor over half, 2 in 5: **yes, by a weak test.**
+
+**Decisions (Claude's defaults)**
+- **Leans on the log-odds.** *Why: a play everyone goes on says nothing and should weigh nothing.*
+- **The average runner is fitted on other runners only.** *Why: else a regular helps set his own yardstick.*
+- **Only products of different games count.** *Why: a play's own luck, or one evening's, can't make a link.*
+- **Tag from second with third empty only.** *Why: behind another runner he isn't choosing alone.*
+- **Going mark without full counts and foul tips.** *Why: a full count is the manager's; a steal can be scored on a foul tip.*
+- **The fielder's arm and the park aren't in the yardstick.** *Why: they aren't the runner's. The park may be some of the clubs' share on hits (.14, error .07).*
+
+**Not verified**
+- `partial.py`, `missing.py` and `outs.py` came after the first tables were read; the first two were told before their numbers, `outs.py` wasn't.
+- The after-an-out table was first run in the wrong order of days and showed nothing on steals; mended, it shows the 1.9.
+- Sprint speed's steadiness comes from men with three seasons.
+- `node tools/test.js` and the browser check weren't run: `js/` is untouched.
+
+**To test it:** `HANDOFF.md` in the folder (about 25 minutes, most of it downloads). *(The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.)*
+**Branch:** `claude/r24-07b2z`. No pull request; `docs/plan.md` untouched; none of the five docs changed, so no sync is needed.
+**What's next (advice):** settle what the one shown Daring means before any play but the grounder uses it. Then, in the running game, give each play speed's own effect first.
+**Prompt for the next session (if the architect agrees):** "Read `CLAUDE.md`, `state.md` 649 and the ruling on it, and `tools/lib/audit/r24-07b2z/HANDOFF.md`. Do the step the ruling names."
+
+### 649a. The architect's ruling on 649: accepted. **A runner's lean is real and lasting on every play, but it is mostly a habit for that one play, with a thin shared thread; and MLB doesn't show it as risk taken. 642's "those who go more are put out more" was a sorting fault, and I passed it on to the owner: corrected here** (the architect, Dec 29, 2026)
+- **Merged by squash;** one conflict in `state.md`, both sides kept (136 lines in, none out); no markers; nothing in `js/`, `tools/tests` or `docs/plan.md`; no play text with names; Retrosheet's notice is in the report.
+- **Checked by me.** *From the pitch files on this machine* (the next pitch's bases): a man on first, second empty, a single: 5,991, 5,880 and 6,082 chances; on third after it 30.5, 30.5 and 30.4 of 100. The report: 17,257 chances (bunts and errors out), 31.4 tried, 2.6 of 100 tries put out, so about 30.6 on third. **It holds.** *By algebra:* each "share" is its link squared (.54 squared is .29, .69 is .47, .30 is .09, .32 is .10; speed's .21, .56, .73 give 4, 31, 53; hits' .87 gives 76 where the table says 74: a rounding or another fit, small).
+- **The underlying measures.** One sd of a runner's lean in log-odds, with how much is kept from season to season: grounder .81 (.99), first to third .63 (.93), second to home .56 (.99), first to home .69 (.94), tag from second .84 (.60), steal 1.01 (.86). **The 10th and 90th runner beneath the noise, tries of 100 chances, speed out:** grounder -11 and +11; hits -7 and +7; tag-ups -6 and +6; steals -5 and +10 (lopsided: most seldom go, a few go a lot).
+- **The owner's question (how Daring goes with speed and baserunning), answered:** speed makes 4 of 100 of the difference between runners on the grounder, 74 on hits, 31 on tag-ups, 53 on steals. With speed out, Savant's baserunning (another season) goes .74 with the lean on hits, .34 with steals, .21 with grounders. With speed and its noise out, leans go with each other .40 (grounder and hits), .21 (grounder and tag-ups), .14 (grounder and steals), .23 (hits and steals).
+- 🚩 **Mine to correct: 642's "go more, put out more (15 against 6): daring, not judgment".** It sorted runners by the same plays it then counted outs on, so a runner put out was by that very play among "those who go". Sorted by their other games: 13.3 against 10.9, and +1.4 (error 3.9) on like balls. **On steals those who go more are put out less (-5.3, error 1.2). I accepted 642's line in 642a and gave it to the owner as part of the case for the trait.** What stands of that case: the lean itself (wider than chance, lasting, not the club's, not speed, not Savant's baserunning). What doesn't: that it is risk. **New rule of mine: a group sorted by an outcome is never then read on that outcome; sort by other games.**
+- **Faults that cancel or hide:** speed's own noise (taken as it stands it leaves hits and steals at .32; out, .23); the coach's hold on hits narrows that lean and can't be taken out; 1,658 plays with an error are left out, so tries that drew a wild throw are missing from both tries and outs; after being caught a runner steals less (1.9 of 100, error .3), so the steal's lean is part permission.
+- **Survivorship (its part 5):** runners seldom on base lean the same within two errors except on steals; slow and fast halves agree except hits with tag-ups (.25 and .52, not told apart).
+- **Told (644b) and got:** grounder with hits .4 or more, 1 in 2: **on the line** (.38, .40; error .13), a half. Steals under .3, 3 in 5: **right.** One factor over half, 2 in 5: **right, by a weak test.** 2.5 of 3.
+- **Not read:** the session's context at its end.
+- **Ruled.** (1) **Claude's defaults for the build, none built:** one shared Daring drawn once a player and a hidden habit of the player's own for each play, in log-odds (shared, own): grounder .43, .67; hits .21, .22; tag-ups .19, .59; steals .22, .66; both free of Speed, each play given speed's own effect first; on hits Baserunning does most. *The split's error is a third to a half of each shared number; the two together are firm.* (2) The man on second's candidate (7b2q9) needs only the grounder's whole lean (.81), which is unchanged. (3) **DESIGN.md 10 and decisions.md carry the measurement and the correction.** (4) **For the owner, not blocking:** what the one shown Daring stands for if ratings are shown (my suggestion: the shared part). (5) The running game's brief gives each play speed's own effect and the steal's lean (1.01, lopsided) from this table.

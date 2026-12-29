@@ -1,0 +1,12 @@
+RUNNERS WHO TRY MORE, and less (upper and lower third)
+  hits                     tries less expected +3.7 and -3.4 of 100 | put out of 100 tries  3.2 and  3.8 | on like balls, more less fewer -0.8 (0.4), years -0.8 -1.2 -0.3
+  tagging up               tries less expected +2.8 and -2.2 of 100 | put out of 100 tries  1.8 and  1.7 | on like balls, more less fewer -0.1 (0.4), years -0.9 +0.5 +0.0
+  grounder                 tries less expected +4.0 and -4.2 of 100 | put out of 100 tries  5.7 and  4.6 | on like balls, more less fewer +0.3 (1.8), years -2.2 +3.8 -0.9
+  grounder, in front       tries less expected +7.6 and -8.1 of 100 | put out of 100 tries 13.3 and 10.9 | on like balls, more less fewer +1.4 (3.9), years -0.2 +8.9 -4.1
+  steal                    tries less expected +4.9 and -3.7 of 100 | put out of 100 tries 20.7 and 25.9 | on like balls, more less fewer -5.3 (1.2), years -4.6 -7.2 -4.2
+
+THE 10th, 50th, 90th RUNNER, speed out: tries less expected, of 100 chances; chance alone; and the true spread beneath (sd as read, on his plays)
+  grounder     10 or more:   70 | seen -16.8  -0.2 +16.8 | chance -12.3  -0.2 +11.8 | true -10.5  +0.2 +10.5
+  hits         25 or more:  687 | seen  -9.4  -0.2 +10.8 | chance  -7.7  -0.1  +7.8 | true  -6.6  -0.1  +6.8
+  tagging up   12 or more:  352 | seen -10.2  +0.8 +11.1 | chance  -8.5  -0.0  +8.6 | true  -6.0  +0.0  +5.8
+  steal        50 or more: 1025 | seen  -6.0  -1.1  +7.4 | chance  -3.2  -0.1  +3.4 | true  -5.2  +0.0 +10.2
