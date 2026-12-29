@@ -1,0 +1,29 @@
+launch written with a fraction: 0.0000
+
+2024: chops under -30 7618 (30 to 95 mph 7298); on a pair of their own 66.4 of 100; most common pairs (mph, degrees: balls, neighbors say): 83.1 -40: 5, 0.72; 63.0 -32: 5, 0.53; 84.1 -41: 5, 0.68; 66.1 -34: 5, 0.65; 72.6 -31: 5, 0.67; 82.8 -31: 5, 1.07; 88.9 -33: 4, 0.96; 89.1 -32: 4, 1.00; 61.5 -43: 4, 0.46; 77.8 -40: 4, 0.73; 94.0 -32: 4, 0.79; 75.5 -36: 4, 0.83
+   stand out (chance under .05 over the whole sheet): 0 pairs, 0 balls, 0.00 of 100 chops: 
+   the rest of the sheet, for scale, most common: 82.9 -21: 27; 93.8 24: 17; 101.0 9: 17; 100.5 18: 16; 100.5 19: 16; 98.3 21: 15; 102.2 4: 15; 98.6 23: 15
+
+2025: chops under -30 7472 (30 to 95 mph 7086); on a pair of their own 66.9 of 100; most common pairs (mph, degrees: balls, neighbors say): 68.7 -50: 7, 0.51; 71.3 -52: 5, 0.43; 74.7 -32: 5, 0.76; 81.5 -32: 5, 0.94; 87.2 -35: 5, 0.80; 83.5 -31: 5, 1.10; 89.1 -33: 4, 0.88; 87.0 -33: 4, 1.01; 74.4 -40: 4, 0.58; 66.5 -45: 4, 0.53; 52.4 -62: 4, 0.33; 80.4 -35: 4, 0.82
+   stand out (chance under .05 over the whole sheet): 1 pairs, 7 balls, 0.09 of 100 chops: 68.7 -50: 7
+   the rest of the sheet, for scale, most common: 97.2 33: 18; 102.9 6: 17; 101.2 16: 17; 104.6 17: 17; 102.0 22: 17; 102.2 11: 16; 102.2 12: 16; 100.0 8: 16
+
+2026: chops under -30 7310 (30 to 95 mph 7012); on a pair of their own 66.7 of 100; most common pairs (mph, degrees: balls, neighbors say): 84.1 -33: 6, 0.87; 90.3 -33: 5, 0.82; 87.2 -34: 5, 0.90; 88.7 -31: 5, 1.18; 83.3 -35: 5, 0.75; 83.1 -41: 4, 0.66; 88.1 -37: 4, 0.73; 82.5 -35: 4, 0.76; 87.8 -37: 4, 0.75; 73.1 -40: 4, 0.67; 84.4 -32: 4, 0.91; 87.3 -33: 4, 0.98
+   stand out (chance under .05 over the whole sheet): 0 pairs, 0 balls, 0.00 of 100 chops: 
+   the rest of the sheet, for scale, most common: 99.6 10: 18; 101.7 28: 17; 103.9 13: 17; 101.0 14: 17; 98.9 -1: 16; 102.4 7: 16; 98.3 15: 15; 102.9 20: 15
+
+pairs standing out in any year: 1 balls 7
+   on them: hits of 100 14, bat speed read 100 of 100, by fielder {1.0: 43.0, 5.0: 29.0, 3.0: 14.0, 6.0: 14.0}; all chops: hits 15, bat speed read 96, by fielder {5.0: 30.0, 1.0: 25.0, 3.0: 17.0, 4.0: 12.0, 6.0: 12.0, 2.0: 4.0, 7.0: 0.0, 9.0: 0.0, 8.0: 0.0}
+
+Part 1's MLB rows, with | without them, all three years
+under -30 all                                  n  444 1465 3646 4894 4818 4726 | hits 20.0 18.4 19.0 18.4 13.6  8.9 | C share  17  18   9   2   1   0 hits   9  11  11  17   4   0 | P share  50  50  47  33  15   4 hits  12  13  11  10   9  14
+under -30 without                              n  444 1465 3646 4889 4818 4726 | hits 20.0 18.4 19.0 18.4 13.6  8.9 | C share  17  18   9   2   1   0 hits   9  11  11  17   4   0 | P share  50  50  47  33  15   4 hits  12  13  11  10   9  14
+under -30 only pairs of their own (all years)  n  414 1086 1778 1636 1212 1184 | hits 19.3 18.6 19.2 19.1 20.5 14.5 | C share  18  19  11   5   2   0 hits   8  12   8  15   5   0 | P share  50  49  48  42  28   8 hits  12  14  12  12  13  14
+under -45 all                                  n  283 1113 2632 2722 1867  902 | hits 18.4 18.8 20.8 23.7 23.9 22.4 | C share  27  24  13   4   1   0 hits   9  11  11  17   4   0 | P share  52  56  58  48  30  14 hits  13  15  12  11  11  15
+under -45 without                              n  283 1113 2632 2717 1867  902 | hits 18.4 18.8 20.8 23.7 23.9 22.4 | C share  27  24  13   4   1   0 hits   9  11  11  17   4   0 | P share  52  56  58  48  30  14 hits  13  15  12  11  11  15
+under -45 only pairs of their own (all years)  n  269  800 1271 1144  825  584 | hits 18.6 18.8 20.8 22.0 25.8 24.1 | C share  27  26  15   7   3   0 hits   8  12   8  16   5   0 | P share  51  55  59  55  39  15 hits  14  16  13  13  14  14
+
+Balls with no bat speed read (a second mark of a ball not tracked), chops 30 to 95 mph, share of 100 by band; hits of 100 without and with it:
+   2024  11   7   5   4   6   6 |  21  16  25  12  10  10 |  23  21  17  20  14   9
+   2025   4   3   1   2   1   4 |  17   0  17  12   4  12 |  17  18  22  18  14   8
+   2026   8   3   3   2   2   3 |   0   6  14  31  12  13 |  24  19  20  18  14   9
