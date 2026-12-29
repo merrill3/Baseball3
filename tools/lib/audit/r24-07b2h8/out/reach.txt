@@ -1,0 +1,31 @@
+MEASURED on these men by MLB (Savant): sprint speed, ft/s, 10 25 50 75 90, by season
+   C 2024: 24.4 25.0 25.9 26.9 27.7 (79)
+   C 2025: 24.4 25.1 26.1 27.1 27.6 (83)
+   C 2026: 24.5 25.1 26.1 27.2 27.6 (87)
+   P 2024: . (0) (0)
+   P 2025: . (0) (0)
+   P 2026: . (0) (0)
+
+C: MLB share, hits when he has it (balls), slope on the batter's speed: 2024 7.3, 11.7 (257), 1.3 | 2025 7.9, 12.5 (273), 4.2 | 2026 7.8, 11.2 (269), 1.6
+   no push as it is: 2024 12.8, 0.6, -0.1 | 2025 13.1, 1.1, 0.0 | 2026 13.0, 0.9, -0.1
+   late at 0 0.2 0.4 0.6 0.8 1: share, 2024 12.8 10.8  8.8  7.1  5.5  4.6; hits, 2024  0.6  1.2  1.5  2.8  2.6  2.5; chops' hits in all, 2024 13.0 13.3 13.8 14.4 15.3 16.0 (MLB 18.6)
+      for his hits: no value in reach
+      for his share 0.57 (one error: 0.63 to 0.52). Read at it, ours (MLB): 2024 share 7.3 (7.3) hits 2.6 (11.7) all 14.3 (18.6) slope 0.7 (1.3) | 2025 share 7.4 (7.9) hits 2.9 (12.5) all 13.8 (19.0) slope 1.3 (4.2) | 2026 share 7.3 (7.8) hits 2.5 (11.2) all 13.2 (18.4) slope 0.9 (1.6)
+   pace at 1 0.9 0.8 0.7 0.6 0.5: share, 2024 12.8 12.5 11.4 10.5  9.3  7.8; hits, 2024  0.6  0.7  0.9  0.7  0.9  1.3; chops' hits in all, 2024 13.0 13.0 13.3 13.5 13.8 14.3 (MLB 18.6)
+      for his hits: no value in reach
+      for his share: no value in reach
+   pick at 0 0.2 0.4 0.6 0.8 1: share, 2024 12.8 12.9 12.9 12.9 12.9 12.9; hits, 2024  0.6  1.8  4.1  8.7 17.6 31.8; chops' hits in all, 2024 13.0 13.2 13.5 14.1 15.2 17.0 (MLB 18.6)
+      for his hits  0.67 (one error: 0.62 to 0.71). Read at it, ours (MLB): 2024 share 12.9 (7.3) hits 11.7 (11.7) all 14.4 (18.6) slope 0.3 (1.3) | 2025 share 13.0 (7.9) hits 13.2 (12.5) all 14.0 (19.0) slope 2.2 (4.2) | 2026 share 12.9 (7.8) hits 10.9 (11.2) all 13.3 (18.4) slope 0.3 (1.6)
+      for his share: no value in reach
+
+P: MLB share, hits when he has it (balls), slope on the batter's speed: 2024 25.7, 10.5 (1751), 0.5 | 2025 26.9, 11.8 (1777), 1.1 | 2026 25.7, 11.0 (1688), 2.3
+   no push as it is: 2024 23.3, 5.6, 0.3 | 2025 24.5, 5.8, 0.8 | 2026 24.1, 5.8, 0.7
+   late at 0 0.2 0.4 0.6 0.8 1: share, 2024 23.3 19.1 15.6 12.6  9.9  7.7; hits, 2024  5.6  8.5 11.0 13.1 17.5 21.5; chops' hits in all, 2024 10.4 12.4 14.3 16.0 18.0 19.7 (MLB 15.1)
+      for his hits  0.36 (one error: 0.30 to 0.43). Read at it, ours (MLB): 2024 share 16.2 (25.7) hits 10.5 (10.5) all 13.9 (15.1) slope 1.2 (0.5) | 2025 share 17.1 (26.9) hits 9.9 (11.8) all 14.2 (15.0) slope 1.1 (1.1) | 2026 share 16.7 (25.7) hits 9.3 (11.0) all 13.9 (15.3) slope 0.7 (2.3)
+      for his share: no value in reach
+   pace at 1 0.9 0.8 0.7 0.6 0.5: share, 2024 23.3 22.4 21.2 19.7 18.2 16.3; hits, 2024  5.6  6.1  6.2  6.0  6.1  6.1; chops' hits in all, 2024 10.4 10.8 11.8 13.3 15.3 16.8 (MLB 15.1)
+      for his hits: no value in reach
+      for his share: no value in reach
+   pick at 0 0.2 0.4 0.6 0.8 1: share, 2024 23.3 23.2 23.2 23.2 23.2 23.2; hits, 2024  5.6  8.7 13.7 20.8 29.6 41.1; chops' hits in all, 2024 10.4 11.0 12.2 13.8 15.9 18.5 (MLB 15.1)
+      for his hits  0.27 (one error: 0.24 to 0.30). Read at it, ours (MLB): 2024 share 23.2 (25.7) hits 10.5 (10.5) all 11.4 (15.1) slope 0.8 (0.5) | 2025 share 24.5 (26.9) hits 10.6 (11.8) all 11.7 (15.0) slope 1.9 (1.1) | 2026 share 24.2 (25.7) hits 10.9 (11.0) all 11.5 (15.3) slope 1.2 (2.3)
+      for his share: no value in reach

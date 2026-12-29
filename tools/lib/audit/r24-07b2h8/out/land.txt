@@ -1,0 +1,91 @@
+height at the plate's front, my path less Savant's plate_z, ft, by year (middle, sd): 2024 +0.000 0.003 | 2025 +0.000 0.003 | 2026 +0.083 0.021
+   at its middle: 2024 -0.084 0.020 | 2025 -0.084 0.021 | 2026 +0.000 0.003
+chops with a place: 19279 of 19993; at or under the ground by the path (left out) 0
+
+under -30: contact height; feet in front of the plate; feet past the front edge where it lands (10 25 50 75 90); downward speed there, ft/s; on the plate of 100
+  band 30-50  1816 |  1.4  1.7  2.1  2.6  3.0 | -1.2 -0.7  0.3  1.4  2.0 | -0.3  0.5  1.7  2.7  3.6 |   38   45   55   62   67 | 4.5
+  50-60       3536 |  1.4  1.8  2.2  2.6  2.9 | -1.1 -0.5  0.3  1.1  1.6 | -0.1  0.7  1.6  2.6  3.4 |   50   58   68   74   79 | 4.7
+  60-70       4751 |  1.5  1.8  2.1  2.5  2.9 | -1.1 -0.7 -0.1  0.6  1.3 |  0.0  0.8  1.6  2.6  3.4 |   54   61   71   81   88 | 5.0
+  70-80       4660 |  1.5  1.8  2.2  2.6  2.9 | -1.2 -0.7 -0.3  0.2  0.7 |  0.2  0.9  1.8  2.6  3.3 |   60   66   75   86   95 | 4.4
+  80-95       4516 |  1.7  1.9  2.3  2.6  3.0 | -1.2 -0.8 -0.4  0.1  0.5 |  0.6  1.3  2.1  2.8  3.5 |   67   71   78   87   98 | 2.5
+
+under -45: contact height; feet in front of the plate; feet past the front edge where it lands (10 25 50 75 90); downward speed there, ft/s; on the plate of 100
+  band 30-50  1334 |  1.3  1.7  2.1  2.6  2.9 | -1.3 -0.8  0.3  1.4  1.9 | -0.5  0.2  1.2  2.2  3.0 |   47   53   59   64   68 | 6.0
+  50-60       2558 |  1.5  1.8  2.2  2.6  2.9 | -1.1 -0.6  0.2  1.1  1.6 | -0.2  0.4  1.3  2.1  2.7 |   62   66   72   76   81 | 6.3
+  60-70       2648 |  1.6  1.9  2.2  2.5  2.9 | -1.2 -0.8 -0.3  0.4  1.2 | -0.3  0.3  1.0  1.8  2.5 |   70   74   79   85   91 | 8.5
+  70-80       1805 |  1.6  1.9  2.2  2.6  2.9 | -1.3 -0.9 -0.5 -0.0  0.5 | -0.3  0.2  0.9  1.5  2.1 |   80   84   88   96  102 | 11.0
+  80-95        863 |  1.7  1.9  2.2  2.6  3.0 | -1.4 -1.1 -0.6 -0.2  0.2 | -0.2  0.3  0.8  1.4  2.0 |   89   93   99  105  110 | 11.5
+
+under -60: contact height; feet in front of the plate; feet past the front edge where it lands (10 25 50 75 90); downward speed there, ft/s; on the plate of 100
+  band 30-50   792 |  1.4  1.7  2.1  2.6  2.9 | -1.4 -0.9  0.2  1.3  1.9 | -0.9 -0.1  0.8  1.9  2.5 |   53   58   63   67   70 | 8.0
+  50-60       1351 |  1.5  1.9  2.2  2.7  3.0 | -1.2 -0.7  0.2  1.1  1.6 | -0.5  0.1  0.9  1.8  2.4 |   70   73   76   80   82 | 9.5
+  60-70        885 |  1.6  1.9  2.2  2.6  3.0 | -1.4 -1.0 -0.5  0.4  1.2 | -0.7 -0.2  0.4  1.2  1.9 |   82   85   88   92   94 | 18.5
+  70-80        409 |  1.7  1.9  2.2  2.6  3.0 | -1.5 -1.2 -0.8 -0.4  0.2 | -0.9 -0.4  0.1  0.6  1.1 |   94   97  101  104  107 | 30.6
+  80-95        124 |  1.7  1.9  2.2  2.6  3.0 | -1.5 -1.3 -0.9 -0.5 -0.1 | -0.7 -0.4  0.1  0.6  1.0 |  105  108  110  114  116 | 37.1
+
+under -30, 30 to 50 mph
+   on the plate                   n   81 hits 27.2 (4.9) | P C 1B 2B 3B SS  49  31   4   2  10   4 | P feet  25  33  43  54  59 | C feet . (25) | launch -71 speed 45
+   behind or beside it, no plate  n  205 hits 20.5 (2.8) | P C 1B 2B 3B SS  49  34   4   1  11   1 | P feet  23  33  39  49  59 | C feet   5   7  12  19  23 | launch -73 speed 44
+   0 to 3 ft past                 n 1193 hits 18.2 (1.1) | P C 1B 2B 3B SS  51  19   8   3  16   3 | P feet  25  34  44  54  62 | C feet   5   8  12  18  24 | launch -58 speed 45
+   3 to 8                         n  337 hits 20.5 (2.2) | P C 1B 2B 3B SS  45   3  16   5  27   4 | P feet  33  42  51  59  64 | C feet . (11) | launch -41 speed 43
+   beyond 8                       n 0
+
+under -30, 50 to 95 mph
+   on the plate                   n  717 hits 26.9 (1.7) | P C 1B 2B 3B SS  48   6   8   8  22   8 | P feet  32  40  50  58  68 | C feet   6   8  14  24  33 | launch -64 speed 68
+   behind or beside it, no plate  n  581 hits 22.9 (1.7) | P C 1B 2B 3B SS  49  15  10   2  21   2 | P feet  29  35  44  51  60 | C feet   7  11  17  21  27 | launch -67 speed 63
+   0 to 3 ft past                 n 13224 hits 15.4 (0.3) | P C 1B 2B 3B SS  24   3  18  13  31  11 | P feet  34  43  52  60  67 | C feet   6   9  16  21  29 | launch -45 speed 71
+   3 to 8                         n 2941 hits  7.3 (0.5) | P C 1B 2B 3B SS  11   0  18  19  30  21 | P feet  43  51  58  66  74 | C feet . (6) | launch -35 speed 72
+   beyond 8                       n 0
+
+under -45, 30 to 50 mph
+   on the plate                   n   80 hits 26.2 (4.9) | P C 1B 2B 3B SS  49  31   4   2  10   4 | P feet  25  32  42  53  58 | C feet . (25) | launch -71 speed 45
+   behind or beside it, no plate  n  197 hits 20.8 (2.9) | P C 1B 2B 3B SS  50  35   4   2  10   1 | P feet  23  32  39  49  57 | C feet   5   7  12  19  23 | launch -73 speed 44
+   0 to 3 ft past                 n  936 hits 17.7 (1.2) | P C 1B 2B 3B SS  56  24   4   2  12   1 | P feet  23  33  41  50  59 | C feet   5   8  12  18  24 | launch -63 speed 45
+   3 to 8                         n  121 hits 25.6 (4.0) | P C 1B 2B 3B SS  65   9   5   1  18   2 | P feet  31  41  49  56  61 | C feet . (11) | launch -53 speed 44
+   beyond 8                       n 0
+
+under -45, 50 to 60 mph
+   on the plate                   n  162 hits 19.8 (3.1) | P C 1B 2B 3B SS  63  14   2   5  10   5 | P feet  29  34  45  55  60 | C feet . (23) | launch -70 speed 55
+   behind or beside it, no plate  n  213 hits 22.1 (2.8) | P C 1B 2B 3B SS  59  23   3   1  13   1 | P feet  28  32  39  48  54 | C feet   6   9  14  19  24 | launch -71 speed 55
+   0 to 3 ft past                 n 2013 hits 21.5 (0.9) | P C 1B 2B 3B SS  58  12   7   3  18   3 | P feet  29  36  47  55  63 | C feet   6   9  15  20  26 | launch -61 speed 55
+   3 to 8                         n  170 hits 11.2 (2.4) | P C 1B 2B 3B SS  58   2   5   7  22   5 | P feet  38  46  54  62  67 | C feet . (4) | launch -52 speed 55
+   beyond 8                       n 0
+
+under -45, 60 to 70 mph
+   on the plate                   n  224 hits 25.0 (2.9) | P C 1B 2B 3B SS  59   8   6   4  20   3 | P feet  33  40  50  57  66 | C feet . (18) | launch -66 speed 66
+   behind or beside it, no plate  n  187 hits 21.4 (3.0) | P C 1B 2B 3B SS  58  16   6   2  16   2 | P feet  31  37  47  52  62 | C feet   9  15  17  22  27 | launch -68 speed 64
+   0 to 3 ft past                 n 2132 hits 24.4 (0.9) | P C 1B 2B 3B SS  47   3  12   5  29   4 | P feet  35  44  52  59  65 | C feet   6   9  18  24  31 | launch -54 speed 65
+   3 to 8                         n  105 hits 13.3 (3.3) | P C 1B 2B 3B SS  30   0  13  10  32  14 | P feet  48  53  59  69  77 | C feet . (0) | launch -49 speed 63
+   beyond 8                       n 0
+
+under -45, 70 to 95 mph
+   on the plate                   n  297 hits 33.7 (2.7) | P C 1B 2B 3B SS  35   0  10  12  31  11 | P feet  39  46  52  63  70 | C feet . (1) | launch -62 speed 77
+   behind or beside it, no plate  n  140 hits 27.1 (3.8) | P C 1B 2B 3B SS  35   6  16   2  35   5 | P feet  37  44  51  57  64 | C feet . (9) | launch -60 speed 76
+   0 to 3 ft past                 n 2198 hits 22.3 (0.9) | P C 1B 2B 3B SS  23   1  17  12  36  11 | P feet  41  47  54  60  70 | C feet . (15) | launch -52 speed 77
+   3 to 8                         n   33 hits  6.1 (4.2) | P C 1B 2B 3B SS  15   3   6  15  45  15 | P feet . (5) | C feet . (1) | launch -48 speed 76
+   beyond 8                       n 0
+
+under -45, 60 to 95 mph
+   on the plate                   n  521 hits 29.9 (2.0) | P C 1B 2B 3B SS  45   4   9   8  26   8 | P feet  36  43  51  59  69 | C feet . (19) | launch -64 speed 72
+   behind or beside it, no plate  n  327 hits 23.9 (2.4) | P C 1B 2B 3B SS  48  12  11   2  24   3 | P feet  32  39  47  55  63 | C feet  10  15  19  22  28 | launch -65 speed 68
+   0 to 3 ft past                 n 4330 hits 23.3 (0.6) | P C 1B 2B 3B SS  35   2  14   9  33   8 | P feet  37  45  52  60  66 | C feet   6   9  18  24  36 | launch -53 speed 70
+   3 to 8                         n  138 hits 11.6 (2.7) | P C 1B 2B 3B SS  27   1  12  11  36  14 | P feet  47  52  58  67  75 | C feet . (1) | launch -49 speed 65
+   beyond 8                       n 0
+
+THE PLATE AGAINST DIRT, 60 to 95 mph under -45, the same speed, angle, direction, batter's speed: hits of 100 more on the plate than 0 to 3 ft past it (error)
+   60 to 95, under -45    n 4851, 521 on it: all +4.4 (2.2); by year +2.7 (3.7)  +3.3 (3.7)  +6.2 (3.8) | the catcher has it -3.3 (1.0), the pitcher -7.4 (2.2), his feet +3.9 (0.9) | for scale, dirt 0 to 1 ft against 1 to 3: +3.5 (1.3)
+   70 to 95, under -45    n 2495, 297 on it: all +7.1 (3.0); by year +7.6 (5.5)  +3.4 (4.7)  +8.3 (5.5) | the catcher has it -3.0 (0.8), the pitcher -10.1 (2.7), his feet +3.2 (1.4) | for scale, dirt 0 to 1 ft against 1 to 3: +3.5 (1.8)
+   50 to 95, under -45    n 7026, 683 on it: all +3.5 (1.8); by year +2.1 (3.0)  +2.0 (3.1)  +6.0 (3.2) | the catcher has it -4.4 (1.1), the pitcher -6.0 (1.9), his feet +3.6 (0.8) | for scale, dirt 0 to 1 ft against 1 to 3: +3.5 (1.1)
+   30 to 60, under -45    n 3191, 242 on it: all +3.2 (2.6); by year +6.7 (4.5)  -0.5 (4.6)  +4.1 (4.4) | the catcher has it -5.4 (2.7), the pitcher -1.7 (3.2), his feet +3.2 (1.2) | for scale, dirt 0 to 1 ft against 1 to 3: +2.7 (1.5)
+
+HITS by where it lands, 60 to 95 mph under -45, half feet past the front edge:
+   -1.5: n   66 hits 19.7 (4.9) launch -72 speed 69
+   -1.0: n  232 hits 28.4 (3.0) launch -68 speed 70
+   -0.5: n  535 hits 28.2 (1.9) launch -62 speed 71
+   +0.0: n  900 hits 28.0 (1.5) launch -57 speed 72
+   +0.5: n 1076 hits 23.5 (1.3) launch -54 speed 71
+   +1.0: n  963 hits 24.0 (1.4) launch -52 speed 71
+   +1.5: n  708 hits 22.0 (1.6) launch -51 speed 70
+   +2.0: n  459 hits 16.8 (1.7) launch -50 speed 68
+   +2.5: n  224 hits 18.8 (2.6) launch -50 speed 67
+   +3.0: n   99 hits 11.1 (3.2) launch -49 speed 66
