@@ -9,5 +9,5 @@ for st,o in (('2',2),('3',4),('13',5),('23',6)):
     for k in (3,2):
         if not (o>>(k-1))&1: continue
         for u in (0,1):
-            x=R[(R.occ==o)&(R.outs==u)]; e=x.ends.map(lambda z:z[k]); m=M[(M.st==st)&(M.outs==u)]; c='r%d'%k
+            x=R[(R.occ==o)&(R.outs==u)]; x=x[(x.outs2<3)|x.ends.map(lambda z:z[k]==0)]; e=x.ends.map(lambda z:z[k]); m=M[(M.st==st)&(M.outs==u)]; m=m[m['r%d'%k]!='over']; c='r%d'%k
             print('%-4s %4d %3d | %6d %6.1f %6.1f %6.1f | %6d %6.1f %6.1f %6.1f'%(st,u,k,len(x),100*(e==k).mean(),100*(e>k).mean(),100*(e==0).mean(),len(m),pct(m,c,'held'),pct(m,c,'up'),pct(m,c,'out')+pct(m,c,'oth')))

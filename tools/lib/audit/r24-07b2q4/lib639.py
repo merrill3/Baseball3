@@ -7,6 +7,8 @@ def shape(d):
     for k in (2,3):
         e,a=d['e%d'%k],d['a%d'%k]; r=np.where(e.isna()|(e==k),'held',np.where(e>k,'up',np.where(a==k+1,'out','oth'))); d['r%d'%k]=np.where((d.occ.values>>(k-1))&1,r,'')
     b0=d.batout; hit=d[['r2','r3']].isin(['out','oth']).any(axis=1); on1=(d.e1==0); n=b0*1+hit*1+on1*1
+    ov=(d.outs+n>=3)  # the inning ended on others: his run doesn't count and the words don't name him
+    for k in (2,3): c='r%d'%k; d[c]=np.where(ov&d[c].isin(['held','up']),'over',d[c])
     d['d']=np.where(hit&(b0|on1),'both',np.where(hit,'him',np.where(b0,'first',np.where(on1,'second',np.where(d.err,'error','none'))))); d['st']=d.occ.map({2:'2',4:'3',5:'13',6:'23'}); d['side']=np.where(d.dir>0,'behind','front'); return d.reset_index(drop=True)
 def mlb():
     q=pd.read_pickle('/root/w/m639.pkl'); q=q[~q.bunt&~q.air&(q.home_team!='COL')&(q.events!='catcher_interf')].rename(columns=dict(outs_when_up='outs',hit_location='pos',launch_speed='ev',launch_angle='la'))
