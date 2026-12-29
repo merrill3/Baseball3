@@ -57,3 +57,8 @@
 |---|---|
 | Share kept upward the hard chops ask for, with part 5's fielders | falling, .45 at 50 ft/s to .34 at 110; inside the answer's guess, which nobody measured |
 | 2025 and 2026 agree with 2024's fit | within .03 |
+
+## Part 1, got (first reading; tables `out/one.txt`, `out/two.txt`)
+- Control: 584's arms tossed again give the sheet's rows back to the rounding (`out/ctl.txt`).
+- MLB, hits of 100 when he has it, under -30 at 30 to 50 mph (2024 2025 2026): catcher 12 9 11, pitcher 14 14 11, third 54 38 52, first 11 9 5. "No push": catcher 1 2 1, pitcher 7 7 8, third 66 64 66.
+- Under "no push" at 30 to 50 mph we are 8.3 hits short: 6.4 by who has it (the third baseman has 9 of 100, MLB's 17), 1.9 by how often. At 60 to 95 mph it is mostly how often, at every fielder.
