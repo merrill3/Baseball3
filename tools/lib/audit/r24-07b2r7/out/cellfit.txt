@@ -1,0 +1,5 @@
+our flies where the lead made it: 8174
+CONTROL planted (-0.3, 0.5, -0.2): back -0.322 (0.013) +0.662 (0.006) -0.171 (0.014) | one draw's error 0.025 0.023 0.030  NOT MET
+CONTROL planted (-0.3, 0.2, 0.0): back -0.309 (0.013) +0.479 (0.009) -0.003 (0.012) | one draw's error 0.027 0.025 0.032  NOT MET
+CONTROL planted (0.0, 0.0, 0.0): back -0.038 (0.010) +0.389 (0.008) -0.040 (0.013) | one draw's error 0.028 0.028 0.032  NOT MET
+CONTROL FAILS

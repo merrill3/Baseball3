@@ -1,0 +1,30 @@
+our flies, a man on second and one on third: 10342; the lead goes on 81.1 of 100, makes it 79.0; the one behind moves 0
+noise "catch": width of our lone man at (20, 30, 40, 50, 60): 0.48 0.68 0.91 1.21 1.52; MLB's .55 needs 23.60
+noise "his alone": width of our lone man at (0.3, 0.4, 0.5, 0.6): 0.40 0.49 0.62 0.78; MLB's .55 needs 0.44
+CONTROL 4, planted ask -.27, per second at home .48, one out -.20, full +.10 [8174 flies]
+  catch                                        ask -0.275 (0.014) per s at home +0.592 (0.010) one out -0.193 (0.014) full +0.101 (0.013) width +0.337 (0.007)
+  his alone                                    ask -0.342 (0.024) per s at home +0.180 (0.021) one out -0.140 (0.025) full +0.162 (0.023) width +0.664 (0.014)
+   planted 0.30 a second: reads catch 0.47, his alone -0.11
+   planted 0.40 a second: reads catch 0.55, his alone 0.02
+   planted 0.60 a second: reads catch 0.69, his alone 0.37
+   planted 0.70 a second: reads catch 0.78, his alone 0.51
+
+THE RULE ON OUR FLIES (his seconds, the lead's, his error .23), where the lead goes: goes of 100, ours and MLB's (lead made it) [ours]
+  .48 a second: 2nd & 3rd 57, 54 | full 50, 47 | none out 61, 54 | one out 50, 48 | left 15, 21 | center 59, 51 | right 85, 76 | 0-260 22, 56 | 260-290 30, 38 | 290-320 45, 30 | 320-350 64, 54 | 350-999 86, 83
+  .60 a second: 2nd & 3rd 57, 54 | full 49, 47 | none out 58, 54 | one out 50, 48 | left 13, 21 | center 58, 51 | right 88, 76 | 0-260 29, 56 | 260-290 35, 38 | 290-320 45, 30 | 320-350 59, 54 | 350-999 82, 83
+  .75 a second: 2nd & 3rd 57, 54 | full 48, 47 | none out 59, 54 | one out 49, 48 | left 11, 21 | center 57, 51 | right 89, 76 | 0-260 38, 56 | 260-290 40, 38 | 290-320 46, 30 | 320-350 56, 54 | 350-999 73, 83
+  spread of the seconds, 10 50 90: at third ours -0.77 0.27 1.16, MLB -0.88 0.19 1.07; the lead's at home ours 0.55 1.47 2.16, MLB 0.45 1.37 2.14
+
+THE MAN ON FIRST: seconds at second on a throw straight there; built ask .583 x .233 = .14, no extra
+ 1st & 3rd [1031, 126 go]; seconds at second 10 50 90 -1.48 -0.70 -0.03
+  ask over .14                                 ask +26.404 (68.385) width +30.514 (76.254)
+  with the lead's seconds, one out             ask +3.799 (2.747) per s, lead +1.793 (0.657) one out -0.274 (0.433) width +3.646 (2.201) | better by 24.8
+    goes of 100 by his seconds: <-1 19 [337] | -1 6 [296] | -.5 7 [311] | 0 26 [85]
+ 1st & 2nd [1001, 114 go]; seconds at second 10 50 90 -0.89 -0.32 0.13
+  ask over .14                                 ask +1.523 (0.397) width +1.630 (0.324)
+  with the lead's seconds, one out             ask +0.427 (0.133) per s, lead +0.717 (0.087) one out +0.183 (0.086) width +0.764 (0.112) | better by 19.7
+    goes of 100 by his seconds: <-1 10 [68] | -1 5 [255] | -.5 12 [507] | 0 19 [167]
+ full, from 1st [465, 112 go]; seconds at second 10 50 90 -1.32 -0.35 0.13
+  ask over .14                                 ask +4.532 (4.135) width +7.282 (5.839)
+  with the lead's seconds, one out             ask +182.170 (907.830) per s, lead -42.685 (215.777) one out +71.099 (356.310) width +334.974 (1798.157) | better by 1.7
+    goes of 100 by his seconds: <-1 23 [82] | -1 21 [92] | -.5 22 [211] | 0 36 [75] | .5 20 [5]

@@ -31641,7 +31641,7 @@ By seconds to spare, the same reader on both (so its fault is in both; shapes, n
 
 **Not verified:** the sizes in part 4 (no season was played with them); whether Savant's chance is as sharp in left as elsewhere. `cells.txt` prints nonsense errors (+6795) for center under 220 ft, where ours has no plays: skip those cells. `node tools/test.js` and the boot check weren't run (`js/` untouched).
 
-**A small slip in 632a:** 42 and 37 of 100 (both runners move) are of **all** such caught flies, not of those where the lead runner goes. Where the lead made it, they are 78.9 and 80.3.
+**(Wrong, struck in 635: 78.9 and 80.3 are how often the *lead* made it.)** **A small slip in 632a:** 42 and 37 of 100 (both runners move) are of **all** such caught flies, not of those where the lead runner goes. Where the lead made it, they are 78.9 and 80.3.
 
 **My advice:** leave left field open and small. It is 5 or 6 more outs a season in all of MLB than at our rate. If the row in the air must be met, that is a choice between two readings, for the architect.
 
@@ -31666,3 +31666,112 @@ By seconds to spare, the same reader on both (so its fault is in both; shapes, n
   2. **The two sized mends** (second to third with one out +.17 s; a tag-up for home +.05 s for each ft/s over 27.5) ride in 7b2r7's scratch work as an arm of their own, so each thing is read against the arm before it.
   3. **An outside question on left field is queued, small** (glove to release on a left fielder's throw to third on a single under 300 ft; who decides, the runner or the coach, on a ball in front of him).
 - **634a corrected (the session's own correction of its correction, counted again play by play):** 78.9 and 80.3 of 100 are how often **the lead runner made it**, not the runner behind. **The runner behind went on 42 and 37 of 100 of all such flies, as 632a first said; where the lead made it, on 54.3 (1.7) with men on second and third and 46.7 (1.6) with the bases full.** The line above in 634a and my report to the owner carried the wrong figure for a few minutes; both are put right.
+
+
+## 635. Step 7b2r7: the runner behind the lead tags up (paper and a scratch copy). **No rule and no sheet: how often he goes is counted, but both readers that were to size his ask failed their controls. MLB's runner on second goes on 54 of 100 flies where the man on third scores ahead of him (47 with the bases full), and is put out on under 2 of 100 tries. The two mends sized in 632 were played and do what they were sized for** (Dec 29, 2026; `claude/r24-07b2r6`; nothing in `js/`; `tools/lib/audit/r24-07b2r7/`, told first in `plan.md`)
+
+🚩 **My mistake in 634, now in 634a and in this step's brief:** 78.9 and 80.3 of 100 are how often the **lead** made it. The runner behind goes on 42 and 37 of 100 of all such flies, and on 54.3 and 46.7 where the lead made it. The architect was told at once.
+
+**1. The code as it is**
+1. An outfielder catches a fly (`caughtBall`); every runner who wasn't going goes back to the bag, and `play.runners` holds each at his own base.
+2. If the inning isn't over, `inPlay` finds the lead runner still on base and asks one decision, `tagup`, about that runner alone.
+3. A man on first is never sent (`CPU.tagup.need` has only 2 and 3).
+4. The computer sends the runner if the seconds he thinks he has (`tagupOdds`, his own error in it) reach his ask (`tagupAsk`: the outs, the base, the score).
+5. `B3.ball.tagup` runs the race: the throw always goes to the base ahead of the lead runner.
+6. If nobody goes there is no throw.
+7. `finishPlay` moves the lead runner alone; the others stay.
+8. So the runner behind never moves, and the defense never chooses.
+9. The replay draws one runner and one throw.
+10. The box score's `pa.tag` holds one runner.
+
+**2. MLB, by counts** (`out/behind.txt`; 6,919 outfield catches under two out with two or more on; 58 with an error left out, 46 with a runner doubled off kept apart; one error in brackets)
+
+| He goes, of 100 flies | Lead stayed | Lead made it, 2024 2025 2026 | All | His outs |
+|---|---|---|---|---|
+| From second, a man on third | 1.0 | 57.3 51.7 54.3 | **54.3 (1.7)** [827] | 8 of 449 |
+| From second, bases full | .4 | 48.8 47.0 44.4 | **46.7 (1.6)** [1009] | 9 of 471 |
+| From first, bases full, the man on second went | 0 | 28.5 18.4 25.0 | 24.0 (2.0) [466] | 3 of 112 |
+| From first, a man on third | 5.2 | 9.6 14.0 12.8 | 12.2 (1.0) [1035] | 12 of 126 |
+| From first, a man on second | 0 | 11.5 10.1 12.6 | 11.4 (1.0) [1001] | 5 of 114 |
+
+- **A season:** about 307 such moves from second and 117 from first. Ours: none.
+- **Where the lead was put out** (93 flies) he also went and was safe on 14. *With one out that out ends the inning, so his going isn't written down.*
+
+| From second, lead made it, both states | Under 260 ft | 260 to 290 | 290 to 320 | 320 to 350 | 350 up |
+|---|---|---|---|---|---|
+| Left | 27 [34] | 15 [131] | 5 [164] | 28 [102] | 62 [60] |
+| Center | 45 [11] | 24 [78] | 14 [204] | 48 [216] | 86 [284] |
+| Right | 78 [51] | 68 [140] | 70 [189] | 86 [127] | 91 [45] |
+
+- **By outs:** 55 and 54 with second and third, 53 and 44 with the bases full (none out, one out).
+- **By his speed, slowest fifth to fastest:** 51 55 48 58 57 and 41 41 46 54 51, weakly rising. **Score and inning:** nothing past two errors.
+- **What can't be read:** where a throw went. Savant lists its mph and no base, and the words name it only on an out. So "by where the throw went" isn't answered.
+
+**3. On our clock**
+- **The first reader** (seconds on both sides, `out/clock.txt`, `clock2.txt`): our own lone man on second came back (+.019 s), and a planted .10 s came back .104. MLB's lone man missed by .073 where .06 was allowed; the one mend was 632's sized .17 s with one out, and then it passed (-.033).
+- **What it showed, as a direction only:** a lone man's rule would send him on 35 of 100; he goes on 50. He asks less, and less still the closer the lead's race at home is (.49, .53, .42 s for each second, by year). That fits a throw going home.
+- **Then the noise control failed** (`out/noise.txt`): a planted .48 reads .59 or .18, by where the noise sits.
+- **The mend, MLB by counts alone** (`out/cellfit.txt`): **failed too.** Planted .5, .2 and 0 come back .66, .48 and .39. Stopped, as told.
+- **The man on first:** no reading at all. His goes hardly follow his seconds.
+
+**4. The defense's choice**
+- With a man on third in the lead, it got the lead at home on 64 flies. It got the runner from second on 17 of the 920 where the lead scored.
+- Of those 17, 15 were at third (9 on a throw straight there, 6 through a first baseman or catcher) and 2 at home later in the play.
+- Where it throws on the rest isn't written. Ours always throws at the lead's base.
+
+**5. The rule in plain words, and why it isn't written yet**
+- *"When the lead runner goes, the runner behind goes too if he likes his chance, and he likes it better when the throw is going home."* What's missing is a number for "better". **A guess isn't an input, so it's left out.**
+- **A way that needs no reader:** the counts themselves, a share by field and depth (the table above), with no clock in it. Every number would be MLB's own, but his speed and the arm wouldn't count. **I haven't built it: it's a table where the rest of the clock is physics, so it's the architect's to choose.**
+- **The runner from first** (117 a season) would be left out either way.
+
+**6. Two arms, 623 to 626** (`hbf`; `hbm`, `hbf` with 632's two mends; hashes pushed first). **The third arm wasn't played, and 627 to 630 are unopened**
+
+| Goes of 100 | MLB | `hbf` | `hbm` | Change (error) |
+|---|---|---|---|---|
+| Second to third, one out | 26.6 | 33.3 | **27.6** | -5.7 (.3) |
+| Second to third, none out | 39.2 | 39.1 | 39.2 | +.1 (1.1) |
+| Home, slowest (under 26 ft/s) | 80.6 | 72.0 | **76.3** | +4.3 (1.8) |
+| Home, fastest (29 up) | 83.4 | 88.1 | **84.4** | -3.8 (.4) |
+| Home, all | 82.3 | 81.7 | 82.0 | +.2 (.8) |
+
+- **Every row of A1 to A5 and B1 to B8 is within its gate in both arms.** Room under two errors at four seasons: A5 center (51.2 against 45.9, .5), B1 right (1.8), B2 on the ground (1.8). A5 center is with none out, which the mend at third doesn't touch.
+- **The row in the air is missed by both:** 1.8 and 1.4 outs of 100 tries (MLB 3.0, within 1.0). That's left field (634).
+- **Outs at third on tag-ups are far under MLB's:** .6 of 100 tries against 3.7, and .1 against 4.0 with one out. No gate reads it.
+- **Runs:** -.046 (.019) a team-game. A check only, not tuned.
+
+**7. No sheet:** the row in the air is missed, and the rule has no size.
+
+**What the player sees:** nothing changes. Today the manager is asked about the lead runner only, and that stays (Claude's default, flagged for the owner in the brief).
+
+**Told and got:** right on his outs, the defense's choice, score and inning, the direction of his ask, and both mends at third. Wrong on depth (a trough at 290 to 320 ft, not a rise), on the man on first (he goes on short balls, not deep), on the mended reader passing, on the size of the change at home by speed, and on runs (told within .03).
+
+**Decisions (Claude's defaults)**
+- Plays with an error left out; a runner doubled off kept apart.
+- I played arm two though arm three couldn't be: it rests on 632's controls, not on this step's.
+- 627 to 630 were kept closed, for a sheet that has all its parts.
+
+**Not verified:** `hbm` on fresh seeds; the choice's gates (628a) weren't graded for it (`out/gb.txt` holds the numbers). `node tools/test.js` wasn't run (`js/` untouched).
+
+**My advice:** (1) let the two mends into the next sheet, with their own read on 627 to 630; (2) choose between the table of shares and leaving the runner behind out; (3) look at outs at third on tag-ups.
+
+**To test it:** read `out/behind.txt`, `clock2.txt`, `noise.txt`, `cellfit.txt`, `gates.txt` and `tagrows.txt`. Each script's first line has its command.
+
+**Branch:** `claude/r24-07b2r6`. Nothing merged to other branches, no pull request, `docs/plan.md` untouched by me.
+
+**Prompt for the next session (if the architect agrees):** "Read `CLAUDE.md`, `state.md` 634a and 635, and the architect's ruling on 635. Work on a new branch from the work branch. Take the ruling's choice on the runner behind the lead (MLB's shares by field and depth, or left out); write what you expect before each part is read; 627 to 630 are read once, hashes first."
+
+### 635a. The architect's ruling on 635: accepted. **No rule and no sheet for the runner behind the lead: how often he goes is counted (54 and 47 of 100 where the lead scores; right field 75, center 50, left 21; lowest at 290 to 320 ft), but his ask can't be sized, and where a throw went can't be read. I choose neither of the two ways offered yet. One trial first, with nothing fitted and no reader: the rule written from numbers the game already has, judged by counts on both sides** (Dec 29, 2026)
+- **Ruling: accepted, merged (paper and scratch; nothing in `js/`; 627 to 630 unopened).** Two readers stopped at their controls, one mend each. The session's own slip (78.9 and 80.3) was caught by itself and is marked in its section, not erased.
+- **Told and got (mine; written in the check-in's note before 635 was read):** his going is told by where the throw goes (3 in 5): **can't be read** (Savant lists no base for a throw); the shape by field leans that way and proves nothing. The lead's clock rule over-tells his tries by more than 10 (1 in 2): **wrong, the other way** (a lone man's rule sends him on 35 of 100; he goes on 50). A sheet (2 in 5): **none.**
+- **What is measured:**
+  - **He goes** from second on 54.3 (1.7) of 100 flies where the man on third scores, 46.7 (1.6) with the bases full; hardly ever where the lead stayed (1.0, .4). Out on 17 of 920. From first 11 to 24 of 100. **About 307 moves a season from second and 117 from first; ours none.**
+  - **By field and depth (from second, the lead made it), of 100:** left 27 15 5 28 62; center 45 24 14 48 86; right 78 68 70 86 91 (under 260 ft, to 290, to 320, to 350, deeper). By outs and by score: flat. By his speed: weakly rising (51 to 57; 41 to 51).
+  - **The two mends of 632, played on 623 to 626:** second to third with one out 33.3 to 27.6 (MLB 26.6); home by speed, slowest 72.0 to 76.3 (80.6), fastest 88.1 to 84.4 (83.4). Every A and B row inside its gate in both arms. Runs -.046 (.019) a team-game, a check only.
+- 🚩 **A pair I won't mend on one side (found by the session, which no gate looked at):** outs at third on tag-ups read .6 of 100 tries against MLB's 3.7, and .1 against 4.0 with one out. **If that holds, MLB's runner at second goes less often and is out far more often than ours: the fault is the spread of the race, not his ask, and +.17 s to his ask alone moves the tries right and the outs further wrong.** It is the same shape as left field (tries match, outs don't) and as 632's two readers that couldn't size `sure` or `luck`. **But 632 counted "third's outs of tries" as 1.9 against ours 1.2, and I struck 3.7 on that word (632a). Two counts by one session that don't agree: neither is used until they are set side by side.** *My strike in 632a may have been the wrong one; it is taken back until then.*
+- **Why not the table of shares:** it has no speed and no arm in it, so there the ratings wouldn't count; it is read only where the lead made it (a survivors' table); and it would be the one place in the clock that isn't a race. **Why not leave him out yet:** by my rough sum it is about .01 runs a team-game, but it is on the field in front of the owner about 420 times a league-season, and it may cost one trial to have.
+- **Why a trial with nothing fitted may work where sizing failed:** the table's shape is what the field's geometry gives. From right the throw home runs far from third; from left it runs past it. On a ball of middle depth the lead scores without a throw and the outfielder can hold the runner behind; on a deep one he beats any throw. **The game already has the numbers for each of those: when its fielder throws at the lead (under .4 s to spare), a throw's seconds to any base, his run, and his ask at third.** Counts of ours beside counts of MLB's need no reader, and both readers that failed were readers.
+- **Ruled:**
+  1. **The runner session (266,000 of 400,000 tokens): two small things, then it ends.** Third's outs set side by side (632's 1.9 and 635's 3.7: what each counts, each year, ours beside), and a hand-off note.
+  2. **Step 7b2r7b, a fresh session (Opus, medium; brief `07b2r7b-nothing-fitted.md`, report 636).**
+  3. **The two mends wait** for third's outs to be settled; home by speed may go in a sheet alone if the pair is real.
+- **Told, for 636 (before it is read):** third's outs: the two counts differ by what is counted and 3.7 stands for tag-ups, 2 in 3. The rule with nothing fitted puts right over center over left in ours, 4 in 5; lands within 10 of 100 in ten or more of the fifteen cells, 1 in 3; shows the low at 290 to 320 ft, 1 in 2; a sheet comes of it, 1 in 4.
