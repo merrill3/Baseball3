@@ -5,7 +5,7 @@ Written by step 7b2h8 (`state.md` 648); numbered and given its context by the ar
 I'm building a baseball simulation whose fielding of ground balls is checked against MLB's public data (Baseball Savant pitch-level files, 2024 to 2026; bunts and Denver left out). Please use web search, and keep apart (a) what is published, with the source and how it was measured; (b) your own reasoning; (c) guesses. Push back where our framing looks wrong.
 
 WORDS
-- "Chop" = a ball launched more than 30 degrees downward. "Hits of 100" = base hits per 100 such balls. "Who has it" = the fielder the official scorer credits (Savant's hit_location).
+- "Chop" = a ball launched more than 30 degrees downward. "Hits of 100" = base hits per 100 such balls. "Who has it" = the first fielder to touch the ball (Savant's hit_location).
 - "The push" = the forward speed a spinning ball gains or loses from the ground at its first bounce.
 - "Share kept upward" = upward speed just after the first bounce divided by downward speed just before it.
 
