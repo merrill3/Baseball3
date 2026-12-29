@@ -36415,3 +36415,147 @@ Under 3 degrees holds 77 of 100 balls and 73 of 100 of the miss: it is spread ab
 - **What cancels (the list now):** (1) too many outs far from the man against the door's hits, in the count of balls through; (2) the door's hits against too few ordinary infield hits, in the count of infield hits (60.8 for 61.3); (3) running in (.21 s sooner at first in the middle) against whatever is slow on the ordinary play; MLB's place would turn 8.6 of 100 outs at first into hits (25.7 under 75 mph, .5 at 95 up); (4) on `like` only, too many through near against too few far.
 - **Near the man, no case for more balls lost:** on `meas` what MLB's rows ask for rises with speed (.2 to 5.3 of 100) and `BALL.quick` already gives it; the liners' miss isn't height. The errors' arm `err` adds nothing to balls through.
 - **Ruled. Step 7b2f12 (report 666), a paper:** (1) which scatter is MLB's, from the starts on each play; (2) **the three ways by feet from the man and exit speed, MLB and ours, the door's balls apart**; (3) what MLB's hard infield hits are, by counts (far from the man, knocked down, a throw too late); (4) on paper, one set of legs with no door, the race at first deciding out or hit, at our meeting place and at MLB's: the three-way table it would give. Then the plan, to the owner.
+
+## 666. Step 7b2f12: a low ball ends three ways (paper). **On MLB's scatter our infield makes 23.6 of 1,000 low balls too many outs, 20.3 of them 10 ft and more from the man; lets 21.8 too few through; and has 24.8 too few ordinary infield hits, which the back door's 22.9 cover. MLB's hits climb steadily with distance, not in a jump. 🚩 On paper one pairing comes within 5 of 1,000 on all three ways in every band of feet: `P0`'s legs with its own hands, no door, at our meeting place (largest miss 3.3; 4.0 on the other scatter). But its hands were fitted on MLB's endings, so part of that is a fit read back** (Dec 29, 2026; `claude/r24-07b2f12`; nothing in `js/`; no candidate, no new seeds; `tools/lib/audit/r24-07b2f12/`, told first in `plan.md`)
+*Low balls: launch under 10 degrees, no bunts, Denver out. MLB 154,131, 2024 to 2026; ours 195,888, seasons 631 to 634 of `hbfw2`, on MLB's mix of side, first held, speed and launch inside each box. **Out** holds errors and choices; **through**: an outfielder ended with it; **door**: our balls that got by every infield stop and an infielder ran down past 125 ft. Feet: nearest man's usual spot to the ball's line. Read on `meas` (part 1 picks it); `like` beside. Errors: both sides' balls drawn again, MLB's by games.*
+
+### 1. The three ways, by feet, of 1,000 low balls (`meas`)
+| Feet | Balls | MLB: out, hit, through | Ours: out, ordinary hit, door, through | Out, less MLB; `like` | Hits without the door, less MLB; `like` | Through, less MLB; `like` |
+|---|---|---|---|---|---|---|
+| 0 to 3 | 133.9 | 118.0 6.2 9.7 | 119.1 4.3 1.0 9.5 | +1.1 (.4); -3.5 | -1.9; -1.8 | -.2 (.3); +3.6 |
+| 3 to 6 | 129.0 | 112.5 6.0 10.5 | 113.3 4.1 1.2 10.4 | +.8 (.4); -3.5 | -1.9; -1.6 | -.1 (.3); +3.3 |
+| 6 to 10 | 161.1 | 133.0 8.5 19.6 | 134.5 5.4 2.1 19.1 | +1.5 (.4); -3.0 | -3.1; -2.5 | -.6 (.4); +2.6 |
+| 10 to 15 | 195.1 | 143.3 12.2 39.6 | 149.1 6.4 4.6 35.0 | **+5.8 (.7)**; +1.6 | -5.8; -4.5 | -4.6 (.6); -2.2 |
+| 15 to 20 | 190.1 | 126.2 13.0 50.8 | 135.3 6.8 6.1 41.8 | **+9.2 (.5)**; +6.2 | -6.2; -4.9 | -9.1 (.5); -7.9 |
+| 20 up | 190.8 | 103.0 15.4 72.4 | 108.3 9.5 7.8 65.2 | **+5.3 (.6)**; +7.2 | -5.9; -5.0 | -7.2 (.5); -9.6 |
+| **All** | 1,000 | **736.0 61.3 202.7** | **759.6 36.5 22.9 180.9** | **+23.6 (1.2)**; +5.0 (1.4) | **-24.8**; -20.2 | **-21.8 (1.1)**; -10.1 (1.1) |
+
+*The hits' errors: .3 to .4 a row, .8 in all, measured with the door in. Errors made (in "out"): MLB 22.6, ours 17.8, short in every band.*
+
+**By exit speed**
+| Mph | Balls | MLB: out, hit, through | Ours: out, ordinary hit, door, through | Out, less MLB; `like` | Hits without the door, less MLB; `like` | Through, less MLB; `like` |
+|---|---|---|---|---|---|---|
+| Under 75 | 204.8 | 178.9 22.2 3.7 | 185.2 16.2 2.4 1.0 | +6.3 (.5); +3.0 | -6.0; -3.6 | -2.7 (.1); -2.2 |
+| 75 to 85 | 159.3 | 137.5 10.4 11.4 | 142.7 4.4 3.9 8.2 | +5.2 (.4); +1.1 | -6.0; -4.5 | -3.2 (.3); -1.5 |
+| 85 to 95 | 229.3 | 176.9 11.7 40.7 | 183.4 6.3 6.4 33.2 | +6.5 (.6); +.7 | -5.4; -4.8 | -7.5 (.5); -3.3 |
+| 95 to 105 | 302.7 | 190.8 13.3 98.6 | 195.3 7.4 8.2 91.9 | +4.5 (.8); -.2 | -5.9; -5.7 | -6.7 (.8); -2.4 |
+| 105 up | 103.9 | 51.9 3.7 48.2 | 53.0 2.2 1.9 46.7 | +1.1 (.5); +.4 | -1.5; -1.6 | -1.5 (.5); -.6 |
+
+- **Too many outs:** 10 ft and more from the man, up to 105 mph. Largest box: 15 to 20 ft, 85 to 95 mph, 75.3 of 100 for 69.9. Past 105 mph we are near MLB at every distance.
+- **Too few ordinary hits:** everywhere, at every speed and distance.
+- **The door's hits** fall 18.5 of 22.9 at 10 ft and more, 16.5 at 85 mph and more. With them our hits at 85 to 105 mph are 3.3 too many.
+- **Every year alike:** outs at 15 to 20 ft +9.4 +8.4 +9.7; ordinary hits within .8 in every band; through at 15 to 20 -9.3 -8.3 -9.7.
+
+**Infield hits of 100 balls the infield ended with**
+| Feet | 0 to 3 | 3 to 6 | 6 to 10 | 10 to 15 | 15 to 20 | 20 up |
+|---|---|---|---|---|---|---|
+| MLB | 5.0 | 5.0 | 6.0 | 7.8 | 9.4 | 13.0 |
+| Ours | 4.3 | 4.5 | 5.3 | 6.8 | 8.7 | 13.8 |
+| Ours without the door | 3.5 | 3.5 | 3.9 | 4.1 | 4.8 | 8.1 |
+
+**So by feet the door paints MLB's slope well.** The road is wrong, not the slope: a door ball can never be an out.
+
+**By nearest man** (15 ft and more; out, hit without the door, through, less MLB): second +5.8 -3.5 -5.9; third +3.6 -3.6 -3.9; first +2.3 -1.6 -3.5; short +1.6 -3.3 -2.0. Short's extra outs sit at 6 to 15 ft (+3.7). Third lacks 3.5 hits at 6 to 15 ft and 2.4 within 6.
+*All 30 boxes, with errors: `out/ways12-meas2.txt`, `out/ways12-like2.txt`.*
+
+### 2. Part 1: which scatter is MLB's
+**`meas` by the rule set beforehand (it misses MLB's sd by 2.5 ft on average, `like` by 3.2), but neither is MLB's: across at short and second MLB is wide, nearer `like`; in depth it is tight, nearer `meas`.** Sd across; deep, ft, nobody on, fitted through the 15 ft squares; then the drawn places' 10th 50th 90th, across; deep (the squares widen those):
+
+| | MLB v right | v left | `meas` | `like` |
+|---|---|---|---|---|
+| Third | 3.3; 7.9 (-9 0 9; -14 2 12) | 7.6; 17.4 (-13 0 14; -29 4 21) | 3.5; 7.4 | 5.9; 10.4 |
+| Short | 5.2; .1 (-12 1 9; -9 -1 11) | 6.4; 2.4 (-8 0 12; -6 0 6) | 3.5; 3.7 | 7.3; 7.4 |
+| Second | 7.4; 1.4 (-10 -1 14; -6 0 6) | 5.7; 1.1 (-10 -1 13; -8 -1 9) | 4.2; 4.3 | 7.8; 6.4 |
+| First | 4.4; 5.3 (-10 1 9; -12 1 11) | 4.0; 4.2 (-8 0 9; -11 1 10) | 2.6; 4.3 | 5.4; 8.4 |
+
+- **By year:** within 1.2 across; in depth within 2.
+- **A man on first:** the same picture (short 6.4; 4.2 and 6.0; 3.0, second 6.3; 3.4 and 6.8; 4.6). First holds the bag: 3.6; 1.4 v right, 4.0 deep v left (its across, .2, sits under what the squares can read).
+- **Whose habit:** around the man's own usual spot it falls by about 1 ft across at short and second. The rest changes from play to play. The hitter's own shading isn't split off here.
+- **Third v left** is two depths (guarding the bunt): no single spread fits it.
+- **Being chosen doesn't bend it:** ours read for only the man who had the ball equals every man, within .2 ft.
+- 🚩 **So near the man the truth lies between the two columns.** Across is what moves feet from the line, and MLB's is about halfway at short and second. The far rows are firm on both.
+
+### 3. Part 3: MLB's hard infield hits, by counts
+*85 mph and more: 4,419 hits, 28.7 of 1,000 low balls (29.4 28.8 27.8 by year). Ours: 32.4.*
+
+| | MLB, of 1,000 | Of 100 | Ours, of 1,000 | Of 100 |
+|---|---|---|---|---|
+| 15 ft and more from the usual spot | 13.4 (.3) | 47 | 16.7 | 51 |
+| 10 to 15; 6 to 10; under 6 | 6.0; 4.0; 5.3 | 21; 14; 18 | 6.5; 4.0; 5.3 | 20; 12; 16 |
+| Written as deflected (ours: knocked down) | 4.8 (.2) | 17 | 8.9 | 28 |
+| First touched by the pitcher; ended with him | 3.4 (.2); 1.0 (.1) | 12; 4 | 1.3 knocked down by him | 4 |
+| An infielder's, not deflected | 22.7 | 79 | | |
+| Race lost standing; race lost after a dive | *not told apart* | | .75; 6.2 | 2; 19 |
+| The door | none | | 16.6 | 51 |
+
+- **The throw can't be read:** the words name no throw in the first sentence of any of these plays. A throw named anywhere in the play: 4 of 100, which may be a later error. So "late" and "none" stay unknown. Balls knocked down but not written as deflected can't be seen either.
+- 🚩 **What we lack is the plain one:** a hard ball an infielder has cleanly, near or far, and no out. In ours a standing infielder loses the race on a hard ball .75 times in 1,000 low balls.
+- **From where the man stood on that play** (not his usual spot), 85 up, hits of 100 at 0 to 6, 6 to 10, 10 to 15, 15 to 20, 20 up: MLB 3.0 3.7 5.0 6.4 12.3; ours without the door 2.7 2.8 2.8 3.3 7.4.
+- **Where the far hard ones are picked up** (15 ft up, 85 up; 10th 50th 90th, ft from home): MLB's outs 117 143 157, our outs 112 134 148, **our door 126 147 157.** MLB's list puts hits at 122 149 161, but that place is doubtful (651).
+- 🚩 **MLB's infielders make outs where our door only gives hits:** outs picked up past 140 ft, 243 of 1,000 low balls; ours 94 (both on the squares).
+
+### 4. Part 4: one set of legs, no door, on paper
+*Less MLB, of 1,000 low balls, `meas`; the last two columns are the largest miss in any band of feet. Errors in all 1.2, .6, .9; by band .2 to .6.*
+
+| Legs; where he meets it | Out | Infield hit | Through | Largest miss | On `like` |
+|---|---|---|---|---|---|
+| *The seasons, door in* | +23.6 | -1.9 | -21.8 | 9.2 | 9.6 |
+| Today's; ours | +29.2 | -25.0 | -4.2 | 10.4 | 8.0 |
+| Today's; MLB's | -5.1 | +14.2 | -9.1 | 4.7 | 7.1 |
+| His own; ours | +80.8 | -27.0 | -53.8 | 25.5 | 23.0 |
+| His own; MLB's | +54.6 | +3.9 | -58.5 | 20.5 | 18.2 |
+| **`P0`, its hands; ours** | **+8.2** | **-6.5** | **-1.7** | **3.3** | **4.0** |
+| `P0`, its hands; MLB's | -31.6 | +34.7 | -3.1 | 12.1 | 10.9 |
+| `P0`'s legs, today's hands; ours | +15.0 | -24.3 | +9.3 | 6.2 | 6.2 |
+| `P0`'s legs, today's hands; MLB's | -20.4 | +16.0 | +4.4 | 8.4 | 9.0 |
+
+- **`P0` with its hands at our place, by feet** (0 to 3 .. 20 up): out +2.9 +2.2 +1.3 +1.3 +2.1 -1.6; hit -.9 -.8 -.9 -1.4 -.8 -1.7; through -2.0 -1.4 -.4 +.1 -1.3 +3.3. On `like`: out -2.9 -3.2 -3.9 -2.7 +.2 +1.3, hits within 1.1, through +3.0 +3.3 +4.0 +3.0 .0 -.1.
+- **By speed it isn't inside 5 everywhere:** `meas` +5.1 outs under 75 mph, the rest within 4.1; `like` up to 8.1 (95 to 105 mph: out -8.1, through +8.1).
+- 🚩 **How far to trust it.**
+  - Its hands (a ball reached with little to spare is held with no out) were sized on MLB's no-outs, so the hits are partly a fit read back. I didn't check how close its cells were to this table's.
+  - The same form failed its cells before (654).
+  - It ran at our meeting place, which 664 measured as wrong.
+- **MLB's place at 85 mph and more costs 3 hits of 1,000** (today's legs: -13.1 to -9.9). **Under 85 it makes 24 too many hits**, 22 of them under 75 mph. So the plan can't take MLB's place without a quicker play on slow balls: the exchange, the throw or the runner.
+- **The hard ordinary hit isn't the race's.** With any legs and today's hands, hits at 85 up stay 10 to 14 too few at either place. Only `P0`'s hands fill it. *That is the paper's; what MLB's man does on them isn't known.*
+- **His own legs without a door** stop 54 of 1,000 too many: `BALL.after`, or something like it, is needed.
+
+### What cancels
+1. **Outs too many far (+20.3) against through too few far (-20.9).** The same balls, on `meas`.
+2. **The door (22.9) against missing ordinary hits (-24.8).** Shut it alone and hits fall to 36.5 for 61.3.
+3. **On `like`, outs too few near (-10.0) against too many far (+15.0)**: "+5.0 in all" hides both.
+4. **Charging slow balls against a slow play:** MLB's place alone turns 28 of 1,000 into hits under 75 mph (from 6 too few to 22 too many).
+
+### Told and got
+| Architect | |
+|---|---|
+| 1. MLB's infield hits at 95 up, 3.5 to 6 of 100 | **Yes:** 4.4 (95 to 105), 3.6 (105 up) |
+| 2. MLB's share climbs steadily, ours jumps | **Half.** MLB's climbs, but to 13.0 past 20 ft, not 25. By feet ours climbs too, because the door spreads |
+| 3. Outs 15 to 25 too many, nine tenths far | **Yes on `meas`:** 23.6, of it 20.3 (86 of 100). **On `like` no:** 5.0 |
+| 4. Under 85 mph 10 too few hits without the door; at 95 up about MLB's with it | **Yes on `meas`:** -12.0; +2.7. `like` -8.1; +2.9 |
+| 5. No pairing within 5 in every band of feet | **Wrong:** `P0` with its hands, our place, on both scatters |
+| 6. Nearer `meas` | **Yes in all,** no across at short and second |
+
+**Mine:** (1) across nearer `like` at short and second, depth nearer `meas`: yes, on average over the two sides. (2) A third of hard hits within 10 ft: just under (32), and most of them deflected: **wrong** (23 of 100). (3) More outs far at every speed but under 75: **wrong**, under 75 has them and 105 up doesn't. (4) Own legs too few through: yes; their hits within 10 of MLB's: **wrong** (-27.0); `BALL.after`'s at MLB's place nearest on hits: **wrong**, though its outs are too few. (5) The words can't tell a late throw: yes.
+
+### Checks
+| Check | Got |
+|---|---|
+| `gametest.js 1000 7`, `hbfw2`, with the new recorder | `39096a04`; its rows are `rec664.js`'s to the byte |
+| Savant's join; low balls; `meas`'s level | 291,011; 154,131; -21.8, as 665 |
+| Paper against seasons, out hit through (asked: through within 5) | `meas` +5.5 -1.8 -3.8; `like` +5.1 -1.5 -3.5. **Outs are just past 5** |
+| The same man; place within 5 ft; the same base; my margin less the game's, 10 50 90 | 99.8; 99.9; 99.0 of 100; -.02 .00 +.03 s |
+| The spread's reader on our men | true 3.5 3.7 at short read 3.3 3.3; `like` within .2. **At first base it reads up to 1.5 low** |
+
+### Chosen after rows were seen
+- **`fit12.py`, the spread fitted through the squares.** `start12.py` took the square's width off and read our own true 3.5 ft at short as 0. Both outputs are kept.
+- **`own12.py`:** hits by feet from where the man stood, and pickups past 140 ft with both sides on the squares.
+
+### Not measured
+- Late throw, no throw, or a bobble that isn't written: Savant's words don't say. Also where a hit was picked up.
+- **A season on MLB's own scatter** (wide across, tight in depth). It would settle the rows near the man; both arms here miss it.
+- MLB's men differ from ball to ball in where they meet it; the paper gives each the middle.
+- **Totals depend on the mix:** by feet ours reads +23.6 outs and -21.8 through; weighed by speed alone, +17.5 and -16.3, because our balls don't fall at MLB's feet. Compare rows inside one table only.
+- Pitchers' and catchers' balls keep the seasons' own ending in part 4.
+
+**Claude's defaults:** `meas` leads by the rule in `plan.md`; errors and choices count as outs; the door includes 1.6 of 1,000 that had got by a man first (665's 21.0 left those out); nothing fitted.
+**Context at the end:** about 140,000 by my estimate, counted generously (no meter). All four parts are done. **Next, the architect's:** the ground ball's plan. My suggestion: `P0` with its hands as the start, no door, read on a scatter like MLB's before any season; MLB's meeting place only together with a quicker play on slow balls.

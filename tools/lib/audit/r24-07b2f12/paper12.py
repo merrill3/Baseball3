@@ -36,16 +36,16 @@ if MODE=='CHECK':
     k=(G[:,16]>=2)&(G[:,19]==0)&~ENDS_&x['any']; s=(x['i']+2==G[:,16]); print('same man %.1f of 100; place within 5 ft %.1f'%(100*s[k].mean(),100*(np.abs(r[x['k']]-G[:,17])<=5)[k&s].mean()))
     z=k&s&(KD[:,0]==2)&(o0.who.values==G[:,16])&(KD[:,4]==0); d=x['m']-KD[:,3]; q=z&(x['b']==KD[:,2]); print('plays made %d: the same base %.1f of 100; my margin less the game\'s, s, 10 50 90: %.3f %.3f %.3f'%(z.sum(),100*q.sum()/z.sum(),*np.quantile(d[q],[.1,.5,.9])))
 else:
-    KEEP={k:v for k,v in globals().items() if k in('three','FORM','S','G')}; PL=place_of(); PT=three('today',door=True)[0]; V=[('the seasons',None),('today, the door in',PT)]
+    KEEP={k:v for k,v in globals().items() if k in('three','FORM','S','G')}; PL=place_of(); PT=three('today',door=True)[0]; VV=[('the seasons',None),('today, the door in',PT)]
     J=[('today\'s legs, no door','today',{}),('own legs, no door','own',{}),('P0 with its hands','P0',{}),('P0\'s legs, today\'s hands','P0',dict(quick=(.22,4.9,.17,.66),edge=False))]
-    for nme,f,kw in J: V+=[(nme+'; ours',three(f,**kw)[0]),(nme+"; MLB's",three(f,place=PL,**kw)[0])]
-    V[0]=('the seasons',three('today',door=True)[2]['rec']); NOPRINT=1; sys.argv=['x',ARM]; exec(open('ways12.py').read()); MM,OO=load(ARM); PM,PO=[(np.zeros(len(m)),mix(m)) for m in MM],[mix(o) for o in OO]; YM=ym(MM[0])[:3]; assert len(OO[0])==len(V[0][1])
+    for nme,f,kw in J: VV+=[(nme+'; ours',three(f,**kw)[0]),(nme+"; MLB's",three(f,place=PL,**kw)[0])]
+    VV[0]=('the seasons',three('today',door=True)[2]['rec']); NOPRINT=1; sys.argv=['x',ARM]; exec(open('ways12.py').read()); MM,OO=load(ARM); PM,PO=[(np.zeros(len(m)),mix(m)) for m in MM],[mix(o) for o in OO]; YM=ym(MM[0])[:3]; assert len(OO[0])==len(VV[0][1])
     R=np.random.default_rng(5); GA=pd.factorize(MM[0].game_pk)[0]; WM=[R.poisson(1,GA.max()+1)[GA].astype(float) for _ in range(30)]; WO=[R.poisson(1,len(OO[0])).astype(float) for _ in range(30)]
     fe=lambda z:np.digitize(z.f,F6[1:-1]); sp=lambda z:np.digitize(z.ev,EB[1:-1])
     for ttl,c,NN in (('feet',fe,FN),('speed',sp,EN),('feet, balls under 85 mph',lambda z:np.where(z.ev<85,fe(z),6),FN+['rest']),('feet, 85 up',lambda z:np.where(z.ev>=85,fe(z),6),FN+['rest'])):
         nb=len(NN); print('== %s, by %s (%s), ours less MLB of 1,000 low balls: out | infield hit | through ; in all; the largest miss in any band'%(ARM,ttl,' '.join(NN)))
         bm,bo=[c(m) for m in MM],[c(o) for o in OO]
-        for q,(nme,P) in enumerate(V):
+        for q,(nme,P) in enumerate(VV):
             Y=[P[:,j] for j in range(3)]; t=[table(PM[i],bm[i],PO[i],bo[i],YM,Y,nb) for i in range(3)]; D=np.mean([1000*x[2][:,None]*(x[1]-x[0]) for x in t],0)
             if q==0: a=np.mean([1000*x[2][:,None]*x[0] for x in t],0); print('  %-34s'%'MLB',' | '.join(' '.join('%5.1f'%v for v in a[:,j]) for j in range(3)),'; %.1f %.1f %.1f'%tuple(a.sum(0)))
             if q in (0,2): B=[(lambda x:1000*x[2][:,None]*(x[1]-x[0]))(table(PM[0],bm[0],PO[0],bo[0],YM,Y,nb,WM[j],WO[j])) for j in range(30)]; er=np.std(B,0); era=np.std([b.sum(0) for b in B],0)
