@@ -1,5 +1,5 @@
 # 7b2q8: the logged plays of 642's arms (every man on second not forced, under two out, on an infielder's grounder), his chance of going and the fielder's of throwing at him as build642.py has them, and the rows of 642's gates for this play, weighted.
-import sys,os,json,subprocess; H0=os.path.dirname(os.path.abspath(__file__)); H7=H0+'/../r24-07b2q7'; sys.path[:0]=[H7]; from lib642 import *; import lib640; from lib640 import Ph
+import sys,os,json,subprocess; H8=os.path.dirname(os.path.abspath(__file__)); H7=H8+'/../r24-07b2q7'; sys.path[:0]=[H7]; from lib642 import *; import lib640; from lib640 import Ph
 D='/root/w/r642'; SEEDS=tuple(range(643,651)); K=30/28; C='play outs occ i pos px py T0 ev la sp L v vb F F8 seen go choice m1 s0 carry judge dive near end code park est open up ran xfer thr cov run id sdir br nout'.split()
 xg,wg=np.polynomial.hermite_e.hermegauss(31); wg=wg/wg.sum(); sg=lambda x:1/(1+np.exp(-x))
 def hat(x,k): x=np.clip(x,k[0],k[-1]); return np.array([np.interp(x,k,np.eye(len(k))[j]) for j in range(len(k))]).T
@@ -8,7 +8,7 @@ def load(a,seeds=SEEDS,d=D):
     o=[]
     for s in seeds: q=pd.DataFrame(np.fromfile('%s/%s-%d.nf'%(d,a,s),'f4').reshape(-1,len(C)).astype('f8'),columns=C); q['y']=s; o.append(q)
     q=pd.concat(o,ignore_index=True); q=q[(q.i==1)&(q.la<9.5)&~q.park.isin(lib640.parks())&(q.outs<2)].reset_index(drop=True); q['who2']=q.y*1e6+q.id
-    f='/root/w/ids-%d.txt'%os.getpid(); k=q[['id','v','judge']].drop_duplicates(); open(f,'w').write('\n'.join('%d %.9f %.9f'%tuple(r) for r in k.values)); u=np.array(subprocess.run(['node',H0+'/habitdraw.js','/root/w/c642',f],capture_output=True,text=True,check=True).stdout.split(),float); os.remove(f)
+    f='/root/w/ids-%d.txt'%os.getpid(); k=q[['id','v','judge']].drop_duplicates(); open(f,'w').write('\n'.join('%d %.9f %.9f'%tuple(r) for r in k.values)); u=np.array(subprocess.run(['node',H8+'/habitdraw.js','/root/w/c642',f],capture_output=True,text=True,check=True).stdout.split(),float); os.remove(f)
     q['u']=pd.Series(u,index=pd.MultiIndex.from_frame(k)).reindex(pd.MultiIndex.from_frame(q[['id','v','judge']])).values; assert q.u.notna().all()
     q['P']=q.pos.isin((1,2)); q['short']=q.pos==6; return q
 def base(q,N): return np.where(q.P,hat(q.sdir.values,N['KP'])@N['P'],hat(q.sdir.values,N['KI'])@N['I'])+N['v']*(q.v.values-27.5)+N['br']*np.log(q.judge.values/.14)/np.log(.8)

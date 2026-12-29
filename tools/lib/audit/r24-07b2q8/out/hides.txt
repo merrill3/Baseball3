@@ -1,0 +1,26 @@
+THE COUNT: scored a choice, nobody out, he at third or beyond, rundowns out: 21 (10 4 7) = 7.2 a league-season
+  who       by slice (wild throws among them)              all
+  pitcher   -22 to -15: 1 (0), -8 to 0: 1 (0), 0 to 8: 2 (1), 8 to 15: 2 (0), 15 to 22: 3 (3) 9 (4)
+  catcher   15 to 22: 1 (0)                                1 (0)
+  second    15 to 22: 1 (1), 22 to 30: 1 (0)               2 (1)
+  third     line to -30: 1 (1)                             1 (1)
+  short     -30 to -22: 1 (1), -22 to -15: 2 (1), -15 to -8: 5 (3) 8 (5)
+  the scorer's fielder and Savant's the same: 21 of 21
+  he beyond third on it: 4
+
+INFIELD HITS WITH SECOND ALONE ON WHICH HE TOOK THIRD OR MORE: 428 (146 151 131) = 147.6 a league-season
+  a ball an outfielder then had (off an infielder's glove): 61 (19 23 19) = 21.0 a league-season
+  a wild throw in the code: 41 (14 12 15) = 14.1 a league-season
+    he got a base on it (thrown to first or to third: not told): 37 (13 11 13) = 12.8 a league-season | by who {'short': 10, 'second': 9, 'pitcher': 8, 'third': 7, 'first': 3}
+    ... only the batter did: 4 (1 1 2) = 1.4 a league-season
+  a base named for the throw (TH3): 0 | the words name a choice: 0 | no sign of any throw: 327 (113 116 98) = 112.8 a league-season
+
+THE CEILING: infield hits of 100 balls, second alone; bases empty on the same balls (error); over, a league-season
+  all                                  plays  5211 |   8.6 |   8.1 | over  +0.5 of 100 | +10 (7) a season
+  short                                plays  1400 |   9.8 |   8.6 | over  +1.2 of 100 | +6 (4) a season
+  third                                plays  1081 |  10.8 |  13.3 | over  -2.5 of 100 | -9 (4) a season
+  pitcher, catcher                     plays   413 |  10.2 |   9.7 | over  +0.4 of 100 | +1 (2) a season
+  first and second (hardly ever look)  plays  2317 |   6.6 |   5.0 | over  +1.6 of 100 | +13 (4) a season
+  2024                                 plays  1602 |   8.2 |   7.2 | over  +1.0 of 100 | +16 (12) a season
+  2025                                 plays  1527 |   8.0 |   7.7 | over  +0.3 of 100 | +5 (12) a season
+  2026                                 plays  1379 |   8.2 |   7.2 | over  +1.0 of 100 | +14 (11) a season
