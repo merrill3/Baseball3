@@ -36091,3 +36091,99 @@ The verdict. The arm's exact numbers on any full season. Why third's outs rose. 
 - **What cancels:** outs of 100 tries are right in all (20.5) while the slow third by gain is out too often (28.2 for 24.8) and a foot is too dear; third base got worse (28.1 out of 100 tries for 19.1; `hbfw2` 25.3; with two out 29.1 for 12.3).
 - 🚩 **The reading, reasoned, not measured.** On the same tries a foot at release is worth 1.8 times as much in ours as in MLB (661: -.370 and -.203 in log odds). In a race, that ratio is the race's own spread in seconds: ours is one number (`STEAL.sd` .12 s with `BALL.playSd`), every pitcher has one delivery (1.05 s) and every throw is alike. MLB's race has the pitcher's own time (the new rating Hold: its spread is measured in feet, 661), the pitch thrown, the catcher's own time and each throw's place. **If that is right, the foot's worth is the defense's side to mend, with the level moved beside the spread, and not the runner's.** *What would overturn it: MLB's outs changing as steeply for a tenth of a second of the catcher's time as ours do (then MLB's race isn't wider, and a foot of gain isn't the margin we take it for).*
 - **Ruled.** (1) No second arm on the runner's side. (2) **Step 7b2u5, a paper, is Hold's paper and the race's together:** Hold's ties to the pitcher's hand and other measures (the owner's test, 661e); MLB's outs for a tenth of a second of the catcher's time and for a foot the pitcher allows; ours the same; and, worked on seasons already played (`emu662.py`), what luck, level and misjudgment together would make a foot worth MLB's. (3) Then one candidate for the runner's side and the pitcher's together. (4) Seeds: 675 to 678 are the build's and may be replayed; unplayed from 679.
+
+
+## 663. Step 7b2u5: the steal's race in seconds, and Hold (paper). **Hold is its own thing: apart from his hand, a pitcher's speed, fastball share, extension, role, strikeouts and walks explain 4 to 8 of 100 of what he lets a runner gain, and what is left lasts as well as before (next year r .72 and .65). MLB's race is about .3 s wide, ours .17: a tenth of a second of the catcher's time is worth 8.1 men caught of 100 there (error .9) and 18.1 here (.6). But players make little of that width: it is mostly luck on the try. Worked out, more luck with more time for every runner brings all five rows within two errors, never within one; Hold's spread alone hardly moves a foot's worth** (Dec 29, 2026; `claude/r24-07b2u5`; nothing in `js/`; no candidate, no new seeds; `tools/lib/audit/r24-07b2u5/`)
+
+**For the architect, first**
+1. **Hold is not something we already have** (part 1). The one named thing that matters is his hand, and only on pitches the runner stays on: right-handers allow 3.92 ft, left-handers 1.46. **On tries the two hands allow the same (11.00 and 11.00).** So a Hold rating should be drawn inside each hand, and hand shouldn't move the race itself.
+2. 🚩 **Your reading in 662a is half right.** The race is too narrow, but one delivery for every pitcher isn't why. Pitchers' lasting spread is .4 ft on held pitches and .9 to 1.0 ft on tries, .02 to .04 s of the race. MLB's race needs about .25 s (sd) more than ours has. Most of it must be try-to-try luck. *This is worked out from slopes, not measured on tries.*
+3. 🚩 **More luck was the wrong way in 662 because the level didn't move with it.** With luck near .24 and .07 to .09 s given to every runner, outs stay near 21 and a foot falls from 7.4 to about 4.2. No set I worked out reaches 2.5 within its error with the other rows right.
+4. 🚩 **Third base follows only part of the way:** 22 to 24 out of 100 (ours now 25.4 as played, MLB 19.1), but tries of third fall to .5 to .75 of now, so third's rate would need fitting again.
+
+### 1. Hold (MLB, a man on first; pitcher-seasons of 162 opportunities or more, 2024 to 2026)
+| Gain allowed, ft | right [717] | left [295] |
+|---|---|---|
+| Held pitches, 10th 50th 90th | 3.27 3.91 4.54 | .91 1.47 1.99 |
+| lasting sd | .44 | .37 |
+| all six together explain, of the spread as read | 4 (2) of 100 | 8 (5) |
+| of what lasts | 5 (3) | 11 (7) |
+| by season, as read | 2, 4, 3 | 21, 1, 6 |
+| next year r, as it is | .75 (.03) | .68 (.07) |
+| next year r, the six taken out | .72 (.03) | .65 (.08) |
+| On tries, 10th 50th 90th (5 tries or more: [530], [163]) | 8.96 10.78 12.66 | 9.11 10.78 12.75 |
+| lasting sd | .94 | 1.00 |
+| all six, as read; of what lasts | 8 (3); 22 (8) | 8 (7); 20 (16) |
+| next year r, as it is; six taken out | .37 (.07); .29 (.07) | .42 (.12); .28 (.13) |
+
+- **Each tie, held pitches, r (error), right then left:** speed +.08 (.06), +.14 (.08); fastball share -.07 (.05), +.05 (.06); extension +.07 (.05), +.26 (.07); share of games started +.13 (.05), +.01 (.08); strikeouts +.12 (.05), +.16 (.05); walks .00 (.05), +.04 (.08). Release height, arm angle and age add at most 1 of 100. Throws to first +.22 (.06), -.19 (.09).
+- **On tries:** speed +.19, extension +.18, walks +.17, strikeouts +.15, starting -.15 (right-handers, errors .05 to .06). Harder throwers and relievers allow a little more.
+- Hand explains 90 of 100 of the spread over all pitchers on held pitches, and none of it on tries. For third, hand explains nothing on held pitches either (3.91, 3.92), and the six explain 3 of 100.
+- The part the six don't explain drives tries: +.68 (.04) log odds a foot. Gain on held pitches and on tries, same pitcher: r +.39 (.05), so they are related but not one number.
+- **Selection is small.** A foot more allowed goes with 3.7 of 100 (1.0) fewer opportunities a man he puts on first. Some of that must be the steals themselves, which end the opportunity. Batters faced a game: -.2 (.8). Back the next year, by thirds of gain allowed: 62, 60, 57 of 100 (3 each).
+
+### 2 and 3. The race in seconds, MLB and ours (`who`, seeds 675 to 678, 14,427 tries of second)
+| | MLB | ours |
+|---|---|---|
+| **The race's whole spread (sd), from the catcher's slope** | **.36 s (.32 to .40)** | **.16 (.16 to .17)** |
+| from the slope on his lasting time | .31 (.25 to .39) | the same |
+| from a foot at release, at 28 ft/s | .29 (.27 to .31) | .12 (.12 to .13) |
+| what our numbers add up to | | .173: margin .077, luck .088, the close play's curve .127 |
+| A tenth of a second of the catcher's time, points | -8.1 (.9) | -18.1 (.6) |
+| by season | -8.7, -8.7, -7.3 | -19.5, -17.2, -19.4, -15.7 |
+| lasting (read from the season beside it) | -9.5 (2.0) | |
+| the runner's place and speed held | -10.2 (.9) | |
+| Out of 100 by fifths of his time, quick to slow | 27.9 22.9 21.9 18.1 16.0 | 38.3 24.8 19.2 15.3 9.1 |
+| A foot at release, same tries, points | -3.6 (.2), by pitcher | -8.5 (.4), by runner |
+| a lasting foot | -4.0 (.9), by pitcher; -2.5 (1.0), by runner (661) | -7.2 (.4), by runner (662) |
+| A foot stands for, of the catcher's time | .044 s (.006) | .047 s |
+| Catcher's time to second, 10th 50th 90th | 1.879 1.956 2.024 | 1.979 2.060 2.131 |
+| exchange | .597 .650 .710 | .684 .722 .757 |
+| the throw | 1.247 1.303 1.373 | 1.256 1.335 1.399 |
+| his time, sd; next year r | .054; .83 (.04) | .063; fixed |
+
+- **The pitcher (MLB).** A foot of gain on tries -3.8 points (.3), lasting -3.9 (.9). A foot allowed on held pitches: -4.9 points (1.2), and +1.31 tries of 100 opportunities (.08) on 1.97. The 90th pitcher inside a hand is tried 2.3 times as often as the 10th.
+- **Third.** MLB: a tenth -5.0 (1.4), lasting -7.3 (3.7), whole spread .43 s (.34 to .59); catcher's time 1.427 1.521 1.618, next year r .49 (.13). Ours: a tenth -20.5 (2.4), spread .16; time 1.592 1.652 1.708. A pitcher's lasting foot can't be read for third.
+- **Our pieces, sd over tries; between players:** delivery 0; 0. Pitch's flight .029; .015. Exchange .027; .029. Throw .053; .054. Tag 0; 0. Runner .041; .038.
+- **No spread at all in ours:** the delivery and the tag. **None from one try to the next by the same player:** the exchange, the throw, the runner's start. MLB's try-to-try spread for these isn't in the public tables.
+- **Measured:** the slopes and the catchers' times. **Worked out:** the whole spread (a normal race at 21.4 out of 100) and what a foot stands for. No public table I found gives the pitcher's delivery in seconds, so there is no row for it.
+
+### 4. What an arm would need (worked out; none of it is an input)
+| luck, shift, judge, pitchers' sd | out of 100 | a foot | thirds by gain | worst row, in errors | third: out of 100, tries x now |
+|---|---|---|---|---|---|
+| MLB | 21.7 (.6) | -2.5 (1.0) | 24.8 20.6 15.5 | | 19.1 |
+| the arm as it is: .088, 0, 1, 0 | 20.9 | -7.4 | 27.1 18.5 14.2 | 4.9 | 26.6, 1.00 |
+| **.24, +.09 s, 1, .02** | 20.6 | -4.3 | 24.2 19.3 16.6 | **1.8** | 23.7, .74 |
+| .22, +.07 s, .7, .02 | 20.7 | -4.4 | 24.1 19.4 16.7 | 1.9 | 23.1, .52 |
+| .24, +.08 s, .7, .04 | 20.5 | -4.0 | 23.7 19.4 16.9 | 2.0 | 21.8, .51 |
+| .30, +.12 s, .4, .04 | 20.2 | -2.9 | 22.4 19.5 17.6 | 2.9 | 19.2, .29 |
+
+- **None of 864 sets brings all five rows within one error, or within 1.5.** Four come within two. Tries by thirds of speed stay close (.76 1.71 3.62 for .67 1.81 3.78), but their level is set to MLB's here, not reached.
+- **The rows pull apart:** the luck that brings a foot to -2.9 flattens the thirds too far. A likely reason: MLB's same-tries foot (-3.4) is steeper than its lasting one (-2.5). Ours has no gain that differs from try to try, so one number must serve both.
+- **Judge** hardly moves second; small values bring third's outs down and cut its tries hard. **The pitchers' sd** (.02 to .04 s) moves a foot by about .1 to .2; its worth is Hold's own row: a pitcher's foot at -3.7 to -3.9 (MLB -4.0).
+- **How far to trust it:** on the arm as it is, it gives 20.9 out of 100 (played 21.3), a foot -7.4 (-7.2), thirds 27.1 18.5 14.2 (28.2 19.4 15.2). So it reads outs about half a point to a point low.
+
+### What cancels
+Our catchers are .10 s slower than MLB's to second and .13 s to third, while outs in all are right. So something else in ours takes that time back (the tag, the delivery or the runner's start; not separated). A shift of the level should be weighed with that.
+
+### Told and got
+1. MLB 4 to 9 points a tenth, ours 12 or more: **right**, 8.1 and 18.1. 2. Under a quarter beyond hand: **right**, 4 and 8 of 100 (22 and 20 of what lasts on tries). 3. Hands differ more than pitchers inside one: **right on held pitches** (2.46 ft; 10th to 90th 1.27 and 1.08), **wrong on tries** (0). 4. Some set reaches all at once: **not within one error**; three to four within two, at luck .22 to .25, as you placed it. 5. Our catchers under .08 s, MLB's over .12: **half wrong**, ours .152, MLB's .145.
+
+### Claude's defaults
+Shares are read against the raw spread and what lasts (next year's r): splitting off one pitch's noise by moments, as 661 did, swung from -220 to +100 of 100 by season. What runners don't see on a try (the rest of the arm, the pitch thrown; sd .053 s) was added to the worked-out race from the recorded margins; without it outs read 1.3 lower. The pitchers' spread is seen by runners too.
+
+### Not measured
+- **Height:** the league's people page was refused by this session's network settings (12 requests, all refused); I left it alone. Release height stands beside it, not for it.
+- The pitcher's delivery in seconds; MLB's try-to-try spread of each piece; pick-offs' part in Hold; why a lasting foot reads -4.0 by pitcher and -2.5 by runner (within their errors).
+- No arm was played. `gametest` and `test.js` were not run: nothing in `js/` or `tools/tests` changed.
+
+**My context at the end:** about 150,000 by my own estimate, at the line; all four parts are done.
+
+### 663a. Ruling on 663 (the steal's race in seconds, and Hold): **accepted. Hold is its own thing (inside a hand, six other measures explain 4 to 8 of 100 of what a pitcher allows; it lasts as well with them taken out). MLB's race is about .3 s wide and ours .17: a tenth of a second of the catcher's time is worth 8.1 men caught of 100 there and 18.1 here. My reading in 662a was half right: the race is too narrow, but pitchers' differences are not why (.02 to .04 s). No set of the levers we have reaches MLB within one error: the form is the question, and it goes outside** (the architect, Dec 29, 2026)
+- **Merged by squash** (no conflict; no markers; no names; nothing in `js/`, `tools/tests`, `docs/plan.md`). Four parts, context about 150,000 (at the line).
+- **Checked by me** (`r24arch/popcheck.py`, Savant's catcher page fetched afresh, catchers of 15 tries or more): a tenth of a second slower is worth -8.1 (1.6) men caught of 100 in 2024 and -9.9 (1.9) in 2025 (663: -8.1 (.9); by season -8.7, -8.7, -7.3). Catchers' time 10th, 50th, 90th 1.886, 1.967, 2.036 and 1.897, 1.956, 2.011 (663: 1.879, 1.956, 2.024). **It holds.**
+- **Told and got (the brief), mine: 2 right, 2 half, 1 not reached.** MLB 4 to 9 points a tenth, ours 12 up: right (8.1, 18.1). Under a quarter beyond hand: right. Hands differ more than pitchers inside one: right on held pitches, **wrong on tries (both hands allow 11.0 ft)**. Some set reaches all rows: **not within one error**. Catchers' spread: half wrong (ours .152 s, MLB .145).
+- **For Hold (the owner's rating; their test 2 is passed):** drawn inside each hand; the hand's own effect is on pitches the runner stays on (3.92 ft right, 1.46 left) and none on tries. A pitcher's lasting spread is .44 ft on held pitches and .94 on tries; a foot allowed on held pitches is +1.31 tries of 100 opportunities on 1.97 and -4.9 men caught; the 90th pitcher is run on 2.3 times as often as the 10th. **So Hold's main work is on who is run on, and little on the race itself.** Recorded in DESIGN.md 10.2.
+- **What cancels:** our catchers are .10 s slower than MLB's to second (2.060 for 1.956) and .13 s to third, our runners 1.6 ft farther off at release, and outs in all are right. Some piece of our race takes that back (the delivery, the tag or the start; not separated).
+- 🚩 **The form.** MLB's foot is worth about the same on one try (-3.4 to -3.6) as lasting (-2.5 by runner, -4.0 by pitcher), and one try's gain varies by 3.8 ft where runners differ by 1.0 (661). Ours has no gain, delivery, throw or tag that differs from try to try: one noise serves for all. *My reading, not measured: a jump drawn on each try, part of it seen before the runner commits, would give the race its width and the runners their time at once (the tries we see being the good jumps). It is a guess about form, so it is no packet's input.*
+- **Ruled.** (1) No candidate yet: **outside question 26** (the race's pieces in seconds: the pitcher's time to the plate and its spread, the throw from try to try, the tag, the jump and whether runners abandon bad ones) goes to the owner now; `gemini/steal-race-width.md`. It matters more than question 20, which can wait. (2) After its answer is tested: one candidate for the runner's and the pitcher's side together, built and fitted in one session and read in a fresh one (662 ran to 190,000). (3) **Meanwhile the one session is the ground ball's opening paper, step 7b2f11** (661b), which doesn't touch the steal.
