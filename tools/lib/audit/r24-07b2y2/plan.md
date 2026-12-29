@@ -25,3 +25,11 @@ Our infielders come in 8 to 12 ft farther than Savant's before they have the bal
 **Got, what follows:** one draw for everybody is what MLB's plays show: the man on first two bases and the batter at second together 5.7, 28.2, 21.2 of 100 (fumble, throw to first, to second), where one draw gives 5.7, 28.2, 21.2 and no link 1.2, 14.6, 10.7.
 **A choice with an error:** throws and catches at second or beyond always; to first never; a fumble by who under two out (pitcher 35 of 100, first 44, second 81, third 73, short 88), 24 with two out.
 **Told, the patch:** levers off `7aa3cff8`, `hbfw2` `39096a04` unchanged; with the lever another number, all checks passed.
+
+## Told: the build seeds 659 to 662 (written before their files are opened)
+- 🚩 **`wild.hit` is 0 in the arm.** The key works (its size .0431), but the game's own check (`gametest`) refuses an infielder's error on a hit, and the brief leaves errors on hits to 7b2y3. *(Claude's default; it touches no gate.)*
+- **G1** all five pass (9 in 10), a little low (balls knocked down are had and can't be fumbled): pitcher 8 to 10, first 12 to 14, second 11 to 13, third 19 to 22, short 16 to 19. **G2** all pass (4 in 5). **G3** +4 to +7 (3 in 4).
+- **G4** to first: third 17.5 to 20.5, short 12 to 15, second 2 to 3.5: pass (3 in 5; third the nearest). **G5** pass (3 in 5), the last band nearest. **G6, G7** pass, two errors of the pair (4 in 5). **G8** pass (9 in 10). **G9** 2.0 to 2.8 (4 in 5).
+- 🚩 **G10, fumbles: 590 to 640, and 607 is the line** (1 in 2 to miss): our infield has about a tenth fewer grounders than MLB's (39,900 for 43,300), so level rates can't add up to MLB's count. Wild throws 390 to 440 (402 is the line), the missed catch 80 to 105 (96).
+- 🚩 **G11:** about 35 rows, each inside two errors of the pair with four pairs of seasons: by luck alone one to three will be past it. All inside: 1 in 6 even if the lever moves nothing.
+- Errors by the old name (`field_error`, choices in it) +.03 to +.05 a team-game; runs +.02 to +.10.
