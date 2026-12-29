@@ -1,0 +1,31 @@
+MLB, second alone, under two out; 2 ft = 0.074 s
+all years                            ask 0.036 | plays 0.177 seasons 0.116 2 ft +0.251 -0.047
+     ask 0.04(0.18) sd 0.41(0.12) width 0.51(0.12) top 1.00(-) d0 -1.68(0.11) d1 -3.00(-) d2 -2.81(0.20) d3 1.51(0.08) d4 -0.24(0.06) j 1.58(0.07) n0 0.88(0.02) n1 0.98(0.01) n2 0.98(0.01) n3 0.69(0.11) n4 0.66(0.09) | misfit 340 of 243, plays 5438
+2024                                 ask -0.395 | plays 0.174 seasons nan 2 ft -0.070 +0.070
+     ask -0.39(0.17) sd 0.27(0.20) width 0.80(-) top 1.00(-) d0 -1.54(0.19) d1 -3.00(-) d2 -2.58(0.29) d3 1.63(0.15) d4 -0.12(0.10) j 1.69(0.12) n0 0.89(0.03) n1 0.99(0.01) n2 0.99(0.01) n3 0.90(0.06) n4 0.76(0.06) | misfit 201 of 237, plays 1905
+2025                                 ask -0.001 | plays 0.024 seasons nan 2 ft -0.067 +0.024
+     ask -0.00(0.02) sd 0.01(-) width 0.01(-) top 1.00(-) d0 -1.90(0.19) d1 -2.75(0.34) d2 -3.00(-) d3 1.63(0.13) d4 -0.25(0.09) j 1.52(0.10) n0 0.90(0.03) n1 0.95(0.04) n2 1.00(-) n3 0.49(0.19) n4 0.69(0.05) | misfit 147 of 237, plays 1844
+2026                                 ask -0.069 | plays 0.218 seasons nan 2 ft -0.015 +0.042
+     ask -0.07(0.22) sd 0.31(0.16) width 0.53(0.23) top 1.00(-) d0 -1.49(0.15) d1 -3.00(-) d2 -2.50(0.35) d3 1.10(0.12) d4 -0.29(0.09) j 1.32(0.12) n0 0.87(0.03) n1 1.00(-) n2 0.95(0.03) n3 0.76(0.14) n4 0.73(0.10) | misfit 157 of 237, plays 1689
+639's count, relays and rundowns in  ask 0.634 | plays 0.362 seasons nan 2 ft -0.030 -0.108
+     ask 0.63(0.36) sd 0.64(0.14) width 0.38(0.06) top 1.00(-) d0 -1.68(0.11) d1 -3.00(-) d2 -2.83(0.20) d3 1.52(0.08) d4 -0.24(0.06) j 1.59(0.07) n0 0.63(0.14) n1 0.93(0.05) n2 0.92(0.05) n3 0.05(0.49) n4 0.03(0.47) | misfit 384 of 243, plays 5438
+THE ERROR, the largest of the three: 0.251
+
+IF THROWS THAT GOT NOBODY ARE HIDDEN IN HITS: our plays drawn with MLB's own sizes, the ask planted, a share of the safe throws struck out; the same reader, mean and spread of ten
+  true -0.20 |   0 of 100 hidden: -0.158 0.063 (told: safe 74, out 193) |  50 of 100 hidden: -0.087 0.027 (told: safe 37, out 194) |  80 of 100 hidden: -0.013 0.045 (told: safe 14, out 200) | 100 of 100 hidden: 0.022 0.007 (told: safe 0, out 197)
+  true 0.00 |   0 of 100 hidden: 0.015 0.061 (told: safe 26, out 182) |  50 of 100 hidden: 0.010 0.037 (told: safe 14, out 181) |  80 of 100 hidden: 0.073 0.080 (told: safe 5, out 178) | 100 of 100 hidden: 0.044 0.026 (told: safe 0, out 172)
+  true 0.12 |   0 of 100 hidden: 0.114 0.050 (told: safe 15, out 162) |  50 of 100 hidden: 0.144 0.040 (told: safe 7, out 162) |  80 of 100 hidden: 0.137 0.029 (told: safe 3, out 155) | 100 of 100 hidden: 0.124 0.052 (told: safe 0, out 153)
+  true 0.32 |   0 of 100 hidden: 0.329 0.045 (told: safe 8, out 108) |  50 of 100 hidden: 0.285 0.072 (told: safe 3, out 106) |  80 of 100 hidden: 0.312 0.058 (told: safe 1, out 113) | 100 of 100 hidden: 0.307 0.060 (told: safe 0, out 109)
+
+misfit by column (held, went, safe, out): [ 74.  55.  48. 117.] 
+THE WORST CELLS: who, band, plays, what is, what the fit says (held, went, thrown at safe, out)
+   short 13 119 [39.5 50.4  0.8  9.2] [40.  53.3  3.5  3.1]
+   third 19 14 [64.3 28.6  0.   7.1] [92.4  5.5  0.4  1.7]
+   short 6 59 [33.9 61.   0.   5.1] [29.1 69.1  1.2  0.6]
+   third 9 92 [77.2 19.6  0.   3.3] [73.5 25.4  0.6  0.5]
+   second 0 156 [ 1.9 98.1  0.   0. ] [ 0.3 99.7  0.   0. ]
+   short 3 46 [10.9 84.8  0.   4.3] [23.5 75.9  0.5  0.1]
+   third 18 42 [78.6 21.4  0.   0. ] [89.6  7.9  0.7  1.8]
+   short 16 130 [54.6 34.6  0.  10.8] [48.8 40.4  4.3  6.6]
+   short 11 82 [31.7 62.2  0.   6.1] [36.5 58.8  2.8  1.9]
+   third 3 18 [61.1 27.8  0.  11.1] [62.9 36.6  0.3  0.2]
