@@ -10,17 +10,17 @@ feet from second, first out at first, by pos
 {1: '0:0(3) 15:20(20) 30:19(27) 45:22(58) 60:25(341) 75:59(282) 90:91(90)', 3: '0:nan(0) 15:nan(0) 30:nan(0) 45:17(18) 60:24(461) 75:26(673) 90:33(249)', 4: '0:9(128) 15:7(495) 30:10(853) 45:13(783) 60:22(318) 75:25(8) 90:nan(0)', 5: '0:0(1) 15:27(22) 30:15(105) 45:14(321) 60:10(928) 75:11(733) 90:21(89)', 6: '0:7(166) 15:7(649) 30:7(1042) 45:6(655) 60:5(162) 75:20(5) 90:0(1)'}
 ours {1: '0:nan(0) 15:nan(0) 30:nan(0) 45:6(123) 60:3(1383) 75:4(959) 90:28(29)', 3: '0:nan(0) 15:nan(0) 30:0(2) 45:6(62) 60:3(755) 75:4(1425) 90:4(338)', 4: '0:7(1052) 15:9(1918) 30:4(1997) 45:4(1633) 60:6(597) 75:23(43) 90:nan(0)', 5: '0:nan(0) 15:0(40) 30:3(283) 45:4(995) 60:5(2111) 75:6(1678) 90:4(280)', 6: '0:6(798) 15:9(2042) 30:4(2748) 45:4(2018) 60:5(507) 75:18(11) 90:nan(0)'}
 launch:  (-91, -40]:68 (-40, -25]:21 (-25, -15]:10 (-15, -5]:11 (-5, 5]:11 (5, 10]:8
-Jim Jarvis grounds out, second baseman Ketel Marte to first baseman Tim Tawa. Austin Riley to 2nd.
-Lourdes Gurriel Jr. grounds out, shortstop Darell Hernaiz to first baseman Nick Kurtz. Geraldo Perdomo to 2nd.
-Randy Arozarena grounds out sharply, second baseman Christian Moore to first baseman Vaughn Grissom. J.P. Crawford to 2nd.
-Will Smith grounds out, shortstop Oneil Cruz to first baseman Rowdy Tellez. Freddie Freeman to 2nd.
-Kyle Schwarber grounds out, second baseman Miguel Rojas to first baseman Freddie Freeman. Justin Crawford to 2nd.
-Zach McKinstry grounds out, second baseman Cole Young to first baseman Josh Naylor. Max Clark to 2nd.
-Josh Naylor grounds out, second baseman Otto Lopez to first baseman Matt Mervis. Pavin Smith to 2nd.
-Paul DeJong grounds out, shortstop Trey Sweeney to first baseman Spencer Torkelson. Amed Rosario to 2nd.
+[MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]
 none: error in the words 91 of 100;  {6: 0.26, 5: 0.24, 4: 0.24, 3: 0.14, 1: 0.11, 2: 0.01}
-Ryan Kreidler reaches on a fielder's choice, fielded by shortstop Brayan Rocchio. Kody Clemens to 2nd.
-Vinnie Pasquantino reaches on a fielder's choice, fielded by second baseman Jose Altuve. Bobby Witt Jr. to 2nd.
-Gunnar Henderson reaches on a fielder's choice, fielded by second baseman Nicky Lopez. Emmanuel Rivera to 2nd.
-Padres challenged (force play), call on the field was overturned: Jake Cronenworth reaches on a fielder's choice, fielded by second baseman Jorbit Vivas. Fernando Tatis Jr. to 2nd.
-Ha-Seong Kim reaches on a fielder's choice, fielded by second baseman Kyren Paris. Jackson Merrill to 2nd.
+[MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]
+Padres challenged (force play), call on the field was overturned: [MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]

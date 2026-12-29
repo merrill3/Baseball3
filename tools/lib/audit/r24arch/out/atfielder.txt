@@ -1,4 +1,4 @@
-deflected plays in all: 576 of 30273 ; example: Matt Shaw singles on a ground ball to third baseman Max Muncy, deflected by pitcher Jack Dreyer.
+deflected plays in all: 576 of 30273 ; [MLB play text removed: it held players' names]
 
 60-75 mph, per 100 balls; degrees from the nearest spot 0-1  1-2  2-3  3-4  4-6  6-8  8-10
   balls                          454   420   465   476   899   841   583

@@ -8,13 +8,13 @@ OUTS WITH .8 s OR MORE TO SPARE, tag-ups (MLB, catches at the glove; home .53, t
   all home: 2845 chances, 2824 tries, 4 out (0.14 of 100 tries)
   all third: 1255 chances, 1030 tries, 2 out (0.19 of 100 tries)
   their words, to 4:
-    1.46 s | Miguel Rojas lines into a double play, right fielder Jake McCarthy to catcher Gabriel Moreno. Freddie Freeman out at home.
-    0.94 s | William Contreras lines into a double play, center fielder Kevin Kiermaier to catcher Austin Barnes. Brice Turang out at home. Jackson Chourio to 3rd.
-    0.81 s | Jazz Chisholm Jr. lines into a double play, center fielder Johan Rojas to catcher J.T. Realmuto. Cody Bellinger out at home.
-    1.37 s | Dodgers challenged (tag play), call on the field was upheld: Shohei Ohtani flies into a double play, left fielder Lourdes Gurriel Jr. to catcher Gabriel Moreno. Enrique Hernandez out at home
+    1.46 s | [MLB play text removed: it held players' names]
+    0.94 s | [MLB play text removed: it held players' names]
+    0.81 s | [MLB play text removed: it held players' names]
+    1.37 s | [MLB play text removed: it held players' names]
   their words, to 3:
-    0.85 s | Ryan McMahon lines into a double play, center fielder Blake Perkins to shortstop Willy Adames to third baseman Joey Ortiz. Ezequiel Tovar out at 3rd.
-    0.82 s | Bob Seymour lines into a double play, right fielder Nathan Lukes to third baseman Addison Barger. Chandler Simpson out at 3rd.
+    0.85 s | [MLB play text removed: it held players' names]
+    0.82 s | [MLB play text removed: it held players' names]
 ONLY THE LEAD RUNNER TAGS UP: outfield flies caught, under two out, two or more men on: of 100, lead moved up, the one behind too
   second and third           2024 [339] lead made it 75.2, both 42.2; the one behind went while the lead stayed 0.0; lead out, the other made it 0.3; 143 a season both
   second and third           2025 [364] lead made it 79.7, both 40.7; the one behind went while the lead stayed 0.0; lead out, the other made it 0.5; 148 a season both

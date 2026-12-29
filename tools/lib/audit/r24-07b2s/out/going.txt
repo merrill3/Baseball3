@@ -1,0 +1,104 @@
+pitches 394184 balls in play, bunts out 69503 speed known of 100: 99.8
+GOING OF 100: pitches (error) [n] | balls in play (error) [n] | pitches by year | in play by year | share of the balls in play
+  all                        |  3.02 (0.03) [394184] |  3.28 (0.07) [69503] | 3.2 3.0 2.8 | 3.5 3.2 3.1 | 100.0
+  first alone                |  3.91 (0.04) [257393] |  4.42 (0.10) [44909] | 4.1 3.9 3.7 | 4.6 4.3 4.3 | 64.6
+  first and second           |  0.70 (0.03) [80566] |  0.53 (0.06) [14005] | 0.8 0.7 0.6 | 0.7 0.6 0.3 | 20.2
+  first and third            |  4.19 (0.12) [30404] |  3.92 (0.27) [5609] | 4.7 4.0 3.9 | 4.6 3.6 3.6 |  8.1
+  full                       |  0.02 (0.01) [25821] |  0.06 (0.03) [4980] | 0.0 0.0 0.0 | 0.1 0.1 0.0 |  7.2
+  0 out                      |  2.77 (0.05) [161609] |  3.14 (0.11) [28359] | 2.9 2.9 2.5 | 3.5 3.1 2.9 | 40.8
+  1 out                      |  3.19 (0.05) [232575] |  3.38 (0.10) [41144] | 3.4 3.1 3.0 | 3.6 3.3 3.3 | 59.2
+  full count                 | 17.65 (0.41) [16503] | 18.07 (0.54) [4764] | 19.9 17.2 16.0 | 21.6 16.1 16.8 |  6.9
+  not a full count           |  2.38 (0.03) [377681] |  2.19 (0.06) [64739] | 2.5 2.4 2.3 | 2.3 2.2 2.1 | 93.1
+  full count, 0 out, first alone | 23.00 (0.80) [4730] | 23.43 (1.13) [1430] | 25.8 22.8 20.7 | 30.2 22.1 18.8 |  2.1
+  full count, 0 out, first and second |  0.42 (0.20) [1187] |  0.29 (0.29) [348] | 0.3 0.7 0.3 | 0.0 0.8 0.0 |  0.5
+  full count, 0 out, first and third |  9.13 (1.58) [416] | 13.68 (3.34) [117] | 12.2 5.6 8.9 | 18.2 7.9 14.3 |  0.2
+  full count, 0 out, full    |  0.00 (0.00) [341] |  0.00 (0.00) [99] | 0.0 0.0 0.0 | 0.0 0.0 0.0 |  0.1
+  full count, 1 out, first alone | 26.17 (0.72) [5938] | 26.14 (1.05) [1729] | 28.8 24.9 24.9 | 30.0 22.5 26.2 |  2.5
+  full count, 1 out, first and second |  1.63 (0.27) [2334] |  2.49 (0.58) [602] | 2.7 1.4 0.9 | 4.0 1.9 1.5 |  0.9
+  full count, 1 out, first and third | 23.77 (1.82) [795] | 19.63 (2.86) [214] | 29.6 23.5 18.3 | 19.7 20.0 19.2 |  0.3
+  full count, 1 out, full    |  0.00 (0.00) [762] |  0.00 (0.00) [225] | 0.0 0.0 0.0 | 0.0 0.0 0.0 |  0.3
+  count 0-0                  |  2.01 (0.04) [109338] |  1.42 (0.10) [12627] | 2.0 2.1 1.9 | 1.7 1.3 1.3 | 18.2
+  count 0-1                  |  2.11 (0.06) [52631] |  1.53 (0.14) [9648] | 2.2 2.1 2.0 | 1.4 1.8 1.4 | 13.9
+  count 0-2                  |  2.17 (0.09) [27746] |  2.74 (0.21) [5246] | 2.4 2.2 1.9 | 3.5 2.5 2.2 |  7.5
+  count 1-0                  |  2.46 (0.08) [40104] |  1.98 (0.16) [6350] | 2.6 2.6 2.2 | 1.5 2.1 2.3 |  9.1
+  count 1-1                  |  2.68 (0.08) [38443] |  2.55 (0.19) [7729] | 3.0 2.6 2.5 | 3.0 2.3 2.4 | 11.1
+  count 1-2                  |  2.95 (0.09) [36854] |  3.05 (0.19) [7960] | 2.9 3.1 2.9 | 2.9 3.4 2.8 | 11.5
+  count 2-0                  |  1.84 (0.12) [13118] |  1.13 (0.22) [2116] | 2.1 1.9 1.6 | 0.9 1.2 1.4 |  3.0
+  count 2-1                  |  2.79 (0.12) [18943] |  2.74 (0.25) [4155] | 2.8 2.8 2.8 | 2.5 3.1 2.7 |  6.0
+  count 2-2                  |  3.23 (0.10) [28665] |  2.81 (0.20) [7038] | 3.5 2.9 3.2 | 2.9 2.7 2.8 | 10.1
+  count 3-0                  |  1.24 (0.18) [4046] |  0.57 (0.61) [176] | 1.4 0.8 1.5 | 0.0 1.8 0.0 |  0.3
+  count 3-1                  |  2.85 (0.19) [7793] |  2.77 (0.40) [1694] | 3.1 3.1 2.5 | 2.1 2.9 3.3 |  2.4
+  count 3-2                  | 17.65 (0.37) [16503] | 18.07 (0.56) [4764] | 19.9 17.2 16.0 | 21.6 16.1 16.8 |  6.9
+speed fifths cut at [26.2 27.  27.8 28.5]
+  speed, fifth 1             |  0.90 (0.04) [83931] |  1.02 (0.09) [15170] | 0.9 1.0 0.8 | 1.1 1.0 1.0 | 21.8
+  ... full count, 1 out      |  8.18 (0.66) [2225] |  8.35 (0.98) [623] | 9.9 7.2 7.6 | 9.6 6.2 9.1 |  0.9
+  ... not a full count       |  0.60 (0.03) [80226] |  0.55 (0.07) [14111] | 0.6 0.7 0.5 | 0.5 0.7 0.5 | 20.3
+  speed, fifth 2             |  1.93 (0.05) [75590] |  2.30 (0.13) [13506] | 2.0 2.0 1.7 | 2.4 2.4 2.1 | 19.4
+  ... full count, 1 out      | 17.39 (1.13) [1944] | 17.38 (1.61) [564] | 19.2 15.4 17.6 | 17.2 13.6 21.9 |  0.8
+  ... not a full count       |  1.30 (0.04) [72278] |  1.28 (0.10) [12542] | 1.3 1.4 1.2 | 1.3 1.5 1.0 | 18.0
+  speed, fifth 3             |  2.75 (0.07) [81862] |  3.51 (0.15) [14513] | 2.9 2.7 2.7 | 3.9 3.3 3.2 | 20.9
+  ... full count, 1 out      | 19.67 (1.09) [2013] | 21.53 (1.71) [562] | 24.7 17.2 16.7 | 29.0 17.3 17.5 |  0.8
+  ... not a full count       |  2.02 (0.05) [78448] |  2.18 (0.13) [13533] | 2.0 2.0 2.1 | 2.2 2.2 2.1 | 19.5
+  speed, fifth 4             |  4.08 (0.08) [79349] |  4.34 (0.18) [13762] | 4.5 4.1 3.8 | 4.8 4.1 4.1 | 19.8
+  ... full count, 1 out      | 21.77 (1.17) [2026] | 21.27 (1.60) [550] | 23.1 22.3 20.2 | 21.4 21.1 21.4 |  0.8
+  ... not a full count       |  3.29 (0.07) [75993] |  2.99 (0.15) [12810] | 3.7 3.2 3.0 | 3.4 2.8 2.8 | 18.4
+  speed, fifth 5             |  5.73 (0.10) [72609] |  5.69 (0.22) [12409] | 6.2 5.9 5.2 | 5.9 5.7 5.5 | 17.9
+  ... full count, 1 out      | 26.34 (1.33) [1606] | 25.86 (2.08) [464] | 29.4 28.2 22.5 | 28.4 24.8 24.7 |  0.7
+  ... not a full count       |  4.94 (0.08) [69917] |  4.33 (0.19) [11610] | 5.3 5.1 4.5 | 4.4 4.4 4.3 | 16.7
+  innings 1 to 3             |  3.43 (0.06) [132102] |  3.98 (0.13) [23072] | 3.6 3.4 3.3 | 4.1 4.0 3.9 | 33.2
+  4 to 6                     |  2.97 (0.05) [130991] |  3.43 (0.11) [23982] | 3.2 3.0 2.7 | 3.9 3.3 3.1 | 34.5
+  7 to 9                     |  2.64 (0.05) [125265] |  2.44 (0.11) [21432] | 2.8 2.7 2.4 | 2.6 2.3 2.5 | 30.8
+  extra                      |  2.81 (0.25) [5826] |  1.67 (0.41) [1017] | 3.0 2.6 2.8 | 1.5 1.5 2.0 |  1.5
+  behind by 4 or more        |  0.72 (0.05) [45349] |  0.85 (0.10) [8090] | 0.9 0.7 0.6 | 0.7 1.0 0.9 | 11.6
+  behind by 2 or 3           |  1.73 (0.06) [55199] |  1.93 (0.13) [9734] | 2.0 1.8 1.5 | 2.1 1.9 1.8 | 14.0
+  behind by 1                |  3.54 (0.10) [45819] |  3.80 (0.23) [7871] | 3.7 3.6 3.3 | 4.1 4.0 3.3 | 11.3
+  level                      |  3.80 (0.07) [103093] |  4.38 (0.15) [17792] | 4.1 3.8 3.5 | 4.7 4.1 4.4 | 25.6
+  ahead by 1                 |  3.84 (0.09) [48552] |  4.10 (0.22) [8461] | 3.9 3.9 3.7 | 4.4 3.8 4.1 | 12.2
+  ahead by 2 or 3            |  3.93 (0.09) [53200] |  4.13 (0.21) [9519] | 4.0 3.9 3.8 | 4.6 4.1 3.7 | 13.7
+  ahead by 4 or more         |  2.61 (0.09) [42972] |  2.56 (0.19) [8036] | 2.8 2.4 2.6 | 2.8 2.2 2.7 | 11.6
+  7th on, within 1           |  4.19 (0.12) [42512] |  3.83 (0.22) [7045] | 4.4 4.3 3.9 | 4.1 3.4 4.0 | 10.1
+
+SPREAD, 10th 50th 90th (seen | chance alone, everyone alike | beneath the noise, one sd)
+  pitches, clubs, three years                    31 | 2.3 2.8 4.0 | 2.8 3.0 3.2 | 0.7
+  pitches, club-seasons                          90 | 2.2 2.8 4.3 | 2.7 3.0 3.3 | 0.8
+  pitches, home parks                            31 | 2.6 3.0 3.7 | 2.8 3.0 3.2 | 0.4
+  pitches, runner-seasons of 150 up            1018 | 0.3 2.3 6.6 | 1.8 2.9 4.3 | 2.5
+  pitches, clubs, not a full count               31 | 1.6 2.3 3.3 | 2.2 2.4 2.5 | 0.7
+  pitches, clubs, full count, 1 out              31 | 11.9 18.6 26.1 | 15.5 18.0 20.8 | 5.8
+  pitches, runner-seasons of 150 up, not a full count  999 | 0.0 1.6 5.8 | 1.2 2.3 3.5 | 2.3
+  balls in play, clubs, three years              31 | 2.3 3.0 4.9 | 2.8 3.3 3.7 | 0.9
+  balls in play, club-seasons                    90 | 1.9 3.0 4.8 | 2.5 3.3 4.1 | 1.0
+  balls in play, home parks                      31 | 2.7 3.3 4.2 | 2.8 3.3 3.7 | 0.4
+  balls in play, runner-seasons of 40 up        776 | 0.0 2.4 7.5 | 0.0 2.9 6.1 | 2.3
+  balls in play, clubs, not a full count         31 | 1.3 1.9 3.4 | 1.8 2.2 2.6 | 0.7
+  balls in play, clubs, full count, 1 out        31 | 10.3 18.2 29.4 | 13.5 18.3 23.3 | 5.6
+  balls in play, runner-seasons of 40 up, not a full count  731 | 0.0 1.4 5.9 | 0.0 1.8 4.5 | 2.0
+  club from year to year, in play: 0.57 0.59
+
+WHAT THE MARK MISSES: going of 100 by what became of the pitch: ball | called | swing and miss | foul | in play. On a miss the steal itself is in the codes, so the mark is nearly whole there.
+  not a full count                2.73 (0.05) |  2.43 (0.06) |  2.08 (0.06) |  2.13 (0.06) |  2.19 (0.06)
+  ... under two strikes           2.68 (0.05) |  2.47 (0.07) |  1.73 (0.07) |  1.80 (0.07) |  1.88 (0.07)
+  ... two strikes                 2.86 (0.10) |  1.85 (0.22) |  2.86 (0.13) |  2.81 (0.11) |  2.89 (0.12)
+  full, first alone, 0 out       23.11 (1.26) | 22.35 (2.66) | 23.23 (1.51) | 22.76 (1.44) | 23.43 (1.09)
+  full, first alone, 1 out       27.23 (1.05) | 22.44 (2.14) | 25.92 (1.34) | 26.54 (1.40) | 26.14 (1.14)
+  full, first and third, 1 out   26.06 (3.21) | 25.64 (7.21) | 26.27 (3.72) | 24.46 (3.05) | 19.63 (2.73)
+  full, first and second, 1 out   1.05 (0.43) |  1.46 (0.96) |  1.85 (0.72) |  1.31 (0.44) |  2.49 (0.65)
+  full, bases full, 1 out         0.00 (0.00) |  0.00 (0.00) |  0.00 (0.00) |  0.00 (0.00) |  0.00 (0.00)
+  full, first alone, swing and miss: steal or caught in the codes, of 100: 0 out 22.4, 1 out 25.4; marked 23.2, 25.9
+
+STEAL OR HIT-AND-RUN (first alone or first and third, not a full count, bunts out): of 100 pitches with the man going, the batter swung; what batters swing at in the same counts, outs and men on with nobody going
+  all             8418 going: swung 42.9, others 49.1, so at least 0.0 of 100 goes are swings called for; at most 42.9. In play while going: 1360; contact of swings 75.3 (nobody going 75.0)
+  2024            2876 going: swung 45.2, others 49.8, so at least 0.0 of 100 goes are swings called for; at most 45.2. In play while going: 461; contact of swings 73.9 (nobody going 75.0)
+  2025            2816 going: swung 41.6, others 48.8, so at least 0.0 of 100 goes are swings called for; at most 41.6. In play while going: 455; contact of swings 75.5 (nobody going 75.0)
+  2026            2726 going: swung 41.9, others 48.7, so at least 0.0 of 100 goes are swings called for; at most 41.9. In play while going: 444; contact of swings 76.6 (nobody going 75.0)
+  0-0             2047 going: swung 23.7, others 33.5, so at least 0.0 of 100 goes are swings called for; at most 23.7. In play while going: 174; contact of swings 75.7 (nobody going 75.0)
+  0-1             1024 going: swung 41.0, others 51.2, so at least 0.0 of 100 goes are swings called for; at most 41.0. In play while going: 139; contact of swings 72.6 (nobody going 75.0)
+  0-2              563 going: swung 56.5, others 53.4, so at least 6.7 of 100 goes are swings called for; at most 56.5. In play while going: 135; contact of swings 73.6 (nobody going 75.0)
+  1-0              940 going: swung 32.0, others 43.1, so at least 0.0 of 100 goes are swings called for; at most 32.0. In play while going: 121; contact of swings 78.1 (nobody going 75.0)
+  1-1              964 going: swung 50.1, others 55.0, so at least 0.0 of 100 goes are swings called for; at most 50.1. In play while going: 195; contact of swings 75.2 (nobody going 75.0)
+  1-2             1019 going: swung 62.0, others 60.2, so at least 4.7 of 100 goes are swings called for; at most 62.0. In play while going: 231; contact of swings 75.5 (nobody going 75.0)
+  2-0              225 going: swung 24.0, others 41.0, so at least 0.0 of 100 goes are swings called for; at most 24.0. In play while going: 21; contact of swings 83.3 (nobody going 75.0)
+  2-1              491 going: swung 52.5, others 57.4, so at least 0.0 of 100 goes are swings called for; at most 52.5. In play while going: 106; contact of swings 76.4 (nobody going 75.0)
+  2-2              883 going: swung 62.2, others 65.4, so at least 0.0 of 100 goes are swings called for; at most 62.2. In play while going: 190; contact of swings 74.5 (nobody going 75.0)
+  3-0               48 going: swung 4.2, others 9.8, so at least 0.0 of 100 goes are swings called for; at most 4.2. In play while going: 1; contact of swings 100.0 (nobody going 75.0)
+  3-1              214 going: swung 51.9, others 55.6, so at least 0.0 of 100 goes are swings called for; at most 51.9. In play while going: 47; contact of swings 77.5 (nobody going 75.0)

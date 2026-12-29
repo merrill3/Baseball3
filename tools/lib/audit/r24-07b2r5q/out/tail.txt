@@ -36,94 +36,94 @@ two out
    read at 0.8 s or more: outs MLB 4 (19 of 100 of them), ours 22 (21); MLB's over our rate there: -5.5 (2.0). Set aside: MLB 1.41, ours 2.25, 2.6 errors
 
 MLB's outs in their own words
-0 out la -19 s +0.15 | Pete Alonso singles on a ground ball to right fielder Joey Wiemer. Juan Soto out at 3rd on the throw, right fielder Joey Wiemer to third baseman Connor Norby.
-0 out la -17 s -0.26 | Joshua Palacios singles on a ground ball to left fielder Tyler Soderstrom. Miguel Vargas out at 3rd on the throw, left fielder Tyler Soderstrom to third baseman Max Schuemann. Joshua Palacios to 2nd.
-0 out la -16 s +0.23 | Santiago Espinal singles on a ground ball to right fielder Tyler O'Neill. Jonathan India out at 3rd on the throw, right fielder Tyler O'Neill to third baseman Rafael Devers. Santiago Espinal to 2nd.
-0 out la -13 s +0.73 | Kyle Manzardo singles on a ground ball to right fielder Nick Castellanos. Carlos Santana out at 3rd on the throw, right fielder Nick Castellanos to third baseman Alec Bohm.
-0 out la -12 s -0.19 | Taylor Trammell singles on a sharp ground ball to right fielder Carlos Cortes. LaMonte Wade Jr. out at 3rd on the throw, right fielder Carlos Cortes to third baseman Zack Gelof.
-0 out la  -4 s +0.18 | Yandy Diaz singles on a ground ball to right fielder Tyler O'Neill. Taylor Walls out at 3rd on the throw, right fielder Tyler O'Neill to third baseman Christian Encarnacion-Strand.
-0 out la  -4 s +0.17 | Bobby Witt Jr. singles on a ground ball to right fielder Braden Montgomery. Carter Jensen out at 3rd on the throw, right fielder Braden Montgomery to third baseman Miguel Vargas. Bobby Witt Jr. to 2nd.
-0 out la  -2 s +0.32 | Zach Neto singles on a ground ball to center fielder Daulton Varsho. Nolan Schanuel out at 3rd on the throw, center fielder Daulton Varsho to second baseman Will Wagner.
-0 out la  -2 s +0.49 | Joc Pederson singles on a ground ball to center fielder Ceddanne Rafaela. Wyatt Langford out at 3rd on the throw, center fielder Ceddanne Rafaela to third baseman Alex Bregman.
-0 out la   0 s -0.33 | Bobby Witt Jr. singles on a sharp ground ball to center fielder Angel Martinez. Maikel Garcia out at 3rd on the throw, center fielder Angel Martinez to third baseman Gabriel Arias.
-0 out la   1 s +0.31 | Mark Canha singles on a ground ball to right fielder Mauricio Dubon. Matt Vierling scores. Riley Greene out at 3rd on the throw, right fielder Mauricio Dubon to third baseman Alex Bregman.
-0 out la   3 s -0.37 | Mike Trout singles on a sharp ground ball to left fielder Lars Nootbaar. Zach Neto out at 3rd on the throw, left fielder Lars Nootbaar to third baseman Blaze Jordan.
-0 out la   4 s +0.93 | Cal Raleigh singles on a ground ball to center fielder Mickey Moniak. Josh Rojas out at 3rd on the throw, center fielder Mickey Moniak to third baseman Luis Guillorme.
-0 out la   5 s -0.16 | Mickey Moniak singles on a ground ball to right fielder Cam Smith. Hunter Goodman out at 3rd on the throw, right fielder Cam Smith to shortstop Carlos Correa.
-0 out la   6 s -0.22 | Michael Conforto singles on a ground ball to left fielder Tyler Soderstrom. Andy Pages out at 3rd on the throw, left fielder Tyler Soderstrom to third baseman Miguel Andujar.
-0 out la   8 s +0.86 | Blake Perkins singles on a line drive to left fielder Riley Greene. Joey Ortiz out at 3rd on the throw, left fielder Riley Greene to third baseman Gio Urshela.
-0 out la   8 s -0.74 | Kody Clemens singles on a ground ball to right fielder Lane Thomas. Victor Caratini out at 3rd on the throw, right fielder Lane Thomas to third baseman Maikel Garcia. Kody Clemens to 2nd.
-0 out la  10 s -1.29 | Omar Narvaez singles on a line drive to left fielder Bryan De La Cruz. Harrison Bader out at 3rd on the throw, left fielder Bryan De La Cruz to third baseman Emmanuel Rivera.
-0 out la  10 s -0.29 | LaMonte Wade Jr. singles on a line drive to left fielder Miguel Vargas. Jorge Soler out at 3rd on the throw, left fielder Miguel Vargas to third baseman Chris Taylor. LaMonte Wade Jr. to 2nd.
-0 out la  11 s +1.20 | Brandon Lowe singles on a sharp line drive to right fielder Aaron Judge. Kameron Misner out at 3rd on the throw, right fielder Aaron Judge to third baseman Oswaldo Cabrera.
-0 out la  12 s -0.67 | Riley Greene singles on a sharp line drive to center fielder Julio Rodriguez. Gleyber Torres out at 3rd on the throw, center fielder Julio Rodriguez to third baseman Ben Williamson.
-0 out la  14 s +0.64 | Angels challenged (tag play), call on the field was overturned: Wyatt Langford singles on a line drive to left fielder Taylor Ward. Sam Haggerty out at 3rd on the throw, left fielder Taylor Ward to third baseman Kevin Newman. Wyatt Langford to 2nd.
-0 out la  15 s -0.27 | Konnor Griffin singles on a sharp line drive to left fielder Heliot Ramos. Oneil Cruz out at 3rd on the throw, left fielder Heliot Ramos to third baseman Matt Chapman.
-0 out la  15 s -0.14 | Nico Hoerner singles on a line drive to center fielder Jakob Marsee. Ian Happ out at 3rd on the throw, center fielder Jakob Marsee to third baseman Graham Pauley. Nico Hoerner to 2nd.
-0 out la  18 s +0.04 | Vladimir Guerrero Jr. singles on a line drive to center fielder JJ Bleday. Daulton Varsho out at 3rd on the throw, center fielder JJ Bleday to third baseman Darell Hernaiz. Vladimir Guerrero Jr. to 2nd.
-0 out la  19 s -0.66 | Starling Marte singles on a line drive to left fielder Austin Slater. Pete Alonso out at 3rd on the throw, left fielder Austin Slater to third baseman Ramon Urias. Starling Marte to 2nd.
-0 out la  19 s +0.04 | Zach McKinstry singles on a line drive to right fielder Mike Tauchman. Wenceel Perez out at 3rd on the throw, right fielder Mike Tauchman to third baseman Josh Rojas.
-0 out la  19 s +0.65 | Paul DeJong singles on a line drive to left fielder Chandler Simpson. Daylen Lile out at 3rd on the throw, left fielder Chandler Simpson to third baseman Junior Caminero.
-0 out la  20 s +0.32 | Otto Lopez singles on a line drive to right fielder Corbin Carroll. Liam Hicks out at 3rd on the throw, right fielder Corbin Carroll to third baseman Nolan Arenado.
-0 out la  21 s -0.64 | Matt Olson singles on a line drive to left fielder Daylen Lile. Ronald Acuna Jr. out at 3rd on the throw, left fielder Daylen Lile to third baseman Jorbit Vivas. Matt Olson to 2nd.
-0 out la  22 s -0.03 | Rays challenged (tag play), call on the field was overturned: Jonathan India singles on a line drive to right fielder Kameron Misner. Drew Waters out at 3rd on the throw, right fielder Kameron Misner to third baseman Junior Caminero.
-0 out la  23 s -0.54 | Dillon Dingler singles on a line drive to left fielder Randy Arozarena. Gleyber Torres out at 3rd on the throw, left fielder Randy Arozarena to third baseman Brendan Donovan. Dillon Dingler to 2nd.
-0 out la  25 s +0.83 | Ramon Laureano singles on a line drive to center fielder Tyrone Taylor. Jordan Westburg out at 3rd on the throw, center fielder Tyrone Taylor to third baseman Ronny Mauricio. Ramon Laureano to 2nd.
-0 out la  26 s +0.44 | Nick Sogard singles on a fly ball to left fielder Jasson Dominguez. Nate Eaton out at 3rd on the throw, left fielder Jasson Dominguez to third baseman Ryan McMahon.
-0 out la  28 s -0.11 | Liam Hicks singles on a pop up to left fielder Jesus Sanchez. Agustin Ramirez out at 3rd on the throw, left fielder Jesus Sanchez to third baseman Carlos Correa to shortstop Jeremy Pena.
-1 out la -20 s -0.17 | Cal Raleigh singles on a ground ball to left fielder Yordan Alvarez. Julio Rodriguez out at 3rd on the throw, left fielder Yordan Alvarez to third baseman Alex Bregman.
-1 out la -14 s +0.51 | Joey Ortiz singles on a ground ball to right fielder Fernando Tatis Jr. Blake Perkins out at 3rd on the throw, right fielder Fernando Tatis Jr. to third baseman Tyler Wade.
-1 out la -13 s +0.47 | Sal Frelick singles on a ground ball to right fielder Mike Yastrzemski. William Contreras out at 3rd on the throw, right fielder Mike Yastrzemski to third baseman Matt Chapman.
-1 out la -10 s -0.28 | Trey Lipscomb singles on a ground ball to center fielder Jung Hoo Lee. Ildemaro Vargas out at 3rd on the throw, center fielder Jung Hoo Lee to third baseman Matt Chapman. Trey Lipscomb to 2nd.
-1 out la  -4 s +0.46 | Willson Contreras singles on a ground ball to right fielder Wilyer Abreu. Lars Nootbaar out at 3rd on the throw, right fielder Wilyer Abreu to third baseman Alex Bregman.
-1 out la  -4 s -0.17 | Victor Scott II singles on a ground ball to center fielder Lane Thomas. Pedro Pages out at 3rd on the throw, center fielder Lane Thomas to third baseman Jose Ramirez.
-1 out la  -1 s +0.67 | Michael Busch singles on a ground ball to right fielder Adolis Garcia. Nico Hoerner out at 3rd on the throw, right fielder Adolis Garcia to third baseman Edmundo Sosa.
-1 out la   4 s -0.24 | Tommy Edman singles on a sharp ground ball to right fielder Stuart Fairchild. Michael Conforto out at 3rd on the throw, right fielder Stuart Fairchild to third baseman Austin Riley.
-1 out la   4 s -0.15 | Brandon Nimmo singles on a line drive to center fielder Jackson Merrill. Wyatt Langford out at 3rd on the throw, center fielder Jackson Merrill to third baseman Manny Machado.
-1 out la   5 s +0.81 | Trent Grisham singles on a ground ball to right fielder Nathan Lukes. George Lombard Jr. out at 3rd on the throw, right fielder Nathan Lukes to shortstop Andres Gimenez to third baseman Kazuma Okamoto.
-1 out la   7 s -0.19 | Kyle Stowers singles on a ground ball to center fielder Jackson Merrill. Esteury Ruiz scores. Otto Lopez out at 3rd on the throw, center fielder Jackson Merrill to third baseman Manny Machado.
-1 out la   8 s -0.11 | Edgar Quero singles on a ground ball to center fielder Pete Crow-Armstrong. Colson Montgomery scores. Andrew Benintendi out at 3rd on the throw, center fielder Pete Crow-Armstrong to third baseman Alex Bregman.
-1 out la   9 s +0.29 | Trea Turner singles on a ground ball to right fielder Sal Frelick. Cal Stevenson out at 3rd on the throw, right fielder Sal Frelick to third baseman Joey Ortiz.
-1 out la  10 s -1.69 | Dodgers challenged (tag play), call on the field was upheld: Andy Pages singles on a line drive to left fielder Jarren Duran. Freddie Freeman out at 3rd on the throw, left fielder Jarren Duran to third baseman Alex Bregman.
-1 out la  11 s -1.12 | Tigers challenged (tag play), call on the field was upheld: Spencer Torkelson singles on a sharp line drive to left fielder Isaac Collins. Zach McKinstry out at 3rd on the throw, left fielder Isaac Collins to third baseman Nick Loftin.
-1 out la  12 s +0.59 | Alec Burleson singles on a line drive to right fielder Seiya Suzuki. Ivan Herrera out at 3rd on the throw, right fielder Seiya Suzuki to third baseman Alex Bregman.
-1 out la  13 s -1.68 | Marlins challenged (tag play), call on the field was overturned: Aaron Judge singles on a line drive to left fielder Heriberto Hernandez. Trent Grisham out at 3rd on the throw, left fielder Heriberto Hernandez to third baseman Leo Jimenez.
-1 out la  14 s +2.06 | Astros challenged (tag play), call on the field was overturned: Travis Bazzana singles on a line drive to center fielder Jake Meyers. Patrick Bailey out at 3rd on the throw, center fielder Jake Meyers to third baseman Isaac Paredes.
-1 out la  14 s +0.13 | Orioles challenged (tag play), call on the field was overturned: A.J. Ewing singles on a line drive to center fielder Colton Cowser. Marcus Semien out at 3rd on the throw, center fielder Colton Cowser to third baseman Christian Encarnacion-Strand. A.J. Ewing t
-1 out la  15 s +0.20 | Cardinals challenged (tag play), call on the field was upheld: Brendan Donovan singles on a line drive to left fielder Heliot Ramos. Michael Siani out at 3rd on the throw, left fielder Heliot Ramos to third baseman Matt Chapman. Brendan Donovan to 2nd.
-1 out la  15 s +0.48 | Eric Wagaman singles on a line drive to left fielder Gavin Sheets. Agustin Ramirez out at 3rd on the throw, left fielder Gavin Sheets to third baseman Manny Machado.
-1 out la  16 s +0.46 | Steven Kwan singles on a line drive to right fielder Adolis Garcia. Daniel Schneemann out at 3rd on the throw, right fielder Adolis Garcia to shortstop Trea Turner to second baseman Bryson Stott to third baseman Alec Bohm. Steven Kwan to 2nd.
-1 out la  16 s -0.92 | White Sox challenged (tag play), call on the field was upheld: Chase Meidroth singles on a line drive to left fielder LaMonte Wade Jr. Tristan Peters out at 3rd on the throw, left fielder LaMonte Wade Jr. to third baseman Isaac Paredes.
-1 out la  18 s +0.03 | Josh Naylor singles on a line drive to center fielder JJ Bleday. Andres Gimenez out at 3rd on the throw, center fielder JJ Bleday to third baseman Darell Hernaiz.
-1 out la  18 s -1.07 | Maikel Garcia singles on a line drive to left fielder Colton Cowser. Adam Frazier scores. Kyle Isbel out at 3rd on the throw, left fielder Colton Cowser to third baseman Ramon Urias.
-1 out la  18 s +0.95 | Adolis Garcia singles on a line drive to left fielder Brandon Marsh. Corey Seager out at 3rd on the throw, left fielder Brandon Marsh to third baseman Alec Bohm. Adolis Garcia to 2nd.
-1 out la  20 s -0.02 | Denzer Guzman singles on a line drive to center fielder Zach Cole. Christian Moore out at 3rd on the throw, center fielder Zach Cole to third baseman Ramon Urias. Denzer Guzman to 2nd.
-1 out la  21 s -0.27 | Cubs challenged (tag play), call on the field was overturned: Jeimer Candelario singles on a line drive to center fielder Pete Crow-Armstrong. Stuart Fairchild scores. Elly De La Cruz out at 3rd on the throw, center fielder Pete Crow-Armstrong to third baseman
-1 out la  21 s -0.53 | Jonah Bride singles on a line drive to left fielder Billy Cook. Otto Lopez out at 3rd on the throw, left fielder Billy Cook to third baseman Jared Triolo.
-1 out la  24 s +0.27 | Mike Trout singles on a line drive to right fielder Amed Rosario. Mickey Moniak out at 3rd on the throw, right fielder Amed Rosario to third baseman Isaac Paredes.
-1 out la  24 s -0.98 | Zach McKinstry singles on a line drive to center fielder Tyler Wade. Gleyber Torres out at 3rd on the throw, center fielder Tyler Wade to third baseman Manny Machado. Zach McKinstry to 2nd.
-1 out la  24 s -0.46 | Jo Adell singles on a line drive to right fielder Jung Hoo Lee. Nolan Schanuel out at 3rd on the throw, right fielder Jung Hoo Lee to third baseman Casey Schmitt.
-1 out la  28 s +0.19 | Colson Montgomery singles on a fly ball to left fielder Ramon Laureano. Kyle Teel out at 3rd on the throw, left fielder Ramon Laureano to third baseman Manny Machado.
-1 out la  35 s -0.10 | Lourdes Gurriel Jr. singles on a fly ball to center fielder Jackson Merrill. Christian Walker out at 3rd on the throw, center fielder Jackson Merrill to third baseman Donovan Solano.
-1 out la  43 s +0.84 | Phillies challenged (tag play), call on the field was upheld: Harrison Bader singles on a fly ball to right fielder Sal Frelick. J.T. Realmuto scores. Brandon Marsh out at 3rd on the throw, right fielder Sal Frelick to third baseman Caleb Durbin.
-2 out la -12 s -0.66 | Kazuma Okamoto singles on a ground ball to left fielder Tyler Soderstrom. Vladimir Guerrero Jr. out at 3rd on the throw, left fielder Tyler Soderstrom to third baseman Max Muncy.
-2 out la -10 s +0.55 | Fernando Tatis Jr. singles on a ground ball to right fielder Corbin Carroll. Ramon Laureano out at 3rd on the throw, right fielder Corbin Carroll to shortstop Ildemaro Vargas.
-2 out la  -5 s -0.41 | Isaac Collins singles on a ground ball to left fielder Joey Loperfido. Kameron Misner out at 3rd on the throw, left fielder Joey Loperfido to third baseman Isaac Paredes.
-2 out la   2 s +0.38 | Pirates challenged (tag play), call on the field was upheld: Ryan O'Hearn singles on a ground ball to right fielder Zach McKinstry. Henry Davis out at 3rd on the throw, right fielder Zach McKinstry to third baseman Kevin McGonigle.
-2 out la   6 s -0.71 | Angels challenged (tag play), call on the field was upheld: Mike Trout singles on a ground ball to left fielder Cody Bellinger. Zach Neto out at 3rd on the throw, left fielder Cody Bellinger to third baseman Ryan McMahon.
-2 out la   7 s -0.13 | Jorge Mateo singles on a sharp ground ball to right fielder Rob Refsnyder. Heston Kjerstad out at 3rd on the throw, right fielder Rob Refsnyder to third baseman Marcelo Mayer.
-2 out la   7 s +3.16 | Jose Altuve singles on a ground ball to right fielder Braden Montgomery. Jeremy Pena out at 3rd on the throw, right fielder Braden Montgomery to second baseman Chase Meidroth to third baseman Miguel Vargas.
-2 out la   9 s +0.06 | Miguel Andujar singles on a line drive to right fielder Mike Yastrzemski. Daz Cameron scores. JJ Bleday out at 3rd on the throw, right fielder Mike Yastrzemski to third baseman Matt Chapman.
-2 out la  11 s +0.65 | Parker Meadows singles on a line drive to right fielder Wilyer Abreu. Zach McKinstry out at 3rd on the throw, right fielder Wilyer Abreu to shortstop Ceddanne Rafaela to third baseman Nick Sogard.
-2 out la  12 s +0.62 | Manny Machado singles on a line drive to left fielder Steven Kwan. Luis Arraez out at 3rd on the throw, left fielder Steven Kwan to third baseman Jose Ramirez.
-2 out la  13 s +0.77 | Nathaniel Lowe singles on a sharp line drive to right fielder Max Kepler. Josh Smith out at 3rd on the throw, right fielder Max Kepler to shortstop Willi Castro.
-2 out la  14 s +0.40 | Otto Lopez singles on a line drive to right fielder Jake Fraley. Jesus Sanchez out at 3rd on the throw, right fielder Jake Fraley to third baseman Noelvi Marte.
-2 out la  15 s -0.30 | Steven Kwan singles on a line drive to right fielder Carson Benge. Brayan Rocchio out at 3rd on the throw, right fielder Carson Benge to third baseman Bo Bichette.
-2 out la  17 s -0.76 | Leo Jimenez singles on a line drive to left fielder Spencer Steer. Joey Loperfido out at 3rd on the throw, left fielder Spencer Steer to third baseman Noelvi Marte.
-2 out la  18 s +1.29 | Nick Allen singles on a line drive to right fielder Ramon Laureano. Lawrence Butler out at 3rd on the throw, right fielder Ramon Laureano to third baseman Jose Ramirez.
-2 out la  18 s +0.00 | Ryan Mountcastle singles on a line drive to center fielder Jazz Chisholm Jr. Colton Cowser out at 3rd on the throw, center fielder Jazz Chisholm Jr. to third baseman Jake Burger.
-2 out la  18 s +2.46 | Colton Cowser singles on a sharp line drive to right fielder Wilyer Abreu. Pete Alonso out at 3rd on the throw, right fielder Wilyer Abreu to third baseman Caleb Durbin.
-2 out la  19 s +0.06 | Colt Keith singles on a line drive to center fielder Byron Buxton. Kerry Carpenter out at 3rd on the throw, center fielder Byron Buxton to third baseman Kyle Farmer.
-2 out la  20 s +0.12 | Red Sox challenged (tag play), call on the field was overturned: Geraldo Perdomo singles on a line drive to center fielder Ceddanne Rafaela. Ketel Marte out at 3rd on the throw, center fielder Ceddanne Rafaela to third baseman Alex Bregman.
-2 out la  24 s -0.06 | Yandy Diaz singles on a line drive to center fielder Trent Grisham. Rene Pinto out at 3rd on the throw, center fielder Trent Grisham to third baseman Oswaldo Cabrera.
-2 out la  36 s +1.56 | Connor Norby singles on a fly ball to right fielder Mike Yastrzemski. Heriberto Hernandez out at 3rd on the throw, right fielder Mike Yastrzemski to third baseman Casey Schmitt.
+0 out la -19 s +0.15 | [MLB play text removed: it held players' names]
+0 out la -17 s -0.26 | [MLB play text removed: it held players' names]
+0 out la -16 s +0.23 | [MLB play text removed: it held players' names]
+0 out la -13 s +0.73 | [MLB play text removed: it held players' names]
+0 out la -12 s -0.19 | [MLB play text removed: it held players' names]
+0 out la  -4 s +0.18 | [MLB play text removed: it held players' names]
+0 out la  -4 s +0.17 | [MLB play text removed: it held players' names]
+0 out la  -2 s +0.32 | [MLB play text removed: it held players' names]
+0 out la  -2 s +0.49 | [MLB play text removed: it held players' names]
+0 out la   0 s -0.33 | [MLB play text removed: it held players' names]
+0 out la   1 s +0.31 | [MLB play text removed: it held players' names]
+0 out la   3 s -0.37 | [MLB play text removed: it held players' names]
+0 out la   4 s +0.93 | [MLB play text removed: it held players' names]
+0 out la   5 s -0.16 | [MLB play text removed: it held players' names]
+0 out la   6 s -0.22 | [MLB play text removed: it held players' names]
+0 out la   8 s +0.86 | [MLB play text removed: it held players' names]
+0 out la   8 s -0.74 | [MLB play text removed: it held players' names]
+0 out la  10 s -1.29 | [MLB play text removed: it held players' names]
+0 out la  10 s -0.29 | [MLB play text removed: it held players' names]
+0 out la  11 s +1.20 | [MLB play text removed: it held players' names]
+0 out la  12 s -0.67 | [MLB play text removed: it held players' names]
+0 out la  14 s +0.64 | [MLB play text removed: it held players' names]
+0 out la  15 s -0.27 | [MLB play text removed: it held players' names]
+0 out la  15 s -0.14 | [MLB play text removed: it held players' names]
+0 out la  18 s +0.04 | [MLB play text removed: it held players' names]
+0 out la  19 s -0.66 | [MLB play text removed: it held players' names]
+0 out la  19 s +0.04 | [MLB play text removed: it held players' names]
+0 out la  19 s +0.65 | [MLB play text removed: it held players' names]
+0 out la  20 s +0.32 | [MLB play text removed: it held players' names]
+0 out la  21 s -0.64 | [MLB play text removed: it held players' names]
+0 out la  22 s -0.03 | [MLB play text removed: it held players' names]
+0 out la  23 s -0.54 | [MLB play text removed: it held players' names]
+0 out la  25 s +0.83 | [MLB play text removed: it held players' names]
+0 out la  26 s +0.44 | [MLB play text removed: it held players' names]
+0 out la  28 s -0.11 | [MLB play text removed: it held players' names]
+1 out la -20 s -0.17 | [MLB play text removed: it held players' names]
+1 out la -14 s +0.51 | [MLB play text removed: it held players' names]
+1 out la -13 s +0.47 | [MLB play text removed: it held players' names]
+1 out la -10 s -0.28 | [MLB play text removed: it held players' names]
+1 out la  -4 s +0.46 | [MLB play text removed: it held players' names]
+1 out la  -4 s -0.17 | [MLB play text removed: it held players' names]
+1 out la  -1 s +0.67 | [MLB play text removed: it held players' names]
+1 out la   4 s -0.24 | [MLB play text removed: it held players' names]
+1 out la   4 s -0.15 | [MLB play text removed: it held players' names]
+1 out la   5 s +0.81 | [MLB play text removed: it held players' names]
+1 out la   7 s -0.19 | [MLB play text removed: it held players' names]
+1 out la   8 s -0.11 | [MLB play text removed: it held players' names]
+1 out la   9 s +0.29 | [MLB play text removed: it held players' names]
+1 out la  10 s -1.69 | [MLB play text removed: it held players' names]
+1 out la  11 s -1.12 | [MLB play text removed: it held players' names]
+1 out la  12 s +0.59 | [MLB play text removed: it held players' names]
+1 out la  13 s -1.68 | [MLB play text removed: it held players' names]
+1 out la  14 s +2.06 | [MLB play text removed: it held players' names]
+1 out la  14 s +0.13 | [MLB play text removed: it held players' names]
+1 out la  15 s +0.20 | [MLB play text removed: it held players' names]
+1 out la  15 s +0.48 | [MLB play text removed: it held players' names]
+1 out la  16 s +0.46 | [MLB play text removed: it held players' names]
+1 out la  16 s -0.92 | [MLB play text removed: it held players' names]
+1 out la  18 s +0.03 | [MLB play text removed: it held players' names]
+1 out la  18 s -1.07 | [MLB play text removed: it held players' names]
+1 out la  18 s +0.95 | [MLB play text removed: it held players' names]
+1 out la  20 s -0.02 | [MLB play text removed: it held players' names]
+1 out la  21 s -0.27 | [MLB play text removed: it held players' names]
+1 out la  21 s -0.53 | [MLB play text removed: it held players' names]
+1 out la  24 s +0.27 | [MLB play text removed: it held players' names]
+1 out la  24 s -0.98 | [MLB play text removed: it held players' names]
+1 out la  24 s -0.46 | [MLB play text removed: it held players' names]
+1 out la  28 s +0.19 | [MLB play text removed: it held players' names]
+1 out la  35 s -0.10 | [MLB play text removed: it held players' names]
+1 out la  43 s +0.84 | [MLB play text removed: it held players' names]
+2 out la -12 s -0.66 | [MLB play text removed: it held players' names]
+2 out la -10 s +0.55 | [MLB play text removed: it held players' names]
+2 out la  -5 s -0.41 | [MLB play text removed: it held players' names]
+2 out la   2 s +0.38 | [MLB play text removed: it held players' names]
+2 out la   6 s -0.71 | [MLB play text removed: it held players' names]
+2 out la   7 s -0.13 | [MLB play text removed: it held players' names]
+2 out la   7 s +3.16 | [MLB play text removed: it held players' names]
+2 out la   9 s +0.06 | [MLB play text removed: it held players' names]
+2 out la  11 s +0.65 | [MLB play text removed: it held players' names]
+2 out la  12 s +0.62 | [MLB play text removed: it held players' names]
+2 out la  13 s +0.77 | [MLB play text removed: it held players' names]
+2 out la  14 s +0.40 | [MLB play text removed: it held players' names]
+2 out la  15 s -0.30 | [MLB play text removed: it held players' names]
+2 out la  17 s -0.76 | [MLB play text removed: it held players' names]
+2 out la  18 s +1.29 | [MLB play text removed: it held players' names]
+2 out la  18 s +0.00 | [MLB play text removed: it held players' names]
+2 out la  18 s +2.46 | [MLB play text removed: it held players' names]
+2 out la  19 s +0.06 | [MLB play text removed: it held players' names]
+2 out la  20 s +0.12 | [MLB play text removed: it held players' names]
+2 out la  24 s -0.06 | [MLB play text removed: it held players' names]
+2 out la  36 s +1.56 | [MLB play text removed: it held players' names]

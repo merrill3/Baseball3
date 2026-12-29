@@ -1,0 +1,18 @@
+FIRST ALONE, GOING, by where the ball was picked up (degrees, minus toward third) and how hard
+  by third                             83 | hits  26.5 (4.7) | like for like: hits  -2.0 (4.5), batter only +54.9 (5.4)
+  the hole, third and short           152 | hits  32.9 (3.8) | like for like: hits  +4.3 (3.5), batter only +46.4 (4.1)
+  short's                             126 | hits  27.0 (3.8) | like for like: hits  +9.3 (3.4), batter only +52.2 (3.9)
+  up the middle                        89 | hits  41.6 (5.0) | like for like: hits  -0.3 (4.3), batter only +16.2 (3.8)
+  second base's                       103 | hits  38.8 (5.1) | like for like: hits +12.1 (4.5), batter only +36.2 (4.7)
+  the hole, first and second          168 | hits  39.9 (3.7) | like for like: hits +19.2 (3.4), batter only +36.8 (3.7)
+  by first                            177 | hits  41.8 (3.7) | like for like: hits  +7.4 (3.3), batter only +30.6 (3.5)
+  right-handed batter                 502 | hits  38.2 (2.2) | like for like: hits +10.8 (1.9), batter only +38.2 (2.3)
+  left-handed batter                  396 | hits  33.3 (2.4) | like for like: hits  +5.0 (2.2), batter only +39.9 (2.4)
+  under 85 mph                        327 | hits  19.3 (2.2) | like for like: hits  +6.2 (2.2), batter only +47.6 (2.7)
+  85 to 95                            236 | hits  33.1 (2.8) | like for like: hits  +6.0 (2.8), batter only +44.6 (3.0)
+  over 95                             333 | hits  54.7 (2.8) | like for like: hits +11.7 (2.5), batter only +26.5 (2.7)
+  full count                          324 | hits  35.8 (2.7) | like for like: hits  +6.2 (2.6), batter only +40.4 (2.5)
+  not a full count                    574 | hits  36.2 (2.0) | like for like: hits  +9.4 (1.8), batter only +38.1 (2.1)
+
+The first out at second and not at first, of all outs on the ground, first alone: going 12.0 of 100, not going 79.5
+Double plays with him going, first alone: 62, of them caught in the air 23

@@ -82,14 +82,14 @@ described as
    deflect 0 went nan
    fly ball 1 went 0
 two samples each: near marks (under 215), left, low
-Seiya Suzuki doubles (1) on a ground ball to left fielder Evan Carter.
-Freddy Fermin doubles (1) on a ground ball to left fielder Andrew Benintendi.
-Francisco Lindor doubles (1) on a ground ball to left fielder Spencer Steer.
-Jose Altuve doubles (4) on a ground ball to left fielder Evan Carter.
-Ketel Marte doubles (2) on a ground ball to left fielder Alex Verdugo.
-Jose Altuve doubles (7) on a ground ball to left fielder Evan Carter.
-Austin Martin doubles (2) on a ground ball to left fielder Chris Taylor.
-Willi Castro doubles (2) on a soft ground ball to left fielder Riley Greene.
+[MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]
+[MLB play text removed: it held players' names]
 
 the park: went less ours, left and right low balls, 2024-25 against 2026 (does it come back?)
   left o r 0.15 | NYY 31/26 SD 27/29 CIN 27/13 PIT 26/26 KC 26/22 BAL 25/22 LAD 24/25 WSH 24/16 AZ 24/19 CWS 24/39 NYM 23/8 MIA 22/9 ATH 22/20 ATL 22/37 CLE 21/18 TB 21/29 TEX 20/14 TOR 20/5 STL 15/23 MIL 15/23 SEA 14/35 CHC 14/-7 PHI 13/17 DET 13/11 LAA 12/19 MIN 11/16 HOU 11/20 BOS 11/22 SF 5/26

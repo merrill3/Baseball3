@@ -1,0 +1,35 @@
+MLB, first alone, nobody going: chances 17881 
+OF 100 CHANCES (error)
+  the batter only 14.09 (0.26) ; a runner only 20.60 (0.31) ; double play 33.91 (0.35)
+  batter only: caught in the air (a low liner)                 1.61 (0.10)
+  batter only: the first baseman on his own bag, alone         1.96 (0.10)
+  batter only: ... had it under 70 mph                         0.77 (0.06)
+  batter only: the pitcher or catcher threw to first           2.59 (0.12)
+  batter only: the other infielders, under 70 mph              2.58 (0.12)
+  batter only: the other infielders, 70 to 85                  2.75 (0.13)
+  batter only: the other infielders, 85 up                     2.56 (0.13)
+  batter only: every slow roller, under 70, whoever had it     5.23 (0.16)
+  double play: first out at first, then the runner (tag or throw to second)  1.34 (0.09) ; caught in the air and doubled off  1.07 (0.07) ; second, then first 31.50 (0.37)
+
+BY WHO HAD IT AND BY SPEED, of 100 chances: at second only | two outs | the batter only (grounders, errors out). MLB 65.9 such plays in 100 chances, ours about 66.5 (reckoned).  MLB | ours (hbq) | ours less MLB || of 100 throws to second, two made: MLB, ours
+  pitcher  0.87  1.55  2.16 |  0.83  3.00  1.96 | -0.04 +1.45 -0.20 || 63.9 78.4
+  catcher  0.06  0.03  0.44 |  0.03  0.00  0.03 | -0.03 -0.03 -0.40 || 33.3  0.0
+  first    2.64  3.22  2.40 |  2.84  2.46  1.49 | +0.20 -0.76 -0.91 || 41.9 46.4
+  second   6.44  9.16  3.32 |  7.60  9.13  2.38 | +1.16 -0.03 -0.94 || 58.7 54.6
+  third    5.12  7.42  2.45 |  7.90  5.21  1.66 | +2.78 -2.21 -0.79 || 59.2 39.8
+  short    5.26 11.46  1.72 |  7.45 10.78  1.49 | +2.19 -0.68 -0.24 || 68.5 59.1
+  0-70 mph  3.95  2.70  5.23 |  5.84  2.17  4.45 | +1.90 -0.53 -0.79 || 39.3 27.1
+  70-85 mph  6.91  8.12  3.76 |  8.92  6.77  2.11 | +2.00 -1.35 -1.65 || 52.7 43.2
+  85-95 mph  4.77  8.55  1.94 |  6.35  8.92  1.19 | +1.58 +0.37 -0.75 || 63.1 58.4
+  95-125 mph  4.97 13.47  1.46 |  5.54 12.72  1.27 | +0.57 -0.75 -0.19 || 72.4 69.7
+  all, ours less MLB: +6.26 -2.25 -3.48
+
+LIKE FOR LIKE, of 100 such chances: double play, a runner only, the batter only, hit (error by games); share of the chances
+  7th on, fielders ahead by 2 or more       12.8 of 100 | -0.9 (1.0) +0.2 (0.9) +1.5 (0.7) -0.3 (0.9) | moves a runner only by +0.03 of 100 chances
+  7th on, fielders ahead by 4 or more        7.0 of 100 | +2.2 (1.3) -1.5 (1.1) +1.8 (1.0) -2.0 (1.2) | moves a runner only by -0.10 of 100 chances
+  7th on, within a run                       9.6 of 100 | -2.2 (1.1) +1.4 (1.0) -0.9 (0.8) +1.9 (1.0) | moves a runner only by +0.13 of 100 chances
+  a full count, nobody marked                5.4 of 100 | +0.3 (1.5) +0.7 (1.3) -0.3 (1.0) -1.2 (1.3) | moves a runner only by +0.04 of 100 chances
+  lead page columns: ['runs_stolen_on_running_act', 'simple_stolen_on_running_act', 'n_init', 'n_sb', 'n_cs', 'n_pk', 'n_bk', 'n_fb', 'n_plus', 'n_minus', 'r_sec_minus_prim_lead', 'r_primary_lead', 'r_secondary_lead', 'r_sec_minus_prim_lead_sbx']
+  a foot more of r_primary_lead           seen 100 of 100 chances; 10th 50th 90th [ 8.9 10.4 11.5] | +0.5 (0.4) -0.5 (0.3) +0.6 (0.3) -0.6 (0.3)
+  a foot more of r_secondary_lead         seen 100 of 100 chances; 10th 50th 90th [11.9 13.5 15.1] | +0.3 (0.3) -0.5 (0.2) +0.6 (0.2) -0.4 (0.3)
+  by the runner's speed, fifths (runner only, double play, batter only): 22.7 34.0 13.7 | 21.0 34.3 12.4 | 20.6 34.7 13.2 | 19.8 33.0 15.1 | 18.6 33.6 16.3

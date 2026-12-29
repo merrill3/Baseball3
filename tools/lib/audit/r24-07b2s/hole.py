@@ -1,0 +1,9 @@
+# 7b2s: where the extra hits come from when he goes, and what 614's row holds once going is taken out. Written after out/behind.txt was seen.   python3 -I -W ignore hole.py > out/hole.txt
+import pandas as pd,numpy as np,os,sys; H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); import behind as B
+c=pd.read_pickle('/root/w/s/c.pkl'); Z=pd.DataFrame({o:(c.w==o)*100. for o in B.O}); a=c.occ==1; pull=np.where(c.stand=='R',-c.p,c.p); r,g1=B.adj(c,Z,a); i=B.O.index('hit'); d=pd.DataFrame(dict(d=r[:,i],bo=r[:,2],go=Z.hit[g1.index],gid=g1.game_pk,p=g1.p,pull=pd.Series(pull,c.index)[g1.index],st=g1.stand,ev=g1.ev,full=g1.full))
+def s(n,m): x=d[m]; v=B.boot(x[['go','d','bo']].values,x.gid); print('  %-34s %4d | hits %5.1f (%.1f) | like for like: hits %+5.1f (%.1f), batter only %+5.1f (%.1f)'%(n,len(x),v[0][0],v[1][0],v[0][1],v[1][1],v[0][2],v[1][2]))
+print('FIRST ALONE, GOING, by where the ball was picked up (degrees, minus toward third) and how hard')
+for lo,hi,n in ((-90,-30,'by third'),(-30,-18,'the hole, third and short'),(-18,-6,'short\'s'),(-6,6,'up the middle'),(6,18,'second base\'s'),(18,30,'the hole, first and second'),(30,90,'by first')): s(n,(d.p>=lo)&(d.p<hi))
+for n,m in (('right-handed batter',d.st=='R'),('left-handed batter',d.st=='L'),('under 85 mph',d.ev<85),('85 to 95',d.ev.between(85,95)),('over 95',d.ev>95),('full count',d.full),('not a full count',~d.full)): s(n,m)
+x=c[(c.occ==1)]; f=lambda q:q.w.isin(['runner only','double play']); print('\nThe first out at second and not at first, of all outs on the ground, first alone: going %.1f of 100, not going %.1f'%tuple(100*f(x[(x.go==k)&x.w.isin(B.O[:3])]).mean() for k in (1,0)))
+h=x[(x.go==1)&(x.w=='double play')]; k=h.e.str.split('.').str[0]; print('Double plays with him going, first alone: %d, of them caught in the air %d'%(len(h),k.str.contains(r'/(?:L|P|F|BP|IF)').sum()))
