@@ -6,5 +6,5 @@ print('  the same by his own fixed draw, thirds: '+'; '.join('%d and %.1f'%(go[m
 bad={}
 for a in ('second2s','second2n'):
     M=arm(a); w=wgo(q,p,pgo(q,M))*wth(q,q0,pth(q,M)); T=bys(q,w); P=load(a); V=bys(P,np.ones(len(P))); B=bys(q,np.ones(len(q))); m,v,b0=rows(q,w),rows(P,np.ones(len(P))),rows(q,np.ones(len(q))); e=np.hypot(se(T),se(V)); print('\nsecond2 to %s: weights %.2f to %.2f, mean %.4f\n  %-38s second2 | re-weighted (error) | as played (error) | errors apart'%(a,w.min(),w.max(),w.mean(),'')); bad[a]=[]
-    for k in m: z=(m[k]-v[k])/e[k]; bad[a]+=[k]*(abs(z)>2); print('  %-38s %6.1f | %6.1f (%.1f) | %6.1f (%.1f) | %+.1f%s'%(k,b0[k],m[k],se(T)[k],v[k],se(V)[k],z,'  <-- over two' if abs(z)>2 else ''))
+    for k in m: z=(m[k]-v[k])/e[k]; bad[a]+=[k]*int(abs(z)>2); print('  %-38s %6.1f | %6.1f (%.1f) | %6.1f (%.1f) | %+.1f%s'%(k,b0[k],m[k],se(T)[k],v[k],se(V)[k],z,'  <-- over two' if abs(z)>2 else ''))
 key=all(k not in bad[a] for a in bad for k in ('own outs','the failed throw')); print('\nTHE GATE: own outs and the failed throw both back, in both arms: %s; other rows outside two errors: %s'%('yes' if key else 'NO',bad)); print('THE METHOD IS PROVED' if key and all(len(v)<=3 for v in bad.values()) else 'THE METHOD FAILS')

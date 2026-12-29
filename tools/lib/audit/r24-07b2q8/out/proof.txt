@@ -1,0 +1,79 @@
+plays 14729, seeds 643 to 650 | his chance as built against the log: 9534 went, 9549.5 expected (38.3); thrown at 601, 596.2 expected (21.4); goes though the way was shut 0
+  the same by his own fixed draw, thirds: 2749 and 2783.3; 3210 and 3155.9; 3575 and 3610.3
+
+second2 to second2s: weights 0.07 to 6.39, mean 1.0011
+                                         second2 | re-weighted (error) | as played (error) | errors apart
+  2, 0 out: held                           30.4 |   30.6 (1.1) |   29.9 (1.0) | +0.4
+  2, 0 out: up                             66.0 |   66.0 (1.1) |   66.6 (0.9) | -0.4
+  2, 0 out: out                             3.6 |    3.4 (0.3) |    3.5 (0.3) | -0.2
+  2, 1 out: held                           30.6 |   30.3 (0.7) |   30.5 (0.6) | -0.2
+  2, 1 out: up                             65.7 |   66.1 (0.7) |   66.1 (0.7) | +0.1
+  2, 1 out: out                             3.6 |    3.5 (0.1) |    3.4 (0.2) | +0.4
+  23, 0 out: held                          58.2 |   58.5 (1.9) |   59.8 (1.7) | -0.5
+  23, 0 out: up                            40.4 |   40.3 (2.0) |   38.3 (1.6) | +0.8
+  23, 0 out: out                            1.4 |    1.2 (0.4) |    1.9 (0.2) | -1.7
+  23, 1 out: held                          56.7 |   56.9 (0.9) |   58.3 (1.2) | -0.9
+  23, 1 out: up                            41.9 |   41.8 (1.2) |   40.7 (1.3) | +0.6
+  23, 1 out: out                            1.4 |    1.2 (0.4) |    1.0 (0.2) | +0.4
+  goes: line to -30                        22.9 |   21.2 (0.5) |   18.1 (0.6) | +3.9  <-- over two
+  goes: -30 to -22                         34.8 |   32.8 (1.6) |   35.4 (1.2) | -1.3
+  goes: -22 to -15                         52.1 |   51.8 (1.1) |   52.8 (1.3) | -0.6
+  goes: -15 to -8                          72.0 |   75.3 (1.5) |   76.6 (0.9) | -0.7
+  goes: -8 to 0                            87.7 |   89.6 (1.3) |   89.5 (1.2) | +0.1
+  goes: 0 to 8                             87.6 |   89.2 (0.9) |   88.4 (0.5) | +0.8
+  goes: 8 to 15                            91.1 |   91.8 (1.2) |   92.8 (0.8) | -0.7
+  goes: 15 to 22                           96.8 |   97.7 (0.6) |   96.9 (0.6) | +0.9
+  goes: 22 to 30                           97.6 |   97.7 (0.5) |   99.2 (0.3) | -2.5  <-- over two
+  goes: 30 to line                         98.2 |   98.8 (0.4) |   98.7 (0.4) | +0.2
+  goes: pitcher, catcher                   67.8 |   70.2 (2.0) |   68.7 (1.7) | +0.6
+  goes: first                              97.9 |   98.5 (0.4) |   98.7 (0.3) | -0.6
+  goes: second                             97.0 |   97.8 (0.2) |   98.0 (0.2) | -0.5
+  goes: third                              25.7 |   24.0 (0.6) |   23.7 (0.9) | +0.3
+  goes: short                              63.0 |   63.3 (1.0) |   64.3 (0.8) | -0.7
+  short, hole: own outs of 100 who go      25.4 |   25.0 (0.6) |   24.3 (1.7) | +0.4
+  short, nearer: own outs of 100 who go     7.1 |    7.0 (0.7) |    6.9 (0.8) | +0.1
+  own outs                                 64.0 |   61.5 (2.8) |   60.7 (2.8) | +0.2
+  the failed throw                         13.8 |   13.7 (1.3) |   13.3 (1.3) | +0.2
+  ... scored a hit                          0.7 |    0.5 (0.3) |    0.4 (0.3) | +0.3
+  fast less slow, in front                  5.9 |    6.2 (1.0) |    7.6 (1.2) | -0.9
+  between runners                          10.4 |    3.4 (1.5) |    3.1 (1.1) | +0.2
+
+second2 to second2n: weights 0.00 to 4.02, mean 0.9986
+                                         second2 | re-weighted (error) | as played (error) | errors apart
+  2, 0 out: held                           30.4 |   30.5 (1.2) |   30.6 (0.6) | -0.1
+  2, 0 out: up                             66.0 |   65.0 (1.2) |   64.1 (0.7) | +0.6
+  2, 0 out: out                             3.6 |    4.5 (0.2) |    5.3 (0.2) | -2.4  <-- over two
+  2, 1 out: held                           30.6 |   30.7 (0.6) |   32.3 (0.3) | -2.3  <-- over two
+  2, 1 out: up                             65.7 |   64.7 (0.8) |   63.0 (0.4) | +1.9
+  2, 1 out: out                             3.6 |    4.7 (0.3) |    4.7 (0.2) | +0.0
+  23, 0 out: held                          58.2 |   58.2 (1.9) |   58.2 (3.0) | -0.0
+  23, 0 out: up                            40.4 |   40.1 (2.0) |   40.1 (2.9) | +0.0
+  23, 0 out: out                            1.4 |    1.7 (0.7) |    1.7 (0.6) | +0.0
+  23, 1 out: held                          56.7 |   56.6 (0.9) |   58.3 (1.3) | -1.1
+  23, 1 out: up                            41.9 |   41.5 (1.3) |   40.2 (1.3) | +0.7
+  23, 1 out: out                            1.4 |    1.9 (0.6) |    1.5 (0.4) | +0.5
+  goes: line to -30                        22.9 |   22.7 (0.8) |   23.0 (0.7) | -0.3
+  goes: -30 to -22                         34.8 |   34.5 (1.4) |   35.6 (0.8) | -0.7
+  goes: -22 to -15                         52.1 |   52.2 (1.2) |   49.5 (0.8) | +1.9
+  goes: -15 to -8                          72.0 |   72.0 (1.6) |   71.7 (1.3) | +0.2
+  goes: -8 to 0                            87.7 |   87.7 (1.4) |   84.4 (1.2) | +1.8
+  goes: 0 to 8                             87.6 |   87.5 (1.2) |   87.1 (1.2) | +0.2
+  goes: 8 to 15                            91.1 |   91.1 (1.0) |   90.6 (0.9) | +0.4
+  goes: 15 to 22                           96.8 |   96.7 (0.7) |   96.9 (0.7) | -0.2
+  goes: 22 to 30                           97.6 |   97.6 (0.5) |   98.6 (0.3) | -1.7
+  goes: 30 to line                         98.2 |   98.2 (0.4) |   98.7 (0.2) | -1.1
+  goes: pitcher, catcher                   67.8 |   67.9 (1.9) |   62.3 (1.3) | +2.5  <-- over two
+  goes: first                              97.9 |   97.9 (0.3) |   98.5 (0.2) | -1.5
+  goes: second                             97.0 |   97.0 (0.4) |   97.9 (0.2) | -2.1  <-- over two
+  goes: third                              25.7 |   25.4 (0.7) |   26.2 (0.5) | -1.0
+  goes: short                              63.0 |   63.0 (1.0) |   60.8 (0.9) | +1.6
+  short, hole: own outs of 100 who go      25.4 |   29.5 (1.3) |   31.4 (1.1) | -1.1
+  short, nearer: own outs of 100 who go     7.1 |   10.6 (0.8) |   10.1 (0.8) | +0.5
+  own outs                                 64.0 |   81.6 (3.2) |   88.0 (4.1) | -1.2
+  the failed throw                         13.8 |    1.6 (0.4) |    1.5 (0.4) | +0.2
+  ... scored a hit                          0.7 |    0.0 (0.0) |    0.0 (0.0) | +nan
+  fast less slow, in front                  5.9 |    6.1 (0.7) |    5.1 (1.2) | +0.7
+  between runners                          10.4 |   10.4 (0.8) |    9.4 (0.4) | +1.1
+
+THE GATE: own outs and the failed throw both back, in both arms: yes; other rows outside two errors: {'second2s': ['goes: line to -30', 'goes: 22 to 30'], 'second2n': ['2, 0 out: out', '2, 1 out: held', 'goes: pitcher, catcher', 'goes: second']}
+THE METHOD FAILS
