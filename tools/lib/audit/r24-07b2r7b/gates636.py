@@ -20,7 +20,7 @@ if __name__=='__main__':
         for a in A: V[a,n]=np.array([SQ[a,s][4*i+j] for s in S])
         L.append((n,m,w))
     for o in (0,1):
-        n='- third, outs of tries (632), %s out'%('none','one')[o]; f=lambda d:d.outs==o; L.append((n,None,0)); G.R.append((n,'f2t',f,None,0,1))
+        n='- third, outs of tries (632), %s out'%('none','one')[o]; f=lambda d,o=o:d.outs==o; L.append((n,None,0)); G.R.append((n,'f2t',f,None,0,1))
         for a in A: V[a,n]=np.array([G.t(X[a][X[a].seed==s],'f2t',f,1)[0] for s in S])
     print('row (MLB, within) | '+' | '.join(A)+' | then for each arm: change (error of the pair), changes in errors; room in errors')
     for n,m,w in L:

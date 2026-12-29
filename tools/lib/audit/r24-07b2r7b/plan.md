@@ -31,3 +31,10 @@ Already seen when this was written: the six checksums (off, `hbf`, `hbm` on 7 an
 - The lead's rows: no A or B row moves by two errors of the pair. A3 (outs at home) falls a little, since a lead with .4 or more is no longer thrown at when somebody goes behind him. *(4 in 5)*
 - Runs: up less than .04 a team-game.
 - **Part 4:** the missing part is his time against a cut throw. One number would carry it: how far from the lead's base the cut man stands. *(3 in 5 that it is the one worth sizing.)*
+
+# Part 4, told after `out/count.txt` and `out/gates.txt` were read, before `where.py`
+Got so far: `hbr` 10 of 15 cells within 10, two past 25 (right under 260 and 260 to 290, both low); `hbs` 6 and 4. **I was wrong about the shape:** the runner doesn't nearly always go in `hbr`, because our lead asks about .5 s himself, so most throws go behind him already.
+- **The two right-field cells:** the miss is in the defense's throw. In MLB the throw there goes home (its lead goes with less to spare, or the throw goes home anyway); in ours the lead has .4 or more, the throw goes to third and he is beaten. *(3 in 4)* His seconds in those cells: short by .3 s or more on most flies, so a lower ask doesn't mend it alone. *(2 in 3)*
+- **The man on first:** too many goes and 17 outs of 100 tries: his ask. A choice of one number can't serve both misses. *(3 in 4)*
+- **The lead's outs lost** because he isn't thrown at with .4 or more: under 5 in four seasons. *(3 in 4)* His goes can't move by the rule: he is asked before it acts.
+- Three ways of one number, each read on `hbr`'s own flies against MLB 2024 and 2025: (a) `more`, seconds added to his ask, second and first alike; (b) the most to spare the lead is thrown at (.4 now); (c) seconds the throw behind the lead starts later. Judged by the fifteen cells' squared miss over their errors. *I expect (b) to be best and none to bring all fifteen cells within 25 with the ten kept. (1 in 2)*
