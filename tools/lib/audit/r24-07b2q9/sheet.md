@@ -19,8 +19,8 @@ It was made against `js/` at docs version 598. It stops with an assert if a line
 | File | What |
 |---|---|
 | `tune.js`, `BALL` | `second: null`, with its words explained |
-| `tune.js`, `RUN` | **`daring: 0`. 🚩 Without this line Daring is silently nothing:** `B3.tune.inputs` hands a game only the names listed there. *I fell in: the game ran, passed its checks, and every runner had none.* |
-| `ratings.js`, `hooks` | `run.daring = hiddenZ(drawId(player), 'daring')` |
+| `tune.js`, `RUN` | **`daring: undefined`, the same shape as `PIT.usual`. 🚩 Without this line Daring is silently nothing:** `B3.tune.inputs` hands a game only the names listed there. *I fell in: the game ran, passed its checks, and every runner had none.* |
+| `ratings.js`, `hooks` | `if (T.BALL.second) run.daring = hiddenZ(drawId(player), 'daring')`. **Only with the lever on:** always there, two tests fail (`anchor`, `ratings`), because a player's inputs change with the lever off |
 | `ball.js`, `groundBall`, the runners' plan | with the lever, the man on second goes at `goThird`'s chance (if third is open or the man there is going home) |
 | `ball.js`, `askAt` | with the lever, whether this fielder looks at him, and the margin he asks |
 | `ball.js`, before `runTime` | `goThird`, `knots` |
@@ -49,9 +49,9 @@ v .132  br .106  own .856  clock -1.15 | look P .135 C .135 1B .02 2B .022 3B .3
 | **Lever on (`arms/second3-js.json`)** | **`39096a04`** | **`5010a477`** |
 | *Lever on, Daring 0 (`second3s-js.json`)* | `6b00f59a` | `61f7385b` |
 | *Proof only: `scratchdraw`, the played arm's own checksums* | `c770531a` | `ef268d36` |
-- **If the lever-on numbers are the Daring 0 numbers, or `622eca19`, `RUN.daring` is missing.** A test should ask that `inputs(p).run.daring` equals `hooks(p).run.daring` and isn't 0.
+- **If the lever-on numbers don't match, look at `RUN.daring` first** (nobody had any: `622eca19` on seed 7, and Daring 0's `61f7385b` on seed 8). A test should ask that with the lever on `inputs(p).run.daring` is a number and not 0, and with it off isn't there.
 - `gametest`'s teams all carry the same ids, so all have the same nine Darings: it can't show the spread. Seasons do.
-- @@TESTS@@
+- **`node tools/test.js` on the patched copy, lever off: all 412 pass.**
 - After the build: one season on build seed 651 to see that short's slope is near -1.15 and nothing else moved. **Not a new judgment.**
 
 ## What it leaves out

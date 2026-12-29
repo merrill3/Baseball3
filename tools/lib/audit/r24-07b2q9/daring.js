@@ -1,5 +1,5 @@
 // 7b2q9: Daring as sheetpatch.py draws it, over whole leagues: its mean and sd, and its correlation with Speed, Baserunning and his other hidden draws; whether two leagues deal the same.   node daring.js COPY > out/daring.txt
-const { loadCore } = require(process.argv[2] + '/tools/lib/load.js'), B3 = loadCore(); B3.tune.RATE.deal = true;
+const { loadCore } = require(process.argv[2] + '/tools/lib/load.js'), B3 = loadCore(); B3.tune.RATE.deal = true; B3.tune.BALL.second = {};
 const cor = (a, b) => { const n = a.length, m = (x) => x.reduce((s, v) => s + v, 0) / n, p = m(a), q = m(b); let u = 0, v = 0, w = 0; for (let i = 0; i < n; i++) { u += (a[i] - p) * (b[i] - q); v += (a[i] - p) ** 2; w += (b[i] - q) ** 2; } return u / Math.sqrt(v * w); };
 const first = {};
 for (const seed of [651, 652]) { const P = []; const L = B3.league.create(seed); for (const t of L.teams) { for (const p of Object.values(t.org).filter(Array.isArray).flat()) if (p && p.ratings && !(p.pitches && p.pitches.length)) P.push(p); }

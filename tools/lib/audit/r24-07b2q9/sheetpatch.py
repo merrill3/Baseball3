@@ -12,10 +12,11 @@ put('tune.js',"    contactLead: null,\n","""    contactLead: null,
     second: null,
 """)
 put('tune.js',"    judge: 0.14,       // Baserunning: seconds of error when he judges an extra base (lower is better)\n","""    judge: 0.14,       // Baserunning: seconds of error when he judges an extra base (lower is better)
-    daring: 0,         // Daring, a hidden trait: a normal z from his id (B3.ratings.hooks). It must be listed here: inputs() below hands a game only these names
+    daring: undefined, // Daring, a hidden trait: a normal z from his id (B3.ratings, only with BALL.second on; state.md 646).
+                       // It must be listed here: inputs() below hands a game only the names in this list, and without it nobody has any
 """)
 put('ratings.js',"    bat.aggressiveness = tendZ(","""    // Daring (owner's choice, Dec 29, 2026): a hidden runner trait, his own lean to go or to stay, apart from Speed and Baserunning. A normal z.
-    run.daring = hiddenZ(drawId(player), 'daring');
+    if (T.BALL.second) run.daring = hiddenZ(drawId(player), 'daring');
     bat.aggressiveness = tendZ(""")
 put('ball.js',"      // Not forced: he goes if he thinks he beats a throw to his next base.\n","""      if (B.second && i === 1) { // by where the ball is hit, his legs, his Baserunning and his Daring (BALL.second)
         const lead = plan[2], way = lead === null || lead === 4;

@@ -33392,7 +33392,7 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
 - **No season was played with the sheet's own draw of Daring;** only `gametest`, seeds 7 and 8. The rule is the same and the draw has the same spread.
 - One read for `second3s` (628a's, A and B) crashed on a slip in my script before it opened a season and was run after the rest was read. The arm and the seasons are the pushed ones.
 - Whether one Daring serves other plays: step 7b2z.
-- @@TESTS@@
+- `node tools/test.js` on the copy with the sheet's patch, lever off: all 412 pass. *My first patch failed two: it gave every player a Daring with the lever off too. Mended (it's there only with the lever on); no checksum moved.*
 - The browser check wasn't run: `js/` is untouched.
 
 **What I'd do next (advice):** build the sheet with the lever off, with the test for `RUN.daring`. The pitcher's right side and whose hands the failed throws come from go on the map as named, small.
