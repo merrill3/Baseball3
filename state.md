@@ -36570,3 +36570,136 @@ Under 3 degrees holds 77 of 100 balls and 73 of 100 of the miss: it is spread ab
 - **What cancels:** as 665a's list, now sized (outs far +20.3 against through far -20.9; the door 22.9 against ordinary hits -24.8; on `like`, outs -10.0 near against +15.0 far; charging against a slow play, 28 of 1,000 under 75 mph).
 - **No known cause, owed outside (question 27, after 20 is back):** what MLB's hard infield hits on balls an infielder has cleanly are (a bobble not scored, an off-balance or wide throw, no throw). Savant's words don't say.
 - **Ruled. Step 7b2f13 (report 667), a measure step, no try spent:** (1) a scatter made from 666's measured spreads; (2) today's game on it, the three ways; (3) `P0` with its hands, the door shut, on the same spent seasons: **a re-read of a failed form on a fairer ruler, said plainly; no lever moved, no verdict**; (4) the verdict's rows and rule for a fourth try, set before any candidate, with how often a right model would pass (MLB's own years against each other). **The fourth try itself is the owner's to allow**, asked now.
+
+## 667. Step 7b2f13: a fair ruler for the infield (a measure step). **🚩 Part 3 is a re-read of a failed form on spent seeds, not a verdict. On MLB's own scatter the third try's form, played, makes 16.7 of 1,000 low balls too few outs and 10.6 too many infield hits; its largest miss is 5.1 by feet and 9.3 by speed (95 to 105 mph). 666's paper flattered it by about 15 hits: it left the form's hands off the pitcher's balls and off dives. Today's game makes 15.4 too many outs, 18.1 of them 10 ft and more from the man. The verdict's rule: none past 3 errors and at most K past 2 passes a right model 9 times in 10 at no K from 2 to 5; none past 3.5 and at most 6 past 2 does (93 of 100)** (Dec 29, 2026; `claude/r24-07b2f13`; nothing in `js/`; no candidate, no new seeds; `tools/lib/audit/r24-07b2f13/`, told first in `plan.md`)
+*Low balls as 666: launch under 10 degrees, no bunts, Denver out. MLB 154,131, 2024 to 2026; ours 197,001 (today's game, `hb3`) and 199,114 (the form, `P3`), seasons 631 to 634, on MLB's mix inside each box. All rows are ours less MLB, of 1,000 low balls, error in brackets, unless said. Seasons are always 631 632 633 634. "Hit" holds the door's balls.*
+
+### 1. Part 3: `P0` with its hands, the door shut, on `mlb3`
+| Feet | Out | Infield hit | Through | Out by season |
+|---|---|---|---|---|
+| 0 to 3 | -1.5 (.4) | +1.2 (.3) | +.4 (.3) | -1.9 -2.1 -1.2 -1.0 |
+| 3 to 6 | -2.6 (.4) | +1.5 (.3) | +1.1 (.3) | -3.3 -2.7 -2.5 -1.6 |
+| 6 to 10 | -3.5 (.5) | +1.1 (.3) | +2.4 (.4) | -3.7 -3.4 -3.7 -3.4 |
+| 10 to 15 | **-5.1 (.6)** | +2.2 (.4) | +2.9 (.5) | -5.5 -5.8 -4.3 -4.5 |
+| 15 to 20 | -1.7 (.6) | +2.5 (.4) | -.8 (.5) | -1.7 -1.4 -1.8 -1.6 |
+| 20 up | -2.2 (.6) | +2.1 (.4) | +.1 (.5) | -3.3 -2.1 -1.1 -2.3 |
+| **All** | **-16.7 (1.2)** | **+10.6 (.8)** | **+6.0 (1.0)** | |
+
+| Mph | Out | Infield hit | Through | Out by season |
+|---|---|---|---|---|
+| Under 75 | +1.3 (.5) | -.2 (.5) | -1.0 (.2) | +1.4 +.7 +1.0 +2.3 |
+| 75 to 85 | -1.3 (.5) | -.2 (.3) | +1.5 (.4) | -2.0 -1.4 -1.0 -.8 |
+| 85 to 95 | -4.9 (.6) | +3.5 (.4) | +1.4 (.5) | -6.5 -5.1 -3.9 -4.0 |
+| 95 to 105 | **-9.3 (.8)** | **+5.7 (.4)** | +3.6 (.7) | -9.6 -8.9 -9.1 -9.1 |
+| 105 up | -2.5 (.5) | +1.9 (.2) | +.6 (.5) | -2.7 -3.0 -1.6 -2.9 |
+
+| Nearest man | Out | Infield hit | Through | Hits of 100 the infield ended with: MLB, ours |
+|---|---|---|---|---|
+| First | -1.8 (.6) | +2.5 (.3) | -.7 (.5) | 5.0, 6.8 (.2) |
+| Second | -8.0 (.7) | +5.6 (.4) | +2.4 (.6) | 5.3, 7.8 (.2) |
+| Short | -6.9 (.7) | +4.4 (.5) | +2.5 (.6) | 7.9, 9.8 (.2) |
+| Third | -1.3 (.7) | -1.3 (.5) | +2.6 (.6) | 12.6, 12.0 (.3) |
+
+**Hits of 100 balls an infielder ended with, by feet from where he stood** (not on MLB's mix; errors about .1 to .3)
+| Feet | 0 to 6 | 6 to 10 | 10 to 15 | 15 to 20 | 20 up |
+|---|---|---|---|---|---|
+| MLB | 3.8 | 4.4 | 5.6 | 7.2 | 14.4 |
+| The form | 5.7 | 6.4 | 7.6 | 9.3 | 16.2 |
+| Today's game | 4.3 | 4.8 | 6.0 | 7.9 | 16.5 |
+| MLB, 85 mph up | 3.0 | 3.7 | 5.0 | 6.4 | 12.3 |
+| The form, 85 up | 5.8 | 6.8 | 8.2 | 10.0 | 16.5 |
+
+- **The slope is MLB's; the level is too high,** by about 2 of 100 at every distance. Under 85 mph it sits on MLB (5.5 5.8 6.8 8.4 15.9 for 5.3 5.6 6.5 8.4 16.3). All the excess is hard balls: its hands lose too many of them.
+- 🚩 **Why the paper read better** (`lost13.py`, written after these rows). On this same scatter 666's paper gives -.5, -4.4, +5.0. Played it is -16.7, +10.6, +6.0. The form knocks down 46.0 of 1,000 balls for hits (today 11.5). The paper left out two kinds:
+  - **The pitcher's own:** 9.9 for today's 3.2. The form has him lose 14 of 100 he stops; the paper kept the seasons' endings there.
+  - **Balls stopped on a dive:** 8.2 for .5. The form loses 21 of 100 of them; the paper lost none.
+  - Together +14.4 of the 15.0 hits between the two. *So 666's "largest miss 3.3" was a paper that didn't play the whole form.*
+- **The door is shut:** 2.0 of 1,000 left (24.1 today).
+
+**654's own cells.** They are two sets, so I read both.
+- 🚩 **654's printed cells weren't on `like`.** Its reader ignores the arm it is given when it prints cells and always reads `hbfw`, today's 7.5 ft. Replayed, `hbfw` gives the same number in 189 of 192 cells, `like` in 92. So 654 section 2's "scatter alike" is wrong. Its other rows use other code; I didn't check them.
+- **The 192 cells** (man, speed, feet aside; failed is past 2 errors): 56 failed then.
+
+| | Still fail | No longer | New | All now |
+|---|---|---|---|---|
+| Today's game on `like`, truly | 44 | 12 | 8 | 52 |
+| Today's game on `mlb3` | **43** | 13 | 13 | 56 |
+| The form on `mlb3` | **18** | 38 | 17 | 35 |
+
+  The form's 35 are 14 at third, 10 at first, 7 at short, 4 at second; the largest sit past 25 ft from third (+15 to +20 of 100).
+- **`P0`'s 13 bench rows** (through only; the bench tossed MLB's balls, so directions and not sizes): 9 failed then, 6 still do, 3 don't, 3 are new. The bench's shape, too few near and too many far, isn't there on `mlb3`: by degrees 0 2 4 6 8 up, +1.5 +13.5 +15.5 +.2 -6.9 of 1,000 such balls (errors 2.0 to 3.5) for the bench's -14.5 -8.8 -1.9 +13.7 +18.8. 98 mph up is +17.4 (3.0), third +14.3 (2.9).
+- *The 66 cells of 624's gate need the old bench and weren't read.*
+
+### 2. Part 2: today's game on `mlb3`
+| Feet | MLB: out, hit, through | Ours: out, ordinary hit, door, through | Out (error); `meas`; `like` | Hit (error) | Through (error); `meas`; `like` | Out by season |
+|---|---|---|---|---|---|---|
+| 0 to 3 | 118.0 6.2 9.7 | 117.3 4.2 1.3 11.1 | -.7 (.4); +1.1; -3.5 | -.7 (.2) | +1.4 (.3); -.2; +3.6 | -.1 -1.3 -.3 -1.0 |
+| 3 to 6 | 112.5 6.0 10.5 | 111.2 4.3 1.4 12.0 | -1.3 (.4); +.8; -3.5 | -.3 (.2) | +1.6 (.4); -.1; +3.3 | -1.3 -1.1 -1.5 -1.2 |
+| 6 to 10 | 133.0 8.5 19.6 | 132.4 5.4 2.5 20.9 | -.6 (.5); +1.5; -3.0 | -.6 (.3) | +1.3 (.4); -.6; +2.6 | +.4 -.9 -.9 -1.1 |
+| 10 to 15 | 143.3 12.2 39.6 | 145.9 7.2 5.0 37.0 | +2.5 (.6); +5.8; +1.6 | .0 (.3) | -2.6 (.5); -4.6; -2.2 | +2.8 +2.8 +2.7 +2.0 |
+| 15 to 20 | 126.2 13.0 50.8 | 134.7 7.1 6.1 42.1 | **+8.6 (.6)**; +9.2; +6.2 | +.1 (.4) | **-8.7 (.5)**; -9.1; -7.9 | +8.6 +8.8 +8.8 +8.2 |
+| 20 up | 103.0 15.4 72.4 | 110.0 9.8 7.8 63.3 | **+7.0 (.6)**; +5.3; +7.2 | +2.1 (.4) | **-9.1 (.5)**; -7.2; -9.6 | +5.8 +7.1 +7.6 +7.5 |
+| **All** | 736.0 61.3 202.7 | 751.5 38.0 24.1 186.5 | **+15.4 (1.2)**; +23.6; +5.0 | +.8 (.8) | **-16.2 (1.0)**; -21.8; -10.1 | |
+
+- **By speed** (under 75, 75 85 95 105 up): out +4.9 +3.9 +3.9 +2.2 +.5 (.4 to .8); hit -2.4 -1.5 +1.5 +3.1 +.2 (.2 to .4); through -2.5 -2.4 -5.3 -5.3 -.7 (.2 to .8). By season out within 1.1 of these in every band.
+- **By nearest man:** out, third +6.4, short +3.9, second +2.8, first +1.2 (.6 to .7); through -5.8 -3.6 -3.1 -3.4 (.5 to .6).
+- **Errors made** (inside "out"): MLB 22.6, ours 17.2.
+- **So near the man today's game is right within 1.3 outs; the fault is far:** 15 ft and more, +15.6 outs and -17.8 through.
+
+### 3. Part 4: the verdict's rule (set before any candidate)
+**In two lines:**
+1. **As asked (none past 3 errors, at most K past 2), no K from 2 to 5 passes a right model 9 times in 10:** 56, 69, 78, 83 of 100. "None past 3" by itself passes 89.8, so no K can reach it.
+2. **What does: none past 3.5 errors and at most 6 past 2 (92.8 of 100).** At most 5 passes 88.7.
+
+- **The 55 rows:** the three ways by six bands of feet (18), five of speed (15) and four men (12); hits of 100 the infield ended with by feet (6) and by man (4). They hang together and are worth about 19 separate ones. Rates from 10,000 draws with the rows' own correlation.
+- **Real splits:**
+
+| Read as the model | Rows past 2 | Past 3 | Largest |
+|---|---|---|---|
+| MLB 2024, 2025, 2026, each against the other two | 0, 2, 2 | 0, 0, 0 | 1.9, 2.6, 2.8 |
+| Our seasons 631 to 634 against 619 to 622; against 607 to 610 | 3, 0 | 0, 0 | 2.9, 2.0 |
+| 619 to 622 against 607 to 610 | 2 | 0 | 2.6 |
+
+  All three years pass at K = 2; ours pass at K = 3. Six splits can't settle 9 in 10, which is why the rate is drawn.
+- **MLB's years agree** within 1.7 of 1,000 in every band of feet. Their squared misses average .75 of what the balls' errors say (1 is chance; ours against ours 1.04). So the errors come from the balls, and no share for years is added.
+- **What it asks:** a row's error is about .4 of 1,000 by feet, .5 by speed and man. So 3.5 errors is a miss of about 1.5 by feet and 1.9 by man. That is a hard rule.
+- **Where they stand (build seeds, a reading only):** today's game 38 past 2, 31 past 3, largest 16.9 (through at 20 ft up). The form 47 past 2, 42 past 3, largest 15.0 (hits of 100 near second). Neither is close.
+
+### 4. Part 1: the scatter `mlb3`
+- **Set from 666's fitted table** by man, side and state. Balls with a man on second or third take nobody on's numbers: 666 has none for them.
+- **Third against left-handers is two depths:** nobody on, 52 of 100 at 105 ft and 48 at 136 ft; a man on first, half at 104 and half at 131. The shares move by year (53 50 34 of 100 near).
+- **Check:** ours reads within .5 ft of MLB in most of the 32 numbers. The known misses:
+  - Where the reader itself reads low, I moved three levers once by its shortfall, as the plan said: second in depth v right, first holding the bag (across v right, deep v left).
+  - Still off after that: first holding v right 2.8 across for 3.6; second v right .3 deep for 1.4, on a true 2.0; short v left 1.8 for 2.4. All sit where the squares show little.
+  - Third v left reads 18.6 deep for 17.4: two depths read as one spread.
+- **With the lever out** the copy plays `39096a04` (recorder on). `meas` and `like`, replayed, give 666's tables to the letter.
+
+### What cancels
+1. **Today's game:** through too many near (+4.3 within 10 ft) against too few far (-20.4); the door's 24.1 against 23.3 too few ordinary hits.
+2. **The form:** about right under 85 mph against 14.2 too few outs at 85 to 105; third's hits (-1.3) against second's and short's (+10.0).
+3. **The form's through in all (+6.0)** hides +6.8 within 15 ft against -.7 beyond.
+
+### Told and got
+| Architect | |
+|---|---|
+| 1. Near between `meas` and `like`, within 2; far +15 or more outs | **Yes:** -.7 -1.3 -.6; +18.1 |
+| 2. The form within 5 in every band of feet | **No, by .1:** -5.1 (.6) at 10 to 15 ft. None past 8 |
+| 3. By speed past 5, under 75 mph | **Half:** past 5, but at 95 to 105 mph (-9.3, +5.7); under 75 it is +1.3 |
+| 4. Half or more of 654's failed cells no longer fail | **No:** today's game 13 of 56, the bench rows 3 of 9. The form clears 38 of the 56 and adds 17 |
+| 5. MLB's years within 2 of 1,000 by feet | **Yes:** 1.7 |
+
+**Mine:** (1) near and total for today's game: yes. (2) The form's largest miss 4 to 7, outs under and through over near the man: yes. (3) The door under 3: yes. (4) Two thirds of the failed cells still fail: yes (43 of 56). (5) Years' z 1.0 to 1.3 and one row past 3: **wrong** (.87; none). (6) K 3 or 4: **wrong**, no K does. (7) The form fails, worse by speed and man than by feet: yes.
+
+### Chosen after rows were seen
+- `lost13.py` and the paper run on `mlb3`, after the form played worse than its paper.
+- `hbfw` and `like` replayed, after 654's reader was seen to ignore its arm (before any cell of ours was read).
+- The rule's 3.5 and 6: the plan said to give the number if "none past 3" failed alone; the pair was read off the drawn table.
+
+### Not measured
+- **What the rule catches:** I drew how often a right model passes, not how often one wrong by 2 of 1,000 does.
+- MLB's scatter with a man on second or third. The man's own habit (about 1 ft across, 666) is luck in ours, so ours is a little too wide.
+- The form without its pitcher's hands or its dives' losses. By arithmetic that is about 14 fewer hits; it wasn't played, and it would be a new form.
+- Whether other rows of 654 suffered from the same slip.
+
+**Claude's defaults:** the state without numbers takes nobody on's; failed is past 2 errors; both sets of 654's cells read; the 55 rows; seasons 607 to 610 added as a third spent four.
+**Context at the end:** about 150,000 by my estimate, counted generously (no meter). All four parts are done. **Next, the architect's:** a fourth try is the owner's to allow. My suggestion if it is: the form's legs with the door shut, its hands sized again on hard balls with the pitcher and dives counted; and any paper must play the whole form first.
