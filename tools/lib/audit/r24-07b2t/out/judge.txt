@@ -1,0 +1,66 @@
+told26.pkl ad075c7e10282723 | out2026.pkl 76010eb43a5396cc
+HE GOES of 100, 2026 (error) [he went, plays] | one set (told 5 to 95) | flies and singles each their own | 636's rule
+  second, left under 290              10.9 (4.2) [6 of 55] ; 24-25  20.0 |  11.8 (5 to 19) in  |  11.6 (5 to 19) in  |  15.5 (8 to 24) in 
+  second, left 290 to 320              5.2 (2.9) [3 of 58] ; 24-25   4.7 |   4.2 (0 to 8) in  |   3.2 (0 to 7) in  |   1.3 (0 to 4) in 
+  second, left 320 up                 41.9 (7.5) [18 of 43] ; 24-25  40.3 |  28.2 (17 to 39) in  |  29.0 (18 to 40) in  |  25.6 (15 to 36) OUT
+  second, center under 290            29.0 (8.2) [9 of 31] ; 24-25  26.3 |  23.5 (11 to 36) in  |  31.5 (18 to 45) in  |  23.0 (11 to 35) in 
+  second, center 290 to 320           10.1 (3.4) [8 of 79] ; 24-25  16.0 |  14.1 (8 to 21) in  |  17.8 (11 to 25) OUT |   8.1 (3 to 13) in 
+  second, center 320 up               67.1 (3.6) [116 of 173] ; 24-25  71.3 |  73.1 (68 to 79) in  |  73.7 (68 to 79) in  |  63.1 (57 to 69) in 
+  second, right under 290             72.0 (6.3) [36 of 50] ; 24-25  70.2 |  39.6 (28 to 51) OUT |  52.7 (41 to 64) OUT |  29.1 (19 to 40) OUT
+  second, right 290 to 320            74.7 (4.8) [62 of 83] ; 24-25  66.0 |  76.4 (69 to 84) in  |  78.2 (71 to 86) in  |  64.3 (56 to 73) OUT
+  second, right 320 up                83.6 (4.7) [51 of 61] ; 24-25  89.2 |  95.9 (92 to 100) OUT |  96.1 (92 to 100) OUT |  90.6 (84 to 97) in 
+  first, third ahead, under 290       26.9 (5.0) [21 of 78] ; 24-25  19.9 |  23.0 (15 to 31) in  |  34.0 (25 to 43) in  |  17.3 (10 to 24) in 
+  first, third ahead, 290 to 320      10.9 (3.0) [12 of 110] ; 24-25  11.3 |   7.7 (4 to 12) in  |  10.8 (6 to 16) in  |   2.6 (0 to 5) OUT
+  first, third ahead, 320 up           6.8 (2.1) [10 of 147] ; 24-25   8.1 |   3.8 (1 to 6) in  |   3.7 (1 to 6) in  |  12.3 (8 to 17) OUT
+  first, second ahead, under 290       7.7 (5.2) [2 of 26] ; 24-25   7.7 |   6.4 (0 to 14) in  |   3.6 (0 to 10) in  |  80.8 (68 to 93) OUT
+  first, second ahead, 290 to 320      7.2 (3.1) [5 of 69] ; 24-25   6.1 |   8.0 (3 to 13) in  |   7.0 (2 to 12) in  |  33.3 (24 to 43) OUT
+  first, second ahead, 320 up         14.6 (2.3) [35 of 239] ; 24-25  12.4 |  16.2 (12 to 20) in  |  18.3 (14 to 22) in  |  28.1 (23 to 33) OUT
+  single, under two, left             20.0 (3.0) [36 of 180] ; 24-25  22.1 |  39.5 (33 to 45) OUT |  33.7 (28 to 39) OUT
+  single, under two, center           43.7 (3.2) [107 of 245] ; 24-25  46.3 |  63.4 (58 to 68) OUT |  60.0 (55 to 65) OUT
+  single, under two, right            74.2 (3.1) [144 of 194] ; 24-25  66.9 |  82.2 (78 to 87) OUT |  79.8 (75 to 85) in 
+  single, two out, left               27.5 (3.2) [53 of 193] ; 24-25  34.1 |  32.9 (27 to 38) in  |  32.9 (27 to 38) in 
+  single, two out, center             54.3 (3.3) [126 of 232] ; 24-25  57.4 |  54.9 (50 to 60) in  |  54.9 (49 to 60) in 
+  single, two out, right              79.6 (2.7) [172 of 216] ; 24-25  78.6 |  72.5 (68 to 78) OUT |  71.3 (66 to 76) OUT
+  -- together
+  from second, all                    48.8 (2.0) [309 of 633] |  48.6 (45 to 52) in  |  50.9 (48 to 54) in  |  42.1 (39 to 45) OUT
+  from first, third ahead             12.8 (1.8) [43 of 335] |   9.6 (7 to 12) in  |  13.1 (10 to 16) in  |  10.3 (8 to 13) in 
+  from first, second ahead            12.6 (1.8) [42 of 334] |  13.7 (11 to 17) in  |  14.8 (12 to 18) in  |  33.3 (29 to 38) OUT
+  from second, 2nd & 3rd              54.3 (3.0) [153 of 282] |  52.0 (47 to 57) in  |  53.9 (49 to 59) in  |  44.8 (40 to 50) OUT
+  from second, full                   44.4 (2.7) [156 of 351] |  45.9 (41 to 50) in  |  48.4 (44 to 53) in  |  39.8 (36 to 44) in 
+  from second, left                   17.3 (3.0) [27 of 156] |  13.5 (9 to 18) in  |  13.3 (9 to 18) in  |  13.0 (9 to 17) in 
+  from second, center                 47.0 (3.0) [133 of 283] |  51.2 (46 to 56) in  |  53.5 (49 to 58) OUT |  43.4 (39 to 48) in 
+  from second, right                  76.8 (3.0) [149 of 194] |  73.0 (68 to 78) in  |  77.3 (72 to 82) in  |  63.5 (58 to 69) OUT
+  singles, under two                  46.4 (2.0) [287 of 619] |  62.3 (59 to 66) OUT |  58.5 (55 to 62) OUT
+  singles, two out                    54.8 (2.0) [351 of 641] |  54.2 (51 to 57) in  |  53.8 (51 to 57) in 
+  -- his speed, from second, fifths
+  speed 0.0 up                        39.3 (4.6) [44 of 112] |  33.3 (26 to 41) in  |  34.4 (27 to 42) in  |  27.8 (21 to 35) OUT
+  speed 26.2 up                       42.3 (4.5) [52 of 123] |  38.9 (32 to 46) in  |  40.4 (33 to 48) in  |  32.4 (26 to 39) OUT
+  speed 27.1 up                       45.0 (5.0) [45 of 100] |  52.6 (44 to 61) in  |  53.8 (46 to 62) in  |  44.8 (37 to 53) in 
+  speed 27.8 up                       59.5 (3.9) [94 of 158] |  56.8 (50 to 63) in  |  60.2 (54 to 67) in  |  51.8 (45 to 58) in 
+  speed 28.6 up                       52.9 (4.2) [74 of 140] |  57.2 (50 to 64) in  |  60.5 (54 to 67) in  |  49.0 (42 to 56) in 
+HIS OUTS, 2026 (told 5 to 95)
+  from second, all                   5 outs of 309 tries, 1.6 of 100 |   2.6 (0.0 to 5.3) in  |   4.7 (1.1 to 8.2) in  |   1.4 (0.0 to 3.3) in 
+  from first, third ahead            4 outs of 43 tries, 9.3 of 100 |   0.9 (0.0 to 2.4) in  |   2.2 (0.0 to 4.6) in  |   5.0 (1.3 to 8.6) in 
+  from first, second ahead           2 outs of 42 tries, 4.8 of 100 |   3.0 (0.2 to 5.9) in  |   4.7 (1.1 to 8.2) in  |  11.6 (6.0 to 17.2) OUT
+  from second, 2nd & 3rd             3 outs of 153 tries, 2.0 of 100 |   1.1 (0.0 to 2.7) in  |   1.8 (0.0 to 4.0) in  |   0.5 (0.0 to 1.7) in 
+  from second, full                  2 outs of 156 tries, 1.3 of 100 |   1.6 (0.0 to 3.7) in  |   2.9 (0.1 to 5.7) in  |   0.9 (0.0 to 2.5) in 
+  from second, left                  2 outs of 27 tries, 7.4 of 100 |   0.8 (0.0 to 2.3) in  |   1.3 (0.0 to 3.2) in  |   0.4 (0.0 to 1.5) in 
+  from second, center                1 outs of 133 tries, 0.8 of 100 |   1.2 (0.0 to 3.0) in  |   2.2 (0.0 to 4.6) in  |   0.7 (0.0 to 2.0) in 
+  from second, right                 2 outs of 149 tries, 1.3 of 100 |   0.6 (0.0 to 1.9) in  |   1.2 (0.0 to 3.0) in  |   0.4 (0.0 to 1.5) in 
+  singles, under two                 18 outs of 287 tries, 6.3 of 100 |   9.2 (4.2 to 14.2) OUT |  13.7 (7.6 to 19.8) in 
+  singles, two out                   13 outs of 351 tries, 3.7 of 100 |   9.8 (4.6 to 14.9) in  |  12.9 (7.0 to 18.8) in 
+THE BATTER TAKES SECOND where both moved up safe (his outs there apart)
+  all                                  6.9 [598]; out trying 11 |  62.2 (59 to 65) OUT |  96.1 (95 to 97) OUT
+  under two                            9.1 [263]; out trying 4 |  67.8 (63 to 73) OUT |  97.9 (96 to 99) OUT
+  two out                              5.1 [335]; out trying 7 |  57.8 (53 to 62) OUT |  94.7 (93 to 97) OUT
+THE MAN ON FIRST ENDS ON THIRD OR PAST, every single, whatever the lead did (full counts with two out left out)
+  under two                           24.7 [1120] |  38.2 |  35.4 (not scored: the lead's own miss is in it)
+  two out                             47.3 [715] |  48.5 |  48.1 (not scored: the lead's own miss is in it)
+THE LEAD ON THIRD, short flies (under 290), 2026: goes of 100, MLB | the bench under the game's rule
+  left                                59.4 (3.9) [155] |  53.4
+  center                              47.7 (4.8) [109] |  49.1
+  right                               50.9 (3.8) [173] |  44.4
+ROWS IN: one set 38 of 49 ; each its own 38 of 49 ; 636 21 of 36
+  out, one set: second, right under 290; second, right 320 up; single, under two, left; single, under two, center; single, under two, right; single, two out, right; singles, under two; singles, under two (outs); batter, all; batter, under two; batter, two out
+  out, each its own: second, center 290 to 320; second, right under 290; second, right 320 up; single, under two, left; single, under two, center; single, two out, right; from second, center; singles, under two; batter, all; batter, under two; batter, two out
+  out, 636: second, left 320 up; second, right under 290; second, right 290 to 320; first, third ahead, 290 to 320; first, third ahead, 320 up; first, second ahead, under 290; first, second ahead, 290 to 320; first, second ahead, 320 up; from second, all; from first, second ahead; from second, 2nd & 3rd; from second, right; speed 0.0 up; speed 26.2 up; from first, second ahead (outs)
