@@ -53,10 +53,10 @@ if __name__=='__main__':
     x=[(c['x21',k][0]-M['x21',k][0])/np.hypot(c['x21',k][1],M['x21',k][1]) for k in [(i,j) for i in range(3) for j in range(7)]]; print('  outs by score, second: past two errors %d of 21, past three %d'%(sum(abs(q)>2 for q in x),sum(abs(q)>3 for q in x)))
     F=[z[k] for k in CELLS]+[zz[k] for k in FITW]; print('  fitted rows past one error: %d of %d, past two: %d'%(sum(abs(q)>1 for q in F),len(F),sum(abs(q)>2 for q in F)))
     g=lambda k,r:W[r][k][0]; dM=MW['gain third 1'][0]-MW['gain third 3'][0]; new=json.loads(json.dumps(LV[R]))
-    own={r:(1.7*max((Sd(LV[r]['luck'])*(g('gain third 1',r)-g('gain third 3',r))/dM)**2-.07**2,0)**.5,max(LV[r]['habit']**2+MW['habit'][0]**2-g('habit',r)**2,0)**.5,LV[r]['green']+MW['gap'][0]/MW['vgap'][0]-g('gap',r)/g('vgap',r)) for r in rs}
+    new['feet']=round(float(np.mean([LV[r]['feet']*MW['release'][0]/g('release',r) for r in rs])),3); own={r:(1.7*max((Sd(LV[r]['luck'])*new['feet']/LV[r]['feet']*(g('gain third 1',r)-g('gain third 3',r))/dM)**2-.07**2,0)**.5,max(LV[r]['habit']**2+MW['habit'][0]**2-g('habit',r)**2,0)**.5,LV[r]['green']+MW['gap'][0]/MW['vgap'][0]-g('gap',r)/g('vgap',r)) for r in rs}
     for r in rs: print('  round %d alone asks: luck %.3f, habit %.3f, green %.3f'%(r,*own[r]))
     new['luck'],new['habit'],new['green']=[round(float(np.mean([own[r][i] for r in rs])),3) for i in range(3)]
     if R>=6 and '--same-luck' in sys.argv: new['luck']=LV[R]['luck']
     use=[r for r in rs if abs(LV[r]['luck']-new['luck'])<=.02 or r==R]; solve(new,{r:O[r] for r in use},LV,Z,M)
-    json.dump(new,open('%s/arms/l%d.json'%(H,R+1),'w')); print('  next: luck %(luck).3f habit %(habit).3f green %(green).3f'%new,'tables on rounds',use,'| z known for',len(Z)); [print('   ',a,t) for a,t in new['when'].items()]
+    json.dump(new,open('%s/arms/l%d.json'%(H,R+1),'w')); print('  next: feet %(feet).3f luck %(luck).3f habit %(habit).3f green %(green).3f'%new,'tables on rounds',use,'| z known for',len(Z)); [print('   ',a,t) for a,t in new['when'].items()]
     os.system('python3 -I %s/arms662.py %s/arms/l%d.json %s/arms/r%d.json'%(H,H,R+1,H,R+1))
