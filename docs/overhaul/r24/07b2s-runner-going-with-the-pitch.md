@@ -1,0 +1,23 @@
+# Step 7b2s: the runner going with the pitch, and what a grounder becomes behind it (paper; nothing in `js/`)
+
+**For:** a fresh session, on a new branch `claude/r24-07b2s` from the work branch. **Report:** `state.md` section 653 (two hashes). **Based on:** docs version 612; `state.md` 614, 614a, 649, 649a, 628a; start from `tools/lib/audit/r24-07b2z/HANDOFF.md` (the data and the codes) and `tools/lib/audit/r24-07b2r8/HANDOFF.md` (the verdict's reader and what each of its counts holds).
+
+## Why
+The runner's verdict left one row open: on a low ball with a man on first under two out, **ours ends "a runner only is out" on 27.3 of 100 chances, MLB on 21.3** (20.2 to 20.7 by Savant's events), and "the batter only" on 11.6 for MLB's 15.5; 4.5 of the 6.0 are with a man on first alone (614, 614a). Our game has no hit-and-run, is about 420 steals of second short a league-season, and nobody runs on a full count with one out. **The architect's reading, to be tested and not assumed: when the man on first is going with the pitch there is no force to take, so the play goes to first.** If MLB's runners go often enough, that alone moves the row.
+
+## Tell first (pushed before each part is read; a script written after its result was seen is named as such).
+
+## Parts
+1. **How often MLB's man on first goes with the pitch.** Retrosheet's pitch strings mark a runner going (read its own documentation for the mark and say what it does and doesn't catch; 2024 and 2025 have pitch strings, check 2026). Of 100 pitches, and of 100 balls put in play, with a man on first under two out: by men on (first alone; first and second; first and third; full), by outs, by count (the full count apart), by the runner's sprint speed in fifths, by inning and score. **Spread by club and by runner (10th, 50th, 90th), and each year alone.** Split what is a steal try from a hit-and-run as far as the record allows; say how far that is.
+2. **What a grounder becomes behind it.** The verdict's own six outcomes of 100 chances (double play; a runner only; the batter only; hit; error; choice with an error), **for chances where he was going and where he wasn't,** by men on. Chances and outcomes counted as 614's note "e" and "f" say; **where Retrosheet's ground ball and Savant's "under 10 degrees" differ, join the two by game and batter and say how many plays are lost.**
+3. **How much of the row it explains.** Take our game's outcomes for the not-going chances as they are (614's `hbfw` rows) and give MLB's share of chances its going outcomes: where do "a runner only", "the batter only" and double plays land, for first alone and for all? **A number with its error; and what is left.**
+4. **What else could be left** (count each, don't guess): a slow roller where there's no play at second; the first baseman taking his own bag; the infield back with a lead late; the runner's lead and jump without going. Which of these does our game lack?
+5. **Our game's side, read from the code** (the whole of the stealing code and where a pitch starts a runner: say what exists, not what a comment says): when does a runner go with the pitch today, and what does `groundBall` do with a runner already going?
+6. **What cancels:** runner only against batter only against double plays (hits are level, 28.6 for 28.4); first alone against first and third in double plays (-1.8, +4.5); a steal that isn't tried against a hit-and-run that isn't called.
+7. **The verdict:** what a build would need (how often he goes, on what, and what the infield does then), each measured, fitted or missing. **No candidate. No seeds.**
+
+## Rules
+Paper only; `js/` and `tools/tests` untouched; MLB's and Retrosheet's data outside the repository; **no play text with names in any committed file or printed output; counts only**; the Retrosheet notice in the report; Python on downloaded data with `-I`; commit and push often, each commit ending with the two closing lines your environment gives; no model names in files. Spread and percentiles with every measure. **For every count say what it holds on each side.** A group sorted by an outcome is never then read on that outcome. A fit is not a measurement: say which each number is. Nothing to `main`, no pull request, `docs/plan.md` untouched. If your context reaches 250,000 tokens, stop after the part you are in and write `tools/lib/audit/r24-07b2s/HANDOFF.md`; **say in the report how full your context was at the end.**
+
+## Report (section 653)
+The answer first: how often he goes, and how much of the 6.0 that is. Then told and got; the tables; what cancels; the verdict; decisions (Claude's defaults); what isn't verified. Message the architect (session_01TDepaaN9sM23LKyEYRNoph) in eight lines or fewer.
