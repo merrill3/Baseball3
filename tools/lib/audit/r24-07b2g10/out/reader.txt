@@ -1,0 +1,4 @@
+planted lead -3: read -3.04, sd 0.42 | along the bat -3.6 mph | climb off by 0.01 sd 0.37, tilt -0.05 sd 1.05 | off the plane -0.05 | turn round the vertical -3.53 | in the plane -3.04 | the lead 10 thousandths before: -4.7 300
+planted lead +0: read -0.04, sd 0.42 | along the bat -0.0 mph | climb off by 0.02 sd 0.37, tilt -0.05 sd 1.01 | off the plane -0.05 | turn round the vertical -0.05 | in the plane -0.04 | the lead 10 thousandths before: -1.8 300
+planted lead +3: read 2.97, sd 0.42 | along the bat 3.5 mph | climb off by 0.02 sd 0.37, tilt -0.05 sd 0.97 | off the plane -0.05 | turn round the vertical 3.41 | in the plane 2.97 | the lead 10 thousandths before: 1.0 300
+planted lead +9: read 8.97, sd 0.42 | along the bat 10.6 mph | climb off by 0.03 sd 0.37, tilt -0.04 sd 0.92 | off the plane -0.05 | turn round the vertical 10.20 | in the plane 8.97 | the lead 10 thousandths before: 6.4 300

@@ -1,0 +1,49 @@
+swings read 490 of 607 with a bat, hitters 84 (rough or no clean contact: 117)
+
+### 1. At contact: mean, sd; 10 25 50 75 90; between hitters, within one
+  lead, degrees (tip ahead +)                         -5.29  2.46 | -8.2 -6.7 -5.2 -3.8 -2.3 | 1.7 1.8
+  speed along the bat, mph (toward the tip +)         -6.21  2.80 | -9.6 -8.1 -6.2 -4.5 -2.8 | 1.9 2.0
+  the same lead in the 40-thousandths plane           -5.34  2.49 | -8.4 -6.8 -5.3 -3.8 -2.3 | 1.7 1.8
+  turn round the vertical from hit3's square bat      -8.53  3.24 | -12.9 -10.5 -8.3 -6.4 -4.7 | 2.5 2.1
+  barrel above its plane                               6.89  2.60 | 3.6 5.0 7.0 8.6 10.4 | 2.4 1.1
+  bat below level (hang)                              29.63  7.14 | 20.9 24.6 29.6 34.0 38.5 | 6.1 3.9
+  the 40-thousandths plane's tilt                     39.48  7.20 | 30.3 35.5 39.3 43.8 48.9 | 6.6 3.3
+  hang of hit3's square bat                           35.51  7.85 | 25.5 30.5 35.3 40.6 45.3 | 6.8 4.2
+  that less the bat's own hang (flatter +)             5.88  2.63 | 2.4 3.9 6.0 7.9 9.1 | 2.4 1.1
+  climb                                               13.70  5.44 | 6.6 11.0 13.7 17.6 20.5 | 3.6 3.8
+  pointing (pull +)                                   13.32  8.93 | 2.2 6.9 13.4 19.5 24.7 | 6.0 6.5
+  bat speed 6 in from the tip                         68.08  4.90 | 62.2 65.3 68.0 70.9 73.8 | 4.4 2.9
+  hands' speed                                        15.31  2.27 | 12.4 13.6 15.3 17.0 18.3 | 2.1 1.0
+  hitters whose average lead is under 0: 84 of 84; swings under 0: 98.0 of 100; over +3: 0.0; error of the mean, hitters drawn again: 0.21
+### checks: lead by other fits (30/4, 35/5, 60/6, the plain last step, which sits 1.5 thousandths early): -5.62 -5.25 -4.98 -6.31 | speed along the bat: knob -6.2, lower hand's finger marker -8.4, upper hand's -5.8 | righties -5.18 lefties -5.55
+### the plane by window, 15 25 40 55 thousandths: tilt 36.3 37.5 39.7 42.2 | barrel above it 3.7 5.0 7.1 9.2
+### into contact, thousandths before 0 1 2 3 5 8 10 15 (means)
+  lead                 -5.3 -5.6 -6.0 -6.4 -7.2 -8.4 -9.3 -11.4 | a thousandth over the last 5: 0.38 (sd 0.27)
+  climb                13.7 12.5 11.4 10.2 7.7 3.9 1.4 -5.1 | a thousandth over the last 5: 1.20 (sd 0.28)
+  pointing             13.3 11.4 9.5 7.6 3.9 -1.5 -5.0 -13.7 | a thousandth over the last 5: 1.88 (sd 0.35)
+  bat's own bearing    -75.2 -78.1 -81.0 -84.0 -90.1 -99.4 -105.7 -121.1 | a thousandth over the last 5: 2.97 (sd 0.29)
+  hang                 29.6 30.3 31.0 31.6 32.5 33.3 33.5 32.4 | a thousandth over the last 5: -0.57 (sd 0.34)
+  speed                68.1 68.2 68.3 68.2 68.1 67.5 66.9 65.1 | a thousandth over the last 5: 0.00 (sd 0.49)
+### slopes together: 10 in more in front of the trunk, a foot inside, a foot higher, 10 mph of bat (hitters drawn again), and inside one hitter
+  lead      +1.4 -0.7 -1.7 +1.2 (0.3 0.5 0.3 0.4) | within +3.1 -2.2 -1.8 +2.3
+  along     +1.5 -0.7 -1.9 +0.5 (0.4 0.6 0.4 0.5) | within +3.7 -2.6 -2.0 +1.7
+  turn      +1.1 -1.9 -1.4 +1.3 (0.4 0.8 0.5 0.6) | within +3.3 -3.8 -1.5 +2.9
+  offplane  -0.7 +0.9 +0.4 +0.6 (0.5 0.8 0.5 0.5) | within -1.5 +1.8 +0.6 -0.1
+  flat      -1.0 +0.7 +0.2 +1.1 (0.4 0.8 0.5 0.5) | within -1.7 +1.4 +0.3 +0.3
+  hang      -4.0 +3.4 -8.1 +1.1 (0.9 1.5 1.3 1.2) | within -4.2 +4.4 -10.5 -0.8
+  tilt      -2.0 +4.9 -7.2 +1.3 (1.1 1.6 1.4 1.3) | within -2.7 +6.4 -8.6 -1.1
+  climb     +6.9 +1.0 +1.1 -1.6 (0.7 0.9 0.8 0.8) | within +8.1 +0.0 +2.4 -1.3
+  ad        +15.1 +3.3 +0.0 -2.2 (0.6 1.1 0.6 0.4) | within +13.6 +7.7 +0.7 -2.3
+  lead on each alone (front, inside, height, bat 10 mph, climb, pointing, tilt): +1.22 (0.30) +0.09 (0.52) -1.03 (0.34) +1.49 (0.39) +0.14 (0.03) +0.04 (0.02) -0.03 (0.03)
+  lead by fifths of front of trunk  at 13.5 18.5 21.6 24.4 28.4: -6.3 -5.4 -5.2 -5.0 -4.5 | turn -9.2 -8.6 -8.4 -8.5 -8.0 | flatter 6.4 6.1 5.4 5.8 5.6
+  lead by fifths of inside, ft      at -0.5 -0.2 -0.0 0.1 0.4: -5.1 -5.7 -5.4 -5.1 -5.1 | turn -7.7 -8.7 -8.7 -8.5 -9.1 | flatter 5.9 5.9 5.8 5.9 6.0
+  lead by fifths of height          at 2.0 2.4 2.6 2.9 3.2: -4.6 -5.0 -5.2 -5.7 -5.9 | turn -7.9 -8.3 -8.6 -9.0 -8.8 | flatter 6.0 5.7 6.0 5.8 5.9
+  lead by fifths of bat speed       at 61.3 65.9 68.2 70.4 74.7: -6.0 -5.8 -5.4 -5.1 -4.2 | turn -9.1 -9.1 -9.0 -8.4 -7.2 | flatter 4.9 6.2 6.5 6.1 5.8
+  lead by fifths of pointing        at 1.1 8.1 13.2 18.2 25.9: -6.0 -5.3 -5.0 -5.4 -4.7 | turn -8.8 -8.6 -8.4 -8.9 -8.1 | flatter 6.6 6.0 5.6 5.8 5.4
+### 2. by level: swings, hitters, bat speed, exit speed, lead, along, flatter, climb, tilt, pointing
+  college       371  62 | 68.0 90.0 -5.2 -6.1 5.6 13.5 38.9 13.1
+  high_school    71  12 | 67.1 88.5 -6.1 -7.1 7.4 12.8 41.4 11.2
+  independent    16   4 | 70.0 94.2 -3.2 -3.9 7.4 19.9 40.6 21.4
+  milb           32   6 | 69.9 93.6 -5.8 -6.9 4.8 14.6 40.8 16.0
+  pitch, HitTrax: mph 10 50 90 56.7 59.3 62.2, its angle -7.7 -6.7 -5.6; launch 0.3 19.0 34.0
+  faster than 72 mph: swings 96, lead -4.14, flatter 5.86, turn -7.16

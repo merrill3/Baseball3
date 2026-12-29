@@ -1,0 +1,3 @@
+swings 607 {'': 607}
+the last clean frame against the table's contact frame: {0: 334, 1: 154, -1: 42, -5: 15, -2: 12, -4: 11, -3: 10, -7: 10, -8: 10, -6: 7, 2: 1, 3: 1}
+roughness left in the speed, mph, 10 50 90: [0.29, 0.54, 4.82] | miss of the smooth path, inches: [0.01, 0.016, 0.071] | the jolt, mph: [15.7, 29.1, 36.0] | skin check, inches: [0.03, 0.11, 0.29]
