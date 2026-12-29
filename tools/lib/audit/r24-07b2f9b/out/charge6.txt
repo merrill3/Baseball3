@@ -1,0 +1,37 @@
+  1B: Savant's rate foretold, r 0.83, left over sd 0.195; its mean on outs 0.89, on hits through 0.15
+  2B: Savant's rate foretold, r 0.75, left over sd 0.227; its mean on outs 0.91, on hits through 0.10
+  3B: Savant's rate foretold, r 0.73, left over sd 0.244; its mean on outs 0.87, on hits through 0.06
+  SS: Savant's rate foretold, r 0.72, left over sd 0.228; its mean on outs 0.89, on hits through 0.09
+hits through between two neighbours: named rightly, of 100, by rule; and the share charged to the right-hand man, MLB and each rule
+  third to short   all                    n  5635  angle 75.3 | feet 79.7 | our clock 73.7 | Savant's rate 46.2 | right-hand man MLB 27: 41 34 44 74
+  third to short   nobody held at first   n  4267  angle 74.9 | feet 79.6 | our clock 73.5 | Savant's rate 46.1 | right-hand man MLB 28: 40 34 44 74
+  third to short   held at first          n  1368  angle 76.5 | feet 79.9 | our clock 74.2 | Savant's rate 46.4 | right-hand man MLB 27: 42 34 45 73
+  third to short   2024                   n  1849  angle 76.6 | feet 80.2 | our clock 75.2 | Savant's rate 47.1 | right-hand man MLB 27: 39 34 42 73
+  third to short   2025                   n  1943  angle 74.4 | feet 79.2 | our clock 72.9 | Savant's rate 46.3 | right-hand man MLB 28: 44 37 47 75
+  third to short   2026                   n  1843  angle 75.0 | feet 79.8 | our clock 73.0 | Savant's rate 45.3 | right-hand man MLB 27: 39 32 42 73
+  short to second  all                    n  8546  angle 79.3 | feet 79.0 | our clock 79.4 | Savant's rate 75.7 | right-hand man MLB 52: 45 42 47 52
+  short to second  nobody held at first   n  6684  angle 79.2 | feet 79.2 | our clock 79.4 | Savant's rate 75.8 | right-hand man MLB 51: 45 43 47 51
+  short to second  held at first          n  1862  angle 79.8 | feet 78.6 | our clock 79.5 | Savant's rate 75.1 | right-hand man MLB 53: 44 40 46 53
+  short to second  2024                   n  2852  angle 80.2 | feet 79.6 | our clock 80.2 | Savant's rate 76.7 | right-hand man MLB 52: 45 43 47 51
+  short to second  2025                   n  2874  angle 79.1 | feet 79.3 | our clock 79.3 | Savant's rate 74.9 | right-hand man MLB 51: 45 42 47 52
+  short to second  2026                   n  2820  angle 78.6 | feet 78.3 | our clock 78.8 | Savant's rate 75.4 | right-hand man MLB 52: 45 42 47 52
+  second to first  all                    n  7078  angle 65.4 | feet 80.7 | our clock 62.0 | Savant's rate 43.0 | right-hand man MLB 74: 48 69 44 25
+  second to first  nobody held at first   n  4776  angle 75.2 | feet 75.7 | our clock 71.7 | Savant's rate 42.0 | right-hand man MLB 74: 60 67 55 20
+  second to first  held at first          n  2302  angle 44.9 | feet 91.1 | our clock 41.7 | Savant's rate 45.1 | right-hand man MLB 74: 23 74 19 33
+  second to first  2024                   n  2351  angle 64.8 | feet 79.2 | our clock 61.4 | Savant's rate 41.6 | right-hand man MLB 74: 46 67 42 23
+  second to first  2025                   n  2350  angle 66.3 | feet 81.7 | our clock 63.0 | Savant's rate 43.0 | right-hand man MLB 75: 51 71 46 26
+  second to first  2026                   n  2377  angle 65.0 | feet 81.2 | our clock 61.6 | Savant's rate 44.5 | right-hand man MLB 73: 47 69 42 25
+charged to a man who is not one of the two beside the ball, of 100: 0.0
+the row that started it: hits through 90 mph up, 15 to 20 ft toward first of the second baseman: charged to the second baseman, of 100
+  n 421 MLB 45 | angle 96 | feet 90 | our clock 99 | Savant's rate 98 | held; not held: MLB 92; 37,  angle 100; 95 feet 100; 89 our clock 100; 99 Savant's rate 92; 99
+by where between the two the ball ran (tenths of the feet from the left man to the right): share to the right man, MLB | each rule
+  third to short     2   4   8  10  21  30  77  49  54  92  |  angle 0 0 0 0 63 100 100 100 100 100 | feet 0 0 0 0 0 100 100 100 100 100 | our clock 0 0 0 1 90 99 100 100 100 100 | Savant's rate 2 15 40 77 89 95 98 100 100 100
+  short to second    0   0   3   6  38  66  91  96 100 100  |  angle 0 0 0 0 10 92 100 100 100 100 | feet 0 0 0 0 0 100 100 100 100 100 | our clock 0 0 0 0 16 90 100 100 100 100 | Savant's rate 0 0 0 5 35 67 99 100 100 100
+  second to first    .  23   7  25  62  83  90  95  95  97  |  angle . 0 0 0 0 24 88 100 100 100 | feet . 0 0 0 0 100 100 100 100 100 | our clock . 0 0 0 0 11 82 100 100 100 | Savant's rate . 0 0 1 11 22 18 38 95 99
+a man's start strays from his usual one, ft (squares out), across; deep: 1B 3.5; 6.5 2B 5.9; 5.1 3B 5.9; 10.5 SS 5.1; 6.2
+control: were the rule true, it would name rightly, of 100 (and the other rules then): angle true: angle 86 feet 83 our clock 86 ; feet true: angle 83 feet 88 our clock 81 ; our clock true: angle 86 feet 80 our clock 86
+a hit's point, feet from home less: the foot of the square from his start +3.2 (sd 7.0); the point asking the least speed of him -4.6 (sd 12.4); his own depth +1.2 (sd 6.7)
+   0 to 80 mph: foot +3.6, least speed -10.2; feet he had to go, file less the foot's +0.0
+   80 to 90 mph: foot +3.2, least speed -6.0; feet he had to go, file less the foot's -0.1
+   90 to 100 mph: foot +3.2, least speed -4.5; feet he had to go, file less the foot's +0.2
+   100 to 130 mph: foot +3.1, least speed -3.8; feet he had to go, file less the foot's +0.2

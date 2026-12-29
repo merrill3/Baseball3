@@ -18,7 +18,7 @@ def times():   # the ball's seconds to each distance, by speed and launch, middl
     return _T
 def tball(ev,la): A=times(); return A[np.clip(((np.asarray(ev)-40)/4).round(),0,19).astype(int),np.clip(((np.asarray(la)+60)/5).round(),0,14).astype(int)]     # n x 39
 def mlb(low=True):
-    j=pd.read_pickle('/root/w/jb.pkl'); j=j[(j.pos<7)&~j.bunt&j.launch_angle.notna()&(j.home_team!='COL')]; j=j[j.launch_angle<10] if low else j
+    j=pd.read_pickle('/root/w/jb.pkl'); j=j[(j.pos<7)&~j.bunt&j.launch_angle.notna()&j.mph.notna()&(j.home_team!='COL')]; j=j[j.launch_angle<10] if low else j
     j=j[~((j.wp-j.tp).abs()>25)].copy(); j['thru']=(j.hit==1)&(j.pos_>=7); return j.reset_index(drop=True)
 def state(b,o=None): return np.where((np.asarray(b)==1)|(np.asarray(b)==5),1,0)     # a man on first and second base empty: he is held
 def starts(j,z,k0=25):   # every man's usual start, worked one way: the fielder's mean by side and state, drawn to his spot's; for the balls z (which name the men), n x 4 x 2 (1B 2B 3B SS)

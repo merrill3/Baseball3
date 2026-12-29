@@ -1,0 +1,39 @@
+filled in: 1 pairs of speed and angle, 35 balls, of all in play 0.01 %; the commonest: [(82.9, -21.0, 35)]
+low balls 163154 {2024: 54573, 2025: 54581, 2026: 54000} | can't be told 2.7 of 100
+of 1,000 low balls (2024 2025 2026): on an infielder's list  892.1  892.6  893.8  all  892.8 | an outfielder's    0.0    0.0    0.1  all    0.0 | nobody's  107.9  107.4  106.2  all  107.1
+NOBODY'S LIST, of 1,000 low balls
+  bunts   10.1   10.3   12.7  all   11.0
+  pitcher                out    56.5   55.0   52.9  all   54.8 | launch 5 to 10:    2.7    2.6    2.2  all    2.5 | filled in    0.1    0.0    0.0  all    0.0
+  pitcher                err     1.8    2.0    1.8  all    1.9 | launch 5 to 10:    0.0    0.0    0.0  all    0.0 | filled in    0.0    0.0    0.0  all    0.0
+  pitcher                hit     8.8    9.7    8.6  all    9.1 | launch 5 to 10:    0.9    1.1    0.8  all    0.9 | filled in    0.0    0.0    0.0  all    0.0
+  catcher                out     4.6    5.0    5.0  all    4.8 | launch 5 to 10:    0.0    0.0    0.0  all    0.0 | filled in    0.0    0.0    0.0  all    0.0
+  catcher                err     0.3    0.2    0.1  all    0.2 | launch 5 to 10:    0.0    0.0    0.0  all    0.0 | filled in    0.0    0.0    0.0  all    0.0
+  catcher                hit     0.6    0.7    0.6  all    0.6 | launch 5 to 10:    0.0    0.0    0.0  all    0.0 | filled in    0.0    0.0    0.0  all    0.0
+  infielder              out     4.0    2.3    3.4  all    3.3 | launch 5 to 10:    0.3    0.1    0.3  all    0.3 | filled in    0.4    0.0    0.0  all    0.2
+  infielder              err     1.9    1.2    1.5  all    1.5 | launch 5 to 10:    0.1    0.1    0.1  all    0.1 | filled in    0.0    0.0    0.0  all    0.0
+  infielder              hit     1.2    1.1    1.3  all    1.2 | launch 5 to 10:    0.4    0.4    0.3  all    0.4 | filled in    0.0    0.0    0.0  all    0.0
+  through, outfielder    out     0.0    0.0    0.0  all    0.0 | launch 5 to 10:    0.0    0.0    0.0  all    0.0 | filled in    0.0    0.0    0.0  all    0.0
+  through, outfielder    err     0.0    0.0    0.0  all    0.0 | launch 5 to 10:    0.0    0.0    0.0  all    0.0 | filled in    0.0    0.0    0.0  all    0.0
+  through, outfielder    hit    18.0   19.6   18.1  all   18.5 | launch 5 to 10:   12.3   13.7   12.0  all   12.7 | filled in    0.0    0.0    0.0  all    0.0
+OUTFIELDER'S LIST, low
+  out     0.0    0.0    0.0  all    0.0 | launch 5 to 10    0.0    0.0    0.0  all    0.0
+  err     0.0    0.0    0.0  all    0.0 | launch 5 to 10    0.0    0.0    0.0  all    0.0
+  hit     0.0    0.0    0.0  all    0.0 | launch 5 to 10    0.0    0.0    0.0  all    0.0
+balls through   171.7 of 1,000: by list, of 100 through: infielder's 90.2, outfielder's 0.0, nobody's 9.7
+  nobody's through, by launch: under -10, -10 0 5 to 10: 1.8 2.0 2.1 12.7 | deflected, of 100: 0 | by speed 0 70 80 90 98: 0.1 0.3 1.1 3.1 13.8
+  nobody's through, of 100 through in that direction (as written, by tens from -45): 13 9 11 10 10 7 10 7 13
+  infielders' plays nobody lists, why: launch 10 50 90: [-39. -10.   5.] speed [ 63.  86. 104.] events {'fielders_choice': 0.33, 'field_out': 0.25, 'field_error': 0.16, 'single': 0.15, 'double': 0.05, 'grounded_into_double_play': 0.03}
+
+OURS AND MLB, of 1,000 low balls, no bunts; and ours put to MLB's speed, launch and side
+  pitcher out                MLB   56.0 (57.5 55.8 54.8) | ours   60.6 (60.5 60.3 61.6 60.0) | on MLB's mix   59.1
+  pitcher hit, error         MLB   11.3 (11.0 12.1 10.9) | ours    5.2 (5.1 5.0 5.1 5.7) | on MLB's mix    5.1
+  catcher all                MLB    5.8 (5.5 5.9 5.9) | ours    0.6 (0.6 0.6 0.5 0.6) | on MLB's mix    0.6
+  first all                  MLB  124.3 (119.1 121.2 132.6) | ours  119.2 (120.1 114.3 120.4 121.9) | on MLB's mix  131.0
+  second all                 MLB  207.7 (201.0 206.6 215.6) | ours  205.1 (205.8 201.8 206.8 206.1) | on MLB's mix  215.9
+  third all                  MLB  184.6 (190.7 187.2 175.6) | ours  177.3 (175.1 182.6 174.7 177.0) | on MLB's mix  164.5
+  short all                  MLB  216.9 (222.8 216.3 211.5) | ours  232.2 (233.5 233.2 229.9 232.1) | on MLB's mix  223.7
+  infielders' hits, errors   MLB   81.2 (83.3 79.7 80.5) | ours   80.4 (82.0 80.5 79.9 79.1) | on MLB's mix   78.9
+  through                    MLB  193.1 (192.1 194.4 193.0) | ours  199.8 (199.4 202.1 200.9 196.7) | on MLB's mix  200.0
+  ... of them caught         MLB    0.1 (0.1 0.1 0.0) | ours    0.0 (0.0 0.0 0.0 0.0) | on MLB's mix    0.0
+  ... launch 5 to 10         MLB   78.3 (76.2 80.1 78.5) | ours   83.1 (81.6 86.1 82.4 82.2) | on MLB's mix   87.6
+  ... under 5                MLB  114.9 (115.9 114.3 114.4) | ours  116.7 (117.7 116.0 118.5 114.5) | on MLB's mix  112.4
