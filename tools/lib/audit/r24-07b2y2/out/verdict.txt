@@ -1,0 +1,11 @@
+
+G10 AT MLB'S CHANCES (650a): kind | MLB | within | ours at MLB's chances (one error) | lowest to highest season | verdict | raw count, its seasons | chances a season ours, MLB
+  fumbles        | 675 | 67.5 | 662.1 (15.5) | 629 to 703 | pass | 607.4, 572 to 639 | 39752, 43336
+      read: at MLB's chances by who 656; MLB's own rows with this count 674
+  wild throws    | 447 | 44.7 | 415.7 (13.0) | 378 to 437 | pass | 429.4, 393 to 446 | 34072, 32982
+      read: at MLB's chances by who and base 408; MLB's own rows with this count 434
+  missed catches | 87 | 8.7 | 97.5 (4.9) | 92 to 103 | **MISS** | 100.7, 94 to 107 | 33643, 32549
+      read: at MLB's chances by who and base 86; MLB's own rows with this count 83
+G11 (650a): 37 rows, past two errors 5 (four allowed): A1 one out 2.2, A2 left 2.2, B3 none out 2.1, B7 center 2.4, on 123: hits 2.8; past three: none; the choice's own rows past two: none | **MISS**
+G1 to G9: 32 of 33 pass; missed: G5 135 to 175 ft
+VERDICT: NO SHEET; missed: G5 135 to 175 ft, G10 missed catches, G11
