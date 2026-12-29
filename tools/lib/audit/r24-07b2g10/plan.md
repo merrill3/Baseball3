@@ -54,3 +54,5 @@ Paper only. No seasons, no candidate, nothing in `js/`.
 2. At the picked size the middle left is within 4 of what Driveline's own balls leave (-4.4 square, +3.8 measured) (6 in 10). *This is the test that could fail: the middle isn't used to pick.*
 3. Balls out of reach at it: under 1.0, errors alone .2 to .5 (7 in 10). The two hangs (high balls; direction) then within 6 (4 in 10).
 4. Each year picks within 3 of the others (8 in 10).
+**Got, the follow-up** (`out/off10.txt`): 1. missed: direction picks 4 to 8 (square) and about 0 (measured bat), for a gain of nothing on even days. **What I had seen (+60 per 1,000) was made by scoring each form on its own set of balls; on one set it is gone** (`put10.py` mended and run again). 2. missed (middle left +3 to +8 square, +22 measured). 3. missed (3.3 and 4.2 out of reach at the picked size). 4. missed by a little (4.3 7.7 5.2). *So a constant fault in the tracker's pointing isn't shown by direction's shape.*
+Two more mends after first runs, neither moving a headline: the lead's slope by side (both hands put on the room's true middle), and the high balls' ask (the first crossing, not the last).

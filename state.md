@@ -34364,3 +34364,114 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
 - **Built as written, named:** a runner already stealing third on the pitch is looked at by the new rule, whose rates were read on runners not running (before, the fielder threw with .12 s in hand). Rare; on the map; settled in the running game's step.
 - **Told and got (646a's):** checksums yes; suite yes (three new tests); the slope -1.32, inside -.8 to -1.5, yes; something worth a question, 1 in 4: yes, a small one. **3 of 3, and the fourth came in.** The session's context at the end: "about a tenth", its own estimate.
 - **Ruled.** (1) **The working arm is now `hbfw2`** (`tools/lib/audit/r24-07b2w/arms/hbfw2.json`: `hbfw` and `BALL.second`; `39096a04`, seed 8 `5010a477`). **614 is still judged on `hbfw`,** as its told note says. (2) DESIGN.md section 10 (Running) and ARCHITECTURE.md's lever table say what was built. (3) The off checksum stays `7aa3cff8`; the suite is 415 tests. (4) No engine build is running now; the next one waits for its own verdict.
+
+## 655. Step 7b2g10: the bat ahead of square, measured on real swings (paper). **The tip doesn't lead its travel, it trails it: -5.3 degrees on average (sd 2.5; 10 to 90 of 100: -8.2 to -2.3), and all 84 hitters are under zero. The bat moves about 6 mph toward the knob, not 11 toward the tip. So nothing of the 9 to 11 is a real lead, and the measured bat leaves more to explain, not less. A tracker's lag doesn't fill it: the climb asks 1.8 thousandths, direction 5. The sliding ball makes it worse** (Dec 29, 2026; a cloud session on `claude/r24-07b2g10`; nothing in `js/`; no seasons, no candidate; seeds 449 to 452 unspent)
+
+🚩 **For the architect, first**
+1. **651b's algebra was right and its sign was wrong.** The outside answer guessed +2 to +8 mph toward the tip. The knob, both hands' own markers and the barrel all say toward the knob.
+2. **The same collision that leaves +15 to +16 degrees on MLB leaves +3.8 (.9) on Driveline's balls with the measured bat, -4.4 (1.0) with a square one.** Our plain middle (+13) and 647's lead stand in for something in MLB's readings, or in how MLB's swings differ from these, about 20 degrees like for like. **I can't name it.**
+3. **A barrel flatter than its plane is real here: 5.9 degrees.** The high balls wanted that. Direction still doesn't.
+4. **I nearly reported a false cause** (the tracker's pointing off by a constant, a gain of 60 per 1,000). It came from scoring forms on unlike sets of balls. On one set the gain is nil.
+
+**The data.** The OpenBiomechanics Project, Driveline Baseball (`github.com/drivelineresearch/openbiomechanics`, commit `331af0d1`, release `dataset-v1`), **CC BY-NC-SA 4.0**, plus one exclusion: nobody employed by, tied to or a large shareholder of a professional sports organization or a financial analysis firm. `LICENSE-DATA.md` read whole first; it says what the brief says. Changed by us: read from the raw markers with our own reader. No endorsement by Driveline. The data is outside the repository, no athlete's rows are committed. *Share-alike: the tables made from it here (this section, `out/part1.txt`, `out/ball10.txt`) carry the same licence.*
+**How it was got:** the project's downloader was refused (no signed-in `gh`; the API answers 403). The repository came by plain public `git clone`, the release files by their ordinary public links with no sign-in; checksums match. Nothing was missing.
+
+### 1. The lead at contact
+490 of 677 swings, 84 of 98 hitters. *Left out: 15 rows with no matching file, 55 swings with no bat markers, 117 with a rough track or no clean contact.*
+| | mean, sd | 10 25 50 75 90 | between hitters, within one |
+|---|---|---|---|
+| **Lead (tip ahead +)** | **-5.3, 2.5** (error .2) | -8.2 -6.7 -5.2 -3.8 -2.3 | 1.7, 1.8 |
+| **Speed along the bat, mph (to the tip +)** | **-6.2, 2.8** | -9.6 -8.1 -6.2 -4.5 -2.8 | 1.9, 2.0 |
+| Turn round the vertical from `hit3`'s square bat | -8.5, 3.2 | -12.9 -10.5 -8.3 -6.4 -4.7 | 2.5, 2.1 |
+| Barrel above its own 40-thousandths plane | 6.9, 2.6 | 3.6 5.0 7.0 8.6 10.4 | 2.4, 1.1 |
+| Bat flatter than `hit3`'s square bat | 5.9, 2.6 | 2.4 3.9 6.0 7.9 9.1 | 2.4, 1.1 |
+| Climb | 13.7, 5.4 | 6.6 11.0 13.7 17.6 20.5 | 3.6, 3.8 |
+
+- **The reader:** made-up rigid bats with leads of -3, 0, 3, 9 read -3.04, -.04, 2.97, 8.97 (sd .42). Other fits of the real swings -5.0 to -5.6; righties -5.2, lefties -5.6. Along the bat: knob -6.2, lower hand -8.4, upper hand -5.8.
+- 🚩 **A trap in the files:** their frames are rounded to whole thousandths (3 3 3 2). Read as even, speeds are wrong by up to a third.
+- **Slopes run against 647's:** +1.4 (.3) for 10 in more in front (647: -1.8 to -2.0), -.7 (.5) a foot inside (+3.5 to +4.9); inside one hitter +3.1 and -2.2. A foot higher -1.7; 10 mph of bat +1.2 (.4).
+- **Level:** college -5.2, high school -6.1, minor league -5.8 (6 hitters), independent -3.2 (4). Swings over 72 mph -4.1.
+- **Into contact, 15 10 5 3 1 0 thousandths before:** lead -11.4 -9.3 -7.2 -6.4 -5.6 -5.3. A thousandth is worth 1.2 of climb, 1.9 of pointing, 3.0 of the bat's own bearing.
+- **The ball itself (412 fair balls, HitTrax):** with the measured bat in, r .926, spread 6.9. The ball turns only .74 as much as our collision says.
+
+### 2. Who they are
+- A pitching machine, 59 mph at 40 ft, falling 6.7 degrees. Bat 62 68 74 at 10 50 90 (MLB 65 72 78); climb 13.7 in the middle (9.1); tilt 39 (32); met 22 in in front of the body (30).
+- *A reading, not a number:* faster bats trail a little less (about 1 degree for 10 mph). At MLB's speeds that is still about -4 to -5. Nothing here heads for +9. These are not MLB hitters, and the pitch is slow.
+
+### 3. The lag
+**The squarest fifth, launch less a square hit's** (spin left out of both, since the machine's isn't known): MLB +4.0 +3.6 +4.0; Driveline, with no lag at all, +.8 (.8).
+| | asks, thousandths |
+|---|---|
+| Climb | **1.9 1.7 1.9 (error .5)**; .3 to 1.6 with spin in, by what the machine's spin is taken as |
+| Direction, all fair balls | **4.8 4.8 4.9 (.4)**; squarest fifth 5.0 5.1 5.1 |
+
+- **(c) One lag doesn't fit both.** 1.8 is worth about 5 of direction's 20 degrees.
+- **By cut, the climb's test doesn't look like a lag:** by fifths of climb +8.3 +6.0 +4.3 +3.2 +2.3, where a lag of 3 gives 5.3 5.4 5.2 4.8 4.1; by depth +7.6 to +2.2 (5.2 to 4.5); by bat speed +6.5 to +3.4 (even); by tilt +5.5 to +4.5 (4.2 to 5.7). Errors in the tracked climb would do much of that. **So 1.8 is a ceiling, near enough.**
+- **Direction by cut:** by side, away to in, +12.0 to +22.6 (a lag of 5: 19.6 to 22.3); by depth +17.9 to +14.1 (21.9 to 18.7); by tilt +14.6 to +18.2 (18.7 to 23.7). The signs are a lag's; inside is far too steep for one.
+- **651b's +2.1 +1.2 +1.8 comes to +4.5 +3.9 +4.3 here** on the same balls: our square hit counts the pitch's spin, which lowers it.
+- *How direction is mapped:* low balls where Savant tracked them; the rest from hc, a person's mark (651a), our bend in flight taken off.
+
+### 4. The sliding ball
+| Kept along the bat | fast less slow, 99th | over by 0 5 10 | out of reach by 5 (fouls; fair) |
+|---|---|---|---|
+| **MLB** | **+2.9 +3.5 +3.3** | **9.3 5.9 3.3** | |
+| .60 | +3.3 +4.0 +4.3 | 6.3 2.9 1.0 | 6.3 (11.3; 1.7) |
+| .714 | +3.9 +4.5 +4.7 | 6.4 3.2 1.3 | 7.4 (13.7; 1.6) |
+| .60, .90 at 48 degrees off, .95 | +4.3 +4.8 +4.9 | 6.4 3.6 1.7 | **10.5 (20.3; 1.4)** |
+
+- **It lifts swings that point to the pull side and lowers the others,** so more balls are out of reach, not fewer.
+- **The pitch's descent held:** too thin on MLB to say (3,041 slow pitches; +1.4 +2.7 -3.6). In the model, every pitch falling 6 takes .7 off .714's 4.4: most of the lift is speed.
+- *.714 gives 4.4 here against 647's 3.4: only fast and slow pitches lend places here. Take a degree of doubt on this column.*
+- **A first measured share:** Driveline's directions are tightest at .30 (5.6 against 6.9 at .714). MLB's fast pitches ask for more. **They disagree.**
+
+### 5. Put together
+"Hang" = degrees flatter than the square bat of Savant's tilt.
+| | out of reach (errors alone) | middle left | high balls ask; direction asks | apart |
+|---|---|---|---|---|
+| Square, .714 | 7.3 (1.0) | +15.7 | 10; -1 | 11 |
+| 647's fitted lead | 1.5 (.7) | +.4 | 2; -3 | 5 |
+| Measured turn alone | 12.5 (1.2) | +27.9 | 14; 0 | 14 |
+| Measured flatness alone | 1.9 (.6) | +13.2 | 10; -3 | 13 |
+| **The measured bat** | **5.7 (1.0)** | **+25.2** | 14; 0 | **14** |
+| and the sliding ball | 12.2 (2.1) | +23.4 | past 21; +2 | |
+| and a lag of 1.8 | 7.0 (1.8) | +16.3 | past 21; -2 | |
+
+- **What is left:** about +20 degrees of direction to the pull side with the measured bat (+25 less the +3.8 Driveline's own balls leave), 12 with sliding and lag, and 5 of 100 balls. The hangs are further apart, not closer. *647 counted 13 and 8 for the first two rows; my cut for the high balls is within .3 of errors alone.*
+
+### 6. What cancels
+- **A lag and a real lead:** opposite signs here, so the lag would have to pay for the lead first.
+- **The trailing tip and the flat barrel:** one puts 5 more of 100 out of reach, the other takes 5 back. Either alone misleads.
+- **Sliding and a flatter barrel:** not alike after all; sliding lowers the ceiling of swings pointing the other way.
+- **The 40-thousandths plane:** over the last 15 the tilt is 36, over 55 it is 42; the barrel sits 3.7 or 9.2 above it. "Flatter by 5.9" belongs to that window.
+- **The pointing off by a constant:** 12 to 13 would mend the middle and the reach (.4 to .9 left), but direction's shape gives it nothing. **Not told apart** from a middle.
+- *Flight's slice against the bat's angle wasn't split: HitTrax's bearing needs no bend taken off, MLB's does.*
+
+### 7. The verdict
+| A build needs | Where it stands |
+|---|---|
+| The lead | **measured:** -5.3 (sd 2.5), on 84 hitters, mostly college, off a machine; not on MLB |
+| Its slopes | **measured** there, small, against 647's |
+| The barrel against its plane | **measured** there: 5.9 flatter (sd 2.6) |
+| Speed kept along the bat | **not told apart:** .15 to .45 (Driveline's direction), about .45 to .7 (MLB's fast pitches) |
+| Sliding | **no support** |
+| Savant's lag in climb | **fitted:** 1.8 (.5), at most |
+| Savant's pointing | **missing,** and it's the largest: about 20 degrees between MLB's readings and a measured bat |
+| Hang by swing | measured (627) |
+
+**The bat isn't ready to build. m9 is unchanged.**
+
+### Told and got
+- **The architect's four (651b): none held.** The mean isn't under 4 in size and has the other sign; the slopes run the other way; the two lags are 3 apart; not under 3 of 100, nor the hangs within 4.
+- **Mine held:** the reader; the hands; other fits; bat speed and hang; the lead against bat speed and level; the share kept by Driveline's direction (low side); HitTrax's middle, both ways; no one lag; ball less pointing (+10); the measured lead alone (12.5); the rates into contact.
+- **Mine missed:** the lead's sign; its sd (2.5, told 3 to 5) and more between hitters than within (alike); climb within 3 of MLB's (4.6 more); MLB against Driveline at one depth (further apart); that it falls into contact (it rises); the barrel within 2 of its plane (7); inside; the climb's lag about 0; the architect's numbers coming back; .60's fast less slow; sliding helping; the measured bat at 2 to 5 (5.7); the last follow-up, all four.
+
+### Decisions (Claude's defaults)
+1. Raw markers, not the finished tables: those are smoothed across contact. 2. Contact is the barrel's own jolt; only frames before it are used. 3. 117 rough swings dropped. 4. HitTrax's directions added: the only place where a true bat and the ball's way are on one swing. 5. Spin left out of the lag's test, *chosen after the first result was seen*. 6. `off10.py`, one follow-up, told first.
+
+### Not verified
+That MLB's bats behave like these. HitTrax's bearings, and whether it squeezes them. That my plane is Savant's. The pitch's sideways angle and spin. Whether Savant's "in front" starts at the same place on the body: at one depth MLB points 25 degrees less than these hitters. `node tools/test.js` not run (nothing in `js/` or `tools/tests` changed).
+
+### Next (for a ruling)
+The open question is now Savant's `attack_direction`: what is it measured from, and when? My pick is an outside question on that alone, with parts 1 and 3 in it. The lead is settled as far as open data goes.
+
+Files: `tools/lib/audit/r24-07b2g10/` (`plan.md`; `bat10.py`, `lead10.py`, `part1.py`, `ball10.py`; `lib10.py`, `lag10.py`, `base10.py`, `slide10.py`, `put10.py`, `off10.py`; `out/`). **Context at the end: about 170,000 tokens by my own estimate** (no meter here), under the 250,000 stop.

@@ -25,18 +25,18 @@ swings read 490 of 607 with a bat, hitters 84 (rough or no clean contact: 117)
   hang                 29.6 30.3 31.0 31.6 32.5 33.3 33.5 32.4 | a thousandth over the last 5: -0.57 (sd 0.34)
   speed                68.1 68.2 68.3 68.2 68.1 67.5 66.9 65.1 | a thousandth over the last 5: 0.00 (sd 0.49)
 ### slopes together: 10 in more in front of the trunk, a foot inside, a foot higher, 10 mph of bat (hitters drawn again), and inside one hitter
-  lead      +1.4 -0.4 -1.7 +1.3 (0.3 0.2 0.3 0.4) | within +3.1 -2.2 -1.8 +2.3
-  along     +1.6 -0.5 -1.9 +0.5 (0.4 0.3 0.4 0.5) | within +3.7 -2.6 -2.0 +1.7
-  turn      +1.0 -0.8 -1.3 +1.4 (0.4 0.3 0.5 0.5) | within +3.3 -3.8 -1.5 +2.9
-  offplane  -0.6 +0.3 +0.4 +0.6 (0.4 0.3 0.5 0.4) | within -1.5 +1.8 +0.6 -0.1
-  flat      -1.0 +0.3 +0.1 +1.0 (0.4 0.3 0.5 0.5) | within -1.7 +1.4 +0.3 +0.3
-  hang      -3.6 +0.9 -8.4 +0.9 (0.9 0.8 1.2 1.1) | within -4.2 +4.4 -10.5 -0.8
-  tilt      -1.6 +1.4 -7.5 +1.0 (1.2 0.8 1.3 1.2) | within -2.7 +6.4 -8.6 -1.1
-  climb     +7.0 +0.4 +1.1 -1.6 (0.7 0.5 0.8 0.8) | within +8.1 +0.0 +2.4 -1.3
-  ad        +15.5 +0.8 -0.2 -2.4 (0.5 0.3 0.5 0.4) | within +13.6 +7.7 +0.7 -2.3
-  lead on each alone (front, inside, height, bat 10 mph, climb, pointing, tilt): +1.22 (0.30) -0.18 (0.23) -1.03 (0.34) +1.49 (0.39) +0.14 (0.03) +0.04 (0.02) -0.03 (0.03)
+  lead      +1.4 -0.7 -1.7 +1.2 (0.3 0.5 0.3 0.4) | within +3.1 -2.2 -1.8 +2.3
+  along     +1.5 -0.7 -1.9 +0.5 (0.4 0.6 0.4 0.5) | within +3.7 -2.6 -2.0 +1.7
+  turn      +1.1 -1.9 -1.4 +1.3 (0.4 0.8 0.5 0.6) | within +3.3 -3.8 -1.5 +2.9
+  offplane  -0.7 +0.9 +0.4 +0.6 (0.5 0.8 0.5 0.5) | within -1.5 +1.8 +0.6 -0.1
+  flat      -1.0 +0.7 +0.2 +1.1 (0.4 0.8 0.5 0.5) | within -1.7 +1.4 +0.3 +0.3
+  hang      -4.0 +3.4 -8.1 +1.1 (0.9 1.5 1.3 1.2) | within -4.2 +4.4 -10.5 -0.8
+  tilt      -2.0 +4.9 -7.2 +1.3 (1.1 1.6 1.4 1.3) | within -2.7 +6.4 -8.6 -1.1
+  climb     +6.9 +1.0 +1.1 -1.6 (0.7 0.9 0.8 0.8) | within +8.1 +0.0 +2.4 -1.3
+  ad        +15.1 +3.3 +0.0 -2.2 (0.6 1.1 0.6 0.4) | within +13.6 +7.7 +0.7 -2.3
+  lead on each alone (front, inside, height, bat 10 mph, climb, pointing, tilt): +1.22 (0.30) +0.09 (0.52) -1.03 (0.34) +1.49 (0.39) +0.14 (0.03) +0.04 (0.02) -0.03 (0.03)
   lead by fifths of front of trunk  at 13.5 18.5 21.6 24.4 28.4: -6.3 -5.4 -5.2 -5.0 -4.5 | turn -9.2 -8.6 -8.4 -8.5 -8.0 | flatter 6.4 6.1 5.4 5.8 5.6
-  lead by fifths of inside, ft      at -1.3 -1.0 -0.7 0.1 1.0: -5.2 -5.4 -5.0 -5.1 -5.7 | turn -7.7 -8.6 -8.2 -8.5 -9.6 | flatter 5.7 5.8 5.9 5.9 6.0
+  lead by fifths of inside, ft      at -0.5 -0.2 -0.0 0.1 0.4: -5.1 -5.7 -5.4 -5.1 -5.1 | turn -7.7 -8.7 -8.7 -8.5 -9.1 | flatter 5.9 5.9 5.8 5.9 6.0
   lead by fifths of height          at 2.0 2.4 2.6 2.9 3.2: -4.6 -5.0 -5.2 -5.7 -5.9 | turn -7.9 -8.3 -8.6 -9.0 -8.8 | flatter 6.0 5.7 6.0 5.8 5.9
   lead by fifths of bat speed       at 61.3 65.9 68.2 70.4 74.7: -6.0 -5.8 -5.4 -5.1 -4.2 | turn -9.1 -9.1 -9.0 -8.4 -7.2 | flatter 4.9 6.2 6.5 6.1 5.8
   lead by fifths of pointing        at 1.1 8.1 13.2 18.2 25.9: -6.0 -5.3 -5.0 -5.4 -4.7 | turn -8.8 -8.6 -8.4 -8.9 -8.1 | flatter 6.6 6.0 5.6 5.8 5.4
