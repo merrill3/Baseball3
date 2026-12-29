@@ -19,3 +19,10 @@ Out by the infielder's own first play (641's `how`), of 100 who go; by who has i
 **Told:** short in the hole puts him out more than up the middle, by 5 of 100 or more (4 in 5). Third on the line and off it: not told apart (3 in 5). **The failed throws: 2 to 6 a season** (seen: 9 in three seasons), and Retrosheet's codes agree within 2 a season (3 in 4).
 **What else that scoring hides, as I expect it:** a throw to third too late with a batter who would have been safe is a hit; a wild one is an error; a choice where he went back to second isn't in it.
 🚩 *From 641's own figures: the candidate there threw at 5.6 of 100 who went and got 4.5, so about 1 in 5 of its throws failed, some 12 to 15 a season against MLB's 3. I expect that gate to be the hard one, and the ask (.12, more sure) to help it and lower the outs.*
+
+## Part 1, read (`out/runners.txt`), and one question more (written after that reading, before this one is read)
+Read: fast less slow +6.7 (2.1) in front, +1.3 (.9) behind; the spread between runners is real (sd 8.6 of 100 beyond chance, 8.3 with his speed out; 15 in front). **So what is it that's his?** (`whose642.py`) Three tests, with the slice, the pitcher's ball and his speed taken out:
+1. **His club's or his own:** the same pairs with two different runners of one club and season, beside one runner's own. *Told: the club's is under a third of his own variance (3 in 5).*
+2. **Does it last:** pairs of one runner in different seasons against the same season. *Told: over half as large (3 in 5).*
+3. **Is it good baserunning:** Savant's runs from extra bases a chance (his season, less what his speed gives), which is the nearest thing MLB publishes to our Baserunning rating; and his lead off second. *Told: good baserunners go more, under 3 of 100 for one sd (1 in 2); it explains under a quarter of what's his (3 in 4).*
+**What it decides:** what Baserunning may carry is what test 3 shows, and no more. DESIGN.md section 10 has the owner's choice of no running tendency (how much safety he wants is the same for every runner), so what is his and not Baserunning's has no home in our game: I'd name it, not build it.
