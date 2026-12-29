@@ -34152,7 +34152,7 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
 2. 🚩 **A new pair that cancels:** our men touch far more balls than MLB's, and lose nearly twice as many past the glove (17.6 against 9.6). Mend the glove alone and even more would be kept.
 3. **It fits 649d's 8 of 1,000 too many infield hits:** balls reached that MLB lets through, with no out to show for it.
 4. 🚩 **The older bench most likely has the same fault, not rerun:** `cause9.py` counts MLB's by first touch and ours by who picked it up. By arithmetic alone 633's -9.3 for today's legs would be about -19, and `P0`, `Q0`, `N1`'s "+10 to +14 too many through" about +1 to +4. *That could be where 633's missing "7 to 10" went. Arithmetic, not a reading: rerun it before anything rests on it.*
-5. 651's table of cells by feet from the man counted the unlike way too, and so did `cells7.py`'s outs by way. **The cells of "through" are not to be used until read again;** the outs of 100 don't use "through" and stand.
+5. 651's table of cells by feet from the man counted the unlike way too. **Those cells are not to be used until read again.** `cells7.py`'s outs of 100 by the way he goes don't ask what was "through", so they stand.
 
 **Told and got:** every row falls by 8 to 10: right (9.4 to 9.5). Most of those balls at 90 mph up: right (82 of 100). Our own count past a glove and the third column were not told first.
 **Checks:** the counter sits on a scratch copy; all eight seasons come out byte for byte the same as before. Its first run read exactly 0 (it counted where the engine couldn't see it); caught and mended. The words "deflected by" and the first touch agree but for .07 of 1,000.
