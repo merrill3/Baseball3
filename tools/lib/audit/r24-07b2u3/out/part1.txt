@@ -1,0 +1,70 @@
+
+==== TARGET 2B
+ Savant 2024 {'n_init': 141545, 'n_sb': 2318, 'n_cs': 605, 'n_pk': 125, 'n_bk': 83, 'n_fb': 26, 'n_plus': 2427, 'n_minus': 730} | runners 634 | tries by rate_sbx x n_init 2923
+ Savant 2025 {'n_init': 142622, 'n_sb': 2310, 'n_cs': 628, 'n_pk': 116, 'n_bk': 67, 'n_fb': 20, 'n_plus': 2397, 'n_minus': 744} | runners 649 | tries by rate_sbx x n_init 2938
+ Savant 2026 {'n_init': 144990, 'n_sb': 2207, 'n_cs': 626, 'n_pk': 156, 'n_bk': 77, 'n_fb': 18, 'n_plus': 2302, 'n_minus': 782} | runners 642 | tries by rate_sbx x n_init 2833
+ Retrosheet, a season: chances (plate appearances) with the next base open 43328, of them with the state asked 37490; pitches in the state 133902; pitches with the next base open 154005
+ Retrosheet, a season, in the state asked: {'CS': 650.0, 'DI': 218.0, 'PO': 236.0, 'POCS': 134.0, 'SB': 2319.0} ; SB+CS on a pitch 2922; POCS 134; all SB of the base 3005
+ runner-seasons joined 1904 | n_init less pitches: exactly 0 in 10 of 100, within 2 in 25, sum +27244 of 397277; r 0.99800; n_init per plate appearance 3.82
+   n_sb against SB: sums 6777 6898, the same for 94.3 of 100 runner-seasons, r 0.999
+   n_cs against CS: sums 1845 1934, the same for 95.3 of 100 runner-seasons, r 0.987
+   n_cs against CSpitch: sums 1845 1915, the same for 96.1 of 100 runner-seasons, r 0.989
+   n_pk against PO: sums 392 435, the same for 97.8 of 100 runner-seasons, r 0.962
+   n_pk against POCS: sums 392 396, the same for 76.3 of 100 runner-seasons, r 0.245
+   n_cs+n_pk against CS+POCS+PO: sums 2237 2765, same 79.5
+   rate_sbx x n_init against sb+cs: off by over .5 in 0 of 1904
+   rate_sbx x n_init against sb+cs+pk: off by over .5 in 308 of 1904
+   rate_sbx x n_init against plus+minus: off by over .5 in 482 of 1904
+   n_plus is sb+bk+fb in 100.0 of 100; n_minus is cs+pk in 100.0
+   split Hold     rows 1924, sums {'n_init': 419775, 'n_sb': 0, 'n_cs': 0, 'n_pk': 0, 'n_bk': 0, 'n_fb': 0} | leads (weighted) first 10.35 release 13.54; tries columns nan nan, empty 1924
+   split Advance  rows 1249, sums {'n_init': 7126, 'n_sb': 6835, 'n_cs': 0, 'n_pk': 0, 'n_bk': 227, 'n_fb': 64} | leads (weighted) first 11.86 release 23.08; tries columns 11.88 23.25, empty 29
+   split Out      rows 934, sums {'n_init': 2256, 'n_sb': 0, 'n_cs': 1859, 'n_pk': 397, 'n_bk': 0, 'n_fb': 0} | leads (weighted) first 11.60 release 20.58; tries columns 11.62 20.78, empty 80
+   All is the three together: same count in 100.0 of 100
+   L1 of All against the three weighted by n_init: mean gap 0.0066, largest 0.824; within .05 ft 97.1 of 100
+   L2 of All against the three weighted by n_init: mean gap 0.0239, largest 1.151; within .05 ft 87.6 of 100
+   T1 (the tries' column) against Advance and Out weighted: within .05 ft 82.5 of 100, mean gap 0.180; where there are no pk, bk, fb: 99.5 of 100 [873]
+   T2 (the tries' column) against Advance and Out weighted: within .05 ft 73.9 of 100, mean gap 0.499; where there are no pk, bk, fb: 99.3 of 100 [873]
+   runner-seasons with a man picked off and no try: tries' lead empty in 19 of 19
+
+==== TARGET 3B
+ Savant 2024 {'n_init': 106426, 'n_sb': 449, 'n_cs': 59, 'n_pk': 22, 'n_bk': 49, 'n_fb': 4, 'n_plus': 502, 'n_minus': 81} | runners 624 | tries by rate_sbx x n_init 508
+ Savant 2025 {'n_init': 107875, 'n_sb': 393, 'n_cs': 66, 'n_pk': 34, 'n_bk': 49, 'n_fb': 8, 'n_plus': 450, 'n_minus': 100} | runners 640 | tries by rate_sbx x n_init 459
+ Savant 2026 {'n_init': 107881, 'n_sb': 373, 'n_cs': 60, 'n_pk': 23, 'n_bk': 35, 'n_fb': 2, 'n_plus': 410, 'n_minus': 83} | runners 632 | tries by rate_sbx x n_init 433
+ Retrosheet, a season: chances (plate appearances) with the next base open 25809, of them with the state asked 25809; pitches in the state 103572; pitches with the next base open 103572
+ Retrosheet, a season, in the state asked: {'CS': 83.0, 'DI': 14.0, 'PO': 76.0, 'POCS': 21.0, 'SB': 422.0} ; SB+CS on a pitch 490; POCS 21; all SB of the base 422
+ runner-seasons joined 1876 | n_init less pitches: exactly 0 in 20 of 100, within 2 in 41, sum +11367 of 307173; r 0.99945; n_init per plate appearance 4.16
+   n_sb against SB: sums 1200 1250, the same for 97.8 of 100 runner-seasons, r 0.993
+   n_cs against CS: sums 183 246, the same for 96.3 of 100 runner-seasons, r 0.844
+   n_cs against CSpitch: sums 183 244, the same for 96.3 of 100 runner-seasons, r 0.843
+   n_pk against PO: sums 79 94, the same for 99.2 of 100 runner-seasons, r 0.930
+   n_pk against POCS: sums 79 61, the same for 93.2 of 100 runner-seasons, r 0.060
+   n_cs+n_pk against CS+POCS+PO: sums 262 401, same 93.6
+   rate_sbx x n_init against sb+cs: off by over .5 in 0 of 1876
+   rate_sbx x n_init against sb+cs+pk: off by over .5 in 75 of 1876
+   rate_sbx x n_init against plus+minus: off by over .5 in 203 of 1876
+   n_plus is sb+bk+fb in 100.0 of 100; n_minus is cs+pk in 100.0
+   split Hold     rows 1896, sums {'n_init': 320556, 'n_sb': 0, 'n_cs': 0, 'n_pk': 0, 'n_bk': 0, 'n_fb': 0} | leads (weighted) first 13.24 release 17.12; tries columns nan nan, empty 1896
+   split Advance  rows 568, sums {'n_init': 1362, 'n_sb': 1215, 'n_cs': 0, 'n_pk': 0, 'n_bk': 133, 'n_fb': 14} | leads (weighted) first 15.56 release 30.83; tries columns 15.72 31.80, empty 70
+   split Out      rows 215, sums {'n_init': 264, 'n_sb': 0, 'n_cs': 185, 'n_pk': 79, 'n_bk': 0, 'n_fb': 0} | leads (weighted) first 14.98 release 27.69; tries columns 15.02 27.78, empty 59
+   All is the three together: same count in 100.0 of 100
+   L1 of All against the three weighted by n_init: mean gap 0.0058, largest 0.817; within .05 ft 96.8 of 100
+   L2 of All against the three weighted by n_init: mean gap 0.0107, largest 1.210; within .05 ft 94.6 of 100
+   T1 (the tries' column) against Advance and Out weighted: within .05 ft 87.1 of 100, mean gap 0.287; where there are no pk, bk, fb: 100.0 of 100 [443]
+   T2 (the tries' column) against Advance and Out weighted: within .05 ft 86.2 of 100, mean gap 0.781; where there are no pk, bk, fb: 99.8 of 100 [443]
+   runner-seasons with a man picked off and no try: tries' lead empty in 35 of 35
+ catchers 2B 2024 94 tries 2908 caught 598 smallest 1
+ catchers 2B 2025 101 tries 2927 caught 626 smallest 1
+ catchers 2B 2026 108 tries 2816 caught 622 smallest 1
+ catchers 3B 2024 84 tries 503 caught 57 smallest 1
+ catchers 3B 2025 88 tries 453 caught 62 smallest 1
+ catchers 3B 2026 93 tries 424 caught 57 smallest 1
+ pitchers 2B n_init {2024: 141558, 2025: 142622, 2026: 144995} tries {2024: 2923, 2025: 2938, 2026: 2833}
+ pitchers 3B n_init {2024: 106430, 2025: 107875, 2026: 107882} tries {2024: 508, 2025: 459, 2026: 433}
+
+==== WHAT n_init HAS OVER THE PITCHES: throws to the runner's base (Retrosheet's 1 and 2 in the pitch string)
+  2B n_init 424523, pitches 397545, throws 23547; n_init less pitches +26978, less throws too +3431; the same count: pitches 10.3, with throws 36.0 (within 1: 57.2) of 100; slope of the excess on throws 1.07, r 0.993
+     n_cs+n_pk against CS+PO put out: 2256 2359, the same for 92.9 of 100, r 0.984
+     n_cs+n_pk against CS+PO+POCS put out: 2256 2744, the same for 79.4 of 100, r 0.959
+  3B n_init 318540, pitches 310029, throws 1685; n_init less pitches +8511, less throws too +6826; the same count: pitches 22.1, with throws 25.2 (within 1: 41.5) of 100; slope of the excess on throws 2.65, r 0.789
+     n_cs+n_pk against CS+PO put out: 264 334, the same for 95.5 of 100, r 0.875
+     n_cs+n_pk against CS+PO+POCS put out: 264 391, the same for 93.6 of 100, r 0.852

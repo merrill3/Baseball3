@@ -1,0 +1,50 @@
+
+==== TARGET 2B: PITCHERS, pitcher-seasons 2554 (left 667), of 162 opportunities or more 1012; tries 8694
+  tries of 100 opportunities, 10 50 90: 0.50 1.76 3.69
+  right: opportunities 306321, tries of 100 2.16, out of 100 tries 22.1 (0.5), picked off 1.01 and balks 0.48 of 1,000 opportunities; Hold: first lead 10.34, gain 3.89; tries: lead 11.88, gain 10.89
+  left : opportunities 122854, tries of 100 1.69, out of 100 tries 19.1 (0.9), picked off 0.71 and balks 0.64 of 1,000 opportunities; Hold: first lead 10.28, gain 1.47; tries: lead 11.65, gain 10.89
+  tries against: habit by pitcher-season in log odds, hand held, 0.53 (0.02); left less right -0.26 (0.04); next year r 0.52 (0.04) [404]
+     right-handers alone 0.54 (0.02)
+     left-handers alone 0.50 (0.04)
+  first lead allowed, Hold   right [ 717] 10 50 90: 9.9 10.3 10.8 | true sd 0.16 (one pitch 5.24) | next year r 0.39 (0.06) [286]
+  first lead allowed, Hold   left  [ 295] 10 50 90: 9.8 10.3 10.7 | true sd 0.24 (one pitch 4.56) | next year r 0.51 (0.06) [118]
+  gain allowed, Hold         right [ 717] 10 50 90: 3.3 3.9 4.5 | true sd 0.44 (one pitch 3.86) | next year r 0.75 (0.03) [286]
+  gain allowed, Hold         left  [ 295] 10 50 90: 0.9 1.5 2.0 | true sd 0.40 (one pitch 3.34) | next year r 0.68 (0.06) [118]
+  lead on tries              right [ 530] 10 50 90: 11.2 11.8 12.6 | true sd 0.28 (one pitch 1.38) | next year r 0.18 (0.06) [181]
+  lead on tries              left  [ 163] 10 50 90: 11.0 11.7 12.3 | true sd 0.36 (one pitch 1.14) | next year r 0.18 (0.11) [51]
+  gain on tries              right [ 530] 10 50 90: 9.0 10.8 12.7 | true sd 0.93 (one pitch 3.69) | next year r 0.37 (0.09) [181]
+  gain on tries              left  [ 163] 10 50 90: 9.1 10.8 12.7 | true sd 0.95 (one pitch 3.20) | next year r 0.42 (0.10) [51]
+  tries against by what he allows on Hold: lead +0.27 (0.05), gain +0.66 (0.04) a ft; habit 0.50 to 0.38
+  men caught against: habit 0.30 (0.06) log odds, 5.1 points sd; by the gain he allows on tries -0.222 (0.016), lead -0.153 (0.041) a ft, left 0.09
+     next year r -0.13 (0.12) [65]
+  CATCHERS: catcher-seasons 303, tries 8651, out of 100 21.3; men caught: habit 0.31 (0.04) log odds, 5.2 points sd; 30 tries or more [135] 10 50 90: 12.0 20.6 30.6; next year r 0.29 (0.11) [64]
+     pop time 10 50 90: 1.88 1.96 2.02, next year r 0.81 (0.04) [64]; runner's distance left at the plate, true sd 0.47 ft; speed of runners 28.1 28.4 28.6
+
+==== TARGET 3B: PITCHERS, pitcher-seasons 2512 (left 660), of 162 opportunities or more 796; tries 1400
+  tries of 100 opportunities, 10 50 90: 0.00 0.35 1.10
+  right: opportunities 231867, tries of 100 0.37, out of 100 tries 13.8 (1.2), picked off 0.23 and balks 0.45 of 1,000 opportunities; Hold: first lead 13.23, gain 3.87; tries: lead 15.67, gain 15.58
+  left : opportunities 90320, tries of 100 0.60, out of 100 tries 12.2 (1.4), picked off 0.29 and balks 0.31 of 1,000 opportunities; Hold: first lead 13.27, gain 3.89; tries: lead 15.51, gain 15.70
+  tries against: habit by pitcher-season in log odds, hand held, 0.62 (0.05); left less right +0.48 (0.07); next year r 0.23 (0.06) [278]
+     right-handers alone 0.63 (0.06)
+     left-handers alone 0.60 (0.07)
+  first lead allowed, Hold   right [ 571] 10 50 90: 12.7 13.2 13.7 | true sd 0.25 (one pitch 4.64) | next year r 0.27 (0.07) [199]
+  first lead allowed, Hold   left  [ 225] 10 50 90: 12.8 13.3 13.8 | true sd 0.29 (one pitch 4.10) | next year r 0.30 (0.11) [79]
+  gain allowed, Hold         right [ 571] 10 50 90: 3.3 3.8 4.5 | true sd 0.45 (one pitch 3.22) | next year r 0.77 (0.03) [199]
+  gain allowed, Hold         left  [ 225] 10 50 90: 3.2 3.9 4.5 | true sd 0.43 (one pitch 2.96) | next year r 0.48 (0.07) [79]
+  tries against by what he allows on Hold: lead +0.37 (0.10), gain +0.51 (0.09) a ft; habit 0.59 to 0.53
+  men caught against: habit 0.40 (0.45) log odds, 4.6 points sd; by the gain he allows on tries -0.212 (0.025), lead -0.153 (0.047) a ft, left 0.00
+     next year r -0.39 (nan) [5]
+  CATCHERS: catcher-seasons 265, tries 1380, out of 100 12.8; men caught: habit 0.45 (0.17) log odds, 5.0 points sd; 12 tries or more [21] 10 50 90: 0.0 8.3 25.0; next year r nan (nan) [1]
+     pop time 10 50 90: 1.43 1.51 1.59, next year r nan (nan) [1]; runner's distance left at the plate, true sd 1.46 ft; speed of runners 28.1 28.3 28.7
+
+==== TRIES AGAINST: PITCHERS AND CATCHERS ON THE SAME PLATE APPEARANCES (Retrosheet; chances of second and third by plate appearance, states and speed held as in 658)
+  base 1 against pitcher    habit by season, log odds 0.55; sd of its size 0.45; shared with the next year 0.84; tries over expected, 10 50 90 [810]: 0.34 0.90 1.74
+  base 1 against catcher    habit by season, log odds 0.20; sd of its size 0.16; shared with the next year 0.70; tries over expected, 10 50 90 [270]: 0.68 1.01 1.33
+  base 1 against runner     habit by season, log odds 0.70; sd of its size 0.48; shared with the next year 0.86; tries over expected, 10 50 90 [901]: 0.15 0.83 1.95
+  base 1 against their club habit by season, log odds 0.20; sd of its size 0.14; shared with the next year 0.69; tries over expected, 10 50 90 [90]: 0.80 0.98 1.20
+  base 1 catcher with his pitchers held (their lean without him) 0.20; pitcher with his catchers held 0.60
+  base 2 against pitcher    habit by season, log odds 0.55; sd of its size 0.54; shared with the next year 0.93; tries over expected, 10 50 90 [773]: 0.00 0.80 2.52
+  base 2 against catcher    habit by season, log odds 0.15; sd of its size 0.16; shared with the next year -0.10; tries over expected, 10 50 90 [264]: 0.35 1.01 1.69
+  base 2 against runner     habit by season, log odds 1.05; sd of its size 0.99; shared with the next year 0.90; tries over expected, 10 50 90 [843]: 0.00 0.00 3.12
+  base 2 against their club habit by season, log odds 0.15; sd of its size 0.14; shared with the next year 0.32; tries over expected, 10 50 90 [90]: 0.65 1.01 1.36
+  base 2 catcher with his pitchers held (their lean without him) 0.15; pitcher with his catchers held 0.60

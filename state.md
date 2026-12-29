@@ -35839,3 +35839,119 @@ After the read: `extra650b.py` (outs by name, what the missed catches were worth
 - **What cancels, kept on the map:** the three slower fifths of runners over and the two faster under inside a level total (3.0 5.3 7.3 9.2 14.6 for MLB's 2.2 3.9 6.5 10.6 16.4); when four or more behind our tries are the usual mix, MLB's the sure ones (out 11.7 of 100 for our 19.6); third by score (it borrowed second's table: behind by two or three .84 for 1.39); out at third with two out 23 for 12; first and third put out 21 for 8.
 - **Ruled.** (1) **The lever's form is accepted for a build.** (2) **The build waits for "who":** the tables must be fitted again when who tries changes, so one build carries both, with one run of the long tests. *Claude's default on order.* (3) Third gets a score table of its own then. (4) **Next, a paper before the candidate: step 7b2u3.** Savant publishes, by runner, the lead and the distance gained by release on tries, which 658 took to be unmeasured. *A guess is never a packet's input: what a jump is worth is measured first.*
 - **Checked by me for the next brief** (`tools/lib/audit/r24arch/habit.py`, Savant's basestealing table, runners of 150 chances or more): beyond speed and chance runners differ in tries of second by .52 and .51 in log odds in 2024 and 2025 by a crude count that leans low (658: .70 by a model); what is left after speed is there the next year at r .50 (658: .61 plain). **A lasting habit beyond speed is confirmed; its size is .5 to .7.** The first lead is 9.0, 10.4, 11.5 ft (10th, 50th, 90th), tied to speed at r .55, and a foot of it goes with +.3 in log odds of trying.
+
+## 661. Step 7b2u3: the steal, the lead and the jump as MLB measures them (paper). **Our runners differ too much in where they are when the pitch is let go, and each foot is worth too much. Beyond speed they differ by 1.9 ft (MLB .9), and a lasting foot is worth 6.2 men caught of 100 tries (MLB 2.5, error 1.0). MLB's habit of going isn't the lead: lead and gain explain 17 of 100 of it; in ours one rating explains 91. And MLB's pitchers differ nearly as much as its runners; ours hardly do** (Dec 29, 2026; `claude/r24-07b2u3`; nothing in `js/`; no candidate, no new seeds; `tools/lib/audit/r24-07b2u3/`, told first in `plan.md`)
+Runner-seasons 2024 to 2026 from Savant; ours is the arm `when`, seeds 667 to 670, read by the same code. The number in brackets is the error. "Spread" is one standard deviation with chance taken out. Full rows, third base included: `out/part1.txt` to `part4.txt`.
+
+### Part 1. What the columns are
+| Column | What it counts | The test |
+|---|---|---|
+| `n_init` | **Pitches plus throws to first, with a man on first and nobody else on** (for third: a man on second, third empty). Not chances: 3.8 of them a plate appearance | The page's own text says a pitch; Retrosheet's pitches fall 7 of 100 short, and throws to first fill it (slope 1.07, r .993; 424,523 against 421,092). .8 of 100 is left unexplained. For third 2 of 100 is |
+| `n_sb`, `n_cs` | Steals and men caught in that state | The same in 94 and 95 of 100 runner-seasons |
+| `n_pk` | Picked off with no try | r .96 with `PO` |
+| `rate_sbx` | (`n_sb` + `n_cs`) / `n_init` | Exact in all |
+| `n_plus`, `n_minus` | sb + bk + fb; cs + pk | Exact in all |
+| The three leads | Averages over all of `n_init`: off the base at the pitcher's first move, at release, and the gain between | Rebuilt from the page's own split into stayed, moved up, put out: within .05 ft in 97 and 88 of 100 |
+| The three `_sbx` | The same over steals and men caught alone, no pick-offs or balks | Rebuilt within .05 ft in 99 of 100 |
+
+- **Not in the table:** men caught going on a throw over (134 a season), and any try with another man on. So its 21.4 out of 100 isn't 658's number.
+- **The page has a split I use throughout:** the leads on pitches he **stayed** on ("Hold"). No try is in those.
+- `type=Pit` and `type=Cat` are ignored on this page. Pitchers and catchers have pages of their own, and both answered. Asking for Hold and a pitcher's hand together was refused (404); I left it.
+
+### Part 2. The runner (second base)
+| Row | 10, 50, 90 of 100 runners | Spread | A ft/s of speed | Next year (r) |
+|---|---|---|---|---|
+| Lead, pitches he stayed on [1,007] | 9.0, 10.5, 11.5 ft | 1.02 | +.41 ft | .77 (.02) |
+| Gain by release, stayed | 2.2, 3.2, 4.2 | .76 | -.01 | .81 (.02) |
+| Lead on tries [523, 5 tries or more] | 10.8, 11.8, 12.9 | .67 | +.05 | .49 (.06) |
+| **Gain on tries** | 9.3, 10.8, 13.1 | .99 | **-.78** | .55 (.06) |
+| Tries of 100 opportunities [1,007] | 0, 1.4, 4.9 | | | |
+
+- **Who tries:** beyond speed, .67 (.02) in log odds; .68, .69, .62 by season. With his lead and gain on held pitches in: .61. So they explain **17 of 100** of it, nearly all by the lead (+.33 (.03) a foot). The all-pitches columns say 26, but his own tries are in those: the gain falls from +.23 to +.08 a foot when they are taken out.
+- **What a foot of gain is worth.** On the same tries, 24.8, 20.6, 15.5 out of 100 by thirds of gain beyond speed (.9 each). That holds the luck of those very tries. Sorted by his gain in the **season beside it**: 20.7, 20.8, 18.8; less speed, 3.0 points from end to end. A lasting foot of gain: -2.6 points (1.2). A lasting foot of lead: -1.2 (1.5), not told from nothing.
+- **On one try** the gain matters a lot: 52 out of 100 in the lowest fifth (6.8 ft), 9 in the highest (16.9 ft) [632 single tries]. One try's gain varies by 3.8 ft; runners differ by 1.0. So a jump is mostly the try's, not the man's.
+- **Spread in men caught** beyond speed and chance: 5.6 points (.9) by runner-season (658, another way: 4.1 (1.3)). On the same tries the gain carries 43 of 100 of its square. What lasts of the gain makes 1.9 points (.9), so about a tenth.
+- **Selection.** Slow runners gain *more* on tries (11.8 ft; the fast third 10.2), though on held pitches speed gives nothing. The likely reading: they go only when they have the pitcher; not shown here. Twice as many tries goes with .36 ft less gain. So the tries' columns make jumps look less tied to speed, and less lasting, than they may be.
+- **Third** [1,399 tries]: spread in tries 1.07 (.06), lead and gain explain 8 of 100; gain on tries 13.0, 15.5, 19.0 ft. What a lasting foot is worth can't be read there (error 24).
+
+### Part 3. The pitcher and the catcher
+| Row, second base | Pitchers | Catchers |
+|---|---|---|
+| Tries against, spread beyond states and speed (log odds) | **.55**; .60 with his catchers held | .20; .20 with his pitchers held |
+| Of that, there next year | .84 | .70 |
+| Tries over expected, 10, 50, 90 | .34, .90, 1.74 [810] | .68, 1.01, 1.33 [270] |
+| Men caught, spread beyond chance | 5.1 points | 5.2 points |
+
+- **What a pitcher lets a man gain is his own, and it lasts:** on held pitches 3.3, 3.9, 4.5 ft for right-handers, next year r **.75** (.03); the lead he allows hardly differs (.16 ft). A foot more gain allowed is +.66 (.04) in tries against, and it explains 42 of 100 of the spread between pitchers.
+- **Men caught against him** go by the gain he allows on tries (spread .93 ft): with it and the lead in, .30 falls to .09. But his own rate of men caught doesn't last (r -.13 (.12) [65]).
+- **By hand:** left-handers are tried less (1.69 of 100, 2.16) and hold the gain to 1.5 ft (3.9). When a man does go the gain is the same, 10.9 and 10.9; out 19.1 (.9) and 22.1 (.5). At third left-handers are tried more (.60, .37).
+- **Catchers:** time to the base lasts (r .81), men caught less so (.29 (.11)).
+
+### Part 4. Ours beside MLB's, and what sets it
+| Row, second base | MLB | Ours | What sets ours |
+|---|---|---|---|
+| Lead, 10, 50, 90 | 9.0, 10.5, 11.5 | 10.1, 11.9, 13.8 | `BALL.lead` 12; Baserunning's `lead`, a foot a step |
+| A ft/s of speed, on the lead | +.41 ft | -.04 | nothing |
+| Gain on tries, 10, 50, 90 | 9.3, 10.8, 13.1 | 10.9, 11.8, 12.5 | `STEAL.secondLead` 3, `STEAL.delivery`, Baserunning's `jump` |
+| Off the base at release, middle | 22.6 ft | 24.2 ft | all of these |
+| **Spread at release beyond speed** | **.93 ft** | **1.90 ft** | Baserunning, by `lead` and `jump` together |
+| **A lasting foot at release, men caught** | **-2.5 (1.0)** | **-6.2 (.2)** | the feet themselves; `STEAL.adapt` answers speed only, never a lead or a jump |
+| So their share of the spread | 2.3 points (1.0) | 11.8 (.4) | |
+| Men caught, spread beyond speed | 5.6 points | 13.9 | |
+| Thirds of the gain, same tries | 24.8, 20.6, 15.5 | 32.6, 19.1, 10.3 | |
+| Out of 100, slow to fast thirds | 24.3, 21.2, 18.9 | 24.8, 23.1, 19.7 | `STEAL.adapt`: right |
+| Tries of 100, slow to fast thirds | .67, 1.81, 3.78 | 1.02, 1.94, 3.84 | `steal.green`, `steal.min` |
+| Tries beyond speed (log odds) | .67 (.02) | .49 (.02) | `steal.min`, `full`, `judge` read his chance, so his jump |
+| Of that, by lead and gain | 17 of 100 | 91 | no habit of his own |
+| Tries against pitchers | .55 | .20 | `delivery` is one number for all |
+
+- **A foot of our gain never comes alone.** One rating sets lead and jump, so a foot more gain brings 2.3 ft more lead. That is why the fair row is feet at release.
+- **At third** the same: spread at release .82 and 1.63 ft; our leads are far too long (18.0 ft in the middle, MLB 13.2), as is where he is at release (35.3, 31.4).
+- **What cancels:** our men caught are right in all (22.5, 21.4) and by speed, because good jumpers saved too often hide poor ones caught too often. Our tries run about right in spread, but from the wrong cause.
+
+**What a candidate would change** (nothing here is a fitted input):
+1. **Baserunning's worth on a steal** (`lead` and `jump`): about half the feet between runners. The worth of a foot is the less sure half: its error reaches from 1.5 to 3.5 points.
+2. **A lasting habit of going, apart from his chance of making it.** Step 1 alone would take much of our .49 away with it (91 of 100 of it is this rating), so the two go together. The engine already has a hidden trait of this kind, `daring`, with `BALL.second` on.
+3. **The pitcher's delivery, his own:** what he lets a man gain, lasting, read by the runner before he goes. Ours has none.
+4. Smaller: the lead's tie to speed, and its level (12 ft, 18 ft). **`BALL.lead` is also where every runner starts on a ball in play**, so moving it isn't a steal matter alone.
+
+**What stays unmeasured:** pitchers' deliveries in seconds (feet only); whether one try's gain is the runner's start or the pitcher's slowness; the 83 of 100 of the habit that lead and gain don't explain; tries with another man on.
+
+### Told and got
+| Told by the architect | Got |
+|---|---|
+| 1. Under 8 points between thirds of gain (7 in 10) | **Right where it counts:** 3.0 by lasting gain. On the same tries it depends on the cut: 7.3 by raw thirds, 8.8 by thirds beyond speed. Ours 22.4 |
+| 2. Leads 2.5 ft apart; ours under 1 ft (3 in 5) | MLB **right** (2.5); ours **wrong**: 3.7 |
+| 3. Tries beyond speed .5 to .75 (4 in 5) | **Right:** .67 (.02) |
+| 4. Lead and gain explain under half (3 in 5) | **Right:** 17 of 100. The habit is not mostly the lead |
+| 5. Pitchers differ more than catchers (7 in 10) | **Right:** .55 and .20 |
+
+| Told by me | Got |
+|---|---|
+| 1. `n_init` is chances by plate appearance (3 in 5) | **Wrong:** pitches and throws over |
+| 2. Gain worth 3 to 8 points, thirds (3 in 5) | **Right** by the raw and lasting reads (7.3, 3.0); 8.8 by the third |
+| 3. Our leads under .6 ft apart (7 in 10) | **Wrong:** 3.7 |
+| 4. With tries out, the lead still tells who goes and the gain less (7 in 10) | **Right** |
+| 5. Lead lasts over .7, gain on tries under .5 (7 in 10) | Half: .77, and .55 |
+
+### Not verified
+- Rows are fits on averages by runner-season, not single plays. The page seems to hold plays a player at a time; I didn't fetch them.
+- Tries by runner here don't hold outs or score (the table hasn't them); 658, which did, had .70. Fit errors treat a runner's seasons as separate; only the lasting-foot rows resample runners.
+- Our lead and gain are worked out from the jump and the engine's formula, not recorded. Players were joined by name, in memory: 2,027 of 2,077 codes.
+- The game's tests weren't run: nothing in `js/` or `tools/tests` changed.
+
+**Claude's defaults:** the cut of 162 opportunities (the page's own), 5 tries (3 at third) for a runner's tries' columns, the season beside it as the read of what lasts, and feet at release as the shared unit.
+**My context at the end:** about 135,000 tokens by my own estimate, under the 150,000.
+
+### 661a. Ruling on 661 (the lead and the jump as MLB measures them): **accepted. Our runners differ twice as much as MLB's in where they are when the pitch is let go (1.90 ft beyond speed for .93), and each lasting foot is worth more than twice as many outs (6.2 men caught of 100 tries for 2.5, error 1.0). MLB's habit of going is not the lead (lead and gain explain 17 of 100 of it; in ours one rating explains 91). And MLB's pitchers differ in tries against nearly as much as runners do (.55 in log odds; ours .20), by how much ground each lets a runner gain, which lasts (next year r .75)** (the architect, Dec 29, 2026)
+- **Merged by squash** (no conflict; no markers; no names, and the table's names were joined in memory only; nothing in `js/`, `tools/tests`, `docs/plan.md`). Four parts, context about 135,000.
+- **Checked against my own count** (`r24arch/habit.py`, written before the report): the lead 9.0, 10.4, 11.5 ft (661: 9.0, 10.5, 11.5); tries beyond speed .51 by my crude count, which I had said leans low (661: .67 (.02) by a proper model; 658: .70). **My script's label is wrong and 661 is right: `n_init` is pitches and throws to first with a man on first alone, not chances.**
+- **Told and got (the brief), mine: 4 of 5 and half of the fifth.** Under 8 points between thirds of gain: right by what lasts (3.0), near the line on the same tries (7.3 or 8.8; ours 22.4). MLB's leads 2.5 ft apart: right; **ours under 1 ft: wrong, 3.7** (I hadn't read ours and said so). The habit's size, its not being the lead, and pitchers over catchers: right.
+- **What stands (measured).**
+  1. **A jump is mostly the try's, not the runner's:** one try's gain varies by 3.8 ft, runners by 1.0. On single tries a gain of 6.8 ft is out 52 of 100, 16.9 ft is out 9.
+  2. **Ours ties everything to one rating:** a foot more gain brings 2.3 ft more lead; men caught differ between runners by 13.9 points beyond speed (MLB 5.6); by thirds of gain on the same tries 32.6, 19.1, 10.3 (MLB 24.8, 20.6, 15.5).
+  3. **By speed, ours is right:** out of 100 by thirds 24.8, 23.1, 19.7 (MLB 24.3, 21.2, 18.9). `STEAL.adapt` does its job.
+  4. **MLB's lead grows with speed (+.41 ft a ft/s); ours doesn't.** Our leads are too long: 11.9 ft at first for 10.5, 18.0 at second for 13.2.
+  5. **The pitcher:** what he lets a runner gain is his own (3.3 to 4.5 ft between right-handers), lasts, and explains 42 of 100 of the spread in tries against. Left-handers hold the gain to 1.5 ft for 3.9. Catchers matter less (.20).
+- **What cancels:** our men caught are right in all and by speed because good jumpers saved too often hide poor ones caught too often; our spread of tries looks like MLB's from the wrong cause (the jump, not a habit). 🚩 **And one outside the steal: the runner's clock on hits passed 29 of 29 gates (614a) with leads 1.4 ft and 4.8 ft too long.** Something else answers for them there. Not touched in a steal step; on the map.
+- **Ruled.** (1) **Step 7b2u4, the runner's side of "who", a candidate on a scratch copy on top of `when`:** Baserunning's feet on a steal cut to MLB's spread (set from the measurement, .93 over 1.90), the luck of one try raised until a foot is worth what MLB's is, a lasting habit of going drawn as `daring` is, speed's slope and the tables fitted again, third with a score table of its own. Brief `07b2u4-steal-who.md`. (2) **The pitcher's side is its own step after it, and it needs a new hidden pitcher trait: that is the owner's to say** (as Deception and Daring were). (3) `BALL.lead`'s level and its tie to speed are not moved here: they also set where runners start on a ball in play. (4) Unmeasured and named: deliveries in seconds; whose doing one try's gain is; five sixths of the habit (it is simply the runner's own).
