@@ -1,0 +1,47 @@
+661's SINGLE TRIES of second (a runner-season's only try against one hand), gain at release: rows 632, tries 632, caught 29.4; log likelihood even -344.15, tail to safe -1.82, tail to out +0.71 beside it; a foot -5.04 of 100 (the even curve at its middle)
+     6.8 ft ( 126 tries) caught 51.6 | even 51.8 (off -0.1 errors) | long tail to safe 51.8 (-0.0) | long tail to out 50.7 (+0.2)
+     9.4 ft ( 126 tries) caught 37.3 | even 36.6 (off +0.2 errors) | long tail to safe 35.3 (+0.5) | long tail to out 37.4 (-0.0)
+    10.8 ft ( 127 tries) caught 28.3 | even 28.8 (off -0.1 errors) | long tail to safe 27.9 (+0.1) | long tail to out 29.8 (-0.4)
+    12.4 ft ( 126 tries) caught 21.4 | even 21.0 (off +0.1 errors) | long tail to safe 21.1 (+0.1) | long tail to out 21.6 (-0.0)
+    16.9 ft ( 127 tries) caught  8.7 | even  8.7 (off -0.0 errors) | long tail to safe 10.6 (-0.8) | long tail to out  7.8 (+0.3)
+   a straight line: a foot -3.80 of 100 (0.46); speed held -4.25 (0.47); gain sd 3.77, 10 50 90 7.3 10.8 15.6
+SINGLE TRIES of second (runner-seasons of one try), gain at release: rows 281, tries 281, caught 28.8; log likelihood even -147.25, tail to safe -0.27, tail to out -0.13 beside it; a foot -5.25 of 100 (the even curve at its middle)
+     7.1 ft (  56 tries) caught 55.4 | even 52.7 (off +0.4 errors) | long tail to safe 54.0 (+0.2) | long tail to out 50.7 (+0.7)
+     9.3 ft (  56 tries) caught 28.6 | even 38.2 (off -1.5 errors) | long tail to safe 36.9 (-1.3) | long tail to out 38.7 (-1.6)
+    10.8 ft (  56 tries) caught 35.7 | even 28.9 (off +1.1 errors) | long tail to safe 27.6 (+1.3) | long tail to out 30.1 (+0.9)
+    12.7 ft (  56 tries) caught 19.6 | even 19.1 (off +0.1 errors) | long tail to safe 18.7 (+0.2) | long tail to out 20.0 (-0.1)
+    18.3 ft (  57 tries) caught  5.3 | even  5.8 (off -0.2 errors) | long tail to safe  7.1 (-0.6) | long tail to out  5.3 (-0.0)
+  the same, speed held: rows 281, tries 281, caught 28.8; log likelihood even -144.25, tail to safe -0.64, tail to out +0.13 beside it; a foot -5.33 of 100 (the even curve at its middle)
+     7.1 ft (  56 tries) caught 55.4 | even 54.5 (off +0.1 errors) | long tail to safe 55.2 (+0.0) | long tail to out 52.9 (+0.4)
+     9.3 ft (  56 tries) caught 28.6 | even 36.0 (off -1.2 errors) | long tail to safe 34.8 (-1.0) | long tail to out 36.6 (-1.3)
+    10.8 ft (  56 tries) caught 35.7 | even 28.0 (off +1.3 errors) | long tail to safe 26.8 (+1.5) | long tail to out 29.1 (+1.1)
+    12.7 ft (  56 tries) caught 19.6 | even 19.2 (off +0.1 errors) | long tail to safe 19.0 (+0.1) | long tail to out 19.8 (-0.0)
+    18.3 ft (  57 tries) caught  5.3 | even  6.8 (off -0.5 errors) | long tail to safe  8.1 (-0.9) | long tail to out  6.3 (-0.3)
+another look: PITCHER-SEASONS of one try: rows 454, tries 454, caught 22.9; log likelihood even -221.10, tail to safe -1.97, tail to out +1.14 beside it; a foot -4.54 of 100 (the even curve at its middle)
+     6.6 ft (  90 tries) caught 47.8 | even 42.1 (off +1.1 errors) | long tail to safe 40.8 (+1.3) | long tail to out 42.1 (+1.1)
+     8.7 ft (  91 tries) caught 23.1 | even 29.1 (off -1.3 errors) | long tail to safe 27.8 (-1.0) | long tail to out 30.1 (-1.5)
+    10.1 ft (  91 tries) caught 25.3 | even 21.9 (off +0.8 errors) | long tail to safe 21.5 (+0.9) | long tail to out 22.6 (+0.6)
+    11.6 ft (  91 tries) caught 14.3 | even 15.1 (off -0.2 errors) | long tail to safe 15.8 (-0.4) | long tail to out 15.0 (-0.2)
+    16.0 ft (  91 tries) caught  4.4 | even  5.9 (off -0.6 errors) | long tail to safe  7.8 (-1.4) | long tail to out  4.8 (-0.2)
+CATCHERS, distance from second at the catch, all, his time held: rows 297, tries 8643, caught 21.4; log likelihood even -4418.19, tail to safe +0.19, tail to out -0.40 beside it; a foot +2.72 of 100 (the even curve at its middle)
+    54.6 ft (1687 tries) caught 21.0 | even 20.5 (off +0.5 errors) | long tail to safe 20.5 (+0.5) | long tail to out 20.5 (+0.5)
+    55.4 ft (1745 tries) caught 20.9 | even 21.2 (off -0.3 errors) | long tail to safe 21.2 (-0.3) | long tail to out 21.3 (-0.4)
+    55.9 ft (1723 tries) caught 20.7 | even 20.9 (off -0.2 errors) | long tail to safe 20.8 (-0.2) | long tail to out 20.9 (-0.2)
+    56.4 ft (1753 tries) caught 21.3 | even 21.6 (off -0.4 errors) | long tail to safe 21.6 (-0.4) | long tail to out 21.6 (-0.4)
+    57.3 ft (1735 tries) caught 22.9 | even 22.5 (off +0.4 errors) | long tail to safe 22.6 (+0.4) | long tail to out 22.4 (+0.5)
+  catcher-seasons of 5 tries or fewer (nearer one try each), his time held: rows 40, tries 125, caught 12.8; log likelihood even -45.53, tail to safe +0.22, tail to out -0.13 beside it; a foot +2.59 of 100 (the even curve at its middle)
+    52.8 ft (  25 tries) caught 12.0 | even  5.5 (off +1.4 errors) | long tail to safe  5.2 (+1.5) | long tail to out  5.7 (+1.4)
+    54.7 ft (  25 tries) caught  8.0 | even  9.5 (off -0.3 errors) | long tail to safe  8.9 (-0.1) | long tail to out  9.9 (-0.3)
+    56.5 ft (  22 tries) caught  9.1 | even 12.4 (off -0.5 errors) | long tail to safe 12.0 (-0.4) | long tail to out 12.6 (-0.5)
+    57.5 ft (  26 tries) caught  3.8 | even 16.1 (off -1.7 errors) | long tail to safe 16.1 (-1.7) | long tail to out 16.0 (-1.7)
+    59.6 ft (  27 tries) caught 29.6 | even 19.8 (off +1.3 errors) | long tail to safe 21.2 (+1.1) | long tail to out 19.0 (+1.4)
+
+THE ANCHOR: seconds of running from 0 to the gain, by 561's curve at each runner-season's own speed, weighted by tries
+ 2B: tries 8682, caught 21.4, lead 11.82 ft, gain 10.90 ft, speed 28.21 ft/s; 5 tries or more, gain 10 50 90: 9.2 10.7 12.9; lead 10.8 11.8 12.9
+   tau 0.60: 0.838 s at the mean gain; from there 67.3 ft from the base at release, 21.2 ft/s, and 58.0 ft at the catch .40 s on, 57.3 at .43
+   tau 0.74: 0.910 s at the mean gain; from there 67.3 ft from the base at release, 20.0 ft/s, and 58.5 ft at the catch .40 s on, 57.8 at .43
+   gain by thirds of speed: 11.87 10.83 10.05; cuts 27.90 28.70; speeds 26.96 28.26 29.33
+ 3B: tries 1392, caught 13.1, lead 15.61 ft, gain 15.65 ft, speed 28.24 ft/s; 5 tries or more, gain 10 50 90: 13.1 15.2 19.2; lead 13.8 15.7 17.6
+   tau 0.60: 1.050 s at the mean gain; from there 58.7 ft from the base at release, 23.3 ft/s, and 48.9 ft at the catch .40 s on, 48.1 at .43
+   tau 0.74: 1.134 s at the mean gain; from there 58.7 ft from the base at release, 22.1 ft/s, and 49.3 ft at the catch .40 s on, 48.6 at .43
+   gain by thirds of speed: 16.59 15.41 15.01; cuts 27.90 28.80; speeds 26.89 28.29 29.46
