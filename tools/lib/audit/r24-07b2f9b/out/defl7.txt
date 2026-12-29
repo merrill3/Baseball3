@@ -1,0 +1,4 @@
+low balls 154172; "deflected" in the words 2731, picked up by an outfielder 1475: 9.6 of 1,000 (9.9 9.8 9.0)
+of those: hit_location names (1..9): {1: 114, 3: 227, 4: 382, 5: 362, 6: 380, 7: 3, 8: 2, 9: 5} ; hits 100.0 of 100
+touched by an infielder 1351: on an infielder's list 90.8 of 100; the listed man is the one who touched it 98.6 of 100 of those
+touched by the pitcher 114: on an infielder's list 17.5 of 100

@@ -33988,6 +33988,7 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
 - 🚩 **What it reaches past this verdict:** "infield hits 69.0 against 69.0" has been read as matched since 613. It isn't. **It may be the other face of "today's legs reach 12 to 13 of 1,000 too many"** (633a): a ball MLB lets through, ours reaches and can't turn into an out, so it shows as an infield hit, not an outfield one. *A guess, not an input: two faults that would hide each other in hits on low balls as a whole.* Every table since 613 that lists infield hits of 1,000 against 69.0 is read with this.
 - **Mine:** three gates of the choice's (a runner only, first outs, infield hits) compared unlike counts, all three written by me in 623a and 628a, all three found by a session doing what 642a asks. **From here: a gate's count is checked for what it holds on each side before the brief goes out, by me, not left to the session.**
 ## 651. Step 7b2f9: Savant's two records, the outside answer's tests (paper). **The tracked place is the true one, for outs and hits: about 97 and 95 of 100 sure. Today's legs reach about 8 to 10 of 1,000 low balls too many, give or take 3: a little under 633a's 12 to 13. In the game it doesn't show, because our infielders stand more scattered than MLB's, and that hides it** (Dec 29, 2026; `claude/r24-07b2f9`; nothing in `js/`; no candidate; `tools/lib/audit/r24-07b2f9b/`, told first in `plan.md`)
+🚩 **The level below is corrected in 651c:** it set unlike counts side by side. Like for like it is 12 to 18 of 1,000, and it does show in the game.
 *The folder ends in `b` because `r24-07b2f9/` holds 633's scripts. "Through" is of 1,000 low balls; minus means ours lets too few through (reaches too many). Errors are in brackets, the larger of games and seasons.*
 
 **Verdict**
@@ -34240,3 +34241,49 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
 - **7b2r8's context read 317,000 of 400,000 at 06:57 UTC with seeds 585 to 590 still unplayed** (it had taken in three rulings and replayed old seasons for the told ranges). A summary in the middle of the one read is a risk not worth taking on this verdict.
 - **Ruled:** it finishes and pushes the told note, writes `tools/lib/audit/r24-07b2r8/HANDOFF.md`, and stops without playing. **A fresh session (7b2r9, same branch's work merged first, report still 614) plays 585 to 590 once and reads them.** The gates are as ruled in 649b, 649c and 649d; nothing about them changes.
 - **Rule of mine, sharpened:** a session that is to make a one-time read is checked for its context *before* it plays, not after.
+### 651c. A correction to 651, by its own session: the level was read on unlike counts. **Like for like, our infield and pitcher keep about 12 to 18 of 1,000 low balls that MLB's let through, not 8 to 10. And it does show in the game: today's own seasons are 6 too few through, not 3 too many** (Dec 29, 2026; `claude/r24-07b2f9`; counts and readings only; nothing in `js/`; no new seeds)
+*The architect's fact from 7b2r8 (649d) led to it. It changes 651's level (verdict 3 and 4, parts 7 and 8) and what 651a takes from it. The record (tracked is true), the errors, the join, the grid and the parks don't move.*
+
+**What was wrong.** MLB's "through" in 651 went by the first man to touch the ball. A ball off an infielder's glove that an outfielder picked up was therefore *had* on MLB's side and *through* on ours.
+
+| Of 1,000 low balls | MLB (2024 2025 2026) | Ours, working arm (four seasons) |
+|---|---|---|
+| **Off a glove, then an outfielder's** | **9.6** (9.9 9.8 9.0) | **17.6** (17.5 18.0 17.4 17.6) |
+| ... at 0 to 80, 80 to 90, 90 to 98, 98 mph up | 2.0 6.5 11.7 16.6 | 2.4 12.8 20.9 32.1 |
+
+- MLB's 1,475 such balls are all hits; the pitcher touched 114, infielders 1,351 (first 227, second 382, third 362, short 380). *The architect's 1,305 is of infield hits by a slightly different cut.*
+- **Does the OAA list charge them to the man who touched them? Yes:** 90.8 of 100 of the infielders' are on an infielder's list, and 98.6 of 100 of those are his. Of the pitcher's, 17.5 are on an infielder's.
+
+**The level again, both sides counted alike** (`dir7.py`, the ruler that asks nobody who is charged; ours less MLB's; error; by year)
+| Our men scattered as | As 651 had it (unlike) | **Who ended with the ball** (`DEFL=1`) | Nobody touched it (`TOUCH=1`) |
+|---|---|---|---|
+| 621's leftover | -8.1 | **-17.6 (1.3): -19.3 -16.1 -17.6** | -26.7 (1.3): -27.9 -25.2 -26.9 |
+| MLB's listed starts in all | -2.3 | **-11.8 (1.0): -13.4 -10.2 -11.8** | not read |
+| Today's | +3.2 | **-6.3 (1.0): -8.0 -4.8 -6.1** | -15.0 (.8): -16.2 -13.4 -15.3 |
+- Under 7 degrees, who ended with it: -18.6 (1.2), -12.5 (1.1), -7.3 (1.1). From each man's own start, scatter alike: **-18.6 (1.5)**, was -10.4; third -14.5, short -20.8, second -21.4, first -16.7 of 1,000 of their own.
+- **"Who ended with it" is the firm one.** "Nobody touched it" is the most it can be: a touch the scorer didn't write down is missing from MLB's side, and I can't count those.
+- **By speed, 621's scatter:** -11.2 -17.7 -26.7 **-17.0**. So 651's "98 mph up is level" was this fault too.
+
+**What it changes**
+1. 🚩 **"In the game it doesn't show" is wrong.** Scatter hides about 11 of the 18; 6 still show.
+2. 🚩 **A new pair that cancels:** our men touch far more balls than MLB's, and lose nearly twice as many past the glove (17.6 against 9.6). Mend the glove alone and even more would be kept.
+3. **It fits 649d's 8 of 1,000 too many infield hits:** balls reached that MLB lets through, with no out to show for it.
+4. 🚩 **The older bench most likely has the same fault, not rerun:** `cause9.py` counts MLB's by first touch and ours by who picked it up. By arithmetic alone 633's -9.3 for today's legs would be about -19, and `P0`, `Q0`, `N1`'s "+10 to +14 too many through" about +1 to +4. *That could be where 633's missing "7 to 10" went. Arithmetic, not a reading: rerun it before anything rests on it.*
+5. 651's table of cells by feet from the man counted the unlike way too. **Those cells are not to be used until read again.** `cells7.py`'s outs of 100 by the way he goes don't ask what was "through", so they stand.
+
+**Told and got:** every row falls by 8 to 10: right (9.4 to 9.5). Most of those balls at 90 mph up: right (82 of 100). Our own count past a glove and the third column were not told first.
+**Checks:** the counter sits on a scratch copy; all eight seasons come out byte for byte the same as before. Its first run read exactly 0 (it counted where the engine couldn't see it); caught and mended. The words "deflected by" and the first touch agree but for .07 of 1,000.
+**Decisions, Claude's default:** "who ended with the ball" as the main count, since both sides record it; a correction here rather than a rewrite of 651, which was already merged and ruled on.
+**Not verified:** all of 651's own list, first MLB's true scatter; the old bench (4); touches nobody wrote down; whether our game's "past a glove" is the same event as a scorer's "deflected".
+**Files:** `defl7.py`, `past7.py`, `dir7.py` (`DEFL=1`, `TOUCH=1`), `lib651.py` (`DEFL=1`); `out/defl7.txt`, `past7.txt`, `defl-tight.txt`, `defl-like.txt`, `touch.txt`, `level-fit-like-defl.txt`.
+
+### 651d. Ruling on 651c (the level, counted like for like): **accepted, and 651a's headline is corrected. Our infield keeps 12 to 18 of 1,000 low balls that MLB's let through, not 8 to 10, and 6 of them show in today's game. "The two faults cancel in the game" was wrong: scatter hides about 11 of 18. The fault was mine to catch: I had written the same fact into 649d an hour before I ruled on 651** (the architect, Dec 29, 2026)
+- **Merged by squash** (one conflict in `state.md`, both sides kept; no markers; nothing in `js/`, `tools/tests`, `docs/plan.md`; no play text: the scripts count and print no words).
+- **Checked by me:** MLB's low balls off a glove that an outfielder picked up, counted from the batted-ball files with my own script: **1,475 of 154,172, 9.6 of 1,000 (9.9, 9.8, 9.0); first touched by the pitcher 114, first 227, second 382, third 362, short 380.** The same as 651c's to the ball.
+- **What stands now** (ours less MLB's, low balls through of 1,000; "through" is an outfielder ended with it, on both sides): **-17.6 (1.3) with 621's scatter; -11.8 (1.0) with MLB's listed starts; -6.3 (1.0) in today's own seasons** (by year -8.0, -4.8, -6.1). By speed with 621's scatter: -11.2, -17.7, -26.7, -17.0 (0 to 80, 80 to 90, 90 to 98, 98 mph up). "98 mph up is level" is withdrawn.
+- **What cancels, redone.** (1) Legs too long against men too scattered: scatter hides about 11 of 18, not all. (2) **Reached too often against lost past the glove too often:** ours lose 17.6 of 1,000 past a glove to an outfielder, MLB's 9.6 (by speed 2.4, 12.8, 20.9, 32.1 against 2.0, 6.5, 11.7, 16.6). Mend the glove alone and still more are kept. (3) **Too few through against too many infield hits:** 6.3 fewer through, about 8 more infield hits (649d): outs on low balls come out about level, which is why hits on grounders never showed it. *Three pairs on one play. None is to be mended alone.*
+- **🚩 The older bench is in doubt until rerun.** `cause9.py` (633) counted the same unlike way. By 651c's arithmetic 633's -9.3 would be about -19 and the three candidates it turned away as "+10 to +14 too many through" (`P0`, `Q0`, `N1`) about +1 to +4. **If a rerun bears that out, those weren't failures of the reach: they were judged on a crooked ruler of mine.** No try is reopened on arithmetic; the rerun comes first, and any new try in `js/` still needs the owner's OK (574a).
+- **Withdrawn until read again:** 651's cells of "through" by feet from the man; 651a's "in today's game +3.2"; 651a's told line to the owner that the two faults are about the same size.
+- **Rule of mine added:** when a paper shows two sides counted unlike on an event, **every open paper that counts that event is checked for it before its ruling,** not only the one it was found in.
+- **Ruled.** (1) **Step 7b2f10** (brief `07b2f10-level-like-for-like.md`, report 654, a fresh session from `tools/lib/audit/r24-07b2f9b/HANDOFF.md`): the old bench rerun like for like; the cells by feet read again; MLB's scatter measured from outside the fit; what our "past a glove" is beside a scorer's "deflected"; the three pairs sized together. Paper; no candidate; no seeds. (2) 7b2h9 (running; it counts who has a ball) is told of it now. (3) The reach stays closed.
+- **Told, for 654:** the rerun gives today's legs between -15 and -22, 3 in 4; `P0`, `Q0`, `N1` each within 5 of level, 3 in 5; MLB's own scatter (what's left when the club's choice is out) between 3 and 6 ft, 1 in 2; balls our men reach and MLB's don't end as infield hits more than as outs, 3 in 5.

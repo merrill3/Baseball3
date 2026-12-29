@@ -1,3 +1,4 @@
+import sys
 # 7b2f9 (651): shared by parts 6 and 7: MLB's pairs, our seasons' rows, the starts of all four men, the ball's time, the charging rules.
 import numpy as np,pandas as pd,glob,os; from scipy.spatial import cKDTree
 PO={3:'1B',4:'2B',5:'3B',6:'SS'}; dg=lambda x,y:np.degrees(np.arctan2(x,y)); RR=np.arange(40,231,5.); GX=lambda v:np.floor(np.asarray(v)/15+.5)*15; GY=lambda v:np.floor((np.asarray(v)-.5)/15+.5)*15+.5; BAG=np.array([63.64,63.64])
@@ -19,7 +20,7 @@ def times():   # the ball's seconds to each distance, by speed and launch, middl
 def tball(ev,la): A=times(); return A[np.clip(((np.asarray(ev)-40)/4).round(),0,19).astype(int),np.clip(((np.asarray(la)+60)/5).round(),0,14).astype(int)]     # n x 39
 def mlb(low=True):
     j=pd.read_pickle('/root/w/jb.pkl'); j=j[(j.pos<7)&~j.bunt&j.launch_angle.notna()&j.mph.notna()&(j.home_team!='COL')]; j=j[j.launch_angle<10] if low else j
-    j=j[~((j.wp-j.tp).abs()>25)].copy(); j['thru']=(j.hit==1)&(j.pos_>=7); return j.reset_index(drop=True)
+    j=j[~((j.wp-j.tp).abs()>25)].copy(); j['thru']=(j.hit==1)&(j.pos_>=7); j['thru']|=pd.read_pickle('/root/w/defl.pkl').of.reindex(j.j).values&(j.hit==1) if 'DEFL=1' in sys.argv else False; return j.reset_index(drop=True)
 def state(b,o=None): return np.where((np.asarray(b)==1)|(np.asarray(b)==5),1,0)     # a man on first and second base empty: he is held
 def starts(j,z,k0=25):   # every man's usual start, worked one way: the fielder's mean by side and state, drawn to his spot's; for the balls z (which name the men), n x 4 x 2 (1B 2B 3B SS)
     j=j.assign(st=state(j.bases)); S=np.zeros((len(z),4,2)); zs=state(z.bases); 
