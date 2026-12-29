@@ -43,3 +43,5 @@ Every document the owner pasted into the architect session, kept whole so nothin
 - `2026-12-28-1458-1.md`: answer to outside question 12 (the bat's direction on sliders and curves)
 - `2026-12-28-1535-1.md`: answer to outside question 13 (is the "luck" on tag-ups real?)
 - `2026-12-28-1620-1.md`: answer to outside question 14 (balls met deep, hitters' own middles, right v right)
+- `2026-12-29-0523-1.md`: answer to outside question 16 (the hung bat's ceiling)
+- `2026-12-29-0524-1.md`: answer to outside question 15 (the chop's first bounce)

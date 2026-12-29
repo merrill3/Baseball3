@@ -99,3 +99,19 @@ WHAT I NEED
 
 7. Anything we are not asking that we should. In particular: is a rigid cylinder on a plane the wrong picture of a swing near contact in some way that is well known to people who measure swings?
 ```
+
+## Short form of the answer (pasted by the owner Dec 29, 2026; whole in `answers/2026-12-29-0523-1.md`)
+**What it says**
+1. **Our ceiling is written wrong.** For a bat whose axis hangs, a ball that keeps nothing along the bat can't launch above 90 less the axis's hang, counted from level. We counted from the bat's climb (launch less attack angle against 90 less tilt). It says this makes the "over" balls' low attack angle (7.1 against 10.6) by selection, and that MLB's breach is larger than we wrote, not smaller.
+2. **The bat's axis points farther to the pull side than its travel.** Square to its travel in a tilted plane already gives sin(lead) = tan(climb) x tan(hang), about 6 degrees; real bats lead by more on inside pitches met in front (Driveline measured bat angle and attack direction apart; no MLB figure). With the axis turned 30 degrees, the pitch's speed kept along the bat (toward the handle: up and to the pull side) lifts a 65 mph undercut to 71 degrees, 20 past the ceiling, with no flatter barrel. It says this one piece could be both findings: the 13 degrees of pull fair balls ask for, and the balls over the ceiling.
+3. **Definitions (published):** bat speed, attack angle and attack direction are the sweet spot's, 6 in from the tip; swing path tilt is the plane of the path over the last 40 ms (over four feet of travel), **not the bat's own angle**. Savant doesn't publish the bat's own angle. Blast: pros 25 to 35 degrees; motion capture 26 to 28 (sd 8.5). So plane less bat is 2 to 5 degrees on average, not 13 (its guess: 6 to 10 on early inside swings).
+4. **Thin contact:** a ball can leave backward in the plane across the bat, but that plane's ceiling is the same; flattening, twisting and flex move it 1 or 2 degrees. **The taper** (4 to 5 degrees, inside pitches met near the handle) is the one shape that lifts it.
+5. **Tracking:** nothing published on error for high, slow fouls; our own year-to-year and park checks argue against noise. Savant's launch angle folds a ball going backward onto the same scale.
+6. **Not asked:** the sweet spot's speed and direction aren't the contact point's on a jammed ball; the bat has speed along its own axis (the hands travel).
+7. **Tests:** (0) fix the ceiling and redo; (1) at one swing shape, do faster, flatter pitches go over more; (2) fair balls' direction error against tan(climb) x tan(hang), how far in front, inside; (3) inside against outside at matched front and direction, and the hang fit on early inside fair balls alone; (4) fair against foul apart.
+
+**Tested by the architect before anything is built (644b)**
+- **1 is right.** `r24-07b2g8/over.py` has `ex = (launch_angle - aa) - (90 - tilt)`. In `hit3`'s own geometry, with nothing kept along the bat, the highest launch is asin(sqrt(sin2(climb) + cos2(tilt))): **60.0 degrees at climb 10 and tilt 32, where our line says 68**; 66.1 against 78 at climb 20; and the other way under a level swing (58.5 against 53 at climb -5). **630's class "over the ceiling", its 5.7 of 100 and its "13 degrees" are to be done again.**
+- **2 is half right.** Its claim that we turn the axis by the attack direction alone is **wrong**: `hit3` holds the axis square to its travel in the tilted plane, so the lead is in (5.9 degrees at 10 and 32). **A lead beyond square isn't in, and nothing we hold measures it.**
+- Its arithmetic (the 71.4 degrees; the 6.3 degrees) is right.
+- **Nothing is built. Step 7b2g9 (paper) does 630 again with the true ceiling and runs its tests.** 630a's trial of "a barrel hanging 13 degrees less" isn't run: its premise is in doubt.

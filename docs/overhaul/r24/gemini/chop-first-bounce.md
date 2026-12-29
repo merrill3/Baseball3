@@ -178,3 +178,20 @@ WHAT WE ASK
    6. The fielders. Our reading comes from who fields chops. Is anything published on how quickly pitchers and catchers get to choppers and swinging bunts (first step, time to the ball, how far out they field them) that would let us tell a slow ball from a quick fielder?
    7. Which reading here is most likely to mislead us, and what one check would you run first with data like ours?
 ```
+
+## Short form of the answer (pasted by the owner Dec 29, 2026; whole in `answers/2026-12-29-0524-1.md`)
+**What it says**
+1. **Our own table says the fielders, not only the bounce.** With no push the ball is fielded where MLB's is (pitcher 46, 46, 47, 52 ft against 45, 44, 47, 53; catcher 11, 12, 15, 17 against 10, 12, 14, 18), yet our catcher has 47 and 39 of 100 where MLB's has 29 and 25, and hits are a third of MLB's. **So our catcher and pitcher are too quick and too clean on a dead ball.** Three faults by speed, not one: under 45 mph the fielders (and filled-in records); 60 to 95 mph under -45 degrees the height of the bounce.
+2. **The push on ground that dents.** Cross's offset D (the ground's push ahead of the ball's middle) takes (5/7)(D/R)(1 + up) x the downward speed off the forward speed: 21.9 ft/s at 11 mm and 33.8 at 17 mm on our hand example, the same as "no push". Our rows at 11 and 17 mm didn't show that, so our bench didn't test it (the loss is capped at half the forward speed; the push isn't capped). A dent's front wall tilted 10 to 15 degrees is 6 to 10 mm by itself. Loose top dressing shears: grip against topspin .15 to .35, not 1.07 (its guess). Nothing published for a baseball on infield dirt.
+3. **Spin off the bat is likely too high on steep chops.** A ball leaving 70 degrees under the swing's path slides on the bat (it needs friction .35 to .55 or more), so spin falls under the rolling figure; its guess 4,500 to 7,500 rpm, less on weak chops. No published spin for balls hit steeply down.
+4. **.598 is all of the speed out over all of the speed in** (Penn State: no spin, 25 and 35 degrees, 70 and 90 mph), not the share kept upward. Pro fields at 25 degrees: skinned .562, grass .479; lower when steeper (.539 to .474) and faster (.523 to .489).
+5. **The share kept upward falls as the ball comes down harder** (its guess .42 to .48 soft, .30 to .36 hard), and **a steep chop can land on the plate itself** (rubber), which bounces higher: the high chops that are hits at 60 to 95 mph.
+6. **Filled-in records:** balls Savant didn't track get a stock speed and angle, most of them steep weak chops and pop-ups; exact repeats of (speed, angle) show them.
+7. **The fielders:** nothing published on a catcher's or pitcher's times on a chop. Its guesses: the catcher loses .5 to .8 s (out of the crouch, round the batter) and runs 18 to 22 ft/s; the pitcher .35 to .55 s recovering from the pitch.
+8. **The one check first:** hits of 100 by who fielded it (catcher, pitcher, third or first, short or second), by speed, ours beside MLB's; with the repeats screen and a split by where the ball first lands.
+
+**Tested by the architect before anything is built (644b)**
+- **Its reading of our rule is right:** `hop()` in `js/core/ball.js` caps the loss at half the forward speed (`Math.min(loss * up * vh, Math.abs(vr) / 2)`) and doesn't cap the grip's push. Its arithmetic on Cross's offset is right (21.9 and 33.8 ft/s).
+- **Not tested here, for the session:** whether the bench's 11 and 17 mm rows were the coupled rule; hits by who fielded; repeats; the plate.
+- **Against 584:** "a bat does put 6,000 to 9,000 rpm on a chop" was a rolling ball's reckoning; a ball that slides on the bat gets less. Unmeasured either way; 584a's ruling (don't hide the miss in a "stop at -30" form) stands.
+- **Nothing is built. Step 7b2h8 (paper) runs the one check first.** Seeds 561 to 566 stay unspent.
