@@ -33100,3 +33100,183 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
   3. **Still with the owner from 642a: may a runner have a daring of his own.** It picks the arm; without an answer, the arm without it.
   4. **Next, 637a's order: doubled off, both sides at once. Paper only this time: no candidate and no gate until I have read what each count is made of** (642a, ruling 4). Brief `07b2x-doubled-off.md`, report 644; a fresh session, Opus, medium.
 - **Told, for 644:** of ours doubled off in the air after leaving with the pitch, more were stealing than going by any other rule, 3 in 5; MLB's liner at an infielder doubles a man off first because of where he is at contact (Savant's lead and walk) more than how late he turns, 1 in 2; every number a rule needs is measured or in the game, 1 in 3.
+
+## 644. Step 7b2x: runners doubled off after a catch (paper only). **Both sides have a plain cause. In the air: MLB's man on first is running as often as ours (3.0 of 100 such catches), but he gets back on 91 of 100 and ours on 31, because ours never looks up. On liners: our rule for the runner who freezes only looks at balls of 10 degrees and more, and two of three of MLB's come under 10. With that one condition gone and no number changed, our own plays would give 188 a season not running, MLB 190; but that total hides misses that cancel. 🚩 Two numbers are missing, and neither can be read from MLB's outs** (Dec 29, 2026; `claude/r24-07b2x`; nothing in `js/`; `tools/lib/audit/r24-07b2x/`, told first in `plan.md` and `plan-b.md`)
+*Ours: arm `hbfw` (`8044a012`), seeds 631 to 634. MLB: 2024 to 2026, 33,025 balls caught in the air with a man on and under two out, bunts out. "A season" is all of MLB's.*
+
+| Doubled off, a season | MLB (2024, 2025, 2026) | Ours | Gap | Why |
+|---|---|---|---|---|
+| **Liner at an infielder, under 10 degrees** | **133** (123, 140, 137) | **9** | -124 | The freeze asks for 10 to 25 degrees; below that only a stealing runner can be out |
+| Liner at an infielder, 10 to 25 degrees | 70 (57, 65, 88) | 41 | -29 | Ours all turn back about half a second after contact; MLB's are still caught on slow liners |
+| **In the air** (outfielders; infielders over 25 degrees) | **69** (71, 73, 64) | **208** | +138 | All 208 were stealing. He runs until the catch, to within 2 ft of the next base |
+| **All** | **273** (251, 278, 289) | **258** (263, 279, 247, 244) | -15 | |
+
+**The numbers that are missing:** how long after contact the going runner looks up, and how long after contact the other one turns back (and how that moves with the ball's flight).
+
+### 1. The code as it is (`js/core/ball.js`, `caughtBall`, unless named)
+1. **Who is going:** `goers`: `if (!T().BALL.fullGo || g.outs !== 2 || g.balls !== 3 || g.strikes !== 2) return g.steal;`. So `fullGo` sends men with two out only, where a catch ends the inning. **Under two out only a steal sends him.** No hit-and-run, no running on a full count with one out.
+2. How often, balls in play and caught fouls, under two out: stealing on 3.0 of 100 with a man on first, .9 of 100 with a man on second. `fullGo`: 4,762 times off first in four seasons, none under two out.
+3. **He never looks up:** `const sAt = froze ? rn.s0 : Math.min(rn.s0 + rn.run.speed * Math.max(0, tc - rn.run.read), 88);`. Full speed until the catch, up to 88 ft.
+4. **He turns after the catch:** `tBack = froze ? tOff + backTime(rn, sAt, rn.v0) : tc + 0.3 + runTime(sAt, rn.run.speed, 0)`. From full speed he stops in .3 s. On flies he turns from 88 ft.
+5. **The freeze:** `const froze = !rn.going && bb === 'line' && !OUTF[fd.pos];`, and `bbType`: `la < 10 ? 'ground' : la < 25 ? 'line'`. **A liner caught under 10 degrees is "ground", and there a runner who isn't stealing is safe without a race** (0 of 2,403 in four seasons).
+6. When he turns: `Math.min(tc, Math.max(0.15, B.freeze.at[rn.from - 1] + B.freeze.sd * spread(g)))`: .55, 0 and .55 s after contact off first, second, third, give or take .3. Never after the catch, and the same for a hard liner and a soft one.
+7. From where: 16.0 ft off first, 19.7 off second, 17.0 off third (medians), still moving out at 5 ft a second. The way back takes 1.84, 1.98 and 1.88 s.
+8. **The ball:** `tRel + throwTime(..)` or the cover man, whichever is later; or the fielder's own foot: `tSelf = froze ? free.t + 0.1 + runTime(.. - 2, ..)`. **A stealing runner is never beaten by the fielder's own foot.**
+9. Who covers: `COVERS`: first by 1B, 2B, P; second by SS, 2B; third by 3B, SS; not the man who caught it.
+
+### 2. MLB by counts
+**What a count is made of:** the words name the runner "doubled off" or out at the base he left; Retrosheet's codes name the same 818 outs. *That is one scorer's count, not two.* Dropped liners called a "force out" (167) are left out.
+**The names differ:** of balls the words call liners at infielders, 1,086 of 2,228 were under 10 degrees and 123 over 25. Of the 612 such plays with a man doubled off, 398 were under 10, 209 from 10 to 25, 5 over.
+
+| Of 1,000 with a man on that base (error); a season | Off first | Off second | Off third |
+|---|---|---|---|
+| **Liner to an infielder** | **233** (13); 126 | **197** (15); 63 | **106** (21); 16 |
+| ... by year | 213 231 256 | 167 212 211 | 79 94 147 |
+| ... under 10 degrees; 10 to 25 (by angle, not by name) | 328; 156 | 228; 179 | 153; 63 |
+| Liner to an outfielder | 15 (2); 18 | 16 (3); 10 | 0 |
+| ... by year | 16 17 13 | 18 13 18 | 0 0 0 |
+| Fly to an outfielder | 4.1 (.5); 19 | 2.5 (.6); 7 | .4 (.4); 1 |
+| ... by year | 5 4 3 | 3 1 3 | 1 0 0 |
+| Pop to an infielder | 6.1 (1.5); 10 | 1.5 (1.0); 1 | .9 (.9); 0 |
+| ... by year | 4 9 6 | 3 1 0 | 0 3 0 |
+
+**The liner at an infielder:**
+
+| Of 1,000 (error) | P | 1B | 2B | SS | 3B |
+|---|---|---|---|---|---|
+| Off first | 489 (53) | **624** (29) | 182 (18) | 82 (13) | 104 (17) |
+| Off second | 308 (64) | 123 (31) | 229 (35) | 250 (26) | 108 (25) |
+| Off third | 100 (67) | 90 (33) | 57 (21) | 95 (25) | 194 (53) |
+
+- **By his own foot:** 253 of the 615. Off first it is the first baseman: 175 of his 176, near half of all outs there. The rest are nearly all one throw.
+- **Second empty 287, taken 89 (off first):** with second taken the first baseman doesn't hold the runner. Off second it turns round: first taken 271, empty 134.
+- **How far from his bag:** off first 790 within 20 ft, 488 to 35, 338 to 50, 350 to 70, 161 to 90, 96 beyond. Off second 417, 226, 221, 206, 161, 132.
+- **Seconds in the air** *(worked out by our flight; not published)*, off first: 487 under .7 s, 433, 340, 232, 156, 66 past 1.5 s. Off second it hardly falls before 1.5 s (271, 155, 188, 211, 234, 136).
+- **Exit speed:** no slope I can tell once the time is held (1.9 errors). **Outs:** off first 223 with none, 240 with one; off second 153 and 221.
+- **The count:** a full count with one out 361 (57) against 230; with none out 400 (83) against 213. On flies and pops the full count changes nothing (4.9 and 4.9 with one out).
+- **Sprint speed:** 217 209 221 268 257 of 1,000 from slowest to fastest: 1.8 errors with the rest held. **His lead** (Savant's, a runner-season): 1.1 errors.
+- **Between runners:** no more spread than chance: 1.09 times it where chance gives .84 to 1.18 (three chances or more), 1.25 against .78 to 1.25 (five or more). A runner sees about one such ball a season, so a small habit couldn't show.
+- **Tries aren't recorded.** What shows: 19 throws away in three seasons on such liners, and a few reviews. A throw he beats leaves nothing.
+
+🚩 **Whether he was running IS recorded.** Retrosheet's pitch string has a mark, `>`, for a runner going on the pitch. It is on 93 of 100 steals, and on 99.5 of 100 balls in play with a full count and two out.
+
+| Man on first, doubled off, of 100 | MLB, marked going | Ours, stealing | MLB, not marked | Ours, not stealing |
+|---|---|---|---|---|
+| Liner at an infielder | 96 (43 of 45) | 85 (58 of 68), under 25 degrees | 21 | 3 |
+| Pop or fly to an infielder | **14** (20 of 147) | **95** | .2 | 0 |
+| Ball to an outfielder, under 3.5 s in the air | **29** (22 of 76) | **80** | } .4 | 0 |
+| ... 3.5 s and more | **4.8** (23 of 475) | **66** | } | 0 |
+
+- **How often he is going is right already:** 3.04 of 100 (3.16, 2.98, 2.96), ours 2.96.
+- *The mark may miss some on a full count with one out:* it is on about 25 of 100; first to third on singles says he runs on 58 (9). Unmarked runners there make third 28 of 100, against 24 on other counts, so what it misses is small.
+
+### 3. Ours beside
+- **Stealing, 224 of our 258 a season.** On flies and pops he is 88 ft off when it is caught, and the ball beats him by 1.2 to 2.4 s off first where a pop or a high fly is caught, about .2 s on ordinary outfield flies.
+- **Not stealing: 34 a season, all from 10 to 25 degrees.** He is back 2.39 s after contact off first; the ball is there at 3.09. The first baseman's catch misses him by .30 s, second base's by .63, short's by 1.00.
+- **By which number** (the freeze asked under 10 degrees too; seconds each cell would need for MLB's rate, plus is "he should be later"):
+
+| Off first | P | 1B | 2B | SS | 3B |
+|---|---|---|---|---|---|
+| Under 10: MLB, ours, of 1,000 | 443, 765 | 713, 629 | 239, 226 | 98, 31 | 80, 15 |
+| ... seconds | **-.21** | +.16 | +.01 | +.18 | +.21 |
+| 10 to 25: MLB, ours | 600, 633 | 423, 362 | 142, 81 | 39, 5 | 70, 3 |
+| ... seconds | -.03 | +.14 | +.15 | +.28 | +.39 |
+
+- **It is the turn's clock, not his place.** The seconds grow with the ball's flight: off first, .7 s in the air ours would be out on 794 of 1,000 (MLB 483), at 1.2 to 1.5 s on 36 (MLB 139). His place is Savant's to about a foot (.04 s), and the throw's distance is alike. *What could still share the blame: the fielder's hands.*
+
+### 4. The two rules
+**(a) The runner who left with the pitch.** He runs. Some time after contact he looks up. If the ball will be caught he stops, turns and goes back; if it is long in the air he is back well before it. About 1 in 20 never sees it.
+
+| Number | State |
+|---|---|
+| How often he goes | **In the game, and right** (3.0 of 100) |
+| Where he is at contact, his speed | In the game, from the steal's own numbers |
+| **When he looks up** | 🚩 **Missing** |
+| How he judges whether it drops | 🚩 Missing for him; in the game for the man who tags or waits (`read`, `airRead`) |
+| Stopping from full speed, and the turn | A stand-in: .3 s |
+| How often he is caught anyway, by time in the air | **Measured here:** 60 29 9 5 4 of 100 (under 2.5 s, 3.5, 4.5, 5.5, more) |
+
+- **It hardly matters on long flies:** any look up to 1.1 s leaves about 5 or fewer a season there. It decides liners and pops.
+- **Can MLB's plays say?** Only by working back from outs. A look at about 1.1 s gives 23.5 of 100 on infielders' catches (MLB 14), 49 on short ones to the outfield (29); at .9 s 15 and 30, and 1.2 on long ones, where MLB has 4.8. So about .9 s and a few who never look. **That is fitted to the outs, so it is a check for a number from outside, not a measurement.**
+- *Question for outside, not sent:* "A runner on first leaves with the pitch and the batter hits the ball in the air. How long after contact does he look in, how is he taught to do it (which step), and how far has he gone when he stops on a pop, a liner and a long fly? Is there film timing?"
+
+**(b) The liner at an infielder.** Whoever isn't going stops, sees it caught and dives back; whoever has the ball steps on the bag or throws. It holds for any ball caught in the air, **whatever its angle**, down to the lowest.
+
+| Number | State |
+|---|---|
+| Where he is at contact | **Measured** at release off first and second (Savant); the last 2.4 ft are a stand-in (550). **Off third missing** |
+| **When he turns** (`freeze` .55, 0, .55; sd .3) | 🚩 **A stand-in,** fitted in 514 to a total |
+| How the turn moves with the ball's flight | 🚩 **Missing** (none in the game; MLB's outs say there is one) |
+| His way back (.3 s, eight tenths of his speed) | A stand-in |
+| The fielder's feet and arm | In the game, measured for other plays; his hands after a caught liner: a stand-in |
+| His own foot: .1 s and the run to the bag | A stand-in; who does it is right (95 of 100 of ours, MLB 175 of 176) |
+
+- **Start and turn trade off, as in 640, but here the start is measured.** What trades now is the runner's turn against the fielder's hands: an out only says who was first.
+- 🚩 **A reader was built and failed its control, twice** (one repair, told first). On our own plays it read the thrown ball .10 to .15 s off (gate .1 and two errors); the fielder's own foot it read right (+.02 and less). So by the rule MLB wasn't read. *The own-foot half passing says where to look: the first baseman's catch has no throw in it.*
+- *Question for outside, not sent:* "On a line drive at an infielder, how long after contact does a runner off first start back? Is it a fixed reaction, or does he wait to see it caught when the ball is slower? Off second, is he quicker? How far off third is he at contact with the infield back? Is there film timing, including the first baseman's catch and step?"
+
+### 5. What each mend does to the total (our recorded plays worked again; nothing played)
+*Check: with nothing changed the arithmetic gives 225 stealing (noted 224) and 33.5 not (33.8).*
+
+| A season | Liners, not going | Going, at infielders | In the air | All |
+|---|---|---|---|---|
+| Now | 34 | 17 | 208 | **258** |
+| **(a) alone**, looking up at .7 to 1.1 s | 34 | 17 | 10 to 30 | **61 to 81** |
+| **(b) alone**, the angle no longer asked, no number changed | **188** | 17 | 208 | **412** |
+| (b) alone, MLB's own rates on our chances | 215 | 17 | 208 | 439 |
+| **Both**, no freeze number changed, looking up at .7 | 188 | 17 | 10 | **214** |
+| Both, MLB's own rates on our chances | 215 | 17 | 22 | **253** |
+| **MLB** | **190** | 14 | 23, and 47 not marked | **273** |
+
+- 🚩 **188 against 190 is partly luck.** 15 of 27 cells by base, catcher and angle are more than two errors off. Too many: the pitcher's catches (off first 31 a season, his rate would give 18; off second 16, 9). Too few: 10 to 25 degrees off second (short 2.7, 10.7), and nearly every long throw.
+- **We have more such chances:** off first under 10 degrees 332 a season, MLB 266. That is worth about 25 outs, and it is the balls', not the runner's.
+- **MLB's 47 in the air by men not marked** no rule here makes. They strayed or misread it, or the mark missed them. If both mends go in, that is most of what stays short.
+- **The double play he avoids is right:** on grounders, marked men are doubled up on 4.6 of 100 (others 33.7); ours on 1.0 (41.9). Nothing hides there.
+
+### Told and got
+- **Right:** ours going are all stealing; the words' and the codes' counts agree; the first baseman's catch doubles most off first; the rate falls with time in the air; full count with one out 1.6 times, and nothing on flies; no spread beyond chance; tries unrecorded, 6 throws away a season; none of ours under 10 degrees; stealing runners out on 60 or more of 100; the mark in feet within 5 ft; how often he runs on a full count (.58 and .28 by first to third); (a) takes 120 to 200 off; MLB's rates add 150 to 200 (181); a third of the cells off.
+- **Wrong:** stealing on 4 to 7 of 100 (3.0); 35 to 55 of 100 of MLB's under 10 degrees (65); own foot 15 to 35 (41); second and short alike off first (182 and 82); going men out on under 3 of 100 flies and pops (6.5), 5 to 20 on liners to the outfield (23); the reader passes (it failed, twice); **the angle alone adds 45 to 75 (154)**; the look moves flies and pops by under 10 (27, from .3 to 1.1 s); both come to 90 to 150 (214); our liners under 10 degrees 30 to 50 of 100 (56).
+- **The architect's (643a):** more were stealing than going by any other rule, 3 in 5: **yes, all.** Where he is matters more than how late he turns, 1 in 2: **not shown; what I can see points to the turn** (his lead moves nothing I can tell from none, and the miss grows with the ball's flight). Every number is measured or in the game, 1 in 3: **no.**
+
+### Decisions (Claude's defaults)
+- 🚩 **MLB's turn wasn't read once the control had failed twice.** *Why: a gate isn't loosened after it's read.*
+- **"In the air" is by angle and catcher, not by the word liner.** *Why: the words call half of these balls liners under 10 degrees, and ours has no words.*
+- **Only balls in play were fetched from Savant,** not every pitch. *Why: the words sit on the last pitch; the count of doubled off agrees with 637 (273, 272).*
+- **The `>` mark was found after `plan-b.md` was pushed,** so its first reading wasn't told by name. The rates it answers were.
+
+### Not verified
+- Seconds in the air for MLB's balls are our own flight's to Savant's mark.
+- The mark `>` on a ball in play is a scorer's; I tested it only on steals, full counts and first to third.
+- Section 5 leaves the rest of the game as it was played: a new out would change what follows.
+- Our men on second alone are stealing on 1.1 of 100 such catches, MLB's marked on .4. Seen, not looked into.
+- `node tools/test.js` and the browser check weren't run: `js/` is untouched. `gametest 1000 7` passed for the arm.
+
+**What I'd do next (advice):** send the two questions. The angle condition can be mended without either, but not alone: with (a) or not at all.
+
+**To test it:** `HANDOFF.md` in the folder. *(The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.)*
+**Branch:** `claude/r24-07b2x`. No pull request; `docs/plan.md` untouched; none of the five docs changed, so no sync is needed.
+**Prompt for the next session (if the architect agrees):** "Read `CLAUDE.md`, `state.md` 644 and the ruling on it, and `tools/lib/audit/r24-07b2x/HANDOFF.md`. Do the step the ruling names."
+
+### 644a. The architect's ruling on 644: accepted. **Both sides of the doubled-off pair have a plain cause. In the air: MLB's runner is going with the pitch as often as ours (3.0 of 100 catches) and gets back on 91 of 100; ours on 31, because ours never looks up. On liners: our freeze only looks at balls from 10 to 25 degrees, and two thirds of MLB's are under 10. Two numbers are missing (when the going runner looks up; when the other turns back and how that moves with the ball's flight), so no candidate: outside question 20** (Dec 29, 2026)
+- **Ruling: accepted, merged by squash (paper only; nothing in `js/`; seeds 631 to 634 counted; no play text with names).** It found that Retrosheet's pitch string marks a runner going with the pitch, which nobody here knew, and tested the mark before leaning on it. Its reader failed its control twice and MLB's turn was left unread: the rule kept.
+- **Told and got (mine, 643a):** more of ours were stealing than going by any other rule, 3 in 5: **yes, all of them.** His place matters more than his turn, 1 in 2: **no: it points to the turn** (the miss grows with the ball's flight; his lead moves nothing that can be told). Every number measured or in the game, 1 in 3: **no.**
+- **What is measured** (MLB 2024 to 2026, 33,025 balls caught in the air with a man on and under two out; a league-season):
+
+| Doubled off | MLB (by year) | Ours | Why |
+|---|---|---|---|
+| Liner at an infielder, under 10 degrees | 133 (123, 140, 137) | 9 | our freeze doesn't look under 10 |
+| Liner at an infielder, 10 to 25 | 70 (57, 65, 88) | 41 | ours all turn at about half a second; MLB's are caught on slow liners |
+| In the air | 69 (71, 73, 64) | 208 | all 208 were stealing and ran to the catch |
+| All | 273 | 258 | |
+
+  - **The going runner, doubled off of 100 (man on first):** on a pop or fly to an infielder MLB 14, ours 95; to an outfielder under 3.5 s in the air 29 and 80; longer 4.8 and 66. **How often he is going is right already** (3.04 against 2.96 of 100).
+  - **The liner at an infielder, of 1,000, off first:** the first baseman's catch 624 (175 of his 176 by his own foot), the pitcher's 489, second base 182, third 104, short 82. By seconds in the air: 487 under .7 s down to 66 past 1.5 s. A full count with one out, 361 against 230.
+  - **No spread between runners beyond chance** (a runner sees about one such ball a season).
+- **Faults that cancel, found:** the total (258 against 273); and inside the liner mend, 188 against 190 over 15 of 27 cells that are more than two errors off (too many at the pitcher, too few on slow liners and long throws). **A level made of misses that cancel is not a pass: the mend's total is no gate; the cells are.**
+- **A fault of scope in the code, named:** `bbType` calls a ball under 10 degrees "ground" even when it is caught in the air, and there a runner who isn't stealing is safe without a race (0 of 2,403). **Not mended alone** (it would add about 154 a season onto a total that is level).
+- **Ruled:**
+  1. **No candidate.** The look and the turn are missing; working either back from MLB's outs is fitting to them (the session's .9 s for the look is kept as a check for an outside figure, no more).
+  2. **Outside question 20** is written: `docs/overhaul/r24/gemini/runner-reads-ball-in-air.md` (when a runner going with the pitch looks in; when a runner off the bag starts back on a liner, and whether he waits on a slow one; film timings). **Held with 17, 18 and 19.**
+  3. **Three things 644 saw and didn't look into, for the map:** MLB has 47 a season doubled off in the air who weren't marked as going (no rule of ours makes them); our men on second are stealing on 1.1 of 100 such catches against MLB's .4 marked; **we have no hit-and-run and nobody runs on a full count with one out** (MLB's mark is on about 25 of 100 there, and first-to-third on singles says 58).
+  4. **Next, 637a's order: the errors' shape, paper only** (brief `07b2y-errors-shape.md`, report 645; a fresh session, Opus, medium).
+- **Told, for 645:** MLB's errors on grounders rise with how far the fielder went or how hard it was hit more steeply than ours, 3 in 5; the second baseman's surplus is in fumbles, not throws, 3 in 5; MLB's infielders' thrown errors come mostly on plays our clock calls close, 1 in 2; every number a mend needs is measured or in the game, 1 in 2.

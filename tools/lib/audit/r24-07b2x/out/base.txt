@@ -1,0 +1,50 @@
+rows 62737 bunts out 250
+not caught (a force out in the words; the batter reached) 167
+who by words and code agree 1.0
+caught balls, on, under two out 33025 {2024: 10830, 2025: 11090, 2026: 11105}
+off 1 | words doubled off {2024: 163, 2025: 179, 2026: 179} | codes at his own base {2024: 163, 2025: 179, 2026: 179} | both 521 words only 0 codes only 0 | out going on (codes) 48
+   differ, words stripped: []
+off 2 | words doubled off {2024: 74, 2025: 83, 2026: 88} | codes at his own base {2024: 74, 2025: 83, 2026: 88} | both 245 words only 0 codes only 0 | out going on (codes) 70
+   differ, words stripped: []
+off 3 | words doubled off {2024: 14, 2025: 16, 2026: 22} | codes at his own base {2024: 14, 2025: 16, 2026: 22} | both 52 words only 0 codes only 0 | out going on (codes) 96
+   differ, words stripped: []
+y          2024  2025  2026
+kind                       
+fly INF       2     1     1
+fly OF       30    25    24
+liner INF   180   204   228
+liner OF     29    30    27
+pop INF       9    16     9
+
+the three names, doubled-off plays, then all: words by angle
+z          10-25  25-50  <10  >50
+kind                             
+fly INF        0      4    0    0
+fly OF        13     59    0    7
+liner INF    209      5  398    0
+liner OF      70     16    0    0
+pop INF        0     12    0   22
+z          10-25  25-50   <10   >50  none
+kind                                     
+fly INF        0    165     0   411     0
+fly OF      1461  15118     1  2509     3
+liner INF   1017    123  1086     0     2
+liner OF    3902    803     0     0     2
+pop INF        3    467     0  5936     3
+pop OF         0      0     0    13     0
+bb_type    fly_ball  line_drive  popup
+kind                                  
+fly INF         568           0      8
+fly OF        18037        1055      0
+liner INF         0        2228      0
+liner OF          0        4707      0
+pop INF           0           0   6409
+pop OF            0           0     13
+code letter rk         -      F     L     P
+kind                           
+fly INF    0    568     0     8
+fly OF     3  18034  1055     0
+liner INF  0      0  2228     0
+liner OF   0      0  4707     0
+pop INF    0      0     0  6409
+pop OF     0      0     0    13

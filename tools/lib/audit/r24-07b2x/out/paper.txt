@@ -1,0 +1,29 @@
+check, nothing changed: going, as noted 224 a season, worked 225; frozen, as noted 33.8, worked 33.5 (chance of four seasons 2.9)
+now, a season: {'liner_ng': np.float64(33.8), 'liner_g': np.float64(17.0), 'air': np.float64(207.5)} total 258
+MLB, a season (on second the mark can be the other man's): {'liner_ng': np.float64(189.7), 'liner_g': np.float64(13.7), 'air_g': np.float64(22.7), 'air_ng': np.float64(46.7)} total 273
+
+(b) alone: the freeze asked under 10 degrees too, its numbers as they are: +154 a season (off first 91, second 45, third 18); total 412
+    ... and the man back 0.1 s later everywhere: liners, not going 248 a season (MLB 190): off first 135 second 82 third 31
+    ... and the man back 0.2 s later everywhere: liners, not going 319 a season (MLB 190): off first 161 second 118 third 40
+    ... and the man back 0.3 s later everywhere: liners, not going 400 a season (MLB 190): off first 192 second 157 third 50
+    ... and the man back 0.4 s later everywhere: liners, not going 486 a season (MLB 190): off first 227 second 197 third 61
+    ... and the man back 0.5 s later everywhere: liners, not going 571 a season (MLB 190): off first 265 second 233 third 73
+    ... and the man back 0.6 s later everywhere: liners, not going 651 a season (MLB 190): off first 305 second 262 third 85
+    ... and the man back 0.7 s later everywhere: liners, not going 725 a season (MLB 190): off first 346 second 283 third 96
+    ... off second turning as off first (.55 s, not 0), else as it is: 306
+(b) with MLB's own rates on our chances: liners, not going 215 a season (off first 128, second 71, third 17), MLB 190; +181; total 439
+
+(a) alone: the going man looks up L s after contact and turns back (never past the catch); by L: pops and flies to infielders; liners and flies under 3.5 s to outfielders; longer; total in the air; all, a season
+    L 0.3: 2.8 0.6 0.0 | 3.4 | total 54 (-204)
+    L 0.5: 4.1 1.8 0.0 | 6.0 | total 57 (-202)
+    L 0.7: 5.9 3.4 0.6 | 9.9 | total 61 (-198)
+    L 0.9: 8.8 6.8 2.4 | 18.0 | total 69 (-189)
+    L 1.1: 14.0 11.2 5.2 | 30.4 | total 81 (-177)
+    L 1.3: 21.2 15.9 11.8 | 48.9 | total 100 (-159)
+    L 1.5: 30.2 19.5 23.4 | 73.1 | total 124 (-134)
+    L 2.0: 50.7 22.0 66.4 | 139.1 | total 190 (-68)
+    L 2.5: 54.9 22.0 99.9 | 176.8 | total 228 (-31)
+    L 3.0: 56.4 22.0 129.0 | 207.4 | total 258 (-0)
+(a) with MLB's own rates for the marked man, by seconds in the air, on our chances: 22 a season in the air (now 208, MLB 23 marked); -186; total 72
+
+both: the freeze's numbers as they are and L .7: 214; both with MLB's own rates: 253; MLB 273 (of which 47 in the air by men not marked, which no rule here makes)
