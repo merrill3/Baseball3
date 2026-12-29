@@ -31919,7 +31919,6 @@ By seconds to spare, the same reader on both (so its fault is in both; shapes, n
 - The scan of one number is on recorded flies, not played.
 - Where MLB's throws go. How many of the lead's outs are lost because he isn't thrown at: in `hbf` 29 of 4,709 such leads with .4 s or more and a man behind were put out, so at most that many.
 - The replay of the scratch rule was not looked at.
-- `node tools/test.js` was still running when this was written; `js/` is untouched (the last line of this section says how it ended).
 
 **My advice:** the rule from second is near enough to be worth keeping, and it cost no number. Two ways on: (1) ask the outside questions above, then give the right fielder's throw and the man on first each their own measured word; (2) take the runner from second only, leave the man on first holding (117 plays a season), and accept short right field as a known miss of about 22 plays a season. That needs no number, but it still misses "none past 25", so the mark would be the architect's to change.
 
@@ -31928,3 +31927,5 @@ By seconds to spare, the same reader on both (so its fault is in both; shapes, n
 **Branch:** `claude/r24-07b2r7b`. Nothing merged, no pull request, `docs/plan.md` untouched.
 
 **Prompt for the next session (if the architect agrees):** "Read `CLAUDE.md`, `state.md` 635a and 636, and the architect's ruling on 636. Work on a new branch from the work branch. Do only what the ruling names for the runner behind the lead; write what you expect before each part is read; 627 to 630 are read once, hashes first."
+
+**`node tools/test.js`,** run on the branch (`js/` untouched): all tests passed.
