@@ -33304,3 +33304,137 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
   - **647:** with the true ceiling MLB's share over it is larger than 5.7 of 100, 4 in 5; the over balls' low attack angle goes or turns round, 3 in 5; fair balls ask for a lead beyond square to the pull side that grows in front, 3 in 5; that lead makes half or more of the over balls, 2 in 5; at one swing shape four-seamers go over more than slow pitches, 3 in 5.
   - **648:** on balls our catcher fields at 30 to 50 mph, hits of 100 are under half MLB's, 3 in 5; filled-in records are under 5 of 100 chops, 3 in 5; the coupled 17 mm is near "no push", 4 in 5; the plate shows in the high chops' hits, 2 in 5.
   - **649:** the lean on a grounder and the lean on hits, corrected for noise, correlate .4 or more, 1 in 2; with steal tries under .3, 3 in 5; one factor carries over half of what the leans share, 2 in 5.
+
+## 647. Step 7b2g9: the hung bat's ceiling, done again as geometry gives it (paper). **With the ceiling right, 9.2 of 100 touched balls are over it, not 5.7. About half are what our collision already does (the pitch's speed kept along the bat), a quarter to a third more come once the bat's tip leads its travel by the 9 to 11 degrees fair balls' direction asks for, and about 1 in 100 touched is left. The two hangs still don't agree: 13 degrees apart with a square bat, 8 with the led one. How far a real bat leads isn't measured anywhere we can see** (Dec 29, 2026; a cloud session on `claude/r24-07b2g9`; nothing in `js/`; no seasons)
+
+🚩 **Read first**
+- **The ceiling holds on the code** (0: to .0001 of a degree) **and Savant's sign was read right** in 627 and 630 (2). Nothing had to stop.
+- **630's "low attack angle" was made by the cut. Its "13 degrees flatter" was not:** a square bat still needs about 11.
+- **A replay's count is weak evidence.** It takes its places from MLB's own launches, so any form that can reach high gives most of the count back. I lean on what a form *can't* reach at any place on the bat.
+- **Two inputs of 627 came from our own seasons, which this step doesn't play.** Each pitch's fall, lift and speed at the plate are MLB's own here; the bend in flight is the game's written rule. 627's hang came back: .96 .96 .94.
+
+"Over" = launch less asin(sqrt(sin2(climb) + cos2(tilt))). Errors are the larger of the balls' and the three seasons'.
+
+### 0 and 2. The proof and the sign
+- 50,742 drawn swings, 4,001 places each: with nothing kept along the bat no launch passes the ceiling. 42 of 100 of those swings can pass 630's old line.
+- With .714 kept, a middle swing (climb 10, tilt 32) can pass by 9 degrees pointing 10 to the pull side, 2 pointing straight, and falls 5 short pointing 10 the other way. A fast four-seamer reaches 3 higher than a curve.
+- Pulled homers have a negative attack direction in 96.5 to 98.8 of 100, both hands, each year; homers the other way in 2 to 5.
+
+### 1. MLB over the true ceiling
+| Of 100 touched, 2024 2025 2026 (error) | by 0 | by 5 | by 10 |
+|---|---|---|---|
+| all | 9.1 9.1 9.4 (.10) | 5.7 5.8 6.0 (.08) | 3.3 3.2 3.4 (.06) |
+| fouls | 13.5 13.7 14.0 | 8.5 8.7 8.9 | 4.7 4.6 5.0 |
+| fair | 5.0 4.8 5.2 | 3.2 3.2 3.4 | 1.9 1.9 2.0 |
+| 630's line | 5.7 | 2.6 | 1.0 |
+
+- **Bigger than 630 wrote.** Only 40 of 100 balls over by 5 here were over by 5 there. Fouls are 71 of 100 of them.
+- **Their attack angle is higher, not lower:** 10.9 against 8.4 for like undercut balls. By fifths of climb, over by 5: 1.1 5.3 8.3 8.7 5.8.
+- How far past, 5 to 95: .6 1.3 3.3 **7.2** 12.4 17.5 20.7.
+- **Where, over by 5:** pointing (to -16 -8 -1 6 14 22, past) .1 1.2 5.6 10.0 10.4 8.5 5.6; side, away to in, 2.1 3.7 5.8 7.9 8.3; depth .1 1.4 6.4 9.4 6.8 3.8; tilt by fifths 3.2 5.1 6.2 7.0 7.8; four-seam 7.7, sinker 3.8, cutter 6.5, slider 6.1, curve 3.1, change 4.4; height most at 2.7 to 3.2 ft (7.1).
+- **Struck, still:** a mph of bat is worth +.60 +.69 +.67, a mph of pitch +.26 +.25 +.20 (630: .14).
+- **Launch's tail falls** .59 a degree of tilt at the 95th, .39 at the 99th; the ceiling itself falls 1.0.
+
+**The collision with MLB's swings in** ("out of reach" = MLB's balls more than 5 past the highest launch that form gives that very swing, at any place; beside it what the tracker's errors alone would make):
+| | over by 0 5 10 | out of reach (errors alone) | tail falls 95th 99th |
+|---|---|---|---|
+| **MLB** | **9.3 5.9 3.3** | | **.59 .40** |
+| square, .714 kept | 6.4 3.2 1.3 | 7.4 (.8) | .93 .71 |
+| square, nothing kept | 2.7 .0 .0 | | 1.03 1.14 |
+| square, 5 / 8 / 13 flatter | 4.8 / 5.4 / 5.8 by 5 | 2.5 (.6) / 1.0 (.4) / .3 (.2) | .83 / .76 / .62 at the 95th |
+| **led 9, in the plane** | 8.4 5.1 2.6 | 1.9 (.6) | .75 .53 |
+| **led, with depth and side, in the plane** | 8.6 5.2 2.6 | 1.5 (.7) | .73 .54 |
+| **the same round the vertical** | 8.4 4.8 2.2 | 2.2 (.5) | .84 .66 |
+
+*(The 2.7 over by 0 with nothing kept is Savant's whole degrees.)*
+
+**The hang the tail asks now:** about 11 degrees less with a square bat, 3 to 6 less with the led one.
+
+### 3. Fair balls' direction, and the lead
+- **627 stands with hits tracked:** r .868 .866 .868 (a level bat .70; pointing alone .69), as written .856 .862 .864; hang asked .96 .96 .94. The middle is +15.4 (627: +13). Only pairs alone on their key are used: 61 of 100 low balls (outs 66, hits 50).
+- **Left over (MLB less the model), by fifths, to the pull side:** inside -4.6 -1.7 -.2 +1.6 **+5.2**; further in front +1.6 to **-2.2**; tan(climb) x tan(hang) +2.9 to **-1.9**; four-seam +1.1, slider -1.2, change -1.9 (errors .1). **The answer said depth and tan x tan would raise it; they lower it. Inside raises it, by twice what I told.**
+- **The lead, fitted on odd days, judged on even** (gain per 1,000 against the square bat with its own middle):
+| | gain | words |
+|---|---|---|
+| a lead, no middle, in the plane | -1 -8 +1 | 9.0 9.1 9.3 |
+| with depth and side | **+35 +27 +38** | 9.2, -1.8 for 10 in more in front, +3.5 a foot inside |
+| the same round the vertical | **+46 +37 +45** | 11.3, -2.0, +4.9 |
+| that with a middle too | +47 +43 +46 | the middle takes most of `a` back |
+
+- 🚩 **Direction alone can't tell a lead from our plain middle.** Made-up worlds put them only 8 to 12 per 1,000 apart, and MLB sits between. Left free, the in-plane fit prefers the middle (+45, lead near 0). **It's the high balls that speak for the lead:** they weren't in the fit, and the middle does nothing for them.
+- **Does it make the over balls too? Mostly.** Out of reach falls from 7.4 to 1.5 to 2.2. By pointing, over by 5: 0 .2 3.3 9.4 10.4 8.8 5.6 (MLB 0 1.2 5.7 10.4 10.2 8.5 5.7; square 0 0 0 2.2 9.5 9.2 6.3). By side 1.8 3.4 5.0 6.3 8.7 (MLB 2.0 3.9 5.8 7.9 8.4). Fouls 68 of 100 of them (72). The tail's fall goes a little over half way.
+- **Controls:** made-up balls from a square bat, read by the led one, gain .5 at "by 5" for nothing (I told .3 at most). Made-up balls from the led bat are out of a square bat's reach on 5.6 to 6.3 of 100, near MLB's 7.4. The tracker's errors doubled make 3.2.
+
+### 4. The pitch's speed at one swing shape: the lift is real
+Four-seamers of 95 up (93,000) against breaking and off-speed at 78 to 83 (57,000), inside cells:
+| | over by 5 | launch less ceiling, 99th, fast less slow, by year |
+|---|---|---|
+| **MLB** | 9.3 ; 5.8 | **+2.9 +3.5 +3.3** |
+| square, .714 kept | 4.6 ; 2.7 | +3.5 +3.3 +3.3 |
+| nothing kept, 8 flatter | 7.5 ; 5.6 | **+.1 +.1 +.1** |
+| led, plane / vertical | 6.8 ; 4.5 / 6.5 ; 4.0 | +3.5 / +3.6 |
+
+- **A ceiling from the bat's shape alone is out.** *This shows speed is kept along the bat; by itself it doesn't show the lead.*
+- The share over is a softer witness: fast pitches are met further under, so even "nothing kept" gives a gap.
+- **Not explained:** on balls launched 30 up, a mph more of downward speed costs MLB .6 of a degree; every form says about .1.
+
+### 5. Inside against outside at one depth and direction
+- Of balls near the ceiling, those over by 5: inside 32, middle 26; inside 30, outside 19. Square gives 16 and 16, 14 and 12; **led gives 27 and 22, 25 and 17: most of the gap without any taper.**
+- Undercut balls inside keep 6.5 to 7 points of 100 less speed. *That is what a taper would do, and what any ball nearer the hands would do.*
+- **The hang asked by early inside fair balls doesn't fall:** 1.00 1.00 .95 (all balls .96). A barrel that flattens late, out in front, isn't in the direction. (Late and inside asks .89.)
+
+### 6. Fair against foul
+- 99th less the ceiling, by tilt: fair +7 to +22, fouls +10 to +23. The 99th falls .40 a degree for fair, .41 for fouls. **Not a fault of short foul tracks.**
+- **Can't be told:** Savant's launch never passes 90 (0 of 659,000) and fouls carry no place, so a ball fouled straight back at 65 reads as one straight up and forward. 11 to 12 of 100 fouls have no launch at all.
+
+### 7. The verdict
+**Of MLB's 5.9 in 100 over by 5:**
+| Cause | Makes |
+|---|---|
+| (d) the pitch's speed kept along a square bat (already in the collision) | 3.2 |
+| (d) the bat ahead of square | 1.3 to 2.0 more (the high end counts what the reading gives for nothing) |
+| (c) the reading: the tracker's errors in the bat | none in the count; .5 to .8 of the balls out of reach. *Launch's own error isn't known* |
+| (b) taper and thin contact | *not measured;* what is left inside, over what is left in the middle, is worth .3 at most |
+| (a) a barrel flatter than its plane | not needed for more than what is left, **and direction is against it** |
+| Left | .7 to 1.1 |
+
+**The contradiction, before and after** (degrees flatter than Savant's tilt; minus is steeper):
+| | high balls ask | direction asks, by year | apart |
+|---|---|---|---|
+| square, our middle | about 11 | -1.6 -1.3 -2.0 | 13 |
+| led, in the plane | about 3 | -5.3 -5.4 -6.0 | 8 |
+| led, round the vertical | about 6 | -2.3 -1.9 -2.3 | 8 |
+
+**What a build would need**
+| Number | Where it stands |
+|---|---|
+| Hang by swing | measured (627) |
+| Speed kept along the bat | **that some is kept: measured** (part 4). The .714: in our collision, *a stand-in*; it gives MLB's +3.2 as +3.4 |
+| The lead's size | *a stand-in,* 9.2 (plane) or 11.3 (vertical) by direction, .2 between years; **the bat itself: missing** |
+| The lead by side and depth | *a stand-in,* +3.5 or +4.9 a foot, -1.8 or -2.0 for 10 in (.1 between years) |
+| In the plane or round the vertical | **missing:** direction likes the vertical by 10 per 1,000, the high balls the plane |
+| The barrel's own hang against its plane | **missing** |
+| The taper's part | **missing** |
+
+**Written, not sent:** `docs/overhaul/r24/gemini/bat-ahead-of-square.md`.
+
+### What could cancel
+- A lead of 9 in the plane also flattens the barrel by about 2, and that helps the high balls.
+- The lead against the hang: with the lead in, direction asks for 1.08 of Savant's hang, not .96.
+- A ball a form can't reach is put at its peak, so forms short of reach look better in the count than they are.
+- A lead that shrinks with depth may partly be the tracker's error in pointing: made-up worlds read +1.1 for 10 in where there was none, so the true fall may be nearer -3.
+
+### Told and got
+- **Held:** the ceiling; the sign; larger, not smaller; by 5 and by 10; fouls against fair; the climb's drop gone; the 95th's fall; the square bat's part of the count; the lead's size; fast over slow; the led bat's rows in part 4; the tracker doubled under 4; fair as foul.
+- **Missed:** over by 0 told 10 to 14 (9.2); the climb's top fifth falls again; the square bat's reach told 3 to 8 (9); **the hang asked told 2 to 7 less (11);** r with tracked balls (.011 up, told .01); depth and tan x tan (wrong way); inside (twice as much); the lead told a quarter to a half of what's missing (about 60 to 75 of 100); launch for a mph of pitch (.04, told .05 up); undercut speed inside (.07, told .02 to .05); early inside hang (.98, told .95 at most); the control's .3 (.5); direction's price for 3 flatter (17 to 23, told 2 to 15).
+
+### Decisions (Claude's defaults)
+1. MLB's own pitch flight instead of our seasons' averages, to play none. 2. Only low balls whose tracked pair is alone; the written reading run beside. 3. The lead tried two ways, since nothing says which. 4. The lead fitted with no middle, so that it has to earn the middle's place; freed beside. 5. "Out of reach at any place" added as the main witness. 6. Three follow-ups beyond the brief (what's left by place, the controls, the hang asked twice), each told and pushed first.
+
+### Not verified
+The bat's own angle, by anything. The tracker's errors (3.8, 3.6, 3.1) are our working gates'; the tilt's is taken as 0. Balls with no launch. Exit speed of the led collision. The bat's speed along itself is given to the ball at .286, unmeasured. `node tools/test.js` not run (nothing in `js/` or `tools/tests` changed).
+
+### Next (for a ruling)
+The bat isn't ready to build: the lead is a stand-in and the two hangs are 8 apart. I'd send the outside question; one measured lead settles most of the table above. No sheet; every gate is **not** reached at once.
+
+Files: `tools/lib/audit/r24-07b2g9/` (`plan.md`; `lib9.py`, `ceil0.py`, `sign2.py`, `prep9.py`, `over9.py`, `dir9.py`, `model9.py`, `speed9.py`, `side9.py`, `left9.py`, `flat9.py`; `out/`). Data as in 627's hand-off, plus `r24-07b2f/fetch.sh oaa` and `prep9.py`. `out/side9-hang.txt` holds part 5's hang.
