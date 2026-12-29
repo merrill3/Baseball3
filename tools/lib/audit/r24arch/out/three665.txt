@@ -1,0 +1,15 @@
+low balls 154172
+by exit speed: balls of 100; of 100 in the band: infield out or other, infield hit, through; infield hits of 1,000 low balls
+  under 75  21.3 |  87.4  10.8   1.8 |  23.0
+  75-85     16.1 |  86.0   7.0   7.0 |  11.2
+  85-95     23.4 |  76.6   6.0  17.5 |  14.0
+  95-105    30.1 |  62.2   5.9  31.8 |  17.9
+  105 up     9.1 |  49.5   5.2  45.3 |   4.7
+  all: infield hits 70.8 of 1,000; through 193.2
+by launch: balls of 100; through of 100; infield hits of 100
+   -99 to  -5   54.0 |   6.0 |   7.8
+    -5 to   0   13.8 |  21.7 |   6.0
+     0 to   3    9.1 |  31.3 |   5.9
+     3 to   5    6.5 |  37.0 |   6.7
+     5 to   8    9.8 |  43.6 |   6.9
+     8 to  10    6.8 |  52.5 |   5.5

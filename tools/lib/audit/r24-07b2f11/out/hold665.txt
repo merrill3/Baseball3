@@ -1,0 +1,20 @@
+chance of not holding it (of 100) that would bring legs that lose nothing, at MLB's place, to MLB's through; seconds to spare there 10 50 90; what BALL.quick lets by there today, of 100 (all it loses)
+  under 3 degrees
+   <75     0-3 ft: MLB  0.2 legs  0.1 need   0.1 (0.70 1.85 3.33)  0.7 | 3-6 ft: MLB  0.2 legs  0.1 need   0.2 (0.64 1.80 3.35)  0.7 | 6-10 ft: MLB  0.3 legs  0.1 need   0.2 (0.56 1.72 3.35)  0.6 | 10-15 ft: MLB  0.5 legs  0.2 need   0.3 (0.41 1.56 3.34)  0.5
+   75-85   0-3 ft: MLB  1.0 legs  0.8 need   0.3 (0.37 1.25 2.10)  1.8 | 3-6 ft: MLB  1.1 legs  0.8 need   0.3 (0.31 1.21 2.07)  1.8 | 6-10 ft: MLB  1.7 legs  1.2 need   0.5 (0.21 1.08 2.01)  1.6 | 10-15 ft: MLB  3.0 legs  1.8 need   1.2 (0.09 0.87 1.85)  1.3
+   85-95   0-3 ft: MLB  3.2 legs  3.1 need   0.1 (0.15 1.00 1.74)  3.3 | 3-6 ft: MLB  3.4 legs  3.7 need  -0.3 (0.10 0.93 1.71)  3.1 | 6-10 ft: MLB  5.7 legs  5.0 need   0.7 (-0.00 0.84 1.69)  2.8 | 10-15 ft: MLB 10.5 legs  7.9 need   2.8 (-0.15 0.58 1.53)  2.2
+   95-105  0-3 ft: MLB  6.5 legs  7.0 need  -0.5 (-0.05 0.76 1.49)  4.7 | 3-6 ft: MLB  7.2 legs  7.7 need  -0.6 (-0.09 0.73 1.47)  4.6 | 6-10 ft: MLB 12.0 legs 12.1 need  -0.1 (-0.33 0.57 1.40)  4.2 | 10-15 ft: MLB 22.4 legs 20.1 need   2.9 (-9.00 0.29 1.21)  3.1
+   105+    0-3 ft: MLB  8.5 legs  9.4 need  -1.0 (-0.10 0.62 1.28)  6.1 | 3-6 ft: MLB 11.5 legs 11.0 need   0.5 (-0.19 0.64 1.30)  5.7 | 6-10 ft: MLB 18.0 legs 19.9 need  -2.4 (-9.00 0.38 1.23)  5.1 | 10-15 ft: MLB 33.8 legs 32.9 need   1.2 (-9.00 0.08 1.04)  3.6
+  3 to 10
+   <75     0-3 ft: MLB  2.7 legs  1.7 need   1.1 (0.25 1.20 2.16)  2.5 | 3-6 ft: MLB  2.8 legs  2.0 need   0.8 (0.31 1.18 2.19)  2.4 | 6-10 ft: MLB  4.8 legs  1.8 need   3.1 (0.14 1.13 2.11)  2.0 | 10-15 ft: MLB  7.7 legs  3.2 need   4.6 (0.05 0.89 1.93)  1.7
+   75-85   0-3 ft: MLB  5.4 legs  7.4 need  -2.1 (0.03 0.83 1.54)  4.5 | 3-6 ft: MLB  7.2 legs  7.8 need  -0.6 (-0.06 0.78 1.54)  4.6 | 6-10 ft: MLB 11.7 legs 12.3 need  -0.8 (-0.24 0.59 1.42)  4.1 | 10-15 ft: MLB 21.7 legs 18.6 need   3.8 (-9.00 0.33 1.31)  3.1
+   85-95   0-3 ft: MLB 13.8 legs 16.9 need  -3.6 (-9.00 0.55 1.24)  6.7 | 3-6 ft: MLB 16.2 legs 18.3 need  -2.6 (-9.00 0.47 1.22)  6.4 | 6-10 ft: MLB 27.7 legs 24.7 need   4.0 (-9.00 0.28 1.12)  5.9 | 10-15 ft: MLB 43.9 legs 37.0 need  11.1 (-9.00 0.04 0.96)  4.2
+   95-105  0-3 ft: MLB 25.3 legs 23.9 need   1.8 (-9.00 0.31 1.00)  8.3 | 3-6 ft: MLB 27.9 legs 27.1 need   1.2 (-9.00 0.25 1.01)  7.8 | 6-10 ft: MLB 38.8 legs 36.9 need   3.0 (-9.00 0.08 0.93)  6.5 | 10-15 ft: MLB 61.4 legs 52.4 need  18.9 (-9.00 -0.22 0.76)  4.4
+   105+    0-3 ft: MLB 34.0 legs 28.1 need   8.2 (-9.00 0.20 0.91)  8.5 | 3-6 ft: MLB 36.6 legs 31.6 need   7.4 (-9.00 0.14 0.89)  8.1 | 6-10 ft: MLB 49.8 legs 42.6 need  12.5 (-9.00 -0.07 0.87)  6.5 | 10-15 ft: MLB 70.5 legs 61.2 need  24.0 (-9.00 -9.00 0.60)  4.0
+one smooth chance: logit = -5.85 -0.39 per 10 mph over 90 -1.36 per second to spare; misfit 28.6 over 15 boxes less 3
+   of 100, at 70 80 90 100 110 mph; and err's fumble (an error, the infield keeps the ball) short, third
+   0.0 s to spare:    0.6   0.4   0.3   0.2   0.1
+   0.2 s to spare:    0.5   0.3   0.2   0.1   0.1
+   0.4 s to spare:    0.4   0.2   0.2   0.1   0.1
+   0.8 s to spare:    0.2   0.1   0.1   0.1   0.0
+   err: short   1.3   1.5   1.6   1.7   1.7 ; third   1.8   2.0   2.2   2.3   2.3
