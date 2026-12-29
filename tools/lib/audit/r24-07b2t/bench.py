@@ -3,8 +3,10 @@
 import sys,os; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H+'/../r24-07b2r5b']
 from hits import *
 P9=dict(P0,one=True,ramp=(30.,120.,.45),tau=.74,eff=1.,turn=.33,rel=0.); IF={'1B':(74.7,.65),'3B':(84.,.75),'SS':(83.5,.67),'C':(80.,.72)}; POSA={7:86.6,8:87.,9:89.}; TAG=.12; ERR=.2; DZ=np.hypot(.2,.12)
+# switches for sens.py, all off in the told form: lk3 luck on a caught fly's throw to second or third; cmp the outfielder gives the lead up when the throw behind is the closer by X; nowt the lead's going doesn't weigh how cleanly it was had; hask C is over the game's own ask on hits, by outs
+OPT=dict(lk3=0.,cmp=False,nowt=False,hask=False)
 G9=np.linspace(-2.4,2.4,9); W9=np.exp(-G9*G9/2); W9/=W9.sum(); SDL=.07
-_m=np.linspace(-9,9,3601); O_={u:(1/(1+np.exp(np.clip((_m[:,None]+u*G2[None])/SDL,-60,60))))@W2 for u in (0.,.34)}
+_m=np.linspace(-9,9,3601); O_={u:(1/(1+np.exp(np.clip((_m[:,None]+u*G2[None])/SDL,-60,60))))@W2 for u in (0.,.34,.72)}
 def outp(m,u): return np.interp(m,_m,O_[u])   # the chance a runner with m seconds to spare is put out, luck u unseen
 B4=np.array([0.,0.]); BP={2:np.array([0,127.28]),3:np.array([-63.64,63.64]),4:B4}
 def geom(d,b):   # from where he has it (x yy; stood sx sy) to base b: feet, share of the turn
@@ -31,12 +33,12 @@ def flies(F1,at=50.,noise=0.,rg=None):   # precomputed seconds to spare (his own
 GAPF=lambda la:np.interp(la,[20,25,30,35,40,50],[7,5,4,4,3,3])
 def core(p,f,ulead,ubeh,sc,wz):   # f: ml mls md mds k ks th ths; arrays n x nodes. wz: weight of each node (the lead went). Returns joint chances given the node
     X,E,C,D,T=p; z=sc[:,None]*G9[None]; ml=f['ml'][:,None]+z; k=f['k'][:,None]+z+T; ks=f['ks'][:,None]+z+T; th=f['th'][:,None]+z; md=f['md'][:,None]+f['zd'][:,None]*G9[None]; mds=f['mds'][:,None]+f['zd'][:,None]*G9[None]
-    up=F((ml-X)/max(E,1e-3)); ga=F((mds-C)/ERR); gh=np.maximum(ga,F((ks-D-C)/ERR)); cut=k<ml; u=.34
-    od=lambda m:np.where(ubeh[:,None]>0,outp(m,.34),outp(m,0.)); ol=np.where(ulead[:,None]>0,outp(ml,.34),outp(ml,0.))
+    up=F((ml-X-(np.maximum(md,-9) if OPT['cmp'] else 0.))/max(E,1e-3)); C=C+f['ca'][:,None] if 'ca' in f and OPT['hask'] else C; ga=F((mds-C)/ERR); gh=np.maximum(ga,F((ks-D-C)/ERR)); cut=k<ml; u=.34
+    od=lambda m:np.where(ubeh[:,None]>0,outp(m,.34),outp(m,OPT['lk3'])); ol=np.where(ulead[:,None]>0,outp(ml,.34),outp(ml,0.))
     j=lambda d:np.where(cut,outp(k-d,u),outp(th-d,u)); oh=ga*j(0.)+(gh-ga)*j(D)
     return dict(up=up,ga=ga,gh=gh,cut=cut,ol=np.where(cut,0.,ol),o3=ga*od(md),oh=oh,raw=ol)
 def fly(p,f,cond=True):   # given the lead went and made it: he goes; he goes and is out; and the lead's own (went; out if thrown at always; out under the rule)
-    a={k:f[k].values for k in ('ml','mls','md','mds','k','ks','th','ths')}; a['zd']=np.zeros(len(f)); wl=F((f.mls.values[:,None]+f.sc.values[:,None]*G9[None]-f.askl.values[:,None])/ERR); c=core(p,a,f.ul.values,np.zeros(len(f)),f.sc.values,None); w=W9[None]*wl; sf=(1-c['up'])*(1-c['ol']); den=(w*(c['up']+sf)).sum(1)
+    a={k:f[k].values for k in ('ml','mls','md','mds','k','ks','th','ths')}; a['zd']=np.zeros(len(f)); wl=F((f.mls.values[:,None]+f.sc.values[:,None]*G9[None]-f.askl.values[:,None])/ERR); wl=np.ones_like(wl) if OPT['nowt'] else wl; c=core(p,a,f.ul.values,np.zeros(len(f)),f.sc.values,None); w=W9[None]*wl; sf=(1-c['up'])*(1-c['ol']); den=(w*(c['up']+sf)).sum(1)
     go=(w*(c['up']*c['ga']+sf*c['gh'])).sum(1)/den; o=(w*(c['up']*c['o3']+sf*c['oh'])).sum(1)/den; L=w.sum(1); return dict(go=go,o=o,lead=L,lo0=(w*c['raw']).sum(1),lo=(w*(1-c['up'])*c['ol']).sum(1),up=(w*c['up']).sum(1)/L,cut=(w*(1-c['up'])*c['cut']).sum(1)/L)
 R84={'b2':[.4167,.8523],'b3':[3.0811,3.0000]}
 def hits_(F2,at=50.,draws=12):   # singles with first and second taken: a row a toss
@@ -51,8 +53,8 @@ def hits_(F2,at=50.,draws=12):   # singles with first and second taken: a row a 
     c=h.copy(); c['kind']='b2'; c['frm']=0; c['to']=2; c['v']=c.vb; bt=run(c,P9); f['bk']=rel+thrown(c1,f.arm.values)+thrown(c22,ca)+TAG-bt; f['b3']=pk+tb+thrown(Db,f.arm.values)+TAG+IF['3B'][1]+thrown(np.full(len(f),127.28),IF['3B'][0]) +TAG-bt
     f['askl']=np.where(f.outs==2,DZ*-.202,DZ*np.where(f.outs==1,.674,1.476)+.11); f['u'],f['inv']=(None,None) if False else (0,np.unique(f.id.values,return_inverse=True)[1]); f['w']/=np.bincount(f.inv,f.w.values)[f.inv.values]; return f
 def hit(p,f):   # a play: he is on third or further or was put out (go), out, the lead went, both moved up safe, and the batter took second then
-    a={k:f[k].values for k in ('ml','mls','md','mds','k','ks','th','ths')}; n=len(f); sc=np.full(n,.72); a['zd']=sc; wl=F((f.mls.values[:,None]+sc[:,None]*G9[None]-f.askl.values[:,None])/ERR); c=core(p,a,np.ones(n),np.ones(n),sc,None); w=W9[None]*wl; X,E,C,D,T=p; sl=1-c['ol']
+    a={k:f[k].values for k in ('ml','mls','md','mds','k','ks','th','ths')}; n=len(f); sc=np.full(n,.72); a['zd']=sc; a['ca']=np.where(f.outs==2,DZ*1.282+.18,DZ*.613+.3)-.3; wl=F((f.mls.values[:,None]+sc[:,None]*G9[None]-f.askl.values[:,None])/ERR); c=core(p,a,np.ones(n),np.ones(n),sc,None); w=W9[None]*wl; X,E,C,D,T=p; sl=1-c['ol']
     go=(w*(c['up']*c['ga']+(1-c['up'])*c['gh'])).sum(1); o=(w*(c['up']*c['o3']+(1-c['up'])*c['oh'])).sum(1); z=sc[:,None]*G9[None]; gb=F((f.bk.values[:,None]+z+T-D-C)/ERR); g3=F((f.b3.values[:,None]+z-D-C)/ERR)
-    both_=w*(c['up']*(c['ga']-c['o3'])+(1-c['up'])*sl*(c['gh']-c['oh'])); bs=w*(c['up']*(c['ga']-c['o3'])*g3+(1-c['up'])*sl*(c['gh']-c['oh'])*gb); inv=f.inv.values; W=f.w.values; s=lambda v:np.bincount(inv,W*v); return dict(go=s(go),o=s(o),lead=s(w.sum(1)),both=s(both_.sum(1)),bat=s(bs.sum(1)),lo0=s((w*c['raw']).sum(1)),lo=s((w*(1-c['up'])*c['ol']).sum(1)),up=s((w*c['up']).sum(1)),cut=s((w*(1-c['up'])*c['cut']).sum(1)))
+    both_=w*(c['up']*(c['ga']-c['o3'])+(1-c['up'])*sl*(c['gh']-c['oh'])); bs=w*(c['up']*(c['ga']-c['o3'])*g3+(1-c['up'])*sl*(c['gh']-c['oh'])*gb); inv=f.inv.values; W=f.w.values; s=lambda v:np.bincount(inv,W*v); sc_=c['up']+(1-c['up'])*sl; mg=(w*(c['up']*c['ga']+(1-c['up'])*sl*c['gh'])).sum(1); mo=(w*(c['up']*c['o3']+(1-c['up'])*sl*c['oh'])).sum(1); md_=s((w*sc_).sum(1)); return dict(cgo=s(mg)/md_,co=s(mo)/md_,cbat=s(bs.sum(1))/np.maximum(1e-9,s(both_.sum(1))),go=s(go),o=s(o),lead=s(w.sum(1)),both=s(both_.sum(1)),bat=s(bs.sum(1)),lo0=s((w*c['raw']).sum(1)),lo=s((w*(1-c['up'])*c['ol']).sum(1)),up=s((w*c['up']).sum(1)),cut=s((w*(1-c['up'])*c['cut']).sum(1)))
 def rule636(f):   # 636's rule on the same bench, nothing fitted: thrown behind him at .4 s or more to spare, known exactly; else he has until it is sent on from the lead's base; his ask the game's own
     z=f.sc.values[:,None]*G9[None]; ml=f.ml.values[:,None]+z; wl=W9[None]*F((f.mls.values[:,None]+z-f.askl.values[:,None])/ERR); past=ml>=.4; b2=f.frm.values==1; ask=np.where(b2,DZ*.583,DZ*np.where(f.outs==0,.613,1.282)+.15+.17*(f.outs==1))[:,None]; g=np.where(past,F((f.mds.values[:,None]-ask)/ERR),F((f.ths.values[:,None]+z-ask)/ERR)); s=np.where(past,1.,1-outp(ml,.34)); o=np.where(past,outp(f.md.values[:,None]+0*z,0.),outp(f.th.values[:,None]+z,.34)); d=(wl*s).sum(1); return (wl*s*g).sum(1)/d,(wl*s*g*o).sum(1)/d

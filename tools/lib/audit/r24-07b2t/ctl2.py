@@ -1,0 +1,6 @@
+# 7b2t: is the singles' bench at fault? The man on first, second taken, under the GAME'S rule (a throw straight at third, his own ask by outs; he can't go if the lead stops), beside the game's own seasons as 637b counted them (hbf, in the air: 21 and 44 of 100).   python3 -I -W ignore ctl2.py > out/ctl2.txt
+import sys,os; sys.path[:0]=[os.path.dirname(os.path.abspath(__file__))]
+from fitlib import *
+A=Data((2024,2025)); h=A.h; z=.72*G9[None]; wl=F((h.mls.values[:,None]+z-h.askl.values[:,None])/ERR); ask=np.where(h.outs==2,DZ*1.282+.18,DZ*.613+.3)[:,None]; g=(W9[None]*wl*F((h.mds.values[:,None]+z-ask)/ERR)).sum(1); G=np.bincount(h.inv,h.w*g); L=np.bincount(h.inv,h.w*(W9[None]*wl).sum(1)); s=A.S1; e=A.o2; ld=((e.e2==4)|(e.e2==0)).values
+for n,k in (('under two out',s.outs<2),('two out, no full count',(s.outs==2)&(s.full==0))):
+    for t,q in (('in the air',s.la>=9.5),('on the ground',s.la<9.5)): j=(k&q).values; print('  %-23s %-14s he goes: the bench under the game\'s rule %.1f, MLB 24-25 %.1f [%d] | the lead goes home: %.1f, %.1f | where the lead went, he goes: %.1f, %.1f'%(n,t,100*G[j].mean(),100*A.go2[j].mean(),j.sum(),100*L[j].mean(),100*ld[j].mean(),100*G[j].sum()/L[j].sum(),100*A.go2[j&ld].mean()))

@@ -13,7 +13,8 @@ def cells(f,S1,sing=None):   # name -> (kind, rows)
         for i,n in FLD: o.append(('single, %s, %s'%(t,n),1,((S1.outs==2)==bool(tw)).values&(S1.pos0==i).values&~((S1.full==1)&(S1.outs==2)).values))
     return o
 class Data:
-    def __init__(s,ys,at=50.,noise=0.,seed=0,out='out2425.pkl',hold=False,draws=4):
+    def __init__(s,ys,at=50.,noise=0.,seed=0,out='out2425.pkl',hold=False,draws=4,cond=True):
+        s.cond=cond   # singles: only those where the lead scored (the mend after ctl2.txt: under two out in the air the bench sends the lead home on 58 of 100 where MLB does on 46)
         F1,F2=pd.read_pickle(D_+'cov.pkl'); F1=F1[F1.y.isin(ys)&(F1.st!='full, from 1st')].reset_index(drop=True); F2=F2[F2.y.isin(ys)].reset_index(drop=True); F2=F2.assign(pos0=F2.pos)
         if not hold: O1,O2=pd.read_pickle(D_+out); O1,O2=O1.set_index('id').drop(columns='y'),O2.set_index('id').drop(columns='y'); s.o1=O1.loc[F1.id]
         f=flies(F1,at,noise,np.random.default_rng(seed)); s.all=f
@@ -21,9 +22,10 @@ class Data:
         s.f=f; s.h=hits_(F2.drop(columns='pos0'),at,draws); u=np.unique(s.h.id.values); s.S1=F2.set_index('id').loc[u].reset_index()
         if not hold: q=O2.loc[u]; s.o2=q; s.out2=((q.e1==0)&(q.ob1<4)).values*1.; s.go2=((q.e1>=3)|(q.e1==0)).values*1.
         s.c=cells(s.f,s.S1)
+        if not hold and s.cond: mk=(s.o2.e2==4).values; s.c=[(n,j,k&mk if j else k) for n,j,k in s.c]
         if not hold: s.n=np.array([k.sum() for _,_,k in s.c]); s.g=np.array([(s.go1,s.go2)[j][k].sum() for _,j,k in s.c]); s.o=np.array([(s.out1,s.out2)[j][k].sum() for _,j,k in s.c])
         s.side=np.array([j for _,j,_ in s.c])
-    def pred(s,p): a,b=fly(p,s.f),hit(p,s.h); return np.array([(a,b)[j]['go'][k].sum() for _,j,k in s.c]),np.array([(a,b)[j]['o'][k].sum() for _,j,k in s.c])
+    def pred(s,p): a,b=fly(p,s.f),hit(p,s.h); return np.array([(a['go'],b['cgo' if s.cond else 'go'])[j][k].sum() for _,j,k in s.c]),np.array([(a['o'],b['co' if s.cond else 'o'])[j][k].sum() for _,j,k in s.c])
     def dev(s,p,g=None,o=None,use=None):
         if (p<LO).any() or (p>HI).any(): return 1e6+1e4*np.abs(p-np.clip(p,LO,HI)).sum()
         G,O=s.pred(p); return devs(G,O,s.g if g is None else g,s.o if o is None else o,s.n)[:,slice(None) if use is None else use].sum()

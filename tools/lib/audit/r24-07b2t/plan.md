@@ -31,3 +31,9 @@ Counts by cell, 2024 and 2025: how often he goes (binomial) and his outs (Poisso
 **Part 4, on 2026.** Short right within 15 of 100 (3 in 5), within two errors (2 in 5). At least one deep cell too high by more than 10 (3 in 5). From first by depth: still wrong on deep flies (1 in 2). Singles: two out more than under two out in the bench as in MLB (4 in 5), but the gap too small (3 in 5). Outs of tries from first on singles 3 to 7 (1 in 2). Batter's second over 16 of 100, more than 25 (3 in 5). By speed: our slope steeper than MLB's still (4 in 5).
 **Part 5.** The lead's outs fall by a third or more, since he isn't thrown at when he has much to spare and is let in when the throw is cut (1 in 2: those with much to spare were safe anyway).
 **Part 7.** No sheet (4 in 5).
+
+## Added after the first fit and its control were read (Dec 29, 2026; 2026 still closed)
+- **The first fit misses its own rows** (deviance 424 on 37; planted plays give 26 to 36) and D, T and X run to the edge of their range.
+- **One control on the singles' bench failed** (`ctl2.py`, written after the fit): under two out, in the air, it sends the lead home on 58 of 100 where MLB does on 46. **One mend, named:** singles are read only where the lead scored, as flies are read only where he made it. The fit is made again from the start; the first is kept (`out/fit1-before.txt`).
+- `sens.py` says which assumption the misfit hangs on. It is a look at the fitted years, not a new rule.
+- **Two sets of numbers go to 2026:** the told form's one set, and flies and singles each with its own. Nothing else is judged.
