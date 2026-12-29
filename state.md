@@ -33001,3 +33001,102 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
   3. **Step 7b2q8** (brief `07b2q8-third-candidate.md`, report 643; a fresh session, Opus, medium): the reach check; then, only if it reaches, the third candidate in two arms (with and without the runner's own habit), build seeds 651 to 654, judged once on 655 to 658.
   4. **Three times now I set a gate before reading what its number was made of** (628a; 641a's 78; this one's scorer's count). **From here a brief's gate on a count names what the count is made of and who scored it, or it is a read row.**
 - **Told, for 643:** the clock at short alone brings both rows inside two errors on paper, 2 in 5; if a third candidate is played, every gate at once, 1 in 2; the clock at short takes 5 or more off the failed throws, 1 in 4.
+
+## 643. Step 7b2q8: the man on second on a ground ball, the reach check for a third candidate (paper only). **It doesn't reach. With the clock at short the infielder's own outs come right (59 a season, MLB 56), but the failed throw doesn't fall: 14.4, MLB 7.2. So no third candidate was played, and seeds 651 to 658 are unopened** (Dec 29, 2026; `claude/r24-07b2q8`; nothing in `js/`; `tools/lib/audit/r24-07b2q8/`, told first in `plan.md`)
+
+**The answer**
+- **The clock at short does half the job.** Own outs go from 64.0 to 58.6 a league-season, .6 errors over MLB. The failed throw goes from 13.8 to **14.4, 3.2 errors over MLB** (it was 3.0). No other row of 642's gates is lost.
+- **Why it can't work:** a throw fails when the ball gets there about when he does. The clock sends him less when the ball is there early, and as much or more when it's close. So it takes away outs and leaves failures.
+- **By rule there's no third candidate.** It goes to the owner with these numbers (642a, ruling 2).
+
+**For the architect, first**
+1. 🚩 **My proof of the method missed the gate I set for it, by one row.** Both rows that matter came back in both arms, but `second2n` had four other rows outside two errors and I'd allowed three. I kept the gate and wrote down, before reading the reach check, that no candidate would be played whatever it said. *The "no" doesn't lean on it: the runner's part of the method is all it uses, and the reason above holds without any weights. A "yes" would have been unproved.*
+2. 🚩 **The ask's spread at third is what holds the failed throw up, and it's the least known number in the rule.** It is .55 s from MLB's plays, but .76, .10 and .47 by year. With the clock at short and a spread of .25 to .40, looks as they are, both rows come inside. *That's a reading, not a proposal: picking the spread for that would be fitting it to our outs.* With the looks read again from MLB at each spread, none does.
+3. 🚩 **MLB's 7.2 can hide up to about 10 more a season,** so our 14 can't be called wrong for certain. What we can count can't tell the two apart.
+4. **Our failed throws come from other fielders than MLB's** (new): of MLB's 21, the pitcher has 9 and short 8. Ours are short 8.2 a season, third 3.1, second base 2.0 and the pitcher none.
+
+**1. The method and its proof** (`out/proof.txt`, `out/diag.txt`)
+- Each logged play of `second2` (seeds 643 to 650, 14,729 plays) is weighted by how much likelier the new rule makes what he did. His own habit is drawn again exactly from his id.
+
+| `second2`'s plays turned into | Own outs: weighted, played | Failed throw: weighted, played | Other rows outside two errors, of 32 |
+|---|---|---|---|
+| `second2s` (his habit out) | 61.5 (2.8), 60.7 (2.8) | 13.7 (1.3), 13.3 (1.3) | 2 |
+| `second2n` (looks and ask changed) | 81.6 (3.2), 88.0 (4.1) | 1.6 (.4), 1.5 (.4) | **4 (3 allowed)** |
+
+- **Why the four:** three of them are rows of who goes or holds, and there the weights leave his going alone. As played, `second2n`'s pitcher row and one-out row are 2.4 and 2.5 errors from its own built-in chances, so those two look like luck. For second base (1.6) that isn't shown. *Looked at after the miss; it doesn't undo it.*
+
+**2. The reach check** (`out/reach.txt`): at short, -1.15 on the log-odds for each second the ball beats him by; short's line moved so his share there stays the same at every knot; nothing else
+
+| | MLB | `second2` | **With the clock** | Moved by |
+|---|---|---|---|---|
+| **Infielder's own outs a season** | 56 (4) | 64.0 (2.8) | **58.6 (2.7): inside** | -5.4 (.3) |
+| **The failed throw** | 7.2 (1.8) | 13.8 (1.3) | **14.4 (1.3): 3.2 errors out** | +.6 (.3) |
+| *The same with our draws' luck taken out* | | 62.8; 13.5 | 57.3; 14.4 | |
+| *`second2s`, no habit of his own* | | 60.7; 13.3 | 54.7; 14.1 (3.1 errors out) | -6.0; +.9 |
+| Second alone, none out: held up out | 31 65 3.6 | 30 66 3.6 | 31 66 3.2 | kept |
+| Second alone, one out | 27 69 3.5 | 31 66 3.6 | 31 66 3.3 | kept |
+| Second and third, none out | 59 38 2.1 | 58 40 1.4 | 58 41 1.4 | kept |
+| Direction, by who | | all within 10 | all within 10 | kept |
+| Fast less slow, in front | 6.9 | 5.9 | 8.0 | kept |
+| Between runners | 8.7 | 10.4 | 10.4 | kept |
+| *Short, of 100 who go: in the hole, nearer* | 18.2, 4.2 | 25.4, 7.1 | 21.9, 6.6 | nearer MLB |
+
+- **628a's, A and B weren't weighted:** they hold plays with a man on first, or hits to the outfield, which the weights don't touch. The one exception is infield hits, where the move is under one play a season.
+- **At short, by the seconds the ball beats him by:** from half a second to one he goes on 42 of 100 instead of 53, and the outs there fall from 18 to 14 a season. Within a quarter second either way he goes on 65 instead of 63, and that's where 5.2 of short's 8.2 failures are.
+
+**3. Beside it, read only** (`out/beside.txt`, `out/hides.txt`)
+- **(a) The clock over all balls (-.59):** outs 58.4, failed throw 14.0. The same answer.
+- **(b) The ask's spread,** with the clock at short:
+
+| Spread, s | 0 | .20 | .30 | .40 | .55 | MLB |
+|---|---|---|---|---|---|---|
+| Outs; failed, looks as they are | 70; 1.3 | 66; 4.6 | **63; 7.6** | **60; 10.5** | 57; 14.4 | 56; 7.2 |
+| Outs; failed, looks read again from MLB | 76; 1.5 | 74; 5.7 | 69; 8.9 | 64; 11.5 | 57; 14.4 | |
+| The reader's misfit on MLB (294 to be had) | 509 | 412 | 383 | 371 | 366 | |
+
+*Bold: both inside two errors. Without the clock no spread does it. MLB's plays tell .40 from .55 only just.*
+- **Each look over its own three years** moves the failed throw by 3 at most (third base's look the most: 13.2 to 16.3). All six at their least together: outs 48, failed 10.9.
+- **(c) What the 7.2 is made of: 21 plays, 11 of them wild.** Pitcher 9, short 8, second base 2, third 1, catcher 1. Short's are in the hole or just off it. Scorer and Savant name the same fielder on all 21.
+- **What it can hide:** 428 infield hits with second alone on which he took third.
+  - **A sign of a throw on 41,** all wild. On 37 he got a base by it, 12.8 a season, but neither code nor words say if it went to first or third.
+  - **A ceiling:** infield hits come on 8.6 of 100 balls with second alone and 8.1 of the same balls with the bases empty: +10 a season (7). At first and second base, who hardly ever look at him, it's +13, so that's how they stand and not a throw. **At short, third and the pitcher together: -2 (6), so at most about 10 a season are hidden.** *Floor 7.2, ceiling about 17.*
+
+**Told and got**
+- **Right:** it doesn't reach (4 in 5); outs down 5 to 10; no other row lost; all balls the same as short; the failed throw crosses 7.2 near .2 to .3 s of spread; none with the looks read again; signs on under 10 of 100 hits; 0 to 40 hits a season over.
+- **Wrong:** the proof passes its gate (no, by a row); the failed throw 0 to 2 fewer (.6 more); no spread meets both with the looks held (with the clock, .25 to .40 do); short's and the pitcher's looks matter most (third's and second's do); a ceiling can't be counted (a loose one can).
+- **The architect's (642a):** both rows inside, 2 in 5: **no.** The clock takes 5 or more off the failed throw, 1 in 4: **no, it adds .6.** Every gate at once: **not played.**
+
+**Decisions (Claude's defaults)**
+- **No candidate whatever the check said, once the proof missed.** *Why: a gate isn't loosened after it's read.*
+- **The proof's gate went from one row to three before anything was read.** *Why: chance alone puts one or two of some 30 rows outside.*
+- **Errors are the pair's (ours and MLB's), as 642 gated.** *Against MLB's error alone the failed throw is 4 out.*
+- **The clock reads the game's true seconds.** *Why: MLB's slope was read on foretold seconds, which is a slope on the true ones; what the runner sees differs by .01 s.*
+- **His speed's own size wasn't lowered,** though the clock carries some speed too (fast less slow +2). *Why: the brief moves nothing else.*
+
+**Not verified**
+- What a changed play does to the rest of its game isn't in the weights.
+- The ceiling takes the infield to stand alike with second alone and bases empty, apart from first and second base. It doesn't quite.
+- Why our pitcher has no failed throws. Not looked at.
+- `node tools/test.js` and the browser check weren't run: `js/` is untouched. `gametest 1000 7` passed on the scratch copy for the five arms rebuilt.
+
+**What I'd do next (advice):** no more on this play from public data. What's left for the owner: take the man on second with the failed throw named as a known small miss (about 7 plays a season in all of MLB, by a scorer's count that may hide some), or leave the play as it is. With the clock at short in or out, that miss is the same.
+
+**To test it:** `HANDOFF.md` in the folder. *(The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.)*
+**Branch:** `claude/r24-07b2q8`. No pull request; `docs/plan.md` untouched; none of the five docs changed, so no sync is needed.
+**Prompt for the next session (if the architect agrees):** "Read `CLAUDE.md`, `state.md` 643 and the ruling on it, and `tools/lib/audit/r24-07b2q8/HANDOFF.md`. Do the step the ruling names."
+
+### 643a. The architect's ruling on 643: accepted. **The reach check doesn't reach, so by rule the third candidate isn't played. The clock at short mends the outs (59 against MLB's 56) and leaves the failed throw where it was (14 against 7). What MLB's 7 can hide is now counted: a floor of 7, a loose ceiling of about 17, and ours sits between. Whether that row may be read and not gated is the owner's** (Dec 29, 2026)
+- **Ruling: accepted, merged by squash (paper only; nothing in `js/`; seeds 651 to 658 unopened).** The session's proof of its own method missed its own gate by a row; it kept the gate and wrote "no candidate whatever the check says" before reading the check. **That is the rule working, and the "no" doesn't lean on the proof** (the reason needs no weights: a throw fails when ball and runner arrive together, and the clock holds him only when the ball is well early).
+- **Told and got (mine, 642a):** both rows inside on paper, 2 in 5: **no.** The clock takes 5 or more off the failed throw, 1 in 4: **no, it adds .6.** Every gate at once: not played.
+- **What is measured:**
+  - **With the clock at short (MLB's -1.15), nothing else moved:** the infielder's own outs 64.0 to **58.6 (2.7)**, MLB 56 (4); the failed throw 13.8 to **14.4 (1.3)**, MLB 7.2 (1.8); every other row of the play kept; short's outs of 100 who go 25 and 7 to 22 and 6.6 (MLB 18 and 4).
+  - **What the 7.2 is made of:** 21 plays in three seasons, 11 with a wild throw; the pitcher 9, short 8, second base 2, third 1, catcher 1. **Ours come from other hands:** short 8.2 a season, third 3.1, second base 2.0, the pitcher none.
+  - **What it can hide:** infield hits with second alone run 10 a season (7) over the same balls with nobody on; at short, third and the pitcher together -2 (6). **Floor 7.2, ceiling about 17, loosely.**
+  - **The ask's spread is the least known number in the rule:** .55 s from MLB's plays, by year .76, .10, .47. At .25 to .40 with the clock in, both rows come inside. **Not taken: choosing it there would be fitting to our outs.**
+- **What could cancel, kept in view:** our pitcher makes no failed throw and MLB's makes the most, while our short and third make more: **a total that came level would still be the wrong hands.**
+- **Ruled:**
+  1. **No third candidate is played as the gates stand** (5.11 R2: Door A's third condition isn't met; Door B has no other mechanism in reach of public data; so Door C unless the owner moves the gate).
+  2. **For the owner (asked today): may the failed-throw row be read and recorded as a known small miss, not gated?** It is about 7 plays a league-season by a scorer's count whose true value lies somewhere from 7 to 17; everything else on the play is right, and the play as it stands today is far worse (he holds on 44 of 100 where MLB's holds on 31; the infielder's outs 8 a season against 56). **My pick: yes.** If yes: the last candidate (`second2` with the clock at short, in two arms, with and without the runner's own daring) is played once on 651 to 658 with that row read, and a sheet follows only if every other gate is reached. If no: the play stays as it is, with its limit named.
+  3. **Still with the owner from 642a: may a runner have a daring of his own.** It picks the arm; without an answer, the arm without it.
+  4. **Next, 637a's order: doubled off, both sides at once. Paper only this time: no candidate and no gate until I have read what each count is made of** (642a, ruling 4). Brief `07b2x-doubled-off.md`, report 644; a fresh session, Opus, medium.
+- **Told, for 644:** of ours doubled off in the air after leaving with the pitch, more were stealing than going by any other rule, 3 in 5; MLB's liner at an infielder doubles a man off first because of where he is at contact (Savant's lead and walk) more than how late he turns, 1 in 2; every number a rule needs is measured or in the game, 1 in 3.

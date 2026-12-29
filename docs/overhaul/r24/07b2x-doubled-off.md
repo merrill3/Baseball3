@@ -1,0 +1,27 @@
+# Step 7b2x: runners doubled off after a catch, both sides at once (paper only; no candidate; nothing in `js/`)
+
+**For:** a fresh session, on a new branch `claude/r24-07b2x` from the work branch. **Report:** `state.md` section 644 (two hashes). **Based on:** docs version 596; 637 (part 5, "Doubled off") and 637a; 514 (the freeze on a liner); 550 (`contactLead`, `fullGo`).
+
+## Why
+The census (637): runners doubled off after a catch are level in the count, 258 a league-season against MLB's 272, and wrong in what they are: **about 150 too few on liners to infielders** (off first, second, third: MLB 126, 63, 17; ours 40, 11, 4) **and about 135 too many in the air** (85 of 100 of ours had left with the pitch and never get back). Two misses that cancel: neither may be mended alone.
+
+## Read first
+`CLAUDE.md`; `state.md` 637 part 5 and 637a; `tools/lib/audit/r24-07b2o/HANDOFF.md` (MLB's words and Retrosheet's codes: fetching, run order, traps; how 637 counted "doubled off"); `js/core/ball.js`, **the whole of the function that handles a ball caught in the air** (from "A ball caught in the air. Runners who were going must get back") and of what sets a runner `going` (a steal; `fullGo`), and `BALL.freeze` with `state.md` 514. The working arm is `tools/lib/audit/r24-07b2w/arms/hbfw.json` (`gametest 1000 7`: `8044a012`); arms run with `LEVERS="$(cat ARM.json)" B3_TWEAK=$PWD/tools/lib/audit/r24arch/tweak.js` (without `B3_TWEAK` the levers are silently ignored).
+
+## Tell first (pushed before each part is read; a script written after its result was seen is named as such).
+
+## Parts
+1. **The code as it is, in fifteen lines, with the lines quoted:** what a runner who left with the pitch does when the ball is caught (does he ever look up; when does he turn; from how far); every rule that sets him going, and how often each fires; what a runner who wasn't going does on a liner at an infielder (the freeze: its seconds, their spread, where he is when he turns, where the ball goes after the catch and how fast); who covers the base.
+2. **MLB by counts, each year alone; say what each count is made of and who scored it** (a runner put out at the base he left, after a catch, by a throw or by the fielder's own foot; a line drive as the scorer named it, beside Savant's launch angle and speed for the same ball, since the two names differ). Of 1,000 caught balls with a man on that base, under two out: **by the kind of ball** (pop, fly, liner to an outfielder, liner to an infielder), **by the base he was on, by who caught it and where** (for the liner: which infielder, how far from the bag he left, by the ball's speed and its time in the air), **by the count** (full with one out apart: there he may be running), by his sprint speed, by outs. **The spread between runners with enough chances, beside what chance alone gives.** Tries are not outs: where the fielder throws and he gets back, say whether anything records it.
+3. **Ours beside, the same counts** on `hbfw` (seeds 631 to 634: spent, so counted; play no other seed). For each of ours doubled off: was he going, by which rule, and what he had to spare. For each liner at an infielder that didn't double him off where MLB's rate says some should: what he had to spare, and by which number (his place at contact, his turn, the fielder's throw or step).
+4. **The two rules in plain words, and each number they need: measured here, already in the game and measured, in the game as a stand-in, or missing.** (a) The runner who left with the pitch and the ball goes up. (b) The liner at an infielder. **For each stand-in or missing number: can it be read from MLB's plays, with what control, or does it need an outside question (write the question, don't send it).** Remember 640: a start and a reaction can trade off; say whether they do here, and what is measured (Savant's lead off first and second is; off third nothing is).
+5. **What mending each side alone would do to the total, and what both together would do,** on paper from the counts. No candidate is built or played.
+
+## What could cancel
+The two sides themselves (the reason for the step); liners named by the scorer against liners by angle; a runner farther off the bag against one slower to turn; first base against second and third inside one total; a going runner doubled off against a going runner who would otherwise have been forced out (the double play he avoids); outs against tries.
+
+## Rules
+Paper only; `js/` and `tools/tests` untouched; commit and push often, each commit ending with the two closing lines your environment gives; no model names in files; no MLB play text with names in any committed file (counts and stripped phrases only); downloaded data stays outside the repository; fetch only what is openly published and don't work round a refusal. Bunts out by Retrosheet's codes. An error over a few seasons is set beside the error over the plays, and the larger is used. Never play 585 to 590, 627 to 630 or 651 to 658. Nothing to `main`, no pull request, `docs/plan.md` untouched. If your context reaches 250,000 tokens, stop after the part you are in, write `tools/lib/audit/r24-07b2x/HANDOFF.md`, and say so.
+
+## Report (section 644)
+The answer first: why each side is off, in plays a league-season, and which numbers are missing. Then told and got; the tables (each year); ours beside; the rules; decisions (Claude's defaults); what isn't verified. Message the architect (session_01TDepaaN9sM23LKyEYRNoph) in eight lines or fewer.
