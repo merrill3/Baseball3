@@ -21,7 +21,7 @@ if arm=='a1': new.update(at=.55,seen=.5,sd=.2,after=[.2,.5],level=[.13,.3],run=[
 gM,vM=mlbwho()['gap'][0],mlbwho()['vgap'][0]; g0,v0=gapof(C[1],W0[1]); wantgap=g0/v0+gM/vM-B['W']['gap'][1]/B['W']['vgap'][1]
 def ev(b): e=emu(C[b],new,b); w=e['g0']*mult(new['when'],C[b],b-1); return e,w,erows(C[b],e,w,b)
 SCL=dict(out=.3,tenth=.3,gain=.05,sdg=.05,slow=.1,dpop=.04)
-for it in range(3):
+for it in range(3 if arm=='a1' else 2):
     def f(x): new['level'][0],new['after'][0],new['sd'],new['seen'],new['run'][0],new['at']=map(float,x); r=ev(1)[2]; return [(r[q]-AIM[1][q])/SCL[q] for q in AIM[1]]
     q=least_squares(f,[new['level'][0],new['after'][0],new['sd'],new['seen'],new['run'][0],new['at']],bounds=([-.6,.03,.05,.001,.5,0],[.6,.6,.5,.999,1.3,1]),x_scale=[.1,.1,.1,.3,.1,.3],diff_step=.02,ftol=1e-4,xtol=1e-3,max_nfev=8); f(q.x)
     def h(x): new['level'][1],new['after'][1],new['run'][1]=map(float,x); r=ev(2)[2]; return [(r[q]-AIM[2][q])/SCL[q] for q in AIM[2]]
