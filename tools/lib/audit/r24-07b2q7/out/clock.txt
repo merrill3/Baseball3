@@ -1,0 +1,14 @@
+plays 5421
+  all                            -0.59 (0.09) log-odds a second the ball beats him by | sd of the seconds 0.93, plays 5421
+  2024                           -0.57 (0.15) log-odds a second the ball beats him by | sd of the seconds 1.03, plays 1897
+  2025                           -0.72 (0.16) log-odds a second the ball beats him by | sd of the seconds 0.67, plays 1840
+  2026                           -0.51 (0.18) log-odds a second the ball beats him by | sd of the seconds 1.04, plays 1684
+  pitcher, catcher               +0.38 (0.44), plays 450
+  third                          -0.11 (0.17), plays 1104
+  short                          -1.15 (0.16), plays 1354
+
+PAPER, ours of 631 to 634, second alone, a league-season: goes | outs (MLB 49) | failed throws scored a choice, no error (MLB 3.4) | short, of 100 who go, in the hole, nearer (18.2, 4.2)
+  direction only           ask .12, no spread     69.7 | 76 | 1.6 | 27.3 9.0
+  direction only           ask .12, spread read   69.7 | 58 | 14.6 | 22.6 5.9
+  direction and the clock  ask .12, no spread     68.8 | 68 | 1.5 | 25.3 8.6
+  direction and the clock  ask .12, spread read   68.8 | 52 | 14.5 | 21.1 5.7
