@@ -16,3 +16,5 @@ Paper only, on MLB's own swings. No seasons of ours, nothing in `js/`.
 **Part 4.** The over share is higher on the fast ones at one swing shape, but some of that is that fast pitches are met further under. Launch less the ceiling rises .05 to .2 degrees for a mph (6 in 10).
 **Part 5.** Inside keeps more over balls at one depth and direction, by under 1.5 times (6 in 10); speed's share .02 to .05 lower (6 in 10). The hang asked by early inside fair balls .8 to .95 (5 in 10).
 **Part 6.** Fair balls show the same shift; the two slopes within .2 (6 in 10).
+**Controls run before any reading (made-up swings, the collision the truth):** the fits give the truth back (hang 1.00, a lead of 8 read as 8.4, a middle of 13 as 13.5); the replay gives its own over share back (3.4 for 3.3); the sharpest read of part 4 (99.5th of launch less ceiling on what the collision could reach) gives a slope of 1.06 when the pitch's speed is kept along the bat and .02 when it isn't. *One warning from them: a lead and a middle look nearly alike in direction (8 to 12 of 1,000 apart).*
+**Told, part 4's sharpest read:** MLB's slope .4 to .9 (5 in 10).
