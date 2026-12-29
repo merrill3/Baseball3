@@ -1,9 +1,9 @@
 # 7b2t: what the misfit hangs on. Written AFTER fit1.txt was seen; 2024 and 2025 only; none of these is the told form.   python3 -I -W ignore sens.py > out/sens.txt
 import sys,os; sys.path[:0]=[os.path.dirname(os.path.abspath(__file__))]; os.environ['OMP_NUM_THREADS']='1'
 import bench; from fitlib import *
-V=[('as told',{},50),('cut 40 ft short',{},40),('cut 60 ft short',{},60),('luck .34 on the throw behind',dict(lk3=.34),50),('how cleanly he had it not weighed',dict(nowt=True),50),('on hits C over the game\'s ask by outs',dict(hask=True),50),('gives him up when the play behind is closer by X',dict(cmp=True),50),('the last, with luck and asks by outs',dict(cmp=True,lk3=.34,hask=True),50)]
+V=[('as told, the cut mended',{},50),('the first cut rule (empty)',dict(cutlead=False),50),('cut 40 ft short',{},40),('cut 60 ft short',{},60),('luck .34 on the throw behind',dict(lk3=.34),50),('how cleanly he had it not weighed',dict(nowt=True),50),('on hits C over the game\'s ask by outs',dict(hask=True),50),('gives him up when the play behind is closer by X',dict(cmp=True),50),('the last, with luck and asks by outs',dict(cmp=True,lk3=.34,hask=True),50)]
 def job(a):
-    v,w,i=a; n,o,at=V[v]; bench.OPT.update(dict(lk3=0.,cmp=False,nowt=False,hask=False)); bench.OPT.update(o); s=Data((2024,2025),at=at); fl=(s.side==0)*1.; u=(None,fl,1-fl)[w]; q,d=score(s,ST_[i],use=u); G,O=s.pred(q); return v,w,q,d,G,O,s.g,s.o,s.n
+    v,w,i=a; n,o,at=V[v]; bench.OPT.update(dict(lk3=0.,cmp=False,nowt=False,hask=False,cutlead=True)); bench.OPT.update(o); s=Data((2024,2025),at=at); fl=(s.side==0)*1.; u=(None,fl,1-fl)[w]; q,d=score(s,ST_[i],use=u); G,O=s.pred(q); return v,w,q,d,G,O,s.g,s.o,s.n
 if __name__=='__main__':
     with Pool(4) as p: R=p.map(job,[(v,w,i) for w in (1,2,0) for v in range(len(V)) for i in (0,1)],1)
     pd.to_pickle(R,D_+'sens.pkl')

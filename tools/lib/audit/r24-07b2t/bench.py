@@ -4,7 +4,7 @@ import sys,os; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H+'/.
 from hits import *
 P9=dict(P0,one=True,ramp=(30.,120.,.45),tau=.74,eff=1.,turn=.33,rel=0.); IF={'1B':(74.7,.65),'3B':(84.,.75),'SS':(83.5,.67),'C':(80.,.72)}; POSA={7:86.6,8:87.,9:89.}; TAG=.12; ERR=.2; DZ=np.hypot(.2,.12)
 # switches for sens.py, all off in the told form: lk3 luck on a caught fly's throw to second or third; cmp the outfielder gives the lead up when the throw behind is the closer by X; nowt the lead's going doesn't weigh how cleanly it was had; hask C is over the game's own ask on hits, by outs
-OPT=dict(lk3=0.,cmp=False,nowt=False,hask=False)
+OPT=dict(lk3=0.,cmp=False,nowt=False,hask=False,cutlead=True)   # cutlead: the cut man cuts when the lead beats the throw; False: the first rule, when the play behind is the closer (never so, lead5.txt)
 G9=np.linspace(-2.4,2.4,9); W9=np.exp(-G9*G9/2); W9/=W9.sum(); SDL=.07
 _m=np.linspace(-9,9,3601); O_={u:(1/(1+np.exp(np.clip((_m[:,None]+u*G2[None])/SDL,-60,60))))@W2 for u in (0.,.34,.72)}
 def outp(m,u): return np.interp(m,_m,O_[u])   # the chance a runner with m seconds to spare is put out, luck u unseen
@@ -33,7 +33,7 @@ def flies(F1,at=50.,noise=0.,rg=None):   # precomputed seconds to spare (his own
 GAPF=lambda la:np.interp(la,[20,25,30,35,40,50],[7,5,4,4,3,3])
 def core(p,f,ulead,ubeh,sc,wz):   # f: ml mls md mds k ks th ths; arrays n x nodes. wz: weight of each node (the lead went). Returns joint chances given the node
     X,E,C,D,T=p; z=sc[:,None]*G9[None]; ml=f['ml'][:,None]+z; k=f['k'][:,None]+z+T; ks=f['ks'][:,None]+z+T; th=f['th'][:,None]+z; md=f['md'][:,None]+f['zd'][:,None]*G9[None]; mds=f['mds'][:,None]+f['zd'][:,None]*G9[None]
-    up=F((ml-X-(np.maximum(md,-9) if OPT['cmp'] else 0.))/max(E,1e-3)); C=C+f['ca'][:,None] if 'ca' in f and OPT['hask'] else C; ga=F((mds-C)/ERR); gh=np.maximum(ga,F((ks-D-C)/ERR)); cut=k<ml; u=.34
+    up=F((ml-X-(np.maximum(md,-9) if OPT['cmp'] else 0.))/max(E,1e-3)); C=C+f['ca'][:,None] if 'ca' in f and OPT['hask'] else C; ga=F((mds-C)/ERR); gh=np.maximum(ga,F((ks-D-C)/ERR)); cut=(ml>0) if OPT['cutlead'] else k<ml; u=.34
     od=lambda m:np.where(ubeh[:,None]>0,outp(m,.34),outp(m,OPT['lk3'])); ol=np.where(ulead[:,None]>0,outp(ml,.34),outp(ml,0.))
     j=lambda d:np.where(cut,outp(k-d,u),outp(th-d,u)); oh=ga*j(0.)+(gh-ga)*j(D)
     return dict(up=up,ga=ga,gh=gh,cut=cut,ol=np.where(cut,0.,ol),o3=ga*od(md),oh=oh,raw=ol)

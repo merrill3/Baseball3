@@ -2,9 +2,10 @@
 import sys,os; sys.path[:0]=[os.path.dirname(os.path.abspath(__file__))]; os.environ['OMP_NUM_THREADS']='1'
 from fitlib import *
 A=Data((2024,2025)); Y4,Y5=Data((2024,)),Data((2025,)); fl=(A.side==0)*1.; W=dict(all=(A,None),flies=(A,fl),singles=(A,1-fl),y2024=(Y4,None),y2025=(Y5,None))
-def job(a): k,i=a; d,u=W[k]; return k,score(d,ST_[i],use=u)
+OLD=pd.read_pickle(D_+'fit1.pkl') if os.path.exists(D_+'fit1.pkl') else {}   # and the best so far (more.py)
+def job(a): k,i=a; d,u=W[k]; return k,score(d,ST_[i] if i<4 else OLD[k][0],use=u)
 if __name__=='__main__':
-    with Pool(4) as p: R=p.map(job,[(k,i) for k in W for i in range(4)],1)
+    with Pool(4) as p: R=p.map(job,[(k,i) for k in W for i in range(4+(k in OLD))],1)
     B={k:min((r[1] for r in R if r[0]==k),key=lambda z:z[1]) for k in W}; pd.to_pickle(B,D_+'fit1.pkl')
     print('fitted, not measured. Seconds; error from the plays, times the root of (deviance over cells less five); every start\'s deviance after')
     for k,(q,v) in B.items():

@@ -1,0 +1,24 @@
+all: best X 0.28 E 0.54 C 0.43 D 1.50 T 1.60, deviance 359 on 37
+  X held at 0.60: +1.7, then E 0.17 C 0.46 D 1.50 T 1.60 | X held at 1.00: +48.5, then E 0.62 C 0.66 D 1.50 T 1.60
+  E held at 0.35: +2.6, then X 0.35 C 0.43 D 1.50 T 1.60 | E held at 0.50: +0.6, then X 0.28 C 0.43 D 1.50 T 1.60
+  C held at 0.45: +1.1, then X 0.28 E 0.54 D 1.50 T 1.60 | C held at 0.65: +19.5, then X 0.37 E 0.73 D 1.50 T 1.60
+  D held at 0.40: +6.7, then X 0.00 E 0.73 C 0.39 T 1.60 | D held at 0.60: +6.5, then X 0.00 E 0.73 C 0.39 T 1.60
+  T held at 0.70: +4.6, then X 0.18 E 0.61 C 0.40 D 0.48 | T held at 1.05: +4.5, then X 0.31 E 0.46 C 0.40 D 0.88
+flies: best X 0.68 E 0.06 C 0.38 D 1.50 T 1.51, deviance 178 on 25
+  X held at 0.60: +-0.9, then E 0.17 C 0.39 D 1.50 T 1.60 | X held at 1.00: +73.7, then E 0.02 C 0.46 D 1.50 T 1.60
+  E held at 0.35: +1.5, then X 0.58 C 0.41 D 1.50 T 1.60 | E held at 0.50: +2.2, then X 0.50 C 0.42 D 1.50 T 1.60
+  C held at 0.45: +0.7, then X 0.68 E 0.07 D 1.50 T 1.55 | C held at 0.65: +14.1, then X 0.73 E 0.53 D 1.50 T 1.60
+  D held at 0.40: +2.8, then X 0.59 E 0.18 C 0.35 T 0.40 | D held at 0.60: +3.4, then X 0.74 E 0.16 C 0.35 T 0.40
+  T held at 0.70: +5.9, then X 0.70 E 0.11 C 0.37 D 0.85 | T held at 1.05: +5.3, then X 0.75 E 0.02 C 0.35 D 1.26
+singles: best X 0.15 E 0.02 C 0.33 D 0.45 T 1.52, deviance 82 on 7
+  X held at 0.60: +7.7, then E 0.02 C 0.50 D 1.50 T 1.60 | X held at 1.00: +44.7, then E 1.50 C 0.43 D 1.50 T 1.60
+  E held at 0.35: +1.2, then X 0.00 C 0.33 D 0.00 T 1.60 | E held at 0.50: +3.3, then X 0.00 C 0.32 D 0.00 T 1.60
+  C held at 0.45: +0.7, then X 0.29 E 0.02 D 0.64 T 1.60 | C held at 0.65: +10.6, then X 0.55 E 0.02 D 0.85 T 1.60
+  D held at 0.40: +-0.0, then X 0.15 E 0.02 C 0.33 T 1.52 | D held at 0.60: +0.0, then X 0.15 E 0.02 C 0.33 T 1.52
+  T held at 0.70: +0.1, then X 0.16 E 0.02 C 0.33 D 0.19 | T held at 1.05: +0.1, then X 0.15 E 0.02 C 0.33 D 0.45
+all      going alone     errors X 0.11 E 0.11 C 0.02 D 22360.50 T 22360.50 | together EX -0.85 CX +0.31 CE -0.02 DX +0.00 DE -0.00 DC +0.00 TX -0.00 TE +0.00 TC -0.00 TD +1.00
+all      going and outs  errors X 0.11 E 0.11 C 0.02 D 0.15 T 0.15 | together EX -0.86 CX +0.26 CE -0.03 DX +0.08 DE +0.10 DC +0.25 TX -0.21 TE +0.18 TC +0.21 TD +0.83
+flies    going alone     errors X 0.04 E 0.10 C 0.02 D 22360.89 T 22360.89 | together EX -0.38 CX +0.22 CE -0.00 DX +0.00 DE -0.00 DC -0.00 TX -0.00 TE +0.00 TC +0.00 TD +1.00
+flies    going and outs  errors X 0.04 E 0.10 C 0.02 D 0.10 T 0.10 | together EX -0.37 CX +0.19 CE -0.00 DX +0.34 DE -0.02 DC +0.16 TX -0.21 TE +0.12 TC +0.31 TD +0.77
+singles  going alone     errors X 0.30 E 0.79 C 0.10 D 22360.68 T 22360.68 | together EX -0.03 CX +0.74 CE +0.60 DX +0.00 DE -0.00 DC +0.00 TX -0.00 TE +0.00 TC -0.00 TD +1.00
+singles  going and outs  errors X 0.22 E 0.65 C 0.04 D 22.24 T 22.03 | together EX -0.66 CX +0.43 CE +0.24 DX +0.26 DE +0.20 DC +0.63 TX +0.12 TE +0.26 TC +0.60 TD +0.97
