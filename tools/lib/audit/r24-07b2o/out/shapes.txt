@@ -1,0 +1,108 @@
+bunts a league-season by year:
+         all  sacrifice    hit    out  foul, strike three  error or choice
+y                                                                         
+2024  1169.0      452.0  371.0  333.0                10.0              3.0
+2025  1251.0      560.0  341.0  329.0                16.0              5.0
+2026  1612.0      682.0  499.0  408.0                19.0              3.0
+
+bunts ended the at bat, of 1,000 plate appearances, by bases and outs
+outs_when_up     0     1    2
+none           4.2   3.4  2.4
+1st           29.5   5.7  2.6
+2nd           54.1   2.7  1.0
+1st 2nd       96.9   3.6  1.1
+3rd            2.5   7.7  2.4
+1st 3rd       19.6  25.7  2.3
+2nd 3rd        1.5   5.0  2.6
+full           1.3   1.3  0.5
+
+the same, extra innings
+outs_when_up      0     1    2
+none            0.0  22.5  4.7
+1st            87.5   0.0  4.5
+2nd           118.4   2.7  0.0
+1st 2nd       224.4   0.0  0.0
+3rd            16.4   1.9  2.5
+1st 3rd        38.5   9.5  0.0
+2nd 3rd        16.9   0.0  5.7
+full            0.0   4.9  0.0
+
+by inning, of 1,000: {1: 2.6, 2: 6.9, 3: 7.3, 4: 6.8, 5: 8.9, 6: 7.2, 7: 8.6, 8: 6.8, 9: 6.4, 10: 43.8}
+price a bunt by bases, none out: {'none': {'mean': 0.103, 'size': 562}, '1st': {'mean': -0.059, 'size': 833}, '2nd': {'mean': -0.01, 'size': 351}, '1st 2nd': {'mean': -0.035, 'size': 671}, '3rd': {'mean': -0.376, 'size': 2}, '1st 3rd': {'mean': 0.077, 'size': 42}, '2nd 3rd': {'mean': 0.833, 'size': 2}, 'full': {'mean': 0.239, 'size': 3}}
+
+intentional walks, of 1,000
+outs_when_up     0     1     2
+none           0.0   0.0   0.1
+1st            0.0   0.0   0.2
+2nd           10.5  11.5  22.7
+1st 2nd        0.0   0.0   0.7
+3rd            4.2  23.2  24.1
+1st 3rd        2.4   5.8   2.7
+2nd 3rd       16.2  44.3  36.5
+full           0.0   0.0   0.0
+
+infield fly: called on 845 of 988 fair pops caught by an infielder with first and second taken and under two out (86 of 100); words outside that state 11
+ours: such catches a league-season 464 (MLB 329)
+
+deflected hits by who touched it, a league-season: {'P': 249.0, '3B': 244.0, 'SS': 220.0, '2B': 220.0, '1B': 162.0, 'CF': 89.0, 'RF': 53.0, 'LF': 49.0, 'C': 2.0}
+by hit: {'single': 1049.0, 'double': 212.0, 'triple': 28.0}
+of 1,000 balls by exit speed
+              grounder, deflected hit  liner, deflected hit  grounder, out by two
+launch_speed                                                                     
+(0, 70]                          14.4                   9.5                   2.8
+(70, 80]                         13.7                  10.5                   3.3
+(80, 90]                         13.7                   8.4                   2.8
+(90, 95]                         16.9                   9.6                   5.0
+(95, 100]                        23.6                   8.1                   4.3
+(100, 105]                       24.1                  11.5                   3.9
+(105, 130]                       24.4                   9.2                   4.4
+ours, knocked down, of 1,000
+            grounder  liner
+(0, 70]          7.3    4.2
+(70, 80]         7.5    3.5
+(80, 90]        10.1    2.4
+(90, 95]        12.4    1.4
+(95, 100]       13.7    0.7
+(100, 105]      14.4    0.8
+(105, 130]      16.0    0.5
+ours by who {'P': 162.0, '3B': 161.0, '1B': 132.0, 'SS': 103.0, '2B': 93.0}
+
+batter out trying for more, of 1,000 of his hits by field (MLB; ours has none)
+   single {'CF': 6.3, 'LF': 12.1, 'RF': 11.8} at {2.0: 647, 1.0: 11, 3.0: 5, 4.0: 1}
+   double {'CF': 6.3, 'LF': 2.8, 'RF': 8.4} at {3.0: 117, 2.0: 1}
+   triple {'CF': 4.7, 'LF': 6.5, 'RF': 1.9} at {4.0: 7}
+
+batter ends on second on an outfield single with a man on, of 100
+   2024 2.9
+   2025 3.1
+   2026 2.8
+   by bases, MLB {'1st': 1.4, '2nd': 6.6, '1st 2nd': 3.8, '3rd': 0.2, '1st 3rd': 1.0, '2nd 3rd': 7.0, 'full': 3.0}
+   ours {'1st': 1.3, '2nd': 3.3, '1st 2nd': 1.2, '3rd': 0.0, '1st 3rd': 1.0, '2nd 3rd': 4.0, 'full': 1.3}
+
+ground-rule doubles, of 100 doubles by park (three years):
+{'TOR': 0, 'PHI': 1, 'CLE': 2, 'KC': 2, 'NYM': 2, 'WSH': 2, 'COL': 3, 'BAL': 3, 'CIN': 4, 'MIN': 5, 'TB': 5, 'PIT': 5, 'CWS': 5, 'HOU': 5, 'ATL': 5, 'DET': 6, 'SEA': 6, 'SD': 6, 'ATH': 6, 'SF': 7, 'MIA': 7, 'AZ': 7, 'CHC': 8, 'LAA': 8, 'TEX': 8, 'MIL': 8, 'LAD': 9, 'BOS': 9, 'NYY': 9, 'STL': 10}
+
+reviews by kind, a league-season: turned / all
+                          turned    all
+0                                      
+pitch result               418.0  887.0
+play at b1                 264.0  382.0
+tag play                   100.0  226.0
+home run                    18.0   79.0
+force play                  39.0   71.0
+hit by pitch                17.0   54.0
+catch or drop               11.0   21.0
+home-plate collision         3.0   13.0
+catcher interference         9.0   12.0
+stadium boundary call        5.0   10.0
+trap play                    3.0    7.0
+slide interference           2.0    6.0
+touching a base              1.0    5.0
+fair or foul in outfield     2.0    4.0
+turned by year {2024: 463, 2025: 458, 2026: 1782}
+
+picked off and out, by base (codes; POCS2 is the man on first): {'2': 170.0, '1': 162.0, '3': 33.0, 'H': 5.0} by outs {1: 151.0, 2: 137.0, 0: 81.0}
+
+pitches with a man on that a wild pitch could come from (balls and strikes that end nothing), and what the game's own grid makes of where they go
+  MLB   pitches 237274, grid sum a pitch 0.00975, by depth row (share of 1,000) [31.0, 55.0, 110.0, 157.0, 647.0] by width [576.0, 257.0, 120.0, 37.0, 11.0] chance from each row [np.float64(4.61), np.float64(2.09), np.float64(0.9), np.float64(0.34), np.float64(1.81)]
+  ours  pitches 335002, grid sum a pitch 0.00941, by depth row (share of 1,000) [30.0, 54.0, 106.0, 154.0, 656.0] by width [591.0, 248.0, 116.0, 35.0, 10.0] chance from each row [np.float64(4.51), np.float64(2.03), np.float64(0.87), np.float64(0.32), np.float64(1.68)]

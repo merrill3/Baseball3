@@ -1,0 +1,86 @@
+a league-season is 2,430 games. MLB: words 7288 games, codes 7288; ours 9721 games
+kind                                                       MLB by year          MLB    ours (sd of seasons)  | MLB against, runs | ours against, runs
+error: batter reaches, a grounder misplayed                  572   496   533     534     628 (  18)   |   0.68    361 |   0.70    437
+error: batter reaches, a ball in the air dropped             118   114   100     111      94 (   5)   |   0.88     97 |   0.74     70
+error: batter reaches, a grounder misplayed by an outfielder     0     0     0       0       0 (   0)   |    nan    nan |   0.00      0
+error: batter reaches, thrown                                353   351   358     354     284 (  23)   |   0.67    237 |   0.64    182
+error: batter reaches, catch of a throw missed                67    45    44      52       0 (   0)   |   0.66     34 |   0.00      0
+error on a hit, an extra base                                553   547   510     537     654 (  37)   |   0.31    169 |   0.30    196
+fielder's choice, nobody out, with an error                  290   286   306     294      27 (   4)   |   0.77    227 |   0.57     16
+error on an out                                              124   140   136     133      75 (   2)   |   0.23     31 |  -0.04     -3
+error on a strikeout or walk                                  21    20    23      21       0 (   0)   |   0.24      5 |   0.00      0
+batter out trying for more on his hit                        293   264   281     279       0 (   0)   |  -0.43   -120 |   0.00      0
+runner out on a hit                                          235   272   272     260     178 (   8)   |  -1.01   -262 |  -1.07   -192
+runner hit by a batted ball                                    8    12    12      11       0 (   0)   |  -0.34     -4 |   0.00      0
+runner doubled off after a catch                             250   276   289     272     258 (  27)   |  -0.49   -135 |  -0.42   -107
+runner out advancing after a catch                            73    78    62      71      40 (   7)   |  -0.70    -50 |  -0.97    -39
+fielder's choice, nobody out, no error                        88   101   102      97     100 (   8)   |   0.64     62 |   0.59     59
+runner out at the next base, not forced                      313   325   318     319      15 (   3)   |  -0.69   -221 |  -0.66    -10
+ground double play not through second                         64    83    83      77      59 (   7)   |  -1.31   -100 |  -1.30    -77
+infield fly                                                  287   270   299     285       0 (   0)   |  -0.14    -40 |   0.00      0
+ball in the air falls, runner forced                          52    63    54      56       0 (   0)   |  -0.34    -19 |   0.00      0
+deflected, a hit                                            1268  1329  1272    1289     651 (  11)   |   0.53    685 |   0.40    262
+deflected, an out by two fielders                            182   171   176     176       0 (   0)   |  -0.22    -38 |   0.00      0
+sacrifice bunt                                               452   560   682     565       0 (   0)   |  -0.09    -51 |   0.00      0
+bunt hit                                                     371   341   499     404       0 (   0)   |   0.50    201 |   0.00      0
+bunt, an out, no sacrifice                                   333   329   408     357       0 (   0)   |  -0.32   -116 |   0.00      0
+strikeout on a foul bunt                                      10    16    19      15       0 (   0)   |  -0.46     -7 |   0.00      0
+intentional walk                                             509   556   545     537       0 (   0)   |   0.19    101 |   0.00      0
+ground-rule double                                           416   435   402     418       0 (   0)   |  -0.05    -22 |   0.00      0
+fan interference                                              17    17     8      14       0 (   0)   |   0.49      7 |   0.00      0
+batter interference                                           26    26    21      24       0 (   0)   |  -0.38     -9 |   0.00      0
+runner interference                                            0     0     0       0       0 (   0)   |    nan    nan |   0.00      0
+obstruction                                                    2     1     3       2       0 (   0)   |   1.00      2 |   0.00      0
+catcher interference                                         100    86    83      90     102 (   4)   |   0.35     32 |   0.38     39
+strike three gets away, batter on first                       49    56    52      52      62 (   8)   |   0.56     29 |   0.54     33
+strike three dropped, out at first                           471   424   469     455       0 (   0)   |  -0.24   -111 |   0.00      0
+strikeout and a runner out                                   111   125   100     112     122 (  16)   |  -0.33    -37 |  -0.00     -0
+batter takes second on the throw                             287   316   289     297     158 (  16)   |   0.21     62 |   0.19     31
+inside-the-park home run                                       8     9    15      11       0 (   0)   |   1.42     15 |   0.00      0
+triple play                                                    2     3     1       2       2 (   1)   |  -1.61     -3 |  -1.54     -3
+double play by one fielder                                    83   100   103      95      15 (   3)   |  -0.88    -84 |  -0.80    -12
+throws among four or more (a rundown)                         85    71    85      80       0 (   0)   |  -0.25    -20 |   0.00      0
+automatic strike or ball ends it                              37    22    28      29       0 (   0)   |  -0.20     -6 |   0.00      0
+review, call turned                                          463   458  1782     901       0 (   0)   |  -0.06    -50 |   0.00      0
+review, call stands                                          431   426  1901     919       0 (   0)   |   0.05     45 |   0.00      0
+steal, wild pitch or out on the bases with the last pitch    509   473   427     470       0 (   0)   |  -0.20    -96 |   0.00      0
+no batter finished (inning ended on the bases)               316   319   329     321     175 (  13)   |  -0.28    -89 |  -0.29    -51
+--- between pitches (codes); the price is of those that end no plate appearance
+steal of second                                             3127  3011  2880    3006    2586 ( 201)   |   0.17    506 |   0.15    383
+steal of third                                               466   414   386     422     444 (  61)   |   0.25    104 |   0.23    100
+steal of home                                                 25    14    23      21       0 (   0)   |   0.76     16 |   0.00      0
+two or more steal at once                                    154   143   145     147     207 (  28)   |   0.42     61 |   0.07     15
+caught stealing second                                       675   702   715     698     639 (  38)   |  -0.40   -280 |  -0.48   -305
+caught stealing third                                         78    89    77      81     132 (   3)   |  -0.58    -47 |  -0.61    -81
+caught stealing home                                          33    22    15      23       0 (   0)   |  -0.58    -13 |   0.00      0
+caught stealing, safe on an error                             11     8    18      12       0 (   0)   |   0.30      4 |   0.00      0
+picked off, out, by the pitcher                              157   160   188     168       0 (   0)   |  -0.46    -78 |   0.00      0
+picked off, out, by the catcher                               32    50    33      38       0 (   0)   |  -0.59    -23 |   0.00      0
+picked off while breaking for the next base, out             164   168   157     163       0 (   0)   |  -0.43    -70 |   0.00      0
+pickoff throw gets away                                      164   139   159     154     152 (  11)   |   0.24     37 |   0.30     46
+steal, then more on a bad throw                              162   145   170     159      47 (   5)   |   0.42     67 |   0.30     14
+wild pitch                                                  1440  1430  1423    1431    2124 (  37)   |   0.26    370 |   0.29    608
+passed ball                                                  239   233   242     238     376 (  12)   |   0.25     60 |   0.28    107
+balk                                                         197   181   157     178     170 (   6)   |   0.26     46 |   0.29     50
+no try to stop the steal (indifference)                      279   289   300     289       0 (   0)   |   0.11     31 |   0.00      0
+out trying for a base on a ball in the dirt                   58    60    34      51       0 (   0)   |  -0.49    -25 |   0.00      0
+other advance                                                  2     7     4       4       0 (   0)   |   0.31      1 |   0.00      0
+foul fly dropped                                              25    35    31      30       8 (   3)   |   0.00      0 |   0.00      0
+runner out on a wild pitch or passed ball                      2     4     4       3       0 (   0)   |  -0.33     -1 |   0.00      0
+wild pitch or passed ball, a runner takes two                 28    18    17      21       0 (   0)   |   0.63     13 |   0.00      0
+a rundown on a steal or pickoff (four hands or more)          51    40    46      46       0 (   0)   |  -0.47    -21 |   0.00      0
+a rundown on a batted ball (a runner out by four hands or more)    60    52    70      61       0 (   0)   |  -0.03     -2 |   0.00      0
+bunt put in play                                            1191  1268  1644    1368       0 (   0)   |   0.02     31 |   0.00      0
+batter out trying for more                                   296   264   281     280       0 (   0)   |   0.14     38 |   0.00      0
+a runner moves up on a throw elsewhere                         0     0     0       0       0 (   0)   |    nan    nan |   0.00      0
+interference by the batter                                    15    18    17      17       0 (   0)   |  -0.27     -5 |   0.00      0
+interference by a runner                                      13    13     9      12       0 (   0)   |  -1.45    -17 |   0.00      0
+interference by a fan                                          0     0     0       0       0 (   0)   |    nan    nan |   0.00      0
+interference by the umpire                                     0     0     0       0       0 (   0)   |    nan    nan |   0.00      0
+obstruction                                                    5     6     2       4       0 (   0)   |   0.43      2 |   0.00      0
+runner hit by a batted ball                                    8    12    12      11       0 (   0)   |  -0.34     -4 |   0.00      0
+runner passes another                                          0     0     0       0       0 (   0)   |    nan    nan |   0.00      0
+appeal                                                         0     0     0       0       0 (   0)   |    nan    nan |   0.00      0
+batter out of turn                                             0     0     0       0       0 (   0)   |    nan    nan |   0.00      0
+triple play                                                    2     3     1       2       0 (   0)   |  -1.61     -3 |   0.00      0
+error, any                                                  2566  2422  2467    2485    2046 (  28)   |   0.31    775 |   0.53   1083

@@ -1,0 +1,432 @@
+phrase | 2024 2025 2026 
+N strikes out swinging. | 27984 27826 27654
+N grounds out, FF. | 24144 24035 23497
+N flies out to F. | 20115 19792 20443
+N scores. | 15178 15271 15532
+N walks. | 14420 14823 15792
+N to b2. | 13269 13752 14613
+N to b3. | 11582 11738 12082
+N called out on strikes. | 9729 9351 9515
+N singles on a line drive to F. | 8750 8738 9070
+N singles on a ground ball to F. | 8832 8674 8897
+N lines out to F. | 7461 7338 7498
+N out at b2. | 6305 6075 6090
+N pops out to F. | 5009 5028 5175
+N out at b1. | 3403 3307 3341
+N singles on a sharp line drive to F. | 3054 3341 3019
+N grounds into a double play, FF. | 3090 3015 3012
+N strikes out on a foul tip. | 2850 2867 2909
+N pops out to F in foul territory. | 2830 2805 2933
+N grounds out to F. | 2613 2822 3049
+N grounds into a force out, FF. | 2878 2748 2751
+N lines out sharply to F. | 2438 2750 2441
+N doubles (#) on a sharp line drive to F. | 2440 2461 2270
+N to b1. | 2380 2316 2448
+N flies out sharply to F. | 2191 2626 2287
+N doubles (#) on a line drive to F. | 2201 2104 2177
+N hit by pitch. | 2020 1928 2118
+N grounds out softly, FF. | 1538 1551 1395
+N singles on a fly ball to F. | 1313 1320 1333
+N out on a sacrifice fly to F. | 1196 1226 1232
+N grounds out sharply, FF. | 1180 1309 971
+N singles on a sharp ground ball to F. | 1119 1208 968
+N homers (#) on a fly ball to left field. | 1044 1031 1047
+N homers (#) on a fly ball to right field. | 924 1041 1128
+N homers (#) on a fly ball to center field. | 1048 1036 969
+N homers (#) on a fly ball to left center field. | 974 1015 916
+N homers (#) on a fly ball to right center field. | 874 931 938
+N grounds out, FF | 914 732 1074
+N doubles (#) on a ground ball to F. | 907 827 819
+N doubles (#) on a fly ball to F. | 720 702 768
+N singles on a ground ball to F, deflected by F. | 638 635 659
+N flies out to F | 645 713 545
+N reaches on a fielding error by F. | 673 596 619
+N doubles (#) on a sharp fly ball to F. | 524 573 515
+N intentionally walks N. | 473 523 512
+N flies out to F in foul territory. | 505 472 509
+N challenged (pitch result), call on the field was confirmed: | 0 0 1405
+N out on a sacrifice bunt, FF. | 382 453 561
+N singles on a soft ground ball to F. | 455 461 467
+ | 420 436 439
+N strikes out swinging, FF. | 451 403 433
+N challenged (pitch result), call on the field was overturned: | 0 0 1255
+N grounds into a force out, fielded by F. | 395 354 412
+N out at home. | 341 376 388
+N out at b3. | 361 354 389
+N reaches on a throwing error by F. | 349 345 350
+N reaches on a fielder's choice out, FF. | 281 292 291
+N pops out to F on the infield fly rule. | 276 258 285
+N reaches on a fielder's choice, fielded by F. | 360 228 227
+throwing error by F. | 262 271 281
+N challenged (play at b1), call on the field was overturned: | 281 243 270
+N lines out to F | 221 250 214
+N steals (#) b2 base. | 248 214 196
+N grounds out softly to F. | 211 206 237
+N out at b2 on the throw, FF. | 216 197 193
+N singles on a soft bunt ground ball to F. | 170 146 251
+N singles on a bunt ground ball to F. | 184 169 212
+N advances to b2, on a throwing error by F. | 183 188 189
+N triples (#) on a line drive to F. | 195 153 179
+N triples (#) on a sharp line drive to F. | 175 163 140
+N out at home on the throw, FF. | 134 175 166
+N pops out to F | 133 189 152
+N lines into a double play, FF. | 146 155 163
+N singles on a line drive to F | 159 155 139
+N singles on a line drive to F, deflected by F. | 150 142 138
+fielding error by F. | 151 142 135
+N singles on a ground ball to F | 143 160 119
+N pops out softly to F. | 143 128 131
+N advances to b2, on a fielding error by F. | 126 134 140
+N challenged (tag play), call on the field was upheld: | 117 132 149
+N challenged (play at b1), call on the field was upheld: | 120 99 136
+N grounds into a double play, FF out at b2. | 127 98 126
+N advances to b3, on a throwing error by F. | 110 133 100
+N homers (#) on a line drive to left field. | 109 117 116
+N doubles (#) on a sharp ground ball to F. | 116 121 104
+N triples (#) on a fly ball to F. | 107 105 122
+N pops out softly to F in foul territory. | 121 107 104
+N out at b3 on the throw, FF. | 110 107 114
+N reaches on a fielder's choice. | 7 148 175
+N triples (#) on a sharp fly ball to F. | 106 106 113
+N grounds out to F | 77 105 131
+N challenged (tag play), call on the field was overturned: | 93 117 96
+N bunt grounds out softly, FF. | 89 104 111
+N homers (#) on a line drive to left center field. | 103 97 100
+N grounds out sharply to F. | 100 111 82
+N grounds into a force out, FF out at b2. | 82 108 91
+N homers (#) on a line drive to right field. | 91 99 89
+N reaches on F interference by N. | 100 86 83
+N singles on a sharp ground ball to F, deflected by F. | 91 114 61
+N singles on a pop up to F. | 83 75 96
+N lines out sharply to F | 90 109 53
+N lines into an unassisted double play, F. | 73 87 89
+N lines out softly to F. | 90 90 59
+wild pitch by F. | 83 79 68
+N homers (#) on a line drive to right center field. | 71 88 71
+N advances to b3, on a fielding error by F. | 83 69 76
+N flies out sharply to F | 85 80 44
+N bunt grounds out, FF. | 71 54 77
+N lines out, FF. | 81 62 59
+N homers (#) on a line drive to center field. | 76 65 58
+N doubles (#) on a ground ball to F, deflected by F. | 54 81 60
+N flies into a double play, FF. | 72 61 61
+N strikes out swinging and N caught stealing b2, FF. | 60 74 59
+umpire reviewed (home run), call on the field was upheld: | 58 59 67
+N singles on a line drive to F scores. | 71 52 49
+N grounds out sharply, FF | 49 59 64
+N singles on a sharp line drive to F | 57 59 55
+N singles on a ground ball to F scores. | 57 65 45
+N grounds out softly, FF | 46 44 74
+N hits a ground-rule double (#) on a line drive down the left-field line. | 56 54 50
+N triples (#) on a ground ball to F. | 59 50 47
+N hits a sacrifice bunt. | 28 56 67
+N reaches on a missed catch error by F, assist to F. | 64 44 40
+N singles on a fly ball to F, deflected by F. | 41 59 48
+N ground bunts into a force out, FF. | 41 38 66
+N doubles (#) on a line drive to F, deflected by F. | 38 43 63
+N challenged (force play), call on the field was upheld: | 47 47 46
+N singles on a ground ball to F to b2. | 52 41 45
+N hits a ground-rule double (#) on a fly ball down the left-field line. | 40 43 46
+N doubles (#) on a sharp line drive to F | 48 47 34
+N hits a ground-rule double (#) on a line drive to right field. | 40 50 38
+N hits a ground-rule double (#) on a line drive down the right-field line. | 37 48 39
+N singles on a line drive to F to b2. | 43 46 35
+N singles on a sharp line drive to F, deflected by F. | 40 44 38
+N steals (#) b3 base. | 54 30 36
+N doubles (#) on a fly ball to F, deflected by F. | 30 40 50
+N grounds out, FF to b3. | 48 24 48
+N out on a sacrifice fly to F scores. | 34 50 33
+N bunt pops out softly to F. | 34 32 41
+N singles on a ground ball to F to b3. | 33 43 30
+N challenged (hit by pitch), call on the field was upheld: | 29 36 41
+N doubles (#) on a line drive to F | 27 45 31
+N singles on a soft line drive to F. | 38 23 39
+N singles on a line drive to F to b3. | 26 49 24
+N hits a ground-rule double (#) on a fly ball to left-center field. | 35 34 29
+N intentionally walks N | 36 32 29
+N challenged (force play), call on the field was overturned: | 26 30 40
+N hits a ground-rule double (#) on a fly ball to right-center field. | 33 32 28
+N out on a sacrifice bunt to F. | 32 35 24
+N hits a ground-rule double (#) on a line drive to left-center field. | 46 21 22
+N hits a ground-rule double (#) on a fly ball down the right-field line. | 27 29 33
+N grounds out, FF to b2. | 27 33 29
+N strikes out on automatic strike. | 37 22 28
+N called out on strikes and N caught stealing b2, FF. | 29 32 26
+N hits a ground-rule double (#) on a line drive to right-center field. | 23 37 27
+N doubles (#) on a sharp line drive to F, deflected by F. | 22 33 29
+N hits a grand slam (#) to right field. | 22 25 36
+passed ball by F. | 22 29 31
+N doubles (#) on a line drive to F scores. | 23 31 28
+N reaches on a fielder's choice out, F unassisted. | 29 28 22
+N hits a grand slam (#) to right center field. | 28 27 24
+N hits a grand slam (#) to left field. | 33 22 21
+N singles on a sharp fly ball to F. | 32 18 25
+N challenged (home-plate collision), call on the field was upheld: | 26 19 30
+N out on batter interference. | 26 26 21
+N hits a ground-rule double (#) on a fly ball to right field. | 29 20 24
+N hits a grand slam (#) to left center field. | 25 27 21
+N bunt pops out softly to F in foul territory. | 26 20 26
+N strikes out swinging, FF | 20 19 32
+N doubles (#) on a sharp line drive to F scores. | 31 23 17
+N hits a grand slam (#) to center field. | 23 19 25
+N singles on a sharp ground ball to F | 20 27 16
+N singles on a fly ball to F | 25 23 15
+N singles on a soft ground ball to F, deflected by F. | 14 22 27
+N bunt pops out to F in foul territory. | 16 24 22
+N hits a ground-rule double (#) on a line drive to left field. | 17 21 24
+missed catch error by F, assist to F. | 13 24 21
+N out at home, FF. | 21 13 22
+N out at b2, FF. | 13 16 27
+N pops into a force out, FF. | 15 21 20
+N singles on a sharp line drive to F scores. | 18 21 16
+N lines into a force out, FF. | 23 18 13
+N bunt pops out to F. | 15 17 21
+umpire reviewed (home run), call on the field was overturned: | 19 19 15
+N grounds into a force out, FF to b3. | 14 20 16
+N doubles (#) on a ground ball to F | 19 20 11
+N lines out sharply, FF. | 19 20 11
+N challenged (hit by pitch), call on the field was overturned: | 4 4 40
+N doubles (#) on a pop up to F. | 18 11 19
+N out on a sacrifice fly to F in foul territory. | 14 13 19
+N flies into a force out, FF. | 13 18 15
+N strikes out on a foul bunt. | 10 16 19
+N grounds out, FF scores. | 17 10 17
+N advances to b2, on a missed catch error by F, assist to F. | 19 11 14
+N grounds into a force out, FF scores. | 10 18 11
+N hits a ground-rule double (#) on a fly ball to left field. | 7 19 13
+N doubles (#) on a fly ball to F | 12 14 11
+N flies into a sacrifice double play, FF. | 13 14 9
+N flies out to F to b3. | 12 15 9
+N doubles (#) on a sharp fly ball to F, deflected by F. | 16 14 5
+N out at b3, FF. | 11 7 17
+N singles on a soft fly ball to F. | 14 12 6
+N lines out to F in foul territory. | 11 12 9
+N challenged (catch or drop), call on the field was upheld: | 12 14 6
+N hits a ground-rule double (#) on a line drive to center field. | 7 12 13
+N out on a sacrifice bunt, FF to b3. | 8 8 14
+N challenged (catch or drop), call on the field was overturned: | 11 7 12
+N singles on a sharp line drive to F to b2. | 12 11 7
+N doubles (#) on a sharp fly ball to F | 7 15 8
+N doubles (#) on a sharp ground ball to F, deflected by F. | 5 15 9
+N pops into a double play, FF. | 7 14 8
+N doubles (#) on a fly ball to F scores. | 9 12 8
+N singles on a sharp line drive to F to b3. | 7 15 7
+N grounds out to F to b3. | 8 2 18
+N singles on a pop up to F, deflected by F. | 11 8 9
+N pops out sharply to F. | 10 14 4
+N singles on a ground ball. | 6 11 11
+N triples (#) on a sharp ground ball to F. | 8 9 10
+N grounds into an unassisted double play, F. | 6 11 10
+N singles on a fly ball to F scores. | 12 8 6
+N challenged (F interference), call on the field was overturned: | 2 5 19
+N flies out sharply to F in foul territory. | 6 11 9
+N bunt grounds out to F. | 11 6 8
+N grounds into a double play, FF to b3. | 4 6 14
+N out at b2, hit by batted ball, F unassisted. | 5 8 11
+N bunt grounds out softly to F. | 5 10 9
+N doubles (#) on a ground ball to F scores. | 4 14 5
+N triples (#) on a line drive to F, deflected by F. | 9 4 10
+N singles on a ground ball to F , deflected by F. | 22 0 0
+N advances to b2, on a throwing error by F | 8 10 4
+N reaches on a fielding error by F | 7 9 6
+N out at b2 on the throw, FF | 10 3 9
+N singles on a ground ball to F, deflected by F | 3 10 9
+N grounds out, FFGrom. | 0 14 8
+throwing error by F | 8 9 4
+N grounds into a force out, fielded by F out at b2. | 5 9 7
+N out on a sacrifice bunt, FF to b2. | 2 5 14
+N doubles (#) on a line drive to F to b3. | 8 6 7
+N called out on strikes, FF. | 3 11 7
+N grounds out softly to F | 4 5 11
+N hit into a fielder's choice double play, FF. | 5 8 7
+umpire reviewed (play at b1), call on the field was overturned: | 6 6 7
+N doubles (#) on a sharp fly ball to F scores. | 8 6 5
+N pops out softly to F on the infield fly rule. | 4 8 7
+N singles on a bunt ground ball to F, deflected by F. | 8 7 3
+N singles on a sharp ground ball to F scores. | 5 6 7
+N triples (#) on a fly ball to F, deflected by F. | 3 8 7
+N triples (#) on a sharp fly ball to F, deflected by F. | 7 4 6
+N challenged (stadium boundary call), call on the field was overturned: | 3 10 4
+N doubles (#) on a soft ground ball to F. | 8 4 5
+N doubles (#) on a sharp line drive to F to b3. | 5 6 6
+N triples (#) on a sharp line drive to F, deflected by F. | 6 2 9
+N flies out softly to F. | 9 5 3
+N hits a ground-rule double (#) on a fly ball to center field. | 8 4 5
+fielding error by F | 5 5 6
+N advances to b3, on a missed catch error by F, assist to F. | 8 4 4
+N singles on a soft pop up to F. | 4 5 7
+N singles on a fly ball to F to b2. | 4 2 10
+N challenged (slide interference), call on the field was upheld: | 10 1 5
+N singles on a fly ball to F to b3. | 4 8 4
+umpire reviewed (tag play), call on the field was upheld: | 2 5 9
+N strikes out swinging, F. | 7 6 2
+N grounds out softly, FF to b2. | 2 6 7
+N advances to b1, on a missed catch error by F, assist to F. | 6 3 6
+N doubles (#) on a ground ball to F to b3. | 5 5 5
+N strikes out on a foul tip and N caught stealing b2, FF. | 4 4 6
+N advances to b3, on a throwing error by F | 5 4 5
+N challenged (stadium boundary call), call on the field was upheld: | 6 4 4
+N singles on a ground ball to F, deflected by F to b3. | 2 6 6
+N flies out to F on the infield fly rule. | 7 4 3
+N reaches on a fielder's choice, fielded by F scores. | 3 7 4
+N grounds out, FGrom to F. | 1 7 6
+N lines into a double play, FF out at b1. | 3 4 6
+N challenged (trap play), call on the field was upheld: | 4 6 3
+N doubles (#) on a soft line drive to F. | 6 2 5
+N triples (#) on a line drive to F | 2 4 7
+N singles on a sharp ground ball to F to b2. | 1 8 4
+N lines out softly to F | 9 2 1
+N singles on a ground ball to F, deflected by F scores. | 5 2 4
+umpire reviewed (play at b1), call on the field was upheld: | 4 2 5
+N grounds into a double play, FF scores. | 5 0 6
+N strikes out on a missed bunt. | 3 5 3
+N grounds into a double play, FF out at b3. | 4 4 3
+N singles on a sharp ground ball to F to b3. | 6 4 1
+N advances to b2, on a fielding error by F | 6 4 1
+N hits a ground-rule double (#) on a ground ball down the left-field line. | 4 4 3
+N singles on a soft bunt ground ball to F, deflected by F. | 2 3 6
+N reaches on a throwing error by F | 3 4 3
+N bunt lines out softly to F. | 3 4 3
+N caught stealing b3 base, FF. | 3 5 2
+N pops into a double play in foul territory, FF. | 2 6 2
+N singles on a soft bunt pop to F. | 2 1 7
+N reaches on a fielding error by F to b2. | 5 2 2
+N grounds out sharply, FF to b3. | 3 3 3
+N grounds out sharply to F | 3 6 0
+N doubles (#) on a pop up to F, deflected by F. | 1 4 4
+N bunt lines out to F. | 2 4 3
+N ground bunts into a double play, FF. | 6 2 1
+N singles on a bunt pop to F. | 1 3 5
+umpire reviewed (force play), call on the field was upheld: | 3 2 4
+N out at b1 on the throw, FF. | 2 5 2
+N challenged (F interference), call on the field was upheld: | 1 1 7
+N doubles (#) to left field, on fan interference. | 5 3 1
+N strikes out swinging and N caught stealing b3, FF. | 4 3 2
+N challenged (touching a base), call on the field was upheld: | 3 3 3
+N flies out sharply to F to b3. | 2 7 0
+N singles on a bunt ground ball to F | 1 5 2
+N grounds out softly, FF to b3. | 3 2 3
+N lines out, FF | 2 2 4
+N reaches on a fielder's choice, fielded by F to b2. | 5 1 2
+N pops out softly to F | 3 0 5
+N reaches on a fielding error by F to b3. | 4 1 3
+N grounds out to F to b2. | 2 2 4
+umpire reviewed (rules check), call on the field was upheld: | 3 3 2
+N hits a sacrifice fly. | 4 3 1
+N triples (#) on a sharp line drive to F | 3 4 1
+N singles on a line drive to F out at b2 on the throw, FF. | 2 2 4
+N singles on a soft ground ball to F | 6 1 0
+N triples (#) on a sharp fly ball to F | 5 1 1
+N steals (#) home. | 5 2 0
+N pops out sharply to F in foul territory. | 2 4 1
+N doubles (#) to right field, on fan interference. | 2 3 2
+N bunt grounds out softly, FF | 1 2 4
+N challenged (trap play), call on the field was overturned: | 1 4 2
+N lines out sharply to F to b3. | 2 4 1
+N challenged (fair or foul in outfield), call on the field was upheld: | 1 2 4
+N challenged (timing play), call on the field was upheld: | 2 3 2
+N triples (#) on a line drive to F scores. | 0 4 3
+N flies out to F in foul territory, on fan interference. | 2 2 2
+N advances to b3, on a fielding error by F | 4 1 1
+N lines into an unassisted double play, F out at b1. | 1 2 3
+N reaches on a fielding error by F scores. | 1 2 3
+N challenged (tag-up play), call on the field was upheld: | 1 4 1
+N doubles (#) on a sharp fly ball to F to b3. | 2 2 2
+N bunt grounds out to F | 1 2 3
+N grounds out softly, FF scores. | 1 3 2
+N singles on a pop up to F | 1 3 2
+N triples (#) on a sharp fly ball to F scores. | 2 2 2
+N bunt pops into a double play, FF. | 2 1 3
+N out at home, F. | 1 5 0
+N singles on a fly ball to F, deflected by F | 3 3 0
+N doubles (#) on a sharp ground ball to F | 2 3 1
+umpire reviewed (hit by pitch), call on the field was upheld: | 1 4 1
+N doubles (#) on a sharp ground ball to F scores. | 2 3 1
+N grounds into a double play, FF out at home. | 1 4 1
+N grounds out softly, FGrom to F. | 0 5 1
+N hits an inside-the-park home run (#) on a fly ball to right-center field. | 0 3 3
+N challenged (fair or foul in outfield), call on the field was overturned: | 0 0 6
+N reaches on a fielder's choice, fielded by F to b3. | 3 2 0
+N flies out, FF. | 3 1 1
+N challenged (other), call on the field was upheld: | 3 1 1
+N advances to b1, on a fielding error by F. | 3 1 1
+N strikes out swinging and N was picked off b3, FF. | 2 3 0
+N singles on a fly ball to F, deflected by F scores. | 1 3 1
+N singles on a sharp line drive to F out at b2 on the throw, FF. | 2 1 2
+N singles on a line drive to F , deflected by F. | 5 0 0
+N triples (#) on a fly ball to F | 3 0 2
+N out at b2, F. | 4 0 1
+N singles on a soft ground ball to F scores. | 2 2 1
+N doubles (#) on a fly ball to F to b3. | 2 2 1
+N challenged (fan interference), call on the field was overturned: | 1 3 1
+N triples (#) on a ground ball to F scores. | 1 2 2
+N triples (#) on a ground ball to F | 1 2 2
+N singles on a line drive to F, deflected by F | 0 5 0
+N advances to b1, on a throwing error by F. | 0 4 1
+N lines out to F to b3. | 0 2 3
+N triples (#) on a sharp line drive to F scores. | 0 1 4
+N lines into a double play, FF out at b2. | 2 0 2
+N singles on a ground ball to F, deflected by F to b2. | 2 1 1
+N challenged (fan interference), call on the field was upheld: | 3 1 0
+N singles on a soft bunt ground ball to F to b2. | 1 2 1
+N singles on a fly ball to F , deflected by F. | 4 0 0
+umpire reviewed (record keeping), call on the field was upheld: | 4 0 0
+N challenged (shift violation), call on the field was overturned: | 1 1 2
+N reaches on a missed catch error by F, assist to FF. | 2 1 1
+N hits a ground-rule double (#) on a ground ball down the right-field line. | 1 1 2
+N challenged (tag-up play), call on the field was overturned: | 2 1 1
+N doubles (#) to right center field, on fan interference. | 2 1 1
+N advances to b2, on a missed catch error by F. | 2 1 1
+N singles on a soft ground ball to F to b2. | 1 1 2
+N challenged (grounds rule), call on the field was overturned: | 3 0 1
+N challenged (timing play), call on the field was overturned: | 2 0 2
+N challenged (touching a base), call on the field was overturned: | 3 0 1
+N hits an inside-the-park home run (#) on a fly ball to center field. | 1 1 2
+N out at b3, hit by batted ball, F unassisted, N to b2. | 2 2 0
+N bunt lines into a double play, FF. | 1 2 1
+N doubles (#) to center field, on fan interference. | 1 3 0
+N lines out softly to F in foul territory. | 2 1 1
+N challenged (slide interference), call on the field was overturned: | 1 2 1
+umpire reviewed (fan interference), call on the field was upheld: | 1 2 1
+N singles on a ground ball to F out at b2 on the throw, FF. | 1 2 1
+N pops into a force out, fielded by F. | 0 2 2
+N singles on a soft bunt ground ball to F | 0 2 2
+N singles on a sharp line drive to F, deflected by F | 0 2 2
+throwing error by F, assist to F. | 0 1 3
+N bunt pops into a force out, FF. | 0 2 2
+N singles on a bunt ground ball to F scores. | 0 0 4
+N out at home on the throw, FF | 1 0 2
+N challenged (other), call on the field was overturned: | 2 1 0
+N flies into a double play in foul territory, FF. | 1 2 0
+N out to F. | 2 1 0
+N singles on a bunt ground ball to F to b3. | 2 0 1
+N strikes out swinging and N caught stealing home, FF. | 1 2 0
+N hits an inside-the-park home run (#) on a fly ball to right field. | 1 1 1
+N reaches on a fielder's choice out, FF out at b3. | 2 1 0
+N hits an inside-the-park home run (#) on a fly ball to left-center field. | 2 1 0
+N singles on a soft line drive to F scores. | 2 0 1
+N hits an inside-the-park home run (#) on a line drive to center field. | 2 1 0
+N doubles (#) on a line drive to F , deflected by F. | 3 0 0
+N grounds into a triple play, FF. | 1 1 1
+N pops into an unassisted double play, F. | 3 0 0
+N bunt pops into a double play in foul territory, FF. | 1 2 0
+N lines into a triple play, FF. | 1 2 0
+N reaches on a throwing error by F scores. | 1 0 2
+N singles on a soft pop up to F, deflected by F. | 1 0 2
+N singles on a line drive to F out at home on the throw, FF. | 1 1 1
+N reaches on a defensive shift violation error by F. | 0 1 2
+N hits a ground-rule double (#) on a ground ball to left field. | 0 1 2
+N hits an inside-the-park home run (#) on a line drive to right-center field. | 0 1 2
+N singles on a bunt ground ball to F to b2. | 0 3 0
+N reaches on a throwing error by F to b2. | 0 2 1
+N singles on a fly ball to F, deflected by F to b3. | 0 3 0
+N grounds out, F los N to F. | 0 3 0
+N out at , F. | 0 2 1
+N ground bunts into a force out, FF out at b2. | 0 1 2
+N singles on a soft ground ball to F to b3. | 0 3 0
+umpire reviewed (home-plate collision), call on the field was upheld: | 0 1 2
+N pops out, FF. | 0 1 2
+NGrom intentionally walks N. | 0 0 3
+N singles. | 0 0 3
+N lines out to F on the infield fly rule. | 0 0 3
+N out on a sacrifice fly. | 0 0 3

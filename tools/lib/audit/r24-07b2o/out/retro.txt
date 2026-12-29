@@ -1,0 +1,40 @@
+games {2024: 2429, 2025: 2430, 2026: 2429} plate appearances 549224
+kind (Retrosheet)                                                    2024    2025    2026    all  per 10k  bases/play outs/play price  runs/season
+steal of second                                                      3127    3011    2880   3006   164.2     1.10     0.07     0.14      416
+steal of third                                                        466     414     386    422    23.1     1.38     0.04     0.23       97
+steal of home                                                          25      14      23     21     1.1     2.11     0.08     0.70       14
+two or more steal at once                                             154     143     145    147     8.0     2.10     0.04     0.39       57
+caught stealing second                                                675     702     715    698    38.1     0.01     1.14    -0.44     -304
+caught stealing third                                                  78      89      77     81     4.4     0.17     1.05    -0.59      -48
+caught stealing home                                                   33      22      15     23     1.3     0.19     1.03    -0.60      -14
+caught stealing, safe on an error                                      11       8      18     12     0.7     1.49     0.05     0.27        3
+picked off, out, by the pitcher                                       157     160     188    168     9.2     0.00     1.00    -0.46      -78
+picked off, out, by the catcher                                        32      50      33     38     2.1     0.01     1.06    -0.62      -24
+picked off while breaking for the next base, out                      164     168     157    163     8.9     0.05     1.00    -0.43      -70
+pickoff throw gets away                                               164     139     159    154     8.4     1.32     0.01     0.24       37
+steal, then more on a bad throw                                       162     145     170    159     8.7     2.18     0.09     0.39       61
+wild pitch                                                           1440    1430    1423   1431    78.1     1.31     0.01     0.26      373
+passed ball                                                           239     233     242    238    13.0     1.27     0.03     0.25       60
+balk                                                                  197     181     157    178     9.7     1.29     0.00     0.26       46
+no try to stop the steal (indifference)                               279     289     300    289    15.8     1.01     0.00     0.11       31
+out trying for a base on a ball in the dirt                            58      60      34     51     2.8     0.13     0.99    -0.49      -25
+other advance                                                           2       7       4      4     0.2     1.54     0.00     0.31        1
+foul fly dropped                                                       25      35      31     30     1.7     0.00     0.00     0.00        0
+runner out on a wild pitch or passed ball                               2       4       4      3     0.2     0.60     1.00    -0.33       -1
+wild pitch or passed ball, a runner takes two                          28      18      17     21     1.1     2.54     0.02     0.63       13
+a rundown on a steal or pickoff (four hands or more)                   51      40      46     46     2.5     0.17     1.02    -0.48      -22
+a rundown on a batted ball (a runner out by four hands or more)        60      52      70     61     3.3     1.58     1.09    -0.03       -2
+bunt put in play                                                     1191    1268    1644   1368    74.7     0.87     0.66     0.02       31
+batter out trying for more                                            296     264     281    280    15.3     1.26     1.00     0.14       38
+a runner moves up on a throw elsewhere                                  0       0       0      0     0.0      nan      nan      nan      nan
+interference by the batter                                             15      18      17     17     0.9     0.06     1.00    -0.27       -5
+interference by a runner                                               13      13       9     12     0.6     0.20     1.43    -0.68       -8
+interference by a fan                                                   0       0       0      0     0.0      nan      nan      nan      nan
+interference by the umpire                                              0       0       0      0     0.0      nan      nan      nan      nan
+obstruction                                                             5       6       2      4     0.2     1.62     0.00     0.58        3
+runner hit by a batted ball                                             8      12      12     11     0.6     0.19     1.00    -0.34       -4
+runner passes another                                                   0       0       0      0     0.0      nan      nan      nan      nan
+appeal                                                                  0       0       0      0     0.0      nan      nan      nan      nan
+batter out of turn                                                      0       0       0      0     0.0      nan      nan      nan      nan
+triple play                                                             2       3       1      2     0.1     0.00     3.00    -1.61       -3
+error, any                                                           2566    2422    2467   2485   135.7     1.28     0.05     0.56     1386

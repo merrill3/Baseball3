@@ -1,0 +1,117 @@
+=== A. outs on the bases on hits: who, where, through how many hands (chain after "on the throw,"). MLB plays by year; a league-season
+at   1.0    2.0   3.0    4.0
+who                         
+1    0.0    3.0  78.0   76.0
+2    0.0    0.0   2.0  101.0
+B    4.0  230.0  43.0    3.0
+from the outfield, by field and hands (2 straight, 3 one middleman, 4 and more a rundown or two relays), runners only, to third and home:
+n         2   3  4  5  6  7
+f  at                      
+CF 3.0   58  13  0  1  0  0
+   4.0   44  82  0  1  0  0
+LF 3.0   47  16  5  0  0  0
+   4.0  107  75  3  3  0  0
+RF 3.0   59  16  3  0  0  0
+   4.0   96  53  5  3  1  1
+the batter:
+n          1    2   3   4  5  6
+ev     f                       
+double CF  0    8  17   8  0  0
+       LF  0    3  12   7  2  0
+       RF  0    8  43   6  0  0
+single CF  0   96  33   5  2  0
+       LF  0  198  36  10  4  1
+       RF  1  184  67  15  4  1
+triple CF  0    0   1   0  0  0
+       LF  0    0   2   0  0  0
+       RF  0    0   2   0  0  0
+turned by review, of 100: runners 5.6, batters 9.1
+
+left field, hits in the air, a runner put out at home (their words: /root/w/read_lf.txt)
+148 in all years; {2: 77, 3: 66, 4: 3, 5: 2} who {'2': 81, '1': 67}
+
+put out advancing after a catch: at second 52, third 64, home 93 (three years as fetched)
+  at 3 hands {2: 48, 3: 15, 4: 1} fielder {'CF': 24, 'RF': 20, 'LF': 17, '2B': 3}
+  at 4 hands {2: 89, 3: 1, 6: 1, 5: 1, 4: 1} fielder {'RF': 43, 'LF': 26, 'CF': 18, 'SS': 3, '3B': 1, '2B': 1, '1B': 1}
+  at 2 hands {2: 29, 3: 14, 0: 5, 4: 4} fielder {'CF': 23, 'LF': 9, 'RF': 9, '2B': 3, 'SS': 2, '1B': 1, '3B': 1}
+
+=== B. runners doubled off, by the ball and who caught it, a league-season; and of 1,000 catches with that runner on under two out
+MLB
+                 ball  off 1st  /1000  off 2nd  /1000  off 3rd  /1000
+  line to the infield    126.4  231.7     63.4  196.9     16.7  108.0
+ line to the outfield     19.0   13.5     10.7   13.0      0.0    0.0
+   fly to the infield      0.7    4.8      0.7   10.0      0.0    0.0
+  fly to the outfield     18.3    4.1      6.3    2.5      0.7    0.6
+ popup to the infield     10.3    6.3      3.7    3.8      0.7    1.6
+popup to the outfield      0.0    0.0      0.0    0.0      0.0    0.0
+  2024: 250 a league-season, outfielders caught 59 of them
+  2025: 276 a league-season, outfielders caught 55 of them
+  2026: 289 a league-season, outfielders caught 51 of them
+ours (hbf)
+                 ball  off 1st  /1000  off 2nd  /1000  off 3rd  /1000
+  line to the infield     39.7   69.1     10.5   32.1      3.7   26.6
+ line to the outfield     21.7   16.6      5.7    7.8      0.0    0.0
+   fly to the infield      3.2   21.3      0.2    3.0      0.0    0.0
+  fly to the outfield     71.2   17.3     22.7    9.7      0.0    0.0
+ popup to the infield     45.2   28.6     10.7   11.6      0.0    0.0
+popup to the outfield     21.0   26.3      4.0    8.7      0.0    0.0
+ours: of those doubled off, 85 of 100 had left with the pitch
+
+=== C. errors: who and what, a league-season (MLB by year, all; ours)
+MLB
+what  catch  dropped  fielded  thrown
+by                                   
+P      25.0      2.0     30.0    40.0
+C       0.0      1.0      2.0     5.0
+1B     26.0      5.0     77.0    23.0
+2B      0.0     13.0    102.0    31.0
+3B      0.0      9.0    159.0   144.0
+SS      0.0     12.0    154.0   122.0
+LF      0.0     26.0      0.0     0.0
+CF      0.0     22.0      0.0     0.0
+RF      0.0     21.0      0.0     0.0
+ours
+what  dropped  fielded  thrown
+by                            
+P         0.0     47.0    18.0
+C         1.0      0.0     0.0
+1B        7.0     98.0    16.0
+2B        5.0    160.0    58.0
+3B        4.0    142.0    89.0
+SS        2.0    181.0   101.0
+LF       25.0      0.0     0.0
+CF       27.0      0.0     0.0
+RF       22.0      0.0     0.0
+where the batter ends, of 100 (1, 2, 3, 4, out)
+  MLB  fielded  1570 [np.float64(94.1), np.float64(5.7), np.float64(0.1), np.float64(0.0), np.float64(0.1)] price 0.41
+  ours fielded  2514 [np.float64(82.8), np.float64(17.2), np.float64(0.0), np.float64(0.0), np.float64(0.0)] price 0.43
+  MLB  thrown   1094 [np.float64(75.1), np.float64(22.8), np.float64(1.6), np.float64(0.0), np.float64(0.5)] price 0.44
+  ours thrown   1137 [np.float64(82.9), np.float64(17.1), np.float64(0.0), np.float64(0.0), np.float64(0.0)] price 0.40
+  MLB  dropped  331 [np.float64(48.0), np.float64(46.8), np.float64(4.2), np.float64(0.3), np.float64(0.6)] price 0.60
+  ours dropped  378 [np.float64(82.3), np.float64(17.7), np.float64(0.0), np.float64(0.0), np.float64(0.0)] price 0.48
+  MLB  catch    156 [np.float64(92.9), np.float64(7.1), np.float64(0.0), np.float64(0.0), np.float64(0.0)] price 0.42
+runners behind the ball: bases gained by the man on first, second, third, of 100 (0 or out, 1, 2, 3)
+  fielded  from 1: MLB 312 [0, 77, 20, 3] ours 755 [0, 100, 0, 0]
+  fielded  from 2: MLB 275 [15, 57, 28, 0] ours 445 [0, 100, 0, 0]
+  fielded  from 3: MLB 147 [9, 91, 0, 0] ours 226 [0, 100, 0, 0]
+  thrown   from 1: MLB 173 [1, 44, 45, 10] ours 268 [0, 100, 0, 0]
+  thrown   from 2: MLB 188 [9, 41, 50, 0] ours 177 [0, 100, 0, 0]
+  thrown   from 3: MLB 74 [7, 93, 0, 0] ours 94 [0, 100, 0, 0]
+  dropped  from 1: MLB 83 [0, 49, 35, 16] ours 115 [0, 100, 0, 0]
+  dropped  from 2: MLB 77 [10, 34, 56, 0] ours 60 [0, 20, 80, 0]
+  dropped  from 3: MLB 31 [0, 100, 0, 0] ours 32 [0, 100, 0, 0]
+errors on a hit, by who (MLB, a league-season)
+col_0  catch  fielded  thrown
+0                            
+P        0.0      0.0    58.0
+C        2.0      2.0    12.0
+1B       0.0      0.0    10.0
+2B       1.0      2.0    39.0
+3B       0.0      2.0    62.0
+SS       1.0      2.0    62.0
+LF       0.0     53.0    38.0
+CF       0.0     62.0    26.0
+RF       0.0     65.0    37.0
+ours {'RF': 235.0, 'LF': 210.0, 'CF': 209.0}
+
+scorers: errors in the words, a game, by home park: spread between park-years 0.132, by chance 0.102, mean 0.840; the same parks a year on, correlation [np.float64(0.33), np.float64(0.36)]

@@ -1,0 +1,105 @@
+games {2024: 2429, 2025: 2430, 2026: 2429} plate appearances {2024: 182869, 2025: 183362, 2026: 184288}
+counts are a league-season of 2,430 games; price is runs a play, then runs a league-season; "against" is the same bases and outs without the kind
+kind                                                             2024    2025    2026    all  per 10k  outs/play  price  against(pool)  runs/season
+error: batter reaches, a grounder misplayed                       572     496     533    534    29.1     0.01     0.42     0.68 (outs)              361
+error: batter reaches, a ball in the air dropped                  118     114     100    111     6.0     0.01     0.60     0.88 (outs)               97
+error: batter reaches, a grounder misplayed by an outfielder        0       0       0      0     0.0      nan      nan                              nan
+error: batter reaches, thrown                                     353     351     358    354    19.3     0.02     0.43     0.67 (outs)              237
+error: batter reaches, catch of a throw missed                     67      45      44     52     2.8     0.00     0.42     0.66 (outs)               34
+error on a hit, an extra base                                     553     547     510    537    29.2     0.02     0.96     0.31 (the same hit)      169
+fielder's choice, nobody out, with an error                       290     286     306    294    16.0     0.01     0.77                              227
+error on an out                                                   124     140     136    133     7.3     0.77     0.23                               31
+error on a strikeout or walk                                       21      20      23     21     1.2     0.64     0.24                                5
+batter out trying for more on his hit                             293     264     281    279    15.2     1.00     0.14    -0.43 (the same hit)     -120
+runner out on a hit                                               235     272     272    260    14.2     1.01    -0.08    -1.01 (the same hit)     -262
+runner hit by a batted ball                                         8      12      12     11     0.6     1.00    -0.34                               -4
+runner doubled off after a catch                                  250     276     289    272    14.8     2.00    -0.85    -0.49 (air outs)         -135
+runner out advancing after a catch                                 73      78      62     71     3.9     1.98    -1.04    -0.70 (air outs)          -50
+fielder's choice, nobody out, no error                             88     101     102     97     5.3     0.11     0.64                               62
+runner out at the next base, not forced                           313     325     318    319    17.4     1.00    -0.69                             -221
+ground double play not through second                              64      83      83     77     4.2     2.00    -1.31                             -100
+infield fly                                                       287     270     299    285    15.5     1.00    -0.60    -0.14 (air outs)          -40
+ball in the air falls, runner forced                               52      63      54     56     3.1     1.00    -0.34                              -19
+deflected, a hit                                                 1268    1329    1272   1289    70.2     0.02     0.53                              685
+deflected, an out by two fielders                                 182     171     176    176     9.6     1.00    -0.22                              -38
+sacrifice bunt                                                    452     560     682    565    30.8     0.91    -0.09                              -51
+bunt hit                                                          371     341     499    404    22.0     0.01     0.50                              201
+bunt, an out, no sacrifice                                        333     329     408    357    19.4     1.02    -0.32                             -116
+strikeout on a foul bunt                                           10      16      19     15     0.8     1.00    -0.46                               -7
+intentional walk                                                  509     556     545    537    29.2     0.00     0.19                              101
+ground-rule double                                                416     435     402    418    22.8     0.01     0.70    -0.05 (doubles)           -22
+fan interference                                                   17      17       8     14     0.8     0.24     0.49                                7
+batter interference                                                26      26      21     24     1.3     1.21    -0.38                               -9
+runner interference                                                 0       0       0      0     0.0      nan      nan                              nan
+obstruction                                                         2       1       3      2     0.1     0.00     1.00                                2
+catcher interference                                              100      86      83     90     4.9     0.01     0.35                               32
+strike three gets away, batter on first                            49      56      52     52     2.9     0.03     0.32     0.56 (strikeouts)         29
+strike three dropped, out at first                                471     424     469    455    24.8     1.00    -0.24                             -111
+strikeout and a runner out                                        111     125     100    112     6.1     2.00    -0.68    -0.33 (strikeouts)        -37
+batter takes second on the throw                                  287     316     289    297    16.2     0.10     0.98     0.21 (the same hit)       62
+inside-the-park home run                                            8       9      15     11     0.6     0.06     1.42                               15
+triple play                                                         2       3       1      2     0.1     3.00    -1.61                               -3
+double play by one fielder                                         83     100     103     95     5.2     2.00    -0.88                              -84
+throws among four or more (a rundown)                              85      71      85     80     4.4     1.32    -0.25                              -20
+automatic strike or ball ends it                                   37      22      28     29     1.6     1.00    -0.20                               -6
+review, call turned                                               463     458    1782    901    49.1     0.73    -0.06                              -50
+review, call stands                                               431     426    1901    919    50.1     0.67     0.05                               45
+steal, wild pitch or out on the bases with the last pitch         509     473     427    470    25.6     1.00    -0.20                              -96
+no batter finished (inning ended on the bases)                    316     319     329    321    17.5     1.01    -0.28                              -89
+
+plays with any kind 5.8 of 100; with two or more 0.4
+EVERYTHING ELSE: 113 plays, 38 a league-season, 0.36 of 100 of the plays in a kind
+{B} grounds out, <1B> to <P>N.                                               20
+{B} grounds out, <P>N to <1B>.                                               14
+{B} strikes out on a missed bunt.                                            11
+{B} strikes out swinging, <P> to <1B>.                                        7
+{B} grounds out softly, <P>N to <1B>.                                         6
+{B} grounds out, <P> los N to <1B>.                                           3
+{B} singles.                                                                  3
+{2} advances to b3 on defensive indifference.                                 2
+{B} advances to b2, on a throwing error by <3B>.                              2
+{B} hits a home run (#).                                                      2
+{B} lines out to <P>N.                                                        2
+{B} grounds out, <2B> to <P>N.                                                2
+N challenged (pitch result):                                                  2
+{B} flies into a double play in foul territory, <RF> to <C>.                  1
+{B} hit into a fielder's choice double play, <3B> to <2B>.                    1
+{B} called out on strikes, <P> to <1B>.                                       1
+{B} reaches on an error by N, reaches b1 on a throwing error by N             1
+{B} reaches on an error by 1B N, reaches b1 on a dropped throw error by N     1
+N out at b2 on the throw, <LF> to <2B>.                                       1
+{B} out at b2, <P> to <1B>.                                                   1
+N out at b2 on the throw, <CF> to <2B> to <1B>.                               1
+{B} out to <C>.                                                               1
+N out at home on the throw, <RF> to <2B> to <C>.                              1
+{B} out at b2, <1B>.                                                          1
+{B} hit into a fielder's choice double play, <3B> to <C>.                     1
+plays holding a phrase no group takes: 116, 0.37 of 100 of the plays that are in a kind; no words at all: 331
+{B} singles on a ground ball.                                               28
+{B} grounds out, <1B> to <P>N.                                              20
+{B} grounds out, <P>N to <1B>.                                              14
+{B} hits a sacrifice fly.                                                    8
+{B} grounds out softly, <P>N to <1B>.                                        6
+{B} strikes out swinging and {3} was picked off b3, <C> to <3B> to <C>.      5
+{B} out to <C>.                                                              3
+{B} grounds out, <P> los N to <1B>.                                          3
+{B} singles.                                                                 3
+{B} out on a sacrifice fly.                                                  3
+{2} advances to b3 on defensive indifference.                                2
+{B} singles on a line drive.                                                 2
+{B} hits a home run (#).                                                     2
+{B} grounds out, <2B> to <P>N.                                               2
+{B} singles on a sharp line drive.                                           2
+{B} strikes out swinging and {1} was picked off b1, <C> to <1B> to <C>.      1
+{B} singles on a sharp ground ball.                                          1
+{B} strikes out on a foul tip, <C>.                                          1
+{B} grounds out to <P>N.                                                     1
+N challenge (force play):                                                    1
+{B} grounds out sharply, <1B> to <P> los N.                                  1
+{B} grounds out softly, <P> los N to <1B>.                                   1
+{B} called out on strikes and {3} was picked off b3, <C> to <3B> to <C>.     1
+{B} singles on a line drive to <P>N.                                         1
+{B} grounds out, <1B> to <P> los N.                                          1
+{B} singles on a soft ground ball to <P> los N.                              1
+{B} grounds out sharply, <1B> to <P>N.                                       1
+{B} called out on a swinging pitchout.                                       1
