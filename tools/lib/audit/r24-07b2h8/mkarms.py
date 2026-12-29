@@ -18,3 +18,5 @@ mm_=lambda x:x/304.8
 put('F11',ahead=mm_(11),over=13,man=men(.57,.34,.13)); put('F17',ahead=mm_(17),over=13,man=men(.57,.34,.13)); put('FB',man=men(.57,.34,.13))   # the same men on Cross's ground, and on today's bounce
 # part 6: the share kept upward on the first bounce, under F
 for e in (37,41,45,50): put('H%d'%e,push=0,rise=[-30,e/100],man=men(.57,.34,.13))
+for e in (25,55,60,66): put('H%d'%e,push=0,rise=[-30,e/100],man=men(.57,.34,.13))
+put('L1',push=0,fall=[.4567,.00276,.2,.6],man=men(.57,.34,.13))   # 2024's falling line

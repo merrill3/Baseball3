@@ -83,3 +83,5 @@
 | The falling line and the spread fit 2024's bands | about as well; hits alone can't tell them |
 | The spread it wants | .06 to .10, middle .34 to .38 |
 | What tells them apart | how far out hard chops are fielded; probably not enough balls |
+
+**All got:** told and got are scored in `state.md` 648.
