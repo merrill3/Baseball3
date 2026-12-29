@@ -39,8 +39,8 @@ def fly(p,f,cond=True):   # given the lead went and made it: he goes; he goes an
     a={k:f[k].values for k in ('ml','mls','md','mds','k','ks','th','ths')}; a['zd']=np.zeros(len(f)); wl=F((f.mls.values[:,None]+f.sc.values[:,None]*G9[None]-f.askl.values[:,None])/ERR); c=core(p,a,f.ul.values,np.zeros(len(f)),f.sc.values,None); w=W9[None]*wl; sf=(1-c['up'])*(1-c['ol']); den=(w*(c['up']+sf)).sum(1)
     go=(w*(c['up']*c['ga']+sf*c['gh'])).sum(1)/den; o=(w*(c['up']*c['o3']+sf*c['oh'])).sum(1)/den; L=w.sum(1); return dict(go=go,o=o,lead=L,lo0=(w*c['raw']).sum(1),lo=(w*(1-c['up'])*c['ol']).sum(1),up=(w*c['up']).sum(1)/L,cut=(w*(1-c['up'])*c['cut']).sum(1)/L)
 R84={'b2':[.4167,.8523],'b3':[3.0811,3.0000]}
-def hits_(F2,at=50.):   # singles with first and second taken: a row a toss
-    s=F2.copy(); T_=tosses(pd.read_pickle('/root/w9/hits.pkl').ab.values,'g4x'); J={}
+def hits_(F2,at=50.,draws=12):   # singles with first and second taken: a row a toss
+    s=F2.copy(); T_=tosses(pd.read_pickle('/root/w9/hits.pkl').ab.values,'g4x'); T_=T_[T_.draw<draws]; J={}
     for kd,frm,v in (('s2h',2,'v'),('s13',1,'v1')):
         q=s.assign(kind=kd,v=s[v],tried=0,out=0).drop(columns=['p','far','v1']); q['occ']=q.occ.astype(int); h=build(q,T_,R84); t,_,_,cs=start(h,P9); r=run(h,P9)
         r=r+(np.where((cs==2)|(cs==3),.4,np.where(cs==4,-.65,np.where(cs==5,.5,0))) if kd=='s2h' else -.15); J[kd]=(h,r)
