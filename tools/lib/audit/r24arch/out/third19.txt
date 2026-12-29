@@ -1,0 +1,34 @@
+## 1. Runner on third only, fewer than two out: is "exit speed hardly matters" a sum of two things that cancel? (answer 19, part E)
+  balls 1745; first touched by an infielder 1273
+  outs 0 | by exit speed: balls, of 100 an infielder's; scores of 100: on all | on an infielder's | on balls through; out at home of 100 infielder's
+      0- 75 mph:    68, 94.1 | 32.4 | 28.1 | 100.0 |  3.1
+     75- 85 mph:    57, 91.2 | 28.1 | 21.2 | 100.0 |  0.0
+     85- 95 mph:    97, 77.3 | 46.4 | 30.7 | 100.0 |  2.7
+     95-105 mph:   107, 64.5 | 57.9 | 34.8 | 100.0 |  2.9
+  outs 1 | by exit speed: balls, of 100 an infielder's; scores of 100: on all | on an infielder's | on balls through; out at home of 100 infielder's
+      0- 75 mph:   358, 95.5 | 48.0 | 45.6 | 100.0 | 17.8
+     75- 85 mph:   240, 86.7 | 49.6 | 41.8 | 100.0 | 19.2
+     85- 95 mph:   328, 69.2 | 61.0 | 43.6 | 100.0 | 22.0
+     95-105 mph:   366, 51.1 | 70.5 | 42.2 | 100.0 | 18.2
+    105-130 mph:    93, 34.4 | 78.5 | 37.5 | 100.0 |  6.2
+  outs both | by exit speed: balls, of 100 an infielder's; scores of 100: on all | on an infielder's | on balls through; out at home of 100 infielder's
+      0- 75 mph:   426, 95.3 | 45.5 | 42.9 | 100.0 | 15.5
+     75- 85 mph:   297, 87.5 | 45.5 | 37.7 | 100.0 | 15.4
+     85- 95 mph:   425, 71.1 | 57.6 | 40.4 | 100.0 | 17.2
+     95-105 mph:   473, 54.1 | 67.7 | 40.2 | 100.0 | 14.1
+    105-130 mph:   124, 39.5 | 75.0 | 36.7 | 100.0 |  4.1
+
+## 2. Bases loaded, fewer than two out, an infielder's ball: how many are there to read the force at home on? (answer 19, step 2)
+  balls 1587; by season {'2024': 531, '2025': 496, '2026': 560}
+  outs 0: balls 542; of 100: an out at home 25.6; no run scores 30.3; a double play 30.8; a hit 6.5
+        0- 75 mph:  170, out at home 31.2, no run 31.8
+       75- 85 mph:   78, out at home 21.8, no run 25.6
+       85- 95 mph:  129, out at home 22.5, no run 27.9
+       95-105 mph:  117, out at home 23.9, no run 31.6
+      105-130 mph:   48, out at home 25.0, no run 35.4
+  outs 1: balls 1045; of 100: an out at home 16.7; no run scores 52.2; a double play 38.5; a hit 7.4
+        0- 75 mph:  294, out at home 25.9, no run 44.2
+       75- 85 mph:  197, out at home 15.7, no run 51.3
+       85- 95 mph:  242, out at home 19.0, no run 59.9
+       95-105 mph:  260, out at home 6.9, no run 53.8
+      105-130 mph:   52, out at home 5.8, no run 57.7

@@ -1,6 +1,6 @@
 # Outside question 19: the runner on third when a ground ball is hit: where he is, when he breaks, and what the infielder goes by (Dec 29, 2026)
 
-Written Dec 29, 2026 by the architect from `state.md` 639, 640 and rulings 639a, 640a (tables from `tools/lib/audit/r24-07b2q4/`; Savant's lead figures fetched by the architect). It adds no number of its own. **Not yet given to the owner:** questions 15 and 16 are out, 17 and 18 are written and held; the owner may take 17, 18 and 19 in any order.
+Written Dec 29, 2026 by the architect from `state.md` 639, 640 and rulings 639a, 640a (tables from `tools/lib/audit/r24-07b2q4/`; Savant's lead figures fetched by the architect). It adds no number of its own. **Sent to the owner Dec 29, 2026, after answer 25; answered the same day (below).** Earlier note: *Not yet given to the owner:* questions 15 and 16 are out, 17 and 18 are written and held; the owner may take 17, 18 and 19 in any order.
 
 ```
 I'm building a baseball simulation whose baserunning and infield play are checked against MLB play-by-play (Retrosheet event codes and MLB's own play descriptions) and Statcast (Baseball Savant), 2024 to 2026. One play is wrong in it: a ground ball to an infielder with a runner on third who is NOT forced, fewer than two out. I have counted what MLB's runners and infields do. What I can't get from any public data is WHERE THE RUNNER IS AND HOW FAST HE IS MOVING WHEN THE BAT MEETS THE BALL, and I have shown (below) that it can't be worked out backwards from the outcomes. I'd like measured figures with sources. Please mark clearly which of your numbers are measured (tracking data, timed video, a study) and which are coaching rules of thumb.
@@ -66,3 +66,15 @@ Please write your whole answer in plain text: no LaTeX, no markdown tables or sp
 
 ## Short form of the answer
 *(Not yet answered.)*
+
+## The answer (Dec 29, 2026; whole in `answers/2026-12-29-1606-1.md`), in short
+- **Its diagnosis:** the lead is not the fault. Published (MLB.com, Oct 2020): the average secondary lead off third is 15.5 ft at release, so about 18 to 19 ft at contact (reasoned); our guess of 17 ft is near. The faults: (1) both sides judge the same race with near-perfect foresight, so nobody is ever out (line 14); real outs come from a runner committed at contact before the ball's place is known; (2) our throw home has no friction (the tag's time, a throw off line, a rushed exchange), hence 97 of 100 for MLB's 69; (3) our infield throws home on plays where MLB's, standing back, has already given up the run (39 for 28).
+- **Nothing public** on the distance or speed at contact, the break's delay, how often the contact play is on, or the catcher's time from catch to tag. Its reading of our own rows: the jump from none out to one out (21 to 46; 23 to 79) is the called contact play, as the run tables would have it.
+- **Its way out of the trap (line 16):** fix each part on a play where the others vanish: the tag-up on a fly (no lead), then **bases loaded, a force at home** (the runner must go; no tag), then the gap between force and tag plays is the tag's friction.
+- **Checks it asks for:** whether "corners in, middle back" is counted as back; whether outs in a rundown are classed alike on both sides; whether line 6 holds infield hits.
+
+## The architect's test (Dec 29, 2026; `tools/lib/audit/r24arch/third19.py`, `out/third19.txt`; counts only)
+- **The 15.5 ft exists as quoted** (a web search finds the MLB.com piece and the line; one source, one season's figure; not checked against tracking, which is not public).
+- **Its "two things that cancel" on exit speed is wrong as put.** Our line 3 was already on balls an infielder fielded. There the runner on third alone scores on 43, 38, 40, 40, 37 of 100 from under 75 mph to 105 up: level. With balls through counted, he scores on 46, 46, 58, 68, 75: it rises, because harder balls get through (95 of 100 are an infielder's under 75 mph, 40 over 105). Nothing cancels inside the infielder's balls.
+- **The force at home can be read:** bases loaded, fewer than two out, an infielder's ball: 1,587 in three seasons (531, 496, 560); an out at home on 25.6 of 100 with none out and 16.7 with one, so about 310 outs at home. With one out by exit speed: 25.9, 15.7, 19.0, 6.9, 5.8 (the hard ones are turned two the other way).
+- **Its points (1) and (2) fit what we measured** (640: with MLB's go rates forced, 313 outs and 97 of 100 throws). Not tested here: they are the home-on-a-grounder step's to measure, force play first.
