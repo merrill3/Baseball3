@@ -1,7 +1,7 @@
 # 7b2u4 part 2: one round of the fit. Reads the rounds played and writes arms/l(ROUND+1).json, r(ROUND+1).json.   python3 -W ignore fit662.py DIR ROUND SEED ..
-#   Each lever's own answer from each round, then the mean over the rounds in the pool: STEAL.luck: the spread S = (playSd^2 + (luck/1.7)^2)^.5 x our gap between the outer thirds of gain over MLB's; CPU.steal.habit^2 + MLB's habit^2 - ours^2; green + MLB's slope of log tries on ft/s between the outer speed thirds less ours.
+#   Each lever's own answer from each round, then the mean over the pool. STEAL.luck: least squares on the three thirds of gain (slopes 70, 78, 79 points a second of luck: luck662.py); CPU.steal.habit^2 + MLB's habit^2 - ours^2; green + MLB's slope of log tries on ft/s between the outer speed thirds less ours; feet x .93 / our spread at release.
 #   The tables: fit659.py's way (every multiplier x MLB's cell over ours, together, until they agree), third's score its own; a try of an earlier round counts for what the new levers and tables would make of it (new over old: tables, habit's z, green).
-#   THE POOL, written before round 2 was read: rounds 2 on (round 1 alone only for round 2); for the tables only those whose luck is within .02 of the new one (always the last).
+#   THE POOL, written before round 3 was read: rounds 3 on (1 and 2 looked for the luck by the gap between the outer thirds alone, which ran the level of outs to 31 of 100; round 3 starts at the least-squares luck, out/luck-r2.txt). Stop at a round with every fitted row within one error, or at round 6; then the arm is the levers and tables fitted on rounds 3 to 6 together.
 import sys; from lib662 import *
 def lev(r): return json.load(open('%s/arms/l%s.json'%(H,r)))
 def mult(w,t,k): return np.array(w['outs'][k])[t.outs]*(np.array(w['score3'])[t.sc] if k else np.array(w['score'])[t.late,t.sc])*np.array(w['hand'][k])[t.left]
@@ -42,7 +42,7 @@ def zmap(D,rs,S):
     return Z
 from lib662 import _z
 if __name__=='__main__':
-    D=sys.argv[1]; R=int(sys.argv[2]); S=[int(x) for x in sys.argv[3:]]; M=mlbcells(); MW=mlbrows(); rs=list(range(2,R+1)) if R>1 else [1]; O={r:ours(D,'r%d'%r,S) for r in rs}; LV={r:lev(r) for r in rs}; Z=zmap(D,[1,2],S)
+    D=sys.argv[1]; R=int(sys.argv[2]); S=[int(x) for x in sys.argv[3:]]; M=mlbcells(); MW=mlbrows(); rs=list(range(3,R+1)) if R>2 else [R]; O={r:ours(D,'r%d'%r,S) for r in rs}; LV={r:lev(r) for r in rs}; Z=zmap(D,[2,R],S)
     c=cells(O[R]); print('==== ROUND %d as played, seeds %s; feet %.2f luck %.3f habit %.3f green %.3f. Fitted rows are inputs read back.'%(R,' '.join(map(str,S)),*[LV[R][k] for k in ('feet','luck','habit','green')])); z=show(M,c,CELLS+[('second','all'),('third','all'),('second','outs of 100 tries')])
     W={}
     for r in rs:
@@ -52,11 +52,10 @@ if __name__=='__main__':
         if k in W[R]: zz[k],t=line(k,MW[k],W[R][k]); print(t+(' fitted' if k in FITW else ''))
     x=[(c['x21',k][0]-M['x21',k][0])/np.hypot(c['x21',k][1],M['x21',k][1]) for k in [(i,j) for i in range(3) for j in range(7)]]; print('  outs by score, second: past two errors %d of 21, past three %d'%(sum(abs(q)>2 for q in x),sum(abs(q)>3 for q in x)))
     F=[z[k] for k in CELLS]+[zz[k] for k in FITW]; print('  fitted rows past one error: %d of %d, past two: %d'%(sum(abs(q)>1 for q in F),len(F),sum(abs(q)>2 for q in F)))
-    g=lambda k,r:W[r][k][0]; dM=MW['gain third 1'][0]-MW['gain third 3'][0]; new=json.loads(json.dumps(LV[R]))
-    new['feet']=round(float(np.mean([LV[r]['feet']*MW['release'][0]/g('release',r) for r in rs])),3); own={r:(1.7*max((Sd(LV[r]['luck'])*new['feet']/LV[r]['feet']*(g('gain third 1',r)-g('gain third 3',r))/dM)**2-.07**2,0)**.5,max(LV[r]['habit']**2+MW['habit'][0]**2-g('habit',r)**2,0)**.5,LV[r]['green']+MW['gap'][0]/MW['vgap'][0]-g('gap',r)/g('vgap',r)) for r in rs}
+    g=lambda k,r:W[r][k][0]; G3=['gain third 1','gain third 2','gain third 3']; SL=np.array([70.,78.,79.]); T3=np.array([MW[k][0] for k in G3]); E3=np.array([MW[k][1] for k in G3]); new=json.loads(json.dumps(LV[R])); new['feet']=round(float(np.mean([LV[r]['feet']*MW['release'][0]/g('release',r) for r in rs])),3)
+    own={r:(LV[r]['luck']+((T3-np.array([g(k,r) for k in G3]))*SL/E3**2).sum()/(SL**2/E3**2).sum(),max(LV[r]['habit']**2+MW['habit'][0]**2-g('habit',r)**2,0)**.5,LV[r]['green']+MW['gap'][0]/MW['vgap'][0]-g('gap',r)/g('vgap',r)) for r in rs}
     for r in rs: print('  round %d alone asks: luck %.3f, habit %.3f, green %.3f'%(r,*own[r]))
     new['luck'],new['habit'],new['green']=[round(float(np.mean([own[r][i] for r in rs])),3) for i in range(3)]
-    if R>=6 and '--same-luck' in sys.argv: new['luck']=LV[R]['luck']
     use=[r for r in rs if abs(LV[r]['luck']-new['luck'])<=.02 or r==R]; solve(new,{r:O[r] for r in use},LV,Z,M)
     json.dump(new,open('%s/arms/l%d.json'%(H,R+1),'w')); print('  next: feet %(feet).3f luck %(luck).3f habit %(habit).3f green %(green).3f'%new,'tables on rounds',use,'| z known for',len(Z)); [print('   ',a,t) for a,t in new['when'].items()]
     os.system('python3 -I %s/arms662.py %s/arms/l%d.json %s/arms/r%d.json'%(H,H,R+1,H,R+1))
