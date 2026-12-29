@@ -1,0 +1,47 @@
+t
+reaches on a fielding error by <pos>         1925
+reaches on a throwing error by <pos>         1048
+a throwing error by <pos>                     845
+throwing error by <pos>                       707
+a fielding error by <pos>                     651
+fielding error by <pos>                       413
+reaches on a missed catch error by <pos>      155
+missed catch error by <pos>                   128
+reaches on an error                             4
+shift violation error by <pos>                  3
+an interference error by <pos>                  2
+a throwing error                                2
+interference error by <pos>                     2
+dropped throw error                             1
+reaches on an interference error by <pos>       1
+on an error                                     1
+
+plays with an error in the codes 5804  in the words 5808  in both 5804
+ev
+E#        1932
+S#        1208
+E#~TH     1045
+FC#        540
+FC         327
+D#         238
+#E#        156
+##(#)      139
+#          111
+S##         41
+#(#)        26
+T#          19
+#E#~TH       7
+D##          6
+##           4
+##E#         4
+###(#)       1
+
+inside an advance
+ev
+E#/TH      1545
+E#         1054
+nE#         129
+nE#/TH        6
+nE#/OBS       1
+nE#/INT       1
+E#/INT        1

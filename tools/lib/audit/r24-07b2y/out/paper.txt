@@ -1,0 +1,35 @@
+a play, runs: MLB {'F': np.float64(0.813), 'T': np.float64(0.849), 'C': np.float64(0.855), 'Fair': np.float64(0.872)} ours {'F': np.float64(0.709), 'T': np.float64(0.634), 'Fair': np.float64(0.774)}
+
+each part alone, a league-season (our plays, our own price unless it says)
+  fumbles at MLB's rate: P                                           errors    -26   runs    -18   a team-game -0.004
+  fumbles at MLB's rate: C                                           errors     -0   runs     -0   a team-game -0.000
+  fumbles at MLB's rate: 1B                                          errors    -24   runs    -17   a team-game -0.003
+  fumbles at MLB's rate: 2B                                          errors    -34   runs    -24   a team-game -0.005
+  fumbles at MLB's rate: 3B                                          errors    +35   runs    +25   a team-game +0.005
+  fumbles at MLB's rate: SS                                          errors    +15   runs    +11   a team-game +0.002
+  fumbles, all                                                       errors    -34   runs    -24   a team-game -0.005
+     only the places where ours has too many                         errors    -84   runs    -60   a team-game -0.012
+     only the places where ours has too few                          errors    +50   runs    +36   a team-game +0.007
+  (our throws that got nobody, a hit: 1653 of 35932 a season; no chance is put on them here, their errors are in the infield hits below)
+  wild throws at MLB's rate: P to 1                                  errors    +17   runs    +11   a team-game +0.002
+  wild throws at MLB's rate: 1B to 1                                 errors    +17   runs    +11   a team-game +0.002
+  wild throws at MLB's rate: 2B to 1                                 errors    -29   runs    -18   a team-game -0.004
+  wild throws at MLB's rate: 3B to 1                                 errors    +61   runs    +39   a team-game +0.008
+  wild throws at MLB's rate: SS to 1                                 errors    +29   runs    +18   a team-game +0.004
+  wild throws at MLB's rate: P to 2                                  errors    +20   runs    +13   a team-game +0.003
+  wild throws at MLB's rate: 1B to 2                                 errors    +23   runs    +14   a team-game +0.003
+  wild throws at MLB's rate: 2B to 2                                 errors     +7   runs     +4   a team-game +0.001
+  wild throws at MLB's rate: 3B to 2                                 errors     +4   runs     +3   a team-game +0.001
+  wild throws at MLB's rate: SS to 2                                 errors    +11   runs     +7   a team-game +0.001
+  wild throws, all                                                   errors   +162   runs   +103   a team-game +0.021
+  the catch of a throw missed (MLB's price)                          errors    +90   runs    +77   a team-game +0.016
+  drops at MLB's rate                                                errors    +46   runs    +36   a team-game +0.007
+  where everyone ends: fumbles                                       errors     +0   runs    +66   a team-game +0.014
+  ... throws                                                         errors     +0   runs    +60   a team-game +0.012
+  ... drops                                                          errors     +0   runs     +8   a team-game +0.002
+  (outfielders on hits: with nobody on -273, with somebody on -68)
+  outfielders on hits at MLB's rate and price: errors -341, runs -74
+  infield hits at MLB's rate (43.3 of 1,000 of 4861 a season of ours): errors +211, runs +67
+
+all together: errors that lose the first out 1262 from 997 (MLB 1,327); runs they cost 1053 from 692; on hits -7; in all +355 runs a league-season, +0.073 a team-game
+  of them the batter charged as on by an error, by the scorer's own way (MLB 1,042 of 1,327): 991; ours now 997
