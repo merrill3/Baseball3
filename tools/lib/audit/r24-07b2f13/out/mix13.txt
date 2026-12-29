@@ -1,0 +1,11 @@
+empty: 4048 plays. two depths: 0.52 of them at 105.3 ft (-6.5 across), sd deep 14.0; 0.48 at 135.8 ft (4.5 across), sd deep 5.0; sd across 5.5; both together sd across 7.8 deep 18.6; one normal: 120.4 ft -24.1 deg, across 7.6 deep 17.4
+   2024: 0.53 at -16.2, +13.5; deep apart 29.7; sd across 4.8
+   2025: 0.50 at -16.8, +13.8; deep apart 30.6; sd across 5.7
+   2026: 0.34 at -26.5, +9.5; deep apart 35.9; sd across 6.5
+   share of the squares by feet from home, MLB; two depths: 60-75 0.0 0.6; 75-90 9.8 7.0; 90-105 13.2 16.5; 105-120 11.4 10.9; 120-135 45.9 44.9; 135-150 19.5 19.5; 150-165 0.1 0.3; 165-180 0.0 0.2;
+first: 1237 plays. two depths: 0.50 of them at 103.9 ft (-7.2 across), sd deep 13.7; 0.50 at 131.0 ft (4.7 across), sd deep 7.9; sd across 5.4; both together sd across 8.0 deep 17.6; one normal: 118.7 ft -24.5 deg, across 7.8 deep 16.6
+   2024: 0.50 at -13.5, +10.6; deep apart 24.1; sd across 4.9
+   2025: 0.50 at -14.3, +13.5; deep apart 27.8; sd across 5.4
+   2026: 0.40 at -22.6, +10.8; deep apart 33.4; sd across 6.2
+   share of the squares by feet from home, MLB; two depths: 60-75 0.0 0.6; 75-90 11.5 8.0; 90-105 13.3 15.8; 105-120 14.5 15.4; 120-135 47.8 47.6; 135-150 12.7 11.9; 150-165 0.2 0.4; 165-180 0.0 0.2;
+{'empty': [[np.float64(0.524), np.float64(-14.52), np.float64(-5.24), np.float64(13.98)], [np.float64(0.476), np.float64(16.02), np.float64(5.78), np.float64(4.99)], np.float64(5.47)], 'first': [[np.float64(0.499), np.float64(-13.59), np.float64(-5.98), np.float64(13.74)], [np.float64(0.501), np.float64(13.53), np.float64(5.96), np.float64(7.9)], np.float64(5.39)]}

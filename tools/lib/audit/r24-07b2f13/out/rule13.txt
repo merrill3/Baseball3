@@ -1,0 +1,22 @@
+low balls 154131: tracked 87.7 of 100, by the written place 5.0, pitcher and catcher 7.3
+1. each MLB year as the model, against the other two (error by games on both sides)
+  2024: past 2  0, past 3 0, largest 1.9 (through, second); largest miss of 1,000 by feet 1.2, speed 1.8, man 1.7; feet, out: -0.4 (0.6) +0.2 (0.7) -0.2 (0.7) -0.6 (0.9) -0.3 (1.0) -0.8 (0.9)
+  2025: past 2  2, past 3 0, largest 2.6 (through, 0-3 ft); largest miss of 1,000 by feet 1.7, speed 1.1, man 2.2; feet, out: -1.1 (0.7) -1.0 (0.6) +0.5 (0.7) +0.5 (0.9) +1.0 (1.0) +1.7 (1.0)
+  2026: past 2  2, past 3 0, largest 2.8 (through, 0-3 ft); largest miss of 1,000 by feet 1.4, speed 1.5, man 1.0; feet, out: +1.4 (0.6) +1.0 (0.6) -0.1 (0.8) +0.3 (0.9) -0.6 (1.0) -0.7 (1.0)
+  mean squared z by family (1: the years agree as far as the balls can say): feet 0.98; speed 0.61; share, feet 0.53; man 0.86; share, man 0.23; all 0.75
+  a year against the other two, by feet, largest of 1,000: 1.7 (out, 20+ ft)
+2. ours against ours, four seasons as the model against four
+  (619, 620, 621, 622) against (631, 632, 633, 634): past 2  3, past 3 0, largest 2.9 (out, third)
+  (607, 608, 609, 610) against (631, 632, 633, 634): past 2  0, past 3 0, largest 2.0 (out, short)
+  (607, 608, 609, 610) against (619, 620, 621, 622): past 2  2, past 3 0, largest 2.6 (out, 95-105 mph)
+  mean squared z 1.04
+3. a right model's verdict, four seasons against MLB's three years: 55 rows, worth 19 separate ones (from their correlation)
+  balls only, truth and error            K at most past two, none past 3 errors: K2 55.9 K3 69.0 K4 77.7 K5 83.3 K6 86.4 K8 89.0 K10 89.7 | none past 3 alone 89.8; none past 3.5 and K: K3 71.5 K4 81.8 K5 88.7 K6 92.8 K8 96.6; none past 4 and K: K3 71.9 K4 82.4 K5 89.6 K6 94.0 K8 98.0 | rows past 2, mean 2.5, 9 in 10 at or under 6; the largest, 9 in 10 under 3.01
+  years in the truth, not in the error   K at most past two, none past 3 errors: K2 55.9 K3 69.0 K4 77.7 K5 83.3 K6 86.4 K8 89.0 K10 89.7 | none past 3 alone 89.8; none past 3.5 and K: K3 71.5 K4 81.8 K5 88.7 K6 92.8 K8 96.6; none past 4 and K: K3 71.9 K4 82.4 K5 89.6 K6 94.0 K8 98.0 | rows past 2, mean 2.5, 9 in 10 at or under 6; the largest, 9 in 10 under 3.01
+  years in both                          K at most past two, none past 3 errors: K2 55.9 K3 69.0 K4 77.7 K5 83.3 K6 86.4 K8 89.0 K10 89.7 | none past 3 alone 89.8; none past 3.5 and K: K3 71.5 K4 81.8 K5 88.7 K6 92.8 K8 96.6; none past 4 and K: K3 71.9 K4 82.4 K5 89.6 K6 94.0 K8 98.0 | rows past 2, mean 2.5, 9 in 10 at or under 6; the largest, 9 in 10 under 3.01
+  the errors, middle of each family, balls; with the years: feet 0.42 0.42; speed 0.47 0.47; share, feet 0.23 0.23; man 0.55 0.55; share, man 0.21 0.21
+4. where the arms stand (build seeds: a reading, no verdict)
+  hb3    balls' error: past 2 38, past 3 31, largest 16.9 (through, 20+ ft) | with the years: past 2 38, past 3 31, largest 16.9 (through, 20+ ft) | by family past 2, past 3: feet 13 11; speed 12 11; share, feet 2 0; man 9 8; share, man 2 1
+  P3     balls' error: past 2 47, past 3 42, largest 15.0 (hits of 100 ended with, second) | with the years: past 2 47, past 3 42, largest 15.0 (hits of 100 ended with, second) | by family past 2, past 3: feet 15 14; speed 12 10; share, feet 6 6; man 10 9; share, man 4 3
+  meas2  balls' error: past 2 48, past 3 39, largest 16.9 (through, 15-20 ft) | with the years: past 2 48, past 3 39, largest 16.9 (through, 15-20 ft) | by family past 2, past 3: feet 13 11; speed 15 12; share, feet 6 3; man 11 10; share, man 3 3
+  like2  balls' error: past 2 35, past 3 28, largest 17.7 (through, 20+ ft) | with the years: past 2 35, past 3 28, largest 17.7 (through, 20+ ft) | by family past 2, past 3: feet 14 13; speed 8 7; share, feet 2 0; man 8 7; share, man 3 1

@@ -1,0 +1,6 @@
+hb3, of 1,000 low balls as they fall: infield hits 63.2: knocked down 11.5, race lost 27.7, got by the infield 24.0
+   by speed under 75, 75 85 95 105 up: knocked 1.6 1.4 2.5 4.3 1.6 | race 16.4 3.7 4.0 3.3 0.3
+   knocked down by the pitcher 3.2 (of 100 he stopped 4.5); by an infielder standing 7.8, diving 0.5 (of 100 stopped on a dive 1.3); by first second third short 2.3 1.5 2.9 1.7
+P3, of 1,000 low balls as they fall: infield hits 73.1: knocked down 46.0, race lost 25.3, got by the infield 1.8
+   by speed under 75, 75 85 95 105 up: knocked 6.0 6.6 12.5 16.0 4.9 | race 15.9 3.2 3.5 2.5 0.2
+   knocked down by the pitcher 9.9 (of 100 he stopped 14.1); by an infielder standing 27.9, diving 8.2 (of 100 stopped on a dive 21.0); by first second third short 6.7 10.0 8.7 10.7

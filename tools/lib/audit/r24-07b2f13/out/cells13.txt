@@ -1,0 +1,21 @@
+654, today's game on `like`: 56 of 192 cells past 2 of their errors (an error under 1 counted as 1); past 3 28
+like: past 2 in all 52, past 3 29; of the 56 that failed then still fail 44 (same side 44), no longer 12; new 8
+   3B: failed then 16, still 12, new 3 | still or new, ours less MLB of 100: 0 up -25 out -11; 80 up 15-20 -7; 80 up 20-25 -5; 90 up 10-15 -7; 90 up 15-20 -10; 90 up 25 out +10; 98 up -5-0 +5; 98 up 0-5 +5; 98 up 10-15 -5; 98 up 15-20 -6; 98 up 25 out +12
+   SS: failed then 12, still 9, new 3 | still or new, ours less MLB of 100: 80 up 25 out -5; 90 up -25 out -8; 90 up -20-15 -5; 90 up 25 out -9; 98 up -25 out -8; 98 up -20-15 -5; 98 up -15-10 -6
+   2B: failed then 8, still 8, new 2 | still or new, ours less MLB of 100: 80 up -25 out -10; 80 up -25-20 -6; 80 up 25 out -5; 90 up -25 out -12; 90 up -25-20 -7
+   1B: failed then 20, still 15, new 0 | still or new, ours less MLB of 100: 0 up -25 out -12; 0 up -25-20 -6; 80 up 0-5 +5; 90 up -25-20 -13; 90 up -20-15 -12; 90 up -15-10 -7; 90 up -5-0 +5; 90 up 0-5 +7; 98 up -25-20 -9; 98 up -20-15 -13; 98 up -15-10 -8; 98 up -5-0 +8; 98 up 0-5 +8
+hbfw: past 2 in all 54, past 3 28; of the 56 that failed then still fail 50 (same side 50), no longer 6; new 4
+   3B: failed then 16, still 15, new 1 | still or new, ours less MLB of 100: 0 up -25 out -11; 80 up 15-20 -5; 80 up 20-25 -5; 80 up 25 out +11; 90 up 10-15 -7; 90 up 15-20 -11; 90 up 20-25 -7; 90 up 25 out +14; 98 up -10-5 +5; 98 up -5-0 +5; 98 up 10-15 -6; 98 up 15-20 -8; 98 up 25 out +15
+   SS: failed then 12, still 11, new 1 | still or new, ours less MLB of 100: 80 up 25 out -6; 90 up -25 out -8; 90 up -25-20 -5; 90 up -20-15 -6; 90 up 20-25 -5; 90 up 25 out -8; 98 up -25-20 -7; 98 up -20-15 -8; 98 up -15-10 -6
+   2B: failed then 8, still 8, new 1 | still or new, ours less MLB of 100: 80 up -25 out -9; 80 up -25-20 -5; 90 up -25 out -11; 90 up -25-20 -7
+   1B: failed then 20, still 16, new 1 | still or new, ours less MLB of 100: 0 up -25 out -11; 0 up -25-20 -6; 80 up -5-0 +5; 80 up 0-5 +5; 80 up 5-10 +6; 90 up -25-20 -12; 90 up -20-15 -13; 90 up -15-10 -7; 90 up -5-0 +5; 90 up 0-5 +7; 90 up 5-10 +5; 98 up -25-20 -8; 98 up -20-15 -13; 98 up -15-10 -9; 98 up -5-0 +9; 98 up 0-5 +8; 98 up 25 out +13
+hb3: past 2 in all 56, past 3 29; of the 56 that failed then still fail 43 (same side 43), no longer 13; new 13
+   3B: failed then 16, still 12, new 8 | still or new, ours less MLB of 100: 0 up -25 out -12; 0 up -25-20 -5; 80 up -25 out -13; 80 up -25-20 -9; 80 up -20-15 -5; 80 up 15-20 -9; 80 up 20-25 -8; 90 up -25 out -11; 90 up -25-20 -9; 90 up -20-15 -7; 90 up 10-15 -6; 90 up 15-20 -11; 90 up 20-25 -9; 98 up -5-0 +5; 98 up 0-5 +7; 98 up 15-20 -6; 98 up 25 out +11
+   SS: failed then 12, still 10, new 3 | still or new, ours less MLB of 100: 80 up -25 out -5; 80 up 25 out -5; 90 up -25 out -9; 90 up -25-20 -6; 90 up -20-15 -6; 90 up -15-10 -5; 90 up 25 out -9; 98 up -25 out -11; 98 up -25-20 -10; 98 up -20-15 -7; 98 up -15-10 -6
+   2B: failed then 8, still 6, new 2 | still or new, ours less MLB of 100: 80 up -25 out -11; 80 up -25-20 -5; 90 up -25 out -10
+   1B: failed then 20, still 15, new 0 | still or new, ours less MLB of 100: 0 up -25 out -12; 0 up -25-20 -6; 90 up -25-20 -13; 90 up -20-15 -12; 90 up -15-10 -8; 90 up 0-5 +7; 98 up -25-20 -8; 98 up -20-15 -12; 98 up -15-10 -10; 98 up -5-0 +7; 98 up 0-5 +6
+P3: past 2 in all 35, past 3 15; of the 56 that failed then still fail 18 (same side 17), no longer 38; new 17
+   3B: failed then 16, still 7, new 7 | still or new, ours less MLB of 100: 80 up 20-25 +8; 80 up 25 out +20; 90 up -25 out +7; 90 up -25-20 +9; 90 up 20-25 +8; 90 up 25 out +20; 98 up -25 out +7; 98 up -10-5 +6; 98 up -5-0 +5; 98 up 0-5 +8; 98 up 5-10 +8; 98 up 25 out +15
+   SS: failed then 12, still 3, new 4 | still or new, ours less MLB of 100: 90 up -25 out -5; 98 up 10-15 +6; 98 up 25 out +6
+   2B: failed then 8, still 1, new 3 | still or new, ours less MLB of 100: 90 up 25 out +8; 98 up -15-10 +5; 98 up 25 out +8
+   1B: failed then 20, still 7, new 3 | still or new, ours less MLB of 100: 0 up -25 out -9; 80 up -25 out +9; 80 up 25 out +19; 90 up -20-15 -8; 98 up -25-20 -7; 98 up -20-15 -12; 98 up -15-10 -7; 98 up -5-0 +5; 98 up 25 out +14
