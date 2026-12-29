@@ -33,3 +33,21 @@ Our infielders come in 8 to 12 ft farther than Savant's before they have the bal
 - 🚩 **G10, fumbles: 590 to 640, and 607 is the line** (1 in 2 to miss): our infield has about a tenth fewer grounders than MLB's (39,900 for 43,300), so level rates can't add up to MLB's count. Wild throws 390 to 440 (402 is the line), the missed catch 80 to 105 (96).
 - 🚩 **G11:** about 35 rows, each inside two errors of the pair with four pairs of seasons: by luck alone one to three will be past it. All inside: 1 in 6 even if the lever moves nothing.
 - Errors by the old name (`field_error`, choices in it) +.03 to +.05 a team-game; runs +.02 to +.10.
+
+## Got: the build seeds (`out/build.txt`, `build-614.txt`, `build-g11.txt`). Nothing was changed after them.
+34 of 36 of G1 to G10. Missed: third's fumbles 18.0 (line 18.2) and third's throws to first 17.0 (line 18.1). With luck out (`expect650.py`) the chances played were worth 18.6 and 18.2: inside, by a hair. G11: 1 of 37 past two errors (second to third on a fly to right, -4.0), where luck gives about two. The errors' row moves by design (+.035 a team-game).
+Told and got: fumbles 614 (told 590 to 640), wild throws 417 (390 to 440), missed catches 91 (80 to 105), a choice with an error 2.1 (2.0 to 2.8), runs +.08 (+.02 to +.10), errors by name +.035 (+.03 to +.05): right. **Wrong: all five of G1 pass (third missed); third's throws 17.5 to 20.5 (17.0).**
+
+## Told: the judged seeds 663 to 666 (nothing of them is played; written by the session that built the arm, from what its chances were worth)
+| Gate | Worth | Four seasons land in | Passes |
+|---|---|---|---|
+| G1 P 1B 2B 3B SS | 8.5 13.4 12.8 **18.6** 18.1 | 7 to 10, 12 to 15, 12 to 14, **17.4 to 19.8**, 17 to 19 | third 72 in 100, the rest 97 up |
+| G2 seven bands | 11.4 14.1 16.4 18.1 18.4 18.0 17.2 | each within 2, the last within 3 | last 86, the rest 96 up |
+| G3 | 4.7 to 5.1 | 3.3 to 6.7 | 90 |
+| G4 P 1B 2B 3B SS | 13.1 9.9 3.2 **18.2** 13.0 | 11 to 15, 8 to 11.5, 2.7 to 3.7, **16.8 to 19.6**, 12 to 14 | **third 54,** short 96, the rest 99 |
+| G5 five bands | 3.0 7.8 12.3 17.5 26.8 | last 24 to 30 | last 96, the rest 99 |
+| G6, G7, G8 | MLB's | inside two errors | 95 each group |
+| G9 | 2.1 | 1.9 to 2.4 | 98 |
+| G10 fumbles, throws, catches | 611 410 88 | 588 to 634, 390 to 430, 79 to 97 | **fumbles 60, throws 65,** catches 85 |
+| G11, 37 rows | 0 | about two past two errors by luck | **1 in 6** |
+**Every gate of G1 to G10 at once: 1 in 7. With G11: under 1 in 25.** If one misses it is third's throws, third's fumbles, or G11 by luck.
