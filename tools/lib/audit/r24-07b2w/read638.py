@@ -37,7 +37,7 @@ for y in (2024, 2025, 2026):
     e = R[R.y == y]; p = P[P.y == y].copy(); tg = 2*e.gid.nunique(); f = 4860/tg; w = e[e.wp | e.pb]
     p['h'] = p.wp | p.pb; p['t'] = p.pitch_type.replace(FOLD); p['c'] = p.balls.astype(int).astype(str) + '-' + p.strikes.astype(int).astype(str)
     lab = 'MLB %d' % y; SH[lab] = rates(p[['row','col','t','c','h']])
-    SUM[lab] = dict(wppb=len(w)/tg, wp=e.wp.sum()/tg, pb=e.pb.sum()/tg, mid=(~w.term).sum()/tg, pbshare=w.pb.mean(), eligible=len(p)/tg, perpitch=1000*p.h.mean(), two=((w.two > 1) & ~w.term).sum()*f, k3=(e.ev.str.startswith('K') & (e.wp | e.pb) & (e.bat > 0)).sum()*f, bk=e.bk.sum()*f, poe=e.poe.sum()*f)
+    SUM[lab] = dict(wppb=len(w)/tg, wp=e.wp.sum()/tg, pb=e.pb.sum()/tg, mid=(~w.term).sum()/tg, pbshare=w.pb.mean(), eligible=len(p)/tg, perpitch=1000*p.h.mean(), two=((w.two > 1) & w.ev.str.match('WP|PB')).sum()*f, k3=(e.ev.str.startswith('K') & (e.wp | e.pb) & (e.bat > 0)).sum()*f, bk=e.bk.sum()*f, poe=e.poe.sum()*f)
     pit = e.groupby('pit').agg(o=('made','sum'), w=('wp','sum'), pb=('pb','sum')); cat = e.groupby('cat').agg(o=('made','sum'), w=('wp','sum'), pb=('pb','sum'))
     SPREAD[lab] = spread({k: list(v) for k, v in zip(pit.index, pit.values)}, {k: list(v) for k, v in zip(cat.index, cat.values)})
 for arm in ARMS:

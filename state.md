@@ -32312,3 +32312,84 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
      - **The running game** (steals of second 420 short, caught at third 51 over, two at once 60 over), read after the wild pitches are right, since both move the same runners.
   4. **For the owner, logged and not designed (what the player sees, or a rule in `DESIGN.md`):** the batter is never thrown out stretching a hit (MLB 279 a season, -120 runs) and no runner is picked off (369, -171; our pickoff throws do get away as often as MLB's, so today a throw over can only lose): the two largest outs we lack. Bunts (1,344) and intentional walks (537) stay "not now" by the owner's word of Dec 24; ground-rule doubles (418), the infield fly and a fielder's choice are words in the log. New questions to the manager it would mean: bunt, walk the batter, throw over, let the steal go, challenge, infield in.
 - **Told, for 638:** a scale of 1 (named) reads within .02 of .34 a team-game, 3 in 5; by place our share of wild pitches in the lowest row is within a tenth of MLB's, 1 in 2; `k3` needs to come down by a tenth or more, 3 in 5. **For 637b:** the two counts differ by what is counted (two out, or grounders, or outs at another base), and under two out in the air center and right stay level, 2 in 3.
+
+## 638. Step 7b2w: the wild pitch's scale. **`WP.scale` 1 (it is 1.576). On seeds 631 to 634 our wild pitches and passed balls read .339 a team-game on the working arm and .337 with every lever off (they read .533 and .531); MLB .343. The cause is shown: MLB's grid, at 1, on MLB's own places, gives .335** (Dec 29, 2026; `claude/r24-07b2w`; nothing in `js/` or `tools/tests`; `tools/lib/audit/r24-07b2w/`, told first in `plan.md`)
+
+**The value and why**
+- **1: the grid is MLB's own chance by place, so at 1 it needs no fitted number.** The rule set before the reading: 1, if our four seasons at 1 are within two of their own standard deviations of .343. On 623 to 626, computed: .325, .323, .341, .331 (mean .330, sd .008): 1.6 deviations under. **A near pass**, said plainly.
+- **The other value the rule offered, .960** (MLB's mid-at-bat ones, .322, over the grid's .335): it would read about .325 on the new seeds (computed). The difference between 1 and .960 is this: **the rule draws only on a ball that isn't ball four and a strike that isn't strike three,** and MLB's .343 holds .021 on those two (6 of 100). At 1 our mid-at-bat ones stand in for them; at .960 we'd match like for like and be .02 short in all.
+- **The grid follows the places by itself:** a later step that moves where pitches land moves the count, with no number to refit. Print the guard anyway.
+
+**Part 1, the cause** (MLB 2024 to 2026, a team-game; Retrosheet's plays joined to Savant's pitches, 99 of 100 agreeing on count and bases; `out/part1.txt`)
+
+| | 2024 | 2025 | 2026 | All |
+|---|---|---|---|---|
+| MLB, all wild pitches and passed balls | .345 | .342 | .343 | .343 |
+| … mid at bat (what the rule can make) | .324 | .320 | .322 | .322 |
+| The grid at 1 on MLB's own rule pitches | .330 | .318 | .358 | .335 |
+| The grid at 1 on ours (`hbf`, 631 to 634) | | | | .333 |
+
+- **So the grid leaves out nothing that matters:** the core (which it gives 0) holds 3 of 100; the clipped negatives are inside the .335. **`WP.scale` was paid twice,** as 637 read.
+
+**Parts 3 and 6, played** (seeds 631 to 634, hashes pushed first, read once; a team-game unless said; `out/read.txt`)
+
+| | MLB | `hbf` | `hbf`, scale 1 | off | off, scale 1 |
+|---|---|---|---|---|---|
+| Wild pitches and passed balls | .343 | .533 | **.339** | .531 | **.337** |
+| … wild pitches | .294 | .449 | .287 | .454 | .285 |
+| … passed balls (share) | .049 (.14) | .084 (.16) | .051 (.15) | .077 (.15) | .052 (.16) |
+| Per 1,000 rule pitches | 8.9 to 9.2 | 15.1 | 9.6 | 14.7 | 9.3 |
+| Runs (a check only) | | 4.368 | 4.318 | 4.506 | 4.445 |
+| Unearned runs | | .358 | .330 | .383 | .373 |
+| Steals tried | | .799 | .814 | .845 | .851 |
+| Plate appearances, first taken, under two out | | 6.70 | 6.71 | 6.67 | 6.78 |
+| Grounded into double plays | | .620 | .605 | .598 | .604 |
+
+- **Runs fall .05 to .06 a team-game.** Every runs reading since 4b10 holds that much.
+- Steals tried and double plays move within the seasons' own scatter.
+
+**Part 4, the shapes** (scale 1, `hbf`; MLB each year in `out/read.txt`)
+- **By depth and width: right.** Shares of all, by depth from the deepest row up: ours 48, 22, 10, 3, 17; MLB 43 to 47, 16 to 19, 8 to 10, 4 to 6, 19 to 21. By width from over the plate out: ours 28, 20, 20, 17, 14; MLB 27 to 31, 20 to 21, 19 to 20, 13 to 17, 12 to 16.
+- 🚩 **By kind: wrong, and it is the rule, not our places.** Share of all, fastballs (FF, SI, FC): **ours 16, MLB 27 to 30**; sliders and sweepers **ours 41, MLB 29 to 34**. The grid reads place only. On MLB's own pitches, fastballs get away **1.53 (FF) and 1.69 (SI)** times what place says, sliders .76, sweepers .70, curves .85 (`out/kinds.txt`). Named, not mended.
+- **By count: leans to two strikes.** 0-2 and 1-2 hold ours 38 of 100, MLB 28; 0-0 ours 17, MLB 24. About half is the same place-only rule (on MLB's pitches it gives 28.0 at 0-2 where 22.6 happened), the rest our places at those counts (33 a 1,000 against the grid's 28 on MLB's).
+- **A runner takes two bases: ours none, MLB 21 a season** (28, 18, 17). Not mended.
+- **By pitcher** (wild pitches a season; 10th, 50th, 90th, top): all pitchers, ours 0, 2, 5.0, 15.8; MLB 0, 1, 4 to 4.6, 12 to 14. At 40 innings or more, per 9 innings: ours 0, .24, .63, **1.42**; MLB 0, .22 to .24, .65 to .76, **1.79 to 2.38**. So our rates stop at about 1.4 where MLB's wildest reach 2; our top season count is higher because more pitches are thrown by each of fewer pitchers (607 a season against 855 to 873). The owner's Dec 26 leave covers the outliers.
+- **By catcher** (400 innings or more; wild pitches and passed balls per 9): ours .24, .34, .43, .56; MLB .22 to .23, .31 to .35, .48 to .51, .56 to .82. Narrower, as no rating reads it. Passed balls a season: ours 1.7, 5.3, 8.6, 12.8; MLB 0.8 to 1, 3 to 4, 6 to 8, 10 to 19.
+
+**Part 5, the neighbours**
+- **Third strike gets away (`k3`): left alone.** MLB 50 a league-season; ours 56, 55, 62, 65 on the four arms (seeds scatter 43 to 71), within two deviations. 🚩 **But it is two misses cancelling:** MLB's chance on a dirt third strike (first open or two out) is **.0252** (50 of 1,988 a season); ours is .0451 on **1,360** such pitches. Set to MLB's chance alone we'd read about 34 (computed). The lack is in third strikes in the dirt, 3 in 10 short; that is the pitches', not this number's.
+- **Balks and pickoff throws away: level** (ours 171 to 184 and 150 to 162; MLB 178 and 154). Nothing changed.
+
+**What could cancel, looked at**
+- **Wild pitches against steals:** taking 650 wild pitches and passed balls a season out of the running game raised steals tried by only .015 and .006 a team-game. **The lack of steals of second (637) isn't made by the wild pitches, and now has nothing moving bases in its place.**
+- Passed balls stay their named share of the one total. A few pitchers against the rest: above.
+
+**Told and got**
+- **Right:** rule A .960 (told .95 to 1.15); scale 1 reads .337 to .339 (.31 to .34); passed balls' share .15 and .16 (.14 to .16); runs -.05 and -.06 (-.03 to -.08); steals tried up under .03; catchers spread less than MLB's; our top rate under MLB's top.
+- **Wrong:** the grid on MLB in each year .29 to .34 (2026 read .358); ball four's and strike three's share 7 to 15 of 100 (6.3, so the mid-at-bat share is .322, above my .29 to .32); `k3` .030 to .050 (.025); our top pitcher's season under MLB's (15.8 against 14); our 90th percentile under MLB's (all pitchers, 5.0 against 4 to 4.6).
+
+**The arms** (`arms/`; all rule checks passed)
+
+| Arm | What | `gametest 1000 7` | `8` |
+|---|---|---|---|
+| `hbfw.json` | `hbf` with `WP.scale` 1 | `8044a012` | `dc3a3d83` |
+| `offw.json` | `WP.scale` 1 alone | `863daafc` | `ad80c3cc` |
+
+**Decisions (Claude's defaults)**
+- **Scale 1 over .960.** *Why: the brief's rule, fixed before reading; and it needs no fitted number.* Scope: the engine is unchanged until the architect ports it.
+- **"Within the seasons' own spread" = two standard deviations of our four seasons.** *Why: the usual reading; set before.*
+- **No scratch copy:** both arms' checksums (`7aa3cff8`, `d6d13505`) come out of this repository's `js/`, so seasons were played on it. *Why: fewer steps, same game.*
+- **MLB's counts by joining Retrosheet to Savant,** not by the old inferred advances. *Why: exact, and it gives kind and count.* (*The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.*)
+- **`k3` not changed and not played.** *Why: inside the spread, and the brief's arms are the scale's.*
+
+**Not verified**
+- The kind and count causes: read off MLB's pitches, no rule by kind was built or played.
+- MLB's innings (for per-9) come from outs counted off the plays; a walk-off's last outs are taken as none.
+- `kinds638.py` and the two-bases filter in `read638.py` were changed after the first output was seen (the filter now counts as 637 did).
+- `node tools/test.js` and the browser check were not run: `js/` is untouched.
+
+**How to test it:** `sh r24-07b2o/fetch.sh`; clone `chadwickbureau/retrosheet` outside the repository; `mlb638.py`, `part1.py`; `play638.sh` for the four arms; `read638.py`, `kinds638.py` (the run lines are at the top of each). The owner can't see this in the game yet.
+
+**Next (for the architect):** port `WP.scale` 1 if agreed (one number in `tune.js`); then 637's running game (steals of second). Branch: `claude/r24-07b2w`.
+
+**Prompt for the next session (if agreed):** "Read `CLAUDE.md` and `state.md` 638. Set `WP.scale` to 1 in `js/core/tune.js` and mend its comment; do nothing else. Run the tests; print wild pitches and passed balls a team-game."
