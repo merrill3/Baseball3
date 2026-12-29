@@ -31929,3 +31929,38 @@ By seconds to spare, the same reader on both (so its fault is in both; shapes, n
 **Prompt for the next session (if the architect agrees):** "Read `CLAUDE.md`, `state.md` 635a and 636, and the architect's ruling on 636. Work on a new branch from the work branch. Do only what the ruling names for the runner behind the lead; write what you expect before each part is read; 627 to 630 are read once, hashes first."
 
 **`node tools/test.js`,** run on the branch (`js/` untouched): all tests passed.
+
+## 636b. Were the lead's moves the seeds? (the architect's question on 636; counts only; `mix.py`, `out/mix.txt`; told first in `plan.md`). **The rule doesn't touch his choice, and runners who went up behind a lead explain almost none of the move. It is a different mix of flies plus his own draws, and at its true error it is about two errors, not five. My bracket on +5.1 was too small. Whether the mix moved by chance can't be proved on four seasons** (Dec 29, 2026; `claude/r24-07b2r7b`; nothing in `js/`)
+
+**1. His choice under the other arm's code: the same on every fly.** On `hbf`'s own games each lead was asked twice from the same draws, with the rule off and on: 45,463 askings, 0 differ. On `hbr`'s, 46,066 and 0.
+
+**2. The error was understated: my slip.** `lead.py` gave the spread over four seasons only, which can come out small by luck. `count.py` takes the larger of that and the flies' own.
+
+| Third, alone, `hbr` less `hbf` (flies pooled) | Move | Error over seasons | Error over flies | In true errors |
+|---|---|---|---|---|
+| None out [268 and 298 flies] | +6.7 | 2.7 | **3.3** | 2.0 |
+| To right [419 and 444] | +5.2 | 1.0 | **2.8** | 1.9 |
+| All | +2.6 | .8 | 1.4 | 1.8 |
+
+*(636 has +6.0 and +5.1: means of the four seasons.)* **The gate's own rows, at the flies' error:** A1 none out +2.0 (1.4) and A2 right +1.9 (1.4), 1.4 errors each. So at that error no lead's row moved by two. I don't change the gate: as written, on seasons, 636's miss stands.
+
+**3. How much is the mix?** For each fly the game gives the exact chance that he goes (his seconds as he sees them, his ask, his error), so everything he looks at is counted at once.
+
+| | Move | Mix of flies (error) | His own error's draws (error) |
+|---|---|---|---|
+| None out, alone | +6.7 | **+6.3 (3.1)** | +.4 (1.4) |
+| Right, alone | +5.2 | **+3.8 (2.5)** | +1.3 (1.2) |
+| All, alone | +2.6 | +1.4 (1.3) | +1.2 (.7) |
+
+- **How he got there:** runners who went up behind a lead are 0 of 298 with none out (one can't be there: the fly that moved him was an out), 7 of 444 to right, 22 of 1,334 in all. Without them the moves are +6.7, +5.1 and +2.5. **So your second guess, who is alone on third, isn't it.**
+- **One thing at a time:** with none out, depth gives +2.2, a cleaner catch +.6, field +.3, outs and speed fifths 0. To right, the catch +1.0, depth -.4, the rest 0.
+
+**4. What is left unexplained:** why the mix differs. With none out, 6.3 points of better flies, of which these splits name about 3. The rule has no direct way to do it, but the two arms' games part after the first runner who goes, so a slow, indirect way can't be ruled out. The move is 1.8 to 2.0 errors in rows I had picked because they had moved. **That fits chance and doesn't prove it. "By the seeds" in 636 was said too firmly.**
+
+**5. What a fresh-seed check would need:** the lone lead with none out comes up about 70 times a season an arm. To see a 3-point move at two errors takes about 16 seasons an arm (error 3.3 at four, about 1.6 at sixteen), on seeds that are neither 623 to 626 nor 627 to 630, reading one row named beforehand: the mean exact chance, third alone, none out. **I stopped here.**
+
+**Proof:** the seasons played again give the same `.f32` and `.tag` to the byte. `.run` differs in one column only, the runner's seconds as he judges them, because the recorder adds his error each time he is asked and here he was asked twice.
+
+**Told and got:** right on the same choice, on the mix giving more than half, on the draws under two errors, and on the runners from behind. Half right on "to the byte" (`.run`'s one column).
+
+**Hand-off:** `tools/lib/audit/r24-07b2r7b/HANDOFF.md`. This session ends here.

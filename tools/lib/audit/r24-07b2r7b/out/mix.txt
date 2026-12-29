@@ -1,0 +1,48 @@
+hbf: 45463 askings, every base and park; the choice differs with the rule the other way on 0
+hbr: 46066 askings, every base and park; the choice differs with the rule the other way on 0
+hbr less hbf, points of 100: goes = the mix (mean exact chance) + his own error's draws | errors: over flies; over seasons | the draws in each arm, goes less chance (error)
+  none out, alone        +6.7 = +6.3 (3.1) mix +0.4 (1.4) draws | 3.3; 2.7 | hbf +0.8 (1.1), hbr +1.2 (1.0) | seasons +2.8 +13.9 +5.5 +2.0
+  right, alone           +5.2 = +3.8 (2.5) mix +1.3 (1.2) draws | 2.8; 1.0 | hbf -0.7 (0.8), hbr +0.7 (0.9) | seasons +4.4 +4.3 +7.9 +3.6
+  all, alone             +2.6 = +1.4 (1.3) mix +1.2 (0.7) draws | 1.4; 0.8 | hbf -0.1 (0.5), hbr +1.2 (0.5) | seasons +0.5 +2.6 +2.8 +4.5
+  none out, men behind   +1.0 = +2.0 (1.4) mix -1.0 (0.7) draws | 1.6; 1.0 | hbf +0.8 (0.5), hbr -0.2 (0.5) | seasons -0.6 -0.5 +1.3 +3.7
+  right, men behind      +0.9 = +1.6 (1.5) mix -0.7 (0.8) draws | 1.7; 0.9 | hbf +0.1 (0.5), hbr -0.6 (0.5) | seasons -0.6 +1.9 -0.5 +2.8
+  A1 none out, all       +2.0 = +2.7 (1.3) mix -0.8 (0.6) draws | 1.4; 0.7 | hbf +0.8 (0.5), hbr +0.0 (0.4) | seasons +0.2 +2.3 +2.0 +3.4
+  A2 right, all          +1.9 = +2.1 (1.3) mix -0.2 (0.6) draws | 1.4; 0.5 | hbf -0.1 (0.5), hbr -0.3 (0.5) | seasons +0.8 +2.5 +1.3 +3.0
+HOW THE LONE LEAD CAME TO THIRD: share of flies, his mean chance, goes | hbf | hbr
+ none out, alone
+  new to our eyes there     95.1 [255],  76.0,  76.9 |  95.6 [285],  82.5,  83.9
+  went up behind a lead      0.0 [0],   nan,   nan |   0.0 [0],   nan,   nan
+  tagged up as the lead      0.0 [0],   nan,   nan |   0.0 [0],   nan,   nan
+  another way                4.9 [13],  83.8,  84.6 |   4.4 [13],  85.6,  84.6
+  without the men who went up behind a lead: hbr 83.9, less hbf +6.7
+ right, alone
+  new to our eyes there     52.3 [219],  75.6,  74.9 |  56.8 [252],  78.1,  79.8
+  went up behind a lead      0.0 [0],   nan,   nan |   1.6 [7],  94.3,  85.7
+  tagged up as the lead     16.7 [70],  80.3,  81.4 |  14.0 [62],  91.2,  91.9
+  another way               31.0 [130],  77.0,  75.4 |  27.7 [123],  79.8,  78.9
+  without the men who went up behind a lead: hbr 81.2, less hbf +5.1
+ all, alone
+  new to our eyes there     55.2 [683],  82.0,  81.8 |  54.9 [733],  84.0,  85.7
+  went up behind a lead      0.0 [0],   nan,   nan |   1.6 [22],  88.9,  90.9
+  tagged up as the lead     15.8 [196],  89.0,  89.3 |  15.2 [203],  87.8,  89.2
+  another way               28.9 [358],  84.7,  84.6 |  28.2 [376],  86.1,  86.2
+  without the men who went up behind a lead: hbr 86.4, less hbf +2.5
+THE MIX ONE THING AT A TIME: shares of 100, hbf then hbr; points it gives at the chance both arms have in that cell
+ none out, alone
+  outs                               100 | 100 | +0.0
+  speed fifth                        6 14 22 22 35 | 8 11 22 28 31 | -0.0
+  depth                              24 17 27 19 13 | 20 17 22 24 16 | +2.2
+  field                              31 36 32 | 29 40 32 | +0.3
+  the catch, clean or not (thirds)   40 28 32 | 37 28 35 | +0.6
+ right, alone
+  outs                               21 79 | 21 79 | -0.0
+  speed fifth                        6 17 22 22 32 | 7 14 26 25 28 | +0.0
+  depth                              26 26 26 18 4 | 27 26 25 16 6 | -0.4
+  field                              100 | 100 | +0.0
+  the catch, clean or not (thirds)   37 29 34 | 31 34 35 | +1.0
+ all, alone
+  outs                               22 78 | 22 78 | -0.0
+  speed fifth                        8 15 23 23 31 | 8 13 25 26 28 | +0.0
+  depth                              19 21 25 21 13 | 20 20 24 20 16 | -0.5
+  field                              31 35 34 | 32 35 33 | +0.0
+  the catch, clean or not (thirds)   37 29 34 | 34 31 35 | +0.4
