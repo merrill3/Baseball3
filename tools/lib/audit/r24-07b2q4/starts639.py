@@ -1,9 +1,11 @@
 # 7b2q4 part 3: how deep MLB's infielders start (Savant's 15 ft squares, the man charged with the ball), by who is on. Needs r24-07b2f/join.py's /root/w/j.pkl. Writes /root/w/s639.pkl.   python3 -I -W ignore starts639.py > out/starts.txt
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import pandas as pd,numpy as np,glob
+from lib639 import nobunt
 C='game_pk at_bat_number game_date home_team outs_when_up on_1b on_2b on_3b inning bat_score fld_score game_type'.split()
 j=pd.read_pickle('/root/w/j.pkl')[['game_pk','at_bat_number','y','pos','stand','sx','sy','hit','err','launch_angle']]
 b=pd.concat([pd.read_csv(f,usecols=C,low_memory=False,encoding='utf-8-sig') for f in glob.glob('/root/w/bip/bip-*.csv')]).drop_duplicates(['game_pk','at_bat_number'])
-j=j.merge(b,on=['game_pk','at_bat_number']); j=j[(j.game_type=='R')&(j.home_team!='COL')&(j.launch_angle<=9)]; j['n']=j.groupby(['game_pk','at_bat_number']).pos.transform('size'); print('plays with a start',len(j),'| two men for one ball (dropped)',(j.n>1).sum()); j=j[j.n==1]
+j=j.merge(b,on=['game_pk','at_bat_number']); j=j[(j.game_type=='R')&(j.home_team!='COL')&(j.launch_angle<=9)]; n0=len(j); j=nobunt(j).copy(); print('bunts the words miss, dropped',n0-len(j)); j['n']=j.groupby(['game_pk','at_bat_number']).pos.transform('size'); print('plays with a start',len(j),'| two men for one ball (dropped)',(j.n>1).sum()); j=j[j.n==1]
 j['d']=np.hypot(j.sx+7,j.sy-6.5); j['occ']=j.on_1b.notna()*1+j.on_2b.notna()*2+j.on_3b.notna()*4; j['diff']=j.fld_score-j.bat_score; j=j.rename(columns={'outs_when_up':'outs'})
 N={3:'first',4:'second',5:'third',6:'short'}; Y=(2024,2025,2026); e=j[j.occ==0]; line={}
 print('\nCONTROL, nobody on: depth in ft, 2 10 25 50 75 90 98 of 100; the line is the 2nd')

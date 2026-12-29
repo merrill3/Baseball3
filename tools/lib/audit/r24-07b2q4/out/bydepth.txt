@@ -60,9 +60,9 @@ ALL WITH A MAN ON THIRD, by depth and speed off the bat
   back, at him, within 8 deg                  283 | goes  99.3 (0.7) by year  98 100 100 | out of 100 who go   0.4 | held   0.7 up  98.9 out   0.4 (0.4) | defense: first  67.1 him   0.7 none   4.6 error  3.2
   back, farther                               331 | goes  99.4 (0.4) by year  99  99 100 | out of 100 who go   0.6 | held   0.6 up  98.8 out   0.6 (0.4) | defense: first  64.4 him   0.9 none   8.2 error  1.2
 THIRD BASEMAN'S AND FIRST BASEMAN'S, by depth (in: under 97 ft)
-  first, in                                   340 | goes  68.8 (2.5) by year  73  66  68 | out of 100 who go  40.6 | held  30.9 up  40.9 out  27.9 (4.1) | defense: first  50.0 him  25.6 none   7.9 error  2.6
+  first, in                                   323 | goes  67.5 (2.7) by year  73  63  67 | out of 100 who go  36.2 | held  32.5 up  43.0 out  24.5 (3.7) | defense: first  52.6 him  22.0 none   8.4 error  2.8
   first, back                                 138 | goes  73.9 (3.7) by year  67  77  77 | out of 100 who go  10.8 | held  26.1 up  65.9 out   8.0 (2.8) | defense: first  78.3 him   8.7 none   8.0 error  3.6
-  third, in                                   238 | goes  61.8 (3.2) by year  63  60  63 | out of 100 who go  57.1 | held  37.4 up  26.5 out  35.3 (3.3) | defense: first  46.6 him  35.3 none  10.5 error  3.4
+  third, in                                   237 | goes  61.6 (3.2) by year  63  60  63 | out of 100 who go  56.8 | held  37.6 up  26.6 out  35.0 (3.1) | defense: first  46.8 him  35.0 none  10.5 error  3.4
   third, back                                 337 | goes  83.7 (2.0) by year  83  83  86 | out of 100 who go  15.6 | held  16.0 up  70.6 out  13.1 (1.8) | defense: first  54.3 him  13.6 none  11.6 error  5.3
 A HIT, of 100 balls charged to short or second, man on third, 0 or 1 out (outs, errors and hits through)
   in     644  28.3 (1.8) by year 26 29 29

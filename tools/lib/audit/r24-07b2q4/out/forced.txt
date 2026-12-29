@@ -1,0 +1,13 @@
+OUT ON HIM, counted, by year: third {2024: 187, 2025: 202, 2026: 201} second {2024: 80, 2025: 85, 2026: 78} all plays {2024: 3466, 2025: 3415, 2026: 3209} | team-games a year, half {2024: 1174.0166666666667, 2025: 1174.5, 2026: 1174.0166666666667}
+
+LOW BALLS TO AN INFIELDER, under two out: plays, choices with an out named, bunts among them that the words miss
+  on 1     14483   440    6 {'fielders_choice': 6} {'2024': 2, '2025': 2, '2026': 2}
+  on 2      5878   247   16 {'fielders_choice_out': 15, 'fielders_choice': 1} {'2024': 6, '2025': 6, '2026': 4}
+  on 12     4762   193   10 {'fielders_choice': 10} {'2024': 5, '2025': 1, '2026': 4}
+  on 3      1274   268    7 {'fielders_choice_out': 6, 'fielders_choice': 1} {'2024': 2, '2025': 2, '2026': 3}
+  on 13     1886   304   47 {'fielders_choice_out': 43, 'fielders_choice': 3, 'double_play': 1} {'2024': 8, '2025': 10, '2026': 29}
+  on 23     1476   348    4 {'fielders_choice_out': 3, 'fielders_choice': 1} {'2024': 1, '2025': 2, '2026': 1}
+  on 123    1590    80    0 {} {}
+
+AN OUT AT HOME on first and third, of 100 plays, errors out (all-safe choices in): with the bunts, without
+  12.1 (1732) | 9.8 (1688)

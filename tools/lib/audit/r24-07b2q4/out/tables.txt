@@ -1,15 +1,15 @@
 MLB 2024 2025 2026 | all (error) | ours (error), of 100 plays. The man asked about is named; defense: first = the batter only, him = a man not forced only.
-ON 2, 0 out, the man on 2: plays MLB 832 786 711 = 2329, ours 2787
-                                      held     32.1  32.6  27.3 |  30.8 (1.7) |  44.5 (0.9)
-                                      up       64.1  62.3  68.1 |  64.7 (1.7) |  55.0 (0.9)
-                                      out       3.6   4.8   4.2 |   4.2 (0.4) |   0.5 (0.1)
-                                      oth       0.2   0.3   0.4 |   0.3 (0.1) |   0.0 (0.0)
+ON 2, 0 out, the man on 2: plays MLB 826 780 707 = 2313, ours 2787
+                                      held     32.3  32.8  27.4 |  31.0 (1.7) |  44.5 (0.9)
+                                      up       64.4  62.8  68.5 |  65.1 (1.7) |  55.0 (0.9)
+                                      out       3.0   4.2   3.7 |   3.6 (0.4) |   0.5 (0.1)
+                                      oth       0.2   0.1   0.4 |   0.3 (0.1) |   0.0 (0.0)
                                       over      0.0   0.0   0.0 |   0.0 (0.0) |   0.0 (0.0)
-                                      first    84.0  82.6  83.0 |  83.2 (0.8) |  89.4 (0.6)
-                                      him       3.5   4.7   4.1 |   4.1 (0.4) |   0.5 (0.1)
+                                      first    84.6  83.2  83.5 |  83.8 (0.8) |  89.4 (0.6)
+                                      him       2.9   4.0   3.5 |   3.5 (0.4) |   0.5 (0.1)
                                       both      0.4   0.4   0.6 |   0.4 (0.1) |   0.0 (0.0)
-                                      none      8.7  10.2   8.9 |   9.2 (0.6) |   7.9 (0.5)
-                                      error     3.5   2.2   3.5 |   3.0 (0.4) |   2.2 (0.3)
+                                      none      8.7  10.3   8.9 |   9.3 (0.6) |   7.9 (0.5)
+                                      error     3.4   2.2   3.5 |   3.0 (0.4) |   2.2 (0.3)
 ON 2, 1 out, the man on 2: plays MLB 1162 1141 1075 = 3378, ours 4129
                                       held     29.8  27.3  24.3 |  27.2 (1.6) |  45.4 (1.2)
                                       up       66.2  69.1  72.4 |  69.1 (1.8) |  54.2 (1.2)
@@ -32,39 +32,39 @@ ON 3, 0 out, the man on 3: plays MLB 91 94 80 = 265, ours 319
                                       both      0.0   0.0   1.2 |   0.4 (0.4) |   0.0 (0.0)
                                       none     14.3   8.5   6.2 |   9.8 (2.4) |   9.4 (2.0)
                                       error     3.3   4.3   2.5 |   3.4 (1.1) |   0.9 (0.7)
-ON 3, 1 out, the man on 3: plays MLB 353 337 272 = 962, ours 1128
-                                      held     34.6  38.9  32.7 |  35.6 (1.8) |  32.9 (1.5)
-                                      up       47.6  41.2  45.6 |  44.8 (1.9) |  66.8 (1.6)
-                                      out      17.3  19.9  21.3 |  19.3 (1.3) |   0.4 (0.2)
+ON 3, 1 out, the man on 3: plays MLB 351 335 269 = 955, ours 1128
+                                      held     34.5  39.1  33.1 |  35.7 (1.8) |  32.9 (1.5)
+                                      up       47.9  41.5  46.1 |  45.1 (1.9) |  66.8 (1.6)
+                                      out      17.1  19.4  20.4 |  18.8 (1.3) |   0.4 (0.2)
                                       oth       0.6   0.0   0.4 |   0.3 (0.2) |   0.0 (0.0)
                                       over      0.0   0.0   0.0 |   0.0 (0.0) |   0.0 (0.0)
-                                      first    61.8  64.7  61.0 |  62.6 (1.6) |  90.1 (1.0)
-                                      him      17.6  19.0  21.0 |  19.0 (1.3) |   0.4 (0.2)
+                                      first    62.1  65.1  61.7 |  63.0 (1.6) |  90.1 (1.0)
+                                      him      17.4  18.5  20.1 |  18.5 (1.3) |   0.4 (0.2)
                                       both      0.3   0.9   0.7 |   0.6 (0.3) |   0.0 (0.0)
-                                      none     16.1  11.9  14.0 |  14.0 (1.2) |   7.4 (1.2)
-                                      error     4.2   3.6   3.3 |   3.7 (0.6) |   2.1 (0.4)
-ON 13, 0 out, the man on 3: plays MLB 183 168 195 = 546, ours 626
-                                      held      9.8  11.3  15.4 |  12.3 (1.7) |  37.2 (1.9)
-                                      up       78.7  76.8  67.2 |  74.0 (3.6) |  61.8 (1.9)
-                                      out      10.4  11.9  15.9 |  12.8 (1.6) |   1.0 (0.5)
-                                      oth       1.1   0.0   1.5 |   0.9 (0.5) |   0.0 (0.0)
+                                      none     16.0  11.9  14.1 |  14.0 (1.2) |   7.4 (1.2)
+                                      error     4.3   3.6   3.3 |   3.8 (0.6) |   2.1 (0.4)
+ON 13, 0 out, the man on 3: plays MLB 182 167 188 = 537, ours 626
+                                      held      9.9  11.4  16.0 |  12.5 (1.8) |  37.2 (1.9)
+                                      up       79.1  77.2  69.1 |  75.0 (3.1) |  61.8 (1.9)
+                                      out       9.9  11.4  13.8 |  11.7 (1.4) |   1.0 (0.5)
+                                      oth       1.1   0.0   1.1 |   0.7 (0.4) |   0.0 (0.0)
                                       over      0.0   0.0   0.0 |   0.0 (0.0) |   0.0 (0.0)
-                                      first    44.3  42.3  47.2 |  44.7 (2.1) |  52.9 (2.0)
-                                      him      10.9  10.1  17.4 |  13.0 (2.3) |   1.0 (0.5)
+                                      first    44.5  42.5  48.9 |  45.4 (2.1) |  52.9 (2.0)
+                                      him      10.4   9.6  14.9 |  11.7 (1.6) |   1.0 (0.5)
                                       both      0.5   1.8   0.0 |   0.7 (0.5) |   0.0 (0.0)
-                                      none     11.5  13.7   8.2 |  11.0 (1.6) |   8.5 (1.1)
-                                      error     4.9   4.8   4.6 |   4.8 (0.9) |   1.1 (0.4)
-ON 13, 1 out, the man on 3: plays MLB 405 423 446 = 1274, ours 1338
-                                      held      3.5   1.4   1.8 |   2.2 (0.6) |  16.0 (1.6)
-                                      up       48.4  50.8  51.1 |  50.2 (1.4) |  42.2 (1.8)
-                                      out       9.4  10.2  11.4 |  10.4 (0.9) |   0.3 (0.2)
-                                      oth       0.2   0.5   0.0 |   0.2 (0.1) |   0.0 (0.0)
-                                      over     38.5  37.1  35.7 |  37.0 (1.4) |  41.6 (1.3)
-                                      first    51.1  53.9  51.6 |  52.2 (1.4) |  55.2 (1.4)
-                                      him       8.9  10.2  10.3 |   9.8 (0.8) |   0.3 (0.2)
-                                      both      0.7   0.5   1.1 |   0.8 (0.2) |   0.0 (0.0)
-                                      none     10.1   8.3  10.1 |   9.5 (0.8) |   6.1 (1.2)
-                                      error     6.2   4.3   4.3 |   4.9 (0.6) |   1.3 (0.3)
+                                      none     11.5  13.8   8.5 |  11.2 (1.5) |   8.5 (1.1)
+                                      error     4.9   4.8   4.3 |   4.7 (0.9) |   1.1 (0.4)
+ON 13, 1 out, the man on 3: plays MLB 398 414 424 = 1236, ours 1338
+                                      held      3.5   1.4   1.9 |   2.3 (0.6) |  16.0 (1.6)
+                                      up       49.0  51.9  53.5 |  51.5 (1.4) |  42.2 (1.8)
+                                      out       8.3   8.5   7.1 |   7.9 (0.8) |   0.3 (0.2)
+                                      oth       0.0   0.2   0.0 |   0.1 (0.1) |   0.0 (0.0)
+                                      over     39.2  37.9  37.5 |  38.2 (1.4) |  41.6 (1.3)
+                                      first    52.0  55.1  54.2 |  53.8 (1.4) |  55.2 (1.4)
+                                      him       7.8   8.2   5.9 |   7.3 (0.7) |   0.3 (0.2)
+                                      both      0.5   0.5   1.2 |   0.7 (0.2) |   0.0 (0.0)
+                                      none     10.3   8.5  10.6 |   9.8 (0.8) |   6.1 (1.2)
+                                      error     6.0   4.3   4.2 |   4.9 (0.6) |   1.3 (0.3)
 ON 23, 0 out, the man on 3: plays MLB 141 171 120 = 432, ours 416
                                       held     38.3  42.1  51.7 |  43.5 (4.0) |  39.2 (2.4)
                                       up       56.0  48.5  43.3 |  49.5 (3.7) |  60.1 (2.4)
@@ -76,17 +76,17 @@ ON 23, 0 out, the man on 3: plays MLB 141 171 120 = 432, ours 416
                                       both      0.0   1.2   0.8 |   0.7 (0.4) |   0.0 (0.0)
                                       none      9.9  12.9   6.7 |  10.2 (1.8) |   7.2 (1.4)
                                       error     5.0   4.1   5.8 |   4.9 (1.0) |   1.9 (0.7)
-ON 23, 1 out, the man on 3: plays MLB 316 315 347 = 978, ours 892
-                                      held     13.9  16.5  16.4 |  15.6 (1.2) |  40.6 (2.0)
-                                      up       66.8  61.9  60.2 |  62.9 (2.0) |  59.0 (2.1)
-                                      out      18.7  21.0  22.8 |  20.9 (1.3) |   0.4 (0.2)
+ON 23, 1 out, the man on 3: plays MLB 315 313 346 = 974, ours 892
+                                      held     14.0  16.6  16.5 |  15.7 (1.2) |  40.6 (2.0)
+                                      up       66.7  62.3  60.4 |  63.0 (1.9) |  59.0 (2.1)
+                                      out      18.7  20.4  22.5 |  20.6 (1.3) |   0.4 (0.2)
                                       oth       0.6   0.6   0.0 |   0.4 (0.2) |   0.0 (0.0)
                                       over      0.0   0.0   0.6 |   0.2 (0.2) |   0.0 (0.0)
-                                      first    62.3  54.3  55.0 |  57.2 (2.6) |  89.8 (1.0)
-                                      him      20.3  23.2  23.9 |  22.5 (1.3) |   0.7 (0.3)
+                                      first    62.5  54.6  55.2 |  57.4 (2.5) |  89.8 (1.0)
+                                      him      20.3  22.7  23.7 |  22.3 (1.3) |   0.7 (0.3)
                                       both      0.0   0.3   0.9 |   0.4 (0.3) |   0.0 (0.0)
-                                      none     11.7  16.5  14.4 |  14.2 (1.4) |   7.4 (0.9)
-                                      error     5.7   5.7   5.8 |   5.7 (0.7) |   2.1 (0.5)
+                                      none     11.7  16.6  14.5 |  14.3 (1.4) |   7.4 (0.9)
+                                      error     5.4   5.8   5.8 |   5.6 (0.7) |   2.1 (0.5)
 ON 23, 0 out, the man on 2: plays MLB 141 171 120 = 432, ours 416
                                       held     57.4  57.3  64.2 |  59.3 (2.4) |  59.4 (2.7)
                                       up       41.1  40.4  31.7 |  38.2 (3.0) |  40.1 (3.0)
@@ -98,17 +98,17 @@ ON 23, 0 out, the man on 2: plays MLB 141 171 120 = 432, ours 416
                                       both      0.0   1.2   0.8 |   0.7 (0.4) |   0.0 (0.0)
                                       none      9.9  12.9   6.7 |  10.2 (1.8) |   7.2 (1.4)
                                       error     5.0   4.1   5.8 |   4.9 (1.0) |   1.9 (0.7)
-ON 23, 1 out, the man on 2: plays MLB 316 315 347 = 978, ours 892
-                                      held     31.0  30.2  32.9 |  31.4 (1.5) |  58.6 (1.6)
-                                      up       67.7  67.6  64.6 |  66.6 (1.5) |  41.1 (1.6)
+ON 23, 1 out, the man on 2: plays MLB 315 313 346 = 974, ours 892
+                                      held     31.1  30.4  32.9 |  31.5 (1.5) |  58.6 (1.6)
+                                      up       67.6  67.4  64.5 |  66.4 (1.5) |  41.1 (1.6)
                                       out       1.3   1.3   2.0 |   1.5 (0.4) |   0.2 (0.2)
                                       oth       0.0   0.6   0.3 |   0.3 (0.2) |   0.0 (0.0)
                                       over      0.0   0.3   0.3 |   0.2 (0.1) |   0.0 (0.0)
-                                      first    62.3  54.3  55.0 |  57.2 (2.6) |  89.8 (1.0)
-                                      him      20.3  23.2  23.9 |  22.5 (1.3) |   0.7 (0.3)
+                                      first    62.5  54.6  55.2 |  57.4 (2.5) |  89.8 (1.0)
+                                      him      20.3  22.7  23.7 |  22.3 (1.3) |   0.7 (0.3)
                                       both      0.0   0.3   0.9 |   0.4 (0.3) |   0.0 (0.0)
-                                      none     11.7  16.5  14.4 |  14.2 (1.4) |   7.4 (0.9)
-                                      error     5.7   5.7   5.8 |   5.7 (0.7) |   2.1 (0.5)
+                                      none     11.7  16.6  14.5 |  14.3 (1.4) |   7.4 (0.9)
+                                      error     5.4   5.8   5.8 |   5.6 (0.7) |   2.1 (0.5)
 
 TWO OUT, out on him
    on 2, man on 2 (4149, 4825)        out       0.9   0.4   0.5 |   0.6 (0.1) |   0.0 (0.0)
@@ -120,161 +120,161 @@ TWO OUT, out on him
 EVERY CUT BELOW leaves out plays where the inning ended on others (his end means nothing)
 
 BY WHO HAD IT (held, up, out), under two out
-  on 2   man on 2 pitcher                    MLB   508  26.6  59.6  13.2 (out 1.5) | ours   538  83.5  16.0   0.6 (out 0.3) | by year out 10.9 15.9 12.8 up 58 63 58
-  on 2   man on 2 catcher                    MLB    40  12.5  80.0   7.5 (out 4.2) | ours     4  50.0  50.0   0.0 (out 0.0) | by year out 10.0 11.1 0.0 up 70 83 83
-  on 2   man on 2 first                      MLB   939   1.5  98.0   0.5 (out 0.3) | ours  1102  29.2  70.3   0.5 (out 0.2) | by year out 0.6 1.0 0.0 up 98 97 100
+  on 2   man on 2 pitcher                    MLB   498  27.1  60.8  11.6 (out 1.5) | ours   538  83.5  16.0   0.6 (out 0.3) | by year out 9.3 14.4 11.4 up 59 64 59
+  on 2   man on 2 catcher                    MLB    38  13.2  84.2   2.6 (out 2.6) | ours     4  50.0  50.0   0.0 (out 0.0) | by year out 0.0 5.9 0.0 up 78 88 83
+  on 2   man on 2 first                      MLB   938   1.5  98.1   0.4 (out 0.2) | ours  1102  29.2  70.3   0.5 (out 0.2) | by year out 0.6 0.6 0.0 up 98 97 100
   on 2   man on 2 second                     MLB  1518   1.6  98.0   0.3 (out 0.2) | ours  1745  30.0  69.5   0.5 (out 0.3) | by year out 0.0 0.2 0.6 up 97 99 98
-  on 2   man on 2 third                      MLB  1169  73.5  24.0   2.5 (out 0.6) | ours  1477  42.1  57.5   0.4 (out 0.2) | by year out 1.4 3.1 3.1 up 24 21 29
+  on 2   man on 2 third                      MLB  1166  73.7  23.9   2.3 (out 0.6) | ours  1477  42.1  57.5   0.4 (out 0.2) | by year out 1.2 3.1 2.8 up 24 21 29
   on 2   man on 2 short                      MLB  1533  39.0  53.5   7.0 (out 1.0) | ours  2050  58.3  41.3   0.4 (out 0.2) | by year out 8.9 6.4 5.5 up 49 54 58
-  on 3   man on 3 pitcher                    MLB   132  43.2  31.8  25.0 (out 3.8) | ours   122  86.9  13.1   0.0 (out 0.0) | by year out 20.0 24.4 30.4 up 47 24 24
-  on 3   man on 3 catcher                    MLB     8  50.0  25.0  25.0 (out 15.3) | ours     0   nan   nan   nan (out nan) | by year out 0.0 25.0 33.3 up 0 50 0
+  on 3   man on 3 pitcher                    MLB   127  44.1  33.1  22.8 (out 3.7) | ours   122  86.9  13.1   0.0 (out 0.0) | by year out 18.6 22.5 27.3 up 49 25 25
+  on 3   man on 3 catcher                    MLB     6  66.7  33.3   0.0 (out 0.0) | ours     0   nan   nan   nan (out nan) | by year out 0.0 0.0 0.0 up 0 67 0
   on 3   man on 3 first                      MLB   220  42.3  45.5  12.3 (out 2.2) | ours   237  46.8  52.3   0.8 (out 0.8) | by year out 11.4 15.3 9.2 up 47 34 58
   on 3   man on 3 second                     MLB   265  36.2  50.6  13.2 (out 2.8) | ours   355  16.3  83.4   0.3 (out 0.3) | by year out 9.5 13.4 19.0 up 53 55 40
   on 3   man on 3 third                      MLB   265  45.3  36.6  17.4 (out 2.3) | ours   295  44.7  54.6   0.7 (out 0.7) | by year out 18.6 15.2 19.0 up 39 33 38
   on 3   man on 3 short                      MLB   337  44.5  40.7  14.5 (out 1.9) | ours   438  18.0  81.7   0.2 (out 0.2) | by year out 14.9 14.1 14.5 up 42 40 39
-  on 13  man on 3 pitcher                    MLB   150  17.3  48.0  33.3 (out 4.5) | ours   112  83.0  17.0   0.0 (out 0.0) | by year out 24.5 34.1 40.0 up 57 49 40
-  on 13  man on 3 catcher                    MLB    17  41.2  29.4  29.4 (out 14.2) | ours     3 100.0   0.0   0.0 (out 0.0) | by year out 25.0 12.5 60.0 up 25 25 40
-  on 13  man on 3 first                      MLB   217  11.5  58.5  29.0 (out 3.1) | ours   263  43.3  55.5   1.1 (out 0.8) | by year out 29.6 30.7 27.3 up 63 60 55
+  on 13  man on 3 pitcher                    MLB   124  21.0  55.6  23.4 (out 3.8) | ours   112  83.0  17.0   0.0 (out 0.0) | by year out 22.2 29.7 19.0 up 60 54 52
+  on 13  man on 3 catcher                    MLB    14  50.0  35.7  14.3 (out 9.4) | ours     3 100.0   0.0   0.0 (out 0.0) | by year out 25.0 12.5 0.0 up 25 25 100
+  on 13  man on 3 first                      MLB   200  12.5  63.5  23.5 (out 3.0) | ours   263  43.3  55.5   1.1 (out 0.8) | by year out 24.0 24.6 22.2 up 68 65 59
   on 13  man on 3 second                     MLB   328   2.1  95.1   2.7 (out 0.9) | ours   350  14.0  85.7   0.3 (out 0.3) | by year out 3.7 1.9 2.6 up 94 97 94
-  on 13  man on 3 third                      MLB   317   6.3  73.2  19.2 (out 3.4) | ours   302  42.4  57.6   0.0 (out 0.0) | by year out 13.7 19.8 25.5 up 76 75 67
+  on 13  man on 3 third                      MLB   316   6.3  73.4  19.0 (out 3.2) | ours   302  42.4  57.6   0.0 (out 0.0) | by year out 13.7 19.8 24.7 up 76 75 68
   on 13  man on 3 short                      MLB   319   3.1  92.5   4.4 (out 1.8) | ours   378  15.9  82.5   1.6 (out 0.6) | by year out 8.0 2.0 3.4 up 86 96 95
-  on 23  man on 3 pitcher                    MLB   137  41.6  39.4  17.5 (out 3.2) | ours   128  89.1  10.9   0.0 (out 0.0) | by year out 17.1 13.3 21.6 up 39 36 43
+  on 23  man on 3 pitcher                    MLB   136  41.9  39.7  16.9 (out 3.2) | ours   128  89.1  10.9   0.0 (out 0.0) | by year out 17.1 13.3 20.0 up 39 36 44
   on 23  man on 3 catcher                    MLB    18  55.6  44.4   0.0 (out 0.0) | ours     0   nan   nan   nan (out nan) | by year out 0.0 0.0 0.0 up 0 56 50
-  on 23  man on 3 first                      MLB   243  26.7  56.0  17.3 (out 6.8) | ours   209  49.8  48.8   1.4 (out 0.9) | by year out 8.8 31.3 14.6 up 66 45 55
+  on 23  man on 3 first                      MLB   241  27.0  56.4  16.6 (out 6.1) | ours   209  49.8  48.8   1.4 (out 0.9) | by year out 8.8 29.2 14.6 up 66 46 55
   on 23  man on 3 second                     MLB   324  17.3  73.1   9.6 (out 3.1) | ours   320  23.1  76.6   0.3 (out 0.4) | by year out 6.6 7.2 16.1 up 73 79 66
-  on 23  man on 3 third                      MLB   296  26.0  47.6  25.7 (out 2.5) | ours   263  55.5  43.3   1.1 (out 0.7) | by year out 28.7 23.7 25.3 up 54 41 49
+  on 23  man on 3 third                      MLB   295  26.1  47.5  25.8 (out 2.5) | ours   263  55.5  43.3   1.1 (out 0.7) | by year out 29.1 23.7 25.3 up 53 41 49
   on 23  man on 3 short                      MLB   390  19.5  64.9  15.6 (out 1.8) | ours   388  22.4  77.6   0.0 (out 0.0) | by year out 15.0 15.1 16.9 up 69 64 60
-  on 23  man on 2 pitcher                    MLB   137  48.2  51.1   0.0 (out 0.0) | ours   128  89.1  10.9   0.0 (out 0.0) | by year out 0.0 0.0 0.0 up 51 40 61
+  on 23  man on 2 pitcher                    MLB   136  48.5  50.7   0.0 (out 0.0) | ours   128  89.1  10.9   0.0 (out 0.0) | by year out 0.0 0.0 0.0 up 51 40 60
   on 23  man on 2 catcher                    MLB    18  55.6  44.4   0.0 (out 0.0) | ours     0   nan   nan   nan (out nan) | by year out 0.0 0.0 0.0 up 0 56 50
-  on 23  man on 2 first                      MLB   243  29.2  69.5   1.2 (out 0.9) | ours   209  52.6  47.4   0.0 (out 0.0) | by year out 0.0 3.0 1.0 up 75 73 62
+  on 23  man on 2 first                      MLB   241  29.5  69.3   1.2 (out 0.9) | ours   209  52.6  47.4   0.0 (out 0.0) | by year out 0.0 3.1 1.0 up 75 72 62
   on 23  man on 2 second                     MLB   323  22.9  75.5   0.9 (out 0.5) | ours   320  38.1  61.3   0.6 (out 0.4) | by year out 0.9 0.8 1.1 up 73 79 74
-  on 23  man on 2 third                      MLB   295  55.6  42.7   1.4 (out 1.0) | ours   263  76.0  24.0   0.0 (out 0.0) | by year out 3.4 0.0 1.1 up 48 41 40
+  on 23  man on 2 third                      MLB   294  55.8  42.5   1.4 (out 1.0) | ours   263  76.0  24.0   0.0 (out 0.0) | by year out 3.5 0.0 1.1 up 48 41 40
   on 23  man on 2 short                      MLB   392  45.4  50.8   3.6 (out 1.4) | ours   388  57.7  41.8   0.5 (out 0.5) | by year out 1.4 3.2 6.3 up 51 52 49
 
 BY SIDE of second base
-  on 2   man on 2 front (left of second)     MLB  2799  53.2  40.9   5.6 (out 0.4) | ours  3877  53.4  46.1   0.5 (out 0.1) | by year out 5.8 5.9 5.1 up 38 39 46
-  on 2   man on 2 behind (right)             MLB  2904   5.0  92.8   2.0 (out 0.3) | ours  3039  34.4  65.2   0.4 (out 0.1) | by year out 1.6 2.3 2.1 up 92 93 93
-  on 2   man on 2 dir -45 to -30             MLB   813  75.9  21.4   2.6 (out 0.8) | ours  1086  55.0  44.4   0.6 (out 0.2) | by year out 1.0 3.4 3.6 up 21 17 28
-  on 2   man on 2 dir -30 to -15             MLB  1167  56.1  35.4   8.1 (out 0.8) | ours  1545  53.1  46.9   0.0 (out 0.0) | by year out 9.0 7.8 7.1 up 32 35 40
-  on 2   man on 2 dir -15 to 0               MLB   681  21.0  73.0   5.7 (out 0.9) | ours  1244  52.4  46.7   0.9 (out 0.3) | by year out 6.8 6.5 3.9 up 71 74 74
-  on 2   man on 2 dir 0 to 15                MLB   514  16.9  74.5   8.0 (out 1.2) | ours  1175  46.9  52.8   0.3 (out 0.2) | by year out 6.5 8.7 8.7 up 73 78 72
-  on 2   man on 2 dir 15 to 30               MLB   954   3.9  95.0   0.8 (out 0.3) | ours  1044  24.7  74.8   0.5 (out 0.2) | by year out 0.6 1.0 1.0 up 94 96 94
+  on 2   man on 2 front (left of second)     MLB  2790  53.4  41.0   5.3 (out 0.4) | ours  3877  53.4  46.1   0.5 (out 0.1) | by year out 5.6 5.6 4.7 up 38 39 46
+  on 2   man on 2 behind (right)             MLB  2897   5.0  93.0   1.8 (out 0.2) | ours  3039  34.4  65.2   0.4 (out 0.1) | by year out 1.3 2.1 2.0 up 93 94 93
+  on 2   man on 2 dir -45 to -30             MLB   809  76.3  21.4   2.2 (out 0.8) | ours  1086  55.0  44.4   0.6 (out 0.2) | by year out 0.7 3.0 3.1 up 21 17 28
+  on 2   man on 2 dir -30 to -15             MLB  1164  56.3  35.5   7.8 (out 0.8) | ours  1545  53.1  46.9   0.0 (out 0.0) | by year out 8.8 7.8 6.6 up 32 35 40
+  on 2   man on 2 dir -15 to 0               MLB   680  21.0  73.1   5.6 (out 0.9) | ours  1244  52.4  46.7   0.9 (out 0.3) | by year out 6.8 6.0 3.9 up 71 75 74
+  on 2   man on 2 dir 0 to 15                MLB   513  17.0  74.7   7.8 (out 1.2) | ours  1175  46.9  52.8   0.3 (out 0.2) | by year out 6.5 8.7 8.2 up 73 78 73
+  on 2   man on 2 dir 15 to 30               MLB   951   3.9  95.3   0.6 (out 0.3) | ours  1044  24.7  74.8   0.5 (out 0.2) | by year out 0.3 0.6 1.0 up 94 97 94
   on 2   man on 2 dir 30 to 45               MLB  1001   1.1  98.7   0.2 (out 0.2) | ours   814  28.9  70.6   0.5 (out 0.3) | by year out 0.0 0.6 0.0 up 99 97 100
-  on 3   man on 3 front (left of second)     MLB   630  44.0  38.9  16.7 (out 1.5) | ours   779  33.9  65.7   0.4 (out 0.3) | by year out 16.7 15.1 18.4 up 41 38 37
-  on 3   man on 3 behind (right)             MLB   597  40.7  44.7  14.6 (out 1.4) | ours   668  33.2  66.3   0.4 (out 0.3) | by year out 12.0 16.0 16.2 up 50 40 44
+  on 3   man on 3 front (left of second)     MLB   628  44.1  39.0  16.4 (out 1.5) | ours   779  33.9  65.7   0.4 (out 0.3) | by year out 16.7 14.7 17.9 up 41 38 38
+  on 3   man on 3 behind (right)             MLB   592  40.9  45.1  14.0 (out 1.4) | ours   668  33.2  66.3   0.4 (out 0.3) | by year out 11.6 15.6 15.2 up 50 41 44
   on 3   man on 3 dir -45 to -30             MLB   192  46.9  33.3  18.8 (out 2.8) | ours   226  46.9  52.7   0.4 (out 0.4) | by year out 17.8 19.2 19.5 up 38 29 32
   on 3   man on 3 dir -30 to -15             MLB   226  43.4  42.0  14.2 (out 2.3) | ours   313  25.9  73.5   0.6 (out 0.5) | by year out 16.3 10.1 15.4 up 47 39 38
   on 3   man on 3 dir -15 to 0               MLB   175  43.4  37.7  18.9 (out 3.0) | ours   239  32.2  67.8   0.0 (out 0.0) | by year out 18.8 15.8 21.4 up 29 46 37
   on 3   man on 3 dir 0 to 15                MLB   112  47.3  36.6  16.1 (out 3.5) | ours   272  26.1  73.9   0.0 (out 0.0) | by year out 13.3 18.2 17.6 up 47 30 29
-  on 3   man on 3 dir 15 to 30               MLB   195  40.0  44.1  15.9 (out 2.6) | ours   214  29.9  69.6   0.5 (out 0.5) | by year out 13.9 16.1 18.5 up 46 50 35
+  on 3   man on 3 dir 15 to 30               MLB   193  39.9  44.6  15.5 (out 2.6) | ours   214  29.9  69.6   0.5 (out 0.5) | by year out 13.0 16.1 18.5 up 47 50 35
   on 3   man on 3 dir 30 to 45               MLB   196  38.8  45.9  15.3 (out 2.9) | ours   181  48.1  50.8   1.1 (out 1.0) | by year out 9.4 19.3 16.3 up 55 34 55
-  on 13  man on 3 front (left of second)     MLB   671   6.0  79.4  13.9 (out 1.3) | ours   752  32.0  67.2   0.8 (out 0.3) | by year out 12.8 13.5 15.3 up 78 80 80
-  on 13  man on 3 behind (right)             MLB   677   8.1  75.3  16.1 (out 1.4) | ours   656  31.4  68.0   0.6 (out 0.4) | by year out 13.6 15.5 18.5 up 79 78 70
-  on 13  man on 3 dir -45 to -30             MLB   230   7.0  70.0  21.7 (out 4.6) | ours   234  44.9  55.1   0.0 (out 0.0) | by year out 15.9 19.5 31.0 up 71 78 61
-  on 13  man on 3 dir -30 to -15             MLB   250   3.6  87.6   8.4 (out 1.8) | ours   264  24.2  74.6   1.1 (out 0.7) | by year out 10.6 5.5 8.7 up 86 89 88
-  on 13  man on 3 dir -15 to 0               MLB   151   5.3  84.1   9.9 (out 2.8) | ours   254  28.3  70.5   1.2 (out 0.7) | by year out 13.5 11.3 4.3 up 75 83 96
-  on 13  man on 3 dir 0 to 15                MLB    99  11.1  78.8  10.1 (out 3.1) | ours   232  24.6  75.4   0.0 (out 0.0) | by year out 3.4 12.5 13.2 up 90 78 71
-  on 13  man on 3 dir 15 to 30               MLB   219   5.5  85.4   8.7 (out 1.9) | ours   218  25.2  74.3   0.5 (out 0.5) | by year out 9.0 5.8 10.8 up 82 91 83
-  on 13  man on 3 dir 30 to 45               MLB   260   6.5  74.6  18.1 (out 2.4) | ours   205  45.4  53.2   1.5 (out 0.9) | by year out 17.3 18.1 18.8 up 80 77 68
-  on 23  man on 3 front (left of second)     MLB   718  23.7  57.0  19.1 (out 1.5) | ours   720  40.8  58.8   0.4 (out 0.2) | by year out 20.7 17.2 19.6 up 62 53 56
-  on 23  man on 3 behind (right)             MLB   690  24.8  60.9  14.1 (out 2.8) | ours   588  39.3  60.0   0.7 (out 0.5) | by year out 8.4 16.5 17.0 up 64 62 57
-  on 23  man on 3 dir -45 to -30             MLB   212  23.6  47.2  28.8 (out 3.1) | ours   202  57.9  41.1   1.0 (out 0.7) | by year out 32.4 25.6 29.3 up 53 44 45
+  on 13  man on 3 front (left of second)     MLB   664   6.0  80.1  13.3 (out 1.3) | ours   752  32.0  67.2   0.8 (out 0.3) | by year out 12.4 13.1 14.2 up 79 81 81
+  on 13  man on 3 behind (right)             MLB   637   8.6  79.7  11.5 (out 1.3) | ours   656  31.4  68.0   0.6 (out 0.4) | by year out 11.5 12.3 10.6 up 82 81 77
+  on 13  man on 3 dir -45 to -30             MLB   229   7.0  70.3  21.4 (out 4.2) | ours   234  44.9  55.1   0.0 (out 0.0) | by year out 15.9 19.5 30.0 up 71 78 61
+  on 13  man on 3 dir -30 to -15             MLB   247   3.6  88.3   7.7 (out 1.9) | ours   264  24.2  74.6   1.1 (out 0.7) | by year out 10.6 4.2 7.8 up 86 90 89
+  on 13  man on 3 dir -15 to 0               MLB   149   5.4  85.2   9.4 (out 2.4) | ours   254  28.3  70.5   1.2 (out 0.7) | by year out 11.8 11.5 4.3 up 76 85 96
+  on 13  man on 3 dir 0 to 15                MLB    94  11.7  81.9   6.4 (out 3.1) | ours   232  24.6  75.4   0.0 (out 0.0) | by year out 3.6 12.5 2.9 up 89 78 79
+  on 13  man on 3 dir 15 to 30               MLB   208   5.8  89.4   4.8 (out 1.5) | ours   218  25.2  74.3   0.5 (out 0.5) | by year out 7.7 4.4 2.7 up 85 93 91
+  on 13  man on 3 dir 30 to 45               MLB   248   6.9  78.2  14.5 (out 2.2) | ours   205  45.4  53.2   1.5 (out 0.9) | by year out 14.1 16.0 13.5 up 83 79 73
+  on 23  man on 3 front (left of second)     MLB   716  23.7  57.0  19.0 (out 1.5) | ours   720  40.8  58.8   0.4 (out 0.2) | by year out 20.8 17.2 19.2 up 62 53 56
+  on 23  man on 3 behind (right)             MLB   688  24.9  61.0  13.8 (out 2.7) | ours   588  39.3  60.0   0.7 (out 0.5) | by year out 8.4 15.8 17.0 up 64 62 57
+  on 23  man on 3 dir -45 to -30             MLB   211  23.7  46.9  28.9 (out 3.1) | ours   202  57.9  41.1   1.0 (out 0.7) | by year out 32.8 25.6 29.3 up 52 44 45
   on 23  man on 3 dir -30 to -15             MLB   290  25.5  59.3  14.8 (out 2.1) | ours   276  31.9  67.8   0.4 (out 0.4) | by year out 16.2 14.1 14.1 up 65 52 61
-  on 23  man on 3 dir -15 to 0               MLB   182  17.6  67.6  14.8 (out 2.6) | ours   241  36.9  63.1   0.0 (out 0.0) | by year out 14.0 12.3 18.3 up 74 69 60
+  on 23  man on 3 dir -15 to 0               MLB   181  17.7  68.0  14.4 (out 2.6) | ours   241  36.9  63.1   0.0 (out 0.0) | by year out 14.0 12.3 16.9 up 74 69 61
   on 23  man on 3 dir 0 to 15                MLB   115  22.6  59.1  16.5 (out 4.1) | ours   248  35.5  64.5   0.0 (out 0.0) | by year out 11.1 12.1 23.9 up 64 61 54
   on 23  man on 3 dir 15 to 30               MLB   239  20.9  66.1  13.0 (out 3.4) | ours   178  33.7  65.7   0.6 (out 0.6) | by year out 8.7 11.4 20.0 up 68 70 57
-  on 23  man on 3 dir 30 to 45               MLB   231  29.0  55.0  16.0 (out 5.2) | ours   160  51.9  46.2   1.9 (out 1.2) | by year out 8.0 26.2 16.5 up 57 54 53
-  on 23  man on 2 front (left of second)     MLB   719  49.7  47.3   2.6 (out 0.8) | ours   720  67.5  32.2   0.3 (out 0.3) | by year out 2.2 1.6 4.3 up 50 46 46
-  on 23  man on 2 behind (right)             MLB   689  29.9  69.1   0.7 (out 0.3) | ours   588  48.3  51.4   0.3 (out 0.2) | by year out 0.4 1.3 0.4 up 69 72 67
-  on 23  man on 2 dir -45 to -30             MLB   212  57.1  41.5   0.9 (out 1.0) | ours   202  82.2  17.8   0.0 (out 0.0) | by year out 2.9 0.0 0.0 up 47 40 38
+  on 23  man on 3 dir 30 to 45               MLB   230  29.1  55.2  15.7 (out 4.9) | ours   160  51.9  46.2   1.9 (out 1.2) | by year out 8.0 25.0 16.5 up 57 55 53
+  on 23  man on 2 front (left of second)     MLB   717  49.8  47.1   2.6 (out 0.8) | ours   720  67.5  32.2   0.3 (out 0.3) | by year out 2.2 1.6 4.3 up 50 46 45
+  on 23  man on 2 behind (right)             MLB   687  30.0  69.0   0.7 (out 0.3) | ours   588  48.3  51.4   0.3 (out 0.2) | by year out 0.4 1.3 0.4 up 69 71 67
+  on 23  man on 2 dir -45 to -30             MLB   211  57.3  41.2   0.9 (out 1.0) | ours   202  82.2  17.8   0.0 (out 0.0) | by year out 3.0 0.0 0.0 up 46 40 38
   on 23  man on 2 dir -30 to -15             MLB   290  55.9  40.7   3.1 (out 1.0) | ours   276  64.5  35.1   0.4 (out 0.4) | by year out 2.0 3.3 4.0 up 43 38 40
-  on 23  man on 2 dir -15 to 0               MLB   183  31.1  65.0   3.3 (out 2.5) | ours   241  58.5  41.1   0.4 (out 0.4) | by year out 0.0 1.5 8.2 up 68 66 61
+  on 23  man on 2 dir -15 to 0               MLB   182  31.3  64.8   3.3 (out 2.6) | ours   241  58.5  41.1   0.4 (out 0.4) | by year out 0.0 1.5 8.3 up 68 66 60
   on 23  man on 2 dir 0 to 15                MLB   115  31.3  67.8   0.9 (out 0.9) | ours   248  48.4  50.8   0.8 (out 0.6) | by year out 2.8 0.0 0.0 up 64 64 74
   on 23  man on 2 dir 15 to 30               MLB   238  26.5  72.3   0.4 (out 0.4) | ours   178  43.3  56.7   0.0 (out 0.0) | by year out 0.0 1.0 0.0 up 74 73 69
-  on 23  man on 2 dir 30 to 45               MLB   231  32.9  66.2   0.9 (out 0.6) | ours   160  54.4  45.6   0.0 (out 0.0) | by year out 0.0 1.5 1.3 up 63 77 61
+  on 23  man on 2 dir 30 to 45               MLB   230  33.0  66.1   0.9 (out 0.6) | ours   160  54.4  45.6   0.0 (out 0.0) | by year out 0.0 1.6 1.3 up 63 77 61
 
 BY SPEED off the bat
-  on 2   man on 2 0 to 70 mph                MLB  1052  23.7  72.4   3.8 (out 0.6) | ours  1364  32.0  67.6   0.4 (out 0.2) | by year out 4.3 4.4 2.8 up 68 72 77
-  on 2   man on 2 70 to 80 mph               MLB   949  32.5  65.3   2.2 (out 0.5) | ours  1132  33.4  66.3   0.4 (out 0.2) | by year out 2.7 2.2 1.7 up 66 66 65
+  on 2   man on 2 0 to 70 mph                MLB  1037  24.0  73.4   2.6 (out 0.5) | ours  1364  32.0  67.6   0.4 (out 0.2) | by year out 3.2 3.0 1.7 up 69 73 78
+  on 2   man on 2 70 to 80 mph               MLB   948  32.5  65.4   2.1 (out 0.5) | ours  1132  33.4  66.3   0.4 (out 0.2) | by year out 2.4 2.2 1.7 up 66 66 65
   on 2   man on 2 80 to 90 mph               MLB  1243  30.6  65.7   3.4 (out 0.5) | ours  1554  42.5  57.3   0.3 (out 0.1) | by year out 3.1 3.1 4.0 up 65 62 71
   on 2   man on 2 90 to 100 mph              MLB  1567  28.6  66.9   4.2 (out 0.5) | ours  1753  54.4  45.1   0.6 (out 0.2) | by year out 3.3 4.9 4.5 up 63 67 71
   on 2   man on 2 100 to 125 mph             MLB   892  27.9  66.5   5.2 (out 0.7) | ours  1113  61.7  37.6   0.7 (out 0.3) | by year out 5.7 5.3 4.3 up 66 66 68
-  on 3   man on 3 0 to 70 mph                MLB   286  40.2  42.3  17.5 (out 2.2) | ours   285  21.1  78.6   0.4 (out 0.4) | by year out 14.0 17.3 21.6 up 47 37 43
+  on 3   man on 3 0 to 70 mph                MLB   279  40.9  43.4  15.8 (out 2.2) | ours   285  21.1  78.6   0.4 (out 0.4) | by year out 13.3 15.6 18.8 up 48 38 45
   on 3   man on 3 70 to 80 mph               MLB   252  44.8  42.1  13.1 (out 2.1) | ours   244  25.8  73.8   0.4 (out 0.4) | by year out 11.6 13.7 14.1 up 51 38 37
   on 3   man on 3 80 to 90 mph               MLB   254  42.1  39.8  17.7 (out 2.4) | ours   324  34.3  65.1   0.6 (out 0.4) | by year out 15.6 17.4 20.5 up 41 36 42
   on 3   man on 3 90 to 100 mph              MLB   274  42.7  40.9  16.1 (out 2.2) | ours   383  39.4  60.6   0.0 (out 0.0) | by year out 15.5 15.8 17.4 up 42 42 38
   on 3   man on 3 100 to 125 mph             MLB   160  42.5  44.4  12.5 (out 2.6) | ours   211  47.9  51.2   0.9 (out 0.7) | by year out 15.5 12.5 8.7 up 47 45 41
-  on 13  man on 3 0 to 70 mph                MLB   353  11.6  60.9  26.3 (out 2.5) | ours   341  29.9  70.1   0.0 (out 0.0) | by year out 21.1 27.8 29.3 up 64 60 59
+  on 13  man on 3 0 to 70 mph                MLB   306  13.4  69.3  17.0 (out 2.1) | ours   341  29.9  70.1   0.0 (out 0.0) | by year out 16.8 20.7 14.4 up 68 67 72
   on 13  man on 3 70 to 80 mph               MLB   267   6.4  82.8  10.9 (out 1.9) | ours   275  24.4  74.9   0.7 (out 0.5) | by year out 12.8 8.2 11.4 up 83 82 83
   on 13  man on 3 80 to 90 mph               MLB   275   3.6  82.5  12.7 (out 2.0) | ours   316  30.7  68.4   0.9 (out 0.6) | by year out 10.9 14.6 12.8 up 84 83 81
   on 13  man on 3 90 to 100 mph              MLB   291   5.5  82.8  11.3 (out 1.9) | ours   300  35.7  63.3   1.0 (out 0.6) | by year out 12.2 8.0 13.8 up 82 89 78
   on 13  man on 3 100 to 125 mph             MLB   158   7.0  85.4   7.6 (out 2.8) | ours   176  42.0  56.8   1.1 (out 1.2) | by year out 3.8 12.7 4.8 up 87 84 86
-  on 23  man on 3 0 to 70 mph                MLB   319  29.2  52.7  17.6 (out 3.1) | ours   261  32.2  66.7   1.1 (out 0.7) | by year out 14.4 14.3 23.6 up 60 50 48
+  on 23  man on 3 0 to 70 mph                MLB   315  29.5  53.0  16.8 (out 3.2) | ours   261  32.2  66.7   1.1 (out 0.7) | by year out 14.6 12.6 22.9 up 59 51 49
   on 23  man on 3 70 to 80 mph               MLB   235  24.3  58.3  17.0 (out 2.5) | ours   238  28.2  71.4   0.4 (out 0.5) | by year out 16.7 18.3 16.1 up 56 61 57
   on 23  man on 3 80 to 90 mph               MLB   296  23.0  59.5  17.6 (out 2.2) | ours   309  41.7  57.9   0.3 (out 0.3) | by year out 15.7 19.4 17.6 up 67 53 58
   on 23  man on 3 90 to 100 mph              MLB   368  23.1  59.5  17.1 (out 2.0) | ours   326  48.2  51.2   0.6 (out 0.6) | by year out 14.4 18.5 18.6 up 66 58 54
   on 23  man on 3 100 to 125 mph             MLB   189  20.1  67.7  12.2 (out 2.4) | ours   174  50.6  49.4   0.0 (out 0.0) | by year out 11.7 12.3 12.5 up 68 66 69
-  on 23  man on 2 0 to 70 mph                MLB   319  40.1  57.7   1.6 (out 0.7) | ours   261  42.5  57.5   0.0 (out 0.0) | by year out 1.9 1.0 1.8 up 59 54 60
+  on 23  man on 2 0 to 70 mph                MLB   315  40.6  57.1   1.6 (out 0.7) | ours   261  42.5  57.5   0.0 (out 0.0) | by year out 1.9 1.0 1.8 up 58 53 60
   on 23  man on 2 70 to 80 mph               MLB   234  38.5  59.8   0.9 (out 0.6) | ours   238  47.5  52.1   0.4 (out 0.5) | by year out 1.5 1.2 0.0 up 58 65 56
   on 23  man on 2 80 to 90 mph               MLB   297  39.1  58.2   2.7 (out 0.9) | ours   309  58.9  41.1   0.0 (out 0.0) | by year out 2.0 2.9 3.3 up 66 53 55
   on 23  man on 2 90 to 100 mph              MLB   369  42.3  56.6   1.1 (out 0.8) | ours   326  70.2  29.1   0.6 (out 0.4) | by year out 0.8 0.0 2.6 up 58 59 53
   on 23  man on 2 100 to 125 mph             MLB   188  38.8  58.0   2.7 (out 1.4) | ours   174  77.6  21.8   0.6 (out 0.6) | by year out 0.0 3.1 4.8 up 57 60 57
 
 BY SCORE (defense) AND INNING
-  on 2   man on 2 to the 6th                 MLB  3584  28.7  67.1   4.0 (out 0.3) | ours  4149  45.3  54.3   0.4 (out 0.1) | by year out 3.8 4.2 3.9 up 65 66 71
-  on 2   man on 2 7th on, within 1           MLB  1014  26.0  68.5   4.9 (out 0.7) | ours  1381  44.6  55.0   0.4 (out 0.2) | by year out 4.9 5.5 4.2 up 66 69 71
-  on 2   man on 2 7th on, else               MLB  1109  31.0  66.8   2.1 (out 0.4) | ours  1386  44.8  54.6   0.6 (out 0.2) | by year out 2.3 2.0 1.9 up 67 63 70
+  on 2   man on 2 to the 6th                 MLB  3577  28.7  67.2   3.8 (out 0.3) | ours  4149  45.3  54.3   0.4 (out 0.1) | by year out 3.7 4.0 3.8 up 65 67 71
+  on 2   man on 2 7th on, within 1           MLB  1006  26.2  69.1   4.2 (out 0.6) | ours  1381  44.6  55.0   0.4 (out 0.2) | by year out 4.4 4.7 3.2 up 67 70 72
+  on 2   man on 2 7th on, else               MLB  1108  31.0  66.9   2.0 (out 0.4) | ours  1386  44.8  54.6   0.6 (out 0.2) | by year out 2.0 2.0 1.9 up 67 63 70
   on 2   man on 2 ahead by 3 or more         MLB   828  30.9  66.8   2.3 (out 0.5) | ours  1007  45.0  54.1   0.9 (out 0.3) | by year out 2.7 2.3 1.9 up 63 66 72
-  on 2   man on 2 ahead by 1 or 2            MLB  1145  28.5  66.7   4.5 (out 0.6) | ours  1425  43.4  56.0   0.6 (out 0.2) | by year out 4.4 5.1 3.8 up 65 67 68
-  on 2   man on 2 level                      MLB  1721  27.8  68.3   3.6 (out 0.4) | ours  2147  46.3  53.4   0.3 (out 0.1) | by year out 3.9 3.8 3.1 up 67 67 72
-  on 2   man on 2 behind by 1 or 2           MLB  1153  28.6  66.3   4.9 (out 0.6) | ours  1378  46.4  53.3   0.2 (out 0.1) | by year out 4.8 4.8 4.9 up 66 64 69
-  on 2   man on 2 behind by 3 or more        MLB   860  28.5  68.0   3.1 (out 0.6) | ours   959  42.6  56.9   0.4 (out 0.2) | by year out 2.2 3.7 3.7 up 65 66 74
-  on 3   man on 3 to the 6th                 MLB   763  44.2  40.6  14.9 (out 1.4) | ours   891  34.6  65.2   0.2 (out 0.2) | by year out 12.2 16.8 16.0 up 45 37 40
-  on 3   man on 3 7th on, within 1           MLB   212  52.8  25.0  21.7 (out 2.8) | ours   281  32.0  67.6   0.4 (out 0.4) | by year out 23.0 21.9 20.3 up 27 22 26
+  on 2   man on 2 ahead by 1 or 2            MLB  1142  28.5  66.8   4.3 (out 0.6) | ours  1425  43.4  56.0   0.6 (out 0.2) | by year out 4.4 4.9 3.5 up 64 67 69
+  on 2   man on 2 level                      MLB  1717  27.9  68.5   3.4 (out 0.4) | ours  2147  46.3  53.4   0.3 (out 0.1) | by year out 3.7 3.4 2.9 up 67 67 72
+  on 2   man on 2 behind by 1 or 2           MLB  1145  28.8  66.7   4.3 (out 0.6) | ours  1378  46.4  53.3   0.2 (out 0.1) | by year out 4.1 4.4 4.4 up 66 65 69
+  on 2   man on 2 behind by 3 or more        MLB   859  28.5  68.1   3.0 (out 0.6) | ours   959  42.6  56.9   0.4 (out 0.2) | by year out 1.9 3.7 3.7 up 65 66 74
+  on 3   man on 3 to the 6th                 MLB   759  44.3  40.8  14.6 (out 1.3) | ours   891  34.6  65.2   0.2 (out 0.2) | by year out 12.3 16.2 15.6 up 45 37 40
+  on 3   man on 3 7th on, within 1           MLB   209  53.6  25.4  20.6 (out 2.8) | ours   281  32.0  67.6   0.4 (out 0.4) | by year out 21.9 21.9 18.1 up 27 22 26
   on 3   man on 3 7th on, else               MLB   252  28.2  59.1  12.7 (out 3.1) | ours   275  32.0  66.9   1.1 (out 0.6) | by year out 14.1 7.4 18.2 up 62 57 58
-  on 3   man on 3 ahead by 3 or more         MLB   158   8.2  88.6   3.2 (out 1.4) | ours   176  33.0  65.3   1.7 (out 1.1) | by year out 4.4 3.7 0.0 up 84 87 100
+  on 3   man on 3 ahead by 3 or more         MLB   157   7.6  89.2   3.2 (out 1.4) | ours   176  33.0  65.3   1.7 (out 1.1) | by year out 4.5 3.7 0.0 up 85 87 100
   on 3   man on 3 ahead by 1 or 2            MLB   221  38.0  48.0  13.6 (out 3.7) | ours   307  30.0  70.0   0.0 (out 0.0) | by year out 18.4 15.4 6.0 up 50 40 55
-  on 3   man on 3 level                      MLB   334  46.4  30.8  22.5 (out 3.3) | ours   397  35.3  64.5   0.3 (out 0.3) | by year out 17.6 22.0 28.9 up 38 27 27
-  on 3   man on 3 behind by 1 or 2           MLB   297  51.9  32.3  15.5 (out 2.1) | ours   328  36.0  64.0   0.0 (out 0.0) | by year out 12.3 18.8 15.8 up 31 31 35
+  on 3   man on 3 level                      MLB   330  47.0  31.2  21.5 (out 3.0) | ours   397  35.3  64.5   0.3 (out 0.3) | by year out 16.9 21.4 27.4 up 38 27 27
+  on 3   man on 3 behind by 1 or 2           MLB   295  52.2  32.5  14.9 (out 2.1) | ours   328  36.0  64.0   0.0 (out 0.0) | by year out 12.3 17.9 14.9 up 31 32 35
   on 3   man on 3 behind by 3 or more        MLB   217  52.5  30.9  16.6 (out 4.0) | ours   239  32.6  66.5   0.8 (out 0.6) | by year out 17.3 10.6 24.6 up 37 34 18
-  on 13  man on 3 to the 6th                 MLB   909   5.8  78.4  15.0 (out 1.5) | ours   907  33.1  66.2   0.8 (out 0.3) | by year out 12.5 14.6 17.5 up 82 80 74
-  on 13  man on 3 7th on, within 1           MLB   171  15.2  62.6  21.6 (out 3.1) | ours   196  27.0  72.4   0.5 (out 0.5) | by year out 17.7 23.7 24.0 up 65 61 62
-  on 13  man on 3 7th on, else               MLB   268   6.0  83.2  10.8 (out 1.9) | ours   305  30.8  68.5   0.7 (out 0.5) | by year out 12.3 8.0 12.0 up 79 90 81
+  on 13  man on 3 to the 6th                 MLB   873   6.1  81.3  12.1 (out 1.1) | ours   907  33.1  66.2   0.8 (out 0.3) | by year out 11.3 12.5 12.6 up 83 82 79
+  on 13  man on 3 7th on, within 1           MLB   164  15.9  65.2  18.3 (out 3.0) | ours   196  27.0  72.4   0.5 (out 0.5) | by year out 15.0 21.1 19.1 up 67 63 66
+  on 13  man on 3 7th on, else               MLB   264   6.1  84.5   9.5 (out 1.8) | ours   305  30.8  68.5   0.7 (out 0.5) | by year out 12.3 8.0 8.3 up 79 90 84
   on 13  man on 3 ahead by 3 or more         MLB   200   2.5  94.0   3.5 (out 1.8) | ours   196  32.7  66.8   0.5 (out 0.6) | by year out 0.0 6.2 3.9 up 93 94 95
-  on 13  man on 3 ahead by 1 or 2            MLB   234   7.3  79.5  12.4 (out 2.6) | ours   262  33.2  65.6   1.1 (out 0.8) | by year out 7.4 14.5 15.6 up 83 78 78
-  on 13  man on 3 level                      MLB   358   8.9  72.1  18.7 (out 2.1) | ours   395  32.4  66.3   1.3 (out 0.7) | by year out 16.8 19.8 19.3 up 76 76 66
-  on 13  man on 3 behind by 1 or 2           MLB   309   6.8  70.9  21.4 (out 2.3) | ours   340  28.8  71.2   0.0 (out 0.0) | by year out 21.6 19.8 22.7 up 73 69 70
-  on 13  man on 3 behind by 3 or more        MLB   247   8.1  77.7  13.4 (out 3.6) | ours   215  32.6  67.0   0.5 (out 0.5) | by year out 12.2 7.3 19.8 up 76 87 71
-  on 23  man on 3 to the 6th                 MLB   935  24.6  57.4  17.8 (out 1.6) | ours   866  37.8  61.5   0.7 (out 0.3) | by year out 14.7 18.6 20.0 up 63 57 52
+  on 13  man on 3 ahead by 1 or 2            MLB   227   7.5  81.5  10.1 (out 2.6) | ours   262  33.2  65.6   1.1 (out 0.8) | by year out 5.1 12.2 13.5 up 85 80 80
+  on 13  man on 3 level                      MLB   341   9.4  75.4  15.2 (out 1.9) | ours   395  32.4  66.3   1.3 (out 0.7) | by year out 16.0 17.6 12.6 up 76 78 72
+  on 13  man on 3 behind by 1 or 2           MLB   292   7.2  74.7  17.8 (out 2.2) | ours   340  28.8  71.2   0.0 (out 0.0) | by year out 21.3 16.7 14.8 up 74 73 77
+  on 13  man on 3 behind by 3 or more        MLB   241   8.3  79.7  11.2 (out 2.6) | ours   215  32.6  67.0   0.5 (out 0.5) | by year out 9.7 7.3 16.1 up 78 87 75
+  on 23  man on 3 to the 6th                 MLB   932  24.7  57.5  17.6 (out 1.5) | ours   866  37.8  61.5   0.7 (out 0.3) | by year out 14.7 18.3 19.7 up 63 57 52
   on 23  man on 3 7th on, within 1           MLB   144  25.0  50.0  25.0 (out 3.6) | ours   165  46.1  53.3   0.6 (out 0.6) | by year out 23.9 24.6 27.0 up 54 44 54
-  on 23  man on 3 7th on, else               MLB   329  22.8  66.9   9.7 (out 1.6) | ours   277  44.0  56.0   0.0 (out 0.0) | by year out 10.2 8.0 11.0 up 69 65 67
+  on 23  man on 3 7th on, else               MLB   328  22.9  67.1   9.5 (out 1.6) | ours   277  44.0  56.0   0.0 (out 0.0) | by year out 10.2 7.1 11.0 up 69 65 67
   on 23  man on 3 ahead by 3 or more         MLB   236   8.1  88.6   2.5 (out 1.3) | ours   160  42.5  56.9   0.6 (out 0.6) | by year out 1.2 1.3 5.1 up 93 91 82
   on 23  man on 3 ahead by 1 or 2            MLB   256  16.4  71.5  12.1 (out 2.3) | ours   245  41.6  57.6   0.8 (out 0.9) | by year out 11.6 15.8 8.0 up 73 67 75
-  on 23  man on 3 level                      MLB   299  22.1  56.9  21.1 (out 2.4) | ours   300  36.0  63.0   1.0 (out 0.7) | by year out 21.4 17.8 24.0 up 60 55 55
-  on 23  man on 3 behind by 1 or 2           MLB   339  30.1  45.1  24.8 (out 5.2) | ours   333  42.3  57.4   0.3 (out 0.3) | by year out 14.2 30.8 28.4 up 58 39 39
+  on 23  man on 3 level                      MLB   298  22.1  56.7  21.1 (out 2.4) | ours   300  36.0  63.0   1.0 (out 0.7) | by year out 21.6 17.8 24.0 up 60 55 55
+  on 23  man on 3 behind by 1 or 2           MLB   336  30.4  45.5  24.1 (out 4.9) | ours   333  42.3  57.4   0.3 (out 0.3) | by year out 14.2 29.6 27.8 up 58 40 39
   on 23  man on 3 behind by 3 or more        MLB   278  40.3  41.0  18.0 (out 3.2) | ours   270  39.3  60.7   0.0 (out 0.0) | by year out 23.5 12.4 18.8 up 35 44 43
-  on 23  man on 2 to the 6th                 MLB   936  40.1  57.7   1.9 (out 0.6) | ours   866  55.5  44.1   0.3 (out 0.2) | by year out 1.0 1.9 2.9 up 60 58 55
+  on 23  man on 2 to the 6th                 MLB   933  40.2  57.6   1.9 (out 0.6) | ours   866  55.5  44.1   0.3 (out 0.2) | by year out 1.0 1.9 2.9 up 60 58 55
   on 23  man on 2 7th on, within 1           MLB   144  35.4  62.5   0.7 (out 0.9) | ours   165  68.5  30.9   0.6 (out 0.6) | by year out 0.0 0.0 2.7 up 70 57 62
-  on 23  man on 2 7th on, else               MLB   328  41.8  56.7   1.5 (out 0.7) | ours   277  63.5  36.5   0.0 (out 0.0) | by year out 3.1 0.9 0.8 up 53 59 58
+  on 23  man on 2 7th on, else               MLB   327  41.9  56.6   1.5 (out 0.7) | ours   277  63.5  36.5   0.0 (out 0.0) | by year out 3.1 0.9 0.8 up 53 59 58
   on 23  man on 2 ahead by 3 or more         MLB   235  31.5  67.7   0.9 (out 0.8) | ours   160  57.5  42.5   0.0 (out 0.0) | by year out 2.4 0.0 0.0 up 68 65 69
   on 23  man on 2 ahead by 1 or 2            MLB   256  34.8  61.7   2.7 (out 2.0) | ours   245  62.0  37.6   0.4 (out 0.4) | by year out 0.0 2.1 6.7 up 66 66 51
-  on 23  man on 2 level                      MLB   300  36.3  62.0   1.7 (out 0.7) | ours   300  56.0  44.0   0.0 (out 0.0) | by year out 1.0 2.0 2.0 up 69 53 63
-  on 23  man on 2 behind by 1 or 2           MLB   339  42.2  55.2   1.8 (out 0.7) | ours   333  60.4  39.3   0.3 (out 0.3) | by year out 1.9 0.9 2.6 up 54 61 51
+  on 23  man on 2 level                      MLB   299  36.5  61.9   1.7 (out 0.7) | ours   300  56.0  44.0   0.0 (out 0.0) | by year out 1.0 2.0 2.0 up 69 53 63
+  on 23  man on 2 behind by 1 or 2           MLB   336  42.6  54.8   1.8 (out 0.7) | ours   333  60.4  39.3   0.3 (out 0.3) | by year out 1.9 0.9 2.6 up 54 60 50
   on 23  man on 2 behind by 3 or more        MLB   278  53.2  45.3   1.4 (out 0.7) | ours   270  58.1  41.1   0.7 (out 0.9) | by year out 1.2 2.1 1.0 up 40 46 49
 
 THE BATTER, under two out: second or better on a play not a double; safe at all
-  on 2   second: MLB 0.7 1.2 2.1 all 1.3 (0.4), ours 0.6 (0.1) | safe: MLB 16.6, ours 10.3
-  on 3   second: MLB 4.1 3.2 3.1 all 3.5 (0.5), ours 0.5 (0.2) | safe: MLB 32.1, ours 10.2
-  on 13  second: MLB 2.0 2.0 3.0 all 2.4 (0.4), ours 0.8 (0.2) | safe: MLB 49.6, ours 45.6
-  on 23  second: MLB 3.5 2.9 3.6 all 3.3 (0.5), ours 0.7 (0.3) | safe: MLB 36.7, ours 10.2
+  on 2   second: MLB 0.7 1.2 2.1 all 1.3 (0.4), ours 0.6 (0.1) | safe: MLB 16.3, ours 10.3
+  on 3   second: MLB 3.8 3.3 3.2 all 3.4 (0.5), ours 0.5 (0.2) | safe: MLB 31.7, ours 10.2
+  on 13  second: MLB 2.1 2.1 2.6 all 2.3 (0.4), ours 0.8 (0.2) | safe: MLB 48.3, ours 45.6
+  on 23  second: MLB 3.5 2.9 3.6 all 3.3 (0.5), ours 0.7 (0.3) | safe: MLB 36.5, ours 10.2
 
 PLAYS A LEAGUE-SEASON (both parks out, so times 30/29 and 30/28)
-all such plays                           MLB 6318 6335 6027 all 6441 | ours 5784
-  under two out                          MLB 3483 3435 3246 all 3505 | ours 3117
-  out on him: man on 3                   MLB 188 212 228 all 217 | ours 6
-  out on him: man on 2                   MLB 80 85 74 all 82 | ours 9
+all such plays                           MLB 6301 6315 5990 all 6416 | ours 5784
+  under two out                          MLB 3466 3415 3209 all 3479 | ours 3117
+  out on him: man on 3                   MLB 181 199 198 all 199 | ours 6
+  out on him: man on 2                   MLB 75 80 70 all 78 | ours 9
   out on him: either, two out            MLB 14 6 6 all 9 | ours 0
-  out on him: another way                MLB 22 16 20 all 20 | ours 0
-  an error, any                          MLB 239 230 236 all 243 | ours 129
-  all safe, no error, under two out      MLB 373 360 325 all 365 | ours 235
-  batter to second, no double            MLB 83 85 106 all 94 | ours 32
+  out on him: another way                MLB 21 14 19 all 19 | ours 0
+  an error, any                          MLB 236 230 234 all 241 | ours 129
+  all safe, no error, under two out      MLB 372 360 325 all 364 | ours 235
+  batter to second, no double            MLB 82 85 103 all 93 | ours 32

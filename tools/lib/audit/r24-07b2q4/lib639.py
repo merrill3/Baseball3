@@ -10,8 +10,10 @@ def shape(d):
     ov=(d.outs+n>=3)  # the inning ended on others: his run doesn't count and the words don't name him
     for k in (2,3): c='r%d'%k; d[c]=np.where(ov&d[c].isin(['held','up']),'over',d[c])
     d['d']=np.where(hit&(b0|on1),'both',np.where(hit,'him',np.where(b0,'first',np.where(on1,'second',np.where(d.err,'error','none'))))); d['st']=d.occ.map({2:'2',4:'3',5:'13',6:'23'}); d['side']=np.where(d.dir>0,'behind','front'); return d.reset_index(drop=True)
+def nobunt(q):
+    b=pd.read_pickle('/root/w/bunt639.pkl'); b=b[b.bu==True]; return q[~pd.MultiIndex.from_frame(q[['game_pk','at_bat_number']]).isin(pd.MultiIndex.from_frame(b[['game_pk','at_bat_number']]))]  # the words don't say a fielder's choice was bunted (bunts.py)
 def mlb():
-    q=pd.read_pickle('/root/w/m639.pkl'); q=q[~q.bunt&~q.air&(q.home_team!='COL')&(q.events!='catcher_interf')].rename(columns=dict(outs_when_up='outs',hit_location='pos',launch_speed='ev',launch_angle='la'))
+    q=nobunt(pd.read_pickle('/root/w/m639.pkl')); q=q[~q.bunt&~q.air&(q.home_team!='COL')&(q.events!='catcher_interf')].rename(columns=dict(outs_when_up='outs',hit_location='pos',launch_speed='ev',launch_angle='la'))
     q['batout']=q.events.isin(['field_out','grounded_into_double_play'])|((q.events=='double_play')&~(q.eB>0)); return shape(q)
 def ours(a='hbfw'):
     d=pd.read_pickle('/root/w/o639-%s.pkl'%a); d=d[~d.park.isin(OUTP)]; d['batout']=d.eB==0; return shape(d)

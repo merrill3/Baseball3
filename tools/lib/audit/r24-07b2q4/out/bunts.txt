@@ -1,0 +1,4 @@
+balls in play 373699 joined 373679 games lost 0
+bunts: both 3975, words only 0, codes only 127
+codes only, by event {'fielders_choice_out': 76, 'fielders_choice': 27, 'field_error': 23, 'double_play': 1}
+by year {'2026': 54, '2025': 38, '2024': 35}
