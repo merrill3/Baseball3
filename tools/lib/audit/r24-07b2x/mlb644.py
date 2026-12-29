@@ -22,12 +22,12 @@ if __name__=='__main__':
     p=e.str.match(r'(?:\d|FC|E\d|S(?!B)|D(?!I)|T|H(?!P))')&~e.str.match(r'FLE|\d*E\d/TH$'); R=R[p].copy(); R['home']=R.home.map(lambda t:W.TEAM.get(t,t)); R['date']=R.gid.str[3:7]+'-'+R.gid.str[7:9]+'-'+R.gid.str[9:11]; R['k']=R.groupby(['gid','inn','half']).cumcount()
     S={g:x.set_index(['inning','h','k'])[['occ','outs_when_up']] for g,x in b.groupby('game_pk')}; D=b.drop_duplicates('game_pk').groupby(['game_date','home_team']).game_pk.apply(list).to_dict(); out=[]; lost=0
     for g,x in R.groupby('gid'):
-        y=x.rename(columns={'inn':'inning','half':'h'}).set_index(['inning','h','k'])[['occ','outs','ev','ends','bend']]; best=None
+        y=x.rename(columns={'inn':'inning','half':'h'}).set_index(['inning','h','k'])[['occ','outs','ev','ends','bend','pit']]; best=None
         for q in D.get((x.date.iloc[0],x.home.iloc[0]),[]):
             j=S[q].join(y,how='inner',rsuffix='_r'); a=(j.occ==j.occ_r)&(j.outs_when_up==j.outs)
             if best is None or a.mean()>best[0]: best=(a.mean(),q,j[a])
         if best is None or best[0]<.5: lost+=1; continue
-        j=best[2].reset_index(); j['game_pk']=best[1]; out.append(j[['game_pk','inning','h','k','ev','ends','bend']])
+        j=best[2].reset_index(); j['game_pk']=best[1]; out.append(j[['game_pk','inning','h','k','ev','ends','bend','pit']])
     n=len(b); b=b.merge(pd.concat(out),on=['game_pk','inning','h','k'],how='left'); print('balls in play',n,'with a code',b.ev.notna().sum(),'games lost',lost)
     nm=b.drop_duplicates('batter').set_index('batter').player_name.map(lambda s:L.bare(' '.join(reversed([x.strip() for x in s.split(',',1)])))).to_dict()
     a=b[(b.occ>0)&(b.outs_when_up<2)]; a=a[a.des.str.contains(r'lines|flies|pops|sacrifice|doubled off|out on a',regex=True)|a.ev.fillna('').str.contains(r'/[LFP]')].reset_index(drop=True)

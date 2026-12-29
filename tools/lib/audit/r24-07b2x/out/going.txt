@@ -1,0 +1,50 @@
+steals and caught, plays whose last pitch carries the mark, by year {2024: '4104 of 4424', 2025: '3975 of 4285', 2026: '3827 of 4125'}
+marks before a ball in play {2024: 2344, 2025: 2205, 2026: 2288} marks before a foul {2024: 2682, 2025: 2476, 2026: 2418}
+
+first to third on a single, second empty: rate (n)
+ out 0 other 0.261 (4441) by year {2024: 0.252, 2025: 0.257, 2026: 0.273}
+ out 0 full 0.351 (333) by year {2024: 0.415, 2025: 0.318, 2026: 0.314}
+ out 1 other 0.268 (5717) by year {2024: 0.272, 2025: 0.277, 2026: 0.255}
+ out 1 full 0.455 (402) by year {2024: 0.504, 2025: 0.393, 2026: 0.464}
+ out 2 other 0.369 (5678) by year {2024: 0.353, 2025: 0.377, 2026: 0.379}
+ out 2 full 0.695 (370) by year {2024: 0.729, 2025: 0.686, 2026: 0.664}
+ full count, out 0: gain 0.091 (0.027), two out 0.325 (0.025): running on 0.28 (0.09)
+     2024 0.43
+     2025 0.2
+     2026 0.14
+ full count, out 1: gain 0.187 (0.026), two out 0.325 (0.025): running on 0.58 (0.09)
+     2024 0.62
+     2025 0.38
+     2026 0.73
+
+the mark on balls in play, man on first, second empty: of 100
+y           2024  2025  2026
+outs full                   
+0    False   2.5   2.6   2.5
+     True   29.1  21.0  18.5
+1    False   3.2   3.2   3.1
+     True   28.9  22.2  25.5
+2    False   4.4   3.7   4.1
+     True   99.3  99.7  99.4
+the mark, first to third on a single under two out: marked, not {False: {'mean': 0.247, 'size': 10317}, True: {'mean': 0.762, 'size': 576}}
+
+doubled off first by the mark, by kind (codes):
+                      sum   size  per100
+k              go                       
+fly OF         False   35  12996    0.27
+               True    20    440    4.55
+fly or pop INF False   13   4999    0.26
+               True    18    145   12.41
+liner INF      False  335   1575   21.27
+               True    43     45   95.56
+liner OF       False   32   4191    0.76
+               True    25    114   21.93
+by year, marked
+                sum           size          
+y              2024 2025 2026 2024 2025 2026
+k                                           
+fly OF            8    5    7  146  147  147
+fly or pop INF    3   10    5   54   44   47
+liner INF        15   15   13   15   17   13
+liner OF          8   11    6   39   37   38
+of all doubled off first, marked going: 106 of 521

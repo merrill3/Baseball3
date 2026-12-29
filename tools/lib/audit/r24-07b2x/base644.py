@@ -22,6 +22,7 @@ print('caught balls, on, under two out',len(a),a.groupby('y').size().to_dict())
 for b in (1,2,3):
     print('off',b,'| words doubled off',a[a['d%d'%b]].groupby('y').size().to_dict(),'| codes at his own base',a[a['c%d'%b]==1].groupby('y').size().to_dict(),'| both',int((a['d%d'%b]&(a['c%d'%b]==1)).sum()),'words only',int((a['d%d'%b]&(a['c%d'%b]!=1)).sum()),'codes only',int((~a['d%d'%b]&(a['c%d'%b]==1)).sum()),'| out going on (codes)',int((a['c%d'%b]==2).sum()))
     q=a[a['d%d'%b]!=(a['c%d'%b]==1)]; print('   differ, words stripped:',(q.t.str.replace(r'<\w+>','<>',regex=True).str.slice(0,110)+' | '+q.ev.fillna('-')).head(9).tolist())
+a['go']=a.pit.fillna('').astype(str).str.contains(r'>[*]?[XY]$')
 a['D']=a.d1|a.d2|a.d3
 K=pd.crosstab(a[a.D].kind+np.where(a[a.D].of,' OF',' INF'),a[a.D].y); print(K)
 z=np.where(a.launch_angle.isna(),'none',np.where(a.launch_angle<10,'<10',np.where(a.launch_angle<25,'10-25',np.where(a.launch_angle<=50,'25-50','>50')))); a['z']=z
