@@ -1,0 +1,26 @@
+held / up / out at third / inning over, of 100: MLB | hbfw | second   (gate: held, up and out each within 8)
+  on 2   0 out |  31.0  65.1   3.6   0.0 |  44.8  54.8   0.4   0.0 |  32.4  65.1   2.5   0.0 | second: pass
+  on 2   1 out |  27.2  69.1   3.5   0.0 |  45.9  53.9   0.3   0.0 |  32.4  65.3   2.3   0.0 | second: pass
+  on 23  0 out |  59.3  38.2   2.1   0.0 |  60.4  39.3   0.2   0.0 |  57.9  40.7   1.4   0.0 | second: pass
+  on 23  1 out |  31.5  66.4   1.5   0.2 |  57.9  41.6   0.5   0.0 |  55.3  43.4   1.4   0.0 | second: MISS
+cells within 8, of 4: {'hbfw': 1, 'second': 3}
+
+SECOND ALONE, by who had it: goes of 100; of those thrown at; out
+  pitcher, catcher   72.6  17.6  16.0 |  15.3   0.0   0.0 |  73.0   7.6   6.5 | goes within 10: yes
+  first              98.5   0.4   0.4 |  70.6   0.7   0.5 |  97.0   0.9   0.6 | goes within 10: yes
+  second             98.2   0.3   0.3 |  71.4   0.4   0.3 |  95.8   0.4   0.1 | goes within 10: yes
+  third              24.3  10.0  10.0 |  55.8   0.4   0.4 |  25.0   6.2   4.0 | goes within 10: yes
+  short              59.7  12.6  12.2 |  38.6   1.7   1.5 |  54.4  13.9  10.8 | goes within 10: yes
+  all                70.7   5.4   5.2 |  53.5   0.7   0.6 |  66.8   4.9   3.7
+  goes within 10, of 5: 5 (gate 4)   by side of the ball, behind, in front: 94.8 45.0 | 66.2 43.1 | 93.1 45.9
+
+A LEAGUE-SEASON, under two out
+  outs at third: MLB 78 (years 78 83 72), of them the infielder's own 56 (58 57 52)
+    hbfw   7 (1.3), seasons 8 6 9 5 | from 78: -13.4 errors | from the infielder's own: -10.8 errors
+    second 48 (3.5), seasons 50 54 40 47 | from 78: -4.9 errors | from the infielder's own: -1.4 errors
+  all safe, no error   with a man on second not forced: 247 | 172 | 178
+  the batter only      with a man on second not forced: 1941 | 1942 | 1872
+  the man on third not touched, on 13, held up out: 21.8 47.5 0.5 | 21.3 49.0 0.3
+  the man on third not touched, on 3, held up out: 36.8 62.7 0.5 | 39.0 60.9 0.1
+  wild pitches and passed balls a team-game (.343): hbfw 0.334 (0.004)
+  wild pitches and passed balls a team-game (.343): second 0.329 (0.004)

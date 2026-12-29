@@ -32739,3 +32739,131 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
   3. **The ask read at third is not carried to home as a number** (a run is at stake there; a guess is never a packet's input, R3). It may be set beside question 19's answer as a check.
   4. **The start off third is now a named unknown in three places:** this play, the runner doubled off third on a liner, and the tag-up's first step. Any paper that leans on it says so.
 - **Told, for 641:** with the start held, the planted ask comes back at third, 3 in 5; MLB's infielder asks .3 s or more before throwing at the man going to third, 3 in 5; our man on second holds on a ball behind him because of something other than the race (a rule in the code, or what he sees and when), 1 in 2; a sheet for the man on second comes of it, 1 in 3.
+
+## 641. Step 7b2q6: the man on second on a ground ball (paper, and one candidate on a scratch copy). **MLB's infielder asks .04 s at third, but give or take .25, and the ask isn't what matters: he hardly ever looks at that runner. Ours holds because he races a throw that isn't coming. A candidate built from MLB's own readings puts the man on second alone right, but two gates couldn't be met as written and a third misses by .2, so there is no sheet** (Dec 29, 2026; `claude/r24-07b2q6`; nothing in `js/`; `tools/lib/audit/r24-07b2q6/`, told first in `plan.md`)
+
+**The answer**
+- **The ask at third: .04 s, error .25** (over the plays .18, over the seasons .12, a start 2 ft off .25). By year -.39, .00, -.07. *The game's own .12 is inside that, so nothing here asks for a change of it.*
+- **What counts is who looks at him.** When the ball would be at third in time, and the man goes, MLB's shortstop throws there on 22 of 100, the pitcher 11, the third baseman 7, first and second base once in 157.
+- **Why ours holds:** `est > B.dare`. He compares himself with a throw straight to third by whoever has the ball, and never asks whether that fielder would throw it. On balls to first and second base that line stops every hold there is, and on 84 of 100 of them he's right that the throw would beat him (middle: by .14 s). In MLB that throw isn't made.
+
+**For the architect, first**
+0. 🚩 **640's reader had a fault, and I mended it before running mine.** Its `ours()` wrote the season's seed over the ball's y, so it never knew how deep the ball was fielded. Its seconds were off by .39 a play at third; mine by .29. **640's stop at home still stands:** it rests on the row where the seconds are known exactly (.39 s), which doesn't use the reader. Its other control numbers don't stand.
+1. 🚩 **Two gates in the brief can't be met as written** (said in `plan.md` before anything was played):
+   - *Second and third, one out:* he can go only if the man on third goes, and that man wasn't to be touched. Ours goes on 56 of 100, MLB's on 83. **This cell waits for home** (question 19).
+   - *78 outs at third:* 22 of them aren't the infielder's throw. By Retrosheet's codes they are rundowns or the first baseman's throw across. Our game has neither. **The infielder's own are 56; the candidate gives 59 and 48.** I'd gate on 56.
+2. **A third gate missed on the judged seeds: first to third on a ground single, 37.7 (MLB 32.5, within 5).** `hbfw` is 36.5 there, and the candidate doesn't touch that play. *I take it for luck; it's a miss all the same.*
+3. **What the candidate still gets wrong:** the ball up the middle to short. MLB's man goes on 91 to 98 of 100, the candidate's on 63 to 67. In the hole it's the other way (38; 50). The side of the ball has to be in the rule.
+
+**1. The control** (`out/ctl641.txt`; start held, each runner's own lead in the seconds)
+
+| Ask, true | Read, one set (error) | Ten sets, mean | |
+|---|---|---|---|
+| `hbfw` as played .12 | .13 (.36) | | pass |
+| `nearR` as played .12 | .13 (.02) | | pass |
+| At a rate: .32; .12 | .32 (.04); .15 (.03) | .32; .14 | pass |
+| By the race: .32; .12 | .39 (.08); .17 (.04) | .34; .14 | pass |
+| *Beside the gate: a fielder who never looks on 70 of 100* | .28, .15, .51, .18 | .32, .12, .37, .20 | three pass, **one fails** |
+
+- **2 ft of start is .07 s of ask,** the other way about. The lead at release is Savant's. **The walk to contact (2.3 ft) isn't measured,** nor that Savant's figure is taken at release (550).
+
+**2. MLB's ask** (5,477 plays with second alone, under two out; `out/curve641.txt`, `out/read641.txt`)
+
+| The ball beats him to third by (our clock) | He goes, of 100 | Thrown at, of 100 who go | 2024 2025 2026 |
+|---|---|---|---|
+| he beats it by over .5 s | 86 | .7 | |
+| ... by .25 to .5 | 65 | 2.6 | 4 2 2 |
+| ... by 0 to .25 | 60 | 6.9 | 7 8 5 |
+| 0 to .25 | 58 | 8.5 | 10 5 11 |
+| .25 to .5 | 55 | 12.8 | 9 17 12 |
+| .5 to .75 | 50 | 10.3 | 19 7 3 |
+| .75 to 1 | 53 | 20.6 | 14 19 29 |
+| over 1 | 66 | 15.5 | 11 16 18 |
+
+- **The first reading didn't count.** One share of "never looks" for all five fielders gave -.04 s with a poor fit (452 of 247), and the control row nearest it had failed. **I spent the one mend there:** a share for each fielder. Its control passed with every throw told and failed on outs alone. *So the .04 comes from a mended reader, and it still fits loosely (340 of 243; each year alone fits well).*
+- **Our clock explains little of it.** On 31 of 143 outs our clock says he had .25 s or more to spare. The fielder's own spread is .41 s, the runner's 1.58.
+- **How he was out, second alone:** 143 by the infielder's own play (22 of them a tag or a carry), 51 in rundowns (27 off the pitcher), 7 on the throw across. *639 and 640 counted all 201 as throws at him. Thrown at is 3.9 of 100 who go, not 5.5.*
+- **With third taken:** 24 outs in 1,325 plays (1.8 of 100), 18 the infielder's own. **The ask there can't be read:** the words don't say at whom an all-safe throw went.
+- **A throw nobody wrote down:** the words name only 9 throws that got nobody. On planted plays, hiding such throws (half, most or all) moves the reading by .07 s or less if the true ask is 0 to .32, and up by .22 if the fielder throws at anyone (-.2). **So the true ask could be lower than .04; it is unlikely to be above .3.**
+
+**3. Ours** (`out/ours641.txt`: 6,391 plays, seeds 631 to 634; the line agrees with what he did on every play)
+
+| Of 100, second alone | MLB goes | Ours goes | He'd need, seconds more |
+|---|---|---|---|
+| Behind him | 95 | 64 | |
+| In front | 45 | 45 | |
+| ... pitcher | 73 | **6** | +1.18 |
+| ... first; second base | 98; 98 | 69; 70 | +.77; +.65 |
+| ... third base | 24 | **58** | **-.63** |
+| ... short | 60 | 41 | +.26 |
+
+- 🚩 **In front is level only because three faults cancel:** far too shy on balls to the pitcher, too shy at short, far too bold on balls to third (there our third base stands empty until the shortstop arrives, at 3.8 s). By direction (`out/bydir.txt`): short up the middle 98 and 71, third down the line 20 and 42.
+- **No single number mends it:** the five need shifts from -.63 to +1.18 s. A start 8 ft nearer gives 87 at first and second base, not 98.
+- **With second and third,** the man ahead stops him as often as the race: 84 of 100 holds on balls behind him.
+
+**4. The candidate `second`** (`arms/second.json`; nothing fitted to an out). *In plain words:* he goes if the ball is with first or second base, nearly always if it's the pitcher's, about even at short, and seldom at third; the fielder looks at him 12, 2, 2, 31, 34 times of 100 (pitcher, first, second, third, short) and then asks .04 s.
+
+| | MLB | `hbfw`, judged | **Build, 635 to 638** | **Judged, 639 to 642** | |
+|---|---|---|---|---|---|
+| Second alone, none out: held up out | 31 65 3.6 | 46 54 .4 | 32 65 2.5 | **32 65 3.0** | pass |
+| Second alone, one out | 27 69 3.5 | 45 54 .3 | 32 65 2.3 | **32 65 3.0** | pass |
+| Second and third, none out | 59 38 2.1 | 56 44 .2 | 58 41 1.4 | **56 42 1.6** | pass |
+| Second and third, one out | 32 66 1.5 | 58 42 .1 | 55 43 1.4 | **57 42 1.0** | **miss** (named before) |
+| Goes by who: pitcher, first, second, third, short | 73 98 98 24 60 | 17 68 69 58 39 | 73 97 96 25 54 | **75 96 96 23 56** | pass, 5 of 5 |
+| Thrown at, of 100 who go | 5.5 | .7 | 4.9 | **5.6** | pass |
+| Outs at third a season | 78 | 6 | 48 | **59 (4)** | **miss** (named before) |
+| ... the infielder's own | 56 | 6 | 48 | **59** | *within an error* |
+| 628a's gates; A and B | | all pass | all pass | **one miss,** B2 on the ground | |
+| Double plays: first alone; first and second; full | 32.6 32.3 27.2 | 31.2 33.1 26.8 | 30.9 32.7 27.5 | **31.3 33.2 28.4** | pass |
+| Wild pitches and passed balls a team-game | .343 | .329 (.006) | .329 | **.327 (.007)** | level |
+| *Check:* runs less `hbfw` | | | -.043 (.033) | -.008 (.021) | none seen |
+
+**What could cancel, looked at:** ask against start: held, and 2 ft carried into the error. Behind against in front: he's 31 short behind, level in front, and in front hides three faults. More going against more throwing: outs *and* goes both come near MLB's. None out against one: alike in both. Hidden throws: above.
+
+**Told and got**
+- **Right:** the four planted rows, `nearR` and `hbfw` pass; 2 ft is .06 to .09 s; the infielder's own play is 60 to 85 of 100 outs (71), the throw across under 25 (3); "never looks" .5 to .9; the mend's control passes on told throws and not on outs; no hidden rule on a ball behind him; the middle hold beaten by .1 to .3 s; second alone, by who, thrown at.
+- **Wrong:** the ask (.1 to .5; .04); each year within two errors of the others (2024 isn't); a start 8 ft nearer leaves him under 85 (87); in the hole ours goes too seldom, not too often; runs up a little (none seen); judged outs 42 to 54 (59).
+- **The architect's (640a):** the planted ask comes back, 3 in 5: **yes.** MLB asks .3 s or more, 3 in 5: **no.** Something other than the race, 1 in 2: **no; it is the race, against a throw nobody makes.** A sheet, 1 in 3: **no.**
+
+**Decisions (Claude's defaults)**
+- **Each runner's lead is a column in the reader,** and how sure he must be is read for each fielder. *Why: MLB goes on 98 at second base and 24 at third; one number can't say both.*
+- **Only the infielder's own first play is a throw at him.** *Why: the ask is that fielder's.*
+- **The mend was spent on MLB's fit and not on a failed gate.** *Why: my own rule threw the first reading out, and the curve showed the cause.*
+- **The candidate was played though two gates were out of reach.** *Why: second alone, double plays and runs are what a ruling needs. The judged seeds were opened only because every other gate passed on the build seeds.*
+
+**Not verified**
+- **The runner's sizes are a habit, not eyesight.** His spread of 1.58 s says he goes by who has the ball, nearly as a rate. Whether that may be built as a habit (as 639a allows for the man on third) is your ruling.
+- The race's width reads .51 s on MLB; the candidate keeps the game's own.
+- The all-safe plays with a man on second rise from 169 to 203 a season (MLB 247).
+- How fast he moves at contact (5 ft/s) isn't measured.
+- `bydir641.py` was written after the build seeds were read.
+- `node tools/test.js` and the browser check weren't run: `js/` is untouched. Scratch copy: off `7aa3cff8`, `hbfw` `8044a012`, `second` `c5545a15`, all rule checks passed. The four arms on 631 to 634 differ (34, 1,394, 1,323 and 30 outs at third).
+
+**What I'd do next (advice):** put the side of the ball into the rule at short and at the pitcher (MLB's shares are in `out/bydir.txt`), gate the outs on 56, leave the second-and-third cell with home, and play it on fresh seeds. *Seeds 631 to 642 are all used.*
+
+**To test it:** `HANDOFF.md` in the folder. *(The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.)*
+**Branch:** `claude/r24-07b2q6`. No pull request; `docs/plan.md` untouched; none of the five docs changed, so no sync is needed.
+**Prompt for the next session (if the architect agrees):** "Read `CLAUDE.md`, `state.md` 641 and the ruling on it, and `tools/lib/audit/r24-07b2q6/HANDOFF.md`. Do the step the ruling names: the man on second's rule with the side of the ball in it, on a scratch copy, on the seeds it gives."
+
+### 641a. The architect's ruling on 641: accepted. **MLB's man on second doesn't race the throw to third: he goes by where the ball is hit, because the fielder there hardly ever throws at him. Ours races a throw nobody makes. A candidate from MLB's readings put second alone right on judged seeds; it is not a sheet: one gate missed by .2 and the ball's direction isn't in the rule yet. Two of my gates were wrongly set** (Dec 29, 2026)
+- **Ruling: accepted, merged by squash (paper and scratch; nothing in `js/`; hashes of the judged seasons pushed at 03:40, read at 03:41; no play text with names).** The control passed with the start held, as the brief asked; the row beside the gate that failed is shown, not hidden. The one mend was spent on a named lack (a share of "looks at him" for each fielder) with its own control told first.
+- **Checked by me:** `lib640.py` line 16 does write the seed over the ball's `y` (`d['y']=s`), as 641 says. **640's stop at home stands** (its row with every second known exactly doesn't use the reader); **640's other control figures don't**, and 640a's "ask + start steady at third" rested on them. It held anyway (641's control), by a better reader.
+- **Told and got (mine, 640a):** the planted ask comes back at third, 3 in 5: **yes.** MLB asks .3 s or more, 3 in 5: **no: .04, give or take .25; the game's own .12 is inside it.** Something other than the race stops ours, 1 in 2: **no: it is the race, against a throw MLB's fielder doesn't make.** A sheet, 1 in 3: **no.**
+- **What is measured (second alone, under two out; 5,477 plays):**
+  - **His going hardly follows the clock:** where he'd beat the throw by half a second he goes on 86 of 100; where the ball would beat him by over a second, still 66. His own spread reads 1.58 s, the fielder's .41.
+  - **It follows where the ball goes** (of 100, from the third-base line round to the first-base line, ten slices, every fielder): **21, 33, 50, 73, 88, 80, 85, 94, 97, 99.** Ours: 43, 56, 32, 41, 45, 44, 65, 71, 81, 72.
+  - **The fielder looks at him seldom:** where the ball would be there in time and he goes, short throws on 22 of 100, the pitcher 11, third 7, first and second base 1 of 157.
+  - **How he is put out** (three seasons): 143 by the infielder's own play, 51 in rundowns (27 off the pitcher), 7 on the first baseman's throw across.
+- **Faults that cancel, found:** "in front of him" was level (45 and 45) over three misses: the pitcher's ball 73 against 6, short 60 against 41, third 24 against 58 (our third base stands empty for 3.8 s when the third baseman has the ball).
+- **Two gates of mine were wrongly set (the brief's, not the session's):**
+  1. **"Outs at third within two errors of 78."** 22 of the 78 are rundowns and the throw across, which our game doesn't have. I took 639's count without reading what it was made of (628a's own rule, broken by me). **The gate is the infielder's own play: 56 a league-season.** The rundown is a named lack (the map), not folded into this play's number. *The session said so in its plan before anything was played.*
+  2. **"Second and third, one out" can't be reached while the man on third is untouched** (he can go only if the man ahead goes). **Read, not gated, until home is mended.**
+- **"Thrown at" was never one thing:** MLB's words name a throw when it gets him and almost never when it doesn't (9 in three seasons). 639's "5.5 of 100" was outs of every kind; the infielder's own is 3.9. **What can be counted on both sides is the play scored a fielder's choice with nobody out, second alone:** that is the throw to third that failed.
+- **Ruled:**
+  1. **His going may be built as what he's taught, by where the ball goes, and not as a race** (Claude's default, flagged; MLB's data answers it: the 1.58 s). **Conditions:** the rule reads what he can see (the ball's direction, and the pitcher's ball apart), each number MLB's own with its years shown; **his speed and his Baserunning enter as MLB's runners show and no more** (read first: goes by sprint speed, and the spread between runners against what chance alone gives); **nothing is fitted to an out.**
+  2. **The fielder's ask at third stays the game's .12** in a build unless a later reading tells it from .04 (it can't now). *The candidate used .04; the next one says which it used and shows the other beside it on the build seeds.*
+  3. **The gate that missed stays as written** (first to third on a ground single within 5 of 32.5: 37.7; the working arm itself reads 36.5 on those seeds, a play the candidate doesn't touch). The next candidate prints the difference between the arms on the same seeds with its error, so luck can be told from harm. *No gate is loosened for it (5.12).*
+  4. **Step 7b2q7: the second candidate, with the ball's direction in the rule** (brief `07b2q7-second-by-direction.md`, report 642; a fresh session, this one is three quarters full; Opus, medium). Build seeds 643 to 646; judged once on 647 to 650.
+  5. **Outside question 19 corrected before it is sent** (the 5.5 line; what 641 found at third added).
+- **For the map:** rundowns (none in our game; off the man on second about 17 a league-season, half off the pitcher); who covers third when the third baseman has the ball; the pitcher's ball with a man on second.
+- **Told, for 642:** fast runners go more than slow ones by 8 of 100 or more on balls in front, 1 in 2; the spread between runners is wider than chance alone gives, 3 in 5; the candidate passes its direction gate (eight of ten slices within 10), 3 in 5; every gate at once on the judged seeds, 2 in 5; the ground-single gate misses again by luck (the arms within an error of each other), 1 in 3.
