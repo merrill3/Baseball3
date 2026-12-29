@@ -35582,3 +35582,115 @@ The six points of the rule above. The 60 mph floor on speed. A dive no longer do
   5. **G1's and G4's third-base cells stay as written.** If they miss as on the build seeds, that is a miss owned by depth, named here beforehand; **by the letter there is then no sheet,** and the candidate is kept as the errors' form for the build that mends depth.
 - **Told, for the verdict (650b):** third's throws to first miss, 1 in 2; third's fumbles miss, 2 in 5; every other cell of G1 to G9 passes, 1 in 2 (*overturned most likely by G6, the pitcher's and first baseman's throws to second, few plays*); G10 at MLB's chances passes for all three kinds, 3 in 5; G11 as set passes, 4 in 5; runs +.05 to +.11 a team-game, 4 in 5.
 - **Dispatch:** one fresh session plays 663 to 666 once, pushes the hashes, reads once, writes 650b. It is the only session running. *New steps still wait for the owner's word on usage; this one finishes a step already begun.*
+
+### 650b. The verdict on the infield's errors: seeds 663 to 666, played once, read once. **No sheet. 34 of 37 gates pass and three miss: short's longest throws to first (31.6 of 1,000 thrown away for MLB's 26.7; the line was 30.7), the missed catch (98 a season for 87; the line was 95.7), and G11 (five rows past two errors; four were allowed). The third baseman, the likeliest miss, passed both his gates. Outs lost on grounders go from 917 to 1,138 a season (MLB 1,209)** (Dec 29, 2026; `claude/r24-07b2y2b`; nothing in `js/`; `tools/lib/audit/r24-07b2y2/`)
+*Ours: `hbfw2` with the arm `err`, and without it. "A season" is 2,430 games. Brackets: one error. Told: the hand-off's ranges (end of `plan.md`) and 650a.*
+
+**How it was run.** Rebuilt from nothing. MLB's six tables came out the same to the letter. Checksums: `7aa3cff8` (levers off), `39096a04` (`hbfw2`), `7d8e28f9` (the arm; seed 8 `601fbb64`). The three patched files and all 12 hashes of build seed 659 are the hand-off's. In order: the judge of 650a's G10 and G11 pushed (`judge650b.py`, `bea09732`), the eight seasons played, their hashes pushed (`57174472`), then one read (`out/verdict.txt`, `read.txt`, `read-g11.txt`, `read-614.txt`). The arm, the patch and the scripts that play and count weren't touched.
+
+#### The gates
+| Gate | MLB | Ours (error) | Told | Four seasons | Within | |
+|---|---|---|---|---|---|---|
+| G1 fumbles of 1,000 had: P | 9.5 | 7.9 (.8) | 7 to 10 | 6.8 to 9.4 | 2.5 | pass |
+| 1B | 13.3 | 12.0 (1.2) | 12 to 15 | 9.1 to 15.1 | 2.9 | pass |
+| 2B | 12.4 | 12.3 (.7) | 12 to 14 | 10.6 to 13.6 | 2.5 | pass |
+| **3B** | 20.7 | 20.3 (1.0) | 17.4 to 19.8 | 18.4 to 22.7 | 2.6 | **pass** |
+| SS | 17.7 | 17.9 (.6) | 17 to 19 | 17.5 to 18.4 | 4.2 | pass |
+| G2 by speed: under 70 mph | 11.8 | 10.5 (1.0) | 9.4 to 13.4 | 8.0 to 12.9 | 3 | pass |
+| 70 to 80 | 13.5 | 14.2 (.9) | 12.1 to 16.1 | 12.8 to 16.9 | 3 | pass |
+| 80 to 90 | 16.4 | 17.4 (1.1) | 14.4 to 18.4 | 15.8 to 20.5 | 3 | pass |
+| 90 to 95 | 17.2 | 18.5 (1.0) | 16.1 to 20.1 | 15.4 to 19.7 | 3 | pass |
+| 95 to 100 | 19.8 | 18.5 (1.0) | 16.4 to 20.4 | 16.9 to 20.3 | 3 | pass |
+| 100 to 105 | 18.1 | 17.2 (1.7) | 16.0 to 20.0 | 13.7 to 20.1 | 3 | pass |
+| 105 up | 18.7 | 17.0 (1.4) | 14.2 to 20.2 | 14.5 to 18.5 | 3 | pass |
+| G3 a man on first, less none | +5.1 | +5.1 (.8) | 3.3 to 6.7 | 2.9 to 6.0 | 2 | pass |
+| G4 wild to first of 1,000: P | 13.1 | 15.6 (1.6) | 11 to 15 | 11.7 to 18.6 | 4.1 | pass |
+| 1B | 9.3 | 10.1 (.9) | 8 to 11.5 | 8.6 to 11.0 | 3 | pass |
+| 2B | 3.3 | 3.0 (.3) | 2.7 to 3.7 | 2.7 to 3.7 | 3 | pass |
+| **3B** | 21.1 | 18.5 (.9) | 16.8 to 19.6 | 17.6 to 19.6 | 3 | **pass** |
+| SS | 14.9 | 14.1 (.7) | 12 to 14 | 13.2 to 15.5 | 3 | pass |
+| G5 by length: 60 to 90 ft | 2.0 | 3.0 (.4) | pass | 2.4 to 3.9 | 3 | pass |
+| 90 to 105 | 8.2 | 7.6 (.9) | pass | 5.2 to 9.1 | 3 | pass |
+| 105 to 120 | 12.3 | 10.9 (1.0) | pass | 8.4 to 13.3 | 3 | pass |
+| 120 to 135 | 16.6 | 19.1 (.9) | pass | 18.0 to 21.8 | 3 | pass |
+| **135 to 175** | 26.7 | **31.6 (2.1)** | 24 to 30 | 27.5 to 36.8 | 4 | 🚩 **miss** |
+| G6 to second: P | 66.6 | 67.9 (10.5) | pass | 51.0 to 98.0 | 31.5 | pass |
+| 1B | 43.3 | 45.7 (7.0) | pass | 31.8 to 65.2 | 17.7 | pass |
+| 2B | 9.9 | 8.1 (1.6) | pass | 3.8 to 11.3 | 4.6 | pass |
+| 3B | 8.7 | 8.5 (1.8) | pass | 3.9 to 12.2 | 4.6 | pass |
+| SS | 8.6 | 9.8 (1.1) | pass | 6.7 to 11.0 | 3.2 | pass |
+| G7 catch missed at first: P | 11.5 | 12.6 (1.0) | pass | 11.7 to 13.5 | 6.9 | pass |
+| 1B | 1.1 | 1.2 (.1) | pass | 1.1 to 1.4 | .3 | pass |
+| G8 batter at second of 100: fumble | 7 | 7.7 (.5) | pass | 7.1 to 8.2 | 4 | pass |
+| wild throw to first | 23 | 24.4 (1.2) | pass | 22.6 to 25.7 | 6 | pass |
+| G9 choices with an error of 100 | 2.4 | 2.2 (.1) | 1.9 to 2.4 | 2.0 to 2.6 | 1 | pass |
+| G10 at MLB's chances: fumbles | 675 | 662 (16) | pass | 629 to 703 | 67.5 | pass |
+| wild throws | 447 | 416 (13) | pass | 378 to 437 | 44.7 | pass |
+| **missed catches** | 87 | **97.5 (4.9)** | pass | 92 to 103 | 8.7 | 🚩 **miss** |
+| **G11: rows past two errors** | none by right | **5 of 37** | 4 or fewer | | 4 | 🚩 **miss** |
+
+- **G10's raw counts, read beside it:** fumbles 607 (572 to 639), wild throws 429 (393 to 446), missed catches 101 (94 to 107). Chances a season, ours and MLB's: grounders had 39,752 and 43,336; throws that got or lost an out 34,072 and 32,982.
+- **G11's five:** third to home on a fly with one out -1.2 (.5), the same to left -2.3 (1.1), first to third with none out -2.6 (1.2), second to third on a single to center +1.2 (.5), hits with the bases full -2.4 (.8). None is past three; none is one of the choice's own rows.
+
+#### Who owns the three misses
+1. **The longest throws: short's.** Third is level past 135 ft (29.9 for MLB's 30.1); short threw away 90 of 2,636, 34.1 of 1,000 for 24.9. *The rule put 27.2 on this band's throws and the seasons gave 31.6: 2.2 errors of luck. The build seeds read 26.3 (short 25.1).* So I read it as mostly luck. The band's gate is still a miss.
+2. **The missed catch: part structure, part luck.** The rule put about 92 on the throws our game makes (89 at MLB's number of throws); 101 came, where chances alone spread it by 5. The structure is that our first baseman throws to first half again as often as MLB's (3,280 a season for 2,187), mostly to the pitcher covering, whose catch is the hard one: 44 of his throws are missed for MLB's 25. *Taken at MLB's own mix of throwers and bases it reads 86.* **I had set the pooled reading, and pushed it, before the seasons were played, so the miss stands.**
+3. **G11: most likely luck.** 650 reckoned about two rows by luck; if so, five or more comes about 1 time in 20 (rows that move together make it likelier). Four of the five were quiet on the build seeds, and hits with the bases full went the *other* way there (+3.1, now -2.4).
+
+🚩 **One thing G11 lets through: infield hits.** +1.5 (.8) here and +1.1 (.7) on the build seeds: +1.3 (.5) of 1,000 over the eight seasons, 2.5 errors. It has a likely cause in the rule: the race is now run first, so a throw the runner beats is a hit, where before it could be an error. It adds to a row that is already too high (70.0, MLB 60.5). *Read after the verdict; it judges nothing.*
+
+#### Read, not judged
+| A season | MLB | Ours | Without the lever |
+|---|---|---|---|
+| Outs lost in all | 1,327 | 1,234 (25) | 1,009 |
+| By name, "reached on error" | 1,042 | 971 (23) | 1,009 |
+| Choices with an error | 285 | 263 (16) | 0 |
+| **On grounders** | **1,209** | **1,138 (20)** | **917** |
+| Fumbles P, 1B, 2B, 3B, SS | 35 88 138 205 205 | 26 71 127 177 207 | 48 83 165 137 194 |
+| Wild throws, the same | 53 45 42 155 134 | 66 64 35 127 136 | 18 16 62 84 108 |
+
+- **Runs: +.012 (.030) a team-game** (build seeds +.082, .025). Errors by the old name +.046 (.002), 614's row "less the base": a miss by its letter, read as 650a says.
+- **What errors cost:** 875 runs a season, 624 without. A fumble .76 (MLB .81), a throw .78 (.85), a missed catch .76 (.86).
+- **Of 100 chances** (double play, a runner only, the batter only, hit, error, choice with an error): MLB 31.7 21.3 15.5 28.4 .7 2.4; ours 30.1 27.8 11.4 28.0 .4 2.2; without 30.8 27.9 11.4 28.4 1.4 0. **"A runner only" doesn't move** (-.05, .5).
+- **Between fielders, 10th 50th 90th of 1,000:** fumbles 4 15 29 (MLB 0 14 29), wild throws 0 9 21 (0 7 21); together +.08 (MLB -.01).
+- **Owed on `hbfw2`:** going rates, 10th 50th 90th: first to third 18 35 50 (MLB 18 32 50), second to home 57 72 82 (58 71 85). A runner already stealing third is looked at by `BALL.second`'s rule 16 times in 86, about four a season. 628a's rows: `out/read-614.txt`.
+
+#### What cancels
+| | Now | Seen by |
+|---|---|---|
+| Short throws against long | short level; the longest too many here, level on the build seeds | G5: **miss** |
+| Soft grounders against hard | level | G2 |
+| Second's throws against third's and short's | level but third, 2.6 low | G4, inside |
+| Fumbles: third and short against pitcher and first | level by rate; fewer chances at every spot but short | G1; G10 at MLB's chances |
+| Too few outs, each too cheap | both nearer; they add | G10; the price only read |
+| Wild throws: pitcher and first +32, third -28 | still there, from who makes the throw | **not by G10**, whose total hides it |
+| Third under 115 ft too few (9.6 for 16.7) against his longer ones, level | still there: the depth fault of 652 | **by no gate** |
+
+#### Told and got
+| Told | Got | |
+|---|---|---|
+| Third's throws miss, 1 in 2 | pass, 18.5, just what its chances were worth | even bet |
+| Third's fumbles miss, 2 in 5 | pass, 20.3; worth 18.8, so 1.5 of it is luck | right side |
+| Every other cell of G1 to G9 passes, 1 in 2; if not, G6 | one missed, and it was G5's last | wrong, and not where told |
+| G10 passes for all three, 3 in 5 | the missed catch missed | **wrong** |
+| G11 passes, 4 in 5 | five rows | **wrong** |
+| Runs +.05 to +.11, 4 in 5 | +.012 (.030) | **wrong** |
+| 650: every gate of G1 to G10, 1 in 7 | no | right |
+| 650's ranges | outside: third's fumbles, the pitcher's throws (15.6), short's (14.1), the longest throws, raw missed catches (101 for 79 to 97) | the rest inside |
+
+#### Decisions (Claude's defaults), all made before the seasons were played
+- 🚩 **G10 at MLB's chances is one pooled rate for the whole infield** (the plain reading of 650a), not a rate for each man and base. It decides the missed catch, as above.
+- "Its number of chances" for throws is throws to any base that got an out or lost one; for the missed catch, those not thrown away.
+- I pushed the hashes of the seasons' other files as well (`out/hashes-other.txt`).
+
+After the read: `extra650b.py` (outs by name, what the missed catches were worth). It judges nothing.
+
+#### Not verified
+- Whether the longest throws and G11 are luck: that is the build seeds' word and the rule's own arithmetic, not a second verdict.
+- The runs: +.012 and +.082 on two sets of four seasons are about two errors apart; together about +.05 (.02).
+- `tools/test.js` and the page weren't run (`js/` is untouched). `gametest` passed all checks on the recording copy, which is where the checksums above come from.
+- *A trap for the next rebuild:* `join645.py` run before 645's four seasons have finished keeps a half cache, `o645p.pkl`; delete it and run again. It happened here and was mended before anything was read.
+
+*The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.*
+
+**By the brief it stops here: no sheet and no second candidate.** The arm stays as the errors' form for the build that mends depth, as 650a says. **Context at the end:** about 110,000 tokens by my own estimate; I have no meter. **Branch:** `claude/r24-07b2y2b`, nothing merged, no pull request; none of the five docs changed, so no sync is needed.
