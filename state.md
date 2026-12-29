@@ -31397,7 +31397,6 @@ Files: `tools/lib/audit/r24-07b2g8/` (`plan.md`; `over.py`, `month.py`, `slide.p
   3. **Then a fresh session:** where the 7 to 10 go (first base, pitcher, unlisted balls), third's 10 to 15 ft toward the line as the first firm row, the price on each candidate's own legs; a sheet only if every gate is reached at once; **a build of the reach in `js/` needs the owner's OK** (a new try).
   4. **Question 17 is brought up to date with 633** (`docs/overhaul/r24/gemini/savant-ground-ball-records.md`) and still held: 15 and 16 are with the owner.
 
-
 ## 632. Step 7b2r6, the opening: the runner's clock sized again, and the outs in the air. **No sheet and no candidate: the controls failed for both sizing readers, so no clock number, no `sure` and no `luck` is taken from MLB. But two things are found. The row in the air is one place: left field, where 9.2 of 100 MLB tries are out and 2.3 of ours; center and right already match. 🚩 And the largest named fault is a missing rule: the runner behind the lead never tags up in our game, and MLB's does about 375 times a season** (Dec 28, 2026; `claude/r24-07b2r6`; paper and a scratch copy, nothing in `js/`; `tools/lib/audit/r24-07b2r6/`)
 
 **1. The answer, part by part**
@@ -31526,7 +31525,6 @@ By seconds to spare, the same reader on both (so its fault is in both; shapes, n
 2. **Left field, on its own:** the runner against the throw, by depth, with second to home as its second leg. Count tries and outs by where the ball was had; no toss is needed for that.
 3. Then the candidate: left field, one out at second, speed at home, on 623 to 626.
 
-
 **13. Added on the architect's word: what each reader lacked, and would a chain do?** (our own seasons only; told first; `chain.py`, `out/chain.txt`)
 
 *How mine differ from the readers that passed (HANDOFF's table).* Those read **one runner at a time and two numbers, his start and his ask, with seen, unseen and his error held** at what the game has. Mine freed what they held: part 1 seven numbers over four kinds of play at once, part 2 his error and the luck. Their own zeros were .02 to .04 s off (622), about the size of `pick`'s miss here; a reader asked only for start and ask can't show that its *spread* is wrong. So their passes stand for the start and the ask, and say nothing for `sure` or `luck`.
@@ -31572,4 +31570,98 @@ By seconds to spare, the same reader on both (so its fault is in both; shapes, n
   2. **Step 7b2r7, after it, a paper of its own: the runner behind the lead tags up** (when MLB's goes, by where the throw goes, depth, outs and score; how often he is put out; what the lead runner's throw costs the defense). **A new rule in `game.js` and `ball.js`.** *Matching MLB's play is inside the owner's standing rule. Claude's default, flagged: the runner behind decides by the clock himself, and the manager is asked about the lead runner only, as now. Whether the manager is asked about him too is the owner's (what the player sees).*
   3. **The verdict on 585 to 590 still waits** (622a): the row in the air is real, has a place now, and is unmended.
 
-- **Added after 632's section 13 (the chain, on our own seasons only; merged):** the readers that passed in 618 to 622 freed one runner's start and ask only, so their passes say nothing for `sure` or `luck`: **noted against my own 622a, which leaned on them for the row in the air.** As a chain, the tag-up-home link (`home`, seen, unseen, `plate`) passes its control every time; second to third misses narrowly; `pick` on hits fails even with the rest held true (the bad link; the cause inside the tosses isn't named). **Ruled: the passing link is not read on MLB.** Its error on MLB's 4,500 flies would be about .08 s and the glove's question is .07: a reading that can't answer its question isn't made. *So "does the glove move the clock" stays open and small; the clock's numbers stand as built.*
+## 634. Step 7b2r6b: left field alone (paper). **Runner or throw isn't told apart, so no size, no candidate and no seasons. Two readings are out: MLB's runners aren't more daring in left (at the same chance they go as often as elsewhere), and the throw doesn't fly faster than his arm. Two are left, and each would give MLB's outs: a throw about a quarter second quicker, or a runner who judges it worse. The miss is sharpest on balls under 300 ft hit straight at the left fielder** (Dec 29, 2026; `claude/r24-07b2r6`; nothing in `js/`; `tools/lib/audit/r24-07b2r6/`, told first in `plan-b.md`)
+
+**1. By counts** (`out/cells.txt`; first to third in the air, under two out; ours is `hbf`, sixteen seasons; outs of 100 tries, one error in brackets, [outs])
+
+| Left | 2024 2025 2026 | MLB | Ours | Tries of 100, MLB and ours |
+|---|---|---|---|---|
+| All | 11.3 9.2 7.3 | 9.2 (1.9) [22] | 2.2 | 14.5, 13.8 |
+| Had under 220 ft | | 5.9 (5.7) [1] | 0 | |
+| 220 to 260 | 15.8 18.2 13.0 | 15.6 (4.5) [10] | 1.3 | |
+| 260 to 300 | 12 10 9.1 | 10.2 (3.2) [9] | 3.3 | |
+| 300 up | | 2.8 (2.0) [2] | 1.4 | 34.0, 25.7 |
+| Straight at him | 27 20 40 | 29.0 (8.2) [9 of 31] | 2.9 | 4.8, 6.6 |
+| Toward the line | | 10.8 (3.4) [9] | 2.3 | 16.8, 13.4 |
+| In the gap | | 3.2 (1.6) [4] | 1.9 | |
+
+- **All 22 were read play by play:** real outs at third. In 21 the only man on was on first. In one a cutoff man made the last throw.
+- **Liners and flies alike:** 9.9 and 8.0, ours 2.7 and 1.0. **On the ground to left there is no miss:** 3.6 (1.6), ours 3.0.
+- **Speed, slowest fifth to fastest:** outs 12.2 8.9 4.5 11.1 9.2, ours 3.5 3.1 1.9 1.4 2.5. Tries 11.0 13.8 14.5 13.8 20.2, ours 4.7 8.5 11.8 16.7 24.4. That tilt in the tries is in all three fields (the known speed fault), so it isn't left's own.
+- **The control holds:** center 2.3 and 2.3, right 1.3 and 1.4. Of their cells one is over two errors (right at 220 to 260 ft, 3.5 against 1.3).
+- **Second leg, second to home on a hit to left:** 4.5 (.4) [108], ours 3.1; straight at him 7.7 (.9), ours 4.8. Center 1.5 and 1.8, right 3.6 and 3.1.
+- **The batter ended on second** on 41 of 100 of left's outs (center 55, right 11).
+
+**2. The throw**
+- **Savant lists no time for a throw,** only its mph and the play. So the brief's seconds from ball had to ball at third **can't be read for MLB**, nor how the ball was had (on the run in, standing, going away). I didn't work round it.
+- **Control, met:** the reader gives our own throws' flight back exactly (`out/ours-left.txt`).
+- **The flight isn't it:** on outs he throws at .98 of his arm figure in left, 1.02 in center, 1.00 in right. That is +.05 s, -.04 and -.01 against a throw at his figure, by our own flight rule.
+- **Our throw from left on outs, middle values:** had at 3.75 s, 1.55 s from had to away, 2.00 s of flight. On balls under 300 ft had to away is 1.25 to 1.33 s, and 1.36 to 1.54 in the gap. I didn't split it further (pick-up, turn, release, tag), since there is no MLB time to set beside the parts.
+- **91 of 100 of our tries from left have .4 s or more to spare,** where our fielder never throws.
+
+**3. The runner** (Savant's own chance that he makes the base; `out/savant.txt`, `part3.txt`, `check.txt`, `lasta.txt`; 13,439 of our 14,405 first-to-third plays joined, all 42 outs in the air among them)
+- **Control, met:** over all fields Savant's chance and what happened agree (.04 and .05, .25 and .24, .55 and .63, .93 and .96).
+- **At the same chance he goes as often in left, and is out more** (left in the air; "told" is center's and right's rate at the same chance):
+
+| | 2024 | 2025 | 2026 | All (error of the difference) |
+|---|---|---|---|---|
+| Tries, got and told | 67, 65 | 86, 76 | 75, 77 | 228, 219 (16) |
+| Outs, got and told | 8, 1 | 8, 3 | 6, 2 | **22, 6 (5)** |
+
+- **So more daring is out.** Elsewhere there is no such miss: ground balls 5 and 6, two out 6 and 8. Second to home has 107 and 86 (13), nearly all of it in 2024.
+- **Hard throws** (.92 of his figure or more) come on 56 of 100 tries in left and 34 to 35 elsewhere. They get him 16 of 100 times (4) in left and 5 elsewhere; straight at him 37 (7 outs), center 9, right 4. The line at .85, .88 or .95 says the same.
+- **MLB's outs in left come at poor chances:** the middle one is .13. Half of the tries there are at under .3; center 23 and right 19 of 100.
+- **A failed control:** a stand-in for Savant's chance, to put our tries on the same scale, gave .62 where I had asked for .93. **Stopped, not mended: ours can't be read at Savant's chance.** So the brief's "at the same seconds, as often as ours" isn't answered; the answer above is left against MLB's other fields.
+
+**4. Which is it? Not told apart.** What each reading would need in our game (a rough sum on our own plays, not a run; it starts from 2.8 outs where the game has 2.2):
+
+| Reading | Tries of 100 | Outs of 100 tries | For | Against |
+|---|---|---|---|---|
+| MLB | 14.5 | 9.2 (1.9) | | |
+| Throw .2 s quicker; .3 s | 13.8 | 7.9; 11.6 | Hard throws win far more straight at him | No time for it. Ground balls to the same man show no miss |
+| Judges worse, by .3 s more | 15.5 | 8.9 | Tries in left lean less on the chance: more than center and right at .05 to .30, fewer above .5 | Savant's chance may itself be blurrier in left, which looks the same |
+| Goes at .2 s less | 19.5 | 8.2 | | **Out:** too many tries, and MLB's are as elsewhere |
+
+- **What could cancel, looked at:** tries and outs are apart in every row; center and right stand beside left; depth, side and speed are cell by cell; the batter's base is counted; a throw's speed is known, its luck isn't.
+- 🚩 **Left was looked at because it was the largest miss,** so 9.2 is likelier too high than too low. All three years are over ours, on 22 outs.
+- **What an outside question would ask:** (a) seconds from glove to release on left fielders' throws to third on singles under 300 ft, against center's and right's; (b) from film, whether the runner on first has turned second before a liner straight at the left fielder is had, and who decides, the runner or the third-base coach.
+
+**5. No cause is sized, so nothing was played.** 623 to 630 are clean, and 585 to 590 stay unopened.
+
+**Told and got** (`plan-b.md`)
+- **Right:** the control in center and right; the flight isn't quicker; not cleanly told apart; no part 5.
+- **Half right:** outs over in every depth but 300 up (under 220 there is one out).
+- **Wrong:** most outs toward the line (it's straight at him, for its few tries); the batter on second on most of them (41 of 100); outs at a middle chance of .6 to .8 (.13); the stand-in's control passes; "the runner more than the throw" on hard throws (contested *and* won are both up).
+
+**Decisions (Claude's defaults)**
+- `.92` of the arm figure is a hard throw; the line was moved four ways and nothing turns on it.
+- Savant's chance is the middle of its runner's and its fielder's figure, as in 7b2f2b.
+- The stand-in wasn't mended: what it lacks (when the ball was had, where the runner was) isn't published.
+- `part3.py` was told before it was read. **`check.py` and `lasta.py` were not:** I wrote them after seeing `part3.txt`. The table of daring rests on `lasta.py`.
+
+**Not verified:** the sizes in part 4 (no season was played with them); whether Savant's chance is as sharp in left as elsewhere. `cells.txt` prints nonsense errors (+6795) for center under 220 ft, where ours has no plays: skip those cells. `node tools/test.js` and the boot check weren't run (`js/` untouched).
+
+**A small slip in 632a:** 42 and 37 of 100 (both runners move) are of **all** such caught flies, not of those where the lead runner goes. Where the lead made it, they are 78.9 and 80.3.
+
+**My advice:** leave left field open and small. It is 5 or 6 more outs a season in all of MLB than at our rate. If the row in the air must be met, that is a choice between two readings, for the architect.
+
+**To test it:** read `out/lasta.txt`, `part3.txt`, `savant.txt`, `check.txt`, `cells.txt`, `ours-left.txt`, `stand.txt`. Each script's first line has its command; they need the data under `/root` (`r24-07b2r/fetcharm.sh`, `r24-07b2f2b/fetch.sh`).
+
+**Branch:** `claude/r24-07b2r6`. Nothing merged to other branches, no pull request, `docs/plan.md` untouched.
+
+**Prompt for the next session (if the architect agrees):** "Read `CLAUDE.md`, `state.md` 632, 632a and 634, then the brief for step 7b2r7 (the runner behind the lead tags up). Work on a new branch from the work branch. Paper first; write what you expect before each part is read."
+
+### 634a. The architect's ruling on 634: accepted. **Left field isn't told apart (the runner or the throw), and public data can't tell it: Savant lists no time for a throw. The miss is real, in one place, and small: 5 or 6 more outs a season in all of MLB than at our rate. It is the one row that keeps the runner's verdict from being played, and whether it stays a gate is the owner's** (Dec 29, 2026)
+- **Ruling: accepted, merged (paper; nothing in `js/`; no seasons; 623 to 630 clean).** Told first, but for two scripts the session names itself (`check.py`, `lasta.py`, written after part 3 was seen; the daring table rests on the second). A stand-in that failed its control was stopped, not mended.
+- **What is measured:**
+  - **Where:** balls had at 220 to 300 ft (15.6 and 10.2 of 100 tries out; ours 1.3 and 3.3), sharpest straight at the left fielder (9 of 31 tries out; ours 2.9 of 100). Liners and flies alike. **On the ground to left: no miss.** Center and right match cell by cell (one cell of theirs over two errors). All 22 outs read play by play: real outs at third.
+  - **Out as causes:** a more daring runner (at Savant's own chance he goes as often in left as elsewhere: 228 tries against 219 told (16); outs 22 against 6 (5)); a throw that flies faster (.98 of his arm figure on outs).
+  - **Left, and either gives MLB's 9.2:** a throw .2 to .3 s quicker from the glove, or a runner who judges it worse by about .3 s (rough sums on our plays, not runs). Hard throws come on 56 of 100 tries in left (34 to 35 elsewhere) and win 16 of 100 (5 elsewhere).
+  - 🚩 **The session's own caution, and I keep it:** left was looked at because it was the largest of twelve splits, so 9.2 is likelier too high than too low.
+- **Told and got (mine; written in my check-in's note before 634 was read):** the cause is on the throw's side (1 in 2): **not told apart.** A one-word mend reaches the row with tries unchanged (2 in 5): **no mend.** A candidate passes every gate (1 in 3): **none played.**
+- **632a corrected (the session's catch):** both runners move on 42 and 37 of 100 of **all** such caught flies; **where the lead runner made it, the runner behind went on 78.9 and 80.3 of 100.**
+- 🚩 **For the owner (asked in the report; nothing changes until they answer).** The row "outs in the air under two out, within two errors" was made a gate by me (620a) and kept by me when a session asked to read it only (622a: no gate is dropped to avoid a failure, charter 5.12). **It now has a place, a size and no cause that public data can give.** As a gate it holds back the verdict on everything else in the runner's clock on hits and the infield's choice for 5 or 6 outs a league-season. **My pick: at the verdict the row is read and written down as a known miss, not gated; an outside question on it joins the queue; nothing is sized on a guess (R3).** *The other way: the verdict waits for an outside answer that may not exist.* **Setting a gate aside is the owner's, so I don't.**
+- **Ruled meanwhile (none of it depends on that answer):**
+  1. **Step 7b2r7, the same session (140,000 of 400,000 tokens used; it holds the data): the runner behind the lead tags up** (brief `07b2r7-runner-behind.md`, report 635).
+  2. **The two sized mends** (second to third with one out +.17 s; a tag-up for home +.05 s for each ft/s over 27.5) ride in 7b2r7's scratch work as an arm of their own, so each thing is read against the arm before it.
+  3. **An outside question on left field is queued, small** (glove to release on a left fielder's throw to third on a single under 300 ft; who decides, the runner or the coach, on a ball in front of him).
