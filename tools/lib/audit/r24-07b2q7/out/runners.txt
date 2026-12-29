@@ -1,0 +1,102 @@
+plays 5477 {2024: 1914, 2025: 1862, 2026: 1701} | no sprint speed 16 | goes of 100: 70.8, years 68.8 70.0 74.0
+
+BY SLICE (from the third-base line round), every fielder: goes, years; the pitcher's ball apart; the others
+  line to -30  24 (896)   years 23 (317) 21 (333) 31 (246)     | pitcher, catcher 79 (42)   | infielders 22 (854)
+  -30 to -22   33 (502)   years 30 (188) 34 (164) 36 (150)     | pitcher, catcher - (3)     | infielders 33 (499)
+  -22 to -15   50 (600)   years 48 (217) 49 (203) 53 (180)     | pitcher, catcher - (15)    | infielders 49 (585)
+  -15 to -8    73 (425)   years 71 (151) 75 (138) 74 (136)     | pitcher, catcher 75 (28)   | infielders 73 (397)
+  -8 to 0      88 (226)   years 90 (77) 89 (72) 87 (77)        | pitcher, catcher 69 (42)   | infielders 93 (184)
+  0 to 8       81 (227)   years 83 (66) 87 (77) 74 (84)        | pitcher, catcher 55 (88)   | infielders 98 (139)
+  8 to 15      85 (269)   years 79 (95) 87 (91) 89 (83)        | pitcher, catcher 60 (90)   | infielders 97 (179)
+  15 to 22     94 (366)   years 94 (129) 96 (123) 93 (114)     | pitcher, catcher 71 (63)   | infielders 99 (303)
+  22 to 30     97 (558)   years 95 (192) 99 (182) 97 (184)     | pitcher, catcher 87 (31)   | infielders 98 (527)
+  30 to line   98 (1408)  years 98 (482) 97 (479) 100 (447)    | pitcher, catcher 95 (104)  | infielders 99 (1304)
+
+BY HIS SPRINT SPEED (cut over the plays)
+  cuts, ft/s: tenth 25.8, thirds 27.0 28.2, tenth 29.2; middle 27.6, sd over plays 1.31
+ all
+  slowest tenth                594 plays | goes  64.6 | on one mix of balls  -3.5 (1.4) | years  -3.8  -6.0  -0.5
+  slow third                  1882 plays | goes  67.6 | on one mix of balls  -2.4 (0.8) | years  -3.8  -3.0  -0.4
+  middle third                1812 plays | goes  72.3 | on one mix of balls  +1.0 (0.8) | years  -1.6  +1.7  +3.3
+  fast third                  1767 plays | goes  72.6 | on one mix of balls  +1.5 (0.8) | years  +1.4  +0.9  +2.2
+  fastest tenth                524 plays | goes  72.5 | on one mix of balls  +1.6 (1.5) | years  +1.6  -0.4  +3.4
+   fast less slow: +5.0, on one mix +3.9 (1.1); years +5.2 +3.9 +2.6; tenths +5.1 on one mix
+ in front of him
+  slowest tenth                310 plays | goes  38.7 | on one mix of balls  -5.0 (2.5) | years  -7.6 -10.0  +2.9
+  slow third                   945 plays | goes  41.3 | on one mix of balls  -3.8 (1.4) | years  -5.8  -6.8  +1.6
+  middle third                 867 plays | goes  46.8 | on one mix of balls  +1.1 (1.5) | years  -2.3  +2.9  +3.7
+  fast third                   833 plays | goes  47.5 | on one mix of balls  +2.9 (1.6) | years  +3.0  +1.2  +5.2
+  fastest tenth                249 plays | goes  49.8 | on one mix of balls  +4.8 (2.8) | years  +4.9  +0.2  +9.3
+   fast less slow: +6.3, on one mix +6.7 (2.1); years +8.8 +8.0 +3.6; tenths +9.8 on one mix
+ ... not the pitcher's
+  slowest tenth                293 plays | goes  37.9 | on one mix of balls  -4.1 (2.5) | years  -7.6  -7.3  +3.4
+  slow third                   894 plays | goes  39.5 | on one mix of balls  -3.9 (1.4) | years  -5.7  -7.0  +1.4
+  middle third                 820 plays | goes  45.2 | on one mix of balls  +1.1 (1.6) | years  -1.5  +1.7  +4.1
+  fast third                   801 plays | goes  46.4 | on one mix of balls  +3.0 (1.6) | years  +3.0  +1.2  +5.2
+  fastest tenth                237 plays | goes  47.7 | on one mix of balls  +4.1 (2.9) | years  +4.4  -0.9  +8.8
+   fast less slow: +7.0, on one mix +6.9 (2.1); years +8.7 +8.3 +3.8; tenths +8.2 on one mix
+ ... the pitcher's
+  slowest tenth                 17 plays | goes  52.9 | on one mix of balls -21.9 (12.4) | years  -7.9 -74.8  -3.7
+  slow third                    51 plays | goes  72.5 | on one mix of balls  -1.7 (6.3) | years  -8.0  -2.9  +3.4
+  middle third                  47 plays | goes  74.5 | on one mix of balls  +0.9 (6.4) | years -17.6 +25.1  -1.7
+  fast third                    32 plays | goes  75.0 | on one mix of balls  +1.4 (7.8) | years  +1.3  -1.3  +4.9
+  fastest tenth                 12 plays | goes  91.7 | on one mix of balls +18.0 (8.7) | years +11.5 +26.4 +28.0
+   fast less slow: +2.5, on one mix +3.1 (10.0); years +9.3 +1.7 +1.5; tenths +39.8 on one mix
+ behind him
+  slowest tenth                284 plays | goes  93.0 | on one mix of balls  -1.8 (1.3) | years  -0.4  -1.1  -4.8
+  slow third                   937 plays | goes  94.2 | on one mix of balls  -1.1 (0.6) | years  -1.9  +1.0  -2.5
+  middle third                 945 plays | goes  95.7 | on one mix of balls  +0.9 (0.6) | years  -0.8  +0.6  +3.0
+  fast third                   934 plays | goes  95.0 | on one mix of balls  +0.2 (0.6) | years  -0.1  +0.7  +0.0
+  fastest tenth                275 plays | goes  93.1 | on one mix of balls  -1.2 (1.4) | years  -1.8  -1.0  -0.8
+   fast less slow: +0.7, on one mix +1.3 (0.9); years +1.8 -0.4 +2.5; tenths +0.6 on one mix
+
+BY SLICE: fast third less slow third, goes of 100 (error)
+  line to -30   21  26   +7.6 (3.3)
+  -30 to -22    29  37   +8.4 (5.3)
+  -22 to -15    48  51   +2.9 (5.0)
+  -15 to -8     64  79  +15.0 (5.3)
+  -8 to 0       92  88   -4.0 (4.9)
+  0 to 8        70  85  +10.5 (5.2)
+  8 to 15       86  87   +6.7 (4.6)
+  15 to 22      96  92   -2.4 (2.8)
+  22 to 30      96  97   +1.1 (1.8)
+  30 to line    98  98   -0.4 (0.9)
+
+IN ONE FIT (log-odds; the slice and the pitcher's ball in it). His speed, a ft/s:
+  all                          +0.130 (0.031)
+  2024                         +0.154 (0.053)
+  2025                         +0.192 (0.051)
+  2026                         +0.138 (0.052)
+  infielders' balls in front   +0.129 (0.035)
+  the pitcher's                +0.170 (0.084)
+  behind, infielders           +0.076 (0.123)
+
+BY OUTS, SCORE AND INNING
+  none out                    2237 plays | goes  68.5 | on one mix of balls  -3.2 (0.7) | years  -3.9  -4.6  -0.9
+  one out                     3240 plays | goes  72.4 | on one mix of balls  +2.2 (0.6) | years  +0.5  +2.7  +3.5
+  innings 1 to 6              3450 plays | goes  70.8 | on one mix of balls  -0.0 (0.6) | years  -1.9  +0.4  +1.5
+  7 on                        2027 plays | goes  70.8 | on one mix of balls  +0.0 (0.8) | years  -0.4  -1.4  +2.1
+  late and close (7 on, 1)     966 plays | goes  73.2 | on one mix of balls  +1.6 (1.1) | years  +0.8  +1.2  +3.2
+  ... tied                     524 plays | goes  75.0 | on one mix of balls  +1.1 (1.4) | years  +1.1  -1.2  +4.5
+  ahead by three or more       821 plays | goes  71.4 | on one mix of balls  +1.4 (1.2) | years  -1.4  +1.7  +4.6
+  behind by three or more      796 plays | goes  68.5 | on one mix of balls  -2.2 (1.2) | years  -4.3  -3.1  +1.3
+  within two                  3860 plays | goes  71.2 | on one mix of balls  +0.1 (0.5) | years  -0.6  -0.1  +1.2
+  ... late, behind three       417 plays | goes  65.2 | on one mix of balls  -4.5 (1.7) | years  -4.6  -6.4  -2.5
+  one out less none                on one mix +5.4 (0.9)
+  late and close less rest         on one mix +2.0 (1.2)
+  behind by three less within two  on one mix -2.3 (1.3)
+  ahead by three less within two   on one mix +1.3 (1.3)
+
+THE SPREAD BETWEEN RUNNERS
+  one shared habit by slice      runners with 15 or more: 113 | seen 10th 50th 90th 50 73 89 (spread 39.5); chance alone 55 71 85 (30.0, 90 of 100 leagues 25.8 to 33.9; as wide as seen 0.0 of 100) | less his mix: seen spread 27.7 sd 11.8; chance 19.2 sd 7.7 (wider 0.0 of 100)
+  one shared habit by slice      runners with 20 or more: 47 | seen 10th 50th 90th 55 72 88 (spread 32.8); chance alone 56 70 82 (25.8, 90 of 100 leagues 21.1 to 30.8; as wide as seen 1.1 of 100) | less his mix: seen spread 25.6 sd 10.7; chance 17.1 sd 6.9 (wider 0.0 of 100)
+    beyond chance, all runners, by pairs: sd 8.6 of 100 (variance 0.00747, error 0.00122; 90 of 100: sd 7.4 to 9.7); years alone 10.6 6.6 8.9
+      in front                 sd 15.3 (variance 0.02327, error 0.00397)
+      in front, infielders'    sd 14.8 (variance 0.02189, error 0.00387)
+      behind                   sd 3.6 (variance 0.00130, error 0.00065)
+  the same with his speed in it  runners with 15 or more: 113 | seen 10th 50th 90th 50 73 89 (spread 39.5); chance alone 55 71 86 (30.6, 90 of 100 leagues 26.5 to 34.3; as wide as seen 0.0 of 100) | less his mix: seen spread 26.3 sd 11.4; chance 19.3 sd 7.7 (wider 0.0 of 100)
+  the same with his speed in it  runners with 20 or more: 47 | seen 10th 50th 90th 55 72 88 (spread 32.8); chance alone 56 71 83 (26.4, 90 of 100 leagues 21.7 to 31.5; as wide as seen 1.9 of 100) | less his mix: seen spread 24.5 sd 10.4; chance 17.2 sd 6.9 (wider 0.0 of 100)
+    beyond chance, all runners, by pairs: sd 8.3 of 100 (variance 0.00688, error 0.00115; 90 of 100: sd 7.1 to 9.3); years alone 10.3 6.2 8.5
+      in front                 sd 14.6 (variance 0.02139, error 0.00380)
+      in front, infielders'    sd 14.1 (variance 0.01999, error 0.00360)
+      behind                   sd 3.6 (variance 0.00130, error 0.00066)
