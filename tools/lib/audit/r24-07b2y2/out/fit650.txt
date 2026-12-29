@@ -1,0 +1,166 @@
+FUMBLES: 127937 grounders, 2002 fumbles (second base is the constant; speed a line from 60 to 95 mph)
+  const                      -4.452 (0.084)   years -4.38 -4.36 -4.62
+  P                          -0.125 (0.133)   years -0.34 -0.16 +0.12
+  1B                         +0.134 (0.080)   years +0.09 +0.11 +0.21
+  3B                         +0.575 (0.065)   years +0.56 +0.48 +0.69
+  SS                         +0.362 (0.171)   years +0.36 +0.05 +0.64
+  speed, 10 mph              +0.124 (0.021)   years +0.14 +0.13 +0.10
+  a man on first             +0.322 (0.065)   years +0.26 +0.24 +0.45
+ with slopes of their own:
+  const                      -4.457 (0.080)   years -4.40 -4.36 -4.62
+  P                          -1.836 (0.328)   years -2.19 -1.59 -1.81
+  1B                         +0.127 (0.080)   years +0.07 +0.10 +0.22
+  3B                         +0.677 (0.067)   years +0.70 +0.56 +0.76
+  SS                         +0.362 (0.171)   years +0.36 +0.05 +0.64
+  speed, 10 mph              +0.104 (0.028)   years +0.08 +0.11 +0.12
+  a man on first             +0.321 (0.066)   years +0.26 +0.24 +0.45
+  speed, third alone         +0.211 (0.062)   years +0.33 +0.18 +0.12
+  speed, pitcher alone       -0.807 (0.125)   years -0.83 -0.70 -0.92
+ a man on first by who:
+  const                      -4.489 (0.073)   years -4.42 -4.42 -4.64
+  P                          -0.122 (0.133)   years -0.34 -0.15 +0.12
+  1B                         +0.140 (0.080)   years +0.09 +0.12 +0.21
+  3B                         +0.634 (0.075)   years +0.62 +0.58 +0.71
+  SS                         +0.420 (0.148)   years +0.41 +0.16 +0.67
+  speed, 10 mph              +0.124 (0.021)   years +0.15 +0.13 +0.10
+  a man on first             +0.415 (0.074)   years +0.36 +0.41 +0.48
+  on first, third and short  -0.153 (0.096)   years -0.15 -0.29 -0.05
+ third's own slope past three errors: True
+the margins given back, of 1,000
+  P                        seen   9.3 (0.9)  the form   9.3  with own slopes   9.3
+  1B                       seen  13.3 (0.8)  the form  13.3  with own slopes  13.3
+  2B                       seen  12.4 (0.6)  the form  12.4  with own slopes  12.4
+  3B                       seen  20.7 (0.8)  the form  20.7  with own slopes  20.7
+  SS                       seen  17.7 (0.7)  the form  17.7  with own slopes  17.7
+  0 to 70 mph, 1B to SS    seen  11.8 (0.8)  the form  13.0  with own slopes  11.4
+  70 to 80 mph, 1B to SS   seen  13.5 (0.8)  the form  14.6  with own slopes  13.9
+  80 to 90 mph, 1B to SS   seen  16.4 (0.8)  the form  16.3  with own slopes  16.3
+  90 to 95 mph, 1B to SS   seen  17.2 (1.0)  the form  17.6  with own slopes  18.3
+  95 to 100 mph, 1B to SS  seen  19.8 (1.1)  the form  17.9  with own slopes  18.7
+  100 to 105 mph, 1B to SS seen  18.1 (1.1)  the form  17.8  with own slopes  18.5
+  105 to 130 mph, 1B to SS seen  18.7 (1.6)  the form  17.7  with own slopes  18.2
+  P, 0 to 80 mph           seen  12.8 (1.3)  the form   8.3  with own slopes  12.9
+  P, 80 to 95 mph          seen   3.4 (1.4)  the form  11.0  with own slopes   2.5
+  P, 95 to 130 mph         seen   0.6 (0.6)  the form  12.0  with own slopes   1.4
+  1B, 0 to 80 mph          seen  12.1 (1.3)  the form  11.4  with own slopes  11.7
+  1B, 80 to 95 mph         seen  14.4 (1.4)  the form  14.0  with own slopes  13.9
+  1B, 95 to 130 mph        seen  13.5 (1.7)  the form  15.2  with own slopes  14.9
+  2B, 0 to 80 mph          seen  10.1 (1.1)  the form  10.3  with own slopes  10.6
+  2B, 80 to 95 mph         seen  11.9 (1.0)  the form  12.6  with own slopes  12.6
+  2B, 95 to 130 mph        seen  14.4 (1.0)  the form  13.6  with own slopes  13.4
+  3B, 0 to 80 mph          seen  13.0 (1.1)  the form  17.6  with own slopes  13.4
+  3B, 80 to 95 mph         seen  24.4 (1.5)  the form  21.9  with own slopes  23.2
+  3B, 95 to 130 mph        seen  27.9 (2.0)  the form  24.0  with own slopes  28.9
+  SS, 0 to 80 mph          seen  15.7 (1.4)  the form  14.6  with own slopes  15.1
+  SS, 80 to 95 mph         seen  15.9 (1.1)  the form  17.9  with own slopes  17.9
+  SS, 95 to 130 mph        seen  20.6 (1.2)  the form  19.4  with own slopes  19.2
+  nobody on first          seen  14.1 (0.4)  the form  14.1  with own slopes  14.1
+  man on first             seen  19.3 (0.7)  the form  19.3  with own slopes  19.3
+
+WILD THROWS to first by 2B, 3B, SS: 44333 throws, 525 wild (joined); weighed means: length 108.2 ft, went 15.2 ft, batter 4.464 s
+  const                      -4.841 (0.249)   years -5.18 -5.13 -4.41
+  third                      +0.013 (0.433)   years +0.67 +0.33 -0.77
+  short                      -0.207 (0.462)   years +0.37 +0.25 -1.07
+  log of the length          +4.163 (0.755)   years +3.07 +3.72 +5.59
+  feet he went, 10           +0.352 (0.073)   years +0.24 +0.32 +0.49
+  batter .1 s quicker        +0.087 (0.023)   years +0.10 +0.07 +0.09
+ the run in two parts:
+  const                      -4.795 (0.229)   years -5.15 -5.05 -4.42
+  third                      -0.008 (0.388)   years +0.57 +0.30 -0.70
+  short                      -0.224 (0.432)   years +0.31 +0.22 -1.03
+  log of the length          +4.178 (0.686)   years +3.19 +3.80 +5.49
+  came in, 10 ft             +0.233 (0.053)   years +0.27 +0.16 +0.27
+  went back, 10 ft           +0.113 (0.163)   years +0.38 -0.18 +0.17
+  went sideways, 10 ft       +0.303 (0.098)   years +0.13 +0.33 +0.47
+  batter .1 s quicker        +0.086 (0.023)   years +0.11 +0.07 +0.09
+ the run sideways alone:
+  const                      -4.843 (0.240)   years -5.12 -5.18 -4.43
+  third                      +0.359 (0.391)   years +0.95 +0.66 -0.34
+  short                      +0.093 (0.435)   years +0.65 +0.52 -0.72
+  log of the length          +3.393 (0.687)   years +2.34 +3.06 +4.66
+  went sideways, 10 ft       +0.282 (0.104)   years +0.09 +0.30 +0.45
+  batter .1 s quicker        +0.077 (0.023)   years +0.09 +0.07 +0.07
+   deviance less the whole run's: +18.3
+ throws of 60 ft or more alone:
+  const                      -4.857 (0.257)   years -5.24 -5.14 -4.43
+  third                      -0.068 (0.437)   years +0.63 +0.24 -0.83
+  short                      -0.261 (0.470)   years +0.38 +0.18 -1.12
+  log of the length          +4.691 (0.660)   years +3.81 +4.20 +5.96
+  feet he went, 10           +0.368 (0.078)   years +0.25 +0.35 +0.51
+  batter .1 s quicker        +0.089 (0.023)   years +0.11 +0.07 +0.09
+ the length alone (no who):
+  const                      -4.893 (0.096)   years -4.81 -4.92 -4.96
+  log of the length          +4.111 (0.282)   years +3.95 +4.14 +4.26
+  feet he went, 10           +0.335 (0.049)   years +0.27 +0.34 +0.40
+  batter .1 s quicker        +0.084 (0.023)   years +0.11 +0.08 +0.07
+  2B             seen   3.8  the form   3.8    all plays   3.3
+  3B             seen  21.2  the form  21.2    all plays  21.1
+  SS             seen  14.6  the form  14.6    all plays  14.9
+   60 to  90 ft  seen   2.0  the form   3.0
+   90 to 105 ft  seen   8.2  the form   7.3
+  105 to 120 ft  seen  12.3  the form  12.7
+  120 to 135 ft  seen  16.6  the form  17.8
+  135 to 175 ft  seen  26.7  the form  24.9
+ the brief's slopes held, who fitted: {'const': -5.125, 'third': 0.44, 'short': 0.156}  deviance against the free fit +9.1 (3 more numbers there)
+    0 to  60 ft [2342]  seen   3.7  free   0.9  held   1.5  sideways   1.0
+   60 to  90 ft [10188]  seen   2.0  free   3.0  held   3.5  sideways   3.1
+   90 to 105 ft [5587]  seen   8.2  free   7.3  held   8.0  sideways   7.1
+  105 to 120 ft [8743]  seen  12.3  free  12.7  held  13.8  sideways  12.7
+  120 to 135 ft [9501]  seen  16.6  free  17.8  held  17.7  sideways  17.7
+  135 to 175 ft [7971]  seen  26.7  free  24.9  held  22.4  sideways  25.1
+    2B   0 to  90 ft [11954]  seen   2.2  free   2.4  held   2.8  sideways   2.6
+    2B  90 to 115 ft [4617]  seen   7.9  free   6.8  held   6.0  sideways   6.6
+    2B 115 to 135 ft [247]  seen   8.7  free  17.0  held  12.3  sideways  13.4
+    3B  90 to 115 ft [2389]  seen  15.7  free  14.1  held  17.3  sideways  12.7
+    3B 115 to 135 ft [5345]  seen  16.6  free  19.6  held  20.4  sideways  19.6
+    3B 135 to 175 ft [5467]  seen  28.4  free  26.0  held  23.7  sideways  26.6
+    SS   0 to  90 ft [494]  seen   6.3  free   6.0  held   8.8  sideways   5.3
+    SS  90 to 115 ft [3504]  seen  10.0  free  10.0  held  11.8  sideways   9.7
+    SS 115 to 135 ft [7729]  seen  14.4  free  14.6  held  14.6  sideways  15.0
+    SS 135 to 175 ft [2504]  seen  23.5  free  22.7  held  19.7  sideways  22.0
+
+FLAT RATES of 1,000 throws (outs and lost)
+  P to 1 wild (102, 7759, np.float64(13.1))
+  C to 1 wild (13, 788, np.float64(16.5))
+  1B to 1 wild (61, 6559, np.float64(9.3))
+  2B to 1 wild (81, 24831, np.float64(3.3))
+  3B to 1 wild (411, 19471, np.float64(21.1))
+  SS to 1 wild (343, 23054, np.float64(14.9))
+  all to 1 wild (1011, 82462, np.float64(12.3))  the catch missed (161, 82462, np.float64(2.0))
+  P to 2 wild (47, 706, np.float64(66.6))
+  1B to 2 wild (62, 1433, np.float64(43.3))
+  2B to 2 wild (42, 4238, np.float64(9.9))
+  3B to 2 wild (36, 4132, np.float64(8.7))
+  SS to 2 wild (47, 5481, np.float64(8.6))
+  all to 2 wild (237, 16015, np.float64(14.8))  the catch missed (72, 16015, np.float64(4.5))
+  SS to 3 wild (9, 58, np.float64(155.2))
+  all to 3 wild (26, 92, np.float64(282.6))  the catch missed (2, 92, np.float64(21.7))
+  P to 4 wild (0, 88, np.float64(0.0))
+  1B to 4 wild (8, 83, np.float64(96.4))
+  3B to 4 wild (15, 94, np.float64(159.6))
+  all to 4 wild (27, 351, np.float64(76.9))  the catch missed (13, 351, np.float64(37.0))
+
+WRITTEN A CHOICE, of 100 errors with a man on first: by kind and outs
+o         0      1      2
+kind                     
+C1      0.0    0.0    0.0
+C2    100.0  100.0  100.0
+C4    100.0  100.0    NaN
+F      75.0   70.0   24.0
+T1      0.0    3.0    0.0
+T2    100.0  100.0  100.0
+T3    100.0  100.0    NaN
+T4    100.0  100.0    NaN
+o         0      1      2
+kind                     
+C1      3.0    5.0   14.0
+C2     31.0   35.0    7.0
+C4      4.0    3.0    NaN
+F     218.0  301.0  228.0
+T1     24.0   37.0   94.0
+T2    104.0  127.0    6.0
+T3      4.0    5.0    NaN
+T4      6.0   10.0    NaN
+ fumbles under two out by who {'P': (11, 31, np.float64(354.8)), '1B': (33, 75, np.float64(440.0)), '2B': (92, 114, np.float64(807.0)), '3B': (111, 152, np.float64(730.3)), 'SS': (127, 145, np.float64(875.9))}  by bases {1: (207, 308, np.float64(672.1)), 3: (96, 119, np.float64(806.7)), 5: (34, 43, np.float64(790.7)), 7: (37, 49, np.float64(755.1))}
+ nobody on first: written a choice (61, 2312, np.float64(26.4))
+ of 100 low balls with a man on first under two out: a choice with an error 2.31, reached on an error 0.70 [30576]

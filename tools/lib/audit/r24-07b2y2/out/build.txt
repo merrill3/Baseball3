@@ -1,0 +1,124 @@
+games {'err': {659: 2432, 660: 2431, 661: 2430, 662: 2433}, 'hbfw2': {659: 2430, 660: 2430, 661: 2432, 662: 2432}}
+
+THE GATES: row | MLB | within | ours (one error) | lowest to highest season | verdict | hbfw2
+  G1  P                      |    9.5 |  2.5 |    9.0 (0.8) |    7.6 to 10.5 | pass | without  15.8 | [119 of 13206]
+  G1  1B                     |   13.3 |  2.5 |   15.0 (0.8) |   14.1 to 16.8 | pass | without  16.9 | [362 of 24108]
+  G1  2B                     |   12.4 |  2.5 |   12.9 (0.6) |   11.8 to 13.6 | pass | without  17.5 | [534 of 41542]
+  G1  3B                     |   20.7 |  2.5 |   18.0 (0.7) |   16.1 to 18.8 | **MISS** | without  14.9 | [624 of 34600]
+  G1  SS                     |   17.7 |  4.4 |   17.8 (0.9) |   15.6 to 19.6 | pass | without  16.6 | [819 of 45909]
+  G2  0 to 70 mph            |   11.8 |  3.0 |   11.8 (0.7) |   10.9 to 13.1 | pass | without  16.2 | [287 of 24373]
+  G2  70 to 80 mph           |   13.5 |  3.0 |   13.9 (0.8) |   13.3 to 14.7 | pass | without  15.5 | [334 of 24071]
+  G2  80 to 90 mph           |   16.4 |  3.0 |   17.3 (0.7) |   15.3 to 18.3 | pass | without  16.6 | [581 of 33514]
+  G2  90 to 95 mph           |   17.2 |  3.0 |   17.2 (0.9) |   16.2 to 17.8 | pass | without  16.8 | [345 of 20116]
+  G2  95 to 100 mph          |   19.8 |  3.0 |   18.3 (1.2) |   15.5 to 20.7 | pass | without  16.3 | [360 of 19713]
+  G2  100 to 105 mph         |   18.1 |  3.0 |   18.8 (1.9) |   15.3 to 22.4 | pass | without  18.2 | [295 of 15682]
+  G2  105 to 130 mph         |   18.7 |  3.0 |   15.8 (2.0) |   12.1 to 20.7 | pass | without  16.0 | [137 of 8690]
+  G3  a man on first less none |  5.1 | 2 | 5.1 (0.7) [19.0, 13.9] | 3.8 to 5.7 | pass | without -0.5
+  G4  P to first             |   13.1 |  3.4 |   12.8 (1.1) |   11.0 to 14.4 | pass | without   7.7 | [137 of 10737]
+  G4  1B to first            |    9.3 |  4.1 |   11.2 (1.7) |    8.2 to 15.4 | pass | without   3.9 | [150 of 13390]
+  G4  2B to first            |    3.3 |  3.0 |    3.2 (0.4) |    2.7 to 4.6 | pass | without   7.4 | [105 of 32309]
+  G4  3B to first            |   21.1 |  3.0 |   17.0 (0.9) |   14.3 to 18.7 | **MISS** | without  11.5 | [425 of 24996]
+  G4  SS to first            |   14.9 |  3.0 |   13.7 (0.6) |   13.1 to 14.2 | pass | without  11.6 | [442 of 32252]
+  G5  60 to 90 ft            |    2.0 |  3.0 |    2.7 (0.6) |    1.5 to 4.3 | pass | without   6.6 | [56 of 20599]
+  G5  90 to 105 ft           |    8.2 |  3.0 |    8.8 (1.4) |    5.8 to 12.6 | pass | without  10.5 | [108 of 12329]
+  G5  105 to 120 ft          |   12.3 |  3.0 |   12.0 (0.8) |   11.3 to 13.0 | pass | without  11.4 | [243 of 20273]
+  G5  120 to 135 ft          |   16.6 |  3.0 |   17.2 (1.1) |   15.0 to 19.1 | pass | without  11.1 | [379 of 22008]
+  G5  135 to 175 ft          |   26.7 |  4.0 |   26.3 (2.0) |   22.8 to 27.9 | pass | without  17.5 | [173 of 6588]
+  G6  P to second            |   66.6 | 32.3 |   74.3 (11.1) |   53.8 to 105.6 | pass | without   4.6 | [104 of 1400]
+  G6  1B to second           |   43.3 | 13.5 |   45.6 (4.0) |   38.3 to 52.7 | pass | without   9.7 | [123 of 2697]
+  G6  2B to second           |    9.9 |  4.3 |    8.6 (1.3) |    5.9 to 10.0 | pass | without   5.4 | [45 of 5231]
+  G6  3B to second           |    8.7 |  3.6 |    7.2 (1.2) |    5.8 to 8.9 | pass | without   7.3 | [38 of 5288]
+  G6  SS to second           |    8.6 |  3.8 |    9.1 (1.5) |    6.0 to 13.1 | pass | without   4.4 | [72 of 7921]
+  G7  caught by P at first   |   11.5 |  7.1 |   10.5 (1.3) |    7.4 to 13.7 | pass | without   0.0 | [121 of 11528]
+  G7  caught by 1B at first  |    1.1 |  0.3 |    1.1 (0.1) |    1.0 to 1.2 | pass | without   0.0 | [112 of 99161]
+  G8  batter at 2nd, fumble  |    7.0 |  4.0 |    6.7 (0.5) |    5.6 to 7.7 | pass | without  17.3 | [164 of 2458]
+  G8  batter at 2nd, to first |   23.0 |  6.0 |   22.2 (1.2) |   20.6 to 25.5 | pass | without  22.5 | [280 of 1259]
+  G9  choices with an error  |    2.4 |  1.0 |    2.1 (0.1) |    2.1 to 2.2 | pass | without   0.0 | [828 of 38860]
+  G10 fumbles                | 675 | 68 | 614 (16) | 593 to 662 | pass | without 655
+  G10 wild throws            | 447 | 45 | 417 (15) | 376 to 445 | pass | without 295
+  G10 missed catches         | 87 | 9 | 91 (5) | 83 to 105 | pass | without 0
+G1 to G10: 34 of 36
+  MISS: G1 3B
+  MISS: G4 3B to first
+
+WHAT THE COUNTS HOLD, a league-season (P C 1B 2B 3B SS)
+  grounders had: MLB, first man to have it [3661, 337, 6656, 11139, 9927, 11616]  who ended with it [3490, 341, 6638, 11256, 9936, 11674]  ours [3299, 25, 6023, 10379, 8645, 11470]  of them knocked down [166, 0, 124, 91, 157, 96]
+    fumbles by who ended with it, MLB P  9.9;    fumbles by who ended with it, MLB 1B 13.3;    fumbles by who ended with it, MLB 2B 12.3;    fumbles by who ended with it, MLB 3B 20.7;    fumbles by who ended with it, MLB SS 17.6;
+  lost by who had it: F MLB [35, 1, 88, 138, 206, 205] ours [30, 0, 90, 133, 156, 205] without [52, 0, 101, 181, 130, 190]; T MLB [53, 5, 45, 42, 155, 134] ours [62, 0, 69, 38, 117, 132] without [22, 1, 20, 66, 83, 103]; C MLB [10, 1, 25, 17, 14, 18] ours [6, 0, 38, 16, 14, 17] without [0, 0, 0, 0, 0, 0]
+  throws to first and second, ours [2683, 22, 3345, 8072, 6245, 8058] [350, 2, 674, 1307, 1321, 1979]  MLB [2587, 263, 2187, 8279, 6492, 7687] [235, 8, 478, 1413, 1378, 1828]
+  length to first, ft (10 50 90): 2B MLB [58.0, 74.0, 100.0] ours [52.0, 72.0, 97.0]; 3B MLB [109.0, 131.0, 145.0] ours [108.0, 124.0, 138.0]; SS MLB [100.0, 120.0, 139.0] ours [96.0, 116.0, 133.0]
+  Hands, the mean over grounders had {'P': np.float64(1.0), '1B': np.float64(1.063), '2B': np.float64(1.039), '3B': np.float64(0.985), 'SS': np.float64(1.03)}
+  la 10 and up on a grounder play (in no gate): F 1 T 4 C 0 a season
+
+EXPECTED LOST A SEASON at MLB's cell on our chances, less ours: fumbles by who and speed (ours less MLB of 1,000)
+   P  0-80: +0.6  80-95: -0.5  95-130: +0.8
+   1B 0-80: +1.6  80-95: +1.8  95-130: +2.5
+   2B 0-80: +1.9  80-95: +1.0  95-130: -1.0
+   3B 0-80: -1.6  80-95: -1.9  95-130: -1.2
+   SS 0-80: -0.8  80-95: +2.1  95-130: -1.1
+   wild throws to first by who and length, of 1,000: MLB, ours
+   2B 0-90: 2.6, 2.2  90-115: 9.1, 7.8  115-135: 10.0, 17.2
+   3B 90-115: 16.7, 9.5  115-135: 17.1, 17.3  135-175: 30.1, 27.0
+   SS 0-90: 6.6, 6.7  90-115: 10.8, 9.9  115-135: 15.8, 16.0  135-175: 24.9, 25.1
+
+BETWEEN FIELDERS (100 chances a season or more), of 1,000: fumbles, wild throws at the 10th 50th 90th; how the two go together
+   MLB  408 fielder-seasons: fumbles [0.0, 13.7, 28.7], wild throws [0.0, 7.3, 20.5]; r -0.01
+   ours 511 fielder-seasons: fumbles [4.9, 15.3, 27.9], wild throws [0.0, 8.2, 19.7]; r +0.07
+
+OF 100 CHANCES (man on first, under two out): double play, a runner only, the batter only, hit, error, choice with an error: MLB 31.7 21.3 15.5 28.4 .7 2.4
+   err    29.7 27.9 11.8 28.0 0.5 2.1   seasons, runner only 28.0 28.8 28.1 26.5
+   hbfw2  30.4 28.1 11.9 27.9 1.6 0.0   seasons, runner only 28.4 28.5 27.5 28.2
+
+WHAT THEY COST, runs a season (against the same bases and outs with the ball turned into an out; 645's run table)
+   err    F 0.74 a play, 456; T 0.81 a play, 339; C 0.77 a play, 70
+   hbfw2  F 0.69 a play, 451; T 0.67 a play, 197; C 0.00 a play, 0
+   MLB    F .81 a play, T .85, C .86 (645)
+
+WHERE THEY END (of 100): batter 1 2 3; man on first one two three; man on second stays one two
+   fumble           [93, 7, 0] [79, 18, 3] [9, 61, 30] [2458]
+   to first         [78, 21, 1] [52, 36, 12] [8, 44, 48] [1259]
+   to second        [77, 23, 0] [52, 46, 2] [0, 45, 55] [382]
+   missed at first  [91, 9, 0] [71, 25, 4] [0, 68, 32] [255]
+
+OWED: a runner already stealing third on a grounder, looked at by BALL.second's rule: with the lever 12 of 87, hbfw2 12 of 101 (four seasons)
+
+WHAT THE CHANCES WERE WORTH, of 1,000 (luck out): MLB | within | worth | got | the chance that four seasons land inside, by it
+  G1 P                   9.5 |  2.5 |   8.5 |   9.0 (0.7 off by luck) | 0.97
+  G1 1B                 13.3 |  2.5 |  13.4 |  15.0 (2.2 off by luck) | 1.00
+  G1 2B                 12.4 |  2.5 |  12.8 |  12.9 (0.1 off by luck) | 1.00
+  G1 3B                 20.7 |  2.5 |  18.6 |  18.0 (-0.8 off by luck) | 0.72
+  G1 SS                 17.7 |  4.4 |  18.1 |  17.8 (-0.5 off by luck) | 1.00
+  G2 0-70               11.8 |  3.0 |  11.4 |  11.8 (0.5 off by luck) | 1.00
+  G2 70-80              13.5 |  3.0 |  14.1 |  13.9 (-0.3 off by luck) | 1.00
+  G2 80-90              16.4 |  3.0 |  16.4 |  17.3 (1.3 off by luck) | 1.00
+  G2 90-95              17.2 |  3.0 |  18.1 |  17.2 (-1.0 off by luck) | 0.99
+  G2 95-100             19.8 |  3.0 |  18.4 |  18.3 (-0.2 off by luck) | 0.96
+  G2 100-105            18.1 |  3.0 |  18.0 |  18.8 (0.7 off by luck) | 1.00
+  G2 105-130            18.7 |  3.0 |  17.2 |  15.8 (-1.1 off by luck) | 0.86
+  G4 P                  13.1 |  3.4 |  13.1 |  12.8 (-0.3 off by luck) | 1.00
+  G4 1B                  9.3 |  3.0 |   9.9 |  11.2 (1.6 off by luck) | 1.00
+  G4 2B                  3.3 |  3.0 |   3.2 |   3.2 (0.0 off by luck) | 1.00
+  G4 3B                 21.1 |  3.0 |  18.2 |  17.0 (-1.4 off by luck) | 0.54
+  G4 SS                 14.9 |  3.0 |  13.0 |  13.7 (1.1 off by luck) | 0.96
+  G5 60-90               2.0 |  3.0 |   3.0 |   2.7 (-0.8 off by luck) | 1.00
+  G5 90-105              8.2 |  3.0 |   7.8 |   8.8 (1.2 off by luck) | 1.00
+  G5 105-120            12.3 |  3.0 |  12.3 |  12.0 (-0.4 off by luck) | 1.00
+  G5 120-135            16.6 |  3.0 |  17.5 |  17.2 (-0.4 off by luck) | 0.99
+  G5 135-175            26.7 |  4.0 |  26.8 |  26.3 (-0.3 off by luck) | 0.96
+  G6 P                  66.6 | 32.0 |  66.6 |  74.3 (1.2 off by luck) | 1.00
+  G6 1B                 43.3 | 13.5 |  45.7 |  45.6 (-0.0 off by luck) | 1.00
+  G6 2B                  9.9 |  4.3 |  10.3 |   8.6 (-1.2 off by luck) | 1.00
+  G6 3B                  8.7 |  3.6 |   8.5 |   7.2 (-1.1 off by luck) | 1.00
+  G6 SS                  8.6 |  3.8 |   8.9 |   9.1 (0.2 off by luck) | 1.00
+  all of these inside at once, were they apart: 0.27
+  fumbles a season worth 611, wild throws to first and second 410
+
+OWED: GOING RATES by runner, of 100 (10th 50th 90th) [runners]; chances alone would spread them too
+  first to third, a single       MLB, 30 in three seasons   [18.0, 32.0, 50.0] [200]
+  first to third, a single       MLB, 15 in a season        [15.0, 31.0, 53.0] [337]
+  first to third, a single       ours, 30 in a season       [18.0, 36.0, 51.0] [175]
+  first to third, a single       ours, 15 in a season       [16.0, 36.0, 52.0] [207]
+  second to home, a single       MLB, 30 in three seasons   [58.0, 71.0, 85.0] [127]
+  second to home, a single       MLB, 15 in a season        [53.0, 73.0, 88.0] [165]
+  second to home, a single       ours, 30 in a season       [58.0, 73.0, 84.0] [160]
+  second to home, a single       ours, 15 in a season       [55.0, 73.0, 85.0] [204]
