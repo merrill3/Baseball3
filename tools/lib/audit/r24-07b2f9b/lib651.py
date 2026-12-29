@@ -1,7 +1,7 @@
 # 7b2f9 (651): shared by parts 6 and 7: MLB's pairs, our seasons' rows, the starts of all four men, the ball's time, the charging rules.
 import numpy as np,pandas as pd,glob,os; from scipy.spatial import cKDTree
 PO={3:'1B',4:'2B',5:'3B',6:'SS'}; dg=lambda x,y:np.degrees(np.arctan2(x,y)); RR=np.arange(40,231,5.); GX=lambda v:np.floor(np.asarray(v)/15+.5)*15; GY=lambda v:np.floor((np.asarray(v)-.5)/15+.5)*15+.5; BAG=np.array([63.64,63.64])
-def ours(arm='hbfw',seeds=(631,632,633,634)):
+def ours(arm="hbfw",seeds=(631,632,633,634)):
     L=[]
     for s in seeds: a=np.fromfile('/root/w/s651/%s-%d.f32'%(arm,s),'f4').reshape(-1,102); L.append(np.c_[a,np.full(len(a),s)])
     a=np.concatenate(L).astype(float); a=a[(a[:,1]<9.5)&(a[:,5]!=-1)&(a[:,5]!=-3)&(a[:,23]==0)]; o=pd.DataFrame(np.c_[a[:,:24],a[:,102]],columns='ev la L code who park bases outs caught sp t x y x3 y3 x4 y4 x5 y5 x6 y6 xp yp bunt s'.split()); o['hit']=o.code>=8; o['err']=o.code==7; o['thru']=o.who>=6; o['inf']=o.who.between(2,5); o['pos']=(o.who+1).astype(int); o['R']=o.L==0
