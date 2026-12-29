@@ -30,7 +30,7 @@ row (MLB, within) | hbf | hbs | hbr | then for each arm: change (error of the pa
   B7 center                           15.0 5 |  15.0 |  14.7 |  15.6 |  -0.2 (0.3) -0.8; room 144.1 |  +0.6 (0.2) +3.6; room 14.7
   B8 gaps                              3.0 3 |   3.4 |   3.6 |   3.5 |  +0.2 (0.1) +1.5; room 23.0 |  +0.1 (0.1) +1.3; room 15.3
   B8 center                            2.0 3 |   4.2 |   4.5 |   4.1 |  +0.3 (0.3) +0.8; room 4.2 |  -0.1 (0.3) -0.2; room 5.0
-  - third, outs of tries (632), none out   1.4   |   1.8 |   1.6 |   1.2 |  -0.2 (0.3) -0.6; room - |  -0.6 (0.4) -1.3; room -
+  - third, outs of tries (632), none out   2.5   |   1.8 |   1.6 |   1.2 |  -0.2 (0.3) -0.6; room - |  -0.6 (0.4) -1.3; room -
   - third, outs of tries (632), one out   1.4   |   0.2 |   0.9 |   0.6 |  +0.7 (0.2) +4.2; room - |  +0.4 (0.2) +2.1; room -
 THE CHOICE'S GATES (628a), hbf | hbs | hbr: four-season means, change (error)
   first out at third, first and second           MLB   6.2 within 6 |   7.4 |   7.9 |   7.6 | +0.49 (1.02) | +0.22 (0.81)
