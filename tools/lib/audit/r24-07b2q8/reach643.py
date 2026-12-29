@@ -37,7 +37,7 @@ if __name__=='__main__':
         for k in r:
             l=lim(k); s=''
             if k in MLB: z,z0=((v-MLB[k][0])/np.hypot(s_,MLB[k][1]) for v,s_ in ((r[k],e[k]),(b[k],e0[k]))); s='%+.1f errors (it was %+.1f): %s'%(z,z0,'inside two' if abs(z)<=2 else 'OUTSIDE TWO')
-            elif l is not None and k in m: ok,ok0=(abs(v[k]-m[k])<=l for v in (r,b)); s='within %g'%l if ok else 'OUT of %g'%l; lost+=[k]*(ok0 and not ok); s+='' if ok0 else ' (out before)'
+            elif l is not None and k in m: ok,ok0=(abs(v[k]-m[k])<=l for v in (r,b)); s='within %g'%l if ok else 'OUT of %g'%l; lost+=[k]*int(ok0 and not ok); s+='' if ok0 else ' (out before)'
             print('  %-38s %5s | %5.1f (%.1f) | %5.1f (%.1f) | %+.1f (%.1f) | %s'%(k,'%.1f'%m[k] if k in m else '-',b[k],e0[k],r[k],e[k],r[k]-b[k],dd[k],s))
         print('  by season, own outs: %s | failed: %s'%(' '.join('%.0f'%v for v in T.loc['own outs']),' '.join('%.0f'%v for v in T.loc['the failed throw'])))
         for n,pp in (('as built',p),('with the clock',p1)): o,f=smooth(q,N,pp); print('  the expected counts, %-14s own outs %.1f (%.1f), the failed throw %.1f (%.1f)'%(n,o.mean(),o.std(ddof=1)/len(o)**.5,f.mean(),f.std(ddof=1)/len(f)**.5))
