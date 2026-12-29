@@ -34940,7 +34940,7 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
 
 **Decisions (Claude's defaults):** the cut 50 ft short, by the third baseman from left, the first baseman from center and right, the shortstop on a throw to third; one cushion whatever the outs; no luck on a throw to second or third from a catch, as in the game; the bases-full man on first left out; two-out full counts left out of the scored singles; a row passes within two errors or inside its told 5 to 95; going on with parts 2 to 4 after flag 1.
 
-**Not verified:** where any throw went; the cut's place; why singles under two out are too high (the bench's lead is part of it); part 1 rests on four seasons of ours. `js/` is untouched.
+**Not verified:** where any throw went; the cut's place; why singles under two out are too high (the bench's lead is part of it); part 1 rests on four seasons of ours. `node tools/test.js` was stopped partway (45 tests ok, none failed): `js/` and `tools/tests` are the work branch's own, unchanged.
 
 **What a build would change:** `DESIGN.md`'s "trailing runners hold". Nothing is proposed for it now.
 
