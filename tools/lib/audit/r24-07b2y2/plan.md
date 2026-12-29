@@ -1,0 +1,19 @@
+# 7b2y2: the infield's errors on a grounder, one candidate. What I expect, written before each read (Dec 29, 2026)
+Brief: `docs/overhaul/r24/07b2y2-errors-candidate.md`. MLB's rows are 645's, rebuilt (`mlb645.txt` came out the same to the letter). `hbfw2` gives `39096a04`, levers off `7aa3cff8`.
+
+## Seen before writing
+645's report and its printed tables; `groundBall`, `errorPlay`, `hit`. No fit of this step, no season on any seed from 659.
+
+## The form, settled before the fit
+1. **Fumble:** one logistic on MLB's plays, all at once: who has it, exit speed (a line up to 95 mph, flat after, and flat under 60), a man on first. So nothing is counted twice. Whether third needs its own slope is asked by the fit (over three errors: in).
+2. **Wild throw to first by second, third, short:** one logistic on the joined plays (outs and errors): who, log of the length, feet he went, the batter's time to first. By pitcher, first baseman and catcher: a flat rate each. To second: a flat rate by who. To third and home: one rate a base.
+3. **The race is run first.** MLB's rates are of throws that got an out or lost one, so a throw the runner beats isn't in them.
+4. **An infield hit's throw** (43.1 of 1,000) is a key of its own: the hit stands, everyone a base more. *The brief lists this size in the candidate and leaves "errors on hits" to 7b2y3; I build it apart, so it can be taken out without touching the rest.*
+5. **The missed catch:** by who covers, after a throw that would have got the out.
+6. **What follows:** one draw for how far the ball got away; the batter and every runner take their bases from MLB's shares for the kind (and thrower) at that same draw. So a ball that lets the man on first score also lets the batter to second.
+7. **Hands** multiplies each chance, as today; a dive no longer does.
+
+## Told: the fit
+- Third over second +.4 to +.6, short +.2 to +.5, first about 0 to +.2, pitcher -.2 to -.4 (log odds); speed +.12 to +.18 a 10 mph up to 95; a man on first +.3 to +.4. Every margin of G1, G2, G3 given back within 1 of 1,000 (4 in 5); third's own slope under three errors (3 in 5).
+- Length's power with who, run and hurry held: 2.2 to 3.4 (2 in 3). G5's bands given back within 2 (3 in 4).
+- Fumbles with a man on first under two out written as a choice: 65 to 85 of 100 (3 in 5); throws to second, all.
