@@ -35977,3 +35977,117 @@ Runner-seasons 2024 to 2026 from Savant; ours is the arm `when`, seeds 667 to 67
 - **The owner then asked:** *"You sure adding all these ratings arent complicating things, though?"* Answered plainly: a little, yes. Three hidden traits in two days (Deception, Daring, Hold), each one more thing to generate, age, price and explain at R2.5; nothing for the player while ratings are hidden, three more numbers if they are shown.
 - **Claude's default, so it doesn't sprawl (the owner's to change):** a new trait only if (1) MLB shows it is the player's own and lasts from year to year, (2) nothing we already have explains it (measured, as the owner asked for Daring), and (3) it gives the manager a call to make. And one review at R2.5: a trait worth too little to notice is folded into a neighbour, or shown as a word on the player page instead of a number (how it is shown is the owner's).
 - **Hold's paper measures test 2 first** (its ties to the pitcher's hand and the other pitcher ratings). If it is mostly something we already have, that comes back to the owner before it is built.
+## 662. Step 7b2u4: the steal, who tries, a candidate on a scratch copy. **Built, fitted and proved; the judged seeds 679 to 682 are NOT played (my context was over 150,000). On the build seeds it is no sheet: one row alone stops it (three more are past two errors, inside what the rule allows), and that one can't be reached with these levers. A lasting foot is worth 7.2 men caught of 100 tries (MLB 2.5, error 1.0). Who tries now reads like MLB: the habit .67 (MLB .67), of which the lead explains 14 of 100 (MLB 17, ours was 91); men caught differ between runners by 7.0 points (MLB 5.6, ours was 13.9)** (Dec 29, 2026; `claude/r24-07b2u4`; nothing in `js/`; `tools/lib/audit/r24-07b2u4/`, `HANDOFF.md`)
+
+**For the architect, first**
+1. 🚩 **More luck was the wrong way.** Set by the gap between the outer thirds of gain, luck ran to .16, then .25, and outs of 100 tries of second to 24.9, then 30.9 (MLB 21.7), with tries thinning by a third. The least-squares luck on all three thirds is **.088, under today's .12**. The thirds then read 28.2, 19.4, 15.2 (MLB 24.8, 20.6, 15.5).
+2. 🚩 **So a foot stays too dear.** Its worth is set by how sharply a close play turns on time, not by how far runners differ. Worked out on played seasons, no luck from .04 to .30 brings a foot under 5.4 points, and .30 puts outs at 32 of 100. `CPU.steal.min` at .75 or .80 doesn't bring the outs down either (`out/emu-grid.txt`): a runner's misjudgment is as large as the margin it screens. Not tried, and not in the brief: a smaller misjudgment (`judge`), or more time for every runner, with more luck beside it.
+3. 🚩 **The rule was widened, once.** One row past two errors and none past three, over the 32 rows not fitted, passes a right model 74 times in 100. I allow **three past two, still none past three**: 94 (`out/null662.txt`). Two and one would also have passed 91, and on the build seeds would have let this arm through with the foot as its one row past three; I kept "none past three". 614's rows as 659a set them pass a do-nothing lever 84 of 100, so the whole rule passes a right model 79. I left those as you set them.
+4. 🚩 **Is the play still wanted?** The arm is told to miss. The seeds are unspent.
+
+**How it was run.** Levers off: `7aa3cff8`, `hbfw2` `39096a04`, `when` `dab3db07`. The arm: `2dae6f0f` (seed 8 `b64df742`), the same on the recording copy, all checks passed. Patched files: b42b42b5bc44c641  manager.js;188da2ac952431aa  tune.js;40454864b99a6f3c  ball.js;eba96f9d7b263525  ratings.js; Six rounds on 675 to 678. The pool was written before round 3 was read; the arm's tables come from rounds 4 to 6 (round 3's luck was too far off). The arm itself was not played on the build seeds; the rows below are round 6's, whose levers are within .002 of it. MLB's errors that 661 didn't print come from redrawing its runners 200 times (nine Savant files fetched again; 661's values came out the same).
+
+**Fitted numbers** (`arms/lwho.json`): `STEAL.feet` .435 (the brief's .49 read 1.04 ft at release, since with a habit more kinds of runner try; .435 reads .93), `STEAL.luck` .088, `CPU.steal.habit` .62, `steal.green` .587 (was .42), `min` untouched. Tables: outs second .708, .915, 1.269, third .502, 1.496, .859; score before the 7th .161, .454, .721, .783, .834, .916, .815, from it .064, .248, 1.063, 1.241, 1.271, 1.337, .453; third's own .098, .400, .585, .533, .521, .723, .429; hand second 1.047, .882, third .852, 1.364.
+
+**The rows, BUILD seeds, round 6 (no verdict)**
+
+| Row | MLB | ours | off, in errors | told for the judged seeds | lowest, highest | |
+|---|---|---|---|---|---|---|
+| **Not fitted:** a lasting foot, men caught | -2.48 (1.02) | -7.22 (0.41) | -4.3 | -8.18 to -6.69 | -7.39, -7.19 | over two |
+| men caught, spread beyond speed | 5.60 (0.90) | 6.95 (0.69) | +1.2 | 5.22 to 8.45 | 5.72, 7.50 | pass |
+| habit that the lead explains, of 100 | 16.57 (3.58) | 14.11 (1.83) | -0.6 | 7.71 to 17.05 | 6.33, 14.13 | pass |
+| out of 100, speed third 1 | 24.30 (0.80) | 24.04 (0.86) | -0.2 | 20.67 to 26.13 | 21.73, 25.65 | pass |
+| out of 100, speed third 2 | 21.20 (0.80) | 20.61 (1.14) | -0.4 | 18.97 to 23.22 | 18.43, 23.08 | pass |
+| out of 100, speed third 3 | 18.90 (0.70) | 19.90 (0.60) | +1.1 | 18.27 to 21.45 | 18.96, 20.89 | pass |
+| tries of second in all | 8.14 (0.17) | 8.11 (0.24) | -0.1 | 7.72 to 8.80 | 7.64, 8.76 | pass |
+| outs of 100 tries of second | 21.72 (0.62) | 20.52 (0.75) | -1.2 | 18.67 to 22.54 | 18.82, 21.84 | pass |
+| tries of 100 opportunities, 10th | 0.00 (0.00) | 0.20 (0.02) | +1.3 | 0.19 to 0.25 | 0.16, 0.23 | pass |
+| tries of 100 opportunities, 50th | 1.38 (0.10) | 1.52 (0.13) | +0.9 | 1.39 to 1.74 | 1.31, 1.91 | pass |
+| tries of 100 opportunities, 90th | 4.93 (0.23) | 5.53 (0.08) | +2.4 | 5.30 to 5.89 | 5.21, 5.60 | over two |
+| second, 0 out, -4 or worse | 0.99 (0.19) | 0.81 (0.17) | -0.7 | 0.76 to 1.33 | 0.51, 1.23 | pass |
+| second, 0 out, -3,-2 | 3.62 (0.26) | 3.63 (0.23) | +0.0 | 2.90 to 3.98 | 3.15, 4.03 | pass |
+| second, 0 out, -1 | 6.80 (0.38) | 7.47 (0.35) | +1.3 | 6.76 to 8.24 | 7.32, 7.65 | pass |
+| second, 0 out, level | 7.57 (0.46) | 6.93 (0.42) | -1.0 | 6.52 to 8.16 | 6.20, 8.09 | pass |
+| second, 0 out, +1 | 8.62 (0.72) | 8.02 (0.37) | -0.7 | 7.36 to 8.98 | 7.38, 8.86 | pass |
+| second, 0 out, +2,+3 | 9.47 (0.44) | 9.23 (0.45) | -0.4 | 8.57 to 10.17 | 8.05, 9.97 | pass |
+| second, 0 out, +4 or more | 6.00 (0.41) | 5.54 (0.37) | -0.8 | 4.57 to 6.61 | 5.16, 6.30 | pass |
+| second, 1 out, -4 or worse | 1.30 (0.19) | 1.28 (0.24) | -0.1 | 0.97 to 1.77 | 0.74, 1.80 | pass |
+| second, 1 out, -3,-2 | 4.66 (0.27) | 4.27 (0.21) | -1.1 | 4.06 to 4.69 | 4.07, 4.44 | pass |
+| second, 1 out, -1 | 9.62 (0.40) | 9.06 (0.37) | -1.0 | 8.14 to 9.64 | 8.13, 9.69 | pass |
+| second, 1 out, level | 8.99 (0.26) | 9.21 (0.23) | +0.6 | 8.69 to 10.06 | 8.65, 9.60 | pass |
+| second, 1 out, +1 | 10.01 (0.44) | 10.48 (0.48) | +0.7 | 9.56 to 11.65 | 9.72, 11.89 | pass |
+| second, 1 out, +2,+3 | 11.10 (0.40) | 11.60 (0.46) | +0.8 | 10.61 to 12.57 | 10.68, 12.63 | pass |
+| second, 1 out, +4 or more | 7.20 (0.50) | 7.41 (0.34) | +0.4 | 5.91 to 8.44 | 6.84, 8.14 | pass |
+| second, 2 out, -4 or worse | 1.81 (0.18) | 1.59 (0.15) | -0.9 | 1.40 to 1.77 | 1.43, 1.77 | pass |
+| second, 2 out, -3,-2 | 5.12 (0.57) | 5.59 (0.25) | +0.8 | 4.98 to 5.90 | 5.06, 6.09 | pass |
+| second, 2 out, -1 | 10.71 (0.42) | 10.51 (0.35) | -0.4 | 9.84 to 11.60 | 9.85, 11.05 | pass |
+| second, 2 out, level | 11.36 (0.30) | 11.00 (0.41) | -0.7 | 10.54 to 12.12 | 10.25, 11.85 | pass |
+| second, 2 out, +1 | 12.68 (0.94) | 12.12 (0.62) | -0.5 | 11.40 to 13.78 | 11.20, 13.96 | pass |
+| second, 2 out, +2,+3 | 13.85 (0.66) | 13.03 (0.50) | -1.0 | 12.35 to 14.37 | 12.40, 14.52 | pass |
+| second, 2 out, +4 or more | 9.04 (0.39) | 8.90 (0.33) | -0.3 | 8.80 to 9.47 | 8.37, 9.42 | pass |
+| **Fitted:** second outs 0 | 6.38 (0.26) | 6.18 (0.26) | -0.5 | 5.84 to 6.88 | 5.61, 6.85 | pass |
+| second outs 1 | 7.82 (0.13) | 7.98 (0.19) | +0.7 | 7.34 to 8.51 | 7.66, 8.51 | pass |
+| second outs 2 | 9.67 (0.30) | 9.49 (0.28) | -0.4 | 9.15 to 10.25 | 8.97, 10.26 | pass |
+| second score -4 or worse | 1.40 (0.10) | 1.27 (0.10) | -0.9 | 1.20 to 1.56 | 1.08, 1.57 | pass |
+| second score -3,-2 | 4.54 (0.21) | 4.59 (0.13) | +0.2 | 4.25 to 4.81 | 4.29, 4.84 | pass |
+| second score -1 | 9.20 (0.24) | 9.16 (0.20) | -0.1 | 8.56 to 9.83 | 8.81, 9.59 | pass |
+| second score level | 9.40 (0.24) | 9.23 (0.33) | -0.4 | 8.75 to 10.16 | 8.55, 9.99 | pass |
+| second score +1 | 10.73 (0.46) | 10.57 (0.47) | -0.2 | 9.82 to 11.75 | 10.00, 11.97 | pass |
+| second score +2,+3 | 11.84 (0.24) | 11.64 (0.37) | -0.4 | 11.03 to 12.63 | 10.81, 12.60 | pass |
+| second score +4 or more | 7.72 (0.30) | 7.66 (0.20) | -0.2 | 7.12 to 8.29 | 7.27, 8.02 | pass |
+| second 7th on, -4 or worse | 0.87 (0.10) | 0.86 (0.10) | -0.1 | 0.72 to 1.03 | 0.56, 0.98 | pass |
+| second 7th on, -3,-2 | 3.08 (0.28) | 3.41 (0.18) | +1.0 | 2.75 to 3.33 OUT | 3.14, 3.82 | pass |
+| second 7th on, -1 | 11.40 (0.47) | 11.54 (0.40) | +0.2 | 10.17 to 12.82 | 11.06, 12.36 | pass |
+| second 7th on, level | 12.81 (0.47) | 12.65 (0.56) | -0.2 | 11.87 to 13.85 | 11.77, 14.32 | pass |
+| second 7th on, +1 | 13.63 (0.85) | 13.87 (0.46) | +0.3 | 12.35 to 15.14 | 13.09, 15.11 | pass |
+| second 7th on, +2,+3 | 14.25 (0.78) | 14.38 (0.44) | +0.1 | 13.20 to 15.35 | 13.32, 15.37 | pass |
+| second 7th on, +4 or more | 5.66 (0.27) | 5.47 (0.25) | -0.5 | 5.04 to 6.11 | 5.13, 5.68 | pass |
+| second right-hander | 8.47 (0.21) | 8.45 (0.25) | -0.1 | 7.94 to 9.12 | 7.90, 9.12 | pass |
+| second left-hander | 7.29 (0.14) | 7.24 (0.22) | -0.2 | 6.92 to 7.80 | 6.86, 7.85 | pass |
+| third outs 0 | 0.87 (0.11) | 0.83 (0.06) | -0.3 | 0.77 to 1.01 | 0.67, 0.94 | pass |
+| third outs 1 | 2.66 (0.17) | 2.72 (0.19) | +0.2 | 2.36 to 3.09 | 2.24, 3.17 | pass |
+| third outs 2 | 1.44 (0.09) | 1.56 (0.08) | +1.0 | 1.34 to 1.65 | 1.43, 1.78 | pass |
+| third right-hander | 1.49 (0.05) | 1.52 (0.09) | +0.3 | 1.34 to 1.69 | 1.33, 1.75 | pass |
+| third left-hander | 2.37 (0.19) | 2.50 (0.16) | +0.5 | 2.20 to 2.73 | 2.09, 2.85 | pass |
+| third score -4 or worse | 0.38 (0.08) | 0.23 (0.05) | -1.6 | 0.24 to 0.52 OUT | 0.18, 0.29 | pass |
+| third score -3,-2 | 1.39 (0.17) | 1.54 (0.11) | +0.7 | 1.17 to 1.67 | 1.39, 1.87 | pass |
+| third score -1 | 1.94 (0.15) | 2.15 (0.15) | +1.0 | 1.73 to 2.23 | 1.88, 2.58 | pass |
+| third score level | 1.82 (0.10) | 1.83 (0.11) | +0.1 | 1.62 to 2.13 | 1.53, 2.02 | pass |
+| third score +1 | 1.87 (0.14) | 1.85 (0.13) | -0.1 | 1.60 to 2.14 | 1.49, 2.08 | pass |
+| third score +2,+3 | 2.63 (0.15) | 2.69 (0.23) | +0.2 | 2.25 to 3.13 | 2.16, 3.26 | pass |
+| third score +4 or more | 1.60 (0.13) | 1.65 (0.15) | +0.3 | 1.34 to 2.03 | 1.35, 2.07 | pass |
+| out of 100, gain third 1 | 24.80 (0.90) | 28.24 (1.25) | +2.2 | 24.16 to 29.07 | 25.42, 31.03 | over two |
+| out of 100, gain third 2 | 20.60 (0.80) | 19.37 (0.66) | -1.2 | 17.68 to 21.99 | 18.84, 21.65 | pass |
+| out of 100, gain third 3 | 15.50 (0.70) | 15.16 (0.78) | -0.3 | 13.83 to 16.42 | 12.82, 16.55 | pass |
+| habit | 0.67 (0.03) | 0.67 (0.02) | -0.1 | 0.63 to 0.69 | 0.64, 0.69 | pass |
+| tries third 1 | 0.67 (0.07) | 0.84 (0.03) | +2.3 | 0.72 to 0.82 OUT | 0.78, 0.90 | over two |
+| tries third 2 | 1.81 (0.12) | 1.99 (0.12) | +1.0 | 1.71 to 2.14 | 1.71, 2.24 | pass |
+| tries third 3 | 3.78 (0.17) | 4.14 (0.12) | +1.7 | 3.72 to 4.22 | 3.93, 4.37 | pass |
+
+- *The 38 fitted rows are inputs read back, no proof of the form.* 10th runner: MLB's error is 0, so .15 is added (Claude's default).
+- **614's 37 rows** (round 6 less `hbfw2`, build seeds): none past two errors. **Runs a team-game** -.017 (.042).
+
+**Read, not judged (build seeds):** **third:** tries 1.80 of 100 chances (MLB 1.74), its own score table fits; outs of 100 tries **28.1 (MLB 19.1), worse than `hbfw2`'s 25.3**, with two out 29.1 (MLB 12.3). First and third: tried 8.8 (MLB 10.1), out 20.6 (MLB 8.4). Speed fifths, second: only the second fifth is past two errors, 4.8 for 3.9. Runners of 60 chances, 10th, 50th, 90th: .8, 5.7, 19.4 (MLB .5, 5.4, 19.0; `hbfw2` 1.2, 5.8, 14.9). Clubs 5.1, 7.7, 11.0 (MLB 5.2, 7.8, 11.3). A season: second 2,920 steals, 754 caught (MLB 3,014, 836); third 378, 149 (MLB 425, 101).
+
+**What cancels.** Tries of 100 opportunities run 7 to 25 over MLB in every speed third while tries of 100 chances are level: `green` can turn the slope, the tables hold the level, and both can't be met. Part of it is what is counted: MLB's opportunities hold throws to first and ours don't (661's hand-off). The slope itself still reads a little flat at the slow end.
+
+### Told and got (build seeds only; none is settled)
+1. Spread between 4.5 and 8: 7.0, inside. 2. Outs in all within two errors: 20.5, 1.2 off, but only because luck went down. 3. A foot -1.5 to -3.5: **-7.2, wrong**: it doesn't follow from the first. 4. Lead under 35 of 100: 14, right. 5. 614's rows pass, runs under .03: right so far. 6. A sheet: told no.
+
+### Claude's defaults
+Luck by least squares on the three thirds, not by their gap (the gap broke the level). `feet` moved to .435, as the brief allows. `min` left alone: `green` could do it. Rule at three past two. Three rows a season's runners give are read with the larger of their own error and the seasons'.
+
+### Not verified
+The verdict. The arm's exact numbers on any full season. Why third's outs rose. My first round 2 began before its arm file existed and was playing with no levers; I stopped it, cleared it and played it again before anything was read.
+
+**My context at the end:** about 190,000 by my own estimate (over the brief's 150,000 before the play, so I stopped there).
+
+### 662a. Ruling on 662 (the steal, who tries: the runner's side): **accepted as built and fitted; the judged seeds are NOT to be played (679 to 682 stay unspent). Who tries now reads like MLB (the habit .67 for .67; the lead explains 14 of 100 of it for 17, ours was 91; runners 10th, 50th, 90th .2, 1.5, 5.5 tries of 100 for 0, 1.4, 4.9). What a foot is worth does not: 7.2 men caught of 100 for 2.5 (error 1.0), and no lever on the runner's side moves it. My remedy, more luck on a try, was wrong** (the architect, Dec 29, 2026)
+- **Merged by squash** (one conflict in `state.md`, both sides kept; no markers; no names; nothing in `js/`, `tools/tests`, `docs/plan.md`). The session stopped before the judged seeds as told (context about 190,000: over the line; it handed off cleanly).
+- **Replayed by me:** the four patched files hash as reported; `gametest 1000 7` gives `7aa3cff8` (off), `39096a04` (`hbfw2`), `dab3db07` (`when`), `2dae6f0f` (the arm `who`), all checks passed.
+- **Why no play:** the arm is told to miss by 4.3 errors on the row that matters, on four build seasons that agree (-7.19 to -7.39). Playing judged seasons to hear it again spends them for nothing.
+- **Told and got (the brief), mine: 4 of 5, and the one wrong is the one that mattered.** Spread in men caught 4.5 to 8: 7.0, right. Outs of 100 tries within two errors: 20.5 for 21.7, right, and the overturn I named did happen when luck was raised (24.9, then 30.9). **A lasting foot -1.5 to -3.5: wrong, -7.2.** Lead and gain under 35 of 100 of the habit: 14, right. 614's rows and runs (-.017): right. A sheet: no.
+- **What stands (measured on build seasons; no verdict):** the habit as the steal's own hidden draw (`CPU.steal.habit` .62) and `STEAL.feet` .435 do their work; third's own score table fits. The widened rule (three of 32 unfitted rows past two errors, none past three: a right model passes 94 of 100) is accepted for the next candidate.
+- **What cancels:** outs of 100 tries are right in all (20.5) while the slow third by gain is out too often (28.2 for 24.8) and a foot is too dear; third base got worse (28.1 out of 100 tries for 19.1; `hbfw2` 25.3; with two out 29.1 for 12.3).
+- 🚩 **The reading, reasoned, not measured.** On the same tries a foot at release is worth 1.8 times as much in ours as in MLB (661: -.370 and -.203 in log odds). In a race, that ratio is the race's own spread in seconds: ours is one number (`STEAL.sd` .12 s with `BALL.playSd`), every pitcher has one delivery (1.05 s) and every throw is alike. MLB's race has the pitcher's own time (the new rating Hold: its spread is measured in feet, 661), the pitch thrown, the catcher's own time and each throw's place. **If that is right, the foot's worth is the defense's side to mend, with the level moved beside the spread, and not the runner's.** *What would overturn it: MLB's outs changing as steeply for a tenth of a second of the catcher's time as ours do (then MLB's race isn't wider, and a foot of gain isn't the margin we take it for).*
+- **Ruled.** (1) No second arm on the runner's side. (2) **Step 7b2u5, a paper, is Hold's paper and the race's together:** Hold's ties to the pitcher's hand and other measures (the owner's test, 661e); MLB's outs for a tenth of a second of the catcher's time and for a foot the pitcher allows; ours the same; and, worked on seasons already played (`emu662.py`), what luck, level and misjudgment together would make a foot worth MLB's. (3) Then one candidate for the runner's side and the pitcher's together. (4) Seeds: 675 to 678 are the build's and may be replayed; unplayed from 679.

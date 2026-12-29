@@ -1,0 +1,9 @@
+# Hand-off from 7b2u4 (Dec 29, 2026): the steal, who tries. Built, fitted, proved; THE JUDGED SEEDS 679 TO 682 ARE NOT PLAYED (context over 150,000). Report: `state.md` 662
+Told on the build seeds: **no sheet** (a lasting foot, past three errors). Whether the play is still wanted is the architect's to say. Nothing under `/root/w` survives the machine; `pip install scipy pandas`.
+1. **Copies:** `sh copy662.sh /root/w/p662 /root/w/r662c` prints four hashes: `manager.js` b42b42b5bc44c641, `tune.js` 188da2ac952431aa, `ball.js` 40454864b99a6f3c, `ratings.js` eba96f9d7b263525. `sh prove662.sh /root/w/p662 arms/who.json`: levers off `7aa3cff8`, `hbfw2` `39096a04`, `when` `dab3db07`; the arm `2dae6f0f` (seed 8 `b64df742`), all checks passed.
+2. **MLB:** nothing to fetch: `out/mlbwho.json` and 659's and 661's printed rows (`lib662.py` reads them). But `lib662.py` loads `lib661.py`, which opens `/root/w/sprint-2024.csv` to `-2026.csv` on import: fetch those three (Savant's sprint speed page, `../r24-07b2r8/HANDOFF.md` step 3, one at a time; they hold names).
+3. **The verdict:** `sh judge662.sh play /root/w/j662 /root/w/r662c 679 680 681 682` (eight seasons, about 5 minutes, in the background); commit and push `out/hashes.txt`; `sh judge662.sh read` with the same words (under a minute); `out/read.txt`. Proved end to end on build seeds with round 6 (`out/build-r6.txt`). The rule: `rule662.json`; told: `told662.json`.
+4. **The fit:** `rounds.sh DIR REC FROM 675 676 677 678`; `arms/lN.json` are the levers, `rN.json` the arms, `who.json` = `r7.json`. `emu662.py` and `luck662.py` work out any luck, feet or `min` on seasons already played, in seconds.
+## Traps
+- Never start a round before its arm file exists: 7b2u2's `play659.sh` then plays with no lever at all, and says nothing. `play662.sh` stops.
+- `STEAL.feet` doesn't make a foot worth less; it only makes runners differ by fewer feet.

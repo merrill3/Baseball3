@@ -1,0 +1,67 @@
+614's 37 rows as 659a set them (four past two, none past three): a lever that does nothing passes 84.0 of 100 (16 build seasons)
+
+A MODEL THAT IS RIGHT (20000 draws of four from 16 build seasons)
+  the 32 rows not fitted: past two errors, 0 1 2 3 4 5 or more: 42.1 33.6 15.6 5.7 1.8 1.2 of 100; any past three 3.6, two or more past three 0.2
+  the 38 fitted: past two, more than 3: 0.6; any past three 0.2
+   not fitted: 1 past two, 0 past three allowed: these two parts pass 74.3, with 614's 62.4
+   not fitted: 1 past two, 1 past three allowed: these two parts pass 75.6, with 614's 63.5 
+   not fitted: 1 past two, 2 past three allowed: these two parts pass 75.6, with 614's 63.5 
+   not fitted: 2 past two, 0 past three allowed: these two parts pass 88.7, with 614's 74.5 
+   not fitted: 2 past two, 1 past three allowed: these two parts pass 91.1, with 614's 76.5 
+   not fitted: 2 past two, 2 past three allowed: these two parts pass 91.1, with 614's 76.6 
+   not fitted: 3 past two, 0 past three allowed: these two parts pass 93.8, with 614's 78.8  <- the rule
+   not fitted: 3 past two, 1 past three allowed: these two parts pass 96.6, with 614's 81.2 
+   not fitted: 3 past two, 2 past three allowed: these two parts pass 96.7, with 614's 81.3 
+   not fitted: 4 past two, 0 past three allowed: these two parts pass 95.1, with 614's 79.9 
+   not fitted: 4 past two, 1 past three allowed: these two parts pass 98.3, with 614's 82.6 
+   not fitted: 4 past two, 2 past three allowed: these two parts pass 98.4, with 614's 82.7 
+   not fitted: 5 past two, 0 past three allowed: these two parts pass 95.7, with 614's 80.4 
+   not fitted: 5 past two, 1 past three allowed: these two parts pass 99.0, with 614's 83.2 
+   not fitted: 5 past two, 2 past three allowed: these two parts pass 99.1, with 614's 83.2 
+   not fitted: 6 past two, 0 past three allowed: these two parts pass 95.8, with 614's 80.5 
+   not fitted: 6 past two, 1 past three allowed: these two parts pass 99.2, with 614's 83.3 
+   not fitted: 6 past two, 2 past three allowed: these two parts pass 99.3, with 614's 83.4 
+
+LEVERS THAT DO NOTHING (`when` as 661 read it) (20000 draws of four from 16 build seasons)
+  the 32 rows not fitted: past two errors, 0 1 2 3 4 5 or more: 0.0 0.0 0.0 0.6 10.1 89.3 of 100; any past three 100.0, two or more past three 100.0
+  the 38 fitted: past two, more than 3: 100.0; any past three 100.0
+   not fitted: 1 past two, 0 past three allowed: these two parts pass 0.0, with 614's 0.0
+   not fitted: 1 past two, 1 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 1 past two, 2 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 2 past two, 0 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 2 past two, 1 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 2 past two, 2 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 3 past two, 0 past three allowed: these two parts pass 0.0, with 614's 0.0  <- the rule
+   not fitted: 3 past two, 1 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 3 past two, 2 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 4 past two, 0 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 4 past two, 1 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 4 past two, 2 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 5 past two, 0 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 5 past two, 1 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 5 past two, 2 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 6 past two, 0 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 6 past two, 1 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 6 past two, 2 past three allowed: these two parts pass 0.0, with 614's 0.0 
+
+THE SAME, its fitted rows forgiven (20000 draws of four from 16 build seasons)
+  the 32 rows not fitted: past two errors, 0 1 2 3 4 5 or more: 0.0 0.0 0.0 0.7 9.9 89.4 of 100; any past three 100.0, two or more past three 100.0
+  the 38 fitted: past two, more than 3: 0.6; any past three 0.2
+   not fitted: 1 past two, 0 past three allowed: these two parts pass 0.0, with 614's 0.0
+   not fitted: 1 past two, 1 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 1 past two, 2 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 2 past two, 0 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 2 past two, 1 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 2 past two, 2 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 3 past two, 0 past three allowed: these two parts pass 0.0, with 614's 0.0  <- the rule
+   not fitted: 3 past two, 1 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 3 past two, 2 past three allowed: these two parts pass 0.7, with 614's 0.6 
+   not fitted: 4 past two, 0 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 4 past two, 1 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 4 past two, 2 past three allowed: these two parts pass 5.2, with 614's 4.4 
+   not fitted: 5 past two, 0 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 5 past two, 1 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 5 past two, 2 past three allowed: these two parts pass 13.6, with 614's 11.4 
+   not fitted: 6 past two, 0 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 6 past two, 1 past three allowed: these two parts pass 0.0, with 614's 0.0 
+   not fitted: 6 past two, 2 past three allowed: these two parts pass 19.4, with 614's 16.3 
