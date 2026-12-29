@@ -29,3 +29,6 @@ Brief: `docs/overhaul/r24/07b2s-runner-going-with-the-pitch.md`. Known beforehan
 
 So: **I expect the architect's reading to be right about what happens and wrong about the size: about a sixth of the row.** 4 in 5 that going explains under a third.
 **What is left (part 4), guessed:** the slow roller most, the first baseman's own bag second (with a man on first alone, about 2 of 100 chances each); the infield back late little (under .5); the lead little.
+
+## Told for part 4 (written after parts 1 to 3 were read, and after I had looked at the codes' own counts and at `../r24-07b2q/out/beside2.txt`; so not told from nothing)
+With a man on first alone and nobody going, MLB is 6 of 100 chances under ours on "a runner only". I expect it to be mostly double plays our relay doesn't finish (3), then the batter taken at first though second was open (2.5), spread over every fielder and speed and not only slow rollers. First baseman's own bag first and then second for two: about 1 of 100 chances. Infield back late with a lead: under .3. A foot of the runner's lead: under 1 of 100.

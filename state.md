@@ -34665,3 +34665,154 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
   2. **7b2f10 (running) is told of point 3,** so its count of what a reached ball becomes can be read by the batter's speed where it costs nothing.
   3. **The ground ball now has four papers that each end "no single lever":** the chop (648), the reach and the glove (651c), who has it and the batter's speed (652), and 654 to come. **When 654 and outside answer 23 are in, I write one plan for the ground ball as a whole** (what is measured, what is missing, what would be built together and how it would be judged), **and bring it to the owner: a new try at the infield in `js/` is theirs to allow.** Nothing more is dispatched on the infield until then, but 654.
   4. Third base's place by the batter's speed and side is measured and ready; it waits for that plan (alone, with `adapt` at .7, it makes third worse).
+
+## 653. Step 7b2s: the runner going with the pitch, and what a grounder becomes behind it (paper). **MLB's man on first is going on 3.3 of 100 balls put in play. When he goes, the force is gone, as the architect read it: "a runner only" falls from 22.0 to 2.1 of 100. But he goes too seldom to matter much: at most .9 of the 6.0, about a seventh. About 5 are left, with a man on first alone mostly as double plays not finished and batters not taken at first** (Dec 29, 2026; `claude/r24-07b2s`; nothing in `js/`; no candidate, no seeds; `tools/lib/audit/r24-07b2s/`, told first in `plan.md`)
+
+**For the architect, first**
+1. **The reading is right about what happens and too large about the size.** First alone: 1.25 (.04) of 7.0. All chances: .87 (.03) of 6.0. To close the row he would have to go on 24 of 100 chances; MLB's go on 3.5.
+2. **.87 is a ceiling.** Our runners already go on steals. Reckoned from our steals of second (2,586 for 3,006), what we lack is worth about **.4 of the 6.0** (.6 of the 7.0 with first alone).
+3. **The full count is most of what we lack:** a third of MLB's going chances (34 of 100). Under two out ours sends nobody there but a stealer.
+4. **MLB hardly plays the hit-and-run as a call.** With the man going, not a full count, batters swing *less* than usual (42.9 for 49.1 of 100). The record shows no surplus of swings.
+5. **What is left, first alone:** the third baseman's double plays not finished (-2.2 of 100 chances), the batter taken at first though second was open (-3.5), and first base's own bag first, then the runner (1.3; our code can't make that play).
+6. 🚩 **Older committed files hold play text with players' names** (`r24-07b2q/out/left.txt` and about seven more; listed in this folder's `HANDOFF.md`). I changed none of them. *Yours to rule on.*
+
+### 1. How often he goes (man on first, under two out; 2024 to 2026)
+*The mark: Retrosheet's `>`, "runner going on the pitch" (its event-file page, read through a search's summary; the site itself is refused here). All three years have pitch strings. It names no runner: with a man on second it may be that man's. 394,184 pitches; 69,503 balls in play, bunts out.*
+
+| Of 100 | Pitches | Balls in play | In play by year |
+|---|---|---|---|
+| **All** | 3.02 (.03) | **3.28 (.07)** | 3.5 3.2 3.1 |
+| First alone | 3.91 | 4.42 (.10) | 4.6 4.3 4.3 |
+| First and second; first and third; full | .70; 4.19; .02 | .53; 3.92; .06 | |
+| None out; one out | 2.77; 3.19 | 3.14; 3.38 | |
+| **Full count** | 17.7 | **18.1 (.5)** | 21.6 16.1 16.8 |
+| ... first alone, none out; one out | 23.0; 26.2 | 23.4; 26.1 | 30 22 19; 30 23 26 |
+| Any other count | 2.38 | 2.19 (.06) | 2.3 2.2 2.1 |
+| Runner's speed by fifths, slow to fast | .9 1.9 2.8 4.1 5.7 | 1.0 2.3 3.5 4.3 5.7 | |
+| ... full count, one out | 8 17 20 22 26 | 8 17 22 21 26 | |
+| Innings 1 to 3; 4 to 6; 7 to 9 | 3.4 3.0 2.6 | 4.0 3.4 2.4 | |
+| Behind by 4 or more; level; ahead by 4 or more | .7 3.8 2.6 | .9 4.4 2.6 | |
+
+**Spread, 10th 50th 90th** (in play; beside it what chance alone gives)
+
+| | Seen | Chance alone | One sd beneath the noise |
+|---|---|---|---|
+| Clubs | 2.3 3.0 4.9 | 2.8 3.3 3.7 | .9 |
+| Clubs, full count, one out | 10 18 29 | 14 18 23 | 5.6 |
+| Runner-seasons, 40 balls or more | 0 2.4 7.5 | 0 2.9 6.1 | 2.3 |
+| Runner-seasons, by pitches (150 or more) | .3 2.3 6.6 | 1.8 2.9 4.3 | 2.5 |
+
+*Clubs keep it from year to year (.57, .59).*
+
+- **The mark is nearly whole.** On a swing and miss a going man shows up in the codes anyway (stolen or caught). There he goes on 2.08 of 100, on fouls 2.13, in play 2.19; on full counts with one out, first alone, 25.9, 26.5, 26.1. *If scorers missed men going on balls that were hit, the last two would be lower.* The mark is on 98.5 of 100 steals of second; parks 97 to 99.5.
+- *So 644's doubt (the true full-count share is higher than the mark) finds no support.*
+- **Steal or hit-and-run: the record can't name either on one play.** Swings called for are between none and 43 of 100 goes (every swing). The floor is above none only at 0-2 (7) and 1-2 (5).
+
+### 2. What a grounder becomes behind him
+*614's chances and outcomes, word for word: 29,301 chances. **Six were lost** in joining Savant to Retrosheet (by game, half and order of the ball in play, a stricter key than batter alone; bases and outs must agree). So 614's "under 10 degrees" is used on both, and Retrosheet's own ground ball isn't needed.*
+
+| Of 100 chances | Share going | | Double play | A runner only | The batter only | Hit | Error | Choice with an error |
+|---|---|---|---|---|---|---|---|---|
+| **All** | 3.51 (.11) | not | 32.6 | 22.0 | 14.2 | 28.2 | .6 | 2.4 |
+| | | **going [1,028]** | **6.8** (.8) | **2.1** (.4) | **52.1** (1.6) | **36.3** (1.5) | 2.0 | .6 |
+| | | *like for like* | -26.6 (.9) | -18.7 (.6) | +37.2 (1.5) | **+8.5 (1.3)** | +1.4 (.5) | -1.7 (.2) |
+| **First alone** | 4.78 (.16) | not | 33.9 | 20.6 | 14.1 | 28.5 | .6 | 2.2 |
+| | | going [898] | 6.9 | .4 | 54.0 | 36.1 | 2.2 | .3 |
+| First and third | 3.92 (.39) | not | 27.5 | 28.0 | 13.1 | 28.0 | .7 | 2.7 |
+| | | going [95] | 5.3 | 16.8 (3.9) | 38.9 | 35.8 | 1.1 | 2.1 |
+| First and second | .58 (.10) | going [35] | 8.6 | 5.7 | 40.0 | 42.9 | 0 | 2.9 |
+
+- **Like for like:** the same men on, outs, speed off the bat, launch, direction, batter's and runner's speed. *A fit on the plays with nobody going, not a measurement.*
+- **Years agree:** a runner only 3.4, .6, 2.3; the batter only 50, 51, 56. Full count and other counts agree too.
+- **The extra hits come where a middle infielder has left:** the hole between first and second +19.2 (3.4), second base's place +12.1 (4.5), short's +9.3 (3.4); up the middle none (-.3, 4.3).
+- **23 of his 62 double plays, first alone, are low liners caught,** the runner doubled off.
+
+### 3. How much of the row it explains
+
+| Of 100 chances | Double play | **A runner only** | The batter only | Hit |
+|---|---|---|---|---|
+| **All.** Ours (614) | 31.0 | 27.3 | 11.6 | 28.5 |
+| MLB; MLB with nobody going | 31.7; 32.6 | 21.3; 22.0 | 15.5; 14.2 | 28.4; 28.2 |
+| (a) ours with MLB's share going, as the brief says | 30.2 | **26.5: -.87 (.03)** | 13.0 | 28.7 |
+| (b) with the like-for-like difference instead | 30.1 | -.68 | 12.9 | 28.8 |
+| (c) if half again as many went | 29.8 | -1.30 | 13.7 | 28.8 |
+| **First alone.** Ours | 30.8 | 26.6 | 11.7 | 29.3 |
+| MLB; nobody going | 32.6; 33.9 | 19.6; 20.6 | 16.0; 14.1 | 28.9; 28.5 |
+| (a) | 29.7 | **25.3: -1.25 (.04)** | 13.7 | 29.6 |
+
+- **The error in brackets is MLB's share and outcomes only.** The row itself is 6.0 with about .5 (ours .4, MLB's .3).
+- **MLB's own row says the same with no mixing:** going takes .7 off it (22.0 to 21.3).
+- **Left: 5.1 of the 6.0 (5.7 of 7.0, first alone).** It mends more of "the batter only" (1.4 of the 3.9), and **it makes double plays worse by .85.**
+
+### 4. What is left, with a man on first alone and nobody going
+*Per 100 chances. MLB counted. Ours is `hbq` (603 to 606, 623's table), the choice before the clock on hits, put on the scale of chances by a sum of mine. **Reckoned, good to about half a point.** Errors out; balls caught in the air apart.*
+
+| Who had it; speed | A runner only, ours less MLB | Two outs | The batter only |
+|---|---|---|---|
+| Pitcher | 0 | +1.5 | -.2 |
+| First base | +.2 | -.8 | -.9 |
+| Second base | +1.2 | 0 | -.9 |
+| **Third base** | **+2.8** | **-2.2** | -.8 |
+| Short | +2.2 | -.7 | -.2 |
+| Under 70 mph; 70 to 85 | +1.9; +2.0 | -.5; -1.4 | -.8; **-1.7** |
+| 85 to 95; 95 up | +1.6; +.6 | +.4; -.8 | -.8; -.2 |
+
+| Asked | MLB, of 100 chances | Does ours have it? |
+|---|---|---|
+| Slow roller (under 70 mph), the batter only | 5.2 | **Yes, about .8 short** (4.5) |
+| First baseman alone on his own bag | 2.0 | **Yes;** all his balls together are .9 short |
+| **First baseman takes first, then the runner at second** | 1.3 (.1) | **No.** After first, `groundBall` never throws on |
+| Infield back, 7th on, ahead by 2 or more (13 of 100 chances) | a runner only +.2 (.9) | No depth by score; **worth nothing here** |
+| A foot more of lead (Savant, by runner) | a runner only -.5 (.2 to .3) | Leads yes, matched in 550; **a foot would be .5** |
+| A low liner caught, the batter only | 1.6 | Yes |
+
+- **The turn:** two outs of 100 throws to second, third base 40 for MLB's 59, short 59 for 69, second base 55 for 59; the pitcher 78 for 64. *623 listed the third baseman's for the double plays' own step; here it is about a third of what is left.*
+- **MLB takes the batter at first on 15 of 100 balls where 623 reckoned over .4 s to spare at second; ours on about 4.** Going explains the full count's surplus (29 for 14), not the 14. *A ball not cleanly picked up, with no error given, would do it, and our game has none. A guess: no record we have marks one.*
+
+### 5. Our game, read from the code
+- **A runner goes in two ways.** `CPU.steal`, asked before each pitch: at the judged chance of being safe, up to 6.7 of 100 pitches times his speed. It reads outs, **not the count, the inning or the score** (MLB: .7 of 100 pitches when four or more behind, 3.8 level). And `BALL.fullGo`: forced runners on a full count **with two out only.**
+- **No hit-and-run; the batter doesn't know the man is going.**
+- **`groundBall` with a man going:** he runs from the pitch (about 33 ft from first at contact, by the code's numbers), so the throw to second has no margin and the play goes to first by itself. **The force part already works.**
+- **What it lacks behind him:** the infield stands where it stood (`defense` never looks at the steal), so no hole opens: MLB's +8.5 hits are missing. *How often ours does each wasn't counted: nothing was played.*
+
+### 6. What cancels
+1. **Going mends "the batter only" and hurts double plays:** +1.43 and -.85 of 100 chances. Our double plays are level (31.0 for 31.7) with nobody going on the full count: **beside MLB with nobody going they are 1.6 short, not .7; first alone 3.1, not 1.8.**
+2. **First alone against first and third in double plays:** -3.1 and +3.6 with nobody going (614: -1.8, +4.5). Going explains neither.
+3. **A steal not tried against a hit-and-run not called:** they don't cancel, both are too few goes. About 1.5 of 100 chances: .3 steals, 1.2 the full count.
+4. **Pitcher against third base:** the pitcher's double plays +1.5 hide much of third's -2.2.
+5. **Hits are level (28.6 for 28.4) without the holes a going man opens:** they would add .3.
+
+### 7. The verdict: what a build would need
+
+| Need | State |
+|---|---|
+| Full count under two out, by outs, men on, runner's speed | **Measured** (23 and 26 of 100, first alone; 8 to 26 by speed) |
+| The club's habit there | **Measured** (one sd 5.6 to 5.8 of 100; all goes in play keep .57, .59) |
+| Other counts: the steal, by score and inning | **Measured;** ours reads neither |
+| The hit-and-run as a call | **Not needed by this record** (floor none) |
+| The force gone, the throw to first | **In the code** |
+| Which middle infielder leaves, how far | **Missing.** Only the hits by direction are measured (a fit) |
+| Whether the batter protects | **Bounded:** he swings less, not more |
+
+**My advice:** the full count with none or one out belongs in the running game's step for its own sake, with the infielder who leaves. **Don't expect it to mend the row;** the third baseman's turn and the first baseman's second throw are nearer to it.
+
+### Told and got
+- **Inside:** pitches 3.0 (told 3.5); chances 3.5 (5; the range's floor); full count, one out 26 (25); clubs; the batter only 52 (45); double play 7 (8); the row -.87 (-1.0, range .6 to 1.6); under a third: yes; lead and infield back: small.
+- **Outside:** balls in play 3.3 (floor 3.5); none out, full count, 23 (5 to 20); a runner only 2.1 (3 to 11); hits +8.5 (-1 to +7). **The mark misses nothing I can find;** I had told -1.4 for that.
+- **Wrong:** the slow roller isn't what is left.
+- *Part 4's own told lines were written after I had seen the codes' counts and 623's table. `hole.py` was written after part 2 was read.*
+
+### Decisions (Claude's defaults)
+- **Joined by order in the half, not by batter.** *Why: it loses 6 plays of 29,301.*
+- **Bunts out of balls in play; pickoffs, automatic balls and strikes out of pitches.** *Why: nobody hits on those.*
+- **The going outcomes of all men on are used for first and second.** *Why: 35 plays of its own.*
+- **Our share of goes taken from steals of second.** *Why: no season was played.*
+
+### Not verified
+- That Retrosheet's words are exactly those quoted: seen through a search, not on the page.
+- Ours in section 4 is a different arm from the verdict's (its totals agree within a point) and a sum, not a count.
+- That our going runner's outcomes match MLB's; the .4 leans on it.
+- `tools/test.js`, `gametest` and the page weren't run: `js/` is untouched.
+
+**The session's context at the end: about 250,000 tokens** (245,000 before this report was written). **To test it:** `HANDOFF.md` in the folder (about ten minutes). **Next:** the architect's ruling. **Branch:** `claude/r24-07b2s`; none of the five docs changed, so no sync is needed.
+*(The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".)*
