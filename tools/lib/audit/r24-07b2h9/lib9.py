@@ -5,7 +5,7 @@ import sys,numpy as np,pandas as pd; from sklearn.ensemble import HistGradientBo
 OC='i code who t x yy tb r sx sy ft s ix iy go foul dive how bases d x3 y3 x4 y4 x5 y5 x6 y6'.split()+['%s%s'%(a,p) for p in 'PC1234' for a in ('t','x','y')]   # t1 x1 y1: first base; 2 second; 3 third; 4 short
 YS=(2024,2025,2026); PN={1:'P',2:'C',3:'1B',4:'2B',5:'3B',6:'SS'}; Q=pd.read_pickle('/root/w/q9.pkl'); Q['f1']=(Q.b%2)*1
 XC=['ev','la','q','R','f1','outs']
-def real(y=YS): d=Q[Q.y.isin(y)&Q.v.notna()&(Q.pos_>0)].copy(); d['pos']=d.pos_; d['err']=(d.err>0)*1; d['x'],d['yy']=np.where(d.trk,d.tx,d.wx),np.where(d.trk,d.ty,d.wy); return d
+def real(y=YS): d=Q[Q.y.isin(y)&Q.v.notna()&(Q.pos_>0)].copy(); d['pos']=np.where(d.off&(os.environ.get('NAMED')!='1'),8,d.pos_).astype(int); d['err']=(d.err>0)*1; d['x'],d['yy']=np.where(d.trk,d.tx,d.wx),np.where(d.trk,d.ty,d.wy); return d
 def toss(n,y=YS,T=os.environ.get('T','/root/w/t9')):   # the bench: foul balls left out; outs as the bench dealt them
     o=pd.DataFrame(np.fromfile('%s/%s.f32'%(T,n),'f4').reshape(-1,46).astype('f8'),columns=OC); j=o.i.astype(int).values
     for c in 'y ev la q R batter v b f1 ab stand'.split(): o[c]=Q[c].values[j]

@@ -34127,7 +34127,7 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
 | Level: hits of 100, all; the infield's | 26.2; 6.0 | 25.7; 6.7 | 25.8 | 25.9 |
 
 *"One kind of ball": the hit's chance from exit speed, launch, direction, side, man on first and outs is taken out first, fitted on other batters. Our played seasons (631 to 634, replayed) say .35 (.06), so the bench is a fair stand-in.*
-*What the counts hold: MLB's infield hits come from `hit_location`, the first man to touch the ball. Those that went off a glove to an outfielder are moved to the outfield, as ours counts them: 9.9 of 1,000 balls by the play's text (649d had 8.5; I can't explain the gap). A fielder's choice with an error is an error on both sides. Errors aren't hits.*
+*What the counts hold: MLB's infield hits come from `hit_location`, the first man to touch the ball. Those that went off a glove to an outfielder are moved to the outfield, as ours counts them: 9.9 of 1,000 balls by the play's text (651c counts 9.6 on nearly the same balls; 649d's 8.5 was an older cut). A fielder's choice with an error is an error on both sides. Errors aren't hits.*
 
 **Three things to know first**
 1. 🚩 **`adapt` .7 no longer stands.** Session 20 sized it on infield hits of balls in play: MLB .34 a ft/s, the engine of that day 1.2 with no `adapt`. Read again today: MLB **.53 (.03)**, ours **.18**, and with `adapt` at 0 only **.46**. The engine underneath changed; the number stayed.
@@ -34232,6 +34232,8 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
 - Off-glove hits moved to the outfield on MLB's side, so both sides count alike.
 - Extra levers beyond the brief (`playSd`, `keep`, third's place, quicker release), told before each was read: `adapt` alone left a question open.
 - Seeds 631 to 634 replayed because the kept rows lack the batter's speed. No new seed opened.
+
+**Corrected after the report** (the architect's note, 651c): the tables by fielder first gave MLB's off-glove balls to the man who touched them, while their hits were already the outfield's. Read again with every ball given to who ended with it, both sides (`one-ended.txt`, `who-ended.txt`, `gap-ended.txt`): slopes by fielder move .04 at most, levels .1, shares of chops under 80 mph .1, the wait not at all. **No finding changes.** The tables above keep the first reading. Ours loses 17.6 of 1,000 low balls past a glove to an outfielder, MLB 9.6 (651c's count, not mine).
 
 **Not verified**
 - 🚩 **The .95 s wait is read through our fielders' legs and starts.** If those are off, so is it.

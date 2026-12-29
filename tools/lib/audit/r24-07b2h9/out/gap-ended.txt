@@ -1,0 +1,33 @@
+starts {(3, 'R', 0): (np.float64(56.0), np.float64(99.0)), (3, 'R', 1): (np.float64(57.0), np.float64(67.0)), (3, 'R', 2): (np.float64(55.0), np.float64(93.0)), (3, 'L', 0): (np.float64(77.0), np.float64(98.0)), (3, 'L', 1): (np.float64(59.0), np.float64(67.0)), (3, 'L', 2): (np.float64(72.0), np.float64(92.0)), (5, 'R', 0): (np.float64(-73.0), np.float64(98.0)), (5, 'R', 1): (np.float64(-71.0), np.float64(95.0)), (5, 'R', 2): (np.float64(-70.0), np.float64(94.0)), (5, 'L', 0): (np.float64(-50.0), np.float64(113.0)), (5, 'L', 1): (np.float64(-49.0), np.float64(111.0)), (5, 'L', 2): (np.float64(-56.0), np.float64(95.0))}
+
+## MLB
+  third takes it from the pitcher 30-60 mph: half and half where he is 1.24 s (0.02) later by legs; width 0.30; n 2391; by year 1.21 1.26 1.27 | share by seconds later (<-1, -1 to -.5, -.5 to 0, 0-.5, .5-1, 1-1.5, 1.5-2, 2 up): 100 99 98 96 79 54 17 1
+  third takes it from the pitcher 60-80 mph: half and half where he is 1.28 s (0.02) later by legs; width 0.29; n 4233; by year 1.28 1.26 1.31 | share by seconds later (<-1, -1 to -.5, -.5 to 0, 0-.5, .5-1, 1-1.5, 1.5-2, 2 up): 100 100 99 97 89 52 14 3
+  first takes it from the pitcher 30-60 mph: half and half where he is 0.27 s (0.03) later by legs; width 0.41; n 2463; by year 0.37 0.24 0.24 | share by seconds later (<-1, -1 to -.5, -.5 to 0, 0-.5, .5-1, 1-1.5, 1.5-2, 2 up): 99 92 76 41 29 10 2 0
+  first takes it from the pitcher 60-80 mph: half and half where he is 0.14 s (0.03) later by legs; width 0.40; n 3818; by year 0.12 0.12 0.19 | share by seconds later (<-1, -1 to -.5, -.5 to 0, 0-.5, .5-1, 1-1.5, 1.5-2, 2 up): 99 92 69 44 13 5 2 1
+  catcher takes it from the pitcher 30-60 mph: half and half where he is -0.73 s (0.03) later by legs; width 0.36; n 3745; by year -0.75 -0.74 -0.70 | share by seconds later (<-1, -1 to -.5, -.5 to 0, 0-.5, .5-1, 1-1.5, 1.5-2, 2 up): 90 59 14 6 1 0 0 0
+  catcher takes it from the pitcher 60-80 mph: half and half where he is -0.91 s (0.08) later by legs; width 0.45; n 3805; by year -0.67 -1.09 -1.00 | share by seconds later (<-1, -1 to -.5, -.5 to 0, 0-.5, .5-1, 1-1.5, 1.5-2, 2 up): 74 68 11 6 2 0 0 0
+
+## MLB, 30-80 mph: by the pitcher's hand (a right-hander falls off toward first, a left-hander toward third), batter's side, batter's speed, men on, outs
+  third, right-handed pitcher: 1.34 (0.02) n 4506 by year 1.29 1.35 1.36
+  third, left-handed: 1.13 (0.03) n 2118 by year 1.15 1.06 1.17
+  third, right-handed batter: 1.31 (0.02) n 4926 by year 1.30 1.30 1.33
+  third, left-handed: 1.16 (0.03) n 1698 by year 1.09 1.14 1.22
+  third, batter under 27 ft/s: 1.24 (0.02) n 2242 by year 1.20 1.25 1.29
+  third, 27 to 28.5: 1.27 (0.02) n 2679 by year 1.27 1.24 1.29
+  third, 28.5 up: 1.31 (0.02) n 1703 by year 1.30 1.31 1.34
+  third, nobody on: 1.33 (0.02) n 3709 by year 1.31 1.34 1.34
+  third, first only: 1.32 (0.04) n 1224 by year 1.29 1.27 1.40
+  third, others: 1.10 (0.03) n 1691 by year 1.06 1.09 1.15
+  third, two out: 1.19 (0.03) n 2055 by year 1.11 1.23 1.24
+  first, right-handed pitcher: 0.13 (0.02) n 4653 by year 0.15 0.09 0.15
+  first, left-handed: 0.40 (0.04) n 1628 by year 0.44 0.40 0.39
+  first, right-handed batter: 0.14 (0.03) n 2607 by year 0.15 0.14 0.12
+  first, left-handed: 0.24 (0.02) n 3674 by year 0.28 0.20 0.26
+  first, batter under 27 ft/s: 0.22 (0.04) n 2289 by year 0.35 0.13 0.21
+  first, 27 to 28.5: 0.18 (0.03) n 2638 by year 0.06 0.20 0.26
+  first, 28.5 up: 0.20 (0.05) n 1354 by year 0.29 0.18 0.14
+  first, nobody on: 0.37 (0.03) n 3148 by year 0.40 0.33 0.39
+  first, first only: -0.29 (0.04) n 1411 by year -0.34 -0.30 -0.25
+  first, others: 0.41 (0.03) n 1722 by year 0.46 0.35 0.46
+  first, two out: 0.11 (0.03) n 1942 by year 0.20 0.06 0.09
