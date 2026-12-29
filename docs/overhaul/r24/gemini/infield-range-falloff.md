@@ -17,8 +17,8 @@ WHAT MLB'S DATA SHOWS (ours, counted)
 WHAT OURS DOES
 - With our men scattered as MLB's are, ours lets 18 to 22 of 1,000 too few balls through in all. By distance from the man: within 10 ft about level (1 too few to 3 too many of 1,000), 10 ft and more: 21 to 22 too few.
 - Today's game hides this with a scatter that is too wide (7.5 ft): near the man too many go through (+13 of 1,000), far from him too few (-21), a total of only 6 too few.
-- Three candidates that gave the legs less reach all came out the same way: 14 to 15 of 1,000 too FEW through within 2 degrees of the man's spot, 14 to 24 too MANY past 8 degrees. Level in total, wrong in shape. Third base let 18 to 22 too many through.
-- By exit speed the miss is largest at 90 to 98 mph (37 of 1,000 too few through) and smaller under 80 (12) and over 98 (18).
+- Three candidates that changed the legs all came out the same way: 14 to 15 of 1,000 too FEW through within 2 degrees of the man's spot, 14 to 24 too MANY past 8 degrees. Level in total, wrong in shape. Third base let 18 to 22 too many through.
+- By exit speed the miss is largest at 90 to 98 mph (37 of 1,000 too few through), then 80 to 90 (25), over 98 (18) and under 80 (12).
 - Our men also pick the ball up about 11 ft nearer home plate than MLB's do (middle of where outs are fielded: shortstop 132 ft from home for MLB's 143).
 
 QUESTIONS
