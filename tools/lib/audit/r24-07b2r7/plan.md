@@ -17,7 +17,7 @@
 - From first: the clock (a lone man on first never tags in our game) has no measured ask to second, so it's read in seconds only.
 **Came, part 2:** he goes on 54.3 (1.7) [2nd & 3rd] and 46.7 (1.6) [full] of flies where the lead made it; 1 or 0 where the lead stayed. Right 81 and 71, center 51 and 50, left 25 and 18: *right and left further apart than told.* Depth isn't a rise but a trough: lowest at 290 to 320 ft (34, 27), highest over 350 (86, 81). *Wrong.* One out against none: level at 2nd & 3rd, 9 fewer when full. *Mostly wrong.* Speed 51 to 57 and 41 to 51: *weaker than told.* Score and inning: little, right. Outs 17 of 920 tries: right. **The defense gets him over the lead on 17 of about 1,840 flies: right.** From first behind a man on third 12.2 (1.0), highest on short balls (30 under 260 ft), not deep: *wrong.*
 
-## Part 3, how it is read (`clock.py`; told before it is run)
+## Part 3, how it is read (`behclock.py`; told before it is run)
 His seconds to spare at his base if the throw came straight there (the built clock: `flygeo` with turn .45), and a curve: he goes when seconds + error (sd w) are over his ask. Fitted on the plays: ask a and width w.
 - **Controls:** (1) our own lone men on second: the fitted ask within .03 s of what the game asks; (2) the same with .10 s planted in our goes: comes back within .03; (3) MLB's lone men on second: within .06 of the built ask (it was fitted there, so this is a check of the join).
 - **Told:** behind a lead who goes home he asks .3 s less than a lone man (sign: 8 in 10; size within .15: 4 in 10). At the same seconds at third he goes more the closer the lead's race at home is (6 in 10). With seconds at third and at home both in, field and depth add little: left, center and right told within 6 of 100 each (5 in 10).
@@ -30,3 +30,11 @@ His seconds to spare at his base if the throw came straight there (the built clo
 - **Control 4, before the .48 is used:** a rule planted on our own flies (ask -.27, .48 a second at home, one out -.20), read through noise that gives our lone man MLB's width (.55): (a) the catch moved, (b) seconds nobody saw, his alone. Told: .48 comes back within .08 under both (6 in 10); if not, the planted size that reads .48 is the one to use, and if (a) and (b) ask for sizes more than .15 apart, the size isn't known.
 - **From first,** seconds at second on a throw straight there, the lead's seconds beside: told he asks more than the built .14 s, by .5 s or more (6 in 10); the lead's seconds matter with a man on third (5 in 10).
 - **Our own flies under the rule,** by state, field and outs, where the lead goes: told within 6 of 100 of MLB's in both states, within 10 in each field (5 in 10).
+**Came, part 3b:** control 4 **failed**: .48 planted reads .59 (the catch moved 24 ft) or .18 (seconds unseen); what reads .48 is .31 or .68, further apart than .15. **So .48 isn't used, nor the ask beside it.** That he asks less than a lone man, and goes more on a close race at home, stands as a direction only.
+**From first:** no reading (the fits don't settle; goes hardly follow his seconds: 19 6 7 26 of 100). No number is taken for him.
+
+## Part 3c, the one mend (`cellfit.py`; told before it is run)
+What the reader lacked: MLB's seconds carry noise, so they can't stand in the fit. Mend: MLB's side is counts alone (field x depth x outs, and state), our flies give the exact seconds in each cell, and the rule's three numbers (a: less asked than a lone man; c: ask for each second the lead has to spare; one: more or less with one out) are those that give MLB's counts. His error is the game's (.23).
+- **Control:** the rule planted on half our flies, as many as MLB's (1,832), their depth blurred by 24 ft, read by the other half: a, c and one back within two errors, c within .10, in eight draws' mean. If it fails, part 3 has no size and parts 6 and 7 aren't done.
+- **Told:** passes (6 in 10). c .3 to .7, a -.2 to -.4. Cells fit but for under 260 ft (3 cells of 24 over two errors).
+- Then the three years apart, and 2024-25 read on 2026.

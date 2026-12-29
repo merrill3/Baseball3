@@ -1,4 +1,4 @@
-# 7b2r7 part 3: the runner behind on the built clock: his seconds at his base on a throw straight there, and what he asks.   python3 -W ignore clock.py > out/clock.txt
+# 7b2r7 part 3: the runner behind on the built clock: his seconds at his base on a throw straight there, and what he asks.   python3 -W ignore behclock.py > out/clock.txt
 import sys; sys.path[:0]=['../r24-07b2r6']; import joint
 from joint import *
 import importlib.util as iu; sp=iu.spec_from_file_location('beh','behind.py'); beh=iu.module_from_spec(sp); sp.loader.exec_module(beh)

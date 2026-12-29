@@ -1,5 +1,5 @@
 # 7b2r7 part 3b: does noise bend the rule's numbers; the man on first; the rule on our own flies.   python3 -W ignore noise.py > out/noise.txt
-from clock import *
+from behclock import *
 rg=np.random.default_rng(11); o=ourrows(); lone=o[(o.frm==2)&(o.occ&4==0)].reset_index(drop=True)
 L3=o[(o.frm==3)&o.occ.isin([6,7])]; B=o[(o.frm==2)&o.occ.isin([6,7])].merge(L3[['seed','play','true','est','dare','v','end']].rename(columns={'true':'t4','est':'e4','dare':'d4','v':'vl','end':'endl'}),on=['seed','play']).reset_index(drop=True); B['went']=B.endl!=3; B['made']=B.endl==4; print('our flies, a man on second and one on third: %d; the lead goes on %.1f of 100, makes it %.1f; the one behind moves %d'%(len(B),100*B.went.mean(),100*B.made.mean(),(B.end!=2).sum()))
 MED=1.37; RULE=dict(a=-.27,c=.48,one=-.20,full=.10)
