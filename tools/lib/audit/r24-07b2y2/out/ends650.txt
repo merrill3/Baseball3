@@ -1,0 +1,51 @@
+of 100: bases moved (stays, one, two, ..); [plays]
+F     batter [0.931, 0.067, 0.002] [2020]; man on first [0.0, 0.79, 0.185, 0.025] [747]
+        on 2, forced: [0.0, 0.703, 0.297] [259]
+        on 2, free: [0.214, 0.505, 0.281] [192]
+        on 3, forced: [0.0, 1.0] [90]
+        on 3, free: [0.082, 0.918] [158]
+T1 P  batter [0.569, 0.363, 0.069] [102]; man on first [0.0, 0.32, 0.4, 0.28] [25]
+        on 2, forced: [0.0, 0.286, 0.714] [7]
+        on 2, free: [0.059, 0.412, 0.529] [17]
+        on 3, forced: [0, 0] [0]
+        on 3, free: [0.222, 0.778] [9]
+T1    batter [0.791, 0.204, 0.006] [909]; man on first [0.0, 0.5, 0.462, 0.038] [130]
+        on 2, forced: [0.0, 0.421, 0.579] [38]
+        on 2, free: [0.112, 0.467, 0.421] [107]
+        on 3, forced: [0.0, 1.0] [10]
+        on 3, free: [0.036, 0.964] [56]
+T2    batter [0.787, 0.21, 0.003] [291]; man on first [0.0, 0.527, 0.45, 0.023] [262]
+        on 2, forced: [0.0, 0.446, 0.554] [83]
+        on 2, free: [0.083, 0.5, 0.417] [24]
+        on 3, forced: [0.0, 1.0] [28]
+        on 3, free: [0.0, 1.0] [39]
+C1    batter [0.903, 0.097, 0.0] [165]; man on first [0.0, 0.727, 0.227, 0.045] [22]
+        on 2, forced: [0.0, 0.778, 0.222] [9]
+        on 2, free: [0.0, 0.533, 0.467] [30]
+        on 3, forced: [0.0, 1.0] [2]
+        on 3, free: [0.0, 1.0] [13]
+C2    batter [0.934, 0.066, 0.0] [91]; man on first [0.0, 0.812, 0.188, 0.0] [80]
+        on 2, forced: [0.0, 0.944, 0.056] [18]
+        on 2, free: [0.333, 0.333, 0.333] [9]
+        on 3, forced: [0.0, 1.0] [7]
+        on 3, free: [0.0, 1.0] [18]
+  batter on a throw to first by C: [0.308, 0.692, 0.0] [13]
+  batter on a throw to first by 1B: [0.852, 0.148, 0.0] [61]
+  batter on a throw to first by 2B: [0.802, 0.185, 0.012] [81]
+  batter on a throw to first by 3B: [0.759, 0.231, 0.01] [411]
+  batter on a throw to first by SS: [0.834, 0.166, 0.0] [343]
+
+do they move together? the man on first took two or more, and the batter took second (of 100): together, and as it would be if apart, and if one draw ruled both
+  F            [488] one 20.9 other 5.7 together 5.7  apart 1.2  one draw 5.7
+      man on second home, batter to second: 29.0 8.9 together 8.6 apart 2.6 one draw 8.9
+  T to first   [110] one 51.8 other 28.2 together 28.2  apart 14.6  one draw 28.2
+      man on second home, batter to second: 47.9 29.0 together 23.7 apart 13.9 one draw 29.0
+  T to second  [179] one 50.3 other 21.2 together 21.2  apart 10.7  one draw 21.2
+      man on second home, batter to second: 52.3 18.7 together 17.8 apart 9.8 one draw 18.7
+
+throws to third and home of 1,000: the first out made there by a throw (force or tag), or lost
+  to 3: outs 262, wild 26, catch missed 5: wild 88.7, missed 17.1; by year wild 133 43 84; by who {'P': (9, 79), 'C': (0, 5), '1B': (3, 8), '2B': (2, 8), '3B': (3, 14), 'SS': (9, 179)}
+  to 4: outs 883, wild 28, catch missed 13: wild 30.3, missed 14.1; by year wild 18 37 34; by who {'P': (0, 167), 'C': (0, 2), '1B': (8, 190), '2B': (2, 115), '3B': (15, 274), 'SS': (3, 176)}
+
+infield hits on the ground 11481, a throw by who had it away 495 (43.1 of 1,000); the batter at 1 2 3 after: nobody on [0, 95, 4] [212], somebody on [56, 41, 1] [282]
+  man on first after (stays, one, two, three): [0.0, 0.038, 0.842, 0.12] [183]; what he does on an infield hit without an error: [0.0, 0.846, 0.149, 0.005]

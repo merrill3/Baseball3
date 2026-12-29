@@ -17,3 +17,6 @@ Brief: `docs/overhaul/r24/07b2y2-errors-candidate.md`. MLB's rows are 645's, reb
 - Third over second +.4 to +.6, short +.2 to +.5, first about 0 to +.2, pitcher -.2 to -.4 (log odds); speed +.12 to +.18 a 10 mph up to 95; a man on first +.3 to +.4. Every margin of G1, G2, G3 given back within 1 of 1,000 (4 in 5); third's own slope under three errors (3 in 5).
 - Length's power with who, run and hurry held: 2.2 to 3.4 (2 in 3). G5's bands given back within 2 (3 in 4).
 - Fumbles with a man on first under two out written as a choice: 65 to 85 of 100 (3 in 5); throws to second, all.
+
+## A trap found on old seeds (631 to 634), before the patch (written after the fit, before the next read)
+Our infielders come in 8 to 12 ft farther than Savant's before they have the ball (second 16.6 for 4.1, third 15.6 for 7.4, short 16.6 for 6.7), and go as far sideways (12.0 for 11.5, 9.1 for 7.8, 11.2 for 11.2). So their runs read 6 to 7 ft longer and their throws 5 to 6 ft shorter. Put raw into the form the two nearly cancel by who (G4) and don't by length (G5: about a fifth too many in each band). **Asked of MLB's plays next:** which run a wild throw follows, the one sideways or the one in. *Told: sideways, over .4 a 10 ft; coming in under .2 (3 in 5). If so the form takes the sideways run, which both sides measure alike, and nothing is centered or fitted on ours.*
