@@ -1,0 +1,47 @@
+row (MLB, within; - not gated) | hbfw | second3s | second3s less hbfw (error of the pair) | gate
+first out at third, on 12        6.2 6 |   8.3 |   8.5 |  +0.2 (0.4) | pass
+first out at third, on 123       3.6 6 |   5.7 |   5.2 |  -0.5 (0.9) | pass
+first out at home, on 123       22.3 6 |  20.6 |  18.9 |  -1.7 (1.4) | pass
+first out at home, on 13         9.8 - |   0.1 |   0.3 |  +0.2 (0.2) | -
+on 12: double plays             32.3 5 |  33.3 |  32.5 |  -0.8 (0.5) | pass
+on 123: double plays            27.2 5 |  26.6 |  28.6 |  +1.9 (1.4) | pass
+on 1: double plays              32.6 3 |  30.9 |  31.0 |  +0.1 (0.5) | pass
+on 13: double plays             26.6 - |  33.3 |  31.3 |  -1.9 (0.9) | -
+all: runner only                23.7 5 |  27.5 |  27.8 |  +0.3 (0.2) | pass
+infield                         69.0 3 |  68.5 |  68.2 |  -0.3 (1.4) | pass
+on 123: hits                    29.8 - |  26.6 |  26.0 |  -0.6 (0.1) | -
+all: double plays               31.7 - |  31.3 |  31.2 |  -0.1 (0.3) | -
+A1 home, none out               79.3 5 |  79.1 |  77.6 |  -1.6 (1.3) | pass
+A1 one out                      83.5 5 |  82.2 |  83.0 |  +0.8 (0.5) | pass
+A2 left                         79.6 6 |  81.6 |  81.3 |  -0.3 (1.4) | pass
+A2 center                       88.3 6 |  88.4 |  89.0 |  +0.6 (1.6) | pass
+A2 right                        77.4 6 |  73.4 |  73.7 |  +0.3 (1.2) | pass
+A3 outs of tries                 2.3 2 |   2.2 |   2.6 |  +0.3 (0.3) | pass
+A4 third, none out              39.2 5 |  38.0 |  39.4 |  +1.4 (2.2) | pass
+A5 left                         13.7 6 |  13.2 |  14.6 |  +1.4 (1.9) | pass
+A5 center                       45.9 6 |  49.0 |  50.0 |  +1.1 (2.9) | pass
+A5 right                        53.4 6 |  48.6 |  50.9 |  +2.3 (2.1) | pass
+B1 left                         16.5 6 |  18.8 |  18.0 |  -0.7 (0.6) | pass
+B1 center                       37.3 6 |  38.5 |  38.6 |  +0.2 (0.8) | pass
+B1 right                        44.7 6 |  48.1 |  49.0 |  +0.9 (1.0) | pass
+B2 in the air                   26.8 5 |  26.0 |  25.6 |  -0.4 (1.1) | pass
+B2 on the ground                32.5 5 |  35.6 |  36.4 |  +0.8 (0.3) | pass
+B3 none out                     47.5 6 |  49.0 |  50.3 |  +1.3 (0.9) | pass
+B3 one out                      60.7 6 |  58.1 |  57.5 |  -0.6 (1.0) | pass
+B3 two out                      93.2 6 |  93.8 |  93.4 |  -0.4 (0.5) | pass
+B4 first to third               33.8 5 |  35.6 |  35.7 |  +0.1 (0.3) | pass
+B4 second to home               70.5 5 |  71.5 |  71.4 |  -0.0 (0.5) | pass
+B5 first to third                2.0 2 |   1.6 |   1.6 |  +0.0 (0.2) | pass
+B5 second to home                3.1 2 |   2.7 |   2.7 |  +0.1 (0.2) | pass
+B6 first to home, double         7.1 3 |   7.5 |   7.3 |  -0.3 (0.9) | pass
+B7 gaps                         19.0 5 |  22.0 |  21.7 |  -0.3 (0.5) | pass
+B7 center                       15.0 5 |  15.1 |  15.7 |  +0.6 (0.5) | pass
+B8 gaps                          3.0 3 |   3.4 |   3.4 |  -0.0 (0.2) | pass
+B8 center                        2.0 3 |   4.3 |   4.3 |  +0.0 (0.3) | pass
+
+a team-game
+  runs                                   4.2769 | 4.2630 | second3s -0.0139 (0.0149)
+  error                                  0.2056 | 0.2046 | second3s -0.0009 (0.0033)
+  dp                                     0.6151 | 0.6234 | second3s +0.0083 (0.0060)
+  single                                 5.1074 | 5.0813 | second3s -0.0261 (0.0194)
+  double plays a team-game, low balls    0.6138 | 0.6164 | second3s +0.0027 (0.0061)

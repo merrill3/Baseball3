@@ -1,0 +1,2 @@
+homers  a team-game: hbfw 1.300 | second3 1.281 (-0.019, error 0.017) | second3s 1.296 (-0.003, error 0.015)
+runs    a team-game: hbfw 4.277 | second3 4.253 (-0.024, error 0.043) | second3s 4.263 (-0.014, error 0.015)

@@ -31,3 +31,16 @@
 
 ## Build seeds 651 to 654: what would make me mend the patch
 Short's going not the chance the arm's sizes give for the logged seconds; or any fielder but short moved against `second2` beyond luck. Nothing else. The sizes stay the hand-off's whatever is read.
+
+# After the build seeds, before the judged seeds are played
+**The patch is right, and nothing was changed** (`out/build-*.txt`; the logs of the four arms differ on every seed, `out/hashes-build.txt`).
+- Short's slope by the clock from the log: `second3` -1.10 (.15), `second3s` -1.40 (.18), `second2` +.01 (.15).
+- Every fielder's goes are within two of the draws' own errors of the arm's sizes, in both arms. Short's share stays (64.1; `second2` 62.9).
+- `second3`: every gate but the read row reached. Outs 54 (5); failed throw 13.9 (1.9). `second3s`: the same, and the spread missed (none; MLB 8.7).
+
+**Told for 655 to 658** (as above; what the build moved):
+- `second3`: outs 53 to 61; failed throw 13 to 16; slope -.9 to -1.4; between runners 8 to 11.5; fast less slow 5 to 9; ten of ten; five of five.
+- Every gate but the read row: **3 in 5** (up from 1 in 2). If one misses, first to third on a ground single, B8 center or the spread, and by under one error.
+- `second3s`: only the spread (under 5) and the read row (12 to 15) miss.
+- By side: the pitcher's ball to the right of him 10 or more too low, short in front 3 to 5 too high; no other cell out by two errors, give or take one by luck.
+- *Homers and runs level with `hbfw`.*
