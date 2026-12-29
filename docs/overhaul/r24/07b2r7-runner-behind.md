@@ -3,7 +3,7 @@
 **For:** the runner session (`claude/r24-07b2r6`; keep the branch). **Report:** `state.md` section 635 (two hashes). **Based on:** docs version 585; 632, 632a, 634, 634a.
 
 ## Why
-On a caught fly our game lets only the lead runner tag up (`game.js`, the `tagup` decision; `B3.ball.tagup`). MLB's runner behind goes on 42 and 37 of 100 such flies (second and third; full), on about 79 to 80 of 100 where the lead made it: about 375 plays a season. Ours: 0 of 2,760.
+On a caught fly our game lets only the lead runner tag up (`game.js`, the `tagup` decision; `B3.ball.tagup`). MLB's runner behind goes on 42 and 37 of 100 such flies (second and third; full), on 54 and 47 of 100 where the lead made it (634a's correction): about 375 plays a season. Ours: 0 of 2,760.
 
 ## Tell first (pushed before each part is read; every script told before it is read, or said plainly if not).
 
