@@ -74,3 +74,12 @@
 | 17 mm with `F` | too few for the catcher (under 12 of 100 at 40 mph) |
 
 **Part 6, how:** first bounce only, balls under -30; `F` under all; the share kept up at .33 .37 .41 .45 .50, by the downward speed of the first landing (under 55, 55 to 70, 70 to 85, 85 up, ft/s). In each band the share that gives MLB's hits, 2024; a straight line through them; that line tossed and read on 2025 and 2026.
+
+## Added after part 6's first reading (`out/up.txt`), before the next toss
+**Seen:** the share asked for falls (.47 at 75 ft/s down, .44 at 85, .42 at 95, .38 at 107), but share x speed is nearly one number (35 to 41 ft/s up). Our bench has a cliff there: past it nearly every chop is a hit. So a "falling share" may only be the cliff's edge, read band by band. MLB's hits at 22 to 30 of 100 could as well be a mix: most bounces low, a few high.
+**Rival, tried on the same bands:** one middle share for every landing with a spread from bounce to bounce (normal), fitted on 2024. More arms at .25 .55 .60 .66 to have the curve whole. Then both forms tossed on the field and read on 2025 and 2026.
+| | I expect |
+|---|---|
+| The falling line and the spread fit 2024's bands | about as well; hits alone can't tell them |
+| The spread it wants | .06 to .10, middle .34 to .38 |
+| What tells them apart | how far out hard chops are fielded; probably not enough balls |
