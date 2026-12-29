@@ -1,0 +1,6 @@
+planted  X 0.90 E 0.40 C 0.50 D 0.50 T 0.85
+  as they are      : mean X 0.92 (sd 0.02) E 0.44 (sd 0.03) C 0.52 (sd 0.02) D 0.42 (sd 0.06) T 0.79 (sd 0.04) | deviance 26 on 37 | D+T 1.22 (0.07)
+  places moved 12 ft: mean X 0.90 (sd 0.03) E 0.40 (sd 0.03) C 0.53 (sd 0.02) D 0.38 (sd 0.13) T 0.81 (sd 0.14) | deviance 33 on 37 | D+T 1.19 (0.25)
+planted  X 0.60 E 0.60 C 0.20 D 0.20 T 1.00
+  as they are      : mean X 0.62 (sd 0.03) E 0.60 (sd 0.05) C 0.21 (sd 0.02) D 0.34 (sd 0.20) T 1.24 (sd 0.33) | deviance 31 on 37 | D+T 1.58 (0.30)
+  places moved 12 ft: mean X 0.62 (sd 0.03) E 0.50 (sd 0.05) C 0.21 (sd 0.02) D 0.34 (sd 0.22) T 1.31 (sd 0.28) | deviance 36 on 37 | D+T 1.65 (0.33)

@@ -1,0 +1,36 @@
+fitted, not measured. Seconds; error from the plays, times the root of (deviance over cells less five); every start's deviance after
+  all      X 0.28 (0.34) E 0.54 (0.34) C 0.43 (0.06) D 1.50 (0.42) T 1.60 (0.44) | deviance 359 on 37 | 379 379 379 382 359
+           go together: EX -0.87 CX +0.25 CE -0.03 DX +0.02 DE +0.13 DC +0.23 TX -0.30 TE +0.21 TC +0.19 TD +0.79
+  flies    X 0.68 (0.10) E 0.06 (0.28) C 0.38 (0.06) D 1.50 (0.26) T 1.51 (0.27) | deviance 178 on 25 | 249 179 255 179 178
+           go together: EX -0.41 CX +0.17 CE -0.00 DX +0.32 DE -0.00 DC +0.15 TX -0.28 TE +0.18 TC +0.31 TD +0.74
+  singles  X 0.15 (0.62) E 0.02 (3.10) C 0.33 (0.13) D 0.45 (77.59) T 1.52 (76.48) | deviance 82 on 7 | 82 96 83 84 82
+           go together: EX -0.37 CX +0.63 CE +0.24 DX +0.41 DE +0.20 DC +0.63 TX +0.28 TE +0.24 TC +0.60 TD +0.97
+  y2024    X 0.00 (0.61) E 0.90 (0.57) C 0.41 (0.06) D 0.15 (0.56) T 0.40 (0.45) | deviance 193 on 37 | 194 194 194 193 193
+  y2025    X 0.46 (0.06) E 0.02 (0.27) C 0.39 (0.05) D 0.00 (0.58) T 0.40 (0.53) | deviance 207 on 37 | 207 209 208 227 207
+cell: he goes of 100, MLB 24-25, the fit, flies or singles alone, 636's rule on this bench [plays] || outs, MLB, the fit, alone, 636
+  second, left under 290            20.0 (3.8) |  10.0 |  15.6 |  14.5 [110] || 5 | 0.1 | 0.2 | 0.0
+  second, left 290 to 320            4.7 (2.1) |   4.5 |   2.5 |   0.9 [106] || 1 | 0.1 | 0.2 | 0.2
+  second, left 320 up               40.3 (4.5) |  31.7 |  35.5 |  26.3 [119] || 1 | 0.5 | 0.9 | 0.6
+  second, center under 290          26.3 (5.8) |  17.8 |  33.8 |  20.8 [57] || 2 | 0.3 | 0.5 | 0.0
+  second, center 290 to 320         16.0 (3.3) |  15.3 |  20.1 |   7.1 [125] || 1 | 0.4 | 0.6 | 0.2
+  second, center 320 up             71.3 (2.5) |  73.8 |  76.4 |  66.0 [327] || 0 | 0.6 | 0.9 | 0.5
+  second, right under 290           70.2 (3.9) |  33.8 |  57.8 |  30.5 [141] || 2 | 1.6 | 3.0 | 0.4
+  second, right 290 to 320          66.0 (4.6) |  66.2 |  70.8 |  53.4 [106] || 0 | 0.3 | 0.5 | 0.3
+  second, right 320 up              89.2 (2.9) |  97.4 |  98.2 |  94.4 [111] || 0 | 0.0 | 0.0 | 0.0
+  first, third ahead, under 290     19.9 (3.1) |  18.8 |  36.1 |  18.3 [171] || 3 | 0.1 | 0.3 | 0.1
+  first, third ahead, 290 to 320    11.3 (2.3) |   7.6 |   8.6 |   2.6 [195] || 3 | 0.0 | 0.1 | 1.0
+  first, third ahead, 320 up         8.1 (1.5) |   3.4 |   3.4 |  12.0 [333] || 2 | 0.7 | 1.3 | 12.2
+  first, second ahead, under 290     7.7 (3.7) |   4.5 |   8.0 |  77.5 [52] || 2 | 0.1 | 0.1 | 0.2
+  first, second ahead, 290 to 320    6.1 (2.1) |   8.6 |   9.7 |  24.4 [132] || 0 | 0.1 | 0.3 | 1.2
+  first, second ahead, 320 up       12.4 (1.5) |  15.1 |  20.9 |  25.5 [483] || 1 | 2.0 | 3.5 | 17.5
+  single, under two, left           22.7 (2.2) |  37.9 |  32.4 |   -   [379] || 7 | 4.3 | 7.1 | -
+  single, under two, center         46.2 (2.4) |  59.5 |  56.7 |   -   [422] || 10 | 6.6 | 10.8 | -
+  single, under two, right          67.0 (2.5) |  79.3 |  77.8 |   -   [358] || 5 | 4.3 | 7.2 | -
+  single, two out, left             34.2 (2.5) |  31.7 |  31.4 |   -   [374] || 11 | 3.7 | 5.9 | -
+  single, two out, center           57.5 (2.4) |  52.3 |  52.6 |   -   [421] || 14 | 6.4 | 9.6 | -
+  single, two out, right            78.6 (2.1) |  71.4 |  70.9 |   -   [384] || 10 | 5.4 | 7.7 | -
+2024 alone, told for 2025: deviance 225 (2025's own best 207)
+  from second          goes 49.3, told 45.9 of 100 | outs 5, told 1.4
+  from first, flies    goes 12.1, told 13.6 of 100 | outs 7, told 1.6
+  singles, under two   goes 46.0, told 59.5 of 100 | outs 13, told 8.3
+  singles, two out     goes 58.7, told 54.0 of 100 | outs 19, told 7.9

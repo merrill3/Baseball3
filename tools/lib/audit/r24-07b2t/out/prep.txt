@@ -1,0 +1,4 @@
+flies, pairs 8127 no arm 5 no place 0 no speed 22 12
+singles, first and second taken 5456 full count, two out 155
+out2425: 5379 pairs, 3554 singles, sha256 of the rows as text 3f805c3db106163a; of the file 81564a3677e81e55
+out2026: 2744 pairs, 1902 singles, sha256 of the rows as text 8b11b09ac11e900b; of the file 76010eb43a5396cc

@@ -1,0 +1,22 @@
+the lead goes on a caught fly, of 100: MLB, the bench under the game's rule [flies]; put out of tries
+  2nd & 3rd       80.6 78.2 [700] | outs 3.4 2.9 | left 0 ft up 37 35 [68] ; left 260 ft up 82 81 [39] ; left 290 ft up 100 99 [46] ; left 320 ft up 95 100 [42] ; center 0 ft up 31 31 [29] ; center 260 ft up 80 76 [41] ; center 290 ft up 98 97 [66] ; center 320 ft up 99 100 [140] ; right 0 ft up 35 27 [72] ; right 260 ft up 88 74 [59] ; right 290 ft up 100 99 [48] ; right 320 ft up 100 100 [50]
+  full, from 2nd  82.5 80.3 [811] | outs 1.8 2.7 | left 0 ft up 28 31 [60] ; left 260 ft up 87 84 [62] ; left 290 ft up 100 99 [63] ; left 320 ft up 100 100 [67] ; center 0 ft up 17 32 [24] ; center 260 ft up 75 70 [56] ; center 290 ft up 97 95 [61] ; center 320 ft up 100 100 [170] ; right 0 ft up 35 26 [78] ; right 260 ft up 94 80 [68] ; right 290 ft up 100 98 [52] ; right 320 ft up 100 100 [50]
+  1st & 3rd       82.8 80.8 [862] | outs 2.1 2.5 | left 0 ft up 40 35 [65] ; left 260 ft up 94 88 [64] ; left 290 ft up 100 100 [54] ; left 320 ft up 100 100 [57] ; center 0 ft up 9 23 [33] ; center 260 ft up 78 78 [46] ; center 290 ft up 99 97 [72] ; center 320 ft up 100 100 [189] ; right 0 ft up 34 26 [88] ; right 260 ft up 91 81 [65] ; right 290 ft up 100 99 [70] ; right 320 ft up 100 100 [59]
+  1st & 2nd       31.1 29.5 [2195] | outs 2.3 0.7 | left 0 ft up 0 0 [186] ; left 260 ft up 1 0 [147] ; left 290 ft up 4 0 [154] ; left 320 ft up 34 24 [150] ; center 0 ft up 1 0 [94] ; center 260 ft up 3 0 [134] ; center 290 ft up 17 10 [192] ; center 320 ft up 63 69 [450] ; right 0 ft up 6 1 [189] ; right 260 ft up 26 12 [162] ; right 290 ft up 68 65 [183] ; right 320 ft up 81 91 [154]
+the lead goes home on a single, first and second taken: MLB, the bench; put out of tries
+  none                 48.1 57.0 [767] | outs 2.2 2.0
+  one                  61.6 64.9 [1338] | outs 2.8 3.8
+  two                  92.2 93.1 [1430] | outs 3.0 3.6
+  two, no full count   91.7 92.6 [1331] | outs 3.2 3.9
+seconds to spare, 10 50 90 of 100 | the lead at his base; the man behind on a throw straight at him; on a cut with .8 to turn it
+  2nd & 3rd  left    -0.15  0.93  1.97 | -1.56 -0.81  0.33 |  0.55  1.41  2.61
+  2nd & 3rd  center   0.29  1.40  2.19 | -0.98  0.17  1.00 |  1.09  2.29  3.12
+  2nd & 3rd  right   -0.19  0.79  1.76 | -0.81  0.23  1.14 |  0.93  1.84  2.90
+  1st & 3rd  left    -0.07  1.07  1.91 | -1.89 -0.94 -0.08 |  0.86  1.88  2.89
+  1st & 3rd  center   0.28  1.49  2.26 | -1.87 -0.76 -0.04 |  1.19  2.42  3.22
+  1st & 3rd  right   -0.22  0.95  1.94 | -1.93 -0.99 -0.17 |  0.85  1.90  2.95
+  1st & 2nd  left    -1.68 -0.71  0.25 | -1.80 -0.91 -0.07 | -0.57  0.26  1.15
+  1st & 2nd  center  -1.07  0.18  1.06 | -1.87 -0.74  0.04 | -0.30  0.84  1.68
+  1st & 2nd  right   -0.80  0.33  1.10 | -1.79 -0.88 -0.19 | -0.17  0.81  1.59
+  single, under two  -0.25 0.63 1.63 | -1.12 -0.06 1.08 | 0.98 1.93 2.95
+  single, two out    0.56 1.37 2.66 | -0.73 0.24 1.68 | 1.39 2.22 3.56

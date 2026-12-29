@@ -1,0 +1,4 @@
+  under two out           in the air     he goes: the bench under the game's rule 29.2, MLB 24-25 20.7 [1164] | the lead goes home: 58.2, 45.8 | where the lead went, he goes: 50.2, 44.5
+  under two out           on the ground  he goes: the bench under the game's rule 34.4, MLB 24-25 32.3 [930] | the lead goes home: 66.6, 70.6 | where the lead went, he goes: 51.7, 45.1
+  two out, no full count  in the air     he goes: the bench under the game's rule 43.6, MLB 24-25 53.1 [781] | the lead goes home: 93.4, 90.7 | where the lead went, he goes: 46.6, 57.8
+  two out, no full count  on the ground  he goes: the bench under the game's rule 35.5, MLB 24-25 48.4 [548] | the lead goes home: 91.6, 93.1 | where the lead went, he goes: 38.7, 51.6

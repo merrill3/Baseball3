@@ -1,0 +1,30 @@
+THE LEAD on a caught fly, a man behind him. Goes of 100: MLB, the bench (the rule doesn't touch his choice) | outs of 100 tries: MLB, thrown at every time, the fit (flies), the fit (one set) | of 100 leads who go: given up at the catch, cut (flies' fit)
+  from third, all             82.0  79.9 [2373] |  2.4  2.7  0.3  0.2 |  83  17
+  from second, all            31.1  29.5 [2195] |  2.3  0.7  0.2  0.2 |  71  28
+  from third, left under 290  57.4  54.7 [333] |  5.8  8.2  0.8  0.7 |  50  48
+  from third, left 290 to 320  98.8  98.6 [167] |  0.6  0.6  0.0  0.0 |  94   6
+  from third, left 320 up     98.9 100.0 [187] |  0.0  0.0  0.0  0.0 | 100   0
+  from third, center under 290  49.2  52.5 [197] | 10.3 10.7  1.3  1.1 |  40  58
+  from third, center 290 to 320  97.1  94.3 [204] |  1.0  2.4  0.1  0.1 |  80  19
+  from third, center 320 up   99.8  99.9 [526] |  0.0  0.1  0.0  0.0 |  99   1
+  from third, right under 290  57.4  46.9 [406] |  9.0  9.1  1.0  0.8 |  47  51
+  from third, right 290 to 320 100.0  98.0 [173] |  0.6  0.9  0.0  0.0 |  91   9
+  from third, right 320 up   100.0  99.9 [180] |  0.0  0.1  0.0  0.0 |  99   1
+  single, under two           56.7  62.0 [2105] |  2.6  3.2  0.2      |  99   1   (singles' fit)
+  single, two out             91.7  92.6 [1331] |  3.2  3.9  1.0      |  96   2   (singles' fit)
+SECONDS TO SPARE where the lead made it, 10 50 90 of 100: the lead at his base | the man behind on a throw straight at him | on the ball cut, .8 to turn it || he goes: MLB, flies' fit; thrown at the lead's base of 100, flies' fit
+  second, left under 290            0.19  0.62  0.96 | -1.44 -1.07 -0.77 |  0.75  1.12  1.48 ||  20  10 ;  48
+  second, left 290 to 320           1.05  1.35  1.63 | -0.76 -0.40 -0.09 |  1.50  1.85  2.16 ||   5   2 ;   6
+  second, left 320 up               1.51  1.89  2.30 | -0.17  0.24  0.74 |  2.10  2.53  2.96 ||  40  33 ;   0
+  second, center under 290          0.21  0.52  0.84 | -1.12 -0.84 -0.34 |  1.03  1.31  1.60 ||  26  27 ;  55
+  second, center 290 to 320         0.62  1.03  1.39 | -0.78 -0.36  0.19 |  1.38  1.80  2.18 ||  16  19 ;  21
+  second, center 320 up             1.36  1.88  2.39 |  0.07  0.72  1.23 |  2.29  2.84  3.35 ||  71  75 ;   1
+  second, right under 290           0.04  0.49  0.92 | -0.57 -0.10  0.46 |  1.18  1.59  1.97 ||  70  53 ;  56
+  second, right 290 to 320          0.86  1.22  1.63 |  0.04  0.66  1.00 |  1.85  2.25  2.65 ||  66  69 ;  10
+  second, right 320 up              1.38  1.71  2.04 |  0.72  1.00  1.34 |  2.55  2.84  3.21 ||  89  98 ;   1
+  first, third ahead, under 290     0.13  0.59  1.05 | -1.80 -1.32 -0.76 |  1.07  1.50  1.92 ||  20  31 ;  50
+  first, third ahead, 290 to 320    0.73  1.23  1.62 | -1.39 -0.98 -0.41 |  1.66  2.05  2.50 ||  11   9 ;  12
+  first, third ahead, 320 up        1.40  1.86  2.29 | -0.79 -0.30  0.09 |  2.38  2.88  3.29 ||   8   3 ;   1
+  first, second ahead, under 290   -0.36  0.13  0.64 | -1.57 -0.93 -0.53 |  0.08  0.73  1.13 ||   8   4 ;  90
+  first, second ahead, 290 to 320  -0.10  0.73  1.07 | -1.11 -0.56 -0.19 |  0.56  1.17  1.56 ||   6   8 ;  47
+  first, second ahead, 320 up       0.38  0.85  1.27 | -0.62 -0.26  0.17 |  1.00  1.40  1.82 ||  12  16 ;  34
