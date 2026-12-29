@@ -1,0 +1,1 @@
+**Told before 652, 653 and 654 are played:** if 651's 84 was luck, the three new seasons' own outs average 58 (error about 5; 50 to 67 as a range), so the four together come to 60 to 71 a season, near 65, with 651 still in; the balls' worth stays 55 to 62 in every season. Three new seasons averaging 70 or more would say it wasn't luck.
