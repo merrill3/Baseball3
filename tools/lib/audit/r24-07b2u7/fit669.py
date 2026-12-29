@@ -17,7 +17,7 @@ for b in C:         # played: outs of every kind of try (the coin in: nothing sm
     AIM[b]={x:MLB[b][x]-p[x]+m[x] for x in MLB[b]}; print(' %s on %s: '%(n0[b],arm)+' | '.join('%s played %.2f, emulated %.2f, MLB %.2f'%(x,p[x],m[x],MLB[b][x]) for x in MLB[b])+' | outs with the coin %.1f, without it %.1f; tries %d'%(O[1],coin,len(k)),flush=True)
 if os.environ.get('ONLY'): sys.exit()
 new['path']=87.75
-if arm=='a1': new.update(at=.68,seen=.75,after=[.21,.5],level=[.12,.3],run=[.87,1.12])
+if arm=='a1': new.update(at=.55,seen=.5,sd=.2,after=[.2,.5],level=[.13,.3],run=[.83,1.08])
 gM,vM=mlbwho()['gap'][0],mlbwho()['vgap'][0]; g0,v0=gapof(C[1],W0[1]); wantgap=g0/v0+gM/vM-B['W']['gap'][1]/B['W']['vgap'][1]
 def ev(b): e=emu(C[b],new,b); w=e['g0']*mult(new['when'],C[b],b-1); return e,w,erows(C[b],e,w,b)
 SCL=dict(out=.3,tenth=.3,gain=.05,sdg=.05,slow=.1,dpop=.04)
