@@ -1,0 +1,10 @@
+# 7b2q8 part 1, the proof of the method: second2's logged plays re-weighted to second2s (his chance of going) and to second2n (the fielder's looks and ask), beside those arms as played on the same seeds.   python3 -I -W ignore proof643.py > out/proof.txt
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from lib643 import *
+q=load('second2'); N=arm('second2'); p=pgo(q,N); q0=pth(q,N); o=(q.open==1).values; go=(q.go==1).values; b=(go&(q.choice!=4)).values if hasattr(go&(q.choice!=4),'values') else go&(q.choice!=4).values
+print('plays %d, seeds %d to %d | his chance as built against the log: %d went, %.1f expected (%.1f); thrown at %d, %.1f expected (%.1f); goes though the way was shut %d'%(len(q),SEEDS[0],SEEDS[-1],go[o].sum(),p[o].sum(),(p*(1-p))[o].sum()**.5,(q.choice==3).sum(),q0[b].sum(),(q0*(1-q0))[b].sum()**.5,go[~o].sum()))
+print('  the same by his own fixed draw, thirds: '+'; '.join('%d and %.1f'%(go[m].sum(),p[m].sum()) for m in (o&(q.u<-.43).values,o&(q.u.abs()<=.43).values,o&(q.u>.43).values)))
+bad={}
+for a in ('second2s','second2n'):
+    M=arm(a); w=wgo(q,p,pgo(q,M))*wth(q,q0,pth(q,M)); T=bys(q,w); P=load(a); V=bys(P,np.ones(len(P))); B=bys(q,np.ones(len(q))); m,v,b0=rows(q,w),rows(P,np.ones(len(P))),rows(q,np.ones(len(q))); e=np.hypot(se(T),se(V)); print('\nsecond2 to %s: weights %.2f to %.2f, mean %.4f\n  %-38s second2 | re-weighted (error) | as played (error) | errors apart'%(a,w.min(),w.max(),w.mean(),'')); bad[a]=[]
+    for k in m: z=(m[k]-v[k])/e[k]; bad[a]+=[k]*(abs(z)>2); print('  %-38s %6.1f | %6.1f (%.1f) | %6.1f (%.1f) | %+.1f%s'%(k,b0[k],m[k],se(T)[k],v[k],se(V)[k],z,'  <-- over two' if abs(z)>2 else ''))
+key=all(k not in bad[a] for a in bad for k in ('own outs','the failed throw')); print('\nTHE GATE: own outs and the failed throw both back, in both arms: %s; other rows outside two errors: %s'%('yes' if key else 'NO',bad)); print('THE METHOD IS PROVED' if key and all(len(v)<=3 for v in bad.values()) else 'THE METHOD FAILS')
