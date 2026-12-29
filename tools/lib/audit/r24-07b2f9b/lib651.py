@@ -34,3 +34,29 @@ def clock(S,th,ev,la,L,legs=None):   # chance of the out by our clock, each man:
     for i in range(4):
         d=np.clip(np.hypot(x-S[:,i,0,None],y-S[:,i,1,None])-A['glove'],0,None); tr=A['react']+d/A['v']+A['tau']*(1-np.exp(-d/9)); b=np.hypot(x-BAG[0],y-BAG[1]); go=np.where(i==0,np.minimum(.35+b/22,.75+b/100),.85+b/118); t=np.maximum(tb,tr*0+tb); p=1/(1+np.exp(-(tb-tr)/.08))/(1+np.exp(-(run[:,None]-t-go)/.12)); O[:,i]=p.max(1); B[:,i]=r[p.argmax(1)]
     return O,B
+
+_D=None
+def fold(S,th):   # the two men beside the ball: the left one's column, the right one's, tenth of the feet between them (S: usual starts)
+    g=dg(S[...,0],S[...,1]); O=np.argsort(g,1); n=np.arange(len(th)); so=np.take_along_axis(g,O,1); k=(th[:,None]>so).sum(1); A=abs(aside(S,th)); l=O[n,np.clip(k-1,0,3)]; r=O[n,np.clip(k,0,3)]; a,b=A[n,l],A[n,r]; return k,l,r,(a/np.maximum(a+b,1e-6)*10).astype(int).clip(0,9)
+def shares():   # MLB's own shares to the right-hand man, by pair, first held or not, tenth (part 6)
+    global _D
+    if _D is None:
+        j=mlb(); j=j[j.thru]; S=starts(mlb(),j); th=dg(j.tx.values,j.ty.values); k,l,r,u=fold(S,th); P=j.pos.values-3; st=state(j.bases); D=np.full((4,2,10),np.nan)
+        for g in (1,2,3):
+            for s in (0,1):
+                for t in range(10): m=(k==g)&(st==s)&(u==t); D[g,s,t]=((P[m]==r[m]).sum()+.5*(t>4))/(m.sum()+.5)
+        _D=D
+    return _D
+def dealt(S,th,L,bases,seed=0):   # charge as MLB does, at random by those shares, from our men's usual starts
+    st=state(bases); L=np.asarray(L).astype(int); U=np.zeros_like(S)
+    for a in (0,1):
+        for b in (0,1): m=(L==a)&(st==b); U[m]=S[m].mean(0)
+    k,l,r,u=fold(U,th); D=shares(); g=np.clip(k,1,3); p=D[g,st,u]; q=np.random.default_rng(seed).random(len(th))<p; return np.where(k==0,r,np.where(k==4,l,np.where(q,r,l)))
+
+FITW=None
+def fitted(S,th,seed=0,w=None):   # the least feet x weight + a wobble, on the men's real starts
+    global FITW
+    if w is None:
+        if FITW is None: import json; FITW=json.load(open('/root/w/fitw.json'))
+        w=FITW
+    r=np.random.default_rng(seed+77); return (abs(aside(S,th))*np.array(w[:4])+np.array([0,0,0,0])+r.normal(0,w[4],(len(th),4))).argmin(1)

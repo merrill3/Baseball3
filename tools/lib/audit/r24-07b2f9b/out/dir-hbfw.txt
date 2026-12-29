@@ -1,0 +1,10 @@
+rule feet, {'err': 0.0, 'deep': 0.0}
+  seeds 631 to 634 alone: +0.7
+LEVEL, all infielders: ours through less MLB's, of 1,000 listed low balls: +0.2 (by draw +0.2 +0.4 +0.0; error over balls 1.0)
+  by year -1.7 +2.5 -0.1; error over three seasons 1.2
+launch under 7
+  unweighed: +8.3
+  3B +6.9 of 1,000 of his own (share of the balls 26 of 100) | by year +5.6 +11.7 +3.1
+  SS +0.0 of 1,000 of his own (share of the balls 28 of 100) | by year +2.5 +1.3 -3.9
+  2B -4.4 of 1,000 of his own (share of the balls 27 of 100) | by year -10.0 -2.7 -0.6
+  1B +6.3 of 1,000 of his own (share of the balls 19 of 100) | by year +1.4 +8.9 +8.5
