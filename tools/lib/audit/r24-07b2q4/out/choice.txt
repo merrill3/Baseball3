@@ -1,0 +1,4 @@
+fielders_choice (nobody out) a season 391, with an error in the words 294
+with an error by men on (1 first, 2 second, 4 third), a season: {1: 155.0, 3: 64.0, 7: 29.0, 5: 24.0, 6: 10.0, 2: 6.0, 4: 6.0} | bunts 0 | two out 24
+no error by men on (1 first, 2 second, 4 third), a season: {6: 23.0, 4: 22.0, 5: 14.0, 1: 14.0, 3: 11.0, 2: 8.0, 7: 6.0} | bunts 0 | two out 5
+low infield balls with a man not forced and an error, by event, a season: {'field_error': 150.0, 'fielders_choice': 45.0, 'field_out': 2.0, 'fielders_choice_out': 0.0}
