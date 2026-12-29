@@ -38,3 +38,10 @@ Got so far: `hbr` 10 of 15 cells within 10, two past 25 (right under 260 and 260
 - **The man on first:** too many goes and 17 outs of 100 tries: his ask. A choice of one number can't serve both misses. *(3 in 4)*
 - **The lead's outs lost** because he isn't thrown at with .4 or more: under 5 in four seasons. *(3 in 4)* His goes can't move by the rule: he is asked before it acts.
 - Three ways of one number, each read on `hbr`'s own flies against MLB 2024 and 2025: (a) `more`, seconds added to his ask, second and first alike; (b) the most to spare the lead is thrown at (.4 now); (c) seconds the throw behind the lead starts later. Judged by the fifteen cells' squared miss over their errors. *I expect (b) to be best and none to bring all fifteen cells within 25 with the ten kept. (1 in 2)*
+
+# 636b, told before it is read (the architect's add-on: are the lead's moves the seeds?)
+Known already, by arithmetic on `out/lead.txt`: the errors in brackets there are over four seasons only. Over flies they are 3.4 for +6.0 (268 and 298 flies) and 2.8 for +5.1 (419 and 444), so the 1.0 was too small. `count.py` takes the larger of the two; `lead.py` didn't. My slip.
+**Method:** both arms played again with one more file (`.ldr`). For each lead on third it writes the exact chance that he goes on that fly (his seconds as he sees them, his ask, his error's spread), and how he came to third. The mean chance is the mix, in everything he looks at at once; goes less chance is only his own error's draw.
+- The lead's choice under `hbr`'s code on `hbf`'s own flies: the same on every one. *(19 in 20)* The seasons come back to the byte. *(19 in 20)*
+- The mix explains more than half of +6.0 and of +5.1. *(1 in 2)* The rest is his draws, under two errors. *(4 in 5)*
+- Runners who went up behind a lead are under 8 of 100 of `hbr`'s lone leads on third, and take under 1 point of the move. *(3 in 4)*
