@@ -1,0 +1,47 @@
+blur of the written place, feet each way: 10.9 13.6
+F READ LESS F TRUE: mean, spread, of the true spread | what 8 ft nearer is worth, seconds
+  home   pitcher    1446 -0.000 0.336 of 0.574 | 0.293
+  home   first      2406 -0.000 0.405 of 0.544 | 0.293
+  home   second     4371 -0.001 0.473 of 0.600 | 0.293
+  home   third      3569 +0.002 0.359 of 0.525 | 0.293
+  home   short      4910 +0.000 0.469 of 0.574 | 0.293
+  third  pitcher    2042 -0.000 0.299 of 0.523 | 0.294
+  third  first      4074 +0.014 0.309 of 0.505 | 0.294
+  third  second     6529 +0.021 0.351 of 0.517 | 0.294
+  third  third      5438 +0.033 0.541 of 0.658 | 0.294
+  third  short      7589 +0.025 0.337 of 0.507 | 0.294
+
+CONTROLS: start (true), ask (true), off in errors; ten draws: mean, spread
+home hbfw as played              start -0.570 (0.129) true 0.000 | ask 0.605 (0.128) true 0.12 | -4.4 +3.8 errors  | FAIL
+                                           start -0.57 (0.13)  ask 0.61 (0.13)  sd 0.01 (-)  never 0.61 (0.34)  width 0.22 (8.23)  top 0.98 (5.68)  d -0.63 (0.13)  j 0.02 (-) | misfit 178 of 88, plays 4423
+home nearR as played             start -1.191 (0.169) true 0.000 | ask 1.438 (0.156) true 0.12 | -7.0 +8.4 errors  | FAIL
+                                           start -1.19 (0.17)  ask 1.44 (0.16)  sd 0.02 (-)  never 0.00 (-)  width 0.45 (0.05)  top 1.00 (-)  d -3.00 (-)  j 2.48 (0.21) | misfit 302 of 91, plays 4431
+home at a rate, ask .32          start -0.530 (5.775) true 0.000 | ask 1.038 (5.772) true 0.32 | -0.1 +0.1 errors | ten: start -0.190 0.336 ask 0.716 0.337 | FAIL
+                                           start -0.53 (5.78)  ask 1.04 (5.77)  sd 0.01 (-)  never 0.09 (0.04)  width 0.03 (10.00)  top 0.95 (0.02)  d -0.74 (5.77)  j 2.13 (0.19) | misfit 141 of 91, plays 4431
+home at a rate, start 8 ft       start -0.823 (5.774) true 0.293 | ask 1.454 (5.774) true 0.12 | -0.2 +0.2 errors | ten: start -0.092 0.514 ask 0.742 0.517 | FAIL
+                                           start -0.82 (5.77)  ask 1.45 (5.77)  sd 0.07 (0.04)  never 0.08 (0.04)  width 0.11 (10.00)  top 0.90 (0.03)  d -1.45 (5.77)  j 2.44 (0.24) | misfit 167 of 91, plays 4431
+home at a rate, both             start -0.502 (5.774) true 0.293 | ask 1.369 (5.774) true 0.32 | -0.1 +0.2 errors | ten: start -0.143 0.312 ask 1.005 0.321 | FAIL
+                                           start -0.50 (5.77)  ask 1.37 (5.77)  sd 0.14 (0.04)  never 0.00 (-)  width 0.09 (10.00)  top 0.96 (0.02)  d -1.18 (5.77)  j 2.47 (0.25) | misfit 91 of 91, plays 4431
+home by the race, ask .32        start -0.082 (5.670) true 0.000 | ask 0.453 (5.930) true 0.32 | -0.0 +0.0 errors | ten: start -0.119 0.249 ask 0.434 0.256 | FAIL
+                                           start -0.08 (5.67)  ask 0.45 (5.93)  sd 0.01 (-)  never 0.00 (-)  width 0.06 (10.00)  top 0.95 (0.16)  d -0.24 (5.71)  j 0.23 (0.16) | misfit 118 of 91, plays 4431
+home by the race, start 8 ft     start 0.189 (5.402) true 0.293 | ask 0.333 (5.344) true 0.12 | -0.0 +0.0 errors | ten: start 0.312 0.080 ask 0.199 0.070 | FAIL
+                                           start 0.19 (5.40)  ask 0.33 (5.34)  sd 0.06 (0.07)  never 0.00 (-)  width 0.26 (3.63)  top 1.00 (-)  d -0.26 (5.39)  j 0.20 (0.04) | misfit 185 of 91, plays 4431
+home by the race, both           start 0.356 (5.291) true 0.293 | ask 0.388 (5.656) true 0.32 | +0.0 +0.0 errors | ten: start 0.311 0.223 ask 0.371 0.200 | FAIL
+                                           start 0.36 (5.29)  ask 0.39 (5.66)  sd 0.08 (0.10)  never 0.25 (3.90)  width 0.01 (-)  top 1.00 (-)  d -0.11 (5.29)  j 0.20 (0.04) | misfit 133 of 91, plays 4431
+third hbfw as played             start -0.553 (5.412) true 0.000 | ask 0.639 (5.670) true 0.12 | -0.1 +0.1 errors  | pass
+                                           start -0.55 (5.41)  ask 0.64 (5.67)  sd 0.01 (-)  never 0.37 (3.06)  width 0.05 (0.66)  top 1.00 (-)  d -0.47 (5.40)  j 0.16 (0.06) | misfit 90 of 97, plays 6378
+third nearR as played            start 0.063 (0.040) true 0.000 | ask 0.049 (0.040) true 0.12 | +1.6 -1.8 errors  | pass
+                                           start 0.06 (0.04)  ask 0.05 (0.04)  sd 0.01 (-)  never 0.00 (-)  width 0.03 (0.02)  top 0.99 (-)  d -0.82 (0.08)  j 1.75 (0.14) | misfit 2058 of 94, plays 6430
+third at a rate, ask .32         start -0.181 (5.780) true 0.000 | ask 0.524 (5.763) true 0.32 | -0.0 +0.0 errors | ten: start -0.450 0.442 ask 0.780 0.448 | FAIL
+                                           start -0.18 (5.78)  ask 0.52 (5.76)  sd 0.10 (0.06)  never 0.07 (0.03)  width 0.02 (10.00)  top 0.94 (0.01)  d -0.31 (5.78)  j 2.39 (0.19) | misfit 104 of 94, plays 6430
+third at a rate, start 8 ft      start 0.119 (5.507) true 0.294 | ask 0.268 (5.510) true 0.12 | -0.0 +0.0 errors | ten: start -0.252 0.441 ask 0.671 0.448 | FAIL
+                                           start 0.12 (5.51)  ask 0.27 (5.51)  sd 0.02 (-)  never 0.08 (0.02)  width 0.22 (2.99)  top 0.98 (0.19)  d -0.33 (5.51)  j 2.19 (0.30) | misfit 99 of 94, plays 6430
+third at a rate, both            start 0.051 (5.774) true 0.294 | ask 0.544 (5.773) true 0.32 | -0.0 +0.0 errors | ten: start -0.070 0.344 ask 0.711 0.354 | FAIL
+                                           start 0.05 (5.77)  ask 0.54 (5.77)  sd 0.10 (0.05)  never 0.12 (0.06)  width 0.02 (0.03)  top 0.96 (0.01)  d -0.41 (5.77)  j 2.53 (0.22) | misfit 59 of 94, plays 6430
+third by the race, ask .32       start 0.034 (3.333) true 0.000 | ask 0.283 (5.564) true 0.32 | +0.0 -0.0 errors | ten: start 0.039 0.110 ask 0.287 0.112 | pass
+                                           start 0.03 (3.33)  ask 0.28 (5.56)  sd 0.11 (1.41)  never 0.28 (6.58)  width 0.09 (1.33)  top 1.00 (-)  d 0.04 (3.33)  j 0.31 (0.01) | misfit 82 of 94, plays 6430
+third by the race, start 8 ft    start 0.275 (0.138) true 0.294 | ask 0.166 (0.153) true 0.12 | -0.1 +0.3 errors | ten: start 0.170 0.228 ask 0.261 0.233 | FAIL
+                                           start 0.28 (0.14)  ask 0.17 (0.15)  sd 0.12 (0.04)  never 0.00 (-)  width 0.12 (0.10)  top 1.00 (-)  d -0.01 (0.14)  j 0.29 (0.01) | misfit 95 of 94, plays 6430
+third by the race, both          start 0.193 (1.624) true 0.294 | ask 0.321 (1.595) true 0.32 | -0.1 +0.0 errors | ten: start 0.211 0.048 ask 0.363 0.075 | FAIL
+                                           start 0.19 (1.62)  ask 0.32 (1.59)  sd 0.01 (-)  never 0.36 (0.61)  width 0.08 (9.29)  top 0.93 (3.56)  d -0.09 (1.62)  j 0.27 (0.02) | misfit 78 of 94, plays 6430
+A CONTROL FAILS

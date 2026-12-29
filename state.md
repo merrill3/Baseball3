@@ -32650,3 +32650,92 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
   2. **How often MLB's infield is in, and how often the man on third goes on contact against it, are a club's habits, not races:** they may be built as measured tables by state (as pitch mix is), each cell MLB's own with its year-by-year spread shown. *Claude's default.*
   3. **For the owner, before any build:** the infield coming in is on the field in front of them and is a manager's call in real baseball. **Claude's default, flagged: computer clubs follow MLB's habit; whether the owner is asked from the dugout is theirs.** Asked when a sheet exists, not before.
 - **Told, for 640:** the reader's control passes on our own plays (the game's .12 s back within .03), 1 in 2; MLB's runner on third is 8 ft or more farther off the bag at contact than our 17 ft, or as much in an earlier break, 3 in 5; MLB's infielder asks .3 s or more before throwing at a man not forced, 3 in 5; a sheet comes of it, 1 in 5.
+
+## 640. Step 7b2q5: what the infielder asks, and where the runner starts (paper). 🚩 **The reader failed its controls, so no number of MLB's was read by it, nothing was played as a candidate, and there is no sheet. It can't tell a runner who starts early from a fielder who asks for little, and no sharper reader of these plays could: one of the two has to come from outside** (Dec 29, 2026; `claude/r24-07b2q4`; nothing in `js/`; `tools/lib/audit/r24-07b2q4/`, told first in `plan640.md`)
+
+**The answer**
+- **Which control failed:** the planted ones, above all the start. At home every planted control failed, and so did both arms as played. At third one of six planted sets passed, and one arm as played.
+- **What the reader lacks:** a second view of the race. A fielder who throws only at sure outs gets nearly everyone he throws at, wherever the runner started. Start the runner .3 s earlier and let the fielder ask .3 s less, and he throws at the same plays and nearly the same men are out.
+- 🚩 **Mending the reader won't do it.** Below is the smallest error any reader of this kind could have on one MLB-sized set of plays (`out/info640.txt`). With every play's seconds known **exactly**, the start is still .27 to .39 s off, as large as the 8 ft (.29 s) it should find.
+
+| Smallest error of the start; of the ask, in seconds (planted: 8 ft and .32 s) | Home | Third |
+|---|---|---|
+| The reader as built | 1.77; 1.83 | 1.38; 1.42 |
+| How often a throw in time fails, and how close a race is, known | .24; .40 | .18; .29 |
+| **Every play's seconds known exactly** | **.39; .39** | **.27; .27** |
+| What the runner himself asks, known | .01; .24 | .01; .17 |
+
+- *The last row looks like a way out and isn't one:* it reads the start off the runner's own caution, which nobody has measured for MLB either.
+
+**For the architect, first**
+1. **I stopped at part 1, as the brief says.** Parts 2 to 5 weren't done. Seeds 635 to 642 are unopened.
+2. **I didn't spend the one mend.** None I could name passes: the best honest one (how throws home fail, read from the force with the bases full) leaves the errors in the table's second row. It's yours to order if you see one I don't.
+3. 🚩 **639's "MLB 69 of 100, ours 97" doesn't show that ours starts too far back** (639a, "Why the candidate missed"). Throws in time that fail, a wider race and an earlier runner all give 69.
+4. **What would settle it is the runner's place at contact, off third, or when he breaks.** The question is below.
+
+**The controls** (ask and start in seconds; the gate, set before: within two errors, and the mean of ten draws within .05; all in `out/ctl640.txt`)
+
+| | True start; ask | Home, ten draws' mean | Third, ten draws' mean |
+|---|---|---|---|
+| `hbfw` as played (one reading) | 0; .12 | -.57; .61, fails | -.55; .64, *passes only because its error is 5 s* |
+| `nearR` as played (one reading) | 0; .12 | -1.19; 1.44, fails | **.06; .05, passes** |
+| Runner at a rate: ask planted | 0; .32 | -.19; .72 | -.45; .78 |
+| ... start planted | .29; .12 | -.09; .74 | -.25; .67 |
+| ... both | .29; .32 | -.14; 1.01 | -.07; .71 |
+| Runner by the race: ask planted | 0; .32 | -.12; .43 | **.04; .29, passes** |
+| ... start planted | .29; .12 | .31; .20 | .17; .26 |
+| ... both | .29; .32 | .31; .37 | .21; .36 |
+
+- **In most rows the two miss in opposite directions.** **At third their sum (ask + start) comes back within .04 s in all eight controls;** at home it's off by up to .10 where he goes by the race and .21 to .25 at a rate. *I saw this after the result: the sum was never a gate, so I didn't read it on MLB. It would need its own control told first.*
+- **A row's own error can be useless:** many are 5 s, which is the fit saying it can't tell. My gate let one such row pass (`hbfw` at third); I don't count it.
+
+**What the reader is** (`lib640.py`): 623's, learned on our own plays with MLB's noise put in (15 ft cells; the written place blurred 11 and 14 ft, as measured on MLB's infielders; launch in whole degrees; sprint speed by .6 ft/s), then goes, thrown at and put out fitted at once. Its seconds are off by .30 to .54 a play, where the truth itself spreads .51 to .66.
+
+**Told and got**
+- **Wrong:** the arms as played pass (told 2 in 3); ask alone and start alone pass (3 in 5: one of eight sets); both together (1 in 2: no); seconds off by .15 to .25 (.30 to .54).
+- **Half right:** "if one fails I expect the start, hidden behind the race and the throws that fail". It is the start, but knowing those two isn't enough; the ask itself hides it.
+- **Not read:** lines 3 to 8, all of MLB's. **The architect's (639a):** the control passes, 1 in 2: **no**. Feet off third, and .3 s or more: **not read**. A sheet, 1 in 5: **no**.
+
+**Two faults of mine, before the result**
+- **The first sixteen seasons were void:** my new recorder didn't put the levers in, so all four arms were the same season. I saw it because `nearR` had 21 outs at home and not 940. Played again; all sixteen now match 639's files byte for byte (`.run`).
+- **The fit is also rough in places:** at home, `nearR`'s runner goes by a table and the reader looks for a race, so one size ran to its limit. A better fit would mend that. It wouldn't mend the table above, which has no fit in it.
+
+**Decisions (Claude's defaults)**
+- **Stopped without the mend.** *Why: the table says none can pass; a mend that "passes" with errors of .24 and .40 s would give you two numbers that mean nothing.*
+- **The gate asked for the mean of ten draws as well as two errors.** *Why: a wide error passes anything by itself.*
+- **Sprint speed blurred by .6 ft/s.** *Why: no file gives a play's own. It isn't measured, and it doesn't matter to the result (the exact seconds fail too).*
+- **MLB's rows were built in code (`mlbn`) and never run or read.**
+
+**Not verified**
+- `info640.py` was written after the controls failed. It takes the planted kind of play as given (a fielder with a soft ask, a runner with one caution). If MLB's fielders throw at many close ones, the start shows better: with an ask of .12 the error is .13 s at home. MLB's ask is what we don't know, so I can't count on it.
+- The man on second on a ball behind him (part 3) wasn't looked at.
+- `node tools/test.js` and the browser check weren't run: `js/` is untouched. The scratch copy with the new hook, off: `7aa3cff8`, all checks passed.
+
+**What is still missing, and the question as I'd ask it (not sent):**
+> *With a runner on third, fewer than two out, and a ground ball to an infielder: (1) how many feet off third is an MLB runner when the bat meets the ball, on average, and does it differ with the infield in? (2) On the contact play, how long after contact does he break, and how long when he's reading the ball first? (3) Of throws home that beat him, how many fail to get him (a dropped ball, a wide throw, a missed tag)? Any measured figure, with its source, is worth more than a rule of thumb.*
+
+(1) or (2) alone gives the start; the ask then follows from the plays. (3) alone isn't enough.
+
+**What I'd do next (advice):** ask that. If no figure turns up, pick the start as a default, say so, and let the reader find the ask that goes with it, with a control for that told and run first. At third the sum already looks steady enough; at home the reader has to be mended for it.
+
+**To test it:** `HANDOFF.md`, "7b2q5". **Branch:** `claude/r24-07b2q4`. No pull request; `docs/plan.md` untouched; none of the five docs changed, so no sync is needed.
+
+### 640a. The architect's ruling on 640: accepted. **The reader can't tell an early runner from a fielder who asks for little, and the session showed that no reader of these plays could. So the start off third has to come from outside: Savant measures leads off first and second and none off third (checked by me). The line stops at home and goes on at third, where the start is measured** (Dec 29, 2026)
+- **Ruling: accepted, merged by squash (paper; nothing in `js/`; seeds 635 to 642 unopened; MLB's rows never read by the failed reader).** Stopping at part 1 without spending the mend was right: a mend that "passes" with errors of .24 and .40 s gives two numbers that mean nothing. `info640.py`, written after the failure, is what turns "this reader failed" into "this kind of reading can't": kept, and named as written after.
+- **Told and got (mine, 639a):** the control passes, 1 in 2: **no.** The runner 8 ft farther off, 3 in 5; the fielder asks .3 s or more, 3 in 5: **not read.** A sheet, 1 in 5: **no.**
+- **A correction to 639a, mine:** under "Why the candidate missed" I wrote that a throw home getting MLB's runner 69 times of 100 and ours 97 "says ours starts too far back, or is too slow to break, or both". **It doesn't.** Throws in time that fail and a wider race give 69 as well. Three causes, not told apart.
+- **Checked by me, on Savant's basestealing leaderboard (2024 and 2025, each year alone; files outside the repository):** feet off the base, every runner weighted by chances; the 10th, 50th and 90th runner.
+
+| | Off first, 2024; 2025 | Off second, 2024; 2025 | Off third |
+|---|---|---|---|
+| Primary lead | 10.3 (9.0, 10.4, 11.5); 10.4 | 13.2 (11.8, 13.3, 14.7); 13.2 | **not published** |
+| Secondary lead | 13.7 (12.1, 13.8, 15.4); 13.8 | 17.3 (15.6, 17.3, 19.1); 17.2 | **not published** |
+
+  - **Our working arm already holds these** (`BALL.contactLead`, 550: 13.5 and 17.2 at release, then a walk of 2.5 and 2.3 ft to contact). **Off third it keeps the old stand-in, 12 + 5 = 17 ft and 5 ft/s at contact, which nobody measured.** *Not verified: that Savant's "secondary lead" is taken at release; 550 took it so.*
+- **What could cancel, now named and not mended:** the runner's start against the fielder's ask (the session's controls: the two miss in opposite directions in most rows); both against throws in time that fail and the race's width. **No number on this play is to be fitted to the outs alone:** any of the four gives them.
+- **Ruled:**
+  1. **At home the line stops** (the owner's rule: no known way through, so an outside question). **Outside question 19** is written: `docs/overhaul/r24/gemini/lead-off-third.md` (feet off third at contact and how fast he's moving, in and back; the contact play's break against reading the ball; throws home in time that fail; what an infielder goes by). **Queued behind 17 and 18; the owner may take the three in any order.**
+  2. **At third it goes on, by a named mend: the start is measured there.** The session saw, after its result, that ask + start comes back within .04 s at third in all eight controls. With the start held at Savant's own, each runner's, the ask is what's left. **Step 7b2q6** (brief `07b2q6-ask-at-third.md`, report 641; a fresh session from the hand-off, since this one is two thirds full; Opus, medium): that control told and run first; MLB's ask at third; the man on second on a ball behind him (639: MLB goes 95 of 100, ours 66), read on our own plays where every second is known; then a candidate for the man on second alone, home untouched.
+  3. **The ask read at third is not carried to home as a number** (a run is at stake there; a guess is never a packet's input, R3). It may be set beside question 19's answer as a check.
+  4. **The start off third is now a named unknown in three places:** this play, the runner doubled off third on a liner, and the tag-up's first step. Any paper that leans on it says so.
+- **Told, for 641:** with the start held, the planted ask comes back at third, 3 in 5; MLB's infielder asks .3 s or more before throwing at the man going to third, 3 in 5; our man on second holds on a ball behind him because of something other than the race (a rule in the code, or what he sees and when), 1 in 2; a sheet for the man on second comes of it, 1 in 3.

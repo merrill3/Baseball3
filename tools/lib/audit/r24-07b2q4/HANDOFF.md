@@ -13,4 +13,12 @@ Nothing under `/root/w` survives the machine. From nothing about 40 minutes, mos
 - **`join.py` keeps outs, hits and errors only:** an all-safe choice has no start.
 - **Our log calls an all-safe throw a single;** the recorder's first throw says where it went.
 - `nearOf` draws from a hash of the state, so it doesn't move the game's stream; a steal in the at bat draws again.
-**Seeds:** 631 to 634 opened. No other.
+- **A recorder doesn't put the levers in by itself:** chain it to `rec50.js` (as `rec639.js`, `rec640.js` do) and check that the arms differ.
+
+## 7b2q5 (`state.md` 640): the reader failed its controls; MLB unread
+1. After step 4 above: `build640.py COPY` (the hook), `rec640.js` into the copy's `r24-07b2q4`. `sh play640.sh /root/w/n640 ARM FILE 631 632 633 634` for `hbfw`, `near`, `nearD`, `nearR` (12 minutes in all). Proof: `.run` files the same as 639's; off `7aa3cff8`.
+2. `sprint-YEAR.csv` (Savant's sprint speeds, `../r24-07b2f2b/fetch.sh`'s first line); `../r24-07b2q/low623.py` writing `/root/w/lowc640.pkl` instead of `w9`.
+3. `ctl640.py` (75 seconds), then `info640.py` (it reads `H640.pkl`, which `ctl640.py` writes).
+4. `lib640.mlbn()` builds MLB's rows; **never run**. Don't read them by this reader until a control passes.
+
+**Seeds:** 631 to 634 opened. No other; 635 to 642 are held for the candidate and unopened.
