@@ -50,7 +50,7 @@ if __name__=='__main__':
     zz={}
     for k in MW:
         if k in W[R]: zz[k],t=line(k,MW[k],W[R][k]); print(t+(' fitted' if k in FITW else ''))
-    print('  outs by score, second: past two errors %d of 21, past three %d'%(sum(abs(q)>2 for q in (x:=[(c['x21',k][0]-M['x21',k][0])/np.hypot(c['x21',k][1],M['x21',k][1]) for k in [(i,j) for i in range(3) for j in range(7)]])),sum(abs(q)>3 for q in x)))
+    x=[(c['x21',k][0]-M['x21',k][0])/np.hypot(c['x21',k][1],M['x21',k][1]) for k in [(i,j) for i in range(3) for j in range(7)]]; print('  outs by score, second: past two errors %d of 21, past three %d'%(sum(abs(q)>2 for q in x),sum(abs(q)>3 for q in x)))
     F=[z[k] for k in CELLS]+[zz[k] for k in FITW]; print('  fitted rows past one error: %d of %d, past two: %d'%(sum(abs(q)>1 for q in F),len(F),sum(abs(q)>2 for q in F)))
     g=lambda k,r:W[r][k][0]; dM=MW['gain third 1'][0]-MW['gain third 3'][0]; new=json.loads(json.dumps(LV[R]))
     own={r:(1.7*max((Sd(LV[r]['luck'])*(g('gain third 1',r)-g('gain third 3',r))/dM)**2-.07**2,0)**.5,max(LV[r]['habit']**2+MW['habit'][0]**2-g('habit',r)**2,0)**.5,LV[r]['green']+MW['gap'][0]/MW['vgap'][0]-g('gap',r)/g('vgap',r)) for r in rs}
