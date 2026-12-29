@@ -42,3 +42,4 @@ What the reader lacked: MLB's seconds carry noise, so they can't stand in the fi
 
 ## Part 6, what can still be read: `hbf` and `hbm` (`hbf` with 632's two sized mends: one3 .17, legs .05), 623 to 626. 627 to 630 stay unopened
 - **Told:** a man on second with one out goes 6 to 9 fewer of 100 (MLB is under ours there; 8 in 10); none out unmoved. Home: slowest fifth more, fastest fewer by 1 to 3 of 100, all within 1 (7 in 10); outs at home within .4 (7 in 10). Every A gate that `hbf` meets, `hbm` meets (6 in 10). No B gate moves by two errors (8 in 10). Runs within .03 a team-game (7 in 10).
+**Came, part 6:** third with one out 33.3 to 27.6 (MLB 26.6): *right*, none out unmoved: *right*. Home: slowest +4.3, fastest -3.8: *more than told*; outs at home 2.5 to 2.4: *right*. Gates kept: *right*. Runs -.046 (.019): *wrong* (told within .03).
