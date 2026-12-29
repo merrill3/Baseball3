@@ -1,0 +1,31 @@
+control: lead back from the rebuilt vectors -5.29 (-5.29)
+fair balls with HitTrax and a clean bat: 412, hitters 76; pull side +12.9 on average
+### A. where the ball went (HitTrax) less where the collision sends it
+  the measured line and travel                         middle left over  +3.8 (0.9) | room's own turn +0.9 | r 0.926 | spread 6.9, 10 to 90 -7.9 7.1 | slope of ball on it 0.74
+       launch out of reach by 5 or more: 0.0 of 100; exit speed, HitTrax less collision -6.7
+  the measured travel, a square bat in its plane       middle left over  -4.4 (1.0) | room's own turn +1.9 | r 0.912 | spread 7.6, 10 to 90 -7.9 8.3 | slope of ball on it 0.71
+       launch out of reach by 5 or more: 0.0 of 100; exit speed, HitTrax less collision -7.2
+  the measured line, laid level                        middle left over  -6.1 (1.1) | room's own turn +0.6 | r 0.749 | spread 10.6, 10 to 90 -11.9 12.5 | slope of ball on it 0.68
+       launch out of reach by 5 or more: 0.0 of 100; exit speed, HitTrax less collision -7.8
+  where it points, alone                               middle left over  -0.0 (1.1) | room's own turn +0.4 | r 0.747 | spread 9.6, 10 to 90 -11.2 10.4 | slope of ball on it 1.22
+  measured, the pitch's lift 0 in                      middle left over  +3.8 (0.9) | room's own turn +0.9 | r 0.926 | spread 7.0, 10 to 90 -7.8 7.2 | slope of ball on it 0.74
+  measured, the pitch's lift 20 in                     middle left over  +3.8 (0.9) | room's own turn +0.8 | r 0.926 | spread 6.9, 10 to 90 -7.8 7.2 | slope of ball on it 0.74
+     left over by fifths of launch at -1.9 11.0 18.9 25.5 35.0: +4.3 +3.2 +3.8 +1.7 +5.6 (each about 0.8)
+     left over by fifths of front  at 13.2 18.4 21.4 24.2 28.3: +8.2 +5.8 +3.4 +2.1 -0.6 (each about 0.8)
+     left over by fifths of ins    at -0.5 -0.2 -0.0 0.1 0.4: +5.6 +4.4 +3.1 +3.0 +2.6 (each about 0.8)
+     left over by fifths of lead   at -8.9 -6.5 -5.4 -4.2 -2.1: +7.5 +5.0 +4.2 +1.4 +0.8 (each about 0.8)
+     left over by fifths of ad     at 0.8 7.7 12.9 17.5 24.8: +8.3 +5.2 +4.8 +1.3 -0.8 (each about 0.8)
+### launch less a square hit's, squarest balls here (top fifth by speed over what bat and pitch could give)
+     on the measured bat: +2.4 (0.8), middle +2.0; launch less climb: middle +1.1
+
+### B. a tracker reading T thousandths early, its bat taken as square in the 40-thousandths plane: the turn round the vertical it would need to face where the real bat faces; with a slope for 10 in in front and a foot inside (both hands' sides put on one middle); climb and pointing it reads low by
+  T 0:  -8.5 sd 3.2 | +1.1 (0.5) -1.9 (0.8); within a hitter +2.9 -3.8 | climb 0.0 pointing 0.0
+  T 1:  -5.9 sd 2.9 | +1.0 (0.4) -1.7 (0.8); within a hitter +2.6 -3.4 | climb 1.2 pointing 1.9
+  T 2:  -3.2 sd 2.7 | +0.9 (0.4) -1.5 (0.7); within a hitter +2.2 -3.0 | climb 2.3 pointing 3.8
+  T 3:  -0.4 sd 2.6 | +0.8 (0.4) -1.2 (0.7); within a hitter +1.9 -2.6 | climb 3.5 pointing 5.7
+  T 4:  +2.3 sd 2.5 | +0.6 (0.4) -1.0 (0.7); within a hitter +1.6 -2.1 | climb 4.8 pointing 7.6
+  T 5:  +5.1 sd 2.5 | +0.5 (0.4) -0.7 (0.7); within a hitter +1.2 -1.7 | climb 6.0 pointing 9.4
+  T 6:  +7.9 sd 2.5 | +0.4 (0.4) -0.4 (0.7); within a hitter +0.9 -1.2 | climb 7.2 pointing 11.2
+  T 7: +10.7 sd 2.6 | +0.4 (0.4) -0.1 (0.7); within a hitter +0.7 -0.7 | climb 8.5 pointing 13.0
+  T 8: +13.5 sd 2.7 | +0.3 (0.4) +0.2 (0.7); within a hitter +0.4 -0.2 | climb 9.8 pointing 14.8
+  climb's rate a thousandth, by fifths of climb 1.22 1.14 1.20 1.19 1.16; of tilt 0.85 1.11 1.22 1.27 1.45; of bat speed 1.13 1.21 1.20 1.19 1.18; of front 1.25 1.18 1.21 1.20 1.08 | pointing's rate by the same: 1.69 1.89 1.93 1.94 2.05; 2.07 1.98 1.99 1.83 1.63; 1.80 1.90 1.95 1.96 1.89; 1.69 1.82 1.89 1.97 2.13
