@@ -1,0 +1,24 @@
+swings drawn 50742; nothing along the bat: highest launch less the true ceiling, biggest -0.0000, middle -0.000, lowest -0.00 | of 100 whose highest passes the OLD line (climb + 90 - tilt): 42.4, by up to 34.6
+.714 kept: highest less the ceiling, 1 5 25 50 75 95 99 of 100: -34.5 -27.3 -14.1 -2.5 9.3 22.0 27.2
+`hit` against hit3, biggest gap in launch, direction, speed: 3.3e-13 2.0e-13 8.5e-14 | with nothing kept 5.0e-14 1.1e-13 8.5e-14
+true ceiling (old line) by climb -5 0 5 10 15 20 across, tilt 22 27 32 37 42 down
+  22  68.6 (63) 68.0 (68) 68.6 (73) 70.6 (78) 74.3 (83) 81.2 (88)
+  27  63.5 (58) 63.0 (63) 63.5 (68) 65.2 (73) 68.1 (78) 72.6 (83)
+  32  58.5 (53) 58.0 (58) 58.5 (63) 60.0 (68) 62.5 (73) 66.1 (78)
+  37  53.5 (48) 53.0 (53) 53.5 (58) 54.8 (63) 57.1 (68) 60.3 (73)
+  42  48.4 (43) 48.0 (48) 48.4 (53) 49.7 (58) 51.9 (63) 54.9 (68)
+highest launch less the ceiling, .714 kept, climb 10, bat 72: by where the bat points -20 -10 0 10 20 30; and where on the bat
+  four-seamer 97 (89 at the plate, falling 4.5)  tilt 26: -12.3 -5.5 +1.8 +9.5 +17.4 +22.1 | at x 0.81 0.80 0.80 0.79 0.79 0.79, speed there 82 80 77 75 73 72
+  four-seamer 97 (89 at the plate, falling 4.5)  tilt 32: -11.0 -4.6 +2.3 +9.6 +17.2 +25.0 | at x 0.81 0.80 0.80 0.79 0.79 0.79, speed there 83 80 77 75 72 70
+  four-seamer 97 (89 at the plate, falling 4.5)  tilt 38: -9.6 -3.7 +2.7 +9.6 +16.8 +24.4 | at x 0.81 0.80 0.79 0.79 0.78 0.78, speed there 84 81 77 74 71 68
+  four-seamer 93                                 tilt 26: -12.2 -5.5 +1.6 +9.2 +16.9 +22.8 | at x 0.82 0.81 0.80 0.80 0.80 0.80, speed there 80 78 76 73 72 70
+  four-seamer 93                                 tilt 32: -11.0 -4.7 +2.0 +9.2 +16.7 +24.3 | at x 0.82 0.81 0.80 0.80 0.79 0.79, speed there 81 78 76 73 70 68
+  four-seamer 93                                 tilt 38: -9.7 -3.9 +2.4 +9.1 +16.2 +23.6 | at x 0.82 0.81 0.80 0.79 0.79 0.79, speed there 82 79 76 72 69 66
+  curve 80                                       tilt 26: -12.9 -6.5 +0.2 +7.2 +14.3 +21.6 | at x 0.83 0.81 0.81 0.81 0.81 0.81, speed there 73 71 68 66 64 63
+  curve 80                                       tilt 32: -11.9 -6.1 +0.2 +6.8 +13.7 +20.8 | at x 0.83 0.81 0.81 0.81 0.81 0.81, speed there 74 72 69 66 63 60
+  curve 80                                       tilt 38: -10.9 -5.5 +0.2 +6.4 +12.9 +19.7 | at x 0.82 0.81 0.81 0.81 0.81 0.81, speed there 75 73 69 65 62 58
+  change 85                                      tilt 26: -12.6 -6.1 +0.8 +8.0 +15.5 +23.1 | at x 0.82 0.82 0.81 0.81 0.81 0.81, speed there 76 74 71 69 67 65
+  change 85                                      tilt 32: -11.5 -5.5 +1.0 +7.9 +15.1 +22.5 | at x 0.82 0.81 0.81 0.80 0.80 0.80, speed there 77 74 71 69 66 63
+  change 85                                      tilt 38: -10.4 -4.8 +1.2 +7.6 +14.4 +21.6 | at x 0.82 0.81 0.80 0.80 0.80 0.80, speed there 78 75 72 68 65 62
+the same four-seamer 93, tilt 32, to 10 the pull side, with the axis led beyond square 0 5 10 15 20 (in the plane; round the vertical): +9.2 +12.9 +16.9 +21.0 +25.3 ; +9.2 +11.4 +13.5 +15.6 +17.6
+direction of a square ball (x at .15), same swing, by lead: +10.7 +17.1 +23.8 +30.8 +38.2 ; +10.7 +15.8 +20.8 +25.8 +30.8 | nothing kept, led 10: over by +2.5 -0.0
