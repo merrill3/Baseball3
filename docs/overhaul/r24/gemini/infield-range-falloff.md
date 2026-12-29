@@ -1,4 +1,4 @@
-# Outside question 25: how an infielder's chance of reaching a ground ball falls with distance (written Dec 29, 2026, by the architect; HELD: 23 and 24 are out)
+# Outside question 25: how an infielder's chance of reaching a ground ball falls with distance (written Dec 29, 2026, by the architect; sent to the owner Dec 29, 2026, after answers 23 and 24)
 After three failed tries at the infield's reach (`state.md` 574a, 633, 654, 654a): every form is too sure near the man and too short far from him.
 
 ```
