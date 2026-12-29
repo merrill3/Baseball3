@@ -1,0 +1,34 @@
+goes 3877 | out 201 | the infielder's own play 143 {2024: 50, 2025: 50, 2026: 43} a league-season 49
+
+OF 100 WHO GO, put out by the infielder's own play, by slice (goes) [outs]; - under 20 goes
+  pitcher, catcher      0 (33) [0]              -              -    10 (21) [2]    21 (29) [6]    17 (48) [8]    15 (54) [8]     7 (45) [3]     0 (27) [0]     2 (99) [2] | all 8.1 (369) [30]; years 7 8 9
+  first                          -              -              -              -              -              -              -              -     4 (25) [1]    0 (877) [2] | all 0.3 (905) [3]; years 0 1 0
+  second                         -              -              -              -     2 (43) [1]     1 (75) [1]    0 (150) [0]    0 (287) [1]    0 (490) [0]    0 (408) [0] | all 0.2 (1459) [3]; years 0 0 1
+  third               7 (180) [12]     9 (65) [6]     4 (24) [1]              -              -              -              -              -              -              - | all 7.0 (270) [19]; years 4 11 6
+  short                          -  18 (100) [18]  19 (262) [49]   6 (283) [18]    2 (128) [3]     0 (61) [0]     0 (24) [0]              -              -              - | all 10.1 (874) [88]; years 13 9 8
+  all                 5 (219) [12]  14 (166) [24]  17 (298) [51]   6 (311) [20]   5 (200) [10]    5 (184) [9]    4 (228) [8]    1 (345) [4]    0 (542) [1]   0 (1384) [4] | all 3.7 (3877) [143]; years 4 4 3
+  columns: line to -30; -30 to -22; -22 to -15; -15 to -8; -8 to 0; 0 to 8; 8 to 15; 15 to 22; 22 to 30; 30 to line
+  short in the hole (past -15) and nearer the middle           18.2 (67 of 368) and 4.2 (21 of 506): +14.1 (2.1)
+  short -30 to -15 and up the middle (-7.5 on)                 18.2 (67 of 368) and 1.3 (3 of 223): +16.9 (2.7)
+  third on the line (to -35) and off it                        6.0 (7 of 117) and 7.8 (12 of 153): -1.9 (3.1)
+  third to -30 and off it                                      6.7 (12 of 180) and 7.8 (7 of 90): -1.1 (3.3)
+    2024: short in the hole and nearer the middle              22.0 (27 of 123) and 6.1 (10 of 165): +15.9 (4.0)
+    2025: short in the hole and nearer the middle              17.8 (21 of 118) and 3.3 (6 of 180): +14.5 (3.4)
+    2026: short in the hole and nearer the middle              15.0 (19 of 127) and 3.1 (5 of 161): +11.9 (3.3)
+  pitcher: toward third (under -7.5) and the rest              4.5 (3 of 67) and 8.9 (27 of 302): -4.5 (3.7)
+
+THE FAILED THROW TO THIRD
+  Savant: fielder's choice, nobody out: 40 {2024: 19, 2025: 8, 2026: 13} | the man then: {'up': 23, 'held': 17} | by outs before {1: 26, 0: 14} | an error in the words 16
+  ... and he is at third or beyond: 23 {2024: 11, 2025: 4, 2026: 8} a league-season 7.9; by who had it {6.0: 10, 1.0: 9, 4.0: 2, 2.0: 1, 5.0: 1}; by slice {'line to -30': 1, '-30 to -22': 1, '-22 to -15': 5, '-15 to -8': 5, '-8 to 0': 1, '0 to 8': 2, '8 to 15': 2, '15 to 22': 5, '22 to 30': 1, '30 to line': 0}
+  Retrosheet: FC, nobody out: 40 {2024: 19, 2025: 8, 2026: 13} | of them he is at third or beyond 23 | Savant calls them {'fielders_choice': 40}
+  the scorer's codes: [('FC1/G13.B-1', 3), ('FC1/G1S.B-1', 3), ('FC6/G6.B-1', 2), ('FC1/G13.2-3(E1/TH);B-1', 2), ('FC6/G6.2-3(E6/TH);B-1', 2), ('FC6/G6.2-3;B-1', 2), ('FC6/G6.2X3(64E5);B-1', 1), ('FC4/G4S.2-3;B-1', 1), ('FC1/G1S.2X3(1E5);B-1', 1), ('FC1/G4MS.2-2(E1/TH);B-1', 1), ('FC5/G56.B-1', 1), ('FC4/G4.2-H(E4/TH)(NR);B-1', 1), ('FC1/G1S.2-3;B-1', 1), ('FC6/G6.2-H(E6/TH)(NR)(UR);B-2', 1), ('FC1/G1S.2-3;B-2', 1), ('FC1/G1.2-3;B-1', 1), ('FC6/G56.B-1', 1), ('FC1/G1.2-2(E1/TH);B-1', 1), ('FC6/G6.2-3(E6);B-1', 1), ('FC2/G1S.2-3;B-1', 1), ('FC3/G34.B-1', 1), ('FC6/G6M+.B-1', 1), ('FC5/G5.2-3(E5);B-1', 1), ('FC1/G1S.2-H(E1/TH)(NR)(UR);B-1', 1), ('FC6/G6S.2-3;B-1', 1), ('FC6/G6.2X3(65E4);B-1', 1), ('FC1/G13.2-3;B-1', 1), ('FC1/G1.B-1', 1), ('FC6/G6D.B-1', 1), ('FC6/G6.2X2(64E5);B-1', 1)]
+  Savant's choices with he at third, by code: [('FC1/G13.2-3(E1/TH);B-1', 2), ('FC6/G6.2-3(E6/TH);B-1', 2), ('FC6/G6.2-3;B-1', 2), ('FC6/G6.2X3(64E5);B-1', 1), ('FC4/G4S.2-3;B-1', 1), ('FC1/G1S.2X3(1E5);B-1', 1), ('FC4/G4.2-H(E4/TH)(NR);B-1', 1), ('FC1/G1S.2-3;B-1', 1), ('FC6/G6.2-H(E6/TH)(NR)(UR);B-2', 1), ('FC1/G1S.2-3;B-2', 1), ('FC1/G1.2-3;B-1', 1), ('FC6/G6.2-3(E6);B-1', 1), ('FC2/G1S.2-3;B-1', 1), ('FC5/G5.2-3(E5);B-1', 1), ('FC1/G1S.2-H(E1/TH)(NR)(UR);B-1', 1), ('FC6/G6S.2-3;B-1', 1), ('FC6/G6.2X3(65E4);B-1', 1), ('FC1/G13.2-3;B-1', 1), ('FC6/G6.2XH(6E5)(NR)(UR);B-2', 1), ('FC1/G1S-.2-3;B-2', 1)]
+
+  WHAT ELSE IT HIDES
+  a wild throw to third (TH3, or his advance on an error): 56 | events {'single': 38, 'fielders_choice': 13, 'field_error': 4, 'field_out': 1} | codes [('S4/G34.2-H(E4/TH)(NR);B-2', 2), ('FC1/G13.2-3(E1/TH);B-1', 2), ('S6/G6.2-3(E6/TH)', 2), ('FC6/G6.2-3(E6/TH);B-1', 2), ('S4/G4.2-H(E4/TH)(NR)', 2), ('S6/G6S.2-H(E6/TH)(NR)(UR)', 2), ('S5/G56.2-3(E5/TH)', 1), ('FC6/G6.2X3(64E5);B-1', 1), ('S5/G5.2-H(E5/TH)(NR)', 1), ('S1/G3S.2-H(E1/TH)(NR)(UR)', 1), ('FC1/G1S.2X3(1E5);B-1', 1), ('FC4/G4.2-H(E4/TH)(NR);B-1', 1)]
+  infield hits on which he took third: 428 a league-season 148; by who {1.0: 73, 2.0: 4, 3.0: 64, 4.0: 108, 5.0: 72, 6.0: 107} | the words say a throw or a choice: 41
+  a choice on which he stayed at second (or went back): 17
+
+THE GATE'S ROW: rundowns out 2; left 21, years [10, 4, 7] = 7.2 a league-season (error 1.8) | with an error on the play 11 [6, 3, 2] = 3.8 (1.2) | none 10 [4, 1, 5] = 3.4 (1.2)
+  by who had it, no error: {1.0: 5, 6.0: 3, 4.0: 1, 2.0: 1} | error: {6.0: 5, 1.0: 4, 4.0: 1, 5.0: 1}
+  OUTS BY THE INFIELDER'S OWN PLAY, second alone or second and third, years [56, 55, 50] = 55.5 a league-season (error 4.3)

@@ -1,0 +1,28 @@
+plays 5458 runners 719 | log-likelihood with his own habit -1841.7, with one habit for all -1886.3
+of 100, a runner of 27.5 ft/s, over the habits; each year
+ infielders' balls
+   -40.0 deg:  22.0 |  20.9  19.5  25.7 | log-odds -1.46 (0.14)
+   -32.5 deg:  21.4 |  21.5  13.7  31.1 | log-odds -1.50 (0.18)
+   -26.0 deg:  35.5 |  30.9  37.4  36.6 | log-odds -0.69 (0.15)
+   -19.0 deg:  47.2 |  46.8  44.6  50.1 | log-odds -0.13 (0.14)
+   -11.0 deg:  74.9 |  71.9  77.1  77.0 | log-odds +1.26 (0.19)
+    -3.0 deg:  96.7 |  98.6  94.4  96.0 | log-odds +3.74 (0.42)
+    +5.0 deg:  96.8 |  94.5  97.5  97.9 | log-odds +3.76 (0.59)
+   +20.0 deg:  98.3 |  95.7  99.8  98.8 | log-odds +4.42 (0.42)
+   +36.0 deg:  98.6 |  98.5  97.7  99.5 | log-odds +4.60 (0.27)
+ the pitcher's
+   -35.0 deg:  77.1 |  62.6  82.6  84.4 | log-odds +1.40 (0.41)
+   -11.0 deg:  79.6 |  75.3  91.9  75.7 | log-odds +1.57 (0.46)
+    +0.0 deg:  59.5 |  62.7  52.1  62.9 | log-odds +0.45 (0.34)
+   +11.0 deg:  53.5 |  45.5  70.4  38.8 | log-odds +0.17 (0.27)
+   +20.0 deg:  75.8 |  80.1  75.9  75.1 | log-odds +1.32 (0.38)
+   +35.0 deg:  95.8 |  93.1  95.6  96.4 | log-odds +3.45 (0.52)
+speed, log-odds a ft/s: +0.132 (0.046); years +0.175 (0.076) +0.164 (0.071) +0.102 (0.072)
+his own habit, one sd, log-odds: 0.870 (0.071); years 1.01 (0.13) 0.64 (0.20) 0.83 (0.18)
+
+His baserunning (Savant's extra-base runs a chance, his speed out, shrunk): log-odds one TRUE sd: +0.154 (0.086) on 3640 plays; speed beside it +0.183; his own habit left 0.830
+   2024: +0.177 (0.163)
+   2025: +0.415 (0.160)
+   2026: +0.001 (0.154)
+share of the variance between runners (log-odds) by his speed 4, baserunning 3, of 100
+{"KI": [-40, -32.5, -26, -19, -11, -3, 5, 20, 36], "KP": [-35, -11, 0, 11, 20, 35], "I": [-1.456, -1.498, -0.692, -0.129, 1.262, 3.735, 3.76, 4.416, 4.603], "P": [1.399, 1.567, 0.445, 0.166, 1.316, 3.449], "v": 0.132, "own": 0.87, "br": 0.154, "brErr": 0.086}

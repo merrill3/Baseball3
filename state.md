@@ -32867,3 +32867,137 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
   5. **Outside question 19 corrected before it is sent** (the 5.5 line; what 641 found at third added).
 - **For the map:** rundowns (none in our game; off the man on second about 17 a league-season, half off the pitcher); who covers third when the third baseman has the ball; the pitcher's ball with a man on second.
 - **Told, for 642:** fast runners go more than slow ones by 8 of 100 or more on balls in front, 1 in 2; the spread between runners is wider than chance alone gives, 3 in 5; the candidate passes its direction gate (eight of ten slices within 10), 3 in 5; every gate at once on the judged seeds, 2 in 5; the ground-single gate misses again by luck (the arms within an error of each other), 1 in 3.
+
+## 642. Step 7b2q7: the man on second on a ground ball, by where the ball goes (paper, and a second candidate on a scratch copy). **MLB's runners do differ, and it's the man himself: not his club, hardly his legs, hardly good baserunning. The candidate puts everything on this play right but one: its fielder's throws to third fail 15 times a season, MLB's 7. So no sheet** (Dec 29, 2026; `claude/r24-07b2q7`; nothing in `js/`; `tools/lib/audit/r24-07b2q7/`, told first in `plan.md`)
+
+**The answer**
+- **Do MLB's runners differ? Yes.** Of 113 runners with 15 chances or more, the 10th, 50th and 90th go on 50, 73 and 89 of 100. One shared habit would give 55, 71 and 85, and no more than 1 drawn league in 1,000 was as wide.
+- **What's his is his own.** It lasts from season to season, and two men of one club share none of it. Of the difference between runners (as variance), his speed is 4 of 100, good baserunning 3, **the man himself 93**.
+- **Does the candidate pass? No: 8 of this play's 9 gates, and all of 628a's, A and B.** The miss is the failed throw to third: 14.7 a league-season (1.9), MLB 7.2 (1.8), 2.9 errors apart. `hbfw` has 1.1 there; the arms differ by 13.6 (about 2), so it's the rule and not luck.
+
+**For the architect, first**
+1. 🚩 **The spread between runners needs a daring of his own, and the owner chose against one** (DESIGN.md section 10, "No baserunning tendency": how much safety he wants is the same for every runner). I built it on the scratch copy only because the brief gates it. Without it (`second2s`, build seeds) the spread is 3.2 of 100, MLB's 8.7. **So that gate and the owner's choice can't both stand.** Everything else in the rule works without it. *It's the owner's call before any sheet.*
+2. 🚩 **The game's .12 at third has no spread, and no way of asking meets both the outs and the failed throws.** With the spread the reader gives MLB (.55 s): outs 66, failed throws 15. With the bare .12: outs 90 (MLB 56), failed 1. *Told on paper before any season.*
+3. **MLB's runner still goes a little by the clock** once direction, speed and habit are taken out: at short, about a third the odds for each second the ball beats him by (-1.15, error .16, on the log-odds); over all balls -.59 (.09). At third and for the pitcher, nothing told. On paper that's worth 6 to 8 outs a season. **641a's "hardly follows the clock" is right except at short.** *Not in the brief's rule, so not in the arm.*
+4. **Our game today has legs count about twice too much:** in front, the fast third goes 14 of 100 more than the slow (MLB 6.9).
+5. **One gate is read another way than written,** said before anything was played: a season of ours has about three runners with 15 chances, so the 10th-to-90th spread can't be counted. I gate the spread beyond chance, read from pairs of one runner's plays.
+
+**1. MLB's runners, one by one** (5,474 plays, second alone, under two out; `out/runners.txt`, `out/whose.txt`)
+
+| Goes of 100, fast third less slow | As counted | On one mix of balls (error) | 2024 2025 2026 |
+|---|---|---|---|
+| Every ball | +5.0 | +4.0 (1.1) | +5.2 +4.1 +2.6 |
+| In front of him | +6.3 | **+6.9 (2.1)** | +8.8 +8.3 +3.6 |
+| ... fastest tenth less slowest | | +9.8 | |
+| Behind him | +.7 | +1.3 (.9) | +1.8 -.4 +2.5 |
+
+| Between runners, beyond chance and the mix of balls | Every ball, one sd of 100 | In front |
+|---|---|---|
+| All of it | **8.7** (years 10.6 6.6 8.9) | 15 |
+| His speed out | 8.3 | 14.7 |
+| One runner, same season; different seasons | 8.5; 8.2 | 15.4; 14.3 |
+| Two men of one club, one season | none | 2.5, inside its error |
+
+- **Good baserunning** (Savant's extra-base runs, speed out): one sd is worth 2.2 of 100 (1.1) in front; by year +2.8, +4.0, -.8. His lead off second: 2.3 (.9).
+- **Those who go more are put out more:** 15 of 100 goes against 6. *Partly built in, since an out counts as a go. It reads as daring, not judgment.*
+- **By outs:** one out, 5.5 more (.9) than none. **Late and close** +2.1 (1.2); **behind by three** -2.4 (1.3); **ahead by three** +1.3 (1.3): none told apart from nothing. *None of these is in the rule.*
+- **By direction, every year within 10 of the three together:** 24, 33, 50, 73, 88, 81, 85, 94, 97, 98. The pitcher's ball: 55 up the middle, 79 at the line, 95 toward first.
+
+**2. MLB's fielder** (`out/fielder.txt`)
+
+| Put out by the infielder's own play, of 100 who go | MLB | 2024 2025 2026 |
+|---|---|---|
+| Short, in the hole (past 15 degrees toward third) | **18.2** | 22 18 15 |
+| Short, nearer the middle | **4.2** | 6 3 3 |
+| Third, on the line; off it | 6.0; 7.8 | not told apart |
+| Pitcher; first; second | 8.1; .3; .2 | |
+
+- **The failed throw: 21 in three seasons (10, 4, 7), 7.2 a league-season (1.8).** 11 have an error on the play, 10 none (3.4). Two rundowns are left out. Savant and Retrosheet agree on all 40 choices with nobody out. *641's "9" left out the ones with an error.*
+- **What that scoring hides:** a late throw when the batter would have been safe is a hit, and 148 infield hits a season move him to third, nine in ten with no throw or choice in the words. If a scorer gives a hit on some we count as a choice, MLB's true number is above 7. **All-safe plays point that way: MLB 247 a season, ours 175.** *So the gate may be too tight; I can't show it.*
+
+**3. The rule** (nothing fitted to our outs; `out/habit.txt`, `out/look.txt`)
+- **Where the ball goes,** a smooth line: infielders' balls, of 100: 22 at the third-base line, 36 at 26 degrees, 47 at 19, 75 at 11, 97 from up the middle on. The pitcher's ball apart.
+- **His speed** +.132 log-odds a ft/s (.046). **Our Baserunning** +.154 for one sd (.086). It would give 3 of 100 of MLB's difference between runners, 7 with speed. **His own habit** .86, one draw a player.
+- **The fielder looks at him** 14, 2, 2, 32 times of 100 (pitcher, first, second, third), short **51 in the hole and 24 nearer**, then asks .12 s, spread .55. *The reader's control passed first (short 50.5 and 15.1 read for 50 and 15 planted), and the rebuild gave 641's control files again exactly.*
+
+**4. The gates** (`out/beside.txt`, `out/gates.txt`; hashes pushed 04:26 as `5ec9e00f`, read once after)
+
+| | MLB | `hbfw`, judged | Build, 643 to 646 | **Judged, 647 to 650** | |
+|---|---|---|---|---|---|
+| Second alone, none out: held up out | 31 65 3.6 | 44 56 .5 | 31 66 3.2 | **30 66 3.6** | pass |
+| Second alone, one out | 27 69 3.5 | 47 53 .4 | 32 65 3.2 | **30 67 3.5** | pass |
+| Second and third, none out | 59 38 2.1 | 61 39 .2 | 60 39 1.0 | **54 45 1.7** | pass |
+| *Second and third, one out (read)* | 32 66 1.5 | 64 36 .2 | 55 44 1.1 | 57 42 1.5 | |
+| Direction: slices within 10 | | | 10 of 10 | **10 of 10** | pass |
+| By who has it, within 10 | | | 5 of 5 | **5 of 5** | pass |
+| Infielder's own outs a season | 56 (4) | 8 | 62 (4) | **66 (4)** | pass, +1.7 errors |
+| **The failed throw** | 7.2 (1.8) | 1.1 | 12.9 (1.8) | **14.7 (1.9)** | **miss, +2.9 errors** |
+| Fast less slow, in front | 6.9 | 14.1 | 6.9 | **5.3** | pass |
+| Between runners, one sd | 8.7 | 11.5 | 10.2 | **10.5** | pass |
+| 628a's, A and B | | all pass | all pass | **all pass** | |
+| ... first to third on a ground single | 32.5 | 35.5 | 35.9 | **36.6** (+1.2, error 1.0) | pass |
+| Double plays: first alone; first and second; full | 32.6 32.3 27.2 | 31.6 34.7 28.4 | 31.4 33.1 27.4 | **31.2 33.3 29.2** | pass |
+| Wild pitches and passed balls a team-game | .343 | .328 | .327 | **.328 (.007)** | level |
+| *Check:* runs less `hbfw` | | | +.013 (.039) | +.028 (.021) | none seen |
+
+*`hbfw`'s 11.5 between runners is his legs, not a habit: in front it reads 9.1, MLB 15.3, the candidate 15.8.*
+
+| Beside it, build seeds only | Own outs (56) | Failed throw (7.2) | Between runners (8.7) |
+|---|---|---|---|
+| `second2`, judged | 62 | 12.9 | 10.2 |
+| `second2s`: no habit of his own | 56 | 12.9 | **3.2** |
+| `second2a`: ask .04 | 65 | 15.0 | 10.5 |
+| `second2n`: .12 bare | **90** | 1.1 | 9.1 |
+
+**What could cancel, looked at**
+- **Right on the whole and wrong for fast and slow:** no, both match.
+- **Direction against who has the ball:** both match. *But short's outs run over in both parts (27 and 7 of 100; MLB 18 and 4) and hold up the season's total.*
+- **More going against more looking:** `second2n` shows it: goes right, outs far too many.
+- **None out against one:** the outs come level (3.6 and 3.5). MLB's 5.5 more goes with one out isn't built, and doesn't show at these gates.
+- **Hit against choice:** above.
+
+**5. What it leaves** (counted, not mended): rundowns, none in our game (MLB 51 outs in three seasons with second alone). Third base stands empty when the third baseman has the ball. The man on third (question 19): he's why second and third with one out can't match.
+
+**Told and got**
+- **Right:** fast less slow in front and behind; wider than chance; his own and lasting; baserunning small; short by side, third not told apart; the codes agree; the control; MLB's two shares at short; no arm meets both; the gate that would miss; every other gate.
+- **Wrong:** chance is most of what is seen (it's 4 parts of 10, I said over two thirds); under 6 of 100 left to the man (8.3); fewer go late and close (none told); 3 to 10 fewer when behind by three (2.4); failed throws 2 to 6 (7.2); on the build seeds 14 to 22 failed (12.9).
+- **The architect's (641a):** fast less slow 8 or more, 1 in 2: **no, 6.9.** Wider than chance, 3 in 5: **yes.** The direction gate, 3 in 5: **yes, ten of ten.** Every gate at once, 2 in 5: **no.** The ground single misses by luck, 1 in 3: **no, it passes.**
+
+**Decisions (Claude's defaults)**
+- **The judged arm has the spread as read (.55).** *Why: it's MLB's own reading and fits far better (misfit 366 against 509). The bare .12 played beside it.*
+- **His own habit is built, on the scratch copy only.** *Why: the brief gates it; the arm without it shows what it does.*
+- **The failed throw is counted by the scorer's rule** (the batter would have been out at first), wild throws in. *Why: MLB's number is a scorer's.*
+- **One out against none, the score and the clock are left out.** *Why: the brief's rule doesn't have them.*
+- **The judged seeds were opened though the build seeds had a miss.** *Why: the brief asks for all gates at once there, and the arm wasn't changed.*
+
+**Not verified**
+- `whose642.py` was told after `runners642.py` was read, and `clock642.py` was written after the paper was read.
+- The looks and the spread come from few throws, and third's share moves from 16 to 58 of 100 by year.
+- Baserunning's size reaches nearly to nothing inside two errors, and 2026 alone shows none.
+- Whether .55 s is the fielder's own or our clock's error on MLB's plays.
+- `node tools/test.js` and the browser check weren't run: `js/` is untouched. The four arms passed every rule check in `gametest 1000 7` on the scratch copy.
+
+**What I'd do next (advice):** ask the owner about a runner's own daring first. Then one more candidate with the clock in the rule at short, and a decision on whether the failed throw should be gated on all-safe plays, where the scorer can't hide anything. *Seeds 643 to 650 are used.*
+
+**To test it:** `HANDOFF.md` in the folder. *(The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.)*
+**Branch:** `claude/r24-07b2q7`. No pull request; `docs/plan.md` untouched; none of the five docs changed, so no sync is needed.
+**Prompt for the next session (if the architect agrees):** "Read `CLAUDE.md`, `state.md` 642 and the ruling on it, and `tools/lib/audit/r24-07b2q7/HANDOFF.md`. Do the step the ruling names, on a scratch copy, on the seeds it gives."
+
+### 642a. The architect's ruling on 642: accepted. **The second candidate puts the man on second right in every row of this play but one: its infielder's throws to third fail 15 times a league-season by the scorer's count, MLB's 7. No sheet. MLB's runners differ from each other by something of their own that lasts, which `DESIGN.md` rules out: that is the owner's to decide. A third candidate, the last by rule, only after a reach check on paper** (Dec 29, 2026)
+- **Ruling: accepted, merged by squash (paper and scratch; nothing in `js/`; the judged seasons' hashes pushed 04:26, read once at 04:28; no play text with names).** A gate that couldn't be counted as written (the 10th-to-90th runner, with three such runners a season of ours) was said before anything was played and read another way; an arm without the runner's own habit was played beside, so the owner's question has its number.
+- **Told and got (mine, 641a):** fast less slow by 8 or more, 1 in 2: **no, 6.9.** Wider than chance, 3 in 5: **yes.** The direction gate, 3 in 5: **yes, ten of ten.** Every gate at once, 2 in 5: **no.** The ground single misses by luck, 1 in 3: **no, it passes** (36.6; the arms 1.2 apart, error 1.0).
+- **What is measured:**
+  - **MLB's runners differ beyond chance:** the 10th, 50th and 90th of 113 go on 50, 73 and 89 of 100; one shared habit gives 55, 71, 85. **One standard deviation is 8.7 of 100 (by year 10.6, 6.6, 8.9), 15 on balls in front.** It lasts from season to season (8.2 across seasons against 8.5 within) and two men of one club share none. **Speed is 4 parts in 100 of it, good baserunning 3, the man himself 93.** Those who go more are put out more (15 of 100 goes against 6): daring, not judgment.
+  - **Our game today lets legs count twice too much:** in front, the fast third goes 14 more of 100 than the slow; MLB 6.9 (2.1).
+  - **The candidate, judged:** second alone 30, 66, 3.6 and 30, 67, 3.5 (MLB 31, 65, 3.6 and 27, 69, 3.5); direction ten slices of ten; by who five of five; the infielder's own outs 66 (MLB 56, error 4: inside two); **the failed throw 14.7 (1.9) against 7.2 (1.8).**
+- **A correction to 641a, mine:** "his going hardly follows the clock" is right except at short, where MLB's man goes about a third as often, in odds, for each second the ball beats him by (-1.15 on the log-odds, error .16).
+- **What could cancel, kept in view:** short's outs run over in both its halves (27 and 7 of 100 who go; MLB 18 and 4) and hold up the season's total; with the ask bare (.12, no spread) the goes are right and the outs 90: **more looking against more going is live here.** Outs and failed throws together are 81 a season against MLB's 63: **the fielder throws too often, whichever way the spread is set.**
+- **Named, not settled:**
+  - **The ask's spread, .55 s,** may be the fielder's own or our clock's error on MLB's plays. It is a stand-in until told apart.
+  - **MLB's 7.2 is a scorer's count** (the batter would have been out at first). A late throw to third when the batter was safe anyway is a hit. **The gate stays as written** (5.12): it could be too tight, and nobody has shown it.
+- **Ruled:**
+  1. **For the owner (asked today): may a runner have a daring of his own?** `DESIGN.md` section 10: "No baserunning tendency ... the same for every runner" (owner's choice, Nov 20, 2026). MLB says it exists, lasts, and isn't speed or skill. Without it our spread between runners is 3.2 of 100 against 8.7. **My pick: yes, as a hidden trait** (as Deception was added), sized by MLB's spread, read here on one play only and to be read on others before it is built wider. *Until they answer, nothing with it is built; the spread gate is read on the arm that has it.*
+  2. **The third candidate is the last (5.11 R2, Door A): one named part misses; the cause has a measured part with a named fix (the clock at short, at MLB's own value, which belongs in the rule on its own account).** **Door A's third condition comes first, on paper:** on the logged plays of the second candidate, the clock at short put in at MLB's value, **nothing else moved**: do the infielder's own outs and the failed throw both come inside two errors, with every other row kept? **If not: no third candidate; it comes to the owner with the numbers** (a gate set aside is theirs).
+  3. **Step 7b2q8** (brief `07b2q8-third-candidate.md`, report 643; a fresh session, Opus, medium): the reach check; then, only if it reaches, the third candidate in two arms (with and without the runner's own habit), build seeds 651 to 654, judged once on 655 to 658.
+  4. **Three times now I set a gate before reading what its number was made of** (628a; 641a's 78; this one's scorer's count). **From here a brief's gate on a count names what the count is made of and who scored it, or it is a read row.**
+- **Told, for 643:** the clock at short alone brings both rows inside two errors on paper, 2 in 5; if a third candidate is played, every gate at once, 1 in 2; the clock at short takes 5 or more off the failed throws, 1 in 4.
