@@ -1,0 +1,86 @@
+
+#### FOUR LEANS (the going mark is the steal seen another way, so the two are one)
+ speed left in, same season: on the factor grounder 0.38 (0.09), hits 0.91 (0.05), tagging up 0.61 (0.06), steal and mark 0.77 (0.05)
+     of each lean's own difference, the factor's share: 15 83 37 60 of 100 | of what is shared, one factor carries 96 of 100 (10th to 90th 91 to 98) | misfit 0.8 on 2 free | of the links' size it explains 100
+     left over, over two errors: none
+ speed left in, one season with another: on the factor grounder 0.45 (0.09), hits 0.96 (0.04), tagging up 0.87 (0.09), steal and mark 0.79 (0.04)
+     of each lean's own difference, the factor's share: 20 92 76 62 of 100 | of what is shared, one factor carries 94 of 100 (10th to 90th 90 to 97) | misfit 1.5 on 2 free | of the links' size it explains 100
+     left over, over two errors: none
+ speed taken out, same season: on the factor grounder 0.33 (0.11), hits 0.78 (0.14), tagging up 0.42 (0.11), steal and mark 0.52 (0.11)
+     of each lean's own difference, the factor's share: 11 60 18 27 of 100 | of what is shared, one factor carries 89 of 100 (10th to 90th 81 to 93) | misfit 2.6 on 2 free | of the links' size it explains 97
+     left over, over two errors: none
+ speed taken out, one season with another: on the factor grounder 0.47 (0.10), hits 1.00 (0.06), tagging up 0.64 (0.20), steal and mark 0.39 (0.08)
+     of each lean's own difference, the factor's share: 22 100 41 16 of 100 | of what is shared, one factor carries 87 of 100 (10th to 90th 79 to 92) | misfit 2.8 on 2 free | of the links' size it explains 96
+     left over, over two errors: none
+
+#### EACH PLAY (the tag from third can't be read)
+ speed left in, same season: on the factor grounder 0.38 (0.09), first to third 0.94 (0.04), second to home 1.00 (0.03), first to home 1.00 (0.03), tag from second 0.54 (0.07), steal 0.72 (0.03)
+     of each lean's own difference, the factor's share: 15 88 100 100 29 52 of 100 | of what is shared, one factor carries 94 of 100 (10th to 90th 89 to 94) | misfit 4.9 on 9 free | of the links' size it explains 100
+     left over, over two errors: none
+ speed left in, one season with another: on the factor grounder 0.47 (0.09), first to third 0.91 (0.03), second to home 0.91 (0.04), first to home 1.00 (0.02), tag from second 0.69 (0.10), steal 0.78 (0.03)
+     of each lean's own difference, the factor's share: 22 83 83 99 47 61 of 100 | of what is shared, one factor carries 92 of 100 (10th to 90th 87 to 93) | misfit 5.3 on 9 free | of the links' size it explains 100
+     left over, over two errors: none
+ speed taken out, same season: on the factor grounder 0.33 (0.09), first to third 0.87 (0.11), second to home 0.99 (0.11), first to home 0.96 (0.10), tag from second 0.34 (0.10), steal 0.45 (0.07)
+     of each lean's own difference, the factor's share: 11 75 99 91 11 21 of 100 | of what is shared, one factor carries 87 of 100 (10th to 90th 78 to 88) | misfit 7.5 on 9 free | of the links' size it explains 94
+     left over, over two errors: none
+ speed taken out, one season with another: on the factor grounder 0.47 (0.10), first to third 0.91 (0.10), second to home 0.70 (0.15), first to home 0.87 (0.13), tag from second 0.48 (0.17), steal 0.44 (0.08)
+     of each lean's own difference, the factor's share: 22 82 49 76 23 19 of 100 | of what is shared, one factor carries 78 of 100 (10th to 90th 69 to 81) | misfit 9.0 on 9 free | of the links' size it explains 92
+     left over, over two errors: tag from second with first to home -0.52 (0.26)
+
+#### FIFTHS: runner-seasons cut in five by one lean (pulled toward the middle by what is known of it); what the others do, tries less expected of 100 chances, on other plays; (error)
+
+ speed left in, cut by: grounder (152 runner-seasons)
+   fifth 1  grounder -18.3 (3.6)   hits  +4.0 (2.1)   tags  +2.1 (1.7)   steal  +1.4 (1.4)   mark  +0.4 (0.7)   | speed 27.6 age 28.2 extra-base runs a chance +0.005 lead 10.2
+   fifth 2  grounder  -5.8 (1.2)   hits  +2.4 (1.9)   tags  +1.2 (1.5)   steal  +1.8 (1.5)   mark  +0.3 (0.5)   | speed 28.0 age 27.8 extra-base runs a chance +0.017 lead 10.7
+   fifth 3  grounder  +0.8 (0.3)   hits  +3.5 (1.9)   tags  +1.4 (1.4)   steal  +2.7 (1.4)   mark  +0.7 (0.6)   | speed 27.9 age 28.3 extra-base runs a chance +0.026 lead 10.3
+   fifth 4  grounder  +8.7 (1.7)   hits  +3.4 (1.8)   tags  +2.9 (2.1)   steal  +3.4 (1.6)   mark  +1.4 (0.8)   | speed 28.2 age 26.8 extra-base runs a chance +0.029 lead 10.5
+   fifth 5  grounder +20.1 (3.8)   hits  +9.5 (2.5)   tags  +4.5 (2.3)   steal  +6.5 (2.1)   mark  +2.0 (0.7)   | speed 28.1 age 25.8 extra-base runs a chance +0.033 lead 10.7
+
+ speed left in, cut by: extra base, hits (1016 runner-seasons)
+   fifth 1  grounder  -4.9 (1.4)   hits -15.0 (1.2)   tags  -3.5 (0.8)   steal  -5.4 (0.5)   mark  -2.0 (0.2)   | speed 26.0 age 29.2 extra-base runs a chance -0.052 lead 9.7
+   fifth 2  grounder  -0.4 (1.5)   hits  -6.0 (0.5)   tags  -0.3 (0.7)   steal  -2.7 (0.5)   mark  -1.2 (0.2)   | speed 27.0 age 28.6 extra-base runs a chance -0.013 lead 10.1
+   fifth 3  grounder  +0.2 (1.2)   hits  +0.5 (0.1)   tags  -0.5 (0.7)   steal  -0.6 (0.5)   mark  -0.1 (0.2)   | speed 27.5 age 27.8 extra-base runs a chance +0.003 lead 10.4
+   fifth 4  grounder  -0.6 (1.1)   hits  +5.9 (0.4)   tags  +1.4 (0.7)   steal  +2.0 (0.5)   mark  +0.7 (0.2)   | speed 27.9 age 27.3 extra-base runs a chance +0.019 lead 10.7
+   fifth 5  grounder  +4.1 (1.3)   hits +15.2 (1.2)   tags  +3.0 (0.8)   steal  +6.6 (0.8)   mark  +2.3 (0.3)   | speed 28.4 age 26.6 extra-base runs a chance +0.043 lead 10.9
+
+ speed left in, cut by: tagging up (687 runner-seasons)
+   fifth 1  grounder  -2.3 (1.5)   hits  -2.7 (1.0)   tags -12.3 (1.1)   steal  -2.0 (0.6)   mark  -0.7 (0.2)   | speed 27.0 age 28.2 extra-base runs a chance -0.007 lead 10.2
+   fifth 2  grounder  -0.8 (1.5)   hits  -0.0 (0.9)   tags  -4.4 (0.4)   steal  -0.8 (0.7)   mark  -0.5 (0.3)   | speed 27.2 age 27.8 extra-base runs a chance -0.005 lead 10.3
+   fifth 3  grounder  -0.1 (1.5)   hits  +0.3 (1.0)   tags  +0.1 (0.1)   steal  +0.1 (0.6)   mark  -0.0 (0.3)   | speed 27.5 age 27.9 extra-base runs a chance +0.010 lead 10.3
+   fifth 4  grounder  +1.4 (1.4)   hits  -0.1 (0.9)   tags  +4.6 (0.4)   steal  +0.2 (0.7)   mark  +0.2 (0.3)   | speed 27.5 age 28.2 extra-base runs a chance +0.005 lead 10.5
+   fifth 5  grounder  +1.9 (1.4)   hits  +4.7 (1.0)   tags +12.4 (1.1)   steal  +4.5 (0.8)   mark  +1.2 (0.3)   | speed 28.1 age 27.6 extra-base runs a chance +0.019 lead 10.6
+
+ speed left in, cut by: steal (1140 runner-seasons)
+   fifth 1  grounder  -2.2 (1.4)   hits  -9.0 (0.9)   tags  -4.9 (0.8)   steal  -7.9 (0.6)   mark  -2.6 (0.2)   | speed 26.1 age 28.8 extra-base runs a chance -0.037 lead 9.5
+   fifth 2  grounder  -4.4 (1.3)   hits  -5.1 (0.7)   tags  -1.0 (0.7)   steal  -5.5 (0.4)   mark  -1.6 (0.2)   | speed 26.7 age 28.8 extra-base runs a chance -0.020 lead 10.0
+   fifth 3  grounder  -0.3 (1.2)   hits  +1.4 (0.6)   tags  -0.1 (0.7)   steal  -2.3 (0.2)   mark  -0.7 (0.2)   | speed 27.4 age 28.1 extra-base runs a chance +0.007 lead 10.5
+   fifth 4  grounder  +1.3 (1.3)   hits  +5.2 (0.7)   tags  +1.8 (0.7)   steal  +2.8 (0.2)   mark  +1.1 (0.2)   | speed 28.0 age 27.2 extra-base runs a chance +0.019 lead 10.8
+   fifth 5  grounder  +3.2 (1.1)   hits  +7.9 (0.9)   tags  +3.5 (0.7)   steal +12.7 (1.0)   mark  +4.0 (0.4)   | speed 28.6 age 26.3 extra-base runs a chance +0.033 lead 11.1
+
+ speed taken out, cut by: grounder (152 runner-seasons)
+   fifth 1  grounder -18.7 (3.7)   hits  +1.8 (1.3)   tags  +1.1 (1.5)   steal  +0.0 (1.0)   mark  -0.2 (0.6)   | speed 27.9 age 27.9 extra-base runs a chance +0.007 lead 10.3
+   fifth 2  grounder  -6.2 (1.2)   hits  -0.1 (1.5)   tags  +0.3 (1.4)   steal  -0.1 (0.9)   mark  -0.3 (0.3)   | speed 27.9 age 27.7 extra-base runs a chance +0.021 lead 10.6
+   fifth 3  grounder  +0.5 (0.4)   hits  +0.6 (1.6)   tags  +0.6 (1.4)   steal  +1.4 (1.1)   mark  +0.2 (0.6)   | speed 27.7 age 29.0 extra-base runs a chance +0.022 lead 10.3
+   fifth 4  grounder  +7.7 (1.5)   hits  +0.7 (1.1)   tags  +1.4 (2.0)   steal  -0.1 (1.1)   mark  +0.0 (0.6)   | speed 28.4 age 26.0 extra-base runs a chance +0.035 lead 10.8
+   fifth 5  grounder +19.5 (3.7)   hits  +4.8 (1.5)   tags  +2.7 (1.9)   steal  +3.0 (1.2)   mark  +1.0 (0.6)   | speed 27.8 age 26.3 extra-base runs a chance +0.027 lead 10.5
+
+ speed taken out, cut by: extra base, hits (1016 runner-seasons)
+   fifth 1  grounder  -3.5 (1.2)   hits -10.6 (0.8)   tags  -0.3 (0.6)   steal  -1.7 (0.3)   mark  -0.9 (0.2)   | speed 27.3 age 28.6 extra-base runs a chance -0.018 lead 10.1
+   fifth 2  grounder  +1.1 (1.2)   hits  -4.6 (0.3)   tags  -0.5 (0.7)   steal  -0.8 (0.4)   mark  -0.2 (0.2)   | speed 27.4 age 27.8 extra-base runs a chance +0.006 lead 10.4
+   fifth 3  grounder  -0.7 (1.3)   hits  -0.3 (0.1)   tags  -0.4 (0.7)   steal  -0.3 (0.4)   mark  +0.1 (0.2)   | speed 27.3 age 27.8 extra-base runs a chance +0.004 lead 10.3
+   fifth 4  grounder  +0.9 (1.3)   hits  +4.1 (0.3)   tags  +0.6 (0.7)   steal  +1.0 (0.5)   mark  +0.0 (0.2)   | speed 27.4 age 27.6 extra-base runs a chance +0.013 lead 10.4
+   fifth 5  grounder  +2.3 (1.3)   hits +11.4 (0.9)   tags  +0.9 (0.7)   steal  +1.7 (0.4)   mark  +0.7 (0.2)   | speed 27.4 age 27.8 extra-base runs a chance +0.022 lead 10.6
+
+ speed taken out, cut by: tagging up (687 runner-seasons)
+   fifth 1  grounder  -1.6 (1.5)   hits  -0.6 (0.6)   tags -11.7 (1.1)   steal  -0.3 (0.5)   mark  -0.2 (0.2)   | speed 27.4 age 27.7 extra-base runs a chance +0.004 lead 10.4
+   fifth 2  grounder  -0.6 (1.4)   hits  +1.2 (0.7)   tags  -3.9 (0.4)   steal  -0.1 (0.5)   mark  -0.2 (0.2)   | speed 27.5 age 27.7 extra-base runs a chance +0.004 lead 10.4
+   fifth 3  grounder  -1.0 (1.5)   hits  +0.0 (0.7)   tags  -0.1 (0.1)   steal  -0.0 (0.5)   mark  -0.1 (0.2)   | speed 27.5 age 27.7 extra-base runs a chance +0.012 lead 10.4
+   fifth 4  grounder  +2.8 (1.4)   hits  -1.8 (0.7)   tags  +4.4 (0.4)   steal  +0.1 (0.5)   mark  +0.1 (0.2)   | speed 27.3 age 28.4 extra-base runs a chance -0.003 lead 10.3
+   fifth 5  grounder  +0.4 (1.4)   hits  +1.9 (0.7)   tags +11.4 (1.1)   steal  +1.7 (0.5)   mark  +0.2 (0.2)   | speed 27.5 age 28.2 extra-base runs a chance +0.008 lead 10.4
+
+ speed taken out, cut by: steal (1140 runner-seasons)
+   fifth 1  grounder  -1.6 (1.3)   hits  -2.7 (0.6)   tags  -1.5 (0.6)   steal  -5.7 (0.4)   mark  -1.7 (0.2)   | speed 27.4 age 28.2 extra-base runs a chance -0.010 lead 10.0
+   fifth 2  grounder  -1.2 (1.1)   hits  -2.4 (0.5)   tags  -0.6 (0.7)   steal  -3.3 (0.3)   mark  -0.9 (0.1)   | speed 27.1 age 28.1 extra-base runs a chance -0.005 lead 10.0
+   fifth 3  grounder  -0.1 (1.3)   hits  -0.0 (0.6)   tags  -0.1 (0.6)   steal  -1.3 (0.1)   mark  -0.2 (0.2)   | speed 27.4 age 27.6 extra-base runs a chance +0.016 lead 10.4
+   fifth 4  grounder  +0.3 (1.3)   hits  +2.1 (0.6)   tags  +0.2 (0.7)   steal  +1.8 (0.2)   mark  +0.6 (0.2)   | speed 27.4 age 27.7 extra-base runs a chance +0.017 lead 10.5
+   fifth 5  grounder  +1.9 (1.1)   hits  +2.9 (0.6)   tags  +1.9 (0.7)   steal  +8.6 (0.7)   mark  +2.2 (0.3)   | speed 27.5 age 27.7 extra-base runs a chance +0.011 lead 10.8

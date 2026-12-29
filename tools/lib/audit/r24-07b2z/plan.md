@@ -43,3 +43,9 @@ Brief: `docs/overhaul/r24/07b2z-daring-across-plays.md`. Report: `state.md` 649.
 
 **Part 6**
 - What it will come to: a shared part and a part for each play; the steal kept apart, 3 in 5.
+
+## Added after parts 1 to 4 were read once (told before the next numbers)
+What I saw: the leans' links fall by half once speed is out, and hits and steals follow speed so closely (.87, .73) that a little noise left in sprint speed could still carry a link. Three more readings:
+- **Speed's own noise out too** (`partial.py`): the partial link from the corrected numbers, with sprint speed's steadiness read from seasons one and two apart. Told: hits with steal falls from .41 to .2 to .3; grounder with hits stays .3 to .4.
+- **The burst** (Savant's running splits, time over the first 30 ft, sprint speed out): goes with steals (.2 to .4), with the grounder not told from nothing.
+- **Who isn't in it** (`missing.py`): links among regulars and among the rest, fast half and slow half, flat weights; the next chance after being put out. Told: the links hold within .15 of each other; after an out the runner goes no less, inside two errors.
