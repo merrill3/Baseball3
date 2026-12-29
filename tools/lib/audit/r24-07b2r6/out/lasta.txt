@@ -1,0 +1,24 @@
+LEFT AT THE OTHER FIELDS' RATES FOR THE SAME CHANCE: got / told by the others, of the same plays (the difference, its error)
+  first to third, air, under two out     2024  tries 67 / 65 (+2, 8) ; made it 59 / 63 (-4, 7) ; out 8 / 1 (+7, 3)
+  first to third, air, under two out     2025  tries 86 / 76 (+10, 11) ; made it 78 / 74 (+4, 10) ; out 8 / 3 (+5, 3)
+  first to third, air, under two out     2026  tries 75 / 77 (-2, 8) ; made it 69 / 75 (-6, 7) ; out 6 / 2 (+4, 3)
+  first to third, air, under two out     all   tries 228 / 219 (+9, 16) ; made it 206 / 213 (-7, 15) ; out 22 / 6 (+16, 5)
+  first to third, ground, under two out  2024  tries 53 / 42 (+11, 7) ; made it 51 / 40 (+11, 7) ; out 2 / 1 (+1, 2)
+  first to third, ground, under two out  2025  tries 46 / 41 (+5, 7) ; made it 44 / 39 (+5, 7) ; out 2 / 1 (+1, 2)
+  first to third, ground, under two out  2026  tries 33 / 46 (-13, 12) ; made it 32 / 42 (-10, 11) ; out 1 / 3 (-2, 2)
+  first to third, ground, under two out  all   tries 132 / 129 (+3, 17) ; made it 127 / 123 (+4, 17) ; out 5 / 6 (-1, 3)
+  first to third, two out                2024  tries 111 / 113 (-2, 10) ; made it 109 / 107 (+2, 10) ; out 2 / 7 (-5, 4)
+  first to third, two out                2025  tries 88 / 114 (-26, 18) ; made it 87 / 114 (-27, 18) ; out 1 / 1 (+0, 1)
+  first to third, two out                2026  tries 119 / 104 (+15, 11) ; made it 116 / 103 (+13, 10) ; out 3 / 1 (+2, 2)
+  first to third, two out                all   tries 318 / 339 (-21, 33) ; made it 312 / 331 (-19, 33) ; out 6 / 8 (-2, 5)
+  second to home                         2024  tries 786 / 781 (+5, 16) ; made it 749 / 763 (-14, 16) ; out 37 / 18 (+19, 6)
+  second to home                         2025  tries 744 / 782 (-38, 19) ; made it 708 / 746 (-38, 17) ; out 36 / 36 (+0, 7)
+  second to home                         2026  tries 731 / 746 (-15, 17) ; made it 697 / 715 (-18, 17) ; out 34 / 31 (+3, 7)
+  second to home                         all   tries 2261 / 2312 (-51, 30) ; made it 2154 / 2225 (-71, 28) ; out 107 / 86 (+21, 13)
+
+OURS in left, air, under two out: 7804 plays; he thought and his line, tries: least 1 5 50 of 100: est 0.45 0.48 0.89, line 0.44 0.44 0.44
+  his misjudgment now, s: 0.218
+  of tries, est at or over his line: 1.000; of holds, under it: 1.000
+  tries/outs of 100 if his line is lower by s: 0.0: 13.8/2.8 0.1: 16.5/5.0 0.2: 19.5/8.2 0.3: 22.5/11.5 0.4: 25.5/15.4 0.5: 28.9/20.0
+  tries/outs of 100 if he misjudges by this much more (sd, s): 0.0: 13.8/2.8 0.1: 14.2/3.2 0.2: 14.8/5.9 0.3: 15.5/8.9 0.4: 16.3/13.1 0.5: 17.0/16.8
+  MLB: tries 14.5, outs 9.2 (1.9)

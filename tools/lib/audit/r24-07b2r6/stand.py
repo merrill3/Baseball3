@@ -11,7 +11,7 @@ say=lambda d,w:1/(1+np.exp(-np.clip(feat(d)@w,-30,30)))
 P=((7,'left'),(8,'center'),(9,'right')); ab=lambda d:(d.la>=9.5)&(d.outs<2); B=[(-1,.05),(.05,.15),(.15,.3),(.3,.5),(.5,2)]
 def low(d,c): t=d[d.tried==1]; z=t[t[c]<.3]; return 100*len(z)/len(t),100*er(len(z)/len(t),len(t)),100*z.out.mean(),100*er(z.out.mean(),len(z)),len(t)
 if __name__=='__main__':
-    j,q,E=joined(); j=j[(j.kind=='s13')&j.v.notna()&j.armf.notna()].copy(); j['arm_']=j.armf; w=fit(j[j.y<2026]); h=j[j.y==2026].copy(); h['s_']=say(h,w); ok=True
+    j,q,E=joined(); j=j[(j.kind=='s13')&j.v.notna()&j.armf.notna()].copy(); j['arm_']=j.armf; n0=len(j); j=j[np.isfinite(j[['far','p','v','arm_','la','ev','outs','pp']].astype(float)).all(axis=1)]; print('plays without every number, dropped: %d of %d'%(n0-len(j),n0)); w=fit(j[j.y<2026]); h=j[j.y==2026].copy(); h['s_']=say(h,w); ok=True
     r=np.corrcoef(h.s_,h.pp)[0,1]; print('CONTROL, fitted on 2024-25, read on 2026: correlation %.3f; typical miss %.3f'%(r,(h.s_-h.pp).std())); ok&=r>=.93
     for n,k in (('all',lambda d:d.outs>=0),('air, under two out',ab)):
         for p,l in P:

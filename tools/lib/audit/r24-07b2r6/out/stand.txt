@@ -1,0 +1,9 @@
+plays without every number, dropped: 1 of 12706
+CONTROL, fitted on 2024-25, read on 2026: correlation 0.624; typical miss 0.221
+  all                  left    mean 0.157, Savant 0.148 | tries at under .3: 76 of 100, Savant 40 (3); outs there 5.6, Savant 11.8 (3.5)
+  all                  center  mean 0.337, Savant 0.370 | tries at under .3: 33 of 100, Savant 14 (2); outs there 2.4, Savant 6.8 (2.9)
+  all                  right   mean 0.406, Savant 0.408 | tries at under .3: 19 of 100, Savant 18 (1); outs there 2.8, Savant 7.2 (2.2)
+  air, under two out   left    mean 0.139, Savant 0.145 | tries at under .3: 92 of 100, Savant 46 (6); outs there 9.1, Savant 18.2 (6.7)
+  air, under two out   center  mean 0.284, Savant 0.293 | tries at under .3: 54 of 100, Savant 25 (4); outs there 1.3, Savant 8.6 (4.7)
+  air, under two out   right   mean 0.359, Savant 0.362 | tries at under .3: 34 of 100, Savant 18 (3); outs there 1.4, Savant 5.0 (3.4)
+CONTROL FAILS
