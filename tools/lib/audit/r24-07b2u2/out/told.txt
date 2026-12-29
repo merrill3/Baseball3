@@ -1,0 +1,27 @@
+from rounds [2, 3, 4, 5, 6] | row | MLB | told, lowest to highest
+  second outs 0                  6.38 | 6.06 to 6.62
+  second outs 1                  7.82 | 7.32 to 8.24
+  second outs 2                  9.67 | 9.22 to 10.00
+  second score -4 or worse       1.40 | 1.21 to 1.58
+  second score -3,-2             4.54 | 4.06 to 4.84
+  second score -1                9.20 | 8.61 to 9.60
+  second score level             9.40 | 8.83 to 9.80
+  second score +1               10.73 | 10.19 to 11.13
+  second score +2,+3            11.84 | 11.24 to 12.25
+  second score +4 or more        7.72 | 7.18 to 8.02
+  second 7th on, -4 or worse     0.87 | 0.68 to 1.03
+  second 7th on, -3,-2           3.08 | 2.58 to 3.50
+  second 7th on, -1             11.40 | 10.40 to 12.11
+  second 7th on, level          12.81 | 11.71 to 13.57
+  second 7th on, +1             13.63 | 12.55 to 14.36
+  second 7th on, +2,+3          14.25 | 12.99 to 15.13
+  second 7th on, +4 or more      5.66 | 4.98 to 6.20
+  second right-hander            8.47 | 8.07 to 8.88
+  second left-hander             7.29 | 7.01 to 7.56
+  third outs 0                   0.87 | 0.71 to 1.04
+  third outs 1                   2.66 | 2.38 to 2.97
+  third outs 2                   1.44 | 1.32 to 1.57
+  third right-hander             1.49 | 1.36 to 1.62
+  third left-hander              2.37 | 2.14 to 2.60
+  second all                     8.14 | 7.78 to 8.47
+  second outs of 100 tries      21.72 | 19.76 to 23.45

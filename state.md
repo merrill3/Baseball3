@@ -35745,3 +35745,97 @@ After the read: `extra650b.py` (outs by name, what the missed catches were worth
 - **Taken from the answer:** our catcher's fitted delays (648) stand in for plays we don't model (no throw, the batter in the lane, a bobble): by its arithmetic a clean play beats nearly every batter even with them. Clubs teach third over the pitcher on the third side. The two bounce forms can be parted by who has the ball and where, read with hits. No time for fielding in front of the plate, and no rate of "no throw" hits, is published.
 - **Ruled, for the ground ball's one plan.** (1) **New measured part: the pitcher's reach by the side his delivery falls to.** (2) Who yields: third over the pitcher on the third side. (3) **The catcher's delays are not inputs** (charter R3): he is fitted again only with the ground's push on, and what is left is named as plays not modelled, not as a slow catcher. (4) Third's depth moves with a man on third, not with the batter. (5) The bounce's two forms are judged on shares, pickups and hits together, in the chop's step. (6) The no-throw share stays unmeasured: only video would give it.
 - **Next outside question sent: 25** (how an infielder's reach falls off with distance). After its answer, the ground ball's one plan goes to the owner.
+
+## 659. Step 7b2u2: the steal, when we try, a candidate on a scratch copy. **A sheet. On judged seeds 671 to 674, played once and read once, all 26 cells are inside two errors of MLB (24 of them are inputs read back) and none of 614's 37 rows is past two. Tries of second go from 3,199 to 3,678 a season (MLB 3,850); nearly all that is left is the full count under two out. Outs of 100 tries 21.4 (today 20.4, MLB 21.7). Outs and score do multiply: 0 of the 21 cells nobody fitted is past two errors. Who tries is still wrong: slow runners go too often, fast ones too seldom** (Dec 29, 2026; `claude/r24-07b2u2`; nothing in `js/`; `tools/lib/audit/r24-07b2u2/`, set and told in `plan.md`)
+
+**For the architect, first**
+1. 🚩 **650b's way of judging 614's rows fails a lever that does nothing 65 times in 100** (`out/null614.txt`, 28 build seasons). Its error is four pairs' own scatter and nothing else, though its header promises more. Before the judged seeds were played I took the larger of that and the build seasons' scatter (`sd614.json`), which passes a do-nothing lever 75 in 100. **The verdict doesn't rest on it: counted 650b's way the rows pass too** (one past two errors, A2 right, 2.3). *650b's own G11 miss was judged with that error, so it says less than it seemed.*
+2. 🚩 **The brief's "97 in 100" for the 37 rows was too high.** The clause "none of the choice's own rows past two" alone fails a do-nothing lever about 1 time in 5.
+3. 🚩 **No round met the stop** (all 24 within one error): 22, 6, 4, 1, 9 and 3 cells were past it. The arm is the table fitted on rounds 2 to 6 pooled, a rule written after round 2 was read and before round 3 was. That table was not itself played on the build seeds.
+4. **Third takes second's score table, and it doesn't fit there:** behind by two or three .84 of 100 for 1.39 (2.9 errors). Read, not judged.
+
+**How it was run.** 658's `cells.txt` came out the same to the letter. Lever off: `7aa3cff8`, and `39096a04` on `hbfw2`. Arm: `dab3db07` (seed 8 `aedb4742`), the same on the recording copy; all checks passed. Patched files (sha256, first 16): `manager.js` d180db2ae722b89b, `tune.js` 64ae004eb8f29817. In order: arm, judge and told ranges pushed (`73ef7fd2`), eight seasons played, their 160 hashes pushed (`40346a9d`), one read (`out/read.txt`, `out/read-614.txt`).
+
+**The judged cells** (tries of 100 chances, less the full count under two out; error; told; our four seasons). *The first 24 are fitted: they show that the fit holds on new seeds, not that the form is right.*
+
+| Cell | MLB | ours | off, in errors | told | lowest, highest | |
+|---|---|---|---|---|---|---|
+| Second, none out | 6.38 (.26) | 6.51 (.23) | +.4 | 6.06 to 6.62 | 5.92, 7.02 | pass |
+| one out | 7.82 (.13) | 7.50 (.18) | -1.4 | 7.32 to 8.24 | 7.03, 7.90 | pass |
+| two out | 9.67 (.30) | 9.45 (.19) | -.6 | 9.22 to 10.00 | 9.09, 9.95 | pass |
+| behind by 4 or more | 1.40 (.10) | 1.62 (.11) | +1.5 | 1.21 to 1.58 | 1.30, 1.79 | pass, over the told range |
+| behind by 2, 3 | 4.54 (.21) | 4.49 (.13) | -.2 | 4.06 to 4.84 | 4.25, 4.80 | pass |
+| behind by 1 | 9.20 (.24) | 9.00 (.36) | -.5 | 8.61 to 9.60 | 8.05, 9.82 | pass |
+| level | 9.40 (.24) | 9.32 (.17) | -.3 | 8.83 to 9.80 | 8.87, 9.66 | pass |
+| ahead by 1 | 10.73 (.46) | 10.36 (.20) | -.7 | 10.19 to 11.13 | 10.11, 10.70 | pass |
+| ahead by 2, 3 | 11.84 (.24) | 11.08 (.42) | -1.6 | 11.24 to 12.25 | 10.01, 12.07 | pass, under the told range |
+| ahead by 4 or more | 7.72 (.30) | 7.50 (.20) | -.6 | 7.18 to 8.02 | 7.11, 7.76 | pass |
+| 7th on: behind by 4 or more | .87 (.10) | 1.02 (.15) | +.8 | .68 to 1.03 | .60, 1.25 | pass |
+| behind by 2, 3 | 3.08 (.28) | 3.18 (.18) | +.3 | 2.58 to 3.50 | 2.95, 3.52 | pass |
+| behind by 1 | 11.40 (.47) | 11.83 (.69) | +.5 | 10.40 to 12.11 | 10.32, 13.68 | pass |
+| level | 12.81 (.47) | 12.61 (.40) | -.3 | 11.71 to 13.57 | 11.80, 13.56 | pass |
+| ahead by 1 | 13.63 (.85) | 13.09 (.44) | -.6 | 12.55 to 14.36 | 12.78, 13.60 | pass |
+| ahead by 2, 3 | 14.25 (.78) | 13.37 (.51) | -.9 | 12.99 to 15.13 | 12.62, 14.83 | pass |
+| ahead by 4 or more | 5.66 (.27) | 5.87 (.25) | +.6 | 4.98 to 6.20 | 5.44, 6.17 | pass |
+| right-hander | 8.47 (.21) | 8.34 (.17) | -.5 | 8.07 to 8.88 | 7.89, 8.70 | pass |
+| left-hander | 7.29 (.14) | 7.16 (.15) | -.6 | 7.01 to 7.56 | 6.72, 7.38 | pass |
+| Third, none out | .87 (.11) | .86 (.06) | -.1 | .71 to 1.04 | .69, .98 | pass |
+| one out | 2.66 (.17) | 2.62 (.22) | -.1 | 2.38 to 2.97 | 2.06, 3.06 | pass |
+| two out | 1.44 (.09) | 1.45 (.11) | +.1 | 1.32 to 1.57 | 1.15, 1.63 | pass |
+| right-hander | 1.49 (.05) | 1.48 (.09) | -.1 | 1.36 to 1.62 | 1.21, 1.62 | pass |
+| left-hander | 2.37 (.19) | 2.35 (.16) | -.1 | 2.14 to 2.60 | 1.89, 2.58 | pass |
+| **Not fitted:** tries of second in all | 8.14 (.17) | 8.00 (.16) | -.6 | 7.78 to 8.47 | 7.55, 8.31 | pass |
+| **Not fitted:** outs of 100 tries of second, against today's 20.4 (1.0) | 21.7 (.6), read | 21.42 (.70) | +1.0 | 19.8 to 23.5 | 20.2, 22.9 | pass |
+
+- **614's 37 rows** (the arm less `hbfw2`, same seeds): none past two errors as judged. The choice's own seven: the largest is first out at home with the bases full, +3.0 (1.7).
+
+**The fitted tables** (`arms/w7.json`; `go` x outs x score x hand, in place of `twoOut`)
+- **Outs** (none, one, two): second .746, .908, 1.250; third .312, 1.064, .615.
+- **Score** (behind by 4 or more; 2, 3; 1; level; ahead by 1; 2, 3; 4 or more), one table for both bases: before the 7th .261, .656, 1.036, 1.156, 1.220, 1.294, 1.150; from the 7th .097, .371, 1.568, 1.679, 1.802, 1.827, .676.
+- **Hand** (right, left): second 1.042, .898; third .829, 1.414.
+
+**Read, not judged** (MLB, ours, `hbfw2` on the same seeds)
+- **Outs by score, second:** 0 of 21 past two errors, the largest 1.7. The two multiply.
+- **By the runner's speed, slowest fifth to fastest:** MLB 2.2, 3.9, 6.5, 10.6, 16.4; ours 3.0, 5.3, 7.3, 9.2, 14.6; `hbfw2` 2.5, 4.8, 6.3, 7.6, 13.0. The second fifth is 6.1 errors over.
+- **Runners of 60 chances, 10th, 50th, 90th:** MLB .5, 5.4, 19.0; ours 1.8, 6.7, 16.8; `hbfw2` 1.5, 5.5, 14.5. **Clubs:** 5.2, 7.8, 11.3; 6.0, 8.0, 10.2; 4.9, 6.8, 9.4.
+- **Outs of 100 tries of second, less the full count:** MLB 20.6, ours 21.4. By outs 21.0, 21.8, 19.5 for our 22.3, 20.6, 21.6. Behind by four or more 11.7 for 19.6 (2.5 errors); every other score group within 1.2.
+- **By the runner's jump** (thirds of our own tries, quick to slow): 12, 19, 35, as before. MLB's isn't in the codes.
+- **Third by score:** behind by four or more .38 for .19 (2.0 errors), by two or three 1.39 for .84; ahead by one 1.87 for 2.33. **Outs of 100 tries of third** 19.1 for 23.8; with two out 12.3 for 23.1 (5.1 errors).
+- **First and third:** tried 10.1 for 8.8 (`hbfw2` 6.6); put out 8.4 of 100 for 20.6.
+- **Innings, second:** 8.6, 8.0, 7.7, extra 11.4 for 8.3, 7.7, 7.8, 12.2, and no inning group was fitted alone.
+- **A season, every try:** second, steals 3,014 for 2,890 (`hbfw2` 2,518), caught 836 for 788 (681); third, 425 for 374 (412), caught 101 for 117 (140).
+- **Runs a team-game:** 4.307, `hbfw2` 4.312: -.005 (.016).
+
+**What cancels**
+- **Speed:** the three slower fifths are over and the two faster under, inside a level total. The lever sends more of everybody, so it carries `hbfw2`'s lean along.
+- **Third by score:** too few when behind, too many when ahead by one, inside a level total.
+- **Caught at third:** 16 too many, down from 39. That is fewer tries, not a better safe rate.
+- **Behind by four or more:** the tries now match, but MLB's are the sure ones (11.7 out of 100) and ours are the usual mix. The lever sets how often, not which.
+- 17 of the 24 fitted cells read a little under MLB; the total is .14 of 100 short (.6 errors).
+
+**Told and got**
+
+| Told | Got | |
+|---|---|---|
+| Architect 1: no more than two of the 24 past two errors, 4 in 5 | none | right |
+| 2: tries of second in all within two errors, 7 in 10 | -.6 | right |
+| 3: outs of 100 tries 19.4 to 21.4, 4 in 5 | 21.42 | **wrong, by a hair**; the same seeds' `hbfw2` read 21.3, so the lever hardly moved it |
+| 4: slowest two fifths over by .5 or more, fastest two under by 1 or more, 3 in 5 | +.8, +1.4; -1.4, -1.7 | right |
+| 5: 614's rows pass, 4 in 5; runs within .03, 4 in 5 | none past two; -.005 | right, both |
+| 6: the 90th runner under 17 of 100, 7 in 10 | 16.8 | right, by a hair |
+| Mine: about 25 of 26 cells inside their told ranges | 24 | about right |
+| Mine: a sheet, 2 in 3; outs 19.8 to 23.5; no more than three of the 21 cells past two | sheet; 21.4; none | right |
+| Mine: first and third, 8.8 tried and 23 out of 100 | 8.8 and 20.6 | the tries right, the outs lower |
+
+**Decisions (Claude's defaults):** the three tables solved together each round, since each moves the level; rounds pooled, to shrink the seasons' luck; the early score table fitted on innings 1 to 6; the arm's rule when no round meets the stop; outs of 100 tries judged on every try against the brief's 20.4 (1.0); the steadier error for 614's rows.
+
+**Not verified:** whether these multipliers suit a changed runner's choice (when who tries changes, the tables must be fitted again); hand by outs, and hand by score; anything in `js/`, which is untouched; season play beyond the seeds named. Context at the end about 155,000 tokens by my own estimate, about 125,000 when the judged seeds were played.
+
+### 659a. Ruling on 659 (the steal, when we try): **accepted, a sheet. On the judged seeds all 26 cells are inside two errors and none of 614's rows moves; tries of second go from 3,199 to 3,678 a season for MLB's 3,850, and nearly all the rest is the full count under two out. Outs and score multiply (0 of 21 unfitted cells past two errors). Who tries is still wrong, as told: slow runners too often, fast ones too seldom** (the architect, Dec 29, 2026)
+- **Merged by squash** (one conflict in `state.md`, both sides kept; no markers; no names; nothing in `js/`, `tools/tests`, `docs/plan.md`). **Replayed by me** on a plain copy with `patch659.py`: the two patched files hash as reported; `gametest 1000 7` gives `7aa3cff8` with no levers, `39096a04` on `hbfw2`, **`dab3db07` on the arm** (`arms/when.json` = `hbfw2` + the table `w7`), all checks passed. Arm, judge and told ranges were pushed before the play; hashes before the read. Context about 155,000.
+- **What the pass is worth.** 24 of the 26 cells are inputs read back: they show the fit holds on new seasons. The real tests passed too: the total (8.00 for 8.14 of 100), outs of 100 tries (21.4, MLB 21.7), the 21 cells of outs by score that nobody fitted, 614's rows, runs (-.005).
+- **Told and got (the brief), mine: 5 of 6;** the miss by .02 (outs of 100 tries 21.42 for a line of 21.4). *The first set of told lines that named what would overturn each.*
+- **The builder's two flags, ruled.** (1) **The error for 614's rows:** 650b's (four pairs' own scatter) fails a lever that does nothing 65 times in 100. **From now on it is the larger of the pairs' scatter and the build seasons' (`sd614.json`), and the choice's own rows are judged at three errors, not two.** *So 650b's third miss (five rows for four) says little; 650c's "no sheet" still stands on the other two.* My "97 in 100" in the brief was too high; the session measured it, which is the right way. (2) **No round met the stop;** the arm is the fit pooled over rounds 2 to 6, a rule written before round 3 was read. Accepted: it was then judged on unseen seeds.
+- **What cancels, kept on the map:** the three slower fifths of runners over and the two faster under inside a level total (3.0 5.3 7.3 9.2 14.6 for MLB's 2.2 3.9 6.5 10.6 16.4); when four or more behind our tries are the usual mix, MLB's the sure ones (out 11.7 of 100 for our 19.6); third by score (it borrowed second's table: behind by two or three .84 for 1.39); out at third with two out 23 for 12; first and third put out 21 for 8.
+- **Ruled.** (1) **The lever's form is accepted for a build.** (2) **The build waits for "who":** the tables must be fitted again when who tries changes, so one build carries both, with one run of the long tests. *Claude's default on order.* (3) Third gets a score table of its own then. (4) **Next, a paper before the candidate: step 7b2u3.** Savant publishes, by runner, the lead and the distance gained by release on tries, which 658 took to be unmeasured. *A guess is never a packet's input: what a jump is worth is measured first.*
+- **Checked by me for the next brief** (`tools/lib/audit/r24arch/habit.py`, Savant's basestealing table, runners of 150 chances or more): beyond speed and chance runners differ in tries of second by .52 and .51 in log odds in 2024 and 2025 by a crude count that leans low (658: .70 by a model); what is left after speed is there the next year at r .50 (658: .61 plain). **A lasting habit beyond speed is confirmed; its size is .5 to .7.** The first lead is 9.0, 10.4, 11.5 ft (10th, 50th, 90th), tied to speed at r .55, and a foot of it goes with +.3 in log odds of trying.

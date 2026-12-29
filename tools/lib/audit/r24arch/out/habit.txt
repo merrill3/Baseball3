@@ -1,0 +1,9 @@
+2024 runners with 150 chances or more 360 | chances 125810 tries 2568 of 100: 2.04 | out of 100 tries 20.5
+   tries of 100, 10 50 90: 0.0 1.3 5.3
+   log odds: per ft/s 0.57 | spread in all 0.83, left after speed 0.64, of which chance 0.37, so beyond speed and chance 0.52
+   the first lead, ft, 10 50 90: 9.0 10.4 11.5; what is left after speed, per ft of lead: +0.31 log odds; r of lead with speed 0.55, with what is left 0.32
+2025 runners with 150 chances or more 338 | chances 124118 tries 2493 of 100: 2.01 | out of 100 tries 21.5
+   tries of 100, 10 50 90: 0.0 1.3 4.8
+   log odds: per ft/s 0.43 | spread in all 0.79, left after speed 0.63, of which chance 0.36, so beyond speed and chance 0.51
+   the first lead, ft, 10 50 90: 9.1 10.5 11.5; what is left after speed, per ft of lead: +0.28 log odds; r of lead with speed 0.52, with what is left 0.44
+year to year, what is left after speed: r 0.50 over 249 runners
