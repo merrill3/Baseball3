@@ -1,6 +1,7 @@
 # 7b2u2 part 4: the verdict and the read rows.   python3 -W ignore judge659.py DIR ARM SAVED.json SEED ..       (SAVED: read614.py's SAVE for ARM beside hbfw2 on the same seeds; told659.json holds what was told)
 #   Judged: 24 fitted cells (inputs read back), tries of second in all, outs of 100 tries of second (against today's 20.4, one error 1.0): three or fewer of the 26 past two errors, none past three.
 #   614's 37 rows, ARM less hbfw2 on the same seeds in errors of the pair (7b2y2's g11.py): four or fewer past two, none past three, none of the choice's own past two.
+#   A row's error: the pair's own scatter or the build seasons' (sd614.json, null614.py), the larger. Counted 650b's way too (the pair's own scatter alone), and both verdicts are printed.
 import sys,os,json; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from lib659 import *
 D,A,SV=sys.argv[1:4]; S=[int(x) for x in sys.argv[4:]]; told=json.load(open(H+'/told659.json')) if os.path.exists(H+'/told659.json') else {}
 def rows614():
@@ -8,15 +9,17 @@ def rows614():
     gs=open(H+'/../r24-07b2q2/gates.py').read(); exec('import numpy as np,pandas as pd\n'+re.search(r'(?ms)^u=lambda.*?(?=^def t\()',gs).group(0),g); L=re.search(r'(?m)^rows=.*$',src).group(0); exec(L,g)
     for i in (1,2):
         for c in list(d.columns): d.loc['K%d share'%i,c]=100*d.loc['K%d out'%i,c]/d.loc['K%d tried'%i,c]
-    own={'first out at third, on 12','first out at third, on 123','first out at home, on 123','on 12: double plays','on 123: double plays','on 1: double plays','infield'}; r=[]
+    own={'first out at third, on 12','first out at third, on 123','first out at home, on 123','on 12: double plays','on 123: double plays','on 1: double plays','infield'}; r=[]; r0=[]; sd=json.load(open(H+'/sd614.json'))
     print('\n614\'S ROWS: %s, hbfw2, the difference (error of the pair), errors off; by seed'%A)
     for n,_ in g['rows']:
-        a,b=[np.array([d.loc[n,'%s-%d'%(x,s)] for s in S],float) for x in (A,'hbfw2')]; q=a-b; e=max(q.std(ddof=1)/len(S)**.5,((a.var(ddof=1)+b.var(ddof=1))/len(S))**.5); z=abs(q.mean())/max(e,1e-12); free=n in ('all: runner only','errors')
-        if not free: r.append((n,z,n in own))
-        print('  %-34s %7.3f %7.3f  %+.3f (%.3f)  %.1f %s  %s'%(n+(' [own]' if n in own else ''),a.mean(),b.mean(),q.mean(),e,z,'read' if free else '***' if z>3 else '**' if z>2 else '',' '.join('%+.2f'%v for v in q)))
-    p2=[n for n,z,o in r if z>2]; p3=[n for n,z,o in r if z>3]; po=[n for n,z,o in r if z>2 and o]; ok=len(p2)<=4 and not p3 and not po
-    print('  %d rows: past two errors %d (%s), past three %d, the choice\'s own %d: %s'%(len(r),len(p2),', '.join(p2) or 'none',len(p3),len(po),'PASS' if ok else 'MISS'))
-    print('  no throw home with .12 s or less: %d'%sum(d.loc['home throws, .12 s or less','%s-%d'%(A,s)] for s in S)); x=[np.array([d.loc['runs','%s-%d'%(q,s)] for s in S],float) for q in (A,'hbfw2')]; q=x[0]-x[1]; return ok,'runs a team-game: %.3f, hbfw2 %.3f, difference %+.3f (%.3f)'%(x[0].mean(),x[1].mean(),q.mean(),q.std(ddof=1)/len(S)**.5)
+        a,b=[np.array([d.loc[n,'%s-%d'%(x,s)] for s in S],float) for x in (A,'hbfw2')]; q=a-b; e0=max(q.std(ddof=1)/len(S)**.5,((a.var(ddof=1)+b.var(ddof=1))/len(S))**.5); e=max(e0,sd.get(n,0)*(2/len(S))**.5); z=abs(q.mean())/max(e,1e-12); z0=abs(q.mean())/max(e0,1e-12); free=n in ('all: runner only','errors')
+        if not free: r.append((n,z,n in own)); r0.append((n,z0,n in own))
+        print('  %-34s %7.3f %7.3f  %+.3f (%.3f)  %.1f (650b\'s way %.1f) %s  %s'%(n+(' [own]' if n in own else ''),a.mean(),b.mean(),q.mean(),e,z,z0,'read' if free else '***' if z>3 else '**' if z>2 else '',' '.join('%+.2f'%v for v in q)))
+    v=[]
+    for l,x in (('JUDGED',r),('650b\'s way',r0)):
+        p2=[n for n,z,o in x if z>2]; p3=[n for n,z,o in x if z>3]; po=[n for n,z,o in x if z>2 and o]; v.append(len(p2)<=4 and not p3 and not po)
+        print('  %s, %d rows: past two errors %d (%s), past three %d (%s), the choice\'s own %d (%s): %s'%(l,len(x),len(p2),', '.join(p2) or 'none',len(p3),', '.join(p3) or 'none',len(po),', '.join(po) or 'none','PASS' if v[-1] else 'MISS'))
+    print('  no throw home with .12 s or less: %d'%sum(d.loc['home throws, .12 s or less','%s-%d'%(A,s)] for s in S)); x=[np.array([d.loc['runs','%s-%d'%(q,s)] for s in S],float) for q in (A,'hbfw2')]; q=x[0]-x[1]; return v,'runs a team-game: %.3f, hbfw2 %.3f, difference %+.3f (%.3f)'%(x[0].mean(),x[1].mean(),q.mean(),q.std(ddof=1)/len(S)**.5)
 if __name__=='__main__':
     M,O,B=prep(mlb()),prep(ours(D,A,S)),prep(ours(D,'hbfw2',S)); fm,fo=fitted(M),fitted(O); q2=('second','all'); qo=('second','outs of 100 tries')
     print('THE VERDICT: %s, seeds %s. The first 24 cells are fitted: inputs read back, no proof of the form.'%(A,' '.join(map(str,S)))); z=show(fm,fo,FIT+[q2]); x=fo[qo]; z[qo]=(x[0]-20.4)/1.0
@@ -27,7 +30,7 @@ if __name__=='__main__':
         for k in list(FIT)+[q2,qo]:
             lo,hi=told[' '.join(k)]; v=fo[k][0]; n+=lo<=v<=hi; print('  %-28s told %.2f to %.2f, got %.2f %s'%(' '.join(k),lo,hi,v,'' if lo<=v<=hi else 'OUT'))
         print('  inside: %d of 26'%n)
-    ok6,runs=rows614(); print('\nSHEET: %s'%('YES' if ok and ok6 else 'NO'))
+    ok6,runs=rows614(); print('\nSHEET: %s (counting 614\'s rows 650b\'s way: %s)'%('YES' if ok and ok6[0] else 'NO','YES' if ok and ok6[1] else 'NO'))
     print('\n\nREAD, NOT JUDGED (less the full count under two out, both sides; hbfw2 on the same seeds last)')
     c={n:X['C'] for n,X in (('M',M),('O',O),('B',B))}; t={n:X['T'] for n,X in (('M',M),('O',O),('B',B))}; YS={'M':SM,'O':S,'B':S}
     for n,X in (('M',M),('O',O),('B',B)):

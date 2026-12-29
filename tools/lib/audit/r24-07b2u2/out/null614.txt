@@ -1,0 +1,3 @@
+28 build seasons, 7 arms, 37 rows; 20000 drawn fours against fours, the lever doing nothing
+  error as 650b  : more than four past two 17.6%, any past three 47.5%, any of the choice's own past two 41.9%; ALL PASS 35.2%; rows past two on average 2.80
+  error steadier : more than four past two 2.2%, any past three 4.5%, any of the choice's own past two 21.6%; ALL PASS 75.2%; rows past two on average 1.28

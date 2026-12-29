@@ -22,5 +22,5 @@ if __name__=='__main__':
             v=np.array(new[n][k])[c.outs if n=='outs' else c.left].mean(); new[n][k]=[q/v for q in new[n][k]]
             if k==0: new['score']=[[q*v for q in s] for s in new['score']]
             else: new['outs'][1]=[q*v for q in new['outs'][1]]
-    new={a:[[round(q,3) for q in s] for s in t] for a,t in new.items()}; json.dump(new,open('%s/arms/w%d.json'%(H,R+1),'w')); print('  tables for round %d:'%(R+1)); [print('   ',a,t) for a,t in new.items()]
+    new={a:[[round(float(q),3) for q in s] for s in t] for a,t in new.items()}; json.dump(new,open('%s/arms/w%d.json'%(H,R+1),'w')); print('  tables for round %d:'%(R+1)); [print('   ',a,t) for a,t in new.items()]
     os.system('python3 -I %s/arms659.py %s/arms/w%d.json %s/arms/r%d.json'%(H,H,R+1,H,R+1))

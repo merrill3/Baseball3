@@ -1,0 +1,106 @@
+{
+"second outs 0": [
+6.06,
+6.62
+],
+"second outs 1": [
+7.32,
+8.24
+],
+"second outs 2": [
+9.22,
+10.0
+],
+"second score -4 or worse": [
+1.21,
+1.58
+],
+"second score -3,-2": [
+4.06,
+4.84
+],
+"second score -1": [
+8.61,
+9.6
+],
+"second score level": [
+8.83,
+9.8
+],
+"second score +1": [
+10.19,
+11.13
+],
+"second score +2,+3": [
+11.24,
+12.25
+],
+"second score +4 or more": [
+7.18,
+8.02
+],
+"second 7th on, -4 or worse": [
+0.68,
+1.03
+],
+"second 7th on, -3,-2": [
+2.58,
+3.5
+],
+"second 7th on, -1": [
+10.4,
+12.11
+],
+"second 7th on, level": [
+11.71,
+13.57
+],
+"second 7th on, +1": [
+12.55,
+14.36
+],
+"second 7th on, +2,+3": [
+12.99,
+15.13
+],
+"second 7th on, +4 or more": [
+4.98,
+6.2
+],
+"second right-hander": [
+8.07,
+8.88
+],
+"second left-hander": [
+7.01,
+7.56
+],
+"third outs 0": [
+0.71,
+1.04
+],
+"third outs 1": [
+2.38,
+2.97
+],
+"third outs 2": [
+1.32,
+1.57
+],
+"third right-hander": [
+1.36,
+1.62
+],
+"third left-hander": [
+2.14,
+2.6
+],
+"second all": [
+7.78,
+8.47
+],
+"second outs of 100 tries": [
+19.76,
+23.45
+]
+}
