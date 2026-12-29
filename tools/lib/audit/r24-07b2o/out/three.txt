@@ -1,0 +1,208 @@
+=== A. outs on the bases on hits: who, where, through how many hands (chain after "on the throw,"). MLB plays by year; a league-season
+at   1.0    2.0   3.0    4.0
+who                         
+1    0.0    3.0  78.0   76.0
+2    0.0    0.0   2.0  101.0
+B    4.0  230.0  43.0    3.0
+from the outfield, by field and hands (2 straight, 3 one middleman, 4 and more a rundown or two relays), runners only, to third and home:
+n         2   3  4  5  6  7
+f  at                      
+CF 3.0   58  13  0  1  0  0
+   4.0   44  82  0  1  0  0
+LF 3.0   47  16  5  0  0  0
+   4.0  107  75  3  3  0  0
+RF 3.0   59  16  3  0  0  0
+   4.0   96  53  5  3  1  1
+the batter:
+n          1    2   3   4  5  6
+ev     f                       
+double CF  0    8  17   8  0  0
+       LF  0    3  12   7  2  0
+       RF  0    8  43   6  0  0
+single CF  0   96  33   5  2  0
+       LF  0  198  36  10  4  1
+       RF  1  184  67  15  4  1
+triple CF  0    0   1   0  0  0
+       LF  0    0   2   0  0  0
+       RF  0    0   2   0  0  0
+turned by review, of 100: runners 5.6, batters 9.1
+
+left field, hits in the air, a runner put out at home (read below)
+148 in all years; {2: 77, 3: 66, 4: 3, 5: 2} who {'2': 81, '1': 67}
+  Dylan Crews doubles (2) on a sharp line drive to left fielder Alex Verdugo. Jacob Young scores. Nasim Nunez out at home on the throw, left fielder Alex Verdugo to first baseman DJ LeMahieu to third baseman Jazz Chisholm Jr.
+  Willi Castro doubles (11) on a line drive to left fielder Jesse Winker. Byron Buxton out at home on the throw, left fielder Jesse Winker to shortstop CJ Abrams to catcher Keibert Ruiz.
+  Colton Cowser doubles (9) on a line drive to left fielder Jesse Winker. Jordan Westburg out at home on the throw, left fielder Jesse Winker to shortstop CJ Abrams to catcher Keibert Ruiz.
+  Isaac Paredes doubles (10) on a sharp line drive to left fielder Miguel Andujar. Richie Palacios scores. Yandy Diaz out at home on the throw, left fielder Miguel Andujar to shortstop Max Schuemann to catcher Shea Langeliers.
+  Isiah Kiner-Falefa doubles (13) on a line drive to left fielder James Wood. Alika Williams out at home on the throw, left fielder James Wood to shortstop CJ Abrams to catcher Drew Millas.
+  Austin Wells doubles (14) on a sharp fly ball to left fielder Steven Kwan. Trent Grisham out at home on the throw, left fielder Steven Kwan to shortstop Brayan Rocchio to catcher Bo Naylor.
+  Anthony Volpe doubles (21) on a line drive to left fielder Joey Loperfido. Gleyber Torres out at home on the throw, left fielder Joey Loperfido to shortstop Leo Jimenez to catcher Brian Serven.
+  Mets challenged (tag play), call on the field was overturned: Tyler Nevin doubles (8) on a line drive to left fielder Jesse Winker. Shea Langeliers out at home on the throw, left fielder Jesse Winker to shortstop Francisco Lindor 
+  Brice Turang doubles (21) on a line drive to center fielder Michael Siani. Eric Haase out at home on the throw, left fielder Alec Burleson to shortstop Masyn Winn to catcher Ivan Herrera.
+  Logan O'Hoppe doubles (1) on a sharp line drive to left fielder Bryan De La Cruz. Nolan Schanuel out at home on the throw, left fielder Bryan De La Cruz to shortstop Tim Anderson to catcher Nick Fortes.
+  Fernando Tatis Jr. doubles (10) on a sharp line drive to left fielder Taylor Ward. Jurickson Profar out at home on the throw, left fielder Taylor Ward to shortstop Zach Neto to catcher Logan O'Hoppe. Fernando Tatis Jr. to 3rd.
+  Austin Martin doubles (15) on a line drive to left fielder Tommy Pham. Kyle Farmer out at home on the throw, left fielder Tommy Pham to shortstop Bobby Witt Jr. to catcher Salvador Perez.
+  Justin Turner doubles (3) on a sharp line drive to left fielder Yordan Alvarez. Bo Bichette out at home on the throw, left fielder Yordan Alvarez to third baseman Alex Bregman to catcher Victor Caratini.
+  Nick Senzel doubles (6) on a sharp line drive to left fielder David Fry. Luis Garcia Jr. out at home on the throw, left fielder David Fry to second baseman Gabriel Arias to third baseman Jose Ramirez to catcher Austin Hedges to th
+  Seiya Suzuki doubles (6) on a line drive to left fielder Jacob Hurtubise. Pete Crow-Armstrong scores. Nick Madrigal out at home on the throw, left fielder Jacob Hurtubise to shortstop Elly De La Cruz to catcher Tyler Stephenson. S
+  Tyler O'Neill doubles (17) on a line drive to left fielder Colton Cowser. Rob Refsnyder out at home on the throw, left fielder Colton Cowser to catcher Adley Rutschman.
+  Jordan Westburg doubles (24) on a sharp fly ball to left fielder Addison Barger. Gunnar Henderson scores. Ryan Mountcastle out at home on the throw, left fielder Addison Barger to third baseman Ernie Clement to catcher Alejandro K
+  Austin Riley doubles (16) on a line drive to left fielder Michael Conforto. Matt Olson out at home on the throw, left fielder Michael Conforto to third baseman Matt Chapman to catcher Patrick Bailey.
+  Dillon Dingler doubles (19) on a sharp line drive to left fielder Steven Kwan. Andy Ibanez out at home on the throw, left fielder Steven Kwan to shortstop Gabriel Arias to catcher Bo Naylor.
+  Luke Keaschall doubles (11) on a sharp line drive to left fielder Taylor Ward. Trevor Larnach out at home on the throw, left fielder Taylor Ward to shortstop Zach Neto to catcher Sebastian Rivero.
+  Tyler Soderstrom doubles (30) on a sharp line drive to left fielder Jarren Duran. Jacob Wilson scores. Brent Rooker scores. Lawrence Butler out at home on the throw, left fielder Jarren Duran to shortstop Trevor Story to catcher C
+  Harrison Bader doubles (15) on a sharp line drive to left fielder James Wood. Alec Bohm out at home on the throw, left fielder James Wood to shortstop CJ Abrams to catcher Drew Millas.
+  Marlins challenged (tag play), call on the field was upheld: Javier Sanoja doubles (15) on a sharp line drive to left fielder Myles Straw. Eric Wagaman scores. Troy Johnston out at home on the throw, left fielder Myles Straw to sh
+  Royce Lewis doubles (13) on a sharp line drive to left fielder John Rave. Ryan Jeffers scores. Kody Clemens out at home on the throw, left fielder John Rave to shortstop Bobby Witt Jr. to catcher Salvador Perez.
+  Rangers challenged (tag play), call on the field was overturned: Fernando Tatis Jr. doubles (12) on a line drive to left fielder Wyatt Langford. Trenton Brooks scores. Martin Maldonado out at home on the throw, left fielder Wyatt 
+  Austin Riley doubles (17) on a line drive to left fielder Colton Cowser. Ronald Acuna Jr. scores. Matt Olson out at home on the throw, left fielder Colton Cowser to shortstop Gunnar Henderson to catcher Gary Sanchez.
+  Heliot Ramos doubles (15) on a line drive to left fielder Kyle Stowers. Rafael Devers out at home on the throw, left fielder Kyle Stowers to shortstop Otto Lopez to catcher Liam Hicks.
+  Austin Riley singles on a sharp line drive to left fielder Jordan Beck. Ronald Acuna Jr. out at home on the throw, left fielder Jordan Beck to third baseman Ryan McMahon. Austin Riley to 2nd.
+  Athletics challenged (home-plate collision), call on the field was upheld: Athletics challenged (tag play), call on the field was upheld: Lawrence Butler doubles (22) on a sharp line drive to left fielder Dylan Carlson. JJ Bleday 
+  Dansby Swanson doubles (9) on a sharp line drive to left fielder Riley Greene. Pete Crow-Armstrong out at home on the throw, left fielder Riley Greene to shortstop Javier Baez to third baseman Zach McKinstry.
+  Liam Hicks doubles (6) on a line drive to left fielder Jordan Beck. Jesus Sanchez out at home on the throw, left fielder Jordan Beck to shortstop Orlando Arcia to catcher Jacob Stallings.
+  Giants challenged (tag play), call on the field was upheld: Giants challenged (home-plate collision), call on the field was upheld: Matt Chapman doubles (10) on a line drive to left fielder Tyler Wade. Wilmer Flores out at home on
+  Eric Wagaman doubles (11) on a line drive to left fielder Gavin Sheets. Victor Mesa Jr. scores. Agustin Ramirez out at home on the throw, left fielder Gavin Sheets to shortstop Xander Bogaerts to catcher Elias Diaz.
+  Brent Rooker doubles (8) on a fly ball to left fielder Taylor Ward. Tyler Soderstrom out at home on the throw, left fielder Taylor Ward to shortstop Zach Neto to catcher Logan O'Hoppe.
+  Tyler Stephenson doubles (4) on a line drive to left fielder Tommy Pham. Spencer Steer out at home on the throw, left fielder Tommy Pham to shortstop Isiah Kiner-Falefa to catcher Henry Davis.
+  Hunter Goodman doubles (10) on a sharp line drive to left fielder Lourdes Gurriel Jr. Ezequiel Tovar out at home on the throw, left fielder Lourdes Gurriel Jr. to shortstop Geraldo Perdomo to catcher Gabriel Moreno. Hunter Goodman
+  Edgar Quero doubles (3) on a line drive to left fielder Jose Altuve. Chase Meidroth scores. Luis Robert Jr. out at home on the throw, left fielder Jose Altuve to shortstop Jeremy Pena to catcher Yainer Diaz.
+  Alek Thomas doubles (5) on a line drive to left fielder Alex Verdugo. Josh Naylor scores. Eugenio Suarez out at home on the throw, left fielder Alex Verdugo to shortstop Nick Allen to catcher Drake Baldwin. Alek Thomas to 3rd.
+  Paul Goldschmidt doubles (7) on a sharp line drive to left fielder Steven Kwan. Cody Bellinger out at home on the throw, left fielder Steven Kwan to shortstop Brayan Rocchio to catcher Austin Hedges.
+  Paul DeJong doubles (4) on a line drive to left fielder Lourdes Gurriel Jr. Josh Bell scores. Alex Call out at home on the throw, left fielder Lourdes Gurriel Jr. to shortstop Geraldo Perdomo to catcher Jose Herrera.
+  Nick Allen doubles (1) on a line drive to left fielder Michael Conforto. Matt Olson scores. Bryan De La Cruz out at home on the throw, left fielder Michael Conforto to shortstop Mookie Betts to catcher Will Smith.
+  Jonathan Aranda doubles (1) on a sharp line drive to left fielder Jordan Beck. Junior Caminero out at home on the throw, left fielder Jordan Beck to shortstop Ezequiel Tovar to catcher Hunter Goodman.
+  Heliot Ramos doubles (3) on a line drive to left fielder Daylen Lile. Jung Hoo Lee out at home on the throw, left fielder Daylen Lile to shortstop CJ Abrams to catcher Drew Millas.
+  George Valera doubles (2) on a line drive to left fielder Nathan Church. Kyle Manzardo out at home on the throw, left fielder Nathan Church to shortstop Masyn Winn to catcher Pedro Pages. George Valera to 3rd.
+  Fernando Tatis Jr. doubles (6) on a line drive to left fielder Tyler Soderstrom. Ty France out at home on the throw, left fielder Tyler Soderstrom to shortstop Alika Williams to catcher Jonah Heim.
+
+put out advancing after a catch: at second 52, third 64, home 93 (three years as fetched)
+  at 3 hands {2: 48, 3: 15, 4: 1} fielder {'CF': 24, 'RF': 20, 'LF': 17, '2B': 3}
+  at 4 hands {2: 89, 3: 1, 6: 1, 5: 1, 4: 1} fielder {'RF': 43, 'LF': 26, 'CF': 18, 'SS': 3, '3B': 1, '2B': 1, '1B': 1}
+  at 2 hands {2: 29, 3: 14, 0: 5, 4: 4} fielder {'CF': 23, 'LF': 9, 'RF': 9, '2B': 3, 'SS': 2, '1B': 1, '3B': 1}
+  at third, read:
+  J.D. Martinez lines into a double play, center fielder Lane Thomas to third baseman Nick Senzel. Brandon Nimmo out at 3rd.
+  Connor Wong flies into a double play, right fielder Ezequiel Duran to third baseman Josh Jung. Tyler O'Neill out at 3rd.
+  Dairon Blanco flies into a sacrifice double play, right fielder Jonny DeLuca to first baseman Jonathan Aranda to third baseman Amed Rosario. Adam Frazier scores. Garrett Hampson out at 3rd.
+  Alec Burleson pops into a double play in foul territory, second baseman Andres Gimenez to third baseman Jose Ramirez. Michael Siani out at 3rd. Masyn Winn to 2nd.
+  Fernando Tatis Jr. flies into a double play, center fielder Cody Bellinger to third baseman Christopher Morel. Xander Bogaerts out at 3rd.
+  Jung Hoo Lee flies into a sacrifice double play, center fielder Jackson Merrill to first baseman Jake Cronenworth to shortstop Ha-Seong Kim. Michael Conforto scores. Nick Ahmed out at 3rd.
+  Royce Lewis flies into a double play, left fielder Miguel Andujar to third baseman Tyler Nevin. Manuel Margot out at 3rd.
+  Ryan Jeffers flies into a sacrifice double play, center fielder Bryce Teodosio to third baseman Brandon Drury to shortstop Zach Neto. Trevor Larnach scores. Carlos Santana out at 3rd.
+  Twins challenged (tag play), call on the field was upheld: Carlos Correa flies into a double play, center fielder Jose Siri to third baseman Jose Caballero. Royce Lewis out at 3rd.
+  Ryan McMahon lines into a double play, center fielder Blake Perkins to shortstop Willy Adames to third baseman Joey Ortiz. Ezequiel Tovar out at 3rd.
+  Brewers challenged (tag play), call on the field was upheld: Rhys Hoskins flies into a double play, center fielder Brenton Doyle to third baseman Ryan McMahon. Brewer Hicklen out at 3rd.
+  Marlins challenged (tag play), call on the field was overturned: Kyle Higashioka flies into a double play, right fielder Vidal Brujan to third baseman Jake Burger. Ha-Seong Kim out at 3rd.
+  Avisail Garcia flies into a double play, center fielder Mike Trout to second baseman Brandon Drury to third baseman Anthony Rendon. Jazz Chisholm Jr. out at 3rd.
+  Michael A. Taylor flies into a sacrifice double play, left fielder Bryan De La Cruz to third baseman Jonah Bride. Henry Davis scores. Oneil Cruz out at 3rd. Jared Triolo to 2nd.
+  Phillies challenged (tag play), call on the field was upheld: J.T. Realmuto flies into a double play, right fielder Andy Pages to third baseman Enrique Hernandez. Bryce Harper out at 3rd.
+  Tyler O'Neill flies into a double play, left fielder Teoscar Hernandez to third baseman Chris Taylor. Ceddanne Rafaela out at 3rd.
+  Austin Slater lines into a double play, center fielder Brenton Doyle to third baseman Ryan McMahon. Jackson Holliday out at 3rd.
+  Salvador Perez flies into a double play, left fielder Steven Kwan to third baseman Jose Ramirez. Bobby Witt Jr. out at 3rd.
+  Reds challenged (timing play), call on the field was upheld: Jonathan India flies into a sacrifice double play, center fielder JJ Bleday to third baseman Max Schuemann. Dominic Smith scores. Santiago Espinal out at 3rd.
+  Andrew Benintendi lines into a double play, left fielder David Fry to third baseman Jose Ramirez. Eloy Jimenez out at 3rd.
+  Romy Gonzalez flies into a sacrifice double play, left fielder Wyatt Langford to third baseman Josh Jung to shortstop Corey Seager. Dominic Smith scores. Nick Sogard out at 3rd.
+  Coby Mayo lines into a double play, right fielder Dominic Fletcher to third baseman Lenyn Sosa. Cedric Mullins out at 3rd.
+  Jung Hoo Lee flies into a double play, right fielder Yanquiel Fernandez to third baseman Kyle Karros. Matt Chapman out at 3rd.
+  Bob Seymour lines into a double play, right fielder Nathan Lukes to third baseman Addison Barger. Chandler Simpson out at 3rd.
+  Will Robertson flies into a sacrifice double play, right fielder Dylan Crews to first baseman Josh Bell to third baseman Paul DeJong. Edgar Quero scores. Lenyn Sosa out at 3rd.
+  Eugenio Suarez flies into a double play, center fielder Andy Pages to third baseman Enrique Hernandez. Josh Naylor out at 3rd.
+  Dominic Canzone lines into a double play, left fielder Adam Frazier to second baseman Michael Massey. Jorge Polanco out at 3rd.
+  Mookie Betts flies into a double play, right fielder Grant McCray to third baseman Matt Chapman. Ben Rortvedt out at 3rd.
+  Daniel Schneemann flies into a double play, center fielder Kyle Isbel to third baseman Adam Frazier. Brayan Rocchio out at 3rd. Steven Kwan to 2nd.
+  Mickey Gasper flies into a sacrifice double play, left fielder Andrew Benintendi to third baseman Bryan Ramos. Kody Clemens scores. Austin Martin out at 3rd. James Outman to 2nd.
+  Andrew Vaughn lines into a double play, center fielder Myles Straw to third baseman Ernie Clement. William Contreras out at 3rd.
+  Jazz Chisholm Jr. lines into a double play, right fielder Josh Lowe to third baseman Junior Caminero. Cody Bellinger out at 3rd.
+  Matt Olson flies into a sacrifice double play, left fielder Steven Kwan to third baseman Jose Ramirez. Nick Allen scores. Jurickson Profar out at 3rd.
+  Twins challenged (tag play), call on the field was upheld: Ryan Jeffers lines into a double play, center fielder Kyle Isbel to shortstop Maikel Garcia to third baseman Adam Frazier. Austin Martin out at 3rd.
+  Jorge Barrosa flies into a double play, left fielder Ramon Laureano to shortstop Jose Iglesias to third baseman Manny Machado. James McCann out at 3rd.
+  Chase Meidroth pops into a double play, second baseman Nico Hoerner to third baseman Matt Shaw. Lenyn Sosa out at 3rd.
+  Brady House lines into a double play, right fielder Fernando Tatis Jr. to third baseman Manny Machado. Josh Bell out at 3rd.
+  Cody Bellinger flies into a double play, right fielder Ronald Acuna Jr. to third baseman Nacho Alvarez Jr. Jorbit Vivas out at 3rd.
+  Jake Meyers flies into a double play, right fielder Jhonkensy Noel to first baseman Carlos Santana. Jose Altuve out at 3rd.
+  Brice Turang flies into a sacrifice double play, left fielder Will Benson to third baseman Garrett Hampson to second baseman Gavin Lux. Andruw Monasterio scores. Jake Bauers out at 3rd.
+  Casey Schmitt lines into a double play, center fielder Dane Myers to third baseman Connor Norby. Patrick Bailey out at 3rd.
+  Trevor Story flies into a double play, right fielder Sal Frelick to third baseman Caleb Durbin. Marcelo Mayer out at 3rd.
+  Jasson Dominguez flies into a double play, left fielder Tyler Soderstrom to third baseman Miguel Andujar. Anthony Volpe out at 3rd.
+  Ben Williamson flies into a double play, right fielder Addison Barger to third baseman Will Wagner. Rowdy Tellez out at 3rd.
+  Orioles challenged (tag-up play), call on the field was upheld: Orioles challenged (catch or drop), call on the field was upheld: Jackson Holliday lines out to left fielder Lourdes Gurriel Jr. Cedric Mullins scores. Tyler O'Neill 
+
+=== B. runners doubled off, by the ball and who caught it, a league-season; and of 1,000 catches with that runner on under two out
+MLB
+                 ball  off 1st  /1000  off 2nd  /1000  off 3rd  /1000
+  line to the infield    126.4  231.7     63.4  196.9     16.7  108.0
+ line to the outfield     19.0   13.5     10.7   13.0      0.0    0.0
+   fly to the infield      0.7    4.8      0.7   10.0      0.0    0.0
+  fly to the outfield     18.3    4.1      6.3    2.5      0.7    0.6
+ popup to the infield     10.3    6.3      3.7    3.8      0.7    1.6
+popup to the outfield      0.0    0.0      0.0    0.0      0.0    0.0
+  2024: 250 a league-season, outfielders caught 59 of them
+  2025: 276 a league-season, outfielders caught 55 of them
+  2026: 289 a league-season, outfielders caught 51 of them
+ours (hbf)
+                 ball  off 1st  /1000  off 2nd  /1000  off 3rd  /1000
+  line to the infield     39.7   69.1     10.5   32.1      3.7   26.6
+ line to the outfield     21.7   16.6      5.7    7.8      0.0    0.0
+   fly to the infield      3.2   21.3      0.2    3.0      0.0    0.0
+  fly to the outfield     71.2   17.3     22.7    9.7      0.0    0.0
+ popup to the infield     45.2   28.6     10.7   11.6      0.0    0.0
+popup to the outfield     21.0   26.3      4.0    8.7      0.0    0.0
+ours: of those doubled off, 85 of 100 had left with the pitch
+
+=== C. errors: who and what, a league-season (MLB by year, all; ours)
+MLB
+what  catch  dropped  fielded  thrown
+by                                   
+P      25.0      2.0     30.0    40.0
+C       0.0      1.0      2.0     5.0
+1B     26.0      5.0     77.0    23.0
+2B      0.0     13.0    102.0    31.0
+3B      0.0      9.0    159.0   144.0
+SS      0.0     12.0    154.0   122.0
+LF      0.0     26.0      0.0     0.0
+CF      0.0     22.0      0.0     0.0
+RF      0.0     21.0      0.0     0.0
+ours
+what  dropped  fielded  thrown
+by                            
+P         0.0     47.0    18.0
+C         1.0      0.0     0.0
+1B        7.0     98.0    16.0
+2B        5.0    160.0    58.0
+3B        4.0    142.0    89.0
+SS        2.0    181.0   101.0
+LF       25.0      0.0     0.0
+CF       27.0      0.0     0.0
+RF       22.0      0.0     0.0
+where the batter ends, of 100 (1, 2, 3, 4, out)
+  MLB  fielded  1570 [np.float64(94.1), np.float64(5.7), np.float64(0.1), np.float64(0.0), np.float64(0.1)] price 0.41
+  ours fielded  2514 [np.float64(82.8), np.float64(17.2), np.float64(0.0), np.float64(0.0), np.float64(0.0)] price 0.43
+  MLB  thrown   1094 [np.float64(75.1), np.float64(22.8), np.float64(1.6), np.float64(0.0), np.float64(0.5)] price 0.44
+  ours thrown   1137 [np.float64(82.9), np.float64(17.1), np.float64(0.0), np.float64(0.0), np.float64(0.0)] price 0.40
+  MLB  dropped  331 [np.float64(48.0), np.float64(46.8), np.float64(4.2), np.float64(0.3), np.float64(0.6)] price 0.60
+  ours dropped  378 [np.float64(82.3), np.float64(17.7), np.float64(0.0), np.float64(0.0), np.float64(0.0)] price 0.48
+  MLB  catch    156 [np.float64(92.9), np.float64(7.1), np.float64(0.0), np.float64(0.0), np.float64(0.0)] price 0.42
+runners behind the ball: bases gained by the man on first, second, third, of 100 (0 or out, 1, 2, 3)
+  fielded  from 1: MLB 312 [0, 77, 20, 3] ours 755 [0, 100, 0, 0]
+  fielded  from 2: MLB 275 [15, 57, 28, 0] ours 445 [0, 100, 0, 0]
+  fielded  from 3: MLB 147 [9, 91, 0, 0] ours 226 [0, 100, 0, 0]
+  thrown   from 1: MLB 173 [1, 44, 45, 10] ours 268 [0, 100, 0, 0]
+  thrown   from 2: MLB 188 [9, 41, 50, 0] ours 177 [0, 100, 0, 0]
+  thrown   from 3: MLB 74 [7, 93, 0, 0] ours 94 [0, 100, 0, 0]
+  dropped  from 1: MLB 83 [0, 49, 35, 16] ours 115 [0, 100, 0, 0]
+  dropped  from 2: MLB 77 [10, 34, 56, 0] ours 60 [0, 20, 80, 0]
+  dropped  from 3: MLB 31 [0, 100, 0, 0] ours 32 [0, 100, 0, 0]
+errors on a hit, by who (MLB, a league-season)
+col_0  catch  fielded  thrown
+0                            
+P        0.0      0.0    58.0
+C        2.0      2.0    12.0
+1B       0.0      0.0    10.0
+2B       1.0      2.0    39.0
+3B       0.0      2.0    62.0
+SS       1.0      2.0    62.0
+LF       0.0     53.0    38.0
+CF       0.0     62.0    26.0
+RF       0.0     65.0    37.0
+ours {'RF': 235.0, 'LF': 210.0, 'CF': 209.0}
+
+scorers: errors in the words, a game, by home park: spread between park-years 0.132, by chance 0.102, mean 0.840; the same parks a year on, correlation [np.float64(0.33), np.float64(0.36)]

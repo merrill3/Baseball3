@@ -1,0 +1,432 @@
+phrase | 2024 2025 2026 | one play
+N strikes out swinging. | 27984 27826 27654 | 
+N grounds out, FF. | 24144 24035 23497 | 
+N flies out to F. | 20115 19792 20443 | 
+N scores. | 15178 15271 15532 | 
+N walks. | 14420 14823 15792 | 
+N to b2. | 13269 13752 14613 | 
+N to b3. | 11582 11738 12082 | 
+N called out on strikes. | 9729 9351 9515 | 
+N singles on a line drive to F. | 8750 8738 9070 | 
+N singles on a ground ball to F. | 8832 8674 8897 | 
+N lines out to F. | 7461 7338 7498 | 
+N out at b2. | 6305 6075 6090 | 
+N pops out to F. | 5009 5028 5175 | 
+N out at b1. | 3403 3307 3341 | 
+N singles on a sharp line drive to F. | 3054 3341 3019 | 
+N grounds into a double play, FF. | 3090 3015 3012 | 
+N strikes out on a foul tip. | 2850 2867 2909 | 
+N pops out to F in foul territory. | 2830 2805 2933 | 
+N grounds out to F. | 2613 2822 3049 | 
+N grounds into a force out, FF. | 2878 2748 2751 | 
+N lines out sharply to F. | 2438 2750 2441 | 
+N doubles (#) on a sharp line drive to F. | 2440 2461 2270 | 
+N to b1. | 2380 2316 2448 | 
+N flies out sharply to F. | 2191 2626 2287 | 
+N doubles (#) on a line drive to F. | 2201 2104 2177 | 
+N hit by pitch. | 2020 1928 2118 | 
+N grounds out softly, FF. | 1538 1551 1395 | 
+N singles on a fly ball to F. | 1313 1320 1333 | 
+N out on a sacrifice fly to F. | 1196 1226 1232 | 
+N grounds out sharply, FF. | 1180 1309 971 | 
+N singles on a sharp ground ball to F. | 1119 1208 968 | 
+N homers (#) on a fly ball to left field. | 1044 1031 1047 | 
+N homers (#) on a fly ball to right field. | 924 1041 1128 | 
+N homers (#) on a fly ball to center field. | 1048 1036 969 | 
+N homers (#) on a fly ball to left center field. | 974 1015 916 | 
+N homers (#) on a fly ball to right center field. | 874 931 938 | 
+N grounds out, FF | 914 732 1074 | 
+N doubles (#) on a ground ball to F. | 907 827 819 | 
+N doubles (#) on a fly ball to F. | 720 702 768 | 
+N singles on a ground ball to F, deflected by F. | 638 635 659 | 
+N flies out to F | 645 713 545 | 
+N reaches on a fielding error by F. | 673 596 619 | 
+N doubles (#) on a sharp fly ball to F. | 524 573 515 | 
+N intentionally walks N. | 473 523 512 | 
+N flies out to F in foul territory. | 505 472 509 | 
+N challenged (pitch result), call on the field was confirmed: | 0 0 1405 | 
+N out on a sacrifice bunt, FF. | 382 453 561 | 
+N singles on a soft ground ball to F. | 455 461 467 | 
+ | 420 436 439 | 
+N strikes out swinging, FF. | 451 403 433 | 
+N challenged (pitch result), call on the field was overturned: | 0 0 1255 | 
+N grounds into a force out, fielded by F. | 395 354 412 | 
+N out at home. | 341 376 388 | 
+N out at b3. | 361 354 389 | 
+N reaches on a throwing error by F. | 349 345 350 | 
+N reaches on a fielder's choice out, FF. | 281 292 291 | 
+N pops out to F on the infield fly rule. | 276 258 285 | 
+N reaches on a fielder's choice, fielded by F. | 360 228 227 | 
+throwing error by F. | 262 271 281 | 
+N challenged (play at b1), call on the field was overturned: | 281 243 270 | 
+N lines out to F | 221 250 214 | 
+N steals (#) b2 base. | 248 214 196 | 
+N grounds out softly to F. | 211 206 237 | 
+N out at b2 on the throw, FF. | 216 197 193 | 
+N singles on a soft bunt ground ball to F. | 170 146 251 | 
+N singles on a bunt ground ball to F. | 184 169 212 | 
+N advances to b2, on a throwing error by F. | 183 188 189 | 
+N triples (#) on a line drive to F. | 195 153 179 | 
+N triples (#) on a sharp line drive to F. | 175 163 140 | 
+N out at home on the throw, FF. | 134 175 166 | 
+N pops out to F | 133 189 152 | 
+N lines into a double play, FF. | 146 155 163 | 
+N singles on a line drive to F | 159 155 139 | 
+N singles on a line drive to F, deflected by F. | 150 142 138 | 
+fielding error by F. | 151 142 135 | 
+N singles on a ground ball to F | 143 160 119 | 
+N pops out softly to F. | 143 128 131 | 
+N advances to b2, on a fielding error by F. | 126 134 140 | 
+N challenged (tag play), call on the field was upheld: | 117 132 149 | Nationals challenged (tag play), call on the field was upheld: Jacob Young sing
+N challenged (play at b1), call on the field was upheld: | 120 99 136 | Nationals challenged (play at 1st), call on the field was upheld: Trea Turner 
+N grounds into a double play, FF out at b2. | 127 98 126 | Luis Garcia Jr. grounds into a double play, first baseman LaMonte Wade Jr. to shortstop Tyl
+N advances to b3, on a throwing error by F. | 110 133 100 | Javier Sanoja reaches on a fielder's choice, fielded by shortstop CJ Abrams. Nick Fortes t
+N homers (#) on a line drive to left field. | 109 117 116 | Vladimir Guerrero Jr. homers (28) on a line drive to left field. George Springer scores.
+N doubles (#) on a sharp ground ball to F. | 116 121 104 | Luis Garcia Jr. doubles (19) on a sharp ground ball to right fielder Sal Frelick.
+N triples (#) on a fly ball to F. | 107 105 122 | Riley Adams triples (1) on a fly ball to left fielder Michael Conforto.
+N pops out softly to F in foul territory. | 121 107 104 | Juan Yepez pops out softly to first baseman Jonah Bride in foul territory.
+N out at b3 on the throw, FF. | 110 107 114 | CJ Abrams doubles (14) on a line drive to right fielder Dane Myers. CJ Abrams out at 3rd on the throw, r
+N reaches on a fielder's choice. | 7 148 175 | J.D. Davis reaches on a fielder's choice. Abraham Toro to 3rd. Abraham Toro advances to 3rd, on a throw
+N triples (#) on a sharp fly ball to F. | 106 106 113 | James Wood triples (3) on a sharp fly ball to center fielder Heliot Ramos.
+N grounds out to F | 77 105 131 | Ildemaro Vargas grounds out to first baseman LaMonte Wade Jr.
+N challenged (tag play), call on the field was overturned: | 93 117 96 | Blue Jays challenged (tag play), call on the field was overturned: Jake Burge
+N bunt grounds out softly, FF. | 89 104 111 | Luis Garcia Jr. bunt grounds out softly, pitcher Adam Oller to first baseman Jake Burger.
+N homers (#) on a line drive to left center field. | 103 97 100 | Matt Chapman homers (19) on a line drive to left center field.
+N grounds out sharply to F. | 100 111 82 | CJ Abrams grounds out sharply to first baseman Ty France.
+N grounds into a force out, FF out at b2. | 82 108 91 | Ildemaro Vargas grounds into a force out, second baseman Michael Massey to shortstop Bobby Wit
+N homers (#) on a line drive to right field. | 91 99 89 | Jack Suwinski homers (1) on a line drive to right field.
+N reaches on F interference by N. | 100 86 83 | Marcell Ozuna reaches on catcher interference by Keibert Ruiz. Jorge Soler to 2nd. Marcell Ozuna to 1s
+N singles on a sharp ground ball to F, deflected by F. | 91 114 61 | Dylan Crews singles on a sharp ground ball to second baseman Javier Sanoja, defle
+N singles on a pop up to F. | 83 75 96 | LaMonte Wade Jr. singles on a pop up to third baseman Trey Lipscomb.
+N lines out sharply to F | 90 109 53 | Lane Thomas lines out sharply to left fielder Lourdes Gurriel Jr.
+N lines into an unassisted double play, F. | 73 87 89 | Eddie Rosario lines into an unassisted double play, first baseman Pete Alonso. Luis Garcia Jr.
+N lines out softly to F. | 90 90 59 | Michael Harris II lines out softly to third baseman Ildemaro Vargas.
+wild pitch by F. | 83 79 68 | Luis Garcia Jr. walks. Jacob Young scores. Wild pitch by pitcher Javier Assad.
+N homers (#) on a line drive to right center field. | 71 88 71 | Ketel Marte homers (15) on a line drive to right center field. Corbin Carroll scores.
+N advances to b3, on a fielding error by F. | 83 69 76 | Elly De La Cruz doubles (20) on a line drive to left fielder James Wood. Jonathan India score
+N flies out sharply to F | 85 80 44 | Mitch Garver flies out sharply to center fielder Luis Robert Jr.
+N bunt grounds out, FF. | 71 54 77 | Nasim Nunez bunt grounds out, pitcher Michael Wacha to first baseman Salvador Perez.
+N lines out, FF. | 81 62 59 | Harold Ramirez lines out, second baseman Brice Turang to first baseman Rhys Hoskins.
+N homers (#) on a line drive to center field. | 76 65 58 | Vladimir Guerrero Jr. homers (27) on a line drive to center field.
+N doubles (#) on a ground ball to F, deflected by F. | 54 81 60 | Keibert Ruiz doubles (13) on a ground ball to left fielder Nolan Jones, deflected by
+N flies into a double play, FF. | 72 61 61 | Andres Chaparro flies into a double play, center fielder Aaron Judge to second baseman Gleyber Torres to 
+N strikes out swinging and N caught stealing b2, FF. | 60 74 59 | Jordan Westburg strikes out swinging and Ryan McKenna caught stealing 2nd, catcher K
+umpire reviewed (home run), call on the field was upheld: | 58 59 67 | Umpire reviewed (home run), call on the field was upheld: Tyrone Taylor homers 
+N singles on a line drive to F scores. | 71 52 49 | Jesse Winker singles on a line drive to center fielder Jazz Chisholm Jr. Jacob Young scores. Lane 
+N grounds out sharply, FF | 49 59 64 | Alec Burleson grounds out sharply, shortstop Ernie Clement to first baseman Vladimir Guerrero Jr.
+N singles on a sharp line drive to F | 57 59 55 | Josh Smith singles on a sharp line drive to center fielder Luis Robert Jr.
+N singles on a ground ball to F scores. | 57 65 45 | Joey Meneses singles on a ground ball to center fielder Jazz Chisholm Jr. Jesse Winker scores. Ed
+N grounds out softly, FF | 46 44 74 | Juan Yepez grounds out softly, pitcher Hayden Birdsong to first baseman LaMonte Wade Jr.
+N hits a ground-rule double (#) on a line drive down the left-field line. | 56 54 50 | Ildemaro Vargas hits a ground-rule double (8) on a line drive d
+N triples (#) on a ground ball to F. | 59 50 47 | Luis Garcia Jr. triples (1) on a ground ball to right fielder Bryce Johnson.
+N hits a sacrifice bunt. | 28 56 67 | Ildemaro Vargas hits a sacrifice bunt. CJ Abrams to 3rd. Ildemaro Vargas to 1st.
+N reaches on a missed catch error by F, assist to F. | 64 44 40 | Luis Garcia Jr. reaches on a missed catch error by pitcher Edward Cabrera, assist to
+N singles on a fly ball to F, deflected by F. | 41 59 48 | Jonatan Clase singles on a fly ball to left fielder Tyler O'Neill, deflected by third basem
+N ground bunts into a force out, FF. | 41 38 66 | Kevin Kiermaier ground bunts into a force out, third baseman Alex Bregman to shortstop Jeremy Pena. 
+N doubles (#) on a line drive to F, deflected by F. | 38 43 63 | Brenton Doyle doubles (21) on a line drive to center fielder Jacob Young, deflected b
+N challenged (force play), call on the field was upheld: | 47 47 46 | Marlins challenged (force play), call on the field was upheld: Keibert Ruiz sing
+N singles on a ground ball to F to b2. | 52 41 45 | Sal Frelick singles on a ground ball to second baseman Luis Garcia Jr. Sal Frelick to 2nd. Sal Fre
+N hits a ground-rule double (#) on a fly ball down the left-field line. | 40 43 46 | Jorge Soler hits a ground-rule double (27) on a fly ball down the
+N doubles (#) on a sharp line drive to F | 48 47 34 | Christopher Morel doubles (8) on a sharp line drive to left fielder Lourdes Gurriel Jr.
+N hits a ground-rule double (#) on a line drive to right field. | 40 50 38 | Umpire reviewed (rules check), call on the field was upheld: Yandy Diaz h
+N hits a ground-rule double (#) on a line drive down the right-field line. | 37 48 39 | Keibert Ruiz hits a ground-rule double (12) on a line drive do
+N singles on a line drive to F to b2. | 43 46 35 | Josh Lowe singles on a line drive to left fielder Lourdes Gurriel Jr. Christopher Morel to 2nd.
+N singles on a sharp line drive to F, deflected by F. | 40 44 38 | Jose Tena singles on a sharp line drive to center fielder Jordan Beck, deflected by
+N steals (#) b3 base. | 54 30 36 | Jose Tena walks. Dylan Crews to 3rd. Dylan Crews steals (8) 3rd base. Dylan Crews to 3rd.
+N doubles (#) on a fly ball to F, deflected by F. | 30 40 50 | Jacob Young doubles (24) on a fly ball to right fielder Dairon Blanco, deflected by cen
+N grounds out, FF to b3. | 48 24 48 | CJ Abrams grounds out, shortstop Tyler Fitzgerald to first baseman LaMonte Wade Jr. Jacob Young to 3rd.
+N out on a sacrifice fly to F scores. | 34 50 33 | Nathaniel Lowe out on a sacrifice fly to left fielder Lourdes Gurriel Jr. Josh Smith scores.
+N bunt pops out softly to F. | 34 32 41 | Ildemaro Vargas bunt pops out softly to pitcher Jose Quintana.
+N singles on a ground ball to F to b3. | 33 43 30 | Pete Crow-Armstrong singles on a ground ball to second baseman Luis Garcia Jr. Michael Busch to 3r
+N challenged (hit by pitch), call on the field was upheld: | 29 36 41 | Rangers challenged (hit by pitch), call on the field was upheld: Yainer Diaz h
+N doubles (#) on a line drive to F | 27 45 31 | Josh Lowe doubles (15) on a line drive to left fielder Lourdes Gurriel Jr.
+N singles on a soft line drive to F. | 38 23 39 | Javier Sanoja singles on a soft line drive to right fielder Dylan Crews. Cristian Pache to 2nd.
+N singles on a line drive to F to b3. | 26 49 24 | Robbie Grossman singles on a line drive to center fielder Luis Robert Jr. Nathaniel Lowe to 3rd.
+N hits a ground-rule double (#) on a fly ball to left-center field. | 35 34 29 | Matt Carpenter hits a ground-rule double (6) on a fly ball to left-ce
+N intentionally walks N | 36 32 29 | Ryan Fernandez intentionally walks Vladimir Guerrero Jr.
+N challenged (force play), call on the field was overturned: | 26 30 40 | Red Sox challenged (force play), call on the field was overturned: Masataka 
+N hits a ground-rule double (#) on a fly ball to right-center field. | 33 32 28 | Bryan Reynolds hits a ground-rule double (24) on a fly ball to right
+N out on a sacrifice bunt to F. | 32 35 24 | Ildemaro Vargas out on a sacrifice bunt to first baseman Pete Alonso. Riley Adams to 2nd.
+N hits a ground-rule double (#) on a line drive to left-center field. | 46 21 22 | Jose Tena hits a ground-rule double (4) on a line drive to left-cen
+N hits a ground-rule double (#) on a fly ball down the right-field line. | 27 29 33 | Rece Hinds hits a ground-rule double (4) on a fly ball down the 
+N grounds out, FF to b2. | 27 33 29 | Zach McKinstry grounds out, third baseman Ernie Clement to first baseman Vladimir Guerrero Jr. Mark Canha to 2nd
+N strikes out on automatic strike. | 37 22 28 | Juan Yepez strikes out on automatic strike.
+N called out on strikes and N caught stealing b2, FF. | 29 32 26 | Ty France called out on strikes and Spencer Steer caught stealing 2nd, catcher Alej
+N hits a ground-rule double (#) on a line drive to right-center field. | 23 37 27 | MJ Melendez hits a ground-rule double (12) on a line drive to righ
+N doubles (#) on a sharp line drive to F, deflected by F. | 22 33 29 | Garrett Mitchell doubles (6) on a sharp line drive to left fielder James Wood, 
+N hits a grand slam (#) to right field. | 22 25 36 | Trent Grisham hits a grand slam (8) to right field. Oswaldo Cabrera scores. Jose Trevino scores. 
+passed ball by F. | 22 29 31 | Willson Contreras strikes out swinging. Masyn Winn scores. Willson Contreras to 1st. Passed ball by catcher Riley Adams
+N doubles (#) on a line drive to F scores. | 23 31 28 | Jonah Heim doubles (5) on a line drive to left fielder Lourdes Gurriel Jr. Wyatt Langford scor
+N reaches on a fielder's choice out, F unassisted. | 29 28 22 | Austin Slater reaches on a fielder's choice out, third baseman Trey Lipscomb unassiste
+N hits a grand slam (#) to right center field. | 28 27 24 | Daulton Varsho hits a grand slam (11) to right center field. Spencer Horwitz scores. Davis
+N hits a grand slam (#) to left field. | 33 22 21 | Vladimir Guerrero Jr. hits a grand slam (4) to left field. Alejandro Kirk scores. Isiah Kiner-Fale
+N singles on a sharp fly ball to F. | 32 18 25 | Jose Tena singles on a sharp fly ball to center fielder Kevin Pillar. CJ Abrams scores.
+N challenged (home-plate collision), call on the field was upheld: | 26 19 30 | Twins challenged (tag play), call on the field was upheld: Twins chall
+N out on batter interference. | 26 26 21 | Chas McCormick strikes out swinging, catcher Riley Adams. Jeremy Pena out at 2nd. Chas McCormick out on bat
+N hits a ground-rule double (#) on a fly ball to right field. | 29 20 24 | Ezequiel Duran hits a ground-rule double (11) on a fly ball to right field.
+N hits a grand slam (#) to left center field. | 25 27 21 | Jose Siri hits a grand slam (3) to left center field. Richie Palacios scores. Jonny DeLuca 
+N bunt pops out softly to F in foul territory. | 26 20 26 | Jacob Young bunt pops out softly to catcher Nick Fortes in foul territory.
+N strikes out swinging, FF | 20 19 32 | Riley Adams strikes out swinging, catcher Patrick Bailey to first baseman LaMonte Wade Jr.
+N doubles (#) on a sharp line drive to F scores. | 31 23 17 | Jose Caballero doubles (19) on a sharp line drive to left fielder Lourdes Gurriel Jr. Ch
+N hits a grand slam (#) to center field. | 23 19 25 | Justyn-Henry Malloy hits a grand slam (6) to center field. Zach McKinstry scores. Wenceel Perez 
+N singles on a sharp ground ball to F | 20 27 16 | Will Smith singles on a sharp ground ball to second baseman Luis Garcia Jr.
+N singles on a fly ball to F | 25 23 15 | Josh Smith singles on a fly ball to center fielder Luis Robert Jr.
+N singles on a soft ground ball to F, deflected by F. | 14 22 27 | Trevor Story singles on a soft ground ball to second baseman Brandon Lowe, deflecte
+N bunt pops out to F in foul territory. | 16 24 22 | Jose Tena bunt pops out to catcher Freddy Fermin in foul territory.
+N hits a ground-rule double (#) on a line drive to left field. | 17 21 24 | Luke Raley hits a ground-rule double (10) on a line drive to left field. C
+missed catch error by F, assist to F. | 13 24 21 | Keibert Ruiz reaches on a fielder's choice, fielded by second baseman Michael Stefanic. Luis Garcia
+N out at home, FF. | 21 13 22 | David Hamilton reaches on a fielding error by first baseman Vladimir Guerrero Jr. Dominic Smith scores. David Hamilton
+N out at b2, FF. | 13 16 27 | Victor Scott II singles on a ground ball to third baseman Alec Bohm. Victor Scott II out at 2nd, third baseman Alec Bohm
+N pops into a force out, FF. | 15 21 20 | Thairo Estrada pops into a force out, first baseman Nolan Schanuel to second baseman Michael Stefanic to sho
+N singles on a sharp line drive to F scores. | 18 21 16 | Curt Casali singles on a sharp line drive to center fielder Luis Robert Jr. Thairo Estrada s
+N lines into a force out, FF. | 23 18 13 | Lane Thomas lines into a force out, shortstop Francisco Lindor to second baseman Jose Iglesias. CJ Abrams o
+N bunt pops out to F. | 15 17 21 | Jacob Young bunt pops out to first baseman Michael Toglia.
+umpire reviewed (home run), call on the field was overturned: | 19 19 15 | Umpire reviewed (home run), call on the field was overturned: Dane Myers ho
+N grounds into a force out, FF to b3. | 14 20 16 | Nationals challenged (play at 1st), call on the field was upheld: Trea Turner grounds into a force 
+N doubles (#) on a ground ball to F | 19 20 11 | Taylor Walls doubles (5) on a ground ball to left fielder Lourdes Gurriel Jr.
+N lines out sharply, FF. | 19 20 11 | Julio Rodriguez lines out sharply, pitcher Matt Festa to first baseman Nathaniel Lowe.
+N challenged (hit by pitch), call on the field was overturned: | 4 4 40 | Mets challenged (hit by pitch), call on the field was overturned: Mark Vient
+N doubles (#) on a pop up to F. | 18 11 19 | Rene Pinto doubles (2) on a pop up to third baseman Josh Smith. Curtis Mead to 3rd.
+N out on a sacrifice fly to F in foul territory. | 14 13 19 | Ketel Marte out on a sacrifice fly to left fielder Jesse Winker in foul territory. Corbi
+N flies into a force out, FF. | 13 18 15 | Eddie Rosario flies into a force out, center fielder Mauricio Dubon to third baseman Alex Bregman. Luis Gar
+N strikes out on a foul bunt. | 10 16 19 | Kyle Higashioka strikes out on a foul bunt.
+N grounds out, FF scores. | 17 10 17 | Travis Blankenhorn grounds out, second baseman Casey Schmitt to first baseman LaMonte Wade Jr. Luis Garcia Jr. 
+N advances to b2, on a missed catch error by F, assist to F. | 19 11 14 | Red Sox challenged (force play), call on the field was overturned: Masataka 
+N grounds into a force out, FF scores. | 10 18 11 | Juan Yepez grounds into a force out, second baseman Maikel Garcia to shortstop Bobby Witt Jr. Dyla
+N hits a ground-rule double (#) on a fly ball to left field. | 7 19 13 | Pete Alonso hits a ground-rule double (16) on a fly ball to left field. Franc
+N doubles (#) on a fly ball to F | 12 14 11 | Jurickson Profar doubles (28) on a fly ball to center fielder Luis Robert Jr.
+N flies into a sacrifice double play, FF. | 13 14 9 | Dairon Blanco flies into a sacrifice double play, right fielder Jonny DeLuca to first baseman Jo
+N flies out to F to b3. | 12 15 9 | Jordan Walker flies out to center fielder Jazz Chisholm Jr. Nolan Gorman to 3rd.
+N doubles (#) on a sharp fly ball to F, deflected by F. | 16 14 5 | Andrew McCutchen doubles (1) on a sharp fly ball to center fielder Victor Robles, 
+N out at b3, FF. | 11 7 17 | Marcus Semien doubles (15) on a sharp line drive to left fielder MJ Melendez. Jonah Heim scores. Robbie Grossman scores. 
+N singles on a soft fly ball to F. | 14 12 6 | Keibert Ruiz singles on a soft fly ball to left fielder Dylan Moore. Jesse Winker to 3rd.
+N lines out to F in foul territory. | 11 12 9 | Justin Foscue lines out to first baseman Ryan Mountcastle in foul territory.
+N challenged (catch or drop), call on the field was upheld: | 12 14 6 | Yankees challenged (catch or drop), call on the field was upheld: Gleyber Torr
+N hits a ground-rule double (#) on a line drive to center field. | 7 12 13 | Joey Meneses hits a ground-rule double (11) on a line drive to center fie
+N out on a sacrifice bunt, FF to b3. | 8 8 14 | Jacob Young out on a sacrifice bunt, third baseman Matt Chapman to first baseman LaMonte Wade Jr. Ilde
+N challenged (catch or drop), call on the field was overturned: | 11 7 12 | Yankees challenged (catch or drop), call on the field was overturned: Jorg
+N singles on a sharp line drive to F to b2. | 12 11 7 | Jake McCarthy singles on a sharp line drive to right fielder LaMonte Wade Jr. Corbin Carroll t
+N doubles (#) on a sharp fly ball to F | 7 15 8 | Matt Olson doubles (7) on a sharp fly ball to center fielder Jazz Chisholm Jr.
+N doubles (#) on a sharp ground ball to F, deflected by F. | 5 15 9 | Yuli Gurriel doubles (3) on a sharp ground ball to left fielder James Wood, defl
+N pops into a double play, FF. | 7 14 8 | Nathan Lukes pops into a double play, second baseman Thomas Saggese to first baseman Paul Goldschmidt. Georg
+N doubles (#) on a fly ball to F scores. | 9 12 8 | Jake Cronenworth doubles (15) on a fly ball to left fielder Lourdes Gurriel Jr. Luis Arraez scores
+N singles on a sharp line drive to F to b3. | 7 15 7 | Jesus Sanchez singles on a sharp line drive to right fielder Fernando Tatis Jr. Josh Bell to 3r
+N grounds out to F to b3. | 8 2 18 | Richie Palacios grounds out to first baseman Vladimir Guerrero Jr. Jonny DeLuca to 3rd. Alex Jackson to 2nd.
+N singles on a pop up to F, deflected by F. | 11 8 9 | Matt Vierling singles on a pop up to right fielder George Springer, deflected by second baseman
+N pops out sharply to F. | 10 14 4 | Francisco Lindor pops out sharply to second baseman Amed Rosario.
+N singles on a ground ball. | 6 11 11 | Rowdy Tellez singles on a ground ball. Oneil Cruz out at 2nd, hit by batted ball, first baseman Michael Busch 
+N triples (#) on a sharp ground ball to F. | 8 9 10 | Nathan Lukes triples (2) on a sharp ground ball to right fielder Jordan Walker.
+N grounds into an unassisted double play, F. | 6 11 10 | Billy McKinney grounds into an unassisted double play, first baseman Juan Yepez. Yasmani Gran
+N singles on a fly ball to F scores. | 12 8 6 | Wyatt Langford singles on a fly ball to left fielder Lourdes Gurriel Jr. Adolis Garcia scores. Leody T
+N challenged (F interference), call on the field was overturned: | 2 5 19 | Guardians challenged (catcher interference), call on the field was overtur
+N flies out sharply to F in foul territory. | 6 11 9 | J.P. Crawford flies out sharply to right fielder Ramon Laureano in foul territory.
+N bunt grounds out to F. | 11 6 8 | Michael Siani bunt grounds out to first baseman Ryan Mountcastle.
+N grounds into a double play, FF to b3. | 4 6 14 | Bryson Stott grounds into a double play, second baseman Will Wagner to shortstop Leo Jimenez to fir
+N out at b2, hit by batted ball, F unassisted. | 5 8 11 | Yandy Diaz singles on a sharp ground ball. Taylor Walls out at 2nd, hit by batted ball, seco
+N bunt grounds out softly to F. | 5 10 9 | Tyler Fitzgerald bunt grounds out softly to catcher Travis d'Arnaud. Tyler Fitzgerald out on batter interfe
+N doubles (#) on a ground ball to F scores. | 4 14 5 | Adolis Garcia doubles (16) on a ground ball to center fielder Luis Robert Jr. Corey Seager scor
+N triples (#) on a line drive to F, deflected by F. | 9 4 10 | Cedric Mullins triples (2) on a line drive to right fielder Richie Palacios, deflected 
+N singles on a ground ball to F , deflected by F. | 22 0 0 | DJ LeMahieu singles on a ground ball to second baseman Luis Garcia Jr. , deflected by sho
+N advances to b2, on a throwing error by F | 8 10 4 | Juan Yepez reaches on a fielding error by third baseman Jazz Chisholm Jr. Juan Yepez to 2nd. Jua
+N reaches on a fielding error by F | 7 9 6 | Blue Jays challenged (play at 1st), call on the field was upheld: Ben Rortvedt reaches on a fielding erro
+N out at b2 on the throw, FF | 10 3 9 | Davis Schneider singles on a fly ball to right fielder Hunter Renfroe. Davis Schneider out at 2nd on the throw
+N singles on a ground ball to F, deflected by F | 3 10 9 | Otto Lopez singles on a ground ball to left fielder MJ Melendez, deflected by shortstop Bob
+N grounds out, FFGrom. | 0 14 8 | Jesus Sanchez grounds out, first baseman Jake Burger to pitcher Jacob deGrom.
+throwing error by F | 8 9 4 | Otto Lopez grounds into a force out, shortstop CJ Abrams to second baseman Luis Garcia Jr. Connor Norby scores. Jonah Br
+N grounds into a force out, fielded by F out at b2. | 5 9 7 | Gabriel Moreno grounds into a force out, fielded by second baseman Luis Garcia Jr. Eugen
+N out on a sacrifice bunt, FF to b2. | 2 5 14 | Leo Rivas out on a sacrifice bunt, catcher Curt Casali to first baseman LaMonte Wade Jr. Josh Rojas to
+N doubles (#) on a line drive to F to b3. | 8 6 7 | Bryson Stott doubles (10) on a line drive to right fielder Fernando Tatis Jr. Kyle Schwarber to 3r
+N called out on strikes, FF. | 3 11 7 | Ke'Bryan Hayes called out on strikes, pitcher Yunior Marte to first baseman Bryce Harper. Henry Davis scores. 
+N grounds out softly to F | 4 5 11 | Richie Palacios grounds out softly to first baseman Vladimir Guerrero Jr.
+N hit into a fielder's choice double play, FF. | 5 8 7 | Nick Gonzales hit into a fielder's choice double play, third baseman Jose Iglesias to second 
+umpire reviewed (play at b1), call on the field was overturned: | 6 6 7 | Umpire reviewed (play at 1st), call on the field was overturned: Leody Taver
+N doubles (#) on a sharp fly ball to F scores. | 8 6 5 | Nick Gonzales doubles (3) on a sharp fly ball to right fielder Ronald Acuna Jr. Oneil Cruz sc
+N pops out softly to F on the infield fly rule. | 4 8 7 | Nasim Nunez pops out softly to third baseman Mark Vientos on the infield fly rule.
+N singles on a bunt ground ball to F, deflected by F. | 8 7 3 | Jesse Winker singles on a bunt ground ball to second baseman Jorge Polanco, deflected 
+N singles on a sharp ground ball to F scores. | 5 6 7 | Donovan Solano singles on a sharp ground ball to second baseman Luis Garcia Jr. Manny Machado 
+N triples (#) on a fly ball to F, deflected by F. | 3 8 7 | Jake Fraley triples (1) on a fly ball to left fielder Miguel Vargas, deflected by center f
+N triples (#) on a sharp fly ball to F, deflected by F. | 7 4 6 | Taylor Ward triples (2) on a sharp fly ball to right fielder Addison Barger, deflect
+N challenged (stadium boundary call), call on the field was overturned: | 3 10 4 | Royals challenged (stadium boundary call), call on the field was ov
+N doubles (#) on a soft ground ball to F. | 8 4 5 | Ben Rortvedt doubles (11) on a soft ground ball to third baseman Nolan Arenado. Dylan Carlson to 3
+N doubles (#) on a sharp line drive to F to b3. | 5 6 6 | Juan Soto doubles (10) on a sharp line drive to right fielder Fernando Tatis Jr. Anthony Vol
+N triples (#) on a sharp line drive to F, deflected by F. | 6 2 9 | Joey Ortiz triples (6) on a sharp line drive to center fielder Oneil Cruz, deflect
+N flies out softly to F. | 9 5 3 | Francisco Lindor flies out softly to center fielder Johan Rojas.
+N hits a ground-rule double (#) on a fly ball to center field. | 8 4 5 | Anthony Volpe hits a ground-rule double (16) on a fly ball to center field. A
+fielding error by F | 5 5 6 | Cody Bellinger reaches on a fielder's choice, fielded by right fielder Dylan Crews. Dansby Swanson scores. Seiya Suzuki 
+N advances to b3, on a missed catch error by F, assist to F. | 8 4 4 | Patrick Bailey reaches on a fielder's choice, fielded by pitcher Robert Garcia.
+N singles on a soft pop up to F. | 4 5 7 | Will Brennan singles on a soft pop up to third baseman Josh Smith.
+N singles on a fly ball to F to b2. | 4 2 10 | Jorge Polanco singles on a fly ball to right fielder Fernando Tatis Jr. Justin Turner to 2nd.
+N challenged (slide interference), call on the field was upheld: | 10 1 5 | Giants challenged (slide interference), call on the field was upheld: Mari
+N singles on a fly ball to F to b3. | 4 8 4 | Jorge Soler singles on a fly ball to right fielder Fernando Tatis Jr. Tyler Fitzgerald to 3rd.
+umpire reviewed (tag play), call on the field was upheld: | 2 5 9 | Umpire reviewed (tag play), call on the field was upheld: William Contreras reache
+N strikes out swinging, F. | 7 6 2 | Chas McCormick strikes out swinging, catcher Riley Adams. Jeremy Pena out at 2nd. Chas McCormick out on batter in
+N grounds out softly, FF to b2. | 2 6 7 | Tyler Freeman grounds out softly, third baseman Addison Barger to first baseman Vladimir Guerrero Jr. Josh N
+N advances to b1, on a missed catch error by F, assist to F. | 6 3 6 | Alec Bohm grounds into a force out, second baseman Jorge Polanco to shortstop D
+N doubles (#) on a ground ball to F to b3. | 5 5 5 | Max Muncy doubles (1) on a ground ball to right fielder Fernando Tatis Jr. Will Smith to 3rd.
+N strikes out on a foul tip and N caught stealing b2, FF. | 4 4 6 | Dansby Swanson strikes out on a foul tip and Nico Hoerner caught stealing 2nd, cat
+N advances to b3, on a throwing error by F | 5 4 5 | Anthony Rendon singles on a ground ball to second baseman Luis Garcia Jr. , deflected by pitcher 
+N challenged (stadium boundary call), call on the field was upheld: | 6 4 4 | Giants challenged (other), call on the field was overturned: Giants chal
+N singles on a ground ball to F, deflected by F to b3. | 2 6 6 | Freddie Freeman singles on a ground ball to right fielder Eddie Rosario, deflected by
+N flies out to F on the infield fly rule. | 7 4 3 | Wilyer Abreu flies out to shortstop Corey Seager on the infield fly rule.
+N reaches on a fielder's choice, fielded by F scores. | 3 7 4 | Nathaniel Lowe reaches on a fielder's choice, fielded by second baseman Luis Garcia Jr
+N grounds out, FGrom to F. | 1 7 6 | Victor Robles grounds out, pitcher Jacob deGrom to first baseman Nathaniel Lowe.
+N lines into a double play, FF out at b1. | 3 4 6 | Ryan Vilade lines into a double play, pitcher Chris Bassitt to first baseman Vladimir Guerrero Jr.
+N challenged (trap play), call on the field was upheld: | 4 6 3 | Giants challenged (trap play), call on the field was upheld: Heliot Ramos lines out 
+N doubles (#) on a soft line drive to F. | 6 2 5 | Manny Machado doubles (4) on a soft line drive to center fielder Stuart Fairchild. Tyler Wade score
+N triples (#) on a line drive to F | 2 4 7 | Freddie Freeman triples (1) on a line drive to right fielder Ronald Acuna Jr.
+N singles on a sharp ground ball to F to b2. | 1 8 4 | Lourdes Gurriel Jr. singles on a sharp ground ball to right fielder Ronald Acuna Jr. Corbin Car
+N lines out softly to F | 9 2 1 | Sean Murphy lines out softly to second baseman Luis Garcia Jr.
+N singles on a ground ball to F, deflected by F scores. | 5 2 4 | Mauricio Dubon singles on a ground ball to right fielder Lane Thomas, deflected by s
+umpire reviewed (play at b1), call on the field was upheld: | 4 2 5 | Umpire reviewed (play at 1st), call on the field was upheld: Thomas Saggese sing
+N grounds into a double play, FF scores. | 5 0 6 | Tyler Freeman grounds into a double play, shortstop Isiah Kiner-Falefa to second baseman Spencer Ho
+N strikes out on a missed bunt. | 3 5 3 | Michael Siani strikes out on a missed bunt.
+N grounds into a double play, FF out at b3. | 4 4 3 | Giants challenged (play at 1st), call on the field was overturned: Michael Toglia grounds into a
+N singles on a sharp ground ball to F to b3. | 6 4 1 | Ketel Marte singles on a sharp ground ball to right fielder Fernando Tatis Jr. Kevin Newman to 
+N advances to b2, on a fielding error by F | 6 4 1 | Patrick Bailey singles on a sharp line drive to right fielder Fernando Tatis Jr. Patrick Bailey t
+N hits a ground-rule double (#) on a ground ball down the left-field line. | 4 4 3 | Seiya Suzuki hits a ground-rule double (21) on a ground ball down
+N singles on a soft bunt ground ball to F, deflected by F. | 2 3 6 | Christian Bethancourt singles on a soft bunt ground ball to pitcher Aaron Nola, d
+N reaches on a throwing error by F | 3 4 3 | James Wood reaches on a throwing error by third baseman Jazz Chisholm Jr.
+N bunt lines out softly to F. | 3 4 3 | Brian Serven bunt lines out softly to pitcher Dakota Hudson.
+N caught stealing b3 base, FF. | 3 5 2 | Rene Pinto walks. Jose Siri caught stealing 3rd base, catcher Jonah Heim to third baseman Josh Jung.
+N pops into a double play in foul territory, FF. | 2 6 2 | Alec Burleson pops into a double play in foul territory, second baseman Andres Gimenez to t
+N singles on a soft bunt pop to F. | 2 1 7 | Tyler Wade singles on a soft bunt pop to third baseman Santiago Espinal.
+N reaches on a fielding error by F to b2. | 5 2 2 | Juan Yepez reaches on a fielding error by third baseman Jazz Chisholm Jr. Juan Yepez to 2nd. Juan 
+N grounds out sharply, FF to b3. | 3 3 3 | CJ Abrams grounds out sharply, second baseman Isiah Kiner-Falefa to first baseman Vladimir Guerrero Jr. Jac
+N grounds out sharply to F | 3 6 0 | Rob Refsnyder grounds out sharply to first baseman Vladimir Guerrero Jr.
+N doubles (#) on a pop up to F, deflected by F. | 1 4 4 | Leody Taveras doubles (16) on a pop up to third baseman Armando Alvarez, deflected by shorts
+N bunt lines out to F. | 2 4 3 | Taylor Walls bunt lines out to first baseman Carlos Santana.
+N ground bunts into a double play, FF. | 6 2 1 | Ben Rortvedt ground bunts into a double play, third baseman Nolan Arenado to shortstop Masyn Winn to 
+N singles on a bunt pop to F. | 1 3 5 | Jazz Chisholm Jr. singles on a bunt pop to second baseman Nolan Gorman.
+umpire reviewed (force play), call on the field was upheld: | 3 2 4 | Umpire reviewed (force play), call on the field was upheld: Hunter Goodman groun
+N out at b1 on the throw, FF. | 2 5 2 | Padres challenged (tag play), call on the field was overturned: CJ Abrams singles on a line drive to right fie
+N challenged (F interference), call on the field was upheld: | 1 1 7 | Giants challenged (catcher interference), call on the field was upheld: Edmundo
+N doubles (#) to left field, on fan interference. | 5 3 1 | Johan Rojas doubles (12) to left field, on fan interference. Edmundo Sosa scores. Weston W
+N strikes out swinging and N caught stealing b3, FF. | 4 3 2 | Twins challenged (tag play), call on the field was upheld: Ryan Jeffers strikes out swi
+N challenged (touching a base), call on the field was upheld: | 3 3 3 | Athletics challenged (touching a base), call on the field was upheld: Max Schu
+N flies out sharply to F to b3. | 2 7 0 | Josh Naylor flies out sharply to center fielder Luis Robert Jr. Steven Kwan to 3rd.
+N singles on a bunt ground ball to F | 1 5 2 | Jacob Young singles on a bunt ground ball to third baseman Jazz Chisholm Jr.
+N grounds out softly, FF to b3. | 3 2 3 | CJ Abrams grounds out softly, third baseman Ernie Clement to first baseman Vladimir Guerrero Jr. Eddie Rosar
+N lines out, FF | 2 2 4 | Jacob Young lines out, second baseman Isiah Kiner-Falefa to first baseman Vladimir Guerrero Jr.
+N reaches on a fielder's choice, fielded by F to b2. | 5 1 2 | Spencer Steer reaches on a fielder's choice, fielded by third baseman Vladimir Guerrero
+N pops out softly to F | 3 0 5 | Jahmai Jones pops out softly to first baseman Vladimir Guerrero Jr.
+N reaches on a fielding error by F to b3. | 4 1 3 | Gavin Sheets reaches on a fielding error by first baseman Vladimir Guerrero Jr. Tommy Pham to 3rd.
+N grounds out to F to b2. | 2 2 4 | Gavin Lux grounds out to first baseman Vladimir Guerrero Jr. Andy Pages to 2nd.
+umpire reviewed (rules check), call on the field was upheld: | 3 3 2 | Umpire reviewed (rules check), call on the field was upheld: Yandy Diaz hits a 
+N hits a sacrifice fly. | 4 3 1 | Justin Turner hits a sacrifice fly. Fielding error by left fielder Jasson Dominguez. Julio Rodriguez scores. Randy A
+N triples (#) on a sharp line drive to F | 3 4 1 | Austin Riley triples (1) on a sharp line drive to center fielder Jazz Chisholm Jr.
+N singles on a line drive to F out at b2 on the throw, FF. | 2 2 4 | Geraldo Perdomo singles on a line drive to center fielder Luis Robert Jr. Geraldo
+N singles on a soft ground ball to F | 6 1 0 | Juan Yepez singles on a soft ground ball to first baseman LaMonte Wade Jr.
+N triples (#) on a sharp fly ball to F | 5 1 1 | Christopher Morel triples (2) on a sharp fly ball to center fielder DaShawn Keirsey Jr.
+N steals (#) home. | 5 2 0 | Xander Bogaerts strikes out swinging. Manny Machado steals (8) 2nd base. Jake Cronenworth steals (4) home.
+N pops out sharply to F in foul territory. | 2 4 1 | Dylan Carlson pops out sharply to third baseman Austin Riley in foul territory.
+N doubles (#) to right field, on fan interference. | 2 3 2 | Cal Raleigh doubles (6) to right field, on fan interference. Julio Rodriguez scores.
+N bunt grounds out softly, FF | 1 2 4 | Trent Grisham bunt grounds out softly, third baseman Ernie Clement to first baseman Vladimir Guerrero Jr.
+N challenged (trap play), call on the field was overturned: | 1 4 2 | Mets challenged (trap play), call on the field was overturned: Jeremy Pena lines
+N lines out sharply to F to b3. | 2 4 1 | Brandon Drury lines out sharply to center fielder Jazz Chisholm Jr. Taylor Ward to 3rd.
+N challenged (fair or foul in outfield), call on the field was upheld: | 1 2 4 | Astros challenged (fair or foul in outfield), call on the field was u
+N challenged (timing play), call on the field was upheld: | 2 3 2 | Reds challenged (timing play), call on the field was upheld: Jonathan India flies 
+N triples (#) on a line drive to F scores. | 0 4 3 | Evan Carter triples (2) on a line drive to right fielder Ronald Acuna Jr. Adolis Garcia scores.
+N flies out to F in foul territory, on fan interference. | 2 2 2 | Nationals challenged (fan interference), call on the field was upheld: Luis Garcia 
+N advances to b3, on a fielding error by F | 4 1 1 | Isiah Kiner-Falefa reaches on a fielder's choice, fielded by second baseman Luis Garcia Jr. Ernie
+N lines into an unassisted double play, F out at b1. | 1 2 3 | Adley Rutschman lines into an unassisted double play, first baseman Vladimir Guerrero J
+N reaches on a fielding error by F scores. | 1 2 3 | David Hamilton reaches on a fielding error by first baseman Vladimir Guerrero Jr. Dominic Smith s
+N challenged (tag-up play), call on the field was upheld: | 1 4 1 | Cardinals challenged (tag-up play), call on the field was upheld: Kyle Stowers fli
+N doubles (#) on a sharp fly ball to F to b3. | 2 2 2 | Heliot Ramos doubles (15) on a sharp fly ball to center fielder Luis Robert Jr. Mark Canha to 
+N bunt grounds out to F | 1 2 3 | Ji Hwan Bae bunt grounds out to first baseman LaMonte Wade Jr.
+N grounds out softly, FF scores. | 1 3 2 | Kody Clemens grounds out softly, third baseman Ernie Clement to first baseman Vladimir Guerrero Jr. Edmundo
+N singles on a pop up to F | 1 3 2 | Francisco Alvarez singles on a pop up to second baseman Luis Garcia Jr.
+N triples (#) on a sharp fly ball to F scores. | 2 2 2 | J.D. Martinez triples (1) on a sharp fly ball to left fielder Lourdes Gurriel Jr. Brandon Nim
+N bunt pops into a double play, FF. | 2 1 3 | Ryan Jeffers bunt pops into a double play, first baseman Jonah Bride to shortstop Xavier Edwards. Carlos
+N out at home, F. | 1 5 0 | Athletics challenged (touching a base), call on the field was upheld: Max Schuemann doubles (7) on a sharp fly ball to lef
+N singles on a fly ball to F, deflected by F | 3 3 0 | Ben Rortvedt singles on a fly ball to left fielder MJ Melendez, deflected by shortstop Bobby Wi
+N doubles (#) on a sharp ground ball to F | 2 3 1 | Bobby Witt Jr. doubles (5) on a sharp ground ball to center fielder Luis Robert Jr.
+umpire reviewed (hit by pitch), call on the field was upheld: | 1 4 1 | Umpire reviewed (hit by pitch), call on the field was upheld: Jake Bauers hit 
+N doubles (#) on a sharp ground ball to F scores. | 2 3 1 | Elly De La Cruz doubles (9) on a sharp ground ball to right fielder Fernando Tatis Jr. Wil
+N grounds into a double play, FF out at home. | 1 4 1 | Anthony Santander grounds into a double play, pitcher Chris Bassitt to catcher Alejandro Kirk 
+N grounds out softly, FGrom to F. | 0 5 1 | Mark Vientos grounds out softly, pitcher Jacob deGrom to first baseman Jake Burger.
+N hits an inside-the-park home run (#) on a fly ball to right-center field. | 0 3 3 | Lawrence Butler hits an inside-the-park home run (12) on a fly b
+N challenged (fair or foul in outfield), call on the field was overturned: | 0 0 6 | Dodgers challenged (fair or foul in outfield), call on the field 
+N reaches on a fielder's choice, fielded by F to b3. | 3 2 0 | Juan Soto reaches on a fielder's choice, fielded by second baseman Luis Garcia Jr. DJ L
+N flies out, FF. | 3 1 1 | Juan Yepez flies out, second baseman Xander Bogaerts to center fielder Jackson Merrill.
+N challenged (other), call on the field was upheld: | 3 1 1 | Rangers challenged (other), call on the field was upheld: Corey Seager grounds out, shor
+N advances to b1, on a fielding error by F. | 3 1 1 | Nathaniel Lowe grounds into a force out, first baseman Ty France to shortstop Dylan Moore. Corey
+N strikes out swinging and N was picked off b3, FF. | 2 3 0 | Rays challenged (tag play), call on the field was upheld: Jose Siri strikes out swinging
+N singles on a fly ball to F, deflected by F scores. | 1 3 1 | Josh Lowe singles on a fly ball to center fielder Jake McCarthy, deflected by left fiel
+N singles on a sharp line drive to F out at b2 on the throw, FF. | 2 1 2 | Jorge Polanco singles on a sharp line drive to right fielder Fernando Tatis
+N singles on a line drive to F , deflected by F. | 5 0 0 | Jeimer Candelario singles on a line drive to right fielder Fernando Tatis Jr. , deflected b
+N triples (#) on a fly ball to F | 3 0 2 | Weston Wilson triples (1) on a fly ball to second baseman Luis Garcia Jr.
+N out at b2, F. | 4 0 1 | Taylor Ward singles on a ground ball to third baseman Jose Miranda. Taylor Ward out at 2nd, right fielder Matt Wallner.
+N singles on a soft ground ball to F scores. | 2 2 1 | Brice Turang singles on a soft ground ball to pitcher Mark Leiter Jr. Blake Perkins scores.
+N doubles (#) on a fly ball to F to b3. | 2 2 1 | Connor Norby doubles (2) on a fly ball to left fielder Lourdes Gurriel Jr. Jonah Bride to 3rd.
+N challenged (fan interference), call on the field was overturned: | 1 3 1 | Brewers challenged (fan interference), call on the field was overturned: 
+N triples (#) on a ground ball to F scores. | 1 2 2 | Miguel Amaya triples (1) on a ground ball to left fielder Lourdes Gurriel Jr. Ian Happ scores.
+N triples (#) on a ground ball to F | 1 2 2 | Jordan Walker triples (1) on a ground ball to left fielder Lourdes Gurriel Jr.
+N singles on a line drive to F, deflected by F | 0 5 0 | Ha-Seong Kim singles on a line drive to center fielder Robert Hassell III, deflected by secon
+N advances to b1, on a throwing error by F. | 0 4 1 | Jonah Heim strikes out swinging. Dylan Moore scores. Jonah Heim advances to 1st, on a throwing e
+N lines out to F to b3. | 0 2 3 | TJ Friedl lines out to right fielder Fernando Tatis Jr. Will Benson to 3rd.
+N triples (#) on a sharp line drive to F scores. | 0 1 4 | Ceddanne Rafaela triples (1) on a sharp line drive to center fielder Luis Robert Jr. Carlos
+N lines into a double play, FF out at b2. | 2 0 2 | Kevin Pillar lines into a double play, right fielder Alex Call to second baseman Luis Garcia Jr. Z
+N singles on a ground ball to F, deflected by F to b2. | 2 1 1 | Nolan Arenado singles on a ground ball to center fielder Jacob Young, deflected by se
+N challenged (fan interference), call on the field was upheld: | 3 1 0 | Nationals challenged (fan interference), call on the field was upheld: Luis G
+N singles on a soft bunt ground ball to F to b2. | 1 2 1 | Anthony Volpe singles on a soft bunt ground ball to first baseman Vladimir Guerrero Jr. Jah
+N singles on a fly ball to F , deflected by F. | 4 0 0 | Bryan Reynolds singles on a fly ball to third baseman Vladimir Guerrero Jr. , deflected by le
+umpire reviewed (record keeping), call on the field was upheld: | 4 0 0 | Umpire reviewed (record keeping), call on the field was upheld: Tyler Stephe
+N challenged (shift violation), call on the field was overturned: | 1 1 2 | Umpire reviewed (record keeping), call on the field was upheld: Rays chall
+N reaches on a missed catch error by F, assist to FF. | 2 1 1 | Umpire reviewed (play at 1st), call on the field was overturned: Brandon Nimmo reaches
+N hits a ground-rule double (#) on a ground ball down the right-field line. | 1 1 2 | Mike Yastrzemski hits a ground-rule double (12) on a ground ball
+N challenged (tag-up play), call on the field was overturned: | 2 1 1 | Giants challenged (tag-up play), call on the field was overturned: Casey Schmi
+N doubles (#) to right center field, on fan interference. | 2 1 1 | Blake Sabol doubles (2) to right center field, on fan interference.
+N advances to b2, on a missed catch error by F. | 2 1 1 | Otto Lopez singles on a line drive to right fielder Fernando Tatis Jr. Otto Lopez to 2nd. Ot
+N singles on a soft ground ball to F to b2. | 1 1 2 | Alec Bohm singles on a soft ground ball to third baseman Jazz Chisholm Jr. Trea Turner to 2nd.
+N challenged (grounds rule), call on the field was overturned: | 3 0 1 | Guardians challenged (grounds rule), call on the field was overturned: Zack G
+N challenged (timing play), call on the field was overturned: | 2 0 2 | Marlins challenged (timing play), call on the field was overturned: Royce Lewi
+N challenged (touching a base), call on the field was overturned: | 3 0 1 | Marlins challenged (touching a base), call on the field was overturned: Ja
+N hits an inside-the-park home run (#) on a fly ball to center field. | 1 1 2 | Justyn-Henry Malloy hits an inside-the-park home run (3) on a fly ball
+N out at b3, hit by batted ball, F unassisted, N to b2. | 2 2 0 | DJ LeMahieu singles on a ground ball. Anthony Rizzo out at 3rd, hit by batted ball, 
+N bunt lines into a double play, FF. | 1 2 1 | Steven Kwan bunt lines into a double play, pitcher Ryan Borucki to third baseman Jared Triolo. Lane Tho
+N doubles (#) to center field, on fan interference. | 1 3 0 | Rafael Devers doubles (16) to center field, on fan interference.
+N lines out softly to F in foul territory. | 2 1 1 | Kyle Higashioka lines out softly to first baseman Ryan Mountcastle in foul territory.
+N challenged (slide interference), call on the field was overturned: | 1 2 1 | Padres challenged (slide interference), call on the field was overturne
+umpire reviewed (fan interference), call on the field was upheld: | 1 2 1 | Umpire reviewed (fan interference), call on the field was upheld: Eugenio 
+N singles on a ground ball to F out at b2 on the throw, FF. | 1 2 1 | Jake Cave singles on a ground ball to left fielder Lourdes Gurriel Jr. Jake Cave
+N pops into a force out, fielded by F. | 0 2 2 | Aaron Judge pops into a force out, fielded by second baseman Ramon Urias. Trent Grisham out at 2nd. A
+N singles on a soft bunt ground ball to F | 0 2 2 | TJ Friedl singles on a soft bunt ground ball to first baseman Vladimir Guerrero Jr.
+N singles on a sharp line drive to F, deflected by F | 0 2 2 | Luis Garcia Jr. singles on a sharp line drive to right fielder Cody Bellinger, deflecte
+throwing error by F, assist to F. | 0 1 3 | Paul Goldschmidt singles on a line drive to first baseman Vinnie Pasquantino. Pablo Reyes scores. Ben Rice
+N bunt pops into a force out, FF. | 0 2 2 | Zac Veen bunt pops into a force out, pitcher Quinn Priester to shortstop Joey Ortiz. Brenton Doyle out at 
+N singles on a bunt ground ball to F scores. | 0 0 4 | Tim Tawa singles on a bunt ground ball to first baseman Luis Garcia Jr. Max Kepler scores. Tyle
+N out at home on the throw, FF | 1 0 2 | Dylan Crews doubles (2) on a sharp line drive to left fielder Alex Verdugo. Jacob Young scores. Nasim Nunez o
+N challenged (other), call on the field was overturned: | 2 1 0 | Giants challenged (other), call on the field was overturned: Giants challenged (stad
+N flies into a double play in foul territory, FF. | 1 2 0 | Alex Bregman flies into a double play in foul territory, right fielder Lane Thomas to catc
+N out to F. | 2 1 0 | James McCann out to catcher Danny Jansen. James McCann out on batter interference.
+N singles on a bunt ground ball to F to b3. | 2 0 1 | Josh Smith singles on a bunt ground ball to third baseman Jazz Chisholm Jr. Ezequiel Duran to 3r
+N strikes out swinging and N caught stealing home, FF. | 1 2 0 | Royce Lewis strikes out swinging and Willi Castro caught stealing home, catcher Jonah
+N hits an inside-the-park home run (#) on a fly ball to right field. | 1 1 1 | Wyatt Langford hits an inside-the-park home run (1) on a fly ball to ri
+N reaches on a fielder's choice out, FF out at b3. | 2 1 0 | Julio Rodriguez reaches on a fielder's choice out, shortstop Anthony Volpe to third basem
+N hits an inside-the-park home run (#) on a fly ball to left-center field. | 2 1 0 | Stuart Fairchild hits an inside-the-park home run (2) on a fly ba
+N singles on a soft line drive to F scores. | 2 0 1 | Manny Machado singles on a soft line drive to left fielder Lourdes Gurriel Jr. Luis Arraez score
+N hits an inside-the-park home run (#) on a line drive to center field. | 2 1 0 | Jackson Chourio hits an inside-the-park home run (8) on a line drive
+N doubles (#) on a line drive to F , deflected by F. | 3 0 0 | Connor Norby doubles (3) on a line drive to left fielder Lourdes Gurriel Jr. , deflecte
+N grounds into a triple play, FF. | 1 1 1 | Dodgers challenged (force play), call on the field was upheld: Dodgers challenged (force play), call on th
+N pops into an unassisted double play, F. | 3 0 0 | Giancarlo Stanton pops into an unassisted double play, shortstop Zach Neto. Juan Soto out at 2nd.
+N bunt pops into a double play in foul territory, FF. | 1 2 0 | Ryan Noda bunt pops into a double play in foul territory, catcher Yainer Diaz to short
+N lines into a triple play, FF. | 1 2 0 | Matt Vierling lines into a triple play, pitcher Aaron Nola to first baseman Bryce Harper to third baseman Al
+N reaches on a throwing error by F scores. | 1 0 2 | David Fry reaches on a throwing error by shortstop Bobby Witt Jr. Steven Kwan scores. Jose Ramire
+N singles on a soft pop up to F, deflected by F. | 1 0 2 | Salvador Perez singles on a soft pop up to right fielder Gavin Sheets, deflected by first b
+N singles on a line drive to F out at home on the throw, FF. | 1 1 1 | Jacob Young singles on a line drive to left fielder Lourdes Gurriel Jr. Alex Ca
+N reaches on a defensive shift violation error by F. | 0 1 2 | Mariners challenged (shift violation), call on the field was overturned: Dominic Canzon
+N hits a ground-rule double (#) on a ground ball to left field. | 0 1 2 | Sebastian Rivero hits a ground-rule double (2) on a ground ball to left fiel
+N hits an inside-the-park home run (#) on a line drive to right-center field. | 0 1 2 | Jarren Duran hits an inside-the-park home run (14) on a line d
+N singles on a bunt ground ball to F to b2. | 0 3 0 | Bryce Harper singles on a bunt ground ball to third baseman Nacho Alvarez Jr. Kyle Schwarber to 
+N reaches on a throwing error by F to b2. | 0 2 1 | Trea Turner reaches on a throwing error by third baseman Nacho Alvarez Jr. Trea Turner to 2nd.
+N singles on a fly ball to F, deflected by F to b3. | 0 3 0 | Brandon Marsh singles on a fly ball to left fielder Jurickson Profar, deflected by third
+N grounds out, F los N to F. | 0 3 0 | Robert Hassell III grounds out, pitcher Yerry De los Santos to first baseman Paul Goldschmidt.
+N out at , F. | 0 2 1 | Christian Koss strikes out swinging. Luis Matos steals (3) 2nd base. Luis Matos out at 3rd on the throw, center fielder Brando
+N ground bunts into a force out, FF out at b2. | 0 1 2 | Joey Loperfido ground bunts into a force out, pitcher Noah Cameron to shortstop Bobby Witt Jr
+N singles on a soft ground ball to F to b3. | 0 3 0 | Victor Caratini singles on a soft ground ball to left fielder Lourdes Gurriel Jr. Taylor Trammel
+umpire reviewed (home-plate collision), call on the field was upheld: | 0 1 2 | Umpire reviewed (home-plate collision), call on the field was upheld: 
+N pops out, FF. | 0 1 2 | Brendan Rodgers pops out, second baseman Miles Mastrobuoni to first baseman Rowdy Tellez.
+NGrom intentionally walks N. | 0 0 3 | Jacob deGrom intentionally walks Will Wagner.
+N singles. | 0 0 3 | Rafael Devers singles. Jesus Rodriguez scores. Luis Arraez to 3rd. Bryce Eldridge to 2nd.
+N lines out to F on the infield fly rule. | 0 0 3 | Will Smith lines out to first baseman Connor Norby on the infield fly rule.
+N out on a sacrifice fly. | 0 0 3 | Starling Marte out on a sacrifice fly. Bobby Witt Jr. scores. Lane Thomas out at 2nd. Starling Marte to 1st.
