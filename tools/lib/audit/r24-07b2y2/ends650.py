@@ -11,7 +11,7 @@ print('of 100: bases moved (stays, one, two, ..); [plays]')
 for n,m in KI:
     d=x[m]; b=[round(float((d.bt==i).mean()),3) for i in (1,2,3)]; A[n]={'bat':b,'on1':sh(d,1)[0]}; print('%-5s batter %s [%d]; man on first %s [%d]'%(n,b,len(d),*sh(d,1)))
     for i in (2,3):
-        for f in (True,False): s,c=sh(d,i,f); A[n]['on%d%s'%(i,'f' if f else '')]=s if c>=20 else None; print('        on %d, %s: %s [%d]'%(i,'forced' if f else 'free',s,c))
+        for f in (True,False): s,c=sh(d,i,f); A[n]['on%d%s'%(i,'f' if f else '')]=s if c>=20 else None; A[n]['on%dall'%i]=(lambda q:q[0] if q[1]>=20 else None)(sh(d,i)); print('        on %d, %s: %s [%d]'%(i,'forced' if f else 'free',s,c))
 for p in (2,3,4,5,6): d=x[x.E.eq('T')&x.b1.eq(1)&(x.by==p)]; A['T1 bat '+PN[p]]=[round(float((d.bt==i).mean()),3) for i in (1,2,3)]; print('  batter on a throw to first by %s: %s [%d]'%(PN[p],A['T1 bat '+PN[p]],len(d)))
 print('\ndo they move together? the man on first took two or more, and the batter took second (of 100): together, and as it would be if apart, and if one draw ruled both')
 for n,m in KI[:1]+[('T to first',x.E.eq('T')&x.b1.eq(1)),('T to second',x.E.eq('T')&x.b1.gt(1))]:

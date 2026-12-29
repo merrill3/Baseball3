@@ -64,6 +64,23 @@ WILD THROWS to first by 2B, 3B, SS: 44333 throws, 525 wild (joined); weighed mea
   log of the length          +4.163 (0.755)   years +3.07 +3.72 +5.59
   feet he went, 10           +0.352 (0.073)   years +0.24 +0.32 +0.49
   batter .1 s quicker        +0.087 (0.023)   years +0.10 +0.07 +0.09
+ the run in two parts:
+  const                      -4.795 (0.229)   years -5.15 -5.05 -4.42
+  third                      -0.008 (0.388)   years +0.57 +0.30 -0.70
+  short                      -0.224 (0.432)   years +0.31 +0.22 -1.03
+  log of the length          +4.178 (0.686)   years +3.19 +3.80 +5.49
+  came in, 10 ft             +0.233 (0.053)   years +0.27 +0.16 +0.27
+  went back, 10 ft           +0.113 (0.163)   years +0.38 -0.18 +0.17
+  went sideways, 10 ft       +0.303 (0.098)   years +0.13 +0.33 +0.47
+  batter .1 s quicker        +0.086 (0.023)   years +0.11 +0.07 +0.09
+ the run sideways alone:
+  const                      -4.843 (0.240)   years -5.12 -5.18 -4.43
+  third                      +0.359 (0.391)   years +0.95 +0.66 -0.34
+  short                      +0.093 (0.435)   years +0.65 +0.52 -0.72
+  log of the length          +3.393 (0.687)   years +2.34 +3.06 +4.66
+  went sideways, 10 ft       +0.282 (0.104)   years +0.09 +0.30 +0.45
+  batter .1 s quicker        +0.077 (0.023)   years +0.09 +0.07 +0.07
+   deviance less the whole run's: +18.3
  throws of 60 ft or more alone:
   const                      -4.857 (0.257)   years -5.24 -5.14 -4.43
   third                      -0.068 (0.437)   years +0.63 +0.24 -0.83
@@ -85,22 +102,22 @@ WILD THROWS to first by 2B, 3B, SS: 44333 throws, 525 wild (joined); weighed mea
   120 to 135 ft  seen  16.6  the form  17.8
   135 to 175 ft  seen  26.7  the form  24.9
  the brief's slopes held, who fitted: {'const': -5.125, 'third': 0.44, 'short': 0.156}  deviance against the free fit +9.1 (3 more numbers there)
-    0 to  60 ft [2342]  seen   3.7  free   0.9  held   1.5
-   60 to  90 ft [10188]  seen   2.0  free   3.0  held   3.5
-   90 to 105 ft [5587]  seen   8.2  free   7.3  held   8.0
-  105 to 120 ft [8743]  seen  12.3  free  12.7  held  13.8
-  120 to 135 ft [9501]  seen  16.6  free  17.8  held  17.7
-  135 to 175 ft [7971]  seen  26.7  free  24.9  held  22.4
-    2B   0 to  90 ft [11954]  seen   2.2  free   2.4  held   2.8
-    2B  90 to 115 ft [4617]  seen   7.9  free   6.8  held   6.0
-    2B 115 to 135 ft [247]  seen   8.7  free  17.0  held  12.3
-    3B  90 to 115 ft [2389]  seen  15.7  free  14.1  held  17.3
-    3B 115 to 135 ft [5345]  seen  16.6  free  19.6  held  20.4
-    3B 135 to 175 ft [5467]  seen  28.4  free  26.0  held  23.7
-    SS   0 to  90 ft [494]  seen   6.3  free   6.0  held   8.8
-    SS  90 to 115 ft [3504]  seen  10.0  free  10.0  held  11.8
-    SS 115 to 135 ft [7729]  seen  14.4  free  14.6  held  14.6
-    SS 135 to 175 ft [2504]  seen  23.5  free  22.7  held  19.7
+    0 to  60 ft [2342]  seen   3.7  free   0.9  held   1.5  sideways   1.0
+   60 to  90 ft [10188]  seen   2.0  free   3.0  held   3.5  sideways   3.1
+   90 to 105 ft [5587]  seen   8.2  free   7.3  held   8.0  sideways   7.1
+  105 to 120 ft [8743]  seen  12.3  free  12.7  held  13.8  sideways  12.7
+  120 to 135 ft [9501]  seen  16.6  free  17.8  held  17.7  sideways  17.7
+  135 to 175 ft [7971]  seen  26.7  free  24.9  held  22.4  sideways  25.1
+    2B   0 to  90 ft [11954]  seen   2.2  free   2.4  held   2.8  sideways   2.6
+    2B  90 to 115 ft [4617]  seen   7.9  free   6.8  held   6.0  sideways   6.6
+    2B 115 to 135 ft [247]  seen   8.7  free  17.0  held  12.3  sideways  13.4
+    3B  90 to 115 ft [2389]  seen  15.7  free  14.1  held  17.3  sideways  12.7
+    3B 115 to 135 ft [5345]  seen  16.6  free  19.6  held  20.4  sideways  19.6
+    3B 135 to 175 ft [5467]  seen  28.4  free  26.0  held  23.7  sideways  26.6
+    SS   0 to  90 ft [494]  seen   6.3  free   6.0  held   8.8  sideways   5.3
+    SS  90 to 115 ft [3504]  seen  10.0  free  10.0  held  11.8  sideways   9.7
+    SS 115 to 135 ft [7729]  seen  14.4  free  14.6  held  14.6  sideways  15.0
+    SS 135 to 175 ft [2504]  seen  23.5  free  22.7  held  19.7  sideways  22.0
 
 FLAT RATES of 1,000 throws (outs and lost)
   P to 1 wild (102, 7759, np.float64(13.1))

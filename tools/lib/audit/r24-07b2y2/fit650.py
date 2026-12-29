@@ -36,6 +36,10 @@ a=a[a.hp_to_1b.notna()]; J=a[(a.pos>=4)&~a.F&((a.b1.eq(1)&a['T'])|(a.tb.eq(1)&~a
 MD,MF,MH=[np.average(J[c],weights=J.wt) for c in ('d1','ft','hp_to_1b')]
 def XT(q): return pd.DataFrame({'third':(q.pos==5)*1.,'short':(q.pos==6)*1.,'log of the length':np.log(q.d1/115),'feet he went, 10':q.ft/10,'batter .1 s quicker':(MH-q.hp_to_1b)*10})
 print('\nWILD THROWS to first by 2B, 3B, SS: %d throws, %d wild (joined); weighed means: length %.1f ft, went %.1f ft, batter %.3f s'%(len(J),J['T'].sum(),MD,MF,MH)); T=yrs(J,'T',XT,lambda q:q.wt/q.wt.mean())
+J['infeet']=np.hypot(J.sx,J.sy)-np.hypot(J.ix,J.iy); J['side']=np.sqrt((J.ft**2-J.infeet**2).clip(lower=0)); MS=np.average(J.side,weights=J.wt); wf=lambda q:q.wt/q.wt.mean()
+XS=lambda q:pd.DataFrame({'third':(q.pos==5)*1.,'short':(q.pos==6)*1.,'log of the length':np.log(q.d1/115),'came in, 10 ft':q.infeet.clip(lower=0)/10,'went back, 10 ft':(-q.infeet).clip(lower=0)/10,'went sideways, 10 ft':q.side/10,'batter .1 s quicker':(MH-q.hp_to_1b)*10})
+print(' the run in two parts:'); yrs(J,'T',XS,wf)
+XU=lambda q:XS(q).drop(columns=['came in, 10 ft','went back, 10 ft']); print(' the run sideways alone:'); U=yrs(J,'T',XU,wf); J['pu']=U.predict(sm.add_constant(XU(J),has_constant='add')); print('   deviance less the whole run\'s: %+.1f'%(U.deviance-T.deviance)); u_=U.params
 print(' throws of 60 ft or more alone:'); yrs(J[J.d1>=60],'T',XT,lambda q:q.wt/q.wt.mean())
 print(' the length alone (no who):'); yrs(J,'T',lambda q:XT(q).drop(columns=['third','short']),lambda q:q.wt/q.wt.mean())
 J['p']=T.predict(sm.add_constant(XT(J),has_constant='add')); wm=lambda c,m:1000*np.average(J[c][m],weights=J.wt[m]); D=[60,90,105,120,135,175]
@@ -44,12 +48,12 @@ for u,v in zip(D,D[1:]): m=(J.d1>=u)&(J.d1<v); print('  %3d to %3d ft  seen %5.1
 # the brief's sizes held (645: power 3.1, .35 a 10 ft, .09 a .1 s), only who is fitted
 off=lambda q:3.1*np.log(q.d1/115)+.35*q.ft/10+.09*(MH-q.hp_to_1b)*10; XP=lambda q:pd.DataFrame({'const':1.,'third':(q.pos==5)*1.,'short':(q.pos==6)*1.}); Z=sm.GLM(J['T'],XP(J),family=sm.families.Binomial(),offset=off(J),var_weights=J.wt/J.wt.mean()).fit(); J['ph']=Z.predict(XP(J),offset=off(J))
 print(" the brief's slopes held, who fitted:",Z.params.round(3).to_dict(),' deviance against the free fit %+.1f (3 more numbers there)'%(Z.deviance-T.deviance)); D=[0,60,90,105,120,135,175]
-for u,v in zip(D,D[1:]): m=(J.d1>=u)&(J.d1<v); print('  %3d to %3d ft [%d]  seen %5.1f  free %5.1f  held %5.1f'%(u,v,m.sum(),wm('T',m),wm('p',m),wm('ph',m)))
+for u,v in zip(D,D[1:]): m=(J.d1>=u)&(J.d1<v); print('  %3d to %3d ft [%d]  seen %5.1f  free %5.1f  held %5.1f  sideways %5.1f'%(u,v,m.sum(),wm('T',m),wm('p',m),wm('ph',m),wm('pu',m)))
 for p in (4,5,6):
     for u,v in ((0,90),(90,115),(115,135),(135,175)):
         m=(J.pos==p)&(J.d1>=u)&(J.d1<v)
-        if m.sum()>200: print('    %s %3d to %3d ft [%d]  seen %5.1f  free %5.1f  held %5.1f'%(PN[p],u,v,m.sum(),wm('T',m),wm('p',m),wm('ph',m)))
-t=T.params; OUT['Th']={'const':Z.params['const'],'3B':Z.params['third'],'SS':Z.params['short'],'mean hp':MH}; OUT['T']={'const':t['const'],'3B':t['third'],'SS':t['short'],'pow':t['log of the length'],'ft':t['feet he went, 10'],'hurry':t['batter .1 s quicker'],'mean hp':MH}
+        if m.sum()>200: print('    %s %3d to %3d ft [%d]  seen %5.1f  free %5.1f  held %5.1f  sideways %5.1f'%(PN[p],u,v,m.sum(),wm('T',m),wm('p',m),wm('ph',m),wm('pu',m)))
+t=T.params; OUT['Th']={'const':Z.params['const'],'3B':Z.params['third'],'SS':Z.params['short'],'mean hp':MH}; OUT['U']={'const':u_['const'],'3B':u_['third'],'SS':u_['short'],'pow':u_['log of the length'],'side':u_['went sideways, 10 ft'],'hurry':u_['batter .1 s quicker'],'mean hp':MH}; OUT['T']={'const':t['const'],'3B':t['third'],'SS':t['short'],'pow':t['log of the length'],'ft':t['feet he went, 10'],'hurry':t['batter .1 s quicker'],'mean hp':MH}
 # --- 3. flat rates
 print('\nFLAT RATES of 1,000 throws (outs and lost)'); R=lambda m:(int(m.sum()),len(m),round(1000*m.mean(),1)); w=g[g.tb.notna()&(g.tt==g.pos)]; W=w.k.eq('first')&w.E.eq('T')
 for ba in (1,2,3,4):
