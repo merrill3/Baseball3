@@ -57,3 +57,29 @@ Brief: `docs/overhaul/r24/07b2q4-runner-not-forced.md`. Nothing in `js/` or `too
 **The answer**
 16. Both are missing: the runner on third holds far too often, and the defense has nothing that plays him. More than half of the 304 are the runner's going (2 in 3), since our defense already takes any runner it can get by .12 s.
 17. A candidate with no missing number: 1 in 5. The missing one, I guess, is when he starts and how far he leads off third.
+
+## Told for part 5 (written after parts 2, 3 and 4 were read, before any candidate is played; Dec 29, 2026)
+**Seen by now:** `out/tables.txt`, `starts.txt`, `bydepth.txt`, `rule.txt`. MLB's man on third goes 99 of 100 with short or second back, and 21 to 80 when in (by outs and men on); nearly always with a man on first. MLB's man on second goes by who has the ball and its side. Ours asks only whether he beats a throw.
+**A slip mended before this was written:** with one out and a man on first, a double play ends the inning and the words don't name the man on third. I had him "held". Those plays are now a row of their own ("over") on both sides.
+
+**The candidate, `BALL.near`, on a scratch copy.** Every number is in `out/rule.txt` (MLB 2024 to 2026); none is fitted to our seasons.
+- **Place:** man on third, under two out, bases not full: in, half way or back, drawn once a plate appearance. With nobody on first by score and inning (15 cells), times .83 with none out and 1.07 with one; with a man on first 14.3 and 23.0 (none out), 3.5 and 25.0 (one out). Where they stand: the measured mean, by batter's side. The draw is a hash of the game's state, so the game's stream isn't moved by it.
+- **The man on third:** goes at MLB's rate by men on, outs, who has the ball, and back or not.
+- **The man on second alone:** by who has the ball and its direction (short, third, pitcher); second base 98, first base 99. Behind a man on third: 2 if he held, else by who has it.
+- **The defense: nothing new.** The game's own rule (the farthest base by more than .12 s).
+- **Already in the game and not measured here:** the lead off third (17 ft and 5 ft a second), the tag (.12 s), the .12 s.
+- **Assumed, can't be seen:** that the four infielders come in together (Savant shows one man a play).
+
+**Four arms on 631 to 634, so runner and defense can be told apart:** `hbfw` (nothing), `nearD` (only the men move), `nearR` (only the runner's rule: he reads the drawn place, the men stay back), `near` (both).
+
+Told:
+1. `near`: outs on the man on third 150 to 260 a league-season (MLB 217; 3 in 5); on the man on second 50 to 160 (MLB 82; 1 in 2), too many more likely than too few, since a rate drawn without looking at the race sends him into sure outs.
+2. `nearD` alone: under 30 outs on him (4 in 5). The runner sees them in and holds.
+3. `nearR` alone: a third to two thirds of `near`'s outs at home (3 in 5).
+4. First and third, the first out at home: 7 to 14 (MLB 12.2; 1 in 2).
+5. Held, up, out within 8 of 100 of MLB in at least 8 of the 10 cells of state, outs and man (3 in 5).
+6. Balls to short and second that become hits, man on third under two out: up by 4 to 10 of 100 (2 in 3).
+7. Double plays, first and third: down 1 to 4 of 100 (3 in 5). First alone, first and second, full: not moved (within two errors; 9 in 10).
+8. Every A and B gate passes or fails as `hbfw` does (4 in 5). Runs a team-game -.06 to +.04 (3 in 5).
+9. Choices with an error rise by 20 to 80 a season (1 in 2), still far under MLB's 294.
+**Read as passed** only if: 5 holds, first and third at home within 6 of 12.2, every gate of 628a that `hbfw` passes still passes, and the outs on the man on second are within 6 of 100 goes of MLB's (11 of 100 who go at short, 18 at the pitcher, 9 at third). One reading, no refit. A miss is reported as a miss.
