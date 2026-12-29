@@ -43,3 +43,20 @@ def cov(s,p,use=None,h=.03):   # information from the expected counts' slopes
     G,O=s.pred(p); G=np.clip(G,.02,s.n-.02); w=np.r_[s.n/(G*(s.n-G)),1/np.maximum(O,.02)]; 
     if use is not None: w=w*np.r_[use,use]
     J=np.array(J); return np.linalg.pinv(J@(w[:,None]*J.T)+1e-9*np.eye(5))
+def slopes(s,p,h=.03):
+    J=[]
+    for i in range(5): e=np.eye(5)[i]*h; a,b=np.clip(p+e,LO,HI),np.clip(p-e,LO,HI); (Ga,Oa),(Gb,Ob)=s.pred(a),s.pred(b); J.append(np.r_[Ga-Gb,Oa-Ob]/(a-b)[i])
+    return np.array(J)
+def score(s,p0,g=None,o=None,use=None,fix=(),it=12):   # Fisher scoring inside the bounds; fix: unknowns held where p0 has them. Returns place, deviance
+    g=s.g if g is None else g; o=s.o if o is None else o; U=np.ones(len(s.n)) if use is None else np.asarray(use)*1.; dv=lambda P:(devs(P[0],P[1],g,o,s.n)*U).sum(); p=np.clip(np.array(p0,float),LO,HI); P=s.pred(p); v=dv(P); fr=np.array([i for i in range(5) if i not in fix])
+    for _ in range(it):
+        J=slopes(s,p)[fr]; G=np.clip(P[0],.02,s.n-.02); O=np.maximum(P[1],.02); w=np.r_[s.n/(G*(s.n-G)),1/O]*np.r_[U,U]; r=np.r_[g-G,o-O]; A=J@(w[:,None]*J.T); st=np.linalg.solve(A+np.diag(.01*np.diag(A)+.05),J@(w*r)); t=1.; ok=False
+        while t>.05:
+            q=p.copy(); q[fr]=np.clip(q[fr]+np.clip(t*st,-.4,.4),LO[fr],HI[fr]); Q=s.pred(q); u=dv(Q)
+            if u<v-1e-3: ok=True; break
+            t/=2.5
+        if not ok: break
+        d=v-u; p,P,v=q,Q,u
+        if d<.02: break
+    return p,v
+def best(s,starts=ST_,**k): r=[score(s,x,**k) for x in starts]; return min(r,key=lambda z:z[1])

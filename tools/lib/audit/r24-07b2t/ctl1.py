@@ -3,9 +3,9 @@ import sys,os; sys.path[:0]=[os.path.dirname(os.path.abspath(__file__))]; os.env
 from fitlib import *
 A=Data((2024,2025)); N=Data((2024,2025),noise=12.,seed=5); PL=[np.array(x) for x in ((.9,.4,.5,.5,.85),(.6,.6,.2,.2,1.))]
 def job(a):
-    i,s,noisy=a; rg=np.random.default_rng(100*i+s); G,O=A.pred(PL[i]); g=rg.binomial(A.n.astype(int),np.clip(G/A.n,0,1)); o=rg.poisson(O); d=N if noisy else A; q,v=search(lambda p:d.dev(p,g,o),[PL[i]+[.2,.1,-.15,.2,-.1],PL[i]+[-.2,.2,.2,-.1,.2]],250); return i,noisy,q,v
+    i,s,noisy=a; rg=np.random.default_rng(100*i+s); G,O=A.pred(PL[i]); g=rg.binomial(A.n.astype(int),np.clip(G/A.n,0,1)); o=rg.poisson(O); d=N if noisy else A; q,v=best(d,[PL[i]+[.2,.1,-.15,.2,-.1],PL[i]+[-.2,.2,.2,-.1,.2]],g=g,o=o); return i,noisy,q,v
 if __name__=='__main__':
-    J=[(i,s,z) for i in (0,1) for z in (0,1) for s in range(6)]
+    J=[(i,s,z) for i in (0,1) for z in (0,1) for s in range(5)]
     with Pool(4) as p: R=p.map(job,J,1)
     for i in (0,1):
         print('planted  '+' '.join('%s %.2f'%x for x in zip(NM_,PL[i])))
