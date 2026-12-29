@@ -33280,3 +33280,173 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
   3. **Three things 644 saw and didn't look into, for the map:** MLB has 47 a season doubled off in the air who weren't marked as going (no rule of ours makes them); our men on second are stealing on 1.1 of 100 such catches against MLB's .4 marked; **we have no hit-and-run and nobody runs on a full count with one out** (MLB's mark is on about 25 of 100 there, and first-to-third on singles says 58).
   4. **Next, 637a's order: the errors' shape, paper only** (brief `07b2y-errors-shape.md`, report 645; a fresh session, Opus, medium).
 - **Told, for 645:** MLB's errors on grounders rise with how far the fielder went or how hard it was hit more steeply than ours, 3 in 5; the second baseman's surplus is in fumbles, not throws, 3 in 5; MLB's infielders' thrown errors come mostly on plays our clock calls close, 1 in 2; every number a mend needs is measured or in the game, 1 in 2.
+
+## 645. Step 7b2y: the errors' shape (paper only). **The level total isn't level. MLB loses 1,327 outs a season to errors and we lose 997: about 285 of MLB's are written as fielder's choices (264 with a man on first), and our four numbers were fitted without them. A wild throw follows its length and who throws; a fumble follows how hard the ball was hit and who has it, and never how far he ran. Ours lacks 168 wild throws, 87 missed catches and the extra bases. All mended together it is about +.07 runs a team-game** (Dec 29, 2026; `claude/r24-07b2y`; nothing in `js/`; no candidate; `tools/lib/audit/r24-07b2y/`, told first in `plan.md`)
+*Ours: arm `hbfw` (`8044a012`, its 58 levers checked in the game before a ball was read), seeds 631 to 634. MLB: 2024 to 2026, 7,288 games, 369,577 balls in play, bunts out. "A season" is 2,430 games. Brackets: one error, the larger of the plays' own and the years'.*
+
+| Errors a season | MLB (2024, 2025, 2026) | Ours | What an error follows in MLB | What ours reads |
+|---|---|---|---|---|
+| **Lost the first out, all** | **1,327** (1,385, 1,278, 1,319) | **997** | | |
+| Fumbled on the ground | 675 (698, 641, 684) | 632 | The position, the ball's speed, a man on first, a little the batter's speed | A dive, Hands |
+| **Thrown away** | **447** | **279** | **Length (about its cube), who throws and to which base,** the run before it, a little hurry | Length (straight), a dive, Hands |
+| Catch of a throw missed | 87 | 0 | Who covers: the pitcher ten times the first baseman | None |
+| Dropped in the air | 118 (130, 110, 115) | 87 | A long run (80 ft and more) | Only easy balls |
+| **On a hit** | **503** (521, 517, 472): infielders, pitchers and catchers 221, outfielders 282 | **636,** all outfielders | Runners on; an infielder's throw on an infield hit | One chance for every hit |
+| On an out | 104 | 63 | Mostly the turn of a double play | The turn only |
+
+### 1. The code as it is (`js/core/ball.js`, `tune.js` `ERR`)
+1. **Fumble:** `if (g.rng.chance(E.ground * fd.hands * (stop.dive ? E.hard : 1)))`: .01536, twice that on a dive. It knows nothing of position, speed, distance or the batter.
+2. **Wild throw:** `if (!carries(choice.b) && g.rng.chance(E.throw * fd.hands * throwD / 100 * (stop.dive ? E.hard : 1)))`: .00864 a 100 ft, the same for every arm and base. None if he is within 22 ft of the bag.
+3. **Drop:** `const hard = best.margin < 0.35;` then `if (!hard && g.rng.chance(E.fly * fd.hands))`: .00225. **Only an easy ball can be dropped;** `hard: 2` never touches the air, whatever its note says.
+4. **On a hit:** `if (E.adv && OUTF[fd.pos] && bTo < 4 && g.rng.chance(E.adv * fd.hands))`: .0224, outfielders only, runners on or not.
+5. **The turn:** `g.rng.chance(E.adv * (E.advIn !== undefined ? E.advIn : 0.5) * piv.hands)`: the pivot's relay, .0112.
+6. **After a fumble or a wild throw** (`errorPlay`): `let bTo = g.rng.chance(0.25) ? 2 : 1;`, back to first if a runner stands in the way; runners `Math.min(4, i + 1 + extra)`, `extra` always 1.
+7. **After a drop** (`droppedBall`): `const bExtra = outfield && g.rng.chance(0.35) ? 2 : 1;`; runners one base, two from second or third if it fell in the outfield.
+8. **After an error on a hit:** everyone exactly one base more.
+9. **Hands** is `['hands', 'mul', 0.8]` on every one of these chances: one number for fumbles, throws and drops. **A pitcher's is always 1.**
+10. Also there: the catcher's interference (`ci`), his throw on a steal (`stealThrow`), a pickoff throw (`WP.bk`).
+11. **It can't make:** a missed catch of a throw (637: 52); an infielder's error on a hit (256); an error on a caught ball, a tag or a throw behind a runner; a drop on a hard chance; a fielder's choice with an error by name: **ours calls every one "reached on an error"**.
+
+### 2. What the counts are made of
+- **Who scored it:** the club's scorer, once. Savant's words and Retrosheet's codes both copy that call: 5,804 of 5,808 plays agree. *That is one judgment, not two.*
+- **Kinds by the codes:** `E6` fumble (or drop, by the angle, 10 degrees), `E6/TH` throw, `6E3` catch missed by the first baseman. **`FC/G6.1-2(E6);B-1` is a fumble too:** the batter's line says fielder's choice, the runner's says error, nobody is out.
+- 🚩 **So 637's rows split one play in two.** R2.3r2 aimed at "reached on error" (.20 to .24 a team-game). MLB's by that name is 1,042 and ours 997: level. The 285 written the other way were never aimed at. **637's "who" is also changed by it:** the second baseman's fumbles are 138, not 102; the shortstop's 205, not 154.
+- **Chances:** grounders he had first (outs, errors, infield hits, choices); throws that got an out or were lost; balls in the air caught or dropped. *Savant doesn't say when a throw was made and got nobody. Ours counts those, 1,653 of 35,932.*
+- **How far, which way:** Savant's infield files, joined play by play (64 of 100 errors, 55 of 100 others; weighed back by position and result). **Our clock** (the ball's time from speed and distance) fits our own plays to .13 s, so it sorts plays, it doesn't time them.
+
+### 3. Fumbles, of 1,000 grounders he had
+| | P | 1B | 2B | 3B | SS |
+|---|---|---|---|---|---|
+| **MLB** | 9.5 (.9) | 13.3 (.8) | 12.4 (.7) | **20.7** (.8) | **17.7** (2.0) |
+| by year | 8.0 9.7 10.8 | 13.3 13.8 12.8 | 12.8 13.4 11.1 | 21.3 20.0 20.8 | 18.4 14.0 20.8 |
+| **Ours** | 17.3 (1.2) | 17.0 (1.1) | 15.7 (.7) | 15.4 (.7) | 16.3 (.6) |
+
+| First to short, by exit speed | under 70 | 70 to 80 | 80 to 90 | 90 to 95 | 95 to 100 | 100 to 105 | 105 up |
+|---|---|---|---|---|---|---|---|
+| **MLB** | 11.8 | 13.5 | 16.4 | 17.2 | 19.8 | 18.1 | 18.7 (1.6) |
+| Ours | 15.1 | 14.9 | 15.9 | 15.6 | 17.0 | 17.2 | 19.1 (1.5) |
+
+- **Speed:** it rises to 95 mph and stays there. Sharpest at third (13.0 under 80, 28.5 from 95 to 105).
+- **How far he went: no.** 19.0, 20.4, 17.0, 16.4, 15.9, 13.8 of 1,000 from under 5 ft to over 30. It falls because short runs are hard balls; with speed and position held it is flat (.00, .05). Coming in is a little safer (-.19, .06, on the log of the odds).
+- **Side: nothing sure.** Toward third (the backhand) and toward first: third 28.1 and 28.4, short 20.8 and 19.8, second 16.6 and 15.4.
+- **The time he had:** the batter .1 s quicker to first adds 7 of 100 (.02; every year). A ball .1 s longer on its way takes 6 of 100 off.
+- **A man on first: 19.1 against 14.0** (1.1, .4), every year. Ours 16.4 and 16.0.
+- **Hops:** nothing published says it.
+
+### 4. Wild throws
+**Of 1,000 throws there** (got an out, or lost it; the infielder who had it first):
+| | P | 1B | 2B | 3B | SS |
+|---|---|---|---|---|---|
+| **To first: MLB** | 13.1 (1.3) | 9.3 (1.2) | **3.3** (.6) | **21.1** (1.1) | 14.9 (.8) |
+| by year | 11 15 14 | 9 10 9 | 2.5 2.9 4.3 | 21 19 23 | 15 16 14 |
+| Ours | 6.7 (.8) | 3.9 (.5) | 6.6 (.7) | 10.5 (.6) | 10.6 (.5) |
+| **To second: MLB** | **66.6** (11.7) | **43.3** (5.4) | 9.9 (1.7) | 8.7 (1.4) | 8.6 (1.2) |
+| Ours | 4.6 (1.9) | 8.7 (2.3) | 4.1 (1.0) | 5.2 (1.0) | 3.2 (.6) |
+
+| To first by 2B, 3B, SS | 60 to 90 ft | 90 to 105 | 105 to 120 | 120 to 135 | 135 up |
+|---|---|---|---|---|---|
+| **MLB** | 2.0 (.4) | 8.2 (1.2) | 12.3 (1.2) | 16.6 (1.3) | **26.7** (1.8) |
+| Ours | 6.6 (.7) | 8.3 (.8) | 10.8 (.7) | 10.4 (.7) | 13.9 (1.3) |
+
+- **Length first:** about its cube (power 3.1, .6). Ours rises with its first power, so our short throws miss too often and our long ones too seldom. *With position held I can't share it cleanly between length and the arm: third over second at the same length is +.5 (.3).*
+- **Is a wild throw a hurried one? A little.** By our clock 5.5 of 1,000 with 1.3 s to spare, 20.9 with .3 to .6; but most of that is length. The clean test is the batter, who changes neither ball nor fielder: **.1 s quicker adds 9 of 100** (.02; +.11, +.07, +.08). From the slowest to the fastest that is about 1.7 times. The ball's own time adds nothing (.01, .02), so it isn't the whole clock.
+- **The run before it:** each 10 ft adds about 35 of 100 (.09). Going away from first, 135 degrees or more: 22.5 against 11.3 toward it; with the rest held +.10 to .19 a 45 degrees, about two errors.
+- **On an infield hit:** a throw is thrown away on 43.1 of 1,000 infield hits on the ground (43, 44, 42), over three times the rate on outs.
+- **Turning two:** the relay is lost on 16.1 of 1,000 (1.3) doubles turned or lost; 9.9 of all forces at second. Ours 11.4 of all relays.
+- **The catch missed at first:** the pitcher covering 11.5 of 1,000 (3.3; 17, 6, 11), the first baseman 1.1 (.1). At second about 5. At home 37 (12 plays).
+
+### 5. Drops, hits and outs
+- **Drops of 1,000:** outfielders 2.3 (.2; ours 1.8), infielders 4.3 (.8; ours 1.9). By the outfielder's run: .8, 1.5, 1.3, 1.7 up to 80 ft, then **7.0** (.8). Ours 2.5 to 1.5, falling. By Savant's chance of the catch: 1.2 on sure ones, 4 to 9 below 95 of 100. Ours: none on 18,480 hard ones.
+- **Outfielders on hits, of 1,000 he fielded:** nobody on 4.7 in all (**ours 22.9**); somebody on 15.0 (ours 23.2), 57 of 100 of them misplayed and 43 thrown. *With nobody on, our outfielders err five times as often as MLB's.*
+- **Infielders' on hits:** 221, of them 209 throws; about 39 are relays or cutoffs of an outfielder's ball.
+- **Errors on an out:** 55 after a force, 27 after a catch, 21 others.
+- **On a try for another runner:** the 285 above: 233 at second, 23 at third, 25 at home. **They aren't a kind of their own: they are ordinary fumbles and throws with a force on.**
+
+### 6. What everyone got
+| Of 100 | Batter on second or better | Man on first: one, two, three bases | Man on second: stays, one, two |
+|---|---|---|---|
+| **Fumble: MLB; ours** | **7** (7 8 6); 17 | 79 19 3; 100 0 0 | 9 62 29; 0 100 0 |
+| **Thrown to first: MLB; ours** | **23** (22 22 25); 22 | 47 45 8; 100 0 0 | 8 44 48; 0 100 0 |
+| Thrown to second: MLB; ours | 20; 0 | 52 45 3; 100 0 0 | 0 46 54; 0 100 0 |
+| Catch missed at first | 10 (11 9 8) | 73 23 5 | 0 59 41 |
+| Dropped, infielder: MLB; ours | 19; 1 | 68 21 11 | 10 35 55 |
+| **Dropped, outfielder: MLB; ours** | **69** (67 68 71); 24 | 41 41 18; 100 0 0 | 9 40 51; 0 0 100 |
+
+- **Where the ball went isn't written anywhere.** Who threw stands in for it: the batter gets second on 43 of 100 of the pitcher's, 24 of the third baseman's, 17 of the shortstop's.
+- **The price of one, against the out it lost:** fumble .81 runs (ours .71), throw .85 (.63), missed catch .86, drop .87 (.77). **In all: MLB 1,093 runs a season, ours 691.**
+
+### 7. Between fielders (100 chances in a season or more)
+| Of 1,000 | Fumbles: seen, chance alone | True spread over the mean | Throws: seen, chance alone | True spread |
+|---|---|---|---|---|
+| 1B | 9.1, 8.7 | .24 (.17) | 6.7, 6.6 | 0 (.17) |
+| 2B | 7.8, 7.1 | .29 (.15) | 5.6, 5.4 | .27 (.16) |
+| 3B | 10.3, 9.8 | .17 (.10) | 10.1, 9.7 | .16 (.09) |
+| **SS** | **9.6, 8.2** | **.30** (.06) | **9.5, 7.8** | **.35** (.09) |
+
+- **Most of what one season shows is luck;** only the shortstops pass what 95 of 100 leagues of equals would show.
+- **What lasts to the next season,** all four together: fumbles .16 (0 to .22), throws **.34** (.28 to .39), both .25 (.21 to .28).
+- **Ours: Hands spreads every chance by .21 to .25 of its mean. So its size is right,** but it is one number for two things: in MLB a man's fumbles and his wild throws don't go together (correlation .02, error .05, where one shared skill of that size would show about .15).
+- **Who isn't in it:** men with few chances err more (errors of 1,000 at third: 62 under 30 grounders, 46, 39, 34 over 200; at second 30 to 16; short is flat). Regulars who lost the job next year were worse, but not surely (third 39 against 32, error 6). **So MLB's spread is that of those kept;** the true one among all is wider.
+- **Scorers:** parks differ by .05 to .13 of the mean. Third's fumbles are 18 of 1,000 in the 15 parks that charge least and 23 in the rest; **no order of any row turns, and none could be made by it.** What a scorer calls a hit instead of an error can't be seen here.
+
+### 8. The rule in plain words, and its numbers
+| Kind | The chance rises with | Numbers |
+|---|---|---|
+| **Fumble** | Position; speed up to 95 mph; a man on first; the batter's speed a little. Not the run, not the side | All measured here (3 years) |
+| **Wild throw** | Length (its cube); who throws to which base; the run before it; the batter's speed a little; three times on an infield hit | Measured. **How it splits between length and the thrower: only to .3** |
+| **Missed catch** | Who covers | Measured; three years for the pitcher vary (17, 6, 11) |
+| **Drop** | An outfielder's run past 80 ft, a hard chance | Measured on 150 joined plays |
+| **On a hit** | Runners on; infielders' throws on infield hits | Measured |
+| **What follows** | Kind and thrower | Measured as shares. **Where the ball goes: missing** |
+| **Hands** | As it is, for fumbles | Its size fits; **a throw's own skill is missing in ours, and MLB's says it exists** |
+
+- **Stand-ins in the game today:** all of `ERR`'s `ground`, `throw`, `fly`, `hard`, `advIn`; the .25 and .35; one base for every runner.
+- **Missing, and not in MLB's plays:** where a ball thrown away comes to rest, and how often a throw is made at all on an infield hit. Written as an outside question, not sent: `tools/lib/audit/r24-07b2y/question.md`. *Neither is needed for the counts; the first is needed only to race the runners after it instead of drawing shares.*
+- 🚩 **For the owner, before any build:** should a wild throw come from Hands (today) or from a skill of its own? MLB says its own. *Claude's pick: leave Hands on both until the ratings are next opened; the total spread is right.*
+
+### 9. On paper: each part alone, then all (a sum on our own plays, not a run)
+| | Errors a season | Runs | A team-game |
+|---|---|---|---|
+| Fumbles to MLB's rates (too many: P, 1B, 2B -84; too few: 3B, SS +50) | -34 | -24 | -.005 |
+| Wild throws to MLB's rates | +162 | +103 | +.021 |
+| The missed catch | +90 | +77 | +.016 |
+| Drops | +46 | +36 | +.007 |
+| Where everyone ends (today's errors) | 0 | +134 | +.028 |
+| Outfielders on hits | -341 | -74 | -.015 |
+| Infielders on hits | +211 | +67 | +.014 |
+| **All together** | first outs lost 997 to 1,262 | **+355** | **+.073** |
+
+**What cancels today**
+1. **The name against the count:** "reached on error" level (997, 1,042), outs lost 330 short.
+2. The second baseman's throws to first (too many) against the third baseman's and the shortstop's (too few); his fumbles, the first baseman's and the pitcher's against third's.
+3. Short throws lost too often against long ones too seldom; soft grounders against hard ones.
+4. **The batter to second too often on fumbles (17, 7) against too seldom on outfield drops (24, 69).** Throws are level (22, 23), and the runners behind them aren't.
+5. Outfielders' errors on hits (+354) against infielders' (-221); in runs they nearly meet (177, 170).
+6. Too few outs lost, each too cheap: these two **add**, they don't cancel. That is why all together is +.07 and not near nothing.
+
+### Told and got
+- **Right:** third then short fumble most, second least; third, short, second in throws; the hurried throw past 2 times by our clock (but mostly length); the turn 10 to 25; drops rise with the run; the pitcher covering; infielders' throws on hits; ours flat; the ball's end unworded; scorers make no row; our second baseman's surplus is the flat chance.
+- **Wrong:** fumbles twice as many from 95 mph (1.5 times; only third, 2.2); **more with a longer run (no)**; the backhand (no); fast batters within a fifth (1.4 times); outfielders' errors on hits half throws (one third); the pitcher's throws to first over 25 (13; to second 67); true spread past chance at third (not shown); **the bases +20 to +60 runs (134); all together under .03 (.073).** The second baseman's throws were just under my range (3.3, told 4 to 8).
+- **The architect's (644a):** rises more steeply with distance or speed, 3 in 5: **speed yes, distance no.** The second baseman's surplus in fumbles, not throws, 3 in 5: **no, both** (15.7 against 12.4; to first 6.6 against 3.3). Thrown errors mostly on close plays, 1 in 2: **no:** the rate is higher there, but 68 of 100 of them come with .6 s or more to spare, and 7 with under .3. Every number measured or in the game, 1 in 2: **yes for the counts, no for where the ball goes.**
+
+### Decisions (Claude's defaults)
+- **An error that loses the first out is one kind, whatever the batter's line says.** *Why: Savant's own error mark is on 99 of 100 of those fielder's choices.*
+- **Air from ground at 10 degrees,** not by the word. *Why: 637c's rule.*
+- **The run table is made from Retrosheet's plays,** and prices both sides. *Why: only the balls in play were fetched from Savant.*
+- **MLB's cells go on our plays by position, speed and a man on first (fumbles), position and base (throws).** *Why: those are what the counts showed.*
+
+### Not verified
+- **Part 9 is arithmetic.** Nothing was played; more runners also change what follows.
+- The hurry test holds length, run, angle, position and the batter's side; a fast batter may differ in other ways.
+- Our throws that got nobody are counted on our side of section 4 and can't be on MLB's; 5 of 100 of them, so our rates read a little low.
+- Our knocked-down balls (about 650 a season) aren't in our grounders; MLB's infield hits are.
+- Drops by the run rest on 150 plays, missed catches by the pitcher on 76.
+- `part2e.py` and the lasting spread in `part2d.py` were written after the first results were seen.
+- `node tools/test.js` and the browser check were not run: `js/` is untouched. `gametest 1000 7`: `7aa3cff8` off, `8044a012` with the arm on the repository, on the copy and with the recorder writing.
+
+*The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.*
+
+**To test it:** the run order is in `tools/lib/audit/r24-07b2y/HANDOFF.md`; the outputs are in `out/`.
+**What I'd do next (advice):** build it as one step, kinds and bases together, and gate on **outs lost to errors (1,327)**, never again on "reached on error". Expect about +.07 runs a team-game, so it belongs before the runs are next leveled.
+**Branch:** `claude/r24-07b2y`. Nothing merged, no pull request, `docs/plan.md` untouched; none of the five docs changed, so no sync is needed.
+**Prompt for the next session (if the architect agrees):** "Read `CLAUDE.md`, `state.md` 645 and the architect's ruling on it. Work on a new branch from the work branch. Do only what the ruling names, and write what you expect first."
