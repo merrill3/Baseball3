@@ -6,9 +6,12 @@ Brief: `docs/overhaul/r24/07b2q6-ask-at-third.md`. Nothing in `js/` or `tools/te
 **The reader is 640's (`lib640.py`), at third only, with three named changes:**
 1. *The mend the brief names:* the start is held (0 in the fit, not fitted).
 2. **Each runner's own lead goes into the seconds:** feet at contact is a column the reader learns with. Ours: `s0` as the game has it. MLB's: Savant's lead at release off second for runners who held (`runner_moved=Hold`, target third, his own season, weighted over his clubs) + the same 2.3 ft walk; the league's own middle that season where he has none.
-3. **How sure the runner must be (`d`) may differ by who has the ball** (pitcher, corners apart, middle): MLB's goes on 98 at second and 26 at third (639), so one number for all can't fit, and a poor fit there could lean on the ask. The control runs with it.
+3. **How sure the runner must be (`d`) may differ by who has the ball** (pitcher, first, second, third, short): MLB's goes on 98 at second and 26 at third (639), so one number for all can't fit, and a poor fit there could lean on the ask. The control runs with it.
 
 **What is measured of the start (550):** the lead at release is Savant's. **The walk from release to contact isn't published:** 2.3 ft is 550's own estimate between 1.2 and 3.0. That Savant's "secondary lead" is taken at release is also 550's reading. How fast he moves at contact (5 ft/s) isn't measured either.
+
+🚩 **Found before the control ran: 640's `ours()` wrote the season's seed over the ball's y** (two columns had one name), so its reader never saw how deep the ball was had. Mine does. *That is a mend of a fault, not the brief's one mend.* How much sharper it makes the seconds is printed beside the control.
+*Also before it ran: second and short apart in point 3 (first written as one, "middle"), and the fit climbs by Fisher scoring, not a simplex.*
 
 **Rows:** second alone (`occ` 2), under two out, low balls an infielder had, no errors, thin-air parks out, as 640. Sets are drawn at MLB's size.
 **Gate (the brief's, in numbers):** in each of six rows the ask within two of its errors of the truth and its error .5 s or less; planted rows also have the mean of ten draws within .05 s.

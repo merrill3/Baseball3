@@ -25,18 +25,18 @@ def read(q,M,lead=True):
     q=q.copy(); q['f']=f; return q
 def cross(H,lead=True): o=H.y%2; return pd.concat([read(H[o==0],learn(H[o==1],lead),lead),read(H[o==1],learn(H[o==0],lead),lead)]).sort_index()
 # the sizes fitted: the fielder's ask and its spread, how often he never looks, the race's width and its top, how sure the runner must be by who has it, and his own error
-N='ask sd never width top d0 d1 d2 d3 j'.split(); LO=np.array([-1.5,.01,0,.01,.3,-3,-3,-3,-3,.02]); HI=np.array([3,1.5,.99,.8,1,3,3,3,3,3.]); STEP=np.array([.01,.01,.005,.005,.005,.01,.01,.01,.01,.01])
-DEF=dict(ask=.12,sd=.1,never=.1,width=.07,top=.95,d0=0.,d1=0.,d2=0.,d3=0.,j=.3)
+N='ask sd never width top d0 d1 d2 d3 d4 j'.split(); LO=np.array([-1.5,.01,0,.01,.3,-3,-3,-3,-3,-3,.02]); HI=np.array([3,1.5,.99,.8,1,3,3,3,3,3,3.]); STEP=np.array([.01,.01,.005,.005,.005]+[.01]*6)
+DEF=dict(ask=.12,sd=.1,never=.1,width=.07,top=.95,d0=0.,d1=0.,d2=0.,d3=0.,d4=0.,j=.3)
 def grp(q): return q.pos.map(GR0).values.astype(int)
-GR0=lib640.GR
+GR0={1:0,2:0,3:1,4:2,5:3,6:4}
 def probs(t,F,seen,g,start=0.):
-    go=Ph((-seen+start-t[5:9][g])/t[9]); z=F-start; th=(1-t[2])*Ph((z-t[0])/t[1]); u=t[4]/(1+np.exp(-np.clip(z/t[3],-40,40))); return np.column_stack([1-go,go*(1-th),go*th*(1-u),go*th*u])
+    go=Ph((-seen+start-t[5:10][g])/t[10]); z=F-start; th=(1-t[2])*Ph((z-t[0])/t[1]); u=t[4]/(1+np.exp(-np.clip(z/t[3],-40,40))); return np.column_stack([1-go,go*(1-th),go*th*(1-u),go*th*u])
 def draw(q,t,r,start=0.): p=probs(np.asarray(t,float),q.F.values,q.seen.values,grp(q),start).cumsum(1); return (r.random(len(q))[:,None]>p[:,:3]).sum(1)
 def edges(f,n=20): return np.unique(np.quantile(f,np.arange(1,n)/n))
 def fit(m,o,start=0.,ed=None,x0=None,fix={}):
     """m: plays read (f, k, pos); o: our plays (f, true F, seen). Fisher scoring, damped, from three places; the best"""
     m=m[m.f.notna()]; o=o[o.f.notna()]; ed=edges(m.f) if ed is None else ed; cell=lambda q:grp(q)*100+np.digitize(q.f.values,ed); cm,co=cell(m),cell(o); U=[u for u in np.unique(cm) if (co==u).sum()>=15]; a=np.isin(co,U); o=o[a]; co=np.searchsorted(U,co[a]); b=np.isin(cm,U); n=np.zeros((len(U),4)); np.add.at(n,(np.searchsorted(U,cm[b]),m.k.values[b].astype(int)),1); cnt=np.bincount(co,minlength=len(U))[:,None]; F,S,g=o.F.values,o.seen.values,grp(o); T=n.sum(1,keepdims=True)
-    fr=[k for k in range(10) if N[k] not in fix]
+    fr=[k for k in range(11) if N[k] not in fix]
     def P(t): p=probs(t,F,S,g,start); return np.clip(np.column_stack([np.bincount(co,weights=p[:,c],minlength=len(U)) for c in range(4)])/cnt,1e-5,1)
     def L(p): return -(n*np.log(p)).sum()
     best=None
@@ -57,7 +57,7 @@ def fit(m,o,start=0.,ed=None,x0=None,fix={}):
             d=l-lq; t,p,l=q,pq,lq; lam=max(lam/5,1e-6)
             if d<1e-4: break
         if best is None or l<best[0]-1e-6: best=(l,t,p,I)
-    l,t,p,I=best; e=np.full(10,np.nan); fl=np.array([LO[k]+1e-3<t[k]<HI[k]-1e-3 for k in fr]); V=np.linalg.pinv(I[np.ix_(fl,fl)]+1e-6*np.eye(fl.sum()))
+    l,t,p,I=best; e=np.full(11,np.nan); fl=np.array([LO[k]+1e-3<t[k]<HI[k]-1e-3 for k in fr]); V=np.linalg.pinv(I[np.ix_(fl,fl)]+1e-6*np.eye(fl.sum()))
     for k,v in zip(np.array(fr)[fl],np.diag(V)): e[k]=max(v,0)**.5
     s=n/np.maximum(T,1); return dict(t=t,e=e,mis=2*(n*np.log(np.maximum(s,1e-9)/p)).sum(),df=int(3*len(U)-len(fr)),n=n,q=p,U=np.array(U),ed=ed)
 def full(m,o,start=0.,shift=None,seasons=True):

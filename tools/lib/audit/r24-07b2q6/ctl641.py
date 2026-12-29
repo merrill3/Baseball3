@@ -17,7 +17,7 @@ if __name__=='__main__':
         for go,d,j in (('at a rate',-.2,2.5),('by the race',0.,.3)):
             for ak in (.32,.12):
                 l='%s, ask %.2f%s'%(go,ak,tag); TR[l]=(ak,nv<.5)
-                for k in range(10): m=R.sample(min(SIZE,len(R)),random_state=k).copy(); m['k']=draw(m,(ak,.1,nv,.07,.95,d,d,d,d,j),r); J.append((l+' #%d'%k,m,X[~key(X).isin(key(R))],S2 if k==0 else None,k==0))
+                for k in range(10): m=R.sample(min(SIZE,len(R)),random_state=k).copy(); m['k']=draw(m,(ak,.1,nv,.07,.95,d,d,d,d,d,j),r); J.append((l+' #%d'%k,m,X[~key(X).isin(key(R))],S2 if k==0 else None,k==0))
     with Pool(4) as p: Q=dict(p.map(job,J,1))
     ok=True; print('\nTHE ASK, true and read; its error over the plays, over the seasons; 2 ft nearer, farther; ten draws: mean, spread')
     for l,(a,gate) in TR.items():
