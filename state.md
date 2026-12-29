@@ -32744,7 +32744,7 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
 
 **The answer**
 - **The ask at third: .04 s, error .25** (over the plays .18, over the seasons .12, a start 2 ft off .25). By year -.39, .00, -.07. *The game's own .12 is inside that, so nothing here asks for a change of it.*
-- **What counts is who looks at him.** When the ball would be at third in time, MLB's shortstop throws there on 22 of 100, the pitcher 11, the third baseman 7, first and second base 1 of 157 plays.
+- **What counts is who looks at him.** When the ball would be at third in time, and the man goes, MLB's shortstop throws there on 22 of 100, the pitcher 11, the third baseman 7, first and second base once in 157.
 - **Why ours holds:** `est > B.dare`. He compares himself with a throw straight to third by whoever has the ball, and never asks whether that fielder would throw it. On balls to first and second base that line stops every hold there is, and on 84 of 100 of them he's right that the throw would beat him (middle: by .14 s). In MLB that throw isn't made.
 
 **For the architect, first**
@@ -32784,7 +32784,7 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
 - **Our clock explains little of it.** On 31 of 143 outs our clock says he had .25 s or more to spare. The fielder's own spread is .41 s, the runner's 1.58.
 - **How he was out, second alone:** 143 by the infielder's own play (22 of them a tag or a carry), 51 in rundowns (27 off the pitcher), 7 on the throw across. *639 and 640 counted all 201 as throws at him. Thrown at is 3.9 of 100 who go, not 5.5.*
 - **With third taken:** 24 outs in 1,325 plays (1.8 of 100), 18 the infielder's own. **The ask there can't be read:** the words don't say at whom an all-safe throw went.
-- **A throw nobody wrote down:** the words name only 9 throws that got nobody. On planted plays, hiding every such throw moves the reading by .04 s or less if the true ask is 0 to .32, and up by .22 if the fielder throws at anyone (-.2). **So the true ask could be lower than .04; it is unlikely to be above .3.**
+- **A throw nobody wrote down:** the words name only 9 throws that got nobody. On planted plays, hiding such throws (half, most or all) moves the reading by .07 s or less if the true ask is 0 to .32, and up by .22 if the fielder throws at anyone (-.2). **So the true ask could be lower than .04; it is unlikely to be above .3.**
 
 **3. Ours** (`out/ours641.txt`: 6,391 plays, seeds 631 to 634; the line agrees with what he did on every play)
 
