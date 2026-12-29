@@ -13,7 +13,7 @@ const CAN = ['P', 'C', '1B', '2B', '3B', 'SS'], canOf = () => { const c = (B3.se
 const G = [gameAt""")
 r("W = 28","W = 46"); 
 r("g = G[L]; let s","g = G[L]; if (process.env.MAXLA && la > +process.env.MAXLA) continue; let s")
-r("B3.see66 = {}; const run = g.teams[g.half].lineup;","B3.see66 = {}; const run = g.teams[g.half].lineup; { const bt = g.teams[g.half]; bt.inp[run[bt.spot]].run.speed = process.env.FLAT ? +process.env.FLAT : SP && SP[i] > 0 ? SP[i] : T.RUN.speed; }")
+r("B3.see66 = {}; const run = g.teams[g.half].lineup;","B3.see66 = {}; const run = g.teams[g.half].lineup; { const bt = g.teams[g.half]; bt.inp[run[bt.spot]].run.speed = process.env.FLAT ? +process.env.FLAT : SP && SP[i] > 0 ? SP[i] : T.RUN.speed; B3.see66.v = bt.inp[run[bt.spot]].run.speed; B3.see66.L = !!L; }")
 r("0, 0, 0, 0, ...Array(8).fill(0)]","0, 0, 0, 0, ...Array(8).fill(0), ...Array(18).fill(-1)]")
 r("F[z][0].slice(1, 3))]);","F[z][0].slice(1, 3)), ...canOf()]);")
 s=s.replace("if (P.length !== 28)","if (SP && SP.length !== n) throw new Error('speeds'); if (P.length !== 28)",1)

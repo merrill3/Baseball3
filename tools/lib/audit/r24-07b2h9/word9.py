@@ -2,7 +2,7 @@
 #   BALL.way.who: 'fine' the same moment (one sample, .05 s) goes to the one with more to spare, not to the first in GLOVES; 'play' whoever's throw (glove to release, the run's cost) would be at first soonest;
 #     'back' a pitcher or catcher yields to a corner man who gets there within BALL.way.wait seconds of him
 #     'cut' (after the first reading) today's, but a pitcher or catcher leaves it to third if he would have it within wait3 seconds after, to first within wait1
-#   BALL.way.third: { near: ft, late: s, pace: share }   the third baseman's start that much nearer home, his first step later (minus: earlier), his legs times pace
+#   BALL.way.third: { near: ft, late: s, pace: share, per: [right, left] }   the third baseman's start that much nearer home, his first step later (minus: earlier), his legs times pace; per: feet nearer for each ft/s the batter runs above 27.5 (the tosser gives B3.see66 v and L)
 #   B3.see66.can: the first point each of the six could have it, [seconds, x, y, seconds to spare]
 import sys
 p=sys.argv[1]; s=open(p).read()
@@ -22,6 +22,6 @@ r("    if (best) return best;\n    // One that stops","""    if (best && rule ==
     }
     if (best) return best;\n    // One that stops""")
 r("      // Outfielders run at their own top speed, MLB's (BALL.legs, state.md 515), better","""      const T9 = pos === '3B' && B.way && B.way.third;
-      if (T9) { const m = len(out[pos].at[0], out[pos].at[1]), k = (m - (T9.near || 0)) / m; out[pos].at = [out[pos].at[0] * k, out[pos].at[1] * k]; out[pos].react += T9.late || 0; out[pos].speed *= T9.pace || 1; }
+      if (T9) { const m = len(out[pos].at[0], out[pos].at[1]), k = (m - (T9.near || 0) - (T9.per && B3.see66 && B3.see66.v ? T9.per[B3.see66.L ? 1 : 0] * (B3.see66.v - T().RUN.speed) : 0)) / m; out[pos].at = [out[pos].at[0] * k, out[pos].at[1] * k]; out[pos].react += T9.late || 0; out[pos].speed *= T9.pace || 1; }
       // Outfielders run at their own top speed, MLB's (BALL.legs, state.md 515), better""")
 open(p,'w').write(s)

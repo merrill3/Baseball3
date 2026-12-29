@@ -79,3 +79,8 @@
 | `back` .4 and .6 | third's share right, first's far too high |
 | `cut` | third's share on chops at 30 to 50 mph from 8 to 14-18 under no push; hits up 2 to 4 of 100 there |
 | Third's pick-up feet with `cut` | 10th percentile from 72 to about 60, still short of 50: the rest is start and break |
+
+## Part 4, seen, and one more reading told
+**Seen:** MLB's third baseman stands 1.4 ft nearer for each ft/s against right-handers and 3.3 against left-handers, how the batter hits taken out; short, second and first move 0 to .6. Nobody in ours moves. In seconds: on a slow roller 1.4 ft is about .055 s of running and .01 of throw, about half of what a ft/s is worth to the batter (.11 to .13); on a hard grounder a fifth.
+**Seen of the wider luck:** `playSd` .25 with `adapt` .35 gives MLB's slope in every speed band under 90 mph within .2 and is 2.4 hits of 100 too high.
+**Told:** the third baseman moved as MLB's (`per`), `adapt` 0: his slope falls from 2.1 to 1.5 or 1.6 (MLB 1.46), short's and second's don't change; hits to left between short and third rise a little against fast left-handers.
