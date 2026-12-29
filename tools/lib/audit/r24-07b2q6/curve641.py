@@ -2,7 +2,7 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from mlb641 import *; from multiprocessing import Pool
 H=pd.read_pickle('/root/w/H641.pkl'); M=learn(H); m=read(mlb(),M); m.to_pickle('/root/w/m641.pkl'); Y=(2024,2025,2026); G=lib639.GM; P=dict(zip(range(1,7),'pitcher catcher first second third short'.split())); a,b=m[m.occ==2],m[m.occ==6]; pc=lambda x:100*x.mean() if len(x) else float('nan')
-print('rows: second alone %d (%s by year), second and third %d | no place cell %.1f of 100, no lead of his own %.1f, no sprint speed %.1f, no code %d'%(len(a),' '.join(str((a.y==y).sum()) for y in Y),len(b),pc(m.how==0),pc(m.nolead),pc(m.rv.isna()),m.ev.isna().sum()))
+print('rows: second alone %d (%s by year), second and third %d | no place cell %.1f of 100, no lead of his own %.1f, no sprint speed %.1f, no code %d'%(len(a),' '.join(str((a.y==y).sum()) for y in Y),len(b),pc(m.how==0),pc(m.nolead),pc(m.rv.isna()),m.cd.isna().sum()))
 print('his lead at contact as given: 10 50 90 %s (ours %s)'%(np.quantile(a['lead'],[.1,.5,.9]).round(1),np.quantile(H[H.occ==2].s0,[.1,.5,.9]).round(1)))
 print('\nHOW HE WAS PUT OUT AT THIRD (Retrosheet\'s code), all three years: by the infielder\'s own first play; by the throw across after the out at first; in a rundown; not told')
 for n,x in (('second alone',a),('second and third',b)):

@@ -38,3 +38,10 @@ From the code, before any season is opened: he goes if `est > B.dare`, where `es
 - In front, level overall and not cell by cell: too often to third base and in the hole, too seldom up the middle (4 in 5).
 
 ## Part 4. The candidate: written here before it is played, once parts 1 to 3 have their numbers.
+
+## Part 2, read (`out/curve641.txt`), and the one mend (written after that reading, before the mend's control ran)
+**Read:** ask -.04 s, but 84 of 100 "never look", the fit misses (452 of 247), and the row beside the gate nearest this (goes by the race, never .7) had failed. **By the rule above the ask is not read.** The reason is plain in the curve: with the ball there in time, first and second base throw at him on 1 of 157, short on 1 in 4. One share for all can't hold that.
+**The named mend: how often he's looked at, by who has the ball** (five shares for one). Nothing else.
+**Its control, at MLB's own regime:** our plays (`nearR`), the runner's five `d` and `j` as just read from MLB, shares never looked at .85 pitcher, .99 first, .99 second, .85 third, .6 short; ask 0, .12 and .32; race .07, top .95; MLB's size; ten draws each. Read two ways: **(i)** every throw told; **(ii)** outs only: a throw that got nobody is hidden, as a scorer hides it in a hit (race and top then held at the planted values, since outs alone can't give them). Gate as in part 1: each within two errors, its error .5 s or less, mean of ten within .05 s. The ask on MLB is read only the way whose three rows pass.
+**What a throw nobody wrote down can do:** the words tell 9 throws at him that got nobody beside 143 outs. If (ii) passes and (i) and (ii) differ on MLB by over .1 s, the ask is a range, not a number.
+**Told:** (i) passes, 1 in 2 (some 200 throws in a set). (ii) passes, 1 in 4: I expect ask 0 and .12 not told apart. The MLB fit's misfit falls under 1.5 a degree, 1 in 2. Part 4 is reached, 1 in 5.

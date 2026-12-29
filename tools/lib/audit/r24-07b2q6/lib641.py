@@ -69,3 +69,40 @@ def full(m,o,start=0.,shift=None,seasons=True):
     if shift: r['up'],r['dn']=(fit(m,o,start+s,ed=r['ed'])['t'][0]-a for s in (shift,-shift)); r['shift']=max(abs(r['up']),abs(r['dn']))
     v=[x for x in (r['plays'],r['season']) if x==x]; r['err']=max(v) if v else 9.; return r
 def say(r): return ' '.join('%s %.2f(%s)'%(a,b,'%.2f'%c if c==c else '-') for a,b,c in zip(N,r['t'],r['e']))+' | misfit %.0f of %d, plays %d'%(r['mis'],r['df'],r['n'].sum())
+
+# the one mend (plan.md, part 2): how often he's looked at, by who has the ball: n0..n4 in place of `never`
+N5='ask sd width top d0 d1 d2 d3 d4 j n0 n1 n2 n3 n4'.split(); LO5=np.array([-1.5,.01,.01,.3]+[-3]*5+[.02]+[0.]*5); HI5=np.array([3,1.5,.8,1]+[3.]*6+[1.]*5); ST5=np.array([.01,.01,.005,.005]+[.01]*6+[.005]*5)
+def probs5(t,F,seen,g,start=0.):
+    go=Ph((-seen+start-t[4:9][g])/t[9]); z=F-start; th=(1-t[10:15][g])*Ph((z-t[0])/t[1]); u=t[3]/(1+np.exp(-np.clip(z/t[2],-40,40))); return np.column_stack([1-go,go*(1-th),go*th*(1-u),go*th*u])
+def draw5(q,t,r): p=probs5(np.asarray(t,float),q.F.values,q.seen.values,grp(q)).cumsum(1); return (r.random(len(q))[:,None]>p[:,:3]).sum(1)
+def fit5(m,o,start=0.,fix={},ed=None,outs=False):
+    """fit() with the five shares; outs: throws that got nobody are hidden (counted with `went`)"""
+    m=m[m.f.notna()]; o=o[o.f.notna()]; ed=edges(m.f) if ed is None else ed; cell=lambda q:grp(q)*100+np.digitize(q.f.values,ed); cm,co=cell(m),cell(o); U=[u for u in np.unique(cm) if (co==u).sum()>=15]; a=np.isin(co,U); o=o[a]; co=np.searchsorted(U,co[a]); b=np.isin(cm,U); kk=m.k.values[b].astype(int); n=np.zeros((len(U),4)); np.add.at(n,(np.searchsorted(U,cm[b]),kk),1); cnt=np.bincount(co,minlength=len(U))[:,None]; F,S,g=o.F.values,o.seen.values,grp(o)
+    if outs: n=np.column_stack([n[:,0],n[:,1]+n[:,2],n[:,3]])
+    T=n.sum(1,keepdims=True); fr=[k for k in range(15) if N5[k] not in fix]
+    def P(t):
+        p=probs5(t,F,S,g,start); p=np.column_stack([p[:,0],p[:,1]+p[:,2],p[:,3]]) if outs else p; return np.clip(np.column_stack([np.bincount(co,weights=p[:,c],minlength=len(U)) for c in range(p.shape[1])])/cnt,1e-6,1)
+    L=lambda p:-(n*np.log(p)).sum(); best=None
+    for ak,sd in ((0.,.1),(.3,.2),(.6,.5)):
+        t=np.array([ak,sd,.07,.95,0,0,0,0,0,.8,.8,.9,.9,.8,.6]); 
+        for k,v in fix.items(): t[N5.index(k)]=v
+        p=P(t); l=L(p); lam=1e-2
+        for it in range(120):
+            J=np.zeros((len(fr),)+p.shape)
+            for a,k in enumerate(fr): h=ST5[k] if t[k]+ST5[k]<=HI5[k] else -ST5[k]; q=t.copy(); q[k]+=h; J[a]=(P(q)-p)/h
+            G=np.einsum('abc,bc->a',J,n/p); I=np.einsum('abc,dbc,bc->ad',J,J,T/p); ok=False
+            for _ in range(8):
+                fl=np.array([not((t[k]<=LO5[k]+1e-9 and G[a]<0) or (t[k]>=HI5[k]-1e-9 and G[a]>0)) for a,k in enumerate(fr)]); s=np.zeros(len(fr)); A=I[np.ix_(fl,fl)]; s[fl]=np.linalg.solve(A+lam*np.diag(np.diag(A)+1e-3),G[fl]); q=t.copy(); q[fr]=np.clip(t[fr]+np.clip(s,-.4,.4),LO5[fr],HI5[fr]); pq=P(q); lq=L(pq)
+                if lq<l-1e-9: ok=True; break
+                lam*=5
+            if not ok: break
+            d=l-lq; t,p,l=q,pq,lq; lam=max(lam/5,1e-6)
+            if d<1e-4: break
+        if best is None or l<best[0]-1e-6: best=(l,t,p,I)
+    l,t,p,I=best; e=np.full(15,np.nan); fl=np.array([LO5[k]+1e-3<t[k]<HI5[k]-1e-3 for k in fr]); V=np.linalg.pinv(I[np.ix_(fl,fl)]+1e-6*np.eye(fl.sum()))
+    for k,v in zip(np.array(fr)[fl],np.diag(V)): e[k]=max(v,0)**.5
+    s=n/np.maximum(T,1); return dict(t=t,e=e,mis=2*(n*np.log(np.maximum(s,1e-9)/p)).sum(),df=int((n.shape[1]-1)*len(U)-len(fr)),n=n,q=p,U=np.array(U),ed=ed,l=l)
+def full5(m,o,shift,outs=False,fix={},seasons=True):
+    r=fit5(m,o,0.,fix,outs=outs); a=r['t'][0]; r['plays']=r['e'][0]; v=[fit5(x,o,0.,fix,ed=edges(x.f,10),outs=outs)['t'][0] for _,x in m.groupby('y')] if seasons else []; r['by']=v; r['season']=np.std(v,ddof=1)/len(v)**.5 if v else np.nan
+    r['up'],r['dn']=(fit5(m,o,s,fix,ed=r['ed'],outs=outs)['t'][0]-a for s in (shift,-shift)); w=[x for x in (r['plays'],r['season']) if x==x]; r['err']=max(w) if w else 9.; return r
+def say5(r): return ' '.join('%s %.2f(%s)'%(a,b,'%.2f'%c if c==c else '-') for a,b,c in zip(N5,r['t'],r['e']))+' | misfit %.0f of %d, plays %d'%(r['mis'],r['df'],r['n'].sum())

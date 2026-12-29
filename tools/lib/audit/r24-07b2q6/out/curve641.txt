@@ -1,0 +1,122 @@
+rows: second alone 5477 (1914 1862 1701 by year), second and third 1325 | no place cell 22.0 of 100, no lead of his own 0.0, no sprint speed 0.3, no code 0
+his lead at contact as given: 10 50 90 [17.8 19.4 21.2] (ours [17.9 19.7 21.3])
+
+HOW HE WAS PUT OUT AT THIRD (Retrosheet's code), all three years: by the infielder's own first play; by the throw across after the out at first; in a rundown; not told
+  second alone       201 | fielder 143 relay 7 rundown 51 not told 0 | by year 50 2 17 ; 50 3 20 ; 43 2 14
+     by who had it (fielder, relay, rundown): pitcher 30 1 27, catcher 0 1 0, first 3 1 0, second 3 0 1, third 19 3 5, short 88 1 18
+     the fielder's own: tagged or carried by himself 22, thrown 121
+  second and third    24 | fielder 18 relay 2 rundown 4 not told 0 | by year 6 0 0 ; 5 1 1 ; 7 1 3
+     by who had it (fielder, relay, rundown): pitcher 0 0 0, catcher 0 0 0, first 2 1 0, second 2 0 1, third 4 0 0, short 10 1 3
+     the fielder's own: tagged or carried by himself 7, thrown 11
+
+THE CURVE, second alone, by the seconds the ball beats him to third by (our clock's, his own lead in; minus: he beats it): plays; goes; of 100 who go thrown at by the infielder; outs of those; each year's thrown at
+        to -0.75  1344  91.6 |   0.4 (  5 of 1231) | out   5 |  0.5  0.5  0.3
+  -0.75 to -0.50   879  77.4 |   1.2 (  8 of  680) | out   8 |  0.9  0.4  2.3
+  -0.50 to -0.25  1084  64.9 |   2.6 ( 18 of  704) | out  18 |  4.4  1.7  1.6
+  -0.25 to +0.00   805  59.8 |   6.9 ( 33 of  481) | out  31 |  7.3  8.2  5.0
+  +0.00 to +0.25   507  58.0 |   8.5 ( 25 of  294) | out  24 | 10.1  5.4 10.6
+  +0.25 to +0.50   342  55.0 |  12.8 ( 24 of  188) | out  23 |  9.2 16.7 11.8
+  +0.50 to +0.75   194  50.0 |  10.3 ( 10 of   97) | out   9 | 18.9  7.4  3.0
+  +0.75 to +1.00   129  52.7 |  20.6 ( 14 of   68) | out  12 | 14.3 19.2 28.6
+  +1.00 to         148  65.5 |  15.5 ( 15 of   97) | out  13 | 11.1 16.1 17.9
+ pitcher
+  -0.25 to +0.00    17  88.2 |   6.7 (  1 of   15) | out   1 | 16.7  0.0  0.0
+  +0.00 to +0.25    57  86.0 |   2.0 (  1 of   49) | out   0 |  0.0  0.0  5.6
+  +0.25 to +0.50    79  82.3 |   3.1 (  2 of   65) | out   2 |  0.0  3.7  5.6
+  +0.50 to +0.75    86  68.6 |  10.2 (  6 of   59) | out   5 | 20.0  6.7  4.2
+  +0.75 to +1.00    94  61.7 |  19.0 ( 11 of   58) | out  10 | 16.7 16.0 26.7
+  +1.00 to         136  66.9 |  15.4 ( 14 of   91) | out  12 | 11.1 17.2 17.1
+ first
+        to -0.75   327  99.4 |   0.0 (  0 of  325) | out   0 |  0.0  0.0  0.0
+  -0.75 to -0.50   184 100.0 |   0.0 (  0 of  184) | out   0 |  0.0  0.0  0.0
+  -0.50 to -0.25   216  99.5 |   0.0 (  0 of  215) | out   0 |  0.0  0.0  0.0
+  -0.25 to +0.00   103  97.1 |   2.0 (  2 of  100) | out   2 |  2.4  3.2  0.0
+  +0.00 to +0.25    64  93.8 |   0.0 (  0 of   60) | out   0 |  0.0  0.0  0.0
+  +0.25 to +0.50    25  88.0 |   4.5 (  1 of   22) | out   1 |  0.0 14.3  0.0
+  +0.75 to +1.00     1   0.0 |   nan (  0 of    0) | out   0 |  nan  nan  nan
+ second
+        to -0.75   715  99.0 |   0.0 (  0 of  708) | out   0 |  0.0  0.0  0.0
+  -0.75 to -0.50   317  98.4 |   0.6 (  2 of  312) | out   2 |  0.0  0.0  2.1
+  -0.50 to -0.25   232  98.7 |   0.0 (  0 of  229) | out   0 |  0.0  0.0  0.0
+  -0.25 to +0.00   137  95.6 |   1.5 (  2 of  131) | out   1 |  2.3  0.0  2.2
+  +0.00 to +0.25    56  96.4 |   0.0 (  0 of   54) | out   0 |  0.0  0.0  0.0
+  +0.25 to +0.50    20  95.0 |   0.0 (  0 of   19) | out   0 |  0.0  0.0  0.0
+  +0.50 to +0.75     1 100.0 |   0.0 (  0 of    1) | out   0 |  nan  0.0  nan
+  +1.00 to           1 100.0 |   0.0 (  0 of    1) | out   0 |  nan  nan  0.0
+ third
+        to -0.75   130  34.6 |   6.7 (  3 of   45) | out   3 |  0.0  9.1 14.3
+  -0.75 to -0.50   198  26.3 |   1.9 (  1 of   52) | out   1 |  0.0  0.0  5.9
+  -0.50 to -0.25   355  22.5 |  10.0 (  8 of   80) | out   8 | 13.0 16.0  3.1
+  -0.25 to +0.00   222  23.4 |   7.7 (  4 of   52) | out   4 |  6.7 11.8  5.0
+  +0.00 to +0.25   100  19.0 |   5.3 (  1 of   19) | out   1 |  0.0  0.0 14.3
+  +0.25 to +0.50    62  17.7 |   9.1 (  1 of   11) | out   1 |  0.0 33.3  0.0
+  +0.50 to +0.75    32  21.9 |   0.0 (  0 of    7) | out   0 |  0.0  0.0  0.0
+  +0.75 to +1.00     9  33.3 |  33.3 (  1 of    3) | out   1 |  0.0 100.0  0.0
+  +1.00 to           4  50.0 |   0.0 (  0 of    2) | out   0 |  nan  0.0  nan
+ short
+        to -0.75   172  89.0 |   1.3 (  2 of  153) | out   2 |  3.8  0.0  0.0
+  -0.75 to -0.50   180  73.3 |   3.8 (  5 of  132) | out   5 |  4.5  2.3  4.5
+  -0.50 to -0.25   281  64.1 |   5.6 ( 10 of  180) | out  10 | 11.7  0.0  5.2
+  -0.25 to +0.00   326  56.1 |  13.1 ( 24 of  183) | out  23 | 14.0 14.9 10.2
+  +0.00 to +0.25   230  48.7 |  20.5 ( 23 of  112) | out  23 | 25.7 15.0 21.6
+  +0.25 to +0.50   156  45.5 |  28.2 ( 20 of   71) | out  19 | 27.3 32.1 23.8
+  +0.50 to +0.75    75  40.0 |  13.3 (  4 of   30) | out   4 | 23.1 11.1  0.0
+  +0.75 to +1.00    25  28.0 |  28.6 (  2 of    7) | out   1 |  0.0  nan 40.0
+  +1.00 to           7  42.9 |  33.3 (  1 of    3) | out   1 |  nan  nan 33.3
+ second and third (an all-safe choice isn't told, so outs only)
+        to -0.75   195  84.6 |   1.2 (  2 of  165) | out   2 |  3.3  0.0  0.0
+  -0.75 to -0.50   128  72.7 |   2.2 (  2 of   93) | out   2 |  2.6  3.3  0.0
+  -0.50 to -0.25   217  59.9 |   0.8 (  1 of  130) | out   1 |  2.3  0.0  0.0
+  -0.25 to +0.00   179  59.8 |   2.8 (  3 of  107) | out   3 |  3.0  0.0  4.8
+  +0.00 to +0.25   188  51.6 |   5.2 (  5 of   97) | out   5 |  0.0  5.6  7.9
+  +0.25 to +0.50   151  43.0 |   4.6 (  3 of   65) | out   3 |  0.0  4.3  8.7
+  +0.50 to +0.75   120  45.0 |   1.9 (  1 of   54) | out   1 |  5.0  0.0  0.0
+  +0.75 to +1.00    66  50.0 |   3.0 (  1 of   33) | out   1 |  0.0 10.0  0.0
+  +1.00 to          65  46.2 |   0.0 (  0 of   30) | out   0 |  0.0  0.0  0.0
+ OURS, hbfw, read the same way
+        to -0.75   782  98.8 |   0.0 (  0 of  773) | out   0 |  0.0  0.0  0.0  0.0
+  -0.75 to -0.50   815  95.6 |   0.0 (  0 of  779) | out   0 |  0.0  0.0  0.0  0.0
+  -0.50 to -0.25  1172  82.3 |   0.2 (  2 of  965) | out   2 |  0.0  0.4  0.4  0.0
+  -0.25 to +0.00  1189  55.1 |   0.8 (  5 of  655) | out   5 |  0.6  0.0  1.6  0.7
+  +0.00 to +0.25   977  20.7 |   8.9 ( 18 of  202) | out  18 | 12.3 13.2  7.3  3.8
+  +0.25 to +0.50   697   5.9 |  12.2 (  5 of   41) | out   5 | 11.1 22.2 13.3  0.0
+  +0.50 to +0.75   351   1.1 |   0.0 (  0 of    4) | out   0 |  0.0  0.0  0.0  nan
+  +0.75 to +1.00   215   0.5 |   0.0 (  0 of    1) | out   0 |  nan  nan  0.0  nan
+  +1.00 to         189   0.0 |   nan (  0 of    0) | out   0 |  nan  nan  nan  nan
+ OURS, nearR (he goes at MLB's rate)
+        to -0.75   751  86.0 |   0.0 (  0 of  646) | out   0 |  0.0  0.0  0.0  0.0
+  -0.75 to -0.50   769  77.8 |   0.7 (  4 of  598) | out   4 |  0.0  0.0  0.8  2.0
+  -0.50 to -0.25  1218  71.8 |   2.5 ( 22 of  875) | out  21 |  1.6  2.3  3.6  2.5
+  -0.25 to +0.00  1161  71.7 |  15.0 (125 of  832) | out 119 | 18.2 11.8 13.5 17.1
+  +0.00 to +0.25  1020  68.2 |  48.4 (337 of  696) | out 325 | 43.4 52.7 45.3 51.7
+  +0.25 to +0.50   715  58.7 |  87.1 (366 of  420) | out 362 | 86.1 88.2 88.1 86.1
+  +0.50 to +0.75   401  58.1 |  96.6 (225 of  233) | out 222 | 95.7 95.3 100.0 95.7
+  +0.75 to +1.00   213  55.9 | 100.0 (119 of  119) | out 119 | 100.0 100.0 100.0 100.0
+  +1.00 to         202  58.9 | 100.0 (119 of  119) | out 119 | 100.0 100.0 100.0 100.0
+
+THE FIT, start held (2 ft = 0.074 s)
+all: ask -0.036 | error over the plays 0.074, the seasons 0.033, 2 ft -0.058 +0.057
+     ask -0.04(0.07) sd 0.23(0.06) never 0.84(0.02) width 0.36(0.08) top 1.00(-) d0 -1.69(0.11) d1 -3.00(-) d2 -2.85(0.20) d3 1.52(0.08) d4 -0.25(0.06) j 1.60(0.07) | misfit 452 of 247, plays 5438
+2024: ask -0.151 | error over the plays 0.159, the seasons nan, 2 ft -0.072 +0.072
+     ask -0.15(0.16) sd 0.31(0.13) never 0.86(0.03) width 0.80(-) top 1.00(-) d0 -1.54(0.19) d1 -3.00(-) d2 -2.60(0.30) d3 1.64(0.15) d4 -0.13(0.10) j 1.70(0.12) | misfit 259 of 241, plays 1905
+2025: ask -0.000 | error over the plays 0.023, the seasons nan, 2 ft -0.003 +0.029
+     ask -0.00(0.02) sd 0.01(-) never 0.83(0.02) width 0.01(-) top 1.00(-) d0 -1.91(0.19) d1 -2.79(0.34) d2 -3.00(-) d3 1.64(0.14) d4 -0.26(0.09) j 1.54(0.10) | misfit 187 of 241, plays 1844
+2026: ask -0.039 | error over the plays 0.125, the seasons nan, 2 ft -0.059 +0.062
+     ask -0.04(0.12) sd 0.22(0.11) never 0.84(0.03) width 0.43(0.17) top 1.00(-) d0 -1.50(0.15) d1 -3.00(-) d2 -2.55(0.35) d3 1.10(0.13) d4 -0.30(0.09) j 1.34(0.12) | misfit 187 of 241, plays 1689
+639's count (relays and rundowns as throws): ask 0.137 | error over the plays 0.070, the seasons nan, 2 ft -0.042 -0.115
+     ask 0.14(0.07) sd 0.29(0.05) never 0.71(0.03) width 0.27(0.05) top 1.00(-) d0 -1.69(0.11) d1 -3.00(-) d2 -2.88(0.20) d3 1.53(0.08) d4 -0.26(0.06) j 1.62(0.07) | misfit 509 of 247, plays 5438
+33 of 100 infield hits he moved up on, hiding a throw at him (125): ask 1.913 | error over the plays 0.249, the seasons nan, 2 ft -0.070 +0.070
+     ask 1.91(0.25) sd 1.50(-) never 0.01(0.28) width 0.80(-) top 0.95(0.05) d0 -1.67(0.11) d1 -3.00(-) d2 -2.81(0.20) d3 1.51(0.08) d4 -0.24(0.06) j 1.59(0.07) | misfit 468 of 247, plays 5438
+100 of 100 infield hits he moved up on, hiding a throw at him (387): ask 0.580 | error over the plays 0.204, the seasons nan, 2 ft -0.080 +0.085
+     ask 0.58(0.20) sd 1.50(-) never 0.46(0.08) width 0.46(0.08) top 0.58(0.04) d0 -1.68(0.11) d1 -3.00(-) d2 -2.83(0.20) d3 1.52(0.08) d4 -0.25(0.06) j 1.59(0.07) | misfit 598 of 247, plays 5438
+how sure he must be by who has it (d0 pitcher, d1 first, d2 second, d3 third, d4 short) and his error j are the fit's own, above
+
+THE WORST CELLS of the fit: who, band, plays, what is, what the fit says (held, went, thrown at safe, out)
+   short 13 119 [39.5 50.4  0.8  9.2] [39.9 56.8  1.7  1.6]
+   short 11 82 [31.7 62.2  0.   6.1] [36.4 61.7  1.1  0.8]
+   short 16 130 [54.6 34.6  0.  10.8] [48.5 45.1  2.2  4.1]
+   short 6 59 [33.9 61.   0.   5.1] [29.1 70.5  0.3  0.1]
+   third 9 92 [77.2 19.6  0.   3.3] [73.4 26.1  0.2  0.2]
+   short 12 89 [42.7 51.7  0.   5.6] [38.7 58.5  1.4  1.3]
+   short 14 122 [46.7 46.7  0.   6.6] [42.2 53.6  2.   2.2]
+   third 19 14 [64.3 28.6  0.   7.1] [92.2  6.6  0.2  1.1]
