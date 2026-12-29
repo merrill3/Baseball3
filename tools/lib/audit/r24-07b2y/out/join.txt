@@ -1,0 +1,5 @@
+throwShort 0.9
+our ball's time on the ground, fitted on 154154 of our plays: left over 0.129 s; by exit speed [-0.106, -0.031, -0.007, 0.01, 0.023, 0.028]
+joined, of 100: {'first air': 67.0, 'first ground': 64.0, 'hit air': 17.0, 'hit ground': 48.0, 'no error air': 52.0, 'no error ground': 55.0, 'out air': 64.0, 'out ground': 64.0}
+Savant's own error mark on plays whose first out an error lost: 1.00; on the rest 0.0001
+179711
