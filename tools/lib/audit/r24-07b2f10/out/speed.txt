@@ -1,0 +1,39 @@
+low balls 154131: tracked 87.7 of 100, by the written place 5.0, pitcher and catcher 7.3
+MLB balls whose batter has no sprint speed that year: 0.2 of 100, left out
+== MLB: thirds by speed, mean 25.8 27.4 28.8, of 1,000 low balls
+  all           an out 733 713 688 (2.1), fast less slow -45.0 | infield hit 44 61 78 (1.2), fast less slow +33.5 | infield error 19 23 26 (0.7), fast less slow +6.2 | an outfielder's 201 202 206 (1.8), fast less slow +5.5
+  0 to 10 ft    an out 852 830 810 (2.7), fast less slow -41.8 | infield hit 35 49 61 (1.7), fast less slow +26.2 | infield error 20 26 29 (1.2), fast less slow +9.4 | an outfielder's 91 93 97 (2.0), fast less slow +6.1
+  10 ft up      an out 646 628 600 (2.9), fast less slow -46.2 | infield hit 51 70 90 (1.7), fast less slow +38.7 | infield error 19 20 23 (0.9), fast less slow +4.0 | an outfielder's 282 281 285 (2.7), fast less slow +3.8
+  under 80 mph  an out 879 848 813 (3.2), fast less slow -65.5 | infield hit 69 96 127 (2.8), fast less slow +57.9 | infield error 22 27 29 (1.4), fast less slow +6.9 | an outfielder's 26 27 28 (1.4), fast less slow +1.5
+  80 to 98 mph  an out 763 745 721 (3.2), fast less slow -41.4 | infield hit 37 52 66 (1.8), fast less slow +29.1 | infield error 21 24 28 (1.2), fast less slow +6.3 | an outfielder's 177 177 183 (2.7), fast less slow +5.9
+  98 up         an out 568 554 537 (4.0), fast less slow -31.6 | infield hit 32 41 49 (1.7), fast less slow +17.5 | infield error 14 17 20 (1.1), fast less slow +5.5 | an outfielder's 385 387 393 (3.9), fast less slow +8.4
+== MLB 2024: thirds by speed, mean 25.8 27.4 28.8, of 1,000 low balls
+  all           an out 732 713 685 (3.5), fast less slow -47.4 | infield hit 46 59 78 (2.0), fast less slow +32.3 | infield error 18 24 27 (1.2), fast less slow +8.8 | an outfielder's 202 203 209 (3.1), fast less slow +6.8
+  0 to 10 ft    an out 855 825 808 (4.6), fast less slow -46.2 | infield hit 37 48 61 (2.8), fast less slow +23.7 | infield error 19 28 30 (2.0), fast less slow +10.6 | an outfielder's 87 97 100 (3.6), fast less slow +12.6
+  10 ft up      an out 642 630 594 (4.9), fast less slow -48.2 | infield hit 52 67 91 (2.9), fast less slow +38.9 | infield error 18 21 25 (1.6), fast less slow +7.4 | an outfielder's 286 280 288 (4.6), fast less slow +2.1
+  under 80 mph  an out 878 851 817 (5.4), fast less slow -61.3 | infield hit 70 93 124 (4.6), fast less slow +54.6 | infield error 22 27 30 (2.4), fast less slow +8.3 | an outfielder's 27 26 28 (2.4), fast less slow +0.3
+  80 to 98 mph  an out 760 745 712 (5.4), fast less slow -48.6 | infield hit 39 49 68 (3.0), fast less slow +29.4 | infield error 19 26 31 (2.1), fast less slow +12.6 | an outfielder's 180 177 187 (4.7), fast less slow +6.6
+  98 up         an out 567 549 534 (7.0), fast less slow -33.5 | infield hit 34 41 50 (3.0), fast less slow +16.3 | infield error 15 18 20 (1.9), fast less slow +4.4 | an outfielder's 383 391 396 (6.8), fast less slow +12.8
+== MLB 2025: thirds by speed, mean 25.9 27.4 28.8, of 1,000 low balls
+  all           an out 731 716 696 (3.5), fast less slow -35.3 | infield hit 45 62 77 (2.0), fast less slow +31.8 | infield error 22 20 23 (1.1), fast less slow +1.2 | an outfielder's 200 200 202 (3.1), fast less slow +2.3
+  0 to 10 ft    an out 842 833 815 (4.6), fast less slow -26.7 | infield hit 37 51 57 (2.8), fast less slow +20.4 | infield error 22 23 28 (2.0), fast less slow +6.8 | an outfielder's 97 92 96 (3.5), fast less slow -0.9
+  10 ft up      an out 647 630 610 (5.0), fast less slow -37.7 | infield hit 51 71 90 (2.9), fast less slow +39.1 | infield error 21 19 19 (1.5), fast less slow -2.0 | an outfielder's 279 278 279 (4.6), fast less slow +0.7
+  under 80 mph  an out 872 848 815 (5.6), fast less slow -56.9 | infield hit 70 93 129 (4.8), fast less slow +58.3 | infield error 26 25 26 (2.4), fast less slow -0.4 | an outfielder's 27 31 27 (2.5), fast less slow -0.1
+  80 to 98 mph  an out 761 748 733 (5.5), fast less slow -27.3 | infield hit 37 54 64 (3.0), fast less slow +26.5 | infield error 24 21 22 (1.9), fast less slow -2.0 | an outfielder's 176 175 179 (4.8), fast less slow +2.5
+  98 up         an out 570 559 544 (6.7), fast less slow -26.4 | infield hit 32 44 47 (2.9), fast less slow +15.3 | infield error 14 15 20 (1.9), fast less slow +6.7 | an outfielder's 383 381 387 (6.5), fast less slow +4.1
+== MLB 2026: thirds by speed, mean 25.8 27.4 28.8, of 1,000 low balls
+  all           an out 737 711 687 (3.6), fast less slow -49.3 | infield hit 43 60 78 (2.1), fast less slow +35.2 | infield error 19 23 27 (1.2), fast less slow +7.7 | an outfielder's 200 204 206 (3.2), fast less slow +6.0
+  0 to 10 ft    an out 859 831 810 (4.7), fast less slow -49.0 | infield hit 32 46 64 (2.9), fast less slow +32.7 | infield error 21 28 30 (2.0), fast less slow +9.2 | an outfielder's 87 93 93 (3.5), fast less slow +6.4
+  10 ft up      an out 649 624 599 (5.0), fast less slow -49.7 | infield hit 51 71 88 (2.9), fast less slow +37.5 | infield error 18 19 24 (1.6), fast less slow +6.4 | an outfielder's 281 284 287 (4.7), fast less slow +5.7
+  under 80 mph  an out 884 846 809 (5.6), fast less slow -74.7 | infield hit 68 99 126 (4.7), fast less slow +58.1 | infield error 19 29 31 (2.5), fast less slow +11.4 | an outfielder's 24 24 29 (2.4), fast less slow +4.5
+  80 to 98 mph  an out 766 745 719 (5.4), fast less slow -46.7 | infield hit 35 51 67 (3.0), fast less slow +31.3 | infield error 22 23 29 (2.0), fast less slow +7.0 | an outfielder's 175 179 183 (4.7), fast less slow +8.0
+  98 up         an out 570 550 539 (7.0), fast less slow -30.3 | infield hit 30 39 50 (3.0), fast less slow +20.0 | infield error 14 18 19 (1.9), fast less slow +5.2 | an outfielder's 386 393 391 (6.9), fast less slow +4.9
+  MLB (written place, its own error 10 ft or so): picked up by first to short past the dirt 86.1 of 1,000 low balls; of 100 of them an out 85, a hit 12; by thirds of batters, an out 88 84 81
+== hbfw: thirds by speed, mean 26.2 27.6 28.8, of 1,000 low balls
+  all           an out 723 717 712 (1.8), fast less slow -10.3 | infield hit 62 67 73 (1.0), fast less slow +10.4 | infield error 17 17 17 (0.5), fast less slow +0.2 | an outfielder's 198 198 198 (1.6), fast less slow -0.3
+  0 to 10 ft    an out 810 804 802 (2.5), fast less slow -7.7 | infield hit 45 52 55 (1.4), fast less slow +10.3 | infield error 18 18 19 (0.8), fast less slow +0.3 | an outfielder's 127 126 124 (2.1), fast less slow -2.9
+  10 ft up      an out 664 659 653 (2.5), fast less slow -11.2 | infield hit 75 79 85 (1.4), fast less slow +10.1 | infield error 16 16 16 (0.6), fast less slow +0.1 | an outfielder's 245 246 246 (2.2), fast less slow +0.9
+  under 80 mph  an out 876 866 852 (2.6), fast less slow -23.7 | infield hit 86 95 109 (2.3), fast less slow +23.5 | infield error 20 21 21 (1.1), fast less slow +1.1 | an outfielder's 19 19 18 (1.0), fast less slow -0.9
+  80 to 98 mph  an out 753 742 744 (2.7), fast less slow -9.0 | infield hit 60 66 67 (1.5), fast less slow +7.2 | infield error 18 17 17 (0.8), fast less slow -1.4 | an outfielder's 170 175 173 (2.3), fast less slow +3.2
+  98 up         an out 550 556 550 (3.6), fast less slow -0.2 | infield hit 45 46 48 (1.5), fast less slow +2.9 | infield error 13 13 14 (0.8), fast less slow +1.6 | an outfielder's 393 386 389 (3.5), fast less slow -4.2
+  hbfw: picked up by first to short past the dirt 34.1 of 1,000 low balls; of 100 of them an out 51, a hit 46; by thirds of batters, an out 53 53 48

@@ -35066,6 +35066,21 @@ Files: `tools/lib/audit/r24-07b2g10/` (`plan.md`; `bat10.py`, `lead10.py`, `part
 | 10 to 15 | +1.7 -.5 -1.3 | +.4 -.1 -.3 | +2.4 +.4 -2.8 | +1.3 -.2 -1.2 |
 | 15 up | +4.2 +.7 **-4.9** | +4.5 +.4 -4.9 | +5.3 +1.8 -7.1 | +4.5 +.9 -5.4 |
 - MLB's own shares, all speeds: 85 7 7; 85 8 8; 80 8 12; 71 9 20; 58 10 32. Under 80 mph the near bands are level on balls through (0 to .3) and ours makes 2 more outs. By year in `out/bands-like.txt`. *(By speed the errors are .5 to .7.)*
+- **A column added after the report, asked for by the architect (652's fact): the same ends by the batter's speed** (`speed10.py`, `out/speed.txt`). *Thirds of the balls by speed, every group on MLB's one mix of side, first held, exit speed and launch; feet from the man not evened out. Middle speeds MLB 25.8 27.4 28.8 ft/s, ours (`hbfw`) 26.2 27.6 28.8. Of 1,000; slow, middle, fast; errors 1 to 4.*
+
+| | MLB: out | infield hit | error | outfielder's | Ours: out | infield hit | error | outfielder's |
+|---|---|---|---|---|---|---|---|---|
+| All | 733 713 688 | 44 61 78 | 19 23 26 | 201 202 206 | 723 717 712 | 62 67 73 | 17 17 17 | 198 198 198 |
+| 0 to 10 ft from the man | 852 830 810 | 35 49 61 | 20 26 29 | 91 93 97 | 810 804 802 | 45 52 55 | 18 18 19 | 127 126 124 |
+| 10 ft up | 646 628 600 | 51 70 90 | 19 20 23 | 282 281 285 | 664 659 653 | 75 79 85 | 16 16 16 | 245 246 246 |
+| 98 mph up | 568 554 537 | 32 41 49 | 14 17 20 | 385 387 393 | 550 556 550 | 45 46 48 | 13 13 14 | 393 386 389 |
+  - 🚩 **Our extra infield hits are the slow batters':** +18 of 1,000 for the slow third, +6 for the middle, -5 for the fast. So "+6.3 infield hits" above is an average of two faults, 652's flat slope and a level.
+  - **Balls through don't go by the batter in either** (MLB fast less slow +5.5, error 2.6; ours 0): the reach's level isn't touched by this.
+  - *Check:* MLB's infield hits rise 1.1 of 100 a ft/s here, 1.08 in 652; ours .4, 652's played seasons .35.
+- **A reached ball that still became an out:**
+  - *Off another man's glove, the infield ending with it:* MLB about **32 of 100** (3.9 outs to 8.1 hits; plain outs at first only, so a floor), ours **73**.
+  - 🚩 *Picked up by first, second, third or short past the dirt* (95 ft from the rubber): MLB **86 of 1,000 low balls, 85 of 100 of them outs;** ours **34, and 51 of 100.** By batter speed, outs MLB 88 84 81, ours 53 53 48. *MLB's place is the written one, some 10 ft loose, so its 86 may be too many; "past the dirt" is my line (Claude's default).* It fits 652's "our men take a ball about 11 ft too near home, and nobody throws from past the infield".
+- *How:* 651's recorder never held the batter's speed (its column is -1 on every row), so `hbfw`'s 631 to 634 were replayed with it in `rec654.js`; all four came back the same to the byte. No new seeds.
 
 ### 5. The three pairs, sized together
 **Who ended with it, all three ends** (ours less MLB's, of 1,000; the direction ruler)
@@ -35149,3 +35164,8 @@ Files: `tools/lib/audit/r24-07b2g10/` (`plan.md`; `bat10.py`, `lead10.py`, `part
 ### 654b. Step 7b2u dispatched (paper: the steal, as MLB tries it and as ours does; four parts; report 658), with what I expect (the architect, Dec 29, 2026)
 - **Told, for 658:** our tries of second are short in every fifth of speed, 3 in 5 (*overturned if the slowest fifth tries as often as MLB's*); MLB's tries fall by more than half when four or more behind and ours don't move, 4 in 5; our caught-at-third surplus comes from too many tries of third and not from a worse safe rate, 3 in 5; a runner's tries beyond his speed last a year on at .5 or more, 1 in 2.
 - Running: 657 (the runner behind the throw), 650 (the errors' candidate), 658. No engine build in `js/`. Outside: 23 and 24 with the owner; 25 written and held.
+
+### 654c. The added column of 654 merged (the ends by the batter's speed; the architect, Dec 29, 2026)
+- **Our 6.3 extra infield hits of 1,000 are two faults in one number: +18 for the slow third of batters, +6 for the middle, -5 for the fast** (MLB 44 61 78; ours 62 67 73). It agrees with 652 from another reader (MLB's slope 1.1 of 100 a ft/s here, 1.08 there). Balls through don't follow the batter on either side, so the reach's level stands.
+- **A ball picked up past the dirt: MLB 86 of 1,000 low balls and 85 of 100 of them outs; ours 34, and 51 of 100.** *MLB's place is a written mark, about 10 ft loose.* With "ours take the ball 11 ft nearer home and nobody throws from past the infield" (652), this is one more part of the ground ball's plan: **depth, and the throw from deep.**
+- Merged with one file taken whole from the session's branch (`rec654.js`, a conflict with its own earlier version). Nothing in `js/`. Not checked by me beyond its agreement with 652.
