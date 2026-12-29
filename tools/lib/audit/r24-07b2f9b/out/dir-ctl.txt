@@ -1,0 +1,2 @@
+  late less hbfw, exact: +4.4 (1.0) of 1,000
+  late less hbfw, squares: +4.4 (1.1) of 1,000

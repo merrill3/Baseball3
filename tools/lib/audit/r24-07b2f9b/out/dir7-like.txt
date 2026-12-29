@@ -1,0 +1,15 @@
+low balls 154131: tracked 87.7 of 100, by the written place 5.0, pitcher and catcher 7.3
+like
+  every low ball, launch under 10                MLB 193.2, less MLB's -2.3 (over balls 1.0; over seasons 0.9) | -3.5 -0.5 -2.8
+  ... without the pitcher's and catcher's        MLB 208.4, less MLB's -2.8 (over balls 1.0; over seasons 1.0) | -4.1 -1.0 -3.3
+  every low ball, launch under 7                 MLB 158.8, less MLB's -4.4 (over balls 1.0; over seasons 1.2) | -6.1 -2.0 -5.1
+  ... without the pitcher's and catcher's        MLB 172.6, less MLB's -5.4 (over balls 1.0; over seasons 1.3) | -7.3 -2.8 -6.2
+  every low ball, first not held                 MLB 185.3, less MLB's -1.6 (over balls 1.1; over seasons 0.7) | -2.1 -0.3 -2.5
+  every low ball, first held                     MLB 221.7, less MLB's -4.7 (over balls 2.6; over seasons 2.2) | -8.8 -1.4 -3.9
+  right-handers                                  MLB 191.7, less MLB's -1.6 (over balls 1.0; over seasons 1.3) | -2.5 +0.9 -3.4
+  left-handers                                   MLB 195.0, less MLB's -3.1 (over balls 1.6; over seasons 0.9) | -4.9 -2.4 -2.2
+  0 to 80 mph                                    MLB 25.0, less MLB's -7.6 (over balls 0.8; over seasons 0.1) | -7.3 -7.7 -7.7
+  80 to 90 mph                                   MLB 110.4, less MLB's -3.7 (over balls 2.1; over seasons 1.0) | -5.6 -2.4 -3.1
+  90 to 98 mph                                   MLB 220.3, less MLB's -7.3 (over balls 3.3; over seasons 1.4) | -9.9 -4.9 -7.2
+  98 to 140 mph                                  MLB 371.4, less MLB's +6.6 (over balls 2.9; over seasons 1.3) | +5.5 +9.1 +4.8
+  where it lies, of 1,000 low balls, by direction (tens of degrees from -45; + right): R +2.6 -0.8 +1.6 -0.1 -2.9 +0.4 -0.9 -0.2 -0.4 | L -0.3 -0.0 -1.6 +0.0 -1.5 -1.4 +3.1 -2.7 +2.7

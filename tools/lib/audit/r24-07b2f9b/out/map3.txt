@@ -1,0 +1,29 @@
+the grid: every value of starts and points less 8, over 15, whole: {'sx': np.float64(99.99), 'sy': np.float64(36.26), 'ix': np.float64(100.0), 'iy': np.float64(0.0)} | x values [np.int64(-112), np.int64(-97), np.int64(-82), np.int64(-67), np.int64(-52), np.int64(-37), np.int64(-22), np.int64(-7)] y values [np.int64(52), np.int64(67), np.int64(82), np.int64(97), np.int64(112), np.int64(127), np.int64(142), np.int64(157)]
+outfield catches: 2024-25 n 54876, 2026 n 27712
+  to our cell middles (ix+7, iy-6.5): 2024-25 shift -0.4 +0.2 ft, scales 1.0093 1.0065 (2.397 2.390 ft a unit), turn +0.02 degrees
+  2026 alone shift -0.4 -0.1 ft, scales 1.0097 1.0073 (2.398 2.392 ft a unit), turn +0.01 degrees
+  to the numbers as given (ix, iy): shift -7.4 +6.7 ft, scales 1.0093 1.0065 (2.397 2.390 ft a unit), turn +0.02 degrees
+  left over 2024-25, ft: x -0.35 sd 7.4, y +0.51 sd 7.8 | by x (left, middle, right): -1.1 +0.2; -0.3 +0.7; +0.3 +0.5;
+  left over 2026, ft: x -0.39 sd 7.5, y +0.50 sd 8.1 | by x (left, middle, right): -1.2 +0.2; -0.3 +0.8; +0.3 +0.4;
+  park maps, 10th to 90th: shift x -0.9 +0.0, y -0.7 +1.1, scales 1.008 1.011; 1.003 1.010, turn -0.05 +0.11
+the infield: written less tracked, degrees: as written | the outfield map laid on | each park's own map (error; 2026 alone for the map) | feet left, x y
+  outs    3B v R n  20757  +3.5 | +3.3 | +3.3 (0.03; +3.6) | +8.2 -1.7
+  outs    3B v L n   3327  -0.1 | -0.3 | -0.3 (0.08; -0.2) | +1.2 -5.8
+  outs    SS v R n  22336  +0.5 | +0.4 | +0.4 (0.03; +0.4) | +3.0 -7.3
+  outs    SS v L n   7857  -1.6 | -1.8 | -1.8 (0.05; -1.9) | -3.3 -6.8
+  outs    2B v R n  10081  +5.9 | +5.8 | +5.7 (0.06; +5.6) | +12.4 -9.2
+  outs    2B v L n  19559  +3.6 | +3.5 | +3.5 (0.03; +3.4) | +6.0 -8.3
+  outs    1B v R n   2768  +2.0 | +1.9 | +1.9 (0.09; +1.7) | +5.5 +1.1
+  outs    1B v L n  14389  -0.1 | -0.3 | -0.3 (0.04; -0.2) | +1.2 +1.7
+  through 3B v R n   4505  +1.0 | +0.9 | +0.9 (0.06; +0.9) | -66.1 +105.0
+  through 3B v L n   2280  -0.9 | -1.0 | -1.0 (0.09; -1.2) | -55.1 +101.7
+  through SS v R n   3567  +0.9 | +0.7 | +0.7 (0.07; +0.7) | -18.7 +97.9
+  through SS v L n   2356  +0.4 | +0.3 | +0.3 (0.08; +0.1) | +2.0 +101.6
+  through 2B v R n   3339  +2.6 | +2.5 | +2.5 (0.07; +2.4) | +15.6 +98.5
+  through 2B v L n   3214  +2.4 | +2.3 | +2.3 (0.08; +2.0) | +35.7 +96.0
+  through 1B v R n   2939  +4.2 | +4.2 | +4.2 (0.09; +4.2) | +73.0 +109.9
+  through 1B v L n   3863  +1.6 | +1.6 | +1.6 (0.06; +1.4) | +79.5 +108.8
+  outs, all: root mean square of the difference: written 5.54, mapped 5.50, by park 5.53
+  through, all: root mean square of the difference: written 4.67, mapped 4.68, by park 4.75
+  how much of a ball's distance from the infielder's usual spot the written place keeps, by tracked (slope of its direction on tracked, outs; the square's blur put right): 3B 0.74 SS 0.84 2B 0.85 1B 0.70
+  how much of a ball's distance from the infielder's usual spot the mapped place keeps, by tracked (slope of its direction on tracked, outs; the square's blur put right): 3B 0.74 SS 0.84 2B 0.86 1B 0.70

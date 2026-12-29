@@ -1,0 +1,8 @@
+  control outs         planted 0.0, written drawn in by 0 of 100: tracked read 1.78 (0.05), true 1.95 | written read 3.97, true 4.00
+  control outs         planted 2.5, written drawn in by 0 of 100: tracked read 3.10 (0.05), true 3.18 | written read 3.99, true 4.00
+  control outs         planted 0.0, written drawn in by 30 of 100: tracked read 1.63 (0.17), true 1.97 | written read 4.02, true 4.00
+  control outs         planted 2.5, written drawn in by 30 of 100: tracked read 3.15 (0.06), true 3.17 | written read 3.98, true 4.00
+  control hits through planted 0.0, written drawn in by 0 of 100: tracked read 2.00 (0.08), true 2.00 | written read 3.95, true 4.00
+  control hits through planted 2.5, written drawn in by 0 of 100: tracked read 3.11 (0.07), true 3.17 | written read 4.06, true 4.00
+  control hits through planted 0.0, written drawn in by 30 of 100: tracked read 1.80 (0.17), true 2.00 | written read 3.99, true 4.00
+  control hits through planted 2.5, written drawn in by 30 of 100: tracked read 3.19 (0.08), true 3.22 | written read 4.02, true 4.00

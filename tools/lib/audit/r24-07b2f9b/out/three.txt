@@ -1,0 +1,42 @@
+OUTS
+  all                        n  60370 | written-tracked sd 4.51 | tracked error 2.08 (0.06), the square alone 1.88, over it 0.90 | written error 3.85 (0.02) | true spread in a cell 4.64 | met at 136 ft
+  2024                       n  18289 | written-tracked sd 4.51 | tracked error 2.08 (0.09), the square alone 1.89, over it 0.86 | written error 3.86 (0.04) | true spread in a cell 4.59 | met at 136 ft
+  2025                       n  19626 | written-tracked sd 4.50 | tracked error 2.07 (0.09), the square alone 1.88, over it 0.86 | written error 3.83 (0.04) | true spread in a cell 4.64 | met at 136 ft
+  2026                       n  19442 | written-tracked sd 4.48 | tracked error 2.06 (0.08), the square alone 1.87, over it 0.87 | written error 3.83 (0.04) | true spread in a cell 4.61 | met at 136 ft
+  3B v R                     n  10919 | written-tracked sd 4.48 | tracked error 2.43 (0.08), the square alone 2.11, over it 1.19 | written error 3.76 (0.05) | true spread in a cell 3.55 | met at 119 ft
+  3B v L                     n   1741 | written-tracked sd 4.49 | tracked error 1.08 (1.05), the square alone 2.10, over it -1.79 | written error 3.87 (0.11) | true spread in a cell 5.55 | met at 121 ft
+  SS v R                     n  14453 | written-tracked sd 3.99 | tracked error 1.92 (0.11), the square alone 1.73, over it 0.82 | written error 3.27 (0.04) | true spread in a cell 4.96 | met at 144 ft
+  SS v L                     n   5083 | written-tracked sd 4.55 | tracked error 1.57 (0.18), the square alone 1.69, over it -0.63 | written error 4.13 (0.11) | true spread in a cell 4.99 | met at 148 ft
+  2B v R                     n   6337 | written-tracked sd 5.64 | tracked error 1.84 (0.15), the square alone 1.66, over it 0.80 | written error 5.18 (0.09) | true spread in a cell 5.37 | met at 150 ft
+  2B v L                     n  12684 | written-tracked sd 4.52 | tracked error 1.79 (0.13), the square alone 1.72, over it 0.51 | written error 3.95 (0.04) | true spread in a cell 5.09 | met at 145 ft
+  1B v R                     n   1291 | written-tracked sd 4.86 | tracked error 3.06 (0.39), the square alone 2.26, over it 2.06 | written error 3.56 (0.18) | true spread in a cell 4.28 | met at 110 ft
+  1B v L                     n   7862 | written-tracked sd 4.33 | tracked error 2.66 (0.08), the square alone 2.18, over it 1.53 | written error 3.34 (0.06) | true spread in a cell 3.39 | met at 117 ft
+  met at 60 to 100 ft        n   1647 | written-tracked sd 5.35 | tracked error 3.68 (0.23), the square alone 2.77, over it 2.42 | written error 3.65 (0.10) | true spread in a cell 3.61 | met at 90 ft
+  met at 100 to 120 ft       n   7721 | written-tracked sd 4.20 | tracked error 2.12 (0.12), the square alone 2.19, over it -0.52 | written error 3.49 (0.09) | true spread in a cell 2.24 | met at 114 ft
+  met at 120 to 140 ft       n  17712 | written-tracked sd 4.42 | tracked error 1.95 (0.12), the square alone 1.91, over it 0.39 | written error 3.68 (0.05) | true spread in a cell 4.71 | met at 131 ft
+  met at 140 to 160 ft       n  29807 | written-tracked sd 4.44 | tracked error 1.81 (0.07), the square alone 1.67, over it 0.70 | written error 3.93 (0.04) | true spread in a cell 4.83 | met at 149 ft
+  met at 160 to 200 ft       n   412 too few
+  75 to 85 mph               n  12769 | written-tracked sd 4.63 | tracked error 2.10 (0.55), the square alone 1.93, over it 0.82 | written error 3.84 (0.07) | true spread in a cell 5.30 | met at 132 ft
+  85 to 95 mph               n  18495 | written-tracked sd 4.52 | tracked error 2.16 (0.08), the square alone 1.91, over it 1.00 | written error 3.81 (0.04) | true spread in a cell 4.81 | met at 135 ft
+  95 to 130 mph              n  29106 | written-tracked sd 4.45 | tracked error 2.03 (0.05), the square alone 1.85, over it 0.84 | written error 3.87 (0.03) | true spread in a cell 4.20 | met at 138 ft
+HITS THROUGH
+  all                        n  22456 | written-tracked sd 4.09 | tracked error 1.81 (0.09), the square alone 1.98, over it -0.81 | written error 3.56 (0.05) | true spread in a cell 7.38 | met at 131 ft
+  2024                       n   5895 | written-tracked sd 4.03 | tracked error 1.83 (0.13), the square alone 1.99, over it -0.79 | written error 3.48 (0.09) | true spread in a cell 7.08 | met at 131 ft
+  2025                       n   6317 | written-tracked sd 4.14 | tracked error 1.92 (0.13), the square alone 1.97, over it -0.45 | written error 3.57 (0.09) | true spread in a cell 7.03 | met at 131 ft
+  2026                       n   6255 | written-tracked sd 3.97 | tracked error 1.71 (0.12), the square alone 2.00, over it -1.03 | written error 3.52 (0.07) | true spread in a cell 7.25 | met at 131 ft
+  3B v R                     n   4180 | written-tracked sd 4.16 | tracked error 2.09 (0.13), the square alone 2.12, over it -0.35 | written error 3.57 (0.09) | true spread in a cell 6.29 | met at 119 ft
+  3B v L                     n   1610 | written-tracked sd 4.20 | tracked error 2.68 (1.30), the square alone 2.28, over it 1.41 | written error 3.21 (2.30) | true spread in a cell 9.46 | met at 117 ft
+  SS v R                     n   3173 | written-tracked sd 3.87 | tracked error 1.62 (0.19), the square alone 1.67, over it -0.40 | written error 3.46 (0.13) | true spread in a cell 7.34 | met at 148 ft
+  SS v L                     n   2042 | written-tracked sd 3.72 | tracked error 1.20 (0.36), the square alone 1.67, over it -1.16 | written error 3.47 (0.15) | true spread in a cell 7.77 | met at 151 ft
+  2B v R                     n   2830 | written-tracked sd 3.81 | tracked error 1.30 (0.22), the square alone 1.66, over it -1.04 | written error 3.37 (0.12) | true spread in a cell 8.87 | met at 151 ft
+  2B v L                     n   2850 | written-tracked sd 4.34 | tracked error 1.61 (0.18), the square alone 1.69, over it -0.51 | written error 4.01 (0.10) | true spread in a cell 7.30 | met at 148 ft
+  1B v R                     n   2400 | written-tracked sd 4.72 | tracked error 1.18 (0.77), the square alone 2.34, over it -2.02 | written error 4.14 (0.16) | true spread in a cell 8.12 | met at 107 ft
+  1B v L                     n   3371 | written-tracked sd 3.88 | tracked error 2.25 (0.12), the square alone 2.28, over it -0.39 | written error 3.09 (0.08) | true spread in a cell 5.03 | met at 112 ft
+  met at 60 to 100 ft        n   1368 | written-tracked sd 4.45 | tracked error 2.68 (0.20), the square alone 2.75, over it -0.63 | written error 3.49 (0.16) | true spread in a cell 4.27 | met at 89 ft
+  met at 100 to 120 ft       n   2624 | written-tracked sd 4.38 | tracked error 1.62 (0.34), the square alone 2.20, over it -1.50 | written error 3.87 (0.15) | true spread in a cell 8.05 | met at 111 ft
+  met at 120 to 140 ft       n   5715 | written-tracked sd 3.84 | tracked error 1.68 (0.13), the square alone 1.96, over it -1.00 | written error 3.36 (0.08) | true spread in a cell 6.26 | met at 127 ft
+  met at 140 to 160 ft       n   9337 | written-tracked sd 3.88 | tracked error 1.44 (0.11), the square alone 1.62, over it -0.74 | written error 3.51 (0.07) | true spread in a cell 7.75 | met at 151 ft
+  met at 160 to 200 ft       n   221 too few
+  75 to 85 mph               n    579 | written-tracked sd 4.43 | tracked error 2.46 (0.50), the square alone 2.16, over it 1.18 | written error 3.32 (0.36) | true spread in a cell 7.83 | met at 121 ft
+  85 to 95 mph               n   5265 | written-tracked sd 4.15 | tracked error 1.87 (0.24), the square alone 2.04, over it -0.83 | written error 3.53 (0.11) | true spread in a cell 7.78 | met at 127 ft
+  95 to 130 mph              n  16612 | written-tracked sd 4.06 | tracked error 1.76 (0.09), the square alone 1.96, over it -0.85 | written error 3.57 (0.05) | true spread in a cell 7.23 | met at 133 ft

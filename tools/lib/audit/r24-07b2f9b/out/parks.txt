@@ -1,0 +1,62 @@
+spread between the 30 home parks of the mean, degrees: as counted, by chance, true (share of 200 deals below it)
+WRITTEN LESS TRACKED, less its level for infielder, side, result and direction
+  everything                         n 127178 | 2024: 0.53, chance 0.14, true 0.52 (100)  2025: 0.54, chance 0.15, true 0.52 (100)  2026: 0.56, chance 0.15, true 0.55 (100)  all: 0.49, chance 0.09, true 0.48 (100) | r to the next year 0.72 0.72
+  outs and errors                    n 101115 | 2024: 0.58, chance 0.16, true 0.55 (100)  2025: 0.56, chance 0.17, true 0.53 (100)  2026: 0.57, chance 0.16, true 0.55 (100)  all: 0.51, chance 0.09, true 0.50 (100) | r to the next year 0.69 0.69
+  hits through                       n  26063 | 2024: 0.58, chance 0.26, true 0.52 (100)  2025: 0.64, chance 0.25, true 0.58 (100)  2026: 0.65, chance 0.24, true 0.60 (100)  all: 0.56, chance 0.14, true 0.54 (100) | r to the next year 0.74 0.74
+  outs 3B v R                        n  20767 | 2024: 0.93, chance 0.35, true 0.86 (100)  2025: 0.92, chance 0.36, true 0.84 (100)  2026: 0.75, chance 0.37, true 0.66 (100)  all: 0.75, chance 0.21, true 0.72 (100) | r to the next year 0.62 0.66
+  outs 3B v L                        n   3328 | 2024: 1.57, chance 0.84, true 1.33 (100)  2025: 0.99, chance 0.76, true 0.63 (100)  2026: 1.04, chance 0.77, true 0.71 (100)  all: 1.00, chance 0.45, true 0.90 (100) | r to the next year 0.42 0.60
+  outs SS v R                        n  22339 | 2024: 0.78, chance 0.30, true 0.72 (100)  2025: 0.87, chance 0.31, true 0.82 (100)  2026: 0.85, chance 0.31, true 0.80 (100)  all: 0.76, chance 0.17, true 0.74 (100) | r to the next year 0.75 0.76
+  outs SS v L                        n   7865 | 2024: 0.99, chance 0.46, true 0.87 (100)  2025: 0.93, chance 0.45, true 0.82 (100)  2026: 1.01, chance 0.46, true 0.91 (100)  all: 0.87, chance 0.26, true 0.83 (100) | r to the next year 0.66 0.61
+  outs 2B v R                        n  10086 | 2024: 0.87, chance 0.49, true 0.72 (100)  2025: 0.83, chance 0.48, true 0.68 (100)  2026: 0.75, chance 0.48, true 0.58 (100)  all: 0.65, chance 0.28, true 0.59 (100) | r to the next year 0.39 0.45
+  outs 2B v L                        n  19560 | 2024: 1.05, chance 0.35, true 0.99 (100)  2025: 1.10, chance 0.37, true 1.04 (100)  2026: 1.00, chance 0.36, true 0.93 (100)  all: 0.96, chance 0.21, true 0.94 (100) | r to the next year 0.76 0.80
+  outs 1B v R                        n   2769 | 2024: 0.87, chance 0.83, true 0.27 (69)  2025: 1.34, chance 0.84, true 1.05 (100)  2026: 1.15, chance 0.88, true 0.74 (100)  all: 0.85, chance 0.48, true 0.70 (100) | r to the next year 0.30 0.45
+  outs 1B v L                        n  14401 | 2024: 0.99, chance 0.41, true 0.90 (100)  2025: 0.70, chance 0.38, true 0.59 (100)  2026: 0.89, chance 0.37, true 0.82 (100)  all: 0.74, chance 0.22, true 0.70 (100) | r to the next year 0.47 0.59
+AGAINST THE BAT, the same balls (75 mph up, bat read)
+  outs and errors: written less tracked n  60370 | 2024: 0.59, chance 0.20, true 0.56 (100)  2025: 0.58, chance 0.20, true 0.54 (100)  2026: 0.60, chance 0.20, true 0.57 (100)  all: 0.52, chance 0.12, true 0.51 (100) | r to the next year 0.67 0.67
+  outs and errors: tracked less the bat n  60370 | 2024: 0.28, chance 0.19, true 0.21 (100)  2025: 0.35, chance 0.19, true 0.29 (100)  2026: 0.33, chance 0.18, true 0.27 (100)  all: 0.26, chance 0.10, true 0.23 (100) | r to the next year 0.53 0.53
+  outs and errors: written less the bat n  60370 | 2024: 0.58, chance 0.23, true 0.53 (100)  2025: 0.52, chance 0.23, true 0.47 (100)  2026: 0.57, chance 0.22, true 0.52 (100)  all: 0.48, chance 0.13, true 0.46 (100) | r to the next year 0.65 0.67
+  hits through: written less tracked n  23368 | 2024: 0.70, chance 0.28, true 0.64 (100)  2025: 0.73, chance 0.28, true 0.68 (100)  2026: 0.72, chance 0.27, true 0.66 (100)  all: 0.64, chance 0.16, true 0.62 (100) | r to the next year 0.76 0.69
+  hits through: tracked less the bat n  23368 | 2024: 0.44, chance 0.39, true 0.22 (86)  2025: 0.45, chance 0.37, true 0.26 (97)  2026: 0.46, chance 0.37, true 0.27 (95)  all: 0.33, chance 0.22, true 0.25 (100) | r to the next year 0.32 0.34
+  hits through: written less the bat n  23368 | 2024: 0.84, chance 0.45, true 0.72 (100)  2025: 0.84, chance 0.43, true 0.73 (100)  2026: 0.74, chance 0.42, true 0.61 (100)  all: 0.70, chance 0.25, true 0.66 (100) | r to the next year 0.70 0.60
+  all: written less tracked          n  83738 | 2024: 0.56, chance 0.17, true 0.53 (100)  2025: 0.57, chance 0.17, true 0.55 (100)  2026: 0.61, chance 0.17, true 0.58 (100)  all: 0.53, chance 0.10, true 0.52 (100) | r to the next year 0.74 0.71
+  all: tracked less the bat          n  83738 | 2024: 0.26, chance 0.17, true 0.19 (100)  2025: 0.33, chance 0.17, true 0.28 (100)  2026: 0.33, chance 0.17, true 0.28 (100)  all: 0.25, chance 0.10, true 0.23 (100) | r to the next year 0.49 0.57
+  all: written less the bat          n  83738 | 2024: 0.61, chance 0.22, true 0.57 (100)  2025: 0.58, chance 0.22, true 0.54 (100)  2026: 0.59, chance 0.21, true 0.55 (100)  all: 0.52, chance 0.12, true 0.51 (100) | r to the next year 0.71 0.71
+park means over three years: written-less-tracked with written-less-bat r 0.89; with tracked-less-bat r -0.26
+park by park: mean of written less tracked (less its level), sd, balls, 2024 2025 2026, tracked less bat, written less bat
+           mean   std  size  2024  2025  2026    eT    eW
+home_team                                                
+NYY       -0.90  4.74  4014 -1.08 -0.74 -0.87  0.44 -0.46
+CLE       -0.83  4.30  4189 -0.68 -0.89 -0.91 -0.08 -1.01
+SEA       -0.75  4.00  3881 -0.61 -0.92 -0.70  0.02 -0.76
+CWS       -0.70  3.89  4019 -0.73 -0.86 -0.52 -0.03 -0.73
+NYM       -0.68  4.71  4088 -0.85 -0.56 -0.62  0.04 -0.58
+ATL       -0.53  4.37  4262 -0.58 -0.39 -0.63 -0.25 -0.82
+HOU       -0.50  4.60  4118 -0.64 -0.43 -0.40  0.24 -0.32
+ATH       -0.40  4.35  4138  0.19 -0.76 -0.64 -0.02 -0.64
+PIT       -0.36  5.27  4427 -0.02 -0.55 -0.50  0.25 -0.07
+CHC       -0.35  3.80  4180 -0.25 -0.62 -0.19  0.27  0.04
+BOS       -0.27  4.29  4522 -0.19 -0.14 -0.48 -0.32 -0.69
+WSH       -0.09  4.35  4498 -0.41  0.02  0.15 -0.29 -0.54
+STL       -0.08  4.67  4719  0.00 -0.14 -0.09  0.74  0.63
+MIN       -0.04  4.10  3993  0.07  0.13 -0.31  0.38  0.21
+SF        -0.03  4.65  4467 -0.20  0.17 -0.04 -0.18 -0.15
+TB        -0.02  4.42  4238 -0.32  0.27 -0.06 -0.11 -0.05
+MIA        0.18  4.12  4544  0.11 -0.12  0.57 -0.10  0.13
+MIL        0.22  4.06  3999  0.14  0.11  0.42 -0.06  0.16
+KC         0.28  4.43  4406 -0.31  0.83  0.35  0.10  0.57
+LAA        0.28  4.02  4165  0.12  0.49  0.25 -0.29 -0.07
+SD         0.31  4.35  4113  0.55  0.21  0.18 -0.08  0.23
+BAL        0.35  4.22  4184  0.51  0.90 -0.41  0.10  0.43
+DET        0.36  4.67  4096  0.14  0.09  0.86  0.01  0.59
+TEX        0.46  4.58  4075  0.75  0.66 -0.03 -0.22  0.23
+AZ         0.51  4.22  4710  0.56  0.43  0.54  0.11  0.71
+COL        0.55  4.23  4625  0.82  0.30  0.53  0.07  0.73
+LAD        0.67  4.19  4051  0.53  0.72  0.75 -0.20  0.38
+PHI        0.68  4.24  4407  0.79  0.27  0.99 -0.27  0.43
+TOR        0.72  4.43  4183  0.85  0.59  0.73  0.04  0.69
+CIN        0.77  4.19  3867  0.52  0.75  1.07 -0.35  0.45
+mean by infielder and side, outs (degrees; the park spread, 10th to 90th):
+   3B R +3.5 (sd 4.8; 10 25 50 75 90: -2 +0 +3 +6 +10; parks +2.5 to +4.5)  L -0.1 (sd 4.8; 10 25 50 75 90: -6 -3 -0 +3 +6; parks -1.4 to +0.9)
+   SS R +0.5 (sd 4.1; 10 25 50 75 90: -4 -2 +0 +3 +6; parks -0.5 to +1.3)  L -1.6 (sd 4.7; 10 25 50 75 90: -8 -4 -1 +1 +3; parks -2.8 to -0.5)
+   2B R +5.9 (sd 5.8; 10 25 50 75 90: -1 +1 +6 +10 +14; parks +5.0 to +6.8)  L +3.6 (sd 4.7; 10 25 50 75 90: -2 +0 +3 +7 +10; parks +2.3 to +4.9)
+   1B R +2.0 (sd 4.9; 10 25 50 75 90: -4 -1 +2 +5 +9; parks +1.0 to +3.2)  L -0.1 (sd 4.4; 10 25 50 75 90: -6 -3 +0 +3 +5; parks -1.0 to +0.7)

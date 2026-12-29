@@ -1,0 +1,45 @@
+hits through whose list is known: n 76085 (launch to 25)
+by whole launch: n | on no list, on an outfielder's, on an infielder's, of 100
+   -4 n   749    4.4   0.0  95.6 | by kind: ground_ball 745: 4 0 96; line_drive 4: 0 0 100;
+   -3 n   905    3.9   0.0  96.1 | by kind: fly_ball 1: 0 0 100; ground_ball 901: 4 0 96; line_drive 3: 0 0 100;
+   -2 n   983    4.5   0.0  95.5 | by kind: ground_ball 972: 5 0 95; line_drive 11: 0 0 100;
+   -1 n  1124    4.1   0.0  95.9 | by kind: ground_ball 1115: 4 0 96; line_drive 9: 0 0 100;
+    0 n  1223    3.1   0.0  96.9 | by kind: ground_ball 1203: 3 0 97; line_drive 20: 5 0 95;
+    1 n  1456    4.7   0.0  95.3 | by kind: ground_ball 1448: 5 0 95; line_drive 8: 12 0 88;
+    2 n  1538    3.6   0.0  96.4 | by kind: ground_ball 1517: 4 0 96; line_drive 21: 5 0 95;
+    3 n  1726    3.0   0.0  97.0 | by kind: ground_ball 1688: 3 0 97; line_drive 38: 0 0 100;
+    4 n  1891    3.5   0.0  96.5 | by kind: fly_ball 1: 0 0 100; ground_ball 1822: 4 0 96; line_drive 68: 3 0 97;
+    5 n  1986    3.6   0.0  96.4 | by kind: fly_ball 1: 0 0 100; ground_ball 1818: 3 0 97; line_drive 167: 6 0 94;
+    6 n  2155    4.2   0.0  95.8 | by kind: ground_ball 1759: 4 0 96; line_drive 396: 7 0 93;
+    7 n  2199    7.4   0.0  92.6 | by kind: ground_ball 1417: 4 0 96; line_drive 782: 14 0 86;
+    8 n  2548   18.6   0.0  81.4 | by kind: fly_ball 1: 0 0 100; ground_ball 1039: 3 0 97; line_drive 1508: 29 0 71;
+    9 n  2876   41.4   0.1  58.5 | by kind: ground_ball 576: 4 0 96; line_drive 2300: 51 0 49;
+   10 n  3356   59.4   0.4  40.2 | by kind: ground_ball 364: 6 0 94; line_drive 2992: 66 1 34;
+   11 n  3703   71.8   1.4  26.8 | by kind: fly_ball 4: 75 0 25; ground_ball 194: 6 0 94; line_drive 3505: 75 1 23;
+   12 n  4208   76.9   2.9  20.2 | by kind: ground_ball 135: 15 0 85; line_drive 4073: 79 3 18;
+   13 n  4258   77.8   5.9  16.3 | by kind: fly_ball 2: 100 0 0; ground_ball 94: 14 0 86; line_drive 4162: 79 6 15;
+   14 n  4097   76.4   8.7  14.9 | by kind: fly_ball 2: 100 0 0; ground_ball 57: 18 0 82; line_drive 4038: 77 9 14;
+   15 n  3940   74.7  11.4  13.9 | by kind: ground_ball 36: 8 0 92; line_drive 3904: 75 12 13;
+   16 n  3603   72.9  14.3  12.8 | by kind: fly_ball 3: 100 0 0; ground_ball 23: 26 0 74; line_drive 3577: 73 14 12;
+   17 n  3245   68.9  18.9  12.2 | by kind: fly_ball 11: 55 36 9; ground_ball 12: 25 0 75; line_drive 3222: 69 19 12;
+   18 n  3051   67.2  22.3  10.5 | by kind: fly_ball 13: 38 38 23; ground_ball 10: 10 0 90; line_drive 3028: 67 22 10;
+   19 n  2685   66.3  24.6   9.1 | by kind: fly_ball 15: 47 53 0; ground_ball 6: 17 0 83; line_drive 2664: 67 24 9;
+   20 n  2523   62.0  29.2   8.8 | by kind: fly_ball 23: 52 48 0; ground_ball 6: 17 0 83; line_drive 2493: 62 29 9; popup 1: 0 0 100;
+   21 n  2239   59.8  30.8   9.3 | by kind: fly_ball 55: 56 38 5; ground_ball 4: 0 0 100; line_drive 2179: 60 31 9; popup 1: 0 0 100;
+   22 n  1937   57.9  34.0   8.1 | by kind: fly_ball 231: 56 43 1; ground_ball 5: 40 0 60; line_drive 1701: 58 33 9;
+   23 n  1675   55.5  36.7   7.9 | by kind: fly_ball 477: 52 48 0; ground_ball 5: 20 20 60; line_drive 1193: 57 32 11;
+   24 n  1457   52.0  40.2   7.8 | by kind: fly_ball 518: 44 56 0; ground_ball 1: 100 0 0; line_drive 937: 57 31 12; popup 1: 0 100 0;
+   25 n  1165   54.4  38.5   7.0 | by kind: fly_ball 617: 51 45 5; line_drive 543: 59 32 9; popup 5: 0 0 100;
+low hits by launch (rows) and speed 60 70 80 90 95 100 105 110+: on no list, of 100
+   -90 to -20    24(  29)   18(  38)   44(  96)   38( 110)   32( 108)   25( 101)   46(  28)    0(   1)
+   -20 to -10    17(  30)    5(  57)    5( 241)    7( 363)    5( 534)    4( 468)    6( 210)   12(  25)
+   -10 to  -5    11(  19)    4(  45)    6( 249)    4( 408)    4( 631)    2( 681)    3( 358)    3(  63)
+    -5 to   0     3(  35)    8(  99)    5( 447)    4( 596)    3(1094)    5(1252)    3( 780)    2( 149)
+     0 to   2    10(  21)   10(  62)    5( 267)    4( 413)    3( 587)    3( 734)    5( 479)    4( 116)
+     2 to   4    10(  20)    6(  99)    4( 365)    3( 428)    3( 693)    3( 915)    3( 600)    4( 144)
+     4 to   6     8(  25)   11( 139)    1( 478)    4( 516)    2( 758)    3(1067)    4( 717)    8( 177)
+     6 to   8     8(  37)    5( 183)    3( 550)    3( 569)    4( 860)    6(1146)    9( 777)   14( 232)
+     8 to  10     2(  48)    1( 214)    5( 695)   12( 674)   29(1072)   39(1460)   50( 980)   64( 281)
+unlisted at launch under 5: written direction 10 25 50 75 90 [-41. -28.   1.  30.  41.] | listed [-33. -22.   2.  26.  34.] | events {'single': 0.78, 'double': 0.2, 'triple': 0.02} listed {'single': 0.88, 'double': 0.12, 'triple': 0.01, 'home_run': 0.0}
+single, double, triple, of 100 on no list, launch under 5:  {'double': np.float64(9.7), 'home_run': np.float64(0.0), 'single': np.float64(4.1), 'triple': np.float64(11.6)}
+outfield shade / men on, of 100 on no list: {0: np.float64(9.4), 1: np.float64(9.2), 2: np.float64(9.8), 3: np.float64(10.4), 4: np.float64(13.0), 5: np.float64(11.4), 6: np.float64(12.1), 7: np.float64(10.3)} | alignment {'Infield shade': np.float64(8.1), 'Standard': np.float64(9.7), 'Strategic': np.float64(11.8)}
