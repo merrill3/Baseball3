@@ -19,6 +19,7 @@ Read first: `state.md` 651, then `../r24-07b2f7/HANDOFF.md` (the older bench). P
 | Scatter on balls they had | `had.py` | none |
 
 ## 3. Traps
+- 🚩 **Off a glove (651c):** `hit_location` is the first to touch. Read levels with `DEFL=1` (who ended with it); without it the two sides are counted unlike. `defl7.py` first (writes `defl.pkl`). `TOUCH=1` needs seasons from a copy that counts `BALL.quick`'s "gets by" on `B3.PAST` (how: `past7.py`, first line; not `globalThis`, which the engine doesn't share).
 - 🚩 **The list lacks 10 of 100 hits through,** mostly liners at 8 to 10 degrees. Ours must be counted the same way.
 - 🚩 **Scatter on squares:** never compare from the man's start unless both sides are scattered alike.
 - 🚩 **Charging:** no known rule gives MLB's shares; the level from the start moves 5 to 6 on it.

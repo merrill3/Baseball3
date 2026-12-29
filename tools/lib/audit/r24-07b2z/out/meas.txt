@@ -1,0 +1,10 @@
+of one season with the next (a measure's own steadiness), and how many
+  sprint speed       0.91 (976) | seasons known 1835, middle 27.40, sd 1.37
+  age                1.00 (976) | seasons known 1835, middle 27.00, sd 3.68
+  extra-base runs    0.63 (302) | seasons known 667, middle 0.01, sd 0.05
+  steal runs         0.48 (283) | seasons known 642, middle -0.00, sd 0.20
+  lead off first     0.74 (888) | seasons known 1700, middle 10.60, sd 1.03
+  ... its gain       0.71 (888) | seasons known 1700, middle 3.22, sd 0.85
+  lead off second    0.71 (920) | seasons known 1743, middle 13.37, sd 1.12
+  ... its gain       0.82 (920) | seasons known 1743, middle 3.84, sd 0.93
+  times on base      0.64 (976) | seasons known 1835, middle 78.00, sd 68.86
