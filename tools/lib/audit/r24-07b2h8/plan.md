@@ -62,3 +62,15 @@
 - Control: 584's arms tossed again give the sheet's rows back to the rounding (`out/ctl.txt`).
 - MLB, hits of 100 when he has it, under -30 at 30 to 50 mph (2024 2025 2026): catcher 12 9 11, pitcher 14 14 11, third 54 38 52, first 11 9 5. "No push": catcher 1 2 1, pitcher 7 7 8, third 66 64 66.
 - Under "no push" at 30 to 50 mph we are 8.3 hits short: 6.4 by who has it (the third baseman has 9 of 100, MLB's 17), 1.9 by how often. At 60 to 95 mph it is mostly how often, at every fielder.
+
+## Added after part 5's one-at-a-time readings (`out/reach.txt`), before the next toss
+**Got:** under "no push" the catcher needs two things, not one: a later start (.57 s) for his share, a longer pickup (.67 s) for his hits. The pitcher's hits want .27 s of pickup; a later start mends them only by taking his share from him.
+**Next, the two together (`F`):** catcher later and slower to let go, pitcher slower to let go; the catcher's pickup re-read with his start late. Fitted on 2024. The same men on Cross's 11 and 17 mm, to see whether a dead ball and quick men stand in for each other.
+| | I expect |
+|---|---|
+| `F` under "no push": chops' hits under 50 mph | 15 to 17 of 100 against 19: most of the way |
+| ... at 60 to 95 mph under -45 | still 4 to 8 short: not the catcher's or pitcher's |
+| The third baseman's share at 30 to 50 mph with `F` | 12 to 14 of 100 (9 without, MLB 17) |
+| 17 mm with `F` | too few for the catcher (under 12 of 100 at 40 mph) |
+
+**Part 6, how:** first bounce only, balls under -30; `F` under all; the share kept up at .33 .37 .41 .45 .50, by the downward speed of the first landing (under 55, 55 to 70, 70 to 85, 85 up, ft/s). In each band the share that gives MLB's hits, 2024; a straight line through them; that line tossed and read on 2025 and 2026.

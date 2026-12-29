@@ -5,3 +5,7 @@ A=dict(w0={},wB={},wN=dict(push=0),w11=dict(dent=.212),w17=dict(dent=.328),w45=d
 for n,w in A.items():
     if n!='w0': w['bat']=bat
     json.dump(dict(W,**{'BALL.way':w}),open(H+'/arms/%s.json'%n,'w'))
+# part 5: under "no push" (wN), one man, one thing at a time: his first step later, his legs slower, longer between having it and letting go
+for p in 'CP':
+    for w,V in (('late',(.2,.4,.6,.8,1.)),('pace',(.9,.8,.7,.6,.5)),('pick',(.2,.4,.6,.8,1.))):
+        for v in V: json.dump(dict(W,**{'BALL.way':dict(bat=bat,push=0,man={p:{w:v}})}),open(H+'/arms/N%s%s%d.json'%(p,w,round(10*v)),'w'))
