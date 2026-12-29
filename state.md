@@ -34665,3 +34665,7 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
   2. **7b2f10 (running) is told of point 3,** so its count of what a reached ball becomes can be read by the batter's speed where it costs nothing.
   3. **The ground ball now has four papers that each end "no single lever":** the chop (648), the reach and the glove (651c), who has it and the batter's speed (652), and 654 to come. **When 654 and outside answer 23 are in, I write one plan for the ground ball as a whole** (what is measured, what is missing, what would be built together and how it would be judged), **and bring it to the owner: a new try at the infield in `js/` is theirs to allow.** Nothing more is dispatched on the infield until then, but 654.
   4. Third base's place by the batter's speed and side is measured and ready; it waits for that plan (alone, with `adapt` at .7, it makes third worse).
+
+### 614b. Step 7b2s dispatched (paper: the runner going with the pitch, and what a grounder becomes behind it; report 653), with what I expect (the architect, Dec 29, 2026)
+- **Told, for 653:** MLB's man on first is going on 6 to 12 of 100 balls put in play under two out, 3 in 5; going explains 2 to 4 of the 6.0 too many "a runner only", 1 in 2; it explains all of it, 1 in 10.
+- Three papers run: 655 (the bat's lead), 654 (the infield's level), 653. No engine build. The question on the open row is with the owner (614a).
