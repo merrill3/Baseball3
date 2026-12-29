@@ -1,0 +1,66 @@
+MLB's low balls 151476; off a glove to an outfielder 9.6 of 1,000 (9.8 9.9 9.0); through by the first touch 193.7, by who ended with it 203.2
+== v0 | MLB through, ours; ours less MLB, who ended with it (error): all three years; 2024 2025 2026 || 633's count
+  all                                    100.0 of 100 balls | 199.1 180.2  -18.8 (0.9); -20.4 -18.3 -17.9 || -9.3
+  0 to 80 mph                             28.5 of 100 balls |  25.6  13.6  -12.0 (0.7); -11.4 -13.4 -11.2 || -10.1
+  80 to 90 mph                            18.9 of 100 balls | 118.0  95.2  -22.8 (1.7); -24.0 -20.2 -24.2 || -15.9
+  90 to 98 mph                            22.2 of 100 balls | 234.1 208.2  -25.9 (2.1); -29.8 -25.2 -22.7 || -13.8
+  98 to 140 mph                           30.4 of 100 balls | 387.2 369.5  -17.7 (2.0); -19.7 -16.7 -16.7 || -1.1
+  0 to 2 degrees from the nearest man     20.8 of 100 balls |  67.3  49.8  -17.5 (1.4); -18.0 -17.9 -16.6 || -8.3
+  2 to 4 degrees from the nearest man     19.7 of 100 balls | 100.5  75.3  -25.3 (1.7); -25.8 -28.9 -21.1 || -15.1
+  4 to 6 degrees from the nearest man     18.7 of 100 balls | 172.2 139.7  -32.5 (2.0); -37.6 -30.9 -29.0 || -21.9
+  6 to 8 degrees from the nearest man     17.8 of 100 balls | 255.3 237.7  -17.6 (2.3); -21.5 -13.8 -17.5 || -8.8
+  8 to 45 degrees from the nearest man    23.0 of 100 balls | 385.3 381.2   -4.1 (2.1); -2.8 -2.2 -7.4 || +5.0
+  nearest: third                          21.5 of 100 balls | 196.4 183.6  -12.8 (1.9); -11.4 -11.2 -15.9 || -2.1
+  nearest: short                          30.8 of 100 balls | 182.6 159.4  -23.1 (1.5); -21.0 -23.8 -24.6 || -14.0
+  nearest: second                         31.1 of 100 balls | 202.9 179.3  -23.6 (1.5); -30.6 -22.1 -18.3 || -14.5
+  nearest: first                          16.6 of 100 balls | 226.5 217.0   -9.5 (2.2); -11.4 -9.7 -7.5 || +0.1
+== P0 | MLB through, ours; ours less MLB, who ended with it (error): all three years; 2024 2025 2026 || 633's count
+  all                                    100.0 of 100 balls | 199.1 202.4   +3.4 (0.9); +2.5 +3.3 +4.3 || +12.9
+  0 to 80 mph                             28.5 of 100 balls |  25.6  23.6   -1.9 (0.7); -1.0 -2.4 -2.5 || +0.0
+  80 to 90 mph                            18.9 of 100 balls | 118.0 123.3   +5.3 (1.8); +4.7 +6.9 +4.3 || +12.2
+  90 to 98 mph                            22.2 of 100 balls | 234.1 240.3   +6.2 (2.1); +3.5 +6.3 +9.0 || +18.3
+  98 to 140 mph                           30.4 of 100 balls | 387.2 392.2   +5.0 (2.0); +3.9 +4.2 +7.2 || +21.6
+  0 to 2 degrees from the nearest man     20.8 of 100 balls |  67.3  34.2  -33.1 (1.4); -33.3 -34.8 -31.2 || -24.0
+  2 to 4 degrees from the nearest man     19.7 of 100 balls | 100.5  71.0  -29.6 (1.7); -28.5 -34.3 -25.9 || -19.4
+  4 to 6 degrees from the nearest man     18.7 of 100 balls | 172.2 159.1  -13.1 (2.1); -17.8 -11.8 -9.8 || -2.5
+  6 to 8 degrees from the nearest man     17.8 of 100 balls | 255.3 287.8  +32.5 (2.3); +28.1 +36.0 +33.5 || +41.3
+  8 to 45 degrees from the nearest man    23.0 of 100 balls | 385.3 442.0  +56.7 (2.1); +59.0 +58.9 +52.0 || +65.8
+  nearest: third                          21.5 of 100 balls | 196.4 217.8  +21.4 (2.0); +23.9 +22.4 +17.7 || +32.1
+  nearest: short                          30.8 of 100 balls | 182.6 179.5   -3.0 (1.5); -0.8 -4.7 -3.7 || +6.1
+  nearest: second                         31.1 of 100 balls | 202.9 201.1   -1.8 (1.5); -9.2 -0.6 +4.3 || +7.3
+  nearest: first                          16.6 of 100 balls | 226.4 228.2   +1.8 (2.2); +2.7 +0.3 +2.4 || +11.4
+== Q0 | MLB through, ours; ours less MLB, who ended with it (error): all three years; 2024 2025 2026 || 633's count
+  all                                    100.0 of 100 balls | 199.1 203.1   +4.0 (0.9); +3.0 +4.0 +5.0 || +13.6
+  0 to 80 mph                             28.5 of 100 balls |  25.6  23.8   -1.8 (0.7); -0.7 -2.3 -2.4 || +0.2
+  80 to 90 mph                            18.9 of 100 balls | 118.0 123.9   +5.9 (1.8); +4.8 +7.4 +5.7 || +12.8
+  90 to 98 mph                            22.2 of 100 balls | 234.1 241.3   +7.2 (2.1); +4.5 +7.2 +10.1 || +19.3
+  98 to 140 mph                           30.4 of 100 balls | 387.2 393.1   +5.9 (2.0); +4.4 +5.6 +7.8 || +22.4
+  0 to 2 degrees from the nearest man     20.8 of 100 balls |  67.3  34.1  -33.2 (1.4); -33.1 -34.9 -31.6 || -24.0
+  2 to 4 degrees from the nearest man     19.7 of 100 balls | 100.5  71.1  -29.4 (1.7); -28.6 -33.9 -25.8 || -19.3
+  4 to 6 degrees from the nearest man     18.7 of 100 balls | 172.2 159.3  -12.9 (2.1); -17.9 -11.4 -9.5 || -2.3
+  6 to 8 degrees from the nearest man     17.8 of 100 balls | 255.3 289.2  +33.9 (2.3); +29.8 +37.9 +34.1 || +42.7
+  8 to 45 degrees from the nearest man    23.0 of 100 balls | 385.3 443.5  +58.2 (2.1); +59.7 +60.3 +54.5 || +67.3
+  nearest: third                          21.5 of 100 balls | 196.4 218.0  +21.6 (2.0); +24.1 +22.8 +17.6 || +32.3
+  nearest: short                          30.8 of 100 balls | 182.6 180.4   -2.1 (1.5); -0.3 -3.3 -2.8 || +7.0
+  nearest: second                         31.1 of 100 balls | 202.9 202.5   -0.4 (1.5); -7.7 +0.5 +5.9 || +8.8
+  nearest: first                          16.6 of 100 balls | 226.4 227.6   +1.1 (2.2); +1.6 -0.2 +2.0 || +10.7
+== N1 | MLB through, ours; ours less MLB, who ended with it (error): all three years; 2024 2025 2026 || 633's count
+  all                                    100.0 of 100 balls | 199.1 199.9   +0.9 (0.9); -0.3 +1.0 +1.9 || +10.4
+  0 to 80 mph                             28.5 of 100 balls |  25.6  21.9   -3.7 (0.7); -3.0 -3.8 -4.2 || -1.7
+  80 to 90 mph                            18.9 of 100 balls | 118.0 120.1   +2.1 (1.8); +1.4 +3.4 +1.7 || +9.0
+  90 to 98 mph                            22.2 of 100 balls | 234.1 237.6   +3.5 (2.1); +0.3 +3.4 +6.8 || +15.6
+  98 to 140 mph                           30.4 of 100 balls | 387.2 389.6   +2.4 (2.0); +0.7 +2.4 +4.2 || +19.0
+  0 to 2 degrees from the nearest man     20.8 of 100 balls |  67.3  33.9  -33.3 (1.4); -33.4 -35.0 -31.6 || -24.2
+  2 to 4 degrees from the nearest man     19.7 of 100 balls | 100.5  70.5  -30.0 (1.7); -29.1 -34.6 -26.2 || -19.8
+  4 to 6 degrees from the nearest man     18.7 of 100 balls | 172.2 157.7  -14.5 (2.1); -19.4 -12.7 -11.3 || -3.8
+  6 to 8 degrees from the nearest man     17.8 of 100 balls | 255.3 283.8  +28.6 (2.3); +23.5 +33.4 +28.9 || +37.4
+  8 to 45 degrees from the nearest man    23.0 of 100 balls | 385.3 435.8  +50.5 (2.1); +52.0 +52.3 +47.0 || +59.6
+  nearest: third                          21.5 of 100 balls | 196.4 214.1  +17.7 (1.9); +19.7 +18.9 +14.4 || +28.4
+  nearest: short                          30.8 of 100 balls | 182.6 174.2   -8.4 (1.5); -6.8 -9.5 -8.9 || +0.8
+  nearest: second                         31.1 of 100 balls | 202.9 202.1   -0.8 (1.5); -8.1 +0.4 +5.1 || +8.3
+  nearest: first                          16.6 of 100 balls | 226.4 226.2   -0.3 (2.2); +0.4 -1.3 +0.1 || +9.3
+== by degrees from the nearest man, ours smeared as MLB's line is (2.0 degrees): MLB; ours less MLB (error) | sharp, as above
+  v0  0 to 2: 67; -3.6 (1.4) | -17.5 || 2 to 4: 101; -10.5 (1.7) | -25.3 || 4 to 6: 172; -22.2 (2.2) | -32.5 || 6 to 8: 255; -27.9 (2.7) | -17.6 || 8 to 45: 385; -36.9 (2.6) | -4.1
+  P0  0 to 2: 67; -14.5 (1.4) | -33.1 || 2 to 4: 101; -8.8 (1.7) | -29.6 || 4 to 6: 172; -1.9 (2.2) | -13.1 || 6 to 8: 255; +13.7 (2.7) | +32.5 || 8 to 45: 385; +18.8 (2.6) | +56.7
+  Q0  0 to 2: 67; -15.3 (1.4) | -33.2 || 2 to 4: 101; -9.4 (1.7) | -29.4 || 4 to 6: 172; -2.5 (2.2) | -12.9 || 6 to 8: 255; +13.5 (2.7) | +33.9 || 8 to 45: 385; +24.0 (2.6) | +58.2
+  N1  0 to 2: 67; -15.0 (1.4) | -33.3 || 2 to 4: 101; -9.3 (1.7) | -30.0 || 4 to 6: 172; -3.6 (2.2) | -14.5 || 6 to 8: 255; +9.1 (2.7) | +28.6 || 8 to 45: 385; +14.5 (2.6) | +50.5

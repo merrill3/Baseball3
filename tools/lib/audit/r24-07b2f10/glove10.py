@@ -52,3 +52,22 @@ if W=='PAST':
         print('%s, of 1,000 low balls, four seasons: got by a man who had reached it %s; then an outfielder had it %s; another of the infield %s; of those an out %.0f of 100'%(a,s(f(lambda x,p:p>0)),s(f(lambda x,p:(p>0)&th(x))),s(f(lambda x,p:(p>0)&~th(x))),100*np.mean([(x[(p>0)&~th(x)][:,3]<7).mean() for x,p in L])))
         print('  by the first man it got by, then an outfielder\'s: P C 1B 2B 3B SS',' '.join('%s %.1f'%(PN[i-1],np.mean(f(lambda x,p,i=i:(p==i)&th(x)))) for i in range(1,7)))
         for l,h in SPD: k=(m.ev>=l)&(m.ev<h); print('  %d to %d mph: MLB off a glove to an outfielder %.1f, ours past one %.1f of 1,000 such'%(l,h,1000*(dw&m.thru)[k].mean(),np.mean([1000*((p>0)&th(x))[(x[:,0]>=l)&(x[:,0]<h)].mean() for x,p in L])))
+if W=='SUM':   # written after BANDS was seen: what the near balls (0 to 10 ft of a man's usual spot) and the wide ones (10 up) are worth, of 1,000 low balls: MLB's share of the balls x (ours less MLB's); error by games and by our balls
+    M=[mine(s) for s in (1,2,3)]; UM=usual(None,True)
+    for m in M: m['f'],m['near']=aside_(m,UM)
+    print('of 1,000 low balls, ours less MLB (error); by year: near 0 to 10 ft | wide 10 up')
+    for a in ARMS:
+        O=[oursat(a,s+9) for s in (1,2,3)]; UO=usual(O[0],False)
+        for o in O: o['f'],o['near']=aside_(o,UO)
+        for c,t in (('thru','an outfielder ended with it'),('noout','infield, nobody out'),('out','an out')):
+            T=[]
+            for bands in (((0,3),(3,6),(6,10)),((10,15),(15,99))):
+                def one(y):
+                    v=[]; e=0
+                    for m,o in zip(M,O):
+                        m_=m if y is None else m[m.y==y]; s=0
+                        for l,h in bands: x,z=m_[(m_.f>=l)&(m_.f<h)],o[(o.f>=l)&(o.f<h)]; q=share(x,z,c); w=len(x)/len(m_); s+=10*w*(q[1]-q[0]); e+=(10*w)**2*(gerr(x,c)**2+1e4*z[c].mean()*(1-z[c].mean())/len(z))/3
+                        v.append(s)
+                    return np.mean(v),e**.5
+                r=one(None); T.append('%+6.1f (%.1f); %s'%(*r,' '.join('%+.1f'%one(y)[0] for y in (2024,2025,2026))))
+            print('  %-5s %-28s %s'%(a,t,' | '.join(T)))

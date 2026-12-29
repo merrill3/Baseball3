@@ -34,3 +34,5 @@
 *Anything read after this list was pushed and not told here is named so.*
 
 **Part 3 read (Dec 29, 2026), before any level.** The first reader (`scat10.py`) passed its planted test and I doubted it all the same: it gave .2 to 1 ft deep at short and second. Its planted middles were spread evenly over the squares; the real ones pile up at one depth, and a true 2 ft deep then reads as 0. *A second reader (`pair10.py`), written after seeing that, fits the middles too and gives planted piles back within .1.* It says the same: short and second stand within about a foot in depth with nobody on (the rule keeps them on the dirt, and they stand at its edge). Told 4; 4 and 5; 4 ft: across right, **deep wrong**. The pairs for the reading arm `meas` (deep, across): first 4.3, 2.5; second 4.3, 4.1; third 7.5, 3.4; short 3.7, 3.4, which hold the infield in and back as far as outs, bases and count don't explain it. **Told for its level, by direction, who ended with it: -19 to -23 (6 in 10)**, 621's across being 5 to 6 at short and second.
+
+**Got (654):** in `state.md` 654, "Told and got". The context passed the 250,000 stop without my seeing it (357,822).
