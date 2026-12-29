@@ -84,3 +84,6 @@
 **Seen:** MLB's third baseman stands 1.4 ft nearer for each ft/s against right-handers and 3.3 against left-handers, how the batter hits taken out; short, second and first move 0 to .6. Nobody in ours moves. In seconds: on a slow roller 1.4 ft is about .055 s of running and .01 of throw, about half of what a ft/s is worth to the batter (.11 to .13); on a hard grounder a fifth.
 **Seen of the wider luck:** `playSd` .25 with `adapt` .35 gives MLB's slope in every speed band under 90 mph within .2 and is 2.4 hits of 100 too high.
 **Told:** the third baseman moved as MLB's (`per`), `adapt` 0: his slope falls from 2.1 to 1.5 or 1.6 (MLB 1.46), short's and second's don't change; hits to left between short and third rise a little against fast left-handers.
+
+## Part 3 and 4, seen on chops (`out/who-chops.txt`, `out/who-third.txt`), and the last reading told
+**Seen:** with `cut` third has 16.9 of 100 chops at 30 to 50 mph (MLB 17.4), the feet's middle is right (76, MLB 79) and both ends short; but his balls are hits 78 of 100 against 48. No start, break or legs mends that at every speed. **Told:** third quicker to let go by .2 and .4 s: 78 falls to about 70 and 60, and at 60 to 70 mph goes too low (under 28; MLB 33).

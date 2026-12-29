@@ -6,7 +6,7 @@ OC='i code who t x yy tb r sx sy ft s ix iy go foul dive how bases d x3 y3 x4 y4
 YS=(2024,2025,2026); PN={1:'P',2:'C',3:'1B',4:'2B',5:'3B',6:'SS'}; Q=pd.read_pickle('/root/w/q9.pkl'); Q['f1']=(Q.b%2)*1
 XC=['ev','la','q','R','f1','outs']
 def real(y=YS): d=Q[Q.y.isin(y)&Q.v.notna()&(Q.pos_>0)].copy(); d['pos']=d.pos_; d['err']=(d.err>0)*1; d['x'],d['yy']=np.where(d.trk,d.tx,d.wx),np.where(d.trk,d.ty,d.wy); return d
-def toss(n,y=YS,T='/root/w/t9'):   # the bench: foul balls left out; outs as the bench dealt them
+def toss(n,y=YS,T=os.environ.get('T','/root/w/t9')):   # the bench: foul balls left out; outs as the bench dealt them
     o=pd.DataFrame(np.fromfile('%s/%s.f32'%(T,n),'f4').reshape(-1,46).astype('f8'),columns=OC); j=o.i.astype(int).values
     for c in 'y ev la q R batter v b f1 ab stand'.split(): o[c]=Q[c].values[j]
     o['outs']=np.where(o.b>0,(j+o.d)%3,0); o=o[(o.foul==0)&o.y.isin(y)&o.v.notna()].copy(); o['pos']=(o.who+1).astype(int); o['hit']=(o.code>=8)*1; o['err']=(o.code==7)*1; o['inh']=((o.hit==1)&(o.pos<=6))*1; o['ofh']=((o.hit==1)&(o.pos>6))*1; o['inf']=(o.pos<=6)*1; return o.reset_index(drop=True)
