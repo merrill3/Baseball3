@@ -33304,3 +33304,99 @@ A league-season is 2,430 games. MLB is 2024 to 2026 together; "ours" is the work
   - **647:** with the true ceiling MLB's share over it is larger than 5.7 of 100, 4 in 5; the over balls' low attack angle goes or turns round, 3 in 5; fair balls ask for a lead beyond square to the pull side that grows in front, 3 in 5; that lead makes half or more of the over balls, 2 in 5; at one swing shape four-seamers go over more than slow pitches, 3 in 5.
   - **648:** on balls our catcher fields at 30 to 50 mph, hits of 100 are under half MLB's, 3 in 5; filled-in records are under 5 of 100 chops, 3 in 5; the coupled 17 mm is near "no push", 4 in 5; the plate shows in the high chops' hits, 2 in 5.
   - **649:** the lean on a grounder and the lean on hits, corrected for noise, correlate .4 or more, 1 in 2; with steal tries under .3, 3 in 5; one factor carries over half of what the leans share, 2 in 5.
+
+## 646. Step 7b2q9: the man on second on a ground ball, the last candidate, played once (a scratch copy). **It reaches every gate. The one row that was only to be read, the infielder's throw to third that fails, came to 13.7 a season against MLB's 7.2, as told. Daring is needed by one row: the spread between runners. The build sheet is written** (Dec 29, 2026; `claude/r24-07b2q9`; nothing in `js/`; `tools/lib/audit/r24-07b2q9/`, told first in `plan.md`)
+
+**The answer**
+- **`second3` passes all 8 gates of this play that count, short's going by the clock, and every gate of 628a, A and B,** on seeds 655 to 658, read once (hashes pushed 05:55 as `1aecdb6f`, read right after).
+- **The failed throw: 13.7 (2.5), MLB 7.2 (1.8), 2.1 errors over.** The known small miss (644b).
+- **The sheet:** `sheet.md`. Its patch is made against today's `js/` and proved on a copy.
+
+**For the architect, first**
+1. 🚩 **A trap for the builder.** `B3.tune.inputs` hands a game only the names listed in `tune.js`. My first patch left `daring` out: every rule check passed and no runner had any Daring. Two checksums that should have differed were the same, and that gave it away. The sheet names it and asks for a test.
+2. 🚩 **The failed throws still come from the wrong hands:** short 10.4 a season (MLB 2.7), the pitcher .8 (MLB 3.4). A mend of the total alone would hide it.
+3. 🚩 **One cell pair still cancels, a new one:** the pitcher's balls. To the right side the man goes on 61 of 100 (MLB 73, outside its error), to the left on 78 (MLB 74, inside); the total reads 70 for 73. The pair the brief names (pitcher against third baseman, in front) is gone.
+4. **The played arms drew Daring from id, speed and Baserunning, which would change it as a player ages.** The sheet draws it from his id and his league, like the other hidden ways. Same rule, another deal of the cards: with the old draw put back, the sheet's patch gives the played arms' checksums on both seeds.
+
+**1. The rebuild and the lever**
+- `gametest 1000 7`: off `7aa3cff8`, `hbfw` `8044a012`; with the new keys absent, `second2` `2e192668` and `second2s` `a117a4ae`, all as handed on. With them, `second3` `c770531a`, `second3s` `6b00f59a`. The season logs of every arm differ on every seed.
+- **Build seeds, 651 to 654:** short's slope from the log -1.10 (.15), `second2` +.01 (.15). Every fielder's share within two errors of the arm's own chances. Short's share 64.1 (`second2` 62.9). **Nothing was changed.**
+
+**2. The gates** (`out/judged-*.txt`)
+
+| | MLB | `hbfw` | Build | **`second3`, judged** | `second3s` | Gate |
+|---|---|---|---|---|---|---|
+| Second alone, none out: held up out | 31 65 3.6 | 47 53 .4 | 28 69 2.8 | **30 67 3.2** | 30 67 3.3 | pass |
+| Second alone, one out | 27 69 3.5 | 45 55 .5 | 30 67 2.9 | **31 67 2.7** | 30 68 2.9 | pass |
+| Second and third, none out | 59 38 2.1 | 63 37 .2 | 57 42 1.3 | **55 44 1.0** | 55 44 1.7 | pass |
+| *Second and third, one out (read)* | 32 66 1.5 | 58 42 0 | 56 43 1.1 | 52 46 1.9 | 55 44 1.1 | |
+| Direction: slices within 10 | | | 10 of 10 | **10 of 10** | 10 of 10 | pass |
+| Who has it, within 10 | | | 5 of 5 | **5 of 5** | 5 of 5 | pass |
+| **Short's slope by the clock** | -1.15 (.16) | -6.2 | -1.10 | **-1.17 (.14)** | -1.35 (.16) | pass |
+| Infielder's own outs a season | 56 (4) | 8 | 54 (5) | **58 (4)** | 60 (4) | pass |
+| *The failed throw (read)* | 7.2 (1.8) | 1.1 | 13.9 (1.9) | **13.7 (2.5)** | 11.5 (1.7) | *2.1 errors over* |
+| Fast less slow, in front | 6.9 (2.1) | 12.4 | 6.6 | **7.9 (1.9)** | 9.1 | pass |
+| Between runners, one sd | 8.7 | 10.2 | 8.6 | **9.7** | **3.7, misses** | pass |
+| 628a's, A and B | | all | all | **all** | all | pass |
+| ... nearest its edge: B8 center | 2.0, within 3 | 4.1 | | **4.4** | | pass |
+| ... first to third, ground single | 32.5, within 5 | 36.4 | | **35.5** | | pass |
+| Double plays: first alone; first and second; full | 32.6 32.3 27.2 | 31.4 34.0 26.5 | | **31.8 33.6 28.0** | | pass |
+| Wild pitches and passed balls | .343 | .336 | .331 | **.325 (.008)** | .337 | *2.3 errors under; the arms are .011 apart, about 1* |
+| *Checks: runs; homers, less `hbfw`* | | | -.02; -.02 | +.01 (.04); .00 (.01) | +.03 (.03); +.01 (.01) | none seen |
+
+**3. The runners' going rates** (10th, 50th, 90th)
+
+| | MLB | `second3` | `second3s` |
+|---|---|---|---|
+| The rule on MLB's own 113 runners' balls | 50 73 89 | **52 72 89** | 55 72 86 |
+| As played, a runner's one season, 8 chances or more | 46 73 100 | 38 67 92 | 50 75 90 |
+| ... chance alone; seasons drawn as wide | 49 71 89; none | 47 70 90; 1 in 170 | 47 70 90; 3 in 4 |
+
+*A season of ours has two runners with 15 chances, so the first row is the rule and not a count.*
+
+**4. Who has it, by side** (goes of 100, error 1 to 4; `out/judged-read.txt` has every cell)
+
+| | MLB | `second3` | |
+|---|---|---|---|
+| In front: pitcher, second, third, short | 74 96 24 57 | 78 94 **28** 57 | third 4 over: outside two errors |
+| Behind: pitcher, first, second, short | 73 98 98 99 | **61** 99 98 96 | pitcher 11 under: outside two errors |
+| Own outs of 100 who go: short in the hole, nearer | 18.2 4.2 | 20.5 5.1 | inside |
+
+- **Against its own chances,** one cell of the 14 in two arms is far out: short nearer the middle went 78.8 for 82.1 (2.8 errors; `second3s` 1.1; build .6 under). It reads as luck. My line for a wrong patch was three.
+
+**5. What Daring adds** (`second3` less `second3s`)
+- **The spread between runners: +6.0 (2.1) judged, +11.3 (2.3) build.** The only gate that needs it.
+- **It also softens the edges:** a man who hardly goes on average goes a little more once men differ. The third baseman's balls +5.1 (1.2) and +4.8 (1.7); 8 to 15 degrees toward third -3.8 (.6) and -6.0 (1.9). Both arms pass there.
+- Other rows over two errors were on one set of seeds only (short's share, 4.8 fewer, judged; none in the build). Outs -1.6 (5.4), failed throw +2.1 (3.0): not told apart.
+
+**6. The sheet:** one lever `BALL.second`, off; Daring one normal draw a player, from his id and league, in his running inputs; nothing new saved and nothing shown. Checksums on seeds 7 and 8: off `7aa3cff8` `7bb6f478`; `hbfw` `8044a012` `dc3a3d83`; on `39096a04` `5010a477`.
+
+**What could cancel, looked at**
+- **More looking against less going at short:** no. His share, his slope and his outs in both halves are each inside.
+- **The clock against the level:** the share by direction is kept on both sets of seeds.
+- **The pitcher's cell against the third baseman's:** not in front any more. Item 3 above is what's left.
+- **A failed throw scored a hit:** .8 a season, too few to matter. *All-safe plays are 187 a season, MLB 247.*
+
+**Told and got**
+- **Right:** outs 53 to 61 (58); failed throw 13 to 16 (13.7); the slope; the spread 8 to 11.5; fast less slow; every gate, 3 in 5; `second3s` misses the spread alone; the pitcher's right side 10 or more too low; the rule on MLB's balls 50, 73, 89 (52, 72, 89).
+- **Wrong:** `second3s`'s failed throw 12 to 15 (11.5); short in front 3 to 5 over (level; it's third that is over); one or two rows moved by Daring besides the spread (seven, two of them on both sets of seeds).
+- **The architect's (644b):** every gate but the read row, 1 in 2: **yes.** Failed throw 13 to 15, 4 in 5: **yes, 13.7.** Daring needed by the spread alone, 3 in 5: **yes.**
+
+**Decisions (Claude's defaults)**
+- **"Two errors" of short's slope is the pair's error, ours and MLB's together.** *Why: every other two-error gate here is. By MLB's alone it is .1 out.*
+- **The going rates are read three ways, not gated.** *Why: too few of our runners have 15 chances.*
+- **Daring is drawn as the other hidden ways are, not as the played arms drew it.** *Why: it must not change with age, and it needs no save.*
+- **The lever is `BALL.second` in the sheet** (`second2` was the scratch name).
+
+**Not verified**
+- **No season was played with the sheet's own draw of Daring;** only `gametest`, seeds 7 and 8. The rule is the same and the draw has the same spread.
+- One read for `second3s` (628a's, A and B) crashed on a slip in my script before it opened a season and was run after the rest was read. The arm and the seasons are the pushed ones.
+- Whether one Daring serves other plays: step 7b2z.
+- @@TESTS@@
+- The browser check wasn't run: `js/` is untouched.
+
+**What I'd do next (advice):** build the sheet with the lever off, with the test for `RUN.daring`. The pitcher's right side and whose hands the failed throws come from go on the map as named, small.
+
+**To test it:** nothing to see in the game yet. The numbers: `../r24-07b2q7/HANDOFF.md`'s one list with `/root/w/c646`, then `build646.py`, `play646.sh`, `readall.sh`. *(The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.)*
+**Branch:** `claude/r24-07b2q9`. No pull request; `docs/plan.md` untouched; none of the five docs changed, so no sync is needed.
+**Prompt for the next session (if the architect agrees):** "Read `CLAUDE.md`, `state.md` 646 and the ruling on it, and `tools/lib/audit/r24-07b2q9/sheet.md`. Build the sheet in `js/`, the lever off, and stop when its checksums match."

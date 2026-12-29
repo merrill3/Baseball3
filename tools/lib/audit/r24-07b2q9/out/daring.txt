@@ -1,0 +1,3 @@
+league 651 hitters 600 mean -0.035 sd 1.019 | r with speed -0.022 judge -0.031 steady 0.044 loft -0.062 | any missing or not a number: false
+league 652 hitters 600 mean -0.025 sd 0.942 | r with speed -0.062 judge -0.060 steady 0.047 loft 0.032 | any missing or not a number: false
+same id in both leagues 600 r of the two draws 0.003

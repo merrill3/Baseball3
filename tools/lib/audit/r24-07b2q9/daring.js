@@ -1,0 +1,8 @@
+// 7b2q9: Daring as sheetpatch.py draws it, over whole leagues: its mean and sd, and its correlation with Speed, Baserunning and his other hidden draws; whether two leagues deal the same.   node daring.js COPY > out/daring.txt
+const { loadCore } = require(process.argv[2] + '/tools/lib/load.js'), B3 = loadCore(); B3.tune.RATE.deal = true;
+const cor = (a, b) => { const n = a.length, m = (x) => x.reduce((s, v) => s + v, 0) / n, p = m(a), q = m(b); let u = 0, v = 0, w = 0; for (let i = 0; i < n; i++) { u += (a[i] - p) * (b[i] - q); v += (a[i] - p) ** 2; w += (b[i] - q) ** 2; } return u / Math.sqrt(v * w); };
+const first = {};
+for (const seed of [651, 652]) { const P = []; const L = B3.league.create(seed); for (const t of L.teams) { for (const p of Object.values(t.org).filter(Array.isArray).flat()) if (p && p.ratings && !(p.pitches && p.pitches.length)) P.push(p); }
+  const I = P.map((p) => B3.ratings.inputs(p)), d = I.map((x) => x.run.daring), m = d.reduce((s, x) => s + x, 0) / d.length; first[seed] = Object.fromEntries(P.map((p, i) => [p.id, d[i]]));
+  console.log('league', seed, 'hitters', P.length, 'mean', m.toFixed(3), 'sd', Math.sqrt(d.reduce((s, x) => s + (x - m) ** 2, 0) / d.length).toFixed(3), '| r with speed', cor(d, I.map((x) => x.run.speed)).toFixed(3), 'judge', cor(d, I.map((x) => x.run.judge)).toFixed(3), 'steady', cor(d, I.map((x) => x.bat.steady)).toFixed(3), 'loft', cor(d, I.map((x) => x.bat.loft)).toFixed(3), '| any missing or not a number:', d.some((x) => !Number.isFinite(x))); }
+const k = Object.keys(first[651]).filter((i) => i in first[652]); console.log('same id in both leagues', k.length, 'r of the two draws', k.length ? cor(k.map((i) => first[651][i]), k.map((i) => first[652][i])).toFixed(3) : '-');
