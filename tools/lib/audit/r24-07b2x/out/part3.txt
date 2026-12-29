@@ -1,0 +1,114 @@
+games [2431, 2430, 2434, 2430]
+ends agree with the outs noted 0 rows that differ
+
+== the rules that set him going, balls in play and caught fouls, four seasons
+off 1: balls 153529; under two out 90142, stealing 2711 (3.0 of 100), full-count rule 0; two out 63387, stealing 1136, full-count rule 4762
+    caught, under two out: 34668, stealing 1025 (3.0 of 100); full count, one out: 1647, stealing 35
+off 2: balls 90495; under two out 50892, stealing 456 (0.9 of 100), full-count rule 0; two out 39603, stealing 198, full-count rule 1611
+    caught, under two out: 19453, stealing 177 (0.9 of 100); full count, one out: 1198, stealing 6
+off 3: balls 42924; under two out 21073, stealing 0 (0.0 of 100), full-count rule 0; two out 21851, stealing 0, full-count rule 426
+    caught, under two out: 7960, stealing 0 (0.0 of 100); full count, one out: 571, stealing 0
+
+== doubled off, by angle and who caught it: MLB (3 seasons) | ours (4) | ours going | ours not going
+off 1 INF <10    MLB  261 of    797  327.5, a season  87.0 (chances   266) | ours   33 of   1329   24.8 (4.3), a season   8.2 (chances   332) | going 33 of 38 | not 0 of 1291
+off 1 INF 10-25  MLB  114 of    732  155.7, a season  38.0 (chances   244) | ours  101 of   1045   96.7 (9.1), a season  25.2 (chances   261) | going 25 of 30 | not 76 of 1015
+off 1 INF 25-50  MLB   15 of    571   26.3, a season   5.0 (chances   190) | ours   14 of    572   24.5 (6.5), a season   3.5 (chances   143) | going 14 of 16 | not 0 of 556
+off 1 INF >50    MLB   19 of   4661    4.1, a season   6.3 (chances  1554) | ours  175 of   6398   27.4 (2.1), a season  43.8 (chances  1600) | going 175 of 183 | not 0 of 6215
+off 1 OF  <10    MLB    0 of      1    0.0, a season   0.0 (chances     0) | ours    0 of      0    0.0 (1000.0), a season   0.0 (chances     0) | going 0 of 0 | not 0 of 0
+off 1 OF  10-25  MLB   54 of   3949   13.7, a season  18.0 (chances  1316) | ours   95 of   5472   17.4 (2.2), a season  23.8 (chances  1368) | going 95 of 159 | not 0 of 5313
+off 1 OF  25-50  MLB   53 of  11827    4.5, a season  17.7 (chances  3942) | ours  276 of  16566   16.7 (1.1), a season  69.0 (chances  4142) | going 276 of 489 | not 0 of 16077
+off 1 OF  >50    MLB    5 of   1864    2.7, a season   1.7 (chances   621) | ours  103 of   3286   31.3 (4.8), a season  25.8 (chances   822) | going 103 of 110 | not 0 of 3176
+off 2 INF <10    MLB  103 of    452  227.9, a season  34.3 (chances   151) | ours    5 of    761    6.6 (2.9), a season   1.2 (chances   190) | going 5 of 5 | not 0 of 756
+off 2 INF 10-25  MLB   83 of    463  179.3, a season  27.7 (chances   154) | ours   41 of    590   69.5 (10.5), a season  10.2 (chances   148) | going 5 of 5 | not 36 of 585
+off 2 INF 25-50  MLB    5 of    312   16.0, a season   1.7 (chances   104) | ours    6 of    316   19.0 (7.7), a season   1.5 (chances    79) | going 6 of 6 | not 0 of 310
+off 2 INF >50    MLB    3 of   2688    1.1, a season   1.0 (chances   896) | ours   34 of   3644    9.3 (2.2), a season   8.5 (chances   911) | going 34 of 34 | not 0 of 3610
+off 2 OF  <10    MLB    0 of      0    0.0, a season   0.0 (chances     0) | ours    0 of      0    0.0 (1000.0), a season   0.0 (chances     0) | going 0 of 0 | not 0 of 0
+off 2 OF  10-25  MLB   29 of   2251   12.9, a season   9.7 (chances   750) | ours   22 of   2939    7.5 (2.7), a season   5.5 (chances   735) | going 22 of 22 | not 0 of 2917
+off 2 OF  25-50  MLB   21 of   6677    3.1, a season   7.0 (chances  2226) | ours   92 of   9355    9.8 (1.0), a season  23.0 (chances  2339) | going 92 of 92 | not 0 of 9263
+off 2 OF  >50    MLB    1 of   1052    1.0, a season   0.3 (chances   351) | ours   13 of   1848    7.0 (2.4), a season   3.2 (chances   462) | going 13 of 13 | not 0 of 1835
+off 3 INF <10    MLB   36 of    236  152.5, a season  12.0 (chances    79) | ours    0 of    356    0.0 (0.1), a season   0.0 (chances    89) | going 0 of 0 | not 0 of 356
+off 3 INF 10-25  MLB   13 of    207   62.8, a season   4.3 (chances    69) | ours   23 of    254   90.6 (23.4), a season   5.8 (chances    64) | going 0 of 0 | not 23 of 254
+off 3 INF 25-50  MLB    1 of    118    8.5, a season   0.3 (chances    39) | ours    0 of    118    0.0 (0.8), a season   0.0 (chances    30) | going 0 of 0 | not 0 of 118
+off 3 INF >50    MLB    0 of   1158    0.0, a season   0.0 (chances   386) | ours    0 of   1518    0.0 (0.0), a season   0.0 (chances   380) | going 0 of 0 | not 0 of 1518
+off 3 OF  <10    MLB    0 of      1    0.0, a season   0.0 (chances     0) | ours    0 of      0    0.0 (1000.0), a season   0.0 (chances     0) | going 0 of 0 | not 0 of 0
+off 3 OF  10-25  MLB    0 of   1083    0.0, a season   0.0 (chances   361) | ours    0 of   1210    0.0 (0.0), a season   0.0 (chances   302) | going 0 of 0 | not 0 of 1210
+off 3 OF  25-50  MLB    1 of   3148    0.3, a season   0.3 (chances  1049) | ours    0 of   3763    0.0 (0.0), a season   0.0 (chances   941) | going 0 of 0 | not 0 of 3763
+off 3 OF  >50    MLB    1 of    529    1.9, a season   0.3 (chances   176) | ours    0 of    741    0.0 (0.0), a season   0.0 (chances   185) | going 0 of 0 | not 0 of 741
+a season: MLB 273, ours 258, of ours going 224
+by season {631: 263, 632: 279, 633: 247, 634: 244}
+
+== infielders' catches under 25 degrees, not going: by who caught it
+off 1 P  MLB  43 of   89   483 | ours  11 of  177    62 || 10 to 25 degrees: MLB  10 of  16   625 | ours  11 of  17   647
+off 1 1B MLB 176 of  275   640 | ours  43 of  370   116 || 10 to 25 degrees: MLB  34 of  79   430 | ours  43 of 114   377
+off 1 2B MLB  87 of  445   196 | ours  21 of  637    33 || 10 to 25 degrees: MLB  43 of 267   161 | ours  21 of 342    61
+off 1 SS MLB  36 of  406    89 | ours   1 of  648     2 || 10 to 25 degrees: MLB  14 of 237    59 | ours   1 of 342     3
+off 1 3B MLB  33 of  314   105 | ours   0 of  474     0 || 10 to 25 degrees: MLB  13 of 133    98 | ours   0 of 200     0
+off 2 P  MLB  16 of   51   314 | ours   6 of  125    48 || 10 to 25 degrees: MLB   2 of   8   250 | ours   6 of  17   353
+off 2 1B MLB  24 of  189   127 | ours   1 of  236     4 || 10 to 25 degrees: MLB  12 of  77   156 | ours   1 of  85    12
+off 2 2B MLB  59 of  256   230 | ours  16 of  350    46 || 10 to 25 degrees: MLB  32 of 153   209 | ours  16 of 186    86
+off 2 SS MLB  69 of  257   268 | ours  11 of  363    30 || 10 to 25 degrees: MLB  34 of 155   219 | ours  11 of 196    56
+off 2 3B MLB  18 of  162   111 | ours   2 of  267     7 || 10 to 25 degrees: MLB   3 of  70    43 | ours   2 of 101    20
+off 3 P  MLB   2 of   20   100 | ours   2 of   52    38 || 10 to 25 degrees: MLB   2 of   7   286 | ours   2 of   6   333
+off 3 1B MLB   7 of   77    91 | ours   0 of  100     0 || 10 to 25 degrees: MLB   0 of  26     0 | ours   0 of  38     0
+off 3 2B MLB   7 of  119    59 | ours   1 of  159     6 || 10 to 25 degrees: MLB   3 of  64    47 | ours   1 of  81    12
+off 3 SS MLB  13 of  130   100 | ours  12 of  162    74 || 10 to 25 degrees: MLB   5 of  69    72 | ours  12 of  80   150
+off 3 3B MLB  20 of   97   206 | ours   8 of  137    58 || 10 to 25 degrees: MLB   3 of  41    73 | ours   8 of  49   163
+
+== what ours has: off first, second empty or taken, 10 to 25 degrees, not going
+second empty MLB 103 of 520 198, | ours 64 of 748 86
+second taken MLB 11 of 212 52, | ours 12 of 267 45
+
+== where the ball is caught: feet from his bag (MLB Savant's mark; ours the catch), infielders under 25 degrees; and seconds in the air. 10 50 90 of 100, chances a season
+off 1 MLB feet 21.08 99.53 147.09 s  0.70  1.14  1.68 n 510 | ours feet 21.26 100.13 135.43 s  0.66  1.10  1.56 n 594
+     by P chances a season MLB 30 ours 46; feet from the bag, median MLB 61 ours 64; seconds MLB 0.41 ours 0.50
+     by 1B chances a season MLB 92 ours 94; feet from the bag, median MLB 17 ours 17; seconds MLB 0.90 ours 0.80
+     by 2B chances a season MLB 148 ours 164; feet from the bag, median MLB 78 ours 84; seconds MLB 1.29 ours 1.20
+     by SS chances a season MLB 135 ours 167; feet from the bag, median MLB 125 ours 120; seconds MLB 1.28 ours 1.20
+     by 3B chances a season MLB 105 ours 122; feet from the bag, median MLB 136 ours 130; seconds MLB 1.03 ours 0.96
+off 2 MLB feet 28.94 65.69 95.37 s  0.75  1.20  1.68 n 305 | ours feet 18.87 54.61 81.69 s  0.76  1.06  1.56 n 338
+     by P chances a season MLB 17 ours 32; feet from the bag, median MLB 82 ours 70; seconds MLB 0.40 ours 0.50
+     by 1B chances a season MLB 63 ours 59; feet from the bag, median MLB 88 ours 74; seconds MLB 1.07 ours 0.90
+     by 2B chances a season MLB 85 ours 88; feet from the bag, median MLB 52 ours 31; seconds MLB 1.29 ours 1.20
+     by SS chances a season MLB 86 ours 92; feet from the bag, median MLB 46 ours 37; seconds MLB 1.30 ours 1.20
+     by 3B chances a season MLB 54 ours 68; feet from the bag, median MLB 80 ours 74; seconds MLB 1.05 ours 0.96
+off 3 MLB feet 24.76 90.99 144.57 s  0.69  1.10  1.64 n 148 | ours feet 28.14 88.85 134.45 s  0.76  1.10  1.51 n 152
+     by P chances a season MLB 7 ours 13; feet from the bag, median MLB 71 ours 63; seconds MLB 0.50 ours 0.50
+     by 1B chances a season MLB 26 ours 25; feet from the bag, median MLB 128 ours 131; seconds MLB 0.96 ours 0.96
+     by 2B chances a season MLB 40 ours 40; feet from the bag, median MLB 124 ours 115; seconds MLB 1.23 ours 1.20
+     by SS chances a season MLB 43 ours 40; feet from the bag, median MLB 72 ours 78; seconds MLB 1.20 ours 1.20
+     by 3B chances a season MLB 32 ours 34; feet from the bag, median MLB 26 ours 28; seconds MLB 1.01 ours 0.96
+
+== going (stealing), by what was caught: out of; seconds to spare = his time back less the ball's with the tag (above 0: the ball first)
+off 1 10-25 INF out  25 of  30 (83 of 100); in the air 1.5 s; feet off his base when caught  69; ball beats him by 0.67 1.58 2.29; raced 27
+off 1 10-25 OF  out  95 of 159 (60 of 100); in the air 3.5 s; feet off his base when caught  88; ball beats him by -0.65 0.18 1.04; raced 154
+off 1 25-50 INF out  14 of  16 (88 of 100); in the air 3.9 s; feet off his base when caught  88; ball beats him by 1.75 2.13 2.69; raced 14
+off 1 25-50 OF  out 276 of 489 (56 of 100); in the air 5.3 s; feet off his base when caught  88; ball beats him by -0.74 0.24 1.21; raced 471
+off 1 <10 INF   out  33 of  38 (87 of 100); in the air 1.0 s; feet off his base when caught  56; ball beats him by 0.23 1.12 1.56; raced 36
+off 1 >50 INF   out 175 of 183 (96 of 100); in the air 5.9 s; feet off his base when caught  88; ball beats him by 1.53 2.43 2.99; raced 175
+off 1 >50 OF    out 103 of 110 (94 of 100); in the air 6.3 s; feet off his base when caught  88; ball beats him by 0.45 1.24 1.90; raced 107
+off 2 10-25 INF out   5 of   5 (100 of 100); in the air 1.4 s; feet off his base when caught  78; ball beats him by 2.11 2.39 2.76; raced 5
+off 2 10-25 OF  out  22 of  22 (100 of 100); in the air 3.5 s; feet off his base when caught  88; ball beats him by 0.59 0.85 1.57; raced 22
+off 2 25-50 INF out   6 of   6 (100 of 100); in the air 3.1 s; feet off his base when caught  88; ball beats him by 2.49 2.78 2.90; raced 6
+off 2 25-50 OF  out  92 of  92 (100 of 100); in the air 5.4 s; feet off his base when caught  88; ball beats him by 0.41 1.04 1.64; raced 92
+off 2 <10 INF   out   5 of   5 (100 of 100); in the air 1.1 s; feet off his base when caught  72; ball beats him by 1.36 1.82 2.06; raced 5
+off 2 >50 INF   out  34 of  34 (100 of 100); in the air 5.7 s; feet off his base when caught  88; ball beats him by 1.88 2.43 2.90; raced 34
+off 2 >50 OF    out  13 of  13 (100 of 100); in the air 6.1 s; feet off his base when caught  88; ball beats him by 1.32 1.92 2.01; raced 13
+
+== the freeze (10 to 25 degrees, infielder): each part, seconds, 10 50 90 of 100
+off 1 n 1015 out 76 | caught at 0.96 1.30 1.80 | turns at 0.17 0.55 0.92 (before the catch 97 of 100) | off the bag 14.26 16.00 17.38 ft | way back takes 1.77 1.84 1.90 | back at 2.02 2.39 2.76 | ball there 2.47 3.09 3.70 (himself 10 of 100) | ball beats him by -1.55 -0.83 -0.09
+      P  out 11 of 17; caught 0.46 0.66 0.80, turns 0.23 0.54 0.72, back 2.08 2.33 2.49, ball 1.89 2.03 2.20, ball beats him by 0.00 0.09 0.33; feet of the catch from the bag 55.51 67.61 82.96
+      1B out 43 of 114; caught 0.76 1.03 1.44, turns 0.16 0.56 0.89, back 2.04 2.40 2.73, ball 1.73 2.65 3.26, ball beats him by -1.06 -0.30 0.61; feet of the catch from the bag 7.96 20.72 37.70
+      2B out 21 of 342; caught 1.10 1.40 1.90, turns 0.18 0.54 0.93, back 2.03 2.39 2.77, ball 2.47 2.91 3.58, ball beats him by -1.30 -0.63 -0.09; feet of the catch from the bag 62.26 85.04 106.13
+      SS out 1 of 342; caught 1.10 1.40 1.90, turns 0.18 0.55 0.96, back 2.03 2.39 2.81, ball 2.94 3.23 3.91, ball beats him by -1.73 -1.00 -0.50; feet of the catch from the bag 102.92 122.05 139.13
+      3B out 0 of 200; caught 0.96 1.16 1.56, turns 0.15 0.54 0.86, back 2.00 2.38 2.70, ball 2.94 3.21 3.72, ball beats him by -1.60 -0.98 -0.53; feet of the catch from the bag 117.02 132.15 147.04
+off 2 n 585 out 36 | caught at 1.00 1.30 1.76 | turns at 0.15 0.15 0.37 (before the catch 100 of 100) | off the bag 17.99 19.71 21.06 ft | way back takes 1.91 1.98 2.03 | back at 2.07 2.14 2.35 | ball there 2.22 2.56 3.07 (himself 9 of 100) | ball beats him by -1.02 -0.51 -0.13
+      P  out 6 of 17; caught 0.54 0.66 0.80, turns 0.15 0.15 0.43, back 2.09 2.13 2.39, ball 2.05 2.15 2.30, ball beats him by -0.30 -0.08 0.17; feet of the catch from the bag 64.74 67.81 79.64
+      1B out 1 of 85; caught 0.96 1.16 1.46, turns 0.15 0.15 0.37, back 2.07 2.14 2.36, ball 2.36 2.58 2.94, ball beats him by -0.90 -0.55 -0.27; feet of the catch from the bag 56.00 76.14 90.16
+      2B out 16 of 186; caught 1.16 1.36 1.80, turns 0.15 0.15 0.38, back 2.08 2.15 2.35, ball 2.22 2.54 3.07, ball beats him by -1.03 -0.47 -0.06; feet of the catch from the bag 13.01 32.79 55.87
+      SS out 11 of 196; caught 1.16 1.40 2.03, turns 0.15 0.15 0.35, back 2.08 2.14 2.35, ball 2.22 2.57 3.18, ball beats him by -1.14 -0.52 -0.16; feet of the catch from the bag 18.74 39.95 59.04
+      3B out 2 of 101; caught 0.96 1.10 1.46, turns 0.15 0.15 0.35, back 2.07 2.14 2.29, ball 2.31 2.60 2.96, ball beats him by -0.88 -0.56 -0.25; feet of the catch from the bag 60.08 75.12 90.00
+off 3 n 254 out 23 | caught at 1.00 1.30 1.74 | turns at 0.15 0.54 0.91 (before the catch 98 of 100) | off the bag 14.66 17.00 18.90 ft | way back takes 1.79 1.88 1.95 | back at 2.05 2.43 2.82 | ball there 2.52 3.08 3.69 (himself 19 of 100) | ball beats him by -1.46 -0.75 -0.06
+      1B out 0 of 38; caught 0.99 1.16 1.46, turns 0.36 0.54 0.96, back 2.21 2.45 2.77, ball 3.08 3.22 3.72, ball beats him by -1.41 -0.92 -0.53; feet of the catch from the bag 112.85 135.22 150.97
+      2B out 1 of 81; caught 1.16 1.46 1.86, turns 0.15 0.55 0.89, back 2.04 2.40 2.76, ball 2.86 3.28 3.74, ball beats him by -1.61 -1.01 -0.42; feet of the catch from the bag 101.24 114.89 138.58
+      SS out 12 of 80; caught 1.10 1.36 1.76, turns 0.15 0.51 0.94, back 2.06 2.40 2.85, ball 2.42 2.80 3.33, ball beats him by -1.12 -0.56 0.00; feet of the catch from the bag 63.33 77.62 99.52
+      3B out 8 of 49; caught 0.90 1.10 1.46, turns 0.19 0.57 0.89, back 2.10 2.46 2.78, ball 2.36 2.90 3.60, ball beats him by -1.36 -0.56 0.07; feet of the catch from the bag 18.57 28.26 41.23

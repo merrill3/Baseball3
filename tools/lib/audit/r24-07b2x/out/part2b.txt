@@ -1,0 +1,44 @@
+logistic, log odds a unit (error). bag: feet from the bag he left; air: seconds; v: ft/s; lead: feet at release (Savant, runner-season, held); own: caught by the bag's own man
+off first
+  n 1603, out 373: air -0.946 (0.196); bag -0.017 (0.003); own +1.226 (0.274); P +0.657 (0.297); ahead -1.948 (0.219); full1 +0.784 (0.252); v +0.111 (0.061); lead +0.072 (0.063)
+  n 1603, out 373: air +0.480 (0.418); la -0.129 (0.034); bag -0.019 (0.003); own +1.291 (0.275); P +1.106 (0.325); ahead -2.014 (0.222); full1 +0.790 (0.254); v +0.126 (0.062); lead +0.065 (0.064)
+  n 1618, out 378: air -0.935 (0.194); bag -0.017 (0.003); own +1.231 (0.270); P +0.698 (0.293); ahead -1.904 (0.214); full1 +0.765 (0.250)
+off first, not the first baseman's catch
+  n 1324, out 200: air -0.635 (0.202); bag -0.017 (0.003); P +0.850 (0.301); ahead -1.695 (0.282); full1 +0.778 (0.284); v +0.186 (0.072); lead +0.102 (0.075)
+the first baseman's catch
+  n 279, out 173: air -3.039 (0.699); bag -0.004 (0.012); ahead -2.278 (0.375); full1 +1.149 (0.592); v -0.175 (0.137); lead +0.003 (0.128)
+off second
+  n 945, out 185: air -0.939 (0.225); bag -0.006 (0.005); near2 +0.753 (0.268); ahead +0.910 (0.175); full1 +0.060 (0.329); v -0.023 (0.068); lead +0.102 (0.069)
+off third
+  n 458, out 49: air -2.109 (0.540); bag -0.018 (0.006); own -0.274 (0.495); v +0.186 (0.134)
+
+spread between runners (all three seasons), against the model above without speed or lead: chi = sum (out - expected)^2 / its chance variance, over runners
+  n 955, out 188: air -0.966 (0.224); bag -0.006 (0.005); near2 +0.776 (0.264); ahead +0.869 (0.172); full1 +0.044 (0.329)
+  off 1, runners with 3+ chances: 251 (most 11); spread/chance 1.094; chance alone gives 0.843 to 1.177 (middle 90)
+  off 1, runners with 5+ chances: 113 (most 11); spread/chance 1.248; chance alone gives 0.784 to 1.247 (middle 90)
+  off 1, runners with 8+ chances: 29 (most 11); spread/chance 1.118; chance alone gives 0.608 to 1.493 (middle 90)
+  off 2, runners with 3+ chances: 143 (most 8); spread/chance 1.048; chance alone gives 0.815 to 1.209 (middle 90)
+  off 2, runners with 5+ chances: 31 (most 8); spread/chance 1.007; chance alone gives 0.624 to 1.457 (middle 90)
+  off 2, runners with 8+ chances: 1 (most 8); spread/chance 0.555; chance alone gives 0.066 to 3.051 (middle 90)
+
+the same runner in two seasons is too few chances to pair: median chances a runner-season 1.0
+
+marks a try leaves: liners and flies and pops caught, nobody doubled off, the words' extra sentences (names out)
+liner INF n 1616 error by the thrower 19 {2024: 5, 2025: 6, 2026: 8} reviews 9
+     {'throwing error by <2B>': 8, 'throwing error by <SS>': 5, 'throwing error by <3B>': 2, 'throwing error by <P>': 1}
+     {'N challenged (force play), call on the field was overturned: {B} lines out to <SS>.': 3, 'N challenged (force play), call on the field was overturned: {B} lines out to <1B>.': 1, 'N challenged (play at b1), call on the field was overturned: {B} lines out sharply to <SS>.': 1, 'N challenged (force play), call on the field was upheld: {B} lines out sharply to <3B>.': 1, 'N challenged (force play), call on the field was upheld: {B} lines out to <2B>.': 1}
+pop INF n 6375 error by the thrower 1 {2025: 1} reviews 3
+     {'fielding error by <3B>': 1}
+     {'N challenged (stadium boundary call), call on the field was upheld: {B} pops out to <SS> in foul territory. {3} scores. {2} to b3.': 1, 'N challenged (stadium boundary call), call on the field was overturned: {B} pops out to <3B> in foul territory. {2} to b3. {1} to b2.': 1, 'N challenged (catch or drop), call on the field was upheld: {B} pops out to <2B> in foul territory.': 1}
+fly INF n 572 error by the thrower 1 {2024: 1} reviews 0
+     {'throwing error by <SS>': 1}
+liner OF n 4621 error by the thrower 6 {2024: 1, 2025: 3, 2026: 2} reviews 13
+     {'throwing error by <CF>': 3, 'throwing error by <LF>': 2, 'fielding error by <CF>': 1}
+     {'N challenged (trap play), call on the field was upheld: {B} lines out sharply to <LF>.': 1, 'N challenged (force play), call on the field was upheld: {B} lines out to <RF>.': 1, 'N challenged (catch or drop), call on the field was overturned: {B} lines out to <CF>.': 1, 'N challenged (tag play), call on the field was upheld: {B} lines into a double play, <CF> to <SS> to <3B>. {2} out at b3.': 1, 'N challenged (tag play), call on the field was upheld: {B} lines into a double play, <LF> to <C>. {3} out at home.': 1}
+fly OF n 19013 error by the thrower 61 {2024: 20, 2025: 22, 2026: 19} reviews 88
+     {'throwing error by <RF>': 21, 'throwing error by <LF>': 15, 'throwing error by <CF>': 15, 'throwing error by <SS>': 3}
+     {'N challenged (tag play), call on the field was upheld: N challenged (home-plate collision), call on the field was upheld: {B} flies into a double play': 5, 'N challenged (tag play), call on the field was overturned: {B} flies into a double play, <RF> to <C>. {3} out at home.': 3, 'N challenged (tag play), call on the field was upheld: {B} flies into a double play, <CF> to <3B>. {2} out at b3.': 3, 'N challenged (tag play), call on the field was overturned: {B} out on a sacrifice fly to <RF>. {3} scores.': 3, 'N challenged (tag play), call on the field was overturned: N challenged (home-plate collision), call on the field was upheld: {B} out on a sacrifice f': 3}
+doubled off after a review 28 {'N challenged (force play), call on the field was upheld': 7, 'N challenged (tag play), call on the field was overturned': 5, 'N challenged (force play), call on the field was overturned': 5, 'N challenged (trap play), call on the field was upheld': 2, 'N challenged (tag-up play), call on the field was upheld': 1, 'N challenged (timing play), call on the field was overturned': 1, 'N challenged (play at b1), call on the field was upheld': 1, 'N challenge (force play)': 1}
+all reviews on infielders' catches {'N challenged (force play), call on the field was overturned': 8, 'N challenged (force play), call on the field was upheld': 7, 'N challenged (tag play), call on the field was overturned': 4, 'N challenged (tag-up play), call on the field was overturned': 2, 'N challenged (play at b1), call on the field was overturned': 1, 'N challenged (stadium boundary call), call on the field was upheld': 1, 'N challenged (stadium boundary call), call on the field was overturned': 1, 'N challenged (catch or drop), call on the field was upheld': 1}
+codes with an error after an infielder's caught liner 19 {2024: 5, 2025: 6, 2026: 8} ['.3-H(E4/TH)(NR)(UR);2-H(NR)(UR);1-3', '.1-2(E6/TH)', '.1-2(E4/TH)', '.1-2(E6/TH)', '.2-3(E6/TH)', '.1-2(E6/TH)', '.3-H(E4/TH)(NR)(UR);2-H(NR)(UR);1-2', '.1-2(E4/TH)', '.2-3(E1/TH)', '.1-3(E4/TH)', '.2-3(E3/TH)', '.1-2(E5/TH)', '.2-3(E4/TH)', '.1-2(E5/TH)', '/L4D+.2XH(72)(E4/TH);1-2', '.3XH(5E3)(NR)(UR);2-3;1-2', '.1-2(E4/TH)', '.1X3(6E3)', '.1-3(E6/TH)']
+of doubled off, the throw: codes with one man 253 ; two men (one throw) 355 ; three or more 4
