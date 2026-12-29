@@ -27,3 +27,4 @@ if W=='EXACT':
     hx,hy=R*np.sin(np.radians(g)),R*np.cos(np.radians(g)); A=th-z.t.values; B=tt(np.hypot(hx-BAG[0],hy-BAG[1]))-tt(np.hypot(z.x-BAG[0],z.y-BAG[1]))
     deep=(z.met.values>=R)
     for k in range(4): m=ok&(z.ev.values>=SPD[k][0])&(z.ev.values<SPD[k][1]); print('  %-6s balls %6d (never got to his depth %d; met at or past it %.0f of 100): '%(SN[k],m.sum(),((~ok)&(z.ev.values>=SPD[k][0])&(z.ev.values<SPD[k][1])).sum(),100*deep[m].mean())+' | '.join(' '.join('%.2f'%v for v in np.quantile(x[m],[.1,.5,.9])) for x in (A,B,A+B)))
+if W=='MLB': np.save('/root/w/place664.npy',np.array([[[P(lambda z:sd_(ev_(ST[0][1](had(z)),i),k).pipe(lambda q:q[q.pos==p]))[1] for k in range(5)] for i in range(4)] for p in (3,4,5,6)]))   # part 4 reads it: first second third short x speed x feet aside

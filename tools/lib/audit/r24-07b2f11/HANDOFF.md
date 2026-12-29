@@ -14,12 +14,13 @@ Stopped by the brief's context line. The scripts of parts 3 and 4 were written b
 | 3, by feet inside launch and speed | `by11.py BANDS like2` | errors by games are in it |
 | 3, the liners' height at the man | `high11.py` | worked out by our own flight, so say so |
 | 4, the paper against the seasons | `place11b.py CHECK` | the paper's through within about 5 of 1,000 of the seasons', the same man 95 of 100; if not, mend before reading on |
-| 4, MLB's place with the four sets of legs | `met11.py MLB`'s block B into `/root/w/place664.npy` (4 men first second third short x 4 speeds x 5 sides, middles), then `place11b.py PLACE` | |
+| 4, MLB's place with the four sets of legs | `met11.py MLB` (writes `/root/w/place664.npy` as well; it must print `out/mlb.txt`), then `place11b.py PLACE` | |
 | 4, the chance of not holding it | `place11b.py HOLD` | |
 
 ## Traps
 - **`python3 -I` drops the script's own folder:** each script puts `.` back itself.
-- **A hit has no meeting place in Savant's list** (put level with the man). Read the place on outs and errors only.
+- **An infield hit's place in Savant's list isn't to be trusted** (651: a hit is put level with the man; 664: slow ones aren't, hard ones look it). Read the place on outs and errors.
+- **Counting Savant's joins:** 291,011 pairs for 654's 291,018 (the lists moved a little since). `defl7.py` is the same to the letter.
 - **Places are 15 ft squares:** middles are fair, the 10th and 90th are too wide; ours is put on the same squares.
 - `place11.py` leaves out `P0`, `Q0` and `N1`'s changed bounce (`BALL.way.up`): it uses the balls' paths as recorded.
 - The levers of the three failed forms: `../r24-07b2f6/arms/P0.json`, `Q0.json`, `../r24-07b2f7/arms/N1.json`.

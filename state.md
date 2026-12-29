@@ -36187,3 +36187,62 @@ Shares are read against the raw spread and what lasts (next year's r): splitting
 - **What cancels:** our catchers are .10 s slower than MLB's to second (2.060 for 1.956) and .13 s to third, our runners 1.6 ft farther off at release, and outs in all are right. Some piece of our race takes that back (the delivery, the tag or the start; not separated).
 - 🚩 **The form.** MLB's foot is worth about the same on one try (-3.4 to -3.6) as lasting (-2.5 by runner, -4.0 by pitcher), and one try's gain varies by 3.8 ft where runners differ by 1.0 (661). Ours has no gain, delivery, throw or tag that differs from try to try: one noise serves for all. *My reading, not measured: a jump drawn on each try, part of it seen before the runner commits, would give the race its width and the runners their time at once (the tries we see being the good jumps). It is a guess about form, so it is no packet's input.*
 - **Ruled.** (1) No candidate yet: **outside question 26** (the race's pieces in seconds: the pitcher's time to the plate and its spread, the throw from try to try, the tag, the jump and whether runners abandon bad ones) goes to the owner now; `gemini/steal-race-width.md`. It matters more than question 20, which can wait. (2) After its answer is tested: one candidate for the runner's and the pitcher's side together, built and fitted in one session and read in a fresh one (662 ran to 190,000). (3) **Meanwhile the one session is the ground ball's opening paper, step 7b2f11** (661b), which doesn't touch the steal.
+
+## 664. Step 7b2f11: where an infielder meets the ball (paper; parts 1 and 2 of 4). **MLB's men come in 10 to 14 ft for balls under 75 mph and hold their depth for hard ones. Ours come in on everything: 22 to 29 ft on the slow ones, 7 to 11 ft on the hard ones. The gap is widest at second (12 to 18 ft) and short (11 to 14). Parts 3 and 4 are written and not run: I stopped at the brief's context line** (Dec 29, 2026; `claude/r24-07b2f11`; nothing in `js/`; no candidate, no new seeds; `tools/lib/audit/r24-07b2f11/`, told first in `plan.md`)
+*Low balls (launch under 10 degrees, no bunts, Denver out, 2024 to 2026) an infielder fielded, outs and errors. Feet from home where he met it less his own start's on that play: minus is nearer home. MLB: 101,313 balls; ours: 133,378, four seasons (631 to 634) of `hbfw2` with 654's `like` scatter. Both on Savant's 15 ft squares, drawn alike.*
+
+### 1. The middle, nobody on: MLB; ours (gap). Errors .1 to .4 on each
+| | Under 75 mph | 75 to 85 | 85 to 95 | 95 up |
+|---|---|---|---|---|
+| Third | -11.7; -22.1 (10.4) | -6.3; -15.7 (9.4) | -3.2; -12.1 (8.9) | -1.7; -7.4 (5.7) |
+| **Short** | -14.0; -27.3 (13.3) | -7.0; -21.1 (14.1) | -4.1; -16.3 (12.2) | **-1.0; -11.5 (10.5)** |
+| **Second** | -10.3; -28.5 (18.2) | -3.4; -20.6 (17.2) | -1.0; -15.8 (14.8) | **+.5; -11.3 (11.8)** |
+| First | -11.1; -23.4 (12.3) | -5.1; -15.1 (10.0) | -2.2; -11.0 (8.8) | -1.0; -6.9 (5.9) |
+
+- **The starts agree, the meeting doesn't.** Mean feet from home, nobody on, start then met: short MLB 148.6, 143.1, ours 149.3, 132.9; second 148.5, 145.3 and 150.4, 134.1; third 122.3, 115.9 and 122.5, 107.4; first 123.4, 117.8 and 121.9, 106.7.
+- **Every year alike:** short under 75 mph -14.4 -13.9 -13.5, 95 up -1.1 -1.1 -.9; no middle at any spot or speed moves more than 1.2 between years.
+- **10th and 90th** (MLB; ours), short: under 75 mph -32 to +3; -41 to -12. 95 up -15 to +11; -24 to +4. *The squares widen all of these; ours without them at 95 up is -19 to -4, for -24 to +4 on them.* So MLB's men also differ from ball to ball. Ours at 95 up meet it at or past their depth 8 times in 100, below 75 mph never.
+- **By feet to the side:** in MLB it hardly matters at short, second and on hard balls (short, 95 up: -1.2 at the man, -1.5 at 20 ft and more). At third and first a man going wide comes in a few feet more (third, 85 to 95: -1.6 at the man, -5.0 past 15 ft). **Ours does the opposite:** charges most at the man, less going wide (short under 75 mph -29.9 to -22.4, exact places).
+- **A man on first** (MLB; ours): short -14.8 -8.1 -5.1 -2.0; -26.9 -20.1 -15.8 -10.8. Second comes in 1 to 3.5 ft more than with nobody on. First, holding the runner, -3.0 to +1.0; ours -13.6 to -2.5.
+- **Infield in** (a man on third, under two out, starting 15 ft or more in): MLB -8.4 -4.9 -2.4 -1.8 at third, -5.4 -4.7 -2.3 -1.5 at short (errors .7 to 1.5). **Ours can't be read:** our men have no such depth, the few rows are scatter.
+- **By the batter's speed** (under 75 mph; slow, middle, fast third): third -13.0 -11.5 -10.5, short -13.4 -13.3 -14.9, second -9.8 -10.4 -10.9, first -11.0 -11.0 -11.4 (.5 to .6). No clear hurry for a fast runner.
+- **Infield hits apart** (all in `out/mlb.txt`): slow ones were met farther in than outs (third -35.1, short -23.6), hard ones about level. With them in, the slow middles move by .3 to .4 (third by 3.5: -15.2), the hard ones by .2 at most. *Savant may put some hits level with the man (651), so I lean on outs only. Outs are a chosen group: a slow ball met too deep becomes a hit. Pooling bounds it for balls an infielder still had, not for those that got through.*
+
+### 2. Our rule, from the code (`firstStop` in `js/core/ball.js`)
+1. For each man, walk along the ball's path from home and take the **first** place, 5 ft high or lower, where he can be before the ball.
+2. Of the men who can, the one who has it **soonest** takes it. The throw, the runner and his own depth aren't asked.
+3. Only if nobody can: a dive at the place where somebody was least late.
+4. So a slow ball, or a ball straight at him, is always charged as far as his legs allow.
+
+**What charging gains him** against holding his depth (second, short and third, outs, nobody on, each man's own arm; seconds, 10th 50th 90th; worked out from the recorded paths, throw to first):
+
+| | Has the ball sooner | Shorter throw | Together |
+|---|---|---|---|
+| Under 75 mph | .31 .57 .98 | .12 .20 .27 | **.43 .77 1.24** |
+| 75 to 85 | .17 .35 .60 | .08 .16 .23 | .25 .50 .83 |
+| 85 to 95 | .10 .24 .44 | .06 .12 .20 | .16 .36 .64 |
+| 95 up | .03 .13 .28 | .02 .09 .16 | **.05 .22 .44** |
+- This is against holding, not against MLB's place, which lies between.
+
+### 3. Parts 3 and 4: not measured
+- **What gets by at the man, and where our 21.8 lies by launch: no reading.** The scripts were written before any row was seen and never run.
+- 🚩 **By argument, not measured: the meeting place alone can't mend "too short far from him".** Our rule already stops a ball if there is any place on its line he can reach. Any other choice of place stops the same balls or fewer. So MLB's place can only leave as many through or more, but for one thing: a man who waits has longer, and `BALL.quick` loses fewer balls the longer he has. That works near the man. Too many through far from him has to come from the legs or the dive. *The architect's told row 4 should fail by this; `place11b.py PLACE` sizes it.*
+- What the place does change is the clock: ours gets rid of the ball sooner, most on slow ones. That bears on outs against infield hits, not on balls through.
+
+### What cancels
+Meeting it early saves our men time, which pays for something. If they are held to MLB's place, outs on slow balls fall unless the legs, hands, arm or runner give the time back. Not sized here.
+
+### Told and got
+- **Architect 1** (short: hard balls within 6 ft of his depth, slow ones 12 ft or more in): **yes,** 1.0 and 14.0. Depth is a missing part.
+- **Architect 2** (ours meets hard balls 10 ft or more nearer home than MLB): **half.** Second 11.8, short 10.5; third 5.7, first 5.9.
+- **Architect 3, 4, 5:** not read (4: see the argument above).
+- **Mine:** 12 ft or more in on slow balls everywhere but first: **wrong**, only short (third 11.7, second 10.3); shrinking with speed: yes, at all four.
+
+### Checks
+The recorder draws nothing (`hbfw2` plays `39096a04` with it, rows the same to the byte as 654's recorder). Ours exact and on the squares agree in the middle within .6 ft with nobody on. Savant's join gives 291,011 pairs for 654's 291,018; deflections the same to the letter. **Not run:** 654's own level (-11.8) again on `like`; it belongs to part 3 and is its first check.
+
+### Not measured, and Claude's defaults
+- Whether Savant's place on an out is a tracked touch or partly worked out. The architect's count from where the ball ended shows the same pattern (in for slow, about level for hard), which speaks for it.
+- **Claude's defaults:** outs and errors as the main row (hits' places are doubtful); "infield in" as defined above, before looking; the 1,969 lists fetched one at a time (about 80 minutes) instead of six at once; stopping after part 2 on the architect's reading of my context.
+
+**Context at the end:** I have no meter. The architect read about 230,000 at 17:26 UTC; my own estimate was lower, near the 150,000 line. **Next:** a fresh session runs parts 3 and 4 from `tools/lib/audit/r24-07b2f11/HANDOFF.md`; the downloads are the slow part (about 100 minutes if this disk is gone).
