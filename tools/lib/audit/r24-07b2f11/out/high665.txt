@@ -1,0 +1,10 @@
+low balls 154131: tracked 87.7 of 100, by the written place 5.0, pitcher and catcher 7.3
+launch 3 to 5, within 6 ft of a man's usual spot: height at his depth, ft: share of the balls | through of 100 (error)
+  MLB (worked out)   2691; 10 50 90: 0.0 0.0 0.0; in the air 1 of 100 hop to 2.5: 99; 15 (1)
+  ours               3152; 10 50 90: 0.0 0.0 0.0; in the air 1 of 100 air to 2.5: 1; 50 (9) | hop to 2.5: 99; 18 (1)
+launch 5 to 8, within 6 ft of a man's usual spot: height at his depth, ft: share of the balls | through of 100 (error)
+  MLB (worked out)   3983; 10 50 90: 0.0 0.2 1.7; in the air 18 of 100 air to 2.5: 11; 34 (2) | air 2.5-5: 5; 35 (3) | air 5-8.3: 2; 59 (6) | hop to 2.5: 82; 16 (1)
+  ours               4901; 10 50 90: 0.0 0.2 1.8; in the air 20 of 100 air to 2.5: 13; 43 (2) | air 2.5-5: 5; 48 (3) | air 5-8.3: 2; 41 (5) | hop to 2.5: 80; 21 (1)
+launch 8 to 10, within 6 ft of a man's usual spot: height at his depth, ft: share of the balls | through of 100 (error)
+  MLB (worked out)   2614; 10 50 90: 0.0 2.5 8.1; in the air 67 of 100 air to 2.5: 17; 21 (2) | air 2.5-5: 20; 28 (2) | air 5-8.3: 20; 46 (2) | air 8.3-10: 6; 64 (4) | air over 10: 4; 78 (4) | hop to 2.5: 33; 10 (1)
+  ours               3154; 10 50 90: 0.0 2.0 8.5; in the air 66 of 100 air to 2.5: 20; 36 (2) | air 2.5-5: 16; 36 (2) | air 5-8.3: 19; 45 (2) | air 8.3-10: 6; 56 (3) | air over 10: 5; 92 (2) | hop to 2.5: 34; 17 (1)
