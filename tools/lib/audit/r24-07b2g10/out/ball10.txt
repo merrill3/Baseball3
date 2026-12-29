@@ -15,6 +15,15 @@ fair balls with HitTrax and a clean bat: 412, hitters 76; pull side +12.9 on ave
      left over by fifths of ins    at -0.5 -0.2 -0.0 0.1 0.4: +5.6 +4.4 +3.1 +3.0 +2.6 (each about 0.8)
      left over by fifths of lead   at -8.9 -6.5 -5.4 -4.2 -2.1: +7.5 +5.0 +4.2 +1.4 +0.8 (each about 0.8)
      left over by fifths of ad     at 0.8 7.7 12.9 17.5 24.8: +8.3 +5.2 +4.8 +1.3 -0.8 (each about 0.8)
+### the share of the pitch kept along the bat, by direction (measured bat): share, r, spread, slope of ball on it, middle, speed left over
+     0.000: 0.906 6.05 0.91 +9.5 -5.7
+     0.150: 0.916 5.67 0.93 +4.3 -6.5
+     0.300: 0.924 5.60 0.88 +4.1 -6.5
+     0.450: 0.927 5.82 0.84 +3.9 -6.6
+     0.600: 0.927 6.40 0.78 +3.9 -6.6
+     0.714: 0.926 6.93 0.74 +3.8 -6.7
+     0.850: 0.924 7.64 0.71 +3.7 -6.7
+     1.000: 0.920 8.46 0.67 +3.5 -6.9
 ### launch less a square hit's, squarest balls here (top fifth by speed over what bat and pitch could give)
      on the measured bat: +2.4 (0.8), middle +2.0; launch less climb: middle +1.1
 
