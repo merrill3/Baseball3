@@ -19,3 +19,11 @@ Paper only, on MLB's own swings. No seasons of ours, nothing in `js/`.
 **Controls run before any reading (made-up swings, the collision the truth):** the fits give the truth back (hang 1.00, a lead of 8 read as 8.4, a middle of 13 as 13.5); the replay gives its own over share back (3.4 for 3.3); the sharpest read of part 4 (99.5th of launch less ceiling on what the collision could reach) gives a slope of 1.06 when the pitch's speed is kept along the bat and .02 when it isn't. *One warning from them: a lead and a middle look nearly alike in direction (8 to 12 of 1,000 apart).*
 **Told, part 4's sharpest read:** MLB's slope .4 to .9 (5 in 10).
 **Got, part 2** (`out/sign2.txt`): Savant's sign is negative to the pull side: 96.5 to 98.8 of 100 pulled homers negative, for both hands, each year (homers the other way 2 to 5). 627 and 630 read it the right way round. The swings file came back byte for byte (`ea61e347def9d90d`). Nothing to stop for.
+**Got, parts 1, 3, 4, 5, 6** (first runs; `out/over9.txt`, `dir9.txt`, `dir9-written.txt`, `model9.txt`, `speed9.txt`, `side9.txt`): in the report.
+
+## Told before the follow-ups (Dec 29, 2026; the first runs seen)
+*Why:* the replay takes its places from MLB's own launches, so any form that can reach high gives the over share back: its count is no evidence by itself. What counts is what a form **can't** reach at any place, and the direction. And parts 4 and 5 were read against the square bat only; the led one belongs beside.
+1. Control: made-up balls from the square bat with a middle, read by the led bat, give the square bat's own share over back, within .3 (8 in 10). Made-up balls from the led bat, read by the square one, are out of its reach by 5 on 4 to 8 of 100, like MLB's 7.4 (6 in 10).
+2. The tracker's errors twice as large put under 4 of 100 out of the square bat's reach by 5 (7 in 10).
+3. What the led bat still can't reach sits on inside pitches (taper) more than elsewhere, 1.5 times or more (5 in 10).
+4. Part 4 with the lead in: fast less slow still +2.5 to +4 at the 99th (8 in 10), and balls over where the bat points the other way appear, 1 to 3 of 100 (MLB 3.7 fast, 2.2 slow) (6 in 10). Part 5: the led bat gives over half of inside's excess among the near ones (5 in 10).

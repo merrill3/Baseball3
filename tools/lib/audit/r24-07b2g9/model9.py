@@ -16,6 +16,12 @@ def say(la,ceil,q,foul,old=None):   # the shares and shapes of one set of launch
 HD='over 0 5 10 | fouls\' and fair\'s over 0 | over 5 | fouls of those over 5 | tail falls 95 99 | over 5 by pointing (-16 -8 -1 6 14 22) | side away to in | tilt, fifths | climb, fifths | old line by 5 | fouls of all'
 def show(n,m): m=np.asarray(m); p=np.nanmean(m,0); s=lambda a,b,f='%.1f':T(p[a:b],f); print('  %-44s %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s  (years over 0: %s; over 5: %s)'%(n,s(0,3),s(3,5),s(5,7),s(7,8,'%.0f'),s(8,10,'%.2f'),s(10,17),s(17,22),s(22,27),s(27,32),s(32,33),s(33,34),T([x[0] for x in m]),T([x[1] for x in m])))
 def words(p,q): return np.clip(p[0]+p[1]*(q.front.values-30)/10+p[2]*q.ins.values,-20,45)
+def replay(a):   # one set of launches from a form: (swings, words of the collision, sd, places drawn also inside the pitch's own speed); and the highest it can reach
+    q,k,sd,sp=a; k=dict(k); w=k.pop('words',None); r=np.random.default_rng(sd)
+    if w is not None: k['lead']=words(w,q)
+    if k.get('flat'): k['flat']=np.full(len(q),float(k['flat']))
+    o=solve9(q,q.la.values+r.uniform(-.5,.5,len(q)),**k); g=cellp(q)*9+(np.digitize(q.vbp,[74,78,82,86]) if sp else 0); d=donors(g,r); return np.round(run9(q,o[1][d],**k)[0]),o[2],d
+def leds(): return [('led a b c, in the plane',dict(words=LJ['plane|a b c, no middle'])),('led a b c, round the vertical',dict(words=LJ['up|a b c, no middle'],how='up'))]
 def form(a):
     q,k,mid,cam,seed=a; k=dict(k); w=k.pop('words',None); hb=k.pop('haab',0); r=np.random.default_rng(seed); th=k.get('how','plane')
     if w is not None: k['lead']=words(w,q)
