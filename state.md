@@ -31643,7 +31643,7 @@ By seconds to spare, the same reader on both (so its fault is in both; shapes, n
 
 **A small slip in 632a:** 42 and 37 of 100 (both runners move) are of **all** such caught flies, not of those where the lead runner goes. Where the lead made it, they are 78.9 and 80.3.
 
-**My advice:** leave left field open and small. It is about 5 outs a season in all of MLB. If the row in the air must be met, that is a choice between two readings, for the architect.
+**My advice:** leave left field open and small. It is 5 or 6 more outs a season in all of MLB than at our rate. If the row in the air must be met, that is a choice between two readings, for the architect.
 
 **To test it:** read `out/lasta.txt`, `part3.txt`, `savant.txt`, `check.txt`, `cells.txt`, `ours-left.txt`, `stand.txt`. Each script's first line has its command; they need the data under `/root` (`r24-07b2r/fetcharm.sh`, `r24-07b2f2b/fetch.sh`).
 
