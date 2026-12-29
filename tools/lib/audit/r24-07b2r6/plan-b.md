@@ -21,3 +21,8 @@ Seen so far: outs in left come at a middle chance of .13, and half of MLB's trie
 1. **Same chance, same outs?** Left's tries at center's and right's outs for each of Savant's chances. All of left's extra outs told by where he goes: the runner. Few of them: the throw (or what Savant can't see).
 2. **Hard throws.** A try that draws a throw at .92 of his arm or more is one the fielder meant to win. **The runner:** more of the tries in left are contested, and each is won as often as elsewhere. **The throw:** as many contested, more won. Ours beside it: throws at him (under .4 s to spare) and how many are won.
 **Told:** contested tries about 45 of 100 in left, 25 to 35 elsewhere; won about 20 of 100 in left, 8 to 12 elsewhere, so both, the runner somewhat more (5 in 10).
+**Came:** both. Same chance: 7.5 (1.9) of 22 outs in the air, 22 (4) of 33 on every ball, 85 (7) of 107 on second to home. Contested 56 of 100 in left, 35 elsewhere; won 16 and 5. *But a runner who goes with less to spare also loses more of the contested ones, so test 2 doesn't part them alone.*
+
+## Part 3, last reading: where do ours go, by Savant's chance? (told before it is read)
+**A stand-in for Savant's chance** (his place, speed, arm, launch, exit speed, outs: a smooth curve fitted to MLB's plays), so ours can be put on the same scale. **Control, before ours is read:** fitted on 2024 and 2025, read on 2026: correlation .93 or more, mean by field within .02, and the share of tries at under .3 and the outs there in left within two errors of what Savant's own chance gives. If it fails, stop.
+**Told:** control passes (7 in 10). Ours in left: 30 of 100 tries at under .3 (MLB 50), and few outs there. So ours choose too well in left, by what anybody can see.
