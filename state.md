@@ -34300,7 +34300,7 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
 6. **Wild pitches and passed balls .331 (.002) a team-game, MLB .343.** Four seasons read .336 (646a). It is about 3 or 4 of 100 low, small, and now plainly outside our own seasons' error.
 
 ### Played once, read once
-- **The proof came first** (07:24 UTC): all seven checksums as the hand-off lists them; `hbfw` on the copy `8044a012`; season 647's `.run .hit .gb` the same files as before; the reader's 37 rows on 647 and 648 equal to the old printed ones (`r24-07b2r9/proof-647-648.txt`).
+- **The proof came first** (pushed 07:13 UTC, `041d1d0e`): all seven checksums as the hand-off lists them; `hbfw` on the copy `8044a012`; season 647's `.run .hit .gb` the same files as before; the reader's 37 rows on 647 and 648 equal to the old printed ones (`r24-07b2r9/proof-647-648.txt`).
 - 18 seasons played once, none failed. **216 hashes pushed 07:26:37 (`0d00ab38`), before any file was opened;** then `read614.py` once (`out/read.txt`). No gate, arm or script was changed; no row has moved.
 
 ### Every gate
@@ -34396,5 +34396,5 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
 - "2.04 errors" on the row in the air was worked out from the printed line, which says 2.0.
 - The lowest and highest season stand for each gated row's spread; for the other rows the error is the seasons' own.
 
-**The session's context at the end: about 160,000 of 400,000 tokens; about 105,000 when the seasons were played** (an estimate for the second).
+**The session's context at the end: about 165,000 of 400,000 tokens; 133,000 when the seasons were played, 135,000 at the read** (from the session's own usage record).
 **How to test it:** `HANDOFF.md`, steps 1 to 4 and 6; the hashes are in `out/hashes.txt`. **Next:** the architect's ruling. The clock is free to be ruled on apart from the choice (649c).
