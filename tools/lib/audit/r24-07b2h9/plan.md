@@ -1,0 +1,57 @@
+# 7b2h9, who takes a ball two can reach, and what a fast batter is worth on a grounder (paper and the bench): what I told, and when
+**Written Dec 29, 2026, before any ball of this step was read.** Read so far: the brief, 648, 648a, 649c, 649d, 651, 651a; `firstStop()`, `hurry`, `groundBall()`, `safeBy()`, `boxTime()`, `arrive()`; the comment on `BALL.adapt` in `tune.js`; the bench's scripts. *Known already, so not told: chops under 70 mph (MLB 3.3, ours 1.6 to 2.2), the chops' shares and pick-up feet, 648a's four guesses.*
+
+**From the code alone** (worked out, nothing run): a ft/s of a batter's speed takes .094 s off our 90 feet and .0345 off the box, about .128 s in all; `adapt` gives back 70 of 100, so .039 s reach the play.
+
+**How things are read (fixed now)**
+- *Ball:* launch under 10 degrees as written, bunts by the play's text out, Denver out, direction inside the lines. *Batter's speed:* Savant's sprint speed that season; batters without one are left out and counted.
+- *Hits, two counts, both sides alike:* **all hits** (whoever had it), and **the infield's** = the ball ended with an infielder, pitcher or catcher and the batter was given a hit. MLB's infield hit by `hit_location` holds balls that went off a glove to an outfielder (8.5 of 1,000, 649d): these are taken out by the play's text where it can tell, and the count with them is printed beside. Errors are not hits on either side; a fielder's choice with an error is an error on both sides.
+- *Slope:* hits of 100 for each ft/s, straight line. **Raw**, and **within one kind of ball:** the hit's chance taken out by a fit on exit speed, launch, direction, batter's side, men on first and outs, made on other batters' balls (folds by batter). Error by dealing batters again (batters, not balls, are the unit), 200 times.
+- *A group sorted by an outcome is never read on that outcome;* the sorting here is by sprint speed, which isn't one.
+- *Place:* the join by batter (651), square's corner +7, -6.5; the pitcher's and catcher's by the written mark, said each time.
+- *Ours:* the bench (MLB's own balls, each with its own batter's speed, through our field), working arm `hbfw`; and the seasons already counted if the batter's speed is in their rows (seeds 631 to 634, played again to the digit if the files are gone: no new seeds).
+- 2024, 2025, 2026 each alone; percentiles 10 25 50 75 90.
+
+## Part 1, told
+| | I expect |
+|---|---|
+| MLB, all hits, every ball under 10 degrees, raw; within one kind | .7 to 1.1; .9 to 1.3 |
+| Ours on the same balls | .4 to .6: under two thirds of MLB's |
+| It is the infield's: the slope on hits an outfielder has | within .2 of nothing, both sides |
+| Steepest by fielder; shallowest | short and third (2 to 2.5); first and pitcher (under .8) |
+| By exit speed | steepest under 80 mph; near nothing from 95 up |
+| Left-handed against right-handed batters | the same within .3 once the kind of ball is taken out |
+| Hits, slowest tenth to fastest tenth of batters, MLB; ours | 5 to 6 of 100 apart; 2 to 3 |
+| Our seasons against our bench | the same within .2 |
+| MLB's seconds to first for each ft/s, by the 90-foot splits | .11 to .13, near ours |
+
+## Part 2, told
+| | I expect |
+|---|---|
+| `adapt` at .35; at 0, all grounders | near MLB's; 1.4 to 1.8: past it |
+| At 0, chops under 70 mph | 3.5 to 4.5 |
+| The hits' level when `adapt` goes | hardly moves (within .5 of 100): it's a lean about the average batter |
+| Is one number right for every fielder? | no: right at short, too much elsewhere |
+| What .7 was sized on | infield hits of all balls in play by batter: a rate that holds fly balls and whose rise was read without the kind of ball; the engine under it has changed since. I expect it doesn't stand |
+| A sign in MLB that infielders hurry for fast batters | can't be read from throws; by the outs alone, a share under .35 made up |
+
+## Part 3, told
+| | I expect |
+|---|---|
+| Pitcher against third, MLB: where shares cross half | 55 to 65 ft from home at the 10 to 25 degrees between them |
+| "Who gets there first" | gives MLB's split within 5 of 100 from 70 mph up, not on slow balls, where third takes balls the pitcher reaches as soon |
+| "The better play at first" | nearer than the fixed list on slow balls, and the hits with it |
+| What the fixed list really does | the code asks for the least time and the order only breaks ties: so it is already "who gets there first", and the brief's words for it are wrong. *Read in `firstStop()`: `q[0] < best.t`* |
+
+## Part 4, told
+| | I expect |
+|---|---|
+| Third's depth, fastest fifth less slowest fifth, right- and left-handed batters | 4 to 7 ft nearer |
+| Is it the batter's speed or how he hits the ball | mostly speed; a third is weaker hitting |
+| What MLB's pick-up feet at third on soft chops ask for | an earlier break and a run straight in, more than a nearer start |
+
+## Part 5, told
+| | I expect |
+|---|---|
+| Hidden bunts among slow chops by fast batters | under 3 of 100 |
+| Batters left out for having no speed | under 2 of 100 balls, slower than the rest |
