@@ -1,0 +1,63 @@
+L. Between fielders (100 chances in a season or more); ** past what 95 of 100 leagues of equals show
+fumbles , MLB
+  1B             fielder-seasons  78, a mean  162 chances; spread seen 9.1 of 1,000, by chance alone 8.7 (95 of 100 under 9.9); true spread over the mean 0.24 (0.17); a year on: 0.05 (0.18) on 34 pairs, the most a lasting gift could show 0.10
+  2B             fielder-seasons 111, a mean  209 chances; spread seen 7.8 of 1,000, by chance alone 7.1 (95 of 100 under 7.9); true spread over the mean 0.29 (0.15); a year on: 0.04 (0.17) on 37 pairs, the most a lasting gift could show 0.14
+  3B             fielder-seasons 103, a mean  191 chances; spread seen 10.3 of 1,000, by chance alone 9.8 (95 of 100 under 10.9); true spread over the mean 0.17 (0.10); a year on: 0.13 (0.17) on 37 pairs, the most a lasting gift could show 0.09
+  SS             fielder-seasons 116, a mean  246 chances; spread seen 9.6 of 1,000, by chance alone 8.2 (95 of 100 under 9.2) **; true spread over the mean 0.30 (0.06); a year on: -0.06 (0.14) on 52 pairs, the most a lasting gift could show 0.24
+fumbles , ours
+  1B             fielder-seasons 113, a mean  160 chances; spread seen 10.7 of 1,000, by chance alone 10.2 (95 of 100 under 11.4); true spread over the mean 0.18 (0.11); a year on: -, the most a lasting gift could show 0.08
+  2B             fielder-seasons 137, a mean  256 chances; spread seen 9.2 of 1,000, by chance alone 7.8 (95 of 100 under 8.6) **; true spread over the mean 0.31 (0.06); a year on: -, the most a lasting gift could show 0.26
+  3B             fielder-seasons 129, a mean  226 chances; spread seen 9.7 of 1,000, by chance alone 8.1 (95 of 100 under 9.0) **; true spread over the mean 0.30 (0.08); a year on: -, the most a lasting gift could show 0.22
+  SS             fielder-seasons 144, a mean  290 chances; spread seen 8.5 of 1,000, by chance alone 7.4 (95 of 100 under 8.1) **; true spread over the mean 0.28 (0.08); a year on: -, the most a lasting gift could show 0.24
+wild throws , MLB
+  1B             fielder-seasons  78, a mean  160 chances; spread seen 6.7 of 1,000, by chance alone 6.6 (95 of 100 under 7.7); true spread over the mean 0.00 (0.17); a year on: 0.23 (0.18) on 34 pairs, the most a lasting gift could show 0.00
+  2B             fielder-seasons 110, a mean  208 chances; spread seen 5.6 of 1,000, by chance alone 5.4 (95 of 100 under 6.1); true spread over the mean 0.27 (0.16); a year on: 0.05 (0.17) on 37 pairs, the most a lasting gift could show 0.08
+  3B             fielder-seasons 100, a mean  190 chances; spread seen 10.1 of 1,000, by chance alone 9.7 (95 of 100 under 10.9); true spread over the mean 0.16 (0.09); a year on: -0.04 (0.18) on 35 pairs, the most a lasting gift could show 0.08
+  SS             fielder-seasons 115, a mean  243 chances; spread seen 9.5 of 1,000, by chance alone 7.8 (95 of 100 under 8.7) **; true spread over the mean 0.35 (0.09); a year on: 0.29 (0.14) on 51 pairs, the most a lasting gift could show 0.28
+wild throws , ours
+  1B             fielder-seasons 113, a mean  157 chances; spread seen 4.7 of 1,000, by chance alone 4.4 (95 of 100 under 5.1); true spread over the mean 0.41 (0.30); a year on: -, the most a lasting gift could show 0.07
+  2B             fielder-seasons 137, a mean  252 chances; spread seen 5.0 of 1,000, by chance alone 4.8 (95 of 100 under 5.4); true spread over the mean 0.31 (0.15); a year on: -, the most a lasting gift could show 0.12
+  3B             fielder-seasons 129, a mean  222 chances; spread seen 6.7 of 1,000, by chance alone 6.4 (95 of 100 under 7.1); true spread over the mean 0.21 (0.12); a year on: -, the most a lasting gift could show 0.08
+  SS             fielder-seasons 142, a mean  288 chances; spread seen 5.5 of 1,000, by chance alone 5.5 (95 of 100 under 6.0); true spread over the mean 0.00 (0.07); a year on: -, the most a lasting gift could show 0.00
+
+what lasts from one season to the next, first to short together (each man's rate over his position's, less 1; the mean product over his pairs of seasons, 50 chances or more in each; its root is the lasting spread over the mean)
+   fumbles      0.16 (between -0.02 and 0.22 two times of three) on 242 pairs
+   wild throws  0.34 (between 0.28 and 0.39 two times of three) on 242 pairs
+   both         0.25 (between 0.21 and 0.28 two times of three) on 242 pairs
+
+our Hands: the multiplier on every chance, over the fielder-seasons of 100 chances: mean, sd over mean, least and most
+   P 1.00, 0.00, 1.00 to 1.00 [23]
+   1B 1.02, 0.25, 0.32 to 2.01 [113]
+   2B 0.99, 0.22, 0.37 to 1.55 [137]
+   3B 0.99, 0.24, 0.53 to 1.53 [129]
+   SS 1.02, 0.21, 0.50 to 1.59 [144]
+
+fumblers and wild throwers, are they the same men? correlation of the two rates over fielder-seasons (100 or more), each less its position's mean
+   MLB 0.02 (0.05)
+
+who isn't in it: errors (fumbles and wild throws) of 1,000 grounders, by how many he had there that season
+   2B 1 to 30: 30.0 (3.2) [266 men]; 30 to 100: 19.5 (1.6) [126 men]; 100 to 200: 18.6 (1.5) [56 men]; 200 to 900: 15.8 (1.0) [55 men]
+   3B 1 to 30: 62.2 (5.0) [239 men]; 30 to 100: 46.4 (2.5) [133 men]; 100 to 200: 39.2 (2.1) [63 men]; 200 to 900: 34.3 (1.8) [40 men]
+   SS 1 to 30: 34.1 (4.3) [171 men]; 30 to 100: 36.1 (2.8) [78 men]; 100 to 200: 32.6 (2.2) [46 men]; 200 to 900: 31.7 (1.2) [70 men]
+   regulars (200 or more) in 2024 and 2025: errors of 1,000 of those who kept the job the next year (100 or more) and those who lost it
+   2B kept 14.9 (1.5) [24] lost 19.0 (2.7) [10]
+   3B kept 31.6 (2.2) [24] lost 39.3 (5.6) [5]
+   SS kept 30.3 (1.5) [40] lost 32.0 (3.9) [8]
+
+M. Scorers: errors that lost the out, on the ground, by park (30 parks)
+  all                                                          mean 27.5 of 1,000; true spread between parks over the mean 0.09; least and most 20.4 33.6
+  the home club fielding                                       mean 27.4 of 1,000; true spread between parks over the mean 0.13; least and most 15.5 38.2
+  the visitors fielding (not the home club's hands)            mean 27.7 of 1,000; true spread between parks over the mean 0.05; least and most 18.9 34.6
+  the line itself: errors of errors and infield hits           mean 237.6 of 1,000; true spread between parks over the mean 0.07; least and most 185.5 282.9
+  ... the visitors fielding                                    mean 237.0 of 1,000; true spread between parks over the mean 0.09; least and most 162.2 301.5
+   the line, a park a year on: 0.23 and -0.01
+   rows made again in the 15 parks that charge fewest and the 15 that charge most (by visitors' errors)
+    third fumbles                        few 18.2   most 23.2
+    short fumbles                        few 15.8   most 19.6
+    second fumbles                       few 11.5   most 13.3
+    third throws, out lost or on a hit   few 19.7   most 21.3
+    short throws                         few 14.3   most 15.5
+    second throws                        few 5.6   most 6.7
+    pitcher throws                       few 25.3   most 24.8
+    fumbles under 80 mph                 few 11.0   most 14.5
+    fumbles 95 and over                  few 17.0   most 20.9

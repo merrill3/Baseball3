@@ -1,0 +1,53 @@
+N. The first throw to second lost, by its length (where Savant marks the ball; ft), of 1,000
+  0 to 30, MLB 2B/SS                    9.4 (2.6)  by year 12.5 8.2 7.3             [13 of 1379]
+      ours                              1.4 (0.7)  by year 2.9 1.4 0.0 1.5          [4 of 2778]
+  30 to 50, MLB 2B/SS                   8.5 (1.6)  by year 7.8 11.5 6.2             [38 of 4461]
+      ours                              2.9 (1.1)  by year 0.6 2.7 2.7 5.8          [21 of 7248]
+  50 to 70, MLB 2B/SS                   9.5 (1.7)  by year 8.3 9.9 10.2             [30 of 3174]
+      ours                              6.5 (1.4)  by year 6.2 7.6 4.9 7.5          [21 of 3217]
+  50 to 70, MLB 3B                      5.7 (2.2)  by year 4.7 5.0 7.6              [7 of 1218]
+      ours                              4.3 (1.4)  by year 5.4 3.3 3.4 5.3          [10 of 2319]
+  70 to 90, MLB 2B/SS                  10.7 (4.0)  by year 5.0 13.9 12.8            [7 of 653]
+  70 to 90, MLB 3B                     10.6 (2.0)  by year 8.4 12.7 11.0            [27 of 2543]
+      ours                              6.3 (1.6)  by year 3.6 7.8 7.0 6.4          [15 of 2392]
+  70 to 90, MLB P                      65.5 (18.6)  by year 34.0 98.6 64.9           [29 of 443]
+      ours                              2.6 (2.3)  by year 0.0 0.0 9.4 0.0          [2 of 768]
+  70 to 90, MLB 1B                     38.7 (6.2)  by year 42.5 36.4 37.5           [37 of 955]
+      ours                             10.9 (2.5)  by year 15.9 6.6 13.4 7.4        [19 of 1749]
+  90 to 150, MLB 3B                     7.2 (5.1)  by year 10.9 10.1 0.0            [2 of 276]
+  90 to 150, MLB 1B                    57.4 (11.4)  by year 53.4 60.6 58.1           [24 of 418]
+
+O. wild throws to first, outs and errors
+  const                            -5.14 (0.20)  years -5.33 -5.40 -4.88
+  batter .1 s quicker              +0.09 (0.02)  years +0.10 +0.08 +0.08
+  the ball .1 s longer on its way  +0.01 (0.02)  years +0.01 +0.03 -0.00
+  left-handed batter               -0.20 (0.15)  years -0.14 -0.38 -0.07
+  log of length                    +3.05 (0.63)  years +2.51 +2.33 +4.16
+  feet, 10                         +0.32 (0.09)  years +0.22 +0.24 +0.51
+  going away (45 deg)              +0.19 (0.08)  years +0.08 +0.19 +0.30
+  third                            +0.52 (0.33)  years +0.91 +0.92 -0.07
+  short                            +0.25 (0.39)  years +0.62 +0.77 -0.47
+
+   with infield hits
+  const                            -5.10 (0.14)  years -5.35 -5.03 -5.00
+  batter .1 s quicker              +0.09 (0.02)  years +0.11 +0.07 +0.08
+  the ball .1 s longer on its way  +0.01 (0.01)  years +0.01 +0.01 +0.03
+  left-handed batter               -0.55 (0.11)  years -0.49 -0.57 -0.58
+  log of length                    +0.34 (0.40)  years -0.10 +0.83 +0.29
+  feet, 10                         +0.25 (0.04)  years +0.21 +0.27 +0.28
+  going away (45 deg)              +0.31 (0.08)  years +0.25 +0.21 +0.47
+  third                            +1.11 (0.21)  years +1.52 +0.85 +1.01
+  short                            +0.77 (0.19)  years +1.11 +0.72 +0.53
+
+   fumbles
+  const                            -4.16 (0.12)  years -4.00 -4.10 -4.40
+  batter .1 s quicker              +0.07 (0.02)  years +0.08 +0.05 +0.07
+  the ball .1 s longer on its way  -0.06 (0.01)  years -0.07 -0.07 -0.04
+  left-handed batter               -0.19 (0.09)  years -0.17 -0.13 -0.28
+  log of length                    -0.13 (0.33)  years +0.05 +0.31 -0.73
+  feet, 10                         +0.00 (0.06)  years +0.03 +0.09 -0.11
+  going away (45 deg)              +0.14 (0.05)  years +0.18 +0.05 +0.18
+  third                            +0.42 (0.25)  years +0.32 +0.04 +0.90
+  short                            +0.41 (0.37)  years +0.27 -0.19 +1.07
+
+length to first, ft: MLB (outs and errors) by position {4.0: 80.0, 5.0: 129.0, 6.0: 121.0}  ours {4.0: 74.0, 5.0: 123.0, 6.0: 116.0}
