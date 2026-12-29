@@ -153,6 +153,8 @@
     read: 0.2,         // Baserunning: seconds to read a ball in play and break
     jump: 0.12,        // Baserunning: seconds lost on the jump when stealing
     judge: 0.14,       // Baserunning: seconds of error when he judges an extra base (lower is better)
+    daring: undefined, // Daring, a hidden trait: a normal z from his id (B3.ratings, only with BALL.second on; state.md 646).
+                       // It must be listed here: inputs() below hands a game only the names in this list, and without it nobody has any
     lead: 0            // Baserunning: feet added to his lead off every base, and when he steals (step 1.4)
   };
 
@@ -1162,6 +1164,12 @@
     // walks until the ball is hit; it takes the place of lead + shuffle there (third base keeps them), never in a steal. fullGo: with two out and a
     // full count, forced runners go with the pitch.
     contactLead: null,
+    // The man on second, not forced, on an infielder's grounder under two out (state.md 642, 646; a lever, off: null). { KI, I } his log-odds of going
+    // by the ball's direction (degrees, minus toward third), { KP, P } the same on the pitcher's and catcher's balls; v a ft/s from 27.5; br a step of
+    // Baserunning; own: one sd of his Daring; clock: a second the ball beats him to third by, shortstop's balls alone, with turn, short's own line moved
+    // at KI's knots so his share stays. look: how often that fielder looks at him, hole: shortstop's past cut degrees toward third; then the margin he
+    // asks, ask, with one draw's sd.
+    second: null,
     fullGo: false,
     chargeFt: 15,      // feet an outfielder must come in toward home to field a hit for it to count as charging it
     chargeGain: 0.3,   // seconds quicker his throw is then (momentum toward the infield)

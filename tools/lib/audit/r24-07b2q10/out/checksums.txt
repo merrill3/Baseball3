@@ -1,0 +1,6 @@
+none seed 7: checksum 7aa3cff8, all checks passed
+none seed 8: checksum 7bb6f478, all checks passed
+hbfw seed 7: checksum 8044a012, all checks passed
+hbfw seed 8: checksum dc3a3d83, all checks passed
+second3-js seed 7: checksum 39096a04, all checks passed
+second3-js seed 8: checksum 5010a477, all checks passed

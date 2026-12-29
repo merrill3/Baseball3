@@ -394,6 +394,20 @@
   }
 
   // The runner's clock (BALL.clock; milestone R, step 7b2r5a, state.md 575; off: null). MLB's runners take longer to get up to speed than
+  // The chance the man on second goes for third on a grounder he isn't forced on (BALL.second); late: the seconds the ball would beat him there by.
+  function goThird(rn, pos, dir, late) {
+    const N = T().BALL.second, inp = rn.run, own = pos === 'P' || pos === 'C';
+    const x = (own ? knots(N.KP, N.P, dir) : knots(N.KI, N.I, dir)) + N.v * (inp.speed - 27.5) +
+      N.br * Math.log(inp.judge / T().RUN.judge) / Math.log(T().RATE.run.judge[2]) + N.own * inp.daring +
+      (N.clock && pos === 'SS' ? N.clock * late + knots(N.KI, N.turn, dir) : 0);
+    return 1 / (1 + Math.exp(-x));
+  }
+  function knots(K, V, x) { // a line between knots, level past the ends
+    if (x <= K[0]) return V[0];
+    for (let i = 1; i < K.length; i++) if (x <= K[i]) return V[i - 1] + (V[i] - V[i - 1]) * (x - K[i - 1]) / (K[i] - K[i - 1]);
+    return V[V.length - 1];
+  }
+
   // runTime's steady push (state.md 561, 90-ft splits): speed grows along a curve of tau seconds from v0 toward v.
   // clockDist: feet covered in t seconds. clockRun: seconds for d feet, its inverse (no closed form: Newton's steps).
   function clockDist(t, v, v0, tau) { v0 = Math.min(v0 || 0, v); return t <= 0 ? 0 : v * t - tau * (v - v0) * (1 - Math.exp(-t / tau)); }
@@ -931,6 +945,10 @@
       const rn = R[i];
       if (!rn) continue;
       if (forced[i] || twoOut || rn.going) { plan[i] = Math.min(4, i + 2); continue; }
+      if (B.second && i === 1) { // by where the ball is hit, his legs, his Baserunning and his Daring (BALL.second)
+        const lead = plan[2], way = lead === null || lead === 4;
+        plan[1] = way && g.rng.chance(goThird(rn, fd.pos, S.dir, runT(rn, 3) - ballAt(3) - B.tag)) ? 3 : 2; continue;
+      }
       // Not forced: he goes if he thinks he beats a throw to his next base.
       const est = ballAt(i + 2, true) + B.tag - runT(rn, i + 2) + g.rng.normal(0, rn.run.judge);
       const ahead = plan[i + 1];
@@ -957,6 +975,10 @@
       const PK = W.pick, base0 = B.leadMargin !== undefined ? B.leadMargin : 0.12;
       const close = PK && g.inning >= 7 && Math.abs(g.score[0] - g.score[1]) <= 1;
       const askAt = (o) => {
+        if (B.second && !o.force && o.i === 1) { // does this fielder look at him, and what does he ask?
+          const N = B.second, look = fd.pos === 'SS' && S.dir < N.cut ? N.hole : N.look[fd.pos];
+          return g.rng.chance(look) ? N.ask + N.sd * g.rng.normal(0, 1) : Infinity;
+        }
         if (!PK || !o.force) return base0;
         if (o.b === 3) return carries(3) ? base0 : Infinity;
         if (o.b === 4) return Math.max(base0, PK.home - (close ? PK.late : 0) + PK.homeSd * g.rng.normal(0, 1));

@@ -34294,3 +34294,73 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
 - **What is a measurement and what a guess in it:** measured: three exchange times on single plays (.70, .73, .8 s), the geometry, MLB's counts (ours). Guesses, named as such by the answer: how far off the outfielder's estimate is (.35 to .5 s), when he gives up home (.8 to 1.0 s on flies, .6 to .9 on hits), the runner's cushion (.45 to .65 s), the read's delay (.4 to .6 s), cut rates, the first baseman's turn (.85 to 1.05 s).
 - **Faults that could cancel in a build:** a cushion against the outfielder's error (both lower going rates); a throw home that isn't cut against a slow catcher's relay (both let the man behind go); deep flies where the catch is in doubt against the cushion (both trim the deep cells). **Going rates alone can't tell these apart: out rates by field and depth must judge too.**
 - **Ruled.** (1) **Step 7b2t, paper, queued behind the bat's and the infield's** (no brief yet): the two-stage throw and the runner's cushion and read on the bench, **the unknowns fitted on 2024 and 2025 and judged on 2026**, going rates and out rates both, flies and singles, the two-out single among the rows; first a read of whether our man on third tags too seldom on short flies (the answer's upstream point). No candidate in `js/`. (2) **A build changes DESIGN.md's "trailing runners hold": the owner is asked before one.** (3) **Outside question 23 (the weak chop) goes to the owner now.**
+## 656. Step 7b2q10: the man on second on a ground ball, built in `js/` under `BALL.second`, off. **Built as the sheet has it; all six checksums are the sheet's; the suite passes with three new tests (415; it was 412). The season on 651 reads as the judged rule, but for one lucky row: 84 outs by the infielder, where its own chances were worth 59** (Dec 29, 2026; `claude/r24-07b2q10`; `tools/lib/audit/r24-07b2q10/`)
+
+**The answer: built**
+
+| `gametest`, 1,000 games | seed 7 | seed 8 | |
+|---|---|---|---|
+| No levers | `7aa3cff8` | `7bb6f478` | as the sheet |
+| The working arm, `hbfw` | `8044a012` | `dc3a3d83` | as the sheet |
+| Lever on, `second3-js` | `39096a04` | `5010a477` | as the sheet |
+
+- **`node tools/test.js`: `all tests passed (415)`; the sheet had 412.** `gametest`: `all checks passed` in all six. `boot-check.js`: passed, no console errors at either size.
+- **`sheetpatch.py` ran as written:** 32 lines in `tune.js`, `ratings.js` and `ball.js`. No number was chosen and none was changed. `BALL.second` is `null`; no other default moved.
+
+**Read against the code: for the architect to look at** (all built as written)
+1. **A man on second already running on the pitch is also judged by the new look.** `askAt` asks only "not forced, from second", so on a grounder with third being stolen the fielder looks at him at the same rates (short .24, third .32). MLB's rates were read, and our plays logged, for men not running. Before, the fielder threw whenever he had .12 seconds. It is a rare play and it's in the checksums; I didn't count it.
+2. **The man on third decides whether the way is open.** The man on second goes only if third is empty or the man there is going home. That is as judged; it's 117 of 1,929 plays on 651, and he went on none.
+3. **Nothing else.** The trap (`RUN.daring`) is closed and tested.
+
+**The tests** (`tools/tests/second.test.js`, about 3 seconds)
+- **Off:** the lever is `null`; nobody has a Daring; turning it on adds Daring to a player's inputs and moves nothing else.
+- **On:** a number for every hitter, not all 0, sd between .8 and 1.2; the same for one player a season older with slower legs, and after a swap of clubs.
+- **`null` leaves a ground ball as it was:** 1,560 made grounders, their results' hash written down on the code before the patch (`3e96e583`). On, he goes far more behind him than in front, and a daring man goes more than a shy one.
+
+**The season on 651, a check and not a judgment** (`out/season651.txt`)
+
+| | MLB | 646 judged (four seasons) | 646's own 651, replayed | **The build, 651** |
+|---|---|---|---|---|
+| Short's slope by the clock | -1.15 (.16) | -1.17 (.14) | -1.08 (.28) | **-1.32 (.31)** |
+| The infielder's own outs | 56 (4) | 58 (4) | 61 (8) | **84 (9)** |
+| ... what its balls were worth, luck out | | | 53 | **59** |
+| Between runners, one sd | 8.7 | 9.7 | 7.7 (1.4) | **12.5 (1.4)** |
+| *The failed throw (read)* | 7.2 | 13.7 | 12.9 | *15.0* |
+
+*The "worth" row leaves out the balls with a man on third, a handful of outs.*
+
+- **It is the judged rule.** The build's own chance on all 1,929 logged plays is the sheet's formula to seven places. Every fielder's share of goes is within one of its errors. With the sheet's `scratchdraw` the same seed gives 646's own season back (61 outs, as `r24-07b2q9/out/build-beside-second3.txt` has it).
+- 🚩 **84 outs is 2.7 errors of luck over its own chances,** and higher than any of 646's eight seasons. *Why I read it as luck:* on 8,000 more games (`gametest`'s seeds 7 and 8, 4,000 each) he was thrown at 157 times in season units for 155 expected (`out/luck.txt`). Outs there were 127 for 121. **Read this row again on the next seasons with the lever on.**
+- **The spread is wide by the same sort of luck:** the same runners and balls, their going drawn again 400 times, give 10.4 (1.4); it came out at 12.5.
+- **Nothing else seen moving,** beside `hbfw` on the same seed: runs 4.34 and 4.32 a team-game, homers 1.32 and 1.31, double plays .62 and .61. *One season each, so small moves can't be seen.*
+- **Daring as it is played:** 397 runners seen, mean -.02, sd 1.06, none at 0.
+
+**An old save** (`out/oldsave.txt`): a league made and saved with the lever off, loaded with it on: all 270 regulars have a Daring, seven days play on, and it saves again. The save never holds the word.
+
+**What DESIGN.md and ARCHITECTURE.md should say** (the architect writes it)
+- **DESIGN.md section 10, Running:** Daring is in the game's code, hidden, one normal draw a player from his id and league, never saved, at work only with `BALL.second` on (off by default). It moves one play so far: the man on second on an infielder's grounder.
+- **ARCHITECTURE.md, the engine:** `ball.js` `goThird` (whether he goes) and `askAt` (whether the fielder looks at him); a hidden running input must be listed in `tune.js` `RUN` or no game sees it.
+
+**Told and got (646a):** the checksums, 9 in 10: yes. The suite, 4 in 5: yes, 415 with three new. The slope between -.8 and -1.5: yes, -1.32. Something in `askAt` or the plan worth a question, 1 in 4: a small one (item 1).
+
+**Decisions (Claude's defaults)**
+- **Two seasons more on 651 than the brief's one:** `hbfw`, and the sheet's own proof arm. *Why: the first shows what moved on the same seed; the second had to settle whether 84 outs was a slip in the build.*
+- **8,000 `gametest` games on seeds 7 and 8, for the same question.** *Why: more plays without opening a new seed.*
+- **A new small recorder and reader** (`hook656.py`, `rec656.js`, `read656.py`), using 646's own functions. *Why: 646's scripts open MLB's pages, which aren't on this machine, and the scratch engine's hooks aren't in `js/`. The recorder leaves the checksum at `39096a04`.*
+- **The hash of made grounders is pinned in the test.** *Why: it's the plainest proof that off means as it was. A later change to ground balls that is on by default will move it, and the test should then be given the new hash.*
+
+**Not verified**
+- 628a's gates and the MLB-side rows were not read again: the brief asked for three reads.
+- How often item 1 happens.
+- Only one season has been played with Daring drawn from the id.
+
+**Context at the end: about a tenth full, my own estimate; I have no gauge.** **Next:** the architect accepts or not, and names the working arm `hbfw2`.
+
+### 656a. Ruling on 656 (the man on second, built): **accepted with the lever off. The three files are byte for byte the patch I replayed; all six checksums are the sheet's; the suite passes at 415. One row of the check season reads high (84 outs by the infielder for chances worth 59): three more build seasons are asked for before the rule is leaned on** (the architect, Dec 29, 2026)
+- **Merged by squash** (one conflict in `state.md`, both sides kept; no markers). In the game: `js/core/tune.js`, `ratings.js`, `ball.js` (32 lines added, none taken out) and `tools/tests/second.test.js`. `docs/plan.md` untouched by the session.
+- **Checked by me:** `tune.js`, `ratings.js` and `ball.js` on the branch are identical, byte for byte, to the sheet's patch on my own copy (646a), where I had replayed off `7aa3cff8`, `hbfw` `8044a012`, lever on `39096a04` and `5010a477`. On the merged tree: seed 8 off `7bb6f478`, `hbfw` `dc3a3d83`; `node tools/test.js`: all tests passed (415); `boot-check.js`: passed at both sizes, no console errors.
+- **The 84 outs.** One season, 2.7 of its own errors over what its plays were worth; the builder showed the chance is the sheet's formula on all 1,929 plays, that the sheet's old draw gives 646's own season back on the same seed, and that 8,000 more games gave 127 outs for 121 expected. *That reads as luck, and one more look is cheap:* **the builder plays build seeds 652 to 654 with the lever on and reads the same rows (656b). Told: if 651 was luck, the four seasons together come to 55 to 70 outs a season, 3 in 4.** If they don't, the rule isn't switched on with the rest until the cause is known. Nothing is tuned either way.
+- **The spread between runners, 12.5 on 651 for 9.7 judged:** the same runners redrawn 400 times give 10.4 (1.4). Read again in 656b.
+- **Built as written, named:** a runner already stealing third on the pitch is looked at by the new rule, whose rates were read on runners not running (before, the fielder threw with .12 s in hand). Rare; on the map; settled in the running game's step.
+- **Told and got (646a's):** checksums yes; suite yes (three new tests); the slope -1.32, inside -.8 to -1.5, yes; something worth a question, 1 in 4: yes, a small one. **3 of 3, and the fourth came in.** The session's context at the end: "about a tenth", its own estimate.
+- **Ruled.** (1) **The working arm is now `hbfw2`** (`tools/lib/audit/r24-07b2w/arms/hbfw2.json`: `hbfw` and `BALL.second`; `39096a04`, seed 8 `5010a477`). **614 is still judged on `hbfw`,** as its told note says. (2) DESIGN.md section 10 (Running) and ARCHITECTURE.md's lever table say what was built. (3) The off checksum stays `7aa3cff8`; the suite is 415 tests. (4) No engine build is running now; the next one waits for its own verdict.
