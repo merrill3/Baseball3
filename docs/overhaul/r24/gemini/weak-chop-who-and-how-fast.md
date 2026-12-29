@@ -1,4 +1,4 @@
-# Outside question 23: the catcher, the pitcher and the third baseman on a weak chop, and how high a steep chop comes up (written Dec 29, 2026; NOT sent)
+# Outside question 23: the catcher, the pitcher and the third baseman on a weak chop, and how high a steep chop comes up (written Dec 29, 2026; sent Dec 29; answered and tested Dec 29, `state.md` 660)
 Written by step 7b2h8 (`state.md` 648); numbered and given its context by the architect (648a). It follows question 15 (`chop-first-bounce.md`). Held: one question goes to the owner at a time.
 
 ```
@@ -36,3 +36,16 @@ QUESTIONS
 
 Please write your whole answer in plain text: no LaTeX, no markdown tables or special symbols; spell formulas out in ordinary characters.
 ```
+
+## Short form of the answer (pasted by the owner Dec 29, 2026; whole in `answers/2026-12-29-1502-1.md`)
+- **Pushback.** (1) Our fitted catcher's delays (.57 s to start, .34 s to let go) stand in for failures we don't model: a clean play on the median ball, 12 ft out, reaches first near 3.1 s, and near 4.0 s even with the delays, faster than nearly any batter. (2) The two bounce forms can be told apart by who has the ball and where it is picked up, read together with hits (the low, wide form puts 11 of 100 bounces under zero). (3) The catcher must not be fitted with the ground's push switched off: it keeps balls near the plate.
+- **Published:** no times for fielding in front of the plate. On steals: pop 2.01 s, exchange .73 s (.64 to .85), arm 82 mph. On bunts clubs teach: the catcher over the pitcher, the third baseman over the pitcher on the third side. Penn State's bounce tests give the whole speed kept, not the upward share, at no more than 76 ft/s downward, with no sure fall as the ball comes in harder on skinned dirt; how packed the dirt is matters more. No rate of "no throw" hits is published.
+- **Guesses (the answer's own word):** catcher's first step .45 to .65 s and release .65 to 1.10 s with a long tail; the pitcher's fall-off worth .15 to .35 s and his release .85 to 1.05 s; no throw on 15 to 35 of 100 chop hits; upward share .30 to .45 with a spread of .08 to .12, skewed.
+- **Checks it asked for:** chops by the pitcher's hand and the side; third's pickup by the batter's speed and the bases; a count on video of 20 to 30 chops (hang time, who, a throw or not).
+
+## Tested by the architect (`tools/lib/audit/r24arch/chop23.py`, `out/chop23.txt`; 21,663 chops; `state.md` 660)
+- **The pitcher's fall-off is real and measured.** On chops at 30 to 60 mph the pitcher has the ball 9 to 10 of 100 more often on the side the delivery carries him to (third side: left-handers 39.7, right-handers 30.7; first side: right-handers 51.7, left-handers 42.5; four errors each), and hits on that side's chops are about 6 of 100 fewer (first side 6.1 against 12.5; third side 31.6 against 37.8). It holds inside each batter's side.
+- **Third's depth by the batter's speed: not found.** His median pickup is 76, 78, 75, 73 ft from the slowest quarter of batters to the fastest. With a man on third it is 67 ft for 77 with the bases empty.
+- **His wide spread (10th to 90th about 40 to 101 ft) is in every group,** and exit speed, steepness and direction take it only from 24 ft to 20 ft. So it isn't the launch and isn't the batter; whether it is the bounce or where he stood is open.
+- Errors rise little with the batter's speed (2.0, 2.5, 2.6 of 100), so they don't bend the hit rates.
+- Not testable here: the times, the no-throw share, the bounce on video.

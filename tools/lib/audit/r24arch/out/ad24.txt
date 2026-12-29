@@ -1,0 +1,67 @@
+balls in play with bat tracking 79154
+  travel to pull   mean   -0.1 sd  15.5  10 50 90:  -16.3   -0.2   15.0
+  ball to pull     mean    5.2 sd  31.7  10 50 90:  -35.3    9.7   40.4
+  launch           mean   13.6 sd  28.6  10 50 90:  -22.0   14.0   50.0
+  bat speed        mean   71.2 sd   7.3  10 50 90:   64.6   72.0   77.9
+  pitch speed      mean   89.5 sd   6.3  10 50 90:   81.5   90.4   96.4
+  attack angle     mean    8.4 sd   9.5  10 50 90:   -2.7    9.0   18.9
+  tilt             mean   32.0 sd   7.0  10 50 90:   23.3   31.9   40.6
+  plate_x          mean   -0.0 sd   0.5  10 50 90:   -0.7   -0.0    0.7
+  intercept y in   mean   30.0 sd   7.8  10 50 90:   20.1   29.8   40.1
+launch 4 to 10, middle of the plate: ball to pull = n 2395 sd left 16.1
+    at the middle          +14.702 (0.335)
+    per deg of travel       +1.297 (0.035)
+    per mph of bat          +0.296 (0.075)
+    per mph of pitch        -0.041 (0.058)
+    per deg of plane term   +0.369 (0.026)
+    plane term here: mean 13.8 sd 15.1
+   the same within hitters: n 2395 sd left 13.5
+    at the middle           +0.000 (0.275)
+    per deg of travel       +1.278 (0.036)
+    per mph of bat          +0.577 (0.088)
+    per mph of pitch        -0.072 (0.056)
+    per deg of plane term   +0.336 (0.027)
+launch -10 to 0, middle of the plate: ball to pull = n 2881 sd left 14.0
+    at the middle          +20.201 (0.269)
+    per deg of travel       +1.133 (0.029)
+    per mph of bat          +0.285 (0.059)
+    per mph of pitch        -0.061 (0.048)
+    per deg of plane term   +0.352 (0.023)
+    plane term here: mean 12.0 sd 14.8
+   the same within hitters: n 2881 sd left 11.9
+    at the middle           +0.000 (0.221)
+    per deg of travel       +1.067 (0.030)
+    per mph of bat          +0.594 (0.068)
+    per mph of pitch        -0.145 (0.046)
+    per deg of plane term   +0.355 (0.024)
+launch 10 to 25, middle of the plate: ball to pull = n 6255 sd left 13.9
+    at the middle           +7.781 (0.180)
+    per deg of travel       +1.436 (0.018)
+    per mph of bat          +0.335 (0.041)
+    per mph of pitch        -0.143 (0.029)
+    per deg of plane term   +0.383 (0.012)
+    plane term here: mean 14.5 sd 16.1
+   the same within hitters: n 6255 sd left 12.8
+    at the middle           -0.000 (0.161)
+    per deg of travel       +1.431 (0.019)
+    per mph of bat          +0.527 (0.050)
+    per mph of pitch        -0.196 (0.028)
+    per deg of plane term   +0.344 (0.012)
+travel within 3 of zero, launch 4 to 10, bat 50 to 65 mph: n 77, ball to pull 16.3 (1.7)
+travel within 3 of zero, launch 4 to 10, bat 65 to 70 mph: n 282, ball to pull 17.9 (0.8)
+travel within 3 of zero, launch 4 to 10, bat 70 to 75 mph: n 574, ball to pull 20.5 (0.5)
+travel within 3 of zero, launch 4 to 10, bat 75 to 90 mph: n 368, ball to pull 22.4 (0.8)
+travel within 3 of zero, launch 4 to 10, plane term -40 to 5: n 204, ball to pull 10.1 (1.1)
+travel within 3 of zero, launch 4 to 10, plane term 5 to 15: n 497, ball to pull 20.1 (0.5)
+travel within 3 of zero, launch 4 to 10, plane term 15 to 25: n 400, ball to pull 24.1 (0.7)
+travel within 3 of zero, launch 4 to 10, plane term 25 to 80: n 202, ball to pull 22.7 (0.8)
+travel within 3 of zero, launch 4 to 10, pitch 60 to 82 mph: n 132, ball to pull 20.6 (1.1)
+travel within 3 of zero, launch 4 to 10, pitch 82 to 90 mph: n 492, ball to pull 19.6 (0.6)
+travel within 3 of zero, launch 4 to 10, pitch 90 to 95 mph: n 422, ball to pull 20.9 (0.8)
+travel within 3 of zero, launch 4 to 10, pitch 95 to 105 mph: n 256, ball to pull 19.9 (0.8)
+within hitters, pitches 91 mph up over the middle: n 18205 sd left 5.0
+    at the middle           -0.000 (0.037)
+    travel per inch of depth  +1.573 (0.007)
+all balls: travel to pull = n 79154 sd left 14.9
+    at the middle           -0.146 (0.053)
+    travel per deg of plane term  +0.252 (0.003)

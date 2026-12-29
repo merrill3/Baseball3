@@ -48,3 +48,5 @@ Every document the owner pasted into the architect session, kept whole so nothin
 - `2026-12-29-0600-1.md`: answer to outside question 17 (Savant's two records of a ground ball)
 - `2026-12-29-0646-1.md`: answer to outside question 22 (the bat ahead of square)
 - `2026-12-29-0707-1.md`: answer to outside question 18 (the runner behind the throw)
+- `2026-12-29-1502-1.md`: answer to outside question 23 (the weak chop: who has it and how fast)
+- `2026-12-29-1502-2.md`: answer to outside question 24 (what Savant's attack_direction measures, and when)

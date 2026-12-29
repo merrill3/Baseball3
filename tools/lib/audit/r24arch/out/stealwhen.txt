@@ -1,0 +1,6 @@
+half innings 81614 not ending on 3 outs 10 (walk-offs and game ends are in it)
+runs {'2024': 21327, '2025': 21606}
+2024 tries 3947 by outs [813, 1398, 1736] [20.6, 35.4, 44.0]
+   by score b4 b23 b1 lvl a1 a23 a4 [83, 330, 491, 1141, 656, 837, 409]
+2025 tries 3861 by outs [881, 1373, 1607] [22.8, 35.6, 41.6]
+   by score b4 b23 b1 lvl a1 a23 a4 [63, 294, 525, 1187, 653, 765, 374]

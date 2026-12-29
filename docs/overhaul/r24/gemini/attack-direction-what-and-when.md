@@ -39,3 +39,17 @@ QUESTIONS
 
 Please write your whole answer in plain text: no LaTeX, no markdown tables or special symbols; spell formulas out in ordinary characters.
 ```
+
+## Short form of the answer (pasted by the owner Dec 29, 2026; whole in `answers/2026-12-29-1502-2.md`)
+- **Pushback.** (1) Savant's depth (30 in) is from the batter's middle one second before release, Driveline's (22 in) from the pelvis at contact; a stride of 6 to 10 in makes them the same depth, which removes most of "25 degrees less pull at the same depth". (2) A degree of bat is 1.3 to 1.6 degrees of ball, so the 20 degree gap is 13 to 15 of bat. (3) One lag would need about 8 ms, not 5, and would put MLB's true attack angle near 19: ruled out more strongly.
+- **Published:** the cameras for the bat run at 300 frames a second; the sweet spot is 6 in from the head; the swing's tilt comes from the 40 ms before contact. **How the direction is computed (which frames, what fit, whether carried forward to contact) is not published,** and nobody has published a check of it against markers or sensors.
+- **Reasoning:** a leading tip of 9 to 11 degrees would need the whole bat moving outward at 13 mph, where every one of Driveline's 84 hitters moves it inward at 6: MLB's tip trails too, by 3 to 6 degrees. Bending, the hands and the ball's time on the bat add 1 to 3 degrees, no more.
+- **Its bet:** four fifths of the gap is how the number is measured or defined. Suspects: a window before contact on direction that the attack angle doesn't share; a projection that removes the part of direction tied to the swing's tilt; the bat's bearing reported in place of travel.
+- **The one check it named:** the ball's pull at travel zero against bat speed, pitch speed and attack angle over tan(tilt).
+
+## Tested by the architect (`tools/lib/audit/r24arch/ad24.py`, `ad24b.py`, `out/`; 79,154 balls in play, May to August 2025; `state.md` 660)
+- **Pitch speed: nothing** (-.04 to -.14 degrees a mph; 19.6 to 20.9 across four bands). So it isn't live pitching against a machine.
+- **Bat speed: yes.** +.27 to +.34 degrees of pull a mph (+.53 to +.59 inside hitters); at travel zero 16.3, 17.9, 20.5, 22.4 from under 65 mph to over 75. That is what a delay in time gives, and what a fixed offset doesn't.
+- **The tilt projection: no, and a second check says why.** The pull does rise with attack angle over tan(tilt), by .35, where the projection asked 1.0 to 1.5. And the rise is the tilted bat's own geometry: for each degree the attack angle is over the launch angle the ball goes .51, .65, .84 degrees more to pull in the flat, middle and steep thirds of tilt, where tan(tilt) is .46, .63, .83. A projection fault would be weaker at steep tilts, not stronger.
+- **The number behaves as travel, not as the bat's bearing:** 1.57 (.01) degrees an inch of depth inside hitters (travel 1.5 to 1.8; bearing 2.3 to 2.6).
+- **What is left:** at attack equal to launch, travel zero and 72 mph the ball goes 12 degrees to pull (10.8 to 13.5 by tilt), growing with bat speed. Most likely a delay of 6 to 8 ms in how the direction is read. **The form of that delay is not published and not verified,** and the attack angle doesn't show it.

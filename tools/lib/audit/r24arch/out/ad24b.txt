@@ -1,0 +1,27 @@
+n 49424
+free: ball to pull on travel, bat, attack angle, launch, tilt
+    middle                             +12.187 (0.071)
+    travel                              +1.238 (0.007)
+    bat mph                             +0.267 (0.015)
+    attack angle                        +0.873 (0.011)
+    launch                              -0.619 (0.005)
+    tilt                                +0.155 (0.010)
+    sd left 15.34
+geometry form: (attack less launch) and (attack less launch) x tan(tilt)
+    middle                             +12.065 (0.070)
+    travel                              +1.337 (0.006)
+    bat mph                             +0.297 (0.015)
+    attack less launch                  +0.660 (0.005)
+    ... x (tan tilt less its mean)      +0.716 (0.027)
+    sd left 15.32
+artifact form: attack/tan(tilt), plus launch
+    middle                              +6.022 (0.107)
+    travel                              +1.373 (0.007)
+    bat mph                             +0.321 (0.016)
+    attack/tan(tilt)                    +0.340 (0.005)
+    launch                              -0.604 (0.005)
+    sd left 15.74
+by tilt third, slope of pull on (attack less launch), travel and bat held:
+    tilt 0 to 29 (mean 24.9, tan 0.46): n 16458, slope 0.507; at attack = launch the ball is 10.8 to pull
+    tilt 29 to 35 (mean 32.2, tan 0.63): n 16508, slope 0.645; at attack = launch the ball is 12.0 to pull
+    tilt 35 to 90 (mean 39.5, tan 0.83): n 16458, slope 0.841; at attack = launch the ball is 13.5 to pull
