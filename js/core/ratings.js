@@ -325,6 +325,8 @@
     // Hidden ways of hitting (R2.4 steps 4b14, 4b18b and 4b19; as his timing, from his id): how much his swings vary, whether he lofts the
     // ball, whether he is a high-ball or a low-ball hitter (B3.tune.BAT and SWING).
     for (const k of ['steady', 'loft', 'highLow']) bat[k] = hiddenZ(drawId(player), k);
+    // Daring (owner's choice, Dec 29, 2026): a hidden runner trait, his own lean to go or to stay, apart from Speed and Baserunning. A normal z.
+    if (T.BALL.second) run.daring = hiddenZ(drawId(player), 'daring');
     bat.aggressiveness = tendZ(tendencyOf(player, 'aggressiveness'));
     bat.swingPath = tendZ(tendencyOf(player, 'swingPath'));
     for (const k of PITCHER_TEND) tendencyOf(player, k); // checked
