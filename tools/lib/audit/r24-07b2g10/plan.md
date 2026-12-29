@@ -39,3 +39,18 @@ Paper only. No seasons, no candidate, nothing in `js/`.
 4. **Speed kept along the bat, read on Driveline** (the measured bat; not on the brief's list): direction asks for less than .714, .3 to .6 (5 in 10; I have seen that the ball turns only .74 of what .714 gives).
 5. **Part 4:** .60 throughout gives a fast less slow of +2.4 to +3.1; rising to .85 to .95 past 40 degrees +3.5 to +4.8 (6 in 10). Balls over by 5, square: 3.2 at .714; .60 2.4 to 3.0; rising 3.8 to 4.8.
 6. **Part 5:** with the measured lead (-5.3 in the plane) the balls out of reach go UP, from 7.4 to 10 to 14 (7 in 10); with the measured barrel 6 to 7 flatter they come down again, to 2 to 5 (6 in 10); the rising share takes 1 to 2 more off. Direction then wants a middle of +20 to +27.
+
+**Got, parts 3 to 5** (`out/lag10.txt`, `base10.txt`, `slide10.txt`, `put10.txt`):
+1. The architect's +2.1 +1.2 +1.8 did **not** come back within .5: +4.5 +3.9 +4.3 on the same balls (n 5,539 5,789 5,775; launch less climb the same to a degree). The difference is what "a square hit's launch" is: ours counts the pitch's spin, which lowers it by about 2. With the spin out, on the squarest fifth: MLB +4.0 +3.6 +4.0, Driveline's unlagged +.8 (.8). *`base10.py` was written after `lag10`'s result was seen.* **The climb's lag: 1.7 to 1.9 thousandths, error .5; .3 to 1.6 with spin in, by what the machine's spin is taken as.** Told -1 to +1: missed.
+2. Direction: ball less pointing on the squarest +10.0 to +10.2 (held). As a lag 5.0 (.4) thousandths. **No one lag fits both** (held).
+3. At one depth MLB's pointing is 25 under Driveline's (told 5 to 15: missed) and its climb 10 to 13 under (told 0 to 6: missed); the two depths' zeros aren't known to be the same.
+4. The share kept, by Driveline's direction: .15 to .45, tightest at .30 (held, the low side).
+5. Fast less slow, .60: +3.9 (told 2.4 to 3.1: missed; my .714 gives +4.4 on these balls where 647 had +3.4); rising +4.7 (held). Over by 5: .60 2.9, rising 3.6 (held; just under).
+6. The measured lead alone puts 12.5 out of reach (held); with the measured flatness 5.6 (told 2 to 5: missed); **sliding makes it worse, 12.2, not better (missed, wrong way)**: on a swing that points the other way the pitch's speed along the bat pulls the ball DOWN. Middle +25 (held).
+
+## Told before one last follow-up (`off10.py`, made because of what `put10` showed, Dec 29, 2026)
+*Seen:* moving the tracker's pointing to the pull side lifts direction's fit by 60 per 1,000 with a square bat, twice 647's lead, and takes the balls out of reach to under 1. I moved it too far (a degree of pointing is worth 1.6 of the ball's direction). *So:* a run of offsets, the size picked on odd game-days and judged on even ones, a middle left free each time.
+1. Direction picks 10 to 16 with a square bat, 8 to 14 with the measured bat (6 in 10); the gain on even days +50 to +70 per 1,000 (7 in 10).
+2. At the picked size the middle left is within 4 of what Driveline's own balls leave (-4.4 square, +3.8 measured) (6 in 10). *This is the test that could fail: the middle isn't used to pick.*
+3. Balls out of reach at it: under 1.0, errors alone .2 to .5 (7 in 10). The two hangs (high balls; direction) then within 6 (4 in 10).
+4. Each year picks within 3 of the others (8 in 10).

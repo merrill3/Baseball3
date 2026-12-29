@@ -8,7 +8,7 @@ def kw(f,q):
     if 'how' in f: k['how']=f['how']
     if 'bk' in f: k['bk']=f['bk']
     if f.get('point'): k['ad']=q.ad.values+f['point']
-    if f.get('lag'): w=later(q,f['lag'],point=not f.get('climbonly')); k['aa'],k['ad'],k['ti']=w.aa.values,w.ad.values+f.get('point',0),w.h.values
+    if f.get('lag'): w=later(q,f['lag'],point=not f.get('climbonly')); k['up'],k['ad'],k['ti']=w.aa.values,w.ad.values+f.get('point',0),w.h.values
     k['flat']=np.full(len(q),f.get('flat',0.)+1e-9); return k
 def cant(a): q,la,f=a; return 100*(la>solve9(q,la,**kw(f,q))[2]+5).mean()
 def made(a):   # the form's own balls, the tracker's errors put on, read by the form: what errors alone put out of reach
