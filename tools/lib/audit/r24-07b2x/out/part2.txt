@@ -1,0 +1,216 @@
+== by the kind of ball (words)
+off 1 liner INF                              378 of   1620  per 1000  233.3 (12.5)   by year 213 231 256; count 116 123 139; a season 126
+off 1 liner OF                                55 of   3629  per 1000   15.2 (2.0)   by year 16 17 13; count 18 21 16; a season 18
+off 1 fly OF                                  57 of  14005  per 1000    4.1 (0.5)   by year 5 4 3; count 21 21 15; a season 19
+off 1 fly INF                                  2 of    421  per 1000    4.8 (4.8)   by year 14 0 0; count 2 0 0; a season 1
+off 1 pop INF                                 29 of   4723  per 1000    6.1 (1.5)   by year 4 9 6; count 6 14 9; a season 10
+off 1 pop OF                                   0 of     11  per 1000    0.0 (27.4)   by year 0 0 0; count 0 0 0; a season 0
+off 2 liner INF                              188 of    956  per 1000  196.7 (15.0)   by year 167 212 211; count 53 68 67; a season 63
+off 2 liner OF                                31 of   1927  per 1000   16.1 (2.9)   by year 18 13 18; count 11 9 11; a season 10
+off 2 fly OF                                  20 of   8048  per 1000    2.5 (0.6)   by year 3 1 3; count 7 4 9; a season 7
+off 2 fly INF                                  2 of    204  per 1000    9.8 (6.9)   by year 0 15 15; count 0 1 1; a season 1
+off 2 pop INF                                  4 of   2758  per 1000    1.5 (1.0)   by year 3 1 0; count 3 1 0; a season 1
+off 2 pop OF                                   0 of      8  per 1000    0.0 (44.2)   by year 0 0 0; count 0 0 0; a season 0
+off 3 liner INF                               49 of    461  per 1000  106.3 (20.5)   by year 79 94 147; count 12 15 22; a season 16
+off 3 liner OF                                 0 of    109  per 1000    0.0 (0.9)   by year 0 0 0; count 0 0 0; a season 0
+off 3 fly OF                                   2 of   4650  per 1000    0.4 (0.4)   by year 1 0 0; count 2 0 0; a season 1
+off 3 fly INF                                  0 of     86  per 1000    0.0 (1.3)   by year 0 0 0; count 0 0 0; a season 0
+off 3 pop INF                                  1 of   1174  per 1000    0.9 (0.9)   by year 0 3 0; count 0 1 0; a season 0
+off 3 pop OF                                   0 of      4  per 1000    0.0 (125.0)   by year 0 0 0; count 0 0 0; a season 0
+
+== by angle, whatever it is called, by who caught it
+off 1 INF <10                                261 of    797  per 1000  327.5 (16.6)   by year 313 356 313; count 84 96 81; a season 87
+off 1 INF 10-25                              114 of    732  per 1000  155.7 (32.7)   by year 124 119 220; count 31 27 56; a season 38
+off 1 INF 25-50                               15 of    571  per 1000   26.3 (6.7)   by year 28 20 32; count 5 4 6; a season 5
+off 1 INF >50                                 19 of   4661  per 1000    4.1 (1.3)   by year 3 7 3; count 4 10 5; a season 6
+off 1 OF <10                                   0 of      1  per 1000    0.0 (1000.0)   by year 0 0 0; count 0 0 0; a season 0
+off 1 OF 10-25                                54 of   3949  per 1000   13.7 (1.8)   by year 14 17 10; count 18 22 14; a season 18
+off 1 OF 25-50                                53 of  11827  per 1000    4.5 (0.6)   by year 5 5 4; count 20 18 15; a season 18
+off 1 OF >50                                   5 of   1864  per 1000    2.7 (1.2)   by year 2 3 3; count 1 2 2; a season 2
+off 2 INF <10                                103 of    452  per 1000  227.9 (27.5)   by year 187 219 281; count 29 33 41; a season 34
+off 2 INF 10-25                               83 of    463  per 1000  179.3 (21.4)   by year 159 222 157; count 24 34 25; a season 28
+off 2 INF 25-50                                5 of    312  per 1000   16.0 (7.1)   by year 10 17 21; count 1 2 2; a season 2
+off 2 INF >50                                  3 of   2688  per 1000    1.1 (0.6)   by year 2 1 0; count 2 1 0; a season 1
+off 2 OF <10                                   0 of      0  per 1000    0.0 (1000.0)   by year 0 0 0; count 0 0 0; a season 0
+off 2 OF 10-25                                29 of   2251  per 1000   12.9 (2.4)   by year 15 10 14; count 11 8 10; a season 10
+off 2 OF 25-50                                21 of   6677  per 1000    3.1 (0.8)   by year 3 2 4; count 7 4 10; a season 7
+off 2 OF >50                                   1 of   1052  per 1000    1.0 (1.0)   by year 0 3 0; count 0 1 0; a season 0
+off 3 INF <10                                 36 of    236  per 1000  152.5 (23.4)   by year 130 138 190; count 10 11 15; a season 12
+off 3 INF 10-25                               13 of    207  per 1000   62.8 (23.3)   by year 28 56 108; count 2 4 7; a season 4
+off 3 INF 25-50                                1 of    118  per 1000    8.5 (8.4)   by year 0 22 0; count 0 1 0; a season 0
+off 3 INF >50                                  0 of   1158  per 1000    0.0 (0.0)   by year 0 0 0; count 0 0 0; a season 0
+off 3 OF <10                                   0 of      1  per 1000    0.0 (1000.0)   by year 0 0 0; count 0 0 0; a season 0
+off 3 OF 10-25                                 0 of   1083  per 1000    0.0 (0.0)   by year 0 0 0; count 0 0 0; a season 0
+off 3 OF 25-50                                 1 of   3148  per 1000    0.3 (0.3)   by year 1 0 0; count 1 0 0; a season 0
+off 3 OF >50                                   1 of    529  per 1000    1.9 (1.9)   by year 6 0 0; count 1 0 0; a season 0
+
+== liners to infielders: by angle
+off 1 la -90 to 0                              0 of      1  per 1000    0.0 (1000.0)   by year 0 0 0; count 0 0 0; a season 0
+off 1 la 0 to 5                               16 of     36  per 1000  444.4 (82.8)   by year 231 500 636; count 3 6 7; a season 5
+off 1 la 5 to 10                             245 of    760  per 1000  322.4 (17.0)   by year 319 349 298; count 81 90 74; a season 82
+off 1 la 10 to 15                             98 of    537  per 1000  182.5 (39.3)   by year 154 130 258; count 28 22 48; a season 33
+off 1 la 15 to 20                             14 of    117  per 1000  119.7 (30.0)   by year 77 125 152; count 3 4 7; a season 5
+off 1 la 20 to 60                              5 of    167  per 1000   29.9 (13.9)   by year 18 16 59; count 1 1 3; a season 2
+off 2 la -90 to 0                              0 of      0  per 1000    0.0 (1000.0)   by year 0 0 0; count 0 0 0; a season 0
+off 2 la 0 to 5                                2 of     19  per 1000  105.3 (70.4)   by year 0 286 0; count 0 2 0; a season 1
+off 2 la 5 to 10                             101 of    433  per 1000  233.3 (29.9)   by year 195 215 293; count 29 31 41; a season 34
+off 2 la 10 to 15                             71 of    342  per 1000  207.6 (38.7)   by year 155 282 180; count 16 33 22; a season 24
+off 2 la 15 to 20                              6 of     67  per 1000   89.6 (34.9)   by year 115 56 87; count 3 1 2; a season 2
+off 2 la 20 to 60                              8 of     94  per 1000   85.1 (34.3)   by year 147 29 80; count 5 1 2; a season 3
+off 3 la -90 to 0                              0 of      0  per 1000    0.0 (1000.0)   by year 0 0 0; count 0 0 0; a season 0
+off 3 la 0 to 5                                4 of     11  per 1000  363.6 (145.0)   by year 0 200 750; count 0 1 3; a season 1
+off 3 la 5 to 10                              32 of    225  per 1000  142.2 (23.3)   by year 133 133 160; count 10 10 12; a season 11
+off 3 la 10 to 15                             10 of    159  per 1000   62.9 (28.7)   by year 34 38 122; count 2 2 6; a season 3
+off 3 la 15 to 20                              3 of     31  per 1000   96.8 (53.1)   by year 0 167 83; count 0 2 1; a season 1
+off 3 la 20 to 60                              0 of     33  per 1000    0.0 (5.3)   by year 0 0 0; count 0 0 0; a season 0
+
+== who caught it
+off 1 P                                       44 of     90  per 1000  488.9 (52.7)   by year 441 542 500; count 15 13 16; a season 15
+off 1 1B                                     176 of    282  per 1000  624.1 (28.8)   by year 568 648 650; count 50 59 67; a season 59
+off 1 2B                                      88 of    483  per 1000  182.2 (17.6)   by year 176 167 205; count 27 29 32; a season 29
+off 1 SS                                      36 of    439  per 1000   82.0 (13.1)   by year 79 83 85; count 12 12 12; a season 12
+off 1 3B                                      34 of    326  per 1000  104.3 (16.9)   by year 102 102 109; count 12 10 12; a season 11
+off 1 C                                        0 of      0  per 1000    0.0 (1000.0)   by year 0 0 0; count 0 0 0; a season 0
+off 2 P                                       16 of     52  per 1000  307.7 (64.0)   by year 150 357 444; count 3 5 8; a season 5
+off 2 1B                                      24 of    195  per 1000  123.1 (30.9)   by year 89 95 185; count 5 7 12; a season 8
+off 2 2B                                      61 of    267  per 1000  228.5 (34.5)   by year 220 294 176; count 20 25 16; a season 20
+off 2 SS                                      69 of    276  per 1000  250.0 (26.1)   by year 241 250 258; count 21 24 24; a season 23
+off 2 3B                                      18 of    166  per 1000  108.4 (25.0)   by year 62 135 140; count 4 7 7; a season 6
+off 2 C                                        0 of      0  per 1000    0.0 (1000.0)   by year 0 0 0; count 0 0 0; a season 0
+off 3 P                                        2 of     20  per 1000  100.0 (67.1)   by year 111 250 0; count 1 1 0; a season 1
+off 3 1B                                       7 of     78  per 1000   89.7 (32.8)   by year 48 79 158; count 1 3 3; a season 2
+off 3 2B                                       7 of    123  per 1000   56.9 (20.9)   by year 77 21 81; count 3 1 3; a season 2
+off 3 SS                                      13 of    137  per 1000   94.9 (25.0)   by year 67 116 102; count 3 5 5; a season 4
+off 3 3B                                      20 of    103  per 1000  194.2 (53.3)   by year 105 185 289; count 4 5 11; a season 7
+off 3 C                                        0 of      0  per 1000    0.0 (1000.0)   by year 0 0 0; count 0 0 0; a season 0
+
+== by whom he was put out: his own foot or tag (unassisted) / all, liners at infielders
+1 own 183 of 378 [[54, 116], [61, 123], [68, 139]] {'1B': {'sum': 175, 'size': 176}, '2B': {'sum': 1, 'size': 88}, '3B': {'sum': 0, 'size': 34}, 'P': {'sum': 2, 'size': 44}, 'SS': {'sum': 5, 'size': 36}}
+2 own 50 of 188 [[16, 53], [22, 68], [12, 67]] {'1B': {'sum': 0, 'size': 24}, '2B': {'sum': 25, 'size': 61}, '3B': {'sum': 0, 'size': 18}, 'P': {'sum': 0, 'size': 16}, 'SS': {'sum': 25, 'size': 69}}
+3 own 20 of 49 [[4, 12], [5, 15], [11, 22]] {'1B': {'sum': 0, 'size': 7}, '2B': {'sum': 0, 'size': 7}, '3B': {'sum': 20, 'size': 20}, 'P': {'sum': 0, 'size': 2}, 'SS': {'sum': 0, 'size': 13}}
+
+== feet from the bag he left (Savant's mark), liners at infielders
+off 1 0 to 20 ft                             120 of    152  per 1000  789.5 (56.6)   by year 667 830 842; count 28 44 48; a season 40
+off 1 20 to 35 ft                             39 of     80  per 1000  487.5 (55.9)   by year 448 583 444; count 13 14 12; a season 13
+off 1 35 to 50 ft                             25 of     74  per 1000  337.8 (79.4)   by year 417 174 407; count 10 4 11; a season 8
+off 1 50 to 70 ft                             77 of    220  per 1000  350.0 (32.2)   by year 348 320 382; count 24 24 29; a season 26
+off 1 70 to 90 ft                             29 of    180  per 1000  161.1 (32.7)   by year 228 129 131; count 13 8 8; a season 10
+off 1 90 to 200 ft                            88 of    913  per 1000   96.4 (9.8)   by year 86 99 105; count 28 29 31; a season 29
+off 2 0 to 20 ft                              20 of     48  per 1000  416.7 (71.2)   by year 353 353 571; count 6 6 8; a season 7
+off 2 20 to 35 ft                             23 of    102  per 1000  225.5 (41.4)   by year 300 216 171; count 9 8 6; a season 8
+off 2 35 to 50 ft                             32 of    145  per 1000  220.7 (53.8)   by year 176 321 146; count 9 17 6; a season 11
+off 2 50 to 70 ft                             49 of    238  per 1000  205.9 (26.2)   by year 173 236 212; count 14 17 18; a season 16
+off 2 70 to 90 ft                             45 of    279  per 1000  161.3 (22.5)   by year 122 160 200; count 11 15 19; a season 15
+off 2 90 to 200 ft                            19 of    144  per 1000  131.9 (40.5)   by year 82 104 213; count 4 5 10; a season 6
+off 3 0 to 20 ft                              14 of     35  per 1000  400.0 (82.8)   by year 214 667 467; count 3 4 7; a season 5
+off 3 20 to 35 ft                              6 of     37  per 1000  162.2 (60.6)   by year 111 125 250; count 1 2 3; a season 2
+off 3 35 to 50 ft                              7 of     37  per 1000  189.2 (64.4)   by year 214 250 158; count 3 1 3; a season 2
+off 3 50 to 70 ft                              6 of     57  per 1000  105.3 (40.6)   by year 0 167 158; count 0 3 3; a season 2
+off 3 70 to 90 ft                              3 of     63  per 1000   47.6 (26.8)   by year 43 53 48; count 1 1 1; a season 1
+off 3 90 to 200 ft                            13 of    232  per 1000   56.0 (15.1)   by year 56 42 78; count 4 4 5; a season 4
+
+== seconds in the air (worked out)
+off 1 0.00 to 0.70 s                          72 of    148  per 1000  486.5 (58.3)   by year 372 571 500; count 16 28 28; a season 24
+off 1 0.70 to 0.85 s                          74 of    171  per 1000  432.7 (39.2)   by year 407 508 379; count 22 30 22; a season 25
+off 1 0.85 to 1.00 s                          68 of    200  per 1000  340.0 (33.5)   by year 368 306 343; count 25 19 24; a season 23
+off 1 1.00 to 1.20 s                          78 of    337  per 1000  231.5 (23.0)   by year 222 217 257; count 26 25 27; a season 26
+off 1 1.20 to 1.50 s                          62 of    397  per 1000  156.2 (20.0)   by year 162 118 187; count 22 15 25; a season 21
+off 1 1.50 to 9.00 s                          24 of    365  per 1000   65.8 (21.7)   by year 40 50 109; count 5 6 13; a season 8
+off 2 0.00 to 0.70 s                          19 of     70  per 1000  271.4 (95.4)   by year 115 444 308; count 3 8 8; a season 6
+off 2 0.70 to 0.85 s                          15 of     97  per 1000  154.6 (36.7)   by year 161 91 212; count 5 3 7; a season 5
+off 2 0.85 to 1.00 s                          19 of    101  per 1000  188.1 (46.6)   by year 94 250 207; count 3 10 6; a season 6
+off 2 1.00 to 1.20 s                          41 of    194  per 1000  211.3 (29.3)   by year 196 221 214; count 11 15 15; a season 14
+off 2 1.20 to 1.50 s                          64 of    273  per 1000  234.4 (25.6)   by year 209 256 240; count 19 22 23; a season 21
+off 2 1.50 to 9.00 s                          30 of    220  per 1000  136.4 (23.1)   by year 146 132 129; count 12 10 8; a season 10
+off 3 0.00 to 0.70 s                          10 of     46  per 1000  217.4 (60.8)   by year 91 133 350; count 1 2 7; a season 3
+off 3 0.70 to 0.85 s                          14 of     69  per 1000  202.9 (58.9)   by year 333 167 148; count 6 4 4; a season 5
+off 3 0.85 to 1.00 s                          11 of     60  per 1000  183.3 (51.6)   by year 150 130 294; count 3 3 5; a season 4
+off 3 1.00 to 1.20 s                           8 of     87  per 1000   92.0 (31.0)   by year 62 111 107; count 2 3 3; a season 3
+off 3 1.20 to 1.50 s                           6 of    106  per 1000   56.6 (30.7)   by year 0 81 100; count 0 3 3; a season 2
+off 3 1.50 to 9.00 s                           0 of     91  per 1000    0.0 (1.2)   by year 0 0 0; count 0 0 0; a season 0
+
+== exit speed
+off 1 0 to 75 mph                             60 of    405  per 1000  148.1 (17.7)   by year 153 118 172; count 22 15 23; a season 20
+off 1 75 to 85 mph                            80 of    284  per 1000  281.7 (32.2)   by year 263 237 344; count 25 22 33; a season 27
+off 1 85 to 95 mph                            96 of    332  per 1000  289.2 (37.6)   by year 252 245 361; count 28 25 43; a season 32
+off 1 95 to 102 mph                           77 of    300  per 1000  256.7 (49.6)   by year 202 352 204; count 19 38 20; a season 26
+off 1 102 to 130 mph                          65 of    297  per 1000  218.9 (24.0)   by year 220 225 211; count 22 23 20; a season 22
+off 2 0 to 75 mph                             25 of    240  per 1000  104.2 (22.2)   by year 122 125 57; count 11 10 4; a season 8
+off 2 75 to 85 mph                            30 of    163  per 1000  184.0 (30.4)   by year 239 175 148; count 11 11 8; a season 10
+off 2 85 to 95 mph                            43 of    201  per 1000  213.9 (39.7)   by year 159 188 290; count 10 13 20; a season 14
+off 2 95 to 102 mph                           41 of    176  per 1000  233.0 (46.1)   by year 150 308 250; count 9 16 16; a season 14
+off 2 102 to 130 mph                          49 of    175  per 1000  280.0 (38.5)   by year 203 316 322; count 12 18 19; a season 16
+off 3 0 to 75 mph                             14 of    122  per 1000  114.8 (28.9)   by year 83 130 125; count 3 6 5; a season 5
+off 3 75 to 85 mph                            12 of     97  per 1000  123.7 (33.4)   by year 108 121 148; count 4 4 4; a season 4
+off 3 85 to 95 mph                             5 of     98  per 1000   51.0 (22.2)   by year 29 88 34; count 1 3 1; a season 2
+off 3 95 to 102 mph                           13 of     71  per 1000  183.1 (94.3)   by year 143 40 360; count 3 1 9; a season 4
+off 3 102 to 130 mph                           5 of     71  per 1000   70.4 (30.4)   by year 45 48 107; count 1 1 3; a season 2
+
+== second (or the base ahead) taken or not; first held by the first baseman
+off 1, second empty                          339 of   1180  per 1000  287.3 (21.1)   by year 259 275 329; count 105 107 127; a season 113
+off 1, second taken                           39 of    440  per 1000   88.6 (13.5)   by year 79 112 76; count 11 16 12; a season 13
+off 2, first empty                            69 of    516  per 1000  133.7 (21.3)   by year 96 140 169; count 17 25 27; a season 23
+off 2, first taken                           119 of    440  per 1000  270.5 (21.2)   by year 257 301 255; count 36 43 40; a season 40
+
+== the count and outs. Full with one out: he may be running
+off 1 liner INF out 0 full                    14 of     35  per 1000  400.0 (82.8)   by year 286 286 571; count 2 4 8; a season 5
+off 1 liner INF out 0 not full               130 of    610  per 1000  213.1 (16.6)   by year 229 202 209; count 46 41 43; a season 43
+off 1 liner INF out 1 full                    26 of     72  per 1000  361.1 (56.6)   by year 333 333 407; count 7 8 11; a season 9
+off 1 liner INF out 1 not full               208 of    903  per 1000  230.3 (19.9)   by year 193 241 260; count 61 70 77; a season 69
+off 1 liner OF out 0 full                      5 of    116  per 1000   43.1 (20.3)   by year 86 29 21; count 3 1 1; a season 2
+off 1 liner OF out 0 not full                 16 of   1415  per 1000   11.3 (2.8)   by year 13 12 8; count 6 6 4; a season 5
+off 1 liner OF out 1 full                      8 of    147  per 1000   54.4 (18.7)   by year 24 80 54; count 1 4 3; a season 3
+off 1 liner OF out 1 not full                 26 of   1951  per 1000   13.3 (2.6)   by year 13 15 12; count 8 10 8; a season 9
+off 1 fly or pop out 0 full                    2 of    604  per 1000    3.3 (3.7)   by year 11 0 0; count 2 0 0; a season 1
+off 1 fly or pop out 0 not full               30 of   7084  per 1000    4.2 (1.3)   by year 4 7 2; count 10 15 5; a season 10
+off 1 fly or pop out 1 full                    4 of    823  per 1000    4.9 (2.4)   by year 4 7 4; count 1 2 1; a season 1
+off 1 fly or pop out 1 not full               52 of  10649  per 1000    4.9 (0.7)   by year 5 5 5; count 16 18 18; a season 17
+off 2 liner INF out 0 full                     3 of     24  per 1000  125.0 (67.5)   by year 250 100 0; count 2 1 0; a season 1
+off 2 liner INF out 0 not full                50 of    322  per 1000  155.3 (20.2)   by year 148 175 144; count 16 18 16; a season 17
+off 2 liner INF out 1 full                    10 of     53  per 1000  188.7 (53.7)   by year 45 294 286; count 1 5 4; a season 3
+off 2 liner INF out 1 not full               125 of    557  per 1000  224.4 (18.7)   by year 189 230 253; count 34 44 47; a season 42
+off 2 liner OF out 0 full                      2 of     67  per 1000   29.9 (24.7)   by year 0 74 0; count 0 2 0; a season 1
+off 2 liner OF out 0 not full                  5 of    680  per 1000    7.4 (3.3)   by year 5 8 10; count 1 2 2; a season 2
+off 2 liner OF out 1 full                      3 of     90  per 1000   33.3 (32.3)   by year 97 0 0; count 3 0 0; a season 1
+off 2 liner OF out 1 not full                 21 of   1090  per 1000   19.3 (4.2)   by year 20 13 25; count 7 5 9; a season 7
+off 2 fly or pop out 0 full                    0 of    343  per 1000    0.0 (0.2)   by year 0 0 0; count 0 0 0; a season 0
+off 2 fly or pop out 0 not full                8 of   3522  per 1000    2.3 (0.8)   by year 1 3 3; count 1 3 4; a season 3
+off 2 fly or pop out 1 full                    0 of    630  per 1000    0.0 (0.1)   by year 0 0 0; count 0 0 0; a season 0
+off 2 fly or pop out 1 not full               18 of   6523  per 1000    2.8 (0.8)   by year 4 1 3; count 9 3 6; a season 6
+on first, one out, full: forced (always)  1042
+
+== by the count, off first, second empty, under two out: balls-strikes
+off 1 liner INF 0-0                           64 of    227  per 1000  281.9 (29.9)   by year 299 270 273; count 26 17 21; a season 21
+off 1 liner INF 2-0,3-1,2-1,1-0 ahead         76 of    243  per 1000  312.8 (48.2)   by year 261 259 404; count 18 22 36; a season 25
+off 1 liner INF x-2 not full                  77 of    325  per 1000  236.9 (23.7)   by year 220 213 287; count 27 23 27; a season 26
+off 1 liner INF full                          34 of     83  per 1000  409.6 (54.0)   by year 368 333 500; count 7 10 17; a season 11
+off 1 fly or pop 0-0                          13 of   2556  per 1000    5.1 (1.4)   by year 5 4 7; count 4 3 6; a season 4
+off 1 fly or pop 2-0,3-1,2-1,1-0 ahead        21 of   3040  per 1000    6.9 (1.5)   by year 5 8 8; count 5 8 8; a season 7
+off 1 fly or pop x-2 not full                 28 of   3920  per 1000    7.1 (2.1)   by year 10 9 3; count 13 11 4; a season 9
+off 1 fly or pop full                          6 of   1006  per 1000    6.0 (2.4)   by year 10 6 3; count 3 2 1; a season 2
+off 1 liner OF 0-0                             5 of    499  per 1000   10.0 (7.7)   by year 0 6 25; count 0 1 4; a season 2
+off 1 liner OF 2-0,3-1,2-1,1-0 ahead          10 of    542  per 1000   18.5 (7.2)   by year 6 31 17; count 1 6 3; a season 3
+off 1 liner OF x-2 not full                   16 of    803  per 1000   19.9 (7.0)   by year 31 22 7; count 8 6 2; a season 5
+off 1 liner OF full                           11 of    200  per 1000   55.0 (16.1)   by year 77 66 34; count 4 4 3; a season 4
+
+== sprint speed (ft/s), liners at infielders; then flies and pops
+off 1 0 to 26 ft/s                            58 of    267  per 1000  217.2 (25.2)   by year 202 225 224; count 18 18 22; a season 19
+off 1 26 to 27 ft/s                           76 of    363  per 1000  209.4 (24.0)   by year 165 215 248; count 20 26 30; a season 25
+off 1 27 to 28 ft/s                           93 of    421  per 1000  220.9 (20.2)   by year 222 194 250; count 34 28 31; a season 31
+off 1 28 to 29 ft/s                          113 of    422  per 1000  267.8 (21.6)   by year 237 255 308; count 32 36 45; a season 38
+off 1 29 to 33 ft/s                           37 of    144  per 1000  256.9 (40.8)   by year 255 333 192; count 12 15 10; a season 12
+off 2 0 to 26 ft/s                            25 of    121  per 1000  206.6 (40.4)   by year 146 286 211; count 7 10 8; a season 8
+off 2 26 to 27 ft/s                           50 of    215  per 1000  232.6 (28.8)   by year 208 261 230; count 15 18 17; a season 17
+off 2 27 to 28 ft/s                           44 of    270  per 1000  163.0 (22.5)   by year 156 167 167; count 15 16 13; a season 15
+off 2 28 to 29 ft/s                           45 of    247  per 1000  182.2 (24.6)   by year 134 193 207; count 9 17 19; a season 15
+off 2 29 to 33 ft/s                           24 of    102  per 1000  235.3 (42.0)   by year 200 212 294; count 7 7 10; a season 8
+off 1 in the air 0 to 26 ft/s                 17 of   3414  per 1000    5.0 (1.5)   by year 5 8 3; count 6 8 3; a season 6
+off 1 in the air 26 to 27 ft/s                23 of   5280  per 1000    4.4 (0.9)   by year 4 5 4; count 6 10 7; a season 8
+off 1 in the air 27 to 28 ft/s                36 of   6086  per 1000    5.9 (1.0)   by year 7 5 5; count 15 11 10; a season 12
+off 1 in the air 28 to 29 ft/s                44 of   5739  per 1000    7.7 (1.4)   by year 7 10 5; count 13 20 11; a season 15
+off 1 in the air 29 to 33 ft/s                22 of   2222  per 1000    9.9 (2.1)   by year 9 10 11; count 6 7 9; a season 7
+
+== what else happened to him on such a ball
+off 1 not doubled off 1242 out going on 4 moved up or scored 33
+off 2 not doubled off 768 out going on 1 moved up or scored 13
+off 3 not doubled off 412 out going on 0 moved up or scored 4
