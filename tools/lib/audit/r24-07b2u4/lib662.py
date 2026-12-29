@@ -74,6 +74,6 @@ def mlbwho(n=200):            # 661's who-tries rows with a bootstrap's error, r
     if not os.path.exists(f):
         a=tab('run','2B'); a['t']=a.n_sb+a.n_cs; h=tab('run','2B','Hold')[['id','y','n_init','L1','G']].rename(columns=dict(n_init='nh',L1='H1',G='HG')); a=a.merge(h,on=['id','y'],how='left'); a['v']=[speed(i,y) for i,y in zip(a.id,a.y)]; a=a[a.v.notna()].reset_index(drop=True); r=who(a,True)
         with Pool(4) as p: b=pd.DataFrame(list(p.map(_bs,[(a[['id','y','t','n_init','v','H1','HG']],s) for s in range(n)])))
-        b[WHO].to_json(H+'/out/mlbwho-draws.json',double_precision=4); json.dump({k:[round(float(r[k]),4),round(float(b[k].std()),4)] for k in WHO},open(f,'w'),indent=0)
+        json.dump({k:[round(float(r[k]),4),round(float(b[k].std()),4)] for k in WHO},open(f,'w'),indent=0)
     return {k:tuple(v) for k,v in json.load(open(f)).items()}
 def mlbrows(): return dict(mlbwho(),**P4)
