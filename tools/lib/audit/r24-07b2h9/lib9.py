@@ -1,6 +1,7 @@
 # 7b2h9: shared parts: MLB's low balls and the bench's, one row a ball, and the slope on the batter's speed.   from lib9 import *
-import os,sys,numpy as np,pandas as pd; from sklearn.ensemble import HistGradientBoostingRegressor as HG; from sklearn.model_selection import GroupKFold
-os.environ.setdefault('OMP_NUM_THREADS','4')
+import os; os.environ.setdefault('OMP_NUM_THREADS','2'); os.environ.setdefault('OMP_WAIT_POLICY','PASSIVE')
+import sys,numpy as np,pandas as pd; from sklearn.ensemble import HistGradientBoostingRegressor as HG; from sklearn.model_selection import GroupKFold
+
 OC='i code who t x yy tb r sx sy ft s ix iy go foul dive how bases d x3 y3 x4 y4 x5 y5 x6 y6'.split()+['%s%s'%(a,p) for p in 'PC1234' for a in ('t','x','y')]   # t1 x1 y1: first base; 2 second; 3 third; 4 short
 YS=(2024,2025,2026); PN={1:'P',2:'C',3:'1B',4:'2B',5:'3B',6:'SS'}; Q=pd.read_pickle('/root/w/q9.pkl'); Q['f1']=(Q.b%2)*1
 XC=['ev','la','q','R','f1','outs']
