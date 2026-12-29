@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/home/user/Baseball3/tools/lib/audit/r24-07b2u6/read668.py", line 39, in <module>
+    t=tries(D,arm,S,new); M=mlb(); O=ours(t); n=t.groupby('base').out.agg(['size','sum','mean']); print('==== %s, seeds %s: tries thrown on: second %d, caught %.1f; third %d, caught %.1f; gain sd on tries of second %.2f ft (MLB 3.77), runners\' speed %.2f'%(arm,' '.join(map(str,S)),n['size'][1],100*n['mean'][1],n['size'][2],100*n['mean'][2],t.gain[t.base==1].std(),t.v[t.base==1].mean()))
+  File "/home/user/Baseball3/tools/lib/audit/r24-07b2u6/read668.py", line 35, in tries
+    t=load(D,arm,S)[1]; fr=90-t.lead; o=1.05-t.start-(.8*(crun(fr,27.5)-crun(fr,t.v)) if new else 0); f=dist if new else (lambda x,v:run(np.maximum(x,0),v)); sec=0 if new else t.base.map(SEC); t['gain']=f(o,t.v)+sec; t['T2']=t.lead+(0 if new else 0)+t.gain-sec; t['d']=90-t.lead-f(o+t.fl,t.v); t['pop']=t.xfer+t.thr; return t
+      ~~~~^^^^^^^^^
+  File "/home/user/Baseball3/tools/lib/audit/r24-07b2u6/emu668.py", line 15, in load
+    for s in S: o.append(pd.read_csv('%s/%s-%d.ch'%(D,arm,s),sep='\t',header=None,names=CH).assign(y=s)); t.append(pd.read_csv('%s/%s-%d.tr'%(D,arm,s),sep='\t',header=None,names=TR).assign(y=s))
+                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 873, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 300, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 1645, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 1904, in _make_engine
+    self.handles = get_handle(
+                   ~~~~~~~~~~^
+        f,
+        ^^
+    ...<6 lines>...
+        storage_options=self.options.get("storage_options", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/common.py", line 930, in get_handle
+    handle = open(
+        handle,
+    ...<3 lines>...
+        newline="",
+    )
+FileNotFoundError: [Errno 2] No such file or directory: '/root/w/r668/a1-675.ch'

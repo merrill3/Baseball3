@@ -3,7 +3,7 @@
 import sys,os,json; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../r24-07b2u4']
 from lib662 import *; from scipy.special import ndtr; from scipy.optimize import least_squares
 CH='G inn half outs b s lead base occ r v j ld judge z p left c fl xfer thr cov spot'.split(); TR='base r p c left out n v lead start fl xfer thr cov margin outs occ'.split()
-TAU=.74; LEAD={1:12.,2:18.}; SEC={1:3.,2:7.}; TAG=.12; WHO=json.load(open(H+'/../r24-07b2u4/arms/lwho.json')); RATE={1:(.067,.68,.85),2:(.038,.78,.92)}
+H=os.path.dirname(os.path.abspath(__file__)); TAU=.74; LEAD={1:12.,2:18.}; SEC={1:3.,2:7.}; TAG=.12; WHO=json.load(open(H+'/../r24-07b2u4/arms/lwho.json')); RATE={1:(.067,.68,.85),2:(.038,.78,.92)}
 dist=lambda t,v:np.where(t<=0,0,v*t-TAU*v*(1-np.exp(-np.maximum(t,0)/TAU)))
 def crun(d,v):
     t=d/v+.8*TAU

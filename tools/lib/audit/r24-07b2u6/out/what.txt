@@ -1,0 +1,24 @@
+MLB: caught 21.7, foot -3.5, tenth 10.7 (1.2), a foot at the catch 3.2 (.8), distance on the catcher's time +.52 ft a tenth (.14), slow less fast 1.6 to 1.8, distance at the catch 56.1
+ after seen | run level | caught foot | tenth, a foot at the catch | distance a tenth | slow less fast: adapt as delivery, the old reading | at the catch | go x
+Traceback (most recent call last):
+  File "/home/user/Baseball3/tools/lib/audit/r24-07b2u6/what668.py", line 11, in <module>
+    fsolve(f,[l['run'][0],l['level'][0]],xtol=2e-3,maxfev=14); e,w,r=f.k; g0=g0 or w.sum(); t=tenth(e,w); print(' %.3f %.3f | %.3f %+.3f | %.1f %+.2f | %.1f %.1f | %+.2f | %+.2f %+.2f | %.1f | %.2f'%(af,se,l['run'][0],l['level'][0],r['out'],r['foot'],t[0],t[1],t[2],r['slow'],r['slow, the old reading'],r['d'],w.sum()/g0),flush=True)
+                                                                                              ~~~~~^^^^^
+  File "/home/user/Baseball3/tools/lib/audit/r24-07b2u6/what668.py", line 5, in tenth
+    W=np.bincount(ck,w,n); A=lambda x:np.bincount(ck,w*x,n)/np.maximum(W,1e-9); q=W>W.sum()/n*.3; W=W[q]; P,d,v,o=[A(x)[q] for x in (e['pop'],e['d'],c.v.values,100*e['pout'])]; f=lambda X,y:np.linalg.lstsq(np.column_stack([np.ones(len(y))]+X)*(W**.5)[:,None],y*W**.5,rcond=None)[0]; b=f([P,d,v],o); return -b[1]/10,b[2],f([P],d)[1]/10
+                                                                                                                   ~^^^
+  File "/home/user/Baseball3/tools/lib/audit/r24-07b2u6/what668.py", line 5, in <lambda>
+    W=np.bincount(ck,w,n); A=lambda x:np.bincount(ck,w*x,n)/np.maximum(W,1e-9); q=W>W.sum()/n*.3; W=W[q]; P,d,v,o=[A(x)[q] for x in (e['pop'],e['d'],c.v.values,100*e['pout'])]; f=lambda X,y:np.linalg.lstsq(np.column_stack([np.ones(len(y))]+X)*(W**.5)[:,None],y*W**.5,rcond=None)[0]; b=f([P,d,v],o); return -b[1]/10,b[2],f([P],d)[1]/10
+                                      ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (343,) (255,) 
+ 0.435 0.001 | 0.959 +0.355 | 22.4 -3.55 | 6.3 2.4 | -0.12 | +2.80 -0.93 | 57.9 | 1.00
+ 0.360 0.001 | 0.959 +0.302 | 22.4 -4.30 | 7.3 2.8 | -0.13 | +2.79 -0.93 | 57.9 | 0.99
+ 0.300 0.001 | 0.960 +0.262 | 22.4 -5.16 | 8.4 3.2 | -0.14 | +2.79 -0.92 | 57.9 | 0.99
+ 0.270 0.001 | 0.960 +0.242 | 22.4 -5.73 | 9.0 3.5 | -0.14 | +2.79 -0.92 | 57.9 | 0.99
+ 0.220 0.001 | 0.960 +0.212 | 22.4 -6.99 | 10.2 4.0 | -0.15 | +2.78 -0.92 | 57.9 | 0.98
+ 0.436 0.100 | 0.943 +0.354 | 22.4 -3.52 | 6.2 2.3 | +0.01 | +2.87 -0.85 | 57.9 | 0.93
+ 0.436 0.300 | 0.910 +0.351 | 22.4 -3.47 | 6.2 2.3 | +0.20 | +3.00 -0.73 | 57.9 | 0.80
+ 0.436 0.600 | 0.858 +0.346 | 22.4 -3.38 | 6.2 2.4 | +0.40 | +3.13 -0.61 | 57.9 | 0.64
+ 0.300 0.100 | 0.942 +0.261 | 22.4 -5.12 | 8.3 3.1 | +0.02 | +2.88 -0.84 | 57.9 | 0.91
+ 0.300 0.300 | 0.906 +0.257 | 22.4 -5.03 | 8.3 3.1 | +0.23 | +3.02 -0.70 | 57.9 | 0.77
+ 0.300 0.600 | 0.850 +0.250 | 22.4 -4.88 | 8.4 3.3 | +0.43 | +3.15 -0.58 | 57.9 | 0.60
