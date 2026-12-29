@@ -46,6 +46,8 @@ C. Running on the pitch with fewer than two out.
 D. Anything in the fact sheet that looks wrong to someone who knows these plays, or a public source I've missed (Statcast lead or "runner reaction" data, a team analyst's talk, a SABR or Sloan paper, a coaching study with stopwatch or high-speed video).
 
 Please give sources (links) for every figure, and say plainly where nothing measured exists.
+
+Please write your whole answer in plain text: no LaTeX, no markdown tables or special symbols; spell formulas out in ordinary characters.
 ```
 
 ## Short form of the answer

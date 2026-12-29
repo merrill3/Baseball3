@@ -60,6 +60,8 @@ D. The infielder's choice.
 E. Anything in the fact sheet that looks wrong to someone who knows this play, or a simpler way to pin down the start that I've missed (for example a public timing of runners scoring from third on a ground ball, a wild pitch or a sacrifice fly, from which a start could be backed out).
 
 Please give sources (links) for every figure, and say plainly where nothing measured exists.
+
+Please write your whole answer in plain text: no LaTeX, no markdown tables or special symbols; spell formulas out in ordinary characters.
 ```
 
 ## Short form of the answer

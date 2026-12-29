@@ -45,4 +45,6 @@ QUESTIONS
 6. Is there any public data set I've missed that records the target base of an outfield throw, play by play, for 2021 to 2026?
 
 Please separate what is measured and published (with the source) from what is coaching doctrine and from your own reasoning. If a number is a guess, say so. If you'd model the defense's choice differently from "home when the play there is close, else at the runner behind", say how, and what in the tables above supports it.
+
+Please write your whole answer in plain text: no LaTeX, no markdown tables or special symbols; spell formulas out in ordinary characters.
 ```

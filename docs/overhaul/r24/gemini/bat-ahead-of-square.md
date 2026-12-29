@@ -36,4 +36,6 @@ QUESTIONS
 4. Is there any measurement of how much of a ball's speed along the bat's length survives a hit (we use .714: rolling grip), above all on contact 2 inches off center?
 5. Why would the lead be larger on inside pitches but smaller the farther in front the ball is met?
 6. Is there a well-known reason, other than the bat's angle, for fair balls to go about 15 degrees more to the pull side than such a collision gives (sidespin in flight, the direction of travel being an average over the last moments, the tracker's own definition)?
+
+Please write your whole answer in plain text: no LaTeX, no markdown tables or special symbols; spell formulas out in ordinary characters.
 ```

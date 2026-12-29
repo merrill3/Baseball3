@@ -55,3 +55,22 @@ WHAT I NEED
 
 8. Anything we are not asking that we should.
 ```
+
+## Short form of the answer (pasted by the owner Dec 29, 2026; whole in `answers/2026-12-29-0600-1.md`)
+**What it says**
+1. **The written place (hc_x, hc_y) is a person's click on a diagram** (published: Petti 2017, baseballr, the Gameday documents), never announced as replaced by tracking. **Our own table has the fingerprint:** written less tracked, right-handed batters less left-handed, is +3.6, +2.2, +2.3, +2.2 degrees at third, short, second and first: every infielder at once, as a marker who clicks nearer the usual spot than where the fielder shaded would make. No camera or ball does that.
+2. **The tracked place may be noisier than rounding alone.** From our three spreads (bat against tracked 5.49, bat against written 5.67, written against tracked 5.9), with errors independent, tracked's own error is about 4.0 degrees and written's 4.3, where a 15 ft cell alone gives 1.8. If so our made-up world priced tracked too well. It asks for the three spreads inside single cells.
+3. **The outfield offset (x +7 ft, y -6.5) is near half a cell:** either the 15 ft grid is floored, not centred, or the usual origin for hc is off by 2.5 to 2.8 pixels.
+4. **Who is charged with a hit:** published only as "the fielder assigned responsibility"; its guess is the infielder with the highest chance of the out, not the nearest by angle, which would explain our 58 of 100 against MLB's 42 toward first from the second baseman (the first baseman is shallower and has a shorter play).
+5. **Balls nobody's list holds:** pitcher's and catcher's balls, bunts, low liners charged to an outfielder (5 to 10 degrees), balls with no chance for anyone, untracked balls with filled-in speed and angle. All countable from the pitch file.
+6. **Starts are taken at the pitch's release** (Tango): a few feet deeper than at contact, hardly any change sideways.
+7. **Sidespin and bounces can't make the hits' offset:** they would move left-handers' more than right-handers'; ours is the other way (1.9 against .9).
+8. **The right comparison:** play our seasons, put our own starts and meeting points on Savant's grid by its rule, and compare cell by cell; never feed rounded MLB balls to exact fielders (that is where our +9.7 on outs and -7.6 on hits came from).
+9. **Its pushbacks:** the join keeps 65 of 100 and drops the densest cell (routine outs); and our sheet says both "reach 12.5 of 1,000 too many" and "let 10 to 14 too many through", which it reads as the leak being at first, pitcher, catcher or the unlisted balls.
+10. **Tests:** park by park (a marker is local, the cameras aren't); the three spreads inside cells and by depth; the unlisted balls counted by kind; an outfield-fitted map of hc applied to the infield.
+
+**Tested by the architect before anything is built (647b)**
+- **3, the grid: answered here.** The grid's values on this machine's files are 15 ft cells given at their centres (-22, -7, 8, 23, 38 ...: 15k + 8), every position. So the grid isn't floored-and-biased, 573's "right to half a foot" stands, and the outfield offset lives in the hc map's origin.
+- Its arithmetic in 1 and 2 is right on the sheet's numbers. 2 leans on a pooled 5.9 against two within-cell spreads: unsettled until the three are taken in one cell.
+- 1 agrees with 631a ("everything tracked"). 7 agrees with 631.
+- **Nothing is built. Step 7b2f9 (paper) runs its tests and the cell-by-cell comparison.** The infield's reach stays closed (574a) until that is read; any new try in `js/` is the owner's to allow.

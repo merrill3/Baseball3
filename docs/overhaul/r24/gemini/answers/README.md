@@ -45,3 +45,4 @@ Every document the owner pasted into the architect session, kept whole so nothin
 - `2026-12-28-1620-1.md`: answer to outside question 14 (balls met deep, hitters' own middles, right v right)
 - `2026-12-29-0523-1.md`: answer to outside question 16 (the hung bat's ceiling)
 - `2026-12-29-0524-1.md`: answer to outside question 15 (the chop's first bounce)
+- `2026-12-29-0600-1.md`: answer to outside question 17 (Savant's two records of a ground ball)
