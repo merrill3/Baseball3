@@ -1,0 +1,26 @@
+BALL.second's rule: a fielder asked about the man on second, a season [1396, 1345, 1303, 1304] of them already stealing third [19, 17, 15, 24] mean 18.8
+put out on singles, base recorded {(0, 3): 90, (0, 4): 27, (1, 4): 315}
+  ours first to third        chances  22540, all 30.1 of 100 |  40 runner-seasons of 30 or more:  11.6  25.4  38.8 | chance alone  20.3  30.0  40.2
+  MLB  first to third        chances  17257, all 31.4 of 100 |  21 runner-seasons of 30 or more:  21.2  29.0  43.3 | chance alone  22.1  31.2  40.9
+  ours first to third        chances  22540, all 30.1 of 100 | 349 runner-seasons of 20 or more:  13.0  28.0  45.9 | chance alone  18.4  29.8  42.3
+  MLB  first to third        chances  17257, all 31.4 of 100 | 228 runner-seasons of 20 or more:  14.3  28.3  46.3 | chance alone  19.4  31.1  43.8
+  ours second to home        chances  17839, all 60.7 of 100 |   3 runner-seasons of 30 or more:  54.7  73.3  76.0 | chance alone  54.4  60.9  66.6
+  MLB  second to home        chances  14215, all 62.8 of 100 |   2 runner-seasons of 30 or more:  69.6  77.2  84.8 | chance alone  59.3  63.2  67.0
+  ours second to home        chances  17839, all 60.7 of 100 | 126 runner-seasons of 20 or more:  45.8  60.0  79.6 | chance alone  47.7  60.8  73.6
+  MLB  second to home        chances  14215, all 62.8 of 100 |  97 runner-seasons of 20 or more:  45.5  66.7  80.0 | chance alone  49.5  63.0  75.7
+
+THE CODE IN PLAY: the lead man who could go, each pitch
+  base 1: true chance over pitches 10th 50th 90th 0.39 0.73 0.90; seen under 0.68 on 42 of 100 pitches; when he goes he sees 0.886, the truth is 0.787, he is safe on 0.785
+     by speed (<26.5, to 27.5, to 28.5, up): true 0.63 0.68 0.69 0.71 | by jump thirds, true 0.85 0.71 0.48 | goes of 1,000 by jump thirds 47 29 16
+     true chance over 1,000 goes under .70: 210; under break-even .73 in truth 256
+  base 2: true chance over pitches 10th 50th 90th 0.31 0.64 0.85; seen under 0.78 on 65 of 100 pitches; when he goes he sees 0.905, the truth is 0.755, he is safe on 0.745
+     by speed (<26.5, to 27.5, to 28.5, up): true 0.56 0.60 0.62 0.64 | by jump thirds, true 0.79 0.62 0.38 | goes of 1,000 by jump thirds 15 6 4
+     true chance over 1,000 goes under .70: 272; under break-even .73 in truth 327
+  goes a season that a wild pitch or passed ball swallowed: 27
+
+THROWS OVER, MLB, each man against his own rate with none (full count out): tries of 1,000 seen, his own rate gives
+  0: 15.4, 15.1 [337774]
+  1: 60.1, 23.0 [43746]
+  2: 130.4, 27.0 [3542]
+  throws over a chance with first alone, by speed fifth 0.06 0.12 0.18 0.25 0.32
+  first and second, tries of third: 219 a season, both went on 68 of 100; third alone out 33.2, with both out 11.9; full count under two 3

@@ -35291,3 +35291,203 @@ Files: `tools/lib/audit/r24-07b2g10/` (`plan.md`; `bat10.py`, `lead10.py`, `part
 - **What cancels:** short right -32 against center and deep right +4 to +12 inside a level total (48.6 for 48.8); the lead's outs (.3 for 2.4) bought by the mended cut; several "in" cells have 30 to 60 plays.
 - **Told and got (653b), mine: 1 of 4.** Third's tag within 5 everywhere: no. Short right within 15: no. A sheet: no, as told. The cushion and the outfielder's error trade freely: no, the cushion is pinned.
 - **Ruled.** (1) **No build and no further paper on the runner behind the throw in R.** It is about 117 plays a league-season for the man on first and the tag-ups behind a lead; the form and the cushion are kept on paper (`tools/lib/audit/r24-07b2t/HANDOFF.md`) for whoever opens it. *Claude's default, scope-shaping: flagged to the owner.* (2) The man on third on short flies to right goes on the map as a small open row of the clock's. (3) No dispatch follows: new sessions wait for the owner's word on usage.
+## 658. Step 7b2u: the steal, as MLB tries it and as ours does (paper). **We try second 787 times too few a season (3,063 for 3,850), and it isn't the runner's legs: with two out we are 813 short, on full counts under two out 157 short, and on every other count under two out 183 too many. Our tries don't read the score at all; MLB's fall to a seventh when four or more behind. At third we try as often as MLB (520, 526) but are put out more (25.5 of 100, 19.1). And who is safe is wrong inside a level total: our quick jumpers are out on 11 of 100 tries, our slow ones on 32** (Dec 29, 2026; `claude/r24-07b2u`; nothing in `js/`; no candidate, no new seeds; `tools/lib/audit/r24-07b2u/`, told first in `plan.md`)
+
+**For the architect, first**
+1. 🚩 **Two of your four told lines are overturned.** We are not short in every fifth of speed: the two slowest fifths try as often as MLB's. The surplus of men caught at third is the safe rate, not the tries.
+2. 🚩 **The census's 51 too many caught at third is 32, counted alike.** Its 81 left out about 20 a season who were picked off second and put out going on (`POCS3`). Ours are 132 on these seeds as they were there.
+3. 🚩 **One number of ours points the wrong way.** `CPU.steal.twoOut` is .6: ours goes less with two out. MLB goes more.
+4. 🚩 **Our runner picks his tries by his own mistake.** When he goes he sees 89 of 100; the truth is 79. At third he sees 91 and has 75. A quarter of his tries of second, and a third of third, are under .73 in truth.
+5. **The steal does want a habit, about .70 (.03) in log odds beyond speed, and it lasts.** But ours already has .50 (.02) by another road, Baserunning's jump. A habit laid on top as it stands would make too much.
+
+### 1 and 2. Tries and outs, side by side
+*A chance: a runner on the base when the plate appearance begins, the next base open; tried if the scorer gave him a steal or caught stealing from that base in it. "A season" and "out" hold every try, also from a base reached in the middle of one. MLB 2024 to 2026: 129,984 chances of second, 77,428 of third, 52,044 of home, 913,505 pitches with a man on. Ours: 172,905, 98,761 and 60,712 in four seasons. Chances a season are level (43,291 and 43,226). Errors in brackets. Each year alone, by pitch, by inning and score: `out/cells.txt`.*
+
+| Second | MLB tried of 100 | Ours | MLB a season | Ours | MLB out of 100 | Ours |
+|---|---|---|---|---|---|---|
+| **All** | **8.56** (.18): 8.8 8.6 8.2 | **6.74** (.19) | 3,850 | 3,063 | 21.7 (.6) | 20.4 (1.0) |
+| None out | 7.0 (.3) | **8.2** (.2) | 829 | 956 | 22.9 | 20.4 |
+| One out | 8.6 (.1) | 8.0 (.3) | 1,377 | 1,277 | 23.7 | 20.2 |
+| **Two out** | **9.7** (.3) | **4.7** (.1) | 1,643 | **830** | 19.5 | 20.7 |
+| First alone | 8.3 (.1) | 6.8 (.2) | 3,102 | 2,582 | 25.0 (.5) | 21.6 (.9) |
+| **First and third** | 10.4 (.7) | 6.3 (.3) | 610 | 332 | **8.7** (.8) | **20.3** (1.5) |
+| **Behind by 4 or more** | **1.5** (.1) | **6.8** (.2) | 73 | 312 | 11.9 | 22.7 |
+| Behind 2 or 3; by 1 | 4.8; 9.7 | 6.8; 6.5 | 302; 507 | 440; 368 | 19; 22 | 21; 21 |
+| Level | 10.1 (.3) | 6.9 (.2) | 1,141 | 812 | 23.2 | 19.6 |
+| Ahead by 1; 2 or 3 | 11.3; 12.3 | 6.9; 6.7 | 631; 785 | 399; 449 | 23; 21 | 19; 20 |
+| Ahead by 4 or more | 8.0 (.3) | 6.2 (.2) | 410 | 283 | 20.5 | 21.6 |
+| Innings 1 to 3; 4 to 6; 7 to 9 | 9.2 8.4 8.0 | 6.6 6.7 6.9 | | | 23 23 19 | 20 20 22 |
+| 7th on: behind by 4 or more; level; ahead 2 or 3 | .9; 13.4; 14.8 | 6.8; 6.6; 7.5 | 25; 239; 313 | 172; 132; 173 | 8; 18; 21 | 26; 23; 20 |
+| Left-hander; right-hander | 7.5; 9.0 | 6.6; 6.8 | 982; 2,868 | 854; 2,209 | 23; 21 | 21; 20 |
+| Speed under 25.5 ft/s; to 26.5 | 1.8; 2.9 | 1.6; 3.0 | 72; 222 | 65; 135 | 23; 25 | 21; 23 |
+| to 27.5; to 28.5 | 5.6; 10.1 | 4.6; 7.1 | 673; 1,287 | 563; 1,160 | 24; 22 | 22; 20 |
+| to 29.5; over | 15.3; 21.9 | 11.3; 17.2 | 1,082; 510 | 781; 361 | 21; 18 | 21; 18 |
+| Each side's own fifths, slow to fast | 2.3 4.3 6.9 11.1 17.0 | 2.5 4.6 5.6 7.8 12.7 | | | 24 24 24 22 20 | 22 21 22 20 20 |
+| **Full count under two out,** of 1,000 pitches | **43.9** | **6.1** | 184 | 27 | 44 (3) | 20 (4) |
+| Every other count, of 1,000 pitches | 23.6 | 20.2 | 3,665 | 3,036 | 20.6 | 20.4 |
+| 0-0; 0-2; 1-2; 2-2; 3-0; 3-1 | 23 25 26 23 10 10 | 25 17 17 14 20 9 | | | | |
+
+| Third | MLB tried of 100 | Ours | A season | Ours | MLB out of 100 | Ours |
+|---|---|---|---|---|---|---|
+| **All** | 1.77 (.08): 1.9 1.8 1.6 | 1.87 (.15) | 526 | 520 | **19.1** (1.2) | **25.5** (2.4) |
+| None; one; two out | .9 2.7 1.4 | **2.3** 2.3 1.3 | 64 277 185 | 148 224 149 | 19 24 **12** | 26 25 **26** |
+| Second alone; first and second | 1.85; 1.69 | 2.18; 1.58 | 307; 219 | 319; 201 | 20; 19 | 25; 26 |
+| Behind by 4 or more; ahead 2 or 3 | .4; 2.7 | 2.0; 1.9 | 12; 123 | 52; 83 | 16; 16 | 24; 25 |
+| **Left-hander;** right-hander | **2.4; 1.5** | 1.9; 1.9 | 201; 325 | 145; 375 | 18; 20 | 24; 26 |
+| Fifths of speed | .5 .9 1.3 2.4 3.3 | .6 1.2 1.5 2.1 3.9 | | | 17 26 23 20 16 | 31 27 25 28 23 |
+
+- **Home:** MLB tries on .28 of 100 chances (50 a season, 45 of them with first and third) and is out on 57 (5) of 100. Ours never: the game doesn't ask.
+- **Two at once, first and second:** MLB 149 plays a season, somebody out on 12 of 100; ours 201, 26 of 100. *MLB's man on second goes alone on a third of such tries; ours never can.* First and third together: MLB 17, ours none. *MLB's counts take in a lead man caught while the other moves up.*
+- **How MLB's tries of second began:** a clean pitch 90.4 of 100 (out 19.5), a ball in the dirt 4.3 (out 6.7), picked off and gone on 3.7 (out 97), a throw over 1.3 (out 12). *Ours are all on clean pitches; there MLB is out 19.5 and we 20.4.*
+- **Other outs and moves, a season:** picked off first 162, second 32, third 13, and about 168 more put out going on; a pickoff throw gets away 149 times; safe, then put out going on 4; another man put out behind a try 1; nobody tries to stop him 290 (96 of 100 of them from the 9th on). Ours has only the throw that gets away.
+- **A go from first alone, how it ends** (MLB's `>` mark; ours counted): off the full count alike. Steal 65 and 64 of 100, met 16 and 17, foul 16 and 18 under two out. **Full count under two out: MLB goes on 248 of 1,000 pitches, ours on 33.** With two out and a full count MLB goes on 995 of 1,000; `fullGo` does that for balls in play.
+
+**The spread: tries of second of 100 chances, 10th 50th 90th**
+
+| | Seen | Chance alone | ... with speed |
+|---|---|---|---|
+| MLB runner-seasons of 60 chances (912) | .7 5.9 19.7 | 5.1 8.4 12.1 | 1.9 7.0 17.4 |
+| Ours (1,234) | 1.3 5.3 14.4 | 3.9 6.6 9.7 | 1.9 6.0 13.2 |
+| MLB clubs (90) | 5.6 8.2 11.6 | 7.5 8.5 9.6 | 6.6 8.4 10.7 |
+| Ours (120) | 5.0 6.6 9.0 | 5.9 6.7 7.6 | 5.3 6.7 8.3 |
+
+*Of third (40 chances): MLB runners 0 0 5.3, ours 0 1.3 4.7.*
+
+**What each number of ours does, from the functions** (`B3.manager.cpu.steal`; `stealMargin`, `steal`, `stealOdds`, `goers` in `ball.js`; `runSteal` in `game.js`; numbers in play from `out/owed.txt`)
+
+| Number | What it does |
+|---|---|
+| `STEAL.delivery` 1.05 | The pitcher's time to the plate, **the same for every pitcher and every runner.** Only his pitch's flight differs |
+| `STEAL.secondLead`, `BALL.lead` | Feet he starts with; the same for all but his Baserunning's `lead` |
+| `STEAL.adapt` .8 | Takes back four fifths of what his **speed** gives. It leaves his **jump** whole. So the true chance runs only from .63 to .71 slow to fast, but .85 .71 .48 by jump, quick to slow |
+| `STEAL.sd` .12, `BALL.playSd` | Luck on the play |
+| `steal.min` .68 .78; `full` .85 .92; `rate` .067 .038 | Below `min` he stays (42 of 100 pitches at first, 65 at second); then the chance of going on this pitch climbs to `rate` |
+| `steal.judge` .8 | His error on the chance, drawn anew on every pitch. **He goes when he errs upward** |
+| `steal.twoOut` .6 | Two out: goes less. MLB's sign is the other |
+| `steal.green` .42 | e^(.42 a ft/s): this makes fast men go more; the slope is near MLB's |
+| The double | The man on second alone judges. If he goes, the man on first always goes too; if he stays, first can't go |
+| Not read at all | Count, inning, score, the pitcher's hand, a throw over, whether the catcher would throw |
+| The throw | One race against the lead man, **always thrown,** also with a man on third. `ERR.stealThrow` .016: it gets away on a safe steal |
+| `BALL.fullGo` | Two out, full count, forced men: seen only by a ball in play |
+| The pickoff (`WP.bk` .00145 a pitch) | A balk or a throw that gets away, whoever is on. **It can never get an out, so it only costs** |
+| A wild pitch | Takes the place of a going man's steal (27 a season); MLB's scorer gives him the steal |
+
+**The three reads owed on `hbfw2`**
+- **A man already stealing third is looked at by `BALL.second`'s rule 19 times a season** (19 17 15 24), of 1,337 looks asked for.
+- **Going rates by runner, 10th 50th 90th** (30 chances or more in a season; few reach it, so 20 beside it). *Singles, bunts and errors out, 649's count on both sides.*
+
+| | Ours, 30 or more | MLB | Ours, 20 or more | MLB | Chance alone (20), ours; MLB |
+|---|---|---|---|---|---|
+| First to third (all 30.1; 31.4) | 12 25 39 [40 men] | 21 29 43 [21] | 13 28 46 [349] | 14 28 46 [228] | 18 30 42; 19 31 44 |
+| Second to home (60.7; 62.8) | 55 73 76 [3] | 70 77 85 [2] | 46 60 80 [126] | 46 67 80 [97] | 48 61 74; 50 63 76 |
+
+- **628a's rows** (614's reader): first out at third 8.2 (6.5) and 5.8 (3.7), at home with the bases full 19.4 (23.3); double plays 32.8, 27.8, first alone 31.1 (32.3, 27.2, 32.6); no throw home with .12 s or less (0 of 352). All pass. **A runner only 27.2 for 21.3: the known miss.** Infield hits 67.6 for 60.5: the known level. *36 of 37 gates; seeds already spent, so this is a read and not a verdict.*
+
+### 3. Where they part, and what cancels
+*Our own chances put through MLB's rates (a fit on MLB: outs, men on, score, late, hand, speed) give 3,903 tries of second a season; ours are 2,914 on the same count (chances begun with the plate appearance). So the gap is choice, not chances.*
+
+| Ours less that, a season | |
+|---|---|
+| Two out; one; none | **-974** (14); -138 (17); **+123** (15) |
+| Behind by 4 or more; 2 or 3; by 1 | **+231** (9); +103 (10); -174 (9) |
+| Level; ahead by 1; 2 or 3; 4 or more | -391 (14); -280 (10); -391 (10); -87 (8) |
+| Fifths of speed (MLB's cuts), slow to fast | -17 -37 -211 -283 -442 (5 to 17) |
+| Against left; right | -140; -850 |
+| Of third: outs none, one, two | +76 (6); -40 (7); -24 (6) |
+| Of third: left; right; behind by 4 or more; ahead 2 or 3 | -41; +53; +36; -33 |
+
+**What cancels**
+1. **Under two out against two out.** Off the full count: +183 under two, -813 with two. *Raise `rate` alone and under two out goes further over.*
+2. **Behind against ahead:** +334 against -1,323 of second, by score. Of third +55 against -42, which is why third looks level.
+3. **Third, none out against one and two out:** 148 tries for 64, against 372 for 462.
+4. **Slow against fast is not one of them:** the shortage grows with speed, but no fifth is over.
+5. 🚩 **Safe rates, level in all and wrong inside.** Of 100 tries of second ours are out 10.9, 19.8, 32.2 by jump, quick to slow. Beyond speed and luck, runners differ by 9.2 points (.3) in ours, 4.1 (1.3) in MLB. First and third too often (20 for 9), first alone too seldom (22 for 25). Third too often (25.5 for 19.1).
+6. **Our spread of runners looks near MLB's for the wrong cause:** ours is the jump, theirs a habit.
+7. **Pitchers:** beyond the runner, tries against them differ by .45 of their size in MLB (.17 of the .20, squared, is there the next year); ours by .19.
+8. **Pickoffs:** we lack about 375 outs and have the throws that get away.
+
+**The runner's own part (MLB)**
+- **Speed is about two thirds** of how runners differ in tries of second (.71 to .23, squared size, once states are out).
+- **What is left lasts: .86 (.15) of it is there the next year,** each pair of years alike (.86, .87); the plain tie is .61 over 427 pairs. Of third .90 (.21).
+- **His club holds about an eighth of it** (.030 of .232); clubs' own leans last .57 (.22).
+- **In size: .70 (.03) in log odds beyond speed for second, 1.07 (.04) for third** (a fit; each year .70 .75 .65; 1.00 1.05 1.15).
+- **Those who lean more aren't put out more:** by last year's lean, thirds, out on 22.7, 22.1, 21.0 of 100 (1.0 each); less what speed gives +.8, +.4, -1.5. *So it is no sign of rashness, as 649 found on the other plays.*
+- **649's tie of .14 with grounders and hits stands and wasn't done again.** *So a shared Daring would give the steal almost nothing: the steal wants its own draw.*
+- **Ours: .50 (.02) for second, .64 (.04) for third.** With the jump put in, .12 is left of both.
+
+### 4. The verdict: what a build would need
+
+| Part | What it is | Measured, fitted or missing |
+|---|---|---|
+| **When** | By outs, score with inning, count, men on. MLB's cells are here; two out goes up, not down | **Measured.** Each year agrees |
+| **Third** | Its own states: one out most, few with none, 1.6 times as often against a left-hander | **Measured** |
+| **Full count under two out** | A go on 248 of 1,000 pitches with first alone. It is not a steal by chance: MLB is out on 44 of 100 of the tries that come of it | **Measured** (how often, how it ends). By speed: 653 |
+| **Who** | Speed's slope; a lasting draw of his own for second, about .65 (`.70 x root .86`), and for third about 1.0 | **Fitted.** Whether second's and third's draws are one: **not read** |
+| **The jump** | It decides who is safe far too much, while speed is held to a fifth. Before a habit goes in, this comes down, or runners will differ too much | Ours **measured.** MLB's spread in outs is weak (4.1, error 1.3). **What Baserunning is worth on a steal in MLB: missing** |
+| **His judgment** | He mustn't choose on his error. A chance by state and man, not a fresh misreading each pitch, does that | Ours **measured.** How well MLB's man knows his chance: **missing** |
+| **Two at once** | The man on first follows on about 68 of 100, and not always. First and third is its own play | **Measured** |
+| **The defense** | The throw not made with a man on third; indifference in the 9th; the pitcher's own time to the plate and his hold | How often and how it ends: **measured.** Throw made or not: **missing** (no code says). A pitcher's time to the plate: **missing** here |
+| **Pickoffs** | 207 outs and 168 more put out going on, a season | **Measured.** What the player sees of it is the owner's (637's list) |
+| **Home** | 50 tries a season | **Measured.** The rule "no steal of home" is ours |
+
+- **The order I'd take:** the states (`twoOut`, score, count) with the judging mended, since they are measured and carry most of the 787; then the jump against the habit, together; then the double and first and third. *My reading; the architect rules.*
+- **Not one at a time:** the states alone put tries right and leave who is safe wrong; the habit alone makes runners differ too much.
+- **After one throw over MLB's man goes on 60 of 1,000 pitches, where his own rate with none gives 23; after two, 130 for 27.** *I wouldn't build on it: pitchers throw over when they expect him to go, so this isn't what a throw over causes.*
+
+### Told and got
+| Told | Got |
+|---|---|
+| Architect: short in every fifth, 3 in 5 | **No:** the two slowest are level |
+| Architect: MLB falls by half when four behind, ours doesn't move, 4 in 5 | **Yes:** 1.5 for 10.1; ours 6.8 for 6.9 |
+| Architect: caught at third from tries, not the rate, 3 in 5 | **No:** 520 for 526 tries; out 25.5 for 19.1 |
+| Architect: lean lasts at .5 or more, 1 in 2 | **Yes:** .86 (.15) |
+| MLB tries of second 6.5 to 8.5; third 1.6 to 3; home .1 to .4 | **8.56,** just over; 1.77; .28 |
+| Two out most; full count 1.2 to 3.5 times | yes; 1.9 |
+| Slowest and fastest fifth 1.5 and 17; safe 72 and 81 | 2.3 and 17.0; 76.5 and 80.1 |
+| Left .65 to .95 of right; began as a pickoff 4 to 11 | .84; 5.0 |
+| Lasts .5 to .8 | **.86** |
+| Ours: slowest fifth under a third of MLB's; fastest 1.0 to 1.6 | **no,** level; **no,** .75 |
+| Our caught at third: both causes | **no,** the rate alone |
+| Our habit near 0 | **no,** .50. I had read `adapt` as holding the jump too |
+| The habit it wants .5 to .9 | .70 |
+| Looked at under 15 times | **no,** 19 |
+| 628a's rows within 2 of 646's | yes |
+| *After the cells were read, so not from nothing:* our chances at MLB's rates about 3,800; two out -800 | 3,903; -974 |
+
+### Decisions (Claude's default)
+- **A chance is counted by plate appearance, with pitches beside it.** *Why: the brief's word; pitches are needed for the count.*
+- **Picked off and put out going on counts as a try, apart in its own row.** *Why: the scorer calls it caught stealing. It moves the census's caught at third from 81 to 100.*
+- **Safe on an error counts as safe.**
+- **Fifths cut on each side's own runners, with bands in ft/s beside them.** *Why: one alone could hide a difference in the runners.*
+- **Our seasons were played on 7b2r8's copy with recorders.** *Why: 628a's reader needs them. The copy gives `39096a04`, like `js/`.*
+- **No run value put on any of it.** *Why: not asked; a build will need it.*
+
+### Not verified
+- **A strikeout with a caught stealing makes the full count's 44 of 100 look bad:** a foul, a ball in play or ball four leaves no try, so only strikeouts are seen there.
+- Whether MLB's catcher threw. Leads and pitchers' times weren't read.
+- The 10th to 90th of clubs in ours are seeds, not years: what lasts can't be read there.
+- Season 652 has 3,343 tries of second, the others 2,871 to 3,030; the error by season holds it.
+- 637's 2,586 steals of second for ours is 2,437 on this arm and these seeds. *I didn't look for the cause.*
+- 653's full counts by speed weren't done again.
+
+**Checks:** `gametest.js 1000 7` on `js/` and on the copy with the recorder: `39096a04`, all checks passed. `node tools/test.js` and `boot-check.js` not run (nothing in `js/` or `tools/tests` changed). **New seeds: none** (651 to 654 replayed). MLB's totals meet the census: steals of second 3,005 (3,006), of third 422 (422). No play text and no runner's or club's row in any file.
+**How to read it again:** `tools/lib/audit/r24-07b2u/HANDOFF.md`. **Context at the end:** I have no meter; I guess about 150,000 tokens, and nothing was summarized.
+*(The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.)*
+**Branch:** `claude/r24-07b2u`. **Next:** the architect's ruling.
+
+### 658a. Ruling on 658 (the steal): **accepted. We try second 787 times a season too few, and the shortfall is not speed: it is when we try. With two out we are 813 short (one number of ours points the wrong way), on full counts under two out 157 short, and we never read the score (four or more behind: ours tries on 6.8 of 100 chances, MLB on 1.5). At third we try as often and are out more (25.5 of 100 for 19.1). Inside a level safe rate, our quick jumpers are out on 11 of 100 and our slow ones on 32** (the architect, Dec 29, 2026)
+- **Merged by squash** (one conflict in `state.md`, both sides kept; no markers; no names; nothing in `js/`, `tools/tests`, `docs/plan.md`). Four parts; context about 150,000 by its own guess, never summarized: the cap of four parts held.
+- **Checked by me,** Retrosheet 2024 and 2025 with my own count of the codes (no bases rebuilt): tries of second 3,947 and 3,861 a year (658: 3,850 over three years, which fall 8.8, 8.6, 8.2 of 100); of third 567 and 531 (658: 526). *Ours is the session's.*
+- **Told and got (654b), mine: 2 of 4.** Short in every fifth of speed: **no,** the two slowest are level; the shortfall is in the fast. Tries fall by half when four behind: yes (to a seventh). Third's surplus from tries: **no, from the safe rate.** The lean lasts .5 or more: yes, .86 (.15).
+- **What stands, each measured unless said.**
+  1. **When MLB tries second:** two out 9.7 of 100 chances for our 4.7 (`CPU.steal.twoOut` .6 makes ours go less; MLB goes more); none out 7.0 for our 8.2; level or ahead 10 to 12, behind by four or more 1.5, ours 6.2 to 6.9 whatever the score; the 7th on and level 13.4 for 6.6; left-handers 7.5 against right-handers 9.0, ours alike.
+  2. **First and third: MLB tries on 10.4 of 100 and is out on 8.7; ours 6.3 and 20.3.** The defense seldom throws; ours always does.
+  3. **Our runner picks his tries by his own mistake** (`steal.judge` .8, drawn anew each pitch, and he goes when it errs upward): he sees .89 and has .79; at third .91 and .75.
+  4. **`STEAL.adapt` takes back four fifths of speed and none of the jump:** the true chance runs .63 to .71 slow to fast but .85 to .48 by jump. Outs by jump 10.9, 19.8, 32.2 of 100 inside a level total. Runners differ by 9.2 points beyond speed where MLB's differ by 4.1 (1.3).
+  5. **The steal wants a habit of about .70 (.03) in log odds beyond speed (1.07 at third; a fit), and ours already has .50 through Baserunning's jump.** The two are mended together or not at all. *This is the size Daring's share on the steal would have; 649 found it goes with the grounder's lean only at .14, so it is mostly the steal's own habit.*
+  6. **Two at once:** MLB's man on second goes alone on a third of such tries; ours never can, and the man on first always follows (201 plays for 149, somebody out on 26 of 100 for 12).
+  7. The census's "51 too many caught at third" is 32 counted alike.
+- **What cancels:** two out -813 against other counts +183 and none out +127; too many tries when behind against too few when level or ahead; quick jumpers too safe against slow ones too often out; the runner's upward error against `min`; tries of third level with a worse rate.
+- **Owed reads, now in:** a runner already stealing third is looked at by `BALL.second`'s rule 19 times a season (small; left as it is); going rates by runner are in 658; 628a's rows pass on `hbfw2` but "a runner only" (27.2 for 21.3, the known miss).
+- **Missing for a build:** whether the catcher threw; pitchers' times to the plate (ours one number for all); how well MLB's runner judges his chance; what Baserunning is worth on a steal.
+- **Ruled.** (1) **The steal is ready for a candidate on a scratch copy, in two small steps:** first *when* (the score, the outs' sign, the full count under two out, the pitcher's hand: all measured rates, no new mechanism), then *who* (the jump against speed and the habit, with the runner's judgment). **Not dispatched: new sessions wait for the owner's word on usage.** (2) First and third, the lone go from second, and steals of home are named gaps for the second step. (3) No change to Daring's meaning: its share on the steal is sized in the second step, keeping the grounder's total.
