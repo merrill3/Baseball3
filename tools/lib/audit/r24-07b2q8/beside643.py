@@ -7,7 +7,7 @@ def allp(c):
     z=base(q,N)
     for m,Kn in ((I,'KI'),(q.P,'KP')): M={**N,'KI':N[Kn]}; d=line(q,{**N,'KI':N[Kn]} if Kn=='KI' else P_(N),c,m); k=m.values; z=np.where(k,z+c*q.F.values+hat(q.sdir.values,N[Kn])@d,z)
     return pgo(q,N,z)
-def P_(N): return {**N,'KI':N['KP']}
+def P_(N): return {**N,'KI':N['KP'],'I':N['P']}
 pa=allp(-.59); print('(a) THE CLOCK OVER ALL BALLS, -.59 a second, in place of short\'s -1.15; second2, 643 to 650, by weights: MLB | second2 | short\'s | all balls | all balls less second2 (error)')
 w1,wa=wgo(q,p,p1),wgo(q,p,pa); r0,r1,ra=(rows(q,w) for w in (ones,w1,wa)); d=se(bys(q,wa)-bys(q,ones)); m=mrows()
 for k in r0: print('  %-38s %5s | %5.1f | %5.1f | %5.1f | %+.1f (%.1f)%s'%(k,'%.1f'%m[k] if k in m else '-',r0[k],r1[k],ra[k],ra[k]-r0[k],d[k],'   <-- out of its gate' if lim(k) and k in m and abs(ra[k]-m[k])>lim(k) else ''))
