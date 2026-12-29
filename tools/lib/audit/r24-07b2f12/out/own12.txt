@@ -1,0 +1,9 @@
+low balls 154131: tracked 87.7 of 100, by the written place 5.0, pitcher and catcher 7.3
+feet from where he stood (both on the squares): MLB's listed plays an infielder ended with, ours (meas2) as they fall. of 100 of the group in 0-6, 6-10, 10-15, 15-20, 20+
+  under 85  MLB hits, not deflected  15.1   9.4  12.6  13.4  49.5 (3773) | MLB outs  26.9  15.9  18.0  14.4  24.8 (40494) | ours hits, no door  16.2  10.6  12.1  11.9  49.2 (3795) | door   7.1   7.2   6.6  12.4  66.7 (1162) | ours outs  24.9  15.9  17.8  14.6  26.8 (55420)
+            hits of 100 at each distance: MLB   5.3   5.6   6.5   8.4  16.3; ours   4.8   5.2   5.2   6.8  15.1; ours without the door   4.3   4.4   4.5   5.3  11.2
+  85 up     MLB hits, not deflected  16.5  11.4  15.9  16.0  40.3 (3140) | MLB outs  34.6  18.5  18.0  13.3  15.7 (61043) | ours hits, no door  20.0  13.2  14.6  13.3  38.9 (2919) | door   9.8   9.6  14.8  17.7  48.1 (3304) | ours outs  28.4  17.8  19.8  14.9  18.9 (75141)
+            hits of 100 at each distance: MLB   3.0   3.7   5.0   6.4  12.3; ours   4.1   5.0   5.8   8.0  16.1; ours without the door   2.7   2.8   2.8   3.3   7.4
+  95 up     MLB hits, not deflected  18.5  12.2  17.3  16.3  35.7 (1764) | MLB outs  36.6  19.1  17.8  12.7  13.7 (35328) | ours hits, no door  23.9  15.4  15.9  14.3  30.5 (1689) | door  10.9  10.7  16.9  17.6  43.9 (1944) | ours outs  29.9  18.4  19.8  15.1  16.8 (40241)
+            hits of 100 at each distance: MLB   3.2   3.9   5.3   6.6  12.2; ours   4.9   6.0   7.0   8.7  16.8; ours without the door   3.2   3.4   3.3   3.8   7.1
+outs and errors an infielder picked up past 125, 140, 155 ft, of 1,000 low balls, both on the squares: MLB 413.7 243.4 48.6; ours 298.7 93.6 11.2 (exact 304.5 75.2 6.2)

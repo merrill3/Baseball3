@@ -1,0 +1,103 @@
+low balls 154131: tracked 87.7 of 100, by the written place 5.0, pitcher and catcher 7.3
+MLB infield hits, 85 mph and more: 4419, 28.7 of 1,000 low balls; by year 29.4 28.8 27.8
+  15 ft and more from the nearest usual spot       2059  13.36 (0.29) of 1,000 low balls   46.6 of 100
+  10 to 15                                          928   6.02 (0.19) of 1,000 low balls   21.0 of 100
+  6 to 10                                           620   4.02 (0.16) of 1,000 low balls   14.0 of 100
+  under 6                                           812   5.27 (0.18) of 1,000 low balls   18.4 of 100
+    15 up and deflected                             291   1.89 (0.11) of 1,000 low balls    6.6 of 100
+    under 10 and deflected                          329   2.13 (0.12) of 1,000 low balls    7.4 of 100
+  deflected                                         746   4.84 (0.18) of 1,000 low balls   16.9 of 100
+  knocked down, bobbled, fumbled or dropped           0   0.00 (0.00) of 1,000 low balls    0.0 of 100
+  dived, slid                                         0   0.00 (0.00) of 1,000 low balls    0.0 of 100
+  a throw named (any)                                 0   0.00 (0.00) of 1,000 low balls    0.0 of 100
+  late, not in time, beat it out                     39   0.25 (0.04) of 1,000 low balls    0.9 of 100
+  "infield" named                                     0   0.00 (0.00) of 1,000 low balls    0.0 of 100
+  "sharp"                                           416   2.70 (0.14) of 1,000 low balls    9.4 of 100
+  "soft" or "weak"                                   16   0.10 (0.03) of 1,000 low balls    0.4 of 100
+    (a throw named anywhere in the play's words)    181   1.17 (0.09) of 1,000 low balls    4.1 of 100
+  first touched by the pitcher                      526   3.41 (0.15) of 1,000 low balls   11.9 of 100
+    of them deflected                               354   2.30 (0.12) of 1,000 low balls    8.0 of 100
+  ended with the pitcher (his, not deflected on)    159   1.03 (0.08) of 1,000 low balls    3.6 of 100
+  first touched by the catcher                        0   0.00 (0.00) of 1,000 low balls    0.0 of 100
+  left: an infielder, under 15 ft, not deflected   1816  11.78 (0.27) of 1,000 low balls   41.1 of 100
+  left: an infielder, 15 up, not deflected         1685  10.93 (0.26) of 1,000 low balls   38.1 of 100
+MLB infield hits, 95 and more: 2617, 17.0 of 1,000 low balls; by year 17.1 17.6 16.2
+  15 ft and more from the nearest usual spot       1159   7.52 (0.22) of 1,000 low balls   44.3 of 100
+  10 to 15                                          536   3.48 (0.15) of 1,000 low balls   20.5 of 100
+  6 to 10                                           385   2.50 (0.13) of 1,000 low balls   14.7 of 100
+  under 6                                           537   3.48 (0.15) of 1,000 low balls   20.5 of 100
+    15 up and deflected                             186   1.21 (0.09) of 1,000 low balls    7.1 of 100
+    under 10 and deflected                          233   1.51 (0.10) of 1,000 low balls    8.9 of 100
+  deflected                                         500   3.24 (0.15) of 1,000 low balls   19.1 of 100
+  knocked down, bobbled, fumbled or dropped           0   0.00 (0.00) of 1,000 low balls    0.0 of 100
+  dived, slid                                         0   0.00 (0.00) of 1,000 low balls    0.0 of 100
+  a throw named (any)                                 0   0.00 (0.00) of 1,000 low balls    0.0 of 100
+  late, not in time, beat it out                     19   0.12 (0.03) of 1,000 low balls    0.7 of 100
+  "infield" named                                     0   0.00 (0.00) of 1,000 low balls    0.0 of 100
+  "sharp"                                           401   2.60 (0.13) of 1,000 low balls   15.3 of 100
+  "soft" or "weak"                                    4   0.03 (0.01) of 1,000 low balls    0.2 of 100
+    (a throw named anywhere in the play's words)     99   0.64 (0.06) of 1,000 low balls    3.8 of 100
+  first touched by the pitcher                      340   2.21 (0.12) of 1,000 low balls   13.0 of 100
+    of them deflected                               232   1.51 (0.10) of 1,000 low balls    8.9 of 100
+  ended with the pitcher (his, not deflected on)     98   0.64 (0.06) of 1,000 low balls    3.7 of 100
+  first touched by the catcher                        0   0.00 (0.00) of 1,000 low balls    0.0 of 100
+  left: an infielder, under 15 ft, not deflected   1089   7.07 (0.22) of 1,000 low balls   41.6 of 100
+  left: an infielder, 15 up, not deflected          920   5.97 (0.20) of 1,000 low balls   35.2 of 100
+MLB infield hits, under 85, beside: 5028, 32.6 of 1,000 low balls; by year 32.6 32.5 32.7
+  15 ft and more from the nearest usual spot       2333  15.14 (0.31) of 1,000 low balls   46.4 of 100
+  10 to 15                                          951   6.17 (0.20) of 1,000 low balls   18.9 of 100
+  6 to 10                                           682   4.42 (0.17) of 1,000 low balls   13.6 of 100
+  under 6                                          1062   6.89 (0.21) of 1,000 low balls   21.1 of 100
+    15 up and deflected                             162   1.05 (0.08) of 1,000 low balls    3.2 of 100
+    under 10 and deflected                          149   0.97 (0.08) of 1,000 low balls    3.0 of 100
+  deflected                                         399   2.59 (0.13) of 1,000 low balls    7.9 of 100
+  knocked down, bobbled, fumbled or dropped           0   0.00 (0.00) of 1,000 low balls    0.0 of 100
+  dived, slid                                         0   0.00 (0.00) of 1,000 low balls    0.0 of 100
+  a throw named (any)                                 0   0.00 (0.00) of 1,000 low balls    0.0 of 100
+  late, not in time, beat it out                     51   0.33 (0.05) of 1,000 low balls    1.0 of 100
+  "infield" named                                     0   0.00 (0.00) of 1,000 low balls    0.0 of 100
+  "sharp"                                             3   0.02 (0.01) of 1,000 low balls    0.1 of 100
+  "soft" or "weak"                                 1212   7.86 (0.23) of 1,000 low balls   24.1 of 100
+    (a throw named anywhere in the play's words)    314   2.04 (0.11) of 1,000 low balls    6.2 of 100
+  first touched by the pitcher                      812   5.27 (0.18) of 1,000 low balls   16.1 of 100
+    of them deflected                               200   1.30 (0.09) of 1,000 low balls    4.0 of 100
+  ended with the pitcher (his, not deflected on)    608   3.94 (0.16) of 1,000 low balls   12.1 of 100
+  first touched by the catcher                       97   0.63 (0.06) of 1,000 low balls    1.9 of 100
+  left: an infielder, under 15 ft, not deflected   1996  12.95 (0.29) of 1,000 low balls   39.7 of 100
+  left: an infielder, 15 up, not deflected         1926  12.50 (0.28) of 1,000 low balls   38.3 of 100
+ours (meas2), infield hits, 85 mph and more, of 1,000 low balls on MLB's mix, by feet 0-3 3-6 6-10 10-15 15-20 20+; all; of 100
+  all                                             2.64  2.69  3.95  6.46  7.77  8.90 ; 32.41 ; 100.0
+  knocked down (BALL.quick), an infielder         1.72  1.54  1.77  1.39  0.82  0.36 ;  7.61 ;  23.5
+  knocked down, the pitcher                       0.11  0.17  0.19  0.18  0.23  0.44 ;  1.33 ;   4.1
+  the race lost, an infielder standing            0.08  0.07  0.11  0.13  0.14  0.22 ;  0.75 ;   2.3
+  the race lost, after a dive                     0.02  0.08  0.31  1.16  1.87  2.72 ;  6.15 ;  19.0
+  the race lost, the pitcher or catcher           0.00  0.00  0.00  0.00  0.00  0.00 ;  0.00 ;   0.0
+  the door, nobody had reached it                 0.51  0.68  1.39  3.50  4.61  5.06 ; 15.76 ;  48.6
+  the door, it got by a man first                 0.20  0.15  0.18  0.09  0.09  0.11 ;  0.81 ;   2.5
+  the rest                                        0.00  0.00  0.00  0.00  0.00  0.00 ;  0.00 ;   0.0
+ours (meas2), infield hits, 95 and more, of 1,000 low balls on MLB's mix, by feet 0-3 3-6 6-10 10-15 15-20 20+; all; of 100
+  all                                             1.82  1.82  2.55  3.97  4.53  4.99 ; 19.67 ; 100.0
+  knocked down (BALL.quick), an infielder         1.24  1.11  1.24  1.01  0.57  0.24 ;  5.41 ;  27.5
+  knocked down, the pitcher                       0.06  0.10  0.10  0.11  0.15  0.24 ;  0.76 ;   3.9
+  the race lost, an infielder standing            0.02  0.02  0.04  0.02  0.03  0.04 ;  0.18 ;   0.9
+  the race lost, after a dive                     0.00  0.05  0.15  0.61  0.99  1.39 ;  3.19 ;  16.2
+  the race lost, the pitcher or catcher           0.00  0.00  0.00  0.00  0.00  0.00 ;  0.00 ;   0.0
+  the door, nobody had reached it                 0.37  0.46  0.92  2.17  2.73  3.03 ;  9.67 ;  49.2
+  the door, it got by a man first                 0.11  0.08  0.11  0.06  0.06  0.05 ;  0.46 ;   2.3
+  the rest                                        0.00  0.00  0.00  0.00  0.00  0.00 ;  0.00 ;   0.0
+ours (meas2), infield hits, under 85, beside, of 1,000 low balls on MLB's mix, by feet 0-3 3-6 6-10 10-15 15-20 20+; all; of 100
+  all                                             2.72  2.60  3.59  4.49  5.18  8.44 ; 27.03 ; 100.0
+  knocked down (BALL.quick), an infielder         0.24  0.29  0.24  0.23  0.18  0.07 ;  1.25 ;   4.6
+  knocked down, the pitcher                       0.19  0.13  0.20  0.22  0.34  0.57 ;  1.65 ;   6.1
+  the race lost, an infielder standing            1.80  1.67  2.36  2.60  2.50  4.00 ; 14.92 ;  55.2
+  the race lost, after a dive                     0.04  0.05  0.14  0.32  0.59  1.04 ;  2.17 ;   8.0
+  the race lost, the pitcher or catcher           0.11  0.09  0.13  0.12  0.12  0.09 ;  0.66 ;   2.5
+  the door, nobody had reached it                 0.17  0.22  0.37  0.88  1.34  2.53 ;  5.51 ;  20.4
+  the door, it got by a man first                 0.17  0.16  0.15  0.12  0.11  0.14 ;  0.85 ;   3.1
+  the rest                                        0.00  0.00  0.00  0.00  0.01  0.00 ;  0.01 ;   0.0
+where an infielder had it, feet from home, 10 50 90 (balls): MLB's list on outs and errors | the list on hits (doubtful, 651) | the written place on hits | ours, plays made: outs | ours, race lost or knocked down | ours, the door
+  85 up, 15 ft and more     117  143  157 (16330) |  122  149  161 (1635) |  112  144  167 (1802) |  112  134  148 (22106) |  121  156  166 (1290) |  126  147  157 (2024)
+  85 up, under 15           110  137  154 (44588) |  111  136  156 (1908) |  104  135  169 (2091) |  106  128  142 (51055) |  104  128  156 (1629) |  126  141  154 (1280)
+  under 85, 15 and more      94  129  152 (13652) |   82  118  156 (1934) |   61  111  153 (2004) |   92  117  135 (18438) |   84  109  161 (1644) |  126  134  162 (767)
+picked up past 125 ft, past 140, past 155: of 1,000 low balls. outs and errors: MLB's list 413.1 243.9 48.2; ours 304.5 75.2 6.2 | hits: the written place 24.9 17.0 7.3; ours 36.1 22.2 9.2
+same, by the nearest man's feet 15 up: 137.6 85.5 21.5 ; 122.5 38.0 4.3 ; 14.0 10.0 4.1 ; 22.2 15.1 7.1
