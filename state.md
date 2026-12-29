@@ -31809,3 +31809,139 @@ By seconds to spare, the same reader on both (so its fault is in both; shapes, n
   2. **A gate that reads outs on a tag-up reads 632's count** (put out at the base ahead or past it; a runner doubled off is no try).
   3. 🚩 **One family, named so it isn't mended in three places:** where our runners' tries match MLB's, our outs are too few: left field on hits in the air (2.3 against 9.2), third on tag-ups (1.2 against 1.9; one out .7 against 1.4), and 632's readers couldn't size `sure` or `luck`. **Each is small; together they say the race in our game is surer than MLB's** (a throw's seconds, or what the runner knows, vary less). *Not a cause yet: a direction. The outside question queued on left field's throw is widened to ask it (how much a throw's seconds from glove to bag vary, by field and depth, and whether anyone has measured it).*
   4. **The runner session has ended** (hand-off `tools/lib/audit/r24-07b2r7/HANDOFF.md`). **7b2r7b goes to a fresh session now.** From the hand-off: our recorder writes no row for a man on first or for a runner doubled off; the trial adds them on the scratch copy before anything is counted.
+
+## 636. Step 7b2r7b: the runner behind the lead, a trial with nothing fitted (paper and a scratch copy). **Close, but no sheet. With no new number the runner from second goes on 49.0 of 100 flies where the lead made it (MLB 50.1), and ten of the fifteen cells are within 10 of 100. It misses in two places: short flies to right (he goes on 37 of 100, MLB 71), and the man on first, who is put out on 17 of 100 tries (MLB 6.5). One number can't mend both, so I stopped** (Dec 29, 2026; `claude/r24-07b2r7b`; nothing in `js/`; `tools/lib/audit/r24-07b2r7b/`, told first in `plan.md`)
+
+🚩 **Read these first**
+1. **The game has no seconds for a throw that is cut.** The cutoff in `ball.js` line 68 is a comment on one average speed. That branch is stopped, as the brief says. The game does have seconds for a throw that arrives at a base and is sent on from there (`caughtBall`), so I played two arms:
+   - **`hbs`, the strict one:** when the throw is for the lead, the runner behind stays.
+   - **`hbr`:** he has until the ball has reached the lead's base and been sent on to his. **This stands in for the cut throw and is my reading, not the brief's words.**
+2. **On a tag-up our defense always throws at the lead,** so "when it would today" has no number on a fly. I took a hit's: no throw at .4 s or more to spare. *Claude's default.*
+3. **`DESIGN.md` line 47 says trailing runners hold on a tag-up,** in the same line as an owner's choice ("you send the lead runner"). `docs/archive/plan-M1-M2.md` has the holding as Claude's default. A build would change that line.
+
+**1. The fifteen cells** (`out/count.txt`; from second, the lead made it, third alone and full together; he goes, of 100 flies; one error in brackets)
+
+| | MLB 2024 2025 2026 | MLB [flies] | `hbs` | `hbr` | `hbr` less MLB |
+|---|---|---|---|---|---|
+| Left under 260 ft | 23 40 18 | 26.5 (7.6) [34] | 0 | 35.8 (6.6) | +9 |
+| 260 to 290 | 28 8 9 | 14.5 (3.1) [131] | 0 | 9.5 (2.3) | -5 |
+| 290 to 320 | 4 6 5 | 4.9 (1.7) [164] | 1.4 | 2.8 (1.1) | -2 |
+| 320 to 350 | 28 27 32 | 28.4 (4.5) [102] | 24.1 | 24.4 (4.4) | -4 |
+| 350 up | 70 50 60 | 61.7 (6.3) [60] | 80.8 | 77.8 (7.3) | **+16** |
+| Center under 260 | 0 33 57 | 45.5 (15.0) [11] | 0 | 30.4 (9.6) | **-15** |
+| 260 to 290 | 32 21 21 | 24.4 (4.9) [78] | 1.0 | 15.3 (3.9) | -9 |
+| 290 to 320 | 19 14 10 | 13.7 (2.4) [204] | 17.6 | 15.0 (2.6) | +1 |
+| 320 to 350 | 59 47 40 | 48.1 (3.4) [216] | 65.0 | 64.1 (3.0) | **+16** |
+| 350 up | 83 88 88 | 86.3 (2.0) [284] | 91.3 | 94.9 (1.3) | +9 |
+| Right under 260 | 80 75 83 | 78.4 (5.8) [51] | 0 | 37.5 (11.3) | 🚩 **-41** |
+| 260 to 290 | 65 70 68 | 67.9 (3.9) [140] | 31.1 | 36.2 (3.8) | 🚩 **-32** |
+| 290 to 320 | 61 72 75 | 69.8 (3.3) [189] | 74.0 | 77.6 (3.1) | +8 |
+| 320 to 350 | 89 85 83 | 85.8 (3.1) [127] | 97.5 | 93.9 (2.0) | +8 |
+| 350 up | 92 100 84 | 91.1 (4.2) [45] | 100 | 100 | +9 |
+| **Within 10; past 25** | | | 6; 4 | **10; 2** | |
+
+- `hbf` has 0 in every cell.
+- **By field, left, center, right:** MLB 21, 51, 76; `hbr` 20, 58, 69. The order is right.
+- **The low at 290 to 320 ft** is there in left and, from 260 to 320, in center. Right has none in `hbr`: its low sits under 290.
+- **Outs:** none out 52.2 (MLB 53.8), one out 47.6 (48.5).
+- **His speed, slowest fifth to fastest:** 34 47 46 51 60 (MLB 45 47 47 56 54). Ours leans on speed more, the known fault.
+- **Where the lead stayed** he never goes (MLB 1.0 and .4). That is the rule.
+
+**2. By state, and his outs**
+
+| Lead made it: he goes, of 100 | MLB | `hbs` | `hbr` |
+|---|---|---|---|
+| From second, a man on third | 54.3 (1.7) | 46.5 | 48.4 (3.3) |
+| From second, full | 46.7 (1.6) | 42.2 | 49.4 (1.4) |
+| From first, full, the man on second went | 24.0 (2.0) | 15.7 | 25.2 (3.2) |
+| From first, a man on third | 12.2 (1.0) | 7.1 | 11.5 (.9) |
+| From first, a man on second | 11.4 (1.0) | 19.3 | **26.4 (1.1)** |
+| **Outs of tries, from second** (all flies) | 20 of 930, 2.2 | 1.0 | 10 of 1,063, .9 |
+| **Outs of tries, from first** | 24 of 372, 6.5 | **23.9** | **118 of 712, 16.6** |
+
+- **From second his outs are too few,** the same small miss as at third in 635c.
+- **From first two of the totals look right and aren't.** With a man on third, MLB's man goes on short flies (30 and 19 of 100 under 290 ft) and hardly at 320 to 350 (3); ours goes on 26 and 7 of the short ones, and on 30 of 100 at 350 up (MLB 14).
+
+**3. The gates** (`out/gates.txt`, `out/lead.txt`; `hbf` on the same seeds)
+- **Every A and B gate and every gate of the choice is met by both arms.** Under two errors of room: `hbr` A5 center (1.5) and B1 right (1.8); `hbs` B3 none out (.9).
+- 🚩 **The lead's rows, as the brief wrote the gate: missed.** In `hbr`, A1 none out moves +2.0 (.7), 3.0 errors, and A2 right +1.7 (.7), 2.5 errors, both toward MLB.
+- **I read that as the seeds, not the rule.** The lead is asked before the rule acts, so his goes can't be moved by it. The move is where he was alone on base and the rule never runs: +6.0 (2.7) none out, +5.1 (1.0) to right. With men behind him it is +1.0 (1.0) and +.6 (1.1). *`lead.py` was written after I had seen the miss.*
+- **His outs of tries at home:** 2.4 (`hbf` 2.5, MLB 2.3).
+- **Third's outs of tries, one out:** .6 (`hbf` .2, MLB 1.4).
+- **Runs a team-game:** -.021 (.033). A check only.
+
+**4. Where the miss is** (`out/where.txt`, `out/one.txt`)
+- **Short flies to right: the defense's throw.** Our lead asks about .5 s himself, so when he goes there he nearly always has .4 s or more to spare. The throw then goes behind him on 64 and 92 of 100 flies (under 260 ft, 260 to 290), and the runner behind is beaten there (middle -.73 and -.19 s against his ask). When the throw goes home he goes on 85 to 90 of 100. *MLB's 68 to 78 fits throws that still go home, but Savant names no base for a throw, so that isn't shown.*
+- **The man on first: his ask.** The seconds he really has when he is thrown at are .20 in the middle; the runner from second has .86. He asks only second base's own chance, .14 s; nothing measured has been added there.
+- **One number, two ways, sized on 2024 and 2025 only, on `hbr`'s own flies (not played):**
+
+| | Squared miss over errors, from second | Cells of 14 within 10; past 25 | 2026: within 10; past 25 | From first |
+|---|---|---|---|---|
+| As it is | 79 | 8; 2 | 7; 2 | 144 |
+| He asks .05 s more (best) | 77 | 11; 2 | 9; 2 | 88 |
+| The lead is thrown at up to .6 s to spare (best) | 55 | 8; 0 | 6; 2 | 251, worse |
+
+- **Neither reaches the mark.** The first leaves right field where it is. The second fills right field, puts center and left too high on short flies, and makes the man on first worse. The man on first alone would want about .2 s more. **It takes two numbers at least, so I stopped, as the brief says.** Nothing was sized into an arm.
+- *One cell of fifteen (center under 260) has too few MLB flies in two years to be scored.*
+
+**5. No sheet.** The suggested mark was ten cells (reached), none past 25 (two are), his outs under 4 of 100 (from second yes; all together 128 of 1,775, 7.2, no) and no lead's row moved (two are, by the seeds as I read it). **627 to 630 are unopened.**
+
+**What an outside question would ask**
+1. On a sacrifice fly to right under 290 ft with a man on second too, where does the right fielder throw, and how often is it cut?
+2. How far from the plate does the cutoff man stand on a throw home from each field, and how long from his catch to his release?
+3. Why does the man on first go on short flies with a man on third: does he read the throw going home?
+
+**Proof**
+- Built from nothing by the newer hand-off, in one go. All six hashes came back: off `7aa3cff8`, `7bb6f478`; `hbf` `d6d13505`, `b2d7bfc8`; `hbm` `d98c698d`, `833731b3`. With the rule in the copy and off, `off` and `hbf` still give theirs.
+- **What the hand-off lacked:** `outparks` must be made before `both.py`; the long `br` download has no switch, so I fetched the sprint lists by hand; `lib623.py` looks for a copy at `/root/w/copy623`; `gb.py` and `gates.py` have their folder written in (`gates636.py` takes `DIR` and `SEEDS`).
+- **The recorder:** the added rows go in a file of their own (`.tag`: every runner on base, the man on first and a runner doubled off too). `hbf`'s `.run` and `.f32` on 623 to 626 match 635's sixteen digits.
+- `behind.py` gives `out/behind.txt` back to the byte.
+- `gametest 1000` on 7 and 8, all checks passed: `hbs` `1e0ec8f5`, `95b195cd`; `hbr` `8959cc0b`, `bcdb4e3b`. Season hashes were pushed before anything was read.
+
+**Told and got**
+- **Right:** the recorder; `hbs` in all (44); the field order; `hbs` six cells or fewer; his outs from second; runs; the two right-field cells are the throw; the man on first is his ask; no one number serves both.
+- **Wrong:** `hbr` nearly always going (told 80 to 95, got 49), since I had missed how much our lead asks; `hbr` four cells or fewer (ten); no low in either arm (left and center have it); the man on first over 60; his outs from first; no lead's row past two errors; right field short by .3 s or more on most flies (true under 260 ft only).
+- **The architect's (635a):** right over center over left, yes; ten or more cells, yes; the low, in two fields of three; a sheet, no.
+
+**Decisions (Claude's defaults; none has a number of its own)**
+- A hit's .4 s for "too much to spare"; the turned-back throw as an arm beside the strict one.
+- He guesses where the throw goes by what he can see (`armSeen`); the defense goes by the true arm.
+- One draw of error for each runner behind, on his own race.
+- The man on first asks second base's chance alone. `tagupAsk` as written would have given him the plate's .23 s.
+- He goes only if the man just ahead goes. With two behind, the throw is at the closer play; a throw is sent on only for a play under .4 s.
+- A third out behind the lead counts the run only if the lead crossed first.
+- `count.py`'s error for ours is the larger of the flies' and the seasons'.
+
+**What a build would need:** the box score and log (`pa.tag` holds one runner), the replay (one runner, one throw), `gamecheck.js` to follow each runner, and `DESIGN.md` line 47. The manager's question stays as it is.
+
+**Not verified**
+- Fresh seeds; both arms are read on the four seasons they were played on, though nothing was fitted there.
+- The scan of one number is on recorded flies, not played.
+- Where MLB's throws go. How many of the lead's outs are lost because he isn't thrown at: in `hbf` 29 of 4,709 such leads with .4 s or more and a man behind were put out, so at most that many.
+- The replay of the scratch rule was not looked at.
+- `node tools/test.js` was still running when this was written; `js/` is untouched (the last line of this section says how it ended).
+
+**My advice:** the rule from second is near enough to be worth keeping, and it cost no number. Two ways on: (1) ask the outside questions above, then give the right fielder's throw and the man on first each their own measured word; (2) take the runner from second only, leave the man on first holding (117 plays a season), and accept short right field as a known miss of about 22 plays a season. That needs no number, but it still misses "none past 25", so the mark would be the architect's to change.
+
+**To test it:** `sh copy636.sh COPY`, `COPY=.. sh play636.sh DIR hbr arms/hbr.json 623 ..`, then `count.py`, `gates636.py`, `lead.py`, `where.py`, `one.py`; outputs in `out/`.
+
+**Branch:** `claude/r24-07b2r7b`. Nothing merged, no pull request, `docs/plan.md` untouched.
+
+**Prompt for the next session (if the architect agrees):** "Read `CLAUDE.md`, `state.md` 635a and 636, and the architect's ruling on 636. Work on a new branch from the work branch. Do only what the ruling names for the runner behind the lead; write what you expect before each part is read; 627 to 630 are read once, hashes first."
+
+### 636a. The architect's ruling on 636: accepted. **The rule written from numbers the game already has puts the runner behind the lead on 49.0 of 100 flies (MLB 50.1), ten of fifteen cells within 10, the fields in MLB's order. That is the first reading on the runner's side that came out of geometry with nothing sized. It is not built: two cells of right field are 32 and 41 short, the man on first is thrown out three times too often, and the total is level partly by misses that cancel** (Dec 29, 2026)
+- **Ruling: accepted, merged (paper and scratch; nothing in `js/`; 627 to 630 unopened).** Told first; built from nothing by the hand-off with all six checksums back; the recorder's old rows proved unchanged; stopped where one number couldn't serve two misses. Three places where the brief gave no rule were named as its own defaults, and the clash with `DESIGN.md` was found by reading, not asked for.
+- **Told and got (mine, 635a):** right over center over left (4 in 5): **yes** (MLB 21 51 76, ours 20 58 69). Ten or more cells within 10 (1 in 3): **yes, ten.** The low at 290 to 320 ft (1 in 2): **in left and center, not in right.** A sheet (1 in 4): **no.**
+- **What could cancel, and does:**
+  - **The total (49.0 against 50.1) is level by misses of both signs:** short right -41 and -32; left at 350 up +16, center at 320 to 350 +16, and five cells at +8 or +9. *A level made of misses is not a pass; the cells are the reading.*
+  - **The man on first looks right in two states and isn't:** ours goes on deep flies where MLB's doesn't (30 of 100 against 14) and less on short ones.
+  - **His speed:** ours 34 to 60 from the slowest fifth to the fastest, MLB 45 to 54: the known speed fault, here too.
+- **Two stand-ins carry the result, and neither is MLB's:** "the lead has too much to spare to be thrown at" is a hit's .4 s, and the short-right miss comes from it (our lead asks .5 s himself, so there the throw nearly always goes behind him; MLB's 68 to 78 fits a throw that still goes home). "Until the throw is sent on from the lead's base" stands in for a cut throw, which the game has no seconds for; in left field, where the third baseman is the cutoff, the true time must be shorter.
+- **Not accepted on its word: "the lead's rows moved by the seeds."** A1 with none out moved 3.0 errors and A2 right 2.5, and where the lead was alone on base, where the rule never runs, the move is +6.0 (2.7) and +5.1 (1.0). **Five errors isn't seeds.** *A cause the rule could have without touching his choice: it changes who stands alone on third (a runner who went up from second is there with one more out), so the mix of leads changes.* The session is asked for that count (636b). Until it is in, "no row of the lead's moved" is unproved, not met.
+- **Public play-by-play can't give where a throw went (looked at by me):** Retrosheet's event files (one club's 2024 file, from the public mirror; kept outside the repository) carry no throw marks on advances: `SF/F9.3-H;2-3` and no more. Savant has a throw's speed and no base. **So MLB's data doesn't answer it: outside question 18 is written** (`docs/overhaul/r24/gemini/runner-behind-throw.md`) **and queued behind 17. Not sent: 15 and 16 are out.**
+- **Ruled:**
+  1. **No build, no sheet. `hbr` is kept as the rule's form on paper.** Nothing more is sized by scan: two numbers fitted to fifteen cells would be a fit read on its own rows.
+  2. **The man on first is left out of the first build when one comes (he holds, as today):** his ask needs a number nobody has measured, and his totals hide it. About 117 plays a league-season, written down as a known miss. *Claude's default, scope-shaping: flagged to the owner.*
+  3. **`DESIGN.md` section 3's line "trailing runners hold" (Claude's default from M1, in the same line as the owner's "you send the lead runner") changes only with a build, and I ask the owner before that build,** since it is a rule of play.
+  4. **The runner's side now waits on three things, none of them mine to hurry:** the owner's word on left field's gate (634a), outside question 18, and 636b.
+- **Told, for 636b:** the lead's own choice on the same flies is the same in both arms (9 in 10); the move comes with a changed mix of who is alone on third (1 in 2); on fresh seeds it would not repeat at two errors (1 in 2: I don't know).

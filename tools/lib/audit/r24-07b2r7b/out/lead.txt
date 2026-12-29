@@ -1,0 +1,7 @@
+the lead on third: goes of 100 [flies], by whether a man was behind him (alone: the rule never acts); change (error over seasons); outs of tries
+  none out, alone        hbf 77.2 [268], outs 1.4 | hbs 81.1 [286], +3.6 (1.8), outs 2.6 | hbr 83.9 [298], +6.0 (2.7), outs 1.6
+  none out, men behind   hbf 77.3 [1369], outs 2.0 | hbs 78.5 [1375], +1.3 (0.9), outs 1.6 | hbr 78.3 [1399], +1.0 (1.0), outs 1.3
+  right, alone           hbf 76.1 [419], outs 1.9 | hbs 79.5 [404], +3.0 (2.3), outs 3.4 | hbr 81.3 [444], +5.1 (1.0), outs 2.5
+  right, men behind      hbf 73.4 [1393], outs 3.4 | hbs 74.4 [1413], +1.1 (1.2), outs 2.8 | hbr 73.9 [1428], +0.6 (1.1), outs 2.7
+  all, alone             hbf 83.8 [1237], outs 1.9 | hbs 85.1 [1280], +1.2 (1.4), outs 2.8 | hbr 86.4 [1334], +2.6 (0.8), outs 2.6
+  all, men behind        hbf 81.1 [4295], outs 2.7 | hbs 81.8 [4430], +0.6 (0.8), outs 2.2 | hbr 81.6 [4407], +0.5 (0.4), outs 2.4
