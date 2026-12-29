@@ -31921,6 +31921,7 @@ By seconds to spare, the same reader on both (so its fault is in both; shapes, n
 - The replay of the scratch rule was not looked at.
 - `node tools/test.js` was still running when this was written; `js/` is untouched (the last line of this section says how it ended).
 
+
 **My advice:** the rule from second is near enough to be worth keeping, and it cost no number. Two ways on: (1) ask the outside questions above, then give the right fielder's throw and the man on first each their own measured word; (2) take the runner from second only, leave the man on first holding (117 plays a season), and accept short right field as a known miss of about 22 plays a season. That needs no number, but it still misses "none past 25", so the mark would be the architect's to change.
 
 **To test it:** `sh copy636.sh COPY`, `COPY=.. sh play636.sh DIR hbr arms/hbr.json 623 ..`, then `count.py`, `gates636.py`, `lead.py`, `where.py`, `one.py`; outputs in `out/`.
@@ -31946,3 +31947,49 @@ By seconds to spare, the same reader on both (so its fault is in both; shapes, n
   4. **The runner's side now waits on three things, none of them mine to hurry:** the owner's word on left field's gate (634a), outside question 18, and 636b.
 - **Told, for 636b:** the lead's own choice on the same flies is the same in both arms (9 in 10); the move comes with a changed mix of who is alone on third (1 in 2); on fresh seeds it would not repeat at two errors (1 in 2: I don't know).
 - **Meanwhile, since nothing on the runner's side can move (636a): step 7b2o, the census of plays that aren't routine, starts now** (the owner's point of Dec 28, placed in 551b and waiting since; brief `07b2o-census.md`, report 637; a fresh session, Opus, medium; paper only). It leans on no pending answer, and it is asked three things the day's findings raise: how MLB's extra outs on the bases happen (635c's family), how often runners are doubled off, and whether our errors are the same plays as MLB's. **Told, for 637:** the largest kind we lack, by plays a league-season, is an out on the bases that isn't a throw's race (doubled off, picked off, off the bag), 2 in 5; at least one kind over 300 plays a league-season that the engine lacks and that is on none of my lists (the runner behind, the infield in, cut throws, rundowns, deflections), 1 in 2; our thrown errors within a fifth of MLB's a game, 1 in 2.
+
+**`node tools/test.js`,** run on the branch (`js/` untouched): all tests passed.
+
+## 636b. Were the lead's moves the seeds? (the architect's question on 636; counts only; `mix.py`, `out/mix.txt`; told first in `plan.md`). **The rule doesn't touch his choice, and runners who went up behind a lead explain almost none of the move. It is a different mix of flies plus his own draws, and at its true error it is about two errors, not five. My bracket on +5.1 was too small. Whether the mix moved by chance can't be proved on four seasons** (Dec 29, 2026; `claude/r24-07b2r7b`; nothing in `js/`)
+
+**1. His choice under the other arm's code: the same on every fly.** On `hbf`'s own games each lead was asked twice from the same draws, with the rule off and on: 45,463 askings, 0 differ. On `hbr`'s, 46,066 and 0.
+
+**2. The error was understated: my slip.** `lead.py` gave the spread over four seasons only, which can come out small by luck. `count.py` takes the larger of that and the flies' own.
+
+| Third, alone, `hbr` less `hbf` (flies pooled) | Move | Error over seasons | Error over flies | In true errors |
+|---|---|---|---|---|
+| None out [268 and 298 flies] | +6.7 | 2.7 | **3.3** | 2.0 |
+| To right [419 and 444] | +5.2 | 1.0 | **2.8** | 1.9 |
+| All | +2.6 | .8 | 1.4 | 1.8 |
+
+*(636 has +6.0 and +5.1: means of the four seasons.)* **The gate's own rows, at the flies' error:** A1 none out +2.0 (1.4) and A2 right +1.9 (1.4), 1.4 errors each. So at that error no lead's row moved by two. I don't change the gate: as written, on seasons, 636's miss stands.
+
+**3. How much is the mix?** For each fly the game gives the exact chance that he goes (his seconds as he sees them, his ask, his error), so everything he looks at is counted at once.
+
+| | Move | Mix of flies (error) | His own error's draws (error) |
+|---|---|---|---|
+| None out, alone | +6.7 | **+6.3 (3.1)** | +.4 (1.4) |
+| Right, alone | +5.2 | **+3.8 (2.5)** | +1.3 (1.2) |
+| All, alone | +2.6 | +1.4 (1.3) | +1.2 (.7) |
+
+- **How he got there:** runners who went up behind a lead are 0 of 298 with none out (one can't be there: the fly that moved him was an out), 7 of 444 to right, 22 of 1,334 in all. Without them the moves are +6.7, +5.1 and +2.5. **So your second guess, who is alone on third, isn't it.**
+- **One thing at a time:** with none out, depth gives +2.2, a cleaner catch +.6, field +.3, outs and speed fifths 0. To right, the catch +1.0, depth -.4, the rest 0.
+
+**4. What is left unexplained:** why the mix differs. With none out, 6.3 points of better flies, of which these splits name about 3. The rule has no direct way to do it, but the two arms' games part after the first runner who goes, so a slow, indirect way can't be ruled out. The move is 1.8 to 2.0 errors in rows I had picked because they had moved. **That fits chance and doesn't prove it. "By the seeds" in 636 was said too firmly.**
+
+**5. What a fresh-seed check would need:** the lone lead with none out comes up about 70 times a season an arm. To see a 3-point move at two errors takes about 16 seasons an arm (error 3.3 at four, about 1.6 at sixteen), on seeds that are neither 623 to 626 nor 627 to 630, reading one row named beforehand: the mean exact chance, third alone, none out. **I stopped here.**
+
+**Proof:** the seasons played again give the same `.f32` and `.tag` to the byte. `.run` differs in one column only, the runner's seconds as he judges them, because the recorder adds his error each time he is asked and here he was asked twice.
+
+**Told and got:** right on the same choice, on the mix giving more than half, on the draws under two errors, and on the runners from behind. Half right on "to the byte" (`.run`'s one column).
+
+**Hand-off:** `tools/lib/audit/r24-07b2r7b/HANDOFF.md`. This session ends here.
+
+### 636c. The architect's ruling on 636b: accepted. **The rule does not touch the lead runner's choice (91,529 askings, none differ). His rows moved by about two errors, not five: the error I was shown was taken over four seasons and was too small. My guess at the cause was wrong** (Dec 29, 2026)
+- **Ruling: accepted, merged (counts only; nothing in `js/`). That session has ended** (hand-off `tools/lib/audit/r24-07b2r7b/HANDOFF.md`).
+- **Told and got (mine, 636a):** his choice is the same on the same flies (9 in 10): **yes, on every one.** The move comes with a changed mix of who is alone on third (1 in 2): **wrong** (runners who went up behind a lead are 0 of 298 and 7 of 444 of them). On fresh seeds it would not repeat (I didn't know): **not played.**
+- **What is measured:** at the flies' own error the gate's rows move 1.4 errors each (A1 none out +2.0 (1.4), A2 right +1.9 (1.4)); alone on third +6.7 (3.3) and +5.2 (2.8). Most of it is a different mix of flies (+6.3 (3.1), +3.8 (2.5)), of which depth, the catch and the field name about half.
+- **Ruled:**
+  1. **"The rule leaves the lead's choice alone" is proved, and that is what the gate was for.** *The gate as I wrote it (rows of goes, on four seasons) could be missed by chance and was: the fault is the gate's wording, and it is said here, not mended after the fact. At a sheet's verdict the row is: the lead's choice on the same flies, none may differ; and his rows of goes are read at the larger of the two errors.*
+  2. **The fresh-seed check (sixteen seasons an arm, one row named beforehand) is not played now.** It belongs to the verdict of a sheet, and there is no sheet.
+  3. **A rule for every count from now on (the session's own slip, which I half caught):** an error taken over a few seasons is set beside the error over the plays themselves, and the larger is used.
