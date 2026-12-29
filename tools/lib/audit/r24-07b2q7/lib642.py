@@ -3,7 +3,7 @@ import sys,os; H0=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H0+'
 E=[-45,-30,-22.5,-15,-7.5,0,7.5,15,22.5,30,45]; N10=['line to -30','-30 to -22','-22 to -15','-15 to -8','-8 to 0','0 to 8','8 to 15','15 to 22','22 to 30','30 to line']
 WHO=[('pitcher, catcher',(1,2)),('first',(3,)),('second',(4,)),('third',(5,)),('short',(6,))]
 def frame(d):
-    d=d[(d.outs<2)&(d.st=='2')&(d.d!='error')&(d.r2!='oth')].copy(); d['go']=d.r2.isin(['up','out','over'])*1.; d['sl']=np.clip(np.digitize(d.dir,E)-1,0,9); d['P']=d.pos.isin((1,2)); d['cell']=np.where(d.P,10+np.clip(d.sl,2,8),d.sl); return d.reset_index(drop=True)
+    d=d[(d.outs<2)&(d.st=='2')&(d.d!='error')&(d.r2!='oth')&d.dir.notna()].copy(); d['go']=d.r2.isin(['up','out','over'])*1.; d['sl']=np.clip(np.digitize(d.dir,E)-1,0,9); d['P']=d.pos.isin((1,2)); d['cell']=np.where(d.P,10+np.clip(d.sl,2,8),d.sl); return d.reset_index(drop=True)
 def plays():
     d=mlb(); from codes641 import how; d=d.merge(pd.read_pickle('/root/w/code641.pkl')[['game_pk','at_bat_number','ev']].rename(columns={'ev':'cd'}),on=['game_pk','at_bat_number'],how='left'); z=[how(e) if e==e else (None,'') for e in d.cd]; d['by3']=[a for a,_ in z]; d['hands']=[b for _,b in z]; d=frame(d); d['own']=(d.r2=='out')&(d.by3=='fielder')
     V=pd.concat([pd.read_csv('/root/w/sprint-%d.csv'%y,encoding='utf-8-sig').assign(y=y) for y in (2024,2025,2026)]).drop_duplicates(['player_id','y']).set_index(['player_id','y']).sprint_speed; d['v']=V.reindex(pd.MultiIndex.from_arrays([d.on_2b,d.y])).values; d['who2']=d.on_2b; return d

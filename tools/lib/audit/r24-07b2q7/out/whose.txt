@@ -1,25 +1,25 @@
 ALL
-  one runner, any two of his plays                               sd   8.3 of 100 | variance +0.00688 (0.00113) | pairs 33409
-  ... same season, different games                               sd   8.5 of 100 | variance +0.00728 (0.00159) | pairs 12912
-  ... different seasons                                          sd   8.1 of 100 | variance +0.00663 (0.00120) | pairs 20265
-  ... same game                                                  sd   8.2 of 100 | variance +0.00673 (0.01095) | pairs 232
-  two runners of one club, one season                            sd  -0.7 of 100 | variance -0.00005 (0.00030) | pairs 155109
-  ... one club, different seasons                                sd  -1.8 of 100 | variance -0.00034 (0.00021) | pairs 318062
+  one runner, any two of his plays                               sd   8.3 of 100 | variance +0.00695 (0.00113) | pairs 33368
+  ... same season, different games                               sd   8.5 of 100 | variance +0.00730 (0.00159) | pairs 12896
+  ... different seasons                                          sd   8.2 of 100 | variance +0.00674 (0.00120) | pairs 20240
+  ... same game                                                  sd   8.2 of 100 | variance +0.00677 (0.01095) | pairs 232
+  two runners of one club, one season                            sd  -0.6 of 100 | variance -0.00004 (0.00030) | pairs 154955
+  ... one club, different seasons                                sd  -1.9 of 100 | variance -0.00035 (0.00021) | pairs 317771
 IN FRONT
-  one runner, any two of his plays                               sd  14.6 of 100 | variance +0.02139 (0.00371) | pairs 8049
-  ... same season, different games                               sd  15.4 of 100 | variance +0.02359 (0.00528) | pairs 3119
-  ... different seasons                                          sd  14.2 of 100 | variance +0.02025 (0.00417) | pairs 4845
-  ... same game                                                  sd   7.4 of 100 | variance +0.00545 (0.02480) | pairs 85
-  two runners of one club, one season                            sd   2.4 of 100 | variance +0.00058 (0.00117) | pairs 36638
-  ... one club, different seasons                                sd  -2.9 of 100 | variance -0.00082 (0.00080) | pairs 74557
+  one runner, any two of his plays                               sd  14.7 of 100 | variance +0.02160 (0.00371) | pairs 8025
+  ... same season, different games                               sd  15.4 of 100 | variance +0.02366 (0.00529) | pairs 3111
+  ... different seasons                                          sd  14.3 of 100 | variance +0.02056 (0.00418) | pairs 4829
+  ... same game                                                  sd   7.4 of 100 | variance +0.00544 (0.02479) | pairs 85
+  two runners of one club, one season                            sd   2.5 of 100 | variance +0.00060 (0.00117) | pairs 36566
+  ... one club, different seasons                                sd  -2.9 of 100 | variance -0.00084 (0.00081) | pairs 74436
 
 GOOD BASERUNNING: Savant's runs from extra bases a chance; runner-seasons 667 chances, middle 39.0
-  plays with a figure 3643 of 5461
+  plays with a figure 3640 of 5458
   season to season it agrees 0.63 at 39 chances: shrunk by n/(n+23)
-  all              extra-base runs  one sd (speed out): +0.132 (0.050) log-odds = +1.5 (0.6) of 100 | speed beside it +0.172 a ft/s
-  all              lead off second  one sd (speed out): +0.119 (0.041) log-odds = +1.3 (0.5) of 100 | speed beside it +0.131 a ft/s
-  in front         extra-base runs  one sd (speed out): +0.114 (0.055) log-odds = +2.2 (1.1) of 100 | speed beside it +0.182 a ft/s
-  in front         lead off second  one sd (speed out): +0.117 (0.044) log-odds = +2.3 (0.9) of 100 | speed beside it +0.133 a ft/s
+  all              extra-base runs  one sd (speed out): +0.133 (0.050) log-odds = +1.5 (0.6) of 100 | speed beside it +0.173 a ft/s
+  all              lead off second  one sd (speed out): +0.119 (0.041) log-odds = +1.3 (0.5) of 100 | speed beside it +0.132 a ft/s
+  in front         extra-base runs  one sd (speed out): +0.112 (0.055) log-odds = +2.2 (1.1) of 100 | speed beside it +0.182 a ft/s
+  in front         lead off second  one sd (speed out): +0.119 (0.044) log-odds = +2.3 (0.9) of 100 | speed beside it +0.133 a ft/s
   behind           extra-base runs  one sd (speed out): +0.220 (0.118) log-odds = +0.8 (0.4) of 100 | speed beside it +0.125 a ft/s
   behind           lead off second  one sd (speed out): +0.124 (0.101) log-odds = +0.4 (0.4) of 100 | speed beside it +0.121 a ft/s
   2024, in front   extra-base runs  one sd (speed out): +0.146 (0.101) log-odds = +2.8 (1.9) of 100 | speed beside it +0.288 a ft/s
@@ -28,6 +28,6 @@ GOOD BASERUNNING: Savant's runs from extra bases a chance; runner-seasons 667 ch
   2025, in front   lead off second  one sd (speed out): +0.210 (0.079) log-odds = +3.8 (1.4) of 100 | speed beside it +0.183 a ft/s
   2026, in front   extra-base runs  one sd (speed out): -0.039 (0.096) log-odds = -0.8 (2.0) of 100 | speed beside it +0.085 a ft/s
   2026, in front   lead off second  one sd (speed out): +0.106 (0.079) log-odds = +2.2 (1.6) of 100 | speed beside it +0.066 a ft/s
-  between runners in front, sd: 14.8; his speed out 13.9; his baserunning out too 13.7
+  between runners in front, sd: 14.9; his speed out 14.0; his baserunning out too 13.8
   runners who go more (upper third)    plays  539 goes 67, put out of 100 who go 15.0, of 100 plays 10.0
-  runners who go less (lower third)    plays  550 goes 23, put out of 100 who go 6.3, of 100 plays 1.5
+  runners who go less (lower third)    plays  549 goes 23, put out of 100 who go 6.4, of 100 plays 1.5
