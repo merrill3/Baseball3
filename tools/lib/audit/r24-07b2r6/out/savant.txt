@@ -1,0 +1,60 @@
+Savant lists 15460 first to third, 12500 second to home; our plays 14405 11455, joined 13439 10781
+joined share of outs by field: left 22 of 22, center 11 of 11, right 9 of 9
+== FIRST TO THIRD, air, under two out: by Savant's chance that he makes the base (under .05, .15, .3, .5, .75, over): plays, tries of 100, outs of tries
+  left    2024  268   1.5  25.0 [1] |  108  13.0  21.4 [3] |   47  34.0  18.8 [3] |   31  45.2   7.1 [1] |   23  43.5   0.0 [0] |   19  47.4   0.0 [0] | made it 11.9, Savant 13.2
+  left    2025  265   2.3   0.0 [0] |  101  17.8  16.7 [3] |   68  35.3   8.3 [2] |   33  57.6   5.3 [1] |   23  47.8  18.2 [2] |   17  47.1   0.0 [0] | made it 15.4, Savant 13.5
+  left    2026  258   2.3  50.0 [3] |  118  12.7  13.3 [2] |   50  24.0   8.3 [1] |   46  41.3   0.0 [0] |   32  46.9   0.0 [0] |   16  50.0   0.0 [0] | made it 13.3, Savant 14.7
+  left    all   791   2.0  25.0 [4] |  327  14.4  17.0 [8] |  165  31.5  11.5 [6] |  110  47.3   3.8 [2] |   78  46.2   5.6 [2] |   52  48.1   0.0 [0] | made it 13.5, Savant 13.8
+  center  2024   71   1.4   0.0 [0] |  124   6.5  25.0 [2] |  121  21.5   3.8 [1] |   91  35.2   3.1 [1] |   87  64.4   0.0 [0] |   51  56.9   0.0 [0] | made it 27.2, Savant 31.2
+  center  2025   80   2.5   0.0 [0] |  132   7.6  20.0 [2] |  101  19.8   5.0 [1] |   78  38.5   0.0 [0] |   91  53.8   0.0 [0] |   56  69.6   2.6 [1] | made it 27.1, Savant 31.1
+  center  2026   81   3.7   0.0 [0] |  136   8.1  18.2 [2] |  108  21.3   4.3 [1] |  108  38.9   0.0 [0] |   69  63.8   0.0 [0] |   49  59.2   0.0 [0] | made it 27.0, Savant 29.5
+  center  all   232   2.6   0.0 [0] |  392   7.4  20.7 [6] |  330  20.9   4.3 [3] |  277  37.5   1.0 [1] |  247  60.3   0.0 [0] |  156  62.2   1.0 [1] | made it 27.1, Savant 30.6
+  right   2024   58   3.4   0.0 [0] |  118  14.4   0.0 [0] |   85  24.7   4.8 [1] |   63  46.0   0.0 [0] |   80  65.0   0.0 [0] |  123  79.7   0.0 [0] | made it 41.4, Savant 38.2
+  right   2025   70   1.4   0.0 [0] |  116  12.1   0.0 [0] |   99  26.3  11.5 [3] |   80  45.0   0.0 [0] |  105  62.9   0.0 [0] |   82  75.6   1.6 [1] | made it 36.4, Savant 35.6
+  right   2026   75   6.7   0.0 [0] |  117   8.5   0.0 [0] |  105  23.8   8.0 [2] |   75  42.7   3.1 [1] |  117  67.5   1.3 [1] |  103  75.7   0.0 [0] | made it 38.0, Savant 36.6
+  right   all   203   3.9   0.0 [0] |  351  11.7   0.0 [0] |  289  24.9   8.3 [6] |  218  44.5   1.0 [1] |  302  65.2   0.5 [1] |  308  77.3   0.4 [1] | made it 38.5, Savant 36.8
+  left    chance on tries, middle: safe 0.31, out 0.13; on holds 0.03 | tries at under .3: 50.4 of 100 tries
+  center  chance on tries, middle: safe 0.54, out 0.14; on holds 0.15 | tries at under .3: 22.9 of 100 tries
+  right   chance on tries, middle: safe 0.65, out 0.25; on holds 0.15 | tries at under .3: 18.5 of 100 tries
+== FIRST TO THIRD, all: by Savant's chance that he makes the base (under .05, .15, .3, .5, .75, over): plays, tries of 100, outs of tries
+  left    2024  643   2.8  16.7 [3] |  336  13.1   6.8 [3] |  147  29.9   9.1 [4] |   97  51.5   4.0 [2] |   61  63.9   0.0 [0] |   49  73.5   0.0 [0] | made it 16.4, Savant 14.2
+  left    2025  682   2.8   0.0 [0] |  298  12.1  11.1 [4] |  149  27.5   4.9 [2] |   94  52.1   4.1 [2] |   68  70.6   6.2 [3] |   40  67.5   0.0 [0] | made it 15.7, Savant 13.8
+  left    2026  635   3.8  16.7 [4] |  325  10.5  14.7 [5] |  149  22.1   3.0 [1] |  117  48.7   0.0 [0] |   78  69.2   0.0 [0] |   37  67.6   0.0 [0] | made it 16.2, Savant 14.8
+  left    all  1960   3.1  11.5 [7] |  959  11.9  10.5 [12] |  445  26.5   5.9 [7] |  308  50.6   2.6 [4] |  207  68.1   2.1 [3] |  126  69.8   0.0 [0] | made it 16.1, Savant 14.3
+  center  2024  104   2.9   0.0 [0] |  280  11.8   6.1 [2] |  312  19.2  13.3 [8] |  283  38.5   0.9 [1] |  260  65.4   0.0 [0] |  206  84.0   0.0 [0] | made it 37.2, Savant 37.6
+  center  2025  115   7.8   0.0 [0] |  278   7.9  18.2 [4] |  302  19.9   1.7 [1] |  255  41.2   1.9 [2] |  279  66.3   0.0 [0] |  198  85.4   0.6 [1] | made it 38.0, Savant 37.3
+  center  2026  127   7.1   0.0 [0] |  288   7.3   9.5 [2] |  269  17.8   6.2 [3] |  296  40.9   0.0 [0] |  245  72.2   0.6 [1] |  195  86.2   0.0 [0] | made it 37.9, Savant 36.8
+  center  all   346   6.1   0.0 [0] |  846   9.0  10.5 [8] |  883  19.0   7.1 [12] |  834  40.2   0.9 [3] |  784  67.9   0.2 [1] |  599  85.1   0.2 [1] | made it 37.7, Savant 37.2
+  right   2024  109   5.5  16.7 [1] |  341  13.5   6.5 [3] |  324  25.0   6.2 [5] |  273  45.4   1.6 [2] |  284  72.9   0.0 [0] |  361  88.1   0.0 [0] | made it 45.6, Savant 41.0
+  right   2025  134   3.7   0.0 [0] |  337  13.4   2.2 [1] |  317  24.0   6.6 [5] |  287  48.4   2.9 [4] |  300  69.7   0.0 [0] |  306  90.8   0.4 [1] | made it 44.1, Savant 39.6
+  right   2026  123   7.3  11.1 [1] |  298   9.4  10.7 [3] |  391  26.1   5.9 [6] |  275  46.2   1.6 [2] |  319  69.6   0.9 [2] |  363  88.2   0.3 [1] | made it 44.8, Savant 41.1
+  right   all   366   5.5  10.0 [2] |  976  12.2   5.9 [7] | 1032  25.1   6.2 [16] |  835  46.7   2.1 [8] |  903  70.7   0.3 [2] | 1030  88.9   0.2 [2] | made it 44.8, Savant 40.6
+  left    chance on tries, middle: safe 0.36, out 0.13; on holds 0.04 | tries at under .3: 43.2 of 100 tries
+  center  chance on tries, middle: safe 0.62, out 0.20; on holds 0.19 | tries at under .3: 16.1 of 100 tries
+  right   chance on tries, middle: safe 0.68, out 0.21; on holds 0.18 | tries at under .3: 17.0 of 100 tries
+== SECOND TO HOME, all: by Savant's chance that he makes the base (under .05, .15, .3, .5, .75, over): plays, tries of 100, outs of tries
+  left    2024    6   0.0   0.0 [0] |   68  10.3  28.6 [2] |  138  26.8  10.8 [4] |  207  55.1   9.6 [11] |  276  70.7   8.7 [17] |  470  92.1   0.7 [3] | made it 64.3, Savant 60.6
+  left    2025   10  20.0 100.0 [2] |  100  16.0  18.8 [3] |  203  35.5  18.1 [13] |  190  54.2   9.7 [10] |  253  69.2   4.0 [7] |  423  88.9   0.3 [1] | made it 60.1, Savant 55.8
+  left    2026    9   0.0   0.0 [0] |   84  13.1  27.3 [3] |  167  29.9  22.0 [11] |  218  52.3   8.8 [10] |  277  72.9   4.0 [8] |  392  90.3   0.6 [2] | made it 60.8, Savant 56.4
+  left    all    25   8.0 100.0 [2] |  252  13.5  23.5 [8] |  508  31.3  17.6 [28] |  615  53.8   9.4 [31] |  806  71.0   5.6 [32] | 1285  90.5   0.5 [6] | made it 61.7, Savant 57.6
+  center  2024    0   0.0   0.0 [0] |   13  23.1   0.0 [0] |   70  37.1  11.5 [3] |  121  43.0   0.0 [0] |  253  64.0   1.9 [3] |  687  89.7   0.8 [5] | made it 74.1, Savant 72.6
+  center  2025    1   0.0   0.0 [0] |   19  10.5   0.0 [0] |   69  26.1  11.1 [2] |  136  47.1  14.1 [9] |  268  79.1   4.2 [9] |  706  91.4   0.6 [4] | made it 76.5, Savant 71.1
+  center  2026    0   0.0   0.0 [0] |   15  20.0  33.3 [1] |   47  40.4  15.8 [3] |  131  41.2   5.6 [3] |  295  72.5   1.4 [3] |  778  90.9   0.1 [1] | made it 77.9, Savant 73.4
+  center  all     1   0.0   0.0 [0] |   47  17.0  12.5 [1] |  186  33.9  12.7 [8] |  388  43.8   7.1 [12] |  816  72.1   2.6 [15] | 2171  90.6   0.5 [10] | made it 76.2, Savant 72.4
+  right   2024    4   0.0   0.0 [0] |   87  16.1  28.6 [4] |  169  33.1  12.5 [7] |  169  55.0   7.5 [7] |  250  77.2   1.6 [3] |  485  92.8   0.0 [0] | made it 67.4, Savant 59.4
+  right   2025   10  10.0   0.0 [0] |  133   9.8  46.2 [6] |  188  38.3  16.7 [12] |  217  63.1   8.8 [12] |  249  81.5   3.0 [6] |  489  91.0   0.2 [1] | made it 64.9, Savant 56.3
+  right   2026    4   0.0   0.0 [0] |  111  11.7  30.8 [4] |  179  30.7  21.8 [12] |  183  60.7   9.0 [10] |  261  78.2   5.4 [11] |  493  92.5   0.7 [3] | made it 64.9, Savant 58.3
+  right   all    18   5.6   0.0 [0] |  331  12.1  35.0 [14] |  536  34.1  16.9 [31] |  569  59.9   8.5 [29] |  760  78.9   3.3 [20] | 1467  92.1   0.3 [4] | made it 65.7, Savant 57.9
+  left    chance on tries, middle: safe 0.76, out 0.40; on holds 0.31 | tries at under .3: 8.6 of 100 tries
+  center  chance on tries, middle: safe 0.77, out 0.54; on holds 0.52 | tries at under .3: 2.5 of 100 tries
+  right   chance on tries, middle: safe 0.76, out 0.31; on holds 0.26 | tries at under .3: 8.9 of 100 tries
+== THE THROW'S MPH, first to third, air and ground, under two out (share of plays with one listed), of the arm figure; flight by our own rule at that mph less at the figure, s
+  left    held  2267 (86 of 100 listed): mph 60.0, of figure 25 50 75: 0.62 0.69 0.76; feet to third 170; flight +0.72
+  left    safe   333 (82 of 100 listed): mph 75.7, of figure 25 50 75: 0.81 0.90 0.96; feet to third 185; flight +0.21
+  left    out     27 (85 of 100 listed): mph 85.7, of figure 25 50 75: 0.95 0.98 1.04; feet to third 181; flight +0.05
+  center  held  1870 (91 of 100 listed): mph 63.8, of figure 25 50 75: 0.62 0.72 0.82; feet to third 216; flight +0.82
+  center  safe   897 (87 of 100 listed): mph 69.9, of figure 25 50 75: 0.68 0.81 0.92; feet to third 223; flight +0.53
+  center  out     20 (85 of 100 listed): mph 90.5, of figure 25 50 75: 0.97 1.02 1.04; feet to third 219; flight -0.04
+  right   held  1980 (89 of 100 listed): mph 69.5, of figure 25 50 75: 0.68 0.80 0.89; feet to third 239; flight +0.62
+  right   safe  1357 (82 of 100 listed): mph 74.0, of figure 25 50 75: 0.74 0.86 0.95; feet to third 246; flight +0.45
+  right   out     25 (96 of 100 listed): mph 89.9, of figure 25 50 75: 0.99 1.00 1.02; feet to third 229; flight -0.01

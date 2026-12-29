@@ -15,3 +15,9 @@ Savant's own estimate on tries: **if the runner errs, MLB's tries in left come a
 
 ## Part 4
 **Told:** the runner more than the throw (55 in 100); not told apart cleanly (5 in 10). Part 5 only if a size comes with its control met (3 in 10).
+
+## Part 3, two tests that part the runner from the throw (written after `savant.txt`, before they are read)
+Seen so far: outs in left come at a middle chance of .13, and half of MLB's tries to left are at under .3 (center 23, right 19 of 100). On outs he throws at .98 of his arm figure in left, 1.02 and 1.00 elsewhere: the flight isn't it.
+1. **Same chance, same outs?** Left's tries at center's and right's outs for each of Savant's chances. All of left's extra outs told by where he goes: the runner. Few of them: the throw (or what Savant can't see).
+2. **Hard throws.** A try that draws a throw at .92 of his arm or more is one the fielder meant to win. **The runner:** more of the tries in left are contested, and each is won as often as elsewhere. **The throw:** as many contested, more won. Ours beside it: throws at him (under .4 s to spare) and how many are won.
+**Told:** contested tries about 45 of 100 in left, 25 to 35 elsewhere; won about 20 of 100 in left, 8 to 12 elsewhere, so both, the runner somewhat more (5 in 10).
