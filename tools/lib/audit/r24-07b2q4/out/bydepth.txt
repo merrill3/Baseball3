@@ -1,0 +1,70 @@
+ON 3, 0 out, man on 3; the ball to short or second
+  in                                           53 | goes  20.8 (5.6) by year  29  12  19 | out of 100 who go   9.1 | held  79.2 up  18.9 out   1.9 (1.9) | defense: first  88.7 him   1.9 none   3.8 error  5.7
+  half                                         18 | goes  22.2 (10.8) by year  14  50  22 | out of 100 who go   0.0 | held  77.8 up  22.2 out   0.0 (0.0) | defense: first  88.9 him   0.0 none   0.0 error 11.1
+  back                                         21 | goes 100.0 (0.0) by year 100 100 100 | out of 100 who go   0.0 | held   0.0 up 100.0 out   0.0 (0.0) | defense: first  95.2 him   0.0 none   4.8 error  0.0
+  ours                                        172 | goes  84.3 (2.8) by year  78  84  83  91 | out of 100 who go   0.0 | held  15.7 up  84.3 out   0.0 (0.0) | defense: first  87.2 him   0.0 none  11.6 error  1.2
+ON 3, 1 out, man on 3; the ball to short or second
+  in                                          194 | goes  46.4 (3.6) by year  47  41  52 | out of 100 who go  60.0 | held  53.1 up  18.6 out  27.8 (3.2) | defense: first  64.4 him  27.3 none   5.7 error  1.5
+  half                                         31 | goes  41.9 (8.9) by year  42  45  38 | out of 100 who go  15.4 | held  58.1 up  35.5 out   6.5 (4.4) | defense: first  77.4 him   6.5 none  16.1 error  0.0
+  back                                         71 | goes  98.6 (1.4) by year  96 100 100 | out of 100 who go   1.4 | held   1.4 up  97.2 out   1.4 (1.4) | defense: first  87.3 him   1.4 none   4.2 error  7.0
+  ours                                        621 | goes  82.3 (1.7) by year  85  81  78  85 | out of 100 who go   0.4 | held  17.7 up  82.0 out   0.3 (0.2) | defense: first  90.5 him   0.3 none   7.7 error  1.4
+ON 13, 0 out, man on 3; the ball to short or second
+  in                                           25 | goes  60.0 (9.9) by year  57  33  67 | out of 100 who go  33.3 | held  40.0 up  40.0 out  20.0 (12.7) | defense: first  52.0 him  20.0 none   0.0 error  0.0
+  half                                         43 | goes  97.7 (2.3) by year  94 100 100 | out of 100 who go   9.5 | held   2.3 up  88.4 out   9.3 (4.4) | defense: first  51.2 him   9.3 none   7.0 error  0.0
+  back                                        123 | goes  99.2 (0.8) by year  98 100 100 | out of 100 who go   0.0 | held   0.8 up  99.2 out   0.0 (0.0) | defense: first  53.7 him   0.0 none   4.1 error  0.0
+  ours                                        346 | goes  79.2 (2.2) by year  78  82  76  81 | out of 100 who go   1.8 | held  20.8 up  77.7 out   1.4 (0.7) | defense: first  50.0 him   1.4 none   8.4 error  1.2
+ON 13, 1 out, man on 3; the ball to short or second
+  in                                           10 | goes 100.0 (0.0) by year 100 100 100 | out of 100 who go  60.0 | held   0.0 up  40.0 out  60.0 (16.7) | defense: first  10.0 him  60.0 none  20.0 error  0.0
+  half                                         54 | goes  98.1 (1.8) by year  95 100 100 | out of 100 who go   7.5 | held   1.9 up  90.7 out   7.4 (3.6) | defense: first  29.6 him   7.4 none  11.1 error  3.7
+  back                                        167 | goes  99.4 (0.7) by year  98 100 100 | out of 100 who go   0.6 | held   0.6 up  98.8 out   0.6 (0.6) | defense: first  27.5 him   0.6 none   9.6 error  1.8
+  ours                                        382 | goes  90.3 (1.5) by year  91  90  91  89 | out of 100 who go   0.6 | held   9.7 up  89.8 out   0.5 (0.4) | defense: first  17.5 him   0.5 none   9.7 error  2.1
+ON 23, 0 out, man on 3; the ball to short or second
+  in                                           51 | goes  25.5 (6.1) by year  24  33  15 | out of 100 who go  30.8 | held  74.5 up  17.6 out   7.8 (4.1) | defense: first  78.4 him   9.8 none   5.9 error  5.9
+  half                                         26 | goes  19.2 (10.9) by year  22  38   0 | out of 100 who go  40.0 | held  80.8 up  11.5 out   7.7 (5.2) | defense: first  80.8 him  19.2 none   0.0 error  0.0
+  back                                         87 | goes 100.0 (0.0) by year 100 100 100 | out of 100 who go   1.1 | held   0.0 up  98.9 out   1.1 (1.1) | defense: first  86.2 him   2.3 none   6.9 error  4.6
+  ours                                        228 | goes  82.9 (2.5) by year  85  85  81  81 | out of 100 who go   0.5 | held  17.1 up  82.5 out   0.4 (0.4) | defense: first  90.4 him   1.3 none   5.7 error  2.6
+ON 23, 1 out, man on 3; the ball to short or second
+  in                                          117 | goes  79.5 (3.7) by year  78  77  83 | out of 100 who go  51.6 | held  20.5 up  38.5 out  41.0 (4.5) | defense: first  47.9 him  41.9 none   8.5 error  0.9
+  half                                         23 | goes  78.3 (13.0) by year  57  67 100 | out of 100 who go  22.2 | held  21.7 up  60.9 out  17.4 (8.7) | defense: first  65.2 him  21.7 none   4.3 error  8.7
+  back                                        145 | goes  99.3 (0.7) by year 100  98 100 | out of 100 who go   0.0 | held   0.7 up  99.3 out   0.0 (0.0) | defense: first  92.4 him   0.7 none   6.2 error  0.7
+  ours                                        480 | goes  74.6 (2.4) by year  75  72  70  81 | out of 100 who go   0.0 | held  25.4 up  74.6 out   0.0 (0.0) | defense: first  89.6 him   0.4 none   7.9 error  2.1
+ON 23, 0 out, man on 2; the ball to short or second
+  in                                           51 | goes  19.6 (5.6) by year  12  24  23 | out of 100 who go  10.0 | held  80.4 up  17.6 out   2.0 (2.6) | defense: first  78.4 him   9.8 none   5.9 error  5.9
+  half                                         26 | goes  19.2 (8.8) by year  11  38  11 | out of 100 who go  20.0 | held  73.1 up  15.4 out   3.8 (3.8) | defense: first  80.8 him  19.2 none   0.0 error  0.0
+  back                                         87 | goes  72.4 (4.8) by year  74  70  74 | out of 100 who go   1.6 | held  27.6 up  71.3 out   1.1 (1.2) | defense: first  86.2 him   2.3 none   6.9 error  4.6
+  ours                                        228 | goes  53.5 (4.3) by year  63  54  42  56 | out of 100 who go   1.6 | held  46.5 up  52.6 out   0.9 (0.8) | defense: first  90.4 him   1.3 none   5.7 error  2.6
+ON 23, 1 out, man on 2; the ball to short or second
+  in                                          117 | goes  59.8 (4.5) by year  57  57  64 | out of 100 who go   2.9 | held  39.3 up  58.1 out   1.7 (1.2) | defense: first  47.9 him  41.9 none   8.5 error  0.9
+  half                                         23 | goes  60.9 (11.4) by year  43  50  80 | out of 100 who go   7.1 | held  39.1 up  56.5 out   4.3 (4.3) | defense: first  65.2 him  21.7 none   4.3 error  8.7
+  back                                        145 | goes  84.1 (3.0) by year  85  88  79 | out of 100 who go   0.8 | held  15.9 up  83.4 out   0.7 (0.8) | defense: first  92.4 him   0.7 none   6.2 error  0.7
+  ours                                        480 | goes  50.0 (2.3) by year  53  50  46  52 | out of 100 who go   0.8 | held  50.0 up  49.6 out   0.4 (0.3) | defense: first  89.6 him   0.4 none   7.9 error  2.1
+ON 2, by who and side
+  MLB 4                                      1050 | goes  98.0 (0.9) by year  96  99  99 | out of 100 who go   0.3 | held   1.9 up  97.7 out   0.3 (0.2) | defense: first  92.5 him   0.2 none   5.2 error  1.9
+  ours                                       1745 | goes  70.0 (1.1) by year  73  68  70  70 | out of 100 who go   0.7 | held  30.0 up  69.5 out   0.5 (0.3) | defense: first  92.1 him   0.5 none   5.1 error  2.2
+  MLB 6                                      1000 | goes  61.8 (1.5) by year  60  61  65 | out of 100 who go  12.0 | held  37.7 up  54.4 out   7.4 (1.3) | defense: first  78.8 him   7.5 none   8.2 error  5.1
+  ours                                       2050 | goes  41.7 (1.1) by year  42  42  42  40 | out of 100 who go   0.9 | held  58.3 up  41.3 out   0.4 (0.2) | defense: first  88.2 him   0.4 none   9.4 error  2.0
+ALL WITH A MAN ON THIRD, by depth and speed off the bat
+  in, 0 to 75                                 133 | goes  53.4 (7.1) by year  50  43  67 | out of 100 who go  46.5 | held  46.6 up  28.6 out  24.8 (5.5) | defense: first  64.7 him  24.1 none   6.0 error  0.8
+  in, 75 to 90                                139 | goes  54.7 (4.8) by year  54  46  63 | out of 100 who go  51.3 | held  44.6 up  26.6 out  28.1 (5.6) | defense: first  61.9 him  29.5 none   6.5 error  1.4
+  in, 90 to 125                               178 | goes  47.8 (3.7) by year  48  51  44 | out of 100 who go  54.1 | held  52.2 up  21.9 out  25.8 (4.4) | defense: first  61.8 him  25.8 none   6.2 error  3.9
+  in, at him, within 8 deg                    253 | goes  53.0 (3.8) by year  53  46  59 | out of 100 who go  55.2 | held  47.0 up  23.7 out  29.2 (2.9) | defense: first  61.7 him  29.6 none   5.9 error  1.6
+  in, farther                                 197 | goes  49.7 (3.6) by year  48  48  54 | out of 100 who go  44.9 | held  49.7 up  27.4 out  22.3 (3.0) | defense: first  64.0 him  22.3 none   6.6 error  3.0
+  half, 0 to 75                                55 | goes  67.3 (6.3) by year  60  80  70 | out of 100 who go  13.5 | held  32.7 up  58.2 out   9.1 (3.9) | defense: first  58.2 him  12.7 none   5.5 error  3.6
+  half, 75 to 90                               71 | goes  77.5 (5.0) by year  82  67  81 | out of 100 who go   5.5 | held  22.5 up  73.2 out   4.2 (2.7) | defense: first  56.3 him   4.2 none  11.3 error  2.8
+  half, 90 to 125                              69 | goes  62.3 (6.5) by year  54  75  57 | out of 100 who go  18.6 | held  37.7 up  50.7 out  11.6 (3.9) | defense: first  60.9 him  14.5 none   5.8 error  2.9
+  half, at him, within 8 deg                  103 | goes  64.1 (4.7) by year  56  65  71 | out of 100 who go  13.6 | held  35.9 up  55.3 out   8.7 (2.8) | defense: first  66.0 him  10.7 none   1.9 error  1.9
+  half, farther                                92 | goes  75.0 (4.5) by year  74  81  71 | out of 100 who go  10.1 | held  25.0 up  67.4 out   7.6 (3.6) | defense: first  50.0 him   9.8 none  14.1 error  4.3
+  back, 0 to 75                               134 | goes  99.3 (0.8) by year  98 100 100 | out of 100 who go   0.8 | held   0.7 up  98.5 out   0.7 (0.7) | defense: first  66.4 him   0.7 none   7.5 error  2.2
+  back, 75 to 90                              198 | goes  99.5 (0.5) by year 100  99 100 | out of 100 who go   0.5 | held   0.5 up  99.0 out   0.5 (0.5) | defense: first  63.6 him   1.0 none   7.1 error  1.5
+  back, 90 to 125                             282 | goes  99.3 (0.7) by year  98 100 100 | out of 100 who go   0.4 | held   0.7 up  98.9 out   0.4 (0.4) | defense: first  66.7 him   0.7 none   5.7 error  2.5
+  back, at him, within 8 deg                  283 | goes  99.3 (0.7) by year  98 100 100 | out of 100 who go   0.4 | held   0.7 up  98.9 out   0.4 (0.4) | defense: first  67.1 him   0.7 none   4.6 error  3.2
+  back, farther                               331 | goes  99.4 (0.4) by year  99  99 100 | out of 100 who go   0.6 | held   0.6 up  98.8 out   0.6 (0.4) | defense: first  64.4 him   0.9 none   8.2 error  1.2
+THIRD BASEMAN'S AND FIRST BASEMAN'S, by depth (in: under 97 ft)
+  first, in                                   323 | goes  67.5 (2.7) by year  73  63  67 | out of 100 who go  36.2 | held  32.5 up  43.0 out  24.5 (3.7) | defense: first  52.6 him  22.0 none   8.4 error  2.8
+  first, back                                 138 | goes  73.9 (3.7) by year  67  77  77 | out of 100 who go  10.8 | held  26.1 up  65.9 out   8.0 (2.8) | defense: first  78.3 him   8.7 none   8.0 error  3.6
+  third, in                                   237 | goes  61.6 (3.2) by year  63  60  63 | out of 100 who go  56.8 | held  37.6 up  26.6 out  35.0 (3.1) | defense: first  46.8 him  35.0 none  10.5 error  3.4
+  third, back                                 337 | goes  83.7 (2.0) by year  83  83  86 | out of 100 who go  15.6 | held  16.0 up  70.6 out  13.1 (1.8) | defense: first  54.3 him  13.6 none  11.6 error  5.3
+A HIT, of 100 balls charged to short or second, man on third, 0 or 1 out (outs, errors and hits through)
+  in     644  28.3 (1.8) by year 26 29 29
+  half   313  23.3 (2.4) by year 20 24 26
+  back   898  17.8 (1.3) by year 18 18 17
