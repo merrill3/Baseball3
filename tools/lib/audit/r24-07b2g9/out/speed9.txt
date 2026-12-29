@@ -1,0 +1,29 @@
+fast = four-seamers 95 up, slow = breaking and off-speed 78 to 83; launch written. Each pair fast ; slow
+over 0 | over 5 | within 15 under the ceiling or over | of those, over 5 | launch at 95 99 | launch less the ceiling at 95 99
+  MLB                                  14.2 9.3 | 9.3 5.8 | 31.3 23.0 | 29.8 25.3 | 72.0 82.0 ; 68.0 79.0 | +10.5 +19.4 ; +6.3 +16.1 || fast less slow by year: over 5 +2.94 +3.42 +3.74 (0.23), of the near ones +3.7 +4.3 +5.0 (0.4), 99th less ceiling +2.9 +3.5 +3.3 (0.2)
+     balls in shared cells: fast 93335, slow 57193; left unlike in them, fast ; slow: speed at the plate 88.3 74.5, tilt 31.9 31.8, pointing -1.3 -1.4
+       pointing past 7 to the pull side   over 5 15.8 ; 10.0, by year +6.34 +5.12 +6.18 | of the near ones 48.4 ; 44.2 | 99th less ceiling, fast less slow +2.2 +4.1 +2.0
+       pointing the other way             over 5 3.7 ; 2.2, by year +1.19 +1.60 +1.52 | of the near ones 12.9 ; 10.2 | 99th less ceiling, fast less slow +3.1 +3.1 +2.5
+       launch 30 up, inside cells, degrees of (launch less ceiling) for a mph of the pitch: along the ground +0.042 +0.038 +0.044 (0.002), downward -0.599 -0.629 -0.593 (0.011)
+  collision, .714 kept                 8.7 5.6 | 4.6 2.7 | 25.9 20.7 | 17.9 12.9 | 68.0 80.0 ; 65.0 77.0 | +4.4 +13.0 ; +0.9 +9.7 || fast less slow by year: over 5 +1.72 +1.74 +2.23 (0.17), of the near ones +4.2 +4.3 +6.0 (0.6), 99th less ceiling +3.5 +3.3 +3.3 (0.1)
+       pointing past 7 to the pull side   over 5 13.4 ; 8.6, by year +4.73 +4.30 +5.38 | of the near ones 49.0 ; 42.2 | 99th less ceiling, fast less slow +4.3 +2.6 +2.8
+       pointing the other way             over 5 0.0 ; 0.0, by year +0.00 +0.00 +0.03 | of the near ones 0.0 ; 0.0 | 99th less ceiling, fast less slow +1.8 +1.6 +1.6
+       launch 30 up, inside cells, degrees of (launch less ceiling) for a mph of the pitch: along the ground +0.120 +0.120 +0.100 (0.007), downward -0.125 -0.137 -0.178 (0.016)
+  collision, nothing kept, 8 flatter   11.7 8.9 | 7.5 5.6 | 26.5 22.2 | 28.2 25.3 | 69.0 78.0 ; 67.0 77.0 | +7.3 +8.2 ; +5.9 +8.0 || fast less slow by year: over 5 +2.03 +1.42 +1.95 (0.19), of the near ones +3.6 +1.5 +3.2 (0.6), 99th less ceiling +0.1 +0.1 +0.1 (0.0)
+       pointing past 7 to the pull side   over 5 11.6 ; 7.8, by year +4.03 +3.02 +4.07 | of the near ones 44.0 ; 40.0 | 99th less ceiling, fast less slow +0.1 +0.1 +0.1
+       pointing the other way             over 5 4.2 ; 3.5, by year +1.02 +0.18 +0.82 | of the near ones 16.5 ; 15.6 | 99th less ceiling, fast less slow +0.2 +0.1 +0.1
+       launch 30 up, inside cells, degrees of (launch less ceiling) for a mph of the pitch: along the ground +0.142 +0.137 +0.109 (0.011), downward +0.122 +0.148 +0.109 (0.011)
+  led a b c, in the plane              11.1 8.0 | 6.8 4.5 | 26.7 22.0 | 25.6 20.4 | 70.0 81.0 ; 67.0 79.0 | +7.7 +16.9 ; +4.2 +13.5 || fast less slow by year: over 5 +2.24 +2.22 +2.48 (0.08), of the near ones +5.0 +5.0 +5.7 (0.3), 99th less ceiling +3.7 +3.8 +3.1 (0.2)
+       pointing past 7 to the pull side   over 5 12.8 ; 8.6, by year +4.40 +3.87 +4.14 | of the near ones 47.7 ; 42.2 | 99th less ceiling, fast less slow +3.5 +3.3 +2.9
+       pointing the other way             over 5 1.7 ; 0.8, by year +0.97 +0.85 +1.04 | of the near ones 6.9 ; 3.6 | 99th less ceiling, fast less slow +2.0 +2.3 +2.1
+       launch 30 up, inside cells, degrees of (launch less ceiling) for a mph of the pitch: along the ground +0.144 +0.143 +0.128 (0.005), downward -0.056 -0.050 -0.050 (0.002)
+  led a b c, round the vertical        10.8 7.6 | 6.5 4.0 | 26.8 22.0 | 24.3 18.0 | 70.0 81.0 ; 66.0 79.0 | +7.1 +15.7 ; +3.5 +12.0 || fast less slow by year: over 5 +2.41 +2.27 +2.75 (0.14), of the near ones +6.0 +5.6 +7.1 (0.4), 99th less ceiling +3.8 +3.9 +3.2 (0.2)
+       pointing past 7 to the pull side   over 5 13.1 ; 8.8, by year +4.53 +3.83 +4.57 | of the near ones 48.5 ; 42.8 | 99th less ceiling, fast less slow +4.6 +3.6 +2.8
+       pointing the other way             over 5 1.0 ; 0.2, by year +0.83 +0.77 +0.82 | of the near ones 4.2 ; 1.1 | 99th less ceiling, fast less slow +2.3 +2.2 +2.1
+       launch 30 up, inside cells, degrees of (launch less ceiling) for a mph of the pitch: along the ground +0.142 +0.139 +0.131 (0.003), downward -0.084 -0.073 -0.066 (0.005)
+### the sharpest read: how far past its ceiling the collision (.714) could send a ball on that very swing and pitch, tenths of swings: -25.4 -14.8 -9.6 -5.6 -2.0 +1.4 +4.7 +8.1 +11.9 +17.8
+  MLB                                  launch less ceiling, 99.5th: -8 +0 +7 +11 +15 +18 +21 +22 +24 +26; slope on it (last seven) by year 0.62 0.63 0.64 | over 5, of 100: 0.0 0.1 0.9 3.4 6.6 9.4 10.4 10.3 9.0 8.4 | of the near ones 1 0 3 12 23 35 42 45 45 45
+  collision, .714 kept                 launch less ceiling, 99.5th: -19 -12 -8 -4 -0 +3 +6 +9 +13 +20; slope on it (last seven) by year 1.04 1.03 1.01 | over 5, of 100: 0.0 0.0 0.0 0.0 0.0 0.0 3.4 10.2 9.6 8.8 | of the near ones - 0 0 0 0 0 14 45 47 49
+  collision, nothing kept, 8 flatter   launch less ceiling, 99.5th: +1 +7 +8 +8 +8 +8 +8 +8 +8 +8; slope on it (last seven) by year 0.00 0.00 0.00 | over 5, of 100: 0.2 1.1 2.8 5.0 7.0 8.5 9.1 8.9 8.2 7.3 | of the near ones 2 5 10 18 25 32 37 41 42 43
+  led a b c, in the plane              launch less ceiling, 99.5th: -12 -5 +0 +4 +8 +11 +14 +17 +20 +25; slope on it (last seven) by year 0.88 0.87 0.89 | over 5, of 100: 0.0 0.0 0.0 0.2 3.6 8.9 10.3 9.9 9.1 8.3 | of the near ones 0 0 0 1 13 33 41 44 45 47
+  led a b c, round the vertical        launch less ceiling, 99.5th: -12 -5 -1 +3 +6 +9 +12 +14 +17 +22; slope on it (last seven) by year 0.84 0.83 0.83 | over 5, of 100: 0.0 0.0 0.0 0.0 1.3 7.2 10.2 10.1 9.4 8.6 | of the near ones 0 0 0 0 4 27 41 45 46 48

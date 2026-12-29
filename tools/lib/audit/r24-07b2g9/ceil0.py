@@ -1,0 +1,16 @@
+# 7b2g9 part 0: no launch of hit3's own above asin(sqrt(sin2(climb)+cos2(tilt))) with nothing kept along the bat; how far above with .714 kept. hit3 is taken from r24-07b2g7/mech.py's own text, not written again.   python -I -W ignore ceil0.py
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from lib9 import *
+src=open(H9+'/../r24-07b2g7/mech.py').read(); i=src.index('def hit3'); ns=dict(np=np,RAD=RAD); exec(src[i:src.index('def solve')],ns); hit3=ns['hit3']
+X=np.linspace(-.9999,.9999,4001); r=np.random.default_rng(1); n=60000
+c,t,vb,va,dn,ad,vz=r.uniform(-20,30,n),r.uniform(5,65,n),r.uniform(60,95,n),r.uniform(50,85,n),r.uniform(0,14,n),r.uniform(-40,40,n),r.uniform(-20,20,n); k=t>abs(c)+1; c,t,vb,va,dn,ad,vz=(q[k] for q in (c,t,vb,va,dn,ad,vz)); C=ceil_(c,t); old=c+90-t
+def top(bk,f=hit3): return np.concatenate([f(X[None,:],*(q[i:i+500,None] for q in (vb,va,dn,c,ad,t)),None,vz[i:i+500,None],bk)[0].max(1) for i in range(0,len(c),500)])
+a=top(0.); print('swings drawn %d; nothing along the bat: highest launch less the true ceiling, biggest %.4f, middle %.3f, lowest %.2f | of 100 whose highest passes the OLD line (climb + 90 - tilt): %.1f, by up to %.1f'%(len(c),(a-C).max(),np.median(a-C),(a-C).min(),100*(a>old).mean(),(a-old).max()))
+b=top(.714); d=b-C; print('.714 kept: highest less the ceiling, 1 5 25 50 75 95 99 of 100:',T(np.quantile(d,[.01,.05,.25,.5,.75,.95,.99])))
+q=[r.uniform(-.98,.98,20000)]+[r.uniform(*z,20000) for z in ((60,95),(50,85),(0,14),(-10,25),(-40,40),(30,60),(-20,20))]; A=hit3(*q[:7],None,q[7]); B=hit(*q); D=hit(*q,bk=0.); E=hit3(*q[:7],None,q[7],0.); print('`hit` against hit3, biggest gap in launch, direction, speed: %s | with nothing kept %s'%(T([abs(x-y).max() for x,y in zip(A,B)],'%.1e'),T([abs(x-y).max() for x,y in zip(D,E)],'%.1e')))
+print('true ceiling (old line) by climb -5 0 5 10 15 20 across, tilt 22 27 32 37 42 down')
+for t_ in (22,27,32,37,42): print('  %d '%t_,' '.join('%.1f (%.0f)'%(ceil_(c_,t_),c_+90-t_) for c_ in (-5,0,5,10,15,20)))
+print('highest launch less the ceiling, .714 kept, climb 10, bat 72: by where the bat points -20 -10 0 10 20 30; and where on the bat')
+for l,vb_,dn_,vz_ in (('four-seamer 97 (89 at the plate, falling 4.5)',89,4.5,16),('four-seamer 93',85,5,15.5),('curve 80',73,9.5,-9),('change 85',78,7.5,6)):
+    for t_ in (26,32,38): f=[hit3(X,vb_,72.,dn_,10.,a_,t_,None,vz_) for a_ in (-20,-10,0,10,20,30)]; print('  %-46s tilt %d: %s | at x %s, speed there %s'%(l,t_,T([z[0].max()-ceil_(10,t_) for z in f],'%+.1f'),T([X[z[0].argmax()] for z in f],'%.2f'),T([z[2][z[0].argmax()] for z in f],'%.0f')))
+print('the same four-seamer 93, tilt 32, to 10 the pull side, with the axis led beyond square 0 5 10 15 20 (in the plane; round the vertical):',' ; '.join(T([hit(X,85,72.,5,10.,10.,32.,15.5,.714,L,h)[0].max()-ceil_(10,32) for L in (0,5,10,15,20)],'%+.1f') for h in ('plane','up')))
+print('direction of a square ball (x at .15), same swing, by lead:',' ; '.join(T([hit(.15,85,72.,5,10.,10.,32.,15.5,.714,L,h)[1] for L in (0,5,10,15,20)],'%+.1f') for h in ('plane','up')),'| nothing kept, led 10: over by',T([hit(X,85,72.,5,10.,10.,32.,15.5,0.,10.,h)[0].max()-ceil_(10,32) for h in ('plane','up')],'%+.1f'))
