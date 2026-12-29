@@ -1,0 +1,41 @@
+per 1,000: MLB (error), ours by the freeze as it is with the angle asked no more; seconds the man would have to be later back (or the ball sooner) for MLB's rate; a season on our chances
+off 1 under 10  P  MLB  443 ( 59) ours  765   * | -0.21 s | a season MLB  17.7 ours  30.6
+off 1 under 10  1B MLB  713 ( 33) ours  629   * | +0.16 s | a season MLB  45.6 ours  40.2
+off 1 under 10  2B MLB  239 ( 32) ours  226     | +0.01 s | a season MLB  17.6 ours  16.7
+off 1 under 10  SS MLB   98 ( 23) ours   31   * | +0.18 s | a season MLB   7.5 ours   2.4
+off 1 under 10  3B MLB   80 ( 21) ours   15   * | +0.21 s | a season MLB   5.5 ours   1.0
+off 1 10 to 25  P  MLB  600 (126) ours  633     | -0.03 s | a season MLB   2.5 ours   2.7
+off 1 10 to 25  1B MLB  423 ( 56) ours  362     | +0.14 s | a season MLB  12.1 ours  10.3
+off 1 10 to 25  2B MLB  142 ( 22) ours   81   * | +0.15 s | a season MLB  12.2 ours   6.9
+off 1 10 to 25  SS MLB   39 ( 13) ours    5   * | +0.28 s | a season MLB   3.3 ours   0.4
+off 1 10 to 25  3B MLB   70 ( 22) ours    3   * | +0.39 s | a season MLB   3.5 ours   0.1
+off 2 under 10  P  MLB  326 ( 71) ours  602   * | -0.14 s | a season MLB   8.8 ours  16.3
+off 2 under 10  1B MLB  107 ( 29) ours  139     | -0.04 s | a season MLB   4.0 ours   5.2
+off 2 under 10  2B MLB  262 ( 43) ours  238     | +0.02 s | a season MLB  10.7 ours   9.8
+off 2 under 10  SS MLB  343 ( 47) ours  223   * | +0.09 s | a season MLB  14.3 ours   9.3
+off 2 under 10  3B MLB  163 ( 39) ours  100     | +0.08 s | a season MLB   6.8 ours   4.1
+off 2 10 to 25  1B MLB  156 ( 41) ours   27   * | +0.28 s | a season MLB   3.3 ours   0.6
+off 2 10 to 25  2B MLB  209 ( 33) ours   69   * | +0.23 s | a season MLB   9.7 ours   3.2
+off 2 10 to 25  SS MLB  219 ( 33) ours   55   * | +0.26 s | a season MLB  10.7 ours   2.7
+off 2 10 to 25  3B MLB   43 ( 24) ours   27     | +0.07 s | a season MLB   1.1 ours   0.7
+off 3 under 10  1B MLB  137 ( 48) ours   30   * | +0.24 s | a season MLB   2.1 ours   0.5
+off 3 under 10  2B MLB   73 ( 35) ours   46     | +0.07 s | a season MLB   1.4 ours   0.9
+off 3 under 10  SS MLB  133 ( 44) ours  264   * | -0.17 s | a season MLB   2.7 ours   5.4
+off 3 under 10  3B MLB  304 ( 61) ours  151   * | +0.21 s | a season MLB   6.7 ours   3.3
+off 3 10 to 25  1B MLB    0 ( 38) ours    1     | -1.00 s | a season MLB   0.0 ours   0.0
+off 3 10 to 25  2B MLB   48 ( 27) ours   12     | +0.25 s | a season MLB   1.0 ours   0.2
+off 3 10 to 25  SS MLB   74 ( 32) ours  117     | -0.11 s | a season MLB   1.5 ours   2.3
+off 3 10 to 25  3B MLB   73 ( 41) ours  127     | -0.15 s | a season MLB   0.9 ours   1.6
+cells over two errors: 15 of 27; a season MLB's rates 213, ours 177
+off 1 second empty MLB 278 (1061) ours 217 (1680)
+off 1 second taken MLB 92 (425) ours 131 (626)
+off 1, 0.00 to 0.70 s in the air: MLB 483 (145) ours 794 (242)
+off 1, 0.70 to 0.85 s in the air: MLB 401 (162) ours 533 (172)
+off 1, 0.85 to 1.00 s in the air: MLB 305 (190) ours 164 (363)
+off 1, 1.00 to 1.20 s in the air: MLB 210 (328) ours 114 (705)
+off 1, 1.20 to 1.50 s in the air: MLB 139 (389) ours 36 (539)
+off 1, 1.50 to 9.00 s in the air: MLB 66 (272) ours 7 (285)
+first baseman's catch, off first: himself quicker than a throw on 95 of 100 of ours; MLB's own foot 175 of 176 outs
+
+ground balls, man on first, under two out, double plays of 100: MLB {False: {'mean': 33.7, 'size': 28199}, True: {'mean': 4.6, 'size': 1019}}
+   ours (reached by an infielder, under 10 degrees) {0: (41.9, 28009), 1: (1.0, 879)}

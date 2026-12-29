@@ -1,8 +1,8 @@
 control: ours, 10 to 25 degrees, not stealing. Truth: shifts 0, spread .30
-  off 1, exact places                            n  1015 out  76 | thrown -0.12 (0.05) | own foot +0.02 (0.06) | spread 0.38 (0.04) | -log 107.2
-  off 2, exact places                            n   585 out  36 | thrown -0.10 (0.07) | own foot -0.01 (0.07) | spread 0.37 (0.06) | -log 102.0
-  off 3, exact places                            n   254 out  23 | thrown -0.14 (0.13) | own foot +0.01 (0.11) | spread 0.47 (0.17) | -log 45.8
-  all three bases, exact                         n  1854 out 135 | thrown -0.11 (0.04) | own foot +0.01 (0.04) | spread 0.38 (0.03) | -log 255.6
-  all three, places blurred 6 ft, times .08 s    n  1854 out 135 | thrown -0.14 (0.03) | own foot +0.02 (0.04) | spread 0.43 (0.03) | -log 290.1
-  all three, exact, may follow the flight        n  1854 out 135 | thrown -0.11 (0.05) | own foot +0.01 (0.05) | spread 0.38 (0.05) | follows the flight -0.00 (0.10) | -log 255.6
+  off 1, exact places                            n  1015 out  76 | thrown -0.10 (0.05) | own foot +0.02 (0.06) | spread 0.36 (0.04) | -log 108.3
+  off 2, exact places                            n   585 out  36 | thrown -0.14 (0.09) | own foot -0.02 (0.08) | spread 0.42 (0.07) | -log 104.0
+  off 3, exact places                            n   254 out  23 | thrown -0.06 (0.13) | own foot +0.04 (0.11) | spread 0.39 (0.14) | -log 46.1
+  all three bases, exact                         n  1854 out 135 | thrown -0.10 (0.04) | own foot +0.01 (0.04) | spread 0.38 (0.03) | -log 259.4
+  all three, places blurred 6 ft, times .08 s    n  1854 out 135 | thrown -0.15 (0.03) | own foot +0.02 (0.03) | spread 0.45 (0.04) | -log 293.3
+  all three, exact, may follow the flight        n  1854 out 135 | thrown -0.13 (0.05) | own foot -0.00 (0.05) | spread 0.41 (0.05) | follows the flight -0.07 (0.10) | -log 259.2
 CONTROL FAILS (shifts within .1 s and 2 errors, thrown and own foot)

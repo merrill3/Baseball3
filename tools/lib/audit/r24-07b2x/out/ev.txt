@@ -1,0 +1,6 @@
+1573 air -0.961 (0.209); own +1.209 (0.279); P +0.759 (0.301); ahead -1.744 (0.215); bag -0.019 (0.003)
+1573 air -0.560 (0.298); mph10 +0.135 (0.072); own +1.345 (0.288); P +1.164 (0.373); ahead -1.780 (0.217); bag -0.019 (0.003)
+1558 air -0.983 (0.212); own +1.188 (0.282); P +0.712 (0.305); ahead -1.779 (0.219); bag -0.019 (0.003); v +0.074 (0.064); lead +0.056 (0.066)
+going, in the air, infielder MLB 20 of 147, 13.6 of 100; ours now 96; looking up at .5 .7 .9 1.1 1.3 s: 6.9 9.8 14.7 23.5 35.5
+going, in the air, outfielder, under 3.5 s MLB 22 of 76, 28.9 of 100; ours now 80; looking up at .5 .7 .9 1.1 1.3 s: 7.9 15.0 30.1 49.1 69.8
+going, in the air, outfielder, 3.5 s and up MLB 23 of 475, 4.8 of 100; ours now 66; looking up at .5 .7 .9 1.1 1.3 s: 0.0 0.3 1.2 2.6 5.9

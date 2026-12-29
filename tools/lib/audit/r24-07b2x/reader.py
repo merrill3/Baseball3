@@ -8,17 +8,22 @@ W=['P','1B','2B','SS','3B']; oi=o[(~o.of)&(o.la<25)&(o.going==0)&o.who.isin(W)].
 AT={1:.55,2:0.,3:.55}
 AV=oi.groupby(['who','b']).agg(cv=('cv','mean'),xf=('xf','mean'),fv=('fv','mean'),arm=('arm','mean')); BK=oi.groupby('b').back0.mean()
 # throw time as the game's, for a throw under 100 ft and past it
-tb=None
+GR={k:x[['xf','arm','cv']].values for k,x in oi.groupby(['who','b'])}; tb=None
 def thr(d,arm): u=np.clip((d-100)/(TF-100),0,1); return .05+d/(arm*1.46667*(TS+(TL-TS)*u))
 import re; t=open('/home/user/Baseball3/js/core/tune.js').read(); TF,TS,TL=(float(re.search(r'\b%s: ([\d.]+)'%k,t).group(1)) for k in('throwFar','throwShort','throwLong'))
 def frame(b,who,tc,fd,out):
-    k=[(w,b) for w in who]; v=AV.reindex(k); own=tc+.1+rt(fd-2,v.fv.values); th=np.maximum(tc+v.xf.values+thr(fd,v.arm.values),v.cv.values); return pd.DataFrame(dict(tc=tc,own=own+.12,th=th+.12,y=out,b=b))
+    k=[(w,b) for w in who]; v=AV.reindex(k); own=tc+.1+rt(fd-2,v.fv.values); th=np.maximum(tc+v.xf.values+thr(fd,v.arm.values),v.cv.values); f=pd.DataFrame(dict(tc=tc,own=own+.12,th=th+.12,y=out,b=b)); rr=np.random.default_rng(11); f['j']=range(len(f)); q=[]
+    for w in set(who):   # the repair: the cover man, hands and arm drawn from ours' own (41 draws a ball), not averaged
+        g=GR[(w,b)]; i=np.flatnonzero(np.asarray(who)==w); d=rr.integers(0,len(g),(len(i),41)); q.append((i,np.maximum(np.asarray(tc)[i,None]+g[d,0]+thr(np.asarray(fd)[i,None],g[d,1]),g[d,2])+.12))
+    M=np.zeros((len(f),41)); 
+    for i,v in q: M[i]=v[:,rr.permutation(41)]
+    f.attrs['th']=M; return f
 # expected turn with a draw of sd s, never under .15, never after the catch: worked by 41 points
 Z=np.linspace(-2.5,2.5,41); ZW=np.exp(-Z*Z/2); ZW/=ZW.sum()
 def P(f,p,free):
     s1,s2,S=p[0],p[1],abs(p[2])+1e-3; k=p[3] if free else 0.; b=f.b.iloc[0]
     turn=np.clip(AT[b]+S*Z[None,:],.15,np.maximum(f.tc.values,.15)[:,None]); back=turn+BK[b]+k*(f.tc.values-1.2)[:,None]
-    m=np.maximum(back+s1-f.th.values[:,None],back+s2-f.own.values[:,None]); return np.clip((PH1(m/.127)*ZW).sum(1),1e-6,1-1e-6)
+    m=np.maximum(back+s1-f.attrs['th'],back+s2-f.own.values[:,None]); return np.clip((PH1(m/.127)*ZW).sum(1),1e-6,1-1e-6)
 PH1=lambda x:1/(1+np.exp(-np.clip(1.7*x,-40,40)))
 def nll(p,fs,free): return -sum((np.log(q)*f.y+np.log(1-q)*(1-f.y)).sum() for f in fs for q in [P(f,p,free)])
 def nm(fun,x):
