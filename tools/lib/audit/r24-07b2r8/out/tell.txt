@@ -1,0 +1,72 @@
+seasons: 20; row | MLB | within | mean, one season's sd | six seasons, 5 to 95 of 100 | misses of 100
+A1 home, none out                  |  79.3 | 5 |  77.90, 1.91 | 76.4 to 79.3 | 0.0
+A1 one out                         |  83.5 | 5 |  83.49, 1.06 | 82.7 to 84.3 | 0.0
+A2 left                            |  79.6 | 6 |  80.68, 1.88 | 79.3 to 82.1 | 0.0
+A2 center                          |  88.3 | 6 |  88.62, 2.16 | 87.0 to 90.3 | 0.0
+A2 right                           |  77.4 | 6 |  75.60, 2.02 | 74.0 to 77.1 | 0.0
+A3 outs of tries                   |   2.3 | 2 |   2.44, 0.47 | 2.1 to 2.8 | 0.0
+A4 third, none out                 |  39.2 | 5 |  38.93, 1.67 | 37.7 to 40.2 | 0.0
+A5 left                            |  13.7 | 6 |  13.47, 2.09 | 11.9 to 15.0 | 0.0
+A5 center                          |  45.9 | 6 |  50.04, 3.31 | 47.6 to 52.5 | 10.7
+A5 right                           |  53.4 | 6 |  52.23, 3.40 | 49.6 to 54.7 | 0.2
+B1 left                            |  16.5 | 6 |  18.70, 0.96 | 18.0 to 19.4 | 0.0
+B1 center                          |  37.3 | 6 |  39.20, 1.40 | 38.2 to 40.3 | 0.0
+B1 right                           |  44.7 | 6 |  49.40, 1.12 | 48.6 to 50.2 | 0.6
+B2 in the air                      |  26.8 | 5 |  26.95, 1.06 | 26.1 to 27.7 | 0.0
+B2 on the ground                   |  32.5 | 5 |  35.87, 1.36 | 34.9 to 36.9 | 0.4
+B3 none out                        |  47.5 | 6 |  50.63, 1.61 | 49.5 to 51.9 | 0.0
+B3 one out                         |  60.7 | 6 |  58.02, 1.99 | 56.5 to 59.5 | 0.0
+B3 two out                         |  93.2 | 6 |  93.33, 0.65 | 92.9 to 93.8 | 0.0
+B4 first to third                  |  33.8 | 5 |  36.32, 0.89 | 35.7 to 37.0 | 0.0
+B4 second to home                  |  70.5 | 5 |  71.83, 0.96 | 71.1 to 72.6 | 0.0
+B5 first to third                  |   2.0 | 2 |   1.55, 0.29 | 1.3 to 1.8 | 0.0
+B5 second to home                  |   3.1 | 2 |   2.73, 0.35 | 2.5 to 3.0 | 0.0
+B6 first to home, double           |   7.1 | 3 |   7.36, 1.07 | 6.6 to 8.1 | 0.0
+B7 gaps                            |  19.0 | 5 |  21.58, 0.50 | 21.2 to 22.0 | 0.0
+B7 center                          |  15.0 | 5 |  15.29, 0.63 | 14.8 to 15.7 | 0.0
+B8 gaps                            |   3.0 | 3 |   3.55, 0.30 | 3.3 to 3.8 | 0.0
+B8 center                          |   2.0 | 3 |   4.47, 0.38 | 4.2 to 4.8 | 0.1
+first out at third, on 12          |   6.5 | 6 |   7.84, 0.69 | 7.3 to 8.3 | 0.0
+first out at third, on 123         |   3.7 | 6 |   5.71, 0.86 | 5.1 to 6.3 | 0.0
+first out at home, on 123          |  23.3 | 6 |  19.58, 1.46 | 18.5 to 20.7 | 0.0
+on 12: double plays                |  32.3 | 5 |  33.31, 1.47 | 32.2 to 34.4 | 0.0
+on 123: double plays               |  27.2 | 5 |  27.89, 2.31 | 26.2 to 29.6 | 0.0
+on 1: double plays                 |  32.6 | 3 |  30.97, 0.74 | 30.4 to 31.5 | 0.0
+all: runner only                   |  21.3 | 5 |  27.26, 0.71 | 26.7 to 27.8 | 99.8
+READ: outs, in the air, under two out |   3.0 | 2e |   2.09, 0.55 | 1.7 to 2.5 | 25.2
+outs, on the ground, under two out |   2.2 | 2e |   1.74, 0.62 | 1.3 to 2.2 | 3.7
+outs, two out                      |   1.2 | 2e |   1.18, 0.30 | 1.0 to 1.4 | 0.0
+hits, full, less the base          |   0.0 | 2e |  -0.52, 1.79 | -1.7 to 0.6 | 3.5
+infield hits, less the base        |   0.0 | 3 |   1.23, 1.65 | 0.2 to 2.3 | 0.3
+errors less the base: mean +0.0030, sd 0.0134 | six seasons -0.0055 to +0.0114 | misses 9.3
+every gate passes: 0 of 100; one missed 74; two or more 26
+when one or more is missed, which: all: runner only 100, A5 center 11, errors 9, outs, on the ground, under two out 4, hits, full, less the base 3, B1 right 1, B2 on the ground 0
+
+read rows, a season's sd in brackets:
+  runs                               4.260 (0.070); six seasons 4.206 to 4.314
+  single                             5.137 (0.043); six seasons 5.104 to 5.171
+  double                             1.407 (0.026); six seasons 1.387 to 1.427
+  triple                             0.117 (0.006); six seasons 0.112 to 0.121
+  dp                                 0.624 (0.016); six seasons 0.611 to 0.636
+  errors                             0.210 (0.009); six seasons 0.203 to 0.218
+  wild                               0.334 (0.011); six seasons 0.326 to 0.342
+  all: double plays                  31.306 (0.776); six seasons 30.712 to 31.900
+  on 13: double plays                31.891 (1.345); six seasons 30.861 to 32.921
+  first out at home, on 13           0.461 (0.306); six seasons 0.227 to 0.695
+  on 123: hits                       26.747 (1.916); six seasons 25.280 to 28.214
+  infield                            68.476 (0.951); six seasons 67.747 to 69.204
+  - first to home on a double, tries 46.238 (1.446); six seasons 45.131 to 47.345
+  less h8     runs           -0.1837 (0.0289, 4 pairs)
+  less h8     single         -0.0190 (0.0171, 4 pairs)
+  less h8     double         -0.0659 (0.0109, 4 pairs)
+  less h8     triple         +0.0203 (0.0029, 4 pairs)
+  less h8     dp             +0.0594 (0.0054, 4 pairs)
+  less h8     wild           -0.1915 (0.0084, 4 pairs)
+  less h8     on 123: hits   +0.3236 (1.5207, 4 pairs)
+  less hbfw0  runs           -0.0032 (0.0197, 8 pairs)
+  less hbfw0  single         +0.0196 (0.0261, 8 pairs)
+  less hbfw0  double         +0.0085 (0.0054, 8 pairs)
+  less hbfw0  triple         +0.0034 (0.0029, 8 pairs)
+  less hbfw0  dp             +0.0638 (0.0067, 8 pairs)
+  less hbfw0  wild           +0.0020 (0.0046, 8 pairs)
+  less hbfw0  on 123: hits   -0.5190 (0.6325, 8 pairs)

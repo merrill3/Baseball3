@@ -20,7 +20,54 @@ Brief: `docs/overhaul/r24/07b2r8-runner-verdict.md`. Rulings: 620a, 622a, 628a, 
 - MLB's values to a tenth, as 622a and 641a used them (649b): B2 on the ground is out above 37.5, A5 center above 51.9.
 - **A miss is a miss.** No replay, no other seeds, nothing tuned, no row moved from gated to read afterwards.
 
-@@TABLE@@
+## Every gate
+*Told: six seasons, 5th to 95th of 100 draws, from `hbfw` on the twenty old seasons 631 to 650 (`tell614.py`, `out/tell.txt`; the three against the base from eight pairs, 643 to 650). None from 585 to 590.*
+
+| Gate | MLB | within | told | miss, of 100 | written in |
+|---|---|---|---|---|---|
+| A1 third to home, tries, none out | 79.3 | 5 | 76.4 to 79.3 | 0 | gates.md; to a tenth, 649b |
+| ... one out | 83.5 | 5 | 82.7 to 84.3 | 0 | gates.md; to a tenth, 649b |
+| A2 the same, left | 79.6 | 6 | 79.3 to 82.1 | 0 | gates.md; to a tenth, 649b |
+| ... center | 88.3 | 6 | 87.0 to 90.3 | 0 | gates.md; to a tenth, 649b |
+| ... right | 77.4 | 6 | 74.0 to 77.1 | 0 | gates.md; to a tenth, 649b |
+| A3 outs of 100 tries | 2.3 | 2 | 2.1 to 2.8 | 0 | gates.md; to a tenth, 649b |
+| A4 second to third, tries, none out | 39.2 | 5 | 37.7 to 40.2 | 0 | gates.md; to a tenth, 649b |
+| A5 the same, left | 13.7 | 6 | 11.9 to 15.0 | 0 | gates.md; to a tenth, 649b |
+| ... **center** | 45.9 | 6 | 47.6 to 52.5 | 10.7 | gates.md; to a tenth, 649b |
+| ... right | 53.4 | 6 | 49.6 to 54.7 | 0.2 | gates.md; to a tenth, 649b |
+| B1 first to third, tries, left | 16.5 | 6 | 18.0 to 19.4 | 0 | gates.md; to a tenth, 649b |
+| ... center | 37.3 | 6 | 38.2 to 40.3 | 0 | gates.md; to a tenth, 649b |
+| ... right | 44.7 | 6 | 48.6 to 50.2 | 0.6 | gates.md; to a tenth, 649b |
+| B2 the same, under two out, in the air | 26.8 | 5 | 26.1 to 27.7 | 0 | gates.md; to a tenth, 649b |
+| ... on the ground | 32.5 | 5 | 34.9 to 36.9 | 0.4 | gates.md; to a tenth, 649b |
+| B3 second to home, tries, none out (2026) | 47.5 | 6 | 49.5 to 51.9 | 0 | gates.md; to a tenth, 649b |
+| ... one out | 60.7 | 6 | 56.5 to 59.5 | 0 | gates.md; to a tenth, 649b |
+| ... two out | 93.2 | 6 | 92.9 to 93.8 | 0 | gates.md; to a tenth, 649b |
+| B4 all tries, first to third | 33.8 | 5 | 35.7 to 37.0 | 0 | gates.md; to a tenth, 649b |
+| ... second to home | 70.5 | 5 | 71.1 to 72.6 | 0 | gates.md; to a tenth, 649b |
+| B5 outs of 100 tries, first to third | 2.0 | 2 | 1.3 to 1.8 | 0 | gates.md; to a tenth, 649b |
+| ... second to home | 3.1 | 2 | 2.5 to 3.0 | 0 | gates.md; to a tenth, 649b |
+| B6 outs of 100 tries, first to home on a double | 7.1 | 3 | 6.6 to 8.1 | 0 | gates.md; to a tenth, 649b |
+| B7 extra bases, 10 to 20 degrees, gaps | 19.0 | 5 | 21.2 to 22.0 | 0 | gates.md; to a tenth, 649b |
+| ... center | 15.0 | 5 | 14.8 to 15.7 | 0 | gates.md; to a tenth, 649b |
+| B8 under 10 degrees, gaps | 3.0 | 3 | 3.3 to 3.8 | 0 | gates.md; to a tenth, 649b |
+| ... center | 2.0 | 3 | 4.2 to 4.8 | 0.1 | gates.md; to a tenth, 649b |
+| Outs of 100 tries, first to third, on the ground under two out | 2.2 (.4) | two errors | 1.3 to 2.2 | 3.7 | 620a |
+| ... with two out | 1.2 (.2) | two errors | 1.0 to 1.4 | 0 | 620a |
+| **The choice.** First out at third, first and second | 6.5 | 6 | 7.3 to 8.3 | 0 | 628a; 649d |
+| ... full | 3.7 | 6 | 5.1 to 6.3 | 0 | 628a; 649d |
+| First out at home, full | 23.3 | 6 | 18.5 to 20.7 | 0 | 628a; 649d |
+| Double plays of 100 chances, first and second | 32.3 | 5 | 32.2 to 34.4 | 0 | 628a |
+| ... full | 27.2 | 5 | 26.2 to 29.6 | 0 | 628a |
+| ... first alone | 32.6 | 3 | 30.4 to 31.5 | 0 | 628a |
+| 🚩 **A runner only, of 100 chances, like for like** | 21.3 | 5 | 26.7 to 27.8 | 99.8 | 628a; 649c |
+| Throws home, bases full, with .12 s or less to spare | | none | 0 (0 of 1,707 on the old seasons) | 0 | 628a |
+| Hits, bases full, less `hbfw0` | 0.0 | not above by two errors of the pair | -1.7 to 0.6 | 3.5 | 628a; 649b |
+| Infield hits of 1,000, less `hbfw0` | 0.0 | 3 | 0.2 to 2.3 | 0.3 | 649d |
+| Errors a team-game, less `hbfw0` | | .01 | -.005 to +.011 | 9 | 628a; 649b |
+
+🚩 **Told: "a runner only" misses, near certain (about 27.3 against a line at 26.3), and it is said beforehand.** Without it every other gate passes about 3 times in 4; the likeliest others are A5 center (11 of 100), errors (9), outs on the ground (4) and hits with the bases full (3 or 4). **The clock's rows alone: about 85 of 100 that all pass.**
+*Odds from twenty seasons, drawn again and again: they hold those seasons' luck.*
 
 ## What each count is made of, and who scored it (642a)
 - **First to third, second to home (B1 to B5, and outs of tries):** singles by the club's scorer that an outfielder had; no bunt, error or ground-rule double. First to third needs second base empty. **A try** = he made the base (or past it), or was put out anywhere; put out at home counts as having made third. MLB's end is read from the play's own words (Savant's text of the scorer's call); ours from the engine's record of the runner. *MLB's outs hold a few by a cutoff man or a rundown (5 or 6 of 91 in 622) and ours none; 7 of 539 are runners who never tried (635b).*
@@ -39,7 +86,22 @@ Brief: `docs/overhaul/r24/07b2r8-runner-verdict.md`. Rulings: 620a, 622a, 628a, 
 ## Read, not gated
 The row in the air under two out (owner's choice, 648b), by field, and by depth in left; first out at home on first and third (known miss, 628a); hits with the bases full against MLB (628a); a runner only against 23.7 as 628a wrote it, and what every chance came to on both sides (double play, a runner only, the batter only, hit, error, choice with an error); the level of infield hits, by who had it and by speed; our balls by an infielder's glove beside MLB's 8.5; everything by men on base; runs, singles, doubles, triples; first to home on a double; wild pitches and passed balls (.343); tries by the runner's speed; A and B rows less the other arms. Lined up against MLB in `out/read.txt`.
 
-@@READ@@
+### Told for the read rows (six seasons)
+| Row | MLB | told |
+|---|---|---|
+| Outs of 100 tries, in the air under two out | 3.0 (.5) | 1.7 to 2.5; two errors off or more 25 of 100 |
+| ... in left; center; right | 9.2; 2.3; 1.3 | 2 to 4 in left; the others level within two errors |
+| First to home on a double, tries | 42.9 | 45.1 to 47.3 |
+| Tries first to third in the air by speed fifth, slowest to fastest | 22.5 to 33.6 | 11 to 15, up to 37 to 42 |
+| Double plays, all; first and third | 31.7; 26.6 | 30.7 to 31.9; 30.9 to 32.9 |
+| First out at home, first and third | 9.8 without bunts | 0 to 1 |
+| Hits, bases full | 29.8 | 25.3 to 28.2 |
+| Infield hits of 1,000, an infielder ended with it | 60.5 | 67.7 to 69.2: a miss of the infield's |
+| ... off a glove, a single an outfielder had | 8.5 | 13 to 17 (one old season, 14.9) |
+| Runs; singles; doubles; triples a team-game | not judged | 4.21 to 4.31; 5.10 to 5.17; 1.39 to 1.43; .112 to .121 |
+| Wild pitches and passed balls | .343 | .326 to .342 |
+| Less `h8`: runs; double plays | | -.10 to -.25 (its wild pitches are in it: `WP.scale`); +.045 to +.075 |
+| Less `hbfw0`: double plays | | +.05 to +.08 |
 
 ## How the verdict is judged (649c)
 The clock's rows (A1 to A5, B1 to B8, the two rows of outs) and the choice's rows are judged apart. A miss on one takes nothing from the other. No row moves after the read.

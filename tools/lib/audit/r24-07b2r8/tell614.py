@@ -16,4 +16,5 @@ A=np.array(list(miss.values())); print('every gate passes: %.0f of 100; one miss
 print('\nread rows, a season\'s sd in brackets:'); 
 for n in ('runs','single','double','triple','dp','errors','wild','all: double plays','on 13: double plays','first out at home, on 13','on 123: hits','infield','- first to home on a double, tries'): x=r[n].astype(float); print('  %-34s %.3f (%.3f); six seasons %.3f to %.3f'%(n,x.mean(),x.std(),x.mean()-1.645*x.std()*(1/6+1/N)**.5,x.mean()+1.645*x.std()*(1/6+1/N)**.5))
 for a_,b_ in (('hbfw','h8'),('hbfw','hbfw0')):
-    for n in ('runs','single','double','triple','dp','wild','on 123: hits'): h=np.array([q.loc[s,n]-q.loc[s.replace('hbfw-',b_+'-'),n] for s in a],float); print('  less %-6s %-14s %+.4f (%.4f, %d pairs)'%(b_,n,h.mean(),h.std(ddof=1)/len(h)**.5,len(h)))
+    a=[s for s in q.index if s.startswith('hbfw-') and s.replace('hbfw-',b_+'-') in q.index]
+    for n in () if not a else ('runs','single','double','triple','dp','wild','on 123: hits'): h=np.array([q.loc[s,n]-q.loc[s.replace('hbfw-',b_+'-'),n] for s in a],float); print('  less %-6s %-14s %+.4f (%.4f, %d pairs)'%(b_,n,h.mean(),h.std(ddof=1)/len(h)**.5,len(h)))

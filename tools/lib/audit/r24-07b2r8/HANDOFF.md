@@ -41,5 +41,5 @@ cd $A/r24-07b2r8; python3 -W ignore read614.py /root/w/r614v hbfw hbfw0 h8 585 5
 - `play614.sh` never plays a season whose folder exists. If one fails, look at its `.log`; the same seed gives the same season.
 - Don't change the copy while seasons play: each seed reads its `js/` afresh. Don't open any season file but by hash before the push.
 - A loop that waits with `pgrep -f NAME` finds itself and never ends.
-- `read614.py` takes about 1.5 minutes for 20 seasons; it needs BASE for three of the gates (without it they aren't counted: 37 gates instead of 40).
+- `read614.py` takes about a minute for 12 seasons (tested with all three arms on 647 to 650); it needs BASE for three of the gates (without it they aren't counted: 37 gates instead of 40).
 - MLB's play text holds players' names: print it nowhere that is committed.
