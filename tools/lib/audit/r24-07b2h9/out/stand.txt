@@ -1,0 +1,68 @@
+batter-seasons from a side 1223 plate appearances 488213
+fifths of speed cut at [26.2 27.1 27.8 28.5]
+
+## Feet from home (middle of each man-average), by fifth of batter speed, slow to fast; slope in ft a ft/s raw; and with how he hits taken out (hard-hit speed, grounders' speed, pull, grounder share)
+3B v R men on 0  all  118.0 117.0 115.3 114.2 112.7 | slope -1.42 (0.15), how he hits out -1.39 (0.11) | degrees -36.2 -36.1 -36.1 -36.1 -35.8 | nearer than 100 ft, of 100 0 2 5 7 9
+3B v R men on 0  2024 117.7 117.0 114.9 113.9 112.2 | slope -1.51 (0.17), how he hits out -1.49 (0.14) | degrees -36.0 -36.1 -35.9 -35.8 -35.7 | nearer than 100 ft, of 100 0 1 4 7 10
+3B v R men on 0  2025 117.8 116.6 116.0 114.1 113.2 | slope -1.29 (0.14), how he hits out -1.17 (0.13) | degrees -36.2 -35.9 -36.1 -36.0 -35.8 | nearer than 100 ft, of 100 0 3 3 7 8
+3B v R men on 0  2026 118.5 117.3 114.8 114.7 112.8 | slope -1.47 (0.17), how he hits out -1.53 (0.14) | degrees -36.4 -36.4 -36.3 -36.5 -36.0 | nearer than 100 ft, of 100 0 2 7 6 10
+3B v R men on 1  all  114.6 113.6 112.2 111.3 109.7 | slope -1.30 (0.14), how he hits out -1.25 (0.10) | degrees -36.3 -36.2 -36.2 -36.1 -35.9 | nearer than 100 ft, of 100 1 3 6 8 11
+3B v R men on 1  2024 114.4 113.7 111.9 111.1 109.2 | slope -1.43 (0.16), how he hits out -1.38 (0.14) | degrees -36.2 -36.2 -35.9 -35.9 -35.8 | nearer than 100 ft, of 100 2 2 6 8 12
+3B v R men on 1  2025 114.6 113.5 112.7 111.3 110.3 | slope -1.19 (0.14), how he hits out -1.06 (0.13) | degrees -36.2 -36.1 -36.2 -36.0 -35.8 | nearer than 100 ft, of 100 1 3 4 7 10
+3B v R men on 1  2026 114.8 113.7 111.6 111.5 109.6 | slope -1.28 (0.18), how he hits out -1.33 (0.14) | degrees -36.4 -36.5 -36.4 -36.3 -36.2 | nearer than 100 ft, of 100 1 3 8 8 12
+3B v R men on 27 all  111.4 111.1 110.1 109.1 108.1 | slope -0.92 (0.10), how he hits out -0.88 (0.08) | degrees -36.2 -36.1 -36.1 -36.1 -35.9 | nearer than 100 ft, of 100 10 10 12 15 17
+3B v R men on 27 2024 111.4 111.4 110.3 109.2 108.1 | slope -0.94 (0.13), how he hits out -0.90 (0.12) | degrees -36.0 -36.1 -35.9 -35.9 -35.8 | nearer than 100 ft, of 100 10 9 12 14 17
+3B v R men on 27 2025 111.3 111.0 110.5 108.9 108.5 | slope -0.86 (0.12), how he hits out -0.74 (0.11) | degrees -36.1 -36.0 -36.1 -35.9 -35.9 | nearer than 100 ft, of 100 10 10 11 16 16
+3B v R men on 27 2026 111.6 110.8 109.4 109.2 107.8 | slope -0.97 (0.14), how he hits out -1.00 (0.10) | degrees -36.4 -36.3 -36.3 -36.4 -36.1 | nearer than 100 ft, of 100 9 11 14 15 18
+3B v L men on 0  all  124.4 118.1 116.8 115.7 111.0 | slope -3.34 (0.37), how he hits out -2.93 (0.26) | degrees -21.7 -22.8 -23.2 -23.3 -24.3 | nearer than 100 ft, of 100 6 17 20 22 31
+3B v L men on 0  2024 125.2 117.9 117.8 116.5 112.7 | slope -2.97 (0.35), how he hits out -2.70 (0.26) | degrees -21.7 -23.0 -23.1 -23.3 -24.1 | nearer than 100 ft, of 100 5 18 18 21 29
+3B v L men on 0  2025 124.8 118.1 117.5 116.4 112.2 | slope -3.28 (0.41), how he hits out -2.93 (0.37) | degrees -21.4 -22.6 -22.7 -23.0 -23.8 | nearer than 100 ft, of 100 5 17 19 22 29
+3B v L men on 0  2026 123.4 118.2 115.3 114.6 108.3 | slope -3.75 (0.56), how he hits out -3.15 (0.28) | degrees -22.0 -22.9 -23.6 -23.5 -25.0 | nearer than 100 ft, of 100 7 17 24 24 36
+3B v L men on 1  all  121.4 115.8 114.5 113.4 107.6 | slope -3.42 (0.38), how he hits out -2.93 (0.28) | degrees -21.8 -22.8 -23.2 -23.4 -24.7 | nearer than 100 ft, of 100 7 18 21 23 35
+3B v L men on 1  2024 121.7 115.3 115.3 113.7 108.9 | slope -3.11 (0.40), how he hits out -2.74 (0.31) | degrees -21.8 -23.1 -23.1 -23.5 -24.5 | nearer than 100 ft, of 100 6 19 18 21 33
+3B v L men on 1  2025 122.2 116.4 115.6 113.8 109.6 | slope -3.31 (0.41), how he hits out -2.98 (0.36) | degrees -21.4 -22.6 -22.7 -23.0 -24.1 | nearer than 100 ft, of 100 6 16 19 23 31
+3B v L men on 1  2026 120.5 115.8 112.9 112.9 104.8 | slope -3.76 (0.58), how he hits out -3.05 (0.34) | degrees -22.0 -22.8 -23.6 -23.5 -25.3 | nearer than 100 ft, of 100 8 18 25 24 40
+3B v L men on 27 all  106.2 104.0 103.7 102.8 100.3 | slope -1.53 (0.19), how he hits out -1.38 (0.15) | degrees -29.3 -29.5 -29.5 -29.5 -29.8 | nearer than 100 ft, of 100 22 29 31 34 41
+3B v L men on 27 2024 106.7 104.3 104.6 103.7 101.8 | slope -1.14 (0.22), how he hits out -1.01 (0.18) | degrees -29.2 -29.3 -29.2 -29.3 -29.5 | nearer than 100 ft, of 100 22 30 28 31 37
+3B v L men on 27 2025 106.3 104.2 103.7 103.0 100.5 | slope -1.55 (0.22), how he hits out -1.48 (0.20) | degrees -29.3 -29.5 -29.5 -29.5 -29.8 | nearer than 100 ft, of 100 21 29 30 33 42
+3B v L men on 27 2026 105.9 103.6 102.8 101.8 98.7 | slope -1.86 (0.29), how he hits out -1.62 (0.16) | degrees -29.4 -29.7 -29.7 -29.7 -30.3 | nearer than 100 ft, of 100 23 30 34 36 45
+1B v R men on 0  all  112.9 112.6 112.3 112.1 111.8 | slope -0.29 (0.05), how he hits out -0.29 (0.04) | degrees 33.2 33.1 33.1 33.2 33.2 | nearer than 100 ft, of 100 1 1 1 2 2
+1B v R men on 1  all  89.4 89.2 89.3 89.4 89.4 | slope 0.01 (0.02), how he hits out 0.01 (0.02) | degrees 46.0 46.2 46.0 46.1 46.1 | nearer than 100 ft, of 100 96 97 97 96 96
+1B v R men on 27 all  107.7 107.6 107.3 107.0 106.6 | slope -0.31 (0.05), how he hits out -0.30 (0.05) | degrees 34.5 34.5 34.5 34.5 34.6 | nearer than 100 ft, of 100 20 20 21 21 23
+1B v L men on 0  all  125.5 124.8 124.7 124.6 122.9 | slope -0.64 (0.14), how he hits out -0.51 (0.09) | degrees 41.3 41.2 41.2 41.2 40.9 | nearer than 100 ft, of 100 0 0 0 1 3
+1B v L men on 1  all  90.7 90.8 90.9 90.7 90.3 | slope -0.10 (0.05), how he hits out -0.07 (0.05) | degrees 46.5 46.5 46.4 46.4 46.6 | nearer than 100 ft, of 100 93 92 92 93 93
+1B v L men on 27 all  117.8 116.8 116.4 116.2 115.0 | slope -0.72 (0.12), how he hits out -0.62 (0.08) | degrees 41.7 41.6 41.6 41.6 41.4 | nearer than 100 ft, of 100 18 19 20 20 22
+SS v R men on 0  all  142.0 141.9 141.9 141.8 141.8 | slope -0.04 (0.03), how he hits out -0.04 (0.02) | degrees -17.3 -17.3 -17.4 -17.4 -17.1 | nearer than 100 ft, of 100 0 0 0 0 0
+SS v R men on 1  all  139.2 138.8 138.8 138.7 138.6 | slope -0.15 (0.03), how he hits out -0.16 (0.02) | degrees -16.4 -16.3 -16.3 -16.2 -15.9 | nearer than 100 ft, of 100 0 0 0 0 0
+SS v R men on 27 all  137.2 137.1 137.2 136.8 136.7 | slope -0.16 (0.05), how he hits out -0.16 (0.05) | degrees -16.8 -16.8 -16.8 -16.8 -16.5 | nearer than 100 ft, of 100 5 5 5 5 5
+SS v L men on 0  all  145.4 145.4 145.4 145.4 145.2 | slope -0.04 (0.04), how he hits out -0.03 (0.03) | degrees -2.6 -2.9 -3.0 -3.0 -3.6 | nearer than 100 ft, of 100 0 0 0 0 0
+SS v L men on 1  all  144.2 144.0 144.0 143.9 143.4 | slope -0.16 (0.05), how he hits out -0.12 (0.03) | degrees -2.3 -2.6 -2.6 -2.6 -3.1 | nearer than 100 ft, of 100 0 0 0 0 0
+SS v L men on 27 all  140.9 140.7 140.8 140.5 139.9 | slope -0.26 (0.07), how he hits out -0.23 (0.06) | degrees -2.7 -3.0 -3.0 -3.1 -3.6 | nearer than 100 ft, of 100 1 1 1 1 2
+2B v R men on 0  all  146.9 146.8 146.8 146.7 146.8 | slope -0.00 (0.02), how he hits out -0.01 (0.01) | degrees 8.6 8.5 8.4 8.4 8.7 | nearer than 100 ft, of 100 0 0 0 0 0
+2B v R men on 1  all  144.9 144.7 144.7 144.5 144.3 | slope -0.16 (0.02), how he hits out -0.15 (0.02) | degrees 8.5 8.3 8.4 8.4 8.6 | nearer than 100 ft, of 100 0 0 0 0 0
+2B v R men on 27 all  141.8 141.7 141.8 141.5 141.2 | slope -0.17 (0.04), how he hits out -0.17 (0.05) | degrees 8.3 8.2 8.2 8.3 8.5 | nearer than 100 ft, of 100 1 1 1 1 1
+2B v L men on 0  all  145.3 145.3 145.3 145.3 145.1 | slope -0.05 (0.03), how he hits out -0.05 (0.02) | degrees 22.4 22.2 22.3 22.2 21.7 | nearer than 100 ft, of 100 0 0 0 0 0
+2B v L men on 1  all  140.8 140.8 140.7 140.7 140.3 | slope -0.14 (0.04), how he hits out -0.13 (0.04) | degrees 22.8 22.6 22.8 22.5 22.0 | nearer than 100 ft, of 100 0 0 0 0 0
+2B v L men on 27 all  140.3 140.1 140.1 139.7 139.3 | slope -0.29 (0.07), how he hits out -0.29 (0.06) | degrees 22.1 22.0 22.0 21.9 21.5 | nearer than 100 ft, of 100 2 3 2 3 3
+
+## Third base: 10 25 50 75 90 of feet from home, every plate appearance, nobody on
+R slowest fifth 113 115 115 121 123 113 115 115 121 123 113 115 115 121 123 113 115 121 121 123
+R fastest fifth 101 107 115 121 121 99 107 115 119 121 101 107 115 121 121 99 107 115 121 121
+L slowest fifth 105 119 127 133 137 110 119 127 133 142 105 119 127 133 139 105 119 123 133 137
+L fastest fifth 83 92 114 127 133 83 93 119 127 133 83 92 119 127 133 83 87 114 123 133
+
+third, nobody on, by bunts put in play that season (0, 1-2, 3-5, 6 up): R 117.5 115.2 111.8 108.9 L 123.8 118.0 113.9 107.2
+R slope on speed with how he hits and his bunts out -0.82 (0.09)
+L slope on speed with how he hits and his bunts out -2.03 (0.22)
+
+## By outs (starts listed with balls he had, 15 ft squares, third): feet, slow fifth and fast fifth; slope
+0 out nobody on 11031 126.6 117.5 slope -2.41
+0 out first only 2399 121.1 112.7 slope -2.24
+1 out nobody on 7931 126.9 118.8 slope -1.98
+1 out first only 3009 122.2 114.4 slope -1.95
+2 out nobody on 6217 127.4 119.8 slope -1.94
+2 out first only 2842 126.8 119.5 slope -1.79
+
+## Where a man has the ball, feet from home, by the batter's speed: slope one kind of ball, ft a ft/s (balls he had, outs and hits alike); MLB, and ours
+MLB 1B -0.56 (0.12) 2B -0.27 (0.06) 3B -1.40 (0.13) SS -0.30 (0.05) | under 80 mph 1B -0.46 (0.15) 2B -0.45 (0.10) 3B -1.36 (0.12) SS -0.53 (0.09)
+ours 1B -0.10 (0.06) 2B  0.00 (0.04) 3B -0.08 (0.04) SS -0.06 (0.04) | under 80 mph 1B -0.12 (0.10) 2B -0.05 (0.09) 3B -0.11 (0.06) SS -0.10 (0.07)

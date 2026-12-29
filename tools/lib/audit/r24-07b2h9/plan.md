@@ -68,3 +68,14 @@
 | MLB's infield hits picked up past 125 ft | under 25 of 100, and they rise with the batter's speed too |
 | Throwing errors against fielding errors, slope on speed | both rise; throwing more: the nearest thing to a sign of hurrying |
 **Seen after that** (`out/yard.txt`, `out/two.txt`): Session 20's yardstick reads .54 (.03) a ft/s in MLB today, ours .18; at .35 .32, at 0 .46. MLB's infielders have their outs at 135 ft from home in the middle, ours at 122: ours takes a ball at the first point his legs allow. **Added lever, told now:** `BALL.way.keep` (he takes it where he has .2 s or half his most to spare, 567's word), at `adapt` 0 and .7: I expect the pick-up middle to go to about 130 ft, the slope on balls at 80 mph up to rise by .1 to .2, and hits to rise by about .5 of 100.
+
+## Part 3, seen first (`out/gap.txt`; today's bench only), and what I tell before the rules are tossed
+**Seen:** at the places slow balls are picked up, MLB's third baseman takes half of them where our legs would have him there 1.24 s after the pitcher (each year 1.21 to 1.31); our own bench, where the rule is "who gets there first", reads .30 by the same reader, so the reader leans .3 and MLB's true wait is near .95 s. First base .14 to .27 against our .16 to .20: no wait. A catcher takes a ball from the pitcher only where he is .7 to .9 s sooner.
+**`cut`:** today's rule, but pitcher and catcher leave it to third if he'd have it within .95 s after, to first within .1. **It is read off MLB's places, then judged on shares by the ball and on hits, which it wasn't read from.**
+| | I expect |
+|---|---|
+| `fine` (the same moment goes to the one with more to spare) | moves under 3 of 100 slow balls: the fixed list isn't the fault |
+| `play` (who has the better play at first) | gives third a few more, first more; nearer MLB on slow balls by 2 to 4 of 100, not all the way |
+| `back` .4 and .6 | third's share right, first's far too high |
+| `cut` | third's share on chops at 30 to 50 mph from 8 to 14-18 under no push; hits up 2 to 4 of 100 there |
+| Third's pick-up feet with `cut` | 10th percentile from 72 to about 60, still short of 50: the rest is start and break |
