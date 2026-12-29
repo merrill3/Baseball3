@@ -1,0 +1,239 @@
+THE VERDICT: when, seeds 671 672 673 674. The first 24 cells are fitted: inputs read back, no proof of the form.
+                             | MLB (error) by year          | ours    (error) | off, in errors  | our seasons, lowest to highest
+  second  outs 0             |  6.38 (0.26) 6.31 6.86 5.97  |  6.51   (0.23)  | +0.13  +0.4     | 5.92 to 7.02
+  second  outs 1             |  7.82 (0.13) 8.00 7.77 7.69  |  7.50   (0.18)  | -0.32  -1.4     | 7.03 to 7.90
+  second  outs 2             |  9.67 (0.30) 10.26 9.48 9.27 |  9.45   (0.19)  | -0.22  -0.6     | 9.09 to 9.95
+  second  score -4 or worse  |  1.40 (0.10) 1.58 1.27 1.36  |  1.62   (0.11)  | +0.22  +1.5     | 1.30 to 1.79
+  second  score -3,-2        |  4.54 (0.21) 4.95 4.44 4.24  |  4.49   (0.13)  | -0.05  -0.2     | 4.25 to 4.80
+  second  score -1           |  9.20 (0.24) 9.11 9.33 9.15  |  9.00   (0.36)  | -0.20  -0.5     | 8.05 to 9.82
+  second  score level        |  9.40 (0.24) 9.63 9.66 8.93  |  9.32   (0.17)  | -0.08  -0.3     | 8.87 to 9.66
+  second  score +1           | 10.73 (0.46) 11.43 10.91 9.86 | 10.36   (0.20)  | -0.37  -0.7     | 10.11 to 10.70
+  second  score +2,+3        | 11.84 (0.24) 12.28 11.81 11.43 | 11.08   (0.42)  | -0.76  -1.6     | 10.01 to 12.07
+  second  score +4 or more   |  7.72 (0.30) 7.80 7.15 8.18  |  7.50   (0.20)  | -0.22  -0.6     | 7.11 to 7.76
+  second  7th on, -4 or worse |  0.87 (0.10) 0.86 0.71 1.03  |  1.02   (0.15)  | +0.15  +0.8     | 0.60 to 1.25
+  second  7th on, -3,-2      |  3.08 (0.28) 3.44 3.31 2.55  |  3.18   (0.18)  | +0.10  +0.3     | 2.95 to 3.52
+  second  7th on, -1         | 11.40 (0.47) 10.80 11.63 11.76 | 11.83   (0.69)  | +0.43  +0.5     | 10.32 to 13.68
+  second  7th on, level      | 12.81 (0.47) 13.31 13.09 12.02 | 12.61   (0.40)  | -0.19  -0.3     | 11.80 to 13.56
+  second  7th on, +1         | 13.63 (0.85) 15.29 12.51 13.07 | 13.09   (0.44)  | -0.54  -0.6     | 12.78 to 13.60
+  second  7th on, +2,+3      | 14.25 (0.78) 15.81 13.76 13.26 | 13.37   (0.51)  | -0.87  -0.9     | 12.62 to 14.83
+  second  7th on, +4 or more |  5.66 (0.27) 5.98 5.23 5.77  |  5.87   (0.25)  | +0.21  +0.6     | 5.44 to 6.17
+  second  right-hander       |  8.47 (0.21) 8.78 8.57 8.06  |  8.34   (0.17)  | -0.13  -0.5     | 7.89 to 8.70
+  second  left-hander        |  7.29 (0.14) 7.43 7.14 7.29  |  7.16   (0.15)  | -0.13  -0.6     | 6.72 to 7.38
+  third   outs 0             |  0.87 (0.11) 0.85 0.70 1.07  |  0.86   (0.06)  | -0.02  -0.1     | 0.69 to 0.98
+  third   outs 1             |  2.66 (0.17) 2.86 2.79 2.33  |  2.62   (0.22)  | -0.04  -0.1     | 2.06 to 3.06
+  third   outs 2             |  1.44 (0.09) 1.59 1.46 1.27  |  1.45   (0.11)  | +0.01  +0.1     | 1.15 to 1.63
+  third   right-hander       |  1.49 (0.05) 1.56 1.51 1.40  |  1.48   (0.09)  | -0.01  -0.1     | 1.21 to 1.62
+  third   left-hander        |  2.37 (0.19) 2.70 2.42 2.04  |  2.35   (0.16)  | -0.02  -0.1     | 1.89 to 2.58
+  second  all                |  8.14 (0.17) 8.41 8.18 7.83  |  8.00   (0.16)  | -0.13  -0.6     | 7.55 to 8.31
+  second  outs of 100 tries  | today 20.4 (1.0) | ours 21.42 (0.70) | off +1.0 errors | 20.3 22.9 20.2 22.4   (MLB 21.7, read)
+  26 cells: past two errors 0 (none), past three 0; of the 24 fitted, past two 0: PASS
+
+TOLD AND GOT, a range a row
+  second outs 0                told 6.06 to 6.62, got 6.51 
+  second outs 1                told 7.32 to 8.24, got 7.50 
+  second outs 2                told 9.22 to 10.00, got 9.45 
+  second score -4 or worse     told 1.21 to 1.58, got 1.62 OUT
+  second score -3,-2           told 4.06 to 4.84, got 4.49 
+  second score -1              told 8.61 to 9.60, got 9.00 
+  second score level           told 8.83 to 9.80, got 9.32 
+  second score +1              told 10.19 to 11.13, got 10.36 
+  second score +2,+3           told 11.24 to 12.25, got 11.08 OUT
+  second score +4 or more      told 7.18 to 8.02, got 7.50 
+  second 7th on, -4 or worse   told 0.68 to 1.03, got 1.02 
+  second 7th on, -3,-2         told 2.58 to 3.50, got 3.18 
+  second 7th on, -1            told 10.40 to 12.11, got 11.83 
+  second 7th on, level         told 11.71 to 13.57, got 12.61 
+  second 7th on, +1            told 12.55 to 14.36, got 13.09 
+  second 7th on, +2,+3         told 12.99 to 15.13, got 13.37 
+  second 7th on, +4 or more    told 4.98 to 6.20, got 5.87 
+  second right-hander          told 8.07 to 8.88, got 8.34 
+  second left-hander           told 7.01 to 7.56, got 7.16 
+  third outs 0                 told 0.71 to 1.04, got 0.86 
+  third outs 1                 told 2.38 to 2.97, got 2.62 
+  third outs 2                 told 1.32 to 1.57, got 1.45 
+  third right-hander           told 1.36 to 1.62, got 1.48 
+  third left-hander            told 2.14 to 2.60, got 2.35 
+  second all                   told 7.78 to 8.47, got 8.00 
+  second outs of 100 tries     told 19.76 to 23.45, got 21.42 
+  inside: 24 of 26
+
+614'S ROWS: when, hbfw2, the difference (error of the pair), errors off; by seed
+  A1 home, none out                   76.835  77.222  -0.387 (1.358)  0.3 (650b's way 0.3)   -1.90 -3.14 +0.51 +2.99
+  A1 one out                          83.289  83.629  -0.340 (1.086)  0.3 (650b's way 0.5)   -0.54 +0.61 +0.58 -2.01
+  A2 left                             81.480  80.524  +0.956 (1.722)  0.6 (650b's way 0.8)   -2.40 +1.32 +2.48 +2.42
+  A2 center                           87.279  88.169  -0.890 (1.066)  0.8 (650b's way 0.8)   +0.10 -1.82 +1.51 -3.35
+  A2 right                            74.940  76.329  -1.389 (1.527)  0.9 (650b's way 2.3)   -1.99 -1.38 -2.48 +0.29
+  A3 outs of tries                     2.677   2.552  +0.125 (0.348)  0.4 (650b's way 0.4)   +0.58 -0.37 +0.28 +0.02
+  A4 third, none out                  39.619  39.289  +0.330 (1.215)  0.3 (650b's way 0.3)   -2.14 +2.16 -1.36 +2.66
+  A5 left                             13.226  12.276  +0.950 (1.256)  0.8 (650b's way 0.8)   -1.82 +1.77 +0.77 +3.08
+  A5 center                           49.339  50.278  -0.939 (1.827)  0.5 (650b's way 0.9)   -2.68 +0.72 -2.72 +0.93
+  A5 right                            54.438  53.362  +1.076 (1.650)  0.7 (650b's way 0.7)   +2.00 +0.55 -2.85 +4.61
+  B1 left                             18.750  18.418  +0.332 (0.639)  0.5 (650b's way 0.8)   +0.66 -0.79 +0.20 +1.25
+  B1 center                           38.760  38.969  -0.209 (1.737)  0.1 (650b's way 0.1)   +0.30 -1.60 +1.33 -0.87
+  B1 right                            49.005  49.241  -0.236 (0.661)  0.4 (650b's way 0.4)   -0.80 -0.70 +1.71 -1.15
+  B2 in the air                       27.027  26.283  +0.744 (0.999)  0.7 (650b's way 0.7)   +1.14 -1.00 +2.47 +0.36
+  B2 on the ground                    34.779  36.171  -1.392 (0.890)  1.6 (650b's way 1.6)   -3.52 -1.24 -0.27 -0.54
+  B3 none out                         48.613  50.305  -1.692 (1.577)  1.1 (650b's way 1.1)   -3.97 -0.55 -1.00 -1.24
+  B3 one out                          59.052  57.611  +1.441 (1.363)  1.1 (650b's way 1.1)   +0.37 +3.93 +0.68 +0.78
+  B3 two out                          93.184  93.419  -0.235 (0.539)  0.4 (650b's way 0.6)   -0.71 +0.88 -0.39 -0.72
+  B4 first to third                   35.819  35.971  -0.152 (0.848)  0.2 (650b's way 0.2)   -0.14 -1.09 +1.35 -0.72
+  B4 second to home                   71.461  71.599  -0.138 (0.989)  0.1 (650b's way 0.1)   -1.33 +1.10 -0.05 -0.27
+  B5 first to third                    1.515   1.572  -0.057 (0.364)  0.2 (650b's way 0.2)   -0.11 +0.97 -0.36 -0.72
+  B5 second to home                    2.880   2.685  +0.195 (0.297)  0.7 (650b's way 0.7)   -0.06 -0.02 +0.28 +0.57
+  B6 first to home, double             7.075   6.902  +0.173 (0.643)  0.3 (650b's way 0.3)   +0.38 -1.42 +1.71 +0.02
+  B7 gaps                             21.514  21.696  -0.182 (0.441)  0.4 (650b's way 0.4)   +0.69 -0.51 -1.27 +0.36
+  B7 center                           15.346  15.048  +0.298 (0.762)  0.4 (650b's way 0.4)   -1.10 -0.24 +0.07 +2.46
+  B8 gaps                              3.655   3.410  +0.244 (0.163)  1.5 (650b's way 1.5)   +0.20 +0.13 +0.20 +0.46
+  B8 center                            4.181   4.407  -0.226 (0.185)  1.2 (650b's way 1.6)   +0.03 -0.03 -0.61 -0.28
+  K1 share                             1.516   1.838  -0.322 (0.672)  0.5 (650b's way 0.5)   -0.51 +1.53 -0.61 -1.70
+  K2 share                             1.137   1.242  -0.105 (0.294)  0.4 (650b's way 0.4)   -0.12 -0.08 -0.83 +0.61
+  first out at third, on 12 [own]      7.763   8.091  -0.328 (0.484)  0.7 (650b's way 0.8)   +0.45 -0.75 -0.46 -0.56
+  first out at third, on 123 [own]     6.127   6.018  +0.110 (0.977)  0.1 (650b's way 0.3)   -0.11 -0.32 +0.05 +0.82
+  first out at home, on 123 [own]     21.794  18.844  +2.950 (1.709)  1.7 (650b's way 1.7)   +7.14 +2.54 -1.19 +3.32
+  on 12: double plays [own]           33.051  32.871  +0.180 (1.059)  0.2 (650b's way 0.2)   -2.43 +0.45 +1.06 +1.64
+  on 123: double plays [own]          28.338  27.675  +0.664 (1.585)  0.4 (650b's way 0.6)   -1.55 +3.17 +1.10 -0.06
+  on 1: double plays [own]            30.868  30.899  -0.031 (0.712)  0.0 (650b's way 0.0)   +0.50 -0.47 +0.19 -0.34
+  all: runner only                    27.739  27.422  +0.317 (0.584)  0.5 (650b's way 0.5) read  +0.41 +0.04 +0.15 +0.67
+  on 123: hits                        26.464  26.409  +0.056 (1.585)  0.0 (650b's way 0.0)   +0.94 -2.54 +3.33 -1.51
+  infield [own]                       67.511  68.319  -0.808 (0.668)  1.2 (650b's way 1.3)   -0.38 -0.46 -2.44 +0.05
+  errors                               0.214   0.211  +0.004 (0.007)  0.5 (650b's way 0.5) read  -0.01 +0.01 -0.01 +0.02
+  JUDGED, 37 rows: past two errors 0 (none), past three 0 (none), the choice's own 0 (none): PASS
+  650b's way, 37 rows: past two errors 1 (A2 right), past three 0 (none), the choice's own 0 (none): PASS
+  no throw home with .12 s or less: 0
+
+SHEET: YES (counting 614's rows 650b's way: YES)
+
+
+READ, NOT JUDGED (less the full count under two out, both sides; hbfw2 on the same seeds last)
+second, outs by score (do they multiply?)
+  0 out, -4 or worse                 MLB   0.99 (0.19) | ours   1.35 (0.22) | +0.37  +1.3     | 1.01 to 1.96 | hbfw2 8.37
+  0 out, -3,-2                       MLB   3.62 (0.26) | ours   3.42 (0.22) | -0.20  -0.6     | 2.96 to 3.87 | hbfw2 8.14
+  0 out, -1                          MLB   6.80 (0.38) | ours   7.12 (0.34) | +0.33  +0.6     | 6.34 to 7.88 | hbfw2 8.52
+  0 out, level                       MLB   7.57 (0.46) | ours   7.87 (0.25) | +0.30  +0.6     | 7.13 to 8.19 | hbfw2 8.27
+  0 out, +1                          MLB   8.62 (0.72) | ours   8.57 (0.38) | -0.05  -0.1     | 7.89 to 9.31 | hbfw2 7.97
+  0 out, +2,+3                       MLB   9.47 (0.44) | ours   9.36 (0.38) | -0.11  -0.2     | 8.57 to 10.17 | hbfw2 8.75
+  0 out, +4 or more                  MLB   6.00 (0.41) | ours   5.58 (0.49) | -0.42  -0.7     | 4.53 to 6.68 | hbfw2 8.58
+  1 out, -4 or worse                 MLB   1.30 (0.19) | ours   1.51 (0.19) | +0.22  +0.8     | 1.27 to 2.07 | hbfw2 7.78
+  1 out, -3,-2                       MLB   4.66 (0.27) | ours   4.20 (0.21) | -0.45  -1.3     | 3.69 to 4.52 | hbfw2 8.36
+  1 out, -1                          MLB   9.62 (0.40) | ours   8.79 (0.76) | -0.82  -1.0     | 6.69 to 10.31 | hbfw2 8.22
+  1 out, level                       MLB   8.99 (0.26) | ours   8.86 (0.28) | -0.13  -0.4     | 8.30 to 9.56 | hbfw2 8.40
+  1 out, +1                          MLB  10.01 (0.44) | ours   9.09 (0.33) | -0.92  -1.7     | 8.72 to 9.73 | hbfw2 8.35
+  1 out, +2,+3                       MLB  11.10 (0.40) | ours  10.38 (0.59) | -0.73  -1.0     | 9.05 to 11.80 | hbfw2 8.68
+  1 out, +4 or more                  MLB   7.20 (0.50) | ours   7.27 (0.40) | +0.06  +0.1     | 6.08 to 7.79 | hbfw2 8.42
+  2 out, -4 or worse                 MLB   1.81 (0.18) | ours   1.90 (0.17) | +0.10  +0.4     | 1.47 to 2.22 | hbfw2 4.39
+  2 out, -3,-2                       MLB   5.12 (0.57) | ours   5.52 (0.35) | +0.39  +0.6     | 4.90 to 6.53 | hbfw2 4.34
+  2 out, -1                          MLB  10.71 (0.42) | ours  10.63 (0.35) | -0.08  -0.1     | 9.99 to 11.17 | hbfw2 4.77
+  2 out, level                       MLB  11.36 (0.30) | ours  10.90 (0.26) | -0.46  -1.2     | 10.48 to 11.59 | hbfw2 4.69
+  2 out, +1                          MLB  12.68 (0.94) | ours  12.44 (0.34) | -0.23  -0.2     | 12.12 to 13.34 | hbfw2 4.49
+  2 out, +2,+3                       MLB  13.85 (0.66) | ours  12.58 (0.37) | -1.27  -1.7     | 11.58 to 13.34 | hbfw2 4.79
+  2 out, +4 or more                  MLB   9.04 (0.39) | ours   8.67 (0.34) | -0.37  -0.7     | 8.05 to 9.38 | hbfw2 4.79
+  of 21: past two errors 0, past three 0
+third by score
+  -4 or worse                        MLB   0.38 (0.08) | ours   0.19 (0.05) | -0.19  -2.0     | 0.04 to 0.28 | hbfw2 2.10
+  -3,-2                              MLB   1.39 (0.17) | ours   0.84 (0.08) | -0.55  -2.9 **  | 0.70 to 0.93 | hbfw2 2.13
+  -1                                 MLB   1.94 (0.15) | ours   1.96 (0.13) | +0.02  +0.1     | 1.82 to 2.21 | hbfw2 2.03
+  level                              MLB   1.82 (0.10) | ours   1.95 (0.17) | +0.13  +0.7     | 1.48 to 2.23 | hbfw2 1.93
+  +1                                 MLB   1.87 (0.14) | ours   2.33 (0.22) | +0.45  +1.7     | 1.95 to 2.75 | hbfw2 1.78
+  +2,+3                              MLB   2.63 (0.15) | ours   2.39 (0.19) | -0.23  -1.0     | 1.89 to 2.75 | hbfw2 1.90
+  +4 or more                         MLB   1.60 (0.13) | ours   1.56 (0.13) | -0.03  -0.2     | 1.29 to 1.89 | hbfw2 1.98
+  7th on, -4 or worse                MLB   0.21 (0.07) | ours   0.12 (0.05) | -0.09  -1.1     | 0.00 to 0.22 | hbfw2 2.14
+  7th on, -3,-2                      MLB   1.07 (0.16) | ours   0.57 (0.10) | -0.50  -2.6 **  | 0.44 to 0.77 | hbfw2 2.10
+  7th on, -1                         MLB   2.33 (0.28) | ours   2.13 (0.22) | -0.20  -0.6     | 1.80 to 2.48 | hbfw2 2.17
+  7th on, level                      MLB   2.04 (0.20) | ours   2.18 (0.20) | +0.14  +0.5     | 1.69 to 2.67 | hbfw2 1.99
+  7th on, +1                         MLB   2.47 (0.33) | ours   3.13 (0.43) | +0.66  +1.2     | 2.29 to 4.05 | hbfw2 2.07
+  7th on, +2,+3                      MLB   3.27 (0.29) | ours   3.02 (0.40) | -0.26  -0.5     | 2.29 to 3.74 | hbfw2 1.94
+  7th on, +4 or more                 MLB   1.41 (0.17) | ours   1.25 (0.15) | -0.15  -0.7     | 0.99 to 1.37 | hbfw2 2.09
+  third in all                       MLB   1.74 (0.08) | ours   1.72 (0.11) | -0.02  -0.1     | 1.41 to 1.87 | hbfw2 1.96
+second by the runner's speed, own fifths (of chances of second)
+  fifth 1                            MLB   2.16 (0.24) | ours   2.98 (0.25) | +0.82  +2.3 **  | 2.43 to 3.65 | hbfw2 2.46
+  fifth 2                            MLB   3.90 (0.13) | ours   5.33 (0.19) | +1.43  +6.1 *** | 5.03 to 5.76 | hbfw2 4.78
+  fifth 3                            MLB   6.49 (0.16) | ours   7.25 (0.26) | +0.76  +2.5 **  | 6.53 to 7.69 | hbfw2 6.25
+  fifth 4                            MLB  10.62 (0.72) | ours   9.24 (0.32) | -1.38  -1.7     | 8.87 to 10.20 | hbfw2 7.58
+  fifth 5                            MLB  16.38 (0.46) | ours  14.64 (0.42) | -1.74  -2.8 **  | 13.37 to 15.24 | hbfw2 12.96
+third by the runner's speed, own fifths (of chances of second)
+  fifth 1                            MLB   0.54 (0.06) | ours   0.56 (0.10) | +0.02  +0.2     | 0.36 to 0.83 | hbfw2 0.67
+  fifth 2                            MLB   0.91 (0.13) | ours   1.00 (0.12) | +0.08  +0.5     | 0.78 to 1.36 | hbfw2 1.29
+  fifth 3                            MLB   1.25 (0.11) | ours   1.51 (0.09) | +0.26  +1.7     | 1.27 to 1.66 | hbfw2 1.59
+  fifth 4                            MLB   2.43 (0.26) | ours   1.89 (0.10) | -0.53  -1.9     | 1.86 to 1.95 | hbfw2 2.24
+  fifth 5                            MLB   3.25 (0.19) | ours   3.56 (0.32) | +0.31  +0.8     | 2.60 to 3.96 | hbfw2 3.84
+speed by outs, second
+  0 out, fifth 1                     MLB   1.26 (0.22) | ours   2.45 (0.33) | +1.19  +3.0 **  | 1.91 to 3.35 | hbfw2 2.88
+  0 out, fifth 2                     MLB   2.51 (0.20) | ours   4.54 (0.22) | +2.03  +6.9 *** | 4.20 to 4.71 | hbfw2 5.86
+  0 out, fifth 3                     MLB   4.72 (0.48) | ours   5.85 (0.29) | +1.13  +2.0 **  | 5.22 to 6.64 | hbfw2 7.46
+  0 out, fifth 4                     MLB   8.05 (0.32) | ours   7.16 (0.27) | -0.89  -2.1 **  | 6.76 to 7.55 | hbfw2 9.42
+  0 out, fifth 5                     MLB  13.70 (0.82) | ours  12.21 (0.45) | -1.49  -1.6     | 10.94 to 13.15 | hbfw2 15.66
+  1 out, fifth 1                     MLB   1.72 (0.14) | ours   2.85 (0.15) | +1.13  +5.5 *** | 2.48 to 3.01 | hbfw2 3.13
+  1 out, fifth 2                     MLB   3.62 (0.21) | ours   4.94 (0.32) | +1.32  +3.5 *** | 4.30 to 5.64 | hbfw2 5.60
+  1 out, fifth 3                     MLB   6.20 (0.25) | ours   6.60 (0.39) | +0.39  +0.9     | 5.61 to 7.47 | hbfw2 7.63
+  1 out, fifth 4                     MLB  10.35 (0.48) | ours   8.88 (0.27) | -1.47  -2.7 **  | 8.12 to 9.43 | hbfw2 8.95
+  1 out, fifth 5                     MLB  16.01 (0.38) | ours  13.63 (0.38) | -2.38  -4.4 *** | 12.63 to 14.26 | hbfw2 15.81
+  2 out, fifth 1                     MLB   3.14 (0.49) | ours   3.45 (0.37) | +0.31  +0.5     | 2.72 to 4.51 | hbfw2 1.55
+  2 out, fifth 2                     MLB   5.09 (0.23) | ours   6.22 (0.25) | +1.13  +3.3 *** | 5.66 to 6.87 | hbfw2 3.31
+  2 out, fifth 3                     MLB   8.03 (0.27) | ours   8.77 (0.25) | +0.74  +2.0 **  | 8.23 to 9.36 | hbfw2 4.20
+  2 out, fifth 4                     MLB  12.70 (1.39) | ours  10.91 (0.71) | -1.79  -1.2     | 10.05 to 13.02 | hbfw2 5.17
+  2 out, fifth 5                     MLB  18.78 (0.39) | ours  17.14 (0.54) | -1.64  -2.5 **  | 15.52 to 17.91 | hbfw2 8.53
+how fast our chances lean by outs: mean ft/s of chances of second, none, one, two out: {'M': [np.float64(27.41), np.float64(27.37), np.float64(27.33)], 'O': [np.float64(27.45), np.float64(27.46), np.float64(27.47)], 'B': [np.float64(27.45), np.float64(27.47), np.float64(27.47)]}
+second, the spread: 10th, 50th, 90th of 100 chances
+  MLB    runners of 60 chances    0.5   5.4  19.0 [912]
+  MLB    clubs                    5.2   7.8  11.3 [90]
+  ours   runners of 60 chances    1.8   6.7  16.8 [1221]
+  ours   clubs                    6.0   8.0  10.2 [120]
+  hbfw2  runners of 60 chances    1.5   5.5  14.5 [1206]
+  hbfw2  clubs                    4.9   6.8   9.4 [120]
+outs of 100 tries of second
+  all                                MLB  20.59 (0.57) | ours  21.44 (0.69) | +0.85  +1.0     | 20.21 to 22.84 | hbfw2 21.32
+  0 out                              MLB  21.02 (0.85) | ours  22.34 (0.76) | +1.32  +1.2     | 21.03 to 23.84 | hbfw2 21.35
+  1 out                              MLB  21.77 (0.67) | ours  20.64 (0.68) | -1.13  -1.2     | 19.04 to 22.17 | hbfw2 21.53
+  2 out                              MLB  19.47 (0.97) | ours  21.63 (0.77) | +2.15  +1.7     | 20.07 to 23.52 | hbfw2 20.94
+  -4 or worse                        MLB  11.74 (2.21) | ours  19.59 (2.31) | +7.86  +2.5 **  | 15.52 to 24.00 | hbfw2 20.38
+  -3,-2                              MLB  17.58 (1.50) | ours  19.81 (1.31) | +2.23  +1.1     | 17.92 to 23.47 | hbfw2 22.19
+  -1                                 MLB  20.92 (1.80) | ours  22.01 (0.93) | +1.09  +0.5     | 20.41 to 24.01 | hbfw2 20.42
+  level                              MLB  21.62 (0.73) | ours  21.88 (0.87) | +0.26  +0.2     | 19.86 to 23.56 | hbfw2 21.92
+  +1                                 MLB  21.77 (0.97) | ours  21.51 (1.23) | -0.26  -0.2     | 18.84 to 24.67 | hbfw2 21.54
+  +2,+3                              MLB  20.33 (0.84) | ours  20.99 (1.00) | +0.65  +0.5     | 18.92 to 23.48 | hbfw2 20.78
+  +4 or more                         MLB  19.82 (1.29) | ours  21.82 (1.11) | +2.01  +1.2     | 20.74 to 22.54 | hbfw2 21.04
+  fifth 1                            MLB  21.52 (1.90) | ours  22.11 (2.25) | +0.58  +0.2     | 16.95 to 27.95 | hbfw2 22.22
+  fifth 2                            MLB  21.97 (1.98) | ours  23.06 (2.19) | +1.09  +0.4     | 19.42 to 28.83 | hbfw2 22.75
+  fifth 3                            MLB  22.98 (0.97) | ours  22.73 (0.87) | -0.25  -0.2     | 20.78 to 24.74 | hbfw2 23.43
+  fifth 4                            MLB  20.39 (1.51) | ours  22.23 (0.70) | +1.84  +1.1     | 20.94 to 22.85 | hbfw2 20.95
+  fifth 5                            MLB  19.31 (0.58) | ours  19.64 (0.83) | +0.34  +0.3     | 17.41 to 21.42 | hbfw2 19.94
+  by the runner's jump, thirds of his own side's tries, quick to slow (MLB's jump isn't in the codes): {'O': '12.2 18.7 35.1', 'B': '11.6 19.4 34.1'}
+outs of 100 tries of third
+  all                                MLB  19.13 (1.10) | ours  23.75 (1.06) | +4.62  +3.0 *** | 21.73 to 26.79 | hbfw2 25.16
+  0 out                              MLB  18.48 (3.75) | ours  21.15 (3.04) | +2.68  +0.6     | 13.95 to 28.30 | hbfw2 24.21
+  1 out                              MLB  23.98 (1.64) | ours  24.73 (2.10) | +0.75  +0.3     | 20.75 to 30.54 | hbfw2 25.71
+  2 out                              MLB  12.27 (1.39) | ours  23.12 (1.59) | +10.85  +5.1 *** | 21.79 to 24.44 | hbfw2 25.27
+  -4 or worse                        MLB  16.22 (6.06) | ours  29.41 (11.05) | +13.20  +1.0     | 0.00 to 40.00 | hbfw2 27.00
+  -3,-2                              MLB  26.67 (3.61) | ours  21.93 (5.55) | -4.74  -0.7     | 6.25 to 30.43 | hbfw2 24.58
+  -1                                 MLB  14.58 (2.55) | ours  24.03 (2.70) | +9.45  +2.5 **  | 16.67 to 29.73 | hbfw2 20.52
+  level                              MLB  17.23 (1.86) | ours  24.45 (1.77) | +7.22  +2.8 **  | 21.05 to 26.50 | hbfw2 28.25
+  +1                                 MLB  26.24 (2.96) | ours  20.35 (2.90) | -5.89  -1.4     | 14.85 to 26.39 | hbfw2 24.22
+  +2,+3                              MLB  15.69 (2.52) | ours  25.42 (2.13) | +9.73  +2.9 **  | 22.22 to 29.49 | hbfw2 27.24
+  +4 or more                         MLB  20.79 (3.38) | ours  24.19 (3.14) | +3.41  +0.7     | 17.07 to 31.03 | hbfw2 20.09
+  fifth 1                            MLB  16.87 (4.11) | ours  26.05 (4.02) | +9.18  +1.6     | 22.58 to 33.33 | hbfw2 31.85
+  fifth 2                            MLB  25.38 (3.82) | ours  24.41 (2.94) | -0.97  -0.2     | 17.39 to 30.00 | hbfw2 25.18
+  fifth 3                            MLB  22.32 (2.73) | ours  20.07 (3.27) | -2.25  -0.5     | 13.58 to 28.99 | hbfw2 28.04
+  fifth 4                            MLB  19.95 (3.48) | ours  26.51 (2.63) | +6.56  +1.5     | 20.21 to 33.03 | hbfw2 29.50
+  fifth 5                            MLB  16.57 (1.44) | ours  23.15 (1.80) | +6.58  +2.9 **  | 21.21 to 28.87 | hbfw2 20.94
+  by the runner's jump, thirds of his own side's tries, quick to slow (MLB's jump isn't in the codes): {'O': '12.9 20.7 39.2', 'B': '14.5 23.2 38.8'}
+first and third, second base
+  tried of 100 chances               MLB  10.13 (0.64) | ours   8.81 (0.29) | -1.32  -1.9     | 8.24 to 9.61 | hbfw2 6.58
+  outs of 100 tries                  MLB   8.35 (0.66) | ours  20.55 (0.93) | +12.20 +10.7 *** | 20.35 to 20.75 | hbfw2 23.22
+second by innings
+  1-3                                MLB   8.61 (0.14) | ours   8.28 (0.23) | -0.33  -1.2     | 7.64 to 8.72 | hbfw2 6.80
+  4-6                                MLB   8.01 (0.16) | ours   7.74 (0.17) | -0.27  -1.2     | 7.29 to 8.04 | hbfw2 7.02
+  7-9                                MLB   7.68 (0.22) | ours   7.84 (0.18) | +0.17  +0.6     | 7.54 to 8.34 | hbfw2 6.88
+  extra                              MLB  11.37 (0.94) | ours  12.17 (0.73) | +0.81  +0.7     | 10.92 to 13.42 | hbfw2 6.97
+third by innings
+  1-3                                MLB   1.79 (0.14) | ours   1.77 (0.17) | -0.02  -0.1     | 1.29 to 2.08 | hbfw2 1.88
+  4-6                                MLB   1.69 (0.08) | ours   1.69 (0.07) | +0.01  +0.1     | 1.60 to 1.87 | hbfw2 1.92
+  7-9                                MLB   1.80 (0.09) | ours   1.65 (0.16) | -0.15  -0.8     | 1.22 to 1.98 | hbfw2 2.02
+  extra                              MLB   1.36 (0.23) | ours   1.95 (0.17) | +0.59  +2.1 **  | 1.80 to 2.14 | hbfw2 2.24
+steals and men caught a season, every try
+  MLB    second  tries 3850, steals 3014, caught 836 | tries by season 3947 3861 3741
+  MLB    third   tries 526, steals 425, caught 101 | tries by season 567 530 481
+  ours   second  tries 3678, steals 2890, caught 788 | tries by season 3721 3444 3706 3842
+  ours   third   tries 491, steals 374, caught 117 | tries by season 502 402 519 540
+  hbfw2  second  tries 3199, steals 2518, caught 681 | tries by season 3318 2878 3138 3461
+  hbfw2  third   tries 552, steals 412, caught 140 | tries by season 580 473 554 599
+runs a team-game: 4.307, hbfw2 4.312, difference -0.005 (0.016)
