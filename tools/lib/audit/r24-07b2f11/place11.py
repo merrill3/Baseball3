@@ -1,7 +1,7 @@
 # 7b2f11 (664), part 4, mended in 7b2f11b (665): our recorded balls worked out again on paper (nothing played): who could stop each, and where, by a leg rule and a rule for the place. Sizes only, nothing fitted for use.   python3 -I -W ignore place11.py CHECK | PLACE | HOLD | CLOCK
 # The mend (its CHECK failed as first written, 213.1 for 197.1 through of 1,000): places every 2.5 ft; a ball in the air is a chance by the seconds to spare (the engine's catchAt, catchSd, turn and back), not a sure stop; past 125 ft whoever gets there first by his OWN legs has it, which the leg rule (BALL.after) doesn't touch.
 import sys; A=sys.argv[1:]; W=A[0]; sys.path.insert(0,'../r24-07b2f9b')
-if W=='CHECK': sys.argv=['x']; sys.path.insert(0,'.'); from lib651 import *; SEEDS=(631,632,633,634)
+if W in ('CHECK','CLOCK'): sys.argv=['x']; sys.path.insert(0,'.'); from lib651 import *; SEEDS=(631,632,633,634)
 else: src=open('by11.py').read().split("if A[0]=='BANDS'")[0]; sys.argv=['x','NONE','like2']; exec(src)
 ARM='like2'; F6=[0,3,6,10,15,20,99]; STEP=2.5; r=np.arange(40,200.1,STEP).astype('f4'); NR=len(r); FAR=float(next((a[4:] for a in A if a.startswith('FAR=')),190)); LAST=int(np.searchsorted(r,170.1))
 def getlegs():
@@ -23,7 +23,7 @@ FORM={'today':dict(after=V0,quick=(.22,4.9,.17,.66)),
 def margins(form):   # seconds to spare at each place, each man: by the form's legs (and never better than his own), his own, feet short of it; the share of a backhand
     F=FORM[form]; M,OWN,GAP,BK=[np.empty((n,4,NR),'f4') for _ in range(4)]; low=(H<=5)&~np.isnan(T)&(r<=170)
     for i,p in enumerate((3,4,5,6)):
-        a0,s=F['after'][p]; re,v=G[:,i*4,None].astype('f4'),G[:,i*4+1,None].astype('f4'); dx,dy=X-S[:,i,0,None],Y-S[:,i,1,None]; d=np.hypot(dx,dy); c=dx*S[:,i,1,None]-dy*S[:,i,0,None]; q=(d*R0[:,i,None])**2; sw=np.sqrt(1+(s*s-1)*c*c/np.maximum(q,1e-9)); bs=F.get('back',{}).get(p,0); b=np.clip(-c/R0[:,i,None]/4,0,1) if bs else np.zeros_like(d)
+        a0,s=F['after'][p]; re,v=G[:,i*4,None].astype('f4'),G[:,i*4+1,None].astype('f4'); dx,dy=X-S[:,i,0,None],Y-S[:,i,1,None]; d=np.hypot(dx,dy); c=dx*S[:,i,1,None]-dy*S[:,i,0,None]; q=(d*R0[:,i,None])**2; sw=np.sqrt(1+(s*s-1)*c*c/np.maximum(q,1e-9)); bs=F.get('back',{}).get(p,0); b=np.clip(-c/r/4,0,1) if bs else np.zeros_like(d)
         own=T-re-runT(d-4.4,v); u=T-re-a0-bs*b; m=np.minimum(u-runT((d-4.4)*sw,v),own); g=np.maximum(np.maximum(0,d-4.4-runD(u,v)/sw),np.maximum(0,d-4.4-runD(T-re,v))); M[:,i]=np.where(low,m,-9); OWN[:,i]=np.where((H<=5)&~np.isnan(T),own,-9); GAP[:,i]=np.where(low,g,99); BK[:,i]=b
     return M,OWN,GAP,BK
 def aircatch():   # the best man in the air by his own legs: his chance, who, his seconds after the bat
@@ -38,7 +38,7 @@ def work(form,place=None,strict=False,hot=True,MG=None):   # chance an outfielde
     F=FORM[form]; M,OWN,GAP,BK=MG or margins(form); N=np.arange(n); f=M>=0; k0=(OWN>=0).argmax(2); can=f.any(2); easy=M.max(2)
     if place is None: k=np.where(can,k0,LAST-1)   # today's: the earliest place his own legs reach, once the form's legs say he has it
     else:
-        kt=np.clip(np.ceil((place-40)/STEP),0,LAST-1).astype(int); on=np.arange(NR)[None,None,:]>=kt[...,None]
+        kt=np.clip(np.rint((place-40)/STEP),0,LAST-1).astype(int); on=np.arange(NR)[None,None,:]>=kt[...,None]
         if strict: at=np.take_along_axis(M,kt[...,None],2)[...,0]>=0; can,k=at,kt
         else: g=f&on; k=np.where(g.any(2),g.argmax(2),np.where(can,NR-1-f[:,:,::-1].argmax(2),LAST-1))   # there or deeper; if he can't, as deep as he can
     t=np.where(can,Tn[N[:,None],k],99.); q=np.array([F.get('q1',F['quick']) if j==0 and 'q1' in F else F['quick'] for j in range(4)]); H_=lambda j,s:np.minimum(q[j,2],q[j,0]*np.exp(np.clip(-q[j,1]*(s-1),-50,5)))*hot
@@ -63,4 +63,4 @@ def mlbs():
     for s in (1,2,3): m=mine(s); m['f'],m['near']=aside_(m,U); out.append(m)
     return out
 def place_of():   # MLB's middle (met11.py's rows, outs and errors, nobody on), feet from his start, by man, speed, feet aside -> feet from home for every man and ball
-    P=np.load('/root/w/place664.npy'); ev=o0.ev.values; e=np.digitize(ev,[75,85,95]); th=np.where(np.isnan(np.where(bad[:,16],np.nan,Dd[:,16])),dg(o0.x,o0.y),Dd[:,16]); sd=np.abs(aside(S,th)); k=np.digitize(sd,[5,10,15,20]); return np.stack([R0[:,i]+P[i,e,k[:,i]] for i in range(4)],1)
+    P=np.load('/root/w/place664.npy'); ev=o0.ev.values; e=np.digitize(ev,[75,85,95]); th=np.where(np.isnan(D5[:,16]),dg(o0.x,o0.y),D5[:,16]); sd=np.abs(aside(S,th)); k=np.digitize(sd,[5,10,15,20]); return np.stack([R0[:,i]+P[i,e,k[:,i]] for i in range(4)],1)
