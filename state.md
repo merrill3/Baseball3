@@ -34297,3 +34297,21 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
 - Only one season has been played with Daring drawn from the id.
 
 **Context at the end: about a tenth full, my own estimate; I have no gauge.** **Next:** the architect accepts or not, and names the working arm `hbfw2`.
+
+### 656b. The architect's further check: build seeds 652, 653 and 654 with the lever on. **651's 84 outs was luck: the three new seasons average 55.7 (4.5), and what their balls were worth was played almost exactly** (Dec 29, 2026; the built `js/`, Daring from the id; nothing tuned; `read656b.py`, `out/four656b.txt`)
+
+| (error) | 651 | 652 | 653 | 654 | New three | **All four** | 646 judged | MLB |
+|---|---|---|---|---|---|---|---|---|
+| Short's slope by the clock | -1.32 (.31) | -1.31 (.32) | -1.50 (.30) | -.64 (.28) | -1.18 (.17) | **-1.22 (.14)** | -1.17 (.14) | -1.15 (.16) |
+| The infielder's own outs | 83.6 (9.5) | 56.8 (7.8) | 50.4 (7.3) | 60.0 (8.0) | 55.7 (4.5) | **62.7 (4.1)** | 58 (4) | 56 (4) |
+| ... second alone: played | 79.3 | 52.5 | 47.1 | 57.9 | 52.5 | **59.2** | | |
+| ... what those balls were worth, luck out | 59.1 (7.4) | 51.2 (7.0) | 54.0 (7.1) | 50.8 (6.9) | 52.1 (4.0) | **53.8 (3.6)** | | |
+| ... errors apart | +2.7 | +.2 | -1.0 | +1.0 | +.1 | **+1.5** | | |
+| Between runners, one sd | 12.5 | 9.6 | 8.4 | 7.4 | 8.8 | **9.9** | 9.7 | 8.7 |
+| ... the going drawn again, 200 times | 10.4 (1.5) | 8.6 (1.7) | 9.2 (1.5) | 9.3 (1.5) | 9.4 (.8) | **9.7 (.7)** | | |
+| *The failed throw (read)* | 15.0 | 16.1 | 17.1 | 10.7 | 14.6 (2.3) | **14.7 (2.0)** | 13.7 | 7.2 |
+
+- **The four together sit on the judged arm** in the slope, the outs and the spread. The failed throw is the known miss, no better and no worse. The 1.5 errors left in the outs are all 651's.
+- **654's slope, -.64, is the odd one:** 1.8 errors from the rule's -1.15 alone, ordinary among four.
+- **Told and got** (`plan656b.md`, pushed as `3f6fed78` before the seasons were played): new three near 58, 50 to 67: **yes, 55.7.** All four 60 to 71: **yes, 62.7.** The worth 55 to 62 in every season: **no, 51 to 59;** I had leaned on 651's own 59, which was the highest.
+- **Not verified:** as in 656. 628a's gates were not read, nor how often a man already running is looked at.
