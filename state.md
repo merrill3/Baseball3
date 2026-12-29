@@ -34287,3 +34287,114 @@ The question for outside is written, not sent: `tools/lib/audit/r24-07b2h8/quest
 - **Rule of mine added:** when a paper shows two sides counted unlike on an event, **every open paper that counts that event is checked for it before its ruling,** not only the one it was found in.
 - **Ruled.** (1) **Step 7b2f10** (brief `07b2f10-level-like-for-like.md`, report 654, a fresh session from `tools/lib/audit/r24-07b2f9b/HANDOFF.md`): the old bench rerun like for like; the cells by feet read again; MLB's scatter measured from outside the fit; what our "past a glove" is beside a scorer's "deflected"; the three pairs sized together. Paper; no candidate; no seeds. (2) 7b2h9 (running; it counts who has a ball) is told of it now. (3) The reach stays closed.
 - **Told, for 654:** the rerun gives today's legs between -15 and -22, 3 in 4; `P0`, `Q0`, `N1` each within 5 of level, 3 in 5; MLB's own scatter (what's left when the club's choice is out) between 3 and 6 ft, 1 in 2; balls our men reach and MLB's don't end as infield hits more than as outs, 3 in 5.
+
+## 614. Steps 7b2r8 and 7b2r9: the runner's clock on hits and the infield's choice, the one verdict (seeds 585 to 590). **The clock passes all 29 of its gates. The choice passes 10 of its 11 and misses the one told beforehand: a runner only, 27.3 of 100 chances for MLB's 21.3, where 26.3 was the line** (Dec 29, 2026; `claude/r24-07b2r9`; nothing in `js/`; `tools/lib/audit/r24-07b2r8/`)
+*Credit: 7b2r8's session wrote the plan, the reader, the told ranges and the hand-off, and found the three unlike counts (649b to 649d). 7b2r9 proved the copy, played and read. The working arm is `hbfw`; `hbfw0` is the same without the choice; `h8` has neither the clock nor the choice.*
+
+**For the architect, first**
+1. **The runner's clock on hits: 29 of 29.** The nearest to its line is A5 center (tries from second to third on a fly to center: 49.9 for 45.9, line 51.9, 1.7 errors of room).
+2. **The infield's choice: 10 of 11.** 🚩 **"A runner only" is a miss by 1.0 past the line, 2.6 errors.** The choice's own move on it is **-6.3 (.5)**, toward MLB: without the choice it reads 33.6. So the choice does most of the work, and what is left is 6.0 too many.
+3. **Where the 6.0 comes from (my sum, by MLB's shares of the chances): 4.5 of it with a man on first alone** (26.6 for 19.6), 1.2 on first and second, .4 with the bases full, nothing on first and third. In its place MLB has the batter alone (15.5 for our 11.6) and choices with an error (2.4; ours are written as errors).
+4. **Read, not gated, and it would have missed:** outs on hits in the air under two out, 1.9 for MLB's 3.0, a hair past two errors (2.04). It is the owner's known small miss (648b): left field 2.9 for 9.2.
+5. **Infield hits are too many: 68.1 (.6) of 1,000 low balls for MLB's 60.5. A miss of the infield's, there without the choice too (68.6). Not a pass.**
+6. **Wild pitches and passed balls .331 (.002) a team-game, MLB .343.** Four seasons read .336 (646a). It is about 3 or 4 of 100 low, small, and now plainly outside our own seasons' error.
+
+### Played once, read once
+- **The proof came first** (07:24 UTC): all seven checksums as the hand-off lists them; `hbfw` on the copy `8044a012`; season 647's `.run .hit .gb` the same files as before; the reader's 37 rows on 647 and 648 equal to the old printed ones (`r24-07b2r9/proof-647-648.txt`).
+- 18 seasons played once, none failed. **216 hashes pushed 07:26:37 (`0d00ab38`), before any file was opened;** then `read614.py` once (`out/read.txt`). No gate, arm or script was changed; no row has moved.
+
+### Every gate
+*Tries and outs of 100. Error in brackets: over six seasons. Told: 5th to 95th of 100, set before play. "Seasons": lowest and highest of the six. What a count holds is under the table, by letter.*
+
+| Gate | MLB | within | ours | told | seasons | | holds |
+|---|---|---|---|---|---|---|---|
+| **The clock.** A1 third to home, tries, none out | 79.3 | 5 | 77.7 (.9) | 76.4 to 79.3 | 75.8 to 79.0 | pass | a |
+| ... one out | 83.5 | 5 | 83.6 (.5) | 82.7 to 84.3 | 82.8 to 84.4 | pass | a |
+| A2 the same, left | 79.6 | 6 | 81.2 (.8) | 79.3 to 82.1 | 77.7 to 83.2 | pass | a |
+| ... center | 88.3 | 6 | 89.1 (.6) | 87.0 to 90.3 | 88.1 to 90.2 | pass | a |
+| ... right | 77.4 | 6 | 75.0 (.8) | 74.0 to 77.1 | 72.8 to 77.4 | pass | a |
+| A3 outs of tries | 2.3 | 2 | 2.3 (.2) | 2.1 to 2.8 | 2.0 to 2.7 | pass | a |
+| A4 second to third, tries, none out | 39.2 | 5 | 39.8 (.6) | 37.7 to 40.2 | 37.4 to 41.7 | pass | a |
+| A5 the same, left | 13.7 | 6 | 14.2 (.8) | 11.9 to 15.0 | 11.9 to 16.9 | pass | a |
+| ... center | 45.9 | 6 | 49.9 (1.2) | 47.6 to 52.5 | 45.9 to 53.5 | pass | a |
+| ... right | 53.4 | 6 | 52.6 (1.1) | 49.6 to 54.7 | 50.0 to 54.5 | pass | a |
+| B1 first to third, tries, left | 16.5 | 6 | 18.5 (.4) | 18.0 to 19.4 | 17.9 to 19.3 | pass | b |
+| ... center | 37.3 | 6 | 39.0 (.5) | 38.2 to 40.3 | 36.7 to 40.2 | pass | b |
+| ... right | 44.7 | 6 | 49.1 (.5) | 48.6 to 50.2 | 47.8 to 50.0 | pass | b |
+| B2 under two out, in the air | 26.8 | 5 | 27.6 (.6) | 26.1 to 27.7 | 25.5 to 30.0 | pass | b |
+| ... on the ground | 32.5 | 5 | 35.2 (.6) | 34.9 to 36.9 | 33.7 to 38.0 | pass | b |
+| B3 second to home, tries, none out (2026) | 47.5 | 6 | 49.3 (.8) | 49.5 to 51.9, **no** | 46.5 to 52.0 | pass | b |
+| ... one out | 60.7 | 6 | 58.4 (.6) | 56.5 to 59.5 | 56.2 to 59.5 | pass | b |
+| ... two out | 93.2 | 6 | 93.1 (.3) | 92.9 to 93.8 | 92.6 to 93.8 | pass | b |
+| B4 all tries, first to third | 33.8 | 5 | 36.0 (.3) | 35.7 to 37.0 | 35.1 to 36.7 | pass | b |
+| ... second to home | 70.5 | 5 | 71.8 (.3) | 71.1 to 72.6 | 71.1 to 72.3 | pass | b |
+| B5 outs of tries, first to third | 2.0 | 2 | 1.5 (.2) | 1.3 to 1.8 | 1.0 to 2.1 | pass | b |
+| ... second to home | 3.1 | 2 | 2.7 (.1) | 2.5 to 3.0 | 2.2 to 3.0 | pass | b |
+| B6 outs of tries, first to home on a double | 7.1 | 3 | 6.9 (.3) | 6.6 to 8.1 | 5.9 to 7.6 | pass | b |
+| B7 extra bases, 10 to 20 degrees, gaps | 19.0 | 5 | 21.1 (.2) | 21.2 to 22.0, **no** | 20.6 to 21.7 | pass | c |
+| ... center | 15.0 | 5 | 15.0 (.3) | 14.8 to 15.7 | 14.2 to 15.9 | pass | c |
+| B8 under 10 degrees, gaps | 3.0 | 3 | 3.5 (.1) | 3.3 to 3.8 | 3.2 to 3.7 | pass | c |
+| ... center | 2.0 | 3 | 4.6 (.1) | 4.2 to 4.8 | 3.9 to 4.9 | pass | c |
+| Outs of tries, first to third, ground, under two out | 2.2 (.4) | two errors | 1.7 (.2), 1.0 off | 1.3 to 2.2 | 1.1 to 2.4 | pass | b |
+| ... with two out | 1.2 (.2) | two errors | 1.1 (.2), .2 off | 1.0 to 1.4 | .6 to 1.8 | pass | b |
+| **The choice.** First out at third, first and second | 6.5 | 6 | 7.7 (.4) | 7.3 to 8.3 | 6.5 to 9.1 | pass | d |
+| ... full | 3.7 | 6 | 6.3 (.5) | 5.1 to 6.3 | 4.8 to 7.8 | pass | d |
+| First out at home, full | 23.3 | 6 | 18.8 (.8) | 18.5 to 20.7 | 17.3 to 19.8 | pass | d |
+| Double plays of 100 chances, first and second | 32.3 | 5 | 33.0 (.4) | 32.2 to 34.4 | 31.9 to 34.2 | pass | e |
+| ... full | 27.2 | 5 | 27.6 (.9) | 26.2 to 29.6 | 24.2 to 30.1 | pass | e |
+| ... first alone | 32.6 | 3 | 30.8 (.4) | 30.4 to 31.5 | 29.6 to 31.4 | pass | e |
+| 🚩 **A runner only, of 100 chances** | **21.3** | **5** | **27.3 (.4)** | 26.7 to 27.8 | 26.3 to 28.6 | **MISS** | f |
+| Throws home, bases full, .12 s or less to spare | | none | 0 of 487 | 0 | | pass | g |
+| Hits, bases full, less `hbfw0` | | not above by two errors | -.2 (1.6) | -1.7 to .6 | | pass | g |
+| Infield hits of 1,000, less `hbfw0` | | 3 | -.5 (.8) | .2 to 2.3, **no** | | pass | g |
+| Errors a team-game, less `hbfw0` | | .01 | +.001 (.005) | -.005 to +.011 | | pass | g |
+
+**What each count holds, MLB's side and ours**
+- **a.** Caught flies an outfielder has, under two out. MLB's second to third counts a man doubled off second as a try and an out (40 in three years); ours has no row for him.
+- **b.** Singles (B6: doubles) by the scorer that an outfielder had; no bunt, error or ground-rule double. MLB's end is read from the play's words, ours from the engine's record. MLB's outs hold a few by a cutoff man or a rundown and 7 of 539 who never tried; ours none. Air and ground part at 10 degrees; MLB's launch is whole degrees.
+- **c.** Doubles and triples of 100 hits without homers. MLB's direction is where the hit is written down, ours the ball's own.
+- **d.** Grounders the infield, pitcher or catcher had, man on first, under two out. First out from MLB's words, ours from the choice. Choices with an error are out of both bottoms.
+- **e.** Every low ball in play with a man on first under two out; double plays by the scorer's event on both sides.
+- **f.** The same chances, errors in both bottoms. Ours: a runner put out and not the batter. MLB's: the same, without choices whose words name an error. *628a's 23.7 held 2.4 of those; 628's and 642's passes on this row were by unlike counts.*
+- **g.** Ours on both sides; no MLB count in it.
+
+**Two of these passes are weak.** Hits with the bases full: the pair's error is 1.6, so a rise under about 3 of 100 can't be seen. Errors: the pair's error is .005 against a line of .01.
+
+### Told and got
+- **37 of the 40 gated rows fell inside their told range** (36 would be expected from ranges of 90 in 100). Outside: B3 none out and B7 gaps by a hair, both toward MLB; infield hits less the base, -.5 where .2 to 2.3 was told.
+- "A runner only misses, near certain": yes, 27.3 where about 27.3 was told. The clock's rows all pass, 85 of 100: yes.
+- The architect's (648b): every gate, 1 in 2: **no, by the one row** (gated tighter since, 649c). The row in the air 1.2 to 2.3, 4 in 5: yes, 1.9.
+- Read rows: all but triples as told (.110, told .112 to .121).
+
+### Read, not gated
+- **What each of 100 chances came to** (double play; a runner only; the batter only; hit; error; choice with an error): MLB 31.7 21.3 15.5 28.4 .7 2.4; ours 31.0 27.3 11.6 28.6 1.5 and none; without the choice 27.8 33.6 8.6 28.4 1.5.
+- **First to third in the air under two out:** left 13.5 tries for 14.5, outs 2.9 (.9) for 9.2 (1.9); center 2.3 for 2.3; right 1.2 for 1.3. In left by where it was had: 220 to 260 ft 5.9 for 15.6, 260 to 300 ft 3.0 for 10.2 (MLB's cells hold 10 and 9 outs).
+- **Tries by speed, the same play:** under 27 ft/s 18.0 for 22.6; 27 to 28.3, 28.6 for 27.4; 28.3 up 39.6 for 32.6. By fifths 12.9 23.0 26.3 31.2 39.6 for 22.5 22.6 27.9 28.2 33.6.
+- **First to home on a double:** tries 45.9 for 42.9. **Second to third on a fly, one out:** tries 32.1 for 26.6 (open).
+- **First out at home, first and third:** .6 for 9.8, the known miss (628a). Hits with the bases full 27.6 (1.1) for 29.8.
+- **Infield hits of 1,000 by who had it, ours for MLB:** pitcher 3.6 for 5.3, catcher 0 for .9, first 6.9 for 3.9, second 14.5 for 12.6, third 22.3 for 19.2, short 20.9 for 18.7. **By speed off the bat, of 1,000 in the band:** under 60 mph 170 for 159, 60s 83 for 102, 70s 69 for 68, 80s 68 for 55, 90s 62 for 45, 100 up 41 for 39.
+- **Past an infielder's glove to an outfielder for a single:** 15.1 of 1,000 for MLB's 8.5.
+- **A team-game:** runs 4.25 (.03), singles 5.13, doubles 1.41, triples .110, double plays .617, errors .208. Less `hbfw0`: double plays +.065 (.008), runs -.03 (.02). Less `h8`: runs -.16 (.03), with its wild pitches in it (.525).
+- **What the clock did, against `h8`:** first to third -22 of 100 tries, second to home -9; both were far over MLB.
+- **Runners' going rates at the 10th, 50th and 90th:** the reader doesn't print them, so they aren't here.
+
+### Faults that cancel
+1. **A runner only +6.0 against the batter only -3.9 and choices with an error -2.4** (our errors +.8, double plays -.7): hits are level (28.6 for 28.4), so the total of outs hides it.
+2. **Double plays 31.0 for 31.7 as a whole:** first alone -1.8 against first and third +4.5.
+3. **First to third by speed:** slow runners go too seldom (-10 in the slowest fifth), fast ones too often (+6). The gate on the total sees +.8.
+4. **Infield hits by speed off the bat:** -19 of 1,000 in the 60s against +13 and +17 in the 80s and 90s; **by who:** pitcher and catcher -2.6 against the other four +10.2.
+5. **Second to home by outs:** none out +1.8, one out -2.3. **Third to home by field:** left +1.6, right -2.4. Both inside their gates.
+6. **Not cancelling, all one way:** first to third is too high to every field (+2.0, +1.7, +4.4). Its outs are at or under MLB's in every cut by outs.
+
+### Not verified
+- Why the infield takes a runner alone too often with a man on first. The place (4.5 of the 6.0) is counted; the cause isn't.
+- The arm with `second3` (`hbfw2`): this verdict is on `hbfw` as written.
+- `tools/test.js` and the page from disk weren't run, since `js/` wasn't touched; `gametest` was, on every arm, all checks passed.
+
+### Claude's defaults
+- The sums by men on base (4.5, 1.2, .4) use MLB's shares of the chances; any other weights would move them a little.
+- "2.04 errors" on the row in the air was worked out from the printed line, which says 2.0.
+- The lowest and highest season stand for each gated row's spread; for the other rows the error is the seasons' own.
+
+**The session's context at the end: about 160,000 of 400,000 tokens; about 105,000 when the seasons were played** (an estimate for the second).
+**How to test it:** `HANDOFF.md`, steps 1 to 4 and 6; the hashes are in `out/hashes.txt`. **Next:** the architect's ruling. The clock is free to be ruled on apart from the choice (649c).
