@@ -16,6 +16,6 @@ if __name__=='__main__':
     for y,t in zip(a.y,a.des):
         for s in re.split(r'(?<=[.:])\s+',templ(t)):
             s=s.strip(); S[s][y]+=1; ex.setdefault(s,t)
-    ys=sorted(a.y.unique()); print('phrase | '+' '.join(map(str,ys))+' | one play')
+    ys=sorted(a.y.unique()); print('phrase | '+' '.join(map(str,ys))+' ')
     for s,c in sorted(S.items(),key=lambda x:-sum(x[1].values())):
-        if sum(c.values())>=mn: print(s,'|',' '.join(str(c[y]) for y in ys),'|',ex[s][:170] if sum(c.values())<400 else '')
+        if sum(c.values())>=mn: print(s,'|',' '.join(str(c[y]) for y in ys))

@@ -18,13 +18,13 @@ print('from the outfield, by field and hands (2 straight, 3 one middleman, 4 and
 print('the batter:'); r=A[A.of&(A.who=='B')]; print(r.groupby(['ev','f','n']).size().unstack().fillna(0).astype(int).to_string())
 print('turned by review, of 100: runners %.1f, batters %.1f'%(100*A.rev[(A.who!='B')].mean(),100*A.rev[(A.who=='B')].mean()))
 air=x.bb_type.isin(['line_drive','fly_ball','popup'])
-print('\nleft field, hits in the air, a runner put out at home (read below)'); L=A[(A.f=='LF')&(A['at']==4)&(A.who!='B')&A.bb.isin(['line_drive','fly_ball','popup'])]; print(len(L),'in all years;',L.n.value_counts().to_dict(),'who',L.who.value_counts().to_dict()); print('\n'.join('  '+d[:230] for d in L.des.head(45)))
+print('\nleft field, hits in the air, a runner put out at home (their words: /root/w/read_lf.txt)'); L=A[(A.f=='LF')&(A['at']==4)&(A.who!='B')&A.bb.isin(['line_drive','fly_ball','popup'])]; print(len(L),'in all years;',L.n.value_counts().to_dict(),'who',L.who.value_counts().to_dict()); open('/root/w/read_lf.txt','w').write('\n'.join(L.des))
 tag=e.isin(['field_out','double_play','sac_fly','sac_fly_double_play','triple_play'])&x.t.str.contains(r'\b(?:flies|lines|pops|sacrifice)')
 T=x[tag&(((x.e2==0)&(x.a2==3))|((x.e1==0)&(x.a1==2))|((x.e3==0)&(x.a3==4)))]
 print('\nput out advancing after a catch: at second %d, third %d, home %d (three years as fetched)'%(((T.e1==0)&(T.a1==2)).sum(),((T.e2==0)&(T.a2==3)).sum(),((T.e3==0)&(T.a3==4)).sum()))
 for b,k in ((3,'2'),(4,'3'),(2,'1')):
     q=T[(T['e'+k]==0)&(T['a'+k]==b)]; n=q.t.str.extract(r'((?:<\w+> to )+<\w+>)')[0].fillna('').str.count('<'); print('  at',b,'hands',n.value_counts().to_dict(),'fielder',q.f1.value_counts().to_dict()); 
-print('  at third, read:'); print('\n'.join('  '+d[:230] for d in T[(T.e2==0)&(T.a2==3)].des.head(45)))
+open('/root/w/read_third.txt','w').write('\n'.join(T[(T.e2==0)&(T.a2==3)].des))
 print('\n=== B. runners doubled off, by the ball and who caught it, a league-season; and of 1,000 catches with that runner on under two out')
 def cross(d,kind,fd,on,off,fa,lab):
     o=[]
