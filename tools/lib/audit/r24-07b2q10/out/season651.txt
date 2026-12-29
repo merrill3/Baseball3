@@ -1,0 +1,55 @@
+parks left out [14, 29]
+
+second3-js: plays 1929
+  short's slope by the clock -1.32 (0.31), plays 499
+  the build's chance against the sheet's formula worked here: most apart 1.0e-07
+  Daring over the 397 runners seen: mean -0.02 sd 1.06, none 0: True
+  way not open: 117 plays, went 0
+  who has it: plays, went of 100, its own chance (error), errors apart | thrown at him, expected
+    all                1812  70.5  70.5 (0.8) +0.0 |  89 73.4
+    pitcher, catcher    134  70.1  69.4 (3.6) +0.2 |  11 9.8
+    first               252  98.8  98.4 (0.8) +0.6 |   1 1.2
+    second              466  96.8  97.3 (0.7) -0.7 |   4 2.2
+    third               371  26.7  27.9 (2.1) -0.6 |  15 10.4
+    short               589  65.4  64.5 (1.6) +0.5 |  58 49.9
+  between runners, the same balls and runners with the going drawn again 400 times: mean 10.4 sd 1.4
+
+hbfw: plays 1889
+  short's slope by the clock -5.52 (1.51), plays 491
+
+rows of 642 and 646 (one season; counts carry the root of the count as error)
+                                         second3-js       hbfw
+  2, 0 out: held                               29.6       45.8
+  2, 0 out: up                                 66.0       53.6
+  2, 0 out: out                                 4.4        0.6
+  2, 1 out: held                               29.5       49.0
+  2, 1 out: up                                 66.0       50.7
+  2, 1 out: out                                 4.6        0.2
+  23, 0 out: held                              53.3       59.5
+  23, 0 out: up                                46.7       39.2
+  23, 0 out: out                                0.0        1.3
+  23, 1 out: held                              54.0       60.2
+  23, 1 out: up                                43.9       39.3
+  23, 1 out: out                                2.0        0.5
+  goes: line to -30                            25.3       45.1
+  goes: -30 to -22                             35.3       53.6
+  goes: -22 to -15                             56.3       30.1
+  goes: -15 to -8                              74.4       43.7
+  goes: -8 to 0                                90.1       48.4
+  goes: 0 to 8                                 84.7       40.6
+  goes: 8 to 15                                91.9       62.6
+  goes: 15 to 22                               97.7       63.9
+  goes: 22 to 30                               96.8       72.3
+  goes: 30 to line                             98.8       70.4
+  goes: pitcher, catcher                       69.7       13.5
+  goes: first                                  98.7       68.2
+  goes: second                                 96.3       68.8
+  goes: third                                  27.0       55.8
+  goes: short                                  65.9       37.8
+  short, hole: own outs of 100 who go          25.2        1.5
+  short, nearer: own outs of 100 who go         8.1        0.8
+  own outs                                     83.6        8.6
+  the failed throw                             15.0        1.1
+  ... scored a hit                              1.1        0.0
+  fast less slow, in front                      5.6       14.1
+  between runners                              12.5       10.7

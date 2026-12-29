@@ -1,0 +1,3 @@
+saved with the lever null | the word daring in the save: false
+loaded with the lever off | regulars 270 with a Daring 0 | first p1 undefined | 7 days played on; man on second alone, infielder's ball: 66 went 55 | saves again, daring in it: false
+loaded with the lever on  | regulars 270 with a Daring 270 | first p1 0.2908481050813997 | 7 days played on; man on second alone, infielder's ball: 72 went 55 | saves again, daring in it: false
