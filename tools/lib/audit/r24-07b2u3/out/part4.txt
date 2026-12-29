@@ -1,0 +1,70 @@
+
+==== TARGET 2B
+ -- MLB runner-seasons of 162 opportunities or more 1007; a season: opportunities 142931, tries 2894; out of 100 21.4
+   first lead on pitches he stayed on, 10 50 90: 9.0 10.5 11.5, per ft/s +0.41 | on tries: 10.8 11.8 12.9
+   gain by release on tries (5 or more), 10 50 90: 9.3 10.8 13.1, per ft/s -0.78, true sd beyond speed 0.75 ft | at release: 20.9 22.6 25.1 ft off the base
+   tries of 100 opportunities, 10 50 90: 0.00 1.38 4.93; thirds of speed, slow to fast: 0.67 1.81 3.78
+   habit beyond speed 0.67 (0.02); lead and gain in, 0.61 (0.02): 17 of 100 of its square; lead +0.33 (0.03) log odds a ft
+   men caught: per ft/s -0.118 (0.026) log odds; beyond speed and chance 0.33 (0.05) log odds, 5.6 points (sd)
+   out of 100 tries by thirds of speed: 24.3 (0.8) 21.2 (0.8) 18.9 (0.7)
+   out of 100 by thirds of the gain beyond speed, same tries, low to high: 24.8 (0.9) gain -1.4 ft, less speed +4.2 | 20.6 (0.8) gain -0.1 ft, less speed +0.4 | 15.5 (0.7) gain +1.4 ft, less speed -4.6
+   what a LASTING foot of gain is worth, speed held (read from the season beside it): -2.57 points (1.16) [584 runner-seasons, 6013 tries]; of lead -1.23 (1.50)
+     so the gain (sd 0.75 ft beyond speed) makes 1.9 points sd (0.9)
+   AT RELEASE, feet off the base (lead and gain): true sd between runners beyond speed 0.93 ft; a foot, on the same tries -0.203 (0.016) log odds = -3.4 points, spread left 0.24; a LASTING foot -2.48 points (1.02): makes 2.3 points sd (1.0)
+     spread in men caught beyond speed on these: 0.36 (0.06) log odds; with the season beside's gain and lead in, 0.35
+   SELECTION: gain on tries, a ft/s -0.61 with how often he tries held; per doubling of how often he tries -0.36 ft
+   the same runners, on tries less on the pitches they stayed on (weighted by tries): first lead +0.96 ft, gain +7.67 ft; tie of last-season habit with outs is in 658
+   gain on tries by thirds of speed, slow to fast: 11.8 10.8 10.2; first lead on tries 11.7 12.0 11.8
+ -- ours runner-seasons of 162 opportunities or more 1278; a season: opportunities 139120, tries 2999; out of 100 22.5
+   first lead on pitches he stayed on, 10 50 90: 10.1 11.9 13.8, per ft/s -0.04 | on tries: 10.6 12.3 14.1
+   gain by release on tries (5 or more), 10 50 90: 10.9 11.8 12.5, per ft/s -0.08, true sd beyond speed 0.62 ft | at release: 21.5 24.2 26.6 ft off the base
+   tries of 100 opportunities, 10 50 90: 0.38 1.75 5.05; thirds of speed, slow to fast: 1.02 1.94 3.84
+   habit beyond speed 0.49 (0.02); lead (and with it the jump: one rating) in, 0.15 (0.02): 91 of 100 of its square; lead +0.33 (0.01) log odds a ft
+   men caught: per ft/s -0.085 (0.028) log odds; beyond speed and chance 0.80 (0.04) log odds, 13.9 points (sd)
+   out of 100 tries by thirds of speed: 24.8 (0.7) 23.1 (0.7) 19.7 (0.6)
+   out of 100 by thirds of the gain beyond speed, same tries, low to high: 32.6 (0.8) gain -0.6 ft, less speed +12.0 | 19.1 (0.7) gain +0.1 ft, less speed -1.6 | 10.3 (0.5) gain +0.7 ft, less speed -10.4
+   what a LASTING foot of gain is worth, speed held: -19.43 points (0.67) [1591 runner-seasons, 11996 tries]; of lead -8.98 (0.32)
+     so the gain (sd 0.62 ft beyond speed) makes 12.1 points sd (0.4)
+   AT RELEASE, feet off the base (lead and gain): true sd between runners beyond speed 1.90 ft; a foot, on the same tries -0.370 (0.013) log odds = -6.4 points, spread left 0.17; a LASTING foot -6.19 points (0.21): makes 11.8 points sd (0.4)
+   gain on tries by thirds of speed: 12.0 11.8 11.8; Baserunning's part alone, sd of the jump 0.043 s, of the lead 1.43 ft
+
+==== TARGET 3B
+ -- MLB runner-seasons of 162 opportunities or more 849; a season: opportunities 107285, tries 466; out of 100 13.2
+   first lead on pitches he stayed on, 10 50 90: 11.8 13.2 14.5, per ft/s +0.13 | on tries: 13.8 15.7 17.6
+   gain by release on tries (3 or more), 10 50 90: 13.0 15.5 19.0, per ft/s -0.91, true sd beyond speed 1.07 ft | at release: 27.9 31.4 35.1 ft off the base
+   tries of 100 opportunities, 10 50 90: 0.00 0.00 1.26; thirds of speed, slow to fast: 0.18 0.40 0.80
+   habit beyond speed 1.07 (0.06); lead and gain in, 1.02 (0.06): 8 of 100 of its square; lead +0.12 (0.05) log odds a ft
+   men caught: per ft/s -0.125 (0.069) log odds; beyond speed and chance 0.40 (0.30) log odds, 4.6 points (sd)
+   out of 100 tries by thirds of speed: 15.5 (1.7) 12.7 (1.5) 11.6 (1.5)
+   out of 100 by thirds of the gain beyond speed, same tries, low to high: 14.7 (2.0) gain -2.2 ft, less speed +3.8 | 10.7 (1.8) gain -0.1 ft, less speed -0.2 | 7.5 (1.5) gain +2.7 ft, less speed -3.5
+   what a LASTING foot of gain is worth, speed held (read from the season beside it): -2.69 points (1.44) [151 runner-seasons, 637 tries]; of lead +2.62 (1.98)
+     so the gain (sd 1.07 ft beyond speed) makes 2.9 points sd (1.5)
+   AT RELEASE, feet off the base (lead and gain): true sd between runners beyond speed 0.82 ft; a foot, on the same tries -0.193 (0.023) log odds = -2.2 points, spread left 0.00; a LASTING foot -1.79 points (2.11): makes 1.5 points sd (1.7)
+     spread in men caught beyond speed on these: 0.33 (0.47) log odds; with the season beside's gain and lead in, 0.00
+   SELECTION: gain on tries, a ft/s -0.86 with how often he tries held; per doubling of how often he tries -0.23 ft
+   the same runners, on tries less on the pitches they stayed on (weighted by tries): first lead +2.14 ft, gain +11.64 ft; tie of last-season habit with outs is in 658
+   gain on tries by thirds of speed, slow to fast: 16.9 15.5 14.8; first lead on tries 16.1 16.0 15.3
+ -- ours runner-seasons of 162 opportunities or more 1136; a season: opportunities 101884, tries 495; out of 100 24.5
+   first lead on pitches he stayed on, 10 50 90: 16.1 18.0 19.8, per ft/s -0.01 | on tries: 17.5 19.1 20.6
+   gain by release on tries (3 or more), 10 50 90: 15.4 16.2 16.7, per ft/s -0.10, true sd beyond speed 0.49 ft | at release: 32.9 35.3 37.2 ft off the base
+   tries of 100 opportunities, 10 50 90: 0.00 0.31 1.32; thirds of speed, slow to fast: 0.22 0.44 0.87
+   habit beyond speed 0.61 (0.04); lead (and with it the jump: one rating) in, 0.03 (0.31): 100 of 100 of its square; lead +0.44 (0.02) log odds a ft
+   men caught: per ft/s -0.069 (0.061) log odds; beyond speed and chance 1.02 (0.15) log odds, 18.9 points (sd)
+   out of 100 tries by thirds of speed: 24.7 (1.7) 26.7 (1.7) 22.0 (1.6)
+   out of 100 by thirds of the gain beyond speed, same tries, low to high: 30.9 (2.3) gain -0.3 ft, less speed +11.8 | 15.6 (1.8) gain +0.3 ft, less speed -3.5 | 10.3 (1.5) gain +0.7 ft, less speed -8.2
+   what a LASTING foot of gain is worth, speed held: -23.49 points (1.48) [860 runner-seasons, 1981 tries]; of lead -10.32 (0.66)
+     so the gain (sd 0.49 ft beyond speed) makes 11.5 points sd (0.7)
+   AT RELEASE, feet off the base (lead and gain): true sd between runners beyond speed 1.63 ft; a foot, on the same tries -0.421 (0.033) log odds = -7.8 points, spread left 0.30; a LASTING foot -7.23 points (0.47): makes 11.8 points sd (0.8)
+   gain on tries by thirds of speed: 16.3 16.1 16.1; Baserunning's part alone, sd of the jump 0.043 s, of the lead 1.44 ft
+
+==== THE OTHER SIDE, OURS (as part 3; ours never throws over, and its delivery is one number)
+  base 1 against pitcher    tries: habit by season 0.20 log odds; tries over expected 10 50 90 [1148]: 0.55 0.97 1.53 | men caught: 0.38 (0.04) log odds
+  base 1 against their club tries: habit by season 0.15 log odds; tries over expected 10 50 90 [120]: 0.78 0.99 1.21 | men caught: 0.30 (0.03) log odds
+  base 1 by hand: tries of 100 chances right 8.29 left 7.28; out of 100 right 21.5 left 20.9
+  base 2 against pitcher    tries: habit by season 0.30 log odds; tries over expected 10 50 90 [1035]: 0.00 0.89 2.46 | men caught: 0.14 (0.63) log odds
+  base 2 against their club tries: habit by season 0.20 log odds; tries over expected 10 50 90 [120]: 0.61 0.99 1.42 | men caught: 0.18 (0.13) log odds
+  base 2 by hand: tries of 100 chances right 1.56 left 2.30; out of 100 right 25.6 left 22.7
+
+real	0m23.775s
+user	0m25.067s
+sys	0m1.001s

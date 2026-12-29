@@ -1,0 +1,88 @@
+
+==== TARGET 2B: runner-seasons 1887, of 162 opportunities or more 1007; tries 8682, out of 100 21.4 (error 0.4)
+ tries of 100 opportunities, 10 50 90: 0.00 1.38 4.93
+ -- the lead, ft. (Hold: the pitches he stayed on, so no try is in it; tries: 5 or more)
+   first move, all    [1007] mean 10.34 | 10 50 90: 9.0 10.5 11.5 | true sd between runners 1.03 (one pitch 1.59) | per ft/s +0.41, r with speed +0.53 | next year r 0.78 (0.02) [481], beyond speed 0.70
+   release, all       [1007] mean 13.70 | 10 50 90: 12.0 13.8 15.4 | true sd between runners 1.30 (one pitch 5.00) | per ft/s +0.47, r with speed +0.47 | next year r 0.81 (0.02) [481], beyond speed 0.75
+   gain, all          [1007] mean 3.36 | 10 50 90: 2.3 3.4 4.4 | true sd between runners 0.76 (one pitch 4.35) | per ft/s +0.06, r with speed +0.10 | next year r 0.81 (0.02) [481], beyond speed 0.81
+   first move, Hold   [1007] mean 10.31 | 10 50 90: 9.0 10.5 11.5 | true sd between runners 1.02 (one pitch 1.56) | per ft/s +0.41, r with speed +0.52 | next year r 0.77 (0.02) [481], beyond speed 0.70
+   release, Hold      [1007] mean 13.49 | 10 50 90: 11.9 13.6 15.1 | true sd between runners 1.23 (one pitch 4.24) | per ft/s +0.39, r with speed +0.41 | next year r 0.80 (0.02) [481], beyond speed 0.76
+   gain, Hold         [1007] mean 3.18 | 10 50 90: 2.2 3.2 4.2 | true sd between runners 0.76 (one pitch 3.69) | per ft/s -0.01, r with speed -0.02 | next year r 0.81 (0.02) [481], beyond speed 0.81
+   first move, tries  [ 523] mean 11.85 | 10 50 90: 10.8 11.8 12.9 | true sd between runners 0.67 (one pitch 1.63) | per ft/s +0.05, r with speed +0.06 | next year r 0.49 (0.06) [212], beyond speed 0.49
+   release, tries     [ 523] mean 22.63 | 10 50 90: 20.9 22.6 25.1 | true sd between runners 0.99 (one pitch 4.89) | per ft/s -0.73, r with speed -0.45 | next year r 0.51 (0.06) [212], beyond speed 0.42
+   gain, tries        [ 523] mean 10.78 | 10 50 90: 9.3 10.8 13.1 | true sd between runners 0.99 (one pitch 4.31) | per ft/s -0.78, r with speed -0.52 | next year r 0.55 (0.06) [212], beyond speed 0.43
+   ties between runners: Hold lead with Hold gain -0.01; Hold lead with tries' lead +0.66; Hold gain with tries' gain +0.07; tries' lead with tries' gain -0.10
+ -- who tries: tries of opportunities, a normal habit by runner-season in log odds (a fit)
+   nothing                    habit sd 1.037 (0.027) 
+   speed                      habit sd 0.669 (0.024), of its square explained  0 of 100 
+   speed, Hold lead           habit sd 0.615 (0.023), of its square explained 16 of 100 +0.33 (0.03) a ft
+   speed, Hold gain           habit sd 0.668 (0.024), of its square explained  0 of 100 +0.06 (0.03) a ft
+   speed, Hold lead and gain  habit sd 0.611 (0.023), of its square explained 17 of 100 +0.33 (0.03) a ft +0.08 (0.03) a ft
+   the same as given (all)    habit sd 0.577 (0.023), of its square explained 26 of 100 +0.34 (0.03) a ft +0.23 (0.03) a ft
+   by season, beyond speed: 0.68 0.69 0.62
+   by the lead and gain on tries of the season beside it (5 tries or more there) [477]: habit 0.576 to 0.556; lead +0.12 (0.04), gain -0.08 (0.02) a ft
+ -- what a jump is worth: men caught of 100 tries
+   speed: -0.118 (0.026) log odds a ft/s; spread beyond speed and chance, log odds 0.33 (0.05), so 5.6 points (sd), by runner-season
+   runner-seasons           [1312] gain : -0.230 (0.019) log odds a ft; spread left 0.25 (before 0.33 (0.05)); likelihood up 87.4
+   runner-seasons           [1312] lead : -0.121 (0.031) log odds a ft; spread left 0.32 (before 0.33 (0.05)); likelihood up 7.7
+   runner-seasons           [1312] both : -0.229 (0.019) -0.120 (0.032) log odds a ft; spread left 0.24 (before 0.33 (0.05)); likelihood up 94.5
+   runners, three seasons   [663] gain : -0.206 (0.022) log odds a ft; spread left 0.28 (before 0.33 (0.05)); likelihood up 47.7
+   runners, three seasons   [663] lead : -0.129 (0.039) log odds a ft; spread left 0.33 (before 0.33 (0.05)); likelihood up 5.5
+   runners, three seasons   [663] both : -0.205 (0.022) -0.124 (0.039) log odds a ft; spread left 0.26 (before 0.33 (0.05)); likelihood up 52.9
+   thirds by the gain on the same tries, low to high (5 tries or more): 22.7 (0.9) at 9.3 ft, less speed +3.1 | 21.4 (0.8) at 10.5 ft, less speed +1.2 | 16.8 (0.8) at 12.4 ft, less speed -4.2
+   thirds by the lead on the same tries: 20.8 (0.8) at 11.0 ft, less speed +0.4 | 21.1 (0.8) at 11.9 ft, less speed +1.0 | 18.9 (0.8) at 12.7 ft, less speed -1.4
+   thirds by the gain on tries of the season beside it: 20.7 (0.9) at 9.4 ft, less speed +1.1 | 20.8 (0.9) at 10.6 ft, less speed +0.8 | 18.8 (0.9) at 12.2 ft, less speed -1.9
+   thirds by the lead on tries of the season beside it: 19.8 (0.9) at 11.1 ft, less speed -0.4 | 20.8 (0.9) at 11.9 ft, less speed +0.8 | 19.6 (0.9) at 12.7 ft, less speed -0.5
+   a fit on the season beside it [584, 6013 tries]: gain -0.077 (0.030), lead -0.051 (0.049) a ft
+   thirds by the gain on pitches he stayed on (Hold): 21.5 (0.8) at 2.4 ft, less speed +0.1 | 21.6 (0.8) at 3.2 ft, less speed +0.3 | 20.8 (0.8) at 4.0 ft, less speed -0.4
+   thirds by the lead on pitches he stayed on (Hold): 22.9 (0.8) at 9.9 ft, less speed +0.8 | 21.1 (0.8) at 10.9 ft, less speed -0.1 | 20.0 (0.8) at 11.6 ft, less speed -0.8
+ -- within one runner-season: his tries that made it against his tries he was out on (no pick-offs)
+   gain       safe less out +2.09 ft (0.08) [754 runner-seasons, 5511 and 1739 tries]
+   first lead safe less out +0.21 ft (0.03) [754 runner-seasons, 5511 and 1739 tries]
+ -- by the pitcher's hand: opportunities {'L': 122736, 'R': 306057}; tries of 100: {'L': 1.69, 'R': 2.16}; out of 100: {'L': 19.1, 'R': 22.1}; lead all L 10.33 R 10.40; gain all L 1.64 R 4.06; tries: lead L 11.65 R 11.88, gain L 10.89 R 10.90
+   single tries (one try in a runner-season against a hand) [632, out 29.4 of 100]: gain sd 3.77 ft, 10 50 90 7.3 10.8 15.6; -0.284 (0.036) log odds a ft; lead sd 1.54: -0.186 (0.070)
+     by fifths of the gain, out of 100: 52 at 6.8 ft 37 at 9.4 ft 29 at 10.8 ft 21 at 12.4 ft 9 at 16.9 ft
+
+==== TARGET 3B: runner-seasons 1862, of 162 opportunities or more 849; tries 1399, out of 100 13.2 (error 0.9)
+ tries of 100 opportunities, 10 50 90: 0.00 0.00 1.26
+ -- the lead, ft. (Hold: the pitches he stayed on, so no try is in it; tries: 3 or more)
+   first move, all    [ 849] mean 13.20 | 10 50 90: 11.9 13.2 14.5 | true sd between runners 1.07 (one pitch 2.84) | per ft/s +0.14, r with speed +0.17 | next year r 0.74 (0.02) [388], beyond speed 0.73
+   release, all       [ 849] mean 17.13 | 10 50 90: 15.4 17.1 18.9 | true sd between runners 1.35 (one pitch 3.11) | per ft/s +0.12, r with speed +0.11 | next year r 0.78 (0.02) [388], beyond speed 0.77
+   gain, all          [ 849] mean 3.93 | 10 50 90: 2.8 3.9 5.1 | true sd between runners 0.88 (one pitch 2.57) | per ft/s -0.02, r with speed -0.03 | next year r 0.88 (0.01) [388], beyond speed 0.88
+   first move, Hold   [ 849] mean 13.19 | 10 50 90: 11.8 13.2 14.5 | true sd between runners 1.06 (one pitch 2.86) | per ft/s +0.13, r with speed +0.17 | next year r 0.74 (0.03) [388], beyond speed 0.73
+   release, Hold      [ 849] mean 17.06 | 10 50 90: 15.4 17.1 18.8 | true sd between runners 1.34 (one pitch 3.16) | per ft/s +0.09, r with speed +0.09 | next year r 0.78 (0.02) [388], beyond speed 0.78
+   gain, Hold         [ 849] mean 3.87 | 10 50 90: 2.8 3.8 5.1 | true sd between runners 0.88 (one pitch 2.55) | per ft/s -0.04, r with speed -0.06 | next year r 0.88 (0.01) [388], beyond speed 0.88
+   first move, tries  [ 156] mean 15.74 | 10 50 90: 13.8 15.7 17.6 | true sd between runners 1.17 (one pitch 1.70) | per ft/s -0.16, r with speed -0.13 | next year r 0.56 (0.11) [44], beyond speed 0.56
+   release, tries     [ 156] mean 31.41 | 10 50 90: 27.9 31.4 35.1 | true sd between runners 1.66 (one pitch 5.01) | per ft/s -1.07, r with speed -0.43 | next year r 0.49 (0.13) [44], beyond speed 0.46
+   gain, tries        [ 156] mean 15.67 | 10 50 90: 13.0 15.5 19.0 | true sd between runners 1.68 (one pitch 4.21) | per ft/s -0.91, r with speed -0.40 | next year r 0.61 (0.13) [44], beyond speed 0.57
+   ties between runners: Hold lead with Hold gain +0.17; Hold lead with tries' lead +0.62; Hold gain with tries' gain -0.07; tries' lead with tries' gain -0.08
+ -- who tries: tries of opportunities, a normal habit by runner-season in log odds (a fit)
+   nothing                    habit sd 1.231 (0.059) 
+   speed                      habit sd 1.066 (0.059), of its square explained  0 of 100 
+   speed, Hold lead           habit sd 1.050 (0.059), of its square explained  3 of 100 +0.12 (0.05) a ft
+   speed, Hold gain           habit sd 1.035 (0.060), of its square explained  6 of 100 +0.25 (0.06) a ft
+   speed, Hold lead and gain  habit sd 1.022 (0.060), of its square explained  8 of 100 +0.12 (0.05) a ft +0.25 (0.06) a ft
+   the same as given (all)    habit sd 0.963 (0.057), of its square explained 18 of 100 +0.14 (0.05) a ft +0.39 (0.06) a ft
+   by season, beyond speed: 1.00 1.08 1.08
+   by the lead and gain on tries of the season beside it (3 tries or more there) [149]: habit 0.721 to 0.714; lead +0.09 (0.06), gain +0.04 (0.03) a ft
+ -- what a jump is worth: men caught of 100 tries
+   speed: -0.125 (0.069) log odds a ft/s; spread beyond speed and chance, log odds 0.40 (0.30), so 4.6 points (sd), by runner-season
+   runner-seasons           [549] gain : -0.194 (0.028) log odds a ft; spread left 0.10 (before 0.40 (0.30)); likelihood up 28.7
+   runner-seasons           [549] lead : -0.240 (0.052) log odds a ft; spread left 0.19 (before 0.40 (0.30)); likelihood up 11.2
+   runner-seasons           [549] both : -0.186 (0.027) -0.221 (0.052) log odds a ft; spread left 0.00 (before 0.40 (0.30)); likelihood up 37.9
+   runners, three seasons   [330] gain : -0.202 (0.031) log odds a ft; spread left 0.00 (before 0.17 (0.38)); likelihood up 23.1
+   runners, three seasons   [330] lead : -0.224 (0.061) log odds a ft; spread left 0.19 (before 0.17 (0.38)); likelihood up 7.2
+   runners, three seasons   [330] both : -0.199 (0.031) -0.212 (0.060) log odds a ft; spread left 0.00 (before 0.17 (0.38)); likelihood up 29.5
+   thirds by the gain on the same tries, low to high (5 tries or more): 15.2 (2.1) at 13.2 ft, less speed +4.3 | 9.6 (1.7) at 15.3 ft, less speed -1.3 | 8.2 (1.6) at 18.4 ft, less speed -2.8
+   thirds by the lead on the same tries: 15.0 (2.1) at 14.2 ft, less speed +4.1 | 10.3 (1.8) at 15.8 ft, less speed -0.6 | 7.6 (1.5) at 17.2 ft, less speed -3.4
+   thirds by the gain on tries of the season beside it: 12.3 (2.3) at 13.3 ft, less speed +2.0 | 11.1 (2.2) at 15.4 ft, less speed +0.9 | 8.3 (1.9) at 18.3 ft, less speed -2.8
+   thirds by the lead on tries of the season beside it: 8.6 (1.9) at 14.4 ft, less speed -2.0 | 11.2 (2.2) at 15.7 ft, less speed +0.8 | 11.7 (2.2) at 17.2 ft, less speed +1.2
+   a fit on the season beside it [151, 637 tries]: gain -0.129 (0.059), lead +0.123 (0.100) a ft
+   thirds by the gain on pitches he stayed on (Hold): 15.6 (1.8) at 3.1 ft, less speed +2.1 | 12.4 (1.7) at 4.0 ft, less speed -1.2 | 12.7 (1.7) at 4.9 ft, less speed -0.9
+   thirds by the lead on pitches he stayed on (Hold): 17.0 (1.9) at 12.2 ft, less speed +3.1 | 15.0 (1.8) at 13.4 ft, less speed +1.6 | 8.7 (1.4) at 14.5 ft, less speed -4.7
+ -- within one runner-season: his tries that made it against his tries he was out on (no pick-offs)
+   gain       safe less out +2.87 ft (0.36) [104 runner-seasons, 357 and 129 tries]
+   first lead safe less out +0.57 ft (0.20) [104 runner-seasons, 357 and 129 tries]
+ -- by the pitcher's hand: opportunities {'L': 90255, 'R': 231600}; tries of 100: {'L': 0.6, 'R': 0.37}; out of 100: {'L': 12.2, 'R': 13.8}; lead all L 13.28 R 13.24; gain all L 3.96 R 3.91; tries: lead L 15.50 R 15.68, gain L 15.70 R 15.59
+   single tries (one try in a runner-season against a hand) [426, out 17.8 of 100]: gain sd 4.52 ft, 10 50 90 10.7 15.7 21.4; -0.232 (0.037) log odds a ft; lead sd 2.15: -0.221 (0.072)
+     by fifths of the gain, out of 100: 36 at 9.4 ft 32 at 13.6 ft 15 at 15.7 ft 5 at 17.7 ft 1 at 21.8 ft
