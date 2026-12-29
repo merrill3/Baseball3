@@ -1,0 +1,8 @@
+raw attack_direction as the file has it; pull = toward third for right-handers, first for left
+2024 R pulled homers 1816: negative 97.3 of 100, 10 50 90 -19.6 -11.9 -4.3 | homers the other way 325: negative 2.8, 10 50 90 3.3 11.2 18.0 | all fair balls: r with the pull side -0.53
+2024 L pulled homers 1504: negative 97.6 of 100, 10 50 90 -18.9 -10.9 -3.5 | homers the other way 222: negative 1.8, 10 50 90 3.2 11.0 18.6 | all fair balls: r with the pull side -0.50
+2025 R pulled homers 1890: negative 98.0 of 100, 10 50 90 -19.8 -12.3 -4.4 | homers the other way 366: negative 4.6, 10 50 90 2.7 10.3 18.6 | all fair balls: r with the pull side -0.55
+2025 L pulled homers 1724: negative 96.5 of 100, 10 50 90 -18.2 -10.5 -3.0 | homers the other way 253: negative 2.4, 10 50 90 3.5 11.2 18.2 | all fair balls: r with the pull side -0.51
+2026 R pulled homers 1829: negative 98.8 of 100, 10 50 90 -19.6 -12.1 -4.8 | homers the other way 320: negative 3.8, 10 50 90 3.8 11.3 19.3 | all fair balls: r with the pull side -0.54
+2026 L pulled homers 1844: negative 97.7 of 100, 10 50 90 -18.8 -11.0 -3.6 | homers the other way 265: negative 4.9, 10 50 90 2.5 9.8 18.1 | all fair balls: r with the pull side -0.51
+sw.pkl (627 and 630 read this): ad with the ball's pull direction, r 0.541 right 0.506 left; 630 cuts by ad, "+ pull"; hit3 takes ad + pull
