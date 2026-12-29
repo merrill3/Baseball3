@@ -38,3 +38,7 @@ What the reader lacked: MLB's seconds carry noise, so they can't stand in the fi
 - **Control:** the rule planted on half our flies, as many as MLB's (1,832), their depth blurred by 24 ft, read by the other half: a, c and one back within two errors, c within .10, in eight draws' mean. If it fails, part 3 has no size and parts 6 and 7 aren't done.
 - **Told:** passes (6 in 10). c .3 to .7, a -.2 to -.4. Cells fit but for under 260 ft (3 cells of 24 over two errors).
 - Then the three years apart, and 2024-25 read on 2026.
+**Came, part 3c:** the control **failed**: c planted .5, .2 and 0 comes back .66, .48 and .39. The mend is spent. **The runner behind has no size: no rule is built, arm three isn't played.**
+
+## Part 6, what can still be read: `hbf` and `hbm` (`hbf` with 632's two sized mends: one3 .17, legs .05), 623 to 626. 627 to 630 stay unopened
+- **Told:** a man on second with one out goes 6 to 9 fewer of 100 (MLB is under ours there; 8 in 10); none out unmoved. Home: slowest fifth more, fastest fewer by 1 to 3 of 100, all within 1 (7 in 10); outs at home within .4 (7 in 10). Every A gate that `hbf` meets, `hbm` meets (6 in 10). No B gate moves by two errors (8 in 10). Runs within .03 a team-game (7 in 10).
