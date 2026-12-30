@@ -1,0 +1,32 @@
+ second on c4 (tries 28900): out played 21.69, emulated 22.65, MLB 21.40 | tenth played 10.31, emulated 10.22, MLB 10.90 | gain played 10.93, emulated 10.93, MLB 10.90 | width played 11.78, emulated 11.76, MLB 8.51 | far6 played 9.26, emulated 9.28, MLB 2.99 | slow played 1.47, emulated 1.53, MLB 1.60 | dpop played 0.47, emulated 0.50, MLB 0.52 | hold played 1.05, emulated 0.97, MLB 0.94 | sf played 6.84, emulated 6.52, MLB 5.40 | band 0 played 3.65, emulated 3.69, MLB 4.24 | band 1 played 10.00, emulated 10.57, MLB 8.38 | band 2 played 19.35, emulated 19.40, MLB 16.74 | band 3 played 32.51, emulated 32.81, MLB 29.70 | band 4 played 57.03, emulated 55.49, MLB 48.81 | runner 25 played 0.68, emulated 0.69, MLB 0.48 | runner 50 played 1.60, emulated 1.62, MLB 1.38 | runner 75 played 3.15, emulated 3.18, MLB 3.13 | runner 90 played 5.56, emulated 5.53, MLB 4.93 | runner never played 7.35, emulated 7.78, MLB 13.60
+ third on c4 (tries 4444): out played 19.08, emulated 19.27, MLB 19.10 | tenth played 4.99, emulated 5.00, MLB 5.00 | gain played 15.61, emulated 15.58, MLB 15.65
+  bands and runners 25 to 90 below: aims x1.124, their shape
+ pass 0, cost 29.2: level 0.1260 after 0.2374 sd 0.0914 seen 0.6008 run 0.8479 at 0.5792 adapt 0.5178 hold 0.0660 green 0.3465 feet 0.8137
+     out 22.27 for 22.36 (-0.3) | tenth 10.66 for 10.81 (-0.4) | gain 10.93 for 10.91 (+0.5) | width 8.26 for 8.49 (-1.4) | far6 3.40 for 3.01 (+2.0) | slow 1.64 for 1.66 (-0.2) | dpop 0.55 for 0.54 (+0.2) | hold 0.85 for 0.86 (-0.4) | sf 5.60 for 5.08 (+1.3) | band 0 4.12 for 4.82 (-1.7) | band 1 10.42 for 9.95 (+1.3) | band 2 18.94 for 18.86 (+0.1) | band 3 32.54 for 33.68 (-0.6) | band 4 55.54 for 53.38 (+1.7) | runner 25 0.64 for 0.55 (+2.2) | runner 50 1.53 for 1.56 (-0.3) | runner 75 3.10 for 3.56 (-2.9) | runner 90 5.54 for 5.52 (+0.1) | runner never 7.41 for 14.04 (-5.3)
+  bands and runners 25 to 90 below: aims x1.124, their shape
+ pass 1, cost 24.9: level 0.1118 after 0.2388 sd 0.0602 seen 0.2953 run 0.8720 at 0.6263 adapt 0.5492 hold 0.0604 green 0.3562 feet 1.1024
+     out 22.33 for 22.36 (-0.1) | tenth 10.68 for 10.81 (-0.3) | gain 10.91 for 10.91 (+0.1) | width 8.11 for 8.49 (-2.3) | far6 3.53 for 3.01 (+2.6) | slow 1.64 for 1.66 (-0.2) | dpop 0.54 for 0.54 (+0.0) | hold 0.86 for 0.86 (-0.1) | sf 5.36 for 5.08 (+0.7) | band 0 4.20 for 4.82 (-1.5) | band 1 10.54 for 9.95 (+1.7) | band 2 18.95 for 18.87 (+0.2) | band 3 32.65 for 33.68 (-0.6) | band 4 55.00 for 53.39 (+1.2) | runner 25 0.55 for 0.55 (+0.1) | runner 50 1.41 for 1.57 (-1.5) | runner 75 3.07 for 3.56 (-3.1) | runner 90 5.72 for 5.52 (+0.8) | runner never 8.86 for 14.04 (-4.1)
+  bands and runners 25 to 90 below: aims x1.124, their shape
+ pass 2, cost 24.8: level 0.1085 after 0.2386 sd 0.0547 seen 0.2607 run 0.8730 at 0.6423 adapt 0.5431 hold 0.0603 green 0.3497 feet 1.1416
+     out 22.35 for 22.36 (-0.0) | tenth 10.69 for 10.81 (-0.3) | gain 10.91 for 10.91 (+0.1) | width 8.09 for 8.49 (-2.5) | far6 3.53 for 3.01 (+2.6) | slow 1.65 for 1.66 (-0.0) | dpop 0.55 for 0.54 (+0.2) | hold 0.86 for 0.86 (-0.0) | sf 5.40 for 5.08 (+0.8) | band 0 4.19 for 4.82 (-1.5) | band 1 10.55 for 9.95 (+1.7) | band 2 18.98 for 18.87 (+0.2) | band 3 32.69 for 33.68 (-0.6) | band 4 54.81 for 53.39 (+1.1) | runner 25 0.54 for 0.55 (-0.1) | runner 50 1.39 for 1.57 (-1.7) | runner 75 3.07 for 3.56 (-3.1) | runner 90 5.75 for 5.52 (+0.9) | runner never 9.15 for 14.04 (-3.9)
+jacobian at the end (rows: aims; a step of {'level': np.float64(0.1), 'after': np.float64(0.1), 'sd': np.float64(0.1), 'seen': np.float64(0.3), 'run': np.float64(0.1), 'at': np.float64(0.3), 'adapt': np.float64(0.2), 'hold': np.float64(0.03), 'green': np.float64(0.2), 'feet': np.float64(0.3)} )
+  out            -20.9   13.7   -1.3   -1.4  -20.7    0.0    4.2   -4.1   -2.1   -5.1
+  tenth           -5.0   -4.9   -2.4   -0.3   -5.1    0.0    1.4   -1.2   -0.4   -1.9
+  gain            -6.0    4.0    8.2    1.7   31.7   -4.5   -1.3    7.2   -1.9    2.4
+  width           -0.6    0.6   16.9   -0.9    0.1    0.7   -0.0    3.0    0.2    4.7
+  far6            -1.0    0.9   16.9   -0.8   -1.1    1.3    0.5    2.8    0.2    6.4
+  slow            -0.8    0.3    0.8    0.3   -2.3    6.9    3.6    1.3    1.0    0.0
+  dpop            -2.8    1.5    1.9    0.5   -3.2   -0.9    0.8    0.9   -0.2    2.7
+  hold             2.5   -1.4   -2.0   -0.5    5.1    1.0   -0.4   13.5    0.1   -0.3
+  sf              -0.4   -3.6   -2.4   -0.5   -0.1    0.1   -6.2   -2.7   -1.1   -3.0
+  band 0           3.7   -2.2    0.5    0.3    3.7    0.0    4.5    1.1   -4.4    0.8
+  band 1           6.5   -4.3    0.5    0.4    6.5    0.0    6.2    1.5   -9.1    1.3
+  band 2           3.4   -2.3   -0.0    0.2    3.4    0.0    2.0    0.5   -5.2    0.4
+  band 3          -0.9    0.5   -0.1   -0.1   -0.9    0.0   -0.8   -0.2    0.7   -0.1
+  band 4          -6.5    4.4   -0.1   -0.3   -6.5    0.0   -4.9   -1.1   10.9   -1.2
+  runner 25        3.1   -2.1    0.4    0.4    3.1    0.0    1.4    1.1   -2.4   -1.4
+  runner 50        2.4   -1.4    0.3    0.3    2.4    0.0    0.8    0.8   -1.4   -0.8
+  runner 75        0.8   -0.8   -0.1   -0.1    0.8    0.0   -0.5   -0.1   -0.8   -0.1
+  runner 90       -1.1    1.0   -0.0   -0.0   -1.1    0.0   -0.5   -0.2    1.1    0.9
+  runner never    -2.4    1.5   -0.3   -0.2   -2.4    0.0   -1.7   -0.7    2.0    1.1
+{'adapt': 0.5431, 'hold': 0.0603, 'lead': [12.0, 15.5], 'path': 87.75, 'at': 0.6423, 'feet': 1.1416, 'habit': 0.62, 'green': 0.3497, 'run': [0.873, 1.0931], 'sd': 0.0547, 'seen': 0.2607, 'after': [0.2386, 0.5228], 'level': [0.1085, 0.4258], 'handed': {'big': [0.00128, 0.000433], 'early': [0.000624, 8.1e-05]}}

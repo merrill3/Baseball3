@@ -37526,3 +37526,104 @@ The architect's line 1 has its own overturn: "if ours is at MLB's floor already,
 - 🚩 **Mine, from testing its fourth pushback (Savant's tables by earlier step-offs or throws over, 2025):** tries of 1,000 chances are 14.4 with none, 50.4 after one, 120.2 after two; **the same runners try 2.4 times as often after one and 5.2 times after two**; they are caught as often (21.4, 21.1, 22.3) and start from the same place (23.0, 22.4, 22.9 ft at release). **4 tries in 10 come after one, on 15 of 100 chances.** *Part may be the pitcher throwing over because the runner looks ready to go: not separable here.* Our game has no throw over and no step-off (and no pickoff out), so nothing in it can make this.
 - **What it means for the steal's work:** the candidate in step 7b2u13 stands (it builds on pitched tries, as the lists are). **Queued after the steal's verdict, as a rule of MLB's we lack (the owner's word: match MLB for rules): throws over, the two step-offs the 2023 rule allows, and with them the pickoff out and the seen early break.** A measure first.
 - **Overturned:** its line that full-count, two-out breaks are in the list (that pitch can't end in a steal).
+
+### 676. Step 7b2u13: the steal, the handed start and who goes (one round of three on a scratch copy; no verdict). **With starts handed at MLB's own rate the foot between tries reads 3.38 (MLB 3.39) and by catcher-season 3.85 (2.81): the handed start is much of why MLB's foot is flat. But `e1` isn't an arm to judge: men caught are three to five errors too many from 4 ft ahead to the mean, and the fit pushed the lead's weight far past MLB. I recommend keeping the two new levers and refitting who goes with the lead's weight held** (Dec 30, 2026; `claude/r24-07b2u13`; nothing in `js/`; seeds 683 to 686 not played; `tools/lib/audit/r24-07b2u13/`, `HANDOFF.md`)
+**I stopped at one round because of the context rule, not because the rows were done.**
+
+**Part 3: the new rows** (eight seasons, 675 to 682; MLB without delayed steals; "off" in errors)
+| Row | MLB (error) | `c4` | `e1` | `e1` off |
+|---|---|---|---|---|
+| Foot between tries of one catcher | 3.39 (.22) | 4.42 | **3.38** (by season 3.2 to 3.8) | -.1 |
+| the same, early breaks left out | 4.45 (.13) | 4.51 | 4.21 | -1.6 |
+| the same, tries 10 ft or more ahead left out | 4.83 (.14) | 4.79 | 4.40 | -2.7 |
+| Early breaks, of 100 tries | 1.43 | .27 | 1.16 | |
+| Caught, -4 ft from the mean | 4.4 (.8) | 4.3 | **8.0** | +3.7 |
+| -2 | 8.3 (1.1) | 8.6 | **14.1** | +4.8 |
+| 0 | 15.9 (.8) | 16.4 | **19.6** | +4.1 |
+| +2 | 27.8 (1.0) | 26.6 | 28.3 | +.4 |
+| +4 | 41.9 (1.5) | 39.2 | 38.7 | -1.7 |
+| +6 | 51.1 (3.2) | 54.7 | 49.6 | -.4 |
+| Six feet or more behind, of 100 | 2.99 (.18) | 9.26 | 3.87 | +3.1 |
+| Feet to go, 5th to 95th | 49.2 51.4 54.0 56.3 58.2 59.9 61.0 | 47.9 49.6 52.5 55.7 58.8 61.4 62.9 | 49.1 51.1 53.2 55.2 57.3 59.3 60.6 | the middle a foot too near |
+| 90th less 10th | 8.51 (.16) | 11.78 | 8.24 | |
+| Feet off the base at release, sd | 3.60 (.07) | 3.88 | 3.54 | -.6 |
+| Foot at release, between tries | -3.54 (.24) | -5.15 | -3.69 | -.6 |
+
+🚩 **The foot is right partly by cancelling.** Without the runaways MLB's foot is 4.83 and `e1`'s only 4.40: too many caught when near, about right when far, so the rest of the line is too flat.
+
+**Tries of 1,000 chances by speed** (Savant's chances, first alone occupied; "off" in errors)
+| Speed, ft/s | MLB (error) | `c4` (off) | `e1` (off) | `e1` scaled to MLB's total (off) |
+|---|---|---|---|---|
+| under 26 | 4.24 (.41) | 3.65 (-1.2) | 3.83 (-.9) | 3.47 (-1.7) |
+| 26 to 27 | 8.38 (.29) | 10.00 (+2.9) | 9.87 (+2.4) | 8.94 (+1.0) |
+| 27 to 28 | 16.74 (.38) | 19.35 (+6.1) | 18.80 (+4.0) | 17.03 (+.6) |
+| 28 to 29 | 29.70 (2.03) | 32.51 (+1.3) | 32.22 (+1.1) | 29.19 (-.2) |
+| 29 and up | 48.81 (1.11) | 57.03 (+4.7) | 54.25 (+2.6) | 49.15 (+.2) |
+- **The shape is MLB's in all five bands; the level is 10% high.** 🚩 *Two MLB rulers disagree here:* by plate appearance, every base state together, `c4` goes as often as MLB (8.21 of 100 for 8.14); by Savant's chances with first alone it goes 11% too often. Part of it is that Savant counts 143,000 such chances a season and ours has 138,000. The rest may be that MLB runs more with first and third than ours does: **not measured**. I kept the total. *This needs a ruling: `tries 50` and `tries 90` are judged by Savant's ruler.*
+
+| Tries of 100 chances by runner | 10 | 25 | 50 | 75 | 90 | never try, of 100 |
+|---|---|---|---|---|---|---|
+| MLB (error) | 0 | .48 (.04) | 1.38 (.10) | 3.13 (.16) | 4.93 (.25) | 13.6 (1.3) |
+| `c4` | .25 | .68 | 1.60 | 3.15 | 5.56 | 7.4 |
+| `e1` | .17 | .53 | 1.39 | 3.03 | 5.69 | 8.9 (-3.6) |
+
+**By kind and hand, of 1,000 chances** (part 1's MLB; ours counts what the feet show, whoever handed them)
+| | MLB right | `e1` | MLB left | `e1` |
+|---|---|---|---|---|
+| Ordinary | 19.89 (.51) | 22.00 | 16.20 (.36) | 18.92 |
+| Big jump, 6 to 12 ft | .770 (.050) | 1.04 (+4.5) | .260 (.062) | .53 (+3.7) |
+| Early break, 12 ft or more | .375 (.035) | .35 (-.6) | .049 (.020) | .04 (-.6) |
+- **Early breaks land at MLB's rate**, by hand and in four of five speed bands within 1.5 errors (under 26: .24 for .40, -1.8). **Big jumps are too many**, because ordinary jumps still reach six feet for good runners and the mean at release is .6 ft too far (23.50 for 22.87). They are caught 2.5 of 100 times (MLB .4).
+
+**The levers**
+| Lever | `c4` | `e1` | |
+|---|---|---|---|
+| `STEAL.handed` big jump, right, left | off | .00128, .000433 | MLB's rate over .602 (below) |
+| `STEAL.handed` early break, right, left | off | .000624, .000081 | the same |
+| `STEAL.handedFeet` | off | MLB's feet at release by tens, each kind | read, not fitted |
+| `STEAL.try.sd`, `seen` | .196, .417 | **.055**, .261 | |
+| `STEAL.feet` (the lead's and the jump's weight) | .435 | **1.142** | ran away |
+| `STEAL.after` second, third | .198 .499 | .239 .523 | |
+| `STEAL.level` | .126 .425 | .109 .426 | |
+| `STEAL.run` | .802 .972 | .873 1.093 | |
+| `adaptAt`, `adapt`, `hold`, `green` | .717 .455 .072 .290 | .642 .543 .060 .350 | |
+- **What went wrong in the fit, plainly:** I gave it the brief's aims, and none of them pins the lead's weight. The fit narrowed the pitch-to-pitch jump to almost nothing and put the spread into the runners themselves (their own leads and jumps), because that also makes more runners who never try. So good leaders go, and they go from farther off: tries lean on the lead at 44.9 of 100 (MLB 16.6 (5.9), `c4` about 5). *A step asked for .65 on paper in 673 (its share: 15).*
+
+**The 22 judged rows, `e1`:** past three errors, 5 (the mean distance at the catch 55.00 for 55.94 and its three rows by catcher; the lead's `share`). Past two only, 3: gain on tries off left-handers 10.65 for 10.89; runners' spread in men caught 9.4 for 5.6; `habit` .78 for .67. **Guards:** 🚩 caught off left-handers **23.5 for 19.1, +3.5 errors**; caught 21.9, the tenth 10.87, the gain 10.90, slow less fast gain 1.58: all inside.
+**614's rows, `e1` less `who`:** 37 rows, two past two errors, none past three. **Runs 4.212 a team-game, `who` 4.219: -.007 (.022).**
+
+**Part 1: MLB on paper** (`out/mlb676.txt`; 8,471 tries, 429,175 chances)
+- **Right-handers hand out early breaks 7.7 (3.2) times as often as left-handers per chance, big jumps 3.0 (.7) times**; ordinary tries only 1.23 times. Left-handers' early breaks are 6 tries in three years. By speed: 674b's table came back.
+- **The feet, past the mean at release, least to most by tens:** big jumps 6.0 6.4 6.7 7.1 7.6 8.1 8.6 9.1 10.1 11.1 12.0; early breaks 12.1 12.9 14.6 14.9 16.1 17.1 18.0 19.1 20.2 22.4 32.8. Level by speed.
+- **The catcher holds the ball**, of 100 tries: 10 to 13 up to 2 ft ahead, 21 at +2 to +4, 36, 47, 62, 87, then 95 from 12 ft on. *Ours always throws except on an early break.*
+- Without handed starts MLB's jump at release is an even curve of sd 2.45 ft (5th to 95th -3.9 -3.1 -1.7 -.1 +1.6 +3.4 +4.4).
+
+**The change of unit** (not a fit): MLB lists a try only when the pitch isn't hit or fouled. In `c4` 60.2 of 100 goes become tries (by season 58.5 to 62.2), so the rate drawn on a pitch is MLB's over .602. Read on `c4` before any season with the lever on.
+
+**What cancels:** too many caught near second against about the right number far away gives the right foot; the lead's weight (too large) against the jump's spread (too small) gives the right width; a mean start .6 ft too far feeds the big jumps; the total too high by Savant's chances against right by plate appearance.
+
+**For the architect to rule**
+1. **Keep the handed start as built; don't take `e1`** (my recommendation).
+2. **Round 2 from `c4` with `STEAL.feet` held near .65**, or `share` as its aim (then it no longer judges). What that does to the foot isn't measured.
+3. **Which ruler sets the level of tries:** plate appearances or Savant's chances.
+4. **Men caught near second.** MLB's catchers hold the ball on 10 to 47 of 100 tries at the mean and up to 8 ft ahead; those can't be outs. It may be part of why ours catches too many there. *A guess; it would be one more lever.*
+
+**Told and got.** *Architect:* 1 right twice (3.38, 3.85). 2 right twice as numbers (.055, 3.87), though the spread went into the leads. 3 wrong: two of five bands (all five once scaled). 4 wrong: three past two, the sign you named of a middle narrowed the wrong way. 5 right (-.007). *Mine:* 1 right. 2 one of four (`after`). 3 right twice. 4 wrong (3.87, though still past two). 5 wrong: 27 to 28 misses most. 6 half (too few, but 8.9, not 9 to 12). 7 wrong (three). 8 right.
+**Chosen after rows were seen:** before any season with the lever on, but after `c4`'s own rows: keeping the total and fitting the bands and the runners' curve on shape (a first fit was stopped for it, nothing played from it). After `e1`: the round 2 proposal and the guess in ruling 4. My first table by speed was wrong (the lists' own sprint speed reads .2 ft/s above the leaderboard's); mended before it was used.
+**Defaults (Claude's):** the start is also handed with first and third (MLB's lists hold first alone only); no throwing error on a ball held; one draw a chance.
+**Checks:** the nine old checksums came back with the levers off (`out/prove.txt`); `e1` in the plain copy `18f70575`, all checks passed; `c4`'s season files match the earlier steps'. Nothing in `js/` or `tools/tests` changed, so the game's own tests weren't run. No request refused by Savant; no names printed or saved. **Context at the end:** about 170,000 tokens, my estimate, counted generously: past the 150,000 line, which I noticed late, with round 1 already playing. Branch `claude/r24-07b2u13`.
+
+### 676a. Ruling on 676 (the steal's handed start and who goes): **accepted as a measure. The handed start stays as built. `e1` is not taken and `c4` stays the base. All five judged rows `e1` missed, and its three bent bins, come from one fault that was mine: my brief let the fit move a lever that already had a measure of its own. Round 2 goes from `c4` with that lever back on its measure. Two things are ruled besides: Savant's chances set the level of tries, and why MLB's runners are caught less often off left-handers is now measured, so that outside question isn't needed** (the architect, Dec 30, 2026)
+- **Merged** by squash; `state.md` conflicted and both sides were kept (675c to 676 each present once). Nothing under `js/`, `tools/tests` or the five docs came with it. **Replayed by me** in a fresh patched copy (`copy676.sh`): `e1` `18f70575`, `c4` `76e3a75d`, all checks passed.
+- **What the round showed, the measure first.** With starts handed at MLB's own rate per chance, the foot between tries of one catcher reads 3.38 for MLB's 3.39 (`c4` 4.42), the share of tries six feet or more behind falls from 9.3 to 3.9 of 100 (MLB 3.0), and early breaks land at MLB's rate by hand and by speed. **So the handed start is much of why MLB's foot is flat: 674a's reading holds on played seasons.**
+- **Why `e1` isn't an arm.** `STEAL.feet` (how much runners differ in their leads and jumps) was set in step 7b2u4 from a measure: MLB's runners differ by .93 ft at release beyond their speed, and .435 reads .93. The fit moved it to 1.142, about 2.4 ft, and cut the luck of one try to a quarter (`try.sd` .055). Good leaders then go from farther off: the lead's share of who tries 45 of 100 (MLB 16.6 (5.9)), the mean a foot too near second at the catch (55.00 for 55.94), and so more men caught at the same feet (8.0, 14.1, 19.6 for 4.4, 8.3, 15.9). **One fault, not eight rows.** *The gap was in my brief: it said "refit who goes" and didn't name the levers that are pinned.*
+- 🚩 **A pair that cancels, found by putting 661a beside 674a:** the luck of one try was raised in step 7b2u4 "until a foot is worth what MLB's is". MLB's foot is flat mostly because of handed starts, which we now have. **So `try.sd` (.196 s, about 3.5 ft at release) is too large in `c4` for the same reason the handed start was missing: it stood in for it.** On paper: MLB's ordinary tries spread 2.45 ft at release; less the runners' lasting .93 and the pitchers' lasting 1.12, the luck of one try is about 2.0 ft, so `try.sd` near .11 s. *A paper figure: an aim for the round to check, not an input.*
+- **Ruling 2 (the session's question): hold `STEAL.feet` at .435, its own measure, not at 673's .65** (.65 was a paper figure, never measured). The lead's `share` stays a judged row. `try.sd` gets its own aim: MLB's ordinary jump at release (sd 2.45 ft; 5th to 95th -3.9 -3.1 -1.7 -.1 +1.6 +3.4 +4.4).
+- **Ruling 3: Savant's chances set the level of tries of second with first alone** (like for like: the same pitches, the same tries). `e1`'s shape by speed is MLB's in all five bands and its level 10% high. **The total by plate appearance becomes a read, and it will come out short of MLB's.** That is right, not a miss: MLB's official tries are about 4,400 a season and Savant's lists of second and third hold about 3,370 (2,898 and 467; my count); the rest are kinds ours hasn't got or has few of (a runner caught breaking on a throw over, double steals, home). Today ours matches the total by trying second too often. *A total held up by a wrong mix, the owner's "errors that cancel".* Ours also has 138,000 chances a season for MLB's 143,000: read, not the steal's.
+- 🚩 **Ruling 4, and a measure of my own in place of an outside question** (`tools/lib/audit/r24arch/lefty.py`, `out/lefty.txt`; MLB's lists, 8,089 ordinary tries). **MLB's runners are caught 18.8 (.9) of 100 times off left-handers and 23.0 (.5) off right-handers, and nearly all of it is where the runner is when the catcher has the ball:** .59 ft nearer second off a left-hander (55.89 for 56.48; error .08), of which .27 ft is the start at release and .30 ft is ground covered while the pitch is in the air. **At the same feet to go, left less right is -.9 (.8): nothing.** Catchers' pop time (1.95, 1.95), exchange and arm are the same; they hold the ball 15.0 and 13.5 of 100. *So: a runner goes off a left-hander only with a start as good or better (MLB's gain on tries is 10.89 off either hand), and the left-hander's pitch takes a little longer to arrive.* Ours gains less on tries off left-handers (10.65) and catches 23.5: our left-hander's cost falls on the tries, where MLB's falls on who tries. **Round 2 fits the hand on feet to go at the catch by hand** (not on the two judged rows by hand). The owed outside question on left-handers is withdrawn.
+- **The catcher holding the ball** (13 to 15 of 100 ordinary tries) is not added in round 2: `c4` reads the men-caught bins right without it, which means our throws are about that much less sure than MLB's when made. *A pair that cancels, recorded; it stays in the queue with the throw home's holds (661d, 668a).*
+- **Left-handers' outs with `e1` (+3.5 errors):** partly made by the handed start itself (it goes six times as often against right-handers and is never caught, so the refit raises everyone's outs to hold the total). The hand's fit above is the mend.
+- **Told and got (mine):** 1 right twice (3.38; 3.85). 2 right as numbers (.055; 3.87), wrong as a cause: I meant the spread to narrow, and it moved into the leads. 3 wrong (two of five bands; all five once scaled). 4 wrong (three bins past two). 5 right (-.007 runs). **Two right, one half, two wrong.**
+- **What cancels in `e1`:** the session's four (too many caught near second against about right far away; the lead's weight against the jump's spread; a mean start .6 ft too far feeding big jumps; the total by two rulers), and the two above.
+- **New standing practices:** (1) **a brief that asks for a refit lists every lever that may move with the measure that pins it; a lever with a measure of its own doesn't move.** (2) When a missing thing is added, the lever that was raised to stand in for it is named and comes back down in the same step.
+- **Next for the steal: step 7b2u14, rounds 2 and 3 of the three** (brief `docs/overhaul/r24/07b2u14-steal-round-two.md`; report 678). No paper part. **It waits its turn:** the infield's part 1 (7b2f15, report 677) is dispatched now, one session at a time. Seeds 683 to 686 stay unplayed.
