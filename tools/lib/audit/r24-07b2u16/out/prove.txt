@@ -8,3 +8,5 @@ checksum a0fd223e all checks passed c2.json
 checksum 7387b0ea all checks passed a1.json
 checksum 4dcd8b96 all checks passed d1.json
 checksum d1552027 all checks passed e2.json
+checksum 7041e4ca all checks passed e3.json
+checksum 62c4d6dd all checks passed e3h.json
