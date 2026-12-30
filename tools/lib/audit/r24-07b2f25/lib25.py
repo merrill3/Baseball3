@@ -9,7 +9,7 @@ def legs(arm='t5'):   # ours() keeps rec666's rows in order; rec15's rows are th
     for i,n in LEG.items(): o[n]=a[:,i]
     o['h2f']=a[:,31]; o['lost']=a[:,32]; o['r']=np.hypot(o.x,o.z); return o
 def blur(o,share=.7,seed=9):   # p3b.py's way: the 15 ft squares, and an untracked play borrows a like one's place
-    q=o.reset_index(drop=True); r=np.random.default_rng(seed); n=len(q); F=lambda v,a:np.round((v-a)/15)*15+a+r.uniform(-7.5,7.5,n); trk=r.random(n)<share; X,Z=F(q.x,7),F(q.z,-6.5); q['px'],q['pz']=X,Z
+    q=o.reset_index(drop=True); r=np.random.default_rng(seed); n=len(q); F=lambda v,a:np.round((v-a)/15)*15+a+r.uniform(-7.5,7.5,n); trk=r.random(n)<share; X,Z=F(q.x.values,7),F(q.z.values,-6.5); q['px'],q['pz']=X,Z
     for _,g in q.groupby([q.man,q.hit,q.err,q.L,np.digitize(q.ev,[75,90])]):
         a,b=g.index[trk[g.index]],g.index[~trk[g.index]]
         if len(a) and len(b): c=r.choice(a,len(b)); q.loc[b,'px'],q.loc[b,'pz']=X[c],Z[c]

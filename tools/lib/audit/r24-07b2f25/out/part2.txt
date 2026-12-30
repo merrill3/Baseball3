@@ -1,0 +1,49 @@
+check, d 0: chance, played, by man {'first': '5.1 5.0', 'second': '13.0 13.0', 'third': '42.0 42.6', 'short': '22.8 22.8'} | no race at first tried, of 100 late balls {'first': '0.5', 'second': '0.4', 'third': '0.8', 'short': '0.2'} of 100 of our late hits {'first': '10', 'second': '3', 'third': '2', 'short': '1'}
+all bases
+  first                 MLB 9.5 ours 4.3 of 100 | d -0.23 s (years -0.23 -0.25 -0.22; error 0.04) | MLB balls 612; floor with any d 0.4
+  second                MLB 8.8 ours 15.4 of 100 | d 0.23 s (years 0.21 0.27 0.21; error 0.03) | MLB balls 3325; floor with any d 3.6
+  third                 MLB 49.2 ours 42.9 of 100 | d -0.08 s (years -0.07 -0.07 -0.09; error 0.02) | MLB balls 1328; floor with any d 2.5
+  short                 MLB 14.2 ours 23.1 of 100 | d 0.15 s (years 0.16 0.16 0.12; error 0.01) | MLB balls 2793; floor with any d 3.0
+bases empty
+  first                 MLB 11.3 ours 4.6 of 100 | d -0.24 s (years -0.18 -0.27 -0.28; error 0.05) | MLB balls 327; floor with any d 0.0
+  second                MLB 9.0 ours 14.7 of 100 | d 0.14 s (years 0.12 0.16 0.13; error 0.02) | MLB balls 1576; floor with any d 1.8
+  third                 MLB 52.2 ours 48.9 of 100 | d -0.04 s (years -0.01 -0.02 -0.09; error 0.02) | MLB balls 763; floor with any d 1.6
+  short                 MLB 15.9 ours 27.9 of 100 | d 0.14 s (years 0.16 0.14 0.12; error 0.01) | MLB balls 1265; floor with any d 1.9
+by exit speed
+  second under 60       MLB 11.2 ours 22.7 of 100 | d 0.21 s (years 0.19 0.22 0.25; error 0.03) | MLB balls 571; floor with any d 2.7
+  second 60             MLB 7.3 ours 14.5 of 100 | d 0.37 s (years 0.35 0.40 0.33; error 0.06) | MLB balls 1800; floor with any d 4.6
+  second 70             MLB 11.8 ours 13.5 of 100 | d 0.05 s (years 0.04 0.10 0.03; error 0.04) | MLB balls 655; floor with any d 2.6
+  second 80 up          MLB 6.7 ours 10.9 of 100 | d 0.26 s (years 0.44 0.56 0.11; error 0.16) | MLB balls 299; floor with any d 2.0
+  third under 60        MLB 47.1 ours 41.6 of 100 | d -0.07 s (years -0.05 -0.06 -0.10; error 0.02) | MLB balls 1161; floor with any d 2.5
+  third 60              MLB 63.5 ours 52.0 of 100 | d -0.13 s (years -0.21 -0.14 -0.05; error 0.05) | MLB balls 167; floor with any d 2.4
+  third 70              thin
+  third 80 up           thin
+  short under 60        MLB 19.7 ours 35.3 of 100 | d 0.18 s (years 0.22 0.17 0.17; error 0.02) | MLB balls 557; floor with any d 3.4
+  short 60              MLB 10.0 ours 19.2 of 100 | d 0.20 s (years 0.14 0.26 0.21; error 0.04) | MLB balls 1634; floor with any d 2.2
+  short 70              MLB 19.7 ours 22.4 of 100 | d 0.04 s (years 0.13 0.03 -0.03; error 0.04) | MLB balls 568; floor with any d 4.5
+  short 80 up           MLB 38.2 ours 23.5 of 100 | d -0.22 s (years 0.20 -0.21 -0.30; error 0.15) | MLB balls 34; floor with any d 6.4
+by feet from home
+  second under 75       thin
+  second 75             thin
+  second 90             MLB 40.0 ours 19.5 of 100 | d -0.30 s (years -0.30 -0.21 -0.30; error 0.01) | MLB balls 215; floor with any d 3.2
+  second 105            MLB 12.9 ours 13.4 of 100 | d 0.01 s (years 0.01 -0.01 0.05; error 0.03) | MLB balls 676; floor with any d 1.4
+  second 120            MLB 4.5 ours 12.4 of 100 | d 0.32 s (years 0.37 0.22 0.41; error 0.07) | MLB balls 1036; floor with any d 1.9
+  second 135 up         MLB 5.2 ours 18.0 of 100 | d nan s (years nan nan 1.45; error nan) | MLB balls 1398; floor with any d 6.1
+  third under 75        MLB 62.4 ours 50.7 of 100 | d -0.16 s (years -0.18 -0.15 -0.13; error 0.04) | MLB balls 383; floor with any d 2.6
+  third 75              MLB 54.5 ours 40.2 of 100 | d -0.20 s (years -0.16 -0.19 -0.24; error 0.03) | MLB balls 398; floor with any d 1.6
+  third 90              MLB 40.8 ours 38.2 of 100 | d -0.03 s (years -0.02 -0.03 -0.04; error 0.03) | MLB balls 382; floor with any d 3.1
+  third 105             MLB 24.8 ours 42.3 of 100 | d 0.23 s (years 0.23 0.30 0.16; error 0.05) | MLB balls 165; floor with any d 3.1
+  third 120             thin
+  third 135 up          thin
+  short under 75        thin
+  short 75              thin
+  short 90              MLB 42.9 ours 38.9 of 100 | d -0.04 s (years 0.03 0.05 -0.15; error 0.06) | MLB balls 196; floor with any d 4.9
+  short 105             MLB 21.7 ours 25.0 of 100 | d 0.04 s (years 0.02 0.03 0.06; error 0.02) | MLB balls 713; floor with any d 1.5
+  short 120             MLB 8.7 ours 17.8 of 100 | d 0.18 s (years 0.20 0.16 0.17; error 0.02) | MLB balls 1141; floor with any d 2.2
+  short 135 up          MLB 8.1 ours 25.2 of 100 | d 0.83 s (years 0.89 1.03 0.51; error 0.13) | MLB balls 743; floor with any d 5.0
+
+slope: hits of 100 by fast, middle, slow (cut 4.36 4.52), and the third's own middle seconds; MLB (error of fast less slow) | ours
+  first  12.2 8.8 3.3, less 8.8 (2.5), per .1 s 2.3; seconds 4.27 4.42 4.65 | 6.0 4.0 4.4, less 1.6 (1.5), per .1 s 0.4; seconds 4.27 4.43 4.64
+  second 13.3 8.0 4.9, less 8.3 (1.2), per .1 s 2.2; seconds 4.26 4.42 4.64 | 16.4 12.4 7.9, less 8.4 (1.4), per .1 s 2.4; seconds 4.27 4.43 4.62
+  third  49.8 48.1 40.0, less 9.8 (3.2), per .1 s 2.6; seconds 4.27 4.42 4.65 | 55.3 44.2 31.2, less 24.1 (2.8), per .1 s 7.4; seconds 4.28 4.44 4.60
+  short  25.6 12.3 6.5, less 19.1 (1.7), per .1 s 4.9; seconds 4.27 4.42 4.66 | 39.2 21.5 10.4, less 28.8 (1.8), per .1 s 8.9; seconds 4.28 4.44 4.60
