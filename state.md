@@ -37294,3 +37294,25 @@ Under 3 degrees holds 77 of 100 balls and 73 of 100 of the miss: it is spread ab
 - **Chosen after rows were seen (the session's, accepted as such):** (a) over the gap in its own rule; the 10, 8 and 6 ft cuts; the paper shape's 20%. None is an input.
 - **The whole spread:** MLB's feet off the base at release 18.5 19.3 20.7 22.3 24.2 26.5 28.5 (5th to 95th), ours 16.9 18.1 20.2 22.8 25.5 28.0 29.6; tails +9.7 in MLB (0 is a normal curve), 0 in ours.
 - **Next, one session at a time:** step 7b2f14, the ground ball's floor and race (report 675), while I read the runaways. Then the steal: who goes, and the jump's shape if the measure names its cause; the rule; the judged play the owner allowed.
+
+### 674b. What MLB's runaway starts are: **a gift every runner takes at the same rate per chance, not a runner's skill and not a pitcher's habit** (the architect's reading of MLB's lists, Dec 30, 2026; `tools/lib/audit/r24arch/runaway.py`, `runaway2.py`, `runaway3.py` and `out/`; counts only; the lists stay outside the repository)
+*8,478 tries of second, delayed steals out (the lists hold tries with first base alone occupied). Feet off the base at release, less the mean of 22.87.*
+- **Two things, not one.** The tail thins to 19 tries at +12 to +14 ft and then rises again: 29, 24, 23 tries at +14 to +20. **An early break** (12 ft or more: 121 tries, 1.43 of 100; 10th 50th 90th at +12.9 +17.1 +22.4 ft, so about 40 ft off first when the pitch leaves the hand; 31 to 41 ft to go at the catch; the catcher holds the ball 96 times in 100; none caught) and **a big jump** (6 to 12 ft: 268 tries, 3.16 of 100; caught under 1 in 100).
+- 🚩 **Per chance it is the same for every runner** (Savant's own count of chances to go to second, 428,000 with a sprint speed):
+
+| Runner's speed, ft/s | Of 1,000 chances: ordinary tries | Big jumps | Early breaks | Picked off |
+|---|---|---|---|---|
+| under 26 | 3.10 | .75 | .41 | .19 |
+| 26 to 27 | 7.46 | .61 | .31 | .45 |
+| 27 to 28 | 15.80 | .69 | .24 | 1.06 |
+| 28 to 29 | 28.90 | .56 | .24 | 1.11 |
+| 29 and up | 48.00 | .49 | .27 | 2.12 |
+
+  **Ordinary tries run 15 to 1 from the fastest to the slowest; big jumps and early breaks are level.** So of a slow runner's tries (under 27) 6.8 of 100 are early breaks and 12.8 big jumps; of the fastest's, .3 and .9. *That is also much of 673's "who goes" miss: MLB's slow runners mostly go when handed a start; ours go on ordinary jumps.*
+- **Not the pitcher's own:** pitcher-seasons with two or more runaways 14, chance 14.5 (sd 3.6). **Hardly the runner's:** runner-seasons with two or more 27, chance 18.7 (sd 4.0), which the level rate per chance explains (slow runners have few tries and many of them are these). **The hand matters:** early breaks 1.78 of 100 tries off right-handers, .30 off left; big jumps 3.66 and 1.58.
+- **Not the score** (early breaks of 100 tries: 1.0 to 1.8 from three behind to four ahead; 3.0 on 167 tries when four or more behind), not the year (1.55, 1.57, 1.16), hardly the outs (1.27, 1.39, 1.52).
+- **Survivorship, checked:** a failed early break would show as a pickoff, not on the catcher's list. Pickoffs rise with ordinary tries (.19 to 2.12 of 1,000 chances) and for the slowest are half the early breaks' rate, so few early breaks can be failing unseen. *The lists' count of earlier pickoff tries is 0 on every row: no use.*
+- **The catcher holds the ball** on 15.3 of 100 of the other tries: 10 to 13 of 100 when the runner is behind or at the mean, 21 at +2 ft, 36 at +4, 47 at +6, 62 at +8.
+- **Without the early breaks** the rest has sd 2.90 and is lopsided: 5th to 95th at -4.1 -3.3 -1.9 -.3 +1.5 +3.6 +5.1 ft from its own mean.
+- **What it is in a ballpark's words is not measured** (a pitcher who forgets the runner, on the side a right-hander can't see). The lever needs only what is measured: how often per chance by the pitcher's hand, how far, that every runner takes it, that the catcher holds the ball.
+- **Ruled:** the next steal step (7b2u13) is one candidate from `c4`: **the handed start** (per chance, by hand, the same for every runner, feet drawn from MLB's own tail) **and who goes on an ordinary jump**, fitted together on tries per chance by speed (the table above) and on the tight middle. Brief when the seat is free.

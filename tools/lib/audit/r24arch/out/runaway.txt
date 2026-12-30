@@ -1,0 +1,73 @@
+tries of second listed with feet off the base at release: 8651; delayed steals 173 left out; read 8478
+feet off the base at release: mean 22.87, sd 3.60
+RUNAWAYS (10 ft or more past the mean at release): 176, 2.08 of 100; caught 0; off right-handers 94 of 100 (all tries 76)
+THE TAIL, feet past the mean at release: tries, caught of 100, no throw of 100
+   -8 to  -6     63   42.9    6.3
+   -6 to  -4    516   47.7   10.3
+   -4 to  -2   1715   35.7   11.2
+   -2 to  +0   2596   22.0   11.7
+   +0 to  +2   1951   13.5   13.0
+   +2 to  +4    895    5.8   21.1
+   +4 to  +6    353    1.7   36.0
+   +6 to  +8    129    0.8   46.5
+   +8 to +10     84    0.0   61.9
+  +10 to +12     55    0.0   87.3
+  +12 to +14     19    0.0   94.7
+  +14 to +16     29    0.0   93.1
+  +16 to +18     24    0.0   95.8
+  +18 to +20     23    0.0   95.7
+  +20 to +22     10    0.0  100.0
+  +22 to +24      8    0.0  100.0
+  +24 to +26      3    0.0  100.0
+BY YEAR: tries of 100 | runaways of 100 runaways | runaways of 100 tries in the group
+  2024                    33.5 |  37.5 |  2.32   (2841 tries)
+  2025                    33.8 |  35.2 |  2.16   (2869 tries)
+  2026                    32.6 |  27.3 |  1.73   (2768 tries)
+BY THE PITCHER'S HAND: tries of 100 | runaways of 100 runaways | runaways of 100 tries in the group
+  L                       23.9 |   5.7 |  0.49   (2028 tries)
+  R                       76.1 |  94.3 |  2.57   (6450 tries)
+BY PICKOFF TRIES OR STEP-OFFS ALREADY USED ON THIS BATTER (the list's own count): tries of 100 | runaways of 100 runaways | runaways of 100 tries in the group
+  0                      100.0 | 100.0 |  2.08   (8478 tries)
+PITCHOUT: tries of 100 | runaways of 100 runaways | runaways of 100 tries in the group
+  0                       99.6 | 100.0 |  2.09   (8440 tries)
+THE CATCHER HELD THE BALL: tries of 100 | runaways of 100 runaways | runaways of 100 tries in the group
+  0                       83.5 |   6.8 |  0.17   (7080 tries)
+  1                       16.5 |  93.2 | 11.73   (1398 tries)
+THROW TYPE: tries of 100 | runaways of 100 runaways | runaways of 100 tries in the group
+  Ground                  23.1 |   1.1 |  0.10   (1956 tries)
+  Held                    16.5 |  93.2 | 11.73   (1398 tries)
+  On Fly                  59.4 |   5.1 |  0.18   (5038 tries)
+  Untracked                1.0 |   0.6 |  1.16   (86 tries)
+joined to an at-bat: 8478 of 8478
+A MAN ON THIRD AS THE AT-BAT BEGAN: tries of 100 | runaways of 100 runaways | runaways of 100 tries in the group
+  False                  100.0 | 100.0 |  2.08   (8477 tries)
+A MAN ON SECOND AS THE AT-BAT BEGAN (a double steal): tries of 100 | runaways of 100 runaways | runaways of 100 tries in the group
+  False                  100.0 | 100.0 |  2.08   (8476 tries)
+OUTS: tries of 100 | runaways of 100 runaways | runaways of 100 tries in the group
+  0                       24.4 |  21.0 |  1.79   (2065 tries)
+  1                       36.6 |  30.7 |  1.74   (3103 tries)
+  2                       39.0 |  48.3 |  2.57   (3310 tries)
+INNING: tries of 100 | runaways of 100 runaways | runaways of 100 tries in the group
+  1                       12.1 |  12.5 |  2.14   (1030 tries)
+  10                       0.7 |   0.6 |  1.69   (59 tries)
+  2                       11.7 |  11.9 |  2.11   (993 tries)
+  3                       13.0 |  12.5 |  2.00   (1099 tries)
+  4                       11.2 |   9.7 |  1.80   (947 tries)
+  5                       11.5 |  11.4 |  2.05   (975 tries)
+  6                       10.5 |   9.7 |  1.90   (894 tries)
+  7                       10.9 |  10.2 |  1.95   (923 tries)
+  8                       11.0 |  14.2 |  2.67   (935 tries)
+  9                        7.3 |   7.4 |  2.09   (623 tries)
+RUNNER'S SPRINT SPEED 10 25 50 75 90: runaways 25.7 26.5 27.4 28.3 28.8 | the rest 27.1 27.9 28.5 29.1 29.6
+PITCHER-SEASONS: 1826 of them; with 1 or more runaways 160 (chance 161); 2 or more 14 (chance 14.5, sd 3.6); 3 or more 1 (chance 1.3); the most 4 (chance 2.8)
+     half of all runaways come off 72 of them (tries against those: 7.3 of 100 tries)
+PITCHERS, three years: 970 of them; with 1 or more runaways 141 (chance 143); 2 or more 28 (chance 26.3, sd 4.6); 3 or more 5 (chance 5.3); the most 5 (chance 3.9)
+     half of all runaways come off 53 of them (tries against those: 13.1 of 100 tries)
+RUNNER-SEASONS: 1301 of them; with 1 or more runaways 144 (chance 155); 2 or more 27 (chance 18.7, sd 4.0); 3 or more 4 (chance 2.1); the most 4 (chance 3.1)
+     half of all runaways come off 56 of them (tries against those: 8.0 of 100 tries)
+RUNNERS, three years: 663 of them; with 1 or more runaways 116 (chance 132); 2 or more 37 (chance 32.6, sd 5.2); 3 or more 13 (chance 8.7); the most 5 (chance 4.5)
+     half of all runaways come off 33 of them (tries against those: 12.0 of 100 tries)
+CATCHER-SEASONS: 303 of them; with 1 or more runaways 110 (chance 119); 2 or more 44 (chance 40.7, sd 5.5); 3 or more 15 (chance 11.9); the most 5 (chance 4.6)
+     half of all runaways come off 33 of them (tries against those: 18.4 of 100 tries)
+the same pitcher next year (15 tries against in both, 13 pairs): r of the runaway share 0.67
+the other tries against the runaways' pitchers that season (5 or more): feet past the mean -0.09 (105 runaways); all pitcher-seasons -0.30, sd 1.44

@@ -1,0 +1,7 @@
+chances without a sprint speed, left out: 960
+by the runner's speed: chances | of 1,000 chances: tries, EARLY BREAKS (12 ft+), BIG JUMPS (6 to 12 ft), the other tries, picked off | caught of 100 tries
+  under 26     61672 |   4.25  0.405 (25)  0.746 (46)    3.10   0.19 |  17.2
+  26 to 27     96775 |   8.38  0.310 (30)  0.610 (59)    7.46   0.45 |  23.8
+  27 to 28    114782 |  16.74  0.244 (28)  0.688 (79)   15.80   1.06 |  24.1
+  28 to 29    110094 |  29.70  0.236 (26)  0.563 (62)   28.90   1.11 |  21.1
+  29 and up    44874 |  48.76  0.267 (12)  0.490 (22)   48.00   2.12 |  17.5
