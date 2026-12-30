@@ -1,0 +1,4 @@
+hb3  runs a team-game 4.171 (4.16 4.10 4.23 4.20) | hits of 1,000 at-bats 230.6
+shut runs a team-game 4.197 (4.19 4.21 4.20 4.19) | hits of 1,000 at-bats 230.1
+t1a  runs a team-game 4.345 (4.37 4.31 4.33 4.38) | hits of 1,000 at-bats 235.7
+t1b  runs a team-game 4.331 (4.32 4.32 4.30 4.38) | hits of 1,000 at-bats 236.5
