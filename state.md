@@ -37627,3 +37627,157 @@ The architect's line 1 has its own overturn: "if ours is at MLB's floor already,
 - **What cancels in `e1`:** the session's four (too many caught near second against about right far away; the lead's weight against the jump's spread; a mean start .6 ft too far feeding big jumps; the total by two rulers), and the two above.
 - **New standing practices:** (1) **a brief that asks for a refit lists every lever that may move with the measure that pins it; a lever with a measure of its own doesn't move.** (2) When a missing thing is added, the lever that was raised to stand in for it is named and comes back down in the same step.
 - **Next for the steal: step 7b2u14, rounds 2 and 3 of the three** (brief `docs/overhaul/r24/07b2u14-steal-round-two.md`; report 678). No paper part. **It waits its turn:** the infield's part 1 (7b2f15, report 677) is dispatched now, one session at a time. Seeds 683 to 686 stay unplayed.
+
+### 677. Step 7b2f15: a misplay that costs time (a part on a scratch copy; no verdict). **It works as a part. By who ended with the ball, which nothing was fitted on, the door-shut game goes from 16.3 outs over and 20.3 hits short of 1,000 low balls to +2.3 and -6.2. On hard balls that aren't chops the level of hits is MLB's at every infielder. The fall by the runner's own time is not: a second costs a runner 1.7 hits of 100 on hard balls (MLB 5.7). The four numbers can't mend that. `BALL.adapt` causes most of it: our infield makes up seven tenths of a runner's extra speed on every throw. In a second round with that number at 0 and the four refitted, the fall is 4.5, and it is MLB's at first, second, third and short** (Dec 30, 2026; `claude/r24-07b2f15`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; seeds 687 to 690 not played; two rounds of three; `tools/lib/audit/r24-07b2f15/`, told first in `plan.md`)
+*Low balls: launch under 10, no bunts, high parks out. MLB 2024 to 2026 from Savant, fetched again: 121,490 balls first touched by an infielder with the batter's season time to first known (2,897 left out). Ours about 197,000 low balls an arm. Errors are the larger of the count's and the years' (ours: seasons').*
+
+**The arms:** `hb3` today; `shut` the door shut; **`t1a` the part**; `t1k` the same with the hurry kept in a misplay (refitted); `t1b` the part with `BALL.adapt` 0 everywhere (refitted). *`t1b` moves a number the game has, so it is outside the brief: a reading for you.*
+
+### 1. The curve: hits of 100 by the batter's seconds to first
+Hard, not a chop. The last column is a line through all the balls: hits lost for each second slower.
+
+| | <4.15 | 4.15 | 4.25 | 4.35 | 4.45 | 4.55 | 4.65 | 4.8+ | All | A second |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MLB | 12.0 | 11.0 | 9.8 | 9.6 | 8.8 | 8.2 | 7.7 | 7.1 | 9.1 | -5.7 (.7) |
+| Today | 10.1 | 10.5 | 10.4 | 10.5 | 10.5 | 10.4 | 10.4 | 10.6 | 10.5 | +.1 (.6) |
+| Shut | 6.7 | 6.9 | 6.4 | 6.7 | 6.5 | 6.6 | 6.7 | 6.3 | 6.6 | -.1 (.5) |
+| **`t1a`** | 7.5 | 8.2 | 8.1 | 8.6 | 8.7 | 7.6 | 7.0 | 6.6 | 8.1 | **-1.7 (.5)** |
+| `t1b` | 8.9 | 9.1 | 8.8 | 8.6 | 8.2 | 7.9 | 6.3 | 5.5 | 8.2 | **-4.5 (.5)** |
+| `t1a` less MLB (error) | -4.4 (1.0) | -2.8 (.7) | -1.6 (.4) | -1.0 (.4) | .0 (.6) | -.6 (.5) | -.8 (.5) | -.5 (.7) | | |
+
+Today, shut and ours in general are read in 675's reading (c): of our balls that got by a glove, as many count as touched as MLB has (9.7 hits of 1,000). Readings (a) and (b) move today's and shut's level by about 2 and leave their fall flat (`out/curve-base.txt`).
+
+**By the man, hard, not a chop: all balls, and a second's worth**
+
+| | MLB | Today's level | `t1a` | `t1b` |
+|---|---|---|---|---|
+| First | 7.0, -2.5 (1.7) | 8.5 | 6.6, -1.0 (1.2) | 7.2, -2.3 (1.3) |
+| Second | 6.8, -3.5 (1.1) | 6.7 | 6.6, -.2 (.9) | 7.0, -3.7 (.9) |
+| Third | 9.8, -8.5 (1.6) | 11.1 | 9.1, -6.6 (1.3) | 9.0, -7.8 (1.3) |
+| Short | 9.5, -7.7 (1.2) | 8.3 | 9.9, -3.7 (1.0) | 9.5, -7.5 (1.0) |
+| The four, hits and errors | 10.7, -5.9 (.7) | | 10.8, -2.4 (.6) | 10.9, -4.6 (.6) |
+| Pitcher (not fitted) | 25.9 | 6.0 | 6.4, -.7 (2.0) | 6.5, +3.2 (1.8) |
+
+*Today's levels by man are 675's, in its reading (a); the rest are in (c).*
+
+**Not hard, and chops (the chops weren't fitted):**
+
+| | MLB | `t1a` | `t1b` |
+|---|---|---|---|
+| Soft, not a chop, the four | 6.6, -8.1 (.9) | 6.9, -3.5 (.9) | 6.9, -6.2 (.9) |
+| Hard chop | 5.7, -6.9 (.9) | 6.9, -4.8 (.9) | 7.0, -5.2 (.9) |
+| Soft chop | 11.8, -14.5 (1.0) | 10.4, -4.3 (.8) | 10.9, **-15.3 (.8)** |
+| Soft chop at third | 20.5, -25.1 (2.2) | 17.3, -17.0 (1.9) | 18.2, **-36.6 (1.9): too steep** |
+
+- **Errors on the hard balls,** all runners: MLB 2.2, `t1a` 2.5, `t1b` 2.5. A second: MLB -.7 (.4), `t1a` -.7 (.3), `t1b` +.2 (.3).
+- **The runners themselves match:** seconds to first by ball, 10th 50th 90th: MLB 4.23 4.43 4.73, ours 4.22 4.42 4.67.
+
+### 2. Who ended with it, of 1,000 low balls, less MLB (not fitted: the judge)
+
+| | Outs (1.5) | Hits (.8) | Through (1.4) |
+|---|---|---|---|
+| MLB | 736.0 | 61.3 | 202.7 |
+| Today | +15.5 | +.8 | -16.2 |
+| Shut | +16.3 | -20.3 | +4.1 |
+| **`t1a`** | **+2.3** | **-6.2** | **+4.1** |
+| `t1k` | +4.6 | -8.1 | +3.6 |
+| `t1b` | -1.4 | -4.9 | +6.4 |
+
+`t1a` by exit speed (outs, hits, through; errors 1.3, .4, .2 to 1.0): under 75 mph +3.2 -1.9 -1.3; 75 +.7 -1.5 +.8; 85 -.7 -1.0 +1.8; 95 -.7 -1.6 +2.3; 105 up -.3 -.3 +.7. **No speed stands out: what is left is spread evenly.**
+
+### 3. The numbers fitted
+| | `at` (chance at 90 mph) | `ev` (e to it, each 10 mph) | `time` (mean, s) | `err` (scorer) |
+|---|---|---|---|---|
+| **`t1a`** | .147 (x/÷ 1.14) | .324 (.034) | .98 (x/÷ 1.14) | .304 |
+| `t1k` | .111 | .305 | 1.32 | .310 |
+| `t1b` | .110 | .328 | 1.33 | .311 |
+
+- **The chance and the time trade almost one for one (-.97).** The time held at .7, 1.0, 1.4 s fits nearly as well; under .7 or over 2 it is worse. So don't read either alone.
+- **In play, `t1a`:** 20.4 of 100 hard balls picked up are misplayed, 8.4 soft; set 17.7, on the run 12.7, on a dive 38.1. Seconds lost .10 .67 2.21 (10th 50th 90th). Of 113 misplays in 1,000 low balls, 72 still end in an out, 30 a hit, 12 an error. Lost under .5 s: an out 91 times in 100; .5 to 1 s 75; 1 to 1.5 s 44; 1.5 to 2.5 s 14.
+- **Fit on paper, 64 cells' misfit:** no misplay 1,453, `t1k` 182, `t1a` 145, `t1b` 123. Sixty would be a perfect fit, so all are still off somewhere.
+
+**Two rules inside the part, neither a number:** (1) after a misplay the infield gets no hurry for the runner. `t1k` shows its worth: with the hurry kept a second is worth 1.0 on the four's hits, without it 1.7. (2) A misplay is an error only if a clean play would have had the batter; then `err` decides.
+
+### 4. 🚩 Why the fall is short: `BALL.adapt`
+`BALL.adapt` (.7, Session 20) takes seven tenths of a runner's edge off every throw to first. So a second of the runner's time was worth .3 s of margin. It was fitted so that infield hits by sprint speed came out right in a game where a knock-down was a hit whoever ran. With misplays that cost time, MLB's curve asks for none of it: on paper 145 at .7, 132 at .35, 123 at 0. Played at 0, every infielder's fall is within one error of MLB's.
+- **For it:** soft chops, not fitted, go from -4.3 to -15.3 a second (MLB -14.5).
+- **Against it:** soft chops at third overshoot (-36.6 for -25.1), balls through read +6.4, and its fastest runners still read about 3 short on hard balls. Only infield hits were read; speed's worth elsewhere (batting average by sprint speed) wasn't.
+
+### 5. The rest
+**Errors of 1,000 low balls:** MLB 17.2, today 17.2, shut 17.5, **`t1a` 16.9** (17.8 16.9 16.4 16.5), `t1b` 16.7. By man, MLB then `t1a`: pitcher 1.3 .7, first 2.2 1.1, second 2.6 **4.2**, third 5.8 **4.3**, short 5.2 6.6. *The total is right by second and short over, first, third and the pitcher under.*
+
+**Double plays, of 100 chances:** today 42.2 (.3), shut 42.4, **`t1a` 40.1** (40.1 39.9 39.5 40.9), `t1b` 40.8. The same misplay feeds them: 14.8 of 100 chances have one, and those turn 18.9 of 100 against 43.8 clean. Chances rise 2.5 of 100, so double plays fall 2.6 of 100 in number. *MLB's side wasn't read here.*
+
+**Runs a team a game:** today 4.17, shut 4.20, **`t1a` 4.35** (4.37 4.31 4.33 4.38), `t1b` 4.33. Hits of 1,000 at-bats 230.6, 230.1, 235.7, 236.5.
+
+**The clean clock** (no misplay, `hb3`; `shut` is the same within .02):
+
+| | Stop to release, s, 10th 50th 90th | Margin at first, s |
+|---|---|---|
+| Set, hard / soft | .53 .69 .86 / .60 .74 .90 | .98 1.47 2.28 / 1.37 1.92 2.32 |
+| Run, hard / soft | .59 .76 .97 / .71 .91 1.17 | .61 1.07 1.52 / .13 .73 1.30 |
+| Dive, hard / soft | 1.19 1.37 1.59 / 1.28 1.49 1.77 | -.35 .37 .97 / -1.05 -.18 .92 |
+
+**What a wrong clock does (refitted on paper).** If MLB's clean play is .1 s slower than ours: the chance goes .147 to .110 (a quarter less), the slope .32 to .42, the time .98 to 1.03 s, and the scorer .30 to .35. At .2 s slower: .069, .70, 1.04 s, .43. If .1 s quicker: .182, .28, .95 s, .28. **So each tenth moves the chance by a quarter and the time by .05 s at most.** The fit prefers our clock or a quicker one (142, 145, 151, 170 for -.1, 0, .1, .2). Weak evidence, but nothing here asks for a slower one.
+
+**667's 55 rows, read and not judged** (`out/rows-t1a.txt`; MLB and today as 667 printed them, moved by `t1a` less today as the balls fall, 675's way; errors are 667's x 1.2): **past three errors 30 of 55, today 32.** The sizes shrink, the count doesn't: the largest miss goes from 9.1 of 1,000 to 4.1 by feet, 5.3 to 4.1 by speed, 6.4 to 3.8 by man. What is left has a shape:
+
+| Less MLB, `t1a` (today) | 0-3 ft | 3-6 | 6-10 | 10-15 | 15-20 | 20+ |
+|---|---|---|---|---|---|---|
+| Outs, of 1,000 low balls | -1.5 (-.7) | -3.2 (-1.3) | -2.4 (-.6) | not past three | +3.8 (+8.6) | +4.1 (+7.0) |
+| Through | +2.1 (+1.4) | +2.2 (+1.6) | +3.6 (+1.3) | +1.9 (-2.6) | -3.8 (-8.7) | -1.8 (-9.1) |
+| Hits of 100 the infield ends with | +.1 (-.5) | -.1 (-.2) | -.4 (-.4) | -.6 (-.1) | **-1.4** (-.5) | **-2.3** (+.8) |
+
+- **Near a man's spot too few outs, far from it too many.** So the hits still missing are on balls far from the man.
+- **Hits of 100 the infield ends with, by the nearest man:** first **-2.1**, second -.4, third **-2.1**, short +.7 (errors .2). *So "MLB's level at every infielder" holds for hard balls that aren't chops, by who touched it first; with soft balls and chops in, first and third are short.*
+
+### What cancels
+0. **Outs in all (+2.3):** too few near a man's spot against too many past 15 ft.
+1. **`t1a`'s level on hard balls** (8.1 for 9.1): fast runners 3 to 4 short, slow ones near right.
+2. **Errors in all**, by man, as above.
+3. **The who-ended hits** (-6.2) hold the pitcher (6.4 of 100 for 25.9) and soft chops (10.4 for 11.8), offset by hard chops (6.9 for 5.7). These parts aren't built.
+4. **Reading (c):** the balls by the glove (2.4 of 100 hard ones) are hits whoever runs, so they flatten our fall. If MLB's are fewer or depend on the runner, ours is closer than it looks or farther; the table can't tell.
+5. **The chance and the time**, and the chance and our clock.
+
+### Told and got
+| Architect | |
+|---|---|
+| 1. The fall within 1.5 of MLB's 4.9 | **No:** .9 in `t1a` (3.4 in `t1b`, just inside) |
+| 2. Hits within 6; outs within 6 | **Hits no, by .2 (-6.2); outs yes (+2.3).** Not "12 or more short": the missing play is mostly a misplay's time |
+| 3. Chance 8 to 20 of 100 hard balls; the time's middle .6 to 1.6 s | **Half:** 20.4; .67 |
+| 4. Errors within 3 | **Yes:** -.3 |
+| 5. Double plays move under 2 | **No, by .1:** -2.1 against today |
+
+**Mine (plan.md):** (1) flat today and shut: right. (2) Chance 15 to 30: right; mean time 1.0 to 2.0: wrong by .02. (3) Slope over 0: right. (4) Fall within 1.5: wrong; third and short at both ends: wrong; first too high: wrong. (5) Hits and outs: right. (6) Through moves under 1: right. (7) Double plays fall 1 to 4: right. (8) Errors within 2, third short of them: right. (9) The chance moves 5 to 10 of 100 with the clock: **wrong, 25**. (10) Runs fall: **wrong, they rise .17**. Told for `t1a`, a fall of 3.0: wrong (.7). Told for `t1b`, a second 3.5 to 5.5, and hits within 3 of `t1a`'s: both right.
+
+### Chosen after rows were seen
+- After the paper fit, before any `t1` season: the no-hurry rule, and `t1k` to show it.
+- After round 1: all of `t1b`.
+- The curve is fitted in reading (c), set beforehand; (c) uses 675's 9.7, a total from the who-ended ruler, so the judge isn't wholly blind to the level.
+- The 55 rows' way of reading (below), because the usual one needed hours of fetching.
+
+### Not done, not measured
+- The third round wasn't used. `t1a`'s levels needed no correcting.
+- The liner knocked down in the air (1.4 of 1,000) always costs a time, by the same shape: not read apart.
+- The scoring of a long time lost: runners don't take an extra base beyond what the race gives them.
+- The game's own tests weren't run on the repository, since nothing in `js/` changed.
+
+**My advice:** take `t1a`'s misplay as built, and decide `BALL.adapt` next, before the pitcher and the soft chop: it moves the soft chop as much as a part would. Read speed's worth on all balls in play beside it.
+
+**Checks:** with the lever off the copy plays the original's games: `39096a04` (the working arm), `e0c87b0a` (`hb3`), `7aa3cff8` (no levers), all checks passed; the last two were also run on the copy before the patch. `t1a` plays `52ccb7ff`, all checks passed. `hb3` and `shut` replay 675's counts (197,001 and 197,080; the door 24.0) and its who-ended rows. MLB's curve comes out as `racecurve.txt`. Counts only; no names printed or saved.
+**Claude's defaults:** the exponential; the slope on exit speed; `ERR.hard` for a dive; the two rules in section 3; the errors' floor by years.
+**Context at the end:** about 155,000 tokens, my estimate, counted generously: past the line of 150,000 while the 55 rows were read. No round was started past it.
+
+### 677a. Ruling on 677 (a misplay that costs time): **accepted as a part. The misplay is taken as built (`t1a`'s form). What it showed is bigger than the part: once a misplay costs time, the game no longer needs the infield "making up seven tenths of a fast runner's edge" (`BALL.adapt`), a number set in Session 20 to stand in for exactly this. With it at 0 the runner's legs are worth what MLB's are at all four infielders. So `BALL.adapt` is refitted with the misplay, on its own MLB measure, in the part's third round, before the pitcher and the soft chop** (the architect, Dec 30, 2026)
+- **Merged** by squash, no conflict; marker search clean; `state.md` +140 lines, 677 present once; nothing under `js/`, `tools/tests` or the five docs. **Replayed by me** in a fresh copy (`copy13.sh`, `copy14.sh`, `copy15.sh`): `t1a` `52ccb7ff`, `t1b` `aeeb3cd8`, all checks passed.
+- **The measure first.** By who ended with the ball (nothing fitted on it), of 1,000 low balls less MLB: the door shut alone +16.3 outs, -20.3 hits; with the misplay **+2.3 outs, -6.2 hits, +4.1 through**, and no exit speed stands out. On hard balls that aren't chops the level of hits is MLB's at each of the four infielders (first 6.6 for 7.0, second 6.6 for 6.8, third 9.1 for 9.8, short 9.9 for 9.5).
+- **What `t1a` doesn't do:** a second of the runner's own time is worth 1.7 hits of 100 (MLB 5.7 (.7)). **The cause is found, not guessed:** `BALL.adapt` .7 gives back seven tenths of the runner's edge on every throw to first. Played at 0 with the four numbers refitted (`t1b`): 4.5 (.5); first -2.3 for -2.5, second -3.7 for -3.5, third -7.8 for -8.5, short -7.5 for -7.7. Soft chops, never fitted: -15.3 for MLB's -14.5 (`t1a` -4.3).
+- 🚩 **This is the same shape as 676a's find, on the other side of the diamond: a number raised long ago to stand in for a thing the game lacked.** DESIGN.md records why `adapt` is .7: without it infield hits rose 1.2 points of balls in play for each ft/s of speed, MLB .34. They rose too fast because every infield hit was a race after a clean pickup. MLB's are mostly misplays that cost time. *So `adapt` has an MLB measure of its own (infield hits by the runner's speed), and with the misplay in, that measure asks for about none of it.*
+- **Ruled: `BALL.adapt` is refitted, not set.** One number between 0 and .7, fitted with the misplay's four on MLB's curve by the batter's time (hard and soft balls that aren't chops, the four infielders) and checked on its first measure (infield hits of 100 balls in play by sprint speed, read again on 2024 to 2026). It is the third round of this part. *A number and how a mechanism works: Claude's default. DESIGN.md's line changes only when the infield is ported.*
+- **What must be read beside it, because `adapt` touches every throw to first:** double plays by the batter's speed against MLB's (the pivot man hurries by the same number); errors by the runner's time (MLB's rise for fast runners, -.7 (.4) a second; `t1a` -.7, `t1b` +.2: *a real hurry may live in the errors, not in the time*); hits on all low balls by speed.
+- **Not mended, and whose it is.** (1) Soft chops at third too steep at 0 (-36.6 for -25.1 (2.2)): part 4's, the quick play on slow balls. (2) The pitcher (6.4 of 100 hard balls for 25.9): part 3's. (3) 🚩 **The range's shape: too few outs within 10 ft of a man's spot (-1.5, -3.2, -2.4 of 1,000) and too many past 15 ft (+3.8, +4.1); 30 of the 55 rows are still past three errors (today 32), at about half the size.** No part planned in 675a mends that. **It gets a read after parts 3 and 4, and if it stands, one more part before any judged play** (my guess, not an input: the misplay's chance should go with how far the man had to go, not only with the ball's speed). *The judged play is not attempted on rows known to miss.*
+- **Runs 4.17 to 4.35 a team-game** (a read): balls through the infield rise by 20 of 1,000 low balls with the door shut, which mends today's 15 outs too many. Not tuned.
+- **Told and got (mine):** 1 wrong (.9 of 4.9; 3.4 in `t1b`). 2 half (outs +2.3 yes; hits -6.2, .2 outside). 3 half (20.4, just over; the time's middle .67 yes). 4 right (-.3). 5 wrong by .1 (-2.1). **One right, two half, two wrong.** *I expected the four numbers to carry the fall; I hadn't read what `adapt` does to a throw. The practice "read the whole function" was not kept.*
+- **What cancels:** the session's six (0 to 5), and: today's total of outs on low balls (+15.5) against the back door's hits; `adapt` against the missing misplay; errors' total right by second and short over, first, third and the pitcher under.
+- **The clean clock:** each tenth of a second it is wrong moves the misplay's chance by a quarter and its time by .05 s. The outside question on MLB's stop-to-release times stays owed; it sizes the chance, not the form.
+- **Next for the infield: step 7b2f16** (brief `docs/overhaul/r24/07b2f16-adapt-refit.md`; report 679), after the steal's turn. **Dispatched now: step 7b2u14, the steal's rounds 2 and 3 (report 678).** Seeds 687 to 690 stay unplayed.
