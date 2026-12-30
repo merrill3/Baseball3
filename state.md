@@ -40094,7 +40094,7 @@ No row is past two errors, so round 2 wasn't played.
 - **The spread:** the cells under 90 run from -5.7 (short, under 75, near the bag) to +16.2 (third, under 75, far). Near the bag second and short go no more often than MLB (-5.7 to +.8); the surplus at those two is mostly in the middle feet (+7.9 to +13.8).
 - **What your rule can't tell** (said in `plan.md` first). In the code the man throws to second whenever the runner's true time less his own true time is over a bar: .12 s for second, third, short and the catcher; .45 (spread .3) for first; 1.0 (spread .4) for the pitcher. So an easy race shows up as *going*, never as *winning*, and the race's half of the rule could hardly pass.
 - **MLB's count leaves out** throws to second scored a hit or an error, and looks at second that became a throw to first. Errors on the throw: .2 and .3 of 100.
-- 🚩 **First: 25.5 of 100 of MLB's double plays by the first baseman (25 23 29) name two men only: I read those as stepping on first, then throwing to second.** Ours can't make that play. They sit in his "went" (about 9 of 100 balls) and in 693's and 695's relay rows for first, so MLB goes to second first less than the table says.
+- 🚩 **First: 25.5 of 100 of MLB's double plays by the first baseman (25 23 29) name two men only: I read those as stepping on first, then throwing to second.** Ours can't make that play. They sit in his "went" (about 10 of 100 balls) and in 693's and 695's relay rows for first, so MLB goes to second first less than the table says.
 - **Pitcher: the other way.** Went 45.3 (49 43 44) 1.8, ours **27.6** 1.1; MLB wins 90.5 of 100, ours 100. **Catcher:** went 15.8 (16 21 10) 3.4 on 114 balls, ours **54.7** 3.5.
 
 #### Part 2. The race at second
