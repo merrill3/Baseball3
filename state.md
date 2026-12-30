@@ -37429,7 +37429,7 @@ Errors 17.2: fumbles 11.7, wild throws 5.5.
 | 4. Shut: through up 12 to 20, other hits up under 4 | **Half:** +20.3 (by season 16.9 18.2 22.8 23.4); hits +.2 |
 | 5. The pitcher under 15 | **Yes:** 6.0 (14.5 in (b)) |
 
-His 1 has its own overturn: "if ours is at MLB's floor already, the missing play is in the race". Today it is, by the wrong balls. Shut, it depends on the reading.
+The architect's line 1 has its own overturn: "if ours is at MLB's floor already, the missing play is in the race". Today it is, by the wrong balls. Shut, it depends on the reading.
 
 **Mine:** (1) wrong: over 5 with the door, over 3 without, and dives are in it. (2) Wrong: our floor without the door is flat by speed. (3) Without the door under 1: right; with it 1 to 3: wrong (.1 to .2). (4) Wrong: under 75 mph the race is short too. (5) Right: 0 of 2,239. (6) Third under 14: wrong; short within 3: right. (7) Pitcher under 10: right. (8) Half: through +20.3 for 14 to 20, hits right. (9) Wrong: 10.3 in (a), not 15 to 25.
 
