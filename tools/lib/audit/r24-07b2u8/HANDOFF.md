@@ -1,0 +1,10 @@
+# Hand-off from 7b2u8 (Dec 30, 2026): Hold, `adapt` and third's lead. Parts 1 to 3 done; **part 4 (the verdict's rule, the judged play) is NOT started**. The arm is `arms/c2.json`. Seeds 679 to 682 NOT played. Report: `state.md` 670
+Nothing under `/root/w` survives the machine; `pip install scipy pandas`.
+1. **Copies:** `sh copy670.sh /root/w/p670 /root/w/r670c` (hashes: `out/patched.txt`). Proof: `sh ../r24-07b2u7/prove669.sh /root/w/p670 ../r24-07b2u6/arms/a1.json ../r24-07b2u7/arms/b2.json`, then `sh ../r24-07b2u6/prove668.sh /root/w/p670 arms/c2.json`; checksums in `out/prove.txt` (`c2` is `a0fd223e`).
+2. **Savant** (names: outside the repository): `../r24-07b2u6/HANDOFF.md`, step 2.
+3. **Seasons, in the background, about 5 minutes each four:** `sh play670.sh /root/w/r668 /root/w/r670c ../r24-07b2u4/arms/who.json 675 676 677 678`, then `sh round.sh c2`. `out/c2-hashes.txt` must come back the same. Rows: `out/c2-read.txt`, Hold's last; `hold670.py` alone prints Hold's.
+4. **Part 4, to do:** `rule670.json` (the judged rows with MLB's value and error; the list to start from is 670's first table), how often a right model passes at K = 1 to 5 (`../r24-07b2u4/null662.py` is the shape: whole seasons less their arm's mean, so rows keep their ties), `judge670.sh play|read` as `../r24-07b2u4/judge662.sh`, proved end to end on 675 to 678. `read670.py` prints most rows for four seasons at once, not by season: the null needs them by season. Take its seasons from `who`, `b2` and `c2`, each less its own mean.
+5. **Another round, if ruled:** `python3 -u -W ignore fit670.py /root/w/r668 c2 c3 675 676 677 678` (75 s). Two rounds of six are used.
+## Traps
+- **`inputs()` in `game.js` hands a game only the names listed in `tune.js`.** A new hidden rating must be listed there or it is 0 for everybody, with no error. `c1` was played so: `lev('c1')` sets Hold to 0, and the gain and Hold rows in `out/c1-read.txt` are wrong.
+- `b2` has no `file.hz`: the emulator draws a z for each pitcher, so its ×2.26 row says nothing.
