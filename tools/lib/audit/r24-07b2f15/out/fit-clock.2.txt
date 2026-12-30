@@ -1,0 +1,10 @@
+shut: balls 89731; the fumble's chance over ERR.ground (the Hands' mean) 1.04; playSd 0.070
+fitted: at 0.0689 (x/ e^0.17) ev 0.695 (0.088) time 1.042 (x/ e^0.19) err 0.430; chance and time together -0.85
+  time held at 0.7: at 0.095 ev +0.773, misfit 172.6 (best 169.7)
+  time held at 1.0: at 0.071 ev +0.703, misfit 169.8 (best 169.7)
+  time held at 1.4: at 0.057 ev +0.664, misfit 171.0 (best 169.7)
+  time held at 2.0: at 0.047 ev +0.628, misfit 175.1 (best 169.7)
+  time held at 3.0: at 0.041 ev +0.603, misfit 180.8 (best 169.7)
+at 0.0689 ev 0.695 time 1.042 err 0.430 | clock +0.20 | misfit 169.7 over 64 cells (without a misplay 891.5) | misplays of 100 balls picked up: hard 14.4 soft 2.8; nobody out for them 3.6 of 100 balls
+errors of 100: MLB 2.25 (0.08) paper 2.25
+per second slower, hits and errors, a line through the eight bins: hard, all four MLB -5.9 paper -3.2 | soft MLB -8.7 paper -3.6 | hard first MLB -2.5 paper -2.9 | second MLB -4.1 paper -2.6 | third MLB -10.4 paper -5.6 | short MLB -9.5 paper -6.2

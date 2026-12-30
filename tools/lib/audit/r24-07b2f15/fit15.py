@@ -32,3 +32,5 @@ print('errors of 100: MLB %.2f (%.2f) paper %.2f'%(ME[0],ME[1],(e*n).sum()/n.sum
 if CK==0: 
     for g,nm in ((0,'first'),(1,'second'),(2,'third'),(3,'short')):
         for h in (0,1): k=np.arange(8)+16*g+8*h; print('  %-6s %s MLB %s | paper %s'%(nm,('hard','soft')[h],' '.join('%5.1f'%v for v in MC[k,0]),' '.join('%5.1f'%v for v in b[k])))
+B=np.bincount; mid=np.bincount(t.b.values,w*t.h2f.values,8)/B(t.b.values,w,8); q=lambda v,nn,h,k:np.polyfit(mid,[(v[idx]*nn[idx]).sum()/nn[idx].sum() for idx in ([c for c in range(64) if c%8==i and (c%16<8)==h and (k is None or c//16==k)] for i in range(8))],1,w=np.sqrt([nn[[c for c in range(64) if c%8==i and (c%16<8)==h and (k is None or c//16==k)]].sum() for i in range(8)]))[0]
+print('per second slower, hits and errors, a line through the eight bins: '+' | '.join('%s MLB %+.1f paper %+.1f'%(nm,q(MC[:,0],MC[:,2],h,k),q(b,n,h,k)) for nm,h,k in (('hard, all four',True,None),('soft',False,None),('hard first',True,0),('second',True,1),('third',True,2),('short',True,3))))

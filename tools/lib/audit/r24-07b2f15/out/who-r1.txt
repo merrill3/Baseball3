@@ -1,0 +1,68 @@
+who ended with it, of 1,000 low balls, less MLB (error): out, hit, through
+  hb3   <75    MLB  178.9  22.2   3.7 |  +4.9  -2.4  -2.5 (1.3 0.5 0.2)
+  hb3   75-85  MLB  137.5  10.4  11.4 |  +3.9  -1.5  -2.3 (1.2 0.3 0.3)
+  hb3   85-95  MLB  176.9  11.7  40.7 |  +3.9  +1.5  -5.3 (1.3 0.4 0.7)
+  hb3   95-105 MLB  190.8  13.3  98.6 |  +2.2  +3.1  -5.3 (1.3 0.4 1.0)
+  hb3   105+   MLB   51.9   3.7  48.2 |  +0.5  +0.2  -0.6 (0.7 0.2 0.7)
+  hb3   all    MLB  736.0  61.3 202.7 | +15.5  +0.8 -16.2 (1.5 0.8 1.4) | sum of the speeds +15.4 +0.9 -16.0 | by season, as they fall less hb3: +0.0 +0.0 +0.0 ; +0.0 +0.0 +0.0 ; +0.0 +0.0 +0.0 ; +0.0 +0.0 +0.0
+  shut  <75    MLB  178.9  22.2   3.7 |  +4.9  -3.7  -1.2 (1.3 0.5 0.2)
+  shut  75-85  MLB  137.5  10.4  11.4 |  +3.5  -4.7  +1.3 (1.2 0.3 0.4)
+  shut  85-95  MLB  176.9  11.7  40.7 |  +4.0  -5.2  +1.3 (1.3 0.3 0.7)
+  shut  95-105 MLB  190.8  13.3  98.6 |  +2.5  -5.2  +2.7 (1.3 0.4 1.0)
+  shut  105+   MLB   51.9   3.7  48.2 |  +0.8  -1.5  +0.8 (0.7 0.2 0.7)
+  shut  all    MLB  736.0  61.3 202.7 | +16.3 -20.3  +4.1 (1.5 0.8 1.4) | sum of the speeds +15.8 -20.2 +4.7 | by season, as they fall less hb3: +3.7 -20.6 +16.8 ; -0.6 -17.6 +18.2 ; +0.4 -23.2 +22.8 ; -0.3 -23.1 +23.4
+  t1a   <75    MLB  178.9  22.2   3.7 |  +3.2  -1.9  -1.3 (1.3 0.5 0.2)
+  t1a   75-85  MLB  137.5  10.4  11.4 |  +0.7  -1.5  +0.8 (1.2 0.3 0.4)
+  t1a   85-95  MLB  176.9  11.7  40.7 |  -0.7  -1.0  +1.8 (1.3 0.4 0.7)
+  t1a   95-105 MLB  190.8  13.3  98.6 |  -0.7  -1.6  +2.3 (1.3 0.4 1.0)
+  t1a   105+   MLB   51.9   3.7  48.2 |  -0.3  -0.3  +0.7 (0.7 0.2 0.7)
+  t1a   all    MLB  736.0  61.3 202.7 |  +2.3  -6.2  +4.1 (1.5 0.8 1.4) | sum of the speeds +2.2 -6.2 +4.3 | by season, as they fall less hb3: -11.9 -7.9 +19.9 ; -15.9 -5.5 +21.3 ; -12.1 -6.7 +18.8 ; -13.1 -8.0 +21.1
+  t1k   <75    MLB  178.9  22.2   3.7 |  +3.3  -2.2  -1.2 (1.3 0.5 0.2)
+  t1k   75-85  MLB  137.5  10.4  11.4 |  +1.5  -2.5  +1.0 (1.2 0.3 0.4)
+  t1k   85-95  MLB  176.9  11.7  40.7 |  +0.6  -1.4  +0.9 (1.3 0.4 0.7)
+  t1k   95-105 MLB  190.8  13.3  98.6 |  -1.1  -1.5  +2.6 (1.3 0.4 1.0)
+  t1k   105+   MLB   51.9   3.7  48.2 |  -0.1  -0.5  +0.8 (0.7 0.2 0.7)
+  t1k   all    MLB  736.0  61.3 202.7 |  +4.6  -8.1  +3.6 (1.5 0.8 1.4) | sum of the speeds +4.3 -8.1 +4.1 | by season, as they fall less hb3: -7.9 -11.1 +19.0 ; -15.0 -4.8 +19.8 ; -11.1 -10.9 +22.1 ; -9.6 -8.7 +18.3
+
+errors of 1,000 low balls (MLB: first touched by an infielder, over 154172 low balls)
+  MLB    17.2 | P 1.3 1B 2.2 2B 2.6 3B 5.8 SS 5.2 (as the balls fall)
+  hb3    17.2 | P 1.3 1B 2.2 2B 4.2 3B 4.0 SS 5.5 | wild throws 5.5 | by season 17.7 17.3 17.2 16.4
+  shut   17.5 | P 1.2 1B 2.0 2B 4.3 3B 4.1 SS 5.9 | wild throws 5.4 | by season 18.4 17.3 16.5 18.0
+  t1a    16.9 | P 0.7 1B 1.1 2B 4.2 3B 4.3 SS 6.6 | wild throws 5.0 | by season 17.8 16.9 16.4 16.5
+  t1k    16.6 | P 0.6 1B 1.3 2B 4.1 3B 4.1 SS 6.4 | wild throws 5.0 | by season 17.5 16.4 16.0 16.4
+
+double plays: chances (first taken, under two out, a low ball an infielder had), turned of 100 (error), by season | of them: no misplay, turned; a misplay, of 100 chances and turned
+  hb3   25983 | 42.2 (0.3) | 42.2 41.1 41.6 43.9 | 42.2 | 0.0 0.0
+  shut  26022 | 42.4 (0.3) | 42.7 42.0 41.5 43.3 | 42.4 | 0.0 0.0
+  t1a   26621 | 40.1 (0.3) | 40.1 39.9 39.5 40.9 | 43.8 | 14.8 18.9
+  t1k   26562 | 40.4 (0.3) | 40.3 39.7 40.0 41.9 | 43.7 | 11.3 15.3
+
+the clean clock (no misplay): plays to first; seconds from stop to release; margin at first; 10 50 90
+  hb3   set  hard  13.5 of 100 | 0.53 0.69 0.86 | 0.98 1.47 2.28
+  hb3   set  soft   5.1 of 100 | 0.60 0.74 0.90 | 1.37 1.92 2.32
+  hb3   run  hard  35.8 of 100 | 0.59 0.76 0.97 | 0.61 1.07 1.52
+  hb3   run  soft  40.8 of 100 | 0.71 0.91 1.17 | 0.13 0.73 1.30
+  hb3   dive hard   4.1 of 100 | 1.19 1.37 1.59 | -0.35 0.37 0.97
+  hb3   dive soft   0.6 of 100 | 1.28 1.49 1.77 | -1.05 -0.18 0.92
+  shut  set  hard  13.6 of 100 | 0.53 0.69 0.86 | 0.98 1.47 2.27
+  shut  set  soft   5.0 of 100 | 0.60 0.73 0.89 | 1.35 1.93 2.33
+  shut  run  hard  35.8 of 100 | 0.59 0.76 0.97 | 0.61 1.08 1.52
+  shut  run  soft  40.9 of 100 | 0.71 0.91 1.17 | 0.13 0.74 1.29
+  shut  dive hard   4.1 of 100 | 1.18 1.37 1.59 | -0.35 0.37 1.00
+  shut  dive soft   0.6 of 100 | 1.27 1.49 1.76 | -1.06 -0.16 0.92
+  t1a   set  hard  13.1 of 100 | 0.53 0.69 0.86 | 0.98 1.49 2.29
+  t1a   set  soft   5.7 of 100 | 0.60 0.74 0.90 | 1.37 1.92 2.32
+  t1a   run  hard  34.2 of 100 | 0.59 0.76 0.97 | 0.61 1.07 1.52
+  t1a   run  soft  43.5 of 100 | 0.70 0.91 1.17 | 0.13 0.73 1.30
+  t1a   dive hard   3.0 of 100 | 1.18 1.36 1.59 | -0.37 0.38 1.00
+  t1a   dive soft   0.6 of 100 | 1.29 1.49 1.73 | -0.97 -0.17 0.89
+  t1a misplays of 100 balls picked up: hard 20.4 soft 8.4; set 17.7 run 12.7 dive 38.1; seconds 10 50 90 0.10 0.67 2.21
+     what came of them, of 1,000 low balls: 113.4: hit 29.7, error 11.9, somebody out 71.7; by the seconds lost, out of 100: <.5 91 .5-1 75 1-1.5 44 1.5-2.5 14 2.5+ 0
+  t1k   set  hard  13.3 of 100 | 0.53 0.69 0.86 | 0.98 1.48 2.29
+  t1k   set  soft   5.6 of 100 | 0.60 0.74 0.90 | 1.38 1.94 2.32
+  t1k   run  hard  34.7 of 100 | 0.59 0.76 0.97 | 0.61 1.08 1.53
+  t1k   run  soft  42.6 of 100 | 0.71 0.91 1.17 | 0.13 0.73 1.30
+  t1k   dive hard   3.3 of 100 | 1.19 1.37 1.59 | -0.36 0.39 1.01
+  t1k   dive soft   0.6 of 100 | 1.27 1.50 1.77 | -1.01 -0.17 0.89
+  t1k misplays of 100 balls picked up: hard 15.2 soft 6.4; set 13.4 run 9.5 dive 28.5; seconds 10 50 90 0.14 0.91 3.00
+     what came of them, of 1,000 low balls: 85.0: hit 27.8, error 11.6, somebody out 45.7; by the seconds lost, out of 100: <.5 92 .5-1 74 1-1.5 43 1.5-2.5 14 2.5+ 0

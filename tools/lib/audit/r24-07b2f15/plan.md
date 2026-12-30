@@ -38,3 +38,8 @@ On a ball an infielder has reached, in place of the fumble (an error whoever run
 - **A misplayed ball gets no hurry for the runner.** `BALL.adapt` (.7) lets the infield make up seven tenths of a runner's extra speed at first, so a second of his time was worth .3 s of margin, and on paper no time lost could give MLB's fall. After a misplay he throws as fast as he can whoever runs. It's a rule, not a number. `t1k` keeps the hurry, to show what the rule does; both are played in round 1 with their own paper fits.
 - Round 1: `t1a` at .1469, ev .324, time .979, err .304; `t1k` at .1111, ev .305, time 1.324, err .310.
 - **Told for `t1a`:** hard, not a chop, first to short: hits' fall 3.0 (MLB 4.1), a fifth to a half of MLB's fall still missing at third (the fastest 5 to 7 of 100 short): 7 in 10.
+
+## Added after round 1's rows were read
+- `t1a`'s levels are MLB's by man; its fall is half or less of MLB's. The four numbers can't mend that (on paper a shorter time fits worse). The paper names one more thing: `BALL.adapt` on **clean** plays. At 0 the 64 cells' misfit goes from 145 to 123, and the falls come nearer at every man.
+- Round 2, `t1b`: `BALL.adapt` 0 everywhere, the four numbers refitted on paper (.110, .328, 1.325, .311). **Outside the brief's part: it moves a number the game has.** It is a reading for the architect, not the part; `t1a` stays the part.
+- **Told for `t1b`:** hard, no pitcher or catcher, hits and errors fall 3.5 to 5.5 of 100 a second (`t1a` 2.4, MLB 5.9): 6 in 10. Who ended: hits within 3 of `t1a`'s: 7 in 10.
