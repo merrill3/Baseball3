@@ -1,0 +1,4 @@
+400 drawn sets a line, eight seasons each; sd: between sets
+part off                           | row on outs (sd)  tenth | row on the chance (sd)  tenth | slope, sec a foot, ARITHMETIC | chance row less arithmetic | tries, caught | lasting share of distance
+as played                          |  4.40 (0.30) 10.44 |  4.41 (0.09) 10.42 | 106.8 0.0424  4.53 | -0.12 | 28993 22.6 | 0.26
+  the error of four seasons pooled, true: 0.42 and 0.44; of one season 0.92; an sd of four seasons over root 4, 10 25 50 75 90 of the sets: 0.21 0.31 0.41 0.55 0.67; sets where one four reads .80 or more: 3 of 100; .44 or less: 57; one of each: 4

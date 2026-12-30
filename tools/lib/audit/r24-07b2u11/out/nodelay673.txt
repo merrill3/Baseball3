@@ -1,0 +1,17 @@
+every try (8644): row 2.82 (0.58), tenth 10.17 (0.97), between tries 3.11 (0.10); sd of a try's distance 4.28 (ours 4.53)
+   Savant's seconds  tenth 10.2: width 0.218, a foot 3.46, between tries 3.20; MLB between tries -0.09; an error in the feet of 0.72 ft (sd) would do it
+   Savant's seconds  tenth 9.2: width 0.251, a foot 3.15, between tries 2.93; MLB between tries +0.18
+   Savant's seconds  tenth 11.1: width 0.189, a foot 3.75, between tries 3.46; MLB between tries -0.35; an error in the feet of 1.36 ft (sd) would do it
+   the curve's       tenth 10.2: width 0.196, a foot 4.01, between tries 3.69; MLB between tries -0.58; an error in the feet of 1.69 ft (sd) would do it
+   the curve's       tenth 9.2: width 0.231, a foot 3.66, between tries 3.39; MLB between tries -0.28; an error in the feet of 1.23 ft (sd) would do it
+   the curve's       tenth 11.1: width 0.167, a foot 4.35, between tries 3.98; MLB between tries -0.86; an error in the feet of 1.99 ft (sd) would do it
+no delayed steals (8471): row 2.86 (0.60), tenth 10.88 (1.01), between tries 3.39 (0.11); sd of a try's distance 4.00 (ours 4.53)
+   Savant's seconds  tenth 10.9: width 0.215, a foot 3.42, between tries 3.07; MLB between tries +0.33
+   Savant's seconds  tenth 9.9: width 0.245, a foot 3.14, between tries 2.83; MLB between tries +0.57
+   Savant's seconds  tenth 11.9: width 0.189, a foot 3.70, between tries 3.30; MLB between tries +0.09
+   the curve's       tenth 10.9: width 0.200, a foot 3.89, between tries 3.46; MLB between tries -0.07; an error in the feet of 0.57 ft (sd) would do it
+   the curve's       tenth 9.9: width 0.232, a foot 3.57, between tries 3.19; MLB between tries +0.21
+   the curve's       tenth 11.9: width 0.173, a foot 4.21, between tries 3.74; MLB between tries -0.35; an error in the feet of 1.22 ft (sd) would do it
+caught of 100 by feet from the side's mean: 
+  MLB, no delayed -8 0.0 (110) | -6 0.3 (303) | -4 4.4 (676) | -2 8.3 (1333) | +0 15.9 (2092) | +2 27.8 (2041) | +4 41.9 (1142) | +6 51.1 (415) | +8 46.5 (99)
+  ours            -8 0.7 (1058) | -6 1.5 (2134) | -4 4.3 (3304) | -2 8.6 (4359) | +0 16.4 (4969) | +2 26.6 (4572) | +4 39.2 (3672) | +6 54.7 (2274) | +8 68.5 (1080)

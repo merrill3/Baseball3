@@ -6,7 +6,7 @@ def chances():
     f='/root/w/ch673.pk'
     if os.path.exists(f): return pickle.load(open(f,'rb'))
     c=load(DD,'c4',ALL)[0]; c=c[(c.base==1)&~((c.b==3)&(c.s==2)&(c.outs<2))].reset_index(drop=True); c['g']=pd.factorize(c.c.astype(str)+'/'+c.y.astype(str))[0]; pickle.dump(c,open(f,'wb')); return c
-VAR={'as played':{}, 'seen 0':dict(seen=0.), 'seen all':dict(seen=.999), 'hold 0':dict(hold=0.), 'adapt 0':dict(adapt=0.), 'lead and jump spread 0':dict(feet=1e-6), 'flight the same':'fl', 'catchers dealt at random':'deal', 'catchers all alike in the pitchers they get and his try drawn blind to it':'blind'}
+VAR={'as played':{}} if os.environ.get('THIN') else {'as played':{}, 'seen 0':dict(seen=0.), 'seen all':dict(seen=.999), 'hold 0':dict(hold=0.), 'adapt 0':dict(adapt=0.), 'lead and jump spread 0':dict(feet=1e-6), 'flight the same':'fl', 'catchers dealt at random':'deal', 'catchers all alike in the pitchers they get and his try drawn blind to it':'blind'}
 def one(a):
     nm,seed0,n=a; c=chances(); ch=VAR[nm]; l=dict(copy.deepcopy(L0),**(ch if isinstance(ch,dict) else {})); rng=np.random.default_rng(7000+seed0)
     if ch=='fl': c['fl']=c.fl.mean(); c['dfl']=0.
@@ -16,7 +16,7 @@ def one(a):
         for y in np.unique(yy): i=np.flatnonzero(yy==y); new[i]=rng.permutation(fg[i])
         c['g']=new[u]
         for z in ('xfer','thr','thrT','cov'): c[z]=q[z].values[c.g.values]
-    e=E0.emu(c,l,1); w=np.clip(e['g0']*mult(l['when'],c,0),0,1)
+    e=E0.emu(c,l,1); w=np.clip(e['g0']*mult(l['when'],c,0)*float(os.environ.get('THIN',1)),0,1)
     if ch=='blind': w=w*0+w.mean()
     m=-norm.ppf(np.clip(e['pout'],1e-12,1-1e-12))*A; S=100*norm.pdf(m/A)/A; o=[]
     for r in range(n):
