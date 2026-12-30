@@ -1,5 +1,5 @@
 # 7b2u8: Hold's own rows, ours beside MLB's (663, or Savant's pitchers' tables read here with the same code). rows() is called by read670.py; alone: python3 -W ignore hold670.py DIR ARM SEED ..
-from emu670 import *
+from emu670 import *; from lib661 import pc,wcorr
 def mlb():
     p=tab('pit','2B'); L=tab('pit','2B','All-L')[['id','y']].assign(left=1.); p=p.merge(L,on=['id','y'],how='left').fillna({'left':0}); p['t']=p.n_sb+p.n_cs; r={}
     _,s,_,se=bn(p.t,p.n_init,np.column_stack([np.ones(len(p)),p.left])); r['spread']=(s,se[-1]); z={h:p[p.left==h] for h in (0,1)}

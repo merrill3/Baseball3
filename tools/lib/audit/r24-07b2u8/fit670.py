@@ -14,7 +14,7 @@ for b in C:         # a cell's target, as fit668.py: the emulated tries x MLB's 
 MLB={1:dict(out=21.7,tenth=10.7,gain=10.9,sdg=3.77,slow=1.6,dpop=.52,hold=.95,sf=5.4),2:dict(out=19.1,tenth=5.0,gain=15.65)}; AIM={}; SAY={}
 for b in C:         # played: outs of every kind of try (the coin in: nothing smoother has pickoffs and the rest), the catcher's tenth with the last coin taken out, the others as played
     k=t[t.base==b]; m=erows(C[b],E0[b],W0[b],b); O=B['out'][str(b)]; coin=100*k.pout.mean(); p=dict(out=O[0]-O[1]+coin,gain=k.gain.mean(),sdg=k.gain.std()); q=played(t,b,'pout'); p.update(tenth=q['tenth'][0],dpop=q['dpop'][0]); s=R.slow(k.groupby(['y','r']).agg(n=('out','size'),TG=('gain','mean'),v=('v','mean')).reset_index()); p['slow']=s[0]-s[2]
-        if b==1: g=k.gain.values; one=np.ones(len(k)); p['hold']=lasting(pitnum(k),g,one); th=thirds(k.v.values,one); p['sf']=100*(k.pout.values[th==0].mean()-k.pout.values[th==2].mean())
+    if b==1: g=k.gain.values; one=np.ones(len(k)); p['hold']=lasting(pitnum(k),g,one); th=thirds(k.v.values,one); p['sf']=100*(k.pout.values[th==0].mean()-k.pout.values[th==2].mean())
     AIM[b]={x:MLB[b][x]-p[x]+m[x] for x in MLB[b]}; print(' %s on %s: '%(n0[b],arm)+' | '.join('%s played %.2f, emulated %.2f, MLB %.2f'%(x,p[x],m[x],MLB[b][x]) for x in MLB[b])+' | outs with the coin %.1f, without it %.1f; tries %d'%(O[1],coin,len(k)),flush=True)
 if os.environ.get('ONLY'): sys.exit()
 new['path']=87.75
