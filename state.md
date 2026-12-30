@@ -39610,3 +39610,173 @@ All hits: 276.0 for 264.1 (264 266 263), **+11.9 (1.7)**. Largest first; rows ov
 - **What cancels:** the session's three. The first rules the order: **hits to the outfield +13.9 and the pitcher +4.7 against third -5.8 and first -4.3. Mending the direction alone would leave the corners too good; mending the corners alone would push all hits further over.**
 - **Ruled: next is paper again, three short measures that the next build needs (step 7b2f24, report 693):** the two rulers reconciled; how late the double play's relay is, in seconds; whether MLB's misplays go with the ball's time to the man (the hot corner) and not with exit speed alone. Brief `docs/overhaul/r24/07b2f24-rulers-relay-hot-corner.md`. Then one build for the men (the misplay's form by man, the relay), then the pass rule, then 687 to 690.
 - **Next:** step 7b2f24, dispatched now.
+
+### 693. Step 7b2f24: the two rulers reconciled; how late the double play's relay is; misplays and the ball's time to the man (paper only; no lever, no arm). **The rulers count different balls: 690's "hits, second" are balls nearest second's SPOT, the pitcher's among them; 692 counted as "his" MLB balls that went off a glove to the outfield. On a fair ruler second gives up 2.6 too many hits of 1,000 low balls, short 3.5, third 3.7 too few, first 1.4 too few. The relay is .25 s late from third, .12 from short, .05 from second. MLB's misplays do NOT go with the ball's time: third's are higher, and second's lower, at every time and every speed** (Dec 30, 2026; `claude/r24-07b2f24`; nothing in `js/` or `tools/tests`; `t5` `a75a19bb`, checksum came back before anything was read; seasons 631 to 634, spent; 687 to 690 and 561 to 566 not played; `tools/lib/audit/r24-07b2f24/`, told first in `plan.md`)
+
+*MLB 2024 to 2026, its years in brackets. Low balls: launch under 10, no bunts, high parks out (MLB 154,210; ours 198,564). Errors as (.5). Sizes are of 1,000 low balls unless said.*
+
+🚩 **For you to rule on**
+1. **Take the fair ruler below for the men, and correct two earlier lines.** 690's "hits on balls they had, +4.9 and +6.4" is wrong as worded: about half of each surplus is the pitcher's. 692's "+.2 and +2.2" is too kind: MLB's side held 8.8 hits of 1,000 that our side counts as through.
+2. **The misplay needs a number for each man, not a clock.** Neither time nor exit speed brings the four together.
+3. **The relay is mostly third's, and the turn's extra for a long feed is enough to hold it** (`BALL.two.wide`). *But taking it out would overshoot at first base (75 of 100 for MLB's 59) and leave short under (61 for 69).*
+4. **New, looked at after rows were seen: our infielders give up far too many hits on the latest fifth of balls** and third too few on quick ones. They cancel in every total by man.
+
+#### Part 1. The two rulers
+Hits, ours less MLB, one change a step:
+
+| step | first | second | third | short |
+|---|---|---|---|---|
+| 0. 692 as it was | -3.4 (.3) | +.1 (.3) | -6.0 (.6) | +2.0 (.8) |
+| 1. our launch cut at 9.5 (MLB's is in whole degrees) | -3.4 | +.2 | -5.8 | +2.2 |
+| **2. a ball off a glove that an outfielder ended with is through, as in ours** | -1.9 (.2) | **+2.7 (.4)** | -3.5 (.6) | **+4.7 (.7)** |
+| 3. sorted by the nearest spot, not who had it | -1.3 | +2.0 | -3.7 | +4.9 |
+| **4. the pitcher's and catcher's balls let in** | -1.6 (.3) | **+5.2 (.5)** | -3.5 (.6) | **+7.7 (.8)** |
+| 5. ours on MLB's mix (667's weights) | -1.1 (.3) | +4.9 (.4) | -3.6 (.6) | +5.7 (.7) |
+| 6. 690 as printed | -1.2 | +4.9 | -2.6 | +6.4 |
+
+- **They agree at step 5** (within 1.0 at every man; my rule was 1.5). By my rule the parting step is 4 (second and short together +6.0), with 2 close behind (+5.0). The scatter's weights move short by 2.0 and the others by .5 or less.
+- **Step 2:** Savant's fielder is the first to touch the ball. MLB has 8.8 such balls of 1,000 off the four (9.1 8.9 8.3): first 1.5, second 2.5, third 2.4, short 2.5. Ours gives them to the outfielder.
+- **Step 4:** nearest second's spot the pitcher gives up 2.7 hits in MLB, 5.7 in ours; nearest short's 2.9 and 5.6.
+- **The move from `hb3`** isn't the cause: read straight, `t5` gives the same. Of its rise over `hb3` near second (about 4.6) the pitcher is 4.0 and second 1.1; near short (6.6) the pitcher is 3.9 and short 3.2.
+- **Errors** were never in either row of hits.
+
+**The fair ruler, for the men.** *A ball is the man's who ended with it; off a glove to the outfield is through on both sides; ours on MLB's mix of speed, launch, side, first held, nearest man and feet.*
+
+| | outs: MLB, ours | hits: MLB, ours | errors: MLB, ours | hits and errors | hits of 100 he had: MLB (years), ours | errors of 100 |
+|---|---|---|---|---|---|---|
+| first | 115.9, 122.7, +6.8 (4.4) | 4.7, 3.3, **-1.4 (.3)** | 2.2, 1.4, -.8 (.2) | -2.2 (.4) | 3.9 (4.0 3.8 3.8), 2.6 | 1.8, 1.1 |
+| second | 191.9, 191.9, .0 (4.4) | 10.8, 13.4, **+2.6 (.3)** | 2.6, 4.3, +1.7 (.1) | **+4.3 (.3)** | 5.2 (5.2 5.3 5.2), 6.4 | 1.3, 2.0 |
+| third | 156.6, 151.4, -5.2 (4.7) | 19.8, 16.1, **-3.7 (.7)** | 5.8, 4.2, -1.6 (.3) | **-5.3 (.8)** | 10.9 (10.7 10.7 11.2), 9.4 | 3.2, 2.4 |
+| short | 192.6, 182.5, **-10.1 (3.0)** | 16.7, 20.2, **+3.5 (.7)** | 5.2, 6.2, +1.0 (.2) | **+4.5 (.8)** | 7.8 (8.1 7.6 7.7), 9.7 | 2.4, 3.0 |
+
+- **Read the rates, not the outs:** how many balls each man had swings by 4 to 5 from year to year in MLB. *Outs here are balls that ended in an out; a double play is one.*
+- The pitcher on it: hits 13.2 for 8.7, errors .4 for 1.3, had 70.8 for 66.7. The catcher had 10.1 for 5.8.
+
+**Outs within 10 ft of the spots** (ours less MLB; MLB outs 354.7):
+
+| feet | the four | pitcher and catcher | all | hits: the four | hits: pitcher, catcher | through |
+|---|---|---|---|---|---|---|
+| 0 to 3 | -2.8 (1.0) | +.5 | -2.3 (.9) | +1.1 | +.3 | +.9 |
+| 3 to 6 | -2.9 (.9) | +.3 | -2.6 (.9) | +1.0 | +.3 | +1.7 |
+| 6 to 10 | -1.3 (1.1) | +.4 | -.9 (1.2) | +.3 | +.7 | +.5 |
+| **within 10** | **-7.0 (1.9)** | +1.2 (.3) | **-5.9 (1.8)** | +2.4 (.6) | +1.3 (.2) | +3.1 (.8) |
+
+- **So 681a's -9 mostly stands, and it is the four's:** -7.0, by man first +2.6 (3.2), second -2.8 (2.4), third -3.0 (2.7), short -3.9 (1.5). *No single man but short is past two errors.*
+- *Weak spot:* I rebuilt 667's ruler from the lists at hand; its own joined tables take hours to fetch. Checked on `hb3`, whose rows 667 printed: hits within .4 at every man; outs within .8 at first and second, 1.5 and 1.8 high at third and short; by feet from +.1 to +1.9 where 667a said within 1.3. My -5.9 and 690's -9.4 differ by that much.
+
+#### Part 2. How late the relay is
+Balls the four had, first only taken, under two outs, out made at second (MLB 9,097; ours 12,755).
+
+| | turned of 100: MLB | ours | batter's seconds at which half are turned: MLB, ours | A. midpoints apart | width, 10 to 90: MLB, ours | **B. seconds to take off ours** (by MLB year) |
+|---|---|---|---|---|---|---|
+| all four | 62.5 (62 63 63) | 50.2 | 4.29, 4.43 | .14 (.01) | 1.32, 1.48 | **.13 (.01)** (.12 .14 .14) |
+| first | 59.1 (56 61 60) | 43.9 | 4.29, 4.44 | .15 (.03) | 1.56, .97 | .11 (.02) (.09 .12 .11) |
+| second | 59.7 (60 59 60) | 53.1 | 4.32, 4.37 | .05 (.02) | 1.17, 1.49 | .05 (.02) (.05 .04 .07) |
+| **third** | 59.4 (58 61 60) | **38.2** | 4.35, 4.66 | .31 (.03) | 1.39, 1.74 | **.25 (.02)** (.23 .27 .26) |
+| short | 68.9 (69 69 68) | 57.7 | 4.21, 4.35 | .14 (.02) | 1.30, 1.25 | **.12 (.01)** (.12 .13 .12) |
+
+*B runs each of our plays through the game's own chance; I trust it over A where a midpoint is at the edge of the batters (10 50 90: MLB 4.23 4.44 4.73, ours 4.23 4.43 4.66).*
+
+| B by exit speed | under 75 | 75 to 90 | 90 up |
+|---|---|---|---|
+| third | .31 (.03) | .21 (.03) | .15 (.03) |
+| short | .18 (.03) | .16 (.03) | .09 (.02) |
+| second | .13 (.04) | .07 (.03) | .01 (.02) |
+| first | .09 (.04) | .09 (.03) | .09 (.04) |
+
+Turned of 100 by the batter's seconds (MLB, ours), under 4.15, then .1 a band to 4.75 up:
+- all four: 35 32, 43 34, 51 41, 57 47, 67 52, 74 62, 78 72, 86 81
+- third: 19 35, 38 26, 47 29, 51 34, 66 35, 69 49, 72 50, 81 70
+- short: 36 31, 49 34, 61 48, 62 54, 72 61, 80 70, 80 79, 91 84
+
+**Our legs, seconds, 10 50 90** (from the code, `groundBall` read whole; no MLB beside them: no published turn time turned up in the saved outside answers)
+
+| | stop | stop to feed | feed's flight | turn, catch to release | throw | at first | the batter |
+|---|---|---|---|---|---|---|---|
+| first | .80 1.10 1.55 | .35 .41 .47 | .78 .88 .97 | .70 **1.11** 1.48 | .83 .87 .94 | 3.91 4.43 4.95 | 4.18 4.35 4.62 |
+| second | 1.25 1.65 2.07 | .34 .44 .55 | .33 .49 .69 | .36 **.76** 1.16 | .83 .88 .95 | 3.76 4.36 4.98 | 4.21 4.40 4.65 |
+| **third** | 1.10 1.45 1.85 | .47 .54 .65 | .54 .69 .82 | .57 **.99** 1.40 | .86 .93 .98 | 4.03 4.62 5.24 | 4.25 4.45 4.68 |
+| short | 1.26 1.60 2.00 | .41 .50 .61 | .30 .43 .58 | .35 **.75** 1.14 | .86 .93 .98 | 3.73 4.33 4.94 | 4.25 4.44 4.67 |
+
+- **Only the turn has room for .25 s.** It is also the only leg longer from third than from short by about the size of the gap (.24). The code makes it so: `two.wide` adds .0091 s a foot for a feed past 40 ft, a median of **.28 s** on third's 71 ft and nothing on short's 40.
+- **Counted, not fitted.** Turned of 100 with one thing changed (third, short, second, first; MLB 59.3 69.0 59.7 59.1; as worked out 38.5 58.7 53.8 45.2):
+  - that extra out: **59.6, 61.4, 56.8, 75.2**
+  - every turn .1 quicker: 46.2, 65.8, 60.8, 53.7
+  - no seconds lost to a misplay: 40.0, 60.5, 55.6, 46.8
+- So a gentler `wide` fits third and is too much at first; short's .12 is still open. *Whether it is the turn, the feed or the stop there isn't measured.*
+- The turn's own spread is .30 to .32 s of the .5 on the whole race. MLB's width is close to ours, so the spread isn't at fault.
+- The man at second is rarely late: the throw waits for him on 5 of 100 (second's feeds 11, short's 7). At first, none.
+
+#### Part 3. Misplays and the ball's time
+**By your rule: no.** Errors alone, of 100 balls had, by the ball's seconds to the man (MLB's fifths):
+
+| seconds | first: MLB, ours | second | third | short | furthest from the four's mean, in errors |
+|---|---|---|---|---|---|
+| under 1.35 | 1.9 (.3), 1.3 | 1.5 (.2), 1.8 | 3.3 (.2), 2.5 | 2.2 (.2), 2.4 | 4.9 |
+| 1.35 | 2.2 (.2), 1.2 | 1.4 (.2), 2.2 | 3.5 (.2), 2.5 | 2.5 (.3), 3.4 | 6.5 |
+| 1.61 | 1.9 (.2), 1.0 | 1.1 (.1), 2.2 | 3.2 (.2), 2.7 | 2.6 (.2), 3.2 | 8.0 |
+| 1.83 | 1.2 (.2), .7 | 1.3 (.1), 2.4 | 3.1 (.4), 2.2 | 2.5 (.2), 3.0 | 5.4 |
+| 2.09 up | 1.4 (.3), .9 | 1.2 (.1), 1.8 | 2.4 (.3), 1.1 | 2.1 (.2), 2.2 | 5.1 |
+
+| exit speed | first | second | third | short | furthest |
+|---|---|---|---|---|---|
+| under 70 | 1.5 (.3), .6 | 1.2 (.2), 1.3 | 2.5 (.3), 1.7 | 2.0 (.2), 1.9 | 3.1 |
+| 70 | 1.5 (.2), .7 | 1.0 (.2), 1.5 | 2.8 (.2), 2.1 | 2.4 (.3), 2.4 | 5.2 |
+| 80 | 1.9 (.2), 1.2 | 1.1 (.1), 2.1 | 3.2 (.4), 2.5 | 2.3 (.4), 2.7 | 8.0 |
+| 90 | 2.2 (.2), 1.4 | 1.4 (.1), 2.3 | 4.0 (.2), 3.1 | 2.5 (.2), 3.2 | 9.1 |
+| 100 up | 1.7 (.3), 1.9 | 1.4 (.1), 2.5 | 3.2 (.4), 2.7 | 2.5 (.2), 3.4 | 5.7 |
+
+- **No band agrees, by time or by speed** (0 of 5 each; on hits and errors 0 of 5 each too).
+- **Holding time and speed together changes nothing.** Third less short: +.77 errors of 100 as it falls, +.71 at the same time, +.87 at the same speed, +.93 (.15) at both. Second less short: -1.13, -1.12, -1.13, -1.13 (.11).
+- MLB's errors barely move with either: the four's mean is 2.2 on the quickest fifth and 1.8 on the slowest. **Man by man the levels are about 1.7, 1.3, 3.1, 2.4.** *Why third is worse at the same time and speed isn't measured (longer throws are a guess).*
+
+**Hits and errors of 100 had, by seconds** (MLB, ours):
+
+| seconds | first | second | third | short |
+|---|---|---|---|---|
+| under 1.35 | 6.4 (.3), 3.5 | 5.5 (.4), 5.7 | **11.0 (.3), 6.5** | 8.9 (.5), 7.7 |
+| 1.35 | 5.3 (.4), 3.5 | 5.3 (.3), 6.6 | **10.8 (.4), 7.1** | 9.4 (.6), 9.4 |
+| 1.61 | 4.7 (.5), 2.8 | 5.6 (.3), 7.0 | 12.0 (.4), 8.3 | 9.4 (.6), 10.4 |
+| 1.83 | 4.3 (.4), 2.7 | 6.8 (.3), 8.5 | 16.1 (.6), 11.7 | 10.4 (.3), 12.6 |
+| **2.09 up** | 7.1 (.6), 7.3 | 8.1 (.3), **20.6** | 27.4 (1.0), **58.8** | 12.0 (.5), **32.5** |
+| ... ours blurred as MLB's *(after)* | 5.8 | 18.4 | 40.4 | 26.7 |
+
+*By exit speed (MLB, ours):* under 70: 6.5 3.3, 9.4 13.2, 26.0 22.4, 13.5 21.8. 70: 4.5 2.7, 6.6 8.6, 12.5 9.4, 10.5 11.9. 80: 4.9 3.1, 6.5 8.3, 10.5 8.0, 9.8 11.0. 90: 5.7 4.3, 5.9 8.2, 10.6 9.2, 9.7 11.7. 100 up: 7.6 5.0, 6.0 8.7, 10.8 8.3, 9.6 11.6.
+
+**Hits of 100, by fast, middle, slow batters inside a time band** (thirds cut at 4.36 and 4.52 s):
+
+| | MLB | ours | ours with no misplay |
+|---|---|---|---|
+| third, under 1.35 | 9.8 8.1 5.9 | 4.1 4.5 3.5 | .3 .1 .0 |
+| third, 1.61 | 12.3 9.1 6.5 | 7.3 5.3 4.1 | 3.0 2.1 1.2 |
+| third, 2.09 up | 32.5 26.1 18.9 | **77.4 60.2 37.3** | 76.1 59.2 36.1 |
+| short, under 1.35 | 6.9 7.0 6.3 | 5.9 5.4 4.8 | .1 .1 .2 |
+| short, 1.61 | 9.0 7.2 4.5 | 8.3 6.7 5.9 | 3.5 2.2 1.7 |
+| short, 2.09 up | 16.5 9.0 5.4 | **44.5 29.0 15.9** | 41.5 25.7 13.2 |
+| second, under 1.35 | 4.8 4.3 2.9 | 4.1 3.7 2.2 | .0 .0 .0 |
+| second, 1.61 | 4.9 4.5 4.1 | 4.7 4.0 3.8 | .5 .4 .1 |
+| second, 2.09 up | 9.0 6.7 4.8 | **22.4 17.1 13.1** | 18.4 12.1 9.7 |
+
+- **Quick balls:** all our hits there are misplays; MLB's third gives up about twice ours, and more to fast batters. That is where third's missing hits are.
+- **Late balls:** ours are beaten throws, not misplays. The race is lost far too often once the ball takes 2.1 s.
+- *Weak spots:* MLB's seconds aren't measured. They are its tracked place (15 ft squares) turned to seconds by OUR ball at that speed, launch and distance; on our own plays the map is within .1 s (10 to 90: -.10 to .12). Three of ten MLB plays have no tracked place and borrow a like play's; on tracked plays alone the order of the men is the same in every band. The blur explains about half of third's gap on late balls, and under a third of short's and second's.
+
+#### What cancels
+1. Third: too few hits on quick balls against too many on late ones. **Raising third's misplay alone would hide the late ones; mending the late race alone would take third further under.**
+2. The pitcher's surplus sat inside second's and short's rows in 681 and 690.
+3. Second and short: too many errors and too many late hits, with about the right hits on quick balls.
+4. First and third too good (-2.2, -5.3), second and short too poor (+4.3, +4.5): the four together are +1.3 hits and errors.
+5. The turn's long-feed extra is too much for third and hides that first's turns would otherwise be far too many.
+
+#### Told and got
+- **Yours:** (1) **Mostly wrong.** They part at whose ball it is, not at the weights; second's surplus is under 3 (2.6), short's isn't (3.5). (2) **Half:** third .25 is inside .15 to .35, short .12 isn't, and they aren't alike. (3) **Wrong.**
+- **Mine:** (1) Half: whose ball it is, yes; but the weights moved short 2.0, past my 1.5. (2) Right (2.6, 3.5, -3.7). (3) Right (-7.0). (4) Half: third .25, later than short; short under .2. (5) Right at third, not shown at short. (6) Right. *Four right, two half.*
+
+#### Chosen by me, or after rows were seen (Claude's defaults)
+- **Before:** the steps and their order; the fair ruler; A and B; errors alone for the verdict on misplays; our ball's map for MLB's seconds.
+- **After:** in part 1 our places were first left exact while MLB's sit on 15 ft squares, and through balls used written places. That gave outs within 10 ft of +14.9, and 5 to 6 too few through in each band. I put both sides on the squares and used the lists' places for through balls, as 667 did, then checked on `hb3`. *The hits by man moved by .4 at most; the outs by feet changed sign, so they rest on this mend.* The first run is `out/p1-first.txt`.
+- **After:** the turn with its long-feed extra out; ours blurred as MLB's (`p3b.py`); the table of time and speed held together was planned as extra, not part of the rule.
+- **Not done:** I set no floor for each leg, as my plan said I would; the turn is named by its size and by the count above. Which leg holds short's .12. Why third misplays more. The late balls' race by leg.
+- My own estimate of context is about 70,000 tokens; the harness's is likely about twice that.
+
+**My advice, in order:** one misplay level for each man (MLB's 1.7, 1.3, 3.1, 2.4 errors of 100 as the check), nearly flat in speed; the turn's long-feed extra by who feeds; and, **before either is judged, look at why the throw loses on balls that take over 2.1 s**, since that race is the larger fault and cancels against third's misplays.
