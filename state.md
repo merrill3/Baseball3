@@ -37511,3 +37511,10 @@ The architect's line 1 has its own overturn: "if ours is at MLB's floor already,
 - **What cancels in ours (to be mended together, never one alone):** a start back that is the same .55 s for every liner, against a way back that is .5 s slow: right in the season's total (188 for 190), wrong cell by cell.
 - **Its place in the queue is unchanged:** the doubled-off step (both sides at once) comes after the steal and the infield's parts. Its brief will hold: part 1 the mark's completeness; the way back anchored to the running splits, not fitted; braking as physics; then the start back as a read, fitted on the cells by time in the air and by the man.
 - Outside question 21 (where a wild throw ends) is sent to the owner next.
+
+### 675d. Outside answer 21 (where a wild throw ends) saved and tested (the architect, Dec 30, 2026)
+- Saved whole (`docs/overhaul/r24/gemini/answers/2026-12-30-0247-1.md`, from the transcript), listed; the short form and my tests are in `docs/overhaul/r24/gemini/wild-throw-where-it-ends.md`.
+- **Half holds:** MLB's "wild throws rise as the cube of the throw's length" is what a spread growing straight with length gives only where misses are a fifth of throws; at the rarity of wild throws it would be the 7th to 11th power. So the cube fits off-target throws of which a steady share are lost: a throw's place at the bag, then a first baseman who saves most. That is a form for the errors' step, not an input.
+- **Not read from the source:** Savant's first-base receiving table (on target 81 of 100 throws; 94.5 of 100 outs in all). To be fetched by the step that uses it.
+- **Its arithmetic on our runs after an error is worth keeping:** MLB .82 of a run for each error that loses an out, ours .65; and 255 errors missing. Both are in the queue's step 7b2y3 (drops in the air, errors on hits) and the parked errors' arm.
+- **Next outside question, sent to the owner: 28, what a handed start is** (the steal's early breaks: a problem with no known cause, by the owner's rule). The build doesn't wait for it.
