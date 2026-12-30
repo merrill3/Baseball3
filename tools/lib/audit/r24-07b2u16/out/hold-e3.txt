@@ -1,0 +1,5 @@
+THE SAME TRIES, TWO ESTIMATORS
+  e3, all tries                        tries  25721 | noise() 0.66 (jackknife 0.07), one try 4.21 | by moments 1.05
+  e3, handed starts out                tries  24384 | noise() 1.18 (jackknife 0.03), one try 1.99 | by moments 1.16
+  MLB's season tables (the .94): noise() 0.94, pitcher-seasons redrawn: sd 0.12
+  e3, pitcher-seasons redrawn: sd 0.09

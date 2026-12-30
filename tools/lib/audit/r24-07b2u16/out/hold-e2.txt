@@ -1,0 +1,15 @@
+THE SAME TRIES, TWO ESTIMATORS
+  e2, all tries                        tries  25182 | noise() 0.58 (jackknife 0.10), one try 4.24 | by moments 1.02
+  e2, handed starts out                tries  23872 | noise() 1.13 (jackknife 0.04), one try 2.05 | by moments 1.11
+  MLB's season tables (the .94): noise() 0.94, pitcher-seasons redrawn: sd 0.12
+  e2, pitcher-seasons redrawn: sd 0.10
+FEET AT RELEASE, by moments (the lists carry no gain): pitchers' lasting spread, handed starts in | out (jackknife by year or season)
+  MLB  1.12 (0.05) | 1.03 (0.04)
+  e2   1.02 (0.04) | 1.12 (0.02)
+THE EMULATOR: the weights by moments (what 680 fitted on), and tries drawn and read by noise()
+  hold.sd 0.000: weights 0.00 | drawn 0.11 (0.13) | handed out: drawn 0.28 (0.05)
+  hold.sd 0.040: weights 0.45 | drawn 0.30 (0.16) | handed out: drawn 0.69 (0.03)
+  hold.sd 0.084: weights 0.98 | drawn 0.77 (0.06) | handed out: drawn 1.28 (0.03)
+  hold.sd 0.120: weights 1.41 | drawn 1.11 (0.05) | handed out: drawn 1.74 (0.02)
+  hold.sd 0.160: weights 1.91 | drawn 1.58 (0.05) | handed out: drawn 2.23 (0.03)
+  hold.sd 0.200: weights 2.42 | drawn 2.02 (0.05) | handed out: drawn 2.74 (0.03)
