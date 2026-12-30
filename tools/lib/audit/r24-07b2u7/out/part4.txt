@@ -1,0 +1,7 @@
+b2, 14140 tries of second, caught 22.9 (coin out 22.4). Check: these pieces add to the engine's own margin within 0.0002 s at most
+ OURS, means, s: from the catch the runner needs 2.085 (at 55.55 ft from the bag); the ball needs 2.062 (catcher 2.062); the battery's answer after the catch +0.022; so he comes +0.046 after the ball; tag 0.120 and level +0.137 give him 0.257
+ the race's whole spread 0.280 (after the catch 0.195, before it and between players 0.201)
+ THE LEVEL SPLIT, the same men caught each time: on 90 ft +0.220, so the path took 0.082; with MLB's catchers (1.965 s for our 2.062) it would be +0.234, so our catchers hide 0.097; the tag gives 0.120 beside it. With 87.75 ft, MLB's catchers and no tag the runner must be given 0.354 s
+ MLB: 28.2 ft/s, 1.32 s run at the catch (23.5 ft/s there): 56.1 ft take 2.106, the ball 1.965: he comes +0.141 after it, and 78.3 of 100 are safe: given, s: spread 0.28: 0.361 | spread 0.22: 0.314 | spread 0.36: 0.423
+ MLB: 28.2 ft/s, 1.34 s run at the catch (23.6 ft/s there): 56.1 ft take 2.103, the ball 1.965: he comes +0.138 after it, and 78.3 of 100 are safe: given, s: spread 0.28: 0.357 | spread 0.22: 0.310 | spread 0.36: 0.420
+ MLB: 28.2 ft/s, 1.25 s run at the catch (23.0 ft/s there): 56.1 ft take 2.119, the ball 1.965: he comes +0.154 after it, and 78.3 of 100 are safe: given, s: spread 0.28: 0.373 | spread 0.22: 0.326 | spread 0.36: 0.435

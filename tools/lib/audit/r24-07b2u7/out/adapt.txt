@@ -1,0 +1,6 @@
+lead on tries: MLB 11.82 ft, ours 12.06; pitch's flight, ours 0.424 s; speed MLB (runners of the catchers' table) 28.36, ours 28.31
+ adapt | level | caught by thirds of speed (MLB 24.3 21.2 18.9, errors .8 .8 .7) | tenth, slow less fast gain, runners' spread not worked
+ 0.8 | +0.141 | 23.5 21.3 21.4 | 10.3 +1.65 | tries by thirds of the same men's speed as now
+ 0.7 | +0.132 | 24.1 21.4 20.7 | 10.3 +1.50 | tries by thirds of the same men's speed as now
+ 0.6 | +0.122 | 24.8 21.4 20.1 | 10.2 +1.36 | tries by thirds of the same men's speed as now
+ 0.5 | +0.111 | 25.3 21.5 19.5 | 10.2 +1.22 | tries by thirds of the same men's speed as now

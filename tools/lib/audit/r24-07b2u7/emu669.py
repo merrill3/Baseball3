@@ -6,7 +6,7 @@ def lev(n):         # an arm's levers; 7b2u6's a1 has no path or at: 90 ft, the 
 def emu(c,l,b):     # as emu668.emu, new form only
     f=l['feet']; k=b-1; v=c.v.values; ld=LEAD[b]+f*c.ld.values; dj=f*(c.j.values-.12); begin=1.05-l['run'][k]+dj; key=(l['path'],f); K=c.attrs.setdefault('K9',{})
     if key not in K: K[key]=(crun(l['path']-ld,v),crun(l['path']-ld,27.5))
-    Rv,Ra=K[key]; ad=.8*(Ra-Rv); tr=begin+Rv+ad; bs=np.maximum(1.05+c.fl+c.xfer+c.thr,c['cov']).values; fl=(c.fl+c.dfl).values; bt=np.maximum(1.05+fl+c.xfer+c.thrT,c['cov']).values; err=.8*c.judge.values*c.ze.values
+    Rv,Ra=K[key]; ad=l.get('adapt',.8)*(Ra-Rv); tr=begin+Rv+ad; bs=np.maximum(1.05+c.fl+c.xfer+c.thr,c['cov']).values; fl=(c.fl+c.dfl).values; bt=np.maximum(1.05+fl+c.xfer+c.thrT,c['cov']).values; err=.8*c.judge.values*c.ze.values
     s1,s2=l['sd']*l['seen']**.5,l['sd']*(1-l['seen'])**.5; early=s1*c.z1.values+s2*c.z2.values; L=TAG+l['level'][k]-tr; p=ndtr((bs+L+s1*c.z1.values+err)/np.hypot(l['after'][k],s2)); pout=ndtr(-(bt+L+early)/l['after'][k])
     r,mn,fu=RATE[b]; g=np.where(p<mn,0,r*np.minimum(1,(p-mn)/(fu-mn)))*np.exp(l['green']*(v-27.5)+l['habit']*c.z.values)
     t0=1.05-begin+early; tq=t0-l['at']*ad; gain=dist(tq,v); return dict(g0=g,pout=pout,gain=gain,T2=ld+gain,d=l['path']-ld-dist(tq+fl,v),pop=(c.xfer+c.thrT).values,gainA=dist(t0,v))

@@ -36778,3 +36778,56 @@ Under 3 degrees holds 77 of 100 balls and 73 of 100 of the miss: it is spread ab
   5. Third's level by played rounds, not the emulator.
   6. **First and third (caught at second 21.7 of 100 for MLB's 8.4) and third with two out (20.9 for 12.3) are read, not mended here:** MLB's defence often holds the ball with a man on third; ours always throws. A missing play, noted for the runners' family of steps.
 - **Then Hold (step 7b2u8), then a fresh session reads the judged seeds.**
+
+## 669. Step 7b2u7: the steal's race, refitted by 668a's rulings (scratch copy). **Every fitted row met in two rounds of six; no verdict. The catcher's tenth 10.3 (.6) for MLB's 10.7 (1.2), a foot at the catch 4.0 for 3.2, our distance at the catch 55.6 ft for 56.1. Four judged rows stand past three errors: fast runners' outs (22.3 for 18.9), the lowest third by gain (29.9 for 24.8), the busiest runners' tries (5.8 for 4.9), and that half foot. `adaptAt` can't mend the first: it moves no result. The level fell from +.354 to +.137 s, and it now adds up to MLB's own budget** (Dec 30, 2026; `claude/r24-07b2u7`; nothing in `js/`; seeds 679 to 682 not played; `tools/lib/audit/r24-07b2u7/`, `HANDOFF.md`)
+**Scope-shaping:** (a) `adaptAt` is seconds moved about inside one sum, so it changes his gain, his place at the catch and his start on a hit, never who is out. The architect's fourth line leaned on it. (b) I stopped after two rounds, by the rule in `plan.md`; that was judged with rows seen. (c) Nothing else was chosen after rows were seen.
+
+**Part 3, not fitted, judged** (arm `b2`, seeds 675 to 678, 14,140 tries of second thrown on; coin in; `a1`'s runners ran 90 ft):
+| Row | MLB (error) | `who` | `a1` | **`b2` (error)** | off, errors |
+|---|---|---|---|---|---|
+| Caught by fifths of catchers | 28.2 24.2 21.0 17.4 16.6 (1.1 to 1.4) | 38.1 24.7 19.3 15.1 9.3 | 29.1 25.4 21.6 19.4 17.5 | 29.8 25.1 23.3 20.2 16.6 (.7 to .9) | +1.0 .6 1.5 2.0 .0 |
+| A foot farther at the catch | 3.2 (.8) | 8.3 | 1.9 | 4.0 (.5) | +.9 |
+| Distance at the catch, from the bag | 56.06 (.08) | 56.6 | 57.9 | 55.55 (.05) | **-5.6 (half a foot)** |
+| the same by catcher, 10th 50th 90th | 55.0 56.1 57.3 (.12) | 56.3 56.6 56.9 | 56.8 57.9 58.8 | 54.5 55.5 56.6 (.12) | **-3.2 -3.4 -4.3** |
+| Caught by thirds of gain | 24.8 20.6 15.5 (.9 .8 .7) | 29.7 18.6 13.6 | 26.5 22.6 17.4 | 29.9 21.9 16.0 (.6 to .7) | **+4.4** +1.2 +.6 |
+| Caught by thirds of speed | 24.3 21.2 18.9 (.8 .8 .7) | 23.4 20.2 19.9 | 23.9 22.1 22.3 | 23.9 22.5 22.3 (.7 1.2 .6) | -.4 +.9 **+3.6** |
+| Runners' spread in men caught | 5.6 (.9) | 8.1 | 2.4 | 4.9 (.7) | -.6 |
+| Runners' tries 10th 50th 90th | 0, 1.4, 4.9 (0 .1 .2) | .2 1.6 5.7 | .2 1.5 5.4 | .2 1.5 5.8 (.02 .1 .2) | no test; +.9 **+3.1** |
+| Habit | .67 (.03) | .69 | .64 | .65 (.02) | -.6 |
+| What lead and gain explain of it, of 100 | 17 (4) | 16 | 13 | 6 (2) | **-2.4** |
+| 614's 37 rows against `who` | | | past two 1 | past two 1 (outs of tries +.90, 2.0), past three 0 | |
+| Runs a team-game against `who` | | 4.193 | 4.184 | 4.235, +.042 (.027) | +1.6 |
+- **Past three: distance at the catch (the mean and the three by catcher, all one shift of half a foot), the lowest third by gain, the fast third's outs, the 90th runner's tries. Past two: what lead and gain explain.**
+- 🚩 **The lowest third by gain is the foot at release in another dress** (runners sorted by their gain, speed held). 668a took that foot out of the verdict as a price no curve can meet with the tenth; this row was left in. Ours falls 13.9 from low to high, MLB's 9.3. For the architect to rule.
+- **The half foot:** our runners' lead on tries is 12.06 ft for MLB's 11.82, a quarter foot of it; the rest is flight and speed, not separated.
+- **The fast third:** the coin out, ours are 23.6 22.0 21.5. Worked out, no play (`out/adapt.txt`, level refitted): `adapt` .8, .7, .6, .5 gives the fast third 21.4, 20.7, 20.1, 19.5 and the slow 23.5, 24.1, 24.8, 25.3. **So its size, not its place, moves this row;** about .6 meets all three thirds within 1.5 of 100. Nothing was changed by it.
+- **Lead and gain explain less since `seen` came on** (13, then 6). *My reading, not measured:* he now goes on the pitch's own jump, so his usual lead says less about how often he goes.
+
+**Read, not judged (668a):** the foot on the same tries -5.6 (.2) for MLB's -3.4 to -3.6; the same season's foot, speed held, -6.4 (.3) for -2.83 (.60) (-3.0 (.4) with 2026); first and third 22.9 (1.0) for 8.4; third with two out 20.8 (1.6) for 12.3.
+
+**The fitted levers, and how each row came out:**
+| Lever | `a1` | **`b2`** | Row: MLB, ours played |
+|---|---|---|---|
+| `STEAL.after`, second | .436 | **.195 s** | catcher's tenth 10.7 (1.2): 10.3 (.6); the last coin taken out 10.7 |
+| `STEAL.level`, second | +.354 | **+.137 s, to the runner** | caught 21.7: 21.9 (.4) |
+| `STEAL.path` | 90 | 87.75 ft | the rule book |
+| `STEAL.run`, second, third | .959, 1.196 | .831, 1.020 s | gain 10.90, 15.65 ft: 10.95, 15.67 |
+| `STEAL.try.sd` | .180 | .206 s | from try to try 3.77 ft: 3.83 |
+| `STEAL.try.seen` | .001 | **.44** | distance on the catcher's time, a tenth, +.52 ft (.14): +.56 (.07) |
+| `STEAL.adaptAt` | none | **.63 before release** | slow less fast 1.6 ft (Savant with 2026: 1.8 (.15)): 1.7 (.1) |
+| Third: `after`, `level` | .600, +.440 | .492, +.346 s | tenth 5.0 (1.4): 4.7 (2.0), coin out 5.1; caught 19.1: 19.5 (.9) |
+| Tables, `green` .559 | | `arms/lb2.json` | second 8.14: 8.06 (.25); third 1.74: 1.70 (.06); of 31 cells none past two, the worst -1.8 (second, 7th on, a run behind) |
+- Gain by runner, 10th 50th 90th: 9.3 11.1 12.9 (MLB 9.2 10.7 12.9). Third 13.3 15.5 17.6 (13.1 15.2 19.2: the top still short, -3.1).
+- 🚩 **Third, not in the brief's rows:** our runner is 44.0 ft from third at the catch, MLB's 47.2. Our lead off second on tries is 18.1 ft, MLB's 15.6: most of it. Third's level hides that.
+
+**Part 4: what the level stands for** (`out/part4.txt`, second, no play):
+- **Why it fell by .217 s:** the narrower spread took .134 and the path .082.
+- **What is left:** from the catch our runner needs 2.085 s, the ball 2.062, and the battery's answer after the catch adds .022: he comes .046 after the ball. The tag (.120) and the level (.137) give him .257. With MLB's catchers (1.965 s) he would have to be given .354: **.120 is the tag's, .097 is hidden by our slower catchers, .137 is the level, the rest.**
+- **MLB's own budget:** at 28.2 ft/s, 1.32 s into his run (23.5 ft/s), 56.1 ft take 2.106 s against 1.965: he comes .141 after the ball, and 78 of 100 are safe. At our whole spread (.28 s) he is given **.361 s**; at .22, .314; at .36, .423.
+- **So yes: ours .354, MLB's .361.** *How far this goes:* both sides use 561's curve, our spread and the same men caught, so it says that distance, speed and the catcher's time add up; it doesn't say what the third of a second is (the slide's reach, the tag, throws off the bag).
+- **What cancels:** our catchers' .10 s against the level. Mend the catchers and the level must rise by .097.
+
+**Told and got.** *The architect's:* (1) **half**: the spread .195, a hair under .20 to .27; a foot at the catch 4.0, inside 2.5 to 4.5. (2) `seen` .5 to .9: **wrong**, .44, though the row is reached. (3) **right**: .5 ft off, level +.137. (4) the fast third within two: **wrong**, +3.6. (5) 3.5 or more: **right**, 4.9. *Mine:* right (1) `after`, (3) distance and level, (4) no help from `adaptAt`, (5) runners' spread, (7) third's `after`, and the foot at the catch in (6); wrong (2) `seen` .6 to .95, the foot at release in (6) (told -6 to -8, played -5.6), (8) runs within .03 (+.042, error .027).
+**Checks.** Levers off `7aa3cff8`, `39096a04`, `dab3db07`, `2dae6f0f`; `a1` alone `7387b0ea`, and its four seasons replay byte for byte; `b2` `d7cee792`; all checks passed. Patched files: `manager.js` b42b42b5bc44c641, `tune.js` 9ef43324e0bd9bf9, `ball.js` 498e97bc5e195bc3, `ratings.js` eba96f9d7b263525, `game.js` 5b63f50e68b322cf. Seasons' hashes: `out/b1-hashes.txt`, `out/b2-hashes.txt`.
+**Not verified:** Savant doesn't say where it measures from (668a); what the last .137 s is; why the 90th runner tries too often (`who` 5.7 too).
+**Claude's defaults:** `path` in the steal's race only, not in where he stands on a hit; the share after release falls after the catch; the tenth and the outs fitted with each try's last coin taken out; third's tenth on catcher-seasons of 4 tries or more; stopping at two rounds. **For the architect:** does the thirds-of-gain row stay judged; is `adapt`'s size worth a lever of its own before the verdict; third's lead (18.1 for 15.6). **Context at the end: about 145,000 by a generous count.**
