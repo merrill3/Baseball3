@@ -13,7 +13,7 @@ def mlb27():
 SC='inf T0_ up_ rdy td2 fl cv tb2 s0 go run spd going car2 ran_ lost_ xf X Z ft tbat cb cm t1 z_'.split()
 def ours27(m,arm='t6'):
     o=ours26(arm,m); a=np.concatenate([np.fromfile(W+'s26/%s-%d.f32.s'%(arm,s),'f4').reshape(-1,25) for s in SE]).astype(float); assert len(a)==len(o); o=o.join(pd.DataFrame(a,columns=SC)); r=np.random.default_rng(4); G=lambda v,b:np.round((v-b)/15)*15+b+r.uniform(-7.5,7.5,len(v))
-    o['d2']=np.hypot(G(o.x,7)-B2[0],G(o.z,-6.5)-B2[1]); o['chose']=(o.inf==1)&(o.cb==2); o['wild']=o.chose&(o.code==7)&(o.el!=1); o['went']=o.chose&(o.code!=7); o['out2']=o.chose&o.code.isin([5,6]); o['turn']=o.code==5; o['out1']=o.code==1; o['mar']=o.run-o.tb2; return o
+    o['d2']=np.hypot(G(o.x,7)-B2[0],G(o.z,-6.5)-B2[1]); o['chose']=(o.inf==1)&(o.cb==2); o['wild']=o.chose&(o.code==7)&(o.el!=1); o['went']=o.chose&(o.code!=7); o['out2']=o.chose&o.code.isin([5,6]); o['turn']=o.code==5; o['out1']=o.code.isin([1,2,3,4]); o['mar']=o.run-o.tb2; return o
 def sets(): m=mlb27(); o=ours27(m); f=lambda d:d[(d.bases==1)&(d.outs<2)&d.end.between(1,6)].copy(); return f(m),f(o)
 def pc(d,q,w=None):   # of 100, its error (binomial or the seasons' spread), the seasons
     x=q(d).values*1.; w=np.ones(len(d)) if w is None else w; n=w.sum()**2/(w**2).sum(); p=(x*w).sum()/w.sum(); v=[(x*w)[(d.y==y).values].sum()/w[(d.y==y).values].sum() for y in sorted(d.y.unique())]; return 100*p,100*se(p,n,v),[100*z for z in v]

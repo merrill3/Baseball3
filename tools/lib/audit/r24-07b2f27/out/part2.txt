@@ -1,0 +1,68 @@
+worked again at 0, actual: went and out at second of 100, by man: first 73.4 73.2, 73.9 73.1 | second 82.2 81.8, 82.2 81.4 | third 78.7 78.3, 78.7 77.7 | short 84.5 84.1, 84.5 84.0 | pitcher 29.7 29.6, 29.4 29.3 | catcher 54.7 53.8, 54.7 54.7
+
+seconds for MLB's outs at second: A the ball later (MLB years) error; B the bar higher; then out of 100 gone: MLB (error), ours, A, B
+  first    all       A +0.110 (+0.14 +0.14 +0.04) 0.041; B +0.113; 94.8 (0.6), 99.7, 99.7, 99.9
+  first    under 90  A +0.181 (+0.20 +0.24 +0.11) 0.052; B +0.185; 94.2 (0.8), 99.7, 99.5, 99.9
+  first    under 75  A +0.154 (+0.17 +0.19 +0.10) 0.044; B +0.158; 91.7 (1.5), 99.5, 99.2, 99.8
+  first    75 to 90  A +0.256 (+0.28 +0.33 +0.15) 0.071; B +0.259; 96.0 (0.9), 99.9, 99.8, 100.0
+  first    90 up     A -0.589 (-0.39 -0.89 -0.53) 0.342; B +nan; 96.1 (0.9), 99.8, 99.9, nan
+  second   all       A +0.161 (+0.15 +0.17 +0.17) 0.022; B +0.172; 96.4 (0.3), 99.5, 99.2, 99.9
+  second   under 90  A +0.170 (+0.18 +0.19 +0.14) 0.021; B +0.181; 95.8 (0.5), 99.2, 98.7, 99.9
+  second   under 75  A +0.098 (+0.10 +0.14 +0.06) 0.029; B +0.107; 95.4 (1.2), 98.6, 98.3, 99.6
+  second   75 to 90  A +0.202 (+0.22 +0.20 +0.20) 0.026; B +0.213; 96.0 (0.7), 99.4, 98.9, 99.9
+  second   90 up     A +0.135 (+0.04 +0.13 +0.21) 0.055; B +0.153; 96.9 (0.4), 99.7, 99.6, 99.9
+  third    all       A +0.204 (+0.18 +0.18 +0.25) 0.025; B +0.213; 95.5 (0.5), 99.5, 99.0, 100.0
+  third    under 90  A +0.228 (+0.21 +0.22 +0.25) 0.019; B +0.239; 96.0 (0.5), 99.3, 98.6, 99.9
+  third    under 75  A +0.177 (+0.14 +0.16 +0.23) 0.034; B +0.193; 97.2 (0.7), 98.8, 98.0, 99.9
+  third    75 to 90  A +0.315 (+0.31 +0.35 +0.29) 0.027; B +0.326; 95.2 (0.7), 99.7, 98.9, 100.0
+  third    90 up     A +0.084 (+0.05 -0.00 +0.21) 0.095; B +0.104; 94.8 (1.0), 99.8, 99.7, 99.9
+  short    all       A +0.093 (+0.09 +0.08 +0.10) 0.038; B +0.104; 96.4 (0.3), 99.5, 99.4, 99.9
+  short    under 90  A +0.130 (+0.13 +0.16 +0.09) 0.024; B +0.140; 96.7 (0.5), 99.3, 99.0, 99.9
+  short    under 75  A +0.046 (+0.06 +0.07 +0.01) 0.028; B +0.054; 96.8 (0.8), 98.7, 98.6, 99.3
+  short    75 to 90  A +0.170 (+0.15 +0.19 +0.16) 0.044; B +0.180; 96.7 (0.6), 99.5, 99.2, 99.9
+  short    90 up     A +0.010 (-0.00 -0.12 +0.12) 0.100; B +0.010; 96.2 (0.7), 99.7, 99.7, 99.8
+  pitcher  all       A -0.426 (-0.53 -0.34 -0.42) 0.069; B -0.440; 90.5 (1.3), 99.9, 99.9, 99.0
+  pitcher  under 90  A -0.299 (-0.41 -0.16 -0.34) 0.086; B -0.306; 89.8 (2.1), 99.9, 99.9, 99.4
+  pitcher  under 75  A -0.205 (-0.32 -0.11 -0.19) 0.075; B -0.208; 90.4 (1.9), 99.8, 99.9, 99.5
+  pitcher  75 to 90  A -1.024 (-1.05 -0.61 -1.42) 0.281; B +nan; 88.6 (4.1), 99.9, 100.0, nan
+  pitcher  90 up     A -1.110 (-1.22 -1.34 -0.78) 0.217; B +nan; 92.4 (2.3), 99.9, 100.0, nan
+  catcher  all       A +0.507 (+0.56 +0.41 +0.59) 0.093; B +0.522; 77.8 (9.8), 98.2, 95.1, 100.0
+  catcher  under 90  A +0.499 (+0.56 +0.41 +0.59) 0.093; B +0.522; 77.8 (9.8), 98.2, 95.6, 100.0
+  catcher  under 75  A +0.494 (+0.55 +0.40 +0.59) 0.084; B +0.507; 77.8 (9.8), 98.2, 95.5, 100.0
+  the four all       A +0.161 (+0.16 +0.16 +0.17) 0.012; B +0.172; 96.0 (0.2), 99.5, 99.3, 99.9
+  the four under 90  A +0.185 (+0.18 +0.21 +0.17) 0.013; B +0.196; 95.8 (0.3), 99.3, 98.9, 99.9
+  the four under 75  A +0.123 (+0.12 +0.14 +0.11) 0.015; B +0.134; 95.6 (0.5), 98.8, 98.4, 99.7
+  the four 75 to 90  A +0.239 (+0.24 +0.26 +0.21) 0.018; B +0.251; 96.0 (0.4), 99.6, 99.0, 100.0
+  the four 90 up     A +0.064 (+0.03 -0.01 +0.15) 0.061; B +0.072; 96.1 (0.4), 99.8, 99.7, 99.9
+
+our legs, 10 50 90, balls under 90 mph then all
+  first    n 1231 stop 0.95 1.30 1.85; stop to throw 0.37 0.43 0.95; feet 71 81 89; flight 0.76 0.87 0.97; man at the bag 1.61 1.79 2.00; ball there 2.27 2.62 3.47; runner there 3.30 3.49 3.73; margin -0.25 0.85 1.31; waits for the man 0, carries it 0 of 100
+  second   n 2491 stop 1.55 1.90 2.30; stop to throw 0.40 0.49 0.67; feet 11 38 63; flight 0.31 0.49 0.69; man at the bag 1.63 1.92 2.72; ball there 2.50 2.97 3.60; runner there 3.29 3.50 3.73; margin -0.30 0.51 1.06; waits for the man 4, carries it 24 of 100
+  third    n 2561 stop 1.30 1.60 2.15; stop to throw 0.50 0.59 0.88; feet 54 71 86; flight 0.54 0.69 0.83; man at the bag 1.63 1.84 2.08; ball there 2.51 2.94 3.74; runner there 3.28 3.49 3.73; margin -0.54 0.53 1.07; waits for the man 0, carries it 0 of 100
+  short    n 2457 stop 1.55 1.85 2.20; stop to throw 0.46 0.55 0.68; feet 14 36 55; flight 0.29 0.42 0.57; man at the bag 1.66 1.90 2.73; ball there 2.46 2.89 3.48; runner there 3.28 3.49 3.72; margin -0.17 0.59 1.10; waits for the man 2, carries it 23 of 100
+  pitcher  n 1209 stop 0.65 1.10 2.10; stop to throw 0.50 0.60 3.37; feet 65 76 93; flight 0.66 0.77 0.93; man at the bag 1.61 1.82 2.05; ball there 2.03 3.01 5.35; runner there 3.27 3.49 3.72; margin -1.97 0.43 1.49; waits for the man 3, carries it 0 of 100
+  catcher  n 201 stop 1.10 1.60 2.10; stop to throw 0.46 0.54 1.95; feet 105 114 122; flight 1.03 1.16 1.25; man at the bag 1.62 1.81 2.02; ball there 2.87 3.33 4.50; runner there 3.32 3.52 3.73; margin -1.16 0.17 0.65; waits for the man 0, carries it 0 of 100
+  first    n 1701 stop 0.80 1.16 1.75; stop to throw 0.37 0.43 1.08; feet 72 81 89; flight 0.77 0.87 0.97; man at the bag 1.61 1.79 1.99; ball there 2.15 2.55 3.51; runner there 3.30 3.49 3.73; margin -0.26 0.93 1.42; waits for the man 1, carries it 0 of 100
+  second   n 4961 stop 1.30 1.70 2.20; stop to throw 0.35 0.46 1.03; feet 12 36 61; flight 0.31 0.48 0.68; man at the bag 1.64 1.95 2.73; ball there 2.27 2.80 3.53; runner there 3.28 3.50 3.73; margin -0.21 0.68 1.26; waits for the man 9, carries it 27 of 100
+  third    n 3827 stop 1.10 1.50 2.00; stop to throw 0.48 0.57 1.18; feet 54 72 86; flight 0.53 0.69 0.83; man at the bag 1.63 1.84 2.07; ball there 2.32 2.83 3.74; runner there 3.28 3.49 3.73; margin -0.52 0.65 1.23; waits for the man 0, carries it 0 of 100
+  short    n 5188 stop 1.30 1.65 2.06; stop to throw 0.42 0.52 1.07; feet 14 36 55; flight 0.29 0.41 0.57; man at the bag 1.67 1.92 2.79; ball there 2.19 2.73 3.44; runner there 3.28 3.49 3.72; margin -0.14 0.75 1.33; waits for the man 6, carries it 22 of 100
+  pitcher  n 1556 stop 0.56 0.90 2.05; stop to throw 0.50 0.67 3.92; feet 63 75 90; flight 0.65 0.76 0.91; man at the bag 1.61 1.82 2.05; ball there 2.02 3.05 5.74; runner there 3.27 3.49 3.72; margin -2.31 0.38 1.49; waits for the man 4, carries it 0 of 100
+  catcher  n 201 stop 1.10 1.60 2.10; stop to throw 0.46 0.54 1.95; feet 105 114 122; flight 1.03 1.16 1.25; man at the bag 1.62 1.81 2.02; ball there 2.87 3.33 4.50; runner there 3.32 3.52 3.73; margin -1.16 0.17 0.65; waits for the man 0, carries it 0 of 100
+runner: off with the pitch 3.6 of 100; else feet off at contact 14.3 16.0 17.5; starts 0.14 0.20 0.31; sprint 25.8 27.6 29.1; seconds from contact 3.32 3.50 3.73
+MLB runner on first: sprint 25.5 27.4 28.9, mean 27.31 (27.27 27.32 27.33) for ours 27.49; known 100 of 100; left-handed pitcher 29 of 100
+going, by man: out at second of 100: off with the pitch 0.2, not 83.5; without them A for the four under 90: +0.221
+
+(after rows were seen) nobody out of 100 balls the four ended with, 90 mph up, by men on: MLB (years) | ours (seasons)
+  empty                      9.0 (9.5 9.0 8.5) 0.3 | 8.6 (8.5 8.8 8.9 8.2) 0.2; ours with a misplay 13 of 100
+  first only, under two out  5.4 (6.1 5.1 5.0) 0.4 | 8.0 (7.2 6.8 8.7 9.4) 0.6; ours with a misplay 13 of 100
+  first only, two out        7.4 (7.0 7.0 8.1) 0.4 | 6.5 (7.0 7.2 6.2 5.8) 0.4; ours with a misplay 13 of 100
+ours under 90: went with a misplay 30, without 82 of 100; misplays 8 of 100; bar .12, balls by margin at second (under -.3, -.3, 0, .12, .3, .6, 1 up): 10.3 6.4 4.0 8.6 22.1 31.5 17.1
+
+(after rows were seen) a judging error added: s seconds of noise in what he sees, with C the bar b or D the ball d later (bar .12), set on went and out of 100 gone under 90; held out: went and out at second 90 up, and under 75 less 75 to 90
+  first    MLB under 75 57.0 52.3, 75 to 90 69.6 66.8, 90 up 73.5 70.7 | C s 1.32, 0.10, miss 0.00; under 75 61.0 55.9, 75 to 90 66.7 64.4, 90 up 58.6 55.7 | D s 0.93, 0.15, miss 0.01; under 75 59.5 54.3, 75 to 90 68.2 66.2, 90 up 59.9 57.5
+  second   MLB under 75 59.6 56.8, 75 to 90 75.0 72.0, 90 up 81.1 78.6 | C s 0.42, 0.14, miss 0.00; under 75 59.2 54.4, 75 to 90 74.1 72.2, 90 up 77.2 76.0 | D s 0.32, 0.06, miss 0.00; under 75 58.1 53.3, 75 to 90 74.7 72.8, 90 up 78.0 76.9
+  third    MLB under 75 53.4 51.9, 75 to 90 74.8 71.2, 90 up 78.1 74.1 | C s 0.49, 0.18, miss 0.00; under 75 55.1 51.1, 75 to 90 73.6 72.4, 90 up 70.7 69.5 | D s 0.28, 0.15, miss 0.00; under 75 52.6 48.6, 75 to 90 76.0 74.8, 90 up 72.1 71.2
+  short    MLB under 75 71.9 69.6, 75 to 90 80.5 77.8, 90 up 84.8 81.6 | C s 0.37, 0.07, miss 0.00; under 75 69.9 65.6, 75 to 90 80.4 78.7, 90 up 80.8 79.4 | D s 0.40, -0.06, miss 0.34; under 75 69.6 66.4, 75 to 90 80.0 78.7, 90 up 80.6 79.5
+  the four MLB under 75 59.8 57.2, 75 to 90 75.6 72.5, 90 up 81.0 77.9 | C s 0.52, 0.14, miss 0.00; under 75 61.0 56.6, 75 to 90 74.0 72.3, 90 up 74.4 72.9 | D s 0.38, 0.09, miss 0.00; under 75 59.6 55.1, 75 to 90 75.0 73.2, 90 up 75.3 74.0
+MLB went of 100, caught liners left out where a liner is a launch of 5 up put out at first only: 58.3 75.1 84.2 (launch under 5)
+ours went of 100, caught liners left out where a liner is a launch of 5 up put out at first only: 66.2 83.5 85.1 (launch under 5)

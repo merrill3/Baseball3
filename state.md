@@ -40067,3 +40067,105 @@ No row is past two errors, so round 2 wasn't played.
 - **What cancels now:** double plays over against the four's outs within 10 ft still under (-5.6); short's slow balls (+1.6) against third (-1.4) and first (-.8) in all hits; and upstream, the bat's direction (692a) against everything by man.
 - **Ruled.** (1) `t6` is the base. (2) **Next, paper: step 7b2f27 (report 696): second or first.** The choice against the race; the runner from first; first's row and the catcher's traced. Brief `docs/overhaul/r24/07b2f27-second-or-first.md`. (3) After it: its small build if it has a measured cause; then the joint bounce-and-catcher part with the pitcher's form (691a); then the pass rule and 687 to 690.
 - **Next:** step 7b2f27, dispatched now.
+
+### 696. Step 7b2f27: second or first on balls under 90 mph (paper only; no lever, no arm). **By your rule it is the choice, not the race: under 90 mph ours throws to second 6.8 of 100 more often than MLB in matched cells (14 of 24 cells past the bar), and the race's rule passes in none. But the cause isn't shown. Ours wins 99.5 of 100 throws to second and MLB 96.0, because our man reads the race without error. Give him a judging error and today's bar, and most of the .185 s our race seems too easy by is gone. The runner from first stands and runs as MLB's does. First's 28.0 and 36.8 are both right: one counts every state with first taken, the other first only** (Dec 30, 2026; `claude/r24-07b2f27`; nothing in `js/` or `tools/tests`; `t6` `e4225206`, checksum came back before anything was read; seasons 631 to 634, spent; 687 to 690 and 561 to 566 not played; `tools/lib/audit/r24-07b2f27/`, told first in `plan.md`)
+
+**Set:** runner on first only, under two outs, launch under 10, balls each man ended with (MLB 13,029, ours 16,344 for the four). MLB's years 2024 to 2026 in brackets, then ours by season; the last number is the error.
+
+#### Part 1. The choice or the race
+| the four, of 100 | MLB | `t6` |
+|---|---|---|
+| went to second, all | 74.3 (74 75 74) .4 | 77.6 (78 78 77 78) .3 |
+| ... under 75; 75 to 90; 90 up | 59.8 .9; 75.6 .8; 81.0 .8 | **66.9** .8; **82.4** .6; 79.2 .5 |
+| **out at second of 100 that went** | **96.0** (96.4 95.8 95.8) .2 | **99.5** (99.4 99.6 99.7 99.4) .1 |
+| out at second | 71.4 (72 72 71) .4 | 77.2 (78 78 76 77) .3 |
+| out at first only, all | 18.9 (18 19 19) .3 | 14.0 (14 14 15 14) .3 |
+| ... under 75; 75 to 90; 90 up | 30.0; 18.3; 13.6 | 21.0; 10.9; 13.0 |
+| nobody out | 6.6 (7 6 6) .4 | 8.1 (8 8 8 9) .2 |
+
+| went to second: MLB, ours (error of each) | under 75 | 75 to 90 | 90 up | cells under 90 at fault: choice, race | bat alone matched, under 90 |
+|---|---|---|---|---|---|
+| first | 57.0, 62.5 (2.0, 2.3) | 69.6, 77.1 (2.6, 2.5) | 73.5, 63.9 (1.9, 2.3) | 2 of 6, 0 | 63.7, 72.8 (3.1) |
+| second | 59.6, 65.5 (1.8, 1.6) | 75.0, 81.7 (1.3, 1.0) | 81.1, 81.5 (1.1, .8) | 4 of 6, 0 | 68.9, 76.3 (1.4) |
+| **third** | 53.4, **65.9** (2.1, 1.4) | 74.8, **83.7** (1.3, 1.1) | 78.1, 75.3 (1.2, 1.2) | **6 of 6**, 0 | 64.7, 74.4 (1.4) |
+| short | 71.9, 73.9 (1.9, 1.6) | 80.5, 83.9 (1.2, 1.6) | 84.8, 82.0 (.8, 1.1) | 2 of 6, 0 | 77.2, 80.3 (1.3) |
+
+- **By your rule: the choice, 14 of 24 cells; the race, 0 of 24.** Weighted by MLB: went +6.8, out of 100 gone +3.6. At 90 up: choice 0 of 12, race 2 of 12. The reading without his place agrees at all four.
+- **The spread:** the cells under 90 run from -5.7 (short, under 75, near the bag) to +16.2 (third, under 75, far). Near the bag second and short go no more often than MLB (-5.7 to +.8); the surplus at those two is mostly in the middle feet (+7.9 to +13.8).
+- **What your rule can't tell** (said in `plan.md` first). In the code the man throws to second whenever the runner's true time less his own true time is over a bar: .12 s for second, third, short and the catcher; .45 (spread .3) for first; 1.0 (spread .4) for the pitcher. So an easy race shows up as *going*, never as *winning*, and the race's half of the rule could hardly pass.
+- **MLB's count leaves out** throws to second scored a hit or an error, and looks at second that became a throw to first. Errors on the throw: .2 and .3 of 100.
+- 🚩 **First: 25.5 of 100 of MLB's double plays by the first baseman (25 23 29) name two men only: I read those as stepping on first, then throwing to second.** Ours can't make that play. They sit in his "went" (about 9 of 100 balls) and in 693's and 695's relay rows for first, so MLB goes to second first less than the table says.
+- **Pitcher: the other way.** Went 45.3 (49 43 44) 1.8, ours **27.6** 1.1; MLB wins 90.5 of 100, ours 100. **Catcher:** went 15.8 (16 21 10) 3.4 on 114 balls, ours **54.7** 3.5.
+
+#### Part 2. The race at second
+Balls under 90 mph, seconds, 10 50 90 (stop to throw and flight: balls he didn't carry to the bag himself):
+
+| | stop | stop to throw | flight | the ball there | the runner there | margin |
+|---|---|---|---|---|---|---|
+| second | 1.55 1.90 2.30 | .40 .49 .67 | .31 .49 .69 | 2.50 2.97 3.60 | 3.29 3.50 3.73 | -.30 .51 1.06 |
+| third | 1.30 1.60 2.15 | .50 .59 .88 | .54 .69 .83 | 2.51 2.94 3.74 | 3.28 3.49 3.73 | -.54 .53 1.07 |
+| short | 1.55 1.85 2.20 | .46 .55 .68 | .29 .42 .57 | 2.46 2.89 3.48 | 3.28 3.49 3.72 | -.17 .59 1.10 |
+
+*First's line is in `out/part2.txt`.* No open list gives MLB's seconds for any of these.
+
+**Seconds to add at second for MLB's outs there** (his bar as it is; MLB's years; error):
+
+| | under 75 | 75 to 90 | 90 up | under 90 |
+|---|---|---|---|---|
+| the four | .12 (.12 .14 .11) .02 | **.24** (.24 .26 .21) .02 | .06 (.03 -.01 .15) .06 | **.185** (.18 .21 .17) .01 |
+| first | .15 (.17 .19 .10) .04 | .26 (.28 .33 .15) .07 | *no answer in reach* | .18 .05 |
+| second | .10 (.10 .14 .06) .03 | .20 (.22 .20 .20) .03 | .13 (.04 .13 .21) .06 | .17 .02 |
+| **third** | .18 (.14 .16 .23) .03 | **.32** (.31 .35 .29) .03 | .08 (.05 .00 .21) .10 | **.23** .02 |
+| short | .05 (.06 .07 .01) .03 | .17 (.15 .19 .16) .04 | .01 (.00 -.12 .12) .10 | .13 .02 |
+
+- **The runner's leg: nothing shows him late.** Feet off first at release 13.5 in the engine for Savant's 13.5 (550; the brief's 12 and 14.5 by hand, where ours has one number). Sprint of the man on first on these balls: MLB 25.5 27.4 28.9 (mean 27.31), ours 25.8 27.6 29.1 (27.49): ours is about .02 s *quicker*. His walk while the pitch flies isn't published (550: about 1 ft, .04 s). His start, .14 .20 .31 s after contact, has no MLB number.
+- **Off with the pitch:** 3.6 of 100 of ours; the out at second is made on .2 of 100 of those and 83.5 of the rest. *MLB's share isn't in these lists. If it were higher it would hold part of this: about 8 more of 100 would hold all of it, by arithmetic.*
+- **The feed's leg:** a flat change in the release doesn't fit: the need is .12, .24, then .06 by speed. The .25 s our feed saves on a normal throw has room for it in size. A candidate only.
+- **My own test, first pass:** the ball .185 s later leaves 98.9 of 100 gone won, a higher bar 99.9, MLB 95.8 (.3). By the letter of my rule that says "race, not bar". **But neither gets near MLB,** so I don't call it.
+- **What does get there** *(after rows were seen)*: a judging error. Two numbers for each man were set on two rows (went, and out of 100 gone, under 90), so matching those proves nothing. The numbers themselves say this:
+
+| under 90, the four | judging error | the other number | held out, 90 up: went, out (MLB 81.0, 77.9; `t6` 79.2, 79.0) |
+|---|---|---|---|
+| error and the bar | .52 s | **bar .14** (today .12) | 74.4, 72.9 |
+| error and the race | .38 s | ball .09 s later | 75.3, 74.0 |
+
+- So with an error in what he sees, **the bar stays where it is**, or the race is short by .09 s, not .185. By man the bar comes out .10 .14 .18 .07 (first, second, third, short). **Both miss at 90 up by 6 of 100 went**, so a flat error isn't the answer either.
+- **No cause shown.** Measured: we go too often under 90 and lose too seldom at every speed. *My guess: perfect sight is the larger part.*
+
+#### Part 3. Two rows traced
+**1. First's double plays: both counts are right; the men on base differ.** Of 100 chances, MLB then `t6`:
+
+| | first only, had it first | first only, ended with it | any with first taken, ended with it |
+|---|---|---|---|
+| first | **36.9** (692's 36.8) | 37.5, 37.9 | **28.0** (695's), 32.8 |
+| second | 42.6 | 43.1, 44.2 | 43.3, 46.1 |
+| third | 39.0 | 39.7, 42.1 | 40.3, 41.0 |
+| short | 53.3 | 54.0, 54.3 | 53.0, 54.9 |
+
+- Who had it first against who ended with it is worth .5 to .7. The states are worth 9.5 at first: with first and second taken MLB's first baseman turns **10.8** (10 10 12; 760 balls), ours **30.1** (33 31 26 32; 867). The other three move by 2 or less.
+- **Use first only for the men**, with the other states beside it: mixed, they hide this.
+- 🚩 **So much of "double plays over MLB's" isn't on this brief's balls.** By this count the four are +1.6 of 100 over with first only (46.3 for 44.7) and +5.2 in the other states (45.6 for 40.4), largest at first with first and second taken (+19) and at second and third with first and third (+14, +12).
+
+**2. The catcher's.** MLB 5.2 (4.0 4.5 7.0) is 9 plays in 173 balls, ours 8.3 is 27 in 324: **3.1 apart, about 2 of its own error, so weak.**
+- Which: balls hit under 50 mph, had 4 10 16 ft from home. 17 of the 27 go by second, 10 by home.
+- What in the form: worked again on the same balls, the old turn gives 12.1, the new one 25.6. By second: 2.0 with the old turn, 4.6 with the new pivot alone, 8.8 with `back` alone, **15.1** with both. Home's hardly move (10.1 to 10.5).
+- **But the size is his choice, not the turn:** ours throws to second on 54.7 of 100 for MLB's 15.8. The old turn's cost hid it.
+
+#### What cancels
+1. Going too often (+) and never misjudging (+) both add outs at second. Under 90 they stack (+9.0 and +9.5 of 100); at 90 up ours goes a little less (-1.8) and wins more (+3.6), so the outs come out right (79.0 for 77.9) by two misses.
+2. The four go to second too often, the pitcher too seldom (-17.7), the catcher too often (+38.9).
+3. First alone: +5.5 and +7.5 under 90 against -9.6 at 90 up.
+
+#### Told and got
+- **The architect's:** (1) the race, not the choice, by the rule: **wrong** (0 of 24 cells); both: **wrong**. (2) Our runner .15 s or more late: **not shown**. The whole race needs .185, but nothing puts it on the runner, and it falls to .09 or less with a judging error. (3) First's counts differ in the ruler, neither wrong: **right**, but for the men on base, not who had it.
+- **Mine:** (1) the choice by the rule: **right**. (2) Our race easier, not the bar: **right by the letter, and I don't stand on it**. (3) .10 to .30 s: **right** (.185); third needs most: **right**. (4) The runner within .10 s: **right on feet and speed**; his walk and start have no MLB number. (5) Two rulers: **right**. (6) The catcher's under 75 mph: **right**, but all his balls are; about .35 s off his turn, not .4.
+
+#### Chosen by me, or after rows were seen (Claude's defaults)
+- **Before:** each man's own thirds of feet; 40 balls a cell; reading 1c; a recorder and one display line in the scratch copy (no lever, no draw).
+- **After:** the judging error; the table by men on; hits by men on (`out/part2.txt`).
+- **A mistake of mine, mended before writing:** the first run left our caught liners out of the seconds (90 up read .29, now .06) and counted them as "nobody out". Went and out at second weren't touched.
+- **Not done:** the game's tests weren't run, as nothing in the game changed. The two-man double plays are read from the words' count of fielders, not checked by eye.
+
+**My advice:** don't slow the feed or the runner to mend this. Next, on paper: a judging error for all six men in one form (the pitcher and first already have a spread), set on went and won together and tested at 90 up, with the catcher's bar freed from .12. Read the states with a second man on beside it, first with first and second taken above all.
+
+*Checksums: `t6` `e4225206` on `c26` and `c27`; none `7aa3cff8`, `t5` `a75a19bb` on `c26`.*
