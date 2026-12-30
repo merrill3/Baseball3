@@ -1,0 +1,35 @@
+balls 13029
+T1. went to second, by the batter's sprint speed (thirds), runner on first in the middle half of sprint speed
+ cuts ft/s 26.80 28.10
+  under 75 | slow 63.4 (2.1) n 506 | middle 59.9 (2.1) n 543 | fast 58.0 (2.1) n 548
+      double plays of 100: slow 36.2 (2.1) n 506 | fast 17.2 (1.6) n 548
+  75 to 90 | slow 75.8 (1.7) n 670 | middle 75.4 (1.6) n 749 | fast 74.8 (1.6) n 743
+      double plays of 100: slow 55.2 (1.9) n 670 | fast 31.4 (1.7) n 743
+  90 up | slow 81.3 (1.2) n 1067 | middle 79.8 (1.2) n 1097 | fast 82.2 (1.2) n 1042
+      double plays of 100: slow 64.5 (1.5) n 1067 | fast 47.3 (1.5) n 1042
+T1b. the same, every runner
+  under 75 | slow 63.2 (1.6) n 948 | fast 58.5 (1.4) n 1158 | out at second of 100 gone: slow 96.2 (0.8) n 599 fast 95.3 (0.8) n 677
+  75 to 90 | slow 75.2 (1.2) n 1287 | fast 76.2 (1.1) n 1503 | out at second of 100 gone: slow 96.8 (0.6) n 968 fast 95.2 (0.6) n 1145
+  90 up | slow 80.5 (0.9) n 1934 | fast 81.8 (0.8) n 2085 | out at second of 100 gone: slow 96.5 (0.5) n 1556 fast 95.8 (0.5) n 1706
+T2. full count against the rest, by outs: went; out at second of 100 gone; nobody out
+  outs 0 3-2 | went 64.9 (2.4) n 404 | won 94.7 (1.4) n 262 | nobody out 9.4 (1.5) n 404 | first only 25.7 (2.2) n 404
+  outs 0 other | went 76.3 (0.6) n 5443 | won 95.7 (0.3) n 4153 | nobody out 6.3 (0.3) n 5443 | first only 17.4 (0.5) n 5443
+  outs 1 3-2 | went 62.6 (2.2) n 486 | won 95.7 (1.2) n 304 | nobody out 5.8 (1.1) n 486 | first only 31.7 (2.1) n 486
+  outs 1 other | went 74.2 (0.5) n 6696 | won 96.3 (0.3) n 4968 | nobody out 7.0 (0.3) n 6696 | first only 18.8 (0.5) n 6696
+T3. by outs, counts other than 3-2, by speed
+  under 75 | 0 out 61.7 (1.4) n 1254 | 1 out 59.8 (1.2) n 1619
+  75 to 90 | 0 out 77.4 (1.0) n 1720 | 1 out 75.3 (0.9) n 2100
+  90 up | 0 out 82.9 (0.8) n 2469 | 1 out 81.2 (0.7) n 2977
+T4. nobody out, and won of 100 gone, by speed
+  under 75 | nobody out 10.2 (0.5) n 3046 | won 95.6 (0.5) n 1822 | share of balls at 3-2: 5.7
+  75 to 90 | nobody out 6.2 (0.4) n 4090 | won 96.0 (0.4) n 3090 | share of balls at 3-2: 6.6
+  90 up | nobody out 5.4 (0.3) n 5893 | won 96.1 (0.3) n 4775 | share of balls at 3-2: 7.6
+T5. by the runner's sprint speed (thirds): went; won
+  under 75 | slow 63.7 (1.6) n 946 95.0 (0.9) n 603 | fast 54.5 (1.6) n 1022 95.7 (0.9) n 557
+  75 to 90 | slow 78.9 (1.2) n 1230 96.1 (0.6) n 971 | fast 72.2 (1.2) n 1441 95.9 (0.6) n 1041
+  90 up | slow 84.5 (0.9) n 1689 96.6 (0.5) n 1428 | fast 77.1 (0.9) n 2005 95.2 (0.5) n 1546
+T6. what the plays that went and got no out at second are (events, counts), and all events of the set
+  {'fielders_choice': 384, 'fielders_choice_out': 4} of went 9687
+ all: {'grounded_into_double_play': 5622, 'force_out': 3481, 'field_out': 2461, 'single': 761, 'fielders_choice': 384, 'double_play': 196, 'field_error': 106, 'double': 13, 'fielders_choice_out': 4, 'triple': 1}
+ fielders_choice (nobody out) of 100 gone, by speed: 4.4 4.0 3.8 | by the runner's third (slow, middle, fast):  3.8 3.6 4.5
+ fielders_choice_out of 100 gone, by man (first, second, third, short): 0.1 0.0 0.0 0.1 | fielders_choice: 5.1 3.6 4.5 3.5

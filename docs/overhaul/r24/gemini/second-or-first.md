@@ -38,3 +38,15 @@ H. For a simulation: what simple rule would you use for this choice? For instanc
 
 Please write your whole answer in plain text: no LaTeX, no markdown tables or special symbols; spell formulas out in ordinary characters.
 ```
+
+## The answer, in short (pasted by the owner Dec 30, 2026; whole in `answers/2026-12-30-1553-1.md`) and its test (`state.md` 698b; `tools/lib/audit/r24arch/gem29.py`, `out/gem29.txt`)
+- **Nothing is published** on the choice itself, on why plays to second fail, on runners off with the pitch on ground balls, or on the feed's and the runner's seconds (three highlight times only: 3.37, 3.55, 3.70 s first to second, each named as a fast one).
+- **Its pushback:** (1) MLB's count hides tries at second that were scored a hit or an error, so MLB tries more and fails more than 74.3 and 4.0 say; (2) the bar should depend on whether the double play is alive (run values: a force only saves .10 to .17 runs over the out at first, a failed try costs .6 to .8); (3) ours goes less at 90 mph up than at 75 to 90, which a bar can't mend; (4) our runner's spread (3.28 to 3.73 s) is too narrow and too few run with the pitch (its guess 5 to 7 of 100; ours 3.6).
+- **Its rule:** a noisy estimate of the race (.15 s in front of him, .28 turned away, .42 the pitcher); a bar of .08 s, plus .30 when the double play is dead, plus up to .25 for moving away from second, plus by man (first .20, pitcher .20 with a wait for the shortstop, catcher .75); a flat 1.5 to 2 of 100 failing at the bag; feeds 5 to 10 of 100 slower than a full throw.
+- **Tested on MLB's 13,029 plays (mine; counts only):**
+  - *The double play being alive, by the batter's speed, is NOT what sets the bar.* Runner in the middle half of speed; slow, middle, fast batter: under 75 mph went 63.4, 59.9, 58.0 (2.1 each); 75 to 90: 75.8, 75.4, 74.8; 90 up: 81.3, 79.8, 82.2. Yet double plays fall by half with the batter (36 to 17; 55 to 31; 65 to 47). **Its +.30 s isn't in MLB's plays.**
+  - *The runner's speed is:* slow against fast third of runners, went 63.7 and 54.5; 78.9 and 72.2; 84.5 and 77.1. They judge the race at second.
+  - *The 4 of 100 is flat, so it isn't a misjudged race.* Nobody out of 100 gone: 4.4, 4.0, 3.8 by speed; 3.8, 3.6, 4.5 by the runner's third; 5.1, 3.6, 4.5, 3.5 by man; all but 4 of 388 are a plain fielder's choice. **A flat chance of failing at the bag, about 4 of 100, is what MLB shows** (its 1.5 to 2 is half of it).
+  - *Full counts:* went 64.9 and 62.6 (none, one out) against 76.3 and 74.2; 6.7 of 100 of these balls are at 3-2. Worth about .8 of 100 in all.
+  - *Outs:* 1.7 to 2.1 of 100 less with one out than none. Small, and the other way from "one out makes the double play urgent".
+- **Taken:** a flat failure at the bag; a bar judged on the race, the runner in it; the pitcher's bar far lower with his own failure rate, the catcher's far higher; first base's step on the bag first. **Not taken:** the double-play-alive term; its starting numbers (guesses). **Not testable here:** hidden tries, momentum (ours can be read by where he fields it), feeds' speed, the runner's seconds.

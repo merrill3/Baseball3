@@ -57,3 +57,4 @@ Every document the owner pasted into the architect session, kept whole so nothin
 - `2026-12-30-0237-1.md`: answer to outside question 20 (a runner reading a ball in the air: the peek, the stop and turn, the freeze on a line drive, the way back to the base)
 - `2026-12-30-0247-1.md`: answer to outside question 21 (where a wild throw ends: the cube law as a tail, first basemen's receiving, backing up, bases gained)
 - `2026-12-30-0256-1.md`: answer to outside question 28 (what the steal's handed start is: a break before the pitcher moves, the windup, failures that never reach the lists)
+- `2026-12-30-1553-1.md`: answer to outside question 29 (second or first: the scoring hides failed tries, the double play being alive sets the bar, the fielder's momentum, runners off with the pitch, the pitcher and catcher, the states with a second man on)
