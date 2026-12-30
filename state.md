@@ -39207,3 +39207,155 @@ MLB by year, 2024 to 2026: lead -.26, -.26, -.16; gain +.17, +.03, -.24; feet to
 - 🚩 **For the owner: which steal the game keeps.** R2's letter says "its last good version", which is the steal as it was before this goal (in `hbfw2`). That steal has no Hold and no habit of the runner's own (both the owner's choices, 661e and Dec 29), and on the foundations it is far from MLB: a tenth of a second of the catcher's time is worth 17.7 men caught of 100 for MLB's 10.7 (`e4`'s race: 7 to 10); runners' leads explain 91 of 100 of who tries for MLB's 17 (`e4`: 5); runners differ twice MLB's in where they are (`e4`: within 1.5 errors at the 5th and 95th). `e4` failed its gate on two rows of 30 and holds every guard. **Taking a candidate that failed its gate is setting a gate aside, which is the owner's to do, not mine. My pick: `e4` as judged becomes the working steal with its two misses written down as known misses (runners who are ahead caught too often, 13.0 of 100 for 8.3 at 2 ft; gain off left-handers 10.42 ft for 10.89), no further steal build in R, reopened at R2.5.** Until the owner answers nothing moves: every 7b2 lever is off in `js/` either way.
 - **Owed before that choice is final, a read, not a build:** the old steal (`hbfw2`) on 684a's 30 rows on seasons already played, beside `e4`, so "nearer MLB" is counted row by row and not said from memory. It goes in the next steal-side session's first part (the runner-side sheet, when its turn comes).
 - **Next:** the ground ball's turn: **step 7b2f21 (report 690), dispatched now.**
+
+### 690. Step 7b2f21: the middle-steep chop and the bounce's spread; the four's outs on the new base; short's hole or the bat (paper only; no lever, no arm). **The middle-steep chop: more than half of the 16 ft at 50 mph, and of the 22 at 60, is who has it, not how far each man's balls run: our pitcher and catcher get too few, our first and third too many. The four are still 9.4 outs of 1,000 short within 10 ft, all of it at second and short; third is 3.5 over and hides part. The strip passes your rule as short's hole (1.00 times MLB's), but the test can't clear the bat: in our engine balls at 10 to 16 degrees mostly use the air's direction map, and grounders use another** (Dec 30, 2026; `claude/r24-07b2f21`; nothing in `js/` or `tools/tests`; `t5` `a75a19bb`, checksum came back before anything was read; seasons 631 to 634, spent; 687 to 690 and 561 to 566 not played; `tools/lib/audit/r24-07b2f21/`, told first in `plan.md`)
+
+*MLB 2024 to 2026, its years in brackets. Low balls: launch under 10, no bunts, high parks out. Errors as (.5).*
+
+🚩 **For you to rule on**
+1. **Don't take the strip as settled, though the rule says "short's hole".** `steer()` in `pitch.js` mixes two maps by launch: at 10 degrees half ground, at 13 82 of 100 air, at 16 95. So 1.00 clears the air's map. Grounders' own map (`SWING.steer.ground`) is not cleared, and hard low balls, whoever had them, point at it (part 3).
+2. **The middle-steep chop: the pitcher's reach before the bounce.** On MLB's mix of men our median goes from 70 to 61 at 50 mph and from 83 to 71 at 60 (MLB 54 and 61).
+3. **Second and short lose their outs on balls they get to,** not on balls that go by them (part 2).
+
+#### Part 1. The middle-steep chop
+**1. The ball alone** (medians; ft and ft/s; "none" is with no push)
+
+| launch | exit | forward in, down in | forward out: t5, none | top after | next lands: t5, none | at .8 1.2 1.6 2.0 s, t5 | none |
+|---|---|---|---|---|---|---|---|
+| -66 up | 40 | 17, 64 | 13, 8 | 7.0 | 17, 12 | 10 15 20 25 | 7 10 13 15 |
+| | 50 | 21, 78 | 15, 10 | 10.2 | 25, 17 | 12 18 24 30 | 9 13 16 20 |
+| | 60 | 26, 91 | 19, 13 | 14.1 | 35, 25 | 15 23 30 37 | 11 16 21 26 |
+| **-65 to -51** | 40 | 35, 58 | 30, 26 | 5.6 | 35, 31 | 24 35 46 56 | 21 31 40 49 |
+| | **50** | 43, 69 | 37, 32 | 8.0 | 49, 43 | 29 42 55 68 | 25 37 49 60 |
+| | **60** | 51, 80 | 43, 37 | 11.0 | 64, 57 | 33 49 63 78 | 29 43 56 69 |
+| -50 to -36 | 50 | 58, 57 | 49, 47 | 5.4 | 56, 54 | 38 56 73 90 | 37 54 70 84 |
+| | 60 | 69, 65 | 55, 54 | 7.2 | 70, 68 | 43 63 82 100 | 42 61 79 96 |
+| -35 to -21 | 50 | 71, 41 | 55, 55 | 2.9 | 49, 48 | 43 63 81 98 | 43 62 80 97 |
+| | 60 | 82, 47 | 61, 61 | 3.7 | 60, 60 | 48 70 90 109 | 48 70 90 108 |
+
+Under 40 mph is in `out/part1.txt`.
+
+**2. The loss at the bounce.** From the code: the loss is (.1125 x (forward / 95) squared, plus .1 inside 13 ft) x (1 + up) x the downward speed, never over half the forward speed. A steep ball is slow forward, so nearly all of it is the flat .1 of the dirt circle. Only the steepest band sits on the cap (50 of 100 lost).
+
+| launch | exit | kept, of 100 forward: t5 | with no push | asked for by MLB's feet |
+|---|---|---|---|---|
+| -66 up | 40, 50, 60 | 81, 80, 78 | 50 | 92, 87, 83 |
+| **-65 to -51** | 40 | 86 | 75 | 75 |
+| | **50** | 84 | 74 | **69** |
+| | **60** | 83 | 72 | **62** |
+| -50 to -36 | 40, 50, 60 | 89, 87, 81 | 82, 81, 78 | 78, 80, 69 |
+
+- *The last column leans on our men being right, and point 3 says they aren't.* If they were, the middle-steep ball would have to lose about a third at 50 to 60 mph where ours loses a sixth.
+- **From -35 up no share reaches MLB's feet at 40 mph and over:** ours are had 2 to 11 ft too near whatever the ball keeps. That is the men (or the corner men's written place), not the bounce.
+
+**3. The men** (-65 to -51)
+
+| | exit | MLB | ours |
+|---|---|---|---|
+| Who, of 100: pitcher, catcher, first, third | 40 | 55 17 6 18 | 79 0 11 10 |
+| | 50 | 56 7 9 21 | 47 0 21 31 |
+| | 60 | 51 1 10 30 | 25 0 28 39 |
+| Feet, the pitcher's own | 40, 50, 60 | 46, 50, 53 | 49, 51, 58 |
+| Feet, third's own | 40, 50, 60 | 72, 77, 75 | 74, 82, 87 |
+| **Feet, all** (ours; **on MLB's mix of men**; MLB) | 40 | 47 (45 46 49) | 52; **55** |
+| | 50 | 54 (54 52 56) | 70; **61** |
+| | 60 | 61 (63 60 60) | 83; **71** |
+| Every man .2, .4 s sooner | 40, 50, 60 | 47, 54, 61 | 48 44; 59 52; 77 67 |
+
+- **So of 16 ft at 50 mph, 9 are who has it; of 22 at 60, 12.** The rest is mostly the corners' own balls, where MLB's written place is known to be 10 to 20 ft too near home (631a), so it may not be real.
+- **By my rule on the men:** at 40 mph they alone can explain it (.2 s is enough); at 50 not settled (.4 s does it); at 60 they can't (.4 s still leaves 6 ft). At 60 both a slower ball and better men are needed, or a pitcher who gets twice as many.
+- **It isn't the ball hopping over the pitcher:** he is there in time with the ball above his reach on 0 of 100 balls he doesn't get at 50 mph, 2 at 60. He is late. *Why is a guess: his first step, or how late he is let have a ball (`BALL.after.P`).*
+- Seconds, contact to pick-up, ours at 10 50 90: 1.46 1.90 2.65; 1.36 2.10 2.60; 1.50 2.16 2.55. **MLB's lists give no seconds, so nothing stands beside them.**
+
+**4. The spread** (feet at 10 50 90)
+
+| launch | exit | MLB | ours | explained by launch and speed, of 100: MLB, ours | with the man too | kept share that gives MLB's width: mean, spread |
+|---|---|---|---|---|---|---|
+| -66 up | 40 | 9 30 58 | 14 24 41 | 6, 93 | 69, 93 | 1.20*, .54 |
+| | 50 | 12 36 61 | 20 32 49 | 7, 83 | 65, 85 | .95, .38 |
+| | 60 | 18 42 70 | 27 39 60 | 16, 75 | 66, 79 | .85, .18 |
+| -65 to -51 | 40 | 12 47 88 | 40 52 75 | 8, 28 | 69, 61 | .90, .54 |
+| | 50 | 30 54 98 | 46 70 89 | 9, 26 | 64, 75 | .80, .38 |
+| | 60 | 43 61 99 | 56 83 101 | 8, 29 | 56, 80 | .70, .22 |
+| -50 to -36 | 50 | 51 87 121 | 54 91 107 | 12, 6 | 64, 84 | no fit |
+| | 60 | 56 91 121 | 64 98 114 | 11, 5 | 54, 84 | no fit |
+
+\* at the edge of the grid.
+- **Of MLB's spread in a cell, launch and speed explain 6 to 16 of 100. Who has the ball explains most of the rest.** Ours in the steepest band is the ball itself (75 to 93), in the middle one mostly the men.
+- **What a varying bounce would have to be:** each ball's kept share drawn around .85 with a spread of about .4. That is huge: many balls would stop dead and many keep everything. One pair for all steep cells fits badly (more than two errors off in most).
+- **My second reading** (is MLB wide inside one man's balls?) says yes, but only a little for the pitcher: 33 50 64 for our 43 51 65 at 50 mph. For third it is 49 77 103 for 72 82 91, on the written places I trust least. *So some bounce spread is likely real, much less than .4. The rest is that MLB's catcher and pitcher take balls ours don't.*
+
+#### Part 2. The four's outs by feet (of 1,000 low balls, ours less MLB)
+
+| from his spot | MLB outs | t3e | t5 | t5 hits, by him |
+|---|---|---|---|---|
+| 0 to 3 ft | 118.0 | -2.3 | **-3.4 (.5)** | +1.5, +2.0 |
+| 3 to 6 | 112.5 | -3.4 | **-3.3 (.5)** | +1.4, +2.3 |
+| 6 to 10 | 133.0 | -2.9 | **-2.7 (.6)** | +1.0, +2.0 |
+| **within 10** | 363.5 | -8.6 | **-9.4 (.9)** | +3.9, +6.3 |
+| 10 to 15 | 143.3 | -.3 | -.7 (.7) | +1.7, +2.1 |
+| 15 to 20 | 126.2 | -.3 | +2.1 (.7) | -.2, -3.6 |
+
+| by man | MLB outs | t3e | t5 | t5 hits, by him | double plays of 100 chances: MLB | t5 |
+|---|---|---|---|---|---|---|
+| first | 135.3 | -2.5 | -.4 (.7) | -1.2, +.6 | | |
+| second | 221.4 | -4.9 | **-4.9 (.8)** | **+4.9**, +.5 | 41.6 (42.4 41.1 41.5) | 41.8 (.8) |
+| third | 160.2 | +3.9 | **+3.5 (.8)** | -2.6, -1.0 | 38.4 (38.1 39.9 37.3) | **27.7 (.9)** |
+| short | 219.1 | -7.2 | **-6.2 (.8)** | **+6.4**, +.4 | 51.5 (52.4 51.2 50.7) | **46.0 (.7)** |
+| the four | | | | | 40.9 (41.3 41.0 40.3) | **37.8 (.7)** |
+
+- **Yes, still short, on both.** Fewer soft chops changed nothing at second and short; it mended first.
+- **At second and short the lost outs are hits on balls they had** (+4.9, +6.4), not balls by them (+.5, +.4). That is hands, seconds lost or the throw, not reach. By feet, though, more go by within 10 ft (+6.3) and fewer past 15.
+- **The double plays are missing at third and short, none at second.** *The by-man split is new.*
+- *MLB's rows are 667's, as in 681; an arm is moved by its difference from `hb3`. They carry no years. All 55 rows: 31 past three errors (t3e 33).*
+
+#### Part 3. Short's hole or the bat
+**1. Launch 10 to 16, 95 mph up, right-handers** (of 1,000 such balls; MLB 11,273, ours 14,585)
+
+| degrees | MLB | ours | times |
+|---|---|---|---|
+| -25 | 79.2 (80 80 77) | 72.3 | .91 (.04) |
+| -20 | 66.2 (67 55 77) | 73.0 | 1.10 (.11) |
+| -15 | 62.9 (68 57 64) | 61.0 | .97 (.06) |
+| **-10** | **63.6 (69 62 59)** | **63.5** | **1.00 (.06)** |
+| -5 | 59.0 (56 60 61) | 60.2 | 1.02 (.05) |
+| 0 | 59.7 (57 58 64) | 63.4 | 1.06 (.05) |
+| 5 | 58.5 (63 55 58) | 56.6 | .97 (.05) |
+| 10 | 54.2 (57 56 49) | 47.2 | .87 (.06) |
+
+- **By your rule: short's hole.** It holds with only balls the outfield had (1.00), at launch 10 to 13 (1.02, about half to 80 of 100 air map) and 13 to 16 (.97). By the ball's line at 55 ft ours would read 1.37, but MLB's place is where the ball was had, after its curve, so that isn't like for like.
+- **Why I wouldn't stop there** *(looked at after)*: all low balls at 95 up, whoever had them, right-handers, by the same strips from -10 to +10: MLB 61 61 47 36, ours 84 72 75 58, **1.36 1.19 1.58 1.61**; from -30 to -15 ours .81 to .89. At 85 to 95 mph the same shape. That is broad, as a bat fault would be. *But MLB's written places for balls infielders had are drawn toward their spots, which makes the same shape by itself.* 685's reading with no fielder in it says 1.08 to 1.12. So: a hole for sure in the strip, a bat fault on grounders still open.
+- **What would settle it:** the tracked meeting points (`join.py`'s list) in place of the written ones, all four men, against ours by strip.
+
+**2. Where short stands against right-handers.** Savant's open fielding list has a starting place for each of his own plays (36,523). MLB **-18.3 degrees (-18.2 -18.2 -18.4), 146 ft (146 146 145)**; ours on his own balls **-18.1 and 146**. Spread: MLB 2.9 degrees and 8.2 ft, ours 2.2 and 2.9. *MLB's places are on a coarse grid (about 14 ft), so its spread is partly the grid; the places are shifted 7 and 6.5 ft as in step 7b2f.* **He stands in the right place; the hole isn't his spot.**
+
+**3. Low balls short had, right-handers** (of 1,000 of their low balls at that speed; MLB, ours)
+
+| degrees | under 75 | 75 | 85 | 95 up |
+|---|---|---|---|---|
+| -30 | 5, 14 | 16, 41 | 19, 46 | 15, 23 |
+| -25 | 37, 47 | 69, 94 | 75, 96 | 67, 77 |
+| -20 | 76, 56 | 108, 88 | 117, 93 | 104, 96 |
+| -15 | 67, 47 | 81, 68 | 77, 67 | 67, 60 |
+| -10 | 32, 29 | 31, 35 | 29, 30 | 22, 17 |
+| -5 | 8, 3 | 8, 4 | 7, 2 | 4, 1 |
+
+MLB's years are within 8 of each other in every cell but one (75 mph, -20: 116 98 111); all in `out/after.txt`. **Ours has too many toward third (-30 to -20) and too few up the middle side (-5 to 0) at every speed.** *Some of MLB's peak at his spot is the written place again.*
+
+#### What cancels
+1. Third's +3.5 outs against second's -4.9 and short's -6.2.
+2. Second's double plays, right, against third's 10.7 and short's 5.5 short.
+3. At 40 mph (-65 to -51) our median looks nearly right (52 for 47) with the pitcher at 79 of 100 for 55 and the catcher at 0 for 17.
+4. Short's extra balls toward third against those he misses toward second.
+
+#### Told and got
+- **Yours:** (1) **Not shown.** With no push ours keeps 74 and 72 where MLB's feet ask for 69 and 62, but that leans on the men, and over half the miss is the men. (2) **Right:** 84 to 94 of 100 isn't launch and speed in the steep cells. (3) **Right:** 9.4. (4) **Right by the rule** (1.00), with the caution above.
+- **Mine:** (1) .80 to .95 kept: right (.84). (2) .5 to .75 asked: right (.69, .62). (3) .4 s sooner doesn't reach: half (yes at 60, no at 50). (4) Under a third explained: right. (5) 5 to 9: just wrong (9.4). (6) 1.15 to 1.3: wrong (1.00). (7) Within 2 degrees and 4 ft: right. *Four right, one half, two wrong.*
+
+#### Chosen by me, or after rows were seen (Claude's defaults)
+- **After:** feet on MLB's mix of men; width inside one man's balls by speed; the pitcher and the ball's height; all low balls by strip; double plays by man; the depth of the shift for the starting places is 7b2f's.
+- **Two faults of mine, mended after a first look:** the recorder gave caught liners no place (20 of 100 of the hard ones; mended before MLB's side was read), and the kept share couldn't go above `t5`'s own (it only touched the steepest band's asked-for numbers and the spread fit). Low liners caught in the air (3 of 100) had no place in the strips of part 3's caution; they now go by their line at 55 ft.
+- Every man "sooner" in the steepest band reads 1 to 2 ft, because the catcher then has the ball at the plate: ignore those cells.
+- **Not done:** nothing in the brief is left; MLB's seconds don't exist in these lists. My own estimate of context is about 65,000 tokens; the harness's is likely well above.
+
+**My advice, in order:** the pitcher's reach first (it moves the chop's feet, third's surplus and the catcher at once), then second's and short's hands and double plays at third and short, then the bounce's spread, small. Settle the grounder's direction map with the tracked places before `BALL.after.SS` is refitted.
