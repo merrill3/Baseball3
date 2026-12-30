@@ -1,0 +1,4 @@
+right 85 up: -10 to 10 MLB 195 ours on the grid 233, times 1.19, +38 (5) | past 30 degrees MLB 331 ours 276 | share of low balls: MLB 0.127 ours 0.152 | extra middle balls of 1,000 low balls +5.8 | hits+errors the whole shape moves +1.45
+right 95 up: -10 to 10 MLB 249 ours on the grid 288, times 1.16, +39 (4) | past 30 degrees MLB 253 ours 197 | share of low balls: MLB 0.222 ours 0.245 | extra middle balls of 1,000 low balls +9.6 | hits+errors the whole shape moves +4.47
+left 85 up: -10 to 10 MLB 197 ours on the grid 218, times 1.11, +21 (7) | past 30 degrees MLB 332 ours 306 | share of low balls: MLB 0.107 ours 0.090 | extra middle balls of 1,000 low balls +1.9 | hits+errors the whole shape moves +0.11
+left 95 up: -10 to 10 MLB 233 ours on the grid 262, times 1.13, +30 (2) | past 30 degrees MLB 272 ours 233 | share of low balls: MLB 0.171 ours 0.150 | extra middle balls of 1,000 low balls +4.4 | hits+errors the whole shape moves +2.24
