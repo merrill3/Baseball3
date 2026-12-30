@@ -39011,3 +39011,110 @@ MLB by year, 2024 to 2026: lead -.26, -.26, -.16; gain +.17, +.03, -.24; feet to
 - **Noted for later, not for the third try:** MLB's catchers are quicker when the runner is ahead (pop time with feet to go, r +.24; ours +.08). *A guess: haste. A coin of .19 swallows it.*
 - **What cancels:** the session's four; the first (the wide coin against the tenth) is the fault above.
 - **Next:** the ground ball's turn: **step 7b2f20 (report 688), dispatched now.**
+
+### 688. Step 7b2f20: the ground's push on steep chops, with what the catcher and pitcher do with a dead ball (a part on a scratch copy; no verdict). **One number for the push (friction of .05 when topspin throws the ball forward) puts the steepest chops where MLB's are had: at 50 to 60 mph a median of 32 ft for MLB's 36, from 75. The catcher's and the pitcher's own balls then give MLB's hits (13.5 for 12.7; 14.1 for 14.5), and a fast batter gains on them as in MLB, which nothing was fitted on. Still wrong: chops at -65 to -51 are had 15 to 20 ft too far out; the catcher now has twice MLB's share of balls under 50; and flat balls' hits moved by a little more than the guard allows, though not by the push** (Dec 30, 2026; `claude/r24-07b2f20`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; seeds 687 to 690 and 561 to 566 not played; one round of two; `tools/lib/audit/r24-07b2f20/`, told first in `plan.md`)
+
+*Low balls: launch under 10, no bunts, high parks out. MLB 2024 to 2026, its years in brackets. `t5b` is `t5` with the push alone, the two men left as in `t3e`. Errors as (.5).*
+
+🚩 **For you to rule on**
+1. **Keep the form and the number (`BALL.push.grip` .05)?** I'd keep it. It is one number where you expected two.
+2. **The middle-steep chop (-65 to -51) can't be mended by the push.** With no push at all it is still had at 57 and 70 ft for MLB's 54 and 61. Something else holds it: its launch speed forward, the loss, or the men's start.
+3. **The catcher's surplus** (24.5 of 100 under 50 mph for 12.2). About two thirds of it (12.3 to 4.9) is our mix of weak balls, the bat's fault already on your list. The rest is who yields to whom.
+4. **The pitcher's number has a step at 60 mph:** a flat .126 below, his hard-ball slope (.33 at 60) above. So his chops at 60 to 75 stay too costly. It should go when his two numbers are refitted with the chops in.
+
+#### 1. The levers (the table, with the code read, is in `plan.md`)
+| lever | value | where it acts | trades against |
+|---|---|---|---|
+| `BALL.push.grip` | .05 | in `hop()`, when the ball's skin is faster than the ball: at most .05 x (1 + up) x the downward speed is added. The first bounce in practice | feet had, against who has it: a deader ball moves from the corners to the catcher and pitcher |
+| `BALL.misplay.C.slow` | .236 | the catcher's chance of losing time on a ball under 60 mph (was about .02) | his hits, against his errors (4.0 of 100 for MLB's 2.2) |
+| `BALL.misplay.P.slow` | .126 | the same for the pitcher (was .17 to .33 by his slope) | his soft balls only |
+
+- **Why friction.** On loose dirt a grip has a limit, and it grows with the blow. On paper (36 percentiles; lower is better): as it is 1,950, no push 480, a share of .2 kept 310, friction .05 317, a cap on the spin 377 (at the first grid), a cap by forward speed 355. The best pair (spin cap 50 ft/s, forward cap .3) gave 261, 16 of 100 better; my rule, told first, asked for a fifth. *Share and friction tie; I took the one with physics, by the rule told first.* .05 is far below the .15 to .35 answer 15 guessed. **It is a fit, not a measured friction.**
+- **My table was wrong on one point.** I wrote that balls from -35 up never see the lever. Under 50 mph 17 of 100 of them do, and the limit binds on 10 (2.9 ft/s). From 50 to 70 mph it binds on .4 of 100; over all flat balls, .13.
+- **No second round.** Some pick-up cells are past two errors, which allowed one, but no push setting reached them on paper, and correcting men or cells from the played arm is ruled out.
+
+#### 2. The read
+**Where picked up** (feet, 10th 50th 90th)
+
+| launch | exit | MLB (median by year) | t3e | t5 | untouched, ends at (t3e, t5) |
+|---|---|---|---|---|---|
+| -66 and steeper | under 40 | 6 20 53 (19 17 24) | 43 57 78 | 5 11 29 | 114, 13 |
+| | 40 | 9 30 58 (29 29 34) | 45 67 84 | 14 24 41 | 131, 34 |
+| | 50 | 12 36 61 (35 34 38) | 49 75 88 | 20 32 49 | 144, 49 |
+| | 60 | 18 42 70 (42 43 43) | 58 80 92 | 27 39 60 | 157, 70 |
+| -65 to -51 | under 40 | 20 43 62 (45 41 43) | 44 60 86 | 22 39 53 | 128, 58 |
+| | 40 | 12 47 88 (45 46 49) | 48 81 98 | 40 52 75 | 159, 101 |
+| | 50 | 30 54 98 (54 52 56) | 54 88 104 | 46 70 89 | 183, 137 |
+| | 60 | 43 61 99 (63 60 60) | 66 93 109 | 56 83 101 | 204, 172 |
+| -50 to -36 | under 40 | 32 53 86 (54 52 52) | 43 66 89 | 37 51 76 | 127, 94 |
+| | 40 | 45 71 110 (64 77 69) | 51 85 103 | 49 80 95 | 169, 150 |
+| | 50 | 51 87 121 (89 87 86) | 55 93 110 | 54 91 107 | 199, 187 |
+| | 60 | 56 91 121 (93 89 92) | 64 98 116 | 64 98 115 | 226, 218 |
+
+- **The spread is too narrow in nearly every cell:** the 10th is too far out and the 90th too near (50 mph, -65 to -51: 46 to 89 for 30 to 98). One friction for every bounce can't give MLB's width; a real bounce varies.
+- The steepest ball under 40 mph is still too dead (11 ft for 20).
+- `t1c` reads as `t3e` in all twelve (within 1 to 3 ft).
+
+**Who has it** (of 100 balls; then soft chops of 1,000 low balls)
+
+| | MLB | t1c | t3e | t5b | t5 |
+|---|---|---|---|---|---|
+| under 50: pitcher | 40.0 (40.9 39.8 39.4) | 44.5 | 44.8 | 46.1 | 45.9 |
+| catcher | 12.2 (13.0 12.7 10.9) | 1.5 | 1.5 | 24.2 | **24.5** |
+| first | 14.7 (15.3 15.0 13.9) | 21.3 | 20.5 | 11.6 | 11.8 |
+| third | 22.2 (21.1 21.6 23.8) | 28.0 | 28.0 | 15.6 | 15.5 |
+| under 60: pitcher | 35.3 (36.2 35.6 34.1) | 30.3 | 30.1 | 33.9 | 33.7 |
+| catcher | 7.9 (7.6 8.5 7.8) | .7 | .7 | 13.3 | 13.5 |
+| first | 14.7 (14.3 14.2 15.5) | 23.5 | 23.0 | 17.4 | 17.2 |
+| third | 23.9 (23.8 23.6 24.2) | 33.1 | 32.9 | 24.8 | 25.6 |
+| soft chops: third | 35.6 (37.4 34.1 35.3) | 45.2 | 45.4 | 38.6 | **39.4** |
+| pitcher | 36.1 (36.4 36.8 35.1) | 26.2 | 26.7 | 31.0 | 31.9 |
+| catcher | 5.6 (5.4 5.7 5.6) | .2 | .1 | 9.2 | 9.6 |
+| pitcher and catcher within 30 ft | 8.6 (8.3 9.0 8.4) | .5 | .5 | 9.7 | **10.2** |
+
+- Soft chops here are under 75 mph, so they aren't 683's figures. Under 85 mph third goes from 66.5 to 60.3 for MLB's 56.0: also about 6 tenths of the gap, untouched by any lever of its own.
+- **On MLB's own mix of steepness and speed** *(looked at after)*, under 50: catcher 17.1 for 12.2, pitcher 48.8 for 40.0, third 18.0 for 22.2. Under 60: 10.4 for 7.9, 35.1 for 35.3, 26.5 for 23.9.
+
+**Hits and errors of 100**
+
+| | MLB | t1c | t3e | t5b | t5 |
+|---|---|---|---|---|---|
+| pitcher, under 60 *(fitted)* | 14.5 (13.1 17.1 13.5) | 4.3 | 13.5 | 17.9 | 14.1 (.5) |
+| catcher, under 60 *(fitted)* | 12.7 (13.6 13.0 11.6) | 2.2 | 3.2 | 2.7 | 13.5 (1.2) |
+| first, under 60 | 7.9 (8.1 7.6 8.1) | 4.0 | 5.0 | 4.7 | 4.1 |
+| third, under 60 | 34.6 (33.0 33.3 37.4) | 36.1 | 35.1 | 34.4 | 33.8 |
+| all, under 50 | 20.7 (21.3 19.0 21.9) | 20.2 | 25.2 | 19.0 | 20.6 |
+| all, under 60 | 18.9 (18.1 19.2 19.3) | 18.7 | 21.4 | 19.2 | 19.2 |
+| steep (-51), under 70 | 24.7 (23.4 25.5 25.2) | 22.3 | 26.3 | 21.8 | 23.3 |
+| **a second more of the batter:** pitcher and catcher, under 60 | -15 (3) | -3 | -2 (3) | -10 (2) | **-14 (2)** |
+| first and third, soft chops | -17 (2) | -19 | -19 | -18 | -15 |
+
+- The slope is the best sign the part is right: nothing was fitted on it, and most of it comes from the push alone. *The two clocks differ (MLB's is Savant's time to first, ours the game's own).*
+
+#### 3. Guards and reads
+- **Flat balls (-35 up): the guard doesn't hold to the letter.** Hits of 100: 29.1 to 28.8 (joint error .17). Feet had under 50 mph 71.3 to 70.0 (.9); 50 to 70 mph 101.9 to 101.1 (.15). Outfield's share 23.4 to 23.1 (.14). Third, first, short and the pitcher within one error.
+- **Not the push, as far as I can tell:** with the push alone hits are 29.0 and the outfield's share 23.3, and it binds on .13 of 100 of these balls. The two arms draw different luck, and the seasons are .4 apart among themselves (`t5`: 28.8 29.1 28.8 28.6). *I can't rule out a small real part from the pitcher's number on flat balls under 60.*
+- **The pitcher by kind** (hits and errors of 100; MLB, t3e, t5): soft chops 13.1, 14.9, **17.2**; hard chops 11.0, 27.8, 29.3; other soft 15.8, 16.3, 14.7; other hard 26.5, 23.7, 23.6. The soft chops got worse: with the push gone, a second he loses costs more, and at 60 to 75 mph he still has his hard-ball slope. How many he touches at the hard kinds didn't move.
+- **Infield hits: no change** (69.0 of 1,000 low balls in both, MLB 70.8). By sprint speed, slow to fast: 44.0 59.2 74.9 96.3; MLB 49.4 62.5 78.2 101.0. So the level of 4.55 for 3.75 of 100 balls in play stays, and by this count it doesn't come from low balls.
+- Double plays: 51.9 of 1,000 low balls (t3e 52.9, MLB 60.8); no change past error. All hits on low balls 276.0 (t3e 278.7, MLB 264.1).
+- Runs a team-game: t3e 4.371, t5b 4.419, t5 4.375 (4.38 4.32 4.34 4.46).
+- **Not done: the four's outs by feet.** The part doesn't touch their levers, but they have fewer soft chops now, so those rows should be read before the reach step.
+
+#### 4. What cancels
+1. **The push and the men were mended together, each on its own row; neither carries the other in the total.** Push alone: balls under 50 mph give 19.0 hits and errors for 20.7, the catcher 2.7 for 12.7, the pitcher 17.9 for 14.5. With the men: 20.6, 13.5, 14.1.
+2. **`t3e`'s pitcher was right under 60 by luck** (13.5 for 14.5): too costly a misplay on balls that reached him too far out and too fast.
+3. **Inside steep balls two misses still hide each other:** 15.4 for 19.8 under 40 mph (too dead) against 31.3 for 27.4 at 60 to 70. The total, 23.3 for 24.7, looks nearer than its parts.
+4. **Under 50 mph the total also leans on our mix.** On MLB's mix it is 21.6 for 20.7, not 20.6.
+5. The catcher's surplus stands against third's shortage under 50 mph (15.5 for 22.2); third's total is still over MLB's because of balls at 50 up.
+
+#### 5. Told and got
+- **Yours:** (1) One can't, two can: **half.** One number leaves the ball under 40 mph too dead and the middle-steep one too far; but two don't mend either (12 for 20 and 73 for 61 on paper). (2) **Half:** the catcher 24.5, not 8 to 14; within 30 ft 10.2, inside 5 to 11. (3) Third by half the gap: **right** (6 tenths). (4) Every guard within one error: **wrong** (three aren't, by about one and a half to five errors; the last is .8 ft). (5) Infield hits up .1 to .4: **wrong** (no change).
+- **Mine:** (1) `rim` best, two numbers pass: **wrong twice.** (2) `rim` 40 to 65: moot, not chosen. (3) No new number for the pitcher: **wrong.** (4) Catcher's `slow` .15 to .35: **right** (.236). (5) Catcher under 8: **wrong.** (6) Third by less than half: **wrong.** (7) The guard holds: **wrong.** (8) Infield hits up under .15: **right.** *Two of seven that could be scored.*
+
+#### 6. Chosen by me, or after rows were seen (Claude's defaults)
+- **Before `t5`:** the score and its 3-ft floor, the fifth rule, physics breaking ties. The finer grid was set after the first grid was seen, as a grid must be. The men are matched on balls under -35, like with like, as the paper replays only those.
+- **After:** the read on MLB's mix, the count of flat balls the lever reaches, chops under 85, steep balls by speed.
+- The catcher uses the infielders' seconds lost and share of errors, unmeasured for him; his errors come out high (4.0 for 2.2, about two errors).
+
+**Checksums:** levers off, on `/root/w/c20`: none `7aa3cff8`, `hbfw2` `39096a04`, `t1c` `cfa2be74`, `t3e` `d967b5d0`. New: `t5` **`a75a19bb`**, `t5b` `4dee86de`. All checks passed on each.
+**Context:** about 85,000 tokens by my estimate; the harness's count is probably higher.
