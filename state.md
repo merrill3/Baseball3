@@ -37167,3 +37167,15 @@ Under 3 degrees holds 77 of 100 balls and 73 of 100 of the miss: it is spread ab
 - **What cancels:** the wide distances against the last coin (`after`): narrow one and the tenth rises, so the other must widen.
 - **Build seeds are now eight** (675 to 682, all spent): four gave the row an error of .44 and a miss by luck of .6 either way.
 - **Ruled. Step 7b2u12 (report 674):** where the spread comes from on both sides, then one refit on eight seasons, the rows read. No judged seed (683 to 686) is played before the owner's answer.
+
+### 673b. The owner's yes to a second judged play for the steal; outside answer 27 saved and tested (the architect, Dec 30, 2026)
+- 🚩 **Owner's choice (Dec 30, 2026): "Sure do the trial".** The steal may have one more judged play on fresh seasons (683 to 686), after the mend is built on the spent seeds and the rule is set beforehand with each row's true reading (673a).
+- **Outside answer 27** (an infielder has the ball and gets no out) is saved whole (`docs/overhaul/r24/gemini/answers/2026-12-30-0146-1.md`, taken from the transcript), listed, and its short form with my tests is in the question's file. **Tested by me on 154,172 low balls** (`tools/lib/audit/r24arch/test27.py`, `out/test27.txt`; hits and errors of 100 balls first touched by an infielder):
+  1. **Holds, and it is the main thing: a floor no race explains.** With slow runners (26.0 ft/s or less) hard balls that aren't chops are still hits 5.9, 7.8, 8.6 times in 100 (85 to 95, 95 to 105, 105 mph and up); fast runners add 3 to 5. Under 75 mph: 4.5 and 8.4. **Two thirds of MLB's hard-ball infield hits are something going wrong after he has a glove on it, one third is a race.**
+  2. **Overturned in what it means:** hard chops are the least likely hard ball to be a hit (5.7 of 100; flat 9.0; liners at 5 to 10 degrees 12.8).
+  3. **Half holds:** errors turned into hits on hard-hit balls is about half a ball in 100.
+  4. **Third base's excess is soft chops** (20.4 hits of 100, a sixth of all infield hits), not hard shots (third 9.8, short 9.5).
+  5. **Mine, from the test:** the floor goes with the throw's length (slow runners, hard, not a chop: third 7.9, short 7.8, first 6.1, second 4.9), and **the pitcher gives 25.9 hits of 100 on hard balls he touches first.**
+- **What cancels in my own question:** I asked about "the infielder has the ball"; Savant's field is the first man to touch it, so balls knocked into the outfield are in these counts (70.8 of 1,000 by first touch, 61.3 by who ended with it).
+- **Nothing in the answer is an input** (its sizes are guesses, as it says). The published rates it cites are not checked.
+- **Next for the ground ball, a measure step when the one seat is free (brief `07b2f14-floor-and-race.md`):** the same table on ours (today's game, and with the back door shut, as a part): is ours short on the floor, the race, the soft chop at third, the pitcher. Then one plan to the owner.

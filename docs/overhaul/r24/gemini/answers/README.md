@@ -53,3 +53,4 @@ Every document the owner pasted into the architect session, kept whole so nothin
 - `2026-12-29-1552-1.md`: answer to outside question 25 (how an infielder's reach falls with distance)
 - `2026-12-29-1606-1.md`: answer to outside question 19 (the runner on third on a ground ball: the lead, the break, the throw home)
 - `2026-12-29-1653-1.md`: answer to outside question 26 (the steal's race: why a foot and a tenth of a second are worth half as much in MLB)
+- `2026-12-30-0146-1.md`: answer to outside question 27 (an infielder has the ball and gets no out: what MLB's hard-hit infield hits are)

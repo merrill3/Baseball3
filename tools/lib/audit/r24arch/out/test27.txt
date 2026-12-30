@@ -1,0 +1,105 @@
+low balls 154172 ; first touched by an infielder 124387 ; without a sprint speed 238
+  all                                124387 balls | hits   8.8 | errors  2.1 | no out  10.9 | hits of 1,000 low balls 70.80
+BY EXIT SPEED
+  u75                                 32196 balls | hits  11.0 | errors  2.1 | no out  13.1 | hits of 1,000 low balls 23.02
+  75                                  23061 balls | hits   7.5 | errors  2.0 | no out   9.5 | hits of 1,000 low balls 11.22
+  85                                  29772 balls | hits   7.2 | errors  2.3 | no out   9.5 | hits of 1,000 low balls 13.96
+  95                                  31646 balls | hits   8.7 | errors  2.2 | no out  10.9 | hits of 1,000 low balls 17.88
+  105                                  7712 balls | hits   9.4 | errors  1.9 | no out  11.3 | hits of 1,000 low balls  4.72
+PUSHBACK 1: 85 mph and up by launch (chop under -15; down -15 to -5; flat -5 to 5; liner 5 to 10)
+  hard chop                           18764 balls | hits   5.7 | errors  2.1 | no out   7.8 | hits of 1,000 low balls  6.96
+  hard down                           19411 balls | hits   7.4 | errors  2.4 | no out   9.8 | hits of 1,000 low balls  9.32
+  hard flat                           22124 balls | hits   9.0 | errors  2.4 | no out  11.5 | hits of 1,000 low balls 12.97
+  hard liner                           8831 balls | hits  12.8 | errors  1.4 | no out  14.2 | hits of 1,000 low balls  7.32
+  and under 85 mph
+  soft chop                           30129 balls | hits  11.7 | errors  2.0 | no out  13.8 | hits of 1,000 low balls 22.94
+  soft down                           10008 balls | hits   4.9 | errors  2.2 | no out   7.1 | hits of 1,000 low balls  3.18
+  soft flat                           10468 balls | hits   7.4 | errors  1.8 | no out   9.2 | hits of 1,000 low balls  4.99
+  soft liner                           4652 balls | hits  10.3 | errors  2.1 | no out  12.4 | hits of 1,000 low balls  3.12
+THE CHECK: 85 mph and up, by launch and runner (slow 26.0 or less; fast 28.5 or more)
+  hard chop, slow                      3144 balls | hits   3.9 | errors  1.8 | no out   5.8 | hits of 1,000 low balls  0.80
+  hard chop, mid                      11413 balls | hits   5.3 | errors  2.0 | no out   7.3 | hits of 1,000 low balls  3.92
+  hard chop, fast                      4175 balls | hits   8.3 | errors  2.4 | no out  10.7 | hits of 1,000 low balls  2.24
+  hard down, slow                      3368 balls | hits   5.2 | errors  2.0 | no out   7.2 | hits of 1,000 low balls  1.13
+  hard down, mid                      11933 balls | hits   7.3 | errors  2.4 | no out   9.7 | hits of 1,000 low balls  5.62
+  hard down, fast                      4079 balls | hits   9.7 | errors  2.8 | no out  12.4 | hits of 1,000 low balls  2.56
+  hard flat, slow                      3853 balls | hits   6.9 | errors  1.7 | no out   8.6 | hits of 1,000 low balls  1.73
+  hard flat, mid                      13689 balls | hits   8.9 | errors  2.3 | no out  11.3 | hits of 1,000 low balls  7.91
+  hard flat, fast                      4533 balls | hits  11.3 | errors  3.2 | no out  14.5 | hits of 1,000 low balls  3.31
+  hard liner, slow                     1575 balls | hits  12.2 | errors  1.0 | no out  13.1 | hits of 1,000 low balls  1.25
+  hard liner, mid                      5535 balls | hits  12.4 | errors  1.3 | no out  13.7 | hits of 1,000 low balls  4.47
+  hard liner, fast                     1694 balls | hits  14.5 | errors  2.4 | no out  16.9 | hits of 1,000 low balls  1.60
+NOT A CHOP, by exit speed and runner: the floor (slow) and the race (fast less slow)
+  u75, slow                            2007 balls | hits   4.5 | errors  1.4 | no out   6.0 | hits of 1,000 low balls  0.59
+  u75, mid                             7499 balls | hits   6.1 | errors  2.0 | no out   8.1 | hits of 1,000 low balls  2.96
+  u75, fast                            2643 balls | hits   8.4 | errors  1.9 | no out  10.3 | hits of 1,000 low balls  1.43
+  75, slow                             2183 balls | hits   5.6 | errors  1.7 | no out   7.3 | hits of 1,000 low balls  0.80
+  75, mid                              7978 balls | hits   7.1 | errors  2.1 | no out   9.2 | hits of 1,000 low balls  3.66
+  75, fast                             2777 balls | hits  10.3 | errors  2.8 | no out  13.1 | hits of 1,000 low balls  1.85
+  85, slow                             3255 balls | hits   5.9 | errors  1.9 | no out   7.8 | hits of 1,000 low balls  1.25
+  85, mid                             11930 balls | hits   8.2 | errors  2.4 | no out  10.6 | hits of 1,000 low balls  6.36
+  85, fast                             3845 balls | hits  10.9 | errors  2.8 | no out  13.8 | hits of 1,000 low balls  2.72
+  95, slow                             4395 balls | hits   7.8 | errors  1.7 | no out   9.4 | hits of 1,000 low balls  2.22
+  95, mid                             15462 balls | hits   9.4 | errors  2.2 | no out  11.6 | hits of 1,000 low balls  9.41
+  95, fast                             4986 balls | hits  10.9 | errors  2.9 | no out  13.8 | hits of 1,000 low balls  3.52
+  105, slow                            1146 balls | hits   8.6 | errors  1.4 | no out  10.0 | hits of 1,000 low balls  0.64
+  105, mid                             3765 balls | hits   9.1 | errors  1.7 | no out  10.8 | hits of 1,000 low balls  2.23
+  105, fast                            1475 balls | hits  12.8 | errors  3.1 | no out  15.9 | hits of 1,000 low balls  1.23
+BY THE MAN (1 pitcher, 2 catcher, 3 first, 4 second, 5 third, 6 short)
+  man 1, all                          10393 balls | hits  14.0 | errors  2.0 | no out  16.0 | hits of 1,000 low balls  9.43
+  man 1, under 85                      7591 balls | hits  10.9 | errors  2.5 | no out  13.4 | hits of 1,000 low balls  5.36
+  man 1, 85 up, not a chop             2183 balls | hits  25.9 | errors  0.6 | no out  26.5 | hits of 1,000 low balls  3.67
+  man 1, 85 up, not a chop, slow runner    382 balls | hits  20.4 | errors  0.8 | no out  21.2 | hits of 1,000 low balls  0.51
+  man 2, all                            889 balls | hits  10.9 | errors  2.5 | no out  13.4 | hits of 1,000 low balls  0.63
+  man 2, under 85                       880 balls | hits  11.0 | errors  2.5 | no out  13.5 | hits of 1,000 low balls  0.63
+  man 2, 85 up, not a chop           too few (8)
+  man 2, 85 up, not a chop, slow runner too few (0)
+  man 3, all                          19165 balls | hits   5.0 | errors  1.8 | no out   6.8 | hits of 1,000 low balls  6.20
+  man 3, under 85                      9718 balls | hits   4.1 | errors  1.6 | no out   5.7 | hits of 1,000 low balls  2.58
+  man 3, 85 up, not a chop             6779 balls | hits   6.9 | errors  1.9 | no out   8.8 | hits of 1,000 low balls  3.06
+  man 3, 85 up, not a chop, slow runner   1299 balls | hits   6.1 | errors  1.9 | no out   8.0 | hits of 1,000 low balls  0.51
+  man 4, all                          32029 balls | hits   6.4 | errors  1.3 | no out   7.6 | hits of 1,000 low balls 13.24
+  man 4, under 85                     11336 balls | hits   6.5 | errors  1.1 | no out   7.7 | hits of 1,000 low balls  4.81
+  man 4, 85 up, not a chop            15423 balls | hits   6.7 | errors  1.4 | no out   8.1 | hits of 1,000 low balls  6.72
+  man 4, 85 up, not a chop, slow runner   2777 balls | hits   4.9 | errors  1.3 | no out   6.2 | hits of 1,000 low balls  0.88
+  man 5, all                          28462 balls | hits  12.0 | errors  3.1 | no out  15.1 | hits of 1,000 low balls 22.14
+  man 5, under 85                     14457 balls | hits  15.1 | errors  2.6 | no out  17.6 | hits of 1,000 low balls 14.13
+  man 5, 85 up, not a chop             9601 balls | hits   9.8 | errors  3.7 | no out  13.5 | hits of 1,000 low balls  6.08
+  man 5, 85 up, not a chop, slow runner   1656 balls | hits   7.9 | errors  2.5 | no out  10.3 | hits of 1,000 low balls  0.84
+  man 6, all                          33449 balls | hits   8.8 | errors  2.4 | no out  11.2 | hits of 1,000 low balls 19.15
+  man 6, under 85                     11275 balls | hits   9.2 | errors  2.3 | no out  11.6 | hits of 1,000 low balls  6.74
+  man 6, 85 up, not a chop            16372 balls | hits   9.5 | errors  2.5 | no out  12.0 | hits of 1,000 low balls 10.08
+  man 6, 85 up, not a chop, slow runner   2682 balls | hits   7.8 | errors  1.6 | no out   9.5 | hits of 1,000 low balls  1.36
+THIRD AND SHORT by launch, 85 mph and up, then under 85
+  man 5 hard chop                      4404 balls | hits   6.8 | errors  3.6 | no out  10.4 | hits of 1,000 low balls  1.94
+  man 5 hard down                      3674 balls | hits   7.5 | errors  4.6 | no out  12.1 | hits of 1,000 low balls  1.78
+  man 5 hard flat                      4252 balls | hits   9.3 | errors  3.8 | no out  13.1 | hits of 1,000 low balls  2.58
+  man 5 hard liner                     1675 balls | hits  15.8 | errors  1.6 | no out  17.4 | hits of 1,000 low balls  1.72
+  man 5 soft chop                      8632 balls | hits  20.4 | errors  2.4 | no out  22.7 | hits of 1,000 low balls 11.40
+  man 5 soft down                      2473 balls | hits   5.8 | errors  3.1 | no out   8.9 | hits of 1,000 low balls  0.93
+  man 5 soft flat                      2400 balls | hits   6.9 | errors  2.2 | no out   9.2 | hits of 1,000 low balls  1.08
+  man 5 soft liner                      952 balls | hits  11.8 | errors  3.9 | no out  15.7 | hits of 1,000 low balls  0.73
+  man 6 hard chop                      5802 balls | hits   6.2 | errors  2.0 | no out   8.2 | hits of 1,000 low balls  2.34
+  man 6 hard down                      6298 balls | hits   8.4 | errors  2.6 | no out  11.0 | hits of 1,000 low balls  3.43
+  man 6 hard flat                      7350 balls | hits   9.0 | errors  2.8 | no out  11.8 | hits of 1,000 low balls  4.31
+  man 6 hard liner                     2724 balls | hits  13.3 | errors  1.9 | no out  15.1 | hits of 1,000 low balls  2.34
+  man 6 soft chop                      4346 balls | hits  11.0 | errors  2.0 | no out  12.9 | hits of 1,000 low balls  3.09
+  man 6 soft down                      2604 balls | hits   5.2 | errors  2.9 | no out   8.1 | hits of 1,000 low balls  0.88
+  man 6 soft flat                      2967 balls | hits   9.0 | errors  2.4 | no out  11.4 | hits of 1,000 low balls  1.73
+  man 6 soft liner                     1358 balls | hits  11.7 | errors  2.4 | no out  14.1 | hits of 1,000 low balls  1.03
+  man 4 hard chop                      5270 balls | hits   5.0 | errors  1.1 | no out   6.1 | hits of 1,000 low balls  1.71
+  man 4 hard down                      5698 balls | hits   6.0 | errors  1.4 | no out   7.4 | hits of 1,000 low balls  2.22
+  man 4 hard flat                      6857 balls | hits   6.2 | errors  1.5 | no out   7.7 | hits of 1,000 low balls  2.78
+  man 4 hard liner                     2868 balls | hits   9.2 | errors  1.3 | no out  10.5 | hits of 1,000 low balls  1.72
+  man 4 soft chop                      4488 balls | hits   7.4 | errors  1.3 | no out   8.7 | hits of 1,000 low balls  2.15
+  man 4 soft down                      2505 balls | hits   4.1 | errors  1.1 | no out   5.1 | hits of 1,000 low balls  0.66
+  man 4 soft flat                      2987 balls | hits   6.6 | errors  0.9 | no out   7.5 | hits of 1,000 low balls  1.28
+  man 4 soft liner                     1356 balls | hits   8.3 | errors  0.8 | no out   9.1 | hits of 1,000 low balls  0.73
+  man 3 hard chop                      2668 balls | hits   3.3 | errors  2.1 | no out   5.4 | hits of 1,000 low balls  0.57
+  man 3 hard down                      2551 balls | hits   4.4 | errors  2.2 | no out   6.5 | hits of 1,000 low balls  0.72
+  man 3 hard flat                      2965 balls | hits   7.4 | errors  2.1 | no out   9.4 | hits of 1,000 low balls  1.41
+  man 3 hard liner                     1263 balls | hits  11.2 | errors  0.9 | no out  12.1 | hits of 1,000 low balls  0.92
+  man 3 soft chop                      5516 balls | hits   4.4 | errors  1.3 | no out   5.7 | hits of 1,000 low balls  1.58
+  man 3 soft down                      1718 balls | hits   2.3 | errors  2.2 | no out   4.4 | hits of 1,000 low balls  0.25
+  man 3 soft flat                      1737 balls | hits   4.0 | errors  2.0 | no out   5.9 | hits of 1,000 low balls  0.45
+  man 3 soft liner                      747 balls | hits   6.2 | errors  1.9 | no out   8.0 | hits of 1,000 low balls  0.30
