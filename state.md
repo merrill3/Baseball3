@@ -39132,3 +39132,78 @@ MLB by year, 2024 to 2026: lead -.26, -.26, -.16; gain +.17, +.03, -.24; feet to
 - **What cancels:** the session's five. The second is a lesson kept: **`t3e`'s pitcher read right under 60 mph (13.5 for 14.5) by a misplay too costly on balls that reached him too far out and too fast.** The third stands until the middle-steep chop is mended: inside steep balls, too dead under 40 mph (15.4 hits and errors for 19.8) against too lively at 60 to 70 (31.3 for 27.4).
 - **Next for the ground ball: step 7b2f21, paper (report 690):** the middle-steep chop and the spread; the four's outs by feet on `t5` (not read in 688); the strip test (short's hole or the bat). Brief `docs/overhaul/r24/07b2f21-middle-steep-and-strip.md`. It runs after the steal's reach check.
 - **Next:** the steal's turn: **step 7b2u20 (report 689), dispatched now.**
+
+### 689. Step 7b2u20: the steal, R2's reach check, finished (paper only). **The point written beforehand does not meet the rule. Over the twelve seasons 9 of the 30 judged rows are past two errors and 4 past three, and none of 300 redrawn foursomes passes. The race comes right (the coin .185 s, the caught curve 3.03 ft wide, men caught 21.3 of 100); who goes breaks. Runners know the coin: once it is narrower and the level lower, they choose their pitchers more sharply and go when they are nearer second. Of (a) to (e) only (b) holds** (Dec 30, 2026; `claude/r24-07b2u20`; nothing in `js/` or `tools/tests`; no arm, no unplayed seed; `tools/lib/audit/r24-07b2u20/`, `plan.md` pushed before any row was read)
+**Replays:** `e4` on 675 to 686, `e4h` on 675 to 682; all 92 kept hashes the same (`out/replay.txt`).
+**How it was read, unlike 687:** 687 held the tries as they were and redrew outcomes. Here every chance `e4`'s seasons logged goes through the emulator, tries are drawn from its weights and outcomes from the coin, so who goes answers the race.
+
+**The answers, at the point (held ball on), as the brief's rule asks**
+| | At the point | | Without the held ball (a second reading, its own coin and level) |
+|---|---|---|---|
+| (a) twelve seasons: none past three, at most three past two | **No**: 9 past two, 4 past three | | No: 6 and 0 |
+| (b) the readable guards, none past three | **Yes**: the worst is tries under 26 ft/s, 3.05 of 1,000 for 4.24 (-2.6) | | Yes: -1.9 |
+| (c) at least two of three foursomes meet (a) | **No**: 0 of 3 (9 and 4; 9 and 4; 10 and 2) | | No: 1 of 3 (5 and 0; 7 and 0; 2 and 0) |
+| (d) the rule met 7 times in 10 on each | **No**: 0, 0, 0 of 100 | | No: 15, 4, 52 of 100 |
+| (e) gain off left-handers within two errors | **No**: 11.33 ft for 10.89, +3.6 | | Yes: 11.08, +1.6 |
+
+**The point** (`out/fit.txt`)
+| | `e4` | The point | Without the held ball |
+|---|---|---|---|
+| Coin, s; level, s | .2317; .149 | **.1850; .0715** | .1898; .1130 |
+| Lead; cost, left-hander | 0; 0 | .23 ft; .0677 s | .23 ft; .0683 s |
+| How often, right; left | .6611; .4980 | .8666; 1.2386 | .6752; .9098 |
+| Third's factor; habit | | unchanged; unchanged (its row .69 for .67) | the same |
+| Width, ft; caught; tries a season | 3.63; 21.5; 3,173 | 3.03; 21.3; 3,133 | 3.03; 21.3; 3,141 |
+
+*The fit of the point stopped at the plan's 8 rounds with the left share still moving .0011 a round (the line was .001) and the level .0001.*
+
+**The rows past two, twelve seasons** (`out/read.txt`; errors as for four seasons, 40 draws)
+| | MLB | The point | Without the held ball |
+|---|---|---|---|
+| pitchers' spread in tries against | .53 | .73, **+3.7** | .64, +2.0 |
+| gain on tries, left | 10.89 | 11.33, **+3.6** | 11.08, +1.6 |
+| feet to go: catchers' 10th | 54.83 | 53.94, **-3.5** | 54.25, -2.3 |
+| feet to go: mean | 55.94 | 55.18, **-3.1** | 55.46, -2.0 |
+| feet to go: catchers' 50th; 90th | 55.96; 57.20 | -2.7; -2.2 | -1.7; -1.6 |
+| feet to go, 5th | 49.22 | 48.55, -2.8 | 48.71, -2.1 |
+| gain allowed, a season and the next, r | .38 | .57, +2.3 | .56, +2.1 |
+| lead and gain's share of the habit | 16.6 | 3.7, -2.1 | 4.2, -2.0 |
+| caught, last fifth of catchers | 16.1 | 13.9, -1.8 | 13.6, -2.0 (just inside or outside by rounding) |
+
+- **What got better:** the caught curve, every bin inside about one error (4.0, 9.0, 16.7, 27.3, 39.9, 53.8 of 100 for 4.4, 8.3, 15.9, 27.8, 41.9, 51.1), and the lead, release and gain by hand (-.26, +.24, +.07 for -.23, +.26, -.01).
+- **Why the rest breaks.** Held tries are safe, so to keep 21.4 caught the level has to fall by half. The runner judges by that same level, and in this reading doesn't know of holds, so he sees a harder race than he runs: he waits for the better pitcher and the better jump. The rate is then pushed up (.66 to .87) to buy the tries back, which adds them where the odds were already good. Slow runners go too little, fast ones a little too much.
+- 🚩 **687's "a point meets the 30 rows' rule" doesn't stand once who goes is let move.** It held the tries fixed, and named that as its limit.
+- 🚩 **Whether runners know of the held ball is my assumption** (Claude's default, in the plan before rows). The other way was not read. Without the ball the point still misses, so it can't be the whole of the miss.
+
+**Step 1, the emulator** (675 to 682; in the played rows' own errors)
+| `e4h`, left less right | Lead | Release | Gain | Feet to go | Caught |
+|---|---|---|---|---|---|
+| Emulated | -.24 | +.30 | +.11 | -.43 | -3.0 |
+| Played | -.25 | +.19 | +.03 | -.30 | -3.0 |
+| Off | +1.2 | +1.8 | +1.2 | **-2.2** | 0 |
+
+- **One by-hand row is past two: feet to go, by .13 ft.** Carried: at the point the paper's -.37 would play as about -.24, for MLB's -.58. No judged row or guard is that row.
+- `e4h`'s 30 rows: 6 past two, 2 past three. Pitchers' spread .62 for .56 (+5.6), feet to go mean +2.1, catchers' 50th and 90th +3.0 each, gain right -2.0, caught at -2 ft +2.1. The distances are off by about .1 ft, small beside the misses above.
+- The control, `e4`'s own levers: 3 past two over those eight seasons; over twelve, two (the spread .56 for .52, +3.1; the 90th pitcher 1.39 for 1.46, -2.3). **So the emulator itself spreads pitchers too much.**
+- **The carried reading (planned; no verdict):** each row moved by the control's miss. The point: 7 past two, 2 past three (gain left +3.6, catchers' 10th -3.3), still no. 🚩 **Without the held ball: 2 past two, none past three, which would meet (a).** I give it because it was planned. It isn't the point, and its foursomes weren't read that way.
+
+**What cancels at the point.** Holds against a lower level, in men caught. The rate against the level, in total tries. A shorter lead against a longer gain, for left-handers: release is right (+.24 for +.26), while the gain is too long for both hands (right 11.26 for 10.89, +1.8). Too few slow runners against too many fast ones.
+**What the paper can't see:** 614's rows; chances that would differ because earlier steals differ; quicker throws when the runner is ahead (687); tries of third (not refitted: third's lever didn't move); runners who never try (9.6 of 100, not judged). (d) redraws tries and outcomes on fixed chances, with no luck in which chances arise.
+
+**Told and got.** *The architect's five:* 1: the coin right (.185); the level **wrong** (it fell, to .072). 2: wrong, by one row (-2.2). 3: (a) no and (c) no, both wrong at better than or even odds; (d) no, as given (2 in 5). 4: no (told 1 in 2). 5: no (told 1 in 3).
+*Mine:* 1 right twice (.180 to .195; the level falls). 2 wrong twice (feet to go; 6 rows, not four). 3: (a) no, told 1 in 2; (b) yes, right; (c) no, told 1 in 2; (d) no, right; (e) wrong (told 3 in 4). All five: no, told 1 in 5. 4 right.
+**Chosen after rows were seen:** nothing. *A crash while the control's rows were being read, after `e4h`'s had printed, was a pandas table comparison; the one-line fix changes no number.*
+**Defaults of mine, all in the plan:** tries drawn from chances rather than 687's fixed tries; runners don't know of holds; the point is the one with the ball on; the carried reading.
+**Context at the end:** about 70,000 tokens by my own count, so at the brief's line; by past sessions the real count is likely well above it.
+
+### 689a. Ruling on 689 (the steal's reach check): **the point written beforehand misses, so door A does not open. Door B isn't shown. By charter 5.11 R2 it is door C: no third build of the steal. The race can be made right on paper (the luck after the catch .185 s, the caught curve MLB's width), but who goes then breaks, because one number (`STEAL.level`) is both the race and what the runner believes about it. Which steal the game keeps is put to the owner, since the letter's answer would drop the mechanisms of two of the owner's own ratings** (the architect, Dec 30, 2026)
+- **Merged** by squash, no conflict; marker search clean; 689 present once; nothing under `js/`, `tools/tests` or the five docs. 92 kept hashes the same. Nothing was chosen after rows were seen.
+- **The rule, set in the brief before anything was read: (a) to (e) all.** At the point: (a) no (9 of 30 rows past two errors, 4 past three); (b) yes; (c) no (0 of 3 foursomes); (d) no (0 of 300 redraws); (e) no (gain off left-handers 11.33 for 10.89, +3.6). Read without the held ball: (a) no (6 and 0), (c) no, (d) no (15, 4, 52 of 100), (e) yes. **Neither reading passes. I gave all five 1 in 3.**
+- **Told and got (mine):** 1 half (the coin .185, right; the level fell, I said it would rise). 2 wrong by one row. 3: (a) and (c) wrong, (d) as likelier told. 4 the unlikelier half. 5 the likelier half. *The level falling is the thing I didn't see: held tries are safe, so the race has to get harder to keep 21.4 caught, and the runner believes that harder race.*
+- 🚩 **Corrected, mine (687a):** I counted 687's "a point meets the 30 rows" as nearly showing condition 3. It held the tries fixed. **A reach check that doesn't let the runners answer the change is not a reach check.**
+- **The steal's limit, named.** (1) **One level for two things.** `STEAL.level` sits in the race and in the runner's judgement of the race. Any mend of the race (a narrower coin, a held ball) moves what runners believe, so they pick pitchers more sharply (spread of tries against, .73 for .53) and go from nearer second (feet to go 55.18 for 55.94). (2) **Left-handers:** two numbers bring the lead and the release right and push the gain past MLB's. (3) **The held ball** (16.5 of 100 of MLB's tries) doesn't exist in ours, and whether a runner reckons with it is unknown. (4) The paper's own ruler spreads pitchers too much (+3.1 on `e4`'s own levers), so part of (1) is the ruler; with that carried and no held ball the point has 2 past two and none past three. *That reading was planned as a read and is not the point.*
+- **Door B, asked outright: is it the same wall?** Partly. Try 1 missed on where runners are; try 2 mended that and missed on the race's luck and the hand; mending the luck breaks where runners are again. So the two tries stand on either side of one coupling. **A different mechanism exists on paper (the runner's own estimate of the race, apart from the race), but nothing has shown it reaching every gate in a sandbox, and R2 lets a goal's third try start only on that.** I don't open door B on a mechanism I haven't seen work.
+- **Door C. What would reopen it** (the log's line, as R2 asks): a sandbox showing, with the runner's belief split from the race and MLB's held ball in, one point that meets 684a's 30 rows and guards with the tries let move; or MLB data on what runners do against catchers who hold the ball. The natural place is R2.5, where Hold and Daring get their figures.
+- 🚩 **For the owner: which steal the game keeps.** R2's letter says "its last good version", which is the steal as it was before this goal (in `hbfw2`). That steal has no Hold and no habit of the runner's own (both the owner's choices, 661e and Dec 29), and on the foundations it is far from MLB: a tenth of a second of the catcher's time is worth 17.7 men caught of 100 for MLB's 10.7 (`e4`'s race: 7 to 10); runners' leads explain 91 of 100 of who tries for MLB's 17 (`e4`: 5); runners differ twice MLB's in where they are (`e4`: within 1.5 errors at the 5th and 95th). `e4` failed its gate on two rows of 30 and holds every guard. **Taking a candidate that failed its gate is setting a gate aside, which is the owner's to do, not mine. My pick: `e4` as judged becomes the working steal with its two misses written down as known misses (runners who are ahead caught too often, 13.0 of 100 for 8.3 at 2 ft; gain off left-handers 10.42 ft for 10.89), no further steal build in R, reopened at R2.5.** Until the owner answers nothing moves: every 7b2 lever is off in `js/` either way.
+- **Owed before that choice is final, a read, not a build:** the old steal (`hbfw2`) on 684a's 30 rows on seasons already played, beside `e4`, so "nearer MLB" is counted row by row and not said from memory. It goes in the next steal-side session's first part (the runner-side sheet, when its turn comes).
+- **Next:** the ground ball's turn: **step 7b2f21 (report 690), dispatched now.**
