@@ -1,0 +1,12 @@
+MLB   at release   sd 3.60, width by 10th and 90th 2.80, by 25th and 75th 2.59; skew +2.23, tails (0 is a normal curve) +9.7; tries past 10 ft from the mean: closer to second 2.1 of 100, farther 0.0; the middle 96 of 100 alone: sd 2.67
+MLB   at the catch sd 4.12, width by 10th and 90th 3.32, by 25th and 75th 3.12; skew -1.91, tails (0 is a normal curve) +7.7; tries past 10 ft from the mean: closer to second 2.6 of 100, farther 0.0; the middle 96 of 100 alone: sd 3.13
+      right: 6443 tries, feet at release mean 22.92 sd 3.83 width 2.94 | 5 to 95 18.5 19.3 20.6 22.3 24.2 26.8 29.3; caught 21.8
+      left: 2028 tries, feet at release mean 22.71 sd 2.74 width 2.49 | 5 to 95 18.7 19.5 21.0 22.6 24.2 25.9 26.9; caught 18.5
+      inside a runner-season: sd at release 3.17, at the catch 3.69
+ours  at release   sd 3.88, width by 10th and 90th 3.88, by 25th and 75th 3.94; skew +0.29, tails (0 is a normal curve) +0.0; tries past 10 ft from the mean: closer to second 0.9 of 100, farther 0.1; the middle 96 of 100 alone: sd 3.46
+ours  at the catch sd 4.60, width by 10th and 90th 4.60, by 25th and 75th 4.64; skew -0.15, tails (0 is a normal curve) -0.0; tries past 10 ft from the mean: closer to second 1.8 of 100, farther 1.2; the middle 96 of 100 alone: sd 4.10
+      right: 21331 tries, feet at release mean 22.94 sd 3.87 width 3.88 | 5 to 95 16.9 18.1 20.2 22.8 25.5 28.0 29.6; caught 23.1
+      left: 7569 tries, feet at release mean 23.06 sd 3.90 width 3.89 | 5 to 95 17.0 18.2 20.3 22.9 25.6 28.2 29.8; caught 21.5
+      inside a runner-season: sd at release 3.69, at the catch 4.45
+the gap in sd at the catch, 0.49 ft: from the release 0.32 (67 of 100), from the growth 0.16
+the gap in width by 10th and 90th, 1.28 ft: from the release 1.27 (100 of 100), from the growth 0.00 (growth MLB 1.185, ours 1.186)

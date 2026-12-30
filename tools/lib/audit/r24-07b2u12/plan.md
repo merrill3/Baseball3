@@ -26,3 +26,7 @@ The new rows by one code for both sides. The question of one number: an error of
 5. The far-behind share comes to 4 to 6 of 100, MLB 3.0: a normal curve's far end (3 in 5).
 6. One number does not serve both: the foot asks for more (3 in 5).
 7. Runners' spread in men caught 4.5 to 5.4 (1 in 2).
+## Added after part 1's rows were seen, before any round (Dec 30, 2026)
+- **My own rule fell in a gap.** By sd ours is .28 ft wider at release (my (a) asked .4, my (b) .2 or less). The brief's words decide it: MLB's tries *are* narrower at release, by 3.6 errors, and by the 10th to 90th far narrower (2.80 for 3.88 as a normal curve's sd), with the same growth to the catch (1.185, 1.186). **(a).** `shape674.py` was added to see why the two rulers differ: MLB's sd is made by the 2 tries of 100 that are ten feet or more ahead.
+- **The three aims for `try.sd` can't all be met by a normal jump** (sd 4.12 asks more than the 10th and 90th, -4.30 and +4.21, do). Their weights stay as written in `fit674.py` before any row was seen: sd to .05 ft, each end to .1.
+- **Hold:** MLB's lists give feet at release and not the gain, so `lasting()` can't be used on MLB's gain. Both sides are read by season means less their luck (`noise()`): MLB .94, `c4` 1.05.
