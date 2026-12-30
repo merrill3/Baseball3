@@ -1,0 +1,12 @@
+MLB balls dealt a tracked place or his own: 100 of 100
+1. balls within 10 degrees of the middle, of 100 of the kind: MLB as written, MLB tracked (years), ours
+  hard, no chop  19.1  21.7 (21.3 21.7 21.9)  27.2
+  hard chop      16.6  19.4 (20.1 19.3 18.8)  25.3
+  soft, no chop  15.7  19.0 (18.9 19.2 18.8)  23.2
+  soft chop      15.7  17.1 (17.2 17.4 16.8)  19.0
+  all            17.5  20.0 (19.9 20.1 20.0)  24.7
+2. his balls of 1,000 low balls, and the gap split at the mean of the other (cells: 5 mph by degrees 0 5 10 15 20 30 45)
+  hard, no chop  MLB 14.2 ours 17.8 | balls there +3.3, how often +0.4 | within 10 degrees: balls 108.0 140.5 (x1.30), his of 100 9 10; wider: his of 1,000 4.4 3.6, of 100 1.1 1.0
+  hard chop      MLB 4.0 ours 7.1 | balls there +0.9, how often +2.3 | within 10 degrees: balls 24.9 30.6 (x1.23), his of 100 12 18; wider: his of 1,000 1.1 1.6, of 100 1.1 1.8
+  soft, no chop  MLB 8.5 ours 13.5 | balls there -0.2, how often +5.1 | within 10 degrees: balls 33.6 36.2 (x1.08), his of 100 19 27; wider: his of 1,000 2.3 3.5, of 100 1.6 2.9
+  soft chop      MLB 40.7 ours 31.9 | balls there +4.1, how often -12.9 | within 10 degrees: balls 33.6 39.3 (x1.17), his of 100 52 48; wider: his of 1,000 23.2 13.2, of 100 14.3 7.9

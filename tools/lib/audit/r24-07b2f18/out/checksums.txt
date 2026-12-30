@@ -1,0 +1,4 @@
+c18 none: checksum 7aa3cff8 all checks passed
+c18 t1c: checksum cfa2be74 all checks passed
+c18 t3e: checksum d967b5d0 all checks passed
+c18 hbfw2: checksum 39096a04 all checks passed

@@ -1,0 +1,15 @@
+MLB               hard, no chop 14.2 hard chop 4.0 soft, no chop 8.5 soft chop 40.7 | all 67.4 | flat ones over 6 ft to the side 49 of 100
+played            hard, no chop 17.8 hard chop 7.1 soft, no chop 13.5 soft chop 31.9
+[0.05, 1, 0]      hard 16.6 x1.17 hchop 7.2 x1.80 soft 13.9 x1.62 schop 31.9 x0.78 | all 69.6 | wide 45 | C +0.0 1B +0.0 2B +0.0 3B +0.0 SS +0.0 none +0.0
+[0.15, 1, 0]      hard 7.0 x0.49 hchop 5.3 x1.33 soft 10.0 x1.17 schop 29.5 x0.73 | all 51.9 | wide 46 | C +0.0 1B +0.1 2B +8.3 3B +0.2 SS +7.3 none +2.8
+[0.25, 1, 0]      hard 3.5 x0.25 hchop 2.9 x0.73 soft 6.9 x0.81 schop 27.4 x0.67 | all 40.7 | wide 47 | C +0.0 1B +0.2 2B +14.0 3B +0.4 SS +12.4 none +3.5
+[0.35, 1, 0]      hard 2.6 x0.19 hchop 1.1 x0.28 soft 5.2 x0.61 schop 24.9 x0.61 | all 33.8 | wide 49 | C +0.0 1B +0.2 2B +17.6 3B +0.5 SS +15.6 none +3.7
+[0.5, 1, 0]       hard 2.5 x0.18 hchop 0.1 x0.02 soft 3.9 x0.45 schop 20.7 x0.51 | all 27.2 | wide 51 | C +0.0 1B +0.3 2B +21.1 3B +0.7 SS +18.8 none +3.7
+[0.05, 1.4, 0]    hard 16.5 x1.17 hchop 7.1 x1.76 soft 13.6 x1.59 schop 30.2 x0.74 | all 67.5 | wide 45 | C +0.0 1B +0.1 2B +1.1 3B +0.1 SS +0.9 none +0.0
+[0.05, 2, 0]      hard 16.4 x1.16 hchop 7.0 x1.73 soft 13.4 x1.56 schop 28.9 x0.71 | all 65.7 | wide 45 | C +0.0 1B +0.2 2B +1.9 3B +0.4 SS +1.6 none +0.1
+[0.05, 3, 0]      hard 16.4 x1.16 hchop 6.8 x1.70 soft 12.9 x1.51 schop 24.3 x0.60 | all 60.5 | wide 44 | C +0.0 1B +1.8 2B +2.6 3B +2.6 SS +2.3 none +0.1
+[0.05, 1, -0.1]   hard 16.6 x1.17 hchop 7.2 x1.80 soft 14.0 x1.63 schop 32.2 x0.79 | all 70.0 | wide 45 | C -0.0 1B -0.1 2B +0.0 3B -0.3 SS +0.0 none +0.0
+[0.05, 1, -0.25]  hard 16.6 x1.17 hchop 7.2 x1.80 soft 14.0 x1.64 schop 32.7 x0.80 | all 70.5 | wide 45 | C -0.0 1B -0.3 2B +0.0 3B -0.6 SS -0.0 none +0.0
+[0.05, 1, -0.5]   hard 16.6 x1.17 hchop 7.2 x1.80 soft 14.2 x1.66 schop 33.4 x0.82 | all 71.4 | wide 45 | C -0.1 1B -0.6 2B -0.0 3B -1.0 SS -0.0 none +0.0
+[0.25, 1, -0.25]  hard 3.5 x0.25 hchop 2.9 x0.73 soft 7.1 x0.83 schop 28.1 x0.69 | all 41.6 | wide 48 | C -0.0 1B -0.1 2B +14.0 3B -0.2 SS +12.4 none +3.5
+[0.05, 1, -9]     hard 16.6 x1.17 hchop 7.2 x1.80 soft 16.6 x1.94 schop 51.1 x1.26 | all 91.5 | wide 49 | C -0.1 1B -8.7 2B -0.7 3B -11.5 SS -0.8 none +0.0
