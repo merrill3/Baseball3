@@ -1,4 +1,4 @@
-# Outside question 21: where a thrown-away ball ends, and what the runners get (written Dec 29, 2026; NOT sent)
+# Outside question 21: where a thrown-away ball ends, and what the runners get (written Dec 29, 2026; sent to the owner Dec 30, 2026, after answer 20 was tested)
 Written by step 7b2y (`state.md` 645); given its context by the architect (648b). Held: one question goes to the owner at a time. Not urgent: the errors' candidate (7b2y2) can be played without it.
 
 ```
