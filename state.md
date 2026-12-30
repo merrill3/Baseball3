@@ -37497,3 +37497,8 @@ The architect's line 1 has its own overturn: "if ours is at MLB's floor already,
   4. **Soft chops at third** (MLB 20.4, ours 15.2), with the quicker play on slow balls that was already queued (664a, 666a).
   Each is built and read as a part on spent seasons, one at a time; the rule and its pass rate are set beforehand with each row's true reading; then one judged play. *Why not leave it: speed's worth on the ground ball is a foundation the ratings stand on, and a total that is right by two wrongs is the thing the owner asked me to hunt.*
 - **Next, one session:** the steal's step 7b2u13 (report 676). The ground ball waits for the owner's answer.
+
+### 675b. 🚩 The owner allows the infield's fourth try (Dec 30, 2026)
+- **Asked:** "May the infield have a fourth try, built this way?" (675a's plan: the back door shut; a misplay costs time and the runner's legs decide; balls off the pitcher; soft chops at third; each a part on spent seasons, then one judged play). **The owner: "Go for it".**
+- **So:** the parts are built and read one at a time on spent seasons 631 to 634 (the build seeds), on a scratch copy, nothing in `js/` until a verdict passes. **Seeds 687 to 690 are reserved for its one judged play** (683 to 686 are the steal's). The rule and its pass rate are set before that play, each row with its true reading for a right model (672a), and MLB's own years must pass it.
+- **First part, step 7b2f15** (brief `docs/overhaul/r24/07b2f15-misplay-costs-time.md`): the door shut and a misplay that costs time, sized on MLB's curve by the runner's time to first. It goes out when the one seat is free (the steal's step 7b2u13 is running).
