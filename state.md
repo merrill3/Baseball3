@@ -39923,3 +39923,137 @@ Ours is steeper at third and short. *Part of that could be the ruler: MLB's seco
 - **What cancels:** nothing new in the totals; the band's cancel "third's misplays against his late balls" (693a) falls with the band. Third is simply too clean on hard balls (-1.42 at 90 mph up) and second and short too poor (+1.76, +2.18).
 - **Ruled: the build for the men, step 7b2f26, a part on `t5` (report 695).** A misplay level for each of the four, with one common share of errors and one common slope by exit speed; the double play's turn (two numbers). Every lever pinned to its own row; the pitcher's form waits for the chop's joint part (his balls change there). Brief `docs/overhaul/r24/07b2f26-the-mens-part.md`.
 - **Next:** step 7b2f26, dispatched now.
+
+### 695. Step 7b2f26: the four infielders' misplay, a level for each man; the double play's turn (part `t6` on a scratch copy; no verdict). **All pinned rows land within two errors in one round, and errors by man come within .4 of 100 at all four. The relay is right at last, and that uncovers a new fault: ours get the out at second too often, so double plays now pass MLB's (45.4 of 100 chances for 40.9; `t5` 37.8).**
+
+Base `t5` (`a75a19bb`); `t6` plays **`e4225206`**. Seasons 631 to 634 only, one round of two. Nothing under `js/` or `tools/tests`. Scripts, plan (pushed before any season was read) and rows: `tools/lib/audit/r24-07b2f26/`.
+
+#### The levers (scratch copy, off when left out)
+| Lever | Was | `t6` | Pinned by |
+|---|---|---|---|
+| `BALL.misplay.four.at`: first, second, third, short | .110 for all | **.166, .074, .152, .079** (errors .008 .004 .005 .006) | his hits and errors of 100 had, 80 mph up |
+| `.four.ev`, one slope | .327 | .28 (.04) | the shape over 80, 90, 100 |
+| `.four.err`, one share | .311 | .315 (.02) | errors of 100 had, the four together |
+| `BALL.two.pivot`, seconds | .717 | .594 | the relay's seconds by man |
+| `BALL.two.back`, seconds a foot, in place of `wide` (.0091 past 40 ft) | - | .0047 | the same |
+
+- **Read in the code:** `misplay.ev` is also the pitcher's and catcher's slope, and `at` and `err` the catcher's. The four therefore got their own keys; the pitcher's and catcher's stay to the digit. A dropped liner (.2 of 100 balls) and wild throws (.7) are in the rows, and no level touches them.
+- **The long feed goes by feet and by side:** feet x (1 + cos A) / 2, A the angle at the bag between the feeder and first. It is the part of the feed the pivot man has to turn back. Middles, first, second, third, short: 82, 35, 71, 36 ft of feed; 81, 30, 29, 7 ft turned back.
+- **Beside the plainer forms** (two numbers each; seconds left at the four men): this one -.005 .008 -.007 -.007; by feet only -.092 -.033 .087 .041; a flat extra from the right side -.205 .057 -.054 .042.
+
+#### The pinned rows (MLB with its years; one error in brackets)
+| | MLB | `t5` | paper | `t6` played |
+|---|---|---|---|---|
+| hits and errors of 100 had, 80 up: first | 5.8 (6.0 5.7 5.6) | 4.1 | 5.7 | 5.2 (.2), 1.9 errors short |
+| second | 6.1 (6.0 6.3 5.9) | 7.9 | 6.1 | 6.1 (.2) |
+| third | 10.6 (10.9 10.4 10.6) | 8.6 | 10.6 | 10.4 (.3) |
+| short | 9.7 (10.4 9.1 9.6) | 11.8 | 9.7 | 9.5 (.2) |
+| the four at 80, 90, 100 up | 8.2 8.1 8.3 | 8.0 8.9 9.4 | 7.9 8.4 8.1 | 7.8 8.0 8.0 |
+| errors of 100 had, the four | 2.17 (.06) | 2.24 | 2.17 | 2.12 (.04) |
+| relay, seconds to take off: first | 0 | .106 | -.005 | -.024 (.024) |
+| second, third, short | 0 | .053 .249 .124 | .008 -.007 -.007 | .009 .006 .004 (.011 to .016) |
+
+No row is past two errors, so round 2 wasn't played.
+
+#### The unfitted rows
+**Errors of 100 had** (`t6` seasons):
+
+| | MLB | `t5` | `t6` | under 80 mph: MLB, `t5`, `t6` | hits and errors under 80: MLB, `t5`, `t6` |
+|---|---|---|---|---|---|
+| first | 1.8 (2.0 1.6 1.7) | 1.1 | **1.6** (1.6 1.6 1.6 1.4) | 1.5, .7, 1.3 | 5.5, 3.2, 4.9 |
+| second | 1.3 (1.3 1.3 1.2) | 2.0 | **1.7** (1.8 1.5 1.8 1.7) | 1.1, 1.4, 1.3 | 7.7, 9.9, 8.2 |
+| third | 3.2 (3.2 3.0 3.3) | 2.4 | **3.0** (3.0 3.0 3.0 3.1) | 2.6, 1.8, 2.2 | 19.1, 16.7, 17.9 |
+| short | 2.4 (2.5 2.2 2.5) | 3.0 | **2.1** (2.3 2.1 2.0 2.0) | 2.3, 2.2, 1.6 | 11.7, 15.4, **14.5** |
+
+**By the bat alone:** hits of 1,000 low balls, ours less MLB (`t5`, then `t6`; `t5` repeats 694's table to the digit):
+
+| | under 60 | 60 | 70 | 80 | 90 up | all |
+|---|---|---|---|---|---|---|
+| first | -.15, .03 | -.28, -.02 | -.34, -.07 | -.43, -.20 | -.74, -.51 | -1.95, **-.76** (.29) |
+| second | .11, -.05 | .13, .10 | .53, .01 | .47, .00 | 1.76, -.08 | 3.00, **-.01** (.43) |
+| third | .78, .75 | -.41, -.24 | -.99, -.56 | -.96, -.50 | -1.42, -.84 | -3.00, **-1.39** (.60) |
+| short | .27, .23 | .86, .79 | .86, .58 | .93, .54 | 2.18, .45 | 5.09, **+2.59** (.73) |
+
+- Short's hard balls are mended. What is left is its slow ones: 1.60 of the 2.59 are under 80 mph.
+
+**Turned of 100 outs at second:**
+
+| | MLB (years) | `t5` | `t6` | under 75, 75, 90 up: MLB; `t6` | batter under 4.25, 4.25, 4.45, 4.65 s up: MLB; `t6` |
+|---|---|---|---|---|---|
+| first | 59.1 (56 61 60) | 43.9 | 56.1 | 38 59 75; 40 57 73 | 46 51 68 76; 40 53 70 81 |
+| second | 59.7 (60 59 60) | 53.1 | 56.5 | 42 53 68; 32 49 68 | 39 52 68 85; 40 51 66 84 |
+| third | 59.3 (58 61 60) | 38.2 | 56.3 | 43 56 71; **33** 57 74 | 35 49 67 77; 38 52 60 77 |
+| short | 69.0 (69 69 68) | 57.7 | 66.9 | 52 65 76; **41** 63 76 | 47 62 76 86; 47 61 73 88 |
+
+- By the batter's legs it now follows MLB's curve. On balls under 75 mph three of the four are still 10 or 11 short.
+
+**Double plays of 100 chances** (690's ruler, as the brief's; seasons):
+
+| | MLB | `t5` | null pair | `t6` |
+|---|---|---|---|---|
+| the four | 40.9 (41.3 41.0 40.3) | 37.8 | 38.0 | **45.4** (46.0 45.8 44.2 45.7) |
+| second | 41.6 | 41.8 | 42.4 | 45.7 |
+| third | 38.4 | 27.7 | 26.9 | 40.2 |
+| short | 51.5 | 46.0 | 46.3 | 54.5 |
+
+- First's line isn't on that ruler's print. By who ended with the ball: MLB 28.0, `t5` 27.5, `t6` 32.8. *My MLB rows are 1 to 2 off the brief's (39.0, 53.3, 42.6), and first's 28.0 is far from its 36.8; I didn't trace why.*
+
+**Why they pass MLB's** *(after rows were seen, `after26.py`; first only taken, under two outs)*. Outs at second of 100 balls had, MLB then `t6`:
+
+| | all | under 75 mph | 75 to 90 | 90 up |
+|---|---|---|---|---|
+| first | 63.3, 67.6 | 52.3, 62.2 | 66.8, 76.9 | 70.7, 63.9 |
+| second | 72.4, 78.4 | 56.8, 64.8 | 72.0, 81.1 | 78.6, 81.2 |
+| third | 66.6, 74.7 | 51.9, 64.9 | 71.2, 83.3 | 74.1, 75.3 |
+| short | 78.4, 81.2 | 69.6, 73.6 | 77.8, 83.7 | 81.6, 81.7 |
+
+- `t5` had it too (third 76.6). It sits under 90 mph: our men try for second, and get the out, on balls where MLB's take first. The late relay hid it. *Whether it is the choice or the feed's speed isn't measured.*
+
+**The fair ruler** (of 1,000 low balls, ours less MLB; `t5`, then `t6`; error of `t6`):
+
+| | hits | errors | outs |
+|---|---|---|---|
+| first | -1.4, -.3 (.2) | -.8, -.2 (.2) | 6.8, 5.5 (4.2) |
+| second | 2.6, -.5 (.4) | 1.7, 1.0 (.1) | .0, 3.3 (4.4) |
+| third | -3.7, **-2.1** (.4) | -1.6, -.6 (.1) | -5.2, -8.6 (4.4) |
+| short | 3.5, 1.3 (.7) | 1.0, -.7 (.3) | -10.1, -4.6 (2.8) |
+
+- **The four's outs within 10 ft: -7.0 to -5.6.** The levels move outs between the men more than they add any.
+
+#### Guards (each beside the null pair `t5n` less `t5`)
+| | MLB | `t5` | `t5n` | `t6` |
+|---|---|---|---|---|
+| pitcher: hits, errors of 1,000 | 8.7, 1.3 | 13.2, .4 | 13.0, .4 | 13.2, .4 |
+| catcher: hits, errors | .6, .1 | .9, .4 | .9, .3 | .9, .4 |
+| double plays of 100 chances: pitcher; catcher | 26.3; 5.2 | 21.2; 2.9 | 22.8; 2.5 | 21.9; **8.3** |
+| chops, feet when had, 10 50 90 | | 32 91 117 | 33 91 117 | 33 91 117 |
+| infield hits of 1,000 low balls | 70.8 (71.8 71.1 69.4) | 69.0 | 68.5 | **66.2** |
+| ... sprint under 26, 26, 27.5, 29 up | 49 63 78 101 | 44 59 75 96 | 42 58 74 102 | 42 58 **70** 96 |
+| all hits on low balls (*693's mix; the brief's 276.0 is another*) | 264.1 | 268.6 | 269.0 | 267.3 |
+| runs a team a game (read) | | 4.375 | 4.363 | 4.319 (4.29 4.24 4.39 4.36) |
+
+- **The catcher's double plays moved, by my form:** `wide` cost his long feed about .8 s, `back` about half. The turn acts on every relay, his and the pitcher's too.
+- Infield hits fall 2.8, away from MLB; the null pair moves .5.
+
+#### What the levers trade against
+- **A level** moves hits and errors together, so one row pins it and the other checks it. With one share, second has the right hits and .4 too many errors; short has .3 too few errors and too many hits.
+- **The turn** trades with how often the out at second is made. Pinned to seconds, it can't hide that any more. Fitting it to the count of double plays would have hidden it.
+
+#### What cancels
+1. **Double plays:** in `t5` too many outs at second x too few turned gave 37.8 for 40.9. With the turn right the first half stands alone (+4.5).
+2. **First and third against second and short, by the bat:** `t5` -4.95 against +8.09; `t6` -2.15 against +2.58. Much smaller, still opposite. The four's total (+.4) is right by third and short.
+3. **Hits on low balls (+3.2 of 1,000)** are the pitcher's +4.5 with the four at -1.6 on the fair ruler.
+4. **Third:** his rates are right at 80 up (10.4 for 10.6) and his hits still 2.1 short, with his outs 8.6 short: he has too few balls. MLB's own years move by as much there.
+
+#### Told and got
+- **The architect's:** (1) errors within .5 at three or more: **right**, all four (-.2, +.4, -.2, -.3). (2) By the bat within 1.5 at each man: **wrong** (short +2.59; the other three are); short over by 1 or more: **right**. (3) Turned within 4 at all four: **right** (-3.0 -3.2 -3.0 -2.1); third 35 to 42 and short 49 to 56: **right** (40.2, 54.5). *Both are inside, yet the four together are past MLB.* (4) Outs near their spots within 3: **wrong** (-5.6).
+- **Mine:** (1) levels: **right**, all four in range. (2) Slope under .15: **wrong** (.28). (3) By the bat, first, second and third within 1.5, short not: **right**. (4) Third past MLB under 80: **wrong** (17.9 for 19.1). (5) Relay within .04 s: **right**. (6) Runs move under .06: **right**, barely (-.056).
+
+#### Chosen by me, or after rows were seen (Claude's defaults)
+- **Before:** the four's own keys; the turned-back feed, *chosen knowing 693's four seconds, which are the same rows that pin it: two numbers for four rows, so its fit is weaker proof than it looks*; the paper's reweighting; no refit from played arms.
+- **After:** `after26.py`; not playing round 2 with first at 1.9 errors.
+- **Not done:** no new-seed check; the 10-short turn under 75 mph has no cause shown.
+
+**My advice:** keep `t6`'s form and numbers. Next, on paper, the choice of second or first on balls under 90 mph (`BALL.two.pick` asks only the pitcher and the first baseman now; second, third and short use one flat margin). Don't slow the turn to mend the count.
+
+*Checksums on the copy, levers off: none `7aa3cff8`, `hbfw2` `39096a04`, `t1c` `cfa2be74`, `t3e` `d967b5d0`, `t5` `a75a19bb`, `t5n` `85c919db`; new `t6` `e4225206`.*
