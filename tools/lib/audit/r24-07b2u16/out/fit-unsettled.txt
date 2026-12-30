@@ -1,0 +1,52 @@
+  habit      MLB 0.670 | e2 played 0.820 (0.020), emulated 0.805 | aim 0.670
+  LR         MLB 0.780 | e2 played 0.780 (0.020), emulated 0.791 | aim 0.780
+  hold       MLB 0.940 | e2 played 0.580 (0.120), emulated 0.768 | aim 1.128
+  relhand    MLB 0.270 | e2 played 0.130 (0.040), emulated 0.097 | aim 0.270
+  third      MLB 531.218 | e2 played -, emulated 531.218 | aim 531.218
+  band 0     MLB 4.240 | e2 played 3.610 (0.230), emulated 3.681 | aim 4.240
+  band 1     MLB 8.378 | e2 played 9.013 (0.430), emulated 8.989 | aim 8.378
+  band 2     MLB 16.739 | e2 played 16.656 (0.270), emulated 16.535 | aim 16.739
+  band 3     MLB 29.696 | e2 played 28.164 (1.240), emulated 27.434 | aim 29.696
+  band 4     MLB 48.807 | e2 played 47.768 (1.710), emulated 47.633 | aim 48.807
+  runner 25  MLB 0.477 | e2 played 0.462 (0.010), emulated 0.483 | aim 0.498
+  runner 50  MLB 1.376 | e2 played 1.209 (0.030), emulated 1.205 | aim 1.376
+  runner 75  MLB 3.130 | e2 played 2.681 (0.100), emulated 2.618 | aim 3.130
+  runner 90  MLB 4.932 | e2 played 4.959 (0.150), emulated 4.950 | aim 4.932
+e3
+  turn 1: habit 0.7534 green 0.5028 lev2 0.1590 L 0.4472 lev3 0.4305
+  turn 2: habit 0.7340 green 0.5331 lev2 0.1464 L 0.4458 lev3 0.4233
+  turn 3: habit 0.7358 green 0.5733 lev2 0.1373 L 0.4451 lev3 0.4173
+  turn 4: habit 0.7503 green 0.7233 lev2 0.0930 L 0.4408 lev3 0.3862
+  turn 5: habit 0.7475 green 0.5733 lev2 0.1566 L 0.4473 lev3 0.4345
+  turn 6: habit 0.7341 green 0.6341 lev2 0.1256 L 0.4439 lev3 0.4103
+  turn 7: habit 0.7531 green 0.7841 lev2 0.0613 L 0.4385 lev3 0.3706
+  turn 8: habit 0.7453 green 0.6341 lev2 0.1513 L 0.4464 lev3 0.4368
+  turn 9: habit 0.7426 green 0.6977 lev2 0.1072 L 0.4424 lev3 0.4017
+  turn 10: habit 0.7165 green 0.5477 lev2 0.1972 L 0.4520 lev3 0.4697
+e3h: e3, the cost and the left-hander's share of goes only
+  turn 1: leftCost 0.0302 L 0.5179
+  turn 2: leftCost 0.0302 L 0.5180
+  emulated         e2       e3      e3h      aim
+  band 0        3.681    3.468    3.398    4.240
+  band 1        8.989    9.510    9.372    8.378
+  band 2       16.535   19.784   19.612   16.739
+  band 3       27.434   37.476   37.406   29.696
+  band 4       47.633   76.601   76.918   48.807
+  runner 10     0.123    0.218    0.213         
+  runner 25     0.483    0.647    0.636    0.498
+  runner 50     1.205    1.623    1.613    1.376
+  runner 75     2.618    3.518    3.509    3.130
+  runner 90     4.950    6.687    6.687    4.932
+  runner never    9.993    7.788    7.912         
+  habit         0.805    0.670    0.670    0.670
+  LR            0.791    0.790    0.780    0.780
+  out          21.531   18.294   17.997         
+  gainL        10.621   10.220   10.394         
+  gainR        10.989   10.478   10.478         
+  tries      3123.646 4185.597 4172.881         
+  relsd         2.422    2.426    2.428         
+  dhand        -0.126   -0.129   -0.346         
+  relhand       0.097    0.100    0.270    0.270
+  hold          0.768    0.988    0.978    1.128
+  third       531.218  784.881  784.881  531.218
+  outL-R        0.284    0.034   -1.188         
