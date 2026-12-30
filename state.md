@@ -40416,3 +40416,129 @@ Below 0 degrees every cell is inside two errors. Level balls under 70 mph: 24.1,
 - **Not tested, and not built on:** tries hidden by the scoring; the feed's speed; the runner's seconds (three highlight times, each a fast one: 3.37, 3.55, 3.70 s, where our middle is 3.50: **flagged, our runner from first may be quick by .2 s or more; no public count to pin it**); the pull of his own movement (ours can be read by where he fields it: third is over in 6 of 6 cells).
 - **Told beforehand (mine, 696a's guess "perfect sight is the larger part" was the session's; mine was none).** No told line was set for this test; its rule was the answer's own (item 1).
 - **Ruled: the choice's part, queued behind 699** (one session at a time): **(1)** a flat chance that a play to second gets no out there, one number for the four (pinned by won of 100 gone, 96.0) and one for the pitcher (90.5); **(2)** the bar: one number for second, third and short, pinned by went under 90 mph; the pitcher's and the catcher's each by their own went (45.3; 15.8); first base's as it is until its step-on-the-bag play exists; **(3)** read, not fitted: by the runner's speed (7 to 9 of 100 between thirds), by man, 90 mph up, the cells near the bag, full counts, double plays with first only. A term for moving away from second only if third's rows stay past two errors with one bar.
+
+### 699. Step 7b2f30: what a level ball the pitcher knocks down costs him; the guards of `t7` (part `t7b` on a scratch copy; no verdict). **One number, 2.11 s more, brings his hits on level balls to 2.0 of 1,000 low balls (MLB 1.9; `t7` .9), and the unfitted test passes: outs of 100 uncaught go from 78 to 46 (MLB 41). All but one of the guards hold. The one that moved is `t7`'s doing, not the new number's: he now starts too many double plays, 35 of 100 chances for MLB's 26 (`t6` 22)** (Dec 30, 2026; `claude/r24-07b2f30`; nothing in `js/` or `tools/tests`; `t7b` `8ab20ae1`; seasons 631 to 634, spent, one round; 687 to 690 and 561 to 566 not played; `tools/lib/audit/r24-07b2f30/`, told first in `plan.md`)
+
+*MLB 2024 to 2026, its years in brackets. Low balls: launch under 10, no bunts, high parks out. Ours on MLB's mix by the bat (697's weights) unless said. One error as (.5); \* is past two errors. "Had" = ended with it. "Level" = launch 0 to 10. "Null" = `t5n` less `t5`. "Moved" = past two errors from `t6` and past the null pair's shift.*
+
+🚩 **For you to rule on**
+1. **`t7b` as the base, or not.** It does what it was fitted for, and against `t7` no guard is worse. His outs are still 3.6 (1.0) of 1,000 too many.
+2. **His double plays (+9 of 100 chances) are a new open fault.** `t6`'s misplays hid it. By the counts below, about 6 of the 9 is which balls he has in those chances, and about 3 is what he does with them.
+
+**The lever** (off when left out; not a draw more)
+
+| lever | value | pinned by |
+|---|---|---|
+| `BALL.misplay.P.airLost`: seconds added to what a ball knocked down by `air` costs him | 2.11 | his hits on level balls by the bat, 1.9 of 1,000 |
+
+- **Where it acts, from the code:** the cost of a knocked-down ball is one draw (`lost`, mean 2.1 s), added to when he is ready to throw. The man who dropped it always picks it up. One flag tells `air`'s ball from `BALL.quick`'s and from one lost after a bounce, so nothing shared moves. No conflict with the brief.
+- **Why seconds, not a share more** (settled before any row, from the form): with a longer mean on that draw, many knock-downs would still cost almost nothing.
+- **Why it takes so much:** had he held the ball, he'd beat the batter to first by 2.3 s in the median (1.9 to 2.7, 10th to 90th).
+- **Its reach is short:** on paper 2 s gives 1.81 hits, 2.5 s 2.15, and past 3 s nothing more (2.24), because nearly every knock-down is lost by then.
+
+**1. The pin and the unfitted test**
+
+| | MLB (years) | `t6` | `t7` | `t7b` |
+|---|---|---|---|---|
+| **pinned:** level hits by the bat, of 1,000 | 1.9 (1.8 2.2 1.7) | .4 | .9 | **2.0** (.1; seasons 1.8 2.2 1.8 2.1) |
+| **outs of 100 uncaught**, 70 mph up | 41 | | 78 (2.3) | **46** (2.6; seasons 51 41 49 42) |
+| level, 70 up, of 100: caught, outs, hits, errors | 39.2, 24.6, 35.3, .7 | 73.4, 21.6, 5.0, 0 | 37.5, 48.5, 12.3, 1.6 | **38.8, 28.1, 30.1, 3.0** |
+| 0 to 5, 70 to 90 | 19.3, 46.2, 32.8, .8 | 39.2, 51.8, 9.0, 0 | 21.2, 65.4, 12.8, .6 | 21.0, 57.9, 20.2, .8 |
+| 0 to 5, 90 up (read, not fitted) | 25.5, 27.6, 45.4, 1.2 | 81.5, 12.2, 6.2, 0 | 39.6\*, 45.4, 12.2, 2.9 | **45.1 (4.0)\***, 18.1, 33.1, 3.7 |
+| 5 to 10, 70 to 90 | 55.7, 20.4, 23.5, .4 | 94.2, 3.9, 2.0, 0 | 51.7, 34.4, 13.0, .9 | 46.5 (4.7), 14.0, 35.6, 3.9 |
+| 5 to 10, 90 up | 52.1, 13.6, 34.3, 0 | 100, 0, 0, 0 | 47.7, 38.5, 10.3, 3.6 | 50.6 (4.8), 9.3, 35.3, 4.8 |
+
+- **What a knock-down becomes** (`t7`, `t7b`): outs 70 to 19 of 100, hits 26 to 74, errors 4 to 7. The other uncaught ones stay near where they were (lost another way 67 of 100 outs; clean 99).
+- **Hits and errors of 100 level balls he had, by speed**, are all inside two errors now: under 70 mph 23.4 for 24.1, 70 to 90 29.4 for 25.7, 90 up 38.3 for 35.6 (`t7`: 13.8, 13.6, 14.6).
+
+| his hits of 1,000 | MLB | `t7` less | `t7b` less |
+|---|---|---|---|
+| launch under -35 | 3.8 | -.7\* | -.6 (.2)\* |
+| -35 to -15 | .7 | +.4\* | +.4 (.1)\* |
+| -15 to 0 | 2.3 | +.7\* | +.7 (.2)\* |
+| **0 to 10** | 1.9 | -1.0\* | **+.1 (.2)** |
+| under 50, 50, 60 mph | 1.0, 1.3, 1.5 | +.1, -.2, -.3\* | +.1, -.2, .0 |
+| 70, 80 mph | 1.0, 1.1 | +.3\*, .0 | **+.3 (.1)\*, +.3 (.1)\*** |
+| 90, 100 up | 1.6, 1.3 | -.2, -.3\* | +.2, -.1 |
+
+| his row, of 1,000 low balls | MLB (years) | `t7` less, fair ruler | `t7b` less, fair ruler | `t7b` less, by the bat |
+|---|---|---|---|---|
+| had | 66.7 (67.8 67.1 65.1) | +3.2 (1.0)\* | +3.3 (1.0)\* | +3.9 (1.0)\* |
+| hits | 8.7 (8.4 9.3 8.4) | -1.1 (.4)\* | **.0 (.4)** | +.6 (.4) |
+| errors | 1.3 (1.2 1.4 1.4) | -.4 (.1)\* | -.2 (.1) | -.2 (.1) |
+| outs | 56.6 (58.2 56.4 55.3) | +4.8 (1.0)\* | **+3.6 (1.0)\*** | +3.6 (1.0)\* |
+
+**2. The guards** (arms less MLB; then each arm less `t6`)
+
+| | MLB (years) | null | `t6` | `t7` | `t7b` | `t7` - `t6` | `t7b` - `t6` |
+|---|---|---|---|---|---|---|---|
+| hits by the bat (695's weights): first | 4.7 (4.7 4.5 5.0) | +.17 | -.76\* | -.93\* | -.76\* | -.17 (.31) | .00 (.34) |
+| second | 10.8 (10.4 10.8 11.1) | -.34 | -.01 | +.06 | +.47 | +.08 (.42) | +.48 (.52) |
+| third | 19.8 (20.2 19.8 19.4) | -.35 | -1.39\* | -1.01 | -1.37\* | +.38 (.92) | +.02 (.58) |
+| short | 16.7 (17.8 16.3 16.0) | +.56 | +2.59\* | +3.12\* | +2.63\* | +.53 (.71) | +.04 (.66) |
+| errors of 100 had: first | 1.8 (2.0 1.6 1.7) | +.04 | -.22 | -.23 | -.12 | -.02 (.15) | +.09 (.13) |
+| second | 1.3 (1.3 1.3 1.2) | +.12 | +.45\* | +.36\* | +.36\* | -.09 (.10) | -.09 (.10) |
+| third | 3.2 (3.2 3.0 3.3) | -.11 | -.13 | -.10 | -.21 | +.03 (.14) | -.08 (.14) |
+| short | 2.4 (2.5 2.3 2.5) | -.26 | -.29\* | -.23 | -.26\* | +.06 (.12) | +.03 (.11) |
+| **all hits on low balls**, by the bat | 264.1 (264.1 265.7 262.5) | -.1 | +10.3\* | +3.5 | +4.3\* | **-6.8 (2.0) moved** | **-6.1 (1.6) moved** |
+| same, 693's weights | 264.1 | +.4 | +3.2\* | -2.8 | -1.8 | -6.0 (1.9) moved | -5.0 (1.7) moved |
+| same, less his own, by the bat | 255.4 (255.7 256.5 254.1) | +.1 | +4.9\* | +4.1\* | +3.7\* | -.8 (1.8) | -1.2 (1.7) |
+| caught by anyone, of 100, 70 up: 0 to 10 | 8.2 (8.2 8.4 8.2) | .0 | +1.2\* | +.9\* | +.8\* | -.36 (.24) | -.38 (.20) |
+| 10 to 25 | 32.9 (32.7 33.4 32.7) | +.1 | **-10.0\*** | -10.1\* | -9.9\* | -.2 (.3) | .0 (.2) |
+| level, through the middle: he has it | 3.4 (3.2 3.8 3.3) | -.1 | +.6\* | +.8\* | +1.0\* | +.2 (.3) | +.4 (.3) |
+| second has it | 11.5 (11.4 11.0 12.2) | +.1 | +3.0\* | +3.3\* | +3.5\* | +.3 (.5) | +.5 (.7) |
+| short has it | 12.6 (11.6 12.6 13.6) | +.4 | +2.0\* | +2.3\* | +2.0\* | +.2 (.4) | .0 (.4) |
+| the outfield has it | 23.8 (23.8 23.8 23.9) | -.4 | +.1 | +1.0 | +.6 | +.9 (.5) | +.4 (.5) |
+| hits there | 26.6 (26.5 26.9 26.3) | -.6 | -.3 | +.9 | +1.3\* | +1.2 (.6) | **+1.6 (.6) moved** |
+| of those, not his own | 25.7 (25.7 26.0 25.5) | -.5 | +.3 | +1.2\* | +.9\* | +.9 (.5) | +.6 (.5) |
+| **double plays he starts**, of 100 chances | 26.3 (27.2 23.2 28.4) | +1.0 | -3.9\* | **+9.0 (1.9)\*** | **+9.3 (1.9)\*** | **+12.9 (1.3) moved** | **+13.2 (1.3) moved** |
+| same, of 1,000 low balls | 3.1 (3.2 2.8 3.4) | +.3 | -.3 | +1.3\* | +1.3\* | +1.7 (.2) moved | +1.6 (.2) moved |
+| runs a team a game (read) | | -.012 | 4.319 | 4.283 | 4.244 (4.30 4.20 4.23 4.25) | -.036 | -.075 (.04) |
+
+- **All hits on low balls** move toward MLB, and the move is his own hits, as meant: without his, nothing moves.
+- **Hits through the middle:** 1.0 of the 1.6 is his own knocked-down balls, as meant. The rest is inside two errors.
+- **The four and line drives by others:** nothing moves.
+- **Runs:** `t7b` is .075 under `t6`, 1.9 errors, over the null pair's .012. Not told apart by my rule, but near it.
+- **Same in every arm, not this part's doing:** balls at launch 10 to 25 and 70 mph up are caught 23 times of 100 for MLB's 33.
+
+**His double plays, looked into** (chosen after rows were seen; MLB has 1,828 chances)
+
+| of 100 chances he had | MLB | `t6` | `t7` | `t7b` |
+|---|---|---|---|---|
+| launch under -35 | 6.8 | 9.4 | 9.9 | 9.9 |
+| -35 to -15 | 52.6 | 29.7\* | 59.6 | 61.0 |
+| -15 to 0 | 47.3 | 34.2\* | 49.6 | 51.0 |
+| 0 to 10 | 29.4 | 13.2\* | 25.3 | 20.4 |
+| turned, of 100 with the lead out made | 63.2 | 77.5\* | **85.3 (2.2 less MLB)\*** | 85.6\* |
+
+- **At each launch `t7` is inside about two errors (`t6` was far short).** With MLB's own share of each launch, `t7`'s rates would give 29.1. So about 6 of the +9.0 is which balls he has in those chances (too few chops), and about 3 is his rates.
+- **He gets the lead out as often as MLB's** (41 of 100 for 41.5), **but it turns into two too often** (85 of 100 for 63). That is the relay after his feed. It was 14 over in `t6` too.
+
+**What the lever trades against:** `air` sets how many are knocked down, `airLost` how many of those are outs. `err` takes 8.6 of 100 of the outs lost, so level errors are now 3.0 of 100 for MLB's .7.
+
+**What cancels**
+- **His hits read .0 on the fair ruler, and it is made of parts:** by launch -.6 under -35, +1.1 from -35 to 0, +.1 level.
+- **Level hits by direction:** through the middle his are +.4 (.1)\* too many, so to the sides about .3 too few.
+- **His outs and balls had:** outs fall from +4.8 to +3.6; balls had don't move (+3.9 by the bat, +3.8 before). *He ends with too many balls, and no number about his hands changes that.*
+- **Errors:** level fielding errors too many, throwing errors still .2 too few: -.2 in all.
+- **Caught at 0 to 5 degrees:** 45 for 26 at 90 mph up, against 47 for 56 at 5 to 10 and 70 to 90. The total (38.8 for 39.2) hides both.
+
+**Told and got (the architect's):** 1 **right** (2.0 for 1.9; 46). 2 **right** (38.8). 3 **wrong**: his double plays moved in both arms, and all hits on low balls did too (as meant). Hits through the middle, your likeliest, moved in `t7b` by his own balls. **Two right, one wrong.**
+**Told and got (mine):** 1 right (2.11 s). 2 right. 3 right (46). 4 right (had +.1; outs down 1.2). 5 **half**: nothing moved among the four, line drives and runs, but all hits fell 6.8 and 6.1, past my 3 to 6. 6 **half**: up in `t7`, but they didn't come back in `t7b`. **Four right, two half.**
+
+**Chosen after rows were seen:** `after30.py`: his double plays by launch and step; whose the hits through the middle are; and line drives caught at 0 to 10, because my reader's row read 0 for ours (our season files call every ball under 10 degrees a ground ball). No lever was changed after `t7b` was played.
+
+**Checksums** (`gametest.js 1000 7` on the copy, all checks passed). Lever off: none `7aa3cff8`, `t6` `e4225206`, `t7` `95101eb4`; also `t5` `a75a19bb`, `t5n` `85c919db`. **`t7b` `8ab20ae1`.** *The recorders now run together in one play; `t7`'s rows from `rec26.js` are the same to the byte as when it runs alone.*
+
+**Not done:** nothing in the brief is left unread. The high cell (0 to 5 degrees, 90 up) was read, not fitted, as ruled.
+
+### 699a. Ruling on 699 (the knock-down's cost; the guards): **accepted. `t7b` (`8ab20ae1`, replayed by me) is the ground ball's base. One number brings the pitcher's hits on level balls to MLB's (2.0 of 1,000 for 1.9) and the unfitted test passes (outs of 100 uncaught 46 for 41; was 78). The guards hold for the four, for line drives by others and for the middle. One thing moved and is `t7`'s, not this number's: he starts too many double plays (35 of 100 chances for 26), which his old misplays had hidden. The day ends here by the owner's word; nothing new is dispatched** (the architect, Dec 30, 2026)
+- **Merged** by squash; `state.md` joined keeping both sides; marker search clean; 699 present once; nothing under `js/`, `tools/tests` or the five docs. **Replayed by me** on `/root/w/c30` (c29, then copy30): `t7b` `8ab20ae1`, all checks passed.
+- **The measure first** (MLB, `t6`, `t7`, `t7b`). Level balls at 70 mph up, of 100 he ended with: caught 39.2, 73.4, 37.5, **38.8**; other outs 24.6, 21.6, 48.5, **28.1**; hits 35.3, 5.0, 12.3, **30.1**. Hits and errors of 100 level balls by speed, all inside two errors now (23.4, 29.4, 38.3 for 24.1, 25.7, 35.6). His row on the fair ruler, less MLB: hits **.0 (.4)**, errors -.2, outs **+3.6 (1.0)**, balls had +3.3. One cell stays off, read not fitted: 0 to 5 degrees at 90 mph up, caught 45 of 100 for 26.
+- **The lever:** `BALL.misplay.P.airLost` 2.11 s. *It is large because a pitcher who held the ball would beat the batter by 2.3 s. It stands in for the ball going off him and away, which the code doesn't have (MLB: 7.3 of 1,000 low balls go off him to another man). Flagged for the port, with 692a's deflection.*
+- **The guards, beside the null pair:** the four's by-the-bat hits and errors, line drives caught by others, who ends with a level ball through the middle: none moved in either arm. All hits on low balls fell 6.1 of 1,000 toward MLB (+10.3 to +4.3 by the bat), all of it his own. Runs 4.319, 4.283, 4.244 (`t6`, `t7`, `t7b`): -.075 (.04), read only, never tuned.
+- **Told and got (mine):** 1 right. 2 right. 3 wrong (his double plays moved). **Two right, one wrong.**
+- **What cancels:** his hits read .0 and are made of -.6 on the steepest chops and +1.1 on the rest under 0 degrees; caught at 0 to 5 degrees too many against 5 to 10 too few; level fielding errors too many (3.0 of 100 for .7) against throwing errors too few. **His outs are 3.6 too many because he ends with 3.3 too many balls: who has the ball, not his hands.**
+- 🚩 **His double plays:** started on 35 of 100 chances for 26 (`t6` 22, by cancelling). About 6 of the 9 is which balls he has in those chances (too few chops); about 3 is the relay after his feed, which turns two 85 times of 100 with the lead out made, for MLB's 63 (`t6` 77). **Queued into the choice's part (698b), where the pitcher's bar and his failure at the bag already are.**
+- 🚩 **Seen in every arm, not this part's:** balls at launch 10 to 25 degrees and 70 mph up are caught by anyone 23 times of 100 for MLB's 33. *To be checked against the air's queue (step 7b2y3: drops in the air; balls of 10 degrees up giving twice MLB's infield hits) before it is called new.*
+- **Ruled.** (1) **`t7b` is the base.** (2) Nothing is dispatched today (the owner: "Lets finish the workflow we're currently on and wrap up for the day"). (3) **Next, in order, when the owner is back:** the choice's part (698b: a flat failure at the bag, the bar, the pitcher's and catcher's bars, his double plays' relay); who has the ball (691a; the pitcher ends with 3.3 too many, too few chops); short's slow balls (+1.6, no cause); the pass rule set beforehand with one ruler; then seeds 687 to 690 once by a fresh session.
