@@ -1,0 +1,6 @@
+STEP 1, 675 to 682: emulated on e4's chances less played, in played errors
+   runners of the recorder not in the pitch log: 0 of 609
+  e4h by hand: lead -0.24 for -0.25 (+1.2); release +0.30 for +0.19 (+1.8); gain +0.11 for +0.03 (+1.2); feet -0.43 for -0.30 (-2.2); caught -3.04 for -3.00 (-0.0)
+  e4h 30 rows: past two 6, past three 2: pitchers' spread in tries against 0.62 for 0.56 (+5.6); gain on tries, right 10.97 for 11.03 (-2.0); distance at the catch, mean 55.52 for 55.44 (+2.1); distance by catcher 50 55.54 for 55.45 (+3.0); distance by catcher 90 56.61 for 56.47 (+3.0); caught, -2 ft from the mean 10.47 for 9.48 (+2.1)
+  e4 by hand: lead +0.00; release +0.07; gain -0.37; feet -0.08; caught -0.38
+  e4 30 rows: past two 3, past three 0: pitchers' spread in tries against 0.56 for 0.52 (+2.4); gain allowed, a season and the next, r 0.56 for 0.48 (+2.4); share 4.86 for 6.83 (-2.2)
