@@ -37930,7 +37930,7 @@ By exit speed (outs, hits, through): under 75 mph +1.7 -.6 -1.1; 75 +.9 -1.8 +1.
 - **No second round was played,** though a lever is on its bound: there is nothing past the bound to try.
 
 ### 5. The rest
-- **Errors by the runner's time, a second:** hard, not a chop: MLB -.7 (.35), `t1c` -.1 (.3), both together +.1 (.2), 1.8 errors off; the four 2.2 off. On all low balls MLB -.67 (.25), `t1c` +.04 (.20): 2.2 off. **MLB's infield errs a little more for fast runners (2.2 of 100 under 4.25 s, 1.9 or so over 4.55) and ours doesn't.** `t1a`'s -.7 is lost with the hurry. *So if there is a real hurry it is small, and it costs errors, not time.*
+- **Errors by the runner's time, a second:** hard, not a chop: MLB -.7 (.35), `t1c` -.1 (.3), both together +.1 (.2), 1.8 errors off; the four 2.2 off. On all low balls MLB -.67 (.25), `t1c` +.04 (.20): 2.2 off. **MLB's infield errs a little more for fast runners (2.2 of 100 under 4.25 s, about 2.0 over 4.55) and ours doesn't.** `t1a`'s -.7 is lost with the hurry. *So if there is a real hurry it is small, and it costs errors, not time.*
 - **Errors of 1,000 low balls:** MLB 17.2, `t1c` 16.8 (16.9 17.1 16.3 16.7). By man, MLB then ours: pitcher 1.3 .6, first 2.2 1.2, second 2.6 **4.3**, third 5.8 **4.2**, short 5.2 6.4. As `t1a`.
 - **Double plays, of 100 chances (677's count):** today 42.2, `t1a` 40.1, `t1b` 40.8, **`t1c` 41.1**.
 - **667's 55 rows, read and not judged: 22 past three errors** (today 32, `t1a` 30); 37 past two, as before. The shape stays, a little smaller:
