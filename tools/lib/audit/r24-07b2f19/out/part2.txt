@@ -1,0 +1,86 @@
+tracked less written feet, infielders, under 70 mph: 1B n 3216 written 64 85 100 114 124, tracked 85 90 104 118 124 | 2B n 2955 written nan nan nan nan nan, tracked 114 129 142 144 152 | 3B n 4886 written 59 78 96 109 121, tracked 85 97 110 123 131 | SS n 2790 written 95 109 121 131 140, tracked 118 129 137 144 151
+1. FEET FROM HOME WHERE IT IS HAD, 10 25 50 75 90: MLB (as written; medians by year) || ours
+ all <30 <-20   n  175 12 24 41 56 71 (41 39 41) ||  692 39 45 52 67 77
+ all <30 -20:-5 n   24 - (45 53 31) ||   45 11 14 21 33 40
+ all <30 -5:10  n   17 - (33 34 31) ||   67 14 18 22 35 39
+ all 30  <-20   n  544 15 35 49 65 89 (49 49 48) || 1474 45 51 64 79 87
+ all 30  -20:-5 n   80 35 48 61 81 91 (63 68 56) ||   97 40 44 51 62 76
+ all 30  -5:10  n   71 41 52 63 80 96 (62 67 58) ||   73 43 47 54 66 75
+ all 40  <-20   n 1699 16 33 52 80 102 (52 52 53) || 3233 48 57 80 90 100
+ all 40  -20:-5 n  300 49 68 89 103 114 (92 89 87) ||  295 47 59 82 92 99
+ all 40  -5:10  n  213 51 69 90 102 114 (90 92 88) ||  232 54 69 84 93 100
+ all 50  <-20   n 4342 27 44 64 99 118 (64 63 65) || 5468 54 76 91 100 110
+ all 50  -20:-5 n  823 60 89 106 117 126 (108 106 104) || 1216 57 87 97 106 114
+ all 50  -5:10  n  802 67 92 109 123 136 (110 107 109) ||  686 63 92 102 113 118
+ all 60  <-20   n 7056 47 62 92 114 129 (95 89 92) || 8212 61 88 99 110 117
+ all 60  -20:-5 n 3323 71 101 117 129 138 (118 114 118) || 3757 62 97 106 117 122
+ all 60  -5:10  n 2870 81 106 124 137 149 (125 123 123) || 3109 89 103 117 124 130
+ C   <30 any    n   28 - (14 10 16) ||   93 12 15 19 24 29
+ C   30  any    n   78 5 7 12 18 22 (10 10 17) ||    0 -
+ C   40  any    n  272 5 8 12 19 24 (11 13 14) ||    0 -
+ C   50  any    n  340 5 9 14 19 26 (14 14 14) ||    0 -
+ C   60  any    n  123 6 10 18 24 33 (18 18 16) ||    0 -
+ P   <30 any    n  106 19 26 37 48 56 (37 41 35) ||  573 38 43 49 57 66
+ P   30  any    n  288 26 36 45 54 61 (45 47 44) ||  956 43 47 52 60 69
+ P   40  any    n  855 27 36 47 57 65 (46 47 47) || 1253 44 48 53 60 68
+ P   50  any    n 1957 30 38 50 60 68 (50 49 51) || 1299 45 49 54 59 64
+ P   60  any    n 2260 38 48 56 63 72 (56 56 55) || 1583 47 51 57 61 66
+ 3B  <30 any    n   49 33 45 56 68 77 (54 62 59) tracked - ||   94 68 71 77 81 85
+ 3B  30  any    n  177 46 53 67 82 94 (62 76 66) tracked 76 77 90 104 107 ||  358 70 75 80 85 91
+ 3B  40  any    n  469 50 69 87 98 108 (89 88 86) tracked 90 97 106 114 118 || 1286 76 81 87 93 98
+ 3B  50  any    n 1476 58 80 96 108 117 (98 95 95) tracked 90 104 110 118 131 || 2735 82 88 93 99 104
+ 3B  60  any    n 3350 66 82 99 112 122 (101 99 98) tracked 97 106 118 127 131 || 4788 88 93 99 104 109
+ 1B  <30 any    n   30 27 35 49 73 82 (62 43 51) tracked - ||   43 58 68 73 78 81
+ 1B  30  any    n  112 45 50 69 83 94 (80 57 65) tracked 62 77 90 98 104 ||  309 62 70 78 84 90
+ 1B  40  any    n  318 54 70 86 98 108 (88 89 85) tracked 77 90 98 107 111 ||  920 69 77 85 91 96
+ 1B  50  any    n  875 61 81 96 109 118 (97 96 95) tracked 77 90 104 111 118 || 1849 75 84 91 97 101
+ 1B  60  any    n 2227 75 91 105 117 125 (106 103 105) tracked 85 90 107 118 124 || 3028 79 90 98 103 108
+ OF  50  any    n   42 143 180 206 220 241 (210 209 201) ||   11 -
+ OF  60  any    n  211 148 182 208 236 259 (208 212 205) ||  132 100 199 208 216 226
+ who has it, of 100: MLB/ours
+ <30 P 49/71 C 13/12 1B 14/5 2B 1/0 3B 23/12 SS 0/0 OF 0/0 | hits 20.7 (19 16 26)/20.8
+ 30  P 41/58 C 11/0 1B 16/19 2B 4/0 3B 25/22 SS 2/1 OF 0/0 | hits 20.1 (21 18 22)/24.5
+ 40  P 39/33 C 12/0 1B 14/24 2B 7/4 3B 21/34 SS 6/4 OF 0/0 | hits 17.2 (19 15 18)/25.4
+ 50  P 33/18 C 6/0 1B 15/25 2B 11/10 3B 25/37 SS 11/10 OF 1/0 | hits 15.7 (14 17 16)/17.1
+ 60  P 17/11 C 1/0 1B 17/20 2B 20/17 3B 25/32 SS 19/19 OF 2/1 | hits 11.9 (12 12 11)/10.7
+2. OURS UNTOUCHED: end, feet | speed (ft/s) at 14 30 60 90 ft, medians, [10th 90th at 14] | gone past 30, 90 ft, of 100 | then with no push at the first bounce, later, at all: end, medians; speed at 14 with none
+ <30 <-20   n  692 end 69 89 102 111 123 | 33 32 24 12 [26 38] | 98 75 | 16 100 15; 4
+ <30 -20:-5 n   45 end 11 14 22 36 53 | 10 0 0 0 [0 22] | 36 2 | 22 22 22; 10
+ <30 -5:10  n   67 end 14 18 22 35 45 | 28 0 0 0 [2 40] | 37 0 | 22 22 22; 28
+ 30  <-20   n 1474 end 105 116 125 141 156 | 37 35 30 22 [32 44] | 100 96 | 56 122 55; 20
+ 30  -20:-5 n   97 end 56 65 80 95 117 | 29 26 16 0 [23 43] | 100 31 | 80 79 79; 29
+ 30  -5:10  n   73 end 53 66 82 89 94 | 51 30 17 0 [44 56] | 100 22 | 82 82 82; 51
+ 40  <-20   n 3233 end 125 137 156 174 189 | 42 40 38 31 [34 50] | 100 100 | 108 150 104; 31
+ 40  -20:-5 n  295 end 101 120 145 167 186 | 46 43 35 27 [35 56] | 100 97 | 145 143 143; 46
+ 40  -5:10  n  234 end 104 118 131 143 153 | 65 48 32 23 [59 70] | 100 100 | 131 131 131; 65
+ 50  <-20   n 5470 end 149 173 192 209 223 | 49 47 44 40 [38 57] | 100 100 | 172 183 165; 45
+ 50  -20:-5 n 1217 end 158 178 199 215 225 | 57 54 48 41 [47 71] | 100 100 | 199 195 195; 57
+ 50  -5:10  n  701 end 162 176 195 210 224 | 80 73 49 40 [74 84] | 100 100 | 195 195 195; 80
+ 60  <-20   n 8214 end 187 209 228 244 258 | 56 54 51 48 [44 64] | 100 100 | 222 216 211; 55
+ 60  -20:-5 n 3760 end 210 226 242 255 267 | 67 62 58 51 [58 94] | 100 100 | 242 236 236; 67
+ 60  -5:10  n 3207 end 221 237 253 268 278 | 95 88 63 54 [88 99] | 100 100 | 253 252 252; 95
+3. HOW MANY, of 1,000 low balls (years) / ours; chops (under -15)
+ low     0 1.4 (1.4 1.2 1.6) 4.0 x2.87 | low    30 4.5 (3.9 5.0 4.5) 8.3 x1.83 | low    40 14.4 (13.3 14.3 15.6) 18.9 x1.32
+ low    50 38.7 (39.7 37.3 39.1) 37.1 x0.96 | low    60 85.9 (88.1 84.0 85.8) 76.3 x0.89 | low    70 142.3 (143.4 141.0 142.4) 129.8 x0.91
+ low    80 189.9 (194.1 184.1 191.6) 198.2 x1.04 | low    90 284.2 (285.1 277.7 289.8) 281.7 x0.99 | low   100 238.7 (231.0 255.5 229.6) 245.8 x1.03
+ chops   0 1.2 (1.2 1.1 1.4) 3.5 x2.92 | chops  30 3.7 (3.2 4.1 3.9) 7.5 x2.03 | chops  40 11.7 (10.8 11.6 12.6) 16.7 x1.44
+ chops  50 30.0 (30.9 28.9 30.3) 29.6 x0.99 | chops  60 52.9 (55.4 51.9 51.5) 47.0 x0.89 | chops  70 62.4 (63.8 61.5 61.9) 63.3 x1.01
+ chops  80 70.6 (73.1 67.7 71.0) 79.8 x1.13 | chops  90 63.9 (64.2 63.9 63.6) 63.1 x0.99 | chops 100 28.0 (26.2 33.1 24.7) 16.5 x0.59
+ filled in: 1 stock pairs; of 100: all low 0.0, under 50 0.0, 50 to 70 0.0, chops under 50 0.0; most common pair under 70: n 6
+ low under 50: MLB 20.3 (18.6 20.5 21.7), ours 31.2 x1.54; 20 to 50 only: 20.2, 30.2
+ chops under 50: MLB 16.6 (15.1 16.8 17.8), ours 27.8 x1.68; 20 to 50 only: 16.5, 27.1
+4. THE BALL OR THE MEN, at 14 ft
+ MLB catcher has 841 under 70 mph: feet 5 8 14 19 27, exit 38 44 51 57 62, launch -83 -78 -73 -64 -58, outs 89 of 100
+ his seconds to a ball 14 ft out (quickest first step) 1.76: the ball may do at most 7.9 ft/s at 14 ft; + release .65/1.10 + throw of 81 ft at 75 mph 0.73 = 3.15/3.60; batters 4.24 4.44 4.74
+ his seconds to a ball 14 ft out (slowest first step) 1.96: the ball may do at most 7.1 ft/s at 14 ft; + release .65/1.10 + throw of 81 ft at 75 mph 0.73 = 3.35/3.80; batters 4.24 4.44 4.74
+ ours, chops <30 n 705: at 14 ft 25 31 33 35 38 ft/s, there at 0.47 s (median); when he gets there it is 41 49 54 57 61 ft out; within 17 ft then: 1.0 of 100; of all, never past 17: 1.0
+ ours, chops 30  n 1502: at 14 ft 32 33 36 40 44 ft/s, there at 0.39 s (median); when he gets there it is 54 57 61 67 73 ft out; within 17 ft then: 0.0 of 100; of all, never past 17: 0.0
+ ours, chops 40  n 3331: at 14 ft 34 37 42 46 50 ft/s, there at 0.32 s (median); when he gets there it is 58 63 71 78 84 ft out; within 17 ft then: 0.0 of 100; of all, never past 17: 0.0
+ ours, chops 50  n 5898: at 14 ft 38 44 49 54 57 ft/s, there at 0.27 s (median); when he gets there it is 65 75 83 90 95 ft out; within 17 ft then: 0.0 of 100; of all, never past 17: 0.0
+ ours, chops 60  n 9349: at 14 ft 45 52 57 61 65 ft/s, there at 0.22 s (median); when he gets there it is 77 87 96 102 107 ft out; within 17 ft then: 0.0 of 100; of all, never past 17: 0.0
+5. FIRST BOUNCE OR AFTER, ours, chops: forward speed in, down, spin's rim speed, out (medians); pushed forward (of 100); at 14 ft; with no push at the first bounce, at all
+ <30 n 705 in 16 down 34 rim 100 out 34; pushed 91; s14 33 -> 5 -> 5; bounces by 30 ft 1.9; need 8
+ 30  n 1502 in 27 down 45 rim 92 out 37; pushed 82; s14 36 -> 20 -> 20; bounces by 30 ft 1.2; need 8
+ 40  n 3331 in 42 down 53 rim 82 out 43; pushed 60; s14 42 -> 32 -> 32; bounces by 30 ft 1.0; need 8
+ 50  n 5898 in 60 down 55 rim 69 out 51; pushed 29; s14 49 -> 46 -> 46; bounces by 30 ft 1.0; need 8
+ 60  n 9349 in 77 down 56 rim 59 out 58; pushed 12; s14 57 -> 56 -> 56; bounces by 30 ft 1.0; need 8

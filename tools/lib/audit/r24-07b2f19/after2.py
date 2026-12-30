@@ -1,0 +1,14 @@
+# 7b2f19 (685): chosen AFTER part 2's rows were seen. (a) MLB's balls with no exit speed; (b) steepness matched: under 70 mph by launch, how many, where had, by whom, ours' speed at 14 ft and its end, with and without the push; (c) launch weights: ours at MLB's own mix of exit band and launch.
+import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(sys.argv[0]))); from lib19 import *
+n=g=z=0; W=np.zeros(10); 
+for f in sorted(glob.glob('/root/w/bip/bip-*.csv')):
+    d=pd.read_csv(f,encoding='utf-8-sig',usecols='launch_speed launch_angle des home_team events hit_location bb_type'.split()); d=d[~d.des.fillna('').str.lower().str.contains('bunt')&(d.home_team!='COL')]; q=d[d.bb_type=='ground_ball']; g+=len(q); e=q[q.launch_speed.isna()|q.launch_angle.isna()]; z+=len(e); W+=np.bincount(e.hit_location.fillna(0).astype(int),minlength=10)[:10]
+print('(a) MLB ground balls %d, no speed or launch %d (%.2f of 100; %.1f of 1,000); by man 0 to 9: %s'%(g,z,100*z/g,1000*z/g,W.astype(int).tolist()))
+M=mlb(); O=ours(); M['r']=np.hypot(M.x,M.yy); O['man']=O.who.astype(int)+1; O['r']=np.where(O.inf>=0,np.hypot(O.mx,O.my),np.nan); LB=[-90.5,-65.5,-50.5,-35.5,-20.5]; EB=[0,40,50,60,70]; nm,no=len(M),len(O); p=lambda v:' '.join('%.0f'%x for x in np.nanpercentile(v,[10,50,90]))
+for e in range(4):
+    for l in range(4):
+        c=lambda d:d[(d.ev>=EB[e])&(d.ev<EB[e+1])&(d.la>=LB[l])&(d.la<LB[l+1])]; a,b=c(M),c(O)
+        if len(a)<40 or len(b)<40: print(' %d %d few: %d %d'%(EB[e],LB[l]-.5,len(a),len(b))); continue
+        print(' ev %2d+ launch %d to %d: of 1,000 %.1f (%s)/%.1f | had at %s (%s)/%s | catcher %.0f/%.0f pitcher %.0f/%.0f | hits %.0f/%.0f | ours at 14 ft %s, no push %s; end %.0f, no push %.0f; ends by 17 ft with none %.0f of 100'%(EB[e],LB[l]+.5,LB[l+1]-.5,1000*len(a)/nm,' '.join('%.1f'%(1000*(a.y==y).sum()/(M.y==y).sum()) for y in YRS),1000*len(b)/no,p(a.r),' '.join('%.0f'%a.r[a.y==y].median() for y in YRS),p(b.r),100*(a.man==2).mean(),100*(b.man==2).mean(),100*(a.man==1).mean(),100*(b.man==1).mean(),100*a.hit.mean(),100*b.hit.mean(),p(b.s14),p(b.s3),b.end.median(),b.e3.median(),100*(b.e3<=17).mean()))
+s,t=M[M.ev<70],O[O.ev<70]; k=lambda d:np.digitize(d.ev,[30,40,50,60])*20+np.digitize(d.la,np.arange(-80,10,10)); fa,fb=(np.bincount(k(d),minlength=120)/len(d) for d in (s,t)); w=(fa/np.maximum(fb,1e-9))[k(t)]; r=t.r.values; i=np.argsort(r); i=i[~np.isnan(r[i])]; cw=np.cumsum(w[i])/w[i].sum()
+print('(c) under 70 mph, feet where had 10 25 50 75 90: MLB %s; ours %s; ours at MLB\'s mix of speed and launch %s; within 30 ft of 100: %.1f, %.1f, %.1f'%(' '.join('%.0f'%x for x in np.nanpercentile(s.r[s.man<7],[10,25,50,75,90])),' '.join('%.0f'%x for x in np.nanpercentile(r,[10,25,50,75,90])),' '.join('%.0f'%r[i][np.searchsorted(cw,x)] for x in (.1,.25,.5,.75,.9)),100*(s.r[s.man<7]<30).mean(),100*(r[i]<30).mean(),100*w[i][r[i]<30].sum()/w[i].sum()))

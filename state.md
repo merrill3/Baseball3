@@ -38754,3 +38754,139 @@ Runs a team-game: 4.280 for `who`'s 4.301, -.021 (.022): no change to see (+.039
 - **R2, by the letter. Two strikes: `c4` and `e4`.** No build starts before the measuring pass. Its three questions for door A: (1) did try 2 close a third of try 1's gap on the main number: **yes, measured (73 of 100)**; (2) does each remaining miss have a measured cause and a named fix: **left-handers in part** (the shorter lead on tries, the cost, the slower pitch: `e4h` brought the three by-hand rows nearer on the build seasons); **the flat curve: no cause yet**; (3) a reach check showing one point that meets every gate at once: **not done**. *If the curve still has no cause after the pass, it goes outside as one question (the owner's rule).* A third judged play would be the last, on fresh seeds, with this rule unchanged.
 - **Ruled.** (1) `e4` is not ported. The steal in `js/` stays as it is, levers off. (2) **Step 7b2u19, the measuring pass, paper only (report 687):** brief `docs/overhaul/r24/07b2u19-steal-two-misses.md`. It runs after the infield's paper. (3) The owner is told now, short and plain.
 - **Next:** the infield's paper, **step 7b2f19 (report 685), dispatched now.**
+
+### 685. Step 7b2f19: hard balls up the middle, and how far a slow ball goes (paper only; no lever, no verdict). **Up the middle: all three readings pass the rule, but the size is about 1.1, not 1.3, and nearly all of it sits in one strip on the shortstop's side, so I can't say it's the bat rather than the hole. The slow ball: real and large, and only on steep chops. Under -50 degrees ours runs 4 to 6 times too fast at 14 ft for the catcher's play, because the ground's push speeds it up at the first bounce. Above -35 degrees there is no such miss. Separately, ours has 1.5 times MLB's balls under 50 mph** (Dec 30, 2026; `claude/r24-07b2f19`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent, `t3e` only; no unplayed seed; `tools/lib/audit/r24-07b2f19/`, told first in `plan.md`)
+
+*Low balls: launch under 10, no bunts, high parks out. MLB 2024 to 2026: 154,208; ours 199,086. MLB's three years in brackets; errors as (.02).*
+
+🚩 **For you to rule on**
+1. **Don't send the middle to the bat's queue at 1.3.** Take about 1.1, and settle hole or bat first (one reading, named in part 3).
+2. **The slow chop's distance and the count of weak balls are two faults.** Putting our weak balls on MLB's own mix of speed and launch leaves balls had within 30 ft at .2 of 100 for MLB's 6.0. So the push is the distance's fault, and the bat is the count's.
+3. **The push only matters for steep balls.** A fix that slows every slow grounder would be wrong.
+
+#### Part 1. Up the middle
+**1. Who touched it first** (of 100 low balls; middle = pitcher, second, short, center)
+
+| exit speed | MLB | ours | ratio | too many within 10 degrees, if that were the whole cause |
+|---|---|---|---|---|
+| under 75 | 54.3 (54.3 54.8 53.7) | 48.1 | .89 | x.67 (.01) |
+| 75 | 51.9 (51.6 52.0 52.1) | 57.4 | 1.11 | x1.93 (.14) |
+| 85 | 54.6 (54.6 54.2 55.0) | 59.2 | 1.09 | x1.62 (.08) |
+| 95 | 56.9 (57.1 56.5 57.1) | 59.9 | 1.05 | x1.25 (.03) |
+| 105 up | 58.1 (58.2 57.6 58.5) | 63.1 | 1.09 | x1.38 (.06) |
+| **all** | 55.1 (55.1 55.0 55.2) | 57.2 | 1.04 | **x1.19 (.02)** |
+
+- It passes the rule, but it's the weakest of the three. The last column swings from .67 to 1.93, which no direction fault would do: it also carries the men's reach. At 85 mph up short has 24.5 for 23.0 and the pitcher 3.9 for 2.9; second is even (21.3 for 21.4).
+- Center field, which no infielder's reach adds to directly: 10.4 for 8.9 at 85 up. It moves the same way.
+- The 1.19 over all speeds is itself a sum of two opposite misses (slow balls to the corners, hard ones to the middle).
+
+**2. Nobody in the infield touched it**
+
+| exit speed | untouched, of 1,000 | within 10 degrees, of 100 untouched | times | of 1,000 low balls | times |
+|---|---|---|---|---|---|
+| 75 | 70, ours 69 | 20.4 (19.1 22.1 20.2), 19.3 | .94 (.07) | 14.4, 13.2 | .92 (.07) |
+| 85 | 175, 168 | 23.4 (23.1 23.1 23.9), 24.1 | 1.03 (.04) | 40.8, 40.5 | .99 (.03) |
+| 95 | 318, 332 | 26.4 (26.9 26.1 26.2), 28.7 | 1.09 (.02) | 84.0, 95.2 | 1.13 (.02) |
+| 105 up | 453, 475 | 30.6 (30.4 29.7 31.7), 33.7 | 1.10 (.03) | 138.5 (139.2 129.8 148.4), 160.2 | 1.16 (.05) |
+| **all** | 193, 200 | 26.0 (26.0 25.8 26.2), 28.2 | **1.08 (.02)** | 50.2 (50.0 50.2 50.5), 56.4 | **1.12 (.02)** |
+
+- **The shape argues against a plain direction fault.** Of 1,000 low balls, by 5 degrees from -15 to +15 (minus is left), MLB / ours: 6.8/10.9, **11.7/20.3**, 14.7/14.7, 12.5/9.6, 11.4/11.8, 8.2/10.6. The strip from -10 to -5 has 8.6 too many; the other three strips inside 10 degrees together have 2.4 too few. On the far side of short, -25 to -20 has 6.7 for 13.0. A bat fault would be smooth. This looks like short's two holes being the wrong sizes.
+- It's right-handers: 47 of 1,000 for 28 in that strip at 85 up; left-handers are 3 for 5 there. *(Chosen after rows were seen, as is the next line.)*
+- On MLB's own mix of batter's side and pitch place: 1.06 of untouched, 1.10 of low balls. So 1.06 to 1.12 is the range.
+
+**3. By the batter's side and the pitch's place** (middle share, MLB / ours; how often, of 100)
+
+| | how often | MLB | ours | as x within 10 degrees |
+|---|---|---|---|---|
+| right, inside | 13.9 / 14.6 | 46.0 (46.2 45.3 46.5) | 51.2 | 1.85 (.14) |
+| right, middle | 20.0 / 23.6 | 52.3 (52.2 52.5 52.3) | 57.9 | 1.68 (.08) |
+| right, away | 21.8 / 24.9 | 60.9 (61.4 60.9 60.5) | 61.9 | 1.07 (.03) |
+| left, inside | 9.4 / 7.7 | 47.6 (46.8 48.0 48.0) | 47.9 | 1.03 (.06) |
+| left, middle | 16.7 / 13.8 | 52.8 (52.1 53.1 53.0) | 55.8 | 1.33 (.08) |
+| left, away | 18.2 / 15.3 | 64.1 (64.3 63.8 64.2) | 60.5 | .80 (.02) |
+
+- The gap is +2.15 of 100, of which +2.06 is within the cells: x1.18 (.02), so it shows. **Where from: right-handers on inside and middle pitches** (+1.95). They send too few to the left third: 42.4 for 47.4 inside, 32.9 for 38.9 middle.
+- **Left-handers cancel part of it:** away pitches go to the middle too seldom (-.61).
+- Found on the way: 63 of 100 of our low balls come from right-handers, MLB 56. It moves the total by only +.09.
+
+**So:** by the brief's rule it's a finding (three of three). Size: **1.06 to 1.12 on the reading I trust most, none of it under 95 mph there.** Readings 1 and 3 say 1.18 to 1.19, but they share the same ruler (who touched it), so they're not two independent votes. 683's 1.30 isn't confirmed.
+
+#### Part 2. How far a slow ball goes
+**1. Where it's had, matched by speed and launch** (feet from home, 10th 50th 90th; by steepness chosen after rows were seen: MLB's catcher's balls sit at a median of -73 degrees)
+
+| launch | exit | MLB (median by year) | ours | ours at 14 ft, ft/s, median | with no push | untouched, ours ends at | with no push |
+|---|---|---|---|---|---|---|---|
+| -66 and steeper | under 40 | 6 20 53 (19 17 24) | 43 57 78 | 33 | 0 | 114 ft | 7 |
+| | 40 | 9 30 58 (29 29 34) | 45 68 84 | 34 | 5 | 131 | 16 |
+| | 50 | 12 36 61 (35 34 38) | 49 75 88 | 35 | 10 | 144 | 30 |
+| | 60 | 18 42 70 (42 43 43) | 58 80 92 | 37 | 13 | 157 | 45 |
+| -65 to -51 | 40 | 12 47 88 (45 46 49) | 48 81 97 | 42 | 25 | 159 | 80 |
+| | 50 | 30 54 98 (54 52 56) | 54 88 104 | 45 | 31 | 183 | 112 |
+| | 60 | 43 61 99 (63 60 60) | 66 92 109 | 48 | 36 | 204 | 138 |
+| -50 to -36 | 50 | 51 87 121 (89 87 86) | 55 92 110 | 50 | 46 | 198 | 170 |
+| -35 to -21 | 50 | 65 106 129 (106 105 107) | 58 96 113 | 54 | 54 | 204 | 195 |
+| | 60 | 73 113 136 (114 112 114) | 60 103 119 | 60 | 60 | 239 | 228 |
+
+- **Steeper than -50 our ball is had 30 to 40 ft too far out. From -35 up it's had about 10 ft too near.** Over all balls under 70 mph the two cancel at the median: 95 ft for 95. The ends tell: 40 at the 10th for our 53, 132 at the 90th for our 119.
+- **The full table by the brief's bands,** five percentiles, by man and year, is in `out/part2.txt`; so are our untouched balls' speeds at 14, 30, 60 and 90 ft. Example, 40 to 50 mph under -20: 42, 40, 38, 31 ft/s, end 156 ft (125 to 189).
+- **Who, under 50 mph:** MLB's catcher has 11 to 13 of 100. Ours has 12 under 30 mph and 0 from there up.
+- **Corner men:** Savant's written place is pulled in. Tracked, MLB's third at 60 mph has it at 118 ft (97 to 131), first at 107; ours 99 and 98. So ours take a slow ball too near home, as 652 found.
+- **Balls nobody in the infield touched,** 60 mph band: MLB 211 balls at 148 182 208 236 259 ft; ours 132 at 100 199 208 216 226. Under 60 there are too few to read (42 and 11).
+
+**3. How many** (of 1,000 low balls)
+
+| exit | MLB | ours | times |
+|---|---|---|---|
+| under 30 | 1.4 (1.4 1.2 1.6) | 4.0 | 2.87 |
+| 30 | 4.5 (3.9 5.0 4.5) | 8.3 | 1.83 |
+| 40 | 14.4 (13.3 14.3 15.6) | 18.9 | 1.32 |
+| **under 50** | **20.3 (18.6 20.5 21.7)** | **31.2** | **1.54** |
+| 50 | 38.7 (39.7 37.3 39.1) | 37.1 | .96 |
+| 60 | 85.9 (88.1 84.0 85.8) | 76.3 | .89 |
+
+- Chops under 50: 16.6 (15.1 16.8 17.8) for 27.8, x1.68. **Of steep ones (-51 and under) ours has too many under 40 mph (7.3 for 1.9) and too few at 50 to 70 (18.0 for 28.1):** the steeply topped ball loses too much speed.
+- **Filled-in speeds: none** (one repeated pair in three years; the most common pair under 70 mph is seen 6 times in a year).
+- **But some balls have no reading at all** *(looked at after)*: 1,088 ground balls, 7.3 of 1,000; 2.5 of those are the pitcher's or catcher's. If all 7.3 were under 50 mph we'd still have x1.13; if only the 2.5, x1.37. So the excess is real and its size is 1.1 to 1.5.
+
+**4. The ball or the men?** The ball.
+- The catcher reaches a ball 14 ft out in 1.76 to 1.96 s (outside answer 23's guessed first step, our running rule). A ball that only slows down can't be doing over **7.1 to 7.9 ft/s** there. With release (.65 to 1.10) and throw he's done at 3.15 to 3.80 s; batters take 4.24 4.44 4.74. So the play exists, with half a second or more to spare.
+- Our chops at 14 ft: 33, 36, 42, 49, 57 ft/s by band. They pass 14 ft after .2 to .5 s, and are 57 to 96 ft out when he arrives. **From 30 mph up, 0 of 100 are within 17 ft by then.** No change to his legs or hands could reach them.
+- Answer 23 warned not to fit the catcher with the push off: this agrees. Answer 15's "dead ball" is right: without the push the steepest ball does 0 to 13 ft/s at 14 ft and ends 7 to 45 ft out, near where MLB's are had (20 to 42). It's too dead under 40 mph (7 for 20). 648's cut at 60 mph is really a cut by steepness: the steepest at 60 to 70 mph miss just as much.
+
+**5. First bounce or roll?** The first bounce, on steep balls. Chops of 30 to 40 mph go in at 27 ft/s and come out at 37; 82 of 100 are sped up. Leaving the push out at the first bounce alone takes 14 ft from 36 to 20 ft/s; leaving it out everywhere takes it no lower. At 40 to 50 mph it's 42 to 32; from 50 up, over all chops, 49 to 46, as most aren't steep.
+
+#### Part 3. What it means
+- **Up the middle.** Real by the rule, about 1.1, at 95 mph up. If it's the bat: `SWING.steer` in `pitch.js` (`steer()`), whose map for ground balls (`ground` to `field`) is one map for every exit speed; only the air's has a lever by speed (`open`). If it's the hole: short's place for right-handers (`BALL.spots`, `BALL.spot.by`) and reach (`BALL.after.SS`). **To measure first:** the same strips on hard balls low infielders can't reach (launch about 10 to 16, over 95 mph), right-handers alone. If the lump at -10 to -5 is there too it's the bat, if not it's short. And MLB's short's place against right-handers beside ours.
+- **The slow chop's distance.** `hop()` in `ball.js`: the ball's topspin at its rim (`BALL.ground.spin`, capped by `spinEnds`) is faster than the ball, so the grip (up to 2/7 of the slip, limited by `BALL.bounceFric` 1.07) throws it forward. The loss (`loss`, `circle`) is capped at half the forward speed; the push has no cap. **To measure first:** the spin of a steeply topped ball (ours is 80 to 100 ft/s at the rim, 6,000 to 8,000 rpm; answer 15 guesses less, nothing is published), or failing that, pick-up feet by steepness (the table above) as the thing it's judged on. Then the catcher and pitcher, too quick and too clean on a dead ball (648), measured in the same build.
+- **Too many weak balls.** `SWING.hit.slip`, the topped ball's own loss with a random draw, is the first suspect; `SWING.hit.off` and `edge.lose` are the others. **To measure first:** MLB's exit speed at each steepness, whole spread, beside ours. I read the code, not the size of each part.
+
+#### What cancels
+1. Slow steep balls had too far out against slow flat ones too near: medians equal at 95 ft.
+2. The middle's share: under 75 mph too low (48.1 for 54.3) against 75 and up too high; the total looks like 1.04.
+3. Right-handers too much to the middle against left-handers too little.
+4. Too many balls under 40 mph against too few steep ones at 50 to 70.
+5. The push against a catcher and pitcher too quick (648). Mending the push alone would give too few hits.
+
+#### Told and got
+- **Yours:** (1) 1.05 to 1.20: **right** (1.08 to 1.19). (2) Largest at 95 up: **half** (reading 2 yes, reading 1 no). (3) 1.4 times or more under 50, few filled in: **right** (1.54, none), with the untracked balls as a caution. (4) Twice as fast or more: **right** (4 to 7 times); the ball before the men: **right**. (5) At the first bounce: **right**, on steep balls.
+- **Mine:** (1) right, 1.19. (2) right, 1.08. (3) right, all three. (4) Same in every band from 85 up: **wrong** by reading 2 (.99, 1.13, 1.16). (5) right. (6) right (every band's median past 100 ft). (7) right. *6 of 7, but two of my three on the middle rest on one ruler.*
+
+#### Chosen by me, or after rows were seen (Claude's defaults)
+- After: the split by steepness, MLB's untracked balls, the side-by-side strips by batter's side, the reweighting to MLB's cells. Before: everything else, in `plan.md`.
+- The throw is taken at 75 mph; the catcher's first step is answer 23's guess, not a measurement. With a first step as quick as .3 s the limit at 14 ft would be about 10 ft/s, still a third of ours.
+- A second copy step (`copy19.sh`) lets the recorder ask one ball's flight again with the push left out. It isn't a lever; `t3e`'s checksum (`d967b5d0`) is unchanged.
+- **Not done:** nothing in the brief is left. Context: about 90,000 tokens by my estimate, at the brief's line; the harness's count may be higher.
+
+### 685a. Ruling on 685 (up the middle; how far a slow ball goes): **accepted. The slow chop is the ball, and only the steep one: at 14 ft from home ours is doing 33 to 48 ft/s where the catcher's play needs under 8, because the ground's push speeds a steeply topped ball up at its first bounce. Up the middle is real but small (about 1.1, not 1.3) and not yet told apart from the shortstop's hole. A third fault stands beside them: 1.1 to 1.5 times too many balls under 50 mph** (the architect, Dec 30, 2026)
+- **Merged** by squash, no conflict; marker search clean; 685 present once (after 686a in the file: the numbers were given in the order the briefs were written); nothing under `js/`, `tools/tests` or the five docs. No arm, nothing to replay; `t3e` `d967b5d0` unchanged by the session's recorder.
+- **The measure first** (MLB, ours). Where a steep chop (-66 degrees and steeper) is picked up, feet from home at the 10th, 50th, 90th: under 40 mph **6 20 53 for 43 57 78**; 50 to 60 mph 12 36 61 for 49 75 88. From -35 degrees up there is no such miss (ours about 10 ft too near). With the push left out at the first bounce our steepest ball ends 7 to 45 ft out, where MLB's are had. **So it is the first bounce, not the roll and not the men: from 30 mph up none of 100 of our chops is within the catcher's reach when he gets there.**
+- **Told and got (mine):** 1 right (1.08 to 1.19). 2 half. 3 right (1.54; none filled in; 7.3 of 1,000 MLB grounders have no reading, so 1.1 to 1.5). 4 right twice. 5 right. **Four right, one half.**
+- 🚩 **648's cut "under 60 mph" was really a cut by steepness.** That is why its bench couldn't settle one number for the push: a number that is right for the flat chop is five times too much for the steep one.
+- **Up the middle: not sent to the bat.** Three readings agree it is there; the one that uses no fielder (balls nobody touched) says 1.08 (.02), all at 95 mph and up. But the whole excess sits in one strip (5 to 10 degrees left of the middle, right-handed batters: 20.3 of 1,000 for 11.7), and a bat fault would be smooth. **The test is named and cheap:** the same strips on hard balls no infielder can reach (launch 10 to 16 degrees). It goes with the reach step, not before the push.
+- **What cancels:** the session's five. The fifth is the one a build must respect: **the push against a catcher and pitcher who are too quick and too clean on a dead ball (648). Neither is mended alone.**
+- **Ruled: the ground ball's order from here (Claude's defaults; the order inside step 7b2 is mine).**
+  1. **Step 7b2f20, a part on the scratch copy (report 688): the push at the first bounce on steep balls, together with what the catcher and pitcher do with a dead ball.** Base `t3e`. Judged, as a part, on where a ball is picked up by steepness and speed, who has it, and hits by the batter's time on those balls; flat grounders must not move. Spent seasons 631 to 634 only.
+  2. Then the four's reach with the strip test (is it short's hole or the bat), then the pitcher's reach and his two numbers again, then chops by man.
+  3. **One verdict for the ground ball as a whole, on seeds 687 to 690** (the infield's fourth try, allowed by the owner 675b). *The chop never had a candidate; it is judged inside this one play, not given tries of its own. Its seeds 561 to 566 stay unplayed.*
+  4. **To the bat's queue (660), measured first there, not fitted here:** too many balls under 50 mph (steeply topped balls lose too much speed: 7.3 of 1,000 under 40 mph for 1.9; too few at 50 to 70), and the middle if the strip test says bat.
+- **Next:** the steal's turn: **step 7b2u19, R2's measuring pass (report 687), dispatched now.**
