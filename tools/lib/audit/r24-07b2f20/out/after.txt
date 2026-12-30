@@ -1,0 +1,21 @@
+t3e all: the skin faster than the ball at the first bounce on 0.30 of 100; the limit binds on 0.13, taking 2.2 ft/s (median)
+t3e under 50: the skin faster than the ball at the first bounce on 16.81 of 100; the limit binds on 9.89, taking 2.9 ft/s (median)
+t3e 50 to 70: the skin faster than the ball at the first bounce on 1.67 of 100; the limit binds on 0.39, taking 1.4 ft/s (median)
+t3e steeper than -35: the skin faster than the ball at the first bounce on 66.81 of 100; the limit binds on 51.88, taking 11.0 ft/s (median)
+flat, feet had 0-50, mean by season: MLB 77.8 (0.3) | t3e 71.3 (0.7) | t5b 69.8 (0.6) | t5 70.0 (0.6)
+flat, feet had 50-70, mean by season: MLB 112.2 (0.5) | t3e 101.9 (0.1) | t5b 101.5 (0.2) | t5 101.1 (0.1)
+flat hits of 100 by season: MLB 27.50 27.67 27.28 | t3e 28.85 29.14 29.18 29.16 | t5b 28.66 28.99 29.45 29.04 | t5 28.84 29.11 28.79 28.55
+under 50 on MLB's mix, t3e P 42.1 (MLB 40.0) C 1.4 (MLB 12.2) 1B 21.6 (MLB 14.7) 3B 29.2 (MLB 22.2) | h+e 25.9 (20.7)
+under 50 on MLB's mix, t5b P 49.4 (MLB 40.0) C 16.4 (MLB 12.2) 1B 13.6 (MLB 14.7) 3B 17.7 (MLB 22.2) | h+e 21.3 (20.7)
+under 50 on MLB's mix, t5  P 48.8 (MLB 40.0) C 17.1 (MLB 12.2) 1B 13.4 (MLB 14.7) 3B 18.0 (MLB 22.2) | h+e 21.6 (20.7)
+under 60 on MLB's mix, t3e P 27.5 (MLB 35.3) C 0.5 (MLB 7.9) 1B 24.0 (MLB 14.7) 3B 34.0 (MLB 23.9) | h+e 21.8 (18.9)
+under 60 on MLB's mix, t5b P 35.5 (MLB 35.3) C 10.4 (MLB 7.9) 1B 18.3 (MLB 14.7) 3B 25.3 (MLB 23.9) | h+e 20.5 (18.9)
+under 60 on MLB's mix, t5  P 35.1 (MLB 35.3) C 10.4 (MLB 7.9) 1B 17.7 (MLB 14.7) 3B 26.5 (MLB 23.9) | h+e 20.0 (18.9)
+chops under 85, of 1,000 low: MLB P 40.7 C 5.7 1B 35.8 2B 29.1 3B 56.0 SS 28.2
+chops under 85, of 1,000 low: t3e P 31.4 C 0.1 1B 41.9 2B 31.9 3B 66.5 SS 35.9
+chops under 85, of 1,000 low: t5b P 36.3 C 9.2 1B 37.7 2B 30.1 3B 59.4 SS 33.8
+chops under 85, of 1,000 low: t5 P 36.9 C 9.6 1B 37.7 2B 30.4 3B 60.3 SS 33.6
+steep (-51) under 70, h+e of 100 by speed MLB 19.8 (n 288) 22.7 (n 1008) 23.8 (n 2295) 27.4 (n 2036)
+steep (-51) under 70, h+e of 100 by speed t3e 24.2 (n 1474) 27.8 (n 1652) 26.6 (n 1860) 26.5 (n 1739)
+steep (-51) under 70, h+e of 100 by speed t5b 8.7 (n 1579) 20.4 (n 1565) 26.4 (n 1820) 30.5 (n 1647)
+steep (-51) under 70, h+e of 100 by speed t5 15.4 (n 1631) 20.1 (n 1575) 25.4 (n 1861) 31.3 (n 1756)
