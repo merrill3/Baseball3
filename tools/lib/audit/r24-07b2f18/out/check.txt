@@ -1,0 +1,6 @@
+all: MLB 18.6 (18.4 18.5 18.8) ours 26.8 (27.1 26.7 26.5 27.0)
+outfielder had it: MLB 26.7 ours 29.8; an infielder had it: MLB 15.4 ours 25.5
+home plate -7 on the map: MLB 16.3
+home plate +7 on the map: MLB 20.9
+681's table at MLB's counts, t3e: of 100 26 30 17 17; of 1,000 low balls 3.75 1.18 1.45 6.81, all 13.2 (MLB 3.75 .43 1.35 5.23, 10.8)
+681's table at MLB's counts, chops in the fit (.709, 1.89): of 100 23 24 12 13; of 1,000 low balls 3.31 0.94 1.05 5.41, all 10.7 (MLB 3.75 .43 1.35 5.23, 10.8)
