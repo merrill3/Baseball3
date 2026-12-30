@@ -4,6 +4,7 @@
 #   take: he has the ball if he can get there no more than this many seconds after another man; wide: he leaves a ball farther than this many feet to the side of the line from the plate through his spot;
 #   late: his first step comes later by seconds drawn for each ball (exponential, this mean); early: his first step is this much sooner on every ball.
 # BALL.misplay.P.fall (with P.at): his chance of losing time is at x e^(-fall x the seconds since contact when he has the ball), at every speed; P.slow and the infielders' slope are then not read.
+# B3.KP22 (paper only, set by rec22.js, never by an arm): { k, n: 0 }: the first bounce keeps this share of the forward speed.
 # BALL.nil: true: one more draw a ground ball, used for nothing (the null pair).
 case "$(realpath -m $2)" in /root/w/*) ;; *) echo "scratch copies only"; exit 1;; esac
 rm -rf $2; cp -r $1 $2; python3 - $2/js/core/ball.js <<'P'
@@ -26,6 +27,7 @@ sub("const own = p[0] - reachT(D[pos], [p[1], p[2]]);","const own = p[0] - reach
 sub("const lag = pos === 'P' && W.yield || 0; if (!best || q[0] + lag < best.t + (best.fd.pos === 'P' && W.yield || 0))","const lag = pos === 'P' ? lagP : 0; if (!best || q[0] + lag < best.t + (best.fd.pos === 'P' ? lagP : 0))")
 sub("(SL !== undefined && c.ev < 60 ? SL :","(MY.fall !== undefined ? MY.at * Math.exp(-MY.fall * T0) : SL !== undefined && c.ev < 60 ? SL :")
 sub("    B3.K666 = [3, stop.t, 0, 0, stop.dive ? 1 : 0];\n","    B3.K666 = [3, stop.t, 0, 0, stop.dive ? 1 : 0]; if (T().BALL.nil) g.rng.next();\n")
+sub("    const on = vr - d - Math.sign(vr) * Math.min(loss * up * vh, Math.abs(vr) / 2), spun","    let on = vr - d - Math.sign(vr) * Math.min(loss * up * vh, Math.abs(vr) / 2); const KP = B3.KP22; if (KP && KP.n++ === 0) on = KP.k * vr; const spun")
 open(p,'w').write(s)
 P
 grep -c 'RP22\|lagP\|MY.fall\|BALL.nil' $2/js/core/ball.js
