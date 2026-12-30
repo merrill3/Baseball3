@@ -1,0 +1,5 @@
+714da7b4e3edf078  manager.js
+13c980943361b778  tune.js
+c04e195d3ba612af  ball.js
+8d5c1ddf0c0e1c4b  ratings.js
+a535bc577adb4188  game.js
