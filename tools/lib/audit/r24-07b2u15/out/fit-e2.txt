@@ -1,0 +1,62 @@
+ second on c4 (tries 28900): out played 22.67, emulated 22.65, MLB 21.40 | tenth played 10.31, emulated 10.22, MLB 10.90 | gain played 10.93, emulated 10.93, MLB 10.89 | far6 played 9.26, emulated 9.28, MLB 2.99 | slow played 1.47, emulated 1.53, MLB 1.60 | dpop played 0.47, emulated 0.50, MLB 0.52 | hold played 1.05, emulated 0.97, MLB 0.94 | holdT2 played 0.92, emulated 0.35, MLB 1.12 | sf played 6.84, emulated 6.52, MLB 5.40 | relsd played 3.30, emulated 3.28, MLB 2.45 | LR played 0.87, emulated 0.87, MLB 0.78 | rel 5 played -5.57, emulated -5.56, MLB -3.90 | rel 10 played -4.40, emulated -4.41, MLB -3.10 | rel 25 played -2.37, emulated -2.34, MLB -1.70 | rel 50 played 0.07, emulated 0.09, MLB -0.10 | rel 75 played 2.50, emulated 2.46, MLB 1.60 | rel 90 played 4.43, emulated 4.39, MLB 3.40 | rel 95 played 5.32, emulated 5.30, MLB 4.40 | band 0 played 3.65, emulated 3.69, MLB 4.24 | band 1 played 10.00, emulated 10.57, MLB 8.38 | band 2 played 19.35, emulated 19.40, MLB 16.74 | band 3 played 32.51, emulated 32.81, MLB 29.70 | band 4 played 57.03, emulated 55.49, MLB 48.81 | runner 25 played 0.68, emulated 0.69, MLB 0.48 | runner 50 played 1.60, emulated 1.62, MLB 1.38 | runner 75 played 3.15, emulated 3.18, MLB 3.13 | runner 90 played 5.56, emulated 5.53, MLB 4.93 | runner never played 7.35, emulated 7.78, MLB 13.60
+ third on c4 (tries 4444): out played 19.08, emulated 19.27, MLB 19.10 | tenth played 4.99, emulated 5.00, MLB 5.00 | gain played 15.61, emulated 15.58, MLB 15.65
+ cost 24.8, `xtol` termination condition is satisfied.; third cost 0.00, its goes x0.689
+ level 0.1490 after 0.2317 sd 0.1054 seen 0.6827 run 0.8154 at 0.4943 adapt 0.5053 hold 0.0841 green 0.3710 habit 0.8884 R 0.5934 L 0.4526
+  out             21.48 for   21.38 (+0.3 scales)
+  tenth           10.65 for   10.81 (-0.4 scales)
+  gain            10.90 for   10.90 (-0.0 scales)
+  far6             3.17 for    3.01 (+0.8 scales)
+  slow             1.67 for    1.66 (+0.1 scales)
+  dpop             0.57 for    0.54 (+0.6 scales)
+  hold             0.97 for    0.86 (+2.2 scales)
+  holdT2           0.50 for    0.55 (-0.9 scales)
+  sf               5.31 for    5.08 (+0.6 scales)
+  relsd            2.42 for    2.44 (-0.3 scales)
+  LR               0.77 for    0.77 (+0.1 scales)
+  rel 5           -3.98 for   -3.89 (-0.6 scales)
+  rel 10          -3.11 for   -3.10 (-0.1 scales)
+  rel 25          -1.66 for   -1.67 (+0.1 scales)
+  rel 50          -0.02 for   -0.08 (+0.4 scales)
+  rel 75           1.64 for    1.57 (+0.5 scales)
+  rel 90           3.17 for    3.36 (-1.2 scales)
+  rel 95           4.06 for    4.38 (-2.1 scales)
+  band 0           3.74 for    4.29 (-1.3 scales)
+  band 1           9.36 for    8.85 (+1.7 scales)
+  band 2          16.68 for   16.78 (-0.3 scales)
+  band 3          28.23 for   29.96 (-0.9 scales)
+  band 4          48.79 for   47.49 (+1.2 scales)
+  runner 25        0.48 for    0.49 (-0.3 scales)
+  runner 50        1.18 for    1.39 (-2.1 scales)
+  runner 75        2.59 for    3.16 (-3.6 scales)
+  runner 90        5.09 for    4.91 (+0.7 scales)
+  runner never    10.02 for   14.04 (-3.2 scales)
+  reads: 90th less 10th of feet to go 8.41; feet to go by hand, right 56.25, left 56.12; at release left less right +0.11
+jacobian (rows: aims; a step of {'level': np.float64(0.1), 'after': np.float64(0.1), 'sd': np.float64(0.1), 'seen': np.float64(0.3), 'run': np.float64(0.1), 'at': np.float64(0.3), 'adapt': np.float64(0.2), 'hold': np.float64(0.03), 'green': np.float64(0.2), 'habit': np.float64(0.2), 'R': np.float64(0.3), 'L': np.float64(0.3)} )
+  out            -18.2   12.1  -13.7   -4.4  -18.1    0.0    3.8   -5.1   -1.6    0.7    1.3    0.3
+  tenth           -4.9   -4.9   -6.2   -0.9   -5.1    0.0    1.4   -1.9   -0.4    0.2    0.3   -0.2
+  gain           -17.3   11.8   26.0    4.0   20.0   -4.2    0.7    7.9   -3.4   -1.5   -4.0   -1.4
+  far6            -3.9    3.7   25.9   -4.1   -3.4    0.7    0.7    5.1   -0.7   -1.2   -2.0   -1.2
+  slow            -4.3    3.1    1.3    0.2   -5.9    6.5    1.7    0.8    0.4   -0.9   -2.2   -1.0
+  dpop            -4.2    2.7    4.4    0.8   -4.6   -0.8    1.0    0.4   -1.1   -0.6   -1.1   -1.0
+  hold             3.4   -2.2   -3.5   -0.8    5.4    0.6   -0.5    7.2    0.6    0.2    0.5    1.3
+  holdT2          12.3  -10.3  -15.6   -0.6   17.1    0.6   -2.1   14.7    4.7    5.0    8.5    5.5
+  sf               1.7   -6.8   -6.5   -0.9    2.0    0.1   -4.5   -2.3   -0.6    0.4    1.3    0.4
+  relsd           -0.3    0.4   16.5   -2.2   -0.3    0.9    0.2    3.2    0.1   -0.1   -0.0    0.0
+  LR              -0.1   -0.0   -0.2   -0.1   -0.1    0.0    0.0    0.2    0.2    0.1  -11.8   16.8
+  rel 5            0.6   -0.5   -9.6    1.1   -0.4   -0.3    0.0   -2.2   -0.0    0.1    0.0   -0.0
+  rel 10           0.6   -0.3   -7.8    1.2    0.1   -0.2   -0.1   -1.2    0.1    0.0   -0.0   -0.0
+  rel 25          -0.2   -0.1   -4.5    0.6   -0.3   -0.4   -0.1   -0.6   -0.1   -0.0    0.0   -0.0
+  rel 50          -0.2    0.1    0.2    0.0    0.3    0.0    0.1    0.1   -0.0   -0.0    0.0   -0.0
+  rel 75          -0.3    0.3    4.9   -0.3    0.4    0.2    0.1    1.0   -0.0   -0.0    0.0    0.0
+  rel 90          -0.1    0.3    8.4   -1.1    0.3    0.4    0.1    1.7    0.1   -0.0   -0.0    0.0
+  rel 95           0.4   -0.0    9.8   -0.8    0.1    0.7    0.2    1.8    0.1   -0.1   -0.0    0.1
+  band 0           6.7   -4.2    2.6    1.0    6.7    0.0    3.0    1.1   -2.7    1.3    2.6    1.2
+  band 1          23.2  -15.2    5.3    2.8   23.2    0.0    4.3    2.6   -5.1    5.3   11.1    4.7
+  band 2          28.3  -18.9    3.7    2.8   28.3    0.0   -0.3    1.7    0.6    6.8   15.8    6.8
+  band 3           7.7   -5.3    0.2    0.6    7.7    0.0   -1.4    0.1    2.7    2.0    5.2    2.2
+  band 4          20.3  -14.2   -1.8    1.1   20.3    0.0   -7.8   -0.4   18.3    5.7   16.4    7.1
+  runner 25        7.2   -4.1    1.1    0.5    7.2    0.0    0.5    0.5   -0.5   -0.5    3.9    1.6
+  runner 50        6.7   -4.6    0.9    0.8    6.7    0.0    0.1    0.6    0.4   -0.1    3.5    1.6
+  runner 75        9.8   -6.3    0.8    0.8    9.8    0.0   -0.8    0.5    2.0    1.4    6.4    2.7
+  runner 90       10.6   -7.6    0.1    0.7   10.6    0.0   -1.7    0.1    4.1    3.2    6.9    2.9
+  runner never    -5.1    3.7   -1.3   -0.7   -5.1    0.0   -1.1   -0.6    1.0    0.8   -2.6   -1.1
