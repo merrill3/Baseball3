@@ -1,0 +1,12 @@
+40 MLB mix by |deg| 0 8 20 30+: [14. 28. 27. 32.] his share [78. 68. 50. 38.] all 55
+   None mix [16. 29. 22. 33.] share [100.  97.  82.  51.] all 79; on MLB mix 79
+   {'take': 1.3} mix [16. 29. 22. 33.] share [100. 100.  97.  86.] all 95; on MLB mix 95
+   {'early': 0.3} mix [16. 29. 22. 33.] share [100. 100.  95.  72.] all 89; on MLB mix 90
+50 MLB mix by |deg| 0 8 20 30+: [16. 27. 27. 31.] his share [85. 72. 51. 32.] all 56
+   None mix [14. 23. 25. 39.] share [96. 74. 44. 14.] all 47; on MLB mix 51
+   {'take': 1.3} mix [14. 23. 25. 39.] share [98. 83. 61. 41.] all 63; on MLB mix 66
+   {'early': 0.3} mix [14. 23. 25. 39.] share [100.  92.  70.  31.] all 64; on MLB mix 68
+60 MLB mix by |deg| 0 8 20 30+: [14. 26. 30. 31.] his share [82. 72. 39. 31.] all 51
+   None mix [12. 22. 25. 41.] share [76. 47. 19.  2.] all 25; on MLB mix 29
+   {'take': 1.3} mix [12. 22. 25. 41.] share [77. 48. 25. 10.] all 30; on MLB mix 33
+   {'early': 0.3} mix [12. 22. 25. 41.] share [96. 72. 41. 12.] all 43; on MLB mix 48
