@@ -37821,3 +37821,161 @@ Today, shut and ours in general are read in 675's reading (c): of our balls that
 - **So caught off left-handers stays a known miss through the steal's verdict, now sized:** of MLB's 4.2 of 100 fewer men caught, the start is worth about 1.3, the slower pitch about .8, the rest 2. Round 3 can mend the first.
 - **Told and got:** my six lines for round 2 stand unscored; they carry to the session that plays it. **A gap of mine, twice in two briefs:** 7b2u13's let a pinned lever move, 7b2u14's named an aim no lever reached. *Practice added: before a brief names a fit's aim, I check with the patch's own emulator or its lever list that a lever exists which moves it.*
 - **Next:** the infield's turn, **step 7b2f16 (report 679), dispatched now.** Then the steal's **step 7b2u15 (report 680)**, a fresh session: brief `docs/overhaul/r24/07b2u15-steal-rounds-played.md`. Seeds 683 to 686 stay unplayed.
+
+### 679. Step 7b2f16: `BALL.adapt` refitted with the misplay (a part on a scratch copy; no verdict). **It lands on 0: with a misplay that costs time, MLB's curve asks for none of the infield's hurry for a fast runner (best -.05, error .22, held at 0). In play (`t1c`) outs are +.4 of 1,000 low balls from MLB, hits -4.8, through +4.5. Double plays by the batter's speed agree: MLB's rise 50.5 of 100 for each second slower, ours 48.2, with no hurry in the turn. Infield hits by sprint speed rise .51 a ft/s for MLB's .61 (today .14): still short, and more than half of what is short is the pitcher. The old target, .34, isn't what MLB's own balls give** (Dec 30, 2026; `claude/r24-07b2f16`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; seeds 687 to 690 not played; one round; `tools/lib/audit/r24-07b2f16/`, told first in `plan.md`)
+
+*Low balls: launch under 10, no bunts, high parks out. MLB 2024 to 2026 from Savant, fetched again. Ours about 197,500 low balls an arm. Errors in brackets: the larger of the count's and the years' (ours: seasons'). First touch is read in 675's reading (c), as 677.*
+
+**The arms:** `hb3` today; `t1a` 677's part (`adapt` .7); `t1b` 677's reading at 0; **`t1c` this fit**. *`t1c`'s numbers are `t1b`'s to the third digit, so the two are one form drawn twice. Where they differ, that is luck; "both" below reads them together, and it is the sharpest read here.*
+
+🚩 **For you to rule on, or to know first**
+1. **The pivot man doesn't use `BALL.adapt`, in this copy or in today's `js/`.** The brief and DESIGN.md's line say he does. The hurry comes off the infielder's own throw to first only; the relay's turn (`BALL.two`) is the same for every batter. So there is no lever to split, and MLB's double plays don't ask for a hurry there either (read 2). *DESIGN.md's line is out of date in this too.*
+2. **`adapt`'s old target was too low.** DESIGN.md has infield hits rising .34 a ft/s (Session 20, FanGraphs, 250 plate appearances and up). Savant's own balls give **.61 (.03)**, the same by ball and by player-season, first touched or ended with. *I can't say why FanGraphs' was lower: its count of infield hits is its own.* A fit to .34 would have kept part of a hurry MLB doesn't show.
+3. **Soft chops at short are too steep too, not only at third** (below). It is part 4's.
+
+### 1. The curve: hits of 100 by the batter's seconds to first
+Hard, not a chop, everyone:
+
+| | <4.15 | 4.15 | 4.25 | 4.35 | 4.45 | 4.55 | 4.65 | 4.8+ | All | A second |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MLB | 12.0 | 11.0 | 9.8 | 9.6 | 8.8 | 8.2 | 7.7 | 7.1 | 9.1 | -5.7 (.7) |
+| `t1a` | 7.5 | 8.2 | 8.1 | 8.6 | 8.7 | 7.6 | 7.0 | 6.6 | 8.1 | -1.7 (.5) |
+| `t1b` | 8.9 | 9.1 | 8.8 | 8.6 | 8.2 | 7.9 | 6.3 | 5.5 | 8.2 | -4.5 (.5) |
+| **`t1c`** | 8.4 | 9.1 | 8.8 | 8.4 | 8.5 | 7.7 | 6.7 | 6.1 | 8.3 | **-3.7 (.5)** |
+
+**By man and class: a second's worth, then the level**
+
+| | MLB | `t1a` | `t1b` | `t1c` | Both, and its gap in errors |
+|---|---|---|---|---|---|
+| Hard, the four | -5.1 (.7), 8.3 | -1.7 | -4.9 | -4.0 | -4.5 (.4), 8.3: .8 |
+| Hard: first | -2.5 (1.7), 7.0 | -1.0 | -2.3 | .0 | -1.2 (.9), 7.0: .7 |
+| second | -3.5 (1.1), 6.8 | -.2 | -3.7 | -3.3 | -3.5 (.7), 7.0: .0 |
+| third | -8.5 (1.6), 9.8 | -6.6 | -7.8 | -6.2 | -7.0 (.9), 9.2: .8 |
+| short | -7.7 (1.2), 9.5 | -3.7 | -7.5 | -7.6 | -7.6 (.7), 9.6: .1 |
+| Hard: pitcher (not fitted) | -16.2 (4.8), 26.1 | -.7 | +3.2 | +1.7 | +2.4 (1.3), 6.8: **3.7** |
+| Soft, the four | -8.1 (.9), 6.6 | -3.5 | -6.2 | -6.1 | -6.2 (.6), 7.0: 1.8 |
+| Soft: first / second | -5.0 / -4.4 | | | | -1.1 / +.6: 2.0, **2.5** |
+| Soft: third / short | -9.8 / -14.0 | | | | -12.7 / -14.6: 1.3, .3 |
+| Hard chop (not fitted) | -6.9 (.9), 5.7 | -4.8 | -5.2 | -4.7 | -5.0 (.6), 7.0: 1.8 |
+| Soft chop (not fitted) | -14.5 (.9), 11.8 | -4.3 | -15.3 | -17.2 | -16.2 (.6), 10.9: 1.5 |
+| Soft chop: third | -25.1 (2.2), 20.5 | -17.0 | -36.6 | -39.7 | -38.1 (1.3), 17.9: **5.2** |
+| Soft chop: short | -25.8 (2.5), 11.0 | | | | -45.0 (1.8), 16.6: **6.3** |
+| Soft chop: first / second | -11.8 / -16.5 | | | | -5.7 / -11.4: **3.7**, 2.1 |
+
+- **On hard balls 677's find holds:** all four infielders within one error, on twice the games. *`t1b` alone flattered first and third a little.*
+- **Soft balls in all are near; the men in them aren't.** The right side is flat where MLB falls, on chops the left side falls far too fast. The two offset.
+- **The fastest runners (under 4.15 s) are still 3.6 (1.1) short on hard balls;** the four alone 2.2 (1.1). The rest is the pitcher.
+
+### 2. The three reads
+**Read 1. Infield hits of 100 balls in play by sprint speed (first touched by an infielder)**
+
+| ft/s | <25 | 25 | 26 | 27 | 28 | 29+ | All | A ft/s |
+|---|---|---|---|---|---|---|---|---|
+| MLB | 2.45 | 2.71 | 3.13 | 3.72 | 4.27 | 5.47 | 3.75 | **+.61 (.03)** |
+| Today | 3.97 | 4.01 | 4.26 | 4.34 | 4.58 | 4.61 | 4.37 | +.14 (.02) |
+| `t1a` | 3.17 | 3.31 | 3.75 | 3.99 | 4.19 | 4.50 | 3.97 | +.27 (.02) |
+| `t1b` | 2.73 | 2.95 | 3.53 | 3.96 | 4.47 | 5.32 | 4.04 | +.53 (.02) |
+| **`t1c`** | 2.92 | 3.02 | 3.40 | 4.00 | 4.47 | 5.28 | 4.04 | **+.51 (.02)** |
+
+- *Ended with an infielder says the same: MLB +.62, today +.14, `t1c` +.52.*
+- **`t1c` is .10 short, three errors.** By who touched it first (MLB, `t1c`): **pitcher .061, .005**; first .037, .026; second .108, .091; third .183, .186; short .187, .213; balls of 10 degrees and up .028, -.007. **So .056 of the .098 is the pitcher's.** `adapt` has nothing left to give.
+- **Level:** ours is .3 too high. Balls of 10 degrees and up give 1.02 for MLB's .46; the pitcher .11 for .44. *A second offset; neither is this part's.*
+
+**Read 2. Double plays of 100 low balls first touched by an infielder, man on first, under two out**
+
+| | <4.15 | 4.15 | 4.25 | 4.35 | 4.45 | 4.55 | 4.65 | 4.8+ | All | A second |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MLB | 19.7 | 26.3 | 29.9 | 36.2 | 41.7 | 47.2 | 52.0 | 56.5 | 39.1 | +50.5 (1.8) |
+| Today | 23.4 | 29.0 | 32.7 | 37.7 | 40.6 | 47.4 | 52.6 | 58.0 | 38.9 | +45.3 (1.6) |
+| `t1a` | 22.2 | 27.7 | 32.0 | 36.3 | 39.8 | 45.8 | 51.8 | 58.4 | 37.9 | +45.9 (1.6) |
+| `t1b` | 20.1 | 26.9 | 31.7 | 37.6 | 40.8 | 46.2 | 52.5 | 60.8 | 38.5 | +49.4 (1.6) |
+| **`t1c`** | 23.4 | 26.5 | 32.9 | 37.0 | 41.9 | 47.7 | 52.3 | 59.6 | 38.9 | **+48.2 (1.6)** |
+
+- **Right in level and fall, and nothing was fitted on it.** A hurry in the turn would flatten ours and MLB's is, if anything, steeper: **both plays ask for none.**
+- 🚩 **The level cancels by the batter's side:** left-handed batters 37.1 for MLB's 32.9, right-handed 40.1 for 43.9. Today's game has it too (37.7, 39.7). *Not looked into; no part planned touches it.*
+
+**Read 3. Hits of 100 low balls, all**
+
+| | <4.15 | 4.15 | 4.25 | 4.35 | 4.45 | 4.55 | 4.65 | 4.8+ | All | A second |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MLB | 30.5 | 29.0 | 27.3 | 26.5 | 25.7 | 26.0 | 25.4 | 24.2 | 26.5 | -6.2 (.9) |
+| Today | 24.7 | 25.6 | 25.2 | 25.6 | 25.4 | 25.8 | 24.6 | 25.0 | 25.4 | -.4 (.6) |
+| `t1a` | 27.2 | 26.7 | 26.9 | 26.6 | 26.9 | 26.7 | 26.4 | 25.4 | 26.7 | -1.4 (.7) |
+| `t1b` | 28.4 | 28.8 | 27.7 | 27.1 | 26.9 | 26.5 | 25.5 | 24.1 | 27.1 | -5.5 (.6) |
+| **`t1c`** | 28.0 | 28.2 | 27.9 | 27.0 | 26.7 | 26.2 | 24.8 | 24.5 | 26.9 | **-5.4 (.8)** |
+
+Speed's worth on all low balls is MLB's, within an error. Balls through don't depend on the runner in either game (+1.1 (1.1), ours +.8 (.5)).
+
+### 3. Who ended with it, of 1,000 low balls, less MLB (not fitted: the judge)
+| | Outs (1.5) | Hits (.8) | Through (1.4) |
+|---|---|---|---|
+| Today | +15.5 | +.8 | -16.2 |
+| `t1a` | +2.3 | -6.2 | +4.1 |
+| `t1b` | -1.4 | -4.9 | +6.4 |
+| **`t1c`** | **+.4** | **-4.8** | **+4.5** |
+
+By exit speed (outs, hits, through): under 75 mph +1.7 -.6 -1.1; 75 +.9 -1.8 +1.0; 85 +.3 -1.0 +.8; 95 -1.8 -1.2 +3.0; 105 up -.7 -.1 +.8. **Hits short 4.8 is still six errors.**
+
+### 4. The numbers
+| | `at` | `ev` | `time` | `err` | `adapt` |
+|---|---|---|---|---|---|
+| `t1a` | .147 | .324 | .98 s | .304 | .7 |
+| **`t1c`** | .110 (x/÷ 1.14) | .327 (.036) | 1.33 s (x/÷ 1.17) | .311 | **0 (best -.05, .22)** |
+
+*The errors in brackets for `at`, `ev` and `time` are 677's, from the same fit.*
+- **What they trade:** the chance against the time almost one for one (-.96). `adapt` against the time: more hurry wants a shorter time and a higher chance (.7 wants .98 s and .147).
+- **How sure is 0?** Misfit over 64 cells: 121 at -.2, 123 at 0, 127 at .2, 132 at .35, 145 at .7. The cells fit about twice as badly as luck alone would, so `adapt`'s error is widened for that: **.35 is under two errors away, .7 is over three.** Played, 122 at 0 and 141 at .7.
+- **Who pulls:** hard balls ask for .01 (.40), so they hardly tell; soft ones for -.32 (.25), and they carry the answer. By man: short .05 (.26), third .38 (.27), first can't tell; second wants it as low as it goes.
+- **Under 0 was read on paper only.** It would gain 1.5 of 123 and would mean hurrying less for a fast runner than a slow one.
+- **No second round was played,** though a lever is on its bound: there is nothing past the bound to try.
+
+### 5. The rest
+- **Errors by the runner's time, a second:** hard, not a chop: MLB -.7 (.35), `t1c` -.1 (.3), both together +.1 (.2), 1.8 errors off; the four 2.2 off. On all low balls MLB -.67 (.25), `t1c` +.04 (.20): 2.2 off. **MLB's infield errs a little more for fast runners (2.2 of 100 under 4.25 s, 1.9 or so over 4.55) and ours doesn't.** `t1a`'s -.7 is lost with the hurry. *So if there is a real hurry it is small, and it costs errors, not time.*
+- **Errors of 1,000 low balls:** MLB 17.2, `t1c` 16.8 (16.9 17.1 16.3 16.7). By man, MLB then ours: pitcher 1.3 .6, first 2.2 1.2, second 2.6 **4.3**, third 5.8 **4.2**, short 5.2 6.4. As `t1a`.
+- **Double plays, of 100 chances (677's count):** today 42.2, `t1a` 40.1, `t1b` 40.8, **`t1c` 41.1**.
+- **667's 55 rows, read and not judged: 22 past three errors** (today 32, `t1a` 30); 37 past two, as before. The shape stays, a little smaller:
+
+| Less MLB, `t1c` (`t1a`) | 0-3 ft | 3-6 | 6-10 | 10-15 | 15-20 | 20+ |
+|---|---|---|---|---|---|---|
+| Outs, of 1,000 low balls | -2.4 (-1.5) | -2.3 (-3.2) | -1.2 (-2.4) | +.6 (+1.5) | +2.9 (+3.8) | +2.9 (+4.1) |
+| Through | +2.3 (+2.1) | +2.1 (+2.2) | +3.6 (+3.6) | +2.0 (+1.9) | -2.7 (-3.8) | -2.8 (-1.8) |
+| Hits of 100 the infield ends with | +.3 | +.4 | -.3 | -.6 | **-1.2** | **-1.9** |
+
+By the nearest man, hits of 100 ended with: first **-1.9**, second -.2, third **-1.8**, short **+.9** (errors .2).
+- **Runs a team a game (a read):** 4.31 (4.27 4.25 4.33 4.38); `t1b` 4.33, `t1a` 4.35, today 4.17.
+
+### What cancels
+1. **Outs in all (+.4):** too few within 10 ft of a man's spot against too many past 15 ft.
+2. **Soft chops in all (within two errors):** short too many hits and far too steep, third too few and too steep, first and second too flat, the pitcher nearly none (2.8 of 100 for 10.0).
+3. **Soft balls that aren't chops:** first and second flat, third a little steep.
+4. **Infield hits in all:** balls of 10 degrees and up over by .56 of 100 balls in play, the pitcher under by .33.
+5. **Double plays' level:** left-handed batters over by 4, right-handed under by 4.
+6. **Errors in all:** second and short over; first, third and the pitcher under.
+7. **The chance and the time,** and both against our clock (677).
+
+### Told and got
+| Architect | |
+|---|---|
+| 1. `adapt` 0 to .2 | **Yes:** 0 |
+| 2. The four's fall within 1.5 (hard), 2 (soft) | **Hard: depends on the ruler.** -4.0 is 1.1 from the four's own -5.1; the 5.7 you wrote has the pitcher in it, and from that it misses (1.7). **Soft yes, just:** 1.96 |
+| 3. Outs and hits within 5; through within 5 | **Yes:** +.4, -4.8; **yes:** +4.5 |
+| 4. Today's double plays flatter by over two errors; `t1c` within two | **Yes, just** (5.2, 2.2 errors); **yes** (2.3, 1.0) |
+| 5. Errors by time within two errors | **Yes in `t1c`** (1.3 on hard balls, your -.7); 2.2 on all low balls |
+| 6. Soft chops at third past two errors | **Yes** |
+| 7. Read 1 within two errors | **No:** three. The pitcher is over half of it |
+
+**Mine (`plan.md`):** (1) 0, its error, best under 0: right, the last by a hair. (2) Hard and soft agree: right, but hard hardly tells. (3) Each bin within 1.0 of `t1b`, the four's hits and errors 4.0 to 5.5 a second: right (4.0, on the edge). (4) MLB's .28 to .42: **wrong, .61**; today under .15: right; `t1b` within .08: wrong by .001. (5) MLB's double plays 8 to 16 a second: **wrong, 50**; ours within two errors in every arm: wrong for today (2.2); the arms alike: right. (6) MLB's fall 4 to 8: right; ours short by 1 to 3: wrong, .8. (7) Errors' slope past two errors: wrong on hard balls for `t1c` (1.3), though 2.2 on all balls. (8) Right. (9) Outs and hits right; through over 5: wrong, 4.5. (10) Runs: right. Told for the round: hits within 3 of `t1b`'s: right; every row within two errors of `t1b`'s: right on every fall in section 1, not checked row by row.
+
+### Chosen after rows were seen
+- 🚩 **The way the paper is corrected.** `plan.md` said cell by cell with `t1a` and `t1b` as played. That gave `adapt` **.21**, and it was wrong: the corrections are luck (misfit 58 and 43 over 64), and a line between two lucky ends has the least luck in its middle, so it bends the fit there. With that luck taken off it says -.05; a smooth correction says +.02; no correction -.05. I took none, before `t1c` was played (`out/fit16-first.txt`, `out/fit16.txt`).
+- Reading `t1b` and `t1c` together; the split of read 1 by man; errors on all low balls; double plays by side.
+
+### Not done, not measured
+- Why double plays' level goes wrong by the batter's side, and why balls of 10 degrees and up give twice MLB's infield hits.
+- The game's own tests weren't run on the repository, since nothing in `js/` changed.
+
+**My advice:** take `t1c`'s five numbers as the infield's base and go on to part 3, the pitcher: he is the largest single miss left in every read here (hard balls 7 of 100 for 26, over half of read 1's gap). Part 4 must hold short's soft chops as well as third's.
+
+**Checks:** lever off, the copy plays the original's games: `39096a04` (the working arm), `7aa3cff8` (no levers), run before the seasons; `39096a04` again with this step's recorder. `t1c` plays `cfa2be74`. All checks passed. `hb3`, `t1a` and `t1b` replay 677's rows. Counts only; no names or play text printed or saved.
+**Claude's defaults:** the three reads' rulers (`plan.md`); no correction of the paper; no second round.
+**Context at the end:** about 125,000 tokens, my estimate, counted generously.
