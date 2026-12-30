@@ -1,0 +1,11 @@
+of 100 balls had by the four: misplayed 11.2; a dropped liner 0.2; misplayed, all safe, had he held it an out 4.9; errors 2.2 of which wild throws 0.7
+levels first, second, third, short; slope; share: [0.166 0.074 0.152 0.079 0.28  0.315] errors [0.008 0.004 0.005 0.006 0.036 0.018]
+t5 hits and errors of 100 had, 80 up: 4.1 7.9 8.6 11.8 | 80 90 100: 8.0 8.9 9.4 | errors of 100: 2.24
+paper hits and errors of 100 had, 80 up: 5.7 6.1 10.6 9.7 | 80 90 100: 7.9 8.4 8.1 | errors of 100: 2.17
+MLB 5.8 (0.2) 6.1 (0.2) 10.6 (0.2) 9.7 (0.4) | 8.2 (0.2) 8.1 (0.3) 8.3 (0.2) | 2.17 (0.06)
+
+seconds to take off, first second third short: t5 [0.106 0.053 0.249 0.124] with the new misplays [0.113 0.044 0.257 0.119] error [0.018 0.009 0.015 0.013] | feet of feed, of it turned back, middles: [(82, 81), (35, 30), (71, 29), (36, 7)]
+  back  [0.5942 0.0047] left [-0.005  0.008 -0.007 -0.007] squares 1.3 | turned of 100 [np.float64(54.7), np.float64(56.9), np.float64(58.0), np.float64(67.8)]
+  feet  [0.6535 0.0056] left [-0.092 -0.033  0.087  0.041] squares 84.8 | turned of 100 [np.float64(61.9), np.float64(59.9), np.float64(50.8), np.float64(64.6)]
+  flat  [0.6799 0.0926] left [-0.205  0.057 -0.054  0.042] squares 192.4 | turned of 100 [np.float64(70.6), np.float64(53.4), np.float64(61.7), np.float64(64.4)]
+{'at': {'1B': 0.1663, '2B': 0.0743, '3B': 0.1519, 'SS': 0.0792}, 'ev': 0.28, 'err': 0.315} 0.5942 0.0047

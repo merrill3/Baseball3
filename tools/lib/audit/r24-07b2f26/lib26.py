@@ -2,7 +2,7 @@
 import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../r24-07b2f24')); from lib24 import *; from scipy.optimize import brentq,minimize,least_squares
 P4=(3,4,5,6); nm=dict(N4); OLD=dict(at={p:.1098 for p in P4},ev=.327,err=.311)
 box=lambda z:(np.digitize(z.ev,[70,75,80,85,90,95,100,105])*4+np.digitize(z.la,[-5,1.5,6.5]))*4+z.L*2+held(z.bases)+144*((z.near-3)*6+np.digitize(z.f,[3,6,10,15,20]))
-EB=[50,60,70,75,80,85,90,95,100,105]; LB=[-50,-40,-30,-20,-10,-5,0,5]; bat=lambda d:np.digitize(d.ev,EB)*10+np.digitize(d.la,LB)
+EB=[50,60,70,75,80,85,90,95,100,105]; LB=[-50,-40,-30,-20,-10,-5,0,5]; bat=lambda d:pd.Series(np.digitize(d.ev,EB)*10+np.digitize(d.la,LB),index=d.index)
 def mix(a,b,f): A,B=f(a).value_counts(normalize=True),f(b).value_counts(normalize=True); return f(b).map(A/B).fillna(0).values
 def mlb26():
     p=W+'m26.pkl'
