@@ -8,6 +8,7 @@ def show(n,k):
 print('THE SAME TRIES, TWO ESTIMATORS'); show(arm+', all tries',O); show(arm+', handed starts out',O[O.T2-OM['mean']<6])
 P=seasons('pit').reset_index(drop=True); rng=np.random.default_rng(682); print("  MLB's season tables (the .94): noise() %.2f, pitcher-seasons redrawn: sd %.2f"%(noise(P.TG,P.n)[0],np.std([noise(P.TG.values[i],P.n.values[i])[0] for i in rng.integers(0,len(P),(300,len(P)))])))
 a=O.groupby(['y','p']).gain.agg(['size','mean']); x,n=a['mean'].values,a['size'].values; print('  %s, pitcher-seasons redrawn: sd %.2f'%(arm,np.std([noise(x[i],n[i])[0] for i in rng.integers(0,len(x),(300,len(x)))])))
+if os.environ.get('EMU')=='0': sys.exit()
 c,t=load(DD,arm,S); c=c[c.base==1].reset_index(drop=True); H,A=prep(c); pk=fz(A); N=len(c)
 print('FEET AT RELEASE, by moments (the lists carry no gain): pitchers\' lasting spread, handed starts in | out (jackknife by year or season)')
 for a,k in (('MLB',M),(arm,O)):
