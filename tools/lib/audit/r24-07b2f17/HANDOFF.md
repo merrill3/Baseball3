@@ -6,3 +6,4 @@
 
 **Left:** which balls he touches (too many hard and hard chops, too few soft chops); then `at` and `time` again with the chops in; balls off him going to another man; the four's double plays, 3 of 100 short once he is right.
 **Trap:** `play666c.sh` plays on the old copy, where `misplay.P` is silently ignored; use `play666d.sh`.
+`rows15.py` reads only the first arm it is given: run it once an arm.

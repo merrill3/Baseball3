@@ -38206,7 +38206,15 @@ Hits alone, played, in 679's own count (its error about 4 to 5): hard MLB -16.2 
 - **Soft chops by man, a second (read; part 4's):** third -37.3 for MLB's -25.1, as before. All men 12.9 hits of 100 for 11.8 (`t1c` 10.8).
 - **Errors of 1,000 low balls (MLB, `t1c`, `t3`, `t3e`):** all 17.2, 16.8, 19.9, 16.2; pitcher 1.3, .6, 4.1, .4. MLB's his come mostly from soft chops (2.8 of 100), which the rule in `t3e` can't give.
 - **Runs a team a game (a read):** 4.37 (4.34 4.37 4.37 4.40) for `t1c`'s 4.31.
-- **The rows by feet:** ROWSHERE
+- **667's 55 rows, read and not judged, get worse: past three errors `t1c` 22, `t3` 29, `t3e` 33** (today 32); past two 37, 33, 40. Less MLB, of 1,000 low balls, by feet to the nearest infielder's spot (the pitcher isn't one):
+
+| `t3e` (`t1c`) | 0-3 ft | 3-6 | 6-10 | 10-15 | 15-20 | 20+ |
+|---|---|---|---|---|---|---|
+| Outs | -2.3 (-2.4) | -3.4 (-2.3) | -2.9 (-1.2) | -.3 (+.6) | -.3 (+2.9) | -.2 (+2.9) |
+| Hits | +1.2 (+.3) | +1.5 (+.3) | +.7 (-.5) | +1.1 (-1.1) | +.2 (-1.6) | +1.8 (-2.4) |
+| Through | +2.2 (+2.3) | +2.3 (+2.1) | +2.8 (+3.6) | +2.4 (+2.0) | -3.5 (-2.7) | -3.3 (-2.8) |
+
+  Past 15 ft his part takes away the outs that were too many: that is up the middle, where he stands. What got worse is hits on balls near second and short (+5.3, +7.2; `t1c` -.6, +2.4), his own surplus. **Outs too few within 10 ft of a man are untouched:** the four's.
 
 ### What cancels
 1. **How often he touches a ball:** too many that aren't soft chops against too few soft chops.
