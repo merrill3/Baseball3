@@ -1,0 +1,20 @@
+  the catcher-season foot, N 99: MLB 2.86 (0.60), tenth 10.9 | c4 4.56 (0.31), tenth 10.2 | d1 4.35 (0.43), tenth 10.1
+  the catcher-season foot, N 10: MLB 4.25 (0.67), tenth 11.7 | c4 5.12 (0.34), tenth 10.6 | d1 4.68 (0.44), tenth 10.2
+  the catcher-season foot, N  8: MLB 4.61 (0.71), tenth 12.0 | c4 5.43 (0.36), tenth 10.9 | d1 4.67 (0.47), tenth 10.3
+  the catcher-season foot, N  6: MLB 4.91 (0.77), tenth 12.4 | c4 5.83 (0.43), tenth 11.5 | d1 5.05 (0.54), tenth 10.7
+  the foot at release between tries, N 99: MLB -3.54 (0.12) | c4 -5.15 (0.06) | d1 -5.19 (0.07)
+  the foot at release between tries, N 10: MLB -5.17 (0.17) | c4 -5.61 (0.06) | d1 -5.35 (0.08)
+  the foot at release between tries, N  8: MLB -5.39 (0.18) | c4 -5.99 (0.07) | d1 -5.56 (0.08)
+  the foot at release between tries, N  6: MLB -5.63 (0.19) | c4 -6.55 (0.08) | d1 -5.95 (0.09)
+MLB, tries more than 10 ft closer than the mean: caught 0.0 of 100, right-handers 93 of 100 (all tries 76)
+the foot between tries (error), tries more than N ft closer to second than the mean left out
+  N 99: MLB 3.39 (0.11), 0.0 of 100 left out | c4 4.42 (0.05), 0.0 of 100 left out | d1 4.44 (0.06), 0.0 of 100 left out
+  N 10: MLB 4.83 (0.14), 2.6 of 100 left out | c4 4.79 (0.05), 1.8 of 100 left out | d1 4.56 (0.06), 0.5 of 100 left out
+  N  8: MLB 5.04 (0.15), 3.6 of 100 left out | c4 5.09 (0.05), 4.4 of 100 left out | d1 4.73 (0.07), 1.9 of 100 left out
+  N  6: MLB 5.31 (0.16), 5.8 of 100 left out | c4 5.55 (0.06), 9.9 of 100 left out | d1 5.06 (0.07), 5.9 of 100 left out
+on paper: d1's levers, level and after set again (caught 22.3 before the coin, tenth 10.1)
+  normal jump, as d1       level +0.130 after 0.232 | caught 22.3 tenth 10.1 | foot between tries 4.38, catcher-seasons 4.30, at release -5.10 | feet to go sd 3.74, 10th -4.80, 90th +4.73, 6 ft behind 5.1; at release sd 3.18 | caught -4 to +6 6.9 11.9 19.0 28.1 39.0 51.4
+  MLB's shape, sd as d1    level +0.186 after 0.244 | caught 22.3 tenth 10.1 | foot between tries 2.51, catcher-seasons 2.85, at release -2.74 | feet to go sd 5.09, 10th -5.22, 90th +4.80, 6 ft behind 4.4; at release sd 4.48 | caught -4 to +6 6.5 11.3 18.0 26.2 35.7 46.5
+  MLB's shape, sd -10%     level +0.199 after 0.249 | caught 22.3 tenth 10.1 | foot between tries 2.69, catcher-seasons 3.06, at release -2.96 | feet to go sd 4.59, 10th -4.74, 90th +4.44, 6 ft behind 3.1; at release sd 4.00 | caught -4 to +6 7.1 12.2 18.8 26.9 36.2 47.1
+  MLB's shape, sd -20%     level +0.210 after 0.254 | caught 22.3 tenth 10.1 | foot between tries 2.89, catcher-seasons 3.29, at release -3.22 | feet to go sd 4.11, 10th -4.29, 90th +4.09, 6 ft behind 2.2; at release sd 3.55 | caught -4 to +6 7.7 12.9 19.6 27.5 36.7 47.6
+  MLB's shape, sd -25%     level +0.215 after 0.256 | caught 22.3 tenth 10.1 | foot between tries 3.01, catcher-seasons 3.41, at release -3.37 | feet to go sd 3.88, 10th -4.09, 90th +3.93, 6 ft behind 1.8; at release sd 3.34 | caught -4 to +6 8.0 13.3 19.9 27.8 36.9 47.8
