@@ -1,0 +1,10 @@
+t7   level hits by the bat 0.89 (0.08; 1.01 1.01 0.89 0.66), MLB 1.90
+     outs of 100 uncaught, 70 up: 77.6 (2.3; 71 77 80 82), MLB 40.5
+     air knocked down       1.86 of 1,000: outs 70, hits 26, errors 4 of 100
+     time lost another way  0.75 of 1,000: outs 73, hits 25, errors 2 of 100
+     clean                  0.82 of 1,000: outs 99, hits 0, errors 1 of 100
+t7b  level hits by the bat 2.00 (0.10; 1.84 2.23 1.82 2.12), MLB 1.90
+     outs of 100 uncaught, 70 up: 45.9 (2.6; 51 41 49 42), MLB 40.5
+     air knocked down       1.96 of 1,000: outs 19, hits 74, errors 7 of 100
+     time lost another way  0.70 of 1,000: outs 67, hits 30, errors 3 of 100
+     clean                  0.73 of 1,000: outs 99, hits 0, errors 1 of 100
