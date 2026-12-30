@@ -39,3 +39,11 @@ Both are fitted at once on 16 cells: four time bins by four exit-speed bands (un
 10. Infield hits by sprint speed .53 to .58, two errors or more short of .61: 5 in 10.
 11. Double plays' level falls by .3 to 1.0 of 100: 6 in 10.
 12. Runs up by .02 to .08 a team-game: 6 in 10.
+
+## Added after part 1 and the paper fit, before either round was played
+- **Part 1's gate is passed:** he touches 70.7 of 1,000 low balls for MLB's 67.4; of the 6.4 hits short, how often is -.7 and what happens +7.1. (By class he touches too many hard ones and too few soft chops: the report.)
+- **The fit:** at .868, time 2.10 s; misfit 5.7 over 16 cells (340 without, 288 with the infielders'). Four hard balls in five are at the cap of .9.
+- 🚩 **`err` can't be the infielders'.** It would make 6.8 errors of 100 hard balls for MLB's .6, and 4.5 of 100 soft for 1.1. MLB's scorers almost never give an error on a ball off the pitcher; his wild throws alone make our .5 already.
+- **Round 1, `t3`:** the fit as told, two numbers, `err` held. **Round 2, `t3e`:** the same two numbers and one rule: his misplay is always scored a hit (`P.err` 0; not fitted, no third number). *Chosen after the paper was seen.* `at` and `time` were fitted on hits and errors together, so the rule doesn't move them.
+- **`t3z`** (his misplay's chance 0, else `t1c`) was played on the same spent seasons only to lay the paper on; it isn't a round.
+- **Told:** `t3` hard, hits and errors within 3 of MLB's 26.7: 8 in 10. His errors in `t3` 3 to 5 of 1,000 low balls: 8 in 10; in `t3e` under MLB's 1.3: 9 in 10. Soft chops, hits and errors within 3 of MLB's 12.9 (line 8 above now looks wrong): 6 in 10. Himself ending with it: far too many of the hits, since a misplay leaves the ball with him and MLB's goes to another infielder: 9 in 10.
