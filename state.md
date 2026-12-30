@@ -38383,7 +38383,7 @@ Everything else is `e2`'s.
 | Soft chop | 40.7 | 31.9 | +4.1 | **-12.9** | 52, 48 | 1.17 |
 
 - *MLB's balls are read where Savant tracked them (631a). My first reading used the written places and said 1.47 for hard balls; that was partly the ruler, since an infielder's ball is written where he stands. The tracked place is dealt from joined plays of the same man, side and written direction; 65 of 100 tracked plays joined. His own balls have only the written place.*
-- **Soft chops, wider than 10 degrees:** he has 14.3 of 100 in MLB, 7.9 in ours. That is 10.0 of the 8.8 he is short; near the middle he is over.
+- **Soft chops, wider than 10 degrees:** he has 14.3 of 100 in MLB, 7.9 in ours. That is 10.0 too few there, more than the 8.8 he is short in all; near the middle he is 1.2 over.
 
 ### 2. By feet to the side, and the seconds he had
 **He touches first, MLB / ours, by feet to the side at 55 ft (as written)**
