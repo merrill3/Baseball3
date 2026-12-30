@@ -38626,7 +38626,87 @@ Everything else is `e2`'s. **The brief's "acts in" column was right on every lin
 - **Told beforehand for 683 to 686 (mine):** (1) **a pass: 1 in 2.** *I'd rather say so than dress it up: `e4` sits at about -2.5 on one row and near two on two bins of the caught curve.* (2) Gain off left-handers past two: 1 in 2; past three: 1 in 5. (3) Men caught at +4 ft past two: 1 in 2. (4) Men caught 19.3 to 21.3 of 100: 4 in 5. (5) No fitted row past three: 9 in 10. (6) 614's rows pass: 4 in 5 (hits to left, B1, was -3.5 on the build seeds: one past three is allowed, not two).
 - **Next:** **step 7b2u18 (report 686):** part A prices the rule on the build seasons and stops; I rule on K; part B plays 683 to 686 once and reads once. The infield's paper (7b2f19, 685) follows it.
 
-### 686. Step 7b2u18: the steal's second judged play. **Part A: the rule is priced and no judged seed is played. K = 3: a right model passes 90.9 of 100 at three rows past two (86.0 at two). `c4` and `e3` fail every time. Part B waits for the architect's word** (Dec 30, 2026; `claude/r24-07b2u18`; nothing in `js/` or `tools/tests`; `tools/lib/audit/r24-07b2u18/`, told first in `plan.md`)
+### 686. Step 7b2u18: the steal's second verdict (seeds 683 to 686, played once and read once). **MISS, by both clauses. Two of the 30 judged rows are past three errors, where the rule allows none: gain on tries off left-handers 10.42 ft for MLB's 10.89 (-4.2), and men caught 2 ft nearer second than the mean, 13.0 of 100 for 8.3 (+3.4). Five rows are past two, where it allows three. The guards hold: men caught 21.5 of 100 for 21.4, and none of 614's 37 rows is past two. Arm `e4` did not pass; nothing is run again** (Dec 30, 2026; `claude/r24-07b2u18`; nothing in `js/` or `tools/tests`; `tools/lib/audit/r24-07b2u18/`, told first in `plan.md`)
+**The rule, fixed before the play (684a, 684b):** 30 judged rows, none past three errors, at most 3 past two; the guards part of the verdict. **The judged rows miss; the guards and 614's rows hold.** So this isn't a miss by 614's rows only.
+- **Past three (2):** gain on tries, left -4.2; caught at -2 ft from the mean +3.4.
+- **Past two (5, those two counted):** also caught at 0 ft +2.5, caught by the second fifth of catchers +2.4, caught at -4 ft +2.1.
+- 🚩 **Four of the five are one fault: runners who are near second at the catch are caught too often.** The total is right partly because the curve's two sides offset (at +4 ft we are 1.8 errors under). 684 named this.
+- **The ruler doesn't decide it.** With the looser errors for the ten rows (the wording 684b ruled on) the -2 ft row would read about +2.3, but gain off left-handers is one of the 20 old rows and is past three either way.
+- 🚩 **Left-handers are further off than on the build seasons, in every row that reads them:** gain 10.42 (10.62 there), men caught 23.1 of 100 for 19.1 (20.8 there), feet to go left less right +.05 for -.59 (-.20 there). *Why these four seasons read lower than the eight wasn't looked into: nothing is run after the read.*
+
+**The 30 judged rows**
+| | Ours (error) | MLB (error) | Off, in errors | By season: 683 684 685 686 |
+|---|---|---|---|---|
+| 90th pitcher against the 10th, x | 1.50 (0.06) | 1.53 (0.15) | -0.2 | 1.43 1.48 1.67 1.39 |
+| pitchers' spread in tries against | 0.51 (0.03) | 0.53 (0.05) | -0.3 | 0.44 0.58 0.54 0.48 |
+| a pitcher's lasting foot | -3.62 (0.96) | -4.02 (0.98) | +0.3 | -4.61 -4.36 -2.34 -4.03 |
+| gain allowed, a season and the next, r | 0.50 (0.05) | 0.38 (0.06) | +1.5 | 0.59 0.45 0.62 0.42 |
+| gain on tries, right | 10.94 (0.04) | 10.89 (0.20) | +0.2 | 10.95 10.94 10.99 10.86 |
+| gain on tries, left | 10.42 (0.07) | 10.89 (0.09) | **-4.2** | 10.27 10.62 10.40 10.41 |
+| caught, catchers fifth 1 | 29.12 (0.93) | 29.68 (1.16) | -0.4 | 29.12 27.95 29.08 30.96 |
+| caught, catchers fifth 2 | 26.12 (0.89) | 22.75 (1.05) | **+2.4** | 25.63 23.99 28.09 25.68 |
+| caught, catchers fifth 3 | 23.34 (1.37) | 22.53 (2.73) | +0.3 | 25.59 21.05 21.31 26.21 |
+| caught, catchers fifth 4 | 18.77 (0.82) | 18.46 (0.97) | +0.2 | 19.97 19.76 16.64 20.04 |
+| caught, catchers fifth 5 | 15.59 (0.72) | 16.09 (0.92) | -0.4 | 15.84 16.75 14.72 14.55 |
+| a foot farther at the catch | 3.45 (0.64) | 2.81 (0.58) | +0.8 | 4.20 4.45 2.92 1.69 |
+| distance at the catch, mean | 55.69 (0.05) | 55.94 (0.24) | -1.0 | 55.65 55.60 55.72 55.79 |
+| distance by catcher 10 | 54.54 (0.09) | 54.83 (0.21) | -1.2 | 54.54 54.36 54.73 54.76 |
+| distance by catcher 50 | 55.77 (0.10) | 55.96 (0.28) | -0.7 | 55.61 55.55 55.72 56.01 |
+| distance by catcher 90 | 56.66 (0.11) | 57.20 (0.40) | -1.3 | 56.67 56.37 56.85 56.79 |
+| runners' spread in men caught | 4.88 (0.75) | 5.61 (1.59) | -0.4 | 5.33 2.57 5.14 5.41 |
+| tries 50 | 1.36 (0.02) | 1.38 (0.10) | -0.1 | 1.39 1.33 1.39 1.31 |
+| tries 90 | 4.89 (0.27) | 4.93 (0.43) | -0.1 | 4.80 4.89 4.37 5.68 |
+| share | 5.42 (2.50) | 16.57 (5.85) | -1.8 | 5.15 14.73 3.70 5.90 |
+| the foot between tries of one catcher | 3.18 (0.09) | 3.39 (0.22) | -0.9 | 3.24 2.99 3.13 3.34 |
+| tries 6 ft or more behind, of 100 | 3.34 (0.16) | 2.99 (0.18) | +1.4 | 3.42 2.99 3.26 3.67 |
+| feet to go, 5th | 48.86 (0.17) | 49.22 (0.16) | -1.5 | 49.13 48.79 48.93 48.62 |
+| feet to go, 95th | 61.13 (0.12) | 61.02 (0.19) | +0.5 | 61.11 60.87 60.96 61.42 |
+| caught, -4 ft from the mean | 6.85 (0.80) | 4.44 (0.79) | **+2.1** | 6.12 7.14 5.42 7.75 |
+| caught, -2 ft from the mean | 13.03 (0.91) | 8.25 (1.05) | **+3.4** | 15.65 13.37 11.95 11.69 |
+| caught, +0 ft from the mean | 19.12 (1.00) | 15.87 (0.80) | **+2.5** | 21.05 17.59 17.34 20.82 |
+| caught, +2 ft from the mean | 27.14 (1.15) | 27.78 (0.99) | -0.4 | 23.88 27.04 29.28 27.96 |
+| caught, +4 ft from the mean | 38.25 (1.38) | 41.94 (1.46) | -1.8 | 40.32 34.73 38.03 40.77 |
+| caught, +6 ft from the mean | 50.63 (2.37) | 51.08 (3.17) | -0.1 | 55.49 51.35 44.06 49.71 |
+
+**The guards (none may be past three): hold**
+| | Ours (error) | MLB (error) | Off, in errors | By season: 683 684 685 686 |
+|---|---|---|---|---|
+| caught | 21.46 (0.40) | 21.38 (0.70) | +0.1 | 22.06 20.84 20.66 22.21 |
+| habit | 0.70 (0.03) | 0.67 (0.04) | +0.6 | 0.62 0.70 0.75 0.72 |
+| tries against, left over right | 0.70 (0.02) | 0.78 (0.06) | -1.4 | 0.68 0.69 0.67 0.75 |
+| tries, under 26 | 3.59 (0.17) | 4.24 (0.41) | -1.5 | 3.09 3.67 3.91 3.51 |
+| tries, 26 to 27 | 9.11 (0.29) | 8.38 (0.29) | +1.8 | 9.22 8.45 9.82 8.95 |
+| tries, 27 to 28 | 16.51 (0.81) | 16.74 (0.38) | -0.3 | 16.56 15.28 18.74 15.37 |
+| tries, 28 to 29 | 27.79 (0.69) | 29.70 (2.03) | -0.9 | 29.23 26.07 27.33 28.45 |
+| tries, 29 and up | 49.10 (2.46) | 48.81 (1.11) | +0.1 | 52.10 51.87 41.77 50.66 |
+
+614's 37 rows against `who`: none past two, none past three: **hold.**
+
+**Read, not judged**
+| | Ours (error) | MLB (error) | Off, in errors | By season: 683 684 685 686 |
+|---|---|---|---|---|
+| tries of 100 by runner, 25 | 0.54 (0.05) | 0.48 (0.04) | +0.9 | 0.66 0.46 0.61 0.48 |
+| tries of 100 by runner, 75 | 2.71 (0.05) | 3.13 (0.16) | **-2.6** | 2.67 2.83 2.73 2.60 |
+| tries of 100 by runner, never | 9.23 (0.43) | 13.60 (1.25) | **-3.3** | 8.01 9.94 9.75 9.17 |
+| caught, left | 23.11 (0.94) | 19.07 (1.14) | **+2.7** | 25.43 22.64 23.55 20.92 |
+| by hand: feet to go, left less right, ordinary tries | 0.05 (0.11) | -0.59 (0.08) | **+4.6** | 0.32 -0.22 0.06 -0.01 |
+| by hand: caught, left less right, ordinary tries | 0.08 (0.91) | -4.15 (1.03) | **+3.1** | 2.21 0.41 1.63 -4.04 |
+
+Runs a team-game: 4.280 for `who`'s 4.301, -.021 (.022): no change to see (+.039 (.016) on the build seasons).
+
+**The architect's six told lines (684a)**
+| | Told | Got |
+|---|---|---|
+| 1 | a pass: 1 in 2 | a miss (an even bet, so neither right nor wrong) |
+| 2 | gain off left-handers past two: 1 in 2; past three: 1 in 5 | -4.2: both happened; the second was the less likely side |
+| 3 | caught at +4 ft past two: 1 in 2 | no, -1.8 (an even bet) |
+| 4 | men caught 19.3 to 21.3 of 100: 4 in 5 | **wrong by .2**: 21.46, on MLB's 21.38 |
+| 5 | no fitted row past three: 9 in 10 | right (worst +1.8) |
+| 6 | 614's rows pass: 4 in 5 | right (none past two) |
+
+*Mine (`plan.md`):* K = 4 wrong (3). `c4` and `e3` failing about half the time: wrong, they always fail. `e4` passing on the build halves: right on both, and it didn't carry over.
+**Procedure:** the hashes (`out/verdict/hashes.txt`, 56 files) were committed and pushed (`d70326a8`) before the read; the read ran once and was pushed as it came (`e36c5abe`). No script stopped and nothing was mended between the play and the read.
+
 **Part A. The price** (40,000 draws, 30 rows, four seasons a draw; as `null671.py`; `out/null686.txt`)
 | A right model passes, of 100 | K = 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|
@@ -38650,3 +38730,4 @@ Everything else is `e2`'s. **The brief's "acts in" column was right on every lin
 - *How near the line it is:* of the 70 foursomes of the eight seasons, `e4` passes the 30 rows in 69 and has a row past three in 26. These overlap and it was fitted on them, so this is a hint, not a chance.
 **Defaults (Claude's), set before any rate was seen:** `who` left out of the draws (the old race); feet to go at the 5th and 95th tied with the distance rows; the guards count in the verdict, as 684a gives each a line.
 **Checks:** `e4` plays `d86d3bda`; its eight seasons are 684's games by hash; MLB's ten rows come back as in 684's tables; no download was refused.
+**Context at the end:** about 85,000 tokens, my estimate.
