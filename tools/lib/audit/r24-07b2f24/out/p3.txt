@@ -1,0 +1,46 @@
+MLB 111754, ours 141212. map on ours: true less mapped s -0.10 0.00 0.12 | the same map on MLB: seconds by man {'first': '1.01 1.54 2.12', 'second': '1.32 1.85 2.37', 'third': '1.08 1.59 2.16', 'short': '1.32 1.81 2.30'} ours {'first': '0.96 1.45 2.00', 'second': '1.25 1.70 2.15', 'third': '1.05 1.50 2.05', 'short': '1.25 1.65 2.10'}
+
+errors alone of 100 had, by time, s: MLB (error) ours | first, second, third, short | furthest from the four's mean, errors
+  0.00 1.9 (0.3) 1.3 | 1.5 (0.2) 1.8 | 3.3 (0.2) 2.5 | 2.2 (0.2) 2.4 | -1.4 -3.7 +4.9 -0.1
+  1.35 2.2 (0.2) 1.2 | 1.4 (0.2) 2.2 | 3.5 (0.2) 2.5 | 2.5 (0.3) 3.4 | -0.8 -6.5 +4.4 +0.4
+  1.61 1.9 (0.2) 1.0 | 1.1 (0.1) 2.2 | 3.2 (0.2) 2.7 | 2.6 (0.2) 3.2 | -1.4 -8.0 +4.1 +2.1
+  1.83 1.2 (0.2) 0.7 | 1.3 (0.1) 2.4 | 3.1 (0.4) 2.2 | 2.5 (0.2) 3.0 | -4.1 -5.4 +2.6 +2.7
+  2.09 1.4 (0.3) 0.9 | 1.2 (0.1) 1.8 | 2.4 (0.3) 1.1 | 2.1 (0.2) 2.2 | -1.4 -5.1 +2.1 +2.1
+  bands that agree: 0 of 5; sum of squares 287
+
+errors alone of 100 had, by exit speed: MLB (error) ours | first, second, third, short | furthest from the four's mean, errors
+  0.00 1.5 (0.3) 0.6 | 1.2 (0.2) 1.3 | 2.5 (0.3) 1.7 | 2.0 (0.2) 1.9 | -1.0 -3.1 +2.1 +0.7
+  70.00 1.5 (0.2) 0.7 | 1.0 (0.2) 1.5 | 2.8 (0.2) 2.1 | 2.4 (0.3) 2.4 | -2.4 -5.2 +3.5 +2.0
+  80.00 1.9 (0.2) 1.2 | 1.1 (0.1) 2.1 | 3.2 (0.4) 2.5 | 2.3 (0.4) 2.7 | -1.1 -8.0 +2.9 +0.4
+  90.00 2.2 (0.2) 1.4 | 1.4 (0.1) 2.3 | 4.0 (0.2) 3.1 | 2.5 (0.2) 3.2 | -1.7 -9.1 +6.2 -0.1
+  100.00 1.7 (0.3) 1.9 | 1.4 (0.1) 2.5 | 3.2 (0.4) 2.7 | 2.5 (0.2) 3.4 | -2.0 -5.7 +2.7 +1.6
+  bands that agree: 0 of 5; sum of squares 306
+
+hits and errors of 100 had, by time, s: MLB (error) ours | first, second, third, short | furthest from the four's mean, errors
+  0.00 6.4 (0.3) 3.5 | 5.5 (0.4) 5.7 | 11.0 (0.3) 6.5 | 8.9 (0.5) 7.7 | -5.1 -6.6 +8.8 +2.1
+  1.35 5.3 (0.4) 3.5 | 5.3 (0.3) 6.6 | 10.8 (0.4) 7.1 | 9.4 (0.6) 9.4 | -6.7 -7.9 +7.9 +3.0
+  1.61 4.7 (0.5) 2.8 | 5.6 (0.3) 7.0 | 12.0 (0.4) 8.3 | 9.4 (0.6) 10.4 | -7.1 -8.0 +9.5 +2.6
+  1.83 4.3 (0.4) 2.7 | 6.8 (0.3) 8.5 | 16.1 (0.6) 11.7 | 10.4 (0.3) 12.6 | -13.2 -8.9 +12.1 +2.9
+  2.09 7.1 (0.6) 7.3 | 8.1 (0.3) 20.6 | 27.4 (1.0) 58.8 | 12.0 (0.5) 32.5 | -11.7 -19.1 +14.2 -3.6
+  bands that agree: 0 of 5; sum of squares 1665
+
+hits and errors of 100 had, by exit speed: MLB (error) ours | first, second, third, short | furthest from the four's mean, errors
+  0.00 6.5 (0.4) 3.3 | 9.4 (0.5) 13.2 | 26.0 (0.8) 22.4 | 13.5 (0.6) 21.8 | -17.6 -8.9 +15.1 -0.6
+  70.00 4.5 (0.3) 2.7 | 6.6 (0.4) 8.6 | 12.5 (0.4) 9.4 | 10.5 (0.5) 11.9 | -11.9 -5.5 +9.1 +4.2
+  80.00 4.9 (0.3) 3.1 | 6.5 (0.3) 8.3 | 10.5 (0.4) 8.0 | 9.8 (0.5) 11.0 | -9.4 -4.7 +6.8 +3.6
+  90.00 5.7 (0.3) 4.3 | 5.9 (0.2) 8.2 | 10.6 (0.4) 9.2 | 9.7 (0.5) 11.7 | -6.8 -8.9 +7.1 +3.2
+  100.00 7.6 (0.6) 5.0 | 6.0 (0.3) 8.7 | 10.8 (0.5) 8.3 | 9.6 (0.3) 11.6 | -1.6 -8.9 +4.5 +3.2
+  bands that agree: 0 of 5; sum of squares 1359
+
+both held: MLB errors of 100, third less short, second less short, inside time by speed (5 x 5 cells, weighted by the pair's balls); before: 
+  err third less short, raw: +0.77 (0.13) ;  err third less short, time: +0.71 (0.14) ;  err third less short, speed: +0.87 (0.14) ;  err third less short, both: +0.93 (0.15) ;
+  err second less short, raw: -1.13 (0.11) ;  err second less short, time: -1.12 (0.11) ;  err second less short, speed: -1.13 (0.11) ;  err second less short, both: -1.13 (0.11) ;
+  err first less short, raw: -0.61 (0.13) ;  err first less short, time: -0.65 (0.13) ;  err first less short, speed: -0.56 (0.13) ;  err first less short, both: -0.60 (0.15) ;
+  he third less short, raw: +3.85 (0.27) ;  he third less short, time: +5.06 (0.28) ;  he third less short, speed: +2.77 (0.26) ;  he third less short, both: +3.96 (0.30) ;
+  he second less short, raw: -3.67 (0.22) ;  he second less short, time: -3.78 (0.22) ;  he second less short, speed: -3.70 (0.22) ;  he second less short, both: -3.77 (0.22) ;
+  he first less short, raw: -4.55 (0.24) ;  he first less short, time: -4.33 (0.24) ;  he first less short, speed: -4.72 (0.24) ;  he first less short, both: -4.39 (0.28) ;
+
+hits of 100 had by fast, middle, slow batters (cut 4.36 4.52) inside time bands: MLB; ours; ours with no misplay
+  second 0.00: 4.8 4.3 2.9; 4.1 3.7 2.2; 0.0 0.0 0.0 | 1.35: 4.8 4.0 3.1; 4.6 3.7 3.8; 0.0 0.0 0.0 | 1.61: 4.9 4.5 4.1; 4.7 4.0 3.8; 0.5 0.4 0.1 | 1.83: 7.0 4.8 4.5; 6.3 5.8 4.9; 2.3 1.8 1.2 | 2.09: 9.0 6.7 4.8; 22.4 17.1 13.1; 18.4 12.1 9.7
+  third  0.00: 9.8 8.1 5.9; 4.1 4.5 3.5; 0.3 0.1 0.0 | 1.35: 10.0 7.2 5.6; 5.7 4.5 3.7; 1.6 1.0 0.4 | 1.61: 12.3 9.1 6.5; 7.3 5.3 4.1; 3.0 2.1 1.2 | 1.83: 19.3 13.0 8.8; 20.0 7.4 3.7; 16.5 4.7 1.3 | 2.09: 32.5 26.1 18.9; 77.4 60.2 37.3; 76.1 59.2 36.1
+  short  0.00: 6.9 7.0 6.3; 5.9 5.4 4.8; 0.1 0.1 0.2 | 1.35: 8.2 7.4 5.3; 6.4 5.7 5.4; 0.9 0.7 0.2 | 1.61: 9.0 7.2 4.5; 8.3 6.7 5.9; 3.5 2.2 1.7 | 1.83: 10.9 8.1 5.3; 13.5 8.5 6.5; 8.8 3.9 2.7 | 2.09: 16.5 9.0 5.4; 44.5 29.0 15.9; 41.5 25.7 13.2
