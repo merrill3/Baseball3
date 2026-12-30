@@ -43,9 +43,9 @@ def season(a):              # one season's tables, every row with its game (0..)
     D,arm,s=a; f='%s/%s-%d.t671'%(D,arm,s)
     if os.path.exists(f): return pickle.load(open(f,'rb'))
     c,t=load(D,arm,[s]); t=E0.tries(D,arm,[s],None if arm=='who' else lev(arm),t); c['g']=pd.factorize(c.G)[0]; k=dict(); C={}
-    for i,q in enumerate(zip(c.r,c.p,c.c,c.base,c.outs)): C.setdefault(q,[]).append(i)
-    g=[]; at=0; miss=0               # a try's game: the first chance after the last try's with the same runner, pitcher, catcher, base and outs
-    for q in zip(t.r,t.p,t.c,t.base,t.outs):
+    for i,q in enumerate(zip(c.r,c.p,c.c,c.base)): C.setdefault(q,[]).append(i)
+    g=[]; at=0; miss=0               # a try's game: the first chance after the last try's with the same runner, pitcher, catcher and base (his file.tr outs are after the play)
+    for q in zip(t.r,t.p,t.c,t.base):
         l=C.get(q,[]); i=np.searchsorted(l,at); i=l[i] if i<len(l) else None
         if i is None: miss+=1; g.append(g[-1] if g else 0)
         else: at=i; g.append(c.g.values[i])
