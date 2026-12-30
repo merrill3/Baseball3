@@ -1,11 +1,11 @@
 A MODEL THAT IS RIGHT, 40000 draws, 22 judged rows, of 100
-  whole seasons (who b2 c2 c3), MLB's distance and gain rows tied  any past three  3.6 | K = 0..6 passes: 48.5 79.2 89.7 93.0 95.1 95.9 96.3
-  whole seasons (who b2 c2 c3), MLB's distance and gain rows each alone any past three  4.2 | K = 0..6 passes: 42.9 77.7 91.4 95.0 95.7 95.8 95.8
-  whole seasons (c2 c3 only), tied                                 any past three  4.6 | K = 0..6 passes: 47.8 78.4 89.0 92.2 94.3 95.1 95.4
-   our luck by redrawn games over the error printed for c3, row by row: 0.9 0.7 0.5 0.5 0.7 1.0 0.6 0.7 1.2 1.0 0.9 1.1 0.8 0.9 1.4 0.8 1.3 0.9 0.3 0.4 0.6 1.7
-  games redrawn inside c3's seasons, tied                          any past three  4.0 | K = 0..6 passes: 47.9 78.9 89.9 93.3 95.0 95.7 95.9
-  games redrawn inside c3's seasons, each alone                    any past three  4.8 | K = 0..6 passes: 42.7 77.5 91.2 94.5 95.1 95.2 95.2
-  the least of the four, K = 0..6: 42.7 77.5 89.7 93.0 95.0 95.2 95.2 -> K = 3
+  whole seasons (who b2 c2 c3 c4), MLB's distance and gain rows tied any past three  3.8 | K = 0..6 passes: 47.9 78.5 89.6 93.0 95.0 95.9 96.1
+  whole seasons (who b2 c2 c3 c4), MLB's distance and gain rows each alone any past three  4.2 | K = 0..6 passes: 42.5 77.2 91.3 94.9 95.6 95.7 95.8
+  whole seasons (c2 c3 c4 only), tied                              any past three  5.4 | K = 0..6 passes: 43.7 75.4 87.6 91.6 93.5 94.3 94.5
+   our luck by redrawn games over the error printed for c4, row by row: 0.5 0.9 0.4 0.5 0.6 1.1 0.7 0.9 0.9 0.8 1.0 0.9 0.6 0.6 1.2 1.2 0.8 0.6 0.5 0.7 0.9 1.3
+  games redrawn inside c4's seasons, tied                          any past three  3.8 | K = 0..6 passes: 49.8 80.7 90.8 93.8 95.4 96.0 96.2
+  games redrawn inside c4's seasons, each alone                    any past three  4.2 | K = 0..6 passes: 44.3 78.7 91.9 95.2 95.7 95.8 95.8
+  the least of the four, K = 0..6: 42.5 77.2 89.6 93.0 95.0 95.7 95.8 -> K = 3
 
 MLB'S OWN YEARS: a year against the others together (its own sampling error; the others': the larger of their sampling error and the sd between them)
   2024: 22 rows, past two 3, past three 0: passes | pitchers' spread in tries against -2.3, caught, catchers fifth 3 -2.1, distance by catcher 50 +2.2
@@ -20,3 +20,4 @@ THE ARMS ON THE BUILD SEEDS (no verdict)
   b2: past two 3, past three 3: does not | 90th pitcher against the 10th, x -4.1, pitchers' spread in tries against -5.8, gain allowed, a season and the next, r -3.8
   c2: past two 0, past three 0: meets it | 
   c3: past two 1, past three 0: meets it | a foot farther at the catch +2.3
+  c4: past two 0, past three 0: meets it | 
