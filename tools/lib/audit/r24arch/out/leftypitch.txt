@@ -1,0 +1,3 @@
+pitcher R: pitches 329880, mean speed 89.81 mph (sd 6.1), seconds in the air 0.4320 (error 0.0001), fastballs, sinkers and cutters 56.2 of 100
+pitcher L: pitches 131703, mean speed 88.44 mph (sd 5.9), seconds in the air 0.4388 (error 0.0001), fastballs, sinkers and cutters 56.6 of 100
+left less right: +0.0068 s (error 0.0001); at 23 ft/s that is 0.16 ft
