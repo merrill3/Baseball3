@@ -28,3 +28,8 @@ A (the hand, one new number) if no judged row is past three errors in `e2`; B (a
 7. Caught off left-handers 21.5 to 24, past two errors (7 in 10); feet to go left less right between -.35 and 0 (4 in 5).
 8. Judged rows: none past three (1 in 2), two to four past two (1 in 2).
 9. Tries by plate appearance fall to 7.1 to 7.6 of 100 (3 in 5). 10. Runs within .03 of `who` (4 in 5).
+## After round 2's rows (`out/e2-read.txt`): round 3 is **B**, and I don't play it (context)
+One judged row is past three errors: **habit, .82 (.02) for MLB's .67 (.04)**. The hand waits. The cause, as I read it: `CPU.steal.habit` has a measure of its own (that row), and the fit moved it .62 to .89 to chase "never tries" (13.6 of 100). The same fault as `feet` in `e1`; the brief's table pinned it by the curve and "never", not by its row.
+**B, proposed:** from `e2`, `habit` pinned by the habit row at .67; "never" out of the aims, read only; `green` and `when.hand` (right, left) refitted on the bands, the curve 25 to 90 and .78. Every other number stays `e2`'s.
+**Before handing off, no season played (`reach680.py`, emulator on `e2`'s own chances):** does the lever reach .67, and at what cost to "never"? And for A's sake, a look at reach only: does a cost in seconds off left-handers in the judged chance reach +.27 ft at release?
+Told: habit row .67 at a lever of .66 to .76 (3 in 5); never falls to 8 to 9.5 (3 in 5). The hand's cost reaches +.27 at .02 to .06 s (1 in 2).

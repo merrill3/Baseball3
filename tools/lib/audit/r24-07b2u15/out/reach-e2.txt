@@ -1,0 +1,15 @@
+played e2: habit .82, never 10.27; emulated: habit 0.813
+  habit 0.62: row 0.562 | curve 10 to 90 and never 0.23 0.61 1.41 2.73 4.67 7.36 | bands 3.7 8.8 16.3 27.5 48.6 | caught 21.22
+  habit 0.66: row 0.598 | curve 10 to 90 and never 0.22 0.60 1.38 2.72 4.71 7.67 | bands 3.7 8.8 16.3 27.5 48.5 | caught 21.26
+  habit 0.70: row 0.635 | curve 10 to 90 and never 0.21 0.58 1.35 2.72 4.75 8.01 | bands 3.7 8.8 16.4 27.5 48.4 | caught 21.31
+  habit 0.74: row 0.663 | curve 10 to 90 and never 0.20 0.56 1.32 2.69 4.78 8.37 | bands 3.7 8.9 16.4 27.5 48.2 | caught 21.35
+  habit 0.78: row 0.701 | curve 10 to 90 and never 0.18 0.54 1.29 2.68 4.84 8.77 | bands 3.7 8.9 16.4 27.5 48.1 | caught 21.40
+  habit 0.89: row 0.813 | curve 10 to 90 and never 0.12 0.48 1.20 2.62 4.95 9.99 | bands 3.7 9.0 16.5 27.4 47.6 | caught 21.53
+the hand: cost, s | at release left less right (MLB +.27) | feet to go (-.59) | gain left (10.89), right | caught left less right, all tries | left goes x
+  0.00 | +0.097 | -0.126 | 10.62 10.99 | +0.28 | 0.99
+  0.02 | +0.215 | -0.275 | 10.75 10.99 | -0.67 | 1.12
+  0.04 | +0.334 | -0.427 | 10.87 10.99 | -1.60 | 1.27
+  0.06 | +0.455 | -0.580 | 11.00 10.99 | -2.52 | 1.46
+  0.10 | +0.697 | -0.887 | 11.26 10.99 | -4.27 | 1.98
+  0.15 | +0.992 | -1.264 | 11.61 10.99 | -6.27 | 3.05
+  0.20 | +1.263 | -1.615 | 11.94 10.99 | -7.99 | 4.94
