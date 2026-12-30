@@ -9,7 +9,7 @@ def fit(d,w=None):
 r=np.random.default_rng(5)
 def shift(a,b):   # B: seconds off our own arrival to give MLB's turned on the same batters (ours weighted to MLB's bands of batter time)
     e=np.r_[0,np.arange(4.15,4.8,.1),99]; A=np.histogram(a.t,e)[0]/len(a); i=np.digitize(b.t,e)-1; B=np.bincount(i,minlength=len(A))/len(b); w=(A/np.maximum(B,1e-9))[i]; q=(b.tb-b.t1b).values; g=lambda d:np.average(p_(q+d),weights=w)-a.turn.mean(); return brentq(g,-1,2)
-def bs(f,a,b,n=12): v=[f(a.sample(len(a),replace=True,random_state=r.integers(1e9)),b.sample(len(b),replace=True,random_state=r.integers(1e9))) for _ in range(n)]; return np.std(v,axis=0)
+def bs(f,a,b,n=30): v=[f(a.sample(len(a),replace=True,random_state=r.integers(1e9)),b.sample(len(b),replace=True,random_state=r.integers(1e9))) for _ in range(n)]; return np.std(v,axis=0)
 G=[('all four',lambda d:d.man>0)]+[(n,(lambda p:lambda d:d.man==p)(p)) for p,n in N4]; S=[('under 75',0,75),('75 to 90',75,90),('90 up',90,200)]
 print('\nturned of 100 outs at second; the fit: batter s at which half are turned, width 10 to 90 | A ours less MLB (error) | B seconds (error)')
 def row(n,a,b): x,y=fit(a),fit(b); s=shift(a,b); e=bs(lambda a,b:(fit(b)[0]-fit(a)[0],shift(a,b)),a,b); v=[100*a.turn[a.y==q].mean() for q in Y]; print('  %-16s n %5d %5d | %.1f (%s) %.1f | MLB %.2f w %.2f, ours %.2f w %.2f | A %+.2f (%.2f) | B %+.3f (%.3f); by year %s'%(n,len(a),len(b),np.mean(v),' '.join('%.0f'%z for z in v),100*b.turn.mean(),x[0],x[1],y[0],y[1],y[0]-x[0],e[0],s,e[1],' '.join('%.2f'%shift(a[a.y==q],b) for q in Y)))

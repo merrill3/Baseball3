@@ -39728,7 +39728,7 @@ Turned of 100 by the batter's seconds (MLB, ours), under 4.15, then .1 a band to
 
 - **No band agrees, by time or by speed** (0 of 5 each; on hits and errors 0 of 5 each too).
 - **Holding time and speed together changes nothing.** Third less short: +.77 errors of 100 as it falls, +.71 at the same time, +.87 at the same speed, +.93 (.15) at both. Second less short: -1.13, -1.12, -1.13, -1.13 (.11).
-- MLB's errors barely move with either: the four's mean is 2.2 on the quickest fifth and 1.8 on the slowest. **Man by man the levels are about 1.7, 1.3, 3.1, 2.4.** *Why third is worse at the same time and speed isn't measured (longer throws are a guess).*
+- MLB's errors barely move with either: the four's mean is 2.2 on the quickest fifth and 1.8 on the slowest. **Man by man the levels are 1.8, 1.3, 3.2, 2.4.** *Why third is worse at the same time and speed isn't measured (longer throws are a guess).*
 
 **Hits and errors of 100 had, by seconds** (MLB, ours):
 
@@ -39759,14 +39759,13 @@ Turned of 100 by the batter's seconds (MLB, ours), under 4.15, then .1 a band to
 
 - **Quick balls:** all our hits there are misplays; MLB's third gives up about twice ours, and more to fast batters. That is where third's missing hits are.
 - **Late balls:** ours are beaten throws, not misplays. The race is lost far too often once the ball takes 2.1 s.
-- *Weak spots:* MLB's seconds aren't measured. They are its tracked place (15 ft squares) turned to seconds by OUR ball at that speed, launch and distance; on our own plays the map is within .1 s (10 to 90: -.10 to .12). Three of ten MLB plays have no tracked place and borrow a like play's; on tracked plays alone the order of the men is the same in every band. The blur explains about half of third's gap on late balls, and under a third of short's and second's.
+- *Weak spots:* MLB's seconds aren't measured. They are its tracked place (15 ft squares) turned to seconds by OUR ball at that speed, launch and distance; on our own plays the map is within .1 s (10 to 90: -.10 to .12). Three of ten MLB plays have no tracked place and borrow a like play's; on tracked plays alone the order of the men is the same in every band. The blur explains over half of third's gap on late balls, and under a third of short's and second's.
 
 #### What cancels
 1. Third: too few hits on quick balls against too many on late ones. **Raising third's misplay alone would hide the late ones; mending the late race alone would take third further under.**
 2. The pitcher's surplus sat inside second's and short's rows in 681 and 690.
 3. Second and short: too many errors and too many late hits, with about the right hits on quick balls.
 4. First and third too good (-2.2, -5.3), second and short too poor (+4.3, +4.5): the four together are +1.3 hits and errors.
-5. The turn's long-feed extra is too much for third and hides that first's turns would otherwise be far too many.
 
 #### Told and got
 - **Yours:** (1) **Mostly wrong.** They part at whose ball it is, not at the weights; second's surplus is under 3 (2.6), short's isn't (3.5). (2) **Half:** third .25 is inside .15 to .35, short .12 isn't, and they aren't alike. (3) **Wrong.**
@@ -39779,4 +39778,4 @@ Turned of 100 by the batter's seconds (MLB, ours), under 4.15, then .1 a band to
 - **Not done:** I set no floor for each leg, as my plan said I would; the turn is named by its size and by the count above. Which leg holds short's .12. Why third misplays more. The late balls' race by leg.
 - My own estimate of context is about 70,000 tokens; the harness's is likely about twice that.
 
-**My advice, in order:** one misplay level for each man (MLB's 1.7, 1.3, 3.1, 2.4 errors of 100 as the check), nearly flat in speed; the turn's long-feed extra by who feeds; and, **before either is judged, look at why the throw loses on balls that take over 2.1 s**, since that race is the larger fault and cancels against third's misplays.
+**My advice, in order:** one misplay level for each man (MLB's 1.8, 1.3, 3.2, 2.4 errors of 100 as the check), nearly flat in speed; the turn's long-feed extra by who feeds; and, **before either is judged, look at why the throw loses on balls that take over 2.1 s**, since that race is the larger fault and cancels against third's misplays.
