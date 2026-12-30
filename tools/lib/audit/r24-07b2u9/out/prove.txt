@@ -1,0 +1,9 @@
+no levers: when: hbfw2: checksum 7aa3cff8 all checks passed 
+checksum 39096a04 all checks passed 
+checksum dab3db07 all checks passed 
+who.json: checksum 2dae6f0f all checks passed 
+checksum 7387b0ea all checks passed a1.json
+checksum d7cee792 all checks passed b2.json
+checksum a0fd223e all checks passed c2.json
+checksum cbb661a2 all checks passed c3.json
+checksum 76e3a75d all checks passed c4.json

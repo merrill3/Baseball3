@@ -36917,3 +36917,87 @@ Under 3 degrees holds 77 of 100 balls and 73 of 100 of the miss: it is spread ab
 - **What cancels** (670's list stands): `adapt` against `green`; Hold against the try's own luck; our catchers' .10 s against the level; third's level rose .085 s when the lead was set right.
 - **Runs:** +.037 a team-game against `who` (.008). Read, never tuned.
 - **Ruled. Step 7b2u9 (report 671):** the rows on MLB's ruler with MLB's years' errors; one round (`c3`); the verdict's rule with how often a right model passes (9 in 10 or more) and whether MLB's own years pass; the judged play proved on build seeds. Then a fresh session only plays and reads 679 to 682.
+
+## 671. Step 7b2u9: the steal's last round and the verdict's rule (scratch copy). **All four parts done; no verdict; seeds 679 to 682 not played. The arm is `c4` (two rounds of two; `c3` overshot). With every row on MLB's ruler and MLB's own years in its error, `c4` has none of 22 judged rows past two errors on the build seeds. The rule: none past three, at most 3 past two; a right model passes 93 times in 100, and all three of MLB's years pass it. 🚩 Much of the pass comes from the wider errors: by sampling error alone five rows stand past two and two of those past three (the distance at the catch, half a foot at most). 🚩 614's old rule passes a lever that does nothing only 83 times in 100, so both rules together pass a right model about 77** (Dec 30, 2026; `claude/r24-07b2u9`; nothing in `js/`; `tools/lib/audit/r24-07b2u9/`, `HANDOFF.md`)
+**Scope-shaping, for the architect:** (a) the arm to judge is `c4`, not `c3`. (b) The 90th against the 10th is now read by the gain on tries, where MLB's own value is x1.53, not x2.26. (c) The catchers' rows now hold 2026, which 668 to 670 left out; that moves MLB's distance at the catch from 56.06 to 55.94 ft, toward ours. (b) and (c) ease the verdict, and so do the years' errors (670a's ruling). (d) 614's rule is left as it was ruled, and it is too hard by our own standard.
+
+**Part 2: the rows** (arm `c4`, seeds 675 to 678, 22 judged; error: the larger of MLB's sampling error and the sd between its years):
+| Hold's rows | MLB (error) | `c2` | `c3` | **`c4` (error)** | off, errors |
+|---|---|---|---|---|---|
+| 90th pitcher run on against the 10th, by gain on tries, times | 1.53 (.15 years) | 1.40 | 1.60 | **1.62** (.09) | +.6 |
+| Pitchers' spread in tries against, log odds, hand held | .53 (.05 years) | .46 | .60 | **.50** (.01) | -.6 |
+| A lasting foot off the base, men caught of 100 | -4.0 (1.0) | -4.4 | -2.7 | **-4.4** (1.1) | -.3 |
+| Gain allowed, a season and the next, r | .38 (.06) | .41 | .50 | **.43** (.03) | +.7 |
+| Gain on tries, right; left | 10.89 (.20 years); 10.89 (.09) | 10.90; 10.94 | 10.81; 10.85 | **10.92; 10.99** (.06) | +.1; +.9 |
+| Tries against, left over right | .78 (.06 years) | .85 | .89 | **.84** (.03) | +1.0 |
+
+| The other rows | MLB (error) | `c2` | `c3` | **`c4` (error)** | off, errors |
+|---|---|---|---|---|---|
+| Caught by fifths of catchers | 29.7 22.8 22.5 18.5 16.1 (1.2 1.0 **2.7 years** 1.0 .9) | 29.1 23.7 20.8 20.3 16.0 | 29.3 24.8 23.6 20.9 16.0 | **28.8 24.9 21.3 19.2 17.5** (.7 to 1.0) | -.6 +1.5 -.4 +.6 +1.2 |
+| A foot farther at the catch | 2.8 (.6) | 3.8 | 4.6 | **3.9** (.8) | +1.2 |
+| Distance at the catch, mean | 55.94 (.24 years) | 55.59 | 55.71 | **55.57** (.07) | -1.5 |
+| the same by catcher, 10th 50th 90th | 54.8 56.0 57.2 (.2 .3 .4 years) | 54.5 55.6 56.7 | 54.6 55.7 56.8 | **54.4 55.6 56.7** (.1) | -1.9 -1.4 -1.2 |
+| Runners' spread in men caught | 5.6 (1.6 years) | 4.8 | 4.2 | **3.4** (1.2) | -1.1 |
+| Runners' tries, 50th, 90th (10th: 0, ours .2, no test) | 1.38, 4.93 (.10, .43 years) | 1.49, 5.54 | 1.61, 5.69 | **1.56, 5.48** (.07, .20) | +1.5 +1.1 |
+| Habit | .67 (.04 years) | .63 | .62 | **.62** (.02) | -1.1 |
+| What lead and gain explain of it, of 100 | 17 (6 years) | 7 | 9 | **6** (2) | -1.7 |
+- **614's 37 rows against `who`:** one past two (outs of tries A3, +2.0), none past three. Runs +.034 a team-game (.024). Read, never tuned.
+- **How much the errors did.** Same `c4`: on 670's values and errors, five rows past two (the four distances -2.3 to -3.0, share -2.6), none past three. On part 1's values with sampling errors alone, the same five, two past three (distance mean -4.0, 50th -3.6). *With 670's wider rows gone, what the verdict can still catch is a missing Hold (`b2`: three past three) or the old race (`who`: eight past three), not half a foot.* `c2` also has none past two.
+- **Read, not judged.** 🚩 **By Hold itself the 90th is now run on x3.2 as often as the 10th** (`c2` 2.7). MLB's x2.26 by gain on held pitches carries luck; 670's paper put it near 2.6 without it. So on that ruler ours is likely too steep, and the tries' ruler, looser because a season's gain on tries is mostly luck (r .38), can't see it. Caught off left-handers 21.4 for 19.1; third with two out and first and third as before. Third: caught 18.3 (.8) for 19.1; distance 46.5 ft for 47.2 (-3.4); its catcher's tenth 1.0 (1.8) for 4.9, noise and all.
+- Tries against of 100 pitches a man could go on, 10th 50th 90th pitcher: .56 2.08 4.19 (MLB .50 1.76 3.69).
+- **Fitted rows, a guard:** none past two (caught 21.3 for 21.4; the tenth 9.5 for 10.2; thirds of speed 25.3 22.4 20.0 for 24.3 21.2 18.9; thirds' tries .86 2.10 4.07 for .67 1.81 3.78, all three high by 1.3 to 1.9).
+
+| Lever | `c2` | `c3` | **`c4`** | Row: MLB, ours played |
+|---|---|---|---|---|
+| **`STEAL.hold.sd`** | .066 | .084 | **.072 s** | lasting gain .95 ft (.09): .93 (.05). 10th 50th 90th of gain allowed 8.9 10.9 13.0 (MLB right 9.0 10.8 12.7, left 9.1 10.8 12.8) |
+| `STEAL.adapt` | .57 | .48 | .455 | slowest less fastest third 5.4: 5.3 |
+| `green` | .398 | .318 | .290 | above |
+| `STEAL.try` sd, seen | .192, .32 | .197, .44 | .196, .42 | from try to try 3.77 ft: 3.78 |
+| `STEAL.level`; `after`; `run` | .134, .431; .201, .499; .837, 1.031 | .129, .434; .203, .509; .780, .960 | .126, .425; .198, .499; .802, .972 | gain 10.90: 10.94 |
+| `STEAL.adaptAt` | .74 | .72 | .72 | slow less fast gain 1.6: 1.4 |
+
+**Part 1: MLB's rows** (`out/mlb671.txt`: every row, each year, both errors).
+- **The years' spread is the larger on 13 of 22 rows.** Widest moves: the third fifth of catchers 19.6 24.5 24.2 (error 2.7, was 1.2); runners' spread 6.5 6.0 3.6; share 21 19 10; the 90th runner 5.4 4.9 4.5; the distance 56.19 55.92 55.71, falling each year.
+- **One ruler for 90th against 10th:** our seasons hold no gain on a held pitch, and recording it would give Hold with no luck in it, so both sides are read by the gain on tries (162 pitches, 5 tries; 572 of MLB's pitcher-seasons): 1.67 1.40 1.45 by year. **Spread in tries against:** .47 .56 .55.
+
+**Part 3: the rule** (`rule670.json`, `out/null671.txt`)
+| A right model passes, of 100, at most K past two, none past three | K=1 | 2 | **3** | 4 | 5 |
+|---|---|---|---|---|---|
+| Whole seasons of the five arms, MLB's distance and gain rows moving together | 78.5 | 89.6 | **93.0** | 95.0 | 95.9 |
+| `c2` `c3` `c4` only | 75.4 | 87.6 | **91.6** | 93.5 | 94.3 |
+| Games redrawn inside `c4` | 80.7 | 90.8 | **93.8** | 95.4 | 96.0 |
+- **K is 3.** The arms share seeds 675 to 678, so the 20 seasons aren't 20 separate draws of luck; the redrawn games agree.
+- **MLB's own years, each against the other two** (the error made from those two only; made from all three, no year could ever be past two): 2024 three past two, 2025 none, 2026 one, none past three. **All three pass; 2024 is at the limit.** With sampling errors alone 2024 (five past two) and 2026 (one past three) would fail.
+- 🚩 **614's rule** (659a: four past two, none past three) passes a lever that does nothing 83.0 of 100 (662 had 84.0). It is the "none past three" that costs: allowing one past three gives 92.3. Taken as independent, both rules pass a right model about 77 of 100. *Not changed: it is the architect's rule.*
+- **`judge670.sh play|read`** plays the arm and `who`, checks the copy's hashes, writes the seasons' hashes and won't read until they are committed and still match. Proved end to end on 675 to 678: eight seasons played afresh by the script in an empty folder, every hash as before, every row as `read671.py` read it, with Savant's files moved away (614's reader wanted them; mended).
+- **Does the arm meet the rule on the build seeds? `c4`: yes, none past two. `c3` too (one: a foot at the catch, +2.3). That is no verdict:** these are the seeds it was fitted on.
+
+**Part 4: left-handers** (`out/hand671.txt`; Savant's runners' tables by hand, 2024 to 2026). **It isn't who goes, and it isn't the lead or the gain.**
+| | off right | off left | left less right (error) |
+|---|---|---|---|
+| Caught of 100 | 22.1 | 19.1 | -3.0 (1.1); by year -3.1 -1.2 -4.8 |
+| **The same runner, the same season** | | | **-3.3 (1.1)** |
+| Speed of those who go, ft/s | 28.21 | 28.21 | .00 (.04) |
+| Their caught rate off right-handers, in other seasons | 22.6 | 22.2 | -.3 (.5) |
+| First lead on tries; gain; off the base at release, ft | 11.88; 10.90; 22.77 | 11.65; 10.89; 22.54 | -.22 (.05); -.01 (.10); -.23 (.11) |
+| Speed and feet at release held | | | -4.4 (1.1) |
+| Caught or picked off, of 100 | 25.6 | 22.3 | -3.3 (1.1) |
+- So 670a's guess (fewer, choosier tries) isn't borne out: the same men go. Fast runners hold back most (tries off left over right by thirds of speed .85 .79 .73).
+- **What is left lies after the release:** the pitch, the catcher, the throw. Left-handers' fastballs are 1.3 mph slower (92.7 for 94.1), worth about .006 s or .6 men (*worked out*). **Not in these tables by hand:** the distance at the catch and the catcher's time. Nothing built.
+
+**What cancels.** `adapt` against `green` still slides (.57 and .40, then .455 and .29) with the rows hardly moving: neither is known alone. Hold against the go table: a wider Hold makes more tries against slow deliveries, so spread in tries and the 90th's x move together. The rest as 670.
+**Told and got.** *The architect's:* (1) 2.1 to 2.6: **wrong**, 1.62, for the ruler that could be put on both sides gives MLB 1.53. (2) .070 to .078, spread .48 to .52: **right** in the second round (.072, .50). (3) **right**, 13 of 22. (4) **right**, 3. (5) **right**; the distance is .4 ft short, about half a foot. *Mine:* right (1), (2), (3), (7) `b2` fails; wrong (4) K = 2, (5) MLB's years failing; half (6): it meets the rule, but no row is past two.
+**Chosen after rows were seen:** the second round, by the line written in `plan.md` beforehand (lasting gain outside .90 to 1.00); Hold's four rows drawn only from arms with Hold (`b2` left out as well as `who`), after `who` was read; `c4`'s seasons joined the null; `c4` over `c3`, on the fitted row. Year bootstraps in place of 670's round .12 on the catchers' three percentiles were set before our rows were read. K came from the 9-in-10 line, fixed beforehand.
+**Checks.** Levers off `7aa3cff8`, `39096a04`, `dab3db07`, `2dae6f0f`; `a1` `7387b0ea`; `b2` `d7cee792`; `c2` `a0fd223e`, its seasons' hashes and its reading back as 670's; `c3` `cbb661a2`; **`c4` `76e3a75d`**; all checks passed. Patched files unchanged from 670: `manager.js` b42b42b5bc44c641, `tune.js` c63928e5e8ed1c16, `ball.js` 712d995552f57c14, `ratings.js` 8d5c1ddf0c0e1c4b, `game.js` 5b63f50e68b322cf. Savant refused nothing.
+**Claude's defaults:** the gain on tries as the ruler; 2026 in the catchers' rows; the sd between years (not over its root) as their spread; the 10th runner's tries left out (no error on MLB's side); fitted rows printed as a guard. **For the architect:** does 614's rule stay as it is; is the x3.2 by Hold itself a worry; are rows whose years differ this much (the third fifth, share) still worth judging. **Next:** a fresh session runs `judge670.sh` on 679 to 682 (`HANDOFF.md`). **Context at the end: about 160,000 by a generous count; past 150,000 while this was being written.**
+
+### 671a. Ruling on 671 (the steal's last round and the verdict's rule): **accepted. The arm to judge is `c4`; the rule is set before any judged seed is played: 22 rows, none past three errors, at most 3 past two (a right model passes 93 of 100; each of MLB's three years passes against the other two), and 614's 37 rows with at most four past two and at most one past three (92 of 100). Both together pass a right model about 86 times in 100. Step 7b2u10 plays seeds 679 to 682 once and reads them** (the architect, Dec 30, 2026)
+- **Merged by squash** (no conflict; no markers; nothing in `js/`, `tools/tests`, `docs/plan.md`, `DESIGN.md`; no names). Context 165,000 by its count.
+- **Replayed by me:** arm `c4` plays `76e3a75d`, all checks passed, on 670's copy (hashes as before).
+- **Told and got (the brief), mine: 1 wrong (2.1 to 2.6 told; on the one ruler both sides can be put on, MLB's own value is 1.53 and ours 1.62), 2 right in the second round, 3, 4, 5 right.**
+- 🚩 **614's rule is eased, by me, before the judged seeds are played: at most one of its 37 rows past three errors, where 659a had none** (`judge671.py`, one line; `out/null614.txt`). A lever that does nothing passed the old rule 83 times in 100, under the 9 in 10 this stretch holds every verdict to (and the owner's line, Dec 29: a test real seasons pass most of the time). **It isn't done to save a failing arm:** on the build seeds `c4` has one of the 37 past two (+2.0) and none past three. **What it costs:** one row of the rest of the running game may be badly off and pass; any row past three is named and looked at in the ruling whatever the verdict says. 659 and 662 were judged on the harder rule; neither missed on that part alone *(from my rulings 659a and 662a as I hold them; not re-read here)*.
+- **What this verdict can and can't catch, said beforehand:** with MLB's years in the errors it catches a missing Hold (`b2`: three rows past three) and the old race (`who`: eight past three). **It can't catch half a foot at the catch, nor how steeply Hold moves who is run on** (by Hold itself the 90th pitcher is run on 3.2 times as often as the 10th; no MLB number sits on that ruler; pitchers' spread in tries against, .50 for .53, and their 10th, 50th and 90th, .56 2.08 4.19 for .50 1.76 3.69, are the rows that bound it).
+- **Accepted from the session, flagged (they ease the verdict):** the catchers' rows now hold 2026 (MLB's distance at the catch 55.94 ft, was 56.06); the 90th against the 10th by gain on tries.
+- **Left-handers (part 4): a known miss with no known cause.** The same runner in the same season is caught 3.3 of 100 (1.1) less often off a left-hander; who goes, speed, lead and gain don't explain it; what is left lies after the release. Ours: 21.4 off left-handers for MLB's 19.1. **Owed outside, after questions 27 and 20.** Nothing built.
+- **What cancels:** `adapt` against `green` (.57 and .40, then .455 and .29, the rows hardly moving: neither is known alone; at R2.5 one is to be pinned by a row of its own); Hold against the go table; our catchers' .10 s against the level.
+- **Told beforehand for the judged seeds (679 to 682):** (1) the verdict is a pass: 7 in 10. (2) 0 to 2 of the 22 rows past two: 7 in 10; the distance at the catch 1 to 2.5 errors short: 3 in 5. (3) The guard rows hold: caught 20.3 to 22.5 of 100 and no fitted row past three: 4 in 5. (4) Runs a team-game against `who` +.01 to +.06: 4 in 5. *A miss is a miss: no fresh seeds, no second reading; the rows are named and it goes to the owner with a plan.*

@@ -1,0 +1,22 @@
+off right-handers, off left-handers, left less right (error, runners redrawn)
+  caught of 100 tries                                           22.11    19.07   -3.04 (1.06)
+  tries of 100 pitches he could go on                            2.16     1.69   -0.47 (0.07)
+  speed of those who go, ft/s                                   28.21    28.21   -0.00 (0.04)
+  first lead on tries, ft                                       11.88    11.65   -0.22 (0.05)
+  gain on tries, ft                                             10.90    10.89   -0.01 (0.10)
+  off the base at release, ft                                   22.77    22.54   -0.23 (0.11)
+  first lead, every pitch, ft                                   10.40    10.33   -0.07 (0.02)
+  picked off, of 1000 pitches he could go on                     1.01     0.71   -0.30 (0.10)
+  balks, of 1000                                                 0.48     0.64   +0.16 (0.08)
+  caught or picked off, of 100 tries and pickoffs               25.60    22.32   -3.28 (1.08)
+who goes: each runner counted at his own rate off RIGHT-handers, weighted by his tries off each hand (runners with a try off a right-hander)
+  their own caught rate off right-handers                       22.11    22.80   +0.69 (0.58)
+    what those same runners were, off this hand                 22.11    18.56   -3.55 (1.09)
+    the same from his OTHER seasons off right-handers           22.58    22.24   -0.34 (0.50)
+  the same runner, same season, off left less off right: -3.31 (1.08) men of 100
+  left less right, men caught of 100, nothing held:                                  -3.47 (1.13)
+  left less right, men caught of 100, speed held:                                    -3.41 (1.12)
+  left less right, men caught of 100, speed, and feet off the base at release, held: -4.40 (1.11)
+  by year, left less right: 2024 -3.1 2025 -1.2 2026 -4.8
+  by thirds of all runners' speed (not an outcome): tries of 100, right 0.71 left 0.60 (x0.85), caught 22.6, 26.6 | tries of 100, right 1.85 left 1.46 (x0.79), caught 24.6, 20.8 | tries of 100, right 4.06 left 2.96 (x0.73), caught 20.9, 16.8
+  the pitchers run on (weighted by tries): fastball mph right 94.05, left 92.71; fastballs of 100 right 54.98, left 55.69; extension ft right 6.46, left 6.42

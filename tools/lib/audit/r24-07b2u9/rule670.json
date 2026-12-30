@@ -1,0 +1,144 @@
+{
+"K": 3,
+"past3": 0,
+"rows": {
+"90th pitcher against the 10th, x": [
+1.5261,
+0.1454
+],
+"pitchers' spread in tries against": [
+0.5276,
+0.0491
+],
+"a pitcher's lasting foot": [
+-4.0176,
+0.9833
+],
+"gain allowed, a season and the next, r": [
+0.38,
+0.0644
+],
+"gain on tries, right": [
+10.8944,
+0.2005
+],
+"gain on tries, left": [
+10.8895,
+0.0856
+],
+"tries against, left over right": [
+0.7826,
+0.0588
+],
+"caught, catchers fifth 1": [
+29.6753,
+1.1641
+],
+"caught, catchers fifth 2": [
+22.75,
+1.048
+],
+"caught, catchers fifth 3": [
+22.5271,
+2.7261
+],
+"caught, catchers fifth 4": [
+18.4557,
+0.972
+],
+"caught, catchers fifth 5": [
+16.0948,
+0.9178
+],
+"a foot farther at the catch": [
+2.8083,
+0.5796
+],
+"distance at the catch, mean": [
+55.9433,
+0.2432
+],
+"  distance by catcher 10": [
+54.8304,
+0.2148
+],
+"  distance by catcher 50": [
+55.9644,
+0.2788
+],
+"  distance by catcher 90": [
+57.2044,
+0.404
+],
+"runners' spread in men caught": [
+5.6061,
+1.5877
+],
+"tries 50": [
+1.3761,
+0.1028
+],
+"tries 90": [
+4.932,
+0.4306
+],
+"habit": [
+0.6692,
+0.0388
+],
+"share": [
+16.5744,
+5.8498
+]
+},
+"guard": {
+"caught": [
+21.3826,
+0.6995
+],
+"caught, right": [
+22.1097,
+1.0757
+],
+"caught, left": [
+19.066,
+1.135
+],
+"catcher's tenth, distance and speed held": [
+10.191,
+1.3058
+],
+"gain on tries": [
+10.8932,
+0.1489
+],
+"slow less fast gain": [
+1.8193,
+0.2091
+],
+"out third 1": [
+24.2541,
+2.0785
+],
+"out third 2": [
+21.1692,
+1.7094
+],
+"out third 3": [
+18.9347,
+0.7371
+],
+"tries third 1": [
+0.6745,
+0.082
+],
+"tries third 2": [
+1.8099,
+0.126
+],
+"tries third 3": [
+3.7783,
+0.163
+]
+}
+}
