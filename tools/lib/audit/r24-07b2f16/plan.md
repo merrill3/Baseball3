@@ -31,3 +31,9 @@ Brief: `docs/overhaul/r24/07b2f16-adapt-refit.md`. A part on 7b2f15's scratch co
 8. Soft chops at third past two errors: 9 in 10.
 9. Who ended with it: outs and hits within 5 of MLB: 6 in 10; through over 5: 6 in 10.
 10. Runs within .05 of `t1b`'s 4.33: 8 in 10.
+
+## Added after the reads of today, `t1a` and `t1b` and the paper fit, before `t1c` was played
+- **The correction as I planned it was wrong and isn't used.** Cell by cell, played less paper is luck (misfit 58 and 43 over 64), and a line between two lucky ends has least luck in its middle, so it pulls `adapt` to the middle: it said +.23. With that luck taken off it says -.05. A smooth correction (a level by man and hardness, a tilt by seconds: 12.3 and 6.9 over 10, luck too) says +.02. The paper alone says -.05 (.22). All three: 0, the bound.
+- **`t1c` is the paper's fit: at .1098, ev .327, time 1.329, err .311, `adapt` 0.** That is `t1b` to the third digit: the same form, a new draw of luck on the same seasons. It is played because the brief orders the round; where the two differ, that is the size of luck.
+- **No second round, though a lever is on its bound:** past 0 the infield would hurry less for a fast runner than for a slow one, the paper's gain there is 1.5 of 123, and there is no lever left.
+- **Told:** `t1c` within two errors of `t1b` in every row of part 3: 8 in 10. Its who-ended hits within 3 of `t1b`'s -4.9: 8 in 10.

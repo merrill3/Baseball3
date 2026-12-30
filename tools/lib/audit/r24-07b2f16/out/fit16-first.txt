@@ -1,0 +1,21 @@
+t1a played less its paper, hits and errors of 100, by man hard and soft: +0.26 +0.18 -0.21 +0.19 +0.40 -1.05 +0.33 -0.26 | errors +0.03 | chi2 58 over 64
+t1b played less its paper, hits and errors of 100, by man hard and soft: +0.20 -0.41 +0.19 -0.08 +0.25 -0.40 +0.17 -0.38 | errors +0.04 | chi2 43 over 64
+check, the old paper at adapt 0 and .7 (122.7, 144.9): 122.6 144.9
+
+the paper alone
+  all 64 cells           misfit at adapt -0.60:139.2 -0.40:125.3 -0.20:121.1 +0.00:122.6 +0.10:124.6 +0.20:127.2 +0.35:131.8 +0.50:137.1 +0.70:144.9 | a parabola: best -0.05 (0.22), misfit there 123
+  THE FIT, adapt held to 0 to .7: at 0.1098 ev 0.327 time 1.329 err 0.311 adapt 0.000 | misfit 122.6
+  hard, the four, a second: MLB -5.8 | the fit -4.6
+  soft, the four, a second: MLB -8.9 | the fit -7.4
+
+corrected by what was played
+  all 64 cells           misfit at adapt -0.60:172.9 -0.40:132.7 -0.20:106.8 +0.00:92.5 +0.10:89.0 +0.20:87.7 +0.35:89.5 +0.50:95.7 +0.70:111.0 | a parabola: best +0.23 (0.11), misfit there 86
+  THE FIT, adapt held to 0 to .7: at 0.1244 ev 0.260 time 1.195 err 0.299 adapt 0.213 | misfit 87.6
+  hard, the four, a second: MLB -5.8 | the fit -3.9
+  soft, the four, a second: MLB -8.9 | the fit -5.2
+  hard only              misfit at adapt -0.60:54.1 -0.40:39.5 -0.20:29.4 +0.00:23.6 +0.10:22.2 +0.20:21.9 +0.35:23.3 +0.50:27.0 +0.70:35.4 | a parabola: best +0.19 (0.14), misfit there 22
+  soft only              misfit at adapt -0.60:75.9 -0.40:54.0 -0.20:40.8 +0.00:34.0 +0.10:32.5 +0.20:32.0 +0.35:32.9 +0.50:35.7 +0.70:41.8 | a parabola: best +0.24 (0.13), misfit there 31
+  first only             misfit at adapt -0.60:19.4 -0.40:15.2 -0.20:11.5 +0.00:8.8 +0.10:7.9 +0.20:7.2 +0.35:6.6 +0.50:6.6 +0.70:7.7 | a parabola: best +0.42 (0.28), misfit there 7
+  second only            misfit at adapt -0.60:24.9 -0.40:19.9 -0.20:16.8 +0.00:15.6 +0.10:15.6 +0.20:16.1 +0.35:17.8 +0.50:20.8 +0.70:26.7 | a parabola: best +0.03 (0.23), misfit there 15
+  third only             misfit at adapt -0.60:25.8 -0.40:19.0 -0.20:13.6 +0.00:9.6 +0.10:8.1 +0.20:6.9 +0.35:5.7 +0.50:4.9 +0.70:5.1 | a parabola: best +0.56 (0.25), misfit there 5
+  short only             misfit at adapt -0.60:45.9 -0.40:26.5 -0.20:15.2 +0.00:9.5 +0.10:8.0 +0.20:7.2 +0.35:7.0 +0.50:8.0 +0.70:10.9 | a parabola: best +0.31 (0.15), misfit there 5
