@@ -1,0 +1,6 @@
+40
+40
+scenarios seen: a blown save 207, a hold 532, a save 365, balk 56, catcher's interference 26, caught stealing 284, caught stealing ends the inning 152, double play 879, double steal, lead runner out 6, dropped third strike 19, error on a hit, runners advance 174, error on a relay, runners advance 16, extra innings, no runner on second 666, extra innings, runner on second 102, fielder's choice 1075, foul fly dropped 2, hit by pitch 559, hit by pitch with the bases loaded 8, home run 2052, home skips the last bottom half 304, inning-ending double play 489, mercy rule 2, passed ball 62, pickoff throw error 41, pitching change 3663, reached on error 306, run scores between pitches 96, run scores on a steal throw error 2, sac fly 286, steal throw error 13, stolen base 1077, tag-up out 15, tag-up safe 618, tie 22, walk-off 175, walk-off home run 85, walk-off walk 3, wild pitch 365 checksum d86d3bda all checks passed e4.json
+
+[exited with code 0]
+same games
