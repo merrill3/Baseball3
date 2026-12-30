@@ -38363,3 +38363,129 @@ Everything else is `e2`'s.
 - **Told and got (mine):** 1 right. 2 half. 3 right. 4: the two rows right, `hold.sd` not scored. 5: three right, one wrong (gain left). 6 wrong. **Not told at all: men caught falling by 1.5.** *That one I should have seen: 661a's own note says the level is a fit inside the race.*
 - **What cancels:** the session's four. The first is the fault above.
 - **Next:** the infield's turn, **step 7b2f18 (report 683), dispatched now.** The steal waits for the owner's word. Seeds 683 to 686 stay unplayed.
+
+### 683. Step 7b2f18: which balls the pitcher gets to (the infield's fourth try, part 4; paper only; no verdict). **Stopped after part 1, as the brief says: no lever in the copy can mend it. His four wrong counts have three different causes. Hard balls: he has one near him as often as MLB's does (10 of 100 for 9); there are 1.3 times too many such balls, so that is the bat's direction. Hard chops and soft balls: he does get too many (18 of 100 for 12, 27 for 19). Soft chops: MLB's pitcher and catcher pick up 8.3 of 1,000 low balls within 30 ft of the plate, ours .1, and the corners take the rest** (Dec 30, 2026; `claude/r24-07b2f18`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent, `t3e` only; seeds 687 to 690 not played; no round of two used; `tools/lib/audit/r24-07b2f18/`, told first in `plan.md`)
+
+*Low balls: launch under 10, no bunts, high parks out. MLB 2024 to 2026: 154,208; ours 199,086. Counts are of 1,000 low balls unless said.*
+
+🚩 **For you to rule on**
+1. **I stopped; `t4` doesn't exist.** The two missing levers are in section 4. Your lines 3, 4 and 6 weren't read.
+2. **A later first step would seem to work on hard balls, and I advise against it.** It brings the count from 17.8 to about 13.8 (MLB 14.2), but his share of the balls near him is already MLB's, so it would hide a fault of the bat behind one of his.
+3. **Balls up the middle: 24.7 of 100 low balls within 10 degrees, MLB 20.0** (each year 19.9 to 20.1). This also feeds second base and short, so it matters for the four's reach step.
+
+### 1. The measure: balls near him, and how often he has one
+
+| | His, MLB | His, `t3e` | Gap from balls being there | Gap from how often he has one | Of 100 within 10 degrees: MLB, ours | Balls within 10 degrees, ours over MLB |
+|---|---|---|---|---|---|---|
+| Hard, no chop | 14.2 | 17.8 | **+3.3** | +.4 | 9, 10 | **1.30** |
+| Hard chop | 4.0 | 7.1 | +.9 | **+2.3** | 12, 18 | 1.23 |
+| Soft, no chop | 8.5 | 13.5 | -.2 | **+5.1** | 19, 27 | 1.08 |
+| Soft chop | 40.7 | 31.9 | +4.1 | **-12.9** | 52, 48 | 1.17 |
+
+- *MLB's balls are read where Savant tracked them (631a). My first reading used the written places and said 1.47 for hard balls; that was partly the ruler, since an infielder's ball is written where he stands. The tracked place is dealt from joined plays of the same man, side and written direction; 65 of 100 tracked plays joined. His own balls have only the written place.*
+- **Soft chops, wider than 10 degrees:** he has 14.3 of 100 in MLB, 7.9 in ours. That is 10.0 of the 8.8 he is short; near the middle he is over.
+
+### 2. By feet to the side, and the seconds he had
+**He touches first, MLB / ours, by feet to the side at 55 ft (as written)**
+
+| | 0-2 | 2-4 | 4-6 | 6-8 | 8-10 | 10+ |
+|---|---|---|---|---|---|---|
+| No chop, <75 mph | .93/1.49 | 1.10/1.37 | .92/1.11 | .68/.91 | .47/.71 | 1.12/2.19 |
+| 75 | .45/1.17 | .65/1.00 | .57/.93 | .42/.86 | .27/.65 | .97/1.08 |
+| 85 | .71/1.54 | .86/1.54 | .85/1.18 | .69/.97 | .56/.85 | 1.48/1.37 |
+| 95 | .97/1.68 | 1.25/1.47 | 1.19/1.36 | .89/1.16 | .64/.95 | 1.97/1.53 |
+| 105+ | .35/.45 | .33/.50 | .34/.35 | .21/.37 | .18/.22 | .66/.33 |
+| Chop, <75 | 3.33/3.59 | 3.51/3.44 | 3.36/3.09 | 2.91/2.86 | 2.44/2.69 | **20.55/11.52** |
+| 75 | .48/.85 | .65/.91 | .60/.74 | .44/.58 | .38/.56 | 2.02/1.08 |
+| 85 | .34/.87 | .42/.68 | .40/.69 | .23/.53 | .23/.47 | .68/.88 |
+| 95 | .24/.55 | .23/.52 | .34/.42 | .22/.41 | .14/.31 | .32/.52 |
+| 105+ | .05/.06 | .05/.06 | .06/.05 | .02/.06 | .01/.03 | .05/.05 |
+
+**He doesn't reach too far to the side:** the excess is largest straight at him.
+
+**Seconds ours had (10th, 50th, 90th):** hard .40 .56 .75; hard chops .56 .66 .86; soft .56 .70 1.40; soft chops .80 1.26 1.90. *MLB doesn't give its own.*
+- **His rule is a cliff.** He needs .56 s for a ball at his feet, and 10.8 of his 17.8 hard balls come at .55 to .65 s. On paper .01 s more takes away 4.0 hard balls and .05 s takes 8.3, because every pitcher's first step is the same length.
+
+### 3. Who has the soft chops
+**MLB / ours, by where the ball is met**
+
+| | Pitcher | Catcher | First | Second | Third | Short |
+|---|---|---|---|---|---|---|
+| Plate (under 30 ft) | **3.1/.0** | **5.2/.1** | .1/.0 | .0/.0 | .2/.0 | .0/.0 |
+| Middle (22 degrees either side) | 28.3/29.3 | .2/.0 | 1.0/3.7 | 15.4/24.0 | 8.7/5.7 | 25.9/28.1 |
+| Lines | **9.3/3.4** | .3/.0 | 34.7/37.5 | 13.7/6.4 | 47.1/**59.9** | 2.2/6.4 |
+| All | 40.7/32.8 | 5.7/.1 | 35.8/41.2 | 29.1/30.5 | 56.0/65.6 | 28.2/34.5 |
+
+*Here his balls by the glove count whole, so ours reads 32.8, not 31.9.*
+- **The corners take them, not the catcher:** third +9.6, first +5.4. Our catcher has almost none.
+- **By exit speed the gap is at 50 to 70 mph:** he has 24.6 of MLB's, 12.2 of ours. Under 50 mph he has more than MLB's (12.9 for 7.4), because we have twice as many such chops (27.8 for 16.6).
+- **The slow ball seems to run too far.** A chop under 40 mph would roll 118 ft in ours before it stops, and 3 of 100 stop inside 60 ft. Chops of 50 to 60 mph are met at 91 ft, MLB's at 67. *My reading, not proved: MLB's catcher picks up at 14 ft (median), which needs a ball that dies there. Men who charge harder would also shorten "met at", and I can't tell the two apart without MLB's seconds.*
+
+### 4. The levers, on paper
+*The game's own `infieldStop`, asked about the same balls with the levers swapped. The paper at today's levers gives 16.6 hard for 17.8 played; the other three agree within .4.*
+
+| | Hard | Hard chop | Soft | Soft chop |
+|---|---|---|---|---|
+| **MLB** | 14.2 | 4.0 | 8.5 | 40.7 |
+| Today (.05 s late) | 16.6 | 7.2 | 13.9 | 31.9 |
+| .06 to .08 s late | 12.6 | 6.6 | 12.8 | 31.4 |
+| .10 | 8.3 | 5.5 | 11.1 | 30.5 |
+| .15 | 7.0 | 5.3 | 10.0 | 29.5 |
+| .25 | 3.5 | 2.9 | 6.9 | 27.4 |
+| A foot to the side counts 2 | 16.4 | 7.0 | 13.4 | 28.9 |
+| He takes it though another man is .5 s sooner | 16.6 | 7.2 | 14.2 | 33.4 |
+| ... 2 s sooner | 16.6 | 7.2 | 14.9 | 39.3 |
+| First step .5 s quicker (of .51), the late undone | 16.6 | 7.2 | 15.0 | 41.7 |
+
+- **Soft chops: nothing sane moves them.** It takes two seconds of giving way, or no first step at all. When he could have a ball another man has, he is .65 s later or worse in 9 of 10.
+- **Hard chops and soft balls:** only a later first step moves them, and by the time either is right hard balls are at .25 to .5 of MLB's. No lever knows one kind from another but by seconds.
+- **`BALL.quick.by.P` wasn't run.** Read from the code, its chance falls with the seconds he had, so it takes hard balls first, the one kind where his share is right.
+
+**What is missing**
+1. **A slow chop that dies near the plate,** or men who come in for it (the pitcher toward the lines, the catcher at all). I'd look at the ball first.
+2. **A way for him to miss a ball he has time for** (18 for 12 of 100 hard chops, 27 for 19 soft balls). *A guess, not measured: a first step that varies from pitch to pitch would soften the cliff.*
+3. **Fewer hard balls up the middle:** the bat's direction, not his.
+
+### 5. His misplay (arithmetic on 681's tables, nothing fitted)
+**Hits and errors of 1,000 low balls if he touched exactly MLB's balls**
+
+| | Hard | Hard chop | Soft | Soft chop | All |
+|---|---|---|---|---|---|
+| MLB | 3.75 | .43 | 1.35 | 5.23 | **10.8** |
+| `t3e`'s numbers | 3.75 | 1.18 | 1.45 | 6.81 | 13.2 |
+| 681's fit with the chops in (.709, 1.89 s) | 3.31 | .94 | 1.05 | 5.41 | **10.7** |
+
+- **With the right balls, two numbers land the total, but by cancelling:** hard chops stay at 24 of 100 for MLB's 11, and hard and soft balls come out low. So hard chops do look to need a number of their own. *It assumes his rate on a kind holds when he has fewer of them.*
+
+### What cancels
+1. His total (70.3 for 67.4): too many of three kinds against too few soft chops.
+2. Hard chops: too many balls and too large a share, both the same way (no cover here).
+3. Soft chops: too many balls there (+4.1) hide part of how seldom he has one (-12.9).
+4. A later first step on hard balls would be a new pair: his reach against the bat's direction.
+
+### Told and got
+| Architect | |
+|---|---|
+| 1. Hard: off the mark too soon explains most | **No.** Most is balls being there (+3.3 of 3.6) |
+| 2. Soft chops: another man takes them | **Yes:** the corners. The catcher is the reverse |
+| 3. Each kind within .15 | Not read |
+| 4. 9.8 to 11.8 | Not played (10.7 by arithmetic at MLB's own counts) |
+| 5. Hard chops need their own number | **Points to yes,** not fitted |
+| 6. The four with him right | Not read |
+
+**Mine:** (1) Both wrong: at 105 up he has no larger share within 4 ft, and the excess sits within 4 ft. (2) Wrong: .66 s at the median, and a later step can reach MLB's count. (3) Catcher wrong, third right. (4) Right: under .5. (5) Right by the letter, at about 2 s, which is no use; it adds soft balls, right. (6), (7) Not played.
+
+### Chosen after rows were seen
+- The tracked reading in section 1. I went for it after the written one gave 1.47 and balls that reached an outfielder disagreed with it (29.8 of 100 for 26.7, against 25.5 for 15.4 on infielders' balls).
+- The paper's second scan (fine steps, extreme values, the quicker first step), and section 5.
+
+### Not done
+- Parts 2 and 3: no `t4`, no refit, none of 681's tables again.
+- Whether the slow ball or the men are at fault on soft chops.
+- The game's own tests on the repository, since nothing in `js/` changed.
+
+**My advice:** don't fit his reach yet. First the slow chop near the plate (paper: how far MLB's go by speed and launch, from where untouched ones end), since it feeds the pitcher, the catcher and both corners. Then the hard balls up the middle, before the four's reach is refitted, or their numbers will lean on it as his would have.
+
+**Checks:** on the new copy, with the recorder on: `39096a04` (the working arm), `7aa3cff8` (no levers), `cfa2be74` (`t1c`), `d967b5d0` (`t3e`), all checks passed; `t3e`'s four seasons are the same rows byte for byte on 7b2f17's copy and this one. No new lever was made, so there is none to switch off. Counts only; no names or play text printed or saved.
+**Claude's defaults:** the stop; the three zones; the 10 degree cut; dealing tracked places from joined plays.
+**Context at the end:** about 85,000 tokens, my estimate.
