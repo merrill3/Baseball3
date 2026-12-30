@@ -1,0 +1,50 @@
+MLB low balls 154210, his 111754; ours 198564, his 141212; ours his with no race at first (back door and the like): 26.4 of 1,000
+693's band, 2.09 s and more: hits of 100, MLB (years) | ours | ours blurred | surplus of 1,000 low balls, headline, blurred | late balls of 1,000: MLB, ours, ours blurred
+  first  5.7 (6.4 5.1 5.5) | 6.5 | 5.2 | +0.11 -0.07 | 13.7 8.2 9.3
+  second 6.9 (7.2 6.6 6.9) | 18.8 | 16.7 | +6.76 +5.56 | 57.1 27.0 24.9
+  third  25.0 (24.7 23.3 27.3) | 57.7 | 39.1 | +7.48 +3.22 | 22.9 14.6 16.0
+  short  9.9 (9.9 9.1 10.6) | 30.3 | 24.2 | +10.35 +7.27 | 50.5 23.4 24.2
+  together +24.70 headline, +15.98 blurred; half the headline 12.35
+
+MAIN, late cells, ours blurred as MLB: 53 cells; MLB balls in them of 1,000 57.1, left out as thin 9 of 100
+  first  hits of 100 MLB 9.5 (9.4 10.1 9.1; error 1.2) ours 4.1 | surplus of 1,000 -0.21 (0.05)
+  second hits of 100 MLB 8.8 (9.1 8.2 9.1; error 0.5) ours 16.0 | surplus of 1,000 +1.54 (0.39) past two errors
+  third  hits of 100 MLB 49.2 (48.5 48.4 50.5; error 1.3) ours 43.6 | surplus of 1,000 -0.48 (0.16)
+  short  hits of 100 MLB 14.2 (13.6 13.7 15.4; error 0.6) ours 23.2 | surplus of 1,000 +1.62 (0.27) past two errors
+  together +2.47
+
+late cells, ours not blurred: 45 cells; MLB balls in them of 1,000 88.1, left out as thin 34 of 100
+  first  hits of 100 MLB 9.0 (8.6 10.8 7.9; error 1.2) ours 4.6 | surplus of 1,000 -0.16 (0.05)
+  second hits of 100 MLB 7.7 (7.7 7.9 7.5; error 0.4) ours 21.3 | surplus of 1,000 +3.47 (0.53) past two errors
+  third  hits of 100 MLB 45.5 (45.0 45.4 45.7; error 1.2) ours 48.4 | surplus of 1,000 +0.31 (0.25)
+  short  hits of 100 MLB 12.9 (12.3 13.1 13.2; error 0.6) ours 31.8 | surplus of 1,000 +3.50 (0.46) past two errors
+  together +7.12
+
+no clock: MLB's fifth with most feet per mph, blurred: 97 cells; MLB balls in them of 1,000 144.9, left out as thin 10 of 100
+  first  hits of 100 MLB 5.3 (5.1 6.5 4.2; error 0.7) ours 3.7 | surplus of 1,000 -0.10 (0.06)
+  second hits of 100 MLB 6.2 (6.2 6.3 5.9; error 0.3) ours 20.9 | surplus of 1,000 +8.60 (0.50) past two errors
+  third  hits of 100 MLB 17.3 (17.6 15.5 18.7; error 0.9) ours 29.0 | surplus of 1,000 +1.49 (0.20) past two errors
+  short  hits of 100 MLB 9.3 (9.4 9.1 9.5; error 0.3) ours 25.4 | surplus of 1,000 +8.54 (0.48) past two errors
+  together +18.53
+  such balls of 1,000 by man: MLB 11.8 60.0 18.2 55.0 ours 6.2 24.5 11.9 24.5
+
+all cells, blurred: 315 cells; MLB balls in them of 1,000 724.7, left out as thin 3 of 100
+  first  hits of 100 MLB 3.9 (4.0 3.9 3.8; error 0.1) ours 2.8 | surplus of 1,000 -1.30 (0.27)
+  second hits of 100 MLB 5.1 (5.1 5.2 5.0; error 0.1) ours 9.9 | surplus of 1,000 +9.54 (0.56) past two errors
+  third  hits of 100 MLB 10.7 (10.6 10.7 10.9; error 0.2) ours 10.9 | surplus of 1,000 +0.30 (0.50)
+  short  hits of 100 MLB 7.7 (8.0 7.5 7.4; error 0.2) ours 12.7 | surplus of 1,000 +10.52 (0.63) past two errors
+  together +19.06
+
+balls in the late cells of 1,000 low balls: MLB (years) | ours
+  first  4.5 (4.2 4.0 5.2) | 7.0
+  second 23.3 (23.2 22.4 24.4) | 17.9
+  third  9.6 (9.9 9.1 9.9) | 10.5
+  short  19.7 (21.1 18.9 19.2) | 18.1
+
+hits of 1,000 low balls in the late cells, MLB, ours: rate at MLB's balls, then the balls
+
+late cells: hits of 100 by feet from home (under 75, 75, 90, 105, 120, 135 up): MLB | ours blurred | ours true feet; balls of 1,000 MLB, ours
+  first  5 12 9 9 2 0 | 4 3 4 5 - - | - 3 6 5 - - ; 0.5 1.3 1.6 0.6 0.3 0.2 | 1.4 2.6 2.3 0.5 0.0 0.1
+  second - - 35 13 5 6 | - - 19 12 11 19 | - - 44 11 9 34 ; 0.0 0.0 1.7 4.4 6.7 10.5 | 0.0 0.0 1.7 8.6 5.4 2.1
+  third  62 55 41 25 18 16 | 51 41 38 44 - 84 | 54 37 41 56 - 100 ; 2.5 2.6 2.5 1.1 0.4 0.6 | 1.7 3.8 3.7 1.1 0.0 0.2
+  short  - - 40 22 9 9 | - - 44 20 16 37 | - - 68 21 20 43 ; 0.0 0.0 1.4 4.6 7.9 5.8 | 0.0 0.0 2.2 9.5 5.7 0.8

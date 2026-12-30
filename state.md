@@ -39789,3 +39789,137 @@ Turned of 100 by the batter's seconds (MLB, ours), under 4.15, then .1 a band to
 - **What cancels:** the session's four. The first rules the build: **third's too few hits on quick balls against too many on late ones. A misplay level is pinned on quick balls only, never on a man's total.**
 - **Ruled.** (1) The fair ruler above is the men's ruler. (2) **Next, paper: step 7b2f25 (report 694), the late ball:** is it real on a ruler that doesn't use our ball's clock; how many seconds; which leg. Brief `docs/overhaul/r24/07b2f25-the-late-ball.md`. (3) **Then one build for the men** (`t6` on `t5`): a misplay level for each man, pinned on quick balls; the turn's extra by the feed, pinned by the relay's seconds; the late race if 694 gives it a measured cause (else one outside question, and the build goes without it, judged in time bands so the gap shows). (4) Then the pass rule and 687 to 690.
 - **Next:** step 7b2f25, dispatched now.
+
+### 694. Step 7b2f25: the late ball (paper only; no lever, no arm). **By my rule, not real: with exit speed, launch, man and feet from home matched, the surplus is +2.5 hits of 1,000 low balls where 693's band gives +24.7 (the bar was 12.4), and at third it is gone (MLB 49.2 hits of 100, ours 43.6). 693's time band sorted balls by what the man did: MLB's men wait on slow balls and ours run in, so MLB has twice as many "late" balls, most of them easy. A small part is left at short (+1.6) and second (+1.5): .15 and .23 s. No leg is shown to be the cause** (Dec 30, 2026; `claude/r24-07b2f25`; nothing in `js/` or `tools/tests`; `t5` `a75a19bb`, checksum came back before anything was read; seasons 631 to 634, spent; 687 to 690 and 561 to 566 not played; `tools/lib/audit/r24-07b2f25/`, told first in `plan.md`)
+*MLB 154,210 low balls (launch under 10, no bunts, Denver out), 2024 to 2026; ours 198,564. A ball is the man's who ended with it (693's fair ruler). Errors in brackets: the spread of MLB's years and our seasons, or the count's own if larger.*
+
+**Two readings disagree; read this first.**
+- **My main reading fails the bar** (+2.5 against 12.4).
+- **My second pick passes it** (+18.5, two errors at second, third and short). It takes MLB's fifth of balls with the most feet per mph, so it uses no clock.
+- I take the main one, because a third reading, by the bat alone, sides with it. **That third reading was made after rows were seen.**
+
+#### Part 1. Is it real?
+**Like for like** (six bands of exit speed, four of launch, the man, six of feet from home; places on the lists' squares on both sides; the cells where our middle ball takes 2.09 s or more)
+
+| | MLB hits of 100 (2024, 25, 26) | ours | surplus, hits of 1,000 low balls | 693's band: headline, blurred | second pick, no clock |
+|---|---|---|---|---|---|
+| first | 9.5 (9.4 10.1 9.1) | 4.1 | -.21 (.05) | +.1, -.1 | -.10 (.06) |
+| second | 8.8 (9.1 8.2 9.1) | 16.0 | **+1.54 (.39)** | +6.8, +5.6 | +8.60 (.50) |
+| third | 49.2 (48.5 48.4 50.5) | 43.6 | **-.48 (.16)** | +7.5, +3.2 | +1.49 (.20) |
+| short | 14.2 (13.6 13.7 15.4) | 23.2 | **+1.62 (.27)** | +10.4, +7.3 | +8.54 (.48) |
+| together | | | **+2.5** | +24.7, +16.0 | +18.5 |
+
+- The late cells hold 57 of 1,000 MLB low balls; 9 of 100 of those are left out as thin. With our places left unblurred it is +7.1, also under the bar, with 34 of 100 left out.
+- **How many late balls each side has.** In 693's band, of 1,000 low balls (MLB, ours): second 57.1, 27.0; third 22.9, 14.6; short 50.5, 23.4; first 13.7, 8.2. So 693's rates compare MLB's many, mostly easy, with our few hard ones. In the matched cells: first 4.5, 7.0; second 23.3, 17.9; third 9.6, 10.5; short 19.7, 18.1.
+
+**By the bat alone** *(after rows were seen: exit speed and launch only, ours on MLB's mix; no place, no clock)*. Hits of 1,000 low balls, MLB, ours, and the difference:
+
+| exit speed | first | second | third | short |
+|---|---|---|---|---|
+| under 60 | .53, .37: -.15 (.07) | .62, .74: +.11 (.09) | 4.60, 5.38: +.78 (.43) | .90, 1.18: +.27 (.11) |
+| 60 | .62, .33: -.28 (.08) | 1.19, 1.32: +.13 (.12) | 3.81, 3.40: -.41 (.21) | 1.54, 2.39: **+.86 (.17)** |
+| 70 | .76, .42: -.34 (.08) | 1.75, 2.28: +.53 (.18) | 3.63, 2.64: -.99 (.20) | 2.56, 3.42: +.86 (.18) |
+| 80 | .89, .47: -.43 (.14) | 2.30, 2.77: +.47 (.17) | 3.05, 2.09: -.96 (.20) | 3.36, 4.29: +.93 (.23) |
+| 90 up | 1.93, 1.19: -.74 (.16) | 4.90, 6.66: **+1.76 (.27)** | 4.69, 3.27: **-1.42 (.28)** | 8.33, 10.50: **+2.18 (.51)** |
+| all | 4.73, 2.78: -1.95 (.24) | 10.76, 13.76: +3.00 (.42) | 19.79, 16.79: -3.00 (.61) | 16.69, 21.78: +5.09 (.68) |
+
+*MLB by year, all speeds: first 4.70 4.53 4.95; second 10.37 10.81 11.12; third 20.22 19.78 19.37; short 17.76 16.25 16.03.*
+- **On slow balls (under 70, where ours are late: 57 and 32 of 100 take 2.09 s) the surplus is small:** third +.4, second +.2, short +1.1. Third's is inside its error.
+- **Second's and short's surplus isn't a late-ball fault.** Of short's 5.1, 1.1 is under 70 mph and 2.2 at 90 and up; of second's 3.0, .2 and 1.8.
+
+#### Part 2. How many seconds
+Seconds to take off our ball at first, in the matched late cells (minus: ours is too quick)
+
+| | all bases (2024, 25, 26) | bases empty |
+|---|---|---|
+| first | -.23 (.04) (-.23 -.25 -.22) | -.24 (.05) |
+| second | **.23 (.03)** (.21 .27 .21) | .14 (.02) |
+| third | **-.08 (.02)** (-.07 -.07 -.09) | -.04 (.02) |
+| short | **.15 (.01)** (.16 .16 .12) | .14 (.01) |
+
+- **By exit speed (under 60, 60, 70):** second .21, .37, .05; short .18, .20, .04; third -.07, -.13, thin.
+- **By feet from home, the middle hides two halves.** Third: under 75 ft -.16, 75 ft -.20, 90 ft -.03, 105 ft **+.23**. Short: 90 ft -.04, 105 ft .04, 120 ft .18, 135 up .83. Second: 90 ft -.30, 105 ft .01, 120 ft .32; at 135 up no number of seconds is enough.
+- **So the seconds sit only far from home**, where ours seldom has a slow ball: at 135 ft and up, second 2.1 of 1,000 for MLB's 10.5, short .8 for 5.8. Those few of ours are the hard ones. *I'd not build on .15 or .23 as a clock.*
+
+**The slope by the batter** (fast, middle, slow; cut at 4.36 and 4.52 s; late cells):
+
+| | MLB | ours | fast less slow, MLB, ours |
+|---|---|---|---|
+| first | 12.2 8.8 3.3 | 6.0 4.0 4.4 | 8.8 (2.5), 1.6 (1.5) |
+| second | 13.3 8.0 4.9 | 16.4 12.4 7.9 | 8.3 (1.2), 8.4 (1.4) |
+| third | 49.8 48.1 40.0 | 55.3 44.2 31.2 | 9.8 (3.2), **24.1 (2.8)** |
+| short | 25.6 12.3 6.5 | 39.2 21.5 10.4 | 19.1 (1.7), **28.8 (1.8)** |
+
+Ours is steeper at third and short. *Part of that could be the ruler: MLB's seconds are a batter's season figure, ours his exact own. Not sized. `t5` has `BALL.adapt` at 0, so our infield makes up nothing for a fast or slow batter; whether that is the cause isn't shown.*
+
+#### Part 3. Which leg
+**Ours, late cells, 10 50 90** (`groundBall`, `firstStop`, `after`, `throwTime` read whole)
+
+| | first | second | third | short |
+|---|---|---|---|---|
+| has it, s | 1.70 2.15 2.55 | 2.00 2.20 2.50 | 1.85 2.20 2.60 | 2.00 2.20 2.45 |
+| feet from home | 68 85 97 | 108 116 124 | 74 88 100 | 108 115 121 |
+| feet he ran | 19 29 40 | 26 31 39 | 23 32 42 | 26 31 38 |
+| lost to the run, s | .17 .35 .53 | .29 .38 .51 | .24 .39 .56 | .30 .38 .49 |
+| hands, s | .60 .65 .69 | .56 .59 .63 | .70 .75 .79 | .63 .67 .71 |
+| throw, ft | 9 25 42 | 45 62 85 | 96 110 124 | 86 103 116 |
+| throw, s | .14 .30 .48 | .49 .66 .88 | .91 1.05 1.21 | .82 .98 1.13 |
+| batter, s | 4.20 4.37 4.65 | 4.21 4.39 4.64 | 4.26 4.45 4.68 | 4.25 4.45 4.66 |
+| margin (over 0: out) | .23 .86 1.45 | -.09 .50 .94 | -.56 .08 .63 | -.21 .20 .53 |
+
+*When he starts isn't in the rows: it is one number a man for his first step, and it wasn't printed. He has the ball at the first point his legs allow, so on a given line he can't have it sooner.*
+
+**Beside MLB's lists** (tracked; middles; late cells, each side on its own balls)
+
+| | MLB (2024, 25, 26) | ours |
+|---|---|---|
+| second, feet from home | 133 (134 132 132) | 118 |
+| short, feet from home | 127 (128 126 127) | 117 |
+| third, feet from home | 89 (90 89 87) | 89 |
+| feet in from his spot: second, third, short | 19, 32, 22 | 31, 32, 31 |
+| the throw, ft: second, third, short | 69, 110, 109 | 64, 112, 104 |
+
+- **MLB's man does not come in farther on a slow ball; at second and short he stays 9 to 12 ft deeper.** That agrees with 664a. 10th to 90th, feet in: short 7 to 40, ours 19 to 43; second 3 to 40, ours 15 to 43.
+- **Arms** (Savant's 2026 table, one request, 50 throws or more at the spot; mean by throws): 76.1, 77.6, 83.1, 84.5 mph for first, second, third, short; 10th to 90th at short 80.6 to 88.5. Ours on these balls: middles 74, 77, 84, 84.
+
+**Could it hold part 2's seconds?** (Half of .15 at short, .23 at second. Third needs none.)
+
+| leg | could it | does the surplus grow with its own driver? | so |
+|---|---|---|---|
+| the run's cost on the release | yes: .39 short, .40 second, taken to nothing | no: with feet he ran, short -2.9 (3.9), second -.1 (2.4) of 100 | not shown |
+| hands | yes on size alone (.67, .60, taken to nothing) | same driver: no | not shown |
+| the throw | **no**: at MLB's arm .01 and .00; 5 mph more .05 and .04 | yes with the throw's feet: second +17.1 (3.5), third +14.2 (5.2), short +9.1 (4.4) | no |
+| where he has it | no: matched in the cells, and MLB's is farther out | falls with feet in: second -24.1 (4.4), third -17.0 (4.0), short -10.4 (4.3) | no |
+| misplay | short .08 of .15, only at none at all; second no (.09) | not read | no |
+| hurry for the batter | it is 0 in `t5` | falls: short -9.1 (3.6) | no |
+
+**No cause shown.** What the rows do show: the surplus sits on balls our man had near his own depth and **far to the side** (top third less bottom: second +16.4 (3.0), short +11.4 (3.3), third +7.9 (4.7)). Our man is at that depth on a slow ball only when it was hard to reach; MLB's is there because he waited. That is the sorting again.
+**An outside question would need** what no open list gave me: seconds from the bat to the glove, and glove to release, for a shortstop on balls under 70 mph, split by feet to the side.
+
+#### What cancels
+1. **Third's late hits don't hide much.** +.8 (.4) of 1,000 under 60 mph against -3.8 at 60 and up. The missing hits are the finding there.
+2. Within the late cells at third, too few hits near home cancel against too many at 105 ft and more.
+3. Second and short too many (+3.0, +5.1) against first and third too few (-2.0, -3.0): the four are +3.1. By the bat, the pitcher has 14.3 for MLB's 8.7, and 206.5 for 202.6 go through to the outfield.
+4. Running in gives ours the ball sooner and leaves it fewer late balls. **If our men are ever held to MLB's depth, this read must be done again:** ours would then have MLB's 50 to 57 late balls of 1,000, and whether it wins those races isn't known.
+
+#### Told and got
+- **The architect's:** (1) real, 3 in 5: **wrong** by the rule (the second pick alone says yes). (2) .2 to .4 s at third and short: **wrong** (-.08, .15). (3) The place, nearer home or sooner: **wrong**, MLB's is farther out; its other branch, no cause shown (1 in 4): **came true.**
+- **Mine:** (1) real, 11 in 20: **wrong**, by the very thing I said would overturn it. (2) More late balls for ours at third and short: **wrong** (third 10.5 for 9.6, short 18.1 for 19.7). (3) Third .15 to .35, short .10 to .25: **half** (short). (4) MLB's slope at third under half of ours: **right** (9.8, 24.1). (5) The run's cost, 2 in 5: **wrong**; no cause shown, 2 in 5: **right.**
+
+#### Chosen by me, or after rows were seen (Claude's defaults)
+- **Before:** the cells; our clock used only to pick the late cells; the bar set on 693's unblurred headline; the drivers. *693's "surplus" here is hits only, on MLB's balls in its band.*
+- **After:** the reading by the bat alone (`part1b.py`), which decides between my two picks. One bug mended before any row was seen (the blur's index).
+- **Not done:** misplay's own driver; ours' starting time by man; the size of the ruler's part in the slope.
+- My own estimate of context is about 65,000 tokens; the harness's may be twice that.
+
+**My advice:** close the late ball without a lever, and take 693's third-base warning off: build the misplay level for each man on quick balls as ruled. Second's and short's surplus needs its own look at 90 mph and up, where most of it is, not at the slow end.
+
+### 694a. Ruling on 694 (the late ball): **accepted. It is mostly not real. With exit speed, launch, the man and where he had the ball matched, the surplus is +2.5 hits of 1,000 low balls, not +24.7, and third's is gone. 693's band sorted balls by how long they took to reach the man, which is something the man does: MLB's infielders wait on slow balls and ours run in, so MLB's "late" balls are many and easy and ours few and hard. No lever for the late ball. The men's faults are best read by the bat alone, and there they sit on hard balls** (the architect, Dec 30, 2026)
+- **Merged** by squash; `state.md` joined keeping both sides; marker search clean; 694 present once; nothing under `js/`, `tools/tests` or the five docs. Paper only.
+- 🚩 **Mine: I took a band sorted by an outcome and read the outcome on it** (693a's "late ball", flagged there as seen after rows and without a cause, and still told to the owner as a new, larger fault). My own practice forbids it. The paper step I sent before any build is what caught it. **Corrected to the owner in this ruling's report.**
+- **The measure first, on the ruler that sorts by nothing the men do** (exit speed and launch only, ours on MLB's mix; hits of 1,000 low balls on balls each man ended with, ours less MLB): **first -1.95 (.24), second +3.00 (.42), third -3.00 (.61), short +5.09 (.68).** At 90 mph and up: -.74, **+1.76**, **-1.42**, **+2.18**. Under 70 mph: third +.4, second +.2, short +1.1. *The by-the-bat reading was made after rows were seen; it agrees with 693's fair ruler man by man.*
+- **Told and got (mine):** 1 wrong (not real by the rule). 2 wrong. 3 wrong on the place (MLB's man is 9 to 12 ft farther from home at second and short, not nearer), right in its last branch (no cause shown). **None right of three, for the second step running.** *What I take from it: my guesses about the men have been worth little today; the briefs' rules set beforehand and the sessions' second readings are doing the work. So the build below pins every lever to a row and guesses nothing.*
+- **What is left of it, small and without a cause:** short +1.6 and second +1.5 hits of 1,000 on slow balls far from home (.15 and .23 s), where ours seldom has a ball at all. Our hits fall more steeply with the batter's time at third and short (fast less slow: 24 for 10; 29 for 19); part may be the ruler (MLB's seconds are a season figure). **Recorded, not built on.** MLB's arms match ours (.01 s).
+- **What cancels:** nothing new in the totals; the band's cancel "third's misplays against his late balls" (693a) falls with the band. Third is simply too clean on hard balls (-1.42 at 90 mph up) and second and short too poor (+1.76, +2.18).
+- **Ruled: the build for the men, step 7b2f26, a part on `t5` (report 695).** A misplay level for each of the four, with one common share of errors and one common slope by exit speed; the double play's turn (two numbers). Every lever pinned to its own row; the pitcher's form waits for the chop's joint part (his balls change there). Brief `docs/overhaul/r24/07b2f26-the-mens-part.md`.
+- **Next:** step 7b2f26, dispatched now.
