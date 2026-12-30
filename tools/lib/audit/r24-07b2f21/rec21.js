@@ -1,7 +1,7 @@
 // 7b2f21 (690): rec20.js's rows (rec19's OUT.q), and two files. Draws nothing.
 // OUT.a, 66 floats, every fair ball with launch under -20.5 and 70 mph: ev, launch, lefty, who had it (-1), feet, seconds; then twice (as it is, and with no push) 16: first bounce feet, forward in, down in, forward out, up out, forward lost to the loss, highest after (ft), next landing feet, seconds from the first bounce to it, feet at .8 1.2 1.6 2.0 s, the end, 0 0;
 //   then who and feet with every man's first step .2 .4 .6 s sooner (6), then feet had with the kept share .1 to 1.2 (12), then who in those .4 to .9 (6), 4 spare.
-// OUT.b, 12 floats, every fair ball at launch 9.5 to 16.5, 90 mph up: ev, launch, lefty, code, who had it, place it was had (x, y), side feet of its line at 55 ft, short's place (x, y), its direction at 150 ft (degrees), 0.
+// OUT.b, 12 floats, every fair ball at launch 9.5 to 16.5, 90 mph up: ev, launch, lefty, code, who had it, place it was had (x, y; a ball caught: where it comes down to 5 ft), side feet of its line at 55 ft, short's place (x, y), its direction at 150 ft (degrees), 0.
 // OUT.c, 8 floats, every low ball (launch under 10): ev, launch, lefty, who, short's place (x, y), men on (0 none, 1 first, 2 other), 0.
 const fs = require('fs'), PO = ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF'], CODE = ['x', 'GO', 'FO', 'LO', 'PO', 'DP', 'FC', 'E', '1B', '2B', '3B', 'HR'];
 module.exports = function (B3) {
@@ -13,7 +13,7 @@ module.exports = function (B3) {
     const D = B3.D664, s = B3.S664, P0 = B3.P664, B = (B3.TUNE || B3.tune).BALL, K = B3.K666, f = PO.indexOf(o.fielder), ss = D.SS.at;
     if (c.la < 10) C.push(c.ev, c.la, c.L ? 1 : 0, f, ss[0], ss[1], ob[1] || ob[2] ? 2 : ob[0] ? 1 : 0, 0);
     if (c.la >= 9.5 && c.la < 16.5 && c.ev >= 90) {
-      const h = s ? [0, s.p[0], s.p[1]] : K && (K[0] === 4 || K[0] === 1) ? when(P0.pts, K[1]) : [0, 0, 0], q = to(P0.pts, 55), z = to(P0.pts, 150);
+      const h = s ? [0, s.p[0], s.p[1]] : K && (K[0] === 4 || K[0] === 1) ? when(P0.pts, K[1]) : K && K[0] === 5 ? (P0.pts.find((p, i) => i && p[3] <= 5 && p[3] < P0.pts[i - 1][3]) || [0, 0, 0]) : [0, 0, 0], q = to(P0.pts, 55), z = to(P0.pts, 150);
       L.push(c.ev, c.la, c.L ? 1 : 0, CODE.indexOf(o.code), f, h[1], h[2], 55 * q[1] / Math.max(1, Math.hypot(q[1], q[2])), ss[0], ss[1], Math.atan2(z[1], z[2]) * 57.29578, K ? K[0] : -1);
     }
     if (c.la < -20.5 && c.ev < 70) {
