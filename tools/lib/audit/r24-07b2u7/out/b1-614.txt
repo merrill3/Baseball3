@@ -1,0 +1,2 @@
+614's rows, b1 less who: 37 rows; past two errors 0, past three 0 (error as judge662.py's; 4 seasons)
+  runs a team-game: 4.175, who 4.193, difference -0.019 (0.008)
