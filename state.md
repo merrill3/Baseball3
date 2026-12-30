@@ -38630,7 +38630,7 @@ Everything else is `e2`'s. **The brief's "acts in" column was right on every lin
 **The rule, fixed before the play (684a, 684b):** 30 judged rows, none past three errors, at most 3 past two; the guards part of the verdict. **The judged rows miss; the guards and 614's rows hold.** So this isn't a miss by 614's rows only.
 - **Past three (2):** gain on tries, left -4.2; caught at -2 ft from the mean +3.4.
 - **Past two (5, those two counted):** also caught at 0 ft +2.5, caught by the second fifth of catchers +2.4, caught at -4 ft +2.1.
-- 🚩 **Four of the five are one fault: runners who are near second at the catch are caught too often.** The total is right partly because the curve's two sides offset (at +4 ft we are 1.8 errors under). 684 named this.
+- 🚩 **Three of the five are one fault: runners who are at the mean distance or nearer second at the catch are caught too often.** The total is right partly because the curve's two sides offset (at +4 ft we are 1.8 errors under). 684 named this.
 - **The ruler doesn't decide it.** With the looser errors for the ten rows (the wording 684b ruled on) the -2 ft row would read about +2.3, but gain off left-handers is one of the 20 old rows and is past three either way.
 - 🚩 **Left-handers are further off than on the build seasons, in every row that reads them:** gain 10.42 (10.62 there), men caught 23.1 of 100 for 19.1 (20.8 there), feet to go left less right +.05 for -.59 (-.20 there). *Why these four seasons read lower than the eight wasn't looked into: nothing is run after the read.*
 
