@@ -1,0 +1,10 @@
+  feet to go  all    e4 55.620 (0.036) e4h 55.454 (0.020) less -0.166 (0.041)
+  feet to go  right  e4 55.549 (0.029) e4h 55.423 (0.023) less -0.126 (0.036)
+  feet to go  left   e4 55.849 (0.079) e4h 55.564 (0.070) less -0.285 (0.105)
+  gain        all    e4 10.855 (0.018) e4h 11.043 (0.019) less +0.189 (0.026)
+  gain        right  e4 10.932 (0.022) e4h 11.034 (0.032) less +0.102 (0.039)
+  gain        left   e4 10.604 (0.058) e4h 11.067 (0.048) less +0.463 (0.075)
+  caught      all    e4 21.097 (0.297) e4h 20.637 (0.331) less -0.459 (0.445)
+  caught      right  e4 21.180 (0.349) e4h 21.206 (0.312) less +0.026 (0.469)
+  caught      left   e4 20.807 (0.551) e4h 18.871 (0.807) less -1.936 (0.977)
+  share of tries off left-handers: 0.242 0.235

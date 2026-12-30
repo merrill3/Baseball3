@@ -1,0 +1,8 @@
+  e2   right: feet to go 55.486 (0.043) | without handed starts 56.264 (0.029) | gain without 10.288 (0.011) | lead 12.046 (0.015) | speed 28.234 (0.025) | handed of 100 6.037 (0.237)
+  e3   right: feet to go 55.563 (0.032) | without handed starts 56.342 (0.039) | gain without 10.209 (0.025) | lead 12.060 (0.018) | speed 28.265 (0.027) | handed of 100 6.129 (0.201)
+  e3h  right: feet to go 55.632 (0.037) | without handed starts 56.367 (0.031) | gain without 10.191 (0.021) | lead 12.053 (0.013) | speed 28.260 (0.029) | handed of 100 5.785 (0.168)
+  e4   right: feet to go 55.549 (0.029) | without handed starts 56.282 (0.033) | gain without 10.264 (0.021) | lead 12.055 (0.016) | speed 28.266 (0.025) | handed of 100 5.814 (0.146)
+  e4h  right: feet to go 55.423 (0.023) | without handed starts 56.178 (0.027) | gain without 10.344 (0.029) | lead 12.058 (0.016) | speed 28.250 (0.024) | handed of 100 6.087 (0.178)
+checksum c6e3fd82
+chances off right-handers 0, judged odds changed 0; off left-handers 0, changed 0
+chances off right-handers 11282, judged odds changed 0; off left-handers 2497, changed 2497

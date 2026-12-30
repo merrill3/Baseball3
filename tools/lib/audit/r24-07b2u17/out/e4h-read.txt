@@ -1,0 +1,126 @@
+==== e4h, seeds 675 676 677 678 679 680 681 682. THE NEW ROWS (delayed steals out)
+  the foot between tries of one catcher      MLB   3.39 (0.22) | ours   3.18 (0.10) |  -0.9     | MLB by year 3.1 3.4 3.8 | ours by season 3.1 2.9 3.4 3.1 3.0 3.0 3.2 3.8
+  caught, -4 ft from the mean                MLB   4.44 (0.79) | ours   5.45 (0.72) |  +0.9     | MLB by year 4.0 3.0 5.1 | ours by season 5.9 7.6 5.5 6.3 4.5 3.2 8.3 2.4
+  caught, -2 ft from the mean                MLB   8.25 (1.05) | ours   9.48 (0.47) |  +1.1     | MLB by year 8.8 10.6 7.0 | ours by season 10.0 11.2 10.2 10.2 8.1 7.4 9.9 8.4
+  caught, +0 ft from the mean                MLB  15.87 (0.80) | ours  17.49 (0.70) |  +1.5     | MLB by year 15.0 14.7 16.9 | ours by season 17.9 16.2 16.9 13.8 17.1 18.9 20.5 18.2
+  caught, +2 ft from the mean                MLB  27.78 (0.99) | ours  25.24 (0.57) |  -2.2 **  | MLB by year 26.4 26.8 29.1 | ours by season 24.6 25.4 25.2 25.5 23.5 24.6 28.3 24.9
+  caught, +4 ft from the mean                MLB  41.94 (1.46) | ours  37.89 (0.82) |  -2.4 **  | MLB by year 40.5 43.7 44.2 | ours by season 38.4 38.4 38.0 37.8 36.6 38.3 35.3 40.0
+  caught, +6 ft from the mean                MLB  51.08 (3.17) | ours  48.22 (1.71) |  -0.8     | MLB by year 44.4 52.4 54.8 | ours by season 49.5 52.0 52.6 46.1 38.8 48.5 45.5 53.3
+  tries 6 ft or more behind, of 100          MLB   2.99 (0.18) | ours   3.26 (0.19) |  +1.0     | MLB by year 2.9 3.0 2.8 | ours by season 3.9 3.6 2.3 2.9 3.6 3.1 3.0 3.7
+  feet to go, 5th                            MLB  49.22 (0.16) | ours  48.65 (0.13) |  -2.8 **  | MLB by year 49.0 49.3 49.4 | ours by season 48.2 48.2 49.2 48.9 48.6 48.7 49.0 48.7
+  feet to go, 10th                           MLB  51.44 (0.10) | ours  51.26 (0.07) |  -1.5     | MLB by year 51.5 51.5 51.3 | ours by season 51.0 51.2 51.3 51.4 50.9 51.5 51.4 51.2
+  feet to go, 25th                           MLB  54.04 (0.16) | ours  53.68 (0.03) |  -2.2 **  | MLB by year 54.4 53.9 53.9 | ours by season 53.7 53.8 53.6 53.7 53.5 53.7 53.7 53.6
+  feet to go, 50th                           MLB  56.26 (0.15) | ours  55.89 (0.03) |  -2.4 **  | MLB by year 56.5 56.2 56.0 | ours by season 56.0 55.9 55.9 56.0 55.8 55.9 55.8 55.8
+  feet to go, 75th                           MLB  58.24 (0.15) | ours  57.93 (0.03) |  -2.0 **  | MLB by year 58.5 58.3 58.0 | ours by season 58.0 57.9 57.8 58.1 57.9 57.9 57.9 57.9
+  feet to go, 90th                           MLB  59.95 (0.20) | ours  59.75 (0.06) |  -0.9     | MLB by year 60.3 60.0 59.6 | ours by season 60.0 59.8 59.6 59.8 59.7 59.6 59.6 59.8
+  feet to go, 95th                           MLB  61.02 (0.19) | ours  60.84 (0.07) |  -0.9     | MLB by year 61.3 61.0 60.6 | ours by season 61.1 60.9 60.5 60.9 60.8 60.8 60.7 61.1
+  feet to go, sd                             MLB   4.12 (0.08) | ours   4.11 (0.06) |  -0.0     | MLB by year 4.2 4.2 4.0 | ours by season 4.4 4.3 3.9 4.1 4.1 4.2 4.0 4.0
+  feet at release, sd                        MLB   3.60 (0.07) | ours   3.61 (0.06) |  +0.1     | MLB by year 3.6 3.7 3.5 | ours by season 3.9 3.8 3.4 3.6 3.5 3.8 3.5 3.5
+  read: the foot at release, between tries   MLB  -3.54 (0.24) | ours  -3.52 (0.12) |  +0.1     | MLB by year -3.2 -3.4 -4.0 | ours by season -3.4 -3.2 -3.8 -3.5 -3.3 -3.3 -3.6 -4.2
+e4h: games by file [(2431, 2431), (2431, 2431), (2430, 2430), (2430, 2430), (2431, 2431), (2431, 2431), (2430, 2430), (2431, 2431)]; tries without a game [0, 0, 0, 0, 0, 0, 0, 0] of 29864
+THE 22 JUDGED ROWS (errors as 671)
+  90th pitcher against the 10th, x           MLB   1.53 (0.15) | ours   1.47 (0.06) |  -0.3     | MLB by year  | ours by season 1.4 1.7 1.3 1.3 1.7 1.3 1.4 1.7
+  pitchers' spread in tries against          MLB   0.53 (0.05) | ours   0.56 (0.01) |  +0.6     | MLB by year  | ours by season 0.6 0.5 0.5 0.6 0.5 0.6 0.5 0.6
+  a pitcher's lasting foot                   MLB  -4.02 (0.98) | ours  -4.15 (0.54) |  -0.1     | MLB by year  | ours by season -4.3 -3.0 -3.8 -2.7 -4.5 -5.5 -3.0 -4.8
+  gain allowed, a season and the next, r     MLB   0.38 (0.06) | ours   0.56 (0.03) |  +2.6 **  | MLB by year  | ours by season 0.6 0.4 0.5 0.6 0.6 0.6 0.6 0.5
+  gain on tries, right                       MLB  10.89 (0.20) | ours  11.03 (0.03) |  +0.7     | MLB by year  | ours by season 11.1 11.0 11.1 10.9 11.0 11.1 10.9 11.0
+  gain on tries, left                        MLB  10.89 (0.09) | ours  11.08 (0.05) |  +1.9     | MLB by year  | ours by season 11.0 10.9 11.1 11.1 11.2 10.9 11.3 11.1
+  tries against, left over right             MLB   0.78 (0.06) | ours   0.74 (0.02) |  -0.7     | MLB by year  | ours by season 0.7 0.7 0.7 0.7 0.8 0.8 0.8 0.8
+  caught, catchers fifth 1                   MLB  29.68 (1.16) | ours  28.35 (0.65) |  -1.0     | MLB by year  | ours by season 29.7 29.1 28.3 26.2 27.6 28.1 26.6 31.6
+  caught, catchers fifth 2                   MLB  22.75 (1.05) | ours  21.97 (0.86) |  -0.6     | MLB by year  | ours by season 22.7 23.1 21.2 19.0 20.6 20.9 27.1 22.7
+  caught, catchers fifth 3                   MLB  22.53 (2.73) | ours  21.16 (0.62) |  -0.5     | MLB by year  | ours by season 22.0 21.0 23.2 20.4 17.6 19.1 21.6 20.8
+  caught, catchers fifth 4                   MLB  18.46 (0.97) | ours  17.10 (1.09) |  -0.9     | MLB by year  | ours by season 19.0 18.9 18.1 19.5 13.7 15.0 23.7 16.2
+  caught, catchers fifth 5                   MLB  16.09 (0.92) | ours  14.24 (0.56) |  -1.7     | MLB by year  | ours by season 15.4 14.9 13.6 14.7 14.6 17.6 12.0 14.2
+  a foot farther at the catch                MLB   2.81 (0.58) | ours   4.24 (0.39) |  +2.1 **  | MLB by year  | ours by season 4.3 6.0 5.2 4.0 3.2 4.4 4.6 4.2
+  distance at the catch, mean                MLB  55.94 (0.24) | ours  55.44 (0.04) |  -2.0 **  | MLB by year  | ours by season 55.4 55.5 55.4 55.6 55.4 55.4 55.4 55.5
+  distance by catcher 10                     MLB  54.83 (0.21) | ours  54.30 (0.08) |  -2.3 **  | MLB by year  | ours by season 54.5 54.3 54.5 54.2 54.0 54.4 54.2 54.7
+  distance by catcher 50                     MLB  55.96 (0.28) | ours  55.45 (0.03) |  -1.8     | MLB by year  | ours by season 55.4 55.5 55.4 55.4 55.5 55.4 55.4 55.6
+  distance by catcher 90                     MLB  57.20 (0.40) | ours  56.47 (0.05) |  -1.8     | MLB by year  | ours by season 56.6 56.5 56.2 56.4 56.5 56.6 56.5 56.3
+  runners' spread in men caught              MLB   5.61 (1.59) | ours   5.08 (0.50) |  -0.3     | MLB by year  | ours by season 5.0 6.9 4.1 4.1 3.8 4.7 3.5 6.4
+  tries 50                                   MLB   1.38 (0.10) | ours   1.32 (0.05) |  -0.5     | MLB by year  | ours by season 1.2 1.2 1.6 1.2 1.4 1.3 1.4 1.2
+  tries 90                                   MLB   4.93 (0.43) | ours   5.04 (0.15) |  +0.2     | MLB by year  | ours by season 4.6 4.6 5.6 4.6 4.8 4.6 5.6 4.7
+  habit                                      MLB   0.67 (0.04) | ours   0.69 (0.01) |  +0.4     | MLB by year  | ours by season 0.7 0.6 0.7 0.7 0.6 0.7 0.7 0.7
+  share                                      MLB  16.57 (5.85) | ours   5.51 (0.78) |  -1.9     | MLB by year  | ours by season 2.3 4.5 8.4 8.9 6.1 4.7 5.8 4.5
+  past two: gain allowed, a season and the next, r, a foot farther at the catch, distance at the catch, mean, distance by catcher 10; past three: none
+THE GUARD ROWS
+  caught                                     MLB  21.38 (0.70) | ours  19.71 (0.32) |  -2.2 **  | MLB by year  | ours by season 20.4 20.5 19.7 19.0 18.0 19.4 20.9 19.9
+  caught, right                              MLB  22.11 (1.08) | ours  21.21 (0.31) |  -0.8     | MLB by year  | ours by season 20.8 21.8 20.7 20.7 20.2 20.7 22.8 22.0
+  caught, left                               MLB  19.07 (1.14) | ours  18.72 (0.81) |  -0.3     | MLB by year  | ours by season 23.2 19.6 19.9 17.5 15.5 19.2 18.7 17.3
+  catcher's tenth, distance and speed held   MLB  10.19 (1.31) | ours  10.90 (0.50) |  +0.5     | MLB by year  | ours by season 10.7 13.2 10.8 9.4 10.3 11.0 11.8 11.9
+  gain on tries                              MLB  10.89 (0.15) | ours  11.04 (0.02) |  +1.0     | MLB by year  | ours by season 11.1 11.0 11.1 11.0 11.1 11.1 11.0 11.1
+  slow less fast gain                        MLB   1.82 (0.21) | ours   1.83 (0.10) |  +0.0     | MLB by year  | ours by season 2.2 2.3 1.5 1.8 1.5 1.9 1.6 1.7
+  out third 1                                MLB  24.25 (2.08) | ours  23.61 (0.51) |  -0.3     | MLB by year  | ours by season 24.7 22.2 23.9 24.1 22.7 22.9 24.7 24.5
+  out third 2                                MLB  21.17 (1.71) | ours  20.52 (0.63) |  -0.4     | MLB by year  | ours by season 19.8 23.3 20.1 20.3 18.6 21.1 22.9 18.6
+  out third 3                                MLB  18.93 (0.74) | ours  18.20 (0.65) |  -0.7     | MLB by year  | ours by season 20.2 18.4 17.8 16.5 15.1 18.6 17.4 20.8
+  tries third 1                              MLB   0.67 (0.08) | ours   0.74 (0.03) |  +0.8     | MLB by year  | ours by season 0.7 0.6 0.8 0.8 0.7 0.7 0.8 0.7
+  tries third 2                              MLB   1.81 (0.13) | ours   1.82 (0.08) |  +0.0     | MLB by year  | ours by season 1.8 1.6 2.1 1.6 2.1 1.6 1.9 1.7
+  tries third 3                              MLB   3.78 (0.16) | ours   3.62 (0.10) |  -0.8     | MLB by year  | ours by season 3.3 3.3 4.0 3.5 3.8 3.2 3.8 3.6
+
+WHERE THE SPREAD IS (ours)
+  lead                         mean 12.00 sd 0.62 | 11.0 11.2 11.6 12.0 12.4 12.8 13.0 | (90th-10th)/2.563 0.62
+  gain                         mean 11.04 sd 3.52 | 6.8 7.6 9.0 10.6 12.3 14.4 16.9 | (90th-10th)/2.563 2.64
+  feet off the base at release mean 23.05 sd 3.61 | 18.5 19.4 20.9 22.6 24.5 26.6 29.1 | (90th-10th)/2.563 2.79
+  feet to go at the catch      mean 55.45 sd 4.11 | 48.7 51.3 53.7 55.9 57.9 59.8 60.8 | (90th-10th)/2.563 3.31
+  pitchers' lasting spread: gain by season means, MLB 0.94, ours 0.79; feet at release by tries, MLB 1.12, ours 1.05
+ONE NUMBER? The error that would give MLB's spread at release from ours: none (ours is already as wide, by 0.09 ft²) (sd 3.60, ours 3.61); its gain's spread, season tables: 2.65 ft (4.41, ours 3.52); its flat foot at release between tries: none (ours is already as wide, by 0.06 ft²) (-3.54, ours -3.52)
+  MLB: the foot at release with the feet at the catch held 6.39; the catch with release held 8.82
+  ours: the foot at release with the feet at the catch held 2.85; the catch with release held 5.61
+RUNS: see out/e4h-614.txt
+
+TRIES OF 1,000 CHANCES BY SPEED BAND (MLB delayed out)
+  under 26                   MLB   4.24 (0.41) | e4h   3.49 (0.27)  -1.5
+  26 to 27                   MLB   8.38 (0.29) | e4h   8.49 (0.33)  +0.2
+  27 to 28                   MLB  16.74 (0.38) | e4h  16.62 (0.32)  -0.2
+  28 to 29                   MLB  29.70 (2.03) | e4h  28.56 (1.07)  -0.5
+  29 and up                  MLB  48.81 (1.11) | e4h  51.91 (2.27)  +1.2
+  the same, ours scaled to MLB's total (e4h x1.004)
+  under 26                   MLB   4.24 (0.41) | e4h   3.50 (0.27)  -1.5
+  26 to 27                   MLB   8.38 (0.29) | e4h   8.52 (0.33)  +0.3
+  27 to 28                   MLB  16.74 (0.38) | e4h  16.69 (0.32)  -0.1
+  28 to 29                   MLB  29.70 (2.03) | e4h  28.67 (1.07)  -0.4
+  29 and up                  MLB  48.81 (1.11) | e4h  52.13 (2.28)  +1.3
+TRIES OF 100 CHANCES BY RUNNER (162 chances or more)
+  10                         MLB   0.00 (0.00) | e4h   0.19 (0.01) +14.1
+  25                         MLB   0.48 (0.04) | e4h   0.56 (0.02)  +1.7
+  50                         MLB   1.38 (0.10) | e4h   1.32 (0.05)  -0.5
+  75                         MLB   3.13 (0.16) | e4h   2.79 (0.11)  -1.8
+  90                         MLB   4.93 (0.25) | e4h   5.04 (0.15)  +0.4
+  never                      MLB  13.60 (1.25) | e4h   7.88 (0.41)  -4.4
+BY KIND AND THE PITCHER'S HAND, of 1,000 chances (ours: chances of second with first alone or first and third)
+  ordinary, right            MLB  19.89 (0.51) | e4h  20.49 (0.15)  +1.1
+  ordinary, left             MLB  16.20 (0.36) | e4h  15.65 (0.20)  -1.3
+  big jump, right            MLB   0.77 (0.05) | e4h   0.94 (0.03)  +2.9
+  big jump, left             MLB   0.26 (0.06) | e4h   0.44 (0.03)  +2.5
+  early break, right         MLB   0.38 (0.04) | e4h   0.38 (0.02)  +0.2
+  early break, left          MLB   0.05 (0.02) | e4h   0.05 (0.01)  -0.0
+BY KIND AND SPEED
+  ordinary, under 26         MLB   3.09 (0.27) | e4h   2.91 (0.14)  -0.6
+  ordinary, 26 to 27         MLB   7.46 (0.29) | e4h   8.73 (0.21)  +3.6
+  ordinary, 27 to 28         MLB  15.81 (0.37) | e4h  17.90 (0.21)  +4.9
+  ordinary, 28 to 29         MLB  28.90 (1.91) | e4h  31.63 (0.36)  +1.4
+  ordinary, 29 and up        MLB  48.05 (1.12) | e4h  58.87 (0.71)  +8.2
+  big jump, under 26         MLB   0.74 (0.20) | e4h   0.82 (0.08)  +0.3
+  big jump, 26 to 27         MLB   0.61 (0.08) | e4h   0.85 (0.06)  +2.3
+  big jump, 27 to 28         MLB   0.69 (0.08) | e4h   0.96 (0.05)  +2.8
+  big jump, 28 to 29         MLB   0.56 (0.07) | e4h   0.87 (0.06)  +3.3
+  big jump, 29 and up        MLB   0.49 (0.10) | e4h   1.00 (0.09)  +3.7
+  early break, under 26      MLB   0.40 (0.08) | e4h   0.32 (0.05)  -0.9
+  early break, 26 to 27      MLB   0.31 (0.10) | e4h   0.36 (0.04)  +0.5
+  early break, 27 to 28      MLB   0.24 (0.05) | e4h   0.32 (0.03)  +1.3
+  early break, 28 to 29      MLB   0.24 (0.09) | e4h   0.33 (0.04)  +1.0
+  early break, 29 and up     MLB   0.27 (0.08) | e4h   0.27 (0.05)  +0.1
+THE FOOT BESIDE THE EARLY BREAKS' SHARE (tries 10, 8, 6 ft or more ahead at the catch left out)
+  MLB  early breaks 1.43 of 100 tries, big jumps 3.16 (caught 0.4) | foot between tries: all all 3.39 (0.11); early out 4.45 (0.13); 10 4.83 (0.14); 8 5.04 (0.15); 6 5.31 (0.16)
+       feet to go 5 10 25 50 75 90 95: 49.2 51.4 54.0 56.3 58.2 59.9 61.0; 90th less 10th 8.51; at release sd 3.60, 5 to 95: 18.5 19.3 20.7 22.3 24.2 26.5 28.5; under 6 ft: sd 2.45
+  e4h  early breaks 1.41 of 100 tries, big jumps 3.94 (caught 1.3) | foot between tries: all all 3.18 (0.06); early out 4.09 (0.07); 10 4.37 (0.08); 8 4.59 (0.08); 6 4.86 (0.09)
+       feet to go 5 10 25 50 75 90 95: 48.7 51.3 53.7 55.9 57.9 59.8 60.8; 90th less 10th 8.50; at release sd 3.61, 5 to 95: 18.5 19.4 20.9 22.6 24.5 26.6 29.1; under 6 ft: sd 2.44
+       foot between tries by season 3.1 2.9 3.4 3.1 3.0 3.0 3.2 3.8
+
+BY THE PITCHER'S HAND, ordinary tries (under 6 ft past MLB's mean at release); errors by years or seasons
+  MLB  feet to go right 56.48, left 55.89, left less right -0.59 (0.08) | at release left less right +0.27 (0.07) | caught right 23.0 (0.5), left 18.8 (0.9), less -4.2 (1.0)
+       ordinary at release: sd 2.45 (0.01); 5 10 25 50 75 90 95 from their mean -3.9 -3.1 -1.7 -0.1 +1.6 +3.4 +4.4; mean 22.33; pitchers lasting 1.12
+  e4h  feet to go right 56.17, left 55.86, left less right -0.32 (0.06) | at release left less right +0.21 (0.06) | caught right 22.5 (0.3), left 19.3 (0.5), less -3.2 (0.6)
+       ordinary at release: sd 2.44 (0.02); 5 10 25 50 75 90 95 from their mean -4.0 -3.1 -1.7 -0.0 +1.7 +3.2 +4.1; mean 22.46; pitchers lasting 1.05
+TRIES BY PLATE APPEARANCE, of 100 (read only)
+  e4h  second MLB 8.14, ours 7.27 | third MLB 1.74, ours 1.78 | tries a season: second with first alone 2770, with first and third 430, other 148; third 533; home 0
+       chances a season (a pitch thrown with first alone occupied, as Savant): ours 139453, MLB 142931; with first and third too, ours 158821
