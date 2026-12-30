@@ -38508,3 +38508,120 @@ Everything else is `e2`'s.
   3. **Then, by what 685 shows:** the chop's own build (its seeds 561 to 566) before the infield's chop part; the bat's direction to the bat's own queue (660) if it stands. **Then** the four's reach, the pitcher's reach and his numbers, chops by man, the pass rule, 687 to 690.
 - **What cancels:** the session's four; the fourth (a later first step against the bat's direction) is the one a fit would have made and didn't.
 - **Next:** the steal's turn: **step 7b2u17, round 4 (report 684), dispatched now.**
+
+### 684. Step 7b2u17: the steal, round 4, the last, two arms (a candidate on a scratch copy; no verdict). **Men caught come back to 20.2 of 100 in `e4` (MLB 21.4, -1.6 errors; `e3` 19.1) now that tries are bought with how often runners go, not with safer steals. `e4` has no unfitted judged row past three errors. The hand (`e4h`) brings all three by-hand judges nearer MLB, but fails the other half of the brief's test: runners are nearer the bag at the catch, and three judged distance rows go farther from MLB by 2.7 to 3.2 of their own errors. So by the letter `e4` goes on, and it meets the rule for the judged play** (Dec 30, 2026; `claude/r24-07b2u17`; nothing in `js/` or `tools/tests`; seeds 683 to 686 not played; no round left; `tools/lib/audit/r24-07b2u17/`, `HANDOFF.md`)
+**Three things to know first**
+1. 🚩 **Most of what fails the hand is on right-handers, where the hand does nothing.** Feet to go fell .17 ft in all: .13 (.04) on tries off right-handers, .29 (.11) off left-handers. Off right-handers no odds change with the levers on (11,282 chances in the same games, 0 changed; left-handers 2,497 of 2,497). So that part is chance, a large one (3.5 of its own errors). *I looked for this after seeing the rows. It doesn't change the letter of the rule.*
+2. 🚩 **I raised the cost's aim on paper to +.34 so that play would give +.27** (Claude's default, set before the fit: `e3h` had played +.20 for a paper +.27). Play gave +.21, and gain off left-handers overshot MLB, 11.08 for 10.89 (+1.8).
+3. **`e4` isn't clear of everything outside the 22 rows:** runners who never try 7.7 of 100 for 13.6 (-4.2 errors); caught at 4 ft behind the mean -2.7; 614's hits to left (B1) -3.5; runs +.039 (.016) over `who`.
+
+**What was measured first** (eight seasons, 675 to 682; errors from MLB in brackets; last column with its own error)
+| | MLB (error) | `e3` | `e3h` | `e4` | `e4h` | `e4h` less `e4` |
+|---|---|---|---|---|---|---|
+| 🚩 **Men caught of 100** | 21.4 (.7) | 19.1 [-2.7] | 19.2 [-2.9] | **20.2 [-1.6]** | 19.7 [-2.2] | -.5 (.4) |
+| Foot between tries of one catcher | 3.39 (.22) | 2.95 [-1.9] | 3.04 [-1.5] | 3.15 [-1.1] | 3.18 [-.9] | +.03 (.12) |
+| Six feet or more behind, of 100 | 2.99 (.18) | 3.25 | 3.06 | 3.00 [0] | 3.26 [+1.0] | +.26 (.22) |
+| Feet to go, 5th | 49.22 (.16) | 48.72 | 49.00 | 49.01 [-1.0] | 48.65 [-2.8] | -.36 (.18) |
+| 10th | 51.44 (.10) | 51.51 | 51.56 | 51.55 [+1.0] | 51.26 [-1.5] | -.29 (.09) |
+| 25th | 54.04 (.16) | 53.91 | 53.95 | 53.92 [-.7] | 53.68 [-2.2] | -.24 (.06) |
+| 50th | 56.26 (.15) | 56.08 | 56.09 | 56.02 [-1.5] | 55.89 [-2.4] | -.13 (.05) |
+| 75th | 58.24 (.15) | 58.13 | 58.13 | 58.07 [-1.1] | 57.93 [-2.0] | -.14 (.06) |
+| 90th | 59.95 (.20) | 59.92 | 59.96 | 59.88 [-.3] | 59.75 [-1.0] | -.13 (.09) |
+| 95th | 61.02 (.19) | 61.00 | 61.02 | 60.92 [-.5] | 60.84 [-.9] | -.08 (.09) |
+| Caught at -4 ft from the mean | 4.4 (.8) | 5.3 | 5.7 | 7.0 [+2.4] | 5.5 [+.9] | -1.5 (1.0) |
+| -2 | 8.3 (1.1) | 9.9 | 9.6 | 10.3 [+1.8] | 9.5 [+1.1] | -.9 (.7) |
+| 0 | 15.9 (.8) | 17.0 | 16.5 | 17.5 [+1.7] | 17.5 [+1.5] | 0 (.8) |
+| +2 | 27.8 (1.0) | 24.6 [-2.6] | 25.7 | 26.0 [-1.4] | 25.2 [-2.2] | -.8 (.9) |
+| 🚩 +4 | 41.9 (1.5) | 34.9 [-4.2] | 35.9 [-3.4] | 37.4 [-2.7] | 37.9 [-2.4] | +.5 (1.2) |
+| +6 | 51.1 (3.2) | 46.8 | 46.1 | 50.7 [-.1] | 48.2 [-.8] | -2.4 (2.2) |
+| Tries of 1,000 chances: under 26 ft/s | 4.24 (.41) | 3.72 | 3.56 | 3.70 [-1.2] | 3.49 [-1.5] | -.21 (.32) |
+| 26 to 27 | 8.38 (.29) | 9.23 | 9.20 | 8.89 [+1.1] | 8.49 [+.3] | -.40 (.47) |
+| 27 to 28 | 16.74 (.38) | 16.53 | 16.34 | 16.31 [-.9] | 16.62 [-.2] | +.31 (.44) |
+| 28 to 29 | 29.70 (2.03) | 28.47 | 28.37 | 28.64 [-.5] | 28.56 [-.5] | -.08 (1.52) |
+| 29 and up | 48.81 (1.11) | 50.46 | 49.90 | 49.48 [+.3] | 51.91 [+1.2] | +2.4 (2.9) |
+| Tries of 100 by runner, 25th | .48 (.04) | .57 | .54 | .56 [+1.6] | .56 [+1.8] | 0 (.04) |
+| 75th (50th, 90th below) | 3.13 (.16) | 2.69 | 2.74 | 2.76 [-2.1] | 2.79 [-1.8] | +.03 (.14) |
+| 🚩 Runners who never try, of 100 | 13.6 (1.3) | 8.4 [-3.6] | 8.4 [-4.0] | 7.7 [-4.2] | 7.9 [-4.3] | +.2 (.8) |
+
+**The 22 judged rows.** `F` fitted, `-` not (`e4`, `e4h`). "Farther": how much farther from MLB `e4h` is than `e4`, over the difference's own error (the brief's line is 2.6)
+| | `e4 e4h` | MLB (error) | `e3` | `e4` | `e4h` | less (own error) | farther |
+|---|---|---|---|---|---|---|---|
+| 90th pitcher against the 10th, x | - - | 1.53 (.15) | 1.48 | 1.44, -.6 | 1.47, -.4 | +.03 (.07) | -.4 |
+| Pitchers' spread in tries against | - - | .53 (.05) | .49 | .52, -.2 | .56, +.6 | +.04 (.02) | +.9 |
+| A pitcher's lasting foot | - - | -4.02 (.98) | -3.56 | -3.27, +.6 | -4.15, -.1 | -.88 (.88) | -.7 |
+| Gain allowed, a season and the next, r | - - | .38 (.06) | .52 | .48, +1.5 | .56, **+2.7** | +.08 (.04) | +1.9 |
+| Gain on tries, right | - - | 10.89 (.20) | 10.92 | 10.93, +.2 | 11.03, +.7 | +.10 (.04) | +2.4 |
+| Gain on tries, left | - **F** | 10.89 (.09) | 10.57 | 10.62, **-2.5** | 11.08, +1.8 | +.46 (.08) | fitted |
+| Tries against, left over right | F F | .78 (.06) | .77 | .77, -.2 | .74, -.6 | -.03 (.03) | fitted |
+| Caught, catchers' fifth 1 | - - | 29.7 (1.2) | 26.8 | 28.1, -1.1 | 28.4, -1.0 | +.3 (1.1) | -.3 |
+| fifth 2 | - - | 22.8 (1.1) | 21.9 | 23.7, +.7 | 22.0, -.6 | -1.7 (1.2) | -.1 |
+| fifth 3 | - - | 22.5 (2.7) | 19.5 | 21.3, -.4 | 21.2, -.5 | -.2 (1.0) | +.2 |
+| fifth 4 | - - | 18.5 (1.0) | 18.0 | 18.0, -.4 | 17.1, -.9 | -.9 (1.2) | +.7 |
+| fifth 5 | - - | 16.1 (.9) | 13.7 | 14.2, -1.6 | 14.2, -1.7 | 0 (.9) | 0 |
+| A foot farther at the catch | - - | 2.81 (.58) | 3.06 | 3.45, +.9 | 4.24, **+2.0** | +.79 (.55) | +1.4 |
+| 🚩 Distance at the catch, mean | - - | 55.94 (.24) | 55.64 | 55.62, -1.3 | 55.44, **-2.1** | -.18 (.06) | **+3.2** |
+| by catcher, 10th | - - | 54.83 (.21) | 54.54 | 54.47, -1.5 | 54.30, **-2.4** | -.17 (.14) | +1.2 |
+| 🚩 by catcher, 50th | - - | 55.96 (.28) | 55.67 | 55.62, -1.2 | 55.45, -1.8 | -.17 (.06) | **+2.9** |
+| 🚩 by catcher, 90th | - - | 57.20 (.40) | 56.74 | 56.68, -1.3 | 56.47, -1.8 | -.21 (.08) | **+2.7** |
+| Runners' spread in men caught | - - | 5.61 (1.59) | 4.23 | 5.80, +.1 | 5.08, -.3 | -.72 (.71) | +.5 |
+| Tries 50 | - - | 1.38 (.10) | 1.35 | 1.35, -.3 | 1.32, -.5 | -.03 (.07) | +.4 |
+| Tries 90 | - - | 4.93 (.43) | 4.95 | 4.97, +.1 | 5.04, +.2 | +.07 (.24) | +.3 |
+| Habit | F F | .67 (.04) | .69 | .68, +.2 | .69, +.5 | +.01 (.01) | fitted |
+| The lead's share of who tries | - - | 16.6 (5.9) | 5.2 | 6.8, -1.6 | 5.5, -1.9 | -1.3 (1.2) | +1.1 |
+Past two errors, unfitted: `e4` one (gain left, -2.5); `e4h` four (bold). Past three: none in either.
+
+**By the pitcher's hand** (left less right unless said; in `e4` nothing here is fitted)
+| | in `e4h` | MLB | `e3h` | `e4` | `e4h` | nearer? |
+|---|---|---|---|---|---|---|
+| Feet to go, ordinary tries | **judges** | -.59 (.08) | -.27 | -.20 (.06) | **-.32 (.06)** | yes |
+| Men caught off left-handers, every try | **judges** | 19.1 (1.1) | 19.5 | 20.8 [+1.4] | **18.7 [-.3]** | yes |
+| Caught, ordinary tries | **judges** | -4.2 (1.0) | -1.6 | -1.2 (.6) | **-3.2 (.6)** | yes |
+| Feet at release, ordinary tries | fitted | +.27 (.07) | +.20 | +.14 (.06) | +.21 (.06) | |
+| Lead on tries, all tries | fitted (a table's number) | -.23 (.03) | -.01 | +.02 (.01) | -.25 (.01) | |
+| Feet at release, all tries (Savant's tables) | read | -.24 (.09) | -.25 | -.31 (.07) | -.21 (.07) | |
+| Gain, all tries (Savant's tables) | fitted | -.01 (.12) | -.24 | -.33 (.07) | +.03 (.07) | |
+
+**The brief's two rules, by the letter (the architect rules)**
+- **Which arm.** (a) at least two of three judges nearer: **met, three of three.** (b) no other unfitted row farther by more than 2.6: **not met: three rows** (3.2, 2.9, 2.7; one measure read three ways). **So `e4`.** Outside the 22, feet to go at the 25th is farther by 4.1, and gain on all tries by 3.9 (partly the fitted row).
+- **Whether the judged play follows, for `e4`.** No unfitted judged row past three: **met** (worst -2.5). Men caught within two errors: **met** (-1.6). **So by the letter it follows.** For `e4h` it wouldn't (caught -2.2).
+
+**Guards** (`e4`, `e4h`). A tenth of the catcher's time 10.1, 10.9 for 10.2. Gain 10.85, 11.04 for 10.89. Slow less fast 1.56, 1.83 for 1.82. Third: outs within .8 errors, tries within 1.1, both arms. Tries by plate appearance of 100: second 7.22, 7.27 (MLB 8.14, short as ruled), third 1.71, 1.78 (1.74). 614's 37 rows against `who`: `e4` one past three (B1, hits to left, -3.5); `e4h` one past two (double plays, bases full, -2.1). *B1 was past three in `e3h` too, not in `e3` or `e4h`; I can't tie it to a steal.* Runs 4.258, 4.241 for 4.219 (+.039 (.016), +.022 (.023)).
+
+**The levers**
+| | `e2` | `e3` | `e4` | `e4h` | Pinned by | Acts in |
+|---|---|---|---|---|---|---|
+| `STEAL.level`, second, third | .149, .430 | .166, .444 | **.149, .430** | same | held | race and judged |
+| `CPU.steal.when.hand`, second, right | .5934 | .5934 | **.6611** | same | the five bands | how often |
+| the same, left | .4526 | .4486 | **.4980** | **.8260** | .78 | how often |
+| the same, third, right and left | .8515, 1.3694 | same | **.9610, 1.5455** (x1.1286) | same | third's total | how often |
+| `CPU.steal.habit` | .888 | .734 | .734 | same | held | how often, by runner |
+| `STEAL.leftCost` | | (`e3h` .0295) | | **.0678 s** | feet at release | judged only |
+| `STEAL.leftLead`, new | | | | **.23 ft** | MLB's table | race and judged |
+Everything else is `e2`'s. **The brief's "acts in" column was right on every line**, and third has a how-often lever.
+
+**What cancels**
+1. **The level was the cause of the safer steals.** On paper the habit alone takes .2 men caught of 100 (21.5 to 21.3); `e3`'s higher level took .9. Played, `e4` is 1.05 over `e3` and .4 under `e2` (inside the noise).
+2. **The shorter lead works against the hand's cost.** Alone, on paper, it turns feet at release from +.10 to -.07 and gives the runner farther to go. So the cost had to be over twice `e3h`'s, and the left-hander's share went to .83 to keep the tries. *Two new numbers and a refitted one buy the by-hand rows.*
+3. The caught curve in `e4` is still too flat in the middle: over MLB near second (+2.4, +1.8, +1.7) and under at +4 (-2.7). The total is right partly because these offset.
+4. The habit is right and "never tries" is further off than ever (7.7 for 13.6), as 680a expected.
+
+**Told and got.** *Architect's six:* 1 **wrong by .1** (20.17 for 20.3 to 21.2; not under 20). 2 right, both (37.4; 3.15). 3 right (all five within 1.2; habit .68). 4 half: feet to go right (-.32), caught off left-handers wrong (18.7, past the near end, nearer MLB). 5 wrong (11.08). 6 half: `e4h` goes on, wrong; clean by the rule, right for `e4`.
+*Mine, eleven:* right 1, 2, 3, 4, 5, 6, 7 and 10 (past two; not past three, 2 in 5). Wrong 8 (18.72, just under my 18.8) and 9 (11.08, over). 11 half (`e4h` doesn't go on; `e4` is clean).
+**Chosen after something was seen.** *After a row of `e4` or `e4h`: no lever, no refit.* Two reads were added then: the split by hand and the check for a leak (point 1). Before play: the aim of +.34, set in `plan.md` before the fit; the search's bounds widened after a stop (`e4` came out the same).
+**Defaults (Claude's):** third's lever is one factor on both of its hands (keeps their ratio); in `e4h` only the lead, the cost and the left-hander's share move, so the difference is the hand alone; the shorter lead also places a going runner when the ball is hit, so a forced runner on a full count loses the .23 ft too.
+**Checks.** The nine old checksums come back with the levers off on the new copy; `e2` `d1552027`, `e3` `7041e4ca`, `e3h` `62c4d6dd`, their replayed seasons' hashes the same; **`e4` `d86d3bda`, `e4h` `29842d0d`**; all checks passed (`out/prove.txt`). No download was refused; no names or rows printed or saved. The game's own tests weren't run, as nothing in the game changed. **Context at the end:** about 95,000 tokens, my estimate (just over the 90,000 line; the last of it is this report).
+
+### 684a. Ruling on 684 (the steal's round 4, the last): **accepted. By the two rules set beforehand, read by the letter: `e4` goes on (the hand's arm fails its second half), and the judged play follows (no unfitted judged row past three errors; men caught 20.2 of 100 for 21.4, -1.6). The cause 682a named was the cause: with the tries bought by how often runners go, men caught come back from 19.1 to 20.2. The pass rule is set below before any judged season, priced by a fresh session first, and then seeds 683 to 686 are played once** (the architect, Dec 30, 2026)
+- **Merged** by squash, no conflict; marker search clean; 684 present once; nothing under `js/`, `tools/tests` or the five docs. **Replayed by me** on a fresh copy (`copy684.sh`): `e4` `d86d3bda`, `e4h` `29842d0d`, all checks passed.
+- **The measure first** (MLB, `e3`, `e4`): men caught of 100 21.4, 19.1, **20.2**; the foot between tries 3.39, 2.95, **3.15**; six ft or more behind 2.99, 3.25, **3.00**; feet to go within 1.5 errors at all seven points; tries by speed within 1.2 errors in all five bands; habit .68 for .67 (fitted). **Still off in `e4`:** men caught by feet are too flat (+2.4, +1.8, +1.7 errors near second; -1.4, **-2.7** behind); gain off left-handers 10.62 for 10.89 (-2.5); runners who never try 7.7 for 13.6 (read; 680a's recorded miss).
+- **The hand (`e4h`) is not taken, by the letter.** It brings all three by-hand judges nearer MLB (feet to go left less right -.32 for -.59; caught off left-handers 18.7 for 19.1; caught left less right -3.2 for -4.2), and it puts runners .17 ft nearer the bag at the catch, which fails three distance rows of the second half. *The session shows most of that shift is on right-handers, where the hand changes no odds at all: chance. That was looked for after the rows were seen, so it doesn't change the ruling.* **What it does show is that my ruler was short again:** "the difference's own error" was taken from paired seasons, but two arms' games part after the first changed play, so the true noise of a difference is larger. *Practice from now: a two-arm test's noise is measured with a lever that does nothing (a null pair), not assumed.* **Kept for later, not lost:** the by-hand rows of `e4h`, the shorter lead on tries, the cost near .07 s; with left-handers' slower pitch (R2.5) and the lead by hand on all chances (the runner-side sheet). Left-handers stay a known miss in `e4`, as 671a recorded: caught off left-handers 20.8 for 19.1, feet to go left less right -.20 for -.59.
+- **Told and got (mine):** 1 wrong by .1 (20.17 for "20.3 to 21.2"). 2 right twice. 3 right. 4 half. 5 wrong (gain overshot, 11.08). 6 half. **Three right, two half, two wrong.**
+- **What cancels in `e4`:** the caught curve's two sides (over near second, under behind: the total is right partly by this); the habit's row right with "never tries" further off. Both named in the rule below, neither hidden.
+- 🚩 **The pass rule for the second judged play, set now, before any of 683 to 686 is played** (Claude's default; the owner allowed the play, 673b):
+  1. **Judged rows, 30:** the 20 unfitted of 671a's 22 (habit and tries against left over right are fitted in `e4` and don't judge); **and the ten 673a said the first verdict couldn't see:** the foot between tries of one catcher; six feet or more behind of 100; feet to go at the 5th and the 95th; men caught at -4, -2, 0, +2, +4, +6 ft from the mean. Each against MLB's number read by the same reader, with the error the larger of MLB's sampling and MLB's years.
+  2. **Pass: no judged row past three errors, and at most K past two.** K is set by a procedure, not by me: **the smallest K at which a right model passes at least 90 times in 100** (drawn with the rows' own correlations from our played seasons, four seasons a draw, as `null671.py`). The session prices it and reports how MLB's three years fare against each other on the rows that have years.
+  3. **Guards:** men caught of 100 not past three errors; the fitted rows (habit, left over right, the five speed bands) none past three; 614's 37 rows as 671a (at most four past two, at most one past three).
+  4. **Read, not judged:** runners who never try; the by-hand rows (a known miss); the curve's 25th and 75th; runs.
+  5. **A miss is a miss:** no fresh seeds, no second reading; the rows are named and it goes to the owner. **A pass:** one build in `js/` porting the steal behind levers, off by default.
+- **Told beforehand for 683 to 686 (mine):** (1) **a pass: 1 in 2.** *I'd rather say so than dress it up: `e4` sits at about -2.5 on one row and near two on two bins of the caught curve.* (2) Gain off left-handers past two: 1 in 2; past three: 1 in 5. (3) Men caught at +4 ft past two: 1 in 2. (4) Men caught 19.3 to 21.3 of 100: 4 in 5. (5) No fitted row past three: 9 in 10. (6) 614's rows pass: 4 in 5 (hits to left, B1, was -3.5 on the build seeds: one past three is allowed, not two).
+- **Next:** **step 7b2u18 (report 686):** part A prices the rule on the build seasons and stops; I rule on K; part B plays 683 to 686 once and reads once. The infield's paper (7b2f19, 685) follows it.

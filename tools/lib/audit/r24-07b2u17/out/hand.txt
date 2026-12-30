@@ -1,0 +1,5 @@
+  MLB lead L 11.65 R 11.88, less -0.23 (0.03) | release L 22.54 R 22.78, less -0.24 (0.09) | gain L 10.89 R 10.90, less -0.01 (0.12)
+  e2  lead L 12.07 R 12.05, less +0.03 (0.01) | release L 22.70 R 23.04, less -0.34 (0.06) | gain L 10.63 R 11.00, less -0.37 (0.06) | caught L 20.38 R 21.88, less -1.50 (0.38)
+  e3h lead L 12.04 R 12.05, less -0.01 (0.01) | release L 22.67 R 22.91, less -0.25 (0.03) | gain L 10.62 R 10.86, less -0.24 (0.04) | caught L 19.51 R 20.36, less -0.85 (0.72)
+  e4  lead L 12.07 R 12.05, less +0.02 (0.01) | release L 22.68 R 22.99, less -0.31 (0.07) | gain L 10.60 R 10.93, less -0.33 (0.07) | caught L 20.81 R 21.18, less -0.37 (0.64)
+  e4h lead L 11.81 R 12.06, less -0.25 (0.01) | release L 22.88 R 23.09, less -0.21 (0.07) | gain L 11.07 R 11.03, less +0.03 (0.07) | caught L 18.87 R 21.21, less -2.33 (0.85)

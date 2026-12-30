@@ -1,0 +1,5 @@
+# Hand-off from 7b2u17 (Dec 30, 2026): round 4, the last, played and read (`e4` `d86d3bda`, `e4h` `29842d0d`). The architect rules. Report: `state.md` 684. Seeds 683 to 686 NOT played
+**Set up a new machine:** `pip install scipy pandas`; `sh copy684.sh /root/w/p684 /root/w/r684c` (hashes `out/patched.txt`); Savant as `../r24-07b2u12/HANDOFF.md`, step 2; `e2` and `who`: `../r24-07b2u8/play670.sh` on `/root/w/r684c`. Downloads and seasons can run side by side.
+**The round:** `python3 -u -W ignore fit684.py e2 675 .. 682 > out/fit.txt` (a minute), `sh round684.sh` (plays and proves), `sh read684.sh`. `split684.py` and `right684.py`: the difference by the pitcher's hand, and no leak on right-handers (`leak684.js`).
+**If the judged play is ruled:** `play670.sh` with `arms/e4.json` (and `who.json`) on 683 to 686. Nothing here does it.
+**Traps:** a hand's difference has right-handers' chance in it (.13 ft of feet to go here, 3.5 own errors): split it by hand before reading it. The shorter lead needs the cost to grow. `out/hand.txt` is all tries, the table's by-hand rows are ordinary tries.
