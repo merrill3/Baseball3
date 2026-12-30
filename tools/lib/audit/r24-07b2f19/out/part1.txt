@@ -1,0 +1,37 @@
+MLB 154208 low balls (0.02 of 100 with no man written, out), ours 199086; by the glove counted 0.53
+
+1. FIRST TOUCHED, of 100 low balls of the band: MLB (years) | ours; implied = how many times too many within 10 degrees would do it alone
+ <75   mid 54.3 (54.3 54.8 53.7) 48.1 | left 25.9 (26.4 25.6 25.7) 31.2 | right 17.2 (16.8 16.8 17.9) 20.5 | ratio 0.885 implied x0.67 (0.01) no
+        P 19.4/17.2 2B 17.4/14.5 SS 17.2/16.2 CF 0.2/0.1 C 2.6/0.2
+ 75    mid 51.9 (51.6 52.0 52.1) 57.4 | left 27.6 (28.8 28.7 25.4) 25.3 | right 20.4 (19.6 19.3 22.4) 17.3 | ratio 1.106 implied x1.93 (0.14) shows
+        P 4.9/6.5 2B 22.7/22.7 SS 22.7/26.7 CF 1.6/1.4 C 0.1/0.0
+ 85    mid 54.6 (54.6 54.2 55.0) 59.2 | left 25.6 (26.6 25.9 24.4) 23.1 | right 19.8 (18.8 19.8 20.6) 17.7 | ratio 1.085 implied x1.62 (0.08) shows
+        P 3.2/4.8 2B 22.4/22.8 SS 24.4/27.0 CF 4.6/4.5 C 0.0/0.0
+ 95    mid 56.9 (57.1 56.5 57.1) 59.9 | left 23.0 (23.2 23.8 21.9) 21.2 | right 20.2 (19.8 19.7 21.0) 18.9 | ratio 1.052 implied x1.25 (0.03) shows
+        P 2.8/3.7 2B 21.5/20.7 SS 22.6/23.9 CF 10.0/11.6 C 0.0/0.0
+ 105+  mid 58.1 (58.2 57.6 58.5) 63.1 | left 22.8 (22.3 23.4 22.4) 18.4 | right 19.2 (19.5 18.9 19.2) 18.4 | ratio 1.087 implied x1.38 (0.06) shows
+        P 2.5/2.5 2B 18.6/19.2 SS 20.3/20.3 CF 16.6/21.2 C 0.0/0.0
+ all   mid 55.1 (55.1 55.0 55.2) 57.2 | left 24.9 (25.5 25.4 23.9) 24.1 | right 19.4 (18.8 19.0 20.3) 18.6 | ratio 1.039 implied x1.19 (0.02) shows
+        P 6.7/7.0 2B 20.8/20.1 SS 21.7/23.2 CF 5.9/6.9 C 0.6/0.0
+ 85 up mid 56.2 (56.3 55.9 56.5) 60.1 | left 23.9 (24.4 24.5 22.9) 21.5 | right 19.9 (19.4 19.6 20.6) 18.4 | ratio 1.070 implied x1.38 (0.03) shows
+        P 2.9/3.9 2B 21.4/21.3 SS 23.0/24.5 CF 8.9/10.4 C 0.0/0.0
+
+2. NOBODY IN THE INFIELD TOUCHED IT, by direction (5 degrees, - left)
+ without a place: MLB 0.01 of 100, ours 0.00
+ of 1,000 low balls: -45:9.8(9.3-10.5)/8.3 -40:5.5(4.9-6.1)/3.9 -35:8.9(8.8-9.0)/11.0 -30:14.5(13.1-15.6)/17.7 -25:13.0(12.3-13.7)/6.7 -20:6.9(6.5-7.1)/6.1 -15:6.8(6.2-7.5)/10.9 -10:11.7(11.2-12.2)/20.3 -5:14.7(14.2-15.3)/14.7 0:12.5(12.1-13.1)/9.6 5:11.4(11.1-12.0)/11.8 10:8.2(7.9-8.4)/10.6 15:7.2(6.8-7.5)/10.9 20:9.8(9.1-10.8)/11.9 25:16.1(15.6-16.7)/14.3 30:17.4(16.6-18.1)/13.0 35:8.2(7.7-8.5)/5.8 40:7.2(7.0-7.3)/6.1
+ <75    untouched of 1,000 18/11 | within 10 of 100 untouched 11.3 (11.1 12.3 10.4) 8.8 x0.78 (0.24) no | of 1,000 low balls 2.0 (1.9 2.3 1.8) 1.0 x0.50 (0.15) no
+ 75     untouched of 1,000 70/69 | within 10 of 100 untouched 20.4 (19.1 22.1 20.2) 19.3 x0.94 (0.07) no | of 1,000 low balls 14.4 (13.6 15.7 13.9) 13.2 x0.92 (0.07) no
+ 85     untouched of 1,000 175/168 | within 10 of 100 untouched 23.4 (23.1 23.1 23.9) 24.1 x1.03 (0.04) no | of 1,000 low balls 40.8 (40.5 40.1 41.8) 40.5 x0.99 (0.03) no
+ 95     untouched of 1,000 318/332 | within 10 of 100 untouched 26.4 (26.9 26.1 26.2) 28.7 x1.09 (0.02) shows | of 1,000 low balls 84.0 (85.9 82.0 84.0) 95.2 x1.13 (0.02) shows
+ 105+   untouched of 1,000 453/475 | within 10 of 100 untouched 30.6 (30.4 29.7 31.7) 33.7 x1.10 (0.03) shows | of 1,000 low balls 138.5 (139.2 129.8 148.4) 160.2 x1.16 (0.05) shows
+ all    untouched of 1,000 193/200 | within 10 of 100 untouched 26.0 (26.0 25.8 26.2) 28.2 x1.08 (0.02) shows | of 1,000 low balls 50.2 (50.0 50.2 50.5) 56.4 x1.12 (0.02) shows
+ 85 up  untouched of 1,000 284/293 | within 10 of 100 untouched 26.7 (26.8 26.3 26.9) 29.0 x1.09 (0.02) shows | of 1,000 low balls 75.8 (76.2 74.7 76.6) 84.9 x1.12 (0.02) shows
+
+3. BY THE BATTER'S SIDE AND THE PITCH'S PLACE: how often (of 100), middle share, left, right: MLB/ours
+ R in    13.9/14.6 | mid 46.0 (46.2 45.3 46.5) 51.2 | left 47.4/42.4 right 6.2/6.2 | within part +0.74, mix +0.33 | implied x1.85 (0.14)
+ R mid   20.0/23.6 | mid 52.3 (52.2 52.5 52.3) 57.9 | left 38.9/32.9 right 8.3/9.2 | within part +1.21, mix +1.96 | implied x1.68 (0.08)
+ R away  21.8/24.9 | mid 60.9 (61.4 60.9 60.5) 61.9 | left 25.9/23.5 right 12.3/14.6 | within part +0.23, mix +1.92 | implied x1.07 (0.03)
+ L in    9.4/7.7 | mid 47.6 (46.8 48.0 48.0) 47.9 | left 7.2/6.5 right 44.5/45.4 | within part +0.03, mix -0.78 | implied x1.03 (0.06)
+ L mid   16.7/13.8 | mid 52.8 (52.1 53.1 53.0) 55.8 | left 9.1/9.2 right 37.7/34.9 | within part +0.47, mix -1.58 | implied x1.33 (0.08)
+ L away  18.2/15.3 | mid 64.1 (64.3 63.8 64.2) 60.5 | left 14.9/16.2 right 20.3/23.3 | within part -0.61, mix -1.76 | implied x0.80 (0.02)
+ gap +2.15 of 100 = within +2.06 + mix +0.09; within as implied x1.18 (0.02) shows
