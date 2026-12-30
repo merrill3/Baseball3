@@ -1,0 +1,12 @@
+his Hands on average 1.05; his balls 14714 of 197979 low balls; MLB 10146
+hits and errors off balls he touches first, of 1,000 low balls
+  MLB                        hard, no chop 3.75 | hard chop 0.43 | soft, no chop 1.35 | soft chop 5.23 | all 10.76
+  t1c                        hard, no chop 1.55 | hard chop 0.33 | soft, no chop 0.58 | soft chop 1.32 | all 3.77
+  t3e                        hard, no chop 4.80 | hard chop 2.19 | soft, no chop 2.30 | soft chop 5.27 | all 14.56
+  paper .868 2.10 (t3)       hard, no chop 4.87 | hard chop 2.13 | soft, no chop 2.17 | soft chop 5.27 | all 14.43
+  paper .709 1.89 (chops in) hard, no chop 4.24 | hard chop 1.74 | soft, no chop 1.67 | soft chop 4.19 | all 11.84
+double plays of 100 low balls he touched first, man on first, under two out (error): MLB 23.2 (1.5) of 1817
+  hb3  45.0 (1.0) of 2298
+  t1c  47.4 (1.6) of 2402
+  t3e  23.3 (0.9) of 2416
+infield hits by sprint speed, 10+ degrees left at MLB's: see more.txt
