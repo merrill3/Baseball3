@@ -37,3 +37,6 @@ Read whole in the copy (`/root/w/c26`, `t6`): the misplay in `groundBall`, `inPl
 
 ## The architect's answer (before any season was read)
 Both levers as proposed. One round only; if a pinned row is past two errors, say so and stop. Part 3: items 1 and 2 only. Because `slow` goes, one more guard: his balls under 60 mph, hits and errors of 100 (688: MLB 14.5, `t5` 14.1).
+
+## Corrected after rows were seen
+Point 4 above is wrong in size. A ball he misses goes to the outfield only if he is still the first who could stop it as a ground ball. He seldom is, so another infielder often plays it: `probe29.sh`, 43 of 100 are outs. "Always" and "nearly every other ball into a hit" don't hold.

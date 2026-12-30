@@ -2,3 +2,4 @@ c29 none: all checks passed checksum 7aa3cff8
 c29 t6: all checks passed checksum e4225206 
 c29 hbfw2: all checks passed checksum 39096a04 
 c29 t5: all checks passed checksum a75a19bb 
+c29 t7: all checks passed checksum 95101eb4 

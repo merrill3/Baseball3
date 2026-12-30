@@ -40283,3 +40283,113 @@ Under 70 mph the first three want .51 to .57. With the level at half, hits by la
 - **What cancels (697's, and they rule the build):** chops too many against level balls too few (+6.8 and -1.5): **a level pinned on his total sits between them, which is how `.868` came to look right.** Balls had: 7.9 too few under -35 degrees, 10.5 too many above (the bounce and the catcher: the joint part, still queued). Outs: -1.8 today, about +3.8 once the misplay is mended, since he has too many balls and too few errors.
 - **Ruled: one part on `t6`, step 7b2f29 (report 698), arm `t7`.** His misplay's level by how the ball comes to him (at most three numbers, pinned by launch bands at the two speeds); his share scored an error (pinned by his fielding errors); his catch of a level ball in the air (pinned by the share caught). **Both sides of the cancelling pair in one part.** Brief `docs/overhaul/r24/07b2f29-the-pitchers-part.md`. Not in it: a ball off him that another man plays (it doesn't exist in the code; MLB 7.3 of 1,000 low balls; at port, 692a's list); who has the steep chop.
 - **Next:** step 7b2f29, dispatched now.
+
+### 698. Step 7b2f29: the pitcher's misplay by the ball's height, and his catch of a level ball (part `t7` on a scratch copy; no verdict). **All eight pinned rows land within two errors. His hits of 1,000 low balls go from 14.1 to 8.2 (MLB 8.7). How high the ball is when it reaches him sorts MLB's misses far better than launch, with three numbers each. But a level ball he doesn't catch is an out 78 times of 100 for MLB's 41, his hits there stay 1.0 short, and his outs end 4.8 too many. And part of the reason I gave you for the knock-down lever was wrong** (Dec 30, 2026; `claude/r24-07b2f29`; nothing in `js/` or `tools/tests`; `t7` `95101eb4`; seasons 631 to 634, spent, one round; 687 to 690 and 561 to 566 not played; `tools/lib/audit/r24-07b2f29/`, told first in `plan.md`)
+
+*MLB 2024 to 2026, its years in brackets. Low balls: launch under 10, no bunts, high parks out. Ours on MLB's mix by the bat alone (697's weights) unless said. Errors as (.5) after a difference; \* is past two errors. "Had" = ended with it. "Level" = launch 0 to 10 at 70 mph up.*
+
+🚩 **For you to rule on**
+1. **My message to you was wrong in size, and you ruled on it.** I said a level ball he misses by margin or quickness is always a hit past 125 ft. That holds only if he is still the first who could stop it as a ground ball, and he seldom is. In 1,000 seeded games of `t6` (`probe29.sh`, counted after rows were seen), level balls he had the best chance to catch and didn't end up with became outs by another infielder 193 times of 445: **43 of 100, beside MLB's 41 of 100 for his uncaught ones.** `t7`'s knock-down gives 70. *The two aren't the same balls: MLB's pitcher touched all of his, and ours may never have touched these.* So a lever on his own margin, with the shared numbers left alone, may fit the outs better. It wasn't tried.
+2. **`t7` as a base or not.** It mends the chops and the errors. It leaves +4.8 (1.0) outs that `t6` hid.
+
+**The levers** (all off when left out)
+
+| lever | value | pinned by |
+|---|---|---|
+| `BALL.misplay.P.by`: level = at x exp(v x (exit speed - 90) / 10 + h x feet high at his stop) | .6069, .3826, -.3529 | six rows |
+| `BALL.misplay.P.air`: a ball under 10 degrees he would catch is knocked down | .4712 | caught, of 100 level balls |
+| `BALL.misplay.P.err` | .0863 (was 0) | his fielding errors |
+
+**The paper fit** (`t6`'s own balls, three numbers for six rows, misfit): **height 1.0**; coming-down angle 15.9; launch 28.8; before or after a bounce 44.3. By the plan's rule height was taken. *A low ball is the one he misses.* A chop reaches him 1.5 to 2.3 ft up, a flat ball .2 to .5. Why MLB's pitcher misses the low one isn't shown.
+
+**Pinned rows, played**
+
+| | MLB (years) | `t6` | `t7`, less MLB |
+|---|---|---|---|
+| hits and errors of 100 had: under -35, under 70 mph | 14.8 (13.8 16.3 14.3) | 20.1 | 12.9, -1.9 (.9) |
+| same, 70 up | 12.7 (13.3 10.3 14.8) | 36.2 | 16.9, +4.2 (2.4) |
+| -35 to -15, under 70 | 6.5 (7.3 5.6 6.6) | 10.3 | 7.5, +1.0 (1.6) |
+| same, 70 up | 8.1 (7.4 8.5 8.4) | 27.3 | 8.0, .0 (1.0) |
+| -15 to 0, under 70 | 9.2 (12.0 10.5 5.6) | 14.3 | 8.3, -.9 (2.3) |
+| same, 70 up | 16.9 (15.1 17.5 18.1) | 25.2 | 17.6, +.7 (1.1) |
+| fielding errors of 1,000 low balls | .6 (.5 .6 .6) | 0 | .6, .0 (.1) |
+| level balls caught, of 100 | 39.2 (41.0 39.4 36.9) | 73.4 | 37.5, -1.7 (3.1); seasons 44 33 33 39 |
+
+The two steep rows are the loosest, near two errors and on opposite sides.
+
+**Unfitted: his hits of 1,000 low balls**
+
+| speed | MLB (years) | `t6` less | `t7` less |
+|---|---|---|---|
+| under 50 | 1.0 (1.0 1.0 .8) | +.5* | +.13 (.1) |
+| 50 | 1.3 (1.1 1.6 1.3) | +.1 | -.16 (.2) |
+| 60 | 1.5 (1.6 1.5 1.2) | +1.1* | **-.32 (.2)\*** |
+| 70 | 1.0 (1.0 1.1 1.0) | +1.4* | **+.34 (.1)\*** |
+| 80 | 1.1 (.9 1.0 1.3) | +1.1* | -.05 (.1) |
+| 90 | 1.6 (1.5 1.8 1.5) | +1.3* | -.23 (.1) |
+| 100 up | 1.3 (1.3 1.2 1.4) | +.1 | -.25 (.1)* |
+
+| launch | MLB (years) | `t6` less | `t7` less |
+|---|---|---|---|
+| under -35 | 3.8 (3.6 4.0 3.7) | +1.6* | -.7 (.2)* |
+| -35 to -15 | .7 (.7 .8 .7) | +2.8* | +.4 (.1)* |
+| -15 to 0 | 2.3 (2.2 2.4 2.4) | +2.4* | +.7 (.2)* |
+| 0 to 10 | 1.9 (1.8 2.2 1.7) | -1.5* | **-1.0 (.2)\*** |
+
+All four launch bands are still past two errors, each much nearer than before.
+
+**Unfitted: hits and errors of 100 had, 90 mph up apart from 70 to 90** (ours less MLB)
+
+| launch | 70 to 90: MLB, `t6`, `t7` | 90 up: MLB, `t6`, `t7` |
+|---|---|---|
+| under -35 | 12.9, +23.0*, +4.1 (2.4) | 5.3, +94.7*, -5.3 (5.1); almost no balls |
+| -35 to -15 | 7.6, +16.9*, +.5 (1.2) | 8.9, +22.0*, -1.0 (1.6) |
+| -15 to 0 | 13.4, +8.5*, +.3 (1.7) | 19.0, +9.1*, +1.9 (1.5) |
+| 0 to 10 | 25.7, -19.6*, **-12.1 (2.8)\*** | 35.6, -32.2*, **-21.1 (3.1)\*** |
+
+Below 0 degrees every cell is inside two errors. Level balls under 70 mph: 24.1, -13.9*, -10.3 (5.8). Guard, under 60 mph: MLB 14.5 (13.1 17.1 13.5), `t6` 14.7, `t7` 12.3, -2.2 (1.4).
+
+**Unfitted: level balls, of 100**
+
+| | MLB: caught, outs, hits, errors | `t6` | `t7` |
+|---|---|---|---|
+| 0 to 10 | 39.2, 24.6, 35.3, .7 | 73.4, 21.6, 5.0, 0 | 37.5, **48.5, 12.3**, 1.6 |
+| 0 to 5, 70 to 90 | 19.3, 46.2, 32.8, .8 | 39.2, 51.8, 9.0, 0 | 21.2 (4.7), 65.4, 12.8, .6 |
+| 0 to 5, 90 up | 25.5, 27.6, 45.4, 1.2 | 81.5, 12.2, 6.2, 0 | **39.6 (3.9)\***, 45.4, 12.2, 2.9 |
+| 5 to 10, 70 to 90 | 55.7, 20.4, 23.5, .4 | 94.2, 3.9, 2.0, 0 | 51.7 (5.5), 34.4, 13.0, .9 |
+| 5 to 10, 90 up | 52.1, 13.6, 34.3, 0 | 100, 0, 0, 0 | 47.7 (5.2), 38.5, 10.3, 3.6 |
+
+- **The split comes right by halves:** 0 to 5 28.2 for 23.8 (+4.4, 2.9), 5 to 10 50.3 for 53.9 (-3.6, 3.9). By speed one cell is off: 0 to 5 at 90 up is 14 too many.
+- **What an uncaught one becomes is the open fault.** Of 100 uncaught, outs: MLB 41, `t7` 78. Ours by kind (of 1,000 low balls): knocked down in the air 1.97, 70 of 100 outs; lost after a bounce .63, 73; clean .82, 99. *He always gets to pick up his own knock-down; in MLB it goes to another man or nowhere (697).*
+- **Balls that got by him, kept apart:** 1.36 level ones of 1,000 (`t6` 1.30) beside 5.48 he ended with; 16 of 100 were hits. The most are at 5 to 10 degrees, 90 up. If MLB's touches hold some of these, our 37.5 is too high.
+- **Errors of 1,000:** fielding .6 for .6; throwing .4 for .6 (.6 .7 .6), -.3 (.1)*, not touched here.
+
+**Item 2: his row, of 1,000 low balls**
+
+| | MLB (years) | `t6` | `t7` on the fair ruler, less | `t7` by the bat, less |
+|---|---|---|---|---|
+| had | 66.7 (67.8 67.1 65.1) | 69.0 | 69.9, +3.2 (1.0)* | 70.5, +3.8 (1.0)* |
+| hits | 8.7 (8.4 9.3 8.4) | 13.2 | 7.5, -1.1 (.4)* | 8.2, -.5 (.4) |
+| errors | 1.3 (1.2 1.4 1.4) | .4 | .9, -.4 (.1)* | .9, -.4 (.1)* |
+| outs | 56.6 (58.2 56.4 55.3) | 55.4 | 61.5, **+4.8 (1.0)\*** | 61.4, **+4.8 (1.0)\*** |
+
+`t6`'s column is on the fair ruler. The lever was fitted by the bat; on the fair ruler it goes past MLB.
+
+**What the levers trade against**
+- `by` against `air`: a level ball that bounces first uses `by`, one in the air uses `air`. More `air` gives fewer catches, but only 30 hits and errors for each 100 balls.
+- `err` moves hits to errors one for one, and only on lost balls that would have been outs.
+- The seconds lost (2.1) are shared by both kinds. Longer would cut the level balls' outs and raise the chops' hits.
+
+**What cancels**
+- **His hits by the bat read -.5, and that is made of parts:** level -1.0, under -35 -.7, against +1.1 from -35 to 0.
+- **His outs:** +3.8 too many balls, .5 too few hits, .4 too few errors: all three push outs up now. In `t6` 5.4 hits too many hid it.
+- **Caught, 0 to 5 against 5 to 10:** +4.4 and -3.6 make -1.7.
+
+**Told and got (mine):** 1 happened (height beat launch; I had given it 2 in 5). 2 happened on paper, and in play too. 3 wrong (both halves within 8; the 90 up cell is the only one over). 4 happened (78 of 100 for 41). 5 happened (+4.8). 6 not read. **Four came, one didn't, one unread.**
+**Told and got (the architect's):** 1 **wrong by a hair**: five of seven bands are inside .3; 60 mph is -.32 and 70 mph +.34, both just past two errors. 2 right (37.5; halves within 8, though one speed cell is 14 off). 3 wrong (-1.0). 4 not read. **One right, two wrong, one unread.**
+
+**Chosen after rows were seen:** `after29.py` (the halves whole, what uncaught balls are made of, bands to two places) and `probe29.sh`. No lever was changed after `t7` was played.
+
+**Checksums** (`gametest.js 1000 7` on the copy, all checks passed): none `7aa3cff8`, `hbfw2` `39096a04`, `t5` `a75a19bb`, `t6` `e4225206`; **`t7` `95101eb4`**.
+
+**Not done, by your word:** items 3 and 4: the four's rows, all hits on low balls, liners caught by all, where his missed liners go, runs, the null pair's shift. **So nothing here says `t7` leaves the rest of the field alone.** `HANDOFF.md` has the way to read them.
