@@ -19,7 +19,7 @@ for a,o in O.items():
     c=inn(o)&(o.bases.astype(int)%2==1)&(o.outs<2)&(o.g+(o.k==1)+(o.k==3)>0); d=o.code==5; l=o.lost>0; print('  %-5s %d | %.1f (%.1f) | %s | %.1f | %.1f %.1f'%(a,c.sum(),100*d[c].mean(),100*np.sqrt(d[c].mean()*(1-d[c].mean())/c.sum()),' '.join('%.1f'%(100*d[c&(o.y==s)].mean()) for s in SEEDS),100*d[c&~l].mean(),100*l[c].mean(),100*d[c&l].mean() if (c&l).any() else 0))
 print('\nthe clean clock (no misplay): plays to first; seconds from stop to release; margin at first; 10 50 90')
 for a,o in O.items():
-    p=inn(o)&(o.k==2)&(o.b==1)&(o.lost==0); rel=o.up+o.ran+o.xfer-o.hurry-o.T0; got=np.where(o.dive==1,'dive',np.where(o.feet<8,'set','run'))
+    p=inn(o)&(o.k==2)&(o.base==1)&(o.lost==0); rel=o.up+o.ran+o.xfer-o.hurry-o.T0; got=np.where(o.dive==1,'dive',np.where(o.feet<8,'set','run'))
     for g in ('set','run','dive'):
         for n,h in (('hard',o.hard),('soft',~o.hard)): s=p&(got==g)&h; print('  %-5s %-4s %s %5.1f of 100 | %s | %s'%(a,g,n,100*s.sum()/p.sum(),pct(rel[s&(o.carry==0)]),pct((o.tb-o.t1)[s])))
     l=(o.lost>0)&inn(o); r=inn(o)&(o.g==1)

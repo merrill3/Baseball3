@@ -33,3 +33,8 @@ On a ball an infielder has reached, in place of the fumble (an error whoever run
 8. Errors in all within 2 of 1,000 of MLB's (fitted on part of them): 7 in 10; third stays short of errors: 6 in 10.
 9. For each .1 s our clean clock is too quick, the fitted chance falls by .05 to .10 of itself and the time hardly moves (an exponential can't tell a margin from a chance): 7 in 10.
 10. Runs a game fall by .05 to .25 against today (the door's hits are worth more than what comes back): 1 in 2.
+
+## Added after part 1's rows and the paper fit, before any season of `t1` was played
+- **A misplayed ball gets no hurry for the runner.** `BALL.adapt` (.7) lets the infield make up seven tenths of a runner's extra speed at first, so a second of his time was worth .3 s of margin, and on paper no time lost could give MLB's fall. After a misplay he throws as fast as he can whoever runs. It's a rule, not a number. `t1k` keeps the hurry, to show what the rule does; both are played in round 1 with their own paper fits.
+- Round 1: `t1a` at .1469, ev .324, time .979, err .304; `t1k` at .1111, ev .305, time 1.324, err .310.
+- **Told for `t1a`:** hard, not a chop, first to short: hits' fall 3.0 (MLB 4.1), a fifth to a half of MLB's fall still missing at third (the fastest 5 to 7 of 100 short): 7 in 10.

@@ -1,6 +1,6 @@
 # 7b2f15 (677): shared: MLB's balls first touched by an infielder with the batter's season home to first (Savant), and ours from rec15.js. Counts only.
 import csv,glob,os,numpy as np,pandas as pd
-SEEDS=(631,632,633,634); COL='ev la code who bases outs v L past k st stt str dive stran g T0 up ran xfer hurry thft tht cov tb t1 carry b margin arm feet'.split()
+SEEDS=(631,632,633,634); COL='ev la code who bases outs v L past k st stt str dive stran g T0 up ran xfer hurry thft tht cov tb t1 carry base margin arm feet'.split()
 EDGE=[0,4.15,4.25,4.35,4.45,4.55,4.65,4.8,99]; BN=['<4.15','4.15','4.25','4.35','4.45','4.55','4.65','4.8+']; MEN=((3,'first'),(4,'second'),(5,'third'),(6,'short'),(1,'pitcher')); KNOCKED=9.7   # of 1,000 low balls, MLB's hits touched by an infielder and ended with an outfielder (675)
 def mlb():
     p='/root/w/mlb15.pkl'
