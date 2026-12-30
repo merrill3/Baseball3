@@ -4,3 +4,4 @@ checksum dab3db07 all checks passed
 who.json: checksum 2dae6f0f all checks passed 
 checksum 7387b0ea all checks passed a1.json
 checksum d7cee792 all checks passed b2.json
+checksum 06379151 all checks passed c1.json

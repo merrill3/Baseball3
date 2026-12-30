@@ -1,0 +1,5 @@
+614's rows, c1 less who: 37 rows; past two errors 3, past three 0 (error as judge662.py's; 4 seasons)
+   A2 center -2.069, -2.0 errors
+   A3 outs of tries +0.785, +2.3 errors
+   B1 left -1.731, -2.4 errors
+  runs a team-game: 4.202, who 4.193, difference +0.008 (0.011)

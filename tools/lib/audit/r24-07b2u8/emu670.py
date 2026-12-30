@@ -2,13 +2,15 @@
 import sys,os,json; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../r24-07b2u7']
 import emu669 as E9; from emu669 import *; H=os.path.dirname(os.path.abspath(__file__)); load9=E9.load
 def lev(n):
-    f='%s/arms/l%s.json'%(H,n); f=f if os.path.exists(f) else '%s/../r24-07b2u7/arms/l%s.json'%(H,n); return dict(dict(adapt=.8,hold=0.,lead=[12.,18.]),**json.load(open(f)))
+    f='%s/arms/l%s.json'%(H,n); f=f if os.path.exists(f) else '%s/../r24-07b2u7/arms/l%s.json'%(H,n); return dict(dict(dict(adapt=.8,hold=0.,lead=[12.,18.]),**json.load(open(f))),**(dict(hold=0.) if n=='c1' else {}))      # c1 was played with every Hold at 0 (670)
+def lev0(n): return {} if n=='who' else lev(n)
 def load(D,arm,S):      # hz: his Hold z; from file.hz, or (an arm without Hold) one drawn for each pitcher
     c,t=load9(D,arm,S); z={}
     for s in S:
         f='%s/%s-%d.hz'%(D,arm,s)
         if os.path.exists(f):
             for l in open(f): p,v=l.split('\t'); z[s,p]=float(v)
+    if any(z.values())==0 and lev0(arm).get('hold') and arm!='c1': sys.exit('Hold is on in %s and 0 for every pitcher'%arm)
     if not any(z.values()): rng=np.random.default_rng(670); z={k:rng.normal() for k in sorted({(y,str(p)) for y,p in zip(c.y,c.p)})}
     for d in (c,t): d['hz']=[z.get((y,str(p)),0.) for y,p in zip(d.y,d.p)]
     return c,t

@@ -3,6 +3,7 @@
 import sys; from emu670 import *; import read668 as R
 D,arm,out=sys.argv[1:4]; S=[int(x) for x in sys.argv[4:]]; l0=lev(arm); B=json.load(open('%s/%s.rows.json'%(D,arm)))
 c,t=load(D,arm,S); t=tries(D,arm,S,l0,t); C={b:c[c.base==b].reset_index(drop=True) for b in (1,2)}; n0={1:'second',2:'third'}; new=json.loads(json.dumps(l0))
+if arm=='c1': new['hold']=.0764
 if arm=='b2': new['lead']=[12.,15.5]; new['hold']=.06; new['adapt']=.6
 E0={b:emu(C[b],l0,b) for b in C}; W0={b:E0[b]['g0']*mult(l0['when'],C[b],b-1) for b in C}; TG={1:{},2:{}}
 for b in C:         # a cell's target, as fit668.py: the emulated tries x MLB's rate over the played one

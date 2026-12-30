@@ -20,3 +20,5 @@ put('ball.js',"const tBall = Math.max(ST.delivery + ms / 1000","const tBall = Ma
 put('ball.js',"const ST = T().STEAL, k = Math.min(i, 1), st = stealStart(inp), tRun = ST.delivery + (pitch","const ST = T().STEAL, k = Math.min(i, 1), st = stealStart(inp), tRun = ST.delivery + stealHold(g) + (pitch")
 put('ball.js',"- stealQuick(B.lead[i] + (ST.run","- stealQuick((ST.lead ? ST.lead[k] : B.lead[i]) + (ST.run")
 put('ball.js',"s0 = Math.min(80, B.lead[i] + st.lead + (ST.run","s0 = Math.min(80, (ST.lead ? ST.lead[k] : B.lead[i]) + st.lead + (ST.run")
+# a game gets only the names listed in tune.js (inputs()): without this line Hold is 0 for everybody (round c1 was played so)
+s=open(r+'tune.js').read(); i=s.index("    aim: 0             // tendency (R2.3m: Zone Intent"); s=s[:i]+"    hold: undefined,   // Hold, a hidden rating: a normal z from his id (B3.ratings, only with STEAL.hold on; state.md 670)\n"+s[i:]; open(r+'tune.js','w').write(s)
