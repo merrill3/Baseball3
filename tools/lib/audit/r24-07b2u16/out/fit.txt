@@ -12,42 +12,34 @@
   runner 50  MLB 1.376 | e2 played 1.209 (0.030), emulated 1.205 | aim 1.376
   runner 75  MLB 3.130 | e2 played 2.681 (0.100), emulated 2.618 | aim 3.130
   runner 90  MLB 4.932 | e2 played 4.959 (0.150), emulated 4.950 | aim 4.932
-e3: green on the curve alone; at each green every other lever stands at the best of its own measure (the level of tries is the bands' to set)
-  green 0.000: curve cost  96.5 (25 50 75 90: 0.57 1.17 2.07 3.28) | bands cost 785.8 (6.4 11.3 15.1 18.1 21.4) | habit 0.744 level 0.152 left 0.454 third 0.480
-  green 0.100: curve cost  62.2 (25 50 75 90: 0.59 1.25 2.27 3.67) | bands cost 501.7 (5.7 11.0 16.0 20.8 27.1) | habit 0.739 level 0.161 left 0.453 third 0.472
-  green 0.200: curve cost  35.6 (25 50 75 90: 0.60 1.31 2.45 4.11) | bands cost 250.2 (5.0 10.5 16.6 23.5 33.8) | habit 0.738 level 0.167 left 0.451 third 0.463
-  green 0.300: curve cost  18.0 (25 50 75 90: 0.59 1.34 2.62 4.50) | bands cost  69.6 (4.3 9.8 16.8 26.0 41.5) | habit 0.735 level 0.169 left 0.450 third 0.452
-  green 0.371: curve cost  10.4 (25 50 75 90: 0.57 1.33 2.71 4.77) | bands cost  10.2 (3.8 9.1 16.6 27.4 47.4) | habit 0.734 level 0.166 left 0.449 third 0.444
-  green 0.450: curve cost   7.9 (25 50 75 90: 0.53 1.29 2.72 5.00) | bands cost  33.5 (3.2 8.1 15.9 28.4 53.8) | habit 0.734 level 0.158 left 0.447 third 0.434
-  green 0.550: curve cost  17.2 (25 50 75 90: 0.45 1.16 2.61 5.14) | bands cost 212.8 (2.5 6.6 14.3 28.3 60.6) | habit 0.736 level 0.140 left 0.446 third 0.420
-  green 0.650: curve cost  49.6 (25 50 75 90: 0.35 0.99 2.37 5.00) | bands cost 532.9 (1.9 5.0 12.0 26.4 64.8) | habit 0.746 level 0.112 left 0.444 third 0.405
-  best green 0.4334
-  turn 1: habit 0.7341 lev2 0.1603 L 0.4476 lev3 0.4362
-  turn 2: habit 0.7338 lev2 0.1604 L 0.4476 lev3 0.4363
+e3: green held (the architect's word, before any row was read); habit, level (second on the bands, third on its total) and the left-hander's share
+  turn 1: habit 0.7534 lev2 0.1681 L 0.4492 lev3 0.4455
+  turn 2: habit 0.7342 lev2 0.1662 L 0.4486 lev3 0.4442
+  turn 3: habit 0.7344 lev2 0.1660 L 0.4486 lev3 0.4441
 e3h: e3, the cost and the left-hander's share of goes only
-  turn 1: leftCost 0.0288 L 0.5297
-  turn 2: leftCost 0.0288 L 0.5291
+  turn 1: leftCost 0.0295 L 0.5320
+  turn 2: leftCost 0.0295 L 0.5317
   emulated         e2       e3      e3h      aim
-  band 0        3.681    3.284    3.226    4.240
-  band 1        8.989    8.305    8.212    8.378
-  band 2       16.535   16.068   15.981   16.739
-  band 3       27.434   28.228   28.272   29.696
-  band 4       47.633   52.445   52.883   48.807
-  runner 10     0.123    0.177    0.173         
-  runner 25     0.483    0.535    0.529    0.498
-  runner 50     1.205    1.303    1.295    1.376
-  runner 75     2.618    2.725    2.724    3.130
-  runner 90     4.950    4.965    4.972    4.932
-  runner never    9.993    9.036    9.144         
+  band 0        3.681    3.752    3.682    4.240
+  band 1        8.989    9.076    8.976    8.378
+  band 2       16.535   16.573   16.488   16.739
+  band 3       27.434   27.400   27.456   29.696
+  band 4       47.633   47.377   47.795   48.807
+  runner 10     0.123    0.199    0.197         
+  runner 25     0.483    0.567    0.562    0.498
+  runner 50     1.205    1.333    1.329    1.376
+  runner 75     2.618    2.708    2.703    3.130
+  runner 90     4.950    4.771    4.781    4.932
+  runner never    9.993    8.282    8.387         
   habit         0.805    0.670    0.670    0.670
   LR            0.791    0.780    0.780    0.780
-  out          21.531   20.579   20.262         
-  gainL        10.621   10.528   10.702         
-  gainR        10.989   10.884   10.884         
-  tries      3123.646 3178.677 3178.698         
-  relsd         2.422    2.425    2.428         
-  dhand        -0.126   -0.131   -0.345         
-  relhand       0.097    0.101    0.270    0.270
-  hold          0.768    0.798    0.810    1.128
-  third       531.218  531.331  531.331  531.218
-  outL-R        0.284    0.213   -1.091         
+  out          21.531   20.425   20.102         
+  gainL        10.621   10.526   10.702         
+  gainR        10.989   10.892   10.892         
+  tries      3123.646 3123.517 3123.430         
+  relsd         2.422    2.422    2.425         
+  dhand        -0.126   -0.128   -0.346         
+  relhand       0.097    0.099    0.270    0.270
+  hold          0.768    0.801    0.802    1.128
+  third       531.218  531.395  531.395  531.218
+  outL-R        0.284    0.231   -1.096         

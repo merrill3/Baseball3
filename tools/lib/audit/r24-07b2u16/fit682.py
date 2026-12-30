@@ -41,12 +41,7 @@ def run(l,LV,turns=10,quiet=False):         # every lever at the best of its own
 def save(l,out):
     rd=lambda x:[rd(y) for y in x] if isinstance(x,(list,tuple)) else {k:rd(y) for k,y in x.items()} if isinstance(x,dict) else round(float(x),4); hd=l.pop('handed'); l=rd(l); l['handed']=hd; b=json.load(open(H9+'/../r24-07b2u15/arms/e2.json'))
     b.update({'CPU.steal.when':l['when'],'CPU.steal.green':l['green'],'CPU.steal.habit':l['habit'],'STEAL.level':l['level'],'STEAL.hold':dict(sd=l['hold'])}); b.update({'STEAL.leftCost':l['leftCost']} if l.get('leftCost') else {}); json.dump(b,open(H9+'/arms/%s.json'%out,'w')); json.dump(l,open(H9+'/arms/l%s.json'%out,'w')); return l
-print('e3: green on the curve alone; at each green every other lever stands at the best of its own measure (the level of tries is the bands\' to set)')
-IN=[x for x in LV if x[0]!='green']; GR=[.0,.1,.2,.3,.371,.45,.55,.65]; cost=lambda r:sum(((r[k]-AIM[k][0])/AIM[k][1])**2 for k in RK); bc=lambda r:sum(((r[k]-AIM[k][0])/AIM[k][1])**2 for k in BK)
-def at(i): l=run(setl(l0,'green',GR[i]),IN,5,True); r=allr(l); return l,r
-Z=par(at,len(GR)); f=[cost(r) for _,r in Z]
-for g,(l,r),v in zip(GR,Z,f): print('  green %.3f: curve cost %5.1f (25 50 75 90: %s) | bands cost %5.1f (%s) | habit %.3f level %.3f left %.3f third %.3f'%(g,v,' '.join('%.2f'%r[k] for k in RK),bc(r),' '.join('%.1f'%r[k] for k in BK),l['habit'],l['level'][0],l['when']['hand'][0][1],l['level'][1]))
-i=int(np.clip(np.argmin(f),1,len(GR)-2)); a=np.polyfit(GR[i-1:i+2],f[i-1:i+2],2); g=float(np.clip(-a[1]/2/a[0],GR[i-1],GR[i+1])) if a[0]>0 else GR[int(np.argmin(f))]; print('  best green %.4f'%g); l3=run(setl(Z[i][0],'green',g),IN,8)
+print("e3: green held (the architect's word, before any row was read); habit, level (second on the bands, third on its total) and the left-hander's share"); l3=run(copy.deepcopy(l0),[x for x in LV if x[0] in ('habit','lev2','L','lev3')])
 l3=save(l3,'e3'); r3=read(l3)
 print('e3h: e3, the cost and the left-hander\'s share of goes only'); lh=run(dict(copy.deepcopy(l3),leftCost=.03),[('leftCost',['relhand'],0.,.12),('L',['LR'],.2,1.4)]); lh=save(lh,'e3h'); rh=read(lh)
 print('  %-10s %8s %8s %8s %8s'%('emulated','e2','e3','e3h','aim')); print('\n'.join('  %-10s %8.3f %8.3f %8.3f %8s'%(k,r0[k],r3[k],rh[k],'%.3f'%AIM[k][0] if k in AIM else '') for k in r0))

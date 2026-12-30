@@ -35,3 +35,7 @@ Not mended by the rule above: tries drawn from the emulator and read by the seas
 `e3`: habit .7338, green .4334, level .1604 and .4363, left .4476 (right .5934 held). `e3h`: leftCost .0288 s, left .5291.
 **The table's own conflict, said before play:** `green` is the lever that sets how tries rise with speed, but its named measure is the curve. On the curve it goes .371 to .433 (the curve's cost 10.4 to about 8, little), and the fastest band goes 47.4 to 52.4 of 1,000 (MLB 48.8 (1.1)), about three errors over. Played as briefed. At .371 the bands cost 10 and hardly any of the curve is lost.
 **Told for it:** the 29-and-up band 50 to 56 played, past two errors in both arms (7 in 10); caught 19.0 to 20.5 (7 in 10).
+## Changed before any row of `e3` or `e3h` was read, on the architect's word
+The arms with `green` .433 were stopped while playing, deleted unread, and are not arms (`out/fit-curve.txt` keeps their paper). **`green` is held at `e2`'s .371**, which its true measure (how tries rise with speed) already pinned; **the curve by runner is read, no lever's aim.** Free: `habit` (its row), `STEAL.level` (second on the bands; third on its total of goes, which a lower habit would cut by 11 of 100), `when.hand` left (.78), and `leftCost` in `e3h` (+.27). Still the one round.
+**So the 22 rows, fitted:** habit and tries left over right. "Tries 50" and "tries 90" are **unfitted** now: 20 unfitted.
+Told for it, in place of the .433 lines: the 29-and-up band within two errors (4 in 5); caught 19.0 to 20.3 (7 in 10); tries 50 between 1.25 and 1.40 (7 in 10).
