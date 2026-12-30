@@ -1,0 +1,28 @@
+MLB: right 56.48, left 55.89, left less right -.59 (.08); at release +.27
+c4 as played (28900 tries): right 56.29, left 56.19, left less right -0.10; at release +0.08 | by season -0.21 +0.13 +0.11 -0.29 -0.36 +0.20 -0.09 -0.22, error 0.08
+emulated: right 56.26, left 56.20, left less right -0.06; at release +0.06
+with the starts handed: right 56.26, left 56.20, left less right -0.06; at release +0.06
+the pitch in the air, s: right 0.4277, left 0.4275
+  hand: left x.5                     left less right -0.064 (moved +0.000) | tries left over right moved x0.50
+  hand: left x2                      left less right -0.064 (moved +0.000) | tries left over right moved x2.00
+  sd 0.06                            left less right -0.144 (moved -0.080) | tries left over right moved x1.00
+  sd 0.11                            left less right -0.124 (moved -0.060) | tries left over right moved x1.00
+  sd 0.25                            left less right -0.052 (moved +0.012) | tries left over right moved x1.00
+  seen 0.05                          left less right -0.121 (moved -0.057) | tries left over right moved x1.00
+  seen 0.95                          left less right -0.050 (moved +0.014) | tries left over right moved x1.00
+  level 0.0261                       left less right -0.092 (moved -0.029) | tries left over right moved x1.00
+  level 0.226                        left less right -0.075 (moved -0.011) | tries left over right moved x1.00
+  after 0.12                         left less right -0.063 (moved +0.000) | tries left over right moved x1.00
+  after 0.3                          left less right -0.075 (moved -0.011) | tries left over right moved x1.00
+  run 0.7                            left less right -0.115 (moved -0.051) | tries left over right moved x1.00
+  run 0.9                            left less right -0.071 (moved -0.007) | tries left over right moved x1.00
+  hold 0                             left less right -0.002 (moved +0.062) | tries left over right moved x1.00
+  hold 0.12                          left less right -0.077 (moved -0.013) | tries left over right moved x1.00
+  adapt 0.1                          left less right -0.081 (moved -0.017) | tries left over right moved x1.00
+  adapt 0.8                          left less right -0.068 (moved -0.004) | tries left over right moved x1.00
+  at 0                               left less right -0.073 (moved -0.009) | tries left over right moved x1.00
+  at 1.2                             left less right -0.069 (moved -0.006) | tries left over right moved x1.00
+  green 0.1                          left less right -0.063 (moved +0.001) | tries left over right moved x1.00
+  green 0.5                          left less right -0.065 (moved -0.001) | tries left over right moved x1.00
+  habit 0.2                          left less right -0.060 (moved +0.003) | tries left over right moved x1.00
+  habit 1                            left less right -0.072 (moved -0.008) | tries left over right moved x1.00

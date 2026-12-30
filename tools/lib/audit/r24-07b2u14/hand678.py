@@ -7,7 +7,7 @@ P=hrows(g.T2,g.d,hh,pid(g),np.ones(len(g))); y=[hrows(q.T2,q.d,np.array(left)[ok
 print('MLB: right 56.48, left 55.89, left less right -.59 (.08); at release +.27'); print('%s as played (%d tries): %s | by season %s, error %.2f'%(arm,len(g),r(P),' '.join('%+.2f'%v for v in y),np.std(y,ddof=1)/len(y)**.5))
 C=['p','v','rk','occ','left']; pk=pid(c)
 def em(l,hd=None):
-    H,A=prep(c) if hd else (None,None); 
+    c.attrs.clear(); H,A=prep(c) if hd else (None,None); 
     if hd: l=dict(l,handed=rates(.602)); e,w,_=both(c,H,A,l); return hrows(e['T2'],e['d'],A.left,pid(A),w)
     c.attrs.pop('K10',None); e=E0.emu(c,l,1); return hrows(e['T2'],e['d'],c.left,pk,e['g0']*mult(l['when'],c,0))
 b=em(l0); print('emulated: '+r(b)); print('with the starts handed: '+r(em(l0,1)))

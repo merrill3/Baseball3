@@ -37781,3 +37781,33 @@ Today, shut and ours in general are read in 675's reading (c): of our balls that
 - **What cancels:** the session's six (0 to 5), and: today's total of outs on low balls (+15.5) against the back door's hits; `adapt` against the missing misplay; errors' total right by second and short over, first, third and the pitcher under.
 - **The clean clock:** each tenth of a second it is wrong moves the misplay's chance by a quarter and its time by .05 s. The outside question on MLB's stop-to-release times stays owed; it sizes the chance, not the form.
 - **Next for the infield: step 7b2f16** (brief `docs/overhaul/r24/07b2f16-adapt-refit.md`; report 679), after the steal's turn. **Dispatched now: step 7b2u14, the steal's rounds 2 and 3 (report 678).** Seeds 687 to 690 stay unplayed.
+
+### 678. Step 7b2u14: the steal, rounds 2 and 3 (a candidate on a scratch copy; no verdict). **Stopped before round 2, as the brief rules: the hand's aim can't be reached with the levers in the patch. MLB's runners are .59 ft nearer second off a left-hander when the catcher has the ball; ours are .10 (.08) nearer. The hand's only lever sets how often they go and moves that by nothing. No candidate season was played, so round 2's rows and levers don't exist yet** (Dec 30, 2026; `claude/r24-07b2u14`; nothing in `js/` or `tools/tests`; seeds 683 to 686 not played; both rounds left; `tools/lib/audit/r24-07b2u14/`, `HANDOFF.md`)
+**What was measured** (`c4` as played, seeds 675 to 682, 28,900 tries; ordinary tries, cut as MLB's list was; `out/hand-c4.txt`)
+| | MLB | `c4` |
+|---|---|---|
+| Feet to go at the catch, off right-handers | 56.48 | 56.29 |
+| off left-handers | 55.89 | 56.19 |
+| **left less right** | **-.59 (.08)** | **-.10 (.08)**; by season -.21 +.13 +.11 -.29 -.36 +.20 -.09 -.22 |
+| Feet off the base at release, left less right | +.27 | +.08 |
+| The pitch in the air, seconds, right and left | not read | .4277, .4275 |
+
+**How far the levers move it** (the emulator on `c4`'s chances, one lever at a time; it reads -.06 where the seasons read -.10)
+- **`CPU.steal.when.hand`, the only lever that knows the hand: 0.000 ft, at half and at double.** It multiplies how often a runner goes after he has judged the try, so it fits tries left over right (.78) and nothing else.
+- The largest moves of the others: `try.sd` .06 -.08; `seen` .05 -.06; `run` .7 -.05. The other seven move it by .03 or less, except `hold` at 0, which moves it the wrong way (+.06). Each has a measure of its own, and even the best of them leaves -.14.
+- The handed starts don't touch it: they aren't ordinary tries.
+
+**The lever that is missing.** MLB's .59 has two parts (676a), and ours has neither:
+1. **The start, .27 ft: the hand in what the runner judges before he goes.** Your guess fits what I read: a cost in seconds off left-handers inside his judged chance, so fewer go and those who go have the better start. Ours judges a left-hander and a right-hander alike. *Whether that alone gives .27 isn't measured.*
+2. **The pitch in the air, .30 ft: a left-hander's pitch arriving later on steal tries.** Ours arrive together. By arithmetic (.30 ft at about 23 ft/s) it is about .013 s. *I didn't measure MLB's flight times.*
+
+**For the architect to rule**
+1. **Add a lever for the start (part 1), or play round 2 with the hand's aim left out** and the hand fitted on tries .78 only? I recommend leaving it out: every other aim stands without it, and caught off left-handers stays a guard that I expect to miss.
+2. Part 2 belongs to pitches, not to the steal; I'd queue it.
+3. A fresh session should play it: a round's read wouldn't fit under my context line.
+
+**Rows, runs, the lead's spread at .435, tries by plate appearance, how a chance is counted, what cancels:** not read; each needs round 2. **New arms:** none, so no new checksum.
+**Told and got.** *Architect's six:* 1 to 6 not scored: nothing was played. *Mine:* 1 right (-.10, inside -.35 to 0; nothing moved it more than .08). 2 to 10 not scored.
+**Chosen after rows were seen:** nothing in an arm. The plan was pushed before any of these numbers; its table is corrected in one place (third's total kept by one factor).
+**Defaults (Claude's):** the hand was checked before the round, not after it; the state table (`when.outs`, `score`) is held, since the brief doesn't list it; the hand's two numbers together carry the level of tries.
+**Checks:** the nine old checksums came back with the levers off (`out/prove.txt`); the patched copy's hashes are 676's; MLB's table of 676 came back exactly from fresh downloads. No request refused; no names printed or saved. The game's own tests weren't run, as nothing in the game changed. `fit678.py` is written and has never been run. **Context at the end:** about 130,000 tokens, my estimate, counted generously.

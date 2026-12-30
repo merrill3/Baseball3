@@ -24,3 +24,6 @@ The 90th less 10th of feet to go, an aim in round 1, is now only read. Judges, n
 5. Never try 8 to 11 of 100, still too few (3 in 5). 6. Bins at -4, -2, 0: all high, one past two errors (1 in 2).
 7. Caught off left-handers still past two errors, 21.5 to 24 (7 in 10). 8. Tries by plate appearance fall to 7.1 to 7.6 of 100 (3 in 5).
 9. Judged rows: none past three, two to four past two (1 in 2). 10. Runs within .03 of `who` (4 in 5).
+## After the hand check (`out/hand-c4.txt`), no season played
+Ours -.10 (.08) for -.59; `when.hand` moves it 0.000, no other lever more than .08. The brief's rule holds: stopped before round 2, the missing lever named in `state.md` 678.
+Correction to the table above: `fit678.py` keeps third's total of goes with one factor on `when.outs` for third, so that row is not wholly held.
