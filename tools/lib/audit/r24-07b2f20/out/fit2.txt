@@ -1,0 +1,4 @@
+score, 12 cells x 3; as it is 1950, no push 480
+ 1 number: {share: 0.2} 310 | {share: 0.15} 315 | {grip: 0.05} 317 | {grip: 0.04} 320 | {grip: 0.06} 331 | {share: 0.1} 355
+ 2 numbers: {rim: 50, fwd: 0.3} 261 | {rim: 53, fwd: 0.3} 261 | {rim: 53, fwd: 0.4} 266 | {rim: 47, fwd: 0.3} 266 | {rim: 50, fwd: 0.4} 267 | {rim: 50, fwd: 0.25} 267
+ shown: null || {"share": 0} || {"share": 0.2} || {"rim": 50, "fwd": 0.3}

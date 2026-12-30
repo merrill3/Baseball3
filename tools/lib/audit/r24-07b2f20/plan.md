@@ -31,3 +31,8 @@ Pick-up feet; untouched end; who under 60 mph; soft chops by man of 1,000 low ba
 6. Third's soft chops fall by less than half the gap: 3 in 5.
 7. The guard holds on all three: 4 in 5.
 8. Infield hits rise by under .15 of 100 balls in play: 3 in 5.
+
+## 5. Chosen on paper, before `t5` was played
+- Push: `share` .2 scores 310, `grip` .05 317 (within 5 of 100: the one with physics), as it is 1,950, no push 480. The best pair (`rim` 50, `fwd` .3) scores 261: 16 of 100 better, under my fifth. **So one number: `grip` .05.**
+- Men, matched on launches under -35 (paper only replays those): catcher `slow` .236. Pitcher: with the push mended his row on paper is 20.5 for MLB's 15.8, past two errors, so he gets his number: `slow` .126, *down* from the .17 to .30 his hard-ball slope gave.
+- `t5b` is `t5` without the two men's numbers.
