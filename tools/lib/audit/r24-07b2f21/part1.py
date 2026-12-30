@@ -1,7 +1,7 @@
 # 7b2f21 (690), part 1: the ball alone, the loss, the men, the spread.   python3 -I -W ignore part1.py [1|2|3|4 ..]
 import os,sys; H=os.path.dirname(os.path.abspath(sys.argv[0])); sys.argv,WANT=[sys.argv[0]],sys.argv[1:] or list('1234'); sys.path.insert(0,H); from part3 import *
 b='bf vi di vo uo lo hi nx nt a8 a12 a16 a20 end z0 z1'.split()
-A=rows('a',66,'ev la L who r t'.split()+b+[k+'n' for k in b]+'w2 r2 w4 r4 w6 r6'.split()+['k%d'%k for k in range(1,13)]+['h%d'%k for k in range(4,10)])
+A=rows('a',66,'ev la L who r t'.split()+b+[k+'n' for k in b]+'w2 r2 w4 r4 w6 r6'.split()+['k%d'%k for k in range(1,13)]+['h%d'%k for k in range(4,10)]+'ov low ov_r top'.split())
 M=m[(m.ev<70)&(m.la<-20)&(m.man>0)].copy(); BA=((-91,-65.5,'-66 up'),(-65.5,-50.5,'-65:-51'),(-50.5,-35.5,'-50:-36'),(-35.5,-20.5,'-35:-21')); SP=((0,40,'<40'),(40,50,'40'),(50,60,'50'),(60,70,'60'))
 CE=[(l,s) for l in BA for s in SP]; cut=lambda d,l,s:d[(d.la>l[0])&(d.la<=l[1])&(d.ev>=s[0])&(d.ev<s[1])]; P=lambda x:' '.join('%.0f'%v for v in np.percentile(x,[10,50,90])); md=lambda d,c:' '.join('%.0f'%d[x].median() for x in c)
 if '1' in WANT:

@@ -1,0 +1,3 @@
+    B=mlball(); B=B[B.h2f.notna()&(B.la<10)&B.on1&(B.outs<2)&B.man.between(3,6)]; print('double plays of 100 low balls the four touched first, man on first, under two out (error): MLB %.1f (%.1f) of %d'%cell(B,'dp'),{y:round(100*q.dp.mean(),1) for y,q in B.groupby('y')})
+                                                                                                                                                                                                           ^^^^
+NameError: name 'cell' is not defined
