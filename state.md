@@ -38755,7 +38755,7 @@ Runs a team-game: 4.280 for `who`'s 4.301, -.021 (.022): no change to see (+.039
 - **Ruled.** (1) `e4` is not ported. The steal in `js/` stays as it is, levers off. (2) **Step 7b2u19, the measuring pass, paper only (report 687):** brief `docs/overhaul/r24/07b2u19-steal-two-misses.md`. It runs after the infield's paper. (3) The owner is told now, short and plain.
 - **Next:** the infield's paper, **step 7b2f19 (report 685), dispatched now.**
 
-### 685. Step 7b2f19: hard balls up the middle, and how far a slow ball goes (paper only; no lever, no verdict). **Up the middle: all three readings pass the rule, but the size is about 1.1, not 1.3, and nearly all of it sits in one strip on the shortstop's side, so I can't say it's the bat rather than the hole. The slow ball: real and large, and only on steep chops. Under -50 degrees ours runs 2 to 6 times too fast at 14 ft, because the ground's push speeds it up at the first bounce. Above -35 degrees there is no such miss. Separately, ours has 1.5 times MLB's balls under 50 mph** (Dec 30, 2026; `claude/r24-07b2f19`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent, `t3e` only; no unplayed seed; `tools/lib/audit/r24-07b2f19/`, told first in `plan.md`)
+### 685. Step 7b2f19: hard balls up the middle, and how far a slow ball goes (paper only; no lever, no verdict). **Up the middle: all three readings pass the rule, but the size is about 1.1, not 1.3, and nearly all of it sits in one strip on the shortstop's side, so I can't say it's the bat rather than the hole. The slow ball: real and large, and only on steep chops. Under -50 degrees ours runs 4 to 6 times too fast at 14 ft for the catcher's play, because the ground's push speeds it up at the first bounce. Above -35 degrees there is no such miss. Separately, ours has 1.5 times MLB's balls under 50 mph** (Dec 30, 2026; `claude/r24-07b2f19`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent, `t3e` only; no unplayed seed; `tools/lib/audit/r24-07b2f19/`, told first in `plan.md`)
 
 *Low balls: launch under 10, no bunts, high parks out. MLB 2024 to 2026: 154,208; ours 199,086. MLB's three years in brackets; errors as (.02).*
 
@@ -38873,6 +38873,6 @@ Runs a team-game: 4.280 for `who`'s 4.301, -.021 (.022): no change to see (+.039
 
 #### Chosen by me, or after rows were seen (Claude's defaults)
 - After: the split by steepness, MLB's untracked balls, the side-by-side strips by batter's side, the reweighting to MLB's cells. Before: everything else, in `plan.md`.
-- The throw is taken at 75 mph; the catcher's first step is answer 23's guess, not a measurement. The 14 ft limit holds with any first step over .3 s or so.
+- The throw is taken at 75 mph; the catcher's first step is answer 23's guess, not a measurement. With a first step as quick as .3 s the limit at 14 ft would be about 10 ft/s, still a third of ours.
 - A second copy step (`copy19.sh`) lets the recorder ask one ball's flight again with the push left out. It isn't a lever; `t3e`'s checksum (`d967b5d0`) is unchanged.
 - **Not done:** nothing in the brief is left. Context: about 90,000 tokens by my estimate, at the brief's line; the harness's count may be higher.
