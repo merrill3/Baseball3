@@ -36969,7 +36969,7 @@ Under 3 degrees holds 77 of 100 balls and 73 of 100 of the miss: it is spread ab
 - **K is 3.** The arms share seeds 675 to 678, so the 20 seasons aren't 20 separate draws of luck; the redrawn games agree.
 - **MLB's own years, each against the other two** (the error made from those two only; made from all three, no year could ever be past two): 2024 three past two, 2025 none, 2026 one, none past three. **All three pass; 2024 is at the limit.** With sampling errors alone 2024 (five past two) and 2026 (one past three) would fail.
 - 🚩 **614's rule** (659a: four past two, none past three) passes a lever that does nothing 83.0 of 100 (662 had 84.0). It is the "none past three" that costs: allowing one past three gives 92.3. Taken as independent, both rules pass a right model about 77 of 100. *Not changed: it is the architect's rule.*
-- **`judge670.sh play|read`** plays the arm and `who`, checks the copy's hashes, writes the seasons' hashes and won't read until they are committed and still match. PROOFLINE
+- **`judge670.sh play|read`** plays the arm and `who`, checks the copy's hashes, writes the seasons' hashes and won't read until they are committed and still match. Proved end to end on 675 to 678: eight seasons played afresh by the script in an empty folder, every hash as before, every row as `read671.py` read it, with Savant's files moved away (614's reader wanted them; mended).
 - **Does the arm meet the rule on the build seeds? `c4`: yes, none past two. `c3` too (one: a foot at the catch, +2.3). That is no verdict:** these are the seeds it was fitted on.
 
 **Part 4: left-handers** (`out/hand671.txt`; Savant's runners' tables by hand, 2024 to 2026). **It isn't who goes, and it isn't the lead or the gain.**
