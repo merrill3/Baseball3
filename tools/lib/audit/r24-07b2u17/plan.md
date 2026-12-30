@@ -32,3 +32,8 @@ The own error of a difference: both arms' errors together, as in 682's table.
 8. Caught off left-handers in `e4h` 18.8 to 21.0 (3 in 5). 9. Gain off left-handers in `e4h` 10.72 to 10.95 (7 in 10).
 10. `e4`: gain off left-handers still past two errors (7 in 10), past three (2 in 5).
 11. By the brief's test `e4h` goes on (3 in 5); the arm is clean, no unfitted row past three and caught within two (1 in 2).
+## After the fit, before any season of either arm (`out/fit.txt`)
+The habit alone, tries not brought back: tries 3,124 to 2,850 a season, caught 21.5 to 21.3 of 100 on paper: **the habit costs hardly any men caught; the level did.** `e4`: right .6611 (from .5934), left .4980 (.4526), third's factor 1.1286. `e4h`: cost .0678 s, left .8260.
+**One thing about `e4h` to see beforehand:** the aim of +.34 on paper (from `e3h`'s shortfall) puts gain off left-handers at 11.11 *if the emulator is right this time*, over MLB's 10.89. The aim was set before the fit and stays. The shorter lead alone turns "at release" to -.07, so the cost is over twice `e3h`'s.
+Told for it: caught of 100 on paper 21.4 and 20.8 (`e2` 21.5, played 20.6): played `e4` 20.0 to 21.0 stands.
+**A code fix, no change of method:** the first run stopped at the search's upper end for the left-hander's share; the bounds were widened (`e4` came out the same).
