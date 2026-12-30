@@ -1,0 +1,6 @@
+no place: all 19 his hits 2 of 1340 his outs 0 ours 0
+all had third middle first: 12.0 19.8 +7.8 | 27.9 32.4 +4.5 | 26.8 17.1 -9.7
+all hits third middle first: 3.8 5.1 +1.3 | 2.2 6.1 +3.9 | 2.7 2.9 +0.2
+70+ had third middle first: 3.1 8.2 +5.1 | 16.1 21.7 +5.7 | 12.1 7.1 -4.9
+70+ hits third middle first: 1.4 2.3 +0.9 | 1.7 4.9 +3.2 | 1.9 1.5 -0.3
+70 up his hits, degrees 10 50 90: off him -17 4 24 | not -22 3 19 | ours -13 -2 10

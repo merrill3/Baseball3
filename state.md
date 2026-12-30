@@ -40179,3 +40179,98 @@ Balls under 90 mph, seconds, 10 50 90 (stop to throw and flight: balls he didn't
 - **What cancels:** going too often with never misjudging (they stack under 90 mph; at 90 up outs at second come out right, 79.0 for 77.9, by two misses); the four too often against the pitcher too seldom; first alone +5.5 and +7.5 under 90 against -9.6 at 90 up.
 - **Ruled.** (1) No lever for the choice yet. **Outside question 29** (`docs/overhaul/r24/gemini/second-or-first.md`): what decides it in MLB, why 4 throws of 100 fail, how often the runner is off with the pitch, the other states. (2) `t6` stays the base. (3) **Meanwhile, by size: the pitcher's balls** (hits 13.2 of 1,000 low balls for 8.7, errors .4 for 1.3, had 70.8 for 66.7: the largest row left by man). **Step 7b2f28, paper (report 697).** Brief `docs/overhaul/r24/07b2f28-the-pitchers-balls.md`. The bounce-and-catcher part follows it.
 - **Next:** step 7b2f28, dispatched now.
+
+### 697. Step 7b2f28: the pitcher's balls (paper only; no lever, no arm). **The surplus is his own misplay: 12.0 of his 14.1 hits are balls he lost time on and would have turned into outs; with no misplay at all he gives up 2.1. A lost throw, too many balls and the scoring of errors can't hold it. Half today's misplay level brings his hits to MLB's 8.7. But one number hides a split MLB has and ours doesn't: at 70 mph and up he fails on 8 to 13 of 100 balls hit steeply down (ours 27 to 36) and on 32 of 100 nearly level ones (ours 5)** (Dec 30, 2026; `claude/r24-07b2f28`; nothing in `js/` or `tools/tests`; `t6` `e4225206`, checksum came back before anything was read; seasons 631 to 634, spent; 687 to 690 and 561 to 566 not played; `tools/lib/audit/r24-07b2f28/`, told first in `plan.md`)
+
+*MLB 2024 to 2026, its years in brackets. Low balls: launch under 10, no bunts, high parks out (MLB 154,210; ours 197,712). Sizes are of 1,000 low balls; errors as (.5) after a difference. Ours is on MLB's mix of speed, launch, batter's side and men on first, nothing he did in the weights. "Had" = ended with it (693's fair ruler).*
+
+🚩 **For you to rule on**
+1. **His misplay's level is about twice too high, and it goes by the wrong thing.** It goes by exit speed alone; MLB's goes strongly by launch at the same speed. Halving it is right in total and wrong by launch (part 3). I'd build it by launch, not as one number.
+2. **Nearly level balls (launch 0 to 10) at 70 mph and up are the other way round:** he gives up 1.5 hits too few of 1,000, and no misplay under today's level mends it. Ours catches 73 of 100 of them in the air. MLB's share caught wasn't counted, so no cause is shown.
+3. **A brief's row changes size with the ruler:** the surplus is +4.5 (.4) on 693's weights and **+5.4 (.4)** by the bat alone. The rest of this report uses the second.
+
+**The known row comes back on `t6`**
+
+| of 1,000 low balls | MLB (years) | ours, 693's weights | ours, by the bat |
+|---|---|---|---|
+| had | 66.7 (67.8 67.1 65.1) | 69.0, +2.3 (1.3) | 69.3, +2.6 (1.2) |
+| hits | 8.7 (8.4 9.3 8.4) | 13.2, +4.5 (.4) | 14.1, **+5.4 (.4)** |
+| errors | 1.3 (1.2 1.4 1.4) | .4, -1.0 (.1) | .3, -1.0 (.1) |
+| outs | 56.6 (58.2 56.4 55.3) | 55.4, -1.2 (1.1) | 54.8, -1.8 (1.0) |
+
+**Part 1. Where the hits are**
+
+| speed | had: MLB, ours | hits: MLB (years), ours, less | hits of 100 had: MLB (years), ours |
+|---|---|---|---|
+| under 50 | 8.1, 9.1 | 1.0 (1.0 1.0 .8), 1.4, +.5 (.1) | 12 (13 12 10), 16 |
+| 50 | 12.7, 10.9 | 1.3 (1.1 1.6 1.3), 1.4, +.1 (.2) | 11 (8 13 10), 13 |
+| 60 | 14.7, 12.3 | 1.5 (1.6 1.5 1.2), 2.6, **+1.1 (.3)** | 10 (11 10 9), 21 |
+| 70 | 10.2, 11.0 | 1.0 (1.0 1.1 1.0), 2.4, **+1.4 (.2)** | 10 (10 10 10), 22 |
+| 80 | 6.9, 9.4 | 1.1 (.9 1.0 1.3), 2.1, **+1.1 (.2)** | 15 (12 16 18), 23 |
+| 90 | 8.3, 10.4 | 1.6 (1.5 1.8 1.5), 2.8, **+1.3 (.2)** | 19 (17 22 17), 27 |
+| 100 up | 5.8, 6.2 | 1.3 (1.3 1.2 1.4), 1.4, +.1 (.1) | 22 (22 20 26), 22 |
+
+| launch | had: MLB, ours | hits: MLB (years), ours, less |
+|---|---|---|
+| under -35 | 32.7, 24.8 | 3.8 (3.6 4.0 3.7), 5.4, +1.6 (.2) |
+| -35 to -15 | 11.9, 16.5 | .7 (.7 .8 .7), 3.6, **+2.8 (.2)** |
+| -15 to 0 | 15.6, 20.9 | 2.3 (2.2 2.4 2.4), 4.8, **+2.4 (.2)** |
+| 0 to 10 | 6.4, 7.1 | 1.9 (1.8 2.2 1.7), .4, **-1.5 (.1)** |
+
+- **What holds it (half or more, past two errors):** 70 mph and up has +3.8 of the 5.4. By launch, -35 to 0 has +5.2. Of the four blocks, 70 up through the middle (7 degrees either way) has **+3.2 (.2)**: 4.9 for MLB's 1.7 (1.5 1.9 1.7). The other three: +.7, +1.0, +.6.
+- **The middle is less sure than the speed.** MLB's place is where the ball was written down, and hits off the pitcher are written wide (-17 to 24 degrees, 10th to 90th; ours -13 to 10). That moves MLB's hits out of the middle. MLB also writes 26.8 of his 66.7 balls toward first for our 17.1. The speed and launch rows don't lean on a place.
+- **New hits, not balls moving:** in the 70-up middle block hits by everyone are +2.6 (.7) against his +3.2. Second and short have 14.9 more balls there than MLB's, with .7 more hits; through is -1.3 (.6).
+
+**Part 2. What kind of hit**
+
+| ours, of 1,000 | hits (seasons) | of 100 |
+|---|---|---|
+| (a) time lost, out without it | **12.0** (12.0 12.0 11.5 12.6) | 85 |
+| (b) off him, nobody can play it | can't happen in the code | 0 |
+| (c) clean, the throw lost | 1.6 (1.9 1.8 1.4 1.4) | 12 |
+| (c) time lost, beaten anyway | .5 (.5 .6 .5 .4) | 3 |
+| (d) nobody there in time | .0 | 0 |
+
+- **MLB's 8.7:** 3.7 (3.4 4.2 3.6) went off him and another man ended with them; 5.0 (4.9 5.1 4.9) carry no deflection. The lists can't split those 5.0 into misplays and lost throws.
+- **By the rule, the kind is (a).** Our (c) and (d) together are 2.1, under MLB's 5.0, so no lost throw is needed. From 70 mph up ours has .1 of them.
+- **The ruler isn't it.** MLB's hits off him that the outfield ended with, which the fair ruler calls through, are .75 (.75 .87 .63): 14 of 100 of the surplus.
+- **A difference in kind, for the build:** a ball our pitcher loses is always his to pick up again. In MLB 7.3 of 1,000 are marked as off him and played by another man (4.5 hits, 2.8 outs, so 39 of 100 are still outs; years 41 34 42). *The outs are read from the words "pitcher to a man to first" with no force or double play: a reading, not a mark.* Ours loses time on 32.0 of 1,000 and still gets 60 of 100. MLB's bobbles that stay his aren't marked, so the two counts can't be compared.
+- **MLB's 1.3 errors:** .58 fielding, .65 throwing. Ours: .33, all wild throws, since `err` is 0.
+
+**Part 3. On paper, the same played balls reweighted**
+
+| of 1,000, less MLB | hits | errors | outs | hits by speed (under 50, 50, .. 100 up) |
+|---|---|---|---|---|
+| as played | +5.4 (.4) | -1.0 | -1.8 (1.0) | +.5 +.1 +1.1 +1.4 +1.1 +1.3 +.1 |
+| **level x .50** (pinned on hits) | .0 | -1.0 | +3.8 (1.0) | +.1 -.3 .0 +.3 .0 +.1 -.3 |
+| seconds 2.1 to 1.22 (pinned on hits) | .0 | -1.0 | +3.6 (1.1) | +.3 -.2 +.4 +.4 .0 -.3 -.7 |
+| `fit22`'s form (at 2.41, fall 2.20) | +.9 (.4) | -1.0 | +2.8 (1.0) | +.1 .0 -.2 +.5 +.4 +.3 -.3 |
+| `err` .048 (MLB's fielding errors) | +4.9 (.4) | -.4 | -1.8 | about as played |
+| `err` .083 (all MLB's errors) | +4.5 (.4) | .0 | -1.8 | about as played |
+| his throw .3 s sooner | +4.6 (.4) | -1.0 | -.9 | from 60 mph as played |
+
+- **Balls he shouldn't have:** given back cell by cell (28 cells), hits go 14.1 to 13.8. Not the surplus.
+- **`fit22`'s form fits badly** (left 50.6 on four rows and two numbers). Hard chops stay at 16.7 of 100 for MLB's 10.6 (10 10 12), hard flat balls fall to 16.5 for 22.9 (21 24 24). The ball's time to him isn't what sorts MLB's misses.
+- **Which would hold it: his misplay's level, at half.** It doesn't pass my own rule cleanly: 100 mph up goes from inside two errors to -.3, just outside. Nothing else comes close.
+- **The cause is measured by the plan's rule:** the count (85 of 100 of the hits, and nearly all from 70 up) and the paper (no misplay leaves 2.1; half brings every speed band to within .3) name the same kind and the same speeds. *What is measured is that the misplay makes the surplus. Why MLB's pitcher misses less on a chop isn't.*
+
+**Chosen after rows were seen:** `after28.py` (the level by launch) and `nan28.py` (balls with no written place; 2 of his 1,340 hits, no row moves).
+
+| hits and errors of 100 had, 70 mph up | MLB (years) | ours | level that would match (x today's) |
+|---|---|---|---|
+| under -35 | 13 (13 10 15) | 36 | .21 |
+| -35 to -15 | 8 (7 9 8) | 27 | .26 |
+| -15 to 0 | 17 (15 18 18) | 25 | .58 |
+| 0 to 10 | 32 (29 34 33) | 5 | none |
+
+Under 70 mph the first three want .51 to .57. With the level at half, hits by launch still read -.1, +1.3 (.1), +.5 (.2), -1.6 (.1).
+
+**What cancels**
+- **Chops against level balls:** +6.8 hits below 0 degrees, -1.5 above. A level pinned on his total sits between them. *A guess, not checked: that is how .868 came to look right, since soft and hard flat balls together read 14.9 for 15.3 and 22.8 for 22.9 today.*
+- **Balls had by launch:** 7.9 too few under -35, 10.5 too many above it; the total shows +2.6.
+- **Outs:** -1.8 today. With the misplay mended they'd be about +3.8, because he has too many balls and too few errors. That part is hidden now.
+
+**Told and got (mine):** 1 right (70 up has 3.8 of 5.4). 2 wrong (the middle has 72 of 100, with the doubt above). 3 right (85 of 100; the rest 2.1). 4 wrong (another man does end with 4.5, but nearly all already count as his; the ruler's part is 14 of 100). 5 right (9 of 100). 6 right (70 and 100 up left out). **Four right, two wrong.**
+**Told and got (the architect's):** 1 right, on written places (70 up through the middle: 3.2 of 5.4, 59 of 100). 2 right (it is (a)). 3 wrong (moving the share to all of MLB's errors holds 18 of 100). *Arithmetic had already said so before any row: `plan.md`.*
+
+**Not done:** MLB's share of level balls caught in the air; part 1 on 693's weights by cell; any check of the paper by a played arm (not allowed here).
