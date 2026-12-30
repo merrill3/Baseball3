@@ -16,7 +16,7 @@ def mlb18():
     m=pd.concat(L,ignore_index=True); m['chop']=m.la<-15; m['kind']=kind(m.ev,m.chop); m.to_pickle(p); return m
 def ours18(a,nset):   # low balls; man: first touched by (1 P .. 6 SS, 7+ outfield, by the glove at 675's share as part1.py's Pballs)
     o=ours17(a); q=[]
-    for s in SEEDS: q.append(np.fromfile('/root/w/s15/%s-%d.f32.p'%(a,s),'f4').reshape(-1,8+2*nset))
-    q=np.concatenate(q); names='side mx my mt px py tn near'.split(); keep=o.index.values; o=o[o.la<9.5]; q=q[o.index.values]
+    for s in SEEDS: q.append(np.fromfile('/root/w/s15/%s-%d.f32.p'%(a,s),'f4').reshape(-1,10+2*nset))
+    q=np.concatenate(q); names='side mx my mt px py tn near end tend'.split(); keep=o.index.values; o=o[o.la<9.5]; q=q[o.index.values]
     for i,n in enumerate(names): o[n]=q[:,i].astype(float)
-    P=q[:,8:]; o=o.reset_index(drop=True); g=(o.past>=0)&(o.who>=6)&o.hit; k=min(1,KNOCKED/(1000*g.sum()/len(o))); o['by']=(o.past==0)&(o.who!=0); o['chop']=o.la<-15.5; o['kind']=kind(o.ev,o.chop); o['pw']=np.where(o.who==0,1.,np.where(o.by,k,0.)); return o,P[:,0::2].astype(int),P[:,1::2],k
+    P=q[:,10:]; o=o.reset_index(drop=True); g=(o.past>=0)&(o.who>=6)&o.hit; k=min(1,KNOCKED/(1000*g.sum()/len(o))); o['by']=(o.past==0)&(o.who!=0); o['chop']=o.la<-15.5; o['kind']=kind(o.ev,o.chop); o['pw']=np.where(o.who==0,1.,np.where(o.by,k,0.)); return o,P[:,0::2].astype(int),P[:,1::2],k
