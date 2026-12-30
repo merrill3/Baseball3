@@ -1,0 +1,32 @@
+tries 8471 (delayed out), mean 22.87 ft off the base at release; chances: off right-handers 306321, left 122854; with a sprint speed 428793
+1. BY THE PITCHER'S HAND, of 1,000 chances (error) | by year | tries, share of the hand's tries
+  ordinary     right  19.888 (0.509) | 20.110 20.626 18.908 | 6092, 94.55 of 100
+  ordinary     left   16.198 (0.363) | 16.333 15.512 16.695 | 1990, 98.13 of 100
+     right over left 1.23 (0.04)
+  big jump     right   0.770 (0.050) | 0.761 0.757 0.793 |  236, 3.66 of 100
+  big jump     left    0.260 (0.062) | 0.383 0.177 0.227 |   32, 1.58 of 100
+     right over left 2.96 (0.73)
+  early break  right   0.375 (0.035) | 0.400 0.418 0.307 |  115, 1.78 of 100
+  early break  left    0.049 (0.020) | 0.077 0.050 0.023 |    6, 0.30 of 100
+     right over left 7.69 (3.22)
+2. BY THE RUNNER'S SPEED, of 1,000 chances (error)
+  all tries    under 26   4.24 (0.41) | 26 to 27   8.38 (0.29) | 27 to 28  16.74 (0.38) | 28 to 29  29.70 (2.03) | 29 and up  48.81 (1.11)
+  ordinary     under 26   3.09 (0.27) | 26 to 27   7.46 (0.29) | 27 to 28  15.81 (0.37) | 28 to 29  28.90 (1.91) | 29 and up  48.05 (1.12)
+  big jump     under 26   0.74 (0.20) | 26 to 27   0.61 (0.08) | 27 to 28   0.69 (0.08) | 28 to 29   0.56 (0.07) | 29 and up   0.49 (0.10)
+  early break  under 26   0.40 (0.08) | 26 to 27   0.31 (0.10) | 27 to 28   0.24 (0.05) | 28 to 29   0.24 (0.09) | 29 and up   0.27 (0.08)
+   the band's chances: 14.4 22.6 26.8 25.7 10.5 of 100
+   by both, all tries of 1,000 chances (error)
+   right under 26 4.18 (0.46) | 26 to 27 8.97 (0.36) | 27 to 28 17.71 (0.46) | 28 to 29 32.30 (2.42) | 29 and up 53.14 (2.06)
+      handed 1.50 (0.25) | 1.16 (0.13) | 1.22 (0.12) | 0.95 (0.18) | 0.93 (0.17)
+   left  under 26 4.41 (0.51) | 26 to 27 6.82 (0.73) | 27 to 28 14.22 (1.14) | 28 to 29 23.63 (1.01) | 29 and up 38.93 (1.68)
+      handed 0.23 (0.22) | 0.30 (0.13) | 0.19 (0.12) | 0.45 (0.12) | 0.36 (0.16)
+   tries of 100 chances by runner (1007 seasons of 162 chances or more; delayed in): 10 0.00 (0.00) | 25 0.48 (0.04) | 50 1.38 (0.10) | 75 3.13 (0.16) | 90 4.93 (0.25) | never 13.60 (1.25)
+3. THE FEET, off the base at release (from the mean)
+  big jump     268 tries: least to most by tens 6.0 6.4 6.7 7.1 7.6 8.1 8.6 9.1 10.1 11.1 12.0 | mean 8.38 sd 1.71 | by year, median 8.1 8.1 8.0
+       off right 8.4 (0.1), left 8.1 (0.3) mean; by speed under 27 / 27 to 28 / 28 and up: 8.5 8.6 7.9; caught 1; held 60 of 100; feet covered to the catch 10 50 90 9.5 10.6 12.1; feet to go 10 50 90 43.4 46.6 49.3
+  early break  121 tries: least to most by tens 12.1 12.9 14.6 14.9 16.1 17.1 18.0 19.1 20.2 22.4 32.8 | mean 17.60 sd 3.88 | by year, median 16.0 17.9 17.3
+       off right 17.7 (0.4), left 15.5 (0.4) mean; by speed under 27 / 27 to 28 / 28 and up: 17.7 17.2 17.8; caught 0; held 96 of 100; feet covered to the catch 10 50 90 10.5 11.4 12.7; feet to go 10 50 90 31.3 36.9 40.8
+4. THE CATCHER HOLDS THE BALL, of 100 tries, by feet past the mean at release (tries)
+  -9 to -4 10 (576) | -4 to -2 11 (1715) | -2 to +0 12 (2595) | +0 to +2 13 (1952) | +2 to +4 21 (891) | +4 to +6 36 (353) | +6 to +8 47 (129) | +8 to +10 62 (84) | +10 to +12 87 (55) | +12 to +14 95 (19) | +14 to +30 96 (101)
+feet to go at the catch: 90th less 10th 8.51 (by year 8.80 8.49 8.24); six feet or more behind 2.99 of 100
+ordinary tries at release: sd 2.45; 5 10 25 50 75 90 95 from their mean -3.9 -3.1 -1.7 -0.1 +1.6 +3.4 +4.4
