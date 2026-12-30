@@ -37001,3 +37001,73 @@ Under 3 degrees holds 77 of 100 balls and 73 of 100 of the miss: it is spread ab
 - **Left-handers (part 4): a known miss with no known cause.** The same runner in the same season is caught 3.3 of 100 (1.1) less often off a left-hander; who goes, speed, lead and gain don't explain it; what is left lies after the release. Ours: 21.4 off left-handers for MLB's 19.1. **Owed outside, after questions 27 and 20.** Nothing built.
 - **What cancels:** `adapt` against `green` (.57 and .40, then .455 and .29, the rows hardly moving: neither is known alone; at R2.5 one is to be pinned by a row of its own); Hold against the go table; our catchers' .10 s against the level.
 - **Told beforehand for the judged seeds (679 to 682):** (1) the verdict is a pass: 7 in 10. (2) 0 to 2 of the 22 rows past two: 7 in 10; the distance at the catch 1 to 2.5 errors short: 3 in 5. (3) The guard rows hold: caught 20.3 to 22.5 of 100 and no fitted row past three: 4 in 5. (4) Runs a team-game against `who` +.01 to +.06: 4 in 5. *A miss is a miss: no fresh seeds, no second reading; the rows are named and it goes to the owner with a plan.*
+
+## 672. Step 7b2u10: the steal's verdict (seeds 679 to 682, played once and read once). **MISS. One of the 22 judged rows is past three errors, where the rule allows none: a foot farther at the catch is worth 5.15 (.44) men caught of 100 in ours and 2.81 (.58) in MLB, +3.2. Three rows are past two, the most the rule allows. 614's 37 rows pass (two past two, none past three). Arm `c4` did not pass; nothing is run again** (Dec 30, 2026)
+**The rule, set before the play (671a):** 22 judged rows, none past three errors and at most 3 past two; 614's 37 rows, at most four past two and at most one past three. **The judged rows miss by the first clause alone.**
+- **Past three (1):** a foot farther at the catch, +3.2.
+- **Past two (3, the same row counted):** a foot farther at the catch +3.2; the 50th runner's tries 1.63 for 1.38, +2.1; what lead and gain explain of habit 3.95 of 100 for 16.57, -2.1.
+
+**The judged rows** (`out/verdict/read.txt`)
+| Row | MLB (error) | Ours (error) | Off, errors | Ours by season, 679 to 682 |
+|---|---|---|---|---|
+| 90th pitcher against the 10th, x | 1.53 (0.15) | 1.52 (0.05) | -0.0 | 1.55 1.48 1.56 1.49 |
+| pitchers' spread in tries against | 0.53 (0.05) | 0.47 (0.01) | -1.1 | 0.49 0.45 0.45 0.49 |
+| a pitcher's lasting foot | -4.02 (0.98) | -3.30 (1.95) | +0.3 | -2.15 3.51 -3.28 -5.68 |
+| gain allowed, a season and the next, r | 0.38 (0.06) | 0.43 (0.05) | +0.6 | 0.49 0.28 0.41 0.50 |
+| gain on tries, right | 10.89 (0.20) | 10.87 (0.05) | -0.1 | 10.79 11.01 10.86 10.84 |
+| gain on tries, left | 10.89 (0.09) | 11.02 (0.06) | +1.2 | 11.03 10.90 11.01 11.12 |
+| tries against, left over right | 0.78 (0.06) | 0.90 (0.02) | +1.9 | 0.89 0.86 0.92 0.93 |
+| caught, catchers fifth 1 | 29.68 (1.16) | 29.80 (0.88) | +0.1 | 29.48 27.22 31.00 29.83 |
+| caught, catchers fifth 2 | 22.75 (1.05) | 25.41 (0.83) | +2.0 | 25.09 24.92 27.89 26.28 |
+| caught, catchers fifth 3 | 22.53 (2.73) | 23.71 (0.81) | +0.4 | 22.42 22.40 24.10 24.96 |
+| caught, catchers fifth 4 | 18.46 (0.97) | 20.34 (0.77) | +1.5 | 20.91 20.42 20.00 22.58 |
+| caught, catchers fifth 5 | 16.09 (0.92) | 15.44 (1.42) | -0.4 | 13.43 18.95 13.18 17.12 |
+| a foot farther at the catch | 2.81 (0.58) | 5.15 (0.44) | **+3.2** past three | 5.23 4.88 4.77 5.74 |
+| distance at the catch, mean | 55.94 (0.24) | 55.60 (0.05) | -1.4 | 55.61 55.61 55.56 55.64 |
+| distance by catcher 10 | 54.83 (0.21) | 54.59 (0.07) | -1.1 | 54.64 54.56 54.47 54.79 |
+| distance by catcher 50 | 55.96 (0.28) | 55.63 (0.05) | -1.2 | 55.66 55.75 55.50 55.63 |
+| distance by catcher 90 | 57.20 (0.40) | 56.68 (0.08) | -1.3 | 56.86 56.68 56.48 56.58 |
+| runners' spread in men caught | 5.61 (1.59) | 5.26 (0.85) | -0.2 | 2.64 4.49 5.85 6.46 |
+| tries 50 | 1.38 (0.10) | 1.63 (0.06) | **+2.1** past two | 1.78 1.49 1.68 1.59 |
+| tries 90 | 4.93 (0.43) | 5.71 (0.33) | +1.4 | 6.13 5.73 6.36 4.86 |
+| habit | 0.67 (0.04) | 0.64 (0.03) | -0.6 | 0.64 0.62 0.72 0.59 |
+| share | 16.57 (5.85) | 3.95 (1.73) | **-2.1** past two | 6.67 2.91 9.46 1.98 |
+
+**The guard rows** (fitted or read, not in the verdict): none past two, none past three.
+| Row | MLB (error) | Ours (error) | Off, errors | Ours by season, 679 to 682 |
+|---|---|---|---|---|
+| caught | 21.38 (0.70) | 22.08 (0.40) | +0.9 | 21.03 21.97 22.47 22.90 |
+| caught, right | 22.11 (1.08) | 23.58 (0.41) | +1.3 | 23.19 22.79 23.90 24.42 |
+| caught, left | 19.07 (1.14) | 21.66 (0.90) | +1.8 | 19.23 23.12 22.04 22.98 |
+| catcher's tenth, distance and speed held | 10.19 (1.31) | 10.79 (0.56) | +0.4 | 10.58 9.76 10.91 12.20 |
+| gain on tries | 10.89 (0.15) | 10.91 (0.03) | +0.1 | 10.87 10.98 10.90 10.91 |
+| slow less fast gain | 1.82 (0.21) | 1.46 (0.06) | -1.6 | 1.40 1.51 1.43 1.65 |
+| out third 1 | 24.25 (2.08) | 26.03 (0.68) | +0.8 | 26.58 24.51 26.44 26.17 |
+| out third 2 | 21.17 (1.71) | 22.50 (0.66) | +0.7 | 21.81 23.00 22.64 23.31 |
+| out third 3 | 18.93 (0.74) | 20.53 (1.06) | +1.2 | 18.04 20.04 21.33 23.05 |
+| tries third 1 | 0.67 (0.08) | 0.86 (0.04) | +2.0 | 0.92 0.83 0.93 0.74 |
+| tries third 2 | 1.81 (0.13) | 2.03 (0.07) | +1.5 | 2.20 1.89 2.17 2.00 |
+| tries third 3 | 3.78 (0.16) | 4.02 (0.10) | +1.3 | 4.22 3.86 4.21 3.85 |
+
+**614's rows, `c4` less `who`:** past two: third base, none out (A4) +2.609, +2.9; double plays with the bases full -3.233, -2.0. None past three. **Runs a team-game: 4.298 against `who` 4.245, +.053 (.063).**
+
+**The proof and the hashes.** Copies as `out/patched.txt` and `out/patched-rec.txt`; `c4` plays `76e3a75d`, all checks passed. The play ended with all eight seasons done, none failed. `out/verdict/hashes.txt` (56 files) was committed and pushed before the read; the read checked the seasons against it. One play, one read; no script was mended; no other seed played.
+
+**Told beforehand (671a), and got**
+| Told | Got | |
+|---|---|---|
+| A pass (7 in 10) | a miss | wrong |
+| 0 to 2 of the 22 past two (7 in 10) | 3 | wrong |
+| The distance at the catch 1 to 2.5 errors short (3 in 5) | mean -1.4 | right |
+| Caught 20.3 to 22.5 of 100, no fitted row past three (4 in 5) | 22.08, none | right |
+| Runs against `who` +.01 to +.06 (4 in 5) | +.053 | right |
+
+**What I suspect (nothing here changes the verdict, and nothing was run to check it)**
+- **The miss looks like a real lean, its size partly luck.** The foot's row was high on every arm read on the build seeds too (671: `c2` 3.8, `c3` 4.6, `c4` 3.9, for 2.8), and all four judged seasons are above MLB's value (4.77 to 5.74). The plain mean of `c4`'s eight seasons as printed, build and judged, is 4.5 with an error near .45: by hand about 2.3 errors high.
+- **The row's own error is smaller here:** .44, where the build seeds gave .79 for the same arm. With .79 the row would sit near +2.4 and the rule would have been met. That is said so the ruling knows how near the line it was; it is no ground for a pass. I did not look into why the error differs (the brief keeps the readers' code closed).
+- **The other two rows past two lean the same way on the build seeds:** the 50th runner's tries +1.5, the share -1.7. These are the same faults seen again, not new ones.
+- **Left over right moved toward the line:** +1.9, was +1.0 (.90 for .78). It goes with 671's known miss on left-handers, but no cause is shown.
+
+**Decisions of mine (Claude's defaults):** none on the game; the eight-season mean above is arithmetic on printed numbers.
+**Not done, by the brief:** nothing built, fitted or changed; nothing in `js/` or `tools/tests`, so the game's own tests were not run beyond the arm's proof; `docs/plan.md` and `DESIGN.md` untouched.
+**Next, the architect's:** by 671a a miss means no fresh seeds and no second reading; the rows are named and it goes to the owner with a plan. **Context at the end:** about 80,000 tokens, my estimate. Branch `claude/r24-07b2u10`.
