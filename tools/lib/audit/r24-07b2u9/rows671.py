@@ -1,7 +1,12 @@
 # 7b2u9: the judged rows by one code for both sides, for any set of years, seasons or redrawn games. mlb(ys) reads Savant's tables (names outside the repository); ours(T) a dict of tables made by season(). Used by mlb671.py, null671.py, judge671.py.
 import sys,os,json,pickle; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../r24-07b2u8',H+'/../r24-07b2u6']
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
-import emu670 as E0; from emu670 import *; import read668 as R; from read668 import catch,slow,ols; from lib661 import wcorr,noise; import lib662 as L6; H=os.path.dirname(os.path.abspath(__file__))
+import pandas as _pd; _rc=_pd.read_csv
+_pd.read_csv=lambda f,*a,**k: _pd.DataFrame(dict(player_id=[],sprint_speed=[])) if str(f).startswith('/root/w/sprint-') and not os.path.exists(f) else _rc(f,*a,**k)      # ours alone needs none of Savant's files
+import emu670 as E0; from emu670 import *; _lev=E0.lev
+def lev(n): f='%s/arms/l%s.json'%(os.path.dirname(os.path.abspath(__file__)),n); return dict(dict(adapt=.8,hold=0.,lead=[12.,18.],path=90.,at=1.),**json.load(open(f))) if os.path.exists(f) else _lev(n)      # this folder's arms first
+E0.lev=lev
+import read668 as R; from read668 import catch,slow,ols; from lib661 import wcorr,noise; import lib662 as L6; H=os.path.dirname(os.path.abspath(__file__))
 JUDGED=['90th pitcher against the 10th, x','pitchers\' spread in tries against','a pitcher\'s lasting foot','gain allowed, a season and the next, r','gain on tries, right','gain on tries, left','tries against, left over right']+['caught, catchers fifth %d'%i for i in range(1,6)]+['a foot farther at the catch','distance at the catch, mean','  distance by catcher 10','  distance by catcher 50','  distance by catcher 90','runners\' spread in men caught','tries 50','tries 90','habit','share']
 FIT=['caught','caught, right','caught, left',"catcher's tenth, distance and speed held",'gain on tries','slow less fast gain','out third 1','out third 2','out third 3','tries third 1','tries third 2','tries third 3','lasting gain, sd']
 DIST=[k for k in JUDGED if 'distance' in k]; GAIN=JUDGED[4:6]
