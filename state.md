@@ -37294,3 +37294,155 @@ Under 3 degrees holds 77 of 100 balls and 73 of 100 of the miss: it is spread ab
 - **Chosen after rows were seen (the session's, accepted as such):** (a) over the gap in its own rule; the 10, 8 and 6 ft cuts; the paper shape's 20%. None is an input.
 - **The whole spread:** MLB's feet off the base at release 18.5 19.3 20.7 22.3 24.2 26.5 28.5 (5th to 95th), ours 16.9 18.1 20.2 22.8 25.5 28.0 29.6; tails +9.7 in MLB (0 is a normal curve), 0 in ours.
 - **Next, one session at a time:** step 7b2f14, the ground ball's floor and race (report 675), while I read the runaways. Then the steal: who goes, and the jump's shape if the measure names its cause; the rule; the judged play the owner allowed.
+
+## 675. Step 7b2f14: the infield's floor and its race, ours beside MLB's (a measure step). **What ours lacks for certain is the race: on hard balls that aren't chops a fast runner gets 3 to 5 more hits of 100 than a slow one in MLB, and .1 to .2 in ours. The floor isn't short in today's game, because the back door's balls fill it (slow runners 8.5 8.5 7.4 of 100 for MLB's 5.9 7.8 8.6). With the door shut it is short by 2.0 3.6 5.0, or by .4 .7 1.1, or not at all, by how many of the balls that get by a glove count as touched. By who ended with the ball, which has no such doubt, the shut game is 20.3 hits of 1,000 low balls short, about 2 to 3 of 100 the infield ends with at every exit speed** (Dec 30, 2026; `claude/r24-07b2f14`; nothing in `js/`; no candidate, no new seeds; `tools/lib/audit/r24-07b2f14/`, told first in `plan.md`)
+*Low balls: launch under 10 degrees, no bunts, the high parks out. MLB 154,172 (`r24arch/out/test27.txt`, not fetched again); ours 197,001 (today's game, `hb3`) and 197,080 (the door shut, `shut`: a part, not a candidate), seasons 631 to 634. Rows are of 100 balls first touched by an infielder, as they fall, ours less MLB, error in brackets, unless said. MLB's errors are the count's own, without games or years.*
+
+**🚩 One doubt runs through part 1.** MLB's table goes by the first man to touch the ball. Of its 71 hits of 1,000 low balls, 9.7 were knocked on and ended with an outfielder. Ours has 18.2 hits "by the glove" and doesn't say if he touched them. So three readings: **(a)** none touched (the main one, set beforehand); **(b)** all touched; **(c)** 53 of 100 touched, which gives MLB's 9.7 (added after rows were seen).
+
+### 1. Ours on MLB's table
+**Not a chop, by exit speed and runner**
+
+| Mph | Slow: MLB | Today | Shut | Fast: MLB | Today | Shut | Race: MLB | Today, less MLB | Shut, less MLB |
+|---|---|---|---|---|---|---|---|---|---|
+| Under 75 | 4.5 | 6.1, +1.6 (.8) | 4.5, .0 (.7) | 8.4 | 7.7 | 6.3 | 3.9 | 1.6, -2.3 (1.1) | -2.1 (1.0) |
+| 75 | 5.6 | 7.2, +1.6 (.8) | 3.9, -1.7 (.7) | 10.3 | 8.0 | 4.8 | 4.7 | .8, -3.9 (1.1) | -3.8 (1.0) |
+| 85 | 5.9 | 8.5, +2.6 (.7) | 3.9, -2.0 (.5) | 10.9 | 8.7 | 4.8 | 5.0 | .2, **-4.8 (.9)** | -4.1 (.8) |
+| 95 | 7.8 | 8.5, +.7 (.6) | 4.2, -3.6 (.5) | 10.9 | 8.6 | 4.6 | 3.1 | .1, **-3.0 (.8)** | -2.8 (.7) |
+| 105 up | 8.6 | 7.4, -1.2 (1.1) | 3.6, -5.0 (1.0) | 12.8 | 7.5 | 3.7 | 4.2 | .1, **-4.1 (1.5)** | -4.1 (1.4) |
+
+- **The race's gap hardly moves with the reading** (-2.1 to -5.3 in all of them); the floor's does. Shut, slow runners, 85 95 105: (a) -2.0 -3.6 -5.0; (b) +.9 +1.7 +2.2; (c) -.4 -.7 -1.1 (errors .5 to 1.2).
+- **All low balls:** hits 8.8 MLB, 7.8 today (-1.0 (.1); by season -.9 -1.1 -1.0 -1.0), 5.3 shut. Of 1,000 low balls 71.0, 63.2, 42.0. Errors 2.1 and 2.1.
+- **By exit speed, all launches, today** (under 75, 75 85 95 105 up): -1.0 -1.6 -.3 -.6 -2.4 (.2 to .4). Shut: -1.5 -3.6 -3.6 -4.5 -5.5.
+- **Runners, slow middle fast of 100 balls** (not a chop): MLB 17.2 61.9 20.9, ours 12.3 65.4 22.3. Our runners' ft/s 25.9 27.7 29.1 (10th 50th 90th).
+
+**By launch**
+
+| | Hard: MLB, today, shut | Soft: MLB, today, shut |
+|---|---|---|
+| Chop | 5.7, 5.2 (-.5 (.2)), 3.1 | **11.7, 8.9 (-2.8 (.2)), 8.7** |
+| Down | 7.4, 8.6 (+1.2 (.3)), 4.0 | 4.9, 5.3 (+.4 (.3)), 3.8 |
+| Flat | 9.0, 8.0 (-1.0 (.2)), 3.7 | 7.4, 7.5 (+.1 (.4)), 4.6 |
+| Liner | **12.8, 8.1 (-4.7 (.4)), 5.9** | 10.3, 11.5 (+1.2 (.6)), 8.3 |
+
+Hard liners are 17.0 in reading (b): there the doubt is the whole gap.
+
+**By the man**
+
+| | Hard, not a chop: MLB | Today | Shut | Slow runners: MLB | Today | Shut |
+|---|---|---|---|---|---|---|
+| Pitcher | 25.9 | **6.0, -19.9 (1.0)** | 5.7 | 20.4 | 7.6, -12.8 (2.5) | 7.5 |
+| First | 6.9 | 8.5, +1.6 (.4) | 4.6 | 6.1 | 10.0, +3.9 (1.1) | 4.9 |
+| Second | 6.7 | 6.7, .0 (.3) | 3.1 | 4.9 | 7.0, +2.1 (.6) | 2.7 |
+| Third | 9.8 | 11.1, +1.3 (.4) | 4.7 | 7.9 | 11.4, +3.5 (1.1) | 4.8 |
+| Short | 9.5 | 8.3, -1.2 (.3) | 4.7 | 7.8 | 7.5, -.3 (.7) | 4.0 |
+
+- **Soft chops:** third 20.4 MLB, 15.2 today, -5.2 (.5); short 11.0, 11.6, +.6 (.6). First -2.5 (.3), second -1.5 (.5).
+- **The pitcher under 85 mph:** 10.9, 6.0, -4.9 (.4). In (b) his hard balls are 14.5: still 11.4 short.
+- **Third makes too few errors on hard balls:** 2.4 for 3.7 (.2). Second makes too many, 2.0 for 1.4 (.1).
+
+**Where today's gap is, of 1,000 low balls** (rate only, reading (a), -8.0 (.8) in all): soft chops -5.4 (third -2.9, the rest mostly the pitcher and first), hard liners -2.7, hard flat -1.4, hard chops -.6, hard down +1.5. By man: the pitcher -5.4, short -1.6, third -1.2, second +.5, first +.1.
+
+**First touch against who ended with it, hits of 1,000 low balls:** MLB 71.0 and 61.3. Today 63.2 in (a), 81.4 in (b), and 63.2 ended with (62.1 on MLB's mix). Shut 42.0, 60.5 and 42.0. **So if every ball by the glove counts as touched, ours has twice MLB's balls knocked on.**
+
+### 2. What makes a hit in ours
+
+| Of 1,000 low balls | Today | Of 100 hits | Shut | Today by season |
+|---|---|---|---|---|
+| The back door | 24.0 | 38 | 2.7 | 24.7 22.7 24.4 24.0 |
+| Race lost at first after a clean pickup | 25.8 | 41 | 25.9 | 25.4 26.1 25.3 26.3 |
+| Knocked down (`BALL.quick`) | 11.5 | 18 | 11.8 | 11.2 11.5 11.8 11.3 |
+| Tried another base, nobody out | 1.9 | 3 | 1.7 | 2.4 1.9 1.9 1.6 |
+
+Errors 17.2: fumbles 11.7, wild throws 5.5.
+
+- **The race is a soft-ball play:** 18.9 of the 25.8 are under 85 mph. The runner beats the ball by -.07 .19 .69 s (10th 50th 90th); 4.7 of the 25.8 are close ones given to a runner who was behind. All plays at first: he is out by .30 1.00 1.69 s.
+- **From the code: a knock-down is a hit whoever runs.** `knocked` gives the single without looking at the runner, a fumble is an error the same way, and a ball by the glove goes to whoever is behind. A pickup is either clean or lost: *there is no slow pickup.* So the only place his legs count is a race after a clean one.
+- **On hard balls that race is nearly always over:** the margin at first (1st 5th 10th 50th) is third .0 .4 .7 1.2 s, short -.4 .2 .5 1.1, second -.1 .5 .9 1.5, first .3 .5 .6 .9, the pitcher 1.7 1.9 2.0 2.3.
+
+| Got there | Plays to first | Stop to release, s | Lost on it (medians) | Race hits of 100 |
+|---|---|---|---|---|
+| Set (under 8 ft) | 18.7 of 100 | .54 .70 .87 | hands .73 | .00 |
+| On the run | 76.3 | .63 .83 1.09 | run .16, hands .66 | 3.1 (hard .2, soft 5.7) |
+| Dive | 5.0 | 1.19 1.38 1.61 | getting up .60, run .11, hands .66 | 25.2 |
+
+| Throw, ft | Plays | Flight, s | Race hits of 100 |
+|---|---|---|---|
+| Under 60 | 18.6 of 100 | .31 .47 .61 | .7 |
+| 60 to 90 | 22.9 | .65 .75 .89 | 2.1 |
+| 90 to 110 | 16.5 | .90 .99 1.07 | 7.5 |
+| 110 to 130 | 29.9 | 1.07 1.17 1.27 | 3.7 |
+| 130 to 150 | 11.5 | 1.25 1.33 1.44 | 3.7 |
+| 150 up | .6 | 1.47 1.55 1.67 | 59.9 |
+
+- 🚩 **Slow runner, hard ball, not a chop, reached standing (2,401 balls): yes, but only knock-downs, 4.8 of 100. After a clean pickup never: 0 of 2,239** (the closest 1 in 100 is still out by .86 s). On the run 1.0 of 100 knocked down and no race lost; on a dive 14 of 100 of the clean ones.
+- **By the glove, and knocked down, of 100 balls he could have:** 85 mph 3.1 and 1.2; 95 mph 4.9 and 2.1; 105 up 7.8 and 2.9.
+
+### 3. The size of what is missing (paper; nothing fitted)
+**By who ended with it, of 1,000 low balls** (667's rows on MLB's mix, moved by shut less today as they fall)
+
+| Mph | Today: out, hit, through | Shut: out, hit, through | Shut, hits short of 100 the infield ends with |
+|---|---|---|---|
+| Under 75 | +4.9 -2.4 -2.5 | +4.9 -3.7 -1.2 | 1.8 |
+| 75 | +3.9 -1.5 -2.3 | +3.5 -4.7 +1.3 | 3.2 |
+| 85 | +3.9 +1.5 -5.3 | +4.0 -5.2 +1.3 | 2.8 |
+| 95 | +2.2 +3.1 -5.3 | +2.5 -5.2 +2.7 | 2.6 |
+| 105 up | +.5 +.2 -.6 | +.8 -1.5 +.8 | 2.7 |
+| **All** | +15.5 +.8 -16.2 | **+16.3 (1.8) -20.3 (.9) +4.1 (1.6)** | 2.6 |
+
+- **With the door shut the balls through come right within 4.1, and what remains is one swap: about 16 outs of 1,000 that should be hits, and 4 balls through.** Its size barely rises with exit speed.
+
+**Floor and race, not a chop, of 1,000 low balls** (floor: the slow runners' gap laid on everyone; above it: the rest of everyone's gap)
+
+| | Floor | Above it |
+|---|---|---|
+| Today (a), (b), (c) | +6.4, +19.9, +13.7 | -8.4, -7.4, -7.8 |
+| Shut (a), (b), (c) | **-11.7, +5.4, -2.5** | **-7.4, -8.5, -8.0** |
+
+- **Chops, all runners, shut:** soft -5.7 to -5.9 (third -3.0), hard -2.4 to -3.2.
+- **The two rulers meet at (c):** -10.5 not chops, -8.6 chops, -19.1 in all, beside -20.3 above. (a) gives -28, (b) -11. *That favors (c) but doesn't prove it: (c) was set to MLB's own 9.7.*
+- **What a floor would have to add, shut, hits of 100 hard balls that aren't chops:**
+
+| | 85 | 95 | 105 up | Pitcher | First | Second | Third | Short |
+|---|---|---|---|---|---|---|---|---|
+| (a) | 2.0 | 3.6 | 5.0 | 12.9 | 1.2 | 2.2 | 3.1 | 3.8 |
+| (c) | .4 | .7 | 1.1 | 6.0 | none (-3.6) | .6 | none (-.5) | 2.6 |
+| Our throw, median ft | | | | 64 | 31 | 78 | 131 | 121 |
+
+- **By the throw's length:** in (a) it rises with the throw, the pitcher apart; in (c) it doesn't. 🚩 MLB's own floor doesn't rise with it cleanly either: first (6.1, the shortest throw) is over second (4.9). So 673b's "the floor goes with the throw's length" rests on third and short against the other two.
+- **What it would do:** each hit added on a ball he holds takes one out and no ball through. A floor alone of (a)'s size on these balls takes 10.3 outs of 1,000; of (c)'s, 2.2. Neither gives the race: that needs hits that come more often to fast runners, about 8 of 1,000 on balls that aren't chops. **The whole swap, 20.3, would leave outs at -4.0 and through at +4.1.**
+- *A guess, not measured:* a pickup that costs time instead of the ball would give a floor and a race at once, since most of our hard plays have .5 to 1.5 s to spare.
+
+### What cancels
+1. **Today's slow runners at MLB's floor:** the door's balls (4.7 of 100 there) stand in for what is short, and for fast runners they hide less than they should.
+2. **All hits right (+.8 on MLB's mix):** the door's 24 against 23 too few others.
+3. **Today by man:** first, second and third over on hard balls, against the pitcher and soft chops at third.
+4. **Hard balls down +1.2 against liners -4.7:** partly the reading (a).
+5. **Knock-downs and balls by the glove trade with each other** by one lever (`past` .66), so the doubt about touches is also a doubt about how many he keeps in front of him.
+
+### Told and got
+| Architect | |
+|---|---|
+| 1. Slow, hard, not a chop, under 3 | **No:** 8.5 8.5 7.4 with the door; 3.5 4.0 3.9 without its balls |
+| 2. Race within 2 of MLB's | **No:** 3.0 to 4.8 short |
+| 3. Soft chops at third under 14 | **No, by 1.2:** 15.2; short of MLB by 5.2 |
+| 4. Shut: through up 12 to 20, other hits up under 4 | **Half:** +20.3 (by season 16.9 18.2 22.8 23.4); hits +.2 |
+| 5. The pitcher under 15 | **Yes:** 6.0 (14.5 in (b)) |
+
+His 1 has its own overturn: "if ours is at MLB's floor already, the missing play is in the race". Today it is, by the wrong balls. Shut, it depends on the reading.
+
+**Mine:** (1) wrong: over 5 with the door, over 3 without, and dives are in it. (2) Wrong: our floor without the door is flat by speed. (3) Without the door under 1: right; with it 1 to 3: wrong (.1 to .2). (4) Wrong: under 75 mph the race is short too. (5) Right: 0 of 2,239. (6) Third under 14: wrong; short within 3: right. (7) Pitcher under 10: right. (8) Half: through +20.3 for 14 to 20, hits right. (9) Wrong: 10.3 in (a), not 15 to 25.
+
+### Chosen after rows were seen
+- Reading (c); all of `part3.py`'s form, with the "who ended with it" table (its 667 rows were already printed).
+- Part 2's rule for how he got there was mended before its first output was read: his own feet once he makes a play, not the first man's.
+
+### Not measured
+- How many of our balls by the glove would be touched. MLB's list can show it only through its 9.7.
+- MLB's side by season or by games; its floor by man and speed together; soft chops by runner (test27 doesn't print them).
+- MLB's seconds from stop to release: nothing here says our clock is right.
+- 667 counts 22.6 errors of 1,000 in MLB and test27 about 17: 667 adds fielder's choices with everyone safe.
+
+**Checks:** the replay gives 667's 197,001 low balls and its door of 24.0; with the levers of `hbfw2` the copy plays `39096a04`, all checks passed. Nothing in `js/` or `tools/tests` changed, so the game's own tests weren't run. Nothing was fetched. No names printed or saved.
+**Claude's defaults:** set is under 8 ft (the game's `onRunFree`); ours as they fall in part 1, with the share of balls told apart from the rate.
+**Context at the end:** about 125,000 tokens, my estimate, counted generously. All three parts are done.

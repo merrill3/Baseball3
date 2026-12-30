@@ -1,7 +1,7 @@
 # 7b2f14 (675), part 2: what makes a hit in ours once an infielder has reached it.   python3 -I -W ignore part2.py ARM
 import sys; sys.path.insert(0,'.'); exec(open('read14.py').read()); A=sys.argv[1]; o=ours(A); N=len(o); T=1000/N
 i=o.man>0; h=o.hit&i; race=h&(o.k==2)&(o.b==1); oth=h&(o.k==2)&(o.b!=1); K={'door':h&o.door,'knocked down':h&o.knock,'race lost at first':race,'try at another base failed':oth}; rest=h&~o.door&~o.knock&(o.k!=2)
-gd=np.where(o.g==1,o.up-o.T0>.01,o.dive==1); gf=np.where(o.g==1,o.feet,o.stran); got=np.where(gd,'dive',np.where(gf<8,'set','run'))   # his own once he makes a play; else the first man able to stop it; o['got']=got
+gd=np.where(o.g==1,o.up-o.T0>.01,o.dive==1); gf=np.where(o.g==1,o.feet,o.stran); got=np.where(gd,'dive',np.where(gf<8,'set','run')); o['got']=got   # his own once he makes a play; else the first man able to stop it
 print('%s: infield hits %.2f of 1,000 low balls: '%(A,h.sum()*T)+'; '.join('%s %.2f (%.0f of 100)'%(k,v.sum()*T,100*v.sum()/h.sum()) for k,v in K.items())+'; none of these %d'%rest.sum())
 print('  by season, of 1,000: '+'; '.join('%s %s'%(k,' '.join('%.1f'%(1000*v[o.s==s].mean()) for s in SEEDS)) for k,v in K.items()))
 e=o.err&i; f=e&(o.g==0)&(o.k==3); w=e&(o.g==1)&(o.k==3); print('errors %.2f: fumble %.2f, wild throw %.2f, other (a dropped liner, a relay) %.2f'%(e.sum()*T,f.sum()*T,w.sum()*T,(e&~f&~w).sum()*T))

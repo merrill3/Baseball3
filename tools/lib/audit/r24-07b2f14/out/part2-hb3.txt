@@ -1,0 +1,52 @@
+hb3: infield hits 63.16 of 1,000 low balls: door 23.97 (38 of 100); knocked down 11.46 (18 of 100); race lost at first 25.78 (41 of 100); try at another base failed 1.94 (3 of 100); none of these 0
+  by season, of 1,000: door 24.7 22.7 24.4 24.0; knocked down 11.2 11.5 11.8 11.3; race lost at first 25.4 26.1 25.3 26.3; try at another base failed 2.4 1.9 1.9 1.6
+errors 17.16: fumble 11.66, wild throw 5.47, other (a dropped liner, a relay) 0.04
+knocked down in the air (no stop on the ground) 1.41; on a dive 0.49
+
+the race at first after a clean pickup, throws and carries to first: seconds the runner had (runner less ball: + is an out), 10 50 90
+  all           599.5 of 1,000 | 0.30 1.00 1.69
+  hits           25.8 of 1,000 | -0.69 -0.19 0.07
+  hits, soft     18.9 of 1,000 | -0.68 -0.18 0.08
+  hits, hard      6.9 of 1,000 | -0.74 -0.24 0.04
+  hits by the runner's lead: behind (a close one given) 4.67; 0 to .1 4.10; .1 to .3 7.66; .3 to .6 5.84; .6 up 3.51
+  hits by who and how he got there, of 1,000: pitcher set 0.00 run 0.70 dive 0.00; catcher set 0.00 run 0.02 dive 0.00; first set 0.01 run 0.36 dive 0.04; second set 0.00 run 1.82 dive 2.63; third set 0.00 run 9.52 dive 1.13; short set 0.00 run 4.57 dive 4.97
+
+from the stop to the release to first, by how he got there: share of plays | seconds | of it: getting up, lost on the run, hands, hurry for the runner (medians) | feet he ran | hits of 100, the race alone
+  set   all    18.7 of 100 | 0.54 0.70 0.87 | up 0.00 run 0.00 hands 0.73 hurry +0.01 | 0.00 4.68 7.44 | 0.00
+  set   hard   13.9 of 100 | 0.53 0.68 0.86 | up 0.00 run 0.00 hands 0.69 hurry +0.01 | 0.00 5.29 7.52 | 0.00
+  set   soft    4.9 of 100 | 0.60 0.74 0.90 | up 0.00 run 0.00 hands 0.75 hurry +0.01 | 0.00 1.40 6.96 | 0.00
+  run   all    76.3 of 100 | 0.63 0.83 1.09 | up 0.00 run 0.16 hands 0.66 hurry +0.01 | 10.01 17.74 29.88 | 3.06
+  run   hard   37.6 of 100 | 0.59 0.76 0.97 | up 0.00 run 0.10 hands 0.65 hurry +0.01 | 9.21 14.26 22.61 | 0.18
+  run   soft   38.6 of 100 | 0.70 0.91 1.16 | up 0.00 run 0.23 hands 0.68 hurry +0.01 | 12.64 22.13 33.58 | 5.67
+  dive  all     5.0 of 100 | 1.19 1.38 1.61 | up 0.60 run 0.11 hands 0.66 hurry +0.01 | 7.49 14.58 26.73 | 25.17
+  dive  hard    4.4 of 100 | 1.19 1.36 1.58 | up 0.60 run 0.10 hands 0.66 hurry +0.01 | 7.28 14.01 24.39 | 21.02
+  dive  soft    0.6 of 100 | 1.28 1.49 1.77 | up 0.60 run 0.23 hands 0.66 hurry +0.01 | 10.76 21.90 36.29 | 53.73
+the throw to first by its length: plays | feet | seconds of flight | waits for the man covering, of 100 | margin | race hits of 100
+    0- 60  18.6 of 100 | 25.24 42.30 57.84 | 0.31 0.47 0.61 | 50.3 | 0.57 1.07 1.78 | 0.65
+   60- 90  22.9 of 100 | 62.50 72.64 86.45 | 0.65 0.75 0.89 | 7.2 | 0.50 1.36 2.13 | 2.14
+   90-110  16.5 of 100 | 92.48 101.50 108.49 | 0.90 0.99 1.07 | 0.0 | 0.08 0.74 1.43 | 7.50
+  110-130  29.9 of 100 | 112.52 120.56 127.90 | 1.07 1.17 1.27 | 0.0 | 0.30 0.89 1.35 | 3.70
+  130-150  11.5 of 100 | 130.88 135.11 143.31 | 1.25 1.33 1.44 | 0.0 | 0.27 0.87 1.31 | 3.73
+  150-400   0.6 of 100 | 150.61 154.01 160.18 | 1.47 1.55 1.67 | 0.0 | -0.92 -0.19 0.57 | 59.90
+
+by the man, hard, not a chop: throw's feet; margin at first 1 5 10 50 90; hits of 100 knocked, race, door
+  pitcher 53.61 64.28 74.30 | 1.69 1.85 1.95 2.29 2.52 | 5.98 0.00 0.00
+  first   24.45 30.97 40.97 | 0.32 0.49 0.57 0.94 1.39 | 4.02 0.04 4.48
+  second  59.61 77.89 99.07 | -0.11 0.49 0.87 1.47 1.80 | 1.27 1.05 4.29
+  third   119.57 131.26 143.11 | -0.01 0.42 0.69 1.21 1.51 | 3.66 0.82 6.61
+  short   102.78 121.59 136.72 | -0.39 0.15 0.53 1.08 1.40 | 1.30 2.78 4.02
+
+SLOW RUNNER, HARD, NOT A CHOP: 8221 balls
+  got there set   2401 balls: knocked down 115 (4.79 of 100); picked up cleanly, a play made 2239, hits 0 (race 0, another base 0), 0.000 of 100; margin at first 1 5 10 50: 0.86 1.08 1.20 1.56; fumbles and wild throws 1.96 of 100
+  got there run   4111 balls: knocked down 40 (0.97 of 100); picked up cleanly, a play made 3975, hits 4 (race 0, another base 4), 0.101 of 100; margin at first 1 5 10 50: 0.61 0.83 0.93 1.30; fumbles and wild throws 2.34 of 100
+  got there dive   673 balls: knocked down 16 (2.38 of 100); picked up cleanly, a play made 627, hits 87 (race 79, another base 8), 13.876 of 100; margin at first 1 5 10 50: -0.53 -0.25 -0.08 0.55; fumbles and wild throws 4.46 of 100
+  door 384 (4.67 of 100); caught on the fly 615
+
+lost with a glove on it, by exit speed, of 100 balls an infielder had or that got by him (reading b): got by, knocked down; seconds from the bat 10 50 90
+    0- 75 1.55 0.81 | 1.25 1.86 2.35
+   75- 85 2.21 0.89 | 1.20 1.66 2.05
+   85- 95 3.11 1.20 | 1.10 1.55 1.90
+   95-105 4.87 2.08 | 1.00 1.40 1.75
+  105-140 7.76 2.92 | 0.95 1.25 1.55
+
+the door: balls 24.0 of 1,000; hard 18.0; by man first 3.4 second 7.4 third 6.3 short 6.9; a stop missed first 1.6
