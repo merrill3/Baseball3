@@ -28,3 +28,5 @@ Seconds taken off the margin in `stealOdds` when the pitcher throws left, start 
 7. `e3h`: gain off left-handers 10.70 to 10.88 (7 in 10); feet to go left less right -.25 to -.45 (3 in 5); caught off left-handers 18.8 to 20.5 (3 in 5).
 8. `e3h` less `e3`: at least one row besides the by-hand ones moves by more than one error, by luck alone (3 in 5: eight seasons an arm, 18 rows).
 9. Foot between tries in both 3.0 to 3.4 (4 in 5). 10. Runs within .03 of `who` (4 in 5).
+## After the hold check (`out/hold-e2.txt`), before the fit: `hold.sd` stays at .0841
+Not mended by the rule above: tries drawn from the emulator and read by the seasons' own reader give .77 (.06), the seasons .58 (jackknife .10). The cause is found: the reader (`noise()`), not the game. The same played tries read 1.02 by moments (emulator .98), and 1.13 by `noise()` once the handed starts are out. On feet at release by moments, handed starts out, `e2` is 1.12 (.02) for MLB's 1.03 (.04): nothing there asks for a larger `hold.sd`.
