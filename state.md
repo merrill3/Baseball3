@@ -37167,3 +37167,91 @@ Under 3 degrees holds 77 of 100 balls and 73 of 100 of the miss: it is spread ab
 - **What cancels:** the wide distances against the last coin (`after`): narrow one and the tenth rises, so the other must widen.
 - **Build seeds are now eight** (675 to 682, all spent): four gave the row an error of .44 and a miss by luck of .6 either way.
 - **Ruled. Step 7b2u12 (report 674):** where the spread comes from on both sides, then one refit on eight seasons, the rows read. No judged seed (683 to 686) is played before the owner's answer.
+
+## 674. Step 7b2u12: the steal, where runners are at the catch (a measure, one round on a scratch copy; no verdict). **MLB's tries are narrower than ours already at release, but the bigger find is their shape: most are bunched tight and 2.6 of 100 are runaway starts, ten feet or more ahead, never caught. Those few tries are why MLB's foot reads flat: with them left out, the foot between tries is 4.83 in MLB and 4.79 in `c4`. Arm `d1` (a narrower normal jump, a wider last coin) did not mend the foot (4.44, was 4.42) and bent the race. I don't recommend it. On paper, a jump with MLB's shape brings all three flat feet to 2.9 to 3.3** (Dec 30, 2026; `claude/r24-07b2u12`; nothing in `js/`; seeds 683 to 686 not played; `tools/lib/audit/r24-07b2u12/`, `HANDOFF.md`)
+**Part 1: the spread** (feet; delayed steals left out by Savant's own flag on each try, 173 of 8,644; ours is `c4`, 28,900 tries)
+| | | mean | sd | 5 10 25 50 75 90 95 | 10th to 90th, as a normal curve's sd |
+|---|---|---|---|---|---|
+| Off the base at release | MLB | 22.87 | 3.60 (.08) | 18.5 19.3 20.7 22.3 24.2 26.5 28.5 | 2.80 |
+| | ours | 22.97 | 3.88 (.02) | 16.9 18.1 20.2 22.8 25.5 28.0 29.6 | 3.88 |
+| To go at the catch | MLB | 55.74 | 4.12 (.08) | 49.2 51.4 54.0 56.3 58.2 59.9 61.0 | 3.32 |
+| | ours | 55.59 | 4.60 (.02) | 47.9 49.6 52.5 55.7 58.8 61.4 62.9 | 4.60 |
+| Covered between | MLB | 9.81 | .94 | 8.4 8.7 9.1 9.7 10.4 11.0 11.4 | .90 |
+| | ours | 9.19 | 1.02 | 7.6 8.0 8.5 9.1 9.8 10.5 10.9 | 1.00 |
+
+| | MLB | Ours |
+|---|---|---|
+| Sd at the catch over sd at release | 1.144 (.004) | 1.187 (.002); his speed at the catch over release 1.20 |
+| The same by the 10th to 90th | 1.185 | 1.186 |
+| r, feet at release and feet covered | .46 | .65 |
+| Lead and gain, sd; r (runner-seasons of one try, so single tries) | 1.58, 4.15; **+.17** (267) | .59, 3.79; +.19 (484) |
+| Tails (0 is a normal curve); skew at release | +9.7; +2.2 | 0; +.3 |
+- **The answer is (a), and it doesn't follow from my rule as written.** My plan asked .4 ft of sd at release for (a) and .2 or less for (b); the gap is .28, between them. I called it (a) after seeing the rows: the brief's words fit (narrower at release, by 3.6 errors), 67 of 100 of the sd's gap at the catch comes from the release, and all of the gap in the 10th to 90th does.
+- **673a's reading was wrong in its cause.** Savant's lists give feet off the base at release (their "primary lead" is the season table's lead and gain added, within .1 ft in 1,275 of 1,278 seasons). So 673's 3.61 was already both added, not the gain alone. Lead and gain don't pull against each other.
+- 🚩 **The runaway starts.** 2.6 of 100 MLB tries are ten feet or more closer to second than the mean: none was caught, and 93 of 100 came off right-handers (76 of all tries). They make MLB's sd; the rest is far tighter than ours.
+
+| Left out: tries this far ahead of the mean | Foot between tries: MLB, `c4`, `d1` | Foot by catcher-season | Foot at release |
+|---|---|---|---|
+| none | 3.39 (.11), 4.42, 4.44 | 2.86, 4.56, 4.35 | -3.54, -5.15, -5.19 |
+| 10 ft or more | **4.83 (.14), 4.79, 4.56** | 4.25, 5.12, 4.68 | -5.17, -5.61, -5.35 |
+| 8 ft or more | 5.04, 5.09, 4.73 | 4.61, 5.43, 4.67 | -5.39, -5.99, -5.56 |
+
+**So most of the flat MLB foot that failed `c4` in 672 is these few tries, not a steep race of ours and not only luck.**
+
+**Part 3: the new rows** (MLB without delayed steals; error the larger of sampling and the years')
+| Row | MLB | `c4` (off, errors) | `d1` (off) |
+|---|---|---|---|
+| Foot between tries of one catcher | 3.39 (.22); by year 3.1 3.4 3.8 | 4.42 (+4.5) | **4.44 (+4.5)** |
+| Caught, -4 ft from the mean | 4.4 (.8) | 4.3 (-.2) | 7.3 (+3.0) |
+| -2 | 8.3 (1.1) | 8.6 (+.3) | 11.9 (+3.1) |
+| 0 | 15.9 (.8) | 16.4 (+.4) | 18.9 (+3.1) |
+| +2 | 27.8 (1.0) | 26.6 (-.9) | 28.7 (+.8) |
+| +4 | 41.9 (1.5) | 39.2 (-1.6) | 39.1 (-1.7) |
+| +6 | 51.1 (3.2) | 54.7 (+1.1) | 51.9 (+.2) |
+| Six feet or more behind, of 100 | 2.99 (.18) | 9.26 (+25) | 5.14 (+9.5) |
+| Feet to go, 5th 10th 25th 50th 75th 90th 95th | 49.2 51.4 54.0 56.3 58.2 60.0 61.0 | 47.9 49.6 52.5 55.7 58.8 61.4 62.9 (all past three) | 49.3 50.8 53.1 55.7 58.1 60.3 61.6 (10th -6.0, 25th -5.6, 50th -3.9, 95th +3.1) |
+
+*The errors on MLB's percentiles are .1 to .2 ft; at that size nearly any small gap reads past three. A rule should price that.*
+
+**The 22 judged rows** (errors as 671; eight seasons): both arms have one past two, none past three: the catcher-season foot, `c4` 4.56 (+2.4), `d1` 4.35 (+2.1), MLB 2.81 (.58). The other 21 with MLB's values are in `out/c4-read.txt` and `out/d1-read.txt`. What moved most from `c4` to `d1`: a pitcher's lasting foot -4.09 to -2.85 (MLB -4.02); the 90th pitcher against the 10th 1.56 to 1.42 (1.53); runners' spread in men caught 4.42 to 6.24 (5.61).
+**Guard:** `d1` caught 21.7 (21.4), tenth 10.07 (10.19), gain 10.89 (10.89), slow less fast gain 1.72 (1.82), tries by thirds .83 2.06 4.17 (.67 1.81 3.78). 🚩 **Caught off left-handers 22.8 for 19.1, +3.1 errors** (`c4` 21.6, +2.0).
+**614's rows, `d1` less `who`:** 37 rows, none past two errors. Runs 4.231 a team-game, `who` 4.219: +.012 (.021).
+
+**One number for the spread and the flat foot at release?** Nearly, as arithmetic, but it isn't the cause.
+| | From `c4` | From `d1` |
+|---|---|---|
+| Error that gives MLB's sd at release (lists, delayed out) | none: ours is already wider | 1.67 ft |
+| Error that gives the gain's sd (season tables, delayed in; 4.41) | 2.28 ft | 3.17 ft |
+| Error that gives MLB's flat foot at release (-3.54) | 2.58 ft | 2.15 ft |
+- On `d1` and the lists, 1.7 and 2.2 agree within the half foot my plan allowed. But an error at release alone would thin the tie between release and catch: 1.9 ft would bring the feet lost at the catch for a foot at release from ours, 1.17, to about .86. MLB's is 1.12, which leaves room for .7 ft at most (by hand). The spread is real feet.
+
+**Part 2: `d1`, one round of four**
+| Lever | `c4` | `d1` | Fitted on | Got |
+|---|---|---|---|---|
+| `STEAL.try.sd` | .196 | .169 | feet to go: sd 4.12, 10th -4.30, 90th +4.21 | **3.76, -4.83, +4.74: not met** |
+| `STEAL.after` second, third | .198 .499 | .232 .512 | the tenth 10.2 | 10.07 |
+| `STEAL.level` | .126 .425 | .131 .424 | caught 21.4 | 21.7 |
+| `STEAL.run` | .802 .972 | .785 .943 | gain 10.9 | 10.89 |
+| `STEAL.hold` | .072 | .067 | pitchers' lasting gain .94, by season means less luck on both sides | .84 |
+| `try.seen`, `adaptAt`, `adapt` | .417 .717 .455 | .730 .676 .538 | as `c4` | |
+| `green` | .290 | .365 | the tries' totals | |
+- **Why I stopped at one round.** A normal jump can't have MLB's sd and MLB's 10th and 90th together. The emulator run from `d1` gives the same spread again (3.74, -4.83, +4.73) at the fit's best, so another round would only move luck.
+- **Why the foot didn't move.** Fewer tries far behind flattens it; fewer tries far ahead (caught almost never) steepens it; and the wider last coin raised the near bins to hold the tenth. *`c4`'s race matches MLB bin by bin; `d1`'s doesn't, by three errors in three bins.*
+
+**On paper only, NOT an arm** (`why674.py`: every chance through `d1`'s race, the jump bent to MLB's shape at release, level and `after` set again)
+| | sd, 10th, 90th at the catch | Six ft behind | Foot between tries | By catcher-season | At release |
+|---|---|---|---|---|---|
+| MLB | 4.12, -4.30, +4.21 | 3.0 | 3.39 | 2.81 | -3.54 |
+| Normal jump, as `d1` | 3.74, -4.80, +4.73 | 5.1 | 4.38 | 4.30 | -5.10 |
+| **MLB's shape, sd 20% smaller** | **4.11, -4.29, +4.09** | 2.2 | **2.89** | **3.29** | **-3.22** |
+- One spread meets all three aims, and the three flat feet come down together. They land .3 to .5 under MLB's between tries because this was held at a tenth of 10.1, which needs `after` .254 and leaves the near bins too high (7.7 12.9 19.6). MLB's own tenth without delayed steals is 10.9: *a smaller `after` should mend both; not measured.*
+
+**For the architect to rule**
+1. **Don't take `d1`; keep `c4` as the base** (my recommendation).
+2. **A shape for the jump** (most starts tight, about 2 to 3 of 100 a runaway). It needs one new lever in the game's code, which this brief didn't name, so I didn't build it. MLB's come off right-handers 93 times in 100. *What they are (a runner going on first move, a read of the pitcher) isn't known from these lists.*
+3. **The tenth's aim:** 10.2 has delayed steals in it, 10.9 doesn't. The other new targets leave them out.
+
+**What cancels:** in `c4`, too many tries far ahead and too many far behind stood in for MLB's runaways, so the middle rows read right with the wrong distances. The narrower jump against the wider coin left the foot where it was.
+**Told and got.** *Architect:* 1 half: it is (a), but r is +.17, not under -.2, and the spread 3.60, not 3.3 or less. 2 half: `after` .232 right, `try.sd` .169 just outside. 3 wrong twice: 4.44 and 4.35. 4 right as numbers on the lists' ruler (1.7 and 2.2), wrong as the cause. 5 wrong on `d1` (6.2; `c4` 4.4). *Mine:* 1 half ((a) right; 3.60 and +.17 wrong). 2 right (1.14). 3 right on both levers; one round, not two or three. 4 wrong (4.44). 5 right (5.1). 6 wrong by my own half-foot rule. 7 wrong (6.2).
+**Chosen after rows were seen:** (a) over the gap in my rule; Hold read by season means (MLB's lists have no gain); stopping at one round; `shape674.py` and `why674.py` whole, the 10, 8 and 6 ft cuts among them, and the paper shape's -10, -20 and -25% (after +10 and +20% came out too wide). The fit's weights for the three aims were set before any row was seen.
+**Checks:** the eight old checksums came back (`out/prove.txt`), the copies' five files have 670's hashes (`out/patched.txt`: no new code), all 112 season files of `c4` and `who` match 671's and 672's; `d1`'s are in `out/d1-hashes.txt`. `d1`'s own gametest was not run. Nothing in `js/` or `tools/tests` changed, so the game's own tests weren't run. No names printed or saved; no request was refused by Savant. **Context at the end:** about 145,000 tokens, my estimate, counted generously. Branch `claude/r24-07b2u12`.
