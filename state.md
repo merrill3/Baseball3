@@ -38625,3 +38625,28 @@ Everything else is `e2`'s. **The brief's "acts in" column was right on every lin
   5. **A miss is a miss:** no fresh seeds, no second reading; the rows are named and it goes to the owner. **A pass:** one build in `js/` porting the steal behind levers, off by default.
 - **Told beforehand for 683 to 686 (mine):** (1) **a pass: 1 in 2.** *I'd rather say so than dress it up: `e4` sits at about -2.5 on one row and near two on two bins of the caught curve.* (2) Gain off left-handers past two: 1 in 2; past three: 1 in 5. (3) Men caught at +4 ft past two: 1 in 2. (4) Men caught 19.3 to 21.3 of 100: 4 in 5. (5) No fitted row past three: 9 in 10. (6) 614's rows pass: 4 in 5 (hits to left, B1, was -3.5 on the build seeds: one past three is allowed, not two).
 - **Next:** **step 7b2u18 (report 686):** part A prices the rule on the build seasons and stops; I rule on K; part B plays 683 to 686 once and reads once. The infield's paper (7b2f19, 685) follows it.
+
+### 686. Step 7b2u18: the steal's second judged play. **Part A: the rule is priced and no judged seed is played. K = 3: a right model passes 90.9 of 100 at three rows past two (86.0 at two). `c4` and `e3` fail every time. Part B waits for the architect's word** (Dec 30, 2026; `claude/r24-07b2u18`; nothing in `js/` or `tools/tests`; `tools/lib/audit/r24-07b2u18/`, told first in `plan.md`)
+**Part A. The price** (40,000 draws, 30 rows, four seasons a draw; as `null671.py`; `out/null686.txt`)
+| A right model passes, of 100 | K = 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| Whole seasons, MLB's distance and gain rows tied | 86.0 | 90.9 | 92.9 | 94.1 | 94.9 |
+| the same, each row alone | 86.0 | 92.5 | 94.1 | 94.4 | 94.4 |
+| Games redrawn inside `e4`'s seasons, tied | 86.7 | 91.2 | 92.9 | 94.0 | 94.7 |
+| the same, each alone | 86.4 | 92.6 | 94.1 | 94.3 | 94.4 |
+| **The least of the four** (671's way) | 86.0 | **90.9** | 92.9 | 94.0 | 94.4 |
+- **This prices the 30 rows only.** 614's rows pass a right model 92 of 100 (671a), so both together pass it about 84 of 100 if they were independent; the other guards take a little more.
+- 🚩 **One wording to rule on.** "MLB's years" in the error means two things in the rows inherited: in `rule670.json` the plain spread of the three years, in 684's tables that spread over the root of three. The brief says "as 684's tables have them", so the ten rows use that (tighter). The looser reading also gives K = 3 (90.5), so it changes the ten rows' errors, not K.
+- **MLB's years, each against the other two:** all three pass (past two: 3, 0, 3; none past three). By sampling errors alone 2024 has seven past two and 2026 five past two and two past three, so the years' spread is needed in the errors. 2026 has 29 of the 30 rows.
+- **What the rule catches:** `c4` fails on both halves of the build seasons and in all 70 foursomes of them (six ft or more behind +20 errors, feet to go -7 and +9, the foot between tries +4.5); `e3` too (+4 ft -4.2, gain left -3.2). **What it can't:** runners who never try, the by-hand rows, and `e2`'s habit (.82), which only the guard sees; on the 30 rows `e2` passes 66 of 100 foursomes.
+**The judge proved on the build seeds** (no verdict: `e4` was fitted on them; `out/prove-1`, `out/prove-2`)
+| `e4` | 675 to 678 | 679 to 682 |
+|---|---|---|
+| Judged rows past two | 3: gain left -2.4, caught at -4 ft +2.2, at +4 ft -2.0 | 2: gain left -2.1, caught at +4 ft -2.7 |
+| Past three | none | none |
+| Men caught of 100 (MLB 21.4) | 20.3 [-1.3] | 20.1 [-1.6] |
+| Guards past three; 614's rows past two | none; one (+2.5) | none; one (-2.4) |
+| It would read | pass | pass |
+- *How near the line it is:* of the 70 foursomes of the eight seasons, `e4` passes the 30 rows in 69 and has a row past three in 26. These overlap and it was fitted on them, so this is a hint, not a chance.
+**Defaults (Claude's), set before any rate was seen:** `who` left out of the draws (the old race); feet to go at the 5th and 95th tied with the distance rows; the guards count in the verdict, as 684a gives each a line.
+**Checks:** `e4` plays `d86d3bda`; its eight seasons are 684's games by hash; MLB's ten rows come back as in 684's tables; no download was refused.
