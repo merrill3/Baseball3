@@ -1,0 +1,53 @@
+THE 30 JUDGED ROWS: e4, seeds 683 684 685 686; none past three errors, at most 3 past two
+  90th pitcher against the 10th, x                     ours   1.50 (0.06) | MLB   1.53 (0.15) |  -0.2     | by season 1.43 1.48 1.67 1.39
+  pitchers' spread in tries against                    ours   0.51 (0.03) | MLB   0.53 (0.05) |  -0.3     | by season 0.44 0.58 0.54 0.48
+  a pitcher's lasting foot                             ours  -3.62 (0.96) | MLB  -4.02 (0.98) |  +0.3     | by season -4.61 -4.36 -2.34 -4.03
+  gain allowed, a season and the next, r               ours   0.50 (0.05) | MLB   0.38 (0.06) |  +1.5     | by season 0.59 0.45 0.62 0.42
+  gain on tries, right                                 ours  10.94 (0.04) | MLB  10.89 (0.20) |  +0.2     | by season 10.95 10.94 10.99 10.86
+  gain on tries, left                                  ours  10.42 (0.07) | MLB  10.89 (0.09) |  -4.2 *** | by season 10.27 10.62 10.40 10.41
+  caught, catchers fifth 1                             ours  29.12 (0.93) | MLB  29.68 (1.16) |  -0.4     | by season 29.12 27.95 29.08 30.96
+  caught, catchers fifth 2                             ours  26.12 (0.89) | MLB  22.75 (1.05) |  +2.4 **  | by season 25.63 23.99 28.09 25.68
+  caught, catchers fifth 3                             ours  23.34 (1.37) | MLB  22.53 (2.73) |  +0.3     | by season 25.59 21.05 21.31 26.21
+  caught, catchers fifth 4                             ours  18.77 (0.82) | MLB  18.46 (0.97) |  +0.2     | by season 19.97 19.76 16.64 20.04
+  caught, catchers fifth 5                             ours  15.59 (0.72) | MLB  16.09 (0.92) |  -0.4     | by season 15.84 16.75 14.72 14.55
+  a foot farther at the catch                          ours   3.45 (0.64) | MLB   2.81 (0.58) |  +0.8     | by season 4.20 4.45 2.92 1.69
+  distance at the catch, mean                          ours  55.69 (0.05) | MLB  55.94 (0.24) |  -1.0     | by season 55.65 55.60 55.72 55.79
+  distance by catcher 10                               ours  54.54 (0.09) | MLB  54.83 (0.21) |  -1.2     | by season 54.54 54.36 54.73 54.76
+  distance by catcher 50                               ours  55.77 (0.10) | MLB  55.96 (0.28) |  -0.7     | by season 55.61 55.55 55.72 56.01
+  distance by catcher 90                               ours  56.66 (0.11) | MLB  57.20 (0.40) |  -1.3     | by season 56.67 56.37 56.85 56.79
+  runners' spread in men caught                        ours   4.88 (0.75) | MLB   5.61 (1.59) |  -0.4     | by season 5.33 2.57 5.14 5.41
+  tries 50                                             ours   1.36 (0.02) | MLB   1.38 (0.10) |  -0.1     | by season 1.39 1.33 1.39 1.31
+  tries 90                                             ours   4.89 (0.27) | MLB   4.93 (0.43) |  -0.1     | by season 4.80 4.89 4.37 5.68
+  share                                                ours   5.42 (2.50) | MLB  16.57 (5.85) |  -1.8     | by season 5.15 14.73 3.70 5.90
+  the foot between tries of one catcher                ours   3.18 (0.09) | MLB   3.39 (0.22) |  -0.9     | by season 3.24 2.99 3.13 3.34
+  tries 6 ft or more behind, of 100                    ours   3.34 (0.16) | MLB   2.99 (0.18) |  +1.4     | by season 3.42 2.99 3.26 3.67
+  feet to go, 5th                                      ours  48.86 (0.17) | MLB  49.22 (0.16) |  -1.5     | by season 49.13 48.79 48.93 48.62
+  feet to go, 95th                                     ours  61.13 (0.12) | MLB  61.02 (0.19) |  +0.5     | by season 61.11 60.87 60.96 61.42
+  caught, -4 ft from the mean                          ours   6.85 (0.80) | MLB   4.44 (0.79) |  +2.1 **  | by season 6.12 7.14 5.42 7.75
+  caught, -2 ft from the mean                          ours  13.03 (0.91) | MLB   8.25 (1.05) |  +3.4 *** | by season 15.65 13.37 11.95 11.69
+  caught, +0 ft from the mean                          ours  19.12 (1.00) | MLB  15.87 (0.80) |  +2.5 **  | by season 21.05 17.59 17.34 20.82
+  caught, +2 ft from the mean                          ours  27.14 (1.15) | MLB  27.78 (0.99) |  -0.4     | by season 23.88 27.04 29.28 27.96
+  caught, +4 ft from the mean                          ours  38.25 (1.38) | MLB  41.94 (1.46) |  -1.8     | by season 40.32 34.73 38.03 40.77
+  caught, +6 ft from the mean                          ours  50.63 (2.37) | MLB  51.08 (3.17) |  -0.1     | by season 55.49 51.35 44.06 49.71
+  past two 5 (gain on tries, left, caught, catchers fifth 2, caught, -4 ft from the mean, caught, -2 ft from the mean, caught, +0 ft from the mean); past three 2 (gain on tries, left, caught, -2 ft from the mean): MISS
+THE GUARDS: none past three
+  caught                                               ours  21.46 (0.40) | MLB  21.38 (0.70) |  +0.1     | by season 22.06 20.84 20.66 22.21
+  habit                                                ours   0.70 (0.03) | MLB   0.67 (0.04) |  +0.6     | by season 0.62 0.70 0.75 0.72
+  tries against, left over right                       ours   0.70 (0.02) | MLB   0.78 (0.06) |  -1.4     | by season 0.68 0.69 0.67 0.75
+  tries, under 26                                      ours   3.59 (0.17) | MLB   4.24 (0.41) |  -1.5     | by season 3.09 3.67 3.91 3.51
+  tries, 26 to 27                                      ours   9.11 (0.29) | MLB   8.38 (0.29) |  +1.8     | by season 9.22 8.45 9.82 8.95
+  tries, 27 to 28                                      ours  16.51 (0.81) | MLB  16.74 (0.38) |  -0.3     | by season 16.56 15.28 18.74 15.37
+  tries, 28 to 29                                      ours  27.79 (0.69) | MLB  29.70 (2.03) |  -0.9     | by season 29.23 26.07 27.33 28.45
+  tries, 29 and up                                     ours  49.10 (2.46) | MLB  48.81 (1.11) |  +0.1     | by season 52.10 51.87 41.77 50.66
+  past three 0 (none): hold
+614's rows, e4 less who: 37 rows; past two errors 0, past three 0 (error as judge662.py's; 4 seasons)
+  runs a team-game: 4.280, who 4.301, difference -0.021 (0.022)
+  614's rows (at most four past two, at most one past three): hold
+READ, NOT JUDGED
+  tries of 100 by runner, 25                           ours   0.54 (0.05) | MLB   0.48 (0.04) |  +0.9     | by season 0.66 0.46 0.61 0.48
+  tries of 100 by runner, 75                           ours   2.71 (0.05) | MLB   3.13 (0.16) |  -2.6 **  | by season 2.67 2.83 2.73 2.60
+  tries of 100 by runner, never                        ours   9.23 (0.43) | MLB  13.60 (1.25) |  -3.3 *** | by season 8.01 9.94 9.75 9.17
+  caught, left                                         ours  23.11 (0.94) | MLB  19.07 (1.14) |  +2.7 **  | by season 25.43 22.64 23.55 20.92
+  by hand: feet to go, left less right, ordinary tries ours   0.05 (0.11) | MLB  -0.59 (0.08) |  +4.6 *** | by season 0.32 -0.22 0.06 -0.01
+  by hand: caught, left less right, ordinary tries     ours   0.08 (0.91) | MLB  -4.15 (1.03) |  +3.1 *** | by season 2.21 0.41 1.63 -4.04
+VERDICT: MISS (judged rows MISS, guards hold, 614's rows hold)

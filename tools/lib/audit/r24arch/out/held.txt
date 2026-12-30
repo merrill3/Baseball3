@@ -1,0 +1,15 @@
+ordinary tries 8089; mean feet to go at the catch 56.34; caught 22.0 of 100; held 13.9 of 100
+feet from the mean | tries | caught of 100, all (error) | held of 100 | caught of 100 thrown on (error) | caught among held
+  -6 |   352 |   1.4 (0.6) |  33.5 |   2.1 (0.9) | 0 of 118
+  -4 |   852 |   6.2 (0.8) |  21.6 |   7.9 (1.0) | 0 of 184
+  -2 |  1594 |   9.7 (0.7) |  12.8 |  11.2 (0.8) | 0 of 204
+  +0 |  2172 |  18.7 (0.8) |  13.0 |  21.5 (0.9) | 0 of 283
+  +2 |  1840 |  32.2 (1.1) |   9.2 |  35.5 (1.2) | 0 of 169
+  +4 |   861 |  45.8 (1.7) |  11.3 |  51.6 (1.8) | 0 of 97
+  +6 |   293 |  50.5 (2.9) |   7.2 |  54.4 (3.0) | 0 of 21
+  thrown on, pop_time: mean 1.95, sd 0.09 [6801 of 6967]
+  thrown on, pos2_f_exchange: mean 0.65, sd 0.08 [6797 of 6967]
+  thrown on, distance_to_target: mean 56.52, sd 2.83 [6967 of 6967]
+  thrown on, r_primary_lead: mean 22.20, sd 2.38 [6967 of 6967]
+  held, distance_to_target: mean 55.20, sd 3.31 [1122 of 1122]
+  held, r_primary_lead: mean 23.11, sd 2.76 [1122 of 1122]

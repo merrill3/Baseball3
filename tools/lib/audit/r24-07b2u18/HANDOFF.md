@@ -1,0 +1,5 @@
+# Hand-off from 7b2u18 (Dec 30, 2026): the steal's second verdict is read: **MISS** (`e4`, seeds 683 to 686, played once and read once). Report: `state.md` 686. Nothing is run again; it goes to the owner
+**Seeds 683 to 686 are spent.** `out/verdict/`: the hashes and the read. `out/prove-1`, `out/prove-2`: the judge on the build seeds (no verdict). `out/null686.txt`: the price (K = 3).
+**Files:** `lib686.py` (the 30 rows, guards and reads for any arm and seeds), `null686.py` (pass rates; writes `rule684.json`; about a minute; needs `c4 e2 e3 e4` on 675 to 682 and Savant's files), `judge684.sh play|read` and `judge686.py` (the verdict; need nothing from Savant; `read` refuses a second time).
+**Set up a new machine:** as `../r24-07b2u17/HANDOFF.md`.
+**Traps:** the 20 old rows' errors use the plain spread of MLB's years, the ten new ones that spread over the root of three (684b keeps both for this verdict and asks for one ruler next time). `rows671.ours` reads its `feet` lever from a default: `lib686.feet(arm)` sets it.

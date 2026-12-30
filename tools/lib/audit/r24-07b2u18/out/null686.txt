@@ -1,0 +1,55 @@
+MLB'S TEN NEW ROWS (error: the larger of sampling and the years' spread over the root of three, as 684's tables; the years' whole spread beside it, as rule670.json has its rows)
+  the foot between tries of one catcher        3.39 (0.22), whole spread (0.38) | by year 3.06 3.36 3.82
+  tries 6 ft or more behind, of 100            2.99 (0.18), whole spread (0.18) | by year 2.89 2.96 2.82
+  feet to go, 5th                             49.22 (0.16), whole spread (0.23) | by year 48.95 49.28 49.40
+  feet to go, 95th                            61.02 (0.19), whole spread (0.33) | by year 61.30 61.02 60.64
+  caught, -4 ft from the mean                  4.44 (0.79), whole spread (1.02) | by year 4.02 3.02 5.06
+  caught, -2 ft from the mean                  8.25 (1.05), whole spread (1.82) | by year 8.82 10.62 6.98
+  caught, +0 ft from the mean                 15.87 (0.80), whole spread (1.17) | by year 15.03 14.73 16.89
+  caught, +2 ft from the mean                 27.78 (0.99), whole spread (1.44) | by year 26.45 26.80 29.11
+  caught, +4 ft from the mean                 41.94 (1.46), whole spread (1.99) | by year 40.53 43.69 44.23
+  caught, +6 ft from the mean                 51.08 (3.17), whole spread (5.49) | by year 44.37 52.45 54.84
+
+A RIGHT MODEL, 40000 draws, 30 rows, of 100; four seasons a draw. Our luck by redrawn games over the printed error, median row 0.84
+
+BY THE LETTER (684's errors)
+  whole seasons (c4 e2 e3 e4), MLB's distance and gain rows tied     any past three  4.7 | K = 0..7: 38.7 71.4 86.0 90.9 92.9 94.1 94.9 95.2
+  whole seasons (c4 e2 e3 e4), MLB's distance and gain rows each alone any past three  5.6 | K = 0..7: 32.8 67.7 86.0 92.5 94.1 94.4 94.4 94.4
+  games redrawn inside e4's seasons, tied                            any past three  4.9 | K = 0..7: 39.0 72.6 86.7 91.2 92.9 94.0 94.7 95.0
+  games redrawn inside e4's seasons, each alone                      any past three  5.6 | K = 0..7: 33.2 68.3 86.4 92.6 94.1 94.3 94.4 94.4
+  (sets nothing) whole seasons, MLB's draw tied as our rows are      any past three  4.8 | K = 0..7: 44.6 71.1 84.4 90.6 93.3 94.5 94.9 95.1
+  the least of the four, K = 0..7: 32.8 67.7 86.0 90.9 92.9 94.0 94.4 94.4 -> K = 3
+
+THE OTHER READING (the years' whole spread for the ten too): sets nothing
+  whole seasons (c4 e2 e3 e4), MLB's distance and gain rows tied     any past three  4.9 | K = 0..7: 37.8 70.6 85.5 90.5 92.4 93.7 94.6 94.9
+  whole seasons (c4 e2 e3 e4), MLB's distance and gain rows each alone any past three  5.9 | K = 0..7: 31.8 66.7 85.3 92.0 93.7 94.0 94.1 94.1
+  games redrawn inside e4's seasons, tied                            any past three  5.0 | K = 0..7: 38.8 72.3 86.4 90.8 92.5 93.7 94.5 94.9
+  games redrawn inside e4's seasons, each alone                      any past three  5.8 | K = 0..7: 32.3 67.6 86.0 92.3 93.8 94.1 94.2 94.2
+  (sets nothing) whole seasons, MLB's draw tied as our rows are      any past three  5.0 | K = 0..7: 44.0 70.4 83.6 90.1 93.0 94.2 94.7 94.9
+  the least of the four, K = 0..7: 31.8 66.7 85.3 90.5 92.4 93.7 94.1 94.1 -> K = 3
+
+MLB'S YEARS: a year against the other two together (its own sampling error; the others': the larger of theirs and the sd between them)
+  2024: 30 rows, past two 3, past three 0: passes | pitchers' spread in tries against -2.3, caught, catchers fifth 3 -2.1, distance by catcher 50 +2.2
+  2024 (sampling errors only): 30 rows, past two 7, past three 0: FAILS | pitchers' spread in tries against -2.3, gain on tries, right -2.5, caught, catchers fifth 3 -2.1, distance at the catch, mean +2.8, distance by catcher 50 +2.6, the foot between tries of one catcher -2.3, feet to go, 95th +2.8
+  2025: 30 rows, past two 0, past three 0: passes | none
+  2025 (sampling errors only): 30 rows, past two 1, past three 0: passes | caught, -2 ft from the mean +2.2
+  2026: 29 rows, past two 3, past three 0: passes | gain on tries, right +2.7, the foot between tries of one catcher +2.1, feet to go, 95th -2.2
+  2026 (sampling errors only): 29 rows, past two 5, past three 2: FAILS | gain on tries, right +3.2, distance at the catch, mean -2.7, distance by catcher 50 -2.7, the foot between tries of one catcher +2.6, feet to go, 95th -3.6
+
+THE ARMS ON THE BUILD SEEDS (no verdict; guards and 614's rows not in it). Foursomes: every four of the eight seasons, a row read as their mean
+  c4 675 to 678 past two 4, past three 4: FAILS | the foot between tries of one catcher +4.5, tries 6 ft or more behind, of 100 +20.5, feet to go, 5th -8.0, feet to go, 95th +9.0
+  c4 679 to 682 past two 7, past three 5: FAILS | a foot farther at the catch +3.2, tries 50 +2.1, share -2.1, the foot between tries of one catcher +4.4, tries 6 ft or more behind, of 100 +20.7, feet to go, 5th -6.2, feet to go, 95th +9.6
+  c4 all eight  past two 5, past three 4: FAILS | a foot farther at the catch +2.4, the foot between tries of one catcher +4.5, tries 6 ft or more behind, of 100 +24.9, feet to go, 5th -7.4, feet to go, 95th +9.6
+     foursomes that pass, of 100, K = 0..7: 0 0 0 0 0 0 0 0; any past three 100
+  e2 675 to 678 past two 3, past three 0: meets it | gain on tries, left -2.6, share -2.1, caught, +4 ft from the mean -2.3
+  e2 679 to 682 past two 1, past three 0: meets it | gain on tries, left -2.0
+  e2 all eight  past two 3, past three 0: meets it | gain on tries, left -2.6, share -2.1, caught, +4 ft from the mean -2.3
+     foursomes that pass, of 100, K = 0..7: 3 11 44 66 89 91 93 93; any past three 7
+  e3 675 to 678 past two 4, past three 2: FAILS | gain on tries, left -3.5, feet to go, 5th -2.1, caught, +2 ft from the mean -2.6, caught, +4 ft from the mean -4.0
+  e3 679 to 682 past two 3, past three 1: FAILS | gain on tries, left -2.3, share -2.2, caught, +4 ft from the mean -3.6
+  e3 all eight  past two 4, past three 2: FAILS | gain on tries, left -3.2, feet to go, 5th -2.1, caught, +2 ft from the mean -2.6, caught, +4 ft from the mean -4.2
+     foursomes that pass, of 100, K = 0..7: 0 0 0 0 0 0 0 0; any past three 100
+  e4 675 to 678 past two 3, past three 0: meets it | gain on tries, left -2.4, caught, -4 ft from the mean +2.2, caught, +4 ft from the mean -2.0
+  e4 679 to 682 past two 2, past three 0: meets it | gain on tries, left -2.1, caught, +4 ft from the mean -2.7
+  e4 all eight  past two 3, past three 0: meets it | gain on tries, left -2.6, caught, -4 ft from the mean +2.4, caught, +4 ft from the mean -2.7
+     foursomes that pass, of 100, K = 0..7: 0 7 39 69 73 74 74 74; any past three 26
