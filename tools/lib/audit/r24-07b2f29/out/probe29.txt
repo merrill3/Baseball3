@@ -1,0 +1,15 @@
+checksum e4225206
+air, best P, got by | inf hit: 32
+air, best P, got by | inf out: 20
+air, best P, got by | of hit: 4
+air, best P, margin ok | P out: 9
+air, best P, margin ok | inf hit: 5
+air, best P, margin ok | inf out: 2
+air, best P, margin<.05 | P out: 53
+air, best P, margin<.05 | inf E: 5
+air, best P, margin<.05 | inf hit: 166
+air, best P, margin<.05 | inf out: 171
+air, best P, margin<.05 | of hit: 40
+air, best not P | inf hit: 76
+air, best not P | inf out: 365
+air, best not P | of hit: 222
