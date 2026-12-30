@@ -29,7 +29,7 @@ def setx(l,x):
     return l
 getx=lambda l:[l[n] if i is None else l[n][i] for n,i,*_ in P1]
 # the bands on their shape: the total is the cells'
-def miss(a): x,w=a; l=setx(json.loads(json.dumps(new)),x); l['when']=w; r=allrows(l,TOT); g=sum(r[k]*n for k,n in zip(BK,nc))/sum(AIM[1][k]*n for k,n in zip(BK,nc)); return np.array([(r[k]-AIM[1][k]*(g if k in BK else 1))/SCL[k] for k in AIM[1]])
+def miss(a): x,w=a; l=setx(json.loads(json.dumps(new)),x); l['when']=w; r=allrows(l,TOT); g=sum(r[k]*n for k,n in zip(BK,nc))/sum(AIM[1][k]*n for k,n in zip(BK,nc)); return np.array([(r[k]-AIM[1][k]*(g if k in BK+RK[:4] else 1))/SCL[k] for k in AIM[1]])
 if __name__=='__main__':
     lo=np.array([p[3] for p in P1]); hi=np.array([p[4] for p in P1]); xs=np.array([p[2] for p in P1])
     with get_context('fork').Pool(4) as pool:
@@ -40,7 +40,7 @@ if __name__=='__main__':
             def h(x): new['level'][1],new['after'][1],new['run'][1]=map(float,x); r=erows(C[2],E0.emu(C[2],new,2),W2,2); return [(r[k]-AIM[2][k])/SCL[k] for k in AIM[2]]
             q2=least_squares(h,[new['level'][1],new['after'][1],new['run'][1]],bounds=([-.6,.03,.5],[.9,1.2,1.6]),x_scale=[.1,.1,.1],diff_step=.02,ftol=1e-4,xtol=1e-3,max_nfev=8); h(q2.x)
             for b in C: C[b].attrs.pop('K10',None); tables(new,C,E0.emu(C[b],new,b),TG,b)
-            r=allrows(new); print(' pass %d, cost %.1f: %s\n     '%(it,q.cost,' '.join('%s %.4f'%(p[0],v) for p,v in zip(P1,getx(new))))+' | '.join('%s %.2f for %.2f (%+.1f)'%(k,r[k],AIM[1][k],(r[k]-AIM[1][k])/SCL[k]) for k in AIM[1]),flush=True)
+            r=allrows(new); g=sum(r[k]*n for k,n in zip(BK,nc))/sum(AIM[1][k]*n for k,n in zip(BK,nc)); print('  bands and runners 25 to 90 below: aims x%.3f, their shape'%g); print(' pass %d, cost %.1f: %s\n     '%(it,q.cost,' '.join('%s %.4f'%(p[0],v) for p,v in zip(P1,getx(new))))+' | '.join('%s %.2f for %.2f (%+.1f)'%(k,r[k],AIM[1][k]*(g if k in BK+RK[:4] else 1),(r[k]-AIM[1][k]*(g if k in BK+RK[:4] else 1))/SCL[k]) for k in AIM[1]),flush=True)
     rd=lambda x:[rd(y) for y in x] if isinstance(x,(list,tuple,np.ndarray)) else {k:rd(y) for k,y in x.items()} if isinstance(x,dict) else round(float(x),4)
     hd=new.pop('handed'); new=rd(new); new['handed']=hd; print('jacobian at the end (rows: aims; a step of',dict(zip([p[0] for p in P1],xs)),')'); print('  '+'\n  '.join('%-13s %s'%(k,' '.join('%6.1f'%v for v in row)) for k,row in zip(AIM[1],q.jac*xs)))
     a=json.load(open(H5+'/../r24-07b2u4/arms/who.json')); a['STEAL.luck']=None; a.update({'CPU.steal.when':new['when'],'CPU.steal.green':new['green'],'STEAL.clock':True,'STEAL.run':new['run'],'STEAL.try':dict(sd=new['sd'],seen=new['seen']),'STEAL.after':new['after'],'STEAL.level':new['level'],'STEAL.path':new['path'],'STEAL.adaptAt':new['at'],'STEAL.adapt':new['adapt'],'STEAL.hold':dict(sd=new['hold']),'STEAL.lead':new['lead'],'STEAL.feet':new['feet'],'STEAL.handed':hd,'STEAL.handedFeet':{k:list(map(float,v)) for k,v in FT.items()}})

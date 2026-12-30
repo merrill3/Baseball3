@@ -30,3 +30,6 @@ Each aim is moved by what `c4`'s seasons read less what the emulator reads on th
 6. Runners who never try: ours still too few, 9 to 12 of 100 for 14 (3 in 5): handed starts give the never-goers a try.
 7. Men caught by feet: one or two of six past two (1 in 2).
 8. Runs within .03 of `who` (7 in 10).
+## The unit, read on `c4` before any season with the lever on (Dec 30, 2026)
+28,900 tries thrown on of 48,014 goes for second: **.602** (by season .585 to .622). The rates drawn are part 1's over .602. Bands' MLB aims are fitted on their shape; the total is the `when` cells' (which hold delayed steals, 2 of 100).
+**Seen on `c4` as the fit was set up (no season with the lever on yet):** two MLB rulers disagree on the total. By plate appearance (659's cells, every base state) ours goes as often as MLB (8.21 for 8.14 of 100); by Savant's chances (first alone) ours goes 22.5 times of 1,000 for MLB's 20.3. I keep the total and fit bands **and the curve's 25 50 75 90** on their shape (one factor for both); `never` as it stands. The reader prints both.

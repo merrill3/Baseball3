@@ -13,6 +13,7 @@ for arm in ARMS:
     vb=band(O.v); X[arm]['bk']={(b,i):((q:=((vb==b)&(O.k==i)).sum()),1000*q/nc[b],1000*max(q,1)**.5/nc[b]) for b in range(5) for i in range(3)}; X[arm]['O']=O
 def line(nm,m,o): print('  %-26s MLB %6.2f (%.2f) | '%(nm,*m)+' | '.join('%s %6.2f (%.2f) %+5.1f'%(a,*x,(x[0]-m[0])/np.hypot(m[1],x[1])) for a,x in o.items()))
 print('\nTRIES OF 1,000 CHANCES BY SPEED BAND (MLB delayed out)'); [line(BANDS[i],OM['bands']['all tries'][i],{a:x['band'][i] for a,x in X.items()}) for i in range(5)]
+g={a:sum(x['band'][i][0]*OM['w'][i] for i in range(5))/sum(OM['bands']['all tries'][i][0]*OM['w'][i] for i in range(5)) for a,x in X.items()}; print('  the same, ours scaled to MLB\'s total (%s)'%' '.join('%s x%.3f'%(a,1/v) for a,v in g.items())); [line(BANDS[i],OM['bands']['all tries'][i],{a:(x['band'][i][0]/g[a],x['band'][i][1]/g[a]) for a,x in X.items()}) for i in range(5)]
 print('TRIES OF 100 CHANCES BY RUNNER (162 chances or more)'); [line(c,OM['curve'][i],{a:x['cur'][i] for a,x in X.items()}) for i,c in enumerate(CUR)]
 print("BY KIND AND THE PITCHER'S HAND, of 1,000 chances (ours: chances of second with first alone or first and third)"); [line(kn+', '+('right','left')[h],OM[kn][h],{a:x['hand'][h,i] for a,x in X.items()}) for i,kn in enumerate(KINDS) for h in (0,1)]
 print('BY KIND AND SPEED'); [line(kn+', '+BANDS[b],OM['bands'][kn][b],{a:x['bk'][b,i][1:] for a,x in X.items()}) for i,kn in enumerate(KINDS) for b in range(5)]
