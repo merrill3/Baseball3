@@ -39383,3 +39383,85 @@ MLB's years are within 11 of each other in every cell but one (75 mph, -20: 116 
   3. Then the four's part, the bounce's spread if anything is left for it, then the pass rule and the one judged play on 687 to 690.
 - **Not built on:** the bounce's loss for middle-steep balls (asked-for share .69 and .62 against ours .74 and .72 with no push): read again after the pitcher is right.
 - **Next:** step 7b2f22, dispatched now.
+
+### 691. Step 7b2f22: the pitcher's reach on a ground ball (paper only: no reach lever fitted, no new arm but the null pair). **No rule about when he starts, how far to the side he goes or who yields gives MLB's level share: with every ball let to him he has 30 of 100 middle-steep chops at 60 mph for MLB's 51. He can't get there. Slow that ball at its first bounce as 690's feet asked, and he has 61 with his hard balls unchanged: so most of "his reach" at that speed looks like the bounce's loss. But the same slowing gives him too many at 40 and 50 mph (91 and 73 for 55 and 56). And two arms that differ only by luck are up to 6 of 100 apart in one steep cell** (Dec 30, 2026; `claude/r24-07b2f22`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; 687 to 690 and 561 to 566 not played; `tools/lib/audit/r24-07b2f22/`, told first in `plan.md`)
+
+*MLB 2024 to 2026, its years in brackets. Low balls: launch under 10, no bunts, high parks out. Errors as (.5). Paper: `t5`'s four seasons, every low ball asked again under each rule, so the same balls and no luck between columns.*
+
+🚩 **For you to rule on**
+1. **The bounce's loss for chops at -65 to -51 before the pitcher.** It moves his fast-chop share more than any rule about him, and costs no hard ball. It can't be the whole answer (part 2).
+2. **"Within 6 of 100" is too fine for one cell on four played seasons** (part 3).
+3. **I stopped before fitting and asked you.** You answered: no reach lever, no arm, close on paper. So part 2 of the brief and part 3's items 1 to 5 for `t6` don't exist, and **his misplay's two numbers were not fitted** (the form is written, off by default).
+
+#### 1. What each kind of rule gives (paper)
+| his share of 100 chops at -65 to -51 | 40 mph | 50 | 60 | his hard balls (no chop) |
+|---|---|---|---|---|
+| **MLB** | 55 (56 59 50) | 56 (58 59 51) | 51 (49 51 53) | 14.2 of 1,000 |
+| today, `t5` | 79 | 47 | 25 | 14.7 |
+| he has it if no more than .4 s after another man | 85 | 52 | 27 | no change |
+| ... .9 s | 91 | 58 | 28 | no change |
+| ... 1.3 s | 95 | 63 | **30** | no change |
+| ... .5 s, and nothing over 23 ft to his side | 56 | 35 | 21 | no change |
+| his first step varies (mean .04 s later) | 77 | 45 | 23 | **-42 of 100** |
+| his first step .08 s sooner on every ball | 83 | 52 | 30 | **+63** |
+| ... .16 s | 85 | 57 | 34 | **+183** |
+| ... .3 s | 89 | 64 | 43 | **+263** |
+
+- 34 rules asked: 14 alone, 20 in pairs. By my score over 15 cells today's is 258, and the best that leaves his hard balls alone is 264. **None beats doing nothing.** The two that do (.08 and .16 s sooner) break the hard-ball guard I had set (5 of 100).
+- **Yielding:** he is first to nearly all he can reach already; full priority at the steepest band overshoots at once (90 to 100 of 100 for MLB's 56 to 66).
+- **Not direction.** On MLB's mix of directions *(looked at after)* today's 47 and 25 are 51 and 29. At 60 mph he has 47 of 100 at 8 to 20 degrees off the middle for MLB's 72, and 2 past 30 for 31. *MLB's degrees are written places, drawn toward the man who had the ball.*
+- **What the code does:** the first man there has the ball, no order among them. Every pitcher starts .05 s after his own legs would, his spot varies by 7.5 ft each way, his start doesn't vary.
+
+#### 2. The ball instead of the man
+**Where the ball comes down from its first hop** (first point under glove height; 10th 50th 90th; `t5`)
+
+| exit | seconds | feet from home | feet from his spot | seconds he needs | short by, median | there in time | within 15 degrees of the mound's line: MLB, ours |
+|---|---|---|---|---|---|---|---|
+| 40 | .60 .86 1.00 | 17 24 30 | 26 37 48 | 1.99 2.43 2.89 | 1.62 | 0 of 100 | 29 (29 33 26), 33 |
+| 50 | .96 1.16 1.30 | 33 40 47 | 14 28 42 | 1.50 2.09 2.64 | .94 | 3 | 30 (32 31 27), 28 |
+| 60 | 1.26 1.46 1.60 | 48 56 65 | 11 27 44 | 1.31 2.04 2.72 | .60 | 14 | 28 (29 27 29), 24 |
+
+At 60 mph the ball comes down about level with the mound and 27 ft from him, so he is a half second late and then it is by him. *Ours are degrees from the line through his own spot that day; MLB's from the middle of the field.*
+
+**The first bounce made to keep what 690's feet asked** (.75, .69, .62 of the forward speed at 40, 50, 60 mph, a line between; -65 to -51 only)
+
+| | 40 mph | 50 | 60 |
+|---|---|---|---|
+| pitcher: MLB, today, **slowed** | 55, 79, **91** | 56, 47, **73** | 51, 25, **61** |
+| catcher | 17, 0, 0 | 7, 0, 0 | 1, 0, 0 |
+| first | 6, 11, 5 | 9, 21, 12 | 10, 28, 17 |
+| third | 18, 10, 4 | 21, 31, 15 | 30, 39, 22 |
+| feet picked up, all men, median | 47, 52, 47 | 54, 70, 54 | 61, 83, 61 |
+
+- His hard balls: 14.7 of 1,000, unchanged. **Your guess (40 or more at 60 mph without touching hard balls) is right.**
+- **The feet are no proof.** The kept shares were found by asking for those feet with our men as they are, so 47, 54, 61 come back by construction. The share of each man is the independent reading, and **it says the slowing is too much:** the pitcher ends 10 to 36 too high and third 6 to 14 too low.
+- *Why, as I read it (a guess):* 690 made the ball carry the whole error in feet. Part of it is the catcher, who has none of these balls; part is a bounce that never varies. A smaller loss with the catcher in it may do for 50 and 60 mph. At 40 mph today's share is already too high, so no slowing helps there.
+- At 70 to 85 mph the same line (held at .55, past what 690 asked) gives 52 for MLB's 30 from 14: also too much.
+
+#### 3. The null pair (`t5` against `t5` with one idle draw a ground ball, `85c919db`; as played)
+| his share of 100 | 40 mph | 50 | 60 |
+|---|---|---|---|
+| -66 and steeper | 36.4 to 40.4 (+4.0) | 55.9 to 58.4 (+2.5) | 74.5 to 72.9 (-1.6) |
+| -65 to -51 | 78.3 to 74.8 (-3.5) | 45.5 to 50.4 (**+4.9**) | 24.9 to 30.8 (**+5.9**) |
+| -50 to -36 | 32.9 to 35.0 (+2.1) | 17.5 to 18.1 (+.6) | 10.6 to 10.8 (+.2) |
+
+- **Typical shift 3.4 of 100** (root mean square), where counting alone gives about 2.1. So luck runs about 1.6 times counting. *One pair, nine cells: that ratio is rough. A likely reason is that the same few pitchers' balls hang together; not checked.*
+- **To bring luck under 3 at two errors a cell needs about 5,800 balls an arm** (2,200 by counting alone). These cells hold 580 to 2,490. Pooling a band over 40 to 70 mph (about 2,000 to 5,200) gives about 2 to 3 at one error; all nine cells together about 1. **Better: paper on the same balls, where this luck is gone.** A played arm should be judged on pooled bands, not cells.
+- **Guards, shift by luck:** hits of 1,000 low balls 276.0 to 276.3; infield hits 69.0 to 68.5; by sprint speed, slow to fast, -2.3, -1.0, -1.2, **+5.3**; double plays 51.9 to 52.7; his hits and errors by kind (soft chops, hard chops, other soft, other hard) 17.2 to 16.9, 29.3 to 28.5, 14.7 to 13.5, 23.6 to 23.9; median feet had under 50 mph 75.2 to 72.1; his hard balls within 10 degrees 8.4 both.
+- *So 688's guard on flat balls under 50 mph (1.3 ft) may well have been luck; it used flat balls only, so the two don't compare exactly.*
+
+#### 4. What cancels
+1. **His total of soft chops is near MLB's (33.1 of 1,000 for 36.1 on paper) by too many slow ones and too few fast ones.**
+2. **A sooner start would have scored better** (201 for 258) by giving him chops with one hand and three times his hard balls with the other.
+3. **The slowed ball's feet are right with the wrong men:** pitcher too many, catcher none.
+
+#### 5. Told and got
+- **Yours:** 1 wrong on paper (no such rule found). 5 depends on the kind: yielding and the side limit leave hard balls alone, any change of start doesn't. 2, 3, 4 and 6 not read (no `t6`). The bounce guess in your answer: right.
+- **Mine:** 1 wrong (a sooner start scored best alone, and the best pair wasn't a fifth better). 3 right in direction (I doubted seven of nine; no set gets there within the guard). 2, 4, 5, 6 and 7 not read.
+
+#### 6. Chosen after rows were seen
+The question to you (I had read `t5`'s rows by then; the brief wanted it before); the split by direction (`why22.py`); the bounce reading, its line in exit speed and its .55 floor; the hop table; the luck sums. The rules, the score and the guard were told first.
+
+**Checksums** (`gametest.js 1000 7`, levers off): `7aa3cff8`, `39096a04`, `cfa2be74`, `d967b5d0`, `a75a19bb` all came back. *A paper-only hook in the bounce was added to the copy afterwards; `a75a19bb` came back with it too, the other four weren't run again.* New: `t5n` `85c919db`.
+
+**Next (suggested):** on paper, the kept share for this band fitted on who has the ball and the feet together, with the catcher's part named and not absorbed; then the pitcher, if anything is left; then his misplay on the right balls.

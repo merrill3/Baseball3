@@ -1,0 +1,10 @@
+40 within 15 deg: MLB 29 (29 33 26) n 494
+  today  n 833: down at s 0.60 0.86 1.00, feet from home 17 24 30, from his spot 26 37 48; he needs s 1.99 2.43 2.89; short by s 1.07 1.62 2.24; there in time 0; within 15 deg 33; he has 79
+  slowed n 833: down at s 0.60 0.86 1.00, feet from home 15 21 26, from his spot 28 39 50; he needs s 2.07 2.50 2.93; short by s 1.15 1.68 2.28; there in time 0; within 15 deg 33; he has 91
+50 within 15 deg: MLB 30 (32 31 27) n 1314
+  today  n 1122: down at s 0.96 1.16 1.30, feet from home 33 40 47, from his spot 14 28 42; he needs s 1.50 2.09 2.64; short by s 0.32 0.94 1.52; there in time 3; within 15 deg 28; he has 47
+  slowed n 1122: down at s 0.96 1.16 1.36, feet from home 28 33 38, from his spot 19 31 44; he needs s 1.73 2.20 2.70; short by s 0.53 1.05 1.57; there in time 1; within 15 deg 28; he has 73
+60 within 15 deg: MLB 28 (29 27 29) n 1463
+  today  n 1175: down at s 1.26 1.46 1.60, feet from home 48 56 65, from his spot 11 27 44; he needs s 1.31 2.04 2.72; short by s -0.13 0.60 1.28; there in time 14; within 15 deg 24; he has 25
+  slowed n 1175: down at s 1.30 1.46 1.60, feet from home 39 44 49, from his spot 13 27 41; he needs s 1.43 2.03 2.61; short by s -0.03 0.57 1.19; there in time 11; within 15 deg 24; he has 61
+counts, ours, -66 -65 -50 by 40 50 60 70-85: [[742, 739, 581, 311], [833, 1122, 1175, 1270], [974, 1775, 2490, 4598]]
