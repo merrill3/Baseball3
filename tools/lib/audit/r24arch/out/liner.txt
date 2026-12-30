@@ -1,0 +1,20 @@
+low balls 155789
+launch -90 to -35, mph 0-70: n 4659 of 1000 low 29.91 | caught as a liner of 100: 0.0 | other outs 80.1 | hits 16.2 | errors 2.9 | bb_type line_drive share 0.0
+launch -90 to -35, mph 70-90: n 838 of 1000 low 5.38 | caught as a liner of 100: 0.0 | other outs 86.2 | hits 10.7 | errors 2.1 | bb_type line_drive share 0.0
+launch -90 to -35, mph 90-200: n 19 of 1000 low 0.12 | caught as a liner of 100: 0.0 | other outs 94.7 | hits 5.3 | errors 0.0 | bb_type line_drive share 0.0
+launch -35 to -15, mph 0-70: n 875 of 1000 low 5.62 | caught as a liner of 100: 0.0 | other outs 84.9 | hits 11.5 | errors 2.2 | bb_type line_drive share 0.0
+launch -35 to -15, mph 70-90: n 697 of 1000 low 4.47 | caught as a liner of 100: 0.0 | other outs 90.1 | hits 6.9 | errors 0.9 | bb_type line_drive share 0.1
+launch -35 to -15, mph 90-200: n 409 of 1000 low 2.63 | caught as a liner of 100: 0.2 | other outs 88.8 | hits 9.3 | errors 0.5 | bb_type line_drive share 0.2
+launch -15 to 0, mph 0-70: n 470 of 1000 low 3.02 | caught as a liner of 100: 0.0 | other outs 84.0 | hits 13.6 | errors 0.9 | bb_type line_drive share 0.0
+launch -15 to 0, mph 70-90: n 768 of 1000 low 4.93 | caught as a liner of 100: 0.0 | other outs 84.4 | hits 13.4 | errors 0.8 | bb_type line_drive share 0.1
+launch -15 to 0, mph 90-200: n 1285 of 1000 low 8.25 | caught as a liner of 100: 0.3 | other outs 76.6 | hits 21.2 | errors 0.5 | bb_type line_drive share 0.8
+launch 0 to 5, mph 0-70: n 84 of 1000 low 0.54 | caught as a liner of 100: 0.0 | other outs 65.5 | hits 27.4 | errors 2.4 | bb_type line_drive share 0.0
+launch 0 to 5, mph 70-90: n 119 of 1000 low 0.76 | caught as a liner of 100: 19.3 | other outs 46.2 | hits 32.8 | errors 0.8 | bb_type line_drive share 29.4
+launch 0 to 5, mph 90-200: n 326 of 1000 low 2.09 | caught as a liner of 100: 25.5 | other outs 27.6 | hits 45.4 | errors 1.2 | bb_type line_drive share 48.8
+launch 5 to 10, mph 0-70: n 84 of 1000 low 0.54 | caught as a liner of 100: 41.7 | other outs 35.7 | hits 20.2 | errors 2.4 | bb_type line_drive share 46.4
+launch 5 to 10, mph 70-90: n 230 of 1000 low 1.48 | caught as a liner of 100: 55.7 | other outs 20.4 | hits 23.5 | errors 0.4 | bb_type line_drive share 71.7
+launch 5 to 10, mph 90-200: n 236 of 1000 low 1.51 | caught as a liner of 100: 52.1 | other outs 13.6 | hits 34.3 | errors 0.0 | bb_type line_drive share 80.9
+0 to 10, 70 up, 2024: n 307 of 1000 low 1.97 | caught as a liner of 100: 41.0 | other outs 25.1 | hits 33.6 | errors 0.0 | bb_type line_drive share 59.6
+0 to 10, 70 up, 2025: n 322 of 1000 low 2.07 | caught as a liner of 100: 39.4 | other outs 22.0 | hits 37.6 | errors 0.6 | bb_type line_drive share 63.7
+0 to 10, 70 up, 2026: n 282 of 1000 low 1.81 | caught as a liner of 100: 36.9 | other outs 27.0 | hits 34.8 | errors 1.4 | bb_type line_drive share 57.4
+0 to 10, 70 up, all: n 911 of 1000 low 5.85 | caught as a liner of 100: 39.2 | other outs 24.6 | hits 35.3 | errors 0.7 | bb_type line_drive share 60.4

@@ -1,0 +1,18 @@
+hits 14.14 (14.37 14.42 13.40 14.38)
+  a_lost_won_without     12.04 (12.00 12.01 11.52 12.62) 85 of 100
+  c2_lost_beaten_anyway  0.47 (0.45 0.60 0.45 0.36) 3 of 100
+  c1_clean_throw_lost    1.63 (1.89 1.81 1.43 1.40) 12 of 100
+  d_nobody_in_time       0.01 (0.03 0.00 0.00 0.00) 0 of 100
+kinds of his balls by the play mark: {2: np.float64(64.52), 3: np.float64(0.33), 4: np.float64(0.01), 5: np.float64(4.43)} | errors 0.33 (0.24 0.36 0.28 0.45)  of them wild throws 0.33 (0.24 0.36 0.28 0.45)
+time lost, all 31.96 (32.10 32.31 30.78 32.65) of them hits 12.50 (12.45 12.61 11.98 12.98) outs 19.31 (19.57 19.54 18.69 19.44) | dropped liner 0.16 (0.24 0.22 0.11 0.08)
+got by him first, whoever had it 9.59 (9.87 9.67 9.43 9.41)  hits 3.25 (3.43 3.31 2.88 3.37)  to the outfield 2.26 (2.43 2.31 2.00 2.30)
+by speed: had | a_lost_won_without | c2_lost_beaten_anyway | c1_clean_throw_lost | d_nobody_in_time | time lost | lost, still out | got by him | MLB off him (hits + outs) | MLB other hits
+  <50   9.09 | 0.71 | 0.09 | 0.63 | 0.01 | 1.29 | 0.49 | 0.16 | 0.08 | 0.89
+  50    10.87 | 0.67 | 0.07 | 0.66 | 0.00 | 1.35 | 0.61 | 0.38 | 0.24 | 1.15
+  60    12.27 | 2.13 | 0.18 | 0.26 | 0.00 | 4.71 | 2.37 | 1.00 | 0.53 | 1.12
+  70    10.98 | 2.21 | 0.09 | 0.08 | 0.00 | 5.32 | 3.00 | 1.57 | 0.99 | 0.54
+  80    9.44 | 2.11 | 0.03 | 0.01 | 0.00 | 6.23 | 4.06 | 1.84 | 1.19 | 0.40
+  90    10.43 | 2.84 | 0.00 | 0.00 | 0.00 | 8.40 | 5.50 | 2.55 | 2.41 | 0.43
+  100+  6.20 | 1.36 | 0.00 | 0.00 | 0.00 | 4.66 | 3.27 | 2.09 | 1.87 | 0.43
+clean, throw lost: his margin at the base 10 50 90 -0.77 -0.28 0.06 | his feet 29 36 44 | seconds to the ball 2.32 2.60 2.90
+time lost, hits: seconds lost 10 50 90 1.76 3.40 6.89 | margin had he held it 0.61 2.07 2.45

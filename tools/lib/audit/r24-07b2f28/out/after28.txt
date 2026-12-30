@@ -1,0 +1,12 @@
+hits of 1,000 low balls by launch, less MLB (error): as played | level x .5
+  <-35     +1.6 (0.2) | -0.1 (0.2)
+  -35:-15  +2.8 (0.2) | +1.3 (0.1)
+  -15:0    +2.4 (0.2) | +0.5 (0.2)
+  0:10     -1.5 (0.1) | -1.6 (0.1)
+hits and errors of 100 had by launch, under 70 | 70 up: MLB (years; error), ours, ours with no misplay, level that matches MLB (x today); ours caught in the air of 100
+  <-35     15 (14 16 14; 0.8) 20 (0.7), 8, 0.55; 0 | 13 (13 10 15; 1.3) 36 (2.2), 6, 0.21; 0
+  -35:-15  6 (7 6 7; 0.9) 10 (0.9), 1, 0.57; 0 | 8 (7 9 8; 0.8) 27 (1.1), 1, 0.26; 0
+  -15:0    9 (12 10 6; 1.9) 14 (2.1), 4, 0.51; 0 | 17 (15 18 18; 0.9) 25 (0.8), 1, 0.58; 0
+  0:10     24 (27 30 13; 5.3) 10 (1.8), 5, none under 1; 32 | 32 (29 34 33; 1.6) 5 (0.7), 1, none under 1; 73
+70 up, hits of 1,000 within this many degrees of the middle, MLB, ours: 4: 0.9 3.0; 7: 1.7 4.9; 12: 2.8 7.0; 20: 3.8 8.2; 90: 4.9 8.7;
+MLB 70 up his hits, side 10 50 90 degrees: off him nan nan nan | not nan nan nan | his outs -4 5 18 | ours outs -11 -0 10
