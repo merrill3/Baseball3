@@ -16,7 +16,7 @@ class Side:                 # the chances of seasons S of an arm
     def hands(s,e,w,o):     # 687's by-hand rows: lead and gain on all tries, the rest on ordinary ones; left less right
         q=e['T2']-OM['mean']<6; f=lambda x,k:np.subtract(*[(w*x)[k&(s.left==h)].sum()/w[k&(s.left==h)].sum() for h in (1,0)]); a=w>=0; return dict(lead=f(e['T2']-e['gain'],a),release=f(e['T2'],q),gain=f(e['gain'],a),feet=f(e['d'],q),caught=100*f(o,q))
     def draw(s,e,w,o,rng):  # {season: tables}, tries and outcomes drawn
-        n=rng.poisson(w*KAP); i=np.repeat(np.arange(len(w)),n); j=s.ix[i]; t=s.c[['y','p','c','r','v','left','occ']].iloc[j].reset_index(drop=True); t['base']=1; t['g']=s.g[j]
+        n=rng.poisson(w*KAP); i=np.repeat(np.arange(len(w)),n); j=s.ix[i]; t=s.c[['y','p','c','r','v','left','occ']].iloc[j].reset_index(drop=True); t.attrs={}; t['base']=1; t['g']=s.g[j]
         for k in ('gain','T2','d','pop'): t[k]=e[k][i]
         t['lead']=t.T2-t.gain; t['out']=(rng.random(len(i))<o[i]).astype(int); r={}
         for y in s.S: q=t[t.y==y].reset_index(drop=True); z=dict(s.Z[y]); z['t']=q; z['T']=pd.DataFrame(dict(y=y,g=q.g,base=1,who=q.r,v=q.v,out=q.out,occ=q.occ,onpitch=ONP)); r[y]=z
