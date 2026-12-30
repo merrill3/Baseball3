@@ -1,0 +1,24 @@
+# 7b2u11 part 3: who goes. Both sides by 661's and 662's code; then what moves the share (the emulator, tries drawn; all tries kept the same number). NOT an arm.   python3 -W ignore who673.py > out/who673.txt
+from emu673 import *; Q5=(10,25,50,75,90)
+def one3(a,both,m=162):
+    q=a[(a.n_init>=m)&a.H1.notna()&(a.HG.notna() if both else True)]; x=100*q.t/q.n_init; r=who(a,both); th=np.digitize(q.v,np.quantile(q.v,[1/3,2/3]),right=True); o=list(np.percentile(x,Q5))+[r['tries third %d'%i] for i in (1,2,3)]+[r['habit'],r['share'],100*np.mean(q.t==0)]
+    return o+[100*np.mean(q.t[th==i]==0) for i in range(3)]+[np.percentile(x[th==i],p) for i in range(3) for p in (50,90)]+[np.average(q.v,weights=q.n_init)]
+N=['10','25','50','75','90','slow third','middle','fast','habit','share','no try at all, of 100 runners']+['no try, '+t for t in ('slow','middle','fast')]+['%s third, runner %d'%(t,p) for t in ('slow','middle','fast') for p in (50,90)]+['speed, by chances']
+def _b(a): d,both,s=a; rng=np.random.default_rng(s); ix=d.groupby('id').indices; ids=rng.permutation(list(ix)); return one3(d.iloc[np.concatenate([ix[i] for i in rng.choice(ids,len(ids))])].reset_index(drop=True),both)
+def _e(a):
+    nm,ch,s=a; c=chances(); c=c[(c.occ==1)].reset_index(drop=True); l=dict(copy.deepcopy(L0)); w0=E0.emu(c,l,1)['g0']*mult(l['when'],c,0); l.update(ch); e=E0.emu(c,l,1); w=e['g0']*mult(l['when'],c,0); w=w*w0.sum()/w.sum(); rng=np.random.default_rng(s); t=(rng.random(len(w))<w)*1.; out=(rng.random(len(w))<e['pout'])*t
+    d=pd.DataFrame(dict(id=c.rk.values,y=c.y.values,t=t,o=out,v=c.v.values,H1=12+c.ld.values,g=e['gain']*t)); g=d.groupby('id').agg(y=('y','first'),n_init=('t','size'),t=('t','sum'),o=('o','sum'),v=('v','mean'),H1=('H1','mean'),g=('g','sum')).reset_index(); r=one3(g.assign(HG=0.),False); z=g[g.t>0]; m=z.o.sum()/z.t.sum(); _,sp,_,_=bn(z.o,z.t,np.column_stack([np.ones(len(z)),z.v-27.5]),.2); V=spd(g.v[g.n_init>=162]); return nm,r+[100*sp*m*(1-m)]
+if __name__=='__main__':
+    M=mtabs()['a']; Z=[season((DD,'c4',s)) for s in ALL]; P=pd.concat([z['P'] for z in Z]); T=pd.concat([z['T'] for z in Z]); a=L6.runners(dict(P=P,T=T,Tall=T),.435)
+    with Pool(4) as p: Bm=np.array(list(p.map(_b,[(M,True,s) for s in range(80)]))).std(0,ddof=1)
+    ym=[one3(M[M.y==y].reset_index(drop=True),True) for y in (2024,2025,2026)]; ys=[one3(a[a.y==s].reset_index(drop=True),False) for s in ALL]; m,o=one3(M,True),one3(a,False); sy=np.std(ym,0,ddof=1); so=np.std(ys,0,ddof=1)/8**.5
+    print('tries of 100 chances; error: MLB the larger of runners redrawn (80) and the sd of its years; ours the seasons\'\n%-32s MLB (error)    ours, eight seasons (error)   off, errors  ratio | ours by season'%'')
+    for i,n in enumerate(N): em=max(Bm[i],sy[i]); print('%-32s %6.2f (%.2f)  %6.2f (%.2f)  %+5.1f  %.2f | %s'%(n,m[i],em,o[i],so[i],(o[i]-m[i])/max(np.hypot(em,so[i]),1e-9),o[i]/m[i] if m[i] else np.nan,' '.join('%.2f'%y[i] for y in ys)))
+    for nm,b,h in (('MLB',M,True),('ours',a,False)):
+        q=b[(b.n_init>=162)&b.H1.notna()&(b.HG.notna() if h else True)]; e=[0,25.5,26.5,27,27.5,28,28.5,29,40]; print('%-5s tries of 100 by top speed (runners): '%nm+' | '.join('%g-%g %.2f (%d)'%(x,y,100*q.t[(q.v>=x)&(q.v<y)].sum()/max(q.n_init[(q.v>=x)&(q.v<y)].sum(),1),((q.v>=x)&(q.v<y)).sum()) for x,y in zip(e,e[1:])))
+        print('      lead sd %.2f ft, with speed held %.2f%s; r with speed %.2f'%(q.H1.std(),L6.resid(q,'H1',q.n_init).std(),'; gain on held pitches sd %.2f, speed held %.2f'%(q.HG.std(),L6.resid(q,'HG',q.n_init).std()) if h else '',np.corrcoef(q.H1,q.v)[0,1]))
+        y=100*q.t/q.n_init; V=spd(q.v); x=(q.H1-q.H1.mean()).values; bb,s,_,se=bn(q.t,q.n_init,np.column_stack([V,x])); print('      a foot of lead: tries x%.3f (%.3f in logs, error %.3f)'%(np.exp(bb[5]),bb[5],se[5])+('; '+(lambda z:'with the gain: lead %.3f (%.3f), gain %.3f (%.3f)'%(z[0][5],z[3][5],z[0][6],z[3][6]))(bn(q.t,q.n_init,np.column_stack([V,x,q.HG-q.HG.mean()]))) if h else ''))
+    F=L0['feet']; H0=L0['habit']; VV={'as played':{},'seen 0':dict(seen=0.),'seen .2':dict(seen=.2),'seen .7':dict(seen=.7),'lead and jump x1.5':dict(feet=F*1.5),'lead and jump x2':dict(feet=F*2),'habit .56':dict(habit=.56),'habit .50':dict(habit=.5),'after half':dict(after=[A/2,L0['after'][1]]),'x1.5 and habit .56':dict(feet=F*1.5,habit=.56),'x1.5, seen .2':dict(feet=F*1.5,seen=.2),'green 0.24':dict(green=.24),'green .34':dict(green=.34)}
+    with Pool(4) as p: R1=list(p.map(_e,[(n,c,s) for n,c in VV.items() for s in range(6)]))
+    print('the emulator, tries drawn, six sets a line (sd of a set in brackets), the number of tries kept\n%-24s 10 25 50 75 90 | thirds | habit | share | runners\' spread in men caught'%'')
+    for n in VV: q=np.array([r for k,r in R1 if k==n]); z=q.mean(0); s=q.std(0,ddof=1); print('%-24s %s | %s | %.3f | %.1f (%.1f) | %.1f (%.1f)'%(n,' '.join('%.2f'%v for v in z[:5]),' '.join('%.2f'%v for v in z[5:8]),z[8],z[9],s[9],z[-1],s[-1]))
