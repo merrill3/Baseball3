@@ -1,0 +1,2 @@
+C n 1686, margin s 10 50 90 [0.44 1.07 1.68] | clean 1.7, always misplayed 48.2; today (infielders) 2.7 | MLB under -35: 12.7 (13.6 12.8 11.6), all launches 12.7 (13.6 13.0 11.6; n 722) | slow to match all-launch: 0.238, under -35: 0.236
+P n 3615, margin s 10 50 90 [0.08 0.99 1.82] | clean 8.7, always misplayed 65.1; today (his own) 20.5 | MLB under -35: 15.8 (13.7 18.7 14.9), all launches 14.5 (13.1 17.1 13.5; n 3206) | slow to match all-launch: 0.104, under -35: 0.126
