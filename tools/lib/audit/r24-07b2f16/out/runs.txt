@@ -1,0 +1,2 @@
+t1b  runs a team-game 4.331 (4.32 4.32 4.30 4.38) | hits of 1,000 at-bats 236.5
+t1c  runs a team-game 4.306 (4.27 4.25 4.33 4.38) | hits of 1,000 at-bats 235.4

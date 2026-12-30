@@ -1,0 +1,18 @@
+t1a played less its paper, hits and errors of 100, by man hard and soft: +0.26 +0.18 -0.21 +0.19 +0.40 -1.05 +0.33 -0.26 | errors +0.03 | chi2 58 over 64
+t1b played less its paper, hits and errors of 100, by man hard and soft: +0.20 -0.41 +0.19 -0.08 +0.25 -0.40 +0.17 -0.38 | errors +0.04 | chi2 43 over 64
+t1a as played against MLB, 64 cells: misfit 141.2
+t1b as played against MLB, 64 cells: misfit 122.0
+t1a played less paper, smooth: chi2 12.3 over 10 | tilt a second, hard +1.1 (0.9) soft +0.7 (1.2)
+t1b played less paper, smooth: chi2 6.9 over 10 | tilt a second, hard -0.1 (0.8) soft +1.8 (1.2)
+[paper]   all 64 cells           misfit at adapt -0.60:139.2 -0.40:125.3 -0.20:121.1 +0.00:122.6 +0.10:124.6 +0.20:127.2 +0.35:131.8 +0.50:137.1 +0.70:144.9 | a parabola: best -0.05 (0.22), misfit there 123
+  THE FIT (paper), adapt held to 0 to .7: at 0.1098 ev 0.327 time 1.329 err 0.311 adapt 0.000 | misfit 122.6 | a second, the four, hard MLB -5.8 fit -4.6, soft MLB -8.9 fit -7.4
+[smooth]   all 64 cells           misfit at adapt -0.60:99.7 -0.40:89.5 -0.20:85.5 +0.00:85.5 +0.10:86.5 +0.20:87.9 +0.35:90.5 +0.50:93.8 +0.70:99.0 | a parabola: best +0.02 (0.21), misfit there 86
+  THE FIT (smooth), adapt held to 0 to .7: at 0.1131 ev 0.255 time 1.333 err 0.301 adapt 0.000 | misfit 85.5 | a second, the four, hard MLB -5.8 fit -4.7, soft MLB -8.9 fit -5.8
+[cells]   all 64 cells           misfit at adapt -0.60:172.9 -0.40:132.7 -0.20:106.8 +0.00:92.5 +0.10:89.0 +0.20:87.7 +0.35:89.5 +0.50:95.7 +0.70:111.0 | a parabola: best +0.23 (0.11), misfit there 86
+    luck of the played arms in it 88 59 37 21 16 13 11 13 21 | taken off: 84.4 73.6 70.2 71.4 73.0 75.2 78.9 83.1 89.8 | best -0.05
+[paper]   hard only              misfit at adapt -0.60:37.2 -0.40:34.8 -0.20:33.8 +0.00:33.7 +0.10:34.0 +0.20:34.4 +0.35:35.0 +0.50:35.8 +0.70:37.1 | a parabola: best +0.01 (0.40), misfit there 34
+[paper]   soft only              misfit at adapt -0.60:40.1 -0.40:34.4 -0.20:34.5 +0.00:38.0 +0.10:40.4 +0.20:43.1 +0.35:47.3 +0.50:51.4 +0.70:56.8 | a parabola: best -0.32 (0.25), misfit there 36
+[paper]   first only             misfit at adapt -0.60:6.5 -0.40:6.3 -0.20:5.8 +0.00:5.7 +0.10:5.7 +0.20:5.8 +0.35:5.9 +0.50:6.0 +0.70:6.0 | a parabola: best +0.17 (0.89), misfit there 6
+[paper]   second only            misfit at adapt -0.60:16.5 -0.40:18.1 -0.20:19.8 +0.00:21.4 +0.10:22.2 +0.20:23.0 +0.35:24.3 +0.50:25.6 +0.70:27.6 | a parabola: best -8.72 (1.44), misfit there -15
+[paper]   third only             misfit at adapt -0.60:25.7 -0.40:20.2 -0.20:16.7 +0.00:14.2 +0.10:13.3 +0.20:12.8 +0.35:12.4 +0.50:12.5 +0.70:13.3 | a parabola: best +0.38 (0.27), misfit there 12
+[paper]   short only             misfit at adapt -0.60:20.8 -0.40:13.6 -0.20:11.6 +0.00:12.7 +0.10:12.8 +0.20:13.6 +0.35:14.8 +0.50:16.0 +0.70:17.8 | a parabola: best +0.05 (0.26), misfit there 12

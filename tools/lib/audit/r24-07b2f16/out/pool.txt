@@ -1,0 +1,26 @@
+t1b and t1c together (eight seasons' games) beside MLB: a second slower, hits of 100 (error); level
+ hits
+  hard, all              MLB   -5.7 (0.7)   9.1 | ours   -4.1 (0.4)   8.3 | +1.6, 2.1 errors
+  hard, the four         MLB   -5.1 (0.7)   8.3 | ours   -4.5 (0.4)   8.3 | +0.6, 0.8 errors
+  soft, the four         MLB   -8.1 (0.9)   6.6 | ours   -6.2 (0.6)   7.0 | +1.9, 1.8 errors
+  hard, first            MLB   -2.5 (1.7)   7.0 | ours   -1.2 (0.9)   7.0 | +1.4, 0.7 errors
+  hard, second           MLB   -3.5 (1.1)   6.8 | ours   -3.5 (0.7)   7.0 | +0.0, 0.0 errors
+  hard, third            MLB   -8.5 (1.6)   9.8 | ours   -7.0 (0.9)   9.2 | +1.5, 0.8 errors
+  hard, short            MLB   -7.7 (1.2)   9.5 | ours   -7.6 (0.7)   9.6 | +0.1, 0.1 errors
+  hard, pitcher          MLB  -16.2 (4.8)  26.1 | ours   +2.4 (1.3)   6.8 | +18.6, 3.7 errors
+  soft, first            MLB   -5.0 (1.7)   3.7 | ours   -1.1 (0.9)   3.2 | +3.9, 2.0 errors
+  soft, second           MLB   -4.4 (1.6)   6.0 | ours   +0.6 (1.1)   7.0 | +5.0, 2.5 errors
+  soft, third            MLB   -9.8 (1.7)   7.2 | ours  -12.7 (1.3)   7.1 | -2.8, -1.3 errors
+  soft, short            MLB  -14.0 (1.7)   8.2 | ours  -14.6 (1.3)   8.9 | -0.6, -0.3 errors
+  soft, pitcher          MLB  -17.9 (4.8)  15.0 | ours   -0.8 (0.9)   1.9 | +17.1, 3.5 errors
+  hard chop              MLB   -6.9 (0.9)   5.7 | ours   -5.0 (0.6)   7.0 | +2.0, 1.8 errors
+  soft chop              MLB  -14.5 (0.9)  11.8 | ours  -16.2 (0.6)  10.9 | -1.7, -1.5 errors
+  soft chop, first       MLB  -11.8 (1.5)   4.4 | ours   -5.7 (0.7)   2.7 | +6.1, 3.7 errors
+  soft chop, second      MLB  -16.5 (2.0)   7.3 | ours  -11.4 (1.3)   8.6 | +5.1, 2.1 errors
+  soft chop, third       MLB  -25.1 (2.2)  20.5 | ours  -38.1 (1.3)  17.9 | -13.0, -5.2 errors
+  soft chop, short       MLB  -25.8 (2.5)  11.0 | ours  -45.0 (1.8)  16.6 | -19.2, -6.3 errors
+  soft chop, pitcher     MLB   -6.3 (2.0)  10.0 | ours   -2.6 (0.8)   2.8 | +3.6, 1.7 errors
+ errors
+  hard, all              MLB   -0.7 (0.4)   2.2 | ours   +0.1 (0.2)   2.5 | +0.8, 1.8 errors
+  hard, the four         MLB   -0.8 (0.4)   2.3 | ours   +0.2 (0.2)   2.6 | +1.0, 2.2 errors
+  soft, the four         MLB   -0.6 (0.5)   2.1 | ours   +0.2 (0.3)   1.6 | +0.8, 1.4 errors
