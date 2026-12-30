@@ -1,0 +1,18 @@
+held of 100 by feet to go: 40-50 57.1 | 50-52 28.5 | 52-54 18.5 | 54-56 12.7 | 56-58 11.6 | 58-60 9.9 | 60-62 9.0 | 62-64 8.7 | 64-80 16.0
+delayed of 100:            40-50 0.0 | 50-52 0.0 | 52-54 0.0 | 54-56 0.0 | 56-58 0.0 | 58-60 0.0 | 60-62 0.8 | 62-64 8.7 | 64-80 88.2
+caught of 100 throws:      40-50 0.0 | 50-52 4.6 | 52-54 8.9 | 54-56 14.7 | 56-58 25.7 | 58-60 39.5 | 60-62 54.5 | 62-64 55.6 | 64-80 45.1 (all 25.5)
+held by year: 16.8 16.6 16.0; of delayed tries 14, of the rest 16.5
+feet run between the pitch's release and the catch: mean 9.74, 10 50 90 8.63 9.70 10.99; at .40 to .43 s that is 22.6 to 24.3 ft/s; primary lead mean 22.73
+a foot farther: held of 100 between catchers -2.08 (0.60), between tries -2.76 (0.11); a tenth of pop: +2.92 (0.96)
+held by catcher-season (15 tries or more), 10 25 50 75 90: 8 12 16 21 25; sd 6.6, luck alone 5.9
+throws made: the row 5.35 (0.76), tenth 13.42 (1.17); its tenth asks 5.04 by Savant's seconds, 5.79 by the curve; between tries 4.71 (0.15)
+  2024 throws made: row 5.90 (1.36), tenth 13.23 (1.87)
+  2025 throws made: row 6.23 (1.40), tenth 15.81 (2.26)
+  2026 throws made: row 4.92 (1.48), tenth 11.63 (2.07)
+  right model with holds, Savant's seconds     the throws MLB held              width 0.208; a foot 3.24, tenth 10.17, between tries 3.17; drawn sd 0.55; MLB sits -0.8 of these errors off, -0.7 of .58
+  right model with holds, Savant's seconds     held by feet, speed and delay    width 0.200; a foot 3.59, tenth 10.17, between tries 3.23; drawn sd 0.52; MLB sits -1.5 of these errors off, -1.3 of .58
+  right model with holds, the curve's seconds  the throws MLB held              width 0.188; a foot 3.72, tenth 10.17, between tries 3.59; drawn sd 0.45; MLB sits -2.0 of these errors off, -1.6 of .58
+  right model with holds, the curve's seconds  held by feet, speed and delay    width 0.180; a foot 4.09, tenth 10.17, between tries 3.65; drawn sd 0.52; MLB sits -2.5 of these errors off, -2.2 of .58
+  ours on paper, tenth 10.19 and caught 21.4 kept, no holds                          : width 0.189, a foot 4.23, between tries 4.37; held 0.0 of 100
+  ours on paper, tenth 10.19 and caught 21.4 kept, MLB's holds by feet               : width 0.164, a foot 4.32, between tries 4.47; held 17.7 of 100
+  ours on paper, tenth 10.19 and caught 21.4 kept, holds the same at every distance  : width 0.152, a foot 4.24, between tries 4.39; held 17.7 of 100

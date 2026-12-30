@@ -1,0 +1,12 @@
+160 drawn sets a line, eight seasons each; sd: between sets
+part off                           | row on outs (sd)  tenth | row on the chance (sd)  tenth | slope, sec a foot, ARITHMETIC | chance row less arithmetic | tries, caught | lasting share of distance
+as played                          |  4.41 (0.27) 10.40 |  4.38 (0.07) 10.41 | 106.9 0.0424  4.53 | -0.14 | 46834 22.7 | 0.35
+  the error of four seasons pooled, true: 0.41 and 0.39; of one season 0.81; an sd of four seasons over root 4, 10 25 50 75 90 of the sets: 0.19 0.25 0.35 0.47 0.60; sets where one four reads .80 or more: 2 of 100; .44 or less: 70; one of each: 4
+seen 0                             |  4.99 (0.27) 11.52 |  4.99 (0.07) 11.54 | 117.5 0.0432  5.07 | -0.08 | 31324 30.9 | 0.43
+seen all                           |  3.64 (0.32)  9.04 |  3.63 (0.07)  9.03 |  98.1 0.0417  4.09 | -0.46 | 62949 16.2 | 0.43
+hold 0                             |  4.81 (0.35) 10.98 |  4.75 (0.09) 11.02 | 112.0 0.0425  4.76 | -0.01 | 45564 24.1 | 0.09
+adapt 0                            |  3.84 (0.22)  9.29 |  3.85 (0.07)  9.32 |  97.8 0.0419  4.10 | -0.25 | 54118 19.9 | 0.38
+lead and jump spread 0             |  4.45 (0.27) 10.56 |  4.44 (0.08) 10.54 | 107.6 0.0426  4.59 | -0.14 | 47103 22.6 | 0.34
+flight the same                    |  4.34 (0.28) 10.36 |  4.35 (0.07) 10.33 | 106.2 0.0423  4.49 | -0.15 | 46784 22.2 | 0.34
+catchers dealt at random           |  4.51 (0.31) 10.51 |  4.47 (0.09) 10.49 | 106.5 0.0424  4.51 | -0.04 | 47255 22.5 | 0.12
+catchers all alike in the pitchers |  5.80 (0.25) 12.95 |  5.83 (0.06) 12.96 | 129.6 0.0452  5.86 | -0.03 | 46827 47.0 | 0.44

@@ -1,0 +1,11 @@
+200 splits; errors: catcher-seasons drawn whole, 200
+side                  | lasting share of a season's mean distance (pop, speed held) | the row, luck in | luck out (one half's distance for the other's) | half-seasons' plain row | spread lasting, ft
+MLB                   | 0.30 (0.08) | 2.82 (0.58) | 2.62 (2.69); redrawn 10 25 50 75 90: -1.20 0.55 2.55 4.24 5.76 | 2.85 (0.40) | 0.44 of 0.81
+  from the tries' own spread: sd of one try 4.29 ft, 40 tries a catcher-season (10 25 50 75 90: 19 26 38 51 64); sd of means 0.89, luck alone gives 0.68: 42 of 100 of the spread is lasting
+  between tries of the same catcher-season (all luck): a foot 3.11 (0.10)
+ours, eight seasons   | 0.25 (0.07) | 4.56 (0.31) | 5.16 (1.23); redrawn 10 25 50 75 90: 3.60 4.40 5.15 6.17 6.86 | 4.48 (0.16) | 0.35 of 0.70
+  from the tries' own spread: sd of one try 4.53 ft, 56 tries a catcher-season (10 25 50 75 90: 19 27 49 80 108); sd of means 0.77, luck alone gives 0.60: 38 of 100 of the spread is lasting
+  between tries of the same catcher-season (all luck): a foot 4.42 (0.05)
+ours, judged four     | 0.28 (0.09) | 5.15 (0.44) | 7.43 (2.59); redrawn 10 25 50 75 90: 4.42 5.91 7.27 9.54 13.47 | 4.83 (0.27) | 0.37 of 0.70
+  from the tries' own spread: sd of one try 4.52 ft, 58 tries a catcher-season (10 25 50 75 90: 20 27 50 81 110); sd of means 0.75, luck alone gives 0.59: 37 of 100 of the spread is lasting
+  between tries of the same catcher-season (all luck): a foot 4.42 (0.07)

@@ -1,0 +1,14 @@
+MLB, every try   feet to go at the catch: mean 55.94 sd 4.40, 5 10 25 50 75 90 95 99: 49.3 51.5 54.1 56.3 58.4 60.3 61.7 65.7 | at release: mean 65.68 sd 3.79, 59.9 61.9 66.1 69.3 70.4
+MLB, no delayed  feet to go at the catch: mean 55.74 sd 4.12, 5 10 25 50 75 90 95 99: 49.2 51.4 54.0 56.3 58.2 59.9 61.0 62.9 | at release: mean 65.54 sd 3.61, 59.9 61.9 66.1 69.1 69.9
+ours             feet to go at the catch: mean 55.59 sd 4.60, 5 10 25 50 75 90 95 99: 47.9 49.6 52.5 55.7 58.8 61.4 62.9 65.8 | at release: mean 64.78 sd 3.88, 58.2 59.7 65.0 69.7 70.8
+  delayed: 173 tries, mean 66.1 ft to go, caught 39 of 100; ran between release and catch 6.4 ft (the rest 9.8)
+  MLB, every try   sd of feet gained from the primary lead to release, by try: 3.79 ; lead read as 19.1 to 26.5 ; share 6 ft or more behind the mean 4.5 of 100
+  MLB, no delayed  sd of feet gained from the primary lead to release, by try: 3.61 ; lead read as 19.3 to 26.5 ; share 6 ft or more behind the mean 3.0 of 100
+  ours: share 6 ft or more behind the mean 9.3 of 100; 6 or more ahead 9.9 (MLB, no delayed 5.8)
+ours, on each try's chance, tries counted to MLB's distances:
+  as played                                    caught 22.7, sd of feet 4.60 | row 4.29, tenth 10.31, foot for a tenth of 10.2: 4.24 | between tries 4.42 | on outs: row 4.56, tenth 10.17
+  MLB's spread, no delayed, about our own mean caught 21.0, sd of feet 3.85 | row 2.46, tenth 10.77, foot for a tenth of 10.2: 2.33 | between tries 3.70 | on outs: row 2.27, tenth 10.48
+  MLB's spread, every try, about our own mean  caught 21.2, sd of feet 4.09 | row 2.77, tenth 10.43, foot for a tenth of 10.2: 2.71 | between tries 3.94 | on outs: row 2.71, tenth 10.16
+  the tries 6 ft or more behind left out       caught 17.9, sd of feet 4.00 | row 3.45, tenth 9.81, foot for a tenth of 10.2: 3.58 | between tries 3.63 | on outs: row 3.54, tenth 9.64
+  half of them                                 caught 20.4, sd of feet 4.34 | row 3.81, tenth 10.00, foot for a tenth of 10.2: 3.89 | between tries 4.12 | on outs: row 4.05, tenth 9.84
+who is it: our tries 6 ft or more behind: seconds started late by this pitch's own jump, against the rest; chance out 69 of 100; top speed 28.6 against 28.2; share of all outs 28 of 100

@@ -1,0 +1,22 @@
+tries of second thrown on, eight seasons: 28900; caught 22.67 of 100
+seeds            row (its own error)   tenth (own)   catcher-seasons  tries
+675              4.59 (0.84)    9.01 (1.18)   65  3322
+676              5.80 (0.90)    9.90 (1.24)   59  3257
+677              2.44 (0.98)    9.47 (1.10)   67  3747
+678              2.78 (0.85)    9.77 (1.29)   61  3470
+679              5.23 (0.61)   10.58 (0.82)   62  3675
+680              4.88 (1.04)    9.76 (1.82)   57  3179
+681              4.77 (0.86)   10.91 (0.92)   57  3635
+682              5.74 (1.23)   12.20 (1.44)   61  3259
+675 to 678       3.94 (0.44)    9.49 (0.59)   252  13796
+679 to 682       5.15 (0.44)   10.79 (0.56)   237  13748
+675 to 682       4.56 (0.31)   10.17 (0.41)   489  27544
+sd of single seasons: row 1.26, tenth 1.01; over root 8: 0.45 0.36; seasons drawn whole (400): 0.43 0.33
+668's own code on the same tries: foot 4.5596, tenth 10.1694
+speed at the catch, 10 25 50 75 90: 21.6 22.5 23.4 24.3 25.1 (mean 23.36; top speed 28.26); at the end 27.98; seconds run by the catch 1.326; a foot in time at the catch 0.0430 s (mean of 1/v), at the end 0.0358
+eight   seconds to spare a foot 0.0424 (0.0001); a tenth of pop is worth 0.996 of a tenth; slope 107.0 men a second (0.6); ARITHMETIC 4.54 (0.03) | row on each try's chance 4.29 (0.10), tenth on it 10.31 | row played 4.56, tenth played 10.17 | row less arithmetic +0.02
+build   seconds to spare a foot 0.0425 (0.0001); a tenth of pop is worth 0.999 of a tenth; slope 107.1 men a second (0.9); ARITHMETIC 4.55 (0.05) | row on each try's chance 4.34 (0.17), tenth on it 10.68 | row played 3.94, tenth played 9.49 | row less arithmetic -0.61
+judged  seconds to spare a foot 0.0424 (0.0000); a tenth of pop is worth 0.994 of a tenth; slope 106.9 men a second (0.8); ARITHMETIC 4.53 (0.03) | row on each try's chance 4.26 (0.12), tenth on it 10.00 | row played 5.15, tenth played 10.79 | row less arithmetic +0.61
+catchers' mean distance, pop and speed held: sd 0.70 ft; of its spread the lead makes 3 of 100, time the rest
+between tries of one catcher-season: a foot 4.42 (0.05); on the chance 4.42 (0.01); seconds to spare a foot 0.0424
+tries a catcher-season, 10 25 50 75 90: 5 13 29 66 97; past 15: 65 59 67 61 62 57 57 61 by season; spread of mean distance by season (sd, 15 or more): 0.95 0.84 0.78 1.04 0.87 0.98 0.78 0.70

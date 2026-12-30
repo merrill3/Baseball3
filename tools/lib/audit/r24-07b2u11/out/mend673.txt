@@ -1,0 +1,13 @@
+caught held at 22.7 by the level; the tries' tables not refitted. MLB: gain sd 3.77 by 661's target; feet at the catch sd 4.40 (no delayed 4.12); 6 ft or more behind 4.5 of 100 (3.0)
+as played              a foot 4.39, tenth 10.40, between tries 4.48 | tries x1.00 | sd of gain 3.76, of feet at the catch 4.58; 6 ft behind 9.3 of 100 | tries by thirds of speed 11 28 61 | level 0.125
+jump sd -10%           a foot 4.54, tenth 10.76, between tries 4.65 | tries x1.08 | sd of gain 3.43, of feet at the catch 4.22; 6 ft behind 7.5 of 100 | tries by thirds of speed 11 28 61 | level 0.136
+jump sd -20%           a foot 4.68, tenth 11.11, between tries 4.83 | tries x1.16 | sd of gain 3.11, of feet at the catch 3.86; 6 ft behind 5.7 of 100 | tries by thirds of speed 11 28 61 | level 0.146
+seen .7                a foot 4.52, tenth 10.95, between tries 4.61 | tries x0.78 | sd of gain 3.52, of feet at the catch 4.22; 6 ft behind 7.4 of 100 | tries by thirds of speed 11 28 61 | level 0.050
+answer all by release  a foot 4.40, tenth 10.40, between tries 4.49 | tries x1.00 | sd of gain 3.79, of feet at the catch 4.61; 6 ft behind 9.5 of 100 | tries by thirds of speed 11 28 61 | level 0.125
+flight the same        a foot 4.40, tenth 10.47, between tries 4.49 | tries x0.95 | sd of gain 3.76, of feet at the catch 4.54; 6 ft behind 9.1 of 100 | tries by thirds of speed 10 28 62 | level 0.117
+lead and jump x1.5     a foot 4.34, tenth 10.33, between tries 4.44 | tries x0.97 | sd of gain 3.76, of feet at the catch 4.66; 6 ft behind 9.7 of 100 | tries by thirds of speed 11 28 61 | level 0.119
+after -10%             a foot 4.60, tenth 10.92, between tries 4.70 | tries x1.00 | sd of gain 3.75, of feet at the catch 4.58; 6 ft behind 9.3 of 100 | tries by thirds of speed 11 28 61 | level 0.115
+after +10%             a foot 4.18, tenth 9.91, between tries 4.26 | tries x1.00 | sd of gain 3.76, of feet at the catch 4.58; 6 ft behind 9.3 of 100 | tries by thirds of speed 11 28 61 | level 0.137
+MLB between tries by year: 2024 2.84 (0.17), no delayed 3.06 (0.18) | 2025 2.99 (0.16), no delayed 3.36 (0.18) | 2026 3.57 (0.18), no delayed 3.82 (0.19)
+ours by season: 4.55 4.37 4.30 4.49 4.36 4.61 4.27 4.47
+feet run from release to the catch: ours mean 9.19, 10 50 90 7.95 9.15 10.51

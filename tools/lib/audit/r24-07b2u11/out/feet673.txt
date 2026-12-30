@@ -1,0 +1,5 @@
+80 drawn sets of eight seasons a line; (sd of a set)
+as played                  row on outs 4.35 (0.33) tenth 10.38 | row on the chance 4.40 (0.09) tenth 10.41; foot at a tenth of 10.2: 4.31 | between tries 4.48 | caught 22.6, sd of feet 4.58
+MLB's feet, no delayed     row on outs 3.67 (0.39) tenth 11.37 | row on the chance 3.61 (0.11) tenth 11.34; foot at a tenth of 10.2: 3.24 | between tries 3.77 | caught 21.1, sd of feet 3.78
+MLB's feet, every try      row on outs 3.85 (0.39) tenth 10.98 | row on the chance 3.84 (0.11) tenth 11.04; foot at a tenth of 10.2: 3.55 | between tries 4.01 | caught 21.3, sd of feet 4.02
+none 6 ft or more behind   row on outs 3.60 (0.32) tenth 9.92 | row on the chance 3.58 (0.09) tenth 9.90; foot at a tenth of 10.2: 3.69 | between tries 3.67 | caught 17.9, sd of feet 3.96
