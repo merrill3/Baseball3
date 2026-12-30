@@ -37082,3 +37082,70 @@ Under 3 degrees holds 77 of 100 balls and 73 of 100 of the miss: it is spread ab
 - **614's rows:** third base with none out +2.9 errors (tries of third there), double plays with the bases full -2.0; none past three.
 - **What is not done: the row isn't taken out now and the arm called a pass** (charter 5.12: no gate dropped to avoid a failure). If the measuring shows the row to be an unfair ruler, changing the rule is the owner's, and the arm is still judged on fresh seasons.
 - **Ruled. Step 7b2u11 (report 673), a measure step, nothing built or fitted:** why a foot at the catch reads steeper in ours, on both sides' own arithmetic; what a right model would read on MLB's row; the two leans in who goes. Then one plan. **Asked of the owner: one more judged play on fresh seasons (683 to 686) after it.**
+
+## 673. Step 7b2u11: why the steal's verdict missed (a measure step). **Ours is not steep: over eight seasons a foot at the catch is worth 4.56 (.45) men caught of 100, and our own race's arithmetic asks 4.54. The 5.15 that failed was about .75 of luck on a true value of 4.4. MLB's 2.82 (.58) is flat against its own tenth, which asks 3.8 to 4.3. A right model reads 3.5 to 4.0 on MLB's own tries, 1.1 to 2.1 errors off: a hard ruler, and how hard can't be told. 🚩 A far sharper ruler was found: Savant lists every try. Between tries of one catcher a foot is worth 3.11 (.10) in MLB and 4.42 (.05) in ours; the race itself agrees with MLB there, and what differs is where our runners are: 9 of 100 are six feet or more behind at the catch, MLB 3 to 4.5** (Dec 30, 2026; `claude/r24-07b2u11`; nothing in `js/`; `tools/lib/audit/r24-07b2u11/`)
+**Side by side** (men caught of 100 for a foot farther from second at the catch)
+| | Ours, 675 to 682 | MLB, 2024 to 2026 |
+|---|---|---|
+| The row (error) | **4.56** (.45 by seasons) | **2.82** (.58) |
+| By season or year | 4.59 5.80 2.44 2.78 5.23 4.88 4.77 5.74 | 3.28 3.30 2.41 |
+| Build four, judged four | 3.94, 5.15 | |
+| The catcher's tenth | 10.17 (.36) | 10.17 (.97) |
+| Seconds a foot at the catch | .0424 | .0377 by Savant's own seconds, .0423 by 561's curve |
+| **What its own tenth asks of the foot** | **4.54** | **3.84 or 4.30** |
+| The row's true value with the last coin out | 4.3 played, 4.4 on 160 drawn sets | not to be had |
+| Between tries of one catcher-season | 4.42 (.05) | 3.11 (.10); without delayed steals 3.39 (.11) |
+| Share of a catcher's mean distance that lasts | .25 (.07) | .30 (.08) |
+| The foot with luck in the distance out | 5.2 (1.2) | 2.6 (2.7) |
+
+**Part 1, ours.** 28,900 tries; all 112 hashes came back (`out/hashes.txt`).
+- **672a's 3.9 used the speed at the end of the run.** At the catch the runner is 1.33 s into it and going 23.4 ft/s (10 to 90: 21.6 to 25.1), 83 of 100 of top speed, so a foot is .043 s and not .036. Of the spread between catchers' mean distances, time makes 97 of 100 and the lead 3. Row less arithmetic: **+.02** over eight seasons, -.61 on the build four, +.61 on the judged four.
+- **No part makes it steep.** Each switched off on drawn sets (`out/emu673.txt`), row and tenth: as played 4.4, 10.4; `seen` 0 5.0, 11.5; `seen` all 3.6, 9.0; Hold 0 4.8, 11.0; the battery's answer 0 3.8, 9.3; catchers dealt to pitchers at random 4.5, 10.5; lead spread 0 4.4, 10.6. The foot moves with the tenth each time (.40 to .45 of it): these parts change how many are caught, not what a foot is worth against a tenth.
+- **.8 against .44 is luck.** The true error of four seasons is .42 to .44, of one season .92. An sd of four seasons over root 4 reads .21 to .67 (10th to 90th), and .80 or more in 3 sets of 100. The build seeds' was the odd one. Catcher-seasons past 15 tries (57 to 67) and the spread of their distances (.70 to 1.04 ft) don't differ between the fours.
+- **So `c4` with a true 4.4 passes three errors about 8 times in 100, and two errors about 6 in 10** (by hand).
+
+**Part 2, MLB.** Savant's catcher page gives its own list of tries: 297 catcher-seasons, 8,651 tries; it rebuilds the table exactly (tries, outs, distance, pop).
+- **Which seconds are right?** Savant's seconds to go are a formula of feet and top speed (left over .005 s), not a clock. Its lists say runners cover 9.7 ft between release and catch, 22.6 to 24.3 ft/s if the flight is .40 to .43 s (assumed, from ours). That sides with the curve (23.4).
+- **The right model** (MLB's own tries and distances, MLB's tenth, each try's chance a normal curve of seconds to spare, 400 drawings): **3.46** by Savant's seconds, **4.01** by the curve; sd of the row .54. MLB's 2.82 is 1.2 or 2.2 of those errors off, 1.1 or 2.1 of the judged .58. Drawn rows come out at 2.82 or less 11 times in 100, or 1.
+- **Is the row fair?** My plan called it hard at one error off or more: both ways say **hard**. It also said "can't be told" if the two ways differ by an error, and they do (1.1): so *how* hard can't be told. Between hard and unfair I can't choose; it isn't fair.
+- **Luck thins neither row much.** 70 to 75 of 100 of the spread in mean distance is luck on both sides, but that luck is real feet, worth as much as lasting feet. With it out the errors (1.2 and 2.7) are too wide to say anything.
+- **Throws held.** MLB's catchers make no throw on 16.5 of 100 tries and catch nobody there. They hold more when the runner is close (57 of 100 inside 50 ft, 10 at 58 to 60) and when they are slow (+2.9 of 100 a tenth, .96). On throws made the row is 5.35 (.76) and the tenth 13.4 (1.2), and they agree (its tenth asks 5.0 to 5.8). Ours throws every time, fitted to MLB's all-tries numbers.
+
+**What in ours is wrong, and how large**
+- **Not the race.** Caught of 100 by feet from the side's mean, -4 -2 0 +2 +4 +6 +8: ours 4.3 8.6 16.4 26.6 39.2 54.7 68.5; MLB without delayed steals 4.4 8.3 15.9 27.8 41.9 51.1 46.5 (the last on 99 tries). The curve's right model reads 3.46 between tries where MLB reads 3.39.
+- **Where our runners are.** Feet to go at the catch, 5 10 25 50 75 90 95: ours 47.9 49.6 52.5 55.7 58.8 61.4 62.9; MLB 49.3 51.5 54.1 56.3 58.4 60.3 61.7; without delayed steals the far end is 59.9 and 61.0. Ours has tries six feet or more behind 9.3 of 100 (MLB 4.5; 3.0 without delayed), and they are 28 of 100 of our outs. MLB's far end is mostly delayed steals (2 of 100 of tries; 88 of 100 past 64 ft).
+- **How much of the gap it is.** Our tries thinned to MLB's distances: 3.6 to 3.85 (tenth 11.0 to 11.3), 3.2 to 3.55 at a tenth of 10.2. **So of a true gap of 1.6, .55 to .8 is our spread of distances, and the other .8 to 1.0 is MLB's row sitting under a right model.** That second part is 1.4 to 1.8 of its errors: luck, or something no reading here names.
+- 🚩 **The gain's target has delayed steals in it.** The aim was 3.77 ft; by the lists MLB's spread at release is 3.79 for every try and 3.61 without the 173 delayed ones, which our game doesn't have. Ours is 3.88.
+
+**Part 3, who goes** (tries of 100 chances; error in brackets)
+| Runner | MLB | Ours | Off, errors |
+|---|---|---|---|
+| 10th | 0 | .25 | no test (MLB's has no spread) |
+| 25th | .48 (.04) | .68 (.02) | +4.4 |
+| 50th | 1.38 (.10) | 1.60 (.05) | +2.0 |
+| 75th | 3.13 (.16) | 3.15 (.09) | +.1 |
+| 90th | 4.93 (.43) | 5.56 (.19) | +1.3 |
+| slow, middle, fast third | .67 1.81 3.78 | .86 2.09 4.10 | +2.1 +2.0 +1.7 |
+| never tries, of 100 runners | 13.6 (1.7) | 7.4 (.3) | -3.6 |
+| the fast third's 90th runner | 6.79 (.40) | 9.02 (.39) | +4.0 |
+| share by lead and gain | 16.6 (5.9) | 5.2 (1.2) | -1.9 |
+- **Where it parts:** below the middle, and again at the very top. The slow third's middle runner goes .60 for .42; 18 of 100 slow runners never go (MLB 33). By speed ours is level or a little over from 25.5 ft/s up; the top step (29 and over) reads 5.62 for 4.87. These rows weren't judged, and their errors are small.
+- **The share is the lead's weight, not `seen`.** MLB's runner goes 1.39 times as often for a foot more lead; ours 1.10 for a listed foot, of which the race uses .435. Moved on paper (share, habit, runners' spread in men caught): as played 4.6, .63, 5.4; `seen` 0 1.8, .62, 6.1; `seen` .7 4.7, .63, 4.8; **lead and jump x1.5 15.1, .66, 6.3**; x2 28, .72, 6.9; habit .50 7.5, .51, 5.5; x1.5 with habit .56 18.4, .61, 6.3 (MLB 16.6, .67, 5.6).
+
+**What each possible mend would move (none is decided; on paper, the tables not refitted)**
+| Mend | It would move |
+|---|---|
+| Runners with a very bad jump stay put (none 6 ft or more behind) | the foot 4.4 to 3.6, but caught 22.6 to 17.9 and the tenth to 9.9; bringing caught back would steepen it again, by how much isn't measured |
+| A smaller jump spread (`sd` -10%) or `seen` .7 | far-behind tries 9.3 to 7.5 of 100; the foot **up** .13 to .15, the tenth up .35 to .55 |
+| A wider last coin (`after` +10%) | the foot -.2, the tenth -.5 |
+| Throws held as MLB's | the foot +.1 at the same tenth: nothing for this row |
+| Lead and jump x1.5 | the share 5 to 15; runners' spread in men caught 5.4 to 6.3; the foot no change |
+| `green` +17% or `seen` .2 | the slow third's tries -8 or -13 of 100; `seen` .2 also lifts the fast third's 5 |
+| The ruler: the foot between tries | an error of .1 to .2 a year in place of 1.0. MLB by year 2.84 2.99 3.57, ours 4.27 to 4.61: **ours would fail it today** |
+
+**What cancels:** our foot and tenth both sit on MLB's all-tries tenth, which holds two opposite things: throws made are worth more (13.4), throws held nothing. And the wide spread of distances hides in the row: with MLB's distances the tenth would rise by .6 to .9 as the foot falls.
+
+**Told and got.** *Architect:* 1 right (4.56). 2 wrong, level (+.02), and `seen` isn't the cause. 3 half: 1.8 errors under by Savant's seconds, 2.6 by the curve. 4 right (.30 and .25). 5 near: 3.5 to 4.0 for 3.4 to 3.9, 1.1 to 2.1 errors. *Mine:* 1 right. 2 right. 3 wrong (three parts move it more than .5, by way of the tenth). 4 half: luck, but the true error is .42, not .5 to .7. 5 half (3.84 or 4.30). 6 right. 7 half (3.5 to 4.0; 1.1 to 2.1). 8 half: it parts below the middle; the lead moves the share, not `seen`.
+**Chosen after rows were seen:** `held673.py` (throws held), `steal673b.py` (delayed steals left out), `far673.py`, `feet673.py` (MLB's distances laid on ours), `mend673.py`, and the drawn sets thinned to the played number of tries (`emu673-thin.txt`). The between-tries foot was planned; calling it the sharper ruler came after. **Don't use `far673.txt`'s reweighted rows (2.5 to 2.8):** they rest on one set of tries; 80 drawn sets give 3.6 to 3.85.
+**A slip of mine:** while looking at the shape of Savant's answer I printed its first 200 characters to my own screen, and they held one catcher's name. It is in no file and no commit.
+**Not done:** no arm, no lever, nothing in `js/` or `tools/tests`, so the game's own tests were not run; no first-and-third split of the throws held (the list doesn't say who else is on). **Context at the end:** about 130,000 tokens, my estimate. Branch `claude/r24-07b2u11`.
