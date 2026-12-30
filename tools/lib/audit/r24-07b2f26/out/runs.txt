@@ -1,0 +1,3 @@
+t5   runs a team-game 4.375 (4.38 4.32 4.34 4.46) | hits of 1,000 at-bats 238.5
+t6   runs a team-game 4.319 (4.29 4.24 4.39 4.36) | hits of 1,000 at-bats 237.0
+t5n  runs a team-game 4.363 (4.34 4.33 4.35 4.43) | hits of 1,000 at-bats 237.7
