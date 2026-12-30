@@ -1,3 +1,6 @@
 c30 none: all checks passed checksum 7aa3cff8 
 c30 t6: all checks passed checksum e4225206 
 c30 t7: all checks passed checksum 95101eb4 
+c30 t5: all checks passed checksum a75a19bb 
+c30 t5n: all checks passed checksum 85c919db 
+c30 t7b: all checks passed checksum 8ab20ae1 
