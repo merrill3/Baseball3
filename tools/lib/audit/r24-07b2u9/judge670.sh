@@ -1,7 +1,7 @@
 #!/bin/sh
-# 7b2u9: the verdict in two moves, with a commit and push between them.   sh judge670.sh play|read SEED ..      A= the arm (c3); T= where the papers go (out/verdict; out/prove on the build seeds)
+# 7b2u9: the verdict in two moves, with a commit and push between them.   sh judge670.sh play|read SEED ..      A= the arm (c4); T= where the papers go (out/verdict; out/prove on the build seeds)
 #   play (about 5 minutes for eight seasons, in the background): the arm and `who`, then their hashes in $T/hashes.txt.  read: stops unless hashes.txt is committed and the seasons still have those hashes; prints every row and the verdict, once.
-W=$1; shift; cd "$(dirname "$0")"; A=${A:-c3}; T=${T:-out/verdict}; D=${D:-/root/w/r668}; C=${C:-/root/w/r670c}; export OPENBLAS_NUM_THREADS=1; [ $# -gt 0 ] && [ -s arms/$A.json ] && [ -s arms/l$A.json ] && [ -s rule670.json ] || { echo "no arm $A, rule or seeds"; exit 1; }
+W=$1; shift; cd "$(dirname "$0")"; A=${A:-c4}; T=${T:-out/verdict}; D=${D:-/root/w/r668}; C=${C:-/root/w/r670c}; export OPENBLAS_NUM_THREADS=1; [ $# -gt 0 ] && [ -s arms/$A.json ] && [ -s arms/l$A.json ] && [ -s rule670.json ] || { echo "no arm $A, rule or seeds"; exit 1; }
 sums() { (cd $D && for a in $A who; do for s in "$@"; do sha256sum $a-$s.st $a-$s.tr $a-$s.ch $a-$s.hz $a-$s.run $a-$s.hit $a-$s.gb; done; done | cut -c1-16,65-); }
 case $W in
 play) (cd $C/js/core; sha256sum manager.js tune.js ball.js ratings.js game.js | cut -c1-16,65-) | cmp - out/patched.txt || { echo "the copy isn't 670's"; exit 1; }
