@@ -1,6 +1,6 @@
 # 7b2u19 part 4: is there a point on paper that meets the rule of 684a? Outcomes redrawn on the logged tries of ARM (675 to 682): held at MLB's rate by feet, one coin, one level; all rows by 686's reader. Who goes is unchanged.   python3 -W ignore reach687.py ARM [shift] > out/reach-ARM.txt
 from lib687 import *; from scipy.optimize import minimize; import copy
-arm=sys.argv[1]; S=S8; L=json.load(open(HB+'/rule684.json')); M=lists(); l=lev5(arm); A,LV=l['after'][0],l['level'][0]; O=oursT(arm,S)
+arm=sys.argv[1]; SH=float(sys.argv[2]) if len(sys.argv)>2 else 0; S=S12 if len(sys.argv)>3 else S8; L=json.load(open(HB+'/rule684.json')); M=lists(); l=lev5(arm); A,LV=l['after'][0],l['level'][0]; O=oursT(arm,S); DS=SH*np.polyfit(O.d,O.s,1)[0]; O['d']+=SH; O['margin']-=DS      # SH: every runner that many feet farther from second from release on
 mm=M.d.mean(); mo=O.d.mean(); c=np.arange(-8,8.1,2); hb=np.array([M.is_throw_held[((M.d-mm)>=v-1)&((M.d-mm)<v+1)].mean() for v in c]); held=lambda d:np.interp(d-mo,c,hb)
 print('held of 100 by feet from the mean: '+' '.join('%+d:%.0f'%z for z in zip(c,100*hb)),'| on our tries %.1f (MLB %.1f)'%(100*held(O.d.values).mean(),100*M.is_throw_held.mean()))
 R={k:v for p in ('rows','guard') for k,v in L[p].items()}; x=(O.d-mo).values; lo=O['pop'].values
@@ -19,11 +19,11 @@ for n,p in pts.items():
     for d in range(N):
         rng=np.random.default_rng(6870+d); Y=[]
         for z in Z:
-            z=dict(z); t=z['t'].copy(); 
+            z=dict(z); t=z['t'].copy(); q1=t.base==1; t.loc[q1,'d']+=SH; t.loc[q1,['T2','gain']]-=SH; t.loc[q1,'margin']-=DS
             if p: q=(t.base==1).values; o=(1-p[2]*held(t.d.values))*ndtr(-(t.margin.values+p[1])/p[0]); t['out']=np.where(q,rng.random(len(t))<o,t.out).astype(int)
             z['t']=t; Y.append(z)
         feet(arm); r=ours(Y,lev5(arm)['feet'],halves=6,rng=rng); r.update(tens(Y)); k=pd.concat([z['t'] for z in Y]); r['caught']=(100*k.out[k.base==1].mean(),0)
         for q in J+G: acc.setdefault(q,[]).append(r[q][0])
-    E=rows30(arm,S); off={q:(np.mean(acc[q])-R[q][0])/np.hypot(R[q][1],E[q][1]*2**.5) for q in J+G}      # ours' error as on four seasons, as judged
+    E=rows30(arm,S); off={q:(np.mean(acc[q])-R[q][0])/np.hypot(R[q][1],E[q][1]*(len(S)/4)**.5) for q in J+G}      # ours' error as on four seasons, as judged
     p2=[q for q in J if abs(off[q])>2]; p3=[q for q in J if abs(off[q])>3]
     print('%s, %s: past two %d, past three %d; caught %.1f (%+.1f): %s'%(arm,n,len(p2),len(p3),np.mean(acc['caught']),off['caught'],'MEETS THE RULE' if len(p2)<=L['K'] and not p3 and abs(off['caught'])<=3 else 'DOES NOT')); print('   '+'; '.join('%s %.2f for %.2f (%+.1f)'%(q.strip(),np.mean(acc[q]),R[q][0],off[q]) for q in J if abs(off[q])>1.2))

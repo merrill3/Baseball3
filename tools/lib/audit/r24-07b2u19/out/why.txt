@@ -1,0 +1,10 @@
+c4: feet to go sd 4.59; cover later than the throw on 0.0 of 100 tries
+  coin 0.1700, caught kept at 21.4: the fit's tenth 10.30 (aim 10.9, scale .4), width 2.65
+  coin 0.1900, caught kept at 21.4: the fit's tenth 9.83 (aim 10.9, scale .4), width 2.91
+  coin 0.1982, caught kept at 21.4: the fit's tenth 9.65 (aim 10.9, scale .4), width 3.02
+  coin 0.2317, caught kept at 21.4: the fit's tenth 8.92 (aim 10.9, scale .4), width 3.47
+e4: feet to go sd 4.04; cover later than the throw on 0.0 of 100 tries
+  coin 0.1700, caught kept at 21.4: the fit's tenth 12.28 (aim 10.9, scale .4), width 2.72
+  coin 0.1900, caught kept at 21.4: the fit's tenth 11.49 (aim 10.9, scale .4), width 2.99
+  coin 0.1982, caught kept at 21.4: the fit's tenth 11.19 (aim 10.9, scale .4), width 3.10
+  coin 0.2317, caught kept at 21.4: the fit's tenth 10.08 (aim 10.9, scale .4), width 3.57

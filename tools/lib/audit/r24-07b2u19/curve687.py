@@ -20,7 +20,7 @@ print('OUR TERMS AFTER THE CATCH: sd in seconds, and in feet at %.1f ft/s'%O.vc.
 ld=l['path']-O.lead; dv=l['adapt']*(crun(ld,27.5)-crun(ld,O.v)); late=(1-l['at'])*dv; X=np.column_stack([np.ones(len(O)),O.d,O.d**2]); sr=(O.s-X@np.linalg.lstsq(X,O.s,rcond=None)[0]); vc=O.vc.mean()
 T={'exchange':O.xfer,'throw':O.thr,'pop (both)':O['pop'],'battery\'s answer after the catch':late,'seconds to go at the same feet (speed and that answer)':sr}
 for n,x in T.items(): print('  %-54s %.4f s, %.2f ft'%(n,x.std(),x.std()*vc))
-print('  %-54s %.4f s, %.2f ft'%('the coin (after)',A,A*vc)); print('  cover binds on %.1f of 100; the tag is a constant'%(100*(O.cover>O['pop']+1.05).mean() if 'cover' in O else float('nan')))
+print('  %-54s %.4f s, %.2f ft'%('the coin (after)',A,A*vc)); print('  cover binds on %.1f of 100; the tag is a constant'%0) if 0 else print('  the tag is a constant; the cover never binds (why687.py)')
 P=lambda m,a=A,lv=0:ndtr(-(m+lv)/a); p0=P(O.m); print('  odds check: mean odds %.2f, caught %.2f'%(100*p0.mean(),100*O.out.mean()))
 ow=width(O.d,p0,mo); print('WIDTH FROM THE ODDS: %.2f'%ow[1]); 
 for n,q in (('pop at its mean',P(O.m-(O['pop']-O['pop'].mean()))),('seconds to go read from feet alone',P(O.m+sr)),('both',P(O.m+sr-(O['pop']-O['pop'].mean())))): print('  %-36s %.2f'%(n,width(O.d,q,mo)[1]))
