@@ -1,0 +1,25 @@
+THE TENTH (a tenth of a second of the catcher, catcher-seasons; error) and THE FOOT: MLB all tries 10.9 (1.0), 2.86 (0.60); thrown on 14.3 (1.2), 4.91 (0.84)
+  ours, ours as played (coin .2317)                        tenth 10.2 (0.1), foot 3.45
+  ours, coin .190                                          tenth 10.9 (0.1), foot 3.67
+  ours, coin .157 and a pop that varies by .072 try to try tenth 11.5 (0.2), foot 3.85
+ALL: MLB thrown on 2.99; ours as played (coin .2317) 3.60; coin .190 3.07; coin .157 and a pop that varies by .072 try to try 2.81
+BY THE TRY'S OWN POP
+  MLB thrown on                                        2.86 | 2.23 | 2.08
+  ours as played (coin .2317)                          3.55 | 3.35 | 3.28
+  coin .190                                            2.98 | 2.81 | 2.77
+  coin .157 and a pop that varies by .072 try to try   2.55 | 2.36 | 2.25
+BY THE CATCHER'S MEAN POP
+  MLB thrown on                                        3.07 | 2.91 | 2.47
+  ours as played (coin .2317)                          3.55 | 3.35 | 3.28
+  coin .190                                            2.98 | 2.81 | 2.77
+  coin .157 and a pop that varies by .072 try to try   2.71 | 2.60 | 2.50
+BY TOP SPEED
+  MLB thrown on                                        2.98 | 2.80 | 2.74
+  ours as played (coin .2317)                          3.44 | 3.41 | 3.44
+  coin .190                                            2.91 | 2.89 | 2.91
+  coin .157 and a pop that varies by .072 try to try   2.65 | 2.65 | 2.65
+  curve, ours as played (coin .2317)                      3.2 6.2 11.1 17.9 26.9 37.9 50.3
+  curve, coin .190                                        2.7 5.8 11.8 20.3 32.0 45.9 60.8
+  curve, coin .157 and a pop that varies by .072 try to try 2.0 4.9 10.8 19.7 32.1 47.5 63.7
+MLB, probit on the catcher's mean pop, all tries: luck 0.195 (0.013) s
+MLB, probit on the catcher's mean pop, thrown on: luck 0.185 (0.012) s

@@ -1,0 +1,47 @@
+TRIES
+  MLB all          8471 tries; feet to go mean 55.74 sd 4.12; caught 21.0
+  MLB thrown on    7074 tries; feet to go mean 56.37 sd 3.06; caught 25.1
+  ours e4         38218 tries; feet to go mean 55.65 sd 4.09; caught 21.5
+  ours c4         14560 tries; feet to go mean 55.61 sd 4.59; caught 23.1
+  held 16.5 of 100
+CAUGHT OF 100 by feet from the mean (-6, -4, -2, 0, 2, 4, 6)
+  MLB all        0.3 (0.3) | 4.4 (0.8) | 8.3 (0.8) | 15.9 (0.8) | 27.8 (1.0) | 41.9 (1.5) | 51.1 (2.5)
+  MLB thrown on  0.5 (0.5) | 5.8 (1.0) | 9.8 (0.9) | 18.1 (0.9) | 31.1 (1.1) | 46.7 (1.6) | 56.1 (2.6)
+  ours e4        3.4 (0.6) | 7.0 (0.5) | 11.2 (0.4) | 18.1 (0.4) | 26.2 (0.5) | 37.7 (0.7) | 50.7 (1.2)
+  ours c4        1.5 (0.4) | 4.9 (0.5) | 8.5 (0.6) | 17.9 (0.8) | 28.1 (0.9) | 39.4 (1.2) | 53.3 (1.5)
+  held of 100    37.0 | 24.1 | 15.8 | 12.1 | 10.6 | 10.2 | 8.9
+LOGISTIC: midpoint (ft from the mean), width (ft)
+  MLB all        midpoint +5.11 (0.19), width 3.03 (0.12) | by year or season 3.19 3.06 2.75
+  MLB thrown on  midpoint +4.58 (0.15), width 3.03 (0.10) | by year or season 3.23 3.10 2.68
+  ours e4        midpoint +5.71 (0.10), width 3.67 (0.06) | by year or season 3.71 3.71 3.49 3.52 3.59 3.69 3.57 3.44 3.94 3.93 3.77 3.74
+  ours c4        midpoint +5.20 (0.14), width 3.12 (0.07) | by year or season 2.97 2.95 3.46 3.09
+  MLB all less thrown on: -0.01 (0.03), same tries drawn
+THE RACE, probit on tries thrown on: seconds of luck left over
+  MLB, the try's pop           n 6900 | a second of pop -6.38 (0.26) -> luck 0.157 s (0.006) | a foot +0.2864 (0.0085) -> 3.49 ft | a ft/s -0.321 (0.021) | a foot is worth -0.0449 s of pop
+  MLB, the catcher's mean pop  n 7072 | a second of pop -5.27 (0.36) -> luck 0.190 s (0.013) | a foot +0.2187 (0.0071) -> 4.57 ft | a ft/s -0.242 (0.019) | a foot is worth -0.0415 s of pop
+  ours                         n 38218 | a second of pop -4.21 (0.13) -> luck 0.238 s (0.007) | a foot +0.1811 (0.0029) -> 5.52 ft | a ft/s -0.177 (0.007) | a foot is worth -0.0430 s of pop
+  MLB pop: sd 0.088 over tries, within a catcher-season 0.072; with feet to go r +0.243 | ours: sd 0.063, r +0.082
+  the lists' seconds to go: r with feet 0.925; on feet and speed a line leaves sd 0.0028 s; a foot 0.0346 s
+OUR TERMS AFTER THE CATCH: sd in seconds, and in feet at 23.4 ft/s
+  exchange                                               0.0297 s, 0.70 ft
+  throw                                                  0.0553 s, 1.30 ft
+  pop (both)                                             0.0634 s, 1.49 ft
+  battery's answer after the catch                       0.0271 s, 0.63 ft
+  seconds to go at the same feet (speed and that answer) 0.0446 s, 1.04 ft
+  the coin (after)                                       0.2317 s, 5.43 ft
+  the tag is a constant; the cover never binds (why687.py)
+  odds check: mean odds 21.52, caught 21.53
+WIDTH FROM THE ODDS: 3.60
+  pop at its mean                      3.32
+  seconds to go read from feet alone   3.56
+  both                                 3.27
+  coin at 0.12, the total kept: 2.08
+  coin at 0.14, the total kept: 2.34
+  coin at 0.16, the total kept: 2.61
+  coin at 0.18, the total kept: 2.88
+  coin at 0.20, the total kept: 3.16
+SECOND READING: width by thirds (low, middle, high)
+  by pop  MLB thrown on  2.86 (0.19) | 2.23 (0.13) | 2.08 (0.13)
+  by pop  ours e4        3.65 (0.10) | 3.31 (0.10) | 3.41 (0.12)
+  by sp   MLB thrown on  2.98 (0.19) | 2.86 (0.16) | 2.79 (0.19)
+  by sp   ours e4        3.46 (0.11) | 3.38 (0.09) | 3.67 (0.12)
