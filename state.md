@@ -36844,3 +36844,63 @@ Under 3 degrees holds 77 of 100 balls and 73 of 100 of the miss: it is spread ab
 - **What cancels:** our catchers' .10 s against .097 s of the level (mend one and the other moves); the tag's .12 s is in MLB's .36 too, unnamed. **The level is still a fit:** what the third of a second after the throw is (the slide's reach, the tag, throws off the bag) isn't known on either side.
 - **Still judged and standing:** the 90th runner's tries (+3.1 errors; `who` had it too), what lead and gain explain of the habit (6 for 17, -2.4).
 - **Ruled. Step 7b2u8 (report 670):** Hold built (the pitcher's delivery, his own, inside a hand; known to the runner), `adapt` fitted on the thirds of speed, third's lead set, a refit, the rows read, and **the verdict's rule set with how often a right model passes it (9 in 10 or more), and the judged play proved end to end on build seeds.** Judged seeds 679 to 682 stay unplayed until a fresh session reads them.
+
+## 670. Step 7b2u8: Hold built, the battery's answer fitted, third's lead set (scratch copy). **Parts 1 to 3 done, part 4 (the verdict's rule, the judged play) NOT started: I was past the context line. Hold is one sd of .066 s of delivery. A pitcher's lasting foot is now worth 4.4 men caught of 100 (MLB 4.0), and pitchers' gain allowed spreads .85 ft (MLB .95). Two of Hold's rows stand past three errors, on opposite sides: the 90th pitcher is run on 2.7 times as often as the 10th (MLB 2.3), yet pitchers in all differ too little in tries against (.46 for .53). Fast runners' outs are mended (19.9 for 18.9, was 22.3), and the 90th runner's tries are inside two errors** (Dec 30, 2026; `claude/r24-07b2u8`; nothing in `js/`; seeds 679 to 682 not played; `tools/lib/audit/r24-07b2u8/`, `HANDOFF.md`)
+**Scope-shaping:** (a) Part 4 is left for a fresh session; nothing here is a verdict. (b) 🚩 **Round 1 was played with Hold at 0 for every pitcher, by my mistake:** a game gets only the names listed in `tune.js`, and `hold` wasn't there. The six old checksums can't see that. It showed when Hold's rows came out at exactly nothing. Mended, the reader now stops on it, and round 2 is the first with Hold. (c) I stopped after two rounds of six, by the rule in `plan.md`; whether it was met was judged with rows seen.
+
+**Part 3, not fitted** (arm `c2`, seeds 675 to 678, 13,963 tries of second thrown on; coin in; `b2` is 669's arm):
+| Hold's rows | MLB (error) | `b2` | **`c2` (error)** | off, errors |
+|---|---|---|---|---|
+| 90th pitcher run on against the 10th, times | 2.26 (.11) | none | 2.68 (.07) | **+3.1** |
+| Pitchers' spread in tries against, log odds, hand held | .53 (.02) | .23 | .46 (.01) | **-3.2** |
+| A lasting foot off the base, men caught of 100 | -4.0 (.9) | can't be read | -4.4 (1.1) | -.3 |
+| Gain allowed on tries, one season against another, r | .38 (.06), the next year | .05 | .41 (.03) | +.4 |
+| the same, half his tries against the other half, r | not public | .03 | .25 | no test |
+| Caught, right-handers; left-handers | 22.1 (.5); 19.1 (.9) | 23.0; 22.7 | 21.9 (.4); 22.4 (.7) | -.4; **+3.0** |
+| Gain on tries, right; left | 10.89; 10.89 | 10.95; 10.95 | 10.90; 10.94 | .0; +.5 |
+| Tries against, left over right | .78 (.03) | .86 | .85 (.02) | +1.7 |
+
+| 669's rows | MLB (error) | `b2` | **`c2` (error)** | off, errors |
+|---|---|---|---|---|
+| Caught by fifths of catchers | 28.2 24.2 21.0 17.4 16.6 (1.1 to 1.4) | 29.8 25.1 23.3 20.2 16.6 | 29.1 23.7 20.8 20.3 16.0 (.7 to .9) | +.6 -.3 -.1 **+2.0** -.4 |
+| A foot farther at the catch | 3.2 (.8) | 4.0 | 3.8 (.4) | +.7 |
+| Distance at the catch, mean (error .2, 669a) | 56.06 (.2) | 55.55 | 55.59 (.05) | **-2.3** |
+| the same by catcher, 10th 50th 90th | 55.0 56.1 57.3 (.2) | 54.5 55.5 56.6 | 54.5 55.6 56.7 (.12) | **-2.5 -2.1 -2.8** |
+| Runners' spread in men caught | 5.6 (.9) | 4.9 | 4.8 (.7) | -.7 |
+| Runners' tries 10th 50th 90th | 0, 1.4, 4.9 (0 .1 .2) | .2 1.5 5.8 | .2 1.5 5.5 (.02 .1 .2) | no test; +.9 +1.9 |
+| Habit | .67 (.03) | .65 | .63 (.02) | -.9 |
+| What lead and gain explain of it, of 100 | 17 (4) | 6 | 7 (1) | **-2.5** |
+| 614's 37 rows against `who` | | past two 1 | none past two | |
+| Runs a team-game against `who` (4.193) | | +.042 (.027) | 4.231, +.037 (.008) | **+4.6 by its own error**; 614's row, whose error is wider, isn't past two |
+- **Past three: the 90th against the 10th, and pitchers' spread in tries against. Past two: the distance at the catch (four rows, one shift of half a foot), what lead and gain explain, left-handers' outs (3.0, on the line), the fourth fifth of catchers (2.0, on the line).**
+- 🚩 **The ×2.26 isn't quite one ruler on both sides.** MLB's pitchers are sorted by a season's measured gain on held pitches, which carries luck (next year r .75); ours by Hold itself. *Worked out, not measured:* with that luck taken out MLB's would be about 2.6, and 2.68 is then level. This would make the verdict easier, so it is for the architect.
+- **What the two rows say together:** ours has as much of the gain as MLB, and too little of whatever else sets pitchers apart (who catches for them, throws to first, how much a club runs on them: not separated).
+- **The hand.** In our race it moves nothing: with the coin out, men caught are 22.0 off right-handers and 22.4 off left-handers, on the same flight (.424, .425 s) and runners' speed (28.30). MLB's runners gain the same off both hands, but are caught 3.0 less often off left-handers. *Why isn't measured here.*
+
+**Read, not judged:** caught by thirds of gain 28.9 19.5 15.9 (MLB 24.8 20.6 15.5; the first +3.6); the same season's foot, speed held, -5.8 (.3) for -3.0 (.4) with 2026; third with two out 19.0 (1.4) for 12.3; third's 90th runner by gain 17.5 ft for 19.2 (-3.4).
+
+**The fitted levers** (`arms/lc2.json`):
+| Lever | `b2` | **`c2`** | Row: MLB, ours played |
+|---|---|---|---|
+| **`STEAL.hold.sd`** | none | **.066 s** (10th to 90th pitcher -.086 to +.085 s) | pitchers' lasting spread of gain on tries .95 ft (.09): .85 (.05). 10th 50th 90th: 8.9 10.9 12.8 (right 9.0 10.8 12.7, left 9.1 10.8 12.8) |
+| **`STEAL.adapt`** | .8 | **.57** | caught by thirds of speed 24.3 21.2 18.9 (.8 .8 .7): **25.0 21.8 19.9** (.8 .7 .6) |
+| `STEAL.lead` (set) | 12, 18 | 12, **15.5 ft** | third's lead on tries 15.6: 15.56 |
+| `STEAL.level` | +.137, +.346 | +.134, **+.431 s** | caught 21.7: 21.0 (.4); third 19.1: 18.6 (.8) |
+| `STEAL.after` | .195, .492 | .201, .499 s | the tenth 10.7 (1.2): 10.1 (.6); third 4.9 (1.4): 5.8 (2.0) |
+| `STEAL.run` | .831, 1.020 | .837, 1.031 s | gain 10.90, 15.65 ft: 10.91, 15.60 |
+| `STEAL.try` sd, seen | .206, .44 | **.192, .32** | from try to try 3.77 ft: 3.78; distance on the catcher's time +.52 ft a tenth (.14): +.42, coin apart |
+| `STEAL.adaptAt` | .63 | .74 | slow less fast gain 1.6 (with 2026 1.8): 1.6 |
+| `green`, tables | .559 | **.398** | tries of 100, thirds by speed .67 1.81 3.78: .75 1.89 4.14; second 8.14: 7.95 (.34); third 1.74: 1.79 (.11); of the cells none past two |
+- Third's distance at the catch is 46.6 ft for MLB's 47.2 (was 44.0): the lead was most of it.
+
+**What cancels**
+- **Third's level rose by .085 s,** because the runner now starts 2.5 ft farther off. The old lead had hidden that much of what third's race can't name.
+- **`adapt` against `green`:** a smaller answer makes fast runners safer, so they go more, and the green light fell by .16 to hold tries by speed. Neither is known alone.
+- **Hold against `try`:** spread that was luck from pitch to pitch is now the pitcher's.
+- As 669: our catchers' .10 s against the level.
+
+**Told and got.** *The architect's:* (1) .03 to .07 s: **right**, .066. (2) 1.6 to 3.0 times: **right**, 2.7. (3) `adapt` .5 to .7, thirds within 1.5: **right**, .57; +.7, +.6, +1.0. (4) the 90th runner past two errors, 5.5 or more: **half**, 5.54, but 1.9 errors. (5) under 12 of 100: **right**, 7. *Mine:* right (1) `hold.sd` .05 to .08, (3) `adapt` .5 to .65, (6) a lasting foot 4 to 7; wrong (2) 1.6 to 2.4 times, (4) `try.sd` falling by under .01 (.014), (5) spread in tries .25 to .40 (.46), (7) third's level falling (it rose; I had the sign wrong), (8) the 90th runner past two.
+**Chosen after rows were seen:** the mend of Hold's missing name; round 2 fitted from round 1 read as it was played; stopping. The way MLB's ×2.26 might be corrected, which is not applied. No row, aim or lever was added.
+**Checks.** Levers off `7aa3cff8`, `39096a04`, `dab3db07`, `2dae6f0f`; `a1` `7387b0ea`; `b2` `d7cee792`, and its four seasons and rows replay as 669's; `c2` `a0fd223e`; all checks passed. Patched files: `manager.js` b42b42b5bc44c641, `tune.js` c63928e5e8ed1c16, `ball.js` 712d995552f57c14, `ratings.js` 8d5c1ddf0c0e1c4b, `game.js` 5b63f50e68b322cf. Seasons' hashes: `out/c2-hashes.txt`. `who` and `b2` were set replaying before `plan.md` was written; no new arm was.
+**Not done:** part 4, all of it. **Not measured:** Hold's spread between hands apart (one sd serves both); the manager's own judge was not tried by hand (it is the same function). MLB's pitchers' tables were fetched as the hand-offs do; no request was refused.
+**Claude's defaults:** one sd for both hands; .95 ft as the two hands' weighted aim; the thirds of speed fitted as slowest less fastest, with caught held; 15.5 as the middle runner's lead; Hold's z on pitches where the bat meets the ball too. **For the architect:** is the ×2.26 row judged as it is, corrected, or read; does the left-hander's 3 points stay judged when our race has no hand in it. **Context at the end: about 170,000 by a generous count; I passed 150,000 during part 2 and closed parts 2 and 3 before stopping.**

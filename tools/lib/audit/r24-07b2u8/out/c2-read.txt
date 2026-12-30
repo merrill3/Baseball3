@@ -1,0 +1,102 @@
+==== c2, seeds 675 676 677 678: tries thrown on: second 13963, caught 22.0; third 2137, caught 18.6; runners' speed 28.30
+  catcher's tenth, distance and speed held     MLB  10.69 (1.22) | ours  10.14 (0.58) |  -0.4 
+    a tenth alone                              MLB   8.77 (1.19) | ours   7.92 (0.58) |  -0.6 
+  a foot farther at the catch                  MLB   3.22 (0.76) | ours   3.83 (0.44) |  +0.7 
+  caught, catchers fifth 1                     MLB  28.18 (1.38) | ours  29.14 (0.88) |  +0.6 
+  caught, catchers fifth 2                     MLB  24.17 (1.33) | ours  23.71 (0.82) |  -0.3 
+  caught, catchers fifth 3                     MLB  20.98 (1.23) | ours  20.80 (0.80) |  -0.1 
+  caught, catchers fifth 4                     MLB  17.40 (1.18) | ours  20.25 (0.77) |  +2.0 **
+  caught, catchers fifth 5                     MLB  16.58 (1.12) | ours  16.03 (0.71) |  -0.4 
+  distance at the catch, mean                  MLB  56.06 (0.20) | ours  55.59 (0.05) |  -2.3 **
+    distance by catcher 10                     MLB  55.05 (0.20) | ours  54.47 (0.12) |  -2.5 **
+    distance by catcher 50                     MLB  56.11 (0.20) | ours  55.63 (0.12) |  -2.1 **
+    distance by catcher 90                     MLB  57.30 (0.20) | ours  56.65 (0.12) |  -2.8 **
+  same season's foot, speed held               MLB  -3.03 (0.38) | ours  -5.83 (0.33) |  -5.5 ***
+    a ft/s with it                             MLB  -3.68 (0.57) | ours  -6.11 (0.43) |  -3.4 ***
+  foot at release, same tries: second          MLB  -3.42 (0.27) | ours  -5.16 (0.23) |  -4.8 ***
+  slow less fast gain: second                  MLB   1.82 (0.15) | ours   1.59 (0.10) |  -1.2 
+    gain on tries 10: second                   MLB   9.24 (0.12) | ours   9.26 (0.12) |  +0.1 
+    gain on tries 50: second                   MLB  10.66 (0.12) | ours  10.93 (0.12) |  +1.6 
+    gain on tries 90: second                   MLB  12.94 (0.12) | ours  12.74 (0.12) |  -1.2 
+  foot at release, same tries: third           MLB  -2.21 (0.27) | ours  -2.25 (0.32) |  -0.1 
+  slow less fast gain: third                   MLB   1.54 (0.40) | ours   1.44 (0.30) |  -0.2 
+    gain on tries 10: third                    MLB  13.12 (0.40) | ours  13.25 (0.30) |  +0.3 
+    gain on tries 50: third                    MLB  15.24 (0.40) | ours  15.20 (0.30) |  -0.1 
+    gain on tries 90: third                    MLB  19.15 (0.40) | ours  17.45 (0.30) |  -3.4 ***
+  gain from try to try, sd                     MLB   3.77 (0.10) | ours   3.78 (0.03) |  +0.0 
+  gain on tries, second                        MLB  10.90 (0.05) | ours  10.91 (0.03) |  +0.1 
+  gain on tries, third                         MLB  15.65 (0.10) | ours  15.60 (0.10) |  -0.3 
+  third: catcher's tenth, held                 MLB   4.91 (1.44) | ours   5.83 (1.99) |  +0.4 
+  third: a foot at the catch                   MLB   2.19 (0.56) | ours   2.55 (0.55) |  +0.5 
+  distance on the catcher's time, ft a tenth   MLB   0.52 (0.14) | ours   0.42 (0.08) |  -0.6 
+  third: distance at the catch, mean           MLB  47.20 (0.20) | ours  46.59 (0.10) |  -2.7 **
+  the last coin taken out: catcher's tenth 10.65, a foot at the catch 4.43; third 5.09, 2.06; caught 22.1, third 19.0
+  runners of 5 tries or more, chance to be out before the coin, speed held: sd 7.54; caught by thirds of speed so: 24.7 21.8 19.5
+-- 659's cells and 661's rows
+  second outs 0                                MLB   6.38 (0.26) | ours   6.30 (0.37) |  -0.2 
+  second outs 1                                MLB   7.82 (0.13) | ours   7.65 (0.33) |  -0.5 
+  second outs 2                                MLB   9.67 (0.30) | ours   9.32 (0.36) |  -0.7 
+  second score -4 or worse                     MLB   1.40 (0.10) | ours   1.41 (0.18) |  +0.1 
+  second score -3,-2                           MLB   4.54 (0.21) | ours   4.40 (0.15) |  -0.5 
+  second score -1                              MLB   9.20 (0.24) | ours   8.77 (0.40) |  -0.9 
+  second score level                           MLB   9.40 (0.24) | ours   9.30 (0.37) |  -0.2 
+  second score +1                              MLB  10.73 (0.46) | ours   9.91 (0.55) |  -1.1 
+  second score +2,+3                           MLB  11.84 (0.24) | ours  11.09 (0.64) |  -1.1 
+  second score +4 or more                      MLB   7.72 (0.30) | ours   7.99 (0.27) |  +0.7 
+  second 7th on, -4 or worse                   MLB   0.87 (0.10) | ours   0.82 (0.09) |  -0.4 
+  second 7th on, -3,-2                         MLB   3.08 (0.28) | ours   2.95 (0.22) |  -0.4 
+  second 7th on, -1                            MLB  11.40 (0.47) | ours  10.85 (0.39) |  -0.9 
+  second 7th on, level                         MLB  12.81 (0.47) | ours  12.87 (0.54) |  +0.1 
+  second 7th on, +1                            MLB  13.63 (0.85) | ours  12.97 (0.90) |  -0.5 
+  second 7th on, +2,+3                         MLB  14.25 (0.78) | ours  13.89 (0.97) |  -0.3 
+  second 7th on, +4 or more                    MLB   5.66 (0.27) | ours   6.09 (0.26) |  +1.1 
+  second right-hander                          MLB   8.47 (0.21) | ours   8.30 (0.34) |  -0.4 
+  second left-hander                           MLB   7.29 (0.14) | ours   7.12 (0.38) |  -0.4 
+  third outs 0                                 MLB   0.87 (0.11) | ours   0.94 (0.10) |  +0.5 
+  third outs 1                                 MLB   2.66 (0.17) | ours   2.71 (0.15) |  +0.2 
+  third outs 2                                 MLB   1.44 (0.09) | ours   1.49 (0.09) |  +0.4 
+  third right-hander                           MLB   1.49 (0.05) | ours   1.63 (0.08) |  +1.5 
+  third left-hander                            MLB   2.37 (0.19) | ours   2.17 (0.19) |  -0.7 
+  third score -4 or worse                      MLB   0.38 (0.08) | ours   0.42 (0.08) |  +0.4 
+  third score -3,-2                            MLB   1.39 (0.17) | ours   1.17 (0.10) |  -1.2 
+  third score -1                               MLB   1.94 (0.15) | ours   2.10 (0.13) |  +0.8 
+  third score level                            MLB   1.82 (0.10) | ours   1.95 (0.19) |  +0.6 
+  third score +1                               MLB   1.87 (0.14) | ours   1.80 (0.13) |  -0.4 
+  third score +2,+3                            MLB   2.63 (0.15) | ours   2.66 (0.20) |  +0.1 
+  third score +4 or more                       MLB   1.60 (0.13) | ours   1.61 (0.16) |  +0.1 
+  second all                                   MLB   8.14 (0.17) | ours   7.95 (0.34) |  -0.5 
+  third all                                    MLB   1.74 (0.08) | ours   1.79 (0.11) |  +0.4 
+  second outs of 100 tries                     MLB  21.72 (0.62) | ours  21.03 (0.41) |  -0.9 
+  tries 10                                     MLB   0.00 (0.00) | ours   0.22 (0.01) | +16.9 ***
+  tries 50                                     MLB   1.38 (0.10) | ours   1.49 (0.08) |  +0.9 
+  tries 90                                     MLB   4.93 (0.23) | ours   5.54 (0.21) |  +1.9 
+  tries third 1                                MLB   0.67 (0.07) | ours   0.75 (0.03) |  +1.0 
+  tries third 2                                MLB   1.81 (0.12) | ours   1.89 (0.15) |  +0.4 
+  tries third 3                                MLB   3.78 (0.17) | ours   4.14 (0.13) |  +1.7 
+  habit                                        MLB   0.67 (0.03) | ours   0.63 (0.02) |  -0.9 
+  share                                        MLB  16.57 (3.58) | ours   7.36 (0.60) |  -2.5 **
+  out third 1                                  MLB  24.30 (0.80) | ours  25.04 (0.82) |  +0.7 
+  out third 2                                  MLB  21.20 (0.80) | ours  21.77 (0.65) |  +0.5 
+  out third 3                                  MLB  18.90 (0.70) | ours  19.92 (0.63) |  +1.1 
+  gain third 1 (the tries' own gain)           MLB  24.80 (0.90) | ours  28.91 (0.70) |  +3.6 ***
+  gain third 2 (the tries' own gain)           MLB  20.60 (0.80) | ours  19.47 (0.61) |  -1.1 
+  gain third 3 (the tries' own gain)           MLB  15.50 (0.70) | ours  15.93 (0.57) |  +0.5 
+  spread (the tries' own gain)                 MLB   5.60 (0.90) | ours   4.75 (0.73) |  -0.7 
+  third, every kind of try, caught             MLB  19.10 (0.90) | ours  18.62 (0.84) |  -0.4 
+  third with two out, caught (read only)       MLB  12.30 (0.00) | ours  19.03 (1.42) |  +4.7 ***
+  first and third, caught at second (read only) MLB   8.40 (0.00) | ours  20.47 (0.93) | +13.0 ***
+-- Hold's rows
+  90th pitcher (by Hold) run on against the 10th, x MLB   2.26 (0.11) | ours   2.68 (0.07) |  +3.1 ***
+   tries against of 100 pitches a man could go on, pitchers of 162 such or more, 10 50 90: 0.67 2.02 3.98
+  tries against, spread between pitchers, log odds, hand held MLB   0.53 (0.02) | ours   0.46 (0.01) |  -3.2 ***
+  gain allowed on tries, lasting sd, ft        MLB   0.95 (0.09) | ours   0.85 (0.05) |  -1.0 
+   gain allowed, 5 tries or more, 10 50 90 (MLB 8.96 10.78 12.66 right, 9.11 10.78 12.75 left): 8.92 10.85 12.82 [1214]
+  a pitcher's lasting foot off the base, men caught of 100 MLB  -4.00 (0.90) | ours  -4.41 (1.06) |  -0.3 
+  gain allowed on tries, whole season against another (MLB: the next year) MLB   0.38 (0.06) | ours   0.41 (0.03) |  +0.4 
+     half against half r 0.25, at 12 tries a season
+  gain on tries, right-handers                 MLB  10.89 (0.05) | ours  10.90 (0.04) |  +0.0 
+  caught, right-handers                        MLB  22.11 (0.51) | ours  21.88 (0.41) |  -0.4 
+  gain on tries, left-handers                  MLB  10.89 (0.09) | ours  10.94 (0.06) |  +0.5 
+  caught, left-handers                         MLB  19.07 (0.86) | ours  22.36 (0.69) |  +3.0 **
+  tries against, left over right (the go table is fitted by hand) MLB   0.78 (0.03) | ours   0.85 (0.02) |  +1.7 
+   the race itself by hand, coin out: caught right 22.0, left 22.4; flight 0.424, 0.425 s; runners' speed 28.30, 28.30
