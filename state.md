@@ -38081,3 +38081,184 @@ Tries left over right: .78 for .78, as fitted. Caught off left-handers on every 
 - **What cancels in `e2`:** the session's four. The first (too much spread in going, too few who never go) and the fourth (the Hold spread fitted on a wrong reading) are mended or recorded above.
 - **Tries by plate appearance came out as 676a said they would:** second 7.15 of 100 for MLB's 8.14, third 1.73 for 1.74. The short count at second is the kinds ours lacks.
 - **Next:** the infield's turn, **step 7b2f17, the pitcher (report 681), dispatched now.** Then the steal's **step 7b2u16, round 3 (report 682)**: brief `docs/overhaul/r24/07b2u16-steal-round-three.md`. Seeds 683 to 686 stay unplayed.
+
+### 681. Step 7b2f17: balls the pitcher touches (the infield's fourth try, part 3; a part on a scratch copy; no verdict). **The gap was what happens after he touches a ball, not how often: his own misplay (a chance of .87 at 90 mph, 2.1 s lost on average) brings his hard balls to MLB's level (26.9 hits and errors of 100 for 26.5; before, 8.5). His double plays, which nothing was fitted on, go from 47.4 of 100 chances to 23.3, and MLB's are 23.2. But he now costs too much in all: 14.6 hits and errors of 1,000 low balls for MLB's 10.8 (before, 3.8). Half of the excess is hard chops, which weren't in the fit; the other half is that he touches too many balls that aren't chops. And his misplay stays at his feet, where MLB's goes to another infielder** (Dec 30, 2026; `claude/r24-07b2f17`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; seeds 687 to 690 not played; two rounds of two; `tools/lib/audit/r24-07b2f17/`, told first in `plan.md`)
+
+*Low balls: launch under 10, no bunts, high parks out. MLB 2024 to 2026 from Savant, fetched again: 10,393 balls the pitcher touched first. Ours about 198,000 low balls an arm. Errors in brackets: the larger of the count's and the years' (ours: seasons'). **New in the count:** a ball that goes by our pitcher's glove and another infielder has is now his touch too, at 675's share (.52), as MLB counts it; 679's tables left those out, so his level reads a little lower here than there. "Hard, no chop" of 26.1 there is 25.9 here.*
+
+**The arms:** `t1c` 679's base; **`t3` round 1**, the fit, two new numbers; **`t3e` round 2**, the same two numbers and one rule: his misplay is always scored a hit. *`t3` and `t3e` play the same outs; only errors and hits trade places.*
+
+🚩 **For you to rule on, or to know first**
+1. **Two numbers can't mend him whole.** At MLB's level on the balls fitted, he gives 3.8 of 1,000 low balls too many in all (section 2). I wouldn't take `t3e` as the base as it stands.
+2. **The infielders' scorer number can't be his.** It makes his errors 4.1 of 1,000 low balls for MLB's 1.3. MLB scores a ball off the pitcher a hit almost every time (.6 errors of 100 hard balls, our wild throws alone make that). So round 2's rule. *I chose it after the paper was seen, before either round was played.* It isn't a third number, but it is a third choice.
+3. **The form is wrong in one way it can't mend:** a deflection moves the ball to another man; our misplay leaves it with him (section 3).
+
+### 1. How often he touches one: about right in all, wrong by kind
+Of 1,000 low balls, he touches first:
+
+| | All | Hard, no chop | Hard chop | Soft, no chop | Soft chop |
+|---|---|---|---|---|---|
+| MLB | 67.4 (.9) | 14.2 (.3) | 4.0 (.2) | 8.5 (.3) | 40.7 (.5) |
+| `t1c` | 70.7 (.6) | 18.2 | 7.4 | 13.5 | 31.5 |
+| Ours over MLB | **1.05** | 1.29 | **1.85** | **1.58** | .78 |
+
+By exit speed (MLB, `t1c`): under 75 mph 41.3, 34.4; 75 7.9, 10.7; 85 7.4, 12.1; 95 8.4, 11.2; 105 up 2.3, 2.3.
+- **The gate:** of the 6.4 hits of 1,000 we were short off his balls, how often is **-.7** and what happens then **+7.1**. So the part went on.
+- **The total is right by cancelling:** too many balls that aren't soft chops (39 for 27), too few soft chops (31.5 for 40.7).
+- *How a ball gets by him in `hot`: by the seconds he had, never over 17 of 100, of which .66 go by. He never dives.* I didn't test whether that is why he touches too many hard ones.
+
+### 2. What happens then
+**Fitted: hits and errors of 100, his balls that aren't chops**
+
+| | Hard: level | Hard: a second | Soft: level | Soft: a second |
+|---|---|---|---|---|
+| MLB | 26.7 | -14.5 | 16.1 | -17.1 |
+| The paper | 27.0 | -8.3 | 16.1 | -9.8 |
+
+Hits alone, played, in 679's own count (its error about 4 to 5): hard MLB -16.2 (4.9), `t1c` +1.7, `t3` -4.3 (3.9), **`t3e` -9.8 (4.3)**; soft MLB -17.9 (5.0), `t1c` -1.4, `t3e` -6.6 (3.9). **He falls the right way now, about half as fast as MLB's; each is within two errors.**
+
+**Of 100 balls he touches first: hits, errors**
+
+| | MLB | `t1c` | `t3` | `t3e` |
+|---|---|---|---|---|
+| All | 14.0, 2.0 | 4.3, 1.0 | 14.8, 5.9 | 20.0, .6 |
+| Hard, no chop | 25.9, .6 | 7.2, 1.3 | 20.0, 6.9 | **26.3, .6** |
+| Soft, no chop | 14.7, 1.1 | 3.4, .9 | 12.2, 4.9 | 16.4, .7 |
+| **Hard chop** (not fitted) | **10.0, .6** | 3.1, 1.3 | 21.3, 9.4 | **30.0, .7** |
+| Soft chop (not fitted; part 4) | 10.1, 2.8 | 3.3, .9 | 11.6, 5.0 | 15.9, .6 |
+
+**Where the excess lies: hits and errors of 1,000 low balls**
+
+| | Hard, no chop | Hard chop | Soft, no chop | Soft chop | All |
+|---|---|---|---|---|---|
+| MLB | 3.75 | .43 | 1.35 | 5.23 | **10.8** |
+| `t1c` | 1.55 | .33 | .58 | 1.32 | 3.8 |
+| **`t3e`** | 4.80 | 2.19 | 2.30 | 5.27 | **14.6** |
+| Paper, fitted with the chops in (.709, 1.89 s) | 4.24 | 1.74 | 1.67 | 4.19 | 11.8 |
+
+- **Of the 3.8 too many: hard chops 1.8, touching too many balls that aren't chops 2.0, soft chops 0.** Soft chops are right by cancelling (too many hits on too few balls).
+- MLB's pitcher handles a hard chop far better than a hard ball at his body (10 for 26). One slope by exit speed can't tell the two apart.
+
+### 3. Who ends with it
+**His own balls, of 100: himself, another infielder, an outfielder; in brackets, how many of 100 of those are hits**
+
+| | Himself | Another infielder | An outfielder |
+|---|---|---|---|
+| MLB, all | 88.8 (8) | **10.1 (55)** | 1.1 |
+| `t3e`, all | 93.1 (**19**) | 5.3 (16) | 1.6 |
+| MLB, hard, no chop | 67.7 (9) | **27.5 (54)** | 4.8 |
+| `t3e`, hard, no chop | 87.0 (**23**) | 7.5 (8) | 5.6 |
+
+- **Your reading holds for hard balls:** a third of the hard ones leave him, and those are most of the hits (about 20 of 26). When he keeps it, MLB's batter gets a hit 9 times in 100. **Ours gets the hits with the ball at the pitcher's feet.** It matters for the watched game (what the player sees), not for the count of hits.
+- *MLB's outs count as "another infielder" when the play names the pitcher, then another man before the throw to first (about 5 of 100 balls are read that way; my rule, not checked play by play).*
+
+**All low balls, of 1,000, less MLB (the judge)**
+
+| | Outs (1.5) | Hits (.8) | Through (1.4) |
+|---|---|---|---|
+| `t1c` | +.4 | -4.8 | +4.5 |
+| `t3` | -5.7 | +2.9 | +2.9 |
+| **`t3e`** | **-9.4** | **+6.6** | +2.9 |
+
+*"Outs" holds the errors. With errors taken off, both arms are 8.4 outs short.* `t1c`'s outs were right only with the pitcher making 10 too many (66.9 for 56.6; `t3` 55.8); the four make about as many too few.
+
+### 4. The numbers
+| | `at` | `time` | Pinned by |
+|---|---|---|---|
+| The infielders' | .110 | 1.33 s | (held) |
+| **His** | **.868** (x/÷ 1.13) | **2.10 s** (x/÷ 1.07) | the level on hard balls; the fall by the batter's time |
+
+- **Misfit over 16 cells: 5.7** (without a misplay 340, with the infielders' numbers 288). His chance: 89 of 100 hard balls, 49 soft.
+- 🚩 **Four of five hard balls sit at the form's cap of .9,** so the cap sets his hard balls as much as `at` does.
+- **What they trade:** the chance against the time, -.68. Two seconds fits as well (6.2); 3 s is worse (14.6), 1.33 s far worse (63.5). So the time is well held.
+- Hard alone asks for .73 and 2.16 s, soft alone .98 and 1.94 s: they agree.
+
+### 5. The other reads
+**Infield hits of 100 balls in play by sprint speed (first touched by an infielder)**
+
+| | <25 | 25 | 26 | 27 | 28 | 29+ | All | A ft/s | His share |
+|---|---|---|---|---|---|---|---|---|---|
+| MLB | 2.45 | 2.71 | 3.13 | 3.72 | 4.27 | 5.47 | 3.75 | +.61 (.03) | .44, +.061 |
+| `t1c` | 2.92 | 3.02 | 3.40 | 4.00 | 4.47 | 5.28 | 4.04 | +.51 (.02) | .11, +.005 |
+| `t3` | 2.93 | 3.31 | 3.77 | 4.34 | 4.81 | 5.70 | 4.38 | +.55 (.04) | .44, +.028 |
+| **`t3e`** | 3.05 | 3.48 | 3.91 | 4.51 | 4.99 | 5.92 | **4.55** | **+.57 (.04)** | .61, +.044 |
+
+- **The fall is within an error of MLB's; the level is .8 too high.** Balls of 10 degrees and up are .55 of that, the pitcher .17.
+- *Not all of the gain is his:* +.039 is; +.032 came from balls of 10 degrees and up, which this part doesn't touch: luck.
+
+**Balls of 10 degrees and up (read 3), infield hits of 100 balls in play:** MLB .43, `t1c` 1.07. By who touched it first (MLB, ours): second .13 .39; short .15 .30; third .08 .18; first .05 .15; pitcher .01 .04. **Nearly all of it is soft: under 75 mph .28 for .92;** faster, .16 for .15. *(679 gave .46 and 1.02; here balls without a sprint speed are kept, and ours by the glove are counted.)*
+
+**Double plays of 100 low balls first touched by an infielder, man on first, under two out**
+
+| | MLB | Today | `t1c` | `t3`, `t3e` |
+|---|---|---|---|---|
+| **His own balls** (not fitted) | **23.2 (1.5)** | 45.0 | 47.4 (1.6) | **23.3 (.9)** |
+| The four infielders' | 40.9 | 38.4 | 38.2 | 37.7 |
+| All | 39.1 | 38.9 | 38.9 | **36.5** |
+| All, a second slower | +50.5 (1.8) | +45.3 | +48.2 | +45.8 (1.6) |
+| Left-handed, right-handed | 32.9, 43.9 | 37.7, 39.7 | 37.1, 40.1 | 35.3, 37.1 |
+
+- 🚩 **Double plays' level was right only because the pitcher made twice too many.** With him right, the four are 3 short, and it shows. *Another pair for double plays' own step.*
+
+**The rest**
+- **The four on hard balls, a second (MLB, `t1c`, `t3`):** first -2.5, .0, +.2; second -3.5, -3.3, -2.4; third -8.5, -6.2, -4.6; short -7.7, -7.6, -7.3. Together -5.1, -4.0, -3.4 (.6). Nothing of theirs changed, so this is luck; third moved 1.6 for its error of 1.4.
+- **Hits of 100 low balls, all:** 27.5 in `t3`, 27.9 in `t3e`, for MLB's 26.5 (`t1c` 26.9); a second -6.1, -6.3 for -6.2.
+- **Soft chops by man, a second (read; part 4's):** third -37.3 for MLB's -25.1, as before. All men 12.9 hits of 100 for 11.8 (`t1c` 10.8).
+- **Errors of 1,000 low balls (MLB, `t1c`, `t3`, `t3e`):** all 17.2, 16.8, 19.9, 16.2; pitcher 1.3, .6, 4.1, .4. MLB's his come mostly from soft chops (2.8 of 100), which the rule in `t3e` can't give.
+- **Runs a team a game (a read):** 4.37 (4.34 4.37 4.37 4.40) for `t1c`'s 4.31.
+- **667's 55 rows, read and not judged, get worse: past three errors `t1c` 22, `t3` 29, `t3e` 33** (today 32); past two 37, 33, 40. Less MLB, of 1,000 low balls, by feet to the nearest infielder's spot (the pitcher isn't one):
+
+| `t3e` (`t1c`) | 0-3 ft | 3-6 | 6-10 | 10-15 | 15-20 | 20+ |
+|---|---|---|---|---|---|---|
+| Outs | -2.3 (-2.4) | -3.4 (-2.3) | -2.9 (-1.2) | -.3 (+.6) | -.3 (+2.9) | -.2 (+2.9) |
+| Hits | +1.2 (+.3) | +1.5 (+.3) | +.7 (-.5) | +1.1 (-1.1) | +.2 (-1.6) | +1.8 (-2.4) |
+| Through | +2.2 (+2.3) | +2.3 (+2.1) | +2.8 (+3.6) | +2.4 (+2.0) | -3.5 (-2.7) | -3.3 (-2.8) |
+
+  Past 15 ft his part takes away the outs that were too many: that is up the middle, where he stands. What got worse is hits on balls near second and short (+5.3, +7.2; `t1c` -.6, +2.4), his own surplus. **Outs too few within 10 ft of a man are untouched:** the four's.
+
+### What cancels
+1. **How often he touches a ball:** too many that aren't soft chops against too few soft chops.
+2. **Soft chops' hits off him:** too many of 100 on too few balls.
+3. **Outs in `t1c`:** his 10 too many against the four's 9 or so too few. *`t1c`'s +.4 was this pair.*
+4. **Double plays' level in `t1c` and today:** his against the four's; and by the batter's side, as 679.
+5. **Errors in `t3e`:** his too few (soft chops) with first and third short, second and short over.
+6. **Infield hits' level:** no longer offset; balls of 10 degrees and up and the pitcher are both over now.
+
+### Told and got
+| Architect | |
+|---|---|
+| 1. He touches as many, within a quarter | **Yes:** 1.05. By kind, no: 1.85 to .78 |
+| 2. Chance over 60 on a hard ball; time over 1.33 s | **Yes, yes:** 89; 2.10 s |
+| 3. Hits within 3; outs within 5 | **`t3`: hits yes, just (+2.9); outs no (-5.7). `t3e`: no, no** (+6.6, -9.4) |
+| 4. Sprint speed within two errors of .61 | **Yes:** .55, .57 (1.3 and .9 errors). About half of the gain is luck |
+| 5. Level over MLB's by more than .3 | **Yes:** +.63, +.80 |
+| 6. The four's falls move under one error | **Three of four:** third 1.6 for 1.4 (under one if both arms' luck is counted) |
+
+**Mine (`plan.md`):** (1) 60 to 100 of 100: wrong, 105; a band off by a quarter: right. (2) Right. (3) Over 30 to another infielder: wrong, 27.5; ours under 15: right. (4) All three right. (5) Right: six short. (6) Wrong for `t3` (20.0), right for `t3e`. (7) Right. (8) Soft chops still short: wrong. (9) Right for `t3`, wrong for `t3e`. (10) The number right (.55), "two errors short" wrong. (11) Double plays down .3 to 1.0: wrong, 2.4. (12) Right (+.06). Told before the rounds: hard within 3, right; errors in `t3`, right; in `t3e`, right; soft chops within 3 of 12.9: wrong (16.5); himself with too many of the hits: right.
+
+### Chosen after rows were seen
+- The rule in `t3e` (after the paper, before the rounds). The split by class in section 2, his own double plays, and the paper with the chops in as a table beside (after the rounds). Nothing was refitted from played rows.
+
+### Not done, not measured
+- **Why he touches too many hard balls and hard chops, and too few soft chops.** Not looked into.
+- The paper with the chops in wasn't played: both rounds were spent.
+- The game's own tests weren't run on the repository, since nothing in `js/` changed.
+
+**My advice:** keep the form and the scoring rule, not these two numbers yet. **First mend which balls he touches** (1.3 to 1.9 times too many that aren't soft chops), since half the excess is that, then refit `at` and `time` with the chops in; on paper that is 11.8 for 10.8 even before the reach is mended. A deflection that goes to another man is a rule for the watched game and can wait. Don't mend him alone: the four's outs and double plays are short behind him.
+
+**Checks:** lever off, the new copy plays the old games: `39096a04` (the working arm), `7aa3cff8` (no levers), `cfa2be74` (`t1c`), on the final copy; and `t1c`'s four seasons are the same rows byte for byte on both copies. `t3` plays `347b638c`, `t3e` `d967b5d0`; all checks passed. Counts only; no names or play text printed or saved.
+**Claude's defaults:** the gate's rule and the new count of touches (`plan.md`); the fit without chops, as 677; the scoring rule in round 2; a fifth arm, `t3z` (his misplay's chance 0), played on the spent seasons only to lay the paper on.
+**Context at the end:** about 115,000 tokens, my estimate, counted generously.
+
+### 681a. Ruling on 681 (balls the pitcher touches): **accepted as a measure. The form is kept (the pitcher's own misplay) and so is the scoring rule (a ball off the pitcher is a hit); the two numbers are not taken yet, because the part showed the pitcher gets to the wrong balls. Its biggest find isn't about him: with the pitcher right, the four infielders are about 9 outs of 1,000 low balls short and their double plays 3 of 100 short. `t1c`'s near-perfect outs were his surplus hiding their shortfall. So "which balls each man gets to" is now the infield's main open thing, the pitcher first** (the architect, Dec 30, 2026)
+- **Merged** by squash, no conflict; marker search clean; 681 present once; nothing under `js/`, `tools/tests` or the five docs. **Replayed by me** in a fresh copy (`copy17.sh`): `t3e` `d967b5d0`, all checks passed.
+- **The measure first.** On hard balls that aren't chops, hits and errors of 100 balls the pitcher touches: 26.9 for MLB's 26.5 (before, 8.5). **His own double plays, which nothing was fitted on: 47.4 of 100 chances before, 23.3 now, MLB 23.2.** A fast runner now gains on him the right way (about half MLB's fall, within two errors). *My reading held: an MLB pitcher's hard ball is mostly a deflection (89 of 100 misplayed, 2.1 s lost).*
+- **Why the numbers aren't taken.** He costs 14.6 hits and errors of 1,000 low balls for MLB's 10.8. Half the excess is hard chops (30 hits of 100 for MLB's 10: MLB's pitcher handles a chop far better than a ball at his body, and one slope by exit speed can't tell them apart). The other half is that **he gets to too many balls that aren't soft chops (hard 1.29 times MLB's, hard chops 1.85, soft 1.58) and too few soft chops (.78)**; the total (70.7 for 67.4) is right only by those cancelling.
+- 🚩 **The find that matters most: three totals were right by the pitcher's surplus.** (1) Outs on low balls: `t1c` +.4 was the pitcher's 10 too many against the four's 9 too few. (2) Double plays' level: his 47 of 100 against the four's 38 for 41. (3) The 55 rows by feet: with him right they read worse (22 to 33 past three errors), because **the four make too few outs within 10 ft of their spots (-2.3, -3.4, -2.9 of 1,000) and let too many through there (+2.2, +2.3, +2.8)**, which his extra outs up the middle had covered. *The rows got worse because a cover came off, not because the part is wrong (charter 5.12: a real miss shown is a good outcome).*
+- **How I read the four's shortfall (to be measured, not an input):** which balls an infielder gets to is set by two old levers of step 7b2f (`BALL.quick`: balls that get by the glove by the seconds he had; `BALL.after`: his reach to the side). Both were fitted while a ball knocked down was a hit whoever ran, and while the back door and the pitcher's surplus stood in. *The same pattern a fourth time today: numbers fitted against a mechanism that is now gone.* They get refitted with the misplay in, after the pitcher is right.
+- **Ruled.** (1) **Form and scoring rule kept; numbers refitted later with the chops in.** *The scoring rule was chosen after the paper and before the rounds; it matches MLB's scoring (.6 errors of 100 hard balls off the pitcher), so it stands, marked as chosen then.* (2) **Next infield step, 7b2f18: which balls the pitcher gets to** (why too many hard ones and too few soft chops), then his two numbers again with the chops in. (3) **Then the four's reach** (`quick` and `after` refitted on the rows by feet and by the seconds they had), which is the part 677a said might be needed; it is. (4) Then soft chops at third and short. *The order changed: reach before chops, since the chops' fit would otherwise lean on who gets to them.* (5) **A deflection that goes to another infielder** (MLB 27.5 of 100 hard balls off the pitcher; ours stays at his feet) is what the player sees, not the count: on the list for when the infield is ported, with the watched game.
+- **The fourth try now has more parts than the four the owner was told (675a):** the pitcher's reach, the four's reach, then chops. One judged play still. *I told the owner on 677a that a reach part might be added; I'll say plainly that it has been, and that the pitcher took two.*
+- **Told and got (mine):** 1 right (1.05; by kind not). 2 right twice (89; 2.10 s). 3 half for `t3` (hits +2.9 yes, outs -5.7 no), wrong for `t3e`. 4 right (.55, .57). 5 right (+.63, +.80). 6 half (three of four; third 1.6 for 1.4). **Four right, one half, one wrong.**
+- **What cancels:** the session's six. The first, third and fourth are the finds above.
+- 🚩 **Sessions' own count of their context is about half the harness's** (this one said 115,000; the harness showed 241,600 before its last turn). *From now the packet prompt says: stop at 90,000 by your own estimate.*
+- **Next:** the steal's turn, **step 7b2u16, round 3 (report 682), dispatched now.** Then the infield's **step 7b2f18 (report 683)**: brief `docs/overhaul/r24/07b2f18-pitcher-reach.md`. Seeds 687 to 690 stay unplayed.

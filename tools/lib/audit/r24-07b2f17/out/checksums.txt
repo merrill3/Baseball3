@@ -1,0 +1,13 @@
+t3 634 done
+t3 631 done
+t3 632 done
+t3 633 done
+t3e 631 done
+t3e 632 done
+t3e 633 done
+t3e 634 done
+c17 none: checksum 7aa3cff8 all checks passed 
+c17 t3e: checksum d967b5d0 all checks passed 
+c17 t1c: checksum cfa2be74 all checks passed 
+c17 hbfw2: checksum 39096a04 all checks passed 
+c17 t3: checksum 347b638c all checks passed 

@@ -1,0 +1,56 @@
+t1c: of our balls by a glove 0.52 count as touched (675); without them he touches 65.7 of 1,000, 9.4 more go by him
+MLB: balls he touched first that an outfielder ended with (hits): 0.76 of 1,000 low balls; no man named: 0
+
+1. how often: of 1,000 low balls, he touches first (error); and of 1,000 low balls of that speed
+  MLB   all 67.4 (0.9) | <75 41.3 (0.6) | 75 7.9 (0.3) | 85 7.4 (0.4) | 95 8.4 (0.3) | 105+ 2.3 (0.1) | hard, no chop 14.2 (0.3) | hard chop 4.0 (0.2) | soft, no chop 8.5 (0.3) | soft chop 40.7 (0.5)
+        of that speed: <75 194 75 49 85 32 95 28 105+ 25
+  t1c   all 70.7 (0.6) x1.05 | <75 34.4 (0.4) x0.83 | 75 10.7 (0.3) x1.35 | 85 12.1 (0.4) x1.62 | 95 11.2 (0.2) x1.33 | 105+ 2.3 (0.1) x1.01 | hard, no chop 18.2 (0.3) x1.29 | hard chop 7.4 (0.3) x1.85 | soft, no chop 13.5 (0.4) x1.58 | soft chop 31.5 (0.4) x0.78
+        of that speed: <75 171 75 67 85 50 95 38 105+ 23
+
+the gap in hits off balls he touches first, of 1,000 low balls, split: how often and what happens, at the mean of the other, ten cells (five speeds, chop or not)
+  t1c  hit MLB 9.43 ours 3.05, gap 6.38: how often -0.67, what happens +7.06
+  t1c  err MLB 1.33 ours 0.73, gap 0.60: how often +0.05, what happens +0.55
+
+2. what happens, of 100: out, hit, error; and who ends with it: himself, another infielder, an outfielder (hits among each)
+  all              MLB   out  84.0 (0.5) hit  14.0 (0.5) err   2.0 (0.1) | P 88.8 (8) I 10.1 (55) O 1.1 (100) | 10393 balls
+  all              t1c   out  94.7 (0.2) hit   4.3 (0.2) err   1.0 (0.1) | P 93.0 (2) I 5.4 (16) O 1.5 (100) | 14858 balls
+  <75              MLB   out  86.9 (0.6) hit  10.3 (0.6) err   2.7 (0.2) | P 96.6 (8) I 3.4 (62) O 0.0 (100) | 6375 balls
+  <75              t1c   out  95.6 (0.2) hit   3.7 (0.2) err   0.8 (0.1) | P 96.3 (3) I 3.7 (29) O 0.0 (100) | 7026 balls
+  75               MLB   out  85.1 (1.0) hit  13.8 (1.0) err   1.1 (0.3) | P 87.3 (8) I 12.3 (53) O 0.5 (100) | 1216 balls
+  75               t1c   out  96.5 (0.5) hit   2.3 (0.4) err   1.3 (0.2) | P 92.6 (1) I 6.9 (10) O 0.5 (100) | 2252 balls
+  85               MLB   out  80.6 (1.6) hit  18.7 (1.3) err   0.6 (0.3) | P 76.9 (7) I 20.8 (54) O 2.3 (100) | 1147 balls
+  85               t1c   out  95.0 (0.4) hit   3.9 (0.4) err   1.1 (0.2) | P 91.1 (2) I 7.0 (9) O 1.9 (100) | 2578 balls
+  95               MLB   out  75.4 (1.2) hit  23.9 (1.2) err   0.7 (0.2) | P 69.4 (8) I 26.6 (53) O 4.0 (100) | 1298 balls
+  95               t1c   out  91.7 (0.6) hit   6.7 (0.5) err   1.6 (0.3) | P 88.2 (2) I 7.1 (10) O 4.6 (100) | 2459 balls
+  105+             MLB   out  70.9 (2.4) hit  28.9 (2.4) err   0.3 (0.3) | P 62.5 (9) I 28.9 (50) O 8.7 (100) | 357 balls
+  105+             t1c   out  85.6 (1.6) hit  13.4 (1.6) err   1.0 (0.6) | P 80.8 (1) I 7.6 (9) O 11.6 (100) | 543 balls
+  hard, no chop    MLB   out  73.5 (1.2) hit  25.9 (1.1) err   0.6 (0.3) | P 67.7 (9) I 27.5 (54) O 4.8 (100) | 2183 balls
+  hard, no chop    t1c   out  91.5 (0.5) hit   7.2 (0.4) err   1.3 (0.2) | P 87.0 (1) I 7.5 (9) O 5.5 (100) | 4026 balls
+  hard chop        MLB   out  89.3 (1.2) hit  10.0 (1.2) err   0.6 (0.3) | P 85.5 (5) I 13.9 (40) O 0.6 (100) | 619 balls
+  hard chop        t1c   out  95.6 (0.5) hit   3.1 (0.5) err   1.3 (0.3) | P 93.6 (2) I 6.2 (11) O 0.2 (100) | 1554 balls
+  soft, no chop    MLB   out  84.2 (1.6) hit  14.7 (1.5) err   1.1 (0.3) | P 82.4 (7) I 17.1 (52) O 0.5 (100) | 1318 balls
+  soft, no chop    t1c   out  95.7 (0.4) hit   3.4 (0.3) err   0.9 (0.2) | P 92.1 (2) I 7.4 (20) O 0.5 (100) | 2865 balls
+  soft chop        MLB   out  87.2 (0.4) hit  10.1 (0.4) err   2.8 (0.2) | P 97.8 (9) I 2.2 (69) O 0.0 (100) | 6273 balls
+  soft chop        t1c   out  95.8 (0.3) hit   3.3 (0.2) err   0.9 (0.1) | P 96.8 (3) I 3.2 (24) O 0.0 (100) | 6413 balls
+  hard <4.25       MLB   out  68.0 (3.0) hit  31.6 (2.8) err   0.4 (0.4) | P 65.8 (11) I 29.1 (66) O 5.1 (100) | 275 balls
+  hard <4.25       t1c   out  92.4 (1.2) hit   6.0 (1.1) err   1.6 (0.6) | P 88.2 (1) I 7.9 (15) O 3.9 (100) | 519 balls
+  hard 4.25        MLB   out  72.4 (1.8) hit  26.9 (1.7) err   0.7 (0.3) | P 68.5 (9) I 26.1 (59) O 5.4 (100) | 858 balls
+  hard 4.25        t1c   out  91.1 (0.7) hit   7.5 (0.7) err   1.4 (0.3) | P 86.6 (1) I 7.8 (11) O 5.6 (100) | 1707 balls
+  hard 4.45        MLB   out  74.2 (2.6) hit  25.4 (2.5) err   0.3 (0.2) | P 68.4 (11) I 27.6 (51) O 4.1 (100) | 617 balls
+  hard 4.45        t1c   out  90.7 (0.8) hit   8.0 (0.8) err   1.4 (0.3) | P 86.7 (2) I 7.2 (5) O 6.2 (100) | 1324 balls
+  hard 4.65+       MLB   out  77.6 (3.4) hit  21.4 (2.3) err   1.0 (1.1) | P 65.7 (6) I 29.9 (44) O 4.4 (100) | 388 balls
+  hard 4.65+       t1c   out  94.2 (1.1) hit   5.6 (1.1) err   0.2 (0.2) | P 88.0 (0) I 6.9 (4) O 5.1 (100) | 476 balls
+  soft <4.25       MLB   out  77.8 (3.5) hit  20.1 (3.3) err   2.1 (1.3) | P 85.4 (11) I 14.6 (76) O 0.0 (0) | 144 balls
+  soft <4.25       t1c   out  96.6 (0.9) hit   2.5 (0.8) err   0.8 (0.5) | P 93.0 (1) I 6.4 (22) O 0.6 (100) | 389 balls
+  soft 4.25        MLB   out  82.2 (2.0) hit  16.5 (1.6) err   1.3 (0.5) | P 81.8 (7) I 17.6 (57) O 0.6 (100) | 544 balls
+  soft 4.25        t1c   out  94.6 (0.7) hit   4.3 (0.7) err   1.1 (0.3) | P 92.0 (2) I 7.6 (22) O 0.4 (100) | 1221 balls
+  soft 4.45        MLB   out  86.0 (1.8) hit  13.1 (1.8) err   0.9 (0.5) | P 81.8 (5) I 17.4 (48) O 0.9 (100) | 351 balls
+  soft 4.45        t1c   out  96.4 (0.6) hit   3.2 (0.6) err   0.4 (0.2) | P 91.2 (1) I 8.2 (18) O 0.6 (100) | 910 balls
+  soft 4.65+       MLB   out  88.4 (2.1) hit  11.2 (2.0) err   0.4 (0.4) | P 83.0 (6) I 16.6 (35) O 0.4 (100) | 241 balls
+  soft 4.65+       t1c   out  97.0 (0.9) hit   1.7 (0.7) err   1.2 (0.6) | P 93.8 (1) I 5.7 (11) O 0.5 (100) | 345 balls
+
+3. infield hits of balls of 10 degrees and up, of 100 balls in play, by who touched it first and by exit speed
+  MLB   all 0.43, ended with an infielder 0.33 | P 0.01 C 0.00 1B 0.05 2B 0.13 3B 0.08 SS 0.15 | <75 0.28 75 0.07 85 0.05 95 0.03 105+ 0.01 | 10-25 deg 0.21 25+ 0.22
+        balls in play 339173; low balls 45.5 of 100; 10 to 25 degrees 22.2
+  t1c   all 1.07, ended with an infielder 1.02 | P 0.04 C 0.00 1B 0.15 2B 0.39 3B 0.18 SS 0.30 | <75 0.92 75 0.09 85 0.03 95 0.02 105+ 0.01 | 10-25 deg 0.45 25+ 0.62 | after a misplay 0.02
+        balls in play 440265; low balls 44.9 of 100; 10 to 25 degrees 21.5

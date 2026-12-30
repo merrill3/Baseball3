@@ -1,0 +1,3 @@
+t1c  runs a team-game 4.306 (4.27 4.25 4.33 4.38) | hits of 1,000 at-bats 235.4
+t3   runs a team-game 4.371 (4.34 4.37 4.37 4.40) | hits of 1,000 at-bats 238.0
+t3e  runs a team-game 4.371 (4.34 4.37 4.37 4.40) | hits of 1,000 at-bats 239.2
