@@ -39340,7 +39340,7 @@ Under 40 mph is in `out/part1.txt`.
 | -10 | 32, 29 | 31, 35 | 29, 30 | 22, 17 |
 | -5 | 8, 3 | 8, 4 | 7, 2 | 4, 1 |
 
-MLB's years are within 8 of each other in every cell but one (75 mph, -20: 116 98 111); all in `out/after.txt`. **Ours has too many toward third (-30 to -20) and too few up the middle side (-5 to 0) at every speed.** *Some of MLB's peak at his spot is the written place again.*
+MLB's years are within 11 of each other in every cell but one (75 mph, -20: 116 98 111); all in `out/after.txt`. **Ours has too many toward third (-30 to -20) and too few up the middle side (-5 to 0) at every speed.** *Some of MLB's peak at his spot is the written place again.*
 
 #### What cancels
 1. Third's +3.5 outs against second's -4.9 and short's -6.2.
