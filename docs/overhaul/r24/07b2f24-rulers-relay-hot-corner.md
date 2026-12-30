@@ -1,0 +1,19 @@
+# Step 7b2f24: the two rulers reconciled; how late the double play's relay is; misplays and the ball's time to the man (paper only; no lever, no arm)
+**Read first, and only these:** `CLAUDE.md`; this brief; `state.md` 692 and 692a, 690 part 2, 667 and 667a (the fair ruler), 681a; `tools/lib/audit/r24-07b2f23/HANDOFF.md` (or its scripts) and the scripts behind 667's rows (`play666d.sh` and what it calls); in the copy's `js/core/ball.js`, whole: the double play (the feed, the turn at second, the relay) and the misplay. Report as `state.md` section **693**. Nothing in `js/` or `tools/tests`. Ours is `t5` (`a75a19bb`) on spent seasons 631 to 634. **Seeds 687 to 690 and 561 to 566 are NOT played. Nothing is fitted.**
+
+## Part 1. The two rulers
+690 (667's rows on MLB's own scatter, an arm moved by its difference from `hb3`): hits on balls second and short had, +4.9 and +6.4 of 1,000 low balls; third -2.6. 692 (Savant's written fielder, counted raw): +.2, +2.2, -5.8. **Trace the difference step by step** (same balls? same "had"? the scatter's weights; the move from `hb3`; errors counted or not; who is the man on a ball two touched), with a number at each step, until the two agree or the step that parts them is found. **Then say which is the fair ruler for the men, and give on it, by man:** outs, hits and errors on balls he had, ours less MLB with errors; and the four's outs within 10 ft of their spots (681a and 690 said -9).
+
+## Part 2. How late is the relay?
+Double plays with first only taken, under two outs. **MLB:** turned of 100 outs at second, by the batter's time to first in fine bands (or sprint speed), by the man who started it and by exit speed (three bands): a curve through each, with the batter's time at which half are turned and its width. **Ours the same.** The gap between the two midpoints is the relay's lateness in seconds: give it by man and by exit speed with errors. Then, from the code: each leg's seconds in ours (stop, feed, turn, throw to first), 10th 50th 90th, by man; and say which leg could hold that many seconds. *Published MLB times for the turn may stand beside ours if a saved outside answer has them; fetch nothing new.*
+
+## Part 3. Misplays and the ball's time to the man
+MLB's errors of 100 balls had: third 3.1, second 1.2, short 2.4; ours 2.4, 2.1, 2.9, from one chance for all four that rises with exit speed. **MLB, by man: hits and errors of 100 balls he had (and errors alone), by exit speed, and by the ball's time from the bat to where he met it** (tracked places: distance over the ball's mean speed, or the list's own seconds if it has them), five bands each. **Rule, set now: if in MLB the four men's curves by time agree within two errors in at least four of five bands, and by exit speed they don't, the misplay goes with time.** Ours beside it, the same way. Also: hits of 100 by the batter's time within a band of the ball's time, so the race and the misplay aren't mixed.
+
+## Told beforehand (the architect; each with what would overturn it)
+1. **The rulers part at the scatter's weights (ours has more balls at the middle men; 667's ruler takes that out), and on the fair ruler second's and short's surplus of hits is under 3 each:** 3 in 5.
+2. **The relay is .15 to .35 s late (midpoints), at third and short alike:** 1 in 2.
+3. **MLB's misplays go with the ball's time by the rule (the hot corner):** 1 in 2.
+
+## Rules
+Own branch `claude/r24-07b2f24` only; never `main`; no pull request. Counts only: no MLB play text, no names, no raw rows printed or saved. `plan.md` first (your own told lines; each reading's rule before you look). Long jobs in the background. Commit and push after each part. **Stop at 70,000 tokens by your own estimate; start the report at 55,000.** Order if the room runs short: part 1, part 2, part 3. Report: the measure first; MLB's years beside every number; the spread; what cancels; told and got; what was chosen after rows were seen.

@@ -39475,3 +39475,138 @@ The question to you (I had read `t5`'s rows by then; the brief wanted it before)
 - **What cancels:** at 40 mph the pitcher's surplus (79 for 55) against a catcher who has none of these balls (0 for 17); the feet at 40 mph looked right by it (690). Any slowing of the ball adds to the pitcher's surplus there unless the catcher takes his.
 - **Ruled.** (1) No lever of the pitcher's own for reach. His misplay's one form stays written and unfitted until who has the ball is right. (2) **The joint part (the loss at the first bounce for steep balls, with the catcher's rule; pinned by who has the ball in pooled bands, on paper on the same balls; feet read as a guard, not fitted) is queued, not next.** (3) **Next is the paper that sizes everything still open on the ground ball, so the builds go in order of size:** step 7b2f23 (report 692), brief `docs/overhaul/r24/07b2f23-middle-men-and-sizes.md`.
 - **Next:** step 7b2f23, dispatched now.
+
+### 692. Step 7b2f23: second's and short's lost outs; double plays by man; the grounder's direction on tracked places; the size of every open fault (paper only; no lever, no arm). **The largest fault isn't at the four men: 13.9 too many hits of 1,000 low balls go to the outfield, and the grounder's direction map, at fault by your rule (1.16 times MLB's up the middle), can explain about 8 of them. Second's and short's surplus of hits is much smaller on MLB's own count of who had the ball (+.2 and +2.2) than 690 said (+4.9 and +6.4). Third's missing double plays are not "not tried": ours tries more than MLB and is late at first** (Dec 30, 2026; `claude/r24-07b2f23`; nothing in `js/` or `tools/tests`; `t5` `a75a19bb`, checksum came back before anything was read; seasons 631 to 634, spent; 687 to 690 and 561 to 566 not played; `tools/lib/audit/r24-07b2f23/`, told first in `plan.md`)
+
+*MLB 2024 to 2026, its years in brackets. Low balls: launch under 10, no bunts, high parks out (MLB 154,210; ours 198,564). Errors of a difference as (.5). All sizes are of 1,000 low balls unless said.*
+
+🚩 **For you to rule on**
+1. **The ruler for who had the ball.** This step counts straight from Savant's written fielder. 690 used 667's printed rows, moved by each arm's difference from `hb3`. The two disagree on the surplus at second and short. *Why isn't traced; I would not build a hands part on +4.9 and +6.4 until it is.*
+2. **The grounder's direction first.** It is the largest measured fault and it feeds the others: how many balls each man has, and the hits through.
+3. **The double play's turn, not the choice.** At every one of the four men ours gets the out at second at least as often as MLB and the one at first less often.
+
+#### Part 1. Balls each man had that became hits
+| | had: MLB, ours | hits: MLB | ours | errors: MLB | ours | hits and errors, ours less MLB |
+|---|---|---|---|---|---|---|
+| first | 124, 112 | 6.2 (6.2 5.9 6.6) | 2.8, **-3.4 (.3)** | 2.2 | 1.3 | -4.3 |
+| second | 208, 202 | 13.2 (13.2 13.1 13.5) | 13.5, **+.2 (.4)** | 2.6 (2.6 2.7 2.6) | 4.3, **+1.7 (.1)** | **+1.9** |
+| third | 185, 169 | 22.1 (22.3 22.5 21.6) | 16.3, **-5.8 (.6)** | 5.8 (6.0 5.5 5.8) | 4.0, -1.7 (.3) | **-7.5** |
+| short | 217, 228 | 19.1 (20.4 18.8 18.2) | 21.4, **+2.2 (.8)** | 5.2 (5.5 4.8 5.1) | 6.7, **+1.5 (.2)** | **+3.7** |
+
+- With ours weighted to MLB's mix of speed, launch and side *(looked at after)*: hits +.9 at second, +2.2 at short, -6.0 at third, -3.0 at first. So the mix of balls isn't why this differs from 690.
+
+**Our hits by kind.** MLB's lists don't say which, so nothing stands beside these.
+
+| | misplay that cost the out | misplay, beaten anyway | throw beaten, no misplay | picked up late, no throw | threw to another base, all safe | misplays, of 100 of his hits | misplays of 100 balls he threw on |
+|---|---|---|---|---|---|---|---|
+| first | 2.2 | 0 | .4 | .2 | .1 | 77 | 10.5 |
+| second | **7.2** | .8 | 3.9 | 1.2 | .4 | **59** | 12.9 |
+| third | 5.1 | .7 | **9.4** | .4 | .8 | 35 | 9.8 |
+| short | **8.9** | 1.5 | 8.5 | 1.0 | 1.6 | **48** | 12.8 |
+
+- *From the code (`groundBall`, read whole):* a man who stops the ball always throws or carries it. "No throw" is only a ball picked up after it got by the first stop. The misplay's chance is one number for all four (times Hands), rising with exit speed. The last-but-two column (all safe on a throw to another base) is a hit in ours; MLB calls that a fielder's choice.
+- **How late the beaten throws are, seconds (10 50 90):** second -.07 .21 .80; third -.05 .20 .67; short -.08 .16 .71. *Below 0: the throw was there first and the draw still gave the hit.*
+- **Stop to release, no misplay, seconds (10 50 90):** first .63 .73 1.02; second .61 .77 1.00; third .73 .86 1.14; short .68 .84 1.06. Of the median, the transfer is .65 .59 .74 .67 and the run .07 .17 .10 .16.
+
+**Where the hits are** (MLB, ours; hits of 100 balls he had in brackets)
+
+| exit speed | second | third | short | our short: beaten throw, misplay |
+|---|---|---|---|---|
+| under 70 | 1.8, 2.0 (8.2, 12.0) | 8.5, 8.5 (23.7, 20.8) | 2.5, 3.4 (11.5, **19.9**) | 2.7, .4 |
+| 70 | 3.0, 3.4 (5.8, 6.9) | 5.7, 3.4 (9.8, 6.6) | 4.3, 5.1 (8.3, 9.1) | 2.6, 1.8 |
+| 85 | 3.1, 3.3 (6.0, 5.9) | 3.4, 2.3 (7.5, 5.6) | 4.7, 5.2 (8.2, 8.1) | 1.7, 2.9 |
+| 95 up | 5.3, 4.8 (6.5, 6.0) | 4.6, 2.1 (10.2, 6.0) | 7.7, 7.6 (8.9, 8.4) | 1.5, 5.2 |
+
+| batter's time to first (MLB's thirds, cut at 4.36 and 4.52 s) | second | third | short |
+|---|---|---|---|
+| fast | 17.8, 17.3: -.5 (.9) | 24.0, 17.7: -6.3 (1.1) | 23.8, 24.6: +.8 (1.5) |
+| middle | 12.4, 12.6: +.2 (.9) | 23.9, 17.4: -6.6 (1.4) | 19.7, 21.5: +1.8 (1.0) |
+| slow | 9.9, 9.9: -.0 (.6) | 18.9, 13.3: -5.7 (1.0) | 14.4, 17.4: **+2.9 (1.0)** |
+
+- **Which is over at second and short?** *Not settled by my rule at second (no surplus of hits past two errors).* At short the two readings point different ways: by the batter, the surplus is with slow ones, as misplays would make; by exit speed, it is under 85 mph, where most of our hits are beaten throws. **The errors are clearer:** 1.7 and 1.5 too many, at both men, and in this engine those come from the misplay or a wild throw.
+- **Is third under on the same one?** Third's deficit is level across batters (-6.3 -6.6 -5.7), so it isn't mainly the race. It is short at 70 mph and up, where MLB's third baseman gives up 7.5 to 10.2 of 100 and ours 5.6 to 6.6. **One misplay chance for all four men can't fit both third and second:** MLB's errors of 100 balls had are 3.1 at third, 1.2 at second, 2.4 at short; ours 2.4, 2.1, 2.9. *That this is the cause of the whole gap is a guess.*
+- **By feet from his spot: not done.** Savant's tracked list has the feet, but I left it for room.
+
+#### Part 2. Double plays by man (first base only taken, under two outs; of 100 chances)
+| | chances: MLB, ours | tried at second | out at second | turned: MLB | ours | turned, of 100 outs at second |
+|---|---|---|---|---|---|---|
+| first | 1,863, 1,850 | 65.5, 67.9 | 62.1, 67.7 | 36.8 (35 37 39) | 29.7, -7.1 (1.4) | 59, 44 |
+| second | 3,978, 5,192 | 74.3, 76.6 | 71.6, 76.2 | 42.6 (43 42 43) | 40.5, -2.1 (.9) | 60, 53 |
+| **third** | 3,458, 4,018 | 68.6 (69 70 67), **77.2** | 65.4, 76.6 | 39.0 (39 40 38) | **29.2, -9.8 (1.2)** | **60, 38** |
+| **short** | 3,911, 5,630 | 80.2 (80 81 80), 79.8 | 77.4, 79.3 | 53.3 (54 54 52) | **45.8, -7.5 (1.2)** | **69, 58** |
+
+- **Where ours loses them: late at first.** Of 100 chances at third, 47 are an out at second and none at first; late at second, .6. At short 34 and .5.
+- **By exit speed, turned of 100 outs at second:** third under 75 mph 44 for ours 19, 75 to 90 56 for 35, 90 up 71 for 57. Short 51 for 35, 65 for 52, 76 for 67. *Worst on slow balls, but short on hard ones too.*
+- **By the batter (fast, middle, slow), turned of 100 chances:** third -5.9 -10.9 -9.0; short -7.4 -5.3 -8.8. Not a matter of the fast ones.
+- **Third tries too often on slow balls:** under 75 mph 67.9 for MLB's 53.2 (56 55 49). *Some of those are the double plays that can't be turned, but the fewer turned aren't only that: 90 mph up he tries about as often and still turns 5.9 fewer.*
+- *MLB's "tried" is a double play, a force out or a fielder's choice, so a throw to second that became an error isn't in it. Why the relay is late (the feed, the turn or the throw) isn't measured.*
+
+#### Part 3. The grounder's direction, on tracked places
+Of 1,000 low balls at that speed and side, strips from -10 to under +10 degrees:
+
+| | MLB | ours | times | past 30 degrees either way: MLB, ours |
+|---|---|---|---|---|
+| **right-handers, 95 up, all** | 249 (251 245 252) | 288, +39 (4) | **1.16** | 253, 197 |
+| ... balls the outfield had | 105 (108 102 105) | 121, +16 (3) | **1.15** | |
+| ... balls the four had | 125 (122 124 129) | 144, +19 (2) | 1.15 | |
+| right-handers, 85 to 95, all | 195 (188 201 196) | 233, +38 (5) | 1.20 | 331, 276 |
+| left-handers, 95 up, all | 233 (232 232 234) | 262, +30 (2) | 1.13 | 272, 233 |
+| left-handers, 85 to 95, all | 197 (197 192 201) | 218, +22 (7) | 1.11 | 332, 306 |
+
+By strip, right-handers 95 up (MLB, ours): -30 90, 80; -25 103, 94; -20 107, 105; -15 76, 92; **-10 61, 84**; -5 69, 72; 0 65, 75; 5 54, 58; 10 40, 41; 15 23, 37; 20 28, 33; 25 31, 29. The other three groups are in `out/part3.txt`.
+
+- **By your rule the map is at fault:** 1.16, ten errors past, and the balls nobody had say 1.15. **Size: 39 of 1,000 such balls; over the four groups 21.7 of 1,000 low balls.** It is both sides and both speeds, so it isn't short's hole.
+- **What is missing in ours is the ball near the lines:** past 30 degrees 197 for 253. *That is where the middle's extra balls come from.*
+- **The tracked places sit on a 15 ft grid** (14 different values across). I spread each over its square. With ours put on the same grid and spread the same way *(after)*, 1.16 stays 1.16, and the others 1.19, 1.13, 1.11.
+- *Weak spots:* balls the pitcher and catcher had, and outfielders' balls, are at written places; 65 of 100 tracked plays could be joined, scaled to the full count by man, result, speed and side.
+
+#### Part 4. The sizes, one table (ours less MLB, of 1,000 low balls)
+All hits: 276.0 for 264.1 (264 266 263), **+11.9 (1.7)**. Largest first; rows overlap, so they don't add up.
+
+| fault | balls it touches | size | cause | whose | what cancels |
+|---|---|---|---|---|---|
+| **Balls to the outfield** | 207 for 193 | **+13.9 hits (.7)** | direction explains about 8 (next row); the rest none | the bat; the rest open | third's and first's too few hits |
+| **Direction (part 3)** | +21.7 in the middle | **+8.3 hits and errors** (right 95 up 4.5, 85 1.5; left 95 up 2.2, 85 .1) | measured: the middle has too many, the lines too few | the bat (`SWING.steer.ground`) | *a guess: some of third's and first's missing balls* |
+| **Third's surplus of outs** | 169 for 185 | **-7.5 hits and errors** (-5.2 from the rate) | fewer lost at 70 mph up; none measured beyond that | a man | second, short, the pitcher |
+| **Double plays** | 84 chances with first only | **-5.3 outs** (third 2.0, short 2.1, first .7, second .6); *about 8 if other bases miss alike, a guess* | measured: the relay is late at first; why is not | the men (feed or turn) | extra outs at second |
+| Pitcher, all | 72 for 67 | +4.7 hits, -.9 errors | the rate, 20.2 of 100 for 16.0 | the pitcher | third |
+| First's surplus of outs | 112 for 124 | -4.3 hits and errors | none | a man | the pitcher |
+| Short's lost outs | 228 for 217 | +3.7 (hits 2.2, errors 1.5) | partly: too many errors | a man | third |
+| ... pitcher's soft chops | 36.7 for 41.2 | +2.5 hits, -.9 errors | the rate, 18.6 of 100 for 12.8 | the pitcher | his too few of them |
+| Second's lost outs | 202 for 208 | +1.9 (hits .2, errors 1.7) | measured: too many errors | a man | third |
+| ... pitcher's hard chops | 6.8 for 4.7 | +1.6 hits | the rate, 30.5 of 100 for 10.8 | the pitcher | |
+| Too many balls under 50 mph | 31.6 for 20.3 (18.6 20.5 21.7) | +2.4 hits on them, but -.8 against ordinary balls | measured: the count | the bat | they cost fewer hits than the balls they replace |
+| Catcher's surplus under 50 | 7.8 for 2.5 | +.7 hits and errors; -.8 against ordinary balls | the count of slow balls | the bat, the catcher | the pitcher's too few |
+| Who has steep chops: -66 and steeper | 10.6 | -.6 | who has it | the men | |
+| **Who has the middle-steep chop** | 14.4 for 17.1 | **-.04** | who has it (690, 691) | pitcher, catcher, corners | the men's own rates come out even |
+| Steepest ball under 40 too dead | 4.6 for 1.1 | +.2 hits, +.2 errors | *too many of them here; dead by 690* | the ball, the bat | |
+
+**From earlier reports, not read again:** infield hits on balls of 10 degrees and up, over by .56 of 100 balls in play (677 to 679's section); a later one says they and the pitcher are both over.
+
+#### What cancels
+1. **Hits to the outfield +13.9 and the pitcher +4.7, against third -5.8 and first -3.4.** Mending the direction alone would take the whole down and leave third too good.
+2. Third tries for too many outs at second and gets them; what he lacks is the second out.
+3. Slow balls: 11 too many of 1,000, almost no hits.
+
+#### Told and got
+- **Yours:** (1) **Not shown.** Misplays are 59 of 100 of our hits at second and 48 at short, but the surplus itself is +.2 and +2.2, and MLB's lists can't split it. (2) **Wrong:** tried 77.2 for 68.6. (3) **Right:** 1.16; and 1.15 or more, **the bat's map at fault by the rule.** (4) **Half:** the chop is under 1.5 (-.04); double plays are over 4 (5.3); second's and short's lost outs are 5.6 together, neither over 4 alone.
+- **Mine:** (1) Under half misplays: wrong at second, right at short. (2) Larger with fast batters: wrong. (3) Mostly not tried: wrong. (4) 1.08 to 1.15: wrong (1.16). (5) Short's lost outs the largest: wrong. (6) Under 1.5: right. *One right, one half, four wrong.*
+
+#### Chosen by me, or after rows were seen (Claude's defaults)
+- **Before:** the man is Savant's written fielder, and ours the man who ended with it; MLB's thirds of batters used for both; double plays with only first taken (690 used any with first taken).
+- **After:** ours on MLB's mix (part 1); the 15 ft grid check and the size of the direction in hits (part 3); splitting the pitcher and first into the size table.
+- **The direction's 8.3 hits** gives each strip our own rate of hits and errors. *It is what moving the balls would do with our men as they are, not a played result.*
+- **Not done:** hits by feet from his spot; why the relay is late; why 690's rows differ from this count. My own estimate of context is about 70,000 tokens; the harness's is likely well above.
+
+**My advice, in order:** trace the two rulers (small, paper); then the grounder's direction map; then the double play's turn; then the misplay by man, with third in the same fit.
+
+### 692a. Ruling on 692 (the middle men, double plays, the grounder's direction, the sizes): **accepted. The largest open fault of the ground ball is upstream of the infield: the bat sends 1.16 times MLB's hard low balls up the middle and too few near the lines (197 of 1,000 past 30 degrees for 253), on tracked places and on balls nobody touched alike. It goes to the bat with its size. Among the men the order is now by size: third gives up too few hits, the double play's second out comes late, the pitcher gives up too many. Second's and short's "lost outs" shrink to a few errors on MLB's own count, and the two counts must be reconciled before anything is built on either** (the architect, Dec 30, 2026)
+- **Merged** by squash; `state.md` joined keeping both sides; marker search clean; 692 present once; nothing under `js/`, `tools/tests` or the five docs. Paper only.
+- **The measure first** (of 1,000 low balls, ours less MLB). All hits +11.9 (276.0 for 264.1). Hits to the outfield **+13.9**. Direction: +21.7 balls in the middle, worth about 8.3 hits and errors with our men as they are. Third: -5.8 hits, -1.7 errors on balls he had. Double plays with first only taken: -5.3 outs (third 29.2 of 100 chances for 39.0; short 45.8 for 53.3), **tried as often or more, the out at second made, the out at first late.** Pitcher +4.7 hits. First -4.3. Short +3.7, second +1.9, most of it errors. Who has the middle-steep chop: -.04.
+- **Told and got (mine):** 1 not shown. 2 wrong (third tries more, 77 for 69). 3 right, and the unlikelier half too (1.16, the rule's line was 1.15). 4 half. **One right, one half, one wrong, one not shown.**
+- 🚩 **The grounder's direction is the bat's, and it was known to rest on bad ground.** 632 named `SWING.steer`'s ground map as fitted on hits' written places, "to be looked at before it is used again"; 610 found the direction's shape is mostly not that map (MLB's hitters top more balls the farther the bat points to the pull side). **To the bat's queue (660), measured with this size: 1.16, 1.20, 1.13, 1.11 in the four groups; the lines short by a fifth.** The bat's third try on direction (seeds 449 to 452) stays unspent and stays the owner's to open (633's flag). *The infield is judged on MLB's own scatter (667's ruler), so this doesn't block its verdict; it does mean no count of "balls he had" is compared raw.*
+- 🚩 **Two rulers, one answer needed.** 690 (667's rows, on MLB's scatter, moved by an arm's difference from `hb3`) said second and short lose 4.9 and 6.4 outs to hits on balls they had; this count (Savant's fielder, raw) says .2 and 2.2. *My guess, not traced: the raw count carries our own scatter (more balls at the men in the middle), and 667's doesn't.* **Nothing is built on either until they are reconciled.** That includes 681a's and 690's "the four are 9 outs of 1,000 short within 10 ft".
+- **The chop's who-has-it is worth -.04 hits.** The joint bounce-and-catcher part (691a) stays queued behind everything larger. *It still matters for the watched game (who makes the play), not for the count.*
+- **What cancels:** the session's three. The first rules the order: **hits to the outfield +13.9 and the pitcher +4.7 against third -5.8 and first -4.3. Mending the direction alone would leave the corners too good; mending the corners alone would push all hits further over.**
+- **Ruled: next is paper again, three short measures that the next build needs (step 7b2f24, report 693):** the two rulers reconciled; how late the double play's relay is, in seconds; whether MLB's misplays go with the ball's time to the man (the hot corner) and not with exit speed alone. Brief `docs/overhaul/r24/07b2f24-rulers-relay-hot-corner.md`. Then one build for the men (the misplay's form by man, the relay), then the pass rule, then 687 to 690.
+- **Next:** step 7b2f24, dispatched now.

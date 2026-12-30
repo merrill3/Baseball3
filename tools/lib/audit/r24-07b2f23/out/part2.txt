@@ -1,0 +1,21 @@
+chances of 1,000 low balls, any with first taken: ours 127.5
+first                  n 1863, 1850 | tried 65.5 (64 64 68) 67.9 +2.4 (1.7) | out2 62.1 (61 61 65) 67.7 +5.6 (1.8) | turn 36.8 (35 37 39) 29.7 -7.1 (1.4) | turned of outs at second 59, 44 | hits+err 6.8, 2.2
+   ours not tried: misplay 25 of 100; margin of the tried 0.62 1.10 1.47 | tried and late 0.2, out at second and not first 38.0 of 100
+second                 n 3978, 5192 | tried 74.3 (74 74 74) 76.6 +2.4 (0.3) | out2 71.6 (72 72 71) 76.2 +4.6 (0.4) | turn 42.6 (43 42 43) 40.5 -2.1 (0.9) | turned of outs at second 60, 53 | hits+err 5.7, 9.2
+   ours not tried: misplay 40 of 100; margin of the tried 0.32 0.78 1.33 | tried and late 0.4, out at second and not first 35.7 of 100
+third                  n 3458, 4018 | tried 68.6 (69 70 67) 77.2 +8.6 (1.5) | out2 65.4 (67 66 63) 76.6 +11.1 (1.6) | turn 39.0 (39 40 38) 29.2 -9.8 (1.2) | turned of outs at second 60, 38 | hits+err 12.1, 11.7
+  0 up                 n 1000, 1321 | tried 53.2 (56 55 49) 67.9 +14.7 (2.8) | out2 51.7 (55 53 47) 67.0 +15.3 (3.1) | turn 22.4 (25 20 22) 13.0 -9.4 (1.7) | turned of outs at second 44, 19 | hits+err 18.0, 17.8
+  75 up                n 1131, 1351 | tried 74.0 (74 73 76) 84.4 +10.4 (1.8) | out2 70.5 (70 69 72) 83.7 +13.2 (1.8) | turn 39.8 (35 42 42) 29.6 -10.3 (2.4) | turned of outs at second 56, 35 | hits+err 8.3, 7.7
+  90 up                n 1327, 1346 | tried 75.5 (75 77 74) 78.9 +3.4 (1.4) | out2 71.5 (73 72 69) 78.7 +7.1 (1.6) | turn 50.8 (53 52 48) 44.9 -5.9 (2.5) | turned of outs at second 71, 57 | hits+err 11.0, 9.7
+  fast                 n 908, 1052 | tried 68.4 (69 67 69) 75.3 +7.0 (0.7) | out2 65.0 (66 64 65) 74.7 +9.7 (0.7) | turn 27.5 (27 27 28) 21.6 -5.9 (1.9) | turned of outs at second 42, 29 | hits+err 13.3, 15.6
+  middle               n 1154, 1675 | tried 68.0 (69 71 63) 77.7 +9.8 (2.6) | out2 65.4 (67 68 61) 77.1 +11.7 (2.6) | turn 37.5 (36 42 34) 26.5 -10.9 (2.7) | turned of outs at second 57, 34 | hits+err 13.5, 11.9
+  slow                 n 1311, 1291 | tried 69.5 (70 70 68) 77.9 +8.4 (2.2) | out2 66.2 (68 66 65) 77.3 +11.1 (2.3) | turn 48.1 (47 48 49) 39.1 -9.0 (1.9) | turned of outs at second 72, 51 | hits+err 10.2, 8.2
+   ours not tried: misplay 34 of 100; margin of the tried 0.32 0.79 1.29 | tried and late 0.6, out at second and not first 47.4 of 100
+short                  n 3911, 5630 | tried 80.2 (80 81 80) 79.8 -0.4 (1.0) | out2 77.4 (77 78 77) 79.3 +2.0 (1.1) | turn 53.3 (54 54 52) 45.8 -7.5 (1.2) | turned of outs at second 69, 58 | hits+err 7.3, 10.1
+  0 up                 n 690, 798 | tried 71.8 (71 69 75) 73.0 +1.2 (2.3) | out2 69.5 (68 67 73) 72.2 +2.7 (2.3) | turn 35.6 (34 35 38) 25.2 -10.5 (2.4) | turned of outs at second 51, 35 | hits+err 7.7, 13.0
+  75 up                n 1126, 1768 | tried 80.1 (80 80 80) 83.6 +3.5 (2.0) | out2 77.4 (78 76 78) 82.8 +5.4 (2.3) | turn 50.4 (52 49 50) 43.1 -7.3 (1.6) | turned of outs at second 65, 52 | hits+err 7.4, 8.2
+  90 up                n 2095, 3064 | tried 83.0 (83 85 82) 79.4 -3.6 (1.0) | out2 79.8 (80 82 78) 79.2 -0.7 (1.4) | turn 60.6 (61 63 58) 52.7 -7.9 (1.7) | turned of outs at second 76, 67 | hits+err 7.2, 10.4
+  fast                 n 1112, 1599 | tried 76.9 (73 80 77) 79.6 +2.7 (2.7) | out2 73.3 (70 77 73) 79.2 +5.9 (3.0) | turn 40.5 (36 43 42) 33.1 -7.4 (2.5) | turned of outs at second 55, 42 | hits+err 9.7, 11.2
+  middle               n 1377, 2336 | tried 80.8 (82 80 80) 81.0 +0.1 (1.2) | out2 78.4 (80 78 78) 80.6 +2.2 (1.3) | turn 51.9 (53 53 50) 46.6 -5.3 (1.1) | turned of outs at second 66, 58 | hits+err 6.8, 9.6
+  slow                 n 1339, 1695 | tried 82.2 (83 82 82) 78.4 -3.8 (0.5) | out2 79.5 (81 78 79) 77.7 -1.8 (0.9) | turn 65.2 (67 65 63) 56.5 -8.8 (1.8) | turned of outs at second 82, 73 | hits+err 5.9, 9.7
+   ours not tried: misplay 44 of 100; margin of the tried 0.35 0.84 1.37 | tried and late 0.5, out at second and not first 33.6 of 100
