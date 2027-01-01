@@ -4,8 +4,9 @@ Paper; spent seasons 631 to 634; nothing in `js/`; no verdict; nothing fitted in
 ## The code, in words (`js/core/`)
 - **Times through the order** (`pitch.js:79 familiar`, `tune.js PITCH.familiar`): each time the hitter has already faced this pitcher today (the plate appearances finished, `game.js:472`), the hitter plays as if 1 rating point better at reading and timing: the share of pitches not read x .9577, the spread of the swing's timing x .9925, the speed lost to a mishit x .9951. The same for every hitter, pitcher, pitch type and club, a straight line by times seen (the third look adds what the second did), a reliever's second look too.
 - **The pitcher in the game** (`pitch.js:58 fade`): points lost = 3 x (pitches / Stamina's pitches)^2, steeper past it. Velocity .15 mph a point, Command, and every pitch's movement. At the first pitch the fade is 0 and it only grows: **nothing about a pitcher's first pitches: no warming up, no slower first fastball, no wider first miss.** One draw a game of the day's speed (`PITCH.daySd` .66), the same from first pitch to last.
+- **The pitch mix** (`manager.js:142`, `tune.js CPU.pitch.times`; *found after our first part 0 table, before any MLB row: I had searched only the pitch*): the starter's fastballs are weighted by the looks the hitter has had, more the first time and fewer after.
 - **Home against away: nothing** in the pitch, the swing, the call or the fielding. The side matters only by the rules (who bats last, the bottom of the ninth, the walk-off).
-- **No part for the first time up** apart from `familiar` counting from 0.
+- **No other part for the first time up** than `familiar` counting from 0 and that mix.
 
 So on paper ours has a first-to-second gain, small, straight, set against a fade that by 40 pitches costs under a point; and no first-inning edge at all.
 
