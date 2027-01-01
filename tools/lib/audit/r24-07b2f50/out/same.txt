@@ -1,0 +1,13 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; none 51.9 | 22.9; t14 51.4 | 21.9; t16f 51.3 | 21.8; rows in play that are fouls: 0
+717's 75 rows: 75 the same to the last printed figure, 0 differ
+MLB's tracked places, feet past 15n and 15n + .5 (x, z): [0.0] [0.0]
+none rows moved by the mended squares: hits, -99 to -27 degrees 61.7 to 61.8 (+2.1 to +2.2); hits, -27 to -9 degrees 55.3 to 55.1 (+2.6 to +2.6); hits, -9 to 9 degrees 70.8 to 71.0 (+12.1 to +12.3); hits, 9 to 27 degrees 41.2 to 40.9 (-9.1 to -9.7); hits, 27 to 99 degrees 38.6 to 38.7 (-3.7 to -3.3)
+   first: throws by 7b2f48 75, by 7b2f49 490, all errors 490;   second: throws by 7b2f48 204, by 7b2f49 720, all errors 720;   third: throws by 7b2f48 392, by 7b2f49 993, all errors 993;   short: throws by 7b2f48 326, by 7b2f49 933, all errors 933;   pitcher: throws by 7b2f48 115, by 7b2f49 453, all errors 453
+t14 rows moved by the mended squares: hits, -99 to -27 degrees 56.2 to 56.5 (-2.0 to -1.8); hits, -27 to -9 degrees 57.7 to 57.4 (+5.9 to +5.1); hits, -9 to 9 degrees 64.8 to 64.9 (+6.8 to +6.9); hits, 9 to 27 degrees 50.7 to 50.6 (-0.4 to -0.6); hits, 27 to 99 degrees 41.6 to 41.7 (-0.7 to -0.6)
+   first: throws by 7b2f48 30, by 7b2f49 30, all errors 321;   second: throws by 7b2f48 238, by 7b2f49 239, all errors 657;   third: throws by 7b2f48 309, by 7b2f49 309, all errors 953;   short: throws by 7b2f48 434, by 7b2f49 437, all errors 1063;   pitcher: throws by 7b2f48 68, by 7b2f49 68, all errors 199
+t16f rows moved by the mended squares: hits, -99 to -27 degrees 56.1 to 56.5 (-2.2 to -1.9); hits, -27 to -9 degrees 57.8 to 57.1 (+5.7 to +4.6); hits, -9 to 9 degrees 64.6 to 64.9 (+6.5 to +6.8); hits, 9 to 27 degrees 51.2 to 51.3 (+0.2 to +0.3); hits, 27 to 99 degrees 41.6 to 41.6 (-0.7 to -0.8)
+   first: throws by 7b2f48 44, by 7b2f49 45, all errors 282;   second: throws by 7b2f48 183, by 7b2f49 185, all errors 534;   third: throws by 7b2f48 380, by 7b2f49 380, all errors 967;   short: throws by 7b2f48 408, by 7b2f49 410, all errors 983;   pitcher: throws by 7b2f48 100, by 7b2f49 100, all errors 208
+
+real	0m50.313s
+user	0m50.289s
+sys	0m4.626s

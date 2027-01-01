@@ -1,0 +1,27 @@
+# Step 7b2f54: how an infielder meets a ground ball: what waiting for it does (measuring only; trial settings of a lever that already exists; no fit, no unplayed seed; NO VERDICT; report 723)
+**Base: `t16f` (`d367397a`), the working ground ball (722a), on the copy made by `tools/lib/audit/r24-07b2f49/copy49.sh` after the chain its HANDOFF names; seasons 631 to 634, spent. Your branch: `claude/r24-07b2f54`.**
+**Read first, and only these:** `CLAUDE.md`; this brief; `state.md` 720 and 720a, 722 (its part 2 only) and 722a; `tools/lib/audit/r24-07b2f52/` (`HANDOFF.md`, `lib52.py`, `part3.py`); in the copy's `js/core/ball.js`, whole: `firstStop`, `keepAt`, `after`, `reachT`. **History, by search, not by reading whole sections:** step 7b2f6 tried `BALL.way.keep` (arms `tools/lib/audit/r24-07b2f6/arms/keep*.json`, `k5.json`, `J1.json`) and the chain went on without it: say in your plan, in three lines, why (`node tools/docs-index.js state.md --grep=7b2f6`, then read by offset). Report as `state.md` section **723**. Nothing in `js/` or `tools/tests`.
+
+## Why
+In `t16f` each infielder takes the first point of the ball's path he can reach, every time: he comes in 13 to 16 ft in the middle on a ball near him. MLB's man charges the slow ball and takes the hard one at his own depth. Savant's own mark on its tracked plays (which rests on neither of MLB's two disputed depths): **in front, by exit speed under 75, 75 to 95, 95 up: third .67, .38, .22; short .56, .43, .29; second .51, .33, .19; first .48, .24, .12; to the side about half of all; when he comes in, 10 to 12 ft in the middle** (the architect's count on ten files of 2025; yours replaces it). And in 722 a ball picked up deep is a hit 50 to 76 times of 100 in ours for MLB's 6 to 14.
+
+## Part 1. MLB's side, from the tracked plays only (no borrowed places; counts only; three years with their spread)
+a. Savant's own mark (in front, to the side, behind) by man, exit speed (three bands) and state (nobody on; first only under two outs); the fielder's feet to the ball (its whole-feet column) at the 10th, 25th, 50th, 75th, 90th, by the same.
+b. **The rule behind the mark:** from Savant's own start and meeting squares, find the cut (an angle, or feet in and across) that gives its marks back; say how many of 100 plays it gets right. That rule, unchanged, is then used on ours.
+c. Outs of 100 tracked plays by mark and exit speed, each man.
+d. **Does he charge by need?** In front of 100, at the same exit speed, by the batter's sprint speed (three bands), and by how far the ball is to his side. Read only.
+e. First base's pick-up depth (MLB's two measures agree there, 720): percentiles, by state.
+
+## Part 2. Ours: four settings, none fitted (`BALL.way` = `t16f`'s plus `keep`)
+`t16f` as it is; `keep` [0.5, 0.4]; [0.75, 0.5]; [1.5, 0.8]. Show each checksum (1,000 games, seed 7, all checks passed). For each, on 631 to 634, by 1b's rule: the marks and the feet as 1a; outs by mark as 1c; first base's depth as 1e; **hits of 100 by pick-up depth in MLB's own bands (722's table, same reader)**; of 100 balls second and short had with first only, those within 15 ft of second (MLB 8.3; 720's mended squares); third's throws from 135 ft up (MLB 40.8 on tracked places).
+**Guards, read only:** the six groups' numbers and rows past two by 722's reader (`tools/lib/audit/r24-07b2f50/read50.py`) on these spent seasons; infield hits on the fair ruler; double plays of 100 chances; runs a team a game beside the null copy's.
+**Say plainly, for each setting:** which rows move toward MLB and which away, by how many errors; which of the numbers fitted in `t10` to `t16f` would have to be pinned again (a pin row of theirs moves by more than two errors).
+
+## Part 3. What the lever can't do
+`keepAt` never lets him take the ball deeper than he stood, and asks one spare time of every man and every ball. From parts 1 and 2: what MLB's rows show that no setting of `keep` can give (a form, said in words; nothing is fitted or built).
+
+## Told beforehand (the architect)
+1. **With `keep` [0.75, 0.5] our third baseman's "in front" on balls of 95 mph up is under .35** (MLB about .22; `t16f` far over): 1 in 2. 2. **No setting has third's in-front within .10 of MLB in BOTH the slow and the hard band:** 2 in 3. 3. **At [0.75, 0.5] hits on balls picked up past MLB's 90th fall to less than half of `t16f`'s:** 1 in 2. 4. **Infield hits on the fair ruler rise by more than 5 of 1,000 at [0.75, 0.5]:** 3 in 5. 5. **MLB's man comes in more for a fast batter at the same exit speed (fast less slow at least .05):** 1 in 2.
+
+## Rules
+Own branch only; never `main`; no pull request. **Nothing is fitted: the three settings are as given; if you think another is needed, say so, don't play it.** Counts only from MLB's side: no play text, no names, no raw rows printed or saved, to a file or to your own screen. `plan.md` first (the history's three lines, the rule for 1b, the bands, your own told lines), pushed before any row is read; if the brief conflicts with the code, message the architect (eight lines) and go on with part 1. Every reader prints its balls in play a game beside MLB's first. Long jobs in the background. Commit and push after each part. Write every table under `out/` and print only totals and the rows this brief names. Stop at 70,000 tokens by your own estimate; start the report at 55,000. Order if room runs short: 1a, 1b, part 2's marks and hits by depth, the guards, 1c, 1e, 1d, part 3; a `HANDOFF.md` names what isn't done.
