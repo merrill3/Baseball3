@@ -14,5 +14,5 @@ function go(c,st){const psi=(c[3]>0?1:-1)*st*D2R;let sn=Math.sin(psi),cs=Math.co
     const ar=-pull*s*vr-up*s*vh,ah=-pull*s*vh+up*s*vr-G,r0=vr,h0=vh;if(pR===null){pR=ar;pH=ah;}vr+=(1.5*ar-.5*pR)*dt;vh+=(1.5*ah-.5*pH)*dt;pR=ar;pH=ah;
     const mr=(r0+vr)/2,mh=(h0+vh)/2,d=turn*sl*s*dt,e=1-d*d/2,z=sn*e+cs*d;cs=cs*e-sn*d;sn=z;x+=mr*sn*dt;y+=mr*cs*dt;h+=mh*dt;t+=dt;if(h<=0)return[Math.sqrt(x*x+y*y),t,Math.atan2(x,y)/D2R*(c[3]>0?1:-1)];}
   return null;}
-for(let i=a0;i<a1;i++){const c=I.subarray(i*W,i*W+W);let st=c[2],p=null,k=0;for(;k<6;k++){p=go(c,st);const d=p?p[2]:NaN;if(!(Math.abs(d-c[2])>.02)||k===5)break;st-=.9*(d-c[2]);}O.set(p?[p[0],p[1],st,p[2]]:[NaN,NaN,st,NaN],4*(i-a0));}
+for(let i=a0;i<a1;i++){const c=I.subarray(i*W,i*W+W);let st=c[2],p=null,k=0,ls=NaN,lm=NaN;for(;k<14;k++){p=go(c,st);const e=p?p[2]-c[2]:NaN;if(!(Math.abs(e)>.02)||k===13)break;let u=(e-lm)/(st-ls);if(!(u>.5&&u<5))u=1/.9;ls=st;lm=e;st-=e/u;} /* the aim: by the last two tries' slope (fly.js's fixed .9 doesn't settle when the turn is much larger than today's) */O.set(p?[p[0],p[1],st,p[2]]:[NaN,NaN,st,NaN],4*(i-a0));}
 fs.writeFileSync(fout+'.'+part,Buffer.from(O.buffer));

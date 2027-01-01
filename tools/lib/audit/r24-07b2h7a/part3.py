@@ -15,7 +15,7 @@ def rows(u,v):
 DF,SF=wD[eD],wS[eS]
 def run(q):   # only the fitted half is flown
     k=kn(q); u=f7(DF,**k).reindex(D.index); v=f7(SF,**k).reindex(S.index); return rows(u,v)
-T0['tw']=float(opt.get('tw',1)); x=dict(T0); r=run(x); R0=r; rng=np.array([LIM[n][1]-LIM[n][0] for n in free]); cost=lambda r,x:(r**2).sum()+sum((.5*(x[n]-T0[n])/g)**2 for n,g in zip(free,rng)); print('rows',len(r),'today: rms %.2f'%np.sqrt((r**2).mean()),flush=True); lam=1.
+T0['tw']=float(opt.get('tw',1)); x=dict(T0); r=run(x); R0=r; rng=np.array([LIM[n][1]-LIM[n][0] for n in free]); cost=lambda r,x:(r**2).sum()+sum((.5*(x[n]-T0[n])/g)**2 for n,g in zip(free,rng)); AU=f7(DF,**kn(dict(T0,k=1.2))); print('aim off at k 1.2, largest, degrees %.3f'%np.nanmax(abs(AU.dir-DF.p))); print('rows',len(r),'today: rms %.2f'%np.sqrt((r**2).mean()),flush=True); lam=1.
 for it in range(6):
     J=np.column_stack([(run(dict(x,**{n:x[n]+ST[n]}))-r)/ST[n] for n in free]); ok=False
     for tr in range(4):

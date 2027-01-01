@@ -1,7 +1,0 @@
-K = air .0740 lb/ft3 x area (radius 1.45 in) / 2 x 5.125 oz = 0.00530 a foot
-today     turn, ft, landing -45 -35 -5 5 35 45: -45/-35 -96 | -5/5 -28 | 35/45 71
-   no-spin Cd 0.288, all sidespin adds up to 0.242, all backspin 0.164 | by side: Cd 0.436 0.412 0.390 0.375 0.376 0.393 | Cl up 0.230 0.240 0.244 0.240 0.225 0.204 | side 0.248 0.180 0.101 0.027 0.069 0.154 | back 20.9 19.6 18.5 17.4 16.0 14.6
-steep     turn, ft, landing -45 -35 -5 5 35 45: -45/-35 -87 | -5/5 -26 | 35/45 66
-   no-spin Cd 0.271, all sidespin adds up to 0.228, all backspin 0.155 | by side: Cd 0.413 0.390 0.368 0.354 0.355 0.372 | Cl up 0.207 0.217 0.221 0.218 0.205 0.184 | side 0.231 0.170 0.096 0.026 0.066 0.145 | back 20.9 19.6 18.5 17.4 16.0 14.6
-base      turn, ft, landing -45 -35 -5 5 35 45: -45/-35 -128 | -5/5 -67 | 35/45 100
-   no-spin Cd 0.273, all sidespin adds up to 0.158, all backspin 0.213 | by side: Cd 0.417 0.406 0.390 0.380 0.373 0.375 | Cl up 0.194 0.217 0.233 0.228 0.214 0.183 | side 0.339 0.257 0.123 0.045 0.048 0.165 | back 21.1 19.3 17.7 16.2 14.8 12.9

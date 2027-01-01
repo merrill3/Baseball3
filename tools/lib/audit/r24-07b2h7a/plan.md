@@ -23,3 +23,5 @@ Paper, MLB's own balls through the game's flight; nothing in `js/`; NO VERDICT. 
 4. The refit wants `m` under 1.1 (6 in 10) and brings the pull line within 3 ft, not 1.5, on 2024 and 2026 (5 in 10).
 5. Not every gate at once, with or without the power (8 in 10).
 6. `k` and `m` trade, and the fall with its center and the lift (8 in 10).
+
+**Added after rows were seen (Jan 1, 2027):** (1) feet and seconds are averaged over six deals of our draws (one deal moves a cell .6 to .8 ft: `proof2.py`). (2) The first refits, and every read of them, are void: `fly.js` aims by a fixed .9 of the miss, which does not settle when the turn is much larger than today. The aim now goes by the last two tries (`aimed.py`); all refits run again. (3) One refit not in the brief: `turnkept`, where the sideways turn is .72 of what `k` gives, so a larger `k` does not also hook the ball farther. Kept apart from the named-constants refit.
