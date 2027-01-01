@@ -1,0 +1,14 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t15 51.4 | 21.9; rows in play that are fouls: 0
+replay check first    of 100: drawn 0.178, was 0.133
+replay check second   of 100: drawn 0.550, was 0.599
+replay check third    of 100: drawn 0.905, was 0.930
+replay check short    of 100: drawn 0.858, was 0.964
+replay check pitcher  of 100: drawn 0.519, was 0.474
+pitcher under 45 ft, all states: MLB 2.23 (0.33), form 0.34: x 6.66 (0.97)
+all states first    MLB 0.31 (0.04), paper 0.24, -1.3 errors 
+all states second   MLB 0.24 (0.04), paper 0.37, +2.4 errors -> x 0.66
+all states third    MLB 1.43 (0.08), paper 1.12, -3.2 errors -> x 1.27
+all states short    MLB 0.99 (0.05), paper 0.91, -1.1 errors 
+all states pitcher  MLB 0.92 (0.09), paper 0.78, -1.2 errors 
+pitcher fumble share: at -4.749, v -0.878; MLB 1.24 (0.14) 0.43 (0.14) 0.06 (0.07); paper 1.24 0.20 0.06; share at 65, 85, 100: 0.072 0.013 0.004
+multipliers {'2B': np.float64(0.665), '3B': np.float64(1.274)}

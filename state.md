@@ -42594,3 +42594,125 @@ The cuts of A (launch -10 and 0; strips 18 degrees wide; sprint 26, 27, 28 ft/s)
 - **A row that IS a named known miss is read, not judged; a row a known miss only touches stays in.** Which rows that means is written in the pass rule itself, once the wild throw (718) and the carrier and the flip (719) are ruled, by this rule and not by the numbers: today it would take out D's "the four under 75 mph" (the soft double play near second) and D's "first feeds, one out" (his feed from past 22 ft), and the k of D falls with its rows as 717's table gives.
 - **Told and got (mine): three of three.**
 - **Ruled.** (1) The measuring slot is free: **step 7b2f51 (report 719) is dispatched now** (714b). (2) Still running: the wild throw (718). (3) The pass rule is written after both.
+
+### 718. Step 7b2f49: the infielder's wild throw, by the throw's length and by man (parts `t16f` and `t16` on a scratch copy; no verdict). **The form was at fault, as suspected. MLB's throws go wild at a flat .1 to .7 of 100 up to 105 ft, then climb steeply: .82, 1.44, 2.61 at 105, 120 and 135 ft up. A floor plus a scatter in angle fits far better than a power. At the same length MLB's second, short and third don't differ measurably. With the form alone, first and short come right, but second stays too high (.47 for .24) and third too low (1.14 for 1.43). With a multiplier on those two (`t16`), all four men are right, throws and all errors. The pitcher isn't (1.26 for 1.99). 🚩 Third's multiplier covers another fault: our third baseman picks the ball up too shallow** (Jan 1, 2027; `claude/r24-07b2f49`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; one round of two; `tools/lib/audit/r24-07b2f49/`, `plan.md` pushed first)
+
+*MLB 2024 to 2026, low balls (launch under 10). One error in brackets, MLB's years or our seasons after. \* past two errors. Proof, balls in play a game: MLB 51.3; `t15` 51.4, its null pair 51.1, `t16f` 51.3, `t16` 51.2; no fouls. Low ones 21.9; 21.9, 21.7, 21.8, 21.8.*
+
+**Needs the architect's eye**
+1. **`t16f` or `t16`?** `t16f` is the form, the pitcher's throw and the pitcher's fumbles. `t16` adds second x .665 and third x 1.274. I'd take `t16`: four men's rows are right on it. But second's and third's own-throw totals are then fitted, not tests, and third's long throws are 3.1 errors too wild.
+2. **The cause behind third's number is depth, not the arm.** Of third's throws with nobody on, 41.3 of 100 are from 135 ft and up in MLB, 18.9 in ours. At 105 to 135 ft third and short throw alike in MLB (1.20, 1.17). If the depth is mended, third's multiplier must go.
+3. **The pitcher is still short:** 1.46\* (`t16f`) and 1.26\* (`t16`) for 1.99 on all errors. Both arms have the same pitcher levers, so the gap between them is luck.
+
+#### Part 0. Wild throws of 100 throws, nobody on, the four pooled
+| Throw, ft | MLB (error; years) | `t15` | null pair | `t16f` | `t16` |
+|---|---|---|---|---|---|
+| under 45 | .65 (.12; .54 .65 .76) | .28\* | .28\* | .38 | .52 |
+| 45 to 60 | .61 (.34; 1.27 .14 .43) | .61 | .64 | .40 | .36 |
+| 60 to 75 | .14 (.05; .05 .15 .19) | .50\* | .77\* | .50\* | .24 |
+| 75 to 90 | .33 (.10; .17 .43 .39) | .83\* | .69 | .56 | .33 |
+| 90 to 105 | .56 (.10; .47 .68 .53) | 1.05\* | .63 | .56 | .32\* |
+| 105 to 120 | .82 (.09; .93 .68 .85) | 1.15\* | .95 | .89 | .82 |
+| 120 to 135 | 1.44 (.14; 1.57 1.59 1.15) | 1.26 | 1.24 | 1.31 | 1.73 |
+| 135 up | 2.61 (.17; 2.68 2.29 2.87) | 1.70\* | 1.57\* | 3.22\* | 3.63\* |
+| all, as played | 1.10 (.05) | .97 | .89 | .97 | 1.03 |
+| **of 100 wild ones, from 120 ft up** | **69.4 (2.1)** | 43.9 | 47.1 | 57.6 | **67.0** |
+
+- **Counting:** a throw is a ball he had, not caught in the air, less the outs he finished himself and less errors with his own glove. MLB's places are the tracked ones (74, 71, 73 and 65 of 100 throws that weren't wild at first, second, third and short; about 90 of 100 wild ones), each kind scaled up to all.
+- **What written places cost:** on MLB's own plays they run 7.5 ft short of the tracked length (sd 15.2; second 11.6 short). They blur the curve: 135 ft up reads 1.32, not 2.61. On our balls the recorded place and `throwD` agree exactly.
+- **The same length:** second .52 (.10) against short .43 (.26) at 75 to 105 ft; third 1.20 (.13) against short 1.17 (.16) at 105 to 135.
+- **The pitcher** (written places only), nobody on, by feet from home: under 45, 2.72 for our .73\*; 45 to 60, .86 for .48; 60 up, .50 for .42. Under 75 mph 1.64 for .49\*, 75 to 95 .24 for .38, 95 up .13 for .82\*.
+
+#### The levers
+| | value | pinned by |
+|---|---|---|
+| form (ii): floor + the share of a normal spread past the reach | floor .00394 (.0005), spread over reach .3028 (.0037) a 100 ft | MLB's tracked throws, eight bands |
+| form (i), a power, not taken | .00879, power 2.03 (.21) | the same |
+| pitcher under 45 ft | x 6.66 (.97) | his 2.23 of 100 had there; the form alone gives .34 |
+| pitcher's fumble scored an error | logistic, at -4.749, v -.878 a 10 mph: .072 at 65, .013 at 85, .004 at 100 | his glove errors under 75 and at 95 up |
+| second, third (`t16` only) | x .665, x 1.274 | own throws, all states; on paper .37 for .24 (2.4 errors) and 1.12 for 1.43 (3.2) |
+
+- **Misfit:** the floor form 40.8 over eight bands, the power 125.7. So the floor form wins, but it isn't a clean fit: most of its miss is at 60 to 75 ft (.42 for .14), which is mostly second base.
+- **Where it acts:** the one draw after the choice of base, the same draw as before. It was checked: played against expected, 1,120 for 1,101 (`t16f`) and 1,148 for 1,149 (`t16`).
+- **What they trade against:** a wild throw takes the play away, mostly an out. It is an error even when the batter had it beaten (14 to 17 of 100 of ours); MLB scores that a hit.
+
+#### Each man's own wild throws of 100 balls had
+| | MLB | `t15` | null | `t16f` (unfitted but the pitcher) | `t16` |
+|---|---|---|---|---|---|
+| first | .31 (.04) | .13\* | .19\* | .20\* | .33 |
+| second | .24 (.04) | .60\* | .57\* | .47\* | .28 (fitted) |
+| third | 1.43 (.08) | .93\* | .85\* | 1.14\* | 1.41 (fitted) |
+| short | .99 (.05) | .96 | .87 | .91 | .89 |
+| pitcher | .92 (.09) | .47\* | .55\* | .70 | .63\* |
+
+- **First's .20 and .33 come from the same lever;** the draw's expected value is .24 and .25. Within two errors, a little low.
+- **Men on:** on `t16` all five are within two errors (first .28 for .23, second .22 for .16, third .90 for 1.04, short .54 for .61, pitcher .54 for .82). On `t16f` second is .34\*.
+- **By the ball's speed on `t16`:** two of the four's twelve rows are just past two errors, both third's: .91\* for 1.32 under 75, 1.84\* for 1.38 at 95 up. So ours rises with speed there and MLB's is flat. The pitcher: .87\* for 1.37, .36 for .21, .35 for .19.
+- **Pitcher under 45 ft (pinned):** 1.87, 1.71 for 2.23 (.33). From 45 ft up (unfitted): .36\*, .32\* for .60.
+
+#### All of count (a), fumbles and throws
+| | MLB (years) | `t15` | null | `t16f` | `t16` (seasons) |
+|---|---|---|---|---|---|
+| first | 1.79 (2.04 1.62 1.72) | 1.24\* | 1.34\* | 1.26\* | **1.52** (1.32 1.45 1.74 1.55) |
+| second | 1.27 (1.32 1.30 1.20) | 1.49\* | 1.55\* | 1.35 | **1.15** (.95 1.26 1.16 1.22) |
+| third | 3.17 (3.19 3.00 3.33) | 2.58\* | 2.51\* | 2.90 | **2.97** (3.02 2.78 2.96 3.13) |
+| short | 2.40 (2.50 2.25 2.46) | 2.31 | 2.19 | 2.18 | **2.21** (2.23 2.17 2.20 2.23) |
+| pitcher | 1.99 (1.83 2.08 2.08) | 1.30\* | 1.52\* | 1.46\* | **1.26**\* (1.47 1.29 1.16 1.12) |
+
+- **Counts (b) and (c), MLB then `t16`:** first 2.39, 2.67 for 1.80\*; second 2.00, 2.37 for 1.99 (\* on c); third 3.74, 4.37 for 3.42\*; short 3.18, 3.76 for 2.88\*; pitcher 2.74, 3.98 for 1.80\*. Second's (c) was exact on `t15` only by too many wild throws; that cover is gone.
+- **The pitcher's fumbles by speed** (MLB, `t15`, `t16f`, `t16`): under 75 1.24, .45\*, 1.23, 1.03; **75 to 95, unfitted, .43 (.14), .96\*, .28, .19;** 95 up .06, 1.78\*, .09, .09. All within two errors now, the middle one low.
+
+#### Guards, beside the null pair
+| | MLB | `t15` | null | `t16f` | `t16` |
+|---|---|---|---|---|---|
+| infield hits of 1,000 low balls, bat alone | 61.3 (.6) | 64.8\* | 64.9\* | 64.3\* | 63.8\* |
+| the same, fair ruler | 61.3 | 62.6 | 62.5 | 61.6 | 61.3 |
+| first, second (fair ruler) | 4.7, 10.8 | 4.8, 11.3 | 5.0, 10.7 | 4.7, 11.7\* | 4.9, 11.1 |
+| third, short | 19.8, 16.7 | 18.1\*, 18.4\* | 18.3\*, 18.6\* | 18.1\*, 17.7 | 17.6\*, 18.3\* |
+| pitcher | 8.7 | 9.2 | 9.1 | 8.7 | 8.8 |
+| the four's double plays, of 100 | 44.65 (.44) | 44.73 | 44.94 | 44.45 | 45.15 |
+| errors a game | about 1.0 | .865 | .868 | .883 | .867 |
+| runs a team-game | | 4.385 | 4.345 | 4.401 | 4.375 |
+| runs later in a half-inning with an error | not in the files I have | .737 | .720 | .712 | .739 |
+
+- **Gone to second of 100, forced** (`t15`, null, `t16f`, `t16`): first 53.1, 53.7, 53.7, 52.3; second 77.9, 77.9, 78.5, 78.3; third 61.2, 61.2, 60.1, 62.4; short 81.2, 81.3, 80.8, 81.1. No steady move.
+- **First base with first only, under two outs, (a):** 1.42 (.28); 1.09, .61\*, .97, .61\*. Mostly noise, as the null pair shows.
+
+#### What cancels
+- **Third on `t16`:** too few long throws (135 ft up) against too many of them wild (3.63 for 2.61, all four pooled). The right total rests on that.
+- **The pooled rate:** `t16f`'s .97 for 1.10 hides that on MLB's own mix of lengths it would be 1.23 (`t16` 1.31). Our shorter throws and a little too much at the far end offset each other. Part of the far end is luck, part is that our deep balls are more often dived for, which the paper averaged away.
+- **The pitcher's old glove total** (right in all, wrong in every band) is gone; the total is now lower (.76, .63 for .88).
+- **Third's hits** stay too few and short's too many; the infield's total hides both.
+
+#### Told and got
+| | |
+|---|---|
+| The architect 1, a power of 2 to 3 fits the bands (1 in 2) | **No:** the power is 2.03, but it misfits three times as badly as the other form |
+| The architect 2, second and third within two errors on the form alone (2 in 5) | **No:** 3.5 and 3.0 past |
+| The architect 3, at the same length second wilder less often than short (3 in 5) | **No difference shown:** .52 and .43; the error is wide |
+| The architect 4, all of (a) right at four of five on `t16` (1 in 2) | **Yes**, all but the pitcher (on `t16f` three) |
+| The architect 5, double plays move under .5 (4 in 5) | **Yes:** .28 and .42 |
+| Mine 1, the power is taken (3 in 5) | **No** |
+| Mine 2, second still too high after the form (3 in 5) | **Yes** |
+| Mine 3, first still past two errors low (3 in 5) | **No:** 2.0 as played, 1.3 on paper, right on `t16` |
+| Mine 4, the pitcher's fumbles at 75 to 95 past two errors low (1 in 2) | **No:** low, within two |
+| Mine 5, the long throws' share within 5 on `t16` (3 in 5) | **Yes:** 67.0 for 69.4 |
+| Mine 6, the infield's hits under 1 of 1,000 (3 in 5) | **No:** 1.0 by the bat, 1.3 on the fair ruler, about its error |
+
+**Claude's defaults:** the tracked places as the ruler; the 15-ft bands' ends; "going in" as under 45 ft from home; the logistic for the fumble's share; two arms in one round; which two men got a multiplier (the plan's rule, on paper).
+**Chosen after rows were seen:** `check49.py`, and one fix it led to before anything was played: the paper had dropped misplayed balls, which our code still throws (third's multiplier went from 1.40 to 1.27, second's from .70 to .67, the pitcher's from 8.2 to 6.7). The multipliers themselves, as the brief allows.
+**A correction to 716:** part of `t15`'s wild throws was luck: 1,083 played where its chance gives 1,024 (1.8 sd); the null pair 1,025 for 1,021.
+**Not verified:** whether MLB's tracked place is the pick-up or the meeting point of a fumbled ball; why our third baseman picks up shallow.
+**Checksums** (c49, `gametest.js 1000 7`, all checks passed): levers off `7aa3cff8`, `t14` `6b9d2de7`, `t15` `76d687ef`, `t15n` `d91c569b`; **`t16f` `d367397a`, `t16` `d2ed68ee`**.
+
+### 718a. Ruling on 718 (the wild throw): **accepted; `t16f` (`d367397a`, replayed by me) is the ground ball's base, NOT `t16`. MLB's throws go wild at a flat .1 to .7 of 100 up to 105 ft and then climb steeply (.82, 1.44, 2.61 at 105, 120, 135 ft up): a floor plus a scatter in angle, not a straight line. With that form first and short come right. Second stays too wild (.47 of 100 balls had for MLB's .24) and third too seldom (1.14 for 1.43), and MLB's men do NOT differ at the same length: so a multiplier for each would cover another fault, and third's is named: our third baseman picks the ball up too shallow (19 of 100 of his throws are from 135 ft up; MLB's 41)** (the architect, Jan 1, 2027)
+- **Merged** by squash; `state.md` joined keeping both sides; marker search clean (printed under its own label); 718 present once; nothing under `js/`, `tools/tests` or the five docs. **I replayed both arms on my own copy (`/root/w/c49`): `t16f` `d367397a`, `t16` `d2ed68ee`, all checks passed.**
+- **Why not `t16`.** Its two multipliers (second x .665, third x 1.274) make every man's total right, and the session would take it. I don't: (1) MLB shows no difference between men at the same length, so the multipliers aren't the men; (2) third's right total on `t16` rests on a pair that cancels, too few long throws against too many of them wild (from 135 ft up 3.63 of 100 for MLB's 2.61); (3) when the depth is mended the multiplier must be remembered and taken out. **A fitted cover is not a measured cause; the form is measured, the multipliers aren't.** *Claude's default; the cost is two rows named as known misses below.*
+- **The levers kept (`t16f`):** the chance of a wild throw = a floor of .00394 plus the share of a normal scatter (.3028 of the reach at 100 ft) that lands past the reach; the pitcher's throw under 45 ft from home x 6.66 (he is going in); the pitcher's fumble scored an error falls with the ball's speed (.072 at 65 mph, .004 at 100). The glove shares stay as in `t15`.
+- **What it mended, unfitted:** of 100 wild throws, 57.6 now come from 120 ft up (MLB 69.4; it was 43.9); first .20 for .31 (at two errors); short .91 for .99; the pitcher's fumbles right in all three bands of speed, the middle one unfitted. All errors together: second 1.35 for 1.27 and third 2.90 for 3.17 are now inside two errors; first (1.26 for 1.79) and the pitcher (1.46 for 1.99) are not.
+- **Known misses, named, with their leads:** (a) **third's throws, 1.14 for 1.43:** his depth, which goes with "where the infielders stand" (712a's queue; 717 showed third gives up too few hits and short too many, the same lead). (b) **second's throws, .47 for .24:** the form's miss is at 60 to 75 ft (.42 for .14). *A lead, not tested:* MLB's throws under 60 ft go wild MORE often (.6) than those at 60 to 75 (.14), so the floor may belong to the toss to a man covering on the run, not to every throw. (c) **The pitcher from 45 ft up** (.36 for .60) and his all-errors total. (d) The throws of 135 ft up a little too wild (3.22 for 2.61). (e) A wild throw is an error in ours even when the batter had it beaten (14 to 17 of 100); MLB scores that a hit.
+- **What cancels:** the pooled rate (.97 for 1.10) is shorter throws against a wilder far end; third too few hits against short too many inside the infield's total.
+- **Guards:** double plays 44.45 for 44.65; infield hits on the fair ruler 61.6 for 61.3; gone to second steady; runs 4.401 (null 4.345, read only).
+- **716 corrected by the session:** part of `t15`'s wild throws was luck (1,083 played where the chance gives 1,024).
+- **Told and got (mine): two of five** (the power form lost to the floor form; the form alone didn't bring second and third in; no difference between men at the same length).
+- **Ruled.** (1) **The base and, as things stand, the judged arm: `t16f`.** One round of this step is left and is not used now. (2) The build slot is empty until 719 (the carrier and the flip, paper) reports: its build, if its unfitted rows hold, is next; nothing else is built beside the judged run's preparation. (3) In the pass rule, F's rows "throw, second" and "throw, third" are named known misses by 717a's rule (read, not judged); the other throw rows are judged.
