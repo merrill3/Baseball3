@@ -1,0 +1,76 @@
+pinned and by speed: went
+first under 75             MLB 57.0 (55 56 60) 2.0 | t7b 64.3 null -3.0 | t8 63.4 (66 66 64 57) 2.0: +6.4*
+first 75 to 90             MLB 69.6 (68 66 74) 2.6 | t7b 77.2 null -2.9 | t8 73.3 (73 72 73 75) 1.9: +3.6
+first 90 up                MLB 73.5 (72 76 73) 1.9 | t7b 65.3 null -1.5 | t8 64.2 (74 56 60 65) 3.9: -9.4*
+second under 75            MLB 59.6 (61 56 62) 1.8 | t7b 65.7 null -4.1 | t8 55.1 (54 56 54 56) 1.7: -4.4 MOVED
+second 75 to 90            MLB 75.0 (74 75 76) 1.3 | t7b 81.0 null -0.8 | t8 78.6 (78 80 79 78) 1.0: +3.6*
+second 90 up               MLB 81.1 (83 82 79) 1.1 | t7b 81.4 null +1.3 | t8 79.3 (78 81 80 79) 0.8: -1.8
+third under 75             MLB 53.4 (56 55 49) 2.1 | t7b 65.4 null +2.2 | t8 50.2 (49 51 50 50) 1.4: -3.2 MOVED
+third 75 to 90             MLB 74.8 (75 73 76) 1.3 | t7b 81.8 null -0.1 | t8 77.0 (79 73 78 79) 1.4: +2.3 MOVED
+third 90 up                MLB 78.1 (77 80 77) 1.2 | t7b 76.1 null +0.5 | t8 73.4 (77 74 71 71) 1.3: -4.7*
+short under 75             MLB 71.9 (71 69 75) 1.9 | t7b 72.4 null +2.2 | t8 69.0 (72 69 73 62) 2.4: -2.8
+short 75 to 90             MLB 80.5 (81 80 80) 1.2 | t7b 85.0 null -1.6 | t8 79.9 (81 80 82 77) 1.0: -0.5 MOVED
+short 90 up                MLB 84.8 (84 86 84) 0.8 | t7b 82.4 null +0.0 | t8 80.7 (81 81 80 81) 0.7: -4.1*
+the four under 75          MLB 59.8 (60 59 60) 0.9 | t7b 66.8 null -0.2 | t8 57.9 (58 59 59 56) 0.8: -1.9 MOVED
+the four 75 to 90          MLB 75.6 (75 74 77) 0.8 | t7b 82.1 null -1.1 | t8 78.1 (79 77 79 77) 0.6: +2.5* MOVED
+the four 90 up             MLB 81.0 (81 82 80) 0.8 | t7b 79.4 null +0.6 | t8 77.6 (79 78 77 77) 0.5: -3.4* MOVED
+the four, all              MLB 74.3 (74 75 74) 0.4 | t7b 77.5 null -0.1 | t8 73.4 (74 73 73 73) 0.3: -0.9 MOVED
+won of 100 gone
+the four                   MLB 96.0 (96 96 96) 0.2 | t7b 99.6 null +0.2 | t8 96.0 (96 96 96 96) 0.2: +0.0 MOVED
+  under 75                 MLB 95.6 (95 95 96) 0.5 | t7b 99.0 null +0.3 | t8 95.5 (96 95 95 95) 0.5: -0.1 MOVED
+  75 to 90                 MLB 96.0 (96 96 96) 0.4 | t7b 99.6 null +0.1 | t8 95.7 (95 96 97 96) 0.3: -0.3 MOVED
+  90 up                    MLB 96.1 (97 96 96) 0.4 | t7b 99.8 null +0.1 | t8 96.4 (96 97 96 96) 0.2: +0.2 MOVED
+  first                    MLB 94.8 (95 94 96) 0.6 | t7b 99.7 null +0.1 | t8 95.4 (97 94 95 96) 0.6: +0.6 MOVED
+  second                   MLB 96.4 (96 96 96) 0.3 | t7b 99.5 null +0.1 | t8 96.4 (95 97 97 96) 0.5: -0.1 MOVED
+  third                    MLB 95.5 (97 95 95) 0.5 | t7b 99.4 null +0.4 | t8 95.8 (96 95 96 96) 0.4: +0.3 MOVED
+  short                    MLB 96.4 (97 96 96) 0.3 | t7b 99.7 null +0.1 | t8 96.0 (96 96 96 96) 0.3: -0.4 MOVED
+  runner slow              MLB 96.1 (96 96 96) 0.4 | t7b 99.8 null -0.0 | t8 96.4 (97 97 96 97) 0.3: +0.3 MOVED
+  runner middle            MLB 96.3 (96 96 97) 0.3 | t7b 99.6 null +0.1 | t8 95.8 (96 96 96 96) 0.3: -0.5 MOVED
+  runner fast              MLB 95.5 (96 95 95) 0.4 | t7b 99.3 null +0.4 | t8 96.0 (95 96 97 96) 0.3: +0.5 MOVED
+  0 to 20 ft               MLB 98.0 (97 99 99) 0.5 | t7b 99.5 null +0.2 | t8 99.0 (99 99 99 99) 0.2: +0.9
+  20 to 40 ft              MLB 96.5 (97 96 97) 0.4 | t7b 99.6 null +0.1 | t8 96.0 (95 97 96 96) 0.4: -0.6 MOVED
+  40 to 70 ft              MLB 95.7 (96 96 95) 0.4 | t7b 99.6 null +0.2 | t8 95.1 (95 96 95 95) 0.3: -0.6 MOVED
+  70 to 200 ft             MLB 95.2 (96 94 96) 0.6 | t7b 99.5 null +0.2 | t8 95.5 (96 94 96 96) 0.4: +0.3 MOVED
+went by feet from second (MLB thirds)
+  first under 75           MLB 68.9 (66 68 73) 2.0 | t7b 65.3 null -2.2 | t8 64.9 (68 66 68 58) 2.4: -3.9
+  first 75 to 86           MLB 68.6 (66 68 71) 1.9 | t7b 68.3 null -0.2 | t8 68.0 (71 65 69 66) 1.7: -0.5
+  first 86 up              MLB 62.8 (63 61 63) 2.0 | t7b 71.4 null -5.6 | t8 65.5 (71 63 59 70) 3.0: +2.7
+  second under 33          MLB 80.3 (82 81 78) 1.3 | t7b 80.7 null -0.4 | t8 78.7 (78 79 79 78) 0.8: -1.6
+  second 33 to 49          MLB 76.0 (75 75 78) 1.2 | t7b 80.9 null +0.5 | t8 78.3 (77 79 78 79) 1.1: +2.3
+  second 49 up             MLB 68.9 (69 68 70) 1.3 | t7b 72.8 null -1.0 | t8 64.6 (63 66 63 65) 1.3: -4.3* MOVED
+  third under 66           MLB 71.0 (72 73 68) 1.5 | t7b 73.6 null +1.1 | t8 66.6 (68 65 68 66) 1.2: -4.4* MOVED
+  third 66 to 79           MLB 72.9 (74 72 73) 1.3 | t7b 77.0 null -0.6 | t8 71.5 (70 70 73 73) 1.2: -1.4 MOVED
+  third 79 up              MLB 65.4 (65 69 63) 1.8 | t7b 72.7 null +1.5 | t8 63.1 (66 65 59 62) 1.6: -2.3 MOVED
+  short under 30           MLB 81.1 (82 81 80) 1.1 | t7b 78.7 null +0.1 | t8 77.3 (77 77 77 78) 0.9: -3.8*
+  short 30 to 44           MLB 81.2 (80 82 81) 1.1 | t7b 85.0 null +0.3 | t8 82.0 (83 82 85 77) 1.7: +0.7
+  short 44 up              MLB 81.4 (81 81 82) 1.1 | t7b 81.9 null -0.7 | t8 77.6 (81 79 76 75) 1.3: -3.9* MOVED
+went at 90 up by feet
+  second 0                 MLB 83.7 (85 86 80) 1.9 | t7b 81.8 null +1.7 | t8 79.8 (79 79 81 81) 1.1: -3.9
+  second 1                 MLB 83.1 (83 83 83) 1.4 | t7b 82.7 null +1.3 | t8 81.7 (77 85 84 81) 1.8: -1.4
+  second 2                 MLB 76.4 (80 76 74) 1.7 | t7b 78.8 null +0.8 | t8 75.3 (75 78 73 74) 1.8: -1.1
+  third 0                  MLB 79.5 (76 81 81) 2.1 | t7b 72.7 null +4.0 | t8 72.4 (73 75 75 67) 2.1: -7.1*
+  third 1                  MLB 81.7 (81 84 79) 1.8 | t7b 78.4 null -0.2 | t8 72.4 (77 71 67 76) 2.3: -9.3* MOVED
+  third 2                  MLB 73.7 (75 75 71) 2.0 | t7b 76.9 null -2.6 | t8 76.3 (81 79 74 71) 2.3: +2.5
+  short 0                  MLB 87.2 (88 90 83) 2.2 | t7b 82.0 null -0.3 | t8 81.6 (79 83 81 83) 1.2: -5.6*
+  short 1                  MLB 85.3 (85 86 84) 1.3 | t7b 84.1 null +1.9 | t8 83.2 (86 83 84 79) 1.6: -2.1
+  short 2                  MLB 82.6 (80 83 85) 1.4 | t7b 81.1 null -1.5 | t8 77.4 (79 77 73 80) 1.5: -5.2*
+went by the runner, cuts 26.7 28.0
+  slow under 75            MLB 63.7 (64 63 64) 1.6 | t7b 80.0 null +0.3 | t8 75.1 (75 74 75 75) 1.5: +11.3* MOVED
+  fast under 75            MLB 54.5 (54 54 55) 1.6 | t7b 56.7 null +2.8 | t8 48.1 (47 55 49 41) 2.9: -6.4 MOVED
+    fast less slow: MLB -9.2, t7b -23.3, t8 -26.9
+  slow 75 to 90            MLB 78.9 (78 77 82) 1.7 | t7b 90.1 null +0.0 | t8 85.8 (86 83 86 88) 1.1: +6.8* MOVED
+  fast 75 to 90            MLB 72.2 (74 69 74) 1.7 | t7b 78.9 null -2.6 | t8 73.8 (75 75 74 71) 1.1: +1.5 MOVED
+    fast less slow: MLB -6.7, t7b -11.2, t8 -12.0
+  slow 90 up               MLB 84.5 (86 85 83) 0.9 | t7b 89.5 null +1.8 | t8 89.9 (89 92 91 87) 1.2: +5.3*
+  fast 90 up               MLB 77.1 (79 78 75) 1.3 | t7b 81.9 null -0.2 | t8 79.6 (81 79 80 79) 0.9: +2.5
+    fast less slow: MLB -7.4, t7b -7.6, t8 -10.3
+first only, nobody
+  first only under 75      MLB 30.0 (28 33 29) 1.4 | t7b 21.2 null -0.3 | t8 29.7 (29 30 30 31) 0.8: -0.3 MOVED
+  first only 75 to 90      MLB 18.3 (18 20 17) 0.8 | t7b 10.6 null +0.7 | t8 14.2 (14 14 13 15) 0.5: -4.1* MOVED
+  first only 90 up         MLB 13.6 (13 12 15) 0.9 | t7b 13.2 null -0.2 | t8 14.8 (14 15 16 15) 0.4: +1.2 MOVED
+  nobody under 75          MLB 9.7 (10.9 8.1 9.9) 0.8 | t7b 11.8 null +0.6 | t8 12.1 (12 11 11 14) 0.5: +2.5*
+  nobody 75 to 90          MLB 6.0 (6.6 5.8 5.6) 0.4 | t7b 6.9 null +0.3 | t8 7.3 (6.7 8.2 7.4 7.0) 0.4: +1.3*
+  nobody 90 up             MLB 5.3 (6.1 5.0 4.9) 0.4 | t7b 7.0 null -0.4 | t8 7.2 (7.0 7.0 7.0 7.9) 0.3: +1.9*
+t7b of the four gone: lost by the race (singles) 56 flat 0 of 12647 | every state: race 93 flat 0 of 18733
+t7bn of the four gone: lost by the race (singles) 35 flat 0 of 12464 | every state: race 61 flat 0 of 18529
+t8 of the four gone: lost by the race (singles) 31 flat 451 of 12071 | every state: race 44 flat 685 of 18191
