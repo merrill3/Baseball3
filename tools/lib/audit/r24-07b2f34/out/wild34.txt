@@ -1,0 +1,6 @@
+t9 first only  pitcher  gone 688: wild feed (error, all up a base) 0.29 of 100 (2), flat failure 0.00 (0), race lost 0.15 (1)
+t9 first only  the four gone 11909: wild feed (error, all up a base) 0.41 of 100 (49), flat failure 3.90 (464), race lost 0.29 (35)
+t9 first only  catcher  gone 78: wild feed (error, all up a base) 1.28 of 100 (1), flat failure 0.00 (0), race lost 1.28 (1)
+t9 every state pitcher  gone 1002: wild feed (error, all up a base) 0.80 of 100 (8), flat failure 0.00 (0), race lost 0.20 (2)
+t9 every state the four gone 17871: wild feed (error, all up a base) 0.43 of 100 (76), flat failure 3.89 (695), race lost 0.30 (54)
+t9 every state catcher  gone 130: wild feed (error, all up a base) 0.77 of 100 (1), flat failure 0.00 (0), race lost 2.31 (3)
