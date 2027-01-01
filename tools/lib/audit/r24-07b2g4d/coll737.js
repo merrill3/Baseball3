@@ -10,6 +10,7 @@ const V = {
   proof: {}, A_hands: { A: hands }, B_end: { A: endOff }, AB_both: { A: Object.assign({}, hands, { lose: 0 }) }, C_along_depth: { spot: 1 }, D_across_depth: { across: 1 }, E_bat_timing: { bat: 1 }, F_bat_mlb: { bat: 2 },
   G_climb_depth: { climb: 1 }, H_climb_mlb: { climb: 2 }, I_offcenter: { H: Object.assign({}, H0, { off: 0 }) }, J_slip: { H: Object.assign({}, H0, { slip: null }) }, FH_both_mlb: { bat: 2, climb: 2 }, CD_no_depth: { spot: 1, across: 1 }
 };
+if (process.env.PAID) for (const k in V) if (k !== 'proof') delete V[k]; // PAID=1: a glanced ball pays the same losses as one in play
 const rnd = B3.rng.create(737), gsX = new Float64Array(n).map(() => Math.log((1 - rnd.next()) * (1 - rnd.next()))), fd = fs.openSync(OUT, 'w');
 for (const k in V) {
   const v = V[k], o = new Float32Array(3 * n), A = v.A || A0, H = v.H || H0;
@@ -25,7 +26,7 @@ for (const k in V) {
       x = B3.place737(w, pitch, off, mean, wide, reach, past - over, (v.across ? 1 : 1 + A0.wide * end) * Math.exp(-meet), usual);
     }
     const c = B3.coll737(pitch, { square: sqh, batSpeed }, w, bat, dv, climb, x, spot, end, Number.isNaN(gs) ? gsX[i] : gs, ne, H, A);
-    const ev = Math.max(20, route < 3 && H0.graze ? c.met : c.ev); o[i] = c.la; o[n + i] = ev; o[2 * n + i] = 1 - ev / (1.23 * bat + 0.2116 * speed);
+    const ev = Math.max(20, route < 3 && H0.graze && !process.env.PAID ? c.met : c.ev); o[i] = c.la; o[n + i] = ev; o[2 * n + i] = 1 - ev / (1.23 * bat + 0.2116 * speed);
   }
   fs.writeSync(fd, Buffer.from(o.buffer));
 }
