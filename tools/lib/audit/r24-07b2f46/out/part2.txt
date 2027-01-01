@@ -1,0 +1,87 @@
+PROOF balls in play a game: MLB 51.3; t14 51.4; of them fouls 0
+
+THE TABLE: paper B beside MLB, each runner alone
+BASE 1, all
+  under 25                     paper 13.5 of 2141 | t14 played 5.2 | MLB 24.5 (22 25 26) 1.3 of 1463 | -11.0, -7.4 errors
+  under 10                     paper 19.0 of 1136 | t14 played 2.4 | MLB 32.9 (31 36 31) 1.7 of 757 | -13.9, -6.7 errors
+  10 to 25                     paper 7.3 of 1005 | t14 played 8.5 | MLB 15.6 (13 12 21) 3.0 of 706 | -8.3, -2.7 errors
+  by pitcher                   paper 17.3 of 103 | t14 played 11.7 | MLB 47.1 (41 55 48) 5.4 of 85 | -29.7, -4.5 errors
+  by first                     paper 51.3 of 316 | t14 played 9.8 | MLB 65.5 (58 69 68) 3.5 of 255 | -14.2, -3.2 errors
+  by second                    paper 12.2 of 647 | t14 played 6.2 | MLB 19.6 (20 19 21) 1.9 of 429 | -7.4, -3.2 errors
+  by short                     paper 2.0 of 603 | t14 played 2.0 | MLB 9.2 (9 9 10) 1.5 of 392 | -7.1, -4.6 errors
+  by third                     paper 3.8 of 472 | t14 played 3.6 | MLB 10.6 (10 11 11) 1.8 of 302 | -6.8, -3.4 errors
+BASE 2, first taken
+  under 25                     paper 55.7 of 615 | t14 played 3.3 | MLB 28.0 (26 30 28) 2.2 of 403 | +27.6, 9.2 errors
+  under 10                     paper 63.3 of 318 | t14 played 0.9 | MLB 33.2 (31 31 37) 3.3 of 199 | +30.1, 7.0 errors
+  10 to 25                     paper 47.5 of 297 | t14 played 5.7 | MLB 23.0 (22 29 19) 3.0 of 204 | +24.5, 5.9 errors
+  by pitcher                   paper 38.4 of 37 | t14 played 2.7 | MLB 37.5 (22 33 50) 9.9 of 24 | +0.9, 0.1 errors
+  by first                     paper 42.9 of 105 | t14 played 1.9 | MLB 19.0 (14 19 23) 4.4 of 79 | +23.9, 3.7 errors
+  by second                    paper 69.3 of 180 | t14 played 3.3 | MLB 29.5 (31 38 20) 5.1 of 122 | +39.8, 6.5 errors
+  by short                     paper 68.5 of 161 | t14 played 3.7 | MLB 33.6 (36 31 34) 4.3 of 119 | +34.8, 6.1 errors
+  by third                     paper 36.4 of 132 | t14 played 3.8 | MLB 22.0 (14 29 24) 5.4 of 59 | +14.3, 2.1 errors
+BASE 2, first empty
+  under 25                     paper 57.3 of 635 | t14 played 3.8 | MLB 14.1 (10 15 17) 1.9 of 469 | +43.3, 16.0 errors
+  under 10                     paper 67.8 of 315 | t14 played 1.0 | MLB 14.5 (10 13 21) 3.1 of 234 | +53.3, 13.1 errors
+  10 to 25                     paper 47.0 of 320 | t14 played 6.6 | MLB 13.6 (11 18 13) 2.2 of 235 | +33.4, 9.3 errors
+  by pitcher                   paper 46.7 of 21 | t14 played 9.5 | MLB 25.9 (9 40 33) 9.4 of 27 | +20.7, 1.4 errors
+  by first                     paper 39.6 of 120 | t14 played 1.7 | MLB 6.1 (3 3 14) 3.6 of 98 | +33.5, 5.8 errors
+  by second                    paper 69.1 of 183 | t14 played 4.9 | MLB 18.4 (16 24 16) 3.5 of 125 | +50.7, 10.4 errors
+  by short                     paper 70.2 of 183 | t14 played 3.8 | MLB 19.7 (17 20 22) 3.5 of 127 | +50.5, 10.3 errors
+  by third                     paper 40.5 of 128 | t14 played 3.1 | MLB 5.4 (3 7 7) 2.4 of 92 | +35.1, 7.1 errors
+BASE 3, bases full
+  under 25                     paper 5.1 of 143 | t14 played 2.1 | MLB 2.6 (0 0 7) 2.4 of 115 | +2.5, 0.8 errors
+  under 10                     paper 6.6 of 66 | t14 played 0.0 | MLB 0.0 (0 0 0) 0.0 of 51 | +6.6, 2.2 errors
+  10 to 25                     paper 3.8 of 77 | t14 played 3.9 | MLB 4.7 (0 0 12) 4.2 of 64 | -0.9, -0.2 errors
+  by pitcher                   paper 14.0 of 7 | t14 played 0.0 | MLB 0.0 (0 0) 0.0 of 9 | +14.0, 1.1 errors
+  by first                     paper 0.0 of 25 | t14 played 0.0 | MLB 0.0 (0 0 0) 0.0 of 19 | +0.0, 0.0 errors
+  by second                    paper 0.2 of 47 | t14 played 2.1 | MLB 2.6 (0 0 11) 3.7 of 39 | -2.3, -0.6 errors
+  by short                     paper 8.8 of 39 | t14 played 0.0 | MLB 0.0 (0 0 0) 0.0 of 34 | +8.8, 1.9 errors
+  by third                     paper 10.9 of 25 | t14 played 8.0 | MLB 14.3 (0 0 33) 11.1 of 14 | -3.4, -0.3 errors
+BASE 3, not full
+  under 25                     paper 6.3 of 392 | t14 played 2.8 | MLB 13.7 (10 14 17) 2.0 of 307 | -7.4, -3.1 errors
+  under 10                     paper 7.9 of 194 | t14 played 0.0 | MLB 19.3 (16 17 25) 3.1 of 176 | -11.4, -3.1 errors
+  10 to 25                     paper 4.7 of 198 | t14 played 5.6 | MLB 6.1 (4 9 5) 2.1 of 131 | -1.4, -0.5 errors
+  by pitcher                   paper 9.9 of 15 | t14 played 6.7 | MLB 18.2 (25 25 0) 11.6 of 11 | -8.3, -0.6 errors
+  by first                     paper 0.0 of 68 | t14 played 0.0 | MLB 11.1 (0 12 23) 6.7 of 54 | -11.1, -1.7 errors
+  by second                    paper 0.1 of 119 | t14 played 0.0 | MLB 6.9 (14 4 4) 3.2 of 72 | -6.8, -2.1 errors
+  by short                     paper 16.4 of 108 | t14 played 6.5 | MLB 14.0 (9 17 17) 3.6 of 93 | +2.5, 0.5 errors
+  by third                     paper 6.5 of 82 | t14 played 3.7 | MLB 20.8 (12 22 30) 5.0 of 77 | -14.2, -2.5 errors
+BASE 2, by who, first taken or not
+  by pitcher                   paper 41.4 of 58 | t14 played 5.2 | MLB 31.4 (15 38 44) 9.0 of 51 | +10.0, 0.9 errors
+  by first                     paper 41.1 of 225 | t14 played 1.8 | MLB 11.9 (8 9 19) 3.4 of 177 | +29.3, 6.2 errors
+  by second                    paper 69.2 of 363 | t14 played 4.1 | MLB 23.9 (24 31 18) 3.7 of 247 | +45.3, 10.2 errors
+  by short                     paper 69.4 of 344 | t14 played 3.8 | MLB 26.4 (26 25 28) 2.8 of 246 | +42.9, 11.4 errors
+  by third                     paper 38.4 of 260 | t14 played 3.5 | MLB 11.9 (7 16 15) 2.7 of 151 | +26.5, 6.5 errors
+
+SECONDS AFTER THE CATCH (10th middle 90th; else the middle; shares of 100)
+BASE 1; the catch at 0.76 1.10 1.60 after contact
+  all            2141 | ball 1.25 1.70 2.07 | own foot 4.64 first on 14 | release 0.66 flight 1.01 | covering man -0.52 0.20 2.45, 12 ft, there before the catch 40 | waits for: foot 14 man 2 throw 84 | throw, if he were there already 1.65
+  by pitcher      103 | ball 1.34 1.44 1.62 | own foot 3.23 first on  0 | release 0.75 flight 0.66 | covering man 0.32 0.71 1.62, 11 ft, there before the catch 1 | waits for: foot 0 man 24 throw 76 | throw, if he were there already 1.41
+  by first        316 | ball 0.71 1.20 1.94 | own foot 1.20 first on 96 | release 0.65 flight 0.19 | covering man 2.12 2.61 2.99, 65 ft, there before the catch 0 | waits for: foot 96 man 4 throw 0 | throw, if he were there already 0.85
+  by second       647 | ball 1.26 1.46 1.65 | own foot 3.92 first on  0 | release 0.59 flight 0.87 | covering man -0.68 -0.07 0.93, 10 ft, there before the catch 55 | waits for: foot 0 man 0 throw 100 | throw, if he were there already 1.46
+  by short        603 | ball 1.65 1.85 2.02 | own foot 5.45 first on  0 | release 0.67 flight 1.17 | covering man -0.68 -0.08 0.89, 10 ft, there before the catch 56 | waits for: foot 0 man 0 throw 100 | throw, if he were there already 1.85
+  by third        472 | ball 1.86 2.03 2.19 | own foot 5.88 first on  0 | release 0.75 flight 1.28 | covering man -0.38 0.17 1.13, 10 ft, there before the catch 36 | waits for: foot 0 man 0 throw 100 | throw, if he were there already 2.03
+  who covers: first 85, pitcher 12, second 2 | his start after contact (half a reaction) 0.14
+  his way back 1.46; feet off 16.0; going 2.6 of 100
+BASE 2; the catch at 0.86 1.10 1.60 after contact
+  all            1250 | ball 1.00 1.29 1.54 | own foot 2.64 first on 10 | release 0.66 flight 0.52 | covering man 0.28 0.77 1.41, 26 ft, there before the catch 4 | waits for: foot 10 man 13 throw 76 | throw, if he were there already 1.17
+  forced          615 | ball 1.00 1.29 1.55 | own foot 2.64 first on 12 | release 0.67 flight 0.52 | covering man 0.31 0.81 1.43, 26 ft, there before the catch 3 | waits for: foot 12 man 13 throw 75 | throw, if he were there already 1.17
+  not forced      635 | ball 1.00 1.29 1.54 | own foot 2.64 first on  9 | release 0.66 flight 0.52 | covering man 0.25 0.74 1.38, 26 ft, there before the catch 5 | waits for: foot 9 man 14 throw 77 | throw, if he were there already 1.18
+  by pitcher       58 | ball 1.40 1.47 1.56 | own foot 3.39 first on  0 | release 0.75 flight 0.70 | covering man 1.01 1.22 1.48, 24 ft, there before the catch 0 | waits for: foot 0 man 9 throw 91 | throw, if he were there already 1.45
+  by first        225 | ball 1.28 1.44 1.58 | own foot 3.60 first on  0 | release 0.65 flight 0.79 | covering man 0.38 0.77 1.08, 24 ft, there before the catch 4 | waits for: foot 0 man 1 throw 99 | throw, if he were there already 1.44
+  by second       363 | ball 0.89 1.12 1.41 | own foot 1.83 first on 16 | release 0.59 flight 0.34 | covering man 0.25 0.81 1.48, 40 ft, there before the catch 3 | waits for: foot 16 man 32 throw 52 | throw, if he were there already 0.93
+  by short        344 | ball 0.99 1.14 1.35 | own foot 2.12 first on 20 | release 0.67 flight 0.39 | covering man 0.20 0.70 1.57, 28 ft, there before the catch 7 | waits for: foot 20 man 12 throw 67 | throw, if he were there already 1.07
+  by third        260 | ball 1.34 1.47 1.57 | own foot 3.65 first on  0 | release 0.74 flight 0.72 | covering man 0.35 0.72 1.04, 24 ft, there before the catch 2 | waits for: foot 0 man 1 throw 99 | throw, if he were there already 1.47
+  who covers: second 55, short 45 | his start after contact (half a reaction) 0.14
+  his way back 1.63; feet off 19.6; going 0.8 of 100
+BASE 3; the catch at 0.86 1.10 1.66 after contact
+  all             535 | ball 1.35 1.74 2.15 | own foot 4.48 first on 20 | release 0.66 flight 0.95 | covering man 0.16 0.99 2.79, 35 ft, there before the catch 5 | waits for: foot 20 man 5 throw 76 | throw, if he were there already 1.60
+  forced          143 | ball 1.39 1.74 2.15 | own foot 4.63 first on 17 | release 0.66 flight 1.02 | covering man 0.04 0.90 2.74, 32 ft, there before the catch 8 | waits for: foot 17 man 6 throw 77 | throw, if he were there already 1.64
+  not forced      392 | ball 1.34 1.74 2.15 | own foot 4.37 first on 21 | release 0.66 flight 0.91 | covering man 0.23 1.04 2.81, 35 ft, there before the catch 4 | waits for: foot 21 man 4 throw 75 | throw, if he were there already 1.57
+  by pitcher       22 | ball 1.35 1.51 2.12 | own foot 3.11 first on  0 | release 0.75 flight 0.64 | covering man 1.08 1.48 2.12, 31 ft, there before the catch 0 | waits for: foot 0 man 59 throw 41 | throw, if he were there already 1.39
+  by first         93 | ball 1.93 2.06 2.26 | own foot 5.87 first on  0 | release 0.65 flight 1.43 | covering man 0.52 1.13 1.77, 35 ft, there before the catch 1 | waits for: foot 0 man 2 throw 98 | throw, if he were there already 2.06
+  by second       166 | ball 1.64 1.82 2.02 | own foot 5.22 first on  0 | release 0.59 flight 1.22 | covering man 0.06 0.69 1.34, 30 ft, there before the catch 8 | waits for: foot 0 man 1 throw 99 | throw, if he were there already 1.82
+  by short        147 | ball 1.29 1.43 1.62 | own foot 3.66 first on  0 | release 0.67 flight 0.75 | covering man -0.00 0.70 1.27, 30 ft, there before the catch 10 | waits for: foot 0 man 5 throw 95 | throw, if he were there already 1.42
+  by third        107 | ball 1.38 1.75 2.33 | own foot 1.75 first on 98 | release 0.74 flight 0.30 | covering man 2.44 2.79 3.47, 76 ft, there before the catch 0 | waits for: foot 98 man 2 throw 0 | throw, if he were there already 1.05
+  who covers: third 80, short 20 | his start after contact (half a reaction) 0.12
+  his way back 1.50; feet off 17.0; going 0.0 of 100
