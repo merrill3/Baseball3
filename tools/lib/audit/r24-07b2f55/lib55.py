@@ -1,6 +1,6 @@
 # 7b2f55 (724): shared. MLB's low balls with batter's page seconds, the tracked place and our roll's seconds to it; ours off rec55.js's rows. Counts only.
 import os,sys,json,csv,glob; H=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(H,'out/'); sys.path.insert(0,os.path.join(H,'../r24-07b2f54')); from lib54 import *
-OUT=os.path.join(H,'out/'); from scipy.interpolate import RegularGridInterpolator as RGI; from scipy.optimize import minimize
+H=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(H,'out/'); from scipy.interpolate import RegularGridInterpolator as RGI; from scipy.optimize import minimize
 NM={3:'first',4:'second',5:'third',6:'short'}; EB=[('<75',0,75),('75-95',75,95),('95+',95,200)]; SB=[('<26.5',0,26.5),('26.5-28',26.5,28),('28+',28,40)]; PC=(10,25,50,75,90); K8=(5280/3600)
 _r=json.load(open(W+'roll-k75.json')); _t=np.array(_r['t']).reshape(len(_r['ev']),len(_r['la']),40); _t=np.where(_t<0,np.nan,_t); _f=RGI((_r['ev'],_r['la'],np.arange(5,205,5)),_t,bounds_error=False)
 def roll(ev,la,r): return _f(np.c_[np.clip(ev,30,120),np.clip(la,-84,10),np.clip(r,5,200)])   # nan: our average ball stops short of it
