@@ -40874,3 +40874,96 @@ Third with first and third taken moved past the null (34.6 to 42.2): further fro
 - 🚩 **New, no cause yet: on soft grounders ours goes to second MORE when the batter is fast (+5.0 of 100, error 1.6, three arms pooled), MLB a little less (-5.8, error 3.1).** The choice never looks at the batter, so it is which balls they are. It was there before this part. **A measuring pass of our own comes first (step 7b2f35); an outside question only if that finds no cause.**
 - **Left, recorded:** short under 75 mph 64.5 for 71.9 (pooled 67.4: part real), worst near the bag (75.3 for 81.1); 90 mph up 79.1 for 81.8 (first base 61.7 for 73.5: his step-on-the-bag play doesn't exist); double plays with first and third taken 45.2 for 36.7 (third 42.2 for 31.2) and third with the bases full 24.1 for 37.5: the states with a second man on, with the infield coming in. No second round was played: the session chose "pooled balls" for its rule after seeing both; I'd have ruled the same (a refit on one arm's own balls chases that arm).
 - **Ruled.** (1) **`t9` is the base.** (2) **Step 7b2f34 (report 703), the build: the pitcher and the catcher** (the pitcher's bar, his failure at the bag, the relay after his feed; the catcher's bar). Brief `docs/overhaul/r24/07b2f34-the-pitcher-and-catcher-choose.md`. (3) **Beside it, measuring only, step 7b2f35 (report 704): the batter's speed, short near the bag, and the balls with no race at 90 up.** Brief `docs/overhaul/r24/07b2f35-the-batter-and-short.md`. (4) After them: who has the ball; the relay read again; the pass rule; seeds 687 to 690.
+
+### 703. Step 7b2f34: second or first: the pitcher and the catcher (part `t10` on a scratch copy; no verdict). **The pitcher now goes to second 47.0 of 100 balls (MLB 45.3; `t9` 40.7), gets the out there 89.0 of 100 times (90.5; 99.9) and the relay turns 65.7 of 100 of those into two (65.9; 85.2). Double plays he starts, every state with first taken, unfitted: 28.2 of 100 chances for MLB's 26.3 (`t9` 34.8). The catcher goes 11.0 for 15.8 (`t9` 38.8), inside two errors on thin counts. Still off: his balls at 90 mph up, where he goes too seldom. And MLB's "fielder's choice, nobody out" at second turns out to be an error nine times of ten, for every man** (Jan 1, 2027; `claude/r24-07b2f34`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; 687 to 690 and 561 to 566 not played; one round; `tools/lib/audit/r24-07b2f34/`, told first in `plan.md`)
+
+*MLB 2024 to 2026, its years in brackets, then its error; first only taken, under two outs, launch under 10, unless said. Null: `t9n` less `t9`. \* past two errors from MLB. Proof, balls in play a game: MLB 51.3, `t9` 51.2, `t9n` 51.3, `t10` 51.1, no fouls among them; the low balls read here 21.9, 21.9, 21.9, 21.8.*
+
+**Needs the architect's eye**
+1. **The flat failure stands for an error.** Settled with you before any season was read: pinned at 90.5 as 696 counts it, scored as the four's is. The counts for the later step are below.
+2. **In first only, double plays = went x out x turned, by arithmetic.** So 27.5 for 27.0 there is no test. Your line 2 is scored on every state.
+3. **Your 63.2 and 26.3 are every state with first taken;** first only is 65.9 and 27.0. The relay is pinned on first only, every state beside it.
+
+#### Part 0: MLB's rows
+| his balls, of 100 | all | under 75 | 75 to 90 | 90 up |
+|---|---|---|---|---|
+| balls | 1,118 | 675 | 196 | 247 |
+| went to second | 45.3 (49 43 44) 1.8 | 37.2 (2.5) | 62.8 (3.5) | 53.4 (3.2) |
+| out there, of went | 90.5 (91 89 92) 1.3 | 90.4 (1.9) | 88.6 (4.1) | 92.4 (2.3) |
+| turned, of the lead out made | 65.9 (70 61 66) 2.4 | 55.9 (3.9) | 74.3 (6.2) | 77.0 (3.8) |
+
+Out there by the runner's third (slow, middle, fast): 91.9, 91.3, 88.3 (2.5 to 2.9): flat within the counts. The catcher: 114 balls, 18 gone, 14 outs, 5 double plays; 5 more were errors outside "went" (3 his throw). Only his went can be pinned.
+
+**How a play at second with no out is scored, for the later step** (counts only; nothing of it fitted). The event column says "fielder's choice"; the words name an error:
+| of 100 gone | gone | error on the throw | on the catch at the bag | another glove | no error | of those with an error: runner to third or home; batter to second |
+|---|---|---|---|---|---|---|
+| **pitcher** | 506 | **7.1** (36) | .8 (4) | .4 (2) | 1.2 (6) | 21 of 42 (50 of 100); 4 (10) |
+| **the four** | 9,687 | **1.2** (119) | **1.7** (164) | .8 (74) | .3 (31) | 101 of 357 (28); 32 (9) |
+| first | 1,222 | 2.9 | .5 | 1.5 | .2 | 20 of 60; 7 |
+| second | 2,954 | 1.0 | 2.2 | .0 | .3 | 26 of 96; 8 |
+| third | 2,373 | 1.2 | .6 | 2.4 | .3 | 33 of 100; 9 |
+| short | 3,138 | .8 | 2.5 | .0 | .4 | 22 of 101; 8 |
+
+- "On the catch" is an error by second or short that isn't a throw. When second or short had the ball himself, a few may be his own glove. "Another glove" is mostly his own.
+- His errors by speed: 7.6, 11.4, 6.8 of 100 gone; flat within the counts.
+- **The overlap with the code's own wild feed is small:** of 100 gone on `t9`, .29 for the pitcher (2 of 688) and .41 for the four (49 of 11,909); every state .80 and .43. It is scored E, everyone up a base, and sits outside "went". MLB's own throwing errors of his outside "went" are 11 in 1,118 balls, and the words don't say which base they were meant for.
+
+#### The levers
+| lever | value (`t9`) | pinned by | where it acts |
+|---|---|---|---|
+| `BALL.two.pick.at.P[0]` | **.823 s** (1.0; spread .4 kept) | went, 45.3 | his choice at second, under two outs, every state |
+| `BALL.two.failP` | **.093** (none) | out there, 90.5 | after the race says out on his feed: no out, no relay, a fielder's choice |
+| `BALL.two.lateP` | **.295 s** (0) | turned, 65.9 | the relay's release after his feed, on top of the wait for the cover man and the turn's floor |
+| `BALL.two.barC` | **.552 s** (.12) | the catcher's went, 15.8 | the catcher's choice at second, under two outs |
+
+- *What they trade against:* a lower bar sends him on closer plays, which also lowers the turned row, so the order of the fit matters (bar, failure, relay). The failure takes double plays away as `lateP` does, but only `lateP` moves the turned row.
+- *The ball already waits for the cover man* when he is the later one: 20 of 100 feeds, by .10 s in the middle. `lateP` is what is left after that.
+- *The catcher's number is loose:* one error of MLB's either way is .51 to .61 s.
+- The paper, on `t9`'s and `t9n`'s balls together, gives the played rows back at the old numbers: 39.3, 99.9, 86.3 for 40.6, 99.9, 85.4; the catcher's 43.8 for 43.8.
+
+#### The read
+| the pitcher, of 100 | MLB | `t9` | null | `t10` |
+|---|---|---|---|---|
+| **went** (pinned) | 45.3 (1.8) | 40.7 | -.2 | **47.0** (48 45 43 51) 1.7 |
+| **out at second** (pinned) | 90.5 (1.3) | 99.9 | +.1 | **89.0** (90 88 91 88) 1.1 |
+| **turned** (pinned) | 65.9 (2.4) | 85.2 | +.5 | **65.7** (69 64 62 67) 1.8 |
+| went: under 75, 75 to 90, 90 up | 37.2, 62.8, 53.4 | 30.7, 56.5, 48.2 | +2.4, -3.1, -2.4 | 39.0, 64.3, **47.7** |
+| turned, the same | 55.9, 74.3, 77.0 | 74.6, 92.0, 92.5 | | **52.7, 73.9, 77.7** |
+| double plays, the same | 18.8, 41.3, 38.1 | 22.8, 52.0, 44.6 | | **18.1, 43.4, 32.7** |
+| out at first only, the same | 49.6, 28.1, 23.1 | 56.0, 31.5, 29.5 | -.6, -2.3, +3.2 | 49.4, 23.8, **33.2\*** |
+| out at first only; nobody out | 40.0; 13.8 | 44.1; 15.1 | .0; .0 | 39.6; 13.1 |
+| went, runner slow, middle, fast | 48.3, 45.8, 42.1 | 47.8, 42.5, 37.4 | +4.2, +.6, -3.0 | 55.3, 46.9, 45.2 |
+
+- **The best unfitted row is the turn by speed:** one number of seconds gives all three bands within 3.2 of 100 (errors 4 to 7).
+- **By the runner** ours falls 10.1 from slow to fast for MLB's 6.2; the errors are 4.3 and 3.7, so it isn't a finding.
+- **Double plays he starts, every state with first taken** (699's ruler, on MLB's mix of balls): 26.3 (27 23 28) 1.6; `t9` 34.8; **`t10` 28.2** (30 27 26 30) 1.1. Without the mix 28.8. Turned there 64.9 for 63.2.
+- **The catcher** (first only): went 15.8 (3.4), `t9` 38.8, null +9.1, **`t10` 11.0** (2.2), 1.2 errors under. At the same number the three arms' balls together give 14.4. Double plays 4.4 (1.9), `t10` 1.0 (.7); out at first only 69.3, `t10` 74.8. On `t10` he goes 23 times in four seasons; `t9` 78.
+
+**Guards: none moved**
+- **The four:** went 74.3, `t9` 73.4 (null +1.1), `t10` 73.9. Out at second 96.0, 95.8, 95.7. Double plays 44.7, 43.9, 43.8. By man the largest move of went is short's +1.0 (null +2.1); short's went and double plays stay under MLB's (78.9\* for 81.3, 51.1\* for 54.0), as on `t9`.
+- **The relay** (seconds ours is early) moved +.005 for the four; first -.025 (null -.027), second +.005, third +.017 (null +.014), short +.007.
+- **Infield hits** of 1,000 low balls: 61.3, `t9` 62.7 (null +1.3), `t10` 63.2\*. **Runs (read only)** 4.343, null 4.334, `t10` 4.340.
+- **The pitcher on the fair ruler**, of 1,000: hits 8.7 for 8.7; errors 1.0\* for 1.3 (`t9` 1.1); outs 60.5\* for 56.6 (`t9` 60.2); had 70.3\* for 66.7 (`t9` 70.0). Level balls: hits 1.9 for 1.9, had 6.9 for 6.4. None moved.
+
+**The other states, the pitcher's double plays** (MLB, `t9`, `t10`): first and second 25.4 (5.7), 37.8, 30.0. First and third 20.8 (3.0), 34.1, 25.2. Full 29.5 (3.8), 39.6 (null +10.9), **41.2\***. With the bases full he goes home first, and none of the new numbers act there. *Don't read my "went" rows outside first only:* MLB's count an out at any base ahead, ours only second's.
+
+#### What cancels
+1. **By speed:** his went is right in the middle because under 75 and 75 to 90 are a little over (+1.9, +1.5) and 90 up is under (-5.7, 1.4 errors). `t9` was under everywhere. The paper said the same before the play (-.3, -2.2, -3.5). At 90 up he takes the out at first 10.2 too often, and that row was off on `t9` too.
+2. **Which balls he has.** 699 put 6 of the old +9 double plays there. The bar is set on the balls he has in our game, so it makes up for a wrong mix. When "who has the ball" is mended, read his bar again.
+3. **By the runner:** slow +7.0, middle +1.1, fast +3.1. All over, so this is the level, not a cancelling.
+4. **By state:** first only right, the full bases over by 11.7.
+5. **The catcher:** the went a little low, the double plays low too; at 23 throws it can't be told from luck.
+
+#### Told and got
+- **The architect's: four right of four.** (1) The pitcher's three within two errors in one round: **right** (+1.7, -1.5, -.2 against errors of 2.5, 1.7, 3.0). (2) Double plays he starts within 3 of 26.3: **right** (28.2, every state). (3) The catcher's went within two errors with one number: **right** (-4.8, error 4.1). (4) None of the four's guards past the null: **right**.
+- **Mine: six right of eight.** (1) MLB's turned in first only within 3 of 63.2: **right** (65.9). (2) `t9` at 38 to 48, the bar moves less than .2: **right** (40.7; .177). (3) `failP` .08 to .10: **right**. (4) `lateP` .12 to .25: **wrong** (.295). (5) Our went leans on speed 10 or more steeper than MLB's: **wrong, the other way** (90 up less under 75: +8.7 for MLB's +16.2). (6) Within 3 and over: **right**. (7) `barC` .5 to 1.0 and the catcher's double plays under MLB's: **right**, the second half on thin counts. (8) No guard of the four moved: **right**.
+
+#### Chosen by me (Claude's defaults), or after rows were seen
+- **Before any season was read:** the paper on two arms' balls together; the order of the fit; the spread kept at .4; the second-round rule on all three arms' balls.
+- **After MLB's rows, before any season:** the words behind the fielder's choices (`part0b.py`), which led to the question; the relay's pin on first only.
+- **After `t10`:** nothing was changed. No second round, by the rule: at `t10`'s numbers the pooled balls give 45.8, 90.5, 66.3 and the catcher 14.4. A refit there would be .839, .0932, .304 and .523.
+- **Not done:** `tools/test.js` and the page check, as nothing in the game changed; `gametest` passes on every arm.
+
+**My advice:** take `t10`. Then the error and the extra base at second for all men, in one step: the pitcher's is his throw, the four's as much the catch at the bag. The pitcher at 90 up goes with "who has the ball".
+
+*Checksums on `c34`, all checks passed: none `7aa3cff8`, `t7b` `8ab20ae1`, `t9` `8ecad8d6`, `t9n` `d591fcc8`, **`t10` `d609d87f`**.*

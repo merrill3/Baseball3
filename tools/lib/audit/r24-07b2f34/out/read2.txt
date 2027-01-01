@@ -1,0 +1,22 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t9 51.2 | 21.9; t9n 51.3 | 21.9; t10 51.1 | 21.8; rows in play that are fouls: 0
+double plays he starts, of 100 chances, 699's ruler (MLB's mix)
+every state with first             MLB 26.3 (27 23 28) 1.6 | t9 34.8 null +0.6 | t10 28.2 (30 27 26 30) 1.1: +2.0 MOVED
+  first only                       MLB 27.0 (31 24 27) 2.1 | t9 34.1 null +0.3 | t10 26.8 (30 25 23 29) 1.5: -0.2 MOVED
+turned of lead out, every state    MLB 63.2 (63 60 66) 1.9 | t9 85.7 null -0.8 | t10 64.9 (70 64 62 63) 1.7: +1.7 MOVED
+as it is counted, no mix
+every state: double plays          MLB 26.3 (27 23 28) 1.6 | t9 35.5 null +0.4 | t10 28.8 (30 27 28 30) 1.0: +2.6 MOVED
+  went                             MLB 49.1 (50 46 51) 1.8 | t9 38.8 null -0.7 | t10 44.4 (45 42 42 49) 1.5: -4.7* MOVED
+  turned of lead out               MLB 63.2 (63 60 66) 1.9 | t9 86.2 null -0.8 | t10 66.3 (71 65 64 65) 1.6: +3.1 MOVED
+first only: double plays           MLB 27.0 (31 24 27) 2.1 | t9 34.6 null +0.1 | t10 27.5 (30 25 25 30) 1.5: +0.5 MOVED
+  went                             MLB 45.3 (49 43 44) 1.8 | t9 40.7 null -0.2 | t10 47.0 (48 45 43 51) 1.7: +1.7 MOVED
+  turned of lead out               MLB 65.9 (70 61 66) 2.4 | t9 85.2 null +0.5 | t10 65.7 (69 64 62 67) 1.8: -0.2 MOVED
+first and second: double plays     MLB 25.4 (20 19 37) 5.7 | t9 37.8 null -3.3 | t10 30.0 (32 26 30 31) 2.0: +4.6 MOVED
+  went                             MLB 46.6 (45 39 56) 5.0 | t9 43.0 null -2.4 | t10 48.3 (48 44 49 52) 2.2: +1.7
+  turned of lead out               MLB 63.6 (53 57 76) 7.1 | t9 88.3 null -3.3 | t10 68.7 (75 69 69 62) 3.0: +5.0 MOVED
+first and third: double plays      MLB 20.8 (18 24 21) 3.0 | t9 34.1 null +1.8 | t10 25.2 (23 25 29 22) 3.0: +4.5
+  went                             MLB 66.3 (61 62 74) 4.1 | t9 38.0 null +4.1 | t10 44.8 (40 46 49 42) 3.4: -21.5*
+  turned of lead out               MLB 63.8 (62 75 58) 6.3 | t9 89.9 null -4.3 | t10 66.2 (85 63 62 62) 5.5: +2.5 MOVED
+full: double plays                 MLB 29.5 (31 29 29) 3.8 | t9 39.6 null +10.9 | t10 41.2 (38 42 43 42) 3.6: +11.7*
+  went                             MLB 63.7 (67 62 62) 4.0 | t9 6.7 null -2.3 | t10 10.2 (8.9 9.4 7.8 15.8) 2.2: -53.5*
+catcher, every state: double plays MLB 5.2 (4.0 4.5 7.0) 1.7 | t9 6.4 null -1.7 | t10 3.7 (10.0 2.2 2.5 0.0) 2.2: -1.5
+  went                             MLB 21.4 (24 23 18) 3.1 | t9 39.9 null +4.6 | t10 10.4 (7.5 11.0 12.5 10.5) 1.7: -11.0* MOVED

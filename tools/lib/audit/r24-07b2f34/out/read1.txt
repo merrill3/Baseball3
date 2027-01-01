@@ -1,0 +1,35 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t9 51.2 | 21.9; t9n 51.3 | 21.9; t10 51.1 | 21.8; rows in play that are fouls: 0
+PITCHER, first only: PINNED
+went                               MLB 45.3 (49 43 44) 1.8 | t9 40.7 null -0.2 | t10 47.0 (48 45 43 51) 1.7: +1.7 MOVED
+out at second of gone              MLB 90.5 (91 89 92) 1.3 | t9 99.9 null +0.1 | t10 89.0 (90 88 91 88) 1.1: -1.5 MOVED
+turned of lead out                 MLB 65.9 (70 61 66) 2.4 | t9 85.2 null +0.5 | t10 65.7 (69 64 62 67) 1.8: -0.2 MOVED
+UNFITTED
+went under 75                      MLB 37.2 (42 34 36) 2.5 | t9 30.7 null +2.4 | t10 39.0 (41 37 37 41) 1.7: +1.9 MOVED
+went 75 to 90                      MLB 62.8 (64 60 65) 3.5 | t9 56.5 null -3.1 | t10 64.3 (62 60 58 77) 4.4: +1.5
+went 90 up                         MLB 53.4 (55 57 48) 3.2 | t9 48.2 null -2.4 | t10 47.7 (50 47 43 50) 2.5: -5.7
+double plays                       MLB 27.0 (31 24 27) 2.1 | t9 34.6 null +0.1 | t10 27.5 (30 25 25 30) 1.5: +0.5 MOVED
+double plays under 75              MLB 18.8 (23 14 20) 2.4 | t9 22.8 null +2.4 | t10 18.1 (21 16 15 20) 1.5: -0.7 MOVED
+double plays 75 to 90              MLB 41.3 (48 32 43) 4.7 | t9 52.0 null -1.7 | t10 43.4 (41 40 43 50) 2.5: +2.1 MOVED
+double plays 90 up                 MLB 38.1 (39 42 33) 3.1 | t9 44.6 null -2.4 | t10 32.7 (38 30 28 34) 2.4: -5.3 MOVED
+turned under 75                    MLB 55.9 (60 48 60) 3.9 | t9 74.6 null +1.5 | t10 52.7 (57 48 47 57) 2.9: -3.2 MOVED
+turned 75 to 90                    MLB 74.3 (86 67 69) 6.2 | t9 92.0 null +2.2 | t10 73.9 (74 75 77 71) 2.9: -0.4 MOVED
+turned 90 up                       MLB 77.0 (76 79 76) 3.8 | t9 92.5 null -0.5 | t10 77.7 (84 76 70 79) 3.2: +0.7 MOVED
+out at second under 75             MLB 90.4 (90 89 92) 1.9 | t9 99.6 null +0.4 | t10 87.8 (91 87 86 86) 1.8: -2.7 MOVED
+out at second 75 to 90             MLB 88.6 (88 81 95) 4.1 | t9 100.0 null +0.0 | t10 91.4 (88 90 96 92) 1.8: +2.7 MOVED
+out at second 90 up                MLB 92.4 (93 94 89) 2.3 | t9 100.0 null +0.0 | t10 88.3 (91 84 92 86) 2.3: -4.1 MOVED
+first only out                     MLB 40.0 (39 41 39) 1.5 | t9 44.1 null -0.0 | t10 39.6 (39 40 43 37) 1.3: -0.4 MOVED
+first only out under 75            MLB 49.6 (48 51 50) 1.9 | t9 56.0 null -0.6 | t10 49.4 (48 51 51 47) 1.7: -0.2 MOVED
+first only out 75 to 90            MLB 28.1 (27 32 25) 3.2 | t9 31.5 null -2.3 | t10 23.8 (22 27 27 20) 2.2: -4.3 MOVED
+first only out 90 up               MLB 23.1 (25 23 22) 2.7 | t9 29.5 null +3.2 | t10 33.2 (33 30 41 30) 2.6: +10.2*
+nobody out                         MLB 13.8 (10 15 16) 1.7 | t9 15.1 null -0.0 | t10 13.1 (13 15 13 12) 0.8: -0.6
+error on the throw there           MLB 1.0 (1.6 0.5 0.8) 0.3 | t9 0.1 null +0.2 | t10 0.3 (0.5 0.0 0.5 0.2) 0.1: -0.7
+went, runner slow                  MLB 48.3 (47 50 49) 2.7 | t9 47.8 null +4.2 | t10 55.3 (55 53 58 57) 2.7: +7.0
+went, runner middle                MLB 45.8 (52 43 42) 3.3 | t9 42.5 null +0.6 | t10 46.9 (51 42 46 49) 1.9: +1.1
+went, runner fast                  MLB 42.1 (47 38 42) 2.5 | t9 37.4 null -3.0 | t10 45.2 (43 48 38 54) 3.4: +3.1
+CATCHER, first only: PINNED
+went                               MLB 15.8 (16 21 10) 3.4 | t9 38.8 null +9.1 | t10 11.0 (9.8 11.1 12.0 10.7) 2.2: -4.8 MOVED
+UNFITTED
+double plays                       MLB 4.4 (6.2 2.3 5.1) 1.9 | t9 4.0 null -0.7 | t10 1.0 (0.0 1.6 2.0 0.0) 0.7: -3.4
+first only out                     MLB 69.3 (69 65 74) 4.3 | t9 45.8 null -4.0 | t10 74.8 (80 75 68 77) 3.0: +5.5 MOVED
+nobody out                         MLB 12.3 (9 14 13) 3.1 | t9 14.9 null -5.0 | t10 14.3 (10 14 20 12) 2.4: +2.0
+  ours gone, outs, turned: t9 78 77 8; t9n 116 115 8; t10 23 23 2 | MLB 18 14 5

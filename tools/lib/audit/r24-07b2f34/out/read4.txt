@@ -1,0 +1,7 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t9 51.2 | 21.9; t9n 51.3 | 21.9; t10 51.1 | 21.8; rows in play that are fouls: 0
+pitcher hits of 1,000, fair        MLB 8.7 (8.4 9.3 8.4) 0.3 | t9 8.7 null -0.0 | t10 8.7 (8.6 8.5 9.2 8.5) 0.2: +0.0
+pitcher errors of 1,000, fair      MLB 1.3 (1.2 1.4 1.4) 0.1 | t9 1.1 null -0.0 | t10 1.0 (1.1 1.0 1.0 1.1) 0.1: -0.3*
+pitcher outs of 1,000, fair        MLB 56.6 (58 56 55) 0.9 | t9 60.2 null +0.4 | t10 60.5 (60 61 60 61) 0.6: +3.9*
+pitcher had of 1,000, fair         MLB 66.7 (68 67 65) 0.8 | t9 70.0 null +0.4 | t10 70.3 (70 71 70 71) 0.6: +3.6*
+level, 0 to 10: his hits of 1,000  MLB 1.9 (1.8 2.2 1.7) 0.1 | t9 1.8 null -0.1 | t10 1.9 (1.8 2.0 2.0 1.5) 0.1: -0.0
+level: he had of 1,000             MLB 6.4 (6.5 6.8 6.0) 0.2 | t9 6.8 null +0.1 | t10 6.9 (6.7 6.8 7.3 6.8) 0.2: +0.5
