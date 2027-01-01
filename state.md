@@ -41442,3 +41442,5 @@ The architect gave no odds this round. **Mine: six of six.** (1) (ii) wins: righ
 **Checksums** (c37, `gametest.js 1000 7`, all checks passed): none `7aa3cff8`, `t11` `56ff8118`, `t12b` `3cf0d972`. No new arm.
 
 **Also found:** `r24-07b2f37`'s `read37.py`, `dp37.py` and `gone37.py` were merged with conflict markers in them and don't run as committed.
+
+**The architect's answer (Jan 1, 2027):** both suggestions taken (the charge; `gamecheck.js` on the copy only, recorded for the port). The architect's line 1 is scored twice: with all the words' errors in, and without the kinds ours can't make. **Ours can make** the event column's errors, the feed's (new in `t13`) and the pivot's relay error; **it can't make** an infielder's error on a hit, or "other". A fresh session builds and plays `t13` from `tools/lib/audit/r24-07b2f38/HANDOFF.md`.
