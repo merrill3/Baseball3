@@ -1,0 +1,85 @@
+CHECK new function at today's numbers against fit45's replay, largest gap: 0.0 near balls 2504
+race 2B <8 MLB 65.9(6.6) played 58.6(4.3) paper 57.3 | 2B 8-15 MLB 66.7(3.5) played 51.1(2.4) paper 51.8 | SS <8 MLB 72.3(6.3) played 62.8(3.7) paper 61.6 | SS 8-15 MLB 61.7(5.2) played 58.2(3.1) paper 56.2 | 2B 15-22 MLB 58.1(3.1) played 49.3(2.0) paper 48.7 | SS 15-22 MLB 51.7(6.0) played 50.4(2.1) paper 51.7
+3.1 2B<30 soft MLB 42.8(3.3) played 29.5(2.7) paper 28.3 | 2B<30 hard MLB 60.1(1.7) played 52.9(1.2) paper 53.9 | SS<30 soft MLB 39.0(2.8) played 24.8(3.5) paper 28.2 | SS<30 hard MLB 60.8(1.6) played 58.9(1.4) paper 58.2
+3.2 2B 22-30 MLB 50.2(2.2) played 44.7(2.9) paper 47.3 | SS 22-30 MLB 53.1(2.0) played 52.4(1.8) paper 52.5 | 2B 30-45 MLB 44.4(1.4) played 51.4(2.0) paper 51.3 | SS 30-45 MLB 55.6(1.6) played 61.9(1.1) paper 60.5 | feeds 22-30 MLB 51.6(1.5) played 48.6(1.3) paper 49.8 | feeds 30-45 MLB 49.7(1.0) played 56.9(0.9) paper 56.1 | four MLB 43.4(0.4) played 45.1(0.4) paper 45.3 | four <75 MLB 24.2(0.8) played 20.8(0.7) paper 20.8 | four 75-90 MLB 40.3(0.8) played 43.1(0.7) paper 43.4 | four 90+ MLB 56.3(1.1) played 58.9(0.9) paper 59.0 | 2B all MLB 43.4(0.8) played 44.3(1.1) paper 44.8 | SS all MLB 54.9(0.8) played 55.9(1.0) paper 55.5
+himself 2B himself MLB 31.3(1.6) played 31.7(2.6) paper 31.7 | SS himself MLB 48.1(3.6) played 48.3(2.0) paper 48.3
+gone 2B<30 soft gone MLB 73.4(3.0) played 67.1(2.7) paper 67.1 | 2B<30 hard gone MLB 84.2(1.3) played 86.0(1.5) paper 86.0 | SS<30 soft gone MLB 70.6(3.0) played 67.9(3.3) paper 67.9 | SS<30 hard gone MLB 85.8(1.5) played 86.5(0.9) paper 86.5
+goneall 2B gone MLB 81.9(1.3) played 83.1(1.4) paper 83.1 | SS gone MLB 82.1(1.1) played 83.8(0.9) paper 83.8
+
+== today {'c4': 0.66, 'c6': 0.46, 'g': None, 'b4': 0.0, 'b6': 0.0, 'bar': 0.0}
+race      2B <8 57.3 -1.1e | 2B 8-15 51.8 -3.5e | SS <8 61.6 -1.5e | SS 8-15 56.2 -0.9e | 2B 15-22 48.7 -2.5e | SS 15-22 51.7 +0.0e
+3.1       2B<30 soft 28.3 -3.4e | 2B<30 hard 53.9 -2.9e | SS<30 soft 28.2 -2.4e | SS<30 hard 58.2 -1.2e
+<22       2B <22 soft 33.1 -2.8e | 2B <22 hard 54.5 -4.4e | SS <22 soft 28.0 -2.7e | SS <22 hard 59.3 -1.4e
+3.2       2B 22-30 47.3 -0.8e | SS 22-30 52.5 -0.2e | 2B 30-45 51.3 +2.8e | SS 30-45 60.5 +2.4e | feeds 22-30 49.8 -0.9e | feeds 30-45 56.1 +4.9e | four 45.3 +3.1e | four <75 20.8 -3.2e | four 75-90 43.4 +3.0e | four 90+ 59.0 +1.9e | 2B all 44.8 +1.1e | SS all 55.5 +0.4e
+himself   2B himself 31.7 +0.1e | SS himself 48.3 +0.0e
+gone      2B<30 soft gone 67.1 -1.6e | 2B<30 hard gone 86.0 +0.9e | SS<30 soft gone 67.9 -0.6e | SS<30 hard gone 86.5 +0.4e
+goneall   2B gone 83.1 +0.6e | SS gone 83.8 +1.2e
+  man 4 real mean turn carried 0.66 fed 0.64 | both ways open 76 of 100, fed of those 57 | RO two of 100 outs: himself 60.5 fed 60.0
+  man 6 real mean turn carried 0.49 fed 0.62 | both ways open 72 of 100, fed of those 11 | RO two of 100 outs: himself 65.7 fed 41.2
+  man 4 near balls gone with both ways open 91 of 100; himself at belief -1.5, 0, 1.5: [np.float64(4.1), np.float64(31.7), np.float64(68.0)]
+  man 6 near balls gone with both ways open 89 of 100; himself at belief -1.5, 0, 1.5: [np.float64(2.4), np.float64(48.3), np.float64(53.3)]
+  race fit c4 0.428 (0.126) c6 0.355 (0.110) g 0.896 (0.244) misfit 1.3 trades c4-c6 0.39 c4-g -0.79 c6-g -0.50 slopes points per .1 s [[-4.4, 0.0, -0.5], [-4.3, 0.0, -1.3], [0.0, -4.5, -0.9], [0.0, -4.6, -0.8], [-2.1, 0.0, -2.1], [0.0, -2.2, -1.3]]
+
+== race 1 {'c4': np.float64(0.428), 'c6': np.float64(0.355), 'g': np.float64(0.896), 'b4': 0.0, 'b6': 0.0, 'bar': 0.0}
+race      2B <8 70.9 +0.6e | 2B 8-15 65.3 -0.3e | SS <8 68.3 -0.6e | SS 8-15 62.7 +0.2e | 2B 15-22 57.9 -0.1e | SS 15-22 56.2 +0.7e
+3.1       2B<30 soft 36.1 -1.6e | 2B<30 hard 63.4 +1.6e | SS<30 soft 32.2 -1.5e | SS<30 hard 62.7 +0.9e
+<22       2B <22 soft 44.3 -0.8e | 2B <22 hard 66.0 -0.4e | SS <22 soft 32.9 -1.7e | SS <22 hard 64.8 +0.2e
+3.2       2B 22-30 52.3 +0.6e | SS 22-30 55.5 +0.9e | 2B 30-45 51.5 +2.8e | SS 30-45 60.8 +2.6e | feeds 22-30 53.7 +1.1e | feeds 30-45 56.4 +5.1e | four 47.0 +6.0e | four <75 21.8 -2.3e | four 75-90 45.4 +4.9e | four 90+ 60.9 +3.2e | 2B all 48.5 +3.7e | SS all 57.2 +1.7e
+himself   2B himself 42.7 +3.7e | SS himself 44.7 -0.8e
+gone      2B<30 soft gone 71.5 -0.5e | 2B<30 hard gone 87.5 +1.6e | SS<30 soft gone 73.7 +0.7e | SS<30 hard gone 88.5 +1.6e
+goneall   2B gone 85.0 +1.6e | SS gone 86.3 +3.1e
+  man 4 real mean turn carried 0.46 fed 0.64 | both ways open 79 of 100, fed of those 37 | RO two of 100 outs: himself 76.9 fed 68.1
+  man 6 real mean turn carried 0.41 fed 0.62 | both ways open 74 of 100, fed of those 15 | RO two of 100 outs: himself 73.8 fed 49.1
+  man 4 near balls gone with both ways open 92 of 100; himself at belief -1.5, 0, 1.5: [np.float64(0.9), np.float64(42.7), np.float64(66.4)]
+  man 6 near balls gone with both ways open 87 of 100; himself at belief -1.5, 0, 1.5: [np.float64(0.7), np.float64(44.7), np.float64(51.7)]
+gone past two errors now and not before: [False, True]
+  bar shift 0.18
+  choice c4 -0.100 (0.030) left +0.1e; himself at -1.5 and 1.5: -9.5e +10.0e
+  choice c6 0.240 (1.589) left -0.6e; himself at -1.5 and 1.5: -11.0e -0.6e
+
+== choice 1 {'c4': np.float64(0.428), 'c6': np.float64(0.355), 'g': np.float64(0.896), 'b4': np.float64(-0.1), 'b6': np.float64(0.24), 'bar': np.float64(0.18)}
+race      2B <8 68.8 +0.4e | 2B 8-15 62.9 -0.9e | SS <8 67.1 -0.7e | SS 8-15 61.1 -0.1e | 2B 15-22 55.9 -0.6e | SS 15-22 54.6 +0.5e
+3.1       2B<30 soft 33.1 -2.3e | 2B<30 hard 62.0 +0.9e | SS<30 soft 29.4 -2.2e | SS<30 hard 61.8 +0.4e
+<22       2B <22 soft 39.9 -1.6e | 2B <22 hard 64.2 -1.0e | SS <22 soft 29.4 -2.4e | SS <22 hard 63.7 -0.1e
+3.2       2B 22-30 51.5 +0.3e | SS 22-30 54.6 +0.6e | 2B 30-45 51.4 +2.8e | SS 30-45 60.7 +2.5e | feeds 22-30 52.8 +0.6e | feeds 30-45 56.3 +5.1e | four 46.6 +5.4e | four <75 21.3 -2.8e | four 75-90 44.9 +4.4e | four 90+ 60.6 +3.0e | 2B all 47.8 +3.2e | SS all 56.7 +1.3e
+himself   2B himself 31.6 +0.1e | SS himself 45.7 -0.6e
+gone      2B<30 soft gone 61.7 -2.9e | 2B<30 hard gone 84.6 +0.2e | SS<30 soft gone 62.4 -1.8e | SS<30 hard gone 85.6 -0.1e
+goneall   2B gone 81.1 -0.4e | SS gone 82.2 +0.1e
+  man 4 real mean turn carried 0.46 fed 0.64 | both ways open 69 of 100, fed of those 51 | RO two of 100 outs: himself 81.5 fed 70.7
+  man 6 real mean turn carried 0.41 fed 0.62 | both ways open 60 of 100, fed of those 0 | RO two of 100 outs: himself 76.9 fed 42.9
+  man 4 near balls gone with both ways open 87 of 100; himself at belief -1.5, 0, 1.5: [np.float64(2.2), np.float64(41.5), np.float64(62.3)]
+  man 6 near balls gone with both ways open 76 of 100; himself at belief -1.5, 0, 1.5: [np.float64(2.4), np.float64(41.8), np.float64(45.7)]
+  race fit c4 0.384 (0.116) c6 0.340 (0.120) g 0.845 (0.164) misfit 1.2 trades c4-c6 0.33 c4-g -0.65 c6-g -0.50 slopes points per .1 s [[-4.1, 0.0, -0.7], [-3.9, 0.0, -1.1], [0.0, -4.2, -1.6], [0.0, -4.3, -1.1], [-1.6, 0.0, -2.7], [0.0, -1.9, -1.7]]
+race numbers moved {'c4': np.float64(-0.044), 'c6': np.float64(-0.015), 'g': np.float64(-0.051)}
+
+== race 2, the answer {'c4': np.float64(0.384), 'c6': np.float64(0.34), 'g': np.float64(0.845), 'b4': np.float64(-0.1), 'b6': np.float64(0.24), 'bar': np.float64(0.18)}
+race      2B <8 71.0 +0.7e | 2B 8-15 65.3 -0.3e | SS <8 68.6 -0.5e | SS 8-15 62.4 +0.1e | 2B 15-22 58.0 -0.0e | SS 15-22 55.7 +0.6e
+3.1       2B<30 soft 34.3 -2.0e | 2B<30 hard 64.0 +1.9e | SS<30 soft 30.8 -1.8e | SS<30 hard 62.8 +0.9e
+<22       2B <22 soft 41.5 -1.3e | 2B <22 hard 66.6 -0.2e | SS <22 soft 31.1 -2.1e | SS <22 hard 64.9 +0.2e
+3.2       2B 22-30 52.8 +0.7e | SS 22-30 55.4 +0.9e | 2B 30-45 51.5 +2.8e | SS 30-45 60.8 +2.6e | feeds 22-30 53.8 +1.1e | feeds 30-45 56.4 +5.1e | four 47.0 +6.0e | four <75 21.6 -2.5e | four 75-90 45.4 +4.9e | four 90+ 61.0 +3.3e | 2B all 48.6 +3.8e | SS all 57.1 +1.6e
+himself   2B himself 32.6 +0.4e | SS himself 44.7 -0.8e
+gone      2B<30 soft gone 62.4 -2.7e | 2B<30 hard gone 85.6 +0.7e | SS<30 soft gone 66.1 -1.0e | SS<30 hard gone 86.7 +0.5e
+goneall   2B gone 82.0 +0.1e | SS gone 83.6 +1.1e
+  man 4 real mean turn carried 0.43 fed 0.64 | both ways open 70 of 100, fed of those 48 | RO two of 100 outs: himself 84.2 fed 72.0
+  man 6 real mean turn carried 0.40 fed 0.62 | both ways open 60 of 100, fed of those 1 | RO two of 100 outs: himself 78.1 fed 44.6
+  man 4 near balls gone with both ways open 86 of 100; himself at belief -1.5, 0, 1.5: [np.float64(1.3), np.float64(41.7), np.float64(61.6)]
+  man 6 near balls gone with both ways open 75 of 100; himself at belief -1.5, 0, 1.5: [np.float64(2.1), np.float64(39.8), np.float64(44.9)]
+  choice c4 -0.110 (0.034) left +0.1e; himself at -1.5 and 1.5: -9.7e +9.8e
+  choice c6 0.275 (2.156) left -0.8e; himself at -1.5 and 1.5: -11.1e -0.8e
+  race fit c4 0.378 (0.109) c6 0.334 (0.120) g 0.850 (0.163) misfit 1.2 trades c4-c6 0.31 c4-g -0.63 c6-g -0.49 slopes points per .1 s [[-4.1, 0.0, -0.6], [-4.1, 0.0, -1.0], [0.0, -4.2, -1.4], [0.0, -4.2, -1.2], [-1.6, 0.0, -2.7], [0.0, -2.0, -1.7]]
+once more moves {'c4': np.float64(-0.006), 'c6': np.float64(-0.007), 'g': np.float64(0.005)}
+
+== once more (read only) {'c4': np.float64(0.378), 'c6': np.float64(0.334), 'g': np.float64(0.85), 'b4': np.float64(-0.11), 'b6': np.float64(0.275), 'bar': np.float64(0.18)}
+race      2B <8 71.0 +0.7e | 2B 8-15 65.4 -0.3e | SS <8 68.8 -0.5e | SS 8-15 62.7 +0.2e | 2B 15-22 57.9 -0.0e | SS 15-22 55.8 +0.7e
+3.1       2B<30 soft 34.4 -2.0e | 2B<30 hard 64.0 +1.8e | SS<30 soft 30.7 -1.8e | SS<30 hard 62.8 +0.9e
+<22       2B <22 soft 41.5 -1.3e | 2B <22 hard 66.6 -0.2e | SS <22 soft 31.2 -2.1e | SS <22 hard 65.0 +0.3e
+3.2       2B 22-30 52.7 +0.7e | SS 22-30 55.3 +0.8e | 2B 30-45 51.5 +2.8e | SS 30-45 60.7 +2.6e | feeds 22-30 53.7 +1.1e | feeds 30-45 56.3 +5.1e | four 47.0 +6.0e | four <75 21.5 -2.6e | four 75-90 45.4 +4.9e | four 90+ 61.0 +3.3e | 2B all 48.5 +3.8e | SS all 57.1 +1.6e
+himself   2B himself 32.4 +0.4e | SS himself 45.0 -0.8e
+gone      2B<30 soft gone 62.4 -2.7e | 2B<30 hard gone 85.4 +0.6e | SS<30 soft gone 65.7 -1.1e | SS<30 hard gone 86.6 +0.5e
+goneall   2B gone 81.9 +0.0e | SS gone 83.5 +1.0e
+  man 4 real mean turn carried 0.43 fed 0.64 | both ways open 70 of 100, fed of those 49 | RO two of 100 outs: himself 84.4 fed 72.0
+  man 6 real mean turn carried 0.40 fed 0.62 | both ways open 60 of 100, fed of those 0 | RO two of 100 outs: himself 78.2 fed 43.5
+  man 4 near balls gone with both ways open 86 of 100; himself at belief -1.5, 0, 1.5: [np.float64(1.5), np.float64(42.8), np.float64(61.6)]
+  man 6 near balls gone with both ways open 75 of 100; himself at belief -1.5, 0, 1.5: [np.float64(2.1), np.float64(40.6), np.float64(45.0)]
+
+a right model: all four rows of 3.1 within two errors 88 of 100 | share of each row's balls under 22 ft, ours and MLB: [('2B<30 soft', 64, 59), ('2B<30 hard', 67, 48), ('SS<30 soft', 58, 56), ('SS<30 hard', 59, 47)]

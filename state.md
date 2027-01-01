@@ -42595,15 +42595,15 @@ The cuts of A (launch -10 and 0; strips 18 degrees wide; sprint 26, 27, 28 ft/s)
 - **Told and got (mine): three of three.**
 - **Ruled.** (1) The measuring slot is free: **step 7b2f51 (report 719) is dispatched now** (714b). (2) Still running: the wild throw (718). (3) The pass rule is written after both.
 
-### 719. Step 7b2f51: the carrier's turn and the flip near second, pinned on race rows (measuring and paper only; no arm; NO VERDICT). **The fit isn't to be trusted, by the brief's own rule: the flip can't be pinned at all (`g` 2.00, error 2.07, at the edge of the search), and the race numbers move when the choice is refitted. The carrier's turn comes out quicker than today but not surely: second .45 s (error .12; today .66), short .35 (.12; today .46). The soft rows near the bag are mended on paper (39.5 and 34.4 for MLB's 42.8 and 39.0; 28.3 and 28.2 today), but second's hard row goes past two errors and the four's double plays go from 45.3 to 47.5 for MLB's 43.4. Part 4 was not started: the room ran out** (Jan 1, 2027; `claude/r24-07b2f51`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no unplayed seed; `tools/lib/audit/r24-07b2f51/`, `plan.md` pushed before any row was read)
+### 719. Step 7b2f51: the carrier's turn and the flip near second, pinned on race rows (measuring and paper only; no arm; NO VERDICT). **With the flip as one level (the architect's change, fitted after the rows were seen): second's turn .38 s (error .12; today .66), short's .34 (.12; today .46), the flip .85 (.16; today a floor of 1.07). Every race row fits. But by the plan's rules it still isn't to be trusted: the flip's error is over .15 s and two race numbers moved by .04 and .05 s when the choice was refitted (they settle the round after). Soft balls near the bag are only half mended (second 34.3 for MLB's 42.8, short 30.8 for 39.0; today 28.3 and 28.2), and the four's double plays go from 45.3 to 47.0 for 43.4. The brief's own line for the flip couldn't be pinned at all. Part 4 was not started** (Jan 1, 2027; `claude/r24-07b2f51`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no unplayed seed; `tools/lib/audit/r24-07b2f51/`, `plan.md` pushed before any row was read)
 
 **Proof first.** Balls in play a game: MLB 51.3, `t15` 51.4; low balls 21.9 and 21.9; ours counted as fouls 0. Checksums on c47 with the recorder loaded, all checks passed: levers off `7aa3cff8`, `t15` `76d687ef`. The paper at today's numbers gives `t15`'s played rows back within two counting errors on every row used (the widest: short under 75, paper 28.2, played 24.8, error 3.5).
 
 *First only, under two outs, ground balls. Brackets: MLB 2024 2025 2026, ours 631 to 634; then one error. \* past two errors.*
 
 **For you to rule on**
-1. **No build from this.** The stop rule trips twice: a race number moved by more than .03 s, and `g` is over its 1.10 s limit.
-2. **The brief's line can't pin `g`.** At 15 to 22 ft it weighs `g` between .32 and 0, so .1 s of `g` moves those rows by .5 of 100 or less; their errors are 3.7 and 6.4. I sent you this before any row was read; no answer had come when I fitted. Nothing says the flip is slow or quick.
+1. **No build yet, in either form.** The level form is much the better (misfit 1.2 on six race rows for 2.6, with as many numbers) and it settles, but it trips the stop rule and worsens the four's total. Part 2b has it; parts 2 and 3 below are the brief's line, as first reported.
+2. **The brief's line can't pin `g`; your level form nearly does** (error .16 s for the plan's .15). At 15 to 22 ft it weighs `g` between .32 and 0, so .1 s of `g` moves those rows by .5 of 100 or less; their errors are 3.7 and 6.4. I sent you this before any row was read; your answer reached me after the fit was reported, so the level form was written into `plan.md` and run on rows already seen.
 3. **The race rows near the bag can't be mended without the 30 to 45 ft feeds.** Those are +7 of 100 over and hold most of the surplus. As in 714: the near part alone makes the four's total worse.
 4. **New, cause not looked for: ours has about twice MLB's share of balls very near second.** Balls under 8 ft are 6.6 for every 100 at 30 to 45 ft in MLB and 12.8 in ours (165 of 2,515; 404 of 3,156); at 8 to 15 ft 16 and 25. Every number fitted on "under 30 ft" is fitted on a nearer mix than MLB's.
 
@@ -42640,7 +42640,7 @@ The cuts of A (launch -10 and 0; strips 18 degrees wide; sprint 26, 27, 28 ft/s)
 
 **The step is there: a feed from 15 to 22 ft takes second 1.27 s in the middle, one from 30 to 45 ft .85 s.** (The bands blur it: written places are 15 ft squares.)
 
-#### Part 2. The fit, in the plan's order
+#### Part 2. The fit, in the plan's order (the brief's line for `g`)
 | | second's turn | short's turn | `g` | belief, second; short | bar |
 |---|---|---|---|---|---|
 | today | .66 | .46 | floor 1.07 | 0; 0 | .094 |
@@ -42656,7 +42656,7 @@ The cuts of A (launch -10 and 0; strips 18 degrees wide; sprint 26, 27, 28 ft/s)
 - **Short's belief isn't pinned:** with the quicker feeds he takes it himself too seldom (43 to 47 of 100 for 48.1), and no belief brings it all the way. Belief acts only when both ways pass the bar, 61 of 100 near balls for short, 71 for second.
 - **The bar was refitted because the rule asked:** after the race fit, gone under 30 ft stood at 85.8 and 86.2 for 81.9 and 82.1 (2.0 and 3.0 errors over; today .6 and 1.2). In the answer it is 85.7 and 86.4 again: the new `g` undid it. *Moved for second's and short's near balls only; in the game the key also moves third.*
 
-#### Part 3. The test: two of 100 chances, paper
+#### Part 3. The test: two of 100 chances, paper (the brief's line)
 | row | MLB | today | race first | the answer |
 |---|---|---|---|---|
 | second inside 30 ft, under 75 | 42.8 (3.3) | 28.3 (-3.4 errors) | 37.8 (-1.2) | 39.5 (-.8) |
@@ -42675,6 +42675,35 @@ The cuts of A (launch -10 and 0; strips 18 degrees wide; sprint 26, 27, 28 ft/s)
 - **Only part of this is a test:** 56 to 59 of 100 of MLB's soft balls in these rows, and 47 to 48 of its hard ones, lie under 22 ft, so they are the pinned balls counted another way.
 - **By chance alone a right model has all four rows within two errors 89 times in 100** (the answer's chances taken as the truth for both sides, balls drawn at each side's counts by year and season, errors by the same rule, 4,000 times). The answer has three of four.
 
+#### Part 2b. The architect's change: the flip as one level, `g` s to let go at any distance under 22 ft (*after rows were seen*)
+| | second's turn | short's turn | `g` | belief, second; short | bar |
+|---|---|---|---|---|---|
+| race first | .428 (.126) | .355 (.110) | .896 (.244) | 0; 0 | as today |
+| then the choice | held | held | held | -.10 (.03); +.24 (1.6) | +.18 |
+| **race again (the answer)** | **.384 (.116)** | **.340 (.120)** | **.845 (.164)** | held | held |
+| once more, read only | .378 (.109) | .334 (.120) | .850 (.163) | -.11; +.28 | held |
+
+- **Moves when the choice is refitted:** second's turn -.044, short's -.015, `g` -.051; the round after, all under .01. **Two are past .03 s, so by the rule it isn't trusted;** most of the move came with the bar.
+- **Neither turn is on the floor.** Real mean seconds after the bag .43 and .40 (today .66 and .49). `g` is inside its limits but **"not pinned" by the plan's .15 s**, narrowly. Trades: second's turn with `g` -.65, short's with `g` -.50, the two turns +.33.
+- **Against today:** second 2.4 errors quicker, short 1.0, the flip 1.4. Only second's is past two.
+
+| two of 100 chances, paper | MLB | today | the answer |
+|---|---|---|---|
+| race rows: second under 8; 8 to 15; 15 to 22 | 65.9; 66.7; 58.1 | 57.3; 51.8; 48.7 | 71.0; 65.3; 58.0 (all within .7 errors) |
+| short, the same | 72.3; 61.7; 51.7 | 61.6; 56.2; 51.7 | 68.6; 62.4; 55.7 (all within .6) |
+| **the step at 22 ft:** second 15 to 22, then 22 to 30 | 58.1, 50.2 | 48.7, 47.3 | 58.0, 52.8 (+.7): **falls as MLB's does** |
+| short, the same | 51.7, 53.1 | 51.7, 52.5 | 55.7, 55.4 (+.9) |
+| **second inside 30 ft:** under 75; 75 up | 42.8; 60.1 | 28.3; 53.9 | 34.3 (-1.99 errors); 64.0 (+1.9) |
+| **short:** under 75; 75 up | 39.0; 60.8 | 28.2; 58.2 | 30.8 (-1.8); 62.8 (+.9) |
+| feeds 22 to 30; 30 to 45 | 51.6; 49.7 | 49.8; 56.1 | 53.8 (+1.1); 56.4 (+5.1) |
+| **the four**; under 75; 75 to 90; 90 up | 43.4; 24.2; 40.3; 56.3 | 45.3; 20.8; 43.4; 59.0 | 47.0 (+6.0); 21.6; 45.4; 61.0 |
+| *read only: himself of 100 gone, second; short* | 31.3; 48.1 | 31.7; 48.3 | 32.6; 44.7 (-.8) |
+| *read only: two of 100 outs, himself: second; short* | 83 | 60.5; 65.7 | 84.2; 78.1 |
+
+- **All four rows of 3.1 are within two errors, but to the letter only** (one at 1.99, two more at 1.8 and 1.9), and both soft rows are low and both hard rows high. A right model passes 88 times in 100, and would not sit at the edge three times.
+- **The bar costs the soft rows.** Gone under 30 ft for short went to 86.3 for 82.1 (3.1 errors), so the rule raised the bar by .18 for both men; second's soft balls then go too seldom (62.4 for 73.4, 2.7 errors). Before it they stood at 36.1 and 32.2.
+- **How much of "himself" the belief can move** (from -1.5 to +1.5 s): second 1 to 62 of 100 gone, short 2 to 45. Both ways are open on 86 and 75 of 100 near balls gone. **So for second the belief sets it; for short the race sets the ceiling (45 for MLB's 48), and the belief's number isn't pinned.**
+
 #### What cancels
 - Near shortfall against 30 to 45 ft surplus: today -10 and -5 against +7 and +6. Filling the first uncovers the second.
 - By speed near the bag: after the fit soft is still 3 to 5 low and hard 3 to 5 high. **One turn for all speeds can't hold both.**
@@ -42683,10 +42712,10 @@ The cuts of A (launch -10 and 0; strips 18 degrees wide; sprint 26, 27, 28 ft/s)
 **What I think is needed (not fitted):** the 30 to 45 ft feeds and the near bag in one build or none; a pin for the flip where it acts (under 15 ft, on balls that can only be fed), or a measured time for it; and the mix of balls near the bag put right first.
 
 #### Told and got
-- **The architect's five.** (1) Turns under .45 and .30: **wrong** (.48 and .40; .45 and .35 before the choice). (2) All four rows within two errors, 2 in 5: **didn't happen** (second's hard row +2.5). (3) Race numbers move by less than .03 s: **wrong.** (4), (5): **not read.**
+- **The architect's five.** (1) Turns under .45 and .30: **wrong** (line .48 and .40; level .38 and .34: second yes, short no). (2) All four rows within two errors, 2 in 5: **didn't happen** with the line (second's hard row +2.5); with the level, to the letter only (1.99). (3) Race numbers move by less than .03 s: **wrong** in both forms. (4), (5): **not read.**
 - **Mine, seven: two right, four wrong, one not read.** (1) Second under .35 and short under .30: wrong. (2) A turn on the floor: wrong. (3) `g`'s error over .15 s: right. (4) He takes it himself too often and both beliefs come out under 0: wrong (true of second at first; short the other way). (5) A soft row stays past two errors: wrong. (6) The four go further over: right. (7) Lefties: not read.
 
 #### Chosen by me (Claude's defaults), or after rows were seen
-- **Before:** six race rows fitted together; the search's limits; the bar's trigger (past two errors now, not before); `g` keeping the code's general least of .3 s; the method of the 89. **After rows were seen:** nothing was fitted or changed. The look at how many balls lie near the bag (for you, 4) came from part 1's counts.
+- **Before:** six race rows fitted together; the search's limits; the bar's trigger (past two errors now, not before); `g` keeping the code's general least of .3 s; the method of the 89. **After rows were seen:** the whole level form (part 2b), the architect's change, in `plan.md` before it was run. My told lines are scored on the line, and read the same on the level. The look at how many balls lie near the bag (for you, 4) came from part 1's counts.
 - **A slip:** I printed nearly the whole of part 1's table to my own screen, not only the rows the brief names. It is counts only, but it cost the room part 4 needed.
 - **Not done:** part 4 (a, b, c); which half does the work, the quicker turns or the line in place of the step. Both in `HANDOFF.md`. The repository's own tests weren't run (nothing in the game changed).
