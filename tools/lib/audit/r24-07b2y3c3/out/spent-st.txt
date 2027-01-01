@@ -1,0 +1,10 @@
+the steal's 30 rows (631, 632, 633, 634)
+PROOF, balls in play a game, no fouls (/root/w/r727): MLB 51.28 | y5 51.19 (9725 games) | joined2 51.08 (9723 games) | joined2n 51.24 (9725 games)
+y5: games by file [(2432, 2432), (2430, 2430), (2433, 2433), (2430, 2430)]; tries without a game [0, 0, 0, 0] of 14618
+joined2: games by file [(2431, 2431), (2430, 2430), (2432, 2432), (2430, 2430)]; tries without a game [0, 0, 0, 0] of 14651
+joined2n: games by file [(2432, 2432), (2431, 2431), (2432, 2432), (2430, 2430)]; tries without a game [0, 0, 0, 0] of 14524
+  y5 against joined at two decimals (733's way): 0 of 30 rows past two errors, 0 past three; root mean square 0.65
+  y5 against joined: 0 of 30 rows past two errors, 0 past three; root mean square 0.66
+  the null pair, joined against joinedn: 1 of 30 rows past two errors, 0 past three; root mean square 0.84
+     tries 90                                     MLB 4.93 | 4.79 against 4.29 | +2.7 errors, toward
+  y5 against joinedn: 0 of 30 rows past two errors, 0 past three; root mean square 0.89

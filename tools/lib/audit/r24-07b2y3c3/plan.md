@@ -26,3 +26,6 @@ Once for each recorder a reader needs, as 735 did; no season twice with one reco
 
 ## Added before any fresh season was played (the architect's message, Jan 1, 2027)
 One more row, read and NOT gated; nothing in the rule changes and nothing more is played: games won by the home club of 100, and runs a game home less visitors, each of the four arms, errors by season (`home741.py`, from the `hit` plays). The reason: the code has no home part, yet `joined` read 51.0 (.5) on 631 to 634.
+
+## The spent proof (added after it, before any fresh season)
+On 631 to 634 740's printed rows come back: every one of the sixteen, the inputs, the new word (314 for 284, 617 for 570), runs; the 75: 2 with own throws (3 as read), null pair 3; the 30: 0, null pair 1 (`out/spent-*.txt`). On fair catches only the five drop rows give no different verdict there. The seven checksums are in `out/sums.txt`.
