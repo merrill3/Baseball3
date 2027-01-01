@@ -1,0 +1,8 @@
+the ground ball's 75 rows (691, 692, 693, 694)
+PROOF, balls in play a game, no fouls (/root/w/s31): MLB 51.28 | y3 51.03 (9723 games) | joined 50.83 (9725 games) | joinedn 50.97 (9725 games)
+  the five words, as read and alike: y3 0.28/0.21 1.08/0.84 0.78/0.37 1.07/0.74 1.52/0.57; joined 0.24/0.24 0.80/0.80 0.42/0.42 0.68/0.68 0.68/0.68; joinedn 0.33/0.33 0.79/0.79 0.44/0.44 0.77/0.77 0.68/0.68
+  as read, y3 against joined: 4 of 75 rows past two errors, 3 past three; root mean square 1.44
+  y3 against joined at two decimals (733's way): 1 of 75 rows past two errors, 0 past three; root mean square 0.76
+  y3 against joined: 0 of 75 rows past two errors, 0 past three; root mean square 0.76
+  the null pair, joined against joinedn: 0 of 75 rows past two errors, 0 past three; root mean square 0.69
+  y3 against joinedn: 1 of 75 rows past two errors, 0 past three; root mean square 0.88

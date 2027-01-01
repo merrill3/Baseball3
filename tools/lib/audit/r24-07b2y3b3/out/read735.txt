@@ -1,0 +1,84 @@
+proof, balls in play a game: MLB 51.27; y3 51.03; joined 50.83; joinedn 50.97; y3n 50.97
+
+1. THE NINE JUDGED ROWS, of 1,000 hits
+  misplay, outs 0                        MLB   5.2 (0.52) of 30779 | y3   5.4 (0.37) [5.5 6.1 4.9 4.9] of 38157, 205 errors | +0.22 errors
+  misplay, outs 1                        MLB   7.1 (0.49) of 29579 | y3   5.4 (0.38) [5.3 5.0 5.2 6.3] of 36846, 200 errors | -2.64 errors
+  misplay, outs 2                        MLB   6.2 (0.50) of 27259 | y3   6.3 (0.45) [6.6 7.0 5.0 6.4] of 36147, 226 errors | +0.02 errors
+  infield hit, outs 0                    MLB  33.1 (2.83) of 3985 | y3  42.6 (3.96) [46.3 39.1 51.0 33.1] of 4620, 197 errors | +1.95 errors
+  infield hit, outs 1                    MLB  44.6 (3.38) of 3741 | y3  47.0 (3.16) [52.4 49.6 42.6 42.9] of 4493, 211 errors | +0.50 errors
+  infield hit, outs 2                    MLB  52.2 (3.63) of 3755 | y3  49.9 (3.61) [54.4 49.0 39.9 55.9] of 4070, 203 errors | -0.45 errors
+  outfielders, LF                        MLB   9.2 (0.56) of 29633 | y3   9.0 (0.48) [8.3 9.9 9.0 8.6] of 38417, 344 errors | -0.40 errors
+  outfielders, CF                        MLB   9.3 (0.58) of 27527 | y3   8.5 (0.48) [9.2 8.4 7.2 9.1] of 36085, 305 errors | -1.13 errors
+  outfielders, RF                        MLB   9.8 (0.72) of 30457 | y3   8.5 (0.48) [8.9 9.1 7.6 8.6] of 36648, 313 errors | -1.51 errors
+  past two errors: 1 of 9; past three: 0
+
+2. THE INPUTS READ BACK: 730's 17
+  misplay, nobody on                     MLB   4.1 (0.29) of 48155 | y3   3.8 (0.25) [3.7 4.1 3.8 3.8] of 62576, 240 errors | -0.78 errors
+  misplay, somebody on                   MLB   8.6 (0.75) of 39462 | y3   8.0 (0.50) [8.5 8.6 6.6 8.5] of 48574, 391 errors | -0.66 errors
+  throw, somebody on, outs 0             MLB   4.6 (0.69) of 9593 | y3   4.2 (0.61) [4.2 4.1 4.3 4.4] of 11328, 48 errors | -0.38 errors
+  throw, somebody on, outs 1             MLB   5.5 (0.62) of 14485 | y3   5.2 (0.55) [4.3 6.1 4.7 5.6] of 16962, 88 errors | -0.41 errors
+  throw, somebody on, outs 2             MLB   8.5 (1.11) of 15384 | y3   9.6 (0.69) [10.1 9.6 9.8 9.0] of 20284, 195 errors | +0.84 errors
+  outfield, all kinds                    MLB   9.5 (0.33) of 87617 | y3   8.7 (0.28) [8.8 9.2 7.9 8.8] of 111150, 962 errors | -1.91 errors
+  outfield, hit of 1                     MLB  10.0 (0.39) of 64452 | y3   9.2 (0.36) [9.7 9.6 8.1 9.4] of 81879, 755 errors | -1.53 errors
+  outfield, hit of 2                     MLB   8.4 (1.01) of 21190 | y3   7.6 (0.53) [6.5 8.6 8.0 7.2] of 26993, 204 errors | -0.74 errors
+  outfield, hit of 3                     MLB   2.5 (1.32) of 1975 | y3   1.3 (0.84) [1.6 0.0 0.0 3.5] of 2278, 3 errors | -0.78 errors
+  infield hit, P                         MLB  75.3 (6.69) of 1554 | y3  73.4 (5.87) [65.1 75.4 71.4 82.2] of 1975, 145 errors | -0.21 errors
+  infield hit, C                         MLB 155.3 (55.26) of 103 | y3 181.8 (41.53) [266.7 104.2 250.0 127.7] of 176, 32 errors | +0.38 errors
+  infield hit, 1B                        MLB  21.9 (5.59) of 1004 | y3  20.6 (5.39) [32.6 26.2 15.1 8.6] of 875, 18 errors | -0.17 errors
+  infield hit, 2B                        MLB  36.4 (4.04) of 2145 | y3  43.7 (4.27) [54.5 39.5 40.3 39.6] of 2289, 100 errors | +1.25 errors
+  infield hit, 3B                        MLB  40.1 (3.26) of 3614 | y3  37.7 (3.03) [39.4 44.6 32.7 34.1] of 3948, 149 errors | -0.53 errors
+  infield hit, SS                        MLB  38.2 (3.47) of 3061 | y3  42.6 (3.23) [47.0 38.1 44.8 40.2] of 3920, 167 errors | +0.92 errors
+  infield hit, nobody on                 MLB  31.4 (2.12) of 6754 | y3  34.2 (2.15) [40.0 34.8 30.6 31.2] of 8131, 278 errors | +0.93 errors
+  infield hit, somebody on               MLB  59.9 (4.07) of 4727 | y3  65.9 (3.49) [67.5 63.7 69.1 63.4] of 5052, 333 errors | +1.13 errors
+ the two new words (tossOn, missBall), every row 733 marks INPUT
+  throw, single, first only              MLB   2.6 (0.67) of 13165 | y3   3.1 (0.42) [3.2 2.5 3.0 3.7] of 17267, 53 errors | +0.62 errors
+  throw, single, second taken            MLB  13.7 (1.28) of 12288 | y3  14.6 (0.98) [15.8 15.7 13.4 13.3] of 15085, 220 errors | +0.57 errors
+  throw, single, third, second empty     MLB   2.9 (0.88) of 3767 | y3   2.4 (0.94) [0.0 3.9 4.0 2.0] of 4122, 10 errors | -0.38 errors
+  misplay, ground                        MLB   5.4 (0.88) of 31064 | y3   4.6 (0.32) [4.9 4.7 4.1 4.6] of 45734, 210 errors | -0.87 errors
+  misplay, line                          MLB   6.5 (0.37) of 47609 | y3   6.5 (0.33) [6.5 7.2 5.6 6.7] of 58366, 380 errors | -0.00 errors
+  misplay, fly                           MLB   6.9 (0.94) of 8944 | y3   5.8 (0.91) [6.2 5.0 5.7 6.5] of 7050, 41 errors | -0.85 errors
+  misplay, hit of 1, ground              MLB   5.4 (0.78) of 27036 | y3   4.7 (0.34) [5.1 4.9 4.1 4.7] of 40378, 189 errors | -0.80 errors
+  misplay, hit of 1, line                MLB   7.2 (0.52) of 32339 | y3   6.9 (0.45) [7.0 7.4 5.6 7.5] of 37783, 259 errors | -0.51 errors
+  misplay, hit of 1, fly                 MLB   7.9 (1.24) of 5077 | y3   6.5 (1.31) [9.4 3.3 6.3 6.6] of 3718, 24 errors | -0.79 errors
+  misplay, hit of 2, ground              MLB   6.1 (2.02) of 3769 | y3   4.1 (0.90) [3.8 3.9 4.7 4.1] of 5086, 21 errors | -0.89 errors
+  misplay, hit of 2, line                MLB   5.4 (0.73) of 14154 | y3   6.3 (0.57) [5.9 7.4 6.3 5.5] of 18954, 119 errors | +0.98 errors
+  misplay, hit of 2, fly                 MLB   6.4 (1.40) of 3267 | y3   5.4 (1.35) [2.8 7.5 5.6 5.6] of 2953, 16 errors | -0.52 errors
+  past two errors: 0 of 29; past three: 0
+
+3. READ, NOT GATED
+  throw, double, first only              MLB   5.7 (1.18) of 4036 | y3   3.6 (1.03) [3.2 4.8 5.4 0.8] of 5018, 18 errors | -1.35 errors
+  throw, double, second taken            MLB   2.9 (0.83) of 4177 | y3   4.5 (1.13) [2.4 4.7 3.3 7.5] of 4932, 22 errors | +1.14 errors
+  throw, double, third, second empty     MLB   4.3 (2.30) of 1163 | y3   6.1 (2.16) [6.2 0.0 8.9 9.1] of 1308, 8 errors | +0.58 errors
+  outfield, all kinds, ball ground       MLB   8.9 (0.84) of 31064 | y3   8.1 (0.49) [8.8 8.9 6.7 8.1] of 45734, 372 errors | -0.80 errors
+  outfield, all kinds, ball line         MLB   9.4 (0.44) of 47609 | y3   9.1 (0.39) [8.8 9.5 8.9 9.2] of 58366, 532 errors | -0.53 errors
+  outfield, all kinds, ball fly          MLB  11.3 (1.14) of 8655 | y3   8.2 (1.08) [7.9 8.3 7.4 9.4] of 7042, 58 errors | -1.97 errors
+  infield throw, first only              MLB  56.0 (11.48) of 1894 | y3  70.0 (5.26) [61.2 68.1 77.9 73.6] of 2357, 165 errors | +1.11 errors
+  infield throw, second taken            MLB  68.1 (5.29) of 2263 | y3  66.4 (5.42) [74.8 62.5 73.1 54.4] of 2110, 140 errors | -0.22 errors
+  infield throw, third, second empty     MLB  40.4 (8.24) of 570 | y3  47.9 (10.89) [65.4 50.6 15.4 55.6] of 585, 28 errors | +0.55 errors
+  misplay                MLB    180 a league-season x 1.38 (0.04) bases beyond the same hit,  54 runs; batter past the hit 78 of 100; lead runner home 77 of 100
+  misplay                y3     158 a league-season x 1.41 (0.03) bases beyond the same hit,  48 runs; batter past the hit 80 of 100; lead runner home 76 of 100
+  outfield throw         MLB     96 a league-season x 1.79 (0.05) bases beyond the same hit,  38 runs; batter past the hit 88 of 100; lead runner home 92 of 100
+  outfield throw         y3      83 a league-season x 1.78 (0.05) bases beyond the same hit,  32 runs; batter past the hit 90 of 100; lead runner home 91 of 100
+  infield throw, ground  MLB    165 a league-season x 1.34 (0.03) bases beyond the same hit,  51 runs; batter past the hit 67 of 100; lead runner home 65 of 100
+  infield throw, ground  y3     153 a league-season x 1.29 (0.02) bases beyond the same hit,  45 runs; batter past the hit 66 of 100; lead runner home 50 of 100
+  outfielders            MLB    282 a league-season x 1.53 (0.03) bases beyond the same hit,  94 runs; batter past the hit 81 of 100; lead runner home 84 of 100
+  outfielders            y3     240 a league-season x 1.54 (0.03) bases beyond the same hit,  80 runs; batter past the hit 83 of 100; lead runner home 83 of 100
+  outfielders            joined 619 a league-season x 1.34 (0.01) bases beyond the same hit, 173 runs; batter past the hit 100 of 100; lead runner home 79 of 100
+  everyone               MLB    503 a league-season x 1.48 (0.02) bases beyond the same hit, 169 runs; batter past the hit 77 of 100; lead runner home 79 of 100
+  everyone               y3     393 a league-season x 1.44 (0.02) bases beyond the same hit, 125 runs; batter past the hit 77 of 100; lead runner home 73 of 100
+  everyone               joined 619 a league-season x 1.34 (0.01) bases beyond the same hit, 173 runs; batter past the hit 100 of 100; lead runner home 79 of 100
+
+4. A TEAM-GAME (errors: on balls in play, plays with one)
+  MLB: errors 0.398, reached on error 0.216
+  runs             y3 4.280 [4.445 4.325 4.201 4.147]; joined 4.236 [4.407 4.183 4.191 4.163]; joinedn 4.307 [4.486 4.331 4.247 4.166]; y3n 4.296 [4.443 4.318 4.258 4.162]
+       with the lever less without: +0.016 (0.023) [-0.002 +0.065 +0.011 -0.009]; y3 less joined +0.044 [+0.038 +0.142 +0.010 -0.016]; null pairs -0.071, -0.016
+  hits             y3 7.936 [8.091 7.995 7.900 7.759]; joined 7.875 [8.029 7.890 7.818 7.762]; joinedn 7.956 [8.117 7.993 7.898 7.819]; y3n 7.932 [8.061 7.980 7.910 7.776]
+       with the lever less without: +0.018 (0.021) [+0.003 +0.046 +0.047 -0.022]; y3 less joined +0.061 [+0.062 +0.105 +0.082 -0.002]; null pairs -0.082, +0.004
+  h2               y3 1.394 [1.408 1.400 1.396 1.371]; joined 1.378 [1.403 1.359 1.393 1.356]; joinedn 1.403 [1.440 1.410 1.406 1.356]; y3n 1.397 [1.443 1.374 1.407 1.363]
+       with the lever less without: +0.005 (0.010) [+0.004 +0.002 +0.002 +0.011]; y3 less joined +0.016 [+0.005 +0.041 +0.003 +0.015]; null pairs -0.026, -0.003
+  earned share     y3 0.929 [0.925 0.931 0.929 0.929]; joined 0.924 [0.927 0.929 0.918 0.921]; joinedn 0.925 [0.925 0.924 0.923 0.927]; y3n 0.927 [0.925 0.926 0.929 0.927]
+       with the lever less without: +0.003 (0.001) [-0.001 +0.002 +0.008 +0.004]; y3 less joined +0.005 [-0.002 +0.001 +0.011 +0.008]; null pairs -0.001, +0.002
+  errors           y3 0.314 [0.323 0.323 0.312 0.299]; joined 0.362 [0.371 0.350 0.370 0.355]; joinedn 0.373 [0.380 0.369 0.376 0.366]; y3n 0.329 [0.334 0.335 0.334 0.312]
+       with the lever less without: -0.045 (0.005) [-0.047 -0.030 -0.050 -0.055]; y3 less joined -0.047 [-0.048 -0.027 -0.059 -0.056]; null pairs -0.011, -0.015
+  reached on error y3 0.180 [0.185 0.184 0.178 0.173]; joined 0.182 [0.187 0.179 0.185 0.177]; joinedn 0.184 [0.190 0.176 0.189 0.181]; y3n 0.184 [0.187 0.191 0.192 0.168]
+       with the lever less without: -0.001 (0.002) [-0.002 +0.010 -0.002 -0.008]; y3 less joined -0.002 [-0.002 +0.005 -0.007 -0.004]; null pairs -0.002, -0.005
