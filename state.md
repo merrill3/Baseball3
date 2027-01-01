@@ -43897,3 +43897,81 @@ MLB also writes .117 a game as a fielder's choice though an error lost the out; 
 - **What cancels:** the soft grounders' surplus to pull against the hard ones' shortage, inside every all-speeds count of direction (692's own rows were by speed, so its verdict stands; the chop's surplus of hits at short, 725a, may be part of this); the law's average; infield hits by side.
 - **Told and got (mine): two of five.** Wrong that ours would show the rise with tilt (there is no tilt), that 610's tie is under half (among fair balls ours is as strong; half only with fouls in), and that hitters are spread under four fifths (.93).
 - **Ruled:** (1) **The last try on direction is not planned from this.** A build now would be a guess at the soft side (R3), and a turn of every ball to pull would mend the hard grounder and the air and break the liner and the soft grounder. (2) **One measuring step of our own on the new miss, step 7b2g4b (report 731):** MLB's own tracked swings put through our steer rule, by exit speed. If the rule gives MLB's shape from MLB's swings, the fault is in which swings make our soft and hard grounders; if not, the rule, term by term. (3) If 731 names no cause, it goes outside (the owner's rule), after the questions already owed. (4) A hitter's own tilt: not a rating now; to R2.5's list with the split-ratings table (it spreads direction between hitters, .93 of MLB's today, and MLB measures it on every swing). *Claude's defaults.*
+
+### 731. Step 7b2g4b: why our soft grounders are pulled too much and our hard ones too little. **Two different faults. Soft (under 75 mph): the steer rule's, all of it; MLB's own swings through our rule come out 4.3 and 4.1 degrees too far to pull at the middle ball, as ours do (4.1, 4.3). It sits under 65 mph: a weak fair ball in MLB hardly follows the bat, and ours is still sent to pull. Hard (95 up): mostly the swings'; the rule gives MLB's middle from MLB's swings (1.01 and 1.03 times), and our swings carry 3.3 of the 4.4 degrees short (right) and 3.3 of 3.6 (left).** Measuring only, NO VERDICT (Jan 1, 2027; branch `claude/r24-07b2g4b`; nothing in `js/` or `tools/tests`; `tools/lib/audit/r24-07b2g4b/`; plan pushed before any row)
+- **Shown first:** `7aa3cff8` (off) and `6f906e00` (`joined`), "all checks passed", in the repository and on the recorder copy. **Balls in play a game** 51.3, 50.8, 51.4, 51.2 (seasons 631 to 634) beside MLB's 50.7, 50.9, 50.7. The four seasons were played again: 728's rows lack the rule's branch. Errors in brackets: the larger of the count's and the years' or seasons'.
+- **The bench is the engine's own `steer`**, handed out by the copy, with `joined`'s numbers. It reads the bat's direction, feet inside, the turn (launch less attack), launch, exit speed, side, how much of its best speed the ball lost, the hitter's Swing Path pull and his scatter. MLB gives all but the last two (set to 0 and to average). **The rule doesn't read depth, nor bat speed but through the lost speed.**
+- **Proof:** our own swings through it give our own aim back within .3 degrees (95 up, every mark). Against where the balls were fielded: within .4 at the middle, 1.2 at every mark. *One mark, the left-handers' hard 10th, is over the 1 I set (1.2), the right-handers' is at it:* that is the flight's part (launch 5 to 10), which the bench leaves out. With path and scatter unknown, as for MLB: 1.8 at most (hard 10th), .6 at the middle. My first run of check (a) failed on soft balls because my reader dropped balls beaten down behind the plate; mended, off the bat with fouls in it agrees within .4 at the middle, 1.9 at the far end.
+
+**1. The shape by 10 mph** (launch under 10, degrees to pull, tracked places; 10th, 25th, 50th, 75th, 90th)
+
+| | MLB, right | Ours less MLB | MLB, left | Ours less MLB |
+|---|---|---|---|---|
+| Under 55 | -33.7 -20.2 1.3 21.9 34.2 | +10.7 +14.8 **+14.5** +9.0 +5.6 | -33.7 -20.4 2.3 22.7 34.2 | +11.4 +16.6 **+14.8** +8.7 +5.5 |
+| 55 to 65 | -25.7 -7.1 13.6 29.3 38.5 | +8.6 +9.8 **+6.9** +3.7 +1.4 | -25.0 -6.7 13.9 28.7 38.0 | +7.4 +8.2 **+7.6** +5.3 +2.5 |
+| 65 to 75 | -17.5 .0 18.9 31.5 39.3 | +2.1 +2.7 +.7 +.4 +.1 | -16.3 3.5 19.8 32.3 39.9 | +3.0 +1.5 +1.9 +1.0 +.4 |
+| 75 to 85 | -12.8 5.2 **22.1** 33.9 40.2 | -2.9 -3.1 -3.2 -3.1 -1.4 | -12.8 7.4 **22.5** 34.2 40.7 | -2.4 -4.8 -2.3 -1.6 -.9 |
+| 85 to 95 | -15.2 2.4 19.9 32.3 39.5 | -2.4 -2.7 -2.9 -2.9 -1.9 | -16.8 2.0 19.4 32.5 39.5 | +.4 -.6 -.4 -1.2 -.5 |
+| 95 to 105 | -20.3 -2.4 16.0 28.3 37.8 | +.6 -1.3 -2.8 -2.3 -2.4 | -16.4 .1 17.5 30.2 37.9 | -2.0 -1.7 -2.6 -2.3 -.7 |
+| 105 up | -16.6 -1.6 15.1 26.1 36.1 | -2.4 -3.9 **-6.2** -4.7 -4.3 | -11.2 2.0 16.8 28.0 36.7 | -4.8 -4.3 **-4.6** -3.4 -2.3 |
+
+- Middle-ball errors: under 55 1.4, 55 to 65 .5 and 1.2, the rest .3 to .7. **MLB rises from 1 to 22 and falls to 15; ours starts at 16 to 17, tops out at 20 to 22 between 55 and 75, then falls.** The soft miss is a fault of balls under 65 mph (10 of 100 low balls for right-handers, 9 for left), not of all soft ones.
+- 🚩 **728's left-handed row leaned on the written mark:** on tracked places the hard middle ball is 3.2 short, not 6.3; 75 to 95 is 1.2 short, not 4.8; under 75 is 4.4 over, not 1.6. So the soft side is as large for both hands. (Infielders' balls are 73 % of low balls; 51 % of all sit on their own tracked place, 22 % on a like ball's.)
+- **By launch, ours less MLB at the middle** (right; left), under 75 | 75 to 95 | 95 up: under -20 +3.8; +3.9 | -3.4; -1.3 | **-7.7**; -3.7. -20 to -10 +2.5; +3.6 | -1.4; -.4 | -1.7; -2.2. -10 to 0 +4.1; +4.8 | -3.1; -1.5 | -4.1; -3.4. 0 to 10 +5.6; +5.0 | -5.2; -2.7 | -3.5; -3.2 (errors .3 to 1.1). The soft miss is there at every launch; the hard one too.
+
+**2. MLB's swings through our rule** (MLB's balls with bat tracking, 94 %). The split is exact at every mark: ours less MLB = the rule's (bench less real) + the swings' (ours less bench)
+
+| | The rule's, 10 25 50 75 90 | The swings', same | Whole, middle ball |
+|---|---|---|---|
+| Right, under 75 | +6.5 +6.9 **+4.3** +2.7 +1.4 | .0 -.2 -.2 -.3 -.2 | +4.1 (.4) |
+| Right, 75 to 95 | -2.5 -1.6 -1.4 -1.4 -.7 | -.6 -1.6 **-1.6** -1.6 -1.0 | -3.1 (.3) |
+| Right, 95 up | -.3 -.7 -1.0 .0 -.4 | -1.6 -2.4 **-3.3** -3.1 -2.5 | -4.4 (.2) |
+| Left, under 75 | +5.6 +5.3 **+4.1** +2.9 +1.4 | +.7 +.6 +.2 .0 .0 | +4.3 (.4) |
+| Left, 75 to 95 | -1.8 -1.9 -.3 -.7 -.3 | +.4 -.5 **-1.1** -.8 -.4 | -1.4 (.2) |
+| Left, 95 up | -1.5 -.8 -.3 -.6 +.2 | -2.8 -2.7 **-3.3** -2.4 -1.5 | -3.6 (.2) |
+
+- The rule's miss by band, middle ball: under 55 +11.4, +11.8; 55 to 65 +4.9, +5.3; 65 to 75 +2.4, +2.7; then -1.5 to +.1.
+- *Of 1,000, within 10 degrees of center, MLB, bench, ours:* 95 up 246 **249** 285 and 229 **235** 265; 75 to 95 188 205 223 and 183 194 206; under 75 208 203 205 and 201 195 192. *Past 30, 95 up:* 252 **253** 206 and 275 **270** 233. *Pulled past 20, under 75:* 422 488 483 and 440 511 513.
+- **Savant's reading error doesn't make this:** drawn on our own swings it moves the bench .4 at most at the middle; twice as much, under 65 mph, moves it -.9.
+- 🚩 *Balls without bat tracking (3 % of soft, 8 % of hard) go less to pull:* 5.6 for 16.4 and 9.3 for 17.7 at 95 up. So against all MLB balls the hard miss is 3.8 and 3.2, not 4.4 and 3.6, and the swings' share there leans on that.
+
+*Terms turned, one at a time: what each moves at the middle ball (right under 75, 75 to 95, 95 up; left the same)*
+
+| Term | Middle ball | Root mean miss, all marks (2.8 as it is) |
+|---|---|---|
+| Ball-by-bat slope to MLB's (1.24) | +1.0 +.1 +.1; +1.0 +.2 +.1 | 3.8 (low balls' 1.03: 4.0) |
+| Topped balls' constant off | -1.6 +.1 +4.4; -1.9 +.2 +4.9 | 4.7 |
+| The same, by each ball's own tilt | -.0 -.1 +.1; -.1 +.2 +.3 | 2.8 |
+| Scatter off | -.8 -.4 -.3; -1.4 -.6 -.3 | 2.4 |
+| Scatter's growth with lost speed off; with the turn off | +.4 or less; +.6 or less | 3.0; 2.9 |
+| **Stray share off** | **+7.6** +1.2 +.4; **+8.1** +1.3 +.4 | 7.7 (**but 75 to 95 falls from 1.6 and 1.2 to .3 and .5**) |
+| Strays' growth with lost speed off | +2.2 -.1 -.3; +2.1 -.1 -.3 | 4.1 |
+| Ground map off | -.8 +.2 .0; -1.5 -.2 .0 | 2.6 |
+| Bat speed put in (+.271 a mph) | -.4 .0 +.6; -.6 -.3 +.5 | 2.5 |
+
+- **No term turned off or to MLB's value mends the soft side.** The ball-by-bat slope makes it worse. At the soft 10th mark strays off moves +11.8 and +13.1, every other term under 4. The strays are what holds the soft ball back at all.
+
+**Where the soft miss sits** (chosen after the rows were seen: `after.py`, `after2.py`)
+- **Balls the rule's bell aims past the foul line.** Under 55 mph they are 43 of 100 (55 to 65: 32; 95 up: 3). *Those that stay fair, under 65 mph: MLB's are pulled 52 times in 100, a coin's toss, middle 1.6, spread evenly from -33 to +37.* In the rule only a stray or a far draw keeps them fair. They carry **.57 of the soft excess to pull under 65 mph**; balls aimed under 10 carry .22.
+- **A weak ball doesn't follow the bat.** Degrees of ball a degree of bat, same fit on the same balls, MLB and bench: under 55 **-.17 (.02) and .12**; 55 to 65 .15 and .17; 65 to 75 .60 and .52; 75 to 95 1.13 and 1.04; 95 up 1.26 and 1.25. *From 65 up the rule's slope is within .09 of MLB's in this fit, so 728's "1.46 for 1.24" is not where the fault lies.*
+- **The strays lean to pull (12.4) and MLB's don't.** With that lean off, the soft middle ball's miss goes from 4.3 and 4.1 to 3.3 and 3.0 and the 10th mark's from 6.5 and 5.6 to 4.0 and 3.1: a quarter at the middle, about four tenths at the 10th. The rest is that too few weak balls are strays at all, and it is largest on the pitcher's: under 65 mph he holds .42 of the excess, the infielders .45, the catcher .10.
+**3. The swings behind them** (ours less MLB; means for the sizes)
+- **Hard (95 up), right; left:** the bat's direction, 10 50 90: MLB -19.4 -3.2 11.2, ours -19.1 -4.9 9.5; MLB -18.5 -3.4 9.8, ours -19.1 -4.9 9.1. **Middle 1.7 (.1) and 1.5 (.2) degrees less to pull.** Depth 1.5 (.1) and 1.7 (.2) inches deeper: the same thing. Attack less launch: MLB -3.9 9.3 24.1, ours -3.1 8.1 21.0; -4.1 8.9 23.5 and -3.4 7.6 20.3: 1.2 to 1.3 short at the middle, more at the top. Attack angle -.4, -1.3. Bat speed -.6, -.2 mph. Squareness within .01.
+- *Worth, at the rule's own slopes:* direction -1.5 and -1.2, turn -.7 and -.7, inside -.2 and -.1: **-2.4 and -2.0 of the swings' -3.3.** About 1 degree is left: how the readings go together, not looked into.
+- **Middle (75 to 95):** direction -1.3 and -.5, depth -.9 and -.8 inches, bat speed -1.3 and -.6 mph, turn +1.0 and +.2; worth -1.1 and -.3.
+- **Soft (under 75):** middles alike (direction -.2 and +.9, attack -.4 and -.9, depth +.3 and +.5, bat -.2 and +.4, lost speed .37 for .36), **but ours are narrower:** direction 10th to 90th 36 for 44 degrees, depth 24 for 29 inches. Ours lose more at the far end (90th .57 for .51). Hard and middling balls are our right share of low balls (38.9 for 38.6, right; 39.8 for 37.5, left).
+**4. Ours by the rule's branches** (share of 100 at its middle ball, degrees to pull; right, then left)
+- **Stray:** under 75 27 at 4.9 and 29 at 6.0; 75 to 95 6 at 5.3 and 6 at 5.2; 95 up 2 at 5.8 and 2 at 2.6.
+- **The bell, turn past -25 | -25 to -10 | over -10:** under 75 41 at 27.8, 18 at 20.5, 13 at 1.9 (left 40 at 29.4, 17 at 23.3, 13 at 4.5); 75 to 95 29 at 26.4, 35 at 20.7, 30 at 1.9 (28 at 28.3, 34 at 23.2, 32 at 4.8); 95 up 4 at 23.3, 37 at 19.9, 57 at 4.4 (4 at 25.0, 35 at 22.3, 59 at 7.5).
+- Ours falls with speed because softer balls are topped further, and topped balls go to pull by a constant. MLB's does the same from 75 up.
+**5. The air (25 up; written marks).** The bench leaves the flight out, so it is read less its own miss on our balls. Middle ball, the rule's part and the whole: right **-2.5 of -2.4**, left -.9 of -1.6. Right-handed it is the rule's; left-handed about half. At the 10th mark the rule gives -1.1 and -1.3 of -1.8 and -2.4.
+
+**The cause, in words**
+- **Soft side: shown to be the rule, and where; not why.** All of the miss under 75 mph is the rule's. Over half is fair balls it aims past the line; a quarter of the middle ball's is the strays' lean to pull. *Likely, not shown:* a ball hit that badly leaves where the bat's roundness sends it, and the rule was fitted on all balls together, where these are few.
+- **Hard side: our swings, three quarters (right) and nine tenths (left).** Our hard grounders come off bats met about 1.5 inches too deep. Direction, turn and place inside name six to seven tenths of that; about 1 degree isn't explained. Right-handed, 1 degree more is the rule's.
+- **At 75 to 95 the strays are too many:** without them the rule gives MLB's shape.
+- **What cancels:** (1) strays too many at middle speeds, too few and leaning to pull on the softest. (2) Soft over and hard short, in every all-speeds count. (3) In ours under 75, our narrower bats and the rule's extra pull don't meet at the middle ball (.2), so a mend of the rule alone should show there nearly whole.
+- **The form a mend would take:** soft: strays that start later with lost speed, rise faster, and don't lean to pull. Hard: the contact point of well-hit low balls, farther out front, not the rule. *At risk:* fouls and the share of weak balls fair; infield hits, the pitcher's and the catcher's plays; jam-shot liners (they stray too); and, if depth moves, low liners (right today), homers and pull in the air. Turning every ball to pull isn't called for.
+**Told and got.** *The architect's five:* 1 right (MLB's top is 75 to 85; ours falls at each step from 65 up, both hands). 2 right at 95 up (1.01, 1.03); not at 75 to 95 (1.09, 1.06). 3 right (+4.3, +4.1). 4 wrong: it makes it worse. 5 half: "the rule" and "our swings" each carry over half of their side; no one term does on both. *Mine:* 1 right. 2 wrong (1.0 right, .3 left). 3 right, both halves. 4 right. 5 right. 6 half (soft balls scatter wider than the rule, those at 75 to 95 narrower).
+**Chosen after rows were seen:** all of "where the soft miss sits", the worth at the rule's slopes, the doubled reading error, and the air's correction (after the proof, before MLB's air rows). **Not verified:** MLB's fouls weren't fetched, so whether the rule is right for weak balls fair and foul together isn't known; Savant's bat readings on the weakest contact may be worse than twice the usual error. **My decisions (Claude's defaults):** foul draws drawn again; a changed slope turns about MLB's mean low ball; a like ball's tracked place where a ball has none of its own; ours cut at whole degrees of launch.
+**Next (the architect's):** whether the soft side is mended in the strays alone (it can be fitted on paper, and needs MLB's fouls first), and whether the hard side goes with the contact point's own step.
