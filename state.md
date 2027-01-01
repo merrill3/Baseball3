@@ -41462,7 +41462,7 @@ The architect gave no odds this round. **Mine: six of six.** (1) (ii) wins: righ
 *MLB 2024 to 2026, low balls (launch under 10). One error in brackets. \* past two errors from MLB. Proof, balls in play a game: MLB 51.3, `t12b` 51.2, its null 51.1, `t13` 51.2, no fouls; low ones 21.9, 21.8, 21.8, 21.8.*
 
 **Needs the architect's eye**
-1. **The errors by man were not at MLB's on the base.** By the code alone, raw counts, `t12b` has second 1.61 for MLB's 1.27\* and the pitcher 1.51 for 1.99\*; `t13` also has first, third and short low. The reweighted count in 706's reader says much the same (second 3.4 of 1,000 for 2.6\*, third 4.6 for 5.8\*, first 1.7 for 2.2\*; short holds, 5.0 for 5.2). So 707a's "pinned and stays so" doesn't hold by man on this base. I didn't look for the cause.
+1. **The errors by man were not at MLB's on the base.** By the code alone, raw counts, `t12b` has second 1.61 for MLB's 1.27\* and the pitcher 1.51 for 1.99\*; in `t13`, third and short are also low (2.73 for 3.17\*, 2.18 for 2.40\*), first just inside. The reweighted count in 706's reader says much the same (second 3.4 of 1,000 for 2.6\*, third 4.6 for 5.8\*, first 1.7 for 2.2\*; short holds, 5.0 for 5.2). So 707a's "pinned and stays so" doesn't hold by man on this base. I didn't look for the cause.
 2. **Failed feeds to third and home aren't built.** With other men on, the four's feed errors are .14 of 100 balls for MLB's .23\*. MLB's count there takes any base ahead; the lever acts at second only. That difference is the likely cause, not a proven one.
 
 #### The measure: errors charged, of 100 low balls he had
