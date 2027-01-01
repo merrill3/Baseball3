@@ -1,0 +1,36 @@
+PROOF, balls in play a game, no fouls (/root/w/s31): MLB 51.28 | t16f 51.31 (9724 games) | t16fn 51.20 (9726 games) | e4 51.10 (9728 games) | e4n 51.13 (9725 games) | joined 51.16 (9724 games) | joinedn 51.18 (9729 games)
+eight seasons beside eight: 8 of 75 rows past two errors, past three 3, root mean square 1.28
+   gone, short                              MLB 82.82 (0.62) | t16f pair 82.96 | joined pair 84.28 | +2.1, away
+   gone, the four, 90 up                    MLB 82.64 (0.85) | t16f pair 81.94 | joined pair 84.16 | +4.2, away
+   gone, the four, middle runner            MLB 75.18 (0.84) | t16f pair 76.19 | joined pair 77.71 | +3.1, away
+   double plays, second                     MLB 43.35 (0.80) | t16f pair 43.62 | joined pair 45.39 | +2.3, away
+   double plays, the four                   MLB 44.82 (0.44) | t16f pair 46.30 | joined pair 47.50 | +2.8, away
+   double plays, the four, 90 up            MLB 57.68 (1.11) | t16f pair 59.80 | joined pair 62.36 | +3.8, away
+   throw, second (read only)                MLB 0.24 (0.04) | t16f pair 0.44 | joined pair 0.34 | -2.2, toward
+   words, kinds ours makes, first           MLB 0.60 (0.06) | t16f pair 0.32 | joined pair 0.25 | -2.0, away
+balls the four field with a force at second, a season: t16f pair 3955, joined pair 4046
+  of 100 such balls, outs: 0.0: 44.5, 44.4 | 1.0: 55.5, 55.6
+  of 100 such balls, men on, as bits: first 1, second 2, third 4: 1: 100.0, 100.0
+  of 100 such balls, runner on first by thirds of speed: -1: 0.4, 0.5 | 0: 21.2, 20.9 | 1: 46.5, 46.5 | 2: 31.9, 32.1
+rate of 100: t16f pair | its rates on the joined pair's mix (of outs; of outs and men on; of outs, men on, speed third, man, exit speed) | joined pair
+  gone to second  all            75.57 | 75.57 75.57 75.69 | 76.42
+  gone to second  90 up          81.94 | 81.94 81.94 81.96 | 84.16
+  gone to second  middle runner  76.19 | 76.20 76.20 76.34 | 77.71
+  double plays    all            46.30 | 46.30 46.30 46.47 | 47.49
+  double plays    90 up          59.80 | 59.80 59.80 59.84 | 62.36
+  double plays    middle runner  46.49 | 46.49 46.49 46.57 | 47.94
+the runner on first going with the pitch, same balls: of 100, t16f pair 3.83, joined pair 2.69; by season 3.9 3.7 3.0 4.1 3.7 3.9 4.2 4.3 | 2.3 2.6 3.0 2.7 2.6 2.9 2.9 2.4
+  gone to second  all    runner not going: t16f pair 78.58 (0.24, n 30424), joined pair 78.48 (0.23, n 31496)
+  gone to second  90 up  runner not going: t16f pair 85.28 (0.31, n 13472), joined pair 86.23 (0.29, n 14133)
+  gone to second  all    runner going: t16f pair 0.25 (0.14, n 1213), joined pair 1.95 (0.47, n 872)
+  gone to second  90 up  runner going: t16f pair 0.54 (0.31, n 553), joined pair 4.37 (1.07, n 366)
+  gone to second  all            t16f pair 75.57, its rates on joined's share going 76.47, joined pair 76.42
+  gone to second  90 up          t16f pair 81.94, its rates on joined's share going 83.14, joined pair 84.16
+  gone to second  middle runner  t16f pair 76.19, its rates on joined's share going 77.25, joined pair 77.71
+  double plays    all    runner not going: t16f pair 48.13 (0.29, n 30424), joined pair 48.76 (0.28, n 31496)
+  double plays    90 up  runner not going: t16f pair 62.23 (0.42, n 13472), joined pair 63.87 (0.40, n 14133)
+  double plays    all    runner going: t16f pair 0.25 (0.14, n 1213), joined pair 1.72 (0.44, n 872)
+  double plays    90 up  runner going: t16f pair 0.54 (0.31, n 553), joined pair 4.10 (1.04, n 366)
+  double plays    all            t16f pair 46.30, its rates on joined's share going 46.84, joined pair 47.49
+  double plays    90 up          t16f pair 59.80, its rates on joined's share going 60.68, joined pair 62.36
+  double plays    middle runner  t16f pair 46.49, its rates on joined's share going 47.13, joined pair 47.94

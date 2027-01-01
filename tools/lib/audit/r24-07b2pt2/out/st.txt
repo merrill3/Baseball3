@@ -1,0 +1,10 @@
+PROOF, balls in play a game, no fouls (/root/w/r727): MLB 51.28 | t16f 51.31 (9724 games) | t16fn 51.20 (9726 games) | e4 51.10 (9728 games) | e4n 51.13 (9725 games) | joined 51.16 (9724 games) | joinedn 51.18 (9729 games)
+joined beside e4: 2 of 30 rows move past two errors (1 toward MLB, 1 away); past three 0; root mean square of the moves 0.96; all rows: nearer MLB 16
+   90th pitcher against the 10th, x             MLB 1.53 | e4 1.63 | joined 1.43 | move -2.2 errors, toward
+   the foot between tries of one catcher        MLB 3.39 | e4 3.36 | joined 3.05 | move -2.6 errors, away
+joined beside joinedn: 1 of 30 rows move past two errors (0 toward MLB, 1 away); past three 0; root mean square of the moves 0.80; all rows: nearer MLB 16
+   caught, +4 ft from the mean                  MLB 41.94 | joinedn 37.58 | joined 34.09 | move -2.1 errors, away
+e4 beside e4n: 1 of 30 rows move past two errors (1 toward MLB, 0 away); past three 0; root mean square of the moves 0.98; all rows: nearer MLB 14
+   90th pitcher against the 10th, x             MLB 1.53 | e4n 1.42 | e4 1.63 | move +2.6 errors, toward
+eight seasons beside eight, the joined pair less the e4 pair: 1 of 30 past two errors, rms 0.74: 90th pitcher against the 10th, x 1.40 for 1.52 (-2.1)
+the foot row, eight beside eight: 3.09 for 3.22 (-1.4)
