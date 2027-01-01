@@ -106,6 +106,7 @@
     putAway: null,     // the put-away pitch (his best-graded type); null: the CPU picks by pitch type
     usual: undefined,  // his usual fastball, mph: four-seamer and sinker as he throws them (B3.ratings, only with TIMING.off on; 7b2g1n, state.md 592).
                        // It must be listed here: inputs() below hands a game only the names in this list, and without it gapOff falls back to velo
+    hold: undefined,   // Hold, a hidden rating: a normal z from their id (B3.ratings, only with STEAL.hold on; state.md 670)
     aim: 0             // tendency (R2.3m: Zone Intent, (v - 50) / 50 x RATE.zoneK; below 0 nibbles, above 0 attacks): the CPU's pitch
                        // targets (B3.tune.CPU.pitch aimZone, aimSide, inset, nibble). 0 only for a pitcher without ratings, as
                        // BAT.aggressiveness (the retired Aim's pin at 0, R2.0b-R2.3, is gone)
@@ -153,6 +154,7 @@
     read: 0.2,         // Baserunning: seconds to read a ball in play and break
     jump: 0.12,        // Baserunning: seconds lost on the jump when stealing
     judge: 0.14,       // Baserunning: seconds of error when he judges an extra base (lower is better)
+    stealHabit: undefined, // their own habit of stealing, a normal z from their id (B3.ratings, only with CPU.steal.habit on; state.md 662)
     daring: undefined, // Daring, a hidden trait: a normal z from his id (B3.ratings, only with BALL.second on; state.md 646).
                        // It must be listed here: inputs() below hands a game only the names in this list, and without it nobody has any
     lead: 0            // Baserunning: feet added to his lead off every base, and when he steals (step 1.4)
@@ -1171,6 +1173,29 @@
     // asks, ask, with one draw's sd.
     second: null,
     fullGo: false,
+    // The working ground ball (step 7b2pt1, state.md 726, from tries 664 to 718; the working arm is tools/lib/audit/r24-07b2pt1/arms/t16f.json).
+    // Levers, all off. Those with a line of their own below are null; the others are not there at all, which is off.
+    //   way: { one: true }: who picks up a ball no infielder could stop is asked of the men as `after` has them. Its other words are tries not taken:
+    //     up, home, spinTo (the bounce); start, early, toFirst, back, keep, keepOn, high, dive, yield, past (reaching it); away, turn, hands, run (the throw).
+    //   misplay: a ground ball misplayed costs time in place of the sure error. at: the chance at 90 mph, ev: its growth by 10 mph, time: the mean seconds
+    //     lost, err: the share scored an error when it cost the out. P: the pitcher's own (slow: their chance under 60 mph; by: their chance by speed and how the
+    //     ball comes; err as { at, v }: by speed; air: the share of level balls in the air they don't hold), C.slow: the catcher's, four: { at, ev, err } by man.
+    //     P.airLost: seconds such an air ball costs them. A STAND-IN: in MLB it goes off them, often to another man, and the game has no such play (695).
+    //     A ball an infielder misplays stays theirs too: a stand-in for one that goes off their glove to another man (692a).
+    //   push: { grip }: a limit on how far a ball spinning forward is pushed on by a bounce, a share of bounceFric's own force (rim, fwd, share: not taken).
+    //   spot.by: { empty, first, other } x { R, L } x man: where they stand by the bases and the bat, [deep, across] spreads; three parts: two places to stand.
+    //   quick.edge, quick.by: a ball they only just get to is missed more often; a man's own words in quick (not taken).
+    //   two.back: the turn grows by feet of throw from behind the line to first, in place of wide.   two.know: how much of a runner's speed they know.
+    //   two.bar { at, feet }, two.barC: seconds to spare the three infielders, and the catcher, ask before they throw to second.
+    //   two.fail, two.failP: the share of good feeds to second nothing comes of, the infielders' and the pitcher's. two.err { four, P }: their errors,
+    //     [an error at all, the covering man's, it goes far, the batter moves up too].   two.lostFC: a race lost at second is scored a fielder's choice.
+    //   two.lateP: seconds later the relay is after the pitcher's feed.   two.near { flip, two, keep, floor }: by the bag at second, a toss or their own foot.
+    //   two.own: their own turn after their own step on second, by man.   two.own1 { tag, choose, bar, late }: the first baseman, second or their own bag first.
+    //   nil: true: one draw more on each ground ball and nothing else, the null copy of an arm.
+    way: null,
+    misplay: null,
+    push: null,
+    nil: false,
     chargeFt: 15,      // feet an outfielder must come in toward home to field a hit for it to count as charging it
     chargeGain: 0.3,   // seconds quicker his throw is then (momentum toward the infield)
     // Milestone R, step 7b2f2 (state.md 548; a lever, off: null). { from, to, least, most }: an outfielder's seconds from having a hit to starting
@@ -1265,6 +1290,8 @@
   const ERR = {
     ground: 0.01536,   // a fumbled ground ball (0.032 x 0.48, R2.3r2)
     throw: 0.00864,    // a wild throw, per 100 ft of throw (0.018 x 0.48, R2.3r2)
+    // Levers on `throw` (step 7b2pt1, state.md 726; from 718), not there is off. far { q, floor }: the chance a throw goes wild by its length, floor + the share of a
+    // normal spread of q x feet / 100 past 1 (or { at, pow }); throwIn { ft, by }: x by for a pitcher under ft from home; throwBy { man: x }: not taken.
     fly: 0.00225,      // a dropped fly ball or line drive (0.009 x 0.25, R2.3r2)
     hard: 2,           // multiplier on a diving or running play
     adv: 0.0224,       // R2.3r2: an outfielder misplays a hit (the runners and the batter take a base more), x Hands; fitted on seeds 1-2 to 0.15 a team-game
@@ -1309,6 +1336,27 @@
     delivery: 1.05,    // seconds from the pitcher's first move to release (from the stretch)
     secondLead: [3, 7], // extra feet of lead a stealing runner takes off first and off second
     sd: 0.12,          // seconds of noise on a steal play
+    feet: null,        // step 7b2u4 (state.md 662), a lever, off: a stealing runner's lead and jump away from the average runner's, x this
+    luck: null,        // the same step, a lever, off: in place of sd
+    // Step 7b2u6 (state.md 668), levers, all off:
+    clock: false,      // a stealing runner runs on BALL.clock's curve (tau), not runTime's steady push
+    run: null,         // [second, third]: seconds they have run when the ball is let go, for the middle jump; their secondLead is part of that ground, so it goes
+    try: null,         // { sd, seen }: a jump drawn on each pitch, seconds; `seen` is the share of its variance they know before they decide
+    after: null,       // [second, third]: one normal spread after the catch, seconds, in place of sd (or luck) and BALL.playSd
+    level: [0, 0],     // with `after`: seconds given to the runner (below 0: taken), what the pieces leave over
+    // Step 7b2u7 (state.md 669), levers, both off:
+    // Step 7b2u8 (state.md 670), levers, both off:
+    hold: null,        // { sd }: Hold (owner's choice, Dec 29, 2026: a hidden pitcher rating): seconds of delivery their own, one sd; a better Hold is a quicker one.
+                       // A normal z from the pitcher's id (B3.ratings), tied to no other rating and not to their hand. Runners know it
+    lead: null,        // [second, third]: a stealing runner's lead, feet, the middle runner's, in place of BALL.lead
+    // Step 7b2u13 (state.md 676), levers, both off: the handed start. MLB's runners are now and then given a start, every runner as often on a chance.
+    handed: null,      // { big: [right, left], early: [right, left] }: chances of a big jump and of an early break on a pitch, by the pitcher's hand
+    handedFeet: null,  // { big: [..], early: [..] }: feet off first as the ball leaves the hand, even quantiles from least to most
+    leftLead: 0,       // step 7b2u17 (state.md 684), a lever, off: feet a runner on first is nearer the bag, before the pitcher moves, on a try off a left-hander
+    leftCost: 0,       // step 7b2u16 (state.md 682), a lever, off: seconds a runner on first takes off their chance against a left-hander, before they go
+    path: 90,          // feet from bag to bag a stealing runner has, their lead in it (87.75 by the rule book: 18-inch bags, first and third inside the square, second centred)
+    adaptAt: null,     // the share of the battery's answer to their speed (adapt) that falls before release, a quicker delivery; the rest falls after the catch.
+                       // The race adds the same seconds either way: it moves only where they are at release, at the catch and when the bat meets the ball
     adapt: 0.8         // share of a runner's Speed edge (his time to the next base against a runner at the placeholder Speed)
                        // the battery makes up (Session 20, Claude's default): it holds fast runners and slide-steps, and pays slow
                        // ones less mind. MLB's steal success hardly moves with speed (FanGraphs and Savant 2024-2025: 75% under
@@ -1330,7 +1378,12 @@
     // Session 65 (Claude's default): rate x 0.8 (was 0.084 / 0.047): the league as played tried 1.10 steals a team-game [MLB
     // 2022-2026 0.68-0.94; 0.88-0.94 since the 2023 rules], now 0.92 at 80-81% safe [75.4-80.2]; the leader 64 [41-73] (was 73),
     // 19 players with 30+ [6-24] (was 29).
-    steal: { min: [0.68, 0.78], full: [0.85, 0.92], rate: [0.067, 0.038], twoOut: 0.6, judge: 0.8, green: 0.42 },
+    steal: { min: [0.68, 0.78], full: [0.85, 0.92], rate: [0.067, 0.038], twoOut: 0.6, judge: 0.8, green: 0.42,
+      // when (step 7b2u2, state.md 659; a lever, off: null): in place of twoOut, `go` x outs[to second, to third][0, 1, 2] x score[before the 7th, from it on][the
+      // batting side's lead: -4 or worse; -3, -2; -1; level; +1; +2, +3; +4 or more] x hand[to second, to third][right, left].
+      when: null,
+      // habit (step 7b2u4, state.md 662; a lever, off: null): `go` x e^(habit x the runner's own hidden z).
+      habit: null },
     // Tag-ups (step 1.4): the lead runner goes when he judges his chance (B3.ball.tagupOdds, plus his own
     // Baserunning error) is at least this, from second or from third.
     // anyFly (step 7b2r2, state.md 550; a lever, off): he may tag on any fly an outfielder catches, one over 50 degrees up (PO) too.

@@ -327,6 +327,10 @@
     for (const k of ['steady', 'loft', 'highLow']) bat[k] = hiddenZ(drawId(player), k);
     // Daring (owner's choice, Dec 29, 2026): a hidden runner trait, his own lean to go or to stay, apart from Speed and Baserunning. A normal z.
     if (T.BALL.second) run.daring = hiddenZ(drawId(player), 'daring');
+    // Hold (owner's choice, Dec 29, 2026; step 7b2u8, state.md 670): a hidden pitcher rating, a normal z, with STEAL.hold on.
+    if (T.STEAL.hold) pit.hold = hiddenZ(drawId(player), 'hold');
+    // How often they try to steal beyond what their legs say (step 7b2u4, state.md 662): a hidden normal z of its own, with CPU.steal.habit on.
+    if (T.CPU.steal.habit !== null) run.stealHabit = hiddenZ(drawId(player), 'stealHabit');
     bat.aggressiveness = tendZ(tendencyOf(player, 'aggressiveness'));
     bat.swingPath = tendZ(tendencyOf(player, 'swingPath'));
     for (const k of PITCHER_TEND) tendencyOf(player, k); // checked

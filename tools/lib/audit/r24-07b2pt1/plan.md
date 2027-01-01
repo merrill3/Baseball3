@@ -28,3 +28,7 @@ They appear only against the steal's copy WITH recorders (`r684c`). Against its 
 
 ## After the answer
 Steps 3 to 5 as the brief has them, then 6 and 7. `BALL.misplay.P.airLost` and 692a's deflection marked as stand-ins. New levers absent or off in `tune.js`, one line each. From c49 outside `ball.js`: a fielder's choice with no out (`game.js`, `play.noOut`) and its error (`gamecheck.js`).
+
+## The architect's answers (16:07 UTC, before `js/` is touched)
+1. The joined arm takes `BALL.two.pick.at.P[0]` **.823**. **The sorting's rule: a key is an arm's own if that arm's chain changed it from the common base; the other arm's copy of the base value is not a claim.** `e4` alone still plays with 1.0.
+2. Recorders stay out of `js/`, proved by the three checksums; part 6 is played on a scratch copy of the merged `js/` with the recorders put back, its four checksums shown equal first.
