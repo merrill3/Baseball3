@@ -1,0 +1,7 @@
+first only, with an error 400; the words name who fielded it 227; he is hit_location's man 226
+  by first     35: own throwing 19, own fielding 13, 2B/SS missed catch 3
+  by second    53: own throwing 15, own fielding 31, 2B/SS fielding 1, 2B/SS missed catch 6
+  by third     60: own throwing 15, own fielding 34, 2B/SS missed catch 11
+  by short     52: own throwing 10, own fielding 35, 2B/SS missed catch 7
+  by the four  200: own throwing 59, own fielding 113, 2B/SS fielding 1, 2B/SS missed catch 27
+  by pitcher   22: own throwing 19, 2B/SS missed catch 3

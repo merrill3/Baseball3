@@ -1,0 +1,8 @@
+# 7b2f38 (707), part 0, whose glove: on "fielder's choice, nobody out" with an error, first taken, the man the words say FIELDED the ball, beside hit_location and the man charged. Counts of patterns only.   python3 -I -W ignore part0b.py
+import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(sys.argv[0]))); from lib38 import *; L=[]
+for f in sorted(glob.glob(W+'bip/bip-*.csv')):
+    d=pd.read_csv(f,encoding='utf-8-sig',usecols='launch_angle launch_speed des home_team events game_pk at_bat_number on_1b on_2b on_3b outs_when_up hit_location'.split()); s=d.des.fillna('').str.lower(); d=d[(d.launch_angle<10)&d.launch_speed.notna()&~s.str.contains('bunt')&(d.home_team!='COL')&d.on_1b.notna()&(d.outs_when_up<2)&(d.events=='fielders_choice')]; s=d.des.fillna('').str.lower(); P='('+'|'.join(POSW)+')'
+    e=s.str.extract(r'(throwing|fielding|missed catch|catching)?\s*error by '+P); L.append(pd.DataFrame(dict(gp=d.game_pk,ab=d.at_bat_number,hl=d.hit_location,only=d.on_2b.isna()&d.on_3b.isna(),kind=e[0].fillna('plain'),ch=e[1].map(POSW),by=s.str.extract('fielded by '+P)[0].map(POSW))))
+x=pd.concat(L).drop_duplicates(['gp','ab']); x=x[x.ch.notna()&x.only]; print('first only, with an error %d; the words name who fielded it %d; he is hit_location\'s man %d'%(len(x),x.by.notna().sum(),(x.by==x.hl).sum()))
+for n,p in (('first',[3]),('second',[4]),('third',[5]),('short',[6]),('the four',[3,4,5,6]),('pitcher',[1])):
+    z=x[x.by.isin(p)]; own=z.ch==z.by; print('  by %-9s %d: '%(n,len(z))+', '.join('%s %s %d'%(w,k,((z.kind==k)&q).sum()) for w,q in (('own',own),('2B/SS',~own&z.ch.isin([4,6])),('another',~own&~z.ch.isin([4,6]))) for k in ('throwing','fielding','missed catch','catching','plain') if ((z.kind==k)&q).sum()))
