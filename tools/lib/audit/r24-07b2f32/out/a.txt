@@ -1,0 +1,10 @@
+MLB, of 100 balls 70 up at 10 to 25: by ball type, share, outs of 100 in it, and those outs told in the air
+  fly_ball       7.4  33.8 100.0
+  ground_ball    2.5  51.1   0.0
+  line_drive    90.0  33.8 100.0
+  none           0.0   0.0   nan
+  popup          0.0  50.0 100.0
+MLB outs of 100: all 34.2; called a ground ball 1.3; the reader 32.9; told in the air 32.9, on a bounce 1.3, neither 0.0
+none outs of 100, unweighted: all 33.4; caught 33.1; on a bounce 0.3; home runs 4.6 MLB home runs 4.5
+hbfw2 outs of 100, unweighted: all 34.2; caught 33.9; on a bounce 0.3; home runs 5.3 MLB home runs 4.5
+t7b outs of 100, unweighted: all 34.9; caught 34.4; on a bounce 0.4; home runs 5.1 MLB home runs 4.5
