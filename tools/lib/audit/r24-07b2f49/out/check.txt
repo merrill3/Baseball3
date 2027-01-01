@@ -1,4 +1,4 @@
-PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t15 51.4 | 21.9; t15n 51.1 | 21.7; rows in play that are fouls: 0
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t15 51.4 | 21.9; t15n 51.1 | 21.7; t16f 51.3 | 21.8; t16 51.2 | 21.8; rows in play that are fouls: 0
 t15   all                balls 198754 expected 1023.9 played 1083  +1.8 sd
 t15   nobody on          balls 114013 expected  713.0 played  771  +2.2 sd
 t15   men on             balls  84741 expected  310.9 played  312  +0.1 sd
@@ -15,6 +15,12 @@ t15   to first from 0    balls  18066 expected   30.6 played   26  -0.8 sd
 t15   to first from 40   balls  34070 expected  187.3 played  182  -0.4 sd
 t15   to first from 80   balls  43099 expected  392.7 played  423  +1.5 sd
 t15   to first from 120  balls  31376 expected  388.1 played  423  +1.8 sd
+t15   the four, 1st, 135+ balls   7525 expected  113.0 played  130  +1.6 sd
+t15   first              balls  22535 expected   40.2 played   30  -1.6 sd
+t15   second             balls  39925 expected  219.6 played  239  +1.3 sd
+t15   third              balls  33213 expected  300.5 played  309  +0.5 sd
+t15   short              balls  45334 expected  389.1 played  437  +2.4 sd
+t15   pitcher            balls  14345 expected   74.5 played   68  -0.8 sd
 t15n  all                balls 197098 expected 1021.1 played 1025  +0.1 sd
 t15n  nobody on          balls 113454 expected  712.9 played  710  -0.1 sd
 t15n  men on             balls  83644 expected  308.1 played  315  +0.4 sd
@@ -31,3 +37,53 @@ t15n  to first from 0    balls  17868 expected   30.2 played   33  +0.5 sd
 t15n  to first from 40   balls  33493 expected  184.9 played  199  +1.0 sd
 t15n  to first from 80   balls  43198 expected  392.0 played  352  -2.0 sd
 t15n  to first from 120  balls  31478 expected  388.3 played  416  +1.4 sd
+t15n  the four, 1st, 135+ balls   7608 expected  113.1 played  122  +0.8 sd
+t15n  first              balls  22288 expected   39.9 played   43  +0.5 sd
+t15n  second             balls  39272 expected  217.4 played  224  +0.4 sd
+t15n  third              balls  33300 expected  302.5 played  282  -1.2 sd
+t15n  short              balls  45513 expected  387.4 played  398  +0.5 sd
+t15n  pitcher            balls  14265 expected   73.9 played   78  +0.5 sd
+t16f  all                balls 197968 expected 1101.1 played 1120  +0.6 sd
+t16f  nobody on          balls 113483 expected  773.1 played  793  +0.7 sd
+t16f  men on             balls  84485 expected  328.0 played  327  -0.1 sd
+t16f  dived              balls   4193 expected  113.7 played  106  -0.7 sd
+t16f  not                balls 193775 expected  987.5 played 1014  +0.8 sd
+t16f  to first           balls 126168 expected 1078.9 played 1084  +0.2 sd
+t16f  to 2               balls  23688 expected   18.2 played   27  +2.1 sd
+t16f  to 3, 4            balls   1216 expected    4.0 played    4  -0.0 sd
+t16f  none               balls  46896 expected    0.0 played    5  +5.0 sd
+t16f  no draw seen       balls  76039 expected    0.0 played    5  +5.0 sd
+t16f  misplayed          balls  19145 expected  179.7 played  175  -0.4 sd
+t16f  short to first     balls  34075 expected  397.5 played  393  -0.2 sd
+t16f  to first from 0    balls  18018 expected   45.7 played   41  -0.7 sd
+t16f  to first from 40   balls  33568 expected  172.7 played  184  +0.9 sd
+t16f  to first from 80   balls  42974 expected  288.4 played  306  +1.0 sd
+t16f  to first from 120  balls  31518 expected  563.5 played  542  -0.9 sd
+t16f  the four, 1st, 135+ balls   7530 expected  229.8 played  242  +0.8 sd
+t16f  first              balls  22388 expected   54.1 played   45  -1.2 sd
+t16f  second             balls  39683 expected  147.2 played  185  +3.1 sd
+t16f  third              balls  33309 expected  379.3 played  380  +0.0 sd
+t16f  short              balls  45178 expected  410.3 played  410  -0.0 sd
+t16f  pitcher            balls  14267 expected  110.3 played  100  -1.0 sd
+t16   all                balls 197953 expected 1148.8 played 1148  -0.0 sd
+t16   nobody on          balls 113803 expected  812.8 played  825  +0.4 sd
+t16   men on             balls  84150 expected  336.0 played  323  -0.7 sd
+t16   dived              balls   4260 expected  119.9 played  109  -1.0 sd
+t16   not                balls 193693 expected 1028.9 played 1039  +0.3 sd
+t16   to first           balls 126099 expected 1126.5 played 1110  -0.5 sd
+t16   to 2               balls  23745 expected   18.5 played   19  +0.1 sd
+t16   to 3, 4            balls   1172 expected    3.8 played   10  +3.2 sd
+t16   none               balls  46937 expected    0.0 played    9  +9.0 sd
+t16   no draw seen       balls  76116 expected    0.0 played    9  +9.0 sd
+t16   misplayed          balls  18928 expected  190.0 played  185  -0.4 sd
+t16   short to first     balls  34046 expected  395.1 played  385  -0.5 sd
+t16   to first from 0    balls  18167 expected   47.0 played   66  +2.8 sd
+t16   to first from 40   balls  33496 expected  143.0 played  127  -1.3 sd
+t16   to first from 80   balls  43042 expected  287.1 played  261  -1.5 sd
+t16   to first from 120  balls  31306 expected  639.3 played  646  +0.3 sd
+t16   the four, 1st, 135+ balls   7446 expected  265.0 played  265  -0.0 sd
+t16   first              balls  22568 expected   55.8 played   74  +2.4 sd
+t16   second             balls  39680 expected   97.1 played  111  +1.4 sd
+t16   third              balls  33341 expected  479.0 played  471  -0.4 sd
+t16   short              balls  45124 expected  407.8 played  403  -0.2 sd
+t16   pitcher            balls  14059 expected  109.0 played   89  -1.9 sd

@@ -1,0 +1,4 @@
+t15: runs later in the half-inning, each half-inning with an error 0.737; a team-game 0.137; seasons 0.749 0.751 0.754 0.698
+t15n: runs later in the half-inning, each half-inning with an error 0.720; a team-game 0.133; seasons 0.696 0.716 0.728 0.741
+t16f: runs later in the half-inning, each half-inning with an error 0.712; a team-game 0.132; seasons 0.651 0.762 0.764 0.674
+t16: runs later in the half-inning, each half-inning with an error 0.739; a team-game 0.138; seasons 0.713 0.757 0.732 0.754

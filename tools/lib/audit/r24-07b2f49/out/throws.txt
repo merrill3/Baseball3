@@ -1,0 +1,29 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t15 51.4 | 21.9; t15n 51.1 | 21.7; t16f 51.3 | 21.8; t16 51.2 | 21.8; rows in play that are fouls: 0
+own throw, men on first  MLB 0.23 (0.07) | t15 0.01 (0.01)*-3.2 | t15n 0.16 (0.04) | t16f 0.12 (0.04) | t16 0.28 (0.09)
+own throw, men on second MLB 0.16 (0.05) | t15 0.43 (0.05)*3.8 | t15n 0.36 (0.08)*2.1 | t16f 0.34 (0.06)*2.2 | t16 0.22 (0.04)
+own throw, men on third  MLB 1.04 (0.09) | t15 0.62 (0.07)*-3.6 | t15n 0.63 (0.08)*-3.4 | t16f 0.83 (0.08) | t16 0.90 (0.10)
+own throw, men on short  MLB 0.61 (0.07) | t15 0.64 (0.07) | t15n 0.63 (0.06) | t16f 0.58 (0.07) | t16 0.54 (0.07)
+own throw, men on pitcher MLB 0.82 (0.14) | t15 0.45 (0.09)*-2.3 | t15n 0.55 (0.18) | t16f 0.52 (0.09) | t16 0.54 (0.15)
+own throw, nobody on first MLB 0.36 (0.06) | t15 0.21 (0.04)*-2.3 | t15n 0.21 (0.04)*-2.1 | t16f 0.25 (0.05) | t16 0.36 (0.06)
+own throw, nobody on second MLB 0.31 (0.04) | t15 0.72 (0.07)*5.0 | t15n 0.73 (0.08)*4.6 | t16f 0.56 (0.05)*3.8 | t16 0.32 (0.04)
+own throw, nobody on third MLB 1.72 (0.14) | t15 1.15 (0.10)*-3.3 | t15n 1.00 (0.10)*-4.2 | t16f 1.36 (0.08)*-2.2 | t16 1.78 (0.09)
+own throw, nobody on short MLB 1.28 (0.08) | t15 1.20 (0.08) | t15n 1.05 (0.06)*-2.2 | t16f 1.15 (0.09) | t16 1.15 (0.07)
+own throw, nobody on pitcher MLB 1.01 (0.13) | t15 0.49 (0.08)*-3.3 | t15n 0.55 (0.08)*-3.0 | t16f 0.83 (0.18) | t16 0.70 (0.09)
+of 100 throws, <45 ft    MLB 0.65 (0.12) | t15 0.28 (0.06)*-2.8 | t15n 0.28 (0.07)*-2.5 | t16f 0.38 (0.08) | t16 0.52 (0.09)
+of 100 throws, 45-60 ft  MLB 0.61 (0.34) | t15 0.61 (0.11) | t15n 0.64 (0.12) | t16f 0.40 (0.11) | t16 0.36 (0.10)
+of 100 throws, 60-75 ft  MLB 0.14 (0.05) | t15 0.50 (0.09)*3.5 | t15n 0.77 (0.10)*5.6 | t16f 0.50 (0.09)*3.8 | t16 0.24 (0.08)
+of 100 throws, 75-90 ft  MLB 0.33 (0.10) | t15 0.83 (0.11)*3.4 | t15n 0.69 (0.16) | t16f 0.56 (0.11) | t16 0.33 (0.07)
+of 100 throws, 90-105 ft MLB 0.56 (0.10) | t15 1.05 (0.11)*3.3 | t15n 0.63 (0.12) | t16f 0.56 (0.08) | t16 0.32 (0.06)*-2.1
+of 100 throws, 105-120 ft MLB 0.82 (0.09) | t15 1.15 (0.11)*2.2 | t15n 0.95 (0.09) | t16f 0.89 (0.12) | t16 0.82 (0.16)
+of 100 throws, 120-135 ft MLB 1.44 (0.14) | t15 1.26 (0.19) | t15n 1.24 (0.08) | t16f 1.31 (0.09) | t16 1.73 (0.15)
+of 100 throws, 135+ ft   MLB 2.61 (0.17) | t15 1.70 (0.19)*-3.5 | t15n 1.57 (0.19)*-4.0 | t16f 3.22 (0.24)*2.1 | t16 3.63 (0.28)*3.1
+wild throws from 120 ft up, of 100 wild: MLB 69.4 (2.1) | t15 43.9 (1.9) | t15n 47.1 (1.9) | t16f 57.6 (1.9) | t16 67.0 (1.8)
+all lengths: MLB 1.10; on MLB lengths: t15 1.07 (as played 0.97) | t15n 0.98 (as played 0.89) | t16f 1.23 (as played 0.97) | t16 1.31 (as played 1.03)
+pitcher under 45 ft      MLB 2.23 (0.33) | t15 0.44 (0.12)*-5.2 | t15n 0.85 (0.16)*-3.8 | t16f 1.87 (0.24) | t16 1.71 (0.23)
+pitcher 45 ft up         MLB 0.60 (0.08) | t15 0.48 (0.07) | t15n 0.46 (0.06) | t16f 0.36 (0.08)*-2.1 | t16 0.32 (0.05)*-2.7
+gone to second of 100, forced, first: t15 53.1 | t15n 53.7 | t16f 53.7 | t16 52.3
+gone to second of 100, forced, second: t15 77.9 | t15n 77.9 | t16f 78.5 | t16 78.3
+gone to second of 100, forced, third: t15 61.2 | t15n 61.2 | t16f 60.1 | t16 62.4
+gone to second of 100, forced, short: t15 81.2 | t15n 81.3 | t16f 80.8 | t16 81.1
+gone to second of 100, forced, pitcher: t15 43.8 | t15n 44.4 | t16f 44.2 | t16 45.6
+wild throws to first with the batter ahead of the ball, share: t15 13.0 | t15n 12.0 | t16f 14.1 | t16 16.6
