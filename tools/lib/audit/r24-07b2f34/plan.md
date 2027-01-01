@@ -57,3 +57,4 @@ Every state with first taken: 49.1, 84.6, **63.2**, 26.3. Catcher, first only: w
 - **So the brief's pin, "out at second of 100 gone, less the errors", is .012 read strictly and .095 read as its 90.5 is counted. Asked the architect before any season is read.**
 - The runner's sprint, slow, middle, fast: went 48.3, 45.8, 42.1 (2.5 to 3.3): fast less slow -6.2 (3.7).
 - Added before any season's row was read: the paper fits on `t9`'s and `t9n`'s balls together (the same engine, one draw apart: twice the balls).
+- **The architect's answer (before any season's row was read):** `failP` at the 90.5 as 696 counts it, scored as the four's (a fielder's choice, no error, no extra base); the relay pinned on first only's 65.9; told line 2 scored on every state; the errors counted here for a later step, nothing of them fitted.
