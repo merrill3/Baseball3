@@ -41649,3 +41649,115 @@ How often ours doubles a runner off on a catch; why MLB's relay after his throw 
 - **Not built, recorded:** a failed feed to third or home (with other men on, the four's feed errors are .14 of 100 balls for .23): with the states that have a second man on. First and third with nobody out after a ground ball: .48 of 100 for MLB's 1.15 (was .01); the feed's part fits (.45 for .55), the rest is errors on hits, which ours can't make.
 - **Errors a game (read only):** .815 to .899; MLB about 1.0 to 1.06. DESIGN.md's error target stays flagged for the owner.
 - **Ruled.** (1) **`t13` is the base.** (2) **Next build now: step 7b2f40 (report 709), first base's three plays,** on `t13`. (3) Then who has the ball; the relay and the flip near the bag; the errors by man pinned again; the pass rule; seeds 687 to 690.
+
+### 709. Step 7b2f40: first base with a man on first: step on first and throw to second, his choice, the relay after his throw (part `t14` on a scratch copy; no verdict). **All five pinned rows came within two errors in one round. He goes to second first on 51.2 of 100 balls for MLB's 51.2 (was 69.6). Unfitted: himself at first, one out 24.0 for 23.6 (was 14.0); himself then second 11.7 for 10.3 (was 0); his double plays 36.1 for 33.9 (was 39.0), within two errors. No other man's row moved past the null pair. But the level of "himself" hides too few on soft balls and too many on harder ones** (Jan 1, 2027; `claude/r24-07b2f40`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no unplayed seed; one round; `tools/lib/audit/r24-07b2f40/`, `plan.md` pushed first)
+
+**Proof first.** Levers off on the new copy: `7aa3cff8`, `3cf0d972`, `07d2c0cf`. **`t14` is `6b9d2de7`.** `gametest 1000 7` printed all checks passed for each. Balls in play a game: MLB 51.3, `t13` 51.2, `t13n` 51.1, `t14` 51.4 (low ones 21.9, 21.8, 21.8, 21.9; fouls 0). Rows: first only, under two outs, launch under 9.5, no bunts, catches out of both sides. MLB 1,706 balls, `t13` 1,625, `t14` 1,706. Brackets: MLB 2024, 2025, 2026; ours four seasons; then the error. \* past two errors.
+
+#### What was built (`BALL.two.own1`; no conflict with the brief's table, so the architect wasn't asked)
+- **The play:** having carried the ball to first and got the batter, he throws to the man covering second, and the runner must be tagged. The turn is every man's turn at a bag (`pivot`). He throws only if the ball is no more than .25 s late, the relay's own rule.
+- **The choice:** if second passes his bar and he can beat the batter himself, he takes the play he believes likelier to make two. If only one's out passes, that one; if neither, the larger margin.
+- **The form of the bar,** on paper by misfit to the five pinned rows, plus 2 a number (the rule in `plan.md`):
+
+| form | misfit | with the numbers |
+|---|---|---|
+| flat | 16.6 | 22.6 |
+| by the throw's feet | 15.1 | 23.1 |
+| **by feet from his own bag** | **9.7** | **17.7** |
+
+- **Fitted together:** bar .963 s at his bag, less .221 for each 10 ft from it (spread .3 kept); tag .076 s; relay after his throw +.069 s.
+- **The replay was checked first** at `t13`'s levers, played then paper: second chosen 73.5, 73.4; himself 14.0, 13.9; feed 9.7, 9.9; second, one 30.6, 30.9; second, two 39.0, 39.3.
+
+#### The pinned rows (they say only that the fit took)
+| of 100 | MLB | `t13` | `t14` | errors off |
+|---|---|---|---|---|
+| second first, under 15 ft | 44.1 (43 48 42) 1.9 | 77.6 | 48.1 (53 41 46 52) 2.9 | 1.2 |
+| 15 to 30 ft | 59.6 (60 59 60) 1.8 | 70.2 | 54.8 (57 53 59 49) 2.3 | 1.7 |
+| 30 to 45 ft | 44.8 (47 38 48) 3.2 | 44.0 | 52.9 (53 57 44 57) 3.8 | 1.6 |
+| second too, of himself | 30.3 (29 26 35) 2.9 | 0 | 32.8 (33 35 37 26) 2.4 | .7 |
+| two, of second first | 46.1 (44 49 45) 1.7 | 56.1 | 47.6 (48 43 50 49) 1.7 | .6 |
+
+None is past two errors, so there was no second round.
+
+#### The unfitted rows (the test)
+| of 100 balls he has | MLB | `t13` | `t14` | off |
+|---|---|---|---|---|
+| himself at first, one out | 23.6 (23 26 22) 1.4 | 14.0 | 24.0 (22 26 22 26) 1.3 | +.4 |
+| feed to the man covering first | 5.6 (6 5 6) .6 | 9.7 | 7.6 (6 8 8 8) .6 | +2.0\* |
+| second first, one | 27.6 (29 26 28) 1.1 | 30.6 | 26.8 (28 28 26 26) 1.1 | -.8 |
+| second first, two | 23.6 (22 25 24) 1.0 | 39.0 | 24.4 (26 21 26 24) 1.1 | +.8 |
+| himself, then second | 10.3 (9 9 12) .9 | 0 | 11.7 (11 14 13 9) 1.1 | +1.5 |
+| error | 1.5 (2 1 2) .3 | 4.6 | 3.0 (4 3 3 2) .4 | +1.5\* |
+| nobody else out | 7.7 (9 8 7) .6 | 2.1 | 2.5 (3 0 3 4) .7 | -5.3\* |
+| **his double plays** | **33.9** (32 34 36) 1.1 | 39.0 | **36.1** (37 35 39 34) 1.2 | +2.2 |
+| out at second of gone for him | 93.3 (93 92 94) .8 | 94.6 | 95.5 (93 97 96 96) .9 | +2.2 |
+
+The last row leaves "himself, then second" out of MLB's "gone", so its 93.3 isn't the brief's 94.8. Error and nobody out together: 5.5 for 9.2 (`t13` 6.7), so he now fails too seldom.
+
+**By speed** (MLB, `t13`, `t14`):
+| | under 75 mph | 75 to 90 | 90 up |
+|---|---|---|---|
+| second too, of himself | 15.6, 0, 13.6 | 33.3, 0, 27.5 | 46.9, 0, 49.2 |
+| two, of second first | 30.6, 37.8, 29.8 | 46.6, 56.6, **55.6\*** | 62.0, 75.6, 66.2 |
+| his double plays | 20.1, 23.3, 19.2 | 35.9, 42.7, 40.6 | 48.0, 56.1, 54.0 |
+
+**What he does, by the ball** (MLB/`t13`/`t14`; \* `t14` past two errors):
+| | balls | himself, one | feed | second, one | second, two | himself then second | error | nobody |
+|---|---|---|---|---|---|---|---|---|
+| under 75 mph | 588, 644, 668 | 32/10/19\* | 7/23/18\* | 32/38/38\* | 14/23/16 | 6/0/3\* | 2/3/2 | 7/2/3\* |
+| 75 to 90 | 630, 494, 540 | 20/17/29\* | 5/2/2\* | 30/33/24\* | 26/43/29 | 10/0/11 | 2/5/4 | 7/1/1\* |
+| 90 up | 488, 487, 498 | 18/16/25\* | 4/0/0\* | 20/18/15 | 32/56/30 | 16/0/24\* | 1/7/3 | 9/3/2\* |
+| under 15 ft | 662, 669, 701 | 26/16/28 | 4/0/0\* | 17/30/19 | 27/47/29 | 20/0/19 | 3/5/3 | 3/2/2 |
+| 15 to 30 | 745, 751, 800 | 24/15/26 | 6/9/7 | 37/31/30\* | 22/39/25 | 3/0/8\* | 1/5/3\* | 7/2/1\* |
+| 30 to 45 | 239, 184, 172 | 19/6/6\* | 9/43/33\* | 26/31/43\* | 18/13/10\* | 8/0/0\* | 1/4/3 | 19/3/5\* |
+| 45 up (thin) | 60, 21, 33 | 7/0/0 | 7/67/55\* | 27/19/24 | 25/0/0\* | 10/0/0 | 0/0/0 | 25/14/21 |
+
+**By feet it fits under 15 ft in every kind but the feed. By speed it does not.**
+
+#### Guards (MLB, `t13`, the null's shift, `t14`): none moved
+| | MLB | `t13` | null | `t14` |
+|---|---|---|---|---|
+| went: second | 76.2 (77 76 76) | 77.9 | +1.0 | 78.6 |
+| third | 71.8 (72 73 70) | 71.7 | -1.7 | 70.9 |
+| short | 82.8 (82 83 83) | 82.7 | +.9 | 82.8 |
+| double plays: second | 43.4 (44 43 44) | 42.9 | +2.5 | 44.3 |
+| third | 40.6 (40 42 40) | 41.3 | +.3 | 40.7 |
+| short | 54.9 (55 56 54) | 55.1 | +2.2 | 55.9 |
+| the four | 44.8 (45 45 45) | 46.3 | +1.3 | 46.4\* |
+| himself of gone, under 30 ft: second | 31.3 (33 29 32) | 33.6 | -2.4 | 31.7 |
+| short | 48.1 (42 48 54) | 48.6 | -2.4 | 48.3 |
+| pitcher: went | 44.7 (49 42 43) | 49.7 | -4.3 | 46.7 |
+| out at second of gone | 89.9 (90 88 92) | 90.6 | -.4 | 90.4 |
+| turned of lead out | 64.8 (69 60 65) | 64.9 | +.9 | 66.1 |
+| infield hits of 1,000 | 61.3 (62 61 61) | 63.1 | -.6 | 63.6\* |
+
+- Hits and errors of 1,000, `t13` then `t14`: first 4.0, 4.0 and 1.7, 1.6; second 11.1, 11.3 and 3.4, 3.4; third 18.5, 18.2 and 4.6, 4.8; short 19.5, 19.8 and 5.0, 5.3. None moved. Several are off MLB as before (`out/read2-t14.txt`).
+- **The four's double plays didn't come down** (46.3, 46.4, still past two errors), though first's fell 2.9: second's and short's rose 1.4 and .8, less than the null pair's own shift.
+- Runs a team-game, read only: `t13` 4.339, null 4.322, `t14` 4.385 (4.39 4.35 4.38 4.41).
+
+#### Other states, his balls (read only; MLB, `t13`, `t14`)
+- Double plays: first and second 9.1, 30.7, **24.7\*** (moved toward MLB, still far off); first and third 21.5, 26.5, 24.3; full 11.0, 14.7, 14.1.
+- Gone to any base ahead: first and second 53.0, 63.9, 63.2\*; first and third 73.3, 61.6, 64.4; full 63.0, 42.8, 47.1\*.
+
+#### What cancels
+- **"Himself, one out" is right by 13 too few on soft balls against 7 to 9 too many on harder ones.** The bar asks only about feet, and MLB's also turns on speed.
+- **"Second first" 51.2 is right by +4.0 near the bag and +8.1 at 30 to 45 ft against -4.8 between.**
+- **His double plays, +2.2,** are about right on soft balls and 5 to 6 over from 75 mph up (1.4 and 1.7 errors each).
+- **From 30 ft out he feeds** (33 of 100 for 9), because the code lets him run to the bag only from within 22 ft; MLB's man still does it on 27 of 100. No lever here reaches that.
+
+#### Levers and what they trade against
+The bar moves himself against second first at every speed at once. The tag moves only "second too", and through his choice a little of who goes first. The relay's seconds trade with the bar: a higher bar drops the close plays and lifts "two of second first". The relay's own miss at 75 to 90 mph (55.6 for 46.6) can't be mended by one number.
+
+#### Told and got
+**The architect's:** 1. three pinned rows within two errors in one round: **right.** 2. His double plays within two errors: **right** (1.4). 3. Himself, one out within 4: **right** (.4). 4. No other man's guard past the null: **right.** Four of four.
+**Mine:** 1. the bar by his own bag wins: **right.** 2. All five within one error on paper, 30 to 45 ft low: **wrong** (up to 2.1 errors, and that row came high). 3. Tag over .12 s: **wrong**, .076. 4. Double plays within two errors: **right.** 5. The slope by speed flatter than MLB's: **wrong**, 14, 28, 49 for 16, 33, 47. 6. The feed stays past two errors over: **right**, just (2.3). Three of six.
+
+#### Chosen after rows were seen
+No lever, form or rule. `read40.py` was written after the paper fit and tried on `t13n`, before any `t14` row. Two faults in the new scripts (column names; an unset value) were mended before they printed a fit.
+
+#### Not verified
+- That a tag as third out with a man scoring from third is scored right: the rule is written (`runsCount`), and the checker passed, but I didn't look for such a play.
+- The new throw is never wild; the checker forbids an error on a groundout. MLB's rate of it wasn't counted.
+- How often MLB tries the throw and fails can't be read. Ours tried 271 times on 609 balls he took himself and got 200.
+
+**For the architect, suggested, not decided:** take `t14` as the ground ball's base. Left for later: how far he'll run to the bag himself (22 ft in the code), speed in his choice, and first and second taken.
