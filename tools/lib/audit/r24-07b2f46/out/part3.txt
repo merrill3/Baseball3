@@ -1,0 +1,40 @@
+PROOF balls in play a game: MLB 51.3; t14 51.4; of them fouls 0
+the ball at 1 after the catch, covering man starting at the catch: 1.27 1.82 2.11
+the ball at 2 after the catch, covering man starting at the catch: 1.32 1.57 1.86
+the ball at 3 after the catch, covering man starting at the catch: 1.57 1.93 2.48
+PIN forced 0 to 0.8: MLB 54.5 (35 68 59) 9.7 of 99; ours 319 runners
+PIN forced 0.8 to 1.2: MLB 33.6 (32 37 32) 1.9 of 637; ours 1496 runners
+PIN forced 1.2 to 99: MLB 16.6 (16 15 19) 1.2 of 1245; ours 1084 runners
+PIN unforced 0 to 1.2: MLB 17.5 (14 17 22) 2.6 of 337; ours 637 runners
+PIN unforced 1.2 to 99: MLB 11.2 (8 13 13) 1.5 of 439; ours 390 runners
+by `sure` (misfit; forced, unforced): 0.9: 147.6; +0.08, -0.16; 1.0: 78.7; +0.16, -0.20; 1.1: 32.5; +0.16, -0.20; 1.2: 8.2; +0.08, -0.20; 1.3: 3.8; +0.08, -0.20; 1.4: 13.1; +0.04, -0.20; 1.5: 22.9; -0.00, -0.24; 1.6: 27.9; -0.00, -0.24; 1.7: 31.7; -0.00, -0.24; 1.8: 34.7; -0.00, -0.24; 1.9: 37.4; -0.00, -0.24; 2.0: 38.8; -0.04, -0.24; 99: 40.0; -0.04, -0.24
+FIT: forced +0.08 s, unforced -0.20 s, sure 1.3, misfit 3.8 (forced 2.6, unforced 1.2)
+STOP RULE: TRIPPED
+the bands: forced 68.5 for 54.5 32.7 for 33.6 17.8 for 16.6; unforced 16.8 for 17.5 13.6 for 11.2
+NOT FITTED: paper for MLB
+  base 1, under 10         31.4 for 32.9 (1.7), -0.7 errors, of 1136 and 757
+  base 1, 10 to 25         15.2 for 15.6 (3.0), -0.1 errors, of 1005 and 706
+  base 2, under 10         47.4 for 23.1 (3.0), +6.8 errors, of 633 and 433
+  base 2, 10 to 25         36.4 for 18.0 (2.2), +6.2 errors, of 617 and 439
+  base 3, under 10         7.1 for 15.0 (2.4), -2.7 errors, of 260 and 227
+  base 3, 10 to 25         3.4 for 5.6 (1.7), -1.2 errors, of 275 and 195
+  second, first taken      60.5 for 28.0 (2.2), +10.9 errors, of 615 and 403
+  second, first empty      24.0 for 14.1 (1.9), +4.0 errors, of 635 and 469
+  third, bases full        14.1 for 2.6 (2.4), +3.0 errors, of 143 and 115
+  third, not full          2.0 for 13.7 (2.0), -5.5 errors, of 392 and 307
+  base 1 by pitcher        53.8 for 47.1 (5.4), +0.9 errors, of 103 and 85
+  base 1 by first          63.2 for 65.5 (3.5), -0.5 errors, of 316 and 255
+  base 1 by second         32.3 for 19.6 (1.9), +4.8 errors, of 647 and 429
+  base 1 by short          4.1 for 9.2 (1.5), -3.1 errors, of 603 and 392
+  base 1 by third          4.3 for 10.6 (1.8), -3.2 errors, of 472 and 302
+  base 2 by pitcher        48.1 for 31.4 (9.0), +1.5 errors, of 58 and 51
+  base 2 by first          34.4 for 11.9 (3.4), +4.8 errors, of 225 and 177
+  base 2 by second         45.9 for 23.9 (3.7), +4.8 errors, of 363 and 247
+  base 2 by short          42.6 for 26.4 (2.8), +4.2 errors, of 344 and 246
+  base 2 by third          40.7 for 11.9 (2.7), +7.0 errors, of 260 and 151
+WHAT CANCELS INSIDE A PIN (added after the rows were seen): paper for MLB (error), runners
+  forced 0 to 0.8: base 1 70.9 for 59.8 (9.4), 263 and 82; base 2 62.8 for 38.5 (13.5), 47 and 13; base 3 29.7 for 0.0 (0.0), 9 and 4
+  forced 0.8 to 1.2: base 1 21.8 for 36.8 (2.2), 1063 and 492; base 2 69.2 for 27.2 (4.2), 347 and 114; base 3 19.0 for 6.5 (5.1), 86 and 31
+  forced 1.2 to 99: base 1 11.1 for 14.5 (2.0), 815 and 889; base 2 46.2 for 27.9 (2.7), 221 and 276; base 3 2.3 for 1.2 (1.2), 48 and 80
+  unforced 0 to 1.2: base 2 25.3 for 13.6 (2.6), 400 and 176; base 3 2.6 for 21.7 (3.3), 237 and 161
+  unforced 1.2 to 99: base 2 21.9 for 14.3 (2.0), 235 and 293; base 3 1.0 for 4.8 (1.8), 155 and 146
