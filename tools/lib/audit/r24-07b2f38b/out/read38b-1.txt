@@ -1,0 +1,56 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t12b 51.2 | 21.8; t12bn 51.1 | 21.8; t13 51.2 | 21.8; rows in play that are fouls: 0
+PINNED, two of 100 chances under 30 ft
+second under 75                    MLB 42.8 (45 46 38) 3.3 | t12b 24.3 null +1.7 | t13 29.7 (31 28 32 29) 2.6: -13.1*
+second 75 up                       MLB 60.1 (59 59 62) 1.7 | t12b 54.5 null +0.6 | t13 51.9 (54 50 51 52) 1.2: -8.2*
+short under 75                     MLB 39.0 (37 40 39) 2.8 | t12b 30.4 null +1.0 | t13 33.3 (39 33 28 34) 2.6: -5.6
+short 75 up                        MLB 60.8 (63 59 60) 1.6 | t12b 60.1 null -1.4 | t13 57.4 (59 57 56 58) 1.2: -3.4
+second both                        MLB 56.3 (56 56 56) 1.6 | t12b 49.7 null +0.8 | t13 48.4 (51 46 48 49) 1.1: -7.9*
+short both                         MLB 55.5 (57 54 55) 1.4 | t12b 56.0 null -2.1 | t13 53.4 (55 54 51 54) 1.1: -2.0
+two at 30 to 45 ft
+second under 75                    MLB 20.2 (15 18 27) 3.6 | t12b 22.1 null -2.0 | t13 23.2 (28 7 28 27) 5.0: +3.0
+second 75 up                       MLB 50.7 (51 51 51) 1.6 | t12b 57.6 null +2.4 | t13 57.8 (61 55 60 56) 1.5: +7.1*
+short under 75                     MLB 35.4 (28 32 45) 5.0 | t12b 37.1 null -1.4 | t13 29.6 (30 32 25 32) 2.7: -5.8
+short 75 up                        MLB 60.3 (60 65 57) 2.3 | t12b 66.3 null +1.1 | t13 66.0 (64 66 66 67) 1.2: +5.7*
+double plays in all
+the four                           MLB 44.8 (45 45 45) 0.4 | t12b 47.2 null -0.4 | t13 46.3 (47 47 45 47) 0.5: +1.4*
+first                              MLB 33.9 (32 34 36) 1.1 | t12b 39.2 null -0.4 | t13 39.0 (40 41 35 40) 1.3: +5.1*
+second                             MLB 43.4 (44 43 44) 0.8 | t12b 44.6 null +0.2 | t13 42.9 (45 43 42 42) 0.7: -0.4
+third                              MLB 40.6 (40 42 40) 0.9 | t12b 41.7 null -0.8 | t13 41.3 (40 41 40 44) 0.8: +0.7
+short                              MLB 54.9 (55 56 54) 0.8 | t12b 56.2 null -0.5 | t13 55.1 (56 56 53 56) 0.7: +0.2
+705: gone under 30 ft
+second under 75                    MLB 73.4 (75 75 71) 3.0 | t12b 68.3 null -3.1 | t13 66.3 (66 72 62 64) 2.7: -7.1
+second 75 up                       MLB 84.2 (86 84 82) 1.3 | t12b 86.8 null +0.3 | t13 86.3 (84 86 85 89) 1.0: +2.1
+short under 75                     MLB 70.6 (71 65 76) 3.0 | t12b 65.6 null +1.9 | t13 68.6 (72 67 68 66) 2.6: -2.1
+short 75 up                        MLB 85.8 (88 87 83) 1.5 | t12b 86.6 null -0.4 | t13 86.9 (88 88 84 87) 1.0: +1.1
+UNFITTED: himself of gone under 30 ft
+second both speeds                 MLB 31.3 (33 29 32) 1.6 | t12b 31.0 null +0.5 | t13 33.6 (30 35 36 34) 1.3: +2.2
+second under 75                    MLB 39.3 (41 40 37) 3.8 | t12b 46.9 null +0.2 | t13 51.8 (51 48 53 57) 3.5: +12.5*
+second 75 up                       MLB 29.4 (31 27 31) 1.8 | t12b 28.6 null +0.7 | t13 31.0 (27 33 33 31) 1.4: +1.5
+short both speeds                  MLB 48.1 (42 48 54) 3.6 | t12b 47.6 null -0.2 | t13 48.6 (49 45 52 48) 1.4: +0.5
+short under 75                     MLB 39.4 (32 43 43) 3.7 | t12b 44.1 null +1.5 | t13 43.1 (47 36 49 38) 3.4: +3.8
+short 75 up                        MLB 50.5 (44 50 58) 3.9 | t12b 48.0 null -0.3 | t13 49.5 (49 46 53 50) 1.3: -1.0
+out at second of gone
+four, 0-30 ft                      MLB 96.8 (96 97 97) 0.4 | t12b 96.7 null -0.0 | t13 96.8 (97 97 96 96) 0.4: +0.0
+four, 30-60 ft                     MLB 96.2 (96 96 96) 0.3 | t12b 95.6 null -0.1 | t13 95.8 (95 97 96 95) 0.4: -0.5
+four, 60-90 ft                     MLB 95.0 (96 94 95) 0.6 | t12b 95.0 null -0.1 | t13 95.3 (96 96 95 95) 0.4: +0.3
+four, 90-300 ft                    MLB 95.7 (95 94 97) 1.2 | t12b 95.6 null -0.5 | t13 94.7 (94 96 93 96) 1.2: -1.0
+first                              MLB 94.3 (94 93 95) 0.7 | t12b 95.0 null -0.5 | t13 94.6 (95 95 94 95) 0.7: +0.3
+second                             MLB 96.4 (96 96 96) 0.3 | t12b 95.6 null +0.3 | t13 96.1 (96 97 96 96) 0.3: -0.3
+third                              MLB 95.5 (96 95 95) 0.5 | t12b 95.1 null +0.1 | t13 95.7 (96 97 96 94) 0.5: +0.2
+short                              MLB 96.4 (97 96 96) 0.3 | t12b 96.4 null -0.5 | t13 96.2 (96 97 96 96) 0.3: -0.2
+second under 30 ft                 MLB 97.0 (96 99 96) 0.8 | t12b 96.0 null +0.2 | t13 96.5 (97 98 95 96) 0.6: -0.5
+short under 30 ft                  MLB 96.6 (96 96 97) 0.6 | t12b 97.3 null -0.4 | t13 97.1 (97 97 97 96) 0.4: +0.5
+out at second of gone by the runner third (slow, middle, fast)
+four runner third 0                MLB 96.1 (96 96 96) 0.4 | t12b 95.6 null +1.0 | t13 96.1 (96 98 96 96) 0.5: +0.0
+four runner third 1                MLB 96.2 (96 96 97) 0.3 | t12b 95.8 null -0.4 | t13 95.9 (95 97 96 95) 0.5: -0.3
+four runner third 2                MLB 95.4 (96 95 95) 0.4 | t12b 95.8 null -0.5 | t13 95.7 (96 95 95 96) 0.3: +0.3
+pitcher runner third 0             MLB 91.4 (94 86 96) 2.9 | t12b 87.0 null +3.3 | t13 88.2 (91 90 90 81) 2.3: -3.2
+pitcher runner third 1             MLB 90.7 (89 96 88) 2.6 | t12b 89.5 null +2.9 | t13 90.8 (87 92 94 91) 1.5: +0.1
+pitcher runner third 2             MLB 87.7 (88 82 93) 3.0 | t12b 89.3 null +2.6 | t13 92.3 (88 95 93 94) 1.7: +4.7
+went by man
+second went                        MLB 76.2 (77 76 76) 0.7 | t12b 78.6 null -1.3 | t13 77.9 (78 78 78 78) 0.6: +1.7
+short went                         MLB 82.8 (82 83 83) 0.6 | t12b 82.4 null -0.6 | t13 82.7 (85 83 80 84) 0.9: -0.1
+slopes, went, fast less slow runner (the four)
+  under 75 MLB -9.2 (2.2) | t12b -14.0 (3.2) t12bn -13.4 (2.3) t13 -14.8 (2.3)
+  75 to 90 MLB -7.0 (2.3) | t12b -6.7 (2.0) t12bn -9.8 (1.5) t13 -8.5 (1.5)
+  90 up MLB -8.4 (1.5) | t12b -5.6 (1.2) t12bn -6.1 (1.2) t13 -5.8 (1.2)
