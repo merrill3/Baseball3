@@ -86,6 +86,10 @@ module.exports = function (t) {
       const got = only('tossOn', [0, 1, 2].map((k) => (k === i ? 3 : 0)));
       assert.ok(got.length > 0 && got.every((x) => is(x.on)), 'group ' + i + ': ' + got.length);
     }
+    for (const k in Y2.infOn) assert.ok(Y2.infOn[k][1] > 1 && Y2.infOn[k][1] > Y2.infOn[k][0], k);
+    const w = often(12), got = []; w.infOn = {}; for (const k in w.inf) w.infOn[k] = [0, 2, 0];
+    games(12, w, (p, c, on) => { if (p.err && HB[p.code] && OF.indexOf(p.err.pos) < 0) got.push(on); });
+    assert.ok(got.some((b) => b[1]) && got.every((b) => b[1] || !b.some(Boolean)), 'an infielder\'s, ' + got.length);
   });
 
   t.test('errors on hits: a fly-ball single is misplayed more than a ground-ball one, and the word is read by the launch angle', () => {
@@ -96,8 +100,8 @@ module.exports = function (t) {
     }
   });
 
-  t.test('errors on hits: the two newer words may be left out, and at 1 they change nothing', () => {
-    const ones = often(12); ones.tossOn = ones.toss.map((r) => r.map(() => [1, 1, 1])); ones.missBall = ones.miss.map((r) => r.map(() => [1, 1, 1]));
+  t.test('errors on hits: the three newer words may be left out, and at 1 they change nothing', () => {
+    const ones = often(12); ones.tossOn = ones.toss.map((r) => r.map(() => [1, 1, 1])); ones.missBall = ones.miss.map((r) => r.map(() => [1, 1, 1])); ones.infOn = {}; for (const k in ones.inf) ones.infOn[k] = [1, 1, 1];
     const log = (w) => JSON.stringify(games(6, w).out.map((x) => x.g.log));
     assert.strictEqual(log(ones), log(often(12)));
     const both = often(12); both.tossOn = Y2.tossOn; both.missBall = Y2.missBall; assert.notStrictEqual(log(both), log(often(12)));

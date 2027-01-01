@@ -25,16 +25,18 @@ print('3. the infield throw, somebody on: errors MLB made, errors 730\'s words (
 far=0
 for b in range(3):
     m=g.bg.eq(b); E=ex[m].sum(); k=g.own[m].sum(); s=np.sqrt((ex[m]*(1-ex[m])).sum()); far=max(far,abs(k-E)/s); print('  %-22s %3d for %5.1f, %+.1f | %s'%(BG[b],k,E,(k-E)/s,rate(g[m],g.own[m])))
-print('  ->','PAST TWO: build it' if far>2 else 'none past two: not built')
+s=g.bg.eq(1); E1,E0=ex[s].sum(),ex[~s].sum(); k1,k0=g.own[s].sum(),g.own[~s].sum(); z=(k1-(k1+k0)*E1/(E1+E0))/np.sqrt((k1+k0)*E1*E0/(E1+E0)**2)
+print('  second taken against the rest (the third group has under 30 errors, so it is joined to first only; the two share one total, so this is the test): %d for %.1f and %d for %.1f, %+.2f errors apart; the largest group by itself %.2f'%(k1,E1,k0,E0,z,far)); BUILD=abs(z)>2
+print('  ->','PAST TWO: built' if BUILD else 'not past two: not built')
 # 4. the multipliers: old cell x a[cell] x f[group], raked inside each hit (triples with doubles); a group under 30 errors joined to its neighbour
 def groups(d,c,g,order):
     G=[[i] for i in order]; n=lambda z:int(d[c][d[g].isin(z)].sum())
     while len(G)>1 and min(map(n,G))<30:
         i=min(range(len(G)),key=lambda j:n(G[j])); js=[j for j in (i-1,i+1) if 0<=j<len(G)]; j=min(js,key=lambda j:n(G[j])); a,b=min(i,j),max(i,j); G[a:b+1]=[G[a]+G[b]]
     return G,[n(z) for z in G]
-def rake(d,c,cell,g,order,old,name):
+def rake(d,c,cell,g,order,old,name,want=None):   # want: errors a cell should give, where the old word isn't the cell's own count (the infield's product)
     """{(cell, group): multiplier}"""
-    G,n=groups(d,c,g,order); print('  %s: groups %s with %s errors'%(name,G,n)); cs=sorted(d[cell].unique()); K=np.array([[((d[cell]==k)&d[g].isin(z)).sum() for z in G] for k in cs],float); ec=np.array([d[c][d[cell]==k].sum() for k in cs],float); eg=np.array([d[c][d[g].isin(z)].sum() for z in G],float)
+    G,n=groups(d,c,g,order); print('  %s: groups %s with %s errors'%(name,G,n)); cs=sorted(d[cell].unique()); K=np.array([[((d[cell]==k)&d[g].isin(z)).sum() for z in G] for k in cs],float); ec=np.array([d[c][d[cell]==k].sum() if want is None else want[k] for k in cs],float); eg=np.array([d[c][d[g].isin(z)].sum() for z in G],float); eg*=ec.sum()/eg.sum()
     p=ec/K.sum(1); assert np.allclose(p,[old(k) for k in cs],atol=6e-6),(p,[old(k) for k in cs]); a=np.ones(len(cs)); f=np.ones(len(G))
     for _ in range(500):
         f=eg/(K*(p*a)[:,None]).sum(0); w=(K*f).sum(1); a=K.sum(1)/w
@@ -47,5 +49,7 @@ for hs,n in (((1,),'single'),((2,3),'double and triple')):
     for (k,i),v in rake(d,'thr','cell','bg',[1,0,2],lambda k:Y['toss'][k//10-1][k%10],'throw, '+n).items(): tossOn[k//10-1][k%10][i]=round(v,4)
     d=q[q.hb.isin(hs)&q.lg.notna()].copy(); d['cell']=d.hb*10+d.occ.gt(0)
     for (k,i),v in rake(d,'mis','cell','lg',[0,1,2],lambda k:Y['miss'][k//10-1][k%10],'misplay, '+n).items(): missBall[k//10-1][k%10][i]=round(v,4)
+if BUILD:
+    d=g.copy(); d['cell']=d.pos.astype(int); m=rake(d,'own','cell','bg',[1,0,2],lambda k:Y['inf'][POS[k-1]]*Y['on'],'infield throw',ex.groupby(d.cell).sum()); Y['infOn']={POS[p-1]:[round(m[p,i],4) for i in range(3)] for p in range(1,7)}
 Y['tossOn']=tossOn; Y['missBall']=missBall; json.dump(W,open(H0+'/arms/y2.json','w')); W['BALL.nil']=True; json.dump(W,open(H0+'/arms/y2n.json','w'))
-print('5. tossOn =',json.dumps(tossOn)); print('   missBall =',json.dumps(missBall))
+print('5. tossOn =',json.dumps(tossOn)); print('   missBall =',json.dumps(missBall)); print('   infOn =',json.dumps(Y.get('infOn')))
