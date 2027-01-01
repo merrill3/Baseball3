@@ -1,5 +1,5 @@
 # 7b2f36 (705), part 3: MLB with its years, t10 (base), its null pair's shift, t11. * past two errors from MLB; MOVED past two errors from t10 and past the null shift. Caught in the air out of both sides.   python3 -I -W ignore read36.py 1|2|3
-import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(sys.argv[0]))); import read34; from read34 import *; from lib36 import *
+import os,sys; H_=os.path.dirname(os.path.abspath(sys.argv[0])); sys.path[:0]=[H_,H_+'/../r24-07b2f34']; import read34; from read34 import *; from lib36 import *
 AR=read34.AR=['t10','t10n','t11']; import io,contextlib
 def cap(f):
     def g(*a,**k):
@@ -22,7 +22,7 @@ if PT=='1':
         print('  '+en[i],'MLB',sl(M),'|',' '.join(x+' '+sl(O[x]) for x in AR))
 if PT=='2':
     print('double plays'); R('the four',fr,TU); [R(nm[p],lambda d,p=p:d.end==p,TU) for p in P4]; [R(nm[p]+' under 30 ft',band(p,0,30),TU) for p in (4,6)]; [R(nm[p]+' turned of out, '+w,band(p,0,30),TU,lambda d,v=v:d[d.out2&(d.self==v)]) for p in (4,6) for w,v in (('himself',True),('fed',False))]
-    print("relay, seconds ours is early on MLB's batters"); mz=M0; Z=relM(m6)
+    print("relay, seconds to take off our arrival to turn as many as MLB (plus: ours is late)"); mz=M0; Z=relM(m6)
     zm=relM(M0)
     for p in (4,6):
         for w,v in (('fed',False),('himself',True)):
