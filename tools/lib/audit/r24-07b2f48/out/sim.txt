@@ -1,0 +1,47 @@
+pairs of rows correlated past .3: 66 of 2775; largest off the diagonal 0.77
+share of right models passing: no more than k past two and none past three, k = 0 1 2 ..
+ way 1 errors known | rows past two of 100: 4.5, past three 0.27
+   A (18) 44.6 78.2 91.1 94.5 95.2 95.4 95.4 | none past three alone 95.4, past 3.5 99.2, past 4 99.9
+   B ( 5) 79.4 97.1 98.7 98.7 98.7 98.7 98.7 | none past three alone 98.7, past 3.5 99.8, past 4 100.0
+   C (16) 51.9 81.1 92.0 95.1 95.8 96.0 96.0 | none past three alone 96.0, past 3.5 99.3, past 4 99.9
+   D (15) 55.3 82.8 92.3 95.4 96.1 96.3 96.3 | none past three alone 96.3, past 3.5 99.3, past 4 99.9
+   E ( 6) 78.1 94.4 98.0 98.4 98.5 98.5 98.5 | none past three alone 98.5, past 3.5 99.7, past 4 100.0
+   F (15) 49.9 83.1 93.7 95.7 96.0 96.1 96.1 | none past three alone 96.1, past 3.5 99.3, past 4 99.9
+   all (75) 4.7 17.1 34.4 51.4 64.6 73.3 78.2 80.7 81.9 82.4 | none past three alone 82.7, past 3.5 96.7, past 4 99.5
+ way 2 as the rule is used | rows past two of 100: 4.6, past three 0.55
+   A (18) 38.0 69.8 82.5 85.7 86.3 86.4 86.4 | none past three alone 86.4, past 3.5 94.3, past 4 97.6
+   B ( 5) 77.7 95.4 97.0 97.1 97.1 97.1 97.1 | none past three alone 97.1, past 3.5 99.0, past 4 99.7
+   C (16) 54.3 83.4 92.4 94.4 94.8 94.8 94.9 | none past three alone 94.9, past 3.5 98.7, past 4 99.7
+   D (15) 48.4 78.1 87.7 90.1 90.6 90.6 90.7 | none past three alone 90.7, past 3.5 96.5, past 4 98.7
+   E ( 6) 74.7 93.7 96.3 96.4 96.4 96.4 96.4 | none past three alone 96.4, past 3.5 98.8, past 4 99.6
+   F (15) 56.1 86.4 94.0 95.1 95.2 95.2 95.2 | none past three alone 95.2, past 3.5 98.5, past 4 99.5
+   all (75) 3.5 13.7 28.5 43.0 53.9 60.5 64.0 65.6 66.2 66.4 | none past three alone 66.5, past 3.5 86.6, past 4 94.8
+ way 3 independent | rows past two of 100: 4.6, past three 0.27
+   A (18) 43.2 78.1 91.5 94.7 95.2 95.3 95.3 | none past three alone 95.3, past 3.5 99.1, past 4 99.9
+   B ( 5) 79.3 97.0 98.6 98.7 98.7 98.7 98.7 | none past three alone 98.7, past 3.5 99.8, past 4 100.0
+   C (16) 47.3 81.8 93.0 95.4 95.7 95.8 95.8 | none past three alone 95.8, past 3.5 99.2, past 4 99.9
+   D (15) 49.4 83.0 93.6 95.7 96.0 96.0 96.0 | none past three alone 96.0, past 3.5 99.3, past 4 99.9
+   E ( 6) 75.7 95.9 98.3 98.4 98.4 98.4 98.4 | none past three alone 98.4, past 3.5 99.7, past 4 100.0
+   F (15) 49.7 83.2 93.7 95.8 96.0 96.1 96.1 | none past three alone 96.1, past 3.5 99.3, past 4 99.9
+   all (75) 3.0 13.1 30.1 48.7 63.7 73.2 78.2 80.5 81.4 81.7 | none past three alone 81.8, past 3.5 96.6, past 4 99.5
+none past 3.0: start {'A': 3, 'B': 1, 'C': 3, 'D': 3, 'E': 2, 'F': 2} whole 77.0 63.3 | end {'A': 5, 'B': 2, 'C': 4, 'D': 4, 'E': 3, 'F': 4} whole by way 1 and 2: 82.3 66.3
+none past 3.5: start {'A': 3, 'B': 1, 'C': 3, 'D': 3, 'E': 2, 'F': 2} whole 88.6 81.3 | end {'A': 5, 'B': 3, 'C': 5, 'D': 5, 'E': 3, 'F': 4} whole by way 1 and 2: 96.5 86.5
+none past 4.0: start {'A': 3, 'B': 1, 'C': 3, 'D': 3, 'E': 2, 'F': 2} whole 90.8 88.5 | end {'A': 3, 'B': 2, 'C': 3, 'D': 3, 'E': 2, 'F': 2} whole by way 1 and 2: 92.4 90.2
+ADDED after the first run (not in plan.md): of ALL rows at most m past three, none past four, and the k a group
+  m 1, k A3 B1 C3 D3 E2 F2: way 1 89.3, way 2 84.5
+  m 1, k A4 B2 C3 D3 E2 F3: way 1 93.9, way 2 88.0
+  m 1, k A5 B2 C4 D4 E3 F4: way 1 96.6, way 2 89.5
+  m 2, k A3 B1 C3 D3 E2 F2: way 1 90.7, way 2 88.0
+  m 2, k A4 B2 C3 D3 E2 F3: way 1 95.4, way 2 91.9
+  m 2, k A5 B2 C4 D4 E3 F4: way 1 98.4, way 2 93.7
+MLB's years against the other two (past two / past three)
+  2024 A 2/1 B 1/0 C 0/0 D 0/0 E 1/0 F 0/0 | all 4/1, mean squared 1.4 1.6 0.6 0.6 1.7 0.3 | past three: A hits, 90 up mph, under -10 +3.0
+    sampling only A 2/1 B 1/0 C 0/0 D 1/0 E 1/0 F 0/0 | all 5/1, mean squared 1.6 1.6 0.6 0.9 1.7 0.4 | past three: A hits, 90 up mph, under -10 +3.0
+  2025 A 3/1 B 0/0 C 0/0 D 0/0 E 0/0 F 1/0 | all 4/1, mean squared 1.8 0.8 0.7 1.0 1.4 0.9 | past three: A hits, under 75 mph, 0 up +3.6
+    sampling only A 3/1 B 0/0 C 0/0 D 0/0 E 0/0 F 1/0 | all 4/1, mean squared 1.9 0.9 0.8 1.1 1.6 0.9 | past three: A hits, under 75 mph, 0 up +3.6
+  2026 A 0/0 B 0/0 C 1/0 D 2/0 E 0/0 F 0/0 | all 3/0, mean squared 1.2 0.8 0.7 1.7 0.5 1.0 | past three: 
+    sampling only A 3/0 B 0/0 C 1/0 D 2/0 E 0/0 F 0/0 | all 6/0, mean squared 1.8 1.0 0.7 1.7 0.6 1.1 | past three: 
+null pair
+  t14 against MLB A 6/4 B 4/2 C 3/1 D 3/1 E 0/0 F 9/6 | all 25/14, mean squared 8.8 9.4 2.9 2.8 0.3 10.9 | past three: A hits, 75 to 90 mph, under -10 +3.3; A hits, 90 up mph, -10 to 0 +5.6; A hits, -27 to -9 degrees +5.9; A hits, -9 to 9 degrees +6.8; B hits, third -3.5; B hits, short +4.4; C gone, the four, 75 to 90 +4.6; D double plays, the four, under 75 -3.8; F throw, first -3.8; F throw, second +6.2; F throw, third -5.3; F throw, pitcher -4.1; F words, kinds ours makes, first -5.5; F words, kinds ours makes, third -3.4
+  t14n against MLB A 5/3 B 3/1 C 3/2 D 5/3 E 0/0 F 7/4 | all 23/13, mean squared 7.4 6.4 3.0 4.3 1.0 8.3 | past three: A hits, 90 up mph, -10 to 0 +4.9; A hits, -27 to -9 degrees +6.8; A hits, -9 to 9 degrees +5.6; B hits, short +3.7; C gone, the four, 75 to 90 +4.0; C gone, the four, fast runner +3.2; D double plays, the four, under 75 -4.1; D double plays, the four, 90 up +3.1; D first: feed, one out +3.6; F throw, second +4.7; F throw, third -5.2; F throw, pitcher -3.3; F words, kinds ours makes, first -5.5
+  t14n against t14 A 1/1 B 0/0 C 0/0 D 0/0 E 0/0 F 0/0 | all 1/1, mean squared 1.3 0.7 0.5 0.6 0.2 0.8 | past three: A infield hits, sprint 0 to 26 +3.2

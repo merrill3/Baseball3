@@ -1,0 +1,18 @@
+double plays of 100 had, catches out of both, under two outs, read only: MLB | today | t14
+first and second  first    9.1 (1.1) | 26.8 (1.5) | 24.7 (1.5) *
+first and second  second   47.9 (2.2) | 42.9 (1.7) | 52.1 (1.4) 
+first and second  third    47.3 (1.6) | 32.9 (1.9) | 39.2 (1.4) *
+first and second  short    53.4 (1.4) | 28.4 (1.4) | 59.9 (1.2) *
+first and second  pitcher  23.7 (4.4) | 26.7 (1.7) | 32.5 (2.7) 
+first and third   first    21.5 (2.7) | 29.2 (2.6) | 24.3 (3.9) 
+first and third   second   36.5 (2.3) | 49.8 (2.0) | 49.1 (2.2) *
+first and third   third    31.3 (3.6) | 31.7 (1.7) | 41.8 (2.8) *
+first and third   short    49.5 (5.0) | 49.7 (1.9) | 59.2 (2.1) 
+first and third   pitcher  20.1 (3.0) | 37.5 (2.4) | 26.2 (3.9) 
+full              first    11.0 (3.4) | 12.9 (4.2) | 14.1 (2.0) 
+full              second   39.6 (3.3) | 45.6 (2.9) | 45.8 (2.7) 
+full              third    38.3 (3.9) | 11.6 (2.1) | 31.3 (2.3) 
+full              short    49.8 (2.8) | 26.8 (3.0) | 53.1 (3.0) 
+full              pitcher  29.1 (3.8) | 42.6 (4.0) | 42.8 (3.7) *
+none runs a team-game 4.506 (4.47 4.47 4.49 4.59)
+t14 runs a team-game 4.385 (4.39 4.35 4.38 4.41)
