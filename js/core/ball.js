@@ -1431,7 +1431,8 @@
     const OH = E.onHit, hitTo = bTo;
     if (OH) { // step 7b2y3b: a misplay by who is on, or (with somebody on) a throw by the outs, both by the hit; one draw for the two
       if (OUTF[fd.pos] && bTo < 4) {
-        const ends = plans.map((pl) => (pl ? pl.to : null)), on = ends.some((e) => e !== null), miss = OH.miss[bTo - 1][on ? 1 : 0] * fd.hands, toss = on ? OH.toss[bTo - 1][g.outs] * fd.hands : 0, u = g.rng.next();
+        const ends = plans.map((pl) => (pl ? pl.to : null)), on = ends.some((e) => e !== null), miss = OH.miss[bTo - 1][on ? 1 : 0] * fd.hands * (OH.missBall ? OH.missBall[bTo - 1][on ? 1 : 0][c.la < 10 ? 0 : c.la < 25 ? 1 : 2] : 1),
+          toss = on ? OH.toss[bTo - 1][g.outs] * fd.hands * (OH.tossOn ? OH.tossOn[bTo - 1][g.outs][ends[1] !== null ? 1 : ends[2] !== null ? 2 : 0] : 1) : 0, u = g.rng.next();
         if (u < miss + toss) {
           const r = afterError(g, OH, u < miss ? 'miss' : 'toss', bTo, ends);
           err = errorOf(fd.pos, u < miss ? 'misplay' : 'throw', r);

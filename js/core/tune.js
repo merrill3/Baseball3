@@ -1305,6 +1305,10 @@
     //   bat { miss, toss, inf }, the batter past the hit: none [1, 2, 3 bases] with nobody on; some [after a single, after a double], each [stays, when a runner
     //     could still move; then of those who go, 1, 2, 3 bases]. A triple's batter scores.
     //   run { miss, toss, inf }, a runner past where the hit left them: [the batter stayed, the batter went], each [[0, 1, 2 from second], [0, 1 from third]].
+    // Two more words (step 7b2y3b2, state.md 733; r24-07b2y3b2/shares2.py), each may be left out and then changes nothing. Both are multipliers whose mean over MLB's own
+    // hits in each cell of the word they go on is 1, so miss and toss stay MLB's rates there:
+    //   tossOn, x toss: [single, double, triple], each [0, 1, 2 out], each [first only; second taken, whatever else; third taken and second empty], the bases before the hit.
+    //   missBall, x miss: [single, double, triple], each [nobody on, somebody on], each [launch under 10 degrees, 10 to 25, 25 up].
     onHit: null,
     // R2.3r6 (state.md 337): catcher's interference, a chance per plate appearance at the batter's first swing (fitted on
     // seeds 13-14 to B-Ref's XI, 0.019 a team-game, r1 290), and the catcher's throw getting away on a steal that was safe,
