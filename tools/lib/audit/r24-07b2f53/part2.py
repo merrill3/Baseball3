@@ -11,8 +11,8 @@ class Paper:
         o=s.o=low(ours46(a)).reset_index(drop=True); X=json.load(open(W+'split44.json')); M=lambda c:np.stack([o[c+str(k)].values for k in (1,2,3)],1); s.on=np.stack([o['on%d'%k].values for k in (1,2,3)],1).astype(bool); s.go=M('g')==1; s.run=s.on&~s.go
         s0,v0,v=M('s0'),M('v0'),M('v'); s.w0=split(X,s0,v); s.w1=back(dict(split=X),s0,v0,v); s.tc=o.tc.values[:,None]; s.fo=np.stack([forced(o,k) for k in (1,2,3)],1); s.low=(o.la.values<10)[:,None]
         h=M('rea')/2; s.cov=M('cov'); s.leg=s.cov-h; s.ft=s.tc+M('rel')+M('fly'); s.own=M('own'); late=~s.fo.copy(); late[:,0]=False; late[o.on1.values.astype(bool),:]=False; s.wt=late; s.v=v
-    def p(s,x,one=True,gap2=None):
-        gap,lean,wait=x; L=s.fo&s.low; arr=np.where(L,s.w1+lean,s.w0); cov=np.where(s.wt,s.tc+wait+s.leg,s.cov); ball=np.minimum(s.own,np.maximum(s.ft,cov))+gap+TAG; m=np.where(s.run,arr-ball,-99.); q=1/(1+np.exp(np.clip(-m/SD,-500,500)))
+    def p(s,x,one=True):
+        gap,lean,wait=x[:3]; rel=x[3] if len(x)>3 else 0; L=s.fo&s.low; arr=np.where(L,s.w1+lean,s.w0); cov=np.where(s.wt,s.tc+wait+s.leg,s.cov); thr=np.maximum(s.ft+rel,cov); ball=np.minimum(s.own,thr)+gap+TAG; s.foot=s.own<thr; m=np.where(s.run,arr-ball,-99.); q=1/(1+np.exp(np.clip(-m/SD,-500,500)))
         if one: q=np.where(m>=m.max(1,keepdims=True),q,0)
         return np.where(s.run,q,0)
     def rows(s,x,**k):
@@ -37,3 +37,4 @@ def fit(pp,r0,pins,errs,z0,lo,hi,use=(0,1,2)):
     return val,least_squares(lambda x:(val(x)-pins)/errs,z0,bounds=(lo,hi),diff_step=.01,x_scale=(.1,.1,.3))
 if __name__=='__main__' and sys.argv[1]=='check': checkB('t14'); checkB('t16f')
 if __name__=='__main__' and sys.argv[1]=='fit': exec(open(H53+'/fit53.py').read())
+if __name__=='__main__' and sys.argv[1]=='second': exec(open(H53+'/second53.py').read())
