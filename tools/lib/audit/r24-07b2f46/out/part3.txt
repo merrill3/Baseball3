@@ -32,3 +32,9 @@ NOT FITTED: paper for MLB
   base 2 by second         45.9 for 23.9 (3.7), +4.8 errors, of 363 and 247
   base 2 by short          42.6 for 26.4 (2.8), +4.2 errors, of 344 and 246
   base 2 by third          40.7 for 11.9 (2.7), +7.0 errors, of 260 and 151
+WHAT CANCELS INSIDE A PIN (added after the rows were seen): paper for MLB (error), runners
+  forced 0 to 0.8: base 1 70.9 for 59.8 (9.4), 263 and 82; base 2 62.8 for 38.5 (13.5), 47 and 13; base 3 29.7 for 0.0 (0.0), 9 and 4
+  forced 0.8 to 1.2: base 1 21.8 for 36.8 (2.2), 1063 and 492; base 2 69.2 for 27.2 (4.2), 347 and 114; base 3 19.0 for 6.5 (5.1), 86 and 31
+  forced 1.2 to 99: base 1 11.1 for 14.5 (2.0), 815 and 889; base 2 46.2 for 27.9 (2.7), 221 and 276; base 3 2.3 for 1.2 (1.2), 48 and 80
+  unforced 0 to 1.2: base 2 25.3 for 13.6 (2.6), 400 and 176; base 3 2.6 for 21.7 (3.3), 237 and 161
+  unforced 1.2 to 99: base 2 21.9 for 14.3 (2.0), 235 and 293; base 3 1.0 for 4.8 (1.8), 155 and 146

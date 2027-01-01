@@ -30,3 +30,11 @@ for b in (1,2,3):
 for b,f,n in ((2,True,'second, first taken'),(2,False,'second, first empty'),(3,True,'third, bases full'),(3,False,'third, not full')): line(n,r[(r.b==b)&(r.f==f)],m[(m.b==b)&(m.f==f)])
 for b in (1,2):
     for p in (1,3,4,6,5): line('base %d by %s'%(b,nm46[p]),r[(r.b==b)&(r.who==p)],m[(m.b==b)&(m.who==p)])
+print('WHAT CANCELS INSIDE A PIN (added after the rows were seen): paper for MLB (error), runners')
+for f,w in ((True,'forced'),(False,'unforced')):
+    for a,b in (BANDS[0][1:],BANDS[1][1:],BANDS[2][1:]) if f else ((0,1.2),(1.2,99)):
+        L=[]
+        for k in (1,2,3):
+            x,y=r[(r.b==k)&(r.f==f)&(r.tc>=a)&(r.tc<b)],m[(m.b==k)&(m.f==f)&(m.tc>=a)&(m.tc<b)]
+            if len(x) and len(y): s=sh(y); L.append('base %d %.1f for %.1f (%.1f), %d and %d'%(k,100*x.p.mean(),s[0],s[1],len(x),len(y)))
+        print('  %s %s to %s: %s'%(w,a,b,'; '.join(L)))
