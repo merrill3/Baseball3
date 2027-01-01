@@ -111,6 +111,7 @@ function check(g, B3) {
           L(s.p).runs++;
           if (usedSeq[ft].indexOf(s.p) < 0) bad('a run charged to ' + s.p + ', who has not pitched');
         }
+        const wasOn = bases;
         bases = e.bs.slice();
         const onBase = e.bs.filter((x) => x !== null);
         if (new Set(onBase).size !== onBase.length) bad('a runner on two bases');
@@ -124,14 +125,24 @@ function check(g, B3) {
         if (e.err) {
           const POS = ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF'];
           if (POS.indexOf(e.err.pos) < 0 || (e.err.pos !== 'P' && !g.teams[ft].byPos[e.err.pos])) bad('an error charged to no fielder on the field');
-          if (e.err.bases !== 1) bad('an advance-only error of ' + e.err.bases + ' bases');
-          if (!Array.isArray(e.err.r) || !e.err.r.length) bad('an advance-only error that moved no one');
           const HB = { '1B': 1, '2B': 2, '3B': 3 };
+          const N = e.err.n; // ERR.onHit (step 7b2y3b): each one's own bases, one to three
+          if (N ? !HB[e.res] || N.length !== (e.err.r || []).length || N.some((x) => !(x >= 1 && x <= 3)) || e.err.bases !== Math.max.apply(null, N) : e.err.bases !== 1) bad('an advance-only error of ' + e.err.bases + ' bases');
+          if (!Array.isArray(e.err.r) || !e.err.r.length) bad('an advance-only error that moved no one');
           if (HB[e.res]) {
-            if (['LF', 'CF', 'RF'].indexOf(e.err.pos) < 0) bad('an error on a hit charged to an infielder');
+            if (!N && ['LF', 'CF', 'RF'].indexOf(e.err.pos) < 0) bad('an error on a hit charged to an infielder');
             const at = e.bs.indexOf(e.b) + 1, scored = e.sc.some((x) => x.r === e.b);
             const walkoff = g.result && g.result.reason === 'walkoff' && !log.slice(k + 1).some((x) => x.e === 'pa'); // bases not kept
-            if (e.err.r.indexOf(e.b) < 0 || (!walkoff && !(at === HB[e.res] + 1 || (HB[e.res] === 3 && scored)))) bad('a ' + e.res + ' with an error, the batter not one base past it');
+            if (N) { // the batter where the hit and the error say; each runner moved at least what the error gave; nobody out
+              const own = e.err.r.indexOf(e.b) < 0 ? 0 : N[e.err.r.indexOf(e.b)], to = HB[e.res] + own;
+              if (!walkoff && !(at === to || (to === 4 && scored))) bad('a ' + e.res + ' with an error, the batter not where the hit and the error leave off');
+              if (!walkoff) e.err.r.forEach((id, i) => {
+                const was = wasOn.indexOf(id) + 1, now = e.sc.some((x) => x.r === id) ? 4 : e.bs.indexOf(id) + 1;
+                if (id !== e.b && (!was || now - was < N[i])) bad('an error gave a runner bases the runner did not take');
+              });
+              saw(['LF', 'CF', 'RF'].indexOf(e.err.pos) < 0 ? 'error on an infield hit, runners advance' : 'outfielder\'s ' + e.err.k + ' on a hit, runners advance');
+              if (Math.max.apply(null, N) > 1) saw('error on a hit gives two bases or more');
+            } else if (e.err.r.indexOf(e.b) < 0 || (!walkoff && !(at === HB[e.res] + 1 || (HB[e.res] === 3 && scored)))) bad('a ' + e.res + ' with an error, the batter not one base past it');
             saw('error on a hit, runners advance');
           } else if (e.res === 'FC') {
             if (e.out !== 1 && e.out !== 0) bad('an error on a relay with ' + e.out + ' outs');
