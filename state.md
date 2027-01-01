@@ -43991,3 +43991,84 @@ MLB also writes .117 a game as a fielder's choice though an error lost the out; 
 - **Told and got (mine): three and a half of five.** Wrong that MLB's slope would mend the soft side.
 - **Survivor check:** balls without bat tracking (3 of 100 soft, 8 of 100 hard) go less to pull; against all MLB balls the hard miss is 3.8 and 3.2, not 4.4 and 3.6. The finding stands; the size is the smaller one.
 - **Ruled:** (1) **The bat's last try on direction now has measured causes, and it is two mends, not one turn to pull:** the strays by how much speed the ball lost (start later, rise to nearly all on the weakest, no lean to pull), and the contact point of well-hit low balls. **It stays the owner's to open** (asked Jan 1). (2) Before its plan, on paper: **MLB's fouls** (is the rule right for weak balls fair and foul together: the share fair is at risk), the strays fitted on MLB's own swings on the bench with half the balls held out, and why our hard grounders are met deep (which swings make them). That is step 7b2g4c, a paper, **in the measuring slot after the flight's sandbox** (727c; the flight needs nobody and gates the largest open item). (3) A hitter's own tilt "by each ball's own tilt" moves nothing (2.8 for 2.8): not needed for direction. *Claude's defaults.*
+
+### 732. Step 7b2h7a: the flight by side, in a sandbox. **The pulled row is real, not a fault of MLB's homer distances: at launch 30 to 49, 95 up, ours is 5.3 ft short among homers and 2.7 short among balls that stayed in. MLB's balls ask for drag that falls steadily from the opposite line to the pull line (+1, +3, +3, +3, +1, -3 percent on ours) and for much less lift at the opposite line (-22 percent). One refit of the named constants more than halves the miss at the pull line (-4.7 to -2.2 ft; with the drag's power -2.1) on games it never saw, but no candidate reaches every gate: door B stays shut. `bend.m` alone is not the cause.** Paper, NO VERDICT (Jan 1, 2027; branch `claude/r24-07b2h7a`; nothing in `js/` or `tools/tests`; no season, no seed)
+Files: `tools/lib/audit/r24-07b2h7a/` (`plan.md` pushed before any row; tables in `out/`). The ball is 617's (`g4.json` through `fly.js`). "Ours" is always ours less MLB's. Sides run from the opposite line to the pull line: -45 -30 -15 0 15 30 45.
+
+**For the architect, first**
+1. 🚩 **The proof isn't to the digit, and I went on.** All 2,015 cells come back with 617's own ball counts and MLB feet, and the named hang row reads .24 .15 .07 .03 .02 .05 (617: .02 in the fourth). Our feet in the named row read 4.4 2.9 3.8 4.7 .5 -6.4 against 3.0 3.5 4.8 4.8 -.6 -5.3. The likely cause is luck: one deal of our random draws moves such a cell .55 to .80 ft; over 30 deals 617's row sits within 1.4 of those spreads everywhere, and the 156 large cells differ by +.08 ft on average. *Not shown outright: 617's own code isn't in this shallow clone.* **So 617's single cells by side are good to about 1 ft, not .1.** I average six deals (gates: four).
+2. 🚩 **My first refits were wrong and are void.** `fly.js` aims by a fixed .9 of each miss; with a much larger turn that doesn't settle (a tenth of the balls over 4 degrees off). Found because homers in one slice fell 20 of 100 while feet hardly moved. My bench now aims by slope (`aimed.py`); every refit below was run again. Today's flight isn't touched (.03 ft). **Anyone trying a larger `k` in `fly.js` will meet this.**
+3. 🚩 **Chosen after rows were seen, outside the brief:** the refit `turnkept`, below.
+
+**1. Homers and balls that stayed in** (95 up, mean ft)
+- **A trap in the question:** the homer is the ball that happened to carry, so even a perfect flight reads short on homers and long on the rest. I took that out with six made worlds (our own balls in MLB's place, homers by our fences).
+
+| Launch 30 to 49, by side | | Balls |
+|---|---|---|
+| Homers, as read (error .3 to .8) | -8.3 -7.6 -10.0 -6.1 -5.4 **-8.2** | 355 391 328 725 2113 2447 |
+| ... less the made worlds | +2.8 +5.3 +3.8 +4.1 -.1 **-5.3** | |
+| Stayed in, as read (error .2 to .6) | +3.8 +5.0 +5.9 +7.1 +6.3 **+3.7** | 1331 2755 4117 4173 2423 851 |
+| ... less the made worlds | +1.1 +3.4 +4.8 +5.0 +2.1 **-2.7** | |
+- **Pull line by launch 25, 30, 35, 40:** homers -1.2 -4.5 -5.8 -6.1; stayed in -1.2 -3.4 -3.4 -1.7. Homers of 100 there: MLB 86 94 84 32, made worlds 84 90 77 23. *So up to half the row could still sit in homers alone at launch 40 up; the rest is in both.*
+- **602's test by side can't tell.** Cut to one side, its made worlds miss by 3 to hundreds of feet with nothing put in. MLB's pull line reads -2.4 (3.6).
+- **Who is in each hang cell, of 100 balls** (kept | homers | at or off the wall | not listed):
+
+| | 88 to 95 mph: opposite line; center, pull side; pull line | 95 up: the same |
+|---|---|---|
+| Launch 25 to 29 | 76 1 7 16; 83 0 0 16; 44 8 20 28 | 30 29 25 16; 30 36 19 15; **3 86 6 5** |
+| 30 to 34 | 76 2 9 14; 80 0 0 19; **37 19 26 17** | 30 35 24 12; 39 28 21 12; **1 94 4 1** |
+| 35 to 39 | 77 2 6 15; 83 0 0 17; 45 12 27 16 | 42 25 23 11; 63 9 12 16; **5 84 9 2** |
+| 40 to 49 | 86 0 1 13; 83 0 0 17; 81 1 6 12 | 74 3 8 14; 81 1 1 17; 42 32 15 11 |
+- **The survivors don't explain the hang.** The made worlds with the same balls left out read within .01 s. Hang at 88 to 95 mph, launch 30 to 34, less that: +.25 +.15 +.07 +.03 +.03 +.07. On the kept balls the pull line is still -4.6 ft. Over 95 mph the pull line under 40 degrees has too few timed balls to read.
+**2. What MLB's balls ask, with no model of spin** (percent on today's drag, and on lift with the sideways turn left alone; launch 30 to 49, 88 up)
+
+| | Drag | Lift |
+|---|---|---|
+| All (errors .1; .2 to .5) | **+1.3 +2.6 +3.1 +3.2 +.8 -2.7** | **-22.1 -10.0 -3.2 -.6 -2.1 -6.8** |
+| 2024 | +1.1 +2.2 +3.0 +3.2 +.7 -2.6 | -21.3 -8.8 -2.0 +.5 -1.2 -5.2 |
+| 2025 | +2.4 +3.4 +3.9 +4.2 +1.5 -1.9 | -21.2 -10.2 -3.0 -.2 -2.5 -7.6 |
+| 2026 | +.3 +2.2 +2.2 +2.1 +.2 -3.5 | -23.8 -11.0 -4.6 -2.2 -2.5 -7.5 |
+| Right; left, drag | +2.4 +3.2 +3.5 +3.0 +.7 -3.0; -.2 +1.9 +2.5 +3.3 +1.0 -2.3 | |
+| Right; left, lift | | -17.1 -8.0 -2.7 -1.3 -2.5 -8.6; -28.4 -12.3 -3.8 +.2 -1.7 -4.5 |
+| 88 to 95, launch 25 / 30 / 35 / 40, pull line | -5.6 / -4.7 / -1.6 / -.3 | -15.9 / -9.6 / -6.3 / -3.1 |
+- **Flown again at that answer:** every side within .7 ft and .007 s. Every year and both hands show the same shape. *An error in the pitch's time would move all lifts together, not their shape.*
+**3. Can the formula give it?** (launch 30 to 49, times the no-spin drag; times full lift)
+
+| | Drag | Lift |
+|---|---|---|
+| Today | 1.535 1.470 1.407 1.370 1.371 1.408 | .524 .547 .560 .559 .542 .506 |
+| Asked | 1.555 1.508 1.450 1.413 1.382 **1.371** | **.409 .492** .542 .555 .531 .472 |
+- **Today's drag turns back up at the pull line; MLB's keeps falling.** Lift should fall away from center faster, mostly the opposite way.
+- **Refits** on even games of 2024 and 2026, read on odd games; eight constants free, nine with the power. Cells out of gate, 2024 / 2026 / 2025 (2025 never fitted):
+
+| | Today | 617's steeper drag | Refit | With the power | ... `k` held | ... turn kept |
+|---|---|---|---|---|---|---|
+| Feet by launch (9 cells, 3 ft) | 4 / 3 / 9 | 0 / 1 / 5 | 0 / 0 / 1 | **0 / 0 / 0** | 0 / 0 / 0 | 0 / 0 / 1 |
+| Seconds by launch (9, .05) | 7 / 7 / 6 | 0 / 1 / 3 | 1 / 1 / 2 | 1 / 2 / 4 | 1 / 2 / 3 | 1 / 2 / 5 |
+| Five sides (1.5 ft) | 3 / 2 / 4 | 3 / 2 / 3 | **3 / 2 / 2** | **2 / 2 / 3** | 2 / 2 / 3 | 2 / 2 / 3 |
+| Exit speed (30 cells, 3 ft; *my gate*) | 17 / 12 / 28 | 1 / 2 / 9 | 0 / 2 / 7 | **0 / 0 / 4** | 0 / 0 / 3 | 0 / 0 / 5 |
+| Hang by side (5, .05; *mine*) | 3 / 3 / 3 | 2 / 2 / 3 | 3 / 2 / 3 | 3 / 2 / 3 | 3 / 3 / 3 | **0 / 1 / 2** |
+| Homers of 100 fair (.15; *mine*) | **-.05 -.13** +.21 | -.27 -.35 +.02 | -.31 -.38 -.06 | -.24 -.31 +.02 | -.25 -.31 +.02 | not read |
+| Fences that level them, less MLB's (mean 2, worst 5 ft; *mine*) | -.1, -6 | -2.0, -8 | -2.1, -6 | -1.6, -6 | -1.7, -6 | not read |
+| Five sides, 2024 and 2026, ft | +1.5 +1.0 +1.8 -.1 **-4.7** | -1.1 -1.8 -.5 -2.2 **-6.9** | -.9 -2.7 -1.6 +.4 **-2.2** | -.4 -2.4 -1.3 +.6 **-2.1** | -.6 -2.2 -1.4 +.2 **-2.0** | +.6 -2.8 -1.3 +1.1 **-2.8** |
+- **Every gate at once: no, for all.** The fences' worst slice (the left line, 6 ft) misses today too, so it isn't the flight's.
+**4. Is it believable?** Ranges: `m` .3 to 2.2; `bend.drag` .2 to 1.2; `at` -15 to 25; `k` .2 to 1.2; fall -.6 to .6; backspin's level 12 either way (fall times center); drag .88 to 1.12; lift .75 to 1.25; power .125 to .45. None ended at an edge.
+
+| | `m` | `bend.drag` | `at` | `k` | fall, its center | drag x | lift x | power | turn, ft, opposite; pull |
+|---|---|---|---|---|---|---|---|---|---|
+| Today | 1.472 | .571 | 10.5 | .642 | 0 | 1 | 1 | .125 | 96; 70 |
+| Refit | .823 | .843 | 13.2 | 1.067 | .038, -21 | .919 | .993 | .125 | **122**; 85 |
+| With the power | .855 | .742 | 13.4 | 1.079 | .041, -17 | .925 | .980 | .197 | **122**; 84 |
+| ... `k` held | 1.173 | .763 | 13.1 | .642 | .008 (center loose) | .914 | .949 | .192 | 95; 64 |
+| ... `m` held | 1.472 | .686 | 12.9 | .508 | 0 | .923 | .934 | .230 | 82; 55 |
+| ... turn x .72 (`turnkept`) | .859 | .717 | 13.8 | 1.048 | .041, -15 | .923 | .997 | .225 | 95; 68 |
+- 🚩 **The free refits hook the ball too far:** 122 ft at the opposite line, against 85 to 90 in the published flight (545). They raise `k` to lose lift there and the turn comes along. `turnkept` shows the gain in hang by side doesn't need the extra turn.
+- **Pairs that trade:** `k` and `m` (-.88 to -.94), plain drag and `bend.drag` (-.80 to -.97), the power and `bend.drag` (-.81), the fall and its level (+.83). So no single one of these values is measured.
+- **What every refit agrees on:** plain drag about 8 percent less, `bend.drag` 20 to 48 percent up, `at` near 13. With `m` or `k` held at today's, the pull line still comes to -2.4 or -2.0. **The gain at the pull line comes from those three, not from `m`.**
+- **In coefficients** (my assumption: air .0740 lb a cubic foot, radius 1.45 in, 5.125 oz; at 95 mph): no-spin drag .288 today, .264 refit; all backspin adds .164, now .223; all sidespin adds .242, now .183 (today's rule has sidespin costing more, the refit less). *I opened no published values to hold these against.*
+**5. In words.** Not a fault of measurement, as far as this can see. **Part of it (about 2.5 of 4.7 ft) is how our drag is shared between the plain ball and its spin, and where sidespin is zero. The rest is still unknown.** A small fall of backspin with direction adds little. No build is advised.
+- **Rows that still miss, for draft 34** (power refit, odd games, 2024 and 2026): pull line at launch 30 to 34 **-3.5** and 35 to 39 **-4.4** ft (today -5.7, -5.7); the opposite gap (-30 to -15) at 100 mph, 28 degrees **-2.4**; hang at the opposite line +.07 to +.12 s (today +.19 to +.23); seconds at launch 15 to 19 -.06; homers -.24 and -.31.
+- **What I'd add to the question:** part 2's two rows. *Why would drag fall steadily from the opposite line to the pull line, and lift drop a fifth at the opposite line only?* Our rule treats hook and slice alike about one center and can't give that. *A guess: the spin's tilt, or spin along the path.*
+**What cancels:** homers short against balls in play long, inside every raw average; plain drag against spin's drag; `k` against `m`; a longer hook against a better hang; shorter carry to the opposite gap against the mended pull line. **Told and got.** *Architect:* 1, within 2 ft: **wrong**, 2.6 apart (1.1 at launch 30 to 34). 2: **right**, 5.9 percent less drag, 19 to 22 less lift. 3: **wrong**, narrowly (-2.4, -2.1). 4: **no**. 5: **wrong**, .82 and .86 (1.17 with `k` held). *Mine:* 1 right (11.9 raw, 2.6 after). 2 empty, the test is blind by side. 3, 4, 5 right. 6 half: the fall doesn't trade with lift.
+
+**Decisions (Claude's default):** the made worlds; six deals; 2025 shown, never fitted; gates marked mine; the aim mended; `turnkept`. **Not sure:** the made worlds have fewer pulled homers than MLB (up to 9 of 100), so the 2.6 ft between homers and the rest could be partly that; "kept" in them goes only by launch and distance from the fence. **Not done:** homers for `turnkept`; `at` and the fall held at today's with the mended aim; the repository's tests (nothing in `js/` changed). **Next:** *Read 732 and rule: does draft 34 go out with part 2's two rows, and does the flight wait for it?*
