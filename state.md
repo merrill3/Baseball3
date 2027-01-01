@@ -44244,3 +44244,55 @@ The furthest is the infield throw with second taken, 1.8 errors. A league-season
   3. **Read, not gated:** runs, hits, doubles, the earned share, errors and reached on error a team-game, both copies with the lever less both without, season by season; the throw on a double by bases; bases beyond the same hit.
   4. **On a pass** `y3`'s words join the working set (`joined` plus `ERR.onHit`), off by default, and the second errors' build starts from it. **On a miss:** charter 5.11 R2.
 - *Claude's defaults:* `infOn` left out; `y3`; the rule's form and its nine rows (the session's advice, taken).
+
+### 735. Step 7b2y3b3: errors on hits, the judged play (first try; a fresh read): **PASS by 733a's rule as written. One of the nine judged rows is past two errors (the misplay with one out, 5.4 of 1,000 for MLB's 7.1, -2.6), none past three. No input is past two errors (29 rows). Of the ground ball's 75 rows 0 moved past two errors (null pair 0), of the steal's 30 rows 0 (null pair 1). It was close: a second row, the infield throw with nobody out, stands at +1.95, and past 2 it would have been a miss** (Jan 1, 2027; `claude/r24-07b2y3b3`; `tools/lib/audit/r24-07b2y3b3/`; seasons 691 to 694, now spent)
+
+**Proof.** From the repository, all checks passed each: off `7aa3cff8`, `joined` `6f906e00`, `joinedn` `651fe5b8`, `y3` `954ebf17` (seed 7) and `ca0a5319` (seed 8), `y3n` `052b7ad9`; `y3` gives `ca0a5319` on all three recorder copies too. Balls in play a game: MLB 51.27; y3 51.03, joined 50.83, joinedn 50.97, y3n 50.97. Nothing in `js/` or `tools/tests` changed; the full test suite was not run, for that reason.
+**Before the play** the readers gave 733's rows back on 631 to 634 (lead runner 92; flies 10.5; misplay 5.7, 7.2, 7.0; 1 of 75 with the null pair at 3), and `plan.md` was pushed. One count differed: the steal's 30 gave 3 for 733's 2, because a row stands at 2.0 errors and 733 took `joined` from a table of two decimals; done that way it is 2. **No reader was changed after a fresh row was seen.**
+
+**1. The nine judged rows** (of 1,000 hits; errors in round brackets; seasons 691 to 694 in square ones)
+
+| | MLB | y3 | Gap in errors |
+|---|---|---|---|
+| Misplay, nobody out | 5.2 (.52) | 5.4 (.37) [5.5 6.1 4.9 4.9] | +.2 |
+| **one out** | **7.1 (.49)** | **5.4 (.38)** [5.3 5.0 5.2 6.3] | **-2.6** |
+| two out | 6.2 (.50) | 6.3 (.45) [6.6 7.0 5.0 6.4] | .0 |
+| Infield throw away on an infield hit, nobody out | 33.1 (2.83) | 42.6 (3.96) [46.3 39.1 51.0 33.1] | +1.95 |
+| one out | 44.6 (3.38) | 47.0 (3.16) [52.4 49.6 42.6 42.9] | +.5 |
+| two out | 52.2 (3.63) | 49.9 (3.61) [54.4 49.0 39.9 55.9] | -.5 |
+| Outfielders' errors, left | 9.2 (.56) | 9.0 (.48) [8.3 9.9 9.0 8.6] | -.4 |
+| center | 9.3 (.58) | 8.5 (.48) [9.2 8.4 7.2 9.1] | -1.1 |
+| right | 9.8 (.72) | 8.5 (.48) [8.9 9.1 7.6 8.6] | -1.5 |
+
+**2. The guards: none broken.** Inputs, 730's 17 and the 12 rows of the two new words: none past two errors; the furthest is all outfield errors, 8.7 for 9.5 (-1.9). The 75, errors counted alike: `y3` against `joined` 0, null pair 0 (allowed 3); as read, without that, 4. The 30: 0, null pair 1 (allowed 3).
+
+**The verdict: PASS.**
+
+## Apart from the verdict
+**3. Read, not gated** (a team-game; both copies with the lever less both without, error in round brackets)
+
+| | 691 | 692 | 693 | 694 | Mean | Level, y3; joined |
+|---|---|---|---|---|---|---|
+| Runs | -.002 | +.065 | +.011 | -.009 | **+.016 (.023)** | 4.280; 4.236 |
+| Hits | +.003 | +.046 | +.047 | -.022 | +.018 (.021) | 7.936; 7.875 |
+| Doubles | +.004 | +.002 | +.002 | +.011 | +.005 (.010) | 1.394; 1.378 |
+| Earned share | -.001 | +.002 | +.008 | +.004 | +.003 (.001) | .929; .924 |
+| Plays with an error | -.047 | -.030 | -.050 | -.055 | **-.045 (.005)** | .314; .362 (MLB .398) |
+| Reached on error | -.002 | +.010 | -.002 | -.008 | -.001 (.002) | .180; .182 (MLB .216) |
+
+- **Runs: no fall shows.** 733's four seasons gave -.027 (.017), these +.016 (.023); the eight together are about -.005.
+- **Throw on a double by bases:** first only 3.6 for MLB's 5.7 (-1.4 errors), second taken 4.5 for 2.9 (+1.1), third with second empty 6.1 for 4.3 (+.6).
+- **Bases beyond the same hit,** everyone: 1.44 for 1.48 (joined 1.34); the batter past the hit 77 of 100 for 77 (joined 100). A league-season: 393 errors on hits for 503 (outfielders 240 for 282, infield throws 153 for 165), runs given 125 for 169.
+- 🚩 **The lead runner after an infield throw gets home 50 times of 100 for MLB's 65,** 3.8 errors by sampling alone (333 and 283 plays). `y1` had 55 and `y2`, with `infOn`, 60. After an outfielder's throw it is right (91 for 92). No rule row holds this; it is the cost of leaving `infOn` out, or part of it. *The second errors' build should know it.*
+- **Fly-ball hits draw 8.2 errors for 11.3** (-1.97); 10.5 on the spent seasons.
+
+**4. Is the one missed row a real gap?** *Worked out after the rows were seen; it changes nothing above.* `y2` and `y3` have the same misplay words, so eight seasons can be put together: 5.6, 6.3, 6.6 by outs for MLB's 5.2, 7.1, 6.2. One out is then about one and a half errors low: mostly this draw's luck. **The infield throw with nobody out is the steadier one:** high on the spent seasons too (36.9), 39.7 over the eight for 33.1, about two errors. Our chance has no outs in it; MLB's seems to rise with them.
+
+**5. What cancels.** Outfielders err 15 of 100 too seldom a league-season, partly this draw (each field is low, each misplay by ball level or low). Infield throws are a little too frequent per hit and too few a season, because we have fewer such hits (730). Fewer errors with more bases each leave runs where they were.
+
+**Told and got. The architect's: 3 of 5.** PASS: yes. No judged row past 1.5: no (three are, one by a hair). Runs within .03: yes, +.016. Two or fewer of the 75: yes, 0. Earned share above `joined`'s every season: no (691: .925 for .927). **Mine: 3 of 6.** PASS: yes. The furthest row an infield one: no. All three misplay rows within one error: no. Two or fewer of the 30: yes. No input past two: yes. Errors on hits within 20 of 418: no, 393.
+
+**Claude's defaults:** the strict list of inputs (every row 733 marks, 29); "past" on unrounded numbers; `joined` and `joinedn` read from their own plays; errors on hits left out of all three arms alike. 🚩 **"Each arm once":** the three readers need three recorders in two copies, so `joined`, `joinedn` and `y3` were run once for each recorder (40 runs for 16 seasons). They are the same games, pitch for pitch in number (`out/same.txt`), and this was written in the plan before the play. **Faults:** none that touch a number. **Not done:** nothing in the brief.
+**Next (the architect's):** by 733a part 4 `y3`'s words join the working set, off by default, and the second errors' build starts from it.
+
+*The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.*
