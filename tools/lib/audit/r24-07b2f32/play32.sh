@@ -1,0 +1,5 @@
+#!/bin/sh
+# 7b2f32 (701): on c30, checksums with rec32.js, or arms' 631 to 634 (rows /root/w/s32/ARM-SEED.f32.b; the season's pitch files beside).   sh play32.sh check ARM .. | sh play32.sh ARM ..
+H=$(cd "$(dirname "$0")" && pwd); C=/root/w/c30; export A=$C/tools/lib/audit; mkdir -p /root/w/s32 $A/r24-07b2f32; cp $H/rec32.js $A/r24-07b2f32/; cd $C; export B3_TWEAK=$A/r24-07b2f32/rec32.js
+if [ "$1" = check ]; then shift; printf '%s\n' "$@" | xargs -P 4 -I{} sh -c 'echo "c30 {}: $(LEVERS="$(cat /root/w/arms/{}.json)" OUT=/root/w/s32/check-{} node tools/gametest.js 1000 7 2>&1 | grep -io "checksum[: ]*[0-9a-f]*\|all checks passed\|Error:.*" | sort -u | tr "\n" " ")"'; exit; fi
+for a in "$@"; do for s in 631 632 633 634; do echo $a $s; done; done | xargs -P 4 -L1 sh -c 'd=/root/w/s32/$0-$1; mkdir -p $d; OUT=$d.f32 LEVERS="$(cat /root/w/arms/$0.json)" node tools/audit.js engine-cache --seasons=1 --seed=$1 --out=$d > $d.log 2>&1 && touch $d/ok || { echo "FAILED $0 $1"; tail -3 $d.log; }'; ls /root/w/s32/*/ok | wc -l
