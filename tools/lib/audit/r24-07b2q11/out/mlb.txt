@@ -1,0 +1,5 @@
+CONTROL, made plays with known answers: 19 of 19 given back
+MLB: games {'2024': 2429, '2025': 2430, '2026': 2429} balls in play a game 51.3
+balls in play 373699 joined 373679 games lost 0
+runner on third, 0 or 1 out, an infielder, launch 9 or under 6405 | bunts out 240 | in the air by the codes 267
+bases loaded 1527 {2024: 512, 2025: 476, 2026: 539} | out at home on the force: words 313, codes 312, both 312 | fielder alike 99.9
