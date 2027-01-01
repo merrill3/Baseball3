@@ -54,3 +54,15 @@ if __name__=='__main__':
             if lo==10:
                 print(' outs by launch'); [row('   %d to %d'%(c,c+5),m,S,lambda d:(d.la>=c)&(d.la<c+5),out) for c in (10,15,20)]
             m,S=load(A,lo,hi,True); print(' home runs left in'); [row('   '+n,m,S,al,f) for n,f in RES[:2]+[('home runs',lambda d:d.code==11)]]
+    WH=[('infielder in the air',lambda d:d.air&d.man.between(1,6)),('infielder, not in the air',lambda d:~d.air&d.man.between(1,6)),('left in the air',lambda d:d.air&(d.man==7)),('center in the air',lambda d:d.air&(d.man==8)),('right in the air',lambda d:d.air&(d.man==9)),('outfield on the ground',lambda d:~d.air&(d.man>=7)),('nobody named',lambda d:d.man==0)]
+    if P=='c':   # part 2: whose
+        m,S=load(A,10,25); print('launch 10 to 25, home runs out: who ended with it, of 100 balls'); [row(n,m,S,al,f) for n,f in WH]
+        print('by infielder, in the air'); [row('  '+n,m,S,al,lambda d,i=i:d.air&(d.man==i)) for i,n in ((1,'pitcher'),(3,'first'),(4,'second'),(5,'third'),(6,'short'))]
+        print('hits of 100 such'); [row('  '+n,m,S,f,hit) for n,f in (WH[1],WH[5])]
+        print('the hits, of 100 balls'); [row('  '+n,m,S,al,lambda d,f=f:f(d)&hit(d)) for n,f in (WH[1],WH[5])]
+    if P=='d':   # part 2: where it came down; dist (MLB's distance, our first landing), then had (written feet, our first hold)
+        m,S=load(A,10,25)
+        for c,t in (('dist','came down'),('had','was had')):
+            B=[(0,100),(100,160),(160,220),(220,280),(280,340),(340,999)]+([(120,220)] if c=='dist' else []); print('feet where it',t)
+            for a,b in B: q=lambda d:(d[c]>=a)&(d[c]<b); n='  %d to %d'%(a,b); row(n+' share of 100',m,S,al,q); row(n+' outs of 100',m,S,q,out); row(n+' hits, of 100 balls',m,S,al,lambda d:q(d)&hit(d))
+            print('  quartiles of feet, MLB',np.percentile(m[c].dropna(),[10,25,50,75,90]).round(),{a:[round(float(np.interp(p,np.cumsum(s.w)/s.w.sum(),s[c]))) for p in (.1,.25,.5,.75,.9)] for a,s in ((a,o.sort_values(c)) for a,o in S.items())})
