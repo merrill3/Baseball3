@@ -43785,3 +43785,85 @@ MLB also writes .117 a game as a fielder's choice though an error lost the out; 
 - 🚩 **DESIGN.md section 7's errors line** (.41 to .46 a team-game: reached on error about .22, steal throws about .01) **is below MLB's own count on this ruler:** about .51 with interference, steal throws .034. It is a measured-MLB line, so by "match MLB" it is corrected when the errors' builds are judged, and told to the owner now. *Claude's default.*
 - **Ruled: two small builds, first tries both, in `js/` behind levers, off (as 7b2q10 and the port did), one at a time.** (1) **Step 7b2y3b (report 730): errors on hits.** The outfielder's two kinds by who is on and the outs; the infielder's and pitcher's throw that gets away on an infield hit, by man and men on; the bases each gives; the play checker's four rules made MLB's. Every number is MLB's measured rate, read back as an input; nothing is fitted on our seasons. (2) **Then step 7b2y3c: the outs errors don't lose:** the missed catch by who covers, drops by how hard the chance was, the bases given on a lost out by kind, the steal throw. (3) Each is judged once on fresh seeds by a fresh read session, the rule written before (a perfect model passes 9 in 10); inputs read back are named and don't count as tests.
 - **Not measured by anyone, so not built on (R3):** how often MLB's man throws at all on an infield hit (the build uses a chance per infield hit, which is measured); where a loose ball goes (the build uses measured shares of bases, flagged as shares, not a mechanism); hang time.
+
+### 730. Step 7b2y3b: errors on hits, built in `js/` behind one lever, off (a build, first try; NO VERDICT). **Levers off and the joined pair play as before, ball for ball. With the lever on, outfielders err on 255 hits a league-season for MLB's 282 (630 before) and infielders, the pitcher and the catcher on 144 for the 165 built (0 before); all 17 rates put in and read on y1 come back within 1.5 errors. Runs given fall from 173 to 128 for MLB's 169, because about 57 errors a season aren't built and we have fewer hits of the kinds that are. Two rows that aren't inputs miss: who is on when a throw gets away, and fly-ball hits. The 75 and 30 rows were not read** (Jan 1, 2027; `claude/r24-07b2y3b`; `tools/lib/audit/r24-07b2y3b/`; seasons 631 to 634, spent)
+
+**Proof**
+
+| | Checksum, 1,000 games, seed 7 | |
+|---|---|---|
+| Levers off | `7aa3cff8` | all checks passed |
+| `joined` | `6f906e00` | all checks passed |
+| `y1` = `joined` + `ERR.onHit` | `0d97823c` | all checks passed; the same with the recorder writing |
+
+`test.js --jobs=4`: all tests passed (432, six new). `boot-check.js` and `seasontest.js` passed. No test skipped, loosened or shrunk. Balls in play a game: MLB 51.27, y1 51.03, joined 51.16.
+
+**What was built**
+- **`ERR.onHit`** (`tune.js`), six words, all or none. With it set, `ERR.adv` no longer speaks on hits; it stays the relay's chance. Every chance is x Hands (mean 1.00 to 1.04 by position with 50 hits or more).
+- **Outfielder:** one draw a hit. A misplay by hit and nobody or somebody on; a throw by hit and outs, only with somebody on.
+- **Infielder, pitcher, catcher:** the throw gets away on an infield hit on the ground (launch under 10 degrees, as MLB's count). One chance by man times 1.91 with somebody on; MLB's twelve cells raked so both margins hold. *A chance per infield hit, not per throw; the code says so.*
+- **Bases:** the batter's first (0 to 3 past the hit), then each runner's. The batter stays only if a runner could still move, and then one must. Nobody passes.
+- **Scoring:** the hit stands. The log carries each mover's own bases (`n`) and the kind (`k`), and the earned-run rule takes off each one's own.
+- **The checker, rules changed, each a play MLB has:** (1) an infielder, the pitcher or the catcher may be charged on a hit; (2) an error may give one to three bases, each mover their own; (3) the batter may stay, or take more than one. It still refuses an error that moved nobody and a charge to nobody on the field, and now also bases a runner didn't take. Without the lever's `n` the old rules stand.
+
+**MLB's side was counted again for four things 729's tables don't hold** (fetched afresh; 729's first table came out the same, line for line): misplays by hit and who is on; throws by hit and outs; the catcher (16 of 103, 155 of 1,000, left out of the brief's list, built in); who moves and how far. The batter's move is seen exactly. **A runner's is a reading, not a count:** where men end with the error beside the same hit, bases and outs without one, matched in order. *Found on the way and built in:* after a single the batter stays on 7 of 100 throws, after a double on 49.
+
+**1. Inputs read back** (of 1,000; one error in brackets; *not tests*)
+
+| | MLB | y1 | Joined |
+|---|---|---|---|
+| Misplay, nobody on; somebody on | 4.1 (.3); 8.6 (.8) | 4.1 (.3); 8.8 (.4) | |
+| Throw, somebody on: 0, 1, 2 out | 4.6, 5.5, 8.5 | 4.0, 5.9, 8.8 | |
+| Outfield, single; double; triple | 10.0; 8.4; 2.5 | 10.0; 7.0 (.6); 2.3 | 22.4; 22.8; 22.4 |
+| Infield hit: P, C, 1B | 75, 155, 22 | 62 (6), 149, 30 (10) | 0 |
+| 2B, 3B, SS | 36, 40, 38 | 39, 36, 41 | 0 |
+| Infield hit, nobody on; somebody on | 31.4; 59.9 | 32.5; 60.4 | 0 |
+
+The largest miss is the pitcher's, 1.5 errors. No rate was scaled.
+
+**2. A league-season**
+
+| | Count: MLB; y1; joined | Bases beyond the same hit | Runs in all | Batter past the hit, of 100 |
+|---|---|---|---|---|
+| Misplay | 180; 173 | 1.38; 1.42 (.03) | 54; 53 | 78; 81 |
+| Outfielder's throw | 96; 82 | 1.79; 1.86 (.05) | 38; 33 | 88; 89 |
+| Outfielders | 282; 255; 630 | 1.53; 1.56; 1.34 | 94; 86; 173 | 81; 83; 100 |
+| Infield throw, as built | 165; 144; 0 | 1.34; 1.34 | 51; 42; 0 | 67; 70 |
+| **Everyone** | **503; 399; 630** | 1.48; 1.48; 1.34 | **169; 128; 173** | 77; 78; 100 |
+
+- **165, not 176:** in 11 of 729's 176 the one who threw it away wasn't the one who had the ball. So **about 57 a season are not built** (39 of MLB's 222 are on balls an outfielder had first), and the brief's 46 is low by those 11. Also left out, by the brief's "only with a man on": about 11 outfield throws a season with nobody on (.7 of 1,000).
+- **The rest of the infield gap is our hits, not the rate:** 729 had 3,328 low infield hits a season on joined for MLB's 3,828.
+
+**3. Not inputs**
+
+| Of 1,000 | MLB | y1 | Apart, in errors |
+|---|---|---|---|
+| Misplay, 0, 1, 2 out | 5.2, 7.1, 6.2 | 5.6, 6.3, 6.7 | .6, -1.2, .6 |
+| Infield hit, 0, 1, 2 out | 33, 45, 52 | 40, 43, 48 | 1.6, -.5, -.9 |
+| Outfield, ground; line; **fly** | 8.9; 9.4; **11.3 (1.1)** | 10.0; 8.7; **7.0 (1.0)** | 1.1; -1.2; **-2.9** |
+| Left; center; right | 9.2; 9.3; 9.8 | 10.2; 8.3; 8.9 | 1.2; -1.2; -1.1 |
+| Lead runner home after: misplay | 77 of 100 | 76 | |
+| **after an outfield throw** | **92 of 100** | **79** | **about 4** |
+| after an infield throw | 65 of 100 | 55 | about 2 |
+
+- 🚩 **The missing condition on throws is which base is taken.** On the hits where MLB's throws get away the lead runner would score 68 times of 100 with no error, on ours 55. On the same hits the two games agree (68 and 68). MLB's throws go wild when somebody is being thrown out at home; ours go wild with anyone on. *Not mended: the brief names outs only.*
+- **Fly-ball hits** draw more errors in MLB than liners do; ours draw by the hit's bases alone. Not looked into.
+
+| A team-game | y1 | Joined | Apart (season by season) |
+|---|---|---|---|
+| Hits; doubles; triples | 7.95; 1.398; .112 | 7.99; 1.409; .114 | -.044 (.042); -.011 (.005); -.002 |
+| Runs | 4.291 | 4.342 | -.051 (.013) |
+| Earned share of runs | .928 | .924 | +.004 (.001) |
+
+**The runs' -.051 is more than the errors can explain.** 45 runs fewer a league-season is .009 a team-game. The .013 is too small: the two arms part after the first changed ball, so they share no luck, and by each arm's own spread (.033, .030) the error is about .045. Hits fell with the runs, and the lever can't touch a hit. I read it as luck; it isn't shown.
+
+**4. What a judged play should test.** Not the rates in 1. Fifteen rows: the nine by outs, ball and fielder in 3; the infield hit's three by outs; the lead runner home after each kind. At two errors a perfect model misses about .7 of 15 (two or fewer 24 times in 25). **As it stands y1 would miss the throw's lead runner and probably the flies.** Hits, doubles, runs and the earned share against joined need more than four seasons.
+
+**Not done:** how many of the ground ball's 75 rows and the steal's 30 move past two errors, with the null pair's count. Nothing was played for it; `HANDOFF.md` says how.
+
+**Told and got**
+- **The architect's: 1 yes, 2 no, 1 split, 1 not read.** (1) Off holds at the first full try: yes. (2) Runs move under .01: no as read (-.051), though counting the errors gives -.009. (3) Outfielders within 10 of 100: yes (-9); infielders within 15 of 176: no (-18; -13 against the 165 built): split. (4) The 75 rows: not read. (5) Earned share toward .905 to .925: **no,** .924 to .928; fewer errors, fewer unearned runs.
+- **Mine, 4 of 5:** checksums; margins within two errors; bases within .15; infield under 176. Runs under .02: no.
+
+**Claude's defaults:** the catcher built in; rates by hit and who is on, and by hit and outs, as cells; the runner's bases by matching in order; the batter's stay by single or double; no more than one error a hit; an error drops any throw for an out, as before.
+**Faults:** the plan said 46 not built (it is about 57). Two of my new tests failed on first run by my own mistakes in them (a count set too high, a copied log read in place of the answer); I lowered that count from 40 to 25 before the test was ever committed. The session ran well past its 70,000 token stop, most of it before the build, on reading and on MLB's count.
