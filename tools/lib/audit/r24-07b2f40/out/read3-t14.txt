@@ -1,0 +1,11 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t13 51.2 | 21.8; t13n 51.1 | 21.8; t14 51.4 | 21.9; rows in play that are fouls: 0
+OTHER STATES, read only: his rows
+first and second: his double plays MLB 9.1 (8.8 7.7 10.6) 1.1 | t13 30.7 null -0.0 | t14 24.7 (24 26 23 26) 1.5: +15.7* MOVED
+first and second: went (any base ahead, MLB) MLB 53.0 (53 53 54) 1.9 | t13 63.9 null +0.2 | t14 63.2 (65 65 64 58) 1.7: +10.3*
+first and third: his double plays  MLB 21.5 (27 18 21) 2.7 | t13 26.5 null +2.9 | t14 24.3 (21 35 17 24) 3.9: +2.8
+first and third: went (any base ahead, MLB) MLB 73.3 (79 67 75) 3.6 | t13 61.6 null +3.7 | t14 64.4 (60 75 67 56) 4.0: -8.9
+full: his double plays             MLB 11.0 (4.1 13.6 14.8) 3.4 | t13 14.7 null +3.6 | t14 14.1 (16 16 9 16) 2.0: +3.1
+full: went (any base ahead, MLB)   MLB 63.0 (58 73 60) 4.7 | t13 42.8 null +1.1 | t14 47.1 (39 61 42 50) 4.8: -15.9*
+t13 runs a team-game 4.339 (4.31 4.28 4.37 4.39), errors a game 0.899
+t13n runs a team-game 4.322 (4.27 4.24 4.37 4.40), errors a game 0.888
+t14 runs a team-game 4.385 (4.39 4.35 4.38 4.41), errors a game 0.891
