@@ -1,0 +1,6 @@
+y4, before this step's js/ (7b2y3c's):
+seed 7: whole d5324dd2, assists left out 3a5af14a; assists 11633, putouts 27943, reached on an error 287, of them with an assist 0
+seed 8: whole eea00dc8, assists left out 7cd3fd1e; assists 11630, putouts 28064, reached on an error 342, of them with an assist 0
+y4, now:
+seed 7: whole 76369bac, assists left out 3a5af14a; assists 11661, putouts 27943, reached on an error 287, of them with an assist 22
+seed 8: whole 1a655c60, assists left out 7cd3fd1e; assists 11660, putouts 28064, reached on an error 342, of them with an assist 24

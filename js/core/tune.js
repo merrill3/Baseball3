@@ -1316,6 +1316,8 @@
     //     is lost, and the error is theirs; bases as on a wild throw. Not on a ball carried to the bag, nor on a feed to second that BALL.two.err rules: its own share has it.
     //   drop { far, out: [ran under `far` feet, ran `far` or more], inf: { line, fly, popup } }: in place of fly and its .35 seconds to spare, the chance a fair ball in the air
     //     (10 degrees up or more) that was caught is dropped: an outfielder's by the run, everyone else's by the kind of ball. Foul or lower balls keep fly.
+    //     One more word, may be left out and then changes nothing (step 7b2y3c2, state.md 740): outBall { line, fly, popup }, each [under far, far or more], x out. Its mean
+    //     over MLB's own fair chances in each run group is 1, so out stays MLB's rate there (tools/lib/audit/r24-07b2y3c2/two740.py).
     catch: null,
     drop: null,
     // R2.3r6 (state.md 337): catcher's interference, a chance per plate appearance at the batter's first swing (fitted on

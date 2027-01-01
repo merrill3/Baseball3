@@ -1,0 +1,9 @@
+p-joined2-7.txt checksum 954ebf17 all checks passed 
+p-joined2-8.txt checksum ca0a5319 all checks passed 
+p-off-7.txt checksum 7aa3cff8 all checks passed 
+p-y4-7.txt checksum 76369bac all checks passed 
+p-y4-8.txt checksum 1a655c60 all checks passed 
+p-y5-7.txt checksum 98465d0a all checks passed 
+p-y5-8.txt checksum 2a331326 all checks passed 
+p-y5n-7.txt checksum f953c0ae all checks passed 
+p-y5n-8.txt checksum 48ff13f4 all checks passed 

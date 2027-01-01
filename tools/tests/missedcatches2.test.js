@@ -36,4 +36,24 @@ module.exports = function (t) {
     const on = feeds(none), off = feeds(null);
     assert.ok(on[0] > 5 && on[1] === on[0], 'on ' + on); assert.deepStrictEqual(off, [0, 0]);
   });
+
+  t.test('drops: an outfielder\'s by the run and the kind of ball (ERR.drop.outBall); all ones change nothing', () => {
+    const inf = { line: 0, fly: 0, popup: 0 }, one = { line: [1, 1], fly: [1, 1], popup: [1, 1] }, only = { line: [1, 0], fly: [0, 1], popup: [0, 0] };
+    const play = (drop) => { // six games: their log, and the outfield's drops by kind and run
+      const B3 = loadCore(), was = B3.ball.inPlay, n = {}; let log = '';
+      B3.tune.ERR.drop = drop;
+      B3.ball.inPlay = (g, c, go) => {
+        const p = was(g, c, go);
+        if (p.code !== 'E' || c.la < 10 || ['LF', 'CF', 'RF'].indexOf(p.fielder) < 0) return p;
+        const w = p.script.fielders[p.fielder], e = p.script.events.find((x) => x.e === 'error'), q = w.filter((k) => k[0] <= e.t + 0.011).pop(), d = Math.hypot(q[1] - w[0][1], q[2] - w[0][2]);
+        const k = (c.la < 25 ? 'line' : c.la <= 50 ? 'fly' : 'popup') + (d < 79 ? ' near' : d > 81 ? ' far' : ' edge'); n[k] = (n[k] || 0) + 1; return p;
+      };
+      for (let i = 0; i < 6; i++) log += JSON.stringify(B3.game.sim(Object.assign(ratedPair(B3.rng.create('ob-teams:' + i)), { type: 'regular', rng: B3.rng.create('ob:' + i) })).log);
+      return { n, log };
+    };
+    const base = { far: 80, out: [0.3, 0.3], inf };
+    assert.ok(play(base).log === play(Object.assign({ outBall: one }, base)).log, 'all ones moved a game');
+    const n = play(Object.assign({ outBall: only }, base)).n;
+    assert.ok(n['line near'] > 3 && n['fly far'] > 1 && !n['line far'] && !n['fly near'] && !n['popup near'] && !n['popup far'], JSON.stringify(n));
+  });
 };
