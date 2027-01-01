@@ -1,0 +1,6 @@
+2021_2022_2023 balls in play a game 50.1 51.1 51.1
+H games won at home: 53.1 ±0.6 (7286) | by year 2021 53.8 ±1.0 (2429) | 2022 53.3 ±1.0 (2429) | 2023 52.1 ±1.0 (2428) | nine innings 53.4 ±0.6 (6655) extra 49.0 ±2.0 (631)
+H runs innings 1-8 a game, home less visiting +0.348 ±0.051 | 1st inning +0.119 | runs a team-game 4.48
+H a run a game is worth 0.089 of a win (normal margin, SD 4.47); runs on wOBA: 0.812 runs a unit of wOBA over a game (its slope over team-games, innings 1-8); plate appearances a team, innings 1-8: 33.8
+H a wOBA edge of 1 point = 0.027 runs in innings 1-8 = 0.24 games in 100; 7.6 points = 1.9; the raw edge in innings 1-8 (11.4) = 2.8
+(the sum of the parts is not kept here: its target sizes are 2024 to 2026's)

@@ -1,0 +1,45 @@
+2021_2022_2023 balls in play a game 50.1 51.1 51.1 | games 7289
+A against own levels, starters, batters ((1, 3), (4, 5), (6, 9), (10, 18), (19, 27)) all
+  strikeouts    +1.8 ±0.2 | +1.4 ±0.2 | +2.0 ±0.2 | -1.1 ±0.1 | -2.1 ±0.2
+  walks         -0.0 ±0.1 | +0.7 ±0.2 | -0.5 ±0.1 | -0.4 ±0.1 | -0.4 ±0.1
+  misses        +1.6 ±0.1 | +0.6 ±0.2 | +1.3 ±0.1 | -0.9 ±0.1 | -1.7 ±0.1
+  chases        -0.7 ±0.1 | -1.2 ±0.2 | -1.3 ±0.1 | +0.1 ±0.1 | +1.2 ±0.1
+  wOBA contact  +8.3 ±3.4 | +0.2 ±4.3 | -8.4 ±2.9 | +0.8 ±2.0 | +11.9 ±2.8
+  wOBA          +0.2 ±2.5 | -3.2 ±3.1 | -16.1 ±2.1 | +3.2 ±1.5 | +15.7 ±2.1
+A against own levels, starters, batters ((1, 3), (4, 5), (6, 9), (10, 18), (19, 27)) visiting hitters
+  strikeouts    +3.4 ±0.3 | +2.5 ±0.4 | +2.5 ±0.3 | -0.9 ±0.2 | -1.7 ±0.2
+  walks         -0.6 ±0.2 | +0.4 ±0.2 | -0.7 ±0.1 | -0.5 ±0.1 | -0.5 ±0.1
+  misses        +2.7 ±0.2 | +1.1 ±0.2 | +1.8 ±0.2 | -0.9 ±0.1 | -1.5 ±0.2
+  chases        +0.2 ±0.2 | -1.2 ±0.3 | -1.4 ±0.2 | -0.0 ±0.1 | +1.5 ±0.2
+  wOBA contact  -6.2 ±4.7 | -9.8 ±5.9 | -12.6 ±4.0 | +1.3 ±2.8 | +8.7 ±3.8
+  wOBA          -17.1 ±3.5 | -14.6 ±4.2 | -21.7 ±2.9 | +2.2 ±2.1 | +11.5 ±3.0
+A against own levels, starters, batters ((1, 3), (4, 5), (6, 9), (10, 18), (19, 27)) home hitters
+  strikeouts    +0.3 ±0.3 | +0.3 ±0.3 | +1.4 ±0.3 | -1.2 ±0.2 | -2.6 ±0.2
+  walks         +0.5 ±0.2 | +0.9 ±0.2 | -0.2 ±0.2 | -0.2 ±0.1 | -0.2 ±0.1
+  misses        +0.4 ±0.2 | -0.0 ±0.3 | +0.7 ±0.2 | -0.9 ±0.1 | -2.0 ±0.2
+  chases        -1.5 ±0.2 | -1.2 ±0.3 | -1.2 ±0.2 | +0.2 ±0.1 | +0.9 ±0.2
+  wOBA contact  +22.5 ±4.9 | +9.9 ±6.0 | -4.2 ±4.0 | +0.3 ±2.8 | +15.1 ±3.9
+  wOBA          +17.4 ±3.7 | +8.3 ±4.3 | -10.4 ±3.0 | +4.1 ±2.1 | +20.1 ±3.0
+B raw, per 100: k bb w(points) of batters 1-9, 10-18, 19-27 (starters): 24.2 7.8 307 | 21.3 7.5 318 | 19.7 7.5 334
+C paired, first look less second (starts of 18 batters or more): all k +2.83 ±0.18, bb +0.26 ±0.11, w -10.04 ±2.16 | visiting k +3.62 ±0.25, bb +0.16 ±0.15, w -20.09 ±3.01 | home k +2.01 ±0.25, bb +0.36 ±0.16, w +0.26 ±3.07
+C second less third (27 or more): k +0.19 ±0.44, bb +0.01 ±0.26, w +7.81 ±5.34
+C by year, k and w: 2021 k +2.09 ±0.32, bb +0.09 ±0.19, w -11.40 ±3.89 | 2022 k +2.87 ±0.30, bb +0.36 ±0.18, w -11.94 ±3.67 | 2023 k +3.47 ±0.30, bb +0.32 ±0.18, w -6.89 ±3.68
+  in those starts, first time less second, misses +2.01 ±0.13
+  in those starts, first time less second, chases -1.16 ±0.14
+  in those starts, first time less second, wOBA contact -0.95 ±2.84
+D relievers, batters 1-3 k +0.3 ±0.1 w -2.7 ±1.3 | 4-9 k +0.2 ±0.1 w -1.1 ±1.8
+E four-seam mph against pitches 26-50 of the start, by pitch ((1, 5), (6, 10), (11, 15), (16, 25), (26, 50), (51, 75), (76, 120)) all : -0.14 ±0.01 | +0.38 ±0.01 | +0.28 ±0.01 | +0.14 ±0.01 | +0.00 ±0.00 | -0.22 ±0.01 | -0.22 ±0.01
+E four-seam mph against pitches 26-50 of the start, by pitch ((1, 5), (6, 10), (11, 15), (16, 25), (26, 50), (51, 75), (76, 120)) visiting starters : -0.34 ±0.01 | +0.27 ±0.01 | +0.24 ±0.01 | +0.14 ±0.01 | +0.00 ±0.00 | -0.23 ±0.01 | -0.27 ±0.02
+E four-seam mph against pitches 26-50 of the start, by pitch ((1, 5), (6, 10), (11, 15), (16, 25), (26, 50), (51, 75), (76, 120)) home starters : +0.07 ±0.01 | +0.50 ±0.01 | +0.32 ±0.01 | +0.14 ±0.01 | -0.00 ±0.00 | -0.20 ±0.01 | -0.17 ±0.01
+F scatter of place about own mean by type, side, strikes (%, against own average): all -0.7 ±0.2 | +0.9 ±0.2 | +0.3 ±0.2 | -1.0 ±0.2 | -0.7 ±0.1 | +0.2 ±0.1 | +1.4 ±0.1
+F scatter of place about own mean by type, side, strikes (%, against own average): visiting starters -0.1 ±0.3 | +1.7 ±0.3 | +0.5 ±0.3 | -0.6 ±0.2 | -0.2 ±0.1 | +0.5 ±0.1 | +1.5 ±0.2
+F scatter of place about own mean by type, side, strikes (%, against own average): home starters -1.3 ±0.3 | +0.1 ±0.3 | +0.1 ±0.3 | -1.5 ±0.2 | -1.2 ±0.1 | -0.1 ±0.1 | +1.3 ±0.2
+G fastball share against own by count, batters ((1, 3), (4, 5), (6, 9), (10, 18), (19, 27)) : +8.5 ±0.1 | +1.2 ±0.1 | +3.0 ±0.1 | -2.9 ±0.1 | -3.6 ±0.1
+H kinds of starter (600 pitches or more: 619): first time less second, strikeouts / misses a swing
+  fbs  low (0.38) +3.0 ±0.3 / +2.4 ±0.2 | mid (0.49) +2.5 ±0.3 / +1.7 ±0.2 | high (0.58) +3.2 ±0.3 / +2.3 ±0.2
+  top  low (0.32) +2.6 ±0.3 / +1.9 ±0.2 | mid (0.41) +3.1 ±0.3 / +2.2 ±0.2 | high (0.52) +3.1 ±0.3 / +2.3 ±0.2
+  nt   low (2.97) +3.5 ±0.4 / +2.4 ±0.3 | mid (4.00) +2.8 ±0.3 / +2.2 ±0.2 | high (5.16) +2.7 ±0.3 / +1.8 ±0.2
+  mph  low (90.77) +3.1 ±0.3 / +2.2 ±0.2 | mid (93.14) +2.9 ±0.3 / +2.1 ±0.2 | high (95.33) +2.7 ±0.3 / +2.1 ±0.2
+  kr   low (0.17) +2.3 ±0.3 / +2.2 ±0.2 | mid (0.21) +2.9 ±0.3 / +2.0 ±0.2 | high (0.27) +3.4 ±0.3 / +2.1 ±0.2
+I strikeouts: the gain between starters, halves of starts: 493, SD of a half 6.5, correlation +0.04, true spread 1.3
+I misses: the gain between starters, halves of starts: 592, SD of a half 4.9, correlation +0.05, true spread 1.1
