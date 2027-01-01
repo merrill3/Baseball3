@@ -1,0 +1,5 @@
+t16f 80 keys, e4 76; the same in both 58
+the ground ball's own (21): BALL.adapt, BALL.misplay, BALL.push, BALL.spot.by, BALL.spot.inf, BALL.two.back, BALL.two.bar, BALL.two.barC, BALL.two.err, BALL.two.fail, BALL.two.failP, BALL.two.know, BALL.two.lateP, BALL.two.lostFC, BALL.two.near, BALL.two.own, BALL.two.own1, BALL.two.pivot, BALL.way, ERR.far, ERR.throwIn
+the steal's own (17): CPU.steal.green, CPU.steal.habit, CPU.steal.when, STEAL.adapt, STEAL.adaptAt, STEAL.after, STEAL.clock, STEAL.feet, STEAL.handed, STEAL.handedFeet, STEAL.hold, STEAL.lead, STEAL.level, STEAL.luck, STEAL.path, STEAL.run, STEAL.try
+BOTH, DIFFERENT: BALL.two.pick t16f {"home": 0.6, "late": 0.55, "homeSd": 0.6, "at": {"P": [0.823, 0.4], "1B": [0.45, 0.3]}} e4 {"home": 0.6, "late": 0.55, "homeSd": 0.6, "at": {"P": [1.0, 0.4], "1B": [0.45, 0.3]}}
+a key held inside another key: none
