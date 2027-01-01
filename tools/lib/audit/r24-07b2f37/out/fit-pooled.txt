@@ -1,0 +1,18 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t11 51.2 | 21.8; t11n 51.1 | 21.8; t12 51.2 | 21.8; rows in play that are fouls: 0
+proof: 7661 balls inside 22 ft; of 100: gone 82.8 played 82.8, himself 50.8 played 59.0, out at second 80.7 played 80.9, two 46.4 played 50.1
+  second two: replayed 50.1, played 53.4 (error 0.8)
+  short two: replayed 42.0, played 46.2 (error 0.8)
+rows: second under 75; second 75 up; short under 75; short 75 up
+MLB  42.8(3.3) 60.1(1.7) 39.0(2.8) 60.8(1.6)
+as played 30.4(1.5) 58.0(1.4) 27.9(1.5) 55.5(1.3) misfit 31.7
+levers off                         two 29.5 55.5 26.4 52.8 | misses in errors -3.7 -2.5 -4.0 -4.7 | misfit 57.3 || not used: gone 68.7 87.1 66.9 86.4; himself of gone 43.0 35.9; out of gone 96.9 96.6
+the rule alone                     two 29.6 55.7 26.5 53.2 | misses in errors -3.6 -2.3 -4.0 -4.4 | misfit 54.3 || not used: gone 68.7 87.1 66.9 86.4; himself of gone 35.7 40.4; out of gone 96.5 96.7
+one number 0.38 [0.35 to 0.42] misfit 12.5; second 0.44 [0.39 to 0.48], short 0.31 [0.25 to 0.37] misfit 9.9
+ONE number {'2B': 0.38, 'SS': 0.38}
+one 0.38                           two 36.4 63.7 31.5 60.3 | misses in errors -1.7 +1.9 -2.4 -0.3 | misfit 12.5 || not used: gone 68.7 87.1 66.9 86.4; himself of gone 63.0 51.0; out of gone 97.7 97.1
+two 0.44 0.31                      two 34.8 61.6 32.8 62.2 | misses in errors -2.2 +0.8 -1.9 +0.8 | misfit 9.9 || not used: gone 68.7 87.1 66.9 86.4; himself of gone 58.5 52.3; out of gone 97.5 97.1
+the chosen turn, no rule           two 36.1 61.4 30.9 57.9 | misses in errors -1.8 +0.7 -2.6 -1.7 | misfit 13.3 || not used: gone 68.7 87.1 66.9 86.4; himself of gone 43.0 35.9; out of gone 96.9 96.6
+read: both 0.05                    two 42.7 71.3 36.4 66.9 | misses in errors -0.0 +6.1 -0.8 +3.6 | misfit 50.6 || not used: gone 68.7 87.1 66.9 86.4; himself of gone 67.1 52.9; out of gone 97.9 97.1
+read: both 0.20                    two 40.5 68.8 34.6 64.7 | misses in errors -0.6 +4.7 -1.4 +2.2 | misfit 29.3 || not used: gone 68.7 87.1 66.9 86.4; himself of gone 67.0 52.9; out of gone 97.9 97.1
+read: both 0.35                    two 37.2 64.7 32.1 61.2 | misses in errors -1.5 +2.5 -2.2 +0.2 | misfit 13.3 || not used: gone 68.7 87.1 66.9 86.4; himself of gone 64.3 51.5; out of gone 97.8 97.1
+read: both 0.50                    two 33.1 59.5 29.0 56.7 | misses in errors -2.7 -0.3 -3.2 -2.4 | misfit 23.1 || not used: gone 68.7 87.1 66.9 86.4; himself of gone 52.2 47.1; out of gone 97.3 97.0

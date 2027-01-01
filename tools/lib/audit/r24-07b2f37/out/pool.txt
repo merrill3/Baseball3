@@ -1,0 +1,7 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t11 51.2 | 21.8; t11n 51.1 | 21.8; t12 51.2 | 21.8; rows in play that are fouls: 0
+second under 75 MLB 42.8 (3.3) | pooled 36.4 (1.5) n 964: -6.4, -1.7 errors | t11 35.4 t11n 37.5 t12 36.2 | t12 played 35.3
+second 75 up    MLB 60.1 (1.7) | pooled 63.7 (0.7) n 4976: +3.6, 1.9 errors | t11 64.3 t11n 62.2 t12 64.4 | t12 played 63.5
+short  under 75 MLB 39.0 (2.8) | pooled 31.5 (1.5) n 928: -7.5, -2.4 errors | t11 31.4 t11n 32.4 t12 30.6 | t12 played 30.4
+short  75 up    MLB 60.8 (1.6) | pooled 60.3 (0.7) n 4832: -0.5, -0.3 errors | t11 58.9 t11n 61.3 t12 60.9 | t12 played 61.0
+second both     MLB 56.3 (1.6) | pooled 59.2 (0.6) n 5940: +2.9, 1.7 errors | t11 59.7 t11n 58.1 t12 59.9 | t12 played 59.0
+short  both     MLB 55.5 (1.4) | pooled 55.7 (0.7) n 5760: +0.2, 0.1 errors | t11 54.8 t11n 56.4 t12 55.9 | t12 played 56.0

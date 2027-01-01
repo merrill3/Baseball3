@@ -1,0 +1,16 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t11 51.2 | 21.8; t11n 51.1 | 21.8; t12 51.2 | 21.8; rows in play that are fouls: 0
+GUARDS
+first went                         MLB 65.2 (64 64 67) 1.2 | t11 74.1 null -3.2 | t12 71.6 (72 68 74 71) 1.4: +6.4*
+third went                         MLB 71.8 (72 73 70) 0.9 | t11 70.9 null -0.7 | t12 69.7 (72 69 68 70) 0.7: -2.1
+pitcher went                       MLB 44.7 (49 42 43) 2.1 | t11 48.2 null -1.8 | t12 46.3 (49 42 44 50) 1.9: +1.6
+pitcher out at second of gone      MLB 89.9 (90 88 92) 1.4 | t11 90.8 null +0.1 | t12 89.5 (88 94 84 92) 2.1: -0.5
+pitcher turned of lead out         MLB 64.8 (69 60 65) 2.4 | t11 67.1 null -1.5 | t12 66.0 (67 69 64 64) 1.8: +1.2
+first hits of 1,000, bat           MLB 4.7 (4.7 4.5 5.0) 0.2 | t11 3.8 null -0.0 | t12 4.2 (4.7 3.6 4.1 4.3) 0.2: -0.6
+first errors of 1,000, bat         MLB 2.2 (2.4 1.9 2.3) 0.1 | t11 1.8 null -0.0 | t12 1.6 (1.6 1.2 1.8 1.8) 0.1: -0.6*
+second hits of 1,000, bat          MLB 10.8 (10.4 10.8 11.1) 0.3 | t11 11.5 null -0.6 | t12 10.9 (10.8 11.3 10.9 10.8) 0.2: +0.2
+second errors of 1,000, bat        MLB 2.6 (2.6 2.7 2.6) 0.1 | t11 3.2 null +0.1 | t12 3.3 (3.4 3.3 3.6 3.0) 0.1: +0.7*
+third hits of 1,000, bat           MLB 19.8 (20 20 19) 0.4 | t11 18.3 null -0.3 | t12 18.7 (18 19 19 19) 0.3: -1.0*
+third errors of 1,000, bat         MLB 5.8 (6.0 5.5 5.8) 0.2 | t11 5.0 null -0.4 | t12 4.6 (4.9 4.4 4.6 4.5) 0.2: -1.2*
+short hits of 1,000, bat           MLB 16.7 (18 16 16) 0.5 | t11 19.9 null +0.3 | t12 19.2 (18 21 19 19) 0.5: +2.5*
+short errors of 1,000, bat         MLB 5.2 (5.5 4.8 5.1) 0.2 | t11 5.1 null -0.0 | t12 5.0 (4.9 5.4 4.3 5.4) 0.3: -0.2
+infield hits of 1,000, bat         MLB 61.3 (62 61 61) 0.6 | t11 63.5 null -0.6 | t12 63.8 (63 65 63 64) 0.6: +2.5*
