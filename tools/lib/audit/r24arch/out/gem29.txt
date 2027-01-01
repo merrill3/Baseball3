@@ -33,3 +33,9 @@ T6. what the plays that went and got no out at second are (events, counts), and 
  all: {'grounded_into_double_play': 5622, 'force_out': 3481, 'field_out': 2461, 'single': 761, 'fielders_choice': 384, 'double_play': 196, 'field_error': 106, 'double': 13, 'fielders_choice_out': 4, 'triple': 1}
  fielders_choice (nobody out) of 100 gone, by speed: 4.4 4.0 3.8 | by the runner's third (slow, middle, fast):  3.8 3.6 4.5
  fielders_choice_out of 100 gone, by man (first, second, third, short): 0.1 0.0 0.0 0.1 | fielders_choice: 5.1 3.6 4.5 3.5
+T7. nobody out (a fielder's choice) of 100 gone, by feet from second where he had it, and how many of the gone he took to the bag himself (one man named in the play)
+  0 to 20 ft: n 793, nobody out 1.6 (0.5), one man only 10 of 100
+  20 to 40 ft: n 2520, nobody out 3.5 (0.4), one man only 4 of 100
+  40 to 70 ft: n 3988, nobody out 4.4 (0.3), one man only 3 of 100
+  70 to 300 ft: n 2386, nobody out 4.5 (0.4), one man only 7 of 100
+  one man only: n 460, nobody out 36.5 | more men: n 9227, nobody out 2.3
