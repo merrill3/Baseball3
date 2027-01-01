@@ -17,3 +17,6 @@ No row pins two levers. Feet and the catcher's share each move with the other's 
 
 ## Told beforehand (mine)
 1. Direction's part removes under a fifth of the pitcher's surplus (7 in 10). 2. The catcher's start ends at its limit without reaching his pin (6 in 10). 3. With all fitted, the pitcher is over MLB by more than 3 of 100 under -35 and 60 mph (6 in 10). 4. The yield comes out under .15 s either way (1 in 2). 5. 85 up moves under 1 of 100 for every man (4 in 5). 6. The 90th of the pick-up feet under -35 stays over 5 ft too long after the fit (1 in 2).
+
+## Changed before any row was read (the architect's answers, Jan 1, 2027)
+The yield is **not fitted**: three numbers (a, b, c) on three rows (feet, feet, the catcher's share). After the fit, one read with the yield at -.3 s (the pitcher taking), to show which rows it can move that the others can't. My told line 4 falls. Added: MLB's catchers' feet (share past 40 ft, the 90th; under 2 of 100: the bar is left alone), and a table of how far each pin moves for a step of each lever, at the fit: if two columns are nearly alike, the levers can't be told apart.

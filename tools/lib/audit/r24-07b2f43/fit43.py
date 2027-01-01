@@ -22,19 +22,20 @@ class Z:
     def feet(s,l,e): k=(s.l==l)&(s.e==e)&(s.who<6)&(s.w>0); return qt(s.ft[k],s.w[k])
     def race(s): k=(s.l==1)&np.isin(s.who,[0,2,4]); return s.share(k,0)
 mm=m[m.l<2]; mf=lambda l,e:qt(*[mm[(mm.l==l)&(mm.e==e)&(mm.who<6)][c] for c in ('ft','w')]); x=mm[(mm.l==1)&mm.who.isin([0,2,4])]; cs=sh(mm[mm.l==0],mm[mm.l==0].who==1); rc=sh(x,x.who==0)
-T=np.array([mf(0,0)[1],mf(0,1)[1],cs[0],rc[0]]); U=np.array([1,1,max(.5,cs[1]),max(.5,rc[1])]); R=lambda z:np.array([z.feet(0,0)[1],z.feet(0,1)[1],z.share(z.l==0,1),z.race()])
-lo,hi=np.array([0,-.6,0,-.6]),np.array([.6,.6,.4,.6])
-def cost(p): q=np.clip(p,lo,hi); return (((R(Z(q))-T)/U)**2).sum()+1e3*((p-q)**2).sum()
-fits=[minimize(cost,x0,method='Nelder-Mead',options=dict(maxfev=110,initial_simplex=np.array([x0]+[np.array(x0)+d for d in np.diag([.12,.1,.12,-.12])]))) for x0 in ([.1,0,.15,0],[.25,.1,.2,.1])]; best=min(fits,key=lambda f:f.fun); p=np.clip(best.x,lo,hi)
+T=np.array([mf(0,0)[1],mf(0,1)[1],cs[0],rc[0]]); U=np.array([1,1,max(.5,cs[1])]); R=lambda z:np.array([z.feet(0,0)[1],z.feet(0,1)[1],z.share(z.l==0,1),z.race()])
+lo,hi=np.array([0,-.6,0,0]),np.array([.6,.6,.4,0])
+def cost(p): p=np.append(p,0); q=np.clip(p,lo,hi); return (((R(Z(q))-T)[:3]/U)**2).sum()+1e3*((p-q)**2).sum()
+fits=[minimize(cost,x0,method='Nelder-Mead',options=dict(maxfev=110,initial_simplex=np.array([x0]+[np.array(x0)+d for d in np.diag([.12,.1,.12])]))) for x0 in ([.1,0,.15],[.25,.1,.2])]; best=min(fits,key=lambda f:f.fun); p=np.append(np.clip(best.x,lo[:3],hi[:3]),0)
 F=open(H_+'/out/fit43.txt','w')
 def say(t): print(t); F.write(t+'\n')
-say('starts end at '+' ; '.join('%s misfit %.1f'%(np.round(np.clip(f.x,lo,hi),3),f.fun) for f in fits)); J=lambda v:' '.join('%.1f'%t for t in v)
-V=[('none',[0,0,0,0]),('keep',[p[0],p[1],0,0]),('keep+C',[p[0],p[1],p[2],0]),('all',p),('C .4 alone',[0,0,.4,0])]; A=[(k,Z(v)) for k,v in V]
+say('starts end at '+' ; '.join('%s misfit %.1f'%(np.round(np.clip(f.x,lo[:3],hi[:3]),3),f.fun) for f in fits)); J=lambda v:' '.join('%.1f'%t for t in v)
+V=[('none',[0,0,0,0]),('keep',[p[0],p[1],0,0]),('keep+C',[p[0],p[1],p[2],0]),('all',p),('C .4 alone',[0,0,.4,0]),('all+yield -.3',p+[0,0,0,-.3])]; A=[(k,Z(v)) for k,v in V]
 say('pins (feet, feet, C share, race): MLB %s; '%J(T)+'; '.join('%s %s'%(k,J(R(z))) for k,z in A))
+say('a step of each lever at the fit moves the pins (feet, feet, C share; race unpinned): '+'; '.join('%s %s'%(k,J(R(Z(p+np.array(d)))-R(A[3][1]))) for k,d in (('a +.05',[.05,0,0,0]),('b +.05',[0,.05,0,0]),('c -.1' if p[2]>.3 else 'c +.1',[0,0,-.1 if p[2]>.3 else .1,0]),('yield -.3',[0,0,0,-.3]))))
 say('who, P C 1B 2B 3B SS through:')
 for l in range(2):
     for e in (None,0,1,2):
-        k=(mm.l==l)&((mm.e==e) if e is not None else True); d=mm[k]; say('%-20s MLB %s | '%(LB[l]+' '+(EB[e] if e is not None else 'all'),J([sh(d,d.who==j)[0] for j in range(7)]))+' | '.join('%s %s'%(t,J([z.share((z.l==l)&((z.e==e) if e is not None else True),j) for j in range(7)])) for t,z in (A[0],A[1],A[3])))
+        k=(mm.l==l)&((mm.e==e) if e is not None else True); d=mm[k]; say('%-20s MLB %s | '%(LB[l]+' '+(EB[e] if e is not None else 'all'),J([sh(d,d.who==j)[0] for j in range(7)]))+' | '.join('%s %s'%(t,J([z.share((z.l==l)&((z.e==e) if e is not None else True),j) for j in range(7)])) for t,z in (A[0],A[1],A[3],A[5])))
 say('feet 10 50 90: '+'; '.join('%s MLB %s none %s all %s'%(LB[l]+' '+EB[e],J(mf(l,e)),J(A[0][1].feet(l,e)),J(A[3][1].feet(l,e))) for l,e in ((0,0),(0,1),(1,0),(1,1),(1,2))))
 say('hits of 100 balls had, launch under -10 (paper: played plus the change in clean margins):')
 h=lambda z,j:100*(z.w*(z.who==j)/(1+np.exp(np.clip(z.mar/.07,-50,50)))).sum()/(z.w*(z.who==j)).sum()

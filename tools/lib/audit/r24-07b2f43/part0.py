@@ -22,3 +22,4 @@ print('feet where the infield had it, 10th 50th 90th: MLB (years\' medians), t14
 for l in range(3):
     for e in range(3):
         x,z=[d[(d.l==l)&(d.e==e)&(d.who<6)] for d in (m,o)]; z=z[z.ft>0]; t='%-22s MLB %s (%s) t14 %s (%s)'%(LB[l]+' '+EB[e],J(qt(x.ft,x.w)),J([x.ft[x.y==y].median() for y in sorted(x.y.unique())]),J(qt(z.ft,z.w)),J([qt(z.ft[z.y==y],z.w[z.y==y])[1] for y in SE])); print(t); F.write(t+'\n')
+x=m[(m.who==1)&(m.l==0)]; print('MLB catchers, feet, under -35: n %d, past 40 ft %.1f of 100 (years %s), 10 50 90 %s; all low balls: n %d, past 40 %.1f, 90th %.1f'%(len(x),100*(x.ft>40).mean(),J([100*(x.ft[x.y==y]>40).mean() for y in sorted(x.y.unique())]),J(qt(x.ft,x.w)),(m.who==1).sum(),100*(m.ft[m.who==1]>40).mean(),qt(m.ft[m.who==1],m.w[m.who==1])[2]))
