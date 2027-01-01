@@ -1,0 +1,25 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t8 51.3 | 21.8; t8n 51.1 | 21.7; t9 51.2 | 21.9; rows in play that are fouls: 0
+double plays of 100 chances, first only
+  first                    MLB 37.5 (35 38 39) 1.2 | t8 33.6 null -0.6 | t9 35.2 (36 36 33 37) 1.1: -2.3
+  second                   MLB 43.1 (43 42 43) 0.8 | t8 42.7 null -1.4 | t9 42.0 (41 42 41 44) 0.7: -1.2
+  third                    MLB 39.7 (39 41 39) 0.8 | t8 40.1 null -0.7 | t9 40.1 (39 40 40 40) 0.8: +0.4
+  short                    MLB 54.0 (54 55 53) 0.8 | t8 51.5 null +1.6 | t9 51.2 (50 51 52 52) 0.7: -2.8*
+  the four                 MLB 44.7 (44 45 44) 0.4 | t8 44.0 null -0.1 | t9 43.9 (43 44 43 45) 0.5: -0.8
+double plays of 100 chances, first and second
+  first                    MLB 10.8 (10.2 9.7 12.3) 1.1 | t8 26.9 null -1.1 | t9 26.1 (25 26 27 27) 1.5: +15.3*
+  second                   MLB 47.8 (51 49 44) 2.3 | t8 49.9 null -3.0 | t9 49.6 (49 46 51 53) 1.5: +1.8
+  third                    MLB 47.1 (47 49 45) 1.6 | t8 33.9 null +2.7 | t9 38.1 (36 38 33 46) 2.6: -9.0*
+  short                    MLB 53.4 (53 54 53) 1.4 | t8 52.1 null +3.3 | t9 55.5 (54 55 55 59) 1.2: +2.1 MOVED
+  the four                 MLB 42.8 (44 44 41) 1.0 | t8 43.2 null +0.6 | t9 44.9 (43 44 43 49) 1.3: +2.1
+double plays of 100 chances, first and third
+  first                    MLB 25.2 (29 23 25) 2.7 | t8 29.1 null +1.8 | t9 27.2 (23 23 28 33) 2.5: +2.0
+  second                   MLB 35.7 (37 36 34) 2.2 | t8 45.0 null +2.2 | t9 50.4 (47 56 47 50) 2.1: +14.6*
+  third                    MLB 31.2 (25 34 35) 3.3 | t8 34.6 null +2.9 | t9 42.2 (38 43 44 43) 2.5: +11.0* MOVED
+  short                    MLB 48.3 (55 39 49) 4.8 | t8 49.7 null +3.4 | t9 52.3 (48 52 50 59) 2.4: +4.0
+  the four                 MLB 36.7 (38 34 37) 1.3 | t8 41.5 null +2.3 | t9 45.2 (41 47 44 48) 1.6: +8.5*
+double plays of 100 chances, full
+  first                    MLB 12.5 (5 17 15) 3.6 | t8 16.5 null +1.5 | t9 13.7 (15 19 12 9) 2.3: +1.2
+  second                   MLB 39.9 (41 34 44) 3.0 | t8 45.4 null +3.6 | t9 46.1 (46 41 48 50) 2.3: +6.2
+  third                    MLB 37.5 (40 43 31) 3.7 | t8 26.3 null +3.1 | t9 24.1 (20 29 23 24) 2.2: -13.4*
+  short                    MLB 48.6 (52 43 49) 2.6 | t8 53.6 null -3.0 | t9 50.0 (51 49 47 54) 2.2: +1.4
+  the four                 MLB 37.3 (39 36 37) 1.3 | t8 38.8 null +0.4 | t9 36.7 (37 37 35 37) 1.2: -0.6
