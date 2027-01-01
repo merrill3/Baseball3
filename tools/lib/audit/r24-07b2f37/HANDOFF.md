@@ -1,6 +1,6 @@
 # Hand-off from 7b2f37 (706): the report is `state.md` 706; one round played, every item of part 3 read
 1. **Copy, from nothing:** as `../r24-07b2f36/HANDOFF.md` to c36, then `sh copy37.sh /root/w/c36 /root/w/c37` (touches `ball.js` only); `arms/*.json` to `/root/w/arms`. `t11n` is `t11` with `BALL.nil` true.
-2. **MLB:** `../r24-07b2f23/fetch23.sh` (half an hour this time), `python3 -I ../r24-07b2f/join.py`.
+2. **MLB:** `../r24-07b2f23/fetch23.sh` (about twenty minutes with the join), `python3 -I ../r24-07b2f/join.py`.
 3. **Seasons:** `sh play37.sh check ARM ..`, `sh play37.sh ARM ..` (631 to 634, two minutes an arm; files in `/root/w/s31`). Replay `t11` and `t11n` here: the paper needs rec37's rows.
 4. **Readers** (`python3 -I -W ignore`, under a minute): `part0.py t11 t11n`, `fit37.py` (writes `arms/t12.json`; with arms named it only prints), `pool37.py`, `read37.py 1|2|3|4`, `dp37.py`, `gone37.py`. Output in `out/`.
 
