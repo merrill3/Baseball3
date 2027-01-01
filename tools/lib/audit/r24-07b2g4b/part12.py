@@ -47,5 +47,5 @@ for a,b,n in B3:
             if i.sum()>400: q=np.percentile(tr[:,i],[10,50,90])-np.percentile(E['ours'][:,i],[10,50,90]); row.append('%g to %g: %s (%d)'%(x,y,T(q,'%+.1f'),i.sum()))
         print('  %-9s %-4s'%(n,nm),' | '.join(row))
 pd.to_pickle(dict(tr=tr,be=E['ours'],hb=hb),W+'/p12.pkl')
-print('\n5. launch 25 up, written marks: real | bench less real (error) | ours less real'); M=m[(m.la>=25)&m[F].notna().all(axis=1)].reset_index(drop=True); G=o[o.la>=25]; q=bench(M,[{}],4)[0][0]
-for R,s in S2: i,k=(M.R==R).values,(G.R==R).values; x,e=marks(M.p.values[i],M.y.values[i]); z,f=marks(q[:,i],M.y.values[i]); w,h=marks(G.p.values[k],G.y.values[k]); print('  %-5s n %d %s | %s (%s) | %s'%(s,i.sum(),T(x),T(z-x,'%+5.1f'),T(np.hypot(e,f),'%.1f'),T(w-x,'%+5.1f')))
+print('\n5. launch 25 up, written marks: real | bench less real (error) | ours less real'); M=m[(m.la>=25)&m[F].notna().all(axis=1)].reset_index(drop=True); G=o[o.la>=25].reset_index(drop=True); q=bench(M,[{}],4)[0][0]; c5=bench(G,[{}],4,True,G.path,G.wild)[0][0]
+for R,s in S2: i,k=(M.R==R).values,(G.R==R).values; x,e=marks(M.p.values[i],M.y.values[i]); z,f=marks(q[:,i],M.y.values[i]); w,h=marks(G.p.values[k],G.y.values[k]); print('  %-5s n %d %s | %s (%s) | %s'%(s,i.sum(),T(x),T(z-x,'%+5.1f'),T(np.hypot(e,f),'%.1f'),T(w-x,'%+5.1f'))+' | bench on ours less ours %s (what the bench leaves out)'%T(marks(c5[:,k],G.y.values[k])[0]-w,'%+5.1f'))

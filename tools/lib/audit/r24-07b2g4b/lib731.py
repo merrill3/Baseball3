@@ -16,7 +16,7 @@ N='game who R type mph ins z bs aa ad dep dep0 u la ev off tlz hz res p code hig
 def ours(fouls=False):
     L=[]
     for s in SEEDS: d=pd.DataFrame(np.fromfile(W+'/s731/joined-%d.f32'%s,'f4').reshape(-1,31).astype(float),columns=N); d['y0']=d.y; d['y']=s; L.append(d)
-    d=pd.concat(L,ignore_index=True); d=d[d.game>=0]; d=d[(d.res>=(0 if fouls else 2))].reset_index(drop=True); d['R']=d.R==1; d['high']=d.high==1; d['la0']=d.la; d['la']=np.round(d.la); return d
+    d=pd.concat(L,ignore_index=True); d=d[(d.res>=(0 if fouls else 2))].reset_index(drop=True); d['R']=d.R==1; d['high']=d.high==1; d['la0']=d.la; d['la']=np.round(d.la); return d
 def tracked(d,draws=4,seed=1): # d: MLB rows, launch under 10. A ball joined to its own tracked play takes its own place. Returns (and shares: infielders' balls, own place, no cell) draws x n places, degrees to pull: infielders' balls from tracked balls of the same man, result, side, 10 mph band, launch half and year (looser where under 20), the rest the written mark
     j=pd.read_pickle(W+'/j.pkl'); j=j[(j.launch_angle<10)&((j.hit==0)|(j.hit_location==j.pos))]; r=np.random.default_rng(seed); out=np.tile(d.p.values,(draws,1)); b=lambda e:np.clip(np.floor((e-45)/10),0,6)
     cell=lambda ev,la:(b(ev),(la>=-10)*1); jb,jl=cell(j.launch_speed.values,j.launch_angle.values); db,dl=cell(d.ev.values,d.la.values); tx,ty=j.tx.values,j.ty.values; jR=(j.stand=='R').values
