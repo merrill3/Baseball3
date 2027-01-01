@@ -44426,3 +44426,68 @@ The furthest is the infield throw with second taken, 1.8 errors. A league-season
 - **What cancels (new):** hard fly balls touched too often against fouled too often; the total of fouls right with the wrong balls in it (too few at 65 to 75 mph, too many at 85 up); too kind deep against too harsh out front (734's, confirmed).
 - **Told and got (mine): three of five** (fouls are MLB's; MLB's bat gains over twice ours by depth; one term moves over half the slope, though it isn't shown wrong). Wrong that the air has the same fault (its depth slope is right; the fault there is the glance and too many hard balls), and line 5 was the bookkeeping.
 - **Ruled:** (1) **No build.** Bat speed by where the ball is met is a measured relation to put in, but not alone: it makes front balls in the air harder still, and mending the glance alone would put about 8 hard fly balls a game in play for MLB's 5.4. Which goal's try such a build spends is ruled when question 35 is back. (2) **Outside question 35, the collision, is written now** from 737's part 5 and 734 (the price by depth; what the bat's end costs; why MLB has so few hard fouls in the air), after checking what questions 14, 16 and 22 already asked; it goes to the owner after 34. (3) **The freed measuring slot goes to the next by size that needs nobody (727b): the runner on third on a grounder, a paper on the force at home first (661d): step 7b2q11, report 738.** *Claude's defaults.*
+
+### 738. Step 7b2q11: the force at home with the bases loaded (paper). **MLB throws home first on 20 of 100 such grounders, and what decides it is where the infield stands and the score: short or second in, 71 and 51 of 100 (none out, one out); back, 1 and 0. Ours throws home 15 of 100 from an infield that never comes in, and barely reads the score. At the same race MLB's tag gets the runner 15 to 23 of 100 less often than the force. 🚩 The joint number (hand to release less the head start) is NOT read: the reader failed its controls** (Jan 1, 2027; `claude/r24-07b2q11`; nothing in `js/`; NO VERDICT, no candidate; `tools/lib/audit/r24-07b2q11/`, told first in `plan.md`)
+**Shown first.** Off `7aa3cff8`, joined `6f906e00`, "all checks passed" on both, in the repository and again on the scratch copy with the recorder. Balls in play a game: MLB 51.3, joined 51.2, off 51.9. Seasons 631 to 634. MLB 2024 to 2026: 1,527 plays (512, 476, 539), bunts and balls the codes call air out, Denver out.
+**The MLB reader's control:** 19 of 19 made plays given back. On MLB's plays two witnesses agree: outs at home 313 by Savant's words, 312 by Retrosheet's codes, the same 312.
+**🚩 One thing the sources don't say:** on a choice with everyone safe (73 of the 1,527) neither says where the ball was thrown. Every share "of throws home" therefore has bounds. Middle value, chosen after the rows were seen: where nobody is on third, all-safe choices are 4.6 (first alone) and 5.7 (first and second) for every 100 first throws at a forced runner; that puts 36 to 45 of the 73 at second or third and so 28 to 37 (.38 to .50, used .44) at home.
+
+**1 and 2. Where the first throw goes, and what it gets, of 100** (joined; off in the last column)
+
+| | MLB, none out | one out | Ours, none out | one out | Off, both |
+|---|---|---|---|---|---|
+| Home | 26.8 (error 2.0; 26, 30, 24) | 16.7 (1.2; 14, 17, 19) | 14.2 | 15.9 | 30.8 |
+| Second; first; third | 42; 15; 4 | 52; 15; 3 | 59; 15; 5 | 57; 15; 6 | 42; 16; 6 |
+| Nowhere (hit, fumble); all safe on a choice | 4; 6 | 7; 4 | 7; 0 | 6; 0 | 6; 0 |
+| Out at home alone; home and another | 20.7; 6.3 | 13.1; 4.0 | 8.7; 5.3 | 9.7; 5.9 | 22.8; 6.9 |
+| Two elsewhere; one elsewhere; none | 26; 34; 13 | 34; 35; 14 | 36; 42; 9 | 36; 40; 8 | 21; 41; 8 |
+
+- **Outs at home on the force, a league-season:** MLB 108, joined 74, off 111 (bases-loaded plays 527, 490, 375). Off is right in the count for the wrong reason: too few plays, thrown home too often, outs not mattering.
+- **Of 100 throws home that get the runner:** ours 98.6 (off 96.3). MLB **89 (error 2; 88, 90, 88 by year)**, bounds 79 (all 73 thrown home) to 99 (none). Throws the sources name as wild or dropped at home: 4. The catcher's throw on astray: 2.
+- **Home then another:** 23 and 24 of 100 MLB outs at home; ours 38 and 38.
+- **Who has the ball, home first of 100 (none out; one out):** pitcher 60; 52 (ours 54; 53). First 38; 27 (17; 17). Second 12; 7 (3; 9). Third 34; 20 (20; 20). Short 16; 6 (2; 6). Catcher: 10 plays, not read.
+- **Exit speed (under 75, 75, 85, 95, 105 mph up):** none out 33, 22, 23, 25, 27, level; one out 26, 16, 18, 7, 6, falling (the hard ones are turned two the other way: 18 rising to 51). **Ours with one out runs the other way:** 12, 15, 17, 17, 26.
+- **The infield, by the short or second baseman who got the ball (549 plays with a start that made an out, a hit or an error; all-safe choices have none):** in, 71 and 51 of 100 go home; half way 10 and 6; **back 1 of 121 and 0 of 239.**
+- **The score, home first of 100:** defense ahead 11 to 18 none out, 8 to 9 one out; **level from the 7th 67 and 39**; behind 28, 31, 47 none out (by thirds), 18 to 21 one out. Ours from 8 to 23, no order to it; level from the 7th 23 and 20. Cells of 31 to 186 plays: errors 3 to 9.
+- **The runner's speed hardly matters in MLB:** an out at home on 21.3, 20.1, 19.9 of 100 for slow, middle, fast thirds; a ft/s is worth +.2 (1.5) none out and -.3 (.9) one out. **In ours it does:** 20.7, 14.7, 9.1; -3.8 (1.1) and -3.6 (.8). MLB's choice is made by plan, ours by the race. The batter's: MLB goes home a little more with a fast batter (17, 20, 23), and turns two elsewhere less (41, 29, 23).
+- **The code's lines that make it so** (`groundBall`, `js/core/ball.js`): (a) `askAt`, base 4: joined wants .6 s give or take .6 (`BALL.two.pick.home`, `homeSd`), never under .12; off .12 flat. Ours has the ball there .63 s early at the median throw, .22 at the 10th. (b) `safeBy`: width .07 s on a margin the fielder has read without error, so a throw that is made is an out. (c) No start reads a runner on third: nobody plays in. (d) Only `pick.late` reads the score (from the 7th, within a run, the same with either side ahead). (e) `o.b > choice.b`: home, once its ask is met, is never given up for two elsewhere, whatever the exit speed.
+
+**0. The three checks**
+- **"Corners in, middle back":** yes, 639's rule counts it as back (it reads only the short or second baseman). One start a play is tracked, so the two can only be set beside each other as rates. Corners under their own line, then middle in, then middle half way, of 100: first and third 40, 14, 23 (none out) and **42, 4, 25** (one out); loaded 24, 21, 19 and 15, 12, 22; third alone 34, 61, 19 and 30, 69, 10; second and third 19, 35, 16 and 30, 46, 9. So it is at least 2 and 13 of 100 with first and third, and none is needed to explain the other states. *A floor, not a count.*
+- **Rundowns are not classed alike.** Of MLB's 200 outs at home a season on a runner not forced (189, 205, 203), **38 took three or more fielders or one twice** (rundowns, perhaps a few relays). Our code has no rundown. Without them MLB's line is 162; ours 5 (6 off). Another 4 a season are put out back at third.
+- **639's line 6 holds infield hits, and they don't matter:** 49 of 1,458 plays; without them no cell moves over 2.4 points (third alone, in, 21.1 and 43.7; second and third 21.3 and 78.5). *First and third, one out, reads 53 here, in or back, where 639 has 98: I count a runner as gone only if that runner scored or was out at home, and an inning-ending double play leaves no such mark; 639 set those plays aside ("over").*
+
+**3. The race: the joint number is not read**
+- **What was built:** x = 90 ft at the runner's own sprint speed, less the ball's time to the hands by our own flight and roll, less the throw's flight. 10th, 50th, 90th: MLB -.45, .41, 1.32 s; ours -.15, .44, 1.19. **The ball's time can't be checked on MLB's plays: no public file gives the time a grounder was fielded.** On ours this roll is .06 s late at the median (-.11, .31 at the 10th and 90th).
+- **Controls.** On MLB's own races with planted outcomes, J came back within the mark in 8 of 12 and J + ask in 11 of 12. **On our own recorded plays both failed badly:** J read .55 for a true .99 (joined) and .66 for .89 (off); J + ask .82 for about 1.6 and .80 for about 1.0. In our plays J is not one number (10th to 90th .79 to 1.30: a ball charged, a late cover), and the reader takes it as one.
+- **By the plan's rule MLB's outcomes were not read by it. No mend was tried.** The brief's hope, that the force alone gives the joint number, doesn't hold with these files: the throws MLB makes nearly all get the out, so they say little about the edge, and where throwing stops is set by the infield's depth and the score rather than the race.
+- **What would do it, one outside figure:** the time from glove to release on throws home (or any measured time a grounder was fielded); or the distance off third at contact against a drawn-in infield. Either also settles 640's half.
+
+**4. The tag's friction.** Of 100 throws home, the runner got; all-safe choices with no runner on first counted as throws home
+
+| The race x (the slowest quarter of races first) | under .57 | .57 to .93 | .93 to 1.28 | over 1.28 | All |
+|---|---|---|---|---|---|
+| Force | 80 (4) | 86 (4) | 91 (4) | 96 (2) | 89 (2) |
+| Tag: third alone; second and third | 58 (4) | 69 (4) | 76 (3) | 81 (3) | 71 (2; 72, 69, 72) |
+| Gap | 23 | 18 | 15 | 15 | **18** |
+
+- **The gap's bounds:** 8 if every loaded all-safe choice went home, 28 if none did. First and third reads 76 (bounds 59 to 98).
+- **It is a share, not a time.** Even where the ball has the most to spare, 19 of 100 tag throws fail. As time the one-line fit gives 1.5 s, which is no tag's length: the race as read is too blurred to price it.
+- **A third part of it is hidden:** 60 of the 413 outs on the tag took a rundown, so the throw alone gets the runner 61 of 100. On the force none did (0 of 312).
+- **Does it turn on something?** Under 85 mph 21, over 85 13; pitcher and catcher 22, corners 16, middle 14. Errors 3 to 6 each: level, as far as this can say.
+- **Ours, same states:** 14 throws in four seasons, 14 outs.
+
+**5. What a build would need** (not mine to start)
+1. **The infield in, by state and score.** Measured: 639's tables, and now loaded: short and second in 20.5 (2.6) and 11.8 (1.6) of 100, half way 19 and 22; 15.0 in all (11.0, 13.9, 19.7 by year: rising, so no one year should set it). Not measured: whether the whole infield is in together.
+2. **The choice of base from the plan, not the race:** home by depth, then outs, exit speed and score. Measured above. Not measured: what an infielder who is in does when the ball gets there late.
+3. **Throws that fail though in time.** Force about 11 of 100 (1 to 21); tag about 29. Not measured: how (the tag, the throw's line, the catcher's foot).
+4. **The rundown**, 38 outs a season. Our game has none.
+5. **The runner not forced** goes by depth and outs (639's rates; the judged margin, `dare`, out).
+6. **Still missing:** the joint number. Without it, 1 to 5 can only be built as rates by state, each MLB's own.
+- **What cancels:** hits through a drawn-in infield against outs at home (639: runs can't judge it). New: joined throws home about as often as MLB with one out, on other balls (hard ones, back) at other times; off has the right count of outs from too many throws on too few plays; and our sure throws hide that we throw less.
+- **Rows a judged play should test that aren't inputs:** out at home by the runner's speed (MLB level), by exit speed with one out (falling), home then another (24 of 100), two elsewhere with the bases loaded, outs on throws home at the level score late.
+
+**Told and got.** *The architect's:* (1) ours 97 or more, MLB under 92: **yes** by the middle value (98.6; 89), not proved (MLB's bounds 79 to 99). (2) Hardly turns on the runner's speed: **yes** (1.07 times). (3) The joint number within .10: **no, not read.** (4) The tag at least 15 less at the same race: **yes** by the middle value (15 to 23), not proved (8 if all went home). (5) In on 25 to 55: **no, 15** (34 to 40 with half way). *Mine:* ours 99 of throws not wild: **yes** (98.9). MLB home first 30 to 40: **no, 20.** J + ask comes back, J doesn't: **no, neither.** Doubt of 3 points or more: **yes, far more.** Ours home with one out more than MLB: **no** (15.9, 16.7). Rundowns under 15: **no, 38.**
+**Chosen after rows were seen:** the .44; `last738.py`; bands of x by quarters. **A fault of mine, mended before any row of ours was read:** the season number overwrote the ball's place in my reader of our files. **Not verified:** the one-start-a-play floor in check 0; that three-fielder outs are all rundowns.
+**Context:** past the brief's 70,000 by the harness's likely count, though under it by my own. Rebuild: `HANDOFF.md`.
+The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.

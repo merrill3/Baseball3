@@ -7,15 +7,15 @@ def btime(ev,la,dr,r,tag):
     f='/root/w/bt-%s'%tag; np.column_stack([ev,la,dr,r]).astype('f4').tofile(f+'.in'); subprocess.run(['node',os.path.dirname(os.path.abspath(__file__))+'/ball738.js','/root/w/c738',ARM,f+'.in',f+'.out'],check=True); return np.fromfile(f+'.out','f4').astype(float)
 def blur():
     l=pd.read_pickle('/root/w/lowc640.pkl'); l=l[(l.how==1)&(l.hit==0)]; return [max(0,((np.percentile(z,84)-np.percentile(z,16))/2)**2-4.33**2)**.5 for a,b in (('wx','cx'),('wy','cy')) for z in [l[a]-l[b]]]
-def flight(J): d=J[J.car==0]; r=np.hypot(d.x,d.y); return ((d.fl-.05)/r).groupby(d.pos).median()
+def flight(J): d=J[J.car==0]; r=np.hypot(d.px,d.py); return ((d.fl-.05)/r).groupby(d.pos).median()
 def xo(d,K,bl,seed=3):
     """our plays seen as Savant shows MLB's: true race m, the reader's x, true J"""
-    d=d[(np.hypot(d.x,d.y)>=25)].copy(); n=len(d); g=np.random.default_rng(seed); inf=d.pos.between(3,6).values; j=lambda:g.uniform(-7.5,7.5,n)
-    x=np.where(inf,np.round(d.x/15)*15+j(),d.x+g.normal(0,bl[0],n)); y=np.where(inf,np.round((d.y-.5)/15)*15+.5+j(),d.y+g.normal(0,bl[1],n)); r=np.hypot(x,y); v=d.v3+g.normal(0,.3,n)
+    d=d[(np.hypot(d.px,d.py)>=25)].copy(); n=len(d); g=np.random.default_rng(seed); inf=d.pos.between(3,6).values; j=lambda:g.uniform(-7.5,7.5,n)
+    x=np.where(inf,np.round(d.px/15)*15+j(),d.px+g.normal(0,bl[0],n)); y=np.where(inf,np.round((d.py-.5)/15)*15+.5+j(),d.py+g.normal(0,bl[1],n)); r=np.hypot(x,y); v=d.v3+g.normal(0,.3,n)
     d['bt']=btime(d.ev,d.la.round(),np.degrees(np.arctan2(x,y)),r,'o'); d['x_']=90/v-d.bt-(.05+r*d.pos.map(K)); d['m']=d.rt-d.tB; d['J']=(d.tB-d['T0']-d.fl)-(90/d.v3-d.rt); d['r']=r; return d[d.bt>0]
 def xm(d,K):
     l=pd.read_pickle('/root/w/lowc640.pkl').drop_duplicates('ab').set_index('ab'); d=d.copy(); ab=d.game_pk*1000+d.at_bat_number; g=np.random.default_rng(4); n=len(d); k=ab.map(l.how).fillna(0).values>0
-    x=np.where(k,ab.map(l.cx)+g.uniform(-7.5,7.5,n),(d.hc_x-126)*2.375); y=np.where(k,ab.map(l.cy)+g.uniform(-7.5,7.5,n),(205-d.hc_y)*2.375); r=np.hypot(x,y); d['r']=r; ok=(r>=25)&d.v3.notna().values&np.isfinite(r); d=d[ok].copy(); d['bt']=btime(d.ev,d.la,np.degrees(np.arctan2(x,y))[ok],d.r,'m'); d['x_']=90/d.v3-d.bt-(.05+d.r*d.pos.map(K)); return d[d.bt>0]
+    x=np.where(k,ab.map(l.cx)+g.uniform(-7.5,7.5,n),(d.hc_x-126)*2.375); y=np.where(k,ab.map(l.cy)+g.uniform(-7.5,7.5,n),(205-d.hc_y)*2.375); r=np.hypot(x,y); d['r']=r; ok=(r>=25)&(d.v3.notna()&d.ev.notna()).values&np.isfinite(r); d=d[ok].copy(); d['bt']=btime(d.ev,d.la,np.degrees(np.arctan2(x,y))[ok],d.r,'m'); d['x_']=90/d.v3-d.bt-(.05+d.r*d.pos.map(K)); return d[d.bt>0]
 Z,W=np.polynomial.hermite_e.hermegauss(15); W=W/W.sum()
 def probs(p,x,F,s):
     J,a,lw,lf,c0,co,cc,cb,cx=p; w=np.exp(lw); f=1/(1+np.exp(-lf)); cap=1/(1+np.exp(-(c0+co*F[:,0]+cc*F[:,1]+cb*F[:,2]+cx*(x-1)))); M=(x-J)[:,None]+s*Z; th=ndtr((M-a)/w); t=cap*(th@W); return t,cap*((th*ndtr(M/.12)*(1-f))@W)

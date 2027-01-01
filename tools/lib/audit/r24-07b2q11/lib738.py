@@ -1,11 +1,11 @@
 # 7b2q11: MLB's rows (r738.pkl) and ours (.h3) in one shape. k: what it got (H1 out at home, H2 home and another, D2 two elsewhere, O1 one elsewhere, N none); to: where the first throw or step went (4 3 2 1; 0 nowhere: a hit, a fumble; -1 all safe on a choice).
 import pandas as pd,numpy as np,glob,json,os
-C='outs occ inning diff pos x y T0 up lost dive force v3 rt rdy fl cv car tB went ch vb ev la dir e3 eB code park depth'.split(); SEEDS=(631,632,633,634)
+C='outs occ inning diff pos px py T0 up lost dive force v3 rt rdy fl cv car tB went ch vb ev la dir e3 eB code park depth'.split(); SEEDS=(631,632,633,634)
 def sprint():
     V=pd.concat([pd.read_csv(f,encoding='utf-8-sig').assign(y=int(f[-8:-4])) for f in sorted(glob.glob('/root/w/sprint-*.csv'))]).drop_duplicates(['player_id','y']).set_index(['player_id','y']).sprint_speed
     return lambda i,y:V.reindex(pd.MultiIndex.from_arrays([i,y])).values
 def mlb():
-    q=pd.read_pickle('/root/w/r738.pkl').rename(columns=dict(outs_when_up='outs',hit_location='pos',launch_speed='ev',launch_angle='la')); sp=sprint(); q['v3']=sp(q.on_3b,q.y); q['vb']=sp(q.batter,q.y); q['diff']=q.fld_score-q.bat_score; q['pos']=q.pos.astype(int); q['to']=q['first']; q['hout']=q.x3==4; q['n']=q.got
+    q=pd.read_pickle('/root/w/r738.pkl').drop(columns=['outs']).rename(columns=dict(outs_when_up='outs',hit_location='pos',launch_speed='ev',launch_angle='la')); sp=sprint(); q['v3']=sp(q.on_3b,q.y); q['vb']=sp(q.batter,q.y); q['diff']=q.fld_score-q.bat_score; q['pos']=q.pos.astype(int); q['to']=q['first']; q['hout']=q.x3==4; q['n']=q.got
     if os.path.exists('/root/w/s639.pkl'): q=q.merge(pd.read_pickle('/root/w/s639.pkl')[['game_pk','at_bat_number','at','d']],on=['game_pk','at_bat_number'],how='left')
     q['odd']=q.game_pk%2; return kind(q)
 def ours(a,d='/root/w/n738'):

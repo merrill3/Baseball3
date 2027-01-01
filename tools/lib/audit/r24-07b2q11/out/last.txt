@@ -1,0 +1,7 @@
+tag, third alone; second and third (every play, no race needed): throws and choices 582, outs 413, of them three fielders or one twice 60: got outright 60.7 of 100, with rundowns 71.0
+force: outs at home with three fielders or one twice 0 of 312
+MLB     a league-season: bases-loaded plays 527, outs at home on the force 108, on a runner not forced 200
+joined  a league-season: bases-loaded plays 490, outs at home on the force 74, on a runner not forced 5
+off     a league-season: bases-loaded plays 375, outs at home on the force 111, on a runner not forced 6
+ours, throws home at a runner not forced, third alone; second and third: 14, out 100.0 of 100
+loaded, 0 or 1 out, short or second in: 15.0 of 662, by year [11.0, 13.9, 19.7]
