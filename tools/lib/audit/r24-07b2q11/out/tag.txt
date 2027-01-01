@@ -1,0 +1,72 @@
+0a. STARTS, 0 or 1 out (the man who got the ball): corners under their own line; short and second in (under 118 ft), half way
+  third             0 out: corners in  34.1 (5.0) of 91; middle in  61.2 (4.5), half  19.0 of 116; corners in beyond the middle (in or half) -46.1
+  third             1 out: corners in  30.3 (2.4) of 353; middle in  68.7 (2.4), half  10.3 of 387; corners in beyond the middle (in or half) -48.8
+  second and third  0 out: corners in  19.1 (3.3) of 141; middle in  34.8 (3.3), half  15.9 of 207; corners in beyond the middle (in or half) -31.6
+  second and third  1 out: corners in  29.9 (2.4) of 365; middle in  46.0 (2.5), half   9.0 of 400; corners in beyond the middle (in or half) -25.1
+  first and third   0 out: corners in  39.7 (3.4) of 209; middle in  14.3 (2.3), half  23.0 of 230; corners in beyond the middle (in or half)   2.3
+  first and third   1 out: corners in  41.5 (2.4) of 405; middle in   3.5 (0.8), half  25.0 of 515; corners in beyond the middle (in or half)  12.9
+  loaded            0 out: corners in  24.1 (3.1) of 187; middle in  20.5 (2.6), half  19.2 of 239; corners in beyond the middle (in or half) -15.7
+  loaded            1 out: corners in  14.9 (1.9) of 362; middle in  11.8 (1.6), half  22.2 of 423; corners in beyond the middle (in or half) -19.1
+0b. OUTS ON A RUNNER NOT FORCED, a season: at home 200, of them three fielders or one twice 38; the man on third put out back at third 4; the man on second at third 8, of them in a rundown 1. By year at home [189, 205, 203]
+0c. LINE 6, balls to short or second with a start: of 100 the man on third goes, hits in | hits out (plays, hits among them)
+  third             back       0 out: 100.0 | 100.0 (21, 1)
+  third             back       1 out:  98.6 |  98.6 (71, 1)
+  third             in or half 0 out:  21.1 |  21.1 (71, 0)
+  third             in or half 1 out:  45.2 |  43.7 (219, 6)
+  second and third  back       0 out: 100.0 | 100.0 (87, 7)
+  second and third  back       1 out:  99.3 |  99.3 (145, 7)
+  second and third  in or half 0 out:  23.4 |  21.3 (77, 2)
+  second and third  in or half 1 out:  79.3 |  78.5 (140, 5)
+  first and third   back       0 out:  99.2 |  99.2 (123, 3)
+  first and third   back       1 out:  53.2 |  51.3 (314, 12)
+  first and third   in or half 0 out:  83.8 |  83.1 (68, 3)
+  first and third   in or half 1 out:  53.3 |  50.9 (122, 6)
+4. OUT OF 100 THROWS HOME: none of the all-safe choices counted as throws home | 0.44 of them (force), all of them (tag) | all
+  force                                         98.9 |  88.8 (1.8) |  78.6 of 285 throws and 74 choices
+     2024                                       97.7 |  88.2 (3.3) |  78.5 of 86 throws and 21 choices
+     2025                                      100.0 |  90.1 (3.0) |  80.0 of 92 throws and 23 choices
+     2026                                       99.1 |  88.2 (2.9) |  77.4 of 107 throws and 30 choices
+     0 out                                      98.5 |  89.7 (2.5) |  80.6 of 131 throws and 29 choices
+     1 out                                      99.4 |  88.0 (2.5) |  76.9 of 154 throws and 45 choices
+  tag, third alone; second and third            98.8 |  71.1 (1.9) |  71.1 of 413 throws and 161 choices
+     2024                                      100.0 |  72.0 (3.3) |  72.0 of 131 throws and 51 choices
+     2025                                       97.9 |  69.1 (3.2) |  69.1 of 144 throws and 60 choices
+     2026                                       98.6 |  72.3 (3.3) |  72.3 of 138 throws and 50 choices
+     0 out                                     100.0 |  73.3 (6.6) |  73.3 of 33 throws and 12 choices
+     1 out                                      98.7 |  70.9 (2.0) |  70.9 of 380 throws and 149 choices
+  tag, first and third                          98.0 |  76.2 (3.1) |  59.4 of 148 throws and 96 choices
+     2024                                      100.0 |  78.1 (5.3) |  61.0 of 47 throws and 30 choices
+     2025                                       97.9 |  75.9 (5.5) |  59.0 of 47 throws and 31 choices
+     2026                                       96.3 |  74.9 (5.2) |  58.4 of 54 throws and 35 choices
+     0 out                                      98.3 |  80.1 (4.7) |  64.8 of 58 throws and 30 choices
+     1 out                                      97.8 |  73.9 (4.0) |  56.4 of 90 throws and 66 choices
+  race x -9.00 to 0.57
+     force                                     100.0 |  80.4 (4.4) |  64.4 of 65 throws and 36 choices
+     tag                                        97.6 |  57.6 (4.2) |  57.6 of 82 throws and 57 choices
+  race x 0.57 to 0.93
+     force                                      98.5 |  86.3 (3.9) |  74.4 of 68 throws and 22 choices
+     tag                                       100.0 |  68.6 (4.0) |  68.6 of 94 throws and 43 choices
+  race x 0.93 to 1.28
+     force                                      98.3 |  91.3 (3.6) |  83.8 of 58 throws and 10 choices
+     tag                                        98.4 |  76.4 (3.3) |  76.4 of 125 throws and 36 choices
+  race x 1.28 to 9.00
+     force                                      98.9 |  96.2 (1.9) |  93.0 of 94 throws and 6 choices
+     tag                                        99.1 |  81.0 (3.4) |  81.0 of 112 throws and 25 choices
+  pitcher, catcher
+     force                                      98.6 |  96.7 (2.1) |  94.4 of 69 throws and 3 choices
+     tag                                       100.0 |  75.0 (5.3) |  75.0 of 51 throws and 17 choices
+  first, third
+     force                                      99.3 |  90.0 (2.4) |  80.3 of 144 throws and 34 choices
+     tag                                       100.0 |  74.4 (2.8) |  74.4 of 186 throws and 64 choices
+  second, short
+     force                                      98.6 |  80.4 (4.2) |  65.1 of 72 throws and 37 choices
+     tag                                        97.2 |  66.8 (2.9) |  66.8 of 176 throws and 80 choices
+  under 85 mph
+     force                                      98.1 |  89.0 (2.3) |  79.5 of 162 throws and 38 choices
+     tag                                        98.6 |  67.6 (2.6) |  67.6 of 216 throws and 99 choices
+  85 and up
+     force                                     100.0 |  88.6 (2.7) |  77.4 of 123 throws and 36 choices
+     tag                                        99.0 |  75.3 (2.7) |  75.3 of 197 throws and 62 choices
+  one line, 0.00 of the force choices home: a second of race +0.71 (0.16), a tag -3.68 (0.59) in log odds, 933 plays
+  one line, 0.44 of the force choices home: a second of race +0.82 (0.13), a tag -1.27 (0.21) in log odds, 933 plays
+  one line, 1.00 of the force choices home: a second of race +0.88 (0.12), a tag -0.52 (0.17) in log odds, 933 plays
