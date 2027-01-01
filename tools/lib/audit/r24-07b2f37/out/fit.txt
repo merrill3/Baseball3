@@ -1,0 +1,18 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t11 51.2 | 21.8; t11n 51.1 | 21.8; rows in play that are fouls: 0
+proof: 5063 balls inside 22 ft; of 100: gone 82.8 played 82.7, himself 51.1 played 51.1, out at second 80.6 played 80.4, two 46.4 played 46.3
+  second two: replayed 50.2, played 49.8 (error 1.0)
+  short two: replayed 41.9, played 42.1 (error 1.0)
+rows: second under 75; second 75 up; short under 75; short 75 up
+MLB  42.8(3.3) 60.1(1.7) 39.0(2.8) 60.8(1.6)
+as played 27.9(1.8) 55.2(0.9) 26.7(1.8) 52.8(0.9) misfit 55.7
+levers off                         two 29.5 55.3 26.7 52.7 | misses in errors -3.5 -2.5 -3.7 -4.5 | misfit 53.2 || not used: gone 69.1 87.0 68.2 86.4; himself of gone 42.9 35.9; out of gone 96.9 96.5
+the rule alone                     two 29.5 55.5 26.8 53.0 | misses in errors -3.5 -2.4 -3.7 -4.3 | misfit 50.4 || not used: gone 69.1 87.0 68.2 86.4; himself of gone 35.6 39.9; out of gone 96.6 96.7
+one number 0.38 [0.34 to 0.41] misfit 10.2; second 0.43 [0.38 to 0.47], short 0.31 [0.24 to 0.36] misfit 7.9
+ONE number {'2B': 0.38, 'SS': 0.38}
+one 0.38                           two 36.5 63.3 31.9 60.1 | misses in errors -1.7 +1.7 -2.1 -0.4 | misfit 10.2 || not used: gone 69.1 87.0 68.2 86.4; himself of gone 62.7 50.5; out of gone 97.7 97.0
+two 0.43 0.31                      two 35.1 61.6 33.3 61.9 | misses in errors -2.0 +0.8 -1.7 +0.6 | misfit 7.9 || not used: gone 69.1 87.0 68.2 86.4; himself of gone 59.2 51.6; out of gone 97.6 97.0
+the chosen turn, no rule           two 36.1 61.1 31.3 57.8 | misses in errors -1.8 +0.5 -2.3 -1.7 | misfit 11.5 || not used: gone 69.1 87.0 68.2 86.4; himself of gone 42.9 35.9; out of gone 96.9 96.5
+read: both 0.05                    two 43.0 71.0 37.1 66.6 | misses in errors +0.1 +5.7 -0.6 +3.2 | misfit 43.1 || not used: gone 69.1 87.0 68.2 86.4; himself of gone 67.3 52.1; out of gone 97.9 97.0
+read: both 0.20                    two 40.7 68.4 35.2 64.3 | misses in errors -0.6 +4.3 -1.1 +2.0 | misfit 24.2 || not used: gone 69.1 87.0 68.2 86.4; himself of gone 67.1 52.1; out of gone 97.9 97.0
+read: both 0.35                    two 37.3 64.3 32.5 60.9 | misses in errors -1.4 +2.2 -1.9 +0.0 | misfit 10.6 || not used: gone 69.1 87.0 68.2 86.4; himself of gone 64.4 51.0; out of gone 97.8 97.0
+read: both 0.50                    two 33.1 59.2 29.4 56.5 | misses in errors -2.5 -0.5 -2.9 -2.4 | misfit 21.0 || not used: gone 69.1 87.0 68.2 86.4; himself of gone 51.6 46.4; out of gone 97.3 96.9
