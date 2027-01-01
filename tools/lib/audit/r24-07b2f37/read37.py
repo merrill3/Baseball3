@@ -1,19 +1,11 @@
 # 7b2f37 (706), part 3: MLB with its years, t11 (base), its null pair's shift, t12. * past two errors from MLB; MOVED past two errors from t11 and past the null shift. Caught in the air out of both sides.   python3 -I -W ignore read37.py 1|2|3|4
 import os,sys; H_=os.path.dirname(os.path.abspath(sys.argv[0])); sys.path[:0]=[H_,H_+'/../r24-07b2f34']; import read34; from read34 import *; from lib37 import *
-<<<<<<< HEAD
-AR=read34.AR=['t11','t11n','t12']; import io,contextlib
-=======
 NEW=os.environ.get('NEW','t12'); AR=read34.AR=['t11','t11n',NEW]; import io,contextlib
->>>>>>> fd861c23be1a6306c9ca3f5fdd52b8cd40aa3f98
 def cap(f):
     def g(*a,**k):
         b=io.StringIO()
         with contextlib.redirect_stdout(b): f(*a,**k)
-<<<<<<< HEAD
-        print(b.getvalue().replace('t10 ','t12 ').replace('| t9 ','| t11 ',1),end='')
-=======
         print(b.getvalue().replace('t10 ',NEW+' ').replace('| t9 ','| t11 ',1),end='')
->>>>>>> fd861c23be1a6306c9ca3f5fdd52b8cd40aa3f98
     return g
 PT=sys.argv[1]; proof(AR); M0=mlb36(); m6=mlb26(); O0={a:ours37(m6,a) for a in AR}; M=FD(M0); O={a:FD(o) for a,o in O0.items()}; rc=CUTS(F1(M0)); R=cap(lambda n,k,q,sub=lambda d:d:row(n,M,O,k,q,sub)); G=cap(gu); SF=lambda d:d.self
 band=lambda p,lo_,hi_,a=0,b=200:(lambda d:pd.Series(ck(d,p,a,b,lo_,hi_),index=d.index)); IF3=lambda d:d.end.between(4,6)

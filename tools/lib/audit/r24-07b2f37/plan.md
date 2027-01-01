@@ -32,8 +32,6 @@ Each ball inside 22 ft of `t11` and its null twin `t11n` (one more draw a ground
 6. Out at second of 100 gone under 30 ft moves by less than 1.5: 3 in 5.
 7. Short's double plays in all rise by 1 to 3 of 100, second's by less than short's: 1 in 2.
 8. Runs move by less than .03 a team a game: 7 in 10.
-<<<<<<< HEAD
-=======
 
 # Round two (`t12b`; the architect's ruling 706a), written before either candidate is fitted
 **What I have already seen (so this isn't blind):** round one's paper lines: .38 with no rule gives 11.5 over the four double-play rows and himself 42.9 and 35.9; the rule at several single turns gives himself 52 to 67 (second) and 46 to 52 (short), and at today's turn 35.6 and 39.9.
@@ -46,4 +44,3 @@ Each ball inside 22 ft of `t11` and its null twin `t11n` (one more draw a ground
 - The winner is played once as `t12b` and read as 706 was. No third round.
 
 **Told beforehand (mine):** (1) (ii) wins on the six: 4 in 5. (2) Its turns: second .6 to .8 s, short .3 to .5: 3 in 5. (3) Played, second's share within two errors of 31.3: 3 in 5; short's of 48.1: 3 in 4. (4) Second's double plays inside 30 ft stay low, past two errors on both speeds together: 3 in 5. (5) Short's double plays with first only within two errors of 54.0: 3 in 5. (6) The four's total ends nearer MLB's 44.8 than `t12`'s 47.7: 3 in 4.
->>>>>>> fd861c23be1a6306c9ca3f5fdd52b8cd40aa3f98
