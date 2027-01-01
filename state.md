@@ -43524,7 +43524,7 @@ By pick-up depth, MLB's bands (nine cells on MLB's counts): under the 10th MLB 1
 - **The cells that carry it: the ball hit under -20 degrees (78 of 100 of the extra hits), and in it the ball under 65 mph and the batter of 28 up (half each, overlapping).** Above -5 degrees there is none.
 - **By place it is where he has it, not what happens there:** at the same depth our hits are MLB's within 1.5 errors up to 136 ft, but ours has 59 of 100 inside 124 ft where MLB's has 19, and runs 34 ft or more on 51 for 27. 🚩 On MLB's TRACKED depth, the one its written one contradicts by 7 to 10 ft (720).
 - **Second:** 10.2 (.9) for 7.0 (.5), +3.0. In front 98 of 100 for 73, hits 9.4 for 6.7 (+2.5). Ran 34 ft up: 57 for 25, hits 15.5 for 18.7 (-1.7).
-- **Third:** no surplus, 20.0 (.5) for 21.4 (.7), -1.7. Depth 95 to 106 ft: 43 for 22, hits 15.1 for 20.7 (-3.0). 106 to 118 ft: 25 for 24, 14.9 for 10.1 (+3.0).
+- **Third:** no surplus, 20.0 (.5) for 21.4 (.7), -1.7. Depth 95 to 106 ft: 43 for 22, hits 15.1 for 20.7 (-3.0). From 106 ft to MLB's 75th: 25 for 24, 14.9 for 10.1 (+3.0).
 
 **What cancels.** P's 70.5 infield hits stand on short's soft ball still 5 over and third's 2 under. `t16f`'s double plays (46.1 for 44.8) are right only together: too few on soft balls (21.8 for 25.4), too many at 75 to 95 (47.9 for 44.4). P's first base is right on hits while its soft ball is charged on 98 of 100 for 68. Gone at 75 to 90 mph "improves" by crossing over. Third's depth ends are right in P with the middle 9 ft shallow.
 
