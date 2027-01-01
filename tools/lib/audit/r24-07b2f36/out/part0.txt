@@ -1,0 +1,28 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t10 51.1 | 21.8; t10n 51.2 | 21.8; rows in play that are fouls: 0
+second 0-30 ft under 75 | MLB 222 balls: gone 73.4 (75 75 71) 3.0; of gone, himself 39.3 (41 40 37) 3.8; out at second of fed 94.9 (88 100 97) 3.7
+second 0-30 ft under 75 | t10 299 balls: gone 65.2 (59 69 65 68) 2.8; of gone, himself 52.3 (53 47 62 48) 3.6; out at second of fed 93.5 (90 94 94 96) 2.5
+second 0-30 ft under 75 | t10n 317 balls: gone 71.0 (77 57 78 71) 4.8; of gone, himself 52.9 (48 59 56 52) 3.3; out at second of fed 98.1 (100 100 96 97) 1.3
+second 0-30 ft 75 up | MLB 799 balls: gone 84.2 (86 84 82) 1.3; of gone, himself 29.4 (31 27 31) 1.8; out at second of fed 95.8 (96 98 94) 1.1
+second 0-30 ft 75 up | t10 1636 balls: gone 85.7 (86 86 86 85) 0.9; of gone, himself 71.0 (70 74 68 71) 1.2; out at second of fed 96.3 (97 98 97 93) 1.1
+second 0-30 ft 75 up | t10n 1634 balls: gone 84.3 (83 82 86 86) 1.0; of gone, himself 68.2 (66 69 70 68) 1.3; out at second of fed 95.4 (97 95 90 99) 1.8
+second 30-45 ft under 75 | MLB 243 balls: gone 61.3 (65 51 69) 5.6; of gone, himself 8.1 (6 12 7) 2.2; out at second of fed 94.9 (92 97 96) 1.9
+second 30-45 ft under 75 | t10 226 balls: gone 62.4 (64 61 64 60) 3.2; of gone, himself 1.4 (0 0 3 3) 1.0; out at second of fed 92.8 (90 97 97 88) 2.4
+second 30-45 ft under 75 | t10n 230 balls: gone 63.0 (58 60 70 64) 3.2; of gone, himself 1.4 (0 0 2 3) 1.0; out at second of fed 95.1 (95 100 90 97) 2.0
+second 30-45 ft 75 up | MLB 934 balls: gone 82.1 (82 83 81) 1.3; of gone, himself 4.4 (2 4 7) 1.5; out at second of fed 96.7 (98 96 96) 0.7
+second 30-45 ft 75 up | t10 1030 balls: gone 86.5 (86 88 87 85) 1.1; of gone, himself 2.0 (2 2 2 2) 0.5; out at second of fed 94.6 (92 96 96 95) 0.9
+second 30-45 ft 75 up | t10n 1046 balls: gone 87.8 (92 85 85 88) 1.6; of gone, himself 1.7 (2 2 2 1) 0.4; out at second of fed 94.8 (95 93 95 95) 0.7
+short 0-30 ft under 75 | MLB 313 balls: gone 70.6 (71 65 76) 3.0; of gone, himself 39.4 (32 43 43) 3.7; out at second of fed 94.0 (92 97 93) 2.0
+short 0-30 ft under 75 | t10 310 balls: gone 61.3 (64 49 66 65) 4.1; of gone, himself 49.5 (49 49 44 57) 3.6; out at second of fed 94.8 (100 89 94 95) 2.3
+short 0-30 ft under 75 | t10n 286 balls: gone 65.7 (67 66 59 71) 2.8; of gone, himself 45.2 (43 40 39 56) 3.8; out at second of fed 94.2 (92 100 92 92) 2.3
+short 0-30 ft 75 up | MLB 965 balls: gone 85.8 (88 87 83) 1.5; of gone, himself 50.5 (44 50 58) 3.9; out at second of fed 93.2 (94 91 95) 1.3
+short 0-30 ft 75 up | t10 1636 balls: gone 82.6 (81 83 82 84) 0.9; of gone, himself 59.3 (56 59 59 63) 1.4; out at second of fed 96.5 (97 97 98 95) 0.8
+short 0-30 ft 75 up | t10n 1594 balls: gone 82.9 (83 82 83 83) 0.9; of gone, himself 55.8 (58 55 56 54) 1.4; out at second of fed 96.2 (97 96 94 98) 0.8
+short 30-45 ft under 75 | MLB 254 balls: gone 70.5 (64 72 75) 3.5; of gone, himself 3.4 (6 3 1) 1.3; out at second of fed 99.4 (100 98 100) 0.6
+short 30-45 ft under 75 | t10 267 balls: gone 74.9 (76 73 75 77) 2.7; of gone, himself 2.0 (2 4 2 0) 1.0; out at second of fed 98.0 (98 98 98 98) 1.0
+short 30-45 ft under 75 | t10n 260 balls: gone 73.8 (72 70 76 78) 2.7; of gone, himself 1.6 (2 2 2 0) 0.9; out at second of fed 93.1 (91 92 100 89) 2.4
+short 30-45 ft 75 up | MLB 1084 balls: gone 85.7 (86 87 85) 1.1; of gone, himself 7.3 (6 7 9) 1.0; out at second of fed 96.4 (97 97 94) 1.0
+short 30-45 ft 75 up | t10 1526 balls: gone 86.7 (89 88 85 84) 1.1; of gone, himself 2.0 (3 2 2 1) 0.4; out at second of fed 94.4 (92 95 95 95) 0.7
+short 30-45 ft 75 up | t10n 1555 balls: gone 87.5 (86 86 90 89) 1.0; of gone, himself 1.6 (1 2 1 2) 0.3; out at second of fed 95.5 (95 95 97 95) 0.6
+third at third, first and second taken, MLB 484 balls: to third 32.6 (alone or with a relay only: 31.8) to second 45.7 no out ahead, out at first 12.6
+third at third, first and second taken, t10 835 balls: to third 52.9  to second 29.3 no out ahead, out at first 9.6
+third at third, first and second taken, t10n 776 balls: to third 53.1  to second 28.1 no out ahead, out at first 8.2
