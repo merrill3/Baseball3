@@ -120,6 +120,8 @@ function check(g, B3) {
         if (e.res === 'SF') saw('sac fly');
         if (e.res === 'FC') saw("fielder's choice");
         if (e.res === 'E') saw('reached on error');
+        // Step 7b2y3c: an error the batter reaches on lost an out (a fumble, a throw thrown away or not held, a drop): nobody is out and the batter is on base, or home.
+        if (e.res === 'E' && (e.out !== 0 || (e.bs.indexOf(e.b) < 0 && !e.sc.some((x) => x.r === e.b) && !(g.result && g.result.reason === 'walkoff' && !log.slice(k + 1).some((x) => x.e === 'pa'))))) bad('an error that lost no out: the batter is not safe');
         // R2.3r2: an error that only gives the runners a base keeps the play's code (a hit, or a force play's relay: FC).
         // The batter takes one base past the hit's (or second on the relay); the charged fielder is on the field.
         if (e.err) {

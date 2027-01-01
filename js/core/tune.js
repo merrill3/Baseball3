@@ -1311,6 +1311,13 @@
     //   infOn, x inf x on: { P, C, 1B, 2B, 3B, SS }, each by the same three groups of bases.
     //   missBall, x miss: [single, double, triple], each [nobody on, somebody on], each [launch under 10 degrees, 10 to 25, 25 up].
     onHit: null,
+    // Step 7b2y3c (state.md 736), two levers, null is off. Every number is MLB's 2024 to 2026 (tools/lib/audit/r24-07b2y3c/plan.md, out/shares736.txt); every chance x Hands.
+    //   catch { 1: { P, 1B, 2B }, 2: { 2B, SS }, 3, 4 }: on a grounder's first throw that beat the runner, the chance the fielder covering that base doesn't hold it. The out
+    //     is lost, and the error is theirs; bases as on a wild throw. Not on a ball carried to the bag, nor on a feed to second that BALL.two.err rules: its own share has it.
+    //   drop { far, out: [ran under `far` feet, ran `far` or more], inf: { line, fly, popup } }: in place of fly and its .35 seconds to spare, the chance a fair ball in the air
+    //     (10 degrees up or more) that was caught is dropped: an outfielder's by the run, everyone else's by the kind of ball. Foul or lower balls keep fly.
+    catch: null,
+    drop: null,
     // R2.3r6 (state.md 337): catcher's interference, a chance per plate appearance at the batter's first swing (fitted on
     // seeds 13-14 to B-Ref's XI, 0.019 a team-game, r1 290), and the catcher's throw getting away on a steal that was safe,
     // a chance per such throw (fitted on seeds 13-14 to 0.010 a team-game, a measured ceiling, r6 fix (b))

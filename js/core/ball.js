@@ -848,8 +848,9 @@
     S.flight(path, tc);
     fieldAt(S, fd, at, tc);
     const bb = bbType(c.la);
-    // A dropped routine fly is an error: the batter reaches, runners move up.
-    if (!hard && g.rng.chance(E.fly * fd.hands)) {
+    // A dropped routine fly is an error: the batter reaches, runners move up. With ERR.drop (step 7b2y3c) any fair ball in the air can be dropped.
+    const DR = E.drop && c.la >= 10 && inFair(at[0], at[1]) ? E.drop : null;
+    if (DR ? g.rng.chance((OUTF[fd.pos] ? DR.out[dist(fd.at, at) < DR.far ? 0 : 1] : DR.inf[bb]) * fd.hands) : !hard && g.rng.chance(E.fly * fd.hands)) {
       S.event(tc, 'error', { pos: fd.pos });
       if (!inFair(at[0], at[1])) { // over foul ground: a foul, the batter still up, and an error to the fielder (state.md 517)
         S.ballAt(tc + 1, at, 1);
@@ -1132,6 +1133,14 @@
     let firstOut = !safeBy(g, -choice.margin);
     const noOut = !!(firstOut && flat && !twoOut && choice.b === 2 && choice.force && !carries(2) && g.rng.chance(flat)); // nothing came of it at the bag
     if (noOut) firstOut = false;
+    // ERR.catch (step 7b2y3c): the throw was in time and the fielder covering doesn't hold it. A feed to second under BALL.two.err has its own share of these.
+    if (E.catch && firstOut && !FE && !carries(choice.b)) {
+      const cv = cover(D, choice.b, [fd.pos]).fd, K = E.catch[choice.b];
+      if (g.rng.chance((typeof K === 'number' ? K : K[cv.pos]) * cv.hands)) {
+        S.event(choice.tBall, 'error', { pos: cv.pos, miss: 1 });
+        return errorPlay(g, c, D, off, S, cv, choice.tBall, base(choice.b), bb, 1);
+      }
+    }
     let ferr = null, fbat = false; // the failed feed's error
     if (noOut && FE && g.rng.chance(FE[0])) {
       ferr = { pos: g.rng.chance(FE[1]) ? cover(D, 2, [fd.pos]).fd.pos : fd.pos, bases: 1, adv: [], scored: [], far: g.rng.chance(FE[2]) };
