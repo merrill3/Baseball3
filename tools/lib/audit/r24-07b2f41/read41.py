@@ -33,7 +33,7 @@ if PT=='1':
         for k in (1,2,3): f=lambda d:cut(d,-99,25)[lambda z:z['on%d'%k]&(z.who==p)]; cell('%s, man on %d'%(nm[p],k),f(M0),[(a,f(o)) for a,o in O0],'db%d'%k)
     K=lambda d:np.digitize(d.la,[10,25])*10+d.who
     for a,o in O0:
-        pm,po=K(M0).value_counts(normalize=True),K(o).value_counts(normalize=True); rm,ro=M0.db.groupby(K(M0)).mean(),o.db.groupby(K(o)).mean(); ix=pm.index; po,ro=po.reindex(ix).fillna(0),ro.reindex(ix).fillna(0)
+        pm,po=K(M0).value_counts(normalize=True),K(o).value_counts(normalize=True); rm,ro=M0.db.groupby(K(M0)).mean(),o.db.groupby(K(o)).mean(); ix=pm.index.sort_values(); pm,rm=pm.reindex(ix),rm.reindex(ix); po,ro=po.reindex(ix).fillna(0),ro.reindex(ix).fillna(0)
         print('\n%s less MLB, of 100 catches, all launches: %.2f = rate %.2f (MLB\'s mix) + mix %.2f'%(a,100*(o.db.mean()-M0.db.mean()),100*((ro-rm)*pm).sum(),100*((po-pm)*ro).sum()),'; rate by launch',' '.join('%s %.2f'%(b[0],100*((ro-rm)*pm)[ix//10==i].sum()) for i,b in enumerate(BD)),'; by man','; '.join('%s %.2f'%(nm[p],100*((ro-rm)*pm)[ix%10==p].sum()) for p in P5))
 if PT=='2':
     for a,o in O0:

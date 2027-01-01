@@ -1,0 +1,16 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t11 51.2 | 21.8; t12b 51.2 | 21.8; rows in play that are fouls: 0
+first and second  first    MLB in 10.8 out 9.1 | t11 in 29.2, alike 29.2, out 30.6 | t12b in 27.3, alike 27.3, out 28.6
+first and second  second   MLB in 47.8 out 47.9 | t11 in 50.6, alike 50.6, out 52.5 | t12b in 49.2, alike 49.2, out 50.9
+first and second  third    MLB in 47.1 out 47.3 | t11 in 33.1, alike 33.1, out 34.5 | t12b in 35.6, alike 35.6, out 36.9
+first and second  short    MLB in 53.4 out 53.4 | t11 in 55.3, alike 55.3, out 57.3 | t12b in 58.1, alike 58.2, out 60.0
+first and second  pitcher  MLB in 25.4 out 23.7 | t11 in 28.0, alike 28.0, out 28.7 | t12b in 29.2, alike 29.2, out 30.6
+first and third   first    MLB in 25.2 out 21.5 | t11 in 26.4, alike 26.4, out 27.7 | t12b in 28.1, alike 28.1, out 29.4
+first and third   second   MLB in 35.7 out 36.5 | t11 in 44.5, alike 44.7, out 46.6 | t12b in 44.5, alike 45.1, out 46.8
+first and third   third    MLB in 31.2 out 31.3 | t11 in 42.9, alike 42.9, out 43.5 | t12b in 41.2, alike 41.2, out 42.6
+first and third   short    MLB in 48.3 out 49.5 | t11 in 51.2, alike 51.7, out 52.9 | t12b in 55.9, alike 56.1, out 57.7
+first and third   pitcher  MLB in 20.8 out 20.1 | t11 in 26.6, alike 26.6, out 27.5 | t12b in 25.0, alike 25.0, out 26.4
+full              first    MLB in 12.5 out 11.0 | t11 in 17.6, alike 17.6, out 18.6 | t12b in 15.9, alike 15.9, out 17.2
+full              second   MLB in 39.9 out 39.6 | t11 in 47.1, alike 47.1, out 48.4 | t12b in 45.2, alike 45.2, out 46.7
+full              third    MLB in 37.5 out 38.3 | t11 in 26.6, alike 26.6, out 27.6 | t12b in 24.6, alike 24.6, out 25.8
+full              short    MLB in 48.6 out 49.8 | t11 in 50.6, alike 50.6, out 51.8 | t12b in 53.6, alike 53.6, out 55.0
+full              pitcher  MLB in 29.5 out 29.1 | t11 in 33.1, alike 33.1, out 35.1 | t12b in 41.1, alike 41.1, out 43.3
