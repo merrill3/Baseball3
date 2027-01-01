@@ -1,0 +1,8 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t14 51.4 | 21.9; rows in play that are fouls: 0
+first    share drawn on 4.24 of 100 | MLB glove 1.16, (a) 1.79; ours throws 0.13 | share: glove 0.274 (0.021), all of (a) 0.391 | paper (a): glove pin 1.29, (a) pin 1.79
+second   share drawn on 3.46 of 100 | MLB glove 0.94, (a) 1.27; ours throws 0.60 | share: glove 0.270 (0.020), all of (a) 0.194 | paper (a): glove pin 1.53, (a) pin 1.27
+third    share drawn on 6.20 of 100 | MLB glove 1.65, (a) 3.17; ours throws 0.93 | share: glove 0.267 (0.014), all of (a) 0.361 | paper (a): glove pin 2.59, (a) pin 3.17
+short    share drawn on 4.44 of 100 | MLB glove 1.34, (a) 2.40; ours throws 0.96 | share: glove 0.303 (0.029), all of (a) 0.324 | paper (a): glove pin 2.31, (a) pin 2.40
+pitcher  share drawn on 11.21 of 100 | MLB glove 0.88, (a) 1.99; ours throws 0.47 | share: glove 0.078 (0.008), all of (a) 0.136 | paper (a): glove pin 1.35, (a) pin 1.99
+t15 {'1B': 0.274, '2B': 0.27, '3B': 0.267, 'SS': 0.303} 0.078
+t15a {'1B': 0.391, '2B': 0.194, '3B': 0.361, 'SS': 0.324} 0.136

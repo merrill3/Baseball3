@@ -42367,3 +42367,99 @@ No start back mends second. In ours every such catch is a race at the bag. When 
 - **What cancels, inside every pooled pin:** second too many against first (at .8 to 1.2 s in the air 21.8 for 36.8) and third (not forced, 2.6 for 21.7) too few. Crowding is in MLB's rows (one man is doubled off a play) and not in a paper that races each runner alone.
 - **Told and got (mine): one of four.** The split at second is there, as 644 already had it; the covering man, the fit and the order by who caught it all went against me.
 - **Ruled.** (1) **The doubled-off runner is not built before the judged run.** `t14`'s caught-ball rule stays as it is (too few under 25 degrees, too many in the air; 710). In the pass rule, double plays are judged with caught balls out of both sides, and the catches-in rows are named as a known miss. (2) **Outside question 31** is written: `docs/overhaul/r24/gemini/runner-doubled-off-at-second.md`; one question at a time, so it waits for answer 30. (3) **Beside the errors' build (716), measuring only, now: step 7b2f48 (report 717), the pass rule's ruler:** every candidate row of the judged play in its group, MLB with its error, today's game and `t14` on the spent seasons, and how often a right model and MLB's own single years would pass. Brief `docs/overhaul/r24/07b2f48-the-pass-rules-ruler.md`. I write the pass rule from it, before seeds 687 to 690 are played.
+
+### 716. Step 7b2f47: each infielder's errors pinned again on his own rows (part `t15` on a scratch copy; no verdict). **The miss is in the throws, not the glove. Errors with a man's own glove were already close on `t14`; now all five are within one error of MLB. Wild throws are far off at four of five: second .60 of 100 balls for MLB's .24, third .93 for 1.43, pitcher .47 for .92, first .13 for .31. So all errors together still miss at four men, and first, third and the pitcher are further off than before, because part of their shortage was hidden by too many fumbles** (Jan 1, 2027; `claude/r24-07b2f47`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; one round of two; `tools/lib/audit/r24-07b2f47/`, `plan.md` pushed first)
+
+*MLB 2024 to 2026, low balls (launch under 10), of 100 he had. One error in brackets, seasons after. \* past two errors. Proof, balls in play a game: MLB 51.3, `t14` 51.4, its null pair 51.1, `t15` 51.4, no fouls; low ones 21.9, 21.9, 21.7, 21.9.*
+
+**Needs the architect's eye**
+1. **The brief's pin was changed before any row was read, with your yes.** Count (a) holds fumbles and wild throws; the share acts on fumbles only. Each share is pinned on the man's own-glove errors. Pinned on all of (a), second's share would have been .194 and third's .361, each hiding a throwing miss.
+2. **The throw's multipliers you asked for are not built.** My room was spent when your word came. The one line to change, the paper values and a warning on the form are in `HANDOFF.md`. One round is left.
+3. **Is `t15` the base?** It is better on what it acts on and worse on all of (a) at first and third. I'd take it only together with the throws.
+
+#### The levers
+| | first | second | third | short | pitcher |
+|---|---|---|---|---|---|
+| share of misplays scored an error, was | .315 | .315 | .315 | .315 | .086 |
+| **now** (one error) | **.274** (.021) | **.270** (.020) | **.267** (.014) | **.303** (.029) | **.078** (.008) |
+
+- **Where it acts:** the last line that names the play, when nobody is out and a clean pick-up would have had the batter. It doesn't move anyone: batter and runners are settled before it, and the same one draw is made. I checked where every runner ended on all 198,754 low balls: `t15` and `t14` are identical.
+- **What it trades against:** each error fewer is a hit more, one for one.
+
+#### Pinned: errors with his own glove, count (a)
+| | MLB (years) | `t14` | null | `t15` (seasons) |
+|---|---|---|---|---|
+| first | 1.16 (.08; 1.23 1.13 1.12) | 1.29 | 1.34 | **1.11** (1.09 1.15 .99 1.20) |
+| second | .94 (.06; .99 1.01 .81) | 1.05 | 1.08 | **.89** (.84 .85 .86 1.01) |
+| third | 1.65 (.08; 1.71 1.60 1.65) | 1.94\* | 1.89\* | **1.65** (1.65 1.71 1.70 1.55) |
+| short | 1.34 (.12; 1.43 1.10 1.50) | 1.38 | 1.38 | **1.35** (1.19 1.43 1.26 1.50) |
+| pitcher | .88 (.09; .74 .92 .97) | .91 | 1.06 | **.82** (1.02 .82 .71 .75) |
+
+#### Unfitted
+| | own throw: MLB | ours (`t14` and `t15` alike) | all of (a): MLB (years) | `t14` | `t15` (seasons) |
+|---|---|---|---|---|---|
+| first | .31 (.04) | .13\* | 1.79 (2.04 1.62 1.72) | 1.42\* | **1.24**\* (1.23 1.32 1.08 1.34) |
+| second | .24 (.04) | .60\* | 1.27 (1.32 1.30 1.20) | 1.65\* | **1.49**\* (1.54 1.43 1.44 1.54) |
+| third | 1.43 (.08) | .93\* | 3.17 (3.19 3.00 3.33) | 2.87\* | **2.58**\* (2.69 2.53 2.66 2.45) |
+| short | .99 (.05) | .96 | 2.40 (2.50 2.25 2.46) | 2.34 | **2.31** (2.26 2.43 2.08 2.47) |
+| pitcher | .92 (.09) | .47\* | 1.99 (1.83 2.08 2.08) | 1.39\* | **1.30**\* (1.61 1.25 1.15 1.19) |
+
+- MLB also charges another man, or gives no words, on .32 of first's 100, .07 to .19 elsewhere. Ours can't.
+- **It isn't how plays with runners are counted.** With nobody on, own throws: second .72 for .31\*, third 1.15 for 1.72\*, pitcher .49 for 1.01\*, first .21 for .36\*, short 1.20 for 1.28.
+- **Counts (b) and (c), MLB then `t15`:** first 2.39, 2.67 for 1.48\*; second 2.00, 2.37 for 2.37 (\* on b only); third 3.74, 4.37 for 2.96\*; short 3.18, 3.76 for 2.95 (\* on c only); pitcher 2.74, 3.98 for 1.88\*.
+
+**By exit speed, own glove** (under 75, 75 to 95, 95 up; MLB, then `t15`; `out/part3.txt` holds every row with its error):
+- **The four:** no band at 75 mph up is past two errors. Short under 75 is .86 for 1.26, just past.
+- **The pitcher is wrong in every band, and the total hides it:** 1.24, .43, .06 for .45\*, .96\*, 1.78\*. MLB's scorers almost never charge him on a hard ball; ours do most often there. One share can't mend that.
+- **Throws are flat by speed** in MLB and in ours for the four. The pitcher's are not: MLB 1.37, .21, .19; ours .44\*, .49, .55.
+
+**First base with first only, under two outs:** (a) 1.09 (.24) for 1.42 (.28), within two errors; (b) 2.39 for 4.75\*. **709's "3.0 for 1.5" compared unlike counts:** its reader took our failed feeds as errors, and MLB's event column only. On like counts ours has too few, not too many.
+
+#### Guards
+- **Hits by the bat, of 1,000 low balls** (MLB, `t14`, `t15`):
+
+| | the bat alone | the fair ruler (693) |
+|---|---|---|
+| first | 4.7, 4.0, 4.2 | 4.7, 4.6, 4.8 |
+| second | 10.8, 11.3, **11.6**\* | 10.8, 11.0, 11.3 |
+| third | 19.8, 18.2\*, 18.6\* | 19.8, 17.6\*, 18.1\* |
+| short | 16.7, 19.8\*, 19.9\* | 16.7, 18.3\*, 18.4\* |
+| pitcher | 8.7, 9.7\*, 9.8\* | 8.7, 9.1, 9.2 |
+| infield | 61.3, 63.6\*, 64.8\* | 61.3, 61.4, 62.6 |
+
+- **Your extra read:** on the fair ruler no man was right before and isn't now. On the bat alone, second was right (1.4 errors) and is now just past two. Third's and short's misses were there before.
+- The four's double plays: 44.7 of 100 chances before and after, MLB 44.7. Runs a team-game 4.385 both; errors a game .891, now .865 (MLB's scorers about 1.0 to 1.06). Earned runs will rise a little; not measured.
+
+#### What cancels
+- On `t14`, too many fumbles at third (+.29) and first (+.13) hid part of their missing throws. At second too many of both added up.
+- Second's count (c) is exact, 2.37 for 2.37, only by cancelling: too many wild throws against errors ours can't make.
+- The pitcher's glove total is right only because too many on hard balls cover too few on soft ones.
+- The infield's hits on the fair ruler hide third too few (-1.7) and short too many (+1.7).
+
+#### Told and got
+| | |
+|---|---|
+| The architect 1, five pinned rows within two errors in one round (7 in 10) | **Yes**, on the glove pin. On all of (a), only short is |
+| The architect 2, no band past two errors (1 in 3) | **No:** the pitcher's three, short's softest |
+| The architect 3, no man's hits move over 1 of 1,000 (3 in 5) | **Yes:** .5 at most |
+| The architect 4, first base with first only within two errors (2 in 5) | **Yes** on (a), no on (b) |
+| Mine 1, glove rows in one round (9 in 10) | **Yes** |
+| Mine 2, the same balls in every season (1 in 2) | **Yes** |
+| Mine 3, throws miss at two men or more (3 in 5) | **Yes**, four |
+| Mine 4, second's share under .25, third's over .35 (3 in 5) | **No:** .270 and .267 |
+| Mine 5, a fitted band of the four past two errors at 95 up (3 in 5) | **No** |
+| Mine 6, first with first only too high (3 in 5) | **No:** if anything low |
+
+**Claude's defaults:** the speed bands; the glove pin if no answer came (one did); pinning the pitcher the same way; the pitcher's slope and the throws left alone.
+**Chosen after rows were seen:** `after47.py` (throws with nobody on), the reading of 709's row, and the call to leave the throws for a new session. No setting: the shares came from `plan.md`'s arithmetic.
+**Not verified:** why second throws wild so often. Our chance rises straight with the throw's length, one rate for all; I didn't read throws by length.
+**Checksums** (c47, `gametest.js 1000 7`, all checks passed): levers off `7aa3cff8`, `t13` `07d2c0cf`, `t14` `6b9d2de7`, `t14` with .315 written out four times `6b9d2de7`; **`t15` `76d687ef`**.
+
+### 716a. Ruling on 716 (each infielder's errors, `t15`): **accepted, and `t15` becomes the base only together with the throws. Fumbles were nearly right and are now within one error of MLB at all five men. The miss is the wild throw: of 100 low balls a man had, second throws wild .60 times for MLB's .24, third .93 for 1.43, the pitcher .47 for .92, first .13 for .31 (short .96 for .99). Ours makes a throw's chance of going wild rise straight with its length at one rate for everyone; MLB's doesn't look like that. Next build: the wild throw, step 7b2f49 (report 718)** (the architect, Jan 1, 2027)
+- **Merged** by squash; `state.md` joined keeping both sides; marker search clean (printed under its own label); 716 present once; nothing under `js/`, `tools/tests` or the five docs. **I replayed `t15` on my own copy (`/root/w/c47`): `76d687ef`, all checks passed.**
+- **My brief's pin was wrong and the session caught it before any row was read:** a man's errors in MLB's event column are fumbles and wild throws together; the share acts on fumbles only. Pinned my way, second's share would have fallen to .194 and hidden his extra wild throws under too few fumbles. *A lever is pinned by a measure of what it acts on; I wrote the rule and broke it.*
+- **709a corrected:** "first base's errors 3.0 for 1.5" compared unlike counts (ours with failed feeds, MLB's event column only). Like for like ours has too few: 1.09 for 1.42, and with the words' errors 2.39 for 4.75.
+- **What cancels:** on `t14` too many fumbles at third and first hid part of their missing throws, so all errors together are now FURTHER from MLB at first, third and the pitcher (third 2.58 for 3.17). **That is why `t15` alone is not the base: it mends one side of a pair.** Second's count with the words' errors is exact only by too many wild throws against kinds ours can't make. The pitcher's fumbles are right in total and wrong in every band (under 75 mph .45 for 1.24; at 95 up 1.78 for .06): MLB's scorers almost never charge him on a hard ball.
+- **Told and got (mine):** 1 yes on the corrected pin; 2 no (the pitcher's bands, short's softest); 3 yes (.5 of 1,000 at most); 4 yes on like counts. **Three of four.**
+- **Guards:** every low ball ends the same in `t15` and `t14` (all 198,754 checked by the session); the four's double plays 44.7 for 44.7; runs unchanged; errors a game .865 (MLB's scorers about 1.0). On the fair ruler no man's hits went from right to wrong.
+- **Ruled.** (1) **Step 7b2f49 (report 718), a build on `t15`: the wild throw.** Read MLB's wild throws by the throw's length first; the form is chosen by a rule set beforehand, pinned on pooled length bands with nobody on (the throw is then to first), and each man's own row is the unfitted test; the pitcher's throw and the pitcher's fumbles by the ball's speed are his own levers. Brief `docs/overhaul/r24/07b2f49-the-wild-throw.md`. (2) If the throws pass: `t16` is the base and the judged arm. If they don't: I rule then between `t14` and `t15`. (3) The judged play's step is now 7b2f50. (4) Beside it, still running, measuring only: 717 (the pass rule's ruler; its error rows are read again on the judged arm).
