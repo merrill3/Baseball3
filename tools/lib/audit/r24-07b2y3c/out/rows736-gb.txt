@@ -1,0 +1,17 @@
+the ground ball's 75 rows (631, 632, 633, 634)
+PROOF, balls in play a game, no fouls (/root/w/s31): MLB 51.28 | y4 51.19 (9725 games) | joined2 51.08 (9723 games) | joined2n 51.24 (9725 games)
+  the five words, as read and alike: y4 0.26/0.19 1.11/0.89 0.82/0.42 1.04/0.75 1.45/0.59; joined2 0.36/0.30 1.15/0.97 0.77/0.35 1.04/0.72 1.76/0.60; joined2n 0.29/0.24 1.02/0.84 0.86/0.41 0.99/0.64 1.67/0.63
+  as read, y4 against joined: 2 of 75 rows past two errors, 2 past three; root mean square 1.52
+  y4 against joined at two decimals (733's way): 3 of 75 rows past two errors, 2 past three; root mean square 1.52
+  y4 against joined: 3 of 75 rows past two errors, 2 past three; root mean square 1.52
+     F throw, first                               MLB 0.31 | 0.72 against 0.18 | +7.8 errors, away
+     F throw, pitcher                             MLB 0.92 | 1.79 against 0.66 | +8.6 errors, away
+     F words, kinds ours makes, first             MLB 0.60 | 0.19 against 0.30 | -2.0 errors, away
+  the null pair, joined against joinedn: 3 of 75 rows past two errors, 0 past three; root mean square 0.94
+     A hits, under 75 mph, under -10              MLB 131.80 | 136.01 against 145.10 | -2.5 errors, toward
+     A hits, 9 to 27 degrees                      MLB 51.05 | 51.36 against 49.69 | +2.0 errors, toward
+     F throw, first                               MLB 0.31 | 0.18 against 0.29 | -2.3 errors, away
+  y4 against joinedn: 3 of 75 rows past two errors, 2 past three; root mean square 1.40
+grounders a man had, of 100: his own throw away (the ball's fielder and the charged one the same) | with catches missed by him filed under him, as 714 does
+  first    joined2 0.19 (0.03), 0.19 | joined2n 0.31 (0.04), 0.31 | y4 0.22 (0.04), 0.76 | y4n 0.25 (0.03), 0.76 || own throws, y4 from joined2 +0.7 errors, joined2 from joined2n -2.6
+  pitcher  joined2 0.66 (0.07), 0.66 | joined2n 0.79 (0.09), 0.79 | y4 0.87 (0.13), 1.83 | y4n 0.66 (0.07), 1.64 || own throws, y4 from joined2 +1.4 errors, joined2 from joined2n -1.1

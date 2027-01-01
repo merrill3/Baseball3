@@ -1,0 +1,8 @@
+the steal's 30 rows (631, 632, 633, 634)
+PROOF, balls in play a game, no fouls (/root/w/r727): MLB 51.28 | y4 51.19 (9725 games) | joined2 51.08 (9723 games) | joined2n 51.24 (9725 games)
+  y4 against joined at two decimals (733's way): 1 of 30 rows past two errors, 0 past three; root mean square 0.82
+  y4 against joined: 1 of 30 rows past two errors, 0 past three; root mean square 0.82
+     tries 90                                     MLB 4.93 | 4.37 against 4.79 | -2.2 errors, away
+  the null pair, joined against joinedn: 1 of 30 rows past two errors, 0 past three; root mean square 0.84
+     tries 90                                     MLB 4.93 | 4.79 against 4.29 | +2.7 errors, toward
+  y4 against joinedn: 0 of 30 rows past two errors, 0 past three; root mean square 0.61

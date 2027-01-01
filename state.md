@@ -44568,3 +44568,61 @@ The information used here was obtained free of charge from and is copyrighted by
 - **What cancels:** fewer errors with more bases each leave runs where they were; outfielders' errors a little low in every field on this draw.
 - **Told and got (mine): three of five** (PASS, runs, the 75 rows; wrong that no row would pass 1.5 errors and that the earned share would rise in every season).
 - 🚩 **A correction to 729a's plan for the second build.** "Third's and short's wild throws on the batter's out" (41 and 17 outs) sit inside the infielder's throw, which is the ground ball's own judged form (`t16f`, the infield's fourth try, 718). **Touching it would be a fifth try of the infield, which is the owner's to open. It is left out and recorded as a known miss.** And five pieces are too many for one packet (the owner's small steps). So: **step 7b2y3c (report 736), a build, first try: the two chances that lose an out and that our game lacks or has upside down: the missed catch of a throw by who covers, and drops in the air by how hard the chance was.** Then, after its judged play, **7b2y3d: the bases given on a lost out by kind, and the steal throw.** One at a time. *Claude's defaults.*
+
+### 736. Step 7b2y3c: the missed catch of a throw, and drops in the air by how hard the chance was: built in `js/`, off (a build, first try; no verdict). **Outs lost to errors go from 1,088 to 1,218 a league-season for MLB's 1,327. An outfielder who ran 80 ft or more drops 7.6 of 1,000 for MLB's 7.6 (was 2.0). Missed catches with the feed's own: 96 for 87, the pitcher covering 36 for 26 because that throw is made too often. Three rows that are not inputs are off by 2.5 to 2.9 errors, all in the outfield: center drops too many, flies too many, liners too few** (Jan 1, 2027; `claude/r24-07b2y3c`; seasons 631 to 634, spent; `tools/lib/audit/r24-07b2y3c/`)
+
+**Built** (`tune.js`, `ball.js`; null is today's game)
+- **`ERR.catch`**: on a grounder's first throw that beat the runner, the chance the fielder covering doesn't hold it, x Hands. The out is lost, the error is theirs, bases as on a wild throw. Of 1,000: first, pitcher or second baseman covering 11.4, first baseman 1.07; second, 2B 4.2, SS 5.3; third and home 28.8.
+- **`ERR.drop`**: in place of `ERR.fly` on fair balls 10 degrees up or more, any catch can be dropped, x Hands. Outfield 1.41 of 1,000 under 80 ft of run, 7.64 from 80 ft; infield liner 7.62, fly 4.80, pop 3.99. Foul and lower balls keep today's rule (MLB's foul drops are a count with no chance behind it).
+- **The checker, one rule added:** a batter reached on an error must be safe and nobody out. It had no such rule. Charging the fielder covering needed no change.
+
+🚩 **Against the brief, settled with the architect**
+1. **"87 for ours none" counted the feed twice.** `BALL.two.err` in `joined2` already charges the covering fielder on a failed feed to second, 4.7 of 1,000 (MLB 4.2 and 5.3): 24 a season. Those feeds stay as they are; the new chance draws everywhere else.
+2. **729's drop rates have foul catches under them** (35 of 100 caught infield pops). A chance drawn on fair balls needs fair catches, so the tables were counted again: infield pops 4.0, not 2.6. The outfield hardly moves.
+3. **"How hard" is not our chance of the catch.** By the rule set in `plan.md` it failed on both sides: chances under .95 are 9.1 of 100 in our outfield for MLB's 20.4, 9.2 for 19.0 in the infield. So the run for outfielders (80 ft or more: 17.2 of 100 for 14.2) and the kind of ball for infielders.
+
+**Proof.** Off `7aa3cff8`; `joined2` `954ebf17`, seed 8 `ca0a5319`, before and after; `y4` `d5324dd2`, seed 8 `eea00dc8`; `y4n` `80ebc096`; all checks passed each. All tests passed (441, six new); boot check and season test passed. Balls in play a game: MLB 51.27, `joined2` 51.08, `y4` 51.19, null copies 51.24, 51.16.
+
+**Inputs read back** (of 1,000; a check of the build, not a test)
+
+| | MLB | `joined2` | `y4` | `y4n` |
+|---|---|---|---|---|
+| Outfield under 80 ft | 1.4 (.2) | 1.9 | 1.6 (.1) | 1.6 (.1) |
+| Outfield 80 ft or more | 7.6 (.9) | 2.0 | 7.6 (.6) | 7.7 (.6) |
+| Infield liner; fly; pop | 7.6; 4.8; 4.0 | 1.1; 1.8; 2.0 | 7.2 (1.4); 3.0 (1.2); 4.1 (.7) | 5.8; 5.3; 4.8 |
+| Missed: pitcher; first baseman at first | 11.4; 1.07 | | 13.0 (1.1); 1.2 (.1) | |
+
+- **Missed catches ran high:** 618 for 573 worth over `y4` and `y4n`, 1.9 errors. The first arm had read 2.5. I counted the draws inside the engine: each chance is the lever x Hands and the count matches, so no bug was found; it reads as luck.
+- **A season, by who covers** (MLB; new word + failed feed): P 26; 36. 1B 26; 31. 2B 15; 5 + 11. SS 14; 1 + 9. C 4; 1. 3B 2; 2. All 87 (11) [109 76 76]; 76 + 20 = 96.
+- **The pitcher, both ways:** ours takes 2,784 such throws a season for MLB's 2,201 (650c). On MLB's number of throws ours would miss about 29. Not scaled.
+
+**Not inputs, a league-season**
+
+| Outs lost | MLB (2024, 2025, 2026) | `joined2` | `y4` [by season] |
+|---|---|---|---|
+| **All** | **1,327 (31)** (1,385 1,278 1,319) | 1,088 (17) | **1,218 (17)** [1,261 1,214 1,191 1,205] |
+| Fumble; wild | 675; 447 | 518; 290 | 528; 292 |
+| Feed (in MLB inside the others) | | 199 | 192 |
+| Missed catch (new word); drop | 87; 118 (6) | 0; 81 | 76; 129 (6) |
+| The batter's own; a runner ahead | 1,045; 282 | 883; 205 | 1,014; 203 |
+
+- **Drops of 1,000, MLB and `y4`:** first 2.3, 3.2 (.6); second 4.0, 5.7 (1.6); third 3.5, 2.9; short 4.9, 3.2 (1.2); left 3.0, 2.5; **center 1.8 (.2), 2.8 (.3)**; right 2.2, 2.2. **Outfield liners 3.1 (.4), 1.8 (.2); flies 1.7 (.2), 2.4 (.2)**; pops 3.7, 4.2. Infield in all 3.8 (.7), 3.3 (.6); outfield 2.3 (.2), 2.5 (.1).
+- **Missed catches, both words:** at first 56 (8), 70 (4); second 25, 24; third 2, 2; home 4, 1. With none out 26 (9), 36; one 39, 33; two 22, 27.
+- **Where men end, of 100** (the next step's): batter at second after a missed catch 8, ours 20; after an outfield drop 69, ours 20; the runner on first two bases or more 21 and 59, ours 0.
+- **A team-game:** reached on error .218, `joined2` .183, `y4` .211; plays with an error, bunts out, .398, .319, .347. Runs -.004 (.039) [-.119 +.009 +.042 +.052], the null pairs +.008 (.033) and +.007 (.032): **nothing can be seen.** Hits -.003 (.046). Earned share .929 to .924, down in all four seasons (.005, error .001).
+- **The 75 rows: 1 past two errors like with like** (errors by words, first, -2.04); the null pair 3. As read it is 3, two of them near 8 errors: "throw, first" and "throw, pitcher". That is the old reader, which files a missed catch as the covering fielder's own throw. Own throws alone moved .7 and 1.4 errors. **The 30: 1; the null pair 1.**
+
+**What cancels**
+1. Missed catches near in total (96 for 87): the pitcher and first baseman over, short and the catcher under.
+2. The outfield's drops level (2.5 for 2.3): center and flies over, left and liners under. The run alone doesn't say which ball is hard.
+3. Outs lost are 109 short, fumbles and wild throws more than all of it (the ground ball's own, not touched).
+
+**What a judged play should test** (not inputs): drops by first, second, third, short, left, center, right; outfield liners, flies, pops; missed catches, both words, at first and second and by outs; outs lost to drops. That is 16 rows; a perfect model puts about .7 of them past two errors. 🚩 **On these seasons `y4` misses three, all in the outfield: I'd expect it to fail a rule of the usual kind.** Whether the kind of ball belongs beside the run in the outfield can be counted on MLB's side first.
+
+**Told and got.** The architect's: (1) yes; (2) yes for five of six, the pitcher 10 over, 2.4 errors by counts and 1.2 by MLB's spread over years; (3) yes; (4) yes, +130 (null copies +105); (5) no, -.004, inside the noise. Mine, 5 of 7: right on the checksums, the measure failing, outfield drops (87), the infield's total, the 75; wrong on the new word (76, told 55 to 75; the pitcher part right) and on outs lost (+130, told 80 to 120).
+
+**Chosen after rows were seen:** the thin groups, joined on MLB's counts alone after the architect's answer came; the recount of the two throw rows. Seeds 7 and 8 gave the same checksums before and after that change, so they don't prove those three words; the seasons and `y4n` moved.
+**Claude's defaults:** second baseman covering first joined to the pitcher (4 plays); third and home joined (17 plays, still under 30, worth 4 a season; Savant calls 11 of home's 13 a missed catch, throws off line are counted apart); infield by kind of ball (liner over pop 2.3 errors on fair balls); foul and low balls on today's rule; no assist for the thrower on a missed catch (MLB gives one).
+**Faults:** the session ran well past its token stop. An older fetch script printed one column-header line of a downloaded file to my screen; no row, no name. The suite was stopped once and run whole again after a comment the old recorders need was put back.
+
+*The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".*
