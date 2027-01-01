@@ -1,0 +1,3 @@
+hit, y3, seed 8: checksum ca0a5319 all checks passed 
+gb, y3, seed 8: checksum ca0a5319 all checks passed 
+st, y3, seed 8: checksum ca0a5319 all checks passed 
