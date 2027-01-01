@@ -32,3 +32,18 @@ Each ball inside 22 ft of `t11` and its null twin `t11n` (one more draw a ground
 6. Out at second of 100 gone under 30 ft moves by less than 1.5: 3 in 5.
 7. Short's double plays in all rise by 1 to 3 of 100, second's by less than short's: 1 in 2.
 8. Runs move by less than .03 a team a game: 7 in 10.
+<<<<<<< HEAD
+=======
+
+# Round two (`t12b`; the architect's ruling 706a), written before either candidate is fitted
+**What I have already seen (so this isn't blind):** round one's paper lines: .38 with no rule gives 11.5 over the four double-play rows and himself 42.9 and 35.9; the rule at several single turns gives himself 52 to 67 (second) and 46 to 52 (short), and at today's turn 35.6 and 39.9.
+**Six rows:** double plays of 100 chances inside 30 ft (second, short; under 75, 75 up), and himself of 100 gone inside 30 ft (second 31.3, short 48.1). Misfit: the sum of squared misses, each in joined errors. **The smaller misfit on the six wins; that is the only rule.** Balls: `t11` and `t11n`, as round one.
+- **(i) one turn for both, no rule** (carry or feed by the sooner at second). Its number is the best on the four double-play rows. Its shares can't answer to the turn at all (the sooner at second doesn't ask about it): they stay where `t11` has them.
+- **(ii) the rule on, a turn for each man,** each the number whose replayed share taken himself is nearest MLB's for that man (-.2 to 1.2 s by .01). The double plays are unfitted.
+- **Beside them:** levers off (`t11`) on the same six. If neither is under it, I say so and play nothing.
+- **Not like for like, said now:** (ii) has two numbers set on two of the six rows, so those two cost it almost nothing; (i) has one, set on four. I print the split (four rows, two rows) so this can be seen.
+- The share taken himself is a count of a choice, pinned here by the architect's ruling; no row split by what he did (turned after a carry, after a feed) is fitted or judged. MLB's share is a floor (a gone ball with no out counts as a feed).
+- The winner is played once as `t12b` and read as 706 was. No third round.
+
+**Told beforehand (mine):** (1) (ii) wins on the six: 4 in 5. (2) Its turns: second .6 to .8 s, short .3 to .5: 3 in 5. (3) Played, second's share within two errors of 31.3: 3 in 5; short's of 48.1: 3 in 4. (4) Second's double plays inside 30 ft stay low, past two errors on both speeds together: 3 in 5. (5) Short's double plays with first only within two errors of 54.0: 3 in 5. (6) The four's total ends nearer MLB's 44.8 than `t12`'s 47.7: 3 in 4.
+>>>>>>> fd861c23be1a6306c9ca3f5fdd52b8cd40aa3f98
