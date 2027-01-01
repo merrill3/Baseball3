@@ -41560,7 +41560,7 @@ How often ours doubles a runner off on a catch; why MLB's relay after his throw 
 - **Told and got (mine):** 1 wrong (the counts differ by caught balls, and a reader was at fault). 2 right (about three in four within 15 ft). 3 wrong (ours does hold the runner). **One of three.**
 - **Ruled.** (1) **First base's build is step 7b2f40 (report 709), after 707b lands:** the missing play (step on first, then a throw to second and a tag), his choice among the three plays, the relay after his throw. Brief `docs/overhaul/r24/07b2f40-first-base-plays.md`. *A fielding play MLB makes and ours can't: Claude's default within "match MLB for rules and realism" (the owner, Dec 29).* (2) **Beside the build now, measuring only, step 7b2f41 (report 710): runners doubled off on a caught ball, by man, and every double-play row counted the same way on both sides.** Brief `docs/overhaul/r24/07b2f41-doubled-off.md`. (3) Then who has the ball; the relay and the flip near the bag; the pass rule; seeds 687 to 690.
 
-### 710. Step 7b2f41: runners doubled off on a caught ball, by man; every double-play row counted the same way (measuring only; no lever, no arm). **On balls under 10 degrees MLB's infielders double a man off on 36.7 of 100 catches with a man on; ours on 2.3, and never a runner who wasn't going with the pitch (0 of 2,029). First base is the widest: 59.9 for 1.1. Counting ours' doubled-off runners moves the printed double-play rows by .2 of 100 or less (one reaches .6): the reader missed them, but our game makes almost none. So short's 54.7 for 54.0 was an honest total (54.9 alike); with catches out he is 56.2 for 54.9** (Jan 1, 2027; `claude/r24-07b2f41`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no unplayed seed; nothing fitted; `tools/lib/audit/r24-07b2f41/`, told first in `plan.md`)
+### 710. Step 7b2f41: runners doubled off on a caught ball, by man; every double-play row counted the same way (measuring only; no lever, no arm). **On balls under 10 degrees MLB's infielders double a man off on 36.7 of 100 catches with a man on; ours on 2.3, and never a runner who wasn't going with the pitch (0 of 2,029). First base is the widest: 59.9 for 1.1. Counting ours' doubled-off runners moves the printed double-play rows by .2 of 100 or less (two, with first and third taken, reach .5 and .6): the reader missed them, but our game makes almost none. So short's 54.7 for 54.0 was an honest total (54.9 alike); with catches out he is 56.2 for 54.9** (Jan 1, 2027; `claude/r24-07b2f41`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no unplayed seed; nothing fitted; `tools/lib/audit/r24-07b2f41/`, told first in `plan.md`)
 
 **Proof first.** Checksums before any row, and again with my recorder loaded: levers off `7aa3cff8`, `t11` `56ff8118`, `t12b` `3cf0d972`. Balls in play a game: MLB 51.3; levers off 51.9, `t11` 51.2, `t12b` 51.2. Ours counted as fouls: 0 (caught fouls are in play on both sides). Brackets: MLB 2024, 2025, 2026; ours the four seasons; then the error. \* past two errors.
 
@@ -41595,7 +41595,7 @@ How often ours doubles a runner off on a catch; why MLB's relay after his throw 
 - 25 up: man on first .7 (1 1 1) .1, ours 3.2\* (3 3 3 3) .2; second .3, .7; third 0, 0. By man every infielder is .5 to .8 for ours' 1.9 to 2.8\*.
 - Man by base, under 25 degrees: `out/read1.txt`. Widest: first baseman with a man on first 65.5 (58 69 68) 3.5 for 13.2\* (11 23 11 10) 3.1.
 - **Where the gap is** (`t12b` less MLB, of 100 catches, on MLB's mix): -3.9 = under 10 -4.2, 10 to 25 -1.0, 25 up **+1.4**. By man: first -1.4, second -.9, short -.7, pitcher -.6, third -.3. The different mix of catches adds only +.2.
-- 🚩 **New: the overhaul's own arm lost a third of the plays at 10 to 25 degrees.** The game as it is stands on MLB's there (17.5 for 20.4); `t12b` doesn't (10.9), worst with a man on second (17.3 to 7.0). I didn't look for which part did it. *A likely cause, not tested:* `BALL.contactLead` starts runners nearer their bags (13.5 and 17.2 ft, against the 16.0 and 19.7 that 644 measured) and walking slower, and the infielders stand elsewhere.
+- 🚩 **New: the overhaul's own arm lost over a third of the plays at 10 to 25 degrees.** The game as it is stands on MLB's there (17.5 for 20.4); `t12b` doesn't (10.9), worst with a man on second (17.3 to 7.0). I didn't look for which part did it. *A likely cause, not tested:* `BALL.contactLead` starts runners nearer their bags (13.5 and 17.2 ft, against the 16.0 and 19.7 that 644 measured) and walking slower, and the infielders stand elsewhere.
 - **Seen beside it, not asked:** of balls at 25 up caught by these five with a man on, `t12b`'s first baseman has 933 a season for MLB's 479 or so, and short 154 for 534 (levers off 630 and 220). Who takes the pops is wrong.
 
 #### Part 2. The rule in the code (`caughtBall`, read whole; the same in the copy but for one counter)
@@ -41646,12 +41646,12 @@ Levers off the same: 0 of 2,218 under 10; 184 of 190 going at 25 up. By my rule,
 
 | report | rows | moved by |
 |---|---|---|
-| 700, 702 | the whole double-play tables, every state | first only: up to .1 or .2; other states: 0 to .2, but **second with first and third taken +.6** (measured on `t11` and `t12b`; the older arms weren't replayed) |
+| 700, 702 | the whole double-play tables, every state | first only: up to .1 or .2; other states: 0 to .2, but **with first and third taken, second up to +.6 and short up to +.5** (measured on `t11` and `t12b`; the older arms weren't replayed) |
 | 703 | the pitcher's and the four men's double plays | +.1 or less |
 | 705, 706, 706b, 706c | only the lines marked "the brief's count" | +.1 to +.2 |
 | 704; 705's, 706's and 706b's "other states" and "caught balls out" | catches out already | 0 |
 
-**What does move a row is the choice between catches in and out.** For first base the gap goes from -.8 to +5.3. In the other states it is under 1.5, except first with first and third taken (from +2.9 to +7.9) and the pitcher (up to +3.1, first and second): `out/states.txt`.
+**What does move a row is the choice between catches in and out.** For first base the gap goes from -.8 to +5.3. In the other states (`t12b`) the choice moves a gap by .2 to 3.1, and by 5.0 for first base with first and third taken (from +2.9 to +7.9): `out/states.txt`.
 
 #### What cancels
 1. **First base:** 6 of 100 too few from caught balls against 5 too many from the ground. Mending either alone moves his catches-in row off MLB's. Same sign for the four (+2.4 out, +1.1 in).
