@@ -35,3 +35,12 @@ Write the table with a third column, "acts in", read from the code. If the score
 
 ## Rules
 Own branch `claude/r24-07b2f38` only; never `main`; no pull request. **Counts only: no MLB play text, no names, no raw rows printed or saved, to a file or to your own screen** (you read plays' words here: print counts of patterns, never a play). Levers off, the old checksums must come back (`7aa3cff8`, `56ff8118`, `3cf0d972`). Every reader prints its balls in play a game beside MLB's before any row is read. No row sorted by what a man did is fitted or judged. Long jobs in the background. Commit and push after each part. **Stop at 70,000 tokens by your own estimate; start the report at 55,000; part 3 items 1 and 2 come before 3 and 4.** Report: the measure first; the spread; settings and what they trade against; what cancels; told and got; what was chosen after rows were seen; checksums.
+
+---
+## Addendum for step 7b2f38b (a fresh session; report `state.md` **707b**; branch `claude/r24-07b2f38b`)
+Part 0 is done (`state.md` 707, ruled in 707a). **Read, besides the list above: `state.md` 707 and 707a, and `tools/lib/audit/r24-07b2f38/` (`HANDOFF.md` first, `plan.md`, `lib38.py`).** Your work is parts 1 to 3, under `tools/lib/audit/r24-07b2f38b/` (a `copy38.sh` after `copy37.sh`).
+- **The settings are MLB's counts from the hand-off, set directly:** of the failures, the share with an error (the four .922; the pitcher .894), of those the bag's share (.121; .095), the rest charged to the man who had the ball (his throw and his own glove alike); the runner past second (.280; .500), the batter to second of those (.323; .190). The shares by man in the hand-off's table are read beside ours, not set by man.
+- **The scorer, on the copy only:** `tools/lib/gamecheck.js` lets a fielder's choice with an error have no out, and lists the runner from first as moved by the error. `gametest` must print all checks passed.
+- **Pinned again:** `fail` and `failP`, so the out at second of 100 gone stays 96.0 and 90.5 with the code's own wild feed folded in (mind the hand-off's trap: folded in, it comes inside "went").
+- **The architect's told line 1 is scored twice:** errors of 100 balls had by man with all the words' errors in on MLB's side; and again with the kinds ours can't make (errors on hits; "other") out of MLB's side.
+- Write your `plan.md` first (where each setting acts, read from the code; your own told lines; each reading's rule), commit and push it before any season is read. Every rule of the brief above holds.

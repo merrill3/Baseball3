@@ -41399,3 +41399,60 @@ The architect gave no odds this round. **Mine: six of six.** (1) (ii) wins: righ
 - When 706b was merged (the second squash from the same branch), my marker search DID list five files (`tools/lib/audit/r24-07b2f37/`: `HANDOFF.md`, `plan.md`, `dp37.py`, `gone37.py`, `read37.py`) and I read the list as a directory listing and committed them. The 7b2f38 session found the scripts didn't run.
 - **Mended:** the five files are taken whole from the session's branch; a search for markers across the repository (outside the archive) is clean. Nothing of the ruling rested on them: `t12b`'s checksum was replayed from `copy37.sh` and the arm's file, which merged clean.
 - **The routine from now:** the marker search's output is printed under its own label, and a merge with any file listed is not committed. A second merge from a branch already squashed once takes that branch's audit folder whole.
+
+### 707. Step 7b2f38: the feed to second that gets nobody is an error (part 0 only, MLB's rows; stopped on two conflicts with the brief; no lever, no arm, no verdict). **Of the four's 354 failed feeds with an error, only 43 are on the glove at the bag. 197 are the man's OWN glove on the ground ball and 114 his throw. The event column misses 517 errors a season on low balls, 233 of them on the way to second** (Jan 1, 2027; `claude/r24-07b2f38`; nothing in `js/` or `tools/tests`; no season read; 687 to 690 and 561 to 566 not played; `tools/lib/audit/r24-07b2f38/`)
+
+**The measure** (MLB 2024 to 2026, low balls, first only, under two outs; of 100 gone to second, counts in brackets). Proof: 51.3 balls in play a game, 154,210 low ones read. There is no reading of ours yet.
+
+| | his throw | his own glove | glove at the bag | no error | with an error, by year |
+|---|---|---|---|---|---|
+| first | 2.78 (34) | 1.55 (19) | .49 (6) | .25 (3) | 4.9 5.4 4.2 |
+| second | .98 (29) | 1.86 (55) | .37 (11) | .34 (10) | 3.3 3.2 3.2 |
+| third | 1.18 (28) | 2.40 (57) | .63 (15) | .29 (7) | 3.4 4.9 4.5 |
+| short | .73 (23) | 2.10 (66) | .35 (11) | .32 (10) | 3.0 3.1 3.5 |
+| **the four** | **1.18 (114)** | **2.03 (197)** | **.44 (43)** | **.31 (30)** | 3.4 3.8 3.7 |
+| pitcher | 7.11 (36) | .40 (2) | .79 (4) | .99 (5) | 7.8 10.8 6.2 |
+
+- **This corrects 703's "1.7 on the catch at the bag" for the four.** Its pattern took every "fielding error by second or short" as the bag's. Where the words also name who fielded the ball (200 of the 354), 113 are his own fielding error, 59 his throw and 28 the other man's glove. That is a second look at the same plays, not new data.
+- **The spread:** his throw is first base's fault above all (2.78 of 100 for short's .73). With other men on, the four's errors run 4.6 of 100 gone (first only 3.7), but there "gone" is any base ahead.
+- **The runner past second, of those with an error:** the four 99 of 354 (28 of 100; home 5), the pitcher 21 of 42 (50; home 0). The batter to second: 32 and 4.
+
+**Errors charged, of 100 low balls he had** (one error in brackets):
+
+| | event column (693) | feed to second | out at second made | on hits | other | all | years |
+|---|---|---|---|---|---|---|---|
+| first | 1.79 | .51 | .08 | .13 | .15 | **2.67** (.12) | 2.98 2.41 2.62 |
+| second | 1.27 | .53 | .20 | .28 | .09 | **2.37** (.09) | 2.42 2.44 2.25 |
+| third | 3.17 | .54 | .03 | .51 | .12 | **4.37** (.12) | 4.38 4.20 4.54 |
+| short | 2.40 | .60 | .18 | .41 | .17 | **3.76** (.11) | 3.92 3.47 3.89 |
+| pitcher | 1.99 | .67 | .08 | 1.11 | .13 | **3.98** (.20) | 3.68 4.27 3.99 |
+
+- **The event column misses, a season, on low balls by men 1 to 6:** feed to second 233, out at second made 52, on hits 176, other 56. It holds 885.
+- **The errors on hits are a second gap:** ours never charges an infielder on a hit (`gamecheck.js` forbids it). So third, short and the pitcher can't reach MLB's "all" through this part alone.
+
+**The relay after the out at second** (read only): MLB has an error on .70 of 100 such outs (68 of 9,772; second or short 56, the first baseman 8). In the code a relay is drawn astray 1.12 of 100 times at average hands (`ERR.adv` .0224 x `advIn` .5), before its race is looked at, and the batter takes second.
+
+**Why it stopped. Two conflicts, sent to the architect:**
+1. **The charge.** The brief splits it between the thrower and the man at the bag. Most of it is neither. Suggested: charge the man who had the ball for both his throw and his own glove (.88 of the four's errors, .90 of the pitcher's), the man at the bag the rest. The level of the failure doesn't change. What it leaves out: in ours a carried ball never fails, and his own glove can.
+2. **The scorer's play.** `ball.js` can write it (a fielder's choice with `play.err`), but `tools/lib/gamecheck.js` refuses a fielder's choice with an error unless exactly one out was made, and refuses an error that moved nobody. Suggested: on the copy, let that line take no out as well, and always list the runner from first as moved by the error. That also takes his base back in the earned-run replay, though under the rule he would be out there.
+
+**Settings:** read from MLB's counts, in `plan.md` with where each acts. `fail` and `failP` aren't set.
+
+**What the code's own wild feed does** (`errorPlay`, read whole): the runner from first goes to second and no further. It gives no extra base today.
+
+**Told and got:** nothing scored; neither the architect's three lines nor mine can be before `t13` is played.
+
+**Chosen after rows were seen:** the class "his own glove" and `part0b.py`'s check of it came while reading MLB. The brief asks for each reading's rule in `plan.md` before it is read; the rules were in the script, and `plan.md` was committed after. My told lines were written after MLB's rows, before any season's.
+
+**Checksums** (c37, `gametest.js 1000 7`, all checks passed): none `7aa3cff8`, `t11` `56ff8118`, `t12b` `3cf0d972`. No new arm.
+
+**Also found:** `r24-07b2f37`'s `read37.py`, `dp37.py` and `gone37.py` were merged with conflict markers in them and don't run as committed.
+
+**The architect's answer (Jan 1, 2027):** both suggestions taken (the charge; `gamecheck.js` on the copy only, recorded for the port). The architect's line 1 is scored twice: with all the words' errors in, and without the kinds ours can't make. **Ours can make** the event column's errors, the feed's (new in `t13`) and the pivot's relay error; **it can't make** an infielder's error on a hit, or "other". A fresh session builds and plays `t13` from `tools/lib/audit/r24-07b2f38/HANDOFF.md`.
+
+### 707a. Ruling on 707 as it stands (the feed's error: part 0 only; nothing built): **merged. The session stopped before any season was read, with two conflicts and a correction, and its room nearly spent; a fresh session builds and plays `t13` from its hand-off. The correction: of the four's failed plays to second with an error, over half are the fielder's OWN glove on the ground ball (2.03 of 100 gone), not the catch at the bag as 703 counted it (throw 1.18, the bag's glove .44, none .31)** (the architect, Jan 1, 2027)
+- **Merged** by squash; `state.md` joined keeping both sides; marker search clean (printed under its own label); 707 present once; nothing under `js/`, `tools/tests` or the five docs.
+- **Ruled on its two questions:** (1) the man who had the ball is charged for his throw and for his own glove, the man at the bag for the rest; the "none" share stays a plain fielder's choice; the level unchanged. (2) On the scratch copy only, the game's play checker (`tools/lib/gamecheck.js`) lets a fielder's choice with an error have no out, and the runner from first is listed as moved by the error. **For the port: the checker's rule changes with it.**
+- 🚩 **A finding that reaches past this step: the event column misses about 517 infield errors a season on low balls (it holds 885).** By kind: on the play to second 233; on the relay after the out at second is made 52; on hits (a wild throw after a hit, a bobble that gives a base) 176; other 56. Errors of 100 low balls had, event column, then with the words' errors: first 1.79, 2.67; second 1.27, 2.37; third 3.17, 4.37; short 2.40, 3.76. **Our misplay levels (695) were pinned on the event column's errors, and stay so: both sides counted alike.** What ours can make: those, the feed's (new), the relay's after the out at second. **What ours can't make: an infielder's error on a hit (176 a season; the play checker forbids it) and "other" (56).** Recorded for the errors' own step and DESIGN.md's error target (flagged for the owner before, unchanged).
+- **The session's two faults, as it told them:** part 0's MLB rows were read before `plan.md` was committed; the class "his own glove" was settled while reading MLB's rows. *Both are MLB's own counts, nothing of ours was read, and no number is fitted from them: the counts stand.*
+- **Next: step 7b2f38b (report 707b), a fresh session, builds and plays `t13`** from `tools/lib/audit/r24-07b2f38/HANDOFF.md`. Brief: `docs/overhaul/r24/07b2f38-the-feeds-error.md` with the addendum below it.
