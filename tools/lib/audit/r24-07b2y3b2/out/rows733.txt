@@ -1,0 +1,24 @@
+the ground ball's 75 rows
+PROOF, balls in play a game, no fouls (/root/w/s31): MLB 51.28 | y2 50.97 (9725 games)
+  MLB read again against 727's table, largest gap 0.005
+  y2 against joined: 5 of 75 rows past two errors, 3 past three; root mean square 1.55
+     C gone, the four, 90 up                      MLB 82.64 | joined 84.43 | joinedn 83.90 | y2 82.75 | -2.2 errors, toward
+     F words, kinds ours makes, second            MLB 0.73 | joined 0.87 | joinedn 0.91 | y2 1.06 | +2.6 errors, away
+     F words, kinds ours makes, third             MLB 0.57 | joined 0.38 | joinedn 0.43 | y2 0.81 | +7.5 errors, away
+     F words, kinds ours makes, short             MLB 0.78 | joined 0.78 | joinedn 0.74 | y2 1.05 | +4.0 errors, away
+     F words, kinds ours makes, pitcher           MLB 0.75 | joined 0.59 | joinedn 0.65 | y2 1.45 | +6.4 errors, away
+  the null pair, joined against joinedn: 3 of 75 rows past two errors, 0 past three; root mean square 0.88
+  y2 against joinedn: 7 of 75 rows past two errors, 4 past three; root mean square 1.48
+the steal's 30 rows
+PROOF, balls in play a game, no fouls (/root/w/r727): MLB 51.28 | y2 50.97 (9725 games)
+  y2 against joined: 2 of 30 rows past two errors, 0 past three; root mean square 1.02
+     caught, +0 ft from the mean                  MLB 15.87 | joined 18.08 | joinedn 17.53 | y2 16.13 | -2.0 errors, toward
+     caught, +4 ft from the mean                  MLB 41.94 | joined 34.09 | joinedn 37.58 | y2 38.75 | +2.8 errors, toward
+  the null pair, joined against joinedn: 1 of 30 rows past two errors, 0 past three; root mean square 0.80
+  y2 against joinedn: 0 of 30 rows past two errors, 0 past three; root mean square 0.74
+the five rows of errors by words, y2 with errors on hits left out, as MLB's side is
+  first    MLB 0.60 (0.06) | joined 0.22 (0.03) | joinedn 0.27 | y2 as read 0.32, hits out 0.25 (0.04): +0.5 errors from joined
+  second   MLB 0.73 (0.05) | joined 0.87 (0.05) | joinedn 0.91 | y2 as read 1.06, hits out 0.89 (0.05): +0.2 errors from joined
+  third    MLB 0.57 (0.04) | joined 0.38 (0.03) | joinedn 0.43 | y2 as read 0.81, hits out 0.38 (0.03): -0.1 errors from joined
+  short    MLB 0.78 (0.05) | joined 0.78 (0.04) | joinedn 0.74 | y2 as read 1.05, hits out 0.76 (0.05): -0.4 errors from joined
+  pitcher  MLB 0.75 (0.09) | joined 0.59 (0.06) | joinedn 0.65 | y2 as read 1.45, hits out 0.56 (0.06): -0.3 errors from joined
