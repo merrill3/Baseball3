@@ -42478,6 +42478,6 @@ Share passing "at most k past two, none past three" (way 1 / way 2):
 - *Said, not acted on:* the four's double plays overlap the rows by man and by speed, so one miss can count three times; the catcher's double plays rest on 5 plays in MLB.
 
 #### Claude's defaults
-The cuts of A (launch -10 and 0; strips 18 degrees wide; sprint 26, 27, 28 ft/s); the sprint page's speed for MLB's batter; way 2 beside way 1; a year judged against the other two with THEIR spread (against all three years' spread no year could ever fail); four splits of eight seasons for the null spread.
+The cuts of A (launch -10 and 0; strips 18 degrees wide; sprint 26, 27, 28 ft/s); the sprint page's speed for MLB's batter; way 2 beside way 1; a year judged against the other two with THEIR spread (against all three years' spread no year could ever fail); 35 splits of eight seasons for the null spread.
 
 **Not verified:** nothing on unplayed seeds; the weights to MLB's mix are taken as exact in the simulation. **Next:** the architect writes the pass rule; F is read again on 7b2f47's arm (its correlations are `t14`'s).
