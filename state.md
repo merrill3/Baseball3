@@ -43122,3 +43122,106 @@ A start set from contact falls far too steeply for the man on first. For second 
 - **Group A is the thin one.** On the older squares today's number is 31.6 and its spread 12.9: 25.4 nearer, a hair under two spreads (1.97). I chose the mended squares before any seed was played, as the brief's point 6 told me to; I don't choose again. What is thin is today's game's own spread, not `t16f`: 6.2 on either.
 - The k pair (D 3, F 2) and its shares (93.6 and 90.9 of 100) were pushed in `plan.md` before the play.
 - *Looked at after the verdict, changes nothing:* places are spread over their square by a random draw. With 12 draws on the mended squares, A is nearer by 2.1 to 2.6 spreads every time, always 7 past two and 2 past four (`out/draws.txt`).
+
+**Every row past two errors** (71 judged; errors off MLB; \*\*\*\* past four; "further" = further off than today's game)
+| Row | MLB | today | `t16f` | |
+|---|---|---|---|---|
+| A under 75 mph, under -10 (of 1,000) | 131.8 | 176.1 (+7.8) | 138.1 (+2.0) | |
+| A 75 to 90, under -10 | 82.0 | 78.1 (-.4) | 88.0 (+2.3) | further |
+| A 75 to 90, -10 to 0 | 141.8 | 136.4 (-1.1) | 159.1 (+3.5) | further |
+| A 90 up, -10 to 0 | 314.5 | 341.2 (+5.2) | 335.6 (**+5.3\*\*\*\***) | the same |
+| A strip -99 to -27 degrees | 58.9 | 60.2 (+.5) | 54.3 (-2.6) | further |
+| A strip -27 to -9 | 52.6 | 54.2 (+1.4) | 55.5 (+2.6) | further |
+| A strip -9 to 9 | 59.2 | 68.4 (+9.3) | 64.2 (**+6.0\*\*\*\***) | |
+| B hits, short | 16.7 | 23.8 (+7.9) | 18.6 (+2.6) | |
+| B hits, pitcher | 8.7 | 10.4 (+3.9) | 9.5 (+2.3) | |
+| C gone, second (of 100) | 76.2 | 68.7 (-6.8) | 79.4 (+3.5) | |
+| C gone, 75 to 90 mph | 74.2 | 74.2 (-.1) | 78.7 (**+5.0\*\*\*\***) | further |
+| C gone, fast runner | 70.1 | 71.4 (+1.5) | 74.7 (**+5.0\*\*\*\***) | further |
+| D double plays, the four | 44.8 | 39.0 (-10.1) | 46.5 (+2.8) | |
+| D the four, 75 to 90 | 41.9 | 35.6 (-4.9) | 45.2 (+2.5) | |
+| D the four, 90 up | 57.7 | 53.0 (-3.8) | 60.2 (+2.0) | |
+| F throw, short | .99 | .78 (-2.9) | .82 (-2.5) | |
+| F words, first | .60 | 0 (-10.6) | .28 (**-4.4\*\*\*\***) | |
+| F words, third | .57 | .04 (-11.5) | .41 (-2.5) | |
+| F words, pitcher | .75 | 0 (-8.8) | .48 (-2.6) | |
+| *Read, not judged:* D the four, under 75 | 25.4 | 15.4 (-10.1) | 22.0 (-3.2) | |
+| *read:* D first feeds, one out | 5.6 | 13.2 (+7.5) | 6.8 (+1.3) | |
+| *read:* F throw, second | .24 | .51 (+4.9) | .41 (+3.2) | |
+| *read:* F throw, third | 1.43 | .94 (-5.3) | 1.13 (-3.0) | |
+
+**Further off than today but inside two errors:** A 90 up, 0 up (-2.0 for +1.6); A strip 27 to 99 (+1.0 for -.6); C middle runner (+1.4, a hair past today's +1.4); D first's double plays (+1.2 for +.3); E catcher gone (-1.6 for +1.5); F throw, first (-1.8 for -1.6). In all 13 rows of 75.
+
+#### 2. Read only: the whole spread (nothing here counts in the verdict)
+**Hits by where the four pick the ball up. 🚩 The averages hide a slope MLB doesn't have.** In MLB a ball had deep is a hit about as often as one had in the middle; in `t16f` almost none had shallow are hits and most had deep are.
+| | MLB feet, 10 25 50 75 90 | `t16f` feet | hits of 100 had, by MLB's own bands (under its 10th, 10-25, 25-50, 50-75, 75-90, over its 90th): past two errors only, MLB then `t16f` |
+|---|---|---|---|
+| under 75, under -10 | 83 95 111 126 138 | 81 91 102 113 121 | 35.5, 21.5; 25.0, 14.3; -; 7.0, 11.6; 4.8, 12.1; 6.4, 60.9 |
+| under 75, -10 to 0 | 99 114 127 139 146 | 93 102 114 124 130 | over 90th 9.1, 75.5 |
+| under 75, 0 up | 102 117 133 145 153 | 98 108 120 130 138 | 10.5, 5.6; -; -; 5.9, 9.6; 7.3, 28.4; 14.0, 79.9 |
+| 75 to 90, under -10 | 96 111 125 137 148 | 95 104 116 125 133 | 11.4, 6.4; 8.1, 6.4; 4.6, 5.7; 3.5, 5.4; 3.2, 8.1; 11.0, 75.8 |
+| 75 to 90, -10 to 0 | 108 120 134 147 154 | 103 113 126 134 141 | 6.9, 2.9; -; 4.3, 3.0; -; 8.4, 32.0; 11.9, 71.1 |
+| 75 to 90, 0 up | 110 122 138 149 155 | 107 119 131 139 146 | 7.8, 2.5; 6.1, 3.2; 6.3, 4.1; -; 10.3, 24.1; 12.9, 52.2 |
+| 90 up, under -10 | 110 124 137 147 154 | 104 116 127 135 141 | -; -; 3.7, 4.4; 4.3, 5.7; 8.8, 39.7; 11.1, 69.9 |
+| 90 up, -10 to 0 | 114 127 143 150 156 | 109 122 133 140 148 | 5.8, 4.3; -; 4.0, 3.1; 5.9, 7.6; 7.7, 19.0; 9.4, 33.7 |
+| 90 up, 0 up | 114 127 143 151 156 | 110 124 137 145 152 | 6.1, 3.1; 8.9, 4.9; 5.1, 3.6; -; 6.0, 7.9; 8.3, 11.6 |
+
+- **The feet fall short most at the 90th:** 4 to 17 ft, in every band (712a's known miss, and 720a's "he takes the first point he can reach"). Few of our balls are had that deep, so the top bands rest on 33 to 907 balls.
+- *Not verified:* MLB's untracked balls borrow a like play's place (same man, side, speed, hit or not), and the tracked depth is the one 720 found 7 to 9 ft off MLB's other measure. So trust the slope, not each figure.
+
+**Double plays of 100, by the ball's feet from second** (719's bands, written places):
+| | 0 to 8 | 8 to 15 | 15 to 22 | 22 to 30 | 30 to 45 |
+|---|---|---|---|---|---|
+| second: MLB, today, `t16f` | 76.9, 63.0, 71.3 | 56.2, 32.2, 48.4 | 53.4, 17.5, **37.0 (-3.5)** | 55.3, 56.8, 57.1 | 52.7, 56.1, 52.9 |
+| short | 89.5, 70.9, 80.5 | 78.2, 41.8, **61.6 (-2.3)** | 63.4, 20.9, **41.3 (-6.9)** | 55.1, 50.4, 57.8 | 54.4, 60.1, **60.1 (+3.4)** |
+
+MLB's first two bands are thin (26 to 170 balls). At 15 to 22 ft under 75 mph: short 8.9 for 44.2, second 12.0 for 37.9 (86 and 29 balls in MLB).
+
+**Each man's errors of 100 balls he had** (MLB, `t16f`; own glove passes for all five):
+| | throw | all, reached on error | with errors on hits and other (707) |
+|---|---|---|---|
+| first | .31, .21 | inside two | 2.67, 1.78 (-4.8) |
+| second | .24, .41 (+3.2) | inside two | 2.37, 2.07 (-2.7) |
+| third | 1.43, 1.13 (-3.0) | 3.17, 2.78 (-2.7) | 4.37, 3.20 (-7.3) |
+| short | .99, .82 (-2.4) | 2.40, 2.02 (-3.5) | 3.76, 2.78 (-5.9) |
+| pitcher | .92, .70 | 1.99, 1.53 (-2.7) | 3.98, 2.01 (-8.5) |
+
+#### 3. Read only: the known misses
+- **Who has the chop under -35 degrees** (MLB, `t16f`): under 60 mph first 9.6, 15.1, pitcher 49.7, 43.6, catcher 13.4, 17.9; 60 to 85 mph pitcher **24.2, 16.5**, short 9.9, 14.1, second 11.1, 14.6; 85 up third 33.0, 24.1, second 21.9, 27.7.
+- **The pitcher's slow level balls** (under 60 mph, -10 up): 8.9, **23.0**, taken from second (19.1, 11.6) and short (20.1, 11.8).
+- **Double plays with caught balls counted in (715a), first only:** first base 37.5, 33.0 (-2.3), the other men inside two errors. **With a second man on, past two errors either way of counting** (catches out): first and second, first 9.1, 27.1, third 47.3, 38.9, short 53.4, 59.0; first and third, second 36.5, 51.9, third 31.3, 45.6; full, second 39.6, 51.8, pitcher 29.1, 48.6.
+- **The pitcher's wild throws:** from 45 ft up .60, .31 of 100 balls he had; under 45 ft 2.23, 2.03.
+
+#### 4. Guards (never tuned to)
+| | MLB | today (null copy) | `t16f` (null copy) |
+|---|---|---|---|
+| runs a team a game | | 4.484 (4.465) | **4.265 (4.283)** |
+| double plays a game | 1.450 | 1.212 (1.214) | 1.330 (1.307) |
+| reached on error a game | .434 | .441 (.444) | .361 (.364) |
+| infield hits of 1,000 low balls, fair ruler | 61.3 | 85.9 | 63.0 (+2.1) |
+| all hits of 1,000 low balls | 264.1 | 267.1 | 269.5 (+3.5) |
+
+🚩 **Runs are .2 under today's game and just under the 4.3 to 4.6 aim** (4.40 on the spent seasons). Double plays a game stay under MLB's though the rate with first only is over: fewer chances or other states; I didn't trace it.
+
+#### 5. What cancels
+1. **Hits by depth:** too few on balls had shallow, far too many on those had deep; each cell's total looks near right.
+2. **Hard balls:** just-down ones +5.3 against level-and-up ones -2.0.
+3. **Direction:** the left strip -2.6 against the two next to it, +2.6 and +6.0.
+4. **Men:** short and the pitcher too many hits, first and third too few (-1.9, -2.0): infield hits look right at 63.0 for 61.3.
+5. **Double plays:** soft balls and those 8 to 22 ft from second too few, hard ones and short's at 30 to 45 ft too many.
+6. **Double plays by state:** with first and second, third too few against first and short too many.
+7. **Throws:** second too wild against third and short not enough.
+8. **The chop:** the pitcher too few from 60 mph up, and too many slow level balls.
+
+#### 6. Told and got
+- **The architect:** 1 (ii) **right**. 2 A more than 3 **right** (7). 3 B more than 2 **wrong** (exactly 2). 4 C, D, E each within their k **right**, C and D right at it. 5 no row past four in C, D, E **wrong** (C has two). *Three of five.*
+- **Mine** (I had seen `t16f` on the spent seasons): 1 (ii) right. 2 doesn't arise, but the group that came nearest to failing was A, not the B I named. 3 right. 4 right. 5 right (I gave F 1 in 4). 6 right, D and E. 7 C misses: right.
+
+#### 7. Chosen or changed after rows were seen
+- **In the verdict: nothing.** `read50.py` is as pushed before the play. The older squares' verdict was promised in `plan.md`; the 12 draws (`draw50.py`) came after.
+- Read only: `other50.py` was written and tried on the spent seasons while the new ones played; `pit50.py` after. In `other50.py`'s table of errors, today's "throw" column counts fumbles too (the known trap), so I left today out above.
+- No reader broke on the new seeds; no season was played twice.
+
+**Claude's defaults:** the mended squares on our side only, since MLB's places already sat on them; `t16f`'s spent seasons for the k pair (`t14`'s give the same pair); 7b2f48's reader for F in both games (it tells the two apart in the arm, 1,115 throws for 7b2f49's 1,120).
+
+**Not done:** nothing in the brief is left. **Next:** the architect applies 705b and the owner's word on A's thin margin, if they want it. Files: `tools/lib/audit/r24-07b2f50/` (`play50.sh`, `read50.py`, `other50.py`; the copy by 7b2f49's chain; `out/rows50.txt` has all 75 rows).
