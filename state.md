@@ -44713,3 +44713,89 @@ Missed catches by the word, `y5` and `y5n`: 617 for 570 worth, 2.0 errors (736 f
   3. **Read, not gated:** center and left (the known miss), outfield liners, flies and pops; outs lost to errors in all and by kind; reached on error and plays with an error a team-game; runs, hits and the earned share, both copies with the levers less both without, season by season; the pitcher covering first, as played and on MLB's number of throws; where the batter and runners end (the next step's).
   4. **On a pass** `y5`'s words join the working set (`joined3` = `joined2` plus `ERR.catch` and `ERR.drop`), off by default, and 7b2y3d starts from it. **On a miss:** charter 5.11 R2.
 - *Claude's defaults:* center and left read and not judged, for the reason above; the eleven rows (the session's twelve less left); the rule's form.
+
+### 739. Step 4d1: the home clubs' edge, the opening measure: ours has a twenty-fifth of MLB's gain from the first look to the second; the four parts give about 5 of the 8.6 points (a cloud session on `claude/r24-04d1`, Jan 1, 2027; paper, NO VERDICT)
+**Short:** MLB's hitters strike out **2.93 ± .17 per 100 less the second time they see a starter than the first** (the same hitter, the same start). **Ours: .12 ± .14.** So the base the home part would stand on isn't there, and it comes first. MLB's visitors gain 3.80 and home hitters 2.05: the edge sits mostly in the first look. The four parts at the sizes of 525a are all real on rows they weren't sized on (the read a third smaller in 2021 to 2023), but together they give +5.2 of +8.6 wOBA points and **half the strikeouts** (innings 1 to 8).
+**Proof.** The repository's own code, no recorder and no change: levers off `7aa3cff8`, `joined` `6f906e00`, all checks passed. Balls in play a game: MLB 51.1 51.4 51.3 (7,288 games, every pitch, 2024 to 2026); ours 51.3 50.8 51.4 51.2 (631 to 634, 9,724 games); levers off 51.7 51.6 52.1 52.0. The architect's whole edge comes back: wOBA +7.7 ± 1.5, strikeouts -.96 ± .14, walks +.41 ± .08. Errors count a game as one draw. `tools/lib/audit/r24-04d1/`.
+
+**0. Times through the order** (against the hitter's, the pitcher's own season and the hands; per 100; MLB / ours)
+| Starter's batters | 1-3 | 4-5 | 6-9 | 10-18 | 19-27 |
+|---|---|---|---|---|---|
+| Strikeouts | +2.3 / +.6 | +2.0 / +.5 | +1.6 / .0 | -.9 / -.1 | -2.0 / -.6 |
+| Walks | .0 / -.5 | +.4 / -.6 | -.5 / -.7 | -.4 / -.2 | -.2 / +.5 |
+| Misses a swing | +1.9 / +1.4 | +1.1 / +.6 | +1.1 / -.3 | -.8 / -.2 | -1.8 / -.6 |
+| Chases | -.9 / +.1 | -1.0 / -.2 | -1.2 / +.6 | +.3 / -.1 | +.8 / -1.0 |
+| wOBA on contact, points | +12 / +7 | +5 / -3 | -9 / -13 | +2 / 0 | +3 / +6 |
+| wOBA, points | 0 / +1 | -3 / -6 | -14 / -12 | +3 / -1 | +9 / +8 |
+| MLB's visiting hitters, strikeouts | +4.3 | +3.1 | +2.4 | -.6 | -1.9 |
+| MLB's home hitters, strikeouts | +.4 | +.9 | +.8 | -1.3 | -2.1 |
+
+(Errors: strikeouts .1 to .2, misses .1 to .2, contact 2 to 4, whole 1 to 3; by side half as large again.)
+- **Paired** (starts of 18 batters or more): MLB strikeouts +2.93 ± .17 (2.56, 2.59, 3.68 by year), walks +.12 ± .11, wOBA -11.1 ± 2.1; ours +.12 ± .14 (+.30, -.01, -.03, +.22), **-.36 ± .09**, +1.2 ± 1.8. Levers off: +.51 ± .14. Misses a swing MLB +2.20 ± .13, ours +.57 ± .10; contact, neither (-1.0 ± 2.8, +3.9 ± 2.4).
+- **MLB's is a step, not a slope:** strikeouts stay high through batter 9 and drop at batter 10. From the second look to the third, in starts that long, -.2 ± .5.
+- **Where MLB's gain lies** (one step of the plate appearance swapped at a time): misses 1.47 of 2.88, fouls .73, swings .61. The first time up a hitter swings less at the start: chases with no strikes -3.1. Ours: misses .22, fouls .16, swings -.07.
+- **What in our code makes ours:** (1) `pitch.js familiar` / `PITCH.familiar`: one rating point of reading and timing a look, a straight line, the same for everyone: too small, and a slope. (2) `manager.js:142` / `CPU.pitch.times`: a starter throws more fastballs the first look (+3.8, +3.0, +3.3 points of 100 against own; MLB +7.0, +1.5, +2.7), and they are missed less, which works against a strikeout gain and gives our walk gain. (3) `pitch.js fade` starts at 0 and only grows. Nothing else reads the time through.
+- **The starter's four-seamer against the same start's pitches 26 to 50** (mph; pitches 1-5, 6-10, 11-15, 16-25): MLB **-.16, +.33, +.24, +.12**; visiting starters -.35, +.22, +.19, +.11; home +.03, +.45, +.29, +.12. Ours +.10, +.09, +.10, +.07, both sides. Every MLB starter opens about half a mph under what comes five pitches later; ours don't. Miss of target, % against own: visiting +1.3, +.5, +.4, -.7; home +.7, -.8, -1.7, -1.6 (errors .3 to .4). Ours has no such row: scatter of place alone, -.7, -.3, -.4, -.3 (MLB's +.5, +.1, +.1, -1.1).
+- **Is it the same for every starter?** Nearly, as far as this shows. By fastball share, top pitch's share, number of types and speed, thirds all lie between +2.4 and +3.1 (± .3 to .6); by own strikeout rate +2.1, +3.1, +3.2. Between starters the true spread is 1.7 on a correlation of +.08 between halves: weak.
+
+**1. The four parts** (home hitters less visitors; *sized on even game ids | read on odd*; 2024, 2025, 2026)
+| Part | Even / odd | By year | Shape |
+|---|---|---|---|
+| Visiting hitters' misses a swing, batters 1-3 | -3.5 ± .4 / **-3.1 ± .4** | -2.5 -3.8 -3.6 | 4-5: -1.3 ± .4; 6-9: -1.1 ± .3; 10-18: -.4 ± .2; then -.1 |
+| Visiting starter's four-seamer, pitches 1-5, mph | -.39 / **-.36 ± .03** | -.37 -.37 -.39 | 6-10: -.23; 11-15: -.09; then 0 |
+| Contact off the visiting starter, 1-3, points | +24 / **+27 ± 10** | +17 +24 +36 | 4-5: +20 ± 8; 6-9: 0 ± 6 |
+| Visiting pitchers' miss of target, % | +.91 / **+.56 ± .15** | +.66 +.78 +.79 | innings 1, 2, 3: +1.0 +1.1 +1.1; 4-6 +.5; 7 on +.6 |
+| Called strikes within 2 in, points | -.57 / **-.74 ± .27** | -.84 -.38 -.75 | innings 1, 2-3, 4-6, 7-8: -.7 -.3 -.5 -.6, flat |
+
+- The visitors' side moves (+3.5, +1.7, +1.6), home hitters hardly (+.3, +.4, +.5). By the starter's innings 1, 2, 3: -2.7, -1.2, -.5 (± .2). Relievers' first three batters: -.2 ± .2, so it isn't the first look as such.
+- **New:** the starter's speed is short for ten pitches or more, not five; the miss of target is twice as large in innings 1 to 3.
+- **2021 to 2023, the check** (7,289 games, balls in play 50.1 51.1 51.1; 2021 had seven-inning games):
+  - **The first look holds:** paired strikeouts +2.83 ± .18 (visiting 3.62, home 2.01), misses +2.01 ± .13. So do the speed (-.41 ± .02, then -.23, -.08, 0), contact (+29 ± 7, +20 ± 8, +8 ± 6), the umpire (-.67 ± .20), wOBA in innings 1 to 8 (+11.4 ± 1.6), walks (+.53 ± .08) and games won at home (53.1 ± .6: 53.8, 53.3, 52.1).
+  - **The read is real but smaller: -2.4 ± .3** (-2.4, -1.7, -3.0), 2.2 errors under the size from 2024 to 2026's even games. All six years: **-2.9 ± .2**, the size I'd build on.
+  - **The strikeouts left in innings 2 and 3 don't hold:** the whole edge there, own levels, is -.6 ± .2 (-1.6 in 2024 to 2026), which the parts alone would cover. All of innings 1 to 8: -.89 ± .14. The target isn't read (no such data before 2024), and the sum of part 2 isn't run on these years.
+- **Who is compared:** each side against own levels, so a club's strength is out, and raw and own-level edges agree (+8.6, +8.4). Openers out: the 1st is the same (-3.4; openers alone -3.0 ± 1.6). The ninth and later hide some: wOBA -4 ± 5 there, so innings 1 to 8 are the fair whole: **wOBA +8.6 ± 1.6, strikeouts -1.12 ± .14, walks +.46 ± .08.**
+
+**2. Do they add up?** Each part put through MLB's own plate appearance count by count (it gives MLB's 22.3, 8.3 and .311 back). A point of misses is worth .77 strikeouts and 2.8 points; 1 % of miss of target .33 walks and 1.6; a point of edge strikes .10 strikeouts, .09 walks, .7.
+| Innings | Parts at 525a's sizes: strikeouts, walks, wOBA | MLB, raw | Left |
+|---|---|---|---|
+| 1-8 | -.56, +.31, +5.2 | -1.12, +.46, +8.6 | **-.55, +.15, +3.4** |
+| 1 | -2.33, +.31, +22 | -3.42, +.54, +31 | -1.1, +.2, +8 |
+| 2-3 | -.74, +.31, +5.5 | -1.66, +.71, +11.1 | -.9, +.4, +5.5 |
+| 4-6 | -.14, +.31, +1.7 | -.38, +.34, +2.7 | -.25, 0, +1 |
+| 7-8 | -.14, +.31, +1.7 | -.56, +.36, +4.0 | -.4, 0, +2 |
+
+- By part, wOBA: the visiting starter's contact 2.0, the read 1.5, the target 1.3, the umpire .4. Sized on even, judged on odd: +5.8 of 10.7 (left 4.9); the other way +4.8 of 6.5 (left 1.7): each half's whole is ± 2.1.
+- **Left with no cause: half the strikeouts and about 3 of 8.6 points, most of it in innings 1 to 3 (2021 to 2023 show less: part 1).** *Where* it lies, read after those rows: visitors' extra misses grow with the strikes (1.8, 2.6, 3.5 points on 0, 1, 2 strikes, batters 1 to 5), and I had put them on flat; misses by count carry -2.24 of -3.33 strikeouts there, home hitters' extra fouls -.5, swings -.35, called strikes -.2. A place, not a cause.
+- **Games.** MLB's home clubs won **53.1 ± .6 of 100** (52.2, 54.3, 52.9, each ± 1.0; nine innings 53.4, extra 50.3 ± 2.0). Ours 51.0 ± .5 (51.3, 51.5, 50.6, 50.6); levers off 49.9 ± .5. A point of wOBA in innings 1 to 8 is worth .24 games in 100: 7.6 points 1.8, 8.6 points 2.1. Runs say more: +.31 ± .05 a game in those innings (+.10 in the 1st), worth 2.7. So the hitting edge gives two thirds of MLB's 3.1, and its runs nearly all.
+
+**3. What a build would be** (sizes from MLB's relation, none from the whole edge)
+| Part | Where | Reads | Size from |
+|---|---|---|---|
+| **First: the first look itself** | `pitch.js familiar`, a step at `seen` 0 in place of the line; and the swing choice with no strikes | `live.seen` | **home hitters' own gain**: misses +1.4, strikeouts +2.05 ± .24 paired |
+| Read | the same step, larger for visitors | `g.half`, the starter, `live.bf` | misses by batters faced: 2.9, 1.2, 1.1, then 0 (six years), and by strikes |
+| Cold starter | `pitch.js fastball` and the miss's size, first 15 pitches, **both sides**; visitors' deeper | `live.pitches`, `g.half` | the mph row above; contact +25, +20 isn't explained by speed and has no place of its own yet |
+| Target | `PITCH.miss`, both sizes, +.37 % visiting and -.37 % home | `g.half` | +.74 ± .10 |
+| Umpire | `pitch.js callEdge`, a shift by who bats | `g.half` | -.66 ± .19 points within 2 in |
+
+- **At risk:** strikeouts in all rise unless later looks fall as much (the step has to be centered on the average look); the first inning's runs; walks by looks (ours fall the first look, MLB's don't); `CPU.pitch.times`, which pulls the other way.
+- **Rows to judge it, not inputs:** games won at home 53.1 ± .6; innings 2 to 3: strikeouts -1.1 ± .2, wOBA +8.5 ± 2.1 (six years); batters 6 to 9: -1.5 ± .4, +7 ± 4; first batter's strikeouts 19.9 off visiting starters, 24.2 off home (ours 22.8, 22.3).
+
+**What cancels.** MLB's first look costs the hitters 11 points of wOBA: visitors 20, home hitters 2. In ours the fastballs of the first look undo what reading gains. **Ours has no home part in the code, yet `joined` shows home contact +3.9 ± 1.7 points and +.08 ± .04 runs;** levers off -.9 ± 1.7. I take it for luck; worth a look on the next seasons.
+**Told, the architect's:** 1 right (a twenty-fifth). 2 **wrong**: 3.4 short (1.7 and 4.9 on the halves). 3 right (53.1). 4 **wrong, narrowly**: the odd half is inside two errors, 2021 to 2023 are 2.2 out. 5 **wrong** (51.0 ± .5). **Mine:** 1 right. 2 wrong: misses are half, and a starter's fastball share changes nothing. 3 right. 4 wrong: 5.2 points is in, but walks are two thirds there. 5 wrong: 1.8 games, not 2 to 3. 6 wrong: at batters 10 to 18 three years of six still show -.5 to -.7 (± .3).
+**Chosen after rows were seen:** the pitch-mix line in the plan (after our part 0, before MLB's); part 2b, the swapping of steps; innings 1 to 8 as the fair whole. Claude's defaults: levels pulled to the league as `homewho.py` does; a miss of target judged by type, side and count, 10 pitches or more.
+**Not done or not sure:** the target rows cover 84 % of pitches and 2024 to 2026 only; the contact part's cause; whether "paired" starts of 18 batters lean to good first looks (both sides of every comparison carry it alike).
+**Next** (the architect's call): a paper size for the first look's step on levers, home and visitors alike, before any home part.
+
+### 739a. Ruling on 739 (the home clubs' edge, the opening measure): **accepted as a paper; no build yet. The base the home part would stand on is missing: MLB's hitters strike out 2.9 of 100 less the second time they see a starter than the first, and ours .1. That is a fault of the game with no home in it, and it comes first. The four home parts are real on rows they weren't sized on, and give 5.2 of MLB's 8.6 points; the rest has no cause yet after one pass** (the architect, Jan 1, 2027)
+- **Merged** by squash; one conflict in `state.md`, both sides kept; marker search clean; 739 present once; files changed: its own folder and `state.md`. Nothing under `js/`.
+- **The first look, checked for survivors:** the paired read takes only starts of 18 batters or more, which could favor good first looks. The unpaired table over every start, against each side's own level, gives the same (batters 1 to 9 about +1.9, 10 to 18 -.9: 2.8), 2021 to 2023 give 2.83, and ours under the same filter gives .12. **So it isn't who survives.** It is a step at the tenth batter, not a slope (second look to third -.2 ± .5), which says familiarity and not tiring; the third look is read only on starts that got that far, so it is the weaker half of that statement.
+- **What it is in our code:** `PITCH.familiar` is one rating point a look, a straight line (`points * seen`), and `CPU.pitch.times` gives the first look more fastballs, which are missed less: the two cancel, and walks go the wrong way (ours -.36 the first look, MLB's +.12).
+- 🚩 **A pair that may be cancelling in the totals, to be read and not assumed:** every batter a reliever faces is a first look. If MLB's relievers owe part of their strikeouts to that and ours have none of it, then either our relievers strike out too few, or their ratings were drawn to make it up. One row for the paper below: strikeouts of 100 by starters' first, second and third looks and by relievers, ours beside MLB's, against the same pitchers' ratings.
+- **The home parts.** Held on the odd half and, less the read (a third smaller, 2.2 errors), on 2021 to 2023: the visiting starter's fastball .36 mph short for its first pitches; contact off the visiting starter +27 points through the first five batters; visiting pitchers' miss of target +.56 %; called strikes at the edge -.74 points. **The names are not causes:** "the visitors read worse" is a relation in MLB's counts (visitors miss 2.9 of 100 swings more against a starter's first three batters, six years), and the contact part has no place of its own. A home part built as MLB's relation by who bats is honest, as the umpire's edge is; it is a fitted cover and is to be called that.
+- **Left with no cause after one pass:** half the strikeout edge and about 3 of 8.6 points, most in innings 1 to 3, less in 2021 to 2023. Not an outside question yet (one pass of ours).
+- **Ours wins 51.0 ± .5 at home with no home part in the code** (levers off 49.9). Two errors: likely luck. The judged play now running (741) reads it back on four fresh seasons for all four arms, said before any fresh row was seen.
+- **Told and got (mine): two of five** (the twenty-fifth: yes; MLB's 53.1: yes; the four parts within 1.5 points: no, 3.4 short; the read on 2021 to 2023: no, narrowly; ours 49.5 to 50.5: no).
+- **Ruled, Claude's defaults:**
+  1. **The first look is 4d's first build, both sides alike, before any home part** (a step at the first look in place of the line, centered so strikeouts in all don't move; the swing choice with no strikes). It is inside the mechanism the owner chose in Session 16 (familiarity); its size is MLB's. First try.
+  2. **Its place in the queue: after the errors' builds and the home-on-a-grounder build** (738a). Before it, one paper beside a build: the engine's own response (misses, fouls, swings and strikeouts a rating point of reading and timing, by `PITCH.familiar`'s lever on spent seasons), the row by starters' looks and relievers above, and the rows to judge it that aren't inputs. A size from a guess is never a build's input (R3).
+  3. **The home part follows it,** sized from MLB's relations as 739's table says, none from the whole edge; games won at home (53.1 ± .6) is a row to judge, never a dial.

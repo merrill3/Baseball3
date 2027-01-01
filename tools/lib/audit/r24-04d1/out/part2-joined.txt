@@ -1,0 +1,5 @@
+joined balls in play a game 51.3 50.8 51.4 51.2
+H games won at home: 51.0 ±0.5 (9724) | by year 631 51.3 ±1.0 (2431) | 632 51.5 ±1.0 (2431) | 633 50.6 ±1.0 (2430) | 634 50.6 ±1.0 (2432) | nine innings 51.1 ±0.5 (8662) extra 49.9 ±1.5 (1062)
+H runs innings 1-8 a game, home less visiting +0.081 ±0.041 | 1st inning +0.025 | runs a team-game 4.34
+H a run a game is worth 0.098 of a win (normal margin, SD 4.08); runs on wOBA: 0.577 a wOBA-run at equal plate appearances; plate appearances a team, innings 1-8: 33.8
+H a wOBA edge of 1 point = 0.019 runs in innings 1-8 = 0.19 games in 100; 7.6 points = 1.4; the raw edge in innings 1-8 (2.2) = 0.4

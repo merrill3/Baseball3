@@ -1,0 +1,25 @@
+2024_2025_2026 balls in play a game 51.1 51.4 51.3
+H games won at home: 53.1 ±0.6 (7288) | by year 2024 52.2 ±1.0 (2429) | 2025 54.3 ±1.0 (2430) | 2026 52.9 ±1.0 (2429) | nine innings 53.4 ±0.6 (6654) extra 50.3 ±2.0 (634)
+H runs innings 1-8 a game, home less visiting +0.312 ±0.052 | 1st inning +0.102 | runs a team-game 4.44
+H a run a game is worth 0.088 of a win (normal margin, SD 4.52); runs on wOBA: 0.815 runs a unit of wOBA over a game (its slope over team-games, innings 1-8); plate appearances a team, innings 1-8: 33.9
+H a wOBA edge of 1 point = 0.028 runs in innings 1-8 = 0.24 games in 100; 7.6 points = 1.8; the raw edge in innings 1-8 (8.6) = 2.1
+S the chain: k 22.3 bb 8.3 w 311; counted k 22.2 bb 8.2 w 312
+S one point of misses a swing: k +0.766 bb +0.002 w -2.76 | one point of called strikes within 2 in: k +0.105 bb -0.085 w -0.70 | one %% more miss of target: k -0.093 bb +0.329 w +1.59 | a four-seamer 1 mph faster: +2.32 misses per 100 swings, 0.33 of starters' swings
+A sized on even ids, judged on odd | sizes: misses -3.5 -1.7 -1.3 contact +24 +25 mph -0.39 umpire -0.57 target +0.91 %
+   innings 1-8 parts: k -0.57 bb +0.35 w +5.8 | measured (own levels) k -1.17 ±0.17 bb +0.43 ±0.11 w +9.9 ±2.1; raw k -1.28 bb +0.48 w +10.7 | left: k -0.72 bb +0.14 w +4.9 | by part read k -0.416 bb -0.001 w +1.50; visiting starter cold k -0.007 bb -0.000 w +2.46; miss of target k -0.084 bb +0.299 w +1.45; umpire k -0.060 bb +0.048 w +0.40
+   1           parts: k -2.35 bb +0.34 w +25.1 | measured (own levels) k -3.21 ±0.47 bb +0.94 ±0.31 w +30.4 ±6.0; raw k -3.27 bb +0.93 w +31.1 | left: k -0.91 bb +0.59 w +6.0 
+   2-3         parts: k -0.72 bb +0.35 w +6.0 | measured (own levels) k -1.52 ±0.34 bb +0.57 ±0.21 w +12.8 ±4.1; raw k -1.69 bb +0.61 w +13.8 | left: k -0.97 bb +0.27 w +7.9 
+   4-6         parts: k -0.14 bb +0.35 w +1.8 | measured (own levels) k -0.61 ±0.27 bb +0.39 ±0.18 w +2.1 ±3.4; raw k -0.72 bb +0.46 w +2.8 | left: k -0.57 bb +0.11 w +0.9 
+   7-8         parts: k -0.14 bb +0.35 w +1.8 | measured (own levels) k -0.71 ±0.34 bb +0.10 ±0.22 w +8.3 ±4.2; raw k -0.77 bb +0.16 w +8.9 | left: k -0.62 bb -0.19 w +7.1 
+A sized on odd, judged on even | sizes: misses -3.1 -1.0 -0.9 contact +27 +15 mph -0.36 umpire -0.74 target +0.56 %
+   innings 1-8 parts: k -0.46 bb +0.25 w +4.8 | measured (own levels) k -0.94 ±0.18 bb +0.44 ±0.11 w +6.9 ±2.1; raw k -0.95 bb +0.45 w +6.5 | left: k -0.49 bb +0.20 w +1.7 | by part read k -0.322 bb -0.001 w +1.16; visiting starter cold k -0.006 bb -0.000 w +2.26; miss of target k -0.052 bb +0.184 w +0.89; umpire k -0.078 bb +0.063 w +0.52
+   1           parts: k -2.01 bb +0.24 w +23.6 | measured (own levels) k -3.63 ±0.47 bb +0.16 ±0.31 w +31.1 ±5.9; raw k -3.57 bb +0.15 w +29.9 | left: k -1.56 bb -0.09 w +6.3 
+   2-3         parts: k -0.50 bb +0.25 w +4.0 | measured (own levels) k -1.61 ±0.34 bb +0.81 ±0.21 w +8.7 ±4.2; raw k -1.63 bb +0.81 w +8.3 | left: k -1.13 bb +0.56 w +4.3 
+   4-6         parts: k -0.13 bb +0.25 w +1.4 | measured (own levels) k -0.02 ±0.27 bb +0.20 ±0.18 w +2.9 ±3.4; raw k -0.05 bb +0.22 w +2.6 | left: k +0.08 bb -0.02 w +1.2 
+   7-8         parts: k -0.13 bb +0.25 w +1.4 | measured (own levels) k -0.36 ±0.34 bb +0.56 ±0.22 w -1.1 ±4.1; raw k -0.34 bb +0.56 w -1.0 | left: k -0.21 bb +0.32 w -2.4 
+A the brief's own sizes, all ids | sizes: misses -3.0 -3.0 -1.0 contact +20 +20 mph -0.30 umpire -0.60 target +0.80 %
+   innings 1-8 parts: k -0.56 bb +0.31 w +5.2 | measured (own levels) k -1.06 ±0.12 bb +0.44 ±0.08 w +8.4 ±1.5; raw k -1.12 bb +0.46 w +8.6 | left: k -0.55 bb +0.15 w +3.4 | by part read k -0.421 bb -0.001 w +1.51; visiting starter cold k -0.005 bb -0.000 w +2.03; miss of target k -0.074 bb +0.263 w +1.27; umpire k -0.063 bb +0.051 w +0.42
+   1           parts: k -2.33 bb +0.31 w +22.3 | measured (own levels) k -3.42 ±0.33 bb +0.55 ±0.22 w +30.8 ±4.2; raw k -3.42 bb +0.54 w +30.5 | left: k -1.09 bb +0.24 w +8.2 
+   2-3         parts: k -0.74 bb +0.31 w +5.5 | measured (own levels) k -1.57 ±0.24 bb +0.69 ±0.15 w +10.8 ±2.9; raw k -1.66 bb +0.71 w +11.1 | left: k -0.92 bb +0.40 w +5.5 
+   4-6         parts: k -0.14 bb +0.31 w +1.7 | measured (own levels) k -0.31 ±0.19 bb +0.30 ±0.12 w +2.5 ±2.4; raw k -0.38 bb +0.34 w +2.7 | left: k -0.25 bb +0.03 w +1.0 
+   7-8         parts: k -0.14 bb +0.31 w +1.7 | measured (own levels) k -0.53 ±0.24 bb +0.33 ±0.16 w +3.6 ±2.9; raw k -0.56 bb +0.36 w +4.0 | left: k -0.42 bb +0.05 w +2.3 
