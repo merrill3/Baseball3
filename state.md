@@ -41768,3 +41768,48 @@ The other states (`states41.py`) came after part 3's rows. The words' pattern ("
 - **Seen beside it:** who takes the pop-ups is wrong (of balls at 25 up caught with a man on, a season: first base 933 for MLB's 479, short 154 for 534). To the air's queue; it changes putouts by man, not outs.
 - **Told and got (mine): two right of three** (wrong: first base moves 6.1 between the two counts).
 - **Ruled.** (1) **The doubled-off runner is one step, after first base's build (709), because its three faults cancel and first base's rows lean on it:** the race under 10 degrees for a runner who wasn't going; the loss at 10 to 25; the going runner who looks up. (2) **First, measuring only and now (the same session if its room allows, else a fresh one): which part lost the 10 to 25 plays,** by counting the same row on each arm of the chain. Report 710b. (3) 709 is read both ways (catches out; catches in alike).
+
+### 711. Step 7b2f42: which part of the overhaul lost the doubled-off plays at 10 to 25 degrees (measuring only; counting; no lever, no arm). **Found: `hbfw2`, the working arm for bases. It takes the row from 17.5 to 13.1 of 100, which is 4.4 of the 6.6 lost (two errors of the difference: 2.8). The five ground-ball steps after it take 2.2 together, none past two errors. With a man on second the whole loss is in `hbfw2` (17.3 to 7.0). `hbfw2`'s `BALL.contactLead` puts the runner off second 19.5 ft out at contact, where the game as it is has him 26; that fits the pattern, but I tested nothing** (Jan 1, 2027; `claude/r24-07b2f42`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no unplayed seed; nothing fitted; `tools/lib/audit/r24-07b2f42/`, told first in `plan.md`)
+
+**Proof first.** Each arm on its own copy, my recorder loaded, before it was counted: levers off `7aa3cff8` (c37), `hbfw2` `39096a04` (c26), `t5` `a75a19bb` (c26), `t7b` `8ab20ae1` (c30), `t9` `8ecad8d6` (c33), `t12b` `3cf0d972` (c37). Balls in play a game, in that order: 51.9, 51.2, 51.4, 51.0, 51.2, 51.2. Levers off and `t12b` give 710's rows again (17.5, 10.9).
+
+**The row** (as 710): of 100 balls caught in the air by P or an infielder with a man on under two outs, those with a runner doubled off. By base: of 100 catches with a man on that base, that man. Brackets: seasons 631 to 634; then the error. MLB at 10 to 25: 20.4; by base 15.6, 18.0, 5.6.
+
+| 10 to 25 degrees | all | man on 1 | man on 2 | man on 3 | catches (all) |
+|---|---|---|---|---|---|
+| levers off | **17.5** (20 15 18 17) 1.1 | 12.0 (15 9 12 11) 1.3 | 17.3 (19 14 19 16) 1.5 | 8.7 (5 14 6 10) 2.1 | 1,438 |
+| `hbfw2` | **13.1** (12 15 14 12) .9 | 11.9 (10 13 13 12) 1.0 | 7.0 (7 9 8 5) 1.0 | 7.1 (6 7 6 9) 1.6 | 1,442 |
+| `t5` | 12.2 (16 10 10 13) 1.4 | 11.1 (13 11 9 11) 1.0 | 6.1 (10 2 5 8) 1.6 | 8.1 (14 7 7 6) 1.8 | 1,466 |
+| `t7b` | 11.6 (16 12 9 11) 1.4 | 11.2 (17 9 10 10) 1.7 | 5.9 (7 7 2 7) 1.1 | 6.6 (5 10 3 8) 1.7 | 1,376 |
+| `t9` | 12.1 (13 13 11 12) .9 | 10.3 (12 11 10 8) 1.0 | 7.9 (6 6 8 11) 1.2 | 6.4 (6 12 0 6) 2.6 | 1,332 |
+| `t12b` | **10.9** (11 13 9 10) .8 | 8.9 (10 10 7 8) .9 | 7.0 (6 8 6 9) 1.0 | 6.9 (8 10 9 2) 1.8 | 1,420 |
+
+**Beside it, the other bands** (all bases): nothing moves.
+
+| | levers off | `hbfw2` | `t5` | `t7b` | `t9` | `t12b` |
+|---|---|---|---|---|---|---|
+| under 10 | 2.1 (.3) | 1.8 (.3) | 1.7 (.3) | 1.7 (.3) | 2.1 (.4) | 2.3 (.8) |
+| 25 up | 2.6 (.2) | 2.5 (.2) | 2.9 (.2) | 2.6 (.2) | 2.8 (.2) | 2.6 (.2) |
+
+The by-base rows of those bands are in `out/read-ARM.txt`.
+
+**By the rule:** one step, levers off to `hbfw2`, carries 67% of the drop and is past two errors: **found**. No arm of the chain lies between those two, so I can't split it further by counting. The arms between the later ones (`t6`, `t7`, `t8`, `t10`, `t11`) weren't counted: no later step moves the row by more than 1.2.
+
+**What `hbfw2` changed that a doubled-off runner feels** (read in the copy: the lead code, `caughtBall`, `droppedBall`, `backTime`, `drift`, `cover`; the arm's settings; nothing tested):
+- **His lead at contact** (`BALL.contactLead`, on): off second **19.5 ft, was 26** (lead 18 + shuffle 8); off first 16.0, was 18; off third 17, unchanged (each before his baserunning). He is still walking at 5 ft/s, as before. A frozen runner off second turns at .15 s or so and has 6.5 ft less to get back.
+- **When he turns back** (`BALL.freeze`): not changed by the arm. Nor is who gets a race: still only a going runner, or a frozen one on a ball of type "line".
+- **Where they stand:** second against a right-handed batter is 3.5 degrees nearer second base, and second and short have a later first step (react .24 to .29, .22 to .27).
+- **Who catches, and what is hit:** the arm changes the swing, the flight (drag, bend) and the pitches, so which liners are caught and where is different. I didn't split this.
+- `BALL.fullGo` (two outs) and `BALL.catchTurn` (an outfielder's tag-up) don't reach this row.
+
+**What fits, untested:** second's lead shrinks most (6.5 ft) and his row falls most (10.3); first's shrinks 2 ft and his row doesn't move in that step (12.0 to 11.9); third's is unchanged and his row is inside the noise.
+
+🚩 **This corrects 710's guess (and 710a's repeat of it).** 13.5 and 17.2 ft are the leads at the pitcher's release; the walk (2.5, 2.3 ft) is added, so at contact the arm has 16.0 and 19.5 against the 16.0 and 19.7 that 710 quotes from 644 (I didn't reread 644). So the arm's runners aren't nearer their bags than those, and they don't walk slower. *If 644's are leads at contact, the game as it is reaches MLB's 10 to 25 row partly with a runner 6 ft too far off second,* and putting the old lead back isn't a mend.
+
+**Seen beside it:** with a man on first the loss comes after `hbfw2`, in small steps (11.9, 11.1, 11.2, 10.3, 8.9): 3.0 in all, no step past two errors.
+
+**Told and got.** The architect's: two of two (the drop is in `hbfw2`; one step carries half). Mine: four of four (`hbfw2` carries it; the later steps move under 3, they moved 2.2; second's row falls in the same step; under 10 stays below 5 on every arm).
+
+**Chosen after rows were seen:** not counting the in-between arms; the man-on-first note; reading the leads against the by-base rows.
+
+**My advice:** for the doubled-off step (710a), keep the arm's leads and look at what else decides a frozen runner's race: his turn-back times (`BALL.freeze`, which the arm leaves as it was) and the race's other seconds. Measure against MLB before setting any of them.
