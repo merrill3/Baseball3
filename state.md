@@ -42063,3 +42063,107 @@ The split by steepness (`after43.py`), nothing else. The yield was dropped from 
 - **Queued, each its own step after the judged run:** (1) **where the infielders stand, as a spread** (the 90th of the pick-up feet points at depth that varies by batter and state; it goes with the infield coming in and the owner's idea of fielders shifting for the batter); a measure first, on Savant's positioning. (2) The pitcher's fall-off side. (3) A bounce that varies, and the catcher past 40 ft. *No third outside question now: the next step is a measure of our own (1).*
 - **703a's note "the pitcher's bar is set on a wrong mix of balls" stays a note:** his balls don't change, so his three numbers aren't re-read.
 - **Ruled: next on the path, measuring and paper only, beside the running build (713): step 7b2f45 (report 714), the relay and the flip near second base.** Brief `docs/overhaul/r24/07b2f45-the-relay-and-the-flip.md`. Then its build; errors by man; the pass rule; seeds 687 to 690.
+
+### 714. Step 7b2f45: the relay to first and the flip near second base, read again together (measuring and paper only; no arm). **The soft-ball miss is real and is mostly after the ball reaches second: second turns 29.5 of 100 chances for MLB's 42.8, short 24.8 for 39.0, and the relay would have to be .30 and .21 s sooner. None of the brief's three forms is fit to build: each moves who takes it himself far past MLB (second 31.3 of 100 gone; they give 9 to 24), except (c) alone, which does nothing. What the rows ask for is a quicker turn near the bag for BOTH ways, carried or fed (form d, two numbers): it mends all four near rows and holds "himself", but it pushes the four's double plays from 1.7 over to about 3.4 over, because the surplus at 30 to 45 ft was hiding behind the near shortfall** (Jan 1, 2027; `claude/r24-07b2f45`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no new seed; told first in `tools/lib/audit/r24-07b2f45/plan.md`)
+
+*Ground balls only, first only, under two outs; caught balls out on both sides. Brackets: MLB 2024 2025 2026, ours 631 to 634; then one error. \* past two errors. Proof, balls in play a game: MLB 51.3, `t14` 51.4, no fouls; low balls 21.9, 21.9. No null pair was played.*
+
+**Needs the architect's eye**
+1. **Form d was made after the rows were seen** and fitted on the same eight rows. Its second number (sooner the later he has the ball) leans on the code's floor of .2 s: on soft balls very near the bag it asks for more than the turn has to give. Read it as "about .2 to .3 s", not as a law.
+2. **Don't build the near part alone.** It lifts the four's total. It needs the relay at 30 to 45 ft about .1 s later with it, and one level for every feed isn't the way: that moves second's "himself" to 39.1 and short's long feeds too low.
+3. **Left-handed batters, not in the brief:** two of 100 chances 40.5 (42 40 41 40) .6 for MLB's 36.5 (35 37 37) .7, +4.0\*; right-handed 47.8 for 48.5, -.7. **The four's whole surplus is on lefties.** Cause not looked for.
+
+#### Part 0. The table today
+| | two of 100 chances: MLB | `t14` | less MLB | two of 100 gone | gone of 100 | our margin at first, s: 10th, 50th, 90th |
+|---|---|---|---|---|---|---|
+| first | 23.6 (22 25 24) 1.0 | 24.4 (26 21 26 24) 1.1 | +.8 | 45.5 for 43.0 | 53.6 for 54.9 | -.69 -.03 +.54 |
+| second | 43.4 (44 43 44) .8 | 44.3 (46 45 46 41) 1.1 | +1.0 | 56.4 for 56.9 | 78.6 for 76.2 | -.50 +.12 +.74 |
+| third | 40.6 (40 42 40) .9 | 40.7 (42 42 39 40) .8 | .0 | 57.4 for 56.6 | 70.9 for 71.8 | -.43 +.13 +.75 |
+| short | 54.9 (55 56 54) .8 | 55.9 (55 56 54 59) 1.0 | +1.0 | 67.6 for 66.3 | 82.8 for 82.8 | -.34 +.28 +.90 |
+| pitcher | 26.1 (30 23 26) 2.2 | 27.9 (25 26 27 34) 2.0 | +1.9 | 59.8 for 58.3 | 46.7 for 44.7 | -.44 +.23 +.75 |
+| **the four** | 43.4 (43 44 43) .4 | 45.1 (46 46 44 45) .4 | +1.7\* | 59.8 for 58.6 | 75.4 for 74.1 | -.45 +.17 +.80 |
+| feed under 15 ft | 65.4 (63 63 70) 2.4 | 56.3 (61 56 54 54) 1.6 | **-9.1\*** | 65.7 for 78.1\* | 85.7 for 83.8 | -.33 +.19 +.71 |
+| 15 to 30 ft | 52.5 (54 52 51) 1.2 | 49.2 (48 49 49 50) 1.0 | -3.3\* | 59.8 for 64.7\* | 82.3 for 81.2 | -.41 +.17 +.75 |
+| 30 to 45 ft | 49.7 (48 51 50) 1.0 | 56.9 (59 57 55 57) .9 | **+7.1\*** | 68.3 for 62.3\* | 83.3 for 79.8\* | -.36 +.30 +.94 |
+| 45 ft up | 37.5 (38 38 36) .6 | 37.7 (37 39 37 38) .5 | +.3 | (first's own plays mixed in) | | -.52 +.11 +.74 |
+| under 75 mph | 24.2 (25 23 25) .8 | 20.8 (22 19 20 22) .7 | -3.5\* | | | -.71 -.13 +.44 |
+| 75 to 90 | 40.3 (39 40 41) .8 | 43.1 (43 44 41 44) .7 | +2.8\* | | | -.47 +.08 +.68 |
+| 90 up | 56.3 (57 58 54) 1.1 | 58.9 (60 61 58 57) .9 | +2.6 | | | -.26 +.33 +.92 |
+
+| the open rows | chances: MLB | `t14` | two of 100 gone | gone |
+|---|---|---|---|---|
+| second inside 30 ft, under 75 | 42.8 (45 46 38) 3.3 | 29.5 (34 27 29 28) 2.7 \* | 43.9 for 58.3\* | 67.1 for 73.4 |
+| the same, 75 to 90; 90 up | 52.9 (4.1); 64.7 (2.2) | 45.0 (2.0); 57.7 (2.4) \* | 53.3, 66.3 for 65.2, 75.0\* | 84.4, 87.0 for 81.1, 86.2 |
+| short inside 30 ft, under 75 | 39.0 (37 40 39) 2.8 | 24.8 (33 23 16 25) 3.5 \* | 36.6 for 55.2\* | 67.9 for 70.6 |
+| the same, 75 to 90; 90 up | 50.3 (2.6); 67.8 (1.9) | 50.4 (2.1); 63.9 (1.7) | 59.6, 72.9 for 62.5, 75.8 | 84.6, 87.7 for 80.4, 89.4 |
+| second at 30 to 45 ft: under 75; 75 to 90; 90 up | 20.2; 39.5; 57.7 (2.1) | 17.9; 45.4; 65.5 (1.8) \* | 27.5, 51.8, 76.0\* for 32.9, 52.6, 66.7 | 65.1, 87.7\*, 86.1 for 61.3, 75.1, 86.5 |
+| short at 30 to 45 ft: the same | 35.4; 52.8; 64.4 (3.2) | 38.2; 60.6\*; 68.9 (1.5) | 50.0, 69.7, 81.2\* for 50.3, 65.2, 72.9 | 76.4, 86.9\*, 84.9 for 70.5, 80.9, 88.3 |
+| first, under 75; 75 to 90; 90 up | 14.1; 25.7 (1.7); 32.4 | 16.2; 29.4 (2.2); 29.9 | 28.2, **53.9\***, 62.9 for 27.8, 44.1, 58.3 | 57.3\*, 54.6, 47.6\* for 50.9, 58.3, 55.5 |
+
+- **706b's rows on `t12b`** read 24.3 and 30.4 for the two soft rows; on `t14` the same balls' rows are 29.5 and 24.8. No part since touched them, so that is the seasons' luck (about 300 balls a row). Both are far under MLB either way.
+- **Who turned it, of 100 outs at second** (*sorted by what he did: read only*): second on short's feeds 71.1 for 65.4; short on second's feeds 58.2 for 55.8; **himself: second 62.2 for 83.2, short 67.1 for 83.1.** When MLB's man steps on the bag himself the second out is nearly sure; ours is hardly better than a feed.
+- **The spread is right.** Turned against the batter's own time to first, the margin's spread is .47 s for MLB's .45 (by speed: .41, .42, .48 for .43, .38, .49). So the misses are the middle of each band, not the tails. *MLB's time is a season's, which makes MLB look a little wider than it is.*
+- **By speed ours changes too much, not too little:** the four, under 75 to 90 up, 20.8 to 58.9 for 24.2 to 56.3.
+
+#### Part 1. Where the seconds are (ours, relays)
+| | ball at second | waited there | turn to release | flight | batter | himself | seconds to move for MLB's row |
+|---|---|---|---|---|---|---|---|
+| second inside 30 ft, under 75 | 2.92 | .66 | .67 | .90 | 4.44 | 48 | **-.30** |
+| the same, 75 up | 2.74 | .33 | .67 | .88 | 4.47 | 30 | -.10 |
+| short inside 30 ft, under 75 | 3.01 | .83 | .58 | .90 | 4.41 | 47 | **-.21** |
+| the same, 75 up | 2.71 | .55 | .54 | .90 | 4.41 | 49 | -.05 |
+| second at 30 to 45, under 75; 75 up | 2.92; 2.53 | .83; .51 | .81; .74 | .87 | 4.36; 4.40 | 0 | .01; **+.11** |
+| short at 30 to 45, under 75; 75 up | 2.94; 2.49 | .92; .54 | .61; .62 | .93 | 4.52; 4.47 | 0 | -.03; **+.10** |
+| first, under 75; 75 to 90; 90 up | 2.73; 2.44; 2.28 | .83; .62; .46 | .97 | .88 | 4.39 | 0 | +.05; +.03; -.06 |
+| third; the pitcher | 2.66; 2.17 | .75; .33 | .73; .87 | .92 | 4.46; 4.42 | 0 | +.02; +.05 |
+
+- **Soft balls near the bag:** going as seldom as we do explains 28 of 100 of second's miss and 10 of short's; the rest is after he has gone. A ball .1 s sooner at second puts "gone" on MLB's (71.2 and 73.4 for 73.4 and 70.6) but two only at 32.4 and 32.7; .3 s sooner mends two but sends short past MLB (82.8). **So at most .1 s of it is the feed; the rest is the turn or the relay's throw.** MLB's own seconds at second aren't in our data: this is by elimination.
+- **Second at 30 to 45 ft, harder balls:** the relay .11 s too soon; short has the same (+.10). Second also goes too often there at 75 to 90 (87.7 for 75.1), which no turn can mend.
+- **First base at 75 to 90:** only .03 s. Of 100 chances he is +3.7 (1.3 errors); "of 100 gone" is +9.8 because he throws there on fewer and surer balls. **Most of that row is his choice, not the relay.**
+
+#### Part 2. On paper
+**The code, read whole:** the pivot man's arrival doesn't enter his turn. The ball is his at the later of the throw and his arrival; the turn is the same number whether he waits .9 s or is late. So (c) is new.
+
+**The check:** the replay gives back `t14`'s rows, played and paper: second under 75 29.5, 28.3; 75 up 52.9, 53.9; short 24.8, 28.2; 58.9, 58.2; 30 to 45 ft 58.0, 57.4; 66.0, 65.0; first 29.4, 27.5; 29.9, 29.3; the four 45.1, 45.3; himself 31.7, 48.3 both ways; the pitcher's relay 66.1, 65.7. All inside two counting errors.
+
+**Fitted on eight rows of chances** (second and short inside 30 ft under 75 and 75 up; both at 30 to 45 ft 75 up; first at 75 to 90 and 90 up):
+| form | numbers | misfit + 2 a number | near rows (MLB 42.8, 60.1, 39.0, 60.8) | 30 to 45 ft (50.7, 60.3) | himself of gone (31.3, 48.1) | the four (43.4) |
+|---|---|---|---|---|---|---|
+| today | | 39.0 | 28.3 53.9 28.2 58.2 | 57.4 65.0 | 31.7, 48.3 | 45.3 |
+| a + c (best of the brief's) | flips .69, .61 s; -.10 a second waited | 19.2 | 36.0 62.6 33.2 62.4 | 54.4 62.7 | **11.8\***, 30.1\* | 44.1 |
+| a | flips .755, .74 s | 22.5 | 36.1 62.5 34.0 62.6 | 57.6 65.5 | **12.9\***, 32.7\* | 46.9 |
+| b with a level | -.21 s per 10 ft nearer than 30; +.045 | 24.3 | 32.3 62.3 29.3 60.7 | 55.3 63.6 | **8.5\***, 29.0\* | 44.8 |
+| b | -.15 | 25.7 | 32.2 61.5 30.0 60.9 | 57.7 65.4 | **10.4\***, 33.3 | 46.5 |
+| c with a level | | 33.4 | 28.1 60.3 23.2 58.7 | 55.7 60.4 | 24.2\*, 36.1 | 40.8 |
+| c | .00 | 41.0 | as today | as today | as today | 45.3 |
+| *d, after the rows:* both ways near the bag | -.087 s per 10 ft nearer than 30 | 22.2 | 34.1 60.9 32.6 63.2 | 57.6 65.3 | 31.7, 48.3 | 46.8 |
+| **d, and by when he has the ball** | -.28; -.62 more a second later than 2.0 | **16.5** | **42.5 59.3 39.2 61.4** | 57.5 65.3 | **32.4, 47.8** | **46.7** |
+| d, by when, with a level for feeds | -.34; -.69; +.054 | 14.0 | 42.8 59.3 38.8 61.6 | 54.4 63.0 | 39.1\*, 50.4 | 45.4 |
+| d with c | -.11; -.10 a second waited | 19.4 | 34.1 61.4 31.2 62.8 | 54.4 62.5 | 36.1, 51.1 | 43.9 |
+
+- **Why a and b fail:** anything that quickens only the feed makes him feed instead of stepping on the bag. MLB's man does both well. **(c) fails because its sign is wrong:** the wait is as long on far feeds, where nothing is missing.
+- **Unfitted rows of "d, and by when":** gone by speed and the pitcher's relay (65.7 for 64.8) don't move; third 41.6 for 40.6. By speed: under 75 23.0 for 24.2 (was 20.8), but 75 to 90 45.9 for 40.3\* (was 43.4), 90 up 59.2 for 56.3 (59.0). Second in all 47.5 for 43.4\*, short 57.1 for 54.9. The feed at 30 to 45 ft stays 7 and 5 over.
+
+#### Part 3. What a build would be
+| lever | pinned by | acts on | can't mend | disturbs |
+|---|---|---|---|---|
+| The turn near the bag, both ways (per foot nearer than 30, and by when he has the ball) | two of 100 chances inside 30 ft, second and short, under 75 and 75 up | `own` and the fed turn alike | going too seldom on soft balls | the four's total (+1.4 on paper); the turn's floor of .2 s |
+| A later turn on feeds of 30 to 45 ft only | the same at 30 to 45 ft, 75 up | the fed turn there | second's going too often at 75 to 90 | `pivot` and `back` (third's pin, 695), if it isn't kept to those feet |
+| Second's bar at 30 to 45 ft | gone of 100 at 75 to 90 | his choice | the relay | 703's choice rows |
+
+**These go together or not at all:** the first alone worsens the four's total. First base's row belongs to his choice by speed (709a's known miss). The batter's side should be counted before any of it is pinned.
+
+#### What cancels
+- **By feet:** under 15 ft -9.1, 15 to 30 -3.3, against 30 to 45 +7.1; the level (+1.7) hides both.
+- **By speed:** under 75 -3.5 against +2.8 and +2.6. **By side:** lefties +4.0, righties -.7.
+- **Near the bag:** himself converts 16 to 21 too few of 100 outs; feeds convert 2 to 6 too many.
+
+#### Told and got
+- **The architect's four.** (1) The turn, not the feed, 3 in 5: **right, by elimination** (at most .1 s is the feed). (2) One form of three numbers or fewer brings the three open rows within two errors with "himself" held, 2 in 5: **right only to the letter.** "d with c" does, second's soft row at 2.0 errors; but it's a form made after the rows, and unfitted rows break (the four's soft balls 18.5 for 24.2, short's feeds past 45 ft 47.0 for 53.5). None of the brief's forms does. (3) A flip for each man doesn't do it, 7 in 10: **right.** (4) Our margin is too narrow, 1 in 2: **overturned** (.47 s for .45; our slope by speed is steeper).
+- **Mine, six: four right, two wrong.** (1) c's number above 0, and c alone not enough: **wrong** (it is .00, or under 0 beside others). (2) More than .2 s on the soft balls: right (.30; .21, barely). (3) No three-number form brings the open rows within two errors: **wrong as I worded it** (a + c does on the rows of chances, and breaks "himself"). (4) a + c wins on misfit: right. (5) Near and 30 to 45 ft ask for opposite signs: right. (6) Going too seldom is a third of the soft miss or less: right.
+
+#### Chosen by me (Claude's defaults), or after rows were seen
+- **Before:** the eight rows, the forms' exact shapes, pairs and triples of them, a wait counted to 1 s. **After:** all of form d; the ball-sooner test; the batter's seconds by side; taking first's step-then-throw plays out of MLB's "gone" (they had put him at 65.2 for 54.9); a + b, a + c and the three-number form refitted, because the first search stuck on worse numbers than the smaller forms inside them.
+- **Not done:** who takes third's and first's feeds in ours isn't recorded; no null pair; states with a second man on; nothing played with form d. The repository's own tests weren't run (nothing in the game changed).
+
+*Checksums on c40, all checks passed, with the recorder loaded and again without it: levers off `7aa3cff8`, `t13` `07d2c0cf`, `t14` `6b9d2de7`. No hook of our own was added.*
