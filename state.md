@@ -42142,3 +42142,96 @@ Second too many against first and third too few, under every pooled row. On toda
 - **The going runner's look** can't carry its pin with one number (the infield asks 1.6 s, the outfield 3.0; a runner who looks by .8 s is back nearly always). Most of MLB's .76 of 100 must be something else (a few who never look; men not going who strayed). **Set aside from this step: it is recorded, with the runners going on a full count, for later.**
 - **Told and got (mine): one right of four tested** (two not tested). I expected third's runner to be the miss; it is second's.
 - **Ruled. No outside question yet: one measuring pass of our own first, step 7b2f46 (report 715), paper only:** the doubled-off race by the runner's base, by whether he is forced, and by who caught it, MLB beside the paper; our ball's seconds at each bag by their parts (the fielder's own foot, the throw, the covering man); then one paper fit in which a forced runner and one who isn't each have a start back, with the cover starting no sooner than the code can justify. The same stop rule. If it stops again or the split by force doesn't show in MLB: outside question, with all of this as its context. The session that wrote 713 is asked first (its readers are made); a fresh one if it has no room.
+
+### 715. Step 7b2f46: the doubled-off race by base, by force, by who caught it; the covering man's start (measuring and paper; no verdict). **The split shows: MLB's man on second is doubled off on 28.0 of 100 catches with first taken and 14.1 with it empty (4.8 errors). But at third it runs the other way (bases full 2.6, not full 13.7), so the force alone isn't shown to be the cause. The one paper fit trips the stop rule: a forced runner starts back .08 s after the catch, one who isn't .20 s BEFORE it. Second stays far too high even so (first taken 60.5 for 28.0). And the covering man isn't the cause: he is at second before the catch on 4 of 100, and the ball waits for the throw on 76** (Jan 1, 2027; `claude/r24-07b2f46`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no unplayed seed; no new arm; `tools/lib/audit/r24-07b2f46/`, `plan.md` pushed first)
+
+**Proof first.** Balls in play a game: MLB 51.3, `t14` 51.4; ours counted as fouls 0. Checksums on my copy with my recorder loaded: levers off `7aa3cff8`, `t13` `07d2c0cf`, `t14` `6b9d2de7`, all checks passed. Paper B gives 713's by-base rows back (off first 19.0 and 7.3; off second 65.5 and 47.2 once its two rows are joined). Brackets: MLB 2024, 2025, 2026; then the error.
+
+**What is counted:** one runner on one base; the ball caught in the air by the pitcher or an infielder, launch under 25, under two outs; no bunts, high parks out.
+
+#### 1. MLB: is it the force?
+| Man on second, doubled off of 100 | first taken | first empty | gap (error) |
+|---|---|---|---|
+| **under 25** | **28.0** (26 30 28) 2.2 of 403 | **14.1** (10 15 17) 1.9 of 469 | **+14.0 (2.9)** |
+| under 10 | 33.2 (31 31 37) 3.3 of 199 | 14.5 (10 13 21) 3.1 of 234 | +18.6 (4.6) |
+| 10 to 25 | 23.0 (22 29 19) 3.0 of 204 | 13.6 (11 18 13) 2.2 of 235 | +9.4 (3.7) |
+| caught by first | 19.0 (14 19 23) 4.4 of 79 | 6.1 (3 3 14) 3.6 of 98 | +12.9 (5.7) |
+| second | 29.5 (31 38 20) 5.1 of 122 | 18.4 (16 24 16) 3.5 of 125 | +11.1 (6.2) |
+| short | 33.6 (36 31 34) 4.3 of 119 | 19.7 (17 20 22) 3.5 of 127 | +13.9 (5.6) |
+| third | 22.0 (14 29 24) 5.4 of 59 | 5.4 (3 7 7) 2.4 of 92 | +16.6 (5.9) |
+| pitcher (few: not ruled on) | 37.5, 9.9 of 24 | 25.9, 9.4 of 27 | +11.6 (13.6) |
+
+Held level by launch and by who caught it the gap is +13.1 (2.7, binomial only), so the mix isn't the cause. Middle seconds in the air: 1.30 in both.
+
+| Man on third | bases full | not full | gap (error) |
+|---|---|---|---|
+| **under 25** | **2.6** (0 0 7) 2.4 of 115 | **13.7** (10 14 17) 2.0 of 307 | **-11.1 (3.2)** |
+| under 10 | 0.0 (0 0 0) of 51 | 19.3 (16 17 25) 3.1 of 176 | -19.3 (3.1) |
+| 10 to 25 | 4.7 (0 0 12) 4.2 of 64 | 6.1 (4 9 5) 2.1 of 131 | -1.4 (4.7) |
+
+- 🚩 **Third goes the other way, past three errors.** A force that makes a runner break should raise it. The likely reason, *a reading, not measured*: a fielder doubles off one man, and with the bases full there are nearer ones. The man on first shows the same: 30.3 (2.0) with second empty, 9.4 (1.5) with it taken (644 had 287 and 89). Second's split runs against that crowding, so it isn't made by it.
+- **What this can't tell apart:** the force; and the middle infielders standing nearer second for the double play when first is taken. Both put second's man out more.
+- By outs, second: none 19.3 (3.4) for 12.8 (2.5), inside two errors; one 32.5 (2.9) for 14.9 (3.3). Most of the split is with one out.
+
+#### 2. Ours on paper B, and the ball's seconds
+| Under 25 degrees, of 100 | paper B | MLB | errors apart | `t14` as played |
+|---|---|---|---|---|
+| first | 13.5 | 24.5 (22 25 26) 1.3 | -7.4 | 5.2 |
+| second, first taken | 55.7 | 28.0, 2.2 | +9.2 | 3.3 |
+| second, first empty | 57.3 | 14.1, 1.9 | **+16.0** | 3.8 |
+| third, bases full | 5.1 | 2.6, 2.4 | +.8 | 2.1 |
+| third, not full | 6.3 | 13.7, 2.0 | -3.1 | 2.8 |
+
+**Off second by who caught it** (paper, MLB): pitcher 41.4, 31.4 (9.0); first 41.1, 11.9 (3.4); second 69.2, 23.9 (3.7); short 69.4, 26.4 (2.8); third 38.4, 11.9 (2.7). The full table by launch is in `out/part2.txt`.
+
+**`cover`, read whole. The brief's reading is a little off:** he starts half a reaction AFTER contact (.14 s), not before it. That part is so on every play: nothing in it waits for the catch.
+
+| Middle seconds after the catch | at first | at second | at third |
+|---|---|---|---|
+| **the ball** (10th, middle, 90th) | 1.25 **1.70** 2.07 | 1.00 **1.29** 1.54 | 1.35 **1.74** 2.15 |
+| release, flight | .66, 1.01 | .66, **.52** | .66, .95 |
+| the covering man | .20 | .77 | .99 |
+| **he is there before the catch**, of 100 | 40 | **4** | 5 |
+| the ball waits for: own foot, covering man, throw | 14, 2, 84 | 10, **13**, **76** | 20, 5, 76 |
+
+- **Second is quick because the throw is short** (.52 s for 1.01 at first), not because of the covering man. Were he standing there already, second's middle would be 1.17 for 1.29.
+- He matters most on the second baseman's catch (the ball waits for him on 32 of 100), then short's (12). On a corner man's catch, 1.
+- First taken or empty makes no difference to our seconds at second (1.29 and 1.29; the covering man 26 ft off in both).
+
+#### 3. The paper fit: tripped
+Set, not fitted: no tag seconds; the covering man starts at the catch at the soonest (the ball is then at second at 1.57 s, first 1.82, third 1.93). Three numbers, five pins (unforced runners under .8 s joined with the next band, as the plan's rule has it):
+
+| Doubled off of 100 runners | under .8 s | .8 to 1.2 | 1.2 up |
+|---|---|---|---|
+| forced: paper, MLB | 68.5, 54.5 (9.7) | 32.7, 33.6 (1.9) | 17.8, 16.6 (1.2) |
+| not forced: paper, MLB | 16.8, 17.5 (2.6) (both bands) | | 13.6, 11.2 (1.5) |
+
+**Forced +.08 s, not forced -.20 s, and 1.3 s after contact if sooner; misfit 3.8.** The second number is under 0: stop. Nothing more was fitted.
+
+**Not fitted, and it fails where 713 did:**
+| Paper for MLB | under 10 | 10 to 25 |
+|---|---|---|
+| first | 31.4 for 32.9 (1.7) | 15.2 for 15.6 (3.0) |
+| second | **47.4 for 23.1** (3.0) | **36.4 for 18.0** (2.2) |
+| third | 7.1 for 15.0 (2.4) | 3.4 for 5.6 (1.7) |
+
+Second with first taken 60.5 for 28.0, empty 24.0 for 14.1; third full 14.1 for 2.6, not full 2.0 for 13.7. Off second every man is over: pitcher 48.1, first 34.4, second 45.9, short 42.6, third 40.7.
+
+#### 4. What cancels
+- The pins fit because second's surplus offsets other bases: second with first taken against third; second with first empty against third not full.
+- **First's two good rows hide misses by man:** second base 32.3 for 19.6 (1.9); short 4.1 for 9.2 (1.5) and third 4.3 for 10.6 (1.8).
+- Every paper chance is a runner alone, and ours races them all. MLB's rows have the crowding in them. That lifts the paper most where several are on.
+
+#### 5. What it leaves (my reading, not measured)
+No start back mends second. In ours every such catch is a race at the bag. MLB's first and third basemen double off a man on second, first empty, on about 6 of 100; the fit gives 24.0 from all five men. So either the throw often isn't made, or that runner is hardly off his bag or already going back. MLB's outs can't tell which: tries aren't recorded (644). **A question for an outside reader should ask for these, in order:** (1) on a liner caught by an infielder with a man on second, how often is a throw made there, by who caught it, first taken or empty; (2) how far off second he is at the catch and which way he is moving, in the same two states; (3) where the middle infielders stand then. Our covering man is 26 ft off in both states; I didn't check MLB's.
+
+#### 6. Told and got
+- **The architect's four:** (1) the split at second past two errors: **right**, though 644's rows (271 and 134 of 1,000) had it before. (2) Our covering man there before the catch on more than half: **wrong**, 4 of 100. (3) The fit passes: **wrong**. (4) The order by who caught it: **wrong on paper B** for the pitcher (41.4, level with the corners), right for the middle men; on part 3's fit the order is right, but the men are far too alike (34 to 48).
+- **Mine, seven:** (1) the split: right. (2) Over half left when held level: right (13.1 of 14.0). (3) Third within two errors: **wrong**, 3.5 errors the other way. (4) Under 1 in 10 there before the catch: right. (5) The ball waits for the man on over half: **wrong**, 13. (6) The stop trips by a reaction over .6: **wrong**, it trips under 0. (7) The pitcher the widest miss at second: **wrong**, he is the nearest.
+
+#### 7. Decisions of my own (Claude's defaults) and what wasn't done
+- A runner on a base as the chance; bands under 60 chances joined; the verdict on the whole row under 25 degrees, not a cell; the gap held level by launch and by man; a recorder on the copy for the ball's parts; my own proof line, since 713's wants pages this step doesn't need.
+- **Chosen after rows were seen:** nothing in the counts or the fit. The readings in 1 (crowding) and all of 5 were made after.
+- **Not done:** part 4 (not called for); the fit to MLB's seconds worked out to the fielder's mark (713 showed those seconds run long, so the reactions carry that doubt); the crowding, held out of both sides.
+- **How to test it:** `HANDOFF.md`, in order; the readers take seconds.
+- **Next, suggested (not decided):** the outside question above before any fit. `t14` stays the base.
