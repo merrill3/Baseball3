@@ -1,0 +1,7 @@
+# part 0: why the named row's feet moved: the old code on today's balls; then the draws dealt again.   python -W ignore proof2.py
+from lib7a import *
+q=(D.la0>=30)&(D.la0<35)&(D.ev0>=95)&(D.ev0<101); row=lambda r:np.array([(r-D.dist)[q&(D.d==j)].median() for j in range(6)]); w=wD[q]
+new=f7(w).r.reindex(D.index); print('today',T(row(new),'%+5.1f'))
+import lib6; h=lib6.HERE; lib6.HERE='/root/w/old/tools/lib/audit/r24-07b2h6'; old=lib6.fly(w,'old',parks=1).r.reindex(D.index); lib6.HERE=h; print('617\'s code on the same balls and draws: largest difference, ft %.4f'%np.nanmax(abs(old-new)))
+R=np.array([row(f7(draws(D,1000+s)[q]).r.reindex(D.index)) for s in range(30)]); m,s=R.mean(0),R.std(0,ddof=1); P=np.array([3.0,3.5,4.8,4.8,-.6,-5.3]); print('thirty deals: mean',T(m,'%+5.1f'),'one deal\'s spread',T(s,'%4.2f'),'| 617\'s row in spreads from the mean',T((P-m)/s,'%+5.1f')); print('file order: balls in date order',bool((D.game_date.astype(str).values[1:]>=D.game_date.astype(str).values[:-1]).all()) if 'game_date' in D else '-')
+x,y=pd.read_csv(OUT7+'pulled.csv'),pd.read_csv(ME+'/../r24-07b2h7/out/pulled.csv'); k=(x.year.astype(str)=='all')&(x.hand=='both')&(x.balls>=200); z=((x.gap_ft_mean-y.gap_ft_mean)/(x.gap_ft_error))[k]; print('all cells of 200 balls up, both hands, all years (%d): this deal less 617\'s, mean %+.2f ft, spread %.2f ft; in the cell\'s own errors %.2f'%(k.sum(),(x.gap_ft_mean-y.gap_ft_mean)[k].mean(),(x.gap_ft_mean-y.gap_ft_mean)[k].std(),z.std()))

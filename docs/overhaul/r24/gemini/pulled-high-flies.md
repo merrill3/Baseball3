@@ -1,4 +1,4 @@
-# Outside question 34: why high pulled fly balls fall short and high flies to center carry long (drafted Jan 1, 2027; NOT YET SENT)
+# Outside question 34: why high pulled fly balls fall short and high flies to center carry long (drafted Jan 1, 2027; sharpened the same day with step 7b2h7a's sandbox, `state.md` 732 and 732a; NOT YET SENT)
 
 *For us, not for the prompt. Drafted for the architect after `state.md` 617a ("no known cause after three measuring passes": 602, 606, 617), with 617b's corrected numbers.*
 
@@ -120,6 +120,15 @@ B 2026       -0.2  -0.5   0.0  -2.0   -7.0
 For scale, at launch 35: 1 percent more drag is -1.7 ft and -0.015 s; 5 percent less lift is -0.3 ft and -0.067 s.
 C. Pitch tracking, 2.1 million pitches, as a check on B. Inside one pitch type, drag coefficient goes as speed to the power -0.13 to -0.20 (four-seamers), -0.20 to -0.26 (changeups), -0.31 to -0.34 (curves), -0.33 to -0.40 (sinkers), -0.36 to -0.45 (sliders). This backs the direction, not the size: across types the sign flips (+0.11 to +0.14), four-seamers binned by speed are nearly flat, and pitches run 70 to 100 mph while soft flies slow to 55 or 60.
 
+D. What MLB's balls ask for, with no model of spin. For each landing direction we solved for the one drag multiplier and the one lift multiplier (on today's values, sideways turn left alone) that give MLB's distance AND MLB's hang time together. Launch 30 to 49, 88 mph and up, all three years; directions as in Table 1, opposite line first:
+  drag, percent   +1.3   +2.6   +3.1   +3.2   +0.8   -2.7     (errors 0.1)
+  lift, percent  -22.1  -10.0   -3.2   -0.6   -2.1   -6.8     (errors 0.2 to 0.5)
+The same shape in each year and for each batting side (lift at the opposite line: right-handed -17, left-handed -28). Flown again with those multipliers, every direction is within 0.7 ft and 0.007 s.
+So MLB's drag falls steadily from the opposite line to the pull line, where ours turns back up; and MLB's lift drops by a fifth at the opposite line only. Our rule treats hook and slice alike about one center (10.5 degrees to the pull side) and cannot give that.
+E. Refitting eight of our constants on half the games, judged on the other half: the pull line went from -4.7 to -2.2 ft, and feet by launch and by exit speed came right, but two of five directions, hang by direction and home runs (0.24 to 0.31 per 100 low) still missed. The fit wanted about 8 percent less plain drag, 20 to 48 percent more spin drag, and sidespin to cost LESS drag than backspin (1.472 fell to about 0.85). It also wanted a hook of 122 ft at the opposite line, which is more than the 85 to 90 ft we believe is real. Pairs of constants trade against each other, so no single value is pinned.
+In usual coefficients at 95 mph (our conversion: air 0.0740 lb per cubic foot, radius 1.45 in, 5.125 oz): no-spin drag coefficient 0.288 today; full backspin adds 0.164; full sidespin adds 0.242.
+F. Home runs and balls that stayed in, apart, at the pull line, launch 30 to 49, 95 mph and up, with the bias of choosing by outcome taken out by simulation: home runs 5.3 ft short, balls in play 2.7 ft short. So it is in both, and larger among home runs.
+
 WHAT WE THINK IS RULED OUT
 1. Distance read at the glove on catches. A catch changes MLB's distance by +1.6 ft (error 0.5); a made-up world read at the ground gives +0.1, read 5 ft up -4.6. Hang time also ends at the ground.
 2. Home run distances on another scale: a homer reads +0.5 ft (error 0.8) against the same ball that stayed in; our made-up world gives -1.2. Not split by direction.
@@ -133,7 +142,7 @@ WHAT WE THINK IS RULED OUT
 QUESTIONS
 1. What is published on the spin axis, sidespin and backspin (rpm) of fly balls by direction AND launch angle: pulled, center, opposite? Does sidespin shrink on high pulled flies? Is the hook smaller than the slice, and what distance does each gain or lose?
 2. Does sidespin really cost more drag than the same backspin? Is drag set by total spin, by the part at right angles to the motion, or by the axis? Is our 1.472, or our whole spin-drag term, out of line once converted to usual drag and lift coefficients?
-3. Table 3 against Table 1: which single change gives pulled flies more distance with no more hang, and opposite flies less hang with no less distance? Less sidespin drag, less opposite-field backspin, a spin axis fixed in space, gyro spin, something else?
+3. Section D is the heart of it: why would drag fall steadily from the opposite line to the pull line, and lift drop by a fifth at the opposite line only, for both batting sides? Which physical difference between a sliced opposite-field fly and a hooked pulled fly gives that: the spin axis's tilt, less backspin the opposite way, spin along the path (gyro) on sliced balls, a spin axis fixed in space, something else? Is it published that pulled flies carry farther than opposite-field flies at the same exit speed and launch, and by how many feet?
 4. How do drag and lift coefficients depend on speed and spin below 70 mph? Is there a drag crisis for a real baseball, at what speeds, and does a power near 0.28 fit it? How fast does batted-ball spin decay?
 5. Is hit_distance_sc measured to the landing point, or projected, and when (catches, balls off walls, home runs)? Could the projection differ by direction, launch or park? High hard pulled flies are often home runs: could that alone make 5 ft?
 6. Could wind, temperature, altitude, park choice or fences imitate this pattern for both batting sides? How many feet, by direction?

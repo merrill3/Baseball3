@@ -1,0 +1,7 @@
+aim off at k 1.2, largest, degrees 0.075
+rows 106 today: rms 1.15
+0 {'m': 0.997, 'bdrag': 0.712, 'at': 13.167, 'k': 0.856, 'by': 0.013, 'c': -0.904, 'drag': 0.94, 'lift': 0.984, 'powD': 0.193} rms 0.731
+1 {'m': 0.847, 'bdrag': 0.757, 'at': 13.652, 'k': 1.007, 'by': 0.035, 'c': -0.719, 'drag': 0.913, 'lift': 0.994, 'powD': 0.211} rms 0.601
+2 {'m': 0.842, 'bdrag': 0.719, 'at': 13.866, 'k': 1.083, 'by': 0.045, 'c': -0.539, 'drag': 0.924, 'lift': 1.001, 'powD': 0.223} rms 0.577
+3 {'m': 0.859, 'bdrag': 0.717, 'at': 13.774, 'k': 1.048, 'by': 0.041, 'c': -0.598, 'drag': 0.923, 'lift': 0.997, 'powD': 0.225} rms 0.576
+at an edge: [] | pairs that trade: [('c', 'by', 0.81), ('drag', 'bdrag', -0.81), ('powD', 'bdrag', -0.8), ('k', 'm', -0.78), ('lift', 'k', 0.64), ('by', 'at', 0.64)] | center of the fall -14.7

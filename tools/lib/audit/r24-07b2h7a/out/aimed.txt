@@ -1,0 +1,6 @@
+today: new aim less fly.js, feet max 2.299 mean -0.0299; off target, max, new 0.084 old 1.481
+k 1.2: off target, 9 in 10 inside: old 4.28, new 0.011 degrees
+
+real	1m41.763s
+user	6m3.662s
+sys	0m0.977s
