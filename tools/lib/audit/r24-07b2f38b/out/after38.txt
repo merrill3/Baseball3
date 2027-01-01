@@ -1,0 +1,27 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t12b 51.2 | 21.8; t13 51.2 | 21.8; rows in play that are fouls: 0
+feed errors of 100 balls had, all states, first: MLB 0.51 (0.05) | t13 0.32 (0.04): -0.19, -2.9 errors
+feed errors of 100 balls had, all states, second: MLB 0.53 (0.04) | t13 0.52 (0.04): -0.02, -0.3 errors
+feed errors of 100 balls had, all states, third: MLB 0.54 (0.04) | t13 0.38 (0.03): -0.16, -3.0 errors
+feed errors of 100 balls had, all states, short: MLB 0.60 (0.04) | t13 0.49 (0.03): -0.11, -2.0 errors
+feed errors of 100 balls had, all states, the four: MLB 0.55 (0.02) | t13 0.44 (0.02): -0.11, -3.8 errors
+feed errors of 100 balls had, all states, pitcher: MLB 0.67 (0.08) | t13 0.50 (0.06): -0.17, -1.7 errors
+feed errors of 100 balls had, first only, first: MLB 0.28 (0.04) | t13 0.21 (0.03): -0.07, -1.4 errors
+feed errors of 100 balls had, first only, second: MLB 0.35 (0.03) | t13 0.34 (0.03): -0.01, -0.3 errors
+feed errors of 100 balls had, first only, third: MLB 0.30 (0.03) | t13 0.29 (0.03): -0.01, -0.2 errors
+feed errors of 100 balls had, first only, short: MLB 0.33 (0.03) | t13 0.34 (0.03): +0.01, 0.2 errors
+feed errors of 100 balls had, first only, the four: MLB 0.32 (0.02) | t13 0.31 (0.01): -0.01, -0.5 errors
+feed errors of 100 balls had, first only, pitcher: MLB 0.37 (0.06) | t13 0.40 (0.05): +0.03, 0.4 errors
+feed errors of 100 balls had, other men on, first: MLB 0.23 (0.04) | t13 0.11 (0.02): -0.12, -2.9 errors
+feed errors of 100 balls had, other men on, second: MLB 0.19 (0.02) | t13 0.18 (0.02): -0.00, -0.1 errors
+feed errors of 100 balls had, other men on, third: MLB 0.24 (0.03) | t13 0.08 (0.02): -0.16, -4.8 errors
+feed errors of 100 balls had, other men on, short: MLB 0.27 (0.03) | t13 0.15 (0.02): -0.12, -3.5 errors
+feed errors of 100 balls had, other men on, the four: MLB 0.23 (0.01) | t13 0.14 (0.01): -0.09, -5.4 errors
+feed errors of 100 balls had, other men on, pitcher: MLB 0.30 (0.05) | t13 0.11 (0.03): -0.19, -3.2 errors
+the four, first only: failures 501, flat 457, of those with an error 93.2; races lost 44
+the four code MLB 2.17 (0.04) | t12b 2.11 (0.04) t13 2.05 (0.04)
+the four A MLB 3.33 (0.05) | t12b 2.27 (0.04) t13 2.66 (0.04)
+the four B MLB 2.85 (0.05) | t12b 2.27 (0.04) t13 2.66 (0.04)
+men 1, 3 to 6 code MLB 2.16 (0.04) | t12b 2.05 (0.04) t13 2.00 (0.04)
+men 1, 3 to 6 A MLB 3.39 (0.05) | t12b 2.20 (0.04) t13 2.59 (0.04)
+men 1, 3 to 6 B MLB 2.84 (0.05) | t12b 2.20 (0.04) t13 2.59 (0.04)
+feed errors a game 0.072; a base more 0.021; batter to second 0.007; (low balls; games incl. high parks)

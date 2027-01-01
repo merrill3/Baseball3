@@ -41559,3 +41559,93 @@ How often ours doubles a runner off on a catch; why MLB's relay after his throw 
 - **On paper:** a bar near .83 s (now .45) puts the level right, but no one bar fits by feet or by speed; the bar and the new play without the relay give about 42 double plays of 100, worse than today's 39.2; all three together give MLB's sum (33.9).
 - **Told and got (mine):** 1 wrong (the counts differ by caught balls, and a reader was at fault). 2 right (about three in four within 15 ft). 3 wrong (ours does hold the runner). **One of three.**
 - **Ruled.** (1) **First base's build is step 7b2f40 (report 709), after 707b lands:** the missing play (step on first, then a throw to second and a tag), his choice among the three plays, the relay after his throw. Brief `docs/overhaul/r24/07b2f40-first-base-plays.md`. *A fielding play MLB makes and ours can't: Claude's default within "match MLB for rules and realism" (the owner, Dec 29).* (2) **Beside the build now, measuring only, step 7b2f41 (report 710): runners doubled off on a caught ball, by man, and every double-play row counted the same way on both sides.** Brief `docs/overhaul/r24/07b2f41-doubled-off.md`. (3) Then who has the ball; the relay and the flip near the bag; the pass rule; seeds 687 to 690.
+
+### 707b. Step 7b2f38b: the feed to second that gets nobody is an error (part `t13` on a scratch copy; no verdict). **The feed's errors now come as often as MLB's where the count is clean (first only: .31 of 100 balls the four had, MLB .32), and the runner ends on third as often (22.8 of 100 failures, MLB 25.8). No row that had to stay still moved. But errors by man don't match: counting only the kinds ours can make, none of the four is within two errors (second too many; first, third and short too few). Most of that was there before this part** (Jan 1, 2027; `claude/r24-07b2f38b`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; 687 to 690 and 561 to 566 not played; one round; `tools/lib/audit/r24-07b2f38b/`, told first in `plan.md`)
+
+*MLB 2024 to 2026, low balls (launch under 10). One error in brackets. \* past two errors from MLB. Proof, balls in play a game: MLB 51.3, `t12b` 51.2, its null 51.1, `t13` 51.2, no fouls; low ones 21.9, 21.8, 21.8, 21.8.*
+
+**Needs the architect's eye**
+1. **The errors by man were not at MLB's on the base.** By the code alone, raw counts, `t12b` has second 1.61 for MLB's 1.27\* and the pitcher 1.51 for 1.99\*; in `t13`, third and short are also low (2.73 for 3.17\*, 2.18 for 2.40\*), first just inside. The reweighted count in 706's reader says much the same (second 3.4 of 1,000 for 2.6\*, third 4.6 for 5.8\*, first 1.7 for 2.2\*; short holds, 5.0 for 5.2). So 707a's "pinned and stays so" doesn't hold by man on this base. I didn't look for the cause.
+2. **Failed feeds to third and home aren't built.** With other men on, the four's feed errors are .14 of 100 balls for MLB's .23\*. MLB's count there takes any base ahead; the lever acts at second only. That difference is the likely cause, not a proven one.
+
+#### The measure: errors charged, of 100 low balls he had
+| | MLB, all the words' errors (years) | MLB, kinds ours makes (years) | `t12b` | null | `t13` (seasons) |
+|---|---|---|---|---|---|
+| first | 2.67 (2.98 2.41 2.62) | 2.39 (2.63 2.23 2.31) | 1.52 | 1.44 | **1.82**\*\* (2.04 1.57 1.79 1.86) |
+| second | 2.37 (2.42 2.44 2.25) | 2.00 (2.05 2.08 1.88) | 1.89 | 1.95 | **2.49** \*on the second count only (2.45 2.48 2.65 2.40) |
+| third | 4.37 (4.38 4.20 4.54) | 3.74 (3.73 3.56 3.94) | 2.93 | 2.90 | **3.13**\*\* (3.19 3.33 3.08 2.93) |
+| short | 3.76 (3.92 3.47 3.89) | 3.18 (3.26 2.96 3.33) | 2.50 | 2.59 | **2.88**\*\* (3.00 2.99 2.68 2.84) |
+| the four | 3.33 (.05) | 2.85 (.05) | 2.27 | | **2.66**\*\* (.04) |
+| pitcher | 3.98 (3.68 4.27 3.99) | 2.74 (2.57 2.80 2.87) | 1.51 | 1.52 | **1.93**\*\* (2.21 2.02 1.77 1.74) |
+
+*(\*\* past two errors on both counts. The errors of `t13`'s five rows run .08 to .12, MLB's .08 to .20.)*
+
+**By kind** (MLB, then `t13`; `t12b` has no feed error):
+| | the code's | the feed's, every state | the feed's, first only | after the out at second |
+|---|---|---|---|---|
+| first | 1.79, 1.49 | .51, .32\* | .28, .21 | .08, .00 |
+| second | 1.27, 1.67\* | .53, .52 | .35, .34 | .20, .31 |
+| third | 3.17, 2.73\* | .54, .38\* | .30, .29 | .03, .03 |
+| short | 2.40, 2.18\* | .60, .49 | .33, .34 | .18, .21 |
+| pitcher | 1.99, 1.43\* | .67, .50 | .37, .40 | .08, .00 |
+
+**The failed feed, first only, under two outs** (of 100):
+| | the four: MLB, `t13` | the pitcher: MLB, `t13` |
+|---|---|---|
+| failures of those gone | 4.0, 4.1 | 9.3, 9.4 |
+| with an error, of failures | 92.2, 85.0\* | 89.4, 83.3 |
+| runner on third or home, of failures | 25.8 (2.2), 22.8 (1.9) | 44.7 (7.4), 42.3 (11.2) |
+| batter on second, of those | 32, 29 | 19, 30 (33 plays) |
+
+- These rows are nearly fixed by the settings, so they check the build more than they test it. The 85.0 is the limit told in `plan.md`: 44 of ours' 501 failures are races lost, which carry no error; of the other 457, 93.2 have one.
+
+**First and third, nobody out** (of 100 low balls to the four, first only, nobody out): **MLB 1.15 (.20; years .76 1.38 1.30), `t12b` .01\*, `t13` .48 (.09)\*.** By a failed feed .45 for MLB's .55: right. By a hit .03 for .51\*: on an infielder's hit our runner from first almost never reaches third. That is the rest of the gap, and not this part's.
+
+#### Not to move: nothing did
+- **Out at second of 100 gone** (MLB, `t12b`, `t13`): first 94.3, 95.0, 94.6; second 96.4, 95.6, 96.1; third 95.5, 95.1, 95.7; short 96.4, 96.4, 96.2; pitcher 89.9, 88.9, 90.6. By feet (under 30, to 60, to 90, past) 96.8, 95.8, 95.3, 94.7 for 96.8, 96.2, 95.0, 95.7. By the runner's third, slow to fast, 96.1, 95.9, 95.7 for 96.1, 96.2, 95.4. All inside two errors of MLB.
+- **Went, `t12b` to `t13`:** first 74.2 to 73.5 (MLB 65.2\*), second 78.6 to 77.9 (76.2), third 69.4 to 71.7 (71.8), short 82.4 to 82.7 (82.8), pitcher 49.2 to 49.7 (44.7\*). **Double plays:** the four 47.2 to 46.3 (44.8\*), all of it first base (39.0 for 33.9\*). Himself near the bag and the pitcher's relay: not moved. Infield hits 63.5 to 63.1 of 1,000 (61.3\*). Every starred miss was there before.
+- **One read-only row outside the list passed the "moved" rule:** short's relay when he touches second himself, 71.8 to 65.4 of 100 turned (MLB 83.4; the null 4.2 lower too). The lever can't reach a carried ball, so I take it as luck among some seventy rows. It is a large standing miss either way.
+
+**Read only, a game:** errors by the box score, both clubs, `t12b` .815, null .831, **`t13` .899**; MLB's scorers about 1.0 to 1.06. Runs a team-game 4.351, 4.350, **4.339**: inside the noise. About .02 feeds a game give a base more, so on paper the part is worth well under .01 runs.
+
+#### Settings, and what they trade against
+| Setting | Value (the four; the pitcher) | Acts in | Trades against |
+|---|---|---|---|
+| with an error | .922; .894 | a fed ball's flat failure at second | races lost, which carry none |
+| the bag's share | .121; .095 | the same | the man who had it: errors by man |
+| a base more | .280; .500 | every runner | runs; first and third |
+| batter to second | .323; .190 | the same | first and third |
+| wild feed | folded in | where the flat failure acts | `fail` |
+| `fail`, `failP` | .0448 to .0418; .0930 to .0933 | as before | the wild feed (.46 and .57 of 100 gone), races lost |
+
+**What cancels**
+- **Second base on the count with everything in (2.49 for 2.37) is right only by cancelling:** too many errors by the code (+.40) against errors on hits and "other" that ours can't make (-.37).
+- The four together hide second too high against first, third and short too low.
+- At second base, relay errors are .31 for .20; folding in the wild feed did not touch that.
+
+**Told and got**
+| Line | Got |
+|---|---|
+| The architect 1, all the words' errors: all four within two errors (1 in 2) | **No.** Second only, by cancelling |
+| The architect 1, kinds ours can make | **No.** None of the four |
+| The architect 2: nothing in item 2 moves (4 in 5) | **Yes** |
+| The architect 3: runs up by under .02 (7 in 10) | **Yes** (-.012 played, inside the noise) |
+| Mine 1: second, third and short low on the full count (3 in 4) | **No:** second is inside |
+| Mine 2: all four inside on the second count (3 in 5) | **No:** I took the base's levels as matched |
+| Mine 3: nothing moves (3 in 5) | **Yes**, on item 2's rows |
+| Mine 4: runs under +.01 on paper (9 in 10) | **Yes**, by a rough sum |
+| Mine 5: first and third comes inside (1 in 2) | **No:** the failed feed's part does, the hits' part is missing |
+| Mine 6: one round is enough (4 in 5) | **Yes** |
+
+**Chosen after rows were seen:** `after38.py` (the feed's errors by state, the races lost, the four together) and the two explanations that rest on it. No setting. The rest stood in `plan.md` before any row was read; `fail` and `failP` came from its arithmetic.
+
+**Checksums** (c38, `gametest.js 1000 7`, all checks passed): levers off `7aa3cff8`, `t11` `56ff8118`, `t12b` `3cf0d972`; **`t13` `07d2c0cf`**. The copy's `gamecheck.js` takes a fielder's choice with an error and no out; the port needs it too.
+
+### 707c. Ruling on 707b (the failed play to second is an error): **accepted as a part; `t13` (`07d2c0cf`, replayed by me) is the ground ball's base. Failed plays to second 4.1 of 100 gone for MLB's 4.0 (the pitcher 9.4 for 9.3); the runner reaches third or home after one 22.8 of 100 for 25.8 (the pitcher 42.3 for 44.7); the feed's errors .31 of 100 balls the four had for .32. Nothing guarded moved. But the errors by man are NOT at MLB's, and most of that was there before this part** (the architect, Jan 1, 2027)
+- **Merged** by squash; `state.md` joined keeping both sides; marker search clean (printed under its own label); 707b present once; nothing under `js/`, `tools/tests` or the five docs. **Replayed by me** on `/root/w/c38` (c37, then `r24-07b2f38b/copy38.sh`): `t13` `07d2c0cf`, all checks passed (with the play checker's line changed on the copy: for the port).
+- **The settings:** MLB's shares set directly (707's table); `fail` .0418, `failP` .0933 with the code's own wild feed folded in.
+- **Told and got (mine):** 1 wrong on both counts (errors of 100 balls had, `t13`, MLB with all the words' errors, MLB with only the kinds ours makes: first 1.82, 2.67, 2.39; second 2.49, 2.37, 2.00; third 3.13, 4.37, 3.74; short 2.88, 3.76, 3.18). 2 right (no guarded row moved). 3 right (runs 4.339 for 4.351, noise). **Two of three.**
+- 🚩 **The errors by man, event column only, are off on the base itself:** second 1.61 of 100 for MLB's 1.27 (too many), the pitcher 1.51 for 1.99, third 2.73 for 3.17, short 2.18 for 2.40 (too few). 695 pinned them on `t6`; the parts since (who goes where, the flip, the carrier) changed which balls each man plays, and 707a's "stay so" (mine) was said without a read. **What cancels:** second's total with everything in (2.49 for 2.37) is right by too many of his own against kinds ours can't make. **Goes to one small step before the pass rule: each man's error share pinned again on his own rows** (a level made right by hand while its cause is upstream would be a fit; so it is done last, after who has the ball).
+- **Not built, recorded:** a failed feed to third or home (with other men on, the four's feed errors are .14 of 100 balls for .23): with the states that have a second man on. First and third with nobody out after a ground ball: .48 of 100 for MLB's 1.15 (was .01); the feed's part fits (.45 for .55), the rest is errors on hits, which ours can't make.
+- **Errors a game (read only):** .815 to .899; MLB about 1.0 to 1.06. DESIGN.md's error target stays flagged for the owner.
+- **Ruled.** (1) **`t13` is the base.** (2) **Next build now: step 7b2f40 (report 709), first base's three plays,** on `t13`. (3) Then who has the ball; the relay and the flip near the bag; the errors by man pinned again; the pass rule; seeds 687 to 690.

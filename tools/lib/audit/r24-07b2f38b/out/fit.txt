@@ -1,0 +1,3 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t12b 51.2 | 21.8; t12bn 51.1 | 21.8; rows in play that are fouls: 0
+the four: gone 24019, out 95.68 of 100, carried outs 2522, fed outs 20459, failures 974, races lost 64, wild feeds 110 (0.46 of 100 gone); BALL.two.fail 0.0448 -> 0.0418
+pitcher: gone 1587, out 90.23 of 100, carried outs 0, fed outs 1432, failures 152, races lost 3, wild feeds 9 (0.57 of 100 gone); BALL.two.failP 0.0930 -> 0.0933

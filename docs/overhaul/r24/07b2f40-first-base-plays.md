@@ -1,5 +1,5 @@
 # Step 7b2f40: first base with a man on first: step on first and throw to second; his choice; the relay after his throw (a part on a scratch copy; no verdict)
-**NOT dispatched until step 7b2f38b (report 707b) is ruled: its base is named in the session's prompt.**
+**Base: arm `t13` (`07d2c0cf`; `state.md` 707c), on the copy made by `tools/lib/audit/r24-07b2f38b/copy38.sh` after the chain in `tools/lib/audit/r24-07b2f37/HANDOFF.md`. Your branch: `claude/r24-07b2f40`. Checksums that must come back with your levers off: `7aa3cff8`, `3cf0d972`, `07d2c0cf`.**
 **Read first, and only these:** `CLAUDE.md`; this brief; `state.md` 708 and 708a, 707a, 706c, 700 (the bar's form for the four); `tools/lib/audit/r24-07b2f39/` (HANDOFF, `plan.md`, the paper replay and readers); in the copy's `js/core/ball.js`, whole: in `groundBall`, the first baseman's choice (`BALL.two.pick.at`, `askAt`), a play that starts at first, the feed to second, the relay to first and who covers it (`cover`), a tag play on a runner. Report as `state.md` section **709**. Nothing in `js/` or `tools/tests`. **Spent seasons 631 to 634 only; seeds 687 to 690 and 561 to 566 are NOT played. At most two rounds.**
 
 ## What is known (MLB 2024 to 2026; first only, under two outs, balls caught in the air out of both sides)
