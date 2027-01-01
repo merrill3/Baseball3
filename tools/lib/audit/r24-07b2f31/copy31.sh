@@ -1,7 +1,7 @@
 #!/bin/sh
 # 7b2f31 (700): a new scratch copy after ../r24-07b2f30/copy30.sh. Two levers, both off when left out (not a draw more).   sh copy31.sh /root/w/c30 /root/w/c31
 # BALL.two.bar = { at, feet?, away?, sd? }: seconds second, third and short ask for a force at second, in place of .12: at + feet x the throw's feet / 10 + away x his speed away from second (ft/s, never under 0) + sd x one normal draw (none when sd is left out).
-# BALL.two.fail: the chance a play to second by first, second, third or short gets no out there, under two outs, after the race says out (one draw). No relay; the batter reaches on a fielder's choice with no out (play.noOut lets game.js take it), not a hit.
+# BALL.two.fail: the chance a play to second by first, second, third or short gets no out there, under two outs, on a fed ball only (not one he carries to the bag himself), after the race says out (one draw). No relay; the batter reaches on a fielder's choice with no out (play.noOut lets game.js take it), not a hit.
 # S31 shows a recorder the race at second for every ball with a man on first (copy27.sh's 20), then his feet run, his speed away from second, and after the play: the base chosen, its margin, the flat failure. Draws nothing.
 case "$(realpath -m $2)" in /root/w/*) ;; *) echo "scratch copies only"; exit 1;; esac
 set -e; rm -rf $2; cp -r $1 $2; python3 - $2/js/core/ball.js $2/js/core/game.js <<'P'
@@ -31,7 +31,7 @@ edit(sys.argv[1],[
 """),
 ("    const firstOut = !safeBy(g, -choice.margin);\n",
 """    let firstOut = !safeBy(g, -choice.margin);
-    const noOut = !!(firstOut && W.fail && !twoOut && choice.b === 2 && choice.force && (F31 || fd.pos === '1B') && g.rng.chance(W.fail)); // nothing came of it at the bag
+    const noOut = !!(firstOut && W.fail && !twoOut && choice.b === 2 && choice.force && (F31 || fd.pos === '1B') && !carries(2) && g.rng.chance(W.fail)); // nothing came of it at the bag
     if (noOut) firstOut = false;
     if (B3.S31) B3.S31.push(choice.b, choice.margin, noOut ? 1 : 0);
 """),

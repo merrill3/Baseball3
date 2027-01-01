@@ -30,3 +30,8 @@ Off MLB: past two errors. MOVED: past two errors from `t7b` and past the null sh
 5. At 90 mph up third ends lowest against MLB of the three, by 5 of 100 or more: 3 in 5.
 6. Out at first only under 75 mph rises from about 21 to 26 or more of 100 (MLB 30.0): 3 in 5.
 7. "Nobody out" ends further over MLB, as the failures add about 2.5 of 100: 7 in 10.
+
+## Settled with the architect before any season was read (his answer, Jan 1, 2027)
+1. The flat failure is scored `'FC'` with no out, scratch copy only. The race's own losses stay singles; I give their count.
+2. **Only on a fed ball, not one he carries to the bag himself** (mine was every play). His count of MLB, nobody out of 100 gone by feet from second: 0 to 20 ft 1.6 (.5), 20 to 40 3.5 (.4), 40 to 70 4.4 (.3), 70 up 4.5 (.4). Still one number, pinned by 96.0 of all that went; those four rows are an unfitted test. My told line 3 was written for every play; fed balls alone need a little more, so I keep it as written and score it so.
+3. The bar for a force at second only; other states read, not fitted. His speed at pick-up is worked out, not kept by the code.
