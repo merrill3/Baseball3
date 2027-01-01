@@ -1,0 +1,40 @@
+rows judged: A 18 B 5 C 16 D 13 E 6 F 13
+pairs of rows correlated past .3: 64 of 2485; largest off the diagonal 0.77
+share of right models passing: no more than k past two and none past three, k = 0 1 2 ..
+ way 1 errors known | rows past two of 100: 4.6, past three 0.27
+   A (18) 44.7 78.0 91.1 94.5 95.2 95.3 95.3 | none past three alone 95.3, past 3.5 99.2, past 4 99.9
+   B ( 5) 79.3 97.0 98.6 98.7 98.7 98.7 98.7 | none past three alone 98.7, past 3.5 99.8, past 4 100.0
+   C (16) 51.7 81.1 92.0 95.1 95.7 95.9 95.9 | none past three alone 95.9, past 3.5 99.3, past 4 99.9
+   D (13) 60.0 85.3 93.6 96.1 96.7 96.8 96.8 | none past three alone 96.8, past 3.5 99.5, past 4 99.9
+   E ( 6) 78.2 94.5 98.0 98.5 98.5 98.5 98.5 | none past three alone 98.5, past 3.5 99.7, past 4 100.0
+   F (13) 54.7 86.4 95.0 96.5 96.6 96.6 96.6 | none past three alone 96.6, past 3.5 99.4, past 4 99.9
+   all (71) 5.5 19.3 37.6 54.6 67.4 75.5 79.8 81.9 82.9 83.2 | none past three alone 83.5, past 3.5 97.0, past 4 99.6
+ way 2 as the rule is used | rows past two of 100: 4.7, past three 0.55
+   A (18) 38.3 70.7 83.3 86.6 87.3 87.3 87.4 | none past three alone 87.4, past 3.5 94.7, past 4 97.8
+   B ( 5) 76.8 95.0 96.7 96.8 96.8 96.8 96.8 | none past three alone 96.8, past 3.5 98.9, past 4 99.6
+   C (16) 52.7 82.4 91.5 93.6 94.0 94.0 94.0 | none past three alone 94.0, past 3.5 98.3, past 4 99.6
+   D (13) 55.3 82.8 90.5 92.3 92.6 92.6 92.6 | none past three alone 92.6, past 3.5 97.3, past 4 99.0
+   E ( 6) 77.8 94.9 97.3 97.5 97.5 97.5 97.5 | none past three alone 97.5, past 3.5 99.2, past 4 99.7
+   F (13) 55.9 85.7 93.0 94.1 94.2 94.2 94.2 | none past three alone 94.2, past 3.5 98.1, past 4 99.4
+   all (71) 4.0 15.3 31.0 45.7 56.3 62.6 65.7 67.0 67.6 67.8 | none past three alone 67.8, past 3.5 87.3, past 4 95.2
+ way 3 independent | rows past two of 100: 4.6, past three 0.27
+   A (18) 42.9 78.0 91.4 94.6 95.2 95.3 95.3 | none past three alone 95.3, past 3.5 99.2, past 4 99.9
+   B ( 5) 79.4 97.0 98.6 98.7 98.7 98.7 98.7 | none past three alone 98.7, past 3.5 99.8, past 4 100.0
+   C (16) 47.3 81.3 92.8 95.3 95.6 95.6 95.6 | none past three alone 95.6, past 3.5 99.2, past 4 99.9
+   D (13) 54.8 86.5 95.1 96.4 96.6 96.6 96.6 | none past three alone 96.6, past 3.5 99.4, past 4 99.9
+   E ( 6) 75.5 95.9 98.2 98.4 98.4 98.4 98.4 | none past three alone 98.4, past 3.5 99.7, past 4 100.0
+   F (13) 54.7 86.6 95.1 96.5 96.7 96.7 96.7 | none past three alone 96.7, past 3.5 99.5, past 4 99.9
+   all (71) 3.6 15.2 33.6 52.6 67.0 75.6 79.9 81.7 82.3 82.5 | none past three alone 82.6, past 3.5 96.7, past 4 99.5
+k D 0 F 0: way 1 32.1, way 2 29.3
+k D 0 F 1: way 1 51.6, way 2 46.5
+k D 0 F 2: way 1 57.1, way 2 51.2
+k D 1 F 0: way 1 46.0, way 2 45.6
+k D 1 F 1: way 1 74.1, way 2 72.5
+k D 1 F 2: way 1 82.1, way 2 79.7
+k D 2 F 0: way 1 50.7, way 2 50.8
+k D 2 F 1: way 1 81.9, way 2 80.7
+k D 2 F 2: way 1 90.7, way 2 88.7
+k D 3 F 0: way 1 52.4, way 2 52.0
+k D 3 F 1: way 1 84.5, way 2 82.7
+k D 3 F 2: way 1 93.6, way 2 90.9 *
+the pair: (3, 2, np.float64(93.623), np.float64(90.93299999999999))

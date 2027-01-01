@@ -1,0 +1,13 @@
+# 7b2f50: the ground ball's judged play. Written and pushed before any of seeds 687 to 690 was played
+**The rule is `state.md` 720b and the brief; nothing here changes it.**
+1. **Checksums** (c49, `rec48.js`: rec40's recorders and the batter's speed; 1,000 games, seed 7, all checks passed): levers off `7aa3cff8`, `t16f` `d367397a`, `t14` `6b9d2de7`; 17 recorder files each.
+2. **Proof on the spent seasons (631 to 634), on the NEW copy:** 717's 75 rows come back to the last printed figure, 75 of 75, for MLB, today's game and `t14` (`out/same.txt`). Balls in play a game: MLB 51.3, today 51.9, `t14` 51.4, `t16f` 51.3.
+3. **The k pair: D 3, F 2** (71 judged rows: A 18, B 5, C 16, D 13, E 6, F 13). It is the only pair that reaches 90 both ways. `t16f`'s own spent seasons: 93.6 and 90.9 of 100; `t14`'s: 93.6 and 91.0. Next best, D 2 F 2: 90.7 and 88.7. All twelve pairs in `out/sim-*.txt`.
+4. **Squares: five judged rows read a place on them,** A's five strips by direction (`lib24.py`'s `g`); no other of the 75 does (men are the ball's holder, the rest speed, launch, sprint and results). MLB's places already sit on 720's squares (x = 15n, z = 15n + .5: every tracked one checked), so its numbers don't move and "MLB unchanged" holds. OUR places go on the same squares by `lib52.py`'s own lines and seed. On spent seasons no strip moves by more than .7 of 1,000. The verdict is on the mended squares; the old ones are printed in the report.
+5. **F, fumble or wild throw:** 7b2f48's reader can tell them in the arm (1,115 throws to 7b2f49's 1,120 on spent seasons), so it is used for both games, as 717 did.
+6. **Arms' names:** `J0` levers off, `J0n` its null copy, `J1` is `t16f` (levers equal), `J1n` its null copy. New names, so no cache of a spent season can be read for a new one. `play50.sh` refuses a season already played.
+7. **The verdict's script is `read50.py`, as pushed with this plan.** Spread: 717's 35 splits over the judged rows, the larger of the two arms', never under 717's (A 9.1, B 23.3, C 5.0, D 5.3, E 2.5, F 2.6; 717's were taken with the read-only rows in).
+
+## My own lines, told beforehand (I have seen `t16f` on the spent seasons through this reader)
+1. Outcome (ii): 3 in 4; (iii): 1 in 4; (i) under 1 in 50. 2. If (iii), the group is B (its floor asks for 46.6 nearer): 4 in 5. 3. A has 4 or more judged rows past two and at least one past four: 9 in 10. 4. B's short is past two, too many hits: 9 in 10. 5. F within its k: 1 in 4. 6. D within its k: 2 in 3; E: 9 in 10.
+7. C misses (more than 3, or one past four): 2 in 3. *(`t16f` on the spent seasons, seen: judged rows past two A 4, B 4, C 4, D 3, E 0, F 4; past four A 4, C 1; group numbers 7.6, 6.9, 3.5, 2.6, 1.3, 3.3 for today's 58.9, 98.9, 65.9, 57.7, 21.6, 43.6.)*
