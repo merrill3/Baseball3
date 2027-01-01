@@ -1,0 +1,10 @@
+words, catches in the whole table (all launches, all fielders; 31881): foul territory 2601 | any 2601 | softly 252 sharply 2809
+low catches with a listed word: 1 of 2014
+state 1, all        word 0.0 (0) 0.0 of 1 THIN | none 31.1 (27 31 35) 2.3 of 937 | gap -31.1 (2.3) PAST TWO || softly 0.0 (0 0 0) 0.0 of 6 THIN | neither 34.7 (31 34 40) 2.6 of 839 | sharply 0.0 (0 0 0) 0.0 of 93 | softly less sharply +0.0 (0.0)
+state 1, under .8 s word - of 0 | none 65.1 (42 77 73) 11.0 of 63 | gap - || softly - of 0 | neither 68.3 (42 81 80) 12.8 of 60 | sharply 0.0 (0 0) 0.0 of 3 THIN | softly less sharply -
+state 1, .8 to 1.2  word - of 0 | none 45.1 (42 48 47) 2.7 of 328 | gap - || softly - of 0 | neither 53.6 (50 55 57) 3.0 of 276 | sharply 0.0 (0 0 0) 0.0 of 52 | softly less sharply -
+state 1, 1.2 up     word 0.0 (0) 0.0 of 1 THIN | none 18.7 (17 15 24) 2.8 of 546 | gap -18.7 (2.8) PAST TWO || softly 0.0 (0 0 0) 0.0 of 6 THIN | neither 20.3 (18 17 26) 2.9 of 503 | sharply 0.0 (0 0 0) 0.0 of 38 | softly less sharply +0.0 (0.0)
+state 2, all        word - of 0 | none 16.7 (11 19 20) 3.0 of 366 | gap - || softly 0.0 (0 0 0) 0.0 of 4 THIN | neither 19.4 (14 22 22) 2.9 of 315 | sharply 0.0 (0 0 0) 0.0 of 47 | softly less sharply +0.0 (0.0)
+state 2, under .8 s word - of 0 | none 17.6 (0 50 0) 16.7 of 17 THIN | gap - || softly - of 0 | neither 21.4 (0 60 0) 20.0 of 14 THIN | sharply 0.0 (0 0 0) 0.0 of 3 THIN | softly less sharply -
+state 2, .8 to 1.2  word - of 0 | none 17.5 (14 15 24) 3.7 of 103 | gap - || softly 0.0 (0) 0.0 of 1 THIN | neither 23.1 (18 23 29) 4.8 of 78 | sharply 0.0 (0 0 0) 0.0 of 24 THIN | softly less sharply +0.0 (0.0)
+state 2, 1.2 up     word - of 0 | none 16.3 (10 19 20) 3.1 of 246 | gap - || softly 0.0 (0 0) 0.0 of 3 THIN | neither 17.9 (13 19 22) 2.7 of 223 | sharply 0.0 (0 0 0) 0.0 of 20 THIN | softly less sharply +0.0 (0.0)
