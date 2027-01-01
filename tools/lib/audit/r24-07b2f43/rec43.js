@@ -2,7 +2,7 @@
 // OUT.g, for those under -10: for each kept share K, catcher's start CS, yield YS: who would have it (-1 nobody), feet from home, when, margin. OUT.n: games, balls in play. Asks the game's own flight and infieldStop; draws nothing (a dive's draw is its even chance).
 const fs = require('fs'), PO = ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF'], CODE = ['x', 'GO', 'FO', 'LO', 'PO', 'DP', 'FC', 'E', '1B', '2B', '3B', 'HR'], K = [1, 0.85, 0.7, 0.55, 0.4], CS = [0, 0.1, 0.2, 0.3, 0.4], YS = [-0.6, -0.3, 0, 0.3, 0.6];
 module.exports = function (B3) {
-  if (!process.env.OUT || B3.rec43) return; B3.rec43 = 1; const A = [], W = [], seen = new WeakSet(); let games = 0, bip = 0, was = B3.ball.inPlay;
+  require('../r24arch/tweak.js')(B3); if (!process.env.OUT || B3.rec43) return; B3.rec43 = 1; const A = [], W = [], seen = new WeakSet(); let games = 0, bip = 0, was = B3.ball.inPlay;
   const high = new Set(B3.teams.list.filter((t) => t.city === 'Montreal' || t.park.elevation > 5000).map((t) => t.park));
   B3.ball.inPlay = function (g, c, st) {
     const G = { bases: g.bases.slice(), outs: g.outs, rng: { chance: (p) => p > 0.5, next: () => 0.5 } }, o = was(g, c, st); if (!seen.has(g)) { seen.add(g); games++; } if (o.foul) return o; bip++;
