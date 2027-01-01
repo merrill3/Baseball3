@@ -1,0 +1,13 @@
+# 7b2f53 (721): the architect's second look: the defense's extra on throws only (`rel`), the runner's side alone (`own` = read less his reach) pinned by outs by the fielder's own foot. Run by part2.py second.
+proof46(A); mm=low(mlb53()); m=runners(mm,['v']); m['men'],m['last']=mm.men.reindex(m.i).values,mm['last'].reindex(m.i).values; say=out('second.txt'); T=lambda *a:say(*a,top=True)
+m['foot']=m.db&((m.men==1)|((m.men>1)&(m['last']==m.who))); pp=Paper(); r0=pp.rows((0,0,0)); OB=[[sel(m,b,**k) for b,k in c] for c in PC]; OU=[[sel(r0,b,**k) for b,k in c] for c in PC]
+OF=lambda r:sel(r,1,who=(3,))|sel(r,2,who=MID); fm,fo=OF(m),OF(r0); y=m.db.values*1.; f=m.foot.values*1.; ix=(r0.i.values,r0.b.values-1)
+er=lambda v,a,b:100*np.hypot(max(bi(v[a].mean(),a.sum()),np.std([v[a&(m.y==z).values].mean() for z in (2024,2025,2026)],ddof=1)/3**.5),bi(v[a].mean(),b.sum()))
+pins=100*np.array([y[OB[0][0]].mean()]+[y[a].mean()-y[b].mean() for a,b in OB[1:]]+[f[fm].mean()]); E2=np.array([np.sqrt(sum(er(y,a,b)**2 for a,b in zip(o,u))) for o,u in zip(OB,OU)]+[er(f,fm,fo)])
+def val(x): P=pp.p(x); q=P[ix]; ft=(P*pp.foot)[ix]; return 100*np.array([q.mean()]+[q[a].mean()-q[b].mean() for a,b in OU[1:]]+[ft[fo].mean()])
+lo,hi=(-2,-1,-.5,-1.5),(2,3,4,2.5); fits=[least_squares(lambda x:(val(x)-pins)/E2,z,bounds=(lo,hi),diff_step=.01,x_scale=(.1,.1,.3,.1)) for z in ((-.5,.2,.5,.5),(0,.2,1.5,.2),(-.8,0,.1,1),(.2,.5,2.5,0))]; best=min(fits,key=lambda f:f.cost); x=best.x
+J=np.stack([(val(x+d)-val(x-d))/(2*d.sum()) for d in np.diag([.05,.05,.15,.05])],1)/E2[:,None]; C=np.linalg.pinv(J.T@J); se=np.sqrt(np.diag(C)); N=('runner side (-own)','lean','wait','rel')
+T('own-foot catches: MLB %d, ours %d; out by own foot %.1f of 100 (%.1f); pins %s, errors %s'%(fm.sum(),fo.sum(),pins[3],E2[3],np.round(pins,1),np.round(E2,1))); T('SECOND LOOK: '+'; '.join('%s %+.2f (%.2f)'%z for z in zip(N,x,se))+'; own = read less reach = %+.2f; misfit %.2f; pins then %s'%(-x[0],2*best.cost,np.round(val(x),1))); T('  the starts: '+'; '.join('%s %.2f'%(np.round(f.x,2).tolist(),2*f.cost) for f in fits)); T('  trades: runner side and rel %+.2f, lean and rel %+.2f, wait and rel %+.2f'%tuple(C[i,3]/se[i]/se[3] for i in (0,1,2)))
+P=pp.p(x); P0=P*pp.foot; r=pp.rows(x); r['ft']=P0[r.i.values,r.b.values-1]
+for n,b,k in [('first, by first',1,dict(who=(3,)))]+[('second, first %s, by %s'%(w,nm46[p]),2,dict(f=t,who=(p,))) for p in (3,4,6,5) for t,w in ((True,'taken'),(False,'empty'))]+[('first, under 10',1,dict(la=(-99,10))),('second, under 10',2,dict(la=(-99,10))),('third, not full',3,dict(f=False))]:
+    a,c=r[sel(r,b,**k)],m[sel(m,b,**k)]; T('  %-28s all %.1f for %.1f (%.1f) | own foot %.1f for %.1f'%(n,100*a.p.mean(),*sh(c)[:2],100*a.ft.mean(),100*c.foot.mean()))

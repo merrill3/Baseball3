@@ -1,0 +1,17 @@
+answers with a misfit under 1, from 64 starts (gap, lean, wait, misfit):
+   (np.float64(-1.51), np.float64(-0.77), np.float64(0.47), np.float64(0.0)) found 40 times
+   (np.float64(-1.09), np.float64(-0.15), np.float64(-1.17), np.float64(0.0)) found 18 times
+lean held, gap and wait fitted: misfit
+  lean -0.8: gap -1.53, wait 0.49, misfit 0.2, pins [ 21.5  12.3 -13.6]
+  lean -0.4: gap -1.30, wait 0.37, misfit 22.3, pins [ 19.   51.5 -10.5]
+  lean +0.0: gap -1.30, wait 1.49, misfit 60.1, pins [ 23.7  76.6 -14.6]
+  lean +0.2: gap -1.23, wait 1.49, misfit 71.4, pins [ 24.6  81.3 -12. ]
+  lean +0.4: gap -1.14, wait 1.50, misfit 84.9, pins [25.3 86.2 -8.6]
+  lean +0.6: gap -0.14, wait 0.00, misfit 90.9, pins [ 8.5 49.8 -0. ]
+the brake the code keeps for a leaning runner is worth, s: base 1 0.28, base 2 0.28, base 3 0.28; way back without it: 1.18, 1.34, 1.22
+speed, a ft/s more: paper, corner catches, first empty -2.98; paper, middle, first taken -2.03; spread of our runners' speed 1.3 ft/s
+INSIDE THE LEVEL PIN: of 100 runners, paper for MLB, and each base's share of the runners
+  base 1: 13.0 for 24.5 (1.3); share 55, 53
+  base 2: 38.0 for 20.5 (1.5); share 32, 32
+  base 3: 14.8 for 10.7 (2.0); share 13, 15
+INSIDE THE GAPS: middle, under 10, taken 49.0 for 37.9; empty 33.9 for 22.7; first empty, corner 11.2 for 5.8; middle 24.2 for 19.0

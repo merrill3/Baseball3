@@ -1,0 +1,57 @@
+pins, MLB (both sides' error): level 21.1 (1.6); forced less not, second under 10, middle men +15.2 (8.1); corner less middle, first empty -13.3 (4.2)
+runners: MLB 2757, ours 3982; ours going with the pitch, left out: 77
+  start (0.2, 0.2, 0.5) -> [-1.121 -0.256 -0.5  ] misfit 14.53
+  start (0.5, 0.2, 1.5) -> [-1.472 -0.72   3.566] misfit 5.93
+  start (0.3, 0.0, 0.1) -> [-1.122 -0.257 -0.5  ] misfit 14.53
+  start (0.6, 0.8, 2.5) -> [0.189 0.944 2.5  ] misfit 94.25
+  start (0, 0.3, 1) -> [-1.507 -0.768  0.472] misfit 0.00
+FIT: gap -1.51 s (0.06); lean -0.77 s (0.08); wait +0.47 s (0.08); misfit 0.00; the pins then [ 21.1  15.2 -13.3]
+  trades (correlation): gap and lean +0.84, gap and wait -0.58, lean and wait -0.48
+  slopes, of 100 a second, pins down, numbers across: [[-45.0, 18.0, -7.0], [-108.0, 172.0, 17.0], [-27.0, 0.0, -65.0]]
+  late that goes with read .2 .4 .6 .9: -1.31 -1.11 -0.91 -0.61
+  wait held at 0.0: the pins [ 26.8 -13.3  24.8]
+  wait held at 0.5: the pins [ 21.   15.5 -15. ]
+  wait held at 1.0: the pins [ 19.9  16.3 -23.3]
+  wait held at 1.5: the pins [ 19.8  16.3 -23.4]
+  wait held at 2.0: the pins [ 19.8  16.3 -23.4]
+  wait held at 3.0: the pins [ 19.8  16.3 -23.4]
+  wait held at 4.0: the pins [ 19.8  16.3 -23.4]
+  60 redraws of MLB's plays: 16th, middle, 84th: gap [-1.54, -1.51, -1.48]; lean [-0.83, -0.78, -0.72]; wait [0.43, 0.48, 0.52]; wait at an end of its range in 0
+PART 3, not fitted: paper for MLB
+  first, under 10                        16.5 for 32.9 (1.7), -8.1 errors, of 1115 and 757
+  first, 10 to 25                        9.2 for 15.6 (3.0), -2.1 errors, of 1056 and 706
+  second, under 10                       36.1 for 23.1 (3.0), +3.7 errors, of 678 and 433
+  second, 10 to 25                       39.6 for 18.0 (2.2), +7.2 errors, of 602 and 439
+  third, under 10                        21.1 for 15.0 (2.4), +1.8 errors, of 271 and 227
+  third, 10 to 25                        8.0 for 5.6 (1.7), +1.0 errors, of 260 and 195
+  second, first taken, by first          46.4 for 19.0 (4.4), +4.3 errors, of 114 and 79
+  second, first empty, by first          11.5 for 6.1 (3.6), +1.1 errors, of 116 and 98
+  second, first taken, by second         59.3 for 29.5 (5.1), +4.7 errors, of 164 and 122
+  second, first empty, by second         28.6 for 18.4 (3.5), +2.1 errors, of 182 and 125
+  second, first taken, by short          62.9 for 33.6 (4.3), +5.1 errors, of 166 and 119
+  second, first empty, by short          19.9 for 19.7 (3.5), +0.1 errors, of 196 and 127
+  second, first taken, by third          43.6 for 22.0 (5.4), +3.2 errors, of 141 and 59
+  second, first empty, by third          10.3 for 5.4 (2.4), +1.4 errors, of 137 and 92
+  first, .8 to 1.2 s in the air          8.5 for 36.8 (2.2), -12.1 errors, of 1086 and 492
+  first, by the first baseman            53.0 for 65.5 (3.5), -2.8 errors, of 325 and 255
+  first, by the first baseman, under 10  56.0 for 73.9 (3.2), -3.9 errors, of 231 and 184
+  third, full                            2.6 for 2.6 (2.4), -0.0 errors, of 150 and 115
+  third, not full                        19.5 for 13.7 (2.0), +2.0 errors, of 381 and 307
+  past two errors: 13 of 19
+WHO IS PAST THE FORM: the fall across seconds in the air, by state (unfitted)
+  second alone, under .8 s               68.5 for 17.6 (16.7), +2.7 errors, of 32 and 17
+  second alone, .8 to 1.2                21.6 for 17.5 (3.7), +0.9 errors, of 323 and 103
+  second alone, 1.2 up                   13.4 for 16.3 (3.1), -0.7 errors, of 199 and 246
+  third alone, under .8 s                51.8 for 33.3 (19.2), +0.7 errors, of 9 and 6
+  third alone, .8 to 1.2                 11.5 for 23.3 (6.6), -1.5 errors, of 61 and 43
+  third alone, 1.2 up                    0.0 for 15.2 (10.0), -1.5 errors, of 45 and 33
+  first alone, under .8 s                85.6 for 65.1 (11.0), +1.8 errors, of 193 and 63
+  first alone, .8 to 1.2                 12.9 for 45.1 (2.7), -10.6 errors, of 651 and 328
+  first alone, 1.2 up                    2.5 for 18.6 (2.9), -5.5 errors, of 543 and 547
+CROWDING: paper racing one runner | each alone
+  first            12.9 | 15.2
+  second, taken    55.6 | 57.3
+  second, empty    20.8 | 21.3
+  third, full      2.6 | 11.2
+  third, not full  19.5 | 20.3
+a right model has all 19 within two errors 65 times in 100; at most 2 past, 99; at most 3, 100

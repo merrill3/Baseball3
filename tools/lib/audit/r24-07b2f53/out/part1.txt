@@ -1,0 +1,70 @@
+a. MAN ON SECOND: FIRST TAKEN, EMPTY
+  four    under 5   taken 25.0 (0 50) 25.0 of 4 | empty 0.0 (0 0 0) 0.0 of 7 | gap +25.0 (25.0)
+  four    5 to 10   taken 32.4 (33 32 33) 3.5 of 176 | empty 13.8 (11 10 21) 3.5 of 203 | gap +18.6 (4.9)
+  four    10 to 17  taken 26.4 (24 35 21) 4.3 of 159 | empty 13.5 (8 18 13) 2.9 of 192 | gap +12.9 (5.2)
+  four    17 to 25  taken 10.0 (18 0 10) 5.1 of 40 | empty 12.5 (19 8 8) 5.2 of 40 | gap -2.5 (7.3)
+  four    under 10  taken 32.2 (31 32 33) 3.5 of 180 | empty 13.3 (11 10 20) 3.1 of 210 | gap +18.9 (4.7)
+  four    10 to 25  taken 23.1 (22 28 20) 3.0 of 199 | empty 13.4 (11 17 13) 2.2 of 232 | gap +9.8 (3.7)
+  four    under 25  taken 27.4 (26 30 26) 2.3 of 379 | empty 13.3 (11 14 16) 1.6 of 442 | gap +14.1 (2.8)
+  corners under 5   taken 33.3 (0 100) 50.0 of 3 | empty 0.0 (0 0 0) 0.0 of 7 | gap +33.3 (50.0)
+  corners 5 to 10   taken 24.3 (25 22 26) 5.0 of 74 | empty 5.7 (0 7 11) 3.1 of 106 | gap +18.7 (5.9)
+  corners 10 to 17  taken 18.4 (7 25 23) 5.8 of 49 | empty 7.5 (7 0 15) 4.3 of 67 | gap +10.9 (7.2)
+  corners 17 to 25  taken 0.0 (0 0 0) 0.0 of 12 | empty 0.0 (0 0 0) 0.0 of 10 | gap +0.0 (0.0)
+  corners under 10  taken 24.7 (23 25 26) 4.9 of 77 | empty 5.3 (0 7 9) 2.8 of 113 | gap +19.4 (5.6)
+  corners 10 to 25  taken 14.8 (5 19 21) 5.0 of 61 | empty 6.5 (6 0 12) 3.6 of 77 | gap +8.3 (6.2)
+  corners under 25  taken 20.3 (14 23 24) 3.4 of 138 | empty 5.8 (3 4 11) 2.4 of 190 | gap +14.5 (4.2)
+  middle  under 5   taken 0.0 (0) 0.0 of 1 | empty - of 0 | gap +0.0 (0.0)
+  middle  5 to 10   taken 38.2 (38 39 38) 4.8 of 102 | empty 22.7 (21 17 29) 4.3 of 97 | gap +15.6 (6.4)
+  middle  10 to 17  taken 30.0 (31 39 21) 5.3 of 110 | empty 16.8 (9 26 13) 5.1 of 125 | gap +13.2 (7.4)
+  middle  17 to 25  taken 14.3 (27 0 12) 7.9 of 28 | empty 16.7 (23 11 12) 6.8 of 30 | gap -2.4 (10.4)
+  middle  under 10  taken 37.9 (38 38 38) 4.8 of 103 | empty 22.7 (21 17 29) 4.3 of 97 | gap +15.2 (6.4)
+  middle  10 to 25  taken 26.8 (30 31 19) 3.9 of 138 | empty 16.8 (13 24 13) 3.5 of 155 | gap +10.0 (5.3)
+  middle  under 25  taken 31.5 (33 34 27) 3.0 of 241 | empty 19.0 (17 22 19) 2.5 of 252 | gap +12.5 (3.9)
+b. WHO MADE THE OUT (doubled-off runners)
+  named fielders on these plays: {2: 338, 1: 238, 3: 3, 4: 1}
+  the first man named is the one the row names, of 100: 100.0 of 580; no man named 0
+  second, first taken, by pitcher catches   24: out   9; own foot   0 (0.0 of 100 catches), throw   9 (37.5); taken by short 5 second 4; not read 0
+  second, first taken, by first catches   79: out  15; own foot   0 (0.0 of 100 catches), throw  15 (19.0); taken by short 13 second 2; not read 0
+  second, first taken, by second catches  122: out  36; own foot  15 (12.3 of 100 catches), throw  21 (17.2); taken by short 21; not read 0
+  second, first taken, by short catches  119: out  40; own foot  14 (11.8 of 100 catches), throw  26 (21.8); taken by second 25 first 1; not read 0
+  second, first taken, by third catches   59: out  13; own foot   0 (0.0 of 100 catches), throw  13 (22.0); taken by second 12 short 1; not read 0
+  second, first empty, by pitcher catches   27: out   7; own foot   0 (0.0 of 100 catches), throw   7 (25.9); taken by short 4 second 3; not read 0
+  second, first empty, by first catches   98: out   6; own foot   0 (0.0 of 100 catches), throw   6 (6.1); taken by short 5 second 1; not read 0
+  second, first empty, by second catches  125: out  23; own foot   9 (7.2 of 100 catches), throw  14 (11.2); taken by short 14; not read 0
+  second, first empty, by short catches  127: out  25; own foot   9 (7.1 of 100 catches), throw  16 (12.6); taken by second 16; not read 0
+  second, first empty, by third catches   92: out   5; own foot   0 (0.0 of 100 catches), throw   5 (5.4); taken by second 4 short 1; not read 0
+  first, by pitcher          catches   85: out  40; own foot   2 (2.4 of 100 catches), throw  38 (44.7); taken by first 37 third 1; not read 0
+  first, by first            catches  255: out 167; own foot 166 (65.1 of 100 catches), throw   1 (0.4); taken by short 1; not read 0
+  first, by second           catches  429: out  84; own foot   1 (0.2 of 100 catches), throw  83 (19.3); taken by first 83; not read 0
+  first, by short            catches  392: out  36; own foot   6 (1.5 of 100 catches), throw  30 (7.7); taken by first 30; not read 0
+  first, by third            catches  302: out  32; own foot   0 (0.0 of 100 catches), throw  32 (10.6); taken by first 32; not read 0
+c. ONE RUNNER A PLAY
+  man on third, third only        20.7 (7 22 35) 8.0 of 82
+  man on third, first and third   6.6 (7 2 10) 2.2 of 122
+  man on third, second and third  16.5 (18 19 12) 3.7 of 103
+  man on third, full              2.6 (0 0 7) 2.4 of 115
+  man on first, first only        31.0 (27 30 35) 2.3 of 938
+  man on first, first and third   24.6 (26 25 23) 3.9 of 122
+  man on first, first and second  8.3 (6 10 9) 1.6 of 288
+  man on first, full              12.2 (11 18 7) 3.3 of 115
+  man on second, second only      16.7 (11 19 20) 3.0 of 366
+  man on second, second and third 4.9 (9 3 3) 2.1 of 103
+  man on second, first and second 31.2 (28 35 31) 2.7 of 288
+  man on second, full             20.0 (22 18 20) 3.7 of 115
+  full, outs all: any base 34.8 (33 37 34) 4.4 of 115; by base 12.2 20.0 2.6; two at once 0 | lone rates 31.0 16.7 20.7, sum 68.4 (8.9), any man alone 26.6 (22 27 31) 2.8 of 1386 | any less sum -33.6 (9.9)
+  full, outs 0: any base 26.8 (27 42 17) 7.2 of 41; by base 17.1 7.3 2.4; two at once 0 | lone rates 28.2 14.4 0.0, sum 42.6 (3.7), any man alone 23.7 (22 22 28) 1.9 of 569 | any less sum -15.8 (8.1)
+  full, outs 1: any base 39.2 (36 35 48) 5.7 of 74; by base 9.5 27.0 2.7; two at once 0 | lone rates 33.1 18.2 27.0, sum 78.3 (10.8), any man alone 28.6 (21 31 34) 3.7 of 817 | any less sum -39.1 (12.2)
+  any base by state: first and second 38.9 (34 43 40) 2.9 of 288; first and third 30.3 (30 28 33) 4.2 of 122; second and third 21.4 (26 22 15) 4.0 of 103
+d. WHO CATCHES IT, of 100, man on second: pitcher first second short third
+  first taken: 6.0 (1.2); 19.6 (2.0); 30.3 (2.3); 29.5 (2.3); 14.6 (1.8) of 403
+  first empty: 5.8 (1.1); 20.9 (1.9); 26.7 (2.0); 27.1 (2.1); 19.6 (1.8) of 469
+e. THE RUNNER'S SPEED (slow under 26.5 | 26.5 to 28 | 28 up)
+  middle, first taken   35.2 (33 41 32) 6.5 of 54 | 33.7 (38 35 26) 4.7 of 101 | 26.7 (27 29 25) 4.8 of 86 | slow less fast +8.4 (8.1) | a ft/s more -2.56 (2.60) | no speed for 0
+  corners, first empty  4.5 (0 7 8) 3.1 of 44 | 3.9 (0 7 5) 2.2 of 77 | 8.7 (9 0 18) 5.2 of 69 | slow less fast -4.2 (6.1) | a ft/s more +1.56 (1.44) | no speed for 0
+  middle, first empty   19.6 (11 29 19) 5.6 of 51 | 14.7 (21 7 12) 3.9 of 102 | 23.2 (13 29 24) 4.6 of 99 | slow less fast -3.6 (7.2) | a ft/s more +0.95 (2.09) | no speed for 0
+  corners, first taken  21.2 (9 30 25) 7.1 of 33 | 18.3 (11 17 26) 5.0 of 60 | 22.7 (21 27 21) 6.3 of 44 | slow less fast -1.5 (9.5) | a ft/s more +2.06 (2.58) | no speed for 1
+  first only            28.4 (24 32 29) 3.0 of 229 | 29.2 (27 26 36) 3.2 of 373 | 34.6 (31 35 38) 2.6 of 335 | slow less fast -6.2 (4.0) | a ft/s more +1.48 (1.13) | no speed for 1
+f. OUTS: none | one
+  base 1: 23.4 (24 23 23) 1.8 of 578 | 25.3 (21 27 29) 2.3 of 885 | one less none +2.0 (2.9)
+  base 2: 15.6 (16 17 14) 2.0 of 315 | 23.3 (18 25 27) 2.7 of 557 | one less none +7.8 (3.4)
+  base 3: 6.0 (5 5 9) 2.1 of 133 | 12.8 (9 12 17) 2.4 of 289 | one less none +6.8 (3.2)

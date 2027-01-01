@@ -42865,3 +42865,131 @@ The cuts of A (launch -10 and 0; strips 18 degrees wide; sprint 26, 27, 28 ft/s)
 - **What doesn't carry alone:** the late cover. 715 started the covering man at the catch and second stayed 47 of 100 for 23, and on a corner man's catch the ball hardly ever waits for him. There it is a later start still, or no throw.
 - **Not an input:** every number of seconds in it. The dive's reach and the release after a catch can't be told apart from outs alone (both move the level): they are ONE number in any fit.
 - **Ruled.** (1) **Step 7b2f53 (report 721), measuring and paper only:** brief `docs/overhaul/r24/07b2f53-doubled-off-the-answers-tests.md`. (2) **This is not part of the ground ball's judged run** (caught balls are out of both sides there, 715a): it is the doubled-off step of R's list, and a build from it comes after the judged run as its own step. (3) It runs beside 720: two measuring steps and no build (my reading of the owner's rule, flagged before).
+
+### 721. Step 7b2f53: the doubled-off runner: the outside answer's checks on MLB's rows, then a paper model (measuring and paper only; no arm; NO VERDICT). **The paper model fails: with its three numbers fitted exactly, 13 of 19 rows nobody fitted are past two errors (a right model has all 19 inside 65 times in 100). First stays too low (under 10 degrees 16.5 of 100 for MLB's 32.9) and second too high (36.1 for 23.1). The forced runner's lean comes out at -.77 s, the wrong way, and a second answer fits as well. What MLB's rows do say: the gap between first taken and first empty is a low-ball thing (+18.9 under 10 degrees, -2.5 at 17 to 25); the defense never got two runners at once with the bases full; and on corner men's catches with first empty, slow runners aren't doubled off more, where a race would show it** (Jan 1, 2027; `claude/r24-07b2f53`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no unplayed seed; `tools/lib/audit/r24-07b2f53/`, `plan.md` pushed first)
+
+**Proof first.** Balls in play a game: MLB 51.3, `t16f` 51.3, `t14` 51.4; fouls among ours 0 *(the readers printed `t14`'s 51.4 under `t16f`'s name, from a cache; worked out again after the rows were read)*. Checksums on my copy, the arm's 80 levers and the recorders loaded: levers off `7aa3cff8`, `t16f` `d367397a`, `t14` `6b9d2de7`. Paper B on `t14` gives 713's and 715's rows back to the last digit (19.0, 7.3; 65.5, 47.2; 7.6, 4.5; 55.7, 57.3; 5.1, 6.3). Brackets: MLB 2024, 2025, 2026; then the error. All rows are of 100 such catches, counted as in 715.
+
+🚩 **One change to the brief, before any row was read.** `read` and `late` can't be told apart by any doubled-off row: both only shift the same margin. The architect amended the table: three numbers (`late - read`, `lean`, `wait`), the fall across the seconds in the air as an unfitted test, and a second look with the extra on throws only.
+
+#### 1. The answer's checks on MLB's rows
+**a. The force against the cover (man on second).**
+| Gap, first taken less empty (error) | under 10 | 10 to 17 | 17 to 25 | 10 to 25 |
+|---|---|---|---|---|
+| all four infielders | **+18.9** (4.7): 32.2 for 13.3 | +12.9 (5.2): 26.4 for 13.5 | **-2.5** (7.3): 10.0 for 12.5 | +9.8 (3.7) |
+| corner men | +19.4 (5.6): 24.7 for 5.3 | +10.9 (7.2): 18.4 for 7.5 | 0 of 12, 0 of 10 | +8.3 (6.2) |
+| middle men | +15.2 (6.4): 37.9 for 22.7 | +13.2 (7.4): 30.0 for 16.8 | -2.4 (10.4) | +10.0 (5.3) |
+
+- **The force holds by the plan's rule:** the gap fades with launch (21.4 apart, error 8.7). Under 5 degrees there are 11 catches in all: nothing to read.
+- **The cover isn't shown:** corner catches keep +8.3 at 10 to 25, 1.3 errors. Too few balls to rule it out either.
+
+**b. Who made the out.**
+| Man on second | catches, taken / empty | own foot | throw |
+|---|---|---|---|
+| second baseman caught it | 122 / 125 | 12.3 / 7.2 | 17.2 / 11.2 |
+| short | 119 / 127 | 11.8 / 7.1 | 21.8 / 12.6 |
+| first | 79 / 98 | 0 / 0 | 19.0 / 6.1 |
+| third | 59 / 92 | 0 / 0 | 22.0 / 5.4 |
+
+- Corner men never do it alone. Who takes the throw: short on the right side's catches, second on the left side's, first taken or not.
+- Own foot needs no covering man, and it too is higher with first taken: 12.0 for 7.1, gap +4.9 (2.7), 1.8 errors. It leans to the runner, not surely; men standing nearer second would do the same.
+- **Man on first:** the first baseman's own catches 65.5 (3.5) of 255, all but one by his own foot. By throw: pitcher 44.7, second 19.3, third 10.6, short 7.7.
+
+**c. One runner a play: supported.**
+| Man on third | | Man on first | | Man on second | |
+|---|---|---|---|---|---|
+| third only | 20.7 (8.0) of 82 | first only | 31.0 (2.3) | second only | 16.7 (3.0) |
+| first and third | 6.6 (2.2) | first and third | 24.6 (3.9) | second and third | 4.9 (2.1) |
+| second and third | 16.5 (3.7) | first and second | 8.3 (1.6) | first and second | 31.2 (2.7) |
+| full | 2.6 (2.4) | full | 12.2 (3.3) | full | 20.0 (3.7) |
+
+- **Bases full, doubled off at any base: 34.8 (4.4) of 115**, never two at once. A man alone: 26.6 (2.8). The three lone rates added: 68.4 (8.9). None out 26.8 (7.2) of 41, one out 39.2 (5.7) of 74. By base, first to third: none out 17.1, 7.3, 2.4; one out 9.5, 27.0, 2.7.
+- So 715's "third goes the other way" is the crowding: third is low whenever first is taken, forced or not.
+- With first and second taken the out is at second (31.2) far more than at first (8.3).
+
+**e. The runner's speed.** What one more ft/s adds, MLB beside what the fitted paper's race would show:
+| | slow, middle, fast | MLB | paper |
+|---|---|---|---|
+| corner catches, first empty | 4.5, 3.9, 8.7 | **+1.6 (1.4)** | **-3.0** |
+| middle men, first taken | 35.2, 33.7, 26.7 | -2.6 (2.6) | -2.0 |
+| first only | 28.4, 29.2, 34.6 | +1.5 (1.1) | not worked out |
+
+**No slope on corner catches, and the race's own slope is 3.2 errors away.** That fits throws not made; it doesn't prove it (a man hardly off his bag would look the same).
+
+**d. Who catches it** (pitcher, first, second, short, third): taken 6, 20, 30, 30, 15; empty 6, 21, 27, 27, 20. Only third moves, -5.0 (2.5): the mix isn't the cause.
+**f. Outs, one less none:** first +2.0 (2.9), **second +7.8 (3.4), third +6.8 (3.2)**.
+**g. Savant's lead:** "how far, in feet, a runner is ranging off the bag at the time of a pitcher's first movement or pitch release". The two leaderboard pages I read don't say from which point of the bag to which point of the runner, and give no lead at contact.
+
+#### 2. The fit
+Pins: level 21.1 (1.6); forced less not, under 10, middle men +15.2 (8.1); corner less middle, first empty -13.3 (4.2). Errors here are both sides' together.
+| Number | Fit (error) | Inside the brief's range? |
+|---|---|---|
+| `late - read` | **-1.51 s** (.06) | no: it needs `read` at 1.3 s or more, or `late` under -.2 |
+| `lean` | **-.77 s** (.08) | **no: a forced runner would start back sooner** |
+| `wait` | +.47 s (.08) | yes |
+
+- The `late` that goes with `read` .2, .4, .6, .9: -1.31, -1.11, -.91, -.61. **All outside -.2 to .8.**
+- Trades: the first with `lean` +.84, with `wait` -.58; `lean` with `wait` -.48.
+- 🚩 **The small errors are true only near this answer. A second one fits exactly too:** -1.09, -.15, -1.17 (the covering man going before the catch). So the numbers aren't pinned.
+- `wait` past about 1 s changes nothing: the fielder then carries it himself.
+- **With `lean` held from 0 to .6 no answer comes near:** misfit 60 to 91. In ours the cover with first taken already starts at contact, so the forced gap is far too wide before any lean is added (+77 for MLB's +15 at `lean` 0).
+
+**The second look (the architect's, labelled so): the extra on throws only.** Own-foot outs 28.5 of 100 (2.2), 748 of MLB's catches. The runner starts back 1.53 s (.07) after contact (`read` less his reach on a dive; those two still can't be told apart); release +.05 s (.12), no extra; `lean` -.75 (.09); `wait` +.48 (.07). Errors are under .15 and the catches over 150, but `lean` is out of range again and another answer fits (1.36, -.30, -.38, release +.25). **Not to be trusted.** Inside the own-foot pin: the first baseman 54.5 for 65.1, and second base with first empty 29.3 for 7.2 (his own catches) and 19.6 for 7.1 (short's).
+
+#### 3. The rows nobody fitted: paper for MLB (error), errors apart
+| | | | | |
+|---|---|---|---|---|
+| first, under 10 | **16.5 for 32.9** (1.7) -8.1 | | 10 to 25 | 9.2 for 15.6 (3.0) -2.1 |
+| second | **36.1 for 23.1** (3.0) +3.7 | | | **39.6 for 18.0** (2.2) +7.2 |
+| third | 21.1 for 15.0 (2.4) +1.8 | | | 8.0 for 5.6 (1.7) +1.0 |
+| second, by first: taken | 46.4 for 19.0 (4.4) +4.3 | | empty | 11.5 for 6.1 (3.6) +1.1 |
+| by second | 59.3 for 29.5 (5.1) +4.7 | | | 28.6 for 18.4 (3.5) +2.1 |
+| by short | 62.9 for 33.6 (4.3) +5.1 | | | 19.9 for 19.7 (3.5) +.1 |
+| by third | 43.6 for 22.0 (5.4) +3.2 | | | 10.3 for 5.4 (2.4) +1.4 |
+| first, .8 to 1.2 s in the air | **8.5 for 36.8** (2.2) -12.1 | | third, full | 2.6 for 2.6 (2.4) 0 |
+| first, by the first baseman | 53.0 for 65.5 (3.5) -2.8 | | third, not full | 19.5 for 13.7 (2.0) +2.0 |
+| the same, under 10 | 56.0 for 73.9 (3.2) -3.9 | | | |
+
+- **13 of 19 past two errors.** A right model has all 19 inside 65 times in 100, and at most two past 99 times. Method: the paper taken as true, MLB's catches drawn again 2,000 times (one runner a play, so one play moves all its rows), our side's own luck added.
+- **The best part is one runner a play:** third with the bases full goes from 11.2 (each raced alone) to 2.6 for MLB's 2.6.
+
+**The fall across the seconds in the air (unfitted): the form fails.**
+| | under .8 s | .8 to 1.2 | 1.2 up |
+|---|---|---|---|
+| second alone: paper, MLB | 68.5, 17.6 (16.7) | 21.6, 17.5 (3.7) | 13.4, 16.3 (3.1) |
+| third alone | 51.8, 33.3 (19.2) | 11.5, 23.3 (6.6) | 0, 15.2 (10.0) |
+| first alone | 85.6, 65.1 (11.0) | **12.9, 45.1** (2.7) | **2.5, 18.6** (2.9) |
+
+A start set from contact falls far too steeply for the man on first. For second alone MLB is flat. MLB's seconds are worked out and run long (713), so the bands aren't quite level; that moves bands, it doesn't flatten a fall like this.
+
+#### 4. What cancels
+- **Inside the level pin:** first 13.0 for 24.5 and second 38.0 for 20.5 (third 14.8 for 10.7). The same pair as 713 and 715.
+- **Inside the gaps:** both ends are high. Middle men under 10: taken 49.0 for 37.9, empty 33.9 for 22.7. First empty: corner 11.2 for 5.8, middle 24.2 for 19.0.
+- **`wait` buys second's good rows with first empty;** the same rows with first taken are about twice MLB's.
+- On MLB's side steals are still in (they need the hand-entered mark); ours going with the pitch are out (77).
+
+#### 5. Told and got
+- **The architect's five:** (1) largest under 10, halved by 17 to 25: **right**. (2) Corner catches, no slope by speed: **right**. (3) All numbers in range: **wrong**. (4) Every by-base row: **wrong**, four of six miss. (5) Bases full within 5 of one man on: **wrong** as worded, 34.8 for 26.6, though only 1.6 errors apart.
+- **Mine, nine:** (1) the gap halves: right. (2) Corner catches keep it at 10 to 25: **wrong** (1.3 errors). (3) Under the sum of lone rates: right (3.4 errors). (4) First most often with the bases full: **wrong**, second. (5) No slope: right, but not because they are few, as I had said. (6) Throws over own foot: right. (7) `wait` over 1.5: **wrong**. (8) `lean` in range: **wrong**. (9) Third not forced stays under: **wrong**, it is over.
+
+#### 6. My own choices (Claude's defaults) and what wasn't done
+- **Chosen after rows were seen:** all of `after53.py`: the search for other answers, `lean` held, the paper's slope by speed, the tables in 4; and working out the own-foot gap in 1b. None changed the fit.
+- **Off the plan:** 60 redraws of MLB's pins, not 300 (`late - read` -1.54 to -1.48, `lean` -.83 to -.72, `wait` .43 to .52, all started at the first answer, so they don't see the second); starts spread over the ranges in place of a grid, 64 of them in the later check.
+- The first baseman's rows count runners on first (65.5; 73.9 under 10), not 710's catches with any man on (59.9).
+- **Not done:** parts 1 to 3 are all read. Part 1g rests on two Savant pages, not its whole glossary.
+- **How to test it:** `HANDOFF.md`; the readers take seconds.
+- **What I think is needed (not fitted, not decided):** (1) a start back with a spread, or tied partly to the catch: one fixed moment after contact falls too steeply. (2) Whether the throw is made at all, at second: MLB's corner catches with first empty look like throws not made. (3) The cause under both: our ball reaches second .4 s sooner than first (713), and no start back common to all bases can mend first too low and second too high together. (4) One runner a play can be kept: it has MLB's rows behind it.
+
+### 721a. Ruling on 721 (the doubled-off runner: the answer's checks and the paper model): **accepted. No build. The paper model fails for the third time (713, 715, 721), so by the owner's rule the problem stops here and goes outside once more (question 32). What MLB's rows settle: the gap between first taken and first empty is a low-ball thing (the forced runner can't tell a low liner from a ground ball); the defense takes one runner a play; a corner man's catch with first empty is not a race. What they refute: a start back set from contact, the same for every runner. MLB's man on second is doubled off as often on a ball in the air 1.2 s as on one in the air half that (16 to 18 of 100), which no race gives** (the architect, Jan 1, 2027)
+- **Merged** by squash with no conflict; marker search clean (printed under its own label); 721 present once; nothing under `js/`, `tools/tests` or the five docs. Measuring and paper only; no seed played. The session checked my brief before its rows and found `read` and `late` can't be told apart; amended then (three numbers).
+- **Two models, each finding the other's hole.** Answer 31 said a start from contact "fixes it automatically"; the test says no: with first alone our paper gives 85.6, 12.9, 2.5 of 100 across the three bands of seconds in the air for MLB's 65.1, 45.1, 18.6. And its "nobody covers second with first empty" is not shown by the rows (corner catches keep a gap of +8.3 at 10 to 25 degrees, 1.3 errors). Its force, its one-runner-a-play and its "throws not made" all held.
+- **What I take as measured (MLB's rows, unfitted):**
+  - The force: first taken less first empty is +18.9 (4.7) under 10 degrees and -2.5 (7.3) at 17 to 25.
+  - One runner a play: with the bases full 34.8 of 100 at any base, never two; the lone rates would add to 68.4. Third is low whenever first is taken. **This can be kept for any later build.**
+  - A corner man's catch with first empty: no slope by the runner's speed (+1.6 a ft/s, error 1.4; a race gives -3.0). Corner men never make the out at second alone.
+  - One out against none: second +7.8 (3.4), third +6.8 (3.2) more doubled off. Runners take more with one out.
+  - Savant's lead is at the pitcher's first move or release; nothing at contact is published (715b's correction holds).
+- **A hole in MLB's side, mine to mend before any fit:** MLB's rows still hold runners who were going with the pitch (a steal, a hit and run); ours leaves them out, and the hand-entered mark can't be used. A runner in motion on a caught liner is nearly always doubled off, so he sets a floor that doesn't fall with the seconds in the air. How big that floor is goes in question 32.
+- **What cancels:** first too low against second too high inside the level, for the third time; both ends of every gap too high; `wait` buys second's rows with first empty while the same rows with first taken are twice MLB's.
+- **Told and got (mine): two of five.** Wrong: the numbers in range, the by-base rows, bases full within 5 of a lone man.
+- **Ruled.** (1) **No build; the doubled-off runner stays a named known miss and stays out of the ground ball's judged run** (caught balls out of both sides, 715a). (2) **Outside question 32** (`docs/overhaul/r24/gemini/doubled-off-round-two.md`): why the rate is flat across the seconds in the air at second and falls slowly at first; whether it is a share of runners caught by a wrong read, not a race every runner runs; the runner in motion. One prompt, sent to the owner now (none other is with them). (3) The step reopens after the judged run, with the answer tested, as the doubled-off step of R's list.
