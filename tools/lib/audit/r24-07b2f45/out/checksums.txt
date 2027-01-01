@@ -1,0 +1,4 @@
+no recorder none: all checks passed checksum 7aa3cff8 
+no recorder t14: all checks passed checksum 6b9d2de7 
+no recorder t13: all checks passed checksum 07d2c0cf 
+with rec40.js loaded, before any row was read: none 7aa3cff8, t13 07d2c0cf, t14 6b9d2de7, all checks passed
