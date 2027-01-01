@@ -51,4 +51,12 @@ MY QUESTIONS
 Please write your whole answer in plain text: no LaTeX, no markdown tables or special symbols; spell formulas out in ordinary characters.
 
 ## Short form of the answer
-*(Not yet answered.)*
+Answered Jan 1, 2027; saved whole in `answers/2027-01-01-1216-1.md`. **Nothing in it is an input until tested** (`state.md` 714b).
+- **Its main point:** the miss is the defense near the bag, not the batter. (1) A man who carries the ball to second has it in his throwing hand when his foot lands, so his throw should leave much sooner than a catch-and-throw; ours gives second .66 s and short .46 s after the bag, against .59 s for a fed pivot. (2) A flip of 1.07 s from pick-up to the bag is slower than a 35 ft throw, which makes a step at 22 ft. (3) My "at most .1 s is the feed" is circular: it holds the fielder's bar for going to second fixed, and that bar was fitted with the slow flip in it. (4) At 30 to 45 ft on hard balls: the man is moving away from second in the hole, his feed is harder to handle, and some feeds end with no relay at all. (5) Lefties: the second baseman stands farther from the bag against them, and the first baseman's plays. (6) No pivot times by kind are published; its seconds are its own estimates.
+- **My tests, from our own record and code (Jan 1):**
+  - **(2) and (3) stand, and they show a fault in two rulings of mine.** The flip's 1.07 s (705a) was fitted on how often he GOES to second, and the carrier's .66 and .46 s (706a) on how often he takes it HIMSELF: both are choices, and both numbers sit in the race. 705 itself wrote "1.07 s is long for a flip" and "there is a step at 22 ft". Our by-feet row has that step: 49.2 of 100 at 15 to 30 ft, 56.9 at 30 to 45 (MLB falls, 52.5 to 49.7).
+  - **(1) stands in the code:** the carried ball is at the bag at pick-up plus his run, and .66 or .46 s is then added (`ball.js`, the `near` block). Its seconds are estimates: not inputs. The test is on rows not sorted by what he did: double plays of 100 chances by the ball's feet from the bag.
+  - **The batter isn't it: stands.** At 30 to 45 ft soft balls fit (17.9 for 20.2, 38.2 for 35.4), and our batters' seconds to first match MLB's (right 4.48 for 4.49, left 4.36 for 4.41).
+  - **"The ball is at second later from near the bag than from 30 to 45 ft, so it is upside down": not shown.** Balls near second are far from where the middle men stand and are reached later. Part of it is the flip. To be read.
+  - **(4) and (5): not tested yet;** MLB's rows by the hole side, by the runner's speed and by fielder and batter's side can test them.
+- **Ruled (714b):** a measuring and paper step, 7b2f51 (report 719), pins the race numbers on race rows and the choice on its own number; a build only if the unfitted rows hold.

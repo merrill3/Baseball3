@@ -1,4 +1,4 @@
-# Outside question 31: the runner on second base doubled off after an infielder catches a line drive (written Jan 1, 2027; held until answer 30 is read and tested; `state.md` 715a)
+# Outside question 31: the runner on second base doubled off after an infielder catches a line drive (sent to the owner Jan 1, 2027, after answer 30 was read and tested; `state.md` 715a, 714b)
 
 I am building a baseball simulation that plays each ball as races in seconds, and I compare it with MLB's 2024 to 2026 public pitch-by-pitch data (Statcast through Baseball Savant). One play will not fit and after three measuring passes I cannot find the cause: a runner doubled off his base after an infielder or the pitcher catches a low line drive. I would like your help finding the cause, and above all anything MEASURED and published that bears on it. Please say plainly when something is your estimate and not a published figure.
 
@@ -37,4 +37,4 @@ MY QUESTIONS
 Please write your whole answer in plain text: no LaTeX, no markdown tables or special symbols; spell formulas out in ordinary characters.
 
 ## Short form of the answer
-*(Not yet sent.)*
+*(Not yet answered.)*
