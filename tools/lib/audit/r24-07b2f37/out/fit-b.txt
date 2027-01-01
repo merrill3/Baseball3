@@ -1,0 +1,9 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t11 51.2 | 21.8; t11n 51.1 | 21.8; rows in play that are fouls: 0
+rows: second under 75; second 75 up; short under 75; short 75 up; himself second; short
+MLB                            42.8(3.3) 60.1(1.7) 39.0(2.8) 60.8(1.6) 31.3(1.6) 48.1(3.6)
+levers off (t11)               29.5 55.3 26.7 52.7 42.9 35.9 | errors -3.5 -2.5 -3.7 -4.5 +6.3 -3.3 | six 104.1 = four 53.2 + two 50.9
+(ii) second: turn 0.66, within one error [0.65 to 0.67]; share by turn: 0.0:67 0.2:67 0.4:62 0.5:52 0.6:39 0.7:27 0.8:18 1.0:9 1.2:5
+(ii) short: turn 0.46, within one error [0.26 to 0.53]; share by turn: 0.0:52 0.2:52 0.4:50 0.5:46 0.6:41 0.7:34 0.8:26 1.0:14 1.2:7
+(i) 0.21, no rule              39.7 63.7 33.8 60.3 42.9 35.9 | errors -0.8 +1.9 -1.5 -0.3 +6.3 -3.3 | six 57.6 = four 6.7 + two 50.9
+(ii) 0.66 0.46, the rule       28.6 54.5 30.2 57.7 31.6 48.3 | errors -3.8 -2.9 -2.6 -1.7 +0.1 +0.0 | six 32.4 = four 32.4 + two 0.0
+winner: ii | better than t11: True
