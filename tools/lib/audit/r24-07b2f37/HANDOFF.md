@@ -7,3 +7,6 @@
 **Trap:** `/root/w/o36-ARM.pkl`, `o37-ARM.pkl` and `proof33.json` are caches: delete them after replaying an arm.
 **Trap:** the rule can't change who is gone; "gone" rows are no test of it.
 **Left:** the turn without the rule (on paper only); the slow balls near the bag; the fed relay, .10 to .15 s early; the four's double plays +2.8.
+
+## Round two (706b)
+`fit37b.py` (writes `arms/t12b.json`), `sh play37.sh t12b`, then `NEW=t12b` before `read37.py`, `dp37.py` (output `out/b-*`). Both rounds are used. **Left:** second's double plays near the bag (his share wants a slow turn, his double plays a quick one; a flip by man not tried); first base's surplus.
