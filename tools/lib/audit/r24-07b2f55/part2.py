@@ -1,9 +1,9 @@
 # 7b2f55: part 2, after part1cd.py (its s55.pkl).   python3 -I -W ignore part2.py
-import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(sys.argv[0]))); from part1cd import *
+import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(sys.argv[0]))); from latent import *
 p=Out('part2.txt'); S=pd.read_pickle(W+'s55.pkl'); M5=S['MLB']; A=arms(); A=A[A.n>=75]; pg={q:np.average(A.mph[A.pos==q],weights=A.n[A.pos==q]) for q in (4,5,6)}
 c=lambda d:d.man.astype(int)*10+np.digitize(d.ev,[75,95])*2+np.digitize(d.la,[-10]); M5['c']=c(M5); M5['fl']=fly(M5.d,M5.man.map(pg))
 al=mlb55(); al=al[al.tb.notna()&al.v.notna()]; reg={l:np.polyfit(al.v[al.L==l],al.tb[al.L==l],2) for l in (0,1)}; p('MLB page seconds at 25, 27.5, 30 ft/s: left %s right %s; ours page-like %s, %s'%tuple(' '.join('%.2f'%x for x in y) for y in (np.polyval(reg[1],[25,27.5,30]),np.polyval(reg[0],[25,27.5,30]),[clk(x)+.525-.0345*(x-27.5)-.12 for x in (25,27.5,30)],[clk(x)+.525-.0345*(x-27.5) for x in (25,27.5,30)])))
-H1={(q,e):even(M5[(M5.man==q)&(np.digitize(M5.ev,[75,95])==e)],'m',B=8) for q in (4,5,6) for e in (0,1,2)}; HQ={q:even(M5[M5.man==q],'m',B=8) for q in (4,5,6)}
+H1={(q,e):lev(M5[(M5.man==q)&(np.digitize(M5.ev,[75,95])==e)],B=8) for q in (4,5,6) for e in (0,1,2)}; HQ={q:lev(M5[M5.man==q],B=8) for q in (4,5,6)}
 ref={}
 for k,g in M5.groupby('c'): f=lambda v:np.average(v,weights=g.w); ref[k]=[*wq(g.r.values,g.w.values,(10,90)),f(g.t0),f(g.fl),f(g.tb)]
 for arm in ('t16f','k75'):

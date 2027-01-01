@@ -1,0 +1,21 @@
+MLB hits of 100 (share of plays) by seconds left <0 .3 .5 .7 .9 1.1 1.3 1.5 1.7 2 up: 32(0.9) 19(1.1) 22(1.6) 17(3.2) 15(5.9) 11(9.5) 9(13.8) 7(16.4) 7(16.1) 5(18.4) 5(13.0)
+t16f hits of 100 (share of plays) by seconds left <0 .3 .5 .7 .9 1.1 1.3 1.5 1.7 2 up: 86(0.2) 80(0.3) 64(0.5) 60(1.1) 42(2.5) 24(5.1) 14(9.1) 8(13.3) 5(17.3) 4(26.8) 4(23.6)
+k75 hits of 100 (share of plays) by seconds left <0 .3 .5 .7 .9 1.1 1.3 1.5 1.7 2 up: 89(0.9) 79(1.5) 69(2.0) 49(3.7) 31(5.9) 15(9.0) 10(12.3) 7(14.8) 5(15.6) 4(20.3) 4(14.0)
+second <75 MLB n hits 140; hits / outs: depth 133 / 137, launch -20 / -14, mph off bat 66 / 67, roll s 2.76 / 2.70, throw ft 78 / 75, batter s 4.36 / 4.44, left 0.79 / 0.97, feet gone 36 / 22
+second <75 k75 n hits 418; hits / outs: depth 132 / 134, launch -26 / -14, mph off bat 65 / 69, roll s 2.95 / 2.50, throw ft 83 / 74, batter s 4.37 / 4.43, left 0.57 / 1.15, feet gone 31 / 21
+second 75-95 MLB n hits 227; hits / outs: depth 147 / 145, launch -13 / -11, mph off bat 85 / 86, roll s 2.16 / 2.04, throw ft 93 / 80, batter s 4.37 / 4.43, left 1.25 / 1.56, feet gone 29 / 16
+second 75-95 k75 n hits 643; hits / outs: depth 146 / 141, launch -19 / -12, mph off bat 86 / 86, roll s 2.25 / 1.97, throw ft 92 / 80, batter s 4.38 / 4.42, left 1.17 / 1.62, feet gone 26 / 17
+second 95+ MLB n hits 117; hits / outs: depth 153 / 149, launch -8 / -7, mph off bat 102 / 102, roll s 1.71 / 1.64, throw ft 96 / 85, batter s 4.41 / 4.44, left 1.71 / 1.93, feet gone 21 / 12
+second 95+ k75 n hits 468; hits / outs: depth 153 / 146, launch -9 / -6, mph off bat 101 / 102, roll s 1.78 / 1.59, throw ft 95 / 85, batter s 4.40 / 4.42, left 1.63 / 1.95, feet gone 21 / 12
+third <75 MLB n hits 669; hits / outs: depth 93 / 108, launch -43 / -23, mph off bat 61 / 65, roll s 2.42 / 2.21, throw ft 115 / 123, batter s 4.42 / 4.47, left 0.89 / 1.06, feet gone 41 / 21
+third <75 k75 n hits 1915; hits / outs: depth 108 / 110, launch -36 / -21, mph off bat 60 / 66, roll s 2.77 / 2.16, throw ft 123 / 126, batter s 4.42 / 4.49, left 0.46 / 1.11, feet gone 29 / 18
+third 75-95 MLB n hits 324; hits / outs: depth 115 / 117, launch -20 / -16, mph off bat 84 / 85, roll s 1.75 / 1.66, throw ft 134 / 133, batter s 4.41 / 4.48, left 1.34 / 1.52, feet gone 23 / 13
+third 75-95 k75 n hits 901; hits / outs: depth 119 / 116, launch -24 / -16, mph off bat 85 / 85, roll s 1.91 / 1.65, throw ft 133 / 132, batter s 4.41 / 4.47, left 1.20 / 1.53, feet gone 19 / 13
+third 95+ MLB n hits 119; hits / outs: depth 122 / 122, launch -9 / -9, mph off bat 101 / 101, roll s 1.32 / 1.34, throw ft 139 / 136, batter s 4.43 / 4.50, left 1.73 / 1.81, feet gone 13 / 8
+third 95+ k75 n hits 330; hits / outs: depth 126 / 120, launch -7 / -7, mph off bat 101 / 100, roll s 1.35 / 1.26, throw ft 136 / 134, batter s 4.43 / 4.46, left 1.74 / 1.88, feet gone 12 / 10
+short <75 MLB n hits 211; hits / outs: depth 128 / 134, launch -22 / -13, mph off bat 65 / 67, roll s 2.74 / 2.58, throw ft 111 / 115, batter s 4.37 / 4.48, left 0.57 / 0.80, feet gone 35 / 23
+short <75 k75 n hits 1244; hits / outs: depth 129 / 134, launch -26 / -11, mph off bat 65 / 70, roll s 2.87 / 2.38, throw ft 112 / 118, batter s 4.39 / 4.50, left 0.44 / 0.97, feet gone 25 / 19
+short 75-95 MLB n hits 313; hits / outs: depth 145 / 142, launch -12 / -11, mph off bat 85 / 86, roll s 2.07 / 1.99, throw ft 127 / 123, batter s 4.42 / 4.47, left 1.12 / 1.29, feet gone 27 / 17
+short 75-95 k75 n hits 1394; hits / outs: depth 141 / 140, launch -21 / -12, mph off bat 85 / 87, roll s 2.23 / 1.94, throw ft 124 / 123, batter s 4.39 / 4.46, left 0.94 / 1.32, feet gone 24 / 15
+short 95+ MLB n hits 175; hits / outs: depth 150 / 147, launch -6 / -8, mph off bat 102 / 102, roll s 1.64 / 1.63, throw ft 133 / 127, batter s 4.44 / 4.47, left 1.50 / 1.61, feet gone 19 / 12
+short 95+ k75 n hits 793; hits / outs: depth 149 / 145, launch -8 / -6, mph off bat 101 / 101, roll s 1.69 / 1.57, throw ft 130 / 126, batter s 4.41 / 4.45, left 1.44 / 1.66, feet gone 18 / 11
