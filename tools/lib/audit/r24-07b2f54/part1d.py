@@ -10,7 +10,7 @@ with open(OUT+'part1d.txt','w') as F:
     for cap,col,v in (('in front by sprint under 26.5, 26.5-28, 28 up','sb','f'),('feet in (squares), mean, by sprint','sb','i_'),('feet in, those in front, by sprint','sb','i2'),('in front by feet to the side 0-8, 8-16, 16 up','ab_','f'),('feet in by feet to the side','ab_','i_')):
         for p,n in FOUR+[(0,'all four')]:
             for s in (None,0,1,2):
-                d=t[((t.pos==p) if p else True)&((t.sp_==s) if s is not None else True)&((t.f==1) if v=='i2' else True)].copy(); d['i2']=d.i_
+                d=t[(t.pos>0)&((t.pos==p) if p else True)&((t.sp_==s) if s is not None else True)&((t.f==1) if v=='i2' else True)].copy(); d['i2']=d.i_
                 if p==0: d['c']=d.c+d.pos*10000
                 r=std(d,v,col); y=[std(d[d.y==q],v,col) for q in (2024,2025,2026)]; e=[z[2]-z[0] for z in y]; l='%s | %s %s n %d: %s | last less first %+.3f (by year %s)'%(cap,n,'all' if s is None else SP[s][0],len(d),' '.join('%.3f'%z for z in r),r[2]-r[0],' '.join('%+.3f'%z for z in e)); print(l,file=F)
                 if p==0 or (p==5 and v=='f'): print(l)
