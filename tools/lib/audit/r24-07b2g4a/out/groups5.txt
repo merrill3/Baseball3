@@ -1,5 +1,51 @@
-Traceback (most recent call last):
-  File "/home/user/Baseball3/tools/lib/audit/r24-07b2g4a/groups5.py", line 10, in <module>
-    f=W+'/s728/joined-%d.f32'%s; a=np.fromfile(f,'f4').reshape(-1,31); q=np.fromfile(f+'.q','f4').reshape(-1,40)[:,:15].astype(float); assert len(a)==len(q) and np.allclose(a[:,0],q[:,0])
-                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
-ValueError: cannot reshape array of size 4400484 into shape (31)
+low balls a year: MLB [51681, 51625, 50904] ours [49916, 50059, 51051, 49952]
+right 85 to 130: MLB 9 28 53 60 108 121 179 198 172 72 | ours 9 29 57 75 122 143 189 181 146 50
+     middle 20     MLB 229 ours 265, +35 (3), times 1.15 (0.01)
+     past 30       MLB 281 ours 234, -47 (2), times 0.83 (0.01)
+     pull past 20  MLB 441 ours 377, -64 (3), times 0.86 (0.01)
+     other past 20 MLB 91 ours 94, +3 (2), times 1.04 (0.02)
+right 85 to 95: MLB 11 25 44 54 90 104 174 204 203 90 | ours 9 28 52 63 104 127 181 198 174 63
+     middle 20     MLB 194 ours 231, +36 (6), times 1.19 (0.03)
+     past 30       MLB 330 ours 275, -55 (5), times 0.83 (0.01)
+     pull past 20  MLB 498 ours 436, -62 (7), times 0.88 (0.01)
+     other past 20 MLB 80 ours 89, +9 (5), times 1.12 (0.06)
+right 95 to 130: MLB 8 30 59 63 119 131 183 193 153 61 | ours 9 29 59 82 133 153 194 171 128 42
+     middle 20     MLB 249 ours 285, +36 (4), times 1.14 (0.01)
+     past 30       MLB 252 ours 208, -44 (3), times 0.83 (0.01)
+     pull past 20  MLB 407 ours 341, -66 (6), times 0.84 (0.01)
+     other past 20 MLB 97 ours 98, +0 (4), times 1.00 (0.04)
+right 75 to 95: MLB 9 24 42 53 86 102 168 205 212 97 | ours 9 27 49 61 100 125 178 203 179 69
+     middle 20     MLB 189 ours 225, +36 (5), times 1.19 (0.03)
+     past 30       MLB 343 ours 284, -59 (3), times 0.83 (0.01)
+     pull past 20  MLB 515 ours 452, -63 (4), times 0.88 (0.01)
+     other past 20 MLB 75 ours 85, +10 (3), times 1.14 (0.05)
+right 0 to 75: MLB 18 49 63 85 97 111 156 175 168 77 | ours 11 29 49 62 92 115 160 195 196 91
+     middle 20     MLB 209 ours 206, -2 (4), times 0.99 (0.02)
+     past 30       MLB 312 ours 327, +16 (6), times 1.05 (0.02)
+     pull past 20  MLB 419 ours 482, +63 (6), times 1.15 (0.01)
+     other past 20 MLB 130 ours 90, -41 (3), times 0.69 (0.02)
+left 85 to 130: MLB 7 22 48 63 98 120 186 189 191 76 | ours 8 24 51 68 110 134 178 194 165 66
+     middle 20     MLB 219 ours 245, +26 (3), times 1.12 (0.01)
+     past 30       MLB 295 ours 264, -31 (4), times 0.90 (0.01)
+     pull past 20  MLB 455 ours 425, -30 (6), times 0.93 (0.01)
+     other past 20 MLB 76 ours 84, +7 (3), times 1.09 (0.04)
+left 85 to 95: MLB 9 25 50 61 86 110 171 190 207 92 | ours 9 24 48 61 94 118 165 205 192 84
+     middle 20     MLB 196 ours 212, +16 (5), times 1.08 (0.02)
+     past 30       MLB 333 ours 310, -23 (8), times 0.93 (0.02)
+     pull past 20  MLB 489 ours 481, -7 (5), times 0.98 (0.01)
+     other past 20 MLB 84 ours 81, -3 (4), times 0.97 (0.05)
+left 95 to 130: MLB 7 19 46 64 106 127 196 189 180 65 | ours 8 24 53 72 120 145 187 186 149 56
+     middle 20     MLB 233 ours 265, +32 (4), times 1.14 (0.02)
+     past 30       MLB 272 ours 237, -35 (4), times 0.87 (0.01)
+     pull past 20  MLB 434 ours 391, -43 (8), times 0.90 (0.02)
+     other past 20 MLB 72 ours 85, +13 (4), times 1.18 (0.05)
+left 75 to 95: MLB 8 24 45 56 79 104 170 198 216 100 | ours 10 23 46 60 93 115 163 203 197 90
+     middle 20     MLB 183 ours 207, +24 (4), times 1.13 (0.02)
+     past 30       MLB 348 ours 321, -28 (4), times 0.92 (0.01)
+     pull past 20  MLB 514 ours 490, -23 (5), times 0.95 (0.01)
+     other past 20 MLB 77 ours 79, +2 (4), times 1.03 (0.05)
+left 0 to 75: MLB 16 45 61 77 87 115 161 183 173 81 | ours 13 27 44 60 86 107 149 198 210 106
+     middle 20     MLB 202 ours 193, -9 (6), times 0.96 (0.03)
+     past 30       MLB 316 ours 356, +41 (6), times 1.13 (0.02)
+     pull past 20  MLB 437 ours 514, +77 (7), times 1.18 (0.02)
+     other past 20 MLB 122 ours 84, -39 (4), times 0.68 (0.03)

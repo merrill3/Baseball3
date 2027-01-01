@@ -5,11 +5,7 @@ def mm(f):
     return pd.DataFrame(dict(ev=d.launch_speed,la=d.launch_angle,man=d.hit_location.fillna(0).astype(int),y=d.game_year,hit=d.events.isin(['single','double','triple']),err=d.events=='field_error',L=(d.stand=='L')*1,g=np.degrees(np.arctan2(d.hc_x-126,205-d.hc_y))))
 with Pool(4) as P: m=pd.concat(P.map(mm,sorted(glob.glob(W+'/bip/bip-*.csv'))),ignore_index=True)
 j=pd.read_pickle(W+'/j.pkl'); j=j[(j.launch_angle<10)&((j.hit==0)|(j.hit_location==j.pos))].copy(); R=np.random.default_rng(1); G=15.
-L=[]
-for s in SEEDS:
-    f=W+'/s728/joined-%d.f32'%s; a=np.fromfile(f,'f4').reshape(-1,31); q=np.fromfile(f+'.q','f4').reshape(-1,40)[:,:15].astype(float); assert len(a)==len(q) and np.allclose(a[:,0],q[:,0])
-    d=pd.DataFrame(q,columns='ev la L px qcode who6 past6 inf mx my mt ox oy ot side'.split()); d['y']=s; L.append(d)
-o=pd.concat(L,ignore_index=True); X=np.where(o.inf>=0,o.mx,o.ox); Z=np.where(o.inf>=0,o.my,o.oy); X=np.where(o.who6>=6,o.ox,X); Z=np.where(o.who6>=6,o.oy,Z); o['g']=np.where((X==0)&(Z==0),np.degrees(np.arcsin(np.clip(o.side/55,-1,1))),np.degrees(np.arctan2(X,Z)))
+o=ours(); o=o[~o.high&(o.la<10)].copy(); o['L']=(~o.R)*1; o['g']=np.where(o.R,-o.p,o.p) # where fielded, the engine's own (rec48 doesn't write rec21's rows, which part3.py read)
 print('low balls a year: MLB',[len(q) for _,q in m.groupby('y')],'ours',[len(q) for _,q in o.groupby('y')]); B=np.array([-90,-40,-30,-20,-10,0,10,20,30,40,90])
 def mh(d,y,lo,hi,Lf):
     h=np.zeros(len(B)-1); inf=d.man.between(3,6); h+=np.histogram(d.g[~inf],B)[0]

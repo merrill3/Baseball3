@@ -43642,3 +43642,106 @@ No try of home in any arm. Low balls are all parks', from the pitch files, not t
 - **Two outside questions were queued and never sent** (pulled high flies, 617a; the collision along the bat, 604a: their numbers were reused). With 34 (the chop's speed, the hands, the batter's two clocks) that is three owed. **Order when the owner has room, one at a time:** pulled high flies first (it gates the largest item), then the collision along the bat, then 34. 32 and 33 are out now.
 - **Ruled, the order from here:** (1) now, measuring only, side by side: **step 7b2g4a (report 728), the bat's owed measure** (the tilted bat's law, the bat-speed slope, where grounders go, on the joined pair); **step 7b2y3a (report 729), the errors' rest on paper** (sizes by kind, forms in words, what the rules forbid). (2) To the owner, one question: open the bat's last try on where grounders go, after 728. (3) Then by size among what needs nobody: the runner on third on a grounder (paper first), the errors' rest (a build if 729 gives forms), 4d. (4) `docs/plan.md`'s **Stopped at:** line and `map.md`'s page-one row 2 had fallen behind (they stopped near 568 to 590); a current head is put on both today.
 - *Claude's defaults:* the order; two measuring sessions with no build beside them.
+
+### 728. Step 7b2g4a: the bat's owed measure. **Our engine has no tilt, so it can't give the tilted bat's law; its one average slope equals MLB's (.60 and .59 degrees a degree), and by pitch height it runs the wrong way. It has no bat-speed slope (.0 for MLB's .27). It gives depth whole. On `joined` hard low balls still go up the middle too often (1.19, 1.14, 1.08, 1.14 times MLB's) and past 30 degrees too seldom (208 of 1,000 for 252), while soft ones are pulled too MUCH. The missing laws explain little of that.** Measuring only, NO VERDICT (Jan 1, 2027; branch `claude/r24-07b2g4a`; nothing in `js/`; `tools/lib/audit/r24-07b2g4a/`, set and told in `plan.md` before any row)
+- **Shown first:** `7aa3cff8` (off) and `6f906e00` (`joined`), "all checks passed", in the repository and on the recorder copy. **Proof:** balls in play a game 51.3, 50.8, 51.4, 51.2 (seasons 631 to 634) beside MLB's 50.7, 50.9, 50.7 (2024 to 2026). Errors in brackets are the larger of the count's and the years' or seasons'. "Camera" is ours with the repository's own 3.8 and 3.6 degrees of reading error drawn on.
+- 🚩 **The brief against the code (the architect was told at once):** tilt is a formula of the pitch's height (`SWING.dir.tilt`). Under `SWING.steer` it is worked out and never read; topped balls go to pull by one constant. No stand-in was made. The steer rule takes no bat speed and no pitch speed either.
+
+**1. The tilted bat's law** (degrees to pull for each degree of attack over launch; launch -15 to 35, direction and bat speed held):
+
+| | Flat | Middle | Steep | All | Low pitches | Middle | High |
+|---|---|---|---|---|---|---|---|
+| MLB, 2024 to 2026 | .458 (.005) | .579 (.004) | .759 (.004) | .594 (.004) | .616 (.004) | .631 (.008) | .566 (.004) |
+| Ours | none | none | none | .597 (.004) | .511 (.005) | .615 (.003) | .681 (.006) |
+| Ours, camera | none | none | none | .583 (.004) | .505 (.003) | .600 (.003) | .654 (.006) |
+
+- tan(tilt) of the thirds: .47, .63, .82. The law repeats in each of three years (within .02). With 660's home-plate point it reads .510, .651, .851, which is 660's .51, .65, .84; I use the repository's point (126, 205). **The level leans a tenth on that choice; the rise doesn't.**
+- *Height is another cut, not tilt.* MLB's bat is steeper on low pitches (tan .73, high .53). **Ours runs the other way, and the right average hides it.**
+
+**2. Bat speed** (degrees to pull a mph) **and pitch speed**
+
+| | MLB | Ours | Ours, camera |
+|---|---|---|---|
+| Bat, all balls together (part 1's fit) | +.271 (.007) | -.011 (.006) | +.054 (.006) |
+| Bat, place and pitch speed held too | +.216 (.008) | +.021 (.005) | +.089 (.006) |
+| Bat, inside hitters | +.360 (.007) | +.049 (.006) | +.142 (.006) |
+| Bat, 660's narrow cuts, inside hitters | +.43 to +.57 | -.00 to +.12 | +.12 to +.19 |
+| Bat, hitters' means (100 balls up) | +.004 (.034) | -.006 (.024) | +.001 (.024) |
+| Pitch, all together | -.092 (.018) | -.006 (.005) | -.144 (.005) |
+
+- 🚩 **"Between hitters" in 660 was all balls pooled, not hitters against each other.** Hitter against hitter, with direction and turn held, MLB has no slope (+.004). It is a law of the swing, not of the man. *The hitters' fit is shaky: its pitch-speed term comes out at +1.0, which no one should believe.*
+- With nothing held, a harder swing is pulled more in both, ours about half: 1.27 (.04) and .67 (.02) a mph; inside hitters 1.77 (.05) and .86 (.01).
+
+**3. Depth: ours has it.** The bat's direction an inch of depth, inside hitters: MLB 1.576 (.008), ours 1.564 (.002); on all pitches 1.461 and 1.466. *It is close to an input of the working bat.* The ball by the bat: MLB 1.243 (.005), ours 1.457 (.004), camera 1.298. On low balls 1.034 (.015), 1.260, camera 1.127.
+
+**4. 610's tie turns on which balls are counted**
+- **Among fair balls it is the other way round, and ours matches.** Launch under 0, by fifths of the bat's direction from the other way to pull: right MLB 45 31 27 23 22, ours 45 32 28 25 20; left 44 30 26 22 21, ours 44 32 28 24 19. Pull fifth less the other: right -22.7 (.3) and -24.6 (.5); left -23.6 (.4) and -25.2 (.4). Under -10: -18.0 and -18.3; -17.8 and -18.0.
+- **Among all balls touched (610's cut: fouls and balls glanced back in, camera on, launch under 9.5, by direction at -20, -12, -4, 4, 12, 20)**, MLB from 610's printed counts:
+
+| | Right | Left |
+|---|---|---|
+| MLB | 31 30 31 35 39 45 51 | 30 29 30 35 40 46 53 |
+| `joined` | 34 33 34 35 37 41 55 | 32 32 34 35 38 42 56 |
+
+- From the third strip to the sixth MLB rises 14 and 16, ours 7 and 8: **half the tie, then a jump at the far end.** As 610 found (`g8`); `joined` hasn't changed it. MLB's split under 0 and under -10 with fouls in isn't in hand (fouls weren't fetched).
+
+**5. Where grounders go (launch under 10)**
+
+*692a's four groups on 692's own ruler (tracked places), of 1,000 balls; middle is within 10 degrees of center:*
+
+| | Middle MLB, ours | Times | Past 30 MLB, ours | Pulled past 20 MLB, ours |
+|---|---|---|---|---|
+| Right, 85 to 95 mph | 194, 231 | **1.19** (.03) | 330, 275 | 498, 436 |
+| Right, 95 up | 249, 285 | **1.14** (.01) | 252, 208 | 407, 341 |
+| Left, 85 to 95 | 196, 212 | **1.08** (.02) | 333, 310 | 489, 481 |
+| Left, 95 up | 233, 265 | **1.14** (.02) | 272, 237 | 434, 391 |
+| Right, under 75 | 209, 206 | .99 (.02) | 312, 327 | 419, **482** |
+| Left, under 75 | 202, 193 | .96 (.03) | 316, 356 | 437, **514** |
+
+*Every ten degrees, same ruler: past 40 the other way, 40 to 30, 30 to 20, 20 to 10, 10 to 0 | 0 to 10 pulled .. past 40:*
+
+| | MLB | Ours |
+|---|---|---|
+| Right, under 75 | 18 49 63 85 97, 111 156 175 168 77 | 11 29 49 62 92, 115 160 195 196 91 |
+| Right, 75 to 95 | 9 24 42 53 86, 102 168 205 212 97 | 9 27 49 61 100, 125 178 203 179 69 |
+| Right, 95 up | 8 30 59 63 119, 131 183 193 153 61 | 9 29 59 82 133, 153 194 171 128 42 |
+| Left, under 75 | 16 45 61 77 87, 115 161 183 173 81 | 13 27 44 60 86, 107 149 198 210 106 |
+| Left, 75 to 95 | 8 24 45 56 79, 104 170 198 216 100 | 10 23 46 60 93, 115 163 203 197 90 |
+| Left, 95 up | 7 19 46 64 106, 127 196 189 180 65 | 8 24 53 72 120, 145 187 186 149 56 |
+
+*The 10th, 25th, 50th, 75th, 90th, degrees to pull, by the written marks:*
+
+| | MLB | Ours less MLB (error .1 to .7) |
+|---|---|---|
+| Right, under 75 | -26.7 -7.9 15.1 27.4 34.9 | +8.6 +8.6 +4.0 +4.6 +4.7 |
+| Right, 75 to 95 | -20.9 3.3 19.2 29.7 36.1 | +3.8 -2.9 -1.5 +.3 +2.0 |
+| Right, 95 up | -22.9 -3.9 15.2 26.4 34.5 | +3.2 -.3 -3.2 -1.4 +.3 |
+| Left, under 75 | -23.4 -5.0 19.2 31.1 38.4 | +6.3 +6.7 +1.6 +2.1 +1.8 |
+| Left, 75 to 95 | -17.6 4.7 24.2 33.7 39.7 | +1.3 -3.0 -4.8 -1.9 -.4 |
+| Left, 95 up | -17.0 .5 20.4 30.8 38.1 | -.9 -2.3 -6.3 -3.5 -1.4 |
+| Launch 10 to 25, right | -28.8 -14.4 6.3 25.6 37.0 | -1.3 -.8 -.4 -.1 +.4 |
+| Launch 10 to 25, left | -28.0 -13.3 7.7 26.7 37.4 | -1.9 -1.2 -.7 +.2 +.8 |
+| Launch 25 up, right | -41.5 -28.4 -7.1 15.4 31.9 | -2.0 -2.3 -2.9 -2.2 -.1 |
+| Launch 25 up, left | -40.8 -27.4 -7.0 16.1 32.4 | -2.6 -3.2 -2.0 -1.7 +.3 |
+
+- 🚩 **On written marks the middle looks far worse (right 1.38, 1.52; left 1.32, 1.43 for 95 up, 75 to 95): the marks sit at the fielders' usual spots. Use the tracked row.**
+- **Low liners (10 to 25) are right within 2 degrees, each strip within 17 of 1,000. Balls in the air are not:** they lean 2 to 3 degrees the other way, and past 35 that way ours has 198 for 162 (right) and 197 for 156 (left). *A mend that turns every ball to pull would help the air and the hard grounder and hurt the liner and the soft grounder.*
+
+**6. Between hitters** (100 grounders or more in a season; share past 15 degrees to pull, of 100)
+- 10th, 50th, 90th: MLB 46.0 57.4 67.5, ours 42.2 52.7 62.3. **10th to 90th 21.5 (.3) and 20.1 (.6): .93 of MLB's.** With luck taken off the spread (sd) is 7.79 (.31) and 6.56 (.14): .84. Right .93, left .87. Past 0 degrees: 18.5 (.8) and 16.9 (.6), .91. **A little too alike, not much.** *The level, 5 short, is partly the written marks'.*
+
+**In words: what our bat gives, and whether the rest makes part 5's shape**
+- **Gives:** the law's average, depth, no pitch-speed slope, the tie among fair balls. **Doesn't give:** the rise with tilt, the bat-speed slope, half of 610's tie among all touched balls.
+- **Bat speed pushes the right way but is small** (reckoned, nothing fitted): hard grounders come off swings 5 mph faster than soft ones (73.2 and 68.1, right). At MLB's +.34 on low balls that is 1.7 degrees between them. Our error between soft and hard is about 7 to 8 degrees at the middle ball on written marks: **about a fifth.**
+- **Tilt spreads, it doesn't shift:** a steep bat's topped ball goes a few degrees more to pull, a flat one's less, against a scatter of about 20 degrees. It would thin the middle only slightly.
+- **What goes in is also off for hard balls:** the bat points 1.1 and .9 degrees less to pull than MLB's, and attack is over launch by 1.5 less. At MLB's slopes that is about 1.8 degrees short. 610 saw the same and tied it to the half-missing tie. *Likely, not shown.*
+- **Soft balls pulled too much isn't explained by any of 1 to 4.** Their bat's direction is within a degree of MLB's. That leaves the steer rule's own part for weak contact (its scatter, stray share and ground map). *A guess; nothing was tested.*
+- **What cancels:** the law's average is right from a slope too small on low pitches and too big on high ones. Grounders pulled past 20 degrees are short when hard (right 62 to 66 of 1,000, left 7 to 43) and over when soft (63 and 77), so a count over all speeds understates both.
+
+**Told and got.** *The architect's five:* 1 wrong (no tilt, so no rise). 2 right on pooled balls as 660 counted (.0 for .27); hitter against hitter both are zero. 3 right for both sides taken whole (85 up: 1.15, 1.12), one group of four under it (1.08). 4 wrong among fair balls (ours is as strong); on 610's cut about half in the middle strips. 5 wrong (.93).
+*Mine:* 1 wrong three ways (ours moves .17 by height, MLB's .05; our slope .597 is a hair under my .60; not above MLB's). 2 right. 3 right. 4 wrong among fair balls. 5 right (1.08 to 1.19). 6 right (.84).
+
+**Chosen after rows were seen** (`after.py`, `tie610.py`): 660's home-plate point; bat speed by group; the middle over all speeds; 610's own cut, for which the same four seasons were played again with balls glanced back recorded too (every fair row the same as before). `groups5.py` was mended after it failed to open a file: ours is read from the engine's own fielded direction, not `rec21`'s rows, so it isn't row for row the reader 692 used (MLB's side repeats 692's 195 and 249 as 194 and 249).
+**Not verified:** the camera's error (3.8 and 3.6 may be too big); `m9` or `t5` were not played beside `joined`, so the small moves from 692's figures (in this table's order 1.20, 1.16, 1.11, 1.13) aren't traced to an arm or to the reader.
+**My decisions (Claude's defaults):** thirds of height as the second cut; fifths of each side's own direction; fair balls first in part 4; pull share past 15 degrees; Colorado's and our high parks out; Savant fetched one request at a time with curl's own name, no refusal.
+**Next (the architect's):** whether the third try on direction starts from soft and hard contact in the steer rule, with bat speed as a small added term, and whether a hitter's tilt is worth having at all.
