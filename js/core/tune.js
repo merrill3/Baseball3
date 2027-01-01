@@ -1181,7 +1181,7 @@
     //     lost, err: the share scored an error when it cost the out. P: the pitcher's own (slow: their chance under 60 mph; by: their chance by speed and how the
     //     ball comes; err as { at, v }: by speed; air: the share of level balls in the air they don't hold), C.slow: the catcher's, four: { at, ev, err } by man.
     //     P.airLost: seconds such an air ball costs them. A STAND-IN: in MLB it goes off them, often to another man, and the game has no such play (695).
-    //     A ball an infielder misplays stays theirs too: a stand-in for one that goes off their glove to another man (692a).
+    //     A ball an infielder misplays stays theirs too: a stand-in for one that goes off their glove to another man (692, 693).
     //   push: { grip }: a limit on how far a ball spinning forward is pushed on by a bounce, a share of bounceFric's own force (rim, fwd, share: not taken).
     //   spot.by: { empty, first, other } x { R, L } x man: where they stand by the bases and the bat, [deep, across] spreads; three parts: two places to stand.
     //   quick.edge, quick.by: a ball they only just get to is missed more often; a man's own words in quick (not taken).
