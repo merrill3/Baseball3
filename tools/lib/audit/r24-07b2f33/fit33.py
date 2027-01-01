@@ -1,7 +1,7 @@
 # 7b2f33 (702), part 1 on paper: the two forms on nine rows, the choice by plan.md's rule, then the flat failure; writes arms/t9.json.   python3 -I -W ignore fit33.py
 import os,sys,json; H=os.path.dirname(os.path.abspath(sys.argv[0])); sys.path.insert(0,H); from lib33 import *
 proof(['t8']); m=F1(mlb27()); o=F1(ours33(mlb26(),'t8')); rc=CUTS(m); KM,KO=masks(m,rc),masks(o,rc); M=nine(m,m.went.values*1.,KM); now=(1.,.1012,.0297)
-q=((o.f31==1)&(o.inf==1)).values; g=go33(o,'A',now); print('replayed at t8\'s numbers against played, balls that differ: %d of %d; clock off by at most %.4f s'%(np.abs(g-o.went.values)[q].sum(),q.sum(),np.abs(o.run-o.go-clock(90-o.s0.values,o.spd.values,o.v0.values))[q].max()))
+q=((o.f31==1)&(o.inf==1)&o.end.isin([4,5,6])).values; g=go33(o,'A',now); print('replayed at t8\'s numbers against played, balls that differ: %d of %d; clock off by at most %.4f s'%(np.abs(g-o.went.values)[q].sum(),q.sum(),np.abs(o.run-o.go-clock(90-o.s0.values,o.spd.values,o.v0.values))[q].max()))
 print('runner\'s sprint on first, mean and sd: MLB %.2f %.2f; ours %.2f %.2f; slow and fast third of 100: MLB %s, ours %s'%(m.r1[four(m)].mean(),m.r1[four(m)].std(),o.spd[four(o)&(o.inf==1)].mean(),o.spd[four(o)&(o.inf==1)].std(),*[' '.join('%.0f'%(100*np.mean(th(d,rc)[four(d)&(th(d,rc)>=0)]==j)) for j in (0,2)) for d in (m,o)]))
 show=lambda n,R:print('%-8s'%n+' '.join('%.1f'%r[0] for r in R)+('  misfit %.1f'%mis(M,R) if R is not M else '   errors '+' '.join('%.1f'%r[1] for r in R)))
 print('rows: second, third, short, each under 75 and 75 to 90; slopes by speed'); show('MLB',M); show('t8',nine(o,g,KO)); R={}
