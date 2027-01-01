@@ -41,3 +41,18 @@ First only taken, under two outs, launch under 10, no bunts, no Coors, the man t
 6. Double plays he starts, every state with first taken: within 3 of 26.3; the miss is over, not under.
 7. `barC` is .5 to 1.0 s, and the catcher's double plays fall under MLB's.
 8. The four: no guard row MOVED.
+
+## Part 0, what came back (MLB only; before any season's row was read)
+| first only, his balls (MLB, its years, error) | all | under 75 | 75 to 90 | 90 up |
+|---|---|---|---|---|
+| went of 100 | 45.3 (49 43 44) 1.8; 1,118 balls | 37.2 (2.5) | 62.8 (3.5) | 53.4 (3.2) |
+| out at second of went | 90.5 (90 89 92) 1.3; 506 | 90.4 | 88.6 | 92.4 |
+| turned of lead out made | **65.9** (70 61 66) 2.4; 458 | 55.9 | 74.3 | 77.0 |
+| double plays of balls had | 27.0 (2.1) | 18.8 | 41.3 | 38.1 |
+
+Every state with first taken: 49.1, 84.6, **63.2**, 26.3. Catcher, first only: went 15.8 (3.4) of 114 balls; 18 gone, 14 outs, 5 double plays: too few for anything but the went.
+- 🚩 **The "fielder's choice, nobody out" IS an error, nearly always.** Of his 48, 42 have an error in the words (36 his throw, 2 his glove, 4 second's or short's glove) and the runner went on to third in 21; 6 have none. By the event column they are fielder's choices, so 696's "went" holds them and its error rows don't. **Of 100 gone: 8.3 (7.8 10.8 6.2) an error, 1.2 none.** My rule above ("the errors are already out of the 90.5") was wrong.
+- **The four's too** (looked at because their `fail` .0448 was pinned the same way): 357 of 388 have an error, 3.7 of 100 gone; .3 have none.
+- The code has two things for this: a wild feed (.00864 x hands for 100 ft; scored E, everyone up a base, outside "went") and `fail` (no out, no error, the runner stops at second).
+- **So the brief's pin, "out at second of 100 gone, less the errors", is .012 read strictly and .095 read as its 90.5 is counted. Asked the architect before any season is read.**
+- The runner's sprint, slow, middle, fast: went 48.3, 45.8, 42.1 (2.5 to 3.3): fast less slow -6.2 (3.7).

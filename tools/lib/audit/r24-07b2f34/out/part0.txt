@@ -1,0 +1,75 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; rows in play that are fouls: 0
+PITCHER first only
+  went, all                          n 1118: 45.3 (48.8 43.2 44.0) 1.8
+  out of gone, all                   n 506: 90.5 (90.5 88.6 92.5) 1.3
+  turned of lead out, all            n 458: 65.9 (69.8 61.5 66.2) 2.4
+  double plays, all                  n 1118: 27.0 (30.8 23.5 26.9) 2.1
+  first only out, all                n 1118: 40.0 (39.2 41.3 39.3) 1.5
+  went, under 75                     n 675: 37.2 (42.1 33.8 35.9) 2.5
+  out of gone, under 75              n 251: 90.4 (90.3 88.8 92.3) 1.9
+  turned of lead out, under 75       n 227: 55.9 (59.5 47.9 59.7) 3.9
+  double plays, under 75             n 675: 18.8 (22.6 14.3 19.8) 2.4
+  first only out, under 75           n 675: 49.6 (48.0 50.6 50.2) 1.9
+  went, 75 to 90                     n 196: 62.8 (63.6 59.7 64.7) 3.5
+  out of gone, 75 to 90              n 123: 88.6 (88.1 81.1 95.5) 4.1
+  turned of lead out, 75 to 90       n 109: 74.3 (86.5 66.7 69.0) 6.2
+  double plays, 75 to 90             n 196: 41.3 (48.5 32.3 42.6) 4.7
+  first only out, 75 to 90           n 196: 28.1 (27.3 32.3 25.0) 3.2
+  went, 90 up                        n 247: 53.4 (55.0 56.8 48.1) 3.2
+  out of gone, 90 up                 n 132: 92.4 (93.2 94.0 89.5) 2.3
+  turned of lead out, 90 up          n 122: 77.0 (75.6 78.7 76.5) 3.8
+  double plays, 90 up                n 247: 38.1 (38.8 42.0 32.9) 3.1
+  first only out, 90 up              n 247: 23.1 (25.0 22.7 21.5) 2.7
+  went, runner slow                  n 331: 48.3 (46.8 49.6 48.5) 2.7
+  out of gone, runner slow           n 160: 91.9 (94.2 86.4 95.9) 2.9
+  went, runner middle                n 378: 45.8 (52.3 42.9 41.8) 3.3
+  out of gone, runner middle         n 173: 91.3 (89.7 96.3 88.2) 2.5
+  went, runner fast                  n 406: 42.1 (46.8 38.3 41.7) 2.5
+  out of gone, runner fast           n 171: 88.3 (88.1 83.3 93.1) 2.8
+  n 1118; gone 506, outs there 458; no out: fielder's choice 48, of them fielders_choice_out 1, with an error in the words 42
+  errors 23: his throw 11, his glove 13, missed at second 0, missed at first 1; by speed (throw, missed at second): 8 0 1 0 2 0
+PITCHER every state with first taken
+  went, all                          n 1828: 49.1 (50.4 45.6 51.2) 1.8
+  out of gone, all                   n 897: 84.6 (85.0 85.3 83.7) 1.2
+  turned of lead out, all            n 759: 63.2 (63.5 59.7 66.3) 1.9
+  double plays, all                  n 1828: 26.3 (27.2 23.2 28.4) 1.6
+  first only out, all                n 1828: 36.2 (34.9 38.6 35.1) 1.2
+  n 1828; gone 897, outs there 759; no out: fielder's choice 138, of them fielders_choice_out 51, with an error in the words 81
+  errors 36: his throw 17, his glove 20, missed at second 0, missed at first 2; by speed (throw, missed at second): 14 0 1 0 2 0
+CATCHER first only
+  went, all                          n 114: 15.8 (15.6 20.9 10.3) 3.4
+  out of gone, all                   n 18: few
+  turned of lead out, all            n 14: few
+  double plays, all                  n 114: 4.4 (6.2 2.3 5.1) 1.9
+  first only out, all                n 114: 69.3 (68.8 65.1 74.4) 4.3
+  went, under 75                     n 109: 16.5 (16.1 22.0 10.8) 3.6
+  out of gone, under 75              n 18: few
+  turned of lead out, under 75       n 14: few
+  double plays, under 75             n 109: 4.6 (6.5 2.4 5.4) 2.0
+  first only out, under 75           n 109: 71.6 (71.0 68.3 75.7) 4.3
+  went, 75 to 90                     n 4: few
+  out of gone, 75 to 90              n 0: few
+  turned of lead out, 75 to 90       n 0: few
+  double plays, 75 to 90             n 4: few
+  first only out, 75 to 90           n 4: few
+  went, 90 up                        n 1: few
+  out of gone, 90 up                 n 0: few
+  turned of lead out, 90 up          n 0: few
+  double plays, 90 up                n 1: few
+  first only out, 90 up              n 1: few
+  went, runner slow                  n 33: few
+  out of gone, runner slow           n 7: few
+  went, runner middle                n 37: few
+  out of gone, runner middle         n 7: few
+  went, runner fast                  n 44: 9.1 (9.1 10.5 7.1) 4.3
+  out of gone, runner fast           n 4: few
+  n 114; gone 18, outs there 14; no out: fielder's choice 4, of them fielders_choice_out 0, with an error in the words 4
+  errors 5: his throw 3, his glove 0, missed at second 0, missed at first 0; by speed (throw, missed at second): 3 0 0 0 0 0
+CATCHER every state with first taken
+  went, all                          n 173: 21.4 (24.0 22.7 17.5) 3.1
+  out of gone, all                   n 37: few
+  turned of lead out, all            n 25: few
+  double plays, all                  n 173: 5.2 (4.0 4.5 7.0) 1.7
+  first only out, all                n 173: 64.2 (66.0 62.1 64.9) 3.6
+  n 173; gone 37, outs there 25; no out: fielder's choice 12, of them fielders_choice_out 5, with an error in the words 7
+  errors 5: his throw 3, his glove 0, missed at second 0, missed at first 0; by speed (throw, missed at second): 3 0 0 0 0 0

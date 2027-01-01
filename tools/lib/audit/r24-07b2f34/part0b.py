@@ -1,0 +1,14 @@
+# 7b2f34 (703), part 0, second look (still MLB only): what the "fielder's choice, nobody out" plays are, by flag; the pitcher, the catcher and the four, first only and every state. Counts only.   python3 -I -W ignore part0b.py
+import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(sys.argv[0]))); from lib34 import *; from multiprocessing import Pool
+K=dict(tP=r'throwing error by pitcher',gP=r'(?:fielding|missed catch) error by pitcher',tO=r'throwing error by (?:first|second|third|short|catcher)',c2=r'(?:missed catch|catching|fielding) error by (?:second|short)',c1=r'(?:missed catch|catching|fielding) error by first',e_=r'\berror\b',to3=r'to 3rd',b2=r'^[^.]*?to 2nd')
+def one(f):
+    d=pd.read_csv(f,encoding='utf-8-sig',usecols='launch_angle launch_speed des home_team events game_pk at_bat_number on_1b on_2b on_3b outs_when_up hit_location game_year'.split()); s=d.des.fillna('').str.lower(); d=d[d.launch_angle.notna()&d.launch_speed.notna()&(d.launch_angle<10)&~s.str.contains('bunt')&(d.home_team!='COL')&d.on_1b.notna()&(d.outs_when_up<2)&d.events.isin(['fielders_choice','fielders_choice_out','force_out','grounded_into_double_play','double_play','field_error'])]; s=d.des.fillna('').str.lower()
+    return pd.DataFrame(dict(gp=d.game_pk,ab=d.at_bat_number,y=d.game_year,ev=d.launch_speed,man=d.hit_location,only=d.on_2b.isna()&d.on_3b.isna(),e=d.events,**{k:s.str.contains(r).values for k,r in K.items()}))
+if __name__=='__main__':
+    with Pool(4) as p: x=pd.concat(p.map(one,sorted(glob.glob(W+'bip/bip-*.csv'))),ignore_index=True).drop_duplicates(['gp','ab'])
+    gone=x.e.isin(['fielders_choice','fielders_choice_out','force_out','grounded_into_double_play','double_play']); fc=x.e.str.startswith('fielders'); out=gone&~fc
+    for n,k in (('pitcher',x.man==1),('catcher',x.man==2),('the four',x.man.between(3,6)))+tuple((nm[p],x.man==p) for p in (3,4,5,6)):
+        for st,q in (('first only',x.only),('every state',x.only|~x.only)):
+            z=x[k&q&fc]; G=(k&q&gone).sum()
+            print('%-9s %-11s gone %d, no out %d (%.1f of 100) | with an error %d (%.1f of 100): his side\'s throw P %d, other throw %d, pitcher\'s glove %d, second or short\'s glove %d, first\'s glove %d | runner on to third %d | with none %d (%.1f of 100) | by year, with an error %s | errors in the words of plays with the out made %d'%(n,st,G,len(z),100*len(z)/G,z.e_.sum(),100*z.e_.sum()/G,z.tP.sum(),z.tO.sum(),z.gP.sum(),z.c2.sum(),z.c1.sum(),(z.e_&z.to3).sum(),(~z.e_).sum(),100*(~z.e_).sum()/G,' '.join('%.1f'%(100*(z.e_&(z.y==y)).sum()/max(1,(k&q&gone&(x.y==y)).sum())) for y in Y),(x[k&q&out].e_).sum()))
+    z=x[(x.man==1)&x.only&gone]; print('pitcher, first only, of 100 gone by speed, with an error | with none: '+'; '.join('%s %.1f | %.1f'%(en[i],*[100*((z.ev>=a)&(z.ev<b)&z.e.str.startswith('fielders')&c).sum()/((z.ev>=a)&(z.ev<b)).sum() for c in (z.e_,~z.e_)]) for i,(a,b) in enumerate(EV)))
