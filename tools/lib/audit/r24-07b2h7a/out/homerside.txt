@@ -1,0 +1,7 @@
+all                      MLB +0.51 (0.81), n 57576 | made, nothing in -1.11 (1.60); 4 ft in +2.89
+other line, under -30    MLB -17.21 (8.93), n 2648 | made, nothing in -451.22 (906.99); 4 ft in -447.22
+other gap                MLB +1.85 (1.88), n 8941 | made, nothing in -4.50 (4.28); 4 ft in -0.50
+center                   MLB +0.05 (1.47), n 24890 | made, nothing in -1.07 (3.58); 4 ft in +2.93
+pull gap                 MLB -1.63 (2.33), n 11381 | made, nothing in -5.86 (2.74); 4 ft in -1.86
+pull line, 30 up         MLB -2.40 (3.63), n 8486 | made, nothing in -33.66 (29.36); 4 ft in -29.66
+pull line, launch 28 up  MLB +2.93 (3.12), n 3214 | made, nothing in +32.42 (137.58); 4 ft in +36.42
