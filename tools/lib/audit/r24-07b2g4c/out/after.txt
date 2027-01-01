@@ -1,0 +1,14 @@
+a. both sides, middle depth and direction: MLB | ours by the rule | ours, glanced back in | the glanced alone
+  all touched  29.0 -1.1 | 29.3 -0.6 | 28.7 0.2 | 28.0 -0.7
+  low          31.0 1.9 | 29.5 -0.7 | 30.5 2.4 | 33.9 7.2
+  hard low     29.5 -1.0 | 27.2 -4.0 | 27.4 -2.1 | 29.6 1.1
+b. fair only, hard low: depth MLB 28.2 ours 26.6
+c. fair low balls by depth (MLB's 10 30 50 70 90): share 95 up, mean lost: MLB | ours | ours with 1.9 inches of error drawn on
+  band 1 32.9 0.160 | 34.1 0.144 | 35.8 0.144
+  band 2 38.4 0.165 | 44.5 0.143 | 44.2 0.145
+  band 3 42.3 0.161 | 44.3 0.157 | 43.9 0.158
+  band 4 45.0 0.159 | 40.2 0.174 | 40.3 0.174
+  band 5 37.0 0.191 | 31.8 0.206 | 32.5 0.204
+  band 6 12.4 0.324 | 11.3 0.335 | 13.6 0.319
+d. right share of fair low balls 95 up: MLB 38.6, ours 38.9, ours with MLB's share at each depth 39.7
+d. left  share of fair low balls 95 up: MLB 37.5, ours 39.8, ours with MLB's share at each depth 38.5

@@ -30,3 +30,5 @@ def fm(a,y,q=Q): # the mixed aims' fair draws: mean of the years' marks
     return np.mean([np.percentile(x[np.abs(x)<=45],q) for x in (a[:,y==k] for k in np.unique(y))],0)
 fs=lambda a:100*(np.abs(a)<=45).mean()
 aimmid=lambda d:S['A']+S['bat']*d.ad+S['inside']*d.ins-S['topped']*d.u-(S['under']-S['topped'])*3*np.log1p(np.exp(d.u/3))
+def backs(): # every ball our bats touched in the 1,000 spent games, glanced back or not; launch and exit speed as Savant would read them
+    b=pd.DataFrame(np.fromfile(W+'/back734.f32','f4').reshape(-1,10).astype(float),columns='back R mph ins bs aa ad dep la ev'.split()); b['R']=b.R==1; b['u']=b.la-b.aa; b['lost']=(1-b.ev/(1.23*b.bs+.2116*b.mph)).clip(0,.7); return b
