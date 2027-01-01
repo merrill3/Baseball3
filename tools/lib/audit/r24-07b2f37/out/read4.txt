@@ -1,0 +1,8 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t11 51.2 | 21.8; t11n 51.1 | 21.8; t12 51.2 | 21.8; rows in play that are fouls: 0
+OTHER STATES, read only (MLB gone = any base ahead)
+first and second: second double plays MLB 47.9 (52 49 44) 2.2 | t11 52.5 null +0.2 | t12 55.3 (56 56 56 53) 1.3: +7.4*
+first and second: short double plays MLB 53.4 (53 55 53) 1.4 | t11 57.3 null -0.3 | t12 59.6 (57 59 59 62) 1.2: +6.2*
+first and third: second double plays MLB 36.5 (38 38 34) 2.3 | t11 46.6 null +7.0 | t12 50.5 (57 50 53 42) 3.2: +14.0*
+first and third: short double plays MLB 49.5 (57 40 51) 5.0 | t11 52.9 null +2.3 | t12 59.4 (55 61 63 58) 2.1: +10.0 MOVED
+full: second double plays          MLB 39.6 (40 34 45) 3.3 | t11 48.4 null -1.3 | t12 53.3 (54 54 55 50) 2.3: +13.7*
+full: short double plays           MLB 49.8 (53 44 51) 2.8 | t11 51.8 null +2.9 | t12 53.7 (59 52 51 54) 2.2: +3.9

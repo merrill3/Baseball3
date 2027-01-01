@@ -41205,3 +41205,117 @@ Out there by the runner's third (slow, middle, fast): 91.9, 91.3, 88.3 (2.5 to 2
 - **The owner's answer: yes.** So after the judged play: a pass, or a miss with the new ground ball nearer MLB than today's game on every row group, makes the arm as judged the working ground ball, its misses recorded as known misses (as 689b did for the steal), and the work goes on.
 - **Still stops for the owner** (the architect's own limits on the question, stated when asking): the new ground ball worse than today's game on any row group; any fifth try; anything to `main`.
 - *Claude's default for "every group of rows":* the groups are named in the pass rule, written before seeds 687 to 690 are played, and "nearer" is by that rule's one ruler, not chosen after.
+
+### 706. Step 7b2f37: the man who steps on second himself: his turn, and carry or feed chosen for two (part `t12` on a scratch copy; no verdict). **One number for both men, .38 s from touching the bag to letting go (it was about .6). Double plays of 100 chances on balls inside 30 ft: short 56.0 for MLB's 55.5 (`t11` 47.7), second 59.0 for 56.3 (51.6). Short's double plays with first only reach 54.0 for 54.0 (50.9). Three things are wrong with it: short under 75 mph is still low (30.4 for 39.0, past two errors on pooled balls too); second now takes it himself 63.5 of 100 for MLB's 31.3 (43.1); and the four's double plays pass MLB's (47.7 for 44.8; 46.0). It is the rule and the turn TOGETHER that send second to the bag himself; the turn without the rule fits the pinned rows nearly as well on paper** (Jan 1, 2027; `claude/r24-07b2f37`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; 687 to 690 and 561 to 566 not played; one round; `tools/lib/audit/r24-07b2f37/`, told first in `plan.md`)
+
+*First only taken, under two outs, launch under 10, balls caught in the air out of both sides unless said. MLB 2024 to 2026 on its 15 ft squares, ours put on the same squares. Years or seasons in brackets, then the error. \* past two errors from MLB. "Null" is what `t11` moves by with one more draw a ground ball. Proof, balls in play a game: MLB 51.3, `t11` 51.2, `t11n` 51.1, `t12` 51.2, no fouls; low balls 21.9, 21.8, 21.8, 21.8.*
+
+**Needs the architect's eye**
+1. **Keep the rule or not.** On paper, the same .38 s without the rule: misfit 11.5 for 10.2 with it, and second himself 42.9 of 100 gone for 62.7 (MLB 31.3); short 35.9 for 50.5 (MLB 48.1). The rule buys short's share and loses second's. *Seen after the fit; not played.*
+2. **The brief's condition for a second round was met** (short under 75: 2.4 errors on pooled balls) **and I did not play one.** The same fit on all three arms' balls gives one number, .38 s, again: a second round would have been the same part. The miss is by speed (both men low under 75, second high at 75 up), and a turn by man can't mend that.
+3. **The rule cannot change who goes to second** (read in the code, written in `plan.md` first): he goes if either way passes his bar, and the sooner way decided that already. So 705's four "gone" rows were not a test of this part; they move by luck only.
+
+#### Part 0. Double plays of 100 chances near second
+| balls | MLB | `t11` | `t11n` |
+|---|---|---|---|
+| second, under 30 ft, under 75 | 95 of 222: 42.8 (45 46 38) 3.3 | 88 of 317: 27.8 | 28.1 |
+| second, under 30 ft, 75 up | 480 of 799: 60.1 (59 59 62) 1.7 | 935 of 1667: 56.1 | 54.3 |
+| short, under 30 ft, under 75 | 122 of 313: 39.0 (37 40 39) 2.8 | 70 of 289: 24.2 | 28.8 |
+| short, under 30 ft, 75 up | 587 of 965: 60.8 (63 59 60) 1.6 | 852 of 1645: 51.8 | 53.9 |
+| second, 30 to 45, under 75; 75 up | 49 of 243: 20.2 (3.6); 474 of 934: 50.7 (1.6) | 22.8; 55.8 | 18.4; 59.3 |
+| short, 30 to 45, under 75; 75 up | 90 of 254: 35.4 (5.0); 654 of 1084: 60.3 (2.3) | 31.1; 63.7 | 33.7; 63.9 |
+
+Ours is low inside 30 ft at both men and both speeds, and not low at 30 to 45.
+
+#### Parts 1 and 2. The levers and the paper fit
+| Lever | Pinned by | Acts in |
+|---|---|---|
+| `BALL.two.near.two` (the rule) | nothing | carry or feed only; second and short, ball exactly inside 22 ft, a force at second, under two outs, and only when both ways pass his bar |
+| `BALL.two.own` .38 s (in place of .594 + .0047 a foot turned back) | double plays of 100 chances inside 30 ft, by man and speed (four rows) | his relay after his own carry; through the rule, his choice |
+
+The table held against the code, so no message before the fit. Replay with levers off against the same 5,063 balls as played: gone 82.8 for 82.7, himself 51.1 for 51.1, two 46.4 for 46.3.
+
+| On `t11`'s and `t11n`'s balls | second under 75, 75 up; short under 75, 75 up | misfit | not used to choose: himself of gone, second; short |
+|---|---|---|---|
+| MLB | 42.8, 60.1; 39.0, 60.8 | | 31.3; 48.1 |
+| levers off | 29.5, 55.3; 26.7, 52.7 | 53.2 | 42.9; 35.9 |
+| the rule alone | 29.5, 55.5; 26.8, 53.0 | 50.4 | 35.6; 39.9 |
+| **the rule, one number .38** [.34 to .41] | 36.5, 63.3; 31.9, 60.1 | **10.2** | 62.7; 50.5 |
+| the rule, two: second .43 [.38 to .47], short .31 [.24 to .36] | 35.1, 61.6; 33.3, 61.9 | 7.9 | 59.2; 51.6 |
+| .38, no rule | 36.1, 61.1; 31.3, 57.8 | 11.5 | 42.9; 35.9 |
+
+- **One number by the rule written first** (two only if they save more than 4; they save 2.3). The two numbers lean the way the brief supposed: second turns back and is slower.
+- **The fit is not good:** 10.2 over four rows with one number. The slow balls want about .05 to .20 s, the hard ones more.
+- **The rule alone moves both men toward MLB** (second down 7.3, short up 4.0). The quicker turn then sends both to the bag, second 27 of 100 more.
+
+#### Part 3. `t12` beside `t11`, the null pair and MLB
+| of 100 | MLB | `t11` (null's shift) | `t12` | less MLB |
+|---|---|---|---|---|
+| **Pinned, two, under 30 ft:** second under 75 | 42.8 (45 46 38) 3.3 | 27.8 (+.3) | 35.3 (34 32 40 35) 2.7 | -7.5 |
+| second 75 up | 60.1 (59 59 62) 1.7 | 56.1 (-1.7) | 63.5 (66 60 61 68) 2.0 | +3.4 |
+| short under 75 | 39.0 (37 40 39) 2.8 | 24.2 (+4.6) | 30.4 (30 31 26 34) 2.6 | **-8.6\*** |
+| short 75 up | 60.8 (63 59 60) 1.6 | 51.8 (+2.1) | 61.0 (60 63 58 63) 1.2 | +.2 |
+| second, short, both speeds | 56.3; 55.5 | 51.6; 47.7 | 59.0; 56.0 | +2.7; +.6 |
+| **two at 30 to 45 ft:** second under 75; 75 up | 20.2; 50.7 | 22.8; 55.8 | 18.9; 57.4 | -1.2; +6.6\* (null +3.4) |
+| short under 75; 75 up | 35.4; 60.3 | 31.1; 63.7 | 32.5; 63.5 | -3.0; +3.2 |
+| **Unfitted, himself of gone under 30 ft:** second | 31.3 (33 29 32) 1.6 | 43.1 (-.5) | **63.5** (63 64 64 62) 1.2 | **+32.2\*** |
+| short | 48.1 (42 48 54) 3.6 | 37.0 (-2.3) | 52.0 (54 49 53 51) 1.3 | +3.8 |
+| **gone under 30 ft (705's):** second under 75; 75 up | 73.4; 84.2 | 69.7; 87.3 | 67.8; 87.3 | -5.6; +3.1\* |
+| short under 75; 75 up | 70.6; 85.8 | 69.6; 85.8 | 64.4; 86.4 | -6.2; +.6 |
+| **out at second of gone, by feet** (0-30, 30-60, 60-90, 90 up) | 96.8, 96.2, 95.0, 95.7 | 96.4, 95.2, 95.3, 94.9 | 97.5, 94.4\*, 95.7, 96.7 | +.7, -1.8, +.7, +.9 |
+
+- **Pooled, all three arms replayed at `t12`'s number** (misses in errors): second -1.7 and +1.9, short **-2.4** and -.3.
+- **"Gone" on pooled balls as played:** second -4.8 (1.4 errors) and +2.8 (**2.1**); short -3.7 (1.1) and +.6 (.4).
+
+**Double plays, first only**
+| | MLB | `t11` (null) | `t12` |
+|---|---|---|---|
+| the brief's count (balls caught in the air left in): **short** | 54.0 (54 55 53) .8 | 50.9 (52.4) | **54.0** (52 56 52 56) 1.1 |
+| **second** | 43.1 (43 42 43) .8 | 43.5 (43.4) | **45.8** (45 45 45 49) .9; just past two errors\* |
+| first; third | 37.5; 39.7 | 37.1; 40.2 (34.2; 39.5) | 34.8; 40.3 |
+| caught balls out: **the four** | 44.8 (45 45 45) .4 | 46.0 (46.1) | **47.7** (47 48 47 49) .5 \* |
+| first, second, third, short | 33.9, 43.4, 40.6, 54.9 | 40.0, 44.8, 41.7, 52.2 | 38.0\*, 47.1\*, 42.0, 55.3 |
+
+**Read only, sorted by what he did**
+| | MLB | `t11` | `t12` | ours late by, seconds: `t11`, `t12` |
+|---|---|---|---|---|
+| second himself, two of 100 outs | 84.0 (2.3) | 60.9 | 75.1 | +.30, +.12 (.04) |
+| short himself | 83.4 (1.7) | 58.3 | 72.7 | +.24, +.13 (.02) |
+| second's feed | 64.7 (2.0) | 65.0 | 65.2 | -.08, -.10 (.01) |
+| short's feed | 56.7 (2.9) | 60.2 | 66.2 | -.07, -.15 (.02) |
+
+**Guards, beside the null pair's shift: none in the list moved.**
+- Went: second 78.3 (`t11` 78.0) for 76.2\*; short 82.2 (82.2) for 82.8; first 71.6 (74.1) for 65.2\*; third 69.7 (70.9) for 71.8. Runner's slopes, under 75, 75 to 90, 90 up: -11.8, -7.2, -6.4 for MLB's -9.2, -7.0, -8.4 (`t11` -8.5, -6.9, -6.2; null -12.1, -6.7, -6.3).
+- The pitcher's three rows 46.3, 89.5, 66.0 for 44.7, 89.9, 64.8.
+- Of 1,000 at the bat, hits then errors: first 4.2, 1.6\* for 4.7, 2.2; second 10.9, 3.3\* for 10.8, 2.6; third 18.7\*, 4.6\* for 19.8, 5.8; short 19.2\*, 5.0 for 16.7, 5.2. Infield hits 63.8\* (`t11` 63.5) for 61.3.
+- Runs a team a game 4.358 (4.37 4.28 4.34 4.44); `t11` 4.330, null 4.350. Read only.
+- **Other states, read only, all further past MLB:** first and second: second 55.3\* (52.5) for 47.9, short 59.6\* (57.3) for 53.4. First and third: second 50.5\* (46.6, null +7.0) for 36.5, short 59.4 (52.9) for 49.5. Full: second 53.3\* (48.4) for 39.6, short 53.7 (51.8) for 49.8. The rule and the turn act there too.
+
+#### What the number trades against, and what cancels
+- **Trades:** a shorter turn helps both men's slow balls and short's double plays; it costs second at 75 up, second's share himself and the four's total.
+- **Cancels, 1:** speed: inside 30 ft both men are low under 75 mph, and second is high at 75 up. The totals by man look better than their halves.
+- **Cancels, 2:** relays: after a carry still .12 to .13 s late, after a feed now .10 to .15 early. Near the bag the level is right partly because one covers the other. The early fed relay is 695's pivot, not a lever here.
+- **Cancels, 3:** before this step, short's missing double plays hid others' surplus in the four's total. With short right the total is +2.8: first +4.1, second +3.8, third +1.4.
+- **Cancels, 4:** short himself 52.0 for 48.1 is right by the rule's push and the turn's push adding up; at second the same two pull opposite ways and the turn wins.
+
+#### Told and got
+- **The architect's: one right of three.** (1) Short's double plays within two errors of 54.0: **right** (54.0). (2) Himself toward MLB's for both: **wrong** by second (up 20, not down); short right (37.0 to 52.0). On the brief's own test this doesn't clear the turn as a cause: the rule alone moves both the right way. (3) The four "gone" rows within two errors on pooled balls: **wrong by a hair** (second at 75 up, 2.1 errors); this part can't touch that row, which was +3.1 on `t11`.
+- **Mine: five right of eight.** (1) The rule alone moves himself under 5 for both: **wrong** (second 7.3, short 4.0). (2) One number serves: **right**. (3) .2 to .45 s: **right**. (4) Four rows within two errors: **wrong** (short under 75). (5) Second's share goes up, short's up: **right**. (6) Out at second under 30 ft moves under 1.5: **right** (+1.1). (7) Short's double plays up 1 to 3, second's by less: **wrong** by a hair (+3.1; second +2.3). (8) Runs under .03: **right** (+.028; null +.020).
+
+#### Chosen by me (Claude's defaults), or after rows were seen
+- **Before:** both speeds as rows (the brief says "by man"); the "more than 4" rule; the luck (.3035 s) and floor (.2 s) of every turn kept; his own `release` still counts; a tie goes to the sooner at second; the wait for the cover man at first is part of what he believes.
+- **After:** the refit on three arms (`out/fit-pooled.txt`) and not playing round two; `gone37.py`; reading the "no rule" line as an alternative.
+- **Not done:** `tools/test.js`, `gametest` on the repository and the page check: nothing in the game changed. No new-seed check.
+
+**My advice:** don't take `t12` as it stands. The turn is real (short's count lands on MLB's, unfitted in all), but the rule with a turn this quick sends second to the bag twice as often as MLB's. Two ways on, both on paper first: the turn without the rule, or first the fed relay, which is .10 to .15 s early on both men; slowing it lowers the four's surplus, but with the rule it would push still more carries. So I'd try **the turn without the rule** next, then read the pivot after a feed again. The slow balls near the bag (both men low by 7 to 9) need their own cause.
+
+*Checksums on `c37`, all checks passed: levers off, none `7aa3cff8`, `t9` `8ecad8d6`, `t10` `d609d87f`, `t11` `56ff8118`; null `t11n` `7b20725a`; **`t12` `3244a7a4`**.*
+
+### 706a. Ruling on 706 (the carrier's turn): **merged; `t12` (`3244a7a4`) is NOT taken as it stands; `t11` stays the base. The quicker turn is real (short's double plays with first only land on MLB's, 54.0 for 54.0, unfitted), but with the rule "carry or feed chosen for two" and one turn of .38 s for both men, second takes the ball to the bag himself 63.5 of 100 gone for MLB's 31.3 (it was 43.1), and the four's double plays pass MLB's (47.7 for 44.8). The brief's second round is asked of the same session, on paper first** (the architect, Jan 1, 2027)
+- **Merged** by squash; `state.md` joined keeping both sides; marker search clean; 706 present once; nothing under `js/`, `tools/tests` or the five docs. `t12` not replayed by me, as it isn't taken.
+- **The measure first** (MLB, `t11`, `t12`). Double plays of 100 chances on balls inside 30 ft of second: second under 75 mph 42.8, 27.8, 35.3; 75 up 60.1, 56.1, 63.5. Short under 75 39.0, 24.2, 30.4 (past two errors); 75 up 60.8, 51.8, 61.0. Himself of 100 gone: short 48.1, 37.0, 52.0; second 31.3, 43.1, **63.5**.
+- **Told and got (mine):** 1 right (short's double plays). 2 wrong (second went the wrong way). 3 no test (the rule can't change who goes; I hadn't seen that). **One of three.**
+- **What cancels (706's four):** both men low under 75 mph against second high above; relays late after a carry (.12 s) against early after a feed (.10 to .15 s: 695's pivot); short's old shortfall had hidden a surplus by first, second and third in the four's total (+2.8 with short right); short's share is right by two pushes adding up.
+- **My mistake in the brief:** I let one number serve both men "if the paper misfit says so", and pinned it on double plays, which can't tell the men apart. What tells them apart is who takes it himself, and that row was left unfitted. *A second baseman at the bag must turn back toward first; a shortstop is already going that way.*
+- **Ruled: the brief's second round, by the same session, on paper first.** Two candidates, the rule for choosing between them written before either is fitted: (i) one turn, no rule; (ii) the rule, with a turn for each man, each pinned by his own share taken himself (31.3, 48.1), the double plays inside 30 ft unfitted. The one with the smaller misfit on all six rows (the four double-play rows and the two shares) is played once as `t12b`. Report 706b.
+- **Left with a cause unknown, recorded:** both men's double plays on soft balls near the bag (low by 7 to 9 of 100 chances); the other states with a second man on went further past MLB.

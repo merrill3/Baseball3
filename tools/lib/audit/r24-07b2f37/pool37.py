@@ -1,0 +1,5 @@
+# 7b2f37 (706): is a second round owed? t11's, t11n's and t12's balls replayed at t12's rule and number, the four pinned rows; each arm's alone; t12 as played.   python3 -I -W ignore pool37.py
+import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(sys.argv[0]))); from lib37 import *
+AR=['t11','t11n','t12']; proof(AR); X=json.load(open(W+'arms/t12.json'))['BALL.two.own']; M=FD(mlb36()); m6=mlb26(); O={a:FD(ours37(m6,a)) for a in AR}; G={a:dpr(o,True,np.where(o.end==4,X['2B'],X['SS'])) for a,o in O.items()}; y=np.concatenate([O[a].y.values+1000*j for j,a in enumerate(AR)])
+for p,t,a,b in ROW+[(p,'both',0,200) for p in (4,6)]:
+    m=pc(M[ck(M,p,a,b)],TU1); k=np.concatenate([ck(O[q],p,a,b) for q in AR]); v=val(np.concatenate([G[q] for q in AR])[k],y[k]); print('%-6s %-8s MLB %.1f (%.1f) | pooled %.1f (%.1f) n %d: %+.1f, %.1f errors |'%(nm[p],t,m[0],m[1],v[0],v[1],k.sum(),v[0]-m[0],(v[0]-m[0])/np.hypot(m[1],v[1])),' '.join('%s %.1f'%(q,100*G[q][ck(O[q],p,a,b)].mean()) for q in AR),'| t12 played %.1f'%pc(O['t12'][ck(O['t12'],p,a,b)],TU1)[0])
