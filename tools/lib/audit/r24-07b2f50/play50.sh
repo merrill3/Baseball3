@@ -1,0 +1,7 @@
+#!/bin/sh
+# 7b2f50 (722): 7b2f48's play48.sh on c49 (rec48.js: rec40's recorders and the batter's speed); ours differ only in the copy and the seeds.   sh play50.sh check ARM .. | SEEDS="631 632 633 634" sh play50.sh ARM ..   A season already played is never played again.
+H=$(cd "$(dirname "$0")" && pwd); C=/root/w/c49; export A=$C/tools/lib/audit; mkdir -p /root/w/s31 /root/w/s30 /root/w/s26 /root/w/s651 /root/w/s28 /root/w/s15
+for k in 18 19 20 21 26 28 29 30 31 33 34 36 37 38b 40 47 48 49; do mkdir -p $A/r24-07b2f$k; cp $H/../r24-07b2f$k/rec*.js $A/r24-07b2f$k/ 2>/dev/null; done; cd $C
+if [ "$1" = check ]; then shift; printf '%s\n' "$@" | B3_TWEAK=$A/r24-07b2f48/rec48.js xargs -P 4 -I{} sh -c 'echo "c49 {}: $(LEVERS="$(cat /root/w/arms/{}.json)" OUT=/root/w/s31/check-{} node tools/gametest.js 1000 7 2>&1 | grep -io "checksum[: ]*[0-9a-f]*\|all checks passed\|Error:.*" | sort -u | tr "\n" " ") recorder files $(ls /root/w/s31/check-{}* | wc -l)"'; rm -f /root/w/s31/check-*; exit; fi
+for a in "$@"; do for s in $SEEDS; do [ -e /root/w/s31/$a-$s/ok ] && echo "already played: $a $s" >&2 || echo $a $s; done; done | xargs -r -P 4 -L1 sh -c 'd=/root/w/s31/$0-$1; mkdir -p $d; B3_TWEAK=$A/r24-07b2f48/rec48.js OUT=$d.f32 LEVERS="$(cat /root/w/arms/$0.json)" node tools/audit.js engine-cache --seasons=1 --seed=$1 --out=$d > $d.log 2>&1 && touch $d/ok || { echo "FAILED $0 $1"; tail -3 $d.log; }'
+for d in s26 s651 s28 s15 s30; do ln -sfn /root/w/s31/* /root/w/$d/ 2>/dev/null; done; ls -d /root/w/s31/*/ok | wc -l
