@@ -1,0 +1,4 @@
+#!/bin/sh
+# 7b2f55 (724): the check, then t16f's and k75's 631 to 634 again with rec55.js alone, into /root/w/s55.   sh play55.sh
+H=$(cd "$(dirname "$0")" && pwd); C=/root/w/c49; A=$C/tools/lib/audit; mkdir -p /root/w/s55 $A/r24-07b2f55; cp $H/rec55.js $A/r24-07b2f55/; cd $C; export B3_TWEAK=$A/r24-07b2f55/rec55.js
+for a in t16f k75; do for s in 0 631 632 633 634; do echo $a $s; done; done | xargs -P 4 -L1 sh -c 'd=/root/w/s55/$0-$1; mkdir -p $d; export OUT=$d LEVERS="$(cat /root/w/arms/$0.json)"; if [ $1 = 0 ]; then echo "$0 with rec55: $(node tools/gametest.js 1000 7 2>&1 | grep -io "checksum[: ]*[0-9a-f]*\|all checks passed\|Error:.*" | sort -u | tr "\n" " ")"; else node tools/audit.js engine-cache --seasons=1 --seed=$1 --out=$d > $d.log 2>&1 || { echo FAILED $0 $1; tail -3 $d.log; }; fi'; ls -l /root/w/s55/*.c55 | awk '{print $5,$9}'
