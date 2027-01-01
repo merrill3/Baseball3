@@ -1,0 +1,5 @@
+CUTS .8 to 1.2, state 1: 296 catches, no distance 0, thirds at [121.0, 147.0] ft; no exit speed 0
+CUTS .8 to 1.2, state 2: 91 catches, no distance 0, thirds at [128.0, 143.0] ft; no exit speed 0
+CUTS 1.2 up, state 1: 517 catches, no distance 0, thirds at [150.0, 166.0] ft; no exit speed 0
+CUTS 1.2 up, state 2: 222 catches, no distance 0, thirds at [154.0, 168.0] ft; no exit speed 0
+steals table: runner-seasons 1986, tries 13280; no count 0

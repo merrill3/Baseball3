@@ -44806,3 +44806,78 @@ Missed catches by the word, `y5` and `y5n`: 617 for 570 worth, 2.0 errors (736 f
 - **A fault of mine it shows:** 713 and 715 fitted a start back at about the catch (-.08, +.08 s) and tripped a stop rule that took a start from contact for granted. The rule was right to stop a fit that cancelled at two bases; its reading ("another piece is wrong") was only half right.
 - **The hole in it:** a share of fooled runners that may move with the angle, the time in the air, the outs, the score and the runner can fit any table. It counts as a cause only if MLB shows it where a race can't. So 7b2f54 counts: the full count against other counts and runners who don't steal (going runners); balls long in the air by exit speed, depth and the catch's words (fooled runners); the first baseman's and pitcher's catches by who is on (holding against the other target). **No model and no fit in it.** A fourth paper model, if the checks give forms, is mine to brief after; a build is not in sight yet.
 - **Question 33 is still with the owner, so 34 is not sent** (one at a time).
+
+### 742. Step 7b2f54: the doubled-off runner: outside answer 32's checks on MLB's rows (counting only; no model, no fit, no arm). **Going runners are shown, but worth only 1.0 (.5) of first base's 31.0. Holding is shown: the first baseman's own-foot out falls from 83.1 to 21.7 of 100 with second taken. Fooled runners pass the written rule on one look of four, deep catches with a man on second only (29.3 for 6.8), and those are HARD balls, not soft loopers; at first base nothing separates. The word check can't be read: MLB's words drop "sharply" and "softly" whenever two are out on the play** (Jan 1, 2027; `claude/r24-07b2f54`; nothing in `js/` or `tools/tests`; no season played; `tools/lib/audit/r24-07b2f54/doubled/`; `plan.md` committed first, but its first push was refused, so it went up after 721's rows were read and before any new rate)
+
+**721's rows came back to the last digit:** first only 31.0, second only 16.7, third only 20.7; first only by seconds 65.1, 45.1, 18.6. Balls in play a game 51.3. All rows: doubled off per 100 catches (2024, 2025, 2026), error, catches. THIN = under 30 catches.
+
+#### 1. Going runners (man on first only): SHOWN
+| | full count | two strikes | the rest | not full | full less not full |
+|---|---|---|---|---|---|
+| all | 44.1 (44 42 46) 6.0 of 68 | 25.8 (3.5) of 256 | 31.8 (1.9) of 614 | 30.0 (27 30 34) 2.3 of 870 | **+14.1 (6.4)**, 2.2 errors |
+| under .8 s | 66.7 (29.4) of 6 THIN | 53.3 (12.9) of 15 THIN | 69.0 (17.4) of 42 | 64.9 (13.0) of 57 | +1.8 (32.2) |
+| .8 to 1.2 s | 62.5 (67 58 64) 8.6 of 32 | 44.4 (5.9) of 72 | 42.9 (3.3) of 224 | 43.2 (2.9) of 296 | **+19.3 (9.0)** |
+| over 1.2 s | 20.0 (14 27 17) 7.3 of 30 | 15.4 (6.2) of 169 | 20.1 (2.1) of 348 | 18.6 (3.2) of 517 | +1.4 (8.0) |
+
+| Not a full count, by steals tried | 2 or fewer | 3 to 14 | 15 or more | most less fewest |
+|---|---|---|---|---|
+| all | 24.1 (20 23 30) 3.0 of 220 | 31.3 (3.0) of 412 | 33.2 (35 31 34) 3.1 of 238 | **+9.1 (4.3)**, 2.1 errors |
+| under .8 s | 70.0 (14.7) of 10 THIN | 64.3 (18.2) of 28 THIN | 63.2 (11.1) of 19 THIN | -6.8 (18.4) |
+| .8 to 1.2 s | 40.5 (5.7) of 74 | 43.1 (4.8) of 137 | 45.9 (5.4) of 85 | +5.3 (7.9) |
+| over 1.2 s | **11.8 (7 7 22) 5.0 of 136 (the floor)** | 21.1 (2.7) of 247 | 20.9 (3.5) of 134 | +9.1 (6.1) |
+
+- **Worth: 1.0 (.5) runners of 100.** A full count is only 7.2 (1.2) of 100 first-only catches (8.2 of all balls in play). Full count by tries, all THIN: 42.1, 34.6, 56.5.
+- The full count adds nothing on balls over 1.2 s, where an explanation was wanted; the error there (8.0) is too wide to rule it out. Runners who steal are doubled off more on other counts too: going, or a bigger lead; these rows can't say which.
+
+#### 4. First base: HOLDING IS SHOWN
+| Man on first, and | first baseman catches: own foot | throw to first | another base | nobody | pitcher catches: own foot | throw to first | another base | nobody |
+|---|---|---|---|---|---|---|---|---|
+| first only | **83.1 (74 85 89) 4.6** of 154 | 0 | 0 | 16.9 (4.6) | 0 | 57.4 (45 62 69) 7.0 of 54 | 0 | 42.6 (7.0) |
+| first and third | 77.3 (8.9) of 22 THIN | 0 | 4.5 (5.6) | 18.2 (8.7) | 0 | 42.9 (22.2) of 7 THIN | 14.3 (13.2) | 42.9 (19.2) |
+| first and second | **21.7 (18 21 25) 5.3** of 60 | 1.7 (1.8) | 20.0 (5.2) | 56.7 (6.4) | 6.7 (6.4) | 13.3 (9.7) of 15 THIN | 53.3 (15.5) | 26.7 (21.7) |
+| bases full | 42.1 (12.5) of 19 THIN | 0 | 10.5 (7.0) | 47.4 (15.9) | 11.1 (10.5) | 22.2 (13.9) of 9 THIN | 11.1 (10.5) | 55.6 (17.5) |
+
+- **The first baseman:** the fall is 61.5 (7.0), outs at second make up 21.7 (5.3), and **39.8 (8.8) is left over**. So it is nobody at the bag, with about a third going to second instead.
+- **The pitcher:** throws to first fall 44.1 (12.0) and outs at second rise 53.3 (15.5): all of it moves to second. THIN (15 catches), so a lean only.
+
+#### 2. A ball long in the air (not a full count)
+| | under 75 mph | 75 to 90 | 90 up | soft less hard | near | middle | far | far less near |
+|---|---|---|---|---|---|---|---|---|
+| first only, over 1.2 s | 13.0 (4.0) of 146 | 24.1 (6.0) of 166 | 18.0 (2.7) of 205 | -5.0 (4.8) | 25.9 (5.7) of 170 | 10.1 (3.4) of 169 | 19.7 (3.0) of 178 | -6.2 (6.4) |
+| second only, over 1.2 s | 9.4 (3.6) of 64 | 18.2 (4.7) of 66 | 21.7 (7.8) of 92 | -12.4 (8.6) | 6.8 (9 0 11) 3.4 of 73 | 14.9 (4.1) of 74 | **29.3 (18 42 30) 6.9** of 75 | **+22.5 (7.7)**, 2.9 errors |
+| first only, .8 to 1.2 s | 70.0 (12.1) of 20 THIN | 61.8 (7.0) of 68 | 34.6 (3.3) of 208 | +35.4 (12.5) | 68.4 (4.8) of 95 | 37.1 (4.9) of 97 | 26.0 (4.3) of 104 | -42.5 (6.4) |
+| second only, .8 to 1.2 s | 40.0 (37.5) of 5 THIN | 15.8 (8.5) of 19 THIN | 16.4 (4.5) of 67 | +23.6 (37.8) | 20.0 (10.0) of 30 | 6.9 (4.7) of 29 THIN | 25.0 (7.7) of 32 | +5.0 (12.6) |
+
+- Cut points in feet, set before the rates: 150 and 166; 154 and 168; 121 and 147; 128 and 143. Among second basemen's and shortstops' catches only, over 1.2 s: first only -4.1 (5.8); second only **+20.1 (9.1)**.
+- **By the written rule a share of fooled runners is SHOWN, with a man on second only** (deep less near past two errors, floor 11.8). **On first base: not shown.** Two cautions: the floor is 11.8 give or take 5.0, so it isn't surely over 8; and the deep catches are hard balls (middle exit speed 94 mph for the near ones' 77), while soft balls double off fewer. "A soft looper that looks like a hit" gets no support; "a hard ball that looks through" stays open.
+- *After the rates were seen:* it isn't nearness to the bag. Deep catches are as far from second as near ones (71 and 77 ft), and among catches in the half nearer the bag it still goes 10.0, 12.8, 32.4. Both kinds of out rise: own foot 2.7 to 9.3, throw 4.1 to 20.0.
+
+#### 3. The catch's words: CAN'T BE READ (counts as not shown)
+One of 2,014 low catches carries a listed word ("foul territory"); diving, leaping, jumping and the rest: none in 31,881 catches. And no word could be used: **"sharply" or "softly" is on 0 of 582 plays that made two, and on 228 of the other 1,432.** MLB writes a double play without them, so a word follows the result.
+
+#### 5. The rest
+- **Sprint speed, of 100 a ft/s:** first only, under 1.0 s, not full -1.7 (2.7) of 159; second only, over 1.2 s +1.1 (1.9) of 246. No slope either way.
+- **Outfielders under 25 degrees, 150 to 220 ft: no catches** with a man on first only or second only (2 in all states). Nothing to read.
+- **Third base, one out, by the score:** within 2 runs 16.7 (2.8) of 174, 3 runs 8.7 (4.2) of 46, 4 or more 5.8 (3.2) of 69: **+10.9 (4.3) in a close game**. Third only: 34.9 (8.8) of 43 for 0 of 12 THIN.
+
+#### Told beforehand
+- **The architect's:** 1 (full count +10) held, +14.1 (6.4). 2 (floor 10 or more) held on the number, 11.8 (5.0), not surely. 3 (soft balls 1.5 times) missed, it leans the other way. 4 (a word 1.3 times) missed: can't be read. 5 (own foot falls by half) held, by three quarters.
+- **Mine:** worth 1 to 4 held, just (1.0); full count 10 to 16 of 100 missed (7.2); under 30 listed words missed as written (2,601 "foul territory" among all launches; 1 among low catches); nothing at second missed (deep catches); near over far at first held in sign only; steals past two errors (1 in 4) held.
+
+**What surprised me:** the deep hard catch at second; the full count doing nothing over 1.2 s; a word missing because of the result.
+**Claude's defaults:** the subfolder `doubled/` (the folder and the remote branch already held step 723's work under the same number; merged, nothing lost); Savant's season steals in place of a count from the same files, which hold none; "made up" read as what is left past two errors; the cut points and word list. **Chosen after a rate was seen:** `after54.py` only (nearness to the bag, the words against the result, why the outfield cell is empty). Six looks were planned for the fooled runner and four could be read.
+**A trap for the next step:** the old scratch copies no longer build from today's `js/`; `HANDOFF.md` says how. **Not done:** nothing in the brief but the empty outfield cell.
+
+### 742a. Ruling on 742 (the doubled-off runner: outside answer 32's checks): **accepted. No build. The answer's structure half stands. Shown on MLB's rows: the first baseman holding the runner (the largest thing at first base), and runners going with the pitch (real, but 1 of first base's 31 and nothing where the puzzle was). Refuted: "a soft looper that looks like a hit" (soft balls double off fewer). What shows in its place, with a man on second only: hard balls caught deep (29.3 of 100 for 6.8 near, every year). The play has forms for one more paper now, where each number has its own contrast; that paper waits its turn behind the first look's** (the architect, Jan 1, 2027)
+- **Merged** by squash, no conflict; marker search clean; 742 present once; files: `tools/lib/audit/r24-07b2f54/doubled/` and `state.md`. **A fault of mine:** the step's number was already 723's (its folder, brief and remote branch). The session put its work in a subfolder and merged the old branch, nothing lost; I check a number against the folder list and the remote before naming a step from now on.
+- **Going runners: real and small.** A full count doubles off 44.1 of 100 for 30.0 on other counts (+14.1, error 6.4), but a full count is 7 of 100 catches: worth 1.0 (.5) of 31.0, and nothing on balls in the air over 1.2 s (+1.4, error 8.0). The answer's estimate (4 to 8) was several times too large. Our game already plays going runners; they are not the missing piece.
+- **Holding: shown, and it reorders the play at first base.** On the first baseman's own catches with a man on first only he steps on the bag for the out on **83 of 100** (74, 85, 89 by year); with second taken too, 21.7, and the out goes to second on 20. The pitcher's catches: a throw to first on 57 of 100 with first only. **So first base's fall with time in the air (65, 45, 19) is largely WHO catches a ball that short in the air (the pitcher and the first baseman, at the bag), not the runner's clock:** at .8 to 1.2 s, catches near home double off 68 and far ones 26. The three papers that raced every runner from contact were fitting a mix of fielders with one clock.
+- **Fooled runners: the answer's picture is refuted, another shows.** Soft balls double off FEWER (first only over 1.2 s: 13.0 under 75 mph for 18.0 at 90 up; second only 9.4 for 21.7). What passes the written rule is one look of four: man on second only, over 1.2 s, caught deep 29.3 (18, 42, 30) for near 6.8 (9, 0, 11), 2.9 errors, and those are hard balls (94 mph in the middle for 77). Four looks give one past two errors by luck about 1 time in 6, but not one at 2.9 that holds in each year. *My reading, reasoned and not measured:* a runner who isn't forced goes on a hard ball that looks through the infield, and an infielder who gets to it has an easy out. The floor at first (runners who don't steal, not a full count, over 1.2 s) is 11.8 (5.0): not surely anything.
+- 🚩 **A trap for every reader, found here:** MLB's play text drops "sharply" and "softly" from any play that made two outs (0 of 582, for 228 of the other 1,432). **A word in the description follows the result.** On the list before R's final review: any earlier reader that split plays by the description's adverbs.
+- **No slope with sprint speed in either clean cell** (-1.7 (2.7), +1.1 (1.9)): as the answer's pushback said, a 15 ft way back isn't a sprint. **Third base with one out: +10.9 (4.3) in a close game:** the runner going on contact, which belongs with the infield-in build (738a) as a row to read.
+- **What cancels:** first base's level by time in the air came out of a mix of who caught it; the second baseman's and shortstop's catches carry second's flat 16 to 18 on deep hard balls over and near ones under.
+- **Told and got (mine): three of five** (the full count +10: yes; the floor 10 or more: yes on the number, not surely; the first baseman's own foot falls by half: yes; soft balls more: no, the other way; the catch's words: can't be read).
+- **Ruled, Claude's defaults:**
+  1. **One more paper, the fourth model, and it is a different model:** a race from the catch by WHO caught it and where that fielder stands (the first baseman at the bag when holding); a throw made only when it looks sure (the "nobody" shares pin the bar); how far the man on second has gone by how hard and deep the ball is; the surest out, one runner a play. **Each number from its own contrast, none fitted together; judged on rows it didn't use, with the chance a right model passes said first.** A paper costs no try.
+  2. **Its turn: after the first look's response paper** (739a), by size: the doubled-off runner is about 190 double plays a league-season of which ours makes about 15; the first look moves 2.9 strikeouts of 100 for a third of all batters.
+  3. **If that paper fails too,** I don't brief a fifth: the play goes to the owner as a known miss to record for R or not.

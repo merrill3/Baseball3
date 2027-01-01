@@ -1,0 +1,16 @@
+state 1, 1.2 up: all 18.6 (17 14 25) 3.2 of 517
+   speed: under 75 13.0 (14 5 19) 4.0 of 146 | 75 to 90 24.1 (19 17 36) 6.0 of 166 | 90 up 18.0 (17 18 20) 2.7 of 205 | soft less hard -5.0 (4.8)
+   feet (150, 166): near 25.9 (20 19 37) 5.7 of 170 | middle 10.1 (15 4 12) 3.4 of 169 | far 19.7 (15 20 26) 3.0 of 178 | far less near -6.2 (6.4)
+   second and short only: near 23.3 (21 14 31) 4.9 of 86 | middle 8.5 (14 2 10) 3.5 of 141 | far 19.1 (14 22 22) 3.1 of 162 | far less near -4.1 (5.8)
+state 1, .8 to 1.2: all 43.2 (40 46 44) 2.9 of 296
+   speed: under 75 70.0 (58 83 100) 12.1 of 20 THIN | 75 to 90 61.8 (56 55 76) 7.0 of 68 | 90 up 34.6 (32 40 32) 3.3 of 208 | soft less hard +35.4 (12.5) PAST TWO
+   feet (121, 147): near 68.4 (62 73 71) 4.8 of 95 | middle 37.1 (32 44 39) 4.9 of 97 | far 26.0 (27 25 26) 4.3 of 104 | far less near -42.5 (6.4) PAST TWO
+   second and short only: near - of 0 | middle 43.8 (38 75 25) 15.0 of 16 THIN | far 25.6 (22 24 31) 4.9 of 78 | far less near -
+state 2, 1.2 up: all 17.1 (12 21 19) 2.8 of 222
+   speed: under 75 9.4 (15 6 5) 3.6 of 64 | 75 to 90 18.2 (17 21 17) 4.7 of 66 | 90 up 21.7 (6 31 28) 7.8 of 92 | soft less hard -12.4 (8.6)
+   feet (154, 168): near 6.8 (9 0 11) 3.4 of 73 | middle 14.9 (8 22 16) 4.1 of 74 | far 29.3 (18 42 30) 6.9 of 75 | far less near +22.5 (7.7) PAST TWO
+   second and short only: near 10.0 (17 0 14) 5.5 of 30 | middle 15.8 (6 26 14) 5.9 of 57 | far 30.1 (19 43 30) 7.2 of 73 | far less near +20.1 (9.1) PAST TWO
+state 2, .8 to 1.2: all 17.6 (16 13 24) 4.0 of 91
+   speed: under 75 40.0 (100 25) 37.5 of 5 THIN | 75 to 90 15.8 (20 0 29) 8.5 of 19 THIN | 90 up 16.4 (12 16 23) 4.5 of 67 | soft less hard +23.6 (37.8)
+   feet (128, 143): near 20.0 (11 9 40) 10.0 of 30 | middle 6.9 (0 11 12) 4.7 of 29 THIN | far 25.0 (36 20 18) 7.7 of 32 | far less near +5.0 (12.6)
+   second and short only: near 0.0 (0) 0.0 of 1 THIN | middle 50.0 (100 33) 33.3 of 4 THIN | far 46.7 (57 33 40) 12.9 of 15 THIN | far less near +46.7 (12.9) PAST TWO

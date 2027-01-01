@@ -1,0 +1,12 @@
+first baseman first only        first by own foot 83.1 (74 85 89) 4.6 of 154 | by a throw 0.0 (0 0 0) 0.0 of 154 | another base 0.0 (0 0 0) 0.0 of 154 | nobody 16.9 (26 15 11) 4.6 of 154
+first baseman first and third   first by own foot 77.3 (71 78 83) 8.9 of 22 THIN | by a throw 0.0 (0 0 0) 0.0 of 22 THIN | another base 4.5 (0 0 17) 5.6 of 22 THIN | nobody 18.2 (29 22 0) 8.7 of 22 THIN
+first baseman first and second  first by own foot 21.7 (18 21 25) 5.3 of 60 | by a throw 1.7 (0 5 0) 1.8 of 60 | another base 20.0 (18 16 25) 5.2 of 60 | nobody 56.7 (65 58 50) 6.4 of 60
+first baseman full              first by own foot 42.1 (20 62 33) 12.5 of 19 THIN | by a throw 0.0 (0 0 0) 0.0 of 19 THIN | another base 10.5 (0 12 17) 7.0 of 19 THIN | nobody 47.4 (80 25 50) 15.9 of 19 THIN
+   first and second: own falls 83.1 to 21.7 (gap +61.5 (7.0) PAST TWO); outs at second 21.7 (18 21 25) 5.3 of 60; left over +39.8 (8.8)
+   second taken (both): own falls 83.1 to 26.6 (gap +56.5 (6.8) PAST TWO); outs at second 19.0 (14 19 23) 4.4 of 79; left over +37.5 (8.1)
+pitcher       first only        first by own foot 0.0 (0 0 0) 0.0 of 54 | by a throw 57.4 (45 62 69) 7.0 of 54 | another base 0.0 (0 0 0) 0.0 of 54 | nobody 42.6 (55 38 31) 7.0 of 54
+pitcher       first and third   first by own foot 0.0 (0 0 0) 0.0 of 7 THIN | by a throw 42.9 (100 33 33) 22.2 of 7 THIN | another base 14.3 (0 33 0) 13.2 of 7 THIN | nobody 42.9 (0 33 67) 19.2 of 7 THIN
+pitcher       first and second  first by own foot 6.7 (0 0 12) 6.4 of 15 THIN | by a throw 13.3 (0 33 12) 9.7 of 15 THIN | another base 53.3 (25 33 75) 15.5 of 15 THIN | nobody 26.7 (75 33 0) 21.7 of 15 THIN
+pitcher       full              first by own foot 11.1 (20 0) 10.5 of 9 THIN | by a throw 22.2 (20 25) 13.9 of 9 THIN | another base 11.1 (20 0) 10.5 of 9 THIN | nobody 55.6 (40 75) 17.5 of 9 THIN
+   first and second: thr falls 57.4 to 13.3 (gap +44.1 (12.0) PAST TWO); outs at second 53.3 (25 33 75) 15.5 of 15 THIN; left over -9.3 (19.5)
+   second taken (both): thr falls 57.4 to 16.7 (gap +40.7 (10.3) PAST TWO); outs at second 37.5 (22 33 50) 9.9 of 24 THIN; left over +3.2 (14.3)
