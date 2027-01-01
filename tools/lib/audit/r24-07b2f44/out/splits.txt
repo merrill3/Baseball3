@@ -1,0 +1,9 @@
+549 batters, sprint speed 27.5
+5 ft: 0.55 s (10th 0.53, 90th 0.57), a ft/s more -0.004
+10 ft: 0.86 s (10th 0.83, 90th 0.90), a ft/s more -0.010
+15 ft: 1.13 s (10th 1.09, 90th 1.18), a ft/s more -0.016
+20 ft: 1.37 s (10th 1.32, 90th 1.42), a ft/s more -0.021
+30 ft: 1.80 s (10th 1.73, 90th 1.88), a ft/s more -0.032
+45 ft: 2.39 s (10th 2.30, 90th 2.50), a ft/s more -0.049
+60 ft: 2.94 s (10th 2.83, 90th 3.08), a ft/s more -0.065
+90 ft: 4.02 s (10th 3.85, 90th 4.25), a ft/s more -0.110
