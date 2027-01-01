@@ -1,0 +1,84 @@
+proof, balls in play a game: MLB 51.27; joined2 51.08; y4 51.19; joined2n 51.24; y4n 51.16
+
+1. INPUT. Missed catches, of 1,000 first throws in time (out or missed), not a feed two.err rules: lever x Hands of those covering | got; a season
+  base 1 1B  lever 1.1 | 1.2 (0.1) [1.4 1.1 1.3 1.1] of 100586 | 25134 throws and 31.2 missed a season; at the lever 26.9
+  base 1 2B  lever 11.4 | 7.7 (3.3) [7.1 7.8 0.0 16.1] of 1171 | 293 throws and 2.2 missed a season; at the lever 3.3
+  base 1 P   lever 11.4 | 13.0 (1.1) [12.5 12.4 11.0 16.1] of 11141 | 2784 throws and 36.2 missed a season; at the lever 31.7
+  base 2 2B  lever 4.2 | 3.1 (1.0) [3.8 3.3 2.6 2.6] of 3228 | 807 throws and 2.5 missed a season; at the lever 3.4
+  base 2 SS  lever 5.3 | 5.4 (2.7) [12.1 5.6 4.7 0.0] of 742 | 185 throws and 1.0 missed a season; at the lever 1.0
+  base 3 3B  lever 28.8 | 36.5 (13.5) [21.7 21.7 62.5 38.5] of 192 | 48 throws and 1.7 missed a season; at the lever 1.4
+  base 3 SS  lever 28.8 | 0.0 (0.0) [0.0] of 1 | 0 throws and 0.0 missed a season; at the lever 0.0
+  base 4 C   lever 28.8 | 18.2 (7.4) [33.0 0.0 10.8 23.8] of 329 | 82 throws and 1.5 missed a season; at the lever 2.4
+  mean Hands multiplier: P 1.00, C 1.00, 1B 1.04, 2B 1.00, 3B 0.99, SS 1.02, LF 1.02, CF 1.02, RF 1.01
+  y4: missed 306, lever x mean Hands 285, +1.3 errors; by who: P 145 for 127, C 6 for 9, 1B 125 for 112, 2B 19 for 27, SS 4 for 4
+  y4n: missed 312, lever x mean Hands 288, +1.4 errors; by who: P 149 for 130, C 11 for 10, 1B 119 for 112, 2B 26 for 28, SS 3 for 4
+  together 618 for 573, +1.9 errors
+  all 76 a season, the lever on those throws 70
+  by who covers, a season: MLB | the new word | the covering man on a failed feed (two.err, in joined2 too) | both
+   P   26 | 36 | 0 (joined2 0) | 36 (3) [35 34 31 45]
+   C   4 | 1 | 0 (joined2 0) | 1 (1) [3 0 1 2]
+   1B  26 | 31 | 0 (joined2 0) | 31 (3) [36 29 32 28]
+   2B  15 | 5 | 11 (joined2 15) | 16 (2) [20 14 11 20]
+   3B  2 | 2 | 0 (joined2 0) | 2 (1) [1 1 3 2]
+   SS  14 | 1 | 9 (joined2 9) | 10 (2) [13 9 10 7]
+   all 87 (11) [109 76 76] | 76 (4) [82 70 70 84] | 20 (2) [26 17 18 20]
+
+2. INPUT. Drops, fair balls 10 degrees up, of 1,000 caught or dropped: MLB | joined2 | y4 | y4n
+  outfield under 80 ft     1.4 | 1.9 (0.1) [2.1 2.0 1.7 1.9] of 110527 | 1.6 (0.1) [1.5 1.8 1.5 1.5] of 111168 | 1.6 (0.1) [1.8 1.4 1.5 1.7] of 110807
+  outfield 80 ft or more   7.6 | 2.0 (0.3) [1.6 1.8 2.3 2.3] of 22890 | 7.6 (0.6) [7.0 9.2 6.9 7.6] of 22911 | 7.7 (0.6) [8.0 7.9 6.3 8.7] of 22897
+  infield line             7.6 | 1.1 (0.4) [1.3 1.2 1.2 0.6] of 6489 | 7.2 (1.4) [7.3 4.3 10.9 6.4] of 6566 | 5.8 (1.5) [5.3 2.5 5.5 9.7] of 6597
+  infield fly              4.8 | 1.8 (0.7) [2.3 1.2 1.2 2.5] of 3356 | 3.0 (1.2) [1.1 1.3 6.1 3.5] of 3353 | 5.3 (1.2) [3.6 3.6 7.0 6.9] of 3398
+  infield pop              4.0 | 2.0 (0.3) [2.4 1.9 2.6 1.0] of 23342 | 4.1 (0.7) [5.2 1.9 4.8 4.5] of 23252 | 4.8 (0.5) [5.3 5.9 3.4 4.6] of 23310
+
+3. NOT INPUTS. Outs lost to errors, a season
+  all                        MLB 1327 (31) [1385 1278 1319] | joined2 1088 (17) [1099 1100 1116 1037] | y4 1218 (17) [1261 1214 1191 1205]
+  fumble                     MLB 675 (17) [698 641 684] | joined2 518 (11) [511 509 547 507] | y4 528 (11) [519 545 514 536]
+  wild                       MLB 447 (12) [447 451 443] | joined2 290 (11) [305 306 291 258] | y4 292 (18) [344 283 283 258]
+  feed                       MLB 0 (0) [0 0 0] | joined2 199 (7) [197 204 200 194] | y4 192 (7) [192 193 189 194]
+  catch                      MLB 87 (11) [109 76 76] | joined2 0 (0) [0 0 0 0] | y4 76 (4) [82 70 70 84]
+  drop                       MLB 118 (6) [130 110 115] | joined2 81 (4) [86 81 79 78] | y4 129 (6) [125 123 136 133]
+  a man ahead of the batter  MLB 282 (10) [277 275 293] | joined2 205 (7) [202 212 207 200] | y4 203 (7) [207 205 200 202]
+  the batter's own           MLB 1045 (32) [1107 1003 1025] | joined2 883 (16) [897 888 909 837] | y4 1014 (16) [1055 1009 991 1003]
+    joined2n all 1122 (25) [1102 1191 1121 1074]
+    y4n all 1227 (18) [1234 1197 1233 1243]
+
+4. NOT INPUTS. Drops of 1,000, foul catches in, as 729: by man, by ball
+  1B             MLB 2.3 (0.5) [3.1 1.2 2.4] of 7495 | joined2 1.1 (0.3) [1.2 1.2 1.6 0.2] of 17068; 4 | y4 3.2 (0.6) [4.7 1.6 3.3 3.0] of 17008; 13
+  2B             MLB 4.0 (0.6) [4.8 3.5 3.7] of 9518 | joined2 2.4 (0.5) [3.0 2.7 1.8 2.2] of 9188; 5 | y4 5.7 (1.6) [5.1 1.4 8.4 7.6] of 9194; 13
+  3B             MLB 3.5 (0.7) [4.3 3.2 2.9] of 7814 | joined2 1.0 (0.3) [1.7 0.5 1.3 0.4] of 9033; 2 | y4 2.9 (0.6) [1.8 2.9 3.5 3.3] of 9076; 6
+  SS             MLB 4.9 (1.5) [7.5 2.2 5.0] of 9547 | joined2 1.9 (0.6) [0.8 1.7 3.3 1.7] of 4791; 2 | y4 3.2 (1.2) [5.0 1.7 5.3 0.8] of 4751; 4
+  LF             MLB 3.0 (0.3) [2.6 3.4 2.9] of 28218 | joined2 2.2 (0.2) [2.2 2.1 2.0 2.6] of 43719; 24 | y4 2.5 (0.2) [2.8 2.6 2.6 2.1] of 44268; 28
+  CF             MLB 1.8 (0.2) [2.0 1.6 1.8] of 37757 | joined2 1.9 (0.2) [2.4 2.0 1.5 1.6] of 49671; 23 | y4 2.8 (0.3) [2.1 3.4 2.8 2.8] of 49812; 34
+  RF             MLB 2.2 (0.3) [2.1 2.6 1.7] of 29604 | joined2 1.5 (0.2) [1.2 1.4 1.9 1.4] of 45089; 16 | y4 2.2 (0.2) [2.1 2.7 1.6 2.3] of 45242; 25
+  outfield line  MLB 3.1 (0.4) [2.8 4.0 2.5] of 22011 | joined2 1.6 (0.2) [1.6 1.6 1.9 1.2] of 29873; 12 | y4 1.8 (0.2) [2.1 1.6 2.0 1.6] of 30022; 14
+  outfield fly   MLB 1.7 (0.2) [1.8 1.6 1.8] of 63639 | joined2 2.0 (0.1) [2.1 2.0 1.7 2.0] of 90954; 44 | y4 2.4 (0.2) [2.0 3.1 2.3 2.3] of 91634; 55
+  outfield pop   MLB 3.7 (0.6) [3.4 4.3 3.5] of 9929 | joined2 1.8 (0.3) [1.6 1.6 1.8 2.0] of 17652; 8 | y4 4.2 (0.5) [4.3 4.4 3.4 4.6] of 17666; 18
+  infield line   MLB 7.6 (1.4) [9.1 4.9 8.7] of 7096 | joined2 1.1 (0.4) [1.2 1.2 1.2 0.6] of 6531; 2 | y4 7.1 (1.3) [7.2 4.3 10.8 6.3] of 6616; 12
+  infield fly    MLB 4.7 (1.2) [6.0 2.4 5.7] of 3646 | joined2 1.7 (0.7) [2.2 1.2 1.1 2.4] of 3460; 1 | y4 2.9 (1.1) [1.1 1.2 5.9 3.4] of 3434; 2
+  infield pop    MLB 2.6 (0.5) [3.6 2.1 2.2] of 26114 | joined2 1.3 (0.2) [1.5 1.3 1.7 0.7] of 36111; 11 | y4 2.7 (0.5) [3.3 1.3 3.1 2.9] of 35996; 24
+  outfield       MLB 2.3 (0.2) [2.2 2.4 2.1] of 95579 | joined2 1.8 (0.1) [1.9 1.9 1.7 1.9] of 138479; 64 | y4 2.5 (0.1) [2.3 2.9 2.3 2.4] of 139322; 87
+  infield        MLB 3.8 (0.7) [4.9 2.6 3.8] of 36856 | joined2 1.3 (0.2) [1.5 1.2 1.6 0.8] of 46102; 15 | y4 3.3 (0.6) [3.7 1.7 4.4 3.4] of 46046; 38
+
+5. NOT INPUTS. Missed catches by base and by outs, a season (MLB: all its 87; ours both words)
+  base 1                     MLB 56 (8) [72 47 48] | joined2 0 (0) [0 0 0 0] | y4 70 (4) [73 65 63 78]
+  base 2                     MLB 25 (3) [31 25 20] | joined2 24 (2) [25 22 29 20] | y4 24 (2) [31 21 21 22]
+  base 3                     MLB 2 (1) [2 0 3] | joined2 0 (0) [0 0 0 0] | y4 2 (1) [1 1 3 2]
+  base 4                     MLB 4 (1) [4 4 5] | joined2 0 (0) [0 0 0 0] | y4 1 (1) [3 0 1 2]
+  0 out                      MLB 26 (9) [42 12 24] | joined2 9 (1) [6 11 9 10] | y4 36 (3) [34 31 37 42]
+  1 out                      MLB 39 (4) [41 41 34] | joined2 15 (3) [19 11 20 10] | y4 33 (4) [44 30 25 34]
+  2 out                      MLB 22 (3) [26 23 18] | joined2 0 (0) [0 0 0 0] | y4 27 (3) [30 26 26 28]
+
+6. Read only (the next step's): where men end, of 100: batter at 2 or better; the man on first two bases or more [n]
+  missed catch   MLB 8, 21 [261, 105] | y4 20, 0 [306, 49]
+  outfield drop  MLB 69, 59 [216, 49] | joined2 25, 0 [256, 68] | y4 20, 0 [349, 107]
+  infield drop   MLB 19, 32 [139, 47] | joined2 0, 0 [68, 22] | y4 0, 0 [168, 37]
+
+7. Level rows, a team-game
+  reached on an error: MLB 0.218 (0.006) | joined2 0.183 (0.003) | y4 0.211 (0.003) | joined2n 0.191 (0.005) | y4n 0.212 (0.002)
+  plays with an error, no bunts:  MLB 0.398 (0.008) | joined2 0.319 (0.007) | y4 0.347 (0.004) | joined2n 0.324 (0.004) | y4n 0.350 (0.002)
+  runs         joined2 4.334 | y4 4.330 | joined2n 4.342 | y4n 4.337
+      y4 less joined2 -0.004 (0.039) [-0.119 +0.009 +0.042 +0.052] | the null copies: joined2n less joined2 +0.008 (0.033) [-0.089 +0.048 +0.021 +0.052], y4n less y4 +0.007 (0.032) [+0.084 -0.023 -0.063 +0.029], y4n less joined2n -0.005 (0.028) [+0.054 -0.063 -0.041 +0.029]
+  hits         joined2 8.007 | y4 8.003 | joined2n 8.010 | y4n 7.988
+      y4 less joined2 -0.003 (0.046) [-0.127 +0.024 +0.091 -0.002] | the null copies: joined2n less joined2 +0.004 (0.051) [-0.127 -0.013 +0.117 +0.038], y4n less y4 -0.015 (0.039) [+0.068 -0.114 -0.037 +0.023], y4n less joined2n -0.022 (0.033) [+0.069 -0.077 -0.063 -0.017]
+  earned share joined2 0.929 | y4 0.924 | joined2n 0.930 | y4n 0.924
+      y4 less joined2 -0.005 (0.001) [-0.006 -0.004 -0.004 -0.006] | the null copies: joined2n less joined2 +0.001 (0.001) [+0.002 +0.003 -0.000 -0.002], y4n less y4 -0.000 (0.001) [+0.001 +0.000 +0.001 -0.002], y4n less joined2n -0.006 (0.001) [-0.008 -0.007 -0.003 -0.007]
