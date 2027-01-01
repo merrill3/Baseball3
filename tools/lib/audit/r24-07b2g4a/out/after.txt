@@ -1,0 +1,33 @@
+a. the law by home-plate origin (MLB, 2024-26): (126,205) against 660's (125.42,198.27)
+    660 origin, flat             n  72528 off +0.510 (0.005) | ad +1.398 (0.009) | b +0.260 (0.013)
+    660 origin, middle           n  72746 off +0.651 (0.004) | ad +1.358 (0.005) | b +0.267 (0.021)
+    660 origin, steep            n  72528 off +0.851 (0.004) | ad +1.233 (0.008) | b +0.286 (0.020)
+b. launch under 10, by speed and side: middles of bat speed, direction, attack less launch, tilt; ball to pull
+  0   up, right MLB  bat 68.1 | direction -0.2 (10 to 90: 43.7) | attack less launch +34.7 | tilt 32.0 | ball 9.2
+  0   up, right ours bat 68.4 | direction -1.1 (10 to 90: 36.1) | attack less launch +36.2 | ball 14.7
+  0   up, left  MLB  bat 67.7 | direction -1.1 (10 to 90: 43.2) | attack less launch +35.4 | tilt 32.8 | ball 12.5
+  0   up, left  ours bat 68.3 | direction -0.8 (10 to 90: 36.3) | attack less launch +36.6 | ball 15.8
+  75  up, right MLB  bat 70.6 | direction -3.3 (10 to 90: 32.9) | attack less launch +18.0 | tilt 31.5 | ball 14.2
+  75  up, right ours bat 69.3 | direction -4.4 (10 to 90: 30.9) | attack less launch +18.0 | ball 13.8
+  75  up, left  MLB  bat 69.8 | direction -4.3 (10 to 90: 31.7) | attack less launch +17.7 | tilt 32.4 | ball 17.6
+  75  up, left  ours bat 69.1 | direction -4.6 (10 to 90: 30.5) | attack less launch +17.2 | ball 15.2
+  95  up, right MLB  bat 73.2 | direction -3.7 (10 to 90: 30.6) | attack less launch +9.9 | tilt 31.5 | ball 10.9
+  95  up, right ours bat 72.7 | direction -4.8 (10 to 90: 28.5) | attack less launch +8.4 | ball 9.5
+  95  up, left  MLB  bat 72.7 | direction -4.0 (10 to 90: 28.3) | attack less launch +9.4 | tilt 32.7 | ball 15.4
+  95  up, left  ours bat 72.6 | direction -4.9 (10 to 90: 28.2) | attack less launch +7.9 | ball 11.6
+c. launch under 10, of 1,000 balls, within 10 degrees of the middle, by speed; shares of all low balls that are each speed
+  right   0 to 130: MLB 177 (1) ours 243 (3) times 1.38 | of low balls MLB 100.0 ours 100.0
+  right   0 to 75: MLB 178 (4) ours 205 (3) times 1.15 | of low balls MLB 21.7 ours 20.6
+  right  75 to 95: MLB 147 (2) ours 223 (4) times 1.52 | of low balls MLB 38.6 ours 40.1
+  right  95 to 130: MLB 206 (2) ours 284 (3) times 1.38 | of low balls MLB 39.8 ours 39.2
+  left    0 to 130: MLB 173 (1) ours 227 (2) times 1.31 | of low balls MLB 100.0 ours 100.0
+  left    0 to 75: MLB 176 (6) ours 192 (3) times 1.09 | of low balls MLB 20.8 ours 19.8
+  left   75 to 95: MLB 144 (3) ours 206 (3) times 1.43 | of low balls MLB 40.7 ours 40.1
+  left   95 to 130: MLB 201 (3) ours 264 (3) times 1.32 | of low balls MLB 38.6 ours 40.1
+d. ours, camera, fouls in, 610's bins of direction (-20 -12 -4 4 12 20): under 10, under 0, under -10 of 100 touched and sent off
+  right under  10 47 45 43 42 42 43 50
+  right under   0 34 32 31 30 29 30 38
+  right under -10 23 21 20 20 19 21 28
+  left  under  10 47 43 43 43 42 43 51
+  left  under   0 34 31 31 30 30 30 39
+  left  under -10 23 20 20 20 19 20 28

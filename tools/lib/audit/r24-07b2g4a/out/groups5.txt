@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/user/Baseball3/tools/lib/audit/r24-07b2g4a/groups5.py", line 10, in <module>
+    f=W+'/s728/joined-%d.f32'%s; a=np.fromfile(f,'f4').reshape(-1,31); q=np.fromfile(f+'.q','f4').reshape(-1,40)[:,:15].astype(float); assert len(a)==len(q) and np.allclose(a[:,0],q[:,0])
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+ValueError: cannot reshape array of size 4400484 into shape (31)

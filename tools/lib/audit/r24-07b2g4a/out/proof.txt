@@ -1,0 +1,12 @@
+MLB  balls in play a game (bunts out, fouls out): 2024: 50.66 (2429 games) 2025: 50.89 (2430 games) 2026: 50.65 (2429 games)
+ours balls in play a game (bunts out, fouls out): 631: 51.27 (2431 games) 632: 50.77 (2431 games) 633: 51.43 (2430 games) 634: 51.16 (2432 games)
+MLB, readings present by year: {2024: 0.923, 2025: 0.96, 2026: 0.965}
+ours, hitters a season [508, 508, 519, 520] direction present 1.000
+  direction    MLB 10 50 90:  -16.2   -0.2   14.8 sd  12.4 | ours 10 50 90:  -16.3   -1.2   13.6 sd  11.7
+  attack angle MLB 10 50 90:   -2.5    9.1   18.9 sd   8.6 | ours 10 50 90:   -1.2    8.4   17.8 sd   7.4
+  bat speed    MLB 10 50 90:   64.6   71.9   77.9 sd   5.7 | ours 10 50 90:   63.8   71.4   77.4 sd   5.5
+  depth        MLB 10 50 90:   20.2   29.9   40.1 sd   7.8 | ours 10 50 90:   20.0   28.9   38.6 sd   7.3
+  pitch speed  MLB 10 50 90:   81.6   90.5   96.3 sd   6.2 | ours 10 50 90:   82.3   90.9   96.2 sd   5.5
+  launch       MLB 10 50 90:  -22.0   14.0   50.0 sd  28.5 | ours 10 50 90:  -21.6   14.7   51.6 sd  29.2
+  exit speed   MLB 10 50 90:   69.5   91.6  104.7 sd  14.0 | ours 10 50 90:   69.8   92.3  104.9 sd  14.4
+  ball to pull MLB 10 50 90:  -31.9    8.8   36.2 sd  27.2 | ours 10 50 90:  -34.2    6.6   36.8 sd  28.1
