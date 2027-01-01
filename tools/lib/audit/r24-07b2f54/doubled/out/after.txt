@@ -1,0 +1,9 @@
+OUTFIELD catches 22952; under 25 degrees 5181; feet from home, 1st, 5th, 50th of 100 [200.0, 223.0, 307.0]; under 25 degrees [110.0, 252.0, 267.0, 316.0]; no distance 40; under 25 degrees and under 220 ft 2, 220 to 260 ft 126
+FULL COUNT of 100 balls in play: all 8.2; first only under two out 6.9; empty bases 8.6; every catch with a man on, under two out 8.0; infield catches under 25 degrees 8.0
+WORDS: of plays whose event made two, with "sharply" or "softly": 0 of 582; of the other low catches 228 of 1432
+SECOND ONLY over 1.2 s, not full, feet from second base at the catch: middle 71; missing 0
+  nearer the bag: 18.0 (19 21 14) 3.6 of 111 | near home 10.0 (12 0 14) 5.5 of 30 | middle 12.8 (7 19 12) 4.9 of 47 | far 32.4 (36 44 18) 8.0 of 34
+  farther: 16.2 (5 21 24) 6.0 of 111 | near home 4.7 (7 0 8) 3.2 of 43 | middle 18.5 (8 29 25) 7.5 of 27 THIN | far 26.8 (0 40 42) 13.6 of 41
+  near: own foot 2.7 (5 0 4) 1.9 of 73 | throw 4.1 (5 0 7) 2.3 of 73 | exit speed 77, seconds 1.46, feet from the bag 77
+  middle: own foot 1.4 (0 4 0) 1.4 of 74 | throw 13.5 (8 17 16) 4.0 of 74 | exit speed 88, seconds 1.46, feet from the bag 62
+  far: own foot 9.3 (4 17 9) 3.8 of 75 | throw 20.0 (14 25 22) 4.6 of 75 | exit speed 94, seconds 1.50, feet from the bag 71
