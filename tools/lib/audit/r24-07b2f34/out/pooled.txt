@@ -1,0 +1,8 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t9 51.2 | 21.9; t9n 51.3 | 21.9; t10 51.1 | 21.8; rows in play that are fouls: 0
+pitcher, balls: MLB 1118, ours 4940; with a race 4785; wild feeds 0.57 of 100 thrown; the cover man later than the ball 19.3 of 100 gone, by 0.101 s (median)
+replayed against played (went, out, turned): 45.8 90.5 66.3 | 42.7 96.0 78.8
+MLB, pinned: 45.3 90.5 65.9
+went by speed: MLB 37.2 62.8 53.4; t9 on paper 37.4 60.9 50.4; its errors, MLB 2.5 3.5 3.2
+bar 0.839 (0.82), failP 0.0932, lateP 0.304: went 45.3 out 90.5 turned 65.9 | went by speed 36.7 60.5 50.1
+on paper, unfitted, by speed: double plays 16.6 41.9 36.0 (MLB 18.8 41.3 38.1); turned of lead out 50.1 76.4 79.5
+catcher, balls: MLB 114, ours 653; went replayed 14.4, played 33.2; MLB 15.8; bar 0.523 gives 15.8; one error of MLB's either way: 0.453 to 0.579

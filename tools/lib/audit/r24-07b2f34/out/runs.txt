@@ -1,0 +1,3 @@
+t9   runs a team-game 4.343 (4.35 4.28 4.41 4.34) | hits of 1,000 at-bats 235.9
+t9n  runs a team-game 4.334 (4.36 4.32 4.29 4.36) | hits of 1,000 at-bats 236.4
+t10  runs a team-game 4.340 (4.35 4.31 4.35 4.36) | hits of 1,000 at-bats 235.4

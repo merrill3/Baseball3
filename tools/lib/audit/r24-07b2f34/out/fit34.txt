@@ -1,0 +1,9 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t9 51.2 | 21.9; t9n 51.3 | 21.9; rows in play that are fouls: 0
+pitcher, balls: MLB 1118, ours 3310; with a race 3194; wild feeds 0.52 of 100 thrown; the cover man later than the ball 20.4 of 100 gone, by 0.099 s (median)
+replayed against played (went, out, turned): 39.3 99.9 86.3 | 40.6 99.9 85.4
+MLB, pinned: 45.3 90.5 65.9
+went by speed: MLB 37.2 62.8 53.4; t9 on paper 29.8 55.3 45.9; its errors, MLB 2.5 3.5 3.2
+bar 0.823 (1.00), failP 0.0930, lateP 0.295: went 45.3 out 90.5 turned 65.9 | went by speed 36.9 60.6 49.9
+on paper, unfitted, by speed: double plays 16.6 42.1 36.3 (MLB 18.8 41.3 38.1); turned of lead out 49.6 76.6 80.3
+catcher, balls: MLB 114, ours 443; went replayed 43.8, played 43.8; MLB 15.8; bar 0.552 gives 15.9; one error of MLB's either way: 0.507 to 0.609
+t10: {'BALL.two.pick': {'home': 0.6, 'late': 0.55, 'homeSd': 0.6, 'at': {'P': [0.823, 0.4], '1B': [0.45, 0.3]}}, 'BALL.two.failP': 0.093, 'BALL.two.lateP': 0.295, 'BALL.two.barC': 0.552}
