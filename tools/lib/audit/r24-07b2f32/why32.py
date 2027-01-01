@@ -1,0 +1,8 @@
+# 7b2f32 (701), part 1: 699's row rebuilt from our season files with its own lines (read30.py's liners), then with its rows that have no result (fouls) left out.   python3 -I -W ignore why32.py ARM ..
+import sys; sys.argv,A=sys.argv[:1],sys.argv[1:]; import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from read32 import *
+HI_=set('MTL NM'.split()); EV=['field_out','force_out','grounded_into_double_play','double_play','fielders_choice_out','sac_fly','triple_play','sac_fly_double_play']; m=mlb(); m=m[(m.ev>=70)&(m.la>=10)&(m.la<25)]; BN=lambda d:np.digitize(d.ev,[80,90,95,100,105])*10+np.digitize(d.la,[13,16,19,22])
+def one(a):
+    d=pd.concat([pd.read_csv(f,sep='\t',usecols='launch_speed launch_angle bb_type events description home_team'.split()) for s in SE for f in sorted(glob.glob(W+'s32/%s-%d/pitches-*.tsv.gz'%(a,s)))]); d=d[~d.home_team.isin(HI_)].rename(columns=dict(launch_speed='ev',launch_angle='la')); d=d[(d.ev>=70)&(d.la>=10)&(d.la<25)]; d['c']=d.events.isin(EV)&(d.bb_type!='ground_ball')
+    def rate(q): w=pd.Series(BN(q)).map(pd.Series(BN(m)).value_counts(normalize=True)/pd.Series(BN(q)).value_counts(normalize=True)).fillna(0).values; return 100*(w*q.c.values).sum()/w.sum()
+    return '%s as 699 read it %.1f; rows of 100 with no result %.1f, by description %s; balls in play only %.1f'%(a,rate(d),100*d.events.isna().mean(),(100*d[d.events.isna()].description.value_counts(normalize=True)).round(1).to_dict(),rate(d[d.events.notna()]))
+with Pool(3) as P: print('MLB, the reader: %.1f'%(100*(out(m)&(m.bb!='ground_ball')).mean())); print('\n'.join(P.map(one,A)))

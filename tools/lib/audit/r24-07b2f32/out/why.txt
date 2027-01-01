@@ -1,0 +1,4 @@
+MLB, the reader: 32.9
+none as 699 read it 24.9; rows of 100 with no result 26.9, by description {'foul': 100.0}; balls in play only 33.8
+hbfw2 as 699 read it 22.6; rows of 100 with no result 35.5, by description {'foul': 100.0}; balls in play only 34.9
+t7b as 699 read it 23.0; rows of 100 with no result 35.4, by description {'foul': 100.0}; balls in play only 35.2

@@ -1,0 +1,5 @@
+MLB rows 0 to 45: 205447; 10 to 25: 78628 by year {2024: 26214, 2025: 26415, 2026: 25999}
+foul flag 15, no event 2, no distance 0.0 of 100, no written place 0.0
+none rows 10 to 25: 102016 caught fouls 173 code x 0 no had 4.4, no landing 0.0
+hbfw2 rows 10 to 25: 98244 caught fouls 104 code x 0 no had 5.1, no landing 0.0
+t7b rows 10 to 25: 96970 caught fouls 40 code x 0 no had 4.9, no landing 0.0

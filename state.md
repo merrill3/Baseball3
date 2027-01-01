@@ -40553,3 +40553,123 @@ Below 0 degrees every cell is inside two errors. Level balls under 70 mph: 24.1,
 - **The session found, before any season was read:** in the code a runner safe at second with nobody out is scored a single, and the game's play check refuses a fielder's choice with no out. **Ruled: on the scratch copy the flat failure is scored a fielder's choice with no out (an at-bat, no hit), as MLB's scorers do** (384 of MLB's 388 are that); the patch may touch `js/core/game.js`'s check for it. The race's own losses (.5 of 100) stay singles for now; their count goes to the port. *Claude's default within "match MLB for rules" (the owner, Dec 29).*
 - **One more count of mine** (`tools/lib/audit/r24arch/gem29.py`, T7): nobody out of 100 plays to second, by feet from second where he had the ball: **1.6 (.5) within 20 ft, 3.5 (.4), 4.4 (.3), 4.5 (.4) beyond.** *So 698b's "flat" holds by speed, runner and man but not by distance: the failure goes with the feed.* **Ruled: the chance applies to a fed ball only, not when he carries it to the bag himself; one number, pinned by won of 100 gone (96.0); the four distance rows are an unfitted test.**
 - Also yes: a bar for the force at second only (home and third keep .12); form (c) with his speed at pick-up worked out from his run.
+
+### 701. Step 7b2f32: balls at launch 10 to 25 degrees: 23 caught of 100 for MLB's 33 (measuring only; no lever, no arm). **Not real: it was the reader's. 699's reader counted our fouls as balls in play: 35 of every 100 of our rows were fouls. With them out the same line reads 35.2 for MLB's 32.9. On the count that uses no ball type, `t7b` gets outs on 37.7 of 100 and MLB 37.2 (hits 62.2 for 62.6). Two things under that even total are real: soft liners (under 80 mph) are outs 3.0 of 100 too seldom, and harder ones too often. Beside it, at launch 25 to 40 the working arm has 2.0 outs of 100 too many, 7.3 at 100 mph up** (Jan 1, 2027; `claude/r24-07b2f32`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no unplayed seed; `tools/lib/audit/r24-07b2f32/`, told first in `plan.md`)
+
+**Proof of the copy:** the checksums came back before anything was read, and again with this step's recorder: `7aa3cff8` (levers off), `39096a04` (`hbfw2`), `8ab20ae1` (`t7b`). MLB: 75,216 balls at launch 10 to 25 with home runs, bunts and Denver out (2024, 2025, 2026). Ours: 92,000 to 97,000 an arm, without the two high parks. Ours is weighted to MLB's mix of speed (5 mph), launch (5 degrees) and the batter's side. In the tables the error is in brackets; `*` is past two errors.
+
+**What 699's row counted** (70 mph up; the reader's own lines rerun in `why32.py`)
+
+| | MLB | none | `hbfw2` | `t7b` |
+|---|---|---|---|---|
+| as 699 read it | 32.9 | 24.9 | 22.6 | **23.0** |
+| our rows that are fouls, of 100 | 0 | 26.9 | 35.5 | 35.4 |
+| the same line, balls in play only | 32.9 | 33.8 | 34.9 | **35.2** |
+
+- **MLB's side:** outs the list doesn't call a ground ball. All are told in the air. The ground-ball outs it leaves out are 1.3 of 100.
+- **Our side:** outs on any ball of 10 degrees up, since our files call those liners; outs on a bounce are in it, .4 of 100. That leak is small.
+- **The fault:** MLB's lists hold balls in play only. Our season files hold every pitch, and a foul there has a speed and a launch too. `read30.py`'s `liners()` never leaves fouls out, so its "launch 0 to 10" row had the same fault beside the one 699 named. `after30.py`'s 0 to 10 row uses other rows and stands.
+
+**Part 1, the second count** (of 100 balls; home runs out first, on both sides)
+
+| launch 10 to 25 | MLB (2024 2025 2026) | none | `hbfw2` | `t7b` (seasons' range) | `t7b` less MLB |
+|---|---|---|---|---|---|
+| **outs** | 37.2 (37.0 37.5 37.0) | 36.0 | 37.3 | **37.7** (37.1 to 38.1) | **+.5 (.3)** |
+| hits | 62.6 (62.8 62.3 62.8) | 63.9 | 62.6 | 62.2 (61.8 to 62.8) | -.4 (.3) |
+| singles | 42.2 (41.7 41.9 42.8) | 41.7 | 41.8 | 41.7 | -.5 (.4) |
+| doubles | 19.1 (19.6 19.1 18.7) | 20.4 | 19.1 | 18.9 | -.2 (.3) |
+| triples | 1.4 (1.5 1.3 1.3) | 1.7 | 1.7 | 1.7 | +.3 (.1)\* |
+| outs, under 80 mph | 38.2 (38.1 38.4 38.2) | 33.2 | 34.9 | 35.3 | **-3.0 (.6)\*** |
+| outs, 80 to 90 | 32.5 (32.8 32.5 32.3) | 33.0 | 33.4 | 34.6 | +2.0 (.6)\* |
+| outs, 90 to 100 | 44.3 (45.0 44.5 43.6) | 43.0 | 44.6 | 44.6 | +.3 (.6) |
+| outs, 100 up | 32.3 (31.1 33.5 32.1) | 32.4 | 33.5 | 33.9 | +1.6 (.7)\* |
+| outs, launch 10 to 15 | 23.1 (23.4 23.0 22.8) | 20.0 | 22.3 | 23.1 | .0 (.4) |
+| outs, 15 to 20 | 36.0 (35.1 36.8 36.1) | 36.3 | 36.2 | 36.2 | +.2 (.6) |
+| outs, 20 to 25 | 54.7 (54.6 55.3 54.3) | 54.2 | 55.9 | 56.3 | +1.5 (.5)\* |
+
+**By your rule (4 of 100 and past two errors): not real**, in any arm. With home runs left in, outs are 35.9 for 35.6 (+.3, .3). Hits by kind in each speed band are in `out/b.txt`.
+
+| launch 25 to 40 | MLB (years) | none | `hbfw2` | `t7b` | `t7b` less MLB |
+|---|---|---|---|---|---|
+| **outs** | 83.4 (83.3 83.9 83.2) | 83.4 | 85.4 | 85.5 | **+2.0 (.3)\*** |
+| hits | 16.4 (16.5 16.0 16.6) | 16.4 | 14.4 | 14.3 | -2.0 (.3)\* |
+| singles | 8.8 (9.0 8.6 8.9) | 8.1 | 8.9 | 8.8 | .0 (.2) |
+| doubles | 6.5 (6.5 6.5 6.6) | 7.1 | 5.0 | 5.0 | **-1.5 (.2)\*** |
+| triples | 1.0 (1.0 .9 1.2) | 1.2 | .6 | .5 | -.5 (.1)\* |
+| outs, under 80 | 56.2 (55.6 55.9 56.9) | 56.1 | 56.9 | 57.3 | +1.1 (.7) |
+| outs, 80 to 90 | 94.7 (95.0 95.0 94.3) | 93.3 | 95.2 | 95.4 | +.6 (.3)\* |
+| outs, 90 to 100 | 91.4 (90.9 92.1 91.3) | 91.3 | 93.3 | 93.2 | +1.8 (.4)\* |
+| outs, 100 up | 79.7 (80.2 80.5 78.1) | 83.4 | 86.9 | 86.9 | **+7.3 (.9)\*** |
+
+With home runs left in, `t7b`'s outs are 68.3 for 67.0 (+1.4, .4).
+
+**Part 2. Whose balls** (launch 10 to 25, of 100)
+
+| who ended with it | MLB (years) | none | `hbfw2` | `t7b` | `t7b` less MLB |
+|---|---|---|---|---|---|
+| infielder, caught | 6.0 (6.2 5.7 6.0) | 6.6 | 7.8 | 7.8 | **+1.9 (.2)\*** |
+| infielder, not caught | 4.1 (4.1 3.9 4.4) | 4.5 | 3.7 | 3.6 | -.5 (.2)\* |
+| left, caught | 7.6 (7.6 7.8 7.5) | 8.5 | 8.3 | 8.5 | +.9 (.1)\* |
+| center, caught | 12.4 (12.2 12.6 12.3) | 11.4 | 11.6 | 11.8 | -.6 (.2)\* |
+| right, caught | 8.1 (7.9 8.5 8.0) | 8.4 | 8.4 | 8.2 | .0 (.2) |
+| outfield, on the ground | 60.8 (60.9 60.5 60.9) | 60.6 | 60.2 | 60.1 | -.7 (.3)\* |
+| nobody named (all hits) | 1.0 (1.0 1.0 .9) | 0 | 0 | 0 | |
+| *hits of 100:* infielder, not caught | 22.8 (22.4 22.0 23.7) | 74.2 | 66.7 | 61.8 | +39.0 (1.2)\* |
+| *hits of 100:* outfield, on the ground | 99.9 (99.9 99.8 99.9) | 99.9 | 99.9 | 99.9 | .0 |
+
+- **Infielders:** ours catches 1.9 more, mostly second and short (+.5 and +.6), and gets 1.7 fewer outs on a bounce (1.3 for 3.1). Those two nearly cancel.
+- **Infield hits:** 2.2 of 100 in ours, .9 named in MLB's lists. MLB's 1.0 with nobody named may be infield hits too, so MLB has between .9 and 1.9. 650's "twice" is an upper bound, not a count.
+
+| feet where it came down (first landing) | share, MLB / `t7b` | outs of 100, MLB (years) | none | `t7b` | `t7b` less MLB |
+|---|---|---|---|---|---|
+| under 100 | 1.1 / 1.0 | 81.3 (81.3 82.2 80.6) | 81.9 | 82.4 | +1.1 (2.0) |
+| 100 to 160 | 9.0 / 8.2 | 59.5 (60.2 60.2 58.3) | 48.4 | 51.2 | **-8.3 (.9)\*** |
+| 160 to 220 | 22.2 / 21.5 | 12.5 (13.1 12.2 12.2) | 16.2 | 19.3 | **+6.8 (.4)\*** |
+| 220 to 280 | 27.1 / 27.1 | 12.0 (11.3 12.9 11.9) | 11.6 | 10.0 | -2.1 (.5)\* |
+| 280 to 340 | 26.0 / 27.1 | 65.8 (65.1 66.2 66.2) | 59.1 | 63.2 | -2.7 (.6)\* |
+| 340 up | 14.5 / 15.1 | 53.4 (52.5 53.9 53.7) | 54.6 | 57.7 | +4.3 (.6)\* |
+
+*The balls come down where MLB's do (half within 263 ft for 259). Outs by band are off both ways, and the bands cancel. I read the landing feet as my plan set out. How MLB's list sets that distance for a caught ball I did not check, so the two middle-near bands could be partly the ruler's. The written places are in `out/d.txt`; they can't be compared near 160 to 220 ft, where MLB puts 6.7 of 100 balls and ours 1.2.*
+
+**Part 3. Which arm.** The 10 is in no arm. By my rule no part brought a change at 10 to 25: `hbfw2` is 1.3 (.3) more outs than today's game, `t7b` 1.6 (.3); the bar was 2. At 25 to 40 `t7b` is 2.0 (.3) above today's game, and `hbfw2` has nearly all of it (1.9). So the working arm for bases brought it, not the ground ball's parts. Today's game is level with MLB there in total, but not at 100 mph up (+3.7, .9).
+
+**Chosen after rows were seen:** `why32.py` (written once the second count came out level, to find the 23) and `after32.py`:
+
+| `t7b` and MLB, of 100 such balls | caught by an infielder | infielder's out on a bounce | all outs |
+|---|---|---|---|
+| under 70 mph (5 of 100 balls) | 39.4 for 27.4 | 17.1 for 34.0 | 56.5 for 61.4, -4.9 (1.1)\* |
+| 70 to 80 (10 of 100) | 19.4 for 14.6 | 2.5 for 9.5 | 24.5 for 26.5, -2.0 (.7)\* |
+
+So the missing soft outs are soft liners an infielder plays on a bounce: MLB makes the out, and ours mostly gives a hit. No cause was looked for.
+
+**What cancels:** soft liners (too few outs) against harder ones (too many); infielders' catches against their outs on a bounce; left against center; 100 to 160 ft against 160 to 220. The level total is a sum of these.
+
+**Told and got**
+
+| | told | got |
+|---|---|---|
+| architect 1: real by the rule | 1 in 2 | **no** |
+| architect 2: if real, balls down at 120 to 220 ft | 3 in 5 | not scored, as it isn't real (`t7b` has 1.9 *fewer* hits there) |
+| architect 3: in today's game too | 7 in 10 | **no** |
+| mine 1: at least half the 10 is the reader's | 3 in 5 | **yes**, all of it (my reason, the ball types, was wrong: it was fouls) |
+| mine 2: under 4 on the second count | 1 in 2 | **yes** (.5) |
+| mine 3: MLB's infielders catch more | 3 in 5 | **no**, ours do |
+| mine 4: 25 to 40 within 3 of MLB's | 3 in 5 | **yes** (2.0) |
+| mine 5: `t7b` within 2 of today's game at 10 to 25 | 4 in 5 | **yes** (1.6) |
+
+**Claude's defaults:** home runs out before the mix is matched, because the brief takes them out; a catch in MLB told from the play's words (flag only), since no column says it; an error the larger of the count's and the years' spread, as 695.
+
+**For you to rule on**
+1. **Strike 699's row and 699a's flag.** No lever for liners caught.
+2. **At launch 25 to 40, doubles are 1.5 of 100 short in `hbfw2` and `t7b` (5.5 at 100 mph up).** This is the largest real fault seen here. I did not check it against what the outfield's steps already know.
+3. **Soft liners on a bounce** go with 650's infield hits. About 15 of 100 balls at 10 to 25 are under 80 mph, so the 3.0 is some .5 of 100.
+
+**Not done:** other readers of our season files were not checked for the same fault; any that reads speed and launch from `pitches-*.tsv.gz` needs the fouls left out. `node tools/test.js` was not run, as no game or test file changed.
+
+### 701a. Ruling on 701 (balls at 10 to 25 degrees): **accepted. Not real: 699's reader counted our fouls as balls in play (35 of 100 of its rows). On a count that leans on no ball type, balls at launch 10 to 25 are outs 37.7 times of 100 in `t7b` for MLB's 37.2. 699's row and 699a's flag are struck. Two real things sit under the even total and cancel; and beside it, at launch 25 to 40, the working arm for bases has too many outs and too few doubles** (the architect, Jan 1, 2027)
+- **Merged** by squash; `state.md` joined keeping both sides; marker search clean; 701 present once; nothing under `js/`, `tools/tests` or the five docs. Measuring only.
+- **Struck:** 699's guard rows "caught by anyone, of 100" (both launch bands; `read30.py`'s `liners()` never left fouls out) and 699a's flag "caught 23 times of 100 for MLB's 33". 699's other rows don't use that reader; its 0 to 10 row from `after30.py` stands.
+- **The measure first** (launch 10 to 25, home runs out; MLB with its years; today's game, `hbfw2`, `t7b`): outs of 100: 37.2 (37.0 37.5 37.0); 36.0, 37.3, 37.7. Hits 62.6; `t7b` 62.2. **Under it, cancelling:** under 80 mph outs -3.0 (.6), 80 to 90 +2.0 (.6), 100 up +1.6 (.7); landing 100 to 160 ft from home -8.3, 160 to 220 ft +6.8; our infielders catch 1.9 more in the air and get 1.7 fewer outs on a bounce.
+- 🚩 **Launch 25 to 40: `hbfw2` and `t7b` have 2.0 (.3) outs of 100 too many (7.3 at 100 mph up) and doubles 5.0 for 6.5.** Today's game is level in total (doubles 7.1) but +3.7 outs at 100 mph up. The working arm for bases brought it, not the ground ball's parts. **To the outfield's queue (its remaining steps: flight, fences, hands), to be checked there against what those steps already hold before it is called new. Not in the ground ball's verdict.**
+- **Told and got (mine):** 1 no (not real). 2 not scored. 3 no (in no arm). **None right.** *I flagged it as "to be checked before it is called new", and the check is what this was; a reader's row is not a finding until a second count agrees.*
+- **A practice from it:** every reader of our season files prints, as proof, its count of balls in play a game beside MLB's before any row is read. Other readers weren't checked for the same fault; the infield's readers use the recorder's own rows (balls in play only), so the ground ball's rows don't lean on it. A sweep of readers of `pitches-*.tsv.gz` for a missing in-play filter goes on the list before R's final review.
