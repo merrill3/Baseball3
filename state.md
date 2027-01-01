@@ -43103,3 +43103,22 @@ A start set from contact falls far too steeply for the man on first. For second 
 - **What happens:** PASS, or MISS and nearer in all six: `t16f` becomes the working ground ball, its misses recorded (owner's choice 705b), and I tell the owner. MISS and worse or inside two spreads in any group: it comes to the owner, nothing is switched. Either way no fifth try without the owner's OK.
 - **A right model passes about 9 times in 10; each of MLB's own three years passes the form** (717).
 - **Told beforehand (mine):** the verdict is a miss, nearer in all six, 3 in 5; A has more than 3 rows past two, 7 in 10; B more than 2, 1 in 2; C, D and E each within their k, 1 in 2; no judged row past four in C, D or E, 3 in 5.
+
+### 722. Step 7b2f50: the ground ball's judged play: `t16f` (`d367397a`) on seeds 687 to 690, played ONCE. **VERDICT: (ii) A MISS, NEARER MLB IN ALL SIX GROUPS. Groups A, C and F miss; B, D and E pass. 🚩 In group A "nearer" holds by 2.3 spreads on 720's mended squares (the reading fixed in `plan.md` before the play) and by only 2.0, just short, on the older half-off squares, where the outcome would be (iii)** (Jan 1, 2027; `claude/r24-07b2f50`; nothing in `js/` or `tools/tests`; `tools/lib/audit/r24-07b2f50/`, `plan.md` pushed first)
+
+*MLB 2024 to 2026, low balls (launch under 10). Errors off: the gap over the larger of sampling and the spread between years, both sides joined. Proof, balls in play a game, all and low: MLB 51.3, 21.9; today 51.9, 22.9; `t16f` 51.2, 21.6 (null copies 52.0, 22.9 and 51.2, 21.6); no fouls.*
+
+#### 1. The verdict, by 720b's rule (71 judged rows)
+| Group (rows) | past two: today | past two: `t16f` (k) | past four: `t16f` | | number: today (null copy) | number: `t16f` (null copy) | spread used (today's, `t16f`'s, 717's) | nearer by |
+|---|---|---|---|---|---|---|---|---|
+| A (18) | 11 | **7** (3) | **2** | MISS | 32.9 (40.1) | 6.2 (6.4) | 11.8 (11.8, 1.0, 9.1) | **2.3 spreads** |
+| B (5) | 5 | 2 (2) | 0 | pass | 74.2 (82.1) | 4.2 (5.4) | 23.3 (18.3, 1.3, 23.3) | 3.0 |
+| C (16) | 13 | 3 (3) | **2** | MISS | 60.0 (62.7) | 4.6 (4.2) | 5.0 (5.0, 1.3, 5.0) | 11.1 |
+| D (13) | 11 | 3 (3) | 0 | pass | 54.5 (60.4) | 2.1 (1.9) | 5.3 (2.9, 1.0, 5.3) | 9.9 |
+| E (6) | 4 | 0 (2) | 0 | pass | 23.9 (25.4) | 1.3 (1.6) | 2.5 (2.1, .8, 2.5) | 9.0 |
+| F (13) | 10 | **4** (2) | **1** | MISS | 38.8 (40.5) | 3.9 (3.9) | 2.7 (2.7, 1.0, 2.6) | 12.8 |
+
+- **Five judged rows are past four:** A hard balls hit just down (+5.3), A through the middle (+6.0), C gone at 75 to 90 mph (+5.0), C gone with a fast runner (+5.0), F the words' charges on first (-4.4).
+- **Group A is the thin one.** On the older squares today's number is 31.6 and its spread 12.9: 25.4 nearer, a hair under two spreads (1.97). I chose the mended squares before any seed was played, as the brief's point 6 told me to; I don't choose again. What is thin is today's game's own spread, not `t16f`: 6.2 on either.
+- The k pair (D 3, F 2) and its shares (93.6 and 90.9 of 100) were pushed in `plan.md` before the play.
+- *Looked at after the verdict, changes nothing:* places are spread over their square by a random draw. With 12 draws on the mended squares, A is nearer by 2.1 to 2.6 spreads every time, always 7 past two and 2 past four (`out/draws.txt`).
