@@ -44455,7 +44455,7 @@ The furthest is the infield throw with second taken, 1.8 errors. A league-season
 **0. The three checks**
 - **"Corners in, middle back":** yes, 639's rule counts it as back (it reads only the short or second baseman). One start a play is tracked, so the two can only be set beside each other as rates. Corners under their own line, then middle in, then middle half way, of 100: first and third 40, 14, 23 (none out) and **42, 4, 25** (one out); loaded 24, 21, 19 and 15, 12, 22; third alone 34, 61, 19 and 30, 69, 10; second and third 19, 35, 16 and 30, 46, 9. So it is at least 2 and 13 of 100 with first and third, and none is needed to explain the other states. *A floor, not a count.*
 - **Rundowns are not classed alike.** Of MLB's 200 outs at home a season on a runner not forced (189, 205, 203), **38 took three or more fielders or one twice** (rundowns, perhaps a few relays). Our code has no rundown. Without them MLB's line is 162; ours 5 (6 off). Another 4 a season are put out back at third.
-- **639's line 6 holds infield hits, and they don't matter:** 49 of 1,458 plays; without them no cell moves over 2.4 points (third alone, in, 21.1 and 43.7; second and third 21.3 and 78.5). *First and third, one out, reads 53 here, in or back, where 639 has 98: I count a runner as gone only if that runner scored or was out at home, and an inning-ending double play leaves no such mark; 639 set those plays aside ("over").*
+- **639's line 6 holds infield hits, and they don't matter:** 53 of 1,458 plays; without them no cell moves over 2.4 points (third alone, in, 21.1 and 43.7; second and third 21.3 and 78.5). *First and third, one out, reads 53 here, in or back, where 639 has 98: I count a runner as gone only if that runner scored or was out at home, and an inning-ending double play leaves no such mark; 639 set those plays aside ("over").*
 
 **3. The race: the joint number is not read**
 - **What was built:** x = 90 ft at the runner's own sprint speed, less the ball's time to the hands by our own flight and roll, less the throw's flight. 10th, 50th, 90th: MLB -.45, .41, 1.32 s; ours -.15, .44, 1.19. **The ball's time can't be checked on MLB's plays: no public file gives the time a grounder was fielded.** On ours this roll is .06 s late at the median (-.11, .31 at the 10th and 90th).
@@ -44465,7 +44465,7 @@ The furthest is the infield throw with second taken, 1.8 errors. A league-season
 
 **4. The tag's friction.** Of 100 throws home, the runner got; all-safe choices with no runner on first counted as throws home
 
-| The race x (the slowest quarter of races first) | under .57 | .57 to .93 | .93 to 1.28 | over 1.28 | All |
+| The race x, s (least time to spare first, by quarters) | under .57 | .57 to .93 | .93 to 1.28 | over 1.28 | All |
 |---|---|---|---|---|---|
 | Force | 80 (4) | 86 (4) | 91 (4) | 96 (2) | 89 (2) |
 | Tag: third alone; second and third | 58 (4) | 69 (4) | 76 (3) | 81 (3) | 71 (2; 72, 69, 72) |
