@@ -37,4 +37,13 @@ MY QUESTIONS
 Please write your whole answer in plain text: no LaTeX, no markdown tables or special symbols; spell formulas out in ordinary characters.
 
 ## Short form of the answer
-*(Not yet answered.)*
+Answered Jan 1, 2027; saved whole in `answers/2027-01-01-1235-1.md`. **Nothing in it is an input until tested** (`state.md` 715b).
+- **Its main point:** four faults lean the same way at second. (1) The way back is .30 to .45 s too slow: the lead is measured to the runner's middle, a headfirst dive reaches 4 ft or more ahead of it, a batter's splits include the swing, and the .25 s brake is charged to a man who is already balanced. (2) The runner reads the ball from CONTACT, not from the catch; that is why my fits asked for a start before the catch. (3) .66 s from catch to release is too quick for a liner nobody planned to throw. (4) With first empty nobody breaks for second at contact, and a corner man often doesn't throw at all; with first taken the other middle man breaks for the force. Also: a forced runner leans toward the next base on a low liner (it looks like a ground ball for .3 s); the defense takes one runner a play, the nearest or surest (third with the bases full). Nothing on throws-not-made or returns is published; its seconds are its own estimates.
+- **My tests, from our own record and code (Jan 1):**
+  - **"Your lead at contact and the 5 ft a second are not Savant's": stands, and 711a overstated it.** The code takes MLB's lead at RELEASE and adds a walk of our own to the bat (`contactLead.walk`), still moving at our own `shuffleV`. Savant's public leads stop at release.
+  - **The force: stands, and fits a number we already had.** 715's fit put a forced runner's start .28 s later than an unforced one's; the answer says .25 to .45.
+  - **The start before the catch as a fault of the level: stands as arithmetic.** 713's own trades moved the reaction +.20 (no brake) and +.12 (a dive .2 s quicker). Not refitted yet.
+  - **"Second is covered at contact in every state": true in the code** (`cover` starts half a reaction after contact whatever the bases). **But it is not the whole of it:** 715 already started the covering man at the catch and second stayed 47 of 100 for 23; on a corner man's catch our ball waits for the covering man on 1 of 100. A later start than the catch, or no throw, is needed there.
+  - **One runner a play: stands as a gap.** 715's paper raced every runner alone.
+  - **Not tested:** the release after a catch (no measure anywhere); the dive's reach in feet; its checks on MLB's rows (first taken by launch, who made the out, third by state, the runner's speed).
+- **Ruled (715b):** measuring and paper, step 7b2f53 (report 721): its checks on MLB's rows first, then a paper model with one contrast for each number. Not part of the ground ball's judged run.
