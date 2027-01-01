@@ -23,3 +23,6 @@ Once for each recorder a reader needs, as 735 did; no season twice with one reco
 
 ## Told beforehand (mine)
 1. PASS: 3 in 5. 2. First base's drops over MLB's by one error or more: 1 in 2. 3. Short under MLB's: 1 in 2. 4. Missed catches at first over MLB's: 4 in 5. 5. The new word within two errors of the lever, both copies together: 4 in 5. 6. The 75 no more than the null pair's plus one: 3 in 4. 7. Outs lost to all errors, `y5`, 1,200 to 1,260: 3 in 5.
+
+## Added before any fresh season was played (the architect's message, Jan 1, 2027)
+One more row, read and NOT gated; nothing in the rule changes and nothing more is played: games won by the home club of 100, and runs a game home less visitors, each of the four arms, errors by season (`home741.py`, from the `hit` plays). The reason: the code has no home part, yet `joined` read 51.0 (.5) on 631 to 634.
