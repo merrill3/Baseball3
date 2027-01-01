@@ -1,4 +1,4 @@
-# 7b2f51 (719): part 2 and 3. The check, plan.md's fit in its order, the unfitted rows, a right model's chance.   python3 -I -W ignore fit51.py
+# 7b2f51 (719): part 2 and 3. The check, plan.md's fit in its order, the unfitted rows, a right model's chance.   python3 -I -W ignore fit51.py   (LEVEL=1: the architect's one level; out/fit-level.txt)
 import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(sys.argv[0]))); from lib51 import *; from scipy.optimize import least_squares
 proof([ARM]); M=M_(); O=O_(ARM); F4=[3,4,5,6]; A=(0,200); U,V=(0,75),(75,200); B=base51(O); q=B[3]
 RACE=[('2B <8',4,A,(0,8)),('2B 8-15',4,A,(8,15)),('SS <8',6,A,(0,8)),('SS 8-15',6,A,(8,15)),('2B 15-22',4,A,(15,22)),('SS 15-22',6,A,(15,22))]
@@ -11,7 +11,7 @@ class Rows:
         s.pi=[i&w if gone else i for i in s.i]; s.T=[sh(z,z[col]) for z in s.m]; s.P=[sh(O[i],O.loc[i,col]) for i in s.pi]; s.E=np.array([best(t,p) for t,p in zip(s.T,s.P)]); s.t=np.array([t[0] for t in s.T])
 Rr,R1,R2,X=Rows(RACE),Rows(T31),Rows(T32),Rows(X32); HR=Rows([('2B himself',4,A,(0,30)),('SS himself',6,A,(0,30))],'self',True); GR=Rows([(a+' gone',p,e,f) for a,p,e,f in T31],'went'); GA=Rows([('2B gone',4,A,(0,30)),('SS gone',6,A,(0,30))],'went')
 def ev(k): t,g,h=full51(O,B,**k); f=lambda R,x:np.array([100*x[i].mean() for i in R.i]); return dict(race=f(Rr,t),r31=f(R1,t),r32=f(R2,t),x=f(X,t),him=np.array([100*h[i].sum()/g[i].sum() for i in HR.i]),gone=f(GR,g),ga=f(GA,g)),t
-L=open(OUT+'fit.txt','w')
+L=open(OUT+('fit-level.txt' if LEVEL else 'fit.txt'),'w')
 def say(*a): s=' '.join(str(x) for x in a); print(s); print(s,file=L)
 n0=near51(O,q); say('CHECK new function at today\'s numbers against fit45\'s replay, largest gap:',round(max(abs(B[0][q]-n0[0]).max(),abs(B[1][q]-n0[1]).max(),abs(B[2][q]-n0[2]).max()),6),'near balls',int(q.sum()))
 K=dict(TODAY); e0,t0=ev(K)
@@ -38,6 +38,7 @@ def show(n,K):
     z=O[q]; p=near51(O,q,**K,parts=True); G,H,W,S=p[1],p[2],p[3],p[4]
     for w in (4,6):
         a=(z.end.values==w); say('  man',w,'real mean turn carried %.2f fed %.2f'%(S[5][a].mean(),S[6][a].mean()),'| both ways open %.0f of 100, fed of those %.0f | RO two of 100 outs: himself %.1f fed %.1f'%(100*S[1][a].mean(),100*S[0][a&S[1]].mean(),100*p[0][a&~S[0]].sum()/W[a&~S[0]].sum(),100*p[0][a&S[0]].sum()/W[a&S[0]].sum()))
+    for j,w in enumerate((4,6)): a=(z.end.values==w)&G.astype(bool); say('  man',w,'near balls gone with both ways open %.0f of 100;'%(100*S[1][a].mean()),'himself at belief -1.5, 0, 1.5: %s'%[round(ev({**K,'b4':b,'b6':b})[0]['him'][j],1) for b in (-1.5,0,1.5)])
     return e,t
 show('today',K)
 K1=race(K); e,_=show('race 1',K1); bad=(abs(e['ga']-GA.t)>2*GA.E)&~(abs(e0['ga']-GA.t)>2*GA.E); say('gone past two errors now and not before:',bad.tolist())
