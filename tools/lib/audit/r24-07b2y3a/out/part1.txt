@@ -1,0 +1,72 @@
+proof, balls in play a game: MLB 51.27; joined 51.16; off 51.86
+
+A. A league-season of 2,430 games: MLB (2024 2025 2026) | joined | off
+all errors on a ball in play                  2016 (2078 1981 1990) |  1777 |  1793
+  bunts                                         82 (65 84 97) |     0 |     0
+fumbled grounder                               675 (698 641 684) |   506 |   673
+wild throw, the out lost                       447 (447 451 443) |   289 |   305
+catch of a throw missed                         87 (109 76 76) |     0 |     0
+dropped in the air                             118 (130 110 115) |    92 |    95
+feed to second failed (ours, any)                0 (0 0 0) |   200 |     0
+on a hit                                       503 (521 517 472) |   630 |   657
+on an out                                      104 (107 102 102) |    59 |    63
+outs lost, all                                1327 (1385 1278 1319) |  1087 |  1073
+  of these for a man ahead of the batter       282 (277 275 293) |   208 |    26
+  batter charged as reached                   1042 (1105 998 1022) |   887 |  1073
+outs lost, ground                             1194 (1244 1152 1186) |   986 |   973
+on a hit, ground                               279 (297 290 251) |   256 |   238
+outs lost, line                                 53 (50 57 52) |    26 |    21
+on a hit, line                                 180 (184 179 177) |   336 |   363
+outs lost, fly                                  45 (49 37 49) |    52 |    51
+on a hit, fly                                   41 (40 43 40) |    38 |    56
+outs lost, pop                                  35 (42 32 31) |    23 |    28
+on a hit, pop                                    3 (0 5 4) |     0 |     0
+
+B. By who, a league-season (P C 1B 2B 3B SS LF CF RF)
+fumble   MLB [35, 2, 88, 138, 205, 206, 0, 0, 0] | joined [25, 16, 65, 100, 145, 156, 0, 0, 0] | off [91, 7, 110, 138, 164, 163, 0, 0, 0]
+wild     MLB [54, 6, 46, 46, 157, 140, 0, 0, 0] | joined [30, 2, 16, 41, 96, 103, 0, 0, 0] | off [31, 1, 20, 56, 107, 89, 0, 0, 0]
+catch    MLB [26, 4, 26, 15, 2, 14, 0, 0, 0] | joined [0, 0, 0, 0, 0, 0, 0, 0, 0] | off [0, 0, 0, 0, 0, 0, 0, 0, 0]
+drop     MLB [3, 1, 6, 13, 9, 16, 28, 23, 21] | joined [0, 1, 10, 5, 4, 3, 21, 24, 21] | off [0, 1, 6, 8, 5, 3, 22, 30, 20]
+feed     MLB [0, 0, 0, 0, 0, 0, 0, 0, 0] | joined [22, 0, 14, 63, 32, 68, 0, 0, 0] | off [0, 0, 0, 0, 0, 0, 0, 0, 0]
+hit      MLB [41, 13, 10, 40, 53, 65, 91, 88, 103] | joined [0, 0, 0, 0, 0, 0, 212, 207, 211] | off [0, 0, 0, 0, 0, 0, 242, 210, 205]
+onout    MLB [4, 2, 15, 27, 8, 28, 6, 6, 7] | joined [0, 1, 0, 27, 1, 30, 0, 0, 0] | off [0, 1, 0, 28, 3, 30, 0, 0, 0]
+on a hit, MLB by kind (F misplay, T throw, C catch): {'F': [1, 8, 1, 8, 5, 8, 162, 185, 196], 'T': [130, 30, 32, 119, 164, 199, 118, 82, 119], 'C': [0, 24, 0, 8, 0, 8, 0, 8, 0]}
+
+C. Plays without a ball in play, MLB from the codes, a league-season
+steal throw                                    166 (169 150 179) | 47 | 52
+  the steal made, a base more on the error     159 (162 145 170) | 47 | 52
+  the out on the steal lost to it                7 (7 5 9) | - | -
+pickoff throw                                  154 (164 139 159) | 159 | 160
+wild pitch, passed ball, other advance, with an error    20 (24 20 17) | - | -
+foul fly dropped                                30 (25 35 31) | 8 | 6
+strikeout or walk with an error otherwise       18 (21 19 13) | - | -
+interference by the catcher                     91 (100 88 85) | - | -
+
+D. Reached on error a game: the gap by kind (both as the batter charged on by the error; MLB with bunts)
+  bunts                  MLB 0.004 (0.003 0.005 0.004) joined 0.000 off 0.000 | gap to joined +0.004
+  fumble 1               MLB 0.013 (0.011 0.013 0.014) joined 0.010 off 0.037 | gap to joined +0.002
+  fumble 1B              MLB 0.032 (0.032 0.030 0.033) joined 0.027 off 0.045 | gap to joined +0.005
+  fumble 2B              MLB 0.043 (0.045 0.046 0.037) joined 0.041 off 0.057 | gap to joined +0.002
+  fumble 3B              MLB 0.066 (0.072 0.065 0.062) joined 0.060 off 0.067 | gap to joined +0.007
+  fumble SS              MLB 0.062 (0.068 0.051 0.067) joined 0.064 off 0.067 | gap to joined -0.002
+  wild 1                 MLB 0.014 (0.012 0.016 0.013) joined 0.013 off 0.013 | gap to joined +0.001
+  wild 1B                MLB 0.009 (0.008 0.008 0.009) joined 0.007 off 0.008 | gap to joined +0.002
+  wild 2B                MLB 0.012 (0.009 0.010 0.017) joined 0.017 off 0.023 | gap to joined -0.005
+  wild 3B                MLB 0.057 (0.060 0.053 0.058) joined 0.040 off 0.044 | gap to joined +0.017
+  wild SS                MLB 0.049 (0.051 0.053 0.043) joined 0.042 off 0.037 | gap to joined +0.007
+  catch infield          MLB 0.023 (0.030 0.019 0.020) joined 0.000 off 0.000 | gap to joined +0.023
+  catch outfield         MLB 0.000 (0.000 0.000 0.000) joined 0.000 off 0.000 | gap to joined +0.000
+  drop infield           MLB 0.018 (0.024 0.012 0.019) joined 0.010 off 0.010 | gap to joined +0.008
+  drop outfield          MLB 0.030 (0.029 0.032 0.028) joined 0.027 off 0.029 | gap to joined +0.002
+  fumble, wild: catcher  MLB 0.002 (0.004 0.002 0.002) joined 0.007 off 0.003 | gap to joined -0.005
+  all rows 0.433 0.365 0.442; all plays 0.436 0.365 0.442
+  first-out errors written as a choice, a game: MLB 0.117; feed, joined 0.082
+
+E. 176 and 256: an infielder's, pitcher's or catcher's error on a hit, cut by cut, a league-season
+  all                                  254 [258, 264, 241]
+  bunts out                            222 [227, 234, 204]
+  catcher out                          209 [214, 226, 186]
+  and had first by men 1 to 6          176 [178, 187, 164]
+  and under 10 degrees                 167 [171, 176, 153]
+  and Coors out (not re-scaled)        162 [163, 172, 151]
+  any error on the play by men 1 to 6, not only the first: 536 all men

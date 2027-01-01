@@ -32,6 +32,12 @@ for a,o in O.items():
     # of the bases: the kinds' mix against each kind's own
     q=po.copy(); q['K']=q.what.replace({'feed':'wild'}); wo=q.groupby('K').size()/len(q); b1=pm.groupby('what').B.mean(); print('   bases: by the mix of kinds %.3f, inside kinds %.3f'%(pm.B.mean()-(wo*b1.reindex(wo.index)).sum(),(wo*b1.reindex(wo.index)).sum()-po.B.mean()))
     print('   our own run table over MLB\'s, runs at the start of an inning %.3f for %.3f; man on first, one out %.3f for %.3f'%(T[0],RE[0,0],T[1*3+1],RE[1,1]))
+# like with like (written after the rows above were seen): the batter's out lost, and a man ahead of him
+pm['b1']=m.b1.values; j=O['joined']; e=j[(j.foul==0)&j.what.isin(KO)]; po=R['joined']; po['ah']=(e.what.eq('feed')|(e.what.eq('wild')&e.b.gt(1))).values
+print('\nA2. Like with like (after the first look): MLB | joined')
+for n,x,y in (("the batter's out lost",pm[pm.b1.eq(1)],po[~po.ah]),('a man ahead of him lost',pm[pm.b1.gt(1)],po[po.ah])):
+    sh('MLB '+n,x,fM); sh('joined '+n,y,2430/j.game_pk.nunique()); print('   the gap %.3f = who is on %.3f + the out %.3f + bases given %.3f'%(x.cost.mean()-y.cost.mean(),x.A.mean()-y.AM.mean(),y.AM.mean()-y.A.mean(),x.B.mean()-y.B.mean()))
+    print('   man on, of 100: none %.0f %.0f; first %.0f %.0f'%(100*(x.occ==0).mean(),100*(y.occ==0).mean(),100*(x.occ%2==1).mean(),100*(y.occ%2==1).mean()))
 print('\nB. Where men end, of 100: batter on second or better; man on first two bases or more')
 for n,d in (('MLB',m),)+tuple((a,o[o.what.isin(KO)&(o.foul==0)]) for a,o in O.items()):
     for k in KO:
