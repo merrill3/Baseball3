@@ -1,0 +1,11 @@
+balls in play a game (fouls out), all | low. MLB 51.3 | 21.9
+t16f  51.3 | 21.8 ; low by band 4.43 8.76 8.63 ; no exit speed 0
+k50   51.4 | 21.9 ; low by band 4.45 8.78 8.68 ; no exit speed 0
+k75   51.7 | 22.0 ; low by band 4.47 8.86 8.71 ; no exit speed 0
+k150  52.4 | 22.4 ; low by band 4.55 9.00 8.89 ; no exit speed 0
+P     51.9 | 22.2 ; low by band 4.43 8.86 8.89
+Q     52.2 | 22.3 ; low by band 4.43 9.00 8.89
+R     51.9 | 22.2 ; low by band 4.45 8.86 8.89
+Pn    51.9 | 22.0 ; low by band 4.38 8.88 8.76
+Qn    52.2 | 22.1 ; low by band 4.38 8.98 8.76
+Rn    52.0 | 22.1 ; low by band 4.44 8.88 8.76

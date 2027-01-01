@@ -43430,3 +43430,116 @@ By launch: under -20 degrees 13.0, 13.8, **23.9**; the rest 7.1, 7.2, 8.7.
 - **What cancels:** `t16f`'s hits right at third and near at second and short on a ball had too soon against hands .00 to .17 s over MLB's; short's soft ball hidden in short's total; a best-speed throw against possibly slow hands; at k75 runs "in the aim" on too many soft infield hits.
 - **Told and got (mine): two of five.** Wrong on the throw (not slow), on the hands carrying it (only by the unfair raw split), and on the even point to the side.
 - **Ruled.** (1) The fifth try's scope, if the owner opens it, is **smaller than 723a said**: a come-in by the ball's speed, then the pins that move; no mend of the clock unless question 33 or a published time settles short's soft ball. (2) **Measuring next, paper only: step 7b2f56 (report 725):** the come-in by speed read as a composite of settings already played (soft balls from `t16f`, harder ones from the waiting settings), plus where short's soft ball goes wrong. It is an in-sample reading on spent seasons with the bands chosen after 723's rows were seen: it sizes the fifth try, it judges nothing. (3) The question to the owner stands.
+
+### 725. Step 7b2f56: the come-in by the ball's speed, read on paper as a composite; and short's soft ball by cell (measuring and paper only; no new setting, no fit, NO VERDICT). **Coming in on the soft ball and waiting on the rest puts him right at 95 up and keeps the soft ball as it was, but it still gives hits and double plays away in the MIDDLE band. P (charge under 75, k75 to 95, k150 up): third in front on hard balls 30.3 of 100 for MLB's 32.2 (`t16f` 67.4); infield hits 70.5 of 1,000 low balls (MLB 61.3, `t16f` 64.3, k75 85.7); double plays 41.5 of 100 chances (44.8, 46.1, 40.2). Of 75 rows 3 move toward MLB and 20 away. Short's soft surplus is the ball hit steeply down (under -20 degrees: 78 of 100 of the extra hits), above all under 65 mph (46 hits of 100 had for 19)** (Jan 1, 2027; `claude/r24-07b2f56`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no unplayed seed; `tools/lib/audit/r24-07b2f56/`, `plan.md` pushed before any row was read)
+
+🚩 **In-sample.** The bands and the composites were chosen by the architect after 723's and 724's rows on these same seasons were seen. This sizes a build; it confirms nothing.
+
+**0. The proof.** Checksums, 1,000 games, seed 7, all checks passed each: levers off `7aa3cff8`, `t16f` `d367397a`, k50 `0b220574`, k75 `de852768`, k150 `0a076b7b`. Balls in play a game (fouls out), all and low: MLB 51.3, 21.9; `t16f` 51.3, 21.8; k50 51.4, 21.9; k75 51.7, 22.0; k150 52.4, 22.4; P 51.9, 22.2; Q 52.2, 22.3; R 51.9, 22.2.
+
+**How a composite is made.** Every ball of a played season goes in from the setting its exit speed names (P: `t16f`, k75, k150; Q: `t16f`, k150, k150; R: k50, k75, k150; under 75, 75 to 95, 95 up). The fair ruler's weights are worked out again on it. The null copies give a second P (Pn). 722's rows and the nine cells cut at 90, not 95, so their "90 up" mixes k75 and k150.
+
+**1a. Where he has the ball.** In front of 100 had, the rule on both sides (under 75, 75 to 95, 95 up):
+| | MLB | `t16f` | k75 | P | Q | R |
+|---|---|---|---|---|---|---|
+| First | 68 38 22 | 98 83 62 | 84 59 41 | 98 59 28 | 98 37 28 | 90 59 28 |
+| Second | 75 47 28 | 98 91 75 | 94 73 46 | 98 73 25 | 98 41 25 | 96 73 25 |
+| Third | 79 49 32 | 99 88 67 | 89 66 45 | 99 66 30 | 99 41 30 | 93 66 30 |
+| Short | 86 56 36 | 99 93 73 | 95 70 42 | 99 70 23 | 99 37 23 | 98 70 23 |
+- At 95 up k150 is right at third (-1.2 errors) and a little low at second (-4.4); **at short it waits too much (23 for 36, -7.7); k75 fits better there (42).** At 75 to 95 k75 still comes in too often at every man, k150 too seldom at second, third and short. Under 75 every composite comes in too often, as `t16f` does.
+- By state it reads the same way: third at 95 up, nobody on 31 (MLB 33), first only 28 (31); short 17 (34) and 30 (40). Every cell: `out/feet.txt`.
+
+Pick-up, feet from home, 10 25 50 75 90 (MLB's 15 ft squares on both sides):
+| | MLB | `t16f` | k75 | P | Q | R |
+|---|---|---|---|---|---|---|
+| First | 85 96 118 128 129 | 85 96 106 109 118 | 88 101 109 118 121 | 85 96 109 118 121 | 85 96 109 118 128 | 88 101 109 118 121 |
+| Second | 129 136 143 151 155 | 120 124 135 139 148 | 129 136 139 148 151 | 121 135 139 150 153 | 124 139 143 151 153 | 129 136 142 150 153 |
+| Third | 88 101 118 121 129 | 88 96 109 115 121 | 96 106 115 121 129 | 88 101 109 121 129 | 88 101 115 121 129 | 96 106 115 121 129 |
+| Short | 124 136 143 150 153 | 115 124 129 139 143 | 129 135 139 143 151 | 124 135 139 148 151 | 124 139 143 148 153 | 129 135 139 148 151 |
+- **P's spread is the nearest to MLB's at both ends at third and short; its middle is still 4 to 9 ft shallow.** k75 is too deep at third's near end. By state: `out/part1.txt`.
+
+**1b. Hits of 100 had** (under 75, 75 to 95, 95 up):
+| | MLB | `t16f` | k75 | P | Q | R |
+|---|---|---|---|---|---|---|
+| First | 4.3 3.2 5.2 | 3.8 3.6 4.4 | 6.2 3.5 4.7 | 3.8 3.5 4.3 | 3.8 4.1 4.3 | 4.9 3.5 4.3 |
+| Second | 6.9 5.3 4.7 | 9.0 5.8 5.3 | 16.1 6.4 4.9 | 9.0 6.4 5.3 | 9.0 9.0 5.3 | 13.8 6.4 5.3 |
+| Third | 19.4 7.5 8.0 | 17.7 7.5 8.9 | 28.9 9.4 8.8 | 17.7 9.4 9.6 | 17.7 11.5 9.6 | 25.1 9.4 9.6 |
+| Short | 9.5 7.9 7.4 | 14.9 7.5 7.2 | 31.4 10.6 7.7 | 14.9 10.6 8.1 | 14.9 16.5 8.1 | 25.9 10.6 8.1 |
+| The four | 11.1 6.3 6.3 | 12.1 6.4 6.5 | 21.6 8.1 6.5 | 12.1 8.1 6.9 | 12.1 11.3 6.9 | 18.4 8.1 6.9 |
+- **At 95 up waiting costs little (6.9 for 6.3, 2.1 errors off). At 75 to 95 it costs: 8.1 for 6.3 (10.0 errors), third and short most.** That is P's whole loss.
+
+By pick-up depth, MLB's bands (nine cells on MLB's counts): under the 10th MLB 11.0, `t16f` 6.9, k75 7.6, P 7.2, Q 7.0, R 7.7; 75th to 90th 6.6, 20.2, 12.7, **10.2**, 11.8, 10.8; past the 90th 10.0, 53.1, 29.8, **29.5**, 25.4, 27.1. In P the soft cells past the 90th keep `t16f`'s 42 to 81 on few balls (35 to 108 a cell).
+
+**1c. Near second and third's throws.** Within 15 ft of second, first only, of 100: MLB 8.3, `t16f` 13.5, k75 9.7, P 7.3, Q 4.7, R 7.5. Third's throws from 135 ft up: MLB 40.8; 19.6, 35.2, P 32.0, Q 36.3, R 35.1. Wild throws of 100 had, P: third 1.28 (MLB 1.43, `t16f` 1.14), short 1.10 (.99, .90), first .31 (.31, .20).
+
+**1d. Infield hits and double plays.**
+| | MLB | `t16f` | k75 | P | Q | R |
+|---|---|---|---|---|---|---|
+| Infield hits of 1,000 low, fair ruler | 61.3 | 64.3 | 85.7 | 70.5 | 80.6 | 81.0 |
+| Hits of 1,000 low, fair ruler | 264.1 | 271.3 | 290.8 | 275.4 | 284.1 | 285.8 |
+| Double plays of 100 chances, the four | 44.8 | 46.1 | 40.2 | 41.5 | 38.8 | 40.2 |
+| under 75 | 25.4 | 21.8 | 14.0 | 21.8 | 21.8 | 15.0 |
+| 75 to 95 | 44.4 | 47.9 | 40.8 | 40.8 | 35.1 | 40.8 |
+| 95 up | 60.4 | 62.1 | 58.5 | 56.2 | 56.2 | 56.2 |
+
+**The double plays fall in the middle band.** Of the 4.6 P loses against `t16f`, 3.6 are at 75 to 95, .8 at 95 up, .2 under 75 (the mix). He goes for second less there (72.7 of 100 for 79.4; MLB 75.5). Second falls 42 to 33 in that band, short 55 to 45 (MLB 40, 53).
+
+**1e. The 75 rows against `t16f`** (22 past two of MLB's errors):
+| | past two | by group A B C D E F (`t16f` 4 4 4 5 0 5) | move past two errors: toward, away |
+|---|---|---|---|
+| k75 | 39 | 12 4 9 10 0 4 | 6, 33 |
+| P | 29 | 9 3 6 9 0 2 | 3, 20 |
+| Q | 38 | 9 4 9 10 0 6 | 3, 29 |
+| R | 39 | 12 4 10 11 0 2 | 4, 35 |
+| Pn (the null P) | 35 | | 6, 21 |
+- *Toward, P:* gone with a fast runner and at 75 to 90 (the second crosses over, +5.3 to -3.4); third's hits. *Away, the largest:* hits at 75 to 90 mph under -10 degrees (121 of 1,000 for MLB's 82; `t16f` 87), himself of gone at short and second, short's hits (23.1 for 16.7), both men's double plays. Noise: `t16f`'s own null copy moves 1 row.
+- **Pins that would need fitting again in P, five rows of three levers:** `t11`'s feed (`near.flip`: gone by second and by short), `t12b`'s own turn (`own`: double plays of second and of short), `t16f`'s short throw (`far`: .90 to 1.10 for .99, still inside two errors). Q adds `t14`'s first base and third's throw; so do k75 and R. **In P first base's choice and third's throw rate stay put.**
+
+**1f. What a composite can't say.** Runs; balls in play a game as a result; who is on base when a later ball is hit (each ball keeps the state of its own season, and k150's seasons have more men on); streaks and innings. Nor whether one lever could do P: no such lever exists. None is estimated.
+
+**2. Short's soft ball in `t16f`** (under 75, nobody on): hits of 100 had 17.8 (.7) for MLB's 10.1 (.6), +8.5 errors; 7.8 extra of 100 had. (724 printed 17.3 and 10.0.) Each cell: of 100 had, MLB and ours; hits of 100 there, MLB and ours; errors off; share of the extra hits.
+| Cell | Had | Hits | Off | Share |
+|---|---|---|---|---|
+| Launch under -20 | 31, 38 | 16.3, 29.1 | +6.9 | 78 |
+| -20 to -5 | 34, 29 | 6.1, 13.5 | +5.4 | 24 |
+| -5 up | 35, 32 | 8.4, 8.4 | .0 | -3 |
+| In front | 85, 99 | 9.7, 17.5 | +7.9 | 118 |
+| To the side | 15, 1 | 12.4, 57.1 | +4.7 | -18 |
+| Depth under 115 ft (MLB's 10th) | 8, 21 | 46.1, 37.7 | -1.5 | 58 |
+| 115 to 124 | 11, 38 | 13.0, 16.2 | +.9 | 61 |
+| 124 to 136 | 31, 33 | 5.3, 7.3 | +1.3 | 10 |
+| 136 up, three bands | 50, 8 | 4.6 4.8 14.6, 11.0 16.5 57.1 | +2.1 +3.0 +3.9 | -29 |
+| Ran under 34 ft | 73, 49 | | | 3 |
+| Ran 34 ft up | 27, 51 | 24.1, 28.0 | +2.0 | 97 |
+| Sprint under 26, 26 to 27 | 14 21, 10 17 | 4.2 6.8, 4.1 9.5 | -.1 +1.6 | 1 |
+| 27 to 28 | 27, 38 | 9.1, 14.4 | +3.2 | 40 |
+| 28 up | 39, 34 | 14.7, 30.6 | +7.3 | 60 |
+| Left, right | 25 75, 18 82 | 13.7 8.9, 23.8 16.5 | +4.6 +7.7 | 13, 87 |
+| Under 50, 50 to 65 mph | 3 28, 1 26 | 25.5 13.1, 89.2 33.3 | +6.1 +8.9 | 3, 64 |
+| 65 to 75 mph | 69, 73 | 8.2, 11.2 | +2.8 | 32 |
+| *After:* under -20 and under 65 mph | 14, 14 | 18.6, 45.9 | +7.9 | 49 |
+| *After:* under -20 and sprint 28 up | 13, 13 | 20.6, 48.9 | +7.0 | 50 |
+
+(The feet bands lie on the squares, so some are empty.)
+- **The cells that carry it: the ball hit under -20 degrees (78 of 100 of the extra hits), and in it the ball under 65 mph and the batter of 28 up (half each, overlapping).** Above -5 degrees there is none.
+- **By place it is where he has it, not what happens there:** at the same depth our hits are MLB's within 1.5 errors up to 136 ft, but ours has 59 of 100 inside 124 ft where MLB's has 19, and runs 34 ft or more on 51 for 27. 🚩 On MLB's TRACKED depth, the one its written one contradicts by 7 to 10 ft (720).
+- **Second:** 10.2 (.9) for 7.0 (.5), +3.0. In front 98 of 100 for 73, hits 9.4 for 6.7 (+2.5). Ran 34 ft up: 57 for 25, hits 15.5 for 18.7 (-1.7).
+- **Third:** no surplus, 20.0 (.5) for 21.4 (.7), -1.7. Depth 95 to 106 ft: 43 for 22, hits 15.1 for 20.7 (-3.0). From 106 ft to MLB's 75th: 25 for 24, 14.9 for 10.1 (+3.0).
+
+**What cancels.** P's 70.5 infield hits stand on short's soft ball still 5 over and third's 2 under. `t16f`'s double plays (46.1 for 44.8) are right only together: too few on soft balls (21.8 for 25.4), too many at 75 to 95 (47.9 for 44.4). P's first base is right on hits while its soft ball is charged on 98 of 100 for 68. Gone at 75 to 90 mph "improves" by crossing over. Third's depth ends are right in P with the middle 9 ft shallow.
+
+**Told beforehand, the architect's: one of five.** 1 wrong, just (70.5 for under 70). 2 wrong (41.5 for 44 up). 3 wrong (3 toward, 20 away). 4 wrong (29.5 for under 25). 5 right (118 of 100), but the line says little: ours has 99 of 100 in front, so nearly any surplus must sit there.
+**Mine: six of eight.** Right: 1 (66 to 74), 2 (under 44), 3 (the middle band, 78 of 100 of the loss), 4, 7 (third's hard ball within two errors), 8. Wrong: 5 (29.5 for over 30), 6 (Q 80.6, not near P).
+
+**Claude's defaults:** the null P, Q, R (the same rule on the null copies, no fourth composite); the fair ruler's weights worked out again on each composite; "excess" as our share times our rate less MLB's same product. **Chosen after rows were seen:** the two crosses marked *After*.
+**Not verified:** any cause of the surplus; whether a real lever would land where P does; the depth cells if the written depths are the true ones. The batter's sprint is missing for .2 of 100 of MLB's balls and for ours between 9.5 and 10 degrees.
+
+### 725a. Ruling on 725 (the come-in by speed, on paper): **accepted. Coming in by the ball's speed is NOT a clean win as things stand: it puts the fielder where MLB's is and still gives away hits and double plays on balls of 75 to 95 mph. So my pick on the fifth try changes from "yes" to "not yet": it waits for a measured cause of that price. The question to the owner is withdrawn until there is one** (the architect, Jan 1, 2027)
+- **Merged** by squash with no conflict; marker search clean (printed under its own label); 725 present once; no file outside its own folder and `state.md`; nothing under `js/`, `tools/tests` or the five docs. In-sample by design (the bands were mine, chosen after 723's and 724's rows).
+- **The measure first** (composite P: charge under 75, wait a little to 95, wait more above). In front of 100 had, third, three bands: MLB 79 49 32; `t16f` 99 88 67; P 99 66 30. Pick-up depth: P's ends are MLB's at third and short, the middle 4 to 9 ft shallow. Within 15 ft of second 7.3 (MLB 8.3; `t16f` 13.5). Third's long throws 32.0 (40.8; 19.6). Hits past MLB's 90th depth 29.5 of 100 (10.0; 53.1).
+- **The price:** hits of 100 had by the four, 75 to 95 mph: **8.1 for MLB's 6.3** (`t16f` 6.4); at 95 up 6.9 for 6.3; under 75 as `t16f`. Infield hits 70.5 of 1,000 low (61.3; 64.3). Double plays 41.5 of 100 chances (44.8; 46.1), 3.6 of the 4.6 lost at 75 to 95. Of 75 rows 3 toward MLB, 20 away.
+- **So 724a is itself narrowed:** "hard balls right whether he charges or waits" holds at 95 up. **From 75 to 95 the pair that cancels is real:** charged, our man has the ball too far in and gets MLB's outs; at about MLB's place he is short of them. Batter and throw are measured right (724), so what is short is one of: the hands after the pick-up, our roll's seconds to that depth, or the tracked depth itself. **Not separable by outs (724), so not built on (R3).**
+- **Short's soft ball is the chopped ball:** launch under -20 degrees carries 78 of 100 of the extra hits, above all under 65 mph and with a fast batter. At the same depth our hits are MLB's; ours has the ball inside 124 ft on 59 of 100 where MLB's (tracked) has 19. So MLB's shortstop has a slow chop DEEPER than ours can get it in time: the chop reaches MLB's infield sooner than ours does (its bounce keeps more speed than our roll gives it), or the tracked point isn't where the glove met it. **A lead, not a cause.** It is the same cell that was worst under waiting (723) and the pitcher's chops are on the cancelling list already.
+- **What cancels:** all of 725's list; above all `t16f`'s double plays right in sum (too few soft, too many at 75 to 95) and its middle-band hits right on a ball had too far in.
+- **Told and got (mine): one of five.** I expected the composite to be nearly free. It isn't.
+- **Ruled.** (1) **No fifth try is asked for now.** `t16f` stays the working ground ball with its recorded misses; "how he meets the ball" stays a named known miss with 723 to 725 as its file. It reopens, with the owner's OK, when outside question 33 or a published time says which piece is short on balls of 75 to 95 and on chops; else at R2.5. (2) **Outside question 34 is owed** (one at a time; 32 and 33 are out): how fast a chopped ball reaches the infielders, published pick-up-to-release times, and MLB's two batter clocks (.44 s apart). It is written after 33's answer is tested, since 33 may answer part of it. (3) **Next in order: the port** of the working ground ball and the working steal into `js/` behind levers, off by default, read once together (689b, 722a), after the port's list is gathered.
