@@ -15,13 +15,13 @@ for t,ps in (('the four',(3,4,5,6)),('pitcher',(1,))):
     for lab,num,den in (('fails of gone',k,k|True),('error of fails',e,k),('past 2nd of fails',e&m.far,k),('past 2nd of errors',e&m.far,e),('batter 2nd of past',e&m.far&m.b2,e&m.far)):
         w=r(num,den,m); s='%s %-20s MLB %.1f (%.1f) n %d | '%(t,lab,w[0],w[1],den.sum())
         for a,o in O.items():
-            o=G(o); o=o[o.end.isin(ps)&o.went]; K=(o.qo==0); Q=K&(o.q0==1)&(o.qe>0); F=K&(o.r0>=3); nu,de={'fails of gone':(K,K|True),'error of fails':(Q,K),'past 2nd of fails':(F,K),'past 2nd of errors':(F&Q,Q),'batter 2nd of past':(F&(o.bt==2),F)}[lab]
+            o=G(o); o=o[o.end.isin(ps)&o.went]; K=(o.qo==0); Q=K&(o.q0==1)&(o.qe>0); F=K&(o.e0>=3); nu,de={'fails of gone':(K,K|True),'error of fails':(Q,K),'past 2nd of fails':(F,K),'past 2nd of errors':(F&Q,Q),'batter 2nd of past':(F&(o.bt==2),F)}[lab]
             if de.sum()>9: v=r(nu,de,o); s+='%s %.1f (%.1f) n %d%s | '%(a,v[0],v[1],de.sum(),'*' if abs(v[0]-w[0])>2*np.hypot(v[1],w[1]) else '')
         print(s)
 print('FIRST AND THIRD, NOBODY OUT, of 100 low balls to the four, first only, nobody out')
 m=F1(M); m=m[(m.outs==0)&m.end.between(3,6)]; x=m.f3&~m.home&~m.b2&(m.hit|m.err|(m.e=='fielders_choice'))
 P=lambda d,x:pc(pd.DataFrame(dict(x=x.values,y=d.y.values)),lambda q:q.x); D={}
-for a,o in O.items(): o=F1(o); o=o[(o.qu==0)&o.end.between(3,6)]; D[a]=(o,(o.qo==0)&(o.r0==3)&(o.bt==1))
+for a,o in O.items(): o=F1(o); o=o[(o.qu==0)&o.end.between(3,6)]; D[a]=(o,(o.qo==0)&(o.e0==3)&(o.bt==1))
 say('all',P(m,x),{a:P(*d) for a,d in D.items()}); say('by a failed feed',P(m,x&(m.e=='fielders_choice')),{a:P(d[0],d[1]&(d[0].q0==1)) for a,d in D.items()}); say('by a hit',P(m,x&m.hit),{a:P(d[0],d[1]&(d[0].hit)) for a,d in D.items()}); say('by an error',P(m,x&m.err),{a:P(d[0],d[1]&(d[0].qE==1)) for a,d in D.items()})
 print('A GAME, both clubs, box score (read only): errors; runs a team-game')
 for a in AR: b=[[float(v) for v in open(W+'s31/%s-%d.f32.b'%(a,s)).read().split()] for s in SE]; print('  ',a,'errors %.3f (%s) | runs %.3f (%s)'%(sum(v[1] for v in b)/sum(v[0] for v in b),' '.join('%.2f'%(v[1]/v[0]) for v in b),sum(v[2] for v in b)/2/sum(v[0] for v in b),' '.join('%.2f'%(v[2]/v[0]/2) for v in b)))
