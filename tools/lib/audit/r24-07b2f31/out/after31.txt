@@ -1,0 +1,9 @@
+t7b (b) as fitted: 57.9 76.9 51.4 77.0 67.9 82.1 misfit 6.9 | refitted 0.096 0.0308 misfit 6.8
+t7bn (b) as fitted: 55.2 76.1 55.1 76.3 69.5 80.3 misfit 5.8 | refitted 0.042 0.0429 misfit 3.7
+t8 (b) as fitted: 55.1 78.6 50.2 77.0 69.0 79.9 misfit 12.3 | refitted 0.083 0.0335 misfit 11.9
+all three (b) as fitted: 56.1 77.2 52.3 76.8 68.8 80.8 misfit 9.8 | refitted 0.060 0.0382 misfit 9.0
+all three, form a as fitted, misfit 31.7
+all three, form c as fitted, misfit 18.7
+all three, form d as fitted, misfit 21.1
+90 up, the three, went: MLB 81.8 (0.8) t7b 80.8 (0.7) t7bn 81.4 (0.5) t8 78.8 (0.5)
+of 100 of them not gone: no race (caught in the air) 6.3; after a misplay 7.8; else the runner beats the ball 4.5; race 0 to .12 1.1; .12 to his bar 1.2; over the bar 0.3

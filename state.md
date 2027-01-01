@@ -40673,3 +40673,107 @@ So the missing soft outs are soft liners an infielder plays on a bounce: MLB mak
 - 🚩 **Launch 25 to 40: `hbfw2` and `t7b` have 2.0 (.3) outs of 100 too many (7.3 at 100 mph up) and doubles 5.0 for 6.5.** Today's game is level in total (doubles 7.1) but +3.7 outs at 100 mph up. The working arm for bases brought it, not the ground ball's parts. **To the outfield's queue (its remaining steps: flight, fences, hands), to be checked there against what those steps already hold before it is called new. Not in the ground ball's verdict.**
 - **Told and got (mine):** 1 no (not real). 2 not scored. 3 no (in no arm). **None right.** *I flagged it as "to be checked before it is called new", and the check is what this was; a reader's row is not a finding until a second count agrees.*
 - **A practice from it:** every reader of our season files prints, as proof, its count of balls in play a game beside MLB's before any row is read. Other readers weren't checked for the same fault; the infield's readers use the recorder's own rows (balls in play only), so the ground ball's rows don't lean on it. A sweep of readers of `pitches-*.tsv.gz` for a missing in-play filter goes on the list before R's final review.
+
+### 700. Step 7b2f31: second or first, the four infielders: a flat failure at the bag, and the bar's form (part `t8` on a scratch copy; no verdict). **The bar that grows with the feed's feet wins on paper, clearly. With it and one flat failure, ours goes to second 73.4 of 100 for MLB's 74.3 and gets the out 96.0 of 100 times for 96.0. Every unfitted row of the failure fits MLB. The choice itself still isn't MLB's: ours goes by the runner's speed almost three times as steeply under 75 mph (27 of 100 between slow and fast for 9), and the new bar makes that a little worse** (Jan 1, 2027; `claude/r24-07b2f31`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; 687 to 690 and 561 to 566 not played; one round; `tools/lib/audit/r24-07b2f31/`, told first in `plan.md`)
+
+**Needs the architect's eye**
+1. **The failure is scored a fielder's choice with no out.** In today's code a runner safe at second makes the play a *single*, and `game.js` refuses a fielder's choice with no out. I stopped and asked before any season was read; you ruled the fielder's choice, and fed balls only. So the patch touches `game.js` too. The port must decide what the race's own losses are: still singles here, 31 of 12,071 plays gone with first only, 44 of 18,191 in every state.
+2. **No second round, though my plan allowed one.** One pinned row is just past two errors (second, 75 to 90 mph, +3.6, error 1.7). The same numbers on all three arms' balls give a misfit of 9.8, and the best refit 9.0, so there is nothing to gain.
+3. **The bar costs third base in other states:** double plays with first and second taken 33.9 of 100 for MLB's 47.1 (`t7b` 40.1).
+
+#### The levers
+| lever | value | pinned by | where it acts |
+|---|---|---|---|
+| `BALL.two.bar` | .101 s + .030 s for each 10 ft of the feed | went to second, second, third and short, under 75 and 75 to 90 (six rows) | the choice only, for a force at second, under two outs, in every state |
+| `BALL.two.fail` | .0454 of fed balls | out at second of 100 gone, the four (96.0) | after the race says out; no relay follows; not on a ball he carries to the bag |
+
+**The forms, on paper** (`t7b`'s balls replayed; replayed at .12 it gives back the played choice on all but 1 of 13,896):
+| | numbers | misfit, six rows | second | third | short |
+|---|---|---|---|---|---|
+| MLB (error) | | | 59.6 (1.8), 75.0 (1.3) | 53.4 (2.1), 74.8 (1.3) | 71.9 (1.9), 80.5 (1.2) |
+| today | .12 | 65.9 | 65.7, 81.0 | 65.4, 81.8 | 72.4, 85.0 |
+| (a) flat | .216 | 17.5 | 57.6, 77.1 | 58.9, 79.9 | 66.3, 81.4 |
+| **(b) feet** | .101, .030 | **6.7** | 57.9, 76.9 | 51.4, 77.0 | 67.9, 82.1 |
+| (c) moving away | .302, **-.008** | 11.2 | 58.5, 77.4 | 54.6, 78.3 | 65.4, 80.7 |
+| (d) a spread | .157, .315 | 14.1 | 59.3, 75.5 | 59.1, 77.2 | 65.7, 78.9 |
+
+- **(c) comes out with the wrong sign:** it asks *less* of a man moving away. So it isn't what the brief meant, and moving away from second isn't supported as a cause. His speed at pick-up is worked out from his run; the code keeps none.
+- (d) is mine, added before fitting: the code already gives first and the pitcher a spread.
+
+#### The read (MLB with its years; error last; null: `t7bn` less `t7b`)
+**Went to second of 100**
+| | MLB | `t7b` | null | `t8` |
+|---|---|---|---|---|
+| the four, all | 74.3 (74 75 74) .4 | 77.5 | -.1 | **73.4** .3 |
+| under 75; 75 to 90; 90 up | 59.8; 75.6; 81.0 | 66.8; 82.1; 79.4 | -.2; -1.1; +.6 | 57.9; 78.1; **77.6** |
+| *pinned:* second, under 75; 75 to 90 | 59.6; 75.0 | 65.7; 81.0 | -4.1; -.8 | 55.1; **78.6** |
+| *pinned:* third | 53.4; 74.8 | 65.4; 81.8 | +2.2; -.1 | 50.2; 77.0 |
+| *pinned:* short | 71.9; 80.5 | 72.4; 85.0 | +2.2; -1.6 | 69.0; 79.9 |
+| 90 up: second, third, short | 81.1; 78.1; 84.8 | 81.4; 76.1; 82.4 | +1.3; +.5; .0 | 79.3; **73.4**; **80.7** |
+| first (no lever), by speed | 57.0; 69.6; 73.5 | 64.3; 77.2; 65.3 | -3.0; -2.9; -1.5 | 63.4; 73.3; 64.2 |
+
+*Bold in the man and band rows: past two errors from MLB.*
+
+- **By feet** (near, middle, far third): second 78.7, 78.3, 64.6 for 80.3, 76.0, **68.9**; third 66.6, 71.5, 63.1 for **71.0**, 72.9, 65.4; short 77.3, 82.0, 77.6 for **81.1**, 81.2, **81.4**. The surplus in the middle feet is gone. Ours is now short far out (second -4.3, short -3.9) and near third's and short's usual spots (-4.4, -3.8).
+- **90 up, second, third and short together: 78.8 for 81.8** (`t7b` 80.8). *Which balls (after rows were seen):* of 100, 21 don't go. The race has 1.2 between .12 s and his bar, 1.1 below .12 and 4.5 where the runner beats the ball; 7.8 come after a misplay, and 6.3 have no race (caught in the air). So two of the three points were missing before, and the bar costs the rest. Third is worst, -7.1 and -9.3 in its near and middle feet.
+
+**By the runner's sprint (the same cuts, 26.7 and 28.0 ft/s), fast less slow**
+| | MLB | `t7b` | `t8` |
+|---|---|---|---|
+| under 75 | -9.2 (63.7, 54.5) | -23.3 | **-26.9** (75.1, 48.1) |
+| 75 to 90 | -6.7 (78.9, 72.2) | -11.2 | **-12.0** (85.8, 73.8) |
+| 90 up | -7.4 (84.5, 77.1) | -7.6 | -10.3 (89.9, 79.6) |
+
+**The level under 90 is right by cancelling:** too often for slow runners (+11.3, +6.8), too seldom for fast ones under 75 (-6.4). *My guess: our man knows this runner's exact time, and MLB's knows him only roughly.* No lever here acts on that.
+
+**Out at second of 100 gone: 96.0 for 96.0, and flat as in MLB** (all unfitted but the first)
+- By speed 95.5, 95.7, 96.4 for 95.6, 96.0, 96.1. By man, first to short: 95.4, 96.4, 95.8, 96.0 for 94.8, 96.4, 95.5, 96.4. By the runner's third 96.4, 95.8, 96.0 for 96.1, 96.3, 95.5.
+- By feet, 0 to 20, 20 to 40, 40 to 70, 70 up: 99.0, 96.0, 95.1, 95.5 for 98.0, 96.5, 95.7, 95.2. All inside two errors. **Your "fed balls only" holds.**
+
+**Out at first only, by speed:** 29.7, **14.2**, 14.8 for 30.0, 18.3, 13.6 (`t7b` 21.2, 10.6, 13.2). **Nobody out:** **12.1, 7.3, 7.2** for 9.7, 6.0, 5.3 (`t7b` 11.8, 6.9, 7.0). *These are 696's events; the brief's MLB numbers (10.2, 6.2, 5.4) count a little wider.*
+
+**Double plays of 100 chances**
+| | first | second | third | short | the four |
+|---|---|---|---|---|---|
+| first only: MLB; `t7b`; `t8` | 37.5; 37.2; **33.6** | 43.1; 43.8; 42.7 | 39.7; 40.9; 40.1 | 54.0; 55.0; **51.5** | 44.7; 46.0; **44.0** (.4) |
+| first and second | 10.8; 30.9; **26.9** | 47.8; 51.2; 49.9 | 47.1; 40.1; **33.9** | 53.4; 57.7; 52.1 | 42.8; 47.4; 43.2 |
+| first and third | 25.2; 23.7; 29.1 | 35.7; 45.7; **45.0** | 31.2; 45.1; 34.6 | 48.3; 59.0; 49.7 | 36.7; 46.0; **41.5** |
+| full | 12.5; 15.5; 16.5 | 39.9; 50.9; 45.4 | 37.5; 30.0; **26.3** | 48.6; 56.5; 53.6 | 37.3; 41.8; 38.8 |
+
+- First and second's 42.8 for 43.2 is two misses: first +16.1, third -13.2.
+- *"Went to second" isn't read in the states with second taken: MLB's count there takes forces at third and home too.*
+
+**Guards, each beside the null pair**
+- **The relay's seconds** (ours against MLB; minus: ours quicker): first -.004 to +.015, second +.009 to -.017, **third +.018 to -.072**, short +.003 to -.016 (null up to .024). The turn's code isn't touched. The bar drops third's long, late feeds, so the relays left are easier. That is who is in the count, not a quicker turn, but 695's pin for third no longer holds as read.
+- **Hits by the bat** of 1,000 low balls: first 3.7 for 4.7, second 11.2 for 10.8, third 17.9 for 19.8, short 19.4 for 16.7; `t7b` 4.0, 11.2, 18.4, 19.3: none moved. Errors: none moved.
+- **Infield hits** 62.3 of 1,000 for 61.3 (`t7b` 62.9): not moved, so the failures add none.
+- **The pitcher:** hits 8.7 for 8.7, had 70.2 for 66.7: not moved.
+- **Runs (read only):** 4.244, null 4.304, `t8` **4.366** (4.30 4.39 4.33 4.44). About half is luck by the null pair; fewer outs at second explains the sign.
+
+#### What cancels
+1. Slow runners too often against fast ones too seldom, under 75: the level looks right.
+2. 75 to 90 mph a little too often (+2.5) against 90 up too seldom (-3.4): all speeds -.9.
+3. First base with first and second taken (+16) against third there (-13).
+4. First alone: +6.4 under 75 against -9.4 at 90 up, as in 696.
+
+#### Told and got
+- **The architect's: three right, two wrong.** (1) Flat leaves third past two errors, and (b) or (c) wins: **right** (79.9 for 74.8, error 1.7). (2) By the runner within 3 in all three bands: **wrong** (off by 17.7, 5.3, 2.9). (3) 90 up under 79: **right, barely** (78.8; MLB 81.8 by this count). (4) Double plays with first only within 2: **right** (-.7). (5) The relay moves under .02 by man: **wrong** (second .026, third .090).
+- **Mine: two right, four wrong, one not scored.** (1) I split the form evenly between (b) and (c), so it tells nothing. (2) The flat bar .25 to .40: **wrong** (.216). (3) `fail` .035 to .042: **wrong** as written (.0454 of fed balls; .037 of all plays). (4) Paper and play within one error in five of six rows: **wrong** (three). (5) Third lowest at 90 up by 5 or more: **wrong by the letter** (lowest, 4.7). (6) First only under 75 reaches 26: **right** (29.7). (7) Nobody out ends further over: **right, but small** (+.2 to +.4).
+
+#### Chosen by me (Claude's defaults), or after rows were seen
+- **Before:** the misfit rule and its margins; form (d); the order of draws; no failure with two outs (MLB's rate there isn't read); MLB's sprint cuts used on ours.
+- **After:** no second round; the 90-up breakdown; the other arms' check (`after31.py`).
+- **Not done:** `tools/test.js` and the page check weren't run, as nothing in the game changed; `gametest` passes on every arm.
+
+**My advice:** take `t8` as the part for the level and the failure. Before the port, look at how well our man knows the runner: it is the largest miss left here, and a better bar can't mend it. Third's bar with second taken wants its own look with the bag at third, not a refit.
+
+*Checksums on `c31`: none `7aa3cff8`, `t6` `e4225206`, `t7b` `8ab20ae1`, `t7bn` `0d6793cc`, **`t8` `f9ba6827`**; all checks passed.*
+
+### 700a. Ruling on 700 (second or first, the four): **accepted as a part; `t8` (`f9ba6827`, replayed by me) is the ground ball's base. A bar that grows with the feed's feet fits far better than a flat one (misfit 6.7 for 17.5; "moving away from second" came out with the wrong sign), and with one flat failure on fed balls ours goes to second 73.4 of 100 for MLB's 74.3 and gets the out 96.0 for 96.0, flat by speed, man, runner and feet, all unfitted. The largest miss left in the choice: ours goes by this runner's own speed almost three times as steeply as MLB (27 of 100 between slow and fast under 75 mph, for 9), and the level is right there only by cancelling** (the architect, Jan 1, 2027)
+- **Merged** by squash; `state.md` joined keeping both sides; marker search clean; 700 present once; nothing under `js/`, `tools/tests` or the five docs. **Replayed by me** on `/root/w/c31` (c30, then copy31): `t8` `f9ba6827`, all checks passed.
+- **The measure first** (MLB, `t7b`, `t8`). Went to second of 100, under 75, 75 to 90, 90 up: 59.8, 75.6, 81.0; 66.8, 82.1, 79.4; **57.9, 78.1, 77.6**. Out at second of 100 gone: 96.0; 99.5; **96.0**; by feet from second 98.0, 96.5, 95.7, 95.2 for ours 99.0, 96.0, 95.1, 95.5. Out at first only: 30.0, 18.3, 13.6; `t8` 29.7, 14.2, 14.8. Double plays with first only, the four: 44.7; 46.0; **44.0**.
+- **The levers:** `BALL.two.bar` .101 s + .030 s for each 10 ft of the feed (the force at second only); `BALL.two.fail` .0454 of fed balls, scored a fielder's choice with no out (699c).
+- **Told and got (mine):** 1 right. 2 wrong (off by 17.7, 5.3, 2.9). 3 right, barely. 4 right. 5 wrong (third's relay reads .09 s quicker, by who is left in the count). **Three right, two wrong.**
+- **What cancels (700's four; the first rules the next step):** under 75 mph ours goes 75.1 of 100 for a slow runner and 48.1 for a fast one, MLB 63.7 and 54.5: +11 against -6, and the level reads right. Also 75 to 90 a little too often against 90 up too seldom; first base with first and second taken (+16) against third there (-13).
+- **Costs, recorded:** third with first and second taken turns 33.9 double plays of 100 chances for MLB's 47.1 (`t7b` 40.1): the bar for second acts there, where MLB's third baseman has his own bag to step on. Not refitted; it goes with the states that have a second man on (the infield coming in). **695's pin for third's relay no longer reads as it did** (the bar drops his long, late feeds); the turn's numbers stay, and the relay is read again after the choice is whole. Went at 90 mph up for second, third and short 78.8 for 81.8. Runs 4.366 (read only; half of the move is luck by the null pair).
+- **Ruled.** (1) **`t8` is the base.** (2) **Next, step 7b2f33 (report 702): how well he knows the runner.** Two forms on paper with the feet's bar kept: he knows only a share of this runner's own speed (the rest is an average runner); or a spread on the whole race as he sees it. The form by its misfit on the six level rows and the three slopes; the failure pinned again with it. Brief `docs/overhaul/r24/07b2f33-how-well-he-knows-the-runner.md`. *Outside answer 29 proposed a noisy estimate; 696's flat error failed with a flat bar. It is tried again because the bar's shape is now right, and it is judged on rows it isn't fitted to.* (3) **On the scratch copy a race lost at second with nobody out is a fielder's choice when a throw to first would have had the batter, else a single** (MLB's scoring; within the owner's "match MLB for rules"). (4) After it: the pitcher and the catcher; then who has the ball; the pass rule; seeds 687 to 690.

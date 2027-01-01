@@ -1,0 +1,11 @@
+today replayed at .12 against played, balls that differ: 1 of 13896
+rows (man, speed): second under 75; second 75 to 90; third under 75; third 75 to 90; short under 75; short 75 to 90
+MLB    59.6(1.8) 75.0(1.3) 53.4(2.1) 74.8(1.3) 71.9(1.9) 80.5(1.2)
+today  65.7(1.6) 81.0(1.0) 65.4(1.8) 81.8(1.1) 72.4(1.6) 85.0(0.9)  misfit 65.9
+(a) misfit 17.5 at [0.2155]: 57.6 77.1 58.9 79.9 66.3 81.4
+(b) misfit 6.7 at [0.1012, 0.0297]: 57.9 76.9 51.4 77.0 67.9 82.1
+(c) misfit 11.2 at [0.3024, -0.0083]: 58.5 77.4 54.6 78.3 65.4 80.7
+(d) misfit 14.1 at [0.1571, 0.3154]: 59.3 75.5 59.1 77.2 65.7 78.9
+chosen by the rule: b
+the four: MLB won 95.99 (0.20); paper with the bar, no failure 99.81; fed share of the won 0.841; fail 0.0454
+{'at': 0.1012, 'feet': 0.0297} 0.0454

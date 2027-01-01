@@ -1,0 +1,3 @@
+t7b  runs a team-game 4.244 (4.30 4.20 4.23 4.25) | hits of 1,000 at-bats 234.8
+t7bn runs a team-game 4.304 (4.26 4.25 4.34 4.37) | hits of 1,000 at-bats 236.3
+t8   runs a team-game 4.366 (4.30 4.39 4.33 4.44) | hits of 1,000 at-bats 236.2
