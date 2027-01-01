@@ -1,5 +1,5 @@
 // 7b2f55 (724): our own roll's clock: seconds from contact to each 5 ft from home, by exit speed and launch, the average ball (no draws), at an arm's levers. In the copy: LEVERS=.. B3_TWEAK=r24arch/tweak.js node roll55.js OUT
-const path = require('path'), fs = require('fs'), B3 = require(path.join(process.cwd(), 'tools/lib/load.js')); const G = B3.load ? B3.load() : B3, out = { ev: [], la: [], t: [] };
+const path = require('path'), fs = require('fs'), B3 = require(path.join(process.cwd(), 'tools/lib/load.js')); const G = B3.loadCore(), out = { ev: [], la: [], t: [] };
 for (let e = 30; e <= 120; e += 3) out.ev.push(e); for (let l = -84; l <= 10; l += 2) out.la.push(l);
 for (const e of out.ev) for (const l of out.la) { const p = G.ball.flight({ ev: e, la: l, sp: 0 }, null).pts, row = []; for (let r = 5; r <= 200; r += 5) { let k = 1; while (k < p.length && p[k][4] < r) k++; row.push(k < p.length ? +(p[k - 1][0] + (p[k][0] - p[k - 1][0]) * (r - p[k - 1][4]) / (p[k][4] - p[k - 1][4])).toFixed(4) : -1); } out.t.push(row); }
 fs.writeFileSync(process.argv[2], JSON.stringify(out)); console.log('rows', out.t.length, 'e.g. 90 mph, -10: 60, 100, 120 ft', [11, 19, 23].map((i) => out.t[20 * out.la.length + 37][i]).join(' '));
