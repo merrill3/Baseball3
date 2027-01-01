@@ -41891,3 +41891,112 @@ No lever, form or rule. `read40.py` was written after the paper fit and tried on
 - **Not verified (the session's):** a tag for the third out with a man scoring from third (the rule is written; no such play was looked for) → for the port's tests. The new throw is never wild.
 - **Told and got (mine): four of four.**
 - **Ruled.** (1) **`t14` is the base.** (2) Running, counting: 711 (which part lost the doubled-off plays on line drives). (3) **Now, measuring and paper only: step 7b2f43 (report 712), who has the ball on chops** (691's left work on today's base): brief `docs/overhaul/r24/07b2f43-who-has-the-ball.md`. *Two sessions, neither changes the engine: inside "one build at a time, at most one more that only measures" as I read it; the next build waits for one of them.* (4) Then the builds in the order their reports allow: the doubled-off runner (after 711); who has the ball (after 712); the relay and the flip; errors by man; the pass rule; seeds 687 to 690.
+
+### 712. Step 7b2f43: who has the ball on a chop (measuring and paper only; no arm, nothing played as a new arm). **Two levers can't mend it. A smaller kept share at the first bounce brings the pick-up feet under -35 degrees to MLB's (52.3 and 86.8 ft for 51.8 and 86.7) and the pitcher from 25.1 to 33.3 of 100 for MLB's 30.1, but at 85 mph up he then has 12.0 for 3.0, and third's hits go from 14.1 to 19.7 of 100 for 14.1. The catcher asks for no sooner start: his share under -35 is already 5.1 for 5.2, and only by cancelling: he has none of the chops at -65 to -51 over 45 mph (MLB 13.3, 2.8, .8) and too many of the steepest. Direction takes away all of the pitcher's surplus over all low balls, though MLB's strips are written places** (Jan 1, 2027; `claude/r24-07b2f43`; nothing in `js/` or `tools/tests`; `t14` `6b9d2de7`; seasons 631 to 634, spent; no unplayed seed; `tools/lib/audit/r24-07b2f43/`, told first in `plan.md`)
+
+*Of 100 balls in each cell, MLB 2024 to 2026 beside `t14` on MLB's mix of launch and speed. Years in brackets, then the error. Fair, launch under 9.5, no bunts, high parks out. \* past two errors and past 3.4 (the null pair's luck). Proof, balls in play a game, no fouls: MLB 51.3, `t14` 51.4. Low balls: 154,170 and 198,754. Every man's row with its years: `out/part0.txt`.*
+
+🚩 **For you to rule on**
+1. **The catcher's pin is a cancelling sum.** Told first as his share under -35, it is met with no lever. By steepness it is wrong both ways (part 0). A pin by steepness would be a new choice, made after the rows were seen, so I didn't fit it.
+2. **The kept share's line in speed is the wrong form for hard steep balls.** The two pinned rows make the cut grow with speed (7.7 of 100 at 60 mph, 23 at 85), and the unpinned cell at 85 up overshoots.
+3. **Direction's part rests on MLB's written places** (below).
+
+#### 0. Who has it today
+| | pitcher: MLB, gap | catcher | first | second | third | short | through |
+|---|---|---|---|---|---|---|---|
+| **under -35** | 30.1 (30.0 30.9 29.4; .4), **-5.3\*** | 5.2 (5.0 5.3 5.3; .2), -.1 | 15.7, +3.0 | 10.1, +1.1 | 29.2, -1.7 | 9.6, +2.8 | .1, +.1 |
+| under 60 mph | 49.7, -1.9 | 13.4, +.5 | 9.6, +5.2\* | 4.2, -2.2 | 19.4, +.2 | 3.7, -1.7 | .1, -.1 |
+| 60 to 85 | 24.2, **-7.9\*** | 1.6, -.5 | 19.1, +2.3 | 11.1, +2.3 | 34.0, -1.6 | 9.9, +5.2\* | .1, +.1 |
+| 85 up | 3.0, -2.6 | .1, -.1 | 15.8, +.8 | 22.0, +5.5\* | 33.0, -7.8\* | 25.6, +4.1 | .6, +.1 |
+| **-35 to -10** | 5.8 (5.8 5.8 5.8; .1), +2.5 | .0, .0 | 15.6, -1.7 | 24.6, -.7 | 22.7, -1.3 | 26.1, +1.4 | 5.1, -.3 |
+| under 60 | 18.4, +4.4\* | .0, +.7 | 21.3, +1.9 | 14.2, -5.9\* | 32.8, +3.1 | 12.8, -4.0\* | .4, -.3 |
+| 60 to 85 | 6.9, +1.7 | .0, .0 | 19.5, -2.1 | 22.7, -2.4 | 26.6, +1.6 | 23.1, +1.1 | 1.3, +.1 |
+| 85 up | 4.1, +2.9 | .0, .0 | 12.7, -1.6 | 26.6, +.9 | 19.4, -3.6\* | 29.2, +2.0 | 7.9, -.6 |
+| **-10 to 9.5** | 2.8, +.8 | .0, .0 | 10.1, -1.3 | 20.7, -.6 | 14.1, -1.8 | 21.6, +1.1 | 30.7, +1.7 |
+| under 60 | 8.9, **+13.6\*** | .1, +.5 | 23.0, -.8 | 19.1, -6.7\* | 26.6, +4.1\* | 20.1, -8.7\* | 2.1, -2.0 |
+| 60 to 85 | 3.9, +2.7 | .0, .0 | 14.5, -1.8 | 25.7, -1.5 | 20.2, -1.7 | 25.8, +1.9 | 9.9, +.5 |
+| 85 up | 2.4, .0 | .0, .0 | 8.4, -1.2 | 19.2, -.2 | 11.9, -1.9 | 20.3, +1.0 | 37.8, +2.2 |
+| **all low** | 6.7, +.7 | .6, .0 | 12.4, -.9 | 20.8, -.4 | 18.5, -1.6 | 21.7, +1.4 | 19.3, +.9 |
+
+**On MLB's mix of strips as well, the gaps become** (pitcher, first, third): all low -.2, +3.2, -2.7; under -35: -4.7, +6.0, -5.2; -35 to -10: +1.0, +3.2, -3.7; -10 to 9.5: .0, +2.7, -1.6.
+- **The pitcher's surplus over all low balls (+.7) goes away whole** (and 1.5 of his 2.5 at -35 to -10). His lack under -35 stays. His surplus on slow level balls stays too: +13.6 becomes +12.0.
+- **Where written places mislead:** MLB's degrees are drawn toward the man who had the ball. A ball first base had is written nearer the line, so MLB's outer strips look fuller of his balls than they were. First gets *worse* on MLB's strips (-.9 to +3.2), which is what that would do. So first's and third's re-weighted rows can look worse than they are, and the pitcher's can look better or worse. Only tracked places for all men would settle it.
+- **By strip, under -35, the pitcher:** middle 18 degrees 61.6 for MLB, ours 14.3 less\*; 9 to 27 toward first 44.2, ours 15.3 less\* (first base has 16.3 more\* there); past 27 toward third 8.9, ours 5.7 more\*.
+
+**The pick-up feet, 10th 50th 90th**
+| | under 60 mph: MLB (years' medians), `t14` | 60 to 85 | 85 up |
+|---|---|---|---|
+| under -35 | 18 52 103 (53 50 53), 24 54 94 | 48 87 120 (89 85 87), 56 **96** 116 | 79 111 137 (113 110 111), 96 114 124 |
+| -35 to -10 | 55 98 124 (99 98 98), 50 91 110 | 83 118 140 (118 117 118), 72 110 126 | 97 129 153 (129 128 128), 91 125 136 |
+| -10 to 9.5 | 53 100 128 (102 99 100), 51 95 115 | 91 125 148 (126 125 125), 94 123 137 | 101 134 159 (135 133 134), 107 134 146 |
+
+**The spread is too narrow at the top everywhere:** our 90th is 4 to 17 ft short, whatever the middle does.
+
+**MLB's catchers, under -35** (871 balls): 3.1 of 100 past 40 ft (2.8 3.4 3.1); 10th 50th 90th 5, 14, 27 ft. That is over your 2 of 100, so a build would need the 40 ft bar moved. It is about 27 balls in three seasons.
+
+**The catcher and the pitcher by steepness** (*looked at after*; each side's own balls; MLB, then ours)
+| launch | | under 45 mph | 45 to 55 | 55 to 65 | 65 to 85 |
+|---|---|---|---|---|---|
+| -66 and steeper | catcher | 45.3, 69.5 | 29.3, 41.8 | 21.1, 25.4 | 10.0, 5.8 |
+| | pitcher | 47, 30 | 60, 57 | 66, 71 | 65, 78 |
+| -65 to -51 | catcher | 14.7, 5.9 | 13.3, **.0** | 2.8, **.0** | .8, **.0** |
+| | pitcher | 61, 83 | 57, 65 | 55, 40 | 35, 16 |
+| -50 to -36 | catcher | 2.3, .7 | .6, .0 | .3, .0 | .1, .0 |
+| | pitcher | 46, 62 | 34, 23 | 23, 13 | 8, 4 |
+
+The pitcher's 691 pattern is still there: too many slow chops, too few quick ones.
+
+#### 1. The lever table (written before any row; changed by your answers, also before)
+| lever | its pin | where it acts |
+|---|---|---|
+| kept share, two numbers (a level at 60 mph, a slope in speed; grows in from -20 to -35 degrees) | the median feet under -35, under 60 mph and 60 to 85 | `hop()`, the first bounce only, before the spin is set |
+| the catcher's first step sooner, chops only | his share under -35 | `firstStop()`. `BALL.after` can only make a man later, and he isn't in it |
+| who yields: read at one value, not fitted | none | `firstStop()`'s comparison. `BALL.way.yield` exists, off in `t14`. It is the pitcher against every man; the corners alone would need code |
+
+**A step of each lever, at the fit, moves the pins (feet, feet, catcher's share):** level +.05: -1.7, -4.0, +.6. Slope +.05 per 20 mph: +.4, -2.4, .0. Catcher +.1 s: .0, .0, +.7. **They can be told apart.** What fails is the catcher's pin, not the separation.
+
+#### 2. On paper, the same balls
+Replay with no lever: the same man met it on 99.70 of 100 balls, at the same feet on 99.70.
+**Fitted:** the first bounce keeps .923 of today's forward speed at 60 mph, .123 less for each 20 mph more; the catcher's start 0.00 s, **at its limit**; both starts of the search end there. Pins 52.3 and 86.8 ft, catcher 5.8, for 51.8, 86.7, 5.2.
+
+| MLB, today, **fitted** (who met it) | pitcher | catcher | first | third |
+|---|---|---|---|---|
+| under -35 | 30.1, 25.1, **33.3** | 5.2, 5.1, **5.8** | 15.7, 18.7, **19.8** | 29.2, 27.5, **28.8** |
+| under 60 mph | 49.7, 48.5, **50.2** | 13.4, 13.9, **14.8** | 9.6, 14.6, **13.8** | 19.4, 19.4, **18.5** |
+| 60 to 85 | 24.2, 16.6, **27.7** | 1.6, 1.1, **1.8** | 19.1, 21.4, **22.7** | 34.0, 32.4, **34.1** |
+| 85 up | 3.0, .4, **12.0** | .1, .0, **.0** | 15.8, 16.7, **22.6** | 33.0, 25.3, **31.8** |
+| -35 to -10 | 5.8, 9.3, **10.4** | .0, .0, **.0** | 15.6, 14.3, **15.0** | 22.7, 21.7, **22.7** |
+| under 60 | 18.4, 24.3, **24.9** | .0, .8, **.8** | 21.3, 23.1, **23.3** | 32.8, 35.8, **36.0** |
+| 60 to 85 | 6.9, 9.8, **11.1** | .0, .0, **.0** | 19.5, 17.6, **18.7** | 26.6, 28.5, **29.9** |
+| 85 up | 4.1, 7.9, **8.8** | .0, .0, **.0** | 12.7, 11.4, **12.0** | 19.4, 16.2, **17.0** |
+
+- **The men who lose the balls are second and short:** under -35 second 11.0 to 5.7 (MLB 10.1), short 12.3 to 6.5 (9.6). Both go from a little over to well under.
+- **Feet's spread after the fit:** under -35 at 60 to 85: 50, 87, 107 for MLB's 48, 87, 120. The 90th gets worse (it was 116). At -35 to -10 the medians, already short, get shorter (109.8 to 106.8 at 60 to 85; MLB 117.5).
+- **Balls had of 1,000 low balls:** pitcher 74.3 to 86.4 (MLB 67.4); catcher 5.7 to 6.4 (5.8); first 114.9 to 118.5 (124.3); second 203.7 to 194.4 (207.8); third 168.4 to 172.9 (184.6); short 230.6 to 219.9 (217.0); through 202.3 to 201.4 (193.2).
+- **Hits of 100 balls had, launch under -10** (played, plus the change in his clean margin at first; misplays not asked again): pitcher MLB 10.0 (9.7 10.6 9.9; .3), 11.2 to 10.9; first 3.9 (4.2 3.6 3.8; .2), 3.8 to 4.3; **third 14.1 (13.6 14.0 14.9; .4), 14.1 to 19.7**; catcher 11.0 (10.9 11.3 10.9; 1.1), 9.5 to 9.2. The outs are the rest.
+- **85 up, all launches, of 1,000 low balls:** pitcher +3.0, catcher .0, first +1.8, second -2.8, third +2.2, short -3.4, through -.7. That is at most about .5 of 100 hard balls, but 11.6 of 100 in the steep cell.
+- **The yield on at -.3 s (the pitcher taking), read only:** pitcher under -35 33.3 to 35.9 (55.9 for 49.7 under 60 mph), catcher 5.8 to 4.4, first and third .5 and .6 less. Second and short don't move. It hardly reaches the quick chops (27.7 to 29.0) or anything at -35 to -10 over 60 mph.
+- **The catcher's start alone at .4 s:** his share 10.1 for 5.2, feet 53.2.
+
+#### 3. What a build would be
+**None from this fit, as I read it.** It mends two rows of feet and the pitcher at 60 to 85 mph, and costs third's hits, second's and short's balls and the steep hard balls.
+- **What a next paper step would need (suggested):** the kept share by steepness as well as speed, with no more cut at 85 than at 60; the catcher's pin by steepness; the 40 ft bar; and a *varying* bounce, since our 90th is short in every band and no lever here widens it.
+- **What these levers can't mend:** slow level balls (the pitcher 22.5 for 8.9); the surplus at -35 to -10; the strips; the top of the feet's spread.
+- **Earlier pins a build would disturb,** so to be read again: the pitcher's three numbers of 703 (his balls change by 16 of 100), third's pin of 695 (his hits), the corners' misplay levels; also second's and short's shares.
+
+#### 4. What cancels
+1. The catcher under -35: too many of the steepest, none at -65 to -51 over 45 mph.
+2. The pitcher over all low balls (+.7): too few chops (-5.3 under -35), too many above it.
+3. The pitcher under 60 mph and -35 (-1.9): too many under 45 mph at -65 to -36, too few of the steepest there and too few at 45 up at -50 to -36.
+4. First's pooled share (-.9) hides +5.2 on slow chops.
+
+#### 5. Told and got
+- **Yours: 1 wrong** (the whole surplus goes, on written places; under -35 there is none to remove). **2 wrong** (the pitcher is 9.0 over at 85 up; first 3.6 to 6.8 over under -35). **3 right** on hard balls as a whole (at most .5 of 100); wrong in the steep cell. **4 not shown:** pooled, he needs no start at all; by steepness he still has none at -65 to -51, and I didn't read a start there. **One right of four.**
+- **Mine:** 1 wrong. 2 wrong (the limit he ends at is zero, with the pin met). 3 wrong (50.2 for 49.7). 4 fell with the yield. 5 right. 6 wrong (the 90th is too *short*). **One right of five.**
+
+#### 6. Chosen after rows were seen
+The split by steepness (`after43.py`), nothing else. The yield was dropped from the fit, and the catcher's feet and the step table added, on your answers before any row was read. The line held level past 85 mph, the growth from -20 to -35 and the 3.4 mark were told first.
+
+**Checksums** (`gametest.js 1000 7`): `7aa3cff8`, `07d2c0cf`, `6b9d2de7` on the copy, and again with the hook and my recorder loaded and idle (`out/checksums.txt`). *My first try at the second check gave `7aa3cff8` for all three: the recorder didn't load the arm's levers. Mended before any season was played.*
+
+**Next (suggested):** your ruling on the catcher's pin and the bounce's form; then one more paper fit on these same rows (they are made; it takes seconds once the container's files exist).
