@@ -1,0 +1,11 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t8 51.3 | 21.8; t8n 51.1 | 21.7; t9 51.2 | 21.9; rows in play that are fouls: 0
+bt ours less MLB: middle half +10.6 (3.5) every runner +9.5 (2.7) | MLB every runner by year -7.1 (3.7) -3.9 (3.9) -6.3 (3.8)
+bspd ours less MLB: middle half +8.3 (4.2) every runner +6.5 (3.0) | MLB every runner by year -9.0 (3.7) -1.7 (3.8) -4.9 (3.6)
+of 100 under 75, every runner, slow middle fast: second | first out | hit | error, other
+  MLB 62.3 60.2 57.0 | 29.7 30.3 30.0 | 6.4 8.6 11.5 | 1.7 0.9 1.5
+  ours 56.2 56.9 60.5 | 33.9 30.2 26.4 | 8.1 11.3 11.7 | 1.8 1.6 1.4
+  second, of plays made at second or first, fast less slow: MLB -2.2 (2.2)
+  second, of plays made at second or first, fast less slow: ours +7.2 (1.2)
+  within right-handed, by sprint, every runner: MLB -4.8 (2.8) ours +2.8 (1.8)
+  within left-handed, by sprint, every runner: MLB -4.5 (4.2) ours -1.2 (2.2)
+t9, by slow middle fast: seconds seen less the bar -0.78 0.08 0.60 | -0.81 0.07 0.60 | -0.66 0.17 0.68 | had at 1.93 1.92 1.87

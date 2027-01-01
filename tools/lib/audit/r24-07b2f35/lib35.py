@@ -11,7 +11,7 @@ def mlb35():
         L.append(pd.DataFrame(dict(gp=d.game_pk,ab=d.at_bat_number,ev3=d.launch_speed,air=air,lined=d.bb_type!='ground_ball',unas=s.str.contains('unassisted'),bspd=[Q.get((a,b),np.nan) for a,b in zip(d.game_year,d.batter)])))
     x=pd.concat(L,ignore_index=True).drop_duplicates(['gp','ab'],keep='last').reset_index(drop=True).drop(columns=['gp','ab']); assert len(x)==len(m) and (x.ev3==m.ev).all(); m=m.join(x); m['bt']=m.h2f; m['rs']=m.r1; m.to_pickle(p); return m
 def ours35(m6,arm):
-    o=ours33(m6,arm); a=np.concatenate([np.fromfile(W+'s31/%s-%d.f32.b'%(arm,s),'f4').reshape(-1,5) for s in SE]).astype(float); assert len(a)==len(o); o=o.join(pd.DataFrame(a,columns='bspd late bL slot half'.split())); assert (o.bL==o.L).all(),'sides differ'
-    o['air']=(o.inf!=1)&(o.k==5); o['rs']=o.spd.where(o.inf==1); o['bt']=o.tbat.where(o.inf==1); o['bt0']=o.bt-o.late; return o
+    o=ours33(m6,arm); a=np.concatenate([np.fromfile(W+'s31/%s-%d.f32.b'%(arm,s),'f4').reshape(-1,5) for s in SE]).astype(float); assert len(a)==len(o); o=o.join(pd.DataFrame(a,columns='bspd mlate bL slot half'.split())); assert (o.bL==o.L).all(),'sides differ'
+    o['air']=(o.inf!=1)&(o.k==5); o['rs']=o.spd.where(o.inf==1); o['bt']=o.tbat.where(o.inf==1); o['bt0']=o.bt-o.mlate; return o
 def load(f=F1):
     proof(AR); m6=mlb26(); O={a:f(ours35(m6,a)) for a in AR}; O['pooled']=pd.concat([o.assign(y=o.y+10*j) for j,o in enumerate(O[a] for a in AR)],ignore_index=True); return f(mlb35()),O

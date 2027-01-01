@@ -18,7 +18,7 @@ for (l,h),e in zip(EV,en):
 def wide(d,c,l,h,ys=None):   # every runner, each runner third counting the same
     g=grp(d,c,False); t=np.digitize(d.rs,np.nanpercentile(M.rs,[33.3,66.7])); r=[slope(d,np.where(t==j,g,-1),l,h,ys) for j in range(3)]; return np.mean([x[0] for x in r]),np.sqrt(sum(x[1]**2 for x in r))/3
 print('wide cut (every runner), under 75: MLB clock',sh(wide(M,'bt',0,75)),'sprint',sh(wide(M,'bspd',0,75)),'| ours (a)',sh(wide(P,'bt',0,75)),'(b)',sh(wide(P,'bt0',0,75)),'(c)',sh(wide(P,'bspd',0,75)))
-q=(P.ev<75)&P.bt.notna(); print('ours under 75: sd of seconds to first %.3f, of them the mishit %.3f, legs and side %.3f; correlation of the mishit with exit speed %.2f'%(P.bt[q].std(),P.late[q].std(),P.bt0[q].std(),P.late[q].corr(P.ev[q])))
+q=(P.ev<75)&P.bt.notna(); print('ours under 75: sd of seconds to first %.3f, of them the mishit %.3f, legs and side %.3f; correlation of the mishit with exit speed %.2f'%(P.bt[q].std(),P.mlate[q].std(),P.bt0[q].std(),P.mlate[q].corr(P.ev[q])))
 print('2. WHICH BALLS, under 75: of 100, slow | fast batter')
 rt=np.nanpercentile(M.rs[M.rs.between(LO,HI_)],[33.3,66.7])
 V=dict(side=(lambda d:d.L.values,'R L'),man=(lambda d:d.end.values-3,'1B 2B 3B SS'),feet=(lambda d:np.digitize(d.d2,[30,50,70,90]),'<30 30 50 70 90+'),direction=(lambda d:np.digitize(d.g,[-27,-9,9,27]),'3B-side .. 1B-side'),exit=(lambda d:np.digitize(d.ev,[50,60,65,70]),'<50 50 60 65 70+'),runner=(lambda d:np.digitize(d.rs,rt),'slow mid fast'))
