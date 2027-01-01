@@ -1,0 +1,8 @@
+PROOF balls in play a game: MLB 51.3
+in the air by the words 32040, "force out" among them (left out: a dropped ball) 159
+who: hit location missing 0; agrees with the words on 100.00 of 100 of 31879
+events among infielders' and pitchers' catches: {'field_out': 7824, 'double_play': 628, 'sac_fly': 14, 'triple_play': 3}
+infielder or pitcher 8469 | double play by the event 631 | words "doubled off" 1st 2nd 3rd [0, 0, 0] | "out at" 1st 2nd 3rd home [394, 192, 48, 7] | event says two and no "doubled off" 631 | "doubled off" and no event 0
+   those: "out at" the base with a man on it at the pitch [391, 187, 45] ; a base ahead 13 ; men on {'on1': 526, 'on2': 251, 'on3': 126} ; no "out at" either 0
+the rest 23412 | double play by the event 345 | words "doubled off" 1st 2nd 3rd [0, 0, 0] | "out at" 1st 2nd 3rd home [113, 89, 62, 89] | event says two and no "doubled off" 345 | "doubled off" and no event 0
+   those: "out at" the base with a man on it at the pitch [109, 55, 20] ; a base ahead 158 ; men on {'on1': 245, 'on2': 164, 'on3': 138} ; no "out at" either 3
