@@ -1,0 +1,13 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t8 51.3 | 21.8; t8n 51.1 | 21.7; t9 51.2 | 21.9; rows in play that are fouls: 0
+t8     (A) as fitted 11.8 [55.70 78.74 50.00 77.05 70.30 80.56 -12.25 -5.19 -6.01]; refitted 11.6 at 0.306 0.091 0.030
+t8n    (A) as fitted 19.8 [55.47 79.07 53.16 78.86 67.22 83.04 -9.93 -6.75 -7.58]; refitted 16.2 at 0.223 0.002 0.051
+t9     (A) as fitted 12.2 [57.91 77.45 50.60 76.37 64.53 80.33 -9.82 -7.00 -7.22]; refitted 7.6 at 0.274 0.017 0.044
+pooled (A) as fitted 17.0 [56.32 78.42 51.22 77.43 67.44 81.31 -10.71 -6.33 -6.93]; refitted 15.9 at 0.259 0.048 0.040
+pooled (B) as fitted 29.3 [62.55 76.76 56.81 73.37 69.52 79.13 -17.65 -12.69 -10.78]; refitted 28.7 at 0.559 -0.208 0.048
+t8 no race, of 100 (none goes to second), by speed: 0.9 1.8 7.3
+t9 no race, of 100 (none goes to second), by speed: 1.0 1.7 7.4
+went, fast less slow batter, by speed: MLB -5.8 (3.1) -2.3 (3.4) -0.5 (3.5)
+went, fast less slow batter, by speed: t8 +2.0 (3.0) -0.1 (2.1) +1.0 (2.1)
+went, fast less slow batter, by speed: t8n +6.1 (2.6) +2.3 (2.0) -1.0 (1.5)
+went, fast less slow batter, by speed: t9 +7.2 (2.8) +3.3 (1.9) -2.3 (1.5)
+went, fast less slow batter, by speed: pooled +5.0 (1.6) +1.8 (1.1) -0.7 (0.9)
