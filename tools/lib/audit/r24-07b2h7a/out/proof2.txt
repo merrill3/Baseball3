@@ -1,0 +1,5 @@
+today  +4.4  +2.9  +3.8  +4.7  +0.5  -6.4
+617's code on the same balls and draws: largest difference, ft 0.0000
+thirty deals: mean  +3.9  +3.2  +4.2  +4.0  -1.1  -6.0 one deal's spread 0.80 0.65 0.55 0.55 0.60 0.80 | 617's row in spreads from the mean  -1.1  +0.5  +1.0  +1.4  +0.8  +0.9
+file order: balls in date order False
+all cells of 200 balls up, both hands, all years (156): this deal less 617's, mean +0.08 ft, spread 0.57 ft; in the cell's own errors 0.79

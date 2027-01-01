@@ -1,6 +1,6 @@
 # part 1: the gap among homers and among balls in play, by direction and launch, 95 up; the same on made worlds (ours in MLB's place, homers by our fences); then the hang list's survivors.   python -W ignore part1.py
 from lib7a import *; from parts import curve,half
-NW=6; o=f7(wD); o2=f7(wS); D['g']=(o.r-D.dist).clip(-90,90); S['z']=like(o2.t,o2.r).clip(-1,1); S['g']=(o2.r-S.dist).clip(-90,90)
+NW=6; o=deals(D); o2=deals(S); D['g']=(o.r-D.dist).clip(-90,90); S['z']=like(o2.t,o2.r).clip(-1,1); S['g']=(o2.r-S.dist).clip(-90,90)
 K=pd.DataFrame(dict(game_pk=lib7.m.game_pk.astype(int),at_bat_number=lib7.m.at_bat_number.astype(int),kept=S.has.values)); tm=pd.read_pickle(TMP+'/time.pkl'); D['i']=range(len(D)); D=D.merge(K.drop_duplicates(['game_pk','at_bat_number']),how='left',on=['game_pk','at_bat_number']).merge(tm[['game_pk','at_bat_number','wall']].drop_duplicates(['game_pk','at_bat_number']).astype({'game_pk':int}),how='left',on=['game_pk','at_bat_number']); D['kept']=(D.kept==True)*1.
 M=curve(D.dist.values,D.f.clip(-45,45).values,D.hr.values*1.); H=np.array(half(M)); sl=np.clip(((D.f.clip(-45,45)+45)//7.5).astype(int),0,11).values; D['mg']=D.dist-H[sl]
 bn=lambda x:np.clip((x+120)//8,0,20).astype(int); lb=np.clip(D.la0//5,2,11).astype(int).values; PK=np.zeros((12,21)); 

@@ -7,3 +7,5 @@ def f7(w,a=1.,b=1.,**q):
 DB=(-45,-30,-15,0,15,30,45.1); LN=(25,30,35,40,50); cut=lambda x,b: pd.cut(x,b,right=False,labels=False)
 D['d'],S['d']=cut(D.p,DB),cut(S.p,DB); D['l'],S['l']=cut(D.la0,LN),cut(S.la0,LN); S['R']=S.L==0
 like=lambda t,r,T0=None,R0=None: t-((S.t if T0 is None else T0)-SL*((S.dist if R0 is None else R0)-r))   # seconds at like distance, ours less the other's
+def deals(d,n=6,a=1.,b=1.,seed=2000,**q):   # ours averaged over n deals of the draws (proof2: one deal moves a cell's feet by .6 to .8)
+    o=[f7(draws(d,seed+i),a,b,**q) for i in range(n)]; return sum(o)/n

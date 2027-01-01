@@ -2,7 +2,7 @@
 from lib7a import *
 P1,W=pd.read_pickle(TMP+'/p1.pkl'); HA,HB=.02,.04
 # the feet's balls and the seconds' balls flown at today, drag +2 %, lift +4 %
-uD=[f7(wD,a,b) for a,b in ((1,1),(1+HA,1),(1,1+HB))]; uS=[f7(wS,a,b) for a,b in ((1,1),(1+HA,1),(1,1+HB))]; gD=[(u.r-D.dist).clip(-90,90) for u in uD]; zS=[like(u.t,u.r).clip(-1,1) for u in uS]; NM=('25-29','30-34','35-39','40-49')
+uD=[f7(wD,a,b) for a,b in ((1,1),(1+HA,1),(1,1+HB))]; uS=[f7(wS,a,b) for a,b in ((1,1),(1+HA,1),(1,1+HB))]; gD=[(u.r-D.dist).clip(-90,90) for u in uD]; zS=[like(u.t,u.r).clip(-1,1) for u in uS]; c0=(gD[0],zS[0]); mD0,mS0=deals(D),deals(S); dF,dZ=(mD0.r-D.dist).clip(-90,90)-gD[0],like(mS0.t,mS0.r).clip(-1,1)-zS[0]; gD=[g+dF for g in gD]; zS=[z+dZ for z in zS]; NM=('25-29','30-34','35-39','40-49')
 def solve(mD,mS,ctl):   # one cell
     if mS.sum()<60 or mD.sum()<100: return None
     F=gD[0][mD]; Z=zS[0][mS]; J=np.array([[(gD[1]-gD[0])[mD].mean()/HA,(gD[2]-gD[0])[mD].mean()/HB],[(zS[1]-zS[0])[mS].mean()/HA,(zS[2]-zS[0])[mS].mean()/HB]]); I=np.linalg.inv(J); x=-I@np.array([F.mean(),Z.mean()-ctl]); C=I@np.diag([F.var()/len(F),Z.var()/len(Z)])@I.T; return x[0],x[1],C[0,0]**.5,C[1,1]**.5,J,len(Z)
