@@ -1,0 +1,13 @@
+PROOF, balls in play a game, no fouls (/root/w/s31): MLB 51.28 | t16f 51.31 (9724 games) | t16fn 51.20 (9726 games) | e4 51.10 (9728 games) | e4n 51.13 (9725 games) | joined 51.16 (9724 games) | joinedn 51.18 (9729 games)
+joined beside t16f: 4 of 75 rows move past two errors (0 toward MLB, 4 away); past three 1; root mean square of the moves 1.08; all rows: nearer MLB 32
+   C gone, the four, 90 up                      MLB 82.64 | t16f 81.68 | joined 84.43 | move +3.2 errors, away
+   C gone, the four, middle runner              MLB 75.18 | t16f 75.80 | joined 77.63 | move +2.6 errors, away
+   D double plays, the four, 90 up              MLB 57.68 | t16f 59.79 | joined 61.81 | move +2.0 errors, away
+   F words, kinds ours makes, first             MLB 0.60 | t16f 0.37 | joined 0.22 | move -2.8 errors, away
+joined beside joinedn: 3 of 75 rows move past two errors (1 toward MLB, 2 away); past three 0; root mean square of the moves 0.88; all rows: nearer MLB 36
+   D double plays, second                       MLB 43.35 | joinedn 46.62 | joined 44.16 | move -2.5 errors, toward
+   D double plays, the four, under 75 (read only) MLB 25.39 | joinedn 22.64 | joined 20.49 | move -2.2 errors, away
+   E pitcher gone                               MLB 44.70 | joinedn 46.33 | joined 51.64 | move +2.8 errors, away
+t16f beside t16fn: 1 of 75 rows move past two errors (0 toward MLB, 1 away); past three 0; root mean square of the moves 0.73; all rows: nearer MLB 37
+   F throw, first                               MLB 0.31 | t16fn 0.33 | t16f 0.20 | move -2.1 errors, away
+joined beside e4: 57 of 75 rows move past two errors (51 toward MLB, 6 away); past three 50; root mean square of the moves 7.44; all rows: nearer MLB 62

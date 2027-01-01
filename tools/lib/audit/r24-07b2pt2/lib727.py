@@ -15,9 +15,9 @@ def proof(folder,arms):
         r.append('%s %.2f (%d games)'%(a,b/n,n))
     print('PROOF, balls in play a game, no fouls (%s): MLB %.2f | '%(folder,mlbbip())+' | '.join(r),flush=True)
 def compare(names,X,mlb,emlb,pairs,f,mark=None):   # X[arm]=(level, error)
-    for a,b in pairs:
+    for a,b in pairs:   # the rows that move are printed (joined beside e4 on the ground ball: only the count, it holds all of the ground ball)
         (x,ex),(y,ey)=X[a],X[b]; z=(x-y)/np.hypot(ex,ey); w=np.where(abs(z)>2)[0]; near=abs(x-mlb)<abs(y-mlb); t='%s beside %s: %d of %d rows move past two errors (%d toward MLB, %d away); past three %d; root mean square of the moves %.2f; all rows: nearer MLB %d'%(a,b,len(w),len(z),near[w].sum(),(~near[w]).sum(),(abs(z)>3).sum(),(z*z).mean()**.5,near.sum())
         print(t); print(t,file=f)
-        for i in w: print('   %-44s MLB %.2f | %s %.2f | %s %.2f | move %+.1f errors, %s'%(names[i]+('' if mark is None or mark[i] else ' (read only)'),mlb[i],b,y[i],a,x[i],z[i],'toward' if near[i] else 'away'))
+        for i in (w if len(w)<20 else []): print('   %-44s MLB %.2f | %s %.2f | %s %.2f | move %+.1f errors, %s'%(names[i]+('' if mark is None or mark[i] else ' (read only)'),mlb[i],b,y[i],a,x[i],z[i],'toward' if near[i] else 'away'))
     print('row | MLB (error) | '+' | '.join(X),file=f)
     for i,n in enumerate(names): print('%-44s | %.2f (%.2f) | '%(n,mlb[i],emlb[i])+' | '.join('%.2f (%.2f) %+.1f'%(v[i],e[i],(v[i]-mlb[i])/np.hypot(e[i],emlb[i])) for v,e in X.values()),file=f)
