@@ -1,8 +1,6 @@
-  File "/home/user/Baseball3/tools/lib/audit/r24-07b2f48/proof48.py", line 5
-    o=O48(a); e=o.qE==1; print('%-6s low balls %d, sprint 10 50 90: %s (MLB %s); first only %d; code E %d; of them play.err too %d; kind 3 %d, misplay %d, both %d, neither %d; a throw by the plan's first rule %d, by the mend %d; had = end on %.2f of 100'%(a,len(o),' '.join('%.1f'%v for v in np.percentile(o.bs,[10,50,90])),' '.join('%.1f'%v for v in np.nanpercentile(m.bs,[10,50,90])),o.fd.sum(),e.sum(),(e&(o.qe>0)).sum(),(e&(o.k==3)).sum(),(e&(o.el==1)).sum(),(e&(o.k==3)&(o.el==1)).sum(),(e&(o.k!=3)&(o.el!=1)).sum(),(e&(o.k==3)&(o.el!=1)).sum(),(e&(o.tb1>0)&(o.el!=1)).sum(),100*(o.qm==o.end).mean()))
-                                                                                                                                                                                                                                                    ^
-SyntaxError: invalid decimal literal
-  File "/home/user/Baseball3/tools/lib/audit/r24-07b2f48/proof48.py", line 5
-    o=O48(a); e=o.qE==1; print('%-6s low balls %d, sprint 10 50 90: %s (MLB %s); first only %d; code E %d; of them play.err too %d; kind 3 %d, misplay %d, both %d, neither %d; a throw by the plan's first rule %d, by the mend %d; had = end on %.2f of 100'%(a,len(o),' '.join('%.1f'%v for v in np.percentile(o.bs,[10,50,90])),' '.join('%.1f'%v for v in np.nanpercentile(m.bs,[10,50,90])),o.fd.sum(),e.sum(),(e&(o.qe>0)).sum(),(e&(o.k==3)).sum(),(e&(o.el==1)).sum(),(e&(o.k==3)&(o.el==1)).sum(),(e&(o.k!=3)&(o.el!=1)).sum(),(e&(o.k==3)&(o.el!=1)).sum(),(e&(o.tb1>0)&(o.el!=1)).sum(),100*(o.qm==o.end).mean()))
-                                                                                                                                                                                                                                                    ^
-SyntaxError: invalid decimal literal
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; none 51.9 | 22.9; rows in play that are fouls: 0
+MLB low balls 154210, batter sprint known 99.8 of 100; first only 13757
+none   low balls 208394, sprint 10 50 90: 25.9 27.7 29.2 (MLB 25.6 27.4 29.0); first only 19768; code E 3621; of them play.err too 0; kind 3 3617, misplay 0, both 0, neither 4; a throw by the first rule 3617, by the mend 1117; had = end on 88.12 of 100
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t14 51.4 | 21.9; rows in play that are fouls: 0
+MLB low balls 154210, batter sprint known 99.8 of 100; first only 13757
+t14    low balls 198754, sprint 10 50 90: 25.9 27.7 29.2 (MLB 25.6 27.4 29.0); first only 17550; code E 3275; of them play.err too 0; kind 3 1090, misplay 2181, both 0, neither 4; a throw by the first rule 1090, by the mend 1090; had = end on 85.77 of 100
