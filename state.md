@@ -44335,3 +44335,94 @@ The furthest is the infield throw with second taken, 1.8 errors. A league-season
 - **What cancels:** the price too kind deep against too harsh out front; the strays' lean to pull against too few of them; fewer weak fair balls against more fouls; in 731 the "about 1.5 inches too deep" was the price's doing, not the swing's.
 - **Told and got (mine): two of four scored.** Right that liners hold and that the hard side is the collision's price. Wrong that the fitted strays would bring the weakest band within 3 degrees (4.0, 4.5) and that every gate would be reached.
 - **Ruled:** (1) **No build. The bat's third try on direction stays unspent and unopened** (seeds 449 to 452 reserved). (2) **One measuring step on our own code, step 7b2g4d (report 737):** the counts by the game's own log; fouls by how well the ball was hit; which term of our collision makes a low ball met deep too hard, on a bench; whether MLB's price is the bat still gaining speed out front; the same in the air. (3) **Then outside question 35, the collision** (604a's, never sent), with the price by depth and along the bat together. (4) The strays' mend waits for (2)'s count of glanced balls. *Claude's defaults.*
+
+### 737. Step 7b2g4d: the price by depth. **We don't foul off too few: by the game's own log 53.4 fouls a game for MLB's 52.9, 104.5 balls touched for 103.6. The one part of the price that is measured wrong is the bat's speed: MLB's bat gains .20 mph for every inch farther out it meets the ball, ours .09. Put at MLB's, it mends a third of the fault on low balls. The rest has no measured cause. In the air the fault is another one: our hard fly balls go foul twice as often as MLB's, and we touch half again as many of them.** Measuring and a bench, NO VERDICT (Jan 1, 2027; branch `claude/r24-07b2g4d`; nothing in `js/` or `tools/tests`; `tools/lib/audit/r24-07b2g4d/`)
+- **Shown first:** `7aa3cff8` (levers off) and `6f906e00` (`joined`), "all checks passed", in the repository and on the recorder copy. **Balls in play a game:** 51.3, 50.8, 51.4, 51.2 beside MLB's 50.7, 50.9, 50.7.
+- **The bench is the engine's own lines, lifted from the file by position.** All 1,016,566 touched balls of seasons 631 to 634 come back: balls on the field to .000 mph and degree, glanced ones to .05 mph (rounding; their launch is not compared).
+- Errors in brackets: the larger of the count's and the seasons' (years'). Bands are 734's: cuts at 17.8, 24.0, 28.4, 32.9, 39.6 inches out, deepest first. Ours leaves out high parks from part 1 on, as MLB's leaves out Colorado.
+
+**0. The counts, a game, by the log**
+
+| | Pitches | Swings | Misses | Fouls | In play | Touched | Foul of 100 touched |
+|---|---|---|---|---|---|---|---|
+| MLB 2024 to 2026 | 292.8 (.7) | 140.0 (.2) | 35.3 (.1) | 52.9 (.2) | 50.7 (.1) | 103.6 (.1) | 51.0 (.1) |
+| `joined` | 292.9 (.6) | 139.3 (.3) | 34.7 (.1) | 53.4 (.2) | 51.2 (.1) | 104.5 (.3) | 51.1 (.1) |
+| Levers off | 293.2 (.5) | 140.3 (.2) | 35.1 (.0) | 53.4 (.1) | 51.9 (.1) | 105.2 (.2) | 50.7 (.1) |
+
+- **Every route to a foul (`joined`):** glanced 35.75, off the bat backward 2.87, beaten down behind the plate .63, uncaught in foul ground 14.13, a foul fly dropped under .01. They add up to the log's fouls in every season, both arms. Another 2.34 foul flies are caught (in play, as in MLB's file).
+- **734's 80.3 missed no route.** It was read off `gametest.js`'s 1,000 games, which hold quick games of 3 innings and 1: 13.8 half innings a game, not 17.9. Its 80.3 and 29.7 come back exactly there.
+
+**1. Fouls by how well the ball was hit** (of 100 touched, foul)
+
+| Exit speed | MLB, as tracked | MLB, untracked spread | Ours, as written | Ours, losses paid |
+|---|---|---|---|---|
+| Under 65 | 65.7 | 68.5 (.4) | 62.6 (.1) | 75.7 |
+| 65 to 75 | 73.5 | 75.9 (.2) | 71.8 (.2) | 66.0 |
+| 75 to 85 | 65.4 | 68.2 (.1) | 60.7 (.1) | 64.8 |
+| 85 to 95 | 32.0 | 34.9 (.5) | 45.8 (.1) | 46.8 |
+| **95 up** | **15.0** | **16.7 (.3)** | **35.2 (.1)** | **24.1** |
+| 95 up, launch under 10 | 16.2 | 18.0 (.4) | 30.6 (.1) | 15.1 |
+| 95 up, 10 to 25 | 13.8 | 15.4 (.2) | 30.1 (.2) | 25.1 |
+| **95 up, 25 up** | 14.3 | 16.0 (.1) | 43.8 (.2) | **32.6** |
+
+- 🚩 **Two columns for ours, because the engine writes a glanced ball's speed without the losses along the bat that a ball in play pays** (the bare collision's). "Losses paid" is the fair comparison with our balls in play. MLB's fouls lack a speed 12 times in 100; "spread" gives those the other fouls' speeds.
+- **On low balls 734's oddity is that bookkeeping:** with the losses paid, ours at 95 to 105 is foul 17.6 of 100 for MLB's 17.6 to 19.5.
+- **In the air it is real.** Balls hit 95 up with launch 25 up, a game: MLB touches 6.5 and puts 5.4 in play; ours touches 9.8 and puts 6.6 in play. All launches: 24.3 and 20.2; ours 28.1 and 21.3. The cause is in the code: the glance reads only how far off center the ball was met, not how hard. **Limit:** if every untracked MLB foul were 95 up, MLB would touch 30.3. Unlikely, but the file can't rule it out.
+- By depth, under 10: MLB 36.8 16.0 20.8 30.1 47.1 69.1; ours 34.1 23.2 27.7 35.8 52.4 81.3. 25 up: MLB 96.7 81.5 61.8 46.6 36.7 46.0; ours 91.3 75.6 61.4 52.5 47.0 51.3.
+
+**2. The price by depth** (in play: share hit 95 up, then mean speed lost; errors .2 to 2.9, full table in `out/part2.txt`)
+
+| Launch | | Deepest | 2 | 3 | 4 | 5 | Farthest out |
+|---|---|---|---|---|---|---|---|
+| Under 10 | MLB | 33.2 .159 | 38.4 .166 | 42.0 .161 | **45.0** .158 | 40.0 .178 | 16.8 .296 |
+| | Ours | 35.0 .143 | **44.6** .143 | 44.4 .156 | 41.2 .171 | 34.3 .197 | 15.8 .300 |
+| 10 to 25 | MLB | 39.7 .138 | 44.0 .143 | 53.7 .129 | 61.7 .113 | **63.3** .112 | 38.7 .175 |
+| | Ours | 33.9 .145 | 52.1 .119 | 60.4 .110 | **63.5** .105 | 60.4 .110 | 43.1 .145 |
+| 25 up | MLB | 18.2 .217 | 21.0 .207 | 25.2 .197 | 31.8 .181 | **38.6** .167 | 28.5 .196 |
+| | Ours | 7.0 .253 | 23.3 .192 | 32.0 .176 | 38.2 .165 | **42.3** .155 | 38.4 .157 |
+
+- **The measure:** bands 2 and 3 less bands 4 and 5, ours less MLB's. Under 10 **+9.1**, 10 to 25 **+8.0**, 25 up **-.5**. In the air depth's slope is right; ours is hit too hard from band 2 out (by 2 to 10 of 100) and too softly deepest.
+- **Some of it is the mix of pitches:** on fastballs of 90 up over the middle the slope is +5.6, +5.9 and -2.2. So about 4 in 10 of the low balls' fault sits on slower pitches and the edges.
+
+| One term at a time, slope left | Under 10 | 10 to 25 | 25 up |
+|---|---|---|---|
+| As it is | +9.1 | +8.0 | -.5 |
+| **Bat speed at MLB's, by depth (measured)** | **+6.0** | **+4.8** | -4.0 |
+| Bat's climb at MLB's (measured) | +9.3 | +7.5 | -1.2 |
+| Loss at the bat's end off | +1.3 | -1.4 | -9.5 |
+| Loss near the hands off | +16.6 | +18.2 | +4.9 |
+| Place along the bat not moving with depth | +7.3 | +5.9 | -1.1 |
+| Place across the bat not moving with depth | +7.4 | +8.4 | +.5 |
+| Off-center loss off | +6.0 | +14.2 | +9.5 |
+| Late and early swings' slowness off | +12.5 | +12.5 | +2.4 |
+
+- Climb not moving with depth leaves +.8 under 10, but mostly by moving balls between launch groups: on the same balls it leaves +6.1. Our climb by depth matches MLB's within a degree. **"Off" shows what a term moves, not that it is wrong.** The bat's end makes the front soft (without it ours is 16 of 100 too hard there), but MLB's balls fall off far out front too (16.8), so it can't simply go. Savant gives no place along the bat, so MLB's value isn't known.
+
+**3. Is it the bat still gaining speed? A third of it**
+- Bat speed at the middle by band, all touched: MLB 66.1 69.5 71.1 72.2 73.1 73.3; ours 66.8 70.1 71.6 72.2 72.4 71.4 (10th and 90th in `out/part3.txt`). **An inch: MLB +.202 (.007), ours +.087 (.001); inside hitters +.221 (.005) and +.086 (.001).** On fastballs over the middle, inside hitters: +.325 and +.132.
+- **What our engine does:** bat speed never reads the place met. It reads the timing: about .1 mph lost for each ms late, and almost nothing given back for an early swing on a fastball (.009 a ms). So ours gains speed up to the middle, then goes flat and falls; MLB's keeps gaining.
+- **Squareness too.** At the same bat speed, pitch speed and turn (the bat's climb less launch), low balls hit 95 up against band 4: MLB +.1 -2.9 -2.4 0 -2.9 -16.1; ours +2.3 +2.5 +1.1 0 -1.9 -5.5. So with speed held MLB still squares deep balls up less, and ours more.
+
+**4. In words** (low balls, raw: ours 4.3 of 100 too many at 95 up in bands 2 and 3, 4.8 too few in bands 4 and 5)
+- **The bat's speed by depth** is the only term shown wrong by a measure. At MLB's: deep 4.3 to 2.7 (38 of 100), front 4.8 to 3.3 (31).
+- **The bat's end** carries most of what makes our front soft, size not checkable against MLB. Moving along and moving across the bat with depth each carry about a fifth of the slope.
+- **No cause found:** about two thirds of each side. Deep, we lose .014 too little speed at the same bat speed. One lead, not tried: MLB's turn scatters more on deep low balls (22.3 and 19.8 degrees in bands 1 and 2, ours 18.7 and 18.1) and the same elsewhere, so MLB's late swings are met less cleanly.
+- **What a mend would be:** bat speed by where the ball is met, taken from MLB's own relation inside hitters. It is a relation, not a fit to hard-hit rows. At risk: the count of hard balls, homers (front balls in the air are already too hard, and it makes them harder: band 5 from 42.3 to 45.2 for 38.6), the pull side in the air, misses by swing speed, and 596a's jam rows. **Not to be built alone.**
+- 🚩 **The glance should come with it.** If our hard balls in the air went foul as MLB's do, about 8 a game would be in play for MLB's 5.4. Mending either the glance or the collision alone breaks the count.
+
+**5. For outside question 35:** the two tables above, bat speed by band, and three rows nobody here can explain: (a) at the same bat speed, pitch speed and turn, MLB's low balls met 18 to 28 inches out are hit hard less often than those met 28 to 33; (b) how much speed the bat's end really costs, when MLB's best-hit liners are met 33 to 40 inches out; (c) why MLB has so few hard fouls in the air (16 of 100).
+
+**What cancels:** too kind deep against too harsh out front (the count of low balls at 95 up holds); too many hard balls touched in the air against too many of them fouled; the total of fouls is right with the wrong balls in it (too few at 65 to 75, too many at 85 up).
+**Told and got.** *The architect's:* 1 yes (.5 off); 2 yes (.087 for .202, 43 of 100); 3 yes as the plan measures it (the bat's end moves 86 of 100 of the slope), but that term isn't shown to be wrong; 4 no (both hardest in band 5); 5 yes as written (31.9), **no** once the losses are paid (17.6). *Mine:* 1, 2, 3 yes; 4 no; 5 no; 6 no (34 of 100).
+**Chosen after rows were seen:** `after.py` (hard balls a game; deep and front sides raw) and `after2.py` (the losses paid). Without the second I would have reported 32.8 hard balls touched a game for 24.3 and low balls as at fault. The "fair and foul" price table in `out/part2.txt` uses speeds as written, so ours is flattered there; I don't lean on it.
+**Faults:** the league's own totals site is closed to this environment, so MLB's pitches, swings and misses come from Savant's season table (75.1 to 75.7 plate appearances a game, as they should be). By the harness's real count I am probably past the 70,000 stop. **My decisions (Claude's defaults):** 734's low-ball bands for every launch group; the slope as the measure; MLB's untracked fouls spread like the rest; bat speed and climb put in inch by inch from all touched balls.
+
+### 737a. Ruling on 737 (the price by depth): **accepted. Our fouls are right (53.4 a game for MLB's 52.9; 734's "80 for 104" was read off quick games and is nothing). One thing is measured wrong: MLB's bat is still gaining speed as it comes forward, .20 mph for each inch farther out the ball is met; ours gains .09 and then goes flat. Put at MLB's it mends about a third of the low balls' fault. About two thirds has no cause found after four measuring passes of ours (728, 731, 734, 737), so by the owner's rule it goes outside: question 35. And a new pair that cancels, in the air: we touch half again as many hard fly balls as MLB (9.8 a game for 6.5) and foul off twice as large a share (33 of 100 for 16), so the count in play looks near (6.6 for 5.4). Nothing is built** (the architect, Jan 1, 2027)
+- **Merged** by squash, no conflict; marker search clean under its own label; 737 present once; nothing outside its own folder and `state.md`. Measuring and a bench (the engine's own lines; all 1,016,566 touched balls given back).
+- **The measure first.** Bat speed at the middle by depth of contact, deepest band to farthest out: MLB 66.1, 69.5, 71.1, 72.2, 73.1, 73.3; ours 66.8, 70.1, 71.6, 72.2, 72.4, 71.4. Inside hitters: +.221 mph an inch for +.086. **Why, in the code (read by the session, whole):** our bat's speed never reads where the ball is met, only the timing: a late swing loses about .1 mph a ms and an early one on a fastball gets nearly nothing back.
+- **And with speed held, MLB squares up deep balls less and ours more** (share hit 95 up against band 4, deepest first: MLB +.1, -2.9, -2.4, 0, -2.9, -16.1; ours +2.3, +2.5, +1.1, 0, -1.9, -5.5). One lead, untried: MLB's late swings are met less cleanly (the turn scatters 22.3 and 19.8 degrees in the two deepest bands, ours 18.7 and 18.1).
+- **My 734a flag is closed:** fouls and touched balls are MLB's by the game's own log (every route to a foul counted and summed). *A reader's row, not a finding: the rule held.*
+- 🚩 **Bookkeeping that reaches a stat:** with the working set's glance on, a glanced foul's exit speed is written without the losses along the bat (`pitch.js`: `H.graze ? met.ev : evOf(0)`). Squared-up % counts fouls (owner's choice, Session 33), so it would read too high. **To mend at 7b2's switch-on and read squared-up % there** (a written speed only; no play hangs on it).
+- **What cancels (new):** hard fly balls touched too often against fouled too often; the total of fouls right with the wrong balls in it (too few at 65 to 75 mph, too many at 85 up); too kind deep against too harsh out front (734's, confirmed).
+- **Told and got (mine): three of five** (fouls are MLB's; MLB's bat gains over twice ours by depth; one term moves over half the slope, though it isn't shown wrong). Wrong that the air has the same fault (its depth slope is right; the fault there is the glance and too many hard balls), and line 5 was the bookkeeping.
+- **Ruled:** (1) **No build.** Bat speed by where the ball is met is a measured relation to put in, but not alone: it makes front balls in the air harder still, and mending the glance alone would put about 8 hard fly balls a game in play for MLB's 5.4. Which goal's try such a build spends is ruled when question 35 is back. (2) **Outside question 35, the collision, is written now** from 737's part 5 and 734 (the price by depth; what the bat's end costs; why MLB has so few hard fouls in the air), after checking what questions 14, 16 and 22 already asked; it goes to the owner after 34. (3) **The freed measuring slot goes to the next by size that needs nobody (727b): the runner on third on a grounder, a paper on the force at home first (661d): step 7b2q11, report 738.** *Claude's defaults.*

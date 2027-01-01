@@ -1,0 +1,14 @@
+balls in play a game, ours: 51.3 50.8 51.4 51.2 | MLB 50.7 50.9 50.7
+a. 95 up a game: touched, in play | MLB (untracked fouls spread), ours
+  under 10  MLB 10.5 8.6 | ours 12.3 8.6 | ours in play if MLB's share of them went foul 10.1
+  10 to 25  MLB 7.3 6.2 | ours 8.8 6.1 | ours in play if MLB's share of them went foul 7.4
+  25 up     MLB 6.5 5.4 | ours 11.7 6.6 | ours in play if MLB's share of them went foul 9.8
+  all       MLB 24.3 20.2 | ours 32.8 21.3 | ours in play if MLB's share of them went foul 27.3
+b. fair low, ours less MLB at the raw level, 95 up: deep (bands 2, 3), front (4, 5); then speed lost
+  proof           +4.3 -4.8 | -0.014 +0.016
+  F_bat_mlb       +2.7 -3.3 | -0.014 +0.016
+  B_end           +17.2 +15.9 | -0.052 -0.050
+  C_along_depth   +4.0 -3.3 | -0.014 +0.008
+  D_across_depth  +4.6 -2.8 | -0.016 +0.007
+  I_offcenter     +11.4 +5.4 | -0.038 -0.021
+c. where along the bat (inches) ours is met, fair low, 10 50 90 by band: 22 33 44 | 24 35 45 | 25 36 47 | 27 38 48 | 29 40 51 | 32 44 54

@@ -1,0 +1,9 @@
+joined-631.f32 255382 balls; on the field: exit speed gap 99.9th 0.000, most 0.000; launch gap most 0.000 | glanced: exit speed gap 99.9th 0.050 most 0.050 (launch there is Savant-rolled, not compared)
+exit speed 10 25 50 75 90: recorded  67.2  79.2  90.5  99.0 104.4 | bench  67.2  79.2  90.5  99.0 104.4
+joined-632.f32 251783 balls; on the field: exit speed gap 99.9th 0.000, most 0.000; launch gap most 0.000 | glanced: exit speed gap 99.9th 0.050 most 0.050 (launch there is Savant-rolled, not compared)
+exit speed 10 25 50 75 90: recorded  67.2  79.0  90.5  99.0 104.4 | bench  67.2  79.0  90.5  99.0 104.4
+joined-633.f32 254939 balls; on the field: exit speed gap 99.9th 0.000, most 0.000; launch gap most 0.000 | glanced: exit speed gap 99.9th 0.050 most 0.050 (launch there is Savant-rolled, not compared)
+exit speed 10 25 50 75 90: recorded  67.4  79.2  90.6  99.1 104.5 | bench  67.4  79.2  90.6  99.1 104.5
+joined-634.f32 254462 balls; on the field: exit speed gap 99.9th 0.000, most 0.000; launch gap most 0.000 | glanced: exit speed gap 99.9th 0.050 most 0.050 (launch there is Savant-rolled, not compared)
+exit speed 10 25 50 75 90: recorded  67.5  79.4  90.7  99.1 104.5 | bench  67.5  79.4  90.7  99.1 104.5
+checksums: repository 7aa3cff8 (off), 6f906e00 (joined); copy with recorder 737 on: the same; all checks passed
