@@ -1,0 +1,7 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t12b 51.2 | 21.8; rows in play that are fouls: 0
+balls: MLB 1831, caught in the air 125; ours 1741, 114
+two, catches in            MLB  37.5 (35 38 39) 1.2 | ours  36.6 (35 41 33 38) 1.7: -0.9
+two, catches out           MLB  33.9 (32 34 36) 1.1 | ours  39.2 (37 43 36 41) 1.6: +5.3*
+caught in the air          MLB   6.8 (8 7 6) 0.6 | ours   6.5 (5 5 9 6) 0.8: -0.3
+two, of catches            MLB  87.2 (78 90 95) 5.1 | ours   0.0 (0 0 0 0) 0.0: -87.2*
+MLB double plays, catches out: he has it first 578; named first 579; both 578

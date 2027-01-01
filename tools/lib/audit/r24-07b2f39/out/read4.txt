@@ -1,0 +1,9 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t12b 51.2 | 21.8; rows in play that are fouls: 0
+paper at today's bar: goes 74.0, played 74.7; balls with a race 100.0 of 100
+bar 0.45: second first 70.6 (MLB 51.2), two 39.2 (MLB 33.9, 23.6 without himself-then-second) | by speed 61/46 75/55 79/52 | by feet 77/44 72/60 47/45 21/52
+bar 0.55: second first 66.4 (MLB 51.2), two 37.9 (MLB 33.9, 23.6 without himself-then-second) | by speed 54/46 72/55 77/52 | by feet 75/44 67/60 39/45 15/52
+bar 0.65: second first 61.6 (MLB 51.2), two 36.3 (MLB 33.9, 23.6 without himself-then-second) | by speed 47/46 67/55 74/52 | by feet 71/44 61/60 32/45 10/52
+bar 0.75: second first 56.2 (MLB 51.2), two 34.1 (MLB 33.9, 23.6 without himself-then-second) | by speed 40/46 62/55 71/52 | by feet 67/44 55/60 26/45 7/52
+bar 0.85: second first 50.1 (MLB 51.2), two 31.5 (MLB 33.9, 23.6 without himself-then-second) | by speed 33/46 55/55 67/52 | by feet 61/44 48/60 20/45 4/52
+bar 0.95: second first 43.7 (MLB 51.2), two 28.3 (MLB 33.9, 23.6 without himself-then-second) | by speed 26/46 48/55 62/52 | by feet 54/44 41/60 15/45 2/52
+bar 1.05: second first 37.0 (MLB 51.2), two 24.8 (MLB 33.9, 23.6 without himself-then-second) | by speed 20/46 41/55 56/52 | by feet 47/44 35/60 11/45 1/52
