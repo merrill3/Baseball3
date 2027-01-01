@@ -31,3 +31,9 @@ Copy of the game by 645's `build645.py` plus the catch chance in the note; seaso
 5. The infield's total drops within two errors of MLB's 3.8 of 1,000: 7 in 10.
 6. Outs lost to errors up by 80 to 120: 3 in 5.
 7. At most 2 of the 75 rows move past two errors: 2 in 3.
+
+## Added after the architect's answer (🚩 after a first read of ours; decided on MLB's counts alone)
+- **Second base: agreed.** Feeds `two.err` rules stay as they are; both counts are read together against the 87.
+- **Thin groups** (733's rule: about 30 MLB errors to stand alone). The second baseman covering first (4 of 423) joins the pitcher covering first (76 of 6,603), the other one who runs there for the throw: 80 of 7,026 = 11.4 of 1,000. Third (5 of 267) and home (12 of 323) join each other: 17 of 590 = 28.8. *Claude's default.* That pool is still under 30; joining it to second's 4.6 would put it at a sixth of what MLB shows. It is worth 4 a season.
+- **Home is what it says** (`thin736.py`): of 13 catches missed on throws home, Savant's own words call 11 "missed catch", 1 "fielding", 1 other; the 30 throws thrown away are counted apart, all "throwing".
+- The first arm, with each thin group on its own, was `d5324dd2` (seed 7), `eea00dc8` (seed 8).

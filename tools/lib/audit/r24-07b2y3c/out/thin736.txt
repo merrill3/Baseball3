@@ -1,0 +1,5 @@
+word columns kept: ['t']
+base 1: 167 missed catches; charged to {'1B': 79, 'P': 78, 'SS': 6, '2B': 4}; Savant calls them {'missed catch': 156, 'throwing': 7, 'fielding': 3, 'other error': 1} | thrown away to this base 1041, Savant: {'throwing': 1041}
+base 2: 76 missed catches; charged to {'2B': 40, 'SS': 36}; Savant calls them {'missed catch': 72, 'fielding': 4} | thrown away to this base 243, Savant: {'throwing': 243}
+base 3: 5 missed catches; charged to {'3B': 4, '2B': 1}; Savant calls them {'missed catch': 4, 'fielding': 1} | thrown away to this base 27, Savant: {'throwing': 26, 'missed catch': 1}
+base 4: 13 missed catches; charged to {'C': 12, '3B': 1}; Savant calls them {'missed catch': 11, 'fielding': 1, 'other error': 1} | thrown away to this base 30, Savant: {'throwing': 30}
