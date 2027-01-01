@@ -33,8 +33,9 @@ edit(sys.argv[1],[
 """    let firstOut = !safeBy(g, -choice.margin);
     const noOut = !!(firstOut && W.fail && !twoOut && choice.b === 2 && choice.force && (F31 || fd.pos === '1B') && !carries(2) && g.rng.chance(W.fail)); // nothing came of it at the bag
     if (noOut) firstOut = false;
-    if (B3.S31) B3.S31.push(choice.b, choice.margin, noOut ? 1 : 0);
+    if (B3.S31) B3.S31.push(noOut ? 1 : 0);
 """),
+("    B3.G675 = [","    if (B3.S31) B3.S31.push(choice.b, choice.margin);\n    B3.G675 = ["),
 ("    else if (runnerOut) code = 'FC';\n","    else if (runnerOut || noOut) code = 'FC';\n"),
 ("rerr ? { err: rerr } : {});\n  }\n\n","rerr ? { err: rerr } : noOut ? { noOut: true } : {});\n  }\n\n"),
 ])

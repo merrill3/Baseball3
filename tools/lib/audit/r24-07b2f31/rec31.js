@@ -1,4 +1,4 @@
-// 7b2f31 (700): rec30's recorders and OUT.s, 26 floats a row in rec26's order: is there a row, S31 (25: see copy31.sh; a wild throw leaves the last three 0). Draws nothing.
+// 7b2f31 (700): rec30's recorders and OUT.s, 26 floats a row in rec26's order: is there a row, S31 (25: see copy31.sh; a wild throw leaves the last one 0). Draws nothing.
 const fs = require('fs');
 module.exports = function (B3) {
   require('../r24-07b2f30/recall.js')(B3); if (!process.env.OUT || B3.rec31) return; B3.rec31 = 1; const R = [], was = B3.ball.inPlay, high = new Set(B3.teams.list.filter((t) => t.city === 'Montreal' || t.park.elevation > 5000).map((t) => t.park));
