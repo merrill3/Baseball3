@@ -1,6 +1,7 @@
 # 7b2f48 (717): shared. One frame for MLB and one for each arm; every row of plan.md as (counted, out of, weight) on it. Counts only.
 import os,sys; H_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H_+'/../r24-07b2f38b'); sys.path.insert(0,H_+'/../r24-07b2f40')
 from lib40 import *; from lib38b import mlb38,NQ,GONE
+H_=os.path.dirname(os.path.abspath(__file__))
 MEN=((3,'first'),(4,'second'),(5,'third'),(6,'short')); MP=MEN+((1,'pitcher'),)
 def M48():
     p=W+'f48-MLB.pkl'
