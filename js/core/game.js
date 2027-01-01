@@ -208,8 +208,18 @@
     return out;
   }
 
+  // A start handed to the runner on first (STEAL.handed): null, or { feet: off the base at release, early: the catcher will hold the ball }. One number drawn.
+  function handStart(g) {
+    const ST = B3.tune.STEAL, f = fld(g), k = f.players[f.pitcher].throws === 'L' ? 1 : 0, u = g.rng.next(), e = ST.handed.early[k], b = ST.handed.big[k];
+    if (u >= e + b) return null;
+    const early = u < e, q = early ? ST.handedFeet.early : ST.handedFeet.big, x = (early ? u / e : (u - e) / b) * (q.length - 1), i = Math.min(Math.floor(x), q.length - 2);
+    return { feet: q[i] + (x - i) * (q[i + 1] - q[i]), early: early };
+  }
+
   function askStealOrPitch(g) {
     const runners = stealOptions(g);
+    if (runners.length && B3.tune.STEAL.try) g.stealJump = g.rng.normal(0, 1); // step 7b2u6: this pitch's jump
+    if (B3.tune.STEAL.handed) g.handed = runners.length === 1 && runners[0] === 1 ? handStart(g) : null; // step 7b2u13: a start handed to them
     if (runners.length) g.pending = { kind: 'steal', side: g.half, runners: runners };
     else askPitch(g);
   }
@@ -677,7 +687,7 @@
       }
       // R2.3r6: the catcher's throw on a steal that was safe gets away (ERR.stealThrow a throw; caught stealing unchanged)
       const st = B3.tune.ERR.stealThrow;
-      if (st && g.outs < 3 && !g.walkoff && g.rng.chance(st)) stealError(g, lead.runner);
+      if (st && !(B3.tune.STEAL.handed && g.handed && g.handed.early && lead.from === 0) && g.outs < 3 && !g.walkoff && g.rng.chance(st)) stealError(g, lead.runner);
     } else {
       g.bases[lead.from] = null;
       addOuts(g, 1);
@@ -750,7 +760,7 @@
     if (play.code === 'HR' && play.batter !== 4) fail('a home run scores the batter');
     if (['GO', 'FO', 'LO', 'PO'].indexOf(play.code) >= 0 && reached) fail(play.code + ' needs the batter out');
     if (play.code === 'DP' && outs < 2) fail('a double play needs 2 outs');
-    if (play.code === 'FC' && (!reached || outs < 1)) fail('a fielder\'s choice needs the batter safe and a runner out');
+    if (play.code === 'FC' && (!reached || (outs < 1 && !play.noOut))) fail('a fielder\'s choice needs the batter safe and a runner out');
     if (play.code === 'E' && !reached) fail('an error play needs the batter safe');
     return outs;
   }

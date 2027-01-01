@@ -10,6 +10,12 @@
   // A pitcher's role this game: the day's (B3.staff's roles from the rested arms, Session 39) or his own.
   function role(team, id) { return (team.roles && team.roles[id]) || team.players[id].role || ''; }
   function C() { return B3.tune.CPU; }
+  // CPU.steal.when: how much more (or less) often the lead runner goes, by the outs and the pitcher's hand (k 0 second, 1 third) and by their side's lead, before the 7th and from it on.
+  function whenFactor(W, d, g, k) {
+    const x = g.score[d.side] - g.score[1 - d.side], F = g.teams[1 - d.side];
+    const s = x <= -4 ? 0 : x <= -2 ? 1 : x < 0 ? 2 : x === 0 ? 3 : x === 1 ? 4 : x <= 3 ? 5 : 6;
+    return W.outs[k][g.outs] * (k && W.score3 ? W.score3[s] : W.score[g.inning >= 7 ? 1 : 0][s]) * W.hand[k][F.players[F.pitcher].throws === 'L' ? 1 : 0];
+  }
 
   // The reliever to bring in: the closer in the 9th or later with a lead of 0-3 (DESIGN.md section 8, owner's choice; built
   // in Session 39, the code had 1-3), setup men late in close games, else middle relief.
@@ -115,10 +121,13 @@
       const k = lead - 1;
       const run = g.teams[d.side].inp[g.bases[lead - 1].id].run;
       const p = B3.ball.stealOdds(g, lead, g.rng.normal(0, S.judge * run.judge)); // as he judges it (Baserunning)
+      if (lead === 1 && g.handed) return { runners: [1] }; // step 7b2u13: handed a start, they go
       if (p < S.min[k]) return null;
       let go = S.rate[k] * Math.min(1, (p - S.min[k]) / (S.full[k] - S.min[k]));
-      if (g.outs === 2) go *= S.twoOut;
+      if (S.when) go *= whenFactor(S.when, d, g, k); // step 7b2u2 (state.md 659), a lever
+      else if (g.outs === 2) go *= S.twoOut;
       go *= Math.exp(S.green * (run.speed - B3.tune.RUN.speed)); // the green light: fast runners are sent more often (Session 20)
+      if (S.habit !== null) go *= Math.exp(S.habit * (run.stealHabit || 0)); // step 7b2u4, a lever
       if (!g.rng.chance(go)) return null;
       return { runners: lead === 2 && g.bases[0] ? [1, 2] : [lead] };
     },

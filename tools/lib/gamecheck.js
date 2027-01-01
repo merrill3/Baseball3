@@ -134,7 +134,7 @@ function check(g, B3) {
             if (e.err.r.indexOf(e.b) < 0 || (!walkoff && !(at === HB[e.res] + 1 || (HB[e.res] === 3 && scored)))) bad('a ' + e.res + ' with an error, the batter not one base past it');
             saw('error on a hit, runners advance');
           } else if (e.res === 'FC') {
-            if (e.out !== 1) bad('an error on a relay with ' + e.out + ' outs');
+            if (e.out !== 1 && e.out !== 0) bad('an error on a relay with ' + e.out + ' outs');
             saw('error on a relay, runners advance');
           } else bad('an advance-only error on a ' + e.res);
           for (const id of e.err.r) if (id !== e.b && g.teams[bt].lineup.indexOf(id) < 0) bad('an error advanced a runner not on the batting team');
