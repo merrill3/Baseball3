@@ -1,0 +1,18 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t10 51.1 | 21.8; t10n 51.2 | 21.8; t11 51.2 | 21.8; rows in play that are fouls: 0
+double plays
+the four                           MLB 44.8 (45 45 45) 0.4 | t10 45.4 null -0.2 | t11 46.0 (46 45 46 47) 0.4: +1.2*
+first                              MLB 33.9 (32 34 36) 1.1 | t10 39.2 null -1.4 | t11 40.0 (43 37 41 38) 1.5: +6.1*
+second                             MLB 43.4 (44 43 44) 0.8 | t10 43.2 null +0.2 | t11 44.8 (42 44 46 47) 1.1: +1.5
+third                              MLB 40.6 (40 42 40) 0.9 | t10 40.9 null -0.1 | t11 41.7 (42 41 40 44) 0.9: +1.1
+short                              MLB 54.9 (55 56 54) 0.8 | t10 52.6 null -0.3 | t11 52.2 (54 52 53 50) 0.8: -2.7*
+second under 30 ft                 MLB 56.3 (56 56 56) 1.6 | t10 48.4 null -1.2 | t11 51.6 (49 51 53 54) 1.1: -4.8*
+short under 30 ft                  MLB 55.5 (57 54 55) 1.4 | t10 46.8 null +0.7 | t11 47.7 (50 46 47 47) 1.1: -7.8*
+second turned of out, himself      MLB 84.0 (81 86 85) 2.3 | t10 54.6 null +1.1 | t11 60.9 (57 58 62 66) 2.0: -23.1* MOVED
+second turned of out, fed          MLB 64.7 (64 63 68) 2.0 | t10 71.4 null -6.5 | t11 65.0 (64 65 65 65) 1.6: +0.3
+short turned of out, himself       MLB 83.4 (83 82 85) 1.7 | t10 54.7 null -0.2 | t11 58.3 (57 56 61 59) 2.0: -25.1*
+short turned of out, fed           MLB 56.7 (61 57 51) 2.9 | t10 68.5 null -0.2 | t11 60.2 (65 58 56 61) 2.0: +3.5 MOVED
+relay, seconds to take off our arrival to turn as many as MLB (plus: ours is late)
+  second, fed, under 45 ft: MLB 1362 |  t10 -0.092 (0.020) 1434 | t10n -0.092 (0.009) 1513 | t11 -0.082 (0.016) 1912
+  second, himself, under 45 ft: MLB 322 |  t10 +0.413 (0.021) 1110 | t10n +0.381 (0.019) 1064 | t11 +0.299 (0.042) 724
+  short, fed, under 45 ft: MLB 1480 |  t10 -0.167 (0.023) 2038 | t10n -0.128 (0.032) 2113 | t11 -0.073 (0.005) 2304
+  short, himself, under 45 ft: MLB 576 |  t10 +0.345 (0.038) 916 | t10n +0.327 (0.026) 835 | t11 +0.238 (0.026) 596
