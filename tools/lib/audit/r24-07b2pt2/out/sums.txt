@@ -1,0 +1,10 @@
+off: checksum 7aa3cff8 all checks passed 
+t16f: checksum d367397a all checks passed 
+e4: checksum d86d3bda all checks passed 
+joined: checksum 6f906e00 all checks passed 
+joinedn: checksum 651fe5b8 all checks passed 
+COPY
+off: checksum 7aa3cff8 all checks passed 
+e4: checksum d86d3bda all checks passed 
+t16f: checksum d367397a all checks passed 
+joined: checksum 6f906e00 all checks passed 
