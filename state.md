@@ -44161,3 +44161,94 @@ Files: `tools/lib/audit/r24-07b2h7a/` (`plan.md` pushed before any row; tables i
 - **What cancels:** homers short against balls in play long; plain drag against spin's drag; `k` against `m`; a longer hook against a better hang; the opposite gap's carry against the pull line.
 - **Told and got (mine): one of five.** Right only that MLB asks less drag at the pull line and less lift the opposite way. Wrong that homers and the rest would be short alike (2.6 ft apart), that the refit would bring every side within 2 ft (narrowly), and on `m` (.82 to .86).
 - **Ruled:** (1) **No build; the flight waits for the outside answer** (four measuring passes now; the owner's rule). (2) **Outside question 34 is sharpened** with part 2's rows, the refit and the homers' split (`docs/overhaul/r24/gemini/pulled-high-flies.md`) **and goes out when 32 or 33 comes back.** (3) The measuring slot goes to the bat's paper, step 7b2g4c (731a). *Claude's defaults.*
+
+### 734. Step 7b2g4c: the bat's last try on direction, on paper. **Not every gate is reached, so it should not be built as it stands. The strays can be mended most of the way: our middle ball under 55 mph goes from 15.0 and 13.3 degrees too far to pull to 6.0 and 4.0, at 55 to 65 from 7.3 and 7.6 to within 1. The hard side is the exit speed's price by where the ball is met, not the swing's draw: with MLB's price put in, hard low balls up the middle go from 1.18 and 1.17 times MLB's to 1.09 and 1.06. MLB's fouls can't settle the share fair, because the file doesn't say which were glanced back.** Paper and a bench, NO VERDICT (Jan 1, 2027; branch `claude/r24-07b2g4c`; nothing in `js/` or `tools/tests`; `tools/lib/audit/r24-07b2g4c/`)
+- **Shown first:** `7aa3cff8` (off) and `6f906e00` (`joined`), "all checks passed", in the repository and on the recorder copy. **Balls in play a game** 51.3, 50.8, 51.4, 51.2 beside MLB's 50.7, 50.9, 50.7. 731's proof came out the same, line for line. Mine: the engine's two branches (all bell, all stray) mixed by today's chance give 731's bench back within .2 degree at every mark.
+- Errors in brackets: the larger of the count's and the years'. Right-handers first, then left.
+
+**1. The share fair: not settled**
+- MLB has 52.9 fouls a game (385,204 in all); .88 carry exit speed and launch, .85 bat tracking too.
+- 🚩 **The rule sees only part of our fouls.** Of the 80.3 balls our bats touch a game, 29.7 are glanced back by another route and never reach it. 731's recorder drops them, and Savant doesn't mark MLB's. So MLB's share fair is set beside the bench twice:
+
+| Launch under 10, speed lost | MLB, fair of 100 | Bench today | The same, our glanced share added | Glanced, of 100 of ours |
+|---|---|---|---|---|
+| Least fifth (to .08) | 82.6 (.3) | 82.9 | 63.7 | 23 |
+| Second (to .15) | 76.4 (.4) | 76.3 | 57.2 | 25 |
+| Third (to .25) | 59.6 (.2) | 65.7 | 48.2 | 27 |
+| Fourth (to .35) | 47.6 (.7) | 61.0 | 41.6 | 32 |
+| **Most (to .70)** | **39.3 (.4)** | **53.7** | **36.4** | 32 |
+
+- On well-hit balls MLB looks as if none were glanced; on the weakest as if about all ours are. **So the rule may be right for weak balls fair and foul together, or send up to 14 of 100 too many fair: the data doesn't say which.**
+- *Found on the way, not looked into:* glanced balls are about as common among our best-hit low balls (23) as our worst (32). MLB's 95 to 105 mph low balls are foul only 18 times in 100, so its glanced balls can't be spread as ours are. We also touch fewer balls a game than MLB (80.3 for 103.6).
+- By the bat's direction (to -10, 0, 10, over): MLB 77.7, 80.6, 64.5, 31.2; bench 86.5, 90.5, 74.1, 32.1; with glanced 70.2, 70.3, 54.7, 20.3.
+
+**2. The strays, fitted on even game ids** (chance = top x logistic(at + turned t + lost x lost))
+
+| | at | lost | turned | top | lean | spread |
+|---|---|---|---|---|---|---|
+| Today | -4.38 | 5.40 | .52 | none | 12.4 | 40.1 |
+| **B: shape and share fair** (our glanced share out of MLB's fouls) | -10.5 | **30.0** | 0 | .73 | 0 (set) | 63.9 |
+| A: shape of fair balls alone | -8.7 | 22.7 | 0 | .51 | 0 (set) | 26.6 |
+
+- **`lost` in B sits on the edge of its range,** in all three years too, so B is not a settled fit. Each year alone: `at` -10.4 to -10.7, `top` .73 to .74, spread 62 to 67. `at` trades with `lost`, `top` with the spread. With the lean freed it runs to its own edge (15) for little gain; MLB's 0 was kept.
+- **Read on odd ids,** middle ball less MLB's:
+
+| mph | Today | B | A | B by year |
+|---|---|---|---|---|
+| Under 55 | +12.4, +13.2 | **+4.0, +4.5** | +5.2, +5.3 | 6.3 2.2 3.6; 6.3 1.3 5.9 |
+| 55 to 65 | +5.9, +6.7 | -2.1, -2.2 | -.1, -.2 | -1.8 -1.5 -3.1; -1.8 -.3 -4.6 |
+| 65 to 75 | +2.9, +2.7 | +.8, +.3 | +1.6, +1.2 | 1.7 1.0 -.3; -.0 -.1 1.1 |
+| 75 to 85 | -1.7, -1.8 | -1.2, -1.1 | -1.2, -1.0 | -.8 -1.5 -1.2; -1.4 -.5 -1.2 |
+
+- *Every mark (10 25 50 75 90), B:* under 55 +1.8 +3.4 +4.0 +4.5 +3.7 and +1.8 +3.1 +4.5 +4.8 +2.9; 55 to 65 -4.1 -5.2 -2.1 -.7 .0 and -3.5 -4.7 -2.2 +1.1 +1.1; 65 to 75 -5.0 -1.6 +.8 +1.3 +.3 and -6.5 -5.4 +.3 +.9 +.2.
+- **Shape and fouls pull apart.** A gives the better ball at 55 to 65 but keeps more weak balls fair (64.7 of 100 under 55 for MLB's 35.7, glanced left out; today 54.6).
+- **Stays:** low liners and the air move .2 at most at any mark (on our balls). Low liners on MLB's swings were 2.1 and 3.4 short at the middle before and stay so.
+
+**3. The hard side: the price, not the draw**
+
+| Middle, ours less MLB, fair and foul | Depth, inches | Direction | Attack less launch | Bat speed |
+|---|---|---|---|---|
+| All touched | **+.2, +.4** (.1, .2) | +.1, +1.0 | +7.8, +8.0 | -.3, +.1 |
+| All touched, glanced in (both hands) | -.3 | +1.3 | | |
+| Hard low (95 up) | **-2.2, -2.4** (.1, .2) | -3.2, -2.7 | -2.3, -2.5 | -.7, -.3 |
+| Hard in the air | -1.2, -1.6 | -1.4, -1.0 | -1.7, -2.2 | -.5, -.6 |
+| Soft low (under 75) | +.3, +.5 | -.6, +.7 | -2.2, -2.5 | -.4, -.2 |
+
+- Among fair hard low balls alone the gap is 1.6 inches (26.6 for 28.2), as 731 had it. *The turn's 8 degrees on all touched is mostly the glanced balls, which MLB's side holds.*
+- **The price, on fair low balls** (share hit 95 up; six bands at MLB's 10th, 30th, 50th, 70th, 90th depth, deepest first): MLB 32.9 38.4 42.3 **45.0** 37.0 12.4; ours 34.1 **44.5** 44.3 40.2 31.8 11.3. **MLB's low balls are hit hardest about 31 inches out, ours about 21 to 29.** Ours lose too little met deep (.143 for .165) and too much out front (.174 for .159). The camera's error drawn on our depth (1.9 inches) doesn't make this.
+- Setting that price to MLB's leaves the share of fair low balls at 95 up within about 1 of MLB's (39.7 for 38.6; 38.5 for 37.5).
+- **Size, 95 to 105 mph:** the price takes the middle ball from -3.4 to -1.9 and -2.7 to -.8; 105 up from -7.0 to -3.6 and -4.9 to -.8. So it is about half the miss right-handed and three quarters left-handed. The draw (our bat's direction set to MLB's) makes it no better. **Unexplained: 2 to 4 degrees right, 1 left.**
+
+**4. Together, on our own swings**
+
+| | MLB | Today | Strays | Strays and price | Strays and draw |
+|---|---|---|---|---|---|
+| Within 10 of center, x MLB's: right 95 to 105; 105 up | 237 (4); 278 (5) | 1.16; 1.23 | 1.16; 1.23 | **1.10; 1.07** | 1.14; 1.20 |
+| left, the same | 221 (3); 258 (6) | 1.15; 1.19 | 1.15; 1.19 | **1.08; 1.01** | 1.17; 1.20 |
+| Past 30, of 1,000, 95 up | 254 (2); 275 (3) | 194; 222 | 194; 222 | **217; 250** | 204; 220 |
+| Middle ball, under 55 | 1.8; 2.4 | +15.0; +13.3 | +6.0; +4.0 | +5.5; +3.7 | +5.7; +3.9 |
+| 55 to 65 | 13.7; 14.0 | +7.3; +7.6 | -.7; -.5 | -1.6; -1.0 | -1.2; -.7 |
+| 75 to 85 | 22.1; 22.5 | -3.2; -1.9 | -2.7; -1.3 | -3.5; -2.0 | -3.1; -1.9 |
+| Low liners | 6.1; 7.7 | +.3; -.2 | +.3; -.3 | +.1; -.5 | +.3; -1.1 |
+
+- **Which miss with both mends in:** hard low balls up the middle (only the left-handers' 105 up is there), past 30 on both sides, under 55 mph, the 10th and 25th marks at 65 to 75 (-4.0 and -2.4; -4.4 and -4.5), right-handers at 75 to 85 (every mark). Low liners hold within 1.6 at every mark; the strays leave the air alone, and **the price in the air was not read.**
+
+**5. At risk** (under 65 mph, low; who would have it by MLB's own shares by place)
+
+| Of 100 | P | C | 1B | 2B | 3B | SS | Outfield |
+|---|---|---|---|---|---|---|---|
+| MLB | 30.4 | 5.5 | 15.1 | 12.2 | 24.3 | 11.7 | .8 |
+| Today | 29.3 | 6.1 | 14.2 | 9.7 | 29.3 | 11.0 | .4 |
+| Strays | 29.9 | 6.3 | 15.8 | 10.2 | 26.4 | 10.5 | .9 |
+
+- Third's surplus falls from 5.0 to 2.1. Short's doesn't move toward MLB, so **725a's surplus of hits at short doesn't come from here.** Share fair (glanced left out) 53.5 to 50.1, weak low balls in play 2.14 to 2.01 a game, fouls by the rule +.5 a game.
+
+**6. The last try: don't build it yet.** It would be two mends. (a) *Strays:* `at`, `lost`, `top` and the spread from the held-in half, lean 0 from MLB, `turned` dropped. `top` is a new word in the engine. (b) *The price:* exit speed by depth, from MLB's measured curve. Here it was put in by weighting balls; no form in the collision was found that gives it.
+- **Three things first:** which of our collision's terms makes low balls met deep too hard; whether our glanced balls are too many on good contact (it decides the strays' fit); the 2 to 4 degrees left right-handed.
+- **A judged play should test what isn't an input:** hard low balls within 10 and past 30 (8 rows), the far marks by 10 mph, who fields balls under 65 mph, low liners, the air, homers by side, fouls a game. At two errors a perfect model misses about 1 row in 20. The middle balls under 75 mph and the share at 95 up by depth are inputs.
+
+**What cancels:** the strays' pull-side lean against too few of them on the weakest balls; our price too kind deep against too harsh out front, which leaves the count of hard low balls right (38.9 for 38.6) with the wrong balls in it; fewer weak fair balls against more fouls.
+**Told and got.** *The architect's: 2 right, 2 wrong, 1 not scored.* (1) Not scored: 2.9 off with our glanced share in, 14.4 without, and that share fails on well-hit balls. (2) No: 4.0 and 4.5 under 55; 55 to 65 is within 3. (3) Yes. (4) Yes. (5) No. *Mine:* 1 no; 2 yes; 3 no, the other way round; 4 no; 5 yes; 6 yes.
+**Chosen after rows were seen:** taking the glanced balls out of MLB's fouls, and with it fit B. **The odd half had been read once for the first fit, so it isn't a clean test of this one.** Also `after.py` (glanced balls in the depths, the camera's error, the price's count).
+**Faults:** my first record of the glanced balls played with levers off (a wrong path; the checksum showed it) and was thrown away. I ran past the 70,000 token stop, mostly on reading before the plan.
+**My decisions (Claude's defaults):** fit B over A; the lean held at 0; the price put in by weights; MLB's fielders by place for part 5.
