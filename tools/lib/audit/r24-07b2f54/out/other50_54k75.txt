@@ -1,0 +1,210 @@
+
+== pick-up feet of the four (MLB tracked, the untracked borrow a like play's), 10 25 50 75 90; then hits of 100 they had, by MLB's own feet bands
+under 75 under -10   feet: MLB 83 95 111 126 138 | today 81 91 102 113 121 | arm 92 102 113 125 134
+  hits of had, under 75 under -10, under 10th MLB 35.5 (1.2) n 1595 | today 20.1 -8.9 | arm 20.4 (2.6) -5.2* n 767
+  hits of had, under 75 under -10, 10-25     MLB 25.0 (1.4) n 2394 | today 14.9 -6.8 | arm 28.3 (1.0) +1.9 n 2165
+  hits of had, under 75 under -10, 25-50     MLB 13.7 (0.8) n 3990 | today 13.7 -0.0 | arm 22.8 (1.2) +6.4* n 6818
+  hits of had, under 75 under -10, 50-75     MLB 7.0 (0.4) n 3990 | today 11.7 +7.6 | arm 28.0 (0.6) +30.4* n 6646
+  hits of had, under 75 under -10, 75-90     MLB 4.8 (0.4) n 2394 | today 12.3 +6.0 | arm 27.7 (0.8) +26.0* n 3501
+  hits of had, under 75 under -10, over 90th MLB 6.4 (0.8) n 1596 | today 43.7 +7.6 | arm 32.4 (1.6) +14.1* n 1024
+under 75 -10 to 0    feet: MLB 99 114 127 139 146 | today 92 102 114 124 131 | arm 101 111 124 134 141
+  hits of had, under 75 -10 to 0, under 10th MLB 4.9 (1.0) n 474 | today 6.7 +1.4 | arm 10.9 (1.6) +3.2* n 386
+  hits of had, under 75 -10 to 0, 10-25      MLB 5.1 (2.0) n 711 | today 6.8 +0.8 | arm 9.6 (0.9) +2.1* n 1120
+  hits of had, under 75 -10 to 0, 25-50      MLB 4.0 (0.9) n 1185 | today 4.5 +0.5 | arm 11.1 (0.9) +5.6* n 1227
+  hits of had, under 75 -10 to 0, 50-75      MLB 3.8 (0.6) n 1186 | today 4.3 +0.5 | arm 10.5 (0.8) +6.7* n 1377
+  hits of had, under 75 -10 to 0, 75-90      MLB 4.2 (1.3) n 711 | today 13.9 +2.9 | arm 12.5 (1.5) +4.2* n 587
+  hits of had, under 75 -10 to 0, over 90th  MLB 9.1 (1.3) n 475 | today 59.1 +5.5 | arm 39.8 (5.1) +5.9* n 94
+under 75 0 up        feet: MLB 102 117 133 145 153 | today 97 107 120 130 139 | arm 105 115 130 139 145
+  hits of had, under 75 0 up, under 10th     MLB 10.5 (1.9) n 420 | today 6.9 -1.7 | arm 7.8 (1.5) -1.1 n 338
+  hits of had, under 75 0 up, 10-25          MLB 6.8 (1.0) n 632 | today 6.4 -0.3 | arm 9.7 (1.4) +1.7 n 874
+  hits of had, under 75 0 up, 25-50          MLB 6.1 (0.7) n 1052 | today 6.9 +0.9 | arm 14.5 (1.0) +6.9* n 1332
+  hits of had, under 75 0 up, 50-75          MLB 5.9 (0.7) n 1052 | today 7.9 +1.6 | arm 8.0 (0.7) +2.0* n 1490
+  hits of had, under 75 0 up, 75-90          MLB 7.3 (1.0) n 632 | today 25.6 +3.4 | arm 13.8 (2.0) +2.9* n 294
+  hits of had, under 75 0 up, over 90th      MLB 14.0 (1.7) n 421 | today 84.7 +15.9 | arm 50.9 (4.3) +8.0* n 138
+75 to 90 under -10   feet: MLB 96 111 125 137 148 | today 95 104 115 125 133 | arm 103 113 126 135 142
+  hits of had, 75 to 90 under -10, under 10th MLB 11.4 (0.8) n 1837 | today 6.2 -5.7 | arm 8.4 (1.7) -1.6 n 1135
+  hits of had, 75 to 90 under -10, 10-25     MLB 8.1 (0.6) n 2756 | today 6.1 -3.1 | arm 7.8 (0.4) -0.4 n 4597
+  hits of had, 75 to 90 under -10, 25-50     MLB 4.6 (0.3) n 4594 | today 6.0 +2.8 | arm 10.1 (0.4) +10.9* n 6630
+  hits of had, 75 to 90 under -10, 50-75     MLB 3.5 (0.3) n 4594 | today 5.7 +5.2 | arm 10.8 (0.3) +16.9* n 8918
+  hits of had, 75 to 90 under -10, 75-90     MLB 3.2 (0.3) n 2756 | today 9.0 +6.2 | arm 10.9 (0.6) +11.7* n 4684
+  hits of had, 75 to 90 under -10, over 90th MLB 11.0 (0.7) n 1838 | today 71.3 +17.6 | arm 31.0 (2.1) +9.1* n 623
+75 to 90 -10 to 0    feet: MLB 108 120 134 147 154 | today 103 114 126 134 141 | arm 109 120 134 142 148
+  hits of had, 75 to 90 -10 to 0, under 10th MLB 6.9 (0.9) n 846 | today 3.5 -3.4 | arm 3.4 (0.8) -3.0* n 919
+  hits of had, 75 to 90 -10 to 0, 10-25      MLB 4.1 (0.7) n 1270 | today 4.1 +0.1 | arm 3.7 (0.8) -0.4 n 1561
+  hits of had, 75 to 90 -10 to 0, 25-50      MLB 4.3 (0.4) n 2117 | today 3.8 -1.0 | arm 4.8 (0.6) +0.6 n 2744
+  hits of had, 75 to 90 -10 to 0, 50-75      MLB 3.2 (0.4) n 2117 | today 4.1 +1.6 | arm 4.0 (0.3) +1.7 n 3754
+  hits of had, 75 to 90 -10 to 0, 75-90      MLB 8.4 (0.9) n 1270 | today 37.3 +7.9 | arm 9.1 (1.1) +0.5 n 859
+  hits of had, 75 to 90 -10 to 0, over 90th  MLB 11.9 (1.1) n 847 | today 73.9 +19.8 | arm 39.9 (2.2) +11.2* n 485
+75 to 90 0 up        feet: MLB 110 122 138 149 155 | today 106 119 131 139 146 | arm 110 124 137 146 153
+  hits of had, 75 to 90 0 up, under 10th     MLB 7.8 (0.9) n 799 | today 2.8 -4.5 | arm 3.3 (0.6) -3.9* n 801
+  hits of had, 75 to 90 0 up, 10-25          MLB 6.1 (1.0) n 1199 | today 3.5 -2.3 | arm 3.5 (0.5) -2.2* n 1127
+  hits of had, 75 to 90 0 up, 25-50          MLB 6.3 (0.5) n 1998 | today 4.2 -3.2 | arm 5.5 (0.5) -1.1 n 2481
+  hits of had, 75 to 90 0 up, 50-75          MLB 6.9 (0.6) n 1999 | today 7.2 +0.3 | arm 4.6 (0.4) -3.3* n 2771
+  hits of had, 75 to 90 0 up, 75-90          MLB 10.3 (0.9) n 1199 | today 22.7 +4.8 | arm 8.6 (1.0) -1.4 n 838
+  hits of had, 75 to 90 0 up, over 90th      MLB 12.9 (1.4) n 800 | today 53.6 +13.2 | arm 28.7 (2.0) +6.5* n 537
+90 up under -10      feet: MLB 110 124 137 147 154 | today 104 116 127 135 141 | arm 110 124 135 142 148
+  hits of had, 90 up under -10, under 10th   MLB 3.8 (0.4) n 1939 | today 5.2 +2.4 | arm 4.9 (0.5) +1.8 n 2499
+  hits of had, 90 up under -10, 10-25        MLB 4.9 (0.4) n 2909 | today 5.7 +1.1 | arm 6.5 (0.4) +2.6* n 3480
+  hits of had, 90 up under -10, 25-50        MLB 3.7 (0.3) n 4849 | today 4.4 +1.7 | arm 5.8 (0.3) +5.6* n 7779
+  hits of had, 90 up under -10, 50-75        MLB 4.3 (0.4) n 4849 | today 6.6 +3.3 | arm 5.3 (0.3) +2.3* n 7155
+  hits of had, 90 up under -10, 75-90        MLB 8.8 (0.7) n 2910 | today 40.4 +10.7 | arm 14.2 (1.0) +4.4* n 1685
+  hits of had, 90 up under -10, over 90th    MLB 11.1 (0.7) n 1940 | today 74.7 +29.3 | arm 41.5 (1.7) +16.8* n 968
+90 up -10 to 0       feet: MLB 114 127 143 150 156 | today 109 122 133 141 148 | arm 113 128 140 147 154
+  hits of had, 90 up -10 to 0, under 10th    MLB 5.8 (0.6) n 1728 | today 4.6 -1.9 | arm 4.9 (0.4) -1.4 n 2581
+  hits of had, 90 up -10 to 0, 10-25         MLB 4.5 (0.4) n 2593 | today 5.2 +1.3 | arm 6.8 (0.5) +3.6* n 2873
+  hits of had, 90 up -10 to 0, 25-50         MLB 4.0 (0.3) n 4322 | today 3.5 -1.5 | arm 3.9 (0.2) -0.3 n 7938
+  hits of had, 90 up -10 to 0, 50-75         MLB 5.9 (0.4) n 4322 | today 8.6 +4.1 | arm 5.4 (0.3) -1.0 n 5535
+  hits of had, 90 up -10 to 0, 75-90         MLB 7.7 (0.5) n 2593 | today 18.8 +6.4 | arm 8.6 (0.6) +1.2 n 2465
+  hits of had, 90 up -10 to 0, over 90th     MLB 9.4 (0.7) n 1729 | today 34.9 +13.2 | arm 19.6 (1.1) +8.0* n 1415
+90 up 0 up           feet: MLB 114 127 143 151 156 | today 111 124 137 145 152 | arm 112 128 141 148 154
+  hits of had, 90 up 0 up, under 10th        MLB 6.1 (0.6) n 1532 | today 2.7 -4.6 | arm 3.1 (0.5) -3.9* n 2370
+  hits of had, 90 up 0 up, 10-25             MLB 8.9 (0.6) n 2299 | today 4.5 -6.2 | arm 4.4 (0.6) -5.6* n 2513
+  hits of had, 90 up 0 up, 25-50             MLB 5.1 (0.4) n 3831 | today 3.7 -3.5 | arm 4.1 (0.3) -2.2* n 6334
+  hits of had, 90 up 0 up, 50-75             MLB 5.7 (0.4) n 3831 | today 5.7 -0.1 | arm 4.7 (0.4) -1.8 n 5389
+  hits of had, 90 up 0 up, 75-90             MLB 6.0 (0.5) n 2299 | today 7.4 +1.7 | arm 5.5 (0.5) -0.7 n 2395
+  hits of had, 90 up 0 up, over 90th         MLB 8.3 (0.7) n 1533 | today 11.8 +2.6 | arm 8.6 (0.8) +0.2 n 1267
+
+== double plays and gone by the ball's feet from second (719's bands; written places), first only, under two outs
+double plays, second, 0 to 8 ft              MLB 76.9 (11.5) n 26 | today 63.7 -1.1 | arm 22.8 (6.3) -4.1* n 109
+gone, second, 0 to 8 ft                      MLB 100.0 (0.2) n 26 | today 90.9 -5.2 | arm 66.0 (4.7) -7.3* n 109
+double plays of gone, second, 0 to 8 ft      MLB 76.9 (11.5) n 26 | today 70.1 -0.6 | arm 34.6 (10.1) -2.8* n 72
+  under 75 mph, double plays, second, 0 to 8 ft MLB 72.7 (13.4) n 11 | today 64.8 -0.5 | arm 18.5 (8.0) -3.5* n 60
+double plays, second, 8 to 15 ft             MLB 56.2 (8.3) n 73 | today 48.7 -0.9 | arm 21.8 (2.1) -4.0* n 414
+gone, second, 8 to 15 ft                     MLB 83.6 (7.6) n 73 | today 87.3 +0.5 | arm 59.7 (3.6) -2.8* n 414
+double plays of gone, second, 8 to 15 ft     MLB 67.2 (12.2) n 61 | today 55.8 -0.9 | arm 36.5 (3.2) -2.4* n 244
+  under 75 mph, double plays, second, 8 to 15 ft MLB 54.5 (13.1) n 22 | today 34.9 -1.4 | arm 2.3 (1.5) -4.0* n 101
+double plays, second, 15 to 22 ft            MLB 53.4 (4.1) n 148 | today 39.0 -3.1 | arm 29.4 (1.8) -5.4* n 677
+gone, second, 15 to 22 ft                    MLB 81.1 (5.8) n 148 | today 77.8 -0.5 | arm 65.7 (1.9) -2.5* n 677
+double plays of gone, second, 15 to 22 ft    MLB 65.8 (4.3) n 120 | today 50.1 -3.1 | arm 44.7 (2.4) -4.3* n 445
+  under 75 mph, double plays, second, 15 to 22 ft MLB 37.9 (9.0) n 29 | today 4.7 -3.5 | arm 1.5 (1.4) -4.0* n 80
+double plays, second, 22 to 30 ft            MLB 55.3 (3.1) n 255 | today 51.3 -1.0 | arm 58.7 (1.8) +0.9 n 775
+gone, second, 22 to 30 ft                    MLB 83.9 (2.3) n 255 | today 87.2 +1.2 | arm 84.2 (1.4) +0.1 n 775
+double plays of gone, second, 22 to 30 ft    MLB 65.9 (3.2) n 214 | today 58.9 -1.8 | arm 69.7 (1.9) +1.0 n 653
+  under 75 mph, double plays, second, 22 to 30 ft MLB 48.1 (7.7) n 54 | today 33.7 -1.6 | arm 32.2 (5.1) -1.7 n 119
+double plays, second, 30 to 45 ft            MLB 52.7 (2.7) n 838 | today 48.7 -1.1 | arm 45.2 (2.0) -2.2* n 1311
+gone, second, 30 to 45 ft                    MLB 81.9 (1.3) n 838 | today 80.8 -0.4 | arm 80.0 (1.7) -0.9 n 1311
+double plays of gone, second, 30 to 45 ft    MLB 64.4 (3.0) n 686 | today 60.2 -1.3 | arm 56.5 (2.1) -2.2* n 1049
+  under 75 mph, double plays, second, 30 to 45 ft MLB 27.1 (3.3) n 181 | today 21.3 -1.3 | arm 13.0 (2.5) -3.4* n 209
+double plays, short, 0 to 8 ft               MLB 89.5 (5.0) n 38 | today 81.3 -1.4 | arm 15.5 (6.7) -8.9* n 67
+gone, short, 0 to 8 ft                       MLB 97.4 (4.2) n 38 | today 93.8 -0.8 | arm 54.2 (8.2) -4.7* n 67
+double plays of gone, short, 0 to 8 ft       MLB 91.9 (4.5) n 37 | today 86.6 -1.0 | arm 28.5 (10.5) -5.5* n 38
+  under 75 mph, double plays, short, 0 to 8 ft MLB 55.6 (16.6) n 9 | today 80.8 +1.4 | arm 16.4 (6.9) -2.2* n 30
+double plays, short, 8 to 15 ft              MLB 78.2 (7.0) n 170 | today 58.9 -2.2 | arm 26.1 (2.7) -6.9* n 291
+gone, short, 8 to 15 ft                      MLB 90.6 (3.4) n 170 | today 85.4 -1.2 | arm 58.1 (3.1) -7.1* n 291
+double plays of gone, short, 8 to 15 ft      MLB 86.4 (4.9) n 154 | today 69.0 -2.6 | arm 44.9 (4.2) -6.4* n 163
+  under 75 mph, double plays, short, 8 to 15 ft MLB 73.2 (14.1) n 41 | today 46.7 -1.7 | arm 6.4 (2.9) -4.6* n 74
+double plays, short, 15 to 22 ft             MLB 63.4 (2.5) n 383 | today 35.0 -6.3 | arm 26.8 (1.8) -12.0* n 640
+gone, short, 15 to 22 ft                     MLB 86.2 (2.2) n 383 | today 73.0 -3.9 | arm 64.4 (3.0) -5.8* n 640
+double plays of gone, short, 15 to 22 ft     MLB 73.6 (2.4) n 330 | today 48.0 -5.7 | arm 41.7 (2.5) -9.2* n 410
+  under 75 mph, double plays, short, 15 to 22 ft MLB 44.2 (5.4) n 86 | today 11.8 -4.6 | arm 1.1 (1.2) -7.8* n 102
+double plays, short, 22 to 30 ft             MLB 55.1 (1.9) n 713 | today 59.3 +1.2 | arm 50.7 (2.3) -1.5 n 878
+gone, short, 22 to 30 ft                     MLB 85.0 (1.3) n 713 | today 88.7 +1.9 | arm 84.4 (1.3) -0.3 n 878
+double plays of gone, short, 22 to 30 ft     MLB 64.9 (1.9) n 606 | today 66.9 +0.4 | arm 60.0 (2.7) -1.5 n 743
+  under 75 mph, double plays, short, 22 to 30 ft MLB 44.3 (4.5) n 122 | today 42.0 -0.3 | arm 28.0 (4.2) -2.7* n 121
+double plays, short, 30 to 45 ft             MLB 54.4 (1.2) n 1613 | today 61.0 +3.9 | arm 56.3 (1.5) +1.0 n 1845
+gone, short, 30 to 45 ft                     MLB 82.8 (0.9) n 1613 | today 84.7 +1.4 | arm 81.7 (0.9) -0.8 n 1845
+double plays of gone, short, 30 to 45 ft     MLB 65.6 (1.3) n 1336 | today 72.1 +3.7 | arm 68.9 (2.0) +1.3 n 1508
+  under 75 mph, double plays, short, 30 to 45 ft MLB 29.4 (3.6) n 310 | today 36.6 +1.6 | arm 26.9 (3.5) -0.5 n 259
+
+== each man's errors of 100 balls he had, by kind (own glove, throw, rest; c: with the words' charges on hits and other)
+first    all on reached-by-error          MLB 1.79 (0.13) | today 1.26 | arm 1.52 (0.13) -1.5
+first    own glove                        MLB 1.16 (0.08) | today 1.06 | arm 1.19 (0.08) +0.3
+first    throw                            MLB 0.31 (0.04) | today 0.20 | arm 0.33 (0.05) +0.2
+first    kinds ours never has             MLB 0.32 (0.10) | today 0.00 | arm 0.00 (0.00) -3.3*
+first    with errors on hits and other    MLB 2.67 (0.17) | today 1.63 | arm 1.81 (0.12) -4.2*
+second   all on reached-by-error          MLB 1.27 (0.06) | today 1.35 | arm 1.33 (0.06) +0.7
+second   own glove                        MLB 0.94 (0.06) | today 0.88 | arm 0.90 (0.05) -0.4
+second   throw                            MLB 0.24 (0.04) | today 0.47 | arm 0.43 (0.03) +3.5*
+second   kinds ours never has             MLB 0.09 (0.03) | today 0.00 | arm 0.00 (0.00) -3.4*
+second   with errors on hits and other    MLB 2.37 (0.09) | today 2.23 | arm 2.23 (0.07) -1.2
+third    all on reached-by-error          MLB 3.17 (0.11) | today 2.90 | arm 3.22 (0.10) +0.4
+third    own glove                        MLB 1.65 (0.08) | today 1.76 | arm 1.75 (0.07) +0.9
+third    throw                            MLB 1.43 (0.08) | today 1.14 | arm 1.48 (0.07) +0.4
+third    kinds ours never has             MLB 0.09 (0.02) | today 0.00 | arm 0.00 (0.00) -4.8*
+third    with errors on hits and other    MLB 4.37 (0.12) | today 3.28 | arm 3.65 (0.10) -4.5*
+short    all on reached-by-error          MLB 2.40 (0.09) | today 2.18 | arm 2.35 (0.07) -0.5
+short    own glove                        MLB 1.34 (0.12) | today 1.27 | arm 1.35 (0.05) +0.1
+short    throw                            MLB 0.99 (0.05) | today 0.91 | arm 1.00 (0.06) +0.1
+short    kinds ours never has             MLB 0.07 (0.01) | today 0.00 | arm 0.00 (0.00) -4.8*
+short    with errors on hits and other    MLB 3.76 (0.15) | today 2.92 | arm 3.10 (0.08) -4.0*
+pitcher  all on reached-by-error          MLB 1.99 (0.14) | today 1.46 | arm 1.48 (0.10) -3.0*
+pitcher  own glove                        MLB 0.88 (0.09) | today 0.76 | arm 0.78 (0.07) -0.9
+pitcher  throw                            MLB 0.92 (0.09) | today 0.70 | arm 0.70 (0.07) -1.9
+pitcher  kinds ours never has             MLB 0.19 (0.04) | today 0.00 | arm 0.00 (0.01) -4.4*
+pitcher  with errors on hits and other    MLB 3.98 (0.20) | today 1.96 | arm 2.13 (0.14) -7.6*
+
+== known misses: who has the chop under -35 by speed; the slow level ball; (feet above)
+chop under -35, 0 to 60 mph: first           MLB 9.6 (0.8) n 5353 | today 14.3 +5.4 | arm 13.0 (0.4) +3.9* n 8242
+chop under -35, 0 to 60 mph: second          MLB 4.2 (0.3) n 5353 | today 2.5 -4.9 | arm 1.7 (0.2) -6.9* n 8242
+chop under -35, 0 to 60 mph: third           MLB 19.4 (0.7) n 5353 | today 20.1 +0.9 | arm 19.0 (0.5) -0.4 n 8242
+chop under -35, 0 to 60 mph: short           MLB 3.7 (0.3) n 5353 | today 2.3 -3.8 | arm 2.1 (0.2) -5.1* n 8242
+chop under -35, 0 to 60 mph: pitcher         MLB 49.7 (1.1) n 5353 | today 43.3 -5.2 | arm 45.8 (0.6) -3.2* n 8242
+chop under -35, 0 to 60 mph: catcher         MLB 13.4 (0.5) n 5353 | today 17.4 +6.0 | arm 18.4 (0.5) +7.5* n 8242
+chop under -35, 60 to 85 mph: first          MLB 19.1 (0.4) n 9628 | today 21.2 +3.6 | arm 20.4 (0.4) +2.3* n 10703
+chop under -35, 60 to 85 mph: second         MLB 11.1 (0.4) n 9628 | today 13.2 +3.0 | arm 14.1 (0.3) +5.7* n 10703
+chop under -35, 60 to 85 mph: third          MLB 34.0 (0.6) n 9628 | today 32.6 -1.8 | arm 32.2 (0.5) -2.3* n 10703
+chop under -35, 60 to 85 mph: short          MLB 9.9 (0.3) n 9628 | today 14.1 +9.2 | arm 14.8 (0.3) +10.6* n 10703
+chop under -35, 60 to 85 mph: pitcher        MLB 24.2 (0.5) n 9628 | today 17.1 -12.0 | arm 16.7 (0.4) -12.3* n 10703
+chop under -35, 60 to 85 mph: catcher        MLB 1.6 (0.1) n 9628 | today 1.7 +0.5 | arm 1.6 (0.1) +0.3 n 10703
+chop under -35, 85 to 200 mph: first         MLB 15.8 (1.0) n 1791 | today 15.9 +0.0 | arm 15.5 (1.2) -0.2 n 2417
+chop under -35, 85 to 200 mph: second        MLB 21.9 (1.0) n 1791 | today 28.9 +4.6 | arm 29.6 (1.0) +5.5* n 2417
+chop under -35, 85 to 200 mph: third         MLB 33.0 (2.1) n 1791 | today 23.4 -4.1 | arm 23.8 (0.9) -3.9* n 2417
+chop under -35, 85 to 200 mph: short         MLB 25.6 (1.6) n 1791 | today 30.0 +2.1 | arm 29.9 (1.0) +2.2* n 2417
+chop under -35, 85 to 200 mph: pitcher       MLB 3.0 (0.4) n 1791 | today 1.1 -3.3 | arm 0.7 (0.2) -4.8* n 2417
+chop under -35, 85 to 200 mph: catcher       MLB 0.1 (0.1) n 1791 | today 0.0 -0.9 | arm 0.0 (0.0) -0.9 n 2417
+level (-10 up) under 60 mph: first           MLB 23.0 (1.1) n 1507 | today 23.2 +0.1 | arm 21.1 (1.1) -1.3 n 1496
+level (-10 up) under 60 mph: second          MLB 19.1 (1.1) n 1507 | today 12.9 -4.5 | arm 10.9 (1.1) -5.4* n 1496
+level (-10 up) under 60 mph: third           MLB 26.5 (1.5) n 1507 | today 27.0 +0.3 | arm 29.1 (1.6) +1.2 n 1496
+level (-10 up) under 60 mph: short           MLB 20.1 (1.0) n 1507 | today 13.4 -4.6 | arm 11.1 (0.8) -6.8* n 1496
+level (-10 up) under 60 mph: pitcher         MLB 8.9 (0.8) n 1507 | today 20.3 +8.8 | arm 24.9 (1.1) +11.6* n 1496
+
+== double plays with caught balls in the out-of (715a), by state
+first, first, catches in                     MLB 37.5 (1.2) n 1831 | today 34.3 -1.9 | arm 30.1 (1.2) -4.5* n 1864
+first, first, catches out                    MLB 33.9 (1.1) n 1706 | today 37.2 +2.0 | arm 33.0 (1.2) -0.5 n 1710
+first, second, catches in                    MLB 43.1 (0.8) n 3934 | today 42.0 -0.9 | arm 35.7 (0.7) -7.2* n 5346
+first, second, catches out                   MLB 43.4 (0.8) n 3829 | today 43.2 -0.1 | arm 36.7 (0.7) -6.3* n 5195
+first, third, catches in                     MLB 39.7 (0.8) n 3402 | today 39.1 -0.5 | arm 36.4 (1.0) -2.5* n 4032
+first, third, catches out                    MLB 40.6 (0.9) n 3280 | today 40.8 +0.2 | arm 37.6 (1.1) -2.2* n 3905
+first, short, catches in                     MLB 54.0 (0.8) n 3862 | today 54.0 +0.0 | arm 46.0 (1.2) -5.4* n 5625
+first, short, catches out                    MLB 54.9 (0.8) n 3761 | today 55.7 +0.5 | arm 47.3 (1.2) -5.2* n 5474
+first, pitcher, catches in                   MLB 27.0 (2.1) n 1118 | today 28.8 +0.8 | arm 27.4 (1.1) +0.1 n 1745
+first, pitcher, catches out                  MLB 26.1 (2.2) n 1067 | today 29.9 +1.5 | arm 28.1 (1.1) +0.8 n 1702
+first and second, first, catches in          MLB 10.8 (1.1) n 760 | today 24.5 +6.1 | arm 21.0 (3.3) +3.0* n 934
+first and second, first, catches out         MLB 9.1 (1.1) n 727 | today 26.1 +8.0 | arm 22.2 (3.4) +3.7* n 889
+first and second, second, catches in         MLB 47.8 (2.3) n 1200 | today 48.0 +0.1 | arm 40.8 (1.3) -2.6* n 1515
+first and second, second, catches out        MLB 47.9 (2.2) n 1160 | today 49.9 +0.7 | arm 42.2 (1.3) -2.3* n 1470
+first and second, third, catches in          MLB 47.1 (1.6) n 1019 | today 36.3 -3.6 | arm 32.0 (1.3) -7.4* n 1300
+first and second, third, catches out         MLB 47.3 (1.6) n 992 | today 37.7 -3.0 | arm 33.4 (1.4) -6.6* n 1248
+first and second, short, catches in          MLB 53.4 (1.4) n 1309 | today 54.8 +0.8 | arm 48.8 (1.2) -2.5* n 1857
+first and second, short, catches out         MLB 53.4 (1.4) n 1274 | today 56.7 +1.8 | arm 50.3 (1.2) -1.7 n 1806
+first and second, pitcher, catches in        MLB 25.4 (5.7) n 386 | today 25.4 -0.0 | arm 28.0 (2.4) +0.4 n 571
+first and second, pitcher, catches out       MLB 23.7 (4.4) n 371 | today 26.7 +0.6 | arm 28.9 (2.5) +1.0 n 555
+first and third, first, catches in           MLB 25.2 (2.7) n 266 | today 25.4 +0.1 | arm 18.6 (3.1) -1.6 n 310
+first and third, first, catches out          MLB 21.5 (2.7) n 251 | today 26.5 +1.3 | arm 20.0 (3.3) -0.4 n 291
+first and third, second, catches in          MLB 35.7 (2.2) n 456 | today 49.9 +4.5 | arm 40.2 (2.2) +1.4 n 536
+first and third, second, catches out         MLB 36.5 (2.3) n 444 | today 51.3 +4.6 | arm 41.9 (2.2) +1.7 n 515
+first and third, third, catches in           MLB 31.2 (3.3) n 433 | today 39.9 +2.1 | arm 34.4 (2.2) +0.8 n 519
+first and third, third, catches out          MLB 31.3 (3.6) n 415 | today 41.4 +2.3 | arm 36.2 (2.5) +1.1 n 494
+first and third, short, catches in           MLB 48.3 (4.8) n 505 | today 50.6 +0.5 | arm 47.5 (2.1) -0.2 n 618
+first and third, short, catches out          MLB 49.5 (5.0) n 489 | today 52.6 +0.6 | arm 49.0 (2.1) -0.1 n 600
+first and third, pitcher, catches in         MLB 20.8 (3.0) n 178 | today 27.3 +1.5 | arm 34.5 (3.5) +3.0* n 201
+first and third, pitcher, catches out        MLB 20.1 (3.0) n 174 | today 28.4 +1.8 | arm 35.3 (3.5) +3.3* n 197
+full, first, catches in                      MLB 12.5 (3.6) n 240 | today 13.9 +0.3 | arm 13.4 (2.0) +0.2 n 312
+full, first, catches out                     MLB 11.0 (3.4) n 227 | today 15.1 +1.0 | arm 14.2 (2.1) +0.8 n 296
+full, second, catches in                     MLB 39.9 (3.0) n 409 | today 48.1 +1.9 | arm 40.4 (3.3) +0.1 n 510
+full, second, catches out                    MLB 39.6 (3.3) n 396 | today 50.0 +2.3 | arm 41.8 (3.0) +0.5 n 493
+full, third, catches in                      MLB 37.5 (3.7) n 323 | today 27.0 -2.3 | arm 25.8 (2.2) -2.7* n 430
+full, third, catches out                     MLB 38.3 (3.9) n 316 | today 28.2 -2.2 | arm 27.1 (2.2) -2.5* n 412
+full, short, catches in                      MLB 48.6 (2.6) n 428 | today 52.9 +1.3 | arm 44.1 (2.1) -1.4 n 597
+full, short, catches out                     MLB 49.8 (2.8) n 412 | today 54.0 +1.2 | arm 45.3 (2.1) -1.3 n 582
+full, pitcher, catches in                    MLB 29.5 (3.8) n 146 | today 34.4 +0.9 | arm 43.9 (3.9) +2.7* n 176
+full, pitcher, catches out                   MLB 29.1 (3.8) n 141 | today 35.4 +1.2 | arm 46.7 (4.0) +3.2* n 167
+
+== guards: infield hits on the fair ruler (of 1,000 low balls, MLB's bat)
+infield hits                                 MLB 61.3 (0.6) n 154210 | today 64.3 +2.8 | arm 85.7 (1.0) +21.1* n 199995
+hits, all low balls                          MLB 264.1 (1.1) n 154210 | today 271.3 +4.8 | arm 290.8 (1.9) +12.2* n 199995
+t16f runs a team-game 4.401 (4.41 4.29 4.48 4.42); a game: double plays 1.325, reached on error 0.376
+t16f runs a team-game 4.401 (4.41 4.29 4.48 4.42); a game: double plays 1.325, reached on error 0.376
+k75 runs a team-game 4.552 (4.54 4.57 4.57 4.53); a game: double plays 1.208, reached on error 0.410
+k75 runs a team-game 4.552 (4.54 4.57 4.57 4.53); a game: double plays 1.208, reached on error 0.410
+MLB a game: double plays 1.450, reached on error 0.434
