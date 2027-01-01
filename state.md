@@ -43642,3 +43642,146 @@ No try of home in any arm. Low balls are all parks', from the pitch files, not t
 - **Two outside questions were queued and never sent** (pulled high flies, 617a; the collision along the bat, 604a: their numbers were reused). With 34 (the chop's speed, the hands, the batter's two clocks) that is three owed. **Order when the owner has room, one at a time:** pulled high flies first (it gates the largest item), then the collision along the bat, then 34. 32 and 33 are out now.
 - **Ruled, the order from here:** (1) now, measuring only, side by side: **step 7b2g4a (report 728), the bat's owed measure** (the tilted bat's law, the bat-speed slope, where grounders go, on the joined pair); **step 7b2y3a (report 729), the errors' rest on paper** (sizes by kind, forms in words, what the rules forbid). (2) To the owner, one question: open the bat's last try on where grounders go, after 728. (3) Then by size among what needs nobody: the runner on third on a grounder (paper first), the errors' rest (a build if 729 gives forms), 4d. (4) `docs/plan.md`'s **Stopped at:** line and `map.md`'s page-one row 2 had fallen behind (they stopped near 568 to 590); a current head is put on both today.
 - *Claude's defaults:* the order; two measuring sessions with no build beside them.
+
+### 729. Step 7b2y3a: the errors' rest, on paper (measuring only; no lever, no fit, NO VERDICT). **On the joined arm 1,087 outs a season are lost to errors for MLB's 1,327. Drops in the air are 1 in 7 of the gap in reached on error, not the largest piece; the missed catch of a throw (ours has none) and the wild throw, third base's above all, are over 6 in 10. Errors on hits have the right cost by the wrong men: outfielders 630 for MLB's 281, infielders none for 222, runs 173 for 169. An error costs .78 runs for .83; the whole gap is bases given on the play** (Jan 1, 2027; `claude/r24-07b2y3a`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; `tools/lib/audit/r24-07b2y3a/`)
+
+**Proof.** Checksums on the repository and on the scratch copy with the recorder writing: off `7aa3cff8`, joined `6f906e00`, all checks passed. Balls in play a game: MLB 51.27, joined 51.16, off 51.86. MLB is 373,679 balls in play of 2024 to 2026 with the official code (Retrosheet's mirror) joined to Savant's rows; no game lost. Counts only.
+
+**1. Every error, a league-season of 2,430 games** (bunts apart; ours has none)
+
+| | MLB (2024, 2025, 2026) | Joined | Off |
+|---|---|---|---|
+| **Outs lost to an error** | **1,327** (1,385 1,278 1,319) | **1,087** | 1,073 |
+| Fumbled grounder | 675 (698 641 684) | 506 | 673 |
+| Wild throw | 447 (447 451 443) | 289 | 305 |
+| Feed to second failed (in MLB inside the two rows above) | | 200 | 0 |
+| Catch of a throw missed | 87 (109 76 76) | 0 | 0 |
+| Dropped in the air | 118 (130 110 115) | 92 | 95 |
+| *of all: the batter's own out* | 1,045 | 878 | |
+| *of all: a man ahead of him* | 282 (277 275 293) | 208 | 26 |
+| On a hit | 503 (521 517 472) | 630 | 657 |
+| On an out (relay, other) | 104 (107 102 102) | 59 | 63 |
+| On a bunt | 82 (65 84 97) | 0 | 0 |
+| Steal throw | 166 (169 150 179) | 47 | 52 |
+| Pickoff throw | 154 (164 139 159) | 159 | 160 |
+| Foul fly dropped | 30 (25 35 31) | 8 | 6 |
+
+- **By the ball, outs lost, MLB and joined:** ground 1,194, 986; line 53, 26; fly 45, 52; pop 35, 23. On a hit: ground 279, 256; line 180, 336; fly 41, 38; pop 3, 0.
+- MLB also has 20 with a wild pitch, passed ball or other advance, 18 on a strikeout or walk, and 91 interferences; ours weren't counted here.
+
+| By who | P | C | 1B | 2B | 3B | SS | LF | CF | RF |
+|---|---|---|---|---|---|---|---|---|---|
+| Fumble: MLB; joined | 35; 25 | 2; 16 | 88; 65 | 138; 100 | 205; 145 | 206; 156 | | | |
+| Wild: MLB; joined | 54; 30 | 6; 2 | 46; 16 | 46; 41 | **157; 96** | 140; 103 | | | |
+| Feed, joined | 22 | 0 | 14 | 63 | 32 | 68 | | | |
+| Missed catch, MLB | 26 | 4 | 26 | 15 | 2 | 14 | | | |
+| Drop: MLB; joined | 3; 0 | 1; 1 | 6; 10 | 13; 5 | 9; 4 | 16; 3 | 28; 21 | 23; 24 | 21; 21 |
+| On a hit: MLB; joined | 41; 0 | 13; 0 | 10; 0 | 40; 0 | 53; 0 | 65; 0 | 91; 212 | 88; 207 | 103; 211 |
+| On an out: MLB; joined | 4; 0 | 2; 1 | 15; 0 | 27; 27 | 8; 1 | 28; 30 | 6; 0 | 6; 0 | 7; 0 |
+
+**176 and 256 are both right: the same plays through different doors.** All of them 254; bunts out **222**; the catcher out 209; only balls an infielder or the pitcher had first 176; of those, under 10 degrees 167 (707's own count, by the words and without Coors, was 176). **For a build the number is 222:** 183 on balls an infielder, the pitcher or the catcher had first, 39 on balls an outfielder had first.
+
+**The gap in reached on error, .436 a game (.433 by the kinds below) less .365** (722a had .434 and .361)
+
+| | MLB | Joined | Gap | Share |
+|---|---|---|---|---|
+| Missed catch | .023 (.030 .019 .020) | 0 | .023 | 32 |
+| Wild throw | .141 | .119 | .022 (third .017, short .007, second -.005) | 31 |
+| Fumble | .216 | .202 | .014 (third .007, first .005) | 20 |
+| **Dropped in the air** | **.048** | **.037** | **.010** (infield .008, outfield .002) | **14** |
+| Bunts; the catcher; not placed | .009 | .007 | .002 | 3 |
+
+MLB also writes .117 a game as a fielder's choice though an error lost the out; our feed is .082. *Reached on error can't see either.*
+
+**2. Drops in the air.** Of 1,000 caught or dropped; by year
+
+| | MLB | Joined | Off |
+|---|---|---|---|
+| Infield | 3.8 (.7) [4.9 2.6 3.8] | 2.1 (.2) | 2.3 |
+| its line drives; flies; pops | 7.6; 4.7; 2.6 | 2.5; 3.4; 1.9 | 1.8; 1.4; 2.5 |
+| First; second; third; short | 2.3; 4.0; 3.5; 4.9 | 2.3; 2.2; 1.9; 2.3 | |
+| Outfield | 2.3 (.2) [2.2 2.4 2.1] | 1.9 (.2) | 2.1 |
+| Left; center; right | 3.0; 1.8; 2.2 | 1.9; 2.0; 1.9 | |
+| Outfield, ran under 80 ft | .8 to 1.7 by 20 ft | 1.9 to 2.2 | |
+| **Outfield, ran 80 ft or more** | **7.0 (.8)** [6.3 8.4 6.5] | **1.5** | |
+
+- By Savant's catch chance, outfield: under .5, 8.7 (3.6); .5 to .8, 5.9; .8 to .95, 4.1; .95 to .99, 3.6; .99 up, **1.2**. Infield: .8 to .95, 8.1 (2.1); .95 to .99, 3.3; .99 up, 2.0. Infielders show no rise with the run. From 232 drops on tracked plays that join one to one.
+- **Ours has one chance for everyone, and only an easy ball can be dropped:** 0 of 14,925 hard ones, 362 of 170,384 easy ones. MLB's run the other way.
+- **Hang time can't be read:** neither Savant file has it. Ours is flat in it (1.7 to 2.3). The sun wasn't looked for.
+
+**3. Errors on hits**
+
+| A season | Count: MLB; joined | Bases beyond the same hit | Runs each; in all |
+|---|---|---|---|
+| Outfielder's misplay | 182 | 1.38 | .30; 54 |
+| Outfielder's throw | 99 | 1.81 | .40; 40 |
+| **Outfielders** | **281; 630** | MLB 431 in all; joined 844 | **94; 173** |
+| Infielder's own throw on a ground-ball hit | 176; 0 | 1.37 | .32; 56 |
+| The rest by infielders, pitcher, catcher | 46; 0 | 1.60 | .41; 19 |
+| **All** | **503; 630** | **746; 844** | **169; 173** |
+
+- **MLB's outfielder follows who is on:** misplays 4.1 (.3) of 1,000 hits with nobody on, 8.6 (.8) with somebody; throws .7 and 6.5, rising with outs (4.6, 5.5, 8.5). Singles 10.0, doubles 8.4, triples 2.5. **Ours is 22 to 23 whatever the hit and whoever is on.** The batter moves up on 78 and 88 of 100 of MLB's, on all of ours.
+- **MLB's infielder on an infield hit:** his own throw gets away on 43.1 (1.9) of 1,000 [43.4 44.2 41.7]: pitcher 75, third 40, short 38, second 36, first 22; nobody on 31, somebody on 60.
+- **The checker** (`gamecheck.js` 124 to 140) refuses an infielder on a hit, more than one base, an error that moved nobody, and a batter not exactly one base past the hit. All four forbid plays MLB has.
+
+**4. The turn is level.** After a force at second MLB loses the relay 51 times a season (58 51 44), ours 59 (off 63). Of 1,000 doubles turned or lost to it, 16.1 (1.3) and 17.7 (1.4). MLB's are 43 throws, 7 catches missed, 2 fumbles; by a man who stepped on second himself 5. After a force at third or home 4. With the batter out first 9. Ours can't err in those last two. Another 29 of MLB's 104 are on caught balls, and ours has none.
+
+**5. What an error costs** (runs over the out it lost, same bases and outs, MLB's run table for both)
+
+| | Cost | The least an error gives | Bases given | What follows, in fact less the table |
+|---|---|---|---|---|
+| MLB | .833 (.008) [.82 .82 .86] | .688 | **.145** | +.011 (.020) |
+| Joined | .782 (.007) | .699 | **.083** | +.006 (.019) |
+| Off | .700 (.006) | .602 | .097 | -.014 (.018) |
+| MLB, the batter's own out | .707 | .571 | .135 | |
+| Joined, the same | .664 | .595 | .069 | |
+| MLB, a man ahead of him | 1.300 | 1.119 | .181 | |
+| Joined, the same | 1.277 | 1.136 | .141 | |
+
+- **Joined, the gap of .051:** bases given .062, who is on -.007, what the out was worth -.004. What follows is nothing on either side.
+- **The .65 for .82 is mostly sorting.** Joined's fumbles (.66) and wild throws (.65) no longer hold the plays on a man ahead, which sit in the feed at 1.29; MLB's fumbles (.81) and throws (.85) hold 282 of them. Like with like it is .66 for .71 and 1.28 for 1.30.
+- **Levels off** the gap is .133, and most of it is who is on (.080): today's game hardly ever loses a man ahead of the batter (26 for 282).
+- **Where men end, of 100:** batter on second or better: fumble MLB 7, joined 0; wild 23, 23; missed catch 8; **outfielder's drop 69, 23**; infielder's drop 19, 0. The man on first two bases or more: fumble 21, 0; wild 50, 0; drop 46, 0; joined's feed 34.
+- **A season in all:** MLB 1,105 runs, joined 849. Of the 256 short, about 200 is errors not made and 55 is each being cheaper.
+
+**6. The short pieces by size** (joined; sizes are sums of counts; nothing fitted)
+
+| | Size a season | Its form in words | Numbers a build needs | Measured? |
+|---|---|---|---|---|
+| **Outfielder on a hit** | 349 too many, 413 bases, 79 runs | Two kinds: a misplay (more with men on) and a throw (only with men on, more with outs) | Chance by kind and who is on; bases by kind | Yes, both |
+| **Infielder on a hit** | 222 missing, 315 bases, 75 runs | A hurried throw on an infield hit gets away; who throws, men on | Chance by man and men on; **how often MLB's man throws at all** | Chance of a hit yes; **per throw, no** |
+| **Missed catch** | 87 outs, 74 runs | Who covers the bag | Chance by who covers (645: the pitcher ten times the first baseman) | Yes; depends on our covering pitcher, too common (650c) |
+| **Bases given on a lost out** | 67 runs | By kind: a fumble stays near, a throw runs away, an outfield drop rolls | Shares for batter and each runner by kind | Shares yes; **where the ball goes, no** |
+| **Steal throw** | 112 missing on made steals | Follows a made steal | Chance a steal; bases | Count yes (159 on 3,302 steals); bases not read here |
+| **Wild throw, third then short** | batter's out only: 41 and 17 outs | Length and the man | By length and man (718) | Yes |
+| **Man ahead of the batter** | 74 outs, about 95 runs | Not one piece: any base, by fumble or throw | By base and kind | Yes, MLB: second 127 fumbles, 81 throws, 25 catches; third 12, 9, 2; home 11, 10, 4 |
+| **Drops** | 26 outs; infield 22 of them | Harder chance, more drops; an outfielder's run past 80 ft | By catch chance | Yes, on 232 drops; **hang, no** |
+| Foul flies; on caught balls | 22; 29 | | | Counts only |
+| The turn | nothing short | | | |
+
+*The rows overlap: a steal throw aside, "man ahead", "wild throw" and "missed catch" share plays. Don't add them.* DESIGN.md section 7 asks .41 to .46 errors a team-game, with steal throws about .01. MLB's steal throws here are .034, and all of MLB's errors above come to about .51, interference in (637 had the same total). That line is the architect's and the owner's.
+
+**What cancels**
+1. **Runs from errors on hits are level (173, 169) by two misses:** outfielders 79 too dear, infielders 75 missing. Mend one alone and the level moves by about .016 runs a team-game.
+2. Drops: flies too many (48 for 37 in the outfield), liners and pops too few; short runs too many, long ones too few. The outfield's total (67 for 72) hides both.
+3. Second's wild throws over against third's and short's under.
+4. Joined's outs lost moved from 1,073 to 1,087 only, but 208 of them are now on a man ahead (MLB 282): the level was near by the wrong plays.
+
+**Told and got**
+- **The architect's, 2 yes, 2 no, 1 split:** (1) drops over two fifths of the gap: **no,** 14 of 100. (2) Outfielders on hits within a quarter: **no,** 2.2 times. (3) The cost gap is bases on the error itself: **yes** on joined (with levers off, no). (4) Nearer 176 than 256: **split:** infielders and the pitcher 209, yes by a little; with the catcher 222, no. (5) A piece needs a number nobody has: **yes, three** (throws on infield hits, where a loose ball goes, hang).
+- **Mine, 6 of 6:** the two counts meet (9 apart); drops under a third; wild throw and missed catch the largest (63 of 100); outfielders at least 1.6 times; bases given over half; the relay within 20 (8). *Worth little: I had read 645, which had most of it on an older arm.*
+
+**Chosen after rows were seen:** the like-with-like split of the cost (batter's own out, man ahead); the steal throws cut into steals made and not; the split of steal throws by who (141 of 159 the catcher's).
+**Faults:** a marker left from a failed first fetch started the readers on 27 of 59 files; they stopped with an error and no row was read. The session very likely ran past the 70,000 token stop; most of it was reading code and old sections.
+**Claude's defaults:** launch angle alone names the ball on both sides (ground under 10, line to 25, fly to 50); one error a play, the first; "least an error gives" is the batter to first and forced men one base.
+
+### 729a. Ruling on 729 (the errors' rest, on paper): **accepted. Errors on hits cost the right runs by the wrong men: our outfielders make 630 a season for MLB's 281, at one flat rate whoever is on, and our infielders none for MLB's 222. A cancelling pair, fully measured, so it is built first and together. The outs our errors don't lose (1,087 for 1,327) are mostly the missed catch of a throw, which ours doesn't have, and third's and short's wild throws; drops in the air are a small piece** (the architect, Jan 1, 2027)
+- **Merged** by squash with no conflict; marker search clean (printed under its own label); 729 present once; no file outside its own folder and `state.md`. It ran past its token stop and said so; every part is done. Counts only from MLB's words.
+- **The measure first.** Outs lost to an error a league-season: MLB 1,327 (1,385, 1,278, 1,319), joined 1,087. Reached on error .436 a game for .365; the gap by kind: missed catch 32 of 100, wild throw 31 (third above all), fumble 20, drops in the air 14. An error costs .83 runs in MLB and .78 in ours, and the whole gap is the bases given on the play (.145 for .083). **The old ".65 for .82" was mostly sorting** (our dear plays sit in the feed's row). Runs from errors a season 1,105 for 849: about 200 from errors not made, 55 from each being cheaper: **.05 runs a team-game in all; a check, not an aim.**
+- **176 and 256 are the same plays** through different doors (all 254; bunts out 222; an infielder or the pitcher first 176). For a build: 222.
+- **Whole spread, drops:** MLB's outfielder drops 7.0 of 1,000 balls he ran 80 ft or more for and about 1 of 1,000 easy ones; ours drops 1.5 and 2, and can only drop an easy ball. **Upside down**, under a total that reads level (67 for 72).
+- **What cancels:** runs from errors on hits level (173 for 169) on outfielders 79 too dear and infielders 75 missing; drops' total level on flies over and liners, pops and long runs under; second's wild throws over against third's and short's; outs lost near level in total before the ground ball's feed was built, by the wrong plays.
+- **Told and got (mine): two of five, one split.** Drops are not the largest piece (14 of 100); outfielders on hits are 2.2 times MLB's, not within a quarter.
+- 🚩 **DESIGN.md section 7's errors line** (.41 to .46 a team-game: reached on error about .22, steal throws about .01) **is below MLB's own count on this ruler:** about .51 with interference, steal throws .034. It is a measured-MLB line, so by "match MLB" it is corrected when the errors' builds are judged, and told to the owner now. *Claude's default.*
+- **Ruled: two small builds, first tries both, in `js/` behind levers, off (as 7b2q10 and the port did), one at a time.** (1) **Step 7b2y3b (report 730): errors on hits.** The outfielder's two kinds by who is on and the outs; the infielder's and pitcher's throw that gets away on an infield hit, by man and men on; the bases each gives; the play checker's four rules made MLB's. Every number is MLB's measured rate, read back as an input; nothing is fitted on our seasons. (2) **Then step 7b2y3c: the outs errors don't lose:** the missed catch by who covers, drops by how hard the chance was, the bases given on a lost out by kind, the steal throw. (3) Each is judged once on fresh seeds by a fresh read session, the rule written before (a perfect model passes 9 in 10); inputs read back are named and don't count as tests.
+- **Not measured by anyone, so not built on (R3):** how often MLB's man throws at all on an infield hit (the build uses a chance per infield hit, which is measured); where a loose ball goes (the build uses measured shares of bases, flagged as shares, not a mechanism); hang time.

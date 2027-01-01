@@ -1,0 +1,66 @@
+proof, balls in play a game: MLB 51.27; joined 51.16; off 51.86
+
+A. On a hit, a league-season (P C 1B 2B 3B SS LF CF RF)
+MLB misplay [0, 3, 0, 3, 2, 3, 54, 62, 66]
+MLB throw [40, 9, 10, 37, 51, 62, 37, 26, 37]
+MLB missed catch [0, 1, 0, 0, 0, 0, 0, 0, 0]
+joined [0, 0, 0, 0, 0, 0, 212, 207, 211]
+off [0, 0, 0, 0, 0, 0, 242, 210, 205]
+  infielder had it first                         MLB   188 [195, 191, 178] joined 0 off 0
+  outfielder had it first, his error             MLB   277 [284, 281, 265] joined 630 off 657
+  outfielder had it first, an infielder's error  MLB    39 [42, 45, 29] joined 0 off 0
+
+B. Of 1,000 hits (error) [years]
+outfield, nobody on
+  MLB misplay 4.1 (0.3) [4.6 3.7 4.1] of 48155
+  MLB throw   0.7 (0.1) [0.7 0.7 0.7] of 48155
+  joined 22.2 (0.8) [20.6 23.7 23.5 20.9] of 62330
+  off 23.3 (0.8) [22.5 21.3 25.0 24.3] of 62747
+outfield, somebody on
+  MLB misplay 8.6 (0.8) [10.0 8.6 7.4] of 39462
+  MLB throw   6.5 (0.6) [5.3 7.3 6.8] of 39462
+  joined 22.9 (1.3) [24.0 22.3 19.6 25.6] of 49931
+  off 22.8 (0.8) [21.1 23.8 21.6 24.5] of 51442
+  outfield, a hit of 1 MLB 10.0 (0.4) [9.8 10.4 10.0] of 64452 joined 22.4 (0.5) [23.1 23.3 20.9 22.3] of 82729
+  outfield, a hit of 2 MLB 8.4 (1.0) [10.3 7.9 6.9] of 21190 joined 22.8 (1.1) [19.6 22.6 24.2 24.7] of 27299
+  outfield, a hit of 3 MLB 2.5 (1.3) [2.9 0.0 4.5] of 1975 joined 22.4 (3.1) [16.5 22.0 23.9 26.8] of 2233
+  outfield throws, somebody on, outs 0 4.6 (0.7) [4.6 5.6 3.5] of 9593
+  outfield throws, somebody on, outs 1 5.5 (0.6) [4.7 6.0 5.8] of 14485
+  outfield throws, somebody on, outs 2 8.5 (1.1) [6.3 9.6 9.7] of 15384
+infield hits on the ground: MLB 46.8 (2.0) [48.3 46.8 45.2] of 11481  his own throw 43.1 (1.9) [43.4 44.2 41.7] of 11481 ; such hits a season: MLB 3828 {'joined': 3328, 'off': 2941}
+    nobody on 31.4 (2.1) [33.4 28.2 32.7] of 6754
+    somebody on 59.9 (4.1) [57.0 67.9 54.7] of 4727
+    by P 75.3 (6.7) [69.9 84.8 70.1] of 1554
+    by 1B 21.9 (5.6) [33.0 15.3 17.4] of 1004
+    by 2B 36.4 (4.0) [31.2 38.1 39.7] of 2145
+    by 3B 40.1 (3.3) [43.1 40.7 36.4] of 3614
+    by SS 38.2 (3.5) [38.4 39.6 36.6] of 3061
+
+C. Bases and runs beyond the same hit without an error (same hit, field, bases, outs)
+MLB outfielder misplay
+   182 a season x 1.38 bases, 0.30 runs (0.01) = 251 bases, 54 runs; batter moved a base or more past the hit 78 of 100
+MLB outfielder throw
+   99 a season x 1.81 bases, 0.40 runs (0.02) = 180 bases, 40 runs; batter moved a base or more past the hit 88 of 100
+MLB infielder, all
+   222 a season x 1.42 bases, 0.34 runs (0.01) = 315 bases, 75 runs; batter moved a base or more past the hit 71 of 100
+  his throw on a ground-ball hit
+   176 a season x 1.37 bases, 0.32 runs (0.01) = 242 bases, 56 runs; batter moved a base or more past the hit 68 of 100
+  the rest
+   46 a season x 1.60 bases, 0.41 runs (0.02) = 73 bases, 19 runs; batter moved a base or more past the hit 84 of 100
+joined
+   630 a season x 1.34 bases, 0.27 runs (0.00) = 844 bases, 173 runs; batter moved a base or more past the hit 100 of 100
+off
+   657 a season x 1.29 bases, 0.28 runs (0.00) = 846 bases, 187 runs; batter moved a base or more past the hit 100 of 100
+
+D. The turn
+  after a force at second                            MLB   51 [58, 51, 44]; of 1,000 such outs 10.2 (0.8) [11.1 10.7 8.9] of 14573
+    he stepped on it himself                         MLB    5 [7, 4, 4]; of 1,000 such outs 8.5 (2.3) [12.5 8.0 5.4] of 1531
+    after a feed                                     MLB   46 [51, 47, 40]; of 1,000 such outs 10.4 (0.9) [10.9 11.0 9.3] of 13042
+  after a force at third or home                     MLB    4 [5, 4, 4]; of 1,000 such outs 18.4 (5.3) [25.4 18.8 12.4] of 651
+  ground, batter out first (a throw behind or ahead) MLB    9 [8, 7, 12]; of 1,000 such outs 0.5 (0.1) [0.4 0.4 0.7] of 54654
+   kinds {'F': 2, 'T': 43, 'C': 7}  all on an out (np.float64(103.69511525795829), [107, 102, 102])  in the air (np.float64(28.674533479692645), [28, 32, 26])
+   of 1,000 doubles turned or lost to it: MLB 16.1 (1.3) [17.6 16.6 14.0] of 8955
+  ours joined relay errors (np.float64(59.47552447552447), [65, 55, 50, 68]) of 1,000 relays 11.0 (0.9) [12.1 10.2 8.9 12.8] of 21667 {'fed at 2': 51, 'self at 2': 5, 'fed at 3': 0, 'self at 3': 0, 'fed at 4': 0}
+   of 1,000 doubles turned or lost to it 17.7 (1.4) [19.3 16.4 14.5 20.7] of 13484
+  ours off relay errors (np.float64(62.69195189639223), [62, 68, 62, 59]) of 1,000 relays 11.4 (0.7) [11.2 12.5 11.0 10.8] of 22109 {'fed at 2': 53, 'self at 2': 4, 'fed at 3': 1, 'self at 3': 1, 'fed at 4': 1}
+   of 1,000 doubles turned or lost to it 21.1 (1.3) [21.0 22.9 20.8 19.7] of 11889
