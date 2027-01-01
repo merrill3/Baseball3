@@ -1,0 +1,3 @@
+grounders a man had, of 100: his own throw away (the ball's fielder and the charged one the same) | with catches missed by him filed under him, as 714 does
+  first    joined2 0.19 (0.03), 0.19 | joined2n 0.31 (0.04), 0.31 | y5 0.28 (0.03), 0.76 | y5n 0.22 (0.05), 0.74 || own throws, y5 from joined2 +2.0 errors, joined2 from joined2n -2.6
+  pitcher  joined2 0.66 (0.07), 0.66 | joined2n 0.79 (0.09), 0.79 | y5 0.84 (0.07), 1.80 | y5n 0.64 (0.07), 1.57 || own throws, y5 from joined2 +1.8 errors, joined2 from joined2n -1.1

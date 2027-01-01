@@ -44639,3 +44639,77 @@ The information used here was obtained free of charge from and is copyrighted by
 - **Runs:** -.004 (.039) a team-game, the null pairs +.008 and +.007: nothing to see. The earned share falls from .929 to .924 in all four seasons (toward MLB's .905 to .925). Reached on error .211 a team-game for MLB's .218 (was .183).
 - **Told and got (mine): four of five** (the runs line wrong: no rise shows).
 - **Ruled:** (1) **One revision before any judged play, still the first try (as 733 was to 730): step 7b2y3c2, report 740.** The outfielder's drop by the run AND the kind of ball, from MLB's counts, a cell standing only by a test written before the counts are seen; and the thrower's assist on a missed catch, which MLB's scoring rule gives and ours doesn't. (2) The three outfield rows, being found on spent seasons and mended, become near-inputs: they are read back, not judged. (3) **Then I write the pass rule before any fresh seed; one judged play on 695 to 698 by a fresh read session.** (4) The fumble and wild throw stay out (the infield's fifth try is the owner's). *Claude's defaults.*
+
+### 740. Step 7b2y3c2: the outfielder's drop by the run and the kind of ball, and the thrower's assist on a missed catch: both built, off (a revision of 736 before any judged play; no verdict). **MLB's outfielders drop a liner they ran under 80 ft for 3.1 times in 1,000, any other ball there .8: 3.3 errors apart, so the kind of ball goes in. Our liners go from 1.8 to 3.2 for MLB's 3.1, flies from 2.4 to 2.0 for 1.7. Center isn't mended: 2.9 for 1.8 (2.7 in the null copy). The cause isn't the ball: MLB's center fielders drop less than the same balls would cost the average outfielder, and ours don't** (Jan 1, 2027; `claude/r24-07b2y3c2`; seasons 631 to 634, spent; `tools/lib/audit/r24-07b2y3c2/`)
+
+**MLB's two-way table** (fair chances, 2024 to 2026; drops of 1,000 (error) [by year]; 62,043 tracked chances, 150 drops)
+
+| Run | Liner | Fly | Pop | All |
+|---|---|---|---|---|
+| Under 80 ft | 3.06 (.66) [2.1 4.3 2.7], 45 drops | .82 (.15) [.9 .7 .9], 31 | .94 (.56) [0 1.9 .9], 3 | 1.44 (.19), 79 |
+| 80 ft or more | 5.18 (5.18) [0 12.8 0], **1** | 7.97 (1.18) [7.2 8.8 7.9], 46 | 6.72 (1.37) [6.0 8.6 5.6], 24 | 7.46 (.89), 71 |
+
+Inside "under 80" liners rise with the run (1.9, 2.7, 3.1, 5.7 by 20 ft), flies hardly until 60 ft (0, .7, .5, 1.4), then jump at 80 (7.7).
+**The test** (`plan.md`, pushed before the counts; the architect confirmed its two steps)
+1. **Does the kind add anything inside a run group? Yes, under 80 ft:** liners 3.06, flies and pops together .83 (pops had 3 drops, so they joined flies): x3.7, 3.3 errors (4.7 by counting alone); by year 2.1 and .8, 4.3 and .8, 2.7 and .9. **At 80 ft or more it can't be asked:** one liner dropped in 190, so that group stays one cell.
+2. **Which form?** No standing cell is past two errors from run x kind (+.3, -.6, +.4). That says little, since only one run group splits. By the plan's first step the far group's multiplier is 1. One multiplier a kind would have put far liners at 22 of 1,000, on one drop seen where about 4 were expected.
+**Built**
+- **`ERR.drop.outBall`** (`tune.js`, `ball.js`): x `out`, [under 80, 80 or more]: liner [2.131, 1], fly and pop [.575, 1]. The mean over MLB's own chances is 1 in each group, so 736's 1.41 and 7.64 stay. Left out, the game is 736's.
+- **The thrower's assist** (`game.js`; `ball.js` marks the play), only with `ERR.catch` on: on a throw in time the fielder covering doesn't hold, and on a failed feed to second charged to that fielder (the same rule). The game gave none before. By the count of such plays, about 106 a league-season.
+**Proof.** Off `7aa3cff8`; `joined2` `954ebf17`, seed 8 `ca0a5319`; all unchanged. 🚩 **`y4` changes: `76369bac`, seed 8 `1a655c60`** (were `d5324dd2`, `eea00dc8`). The checksum is of the whole log, and the log holds the assists. With assists left out the two versions hash the same (`3a5af14a`, `7cd3fd1e`): the same games, 28 and 30 assists more in 1,000 (`out/same740.txt`). `y4`'s season 631 is the same file byte for byte on the old and the new code. `y5` `98465d0a`, seed 8 `2a331326`; `y5n` `f953c0ae`, `48ff13f4`. All checks passed each. `node tools/test.js --jobs=4` all tests passed (444, three new); boot check and season test passed.
+**Inputs read back.** Balls in play a game: MLB 51.27, `joined2` 51.08, `y4` 51.19, `y5` 51.19, `y5n` 51.18.
+
+| Of 1,000 | The lever | `y4` | `y5` | `y5n` |
+|---|---|---|---|---|
+| Liner, under 80; 80 or more | 3.00; 7.64 | 1.8; 6.3 | 3.2 (.3); 7.2 (4.1) | 3.2 (.3); 2.3 (2.4) |
+| Fly, under 80; 80 or more | .81; 7.64 | 1.5; 7.8 | .7 (.1); 9.2 (1.0) | .9 (.1); 6.7 (.7) |
+| Pop, under 80; 80 or more | .81; 7.64 | 1.3; 7.5 | 1.4 (.4); 7.2 (1.4) | 1.0 (.5); 7.7 (1.3) |
+| Outfield under 80; 80 or more | 1.41; 7.64 | 1.6; 7.6 | 1.4 (.1); 8.4 (.9) | 1.5 (.1); 7.0 (.5) |
+
+Missed catches by the word, `y5` and `y5n`: 617 for 570 worth, 2.0 errors (736 found the same lean and no bug in the draws).
+**The sixteen rows** (errors from MLB in brackets, both sides' errors in squares)
+
+| | MLB | `joined2` | `y4` | `y5` | `y5n` |
+|---|---|---|---|---|---|
+| First; second | 2.3; 4.0 | 1.1; 2.4 | 3.2; 5.7 | **3.8 (+2.1)**; 6.0 (+1.8) | 3.3 (+1.4); 5.4 (+1.4) |
+| Third; short | 3.5; 4.9 | 1.0; 1.9 | 2.9; 3.2 | 3.0 (-.3); 5.4 (+.3) | 4.0 (+.5); 4.9 (0) |
+| Left; right | 3.0; 2.2 | 2.2; 1.5 | 2.5; 2.2 | 2.4 (-1.2); 2.1 (-.1) | 2.3 (-1.5); 2.1 (-.2) |
+| **Center** * | 1.8 | 1.9 | **2.8 (+2.8)** | **2.9 (+2.3)** | **2.7 (+2.7)** |
+| Liners *; flies * | 3.1; 1.7 | 1.6; 2.0 | **1.8 (-2.5); 2.4 (+2.3)** | 3.2 (+.3); 2.0 (+.9) | 3.2 (+.2); 1.7 (0) |
+| Pops * | 3.7 | 1.8 | 4.2 | 4.1 (+.4) | 4.2 (+.5) |
+| Missed at first; second | 56; 25 | 0; 24 | 70; 24 | 68 (+1.2); 33 (+1.8) | 69 (+1.5); 31 (+1.2) |
+| Missed, 0, 1, 2 out | 26, 39, 22 | 9, 15, 0 | 36, 33, 27 | 44 (+1.8), 37 (-.3), 26 (+.8) | 32, 44, 27 (none past 1.4) |
+| Outs lost to drops | 118 | 81 | 129 | 133 (+1.6) | 126 (+.9) |
+
+\* near-inputs now. The new word doesn't touch first base: its 3.8 is a second draw of `y4`'s 3.2 and `y5n`'s 3.3, against 17 MLB drops.
+
+🚩 **Why center still misses** (`out/center740.txt`; counted after the rows were seen, nothing built from it). The word on MLB's own center chances says 2.51 of 1,000; MLB's center fielders drop 1.80 (.22), 68 drops, 3.2 errors under. In left the word says 2.14, MLB 3.04 (.33), 2.7 over; right is level (2.20, 2.22). Center is under at both runs (.97 for 1.47; 5.35 for 7.64), left over at both. Our center's mix of chances is near MLB's (the word on it: 2.61). **So what's left is who stands there:** our mean Hands multiplier is the same at all three spots (1.02, 1.01, 1.01). It reads as surer hands in center, in the ratings or the lineup, not a word on the ball. *Reasoned from the counts; the ratings weren't looked at.*
+**A league-season, outs lost to errors:** MLB 1,327 (31); `joined2` 1,088; `y4` 1,218; `y5` 1,253 (18) [1,255 1,224 1,258 1,276]; `y5n` 1,221. 🚩 Part of `y5`'s rise is luck: failed feeds to second read 218 for `y4`'s 192, which no change of mine draws on (six arms: 192 to 218).
+**Runs a team-game:** `y5` less `joined2` -.001 (.064) [-.173 +.053 -.008 +.125]; null pairs +.008 (.033), +.009 (.022): nothing can be seen. Hits -.012 (.051). Earned share .927 for `joined2`'s .929 (-.002, error .001); `y5n` .926.
+**The 75 rows against `joined2`:** 3 past two errors as read, two of them the old reader's "throw, first" and "throw, pitcher" (+8.3, +5.4). Mended (own throws only) those are +2.0 and +1.8; `joined2` and its null copy are themselves 2.6 apart on the first. The third is "words, third", +2.3, toward MLB. The null pair: 3. **The 30: none; the null pair 1.**
+**What cancels**
+1. The outfield's total is level (2.5 for 2.3) on center over and left under.
+2. Missed catches, 106 for 87: the pitcher (36 for 26) and second baseman (25 for 15) over. The pitcher's is 736's throw made too often.
+3. Outs lost are 74 short: fumbles and wild throws more than all of it, the other words over.
+**What a judged play should test:** the twelve rows that aren't starred: drops by first, second, third, short, left, right; missed catches at first, at second, and with 0, 1, 2 out; outs lost to drops. A perfect model puts about .5 of the twelve past two errors, and two or more about 1 time in 10 (fewer than twelve are independent). Here `y5` has one, `y5n` none. 🚩 **Center must be read back and not judged, or it will fail this form for a reason that isn't in it. Left is likely to run low for the same reason.**
+**Told and got.** The architect's: (1) yes where it can be asked, x3.7 (80 ft or more can't say); (2) **no**; (3) yes; (4) no by the letter: first base 2.1 in `y5`, 1.4 in `y5n`, a row the word doesn't touch; (5) off and `joined2` yes, `y4` no, by its assists alone. Mine, 3 of 6: right on near liners, on center missing, on liners and flies; wrong on far liners (one drop) and on `y4`'s checksum; "one multiplier a kind" couldn't be tested.
+**Chosen after rows were seen:** the count of center's cause. Also, my reader's step 2 first merged every kind into one, because the far group has one cell; I mended it after seeing the table. The plan's first step already fixed the outcome (split near, 1 far).
+**Claude's defaults:** drops weighed back inside each kind (line .99, fly .95, pop .89; 736 had .95 for all); pops with flies; the far group left whole; the assist also on the failed feed to second; the assist gated by `ERR.catch`, so `joined2` stays.
+**Faults:** two waiting jobs were started so they would have waited on themselves; stopped and started again, nothing lost.
+
+*The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".*
+
+### 740a. Ruling on 740 (the drop by the run and the kind of ball; the thrower's assist): **accepted as a build, and the pass rule for its one judged play is below, written before any fresh seed. MLB's outfielders drop a liner they ran under 80 ft for 3.1 times of 1,000 and any other ball there .8 (3.3 errors apart, in all three years), so the kind of ball is in: ours now reads liners 3.2 for 3.1 and flies 2.0 for 1.7. Center is NOT mended (2.9 for 1.8) and the cause is not the ball: MLB's center fielders drop fewer than the same balls cost an average outfielder, and its left fielders more. That is who stands there, and it goes to R2.5's sorting by position** (the architect, Jan 1, 2027)
+- **Merged** by squash, no conflict; marker search clean under its own label; 740 present once; files changed: `js/core/ball.js` (+3, -2), `game.js` (+3, -1), `tune.js` (+2), one test file (+59), its own folder, `state.md`. The diff read by me: one optional word (`ERR.drop.outBall`) and the assist, which is given only with `ERR.catch` on. No "he/him/his" on added lines.
+- **Replayed by me in the merged tree:** off `7aa3cff8`; `joined2` `954ebf17`, seed 8 `ca0a5319`; `y4` now `76369bac` (its log holds the new assists; the session showed the games are the same with assists left out); `y5` `98465d0a`, seed 8 `2a331326`; `y5n` `f953c0ae`; all checks passed each; `y5` differs from `y4` only in `ERR.drop`. `node tools/test.js --jobs=4` all tests passed (444). Boot check passed. A season alone: the time is in the commit message.
+- **The test was written before the counts** (and I confirmed its two steps by message before any count): under 80 ft the kind of ball stands (45 and 34 drops); at 80 ft or more it can't be asked (one liner dropped in 190), so that group keeps one rate. *Nothing was stretched to the far group: right.*
+- 🚩 **Center, and what it teaches.** On MLB's own chances the form says a center fielder should drop 2.51 of 1,000; MLB's drop 1.80 (3.2 errors under); left fielders 3.04 for 2.14 (2.7 over); right level. Our mean Hands is the same at all three. **MLB puts its surest outfielder in center and its least sure in left: selection, the owner's own point about second base and short (Dec 28).** It belongs to R2.5's generator pass (who is put where), not to a word on the ball. *Reasoned from counts; our ratings by position weren't read.* Until then center and left are a recorded known miss.
+- **A caution on my own reading of repeats:** arms played on the same seasons share nearly all their draws (a changed chance moves an outcome only when the draw falls between the two thresholds). So `y5`'s missed catches running 2.0 errors over the lever is the SAME lean as `y4`'s 1.9, not a second witness: one event of about two errors, which luck allows. **The fresh seasons are the second witness;** it is a guard below.
+- **What cancels:** the outfield's total level (2.5 for 2.3) on center over and left under; missed catches 106 for 87 on the pitcher (the throw made too often, 650c) and the second baseman over; outs lost 74 short of MLB's 1,327, all of it the ground ball's own fumbles and wild throws.
+- **Told and got (mine): two of five** (liners over flies: yes; liners and flies mended: yes; center mended: no; no other row past two: no, first base at 2.1; `y4`'s checksum kept: no, the assists).
+- 🚩 **THE PASS RULE for missed catches and drops (first try; one judged play; seeds 695 to 698, unplayed; arms `joined2`, `joined2n`, `y5`, `y5n`; a fresh read session).** One error is the root of MLB's squared (the larger of its count's and its years') and ours squared (the larger of the count's and the four seasons').
+  1. **Eleven judged rows, none an input or a mended row** (`y5`): drops of 1,000 fair catches by first, second, third, short and right (MLB 2.3, 4.0, 3.5, 4.9, 2.2); missed catches a league-season, both words together, at first and at second (56, 25) and with 0, 1, 2 out (26, 39, 22); outs lost to drops a league-season (118). **PASS: no more than one of the eleven past two errors, and none past three.** *A perfect model passes about 9 times in 10.* Said beforehand: "missed at first" carries the pitcher's too many throws (worth about +.8 errors); it stays in.
+  2. **Guards; breaking one is a MISS:** no input read back past three errors (the outfield by the run; liners and the rest under 80 ft; the infield by the kind of ball; the chance per throw by who covers); missed catches by the new word in all no more than three errors from the lever times Hands; of the ground ball's 75 rows (errors counted alike; the two "throw" rows by own throws, as 740 mended) no more move past two errors, `y5` against `joined2`, than the null pair's count plus three; of the steal's 30 no more than the null pair's plus two.
+  3. **Read, not gated:** center and left (the known miss), outfield liners, flies and pops; outs lost to errors in all and by kind; reached on error and plays with an error a team-game; runs, hits and the earned share, both copies with the levers less both without, season by season; the pitcher covering first, as played and on MLB's number of throws; where the batter and runners end (the next step's).
+  4. **On a pass** `y5`'s words join the working set (`joined3` = `joined2` plus `ERR.catch` and `ERR.drop`), off by default, and 7b2y3d starts from it. **On a miss:** charter 5.11 R2.
+- *Claude's defaults:* center and left read and not judged, for the reason above; the eleven rows (the session's twelve less left); the rule's form.

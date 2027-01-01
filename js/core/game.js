@@ -851,7 +851,8 @@
 
   // Fielding credits (Session 38, for the season's fielding lines), from the play script's events in time order: a catch
   // in the air is the catcher's putout; an out at a base is the putout of the fielder who makes it (its event's `by`) and
-  // an assist for each other fielder who threw on the play since the last out. pa.po and pa.a list positions; only set
+  // an assist for each other fielder who threw on the play since the last out. With ERR.catch on (step 7b2y3c2), a throw in
+  // time that the fielder covering doesn't hold (`miss`, or `feed` to second) is an assist too. pa.po and pa.a list positions; only set
   // when the play makes an out or has an assist.
   function credit(pa, play) {
     const S = play.script;
@@ -861,6 +862,7 @@
     for (const ev of S.events) {
       if (ev.e === 'throw') { if (throwers.indexOf(ev.pos) < 0) throwers.push(ev.pos); }
       else if (ev.e === 'catch') { po.push(ev.pos); throwers = []; }
+      else if (ev.e === 'error' && (ev.miss || ev.feed)) { for (const q of throwers) if (q !== ev.pos) as.push(q); throwers = []; }
       else if (ev.e === 'out' && ev.by) {
         po.push(ev.by);
         for (const t of throwers) if (t !== ev.by) as.push(t);

@@ -851,7 +851,8 @@
     // A dropped routine fly is an error: the batter reaches, runners move up.
     // With ERR.drop (step 7b2y3c) any fair ball in the air can be dropped, by how hard it was.
     const DR = E.drop && c.la >= 10 && inFair(at[0], at[1]) ? E.drop : null;
-    if (DR ? g.rng.chance((OUTF[fd.pos] ? DR.out[dist(fd.at, at) < DR.far ? 0 : 1] : DR.inf[bb]) * fd.hands) : !hard && g.rng.chance(E.fly * fd.hands)) {
+    const run = DR && dist(fd.at, at) >= DR.far ? 1 : 0;
+    if (DR ? g.rng.chance((OUTF[fd.pos] ? DR.out[run] * (DR.outBall ? DR.outBall[bb][run] : 1) : DR.inf[bb]) * fd.hands) : !hard && g.rng.chance(E.fly * fd.hands)) {
       S.event(tc, 'error', { pos: fd.pos });
       if (!inFair(at[0], at[1])) { // over foul ground: a foul, the batter still up, and an error to the fielder (state.md 517)
         S.ballAt(tc + 1, at, 1);
@@ -1146,7 +1147,7 @@
     if (noOut && FE && g.rng.chance(FE[0])) {
       ferr = { pos: g.rng.chance(FE[1]) ? cover(D, 2, [fd.pos]).fd.pos : fd.pos, bases: 1, adv: [], scored: [], far: g.rng.chance(FE[2]) };
       fbat = ferr.far && g.rng.chance(FE[3]);
-      S.event(choice.tBall, 'error', { pos: ferr.pos });
+      S.event(choice.tBall, 'error', E.catch && ferr.pos !== fd.pos ? { pos: ferr.pos, feed: 1 } : { pos: ferr.pos });
     }
     const lostFC = !!(W.lostFC && !firstOut && !noOut && choice.b === 2 && choice.force && first.margin > 0); // the race lost, the batter was there to be had
     let relay = null, back1 = null;
