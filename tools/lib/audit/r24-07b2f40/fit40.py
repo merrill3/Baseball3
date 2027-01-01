@@ -2,7 +2,7 @@
 import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from lib40 import *; from scipy.optimize import minimize
 A=sys.argv[1]; proof([A]); M=hisM(); O=hisO(our40(A)); O=O[O.mA.notna()]; print('balls MLB %d, ours %d'%(len(M),len(O)))
 if A=='t13':
-    P=paper(O); print('THE CHECK at t13: of 100, played, paper, counting error'); Q=dict(go=O.ch==2,himself=O.k==0,feed=O.k==1,one=O.k==2,two=O.k==3)
+    P=paper(O); print('THE CHECK at t13: of 100, played, paper, counting error'); Q=dict(go=O.chz==2,himself=O.k==0,feed=O.k==1,one=O.k==2,two=O.k==3)
     for k in Q: print('  %-8s %5.1f %5.1f (%.1f)'%(k,100*Q[k].mean(),100*P[k].mean(),sh(O,Q[k])[1]))
 pm=pins(M); T=np.array([p[0] for p in pm]); eo=np.array([x for x in [5]]) 
 n=np.array([((O.d1>=a)&(O.d1<b)).sum() for a,b in BD]+[.35*len(O),.5*len(O)]); E=np.hypot([p[1] for p in pm],np.sqrt(T*(100-T)/n)); print('pins',np.round(T,1),'errors',np.round(E,1))

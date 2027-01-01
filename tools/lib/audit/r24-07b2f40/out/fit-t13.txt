@@ -1,0 +1,16 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t13 51.2 | 21.8; rows in play that are fouls: 0
+balls MLB 1706, ours 1625
+THE CHECK at t13: of 100, played, paper, counting error
+  go        73.5  73.4 (1.1)
+  himself   14.0  13.9 (0.9)
+  feed       9.7   9.9 (0.7)
+  one       30.6  30.9 (1.1)
+  two       39.0  39.3 (1.3)
+pins [44.1 59.6 44.8 30.3 46.1] errors [2.7 2.5 4.9 3.4 2.4]
+flat       misfit 16.58, with 2 a number 22.58 | at 0.5214 tag 0.0790 late 0.1183 | rows [51.  54.7 39.2 37.8 44.4]
+    unfitted: himself 20.6, feed 10.9, one 28.3, two 22.6, hts 12.5, double plays 35.1; second first by speed 51/46 56/55 46/52; second too, by speed 15 35 52
+throw feet misfit 15.05, with 2 a number 23.05 | at -0.3177 tag 0.1009 late 0.1468 per10 0.1086 | rows [50.2 54.2 40.6 35.5 42.2]
+    unfitted: himself 21.9, feed 10.5, one 29.2, two 21.4, hts 12.0, double plays 33.4; second first by speed 50/46 56/55 46/52; second too, by speed 12 33 51
+own bag    misfit 9.70, with 2 a number 17.70 | at 0.9627 tag 0.0759 late 0.0688 per10 -0.2209 | rows [48.  54.4 50.4 34.9 47.3]
+    unfitted: himself 23.2, feed 7.9, one 26.9, two 24.1, hts 12.5, double plays 36.6; second first by speed 55/46 53/55 44/52; second too, by speed 14 32 50
+today: double plays on paper 39.3
