@@ -42716,3 +42716,108 @@ The cuts of A (launch -10 and 0; strips 18 degrees wide; sprint 26, 27, 28 ft/s)
 - **716 corrected by the session:** part of `t15`'s wild throws was luck (1,083 played where the chance gives 1,024).
 - **Told and got (mine): two of five** (the power form lost to the floor form; the form alone didn't bring second and third in; no difference between men at the same length).
 - **Ruled.** (1) **The base and, as things stand, the judged arm: `t16f`.** One round of this step is left and is not used now. (2) The build slot is empty until 719 (the carrier and the flip, paper) reports: its build, if its unfitted rows hold, is next; nothing else is built beside the judged run's preparation. (3) In the pass rule, F's rows "throw, second" and "throw, third" are named known misses by 717a's rule (read, not judged); the other throw rows are judged.
+
+### 719. Step 7b2f51: the carrier's turn and the flip near second, pinned on race rows (measuring and paper only; no arm; NO VERDICT). **The fit isn't to be trusted, by the brief's own rule: the flip can't be pinned at all (`g` 2.00, error 2.07, at the edge of the search), and the race numbers move when the choice is refitted. The carrier's turn comes out quicker than today but not surely: second .45 s (error .12; today .66), short .35 (.12; today .46). The soft rows near the bag are mended on paper (39.5 and 34.4 for MLB's 42.8 and 39.0; 28.3 and 28.2 today), but second's hard row goes past two errors and the four's double plays go from 45.3 to 47.5 for MLB's 43.4. Part 4 was not started: the room ran out** (Jan 1, 2027; `claude/r24-07b2f51`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no unplayed seed; `tools/lib/audit/r24-07b2f51/`, `plan.md` pushed before any row was read)
+
+**Proof first.** Balls in play a game: MLB 51.3, `t15` 51.4; low balls 21.9 and 21.9; ours counted as fouls 0. Checksums on c47 with the recorder loaded, all checks passed: levers off `7aa3cff8`, `t15` `76d687ef`. The paper at today's numbers gives `t15`'s played rows back within two counting errors on every row used (the widest: short under 75, paper 28.2, played 24.8, error 3.5).
+
+*First only, under two outs, ground balls. Brackets: MLB 2024 2025 2026, ours 631 to 634; then one error. \* past two errors.*
+
+**For you to rule on**
+1. **No build from this.** The stop rule trips twice: a race number moved by more than .03 s, and `g` is over its 1.10 s limit.
+2. **The brief's line can't pin `g`.** At 15 to 22 ft it weighs `g` between .32 and 0, so .1 s of `g` moves those rows by .5 of 100 or less; their errors are 3.7 and 6.4. I sent you this before any row was read; no answer had come when I fitted. Nothing says the flip is slow or quick.
+3. **The race rows near the bag can't be mended without the 30 to 45 ft feeds.** Those are +7 of 100 over and hold most of the surplus. As in 714: the near part alone makes the four's total worse.
+4. **New, cause not looked for: ours has about twice MLB's share of balls very near second.** Balls under 8 ft are 6.6 for every 100 at 30 to 45 ft in MLB and 12.8 in ours (165 of 2,515; 404 of 3,156); at 8 to 15 ft 16 and 25. Every number fitted on "under 30 ft" is fitted on a nearer mix than MLB's.
+
+#### Part 1. The rows
+| feet from second | two of 100 chances: MLB | `t15` | less MLB | gone of 100 | out of 100 gone | *read only: himself of 100 gone* |
+|---|---|---|---|---|---|---|
+| second, under 8 | 65.9 (74 53 72) 6.6 | 58.6 (68 59 62 48) 4.3 | -7.2 | 89.2 for 78.0\* | 98.6 for 98.4 | 73.4 for 90.6\* |
+| 8 to 15 | 66.7 (66 71 63) 3.5 | 51.1 (54 52 49 49) 2.4 | **-15.6\*** | 85.4 for 87.2 | 96.4 for 98.7 | 61.7 for 58.6 |
+| 15 to 22 | 58.1 (61 56 57) 3.1 | 49.3 (46 49 51 51) 2.0 | **-8.8\*** | 82.6 for 83.0 | 96.2 for 97.6 | 19.8 for 29.5 |
+| 22 to 30 | 50.2 (47 52 52) 2.2 | 44.7 (50 43 48 37) 2.9 | -5.5 | 79.8 for 80.0 | 94.4 for 95.8 | 5.6 for 12.3\* |
+| 30 to 45 | 44.4 (43 44 46) 1.4 | 51.4 (57 50 50 48) 2.0 | **+7.0\*** | 83.2 for 77.8\* | 96.2 for 96.6 | .2 for 5.0\* |
+| short, under 8 | 72.3 (60 81 76) 6.3 | 62.8 (62 60 60 70) 3.7 | -9.5 | 86.6 for 85.5 | 99.3 for 98.6 | 96.6 for 88.7 |
+| 8 to 15 | 61.7 (58 56 72) 5.2 | 58.2 (66 56 52 59) 3.1 | -3.5 | 83.4 for 82.4 | 99.0 for 98.4 | 94.8 for 76.5\* |
+| 15 to 22 | 51.7 (62 52 42) 6.0 | 50.4 (47 53 47 54) 2.1 | -1.2 | 82.7 for 81.2 | 97.0 for 97.3 | 44.5 for 58.3\* |
+| 22 to 30 | 53.1 (53 53 53) 2.0 | 52.4 (51 53 50 56) 1.8 | -.7 | 84.2 for 81.9 | 96.1 for 95.3 | 19.0 for 27.9\* |
+| 30 to 45 | 55.6 (54 59 54) 1.6 | 61.9 (61 62 60 64) 1.1 | **+6.3\*** | 84.3 for 82.8 | 95.5 for 97.1 | 1.2 for 6.7\* |
+
+- **Both men by speed, less MLB:** under 75: -5.1, -18.3\*, -14.9\*, -11.6\*, +1.1. 75 up: -11.2\*, -11.4\*, -5.8, -2.4, +6.8\*. **Soft balls miss out to 30 ft, hard ones only inside 15.**
+- **Going isn't the miss** in the all-speeds rows except second under 8 ft (too often) and at 30 to 45 ft. The first out isn't either, at any band.
+- **Who takes it himself is right in total (31.7 for 31.3; 48.3 for 48.1) and wrong in its shape.** Ours falls too steeply with feet: short 95 of 100 at 8 to 15 ft for 77, then 45 for 58 at 15 to 22. Two levels can't mend that.
+- *Read only: two of 100 outs at second, himself and fed, in every band, is in `out/part1.txt`. 714's totals stand for MLB (83; 65, 56).*
+
+**Ours, seconds (10th, 50th, 90th):**
+| | second: pick-up to ball at second | at second to release | short: pick-up to ball at second | at second to release |
+|---|---|---|---|---|
+| under 8 ft, carried | .60 .93 1.14 | .23 .67 1.04 | .65 1.06 1.31 | .20 .41 .75 |
+| fed | 1.20 1.24 1.27 | .31 .69 1.04 | too few | |
+| 8 to 15, carried | .64 .95 1.19 | .26 .64 1.02 | .74 1.09 1.33 | .20 .42 .78 |
+| fed | 1.19 1.25 1.31 | .22 .62 1.00 | too few | |
+| 15 to 22, carried | .73 1.06 1.30 | .29 .63 1.04 | .93 1.27 1.44 | .20 .48 .85 |
+| fed | .74 1.27 1.34 | .27 .68 1.05 | .74 .84 1.31 | .20 .65 1.00 |
+| 22 to 30, fed | .73 1.03 1.34 | .28 .69 1.10 | .74 .85 1.30 | .20 .60 .98 |
+| 30 to 45, fed | .75 .85 1.01 | .35 .74 1.12 | .79 .89 1.02 | .21 .60 1.00 |
+
+**The step is there: a feed from 15 to 22 ft takes second 1.27 s in the middle, one from 30 to 45 ft .85 s.** (The bands blur it: written places are 15 ft squares.)
+
+#### Part 2. The fit, in the plan's order
+| | second's turn | short's turn | `g` | belief, second; short | bar |
+|---|---|---|---|---|---|
+| today | .66 | .46 | floor 1.07 | 0; 0 | .094 |
+| race first | .453 (.116) | .354 (.115) | 2.00 (2.07), the search's edge | 0; 0 | as today |
+| then the choice | held | held | held | -.26 (.07); +.60 (3.2) | +.18 |
+| **race again (the answer)** | **.478 (.463)** | **.395 (.117)** | **.88 (.77)** | held | held |
+| once more, read only | .412 (.102) | .307 (.146) | 2.00 (1.53) | +.08 (.04); +.71 (6.7) | held |
+
+- **They aren't separable.** When the choice was refitted the race numbers moved by +.025, **+.041** and **-1.12** s; once more round, -.066, -.088 and +1.12. It swings; it doesn't settle.
+- **Trades:** second's turn against `g` -.80 (-.94 in the answer), short's against `g` -.57, the two turns +.46. That is why second's own error is .46 s in the answer.
+- **The quicker turn isn't shown for sure:** second is 1.8 errors under today's .66 in the first fit, short .9 under .46.
+- **The floor doesn't rule here:** the code's real mean seconds after the bag are .50 and .44 in the answer (today .66 and .49); the .2 s floor bites only through the draw of luck.
+- **Short's belief isn't pinned:** with the quicker feeds he takes it himself too seldom (43 to 47 of 100 for 48.1), and no belief brings it all the way. Belief acts only when both ways pass the bar, 61 of 100 near balls for short, 71 for second.
+- **The bar was refitted because the rule asked:** after the race fit, gone under 30 ft stood at 85.8 and 86.2 for 81.9 and 82.1 (2.0 and 3.0 errors over; today .6 and 1.2). In the answer it is 85.7 and 86.4 again: the new `g` undid it. *Moved for second's and short's near balls only; in the game the key also moves third.*
+
+#### Part 3. The test: two of 100 chances, paper
+| row | MLB | today | race first | the answer |
+|---|---|---|---|---|
+| second inside 30 ft, under 75 | 42.8 (3.3) | 28.3 (-3.4 errors) | 37.8 (-1.2) | 39.5 (-.8) |
+| second, 75 up | 60.1 (1.7) | 53.9 (-2.9) | 64.7 (**+2.2**) | 65.4 (**+2.5**) |
+| short, under 75 | 39.0 (2.8) | 28.2 (-2.4) | 34.5 (-1.0) | 34.4 (-1.0) |
+| short, 75 up | 60.8 (1.6) | 58.2 (-1.2) | 64.1 (+1.5) | 63.8 (+1.4) |
+| feeds 22 to 30 ft | 51.6 (1.5) | 49.8 (-.9) | 56.0 (+2.3) | 56.5 (+2.5) |
+| feeds 30 to 45 ft | 49.7 (1.0) | 56.1 (+4.9) | 56.6 (+5.3) | 56.6 (+5.3) |
+| **the four** | 43.4 (.4) | 45.3 (+3.1) | 47.4 (+6.7) | **47.5 (+6.8)** |
+| under 75; 75 to 90; 90 up | 24.2; 40.3; 56.3 | 20.8; 43.4; 59.0 | 22.2; 45.8; 61.2 | 22.3; 46.2; 61.0 |
+| *read only: himself of 100 gone, second; short* | 31.3; 48.1 | 31.7; 48.3 | 46.4\*; 43.7 | **9.3\***; 43.1 |
+| *read only: two of 100 outs at second: himself, fed (second's balls)* | 83 in all | 60.5, 60.0 | 75.7, 72.3 | 88.5, 75.8 |
+| *the same (short's balls)* | | 65.7, 41.2 | 74.6, 61.6 | 74.5, 57.8 |
+
+- **The feed's bands did move (22 to 30 by +7, 30 to 45 by +.5).** No lever acts past 22 true feet; the written places put some nearer balls there.
+- **Only part of this is a test:** 56 to 59 of 100 of MLB's soft balls in these rows, and 47 to 48 of its hard ones, lie under 22 ft, so they are the pinned balls counted another way.
+- **By chance alone a right model has all four rows within two errors 89 times in 100** (the answer's chances taken as the truth for both sides, balls drawn at each side's counts by year and season, errors by the same rule, 4,000 times). The answer has three of four.
+
+#### What cancels
+- Near shortfall against 30 to 45 ft surplus: today -10 and -5 against +7 and +6. Filling the first uncovers the second.
+- By speed near the bag: after the fit soft is still 3 to 5 low and hard 3 to 5 high. **One turn for all speeds can't hold both.**
+- Who takes it himself: short +18 at 8 to 15 ft against -14 at 15 to 22 and -9 at 22 to 30.
+
+**What I think is needed (not fitted):** the 30 to 45 ft feeds and the near bag in one build or none; a pin for the flip where it acts (under 15 ft, on balls that can only be fed), or a measured time for it; and the mix of balls near the bag put right first.
+
+#### Told and got
+- **The architect's five.** (1) Turns under .45 and .30: **wrong** (.48 and .40; .45 and .35 before the choice). (2) All four rows within two errors, 2 in 5: **didn't happen** (second's hard row +2.5). (3) Race numbers move by less than .03 s: **wrong.** (4), (5): **not read.**
+- **Mine, seven: two right, four wrong, one not read.** (1) Second under .35 and short under .30: wrong. (2) A turn on the floor: wrong. (3) `g`'s error over .15 s: right. (4) He takes it himself too often and both beliefs come out under 0: wrong (true of second at first; short the other way). (5) A soft row stays past two errors: wrong. (6) The four go further over: right. (7) Lefties: not read.
+
+#### Chosen by me (Claude's defaults), or after rows were seen
+- **Before:** six race rows fitted together; the search's limits; the bar's trigger (past two errors now, not before); `g` keeping the code's general least of .3 s; the method of the 89. **After rows were seen:** nothing was fitted or changed. The look at how many balls lie near the bag (for you, 4) came from part 1's counts.
+- **A slip:** I printed nearly the whole of part 1's table to my own screen, not only the rows the brief names. It is counts only, but it cost the room part 4 needed.
+- **Not done:** part 4 (a, b, c); which half does the work, the quicker turns or the line in place of the step. Both in `HANDOFF.md`. The repository's own tests weren't run (nothing in the game changed).
+
+### 719a. Ruling on 719 (the carrier's turn and the flip on race rows): **accepted. No build. The fit doesn't hold by its own rule: the race numbers move when the choice is refitted, the flip can't be pinned (my amended form reached the session after it had fitted), and mending the near rows uncovers the surplus at 30 to 45 ft (the four's double plays would go from 45.3 to 47.5 for MLB's 43.4). The carrier's turn does come out quicker (second .45 s for today's .66, short .35 for .46) but not surely (1.8 and .9 errors). New and upstream of all of it: ours has about twice MLB's share of balls had very near second. The soft double play near second is a named known miss for the judged run; what is measured next is where the infielders stand and where they have the ball** (the architect, Jan 1, 2027)
+- **Merged** by squash; `state.md` joined keeping both sides; marker search clean (printed under its own label); 719 present once; nothing under `js/`, `tools/tests` or the five docs. Paper only. Part 4 (lefties, the hole side, the runner's speed) wasn't started.
+- **The measure first** (two of 100 chances, ours less MLB, by the ball's feet from second): second -7.2, **-15.6**, **-8.8**, -5.5, **+7.0** (under 8, 8 to 15, 15 to 22, 22 to 30, 30 to 45 ft); short -9.5, -3.5, -1.2, -.7, **+6.3**. Soft balls miss out to 30 ft, hard ones only inside 15. Going to second and the first out are right in nearly every band: the miss is the second out. Our feeds from 15 to 22 ft take 1.27 s to reach second, from 30 to 45 ft .85 s: the step is there in seconds.
+- **Who takes it himself is right in total and wrong in shape:** short 95 of 100 at 8 to 15 ft for MLB's 77, then 45 for 58 at 15 to 22.
+- **What cancels:** the near shortfall against the 30 to 45 ft surplus; soft low against hard high near the bag (one turn for all speeds can't hold both); himself too often near against too seldom farther.
+- **Three leads now point the same way, none of them the relay:** (1) ours has twice MLB's share of balls had inside 15 ft of second (719); (2) our third baseman has the ball too shallow (718: 19 of 100 throws from 135 ft up for MLB's 41); (3) short gives up too many hits and third too few, and too many hits go through the middle strips (717). **Where the men stand, and where they meet the ball, comes before any number fitted on "near the bag".**
+- **Told and got (mine): none of the three that were read** (turns under .45 and .30; all four rows in; separable). Two not read.
+- **Ruled.** (1) **No build of the relay before the judged run.** It is named a known miss with its rows: D's "the four under 75 mph"; the bands under 22 ft and at 30 to 45 ft are read. (2) **Measuring only, now: step 7b2f52 (report 720): where the infielders stand and where they have the ball**, MLB and ours, with ours re-weighted to MLB's mix of direction and speed so the bat is told apart from the fielders; then lefties by fielder and the hole side (719's part 4). Brief `docs/overhaul/r24/07b2f52-where-they-stand.md`. (3) **When 720 is in I decide the order and tell the owner with my pick:** the judged run now with standing queued after (as planned), or standing first if the measure shows a plain difference that MLB's own data settles. *Claude's default; flagged: I told the owner twice today that standing waits for after the judged run, and 720 may change my pick.* (4) The build slot stays empty.
