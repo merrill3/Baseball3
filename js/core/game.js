@@ -559,6 +559,8 @@
     return out;
   }
 
+  // The bases an error gave one runner: that runner's own (err.n, ERR.onHit, step 7b2y3b), or the one number for all.
+  function errBases(err, id) { return err.n ? err.n[err.r.indexOf(id)] : err.bases || 1; }
   function earnedStep(E, e, walkoff) {
     if (e.e === 'pitch') { E.muff = e.b; return; } // a dropped foul fly: this batter should be out
     if (e.e === 'sub') { E.eIn[e.in] = E.eOuts; return; } // 9.16(i): the errors before the reliever came in
@@ -592,7 +594,7 @@
     const aid = {};
     if (e.e === 'pb' || e.e === 'poe' || e.e === 'sbe') for (let k = 0; k < 3; k++) { const id = before[k]; if (id) aid[id] = dest(id) - (k + 1); }
     if (roe) for (let k = 0; k < 3; k++) { const id = before[k]; if (id && dest(id) > 0) aid[id] = dest(id) - (k + 1); } // the strict reading
-    if (e.err && !roe) for (const id of e.err.r || []) if (id !== e.b) aid[id] = (aid[id] || 0) + (e.err.bases || 1);
+    if (e.err && !roe) for (const id of e.err.r || []) if (id !== e.b) aid[id] = (aid[id] || 0) + errBases(e.err, id);
     let runnerOuts = 0;
     for (let k = 0; k < 3; k++) {
       const id = before[k];
@@ -610,7 +612,7 @@
       if (roe) { batterOut = true; E.out[e.b] = 'roe'; E.eOuts++; }
       else if (bd === 0 && R_OUT_RES[e.res]) batterOut = true;
       else if (bd <= 0) E.rp[e.b] = 1; // a walk-off hit: the log leaves the batter off the bases
-      else E.rp[e.b] = Math.max(1, bd - ((e.err && (e.err.r || []).indexOf(e.b) >= 0) ? (e.err.bases || 1) : 0));
+      else E.rp[e.b] = Math.max(1, bd - ((e.err && (e.err.r || []).indexOf(e.b) >= 0) ? errBases(e.err, e.b) : 0));
     }
     const playOuts = muffed ? Math.max(1, runnerOuts) : runnerOuts + (batterOut ? 1 : 0); // a runner forced after the drop: the batter's out instead
     const voids = !between && outsBefore + playOuts >= 3 &&
@@ -828,6 +830,7 @@
     if (play.err) {
       const ids = play.err.adv.map((from) => (from === 0 ? pa.b : before[from - 1].id));
       pa.err = { pos: play.err.pos, bases: play.err.bases, r: ids };
+      if (play.err.n) { pa.err.n = play.err.n; pa.err.k = play.err.k; } // each one's own bases, and a misplay or a throw (ERR.onHit)
     }
     // Sac fly: a runner tags from third and scores on a fly or a line drive to the outfield.
     if (tag && tag.ok && tag.from === 2 && runsCount &&

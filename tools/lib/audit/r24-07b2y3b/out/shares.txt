@@ -1,0 +1,47 @@
+balls in play a game MLB 50.71
+1. outfield misplays of 1,000 hits: nobody on, somebody on
+  hit | 1 | 4.0 (0.3) [4.2 3.6 4.1] of 35232 | 9.5 (0.6) [10.6 9.5 8.5] of 29220
+  hit | 2 | 4.8 (0.6) [6.0 4.3 4.2] of 11814 | 6.7 (1.3) [9.1 6.4 4.5] of 9376
+  hit | 3 | 1.8 (1.3) [2.5 0.0 2.8] of 1109 | 0.0 (0.0) [0.0 0.0 0.0] of 866
+2. outfield throws of 1,000 hits, somebody on: by outs
+  hit | 1 | 4.2 (0.8) [3.7 5.4 3.4] of 7220 | 6.3 (0.8) [5.3 6.9 6.7] of 10811 | 10.3 (1.5) [7.3 11.8 11.7] of 11189
+  hit | 2 | 6.4 (1.7) [7.8 6.6 4.5] of 2192 | 3.5 (1.0) [3.5 3.6 3.5] of 3383 | 3.7 (1.0) [3.1 3.9 4.0] of 3801
+  hit | 3 | 0.0 (0.0) [0.0 0.0 0.0] of 181 | 0.0 (0.0) [0.0 0.0 0.0] of 291 | 5.1 (3.6) [8.2 0.0 6.4] of 394
+3. infield: own throw gets away / ground-ball hits he had, nobody and somebody on
+  P  errors [52 65] of [864 690]; cells [60.2 94.2]; chance with nobody on 0.05361
+  C  errors [10  6] of [65 38]; cells [153.8 157.9]; chance with nobody on 0.11627
+  1B errors [ 6 16] of [539 465]; cells [11.1 34.4]; chance with nobody on 0.01541
+  2B errors [32 46] of [1202  943]; cells [26.6 48.8]; chance with nobody on 0.02597
+  3B errors [67 78] of [2270 1344]; cells [29.5 58. ]; chance with nobody on 0.02997
+  SS errors [45 72] of [1814 1247]; cells [24.8 57.7]; chance with nobody on 0.02788
+  x with somebody on 1.9108; both margins held: by man [ 75.3 155.3  21.9  36.4  40.1  38.2], by on [31.4 59.9]
+4. the batter, bases past the hit, of 100 (0 1 2 3); nobody on, somebody on
+  misplay  nobody   n 199  [0.0, 94.0, 5.5, 0.0]  under 0 or out: 1
+  misplay  somebody n 341  [34.0, 55.1, 8.8, 1.2]  under 0 or out: 3
+     by hit {1: (278, [34.2, 52.9, 10.4, 1.4]), 2: (63, [33.3, 65.1, 1.6, 0.0])}
+  throw    nobody   n  34  [0.0, 88.2, 8.8, 0.0]  under 0 or out: 1
+  throw    somebody n 255  [12.9, 72.9, 13.3, 0.4]  under 0 or out: 1
+     by hit {1: (213, [6.6, 77.5, 15.5, 0.5]), 2: (40, [47.5, 47.5, 2.5, 0.0]), 3: (2, [0.0, 100.0, 0.0, 0.0])}
+  infield  nobody   n 212  [0.0, 94.8, 4.2, 0.9]  under 0 or out: 0
+  infield  somebody n 283  [55.8, 41.3, 1.4, 0.4]  under 0 or out: 3
+     by hit {1: (282, [56.0, 41.1, 1.4, 0.4]), 2: (1, [0.0, 100.0, 0.0, 0.0])}
+5. a runner who would end at second or third: bases more, of 100 (0 1 2), by what the batter took past the hit
+  misplay  batter +0  | would end at 2: n 56 [19.7, 80.1, 0.2, 'back 0.0'] | would end at 3: n 56 [45.3, 54.7, '-', 'back 0.0'] | at 1: n 0.0 | going home anyway 63
+  misplay  batter +1  | would end at 2: n 69 [0.0, 99.6, 0.4, 'back 0.0'] | would end at 3: n 78 [16.3, 83.7, '-', 'back 0.0'] | at 1: n 0.0 | going home anyway 136
+  misplay  batter +2  | would end at 2: n 16 [0.0, 0.0, 100.0, 'back 0.0'] | would end at 3: n 15 [0.0, 100.0, '-', 'back 0.0'] | at 1: n 0.0 | going home anyway 23
+  throw    batter +0  | would end at 2: n 9 [11.8, 83.1, 5.1, 'back 0.0'] | would end at 3: n 19 [4.9, 95.1, '-', 'back 0.0'] | at 1: n 0.0 | going home anyway 25
+  throw    batter +1  | would end at 2: n 72 [0.0, 97.8, 2.2, 'back 0.0'] | would end at 3: n 86 [19.4, 80.6, '-', 'back 0.0'] | at 1: n 0.0 | going home anyway 163
+  throw    batter +2  | would end at 2: n 12 [0.0, 0.0, 100.0, 'back 0.0'] | would end at 3: n 15 [0.0, 100.0, '-', 'back 0.0'] | at 1: n 0.0 | going home anyway 26
+  infield  batter +0  | would end at 2: n 100 [7.0, 92.9, 0.1, 'back 0.0'] | would end at 3: n 77 [16.4, 83.6, '-', 'back 0.0'] | at 1: n 0.0 | going home anyway 40
+  infield  batter +1  | would end at 2: n 66 [0.0, 91.5, 8.5, 'back 0.0'] | would end at 3: n 58 [0.0, 100.0, '-', 'back 0.0'] | at 1: n 0.0 | going home anyway 41
+  infield  batter +2  | would end at 2: n 3 [0.0, 0.0, 100.0, 'back 0.0'] | would end at 3: n 1 [0.0, 100.0, '-', 'back 0.0'] | at 1: n 0.0 | going home anyway 2
+6. somebody on, the batter of 100 (0 1 2 3) when a runner could still move (share of such plays from hits with no error); and when none could, nobody-on's shares
+  misplay  hit (1,) n 275, could move 0.845, stays 0.409 (0.345 of all); past it, of those who go: [0.8167, 0.1611, 0.0222]
+  misplay  hit (2,) n 63, could move 0.429, stays 0.777 (0.333 of all); past it, of those who go: [0.9762, 0.0238, 0.0]
+  misplay  nobody on n 198: [0.9444, 0.0556, 0.0]
+  throw    hit (1,) n 213, could move 0.767, stays 0.086 (0.066 of all); past it, of those who go: [0.8291, 0.1658, 0.005]
+  throw    hit (2,) n 39, could move 0.542, stays 0.899 (0.487 of all); past it, of those who go: [0.95, 0.05, 0.0]
+  throw    nobody on n 33: [0.9091, 0.0909, 0.0]
+  infield  hit (1, 2) n 280, could move 0.877, stays 0.643 (0.564 of all); past it, of those who go: [0.959, 0.0328, 0.0082]
+  infield  nobody on n 212: [0.9481, 0.0425, 0.0094]
+7. ERR.onHit = {"miss": [[0.00397, 0.00951], [0.00482, 0.00672], [0.0018, 0.0]], "toss": [[0.00416, 0.00629, 0.01028], [0.00639, 0.00355, 0.00368], [0.0, 0.0, 0.00508]], "inf": {"P": 0.05361, "C": 0.11627, "1B": 0.01541, "2B": 0.02597, "3B": 0.02997, "SS": 0.02788}, "on": 1.9108, "bat": {"miss": {"none": [0.9444, 0.0556, 0.0], "some": [[0.4086, 0.8167, 0.1611, 0.0222], [0.7766, 0.9762, 0.0238, 0.0]]}, "toss": {"none": [0.9091, 0.0909, 0.0], "some": [[0.0857, 0.8291, 0.1658, 0.005], [0.8989, 0.95, 0.05, 0.0]]}, "inf": {"none": [0.9481, 0.0425, 0.0094], "some": [[0.6431, 0.959, 0.0328, 0.0082], [0.6431, 0.959, 0.0328, 0.0082]]}}, "run": {"miss": [[[0.1966, 0.801, 0.0024], [0.4532, 0.5468]], [[0.0, 0.996, 0.004], [0.1625, 0.8375]]], "toss": [[[0.1176, 0.8313, 0.0511], [0.0494, 0.9506]], [[0.0, 0.9778, 0.0222], [0.1944, 0.8056]]], "inf": [[[0.0703, 0.9287, 0.0009], [0.1636, 0.8364]], [[0.0, 0.9154, 0.0846], [0.0, 1.0]]]}}

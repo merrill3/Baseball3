@@ -1268,6 +1268,62 @@
     return Math.max(0, Math.min(1, (a - W.from) / (W.to - W.from)));
   }
 
+  // Step 7b2y3b (ERR.onHit, state.md 730; null: off): MLB's errors on hits. Every number is MLB's measured share; what the words mean is in tune.js.
+  const ON_HIT = ['miss', 'toss', 'inf', 'on', 'bat', 'run'];
+  function pickShare(g, list, from) { // one draw: which of the shares
+    const u = g.rng.next(); let s = 0;
+    for (let i = 0; i < list.length - 1; i++) { s += list[i]; if (u < s) return from + i; }
+    return from + list.length - 1;
+  }
+  // Who moves and how far. hb: the batter's base on the hit alone; ends: each runner's (0 out, null nobody). The batter stays only if a runner could
+  // still move, and then one must have. Nobody passes: a player behind pushes the one ahead. Gives { batter, ends, adv, n, scored }.
+  function afterError(g, W, kind, hb, ends) {
+    const on = ends.some((e) => e !== null), able = ends.some((e) => e > 0 && e < 4), bat = W.bat[kind], row = on && bat.some[hb - 1];
+    const stays = able && row ? g.rng.chance(row[0]) : false;
+    const b = stays ? hb : Math.min(4, hb + pickShare(g, row ? row.slice(1) : on ? [1] : bat.none, 1));
+    let out, moved = !stays;
+    for (let k = 0; k < 40; k++) {
+      out = ends.slice(); let behind = b;
+      for (let i = 0; i < 3; i++) {
+        const e = ends[i];
+        if (e === null || e === 0) continue;
+        let to = e;
+        if (e < 4) to = Math.min(4, Math.max(e + (e > 1 ? pickShare(g, W.run[kind][stays ? 0 : 1][e - 2], 0) : 1), behind < 4 ? behind + 1 : 4));
+        if (to > e) moved = true;
+        out[i] = behind = to;
+      }
+      if (moved) break;
+    }
+    if (!moved) for (let i = 2; i >= 0; i--) if (out[i] > 0 && out[i] < 4) { out[i]++; break; }
+    const r = { batter: b, ends: out, adv: [], n: [], scored: [] };
+    for (let i = 2; i >= 0; i--) if (out[i] > ends[i]) { r.adv.push(i + 1); r.n.push(out[i] - ends[i]); if (out[i] === 4) r.scored.push(i + 1); }
+    if (b > hb) { r.adv.push(0); r.n.push(b - hb); if (b === 4) r.scored.push(0); }
+    return r;
+  }
+  function errorOf(pos, k, r) { return { pos: pos, k: k, bases: Math.max.apply(null, r.n), adv: r.adv, n: r.n, scored: r.scored }; }
+  // An infielder's, the pitcher's or the catcher's throw that gets away on an infield hit on the ground. This is a chance per infield HIT, not per throw:
+  // nobody has measured how often MLB's fielder throws at all on one (state.md 729a).
+  function infieldHitError(g, W, c, play, D, off, S) {
+    const hb = { '1B': 1, '2B': 2, '3B': 3 }[play.code], pos = play.fielder;
+    if (!hb || c.la >= 10 || OUTF[pos] || play.err || play.batter !== hb || play.runners.indexOf(0) >= 0) return;
+    const ends = [0, 1, 2].map((i) => (off.runners[i] ? play.runners[i] : null));
+    if (!g.rng.chance(W.inf[pos] * (ends.some((e) => e !== null) ? W.on : 1) * D[pos].hands)) return;
+    const r = afterError(g, W, 'inf', hb, ends), safe = S.events.find((e) => e.e === 'safe'), te = safe ? safe.t : S.t;
+    S.event(te, 'error', { pos: pos });
+    S.ballAt(te + 0.8, [base(1)[0] + 15, base(1)[1] - 10], 0);
+    const run = (rn, from, to) => { // on from the base the hit gave
+      const tr = S.runners.find((x) => x.from === rn.from && x.id === rn.id);
+      if (!tr || to <= from) return;
+      const t0 = Math.max(te + 0.5, tr.path[tr.path.length - 1][0]), at = (b) => t0 + (b - from) * 90 / rn.run.speed;
+      for (let b = from + 1; b <= to; b++) S.put(tr.path, at(b), base(b));
+      tr.end = to;
+      if (to === 4) S.event(at(4), 'score', { id: rn.id });
+    };
+    for (let i = 2; i >= 0; i--) if (off.runners[i]) run(off.runners[i], ends[i], r.ends[i]);
+    run(off.batter, hb, r.batter);
+    play.batter = r.batter; play.runners = r.ends; play.err = errorOf(pos, 'throw', r);
+  }
+
   // A hit to the outfield (or a ball that drops in): runners take what the throw allows.
   const OUTF = { LF: 1, CF: 1, RF: 1 };
   function hit(g, c, path, D, off, S, got, inAir, airMargin) {
@@ -1372,7 +1428,20 @@
     // Absent ERR.adv, no draw.
     const E = T().ERR;
     let err = null;
-    if (E.adv && OUTF[fd.pos] && bTo < 4 && g.rng.chance(E.adv * fd.hands)) {
+    const OH = E.onHit, hitTo = bTo;
+    if (OH) { // step 7b2y3b: a misplay by who is on, or (with somebody on) a throw by the outs, both by the hit; one draw for the two
+      if (OUTF[fd.pos] && bTo < 4) {
+        const ends = plans.map((pl) => (pl ? pl.to : null)), on = ends.some((e) => e !== null), miss = OH.miss[bTo - 1][on ? 1 : 0] * fd.hands, toss = on ? OH.toss[bTo - 1][g.outs] * fd.hands : 0, u = g.rng.next();
+        if (u < miss + toss) {
+          const r = afterError(g, OH, u < miss ? 'miss' : 'toss', bTo, ends);
+          err = errorOf(fd.pos, u < miss ? 'misplay' : 'throw', r);
+          for (let i = 0; i < 3; i++) if (plans[i]) plans[i].to = r.ends[i];
+          bTo = r.batter;
+          target = null;
+          S.event(readyFor(2, 0), 'error', { pos: fd.pos });
+        }
+      }
+    } else if (E.adv && OUTF[fd.pos] && bTo < 4 && g.rng.chance(E.adv * fd.hands)) {
       err = { pos: fd.pos, bases: 1, adv: [], scored: [] };
       for (let i = 2; i >= 0; i--) {
         const pl = plans[i];
@@ -1424,7 +1493,7 @@
       runsCount = plans.every((pl, j) => !pl || j === outIdx || pl.to !== 4 || pl.at(4) < outT);
     }
     runTrack(S, bt, bt.box, bAt, bTo, null);
-    const code = ['', '1B', '2B', '3B', 'HR'][err ? bTo - 1 : bTo - given]; // R2.3r2: the hit's code is the base it gave
+    const code = ['', '1B', '2B', '3B', 'HR'][OH && err ? hitTo : err ? bTo - 1 : bTo - given]; // R2.3r2: the hit's code is the base it gave
     const extra = {};
     if (runsCount !== undefined) extra.runsCount = runsCount;
     if (err) extra.err = err;
@@ -1460,7 +1529,10 @@
       else if (s && typeof s === 'object') D[pos].at = around(D[pos].at, s[pos] || s, spread(g), spread(g)); // [deep, across] (560)
       else if (s) D[pos].at = [D[pos].at[0] + s * spread(g), D[pos].at[1] + s * spread(g)];
     }
-    const S = new Script(D), play = playOut(g, contact, D, offense(g, steal, g.pitch, contact), flight(contact, g.park), S);
+    const W = T().ERR.onHit;
+    if (W) for (const k of ON_HIT) if (W[k] === undefined) throw new Error('ERR.onHit: ' + k + ' is missing (all six words must be there)');
+    const S = new Script(D), off = offense(g, steal, g.pitch, contact), play = playOut(g, contact, D, off, flight(contact, g.park), S);
+    if (W) infieldHitError(g, W, contact, play, D, off, S);
     play.script = S.done();
     // sp: the direction where the ball was fielded, as Savant has it (state.md 507); contact.sp stays the direction off the bat.
     if (!play.foul) play.sp = Math.round(S.dir * 10) / 10;

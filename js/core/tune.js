@@ -1296,6 +1296,16 @@
     hard: 2,           // multiplier on a diving or running play
     adv: 0.0224,       // R2.3r2: an outfielder misplays a hit (the runners and the batter take a base more), x Hands; fitted on seeds 1-2 to 0.15 a team-game
     advIn: 0.5,        // R2.3r2: the same on a force play's relay, as a share of adv (named, not fitted)
+    // Step 7b2y3b (state.md 730), a lever, null is off: MLB's errors on hits, in place of adv on a hit (adv stays the relay's). Every number is MLB's 2024 to 2026
+    // (tools/lib/audit/r24-07b2y3b/shares.py); every chance x Hands. All six words or none:
+    //   miss [single, double, triple], each [nobody on, somebody on]: an outfielder misplays it, a chance per hit.
+    //   toss [single, double, triple], each [0, 1, 2 out]: an outfielder's throw gets away, a chance per hit, only with somebody on.
+    //   inf { P, C, 1B, 2B, 3B, SS }: the throw gets away on an infield hit on the ground, a chance per HIT with nobody on (not per throw: that isn't measured).
+    //   on: inf x this with somebody on.
+    //   bat { miss, toss, inf }, the batter past the hit: none [1, 2, 3 bases] with nobody on; some [after a single, after a double], each [stays, when a runner
+    //     could still move; then of those who go, 1, 2, 3 bases]. A triple's batter scores.
+    //   run { miss, toss, inf }, a runner past where the hit left them: [the batter stayed, the batter went], each [[0, 1, 2 from second], [0, 1 from third]].
+    onHit: null,
     // R2.3r6 (state.md 337): catcher's interference, a chance per plate appearance at the batter's first swing (fitted on
     // seeds 13-14 to B-Ref's XI, 0.019 a team-game, r1 290), and the catcher's throw getting away on a steal that was safe,
     // a chance per such throw (fitted on seeds 13-14 to 0.010 a team-game, a measured ceiling, r6 fix (b))
