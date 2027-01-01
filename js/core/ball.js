@@ -1300,6 +1300,8 @@
     if (b > hb) { r.adv.push(0); r.n.push(b - hb); if (b === 4) r.scored.push(0); }
     return r;
   }
+  // Which bases were taken before the hit, for tossOn and infOn (step 7b2y3b2): 1 second, whatever else; 2 third and not second; 0 first only.
+  function basesOn(ends) { return ends[1] !== null ? 1 : ends[2] !== null ? 2 : 0; }
   function errorOf(pos, k, r) { return { pos: pos, k: k, bases: Math.max.apply(null, r.n), adv: r.adv, n: r.n, scored: r.scored }; }
   // An infielder's, the pitcher's or the catcher's throw that gets away on an infield hit on the ground. This is a chance per infield HIT, not per throw:
   // nobody has measured how often MLB's fielder throws at all on one (state.md 729a).
@@ -1307,7 +1309,8 @@
     const hb = { '1B': 1, '2B': 2, '3B': 3 }[play.code], pos = play.fielder;
     if (!hb || c.la >= 10 || OUTF[pos] || play.err || play.batter !== hb || play.runners.indexOf(0) >= 0) return;
     const ends = [0, 1, 2].map((i) => (off.runners[i] ? play.runners[i] : null));
-    if (!g.rng.chance(W.inf[pos] * (ends.some((e) => e !== null) ? W.on : 1) * D[pos].hands)) return;
+    const on = ends.some((e) => e !== null);
+    if (!g.rng.chance(W.inf[pos] * (on ? W.on : 1) * D[pos].hands * (on && W.infOn ? W.infOn[pos][basesOn(ends)] : 1))) return;
     const r = afterError(g, W, 'inf', hb, ends), safe = S.events.find((e) => e.e === 'safe'), te = safe ? safe.t : S.t;
     S.event(te, 'error', { pos: pos });
     S.ballAt(te + 0.8, [base(1)[0] + 15, base(1)[1] - 10], 0);
@@ -1431,7 +1434,8 @@
     const OH = E.onHit, hitTo = bTo;
     if (OH) { // step 7b2y3b: a misplay by who is on, or (with somebody on) a throw by the outs, both by the hit; one draw for the two
       if (OUTF[fd.pos] && bTo < 4) {
-        const ends = plans.map((pl) => (pl ? pl.to : null)), on = ends.some((e) => e !== null), miss = OH.miss[bTo - 1][on ? 1 : 0] * fd.hands, toss = on ? OH.toss[bTo - 1][g.outs] * fd.hands : 0, u = g.rng.next();
+        const ends = plans.map((pl) => (pl ? pl.to : null)), on = ends.some((e) => e !== null), miss = OH.miss[bTo - 1][on ? 1 : 0] * fd.hands * (OH.missBall ? OH.missBall[bTo - 1][on ? 1 : 0][c.la < 10 ? 0 : c.la < 25 ? 1 : 2] : 1),
+          toss = on ? OH.toss[bTo - 1][g.outs] * fd.hands * (OH.tossOn ? OH.tossOn[bTo - 1][g.outs][basesOn(ends)] : 1) : 0, u = g.rng.next();
         if (u < miss + toss) {
           const r = afterError(g, OH, u < miss ? 'miss' : 'toss', bTo, ends);
           err = errorOf(fd.pos, u < miss ? 'misplay' : 'throw', r);

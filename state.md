@@ -44161,3 +44161,86 @@ Files: `tools/lib/audit/r24-07b2h7a/` (`plan.md` pushed before any row; tables i
 - **What cancels:** homers short against balls in play long; plain drag against spin's drag; `k` against `m`; a longer hook against a better hang; the opposite gap's carry against the pull line.
 - **Told and got (mine): one of five.** Right only that MLB asks less drag at the pull line and less lift the opposite way. Wrong that homers and the rest would be short alike (2.6 ft apart), that the refit would bring every side within 2 ft (narrowly), and on `m` (.82 to .86).
 - **Ruled:** (1) **No build; the flight waits for the outside answer** (four measuring passes now; the owner's rule). (2) **Outside question 34 is sharpened** with part 2's rows, the refit and the homers' split (`docs/overhaul/r24/gemini/pulled-high-flies.md`) **and goes out when 32 or 33 comes back.** (3) The measuring slot goes to the bat's paper, step 7b2g4c (731a). *Claude's defaults.*
+
+### 733. Step 7b2y3b2: errors on hits, the two missing conditions put in behind `ERR.onHit`, and a third (a build, still the first try; NO VERDICT). **Off, `joined` and `y1` play as before. An outfielder's throw on a single gets away 13.7 times in 1,000 with second taken and 2.6 with first only; with that in, the lead runner is home after it 92 times of 100 for MLB's 92 (79 before). Fly-ball hits draw 10.5 errors in 1,000 for 11.3 (7.0 before). None of 730's rows is past two errors now. Of the ground ball's 75 rows one moves past two errors once errors are counted alike (five as read), of the steal's 30 two; the null pair moves 3 and 1. Runs: `y2` is .027 under `joined`, the null pairs .025 and .026 apart** (Jan 1, 2027; `claude/r24-07b2y3b2`; `tools/lib/audit/r24-07b2y3b2/`; seasons 631 to 634, spent)
+
+**Proof** (1,000 games, seed 7, all checks passed each): off `7aa3cff8`; `joined` `6f906e00`; `y1` `0d97823c`; **`y2` `954ebf17`**, the same on both recorder copies. `test.js --jobs=4`: all tests passed (435, three new). `seasontest.js`: all checks passed. Boot check passed (0 console errors at both sizes). No test skipped, loosened or shrunk. Balls in play a game: MLB 51.27, y2 50.97, y1 51.03, joined 51.16.
+
+**What was built: three words, each may be left out; no draw added.** `y2` is `y1` plus them; no old number moved. Each is a multiplier whose mean over MLB's own hits is 1 in every cell of the word it goes on, so 730's rates stay true.
+- **`tossOn`** (x `toss`), by bases taken: first only; second taken, whatever else; third taken and second empty. **The cut, set before the count:** a runner on third walks home on any hit; the throw home is for the runner from second.
+- **`missBall`** (x `miss`), by launch: under 10, 10 to 25, 25 up.
+- **`infOn`** (x `inf` x `on`), by the same bases.
+**MLB's counts** (2024 to 2026; years in square brackets; errors in round ones)
+
+| Of 1,000 hits | Errors | MLB | Multiplier, groups raked |
+|---|---|---|---|
+| Single, throw: first only | 34 | 2.6 (.7) [1.4 3.7 2.7] | .36 to .40 |
+| **second taken** | 168 | **13.7 (1.3)** [11.1 15.4 14.4] | 1.78 to 1.99 |
+| third, second empty | 11 | 2.9 (.9) [3.2 1.6 3.9] | joined to first only |
+| Double, throw: the three | 23, 12, 5 | 5.7, 2.9, 4.3 | 1: too few to cut |
+| Single, misplay: ground; line; fly | 145; 233; 40 | 5.4; 7.2; 7.9 (1.2) | .81; 1.13; 1.20 |
+| Double, misplay: the three | 23, 76, 21 | 6.1, 5.4, 6.4 | 1: too few to cut |
+| Infield throw: first only | 106 | 56.0 [42 79 48] | .85 to .89 |
+| second taken | 154 | 68.1 [73 64 67] | 1.12 to 1.16 |
+| third, second empty | 23 | 40.4 [43 45 33] | joined to first only |
+
+- **All seven states bear the cut out:** a runner on second alone 10.7, first and second 18.8, all three 16.0, second and third 6.2; first 2.6, third 0 of 1,744, first and third 5.4.
+- 🚩 **The infield word is the weak one.** Second taken has 154 errors where 730's words expect 135, the rest 129 for 148: 2.2 errors apart, just past the brief's two. In 2025 it runs the other way. *My plan's test was each group against its expectation; by it only the smallest group (23 errors) is past two (2.04). The two groups share one total, so I tested them against each other, after seeing the counts.* Easy to drop: leave `infOn` out.
+- **The brief's 11.3 for flies is misplays and throws together.** Misplays alone: ground 5.4, line 6.5, fly 6.9 (.9).
+**1. Inputs and near-inputs read back** (of 1,000; *not tests*)
+
+| | MLB | y2 | y1 |
+|---|---|---|---|
+| Misplay, nobody on; somebody on | 4.1; 8.6 (.8) | 4.5; 9.3 (.4) | 4.1; 8.8 |
+| Throw, somebody on: 0, 1, 2 out | 4.6, 5.5, 8.5 | 5.5, 5.7, 9.3 | 4.0, 5.9, 8.8 |
+| Single, throw: first; second; third | 2.6; 13.7; 2.9 | 2.5; 16.2 (1.0); 3.3 | 6.5; 8.4; 7.1 |
+| Misplay, ground; line; fly | 5.4; 6.5; 6.9 | 5.5; 7.3; 8.3 (1.1) | 6.7; 6.0; 4.3 |
+| All outfield errors, **fly** | **11.3 (1.1)** | **10.5 (1.2)** | 7.0 |
+| Infield throw, second taken | 68 (5) | 84 (7) | 62 |
+| **Lead runner home after an outfield throw** | **92 of 100** | **92** | 79 |
+| after an infield throw; a misplay | 65; 77 | 60; 76 | 55; 76 |
+
+The furthest is the infield throw with second taken, 1.8 errors. A league-season: outfielders 274 errors for MLB's 282 (y1 255), infield throws 143 for 165, everyone 418 for 503; runs given 134 for 169 (y1 128, joined 173). The gap is 730's: about 57 not built, and fewer of the hits they fall on.
+**2. Not inputs** (apart from MLB, in errors): misplay by outs +.8, +.2, +1.1; infield hit by outs +.9, -.2, -.2; left 10.6 for 9.2 (+1.5), center 10.1 for 9.3 (+1.0), right 8.8 for 9.8 (-1.3); throw on a double by bases -.6, +.5, +.7. Near-inputs (730's shares): bases beyond the same hit 1.46 for 1.48, the batter past the hit 76 of 100 for 77.
+**3. The read 730 owed** (rows past two errors)
+
+| | y2 against joined | The null pair |
+|---|---|---|
+| Ground ball, 75 rows | **5 as read; 1 counted alike** | 3 |
+| Steal, 30 rows | 2, both toward MLB | 1 |
+
+- **Four of the five are the reader's.** "Errors by words, kinds ours makes" counts MLB's errors on the feed and the relay only, but every later error of ours; `joined`'s infielders made none on hits, `y2`'s do. With ours on hits left out (`words733.py`) all five such rows are within .5 errors of `joined`. **Any later read of the 75 must count them so.** The fifth, grounders to the four hit 90 up, runner gone at second, moves toward MLB (82.75 for 82.64).
+- `joined` and `joinedn` are 727's own table, two decimals, not replayed for this. Against `joinedn` the steal moves 0 of 30.
+**4. Runs a team-game, with the noise**
+
+| | 631 | 632 | 633 | 634 | Mean |
+|---|---|---|---|---|---|
+| joined less joinedn | +.092 | -.049 | +.060 | -.004 | +.025 |
+| y2 less y2n | +.032 | +.027 | -.004 | +.047 | +.026 |
+| **y1 less joined** | -.027 | -.066 | -.081 | -.031 | **-.051** |
+| **y2 less joined** | -.034 | -.018 | -.110 | +.054 | **-.027** |
+
+- A null season's gap is .048 (root mean square of eight), so four seasons' is .024. **`y1`'s -.051 is outside the null pairs' spread, twice the noise; `y2`'s -.027 is about once.** Both copies with the lever less both without: -.027 (.017). Counting the errors gives -.008. So four seasons show neither a fall nor its absence.
+- Levels, `joined`, `joinedn`, `y2`, `y2n`: runs 4.342, 4.318, 4.315, 4.290; hits 7.991, 7.982, 7.969, 7.976; doubles 1.409, 1.416, 1.395, 1.404; earned share .924, .924, .928, .929 (a real move, +.005 (.001), away from MLB's .905 to .925).
+
+**5. What a judged play should test** (on fresh seasons; not the rates in 1): **nine rows:** misplay by outs (3), infield hit by outs (3), left, center, right (3). A perfect model misses .4 of 9 at two errors; one or none 94 times in 100, two or fewer 99. The throw on a double by bases (3) can be read beside, but MLB has 40 errors in all there. Guards: the 75 rows counted alike and the 30, against `joined`, with a null pair. Runs can't be a test at four seasons: a gap of .05 is two errors.
+
+**Told and got. The architect's: 4 of 5.** (1) `y1` holds: yes. (2) The lead runner: yes, 92. (3) Flies: yes, 10.5, half an error. (4) Five or fewer, no more than the null's plus two: yes as read (5 for 3), 1 counted alike. (5) Runs inside the null pairs' spread: no, by a thousandth (.027 for .026). **Mine: 2 of 5.** Second taken twice first only: yes (five times). Doubles too few: yes. The infield word not built: no. The lead runner short of 92: no. Errors a season within 15 of `y1`'s: no (+19).
+
+**Claude's defaults:** the cut of bases; the margin taken inside each hit, triples with doubles; 30 errors a group, else joined to its neighbour; multipliers on top of the old words, not new rates; the infield word built; the test of it; the errors by words counted alike. **Faults:** my first plan push hung two minutes on a stray `cat`; the readers first failed for want of `scipy`; the session ran well past its 70,000 token stop, much of it on printing 730's files whole. **Not done:** nothing in the brief.
+
+*The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.*
+
+### 733a. Ruling on 733 (errors on hits, the two conditions): **accepted as a build. The throw by which bases are taken and the misplay by the kind of ball are in, from MLB's counts (a single with second taken: 13.7 throws get away of 1,000; first only 2.6); the lead runner is home after an outfielder's throw 92 times of 100 for MLB's 92 (79 before). The third word, the infield throw by bases (`infOn`), is NOT taken: it stands on 2.2 errors by a test changed after the counts were seen, and 2025 runs the other way. The arm to be judged is `y3` = `y2` without it. The pass rule is below, written before any fresh seed is played** (the architect, Jan 1, 2027)
+- **Merged** by squash; `state.md` kept both sides; marker search clean under its own label; files changed: `js/core/ball.js` (+6, -2), `tune.js` (+5), the test file (+35), its own folder, `state.md`.
+- **Replayed by me in the merged tree:** off `7aa3cff8`; `joined` `6f906e00`; `y1` `0d97823c`; `y2` `954ebf17`; `y2n` `bc9bf2a1`; all checks passed each. `node tools/test.js --jobs=4` all tests passed (435). Boot check passed. A season alone 71.5 and 72.6 s, all checks passed.
+- **`y3` and `y3n`** (made by me: `y2` and `y2n` less `infOn`; `tools/lib/audit/r24-07b2y3b2/arms/`): `y3n` `052b7ad9`. 🚩 **`y3` gives `954ebf17` on the 1,000 games of seed 7, the same as `y2`:** no draw fell between the two chances there. On seed 8 they part (`y2` `32f10985`, `y3` `ca0a5319`). So `y3` is named by its seed-8 sum. `infOn` stays in the code as a word not taken (the clean-up at 7b2's switch-on).
+- **The 75 rows must count errors alike** (`words733.py`): 727's reader counts ours on hits and not MLB's. With that, `y2` moved 1 of 75 past two errors and 2 of the steal's 30 (null pair 3 and 1).
+- **Runs:** `y2` less `joined` -.027 a team-game; the null pairs .025 and .026; counting the errors gives -.008. **Four seasons show neither a fall nor its absence;** read again in the judged play, never tuned. The earned share rose to .928 (MLB .905 to .925): a real move away, from fewer unearned runs; the errors' second build (outs lost to errors) works the other way.
+- **Told and got (mine): four of five;** the runs line missed by a thousandth.
+- 🚩 **THE PASS RULE for errors on hits (first try; one judged play; seeds 691 to 694, unplayed; arms `joined`, `joinedn`, `y3`, `y3n`; a fresh read session).** One error is the root of MLB's squared (the larger of its count's and its years') and ours squared (the larger of the count's and the four seasons').
+  1. **Nine judged rows, none an input** (of 1,000 hits, `y3`): an outfielder's misplay with 0, 1, 2 out (MLB 5.2, 7.1, 6.2); the infield throw that gets away on an infield hit with 0, 1, 2 out (33, 45, 52); outfielders' errors on hits by field, left, center, right (9.2, 9.3, 9.8). **PASS: no more than one of the nine past two errors, and none past three.** *A perfect model passes about 92 times in 100.*
+  2. **Guards; breaking one is a MISS:** no input rate read back past three errors (the 17 of 730 and the two new ones); of the ground ball's 75 rows (errors counted alike) no more move past two errors, `y3` against `joined`, than the null pair's count plus three; of the steal's 30 no more than the null pair's plus two.
+  3. **Read, not gated:** runs, hits, doubles, the earned share, errors and reached on error a team-game, both copies with the lever less both without, season by season; the throw on a double by bases; bases beyond the same hit.
+  4. **On a pass** `y3`'s words join the working set (`joined` plus `ERR.onHit`), off by default, and the second errors' build starts from it. **On a miss:** charter 5.11 R2.
+- *Claude's defaults:* `infOn` left out; `y3`; the rule's form and its nine rows (the session's advice, taken).

@@ -1,0 +1,55 @@
+balls in play a game MLB 50.71
+the seasons together put in: misplays 540, outfield throws with somebody on 255, infield throws 495; outfield hits with no kind of ball known 0
+1. outfield throws of 1,000 hits, somebody on [2024 2025 2026]
+  single, first only               34 errors | 2.6 (0.7) [1.4 3.7 2.7] of 13165
+  single, second taken            168 errors | 13.7 (1.3) [11.1 15.4 14.4] of 12288
+  single, third, second empty      11 errors | 2.9 (0.9) [3.2 1.6 3.9] of 3767
+  double, first only               23 errors | 5.7 (1.2) [6.5 6.2 4.5] of 4036
+  double, second taken             12 errors | 2.9 (0.8) [3.6 2.1 2.9] of 4177
+  double, third, second empty       5 errors | 4.3 (2.3) [0.0 7.8 5.3] of 1163
+  triple, first only                0 errors | 0.0 (0.0) [0.0 0.0 0.0] of 340
+  triple, second taken              2 errors | 4.7 (3.3) [7.1 0.0 6.4] of 427
+  triple, third, second empty       0 errors | 0.0 (0.0) [0.0 0.0 0.0] of 99
+  single, state 1__                34 errors | 2.6 (0.7) [1.4 3.7 2.7] of 13165
+  single, state _2_                53 errors | 10.7 (1.5) [9.8 8.8 13.6] of 4956
+  single, state 12_                80 errors | 18.8 (2.8) [15.2 24.3 16.6] of 4264
+  single, state __3                 0 errors | 0.0 (0.0) [0.0 0.0 0.0] of 1744
+  single, state 1_3                11 errors | 5.4 (1.6) [5.8 3.0 7.4] of 2023
+  single, state _23                 9 errors | 6.2 (2.5) [2.1 10.7 6.0] of 1440
+  single, state 123                26 errors | 16.0 (3.1) [13.0 16.2 18.0] of 1628
+2. outfield misplays of 1,000 hits
+  single, launch under 10         145 errors | 5.4 (0.8) [6.3 6.0 3.8] of 27036
+  single, launch 10 to 25         233 errors | 7.2 (0.5) [7.2 6.3 8.1] of 32339
+  single, launch 25 up             40 errors | 7.9 (1.2) [9.9 7.7 5.9] of 5077
+  double, launch under 10          23 errors | 6.1 (2.0) [10.0 4.8 3.3] of 3769
+  double, launch 10 to 25          76 errors | 5.4 (0.7) [6.7 5.3 4.1] of 14154
+  double, launch 25 up             21 errors | 6.4 (1.4) [7.6 5.5 6.3] of 3267
+  triple, launch under 10           0 errors | 0.0 (0.0) [0.0 0.0 0.0] of 259
+  triple, launch 10 to 25           1 errors | 0.9 (0.9) [0.0 0.0 2.7] of 1116
+  triple, launch 25 up              1 errors | 1.7 (1.7) [5.1 0.0 0.0] of 600
+  nobody on, launch under 10       40 errors | 2.4 (0.4) [2.5 2.9 1.9] of 16418
+  somebody on, launch under 10    128 errors | 8.7 (1.6) [11.4 9.1 5.7] of 14646
+  nobody on, launch 10 to 25      129 errors | 4.8 (0.6) [5.2 3.6 5.6] of 26821
+  somebody on, launch 10 to 25    181 errors | 8.7 (0.6) [9.0 8.8 8.4] of 20788
+  nobody on, launch 25 up          30 errors | 6.1 (1.2) [7.8 6.8 3.7] of 4916
+  somebody on, launch 25 up        32 errors | 7.9 (1.4) [10.0 5.9 8.0] of 4028
+3. the infield throw, somebody on: errors MLB made, errors 730's words (fielder x somebody on) expect, apart in errors
+  first only             106 for 113.3, -0.7 | 56.0 (11.5) [42.3 79.2 47.9] of 1894
+  second taken           154 for 135.1, +1.7 | 68.1 (5.3) [73.2 64.4 66.5] of 2263
+  third, second empty     23 for  34.5, -2.0 | 40.4 (8.2) [43.1 44.9 32.8] of 570
+  second taken against the rest (the third group has under 30 errors, so it is joined to first only; the two share one total, so this is the test): 154 for 135.1 and 129 for 147.9, +2.24 errors apart; the largest group by itself 2.04
+  -> PAST TWO: built
+4. the multipliers
+  throw, single: groups [[1], [0, 2]] with [168, 45] errors
+     f by group, the first 1: [1.    0.201]; made by cell [ 30.  68. 115.] for [ 30.  68. 115.]; by group [168.  45.] for [168.  45.]
+  misplay, single: groups [[0], [1], [2]] with [145, 233, 40] errors
+     f by group, the first 1: [1.    1.387 1.471]; made by cell [140. 278.] for [140. 278.]; by group [145. 233.  40.] for [145. 233.  40.]
+  throw, double and triple: groups [[1, 0, 2]] with [42] errors
+     f by group, the first 1: [1.]; made by cell [14. 12. 14.  0.  0.  2.] for [14. 12. 14.  0.  0.  2.]; by group [42.] for [42.]
+  misplay, double and triple: groups [[0, 1, 2]] with [122] errors
+     f by group, the first 1: [1.]; made by cell [57. 63.  2.  0.] for [57. 63.  2.  0.]; by group [122.] for [122.]
+  infield throw: groups [[1], [0, 2]] with [154, 129] errors
+     f by group, the first 1: [1.    0.763]; made by cell [70.7  8.4 13.7 46.8 77.  66.4] for [70.68221172  8.44241121 13.69212402 46.79493787 76.96641254 66.43156069]; by group [154. 129.] for [154.00525562 129.00440243]
+5. tossOn = [[[0.401, 1.9933, 0.401], [0.3751, 1.8645, 0.3751], [0.3588, 1.7834, 0.3588]], [[1.0, 1.0, 1.0], [1.0, 1.0, 1.0], [1.0, 1.0, 1.0]], [[1.0, 1.0, 1.0], [1.0, 1.0, 1.0], [1.0, 1.0, 1.0]]]
+   missBall = [[[0.8086, 1.1217, 1.1892], [0.8164, 1.1325, 1.2007]], [[1.0, 1.0, 1.0], [1.0, 1.0, 1.0]], [[1.0, 1.0, 1.0], [1.0, 1.0, 1.0]]]
+   infOn = {"P": [0.8662, 1.1346, 0.8662], "C": [0.8598, 1.1262, 0.8598], "1B": [0.8513, 1.1152, 0.8513], "2B": [0.8727, 1.1431, 0.8727], "3B": [0.8893, 1.1649, 0.8893], "SS": [0.8604, 1.127, 0.8604]}

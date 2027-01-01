@@ -71,4 +71,39 @@ module.exports = function (t) {
     const w = copy(ON); delete w.run;
     assert.throws(() => games(1, w), /ERR.onHit: run is missing/);
   });
+
+  // Step 7b2y3b2 (state.md 733): two more words, each a multiplier on an old one. The arm's own numbers, then the play itself with the word at 0 and 1, so one kind is left.
+  const Y2 = JSON.parse(fs.readFileSync(path.join(__dirname, '../lib/audit/r24-07b2y3b2/arms/y2.json'), 'utf8'))['ERR.onHit'];
+  const only = (word, last) => { // the lever often(12) with one multiplier word: last where it applies, 0 elsewhere
+    const w = often(12); w[word] = (word === 'tossOn' ? w.toss.map((r) => r.map(() => last)) : w.miss.map((r) => r.map(() => last)));
+    const got = []; for (const x of games(12, w, (p, c, on) => { if (p.err && HB[p.code] && OF.indexOf(p.err.pos) >= 0) got.push({ p, c, on }); }).out) assert.deepStrictEqual(x.c.problems, []);
+    return got.filter((x) => x.p.err.k === (word === 'tossOn' ? 'throw' : 'misplay'));
+  };
+
+  t.test('errors on hits: an outfielder\'s throw gets away more on a single with second taken than with first only, and the word is read by the bases taken', () => {
+    for (const r of Y2.tossOn[0]) assert.ok(r[1] > 1 && r[1] > r[0], r.join(' '));
+    for (const [i, is] of [[0, (b) => b[0] && !b[1] && !b[2]], [1, (b) => b[1]], [2, (b) => b[2] && !b[1]]]) {
+      const got = only('tossOn', [0, 1, 2].map((k) => (k === i ? 3 : 0)));
+      assert.ok(got.length > 0 && got.every((x) => is(x.on)), 'group ' + i + ': ' + got.length);
+    }
+    for (const k in Y2.infOn) assert.ok(Y2.infOn[k][1] > 1 && Y2.infOn[k][1] > Y2.infOn[k][0], k);
+    const w = often(12), got = []; w.infOn = {}; for (const k in w.inf) w.infOn[k] = [0, 2, 0];
+    games(12, w, (p, c, on) => { if (p.err && HB[p.code] && OF.indexOf(p.err.pos) < 0) got.push(on); });
+    assert.ok(got.some((b) => b[1]) && got.every((b) => b[1] || !b.some(Boolean)), 'an infielder\'s, ' + got.length);
+  });
+
+  t.test('errors on hits: a fly-ball single is misplayed more than a ground-ball one, and the word is read by the launch angle', () => {
+    for (const r of Y2.missBall[0]) assert.ok(r[2] > r[0], r.join(' '));
+    for (const [i, is] of [[0, (a) => a < 10], [1, (a) => a >= 10 && a < 25], [2, (a) => a >= 25]]) {
+      const got = only('missBall', [0, 1, 2].map((k) => (k === i ? 3 : 0)));
+      assert.ok(got.length > 0 && got.every((x) => is(x.c.la)), 'group ' + i + ': ' + got.length);
+    }
+  });
+
+  t.test('errors on hits: the three newer words may be left out, and at 1 they change nothing', () => {
+    const ones = often(12); ones.tossOn = ones.toss.map((r) => r.map(() => [1, 1, 1])); ones.missBall = ones.miss.map((r) => r.map(() => [1, 1, 1])); ones.infOn = {}; for (const k in ones.inf) ones.infOn[k] = [1, 1, 1];
+    const log = (w) => JSON.stringify(games(6, w).out.map((x) => x.g.log));
+    assert.strictEqual(log(ones), log(often(12)));
+    const both = often(12); both.tossOn = Y2.tossOn; both.missBall = Y2.missBall; assert.notStrictEqual(log(both), log(often(12)));
+  });
 };
