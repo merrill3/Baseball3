@@ -1,0 +1,5 @@
+SPEED first only, under 1.0 s, not full: -1.66 (2.74) of 100 a ft/s; years -5 -2 1; 159 catches, rate 63.5
+SPEED second only, over 1.2 s: +1.08 (1.93) of 100 a ft/s; years 2 -0 1; 246 catches, rate 16.3
+OUTFIELD under 25 degrees, 150 to 220 ft: first only - of 0 | second only - of 0
+THIRD, one out, any state with third taken: within 2 runs 16.7 (14 15 21) 2.8 of 174 | 3 8.7 (7 7 12) 4.2 of 46 | 4 or more 5.8 (0 9 11) 3.2 of 69 | close less far +10.9 (4.3) PAST TWO
+THIRD, one out, third only: within 2 runs 34.9 (17 45 40) 8.8 of 43 | 3 25.0 (0 33 50) 15.3 of 8 THIN | 4 or more 0.0 (0 0 0) 0.0 of 12 THIN | close less far +34.9 (8.8) PAST TWO
