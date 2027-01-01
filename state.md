@@ -41456,3 +41456,106 @@ The architect gave no odds this round. **Mine: six of six.** (1) (ii) wins: righ
 - 🚩 **A finding that reaches past this step: the event column misses about 517 infield errors a season on low balls (it holds 885).** By kind: on the play to second 233; on the relay after the out at second is made 52; on hits (a wild throw after a hit, a bobble that gives a base) 176; other 56. Errors of 100 low balls had, event column, then with the words' errors: first 1.79, 2.67; second 1.27, 2.37; third 3.17, 4.37; short 2.40, 3.76. **Our misplay levels (695) were pinned on the event column's errors, and stay so: both sides counted alike.** What ours can make: those, the feed's (new), the relay's after the out at second. **What ours can't make: an infielder's error on a hit (176 a season; the play checker forbids it) and "other" (56).** Recorded for the errors' own step and DESIGN.md's error target (flagged for the owner before, unchanged).
 - **The session's two faults, as it told them:** part 0's MLB rows were read before `plan.md` was committed; the class "his own glove" was settled while reading MLB's rows. *Both are MLB's own counts, nothing of ours was read, and no number is fitted from them: the counts stand.*
 - **Next: step 7b2f38b (report 707b), a fresh session, builds and plays `t13`** from `tools/lib/audit/r24-07b2f38/HANDOFF.md`. Brief: `docs/overhaul/r24/07b2f38-the-feeds-error.md` with the addendum below it.
+
+### 708. Step 7b2f39: first base with first only (measuring only; no lever, no arm). **MLB's first baseman throws to second FIRST on 51.2 of 100 ground balls; ours on 70.6. The old row (74.2 for 65.2) hid half of it, because it counted MLB's "step on first, then second" (10.3 of 100, a play ours can't make) as gone to second. The two counts of his double plays differ by balls caught in the air, and there the old reader was at fault: it can't see our runner doubled off. The right count is catches out: ours 39.2 of 100 for MLB's 33.9. He does hold the runner** (Jan 1, 2027; `claude/r24-07b2f39`; nothing in `js/` or `tools/tests`; `t12b`, seasons 631 to 634, spent; no unplayed seed; `tools/lib/audit/r24-07b2f39/`, told first in `plan.md`)
+
+**Proof first.** Checksums came back before any row: levers off `7aa3cff8`, `t11` `56ff8118`, `t12b` `3cf0d972`. Balls in play a game: MLB 51.3, ours 51.2 (low ones 21.9, 21.8; fouls 0). Rows: first only, under two outs, launch under 9.5 (the readers' line), no bunts. MLB is 2024, 2025, 2026 in brackets; ours four seasons; then the error. \* past two errors. Catches out: MLB 1,706 balls, ours 1,627.
+
+#### Part 1. The two counts
+| double plays of 100 chances | MLB | ours |
+|---|---|---|
+| balls caught in the air left IN (700, `dp37.py`) | 37.5 (35 38 39) 1.2 | 36.6 (35 41 33 38) 1.7: -.9 |
+| caught balls OUT (706b's +5.3) | 33.9 (32 34 36) 1.1 | 39.2 (37 43 36 41) 1.6: **+5.3\*** |
+
+- **Both count the same man:** the first fielder to have the ball. MLB's 578 double plays by that rule are the same 578 where the words name the first baseman first. Started against ended is not the cause.
+- **The cause is the caught balls** (6.8 of 100 for MLB, 6.5 ours). MLB's are double plays 87 times of 100 (the runner is doubled off). Ours read 0 of 114, **and that 0 is the reader's, not the game's**: `caughtBall` can double a runner off, but the result keeps the code of a lineout, and the readers call only code `DP` a double play. How often ours really doubles him off was not counted.
+- **Right for his row: catches out.** 700's 33.6 to 35.2 were older arms; that part of the gap I didn't trace.
+- 🚩 **The same fault sits in `dp37.py`'s rows for the other men.** 706c's "short's double plays with first only on MLB's (54.7 for 54.0)" and second's 43.5 for 43.1 set MLB's doubled-off runners against none of ours. The catches-out rows (short, second and third +1.1 to +1.3, 706b) are the ones to lean on.
+
+#### Part 2. What he does, of 100 balls
+"Matched": ours re-weighted to MLB's mix of exit speed and feet from the bag.
+
+| | MLB | ours | matched, less MLB |
+|---|---|---|---|
+| himself at first, one out | 23.6 (23 26 22) 1.4 | 12.7 (14 12 12 13) .8 | **-11.1\*** |
+| feed to the man covering first | 5.6 (6 5 6) .6 | 8.9 (9 10 9 8) .7 | +1.4 |
+| second first, one out | 27.6 (29 26 28) 1.1 | 31.4 (32 29 34 30) 1.2 | +3.7 |
+| second first, two | 23.6 (22 25 24) 1.0 | 39.2 (37 43 36 41) 1.6 | **+17.8\*** |
+| himself, then second, two | 10.3 (9 9 12) .9 | 0 | **-10.3\*** |
+| error | 1.5 (2 1 2) .3 | 4.7 (5 3 6 4) .6 | +3.0\* |
+| nobody else out | 7.7 (9 8 7) .6 | 3.3 (3 3 3 4) .4 | -4.6\* |
+| **second first, both rows** | **51.2** (51 51 52) 1.2 | **70.6** (69 72 69 71) 1.1 | **+21.5\*** |
+| two, of second first | 46.1 (44 49 45) 1.7 | 55.5 (54 59 52 57) 1.8 | (+9.4\* unmatched) |
+
+- MLB's feeds: 62 to the pitcher, 18 to the second baseman, 15 by words that name neither.
+- The last two rows but one lean on scoring: 62 MLB plays (3.6 of 100) are "fielder's choice, nobody out", which 702b found to be errors nine times of ten. Together error and nobody out are 9.2 for 8.0.
+- 21 of MLB's double plays (1.2 of 100) name one man only. My rule put them in "second first, two"; they are more likely his own. That would make MLB's second first 50.0 and the gap larger.
+
+**By the ball** (MLB / ours):
+
+| | balls | himself, one | feed | second, one | second, two | himself then second |
+|---|---|---|---|---|---|---|
+| under 75 mph | 588, 621 | 32/11\* | 7/22\* | 32/38\* | 14/23\* | 6/0\* |
+| 75 to 90 | 630, 540 | 20/15 | 5/2\* | 30/33 | 26/42\* | 10/0\* |
+| 90 up | 488, 466 | 18/13\* | 4/0\* | 20/21 | 32/57\* | 16/0\* |
+| under 15 ft from the bag | 662, 696 | 26/14\* | 4/0\* | 17/29\* | 27/48\* | 20/0\* |
+| 15 to 30 | 745, 739 | 24/14\* | 6/7 | 37/34 | 22/38\* | 3/0\* |
+| 30 to 45 | 239, 163 | 19/4\* | 9/43\* | 26/30 | 18/17 | 8/0\* |
+| 45 up (thin) | 60, 29 | 7/0 | 7/66\* | 27/21 | 25/0\* | 10/0 |
+| under 15 ft from the line | 1,027, 1,153 | 28/14\* | 5/5 | 22/30\* | 24/42\* | 14/0\* |
+| 15 to 30 | 604, 411 | 18/11\* | 6/12\* | 38/35 | 24/35\* | 4/0\* |
+| 30 up (thin) | 75, 63 | 15/0\* | 13/51\* | 24/30 | 12/8 | 9/0\* |
+
+**Where it differs most:** under 15 ft of the bag, where MLB goes to second first 44 of 100 and ours 77. MLB steps on first there 46 of 100 times, and makes two on 20 of them. Cells of speed by feet are in `out/read2.txt`.
+
+#### Part 4. For a build (on paper, nothing played)
+**Missing: step on first, then throw to second.** In the code a play that starts at first ends there: the relay is only made when he chose another base.
+- Size: 10.3 double plays of 100 balls; about three in four of them under 15 ft of the bag. Of balls he takes himself, MLB gets the second out 30.3 of 100 times (29 26 35; 2.9): about 16, 33, 47 by speed.
+- What pins it: that share, by speed and by feet. The force is off after the step, so it must be a throw and a **tag**. A try that fails looks like a plain groundout in MLB's rows, so how often he tries can't be read here.
+
+**Only numbers:**
+- **His bar** (.45 s, spread .3). Each ball replayed at another bar, its double plays carried with it:
+
+| bar | second first (MLB 51.2) | under 75, 75 to 90, 90 up (46, 55, 52) | under 15 ft, 15 to 30, 30 to 45 (44, 60, 45) | double plays (MLB 33.9) |
+|---|---|---|---|---|
+| .45 (today) | 70.6 | 61, 75, 79 | 77, 72, 47 | 39.2 |
+| .65 | 61.6 | 47, 67, 74 | 71, 61, 32 | 36.3 |
+| .75 | 56.2 | 40, 62, 71 | 67, 55, 26 | 34.1 |
+| .85 | 50.1 | 33, 55, 67 | 61, 48, 20 | 31.5 |
+
+  About .83 s puts the level right (-19 of 100 gone, about -7 double plays). **But no one bar fits:** there, near the bag he still goes 17 too often and at 30 to 45 ft 25 too seldom; slow balls too seldom, hard ones too often. What he asks for has to depend on what he has at first, his own step on the bag.
+- **The relay after his throw.** Ours makes two on 55.5 of 100 second-first balls, MLB 46.1. With the bar moved it would be 63, since the close ones drop out. Without mending it, the bar and the new play together give about 42 double plays of 100, **worse than today's 39.2**. With all three it is MLB's sum: 51.2 x .461 + 10.3 = 33.9.
+
+**A lead, not measured:** the fed man at first after his throw is the pitcher or second baseman, never the first baseman coming back (`cover` leaves him out). Whether MLB's relay is slower for that reason isn't shown.
+
+**A build must not touch:** the bar, feed and turn of second, short and third (`bar`, `near`, `own`); the pitcher's three numbers; `pivot` for all men (the relay after HIS throw needs its own number); where he stands.
+
+#### Part 3. Where he stands
+- **Ours holds the runner.** With first only he stands at `BALL.spots.first`: 87.8 ft out at 40.6 degrees (right-handed batter), 89.3 at 41.0 (left), about 7 ft from the bag, MLB's own averages (the code's note; not fetched again). The hitter's own swing leans it a little. With first empty: 113.6 and 124.6 ft out.
+- **Where he has the ball**, feet from the bag at 10, 25, 50, 75, 90 of 100: MLB 5, 10, **19**, 26, 37 (each year's middle 19); ours 8, 12, **16**, 22, 31 (16 17 16 17). From the line: MLB -1, 3, 11, 20, 26; ours -1, 4, 11, 16, 23. Ours reaches fewer far balls.
+- **Beside it:** first has 12.4 of 100 low balls an infielder fields in MLB (12 12 13; .4) and 9.2 in ours (.2)\*. That belongs to "who has the ball".
+
+#### What cancels
+- **Ours' double plays are only +5.3 because two misses cancel:** +15.5 second first, -10.3 the play we can't make.
+- **The old "went" row, +9.1, was +19.3 less the same 10.3.** So his bar was never near right.
+- **His feeds to first** look near right matched (+1.4) but are 43 for 9 at 30 to 45 ft and 0 for 4 near the bag.
+
+#### Told and got
+**The architect's:** 1. who started against who ended, no reader's fault: **wrong on both halves.** 2. Step-on-first-first plays mostly within 15 ft: **right**, about three in four. 3. Ours doesn't hold the runner: **wrong.**
+**Mine:** 1. catches make three quarters of the gap: **right** (half seen beforehand), all of it on `t12b`. 2. Himself then second 6 to 10 of 100: **just missed**, 10.3. 3. Second first 12 or more over: **right**, 19.3. 4. Largest miss inside 30 ft: **right**. 5. Middle within 5 ft: **right**, 3. 6. The bar alone brings double plays below MLB's: **right but barely**, about 32.0 for 33.9.
+
+#### Chosen after rows were seen
+Reading `caughtBall` when our 0 of 114 looked impossible; the sum with all three parts; the remark on the 21 plays naming one man. No rule or row was changed.
+
+#### Not verified
+How often ours doubles a runner off on a catch; why MLB's relay after his throw makes fewer; the bar table moves each ball's double play in step with its chance of going, so it is paper. First and second taken was not read.
+
+**For the architect, suggested, not decided:** build the step-on-first play, his bar and his relay together; the bar or the play alone moves something away from MLB.
+
+### 708a. Ruling on 708 (first base with a man on first): **accepted. MLB's first baseman throws to second FIRST on 51.2 of 100 ground balls; ours on 70.6. The old row (74.2 for 65.2) hid half the gap by counting MLB's "step on first, then throw to second" (10.3 of 100; a play ours can't make) as gone to second. Ours takes the out at first himself 12.7 of 100 for MLB's 23.6. And a reader's fault is found in the double-play rows of every man: MLB's runners doubled off on a caught ball were counted, ours never** (the architect, Jan 1, 2027)
+- **Merged** by squash; `state.md` joined keeping both sides; marker search clean (printed under its own label); 708 present once; nothing under `js/`, `tools/tests` or the five docs. Measuring only; proof line there (51.3 for 51.2, no fouls).
+- 🚩 **The readers' fault, and what it does to 706c.** With balls caught in the air left in, MLB's count holds runners doubled off (at first base 87 of 100 catches) and ours holds none, because our game keeps a lineout's code when it doubles a runner off. **706c's "short's double plays with first only 54.7 for 54.0" and second's "43.5 for 43.1" are struck as read.** The rows to lean on are catches out: on `t12b` short, second and third +1.1 to +1.3 of 100 chances each and first +5.3 (706b). *`t12b` stays the base: its case rested on who takes the ball himself and on short's double plays rising by about 3.8, which holds on either count.* How often ours really doubles a runner off was never counted: step 7b2f41 counts it.
+- **First base, by the ball** (MLB, ours; of 100 balls he has, catches out): himself at first, one out 23.6, 12.7; second first, two outs 23.6, 39.2; himself then second, two outs 10.3, 0; second first in all 51.2, 70.6. Most of the miss is within 15 ft of his bag (second first 44 for ours' 77). His relay: two on 46.1 of 100 second-first balls, ours 55.5. **He does hold the runner** (about 7 ft off the bag), as MLB's.
+- **On paper:** a bar near .83 s (now .45) puts the level right, but no one bar fits by feet or by speed; the bar and the new play without the relay give about 42 double plays of 100, worse than today's 39.2; all three together give MLB's sum (33.9).
+- **Told and got (mine):** 1 wrong (the counts differ by caught balls, and a reader was at fault). 2 right (about three in four within 15 ft). 3 wrong (ours does hold the runner). **One of three.**
+- **Ruled.** (1) **First base's build is step 7b2f40 (report 709), after 707b lands:** the missing play (step on first, then a throw to second and a tag), his choice among the three plays, the relay after his throw. Brief `docs/overhaul/r24/07b2f40-first-base-plays.md`. *A fielding play MLB makes and ours can't: Claude's default within "match MLB for rules and realism" (the owner, Dec 29).* (2) **Beside the build now, measuring only, step 7b2f41 (report 710): runners doubled off on a caught ball, by man, and every double-play row counted the same way on both sides.** Brief `docs/overhaul/r24/07b2f41-doubled-off.md`. (3) Then who has the ball; the relay and the flip near the bag; the pass rule; seeds 687 to 690.
