@@ -1,0 +1,263 @@
+front first <75 all                MLB 68.1 (68 67 68) e0.7 | t16f 97.5 e0.2 +39.5 | k50 90.2 e0.4 +27.6 | k75 83.8 e0.7 +16.0 | k150 58.8 e0.6 -10.1
+front first 75-95 all              MLB 38.3 (38 38 39) e0.6 | t16f 83.4 e0.6 +51.1 | k50 65.8 e0.6 +32.8 | k75 58.6 e0.6 +22.8 | k150 36.5 e0.5 -2.4
+front first 95+ all                MLB 22.4 (24 22 22) e0.8 | t16f 62.2 e0.7 +37.3 | k50 45.9 e0.8 +21.4 | k75 40.9 e1.2 +13.0 | k150 27.7 e0.7 +5.2
+front first all all                MLB 43.6 (44 43 44) e0.4 | t16f 83.7 e0.5 +61.5 | k50 69.6 e0.3 +48.7 | k75 63.0 e0.3 +35.8 | k150 42.0 e0.3 -2.9
+front second <75 all               MLB 75.0 (76 75 74) e0.7 | t16f 98.2 e0.2 +34.4 | k50 96.3 e0.2 +30.5 | k75 94.1 e0.3 +26.4 | k150 68.0 e0.6 -7.8
+front second 75-95 all             MLB 46.5 (46 46 48) e0.6 | t16f 91.4 e0.2 +71.2 | k50 80.6 e0.3 +51.5 | k75 72.8 e0.5 +33.6 | k150 41.4 e0.5 -6.7
+front second 95+ all               MLB 28.3 (28 28 28) e0.5 | t16f 75.3 e0.4 +69.0 | k50 53.0 e0.8 +25.7 | k75 46.0 e0.4 +26.9 | k150 25.2 e0.5 -4.4
+front second all all               MLB 44.9 (45 44 45) e0.4 | t16f 86.2 e0.2 +97.7 | k50 72.2 e0.4 +50.8 | k75 65.5 e0.3 +44.1 | k150 39.0 e0.4 -11.0
+front third <75 all                MLB 78.8 (80 79 78) e0.5 | t16f 98.7 e0.1 +35.9 | k50 93.3 e0.2 +24.4 | k75 88.8 e0.6 +12.6 | k150 62.1 e0.5 -23.4
+front third 75-95 all              MLB 48.9 (49 50 47) e0.7 | t16f 88.2 e0.3 +49.5 | k50 72.0 e0.4 +27.7 | k75 65.5 e0.4 +19.8 | k150 41.2 e0.5 -8.6
+front third 95+ all                MLB 32.2 (31 35 30) e1.4 | t16f 67.4 e0.6 +23.9 | k50 50.0 e0.6 +11.9 | k75 44.8 e0.8 +8.0 | k150 30.3 e0.7 -1.2
+front third all all                MLB 54.1 (54 55 53) e0.4 | t16f 87.7 e0.2 +78.9 | k50 74.9 e0.2 +45.7 | k75 69.4 e0.3 +33.0 | k150 46.0 e0.4 -14.4
+front short <75 all                MLB 85.5 (86 84 86) e0.7 | t16f 99.0 e0.2 +18.5 | k50 97.5 e0.3 +15.8 | k75 94.7 e0.3 +12.0 | k150 62.4 e0.7 -23.5
+front short 75-95 all              MLB 55.8 (57 55 55) e0.9 | t16f 92.6 e0.2 +41.6 | k50 79.8 e0.3 +26.5 | k75 70.3 e0.3 +15.8 | k150 36.6 e0.7 -17.3
+front short 95+ all                MLB 35.6 (37 37 32) e1.6 | t16f 73.3 e0.3 +23.4 | k50 49.1 e0.5 +8.1 | k75 41.5 e0.4 +3.6 | k150 23.1 e0.4 -7.7
+front short all all                MLB 53.2 (55 53 52) e1.0 | t16f 86.1 e0.2 +33.8 | k50 70.7 e0.2 +17.8 | k75 62.9 e0.2 +9.9 | k150 35.1 e0.2 -18.4
+front first <75 nobody             MLB 73.1 (72 72 75) e1.2 | t16f 98.5 e0.2 +20.7 | k50 93.4 e0.4 +16.0 | k75 87.2 e0.8 +9.9 | k150 60.1 e0.8 -9.1
+front first 75-95 nobody           MLB 40.6 (39 40 42) e0.9 | t16f 86.8 e0.4 +45.6 | k50 69.1 e0.9 +22.1 | k75 61.9 e0.8 +17.7 | k150 38.6 e0.8 -1.7
+front first 95+ nobody             MLB 24.0 (27 24 22) e1.5 | t16f 66.2 e0.9 +24.4 | k50 48.9 e0.9 +14.1 | k75 44.0 e1.1 +11.0 | k150 29.1 e0.8 +3.0
+front first all nobody             MLB 45.6 (46 45 46) e0.6 | t16f 86.1 e0.4 +56.5 | k50 72.4 e0.6 +33.7 | k75 65.7 e0.4 +28.9 | k150 43.3 e0.5 -2.9
+front second <75 nobody            MLB 73.1 (74 70 75) e1.3 | t16f 98.5 e0.2 +19.0 | k50 96.5 e0.6 +16.1 | k75 94.2 e0.4 +15.2 | k150 57.9 e0.9 -9.5
+front second 75-95 nobody          MLB 41.5 (41 41 42) e0.7 | t16f 90.4 e0.3 +64.8 | k50 76.7 e0.4 +43.3 | k75 66.8 e0.6 +27.8 | k150 30.4 e0.5 -13.1
+front second 95+ nobody            MLB 25.5 (26 26 24) e0.8 | t16f 71.3 e0.6 +47.0 | k50 44.3 e0.7 +18.0 | k75 36.3 e0.5 +11.7 | k150 18.6 e0.4 -7.8
+front second all nobody            MLB 40.7 (41 40 41) e0.5 | t16f 83.8 e0.2 +83.7 | k50 66.3 e0.4 +43.6 | k75 58.2 e0.3 +31.2 | k150 29.3 e0.4 -19.3
+front third <75 nobody             MLB 79.8 (82 79 79) e0.9 | t16f 98.8 e0.1 +20.1 | k50 94.1 e0.4 +14.2 | k75 89.4 e0.8 +8.0 | k150 62.6 e0.6 -15.5
+front third 75-95 nobody           MLB 49.0 (50 49 48) e0.7 | t16f 89.5 e0.4 +50.4 | k50 74.0 e0.6 +27.1 | k75 67.9 e0.5 +21.6 | k150 43.1 e0.6 -6.6
+front third 95+ nobody             MLB 32.5 (32 36 30) e1.8 | t16f 69.8 e0.7 +19.5 | k50 51.4 e0.8 +9.8 | k75 46.2 e0.8 +7.1 | k150 31.1 e0.7 -0.7
+front third all nobody             MLB 54.5 (55 55 53) e0.5 | t16f 88.6 e0.2 +58.3 | k50 76.1 e0.4 +33.3 | k75 70.8 e0.3 +25.8 | k150 47.1 e0.4 -11.4
+front short <75 nobody             MLB 84.8 (85 84 85) e0.7 | t16f 99.2 e0.2 +18.8 | k50 97.0 e0.3 +15.1 | k75 93.6 e0.4 +10.3 | k150 54.0 e0.9 -27.2
+front short 75-95 nobody           MLB 54.0 (57 53 52) e1.5 | t16f 91.5 e0.3 +24.9 | k50 75.0 e0.4 +13.7 | k75 63.6 e0.4 +6.2 | k150 27.4 e0.8 -15.6
+front short 95+ nobody             MLB 33.9 (36 35 31) e1.6 | t16f 68.8 e0.5 +21.1 | k50 42.0 e0.6 +4.7 | k75 34.2 e0.6 +0.2 | k150 17.3 e0.6 -9.8
+front short all nobody             MLB 51.2 (53 51 49) e1.3 | t16f 83.7 e0.2 +25.0 | k50 65.3 e0.3 +10.8 | k75 56.5 e0.3 +4.0 | k150 27.1 e0.3 -18.5
+front first <75 first<2            MLB 50.1 (50 49 52) e2.3 | t16f 91.2 e1.3 +15.7 | k50 74.5 e2.6 +7.0 | k75 66.9 e3.6 +3.9 | k150 44.3 e2.0 -1.9
+front first 75-95 first<2          MLB 26.1 (29 29 21) e2.8 | t16f 63.0 e2.5 +9.8 | k50 42.6 e2.8 +4.2 | k75 38.8 e1.8 +3.8 | k150 25.3 e1.5 -0.3
+front first 95+ first<2            MLB 13.5 (13 12 15) e2.4 | t16f 42.1 e3.2 +7.2 | k50 27.8 e2.5 +4.1 | k75 26.1 e3.0 +3.3 | k150 19.3 e2.2 +1.8
+front first all first<2            MLB 32.1 (33 33 31) e1.3 | t16f 69.8 e1.8 +16.7 | k50 52.1 e1.8 +9.0 | k75 47.7 e2.2 +6.1 | k150 31.1 e1.1 -0.6
+front second <75 first<2           MLB 85.2 (85 87 84) e1.5 | t16f 97.3 e0.5 +7.7 | k50 94.5 e0.8 +5.6 | k75 92.4 e0.9 +4.2 | k150 73.0 e1.4 -5.9
+front second 75-95 first<2         MLB 64.8 (65 64 65) e1.5 | t16f 91.7 e0.6 +17.3 | k50 83.1 e0.8 +11.1 | k75 77.6 e0.9 +7.6 | k150 50.5 e1.0 -8.1
+front second 95+ first<2           MLB 42.1 (43 36 47) e3.2 | t16f 79.3 e1.0 +11.2 | k50 60.1 e1.1 +5.4 | k75 54.9 e1.2 +3.8 | k150 30.4 e1.2 -3.5
+front second all first<2           MLB 60.7 (62 58 62) e1.2 | t16f 88.4 e0.5 +21.1 | k50 76.5 e0.6 +11.5 | k75 72.1 e0.6 +8.3 | k150 47.2 e0.7 -9.7
+front third <75 first<2            MLB 75.6 (74 78 75) e1.6 | t16f 98.1 e0.4 +14.0 | k50 92.9 e0.7 +10.1 | k75 88.7 e0.9 +7.3 | k150 63.5 e1.9 -4.9
+front third 75-95 first<2          MLB 48.1 (50 50 44) e1.9 | t16f 86.9 e0.8 +18.7 | k50 71.3 e1.1 +10.6 | k75 63.9 e1.1 +7.2 | k150 38.3 e1.1 -4.4
+front third 95+ first<2            MLB 31.3 (23 38 32) e4.3 | t16f 64.6 e1.7 +7.1 | k50 50.7 e1.9 +4.1 | k75 45.5 e2.2 +2.9 | k150 27.8 e1.7 -0.8
+front third all first<2            MLB 52.5 (52 54 52) e1.1 | t16f 86.3 e0.6 +27.0 | k50 74.7 e0.7 +17.2 | k75 68.5 e0.7 +12.2 | k150 44.7 e0.8 -5.9
+front short <75 first<2            MLB 88.5 (87 88 90) e1.4 | t16f 98.6 e0.4 +6.9 | k50 97.9 e0.5 +6.2 | k75 95.8 e1.1 +4.0 | k150 69.2 e1.6 -8.9
+front short 75-95 first<2          MLB 59.0 (60 58 59) e1.6 | t16f 93.5 e0.5 +20.0 | k50 84.3 e0.7 +14.1 | k75 76.5 e0.8 +9.5 | k150 45.0 e1.2 -6.8
+front short 95+ first<2            MLB 40.0 (44 39 37) e2.0 | t16f 77.8 e1.0 +17.1 | k50 57.5 e2.1 +6.1 | k75 51.3 e1.2 +4.8 | k150 29.8 e1.0 -4.5
+front short all first<2            MLB 57.1 (59 56 57) e1.0 | t16f 88.4 e0.4 +27.6 | k50 76.2 e1.0 +13.0 | k75 69.7 e0.6 +10.4 | k150 42.6 e0.7 -11.7
+== feet in (+ toward home; squares), feet to the ball on the squares, ours true feet: 10 25 50 75 90
+MLB first <75 all: all 0 15 15 21 34 | front 15 15 21 30 34 | in -0 0 11 21 32
+t16f first <75 all: all 15 21 30 34 42 | front 15 21 30 34 42 | in 10 13 21 30 33 | true all 15 20 25 31 38, front 16 20 25 31 38
+k50 first <75 all: all 15 15 21 30 34 | front 15 15 21 30 34 | in 4 10 13 21 29 | true all 10 14 19 26 32, front 11 15 20 26 32
+k75 first <75 all: all 0 15 15 30 34 | front 15 15 15 30 34 | in 0 8 12 19 22 | true all 8 12 17 23 31, front 10 13 18 24 31
+k150 first <75 all: all 0 15 15 21 34 | front 15 15 15 21 34 | in -2 0 8 12 15 | true all 5 8 13 20 28, front 6 10 15 21 29
+MLB first 75-95 all: all 0 0 15 15 21 | front 15 15 15 21 30 | in -9 0 0 11 13
+t16f first 75-95 all: all 0 15 15 21 30 | front 15 15 15 21 30 | in 0 9 12 21 21 | true all 9 12 15 19 23, front 10 13 16 20 23
+k50 first 75-95 all: all 0 0 15 15 21 | front 15 15 15 15 21 | in 0 0 9 12 19 | true all 6 8 11 15 19, front 7 9 12 16 20
+k75 first 75-95 all: all 0 0 15 15 21 | front 15 15 15 15 21 | in 0 0 9 12 13 | true all 5 7 10 14 18, front 6 8 11 15 19
+k150 first 75-95 all: all 0 0 15 15 21 | front 15 15 15 15 15 | in -4 0 0 9 12 | true all 3 4 8 12 16, front 4 6 10 14 18
+MLB first 95+ all: all 0 0 0 15 21 | front 15 15 15 15 15 | in -10 0 0 4 12
+t16f first 95+ all: all 0 0 15 15 21 | front 15 15 15 15 21 | in 0 -0 9 12 20 | true all 6 8 10 13 15, front 7 8 11 13 16
+k50 first 95+ all: all 0 0 15 15 21 | front 15 15 15 15 15 | in -2 0 -0 10 12 | true all 4 5 7 10 13, front 5 6 8 11 14
+k75 first 95+ all: all 0 0 15 15 21 | front 15 15 15 15 15 | in -2 0 -0 10 12 | true all 3 5 7 10 13, front 4 5 8 11 13
+k150 first 95+ all: all 0 0 0 15 21 | front 15 15 15 15 15 | in -8 0 -0 7 11 | true all 3 4 6 9 12, front 3 4 7 10 13
+MLB second <75 all: all 15 15 21 34 34 | front 15 15 21 34 42 | in -2 5 13 20 32
+t16f second <75 all: all 21 30 34 34 45 | front 21 30 34 34 45 | in 14 21 28 33 40 | true all 24 28 32 37 41, front 24 28 32 37 41
+k50 second <75 all: all 15 21 30 34 34 | front 15 21 30 34 34 | in 10 14 19 28 31 | true all 18 22 26 31 36, front 18 22 26 31 35
+k75 second <75 all: all 15 15 21 34 34 | front 15 15 21 34 34 | in 6 12 15 20 30 | true all 15 19 23 28 34, front 16 19 23 28 33
+k150 second <75 all: all 0 15 15 30 34 | front 15 15 21 30 34 | in -0 1 9 14 16 | true all 8 12 17 24 32, front 10 13 18 25 31
+MLB second 75-95 all: all 0 15 15 21 30 | front 15 15 21 30 34 | in -8 -1 1 12 19
+t16f second 75-95 all: all 15 15 21 34 34 | front 15 15 21 34 34 | in 5 13 16 26 30 | true all 16 19 24 28 33, front 16 20 24 28 32
+k50 second 75-95 all: all 15 15 21 21 34 | front 15 15 21 21 34 | in 0 5 13 15 20 | true all 11 14 19 24 28, front 12 15 19 24 28
+k75 second 75-95 all: all 0 15 15 21 34 | front 15 15 21 21 34 | in 0 3 10 15 18 | true all 9 12 17 23 28, front 10 14 18 23 27
+k150 second 75-95 all: all 0 15 15 21 30 | front 15 15 15 21 30 | in -5 0 1 8 14 | true all 5 8 14 21 27, front 7 11 15 21 26
+MLB second 95+ all: all 0 0 15 15 21 | front 15 15 15 21 21 | in -9 -3 0 4 13
+t16f second 95+ all: all 15 15 15 21 30 | front 15 15 15 21 30 | in -1 3 14 15 19 | true all 10 13 16 21 25, front 11 14 17 21 25
+k50 second 95+ all: all 0 15 15 21 21 | front 15 15 15 21 21 | in -3 0 5 14 15 | true all 6 9 13 17 22, front 8 10 14 18 22
+k75 second 95+ all: all 0 0 15 21 21 | front 15 15 15 21 21 | in -5 0 1 12 15 | true all 5 8 12 17 22, front 7 10 13 18 22
+k150 second 95+ all: all 0 0 15 15 21 | front 15 15 15 21 21 | in -5 -1 -0 3 9 | true all 3 5 10 16 21, front 5 8 12 16 21
+MLB third <75 all: all 0 15 21 34 45 | front 15 15 30 34 47 | in 0 7 14 30 42
+t16f third <75 all: all 15 21 30 34 42 | front 15 21 30 34 42 | in 12 19 21 31 40 | true all 18 22 26 33 39, front 18 22 26 33 39
+k50 third <75 all: all 15 15 21 30 34 | front 15 15 21 30 34 | in 8 10 17 21 31 | true all 12 16 20 27 34, front 13 16 21 27 34
+k75 third <75 all: all 15 15 21 30 34 | front 15 15 21 30 34 | in 2 9 12 21 27 | true all 10 13 18 25 32, front 11 14 19 25 32
+k150 third <75 all: all 0 15 15 21 34 | front 15 15 15 21 34 | in -2 0 8 12 17 | true all 5 8 14 20 28, front 7 10 16 22 29
+MLB third 75-95 all: all 0 0 15 21 30 | front 15 15 15 21 34 | in -4 0 4 12 21
+t16f third 75-95 all: all 15 15 15 21 30 | front 15 15 15 21 30 | in 0 10 13 21 24 | true all 11 13 17 21 25, front 12 14 17 21 25
+k50 third 75-95 all: all 0 15 15 15 21 | front 15 15 15 21 21 | in 0 0 10 12 21 | true all 7 9 12 16 20, front 8 10 13 17 21
+k75 third 75-95 all: all 0 0 15 15 21 | front 15 15 15 15 21 | in 0 0 9 12 14 | true all 5 8 11 15 19, front 6 9 13 16 20
+k150 third 75-95 all: all 0 0 15 15 21 | front 15 15 15 15 21 | in -4 -0 0 9 12 | true all 4 5 9 14 17, front 4 7 11 15 19
+MLB third 95+ all: all 0 0 15 15 21 | front 15 15 15 15 21 | in -7 0 0 9 12
+t16f third 95+ all: all 0 15 15 15 21 | front 15 15 15 21 21 | in 0 0 10 13 21 | true all 7 9 11 14 17, front 8 9 12 15 18
+k50 third 95+ all: all 0 0 15 15 21 | front 15 15 15 15 21 | in -2 0 4 10 13 | true all 4 6 8 11 14, front 5 7 9 12 15
+k75 third 95+ all: all 0 0 15 15 21 | front 15 15 15 15 21 | in -2 -0 0 10 12 | true all 4 5 8 11 14, front 5 6 9 12 15
+k150 third 95+ all: all 0 0 15 15 21 | front 15 15 15 15 21 | in -7 -0 0 7 10 | true all 3 4 7 10 13, front 4 5 8 11 14
+MLB short <75 all: all 15 15 21 34 34 | front 15 15 21 34 34 | in 0 9 15 24 33
+t16f short <75 all: all 21 30 34 34 42 | front 21 30 34 34 42 | in 14 19 28 33 38 | true all 24 28 32 36 40, front 24 28 32 36 40
+k50 short <75 all: all 15 15 21 34 34 | front 15 15 21 34 34 | in 9 14 18 24 31 | true all 17 21 25 30 34, front 18 21 25 29 34
+k75 short <75 all: all 15 15 21 30 34 | front 15 15 21 30 34 | in 5 10 14 19 28 | true all 14 18 22 27 32, front 15 18 22 27 32
+k150 short <75 all: all 0 15 15 21 30 | front 15 15 15 21 30 | in -5 0 5 12 15 | true all 7 11 15 22 29, front 10 13 18 23 29
+MLB short 75-95 all: all 0 15 15 21 34 | front 15 15 21 24 34 | in -5 0 5 14 20
+t16f short 75-95 all: all 15 15 21 30 34 | front 15 15 21 30 34 | in 5 10 15 21 30 | true all 16 19 24 28 32, front 16 20 24 28 31
+k50 short 75-95 all: all 15 15 15 21 30 | front 15 15 21 21 30 | in 0 5 10 15 19 | true all 11 14 18 23 27, front 12 15 19 23 27
+k75 short 75-95 all: all 0 15 15 21 30 | front 15 15 21 21 30 | in 0 0 9 14 16 | true all 9 12 17 22 26, front 11 14 18 22 26
+k150 short 75-95 all: all 0 0 15 21 30 | front 15 15 15 21 30 | in -5 -1 -0 5 11 | true all 4 8 13 20 25, front 7 11 15 20 25
+MLB short 95+ all: all 0 0 15 15 21 | front 15 15 15 21 30 | in -8 -1 0 6 14
+t16f short 95+ all: all 0 15 15 21 30 | front 15 15 15 21 30 | in -3 1 12 15 19 | true all 11 13 16 20 24, front 11 14 17 21 24
+k50 short 95+ all: all 0 0 15 21 21 | front 15 15 15 21 21 | in -5 0 2 10 15 | true all 6 9 13 17 22, front 8 11 14 18 22
+k75 short 95+ all: all 0 0 15 15 21 | front 15 15 15 21 21 | in -5 0 -0 6 14 | true all 5 8 12 16 21, front 7 10 14 17 22
+k150 short 95+ all: all 0 0 15 15 21 | front 15 15 15 21 21 | in -5 -5 0 1 6 | true all 3 5 10 16 21, front 5 8 12 16 20
+MLB first <75 nobody: all 0 15 15 30 34 | front 15 15 21 34 34 | in 0 4 12 21 33
+t16f first <75 nobody: all 15 21 30 34 42 | front 15 21 30 34 42 | in 10 19 21 31 38 | true all 18 22 26 32 39, front 18 22 26 32 39
+k50 first <75 nobody: all 15 15 21 30 34 | front 15 15 21 30 34 | in 7 10 17 21 31 | true all 13 16 21 27 34, front 13 17 21 28 34
+k75 first <75 nobody: all 15 15 21 30 34 | front 15 15 21 30 34 | in 0 9 12 21 26 | true all 10 14 18 25 32, front 11 15 19 26 33
+k150 first <75 nobody: all 0 15 15 21 34 | front 15 15 15 21 34 | in -2 -0 8 12 17 | true all 5 9 14 21 29, front 7 11 16 22 30
+MLB first 75-95 nobody: all 0 0 15 15 21 | front 15 15 15 21 30 | in -8 0 0 12 19
+t16f first 75-95 nobody: all 15 15 15 21 30 | front 15 15 15 21 30 | in 0 10 12 21 24 | true all 11 13 16 20 24, front 11 14 17 21 24
+k50 first 75-95 nobody: all 0 15 15 15 21 | front 15 15 15 15 21 | in -0 0 10 12 20 | true all 7 9 12 16 19, front 8 10 13 17 20
+k75 first 75-95 nobody: all 0 0 15 15 21 | front 15 15 15 15 21 | in 0 -0 9 12 13 | true all 6 8 11 15 19, front 6 9 12 16 19
+k150 first 75-95 nobody: all 0 0 15 15 21 | front 15 15 15 15 15 | in -4 -0 0 9 12 | true all 4 5 9 13 17, front 4 7 10 14 19
+MLB first 95+ nobody: all 0 0 0 15 15 | front 15 15 15 15 15 | in -10 0 0 4 12
+t16f first 95+ nobody: all 0 15 15 15 21 | front 15 15 15 15 21 | in 0 0 9 12 20 | true all 7 8 11 13 16, front 7 9 11 14 16
+k50 first 95+ nobody: all 0 0 15 15 21 | front 15 15 15 15 15 | in -0 -0 4 10 12 | true all 4 6 8 11 14, front 5 7 9 12 14
+k75 first 95+ nobody: all 0 0 15 15 21 | front 15 15 15 15 15 | in -2 -0 0 10 12 | true all 4 5 8 11 13, front 4 6 8 11 14
+k150 first 95+ nobody: all 0 0 15 15 21 | front 15 15 15 15 15 | in -9 0 -0 7 12 | true all 3 4 7 10 13, front 3 4 8 11 14
+MLB second <75 nobody: all 15 15 21 34 34 | front 15 15 21 34 42 | in -3 1 13 20 32
+t16f second <75 nobody: all 21 30 34 34 42 | front 21 30 34 34 42 | in 14 19 28 33 38 | true all 25 29 33 37 41, front 25 29 33 37 41
+k50 second <75 nobody: all 15 21 21 34 34 | front 15 21 21 34 34 | in 9 14 16 26 31 | true all 18 22 26 31 36, front 18 22 26 31 35
+k75 second <75 nobody: all 15 15 21 30 34 | front 15 15 21 30 34 | in 5 12 15 19 29 | true all 16 19 24 28 33, front 16 20 24 28 33
+k150 second <75 nobody: all 0 15 15 21 34 | front 15 15 21 30 34 | in -3 0 5 13 15 | true all 8 12 17 24 31, front 11 14 19 25 30
+MLB second 75-95 nobody: all 0 15 15 21 30 | front 15 15 21 30 34 | in -9 -3 0 10 19
+t16f second 75-95 nobody: all 15 15 21 30 34 | front 15 15 21 30 34 | in 5 12 15 21 30 | true all 16 20 24 29 33, front 17 20 24 29 33
+k50 second 75-95 nobody: all 15 15 21 21 34 | front 15 15 21 21 34 | in 0 5 12 15 19 | true all 11 15 19 24 29, front 13 16 20 24 28
+k75 second 75-95 nobody: all 0 15 15 21 30 | front 15 15 21 21 30 | in -1 -0 9 14 16 | true all 9 13 17 23 28, front 12 15 18 23 28
+k150 second 75-95 nobody: all 0 0 15 21 30 | front 15 15 15 21 30 | in -5 -1 0 5 10 | true all 5 8 14 21 27, front 8 11 16 21 27
+MLB second 95+ nobody: all 0 0 15 15 21 | front 15 15 15 21 21 | in -10 -5 0 3 10
+t16f second 95+ nobody: all 0 15 15 21 30 | front 15 15 15 21 30 | in -1 1 13 15 19 | true all 11 13 17 21 25, front 12 14 18 22 26
+k50 second 95+ nobody: all 0 0 15 21 21 | front 15 15 15 21 21 | in -5 -0 1 10 15 | true all 7 9 13 18 23, front 9 12 15 19 23
+k75 second 95+ nobody: all 0 0 15 15 21 | front 15 15 15 21 21 | in -5 0 -0 6 14 | true all 5 8 12 17 22, front 8 11 14 18 23
+k150 second 95+ nobody: all 0 0 15 15 21 | front 15 15 15 15 30 | in -6 -1 -0 1 6 | true all 3 5 10 16 21, front 5 8 12 17 22
+MLB third <75 nobody: all 15 15 21 34 47 | front 15 15 30 34 47 | in 0 8 17 31 42
+t16f third <75 nobody: all 15 21 30 34 42 | front 15 21 30 34 42 | in 12 19 24 33 40 | true all 19 22 27 34 40, front 19 23 27 34 40
+k50 third <75 nobody: all 15 15 21 30 34 | front 15 15 21 30 34 | in 8 10 18 21 33 | true all 13 16 21 28 35, front 13 17 21 28 35
+k75 third <75 nobody: all 15 15 21 30 34 | front 15 15 21 30 34 | in 4 9 13 21 29 | true all 10 14 19 25 33, front 11 15 20 26 33
+k150 third <75 nobody: all 0 15 15 21 34 | front 15 15 15 30 34 | in -2 0 9 12 17 | true all 5 9 14 21 29, front 7 11 16 22 30
+MLB third 75-95 nobody: all 0 0 15 21 30 | front 15 15 15 21 34 | in -4 0 4 12 21
+t16f third 75-95 nobody: all 15 15 15 21 30 | front 15 15 21 21 30 | in 4 10 13 21 24 | true all 11 14 17 21 25, front 12 14 18 22 26
+k50 third 75-95 nobody: all 0 15 15 21 21 | front 15 15 15 21 30 | in 0 4 10 12 21 | true all 7 9 13 16 20, front 8 11 14 17 21
+k75 third 75-95 nobody: all 0 15 15 15 21 | front 15 15 15 15 21 | in 0 0 9 12 17 | true all 6 8 12 16 20, front 7 9 13 17 21
+k150 third 75-95 nobody: all 0 0 15 15 21 | front 15 15 15 15 21 | in -4 -0 0 9 12 | true all 4 5 9 14 18, front 4 7 11 15 19
+MLB third 95+ nobody: all 0 0 15 15 21 | front 15 15 15 15 21 | in -8 0 0 9 12
+t16f third 95+ nobody: all 0 15 15 15 21 | front 15 15 15 21 21 | in 0 0 10 13 21 | true all 7 9 12 14 18, front 8 10 12 15 19
+k50 third 95+ nobody: all 0 0 15 15 21 | front 15 15 15 15 21 | in -2 0 5 10 12 | true all 5 6 9 12 15, front 5 7 10 13 16
+k75 third 95+ nobody: all 0 0 15 15 21 | front 15 15 15 15 21 | in -2 0 -0 10 12 | true all 4 5 8 11 14, front 5 6 9 12 15
+k150 third 95+ nobody: all 0 0 15 15 21 | front 15 15 15 15 21 | in -7 -0 0 7 10 | true all 3 4 7 10 14, front 4 5 9 12 15
+MLB short <75 nobody: all 15 15 21 34 34 | front 15 15 21 34 42 | in 0 6 14 24 33
+t16f short <75 nobody: all 21 21 34 34 42 | front 21 21 34 34 42 | in 14 19 28 33 37 | true all 25 28 32 36 40, front 25 28 32 36 40
+k50 short <75 nobody: all 15 15 21 30 34 | front 15 15 21 30 34 | in 9 14 16 24 31 | true all 18 21 26 30 35, front 18 22 26 30 35
+k75 short <75 nobody: all 15 15 21 30 34 | front 15 15 21 30 34 | in 5 9 14 19 26 | true all 15 18 23 28 33, front 16 19 23 28 33
+k150 short <75 nobody: all 0 15 15 21 30 | front 15 15 15 30 30 | in -5 0 5 9 15 | true all 8 11 16 23 30, front 11 14 18 24 30
+MLB short 75-95 nobody: all 0 15 15 21 34 | front 15 15 21 30 34 | in -5 0 5 14 20
+t16f short 75-95 nobody: all 15 15 21 30 34 | front 15 15 21 30 34 | in 5 10 14 19 29 | true all 16 20 24 28 32, front 17 20 24 28 32
+k50 short 75-95 nobody: all 0 15 15 21 30 | front 15 15 21 21 30 | in 0 5 10 14 19 | true all 11 15 19 23 28, front 14 16 20 24 28
+k75 short 75-95 nobody: all 0 15 15 21 30 | front 15 15 21 21 30 | in -5 -0 5 14 15 | true all 9 12 17 22 27, front 12 15 18 23 27
+k150 short 75-95 nobody: all 0 0 15 15 30 | front 15 15 15 21 30 | in -5 -5 0 5 9 | true all 4 8 13 20 26, front 7 11 15 21 26
+MLB short 95+ nobody: all 0 0 15 15 21 | front 15 15 15 21 30 | in -10 -1 0 6 14
+t16f short 95+ nobody: all 0 15 15 21 30 | front 15 15 15 21 30 | in -5 0 10 15 19 | true all 11 13 17 21 25, front 12 15 18 22 25
+k50 short 95+ nobody: all 0 0 15 15 21 | front 15 15 15 21 21 | in -5 0 0 6 15 | true all 7 9 13 17 22, front 9 12 15 19 23
+k75 short 95+ nobody: all 0 0 15 15 21 | front 15 15 15 21 21 | in -5 -0 0 5 13 | true all 5 8 12 17 22, front 8 11 14 18 22
+k150 short 95+ nobody: all 0 0 15 15 21 | front 15 15 15 15 21 | in -9 -5 0 0 5 | true all 4 5 10 16 21, front 4 8 11 15 19
+MLB first <75 first<2: all 0 15 15 21 21 | front 15 15 15 21 30 | in -0 -0 4 11 20
+t16f first <75 first<2: all 15 15 21 30 34 | front 15 15 21 30 34 | in 9 11 12 21 30 | true all 10 12 17 24 31, front 10 13 17 25 31
+k50 first <75 first<2: all 0 15 15 21 34 | front 15 15 15 21 32 | in 0 0 11 12 21 | true all 6 8 12 18 27, front 7 9 13 20 27
+k75 first <75 first<2: all 0 15 15 21 34 | front 15 15 15 21 34 | in -0 0 10 11 19 | true all 5 7 11 17 27, front 6 8 13 20 28
+k150 first <75 first<2: all 0 0 15 21 21 | front 15 15 15 15 34 | in -0 0 -0 10 12 | true all 4 5 9 14 22, front 4 6 11 17 26
+MLB first 75-95 first<2: all 0 0 15 21 21 | front 15 15 15 15 15 | in -11 -0 0 9 11
+t16f first 75-95 first<2: all 0 0 15 15 21 | front 15 15 15 15 21 | in -0 0 11 12 12 | true all 5 7 9 11 14, front 6 8 10 11 14
+k50 first 75-95 first<2: all 0 0 15 15 21 | front 15 15 15 15 15 | in -0 0 0 11 12 | true all 4 5 6 9 12, front 4 5 7 9 13
+k75 first 75-95 first<2: all 0 0 15 15 21 | front 15 15 15 15 15 | in -0 0 0 11 12 | true all 3 4 6 8 12, front 4 5 6 10 13
+k150 first 75-95 first<2: all 0 0 0 15 21 | front 15 15 15 15 15 | in -0 0 -0 9 12 | true all 3 4 5 7 11, front 3 4 5 7 13
+MLB first 95+ first<2: all 0 0 0 15 21 | front 15 15 15 15 15 | in -11 -0 0 0 9
+t16f first 95+ first<2: all 0 0 15 15 15 | front 15 15 15 15 15 | in -0 -0 0 11 12 | true all 4 5 6 8 9, front 4 5 6 8 9
+k50 first 95+ first<2: all 0 0 0 15 15 | front 15 15 15 15 15 | in -0 0 -0 9 12 | true all 3 4 5 6 9, front 4 4 5 7 9
+k75 first 95+ first<2: all 0 0 0 15 15 | front 15 15 15 15 15 | in -9 0 -0 9 12 | true all 3 4 5 6 8, front 3 4 5 7 10
+k150 first 95+ first<2: all 0 0 0 15 15 | front 15 15 15 15 15 | in -9 0 0 0 12 | true all 2 3 4 6 8, front 2 3 4 7 8
+MLB second <75 first<2: all 15 15 21 34 35 | front 15 15 21 34 37 | in 0 9 14 24 30
+t16f second <75 first<2: all 21 30 34 42 47 | front 21 30 34 42 47 | in 14 24 28 33 42 | true all 24 28 33 37 43, front 24 28 33 37 43
+k50 second <75 first<2: all 15 21 30 34 42 | front 15 21 30 34 42 | in 9 14 20 28 32 | true all 18 22 27 33 39, front 18 22 27 32 38
+k75 second <75 first<2: all 15 21 21 34 42 | front 15 21 21 34 34 | in 5 12 15 24 30 | true all 15 19 25 30 37, front 16 19 24 29 35
+k150 second <75 first<2: all 15 15 21 30 34 | front 15 15 21 30 34 | in 0 5 10 14 16 | true all 9 13 19 27 37, front 10 14 20 26 36
+MLB second 75-95 first<2: all 0 15 15 21 34 | front 15 15 21 21 34 | in -5 0 9 14 19
+t16f second 75-95 first<2: all 15 21 21 34 34 | front 15 21 21 34 34 | in 5 13 16 27 31 | true all 16 19 24 29 33, front 16 19 24 28 33
+k50 second 75-95 first<2: all 15 15 21 30 34 | front 15 15 21 21 34 | in 0 8 14 16 21 | true all 11 14 19 24 29, front 11 15 19 24 28
+k75 second 75-95 first<2: all 15 15 21 21 34 | front 15 15 21 21 34 | in 0 5 12 15 19 | true all 9 13 18 23 29, front 10 13 18 23 28
+k150 second 75-95 first<2: all 0 15 15 21 34 | front 15 15 21 21 30 | in -4 0 5 10 15 | true all 4 8 14 21 28, front 6 10 15 20 27
+MLB second 95+ first<2: all 0 0 15 15 21 | front 15 15 15 21 21 | in -5 0 0 10 15
+t16f second 95+ first<2: all 15 15 15 21 30 | front 15 15 21 21 30 | in 0 5 14 16 20 | true all 10 12 16 20 24, front 11 13 16 20 24
+k50 second 95+ first<2: all 0 15 15 21 21 | front 15 15 15 21 21 | in -2 0 6 14 16 | true all 6 9 12 17 21, front 7 9 13 17 21
+k75 second 95+ first<2: all 0 15 15 21 21 | front 15 15 15 21 21 | in -2 0 5 14 15 | true all 5 7 11 17 22, front 6 9 12 17 22
+k150 second 95+ first<2: all 0 0 15 15 21 | front 15 15 15 21 21 | in -5 0 -0 5 12 | true all 4 5 10 15 21, front 4 8 11 16 21
+MLB third <75 first<2: all 0 15 21 34 42 | front 15 15 30 34 45 | in -0 4 13 27 40
+t16f third <75 first<2: all 15 21 30 34 42 | front 15 21 30 34 42 | in 12 19 21 33 38 | true all 18 22 27 33 40, front 18 22 27 33 40
+k50 third <75 first<2: all 15 15 21 30 34 | front 15 15 21 30 34 | in 8 10 17 21 31 | true all 12 16 20 26 33, front 13 16 20 27 33
+k75 third <75 first<2: all 15 15 21 30 34 | front 15 15 21 30 34 | in 0 9 13 21 28 | true all 10 13 18 25 32, front 11 14 19 25 32
+k150 third <75 first<2: all 0 15 15 21 34 | front 15 15 15 21 34 | in -2 -0 8 12 18 | true all 5 9 14 20 29, front 7 11 16 22 29
+MLB third 75-95 first<2: all 0 0 15 21 21 | front 15 15 15 21 34 | in -5 0 0 12 21
+t16f third 75-95 first<2: all 15 15 15 21 30 | front 15 15 15 21 30 | in 0 9 12 21 24 | true all 11 13 16 20 24, front 11 14 17 20 24
+k50 third 75-95 first<2: all 0 15 15 15 21 | front 15 15 15 21 21 | in 0 0 10 12 21 | true all 6 9 12 16 20, front 8 10 14 17 21
+k75 third 75-95 first<2: all 0 0 15 15 21 | front 15 15 15 15 21 | in 0 0 9 12 13 | true all 5 7 11 15 18, front 6 9 12 16 20
+k150 third 75-95 first<2: all 0 0 15 15 21 | front 15 15 15 15 21 | in -5 0 0 9 12 | true all 3 5 9 13 17, front 4 7 11 15 19
+MLB third 95+ first<2: all 0 0 15 15 21 | front 15 15 15 15 21 | in -8 0 0 9 12
+t16f third 95+ first<2: all 0 15 15 21 21 | front 15 15 15 21 21 | in 0 -0 10 13 21 | true all 7 9 11 14 17, front 8 10 12 15 18
+k50 third 95+ first<2: all 0 0 15 15 21 | front 15 15 15 15 21 | in -2 0 4 10 13 | true all 4 6 8 12 15, front 5 7 9 12 15
+k75 third 95+ first<2: all 0 0 15 15 21 | front 15 15 15 15 21 | in -2 0 -0 10 12 | true all 4 5 8 11 14, front 4 6 9 12 15
+k150 third 95+ first<2: all 0 0 15 15 21 | front 15 15 15 15 17 | in -8 -0 0 6 10 | true all 3 4 7 10 13, front 4 6 8 11 14
+MLB short <75 first<2: all 15 15 21 30 34 | front 15 15 21 30 34 | in 1 9 15 24 33
+t16f short <75 first<2: all 21 30 34 34 42 | front 21 30 34 34 42 | in 14 20 28 33 38 | true all 24 28 31 35 39, front 24 28 31 35 39
+k50 short <75 first<2: all 15 21 21 34 34 | front 15 21 21 34 34 | in 9 14 19 26 33 | true all 17 21 25 29 34, front 17 21 25 29 34
+k75 short <75 first<2: all 15 15 21 30 34 | front 15 15 21 30 34 | in 8 11 15 19 30 | true all 15 18 22 27 32, front 15 18 22 27 32
+k150 short <75 first<2: all 0 15 15 21 30 | front 15 15 21 21 30 | in -3 -0 9 14 16 | true all 7 11 16 22 28, front 9 13 17 22 28
+MLB short 75-95 first<2: all 0 15 15 21 30 | front 15 15 21 21 34 | in -5 0 5 14 19
+t16f short 75-95 first<2: all 15 15 21 30 34 | front 15 15 21 30 34 | in 5 13 16 26 30 | true all 16 19 24 28 31, front 16 19 24 28 31
+k50 short 75-95 first<2: all 15 15 21 21 34 | front 15 15 21 21 34 | in 0 5 14 15 19 | true all 11 14 18 23 28, front 12 15 19 23 27
+k75 short 75-95 first<2: all 0 15 15 21 30 | front 15 15 21 21 30 | in 0 5 10 15 19 | true all 8 12 17 21 26, front 10 13 17 22 26
+k150 short 75-95 first<2: all 0 0 15 21 30 | front 15 15 15 21 30 | in -5 0 1 9 14 | true all 4 7 13 19 25, front 7 10 15 20 25
+MLB short 95+ first<2: all 0 0 15 15 21 | front 15 15 15 21 30 | in -5 0 0 9 15
+t16f short 95+ first<2: all 15 15 15 21 30 | front 15 15 15 21 30 | in -1 5 14 15 19 | true all 10 13 16 20 24, front 11 13 16 20 24
+k50 short 95+ first<2: all 0 15 15 21 21 | front 15 15 15 21 21 | in -3 0 5 14 15 | true all 6 8 12 17 22, front 7 10 13 17 22
+k75 short 95+ first<2: all 0 0 15 21 21 | front 15 15 15 21 21 | in -5 0 4 12 15 | true all 5 8 12 16 21, front 6 9 13 17 21
+k150 short 95+ first<2: all 0 0 15 15 21 | front 15 15 15 21 21 | in -5 0 -0 5 10 | true all 4 5 10 16 21, front 5 8 12 16 21
+outs first <75 front               MLB 93.4 (93 94 93) e0.5 | t16f 95.4 e0.3 +3.7 | k50 94.3 e0.4 +1.5 | k75 92.4 e0.3 -1.6 | k150 84.2 e0.6 -12.6
+outs first <75 side                MLB 96.4 (96 96 98) e0.6 | t16f 91.5 e2.1 -2.2 | k50 92.8 e1.0 -3.1 | k75 93.9 e0.7 -2.6 | k150 92.3 e0.8 -4.1
+outs first 75-95 front             MLB 95.1 (95 96 95) e0.4 | t16f 95.3 e0.2 +0.3 | k50 95.5 e0.3 +0.6 | k75 95.1 e0.7 -0.1 | k150 93.9 e0.7 -1.4
+outs first 75-95 side              MLB 94.1 (94 94 94) e0.4 | t16f 93.7 e0.6 -0.5 | k50 94.4 e0.4 +0.6 | k75 94.5 e0.4 +0.7 | k150 94.3 e0.3 +0.5
+outs first 95+ front               MLB 93.4 (93 93 94) e1.0 | t16f 94.9 e0.5 +1.4 | k50 93.3 e0.5 -0.1 | k75 93.8 e0.5 +0.4 | k150 93.9 e0.7 +0.5
+outs first 95+ side                MLB 92.4 (92 92 93) e0.6 | t16f 92.5 e0.8 +0.1 | k50 92.6 e0.5 +0.3 | k75 92.6 e0.5 +0.3 | k150 93.4 e0.4 +1.4
+outs second <75 front              MLB 92.7 (92 93 93) e0.5 | t16f 91.2 e0.5 -2.3 | k50 86.0 e0.6 -9.4 | k75 83.6 e0.5 -13.5 | k150 64.2 e0.9 -28.5
+outs second <75 side               MLB 89.7 (88 91 90) e0.9 | t16f 33.7 e4.6 -11.9 | k50 64.0 e3.3 -7.5 | k75 73.3 e3.1 -5.0 | k150 80.7 e1.1 -6.4
+outs second 75-95 front            MLB 94.7 (95 95 95) e0.3 | t16f 95.5 e0.2 +1.9 | k50 94.8 e0.2 +0.2 | k75 93.9 e0.2 -2.1 | k150 89.2 e0.4 -11.1
+outs second 75-95 side             MLB 92.1 (92 92 92) e0.4 | t16f 66.0 e1.2 -20.5 | k50 84.1 e0.6 -10.9 | k75 87.9 e0.6 -5.9 | k150 90.0 e0.3 -4.3
+outs second 95+ front              MLB 94.9 (96 94 95) e0.5 | t16f 95.4 e0.2 +1.0 | k50 95.0 e0.2 +0.2 | k75 95.6 e0.2 +1.3 | k150 94.5 e0.4 -0.8
+outs second 95+ side               MLB 92.7 (92 93 93) e0.4 | t16f 85.5 e0.6 -10.6 | k50 91.2 e0.5 -2.5 | k75 91.8 e0.3 -2.0 | k150 92.4 e0.3 -0.7
+outs third <75 front               MLB 74.1 (75 75 73) e0.8 | t16f 80.7 e0.4 +7.3 | k50 72.0 e0.6 -2.0 | k75 66.7 e0.7 -6.7 | k150 49.5 e0.6 -24.1
+outs third <75 side                MLB 91.1 (91 90 92) e0.8 | t16f 67.8 e5.0 -4.6 | k50 83.6 e1.4 -4.8 | k75 83.6 e1.8 -3.8 | k150 68.8 e0.8 -20.6
+outs third 75-95 front             MLB 87.5 (86 88 88) e0.6 | t16f 90.5 e0.3 +4.3 | k50 89.1 e0.3 +2.1 | k75 87.0 e0.3 -0.7 | k150 83.0 e0.5 -5.8
+outs third 75-95 side              MLB 88.3 (89 89 88) e0.5 | t16f 78.7 e1.0 -8.3 | k50 86.7 e0.6 -1.9 | k75 87.5 e0.5 -1.1 | k150 86.0 e0.6 -3.0
+outs third 95+ front               MLB 87.6 (87 86 91) e1.4 | t16f 88.8 e0.5 +0.9 | k50 89.5 e0.7 +1.2 | k75 88.2 e0.8 +0.4 | k150 85.7 e0.8 -1.2
+outs third 95+ side                MLB 87.1 (88 88 86) e0.6 | t16f 82.4 e1.2 -3.6 | k50 85.4 e0.6 -1.9 | k75 85.1 e0.6 -2.3 | k150 85.9 e0.9 -1.1
+outs short <75 front               MLB 88.1 (88 88 88) e0.5 | t16f 84.2 e0.7 -4.3 | k50 72.8 e0.6 -19.5 | k75 66.5 e0.6 -26.5 | k150 41.2 e0.8 -49.3
+outs short <75 side                MLB 86.5 (86 87 86) e1.4 | t16f 30.2 e5.8 -9.5 | k50 60.4 e3.8 -6.4 | k75 81.9 e2.8 -1.4 | k150 61.0 e1.0 -15.0
+outs short 75-95 front             MLB 90.9 (91 91 91) e0.4 | t16f 93.1 e0.2 +4.7 | k50 89.9 e0.2 -2.1 | k75 88.1 e0.3 -5.4 | k150 79.4 e0.7 -14.9
+outs short 75-95 side              MLB 85.9 (84 88 86) e1.1 | t16f 56.8 e1.3 -17.6 | k50 80.4 e0.6 -4.5 | k75 84.3 e0.5 -1.3 | k150 82.1 e0.4 -3.3
+outs short 95+ front               MLB 90.7 (89 92 91) e0.8 | t16f 93.7 e0.3 +3.7 | k50 93.4 e0.3 +3.4 | k75 92.3 e0.4 +1.9 | k150 92.0 e0.4 +1.5
+outs short 95+ side                MLB 87.6 (88 87 88) e0.5 | t16f 79.9 e1.0 -7.2 | k50 86.6 e0.5 -1.5 | k75 87.5 e0.4 -0.3 | k150 87.7 e0.5 +0.0
+under 15 ft of second, first only  MLB 8.3 (9 8 8) e0.4 | t16f 13.5 e0.3 +9.9 | k50 10.9 e0.3 +5.1 | k75 9.7 e0.5 +2.3 | k150 4.2 e0.2 -9.2
+third, 135 ft up, all              MLB 40.8 (40 41 41) e0.4 | t16f 19.6 e0.2 -49.9 | k50 31.1 e0.3 -21.7 | k75 35.2 e0.3 -12.4 | k150 45.5 e0.3 +10.5
+third, 135 ft up, nobody           MLB 43.6 (43 45 43) e0.6 | t16f 22.0 e0.3 -31.9 | k50 34.4 e0.4 -13.2 | k75 38.0 e0.4 -8.0 | k150 48.9 e0.4 +7.3
+had by first, of 100 low balls     MLB 12.0 (11 12 13) e0.4 | t16f 11.0 e0.1 -2.4 | k50 11.0 e0.1 -2.2 | k75 10.9 e0.2 -2.4 | k150 10.9 e0.2 -2.4
+had by second, of 100 low balls    MLB 20.5 (20 20 21) e0.5 | t16f 19.8 e0.1 -1.7 | k50 19.8 e0.2 -1.4 | k75 19.8 e0.2 -1.4 | k150 19.9 e0.1 -1.4
+had by third, of 100 low balls     MLB 18.1 (19 18 17) e0.5 | t16f 16.5 e0.2 -3.2 | k50 16.3 e0.2 -3.5 | k75 16.5 e0.1 -3.3 | k150 16.5 e0.1 -3.1
+had by short, of 100 low balls     MLB 21.4 (22 21 21) e0.3 | t16f 22.6 e0.1 +3.2 | k50 22.7 e0.2 +3.4 | k75 22.7 e0.2 +3.3 | k150 22.5 e0.1 +3.1
+had by pitcher, of 100 low balls   MLB 6.6 (7 7 6) e0.1 | t16f 7.1 e0.1 +5.3 | k50 7.1 e0.1 +4.3 | k75 7.2 e0.1 +6.4 | k150 7.4 e0.1 +8.6
+hits of 100 low balls              MLB 27.1 (27 27 27) e0.1 | t16f 28.6 e0.1 +8.7 | k50 29.7 e0.1 +15.5 | k75 30.5 e0.2 +13.8 | k150 33.3 e0.2 +28.5
+hits had by the four, of 100 low   MLB 5.3 (5 5 5) e0.1 | t16f 5.4 e0.1 +0.6 | k50 6.6 e0.1 +10.1 | k75 7.4 e0.1 +18.3 | k150 10.3 e0.2 +29.7

@@ -43243,3 +43243,97 @@ MLB's first two bands are thin (26 to 170 balls). At 15 to 22 ft under 75 mph: s
 - **What cancels** (722's eight, kept): hits by depth; hard balls just down against level and up; the left strip against the two next to it; short and the pitcher against first and third inside the infield hits' total; soft and near double plays against hard and far ones; by state with first and second; second's throws against third's and short's; the pitcher's chops.
 - **Told and got (mine): three of five.** Right: the outcome; A more than 3; C, D, E within k. Wrong: B had exactly 2; C has two rows past four.
 - **Ruled.** (1) **`t16f` is the working ground ball** (owner's choice 705b). It stays a chain of patches on a scratch copy until the port; at the port it is joined with the steal (`e4`) and the two are read once together (689b); everything stays off by default until all of step 7b2 is switched on. (2) **No further infield build without the owner's OK** (a fifth try). (3) **Next, measuring only: step 7b2f54 (report 723), how he meets the ball**: what the lever that already exists (`BALL.way.keep`) does, on spent seasons, against Savant's own marks; no fit, no verdict. Its result is the case I bring the owner for or against a fifth try. (4) The doubled-off runner waits for outside answer 32; outside question 33 (which depth is the pick-up) follows it.
+
+### 723. Step 7b2f54: how an infielder meets a ground ball: what waiting for it does (measuring only; three trial settings of `BALL.way.keep`; no fit, NO VERDICT). **Waiting mends where he has the ball and breaks when he throws it. `t16f`'s third baseman comes in on 67 of 100 hard balls he fields, MLB's on 32; at [1.5, .8] ours is 30. But then he waits on the slow ball too (62 in front for 79), and every setting gives hits away: infield hits 64 of 1,000 low balls in `t16f`, 78, 86 and 116 with the three settings, MLB 61. Of 75 rows, 29, 33 and 43 move away from MLB and 8, 6 and 2 toward it. 🚩 Like for like, MLB's share in front on hard balls a third baseman HAD is about .32, not .22: the .22 also counts balls that got through** (Jan 1, 2027; `claude/r24-07b2f54`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no unplayed seed; `tools/lib/audit/r24-07b2f54/`, `plan.md` pushed before any row was read)
+
+**0. The proof.** Checksums, 1,000 games, seed 7, all checks passed each: levers off `7aa3cff8`, `t16f` `d367397a`, [.5, .4] `0b220574`, [.75, .5] `de852768`, [1.5, .8] `0a076b7b`. Balls in play a game, all and low: MLB 51.3 and 21.9; `t16f` 51.3, 21.8; the three 51.4, 21.9; 51.7, 22.0; 52.4, 22.4. Below, k50, k75 and k150 are the three settings.
+
+**1a. MLB's own marks (194,087 tracked plays, 2024 to 2026; these replace the architect's count).** In front, under 75, 75 to 95, 95 up, with the larger of the count's error and the years':
+| | every tracked play | low balls the man had (joined) | feet to the ball when in front, 50th (low, had) |
+|---|---|---|---|
+| First | .471 .259 .127 (.006 .009 .011) | .738 .430 .253 (.007 .011 .023) | 18 11 6 |
+| Second | .523 .348 .197 (.008 .005 .003) | .856 .535 .290 (.005 .005 .005) | 22 17 12 |
+| Third | .628 .340 .192 (.006 .008 .009) | .835 .513 .313 (.006 .005 .014) | 24 13 8 |
+| Short | .570 .449 .302 (.005 .003 .003) | .921 .674 .434 (.007 .005 .006) | 23 16 12 |
+- **The two columns differ because "every tracked play" holds the balls that got through, and 75 of 100 of those are marked to the side; it also holds balls in the air.** Ours has a mark only for a ball a man had, so the second column is the fair target.
+- **By state:** second and short come in more with first only (hard balls .428 for .247 with nobody on; .515 for .397); third is the same (.311, .289); first, holding the runner, comes in less (.107 for .271). All percentiles and states: `out/part1a.txt`, `part1c.txt`.
+
+**1b. The rule behind the mark.** On low balls had: **in front when he goes less than 80 degrees off the straight line from his start to home, else to the side; a play that starts and ends on one square is to the side; "behind" is under 1 of 100 there and is never given.** It gives back **75.8 of 100 marks** (75.8, 75.8, 75.9 by year; first 76.6, second 74.8, third 77.7, short 74.7; under 75 mph 84.6, 95 up 71.4). Feet in, or feet in against feet across, do no better (76.7, 77.1, in front or not). What stops it is the 15 ft squares: a quarter of the plays start and end on one. It reads in front 1 to 13 points too seldom, so **ours is set beside MLB by the rule on both sides**, never beside the mark.
+
+**1c. Outs of 100.** Low balls had, MLB's own mark, front then side: third under 75 mph **75 and 89**, 75 to 95 90 and 88, 95 up 92 and 90; short 89 82, 93 84, 95 90; second 94 84, 96 92, 98 93; first 95 94, 96 93, 95 94. So coming in pays at second and short; at third on a soft ball he comes in when he must. Every tracked play, side: third 74, 64, 44 (balls through are in it).
+
+**1d. Does he charge by need? Barely, by the runner; clearly, by the ball.** The same mix of speed (5 mph), side, launch and man: in front .534, .551, .557 for sprint under 26.5, 26.5 to 28, 28 up: **+.023 fast less slow** (+.024 +.023 +.026 by year); third -.008. By feet to the side (0-8, 8-16, 16 up): .615, .576, .452. The feet to the side come off the same squares as the mark's rule, so read that one as a lean, not a size.
+
+**1e. First base's pick-up, feet from home, 10 25 50 75 90.** All: MLB tracked 85 96 **118** 128 129, written 85 100 115 124 133; `t16f` 83 95 **104** 111 117; k50 110 in the middle, k75 111, k150 116. Nobody on: MLB 118, `t16f` 107, then 113, 115, 120. First only: MLB 85, `t16f` 81, then 85, 85, 88.
+
+**2. The four settings.** *In front of 100 had, the rule on both sides; brackets: errors off.*
+| | MLB | `t16f` | k50 | k75 | k150 |
+|---|---|---|---|---|---|
+| Third, under 75 | 78.8 | 98.7 (+36) | 93.3 (+24) | 88.8 (+13) | 62.1 (-23) |
+| Third, 75 to 95 | 48.9 | 88.2 (+50) | 72.0 (+28) | 65.5 (+20) | 41.2 (-9) |
+| Third, 95 up | 32.2 | 67.4 (+24) | 50.0 (+12) | 44.8 (+8) | 30.3 (-1) |
+| Short, under 75 / 95 up | 85.5 / 35.6 | 99.0 / 73.3 | 97.5 / 49.1 | 94.7 / 41.5 | 62.4 / 23.1 |
+| Second, under 75 / 95 up | 75.0 / 28.3 | 98.2 / 75.3 | 96.3 / 53.0 | 94.1 / 46.0 | 68.0 / 25.2 |
+| First, under 75 / 95 up | 68.1 / 22.4 | 97.5 / 62.2 | 90.2 / 45.9 | 83.8 / 40.9 | 58.8 / 27.7 |
+| Feet in, 50th, third, three speeds | 14 4 0 | 21 13 10 | 17 10 4 | 12 9 0 | 8 0 0 |
+| Pick-up, 50th, second, third | 143, 118 | 132, 106 | 138, 111 | 140, 113 | 145, 118 |
+| Third's outs, under 75, front / side | 74.1 / 91.1 | 80.7 / 67.8 | 72.0 / 83.6 | 66.7 / 83.6 | 49.5 / 68.8 |
+| Under 15 ft of second, first only | 8.3 | 13.5 (+9.9) | 10.9 (+5.1) | 9.7 (+2.3) | 4.2 (-9.2) |
+| Third's throws from 135 ft up | 40.8 | 19.6 (-50) | 31.1 (-22) | 35.2 (-12) | 45.5 (+11) |
+| **Hits of 100 had past MLB's 90th** (nine cells on MLB's counts) | 10.0 | 53.1 | 36.3 | 29.8 | 23.6 |
+| The same, 75th to 90th | 6.6 | 20.2 | 12.9 | 12.7 | 17.3 |
+| The same, under the 10th | 11.0 | 6.9 | 7.7 | 7.6 | 5.6 |
+
+Hits past the 90th fall partly because more easy balls are now had there: the count of hits rises at every step. The steep soft ball is the worst cell: at k75 32 of 100 past the 90th for MLB's 6, and 28 for 5 in the band before it.
+
+**Guards (722's reader, `t16f` in today's place; read only, its outcome line means nothing here).**
+| | MLB | `t16f` | k50 | k75 | k150 |
+|---|---|---|---|---|---|
+| Group A (rows past two of 18; number) | | 4; 7.6 | 11; 48 | 12; 88 | 15; 342 |
+| B (5) | | 4; 6.9 | 4; 36 | 4; 83 | 5; 272 |
+| C (16) | | 4; 3.5 | 7; 9.0 | 10; 22.8 | 12; 96 |
+| D (13) | | 3; 2.6 | 8; 11.8 | 9; 22.7 | 12; 75 |
+| E (6), F (13) | | 0, 4; 1.3, 3.3 | 0, 3; 1.4, 2.9 | 0, 3; .6, 3.0 | 0, 3; .6, 4.7 |
+| Infield hits of 1,000 low, fair ruler | 61.3 | 64.3 | 77.5 | 85.7 | 115.5 |
+| Hits of 1,000 low, fair ruler | 264.1 | 271.3 | 282.6 | 290.8 | 318.9 |
+| Double plays of 100 chances, the four | 44.8 | 46.1 | 40.9 | 40.2 | 36.1 |
+| Runs a team a game (null copy) | 4.3 to 4.6 is the aim | 4.401 (4.322) | 4.481 (4.443) | 4.552 (4.550) | 4.727 (4.757) |
+
+Today's game on the same seasons: 4.506 (4.489).
+
+**Rows that move past two errors, of 75** (71 judged, 4 read): k50 37, **8 toward MLB, 29 away**; k75 39, **6 and 33**; k150 45, **2 and 43**. Rows past two of MLB: 22, then 35, 39, 50.
+- *Toward, k75 (errors off before, after):* third's throws that go wild -3.0 to +.4; gone to second at 75 to 90 mph +5.3 to -3.4 and with a fast runner +3.3 to -3.0 (both cross over); first's double plays +2.1 to -.6; first's hits -2.2 to +1.4; hits down third's line -1.9 to +1.8.
+- *Away, k75, the largest:* hits under 75 mph steep down +.8 to +21.6; infield hits by the fastest batters +1.8 to +14.9; gone to second under 75 mph +.2 to -13.2; hits at 75 to 90 steep down +1.8 to +14.0; short's hits +2.8 to +14.9; third's -1.8 to +7.9; second's double plays -.1 to -6.3, short's +.6 to -5.6. Every row: `out/moves.txt`.
+
+**Which fitted numbers would need pinning again** (a pin row of theirs moves by more than two errors):
+- **All three settings:** `t11`'s feed (`near.flip`: gone by second and short, -4 to -13), `t12b`'s own turn (`own`: both men's double plays, -4 to -9), `t14`'s first base (`own1`: himself with one out 21.7 to 31 and 37; second first with two outs).
+- **Some:** `t16f`'s wild throws (`far`, `throwBy`): first's at k50, third's at k75 and k150, short's at k150. At k75 third's comes RIGHT (1.14 to 1.48 for 1.43), because he throws from MLB's distance.
+- **None moved:** `t10` and `t13` (the pitcher and the catcher, whom the lever skips; the feed's failure) and `t15`'s own glove at all five.
+- **No pin of `t10` to `t16f`, but moved most:** hits and infield hits under 90 mph. They rest on the legs, the hands and the throw, pinned earlier on "the first point he can reach".
+
+**3. What the lever can't do (a form, in words; nothing fitted or built).**
+1. **Charge the soft ball and take the hard one where he stands, at one setting.** One wait serves every ball. MLB's third baseman falls 47 points from soft to hard (79 to 32); `t16f` falls 31, k50 43, k75 44, k150 32. k50 and k75 have nearly the fall, but too high at both ends; k150 has the hard end and is 17 too low at the soft one. *A setting between k75 and k150 would probably come within 10 points at both ends at third (by interpolation; not played, and I don't ask for it): its infield hits would still be 86 to 116.*
+2. **Know the runner's clock.** It waits by the seconds he has to spare on the BALL. On a soft ball those are many, and the seconds to spare on the RUNNER are none, so it waits just where waiting loses. That is the 226 hits of 1,000 under 75 mph steep down for MLB's 132. In MLB the batter's own speed hardly matters (1d), so the form is **by the ball: come in on the soft one, take the hard one at about his own depth**, not a look at who is running.
+3. **Make a deep pick-up safe.** At k75 and k150 he has the ball about where MLB's does, and past MLB's 90th still loses 30 and 24 of 100 for 10. So place alone doesn't explain it: **after the pick-up ours is too slow for that depth, or still has there too many balls he barely reached.** Not told apart here.
+4. **By man and by state.** MLB's second and short come in more with first only, and first base less. One pair can't say it (`keepOn`, a second pair for a runner on first, exists; not played).
+5. **Go back.** MLB's tenth of hard balls is had 7 to 8 ft deeper than the start on the squares; k75 reads -2 at third (the four -5), k150 -7. A square is 15 ft, so this is weak evidence either way.
+
+**So, for the fifth try's case:** the depth fault is real and the place can be mended by waiting, but not alone. It would take a wait by the ball's speed AND the times after the pick-up pinned again, with second's and short's feed and turn and first's choice after that. 🚩 All of it rests on Savant's point being where the glove meets the ball (720a's open question 33). If that point were the release, part of this wait would be only the reading.
+
+**What cancels.** k150's hard band is right at third while its soft band is 17 points low. Hits past the 90th improve while hits had by the four go from 5.4 to 10.3 of 100 low balls (MLB 5.3). Gone to second at 75 to 90 mph "improves" by crossing over. Runs at k75 (4.55) are inside the aim only because too many infield hits stand in for too few double plays and for whatever is short elsewhere. First base's middle at k150 (116 for 118) is two deep by 2 to 3 ft with nobody on and with first held.
+
+**Told beforehand, the architect's: two of five.** 1 wrong (44.8; `t16f` 67.4; like for like MLB is 32.2). 2 right (nearest k75: +10.0 soft, +12.6 hard). 3 wrong, just (29.8 of 53.1 is 56 of 100). 4 right (+21.4 of 1,000). 5 wrong (+.023).
+**Mine: five of eight.** Wrong: one angle gives 80 of 100 back (75.8); k150 still over at 95 up (30.3 for 32.2); first base within 4 ft at k75 (111 for 118). Right: `t16f` over .50; infield hits up and double plays down at every step; B at least doubled at k75; third's long throws over 30; runs up at every step.
+
+**Chosen after rows were seen (MLB's rows only; none by ours).** (1) The plan chose the angle on every tracked play; there it gave back only 66.9 of 100 (60 and 120 degrees), since balls in the air and balls through are in it. I chose it again, the same way, on low balls had, the only plays it is used on. (2) My first run dropped the plays to the side by a label I had misspelled; thrown away and run again. (3) Feet to the side on our side too (`out/runs.txt`). (4) The guards are read against `t16f`, not today's game.
+**Claude's defaults:** the 80 degrees and the same-square rule; the rule on both sides; pooling hits by depth on MLB's counts; null copies of each setting. **Not verified:** why deep pick-ups stay hits in ours; whether Savant's point is the pick-up; anything about a setting between the three.
+
+### 723a. Ruling on 723 (how an infielder meets a ground ball): **accepted. Waiting for the ball puts him where MLB's man is and gives the hits away: the place mends and the clock breaks. So the charge was hiding a second fault: from MLB's depth, ours is too slow to first (or our batter too quick). A cancelling pair under every ground-ball out. The lever as it is can't be the mend (it waits by seconds to spare on the ball; MLB's man goes by the ball's speed). The case goes to the owner: a fifth try of the infield, scoped, after two unknowns are settled** (the architect, Jan 1, 2027)
+- **Merged** by squash with no conflict; marker search clean (printed under its own label); 723 present once; nothing under `js/`, `tools/tests` or the five docs. Measuring only; nothing fitted; seeds 631 to 634.
+- **My own count corrected by the session:** the "in front" shares I gave in 720a (.67, .38, .22 at third) were of every tracked play, balls that got through included. **On low balls the man had: third .84, .51, .31; short .92, .67, .43; second .86, .54, .29; first .74, .43, .25** (under 75, 75 to 95, 95 up). The rule behind Savant's mark gives 76 of 100 marks back (the 15 ft squares stop it), so ours is set beside MLB by the rule on both sides.
+- **The measure first** (third, in front of 100 had, soft then hard; MLB 79, 32): `t16f` 99, 67; the three settings 93, 50; 89, 45; 62, 30. First base's pick-up in the middle (MLB 118 ft): 104; 110, 111, 116. Within 15 ft of second with first only (MLB 8.3 of 100): 13.5; 10.9, 9.7, 4.2. Third's throws from 135 ft up (MLB 40.8): 19.6; 31.1, 35.2, 45.5. **Unfitted, and the best sign that the tracked depth is the real one:** at [.75, .5] third's wild throws come right by themselves (1.48 of 100 for MLB's 1.43; 1.14 before), because he throws from MLB's distance.
+- **The cost:** infield hits of 1,000 low balls (MLB 61): 64; 78, 86, 116. Double plays of 100 chances (44.8): 46.1; 40.9, 40.2, 36.1. Of 75 rows 29, 33 and 43 move away from MLB. A ball had past MLB's 90th is still a hit 24 to 36 times of 100 for MLB's 10.
+- **What cancels, the big one:** a pick-up too soon and too shallow against a clock too slow after it. `t16f`'s infield hits read right (64 for 61) on that pair. Also: the hard band right at the strongest setting while the soft band is 17 points low; runs "in the aim" at [.75, .5] only through too many infield hits.
+- **The form MLB shows** (723's 1c, 1d): he comes in by the BALL (soft: yes; hard: no), hardly by who is running (+.023 for a fast batter); coming in pays at second and short; second and short come in more with a man on first, first base less.
+- **Told and got (mine): two of five.**
+- **Ruled.** (1) **No setting of `keep` is taken;** the lever's form is wrong for the job. (2) **Measuring next, no OK needed: step 7b2f55 (report 724), the clock of a ground-ball out piece by piece against what MLB publishes** (the batter's time to first, infielders' arm speed, the ball's time to the pick-up by our own roll, and what is left for the hands). It says which piece is slow. (3) **Outside question 33** (is Savant's point where the glove meets the ball; what the hand-made mark is) is written and sent now with 32 still out, because it is on the path of any build here and 32 is not. *Claude's default against "one at a time", said to the owner.* (4) **The fifth try itself waits for the owner's yes.** Its scope if opened: a come-in by the ball's speed; the clock's slow piece mended from a published number; then second's and short's feed and turn, the flip (719b), first's choice and the choice to second (722a, group C) pinned again; judged once on fresh seeds by 717a's form, against `t16f`.

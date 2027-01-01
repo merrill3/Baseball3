@@ -1,0 +1,16 @@
+every first  <75   n   9923 front 0.471 (0.461 0.471 0.481) e0.006 side 0.213 behind 0.316 | feet all 6 12 22 38 63 (50th 22 22 21) | feet when in front 7 12 19 28 35
+every first  75-95 n  16721 front 0.259 (0.242 0.265 0.271) e0.009 side 0.482 behind 0.258 | feet all 3 6 13 27 61 (50th 14 13 13) | feet when in front 4 7 11 17 24
+every first  95+   n  10322 front 0.127 (0.105 0.137 0.139) e0.011 side 0.851 behind 0.022 | feet all 2 4 10 17 22 (50th 10 10 10) | feet when in front 3 4 6 9 13
+every first  all   n  36966 front 0.279 (0.264 0.283 0.291) e0.008 side 0.513 behind 0.208 | feet all 3 7 14 25 54 (50th 14 14 14) | feet when in front 5 8 13 21 30
+every second <75   n  10971 front 0.523 (0.532 0.508 0.529) e0.008 side 0.141 behind 0.336 | feet all 11 17 26 41 58 (50th 26 26 26) | feet when in front 10 15 22 30 39
+every second 75-95 n  22316 front 0.348 (0.351 0.337 0.354) e0.005 side 0.418 behind 0.235 | feet all 6 12 20 31 53 (50th 20 20 19) | feet when in front 6 11 17 23 30
+every second 95+   n  20669 front 0.197 (0.199 0.198 0.194) e0.003 side 0.757 behind 0.046 | feet all 4 7 14 22 29 (50th 14 14 14) | feet when in front 5 8 12 18 23
+every second all   n  53956 front 0.326 (0.331 0.317 0.329) e0.004 side 0.491 behind 0.183 | feet all 5 11 19 28 47 (50th 19 19 18) | feet when in front 6 11 17 24 32
+every third  <75   n  13640 front 0.628 (0.627 0.639 0.618) e0.006 side 0.150 behind 0.222 | feet all 9 15 27 43 59 (50th 26 27 28) | feet when in front 10 16 26 37 47
+every third  75-95 n  21416 front 0.340 (0.347 0.347 0.324) e0.008 side 0.448 behind 0.213 | feet all 4 7 14 26 61 (50th 14 14 15) | feet when in front 5 8 13 21 29
+every third  95+   n  12972 front 0.192 (0.174 0.203 0.199) e0.009 side 0.784 behind 0.023 | feet all 2 5 10 16 21 (50th 10 10 10) | feet when in front 3 5 8 12 17
+every third  all   n  48028 front 0.382 (0.379 0.385 0.381) e0.002 side 0.454 behind 0.164 | feet all 4 8 15 28 52 (50th 15 15 16) | feet when in front 5 9 17 28 40
+every short  <75   n  10310 front 0.570 (0.579 0.567 0.563) e0.005 side 0.101 behind 0.329 | feet all 12 18 26 39 57 (50th 26 26 26) | feet when in front 12 17 22 29 36
+every short  75-95 n  23067 front 0.449 (0.453 0.450 0.443) e0.003 side 0.318 behind 0.233 | feet all 7 12 19 30 52 (50th 19 19 19) | feet when in front 7 11 16 22 29
+every short  95+   n  21017 front 0.302 (0.297 0.307 0.302) e0.003 side 0.651 behind 0.047 | feet all 4 8 14 21 29 (50th 14 14 14) | feet when in front 5 7 12 17 21
+every short  all   n  54394 front 0.415 (0.417 0.415 0.412) e0.002 side 0.406 behind 0.179 | feet all 6 11 19 28 46 (50th 19 18 19) | feet when in front 7 11 16 23 30
