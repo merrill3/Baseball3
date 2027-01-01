@@ -56,3 +56,4 @@ Every state with first taken: 49.1, 84.6, **63.2**, 26.3. Catcher, first only: w
 - The code has two things for this: a wild feed (.00864 x hands for 100 ft; scored E, everyone up a base, outside "went") and `fail` (no out, no error, the runner stops at second).
 - **So the brief's pin, "out at second of 100 gone, less the errors", is .012 read strictly and .095 read as its 90.5 is counted. Asked the architect before any season is read.**
 - The runner's sprint, slow, middle, fast: went 48.3, 45.8, 42.1 (2.5 to 3.3): fast less slow -6.2 (3.7).
+- Added before any season's row was read: the paper fits on `t9`'s and `t9n`'s balls together (the same engine, one draw apart: twice the balls).
