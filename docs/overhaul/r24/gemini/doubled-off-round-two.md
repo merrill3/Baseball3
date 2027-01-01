@@ -39,3 +39,19 @@ Please write your whole answer in plain text: no LaTeX, no markdown tables or sp
 
 ## Short form of the answer
 *(Not yet answered.)*
+
+## Short form of the answer (whole text: `answers/2027-01-01-2339-1.md`; pasted Jan 1, 2027, 23:39 UTC)
+1. **It withdraws its first answer's start from contact.** A runner on a line drive freezes and goes back when the catch is sure, so the way back starts at about the catch and the ball's time in the air drops out of the race. *Its reasoning; nothing published by time in the air.*
+2. **Three kinds of runner, then a short race inside each:** going with the pitch (out nearly always if thrown behind); fooled forward (a low liner that looks like a grounder to a forced runner, or a soft looping ball that looks like a hit); frozen (a close race only at first base). *The shares and seconds are its estimates.*
+3. **Going runners can't be all of first base's 18.6 of 100 on balls in the air 1.2 s or more:** by its arithmetic 5 to 8 of 100 such runners are going, worth 4 to 8 of the 18.6. *Estimate, on an old published figure (runners go on about 55 of 100 full counts with fewer than two out, 2004 to 2011).*
+4. **The first baseman holding the runner** is why first only and first and third are high (31.0, 24.6) and first and second and bases full low (8.3, 12.2): with second taken the first baseman plays behind, and throws go to second. *Our own rows, its reading; the two causes aren't split.*
+5. **One out against none:** bigger leads and going on contact with one out at second and third; the defense throws more freely when the out ends the inning. *Reasoning.*
+6. **Which runner: the surest out, with a price on a throw to third** (a wild one scores the runner). It fits the shares in our rows (79 of 100 at first with first and third; 79 at second with first and second; 77 at third with second and third; bases full 57, 35, 7).
+7. **Seven checks on public data:** by the count and the runner's steals; balls 1.2 s or more by exit speed and where caught; the description's words (diving, leaping); sprint speed in two clean cells; the first baseman's and pitcher's catches by who is on; shallow outfield catches under 25 degrees; the score at third.
+8. **Pushback:** our "minus 3 a foot a second" for a race was too steep for a 15 ft way back; the bins under .8 s at second and third are a handful of plays; fitting a game without going runners to MLB's rows with them bends the numbers; three numbers in one fit couldn't be told apart, so pin each by its own contrast.
+
+## The architect's reading and tests (`state.md` 721b)
+- **Stands on what we already had:** our own two fits (713: the start back .08 s before the catch; 715: .08 s after for a forced runner) said "at the catch" and I read them as failures, because the stop rule took a start from contact for granted. The shares by who is on are our rows and its arithmetic is right. The caution on the small bins is right.
+- **Not an input:** every share and second in it; the count of line-drive double plays it cites from a site I can't check; the 2004 to 2011 figure until ours is counted.
+- **The hole in it:** a share of fooled runners that may depend on the angle, the time in the air, the outs, the score and the runner can fit anything. It is a cause only if MLB's rows show it where a race can't: more doubled off on soft, deep or diving catches among balls long in the air, and among runners who don't run. That is what step 7b2f54 counts, with what each outcome means said beforehand.
+
