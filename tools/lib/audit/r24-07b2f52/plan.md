@@ -16,3 +16,7 @@ Measuring only. `off` (`7aa3cff8`) and `t16f` (`d367397a`) on c49, seasons 631 t
 **Part 4a, 4b** as 719's plan, 714's flags.
 
 **Told beforehand (mine).** 1. After re-weighting 1, more than half of the surplus near second (under 15 ft, tracked) is still there: 3 in 5. 2. On tracked places the surplus is smaller than 719's two to one (under 1.6): 1 in 2. 3. Third's shortage of throws from 135 ft up is mostly how he meets it, not the bat or the spot: 3 in 5. 4. On balls within 5 degrees our third baseman comes in more than MLB's by over 5 ft in the middle: 3 in 5. 5. Short's surplus of hits is mostly the bat's mix (more than half goes with re-weighting 1): 2 in 5.
+
+**Amended after a first run (told plainly: part 1's first rows had been seen).** `lib24.py` puts our places on squares half a square off MLB's (MLB's centres are x = 15n, z = 15n + .5; `grid.py`). Ours now go on MLB's own. The first run's rows are void. No rule, band or told line was changed.
+
+**Two corrections, made after rows were seen.** (1) The note above on `BALL.way.keep` doesn't hold for `t16f`: its `BALL.way` is `{one: true}` only, so each man takes the FIRST point he can reach. (2) Added after the rows: MLB's written depth beside the tracked one, and hits each man HAD (717's own count; the plan's was hits charged to the nearest man) (`more.py`).

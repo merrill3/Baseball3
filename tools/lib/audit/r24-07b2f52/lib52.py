@@ -30,10 +30,14 @@ def M():
 def placed52(m):   # lib24's placed() wants its own starts frame; same columns
     return A.placed(m)
 def O(arm):
-    o=ours(arm); r=np.random.default_rng(5); Gx=lambda v:np.round((v-7)/15)*15+7; Gz=lambda v:np.round((v+6.5)/15)*15-6.5; o['rx'],o['rz']=o.x,o.z; o['qx'],o['qz']=Gx(o.x),Gz(o.z)
+    o=ours(arm); r=np.random.default_rng(5); Gx=lambda v:np.round(v/15)*15; Gz=lambda v:np.round((v-.5)/15)*15+.5;   # MLB's own squares (grid.py): lib24's sit half a square off
+    o['rx'],o['rz']=o.x,o.z; o['qx'],o['qz']=Gx(o.x),Gz(o.z)
+    f=o.man.between(3,6); o['g']=np.where(f,dg(o.qx+r.uniform(-7.5,7.5,len(o)),o.qz+r.uniform(-7.5,7.5,len(o))),o.g)
     i=o.man.clip(3,6).values; S=np.stack([o[['x%d'%p,'y%d'%p]].values for p in (3,4,5,6)],1)[np.arange(len(o)),i-3]; o['ax'],o['az']=S[:,0],S[:,1]; o['sx'],o['sy']=Gx(S[:,0]),Gz(S[:,1]); return o
 def prep(d,mlb):   # st, had, the place on its square spread over it (hx, hz), the weight w0 (MLB: tracked weighted up to all had)
-    d=d[~d.caught.astype(bool)].copy(); d['st']=state(d); r=np.random.default_rng(7); u=lambda:r.uniform(-7.5,7.5,len(d)); d['w']=1.
+    d=d[~d.caught.astype(bool)]; z=d.g.isna()
+    if z.any(): print('no place on any list, left out: %d of %d'%(z.sum(),len(d))); d=d[~z]
+    d=d.copy(); d['st']=state(d); r=np.random.default_rng(7); u=lambda:r.uniform(-7.5,7.5,len(d)); d['w']=1.
     if mlb:
         d['man']=np.where(d.of&(d.man<7),0,d.man); t=(d.man.between(3,6)&(d.pos==d.man)&d.tx.notna()).values; d['trk']=t; d['hx']=np.where(t,d.tx,d.x)+np.where(t,u(),0); d['hz']=np.where(t,d.ty,d.z)+np.where(t,u(),0)
         q=d.man.between(3,6).values; k=[d.man,d.L,d.st,np.digitize(d.ev,[75,95]),d.hit,d.y]; n=d.groupby(k).trk.transform('size'); s=d.groupby(k).trk.transform('sum'); d['w']=np.where(q,np.where(t,n/s.clip(lower=1),0.),1.)

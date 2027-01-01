@@ -16,7 +16,7 @@ for st in (0,1,'all'):
                 r=R[nm]; k=((d.man==p)&d.trk&(d.ev>=a)&(d.ev<b)&((d.st==st) if st!='all' else True)).values&(w>0); k1=k&(np.abs(d.b.values-r['mb'])<5); k2=k&(np.abs(d.b.values-r['sb'])<5); c1,c2=(r['md']-d.r.values),(r['sr']-d.r.values); y=d.y.values
                 both_('   %-9s n%6d %s (%s) | %s (%s) | %.0f %.0f | %.0f'%(nm,k1.sum(),' '.join('%.0f'%x for x in wq(c1[k1],w[k1],(10,25,50,75,90))),' '.join('%.0f'%wq(c1[k1&(y==t)],w[k1&(y==t)],(50,))[0] for t in sorted(set(y))),' '.join('%.0f'%x for x in wq(c2[k2],w[k2],(10,25,50,75,90))),' '.join('%.0f'%wq(c2[k2&(y==t)],w[k2&(y==t)],(50,))[0] for t in sorted(set(y))),np.average(r['md'][k1],weights=w[k1]),wq(r['sr'][k2],w[k2],(50,))[0],wq(d.r.values[k1],w[k1],(50,))[0]))
 # hits charged to the man nearest the line
-h_=(held(m.bases)); both('== hits of 1,000 low balls charged to the man nearest the line (caught balls out), all states')
+h_=(held(m.bases)); both('== hits of 100 low balls charged to the man nearest the line (caught balls out), all states')
 S_=[x for x in SETS]; A_={}
 for nm,d,w in S_:
     u=sp(d,w); V=np.zeros((len(d),4)); 
@@ -29,5 +29,5 @@ both('== balls nearest his line of 100 low balls; hits of 100 by feet aside of h
 for p,n in MEN[:4]:
     for nm,d,w in S_:
         j,f=A_[nm]; q=j==p; both('  %-7s %-9s share %.1f | %s'%(n,nm,share(d,w,q,al(d))[0],'  '.join('%.1f e%.1f (%.0f)'%(*share(d,w,d.hit.values,q&(f>=a)&(f<b))[:2],share(d,w,(f>=a)&(f<b),q)[0]) for a,b in ((0,8),(8,16),(16,24),(24,32),(32,999)))))
-both('== through the middle: of 1,000 low balls, direction within 5 degrees of centre: balls | hits')
+both('== through the middle: of 100 low balls, direction within 5 degrees of centre: balls | hits')
 for nm,d,w in S_: k=(d.g.abs()<5).values; both('  %-9s %s | %s'%(nm,fr(share(d,w,k,al(d))),fr(share(d,w,k&d.hit.values,al(d)))))
