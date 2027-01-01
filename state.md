@@ -42367,3 +42367,117 @@ No start back mends second. In ours every such catch is a race at the bag. When 
 - **What cancels, inside every pooled pin:** second too many against first (at .8 to 1.2 s in the air 21.8 for 36.8) and third (not forced, 2.6 for 21.7) too few. Crowding is in MLB's rows (one man is doubled off a play) and not in a paper that races each runner alone.
 - **Told and got (mine): one of four.** The split at second is there, as 644 already had it; the covering man, the fit and the order by who caught it all went against me.
 - **Ruled.** (1) **The doubled-off runner is not built before the judged run.** `t14`'s caught-ball rule stays as it is (too few under 25 degrees, too many in the air; 710). In the pass rule, double plays are judged with caught balls out of both sides, and the catches-in rows are named as a known miss. (2) **Outside question 31** is written: `docs/overhaul/r24/gemini/runner-doubled-off-at-second.md`; one question at a time, so it waits for answer 30. (3) **Beside the errors' build (716), measuring only, now: step 7b2f48 (report 717), the pass rule's ruler:** every candidate row of the judged play in its group, MLB with its error, today's game and `t14` on the spent seasons, and how often a right model and MLB's own single years would pass. Brief `docs/overhaul/r24/07b2f48-the-pass-rules-ruler.md`. I write the pass rule from it, before seeds 687 to 690 are played.
+
+### 717. Step 7b2f48: the pass rule's ruler for the ground ball's judged play (measuring only; no lever, no arm, NO VERDICT). **No rule with "none past three errors" over these 75 rows can pass a right model 9 times in 10: that line alone lets through 83 of 100, 67 when the errors are worked out as the rule would. "None past FOUR" with A 3, B 2, C 3, D 3, E 2, F 2 past two passes 92 and 90, and each of MLB's own years would pass it. On the spent seasons `t14` is nearer MLB than today's game in every group** (Jan 1, 2027; `claude/r24-07b2f48`; nothing in `js/` or `tools/tests`; seasons 631 to 634; 687 to 690 not played)
+
+*Proof: c40, levers off `7aa3cff8`, `t14` `6b9d2de7`, all checks passed. Balls in play a game: MLB 51.3, today 51.9, `t14` 51.4; low balls read 21.9, 22.9, 21.9. Every row, with MLB's years, both arms and errors: `tools/lib/audit/r24-07b2f48/out/rows.txt`. C, D and E agree with 709's printed numbers.*
+
+🚩 **For you to rule on**
+1. **The form of the rule.** "None past three" is too tight for 75 rows. Two forms reach 9 in 10 both ways (part 2). The first was in the plan; the second I added after the simulation ran.
+2. **`t14`'s misses are in A, B and F, not in the double play.** A right model has 1 row of 18 past two in A; `t14` has 6, four of them past three. F: 9 of 15.
+3. **C, D and E are weak tests on these seasons:** many of their rows are what `t10` to `t14` were pinned to, here. Their low numbers don't say how they'll read on new seeds.
+4. **Nearer in every group isn't nearer on every row:** 9 rows past two errors in `t14` are further off than in today's game (part 3).
+
+#### Part 1. The rows past two errors in `t14` (25 of 75; ** past three)
+| Row | MLB | today | `t14` |
+|---|---|---|---|
+| A hits of 1,000, under 75 mph, under -10 degrees | 131.8 | 176.7 (+10.6**) | 140.5 (+2.8) |
+| A 75 to 90, under -10 | 82.0 | 84.7 (+.3) | 90.8 (**+3.3**) |
+| A 75 to 90, -10 to 0 | 141.8 | 139.1 (-.5) | 155.9 (+2.9) |
+| A 90 up, -10 to 0 | 314.5 | 344.3 (+7.6**) | 336.6 (**+5.6**) |
+| A hits at -27 to -9 degrees, of 1,000 low balls | 52.6 | 55.3 (+2.6) | 57.7 (**+5.9**) |
+| A hits at -9 to 9 degrees | 59.2 | 70.8 (+12.1**) | 64.8 (**+6.8**) |
+| B hits, first | 4.7 | 7.0 (+7.2**) | 4.0 (-2.4) |
+| B hits, third | 19.8 | 25.2 (+9.4**) | 18.2 (**-3.5**) |
+| B hits, short | 16.7 | 24.7 (+10.5**) | 19.8 (**+4.4**) |
+| B hits, pitcher | 8.7 | 10.5 (+3.7**) | 9.7 (+2.7) |
+| C gone of 100, second | 76.2 | 68.0 (-8.3**) | 78.6 (+2.3) |
+| C gone, the four, 75 to 90 mph | 74.2 | 73.6 (-.7) | 78.9 (**+4.6**) |
+| C gone, the four, fast runner | 70.1 | 70.0 (-.1) | 72.5 (+2.6) |
+| D double plays, the four | 44.8 | 38.8 (-9.1**) | 46.4 (+2.7) |
+| D double plays, the four, under 75 mph | 25.4 | 15.1 (-10.3**) | 21.3 (**-3.8**) |
+| D first feeds, one out | 5.6 | 13.7 (+6.8**) | 7.6 (+2.3) |
+| F own glove, third | 1.7 | 1.4 (-1.9) | 1.9 (+2.6) |
+| F throw, first | .3 | .3 (-.8) | .1 (**-3.8**) |
+| F throw, second | .2 | .6 (+4.2**) | .6 (**+6.2**) |
+| F throw, third | 1.4 | .9 (-5.7**) | .9 (**-5.3**) |
+| F throw, pitcher | .9 | .5 (-3.8**) | .5 (**-4.1**) |
+| F the words' kinds, first | .6 | 0 (-10.6**) | .2 (**-5.5**) |
+| F words, second | .7 | .3 (-8.0**) | .9 (+2.3) |
+| F words, third | .6 | 0 (-11.6**) | .4 (**-3.4**) |
+| F words, short | .8 | .3 (-9.2**) | .6 (-2.2) |
+
+- **E has none** (pitcher gone 46.7 for 44.7, out at second 90.4 for 89.9, turned 66.1 for 64.8, double plays 27.9 for 26.1; catcher gone 14.7 for 15.8, double plays 2.5 for 4.4 on 114 balls).
+- **Group G, read only:** runs a team-game 4.51 today, 4.39 `t14`. With a second man on, double plays of 100 had past two errors in `t14` (MLB, `t14`): first and second, first base 9.1, 24.7; third 47.3, 39.2; short 53.4, 59.9; first and third, second 36.5, 49.1; third 31.3, 41.8; full, pitcher 29.1, 42.8.
+- **Where two readers differ:** I took 714's count of first base's "gone" (MLB's step-then-throw plays out of it; ours never has them), not 706's.
+
+**The known misses and the rows they touch (so nothing is judged and excused at once):**
+| Known miss | Touches |
+|---|---|
+| who has the chop by speed; the pitcher's slow level balls (712a) | B pitcher most; the "out of" of E and of F's pitcher |
+| pick-up feet's 90th (712a) | none directly |
+| double play on soft balls inside 30 ft (29.5 for 42.8, 24.8 for 39.0); the feed at 30 to 45 ft, +7.1 (714a) | 🚩 **D the four under 75 mph (-3.8: this miss itself)**; D second, short, the four; himself, second and short |
+| first's "himself" by speed; his feed from past 22 ft, 33 for 9 (709a) | 🚩 **D "feed, one out" (+2.3)**; D "himself", "himself then second" by level |
+| double plays with caught balls in (715a) | none (out of both sides) |
+| errors on hits and "other" (707) | none (kinds left out) |
+
+*The two flagged rows are in D by the brief's list and are known misses too. I've left them in; whether they stay is yours, and it should be settled without leaning on the numbers above.*
+
+#### Part 2. How often a right model passes (seed 717, 100,000 draws)
+**Method.** A right model's errors off are normal, spread 1, correlated as the balls they share make them: the pull of every ball on every row, summed, MLB's and `t14`'s (66 of 2,775 pairs past .3, the largest .77). *Way 1* takes the errors as known. *Way 2* draws each year and season apart and works the errors out again as the rule would. Way 2 is the harsher one: an error made from three years is sometimes too small by luck. It may be a little too harsh, since extra spread between years is only ever added. Treating rows as independent changes little (82 for 83).
+
+Share passing "at most k past two, none past three" (way 1 / way 2):
+| Group (rows) | k=0 | 1 | 2 | 3 | 4 | none past three alone |
+|---|---|---|---|---|---|---|
+| A (18) | 45/38 | 78/70 | 91/83 | 95/86 | 95/86 | 95/86 |
+| B (5) | 79/78 | 97/95 | 99/97 | 99/97 | 99/97 | 99/97 |
+| C (16) | 52/54 | 81/83 | 92/92 | 95/94 | 96/95 | 96/95 |
+| D (15) | 55/48 | 83/78 | 92/88 | 95/90 | 96/91 | 96/91 |
+| E (6) | 78/75 | 94/94 | 98/96 | 98/96 | 99/96 | 99/96 |
+| F (15) | 50/56 | 83/86 | 94/94 | 96/95 | 96/95 | 96/95 |
+| **all 75** | | | | | | **83/67** |
+
+| Whole rule, A to F together | k: A B C D E F | way 1 | way 2 |
+|---|---|---|---|
+| none past three | 5 2 4 4 3 4 (more doesn't help) | 82 | 66 |
+| none past 3.5 | 5 3 5 5 3 4 (more doesn't help) | 97 | 87 |
+| **none past four** | **3 2 3 3 2 2** | **92** | **90** |
+| *added after the first run:* at most two of ALL rows past three, none past four | 4 2 3 3 2 3 | 95 | 92 |
+
+**MLB's own years, each against the other two** (error: the larger of their sampling and their spread; past two):
+| | A | B | C | D | E | F | past three |
+|---|---|---|---|---|---|---|---|
+| 2024 | 2 | 1 | 0 | 0 | 1 | 0 | one: A, 90 up under -10, +3.0 |
+| 2025 | 3 | 0 | 0 | 0 | 0 | 1 | one: A, under 75, 0 up, +3.6 |
+| 2026 | 0 | 0 | 1 | 2 | 0 | 0 | none |
+
+- **2024 and 2025 would fail "none past three"; all three pass both rules at 9 in 10.**
+- **Our null pair:** `t14n` against `t14`: one row of 75 past two (and past three: infield hits, slowest batters, +3.2). Against MLB `t14n` has 23 past two and 13 past three, `t14` 25 and 14; by group A 5 B 3 C 3 D 5 E 0 F 7 for 6, 4, 3, 3, 0, 9.
+
+#### Part 3. Nearer MLB (mean of squared errors off; a right model is about 1)
+| Group | today (its null copy) | `t14` (its null copy) | spread of a null difference, today and `t14` | the difference, in the larger spread |
+|---|---|---|---|---|
+| A | 58.0 (47.8) | 8.8 (7.4) | 9.1, 2.0 | 5.4 |
+| B | 98.9 (53.9) | 9.4 (6.4) | 23.3, 3.3 | 3.8 |
+| C | 65.9 (66.1) | 2.9 (3.0) | 5.0, .8 | 12.6 |
+| D | 60.1 (56.7) | 2.8 (4.3) | 5.3, 1.3 | 10.7 |
+| E | 21.6 (27.3) | .3 (1.0) | 2.5, .7 | 8.5 |
+| F | 41.1 (41.3) | 10.9 (8.3) | 2.6, 2.3 | 11.5 |
+
+- **As a read, not a verdict: `t14` is nearer in all six,** each by more than two spreads (35 ways of splitting an arm's eight seasons into four and four). Between two arms both near MLB, a difference under about 2 to 7 in the number, by group, is noise.
+- **What cancels inside the groups.** Further off in `t14` than today and past two: hits on 75 to 90 mph balls in both lower launch bands; hits at -27 to -9 degrees; gone at 75 to 90 mph and with a fast runner; third's own glove; throws of first, second and the pitcher. Rows nearer: A 14 of 18, B 5 of 5, C 14 of 16, D 13 of 15, E 6 of 6, F 11 of 15.
+- **Squares reward mending the worst row:** part of today's number in C and F comes from plays today's code can't make (the failed feed, the runner's extra base, the feed's error).
+
+#### Told and got
+- **The architect:** 1 (nearer in every group) right. 2 (one in ten past two, none past three, under 9 in 10) right: no k reaches it. 3 (a year with a row past three) right, 2024 by a hair, 2025 clearly.
+- **Mine:** 1 half (wrong on A; B is far nearer, not a little). 2 about right (at most 7 of 75: 81 by way 1 for my 75; "none past three" costs 17 for my 15). 3 right. 4 right.
+
+#### Chosen or changed after something was seen
+- **After proof lines, before any row:** how F tells a throw from a fumble (today's recorder calls both "kind 3"); noted in `plan.md`, and the same 1,090 throws in `t14` either way.
+- **After the simulation's first run:** the rule form "at most two of all rows past three". The script also crashed at the looser caps, where my start test asked for 97 with the cap in it; it now goes by the count alone, as it did at three. No row was added or dropped.
+- *Said, not acted on:* the four's double plays overlap the rows by man and by speed, so one miss can count three times; the catcher's double plays rest on 5 plays in MLB.
+
+#### Claude's defaults
+The cuts of A (launch -10 and 0; strips 18 degrees wide; sprint 26, 27, 28 ft/s); the sprint page's speed for MLB's batter; way 2 beside way 1; a year judged against the other two with THEIR spread (against all three years' spread no year could ever fail); four splits of eight seasons for the null spread.
+
+**Not verified:** nothing on unplayed seeds; the weights to MLB's mix are taken as exact in the simulation. **Next:** the architect writes the pass rule; F is read again on 7b2f47's arm (its correlations are `t14`'s).

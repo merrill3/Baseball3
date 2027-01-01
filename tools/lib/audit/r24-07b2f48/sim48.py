@@ -21,12 +21,21 @@ def whole(K,cap):
         r.append(100*ok.mean())
     return r
 for cap in (3,3.5,4):
-    K={G:next(k for k in range(20) if min((lambda c,x:100*((c<=k)&~x).mean() if cap>3 else 100*(c<=k).mean())(*cnt(z,g==G,cap)) for z in (z1,z2))>=97) for G in GS}; K0=dict(K)
+    K={G:next(k for k in range(20) if min(100*(cnt(z,g==G,cap)[0]<=k).mean() for z in (z1,z2))>=97) for G in GS}; K0=dict(K)
     while min(whole(K,cap))<90 and sum(K.values())<40:
         best=max(GS,key=lambda G:min(whole(dict(K,**{G:K[G]+1}),cap)))
         if min(whole(dict(K,**{best:K[best]+1}),cap))-min(whole(K,cap))<.05: break
         K[best]+=1
     print('none past %.1f: start %s whole %s | end %s whole by way 1 and 2: %s'%(cap,K0,' '.join('%.1f'%v for v in whole(K0,cap)),K,' '.join('%.1f'%v for v in whole(K,cap))))
+print('ADDED after the first run (not in plan.md): of ALL rows at most m past three, none past four, and the k a group')
+for m_ in (1,2):
+    for K in ({'A':3,'B':1,'C':3,'D':3,'E':2,'F':2},{'A':4,'B':2,'C':3,'D':3,'E':2,'F':3},{'A':5,'B':2,'C':4,'D':4,'E':3,'F':4}):
+        r=[]
+        for z in (z1,z2):
+            a=np.abs(z); ok=((a>3).sum(1)<=m_)&~(a>4).any(1)
+            for G in GS: ok&=(a[:,g==G]>2).sum(1)<=K[G]
+            r.append(100*ok.mean())
+        print('  m %d, k %s: way 1 %.1f, way 2 %.1f'%(m_,' '.join('%s%d'%x for x in K.items()),*r))
 def show(t,z):
     print(t,' '.join('%s %d/%d'%(G,(np.abs(z[g==G])>2).sum(),(np.abs(z[g==G])>3).sum()) for G in GS),'| all %d/%d, mean squared %s'%((np.abs(z)>2).sum(),(np.abs(z)>3).sum(),' '.join('%.1f'%(z[g==G]**2).mean() for G in GS)),'| past three:','; '.join('%s %s %+.1f'%(g[i],M['n'][i],z[i]) for i in np.where(np.abs(z)>3)[0]))
 print('MLB\'s years against the other two (past two / past three)')
