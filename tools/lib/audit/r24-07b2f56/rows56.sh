@@ -7,5 +7,5 @@ for K in k75 P Q R; do python3 -I -W ignore read50.py t16f t16fn $K ${K}n rows54
 python3 -I -W ignore read50.py t16f t16fn t16fn t16f rows54_t16fn > /dev/null; python3 -I -W ignore read50.py t16f t16fn Pn P rows54_Pn > /dev/null
 cp out/other50_54*.txt out/rows54_*.txt ../r24-07b2f54/out/; cd ../r24-07b2f54
 sed "s/('k50','k75','k150')/('k75','P','Q','R')/; s/if a=='k50'/if a=='k75'/" over90.py > over56.py; sed "s/('k50','k75','k150')/('k75','P','Q','R','t16fn','Pn')/" moves.py > moves56.py
-python3 over56.py > $O/over90.txt; python3 moves56.py > /dev/null; cp out/moves.txt $O/moves.txt
+python3 ./over56.py > $O/over90.txt; python3 moves56.py > /dev/null; cp out/moves.txt $O/moves.txt
 for K in k75 P Q R; do cp out/other50_54$K.txt $O/other_$K.txt; cp out/rows54_$K.txt $O/rows_$K.txt; done
