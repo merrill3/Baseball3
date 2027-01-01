@@ -36,3 +36,6 @@ Mean of squared errors off for each group, `none` and `t14`, with both null copi
 2. All groups together, "at most one in ten past two and none past three": a right model passes about 75 in 100 by way 1; "none past three" alone costs about 15.
 3. MLB's years: at least one row past three in the 75 in some year: 3 in 5.
 4. `t14` has at least one row past three errors in A and in F; most in C and D inside two.
+
+## Mended before any row was read (proof lines only seen)
+"Kind 3" is a fumble AND a wild throw in today's game (3,617 of its 3,621 errors), so F's split as first written can't be read there. **A throw is now: code E, no misplay, and the throw stage reached** (rec28's "batter to first" is filled; in `ball.js` a fumble returns before it). Own glove: every other code E of his. The same rule on both arms. The words' kinds leave out plays already code E (none overlap).
