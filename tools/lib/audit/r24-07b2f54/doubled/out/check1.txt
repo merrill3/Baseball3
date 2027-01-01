@@ -1,0 +1,12 @@
+all         full 44.1 (44 42 46) 6.0 of 68 | two strikes 25.8 (23 23 33) 3.5 of 256 | rest 31.8 (28 32 35) 1.9 of 614 | not full 30.0 (27 30 34) 2.3 of 870 | full less not full +14.1 (6.4) PAST TWO
+   not full, by tries: 2 or fewer 24.1 (20 23 30) 3.0 of 220 | 3 to 14 31.3 (26 31 36) 3.0 of 412 | 15 or more 33.2 (35 31 34) 3.1 of 238 | most less fewest +9.1 (4.3) PAST TWO
+FULL COUNT share: 7.2 (5 8 9) 1.2 of 938
+WORTH of going runners, of 100 catches: 1.0 (0.5)
+full count by tries: 2 or fewer 42.1 (75 22 50) 15.2 of 19 THIN | 3 to 14 34.6 (29 56 20) 10.7 of 26 THIN | 15 or more 56.5 (40 50 67) 10.3 of 23 THIN
+under .8 s  full 66.7 (67 0 100) 29.4 of 6 THIN | two strikes 53.3 (50 67 33) 12.9 of 15 THIN | rest 69.0 (30 87 76) 17.4 of 42 | not full 64.9 (38 81 70) 13.0 of 57 | full less not full +1.8 (32.2)
+   not full, by tries: 2 or fewer 70.0 (50 100 67) 14.7 of 10 THIN | 3 to 14 64.3 (25 83 75) 18.2 of 28 THIN | 15 or more 63.2 (50 71 67) 11.1 of 19 THIN | most less fewest -6.8 (18.4)
+.8 to 1.2   full 62.5 (67 58 64) 8.6 of 32 | two strikes 44.4 (41 50 43) 5.9 of 72 | rest 42.9 (40 45 44) 3.3 of 224 | not full 43.2 (40 46 44) 2.9 of 296 | full less not full +19.3 (9.0) PAST TWO
+   not full, by tries: 2 or fewer 40.5 (45 38 38) 5.7 of 74 | 3 to 14 43.1 (34 48 49) 4.8 of 137 | 15 or more 45.9 (46 52 39) 5.4 of 85 | most less fewest +5.3 (7.9)
+1.2 up      full 20.0 (14 27 17) 7.3 of 30 | two strikes 15.4 (13 7 28) 6.2 of 169 | rest 20.1 (19 18 24) 2.1 of 348 | not full 18.6 (17 14 25) 3.2 of 517 | full less not full +1.4 (8.0)
+   not full, by tries: 2 or fewer 11.8 (7 7 22) 5.0 of 136 | 3 to 14 21.1 (22 16 26) 2.7 of 247 | 15 or more 20.9 (22 15 27) 3.5 of 134 | most less fewest +9.1 (6.1)
+FLOOR (not full, 2 tries or fewer, over 1.2 s): 11.8 (7 7 22) 5.0 of 136
