@@ -7,4 +7,4 @@ From nothing, about 25 minutes, nearly all of it the fetch one request at a time
 - `joined` splits an error on a man ahead into `feed`; MLB's sit inside fumble and wild throw. Compare by `b1` (MLB) against `feed` or `b > 1` (ours).
 - 645's `lib645.py ours()` expects 58 levers and today's fumble: don't use it on `joined`.
 ## Not done
-Hang time and the sun (no field for either); MLB's man-ahead errors by base and kind; bases given on steal throws; how often MLB's infielder throws on an infield hit (no source found); our count of interference.
+Hang time and the sun (no field for either); bases given on steal throws; how often MLB's infielder throws on an infield hit (no source found); our count of interference.

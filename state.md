@@ -43679,7 +43679,7 @@ No try of home in any arm. Low balls are all parks', from the pitch files, not t
 | On a hit: MLB; joined | 41; 0 | 13; 0 | 10; 0 | 40; 0 | 53; 0 | 65; 0 | 91; 212 | 88; 207 | 103; 211 |
 | On an out: MLB; joined | 4; 0 | 2; 1 | 15; 0 | 27; 27 | 8; 1 | 28; 30 | 6; 0 | 6; 0 | 7; 0 |
 
-**176 and 256 are both right: the same plays through different doors.** All of them 254; bunts out **222**; the catcher out 209; only balls an infielder or the pitcher had first 176; of those, under 10 degrees 167 (707's own count, by the words and without Coors, was 176). **For a build the number is 222:** 188 on balls an infielder, the pitcher or the catcher had first, 39 of an infielder's with the outfielder's throw in hand (the two overlap the total by rounding and by a few plays charged to a second man).
+**176 and 256 are both right: the same plays through different doors.** All of them 254; bunts out **222**; the catcher out 209; only balls an infielder or the pitcher had first 176; of those, under 10 degrees 167 (707's own count, by the words and without Coors, was 176). **For a build the number is 222:** 183 on balls an infielder, the pitcher or the catcher had first, 39 on balls an outfielder had first.
 
 **The gap in reached on error, .436 a game (.433 by the kinds below) less .365** (722a had .434 and .361)
 
@@ -43752,9 +43752,9 @@ MLB also writes .117 a game as a fielder's choice though an error lost the out; 
 | **Infielder on a hit** | 222 missing, 315 bases, 75 runs | A hurried throw on an infield hit gets away; who throws, men on | Chance by man and men on; **how often MLB's man throws at all** | Chance of a hit yes; **per throw, no** |
 | **Missed catch** | 87 outs, 74 runs | Who covers the bag | Chance by who covers (645: the pitcher ten times the first baseman) | Yes; depends on our covering pitcher, too common (650c) |
 | **Bases given on a lost out** | 67 runs | By kind: a fumble stays near, a throw runs away, an outfield drop rolls | Shares for batter and each runner by kind | Shares yes; **where the ball goes, no** |
-| **Steal throw** | about 119 missing | Follows a made steal | Chance a steal; bases | Count yes (159 on 3,302 steals); bases not read here |
+| **Steal throw** | 112 missing on made steals | Follows a made steal | Chance a steal; bases | Count yes (159 on 3,302 steals); bases not read here |
 | **Wild throw, third then short** | batter's out only: 41 and 17 outs | Length and the man | By length and man (718) | Yes |
-| **Man ahead of the batter** | 74 outs, about 95 runs | Not one piece: any base, by fumble or throw | By base and kind | Total yes; not split here |
+| **Man ahead of the batter** | 74 outs, about 95 runs | Not one piece: any base, by fumble or throw | By base and kind | Yes, MLB: second 127 fumbles, 81 throws, 25 catches; third 12, 9, 2; home 11, 10, 4 |
 | **Drops** | 26 outs; infield 22 of them | Harder chance, more drops; an outfielder's run past 80 ft | By catch chance | Yes, on 232 drops; **hang, no** |
 | Foul flies; on caught balls | 22; 29 | | | Counts only |
 | The turn | nothing short | | | |
