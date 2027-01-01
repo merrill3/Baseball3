@@ -1,0 +1,7 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; none 51.9 | 22.9; t12b 51.2 | 21.8; rows in play that are fouls: 0
+none under 10: runners on 2261; going 43, doubled off 37; not going 2218, doubled off 0; last out by the man himself 0 of 36 plays; seconds to the catch, middle 0.96
+none 10 to 25: runners on 1889; going 43, doubled off 39; not going 1846, doubled off 212; last out by the man himself 63 of 251 plays; seconds to the catch, middle 1.33
+none 25 up: runners on 9256; going 190, doubled off 184; not going 9066, doubled off 0; last out by the man himself 0 of 182 plays; seconds to the catch, middle 5.50
+t12b under 10: runners on 2065; going 36, doubled off 34; not going 2029, doubled off 0; last out by the man himself 0 of 34 plays; seconds to the catch, middle 1.00
+t12b 10 to 25: runners on 1924; going 30, doubled off 28; not going 1894, doubled off 127; last out by the man himself 51 of 155 plays; seconds to the catch, middle 1.36
+t12b 25 up: runners on 10496; going 215, doubled off 209; not going 10281, doubled off 0; last out by the man himself 0 of 207 plays; seconds to the catch, middle 5.80

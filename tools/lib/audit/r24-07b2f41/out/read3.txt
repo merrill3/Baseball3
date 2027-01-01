@@ -1,0 +1,28 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t11 51.2 | 21.8; t12b 51.2 | 21.8; rows in play that are fouls: 0
+MLB rows the old flag calls caught: 504, double plays 206
+t11 caught by the log 613, by the old flag 615, both 613; doubled off 14, of them code DP 0
+t12b caught by the log 585, by the old flag 585, both 585; doubled off 22, of them code DP 0
+first A catches out    MLB  33.9 (32 34 36) 1.1 n 1706 | t11  40.0 (43 37 41 38) 1.5 n 1624* | t12b  39.2 (37 43 36 41) 1.6 n 1627*
+first B in, alike      MLB  37.5 (35 38 39) 1.2 n 1831 | t11  37.2 (41 34 38 36) 1.5 n 1749 | t12b  36.7 (35 41 33 38) 1.8 n 1741
+first C in, as printed MLB  37.5 (35 38 39) 1.2 n 1831 | t11  37.1 (41 34 38 36) 1.5 n 1749 | t12b  36.6 (35 41 33 38) 1.7 n 1741
+   gaps A +6.1 +5.3 | B -0.4 -0.8 | C -0.4 -0.9 | C less B -0.1 -0.1 | of 100 balls caught: MLB 6.8, ours 7.1 6.5; two of 100 catches: MLB 87.2, ours 0.8 1.8
+second A catches out   MLB  43.4 (44 43 44) 0.8 n 3829 | t11  44.8 (42 44 46 47) 1.1 n 5044 | t12b  44.6 (43 45 43 48) 1.2 n 5009
+second B in, alike     MLB  43.1 (43 42 43) 0.8 n 3934 | t11  43.6 (41 43 44 46) 1.0 n 5192 | t12b  43.6 (42 44 42 47) 1.1 n 5143
+second C in, as printed MLB  43.1 (43 42 43) 0.8 n 3934 | t11  43.5 (41 43 44 46) 1.0 n 5192 | t12b  43.5 (42 44 42 46) 1.1 n 5143
+   gaps A +1.5 +1.3 | B +0.5 +0.5 | C +0.4 +0.4 | C less B -0.0 -0.1 | of 100 balls caught: MLB 2.7, ours 2.9 2.6; two of 100 catches: MLB 34.3, ours 1.4 4.5
+third A catches out    MLB  40.6 (40 42 40) 0.9 n 3280 | t11  41.7 (42 41 40 44) 0.9 n 3820 | t12b  41.7 (42 40 42 42) 0.8 n 3862
+third B in, alike      MLB  39.7 (39 41 39) 0.8 n 3402 | t11  40.3 (41 39 38 43) 0.9 n 3968 | t12b  40.3 (41 39 41 41) 0.8 n 4001
+third C in, as printed MLB  39.7 (39 41 39) 0.8 n 3402 | t11  40.2 (41 39 38 42) 0.9 n 3968 | t12b  40.2 (41 39 41 40) 0.8 n 4001
+   gaps A +1.1 +1.1 | B +0.6 +0.7 | C +0.5 +0.5 | C less B -0.2 -0.1 | of 100 balls caught: MLB 3.6, ours 3.7 3.5; two of 100 catches: MLB 14.8, ours 4.1 3.6
+short A catches out    MLB  54.9 (55 56 54) 0.8 n 3761 | t11  52.2 (54 52 53 50) 0.8 n 5266* | t12b  56.2 (55 54 56 60) 1.3 n 5263
+short B in, alike      MLB  54.0 (54 55 53) 0.8 n 3862 | t11  51.0 (52 50 52 49) 0.7 n 5404* | t12b  54.9 (53 53 55 59) 1.3 n 5409
+short C in, as printed MLB  54.0 (54 55 53) 0.8 n 3862 | t11  50.9 (52 50 52 49) 0.7 n 5404* | t12b  54.7 (53 53 54 59) 1.3 n 5409
+   gaps A -2.7 +1.3 | B -3.0 +0.9 | C -3.1 +0.7 | C less B -0.1 -0.1 | of 100 balls caught: MLB 2.6, ours 2.6 2.7; two of 100 catches: MLB 18.8, ours 2.9 5.5
+pitcher A catches out  MLB  26.1 (30 23 26) 2.2 n 1067 | t11  29.3 (29 30 26 32) 1.4 n 1639 | t12b  28.7 (26 31 30 28) 1.2 n 1681
+pitcher B in, alike    MLB  27.0 (31 24 27) 2.1 n 1118 | t11  28.4 (28 29 25 32) 1.5 n 1695 | t12b  27.9 (25 30 29 27) 1.2 n 1733
+pitcher C in, as printed MLB  27.0 (31 24 27) 2.1 n 1118 | t11  28.4 (28 29 25 32) 1.4 n 1695 | t12b  27.8 (25 30 29 27) 1.2 n 1733
+   gaps A +3.3 +2.6 | B +1.4 +0.9 | C +1.4 +0.8 | C less B -0.1 -0.1 | of 100 balls caught: MLB 4.6, ours 3.3 3.0; two of 100 catches: MLB 47.1, ours 1.8 1.9
+the four A catches out MLB  44.8 (45 45 45) 0.4 n 12576 | t11  46.0 (46 45 46 47) 0.4 n 15754* | t12b  47.2 (46 47 46 50) 0.8 n 15761*
+the four B in, alike   MLB  44.7 (44 45 44) 0.4 n 13029 | t11  44.5 (45 43 45 45) 0.4 n 16313 | t12b  45.8 (45 46 45 48) 0.8 n 16294
+the four C in, as printed MLB  44.7 (44 45 44) 0.4 n 13029 | t11  44.5 (45 43 45 45) 0.4 n 16313 | t12b  45.7 (45 46 45 48) 0.8 n 16294
+   gaps A +1.2 +2.4 | B -0.1 +1.1 | C -0.2 +1.0 | C less B -0.1 -0.1 | of 100 balls caught: MLB 3.5, ours 3.4 3.3; two of 100 catches: MLB 40.2, ours 2.3 3.9

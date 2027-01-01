@@ -1,0 +1,18 @@
+# 7b2f41 (710): MLB's balls caught in the air with a man on, under two out, every launch: who, which base, doubled off. Words read, never kept or printed: counts only. Fills /root/w/m41.pkl.   python3 -I -W ignore mlb41.py
+import glob,pandas as pd,numpy as np; W='/root/w/'
+C='game_pk at_bat_number events des home_team launch_speed launch_angle hit_location on_1b on_2b on_3b outs_when_up game_date'.split()
+d=pd.concat([pd.read_csv(f,encoding='utf-8-sig',usecols=C,low_memory=False) for f in sorted(glob.glob(W+'bip/bip-*.csv'))],ignore_index=True); d=d[d.events.notna()].drop_duplicates(['game_pk','at_bat_number'],keep='last')
+print('PROOF balls in play a game: MLB %.1f'%(len(d)/d.game_pk.nunique())); d['y']=d.game_date.str[:4].astype(int); s=d.des.fillna('').str.lower()
+d=d[~s.str.contains('bunt')&(d.home_team!='COL')&d.launch_angle.notna()&(d.outs_when_up<2)&(d.on_1b.notna()|d.on_2b.notna()|d.on_3b.notna())].copy(); s=d.des.fillna('').str.lower()
+air=s.str.contains(r'\b(?:lines|flies|pops) (?:out|into)|sacrifice fly')&~d.events.isin(['single','double','triple','home_run','field_error','catcher_interf']); force=air&s.str.contains('force out|fielder.s choice'); print('in the air by the words %d, "force out" among them (left out: a dropped ball) %d'%(air.sum(),force.sum())); d=d[air&~force].copy(); s=s[d.index]
+d['who']=pd.to_numeric(d.hit_location,errors='coerce'); q=s.str.extract(r'(pitcher|catcher|first baseman|second baseman|shortstop|third baseman|left fielder|center fielder|right fielder)')[0].map({n:i+1 for i,n in enumerate('pitcher,catcher,first baseman,second baseman,third baseman,shortstop,left fielder,center fielder,right fielder'.split(','))}); print('who: hit location missing %d; agrees with the words on %.2f of 100 of %d'%(d.who.isna().sum(),100*(q==d.who)[q.notna()&d.who.notna()].mean(),(q.notna()&d.who.notna()).sum())); d['st']=q; d['who']=d.who.fillna(q)
+for k,b in enumerate(('1st','2nd','3rd')):
+    d['on%d'%(k+1)]=d['on_%db'%(k+1)].notna(); d['off%d'%(k+1)]=s.str.contains('doubled off %s'%b); d['at%d'%(k+1)]=s.str.contains('out at %s'%b)
+d['home']=s.str.contains('out at home'); d['dp']=d.events.str.contains('double_play|triple_play'); d['tp']=d.events.str.contains('triple'); off=d.off1|d.off2|d.off3; inf=d.who.isin([1,3,4,5,6])
+print('events among infielders\' and pitchers\' catches:',d.events[inf].value_counts().to_dict())
+for n,g in (('infielder or pitcher',d[inf]),('the rest',d[~inf])):
+    print(n,len(g),'| double play by the event',g.dp.sum(),'| words "doubled off" 1st 2nd 3rd',[int(g['off%d'%k].sum()) for k in (1,2,3)],'| "out at" 1st 2nd 3rd home',[int(g['at%d'%k].sum()) for k in (1,2,3)]+[int(g.home.sum())],'| event says two and no "doubled off"',int((g.dp&~off[g.index]).sum()),'| "doubled off" and no event',int((~g.dp&off[g.index]).sum()))
+    z=g[g.dp&~off[g.index]]; print('   those: "out at" the base with a man on it at the pitch',[int((z['at%d'%k]&z['on%d'%k]).sum()) for k in (1,2,3)],'; a base ahead',int(((z.at2&z.on1&~z.on2)|(z.at3&z.on2&~z.on3)|z.home).sum()),'; men on',z[['on1','on2','on3']].sum().to_dict(),'; no "out at" either',int((~(z.at1|z.at2|z.at3|z.home)).sum()))
+for k in (1,2,3): d['db%d'%k]=d.dp&d['at%d'%k]&d['on%d'%k]   # the words say "out at 1st", never "doubled off": an out at a base a man held at the pitch, on a play that made two
+d['la'],d['ev']=d.launch_angle,d.launch_speed; d['gp'],d['ab']=d.game_pk,d.at_bat_number; d['outs']=d.outs_when_up
+d.drop(columns=['des','on_1b','on_2b','on_3b','home_team','game_date','hit_location','launch_angle','launch_speed','outs_when_up','game_pk','at_bat_number']).to_pickle(W+'m41.pkl')
