@@ -1,0 +1,1 @@
+batter-years 1518: home-to-first less seconds since hit at 90 ft: 0.340 0.385 0.440 0.490 0.530, mean 0.436, correlation 0.923; each: 4.24 4.33 4.44 4.59 4.74 | 3.85 3.92 4.01 4.13 4.25

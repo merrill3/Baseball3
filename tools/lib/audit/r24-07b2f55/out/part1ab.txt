@@ -1,0 +1,36 @@
+low balls a game read here: MLB 154210 rows in all; ours {'t16f': 197968, 'k75': 199995} (high parks out)
+1a. batter to first, 10 25 50 75 90. MLB: page seconds, weighted by his low balls (rows with no page number: 2.3 of 100)
+all            MLB 4.23 4.32 4.43 4.58 4.73 (+-0.003, n 150736) | t16f page-like 4.22 4.32 4.43 4.53 4.66 ; as played 4.22 4.32 4.43 4.53 4.66 | k75 page-like 4.22 4.32 4.42 4.53 4.67 ; as played 4.22 4.32 4.42 4.53 4.67
+left           MLB 4.20 4.28 4.39 4.52 4.66 (+-0.006, n 66662) | t16f page-like 4.17 4.25 4.34 4.45 4.60 ; as played 4.17 4.25 4.34 4.45 4.60 | k75 page-like 4.17 4.25 4.34 4.44 4.60 ; as played 4.17 4.25 4.34 4.44 4.60
+right          MLB 4.27 4.36 4.47 4.63 4.77 (+-0.002, n 84074) | t16f page-like 4.28 4.38 4.46 4.56 4.70 ; as played 4.28 4.38 4.46 4.56 4.70 | k75 page-like 4.28 4.38 4.46 4.57 4.70 ; as played 4.28 4.38 4.46 4.57 4.70
+<26.5          MLB 4.50 4.59 4.69 4.78 4.86 (+-0.012, n 36791) | t16f page-like 4.58 4.65 4.70 4.81 4.89 ; as played 4.58 4.65 4.70 4.81 4.89 | k75 page-like 4.58 4.65 4.70 4.81 4.89 ; as played 4.58 4.65 4.70 4.81 4.89
+<26.5 L        MLB 4.47 4.54 4.62 4.73 4.80 (+-0.015, n 16985) | t16f page-like 4.52 4.56 4.65 4.73 4.78 ; as played 4.52 4.56 4.65 4.73 4.78 | k75 page-like 4.52 4.56 4.65 4.73 4.82 ; as played 4.52 4.56 4.65 4.73 4.82
+<26.5 R        MLB 4.59 4.66 4.73 4.82 4.91 (+-0.009, n 19806) | t16f page-like 4.64 4.68 4.72 4.85 4.92 ; as played 4.64 4.68 4.72 4.85 4.92 | k75 page-like 4.64 4.68 4.72 4.83 4.92 ; as played 4.64 4.68 4.72 4.83 4.92
+26.5-28        MLB 4.32 4.39 4.46 4.54 4.61 (+-0.000, n 59325) | t16f page-like 4.34 4.41 4.45 4.51 4.57 ; as played 4.34 4.41 4.45 4.51 4.57 | k75 page-like 4.33 4.40 4.45 4.52 4.57 ; as played 4.33 4.40 4.45 4.52 4.57
+26.5-28 L      MLB 4.28 4.35 4.41 4.48 4.53 (+-0.006, n 27896) | t16f page-like 4.31 4.33 4.37 4.43 4.47 ; as played 4.31 4.33 4.37 4.43 4.47 | k75 page-like 4.31 4.33 4.37 4.43 4.47 ; as played 4.31 4.33 4.37 4.43 4.47
+26.5-28 R      MLB 4.38 4.44 4.50 4.59 4.65 (+-0.003, n 31429) | t16f page-like 4.43 4.45 4.49 4.55 4.59 ; as played 4.43 4.45 4.49 4.55 4.59 | k75 page-like 4.43 4.45 4.49 4.56 4.59 ; as played 4.43 4.45 4.49 4.56 4.59
+28+            MLB 4.16 4.22 4.29 4.36 4.42 (+-0.006, n 54620) | t16f page-like 4.14 4.21 4.28 4.35 4.39 ; as played 4.14 4.21 4.28 4.35 4.39 | k75 page-like 4.14 4.21 4.28 4.35 4.39 ; as played 4.14 4.21 4.28 4.35 4.39
+28+ L          MLB 4.12 4.18 4.25 4.29 4.35 (+-0.003, n 21781) | t16f page-like 4.10 4.14 4.21 4.25 4.28 ; as played 4.10 4.14 4.21 4.25 4.28 | k75 page-like 4.10 4.14 4.21 4.25 4.28 ; as played 4.10 4.14 4.21 4.25 4.28
+28+ R          MLB 4.21 4.27 4.33 4.40 4.45 (+-0.006, n 32839) | t16f page-like 4.21 4.26 4.33 4.38 4.40 ; as played 4.21 4.26 4.33 4.38 4.40 | k75 page-like 4.21 4.26 4.33 4.38 4.40 ; as played 4.21 4.26 4.33 4.38 4.40
+ev <75         MLB 4.22 4.31 4.43 4.58 4.73 (+-0.003, n 31978) | t16f page-like 4.22 4.32 4.43 4.53 4.67 ; as played 4.22 4.32 4.43 4.53 4.67 | k75 page-like 4.22 4.32 4.42 4.53 4.67 ; as played 4.22 4.32 4.42 4.53 4.67
+ev 75-95       MLB 4.22 4.31 4.43 4.57 4.72 (+-0.003, n 59430) | t16f page-like 4.22 4.32 4.42 4.53 4.66 ; as played 4.22 4.32 4.42 4.53 4.66 | k75 page-like 4.22 4.32 4.42 4.53 4.67 ; as played 4.22 4.32 4.42 4.53 4.67
+ev 95+         MLB 4.23 4.32 4.44 4.59 4.73 (+-0.000, n 59328) | t16f page-like 4.22 4.32 4.43 4.53 4.66 ; as played 4.22 4.32 4.43 4.53 4.66 | k75 page-like 4.22 4.32 4.42 4.53 4.67 ; as played 4.22 4.32 4.42 4.53 4.67
+sprint, 10..90: MLB 25.60 26.50 27.40 28.30 29.00 | ours 25.90 26.90 27.66 28.30 29.18
+check: tb recorded less rebuilt (page-like + late), largest gap 0.0000
+1b. arm, mph. MLB: the page (top 5%% of throws; first top 1%%), a man a year, weighted by throws; ours: his one speed on every throw, throws to first or any
+first  MLB 68.7 71.7 75.5 79.2 81.0 mean 75.4 (+-0.43; men-years 152; spread between men 5.0) | ours 70.4 72.3 74.5 76.7 80.6 mean 74.6 spread 5.2
+       seconds in the air at 45 90 120 135 ft: page mph 0.50 0.95 1.29 1.47 | ours 0.51 0.96 1.30 1.48 | page less 5 mph 0.53 1.02 1.37 1.57
+       t16f played throws to first: 12152; ft 24 26 31 36 41; s 0.29 0.32 0.36 0.42 0.48; by length 30-60 75-105 110-130 125-145: 0.42 0.83 nan nan
+       k75 played throws to first: 15520; ft 25 28 33 38 43; s 0.30 0.34 0.39 0.44 0.50; by length 30-60 75-105 110-130 125-145: 0.43 0.86 nan nan
+second MLB 74.1 75.9 77.6 80.1 82.4 mean 78.0 (+-0.18; men-years 218; spread between men 3.2) | ours 72.2 75.3 77.0 79.2 82.4 mean 77.3 spread 5.4
+       seconds in the air at 45 90 120 135 ft: page mph 0.49 0.92 1.25 1.42 | ours 0.49 0.93 1.26 1.43 | page less 5 mph 0.52 0.98 1.33 1.51
+       t16f played throws to first: 31700; ft 53 61 72 86 97; s 0.57 0.65 0.76 0.90 1.01; by length 30-60 75-105 110-130 125-145: 0.57 0.91 1.23 1.36
+       k75 played throws to first: 32627; ft 61 68 78 92 101; s 0.64 0.71 0.82 0.95 1.05; by length 30-60 75-105 110-130 125-145: 0.60 0.92 1.21 1.37
+third  MLB 79.9 81.3 83.4 85.4 87.1 mean 83.5 (+-0.16; men-years 157; spread between men 3.0) | ours 80.6 82.3 84.0 86.2 88.0 mean 84.2 spread 5.0
+       seconds in the air at 45 90 120 135 ft: page mph 0.46 0.87 1.17 1.33 | ours 0.45 0.86 1.16 1.32 | page less 5 mph 0.48 0.92 1.24 1.41
+       t16f played throws to first: 26803; ft 108 117 125 132 139; s 1.03 1.12 1.21 1.29 1.37; by length 30-60 75-105 110-130 125-145: 0.47 0.94 1.17 1.29
+       k75 played throws to first: 27184; ft 114 122 131 138 144; s 1.09 1.18 1.27 1.35 1.43; by length 30-60 75-105 110-130 125-145: 0.52 0.95 1.18 1.31
+short  MLB 80.3 81.4 83.9 87.2 89.3 mean 84.5 (+-0.28; men-years 186; spread between men 3.6) | ours 78.9 81.6 83.5 85.2 87.9 mean 83.5 spread 5.1
+       seconds in the air at 45 90 120 135 ft: page mph 0.45 0.86 1.15 1.32 | ours 0.46 0.87 1.17 1.33 | page less 5 mph 0.48 0.91 1.22 1.39
+       t16f played throws to first: 34075; ft 97 107 117 126 134; s 0.93 1.02 1.13 1.23 1.33; by length 30-60 75-105 110-130 125-145: nan 0.93 1.17 1.30
+       k75 played throws to first: 34888; ft 104 113 123 131 138; s 0.99 1.08 1.20 1.30 1.38; by length 30-60 75-105 110-130 125-145: nan 0.95 1.18 1.31

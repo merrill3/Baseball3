@@ -43337,3 +43337,96 @@ Today's game on the same seasons: 4.506 (4.489).
 - **The form MLB shows** (723's 1c, 1d): he comes in by the BALL (soft: yes; hard: no), hardly by who is running (+.023 for a fast batter); coming in pays at second and short; second and short come in more with a man on first, first base less.
 - **Told and got (mine): two of five.**
 - **Ruled.** (1) **No setting of `keep` is taken;** the lever's form is wrong for the job. (2) **Measuring next, no OK needed: step 7b2f55 (report 724), the clock of a ground-ball out piece by piece against what MLB publishes** (the batter's time to first, infielders' arm speed, the ball's time to the pick-up by our own roll, and what is left for the hands). It says which piece is slow. (3) **Outside question 33** (is Savant's point where the glove meets the ball; what the hand-made mark is) is written and sent now with 32 still out, because it is on the path of any build here and 32 is not. *Claude's default against "one at a time", said to the owner.* (4) **The fifth try itself waits for the owner's yes.** Its scope if opened: a come-in by the ball's speed; the clock's slow piece mended from a published number; then second's and short's feed and turn, the flip (719b), first's choice and the choice to second (722a, group C) pinned again; judged once on fresh seeds by 717a's form, against `t16f`.
+
+### 724. Step 7b2f55: the clock of a ground-ball out, piece by piece (measuring and paper only; no fit, NO VERDICT). **There is no slow clock at large. Our batter runs to first as MLB's does (4.42 s for 4.43). Our throw is not slow: every throw of ours goes at the speed Savant gives a man's hardest 5 of 100. And at k75 the hard balls come out right: hits of 100 had at 95 mph up are 5.5, 9.5, 8.5 at second, third, short for MLB's 4.9, 9.3, 8.4. k75 loses on the SOFT ball: under 75 mph 15, 32, 37 for MLB's 7, 20, 10. At short that reads as about .28 s too long after the pick-up, which the outs can't tell from a ball that rolls .28 s too slowly; at third the hands aren't slow, he has the slowest balls too late. So: not separable** (Jan 1, 2027; `claude/r24-07b2f55`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no unplayed seed; `tools/lib/audit/r24-07b2f55/`, `plan.md` pushed before any row was read)
+
+**0. The proof.** Checksums: levers off `7aa3cff8`, `t16f` `d367397a`, k75 `de852768`; the last two again with this step's recorder. Balls in play a game, all and low: MLB 51.3, 21.9; `t16f` 51.3, 21.8; k75 51.7, 22.0. No conflict between brief and code: turn and release are one number in the game, and the first baseman's catch costs no time.
+
+**1a. The batter's seconds to first** (10 25 50 75 90; MLB weighted by low balls):
+| | MLB | k75 (`t16f` the same) |
+|---|---|---|
+| All | 4.23 4.32 **4.43** 4.58 4.73 | 4.22 4.32 **4.42** 4.53 4.67 |
+| Left | 4.20 4.28 4.39 4.52 4.66 | 4.17 4.25 4.34 4.44 4.60 |
+| Right | 4.27 4.36 4.47 4.63 4.77 | 4.28 4.38 4.46 4.57 4.70 |
+| Sprint under 26.5 / 26.5 to 28 / 28 up, 50th | 4.69 / 4.46 / 4.29 | 4.70 / 4.45 / 4.28 |
+- **What the page says:** only that home to first "on topped or weakly hit balls" counts as a competitive run. **It doesn't say from what moment to what moment.** MLB's glossary isn't reachable from here.
+- 🚩 **Savant's other page disagrees:** the running splits' seconds "since hit" at 90 ft are .44 s shorter for the same batters (4.01 for 4.44 in the middle; correlation .92). I can't say why. Our box time was fitted to the first. If the second were the true clock, batter and hands would both be .44 s quicker in MLB, and no out could show it.
+
+**1b. The throw.** The page averages **only the hardest throws: top 5% at second, short and third, top 1% at first.**
+| mph | MLB's page, mean (10th to 90th; spread between men) | ours, every throw |
+|---|---|---|
+| First | 75.4 (68.7 to 81.0; 5.0) | 74.6 (70.4 to 80.6; 5.2) |
+| Second | 78.0 (74.1 to 82.4; 3.2) | 77.3 (72.2 to 82.4; 5.4) |
+| Third | 83.5 (79.9 to 87.1; 3.0) | 84.2 (80.6 to 88.0; 5.0) |
+| Short | 84.5 (80.3 to 89.3; 3.6) | 83.5 (78.9 to 87.9; 5.1) |
+- Ours has one speed a man, so the same cut gives the same number. **Our usual throw is MLB's best throw: if anything ours is too quick.** Each 5 mph is .05 s at 90 ft and .08 at 120. Our men also differ more from each other than MLB's.
+- Seconds in the air at 45, 90, 120, 135 ft, page then ours: second .49 .92 1.25 1.42, .49 .93 1.26 1.43; third .46 .87 1.17 1.33, .45 .86 1.16 1.32; short .45 .86 1.15 1.32, .46 .87 1.17 1.33. These use the game's own flight formula on both sides; nothing published checks it.
+
+**1c. Seconds to the pick-up, by our own roll on both sides** (25 50 75 90):
+| | MLB's balls | `t16f` | k75 |
+|---|---|---|---|
+| Second, all | 1.62 1.93 2.26 2.60 | 1.46 1.71 1.99 2.26 | 1.55 1.84 2.17 2.52 |
+| Third, all | 1.38 1.69 2.01 2.33 | 1.29 1.58 1.92 2.27 | 1.38 1.71 2.13 2.57 |
+| Short, all | 1.61 1.88 2.19 2.52 | 1.44 1.69 1.96 2.22 | 1.55 1.83 2.14 2.48 |
+| Third, under 75 mph | 1.89 2.14 2.43 2.81 | 1.77 2.02 2.31 2.60 | 1.96 2.27 **2.62 2.96** |
+| Short, under 75 mph | 2.25 2.51 2.79 3.15 | 1.97 2.19 2.43 2.69 | 2.19 2.48 2.79 3.11 |
+
+The charge got `t16f` the ball .11 to .22 s sooner than MLB's man. At k75 that is gone, and third's slow tail is .15 to .19 s late. First base and the other speeds: `out/part1cd.txt`.
+
+**1d. The seconds left for the hands at the even point** (nobody on; MLB 32,497 plays).
+- 🚩 **The planned fit failed on MLB's side** (even points of -.5 to -2.2 s). With under .5 s left by our sums, MLB's men still get the out about 75 times of 100. The place on a 15 ft square, our average roll and a season's batter time blur MLB's margin far more than ours.
+- **So I changed the fit after seeing that:** the blur is a part of the model. Tested on k75 with .35 s of noise added, it gives its own answer back within .07 s for each man as a whole (.12 in the worst cell). It rests on guesses (how much hands vary, the share of outs with all the time in the world) which move each number by about .15 s.
+- **It isn't a stopwatch.** On soft balls it reads OUR hands .26 to .32 s quicker than the game spends. So only the gap between the two sides counts.
+
+| Even point, s | MLB | `t16f` | k75 | k75's hands over MLB's (range under the guesses) |
+|---|---|---|---|---|
+| Second | .92 +-.03 | 1.09 | .90 | -.02 (-.07 to +.05) |
+| Third | 1.01 +-.02 | 1.01 | .80 | **-.22** (-.27 to -.17) |
+| Short | .87 +-.02 | .98 | .79 | -.08 (-.15 to -.01) |
+| Under 75 mph: second, third, short | .42 +-1.12 (no reading), .77, .34 | .79 .84 .79 | .57 .65 .62 | no reading, -.12, **+.28** (+.16 to +.39) |
+| 75 to 95 | .85 1.00 .80 | 1.04 1.09 .89 | .83 .91 .74 | -.02 -.09 -.06 |
+| 95 up | 1.10 1.42 1.15 | 1.28 1.54 1.21 | 1.17 1.45 1.10 | +.07 +.03 -.05 |
+| In front, second, third, short | .71 (+-1.18) .97 .70 | .92 .96 .84 | .71 .75 .70 | 0 -.22 0 |
+| To the side | 1.00 1.07 1.00 | 1.38 1.42 1.31 | 1.15 1.13 1.01 | +.15 +.06 +.01 |
+
+- **What the code spends, pick-up to release** (thrown to first, k75, 10 25 50 75 90): second .58 .61 .67 .80 1.16; third .72 .74 .79 .92 1.34; short .65 .68 .74 .86 1.14. `t16f` is .10 to .12 longer in the middle, because he ran farther to the ball (.0165 s a foot past 8 ft).
+- A cost for each foot of throw can't be read on MLB's side (the fits ran away), so the throw's true speed can't be had from outs either.
+
+**2. Where k75 loses the race. Hits of 100 had, nobody on:**
+| | under 75: MLB, `t16f`, k75 | 75 to 95 | 95 up |
+|---|---|---|---|
+| Second | 6.5 8.4 **15.2** | 5.5 5.8 6.6 | 4.9 5.6 5.5 |
+| Third | 19.7 19.6 **32.2** | 8.7 8.3 10.9 | 9.3 9.7 9.5 |
+| Short | 10.0 17.3 **37.3** | 8.6 8.0 12.2 | 8.4 7.9 8.5 |
+
+By launch: under -20 degrees 13.0, 13.8, **23.9**; the rest 7.1, 7.2, 8.7.
+
+*The split the brief asked for* (k75's hits thrown to first from MLB's 10th to 90th depth, 6,670; seconds): they lose by .62 = MLB's usual spare -.38, a faster runner +.06, **batter .00**, ball +.04 (third **+.15**), throw's length +.03, **throw +.01**, **hands +.86** (1.65 spent: constant .69, run .20, dive .06, fumble .70). **Read raw, the hands carry it. That isn't a fair reading,** for two reasons: hits are picked for being late, so fumbles pile up in them (MLB has fumbles too, and `t16f`, with the same ones, has the right count of hits); and the even point reads low on soft balls. On ALL such balls the hands' gap is -.04.
+
+**The fair reading, by man:**
+1. **Batter and throw carry none of it** (.00 and .01 s).
+2. **Short, soft balls: +.28 s after the pick-up** (+.16 to +.39; +-.04 by the count). He has the ball when MLB's man does (2.48 s for 2.51) and gets far fewer outs. This is the largest excess (37 for 10).
+3. **Third, soft balls: not the hands** (-.12). He waits too long on the slowest ones (.15 to .19 s late at the 75th and 90th). That is the lever's form, as 723 said.
+4. **Second, soft balls: no reading.**
+5. **Hard balls: nothing to mend.** 723a's "from MLB's depth, ours is too slow to first" doesn't hold at 95 up, and hardly at second from 75 to 95.
+
+🚩 **Not separable.** At short, ".28 s too slow with the soft ball" and "our roll brings MLB's soft ball .28 s too late" are the same number to the outs; so is a tracked depth that sits too deep on a charged ball. **What would overturn it:** a published time from pick-up to release, or to the pick-up, on soft balls; or outside question 33 answered "the release, not the glove". If the hands are it, the likeliest part is the run's cost, .0165 s a foot (.18 s at short on soft balls at k75, .33 at `t16f`): MLB's man throws on the run. That is a guess, not a reading.
+
+**What cancels.** `t16f`'s hits are right at third (12.4 for 12.1) and near at short and second (9.2 for 8.7, 6.1 for 5.5) on a ball had too soon against hands .00 to .17 s over MLB's. Short's soft ball was wrong already (17.3 for 10.0), hidden in the total. Our every throw at MLB's best speed may hide hands that are too slow by about .05 to .08 s for each 5 mph.
+
+**Told beforehand, the architect's: two of five.** 1 right (.01 s). 2 wrong (-.7, -1.0, +.7 mph). 3 wrong as a fair reading (by the raw split it would be right). 4 wrong (to the side 1.00 at short, 1.07 at third; within the guesses' .15). 5 right.
+**Mine: four of eight.** Right: 1, 2, 4 (+.13 to +.14 s), 6. Wrong: 3, 5, 7 (the fumble is larger than the run). 8 not readable, counted wrong.
+
+**Chosen after rows were seen:** the fit with the blur (`latent.py`), its two guesses (.2 s, 96 of 100), the same-instrument gap (`fair.py`), and the look by launch. The plain fit is kept in `out/part1cd.txt`.
+**My slip:** while looking for the sprint page's definition I printed six raw rows of it, players' names included, to my own screen. Nothing of it was saved or pushed.
+**Not verified:** what moments `hp_to_1b` runs between; MLB's usual throw (only the best ones are published); the flight formula; first base's even point (not fitted: he mostly runs it there himself); knocked-down balls inside the split (it counts none, which I didn't chase).
+
+### 724a. Ruling on 724 (the clock of a ground-ball out): **accepted, and it corrects 723a. There is no clock too slow at large. Batter right (4.42 s for 4.43, the whole spread), throw not slow, and HARD balls come out right whether our man charges or waits. So waiting on the hard ball mends where he has it at no cost in hits. What waiting breaks is the SOFT ball, where MLB's man charges too. One piece stays unknown: short's soft ball, wrong already in `t16f` (17 hits of 100 had for MLB's 10)** (the architect, Jan 1, 2027)
+- **Merged** by squash with no conflict; marker search clean (printed under its own label); 724 present once; nothing under `js/`, `tools/tests` or the five docs. **One thing mended in the merge:** the session's readers wrote their tables into step 7b2f52's `out/` folder and overwrote 720's `part2.txt`; I restored 720's file and moved the seven tables to `tools/lib/audit/r24-07b2f55/out/`. The session's slip (six raw rows of the sprint page, names included, printed to its own screen; nothing saved or pushed) is recorded; only scripts and count tables are in the merge.
+- **Corrected, mine (723a and my report to the owner):** I wrote "from MLB's depth, ours is too slow to first, or our batter too quick: a cancelling pair under every ground-ball out". **Wrong as a general claim.** Hits of 100 balls had, second, third, short, at 95 mph up: MLB 4.9, 9.3, 8.4; `t16f` 5.6, 9.7, 7.9; waiting (k75) 5.5, 9.5, 8.5. At 75 to 95: 5.5, 8.7, 8.6; 5.8, 8.3, 8.0; 6.6, 10.9, 12.2. Under 75: 6.5, 19.7, 10.0; 8.4, 19.6, 17.3; **15.2, 32.2, 37.3**. The pair that cancels is narrower: on soft balls, and at short.
+- **What this makes of the fix's form:** MLB's man comes in by the ball's speed (723). Ours charges everything. **Wait on the hard ball, charge the soft one** would put him where MLB's man is on hard balls (and with it his throw's length and third's wild throws, which came right unfitted in 723) while keeping the soft ball's outs. Not played yet as one thing: `keep` can't do it (it has no speed in it).
+- **Still unknown, and not separable by outs:** short's soft ball. About .28 s too long after the pick-up (.16 to .39), or a roll .28 s too slow on soft balls, or a tracked depth too deep on a charged ball. If it is the hands, the likeliest part is our cost for a throw on the run (.0165 s a foot run past 8 ft). **A guess, not a reading; R3: nothing is built on it.** Outside question 33's fifth part asks for the published times.
+- **New flags.** (1) **MLB's two clocks for the batter differ by .44 s** (`hp_to_1b` 4.43; the running splits' 90 ft 4.01, the same men). Ours was fitted to the first. By my memory of MLB's glossary the first runs from contact to the bag; not checked (the glossary isn't reachable here). If the second were the true one, batter and fielder would both be .44 s quicker than ours and no out could show it; it would show in the steal and in runners' times, which were fitted on their own MLB rows. **Goes into the next outside question.** (2) **Our every throw goes at the speed of an MLB man's best 5 of 100.** Hands slower than MLB's by about .05 to .08 s could hide under it. (3) **Our men's arms differ from each other more than MLB's** (5.0 to 5.4 mph between men for 3.0 to 3.6). For R2.5's arm rating: one speed a man, every throw, is not how MLB throws.
+- **What cancels:** `t16f`'s hits right at third and near at second and short on a ball had too soon against hands .00 to .17 s over MLB's; short's soft ball hidden in short's total; a best-speed throw against possibly slow hands; at k75 runs "in the aim" on too many soft infield hits.
+- **Told and got (mine): two of five.** Wrong on the throw (not slow), on the hands carrying it (only by the unfair raw split), and on the even point to the side.
+- **Ruled.** (1) The fifth try's scope, if the owner opens it, is **smaller than 723a said**: a come-in by the ball's speed, then the pins that move; no mend of the clock unless question 33 or a published time settles short's soft ball. (2) **Measuring next, paper only: step 7b2f56 (report 725):** the come-in by speed read as a composite of settings already played (soft balls from `t16f`, harder ones from the waiting settings), plus where short's soft ball goes wrong. It is an in-sample reading on spent seasons with the bands chosen after 723's rows were seen: it sizes the fifth try, it judges nothing. (3) The question to the owner stands.

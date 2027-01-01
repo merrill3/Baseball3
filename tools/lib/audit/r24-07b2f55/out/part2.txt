@@ -1,0 +1,80 @@
+MLB page seconds at 25, 27.5, 30 ft/s: left 4.73 4.37 4.11 right 4.83 4.48 4.20; ours page-like 4.71 4.36 4.06, 4.83 4.48 4.18
+t16f: nobody on, second short third, had between MLB's 10th and 90th: 39844 of 63502; hits 9.3 of 100 (MLB, same band: 7.2)
+   of the hits: knocked down 0.0, not thrown to first or carried 2.9 of 100
+   t16f: seconds lost (+ late) = spare + runner + batter + ball + length + throw + hands; then the hands spent as constant, run, dive, fumble, waiting for the bag; MLB h
+   t16f hits three  all   n 3594: lost 0.79 (se 0.019) = -0.40 +0.07 +0.00 -0.14 -0.01 +0.01 +1.26; hands 2.14: 0.70 0.27 0.12 1.05 -0.00; h 0.88
+   t16f hits three  <75   n 1459: lost 0.45 (se 0.022) = -0.26 +0.08 +0.00 -0.21 -0.04 +0.01 +0.88; hands 1.51: 0.72 0.41 0.00 0.38 -0.00; h 0.63
+   t16f hits three  75-95 n 1184: lost 0.99 (se 0.038) = -0.48 +0.06 +0.00 -0.13 -0.01 +0.01 +1.54; hands 2.45: 0.70 0.20 0.13 1.41 -0.00; h 0.91
+   t16f hits three  95+   n 951: lost 1.06 (se 0.041) = -0.51 +0.05 +0.00 -0.02 +0.02 +0.01 +1.50; hands 2.72: 0.68 0.12 0.29 1.64 -0.00; h 1.22
+   t16f hits second all   n 562: lost 0.90 (se 0.052) = -0.64 +0.06 +0.01 -0.18 +0.04 +0.01 +1.60; hands 2.45: 0.60 0.26 0.20 1.39 -0.00; h 0.85
+   t16f hits second <75   n 122: lost 0.46 (se 0.080) = -0.43 +0.08 +0.01 -0.48 +0.07 +0.01 +1.20; hands 1.62: 0.60 0.45 0.00 0.57 -0.00; h 0.42
+   t16f hits second 75-95 n 222: lost 0.91 (se 0.084) = -0.65 +0.07 +0.01 -0.14 +0.02 +0.01 +1.59; hands 2.43: 0.60 0.27 0.21 1.36 -0.00; h 0.85
+   t16f hits second 95+   n 218: lost 1.13 (se 0.090) = -0.75 +0.03 +0.00 -0.05 +0.04 +0.01 +1.84; hands 2.94: 0.60 0.15 0.29 1.89 -0.00; h 1.10
+   t16f hits third  all   n 1817: lost 0.83 (se 0.027) = -0.32 +0.06 +0.00 -0.08 -0.04 -0.00 +1.21; hands 2.15: 0.75 0.27 0.05 1.08 -0.00; h 0.94
+   t16f hits third  <75   n 968: lost 0.53 (se 0.028) = -0.22 +0.07 +0.00 -0.08 -0.04 -0.00 +0.81; hands 1.58: 0.75 0.41 0.00 0.42 0.00; h 0.77
+   t16f hits third  75-95 n 580: lost 1.12 (se 0.057) = -0.45 +0.05 +0.00 -0.11 -0.03 -0.00 +1.65; hands 2.65: 0.75 0.15 0.09 1.67 -0.00; h 1.00
+   t16f hits third  95+   n 269: lost 1.28 (se 0.078) = -0.39 +0.06 +0.00 -0.05 -0.04 -0.01 +1.69; hands 3.11: 0.75 0.04 0.16 2.16 0.00; h 1.42
+   t16f hits short  all   n 1215: lost 0.69 (se 0.032) = -0.41 +0.08 +0.00 -0.20 -0.00 +0.02 +1.19; hands 1.98: 0.68 0.26 0.19 0.86 -0.00; h 0.80
+   t16f hits short  <75   n 369: lost 0.26 (se 0.035) = -0.32 +0.13 +0.00 -0.48 -0.06 +0.02 +0.96; hands 1.30: 0.68 0.41 0.00 0.21 -0.00; h 0.34
+   t16f hits short  75-95 n 382: lost 0.84 (se 0.062) = -0.42 +0.07 +0.00 -0.17 -0.00 +0.02 +1.34; hands 2.14: 0.68 0.25 0.16 1.06 0.00; h 0.80
+   t16f hits short  95+   n 464: lost 0.91 (se 0.056) = -0.46 +0.06 +0.00 +0.00 +0.05 +0.02 +1.24; hands 2.39: 0.68 0.14 0.36 1.21 -0.00; h 1.15
+   t16f all thrown three  all   n 39737: lost -0.70 (se 0.004) = -0.46 +0.01 +0.00 -0.29 -0.04 +0.00 +0.08; hands 1.00: 0.68 0.17 0.03 0.12 0.00; h 0.92
+   t16f all thrown three  <75   n 9436: lost -0.38 (se 0.006) = -0.31 +0.00 -0.00 -0.50 -0.03 -0.00 +0.46; hands 1.06: 0.70 0.29 0.00 0.06 -0.00; h 0.60
+   t16f all thrown three  75-95 n 17820: lost -0.71 (se 0.005) = -0.48 +0.01 +0.00 -0.28 -0.05 +0.00 +0.08; hands 0.98: 0.68 0.16 0.02 0.11 -0.00; h 0.89
+   t16f all thrown three  95+   n 12481: lost -0.92 (se 0.007) = -0.54 +0.02 +0.00 -0.15 -0.03 +0.01 -0.22; hands 0.98: 0.66 0.08 0.08 0.16 0.00; h 1.20
+   t16f all thrown second all   n 10167: lost -0.91 (se 0.007) = -0.65 +0.01 +0.01 -0.32 -0.03 +0.01 +0.07; hands 0.94: 0.60 0.19 0.05 0.10 0.00; h 0.87
+   t16f all thrown second <75   n 1801: lost -0.55 (se 0.011) = -0.46 +0.01 +0.01 -0.66 -0.03 +0.01 +0.58; hands 1.00: 0.60 0.36 0.00 0.04 -0.00; h 0.42
+   t16f all thrown second 75-95 n 4278: lost -0.87 (se 0.009) = -0.59 +0.01 +0.01 -0.34 -0.05 +0.01 +0.09; hands 0.94: 0.60 0.22 0.03 0.09 -0.00; h 0.85
+   t16f all thrown second 95+   n 4088: lost -1.11 (se 0.012) = -0.80 +0.01 +0.00 -0.15 -0.00 +0.01 -0.18; hands 0.92: 0.60 0.10 0.09 0.14 0.00; h 1.10
+   t16f all thrown third  all   n 15800: lost -0.63 (se 0.006) = -0.38 +0.01 -0.00 -0.25 -0.04 -0.01 +0.05; hands 1.05: 0.74 0.14 0.02 0.15 -0.00; h 1.00
+   t16f all thrown third  <75   n 5371: lost -0.36 (se 0.009) = -0.24 -0.00 -0.00 -0.40 -0.02 -0.01 +0.32; hands 1.09: 0.74 0.26 0.00 0.08 -0.00; h 0.77
+   t16f all thrown third  75-95 n 7410: lost -0.72 (se 0.009) = -0.47 +0.01 -0.00 -0.22 -0.05 -0.01 +0.02; hands 1.02: 0.74 0.10 0.02 0.16 -0.00; h 1.00
+   t16f all thrown third  95+   n 3019: lost -0.88 (se 0.016) = -0.41 +0.03 -0.00 -0.09 -0.05 -0.01 -0.34; hands 1.07: 0.74 0.03 0.05 0.25 -0.00; h 1.42
+   t16f all thrown short  all   n 13770: lost -0.63 (se 0.005) = -0.40 +0.01 -0.00 -0.32 -0.04 +0.01 +0.11; hands 0.98: 0.67 0.18 0.04 0.09 -0.00; h 0.86
+   t16f all thrown short  <75   n 2264: lost -0.29 (se 0.009) = -0.37 +0.01 -0.00 -0.60 -0.04 +0.01 +0.69; hands 1.04: 0.67 0.33 0.00 0.04 -0.00; h 0.34
+   t16f all thrown short  75-95 n 6132: lost -0.60 (se 0.007) = -0.40 +0.00 -0.00 -0.33 -0.04 +0.01 +0.16; hands 0.96: 0.67 0.20 0.02 0.08 -0.00; h 0.80
+   t16f all thrown short  95+   n 5374: lost -0.80 (se 0.010) = -0.41 +0.01 -0.00 -0.18 -0.04 +0.01 -0.18; hands 0.97: 0.67 0.09 0.08 0.13 -0.00; h 1.15
+   t16f on paper, hits of 100 thrown, three: as it is 9.3; played 9.0; with the batter at MLB's 9.2; throw at the page's 9.1; hands less their mean gap 7.8; no fumble 5.1; no run cost 5.1
+   t16f on paper, hits of 100 thrown, second: as it is 5.7; played 5.5; with the batter at MLB's 5.6; throw at the page's 5.6; hands less their mean gap 4.9; no fumble 2.3; no run cost 3.3
+   t16f on paper, hits of 100 thrown, third: as it is 11.7; played 11.5; with the batter at MLB's 11.7; throw at the page's 11.8; hands less their mean gap 10.6; no fumble 6.3; no run cost 6.6
+   t16f on paper, hits of 100 thrown, short: as it is 9.1; played 8.8; with the batter at MLB's 9.1; throw at the page's 8.6; hands less their mean gap 6.7; no fumble 5.7; no run cost 4.8
+k75: nobody on, second short third, had between MLB's 10th and 90th: 55246 of 62806; hits 12.3 of 100 (MLB, same band: 7.2)
+   of the hits: knocked down 0.0, not thrown to first or carried 1.7 of 100
+   k75: seconds lost (+ late) = spare + runner + batter + ball + length + throw + hands; then the hands spent as constant, run, dive, fumble, waiting for the bag; MLB h
+   k75 hits three  all   n 6670: lost 0.62 (se 0.012) = -0.38 +0.06 +0.00 +0.04 +0.03 +0.01 +0.86; hands 1.65: 0.69 0.20 0.06 0.70 -0.00; h 0.78
+   k75 hits three  <75   n 3283: lost 0.42 (se 0.012) = -0.29 +0.06 +0.00 +0.03 +0.03 +0.01 +0.59; hands 1.17: 0.70 0.26 0.00 0.20 -0.00; h 0.58
+   k75 hits three  75-95 n 2216: lost 0.70 (se 0.024) = -0.45 +0.07 +0.00 +0.07 +0.03 +0.01 +0.96; hands 1.84: 0.69 0.16 0.06 0.93 -0.00; h 0.88
+   k75 hits three  95+   n 1171: lost 1.04 (se 0.039) = -0.51 +0.05 +0.00 +0.02 +0.03 +0.01 +1.44; hands 2.63: 0.67 0.09 0.22 1.66 -0.00; h 1.19
+   k75 hits second all   n 1126: lost 0.66 (se 0.031) = -0.60 +0.05 +0.01 -0.03 +0.09 +0.01 +1.12; hands 1.89: 0.60 0.22 0.09 0.98 -0.00; h 0.77
+   k75 hits second <75   n 386: lost 0.34 (se 0.037) = -0.44 +0.06 +0.01 -0.14 +0.12 +0.01 +0.74; hands 1.16: 0.60 0.31 0.00 0.24 -0.00; h 0.42
+   k75 hits second 75-95 n 429: lost 0.66 (se 0.051) = -0.61 +0.06 +0.01 +0.04 +0.09 +0.01 +1.07; hands 1.91: 0.60 0.21 0.08 1.02 -0.00; h 0.85
+   k75 hits second 95+   n 311: lost 1.05 (se 0.070) = -0.76 +0.05 +0.01 +0.03 +0.05 +0.01 +1.67; hands 2.77: 0.60 0.12 0.22 1.83 -0.00; h 1.10
+   k75 hits third  all   n 2708: lost 0.70 (se 0.020) = -0.30 +0.05 -0.00 +0.15 +0.02 -0.01 +0.79; hands 1.68: 0.75 0.19 0.04 0.70 -0.00; h 0.89
+   k75 hits third  <75   n 1716: lost 0.52 (se 0.019) = -0.23 +0.04 -0.00 +0.19 +0.03 -0.01 +0.49; hands 1.27: 0.75 0.25 0.00 0.26 0.00; h 0.77
+   k75 hits third  75-95 n 757: lost 0.95 (se 0.045) = -0.44 +0.07 +0.00 +0.10 +0.02 -0.00 +1.21; hands 2.21: 0.75 0.09 0.07 1.29 -0.00; h 1.00
+   k75 hits third  95+   n 235: lost 1.19 (se 0.090) = -0.38 +0.05 -0.00 +0.00 -0.02 -0.00 +1.54; hands 2.96: 0.75 0.02 0.17 2.02 0.00; h 1.42
+   k75 hits short  all   n 2836: lost 0.54 (se 0.018) = -0.37 +0.08 +0.00 -0.04 +0.01 +0.02 +0.84; hands 1.53: 0.67 0.20 0.07 0.59 -0.00; h 0.69
+   k75 hits short  <75   n 1181: lost 0.29 (se 0.016) = -0.34 +0.08 +0.00 -0.16 -0.00 +0.02 +0.69; hands 1.03: 0.67 0.25 0.00 0.11 -0.00; h 0.34
+   k75 hits short  75-95 n 1030: lost 0.54 (se 0.031) = -0.38 +0.09 +0.00 +0.06 +0.01 +0.02 +0.74; hands 1.54: 0.67 0.19 0.04 0.63 -0.00; h 0.80
+   k75 hits short  95+   n 625: lost 0.98 (se 0.054) = -0.43 +0.05 +0.00 +0.02 +0.03 +0.02 +1.29; hands 2.44: 0.68 0.10 0.23 1.44 0.00; h 1.15
+   k75 all thrown three  all   n 55131: lost -0.64 (se 0.003) = -0.51 +0.01 +0.00 -0.12 +0.01 +0.01 -0.04; hands 0.88: 0.67 0.08 0.02 0.10 0.00; h 0.91
+   k75 all thrown three  <75   n 11113: lost -0.20 (se 0.006) = -0.35 +0.00 -0.00 -0.23 +0.04 +0.00 +0.34; hands 0.92: 0.69 0.16 0.00 0.07 -0.00; h 0.57
+   k75 all thrown three  75-95 n 25623: lost -0.63 (se 0.004) = -0.52 +0.01 +0.00 -0.12 +0.00 +0.01 -0.02; hands 0.86: 0.67 0.08 0.01 0.10 0.00; h 0.87
+   k75 all thrown three  95+   n 18395: lost -0.92 (se 0.005) = -0.59 +0.02 +0.00 -0.06 -0.01 +0.01 -0.30; hands 0.88: 0.65 0.04 0.05 0.14 0.00; h 1.18
+   k75 all thrown second all   n 17446: lost -0.90 (se 0.005) = -0.70 +0.01 +0.00 -0.13 +0.01 +0.01 -0.09; hands 0.80: 0.60 0.09 0.03 0.09 0.00; h 0.90
+   k75 all thrown second <75   n 2354: lost -0.38 (se 0.011) = -0.50 +0.00 +0.00 -0.35 +0.04 +0.01 +0.41; hands 0.84: 0.59 0.20 0.00 0.04 -0.00; h 0.42
+   k75 all thrown second 75-95 n 7786: lost -0.82 (se 0.007) = -0.65 +0.00 +0.01 -0.14 +0.01 +0.01 -0.06; hands 0.79: 0.60 0.10 0.02 0.07 0.00; h 0.85
+   k75 all thrown second 95+   n 7306: lost -1.15 (se 0.008) = -0.83 +0.01 +0.00 -0.06 +0.01 +0.01 -0.30; hands 0.81: 0.60 0.04 0.05 0.12 0.00; h 1.10
+   k75 all thrown third  all   n 16163: lost -0.51 (se 0.006) = -0.39 +0.01 -0.00 -0.10 +0.01 -0.01 -0.03; hands 0.97: 0.74 0.06 0.02 0.14 -0.00; h 1.00
+   k75 all thrown third  <75   n 5541: lost -0.18 (se 0.009) = -0.25 -0.00 -0.00 -0.15 +0.04 -0.01 +0.19; hands 0.97: 0.74 0.13 0.00 0.09 -0.00; h 0.77
+   k75 all thrown third  75-95 n 7662: lost -0.61 (se 0.008) = -0.48 +0.01 -0.00 -0.09 +0.01 -0.01 -0.05; hands 0.95: 0.74 0.04 0.02 0.15 -0.00; h 1.00
+   k75 all thrown third  95+   n 2960: lost -0.84 (se 0.015) = -0.41 +0.03 -0.00 -0.04 -0.02 -0.01 -0.40; hands 1.02: 0.74 0.01 0.05 0.22 0.00; h 1.42
+   k75 all thrown short  all   n 21522: lost -0.53 (se 0.004) = -0.44 +0.01 -0.00 -0.12 -0.00 +0.01 +0.00; hands 0.87: 0.67 0.09 0.02 0.09 -0.00; h 0.87
+   k75 all thrown short  <75   n 3218: lost -0.10 (se 0.009) = -0.41 +0.01 -0.00 -0.28 +0.02 +0.01 +0.55; hands 0.89: 0.67 0.18 0.00 0.04 -0.00; h 0.34
+   k75 all thrown short  75-95 n 10175: lost -0.50 (se 0.006) = -0.44 +0.01 -0.00 -0.12 +0.00 +0.01 +0.04; hands 0.84: 0.67 0.09 0.01 0.07 -0.00; h 0.80
+   k75 all thrown short  95+   n 8129: lost -0.75 (se 0.008) = -0.45 +0.02 +0.00 -0.07 -0.01 +0.02 -0.26; hands 0.90: 0.67 0.04 0.05 0.13 -0.00; h 1.15
+   k75 on paper, hits of 100 thrown, three: as it is 12.1; played 12.1; with the batter at MLB's 12.1; throw at the page's 11.9; hands less their mean gap 13.2; no fumble 8.3; no run cost 7.6
+   k75 on paper, hits of 100 thrown, second: as it is 6.5; played 6.5; with the batter at MLB's 6.5; throw at the page's 6.3; hands less their mean gap 8.4; no fumble 3.7; no run cost 3.6
+   k75 on paper, hits of 100 thrown, third: as it is 16.7; played 16.8; with the batter at MLB's 16.7; throw at the page's 16.9; hands less their mean gap 17.6; no fumble 11.5; no run cost 12.2
+   k75 on paper, hits of 100 thrown, short: as it is 13.1; played 13.2; with the batter at MLB's 13.1; throw at the page's 12.5; hands less their mean gap 13.1; no fumble 9.6; no run cost 7.3
+errors on MLB h: second <75 1.120; second 75-95 0.030; second 95+ 0.080; third <75 0.017; third 75-95 0.036; third 95+ 0.034; short <75 0.023; short 75-95 0.040; short 95+ 0.036; by man 0.92+-0.030 1.01+-0.023 0.87+-0.020
