@@ -40874,3 +40874,104 @@ Third with first and third taken moved past the null (34.6 to 42.2): further fro
 - 🚩 **New, no cause yet: on soft grounders ours goes to second MORE when the batter is fast (+5.0 of 100, error 1.6, three arms pooled), MLB a little less (-5.8, error 3.1).** The choice never looks at the batter, so it is which balls they are. It was there before this part. **A measuring pass of our own comes first (step 7b2f35); an outside question only if that finds no cause.**
 - **Left, recorded:** short under 75 mph 64.5 for 71.9 (pooled 67.4: part real), worst near the bag (75.3 for 81.1); 90 mph up 79.1 for 81.8 (first base 61.7 for 73.5: his step-on-the-bag play doesn't exist); double plays with first and third taken 45.2 for 36.7 (third 42.2 for 31.2) and third with the bases full 24.1 for 37.5: the states with a second man on, with the infield coming in. No second round was played: the session chose "pooled balls" for its rule after seeing both; I'd have ruled the same (a refit on one arm's own balls chases that arm).
 - **Ruled.** (1) **`t9` is the base.** (2) **Step 7b2f34 (report 703), the build: the pitcher and the catcher** (the pitcher's bar, his failure at the bag, the relay after his feed; the catcher's bar). Brief `docs/overhaul/r24/07b2f34-the-pitcher-and-catcher-choose.md`. (3) **Beside it, measuring only, step 7b2f35 (report 704): the batter's speed, short near the bag, and the balls with no race at 90 up.** Brief `docs/overhaul/r24/07b2f35-the-batter-and-short.md`. (4) After them: who has the ball; the relay read again; the pass rule; seeds 687 to 690.
+
+### 704. Step 7b2f35: second or first: the batter's speed, short near the bag, the balls with no race (measuring only; no lever, no arm). **At 90 mph up the miss was mostly the count: with balls caught in the air out of both sides, the four infielders go to second 83.9 of 100 for MLB's 84.0; only short is still low (83.8 for 87.9). Short near the bag has a likely cause: inside 22 ft ours always runs the ball to the bag and never feeds it. He goes 47.6 of 100 there; MLB 70.3, 29 of them by a feed. The batter: no cause found. MLB's own slope is not past two errors, and ours shows by the clock but not by sprint** (Jan 1, 2027; `claude/r24-07b2f35`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no unplayed seed; `tools/lib/audit/r24-07b2f35/`, told first in `plan.md`)
+
+*First only taken, under two outs, launch under 10. MLB 2024 to 2026, its years in brackets; then errors. \* past two errors from MLB. "Pooled": `t8`, `t8n` and `t9` together. Proof, balls in play a game: MLB 51.3, `t8` 51.3, `t8n` 51.1, `t9` 51.2, no fouls; low balls 21.9, 21.8, 21.7, 21.9.*
+
+**Needs the architect's eye**
+1. **Short's missing feed is a lead, not a proof.** I looked for it after seeing part 2's rows. On paper, letting him take the quicker of the two overshoots (87.8 of 100 over his bar, for MLB's 70.3 gone), so a build needs its own fit.
+2. **702's row for first base at 90 up turns round** with caught balls out: 61.7 for 73.5 becomes 77.3 for 71.1. Ours' first base catches too many in the air (20.1 of 100 for 13.3\*), and 187 of the 453 caught balls in MLB's rows were line-drive double plays that 702 counted as gone to second.
+3. **The batter: I'd build nothing.** A gap between ours and MLB is there on both cuts (+10.6, error 3.5; +8.3, error 4.2), but neither side's own slope passes its rule.
+
+#### Part 1. The batter's speed (went to second of 100, under 75 mph, runner in the middle half)
+| | slow, middle, fast batter | fast less slow | its years or arms |
+|---|---|---|---|
+| MLB, seconds to first | 62.0, 62.1, 56.6 | -5.4 (3.1) | -9.4, -2.5, -3.8 |
+| MLB, sprint | 63.4, 59.9, 58.0 | -5.4 (3.9) | -15.6, +1.3, -1.7 |
+| ours pooled, seconds to first | 55.8, 56.7, 61.0 | **+5.2 (1.6)** | `t8` +2.8, null +5.4, `t9` +7.5 |
+| ours pooled, sprint | 57.2, 56.1, 60.1 | +2.9 (1.6) | +1.0, +2.7, +5.2 |
+
+*(702 had MLB at -5.8 and ours at +5.0: the same cut; here MLB's thirds are taken on the four infielders' balls only.)*
+- **1. MLB's slope: not past two errors on either cut, so by the brief's rule it counts as zero.** With every runner in (a wider cut, told as not judged) it is -5.8 (2.3) and -5.3 (2.7), every year below zero. A small real slope is likelier than none.
+- **Ours by my rule (past two errors on the clock AND on sprint): not established.** Every runner in: +3.7 (1.5) by the clock, +1.2 (1.4) by sprint.
+- 75 to 90 mph: MLB -2.1 (3.5) and -1.0 (4.0), ours +1.8 (1.1) and +1.0 (1.0). 90 up: -1.1 (3.3) and +.9 (2.0), ours -.5 (.9) and -1.7 (.9).
+- **2. No single weighting takes the gap away.** Ours' +5.2 on MLB's mix of:
+
+| side | man | feet | direction | exit speed | runner | man + direction | all six |
+|---|---|---|---|---|---|---|---|
+| +3.9 | +4.9 | +5.6 | +5.2 | +4.1 | +4.5 | **+6.0** | **+2.9 (1.8)** |
+
+  All six take away a little under half; 8.3 of the 10.6 gap to MLB is left. Ours' fast third put on our own slow third's mix: +2.2 (2.3) with all six.
+- **The mixes** (of 100, slow | fast batter): left-handed MLB 31 | 52, ours **18 | 60**. Balls to third MLB 38 | 30, ours 44 | 27. To first 17 | 22, ours 13 | 26. Feet, exit speed and runner are close to MLB's. Our side and our speed hang together too tightly: our fast third is mostly left-handed.
+- **3. Players or fielders?** Not shown to be the fielders: with all six mixes evened the slope is inside two errors (rule 4). Our players' side-and-speed tie carries part of it. The rest is inside the noise, and I can't name it.
+- **After rows were seen:**
+  - *Within the batter's side, by sprint, every runner:* right-handed MLB -4.8 (2.8), ours +2.8 (1.8); left-handed -4.5 (4.2), ours -1.2 (2.2).
+  - *What becomes of the balls*, slow to fast: hits MLB 6.4, 8.6, 11.5, ours 8.1, 11.3, 11.7. Outs at first MLB 29.7, 30.3, 30.0, ours **33.9, 30.2, 26.4**. Of plays made at one of the two bases, second's share, fast less slow: MLB -2.2 (2.2), ours +7.2 (1.2).
+  - So much of MLB's slope is infield hits, and ours is fewer outs at first. Our fielder also has the ball .06 s sooner with a fast batter (1.87 s for 1.93).
+
+#### Part 3. The balls with no race, 90 mph up
+- **What they are:** 683 of `t9`'s rows, all speeds: 617 caught in the air, 66 that got by the infield's stop. None goes to second. MLB has the same kind of ball: 453 outs caught in the air.
+- **MLB's share, of 100:** 6.4 (6.1 6.6 6.3) at 90 up; `t9` 7.2\*, pooled 6.9. First, second, third, short: 13.3, 5.2, 7.8, 4.7 for ours' **20.1\***, 5.8, 9.5, 5.0. At 75 to 90 1.8 for 1.3; under 75 .2 for .2.
+
+| went at 90 up | MLB as 702 | `t9` | MLB, caught out | `t8` | `t9` | less MLB |
+|---|---|---|---|---|---|---|
+| second, third, short | 81.8 (82 83 80) | 79.1\* | **85.3** (85 87 84) .8 | 83.8 | **84.3** .5 | -.9 |
+| the four | 81.0 (81 82 80) | 77.8\* | **84.0** (84 85 83) .8 | 83.5 | **83.9** .7 | -.2 |
+| first | 73.5 (72 76 73) | 61.7\* | 71.1 (71 73 70) 2.1 | 79.2 | 77.3 2.7 | +6.1 (pooled +7.3\*) |
+| second | 81.1 (83 82 79) | 80.9 | 83.7 (85 85 81) 1.2 | 84.2 | 85.9 .7 | +2.2 |
+| third | 78.1 (77 80 77) | 74.6\* | 83.4 (83 85 82) 1.1 | 80.4 | 82.4 1.1 | -1.0 |
+| short | 84.8 (84 86 84) | 79.6\* | 87.9 (87 89 87) .7 | 84.9 | **83.8\*** .8 | **-4.1** (pooled -3.5\*) |
+
+- **By the runner** (slow, middle, fast): 88.5, 83.9, 81.3 for 88.3, 84.3, 80.0: 702's "6 too high" is gone. By speed the three are low only at 95 to 100 (83.0 for 85.8\*).
+- **The other bands on the same count:** under 75 57.1 for 59.8\*; 75 to 90 **79.1 for 75.8\***.
+
+#### Part 2. Short under 75 mph: 64.5 (64 63 68 64) for 71.9 (71 69 75)\*; pooled 66.4\*
+**By the ball** (judged with 100 balls or more on each side, and past two errors on `t9` and pooled):
+| | MLB | `t9` | pooled | |
+|---|---|---|---|---|
+| direction -50 to -15 (third's side) | 75.0 | 71.7 | 72.7 | level |
+| **-15 to -9** | 74.1 (71 70 81) | 59.3 | 63.5 | **real** |
+| -9 to -3 | 66.4 (69 54 72) | 54.0 | 55.4 | inside two errors |
+| -3 to 3 (56 MLB balls); 3 up (28) | 82.1; 32.1 | 44.6; 73.3 | 55.8; 59.6 | too few to judge; opposite signs |
+| exit speed under 55 (50 MLB balls) | 32.0 | 25.0 | 26.9 | too few |
+| **55 to 65; 65 to 70** | 63.7; 81.6 | 46.7; 68.6 | 51.3; 70.2 | **real, both** |
+| 70 to 75 | 77.1 | 74.5 | 75.7 | level |
+| launch under -30; -30 to -15; -15 to -5; -5 to 10 | 35.8; 73.4; 80.4; 81.2 | 45.3; 66.7; 73.6; 73.4 | 46.6\*; 67.1; 73.3; 77.0 | none on both |
+
+So it is the slow ball between short and the bag.
+- **Feet from second (not judged):** near (under 30 ft) 57.7 for 70.4, middle 68.4 for 71.8, far 68.6 for 75.4. *702's near row, 75.3 for 81.1, was all speeds.*
+- **To the bag himself:** counted as gone on both sides. Near the bag 26.4 of 100 balls (pooled 28.7) for MLB's 28.3: level. Past 30 ft never, for MLB's 2.6.
+- **The race as he sees it, less his bar** (seconds; 10, 50, 90 of 100): near -.52, .12, .62; middle -.37, .18, .62; far -.37, .16, .54. Near has the thickest low tail.
+- **What ours does instead, near:** first 26.9 for 21.5, hits **11.9 for 6.2**. At all distances outs at first are level (20.7 for 20.4) and hits are 11.6 for 6.2.
+- **The likely cause (read in `groundBall`, measured after rows were seen):** inside 22 ft of a bag the fielder always carries the ball, from a standing start. There is no feed.
+
+| short under 75, inside 22 ft | gone | himself | by a feed |
+|---|---|---|---|
+| MLB (175 balls) | 70.3 (3.5) | 41.1 | 29.1 |
+| `t9` (147) | **47.6** | 47.6 | 0 |
+
+  - The carry takes 1.15 s. A feed timed like ours from 22 to 30 ft would take .82 s and is quicker on 86 of 100.
+  - Ours at 22 to 30 ft, where he may feed, goes 73.9.
+  - That miss is worth about 4.5 of short's 7.3. It isn't waiting for the man who covers: that costs under 1 of 100.
+  - *MLB's places are tracked on 15 ft squares, so its "inside 22 ft" is blurred; ours is exact.* The same rule holds for second and third; I read only short.
+
+#### What cancels
+1. 90 up: short -4.1 against first +6.1 and second +2.2 make the four's -.2.
+2. All speeds: 75 to 90 too often (+3.3\*) against under 75 (-2.7\*).
+3. The batter under 75: slow low (-6.2) against fast high (+4.4).
+4. In 702's count at 90 up: MLB's line-drive double plays as "gone" against ours' caught balls as "not gone". They added up instead of cancelling, and made the miss.
+
+#### Told and got
+- **The architect's: one right of three.** (1) MLB's slope not past two errors on both cuts: **right**. (2) Man and direction take half or more of ours': **wrong** (+6.0, no help). (3) Second, third and short each within two errors at 90 up: **wrong by short** (-4.1\*); second, third and the three together are.
+- **Mine: one right of six.** (1) Most of ours' slope is the mishit in our batter's clock: **wrong**: I read the rule in the code but not its value; the lever is off in these arms and adds 0, so cuts (a) and (b) are the same. (2) MLB's by sprint smaller and not past two: **wrong** (the same -5.4; not past two was right). (3) On the season's clock the two within two errors: **wrong** (+10.6, 3.5). (4) Exit speed the strongest single weight: **wrong** (side, +3.9 for +4.1). (5) MLB's no-race share 5 to 9: **right** (6.4). (6) MLB's short takes it himself more near the bag: **wrong** (level).
+
+#### Chosen by me (Claude's defaults), or after rows were seen
+- **Before:** three arms pooled; the cuts, bands and rules in `plan.md`; what counts as caught in the air (MLB by the words, flag only; ours by the result code); 100 balls for a judged cell.
+- **After:** `after35.py` (what becomes of the balls, within side) and `cover35.py` (the feed inside 22 ft).
+- **Mended:** a column name clash stopped the first run before any row. My "cover" figure in `out/read2.txt` (near .23 s) is wrong, as it counts balls he carries; `cover35.py` has it right (.00).
+- **Not done:** `tools/test.js`, `gametest` on the repository and the page check: nothing in the game changed.
+
+**My advice:** before the port, one build on short, second and third: near the bag he may feed it as well as carry it, fitted on gone and on "himself" inside 22 ft. Strike 702's 90 up rows for these. Leave the batter alone; look at how closely our batters' side and speed are tied when players are next made.
+
+*Checksums on `c33`, all checks passed, also with this step's recorder: none `7aa3cff8`, `t8` `f9ba6827`, `t8n` `2e112c91`, `t9` `8ecad8d6`.*

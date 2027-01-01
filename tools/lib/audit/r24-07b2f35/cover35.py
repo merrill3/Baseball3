@@ -1,0 +1,9 @@
+# 7b2f35 (704), AFTER part 2's rows were seen: t9's short under 75, near the bag (MLB's near third): how many fall short of the bar only for waiting on the man covering second, and whether the wait is there by his feet.   python3 -I -W ignore cover35.py
+import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(sys.argv[0]))); from lib35 import *
+M,O=load(); e=O['t9']; e=e[(e.end==6)&(e.ev<75)&(e.inf==1)]; q=np.percentile(M.d2[M.end==6],33.3)
+w=np.where(e.car2==1,0,np.maximum(0,e.cv-e.rdy-e.fl)); m=(e.seen-(.0936+.0318*e.td2/10)).values
+for n,k in (('near',(e.d2<q).values),('0 to 22 ft, carries',(e.car2==1).values),('22 to 30, throws',((e.td2>=22)&(e.td2<30)).values),('30 to 44',((e.td2>=30)&(e.td2<44)).values)): print(n,k.sum(),'went %.1f'%(100*e.went.values[k].mean()),'| waits over .05 s %.1f'%(100*(w[k]>.05).mean()),'mean wait %.2f'%w[k].mean(),'| under the bar %.1f, over it with no wait %.1f'%(100*(m[k]<=0).mean(),100*((m[k]<=0)&(m[k]+w[k]>0)).mean()))
+t=e[(e.td2>=22)&(e.td2<30)]; fd=(t.rdy-t.up_).mean(); fl=t.fl.mean(); print('a feed from 22 to 30 ft: %.2f s to let go, %.2f in the air'%(fd,fl)); R=[]
+for a,n in ((e,'t9'),):
+    c=a[a.car2==1]; alt=np.maximum(c.up_+fd+fl*c.td2/26,c.cv); own=c.tb2; b=.0936+.0318*c.td2/10; s=c.seen.values; s2=s+(own-np.minimum(own,alt)).values; print(n,'inside 22 ft: carry takes %.2f s after he is ready, a feed would %.2f (cover too); feed quicker on %.1f of 100; over the bar as played %.1f, with the quicker of the two %.1f'%((own-c.up_).mean(),(alt-c.up_).mean(),100*(alt<own).mean(),100*(s>b).mean(),100*(s2>b).mean()))
+k=(M.end==6)&(M.ev<75)&~M.air; z=M[k&(M.d2<22)]; self_=z.out2&(z.men==np.where(z.turn,2,1)); print('MLB inside 22 ft: n %d, gone %.1f (%.1f), himself %.1f, by a feed %.1f'%(len(z),100*z.went.mean(),100*np.sqrt(z.went.mean()*(1-z.went.mean())/len(z)),100*self_.mean(),100*(z.went&~self_).mean()))

@@ -1,0 +1,8 @@
+PROOF balls in play a game, all | low ones read: MLB 51.3 | 21.9; t8 51.3 | 21.8; t8n 51.1 | 21.7; t9 51.2 | 21.9; rows in play that are fouls: 0
+near 253 went 60.5 | waits over .05 s 1.2 mean wait 0.00 | under the bar 39.5, over it with no wait 0.0
+0 to 22 ft, carries 147 went 47.6 | waits over .05 s 0.0 mean wait 0.00 | under the bar 52.4, over it with no wait 0.0
+22 to 30, throws 115 went 73.9 | waits over .05 s 3.5 mean wait 0.01 | under the bar 26.1, over it with no wait 0.9
+30 to 44 241 went 69.3 | waits over .05 s 0.4 mean wait 0.00 | under the bar 29.9, over it with no wait 0.4
+a feed from 22 to 30 ft: 0.61 s to let go, 0.28 in the air
+t9 inside 22 ft: carry takes 1.15 s after he is ready, a feed would 0.82 (cover too); feed quicker on 86.4 of 100; over the bar as played 47.6, with the quicker of the two 87.8
+MLB inside 22 ft: n 175, gone 70.3 (3.5), himself 41.1, by a feed 29.1
