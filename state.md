@@ -42993,3 +42993,113 @@ A start set from contact falls far too steeply for the man on first. For second 
 - **What cancels:** first too low against second too high inside the level, for the third time; both ends of every gap too high; `wait` buys second's rows with first empty while the same rows with first taken are twice MLB's.
 - **Told and got (mine): two of five.** Wrong: the numbers in range, the by-base rows, bases full within 5 of a lone man.
 - **Ruled.** (1) **No build; the doubled-off runner stays a named known miss and stays out of the ground ball's judged run** (caught balls out of both sides, 715a). (2) **Outside question 32** (`docs/overhaul/r24/gemini/doubled-off-round-two.md`): why the rate is flat across the seconds in the air at second and falls slowly at first; whether it is a share of runners caught by a wrong read, not a race every runner runs; the runner in motion. One prompt, sent to the owner now (none other is with them). (3) The step reopens after the judged run, with the answer tested, as the doubled-off step of R's list.
+
+### 720. Step 7b2f52: where the infielders stand and where they have the ball (measuring only; no lever, no arm, NO VERDICT). **They stand where MLB's do: every mean spot is within 1 ft of Savant's. What differs is how they meet the ball: on a ball near him our third baseman comes in 15 ft in the middle, MLB's 4; second 16 for 2, short 15 for 5, first 13 for 2. That is the third baseman's missing long throws, and about two thirds of the extra balls near second with a man on first. Short's extra hits are half to nearly all the bat's mix. 🚩 One thing could undo the depth part: MLB's own WRITTEN depths are 7 to 10 ft shallower than its tracked ones at second, short and third, and ours match the written ones** (Jan 1, 2027; `claude/r24-07b2f52`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no unplayed seed; `tools/lib/audit/r24-07b2f52/`, `plan.md` pushed before any row was read)
+
+**Proof first.** Checksums on c49, all checks passed: levers off `7aa3cff8`, `t16f` `d367397a`. Balls in play a game, no fouls: MLB 51.3, off 51.9, `t16f` 51.3; low balls 21.9, 22.9, 21.8. Of the balls the four had, MLB's tracked place is known for 74, 69, 70, 63 of 100 (first, second, third, short); of the hits 56, 54, 65, 47. The rest count through their like. The pitcher has written places only.
+
+*Ground balls, launch under 10, no bunts, caught balls out. Brackets: MLB 2024 2025 2026, ours 631 to 634; then one error. \* past two errors from MLB. "Bat": our balls weighted to MLB's mix of direction, exit speed and launch.*
+
+**The three readings**
+| reading | answer |
+|---|---|
+| Balls within 15 ft of second | **Mostly how he meets it.** First only, of 100 balls second and short had: MLB 8.3, `t16f` 13.5, with MLB's bat 11.7, with MLB's starts too 11.8. The bat takes a third, the standing spot nothing. Nobody on: 3.7, 12.1, 10.9, 10.8 |
+| Third's throws from 135 ft up | **How he meets it, if the tracked depth is right.** Of 100 balls he had: MLB 40.8, `t16f` 19.6, bat 22.3, starts too 22.7 |
+| Short's hits too many | **The bat, half or more.** Hits he had, of 1,000 low balls: 17.1 for MLB, 19.1, bat 18.1 (within error). Hits charged to the nearest man, of 100: 6.9, 8.0, bat 7.0 |
+| Third's hits too few | **Not told apart.** Hits he had: 20.3, 18.6, bat 18.7 (no help). Hits charged to the nearest man: 7.6, 7.1, bat 7.5 (the bat) |
+| Hits through the middle (within 5 degrees of centre, of 100 low balls) | **The bat.** Balls: 10.3, 11.9. Hits: 3.3, 3.6, bat 3.0 |
+
+**For you to rule on**
+1. 🚩 **Which MLB depth is the true pick-up.** On the same outs, written less tracked, in the middle: first 0 ft, second -7, short -9, third -8; the two agree only loosely ball by ball (correlation .40 to .59). Our middles (nobody on: second 134, short 133, third 107) sit on the written ones (137, 133, 107; all states), not the tracked ones. The brief said to use the tracked place, and its starts agree with Savant's own standing depths to about 2 ft, which speaks for it. It doesn't prove where the glove met the ball. **I wouldn't build on the depth until this is settled.** Two findings don't hang on it: the surplus near second (bigger still on written places: 4.0 of 100 with first only) and the first baseman, whose two MLB depths agree (115; ours 104).
+2. **The cause in the code, read whole:** in `t16f` each man takes the first point of the ball's path his legs allow (`firstStop`; `BALL.way` holds `one` only). He never waits for an easier hop. The lever for waiting (`BALL.way.keep`) is already in the copy, off. *Not tried here.*
+3. **A fault in our older readers.** `lib24.py` puts our places on 15 ft squares half a square off MLB's. Here it moved "under 15 ft of second" from 12.6 to 13.5. Sections that lean on it haven't been re-read.
+
+#### Part 1. Where they have the ball (feet from home: 10th, 25th, 50th, 75th, 90th)
+| | MLB (middle by year) | `t16f` | `t16f`, MLB's bat |
+|---|---|---|---|
+| first, nobody on | 100 110 **119** 127 132 (119 119 120) | 92 100 **107** 115 122 | 92 100 108 116 122 |
+| second | 130 139 **147** 153 158 (147 147 147) | 119 126 **134** 142 150 | 119 126 133 141 149 |
+| third | 91 105 **117** 126 133 (117 117 117) | 90 98 **107** 116 124 | 91 99 108 117 125 |
+| short | 127 136 **145** 151 157 (145 145 145) | 118 125 **133** 140 148 | 118 125 133 140 148 |
+| pitcher (written) | 36 48 **56** 66 86 (56 56 57) | 41 48 **55** 61 66 | 41 48 55 61 66 |
+| first, first only under two outs | 75 80 **86** 91 96 (86 86 85) | 69 74 **81** 88 93 | 69 74 81 88 93 |
+| second | 123 131 **138** 145 152 (138 138 138) | 115 122 **130** 138 146 | 114 122 130 138 145 |
+| third | 89 102 **113** 122 128 (113 114 113) | 88 97 **105** 113 122 | 89 98 106 115 123 |
+| short | 123 132 **139** 146 152 (139 139 139) | 115 122 **130** 138 145 | 115 122 130 138 145 |
+| pitcher (written) | 38 48 **56** 62 77 (56 55 55) | 41 48 **54** 60 65 | 41 48 54 60 65 |
+
+- **The bat moves the bearing, not the depth.** Second's middle bearing, nobody on: 16 for MLB, 13, and 16 with MLB's bat. Third's and short's are within 1 degree. The pitcher's stays 5 degrees off (+4 for -1), to his fall-off side (660).
+- **Third's whole spread is narrower at the deep end:** his 10th is right (91, 90), his 90th 9 ft short.
+- **Under 15 ft by man, first only:** second 7.6 (8.8 7.6 6.7) .6, `t16f` 15.7\*, bat 11.4\*. Short 9.0 (8.8 8.0 10.3) .7, 11.4\*, bat 12.0\*. `t16f` is further off than today's game at second (9.3, bat 6.8: within error), not at short (11.9, 12.1).
+- By side and by exit speed, every man and state: `out/part1.txt`.
+
+#### Part 2. Where they stand (Savant's positioning rows, weighted by plate appearances, 2024 to 2026)
+| feet, degrees (+ right field) | RHB, nobody on | RHB, first only | LHB, nobody on | LHB, first only |
+|---|---|---|---|---|
+| first | 113.7, 29.6 | 87.8, 40.6 | 124.7, 37.9 | 89.3, 41.0 |
+| second | 153.0, 6.3 | 149.1, 6.3 | 148.0, 19.6 | 143.4, 19.8 |
+| third | 122.1, -36.7 | 119.0, -36.7 | 123.9, -24.0 | 121.5, -24.0 |
+| short | 148.1, -18.5 | 144.9, -17.5 | 152.9, -4.7 | 149.7, -4.4 |
+
+- **`t16f`'s played mean spots:** within .3 ft in depth and .8 ft across in all of these. They should be: the code's spots were taken from this page (506b). Today's game is the same but for second against righties (10.1 degrees for 6.3, about 10 ft off).
+- **MLB's years** agree within 1 ft and .6 degrees, third against lefties within 3 ft.
+- **The spread between clubs** (one sd): second and short .7 to 2.0 ft deep, .9 to 1.4 degrees; first .7 to 2.7 ft, .7 to 1.2; third 2.8 to 4.1 ft, .8 (RHB) to 1.6 (LHB). Between men a little more (third to 4.7 ft). Counting noise is still in these.
+- **The spread of starts on balls he had** (same squares; 10th, 50th, 90th feet): third 109 121 129, ours 109 118 129; short 143 148 157, ours 143 143 151; second 143 148 153 both.
+- **Good enough to set as data? Yes, by batter's side and three states, and it is already set.** The filters we use are season, batter's side, shaded or not, club, and men on (nobody, first only, any other). **It can't give** outs, score, which men are on within "any other" (so not the infield in or a man on third), the batter, or the spread from pitch to pitch. I read this from the page's data address; I didn't look for other filters. The tracked plays carry starts with outs and bases, but only on balls a man was charged with.
+
+#### Part 3. How he meets it (balls within 5 degrees of his mean spot; feet he came in, minus = went back)
+| nobody on | MLB (middle by year) | `t16f` | `t16f`, MLB's bat |
+|---|---|---|---|
+| first | -9 -4 **3** 11 20 (3 4 2) | 1 7 **14** 21 29 | 1 6 13 21 29 |
+| second | -8 -4 **2** 8 18 (2 2 2) | 0 9 **15** 22 30 | 0 8 15 21 30 |
+| third | -11 -5 **4** 15 29 (4 4 4) | 0 7 **15** 24 32 | -1 6 14 23 31 |
+| third, under 75 mph | -3 5 **16** 30 42 (16 17 17) | 10 17 **25** 32 40 | 10 17 24 32 41 |
+| third, 75 to 95 | -11 -5 **3** 12 24 (3 3 3) | 0 7 **14** 21 28 | 0 6 13 21 28 |
+| third, 95 up | -13 -9 **-2** 7 16 (-1 -2 -3) | -7 0 **8** 15 21 | -6 1 8 15 21 |
+| short | -6 -1 **5** 12 21 (5 5 4) | -1 8 **14** 21 28 | -1 8 15 21 28 |
+
+- **Not a deeper stand, a smaller charge:** both stand at 122 to 123 ft (third, nobody on). From his own start on the play instead of the mean spot, the middles are the same within 2 ft.
+- First only, in the middle: first 2 for 8, second 6 for 17, third 3 for 15, short 5 for 17. Today's game is like `t16f`.
+- **MLB's third baseman varies more:** he stays back on many and charges some as far as ours. Ours charges nearly every time.
+- *On written depths MLB's come-in would be 7 to 9 ft more at second, short and third, and most of the gap there would go.*
+
+#### Part 4 (first only, under two outs)
+**a. Lefties,** two of 100 chances: 35.5 (35 36 36) .6, `t16f` 39.6 (39 38 40 41) .6, +4.2\*. By who had it, his part of the 4.1: short +1.9, third +1.2, second +1.0, pitcher +.6, first -.5. **The surplus is on the left side, not at first and second.** Third 34.5 (29 42 33) 4.0 for 47.9\*; short 46.7 for 51.5; second 39.9 for 42.6; first 24.8 for 25.4. Shares of the chances are close (the widest: first 24.6 for 22.1). Righties: 47.0 for 45.7.
+**b. 30 to 45 ft from second, 75 mph up,** two of 100 (errors 1.6 to 3.4):
+| | share of his balls | two: MLB, `t16f` | gone: MLB, `t16f` |
+|---|---|---|---|
+| second, hole side | 32, 31 | 47.3, 47.7 | 76.8, 86.3\* |
+| second, bag side | 68, 69 | 52.4, 61.3\* | 84.6, 87.4 |
+| short, hole side | 36, 41 | 53.3, 61.7\* | 83.1, 89.6\* |
+| short, bag side | 64, 59 | 64.3, 67.6 | 87.2, 84.6 |
+
+**No single side carries it:** second's surplus is toward the bag, short's toward the hole. Both men go to second too often from the hole.
+
+**Told and got.** *The architect's: three of four.* (1) Still over 1.3 times after the re-weighting: **yes**, 1.41 with first only, 2.9 nobody on. (2) All four within 5 ft: **yes**. (3) Third deeper by over 8 ft: **yes on tracked places** (10), no on written. (4) Lefties' surplus over half at first and second: **no** (about an eighth). *Mine: four of five.* (1) Over half the surplus stays: yes (65 of 100). (2) Under 1.6 on tracked places: no (1.63). (3) Third's is mostly the meeting: yes, on tracked places. (4) He comes in over 5 ft more: yes (11). (5) Short's hits mostly the bat: yes as planned (charged to the nearest man), just half on hits he had.
+
+**Chosen or changed after rows were seen.** The squares' fix: a first run of part 1 was printed, looked wrong (46 of 100 of MLB's starts on squares we had none of), and is void; now 2 of 100. The written depth beside the tracked one, and hits each man had (717's count; my plan's was hits charged), were added. My plan's line on `keep` was wrong for `t16f`; corrected there.
+**Claude's defaults:** the second re-weighting (his own start); launch bands at -15 and 0; untracked balls counted through their like; first only split at two outs in parts 1, 3 and 4, not in part 2 (the page has no outs).
+**Limits.** The pitcher's feet are written. Starts are seen only on balls a man had. 19 of 150,295 MLB balls have no place and are left out. Years agree closely, so errors are small, but a fault in how Savant marks the meeting point would be in every year alike.
+**Not looked at.** What waiting for the hop (`keep`) would do to these rows, hits or double plays; time at pick-up; the infield in; outs in the standing spots; whether each man's Hands or speed matters; the catcher; 719's part 4c.
+
+### 720a. Ruling on 720 (where the infielders stand and have the ball): **accepted. They stand right (the spots are already Savant's, within 1 ft), so there is no standing build. The miss is how a fielder meets the ball: ours takes the first point of the ball's path he can reach, every time; MLB's man charges some balls and takes the rest at his own depth. That is certain at first base (picked up at 119 ft in MLB, 107 in ours, by both of MLB's measures) and likely at the other three, where MLB's two measures of depth disagree by 7 to 9 ft. It is NOT built before the judged run: it would re-time every ground ball and so every race number of `t10` to `t16f`. The judged arm is `t16f`; the judged play is dispatched now** (the architect, Jan 1, 2027)
+- **Merged** by squash; `state.md` joined keeping both sides (720 stands after 721a in the file); marker search clean (printed under its own label); 720 present once; nothing under `js/`, `tools/tests` or the five docs. Measuring only; no seed played.
+- **My own check of the flag (Savant's tracked plays, ten files of 2025, 34,093 plays; counts only).** Savant marks each play itself as in front, to the side or behind, and gives the fielder's feet to the ball in whole feet (agreeing with the squares, correlation .95). **In front, by the ball's speed (under 75, 75 to 95, 95 up): third .67, .38, .22; short .56, .43, .29; second .51, .33, .19; first .48, .24, .12. To the side: about half of all.** When he does come in, it is 10 to 12 ft in the middle. So MLB's own mark, which doesn't rest on either depth, says the same as 720's part 3: **a mix, charging the slow ball and staying on the hard one; ours comes in 13 to 16 ft in the middle on nearly all.** This row can pin a build without settling the depths.
+- **Which depth is the pick-up: not settled, and I lean to the tracked one, about 3 to 1.** For it: the tracked starts agree with Savant's positioning page to 2 ft; the system is coherent with itself (above). Against the written mark: its scale (2.375 ft a unit) was fitted on outfield catches (507c), never checked on the infield, and it is a hand-made mark. Not proven: two searches found no published line saying Savant's "intercept point" is where the glove met the ball. **Outside question 33, after 32 is answered** (one at a time).
+- **What hangs on it, said so it isn't lost:** 718's wild throw by length took MLB's lengths from the tracked places, while our pick-ups sit on the written ones. If the written mark were right, third's "too few long throws" (718a's known miss) would mostly go and the form's far end would shift by about 8 ft. If the tracked one is right, ours fields 10 ft or more too shallow at all four, and the infield hits that read right today do so with a fault under them: **a level made of cancelling parts** (a shorter throw and a sooner pick-up against numbers fitted on top).
+- **Near second (under 15 ft, first only): 8.3 of 100 in MLB, 13.5 in ours; MLB's mix of batted balls takes a third, where he stands nothing.** The rest is "how he meets it or who takes it" by elimination, not by measurement: a lead, not a cause.
+- **To the bat's queue (660), not the fielders':** short's extra hits (half or more is the bat's mix) and the hits through the middle (all of it).
+- **Lefties' surplus of double plays (+4.2 of 100) is on the left side** (short +1.9, third +1.2), not at first and second as I told. **The 30 to 45 ft surplus has no single side:** second's is toward the bag, short's toward the hole; both go to second too often from the hole (86.3 for 76.8; 89.6 for 83.1), which is a choice row.
+- **A fault in our older readers:** `lib24.py` put our places half a square off MLB's 15 ft squares. It moved "under 15 ft of second" from 12.6 to 13.5. 719's bands by feet from second lean on it; they are re-read with the mended squares before anything is built on them. The judged play's session says in its plan whether any judged row reads a square.
+- **What cancels:** the bat against the fielders inside short's hits; third's too few long throws against a far end too wild (718a); near-bag balls too many against the soft double play too seldom there; a pick-up too shallow against race numbers fitted on it.
+- **Told and got (mine): three of four** (wrong: the lefties' surplus at first and second).
+- **Ruled: the order (719a's flagged choice; Claude's default, told to the owner).** (1) **The judged run now, on `t16f`.** Nothing in 720 is a difference that MLB's data settles as plain DATA to set; the one real miss needs a build that re-pins every race number, which is a new try, not a part. (2) **How he meets the ball** is named a known miss: it touches rows in A, B and F but IS none of the 75, so every such row stays judged. (3) After the judged run: a measuring step on the lever that already exists (`BALL.way.keep`, off), pinned on Savant's own in-front shares by speed and on first base's depth; then, **if it is to be built, it is the infield's fifth try and needs the owner's OK.** (4) The carrier and the flip (719b) wait with it: 720's part 4b gave no measured cause at 30 to 45 ft.
+
+### 720b. THE PASS RULE for the ground ball's judged play, written before any of seeds 687 to 690 is played (the architect, Jan 1, 2027)
+- **The brief is the rule:** `docs/overhaul/r24/07b2f50-the-judged-play.md`, by 717a's form. **Judged arm `t16f` (`d367397a`)** against today's game, each with a null copy, seeds 687 to 690, once.
+- **Rows:** 717's 75, in groups A to F. **Read, not judged (each IS a named known miss):** D "double plays, the four, under 75" (714a, 719a); D "first: feed, one out" (709a); F "throw, second" and "throw, third" (718a). So 71 rows are judged: A 18, B 5, C 16, D 13, E 6, F 13.
+- **Pass:** in each group at most k rows past two errors and no judged row past four. k: A 3, B 2, C 3, E 2; for D (at most 3) and F (at most 2) the lowest pair for which a right model passes the whole rule 90 times in 100 by both ways of counting, worked out by the session on spent seasons and pushed before it plays.
+- **Nearer MLB (705b):** by group, the mean of squared errors off; nearer when lower than today's game by more than two null spreads (the larger of the two arms', and not less than 717's).
+- **What happens:** PASS, or MISS and nearer in all six: `t16f` becomes the working ground ball, its misses recorded (owner's choice 705b), and I tell the owner. MISS and worse or inside two spreads in any group: it comes to the owner, nothing is switched. Either way no fifth try without the owner's OK.
+- **A right model passes about 9 times in 10; each of MLB's own three years passes the form** (717).
+- **Told beforehand (mine):** the verdict is a miss, nearer in all six, 3 in 5; A has more than 3 rows past two, 7 in 10; B more than 2, 1 in 2; C, D and E each within their k, 1 in 2; no judged row past four in C, D or E, 3 in 5.

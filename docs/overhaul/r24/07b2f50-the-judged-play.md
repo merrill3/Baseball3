@@ -1,17 +1,19 @@
 # Step 7b2f50: the ground ball's judged play (the infield's fourth try; seeds 687 to 690, played ONCE; report 722)
-**DRAFT until report 720 is ruled. Two things are filled in then and nothing else changes: the judged arm (today `t16f`, `d367397a`) and whether D's "the four, under 75" is judged. No seed of 687 to 690 is played before this line is removed by the architect.**
+**The judged arm: `t16f` (`d367397a`), on the copy made by `tools/lib/audit/r24-07b2f49/copy49.sh` after the chain its HANDOFF names; arm file `tools/lib/audit/r24-07b2f49/arms/t16f.json`. The rule is `state.md` 720b; it was written before any of these seeds was played.**
 
-**Read first, and only these:** `CLAUDE.md`; this brief; `state.md` 717 (parts 2 and 3) and 717a, 718a, 705b; `tools/lib/audit/r24-07b2f48/HANDOFF.md` and its readers (`proof48.py`, `read48.py`, `sim48.py`, `near48.py`, `play48.sh`). Your branch: `claude/r24-07b2f50`. Nothing in `js/` or `tools/tests`. **You fit nothing and build nothing: you play and read.**
+**Read first, and only these:** `CLAUDE.md`; this brief; `state.md` 717 (parts 2 and 3) and 717a, 718a, 705b, 720a, 720b; `tools/lib/audit/r24-07b2f48/HANDOFF.md` and its readers (`proof48.py`, `read48.py`, `sim48.py`, `near48.py`, `play48.sh`). Your branch: `claude/r24-07b2f50`. Nothing in `js/` or `tools/tests`. **You fit nothing and build nothing: you play and read.**
 
 ## The rule (set in 717a before any seed; not to be changed by you)
 1. **Rows:** the 75 rows of `tools/lib/audit/r24-07b2f48/out/rows.txt`, in their groups A to F, read by the same readers, MLB's side unchanged (2024 to 2026; a row's error is the larger of sampling and the spread between years, joined with ours).
 2. **Read, not judged** (each IS a named known miss; it is printed beside the rest and counts in nothing):
-   - D "double plays, the four, under 75" (the soft double play near second; 714a, 719a) *[filled in after 720]*
+   - D "double plays, the four, under 75" (the soft double play near second; 714a, 719a)
    - D "first: feed, one out" (first base's feed from past 22 ft; 709a)
    - F "throw, second" and F "throw, third" (718a)
 3. **Pass:** in each group no more than k rows past two errors, and no judged row anywhere past four. **k: A 3, B 2, C 3, E 2 as 717a. For D and F, which lose rows:** before any seed is played, run `sim48.py` on the spent seasons with those rows taken out and take the pair (k of D at most 3, k of F at most 2) with the lowest sum for which a right model passes the whole rule at least 90 times in 100 by BOTH ways of counting; on a tie the pair that passes more often. Write the pair and both shares into `plan.md` and push it before you play.
 4. **Nearer MLB (for the owner's 705b):** for each group, the mean of squared errors off over its judged rows, for today's game and for the judged arm, both on seeds 687 to 690. The spread: play a null copy of each (`"BALL.nil": true`) on the same seeds, and take 717's method (the 35 splits of eight seasons into four and four); use the larger of today's and the arm's, and not less than 717's table gives for that group. **Nearer in a group: the arm's number is lower than today's by more than two spreads.**
 5. **The three outcomes, and you say which:** (i) **PASS.** (ii) **MISS, NEARER IN ALL SIX.** (iii) **MISS, and in some group worse than today's game or inside two spreads:** name the group. You rule nothing further: the architect applies 705b.
+
+6. **Squares:** `lib24.py` put our places half a square off MLB's 15 ft squares (720). Say in `plan.md`, before you play, whether any of the 75 rows reads a place on those squares; if one does, use 720's mended squares (`tools/lib/audit/r24-07b2f52/lib52.py`) on both sides and say so.
 
 ## What is played
 Seeds 687 to 690, once each, four arms: levers off (`7aa3cff8` on seed 7 first), its null copy, the judged arm (its checksum first), its null copy. If a season fails or a reader breaks, mend the READER and read again; **a season is never played twice for a different answer, and no lever is touched.**
