@@ -1,0 +1,86 @@
+proof, balls in play a game: MLB 51.27; joined 51.16; off 51.86
+
+A. Dropped, of 1,000 balls in the air caught or dropped (error) [years]; drops a season
+P              MLB 22.4 (7.8) [16.8 16.5 34.2] of 357  3 a season
+        joined 6.9 (6.9) [27.8 0.0 0.0 0.0] of 290  0
+           off 7.9 (5.6) [16.4 0.0 14.1 0.0] of 252  0
+C              MLB 0.9 (0.7) [0.0 1.4 1.4] of 2125  1 a season
+        joined 0.9 (0.5) [0.0 0.0 2.1 1.4] of 5717  1
+           off 0.8 (0.5) [0.0 1.1 1.1 1.1] of 3599  1
+1B             MLB 2.3 (0.5) [3.1 1.2 2.4] of 7495  6 a season
+        joined 2.3 (0.4) [2.6 1.9 2.1 2.8] of 17033  10
+           off 1.9 (0.7) [3.8 2.0 0.3 1.6] of 12477  6
+2B             MLB 4.0 (0.6) [4.8 3.5 3.7] of 9518  13 a season
+        joined 2.2 (0.5) [3.1 1.8 2.1 1.7] of 9230  5
+           off 3.1 (0.5) [4.2 3.2 2.4 2.7] of 10311  8
+3B             MLB 3.5 (0.7) [4.3 3.2 2.9] of 7814  9 a season
+        joined 1.9 (0.6) [0.9 0.9 2.2 3.4] of 9087  4
+           off 2.3 (0.5) [2.6 2.0 2.1 2.5] of 7866  4
+SS             MLB 4.9 (1.5) [7.5 2.2 5.0] of 9547  16 a season
+        joined 2.3 (0.9) [4.1 1.6 3.3 0.0] of 4882  3
+           off 2.1 (0.6) [2.0 1.4 2.7 2.1] of 5838  3
+LF             MLB 3.0 (0.3) [2.6 3.4 2.9] of 28218  28 a season
+        joined 1.9 (0.2) [2.0 2.1 1.8 1.9] of 43246  21
+           off 2.0 (0.2) [1.7 2.4 1.9 1.8] of 44949  22
+CF             MLB 1.8 (0.2) [2.0 1.6 1.8] of 37757  23 a season
+        joined 2.0 (0.2) [1.8 2.6 1.9 1.5] of 49915  24
+           off 2.4 (0.2) [2.6 2.3 2.2 2.7] of 48699  30
+RF             MLB 2.2 (0.3) [2.1 2.6 1.7] of 29604  21 a season
+        joined 1.9 (0.3) [2.7 1.9 1.3 1.5] of 45909  21
+           off 1.9 (0.2) [1.7 2.0 2.1 1.8] of 42519  20
+infield line   MLB 7.6 (1.4) [9.1 4.9 8.7] of 7096  18 a season
+        joined 2.5 (0.9) [5.0 0.6 2.5 1.8] of 6462  4
+           off 1.8 (0.5) [1.8 2.6 1.2 1.8] of 6605  3
+infield fly    MLB 4.7 (1.2) [6.0 2.4 5.7] of 3646  6 a season
+        joined 3.4 (1.0) [5.8 3.2 3.3 1.2] of 3568  3
+           off 1.4 (0.6) [2.8 0.0 1.0 1.9] of 4186  1
+infield pop    MLB 2.6 (0.5) [3.6 2.1 2.2] of 26114  23 a season
+        joined 1.9 (0.2) [1.5 1.4 2.1 2.4] of 36209  17
+           off 2.5 (0.4) [3.5 2.3 1.9 2.1] of 29552  18
+outfield line  MLB 3.1 (0.4) [2.8 4.0 2.5] of 22011  23 a season
+        joined 1.7 (0.3) [1.2 2.6 1.9 1.1] of 29666  12
+           off 1.8 (0.2) [2.3 2.1 1.2 1.7] of 30188  14
+outfield fly   MLB 1.7 (0.2) [1.8 1.6 1.8] of 63639  37 a season
+        joined 2.1 (0.3) [2.8 2.1 1.5 2.0] of 91955  48
+           off 2.1 (0.2) [2.0 2.1 2.1 2.2] of 91964  48
+outfield pop   MLB 3.7 (0.6) [3.4 4.3 3.5] of 9929  12 a season
+        joined 1.4 (0.5) [0.5 2.3 2.1 0.9] of 17449  6
+           off 2.8 (0.5) [1.4 3.1 3.8 2.8] of 14015  10
+infield        MLB 3.8 (0.7) [4.9 2.6 3.8] of 36856  46 a season
+        joined 2.1 (0.2) [2.3 1.4 2.2 2.2] of 46239  24
+           off 2.3 (0.3) [3.1 2.1 1.7 2.1] of 40343  23
+outfield       MLB 2.3 (0.2) [2.2 2.4 2.1] of 95579  72 a season
+        joined 1.9 (0.2) [2.2 2.2 1.7 1.6] of 139070  67
+           off 2.1 (0.1) [2.0 2.2 2.1 2.1] of 136167  72
+
+B. Tracked plays that answer one to one: 88570 balls, 232 drops; a drop weighs by what the join keeps
+outfield (weight 0.95)
+  ran 0 to 20 ft: MLB 0.8 (0.5) [0.6 1.7 0.0] drops 4 | joined 2.2 of 9370
+  ran 20 to 40 ft: MLB 1.5 (0.5) [0.6 1.4 2.4] drops 22 | joined 2.0 of 29153
+  ran 40 to 60 ft: MLB 1.3 (0.3) [1.1 1.7 1.1] drops 25 | joined 2.1 of 38530
+  ran 60 to 80 ft: MLB 1.7 (0.3) [1.8 2.2 1.1] drops 28 | joined 1.9 of 34172
+  ran 80 to 150 ft: MLB 7.0 (0.8) [6.3 8.4 6.5] drops 71 | joined 1.5 of 27844
+  catch chance 0 to 0.5: MLB 8.7 (3.6) [7.1 15.4 3.2] drops 8
+  catch chance 0.5 to 0.8: MLB 5.9 (1.4) [4.2 8.2 5.3] drops 17
+  catch chance 0.8 to 0.95: MLB 4.1 (0.6) [3.6 4.6 4.1] drops 40
+  catch chance 0.95 to 0.99: MLB 3.6 (0.6) [3.6 3.8 3.3] drops 33
+  catch chance 0.99 to 1.01: MLB 1.2 (0.2) [0.9 1.4 1.2] drops 52
+infield (weight 1.18)
+  ran 0 to 20 ft: MLB 5.1 (1.0) [6.5 4.0 4.8] drops 28 | joined 2.8 of 7925
+  ran 20 to 40 ft: MLB 4.7 (1.0) [5.5 4.3 4.3] drops 23 | joined 1.5 of 7867
+  ran 40 to 60 ft: MLB 1.9 (0.7) [2.3 0.6 2.9] drops 10 | joined 3.4 of 10443
+  ran 60 to 80 ft: MLB 3.1 (1.4) [5.9 2.2 1.4] drops 13 | joined 1.5 of 8904
+  ran 80 to 150 ft: MLB 3.8 (1.7) [7.0 1.4 2.9] drops 8 | joined 1.2 of 5093
+  catch chance 0 to 0.5: MLB 21.8 (12.6) [23.0 0.0 39.6] drops 3
+  catch chance 0.5 to 0.8: MLB 18.0 (12.8) [44.2 6.5 5.3] drops 9
+  catch chance 0.8 to 0.95: MLB 8.1 (2.1) [8.5 4.2 11.4] drops 24
+  catch chance 0.95 to 0.99: MLB 3.3 (0.7) [4.2 3.2 2.4] drops 25
+  catch chance 0.99 to 1.01: MLB 2.0 (0.5) [2.9 1.7 1.4] drops 21
+
+C. ours by hang, of 1,000
+  0 to 2 s: 2.3 of 6156
+  2 to 4 s: 1.7 of 30959
+  4 to 5 s: 2.3 of 38618
+  5 to 9 s: 1.9 of 109576
+  hard (under .35 s to spare): drops 0 of 14925; easy 362 of 170384
+  the tracked file's own fields that speak of time: []
