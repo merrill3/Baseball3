@@ -1,0 +1,99 @@
+outs every tracked first <75 front n 4677: 92.0 (92 93 91) e0.4
+outs every tracked first <75 side n 2113: 77.7 (76 77 80) e1.4
+outs every tracked first <75 behind n 3133: 79.7 (81 80 78) e1.0
+outs every tracked first 75-95 front n 4336: 95.4 (94 96 96) e0.4
+outs every tracked first 75-95 side n 8066: 63.0 (63 63 63) e0.5
+outs every tracked first 75-95 behind n 4319: 92.3 (92 92 93) e0.4
+outs every tracked first 95+ front n 1315: 92.5 (93 91 93) e0.7
+outs every tracked first 95+ side n 8780: 40.3 (40 40 41) e0.5
+outs every tracked first 95+ behind n 227: 74.9 (78 75 71) e2.9
+outs every tracked second <75 front n 5740: 92.4 (92 92 93) e0.3
+outs every tracked second <75 side n 1549: 76.2 (76 78 74) e1.2
+outs every tracked second <75 behind n 3682: 76.0 (76 76 76) e0.7
+outs every tracked second 75-95 front n 7756: 95.7 (96 95 96) e0.2
+outs every tracked second 75-95 side n 9317: 70.3 (69 71 71) e0.6
+outs every tracked second 75-95 behind n 5243: 75.9 (76 76 75) e0.6
+outs every tracked second 95+ front n 4068: 96.7 (96 97 97) e0.3
+outs every tracked second 95+ side n 15641: 57.0 (56 58 57) e0.5
+outs every tracked second 95+ behind n 960: 48.2 (47 53 45) e2.3
+outs every tracked third <75 front n 8562: 72.9 (74 74 71) e0.8
+outs every tracked third <75 side n 2046: 73.9 (76 72 73) e1.2
+outs every tracked third <75 behind n 3032: 80.0 (78 82 80) e1.3
+outs every tracked third 75-95 front n 7273: 89.0 (89 89 89) e0.4
+outs every tracked third 75-95 side n 9592: 63.6 (64 64 63) e0.5
+outs every tracked third 75-95 behind n 4551: 89.8 (89 90 90) e0.4
+outs every tracked third 95+ front n 2494: 87.2 (87 87 88) e0.7
+outs every tracked third 95+ side n 10174: 44.4 (46 45 42) e1.2
+outs every tracked third 95+ behind n 304: 68.4 (68 69 68) e2.7
+outs every tracked short <75 front n 5876: 88.4 (89 89 88) e0.4
+outs every tracked short <75 side n 1038: 72.2 (74 70 72) e1.4
+outs every tracked short <75 behind n 3396: 79.5 (78 80 81) e0.7
+outs every tracked short 75-95 front n 10350: 93.1 (93 94 92) e0.4
+outs every tracked short 75-95 side n 7343: 61.5 (61 62 61) e0.6
+outs every tracked short 75-95 behind n 5374: 77.5 (77 78 78) e0.6
+outs every tracked short 95+ front n 6348: 93.4 (93 94 93) e0.4
+outs every tracked short 95+ side n 13689: 51.5 (52 51 51) e0.4
+outs every tracked short 95+ behind n 980: 60.6 (66 56 60) e2.8
+outs low, had first <75 front n 3294: 94.7 (95 94 95) e0.4
+outs low, had first <75 side n 1164: 94.3 (93 95 95) e0.8
+outs low, had first 75-95 front n 2835: 96.3 (95 97 97) e0.5
+outs low, had first 75-95 side n 3713: 93.3 (94 93 93) e0.4
+outs low, had first 95+ front n 899: 94.8 (96 92 96) e1.4
+outs low, had first 95+ side n 2633: 94.2 (93 95 95) e0.5
+outs low, had second <75 front n 3932: 93.7 (93 94 94) e0.4
+outs low, had second <75 side n 619: 84.2 (84 86 82) e1.5
+outs low, had second 75-95 front n 5049: 96.5 (97 96 96) e0.3
+outs low, had second 75-95 side n 4278: 91.8 (91 92 92) e0.4
+outs low, had second 75-95 behind n 118: 45.8 (51 43 43) e4.6
+outs low, had second 95+ front n 2527: 98.0 (98 98 98) e0.3
+outs low, had second 95+ side n 6112: 93.4 (93 94 93) e0.3
+outs low, had second 95+ behind n 74: 71.6 (65 71 78) e5.2
+outs low, had third <75 front n 5517: 74.9 (76 75 73) e0.9
+outs low, had third <75 side n 1072: 89.4 (90 87 91) e1.0
+outs low, had third 75-95 front n 4564: 89.5 (89 91 89) e0.7
+outs low, had third 75-95 side n 4303: 88.0 (87 89 89) e0.6
+outs low, had third 95+ front n 1600: 91.7 (91 91 92) e0.7
+outs low, had third 95+ side n 3494: 89.7 (90 90 89) e0.5
+outs low, had short <75 front n 3980: 88.8 (88 89 89) e0.5
+outs low, had short <75 side n 315: 81.6 (86 79 81) e2.2
+outs low, had short 75-95 front n 6103: 93.4 (94 94 93) e0.5
+outs low, had short 75-95 side n 2876: 83.9 (83 84 84) e0.7
+outs low, had short 75-95 behind n 77: 48.1 (56 40 46) e5.7
+outs low, had short 95+ front n 3590: 94.7 (94 95 95) e0.4
+outs low, had short 95+ side n 4640: 90.0 (90 90 90) e0.4
+marks nobody first <75 n 2512: front 0.776 (0.762 0.775 0.792) e0.009 side 0.223 behind 0.001 | feet all 5 10 16 25 32 | front 8 13 20 27 34
+marks nobody first 75-95 n 3924: front 0.451 (0.428 0.461 0.464) e0.011 side 0.541 behind 0.007 | feet all 3 5 9 13 19 | front 5 8 11 18 25
+marks nobody first 95+ n 2254: front 0.271 (0.223 0.292 0.295) e0.024 side 0.724 behind 0.005 | feet all 1 3 5 8 11 | front 3 4 6 10 13
+marks nobody second <75 n 2451: front 0.852 (0.851 0.851 0.853) e0.007 side 0.140 behind 0.008 | feet all 10 15 22 30 39 | front 11 15 22 31 39
+marks nobody second 75-95 n 5272: front 0.500 (0.511 0.499 0.491) e0.007 side 0.485 behind 0.015 | feet all 5 9 16 22 28 | front 7 11 17 24 31
+marks nobody second 95+ n 5073: front 0.247 (0.258 0.247 0.237) e0.006 side 0.744 behind 0.009 | feet all 3 5 10 15 20 | front 5 8 13 18 23
+marks nobody third <75 n 3828: front 0.838 (0.864 0.838 0.810) e0.016 side 0.158 behind 0.004 | feet all 8 14 22 33 43 | front 10 16 24 36 45
+marks nobody third 75-95 n 5312: front 0.499 (0.495 0.501 0.499) e0.007 side 0.497 behind 0.005 | feet all 3 6 10 16 24 | front 5 8 14 21 29
+marks nobody third 95+ n 3041: front 0.289 (0.265 0.303 0.301) e0.012 side 0.706 behind 0.004 | feet all 1 3 6 10 14 | front 4 5 8 13 17
+marks nobody short <75 n 2377: front 0.922 (0.922 0.907 0.937) e0.009 side 0.070 behind 0.008 | feet all 13 18 23 30 37 | front 13 18 23 30 37
+marks nobody short 75-95 n 5202: front 0.657 (0.667 0.653 0.651) e0.007 side 0.333 behind 0.010 | feet all 6 10 16 22 28 | front 8 12 17 22 29
+marks nobody short 95+ n 4812: front 0.397 (0.392 0.408 0.392) e0.007 side 0.599 behind 0.004 | feet all 3 6 10 15 20 | front 5 8 12 17 21
+marks first<2 first <75 n 495: front 0.618 (0.580 0.623 0.649) e0.022 side 0.382 behind 0.000 | feet all 2 6 11 16 21 | front 6 9 13 19 22
+marks first<2 first 75-95 n 635: front 0.312 (0.289 0.356 0.292) e0.022 side 0.683 behind 0.005 | feet all 2 3 5 9 13 | front 4 5 8 12 17
+marks first<2 first 95+ n 272: front 0.107 (0.057 0.124 0.138) e0.025 side 0.893 behind 0.000 | feet all 1 2 4 6 8 | front 3 4 5 8 9
+marks first<2 second <75 n 601: front 0.884 (0.878 0.907 0.867) e0.013 side 0.111 behind 0.005 | feet all 12 17 23 29 37 | front 12 17 22 29 37
+marks first<2 second 75-95 n 1149: front 0.668 (0.674 0.651 0.680) e0.014 side 0.325 behind 0.007 | feet all 6 10 16 22 28 | front 7 11 16 22 28
+marks first<2 second 95+ n 1055: front 0.428 (0.438 0.416 0.432) e0.015 side 0.567 behind 0.005 | feet all 3 6 10 15 19 | front 5 7 12 16 21
+marks first<2 third <75 n 795: front 0.825 (0.803 0.830 0.846) e0.013 side 0.175 behind 0.000 | feet all 7 13 20 31 41 | front 8 14 22 33 42
+marks first<2 third 75-95 n 998: front 0.494 (0.515 0.475 0.491) e0.016 side 0.500 behind 0.006 | feet all 3 5 10 16 22 | front 5 7 12 19 28
+marks first<2 third 95+ n 607: front 0.311 (0.283 0.350 0.290) e0.021 side 0.689 behind 0.000 | feet all 2 3 5 9 13 | front 4 5 7 11 14
+marks first<2 short <75 n 530: front 0.938 (0.947 0.924 0.942) e0.010 side 0.058 behind 0.004 | feet all 14 17 22 28 33 | front 14 17 22 28 33
+marks first<2 short 75-95 n 967: front 0.707 (0.716 0.723 0.685) e0.015 side 0.291 behind 0.002 | feet all 6 10 16 21 26 | front 7 11 16 21 27
+marks first<2 short 95+ n 984: front 0.515 (0.469 0.559 0.520) e0.026 side 0.481 behind 0.004 | feet all 3 6 10 15 19 | front 5 7 11 16 20
+marks all first <75 n 4461: front 0.738 (0.736 0.740 0.740) e0.007 side 0.261 behind 0.001 | feet all 5 9 15 23 31 | front 7 12 18 26 33
+marks all first 75-95 n 6587: front 0.430 (0.408 0.439 0.444) e0.011 side 0.564 behind 0.006 | feet all 2 4 8 12 18 | front 4 7 11 17 24
+marks all first 95+ n 3551: front 0.253 (0.208 0.282 0.267) e0.023 side 0.741 behind 0.005 | feet all 1 3 4 7 11 | front 3 4 6 10 13
+marks all second <75 n 4593: front 0.856 (0.857 0.854 0.856) e0.005 side 0.135 behind 0.009 | feet all 10 15 22 30 38 | front 11 15 22 30 39
+marks all second 75-95 n 9445: front 0.535 (0.544 0.528 0.531) e0.005 side 0.453 behind 0.012 | feet all 5 9 16 22 28 | front 7 11 17 23 30
+marks all second 95+ n 8713: front 0.290 (0.297 0.285 0.288) e0.005 side 0.701 behind 0.008 | feet all 3 5 10 15 20 | front 5 8 12 18 22
+marks all third <75 n 6608: front 0.835 (0.845 0.835 0.825) e0.006 side 0.162 behind 0.003 | feet all 8 13 21 32 43 | front 10 15 24 35 44
+marks all third 75-95 n 8905: front 0.513 (0.510 0.514 0.514) e0.005 side 0.483 behind 0.004 | feet all 3 6 10 16 23 | front 5 8 13 20 29
+marks all third 95+ n 5109: front 0.313 (0.287 0.323 0.332) e0.014 side 0.684 behind 0.003 | feet all 2 3 6 9 14 | front 3 5 8 12 16
+marks all short <75 n 4322: front 0.921 (0.928 0.907 0.928) e0.007 side 0.073 behind 0.006 | feet all 13 17 23 30 36 | front 13 17 23 30 36
+marks all short 75-95 n 9056: front 0.674 (0.680 0.674 0.668) e0.005 side 0.318 behind 0.009 | feet all 6 10 16 22 28 | front 7 11 16 22 29
+marks all short 95+ n 8266: front 0.434 (0.427 0.446 0.429) e0.006 side 0.561 behind 0.004 | feet all 3 6 10 15 20 | front 5 7 12 17 21
