@@ -2,8 +2,8 @@
 from lib7a import *
 P1,W=pd.read_pickle(TMP+'/p1.pkl'); nm=sys.argv[1]; POW='pow' in sys.argv; opt=dict(a.split('=') for a in sys.argv if '=' in a)
 T0=dict(m=1.472,bdrag=.571,at=10.51,k=.6417,by=0.,c=0.,drag=1.,lift=1.,powD=.125); LIM=dict(m=(.3,2.2),bdrag=(.2,1.2),at=(-15,25),k=(.2,1.2),by=(-.6,.6),c=(-12,12),drag=(.88,1.12),lift=(.75,1.25),powD=(.125,.45)); ST=dict(m=.1,bdrag=.05,at=2.,k=.05,by=.05,c=1.,drag=.01,lift=.04,powD=.05)
-NOT=opt.get('hold','').split(','); free=opt['free'].split(',') if 'free' in opt else [n for n in T0 if (n!='powD' or POW) and n not in NOT]
-kn=lambda q:dict(m=q['m'],bdrag=q['bdrag'],at=q['at'],k=q['k'],by=q['by'],u0=10.89-q['c'],drag=q['drag'],lift=q['lift'],powD=q['powD'])
+NOT=opt.get('hold','').split(','); free=opt['free'].split(',') if 'free' in opt else [n for n in T0 if (n!='powD' or POW) and n!='tw' and n not in NOT]
+kn=lambda q:dict(m=q['m'],bdrag=q['bdrag'],at=q['at'],k=q['k'],by=q['by'],u0=10.89-q['c'],drag=q['drag'],lift=q['lift'],powD=q['powD'],tw=q.get('tw',1.))
 eD=((D.y!=2025)&(D.game_pk%2==0)).values; eS=((S.y!=2025)&(S.game_pk%2==0)).values
 L5=cut(D.la0,(15,25,30,35,40,61)); E6=cut(D.ev0,(64,76,84,90,95,100,114)); dS3=cut(S.la0,(25,30,35,50)); dD3=cut(D.la0,(25,30,35,50))
 CT=np.array([[np.mean([np.average(w.z[q].fillna(0),weights=w.pk[q]+1e-9) for w in W]) for j in range(6)] for i in range(3) for q0 in [dD3==i] for q in [None]] if False else [[np.mean([np.average(w.z[(dD3==i)&(D.d==j)].fillna(0),weights=w.pk[(dD3==i)&(D.d==j)]+1e-9) for w in W]) for j in range(6)] for i in range(3)])
@@ -15,7 +15,7 @@ def rows(u,v):
 DF,SF=wD[eD],wS[eS]
 def run(q):   # only the fitted half is flown
     k=kn(q); u=f7(DF,**k).reindex(D.index); v=f7(SF,**k).reindex(S.index); return rows(u,v)
-x=dict(T0); r=run(x); R0=r; rng=np.array([LIM[n][1]-LIM[n][0] for n in free]); cost=lambda r,x:(r**2).sum()+sum((.5*(x[n]-T0[n])/g)**2 for n,g in zip(free,rng)); print('rows',len(r),'today: rms %.2f'%np.sqrt((r**2).mean()),flush=True); lam=1.
+T0['tw']=float(opt.get('tw',1)); x=dict(T0); r=run(x); R0=r; rng=np.array([LIM[n][1]-LIM[n][0] for n in free]); cost=lambda r,x:(r**2).sum()+sum((.5*(x[n]-T0[n])/g)**2 for n,g in zip(free,rng)); print('rows',len(r),'today: rms %.2f'%np.sqrt((r**2).mean()),flush=True); lam=1.
 for it in range(6):
     J=np.column_stack([(run(dict(x,**{n:x[n]+ST[n]}))-r)/ST[n] for n in free]); ok=False
     for tr in range(4):
