@@ -1146,7 +1146,7 @@
     if (noOut && FE && g.rng.chance(FE[0])) {
       ferr = { pos: g.rng.chance(FE[1]) ? cover(D, 2, [fd.pos]).fd.pos : fd.pos, bases: 1, adv: [], scored: [], far: g.rng.chance(FE[2]) };
       fbat = ferr.far && g.rng.chance(FE[3]);
-      S.event(choice.tBall, 'error', { pos: ferr.pos });
+      S.event(choice.tBall, 'error', E.catch && ferr.pos !== fd.pos ? { pos: ferr.pos, feed: 1 } : { pos: ferr.pos });
     }
     const lostFC = !!(W.lostFC && !firstOut && !noOut && choice.b === 2 && choice.force && first.margin > 0); // the race lost, the batter was there to be had
     let relay = null, back1 = null;
