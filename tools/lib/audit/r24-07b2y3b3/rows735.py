@@ -16,11 +16,14 @@ def main():
     if K=='gb':
         for a in A:
             for f in glob.glob('/root/w/*-%s.pkl'%a):
-                if re.match(r'(f|t)\d\d[a-z]?-',os.path.basename(f)): os.remove(f)
+                if re.match(r'(f|t|o)\d\d[a-z]?-',os.path.basename(f)): os.remove(f)
         proof('/root/w/s31',A); sys.path.insert(0,M7+'r24-07b2f50'); import lib50; assert tuple(lib50.SEEDS)==SE
         M=lib50.T50('MLB'); names=['%s %s'%k for k in zip(M['g'],M['n'])]; m=np.asarray(M['lv']); assert len(names)==75
         for a in A: t=lib50.T50(a); X[a]=np.array([t['lv'],t['er']]).T
         raw={a:v.copy() for a,v in X.items()}
+        for p in sorted(glob.glob('/root/w/[fo][0-9][0-9]*-*.pkl')):   # no packed row of other seasons was read
+            q=pd.read_pickle(p)
+            if p.rsplit('-',1)[1][:-4] in A: assert hasattr(q,'columns') and 'y' in q and set(q.y.unique())==set(SE),(p,'not these seasons')
         for a in A: alike(a,X[a],names)
         j=[names.index('F words, kinds ours makes, '+n) for _,n in WN]; print('  the five words, as read and alike: '+'; '.join('%s %s'%(a,' '.join('%.2f/%.2f'%(raw[a][i,0],X[a][i,0]) for i in j)) for a in A)); f='gb-rows.txt'; count('as read, %s against joined'%Y,raw[Y],raw['joined'],names,m,0)
     else:
@@ -28,6 +31,7 @@ def main():
         R=json.load(open(M7+'r24-07b2u18/rule684.json'))['rows']; N=list(R); names=[k.strip() for k in N]; m=np.array([R[k][0] for k in N]); f='st-rows.txt'; raw=X
         for a in A: x=lib686.rows30(a,list(SE)); X[a]=np.array([x[k][:2] for k in N],float)
     if os.environ.get('TAB'): print('  held to 727\'s printed table, largest gap: '+'; '.join('%s %.3f'%(a,abs(raw[a][:,0]-table(f,a)).max()) for a in A[1:])+('; MLB %.3f'%abs(m-table_mlb(f)).max()))
+    count('%s against joined at two decimals (733\'s way)'%Y,X[Y],X['joined'].round(2),names,m,0)
     count('%s against joined'%Y,X[Y],X['joined'],names,m,1); count('the null pair, joined against joinedn',X['joined'],X['joinedn'],names,m,1); count('%s against joinedn'%Y,X[Y],X['joinedn'],names,m,0)
 def table_mlb(f): L=open(HH+'/../r24-07b2pt2/out/'+f).read().split('\n'); i=next(j for j,l in enumerate(L) if l.startswith('row | ')); n=len(L[i].split(' | '))-2; return np.array([float(l.rsplit(' | ',n+1)[1].split()[0]) for l in L[i+1:] if l.strip()])
 if __name__=='__main__': main()

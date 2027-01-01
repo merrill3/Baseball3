@@ -1,0 +1,13 @@
+the ground ball's 75 rows (631, 632, 633, 634)
+PROOF, balls in play a game, no fouls (/root/w/s31): MLB 51.28 | y2 50.97 (9725 games) | joined 51.16 (9724 games) | joinedn 51.18 (9729 games)
+  the five words, as read and alike: y2 0.32/0.25 1.06/0.89 0.81/0.38 1.05/0.76 1.45/0.56; joined 0.22/0.22 0.87/0.87 0.38/0.38 0.78/0.78 0.59/0.59; joinedn 0.27/0.27 0.91/0.91 0.43/0.43 0.74/0.74 0.65/0.65
+  as read, y2 against joined: 5 of 75 rows past two errors, 3 past three; root mean square 1.53
+  held to 727's printed table, largest gap: joined 0.005; joinedn 0.005; MLB 0.005
+  y2 against joined at two decimals (733's way): 1 of 75 rows past two errors, 0 past three; root mean square 0.88
+  y2 against joined: 1 of 75 rows past two errors, 0 past three; root mean square 0.88
+     C gone, the four, 90 up                      MLB 82.64 | 82.75 against 84.43 | -2.2 errors, toward
+  the null pair, joined against joinedn: 3 of 75 rows past two errors, 0 past three; root mean square 0.88
+     D double plays, second                       MLB 43.35 | 44.16 against 46.62 | -2.5 errors, toward
+     D double plays, the four, under 75           MLB 25.39 | 20.49 against 22.64 | -2.2 errors, away
+     E pitcher gone                               MLB 44.70 | 51.64 against 46.33 | +2.8 errors, away
+  y2 against joinedn: 3 of 75 rows past two errors, 1 past three; root mean square 0.98

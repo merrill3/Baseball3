@@ -17,3 +17,6 @@ A fresh read session. Nothing in `js/`, no arm made, no lever changed. Seasons 6
 
 ## Told beforehand (mine)
 1. PASS: 7 in 10. 2. The row furthest from MLB among the nine is an infield-hit row: 1 in 2. 3. All three misplay-by-outs rows within one error: 3 in 5. 4. The steal's 30: two or fewer past two errors: 7 in 10. 5. No input row past two errors: 1 in 2. 6. Errors on hits by everyone, a league-season, within 20 of `y2`'s 418 on the spent seasons: 4 in 5.
+
+## The spent proof, before any fresh season (added after it, still before the play)
+733's rows come back (`out/spent-*.txt`): the lead runner 92 of 100; fly-ball hits 10.5; misplay by outs 5.7, 7.2, 7.0; 1 of the 75 (5 as read), null pair 3; `joined` and `joinedn` read from their own plays give 727's table within .005. **The steal's 30: 3 where 733 printed 2:** one row stands at 2.0 errors and 733 took `joined` from a table of two decimals; done 733's way the count is 2. The verdict uses the unrounded numbers; the count 733's way is printed beside. Two changes to `rows735.py` after the first spent run: that line, and packed rows of other seasons are deleted and refused (`o26`, `o36`, `o37` would have been kept).
