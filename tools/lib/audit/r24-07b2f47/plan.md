@@ -28,3 +28,8 @@ Base `t14` (`6b9d2de7`) on c40; new copy c47; new arm `t15`. Seasons 631 to 634,
 4. Second's share lands under .25 and third's over .35: 3 in 5.
 5. The four's fitted bands: at least one man past two errors at 95 up: 3 in 5.
 6. First base with first only stays over two errors high: 3 in 5.
+
+## Added after part 0's rows were seen
+- The architect agreed to the glove pin and asked one more read: hits before and after on the fair ruler.
+- The architect then asked for a multiplier on each man's wild throw, if room allowed. It didn't: not built, left in `HANDOFF.md`.
+- `after47.py` (throws with nobody on) was chosen after the rows.
