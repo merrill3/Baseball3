@@ -848,7 +848,8 @@
     S.flight(path, tc);
     fieldAt(S, fd, at, tc);
     const bb = bbType(c.la);
-    // A dropped routine fly is an error: the batter reaches, runners move up. With ERR.drop (step 7b2y3c) any fair ball in the air can be dropped.
+    // A dropped routine fly is an error: the batter reaches, runners move up.
+    // With ERR.drop (step 7b2y3c) any fair ball in the air can be dropped, by how hard it was.
     const DR = E.drop && c.la >= 10 && inFair(at[0], at[1]) ? E.drop : null;
     if (DR ? g.rng.chance((OUTF[fd.pos] ? DR.out[dist(fd.at, at) < DR.far ? 0 : 1] : DR.inf[bb]) * fd.hands) : !hard && g.rng.chance(E.fly * fd.hands)) {
       S.event(tc, 'error', { pos: fd.pos });
