@@ -1,0 +1,16 @@
+- run under 80 ft, + 80 or more; shares of fair chances
+LF MLB dropped 3.04 (0.33) of 1,000, 84 drops; the word on MLB's mix 2.14; the word on ours 2.48; ours dropped 2.50
+   MLB  line- 0.220 fly- 0.588 pop- 0.068 line+ 0.000 fly+ 0.063 pop+ 0.061
+   ours line- 0.209 fly- 0.545 pop- 0.069 line+ 0.001 fly+ 0.101 pop+ 0.076
+   MLB under 80: 1.99 (0.34) [1.7 2.2 2.0] of 1,000, 35 drops; the word there 1.36
+   MLB 80 or more: 11.06 (2.05) [8.0 13.9 11.3] of 1,000, 29 drops; the word there 7.64
+CF MLB dropped 1.80 (0.22) of 1,000, 68 drops; the word on MLB's mix 2.51; the word on ours 2.61; ours dropped 2.80
+   MLB  line- 0.250 fly- 0.567 pop- 0.015 line+ 0.007 fly+ 0.131 pop+ 0.030
+   ours line- 0.241 fly- 0.549 pop- 0.023 line+ 0.007 fly+ 0.131 pop+ 0.048
+   MLB under 80: 0.97 (0.22) [0.6 1.2 1.1] of 1,000, 19 drops; the word there 1.47
+   MLB 80 or more: 5.35 (1.14) [4.4 5.8 5.9] of 1,000, 22 drops; the word there 7.64
+RF MLB dropped 2.22 (0.28) of 1,000, 64 drops; the word on MLB's mix 2.20; the word on ours 2.30; ours dropped 2.26
+   MLB  line- 0.230 fly- 0.581 pop- 0.059 line+ 0.001 fly+ 0.063 pop+ 0.065
+   ours line- 0.205 fly- 0.569 pop- 0.075 line+ 0.001 fly+ 0.077 pop+ 0.074
+   MLB under 80: 1.41 (0.28) [1.2 2.0 1.0] of 1,000, 25 drops; the word there 1.39
+   MLB 80 or more: 7.24 (1.62) [8.9 8.7 4.2] of 1,000, 20 drops; the word there 7.64
