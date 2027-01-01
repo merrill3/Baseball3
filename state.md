@@ -42063,3 +42063,82 @@ The split by steepness (`after43.py`), nothing else. The yield was dropped from 
 - **Queued, each its own step after the judged run:** (1) **where the infielders stand, as a spread** (the 90th of the pick-up feet points at depth that varies by batter and state; it goes with the infield coming in and the owner's idea of fielders shifting for the batter); a measure first, on Savant's positioning. (2) The pitcher's fall-off side. (3) A bounce that varies, and the catcher past 40 ft. *No third outside question now: the next step is a measure of our own (1).*
 - **703a's note "the pitcher's bar is set on a wrong mix of balls" stays a note:** his balls don't change, so his three numbers aren't re-read.
 - **Ruled: next on the path, measuring and paper only, beside the running build (713): step 7b2f45 (report 714), the relay and the flip near second base.** Brief `docs/overhaul/r24/07b2f45-the-relay-and-the-flip.md`. Then its build; errors by man; the pass rule; seeds 687 to 690.
+
+### 713. Step 7b2f44: the runner doubled off after a catch (a part on a scratch copy; no verdict). **Not played: the paper trips the brief's stop rule. The start back that fits MLB's three bands is .08 s BEFORE the catch (stop: under 0). Another piece is wrong, and the runner's base shows where: with that fit, balls under 10 degrees double off the man on second on 65.5 of 100 catches for MLB's 23.1, and the man on first on 19.0 for 32.9. The pooled bands fit only because those two misses cancel. The going runner's look can't be pinned either: a look at .3 to .8 s gives .02 to .05 of 100 where MLB has .76** (Jan 1, 2027; `claude/r24-07b2f44`; nothing in `js/` or `tools/tests`; seasons 631 to 634, spent; no unplayed seed; no round used; `tools/lib/audit/r24-07b2f44/`, `plan.md` pushed first)
+
+**Proof first.** Balls in play a game: MLB 51.3, `t14` 51.4; ours counted as fouls 0. Levers off, on my copy: `7aa3cff8`, `07d2c0cf`, `6b9d2de7`, all back. `t15` as the paper left it: `d73193cf`, all checks passed; it is a check that the patch runs, not an arm to use. My replay of `t14`'s own rule gives its own doubled-off plays: 33 for 33 under 10, 137 for 137 at 10 to 25, 192 for 192 at 25 up, outfielders 583 for 573. Brackets: MLB 2024, 2025, 2026; ours the four seasons; then the error.
+
+#### 1. What was set and not fitted
+- **The way back** (Savant's running splits, 549 batters, 2025, fetched again): 10 ft .86 s, 15 ft 1.13, 20 ft 1.37, 60 ft 2.94; a runner one ft/s faster is .016 s quicker over 15 ft. With his walk stopped first (.25 s) the way back is now 1.46, 1.63 and 1.50 s off first, second and third (it was 1.84, 1.98, 1.88).
+- **The stop from full speed:** braking at 20 ft/s each second (a stand-in), then the splits from a stand.
+- **Other callers of `backTime`, by the code:** the tag-up's return moves only on balls caught under about 1.85 s; `runTrack` is the picture. Not played, so not shown.
+
+#### 2. The pins, and the start back on paper (catches by the pitcher and infielders under 25 degrees, a man on, one or more doubled off, of 100)
+| Seconds in the air | MLB | `t14` | paper, A | **paper, B** | paper, C | share of catches, MLB, ours |
+|---|---|---|---|---|---|---|
+| under .8 | 56.5 (36 66 64) 9.5 | 10.1 (7 9 7 17) | 43.4 | **57.4** | 45.5 | 6, 11 |
+| .8 to 1.2 | 37.9 (33 40 40) 2.2 | 6.1 (7 6 6 5) | 26.7 | **38.1** | 28.9 | 34, 52 |
+| 1.2 up | 21.1 (19 20 24) 1.6 | 4.4 (6 5 3 4) | 33.8 | **22.4** | 31.0 | 60, 38 |
+| misfit plus 2 a number | | | 58.3 | **4.5** | 39.3 | |
+
+- **A**, one reaction after the catch: -.20 s. **B**, the same or so long after contact if sooner: **-.08 s, and 1.10 s after contact.** **C**, a reaction with a spread: the end of its grid. B wins by far: on a slow liner he leaves before it is caught. All three reactions are under 0.
+- 🚩 **The seconds aren't level between the two sides** (past the 10 of 100 I set in the plan). MLB's time isn't published; 644's way works it out to where Savant says the ball went, and that runs past the fielder (pitcher 90 ft, where he is marked at 47; short 161, 140). Worked out to the mark, MLB's middle times come much nearer ours (pitcher .40 for our .50, short 1.27 for 1.20, first .94 for .86) and the pins are 46.8, 32.0, 19.2. **The fit still stops: -.16 s.**
+- **The going bound:** our going runners add 3.9, 2.4 and 1.3 to the three bands. Take that off the pins again and B gives -.12 s: still a stop. For the look, see 4.
+
+#### 3. Why it stops (paper, after the rows were seen; nothing was chosen from it)
+**What trades against the reaction** (each alone, B's form, same pins):
+| Change | Reaction | Misfit |
+|---|---|---|
+| as fitted | -.08 | .5 |
+| no tag seconds: the code adds `BALL.tag` (.12 s) to a ball that only has to touch the bag | -.20 | 1.7 |
+| his walk is already stopped when he starts back (the code brakes it after) | +.20 | 3.4 |
+| the way back .2 s quicker (a dive) | +.12 | .5 |
+
+So either of two small, likely things moves the number back above 0. The seconds can't tell them apart, and neither touches the real miss below.
+
+**By the runner's base (unfitted, paper B):**
+| | first | second | third |
+|---|---|---|---|
+| under 10: paper for MLB (MLB's error) | **19.0 for 32.9** (1.7) | **65.5 for 23.1** (3.0) | 7.6 for 15.0 (2.4) |
+| 10 to 25 | 7.3 for 15.6 (3.0) | **47.2 for 18.0** (2.2) | 4.5 for 5.6 (1.7) |
+| the ball at the bag after the catch, s, 10th, middle, 90th | 1.25 **1.70** 2.07 | 1.00 **1.29** 1.54 | 1.35 1.74 2.15 |
+| his way back, s | 1.46 | 1.63 | 1.50 |
+| the reaction that would fit that base alone | +.08 | **-.45** | -.06 |
+
+**Our ball is at second .4 s sooner than at first, and the way back there is .17 s longer. MLB's men on first and second are doubled off about alike (24.5 and 20.5 of 100 under 25 degrees).** Two readings, and I can't split them: our covering man or throw is too quick at second, or MLB's man on second, with the ball in front of him, leaves sooner (outside question 20 asked; nothing measured came back). The old rule's 0 s off second, against .55 off first and third, was already making up for this.
+
+**By launch and by man (paper B for MLB):** under 10, 41.6 for 36.7 (33 38 39) 1.9; 10 to 25, 26.3 for 20.4 (16 20 25) 2.5. Under 10: first 64.2 for 59.9 (3.6), third 23.4 for 20.9 (2.7), second 44.6 for 32.0 (4.2), short 38.8 for 28.0 (3.0), pitcher 32.4 for 46.8 (9.8).
+
+#### 4. The going runner's look: one number can't carry this pin
+MLB .76 of 100 (.8 .8 .7) .05 of 29,407 catches; `t14` 1.90.
+
+| Look, s after contact | .3 | .8 | 1.2 | 1.6 | 2.0 | 2.5 | 3.0 |
+|---|---|---|---|---|---|---|---|
+| infield at 25 up (MLB .62, .10) | .08 | .13 | .34 | **.65** | 1.03 | 1.50 | 2.01 |
+| outfielders (MLB .80, .06) | .00 | .03 | .12 | .23 | .35 | .56 | **.85** |
+
+The infield asks for 1.6 s, the outfield for 3.0. In ours anyone is going on only 2.4 to 2.6 of 100 such catches, and a runner who looks in by .8 s is back in time nearly always. So most of MLB's .76 has to come from something this lever isn't: a few who never look, or runners who weren't going and strayed (644 counted 47 a season without the mark). That is a reading, not a measure.
+
+#### 5. What cancels
+Second too many against first and third too few, under every pooled row. On today's `t14`, too few under 25 degrees against too many in the air, as 644 found.
+
+#### 6. Told and got
+- **The architect's six:** (1) bands within two errors, reaction .15 to .45: **wrong**, the bands fit on paper and the reaction doesn't. (2) Six cells by base: **wrong** on paper, and it is second that misses, not third. (3) First baseman within 10 of 59.9: right on paper (64.2). (4) and (5): **not tested**, not played. (6) The look .3 to .8 s: **wrong** on paper.
+- **Mine, seven:** form A: wrong. Reaction .1 to .4: wrong. The fastest band misses most: wrong (the slowest, by about .7 of an error). First over 59.9: right on paper. The pitcher over 46.8: wrong on paper. Played within the paper: not tested. The look past .8 to give .6: right.
+
+#### 7. Decisions of my own (Claude's defaults) and what wasn't done
+- Bands at .8 and 1.2 s; the three forms; the sprint-speed slope on the splits, since the same page gives it; the stand-in brake also for a going runner on a liner; no race by the fielder's own foot against a going runner, as now.
+- **After rows were seen:** everything in 3, the second way of working out MLB's seconds, and the look's two halves. None changed the arm or the fit.
+- **Not done:** part 3 (`read44.py` is written and has never run), the null pair's guards, tag-ups, double plays, runs. The look in `t15-not-played.json` (2.5) is the end of my grid, not a fit.
+- **How to test it:** `HANDOFF.md`, in order.
+- **Next, suggested (not decided):** a measuring step on the ball at second: our covering man's and throw's seconds after a caught liner, against what MLB's plays show by who caught it. Then the start back, by base if that is what is left.
+
+### 713a. Ruling on 713 (the doubled-off runner): **accepted as paper; nothing played, and rightly: the stop rule tripped. With the way back set from Savant's splits, the start back that fits the three bands is .08 s before the catch, and it fits only because two misses cancel: on balls under 10 degrees the paper doubles off the man on second on 65.5 of 100 catches for MLB's 23.1, and the man on first on 19.0 for 32.9. `t14` stays the base; no `t15`** (the architect, Jan 1, 2027)
+- **Merged** by squash; `state.md` joined keeping both sides; marker search clean (printed under its own label); 713 present once; nothing under `js/`, `tools/tests` or the five docs. The `t15` file in the folder is a proof the patch runs (`d73193cf`), not an arm.
+- **What holds from it:** the way back (1.46, 1.63, 1.50 s off first, second, third; it was 1.84, 1.98, 1.88); the form "a reaction after the catch, or so long after contact if sooner" beats a plain reaction by far (misfit 4.5 for 58.3): on a slow liner MLB's runner is on his way back before the catch. MLB's seconds in the air, worked out 644's way, run long (past the fielder); worked out to where the fielder is marked they are near ours.
+- **Where it breaks: by the runner's base.** Our ball is at second 1.29 s after the catch and at first 1.70 s; MLB doubles off the men on first and second about alike (24.5 and 20.5 of 100 under 25 degrees). The old rule's start of 0 s off second against .55 s off first and third was a fitted patch over this.
+- **Read by me in the code (`cover`, whole):** the man covering a bag starts for it at contact, less half his reaction, on every play. On a caught liner that lets a middle infielder be at second before he could know the ball was caught. *A candidate, not a cause.* And two small things the session found trade against the reaction: the tag's .12 s is added to a ball that only has to touch the bag; his walk's brake is counted after the start back.
+- **A reading of mine, to be tested on MLB's rows before anything is built (told beforehand):** the man on first must run on a ground ball, so on a low liner he breaks for second until it is caught; a man on second with first empty needn't, and holds. If so, **MLB's man on second is doubled off clearly more often when first is taken too (he is forced) than when it is empty.** 3 in 5; overturned if the two rates are within two errors of each other.
+- **The going runner's look** can't carry its pin with one number (the infield asks 1.6 s, the outfield 3.0; a runner who looks by .8 s is back nearly always). Most of MLB's .76 of 100 must be something else (a few who never look; men not going who strayed). **Set aside from this step: it is recorded, with the runners going on a full count, for later.**
+- **Told and got (mine): one right of four tested** (two not tested). I expected third's runner to be the miss; it is second's.
+- **Ruled. No outside question yet: one measuring pass of our own first, step 7b2f46 (report 715), paper only:** the doubled-off race by the runner's base, by whether he is forced, and by who caught it, MLB beside the paper; our ball's seconds at each bag by their parts (the fielder's own foot, the throw, the covering man); then one paper fit in which a forced runner and one who isn't each have a start back, with the cover starting no sooner than the code can justify. The same stop rule. If it stops again or the split by force doesn't show in MLB: outside question, with all of this as its context. The session that wrote 713 is asked first (its readers are made); a fresh one if it has no room.

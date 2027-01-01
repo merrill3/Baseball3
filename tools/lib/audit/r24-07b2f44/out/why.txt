@@ -1,0 +1,17 @@
+MLB middle feet by man, where Savant says the ball went / where the fielder is marked: pitcher 90/47, first 122/107, second 158/143, third 137/113, short 161/140
+middle seconds by man, MLB by the first / by the mark / ours: pitcher 0.81/0.40/0.50, first 1.09/0.94/0.86, second 1.40/1.29/1.20, third 1.20/1.03/1.00, short 1.41/1.27/1.20
+pins by tc: 56.5 (36 66 64) 9.5, 6 of 100 | 37.9 (33 40 40) 2.2, 34 of 100 | 21.1 (19 20 24) 1.6, 60 of 100
+as fitted                                      after -0.08 sure 1.1: 57.4 38.1 22.4, misfit 0.5
+no tag seconds (the ball only has to touch)    after -0.20 sure 1: 57.4 38.1 23.8, misfit 1.7
+pins by t2: 46.8 (39 48 51) 3.5, 17 of 100 | 32.0 (28 33 35) 2.0, 38 of 100 | 19.2 (17 18 22) 1.4, 45 of 100
+seconds to where the fielder is marked         after -0.16 sure 1.1: 47.6 30.2 21.9, misfit 2.8
+his walk already stopped when he starts back   after +0.20 sure 1.3: 57.4 37.3 17.4, misfit 3.4
+way back .2 s quicker (a dive)                 after +0.12 sure 1.3: 57.4 38.1 22.4, misfit 0.5
+PAPER under 10: 41.6 for 36.7 (33 38 39) 1.9 | by base 1: 19.0 for 32.9 (1.7), 2: 65.5 for 23.1 (3.0), 3: 7.6 for 15.0 (2.4) | by man first 64.2 for 59.9 (3.6), second 44.6 for 32.0 (4.2), short 38.8 for 28.0 (3.0), third 23.4 for 20.9 (2.7), pitcher 32.4 for 46.8 (9.8)
+PAPER 10 to 25: 26.3 for 20.4 (16 20 25) 2.5 | by base 1: 7.3 for 15.6 (3.0), 2: 47.2 for 18.0 (2.2), 3: 4.5 for 5.6 (1.7) | by man first 38.8 for 36.8 (9.2), second 29.0 for 21.8 (2.2), short 26.5 for 15.7 (2.0), third 15.0 for 10.2 (3.8), pitcher 28.4 for 68.4 (10.7)
+the look, infield at 25 up (MLB 0.62, 0.10) / outfielders (MLB 0.80, 0.06): 0.3 s 0.08/0.00, 0.8 s 0.13/0.03, 1.2 s 0.34/0.12, 1.6 s 0.65/0.23, 2.0 s 1.03/0.35, 2.5 s 1.50/0.56, 3.0 s 2.01/0.85, 4.0 s 2.41/1.69
+of 100 such catches with anyone going: infield 2.4, outfield 2.6
+BY BASE, one number alone on all catches under 25 with a man there (a pointer, not a fit to use):
+  1: MLB 24.5 (1.3); after 0.08 s; the ball at the bag after the catch, 10th/middle/90th 1.25 1.70 2.07; own foot first on 14 of 100; the way back 1.46
+  2: MLB 20.5 (1.5); after -0.45 s; the ball at the bag after the catch, 10th/middle/90th 1.00 1.29 1.54; own foot first on 10 of 100; the way back 1.63
+  3: MLB 10.7 (2.0); after -0.06 s; the ball at the bag after the catch, 10th/middle/90th 1.35 1.74 2.15; own foot first on 20 of 100; the way back 1.50
