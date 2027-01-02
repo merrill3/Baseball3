@@ -1,7 +1,7 @@
 # 7b2g13 (757): shared: the loader (755's reader with the game kept), the cells that borrow, every row. Counts and fitted numbers only. Run with python3 -I -B -W ignore.
 import sys,os,glob,numpy as np,pandas as pd; from multiprocessing import Pool
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H+'/../r24-07b2g12'); import lib755 as L5
-W='/root/w'; YS=(2024,2025,2026); ST=np.arange(-8,9,2); KN=L5.KN; NC=1512; PQ=(25,50,75,90)
+W=os.environ.get('W757','/root/w'); YS=(2024,2025,2026); ST=np.arange(-8,9,2); KN=L5.KN; NC=1512; PQ=(25,50,75,90)
 LC4=((-99,-20,'under -20'),(-20,25,'-20 to 25'),(25,50,'25 to 50'),(50,99,'50 up')); HC=((25,32),(32,40),(40,50),(50,99)); SC=((-99,-20),(-20,0),(0,10),(10,18),(18,25),(25,32),(32,40),(40,50),(50,99))
 GS='ABCDEF'
 def names():
