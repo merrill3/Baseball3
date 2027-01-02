@@ -1,0 +1,244 @@
+THE PLAN: share in, and in or half, as the lever holds it, beside MLB's raw share (plays)
+  open     bases 4 outs 0 corners ( 91) in 0.582 MLB 0.582
+  open     bases 4 outs 1 corners (353) in 0.660 MLB 0.660
+  open     bases 6 outs 0 corners (141) in 0.384 MLB 0.383
+  open     bases 6 outs 1 corners (365) in 0.605 MLB 0.605
+  open     score 0 inning 1 ( 75) in 0.026 MLB 0.013 | in or half 0.032 MLB 0.013
+  open     score 0 inning 2 ( 80) in 0.014 MLB 0.000 | in or half 0.019 MLB 0.000
+  open     score 1 inning 0 ( 49) in 0.351 MLB 0.347 | in or half 0.476 MLB 0.469
+  open     score 1 inning 1 ( 79) in 0.307 MLB 0.304 | in or half 0.397 MLB 0.392
+  open     score 1 inning 2 ( 71) in 0.438 MLB 0.437 | in or half 0.510 MLB 0.507
+  open     score 2 inning 0 (142) in 0.437 MLB 0.437 | in or half 0.565 MLB 0.563
+  open     score 2 inning 1 ( 62) in 0.754 MLB 0.758 | in or half 0.851 MLB 0.855
+  open     score 2 inning 2 ( 61) in 0.940 MLB 0.951 | in or half 0.987 MLB 1.000
+  open     score 3 inning 0 ( 98) in 0.621 MLB 0.622 | in or half 0.825 MLB 0.827
+  open     score 3 inning 1 ( 95) in 0.765 MLB 0.768 | in or half 0.901 MLB 0.905
+  open     score 3 inning 2 ( 70) in 0.906 MLB 0.914 | in or half 0.987 MLB 1.000
+  open     score 4 inning 0 ( 38) in 0.832 MLB 0.842 | in or half 0.980 MLB 1.000
+  open     score 4 inning 1 ( 88) in 0.758 MLB 0.761 | in or half 0.937 MLB 0.943
+  open     score 4 inning 2 (102) in 0.549 MLB 0.549 | in or half 0.667 MLB 0.667
+  open     bases 4 outs 0 (116) in 0.612 MLB 0.612 | in or half 0.783 MLB 0.784
+  open     bases 4 outs 1 (387) in 0.687 MLB 0.687 | in or half 0.787 MLB 0.788
+  open     bases 6 outs 0 (207) in 0.349 MLB 0.348 | in or half 0.480 MLB 0.478
+  open     bases 6 outs 1 (400) in 0.460 MLB 0.460 | in or half 0.541 MLB 0.540
+  corners  bases 5 outs 0 corners (126) in 0.294 MLB 0.294
+  corners  bases 5 outs 1 corners (235) in 0.272 MLB 0.272
+  corners  score 0 inning 1 ( 60) in 0.007 MLB 0.000 | in or half 0.024 MLB 0.017
+  corners  score 0 inning 2 ( 47) in 0.009 MLB 0.000 | in or half 0.030 MLB 0.021
+  corners  score 1 inning 0 ( 35) in 0.010 MLB 0.000 | in or half 0.090 MLB 0.086
+  corners  score 1 inning 1 ( 45) in 0.025 MLB 0.022 | in or half 0.071 MLB 0.067
+  corners  score 1 inning 2 ( 38) in 0.029 MLB 0.026 | in or half 0.182 MLB 0.184
+  corners  score 2 inning 0 (102) in 0.013 MLB 0.010 | in or half 0.071 MLB 0.069
+  corners  score 2 inning 1 ( 39) in 0.074 MLB 0.077 | in or half 0.178 MLB 0.179
+  corners  score 2 inning 2 ( 48) in 0.403 MLB 0.417 | in or half 0.736 MLB 0.750
+  corners  score 3 inning 0 ( 81) in 0.037 MLB 0.037 | in or half 0.112 MLB 0.111
+  corners  score 3 inning 1 ( 63) in 0.092 MLB 0.095 | in or half 0.189 MLB 0.190
+  corners  score 3 inning 2 ( 32) in 0.174 MLB 0.188 | in or half 0.456 MLB 0.469
+  corners  score 4 inning 1 ( 79) in 0.061 MLB 0.063 | in or half 0.226 MLB 0.228
+  corners  score 4 inning 2 ( 76) in 0.064 MLB 0.066 | in or half 0.157 MLB 0.158
+  corners  bases 5 outs 0 (230) in 0.143 MLB 0.143 | in or half 0.230 MLB 0.230
+  corners  bases 5 outs 1 (515) in 0.035 MLB 0.035 | in or half 0.152 MLB 0.151
+  loaded   bases 7 outs 0 corners (187) in 0.411 MLB 0.412
+  loaded   bases 7 outs 1 corners (362) in 0.310 MLB 0.309
+  loaded   score 0 inning 1 ( 56) in 0.010 MLB 0.000 | in or half 0.013 MLB 0.000
+  loaded   score 0 inning 2 ( 48) in 0.011 MLB 0.000 | in or half 0.014 MLB 0.000
+  loaded   score 1 inning 1 ( 66) in 0.021 MLB 0.015 | in or half 0.108 MLB 0.106
+  loaded   score 1 inning 2 ( 41) in 0.143 MLB 0.146 | in or half 0.240 MLB 0.244
+  loaded   score 2 inning 0 ( 68) in 0.021 MLB 0.015 | in or half 0.049 MLB 0.044
+  loaded   score 2 inning 1 ( 38) in 0.154 MLB 0.158 | in or half 0.184 MLB 0.184
+  loaded   score 2 inning 2 ( 53) in 0.535 MLB 0.547 | in or half 0.704 MLB 0.717
+  loaded   score 3 inning 0 ( 53) in 0.059 MLB 0.057 | in or half 0.115 MLB 0.113
+  loaded   score 3 inning 1 ( 47) in 0.126 MLB 0.128 | in or half 0.252 MLB 0.255
+  loaded   score 3 inning 2 ( 45) in 0.411 MLB 0.422 | in or half 0.610 MLB 0.622
+  loaded   score 4 inning 1 ( 77) in 0.179 MLB 0.182 | in or half 0.283 MLB 0.286
+  loaded   score 4 inning 2 ( 70) in 0.196 MLB 0.200 | in or half 0.283 MLB 0.286
+  loaded   bases 7 outs 0 (239) in 0.204 MLB 0.205 | in or half 0.297 MLB 0.297
+  loaded   bases 7 outs 1 (423) in 0.119 MLB 0.118 | in or half 0.194 MLB 0.194
+
+WHERE THEY STAND: mean depth, angle (plays, pooled or not)
+  open     back R SS  129 [146.6, -18.6]
+  open     back R 2B   99 [150.5, 6.7]
+  open     back R 1B   77 [105.4, 27.8]
+  open     back R 3B  191 [115.9, -35.5]
+  open     back L SS   58 [149.9, -4.8]
+  open     back L 2B  113 [146.9, 20.0]
+  open     back L 1B   95 [120.7, 36.5]
+  open     back L 3B   66* [117.0, -29.6]
+  open     half R SS   31 [125.9, -16.5]
+  open     half R 2B   44 [121.5, 6.8]
+  open     half R 1B   40 [88.6, 29.6]
+  open     half R 3B  239 [93.6, -36.1]
+  open     half L SS   47* [121.3, -6.2]
+  open     half L 2B   80* [128.3, 19.3]
+  open     half L 1B  227 [91.9, 34.9]
+  open     half L 3B   55 [90.4, -31.6]
+  open     in R SS  254 [103.7, -17.1]
+  open     in R 2B   83 [106.7, 8.3]
+  open     in R 1B   40 [88.6, 29.6]
+  open     in R 3B  239 [93.6, -36.1]
+  open     in L SS   82 [106.5, -8.8]
+  open     in L 2B  174 [103.1, 17.2]
+  open     in L 1B  227 [91.9, 34.9]
+  open     in L 3B   55 [90.4, -31.6]
+  corners  back R SS  206 [142.7, -17.1]
+  corners  back R 2B  134 [148.6, 6.8]
+  corners  back R 1B   71 pages [85.2, 41.9]
+  corners  back R 3B  241 [115.0, -35.8]
+  corners  back L SS  125 [148.5, -5.5]
+  corners  back L 2B  149 [143.4, 18.6]
+  corners  back L 1B  183 pages [86.5, 41.6]
+  corners  back L 3B   66* [117.0, -29.6]
+  corners  half R SS   57* [126.2, -16.9]
+  corners  half R 2B   68* [121.6, 7.0]
+  corners  half R 1B   70 pages [85.2, 41.9]
+  corners  half R 3B   58 [93.4, -36.3]
+  corners  half L SS   47* [121.3, -6.2]
+  corners  half L 2B   40 [129.1, 20.3]
+  corners  half L 1B  179 pages [86.5, 41.6]
+  corners  half L 3B   43 [91.7, -32.0]
+  corners  in R SS  309* [103.9, -17.2]
+  corners  in R 2B   95* [106.6, 8.4]
+  corners  in R 1B   70 pages [85.2, 41.9]
+  corners  in R 3B   58 [93.4, -36.3]
+  corners  in L SS  100* [106.2, -8.8]
+  corners  in L 2B  239* [103.6, 17.4]
+  corners  in L 1B  179 pages [86.5, 41.6]
+  corners  in L 3B   43 [91.7, -32.0]
+  loaded   back R SS  163 [143.0, -17.0]
+  loaded   back R 2B  115 [147.9, 6.6]
+  loaded   back R 1B   39 [108.2, 28.6]
+  loaded   back R 3B  186 [115.4, -36.4]
+  loaded   back L SS   90 [149.5, -5.6]
+  loaded   back L 2B  141 [143.0, 18.2]
+  loaded   back L 1B  114 [118.0, 37.5]
+  loaded   back L 3B   66* [117.0, -29.6]
+  loaded   half R SS   57* [126.2, -16.9]
+  loaded   half R 2B   68* [121.6, 7.0]
+  loaded   half R 1B   68* [88.3, 30.1]
+  loaded   half R 3B   64 [93.5, -36.4]
+  loaded   half L SS   47* [121.3, -6.2]
+  loaded   half L 2B   80* [128.3, 19.3]
+  loaded   half L 1B   68 [91.5, 34.8]
+  loaded   half L 3B  127* [91.3, -31.5]
+  loaded   in R SS   36 [104.8, -17.8]
+  loaded   in R 2B   95* [106.6, 8.4]
+  loaded   in R 1B   68* [88.3, 30.1]
+  loaded   in R 3B   64 [93.5, -36.4]
+  loaded   in L SS  100* [106.2, -8.8]
+  loaded   in L 2B   40 [104.4, 18.0]
+  loaded   in L 1B   68 [91.5, 34.8]
+  loaded   in L 3B  127* [91.3, -31.5]
+
+HOME, of 1, by who and outs: [back, half, in]
+   short and second, 0 out, back half in: [141, 19, 31] plays (half under 30: both out counts)
+   short and second, 1 out, back half in: [292, 25, 38] plays (half under 30: both out counts)
+   1B [[0.143, 0.743, 0.743], [0.096, 0.62, 0.62]]
+   3B [[0.341, 0.75, 0.75], [0.113, 0.544, 0.544]]
+   SS [[0.014, 0.182, 0.744], [0.0, 0.182, 0.597]]
+   2B [[0.014, 0.182, 0.744], [0.0, 0.182, 0.597]]
+   P [[0.626, 0.626, 0.626], [0.555, 0.555, 0.555]]
+   C [[0.626, 0.626, 0.626], [0.555, 0.555, 0.555]]
+
+CLEAN BALLS: L, h (lost plays), and the lever [back, half, in]
+   1B 0 out L 0.215 h 0.088 ( 34) | [0.158, 0.923, 0.923]
+   1B 1 out L 0.142 h 0.033 ( 61) | [0.106, 0.717, 0.717]
+   3B 0 out L 0.113 h 0.046 ( 87) | [0.379, 0.84, 0.84]
+   3B 1 out L 0.111 h 0.051 ( 59) | [0.121, 0.605, 0.605]
+   SS 0 out L 0.091 h 0.000 ( 62) | [0.015, 0.2, 0.819]
+   SS 1 out L 0.106 h 0.000 (145) | [0.0, 0.203, 0.667]
+   2B 0 out L 0.091 h 0.000 ( 62) | [0.015, 0.2, 0.819]
+   2B 1 out L 0.106 h 0.000 (145) | [0.0, 0.203, 0.667]
+   P  0 out L 0.286 h 0.281 ( 32) | [0.764, 0.764, 0.764]
+   P  1 out L 0.353 h 0.274 ( 84) | [0.708, 0.708, 0.708]
+   C  0 out L 0.286 h 0.281 ( 32) | [0.764, 0.764, 0.764]
+   C  1 out L 0.353 h 0.274 ( 84) | [0.708, 0.708, 0.708]
+
+NOT HOME, MLB raw: plays | second, first, third of 100 [2024 | 2025 | 2026]
+  P   0 out all      16 |  35.7  64.3   0.0 [50 50 0 | 17 83 0 | 46 54 0]
+  P   1 out all      37 |  19.7  80.3   0.0 [10 90 0 | 34 66 0 | 12 88 0]
+   P lever [back, half, in] by outs [[[0.245, 0.755, 0.0], [0.245, 0.755, 0.0], [0.245, 0.755, 0.0]], [[0.197, 0.803, 0.0], [0.197, 0.803, 0.0], [0.197, 0.803, 0.0]]]
+  1B  0 out all      50 |  41.4  58.6   0.0 [26 74 0 | 55 45 0 | 49 51 0]
+  1B  0 out back     30 |  43.3  56.7   0.0 [36 64 0 | 38 62 0 | 62 38 0]
+        back used  30 plays (own)
+  1B  0 out in        6 |  16.7  83.3   0.0 [0 100 0 | 0 100 0 | 50 50 0]
+        in   used  50 plays (under 30: the same man, all classes)
+  1B  1 out all     101 |  43.8  56.2   0.0 [44 56 0 | 52 48 0 | 39 61 0]
+  1B  1 out back     66 |  42.0  58.0   0.0 [41 59 0 | 56 44 0 | 35 65 0]
+        back used  66 plays (own)
+  1B  1 out in        8 |  12.5  87.5   0.0 [0 100 0 | 33 67 0 | 0 100 0]
+        in   used 101 plays (under 30: the same man, all classes)
+   1B lever [back, half, in] by outs [[[0.417, 0.583, 0.0], [0.399, 0.601, 0.0], [0.399, 0.601, 0.0]], [[0.436, 0.564, 0.0], [0.455, 0.545, 0.0], [0.455, 0.545, 0.0]]]
+  2B  0 out all     111 |  75.8  24.2   0.0 [78 22 0 | 76 24 0 | 74 26 0]
+  2B  0 out back     66 |  77.1  22.9   0.0 [76 24 0 | 75 25 0 | 79 21 0]
+        back used  66 plays (own)
+  2B  0 out half     11 |  63.6  36.4   0.0 [67 33 0 | 75 25 0 | 0 100 0]
+        half used 111 plays (under 30: the same man, all classes)
+  2B  0 out in        3 |  33.3  66.7   0.0 [0 0 0 | 0 100 0 | 50 50 0]
+        in   used 111 plays (under 30: the same man, all classes)
+  2B  1 out all     250 |  74.8  25.2   0.0 [77 23 0 | 67 33 0 | 80 20 0]
+  2B  1 out back    149 |  69.8  30.2   0.0 [74 26 0 | 65 35 0 | 71 29 0]
+        back used 149 plays (own)
+  2B  1 out half     11 |  81.8  18.2   0.0 [75 25 0 | 80 20 0 | 100 0 0]
+        half used 250 plays (under 30: the same man, all classes)
+  2B  1 out in       10 |  50.0  50.0   0.0 [100 0 0 | 33 67 0 | 67 33 0]
+        in   used 250 plays (under 30: the same man, all classes)
+   2B lever [back, half, in] by outs [[[0.76, 0.24, 0.0], [0.747, 0.253, 0.0], [0.747, 0.253, 0.0]], [[0.742, 0.258, 0.0], [0.787, 0.213, 0.0], [0.787, 0.213, 0.0]]]
+  3B  0 out all      62 |  50.4  22.2  27.4 [56 22 22 | 54 23 23 | 44 22 35]
+  3B  0 out back     26 |  50.0  30.8  19.2 [57 29 14 | 38 25 38 | 55 36 9]
+        back used 126 plays (both outs)
+  3B  0 out in        7 |  28.6  28.6  42.9 [50 25 25 | 0 0 0 | 0 33 67]
+        in   used  62 plays (under 30: the same man, all classes)
+  3B  1 out all     172 |  63.0  16.7  20.3 [62 19 19 | 65 14 20 | 62 16 22]
+  3B  1 out back    100 |  64.0  18.0  18.0 [55 24 21 | 67 15 19 | 71 14 14]
+        back used 100 plays (own)
+  3B  1 out in       19 |  31.6  21.1  47.4 [33 17 50 | 43 14 43 | 17 33 50]
+        in   used 172 plays (under 30: the same man, all classes)
+   3B lever [back, half, in] by outs [[[0.528, 0.221, 0.251], [0.415, 0.227, 0.358], [0.415, 0.227, 0.358]], [[0.632, 0.169, 0.199], [0.62, 0.156, 0.223], [0.62, 0.156, 0.223]]]
+  SS  0 out all     118 |  81.7  14.8   3.5 [86 12 2 | 82 18 0 | 77 16 7]
+  SS  0 out back     72 |  81.9  16.7   1.4 [83 17 0 | 69 31 0 | 88 9 3]
+        back used  72 plays (own)
+  SS  0 out half      5 |  80.0  20.0   0.0 [0 0 0 | 100 0 0 | 0 100 0]
+        half used 118 plays (under 30: the same man, all classes)
+  SS  0 out in        5 |  20.0  20.0  60.0 [0 0 100 | 100 0 0 | 0 33 67]
+        in   used 118 plays (under 30: the same man, all classes)
+  SS  1 out all     253 |  85.5  14.1   0.4 [87 13 0 | 80 19 1 | 89 11 0]
+  SS  1 out back    138 |  84.8  14.5   0.7 [86 14 0 | 82 16 2 | 86 14 0]
+        back used 138 plays (own)
+  SS  1 out half      7 | 100.0   0.0   0.0 [100 0 0 | 100 0 0 | 100 0 0]
+        half used 253 plays (under 30: the same man, all classes)
+  SS  1 out in        7 |  71.4  28.6   0.0 [50 50 0 | 67 33 0 | 100 0 0]
+        in   used 253 plays (under 30: the same man, all classes)
+   SS lever [back, half, in] by outs [[[0.82, 0.15, 0.03], [0.798, 0.13, 0.072], [0.798, 0.13, 0.072]], [[0.854, 0.142, 0.004], [0.86, 0.138, 0.002], [0.86, 0.138, 0.002]]]
+
+THROWN home 299 carried 8 all safe 74 out 295
+got 0.901
+
+THE CORNERS IN by their own line (first under 97 ft, third under 105), of 100 [2024 2025 2026] (plays) | the middle in, in or half way | the lever for both corners (first and third: the third baseman only, first holds)
+  bases 4, 0 out: first  65 [ 60  76  50] (48), third  51 [ 27  60  58] (43) |  61  78 |  58
+  bases 4, 1 out: first  66 [ 69  70  60] (155), third  66 [ 57  66  78] (198) |  69  79 |  66
+  bases 5, 0 out: first holds, third  29 [ 22  35  32] (126) |  14  23 |  29
+  bases 5, 1 out: first holds, third  27 [ 21  24  38] (235) |   3  15 |  27
+  bases 6, 0 out: first  43 [ 34  50  50] (63), third  35 [ 33  27  44] (78) |  35  48 |  38
+  bases 6, 1 out: first  61 [ 62  56  65] (173), third  60 [ 53  68  58] (192) |  46  54 |  61
+  bases 7, 0 out: first  45 [ 44  40  52] (98), third  37 [ 35  43  33] (89) |  21  30 |  41
+  bases 7, 1 out: first  34 [ 33  40  31] (151), third  28 [ 24  27  33] (211) |  12  19 |  31
+
+PAPER CHECK
+  0 out                               508 | MLB  29.5 (2.0) table  31.5
+  1 out                              1007 | MLB  18.8 (1.2) table  18.9
+  0 out, 0 to 75 mph                  166 | MLB  35.3 (3.7) table  37.7
+  0 out, 75 to 85 mph                  76 | MLB  27.0 (5.1) table  30.0
+  0 out, 85 to 95 mph                 119 | MLB  24.9 (4.0) table  29.5
+  0 out, 95 to 105 mph                106 | MLB  26.2 (4.3) table  26.3
+  0 out, 105 to 130 mph                41 | MLB  32.2 (7.3) table  28.7
+  0 out, level, 7 on                   33 | MLB  69.3 (8.0) table  59.6
+  0 out, pitcher, level, 7 on           4 | MLB  75.0 (21.7) table  62.6
+  0 out, pitcher, ahead 3+              8 | MLB  25.0 (15.3) table  62.6
+  1 out, 0 to 75 mph                  290 | MLB  28.0 (2.6) table  25.4
+  1 out, 75 to 85 mph                 188 | MLB  18.8 (2.8) table  18.5
+  1 out, 85 to 95 mph                 236 | MLB  19.5 (2.6) table  16.6
+  1 out, 95 to 105 mph                242 | MLB   8.8 (1.8) table  14.1
+  1 out, 105 to 130 mph                48 | MLB   8.1 (3.9) table  14.2
+  1 out, level, 7 on                   82 | MLB  42.8 (5.5) table  37.2
+  1 out, pitcher, level, 7 on           8 | MLB  87.5 (11.7) table  55.5
+  1 out, pitcher, ahead 3+             16 | MLB  56.2 (12.4) table  55.5
