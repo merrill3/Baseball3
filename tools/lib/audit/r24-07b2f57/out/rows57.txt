@@ -1,0 +1,96 @@
+a: the mark's depth; b: its direction only; c: the tracked point; d: neither. "bunt" leaves every row (lib24.py:12). Line: r24-07b2f48/lib48.py. Then MLB old (error), MLB without "deflected by", t16f (error).
+A hits, under 75 mph, under -10          | d   | - | :33 | 131.80 (2.24) | 131.80 +0.0 | 138.06 (2.09)
+A hits, under 75 mph, -10 to 0           | d   | - | :33 | 71.32 (6.01) | 71.32 +0.0 | 78.02 (3.62)
+A hits, under 75 mph, 0 up               | d   | - | :33 | 157.92 (14.13) | 157.92 +0.0 | 135.51 (5.34)
+A hits, 75 to 90 mph, under -10          | d   | - | :33 | 82.00 (2.00) | 82.00 +0.0 | 88.02 (1.69)
+A hits, 75 to 90 mph, -10 to 0           | d   | - | :33 | 141.81 (3.55) | 141.81 +0.0 | 159.10 (3.34)
+A hits, 75 to 90 mph, 0 up               | d   | - | :33 | 325.60 (4.43) | 325.60 +0.0 | 329.24 (5.71)
+A hits, 90 up mph, under -10             | d   | - | :33 | 148.04 (5.30) | 148.04 +0.0 | 155.31 (2.96)
+A hits, 90 up mph, -10 to 0              | d   | - | :33 | 314.47 (2.96) | 314.47 +0.0 | 335.56 (2.60)
+A hits, 90 up mph, 0 up                  | d   | - | :33 | 562.57 (2.71) | 562.57 +0.0 | 555.02 (2.67)
+A hits, -99 to -27 degrees               | b+c | - | :34 | 58.91 (1.14) | 58.91 +0.0 | 54.32 (1.37)
+A hits, -27 to -9 degrees                | b+c | - | :34 | 52.63 (0.67) | 52.63 +0.0 | 55.53 (0.91)
+A hits, -9 to 9 degrees                  | b+c | - | :34 | 59.21 (0.60) | 59.21 +0.0 | 64.20 (0.56)
+A hits, 9 to 27 degrees                  | b+c | - | :34 | 51.05 (0.67) | 51.05 +0.0 | 51.77 (0.80)
+A hits, 27 to 99 degrees                 | b+c | - | :34 | 42.29 (0.69) | 42.29 +0.0 | 43.65 (1.20)
+A infield hits, sprint 0 to 26           | d   | deflected | :35 | 3.91 (0.22) | 4.94 +4.7 | 3.88 (0.24)
+A infield hits, sprint 26 to 27          | d   | deflected | :35 | 4.86 (0.12) | 5.85 +8.6 | 4.80 (0.12)
+A infield hits, sprint 27 to 28          | d   | deflected | :35 | 6.12 (0.12) | 7.03 +7.7 | 6.16 (0.09)
+A infield hits, sprint 28 to 99          | d   | deflected | :35 | 7.84 (0.11) | 8.76 +8.1 | 8.04 (0.11)
+B hits, first                            | d   | deflected | :36 | 4.73 (0.17) | 6.20 +8.4 | 4.23 (0.20)
+B hits, second                           | d   | deflected | :36 | 10.76 (0.26) | 13.24 +9.4 | 11.52 (0.53)
+B hits, third                            | d   | deflected | :36 | 19.79 (0.35) | 22.14 +6.6 | 18.53 (0.54)
+B hits, short                            | d   | deflected | :36 | 16.69 (0.54) | 19.15 +4.5 | 18.56 (0.46)
+B hits, pitcher                          | d   | deflected | :36 | 8.69 (0.30) | 9.43 +2.5 | 9.53 (0.22)
+C gone, first                            | d   | deflected, lines/flies/pops | :38 | 54.92 (1.20) | 53.91 -0.8 | 55.45 (1.65)
+C gone, second                           | d   | deflected, lines/flies/pops | :38 | 76.21 (0.69) | 75.34 -1.3 | 79.35 (0.57)
+C gone, third                            | d   | deflected, lines/flies/pops | :38 | 71.80 (0.92) | 70.59 -1.3 | 71.18 (1.00)
+C gone, short                            | d   | deflected, lines/flies/pops | :38 | 82.82 (0.62) | 81.76 -1.7 | 83.87 (0.51)
+C gone, the four, under 75               | d   | deflected, lines/flies/pops | :38 | 58.63 (0.89) | 58.57 -0.1 | 60.36 (0.88)
+C gone, the four, 75 to 90               | d   | deflected, lines/flies/pops | :38 | 74.23 (0.69) | 73.65 -0.9 | 78.71 (0.57)
+C gone, the four, 90 up                  | d   | deflected, lines/flies/pops | :38 | 82.64 (0.85) | 80.51 -2.5 | 82.47 (0.46)
+C gone, the four, slow runner            | d   | deflected, lines/flies/pops | :38 | 77.60 (0.68) | 76.35 -1.8 | 78.85 (1.05)
+C gone, the four, middle runner          | d   | deflected, lines/flies/pops | :38 | 75.18 (0.84) | 74.07 -1.3 | 76.72 (0.68)
+C gone, the four, fast runner            | d   | deflected, lines/flies/pops | :38 | 70.05 (0.70) | 69.22 -1.2 | 74.70 (0.61)
+C out at second of gone, first           | d   | deflected, lines/flies/pops | :38 | 93.28 (0.82) | 93.28 +0.0 | 94.54 (0.72)
+C out at second of gone, second          | d   | deflected, lines/flies/pops | :38 | 96.37 (0.35) | 96.37 +0.0 | 95.78 (0.68)
+C out at second of gone, third           | d   | deflected, lines/flies/pops | :38 | 95.46 (0.54) | 95.46 +0.0 | 95.25 (0.73)
+C out at second of gone, short           | d   | deflected, lines/flies/pops | :38 | 96.40 (0.33) | 96.40 +0.0 | 96.50 (0.28)
+C failed of gone, the four               | d   | deflected, lines/flies/pops | :38 | 4.12 (0.21) | 4.12 +0.0 | 4.18 (0.35)
+C runner past second of failed           | d   | deflected, lines/flies/pops; "to 3rd", "scores", "error" (the thing counted) | :38 | 25.78 (2.23) | 25.78 +0.0 | 20.28 (2.73)
+D double plays, first                    | d   | deflected, lines/flies/pops | :43 | 33.88 (1.15) | 33.26 -0.5 | 36.23 (1.68)
+D double plays, second                   | d   | deflected, lines/flies/pops | :43 | 43.35 (0.80) | 42.86 -0.6 | 44.80 (0.99)
+D double plays, third                    | d   | deflected, lines/flies/pops | :43 | 40.61 (0.86) | 39.93 -0.8 | 39.87 (0.82)
+D double plays, short                    | d   | deflected, lines/flies/pops | :43 | 54.93 (0.81) | 54.23 -0.9 | 56.45 (0.69)
+D double plays, the four                 | d   | deflected, lines/flies/pops | :43 | 44.82 (0.44) | 44.18 -1.4 | 46.47 (0.40)
+D double plays, the four, under 75       | d   | deflected, lines/flies/pops | :43 | 25.39 (0.79) | 25.36 -0.0 | -
+D double plays, the four, 75 to 90       | d   | deflected, lines/flies/pops | :43 | 41.85 (1.11) | 41.52 -0.3 | 45.22 (0.80)
+D double plays, the four, 90 up          | d   | deflected, lines/flies/pops | :43 | 57.68 (1.11) | 56.20 -1.3 | 60.21 (0.59)
+D himself of gone, second                | d   | deflected, lines/flies/pops; men named | :43 | 11.24 (0.58) | 11.24 +0.0 | 12.42 (0.71)
+D himself of gone, short                 | d   | deflected, lines/flies/pops; men named | :43 | 19.33 (1.55) | 19.33 +0.0 | 21.08 (1.19)
+D first: himself, one out                | d   | deflected, lines/flies/pops; men named | :43 | 23.62 (1.41) | 23.19 -0.3 | 21.86 (0.97)
+D first: feed, one out                   | d   | deflected, lines/flies/pops; men named | :43 | 5.63 (0.56) | 5.52 -0.2 | -
+D first: second first, one               | d   | deflected, lines/flies/pops; men named | :43 | 27.61 (1.08) | 27.10 -0.5 | 28.41 (1.35)
+D first: second first, two               | d   | deflected, lines/flies/pops; men named | :43 | 23.62 (1.03) | 23.19 -0.4 | 24.01 (1.24)
+D first: himself then second             | d   | deflected, lines/flies/pops; men named | :43 | 10.26 (0.91) | 10.07 -0.2 | 12.22 (1.67)
+E pitcher gone                           | d   | deflected, lines/flies/pops | :49 | 44.70 (2.12) | 44.09 -0.3 | 48.24 (1.45)
+E pitcher, out at second of gone         | d   | deflected, lines/flies/pops | :49 | 89.94 (1.38) | 89.94 +0.0 | 91.54 (1.00)
+E pitcher, turned of outs at second      | d   | deflected, lines/flies/pops | :49 | 64.80 (2.37) | 64.80 +0.0 | 65.41 (1.98)
+E pitcher, double plays                  | d   | deflected, lines/flies/pops | :49 | 26.05 (2.23) | 25.69 -0.2 | 28.88 (1.28)
+E catcher gone                           | d   | deflected, lines/flies/pops | :49 | 15.79 (3.42) | 15.79 +0.0 | 9.69 (1.84)
+E catcher, double plays                  | d   | deflected, lines/flies/pops | :49 | 4.39 (1.92) | 4.39 +0.0 | 1.94 (0.86)
+F own glove, first                       | d   | deflected; "error by", "throwing" (the thing counted) | :50 | 1.16 (0.08) | 1.15 -0.2 | 1.28 (0.07)
+F own glove, second                      | d   | deflected; "error by", "throwing" (the thing counted) | :50 | 0.94 (0.06) | 0.92 -0.2 | 0.82 (0.05)
+F own glove, third                       | d   | deflected; "error by", "throwing" (the thing counted) | :50 | 1.65 (0.08) | 1.63 -0.3 | 1.65 (0.07)
+F own glove, short                       | d   | deflected; "error by", "throwing" (the thing counted) | :50 | 1.34 (0.12) | 1.33 -0.1 | 1.20 (0.05)
+F own glove, pitcher                     | d   | deflected; "error by", "throwing" (the thing counted) | :50 | 0.88 (0.09) | 0.87 -0.1 | 0.83 (0.10)
+F throw, first                           | d   | deflected; "error by", "throwing" (the thing counted) | :50 | 0.31 (0.04) | 0.31 -0.1 | 0.21 (0.04)
+F throw, second                          | d   | deflected; "error by", "throwing" (the thing counted) | :50 | 0.24 (0.04) | 0.24 -0.1 | -
+F throw, third                           | d   | deflected; "error by", "throwing" (the thing counted) | :50 | 1.43 (0.08) | 1.41 -0.2 | -
+F throw, short                           | d   | deflected; "error by", "throwing" (the thing counted) | :50 | 0.99 (0.05) | 0.98 -0.2 | 0.82 (0.04)
+F throw, pitcher                         | d   | deflected; "error by", "throwing" (the thing counted) | :50 | 0.92 (0.09) | 0.91 -0.1 | 0.70 (0.09)
+F words, kinds ours makes, first         | d   | deflected; "error by", "throwing" (the thing counted) | :50 | 0.60 (0.06) | 0.59 -0.1 | 0.28 (0.04)
+F words, kinds ours makes, second        | d   | deflected; "error by", "throwing" (the thing counted) | :50 | 0.73 (0.05) | 0.72 -0.2 | 0.84 (0.08)
+F words, kinds ours makes, third         | d   | deflected; "error by", "throwing" (the thing counted) | :50 | 0.57 (0.04) | 0.56 -0.2 | 0.41 (0.04)
+F words, kinds ours makes, short         | d   | deflected; "error by", "throwing" (the thing counted) | :50 | 0.78 (0.05) | 0.77 -0.2 | 0.76 (0.04)
+F words, kinds ours makes, pitcher       | d   | deflected; "error by", "throwing" (the thing counted) | :50 | 0.75 (0.09) | 0.74 -0.1 | 0.48 (0.06)
+
+without "deflected by", past one error:
+A infield hits, sprint 0 to 26 3.91>4.94 (+4.7); t16f 3.88: -0.1>-3.7 farther
+A infield hits, sprint 26 to 27 4.86>5.85 (+8.6); t16f 4.80: -0.4>-6.0 farther
+A infield hits, sprint 27 to 28 6.12>7.03 (+7.7); t16f 6.16: +0.2>-5.6 farther
+A infield hits, sprint 28 to 99 7.84>8.76 (+8.1); t16f 8.04: +1.3>-3.7 farther
+B hits, first 4.73>6.20 (+8.4); t16f 4.23: -1.9>-6.8 farther
+B hits, second 10.76>13.24 (+9.4); t16f 11.52: +1.3>-2.8 farther
+B hits, third 19.79>22.14 (+6.6); t16f 18.53: -2.0>-5.5 farther
+B hits, short 16.69>19.15 (+4.5); t16f 18.56: +2.6>-0.7 nearer
+B hits, pitcher 8.69>9.43 (+2.5); t16f 9.53: +2.3>+0.2 nearer
+C gone, second 76.21>75.34 (-1.3); t16f 79.35: +3.5>+4.5 farther
+C gone, third 71.80>70.59 (-1.3); t16f 71.18: -0.5>+0.4 nearer
+C gone, short 82.82>81.76 (-1.7); t16f 83.87: +1.3>+2.6 farther
+C gone, the four, 90 up 82.64>80.51 (-2.5); t16f 82.47: -0.2>+2.0 farther
+C gone, the four, slow runner 77.60>76.35 (-1.8); t16f 78.85: +1.0>+2.0 farther
+C gone, the four, middle runner 75.18>74.07 (-1.3); t16f 76.72: +1.4>+2.3 farther
+C gone, the four, fast runner 70.05>69.22 (-1.2); t16f 74.70: +5.0>+5.9 farther
+D double plays, the four 44.82>44.18 (-1.4); t16f 46.47: +2.8>+3.9 farther
+D double plays, the four, 90 up 57.68>56.20 (-1.3); t16f 60.21: +2.0>+3.2 farther

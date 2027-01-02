@@ -45045,3 +45045,72 @@ Strikeouts, first less second: at 1 point +.01 ± .18, flat **+.65 ± .14**; at 
 - **Not taken on its word:** the tilt figures quoted from Nakashima (not found by my search); "our backspin is backward at the opposite line" (the regression it quotes itself may say the opposite; to be settled by the climb's own row above, which a right rule must give back); the drag curve under 70 mph (our trial B backs the sign only).
 - **What cancels:** the 1.472 against the missing slice; at the pull line too much drag against too much lift (hang right, feet short); homers short against balls in play long (732).
 - **Ruled, Claude's defaults:** (1) **No build.** (2) **One sandbox paper, step 7b2h7b,** MLB's own balls through our flight with each ball's own barrel tilt and bat direction: sidespin's drag at 1; forms written before any fit; fitted on even games and judged on odd ones by 732's gates AND by rows no fit sees: the tilt's and the climb's rows above, run on our flown feet exactly as on MLB's. (3) **Its turn in the measuring slot: next, ahead of the doubled-off runner's fourth paper** (the flight touches every fly ball; the doubled-off runner about 190 plays a season). (4) Outside question 35 (the collision) goes to the owner now; 36 is not written.
+
+### 745. Step 7b2f57: the hand-mark sweep: what the judged rows and the working ground ball read from MLB (reading code and counting; nothing under `js/`; no season played; NO VERDICT, no fix). **None of the 75 rows reads infield depth from the hand-made mark, and none of the steal's 30. One input of `t16f` does: the ground's push on steep chops (`BALL.push.grip`, .05). With the tracked point, 17 of its 36 target numbers move past one error and 11 past two, mostly deeper. No adverb enters any of the 75** (Jan 2, 2027; `claude/r24-07b2f57`; `tools/lib/audit/r24-07b2f57/`, `plan.md` pushed first)
+*MLB 2024 to 2026, 154,210 low balls, no Colorado, no bunts. All 75 old values came back as 717 printed them; the chop's pin came back as 688 printed it. One error in brackets, the larger of the count's and the three years'.*
+🚩 **For you to rule on**
+1. **The chop's push was pinned on the mark's feet** (part 3). I didn't refit it, so I can't say what .05 becomes.
+2. **The mark's direction isn't clean either** (part 2). It leans from the tracked direction by up to 4 degrees on average, in some strips. 724b says its direction stands. A's strips already use the tracked direction where there is one.
+#### Part 1. The 75 rows by what MLB's side reads
+Every row, with its words, file and line: `out/rows57.txt`.
+| Reads | Rows | Which |
+|---|---|---|
+| (a) the mark's depth; (c) the tracked point only | **0; 0** | |
+| (b) its direction, with (c) the tracked point | 5 | A's five strips. Of all balls: 60 of 100 tracked, 22 a like play's tracked place, 18 the mark's direction (pitcher's and catcher's balls; balls through with no tracked play) |
+| (d) neither | 70 | the other 13 of A; all of B, C, D, E, F: who fielded it, the result, exit speed, launch, the runner's sprint speed |
+- **Near misses:** distances to second and first (`d1`, `d2`, `d3`) are in the same table, but for the four they come from the tracked point or a like play's. They split only rows 722 reads beside the 75. In the 75, `d1` is used once, to drop a ball with no place: it drops none. **The steal's 30: none.** No steal reader (`r24-07b2u*`) names the mark.
+#### Part 2. Words, and the strips
+| Word | In which rows | On plays with no out, one, two (of 100) | Without it |
+|---|---|---|---|
+| "sharply", "softly" | **none** | 0, 9.6, 0 | nothing to re-count |
+| "bunt" (left out) | all 75 | 2.2, 2.0, .07 | not re-counted: I had no other bunt flag for all plays. All sacrifice bunts carry the word |
+| "lines, flies, pops out / into" (left out as caught) | C, D, E (37) | 0, 3.5, 4.1 | Savant's ball type in its place: 3,919 for 3,914 balls; 3 rows change, none past one error |
+| "deflected by" (a hit off an infielder's glove goes to the outfielder) | the 61 that ask who fielded it | 6.1, **0, 0** | 18 rows past one error, 10 past two (below) |
+| "error by", "throwing", "to 3rd", "scores", the men named | F's 15; C's "runner past second"; D's "himself" and "first:" rows | these ARE the thing counted | can't be: no other source here |
+- **"Deflected by" follows the result completely:** it is on hits and errors only. In these readers it moves 1,465 balls, all hits, from the infielder who touched them to the outfielder who ended with them, as our side counts its own. **I read the old values as the right ones;** the count without the word is a bound, not a correction. It can't show a ball deflected and still turned into an out.
+- **Rows past one error without that word, and `t16f` (722):**
+
+| Row | MLB old, new | `t16f` | errors off, old, new | 722 |
+|---|---|---|---|---|
+| A infield hits, sprint under 26; 26; 27; 28 up | 3.91, 4.94; 4.86, 5.85; 6.12, 7.03; 7.84, 8.76 | 3.88; 4.80; 6.16; 8.04 | -.1, -3.7; -.4, -6.0; +.2, -5.6; +1.3, -3.7 | inside two; farther |
+| B hits, first; second; third | 4.73, 6.20; 10.76, 13.24; 19.79, 22.14 | 4.23; 11.52; 18.53 | -1.9, -6.8; +1.3, -2.8; -2.0, -5.5 | inside two; farther |
+| B hits, short; pitcher | 16.69, 19.15; 8.69, 9.43 | 18.56; 9.53 | +2.6, -.7; +2.3, +.2 | **past two; nearer** |
+| C gone, second; third; short | 76.2, 75.3; 71.8, 70.6; 82.8, 81.8 | 79.4; 71.2; 83.9 | +3.5, +4.5; -.5, +.4; +1.3, +2.6 | second past two; third nearer, others farther |
+| C gone, 90 mph up; slow; middle; fast runner | 82.6, 80.5; 77.6, 76.4; 75.2, 74.1; 70.1, 69.2 | 82.5; 78.9; 76.7; 74.7 | -.2, +2.0; +1.0, +2.0; +1.4, +2.3; +5.0, +5.9 | fast past four; farther |
+| D double plays, the four; 90 up | 44.8, 44.2; 57.7, 56.2 | 46.5; 60.2 | +2.8, +3.9; +2.0, +3.2 | past two; farther |
+- **The strips by the mark's direction alone** (hits of 1,000; again a bound): -99 to -27 degrees 58.9 to 54.0; -27 to -9 52.6 to 55.4; -9 to 9 59.2 to 58.5; 9 to 27 51.1 to 42.7; 27 to 99 42.3 to 53.4. Errors: -4.3, +4.1, -1.1, **-12.4, +16.1**.
+- **Why:** mark less track, degrees, by the track's strip, third's line to first's. On balls an infielder had for no hit: +3.8, +.4, +1.6, +4.1, -.4. On hits through: +2.0, -.1, +1.2, +3.6, +.8 (errors .15 at most). The reader already shifts its untracked through balls by such a gap. Pitcher's and catcher's balls have no tracked play, so they can't be checked.
+#### Part 3. `t16f`'s inputs that came from MLB's positions
+| Input | Measure | Where |
+|---|---|---|
+| 🚩 **`BALL.push.grip`** .05 | **(a) the mark's depth, all men** | `r24-07b2f20/fit20.py:5` |
+| `ERR.far`, `ERR.throwIn` (the wild throw by length) | tracked; the mark's length only printed beside it | `r24-07b2f49/lib49.py:12`, 718 |
+| `BALL.two.near`, `.own`, `.own1` (feet from second) | tracked, or a like play's | `lib27.py:13`, `lib36.py:14`, `lib40.py:16` |
+| `BALL.ground`'s loss and dirt circle | 553's two clocks, on the tracked squares | `r24-07b2h-ground/clock.py:7` |
+| `BALL.spot.by`, `.inf` (where they stand) | Savant's positioning pages, by name and by 720's check; the fit not opened | 720 |
+| Not traced to the line | `BALL.quick`, `.after`, `.clock`, the misplays, `SWING.steer`'s ground map (direction at most) | |
+
+**The chop's pin** (balls under 70 mph at -36 degrees and under; feet had, 10th 50th 90th; the four by the tracked point; the pitcher and catcher have none, so they stay on the mark):
+| Launch | Under 40 mph, old; new | 40 to 50 | 50 to 60 | 60 to 70 |
+|---|---|---|---|---|
+| -50 to -36 | 32 53 86; 34 60 95 | 45 71 110; 46 81 112 | 51 87 121; 53 91 120 | 56 91 121; 59 96 122 |
+| -65 to -51 | 20 43 62; 20 43 71 | 12 47 88; 12 49 91 | 30 54 98; 30 57 100 | 43 61 99; 44 65 101 |
+| -66 and steeper | 6 20 53; 6 20 57 | 9 30 58; 9 30 60 | 12 36 61; 12 36 69 | 18 42 70; 18 42 76 |
+
+- **17 of 36 past one error, 11 past two.** The middles of the two flatter bands move 0 to 10 ft; the steepest band's middles don't move (8 to 17 of 100 of its balls are the four's).
+- **Tracked less mark on these chops:** first +5.0 ft (.5), second +2.9 (.7), third +7.4 (.3), short +2.3 (.7). So on chops first base is off too, and second and short less than 724b's 6 to 9. **Other readers that take the mark's depth on the infield, none behind a judged row:** `r24-07b2f18/lib18.py`, `r24-07b2f19/part2.py`, `r24-07b2f20/read20.py`, `r24-07b2f21/part3.py`, `r24-07b2f44/why44.py`. Tables of where chops and slow balls were picked up in those reports carry it. **Adverbs elsewhere:** 742's own readers, and `r24arch/gbtests.py:32` ("grounds out softly, catcher", beside the plain form).
+#### The list that matters
+**From the hand mark's depth: no judged row moves, so 722's verdict stands as read.** One input's target moves. The 18 rows above move only if a word's use that I think is right is dropped.
+#### Told and got
+- **The architect:** 1 (ten or fewer) right, none. 2 (two rows past two errors on tracked depth) wrong: no row reads it. 3 right. 4 right. 5 right, none. **Mine, five of five:** no row reads depth; five read direction; no adverb; the caught-ball words move nothing; an input came from the depth.
+**Claude's defaults:** A row using two measures is listed under both; a null test isn't depth; the (b) rows were bounded since (a) was empty; untracked balls of the four moved by that man's mean gap; tracked squares spread at random over 15 ft. *Changed after a first look:* that spread and the direction table were added after the first count; 17 past one error both ways.
+**Not verified:** the inputs not traced; the chop's pin for the pitcher and catcher. **Next:** yours.
+
+### 745a. Ruling on 745 (the hand-mark sweep): **accepted as a count. No judged row of the ground ball or the steal reads infield depth from the hand-made mark, so 722's verdict stands as read. One input of the working ground ball does: the ground's push on steep chops (`BALL.push.grip`, .05), whose targets sit 0 to 10 ft deeper on tracked feet. Its two flags are with independent checkers before anything is made of them (745b)** (the architect, Jan 2, 2027)
+- **Merged** by squash; one conflict in `state.md`, both sides kept; marker search clean; 745 present once; files: its own folder and `state.md`. Nothing under `js/`; no season.
+- **The measure:** of the 75 rows, none reads the mark's depth, 5 (A's strips) read its direction beside the tracked point, 70 neither; of the steal's 30, none. No adverb enters any of the 75.
+- **Two things I said that it qualifies.** 724b: "the mark's direction stands": it leans from the tracked direction by up to 4 degrees by strip (+3.8, +.4, +1.6, +4.1, -.4 on fielded balls). And on chops first base is off too (+5.0 ft), second and short less than 724b's 6 to 9 (+2.9, +2.3).
+- **Flag 1, the chop's push:** 17 of its 36 target numbers move past one error, 11 past two. Not refitted. `t16f` is a passed and working build; an input's refit inside it is a further try of the infield, which is the owner's and is not asked now. It goes on the list for that try, if opened, with "how an infielder meets the ball" (725a).
+- **Flag 2, "deflected by":** on hits and errors only; it moves 1,465 hits from the infielder who touched them to the outfielder. Dropping it would move 18 rows past one error (15 of them farther for `t16f`). The session reads its use as right, since our side counts its own hits the same way. Being checked on both sides (745b).
+- **Other readers that take the mark's depth on the infield** (none behind a judged row): 7b2f18, f19, f20, f21, f44: their tables of where chops and slow balls were picked up carry it. Listed for the sweep before R's final review.
+- **Told and got (mine): four of five** (no row reads depth, so none could move: my second line was wrong).
