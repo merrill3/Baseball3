@@ -1,0 +1,32 @@
+MLB   all launches  speeds                               lost, 12 deeper: hard 23.1 (1.1) | mean 9.5 (0.4), 25th 10.9 (0.4), 50th 12.8, 75th 8.4, 90th 5.2 (0.3) | hard, each  21.9  23.7  23.9 n 47825
+MLB   all launches  + kind                               lost, 12 deeper: hard 23.2 (1.1) | mean 9.5 (0.4), 25th 11.0 (0.5), 50th 12.8, 75th 8.4, 90th 5.1 (0.3) | hard, each  21.9  23.7  24.0 n 47825
+MLB   all launches  + kind, height                       lost, 12 deeper: hard 23.1 (1.1) | mean 9.3 (0.4), 25th 10.8 (0.5), 50th 12.3, 75th 8.1, 90th 5.0 (0.3) | hard, each  21.6  23.4  24.1 n 47825
+MLB   all launches  mph, kind, height (bat speed free)   lost, 12 deeper: hard 28.3 (1.1) | mean 11.6 (0.4), 25th 13.0 (0.5), 50th 14.7, 75th 10.3, 90th 6.6 (0.3) | hard, each  27.0  28.3  29.4 n 47825
+MLB   under 10      speeds                               lost, 12 deeper: hard 9.0 (0.8) | mean 4.4 (0.3), 25th 5.9 (0.4), 50th 5.1, 75th 2.6, 90th 1.6 (0.3) | hard, each   7.7   9.2  10.2 n 17668
+MLB   under 10      + kind                               lost, 12 deeper: hard 9.3 (0.8) | mean 4.6 (0.3), 25th 6.2 (0.4), 50th 5.2, 75th 2.7, 90th 1.7 (0.2) | hard, each   7.7   9.3  10.5 n 17668
+MLB   under 10      + kind, height                       lost, 12 deeper: hard 9.3 (0.8) | mean 4.4 (0.3), 25th 6.0 (0.4), 50th 4.8, 75th 2.5, 90th 1.6 (0.3) | hard, each   7.5   9.0  10.5 n 17668
+MLB   under 10      mph, kind, height (bat speed free)   lost, 12 deeper: hard 15.1 (0.9) | mean 6.7 (0.3), 25th 8.3 (0.5), 50th 7.3, 75th 4.5, 90th 3.4 (0.3) | hard, each  13.3  14.8  16.7 n 17668
+MLB   10 to 25      speeds                               lost, 12 deeper: hard 37.4 (1.5) | mean 11.4 (0.4), 25th 17.3 (0.6), 50th 13.8, 75th 8.0, 90th 5.0 (0.4) | hard, each  34.2  37.4  40.5 n 8357
+MLB   10 to 25      + kind                               lost, 12 deeper: hard 37.5 (1.5) | mean 11.4 (0.4), 25th 17.3 (0.6), 50th 13.8, 75th 7.7, 90th 4.9 (0.4) | hard, each  34.8  36.9  40.6 n 8357
+MLB   10 to 25      + kind, height                       lost, 12 deeper: hard 37.0 (1.5) | mean 11.1 (0.5), 25th 17.2 (0.6), 50th 13.2, 75th 7.2, 90th 4.6 (0.4) | hard, each  34.7  36.0  39.7 n 8357
+MLB   10 to 25      mph, kind, height (bat speed free)   lost, 12 deeper: hard 41.8 (1.4) | mean 13.0 (0.5), 25th 19.0 (0.7), 50th 15.2, 75th 9.1, 90th 6.2 (0.4) | hard, each  40.5  39.7  45.0 n 8357
+MLB   25 up         speeds                               lost, 12 deeper: hard 30.2 (1.1) | mean 13.2 (0.4), 25th 12.6 (0.5), 50th 16.2, 75th 15.4, 90th 10.7 (0.5) | hard, each  29.4  31.3  30.2 n 21800
+MLB   25 up         + kind                               lost, 12 deeper: hard 30.3 (1.2) | mean 13.2 (0.4), 25th 12.7 (0.5), 50th 16.2, 75th 15.3, 90th 10.7 (0.5) | hard, each  29.6  31.3  30.2 n 21800
+MLB   25 up         + kind, height                       lost, 12 deeper: hard 30.7 (1.2) | mean 13.4 (0.4), 25th 12.7 (0.5), 50th 16.1, 75th 15.0, 90th 10.5 (0.5) | hard, each  29.6  31.8  31.0 n 21800
+MLB   25 up         mph, kind, height (bat speed free)   lost, 12 deeper: hard 34.8 (1.1) | mean 15.5 (0.4), 25th 14.5 (0.6), 50th 18.2, 75th 17.4, 90th 12.9 (0.4) | hard, each  33.9  35.9  34.6 n 21800
+ours  all launches  speeds                               lost, 12 deeper: hard 9.9 (0.4) | mean 3.5 (0.1), 25th 4.3 (0.1), 50th 4.4, 75th 3.4, 90th 2.3 (0.2) | hard, each   9.7   9.1  10.9  10.3 n 71727
+ours  all launches  + kind                               lost, 12 deeper: hard 9.6 (0.4) | mean 3.6 (0.1), 25th 4.4 (0.1), 50th 4.3, 75th 3.2, 90th 2.3 (0.2) | hard, each   9.5   8.6  10.6  10.0 n 71727
+ours  all launches  + kind, height                       lost, 12 deeper: hard 9.0 (0.4) | mean 3.5 (0.1), 25th 4.3 (0.1), 50th 4.0, 75th 3.0, 90th 2.2 (0.2) | hard, each   9.1   8.0  10.1   9.3 n 71727
+ours  all launches  mph, kind, height (bat speed free)   lost, 12 deeper: hard 13.0 (0.5) | mean 4.8 (0.1), 25th 5.7 (0.2), 50th 5.5, 75th 4.5, 90th 3.4 (0.2) | hard, each  13.4  11.5  13.8  13.2 n 71727
+ours  under 10      speeds                               lost, 12 deeper: hard -7.6 (0.9) | mean -3.1 (0.2), 25th -3.6 (0.3), 50th -3.6, 75th -3.2, 90th -2.7 (0.3) | hard, each  -8.5  -9.5  -5.7  -6.7 n 24441
+ours  under 10      + kind                               lost, 12 deeper: hard -7.1 (0.8) | mean -2.8 (0.2), 25th -3.2 (0.3), 50th -3.2, 75th -2.9, 90th -2.6 (0.3) | hard, each  -7.9  -8.9  -5.1  -6.4 n 24441
+ours  under 10      + kind, height                       lost, 12 deeper: hard -7.7 (0.9) | mean -2.9 (0.2), 25th -3.2 (0.4), 50th -3.4, 75th -3.1, 90th -2.8 (0.3) | hard, each  -8.5  -9.7  -5.8  -6.9 n 24441
+ours  under 10      mph, kind, height (bat speed free)   lost, 12 deeper: hard -4.1 (1.1) | mean -1.7 (0.3), 25th -1.9 (0.3), 50th -1.9, 75th -1.6, 90th -1.7 (0.3) | hard, each  -4.3  -6.9  -1.7  -3.6 n 24441
+ours  10 to 25      speeds                               lost, 12 deeper: hard 16.3 (0.8) | mean 5.3 (0.2), 25th 7.4 (0.4), 50th 5.0, 75th 3.1, 90th 2.5 (0.2) | hard, each  18.6  15.4  16.1  15.0 n 11612
+ours  10 to 25      + kind                               lost, 12 deeper: hard 15.4 (1.0) | mean 5.1 (0.2), 25th 6.9 (0.3), 50th 4.8, 75th 3.1, 90th 2.5 (0.2) | hard, each  18.2  14.0  15.4  14.2 n 11612
+ours  10 to 25      + kind, height                       lost, 12 deeper: hard 15.0 (1.2) | mean 4.8 (0.2), 25th 6.6 (0.4), 50th 4.6, 75th 3.1, 90th 2.5 (0.2) | hard, each  18.1  12.9  14.5  12.8 n 11612
+ours  10 to 25      mph, kind, height (bat speed free)   lost, 12 deeper: hard 20.2 (1.5) | mean 6.4 (0.3), 25th 8.4 (0.7), 50th 6.5, 75th 4.3, 90th 3.3 (0.3) | hard, each  24.7  18.4  19.9  18.0 n 11612
+ours  25 up         speeds                               lost, 12 deeper: hard 20.9 (0.2) | mean 7.9 (0.2), 25th 7.9 (0.2), 50th 7.8, 75th 7.2, 90th 6.4 (0.1) | hard, each  21.0  20.3  21.3  21.3 n 35674
+ours  25 up         + kind                               lost, 12 deeper: hard 20.2 (0.3) | mean 7.7 (0.2), 25th 7.7 (0.2), 50th 7.6, 75th 6.9, 90th 6.3 (0.1) | hard, each  20.3  19.3  20.8  20.6 n 35674
+ours  25 up         + kind, height                       lost, 12 deeper: hard 19.9 (0.3) | mean 7.4 (0.1), 25th 7.4 (0.2), 50th 7.4, 75th 6.8, 90th 6.3 (0.1) | hard, each  20.1  19.1  20.4  20.0 n 35674
+ours  25 up         mph, kind, height (bat speed free)   lost, 12 deeper: hard 23.6 (0.3) | mean 8.7 (0.2), 25th 8.7 (0.2), 50th 8.7, 75th 8.2, 90th 7.3 (0.1) | hard, each  23.6  22.6  23.8  24.0 n 35674
