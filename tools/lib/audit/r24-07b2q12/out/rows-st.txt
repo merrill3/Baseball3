@@ -1,0 +1,7 @@
+the steal's 30 rows (631, 632, 633, 634)
+PROOF, balls in play a game, no fouls (/root/w/r727): MLB 51.28 | home 51.20 (9725 games) | joined4 51.14 (9726 games) | joined4n 51.21 (9723 games)
+  home against joined at two decimals (733's way): 1 of 30 rows past two errors, 0 past three; root mean square 0.77
+  home against joined: 1 of 30 rows past two errors, 0 past three; root mean square 0.77
+     a foot farther at the catch                  MLB 2.81 | 2.74 against 4.27 | -2.0 errors, toward
+  the null pair, joined against joinedn: 0 of 30 rows past two errors, 0 past three; root mean square 0.70
+  home against joinedn: 0 of 30 rows past two errors, 0 past three; root mean square 0.79

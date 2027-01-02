@@ -1,0 +1,31 @@
+1. IN and HALF delivered, of 100 low balls (short and second averaged; in under 118 ft; the spread blurs the edges)
+  bases 4 outs 0: in 61 (MLB 61), 118 to 138 ft 16 (MLB 19)
+  bases 4 outs 1: in 72 (MLB 69), 118 to 138 ft 11 (MLB 10)
+  bases 5 outs 0: in 15 (MLB 14), 118 to 138 ft 20 (MLB 13)
+  bases 5 outs 1: in 4 (MLB 3), 118 to 138 ft 22 (MLB 16)
+  bases 6 outs 0: in 35 (MLB 35), 118 to 138 ft 17 (MLB 16)
+  bases 6 outs 1: in 46 (MLB 46), 118 to 138 ft 10 (MLB 9)
+  bases 7 outs 0: in 22 (MLB 21), 118 to 138 ft 15 (MLB 11)
+  bases 7 outs 1: in 11 (MLB 12), 118 to 138 ft 19 (MLB 13)
+2. THE FIRST BASEMAN with a runner on first: tracked start (depth, degrees) beside the game's own spot, which comes from the positioning pages
+  first only, MLB squares        R   743 plays  88.0  43.2
+  first only, MLB squares        L  2297 plays  88.2  43.7
+  first and third, MLB squares   R    71 plays  86.0  44.1
+  first and third, MLB squares   L   183 plays  86.9  44.0
+   the game with a runner on first only: R 87.8 40.6, L 89.3 41.0; with any runner on second or third (today) R 108.1 30.5, L 116.5 37.9
+3. TWO ELSEWHERE, points of 100 loaded plays by who has the ball: MLB | joined4 | the candidate; and of 100 first throws to second, two
+  0 out pitcher   0.8 ( 80 of 5) |   0.5 ( 50 of 6) |   0.5 ( 43 of 7)
+  0 out first     0.2 (  6 of 17) |   2.1 ( 41 of 32) |   2.5 ( 43 of 35)
+  0 out second    7.6 ( 51 of 77) |  12.8 ( 60 of 129) |  10.8 ( 62 of 105)
+  0 out third     4.5 ( 64 of 25) |   4.8 ( 48 of 46) |   5.0 ( 69 of 26)
+  0 out short    12.5 ( 71 of 90) |  16.7 ( 63 of 161) |  15.6 ( 73 of 129)
+  0 out all       25.6 ( 58 of 214) |  36.9 ( 58 of 374) |  34.4 ( 65 of 302)
+  1 out pitcher   0.3 ( 50 of 6) |   0.1 ( 33 of 6) |   1.4 ( 81 of 21)
+  1 out first     1.0 ( 25 of 36) |   2.5 ( 33 of 99) |   2.3 ( 36 of 76)
+  1 out second   11.3 ( 65 of 178) |  11.5 ( 61 of 251) |  12.0 ( 60 of 246)
+  1 out third     8.2 ( 61 of 100) |   5.7 ( 52 of 103) |   7.4 ( 65 of 82)
+  1 out short    13.7 ( 68 of 205) |  15.8 ( 68 of 313) |  16.8 ( 68 of 306)
+  1 out all       34.4 ( 62 of 525) |  35.6 ( 59 of 772) |  39.9 ( 62 of 732)
+4. OUTS AT HOME: loaded plays a season MLB 527, ours 491; thrown home 21.3 of 100 (MLB 22.2 with .44 of the choices), out 86.2 (1.7) of 100 thrown (the lever .903 less our own wild throws; MLB 89.2)
+   code of the throws home that got nobody: {'FC': 42, 'E': 12}
+5. ONE OUT, 95 UP TOGETHER: home first, named, 10.5 against 6.8, +1.7 errors; two elsewhere 60.1 against 46.6

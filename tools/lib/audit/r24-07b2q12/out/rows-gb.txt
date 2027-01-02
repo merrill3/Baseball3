@@ -1,0 +1,12 @@
+the ground ball's 75 rows (631, 632, 633, 634)
+PROOF, balls in play a game, no fouls (/root/w/s31): MLB 51.28 | home 51.20 (9725 games) | joined4 51.14 (9726 games) | joined4n 51.21 (9723 games)
+  the five words, as read and alike: home 0.33/0.27 1.01/0.83 0.82/0.40 1.05/0.78 1.58/0.69; joined4 0.36/0.30 1.11/0.91 0.83/0.39 0.99/0.72 1.49/0.60; joined4n 0.37/0.29 1.08/0.89 0.89/0.43 0.98/0.67 1.69/0.67
+  as read, home against joined: 1 of 75 rows past two errors, 0 past three; root mean square 0.79
+  home against joined at two decimals (733's way): 0 of 75 rows past two errors, 0 past three; root mean square 0.80
+  home against joined: 1 of 75 rows past two errors, 0 past three; root mean square 0.80
+     F throw, first                               MLB 0.31 | 0.86 against 0.69 | +2.0 errors, away
+  the null pair, joined against joinedn: 0 of 75 rows past two errors, 0 past three; root mean square 0.72
+  home against joinedn: 3 of 75 rows past two errors, 0 past three; root mean square 0.97
+     A hits, 90 up mph, 0 up                      MLB 562.57 | 565.38 against 554.73 | +2.2 errors, toward
+     C failed of gone, the four                   MLB 4.12 | 3.77 against 4.34 | -2.3 errors, away
+     F throw, first                               MLB 0.31 | 0.86 against 0.65 | +2.6 errors, away

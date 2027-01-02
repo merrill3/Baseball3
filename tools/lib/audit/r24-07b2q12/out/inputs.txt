@@ -1,0 +1,172 @@
+(i) THE MIDDLE INFIELD (short or second, the one with the ball and a tracked start): plays | of 100 in (error) [2024 2025 2026] | half way | back
+  third, 0 out                                    116 | in  61.2 (4.5) [ 58  71  56] | half  19.0 [ 19   6  31] | back  19.8
+  third, 1 out                                    387 | in  68.7 (2.4) [ 68  69  70] | half  10.3 [ 12   8  12] | back  20.9
+  first and third, 0 out                          230 | in  14.3 (4.7) [ 11   8  23] | half  23.0 [ 23  18  27] | back  62.6
+  first and third, 1 out                          515 | in   3.5 (1.0) [  2   5   4] | half  25.0 [ 25  26  25] | back  71.5
+  second and third, 0 out                         207 | in  34.8 (3.3) [ 35  35  34] | half  15.9 [ 18  13  18] | back  49.3
+  second and third, 1 out                         400 | in  46.0 (2.6) [ 44  43  51] | half   9.0 [ 10   8  10] | back  45.0
+  loaded, 0 out                                   239 | in  20.5 (2.6) [ 19  19  23] | half  19.2 [ 20  31   9] | back  60.3
+  loaded, 1 out                                   423 | in  11.8 (3.0) [  7  11  17] | half  22.2 [ 27  25  14] | back  66.0
+ third; second and third: defense, inning
+    ahead 3+, 1-3                                  15 | in   0.0 (0.0) [  0   0   0] | half   0.0 [  0   0   0] | back 100.0
+    ahead 3+, 4-6                                  60 | in   1.7 (1.7) [  5   0   0] | half   0.0 [  0   0   0] | back  98.3
+    ahead 3+, 7 on                                 80 | in   0.0 (0.0) [  0   0   0] | half   1.2 [  4   0   0] | back  98.8
+    ahead 1, 2, 1-3                                49 | in  34.7 (6.8) [ 47  36  24] | half  14.3 [ 18   9  14] | back  51.0
+    ahead 1, 2, 4-6                                79 | in  30.4 (5.2) [ 31  30  30] | half  11.4 [  9  10  15] | back  58.2
+    ahead 1, 2, 7 on                               71 | in  43.7 (5.9) [ 38  52  38] | half   7.0 [ 10   7   5] | back  49.3
+    level, 1-3                                    142 | in  43.7 (4.3) [ 47  36  50] | half  14.8 [ 14  17  12] | back  41.5
+    level, 4-6                                     62 | in  75.8 (5.4) [ 71  78  78] | half   9.7 [ 10   9  11] | back  14.5
+    level, 7 on                                    61 | in  95.1 (2.8) [100  92  92] | half   4.9 [  0   8   8] | back   0.0
+    behind 1, 2, 1-3                               98 | in  62.2 (4.9) [ 65  53  68] | half  20.4 [ 19  20  23] | back  17.3
+    behind 1, 2, 4-6                               95 | in  76.8 (4.3) [ 69  83  77] | half  17.9 [ 19  10  23] | back   5.3
+    behind 1, 2, 7 on                              70 | in  91.4 (5.0) [ 80  97  92] | half   8.6 [ 20   3   8] | back   0.0
+    behind 3+, 1-3                                 38 | in  84.2 (5.9) [ 86  78  87] | half  15.8 [ 14  22  13] | back   0.0
+    behind 3+, 4-6                                 88 | in  76.1 (4.5) [ 77  79  72] | half  18.2 [ 23   8  21] | back   5.7
+    behind 3+, 7 on                               102 | in  54.9 (7.0) [ 67  56  42] | half  13.7 [ 17   3  24] | back  31.4
+ first and third: defense, inning
+    ahead 3+, 1-3                                  16 | in   0.0 (0.0) [  0   0   0] | half  25.0 [ 12  33  40] | back  75.0
+    ahead 3+, 4-6                                  44 | in   0.0 (0.0) [  0   0   0] | half  13.6 [ 27  15   0] | back  86.4
+    ahead 3+, 7 on                                 47 | in   0.0 (0.0) [  0   0   0] | half   8.5 [  8  18   0] | back  91.5
+    ahead 1, 2, 1-3                                35 | in   0.0 (0.0) [  0   0   0] | half  25.7 [ 27   9  38] | back  74.3
+    ahead 1, 2, 4-6                                45 | in   2.2 (2.2) [  6   0   0] | half  17.8 [ 18  21  14] | back  80.0
+    ahead 1, 2, 7 on                               38 | in   2.6 (2.6) [  7   0   0] | half  36.8 [ 40  36  33] | back  60.5
+    level, 1-3                                    102 | in   1.0 (1.0) [  0   3   0] | half  18.6 [ 15   9  31] | back  80.4
+    level, 4-6                                     39 | in   7.7 (4.3) [ 11   0  11] | half  23.1 [ 11  42  17] | back  69.2
+    level, 7 on                                    48 | in  41.7 (7.5) [ 25  44  50] | half  41.7 [ 58  44  30] | back  16.7
+    behind 1, 2, 1-3                               81 | in   3.7 (2.1) [  0   5   7] | half  19.8 [ 21  26  14] | back  76.5
+    behind 1, 2, 4-6                               63 | in   9.5 (3.7) [  9   6  13] | half  23.8 [ 27  17  26] | back  66.7
+    behind 1, 2, 7 on                              32 | in  18.8 (6.9) [ 20  29  10] | half  40.6 [ 40  14  60] | back  40.6
+    behind 3+, 1-3                                 27 | in   7.4 (8.3) [  0   0  25] | half  25.9 [ 38   9  38] | back  66.7
+    behind 3+, 4-6                                 52 | in   5.8 (3.2) [  6   0  11] | half  34.6 [ 24  38  42] | back  59.6
+    behind 3+, 7 on                                76 | in   6.6 (3.5) [  0   6  12] | half  26.3 [ 20  33  27] | back  67.1
+ loaded: defense, inning
+    ahead 3+, 1-3                                  18 | in   0.0 (0.0) [  0   0   0] | half  11.1 [ 14  17   0] | back  88.9
+    ahead 3+, 4-6                                  38 | in   0.0 (0.0) [  0   0   0] | half   2.6 [  0   8   0] | back  97.4
+    ahead 3+, 7 on                                 48 | in   0.0 (0.0) [  0   0   0] | half  14.6 [ 20  17   6] | back  85.4
+    ahead 1, 2, 1-3                                27 | in   0.0 (0.0) [  0   0   0] | half  18.5 [ 29  27   0] | back  81.5
+    ahead 1, 2, 4-6                                39 | in   2.6 (2.5) [  0   0   7] | half  33.3 [ 31  33  36] | back  64.1
+    ahead 1, 2, 7 on                               41 | in  14.6 (8.3) [ 11   0  29] | half  14.6 [ 11  38   7] | back  70.7
+    level, 1-3                                     68 | in   1.5 (1.7) [  0   0   5] | half  23.5 [ 28  35   5] | back  75.0
+    level, 4-6                                     38 | in  15.8 (8.0) [  0  27  18] | half  15.8 [ 20  18  12] | back  68.4
+    level, 7 on                                    53 | in  54.7 (6.8) [ 60  43  65] | half  18.9 [ 20  22  15] | back  26.4
+    behind 1, 2, 1-3                               53 | in   5.7 (3.2) [  6   6   5] | half  17.0 [ 18  35   0] | back  77.4
+    behind 1, 2, 4-6                               47 | in  12.8 (4.9) [ 10  17   7] | half  29.8 [ 50  26  21] | back  57.4
+    behind 1, 2, 7 on                              45 | in  42.2 (11.2) [ 38  27  64] | half  28.9 [ 31  33  21] | back  28.9
+    behind 3+, 1-3                                 22 | in   9.1 (6.1) [ 14  11   0] | half  22.7 [ 29  22  17] | back  68.2
+    behind 3+, 4-6                                 55 | in  21.8 (5.7) [ 16  17  33] | half  29.1 [ 37  33  17] | back  49.1
+    behind 3+, 7 on                                70 | in  20.0 (4.8) [ 14  21  26] | half  24.3 [ 25  26  22] | back  55.7
+
+THE CORNERS (the one with the ball), under their own no-runner line, of 100
+  third, 0 out               first   48 |  64.6 [ 60  76  50] | median depth  96.4
+  third, 0 out               third   43 |   0.0 [  0   0   0] | median depth  96.4
+  third, 1 out               first  155 |  66.5 [ 69  70  60] | median depth  96.4
+  third, 1 out               third  198 |   2.0 [  3   1   2] | median depth  96.4
+  first and third, 0 out     first   83 |  98.8 [ 96 100 100] | median depth  85.2
+  first and third, 0 out     third  126 |   0.8 [  2   0   0] | median depth 108.6
+  first and third, 1 out     first  171 |  97.7 [100  96  97] | median depth  85.2
+  first and third, 1 out     third  235 |   0.9 [  0   1   1] | median depth 108.6
+  second and third, 0 out    first   63 |  42.9 [ 34  50  50] | median depth 101.1
+  second and third, 0 out    third   78 |   0.0 [  0   0   0] | median depth 108.6
+  second and third, 1 out    first  173 |  61.3 [ 62  56  65] | median depth  96.4
+  second and third, 1 out    third  192 |   1.6 [  3   2   0] | median depth  96.4
+  loaded, 0 out              first   98 |  44.9 [ 44  40  52] | median depth 101.1
+  loaded, 0 out              third   89 |   1.1 [  0   3   0] | median depth 108.6
+  loaded, 1 out              first  151 |  34.4 [ 33  40  31] | median depth 108.6
+  loaded, 1 out              third  211 |   0.9 [  0   2   1] | median depth 108.6
+
+WHERE EACH STANDS: plays, median depth, its sd; median angle, its sd (the 15 ft squares add 4.3 ft to each sd)
+  open     SS in   R  254 | 109.7  7.3 |  -15.9  2.7
+  open     SS in   L   82 | 106.6  2.3 |   -8.1  2.6
+  open     SS half R   31 | 124.2  2.2 |  -14.0  3.2
+  open     SS half L   33 | 121.4  5.4 |   -7.1  2.7
+  open     SS back R  129 | 142.8  5.7 |  -18.4  2.6
+  open     SS back L   53 | 151.2  0.7 |   -5.7  3.0
+  open     2B in   R   83 | 106.6  0.7 |    8.1  2.1
+  open     2B in   L  174 | 106.6  7.3 |   18.3  2.9
+  open     2B half R   52 | 121.4  5.7 |    7.1  3.0
+  open     2B half L   15 | 124.2  1.8 |   14.0  3.0
+  open     2B back R   91 | 151.2  1.0 |    5.7  2.9
+  open     2B back L  113 | 148.2  5.0 |   18.4  3.0
+  open     1B in   R   40 |  87.9  2.3 |   30.8  3.8
+  open     1B in   L  227 |  96.4  5.5 |   38.5  4.1
+  open     1B back R   77 | 101.1  7.5 |   26.4  2.5
+  open     1B back L   95 | 117.5  8.5 |   35.4  2.6
+  open     3B in   R    3 |  75.4  5.7 |  -36.6  4.7
+  open     3B in   L    4 |  75.4  4.9 |  -36.6  4.1
+  open     3B back R  427 |  96.4 12.7 |  -35.4  3.2
+  open     3B back L   77 |  96.4 14.2 |  -30.8  3.6
+  corners  SS in   R   19 | 109.7  7.7 |  -15.9  2.3
+  corners  SS in   L    5 | 106.6  0.0 |   -8.1  0.0
+  corners  SS half R   55 | 138.8  5.5 |  -12.5  2.5
+  corners  SS half L   35 | 136.3  7.4 |   -6.3  1.9
+  corners  SS back R  164 | 142.8  3.3 |  -18.4  1.4
+  corners  SS back L  102 | 151.2  0.5 |   -5.7  2.3
+  corners  2B in   R    2 | 106.6  0.0 |    8.1  0.0
+  corners  2B in   L   25 | 109.7  7.7 |   18.3  3.4
+  corners  2B half R   43 | 136.3  7.9 |    7.1  3.8
+  corners  2B half L   49 | 128.6  5.5 |   20.5  5.7
+  corners  2B back R  106 | 151.2  0.8 |    5.7  2.4
+  corners  2B back L  140 | 142.8  2.4 |   18.4  2.0
+  corners  1B in   R   70 |  85.2  1.9 |   44.8  2.0
+  corners  1B in   L  179 |  85.2  3.5 |   44.8  2.0
+  corners  1B back R    1 | 114.7  nan |   23.1  nan
+  corners  1B back L    4 | 117.5 12.8 |   39.6  3.2
+  corners  3B in   R    2 |  75.4  0.0 |  -36.6  0.0
+  corners  3B in   L    1 |  75.4  nan |  -36.6  nan
+  corners  3B back R  297 | 108.6 10.5 |  -35.4  3.2
+  corners  3B back L   61 |  96.4 11.1 |  -30.8  4.2
+  loaded   SS in   R   36 | 109.7  7.8 |  -18.3  2.4
+  loaded   SS in   L   13 | 106.6  5.7 |   -8.1  2.2
+  loaded   SS half R   46 | 138.8  5.5 |  -12.5  3.0
+  loaded   SS half L   18 | 136.3  7.9 |   -6.7  2.9
+  loaded   SS back R  130 | 142.8  3.8 |  -18.4  1.7
+  loaded   SS back L   79 | 151.2  0.6 |   -5.7  2.4
+  loaded   2B in   R   10 | 106.6  3.8 |    8.1  3.8
+  loaded   2B in   L   40 | 109.7  7.9 |   18.3  3.2
+  loaded   2B half R   38 | 136.3  6.9 |    7.1  2.8
+  loaded   2B half L   38 | 131.6  5.4 |   20.5  5.4
+  loaded   2B back R   86 | 151.2  0.7 |    5.7  2.4
+  loaded   2B back L  128 | 142.8  2.3 |   18.4  1.6
+  loaded   1B in   R   28 |  87.9  0.0 |   30.8  0.0
+  loaded   1B in   L   68 |  87.9  5.3 |   36.6  4.2
+  loaded   1B back R   39 | 108.6  8.3 |   26.4  3.2
+  loaded   1B back L  114 | 117.5  6.9 |   39.6  2.7
+  loaded   3B in   R    3 |  75.4  0.0 |  -36.6  0.0
+  loaded   3B back R  247 | 108.6 11.0 |  -38.5  3.1
+  loaded   3B back L   50 | 101.1 15.8 |  -30.8  4.0
+
+(ii) LOADED, where the throw goes, fumbles out: home second first(with hits) third, of 100; all-safe choices .44 home, .56 second
+  0 out                                     508 |  29.5 (2.0)  45.3  18.5   3.9 | named home  27.0, all safe  5.7, hits  3.5
+     2024                                   164 |  28.4 (3.5)  47.8  19.5   3.0 | named home  26.8, all safe  3.7, hits  3.0
+     2025                                   159 |  33.8 (3.8)  41.7  17.6   2.5 | named home  30.2, all safe  8.2, hits  3.1
+     2026                                   185 |  26.7 (3.3)  46.3  18.4   5.9 | named home  24.3, all safe  5.4, hits  4.3
+     pitcher                                 54 |  61.9 (6.6)  10.3  18.5   0.0 | named home  61.1, all safe  1.9, hits  3.7
+     catcher                                  1 | 100.0 (0.0)   0.0   0.0   0.0 | named home 100.0, all safe  0.0, hits  0.0
+     first                                   83 |  41.2 (5.4)  23.9  33.7   0.0 | named home  38.6, all safe  6.0, hits  4.8
+     second                                 131 |  14.9 (3.1)  62.2  19.8   0.0 | named home  12.2, all safe  6.1, hits  2.3
+     third                                   95 |  37.4 (5.0)  31.0  13.7  16.8 | named home  33.7, all safe  8.4, hits  2.1
+     short                                  144 |  18.1 (3.2)  65.2  11.8   2.8 | named home  16.0, all safe  4.9, hits  4.9
+     short or second, in (start tracked)     31 |  71.0 (8.2)   6.5   9.7   9.7 | named home  71.0, all safe  0.0, hits  0.0
+     short or second, half (start tracked)   40 |  10.0 (4.7)  70.0  20.0   0.0 | named home  10.0, all safe  0.0, hits  2.5
+     short or second, back (start tracked)  120 |   1.2 (1.0)  77.1  20.0   0.8 | named home   0.8, all safe  0.8, hits  6.7
+     first or third, under the line          30 |  76.7 (7.7)   3.3  16.7   0.0 | named home  76.7, all safe  0.0, hits  0.0
+     first or third, not under               97 |  34.0 (4.8)  28.9  27.8   8.2 | named home  34.0, all safe  0.0, hits  5.2
+     short or second, no start               84 |  21.6 (4.5)  62.9   9.5   0.0 | named home  14.3, all safe 16.7, hits  1.2
+  1 out                                    1007 |  18.8 (1.2)  54.6  20.7   3.5 | named home  16.9, all safe  4.5, hits  5.7
+     2024                                   344 |  15.9 (2.0)  58.5  20.6   3.5 | named home  14.0, all safe  4.4, hits  5.8
+     2025                                   315 |  18.9 (2.2)  52.3  21.9   3.5 | named home  17.5, all safe  3.2, hits  5.7
+     2026                                   348 |  21.8 (2.2)  52.9  19.5   3.4 | named home  19.3, all safe  5.7, hits  5.5
+     pitcher                                 88 |  53.3 (5.3)   8.1  30.7   0.0 | named home  52.3, all safe  2.3, hits 10.2
+     catcher                                  9 |  77.8 (13.9)   0.0  22.2   0.0 | named home  77.8, all safe  0.0, hits  0.0
+     first                                  143 |  30.7 (3.9)  29.5  37.8   0.0 | named home  27.3, all safe  7.7, hits  4.9
+     second                                 275 |   8.1 (1.6)  66.8  22.5   0.0 | named home   6.5, all safe  3.6, hits  5.1
+     third                                  220 |  22.5 (2.8)  48.0  12.7  15.5 | named home  20.5, all safe  4.5, hits  5.5
+     short                                  272 |   7.5 (1.6)  77.8  12.9   0.4 | named home   5.5, all safe  4.4, hits  5.5
+     short or second, in (start tracked)     38 |  52.6 (8.1)  26.3  18.4   0.0 | named home  52.6, all safe  0.0, hits  7.9
+     short or second, half (start tracked)   79 |   6.3 (2.7)  74.7  15.2   0.0 | named home   6.3, all safe  0.0, hits  2.5
+     short or second, back (start tracked)  238 |   0.0 (0.0)  74.8  23.1   0.4 | named home   0.0, all safe  0.0, hits  5.0
+     first or third, under the line          30 |  63.3 (8.8)   3.3  26.7   0.0 | named home  63.3, all safe  0.0, hits  0.0
+     first or third, not under              226 |  17.9 (2.5)  43.2  26.1  11.9 | named home  17.7, all safe  0.4, hits  6.2
+     short or second, no start              192 |   9.2 (2.1)  77.2  12.0   0.0 | named home   4.2, all safe 11.5, hits  6.2
+
+(iii) throws home on the force 307, out 303, named wild or dropped 4; all-safe 74: of 100 thrown, out 89.2 (bounds 79.5, 98.7); with the named errors out of the count 90.3 (80.4, 100.0)

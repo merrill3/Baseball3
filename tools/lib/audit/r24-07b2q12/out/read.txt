@@ -1,0 +1,135 @@
+THE FIFTEEN ROWS: value (error) [each season], gap to MLB in errors; home first is the NAMED throws
+errors: the larger of chance and the seasons' own where a season has 100 plays
+
+ joined4 | loaded plays 1954
+  out at home, slow                  MLB  21.3 (2.0) [18 25 21] |  19.9 (1.5) [19 21 19 19] | -0.6
+    middle                           MLB  20.0 (2.3) [16 24 20] |  14.5 (1.3) [15 12 16 15] | -2.1
+    fast                             MLB  19.9 (1.9) [20 18 23] |  10.1 (1.3) [13 10 11  8] | -4.4
+  home first, one out, under 75      MLB  25.9 (2.6) [23 27 27] |  12.4 (1.8) [16 10 13 10] | -4.3
+  home first, one out, 75 to 85      MLB  15.9 (2.7) [14 17 17] |  15.0 (2.2) [19 11 14 17] | -0.2
+  home first, one out, 85 to 95      MLB  17.6 (2.5) [15 18 20] |  17.9 (2.1) [19 16 21 15] | +0.1
+  home first, one out, 95 to 105     MLB   7.0 (1.6) [ 4  8  9] |  19.5 (2.2) [16 28 18 18] | +4.6
+  home first, one out, 105 up        MLB   6.1 (3.4) [ 5  0 17] |  19.7 (4.7) [33 12 17 17] | +2.3
+  home then another, none out        MLB  23.2 (3.6) [21 20 28] |  43.4 (5.4) [52 44 35 43] | +3.1
+    one out                          MLB  23.6 (3.2) [15 32 23] |  30.3 (3.2) [33 28 35 24] | +1.5
+  two elsewhere, none out            MLB  25.6 (2.1) [27 21 28] |  36.9 (2.0) [34 39 38 37] | +3.9
+    one out                          MLB  34.4 (1.7) [38 32 33] |  35.6 (1.5) [35 32 39 36] | +0.5
+  home first, level 7 on, none out   MLB  66.7 (8.2) [58 55 90] |  23.1 (8.3) [20 17 20 50] | -3.7
+    one out                          MLB  39.0 (5.4) [48 24 46] |  34.8 (5.9) [56 31 32 32] | -0.5
+  outs at home on the force, a season MLB 107.6 (7.2) [ 94 110 119] |  78.8 (4.4) [ 84  73  84  75] | -3.4
+  PAST TWO 9, PAST THREE 7
+
+ joined4n | loaded plays 1805
+  out at home, slow                  MLB  21.3 (2.0) [18 25 21] |  19.5 (1.5) [16 19 21 20] | -0.7
+    middle                           MLB  20.0 (2.3) [16 24 20] |  14.9 (1.6) [12 19 14 18] | -1.8
+    fast                             MLB  19.9 (1.9) [20 18 23] |  12.7 (1.4) [12 14 14 10] | -3.1
+  home first, one out, under 75      MLB  25.9 (2.6) [23 27 27] |  12.7 (1.9) [11 17  8 16] | -4.2
+  home first, one out, 75 to 85      MLB  15.9 (2.7) [14 17 17] |  11.4 (2.1) [11 10 12 13] | -1.3
+  home first, one out, 85 to 95      MLB  17.6 (2.5) [15 18 20] |  18.3 (2.2) [18 17 17 21] | +0.2
+  home first, one out, 95 to 105     MLB   7.0 (1.6) [ 4  8  9] |  21.9 (2.4) [21 24 22 21] | +5.2
+  home first, one out, 105 up        MLB   6.1 (3.4) [ 5  0 17] |  37.5 (6.1) [38 58 39 24] | +4.5
+  home then another, none out        MLB  23.2 (3.6) [21 20 28] |  27.8 (5.0) [27 27 33 21] | +0.8
+    one out                          MLB  23.6 (3.2) [15 32 23] |  32.9 (3.3) [26 36 28 40] | +2.0
+  two elsewhere, none out            MLB  25.6 (2.1) [27 21 28] |  36.8 (2.7) [42 30 35 40] | +3.3
+    one out                          MLB  34.4 (1.7) [38 32 33] |  32.4 (1.5) [35 34 29 32] | -0.9
+  home first, level 7 on, none out   MLB  66.7 (8.2) [58 55 90] |  20.7 (7.5) [20 29 25  0] | -4.1
+    one out                          MLB  39.0 (5.4) [48 24 46] |  18.1 (4.5) [15 18 16 25] | -3.0
+  outs at home on the force, a season MLB 107.6 (7.2) [ 94 110 119] |  76.6 (4.4) [ 65  82  82  76] | -3.7
+  PAST TWO 9, PAST THREE 7
+
+ home | loaded plays 1833
+  out at home, slow                  MLB  21.3 (2.0) [18 25 21] |  17.6 (1.7) [13 20 20 19] | -1.4
+    middle                           MLB  20.0 (2.3) [16 24 20] |  17.3 (1.5) [16 20 14 18] | -1.0
+    fast                             MLB  19.9 (1.9) [20 18 23] |  20.3 (1.7) [19 22 19 21] | +0.2
+  home first, one out, under 75      MLB  25.9 (2.6) [23 27 27] |  23.6 (2.4) [20 24 24 26] | -0.6
+  home first, one out, 75 to 85      MLB  15.9 (2.7) [14 17 17] |  14.6 (2.3) [14 27  9  8] | -0.4
+  home first, one out, 85 to 95      MLB  17.6 (2.5) [15 18 20] |  12.9 (1.9) [ 8  8 15 22] | -1.5
+  home first, one out, 95 to 105     MLB   7.0 (1.6) [ 4  8  9] |   9.8 (1.8) [10 14  7  9] | +1.2
+  home first, one out, 105 up        MLB   6.1 (3.4) [ 5  0 17] |  13.3 (3.9) [ 5 17 19 16] | +1.4
+  home then another, none out        MLB  23.2 (3.6) [21 20 28] |  25.0 (3.5) [34 24 23 18] | +0.4
+    one out                          MLB  23.6 (3.2) [15 32 23] |  31.0 (3.4) [26 35 25 35] | +1.6
+  two elsewhere, none out            MLB  25.6 (2.1) [27 21 28] |  34.4 (2.0) [39 34 29 36] | +3.1
+    one out                          MLB  34.4 (1.7) [38 32 33] |  39.9 (1.6) [43 37 43 37] | +2.3
+  home first, level 7 on, none out   MLB  66.7 (8.2) [58 55 90] |  51.4 (8.4) [50 38 62 75] | -1.3
+    one out                          MLB  39.0 (5.4) [48 24 46] |  27.1 (5.8) [15 50  6 33] | -1.5
+  outs at home on the force, a season MLB 107.6 (7.2) [ 94 110 119] |  90.0 (4.7) [ 81 103  85  91] | -2.0
+  PAST TWO 3, PAST THREE 1
+
+HOME FIRST with the all-safe ones in (MLB: .44 of its choices; bounds none, all)
+  none out                 MLB  29.3 (26.8, 32.5) | joined4  14.3 of 610 | joined4n  14.1 of 576 | home  29.5 of 601
+  one out                  MLB  18.7 (16.7, 21.2) | joined4  16.4 of 1344 | joined4n  17.4 of 1229 | home  17.3 of 1232
+  one out, 0 mph up        MLB  27.6 (25.9, 29.9) | joined4  12.4 of 348 | joined4n  12.7 of 322 | home  26.1 of 326
+  one out, 75 mph up       MLB  18.7 (15.9, 22.2) | joined4  15.0 of 266 | joined4n  11.4 of 237 | home  16.8 of 226
+  one out, 85 mph up       MLB  19.3 (17.6, 21.4) | joined4  17.9 of 330 | joined4n  18.3 of 300 | home  14.4 of 319
+  one out, 95 mph up       MLB   8.8 (7.0, 11.1) | joined4  19.5 of 329 | joined4n  21.9 of 306 | home  11.9 of 286
+  one out, 105 mph up      MLB   7.9 (6.1, 10.2) | joined4  19.7 of 71 | joined4n  37.5 of 64 | home  13.3 of 75
+  level 7 on, 0 out        MLB  69.3 (66.7, 72.7) | joined4  23.1 of 26 | joined4n  20.7 of 29 | home  54.3 of 35
+  level 7 on, 1 out        MLB  42.8 (39.0, 47.6) | joined4  34.8 of 66 | joined4n  18.1 of 72 | home  32.2 of 59
+
+WHERE THE FIRST THROW GOES, of 100: home (all safe of it), second, first, third, nowhere, choice || out at home, home and another, two elsewhere, one elsewhere, none || of throws home, out
+  MLB, 0 out                   511 |  26.8 (0.0)  41.9  14.9   3.9   4.1  5.7 ||  20.7   6.3  25.6  34.2  13.1 ||  97.8
+  joined4, 0 out               610 |  14.3 (0.0)  61.3  13.3   5.4   5.7  0.0 ||   7.7   5.9  36.9  41.6   7.9 ||  95.4
+  joined4n, 0 out              576 |  14.1 (0.0)  61.5  12.7   4.5   7.3  0.0 ||   9.9   3.8  36.8  40.6   8.9 ||  97.5
+  home, 0 out                  601 |  29.5 (3.0)  50.2  10.3   4.7   5.3  0.0 ||  19.0   6.3  34.4  30.4   9.8 ||  85.9
+    pitcher MLB                 55 |  60.0 (0.0)   9.1  14.5   0.0   5.5  1.8 ||  29.1  29.1   7.3  16.4  18.2 ||  97.0
+    pitcher joined4             53 |  60.4 (0.0)  11.3  22.6   0.0   5.7  0.0 ||  11.3  49.1   5.7  26.4   7.5 || 100.0
+    pitcher home                56 |  60.7 (7.1)  12.5  16.1   0.0  10.7  0.0 ||  25.0  25.0   5.4  23.2  21.4 ||  82.4
+    first MLB                   84 |  38.1 (0.0)  20.2  28.6   0.0   6.0  6.0 ||  33.3   6.0   1.2  46.4  13.1 || 100.0
+    first joined4               73 |  21.9 (0.0)  43.8  32.9   0.0   1.4  0.0 ||  17.8   2.7  17.8  56.2   5.5 ||  93.8
+    first home                  87 |  34.5 (0.0)  40.2  25.3   0.0   0.0  0.0 ||  24.1   9.2  17.2  48.3   1.1 ||  96.7
+    second MLB                 131 |  12.2 (0.0)  58.8  17.6   0.0   2.3  6.1 ||   9.9   1.5  29.8  46.6  12.2 ||  93.8
+    second joined4             159 |   5.0 (0.0)  81.1  11.3   0.0   2.5  0.0 ||   4.4   0.0  49.1  41.5   5.0 ||  87.5
+    second home                139 |  12.2 (1.4)  75.5   7.2   0.0   5.0  0.0 ||   8.6   1.4  46.8  36.0   7.2 ||  82.4
+    third MLB                   95 |  33.7 (0.0)  26.3  11.6  16.8   2.1  8.4 ||  27.4   8.4  24.2  27.4  12.6 ||  96.9
+    third joined4              131 |  16.0 (0.0)  35.1  15.3  25.2   8.4  0.0 ||  11.5   3.8  22.1  51.9  10.7 ||  95.2
+    third home                 122 |  44.3 (1.6)  21.3   5.7  23.0   5.7  0.0 ||  34.4   5.7  24.6  25.4   9.8 ||  90.7
+    short MLB                  145 |  15.9 (0.0)  62.1   6.9   2.8   5.5  4.8 ||  15.2   0.7  44.1  27.6  12.4 || 100.0
+    short joined4              189 |   3.7 (0.0)  85.2   3.2   0.0   7.9  0.0 ||   3.2   0.0  54.0  33.9   9.0 ||  85.7
+    short home                 185 |  19.5 (4.9)  69.7   4.3   0.0   6.5  0.0 ||  13.0   1.6  50.8  23.2  11.4 ||  75.0
+  MLB, 1 out                  1016 |  16.7 (0.0)  51.7  14.9   3.4   6.5  4.4 ||  13.1   4.0  34.4  34.9  13.5 ||  99.4
+  joined4, 1 out              1344 |  16.4 (0.0)  57.4  13.5   5.1   7.5  0.0 ||  10.9   4.8  35.6  38.8   9.9 ||  95.9
+  joined4n, 1 out             1229 |  17.4 (0.0)  56.5  14.4   5.4   6.3  0.0 ||  11.3   5.5  32.4  42.6   8.2 ||  96.7
+  home, 1 out                 1232 |  17.3 (1.9)  59.4  10.0   7.7   5.6  0.0 ||  10.3   4.6  39.9  35.9   9.3 ||  86.4
+    pitcher MLB                 89 |  51.7 (0.0)   6.7  20.2   0.0  11.2  2.2 ||  31.5  20.2   3.4  23.6  21.3 || 100.0
+    pitcher joined4            115 |  51.3 (0.0)   5.2  22.6   0.0  20.9  0.0 ||  11.3  38.3   1.7  26.1  22.6 ||  96.6
+    pitcher home               106 |  59.4 (6.6)  19.8   9.4   0.0  11.3  0.0 ||  23.6  28.3  16.0  13.2  18.9 ||  87.3
+    first MLB                  146 |  26.7 (0.0)  24.7  32.2   0.0   6.8  7.5 ||  21.2   6.8   6.8  47.9  17.1 || 100.0
+    first joined4              224 |  24.1 (0.0)  44.2  28.6   0.0   3.1  0.0 ||  22.3   0.9  14.7  56.2   5.8 ||  96.3
+    first home                 173 |  24.3 (0.6)  43.9  28.9   0.0   2.9  0.0 ||  16.2   5.8  16.2  54.9   6.9 ||  90.5
+    second MLB                 275 |   6.5 (0.0)  64.7  17.5   0.0   5.1  3.6 ||   6.2   0.4  41.8  40.4  11.3 || 100.0
+    second joined4             315 |   6.7 (0.0)  79.7   8.6   0.0   5.1  0.0 ||   6.3   0.0  48.9  38.1   6.7 ||  95.2
+    second home                288 |   4.9 (0.3)  85.4   4.9   0.0   4.9  0.0 ||   3.8   0.7  51.4  38.5   5.6 ||  92.9
+    third MLB                  223 |  20.2 (0.0)  44.8   7.2  15.2   6.7  4.5 ||  18.4   3.1  37.2  28.7  12.6 || 100.0
+    third joined4              284 |  19.7 (0.0)  36.3  11.3  24.3   8.5  0.0 ||  15.5   3.9  26.8  42.3  11.6 ||  98.2
+    third home                 273 |  23.8 (2.9)  30.0   7.0  34.8   4.4  0.0 ||  17.2   3.3  33.3  37.0   9.2 ||  86.2
+    short MLB                  274 |   5.5 (0.0)  74.8   7.3   0.4   6.2  4.4 ||   5.1   0.4  50.7  31.8  12.0 || 100.0
+    short joined4              391 |   5.9 (0.0)  80.1   7.4   0.0   6.6  0.0 ||   4.6   0.5  54.5  31.2   9.2 ||  87.0
+    short home                 376 |   5.9 (1.6)  81.4   5.9   0.0   6.9  0.0 ||   3.5   0.8  55.1  29.8  10.9 ||  72.7
+
+ONE OUT, 95 MPH UP: where it goes, and who has it
+  MLB                          292 |   6.8 (0.0)  67.8  10.3   2.1   4.8  4.1 ||   5.1   1.7  46.6  33.6  13.0 || 100.0
+      of 100 such balls had by pitcher 3 first 11 second 33 third 18 short 36
+  joined4                      400 |  19.5 (0.0)  64.5   8.0   1.8   6.2  0.0 ||  14.0   4.5  45.5  26.8   9.2 ||  94.9
+      of 100 such balls had by pitcher 6 first 12 second 32 third 10 short 38
+  home                         361 |  12.2 (1.7)  75.3   3.0   2.8   6.6  0.0 ||   7.5   3.0  60.1  20.2   9.1 ||  86.4
+      of 100 such balls had by pitcher 6 first 10 second 33 third 12 short 38
+
+HITS of 100 low balls (launch 9 or under), runner on third, under two out: value (error), gap to MLB in errors
+  all                        MLB  30.6 (0.6) | joined4  26.6 (0.7) -4.5 | joined4n  26.7 (0.5) -5.2 | home  32.1 (0.6) +1.8
+  third, 0 out               MLB  29.2 (2.4) | joined4  29.0 (2.4) -0.0 | joined4n  32.6 (2.5) +1.0 | home  35.7 (2.9) +1.7
+  third, 1 out               MLB  33.6 (1.3) | joined4  25.6 (1.2) -4.7 | joined4n  27.2 (1.2) -3.7 | home  34.1 (1.5) +0.2
+  first and third, 0 out     MLB  30.9 (3.7) | joined4  28.0 (1.6) -0.7 | joined4n  26.0 (1.5) -1.2 | home  33.5 (1.6) +0.6
+  first and third, 1 out     MLB  27.9 (1.1) | joined4  28.0 (1.4) +0.1 | joined4n  26.1 (1.0) -1.2 | home  33.4 (1.2) +3.4
+  second and third, 0 out    MLB  29.8 (1.9) | joined4  27.6 (1.9) -0.8 | joined4n  26.6 (1.9) -1.2 | home  31.2 (2.0) +0.5
+  second and third, 1 out    MLB  32.7 (1.3) | joined4  26.9 (1.3) -3.2 | joined4n  25.8 (1.3) -3.8 | home  35.6 (2.9) +0.9
+  loaded, 0 out              MLB  29.2 (3.6) | joined4  25.3 (1.6) -1.0 | joined4n  27.7 (1.8) -0.4 | home  27.3 (1.6) -0.5
+  loaded, 1 out              MLB  30.1 (2.7) | joined4  24.5 (1.5) -1.8 | joined4n  26.4 (1.1) -1.2 | home  27.1 (1.1) -1.0
+
+BY THE PLAN at short and second: hits of 100 (MLB: balls Savant charges them with; ours: the low ball nearest them by direction, so compare the steps, not the levels)
+  MLB   in  28.5 (1.7) of 743 | half  20.8 (2.3) of 453 | back  17.7 (1.1) of 1321
+  joined4 
+  joined4n
+  home    in  39.4 (1.2) of 1721 | half  32.8 (1.7) of 793 | back  28.6 (0.8) of 3450
+
+A SOUND BUILD (two draws of MLB's own plays, 1,000 times): rows past two: none 50, one 34, two 12, three or more 3 of 100; any past three 4.0 of 100
+MLB year against year, rows past two errors of 14: 2024-2025 1, 2024-2026 0, 2025-2026 0

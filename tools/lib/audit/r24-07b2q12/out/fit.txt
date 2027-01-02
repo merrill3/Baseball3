@@ -1,0 +1,159 @@
+THE PLAN: share in, and in or half, as the lever holds it, beside MLB's raw share (plays)
+  open     score 0 inning 1 ( 75) in 0.026 MLB 0.013 | in or half 0.032 MLB 0.013
+  open     score 0 inning 2 ( 80) in 0.014 MLB 0.000 | in or half 0.029 MLB 0.013
+  open     score 1 inning 0 ( 49) in 0.351 MLB 0.347 | in or half 0.496 MLB 0.490
+  open     score 1 inning 1 ( 79) in 0.307 MLB 0.304 | in or half 0.422 MLB 0.418
+  open     score 1 inning 2 ( 71) in 0.438 MLB 0.437 | in or half 0.511 MLB 0.507
+  open     score 2 inning 0 (142) in 0.437 MLB 0.437 | in or half 0.586 MLB 0.585
+  open     score 2 inning 1 ( 62) in 0.754 MLB 0.758 | in or half 0.852 MLB 0.855
+  open     score 2 inning 2 ( 61) in 0.940 MLB 0.951 | in or half 0.987 MLB 1.000
+  open     score 3 inning 0 ( 98) in 0.621 MLB 0.622 | in or half 0.825 MLB 0.827
+  open     score 3 inning 1 ( 95) in 0.765 MLB 0.768 | in or half 0.942 MLB 0.947
+  open     score 3 inning 2 ( 70) in 0.906 MLB 0.914 | in or half 0.987 MLB 1.000
+  open     score 4 inning 0 ( 38) in 0.832 MLB 0.842 | in or half 0.981 MLB 1.000
+  open     score 4 inning 1 ( 88) in 0.758 MLB 0.761 | in or half 0.938 MLB 0.943
+  open     score 4 inning 2 (102) in 0.549 MLB 0.549 | in or half 0.687 MLB 0.686
+  open     bases 4 outs 0 (116) in 0.612 MLB 0.612 | in or half 0.800 MLB 0.802
+  open     bases 4 outs 1 (387) in 0.687 MLB 0.687 | in or half 0.790 MLB 0.791
+  open     bases 6 outs 0 (207) in 0.349 MLB 0.348 | in or half 0.509 MLB 0.507
+  open     bases 6 outs 1 (400) in 0.460 MLB 0.460 | in or half 0.551 MLB 0.550
+  corners  score 0 inning 1 ( 60) in 0.007 MLB 0.000 | in or half 0.170 MLB 0.167
+  corners  score 0 inning 2 ( 47) in 0.009 MLB 0.000 | in or half 0.093 MLB 0.085
+  corners  score 1 inning 0 ( 35) in 0.010 MLB 0.000 | in or half 0.259 MLB 0.257
+  corners  score 1 inning 1 ( 45) in 0.025 MLB 0.022 | in or half 0.203 MLB 0.200
+  corners  score 1 inning 2 ( 38) in 0.029 MLB 0.026 | in or half 0.392 MLB 0.395
+  corners  score 2 inning 0 (102) in 0.013 MLB 0.010 | in or half 0.198 MLB 0.196
+  corners  score 2 inning 1 ( 39) in 0.074 MLB 0.077 | in or half 0.308 MLB 0.308
+  corners  score 2 inning 2 ( 48) in 0.403 MLB 0.417 | in or half 0.822 MLB 0.833
+  corners  score 3 inning 0 ( 81) in 0.037 MLB 0.037 | in or half 0.236 MLB 0.235
+  corners  score 3 inning 1 ( 63) in 0.092 MLB 0.095 | in or half 0.333 MLB 0.333
+  corners  score 3 inning 2 ( 32) in 0.174 MLB 0.188 | in or half 0.585 MLB 0.594
+  corners  score 4 inning 1 ( 79) in 0.061 MLB 0.063 | in or half 0.379 MLB 0.380
+  corners  score 4 inning 2 ( 76) in 0.064 MLB 0.066 | in or half 0.329 MLB 0.329
+  corners  bases 5 outs 0 (230) in 0.143 MLB 0.143 | in or half 0.374 MLB 0.374
+  corners  bases 5 outs 1 (515) in 0.035 MLB 0.035 | in or half 0.286 MLB 0.285
+  loaded   score 0 inning 1 ( 56) in 0.010 MLB 0.000 | in or half 0.063 MLB 0.054
+  loaded   score 0 inning 2 ( 48) in 0.011 MLB 0.000 | in or half 0.151 MLB 0.146
+  loaded   score 1 inning 1 ( 66) in 0.021 MLB 0.015 | in or half 0.289 MLB 0.288
+  loaded   score 1 inning 2 ( 41) in 0.143 MLB 0.146 | in or half 0.294 MLB 0.293
+  loaded   score 2 inning 0 ( 68) in 0.021 MLB 0.015 | in or half 0.252 MLB 0.250
+  loaded   score 2 inning 1 ( 38) in 0.154 MLB 0.158 | in or half 0.317 MLB 0.316
+  loaded   score 2 inning 2 ( 53) in 0.535 MLB 0.547 | in or half 0.728 MLB 0.736
+  loaded   score 3 inning 0 ( 53) in 0.059 MLB 0.057 | in or half 0.229 MLB 0.226
+  loaded   score 3 inning 1 ( 47) in 0.126 MLB 0.128 | in or half 0.424 MLB 0.426
+  loaded   score 3 inning 2 ( 45) in 0.411 MLB 0.422 | in or half 0.702 MLB 0.711
+  loaded   score 4 inning 1 ( 77) in 0.179 MLB 0.182 | in or half 0.453 MLB 0.455
+  loaded   score 4 inning 2 ( 70) in 0.196 MLB 0.200 | in or half 0.441 MLB 0.443
+  loaded   bases 7 outs 0 (239) in 0.204 MLB 0.205 | in or half 0.397 MLB 0.397
+  loaded   bases 7 outs 1 (423) in 0.119 MLB 0.118 | in or half 0.341 MLB 0.340
+
+WHERE THEY STAND: mean depth, angle (plays, pooled or not)
+  open     back R SS  129 [146.6, -18.6, 3.7, 5.2]
+  open     back R 2B   91 [151.7, 6.6, 1.0, 6.5]
+  open     back R 1B   77 [105.4, 27.8, 6.1, 1.8]
+  open     back R 3B  191 [115.9, -35.5, 7.2, 3.1]
+  open     back L SS   53 [151.2, -4.8, 1.0, 6.7]
+  open     back L 2B  113 [146.9, 20.0, 2.6, 6.4]
+  open     back L 1B   95 [120.7, 36.5, 7.3, 3.3]
+  open     back L 3B   66* [117.0, -29.6, 7.9, 7.8]
+  open     half R SS   31 [125.9, -16.5, 1.0, 5.6]
+  open     half R 2B   52 [123.9, 6.9, 3.7, 4.8]
+  open     half R 1B   40 [88.6, 29.6, 1.0, 4.0]
+  open     half R 3B  239 [93.6, -36.1, 1.0, 4.0]
+  open     half L SS   33 [123.5, -5.7, 3.3, 4.1]
+  open     half L 2B  102* [130.6, 18.0, 3.7, 11.8]
+  open     half L 1B  227 [91.9, 34.9, 3.4, 4.9]
+  open     half L 3B   55 [90.4, -31.6, 4.7, 4.5]
+  open     in R SS  254 [103.7, -17.1, 5.9, 2.2]
+  open     in R 2B   83 [106.7, 8.3, 1.0, 1.0]
+  open     in R 1B   40 [88.6, 29.6, 1.0, 4.0]
+  open     in R 3B  239 [93.6, -36.1, 1.0, 4.0]
+  open     in L SS   82 [106.5, -8.8, 1.0, 2.3]
+  open     in L 2B  174 [103.1, 17.2, 5.9, 3.0]
+  open     in L 1B  227 [91.9, 34.9, 3.4, 4.9]
+  open     in L 3B   55 [90.4, -31.6, 4.7, 4.5]
+  corners  back R SS  164 [143.7, -18.3, 1.0, 1.0]
+  corners  back R 2B  106 [151.5, 6.1, 1.0, 4.5]
+  corners  back R 1B   71** [86.0, 44.1, 1.0, 2.1]
+  corners  back R 3B  241 [115.0, -35.8, 5.5, 4.5]
+  corners  back L SS  102 [151.2, -5.0, 1.0, 4.3]
+  corners  back L 2B  140 [143.7, 18.9, 1.0, 2.5]
+  corners  back L 1B  183** [86.9, 44.0, 4.6, 1.0]
+  corners  back L 3B   66* [117.0, -29.6, 7.9, 7.8]
+  corners  half R SS   55 [135.8, -13.5, 3.4, 4.1]
+  corners  half R 2B   43 [132.2, 8.9, 6.6, 7.6]
+  corners  half R 1B   70 [85.6, 44.4, 1.0, 1.0]
+  corners  half R 3B   58 [93.4, -36.3, 2.8, 3.6]
+  corners  half L SS   35 [131.5, -7.3, 6.0, 1.0]
+  corners  half L 2B   49 [131.0, 19.3, 3.4, 12.4]
+  corners  half L 1B  179 [86.2, 44.1, 1.0, 1.0]
+  corners  half L 3B   43 [91.7, -32.0, 4.1, 4.9]
+  corners  in R SS  309* [103.9, -17.2, 6.0, 2.0]
+  corners  in R 2B   95* [106.6, 8.4, 1.0, 1.0]
+  corners  in R 1B   70 [85.6, 44.4, 1.0, 1.0]
+  corners  in R 3B   58 [93.4, -36.3, 2.8, 3.6]
+  corners  in L SS  100* [106.2, -8.8, 1.0, 1.7]
+  corners  in L 2B  239* [103.6, 17.4, 6.1, 3.4]
+  corners  in L 1B  179 [86.2, 44.1, 1.0, 1.0]
+  corners  in L 3B   43 [91.7, -32.0, 4.1, 4.9]
+  loaded   back R SS  130 [144.1, -18.2, 1.0, 1.0]
+  loaded   back R 2B   86 [151.4, 5.8, 1.0, 4.8]
+  loaded   back R 1B   39 [108.2, 28.6, 7.1, 4.1]
+  loaded   back R 3B  186 [115.4, -36.4, 5.3, 4.2]
+  loaded   back L SS   79 [151.3, -5.3, 1.0, 4.5]
+  loaded   back L 2B  128 [143.5, 18.8, 1.0, 1.0]
+  loaded   back L 1B  114 [118.0, 37.5, 5.4, 3.4]
+  loaded   back L 3B   66* [117.0, -29.6, 7.9, 7.8]
+  loaded   half R SS   46 [135.4, -14.0, 3.5, 5.7]
+  loaded   half R 2B   38 [133.6, 8.4, 5.4, 4.9]
+  loaded   half R 1B   68* [88.3, 30.1, 1.0, 1.5]
+  loaded   half R 3B   64 [93.5, -36.4, 3.4, 3.7]
+  loaded   half L SS   86* [128.3, -6.7, 6.5, 3.8]
+  loaded   half L 2B   38 [132.5, 17.8, 3.3, 11.8]
+  loaded   half L 1B   68 [91.5, 34.8, 3.0, 5.2]
+  loaded   half L 3B  127* [91.3, -31.5, 4.4, 4.5]
+  loaded   in R SS   36 [104.8, -17.8, 6.5, 1.2]
+  loaded   in R 2B   95* [106.6, 8.4, 1.0, 1.0]
+  loaded   in R 1B   68* [88.3, 30.1, 1.0, 1.5]
+  loaded   in R 3B   64 [93.5, -36.4, 3.4, 3.7]
+  loaded   in L SS  100* [106.2, -8.8, 1.0, 1.7]
+  loaded   in L 2B   40 [104.4, 18.0, 6.6, 3.9]
+  loaded   in L 1B   68 [91.5, 34.8, 3.0, 5.2]
+  loaded   in L 3B  127* [91.3, -31.5, 4.4, 4.5]
+
+HOME, of 1, by who and outs: [back, half, in]
+   1B [[0.143, 0.775, 0.775], [0.096, 0.689, 0.689]]
+   3B [[0.341, 0.751, 0.751], [0.113, 0.541, 0.541]]
+   SS [[0.008, 0.1, 0.744], [0.0, 0.063, 0.597]]
+   2B [[0.008, 0.1, 0.744], [0.0, 0.063, 0.597]]
+   P [[0.626, 0.626, 0.626], [0.555, 0.555, 0.555]]
+   C [[0.626, 0.626, 0.626], [0.555, 0.555, 0.555]]
+
+NOT HOME: second, first, third of 1
+   P [[0.245, 0.755, 0.0], [0.197, 0.803, 0.0]]
+   1B [[0.414, 0.586, 0.0], [0.438, 0.562, 0.0]]
+   2B [[0.758, 0.242, 0.0], [0.748, 0.252, 0.0]]
+   3B [[0.504, 0.222, 0.274], [0.63, 0.167, 0.203]]
+   SS [[0.817, 0.148, 0.035], [0.855, 0.141, 0.004]]
+
+got 0.903
+
+PAPER CHECK
+  0 out                               508 | MLB  29.5 (2.0) table  32.1
+  1 out                              1007 | MLB  18.8 (1.2) table  19.7
+  0 out, 0 to 75 mph                  166 | MLB  35.3 (3.7) table  38.3
+  0 out, 75 to 85 mph                  76 | MLB  27.0 (5.1) table  30.5
+  0 out, 85 to 95 mph                 119 | MLB  24.9 (4.0) table  30.1
+  0 out, 95 to 105 mph                106 | MLB  26.2 (4.3) table  26.9
+  0 out, 105 to 130 mph                41 | MLB  32.2 (7.3) table  29.2
+  0 out, level, 7 on                   33 | MLB  69.3 (8.0) table  59.5
+  0 out, pitcher, level, 7 on           4 | MLB  75.0 (21.7) table  62.6
+  0 out, pitcher, ahead 3+              8 | MLB  25.0 (15.3) table  62.6
+  1 out, 0 to 75 mph                  290 | MLB  28.0 (2.6) table  26.3
+  1 out, 75 to 85 mph                 188 | MLB  18.8 (2.8) table  19.4
+  1 out, 85 to 95 mph                 236 | MLB  19.5 (2.6) table  17.4
+  1 out, 95 to 105 mph                242 | MLB   8.8 (1.8) table  14.8
+  1 out, 105 to 130 mph                48 | MLB   8.1 (3.9) table  14.8
+  1 out, level, 7 on                   82 | MLB  42.8 (5.5) table  36.5
+  1 out, pitcher, level, 7 on           8 | MLB  87.5 (11.7) table  55.5
+  1 out, pitcher, ahead 3+             16 | MLB  56.2 (12.4) table  55.5
