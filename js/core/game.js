@@ -688,7 +688,7 @@
         emit(g, { e: 'sb', r: s.runner.id, from: s.from + 1, p: f.pitcher });
       }
       // R2.3r6: the catcher's throw on a steal that was safe gets away (ERR.stealThrow a throw; caught stealing unchanged)
-      const SE = B3.tune.ERR.steal, st = SE ? SE.p : B3.tune.ERR.stealThrow; // ERR.steal: step 7b2y3d
+      const SE = B3.tune.ERR.steal, st = SE ? SE.p[lead.from === 1 ? 2 : g.bases[2] ? 1 : 0] : B3.tune.ERR.stealThrow; // ERR.steal: step 7b2y3d2
       if (st && !(B3.tune.STEAL.handed && g.handed && g.handed.early && lead.from === 0) && g.outs < 3 && !g.walkoff && g.rng.chance(st)) { if (SE) stealAway(g, SE, lead.runner); else stealError(g, lead.runner); }
     } else {
       g.bases[lead.from] = null;
@@ -724,13 +724,13 @@
     emit(g, ev);
   }
 
-  // Step 7b2y3d (ERR.steal, state.md 744): the same with MLB's own bases and charged fielder. The runner thrown at takes n more bases (none only when a
+  // Step 7b2y3d2 (ERR.steal, state.md 747): the same with MLB's own bases and charged fielder. The runner thrown at takes n more bases (none only when a
   // runner on third scores on it); a runner on third always scores; nobody else moves. The event also has n and pos, the fielder charged (c is their id).
   function stealAway(g, W, runner) {
     const b = g.bases, k = b.indexOf(runner);
     if (k < 1) return;
     const pick = (list) => { const u = g.rng.next(); let s = 0; for (let i = 0; i < list.length - 1; i++) { s += list[i]; if (u < s) return i; } return list.length - 1; };
-    const f = fld(g), who = Object.keys(W.who), pos = who[pick(who.map((p) => W.who[p]))], sc = { sc: [] };
+    const f = fld(g), by = W.who[k - 1], who = Object.keys(by), pos = who[pick(who.map((p) => by[p]))], sc = { sc: [] };
     let n = k === 2 ? 1 : b[2] ? pick(W.third) : 1 + pick(W.alone);
     const ev = { e: 'sbe', r: runner.id, p: f.pitcher, c: pos === 'P' ? f.pitcher : f.byPos[pos], pos: pos, n: n, bs: b.map((r) => (r ? r.id : null)) };
     if (k === 1 && b[2]) { scoreRun(g, sc, b[2]); b[2] = null; if (g.walkoff) ev.n = n = 0; } // the game ends on that run: nothing more counts

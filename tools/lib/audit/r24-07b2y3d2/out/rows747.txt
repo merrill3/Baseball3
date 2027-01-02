@@ -1,0 +1,88 @@
+plays 3360, order broken and left out 0 {}
+chain wild, on 13 (own 11+17): batter by first (200); 1|0 at 1: step a, n 145; 1|0 at 2: step a, n 50; 3|1 at 2: step c, n 45
+chain catch, on 1 (own 4+11): batter by first (39); 1|0 at 1: step a, n 36; 1|0 at 2: step c, n 119
+chain catch, on 2 (own 19+10): batter by first (156); 2|0 at 1: step a, n 35; 2|0 at 2: step c, n 84
+chain catch, on 12 (own 4+5): batter by first (39); 1|0 at 1: step a, n 36; 1|0 at 2: step c, n 119; 2|1 at 2: step c, n 194
+chain catch, on 3 (own 3+2): batter by first (156); 3|0 at 1: step c, n 71; 3|0 at 2: step d, n 87
+chain catch, on 13 (own 5+3): batter by first (39); 1|0 at 1: step a, n 36; 1|0 at 2: step c, n 119; 3|1 at 2: step c, n 45
+chain catch, on 23 (own 7+3): batter by first (156); 2|0 at 1: step a, n 35; 2|0 at 2: step c, n 84; 3|2 at 2: step d, n 87
+chain catch, on 123 (own 4+3): batter by first (39); 1|0 at 1: step a, n 36; 1|0 at 2: step c, n 119; 2|1 at 2: step c, n 194
+chain dropOut, on 1 (own 18+8): batter by first (49); 1|0 at 2: step c, n 119; 1|0 at 1: step c, n 629
+chain dropOut, on 2 (own 16+11): batter by first (167); 2|0 at 2: step c, n 84; 2|0 at 1: step c, n 342
+chain dropOut, on 12 (own 6+4): batter by first (49); 1|0 at 2: step c, n 119; 1|0 at 1: step c, n 629; 2|1 at 2: step c, n 194
+chain dropOut, on 3 (own 3+3): batter by first (167); 3|0 at 2: step d, n 87; 3|0 at 1: step c, n 71
+chain dropOut, on 13 (own 3+3): batter by first (49); 1|0 at 2: step c, n 119; 1|0 at 1: step c, n 629; 3|1 at 2: step c, n 45
+chain dropOut, on 23 (own 1+2): batter by first (167); 2|0 at 2: step c, n 84; 2|0 at 1: step c, n 342; 3|2 at 2: step d, n 87
+chain dropOut, on 123 (own 4+3): batter by first (49); 1|0 at 2: step c, n 119; 1|0 at 1: step c, n 629; 2|1 at 2: step c, n 194
+chain dropIn, on 1 (own 16+11): batter by first (47); 1|0 at 1: step a, n 44; 1|0 at 2: step c, n 119
+chain dropIn, on 2 (own 6+7): batter by first (92); 2|0 at 1: step c, n 342; 2|0 at 2: step c, n 84
+chain dropIn, on 12 (own 5+8): batter by first (47); 1|0 at 1: step a, n 44; 1|0 at 2: step c, n 119; 2|1 at 2: step c, n 194
+chain dropIn, on 3 (own 1+4): batter by first (92); 3|0 at 1: step c, n 71; 3|0 at 2: step d, n 87
+chain dropIn, on 13 (own 1+5): batter by first (47); 1|0 at 1: step a, n 44; 1|0 at 2: step c, n 119; 3|1 at 2: step c, n 45
+chain dropIn, on 23 (own 1+3): batter by first (92); 2|0 at 1: step c, n 342; 2|0 at 2: step c, n 84; 3|2 at 2: step d, n 87
+chain dropIn, on 123 (own 0+1): batter by first (47); 1|0 at 1: step a, n 44; 1|0 at 2: step c, n 119; 2|1 at 2: step c, n 194
+states by step: {'1': 22, '2': 14, '3': 44}; plays in them {'1': 2848, '2': 247, '3': 265}
+
+THE TEST: states with 30 plays (B the batter, 1 2 3 the runner from there; >H home)
+fumble - under         n  789  new: worst +0.00 step 1 | old: worst -1.30, 2 of 4 cells past one
+fumble - any outs      n 1032  new: worst -0.00 | old: worst +1.48, 3 of 4 cells past one
+fumble WHOLE           n 1697  new: worst +0.64 | old: worst +1.97, 4 of 13 cells past one
+fumble - two out       n  243  new: worst +0.00 step 1 | old: worst +0.59, 0 of 4 cells past one
+fumble 1 under         n  104  new: worst +0.00 step 1 | old: worst -1.11, 1 of 8 cells past one
+fumble 1 any outs      n  224  new: worst +0.00 | old: worst -1.04, 1 of 8 cells past one
+fumble 1 two out       n  120  new: worst +0.00 step 1 | old: worst +0.88, 0 of 8 cells past one
+fumble 2 under         n   84  new: worst +0.00 step 1 | old: worst -0.46, 0 of 7 cells past one
+fumble 2 any outs      n  143  new: worst +0.00 | old: worst +0.35, 0 of 7 cells past one
+fumble 2 two out       n   59  new: worst +0.00 step 1 | old: worst +0.59, 0 of 7 cells past one
+fumble 12 under        n   44  new: worst +0.00 step 1 | old: worst -1.21, 2 of 11 cells past one
+fumble 12 any outs     n   94  new: worst +0.00 | old: worst +1.71, 2 of 11 cells past one
+fumble 12 two out      n   50  new: worst +0.00 step 1 | old: worst -2.83, 4 of 11 cells past one
+fumble 3 any outs      n   49  new: worst +0.00 | old: worst +0.85, 0 of 6 cells past one
+fumble 13 any outs     n   34  new: worst +0.00 | old: worst +1.57, 3 of 10 cells past one
+fumble 23 under        n   36  new: worst +0.00 step 1 | old: worst +2.64, 2 of 9 cells past one
+fumble 23 any outs     n   50  new: worst -0.93 | old: worst +2.54, 2 of 9 cells past one
+fumble 123 under       n   30  new: worst +0.00 step 1 | old: worst +2.68, 4 of 13 cells past one
+fumble 123 any outs    n   71  new: worst +0.00 | old: worst +2.33, 3 of 13 cells past one
+fumble 123 two out     n   41  new: worst +0.00 step 1 | old: worst +1.86, 2 of 13 cells past one
+wild - under           n  556  new: worst +0.00 step 1 | old: worst -2.79, 2 of 4 cells past one
+wild - any outs        n  731  new: worst +0.00 | old: worst -2.24, 3 of 4 cells past one
+wild WHOLE             n 1113  new: worst -0.79 | old: worst -1.24, 2 of 13 cells past one
+wild - two out         n  175  new: worst +0.00 step 1 | old: worst +1.05, 1 of 4 cells past one
+wild 1 under           n   46  new: worst +0.00 step 1 | old: worst +2.14, 4 of 8 cells past one
+wild 1 any outs        n   98  new: worst +0.00 | old: worst -1.46, 1 of 8 cells past one
+wild 1 two out         n   52  new: worst +0.00 step 1 | old: worst +2.83, 2 of 8 cells past one
+wild 2 under           n   64  new: worst +0.00 step 1 | old: worst -1.46, 4 of 7 cells past one
+wild 2 any outs        n  118  new: worst +0.00 | old: worst -1.50, 3 of 7 cells past one
+wild 2 two out         n   54  new: worst +0.00 step 1 | old: worst +6.45, 3 of 7 cells past one
+wild 12 any outs       n   44  new: worst -0.00 | old: worst -1.75, 2 of 11 cells past one
+wild 3 any outs        n   31  new: worst +0.00 | old: worst +2.40, 2 of 6 cells past one
+wild 23 any outs       n   33  new: worst +0.00 | old: worst -1.31, 5 of 9 cells past one
+wild 123 any outs      n   30  new: worst +0.00 | old: worst -1.70, 2 of 13 cells past one
+catch - under          n   82  new: worst +0.00 step 1 | old: worst -0.56, 0 of 4 cells past one
+catch - any outs       n  112  new: worst +0.00 | old: worst -0.16, 0 of 4 cells past one
+catch WHOLE            n  195  new: worst +0.77 | old: worst +0.75, 0 of 13 cells past one
+catch - two out        n   30  new: worst +0.00 step 1 | old: worst -0.94, 0 of 4 cells past one
+dropOut - under        n   96  new: worst +0.00 step 1 | old: worst +1.73, 2 of 4 cells past one
+dropOut - any outs     n  131  new: worst +0.00 | old: worst +1.88, 2 of 4 cells past one
+dropOut WHOLE          n  216  new: worst +2.13 | old: worst +2.08, 5 of 13 cells past one
+      NEW MISS 2>2 3 for 9 (-1.3)
+      NEW MISS 2>3 30 for 40 (-1.5)
+      NEW MISS 2>H 67 for 51 (+2.1)
+dropOut - two out      n   35  new: worst +0.00 step 1 | old: worst -0.85, 0 of 4 cells past one
+dropIn - under         n   58  new: worst +0.00 step 1 | old: worst +1.24, 2 of 4 cells past one
+dropIn - any outs      n   70  new: worst -0.25 | old: worst -1.11, 2 of 4 cells past one
+dropIn WHOLE           n  139  new: worst +1.83 | old: worst +1.46, 3 of 13 cells past one
+      NEW MISS 2>3 51 for 35 (+1.8)
+      NEW MISS 2>H 41 for 55 (-1.6)
+cells 356; past one error: new 5, old 87
+
+Men on first and second (and third or not), the man on second home, all kinds: n 286  MLB 41.6  new 43.3  old 54.6
+
+TWO YEARS READ ON THE THIRD: log score a play, tables less the chain everywhere (plus: tables better), and the error over plays
+  fumble             -0.0141 (0.0080) n 1697; by year [-0.0071, -0.0345, -0.0023]
+  wild               -0.0042 (0.0088) n 1113; by year [0.0187, -0.0178, -0.0138]
+  catch              +0.0001 (0.0045) n 195; by year [-0.0048, 0.006, 0.0014]
+  dropOut            -0.0109 (0.0085) n 216; by year [0.0062, -0.0213, -0.0166]
+  dropIn             -0.0104 (0.0041) n 139; by year [-0.0127, -0.0187, -0.0018]
+  all                -0.0096 (0.0050) n 3360; by year [0.0017, -0.0252, -0.0068]
+  all, somebody on   -0.0190 (0.0127) n 1284; by year [0.0094, -0.064, -0.0078]

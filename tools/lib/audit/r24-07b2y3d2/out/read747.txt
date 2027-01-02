@@ -1,0 +1,111 @@
+proof, balls in play a game: MLB 51.27; y7 51.19; joined3 51.19; y7n 51.19; joined3n 51.18; y7f 51.19
+
+I. INPUTS READ BACK, of 100: MLB counted | the row on MLB's own bases and outs || y7: the row on ours | got (error), gap in errors, n | y7n | joined3 got
+ fumble: a season MLB 566, y7 512, joined3 527
+   batter past first      7.6 [1697] |   7.7 ||   7.5 |   7.7 (0.6) +0.3, 2050 |   7.1 (0.6) -0.8 |   0.0
+   from 1, two or more   23.4 [423] |  23.4 ||  23.7 |  25.7 (1.7) +1.2, 592 |  20.9 (1.7) -1.5 |   0.0
+   from 2, one or more   88.5 [358] |  87.8 ||  87.7 |  87.5 (1.7) -0.1, 359 |  91.4 (1.6) +1.3 |  91.7
+   from 2, home          31.6 [358] |  31.7 ||  31.8 |  34.5 (2.5) +1.1, 359 |  29.4 (2.5) -1.3 |   0.0
+   from 3, home          93.6 [204] |  92.5 ||  93.0 |  93.2 (2.0) +0.1, 162 |  97.8 (1.6) +1.8 |  99.5
+ wild: a season MLB 371, y7 305, joined3 296
+   batter past first     23.7 [1113] |  23.5 ||  22.7 |  20.7 (1.2) -1.7, 1219 |  22.2 (1.2) -0.4 |  20.7
+   from 1, two or more   52.0 [200] |  49.8 ||  49.3 |  45.1 (3.6) -1.2, 195 |  50.7 (3.4) +0.5 |   0.0
+   from 2, one or more   92.9 [225] |  92.9 ||  92.0 |  91.4 (2.2) -0.3, 152 |  94.2 (2.0) +0.3 | 100.0
+   from 2, home          48.4 [225] |  48.4 ||  47.7 |  49.3 (4.1) +0.4, 152 |  51.9 (4.0) +0.6 |   0.0
+   from 3, home          96.7 [122] |  97.3 ||  97.5 | 100.0 (1.7) +1.5, 84 | 100.0 (1.8) +1.6 | 100.0
+ catch: a season MLB 65, y7 70, joined3 78
+   batter past first     10.3 [195] |  10.2 ||  10.3 |  10.4 (1.8) +0.1, 280 |  10.7 (1.8) +0.3 |  17.5
+   from 1, two or more   23.1 [39] |  23.1 ||  23.1 |  29.6 (5.7) +1.1, 54 |  25.0 (6.1) +0.3 |   0.0
+   from 2, one or more   94.5 [55] |  94.6 ||  95.9 |  95.3 (3.0) -0.2, 43 |  93.2 (2.7) -0.8 | 100.0
+   from 2, home          34.5 [55] |  39.3 ||  37.9 |  32.6 (7.4) -0.7, 43 |  39.0 (6.3) +0.1 |   0.0
+   from 3, home         100.0 [30] |  97.7 ||  97.3 |  96.9 (2.9) -0.1, 32 |  90.6 (2.9) -2.3 | 100.0
+ dropOut: a season MLB 72, y7 90, joined3 87
+   batter past first     68.5 [216] |  70.0 ||  68.6 |  67.1 (2.4) -0.6, 362 |  67.5 (2.6) -0.2 |  24.0
+   from 1, two or more   59.2 [49] |  62.5 ||  62.5 |  61.5 (4.6) -0.2, 109 |  62.4 (4.8) -0.0 |   0.0
+   from 2, one or more   91.5 [47] |  96.6 ||  97.4 |  98.4 (2.0) +0.5, 62 |  98.4 (2.0) +0.5 | 100.0
+   from 2, home          51.1 [47] |  66.6 ||  66.9 |  69.4 (6.0) +0.4, 62 |  61.9 (5.9) -0.8 | 100.0
+   from 3, home         100.0 [22] |  96.9 ||  97.4 |  95.8 (3.2) -0.5, 24 | 100.0 (2.8) +0.7 | 100.0
+ dropIn: a season MLB 46, y7 41, joined3 46
+   batter past first     18.7 [139] |  19.0 ||  19.9 |  18.8 (3.1) -0.4, 165 |  27.3 (3.0) +2.6 |   0.0
+   from 1, two or more   31.9 [47] |  31.9 ||  31.9 |  31.9 (6.8) -0.0, 47 |  24.5 (6.4) -1.2 |   0.0
+   from 2, one or more   90.3 [31] |  91.9 ||  92.7 |  95.0 (4.1) +0.6, 40 |  87.1 (4.5) -1.4 | 100.0
+   from 2, home          54.8 [31] |  40.7 ||  40.8 |  42.5 (7.8) +0.2, 40 |  41.9 (8.8) +0.1 |   0.0
+   from 3, home         100.0 [16] |  96.0 ||  97.2 | 100.0 (4.6) +0.6, 13 |  87.5 (4.6) -1.9 | 100.0
+  cells past two errors: y7 0, y7n 2 of 25: [('catch', 'from 3, home', np.float64(-0.1), np.float64(-2.3)), ('dropIn', 'batter past first', np.float64(-0.4), np.float64(2.6))]
+
+II. NOT INPUTS. What an error costs over the out it lost, runs, MLB's run table for both (error) [by year] | the least an error gives, bases given | a season
+  MLB                              0.833 (0.012) [0.82 0.82 0.86] | 0.688 0.145 (0.004) | 1327 errors, 1105 runs
+  MLB, batter's own                0.707 (0.008) [0.70 0.70 0.72] | 0.571 0.135 (0.005) | 1045 errors, 739 runs
+  MLB, a man ahead                 1.300 (0.018) [1.28 1.28 1.33] | 1.119 0.181 (0.009) | 282 errors, 366 runs
+     runs scored on the error play itself a season 283
+  y7                               0.801 (0.007) [0.79 0.81 0.79 0.81] | 0.675 0.125 (0.004) | 1198 errors, 959 runs
+  y7, batter's own                 0.709 (0.007) [0.70 0.72 0.70 0.72] | 0.588 0.121 (0.004) | 1005 errors, 713 runs
+  y7, a man ahead                  1.278 (0.024) [1.29 1.23 1.25 1.34] | 1.129 0.149 (0.008) | 193 errors, 246 runs
+     runs scored on the error play itself a season 191
+  joined3                          0.764 (0.006) [0.76 0.76 0.77 0.76] | 0.687 0.077 (0.002) | 1253 errors, 958 runs
+  joined3, batter's own            0.651 (0.006) [0.65 0.66 0.66 0.64] | 0.585 0.066 (0.003) | 1020 errors, 664 runs
+  joined3, a man ahead             1.260 (0.014) [1.27 1.24 1.25 1.28] | 1.133 0.128 (0.007) | 233 errors, 294 runs
+     runs scored on the error play itself a season 140
+  y7n                              0.808 (0.009) [0.79 0.79 0.82 0.83] | 0.685 0.124 (0.003) | 1211 errors, 979 runs
+  y7n, batter's own                0.715 (0.010) [0.70 0.70 0.73 0.74] | 0.596 0.120 (0.004) | 1002 errors, 717 runs
+  y7n, a man ahead                 1.254 (0.014) [1.22 1.27 1.26 1.27] | 1.111 0.144 (0.007) | 209 errors, 262 runs
+     runs scored on the error play itself a season 195
+  joined3n                         0.764 (0.006) [0.75 0.78 0.77 0.77] | 0.685 0.079 (0.003) | 1221 errors, 933 runs
+  joined3n, batter's own           0.660 (0.006) [0.65 0.68 0.66 0.66] | 0.592 0.069 (0.003) | 1005 errors, 664 runs
+  joined3n, a man ahead            1.251 (0.014) [1.21 1.25 1.28 1.27] | 1.124 0.127 (0.007) | 215 errors, 269 runs
+     runs scored on the error play itself a season 138
+  y7f                              0.786 (0.007) [0.79 0.78 0.80 0.78] | 0.685 0.101 (0.003) | 1203 errors, 946 runs
+  y7f, batter's own                0.676 (0.006) [0.68 0.68 0.66 0.68] | 0.584 0.092 (0.003) | 986 errors, 667 runs
+  y7f, a man ahead                 1.285 (0.014) [1.29 1.29 1.31 1.25] | 1.147 0.139 (0.007) | 217 errors, 279 runs
+     runs scored on the error play itself a season 165
+  by kind, fumble   MLB 0.729 | y7 0.723 | joined3 0.661
+  by kind, wild     MLB 0.742 | y7 0.660 | joined3 0.607
+  by kind, catch    MLB 0.733 | y7 0.656 | joined3 0.691
+  by kind, feed     MLB 1.288 | y7 1.287 | joined3 1.280
+  by kind, dropOut  MLB 0.890 | y7 0.873 | joined3 0.777
+  by kind, dropIn   MLB 0.844 | y7 0.784 | joined3 0.617
+   the gap of y7 to MLB -0.032 (0.011)
+   the gap of joined3 to MLB -0.068 (0.010)
+   the gap of y7n to MLB -0.024 (0.011)
+   the gap of joined3n to MLB -0.068 (0.010)
+   the gap of y7f to MLB -0.047 (0.010)
+
+Men on first and second (third or not), the man on second home, of 100, the five kinds; and the man from first two or more
+   MLB      41.6 (2.9) | 32.2, n 286
+   y7       41.4 (2.9) | 32.5, n 292
+   joined3  10.4 (1.7) | 0.0, n 317
+   y7n      42.1 (2.8) | 29.7, n 316
+   joined3n 9.2 (1.6) | 0.0, n 315
+   y7f      23.6 (2.5) | 18.2, n 296
+
+III. THE STEAL. MLB: 3,302 plays with a steal made a season, 159 errors on them (166 with the caught), 141 the catcher's
+  y7       steals made 2851 a season (second 2458, third 393); with a throw 98.5 of 100; errors 130 a season [95, 135, 144, 148], of 100 steals 4.57, of 100 throws 4.64 (lever 4.84); by who {'C': 119.4, 'SS': 4.0, 'P': 2.7, '2B': 2.5, '3B': 1.7}
+       errors of 100 throws, second with third empty, with third taken, third: 4.82 (0.24) 402 of 8343, 3.48 (0.51) 46 of 1323, 4.71 (0.55) 74 of 1572; the run from third on it 11 a season
+       second, nobody on third: extra bases 0 1 2 [0, 400, 2]; a man on third [21, 22, 3] (of 1343 such steals); third [0, 74, 0]; from first to third or home on it 107 a season (MLB 127); runs on it 31
+  joined3  steals made 2910 a season (second 2500, third 409); with a throw 98.4 of 100; errors 50 a season [44, 61, 47, 48], of 100 steals 1.72, of 100 throws 1.75 (lever 4.84); by who {'C': 50.0}
+       errors of 100 throws, second with third empty, with third taken, third: 1.85 (0.15) 158 of 8530, 1.64 (0.36) 21 of 1284, 1.28 (0.28) 21 of 1638; the run from third on it 5 a season
+       second, nobody on third: extra bases 0 1 2 [0, 158, 0]; a man on third [0, 21, 0] (of 1324 such steals); third [0, 21, 0]; from first to third or home on it 45 a season (MLB 127); runs on it 10
+  y7n      steals made 2895 a season (second 2479, third 416); with a throw 98.5 of 100; errors 130 a season [121, 128, 139, 134], of 100 steals 4.51, of 100 throws 4.57 (lever 4.84); by who {'C': 117.2, 'P': 4.5, 'SS': 3.5, '2B': 3.5, '3B': 1.7}
+       errors of 100 throws, second with third empty, with third taken, third: 4.82 (0.24) 405 of 8394, 3.33 (0.50) 45 of 1353, 4.33 (0.51) 72 of 1664; the run from third on it 11 a season
+       second, nobody on third: extra bases 0 1 2 [0, 401, 4]; a man on third [17, 28, 0] (of 1385 such steals); third [0, 72, 0]; from first to third or home on it 108 a season (MLB 127); runs on it 30
+  joined3n steals made 2946 a season (second 2507, third 439); with a throw 98.3 of 100; errors 45 a season [47, 43, 43, 48], of 100 steals 1.54, of 100 throws 1.56 (lever 4.84); by who {'C': 45.2}
+       errors of 100 throws, second with third empty, with third taken, third: 1.45 (0.13) 122 of 8421, 1.84 (0.36) 26 of 1415, 1.88 (0.33) 33 of 1757; the run from third on it 6 a season
+       second, nobody on third: extra bases 0 1 2 [0, 122, 0]; a man on third [0, 26, 0] (of 1437 such steals); third [0, 33, 0]; from first to third or home on it 37 a season (MLB 127); runs on it 15
+  y7f      steals made 2937 a season (second 2498, third 439); with a throw 98.8 of 100; errors 128 a season [115, 151, 122, 124], of 100 steals 4.36, of 100 throws 4.41 (lever 4.84); by who {'C': 117.2, 'SS': 3.2, '3B': 2.7, 'P': 2.5, '2B': 2.2}
+       errors of 100 throws, second with third empty, with third taken, third: 4.74 (0.24) 403 of 8505, 3.19 (0.49) 43 of 1346, 3.76 (0.46) 66 of 1755; the run from third on it 11 a season
+       second, nobody on third: extra bases 0 1 2 [0, 390, 13]; a man on third [13, 29, 1] (of 1358 such steals); third [0, 66, 0]; from first to third or home on it 108 a season (MLB 127); runs on it 31
+
+IV. RUNS, HITS a team-game, the earned share (the game's count's error and the four seasons')
+  y7 less joined3: runs +0.012 (0.031; seasons 0.034) at 4.345; hits +0.013 (0.034); earned share 0.9211 against 0.9270
+  y7f less joined3: runs -0.004 (0.031; seasons 0.028) at 4.329; hits -0.007 (0.033); earned share 0.9228 against 0.9270
+  y7n less joined3n: runs -0.009 (0.031; seasons 0.007) at 4.334; hits -0.008 (0.034); earned share 0.9190 against 0.9262
+  joined3 less joined3n: runs -0.010 (0.031; seasons 0.022) at 4.333; hits -0.000 (0.033); earned share 0.9270 against 0.9262
+  y7 less y7n: runs +0.011 (0.031; seasons 0.026) at 4.345; hits +0.020 (0.034); earned share 0.9211 against 0.9190
+  both pairs together: runs +0.002 (0.022), hits +0.003
+
+V. THE GUARD: at every error draw in regular games, a season: the chances summed | drawn, by kind
+  y7       whole 1194.6 [1204 1182 1206 1186] | 1195 ;  fumble 518.6|513  wild 297.1|304  catch 71.8|70  feed 183.7|179  dropOut 83.0|90  dropIn 40.4|38
+  joined3  whole 1226.7 [1229 1232 1221 1226] | 1252 ;  fumble 521.0|528  wild 296.2|295  catch 70.9|78  feed 214.9|218  dropOut 83.5|87  dropIn 40.3|45
+  y7n      whole 1207.0 [1208 1207 1242 1171] | 1209 ;  fumble 520.3|517  wild 297.9|301  catch 70.9|73  feed 194.4|198  dropOut 83.7|79  dropIn 39.9|41
+  joined3n whole 1213.3 [1241 1205 1222 1185] | 1220 ;  fumble 519.7|528  wild 296.6|289  catch 71.5|76  feed 201.4|202  dropOut 83.9|82  dropIn 40.2|43
+  y7f      whole 1219.4 [1208 1212 1251 1207] | 1202 ;  fumble 520.4|511  wild 297.0|295  catch 71.3|67  feed 206.6|204  dropOut 83.8|83  dropIn 40.3|41

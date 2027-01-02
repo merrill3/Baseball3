@@ -45413,3 +45413,63 @@ MLB's plays under 10 degrees on my count, 127 a season: **first baseman's own fo
 **Chosen after rows were seen** (`after.py`): the raw hard share by side and band; our kindest place with the draw in; and MLB's 43,672 fouls with a depth but no speed put into the ridge as soft ones, the harshest case: inside 12 deeper 17.0 (1.0), 6 farther 10.2 (1.5), best depths 39.4, 33.2, 26.6, so nothing above turns on them.
 **Limits.** Savant gives no place along the bat, so part 3 has no MLB column. Depth is as tracked, its error not taken out: that flattens MLB's ridge, not ours. Batters aren't held in the ridge, only speeds. Ours has four seasons, so its errors are themselves rough. 737c worked the tip out on a scatter of 5.9 inches; that is the draw alone.
 **Claude's defaults:** the curve smoothed once before its best is found; 12 to 48 inches only; all launches together and the turn not held (it holds a foul's launch); glanced balls with losses paid; the spread split by covariance; the copy made without 726's recorder patch, which today's `ball.js` refuses in one place (737's recorder doesn't use it; the checksums match).
+### 747. Step 7b2y3d2: where men end after an error, the rows' form mended (a revision, off; no verdict). **On MLB's own plays all 40 states with 30 plays now give back MLB's ends; two kinds' wholes don't (the man on second after a drop). In our seasons the man on second scores 41.4 times in 100 with men on first and second, for MLB's 41.6 (the old form, on MLB's plays, 54.6). An error costs .801 runs over the out for MLB's .833 (`joined3` .764): the old .811 was partly the double push. 191 runs a season score on the error play for MLB's 283. The steal throw gets away 130 times a season for MLB's 159. Runs a team-game +.012 (.031)** (Jan 2, 2027; `claude/r24-07b2y3d2`; seasons 631 to 634, spent; `tools/lib/audit/r24-07b2y3d2/`, `plan.md` pushed first)
+**Proof.** Before and after `js/`, unchanged: off `7aa3cff8`, `joined3` `98465d0a` (seed 8 `2a331326`), `joined3n` `f953c0ae`. New: `y7` `d26b6dbc`, `896e2374`; `y7n` `9152bcf6`, `f35cdcfa`; `y7f` `6ca0ebe0`. All "all checks passed". The recorder copies give the same checksums. `node tools/test.js`: all 449 pass (448 before; this file went from four tests to five), run with `--jobs=3` and not 4, because other work was running; the boot check and the season test pass. 744's MLB counts came back byte for byte. Balls in play a game: MLB 51.27, every arm 51.18 or 51.19.
+
+**1. The form**
+- `ERR.bases[kind][under two out, two out][who is on]` is a list of **whole endings as MLB had them**, each with its share: where the batter and every runner ended. One draw picks one. The push is inside the ending, so `js/` pushes nobody, no forced runner can hold, and nobody passes. Why: it is the simplest form that can't count a push twice. 3,360 plays, none with its order broken; 425 endings, at most 8 in a state.
+- **Thin states, in the plan's order:** 30 plays, its own endings (22 states, 2,848 plays); else the same men on with the outs together (14 states, 247 plays); else a chain from behind, each player's end given where the player behind ended, from 30 plays or more (44 states, 265 plays). No word rests on fewer than 30. Forced and free runners are never mixed. The old form isn't read any more: `y6`, `y6n`, `y6f` don't play on this `js/`.
+
+**2. THE TEST.** 40 states (some are another's outs together) and five wholes, 356 cells. Cells past one error: **new 5, old 87.** Worst state, new: -.93 (fumble, men on second and third, outs together). Beside it the old form, by state: plays, the worst cell in errors, how many cells past one.
+
+| Kind | Old form: who is on, outs (all, under two, two), plays: worst, cells past one |
+|---|---|
+| fumble | nobody <2 789: -1.30, 2; nobody all 1032: +1.48, 3; nobody 2 243: +0.59, 0; 1st <2 104: -1.11, 1; 1st all 224: -1.04, 1; 1st 2 120: +0.88, 0; 2nd <2 84: -0.46, 0; 2nd all 143: +0.35, 0; 2nd 2 59: +0.59, 0; 1st+2nd <2 44: -1.21, 2; 1st+2nd all 94: +1.71, 2; 1st+2nd 2 50: -2.83, 4; 3rd all 49: +0.85, 0; 1st+3rd all 34: +1.57, 3; 2nd+3rd <2 36: +2.64, 2; 2nd+3rd all 50: +2.54, 2; full <2 30: +2.68, 4; full all 71: +2.33, 3; full 2 41: +1.86, 2 |
+| wild | nobody <2 556: -2.79, 2; nobody all 731: -2.24, 3; nobody 2 175: +1.05, 1; 1st <2 46: +2.14, 4; 1st all 98: -1.46, 1; 1st 2 52: +2.83, 2; 2nd <2 64: -1.46, 4; 2nd all 118: -1.50, 3; 2nd 2 54: +6.45, 3; 1st+2nd all 44: -1.75, 2; 3rd all 31: +2.40, 2; 2nd+3rd all 33: -1.31, 5; full all 30: -1.70, 2 |
+| catch | nobody <2 82: -0.56, 0; nobody all 112: -0.16, 0; nobody 2 30: -0.94, 0 |
+| dropOut | nobody <2 96: +1.73, 2; nobody all 131: +1.88, 2; nobody 2 35: -0.85, 0 |
+| dropIn | nobody <2 58: +1.24, 2; nobody all 70: -1.11, 2 |
+
+- **The states pass by construction:** a state with 30 plays plays its own counts. So the wholes say more: Worst cell of each whole in errors, new (old): fumble +.6 (+2.0), wild -.8 (-1.2), catch +.8 (+.8), outfield drop **+2.1** (+2.1), infield drop **+1.8** (+1.5).
+- 🚩 **The two that miss, both the man on second:** after an outfielder's drop home 67 of 100 for MLB's 51 (47 runners); after an infielder's 41 for 55 (31 runners). No state there has 30 plays, so the word comes from all five kinds. I changed nothing after seeing it.
+- 🚩 **Two years read on the third:** the tables predict a play slightly worse than the chain used everywhere would, -.0096 a play in log score (.0050). So some of each state's table is that state's luck. The brief's pass rule asks for the state's own count, and the chain would miss it in some states by chance alone. The architect may want the chain.
+
+**3. The steal**
+- Errors of 100 made steals: second with third empty **4.84** (332 of 6,857), with third taken **3.36** (54 of 1,607), third **4.46** (56 of 1,255).
+- **Pickoff breaks are out of both counts:** Retrosheet's pitch string ends on a pitcher's throw to a base. None is missing. 121 steals in three years, 16 errors, 10 of them the first baseman's; none is charged to the first baseman after. `who`: on second the catcher 94.0 of 100, short 2.3, second 2.1, pitcher 1.3, third .3; on third the catcher 87.5, third and pitcher 5.4 each, short 1.8. The 14 errors on steals of home and 3 on which nobody moved stay out. **The wrong words** ("no runner out on the play", wrong for 2 errors) stand in 744's `arm744.py`, outside the files I may change; `steal747.py` and `tune.js` don't repeat them.
+
+**4. Tests and mends.** Five tests. Of the reviewers' 16 mutations that passed (one of their list is the unchanged code), **13 are now caught and one can't be written any more** ("forced always false"). Caught: the two drops swapped; the missed catch reading another row or none; the fumble's live site reading another row or none; an extra draw with the lever off; the box line and the errors list always the catcher's; the runner never staying; the winning run from third; all three faults of the text. Eleven more, new or reworded for the new code, are caught too. **Two are not:** the old rule's own .25 and .35 (levers off); only the checksums hold those. `tweak.js` refuses an unknown kind. `gamecheck.js`: one new line refuses a position outside C, P, 2B, 3B, SS (MLB has no outfielder and, pickoff breaks out, no first baseman); one line changed, its message names the fielder's position. Nothing was loosened.
+
+**5. Our seasons.** Inputs: none of 25 cells past two errors on `y7`, two on `y7n`.
+
+| Not inputs | MLB | `y7` | `y7n` | `y7f` (no fumble) | `joined3` | 744's `y6` |
+|---|---|---|---|---|---|---|
+| Cost over the out | .833 (.012) | .801 (.007) | .808 (.009) | .786 (.007) | .764 (.006) | .811 |
+| the batter's own out | .707 (.008) | .709 (.007) | .715 (.010) | .676 (.006) | .651 (.006) | .715 |
+| a man ahead | 1.300 (.018) | 1.278 (.024) | 1.254 (.014) | 1.285 (.014) | 1.260 (.014) | 1.267 |
+| Bases given | .145 (.004) | .125 (.004) | .124 (.003) | .101 (.003) | .077 (.002) | .131 |
+| Runs on the play a season | 283 | 191 | 195 | 165 | 140 | 206 |
+| First and second, the man on second home, of 100 | 41.6 (2.9) | 41.4 (2.9) | 42.1 (2.8) | 23.6 (2.5) | 10.4 (1.7) | not read |
+| Steal errors a season | 159 | 130 [95 135 144 148] | 130 | 128 | 50 | 124 |
+| of 100 throws: second, third empty | 4.84 | 4.82 (.24) | 4.82 | 4.74 | 1.85 | one chance |
+| second, third taken | 3.36 | 3.48 (.51) | 3.33 | 3.19 | 1.64 | one chance |
+| The run from third on it a season | 18 | 11 | 11 | 11 | 5 | 16 |
+
+- **Runs:** `y7` less `joined3` +.012 (.031; by seasons .034), the null pair's arms -.009, both together +.002 (.022). Hits +.013 (.034). Earned share .9211 for .9270. **By kind, cost:** fumble .723 for .729, wild .660 for .742, catch .656 for .733, outfield drop .873 for .890, infield drop .784 for .844, feed 1.287 for 1.288. The ends match MLB's given the men on, so I read what is left of the wild throw and the catch as who is on when ours happen; I didn't measure it.
+
+**6. The guard: errors by kind a season, the chances' sum | drawn**
+
+| | Whole | Fumble | Wild | Catch | Feed | Outfield drop | Infield drop |
+|---|---|---|---|---|---|---|---|
+| `y7` | **1,211.6** / 1,195 | 519 / 513 | 297 / 304 | 72 / 70 | 200 / 179 | 83 / 90 | 40 / 38 |
+| `joined3` | **1,211.3** / 1,252 | 521 / 528 | 296 / 295 | 71 / 78 | 199 / 218 | 84 / 87 | 40 / 45 |
+
+- The other arms: `y7n` 1,213.1 / 1,209, `joined3n` 1,212.9 / 1,220, `y7f` 1,214.9 / 1,202. All five within 3.6; `y7` and `joined3` within .3.
+- 🚩 **The mark must stand before every draw.** At the error draw alone `y7` read 1,194.6 and `joined3` 1,226.7, because the failed feed is first drawn as "nothing came of it at the bag". Marked before that draw they agree to .3. I added that mark after seeing the gap, and replayed the same 20 seasons (the same games).
+- **The 75** (errors alike, own throws): `y7` 4 past two errors, 2 past three, all away from MLB: failed feeds by the four -3.4, short's out at second +3.3, third's +2.5, double plays by short +2.5; the null pair 1. **That is the same luck:** `y7`'s feeds failed less often at level chances. Against `joined3n` it has 3, none past three; `y7f` has 1 against `joined3` and 2 against `joined3n`. **The 30:** 3 past two (pitcher spread -2.2, feet to go +2.3, caught at +6 ft +2.7), the null pair 0, against `joined3n` 0.
+- **What cancels:** after drops, outfield too far against infield too short, from second; errors dearer than `joined3`'s against too few (1,198 for 1,327); steal errors short mostly because fewer are stolen (2,851 for 3,302).
+
+**7. What a judged play should test:** the man on second home with men on first and second; the cost, whole and for the batter's own out; runs on the play; steal errors per throw by third taken; the guard, marked before every draw, within 3 a season. Not the 75 against one `joined3` alone: read both null arms.
+**Told and got.** *The architect's, 5 of 5:* (1) every state passes, yes (two wholes miss); (2) 41.4, yes; (3) .801, yes, by a hair; (4) 191, yes; (5) within 3, yes, .3, by the earlier mark (32 by the mark at the error draw). *Mine, 4 of 7:* states and wholes all pass, **no**; the third year reads worse in the small kinds, yes (the catch level); 38 to 46, yes; pickoff breaks 2 to 8 of 100 steals, **no**, 1.3; cost below .811, yes; runs within .03, yes; the 75 no more than the null pair plus two, **no**, 4 for 1.
+**Claude's defaults:** the joint table; 30 plays as the line at every step; the error of a count of none or all taken from (count + 1)/(n + 2); steals of third keep their own chance; the pickoff break read from the last mark of the pitch string; five tests, with a game picked because it ends on such a run. **After rows were seen:** only the feed's earlier mark. **Fault in the work:** my season queue waited on its own name for a while and was restarted; nothing was read from it.
+*The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".*

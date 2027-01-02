@@ -1,0 +1,13 @@
+strings missing 0.0000; steals of home 62 with 14 errors, left out
+pickoff breaks
+  second, third empty                steals   100 (33 a season), errors somebody moved on  15: 0.15000 (0.03571; by year [0.143, 0.152, 0.16])  by {'1B': 10, 'P': 4, 'SS': 1}
+  second, third taken                steals    10 (3 a season), errors somebody moved on   0: 0.00000 (0.00000; by year [nan, nan, nan])  by {}
+  third                              steals    11 (4 a season), errors somebody moved on   1: 0.09091 (0.08668; by year [nan, nan, 0.25])  by {'P': 1}
+the rest
+  second, third empty                steals  6857 (2286 a season), errors somebody moved on 332: 0.04842 (0.00259; by year [0.049, 0.042, 0.055])  by {'C': 316, 'SS': 9, '2B': 4, 'P': 3}
+  second, third taken                steals  1607 (536 a season), errors somebody moved on  54: 0.03360 (0.00450; by year [0.025, 0.042, 0.035])  by {'C': 47, '2B': 4, 'P': 2, '3B': 1}
+  third                              steals  1255 (418 a season), errors somebody moved on  56: 0.04462 (0.00583; by year [0.041, 0.044, 0.05])  by {'C': 49, '3B': 3, 'P': 3, 'SS': 1}
+errors nobody moved on, the rest: 3; runner out on the play after the steal, the rest: 12 of them errors used 2
+alone n 332, third taken n 54 (scored 54), steals of third n 56 (scored 56)
+{"p": [0.04842, 0.0336, 0.04462], "alone": [0.9849, 0.0151], "third": [0.3462, 0.6346, 0.0192], "who": [{"C": 0.9404, "SS": 0.0233, "2B": 0.0207, "P": 0.013, "3B": 0.0026}, {"C": 0.875, "3B": 0.0536, "P": 0.0536, "SS": 0.0179}]}
+a season: the chance times MLB's own steals, pickoff breaks out: 147 errors, the run from third on 18 of them

@@ -198,7 +198,8 @@ function check(g, B3) {
         if (e.p !== pitcher[ft]) bad('sbe charged to ' + e.p + ', but ' + pitcher[ft] + ' is pitching');
         // Step 7b2y3d (ERR.steal: the event has n and pos): MLB also charges the fielder covering or the pitcher, the runner may take two bases, or stay while a runner on third scores.
         const own = e.n !== undefined;
-        if (own ? e.c !== (e.pos === 'P' ? pitcher[ft] : g.teams[ft].byPos[e.pos]) : e.c !== g.teams[ft].byPos.C) bad('a steal throw error charged to ' + e.c + ', not the catcher');
+        if (own && ['C', 'P', '2B', '3B', 'SS'].indexOf(e.pos) < 0) bad('a steal throw error charged to position ' + e.pos + ', which MLB never charges'); // step 7b2y3d2: MLB's counts, pickoff breaks out
+        if (own ? e.c !== (e.pos === 'P' ? pitcher[ft] : g.teams[ft].byPos[e.pos]) : e.c !== g.teams[ft].byPos.C) bad('a steal throw error charged to ' + e.c + ', not ' + (own ? 'the fielder at ' + e.pos : 'the catcher'));
         if (!Array.isArray(e.bs) || e.bs.join() !== bases.join()) bad('sbe: bases ' + JSON.stringify(e.bs) + ', the log has ' + JSON.stringify(bases));
         const at = bases.indexOf(e.r), want = bases.slice(), home = [];
         if (at < 0) bad('a steal throw error on a runner not on base');

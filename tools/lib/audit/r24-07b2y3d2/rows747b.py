@@ -1,0 +1,3 @@
+# 7b2y3d2 (747): 741's rows741.py (the 75 with errors alike and the throw rows by own throws, and the 30), y7 against joined3 with the null pair joined3, joined3n. Its lines say "joined" and "joinedn" for those two.   SEEDS="631 632 633 634" X=y7 D=/root/w/r727 python3 -W ignore rows747b.py gb|st   (after read747.py; run one at a time)
+import os; HH=os.path.dirname(os.path.abspath(__file__)); f=HH+'/../r24-07b2y3c3/rows741.py'; t=open(f).read(); a="t=open(f0).read();"; assert t.count(a)==1
+t=t.replace("'joined2n'","'joined3n'").replace("'joined2'","'joined3'").replace(a,a+" t=t.replace('joined2n','joined3n').replace(\"'joined2'\",\"'joined3'\");"); __file__=f; exec(compile(t,f,'exec'))

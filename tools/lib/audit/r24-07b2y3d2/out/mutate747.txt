@@ -1,0 +1,31 @@
+base (no change)                                           not caught
+drop rows swapped (outfield reads dropIn)                  CAUGHT
+wild throw reads the fumble row                            CAUGHT
+missed catch reads the wild row                            CAUGHT
+missed catch ignores the lever                             CAUGHT
+fumble (998) ignores the lever                             CAUGHT
+the misplay error (1220) ignores the lever                 CAUGHT
+the misplay error (1220) reads the wild row                CAUGHT
+infield drop ignores the lever                             CAUGHT
+null: batter to second 0.30 not 0.25 (errorPlay)           not caught
+null: outfield drop, batter 0.5 not 0.35                   not caught
+null: lever off draws one more number in errorPlay         CAUGHT
+steal: box always charges the catcher line                 CAUGHT
+steal: box errors list always the catcher                  CAUGHT
+steal: runner never stays (third: n at least 1)            CAUGHT
+steal: runner on third does not score                      CAUGHT
+steal: walk-off run does not stop the runner               CAUGHT
+steal: text says third when the runner scores              CAUGHT
+steal: text names the wrong base (one short)               CAUGHT
+steal: text leaves out the runner from third               CAUGHT
+two out never seen                                         CAUGHT
+who is on: first ignored                                   CAUGHT
+who is on: first and second swapped                        CAUGHT
+always the first ending                                    CAUGHT
+ends off by one place                                      CAUGHT
+infield and outfield drop swapped with the misplay left    CAUGHT
+steal: always the catcher                                  CAUGHT
+steal: lever p ignored (uses stealThrow)                   CAUGHT
+steal: third taken not seen in the chance                  CAUGHT
+steal: of third reads second's chance                      CAUGHT
+steal: who by the base swapped                             CAUGHT

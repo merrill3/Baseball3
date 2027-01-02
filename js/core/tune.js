@@ -1320,13 +1320,13 @@
     //     over MLB's own fair chances in each run group is 1, so out stays MLB's rate there (tools/lib/audit/r24-07b2y3c2/two740.py).
     catch: null,
     drop: null,
-    // Step 7b2y3d (state.md 744), two levers, null is off. Every number is MLB's 2024 to 2026 (tools/lib/audit/r24-07b2y3d/plan.md, out/arm744.txt); the chance of an error isn't touched.
+    // Steps 7b2y3d and 7b2y3d2 (state.md 747), two levers, null is off. Every number is MLB's 2024 to 2026 (tools/lib/audit/r24-07b2y3d2/plan.md, out/); the chance of an error that loses an out isn't touched.
     //   bases { fumble, wild, catch, dropOut, dropIn }: where everyone ends after an error that lost an out, by kind (dropOut, dropIn: an outfielder's drop, anyone else's).
-    //     A kind left out plays as with null. The failed feed to second isn't here: BALL.two.err has its bases. Each { bat, run }: bat, the batter's share at [first, second, third, home];
-    //     run [from first, from second, from third], each [the batter stayed at first, the batter went past], each the shares taking [0, 1, 2, 3 bases], or four of those lists:
-    //     [free and under two out, free and two out, forced and under two out, forced and two out].
-    //   steal { p, alone, third, who }: in place of stealThrow. p: the chance a made steal's throw gets away. The runner thrown at takes, on a steal of second, alone [1, 2 bases],
-    //     or with a runner on third, who scores, third [0, 1, 2]; on a steal of third, home. who { pos: share }: who is charged.
+    //     A kind left out plays as with null. The failed feed to second isn't here: BALL.two.err has its bases. Each [under two out, two out], each by who is on (1 first + 2 second
+    //     + 4 third, 0 to 7), each a list of whole endings [share, batter, from first, from second, from third] (1 to 4, 4 home; null nobody there).
+    //   steal { p, alone, third, who }: in place of stealThrow. p: the chance a made steal's throw gets away, [second with third empty, second with third taken, third], pickoff
+    //     breaks out. The runner thrown at takes, on a steal of second, alone [1, 2 bases], or with a runner on third, who scores, third [0, 1, 2]; on a steal of third, home.
+    //     who [second, third], each { pos: share }: who is charged. Errors on steals of home aren't here (MLB had 14 in three years), nor those on which nobody moved up.
     bases: null,
     steal: null,
     // R2.3r6 (state.md 337): catcher's interference, a chance per plate appearance at the batter's first swing (fitted on
