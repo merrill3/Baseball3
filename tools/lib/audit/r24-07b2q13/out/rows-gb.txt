@@ -1,0 +1,13 @@
+the ground ball's 75 rows (631, 632, 633, 634)
+PROOF, balls in play a game, no fouls (/root/w/s31): MLB 51.28 | plan759 51.23 (9722 games) | joined4 51.14 (9726 games) | joined4n 51.21 (9723 games)
+  the five words, as read and alike: plan759 0.28/0.23 1.09/0.90 0.84/0.42 1.04/0.73 1.56/0.64; joined4 0.36/0.30 1.11/0.91 0.83/0.39 0.99/0.72 1.49/0.60; joined4n 0.37/0.29 1.08/0.89 0.89/0.43 0.98/0.67 1.69/0.67
+  as read, plan759 against joined: 3 of 75 rows past two errors, 0 past three; root mean square 0.90
+  plan759 against joined at two decimals (733's way): 1 of 75 rows past two errors, 0 past three; root mean square 0.89
+  plan759 against joined: 3 of 75 rows past two errors, 0 past three; root mean square 0.90
+     A infield hits, sprint 28 to 99              MLB 7.84 | 7.89 against 8.19 | -2.0 errors, toward
+     E pitcher, double plays                      MLB 26.05 | 26.09 against 29.89 | -2.4 errors, toward
+     F throw, short                               MLB 0.99 | 0.85 against 0.98 | -2.1 errors, away
+  the null pair, joined against joinedn: 0 of 75 rows past two errors, 0 past three; root mean square 0.72
+  plan759 against joinedn: 2 of 75 rows past two errors, 0 past three; root mean square 0.86
+     E pitcher, double plays                      MLB 26.05 | 26.09 against 29.46 | -2.1 errors, toward
+     F throw, first                               MLB 0.31 | 0.81 against 0.65 | +2.0 errors, away

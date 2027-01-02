@@ -46425,3 +46425,125 @@ The information used here was obtained free of charge from and is copyrighted by
   3. **The rows, re-cut before it is played:** MLB's side without the 9 outs that followed a throw elsewhere; each row marked *free* or *delivered*; "two elsewhere" is delivered once (a) is in, so the free rows there become: two turned of 100 throws to second (58, 62), two elsewhere by exit speed class, and the first throw's base by exit speed class. The reach rule counts free rows; delivered rows must come back within two errors.
   4. **If it reaches: the sheet, and the judged play's pass rule from MLB's years against each other, before any build.** If it doesn't: a measuring pass, no third candidate without a ruling.
   5. The infield's own "second too often" (first only; first and second) is untouched and stays recorded.
+
+### 759. Step 7b2q13: home on a ground ball, sheet 1b (the second candidate, on a scratch copy). **The free rows do NOT reach, so there is no sheet: 10 of 32 are past two errors (the rule allows 2) and 4 are past three. With the bases full and the ball hit 75 mph or harder, our fielders now throw to first too often: 30, 29 and 29 of 100 (75 to 105 mph) for MLB's 17, 15 and 14, +4.0, +3.2 and +5.6 errors. Two elsewhere with one out on soft balls is the fourth, -3.0. Out at home by the runner's speed (21, 18, 19 for 21, 19, 20) and home first by exit speed do reach** (Jan 2, 2027; `claude/r24-07b2q13`; seasons 631 to 634; nothing in `js/`; NO VERDICT; `tools/lib/audit/r24-07b2q13/`, `plan.md` pushed before any candidate season)
+
+**Proof.** Repository: off `7aa3cff8`; `joined4` `3465cbbb`, `5ace56cc`; `joined4n` `8dd628a9`, `5d2acdbb`. 756's candidate remade: `2be7de05`, `6d459895`. My copy with the lever null: `7aa3cff8`, `3465cbbb`, `5ace56cc`, `8dd628a9` (`joined4n`'s seed 8 wasn't run on it). Lever on: `68661f54`, `2521e092`, "all checks passed". 756's MLB fit came back byte for byte.
+
+🚩 **Decided after the paper rows, before any candidate season (I stopped and asked; the architect ruled A).** The brief's mends taken literally gave, on paper, 78 outs at home a season for 104.5. Two changes:
+- **The corners come in by MLB's own share** by state, score and inning, not with the middle.
+- **Clean balls go home by `(H - L h) / (1 - L)`:** H is MLB's share, L the share of plays with lost time, h the race's home share on those (L and h from the two base arms, by who and outs; in `plan.md`). No cell hit a limit. If the engine's lost-time share moves, this must be derived again.
+
+**1. The inputs, MLB alone** (of 100; 2024, 2025, 2026 in square brackets; every cell in `out/inputs.txt` and `out/fit.txt`)
+
+| | In, none out | In, one out | Half way, 118 to under 135 ft, none; one | Third baseman in, none; one | First baseman in, none; one |
+|---|---|---|---|---|---|
+| Third alone | 61 [58 71 56] | 69 [68 69 70] | 17; 10 | 51; 66 | 65; 66 |
+| Second and third | 35 [35 35 34] | 46 [44 43 51] | 13; 8 | 35; 60 | 43; 61 |
+| First and third | 14 [11 8 23] | 4 [2 5 4] | 9; 12 | 29; 27 | holds the bag |
+| Loaded | 21 [19 19 23] | 12 [7 11 17] | 9; 8 | 37; 28 | 45; 34 |
+
+| Not home, loaded: second, first (hits in it), third | None out | One out |
+|---|---|---|
+| Pitcher and catcher | 36, 64, 0 (16 plays, pooled) | 20, 80, 0 [10; 34; 12 to second] |
+| First | 41, 59, 0 [26; 55; 49] | 44, 56, 0 [44; 52; 39] |
+| Second | 76, 24, 0 [78; 76; 74] | 75, 25, 0 [77; 67; 80] |
+| Third | 50, 22, 27 [56; 54; 44] | 63, 17, 20 [62; 65; 62] |
+| Short | 82, 15, 4 [86; 82; 77] | 86, 14, 0 [87; 80; 89] |
+
+- **By depth, MLB shows too little:** only "back" has 30 plays. In and half way took the man's share of all classes, which is a pooling, not a finding.
+- **The holding first baseman:** 85.2 ft, 41.9 degrees; 86.5, 41.6. **The runner is out on .901 of thrown balls;** a carry to the plate always gets the runner (taking carries out of the .903 is mine).
+
+**2. The free rows** (errors in round brackets, each season in square ones). *A sound build passes this rule 78.5 times in 100.* `joined4` has 10 past two and 5 past three.
+
+| | MLB | `joined4` | Candidate | Gap in errors |
+|---|---|---|---|---|
+| out at home, slow runner | 20.6 (1.8) | 19.9 | 21.0 (1.6) [18 20 23 22] | +0.2 |
+| out at home, middle | 19.2 (2.3) | 14.5 | 17.6 (2.0) [19 13 22 20] | -0.5 |
+| out at home, fast | 19.7 (1.8) | 10.1 | 19.2 (2.0) [13 21 18 22] | -0.2 |
+| home first (named), one out, under 75 | 25.9 (2.6) | 12.4 | 28.0 (2.4) [28 27 28 29] | +0.6 |
+| home first (named), one out, 75 to 85 | 15.9 (2.7) | 15.0 | 11.4 (2.0) [4 8 20 14] | -1.3 |
+| home first (named), one out, 85 to 95 | 17.6 (2.5) | 17.9 | 13.5 (1.9) [11 11 18 14] | -1.3 |
+| home first (named), one out, 95 to 105 | 7.0 (1.6) | 19.5 | 10.5 (1.8) [8 14 8 11] | +1.4 |
+| home first (named), one out, 105 up | 6.1 (3.4) | 19.7 | 10.5 (4.1) [0 17 0 22] | +0.8 |
+| **home then another, none out** | 20.9 (3.5) | 43.4 | 33.1 (3.9) [32 42 27 33] | **+2.3** |
+| **home then another, one out** | 21.3 (3.1) | 30.3 | 32.0 (3.3) [46 31 32 24] | **+2.3** |
+| two of 100 throws to second, none out | 57.9 (3.4) | 58.3 | 60.3 (3.2) [69 56 56 62] | +0.5 |
+| **two of 100 throws to second, one out** | 62.3 (2.1) | 59.1 | 54.0 (2.1) [59 55 52 50] | **-2.8** |
+| two elsewhere, none out, under 75 | 14.9 (2.7) | 19.3 | 9.0 (2.5) [9 0 9 12] | -1.6 |
+| two elsewhere, none out, 75 to 85 | 22.4 (4.8) | 30.1 | 21.1 (3.8) [23 23 17 22] | -0.2 |
+| two elsewhere, none out, 85 to 95 | 30.0 (4.2) | 42.8 | 25.9 (3.7) [24 31 32 16] | -0.7 |
+| two elsewhere, none out, 95 to 105 | 36.8 (4.7) | 52.2 | 40.3 (4.2) [37 38 42 44] | +0.6 |
+| two elsewhere, none out, 105 up | 34.1 (7.4) | 55.9 | 50.0 (9.8) [71 17 33 0] | +1.3 |
+| **two elsewhere, one out, under 75** | 18.4 (2.3) | 14.1 | 9.9 (1.6) [14 9 7 11] | **-3.0** |
+| two elsewhere, one out, 75 to 85 | 33.9 (3.4) | 38.7 | 28.0 (2.9) [27 38 18 27] | -1.3 |
+| **two elsewhere, one out, 85 to 95** | 40.3 (3.2) | 43.6 | 31.8 (2.6) [32 30 38 25] | **-2.1** |
+| two elsewhere, one out, 95 to 105 | 45.7 (3.2) | 45.6 | 38.5 (2.9) [41 38 39 37] | -1.7 |
+| two elsewhere, one out, 105 up | 51.0 (7.1) | 45.1 | 47.4 (6.6) [55 58 44 39] | -0.4 |
+| first throw to second, under 75 | 30.3 (2.1) | 40.5 | 35.1 (2.2) [36 39 32 35] | +1.6 |
+| first throw to second, 75 to 85 | 54.4 (3.1) | 64.1 | 49.7 (2.6) [46 56 45 52] | -1.2 |
+| **first throw to second, 85 to 95** | 59.6 (2.6) | 65.0 | 48.1 (3.0) [45 47 57 43] | **-2.9** |
+| **first throw to second, 95 to 105** | 66.1 (2.5) | 65.7 | 55.8 (2.4) [55 53 58 57] | **-3.0** |
+| first throw to second, 105 up | 57.7 (5.2) | 66.7 | 59.0 (5.4) [68 61 55 50] | +0.2 |
+| first throw to first, under 75 | 33.8 (2.2) | 35.8 | 31.1 (2.1) [33 28 35 29] | -0.9 |
+| **first throw to first, 75 to 85** | 16.6 (2.3) | 17.2 | 29.7 (2.4) [36 26 32 27] | **+4.0** |
+| **first throw to first, 85 to 95** | 15.1 (1.9) | 14.7 | 29.1 (3.9) [34 29 19 36] | **+3.2** |
+| **first throw to first, 95 to 105** | 13.5 (1.8) | 13.5 | 29.4 (2.2) [29 34 27 28] | **+5.6** |
+| first throw to first, 105 up | 13.3 (3.6) | 14.3 | 22.9 (4.6) [24 6 32 28] | +1.6 |
+
+**3. The delivered rows** (within two errors wanted). **32 of 39 come back.** Outs at home are 93.2 a season for 104.5.
+
+| | MLB | `joined4` | Candidate | Gap in errors |
+|---|---|---|---|---|
+| home first in all, none out | 29.3 (2.2) | 14.3 | 30.1 (2.0) [28 27 31 33] | +0.3 |
+| home first in all, one out | 18.7 (1.6) | 16.4 | 17.9 (1.1) [16 18 20 18] | -0.4 |
+| home first, level 7 on, none out | 69.3 (8.0) | 23.1 | 38.5 (13.5) [67 0 33 50] | -2.0 |
+| home first, level 7 on, one out | 42.8 (5.5) | 34.8 | 37.5 (6.5) [10 41 45 44] | -0.6 |
+| not home: second, pitcher, none out | 33.6 (11.6) | 28.6 | 11.8 (7.8) [0 17 33 0] | -1.6 |
+| not home: second, pitcher, one out | 20.3 (6.8) | 10.7 | 8.2 (3.9) [0 12 0 18] | -1.5 |
+| not home: second, first, none out | 40.6 (7.0) | 56.1 | 50.0 (6.6) [50 50 55 40] | +1.0 |
+| not home: second, first, one out | 42.5 (5.0) | 58.2 | 36.8 (3.8) [27 39 41 39] | -0.9 |
+| not home: second, second, none out | 75.8 (4.1) | 85.4 | 74.4 (4.6) [77 70 67 88] | -0.2 |
+| **not home: second, second, one out** | 74.8 (2.8) | 85.4 | 64.5 (2.9) [61 62 65 70] | **-2.5** |
+| not home: second, third, none out | 50.4 (6.5) | 41.8 | 49.2 (6.3) [43 56 65 35] | -0.1 |
+| not home: second, third, one out | 61.9 (3.7) | 45.2 | 61.1 (3.4) [61 62 58 63] | -0.2 |
+| **not home: second, short, none out** | 81.0 (3.6) | 88.5 | 68.7 (3.8) [60 69 81 67] | **-2.4** |
+| **not home: second, short, one out** | 84.8 (2.3) | 85.1 | 76.3 (2.3) [76 76 80 74] | **-2.6** |
+| **not home: third, third, none out** | 27.4 (5.8) | 30.0 | 9.5 (3.7) [14 22 5 5] | **-2.6** |
+| **not home: third, third, one out** | 19.9 (3.1) | 30.3 | 5.9 (1.7) [2 10 8 3] | **-4.0** |
+| outs at home on the force, a league-season | 104.5 (6.7) | 78.8 | 93.2 (7.3) [77 85 107 104] | -1.1 |
+
+- **The middle in, by state:** 8 of 8 within 1.0. **The corners in:** 12 of 14. First with none out, loaded, 32 for 45 (-2.5); third with one out, loaded, 36 for 28 (+2.4).
+- **A corner in with short and second both back** (loaded, one out): first 12 of 100, third 22; third is 17 in `joined4`, where nobody is brought in: that is today's two-humped scatter. MLB tracks one start a play, so its side can't be shown.
+- **Home first, as thrown:** clean 33.5 and 19.7 of 100 (none out, one out); after lost time 8.2 and 7.7.
+- **Dropped to the next base:** 5.2 of 100 clean plays not home; 44 of 100 of the throws drawn for third, 5 of those for second.
+
+**4. Why it misses** (`out/why.txt`, after the rows were seen; nothing sized on it)
+- **The throw to first, two double counts.** (1) *Lost time:* after it today's race goes to first on 59 to 80 of 100 (by speed class), and MLB's shares already hold such plays. I corrected home for that, not second and first. It is about 6 of the 14 to 16 points at 75 to 105 mph. (2) *Hits:* "first" in the brief's table holds MLB's hits and plays with no throw (5.7 of 100 loaded plays). Our game makes those out of the lost races by itself (6.3), so the table's are added on top as throws: first throws to first that got an out are 21.4 of 100 for MLB's 14.8. On clean plays alone first is still +1.9, +2.7 and +3.1 errors at 75 to 105 mph. *The sizes are read; that these two are the whole cause is not tested.*
+- **Fewer go to second, and with one out fewer of those are turned** (54 for 62; `joined4` 59). Two elsewhere with one out is 27.3 of 100 for 34.4; with none out 25.6 for 25.6.
+- **Home then another:** infielders get two too often (short 19 of 100, second 21, third 26; MLB 5, 9, 12), and on balls of 95 mph up 40 for 23. That is the race from the plate to first, not the choice: 756 had +.4 and +1.6, and nothing in this step was meant to touch it.
+
+**5. The guards**
+
+| Hits of 100 low balls, runner on third | MLB | `joined4` | Candidate | Hold off |
+|---|---|---|---|---|
+| All | 30.6 (.6) | 26.6 | 31.5 (+1.2) | 29.5 (-1.2) |
+| Third alone, none; one out | 29.2; 33.6 | 29.0; 25.6 | 29.7; 36.2 (+.2; +1.4) | 33.0; 32.9 |
+| **First and third, none; one out** | 30.9; **27.9** | 28.0; 28.0 | 31.9; **30.9** (+.3; **+2.0**) | 27.2; 29.1 (-.9; +.6) |
+| Second and third, none; one out | 29.8; 32.7 | 27.6; 26.9 | 32.7; 33.3 (+1.0; +.2) | 30.5; 34.6 |
+| Loaded, none; one out | 29.2; 30.1 | 25.3; 24.5 | 28.1; 28.4 (-.3; -.6) | 26.1; 24.8 |
+
+- 🚩 **The cancelling pair, first and third with one out** (hits there, of 100 low balls in all; `out/why.txt` part 5). `joined4` is right in total because **too many get through on short's side and up the middle (15.2 for MLB's 11.5, from -25 to +15 degrees)** and **too few on the right side and down third's line (12.8 for 16.4)**: 1.8 for 4.2 along first's line, 5.0 for 5.6 in the hole, 6.0 for 6.6 past third. Its first baseman stands deep and off the bag. With the hold the hole opens: 40 of 100 balls there are hits, for 28 without it and **24 for MLB, whose first baseman holds**. So MLB closes that hole some other way; where its second baseman stands or how far he ranges is the place to look. Not measured.
+- **The ground ball's 75:** past two errors, 3 against `joined4`, 2 against `joined4n`, the null pair 0; none past three. Of the three, infield hits by the fastest runners and double plays off the pitcher (29.9 to 26.1, MLB 26.1) moved toward MLB, the shortstop's wild throws (.85 for .98, MLB .99) away. The pitcher's row counts only plays with a runner on first alone, where the lever does nothing, so I read it as luck.
+- **The steal's 30:** 2 against `joined4`, 3 against `joined4n`, the null pair 0; none past three. Catchers' middle fifths throw out fewer (18.8 of 100 for 22.3, MLB 22.5) in both comparisons. The steal does read where the infield stands with a runner on third (756's lens, answer 5); whether that is the cause isn't measured.
+- **A game:** double plays 1.360 (.015) for 1.390 (.018). Balls in play 51.23 for 51.14. **Runs a team-game** 4.365 (.061) for 4.320 (.013): +.045 (.063).
+
+**What cancels.** With none out, two elsewhere is right in total (25.6) from too few on soft balls and too many on the hardest. Outs at home come near MLB with too many of them followed by another. First and third, above.
+
+**Told and got.** *The architect's:* (1) two elsewhere within 2 errors: **none out yes, one out no** (27.3 for 34.4, and on the low side). (2) First and third, one out, under +2: **yes, by a hair (+1.97);** without the hold +.6. (3) The 75 within the null pair plus two: **no by one row against `joined4` (3), yes against `joined4n` (2).** (4) Outs at home 95 to 110: **no, 93.** *Mine:* (1) reach, 2 in 5: **it didn't.** (2) The miss is soft balls going too much to second: **wrong, it is hard balls going too much to first.** (3) Two of 100 throws to second fall with none out: **no, 60 for 58; with one out they fell.** (4) Outs at home 88 to 104: **yes.** (5) +1 to +3 with the hold, near `joined4` without: **yes.** (6) The third baseman's "in" misses in two states or more: **no, one.** (7) Dropped 5 to 15 of 100: **yes, 5.2.**
+
+**Chosen after the candidate's rows were seen:** only the reads of part 4 and the cut by direction in part 5. **A fault of mine:** I saw the double count for home before playing and asked about it, but not that the same count sits in second and first; the paper check covered home only.
+**Not verified:** whether mending the two double counts would reach (no third candidate was tried). Two of the 75 (wild throws by first base and the pitcher) are read as they stand. MLB's first throw isn't read on 38 loaded plays; they are in every denominator. `node tools/test.js` and the browser check weren't run (`js/` untouched).
+**Needs a ruling:** what comes next, as 756a says a measuring pass. What I would measure first: MLB's throws to second and first on plays where a throw was made, hits apart.
+**Rebuild:** `HANDOFF.md`. **Branch:** `claude/r24-07b2q13`; no pull request; none of the five docs changed.
+The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.
