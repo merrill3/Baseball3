@@ -1,0 +1,5 @@
+y7       same games True; expected a season 1211.6 [1237, 1200, 1216, 1194]: fumble 518.9, wild 297.3, catch 71.8, feedUp 200.2, dropOut 83.0, dropIn 40.4 | feeds in time 4816
+joined3  same games True; expected a season 1211.3 [1222, 1223, 1194, 1207]: fumble 521.3, wild 296.3, catch 70.9, feedUp 198.9, dropOut 83.5, dropIn 40.3 | feeds in time 4793
+y7n      same games True; expected a season 1213.1 [1211, 1223, 1239, 1179]: fumble 520.7, wild 298.1, catch 71.0, feedUp 199.7, dropOut 83.7, dropIn 39.9 | feeds in time 4821
+joined3n same games True; expected a season 1212.9 [1225, 1208, 1225, 1194]: fumble 520.0, wild 296.7, catch 71.6, feedUp 200.5, dropOut 83.9, dropIn 40.2 | feeds in time 4820
+y7f      same games True; expected a season 1214.9 [1210, 1220, 1222, 1208]: fumble 520.5, wild 297.0, catch 71.3, feedUp 202.0, dropOut 83.8, dropIn 40.3 | feeds in time 4869
