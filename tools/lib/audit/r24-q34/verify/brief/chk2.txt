@@ -1,0 +1,31 @@
+C2y by year: tilt row with plate_z and px in (error); then plate_z ft per foot
+   2024  -1.1 (0.7) |  +1.9 (0.6) |  +5.1 (0.6) |  +4.9 (0.6) |  +5.2 (0.7) |  +3.3 (0.9) || height +3.8 +3.8 +6.6 +6.8 +5.5 +5.0
+   2025  -1.2 (0.8) |  +1.6 (0.7) |  +4.5 (0.6) |  +5.7 (0.6) |  +4.6 (0.7) |  +2.2 (0.9) || height +3.7 +4.7 +5.5 +7.0 +6.1 +2.7
+   2026  -1.6 (0.8) |  +0.2 (0.7) |  +4.5 (0.7) |  +4.4 (0.6) |  +4.2 (0.7) |  +1.1 (0.8) || height +3.8 +4.4 +6.1 +5.9 +5.8 +3.3
+   bats R  -1.8 (0.6) |  +0.8 (0.5) |  +4.0 (0.5) |  +5.0 (0.5) |  +5.0 (0.5) |  +3.0 (0.7)
+   bats L  -1.9 (0.7) |  +1.0 (0.6) |  +5.3 (0.6) |  +5.2 (0.6) |  +4.2 (0.6) |  +1.0 (0.7)
+C2z sd of plate_z (ft) and slope of tilt on plate_z (deg a foot), launch 30-45 88 up: 0.52 -8.2
+C2w tilt by pitch height thirds (low, mid, high; mean, sd, n), launch 30-45 88 up
+   36.3 sd 5.5 n 10551 | 32.0 sd 5.1 n 10551 | 26.9 sd 5.7 n 10551
+C6 even and odd games, A2 tilt row (error); difference
+   -45/-30  even  -4.0 (0.4) odd  -3.9 (0.4) | odd 24+26 only  -3.8 (0.5) | climb even  +0.3 odd  +0.5 (0.6)
+   -30/-15  even  -1.6 (0.4) odd  -2.0 (0.4) | odd 24+26 only  -1.7 (0.4) | climb even  +3.2 odd  +2.8 (0.5)
+   -15/0    even  +0.7 (0.3) odd  +0.8 (0.4) | odd 24+26 only  +0.9 (0.4) | climb even  +4.8 odd  +3.4 (0.5)
+     0/15   even  +1.4 (0.4) odd  +1.0 (0.4) | odd 24+26 only  +0.7 (0.4) | climb even  +3.7 odd  +4.2 (0.5)
+    15/30   even  +1.2 (0.4) odd  +2.3 (0.4) | odd 24+26 only  +2.5 (0.5) | climb even  +3.7 odd  +3.0 (0.5)
+    30/45   even  +0.6 (0.5) odd  +1.3 (0.5) | odd 24+26 only  +0.8 (0.6) | climb even  +1.1 odd  +0.7 (0.6)
+C7b the foul line: tilt row in -45/-40 and -40/-30; 40/45 and 30/40
+   -45/-40  n  1108 tilt  -5.4 (0.6)
+   -40/-30  n  2940 tilt  -3.3 (0.3)
+    30/40   n  2965 tilt  +1.2 (0.4)
+    40/45   n   943 tilt  +0.2 (0.7)
+C8 homers and balls that stayed in, A2 tilt row, 95 up
+  homers     -2.5 (0.9) 337 |  -1.0 (0.8) 378 |  +0.0 (1.0) 306 |  +0.8 (0.7) 687 |  +1.7 (0.4) 2041 |  +0.4 (0.4) 2307
+  stayed in  -2.8 (0.6) 1118 |  -1.0 (0.4) 2381 |  +1.2 (0.3) 3621 |  +1.1 (0.3) 3637 |  +1.3 (0.5) 1981 |  +3.0 (1.0) 591
+C9 the spread: sd of carry left after speed, launch, direction, year, climb; and after tilt too; after tilt and bat direction; share of variance tilt takes
+   -45/-30  13.02 12.76 12.60 | 4.1 of 100, with bat direction 6.4
+   -30/-15  12.90 12.84 12.71 | 0.9 of 100, with bat direction 2.9
+   -15/0    13.25 13.25 13.10 | 0.1 of 100, with bat direction 2.4
+     0/15   13.56 13.54 13.46 | 0.3 of 100, with bat direction 1.6
+    15/30   14.12 14.08 14.03 | 0.6 of 100, with bat direction 1.3
+    30/45   14.13 14.12 14.10 | 0.2 of 100, with bat direction 0.4

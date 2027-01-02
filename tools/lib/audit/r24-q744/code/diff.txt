@@ -1,0 +1,304 @@
+diff --git a/js/core/ball.js b/js/core/ball.js
+index 05a8016a..a311e3c0 100644
+--- a/js/core/ball.js
++++ b/js/core/ball.js
+@@ -935,7 +935,8 @@
+   // third on a ball dropped in the outfield).
+   function droppedBall(g, c, path, D, off, S, fd, tc, at, bb) {
+     const outfield = B3.data.OUTFIELD.indexOf(fd.pos) >= 0;
+-    const bExtra = outfield && g.rng.chance(0.35) ? 2 : 1;
++    const W = T().ERR.bases && T().ERR.bases[outfield ? 'dropOut' : 'dropIn'], L = W ? lostOutEnds(g, W, off) : null;
++    const bExtra = !L && outfield && g.rng.chance(0.35) ? 2 : 1;
+     const runners = [];
+     const taken = {};
+     let last = 5;
+@@ -944,12 +945,13 @@
+       if (!rn) { runners[i] = null; continue; }
+       let to = Math.min(4, i + 1 + (outfield && i >= 1 ? 2 : 1));
+       if (to < 4 && to >= last) to = last - 1;
++      if (L) to = L.ends[i];
+       runners[i] = to; last = to; taken[to] = true;
+       const t0 = rn.going ? 0 : tc;
+       runTrack(S, rn, t0, (b) => arrive(rn, b, t0, rn.s0, rn.v0), to, null);
+     }
+     let bTo = bExtra;
+-    while (bTo > 1 && (taken[bTo] || bTo >= last)) bTo--;
++    if (L) bTo = L.batter; else while (bTo > 1 && (taken[bTo] || bTo >= last)) bTo--;
+     const bt = off.batter;
+     runTrack(S, bt, bt.box, (b) => arrive(bt, b, bt.box, 0, 0), bTo, null);
+     S.ballAt(tc + 1, at, 1);
+@@ -993,7 +995,7 @@
+     if (stop.air && M && M.P && M.P.airLost) lost += M.P.airLost;
+     if (!M && g.rng.chance(E.ground * fd.hands * (stop.dive ? E.hard : 1))) {
+       S.event(T0, 'error', { pos: fd.pos });
+-      return errorPlay(g, c, D, off, S, fd, T0 + 1, P0, bb, 1);
++      return errorPlay(g, c, D, off, S, fd, T0 + 1, P0, bb, 1, false, 'fumble');
+     }
+     let up = T0 + (stop.dive ? B.diveLoss : 0) + lost; if (lost && !M.keep) hurry = 0; // on their feet with the ball
+     // Fielding on the run (Session 20): the farther he ran to the ball, the longer he takes to set his feet and throw
+@@ -1117,7 +1119,7 @@
+       S.ballAt(ready(choice.b), P0, 4);
+       coverAt(S, cover(D, choice.b, [fd.pos]), choice.b, choice.tBall);
+       S.event(choice.tBall, 'error', { pos: fd.pos });
+-      return errorPlay(g, c, D, off, S, fd, choice.tBall, base(choice.b), bb, 1);
++      return errorPlay(g, c, D, off, S, fd, choice.tBall, base(choice.b), bb, 1, false, 'wild');
+     }
+     const runners = [null, null, null];
+     let outs = 0, batterTo = 1, outAt = null;
+@@ -1140,7 +1142,7 @@
+       const cv = cover(D, choice.b, [fd.pos]).fd, K = E.catch[choice.b];
+       if (g.rng.chance((typeof K === 'number' ? K : K[cv.pos]) * cv.hands)) {
+         S.event(choice.tBall, 'error', { pos: cv.pos, miss: 1 });
+-        return errorPlay(g, c, D, off, S, cv, choice.tBall, base(choice.b), bb, 1);
++        return errorPlay(g, c, D, off, S, cv, choice.tBall, base(choice.b), bb, 1, false, 'catch');
+       }
+     }
+     let ferr = null, fbat = false; // the failed feed's error
+@@ -1214,7 +1216,8 @@
+     if (batterTo === 0 && runnerOut) code = 'DP';
+     else if (batterTo === 0) code = 'GO';
+     else if (runnerOut || noOut || lostFC) code = 'FC';
+-    else { bad = lost > 0 && clean > 0 && g.rng.chance(MY.err === undefined ? M.err : typeof MY.err === 'object' ? 1 / (1 + Math.exp(-(MY.err.at + MY.err.v * (c.ev - 90) / 10))) : MY.err); code = bad ? 'E' : '1B'; if (bad) S.event(T0, 'error', { pos: fd.pos }); }
++    else { bad = lost > 0 && clean > 0 && g.rng.chance(MY.err === undefined ? M.err : typeof MY.err === 'object' ? 1 / (1 + Math.exp(-(MY.err.at + MY.err.v * (c.ev - 90) / 10))) : MY.err); code = bad ? 'E' : '1B'; if (bad) S.event(T0, 'error', { pos: fd.pos });
++      if (bad && E.bases && E.bases.fumble) { const r = lostOutEnds(g, E.bases.fumble, off); batterTo = r.batter; for (let i = 0; i < 3; i++) runners[i] = r.ends[i]; } }
+     // The third out on a force or on the batter: no runs count (game.js applies it). Runs never count
+     // on these plays, so runsCount stays unset.
+     // Script: the throw(s), the runners.
+@@ -1250,8 +1253,9 @@
+   }
+ 
+   // An error: the batter is safe at first (or second), and runners move up `extra` bases past where they
+-  // were.
+-  function errorPlay(g, c, D, off, S, fd, t, at, bb, extra, single) {
++  // were. kind: which row of ERR.bases says where they end instead, when that lever is set.
++  function errorPlay(g, c, D, off, S, fd, t, at, bb, extra, single, kind) {
++    const W = kind && T().ERR.bases, L = W && W[kind] ? lostOutEnds(g, W[kind], off) : null;
+     const runners = [null, null, null];
+     let last = 5;
+     for (let i = 2; i >= 0; i--) {
+@@ -1259,12 +1263,13 @@
+       if (!rn) continue;
+       let to = Math.min(4, i + 1 + extra);
+       if (to < 4 && to >= last) to = last - 1;
++      if (L) to = L.ends[i];
+       runners[i] = to; last = to;
+       const t0 = rn.going ? 0 : rn.run.read;
+       runTrack(S, rn, t0, (b) => arrive(rn, b, t0, rn.s0, rn.v0), to, null);
+     }
+-    let bTo = g.rng.chance(0.25) ? 2 : 1;
+-    if (single || bTo >= last) bTo = 1; // a knocked-down ball (knocked) is a single
++    let bTo = L ? L.batter : g.rng.chance(0.25) ? 2 : 1;
++    if (!L && (single || bTo >= last)) bTo = 1; // a knocked-down ball (knocked) is a single
+     const bt = off.batter;
+     runTrack(S, bt, bt.box, (b) => arrive(bt, b, bt.box, 0, 0), bTo, null);
+     S.ballAt(t + 0.8, [at[0] + 15, at[1] + 10], 0);
+@@ -1311,6 +1316,18 @@
+     if (b > hb) { r.adv.push(0); r.n.push(b - hb); if (b === 4) r.scored.push(0); }
+     return r;
+   }
++  // Step 7b2y3d (ERR.bases, state.md 744; null: off): where everyone ends after an error that lost an out, W one kind's row (tune.js). The batter first, then each
++  // runner from behind: nobody passes, a player behind pushes the one ahead, so a forced runner moves. Gives { batter, ends } (4 home, null nobody).
++  function lostOutEnds(g, W, off) {
++    const bat = pickShare(g, W.bat, 1), ends = [null, null, null];
++    let behind = bat, forced = true;
++    for (let i = 0; i < 3; i++) {
++      if (!off.runners[i]) { forced = false; continue; }
++      const w = W.run[i][bat > 1 ? 1 : 0], row = Array.isArray(w[0]) ? w[(forced ? 2 : 0) + (g.outs === 2 ? 1 : 0)] : w;
++      ends[i] = behind = Math.min(4, Math.max(i + 1 + pickShare(g, row, 0), behind < 4 ? behind + 1 : 4));
++    }
++    return { batter: bat, ends: ends };
++  }
+   // Which bases were taken before the hit, for tossOn and infOn (step 7b2y3b2): 1 second, whatever else; 2 third and not second; 0 first only.
+   function basesOn(ends) { return ends[1] !== null ? 1 : ends[2] !== null ? 2 : 0; }
+   function errorOf(pos, k, r) { return { pos: pos, k: k, bases: Math.max.apply(null, r.n), adv: r.adv, n: r.n, scored: r.scored }; }
+diff --git a/js/core/box.js b/js/core/box.js
+index f693b48f..aafac639 100644
+--- a/js/core/box.js
++++ b/js/core/box.js
+@@ -156,7 +156,7 @@
+         rows[who(CS_COVER[e.from])].PO++;
+       } else if (e.e === 'pb') rows[who('C')].PB++;
+       else if (e.e === 'poe') rows[who('P')].E++;
+-      else if (e.e === 'sbe') rows[who('C')].E++; // R2.3r6
++      else if (e.e === 'sbe') rows[who(e.pos || 'C')].E++; // R2.3r6; e.pos: ERR.steal
+     }
+     return list;
+   }
+@@ -431,6 +431,15 @@
+         case 'sbe': { // R2.3r6: joined to the steal's line: "... steals second and takes third on the throwing error."
+           score[e.h] += e.sc.length;
+           const k = e.bs.indexOf(e.r), more = [];
++          if (e.n !== undefined) { // ERR.steal: the runner's own bases, none to two; a runner on third scores
++            const end = k + e.n, on3 = k === 1 && e.bs[2] ? name(g, e.bs[2]) + ' scores' : '';
++            const t = (e.n ? (end >= 3 ? ' and scores' : ' and takes ' + BASE[end + 1]) + ' on the throwing error' + (on3 ? '; ' + on3 : '') : '; ' + on3 + ' on the throwing error') +
++              '.' + (e.sc.length ? ' ' + T[0].code + ' ' + score[0] + ', ' + T[1].code + ' ' + score[1] + '.' : '');
++            const was = out[out.length - 1], own = was && was.endsWith(name(g, e.r) + ' steals ' + BASE[k + 1] + '.');
++            if (own) out[out.length - 1] = was.slice(0, -1) + t;
++            else out.push('  ' + (e.n ? name(g, e.r) + t.replace(/^ and /, ' ') : t.slice(2)));
++            break;
++          }
+           for (let m = k + 1; m <= 2 && e.bs[m]; m++) more.push(name(g, e.bs[m]) + (m === 2 ? ' scores' : ' to ' + BASE[m + 2]));
+           const tail = (k === 2 ? ' and scores on the throwing error' : ' and takes ' + BASE[k + 2] + ' on the throwing error') +
+             (more.length ? '; ' + list(more) : '') + '.' + (e.sc.length ? ' ' + T[0].code + ' ' + score[0] + ', ' + T[1].code + ' ' + score[1] + '.' : '');
+diff --git a/js/core/game.js b/js/core/game.js
+index f425faa4..b0ceb594 100644
+--- a/js/core/game.js
++++ b/js/core/game.js
+@@ -688,8 +688,8 @@
+         emit(g, { e: 'sb', r: s.runner.id, from: s.from + 1, p: f.pitcher });
+       }
+       // R2.3r6: the catcher's throw on a steal that was safe gets away (ERR.stealThrow a throw; caught stealing unchanged)
+-      const st = B3.tune.ERR.stealThrow;
+-      if (st && !(B3.tune.STEAL.handed && g.handed && g.handed.early && lead.from === 0) && g.outs < 3 && !g.walkoff && g.rng.chance(st)) stealError(g, lead.runner);
++      const SE = B3.tune.ERR.steal, st = SE ? SE.p : B3.tune.ERR.stealThrow; // ERR.steal: step 7b2y3d
++      if (st && !(B3.tune.STEAL.handed && g.handed && g.handed.early && lead.from === 0) && g.outs < 3 && !g.walkoff && g.rng.chance(st)) { if (SE) stealAway(g, SE, lead.runner); else stealError(g, lead.runner); }
+     } else {
+       g.bases[lead.from] = null;
+       addOuts(g, 1);
+@@ -724,6 +724,25 @@
+     emit(g, ev);
+   }
+ 
++  // Step 7b2y3d (ERR.steal, state.md 744): the same with MLB's own bases and charged fielder. The runner thrown at takes n more bases (none only when a
++  // runner on third scores on it); a runner on third always scores; nobody else moves. The event also has n and pos, the fielder charged (c is their id).
++  function stealAway(g, W, runner) {
++    const b = g.bases, k = b.indexOf(runner);
++    if (k < 1) return;
++    const pick = (list) => { const u = g.rng.next(); let s = 0; for (let i = 0; i < list.length - 1; i++) { s += list[i]; if (u < s) return i; } return list.length - 1; };
++    const f = fld(g), who = Object.keys(W.who), pos = who[pick(who.map((p) => W.who[p]))], sc = { sc: [] };
++    let n = k === 2 ? 1 : b[2] ? pick(W.third) : 1 + pick(W.alone);
++    const ev = { e: 'sbe', r: runner.id, p: f.pitcher, c: pos === 'P' ? f.pitcher : f.byPos[pos], pos: pos, n: n, bs: b.map((r) => (r ? r.id : null)) };
++    if (k === 1 && b[2]) { scoreRun(g, sc, b[2]); b[2] = null; if (g.walkoff) ev.n = n = 0; } // the game ends on that run: nothing more counts
++    if (n) {
++      b[k] = null;
++      if (k + n >= 3) scoreRun(g, sc, runner); else b[k + n] = runner;
++    }
++    ev.to = b.map((r) => (r ? r.id : null));
++    ev.sc = sc.sc;
++    emit(g, ev);
++  }
++
+   // ---- Balls in play ----
+   // A play from the resolver: { code, bb, fielder, caught, batter, runners, runsCount? }
+   //   code     1B 2B 3B HR (hits), GO FO LO PO (outs: ground, fly, line, pop), DP (grounded into a double
+diff --git a/js/core/tune.js b/js/core/tune.js
+index 3c5c0397..f0319e05 100644
+--- a/js/core/tune.js
++++ b/js/core/tune.js
+@@ -1320,6 +1320,15 @@
+     //     over MLB's own fair chances in each run group is 1, so out stays MLB's rate there (tools/lib/audit/r24-07b2y3c2/two740.py).
+     catch: null,
+     drop: null,
++    // Step 7b2y3d (state.md 744), two levers, null is off. Every number is MLB's 2024 to 2026 (tools/lib/audit/r24-07b2y3d/plan.md, out/arm744.txt); the chance of an error isn't touched.
++    //   bases { fumble, wild, catch, dropOut, dropIn }: where everyone ends after an error that lost an out, by kind (dropOut, dropIn: an outfielder's drop, anyone else's).
++    //     A kind left out plays as with null. The failed feed to second isn't here: BALL.two.err has its bases. Each { bat, run }: bat, the batter's share at [first, second, third, home];
++    //     run [from first, from second, from third], each [the batter stayed at first, the batter went past], each the shares taking [0, 1, 2, 3 bases], or four of those lists:
++    //     [free and under two out, free and two out, forced and under two out, forced and two out].
++    //   steal { p, alone, third, who }: in place of stealThrow. p: the chance a made steal's throw gets away. The runner thrown at takes, on a steal of second, alone [1, 2 bases],
++    //     or with a runner on third, who scores, third [0, 1, 2]; on a steal of third, home. who { pos: share }: who is charged.
++    bases: null,
++    steal: null,
+     // R2.3r6 (state.md 337): catcher's interference, a chance per plate appearance at the batter's first swing (fitted on
+     // seeds 13-14 to B-Ref's XI, 0.019 a team-game, r1 290), and the catcher's throw getting away on a steal that was safe,
+     // a chance per such throw (fitted on seeds 13-14 to 0.010 a team-game, a measured ceiling, r6 fix (b))
+diff --git a/tools/lib/gamecheck.js b/tools/lib/gamecheck.js
+index ea7c1763..8382a7e0 100644
+--- a/tools/lib/gamecheck.js
++++ b/tools/lib/gamecheck.js
+@@ -196,10 +196,18 @@ function check(g, B3) {
+         while (j0 >= 0 && log[j0].e === 'sb' && log[j0].r !== e.r) j0--;
+         if (j0 < 0 || log[j0].e !== 'sb' || log[j0].r !== e.r) bad('a steal throw error not right after that runner\'s steal');
+         if (e.p !== pitcher[ft]) bad('sbe charged to ' + e.p + ', but ' + pitcher[ft] + ' is pitching');
+-        if (e.c !== g.teams[ft].byPos.C) bad('a steal throw error charged to ' + e.c + ', not the catcher');
++        // Step 7b2y3d (ERR.steal: the event has n and pos): MLB also charges the fielder covering or the pitcher, the runner may take two bases, or stay while a runner on third scores.
++        const own = e.n !== undefined;
++        if (own ? e.c !== (e.pos === 'P' ? pitcher[ft] : g.teams[ft].byPos[e.pos]) : e.c !== g.teams[ft].byPos.C) bad('a steal throw error charged to ' + e.c + ', not the catcher');
+         if (!Array.isArray(e.bs) || e.bs.join() !== bases.join()) bad('sbe: bases ' + JSON.stringify(e.bs) + ', the log has ' + JSON.stringify(bases));
+         const at = bases.indexOf(e.r), want = bases.slice(), home = [];
+         if (at < 0) bad('a steal throw error on a runner not on base');
++        else if (own) {
++          const on3 = at === 1 && bases[2];
++          if (!(e.n >= 0 && e.n <= 3 - at && e.n <= 2) || (!e.n && !on3)) bad('a steal throw error of ' + e.n + ' bases');
++          if (on3) { home.push(bases[2]); want[2] = null; }
++          if (e.n) { want[at] = null; if (at + e.n >= 3) home.push(e.r); else want[at + e.n] = e.r; }
++        }
+         else {
+           let j = at;
+           while (j + 1 <= 2 && bases[j + 1]) j++;
+diff --git a/tools/tests/afteranerror.test.js b/tools/tests/afteranerror.test.js
+new file mode 100644
+index 00000000..9f3c6eef
+--- /dev/null
++++ b/tools/tests/afteranerror.test.js
+@@ -0,0 +1,71 @@
++// Step 7b2y3d (state.md 744): where everyone ends after an error that lost an out (ERR.bases), and the steal throw that gets away (ERR.steal).
++'use strict';
++const assert = require('assert');
++const { loadCore } = require('../lib/load');
++const { ratedPair } = require('../lib/testteams');
++const { check } = require('../lib/gamecheck');
++const KINDS = ['fumble', 'wild', 'catch', 'dropOut', 'dropIn'];
++const all = (row) => KINDS.reduce((o, k) => { o[k] = row; return o; }, {});
++function play(n, err, seed, see) { // n games with more errors than usual; see(play, the bases before, outs) on each ball in play
++  const B3 = loadCore(), was = B3.ball.inPlay, out = [];
++  Object.assign(B3.tune.ERR, { throw: 0.1, ground: 0.1, fly: 0.1 }, err);
++  B3.ball.inPlay = (g, c, go) => { const on = g.bases.map((r) => !!r), o = g.outs, p = was(g, c, go); if (see) see(p, on, o); return p; };
++  for (let i = 0; i < n; i++) { const g = B3.game.sim(Object.assign(ratedPair(B3.rng.create('ae-teams:' + i)), { type: 'regular', rng: B3.rng.create(seed + i) })); out.push({ log: g.log, problems: check(g).problems }); }
++  return out;
++}
++
++module.exports = function (t) {
++  t.test('after an error: the row says where the batter ends, and a player behind pushes the ones ahead', () => {
++    const hold = [[1, 0, 0, 0], [1, 0, 0, 0]]; // nobody takes a base unless pushed
++    for (const base of [1, 2, 3]) {
++      const bat = [0, 0, 0, 0]; bat[base - 1] = 1; let n = 0;
++      const row = { bat, run: [hold, [[1, 0, 0], [1, 0, 0]], [[1, 0], [1, 0]]] };
++      for (const r of play(3, { bases: all(row) }, 'ae' + base + ':', (p, on) => {
++        if (p.code !== 'E') return;
++        n++; assert.strictEqual(p.batter, base);
++        let behind = base;
++        for (let i = 0; i < 3; i++) if (on[i]) { const to = Math.min(4, Math.max(i + 1, behind < 4 ? behind + 1 : 4)); assert.strictEqual(p.runners[i], to); behind = to; }
++      })) assert.deepStrictEqual(r.problems, []);
++      assert.ok(n > 8, 'errors ' + n);
++    }
++  });
++
++  t.test('after an error: a runner on third by who is on and the outs (the four lists)', () => {
++    const free = [[0, 1], [1, 0], [0, 1], [0, 1]]; // free with two out: holds; otherwise goes
++    const row = { bat: [1, 0, 0, 0], run: [[[0, 1, 0, 0], [0, 0, 1, 0]], [[0, 1, 0], [0, 1, 0]], [free, free]] };
++    let held = 0, went = 0;
++    play(12, { bases: all(row) }, 'af:', (p, on, o) => {
++      if (p.code !== 'E' || !on[2]) return;
++      const stays = o === 2 && !(on[0] && on[1]) && !(on[1]); // one from second comes to third and pushes
++      assert.strictEqual(p.runners[2], stays ? 3 : 4); if (stays) held++; else went++;
++    });
++    assert.ok(held > 0 && went > 0, held + ' ' + went);
++  });
++
++  t.test('steal throw: each play\'s bases and the fielder charged pass every rule; the text and box say the same', () => {
++    const B3 = loadCore(), seen = {};
++    B3.tune.ERR.steal = { p: 1, alone: [0.5, 0.5], third: [0.4, 0.3, 0.3], who: { C: 0.4, P: 0.3, SS: 0.3 } };
++    for (let i = 0; i < 25; i++) {
++      const g = B3.game.sim(Object.assign(ratedPair(B3.rng.create('st-teams:' + i)), { type: 'regular', rng: B3.rng.create('st:' + i) }));
++      assert.deepStrictEqual(check(g).problems, []);
++      const ev = g.log.filter((e) => e.e === 'sbe');
++      for (const e of ev) { seen[e.pos] = 1; seen['n' + e.n] = 1; }
++      const text = [].concat(B3.box.plays(g)).join('\n');
++      assert.strictEqual((text.match(/on the throwing error/g) || []).length, ev.length);
++    }
++    assert.ok(seen.C && seen.P && seen.SS && seen.n1 && seen.n2, JSON.stringify(seen));
++  });
++
++  t.test('after an error: null is the old rule (a base each off a ground ball, the batter to first or second), and a kind left out plays as null', () => {
++    const two = {}; let n = 0;
++    const B3 = loadCore(); assert.strictEqual(B3.tune.ERR.bases, null); assert.strictEqual(B3.tune.ERR.steal, null);
++    play(3, {}, 'an:', (p, on) => {
++      if (p.code !== 'E' || p.bb !== 'ground') return;
++      n++; two[p.batter] = 1;
++      for (let i = 0; i < 3; i++) if (on[i]) assert.strictEqual(p.runners[i], i + 2);
++    });
++    assert.ok(n > 8 && two[1] && two[2] && !two[3], n + JSON.stringify(two));
++    const log = (bases) => JSON.stringify(play(2, { ground: 0, fly: 0, bases }, 'an:').map((r) => r.log)), row = { bat: [0, 0, 1, 0], run: [[[1], [1]], [[1], [1]], [[1], [1]]] }; // only wild throws
++    assert.strictEqual(log({ fumble: row, catch: row, dropOut: row, dropIn: row }), log(null)); assert.notStrictEqual(log({ wild: row }), log(null));
++  });
++};

@@ -1,0 +1,6 @@
+ok    afteranerror: after an error: the row says where the batter ends, and a player behind pushes the ones ahead
+ok    afteranerror: after an error: a runner on third by who is on and the outs (the four lists)
+ok    afteranerror: steal throw: each play's bases and the fielder charged pass every rule; the text and box say the same
+ok    afteranerror: after an error: null is the old rule (a base each off a ground ball, the batter to first or second), and a kind left out plays as null
+
+all tests passed (4)

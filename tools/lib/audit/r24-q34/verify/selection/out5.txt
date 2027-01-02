@@ -1,0 +1,72 @@
+CHECK 7. what else moves with tilt (launch 30-45, 88 up)
+  correlations of tilt with: pitch height -0.65, pitch side (batter-mirrored) +0.30, bat speed +0.13, swing length +0.27, pitch speed -0.09, bat direction (pull plus) +0.22, climb +0.11, exit speed +0.07, launch -0.02, landing +0.02
+  tilt sd: all 6.6, between batters (their means) 3.9, within a batter 5.4; batters 836
+  inside each landing bin: corr(tilt, bat direction) and the slope of bat direction on tilt (deg per 10 deg), at like speed, launch, landing, climb, year
+    -45/-30  corr +0.51 slope +4.79 (0.13)
+    -30/-15  corr +0.42 slope +4.27 (0.17)
+    -15/0    corr +0.40 slope +3.75 (0.13)
+      0/15   corr +0.31 slope +3.03 (0.15)
+     15/30   corr +0.18 slope +1.98 (0.26)
+     30/45   corr +0.11 slope +1.56 (0.20)
+7a. pitch height and side added
+   -45/-30  n  4046 swing_pat  -1.4 (0.4; cl 0.6) yrs -1.1 -1.2 -1.6 sd 0.2
+   -30/-15  n  5408 swing_pat  +1.3 (0.4; cl 0.5) yrs +1.9 +1.7 +0.2 sd 0.9
+   -15/0    n  6458 swing_pat  +4.7 (0.4; cl 0.4) yrs +5.1 +4.5 +4.5 sd 0.3
+     0/15   n  6334 swing_pat  +5.1 (0.4; cl 0.4) yrs +4.9 +5.7 +4.4 sd 0.7
+    15/30   n  5492 swing_pat  +4.6 (0.4; cl 0.4) yrs +5.2 +4.6 +4.2 sd 0.5
+    30/45   n  3906 swing_pat  +2.1 (0.5; cl 0.6) yrs +3.3 +2.2 +1.1 sd 1.1
+7b. pitch height, side, speed, bat speed, swing length added
+   -45/-30  n  4046 swing_pat  -1.3 (0.4; cl 0.6) yrs -0.9 -1.2 -1.6 sd 0.4
+   -30/-15  n  5408 swing_pat  +1.3 (0.4; cl 0.5) yrs +1.9 +1.6 +0.3 sd 0.9
+   -15/0    n  6458 swing_pat  +4.7 (0.4; cl 0.4) yrs +4.9 +4.6 +4.6 sd 0.2
+     0/15   n  6334 swing_pat  +5.1 (0.4; cl 0.4) yrs +4.9 +5.8 +4.4 sd 0.7
+    15/30   n  5492 swing_pat  +4.7 (0.4; cl 0.4) yrs +5.2 +4.8 +4.2 sd 0.5
+    30/45   n  3906 swing_pat  +2.3 (0.5; cl 0.6) yrs +3.4 +2.3 +1.4 sd 1.0
+7c. fastballs only (FF SI FC)
+   -45/-30  n  3025 swing_pat  -4.0 (0.3; cl 0.4) yrs -3.6 -4.2 -4.0 sd 0.3
+   -30/-15  n  3697 swing_pat  -1.5 (0.3; cl 0.3) yrs -1.0 -1.6 -2.0 sd 0.5
+   -15/0    n  3892 swing_pat  +1.2 (0.3; cl 0.3) yrs +1.8 +1.3 +0.3 sd 0.8
+     0/15   n  3548 swing_pat  +1.8 (0.3; cl 0.4) yrs +1.2 +2.4 +1.8 sd 0.6
+    15/30   n  2798 swing_pat  +1.9 (0.4; cl 0.4) yrs +2.4 +1.7 +1.7 sd 0.4
+    30/45   n  1768 swing_pat  +1.7 (0.5; cl 0.5) yrs +1.5 +1.9 +1.4 sd 0.3
+7d. other pitches
+   -45/-30  n  1022 swing_pat  -2.9 (0.6; cl 0.6) yrs -3.8 -2.9 -2.5 sd 0.6
+   -30/-15  n  1713 swing_pat  -2.2 (0.5; cl 0.5) yrs -1.6 -1.5 -3.6 sd 1.2
+   -15/0    n  2567 swing_pat  +0.4 (0.4; cl 0.4) yrs -0.5 +0.4 +1.1 sd 0.8
+     0/15   n  2787 swing_pat  +0.4 (0.4; cl 0.4) yrs +0.4 +0.7 -0.2 sd 0.4
+    15/30   n  2696 swing_pat  +2.0 (0.4; cl 0.4) yrs +2.3 +2.5 +1.0 sd 0.8
+    30/45   n  2140 swing_pat  +0.3 (0.5; cl 0.5) yrs +1.3 +1.1 -1.3 sd 1.4
+7e. everything: pitch, bat speed, swing length, bat direction, contact point
+   -45/-30  n  4046 swing_pat  +0.2 (0.5; cl 0.6) yrs +0.5 +0.2 +0.2 sd 0.2
+   -30/-15  n  5408 swing_pat  +2.3 (0.4; cl 0.5) yrs +2.6 +2.9 +1.4 sd 0.8
+   -15/0    n  6458 swing_pat  +5.4 (0.4; cl 0.4) yrs +5.9 +5.1 +5.2 sd 0.4
+     0/15   n  6334 swing_pat  +5.2 (0.4; cl 0.4) yrs +4.9 +5.8 +4.9 sd 0.5
+    15/30   n  5492 swing_pat  +4.4 (0.4; cl 0.4) yrs +4.9 +4.3 +4.0 sd 0.4
+    30/45   n  3906 swing_pat  +1.9 (0.5; cl 0.6) yrs +2.8 +1.9 +1.1 sd 0.9
+7f. within a batter (batter fixed effects: tilt, climb and all controls demeaned by batter within the bin); then between batters (batter means of tilt in place of the ball's own)
+   -45/-30  within-batter n  3728 tilt  -4.4 (cl 0.4) yrs -4.4 -5.3 -3.9 | with bat direction too  -2.2 (0.5) || batter's usual tilt  -2.8 (cl 0.7), the ball's departure from it  -4.7 (cl 0.4), n 3828
+   -30/-15  within-batter n  5101 tilt  -3.1 (cl 0.3) yrs -2.8 -3.3 -3.6 | with bat direction too  -1.7 (0.5) || batter's usual tilt  +0.7 (cl 0.7), the ball's departure from it  -3.0 (cl 0.3), n 5103
+   -15/0    within-batter n  6206 tilt  -0.5 (cl 0.3) yrs -0.5 -0.3 -0.8 | with bat direction too  +1.1 (0.4) || batter's usual tilt  +3.5 (cl 0.6), the ball's departure from it  -0.3 (cl 0.3), n 6071
+     0/15   within-batter n  6046 tilt  +0.0 (cl 0.3) yrs +0.0 -0.1 -0.4 | with bat direction too  +0.8 (0.4) || batter's usual tilt  +4.3 (cl 0.6), the ball's departure from it  -0.2 (cl 0.3), n 5974
+    15/30   within-batter n  5235 tilt  +0.9 (cl 0.3) yrs +1.2 +1.3 -0.2 | with bat direction too  +1.5 (0.4) || batter's usual tilt  +3.7 (cl 0.6), the ball's departure from it  +0.9 (cl 0.3), n 5235
+    30/45   within-batter n  3619 tilt  +0.8 (cl 0.4) yrs +0.8 +0.4 +0.6 | with bat direction too  +1.1 (0.4) || batter's usual tilt  +1.5 (cl 0.8), the ball's departure from it  +0.6 (cl 0.4), n 3714
+7g. launch 20-29: with bat direction added; with everything
+  20-29 with ad
+   -45/-30  n  3081 swing_pat  -6.1 (0.3; cl 0.4) ad  +1.0 (0.5; cl 0.5)
+   -30/-15  n  5333 swing_pat  -4.3 (0.2; cl 0.3) ad  +1.6 (0.3; cl 0.3)
+   -15/0    n  6591 swing_pat  -3.0 (0.2; cl 0.3) ad  +2.4 (0.3; cl 0.3)
+     0/15   n  6711 swing_pat  -3.0 (0.3; cl 0.3) ad  +2.8 (0.3; cl 0.6)
+    15/30   n  6300 swing_pat  -4.6 (0.3; cl 0.3) ad  +5.6 (0.4; cl 0.9)
+    30/45   n  5461 swing_pat  -7.1 (0.3; cl 0.4) ad  +7.5 (0.4; cl 0.6)
+  20-29 with everything
+   -45/-30  n  3081 swing_pat  -4.7 (0.4; cl 0.6)
+   -30/-15  n  5332 swing_pat  -3.4 (0.3; cl 0.4)
+   -15/0    n  6588 swing_pat  -3.6 (0.3; cl 0.4)
+     0/15   n  6708 swing_pat  -6.2 (0.4; cl 0.4)
+    15/30   n  6295 swing_pat -10.6 (0.4; cl 0.5)
+    30/45   n  5457 swing_pat -14.8 (0.4; cl 0.6)
+7h. opposite line less pull line, and opposite third less pull third, under each set of controls (difference of tilt coefs, cluster se in quadrature)
+  claim (speed, launch, landing, year, climb)          line: -4.8 (0.5) | -30/-15 less 15/30: -3.6 (0.4) | middle two mean +1.0
+  + bat direction                                      line: -2.8 (0.6) | -30/-15 less 15/30: -2.4 (0.5) | middle two mean +2.3
+  + pitch height, side                                 line: -3.4 (0.9) | -30/-15 less 15/30: -3.3 (0.7) | middle two mean +4.9
+  + everything                                         line: -1.7 (0.9) | -30/-15 less 15/30: -2.2 (0.7) | middle two mean +5.3

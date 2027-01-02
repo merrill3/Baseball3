@@ -1,0 +1,15 @@
+deflected hits to another infielder: from (deflector) -> to: {1: {1: 1, 2: 35, 3: 63, 4: 174, 5: 135, 6: 151}, 2: {1: 2}, 3: {1: 8, 4: 153, 5: 2, 6: 12}, 4: {1: 6, 3: 4, 5: 1, 6: 85}, 5: {1: 12, 2: 4, 4: 9, 5: 1, 6: 212}, 6: {1: 8, 4: 58, 5: 31, 6: 1}}
+B hits of 1,000 low balls by man: as the readers count (word for outfield only) | no word (first touch) | who ended with it everywhere (as our log) | t16f; t16f less MLB in joint errors under 1st and 3rd
+  first    4.73 (0.17) | 6.20 (0.21) | 4.03 (0.16) | 4.23 (0.20) | -1.9 -> +0.8 ; move in old errors -4.0
+  second   10.76 (0.26) | 13.24 (0.29) | 12.70 (0.29) | 11.52 (0.53) | +1.3 -> -2.0 ; move in old errors +7.4
+  third    19.79 (0.35) | 22.14 (0.37) | 19.35 (0.35) | 18.53 (0.54) | -2.0 -> -1.3 ; move in old errors -1.2
+  short    16.69 (0.54) | 19.15 (0.68) | 19.04 (0.40) | 18.56 (0.46) | +2.6 -> -0.8 ; move in old errors +4.3
+  pitcher  8.69 (0.30) | 9.43 (0.35) | 5.30 (0.18) | 9.53 (0.22) | +2.3 -> +14.7 ; move in old errors -11.4
+infield hits of 1,000, all: as used 61.29 (0.61), by last man 61.29 (no change expected)
+  pitcher  his balls 10279: hits another infielder ended with 559, outs through another man 440: together 9.7 of 100 (years 9.2 10.4 9.5)
+  first    his balls 18938: hits another infielder ended with 175, outs through another man 36: together 1.1 of 100 (years 1.0 1.2 1.1)
+  second   his balls 31647: hits another infielder ended with 96, outs through another man 9: together 0.3 of 100 (years 0.3 0.3 0.3)
+  third    his balls 28100: hits another infielder ended with 238, outs through another man 16: together 0.9 of 100 (years 0.9 0.8 1.0)
+  short    his balls 33069: hits another infielder ended with 98, outs through another man 14: together 0.3 of 100 (years 0.4 0.3 0.3)
+per 1,000 low balls: hits off one infielder to another 7.6 (years 7.2 8.1 7.4); one-out chains of three 3.3 (years 3.5 3.2 3.3)
+force outs and double plays 19554: hit_location equals the first role named 18840

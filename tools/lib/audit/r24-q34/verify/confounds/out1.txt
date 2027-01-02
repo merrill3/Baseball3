@@ -1,0 +1,109 @@
+rows read 373726 kept 345861 with tilt 326856 with every control 326703
+
+0. Balls per landing direction with every control present, launch 30-45 / 20-29, 88 up
+   30-45 [4046, 5408, 6458, 6333, 5492, 3906] batters [659, 697, 728, 713, 678, 621]
+   20-29 [3081, 5332, 6587, 6707, 6295, 5456] batters [608, 683, 716, 713, 711, 688]
+
+1. What barrel tilt goes with (launch 30-45, 88 up, all directions): correlation with tilt, and share of tilt's variance explained
+   pz               -0.65
+   pzn              -0.67
+   px               +0.30
+   release_speed    -0.09
+   bat_speed        +0.13
+   swing_length     +0.27
+   attack_angle     +0.11
+   attack_direction -0.22
+   launch_angle     -0.02
+   launch_speed     +0.07
+   p                +0.02
+   mvx              +0.02
+   pfx_z            -0.15
+   ix               -0.32
+   iy               +0.17
+   same             -0.09
+   bl               +0.10
+   R2 of tilt on pitch height+side (quadratic) 0.49; on batter means 0.34; on both 0.79; + pitch speed, type, bat speed, swing length 0.80
+   by landing direction: mean pitch height (ft), mean inside-ness (ft), mean pitch speed, mean bat speed, share same-hand pitcher, tilt sd, tilt sd within batter
+    -45/-30  pz 2.53 px -0.26 velo 91.5 bat 72.1 same 0.44 tilt sd 6.8 within-batter sd 5.0, corr(tilt,pz) -0.67 corr(tilt,px) +0.32
+    -30/-15  pz 2.52 px -0.19 velo 90.7 bat 72.5 same 0.43 tilt sd 6.7 within-batter sd 5.2, corr(tilt,pz) -0.67 corr(tilt,px) +0.34
+    -15/0    pz 2.50 px -0.10 velo 89.6 bat 73.1 same 0.42 tilt sd 6.6 within-batter sd 5.2, corr(tilt,pz) -0.66 corr(tilt,px) +0.33
+      0/15   pz 2.49 px +0.01 velo 89.0 bat 73.5 same 0.42 tilt sd 6.6 within-batter sd 5.1, corr(tilt,pz) -0.64 corr(tilt,px) +0.31
+     15/30   pz 2.47 px +0.12 velo 88.2 bat 73.9 same 0.41 tilt sd 6.5 within-batter sd 5.1, corr(tilt,pz) -0.62 corr(tilt,px) +0.29
+     30/45   pz 2.47 px +0.24 velo 87.4 bat 74.2 same 0.37 tilt sd 6.6 within-batter sd 4.9, corr(tilt,pz) -0.62 corr(tilt,px) +0.27
+
+2. Launch 30-45, 88 up. The tilt row under each added control (same balls in every row).
+  tilt, ft per 10 deg (plain error; error clustered by batter)  -45/-30        |   -30/-15        |   -15/0          |     0/15         |    15/30         |    30/45        
+  A. as test34 A2 (climb only)                    -3.9 (0.3;0.4) |  -1.8 (0.3;0.3) |  +0.8 (0.3;0.3) |  +1.2 (0.3;0.3) |  +1.7 (0.3;0.3) |  +0.9 (0.4;0.4)
+  B. + pitch height (quadratic)                   -2.4 (0.4;0.5) |  +0.0 (0.4;0.5) |  +3.5 (0.3;0.4) |  +4.2 (0.3;0.4) |  +4.8 (0.4;0.4) |  +3.1 (0.5;0.6)
+  C. + pitch side (quadratic)                     -3.3 (0.3;0.4) |  -1.2 (0.3;0.3) |  +1.2 (0.3;0.3) |  +1.3 (0.3;0.3) |  +1.3 (0.3;0.3) |  +0.1 (0.4;0.4)
+  D. + height and side and their product          -1.3 (0.4;0.6) |  +1.3 (0.4;0.5) |  +4.7 (0.4;0.4) |  +5.1 (0.4;0.4) |  +4.6 (0.4;0.4) |  +2.0 (0.5;0.6)
+  E. + pitch speed                                -3.7 (0.3;0.4) |  -1.7 (0.3;0.3) |  +0.8 (0.3;0.3) |  +1.2 (0.3;0.3) |  +1.7 (0.3;0.3) |  +0.9 (0.4;0.4)
+  F. + pitch type group (6)                       -3.5 (0.3;0.4) |  -1.5 (0.3;0.3) |  +1.0 (0.3;0.3) |  +1.3 (0.3;0.3) |  +2.0 (0.3;0.3) |  +1.0 (0.4;0.4)
+  G. + pitch movement (side, rise)                -3.6 (0.3;0.4) |  -1.5 (0.3;0.3) |  +0.9 (0.3;0.3) |  +1.3 (0.3;0.3) |  +1.9 (0.3;0.3) |  +0.9 (0.4;0.4)
+  H. + bat speed, swing length                    -3.2 (0.3;0.4) |  -1.1 (0.3;0.3) |  +1.5 (0.3;0.3) |  +1.7 (0.3;0.3) |  +2.5 (0.3;0.3) |  +1.7 (0.4;0.4)
+  I. + pitcher hand, same hand, batter side       -4.3 (0.3;0.4) |  -2.2 (0.3;0.3) |  +0.6 (0.3;0.3) |  +1.2 (0.3;0.3) |  +1.8 (0.3;0.3) |  +1.2 (0.4;0.4)
+  J. + park and month                             -4.0 (0.3;0.3) |  -1.8 (0.2;0.3) |  +0.7 (0.2;0.2) |  +1.1 (0.2;0.3) |  +1.7 (0.3;0.3) |  +1.1 (0.3;0.3)
+  K. flexible speed/launch/direction terms        -3.9 (0.3;0.4) |  -1.9 (0.3;0.3) |  +0.8 (0.3;0.3) |  +1.1 (0.3;0.3) |  +1.7 (0.3;0.3) |  +0.9 (0.4;0.4)
+  L. batter fixed effect (within batter)          -4.4 (0.4;0.4) |  -3.1 (0.3;0.3) |  -0.5 (0.3;0.3) |  +0.0 (0.3;0.3) |  +0.9 (0.4;0.3) |  +0.8 (0.5;0.4)
+  M. batter-season fixed effect                   -4.5 (0.4;0.5) |  -3.2 (0.4;0.4) |  -0.5 (0.3;0.3) |  -0.0 (0.3;0.4) |  +0.8 (0.4;0.4) |  +0.5 (0.5;0.5)
+  N. B-K together, no batter effect               -2.3 (0.4;0.5) |  +0.1 (0.4;0.4) |  +4.1 (0.4;0.4) |  +5.0 (0.4;0.4) |  +4.8 (0.4;0.4) |  +2.5 (0.5;0.5)
+  O. B-K together + batter effect                 +0.7 (0.8;0.9) |  +1.1 (0.7;0.7) |  +5.6 (0.6;0.6) |  +5.9 (0.6;0.6) |  +6.4 (0.7;0.6) |  +3.4 (0.8;0.8)
+  P. B-K together + batter-season effect          +0.6 (0.9;1.0) |  +1.3 (0.8;0.7) |  +5.8 (0.7;0.7) |  +5.6 (0.7;0.7) |  +6.5 (0.8;0.7) |  +3.9 (0.9;1.0)
+  Q. O + bat level direction (A3)                 +0.8 (0.8;0.9) |  +1.1 (0.7;0.7) |  +5.6 (0.6;0.6) |  +5.8 (0.6;0.6) |  +6.3 (0.7;0.6) |  +3.4 (0.8;0.8)
+  R. O + contact point (2 intercepts)             +0.7 (0.8;0.9) |  +1.6 (0.7;0.7) |  +5.8 (0.6;0.6) |  +5.8 (0.6;0.7) |  +5.8 (0.7;0.7) |  +2.5 (0.8;0.8)
+  S. A + bat level direction only (A3)            -3.9 (0.3;0.4) |  -1.8 (0.3;0.3) |  +0.8 (0.3;0.3) |  +1.1 (0.3;0.3) |  +1.7 (0.3;0.3) |  +0.9 (0.4;0.4)
+  T. A + contact point only                       -3.0 (0.3;0.4) |  -0.8 (0.3;0.4) |  +1.5 (0.3;0.3) |  +1.7 (0.3;0.3) |  +1.5 (0.3;0.3) |  +0.0 (0.4;0.4)
+
+3. The three years apart (2024 2025 2026, sd across them), launch 30-45, 88 up
+  A. as test34 A2 (climb only)   -3.8 -4.1 -3.8 sd 0.1 | -1.4 -1.6 -2.6 sd 0.6 | +0.8 +0.8 +0.6 sd 0.2 | +0.8 +1.6 +1.0 sd 0.4 | +2.3 +1.7 +1.2 sd 0.5 | +1.4 +1.4 -0.0 sd 0.8
+  D. + height and side and their -1.1 -1.1 -1.5 sd 0.2 | +1.8 +1.7 +0.3 sd 0.9 | +5.0 +4.5 +4.5 sd 0.3 | +5.0 +5.7 +4.4 sd 0.6 | +5.1 +4.7 +4.1 sd 0.5 | +3.4 +2.0 +1.0 sd 1.2
+  L. batter fixed effect (within -4.4 -5.4 -3.8 sd 0.8 | -2.9 -3.3 -3.6 sd 0.3 | -0.6 -0.3 -0.7 sd 0.2 | +0.1 -0.1 -0.3 sd 0.2 | +1.3 +1.5 -0.2 sd 0.9 | +0.6 +0.5 +0.4 sd 0.1
+  N. B-K together, no batter eff -2.0 -2.3 -2.5 sd 0.3 | +0.8 +0.1 -0.2 sd 0.5 | +4.5 +3.8 +3.8 sd 0.4 | +4.9 +5.4 +4.8 sd 0.3 | +5.0 +5.1 +4.6 sd 0.3 | +3.9 +2.0 +2.3 sd 1.0
+  O. B-K together + batter effec +1.3 -1.2 +1.0 sd 1.4 | +2.8 +0.8 +0.7 sd 1.2 | +5.7 +5.8 +5.3 sd 0.3 | +6.2 +6.0 +4.9 sd 0.7 | +5.5 +7.5 +6.8 sd 1.0 | +5.7 +2.5 +3.1 sd 1.7
+
+4. Batting sides apart under O (everything + batter effect)
+  tilt, ft per 10 deg (plain error; error clustered by batter)  -45/-30        |   -30/-15        |   -15/0          |     0/15         |    15/30         |    30/45        
+  bats R                                          +0.5 (1.1;1.0) |  +1.3 (0.9;0.8) |  +5.2 (0.8;0.8) |  +5.3 (0.8;0.8) |  +6.1 (0.9;0.9) |  +4.0 (1.1;1.1)
+  bats L                                          +1.3 (1.3;1.3) |  +0.9 (1.1;1.1) |  +6.2 (1.0;0.9) |  +6.6 (1.0;1.1) |  +6.3 (1.0;1.0) |  +1.5 (1.2;1.2)
+  pitcher throws R (spec D + batter)              +2.3 (1.0;1.1) |  +3.1 (0.8;0.8) |  +6.8 (0.8;0.8) |  +7.9 (0.8;0.8) |  +6.7 (0.8;0.8) |  +2.6 (1.0;0.9)
+  pitcher throws L (spec D + batter)              +4.7 (2.0;2.0) |  +1.0 (1.7;1.8) |  +6.3 (1.4;1.5) |  +4.7 (1.3;1.3) |  +5.8 (1.6;1.8) |  +2.8 (1.9;1.7)
+
+5. Low, middle, high pitches apart (thirds of pitch height among these balls), launch 30-45, 88 up
+   cuts at 2.26 and 2.72 ft; mean tilt in each third 36.3 32.0 26.9; tilt sd 5.5 5.1 5.7
+  tilt, ft per 10 deg (plain error; error clustered by batter)  -45/-30        |   -30/-15        |   -15/0          |     0/15         |    15/30         |    30/45        
+  low third, climb only                           -2.6 (0.6;0.6) |  -0.4 (0.6;0.6) |  +1.8 (0.5;0.6) |  +2.4 (0.5;0.6) |  +4.2 (0.6;0.6) |  +0.6 (0.7;0.7)
+  low third, + height, side in it                 -0.5 (0.8;0.8) |  +2.1 (0.7;0.7) |  +4.1 (0.7;0.7) |  +4.6 (0.6;0.7) |  +5.0 (0.7;0.7) |  -0.4 (0.8;0.8)
+  low third, + height, side, batter effect        +4.2 (1.8;1.8) |  +4.8 (1.4;1.3) |  +6.2 (1.2;1.2) |  +4.8 (1.2;1.3) |  +5.9 (1.3;1.3) |  +1.9 (1.3;1.0)
+  middle third, climb only                        -2.5 (0.7;0.8) |  +0.3 (0.6;0.7) |  +3.5 (0.6;0.6) |  +3.7 (0.6;0.7) |  +4.6 (0.7;0.7) |  +3.2 (0.8;0.8)
+  middle third, + height, side in it              -1.1 (0.8;0.9) |  +2.1 (0.7;0.8) |  +5.3 (0.7;0.7) |  +4.6 (0.7;0.7) |  +4.4 (0.7;0.8) |  +2.8 (0.9;0.9)
+  middle third, + height, side, batter effect     +6.0 (1.6;1.5) |  +2.5 (1.4;1.3) |  +7.8 (1.3;1.3) |  +5.5 (1.3;1.2) |  +6.3 (1.4;1.5) |  +4.1 (1.8;1.7)
+  high third, climb only                          -3.6 (0.6;0.7) |  -1.8 (0.5;0.6) |  +2.9 (0.5;0.5) |  +3.6 (0.5;0.5) |  +3.2 (0.6;0.6) |  +3.8 (0.8;0.8)
+  high third, + height, side in it                -2.0 (0.7;0.8) |  -0.1 (0.6;0.7) |  +4.6 (0.6;0.6) |  +5.9 (0.6;0.6) |  +4.3 (0.7;0.7) |  +4.0 (0.9;1.0)
+  high third, + height, side, batter effect       +0.9 (1.8;1.9) |  +2.2 (1.3;1.4) |  +5.7 (1.3;1.2) |  +7.7 (1.3;1.3) |  +8.2 (1.4;1.3) |  +7.0 (2.0;2.5)
+  inside / middle / outside thirds of pitch side
+  outside third, + height, side in it             -1.4 (0.6;0.8) |  +2.0 (0.6;0.7) |  +5.1 (0.6;0.7) |  +5.8 (0.7;0.7) |  +4.0 (0.9;0.9) |  -0.2 (1.3;1.2)
+  middle third, + height, side in it              -1.0 (0.7;0.8) |  +1.1 (0.7;0.7) |  +4.6 (0.6;0.7) |  +4.4 (0.7;0.7) |  +4.6 (0.8;0.8) |  +1.1 (1.0;1.0)
+  inside third, + height, side in it              -1.2 (1.1;1.2) |  +0.2 (0.9;0.8) |  +4.2 (0.7;0.6) |  +5.1 (0.6;0.6) |  +4.8 (0.6;0.5) |  +2.9 (0.6;0.7)
+
+6. Between batters against within a batter (Mundlak): tilt split into the batter's mean tilt (all balls in play with tilt) and the swing's gap from it; controls D
+   within a batter, swing to swing :  +1.3 (0.7;0.8) |  +2.0 (0.6;0.7) |  +6.2 (0.6;0.6) |  +6.1 (0.6;0.6) |  +5.7 (0.6;0.6) |  +2.6 (0.7;0.8)
+   between batters (mean tilt)     :  -2.6 (gap -3.9, 0.9;1.1) |  +0.9 (gap -1.0, 0.8;0.9) |  +3.8 (gap -2.5, 0.7;0.8) |  +4.3 (gap -1.8, 0.7;0.9) |  +3.7 (gap -2.1, 0.8;0.9) |  +1.6 (gap -1.0, 1.0;1.0)
+
+7. Launch 20-29, 88 up (the contrast row) under the same controls
+  tilt, ft per 10 deg (plain error; error clustered by batter)  -45/-30        |   -30/-15        |   -15/0          |     0/15         |    15/30         |    30/45        
+  A. as test34 A2 (climb only)                    -5.8 (0.3;0.4) |  -3.7 (0.2;0.3) |  -2.4 (0.2;0.2) |  -2.5 (0.2;0.3) |  -4.1 (0.3;0.3) |  -7.1 (0.3;0.5)
+  D. + height and side and their product          -5.0 (0.4;0.6) |  -3.4 (0.3;0.4) |  -3.3 (0.3;0.4) |  -5.9 (0.4;0.4) | -10.1 (0.4;0.5) | -14.5 (0.4;0.6)
+  L. batter fixed effect (within batter)          -6.0 (0.4;0.4) |  -3.4 (0.3;0.3) |  -1.6 (0.3;0.3) |  -1.0 (0.3;0.3) |  -1.4 (0.4;0.4) |  -3.5 (0.4;0.4)
+  N. B-K together, no batter effect               -5.4 (0.4;0.6) |  -3.7 (0.3;0.4) |  -3.8 (0.3;0.4) |  -5.9 (0.4;0.4) |  -9.5 (0.4;0.5) | -13.9 (0.4;0.6)
+  O. B-K together + batter effect                 -6.7 (0.8;0.8) |  -3.7 (0.6;0.6) |  -4.9 (0.6;0.6) |  -8.1 (0.6;0.7) | -11.1 (0.6;0.8) | -17.3 (0.7;0.8)
+
+8. The opposite line less the pull line, and the opposite line less the middle two, under each (difference of tilt rows; clustered errors combined as independent)
+  A. as test34 A2 (climb only)                   opp - pull  -4.8 (0.5) | opp - middle  -4.9 (0.4) | pull - middle  -0.0 (0.4)
+  D. + height and side and their product         opp - pull  -3.3 (0.9) | opp - middle  -6.2 (0.7) | pull - middle  -2.8 (0.7)
+  H. + bat speed, swing length                   opp - pull  -4.8 (0.5) | opp - middle  -4.8 (0.4) | pull - middle  +0.0 (0.4)
+  L. batter fixed effect (within batter)         opp - pull  -5.2 (0.6) | opp - middle  -4.2 (0.5) | pull - middle  +1.0 (0.5)
+  N. B-K together, no batter effect              opp - pull  -4.9 (0.7) | opp - middle  -6.9 (0.5) | pull - middle  -2.0 (0.6)
+  O. B-K together + batter effect                opp - pull  -2.7 (1.2) | opp - middle  -5.0 (1.0) | pull - middle  -2.3 (0.9)
+  Q. O + bat level direction (A3)                opp - pull  -2.6 (1.2) | opp - middle  -4.9 (1.0) | pull - middle  -2.3 (0.9)
+
+NOTE: rows Q and S of section 2 above turned the bat-direction column the wrong way (it is already mirrored by hand); the corrected rows are at the top of out2.txt. Nothing else is affected.

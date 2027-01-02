@@ -1,0 +1,75 @@
+CHECK 4. balls with no tilt recorded (launch 30-45, 88 up, within 45 deg, no Colorado, carry known)
+  balls 33002, no tilt or climb 1344 (4.1%); by year: {2024: '706 of 10935', 2025: '336 of 11153', 2026: '302 of 10914'}
+  2024 share missing by month: {3: 1.0, 4: 0.11, 5: 0.031, 6: 0.031, 7: 0.024, 8: 0.028, 9: 0.031} | 2025-26: {3: 0.015, 4: 0.028, 5: 0.024, 6: 0.032, 7: 0.026, 8: 0.033, 9: 0.034}
+  share missing by side: -45/-30: 0.033 -30/-15: 0.038 -15/0: 0.039 0/15: 0.044 15/30: 0.043 30/45: 0.047
+  carry residual (ft; after speed, launch, direction, year) of balls with no tilt less balls with tilt, by side (se), n missing; then 2025-26 only
+    all years +1.7 (1.2) 137 | -1.2 (1.0) 213 | +0.4 (1.0) 265 | -0.0 (1.0) 291 | +0.7 (1.0) 246 | +1.1 (1.0) 192
+    2025-26 +5.8 (1.9) 63 | +0.3 (1.6) 97 | +2.4 (1.4) 135 | +1.5 (1.4) 124 | +2.9 (1.6) 123 | +0.7 (1.4) 96
+  mean speed / launch of missing vs present: 97.5/36.0 vs 97.0/36.2 ; hr share 0.230 vs 0.197
+  worst case: if every missing ball sat at tilt +/-1 sd with its own residual, how far could the opposite-line slope move? share missing there x |resid gap| is the scale; see numbers above
+
+CHECK 5. the field, not the bat
+5a. home_team fixed effects
+   -45/-30  n  4048 swing_pat  -4.0 (0.3; cl 0.3) yrs -4.0 -4.2 -3.8 sd 0.2
+   -30/-15  n  5411 swing_pat  -1.8 (0.3; cl 0.3) yrs -1.5 -1.6 -2.1 sd 0.4
+   -15/0    n  6459 swing_pat  +0.7 (0.2; cl 0.2) yrs +0.9 +0.6 +0.5 sd 0.2
+     0/15   n  6336 swing_pat  +1.1 (0.3; cl 0.3) yrs +1.0 +1.5 +1.1 sd 0.3
+    15/30   n  5496 swing_pat  +1.7 (0.3; cl 0.3) yrs +2.3 +1.6 +1.5 sd 0.4
+    30/45   n  3908 swing_pat  +1.0 (0.3; cl 0.3) yrs +1.1 +1.4 +0.4 sd 0.5
+5b. home_team x year fixed effects
+   -45/-30  n  4048 swing_pat  -4.0 (0.3; cl 0.3)
+   -30/-15  n  5411 swing_pat  -1.7 (0.3; cl 0.3)
+   -15/0    n  6459 swing_pat  +0.7 (0.2; cl 0.2)
+     0/15   n  6336 swing_pat  +1.2 (0.3; cl 0.3)
+    15/30   n  5496 swing_pat  +1.8 (0.3; cl 0.3)
+    30/45   n  3908 swing_pat  +1.0 (0.3; cl 0.3)
+5c. parks with a roof (AZ HOU MIA MIL SEA TEX TOR, TB but 2025)
+   -45/-30  n  1038 swing_pat  -3.9 (0.5; cl 0.6) yrs -4.6 -4.0 -3.0 sd 0.8
+   -30/-15  n  1386 swing_pat  -1.4 (0.4; cl 0.5) yrs -1.3 -1.2 -2.0 sd 0.4
+   -15/0    n  1636 swing_pat  +0.0 (0.4; cl 0.4) yrs +0.5 +0.9 -1.3 sd 1.2
+     0/15   n  1664 swing_pat  +1.6 (0.4; cl 0.5) yrs +1.5 +1.8 +1.7 sd 0.2
+    15/30   n  1390 swing_pat  +2.5 (0.5; cl 0.5) yrs +3.4 +1.4 +2.7 sd 1.0
+    30/45   n  1011 swing_pat  +1.8 (0.5; cl 0.6) yrs +2.1 +3.3 +0.3 sd 1.5
+5d. open parks
+   -45/-30  n  3010 swing_pat  -3.8 (0.4; cl 0.4) yrs -3.5 -4.0 -3.9 sd 0.3
+   -30/-15  n  4025 swing_pat  -1.9 (0.3; cl 0.4) yrs -1.5 -1.7 -2.6 sd 0.6
+   -15/0    n  4823 swing_pat  +1.1 (0.3; cl 0.3) yrs +1.0 +0.8 +1.4 sd 0.3
+     0/15   n  4672 swing_pat  +1.0 (0.3; cl 0.3) yrs +0.6 +1.6 +0.8 sd 0.5
+    15/30   n  4106 swing_pat  +1.5 (0.4; cl 0.3) yrs +2.0 +1.8 +0.7 sd 0.7
+    30/45   n  2897 swing_pat  +0.7 (0.4; cl 0.5) yrs +1.1 +0.9 -0.0 sd 0.6
+5e. by field side and hand: left field = R pull / L opposite
+  bats R
+   -45/-30  n  2259 swing_pat  -3.9 (0.4; cl 0.4) yrs -4.2 -3.7 -3.7 sd 0.3
+   -30/-15  n  2910 swing_pat  -2.1 (0.3; cl 0.4) yrs -1.5 -2.1 -3.0 sd 0.7
+   -15/0    n  3489 swing_pat  +0.5 (0.3; cl 0.3) yrs +1.1 +0.6 -0.5 sd 0.8
+     0/15   n  3444 swing_pat  +1.3 (0.4; cl 0.4) yrs +1.2 +1.9 +0.6 sd 0.7
+    15/30   n  2945 swing_pat  +2.0 (0.4; cl 0.4) yrs +3.0 +2.1 +0.7 sd 1.2
+    30/45   n  2009 swing_pat  +1.6 (0.5; cl 0.5) yrs +1.5 +2.9 +0.6 sd 1.2
+  bats L
+   -45/-30  n  1789 swing_pat  -4.5 (0.5; cl 0.6) yrs -3.9 -5.2 -4.4 sd 0.7
+   -30/-15  n  2501 swing_pat  -2.0 (0.4; cl 0.5) yrs -1.9 -1.5 -2.5 sd 0.5
+   -15/0    n  2970 swing_pat  +0.8 (0.4; cl 0.4) yrs +0.2 +0.9 +1.3 sd 0.6
+     0/15   n  2892 swing_pat  +1.2 (0.4; cl 0.5) yrs +0.5 +1.3 +1.4 sd 0.5
+    15/30   n  2551 swing_pat  +1.5 (0.4; cl 0.4) yrs +1.3 +1.5 +1.8 sd 0.3
+    30/45   n  1899 swing_pat  +0.2 (0.5; cl 0.5) yrs +1.3 -0.4 -0.5 sd 1.0
+5f. leave one park out: range of the tilt coef at the opposite line and at the pull line
+  -45/-30: min -4.0 max -3.8 over 29 parks left out
+  30/45: min +0.8 max +1.1 over 29 parks left out
+5g. per park, the opposite-line coef (29 parks): how many negative, median, weighted mean; pull line likewise
+  -45/-30: parks 29, negative 29, median -3.9, precision-weighted mean -3.9 (0.3), sd across parks 1.5
+  30/45: parks 29, negative 9, median +1.2, precision-weighted mean +0.9 (0.3), sd across parks 2.2
+5h. home half against visiting half (inning_topbot): batter at home = Bot
+  visitors batting
+   -45/-30  n  2026 swing_pat  -3.6 (0.4; cl 0.5) yrs -3.8 -3.7 -3.4 sd 0.2
+   -30/-15  n  2708 swing_pat  -1.9 (0.4; cl 0.4) yrs -1.5 -2.6 -1.8 sd 0.6
+   -15/0    n  3254 swing_pat  +0.7 (0.3; cl 0.3) yrs +0.5 +0.6 +1.0 sd 0.3
+     0/15   n  3215 swing_pat  +1.7 (0.4; cl 0.4) yrs +1.6 +2.1 +1.1 sd 0.5
+    15/30   n  2741 swing_pat  +1.8 (0.4; cl 0.4) yrs +1.8 +1.9 +1.7 sd 0.1
+    30/45   n  1966 swing_pat  +0.9 (0.5; cl 0.5) yrs +0.8 +1.9 +0.0 sd 0.9
+  home batting
+   -45/-30  n  2022 swing_pat  -4.2 (0.4; cl 0.5) yrs -3.8 -4.4 -4.3 sd 0.3
+   -30/-15  n  2703 swing_pat  -1.8 (0.4; cl 0.4) yrs -1.4 -0.6 -3.4 sd 1.4
+   -15/0    n  3205 swing_pat  +0.9 (0.4; cl 0.4) yrs +1.2 +1.2 +0.2 sd 0.6
+     0/15   n  3121 swing_pat  +0.7 (0.4; cl 0.4) yrs -0.2 +1.2 +0.9 sd 0.7
+    15/30   n  2755 swing_pat  +1.7 (0.4; cl 0.4) yrs +2.7 +1.5 +0.7 sd 1.0
+    30/45   n  1942 swing_pat  +1.0 (0.5; cl 0.5) yrs +1.9 +1.0 +0.0 sd 0.9

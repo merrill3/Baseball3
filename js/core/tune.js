@@ -1320,6 +1320,15 @@
     //     over MLB's own fair chances in each run group is 1, so out stays MLB's rate there (tools/lib/audit/r24-07b2y3c2/two740.py).
     catch: null,
     drop: null,
+    // Step 7b2y3d (state.md 744), two levers, null is off. Every number is MLB's 2024 to 2026 (tools/lib/audit/r24-07b2y3d/plan.md, out/arm744.txt); the chance of an error isn't touched.
+    //   bases { fumble, wild, catch, dropOut, dropIn }: where everyone ends after an error that lost an out, by kind (dropOut, dropIn: an outfielder's drop, anyone else's).
+    //     A kind left out plays as with null. The failed feed to second isn't here: BALL.two.err has its bases. Each { bat, run }: bat, the batter's share at [first, second, third, home];
+    //     run [from first, from second, from third], each [the batter stayed at first, the batter went past], each the shares taking [0, 1, 2, 3 bases], or four of those lists:
+    //     [free and under two out, free and two out, forced and under two out, forced and two out].
+    //   steal { p, alone, third, who }: in place of stealThrow. p: the chance a made steal's throw gets away. The runner thrown at takes, on a steal of second, alone [1, 2 bases],
+    //     or with a runner on third, who scores, third [0, 1, 2]; on a steal of third, home. who { pos: share }: who is charged.
+    bases: null,
+    steal: null,
     // R2.3r6 (state.md 337): catcher's interference, a chance per plate appearance at the batter's first swing (fitted on
     // seeds 13-14 to B-Ref's XI, 0.019 a team-game, r1 290), and the catcher's throw getting away on a steal that was safe,
     // a chance per such throw (fitted on seeds 13-14 to 0.010 a team-game, a measured ceiling, r6 fix (b))

@@ -1,0 +1,39 @@
+rows: a word is one list, or [free under two out, free two out, forced under two, forced two out]; n behind each
+
+fumble bat [0.924, 0.0737, 0.0024, 0.0] (n 1697)
+   from 1: stayed [0.0, 0.8504, 0.147, 0.0026] (n 381) | went [0.0, 0.0, 0.6667, 0.3333] (n 42)
+   from 2 both stand; the four cells [109, 69, 59, 86]
+   from 2: stayed [[0.3578, 0.4862, 0.156], [0.029, 0.6232, 0.3478], [0.0, 0.6949, 0.3051], [0.0, 0.7674, 0.2326]] (n 323) | went [0.0, 0.0286, 0.9714] (n 35) | split by out, force
+   from 3 both stand; the four cells [71, 52, 21, 37]
+   from 3: stayed [[0.1193, 0.8807], [0.0, 1.0], [0.1193, 0.8807], [0.0, 1.0]] (n 204) | went [[0.1193, 0.8807], [0.0, 1.0], [0.1193, 0.8807], [0.0, 1.0]] (n 204) (went thin, 23: one row) | split by out
+
+wild bat [0.7628, 0.2255, 0.0117, 0.0] (n 1113)
+   from 1: stayed [0.0, 0.6621, 0.3379, 0.0] (n 145) | went [0.0, 0.0, 0.7273, 0.2727] (n 55)
+   from 2 both stand; the four cells [58, 47, 27, 29]
+   from 2: stayed [[0.1524, 0.5619, 0.2857], [0.1524, 0.5619, 0.2857], [0.0, 0.5536, 0.4464], [0.0, 0.5536, 0.4464]] (n 161) | went [0.0, 0.1562, 0.8438] (n 64) | split by force
+   from 3: stayed [[0.0976, 0.9024], [0.0, 1.0], [0.0976, 0.9024], [0.0, 1.0]] (n 78) | went [0.0, 1.0] (n 44) | split by out
+
+catch bat [0.8974, 0.1026, 0.0, 0.0] (n 195)
+   from 1: stayed [0.0, 0.8333, 0.1389, 0.0278] (n 36) | went [0.0, 0.0, 0.8889, 0.1111] (n 9) (went thin, 3: all who took two or more)
+   from 2: stayed [0.0545, 0.6, 0.3455] (n 55) | went [0.0545, 0.6, 0.3455] (n 55) (went thin, 4: one row)
+   from 3: stayed [0.0, 1.0] (n 30) | went [0.0, 1.0] (n 30) (went thin, 5: one row)
+
+feed bat [0.9081, 0.0903, 0.0016, 0.0] (n 620)
+   from 1: stayed [0.0, 0.7798, 0.2202, 0.0] (n 563) | went [0.0, 0.0, 0.8421, 0.1579] (n 57)
+   from 2: stayed [0.0, 0.6867, 0.3133] (n 166) | went [0.0, 0.6867, 0.3133] (n 166) (went thin, 13: one row)
+   from 3: stayed [0.0, 1.0] (n 82) | went [0.0, 1.0] (n 82) (went thin, 13: one row)
+
+dropOut bat [0.3148, 0.6111, 0.0694, 0.0046] (n 216)
+   from 1: stayed [0.0, 0.8696, 0.087, 0.0435] (n 23) | went [0.0, 0.0, 0.6897, 0.3103] (n 29) (went thin, 26: all who took two or more)
+   from 2: stayed [0.0851, 0.4043, 0.5106] (n 47) | went [0.0851, 0.4043, 0.5106] (n 47) (went thin, 26: one row)
+   from 3: stayed [0.0, 1.0] (n 22) | went [0.0, 1.0] (n 22) (went thin, 12: one row)
+
+dropIn bat [0.8129, 0.1727, 0.0144, 0.0] (n 139)
+   from 1: stayed [0.0, 0.7273, 0.2273, 0.0455] (n 44) | went [0.0, 0.0, 0.6667, 0.3333] (n 15) (went thin, 3: all who took two or more)
+   from 2: stayed [0.0968, 0.3548, 0.5484] (n 31) | went [0.0968, 0.3548, 0.5484] (n 31) (went thin, 5: one row)
+   from 3: stayed [0.0, 1.0] (n 16) | went [0.0, 1.0] (n 16) (went thin, 5: one row)
+
+steal: 458 errors somebody moved on, of 9840 steals of second or third: {"p": 0.04654, "alone": [0.9827, 0.0173], "third": [0.3462, 0.6346, 0.0192], "who": {"C": 0.8996, "P": 0.0284, "SS": 0.024, "1B": 0.0218, "2B": 0.0175, "3B": 0.0087}}; alone n 347, a man on third n 54 (third scored on 54), steals of third n 57, scored on 57
+
+the feed's row is a read only (the architect): it stays BALL.two.err's and is not in the arms
+null copies add ['BALL.nil'] ; y6f is y6 without the fumble row

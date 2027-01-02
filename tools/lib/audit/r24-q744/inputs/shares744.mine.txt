@@ -1,0 +1,98 @@
+
+fumble: 1697 plays, 566 a season [603, 532, 562]; batter ends first..home [1568, 125, 4, 0]
+   test batter past first, who is on                 nobody 0.066 (1032), somebody 0.092 (665): -1.8 errors 
+   test batter past first, outs                      two out 0.071 (567), under two 0.079 (1130): -0.4 errors 
+  from 1: batter stayed: n 381, took 0..3 [0, 324, 56, 1]; batter went: n 42 [0, 0, 28, 14]
+   test from 1, two or more, outs                    two out 0.133 (211), under two 0.171 (170): -0.9 errors 
+  from 2: batter stayed: n 323, took 0..2 [41, 203, 79]; batter went: n 35 [0, 1, 34]
+   test from 2, one or more, outs                    two out 0.987 (155), under two 0.768 (168): +6.0 errors STANDS
+   test from 2, one or more, forced                  forced 1.000 (145), free 0.770 (178): +7.3 errors STANDS
+   test from 2, two, outs                            two out 0.284 (155), under two 0.208 (168): +1.0 errors 
+   test from 2, two, forced                          forced 0.262 (145), free 0.230 (178): +0.7 errors 
+  from 3: batter stayed: n 181, took 0..1 [13, 168]; batter went: n 23 [0, 23]
+   test from 3, scores, outs                         two out 1.000 (89), under two 0.859 (92): +3.9 errors STANDS
+   test from 3, scores, forced                       forced 1.000 (58), free 0.894 (123): +3.8 errors STANDS
+
+wild: 1113 plays, 371 a season [374, 366, 373]; batter ends first..home [849, 251, 13, 0]
+   test batter past first, who is on                 nobody 0.204 (731), somebody 0.301 (382): -1.7 errors 
+   test batter past first, outs                      two out 0.237 (355), under two 0.237 (758): -0.0 errors 
+  from 1: batter stayed: n 145, took 0..3 [0, 96, 49, 0]; batter went: n 55 [0, 0, 40, 15]
+   test from 1, two or more, outs                    two out 0.383 (81), under two 0.281 (64): +1.3 errors 
+  from 2: batter stayed: n 161, took 0..2 [16, 90, 55]; batter went: n 64 [0, 10, 54]
+   test from 2, one or more, outs                    two out 0.987 (76), under two 0.824 (85): +3.7 errors STANDS
+   test from 2, one or more, forced                  forced 1.000 (56), free 0.848 (105): +4.3 errors STANDS
+   test from 2, two, outs                            two out 0.447 (76), under two 0.247 (85): +2.7 errors STANDS
+   test from 2, two, forced                          forced 0.446 (56), free 0.286 (105): +2.0 errors STANDS
+  from 3: batter stayed: n 78, took 0..1 [4, 74]; batter went: n 44 [0, 44]
+   test from 3, scores, outs                         two out 1.000 (37), under two 0.902 (41): +2.1 errors STANDS
+   test from 3, scores, forced                       forced 21, free 57: too thin
+
+catch: 195 plays, 65 a season [82, 54, 59]; batter ends first..home [175, 20, 0, 0]
+   test batter past first, who is on                 nobody 0.107 (112), somebody 0.096 (83): +0.2 errors 
+   test batter past first, outs                      two out 0.149 (67), under two 0.078 (128): +1.4 errors 
+  from 1: batter stayed: n 36, took 0..3 [0, 30, 5, 1]; batter went: n 3 [0, 0, 3, 0]
+   test from 1, two or more, outs                    two out 19, under two 17: too thin
+  from 2: batter stayed: n 51, took 0..2 [3, 33, 15]; batter went: n 4 [0, 0, 4]
+   test from 2, one or more, outs                    two out 19, under two 32: too thin
+   test from 2, one or more, forced                  forced 16, free 35: too thin
+   test from 2, two, outs                            two out 19, under two 32: too thin
+   test from 2, two, forced                          forced 16, free 35: too thin
+  from 3: batter stayed: n 25, took 0..1 [0, 25]; batter went: n 5 [0, 5]
+   test from 3, scores, outs                         two out 8, under two 17: too thin
+   test from 3, scores, forced                       forced 7, free 18: too thin
+
+feed: 620 plays, 207 a season [195, 216, 209]; batter ends first..home [563, 56, 1, 0]
+   test batter past first, who is on                 nobody 0, somebody 620: too thin
+   test batter past first, outs                      two out 0, under two 620: too thin
+  from 1: batter stayed: n 563, took 0..3 [0, 439, 124, 0]; batter went: n 57 [0, 0, 48, 9]
+   test from 1, two or more, outs                    two out 0, under two 563: too thin
+  from 2: batter stayed: n 153, took 0..2 [0, 114, 39]; batter went: n 13 [0, 0, 13]
+   test from 2, one or more, outs                    two out 0, under two 153: too thin
+   test from 2, one or more, forced                  forced 153, free 0: too thin
+   test from 2, two, outs                            two out 0, under two 153: too thin
+   test from 2, two, forced                          forced 153, free 0: too thin
+  from 3: batter stayed: n 69, took 0..1 [0, 69]; batter went: n 13 [0, 13]
+   test from 3, scores, outs                         two out 0, under two 69: too thin
+   test from 3, scores, forced                       forced 26, free 43: too thin
+
+dropOut: 216 plays, 72 a season [70, 78, 68]; batter ends first..home [68, 132, 15, 1]
+   test batter past first, who is on                 nobody 0.756 (131), somebody 0.576 (85): +1.8 errors 
+   test batter past first, outs                      two out 0.710 (69), under two 0.673 (147): +0.5 errors 
+  from 1: batter stayed: n 23, took 0..3 [0, 20, 2, 1]; batter went: n 26 [0, 0, 18, 8]
+   test from 1, two or more, outs                    two out 4, under two 19: too thin
+  from 2: batter stayed: n 21, took 0..2 [4, 11, 6]; batter went: n 26 [0, 8, 18]
+   test from 2, one or more, outs                    two out 6, under two 15: too thin
+   test from 2, one or more, forced                  forced 10, free 11: too thin
+   test from 2, two, outs                            two out 6, under two 15: too thin
+   test from 2, two, forced                          forced 10, free 11: too thin
+  from 3: batter stayed: n 10, took 0..1 [0, 10]; batter went: n 12 [0, 12]
+   test from 3, scores, outs                         two out 3, under two 7: too thin
+   test from 3, scores, forced                       forced 4, free 6: too thin
+
+dropIn: 139 plays, 46 a season [60, 32, 47]; batter ends first..home [113, 24, 2, 0]
+   test batter past first, who is on                 nobody 0.243 (70), somebody 0.130 (69): +1.3 errors 
+   test batter past first, outs                      two out 0.196 (51), under two 0.182 (88): +0.2 errors 
+  from 1: batter stayed: n 44, took 0..3 [0, 32, 10, 2]; batter went: n 3 [0, 0, 0, 3]
+   test from 1, two or more, outs                    two out 22, under two 22: too thin
+  from 2: batter stayed: n 26, took 0..2 [3, 11, 12]; batter went: n 5 [0, 0, 5]
+   test from 2, one or more, outs                    two out 15, under two 11: too thin
+   test from 2, one or more, forced                  forced 13, free 13: too thin
+   test from 2, two, outs                            two out 15, under two 11: too thin
+   test from 2, two, forced                          forced 13, free 13: too thin
+  from 3: batter stayed: n 11, took 0..1 [0, 11]; batter went: n 5 [0, 5]
+   test from 3, scores, outs                         two out 8, under two 3: too thin
+   test from 3, scores, forced                       forced 0, free 11: too thin
+
+tests made 23, standing 9
+
+THE STEAL (runner counts of steals made with nobody caught on the play; K+ and W+ doors in)
+  plays with a steal made 9902, 3302 a season; runners 3449; with an error 477, 159.0 a season [162, 145, 170]; by who {'C': 422, '2B': 15, 'P': 13, 'SS': 13, '1B': 10, '3B': 4}
+  lead steal of 2: plays 8574, errors 402, share 0.0469 (0.0023); extra bases 0.. [18, 374, 7]
+  lead steal of 3: plays 1266, errors 61, share 0.0482 (0.0060); extra bases 0.. [4, 57, 0]
+  lead steal of 4: plays 62, errors 14, share 0.2258 (0.0531); extra bases 0.. [14, 0, 0]
+   test steal error, by the base stolen              third 0.048 (1266), second 0.047 (8574): +0.2 errors 
+   test steal of second, extra base, man on third    on 0.630 (54), not 0.997 (348): -3.8 errors STANDS
+  second, a man on third and not stealing: errors 54 of 1617 such steals; the runner went n 34, third scored 34; stayed n 18, scored 18
+  second, nobody on third: extra [0, 341, 6];  third: extra [4, 57], one-steal plays [4, 42]
+  by who and the base stolen: {2: {'C': 364, 'SS': 10, '1B': 10, 'P': 9, '2B': 8, '3B': 1}, 3: {'C': 51, 'P': 4, '3B': 3, 'SS': 2, '2B': 1}}
+  nobody moved on it at all: 4

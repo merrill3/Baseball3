@@ -1,0 +1,3 @@
+ok    exporter: exporter: the between-pitch events move the bases and the score columns, all five seen
+
+all tests passed (1)

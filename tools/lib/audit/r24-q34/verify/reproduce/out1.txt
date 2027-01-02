@@ -1,0 +1,31 @@
+rows read 373726 | duplicated (game,at bat,pitch) rows 0 | game types {'R': 373726}
+missing: hc_x 181 hc_y 181 hc_x present but hc_y missing 0 | stand values {'R': 206420, 'L': 167306} | home_team missing 0
+sign check: bats R, grounders with raw angle < 0 (third-base side): 0.747 ; mean p (pull plus) +12.3
+sign check: bats L, grounders with raw angle < 0 (third-base side): 0.237 ; mean p (pull plus) +15.7
+kept 345861 dropped for |p|>45: 12769
+cell launch 30-45, 88 up: balls 33002 with tilt 31658 with tilt and climb 31658 | bb_type {'fly_ball': 32951, 'line_drive': 50, 'popup': 1}
+share without tilt by year {2024: 0.065, 2025: 0.03, 2026: 0.028} | carry of balls without tilt less with tilt, raw mean 3.9 ft
+
+1. The fit of A2 again (same model), tilt per 10 degrees, with five errors: classical (what test34 printed), heteroskedastic, cluster by batter, cluster by game, and a bootstrap that redraws batters / games (400 draws)
+   -45/-30  balls  4048 batters  659 games 3091 | tilt -3.89 | classical 0.30 hc1 0.30 by batter 0.36 by game 0.30 | boot batter 0.35 boot game 0.31
+   -30/-15  balls  5411 batters  697 games 3740 | tilt -1.83 | classical 0.26 hc1 0.26 by batter 0.31 by game 0.27 | boot batter 0.30 boot game 0.27
+   -15/0    balls  6459 batters  728 games 4208 | tilt +0.77 | classical 0.25 hc1 0.25 by batter 0.26 by game 0.25 | boot batter 0.26 boot game 0.25
+     0/15   balls  6336 batters  713 games 4120 | tilt +1.17 | classical 0.26 hc1 0.26 by batter 0.29 by game 0.26 | boot batter 0.27 boot game 0.26
+    15/30   balls  5496 batters  678 games 3760 | tilt +1.73 | classical 0.30 hc1 0.27 by batter 0.28 by game 0.27 | boot batter 0.26 boot game 0.28
+    30/45   balls  3908 batters  621 games 2925 | tilt +0.94 | classical 0.36 hc1 0.34 by batter 0.37 by game 0.34 | boot batter 0.37 boot game 0.32
+
+2. The fit by year (no year terms) with the by-batter error; then the spread (sd) of the three yearly numbers
+   -45/-30   -3.79 (0.54) | -4.06 (0.60) | -3.83 (0.58) | sd of the three 0.15
+   -30/-15   -1.38 (0.46) | -1.62 (0.53) | -2.55 (0.52) | sd of the three 0.62
+   -15/0     +0.85 (0.46) | +0.85 (0.45) | +0.55 (0.44) | sd of the three 0.17
+     0/15    +0.79 (0.42) | +1.65 (0.49) | +0.96 (0.52) | sd of the three 0.45
+    15/30    +2.26 (0.46) | +1.70 (0.52) | +1.26 (0.52) | sd of the three 0.50
+    30/45    +1.37 (0.57) | +1.44 (0.60) | -0.00 (0.65) | sd of the three 0.81
+
+3. Does the tilt row survive other controls? tilt per 10 degrees (by-batter error). a: as A2; b: + pitch height and side (plate_z, plate_x toward the batter, squares); c: + a term for each batter (within-batter only); d: b and c together; e: batter means only (between batters: each ball gets its batter's mean tilt, own tilt left out)
+   -45/-30  balls  4047 |  a -3.89 (0.36) | b -1.28 (0.61) | c -4.39 (0.44) | d +4.14 (0.90) | e -3.14 (0.74) | corr tilt,plate_z -0.67; sd tilt within batter 5.0, of batter means 3.9
+   -30/-15  balls  5410 |  a -1.83 (0.31) | b +1.28 (0.51) | c -3.11 (0.33) | d +3.07 (0.71) | e +0.40 (0.67) | corr tilt,plate_z -0.67; sd tilt within batter 5.2, of batter means 3.8
+   -15/0    balls  6459 |  a +0.77 (0.26) | b +4.69 (0.42) | c -0.48 (0.31) | d +6.87 (0.61) | e +3.40 (0.58) | corr tilt,plate_z -0.66; sd tilt within batter 5.2, of batter means 3.7
+     0/15   balls  6335 |  a +1.17 (0.29) | b +5.10 (0.43) | c +0.03 (0.34) | d +6.47 (0.66) | e +4.22 (0.63) | corr tilt,plate_z -0.64; sd tilt within batter 5.1, of batter means 3.7
+    15/30   balls  5494 |  a +1.72 (0.28) | b +4.58 (0.44) | c +0.91 (0.34) | d +6.48 (0.67) | e +3.85 (0.63) | corr tilt,plate_z -0.62; sd tilt within batter 5.1, of batter means 3.7
+    30/45   balls  3908 |  a +0.94 (0.37) | b +2.06 (0.60) | c +0.84 (0.44) | d +3.05 (0.88) | e +1.83 (0.78) | corr tilt,plate_z -0.62; sd tilt within batter 4.9, of batter means 3.6

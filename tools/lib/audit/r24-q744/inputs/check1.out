@@ -1,0 +1,205 @@
+A. THE BATTER BY WHO IS ON (share past first; the session tested only nobody/somebody and outs)
+fumble 1697
+  nobody on vs somebody (session)          in 0.066 (1032; by year [374, 350, 308]) out 0.092 (665; by year [229, 182, 254]): rule -1.84 errors, counts alone -1.90 
+  man on first vs not                      in 0.099 (423; by year [150, 115, 158]) out 0.068 (1274; by year [453, 417, 404]): rule +1.45 errors, counts alone +1.92 
+  man on first vs other men on only        in 0.099 (423; by year [150, 115, 158]) out 0.079 (242; by year [79, 67, 96]): rule +0.78 errors, counts alone +0.92 
+  man on second vs not                     in 0.098 (358; by year [126, 94, 138]) out 0.070 (1339; by year [477, 438, 424]): rule +1.24 errors, counts alone +1.60 
+  man on third vs not                      in 0.113 (204; by year [66, 61, 77]) out 0.071 (1493; by year [537, 471, 485]): rule +1.55 errors, counts alone +1.81 
+     man on first       n 423  batter ends first..home [381, 39, 3, 0]  past first 0.099
+     no man on first    n 1274  batter ends first..home [1187, 86, 1, 0]  past first 0.068
+     nobody on          n 1032  batter ends first..home [964, 67, 1, 0]  past first 0.066
+     on, first empty    n 242  batter ends first..home [223, 19, 0, 0]  past first 0.079
+wild 1113
+  nobody on vs somebody (session)          in 0.204 (731; by year [257, 229, 245]) out 0.301 (382; by year [117, 137, 128]): rule -1.74 errors, counts alone -3.50 
+  man on first vs not                      in 0.275 (200; by year [61, 64, 75]) out 0.229 (913; by year [313, 302, 298]): rule +0.81 errors, counts alone +1.34 
+  man on first vs other men on only        in 0.275 (200; by year [61, 64, 75]) out 0.330 (182; by year [56, 73, 53]): rule -0.68 errors, counts alone -1.16 
+  man on second vs not                     in 0.284 (225; by year [67, 77, 81]) out 0.225 (888; by year [307, 289, 292]): rule +0.87 errors, counts alone +1.78 
+  man on third vs not                      in 0.361 (122; by year [36, 47, 39]) out 0.222 (991; by year [338, 319, 334]): rule +3.03 errors, counts alone +3.05 STANDS
+     man on first       n 200  batter ends first..home [145, 50, 5, 0]  past first 0.275
+     no man on first    n 913  batter ends first..home [704, 201, 8, 0]  past first 0.229
+     nobody on          n 731  batter ends first..home [582, 143, 6, 0]  past first 0.204
+     on, first empty    n 182  batter ends first..home [122, 58, 2, 0]  past first 0.330
+catch 195
+  nobody on vs somebody (session)          in 0.107 (112; by year [49, 30, 33]) out 0.096 (83; by year [33, 24, 26]): rule +0.25 errors, counts alone +0.25 
+  man on first vs not                      in 0.077 (39; by year [15, 10, 14]) out 0.109 (156; by year [67, 44, 45]): rule -0.65 errors, counts alone -0.65 
+  man on first vs other men on only        in 0.077 (39; by year [15, 10, 14]) out 0.114 (44; by year [18, 14, 12]): rule -0.57 errors, counts alone -0.57 
+  man on second vs not                     in 0.073 (55; by year [22, 15, 18]) out 0.114 (140; by year [60, 39, 41]): rule -0.94 errors, counts alone -0.94 
+  man on third vs not                      in 0.167 (30; by year [13, 7, 10]) out 0.091 (165; by year [69, 47, 49]): rule +1.00 errors, counts alone +1.06 
+     man on first       n  39  batter ends first..home [36, 3, 0, 0]  past first 0.077
+     no man on first    n 156  batter ends first..home [139, 17, 0, 0]  past first 0.109
+     nobody on          n 112  batter ends first..home [100, 12, 0, 0]  past first 0.107
+     on, first empty    n  44  batter ends first..home [39, 5, 0, 0]  past first 0.114
+dropOut 216
+  nobody on vs somebody (session)          in 0.756 (131; by year [40, 48, 43]) out 0.576 (85; by year [30, 30, 25]): rule +1.83 errors, counts alone +2.74 
+  man on first vs not                      in 0.531 (49; by year [20, 14, 15]) out 0.731 (167; by year [50, 64, 53]): rule -1.74 errors, counts alone -2.53 
+  man on first vs other men on only        in 0.531 (49; by year [20, 14, 15]) out 0.639 (36; by year [10, 16, 10]): rule -0.80 errors, counts alone -1.01 
+  man on second vs not                     in 0.553 (47; by year [15, 17, 15]) out 0.722 (169; by year [55, 61, 53]): rule -2.10 errors, counts alone -2.10 STANDS
+  man on third vs not                      22 / 194 too thin (0.545, 0.701)
+     man on first       n  49  batter ends first..home [23, 25, 1, 0]  past first 0.531
+     no man on first    n 167  batter ends first..home [45, 107, 14, 1]  past first 0.731
+     nobody on          n 131  batter ends first..home [32, 89, 9, 1]  past first 0.756
+     on, first empty    n  36  batter ends first..home [13, 18, 5, 0]  past first 0.639
+dropIn 139
+  nobody on vs somebody (session)          in 0.243 (70; by year [33, 16, 21]) out 0.130 (69; by year [27, 16, 26]): rule +1.30 errors, counts alone +1.72 
+  man on first vs not                      in 0.064 (47; by year [20, 9, 18]) out 0.250 (92; by year [40, 23, 29]): rule -3.24 errors, counts alone -3.24 STANDS
+  man on first vs other men on only        47 / 22 too thin (0.064, 0.273)
+  man on second vs not                     in 0.161 (31; by year [11, 9, 11]) out 0.194 (108; by year [49, 23, 36]): rule -0.37 errors, counts alone -0.43 
+  man on third vs not                      16 / 123 too thin (0.312, 0.171)
+     man on first       n  47  batter ends first..home [44, 2, 1, 0]  past first 0.064
+     no man on first    n  92  batter ends first..home [69, 22, 1, 0]  past first 0.250
+     nobody on          n  70  batter ends first..home [53, 16, 1, 0]  past first 0.243
+     on, first empty    n  22  batter ends first..home [16, 6, 0, 0]  past first 0.273
+
+B. EACH ROW ON MLB'S OWN BASE STATES AND OUTS (exact, no draws) AGAINST MLB'S OWN MARGINAL
+fumble  (1697 errors)
+   batter past first                    n 1697   row gives 0.076   MLB 0.076   diff +0.000  (+0.0 count errors)
+   runs on the play                     n 1697   row gives 0.197   MLB 0.188   diff +0.009
+   run value of the ends                n 1697   row gives 0.448   MLB 0.446   diff +0.002
+   run value, nobody on                 n 1032   row gives 0.308   MLB 0.305   diff +0.003
+   from second, moves                   n  358   row gives 0.884   MLB 0.885   diff -0.002  (-0.1 count errors)
+   from second, home                    n  358   row gives 0.349   MLB 0.316   diff +0.033  (+1.3 count errors)
+   from third, home                     n  204   row gives 0.970   MLB 0.936   diff +0.034  (+2.0 count errors)
+   from second home, first empty        n  193   row gives 0.285   MLB 0.285   diff +0.000  (+0.0 count errors)
+   run value, somebody on               n  665   row gives 0.666   MLB 0.665   diff +0.001
+   batter past first, man on first      n  423   row gives 0.076   MLB 0.099   diff -0.023  (-1.6 count errors)
+   from first, two or more              n  423   row gives 0.214   MLB 0.234   diff -0.020  (-1.0 count errors)
+   from first, home                     n  423   row gives 0.029   MLB 0.035   diff -0.006  (-0.7 count errors)
+   run value, man on first              n  423   row gives 0.680   MLB 0.680   diff +0.000
+   from second home, man on first too   n  165   row gives 0.423   MLB 0.352   diff +0.071  (+1.9 count errors)
+wild  (1113 errors)
+   batter past first                    n 1113   row gives 0.237   MLB 0.237   diff +0.000  (+0.0 count errors)
+   runs on the play                     n 1113   row gives 0.226   MLB 0.217   diff +0.008
+   run value of the ends                n 1113   row gives 0.481   MLB 0.480   diff +0.001
+   run value, nobody on                 n  731   row gives 0.332   MLB 0.324   diff +0.007
+   batter past first, man on first      n  200   row gives 0.237   MLB 0.275   diff -0.038  (-1.2 count errors)
+   from first, two or more              n  200   row gives 0.495   MLB 0.520   diff -0.025  (-0.7 count errors)
+   from first, home                     n  200   row gives 0.073   MLB 0.075   diff -0.002  (-0.1 count errors)
+   from third, home                     n  122   row gives 0.982   MLB 0.967   diff +0.015  (+0.9 count errors)
+   run value, man on first              n  200   row gives 0.825   MLB 0.812   diff +0.013
+   run value, somebody on               n  382   row gives 0.767   MLB 0.779   diff -0.012
+   from second, moves                   n  225   row gives 0.922   MLB 0.929   diff -0.007  (-0.4 count errors)
+   from second, home                    n  225   row gives 0.519   MLB 0.484   diff +0.034  (+1.0 count errors)
+   from second home, first empty        n  151   row gives 0.420   MLB 0.437   diff -0.017  (-0.4 count errors)
+   from second home, man on first too   n   74   row gives 0.720   MLB 0.581   diff +0.139  (+2.4 count errors)
+catch  (195 errors)
+   batter past first                    n  195   row gives 0.103   MLB 0.103   diff +0.000  (+0.0 count errors)
+   from second, moves                   n   55   row gives 0.965   MLB 0.945   diff +0.020  (+0.6 count errors)
+   from second, home                    n   55   row gives 0.394   MLB 0.345   diff +0.048  (+0.7 count errors)
+   from third, home                     n   30   row gives 1.000   MLB 1.000   diff +0.000  (+0.0 count errors)
+   from second home, first empty        n   39   row gives 0.345   MLB 0.436   diff -0.090  (-1.1 count errors)
+   runs on the play                     n  195   row gives 0.272   MLB 0.256   diff +0.016
+   run value of the ends                n  195   row gives 0.465   MLB 0.458   diff +0.007
+   run value, somebody on               n   83   row gives 0.710   MLB 0.695   diff +0.014
+   batter past first, man on first      n   39   row gives 0.103   MLB 0.077   diff +0.026  (+0.6 count errors)
+   from first, two or more              n   39   row gives 0.252   MLB 0.231   diff +0.021  (+0.3 count errors)
+   from first, home                     n   39   row gives 0.036   MLB 0.026   diff +0.011  (+0.4 count errors)
+   from second home, man on first too   n   16   row gives 0.511   MLB 0.125   diff +0.386  (+4.7 count errors)
+   run value, man on first              n   39   row gives 0.728   MLB 0.661   diff +0.067
+   run value, nobody on                 n  112   row gives 0.284   MLB 0.283   diff +0.002
+dropOut  (216 errors)
+   batter past first                    n  216   row gives 0.685   MLB 0.685   diff -0.000  (-0.0 count errors)
+   runs on the play                     n  216   row gives 0.313   MLB 0.259   diff +0.054
+   run value of the ends                n  216   row gives 0.642   MLB 0.636   diff +0.006
+   run value, nobody on                 n  131   row gives 0.424   MLB 0.439   diff -0.015
+   from second, moves                   n   47   row gives 0.983   MLB 0.915   diff +0.068  (+1.7 count errors)
+   from second, home                    n   47   row gives 0.662   MLB 0.511   diff +0.152  (+2.1 count errors)
+   from second home, first empty        n   30   row gives 0.547   MLB 0.500   diff +0.047  (+0.5 count errors)
+   run value, somebody on               n   85   row gives 0.978   MLB 0.939   diff +0.039
+   batter past first, man on first      n   49   row gives 0.685   MLB 0.531   diff +0.154  (+2.2 count errors)
+   from first, two or more              n   49   row gives 0.726   MLB 0.592   diff +0.134  (+1.9 count errors)
+   from first, home                     n   49   row gives 0.277   MLB 0.184   diff +0.094  (+1.7 count errors)
+   run value, man on first              n   49   row gives 1.096   MLB 1.000   diff +0.096
+   from third, home                     n   22   row gives 1.000   MLB 1.000   diff -0.000  (-12.1 count errors)
+   from second home, man on first too   n   17   row gives 0.866   MLB 0.529   diff +0.337  (+2.8 count errors)
+dropIn  (139 errors)
+   batter past first                    n  139   row gives 0.187   MLB 0.187   diff +0.000  (+0.0 count errors)
+   runs on the play                     n  139   row gives 0.294   MLB 0.273   diff +0.020
+   run value of the ends                n  139   row gives 0.564   MLB 0.562   diff +0.002
+   run value, nobody on                 n   70   row gives 0.348   MLB 0.357   diff -0.009
+   batter past first, man on first      n   47   row gives 0.187   MLB 0.064   diff +0.123  (+3.5 count errors)
+   from first, two or more              n   47   row gives 0.409   MLB 0.319   diff +0.090  (+1.3 count errors)
+   from first, home                     n   47   row gives 0.109   MLB 0.106   diff +0.003  (+0.1 count errors)
+   from third, home                     n   16   row gives 1.000   MLB 1.000   diff +0.000  (+4.5 count errors)
+   run value, man on first              n   47   row gives 0.771   MLB 0.720   diff +0.051
+   run value, somebody on               n   69   row gives 0.783   MLB 0.770   diff +0.014
+   from second, moves                   n   31   row gives 0.957   MLB 0.903   diff +0.054  (+1.0 count errors)
+   from second, home                    n   31   row gives 0.635   MLB 0.548   diff +0.087  (+1.0 count errors)
+   from second home, first empty        n   17   row gives 0.555   MLB 0.588   diff -0.033  (-0.3 count errors)
+   from second home, man on first too   n   14   row gives 0.733   MLB 0.500   diff +0.233  (+1.7 count errors)
+
+C. THE SAME WITH THE BATTER'S SHARE COUNTED APART FOR A MAN ON FIRST (MLB counts, as counted)
+dropOut batter split by man on first  (216 errors)
+   batter past first                    n  216   row gives 0.685   MLB 0.685   diff -0.000  (-0.0 count errors)
+   runs on the play                     n  216   row gives 0.292   MLB 0.259   diff +0.032
+   run value of the ends                n  216   row gives 0.628   MLB 0.636   diff -0.007
+   run value, nobody on                 n  131   row gives 0.435   MLB 0.439   diff -0.003
+   from second, moves                   n   47   row gives 0.985   MLB 0.915   diff +0.070  (+1.7 count errors)
+   from second, home                    n   47   row gives 0.643   MLB 0.511   diff +0.133  (+1.8 count errors)
+   from second home, first empty        n   30   row gives 0.555   MLB 0.500   diff +0.055  (+0.6 count errors)
+   run value, somebody on               n   85   row gives 0.926   MLB 0.939   diff -0.014
+   batter past first, man on first      n   49   row gives 0.531   MLB 0.531   diff +0.000  (+0.0 count errors)
+   from first, two or more              n   49   row gives 0.592   MLB 0.592   diff +0.000  (+0.0 count errors)
+   from first, home                     n   49   row gives 0.199   MLB 0.184   diff +0.015  (+0.3 count errors)
+   run value, man on first              n   49   row gives 0.996   MLB 1.000   diff -0.004
+   from third, home                     n   22   row gives 1.000   MLB 1.000   diff +0.000  (+4.1 count errors)
+   from second home, man on first too   n   17   row gives 0.800   MLB 0.529   diff +0.271  (+2.2 count errors)
+dropIn batter split by man on first  (139 errors)
+   batter past first                    n  139   row gives 0.187   MLB 0.187   diff -0.000  (-0.0 count errors)
+   runs on the play                     n  139   row gives 0.279   MLB 0.273   diff +0.006
+   run value of the ends                n  139   row gives 0.555   MLB 0.562   diff -0.007
+   run value, nobody on                 n   70   row gives 0.360   MLB 0.357   diff +0.003
+   batter past first, man on first      n   47   row gives 0.064   MLB 0.064   diff +0.000  (+0.0 count errors)
+   from first, two or more              n   47   row gives 0.319   MLB 0.319   diff +0.000  (+0.0 count errors)
+   from first, home                     n   47   row gives 0.078   MLB 0.106   diff -0.028  (-0.6 count errors)
+   from third, home                     n   16   row gives 1.000   MLB 1.000   diff +0.000  (+5.2 count errors)
+   run value, man on first              n   47   row gives 0.722   MLB 0.720   diff +0.002
+   run value, somebody on               n   69   row gives 0.752   MLB 0.770   diff -0.018
+   from second, moves                   n   31   row gives 0.960   MLB 0.903   diff +0.057  (+1.1 count errors)
+   from second, home                    n   31   row gives 0.616   MLB 0.548   diff +0.068  (+0.8 count errors)
+   from second home, first empty        n   17   row gives 0.553   MLB 0.588   diff -0.035  (-0.3 count errors)
+   from second home, man on first too   n   14   row gives 0.693   MLB 0.500   diff +0.193  (+1.4 count errors)
+wild batter split by man on first  (1113 errors)
+   batter past first                    n 1113   row gives 0.237   MLB 0.237   diff -0.000  (-0.0 count errors)
+   runs on the play                     n 1113   row gives 0.230   MLB 0.217   diff +0.012
+   run value of the ends                n 1113   row gives 0.483   MLB 0.480   diff +0.003
+   run value, nobody on                 n  731   row gives 0.329   MLB 0.324   diff +0.005
+   batter past first, man on first      n  200   row gives 0.275   MLB 0.275   diff -0.000  (-0.0 count errors)
+   from first, two or more              n  200   row gives 0.520   MLB 0.520   diff -0.000  (-0.0 count errors)
+   from first, home                     n  200   row gives 0.093   MLB 0.075   diff +0.018  (+1.0 count errors)
+   from third, home                     n  122   row gives 0.982   MLB 0.967   diff +0.015  (+0.9 count errors)
+   run value, man on first              n  200   row gives 0.848   MLB 0.812   diff +0.036
+   run value, somebody on               n  382   row gives 0.777   MLB 0.779   diff -0.002
+   from second, moves                   n  225   row gives 0.921   MLB 0.929   diff -0.008  (-0.5 count errors)
+   from second, home                    n  225   row gives 0.520   MLB 0.484   diff +0.035  (+1.1 count errors)
+   from second home, first empty        n  151   row gives 0.415   MLB 0.437   diff -0.022  (-0.6 count errors)
+   from second home, man on first too   n   74   row gives 0.734   MLB 0.581   diff +0.153  (+2.7 count errors)
+fumble batter split by man on first  (1697 errors)
+   batter past first                    n 1697   row gives 0.076   MLB 0.076   diff +0.000  (+0.0 count errors)
+   runs on the play                     n 1697   row gives 0.201   MLB 0.188   diff +0.013
+   run value of the ends                n 1697   row gives 0.450   MLB 0.446   diff +0.004
+   run value, nobody on                 n 1032   row gives 0.306   MLB 0.305   diff +0.001
+   from second, moves                   n  358   row gives 0.883   MLB 0.885   diff -0.003  (-0.2 count errors)
+   from second, home                    n  358   row gives 0.352   MLB 0.316   diff +0.036  (+1.5 count errors)
+   from third, home                     n  204   row gives 0.970   MLB 0.936   diff +0.034  (+2.0 count errors)
+   from second home, first empty        n  193   row gives 0.279   MLB 0.285   diff -0.006  (-0.2 count errors)
+   run value, somebody on               n  665   row gives 0.674   MLB 0.665   diff +0.009
+   batter past first, man on first      n  423   row gives 0.099   MLB 0.099   diff -0.000  (-0.0 count errors)
+   from first, two or more              n  423   row gives 0.234   MLB 0.234   diff -0.000  (-0.0 count errors)
+   from first, home                     n  423   row gives 0.040   MLB 0.035   diff +0.005  (+0.5 count errors)
+   run value, man on first              n  423   row gives 0.695   MLB 0.680   diff +0.015
+   from second home, man on first too   n  165   row gives 0.437   MLB 0.352   diff +0.086  (+2.3 count errors)
+catch batter split by man on first  (195 errors)
+   batter past first                    n  195   row gives 0.103   MLB 0.103   diff -0.000  (-0.0 count errors)
+   from second, moves                   n   55   row gives 0.966   MLB 0.945   diff +0.020  (+0.7 count errors)
+   from second, home                    n   55   row gives 0.389   MLB 0.345   diff +0.044  (+0.7 count errors)
+   from third, home                     n   30   row gives 1.000   MLB 1.000   diff +0.000  (+0.0 count errors)
+   from second home, first empty        n   39   row gives 0.345   MLB 0.436   diff -0.090  (-1.1 count errors)
+   runs on the play                     n  195   row gives 0.271   MLB 0.256   diff +0.014
+   run value of the ends                n  195   row gives 0.464   MLB 0.458   diff +0.006
+   run value, somebody on               n   83   row gives 0.705   MLB 0.695   diff +0.010
+   batter past first, man on first      n   39   row gives 0.077   MLB 0.077   diff +0.000  (+0.0 count errors)
+   from first, two or more              n   39   row gives 0.231   MLB 0.231   diff +0.000  (+0.0 count errors)
+   from first, home                     n   39   row gives 0.034   MLB 0.026   diff +0.009  (+0.3 count errors)
+   from second home, man on first too   n   16   row gives 0.497   MLB 0.125   diff +0.372  (+4.5 count errors)
+   run value, man on first              n   39   row gives 0.718   MLB 0.661   diff +0.057
+   run value, nobody on                 n  112   row gives 0.285   MLB 0.283   diff +0.003

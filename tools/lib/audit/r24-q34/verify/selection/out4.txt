@@ -1,0 +1,86 @@
+CHECK 6. robustness (launch 30-45, 88 up). tilt coef per 10 deg; errors by batter-cluster bootstrap (120 draws); then the three years
+6. median regression
+   -45/-30  n  4048 tilt  -4.1 (0.4) yrs -4.4 -4.2 -3.8 sd 0.3
+   -30/-15  n  5411 tilt  -1.9 (0.4) yrs -1.1 -1.7 -2.6 sd 0.8
+   -15/0    n  6459 tilt  +0.4 (0.3) yrs +0.6 +0.3 +0.3 sd 0.1
+     0/15   n  6336 tilt  +1.1 (0.3) yrs +0.8 +1.5 +0.8 sd 0.4
+    15/30   n  5496 tilt  +1.8 (0.3) yrs +2.1 +1.8 +1.7 sd 0.2
+    30/45   n  3908 tilt  +0.8 (0.5) yrs +1.3 +1.7 -0.2 sd 1.0
+6. Huber fit
+   -45/-30  n  4048 tilt  -3.9 (0.4) yrs -3.8 -4.1 -3.9 sd 0.1
+   -30/-15  n  5411 tilt  -1.9 (0.3) yrs -1.4 -1.7 -2.7 sd 0.7
+   -15/0    n  6459 tilt  +0.6 (0.2) yrs +0.7 +0.7 +0.2 sd 0.3
+     0/15   n  6336 tilt  +1.2 (0.3) yrs +0.8 +1.7 +0.9 sd 0.5
+    15/30   n  5496 tilt  +1.7 (0.3) yrs +2.1 +1.6 +1.4 sd 0.4
+    30/45   n  3908 tilt  +0.8 (0.4) yrs +1.3 +1.0 -0.0 sd 0.7
+6. trimmed: drop the 5% largest |residuals| of the plain fit, fit again (ols se; cluster se)
+   -45/-30  n  3845 tilt  -4.0 (0.3; cl 0.3) | residual sd all 12.8, skew -0.22, share beyond 3 sd 0.006
+   -30/-15  n  5140 tilt  -1.9 (0.2; cl 0.3) | residual sd all 12.8, skew -0.42, share beyond 3 sd 0.009
+   -15/0    n  6136 tilt  +0.5 (0.2; cl 0.2) | residual sd all 13.2, skew -0.44, share beyond 3 sd 0.012
+     0/15   n  6019 tilt  +1.3 (0.2; cl 0.2) | residual sd all 13.5, skew -0.34, share beyond 3 sd 0.010
+    15/30   n  5221 tilt  +1.7 (0.2; cl 0.2) | residual sd all 14.1, skew -0.93, share beyond 3 sd 0.010
+    30/45   n  3712 tilt  +0.6 (0.3; cl 0.3) | residual sd all 14.1, skew -0.41, share beyond 3 sd 0.009
+6. cells
+6a. 95 to 101 mph alone
+   -45/-30  n  1283 swing_pat  -3.8 (0.6; cl 0.6) yrs -4.0 -4.3 -3.2 sd 0.5
+   -30/-15  n  2158 swing_pat  -1.4 (0.4; cl 0.5) yrs -0.3 -1.6 -2.3 sd 1.0
+   -15/0    n  2639 swing_pat  +1.0 (0.4; cl 0.4) yrs +1.3 +0.8 +0.8 sd 0.3
+     0/15   n  2476 swing_pat  +1.2 (0.4; cl 0.4) yrs +1.3 +1.3 +0.8 sd 0.3
+    15/30   n  1960 swing_pat  +1.7 (0.5; cl 0.4) yrs +1.8 +1.7 +1.6 sd 0.1
+    30/45   n  1226 swing_pat  +0.5 (0.6; cl 0.7) yrs +0.7 +1.2 -0.5 sd 0.8
+6b. 88 to 95
+   -45/-30  n  2593 swing_pat  -3.9 (0.4; cl 0.4) yrs -3.9 -3.5 -4.1 sd 0.3
+   -30/-15  n  2652 swing_pat  -2.6 (0.3; cl 0.4) yrs -2.1 -2.5 -2.9 sd 0.4
+   -15/0    n  2532 swing_pat  +0.1 (0.3; cl 0.4) yrs -0.0 +0.5 -0.3 sd 0.4
+     0/15   n  2012 swing_pat  +0.5 (0.4; cl 0.4) yrs -0.1 +0.9 +0.5 sd 0.5
+    15/30   n  1474 swing_pat  +1.3 (0.5; cl 0.5) yrs +1.5 +2.0 +0.3 sd 0.9
+    30/45   n  1010 swing_pat  +0.7 (0.6; cl 0.5) yrs +2.6 -0.4 +0.1 sd 1.6
+6c. 101 up
+   -45/-30  too few (172)
+   -30/-15  n   601 swing_pat  +0.2 (0.9; cl 1.0) yrs -1.6 +1.8 -1.5 sd 1.9
+   -15/0    n  1288 swing_pat  +1.7 (0.7; cl 0.7) yrs +2.2 +1.2 +2.0 sd 0.5
+     0/15   n  1848 swing_pat  +1.9 (0.6; cl 0.6) yrs +0.8 +2.8 +1.8 sd 1.0
+    15/30   n  2062 swing_pat  +2.1 (0.5; cl 0.5) yrs +3.4 +1.2 +1.6 sd 1.2
+    30/45   n  1672 swing_pat  +1.4 (0.6; cl 0.6) yrs +1.0 +2.8 +0.2 sd 1.3
+6d. launch 30-37
+   -45/-30  n  2224 swing_pat  -5.1 (0.4; cl 0.4) yrs -4.9 -5.2 -5.1 sd 0.1
+   -30/-15  n  3281 swing_pat  -2.1 (0.3; cl 0.3) yrs -1.5 -1.8 -3.0 sd 0.8
+   -15/0    n  4032 swing_pat  +0.3 (0.3; cl 0.3) yrs +0.4 +0.2 +0.3 sd 0.1
+     0/15   n  4035 swing_pat  +1.5 (0.3; cl 0.3) yrs +1.1 +2.1 +1.2 sd 0.5
+    15/30   n  3536 swing_pat  +1.9 (0.3; cl 0.3) yrs +2.7 +1.9 +1.2 sd 0.7
+    30/45   n  2585 swing_pat  +0.3 (0.4; cl 0.4) yrs +0.6 +1.1 -0.8 sd 1.0
+6e. launch 38-45
+   -45/-30  n  1824 swing_pat  -2.3 (0.5; cl 0.6) yrs -2.0 -2.5 -2.3 sd 0.2
+   -30/-15  n  2130 swing_pat  -1.4 (0.5; cl 0.5) yrs -1.1 -1.4 -1.8 sd 0.4
+   -15/0    n  2427 swing_pat  +1.6 (0.4; cl 0.5) yrs +1.6 +2.0 +1.2 sd 0.4
+     0/15   n  2301 swing_pat  +0.6 (0.5; cl 0.5) yrs +0.3 +0.7 +0.6 sd 0.3
+    15/30   n  1960 swing_pat  +1.4 (0.6; cl 0.5) yrs +1.6 +1.6 +1.1 sd 0.3
+    30/45   n  1323 swing_pat  +1.9 (0.7; cl 0.7) yrs +2.6 +2.0 +1.6 sd 0.5
+6f. launch 30-33
+   -45/-30  n  1152 swing_pat  -5.1 (0.5; cl 0.5)
+   -30/-15  n  1825 swing_pat  -2.2 (0.4; cl 0.4)
+   -15/0    n  2252 swing_pat  +0.2 (0.4; cl 0.4)
+     0/15   n  2271 swing_pat  +1.3 (0.4; cl 0.4)
+    15/30   n  1938 swing_pat  +1.3 (0.4; cl 0.4)
+    30/45   n  1530 swing_pat  -0.6 (0.5; cl 0.5)
+6g. launch 25-29 (where does the middle turn positive?)
+   -45/-30  n  1523 swing_pat  -5.8 (0.4; cl 0.5)
+   -30/-15  n  2566 swing_pat  -3.1 (0.3; cl 0.3)
+   -15/0    n  3244 swing_pat  -2.1 (0.3; cl 0.3)
+     0/15   n  3328 swing_pat  -1.0 (0.3; cl 0.3)
+    15/30   n  2962 swing_pat  -1.5 (0.3; cl 0.4)
+    30/45   n  2452 swing_pat  -4.8 (0.4; cl 0.5)
+6h. launch 46-55
+   -45/-30  n  1567 swing_pat  +1.1 (0.6; cl 0.6)
+   -30/-15  n  1696 swing_pat  +1.4 (0.6; cl 0.7)
+   -15/0    n  1646 swing_pat  +1.6 (0.6; cl 0.6)
+     0/15   n  1388 swing_pat  +2.0 (0.7; cl 0.7)
+    15/30   n  1167 swing_pat  +2.6 (0.8; cl 0.8)
+    30/45   n   824 swing_pat  +3.8 (1.0; cl 1.0)
+6i. exact cells: fixed effect for each 2 mph x 2 deg launch x 5 deg direction x year cell (tilt and climb demeaned inside cells)
+   -45/-30  n  3980 cells  490 tilt  -3.9 (0.3)
+   -30/-15  n  5349 cells  588 tilt  -1.9 (0.3)
+   -15/0    n  6388 cells  664 tilt  +0.6 (0.3)
+     0/15   n  6261 cells  724 tilt  +1.0 (0.3)
+    15/30   n  5406 cells  744 tilt  +1.8 (0.3)
+    30/45   n  3780 cells  701 tilt  +0.7 (0.4)

@@ -935,7 +935,8 @@
   // third on a ball dropped in the outfield).
   function droppedBall(g, c, path, D, off, S, fd, tc, at, bb) {
     const outfield = B3.data.OUTFIELD.indexOf(fd.pos) >= 0;
-    const bExtra = outfield && g.rng.chance(0.35) ? 2 : 1;
+    const W = T().ERR.bases && T().ERR.bases[outfield ? 'dropOut' : 'dropIn'], L = W ? lostOutEnds(g, W, off) : null;
+    const bExtra = !L && outfield && g.rng.chance(0.35) ? 2 : 1;
     const runners = [];
     const taken = {};
     let last = 5;
@@ -944,12 +945,13 @@
       if (!rn) { runners[i] = null; continue; }
       let to = Math.min(4, i + 1 + (outfield && i >= 1 ? 2 : 1));
       if (to < 4 && to >= last) to = last - 1;
+      if (L) to = L.ends[i];
       runners[i] = to; last = to; taken[to] = true;
       const t0 = rn.going ? 0 : tc;
       runTrack(S, rn, t0, (b) => arrive(rn, b, t0, rn.s0, rn.v0), to, null);
     }
     let bTo = bExtra;
-    while (bTo > 1 && (taken[bTo] || bTo >= last)) bTo--;
+    if (L) bTo = L.batter; else while (bTo > 1 && (taken[bTo] || bTo >= last)) bTo--;
     const bt = off.batter;
     runTrack(S, bt, bt.box, (b) => arrive(bt, b, bt.box, 0, 0), bTo, null);
     S.ballAt(tc + 1, at, 1);
@@ -993,7 +995,7 @@
     if (stop.air && M && M.P && M.P.airLost) lost += M.P.airLost;
     if (!M && g.rng.chance(E.ground * fd.hands * (stop.dive ? E.hard : 1))) {
       S.event(T0, 'error', { pos: fd.pos });
-      return errorPlay(g, c, D, off, S, fd, T0 + 1, P0, bb, 1);
+      return errorPlay(g, c, D, off, S, fd, T0 + 1, P0, bb, 1, false, 'fumble');
     }
     let up = T0 + (stop.dive ? B.diveLoss : 0) + lost; if (lost && !M.keep) hurry = 0; // on their feet with the ball
     // Fielding on the run (Session 20): the farther he ran to the ball, the longer he takes to set his feet and throw
@@ -1117,7 +1119,7 @@
       S.ballAt(ready(choice.b), P0, 4);
       coverAt(S, cover(D, choice.b, [fd.pos]), choice.b, choice.tBall);
       S.event(choice.tBall, 'error', { pos: fd.pos });
-      return errorPlay(g, c, D, off, S, fd, choice.tBall, base(choice.b), bb, 1);
+      return errorPlay(g, c, D, off, S, fd, choice.tBall, base(choice.b), bb, 1, false, 'wild');
     }
     const runners = [null, null, null];
     let outs = 0, batterTo = 1, outAt = null;
@@ -1140,7 +1142,7 @@
       const cv = cover(D, choice.b, [fd.pos]).fd, K = E.catch[choice.b];
       if (g.rng.chance((typeof K === 'number' ? K : K[cv.pos]) * cv.hands)) {
         S.event(choice.tBall, 'error', { pos: cv.pos, miss: 1 });
-        return errorPlay(g, c, D, off, S, cv, choice.tBall, base(choice.b), bb, 1);
+        return errorPlay(g, c, D, off, S, cv, choice.tBall, base(choice.b), bb, 1, false, 'catch');
       }
     }
     let ferr = null, fbat = false; // the failed feed's error
@@ -1214,7 +1216,8 @@
     if (batterTo === 0 && runnerOut) code = 'DP';
     else if (batterTo === 0) code = 'GO';
     else if (runnerOut || noOut || lostFC) code = 'FC';
-    else { bad = lost > 0 && clean > 0 && g.rng.chance(MY.err === undefined ? M.err : typeof MY.err === 'object' ? 1 / (1 + Math.exp(-(MY.err.at + MY.err.v * (c.ev - 90) / 10))) : MY.err); code = bad ? 'E' : '1B'; if (bad) S.event(T0, 'error', { pos: fd.pos }); }
+    else { bad = lost > 0 && clean > 0 && g.rng.chance(MY.err === undefined ? M.err : typeof MY.err === 'object' ? 1 / (1 + Math.exp(-(MY.err.at + MY.err.v * (c.ev - 90) / 10))) : MY.err); code = bad ? 'E' : '1B'; if (bad) S.event(T0, 'error', { pos: fd.pos });
+      if (bad && E.bases && E.bases.fumble) { const r = lostOutEnds(g, E.bases.fumble, off); batterTo = r.batter; for (let i = 0; i < 3; i++) runners[i] = r.ends[i]; } }
     // The third out on a force or on the batter: no runs count (game.js applies it). Runs never count
     // on these plays, so runsCount stays unset.
     // Script: the throw(s), the runners.
@@ -1250,8 +1253,9 @@
   }
 
   // An error: the batter is safe at first (or second), and runners move up `extra` bases past where they
-  // were.
-  function errorPlay(g, c, D, off, S, fd, t, at, bb, extra, single) {
+  // were. kind: which row of ERR.bases says where they end instead, when that lever is set.
+  function errorPlay(g, c, D, off, S, fd, t, at, bb, extra, single, kind) {
+    const W = kind && T().ERR.bases, L = W && W[kind] ? lostOutEnds(g, W[kind], off) : null;
     const runners = [null, null, null];
     let last = 5;
     for (let i = 2; i >= 0; i--) {
@@ -1259,12 +1263,13 @@
       if (!rn) continue;
       let to = Math.min(4, i + 1 + extra);
       if (to < 4 && to >= last) to = last - 1;
+      if (L) to = L.ends[i];
       runners[i] = to; last = to;
       const t0 = rn.going ? 0 : rn.run.read;
       runTrack(S, rn, t0, (b) => arrive(rn, b, t0, rn.s0, rn.v0), to, null);
     }
-    let bTo = g.rng.chance(0.25) ? 2 : 1;
-    if (single || bTo >= last) bTo = 1; // a knocked-down ball (knocked) is a single
+    let bTo = L ? L.batter : g.rng.chance(0.25) ? 2 : 1;
+    if (!L && (single || bTo >= last)) bTo = 1; // a knocked-down ball (knocked) is a single
     const bt = off.batter;
     runTrack(S, bt, bt.box, (b) => arrive(bt, b, bt.box, 0, 0), bTo, null);
     S.ballAt(t + 0.8, [at[0] + 15, at[1] + 10], 0);
@@ -1310,6 +1315,18 @@
     for (let i = 2; i >= 0; i--) if (out[i] > ends[i]) { r.adv.push(i + 1); r.n.push(out[i] - ends[i]); if (out[i] === 4) r.scored.push(i + 1); }
     if (b > hb) { r.adv.push(0); r.n.push(b - hb); if (b === 4) r.scored.push(0); }
     return r;
+  }
+  // Step 7b2y3d (ERR.bases, state.md 744; null: off): where everyone ends after an error that lost an out, W one kind's row (tune.js). The batter first, then each
+  // runner from behind: nobody passes, a player behind pushes the one ahead, so a forced runner moves. Gives { batter, ends } (4 home, null nobody).
+  function lostOutEnds(g, W, off) {
+    const bat = pickShare(g, W.bat, 1), ends = [null, null, null];
+    let behind = bat, forced = true;
+    for (let i = 0; i < 3; i++) {
+      if (!off.runners[i]) { forced = false; continue; }
+      const w = W.run[i][bat > 1 ? 1 : 0], row = Array.isArray(w[0]) ? w[(forced ? 2 : 0) + (g.outs === 2 ? 1 : 0)] : w;
+      ends[i] = behind = Math.min(4, Math.max(i + 1 + pickShare(g, row, 0), behind < 4 ? behind + 1 : 4));
+    }
+    return { batter: bat, ends: ends };
   }
   // Which bases were taken before the hit, for tossOn and infOn (step 7b2y3b2): 1 second, whatever else; 2 third and not second; 0 first only.
   function basesOn(ends) { return ends[1] !== null ? 1 : ends[2] !== null ? 2 : 0; }

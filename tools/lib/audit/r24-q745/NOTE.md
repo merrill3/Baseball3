@@ -1,0 +1,1 @@
+Independent checks of 745 (the hand-mark sweep) made by a helper agent of the architect session, Jan 2, 2027 (`state.md` 745b). Counts and fitted numbers only; reads tables kept outside the repository.

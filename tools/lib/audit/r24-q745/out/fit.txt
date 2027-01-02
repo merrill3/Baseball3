@@ -1,0 +1,36 @@
+our balls 12986 by season [3181, 3236, 3292, 3277] | MLB chops 9624
+OLD targets (the mark), as fit20.py: cells 12 | as it is 1947, no push 480 | grip: 0.02 370 0.03 339 0.04 320 0.05 317 0.06 331 0.07 356 0.08 388 0.1 468 0.12 578 0.15 771 0.2 1161 0.3 1652 | best grip 0.047 (score 316; one-error band 0.037 to 0.056) | share: 0.15 315 0.2 310 0.3 364 0.4 457 | rim 50 fwd .3: 261
+NEW targets (tracked, spread), ours unblurred: cells 12 | as it is 1715, no push 573 | grip: 0.02 432 0.03 385 0.04 353 0.05 337 0.06 336 0.07 350 0.08 370 0.1 428 0.12 516 0.15 677 0.2 1017 0.3 1452 | best grip 0.056 (score 335; one-error band 0.046 to 0.066) | share: 0.15 378 0.2 362 0.3 394 0.4 457 | rim 50 fwd .3: 311
+NEW targets, ours blurred like MLB (two uniforms a side): cells 12 | as it is 1676, no push 560 | grip: 0.02 412 0.03 368 0.04 335 0.05 318 0.06 315 0.07 336 0.08 349 0.1 407 0.12 495 0.15 666 0.2 992 0.3 1426 | best grip 0.056 (score 313; one-error band 0.048 to 0.063) | share: 0.15 355 0.2 333 0.3 373 0.4 431 | rim 50 fwd .3: 286
+best grip over 8 spreads of the squares: mean 0.055, sd 0.001 (min 0.053 max 0.057) | ours blurred once 0.057, twice 0.056
+NEW, squares not spread: cells 12 | as it is 1701, no push 547 | grip: 0.02 411 0.03 367 0.04 338 0.05 324 0.06 325 0.07 340 0.08 361 0.1 422 0.12 510 0.15 672 0.2 1010 0.3 1442 | best grip 0.054 (score 322; one-error band 0.044 to 0.064) | share: 0.15 360 0.2 346 0.3 382 0.4 449 | rim 50 fwd .3: 294
+
+by MLB year (targets of one year), old and new best grip:
+  2024: old 0.040 new 0.048
+  2025: old 0.038 new 0.048
+  2026: old 0.047 new 0.054
+  years: old mean 0.042 (se 0.003), new mean 0.050 (se 0.002), new less old 0.008 (se 0.001)
+by our season (one season of ours), old and new best grip:
+  old 0.048 0.049 0.037 0.048 mean 0.046 (se 0.003) | new 0.055 0.059 0.047 0.052 mean 0.053 (se 0.003)
+
+if the pitcher's and catcher's marks are shallow too (not checkable): their feet moved by
+  +0.0 ft: best grip 0.056; scores as it is 1715 no push 573 best 335
+  +2.5 ft: best grip 0.066; scores as it is 1489 no push 665 best 329
+  +5.0 ft: best grip 0.085; scores as it is 1283 no push 780 best 324
+  +7.5 ft: best grip 0.102; scores as it is 1096 no push 915 best 317
+  old targets, band 0 only: best grip 0.129; scores 0 83 0.02 69 0.03 65 0.04 62 0.05 59 0.06 56 0.07 55 0.08 55 0.1 54 0.12 52 0.15 53 0.2 56 0.3 61
+  old targets, band 1 only: best grip 0.008; scores 0 136 0.02 138 0.03 148 0.04 157 0.05 169 0.06 189 0.07 209 0.08 229 0.1 277 0.12 335 0.15 407 0.2 503 0.3 583
+  old targets, band 2 only: best grip 0.058; scores 0 258 0.02 161 0.03 124 0.04 99 0.05 87 0.06 84 0.07 92 0.08 103 0.1 139 0.12 194 0.15 316 0.2 607 0.3 1011
+  new targets, band 0 only: best grip 0.257; scores 0 120 0.02 93 0.03 84 0.04 76 0.05 69 0.06 63 0.07 59 0.08 56 0.1 50 0.12 43 0.15 38 0.2 35 0.3 34
+  new targets, band 1 only: best grip 0.021; scores 0 156 0.02 143 0.03 145 0.04 149 0.05 155 0.06 168 0.07 182 0.08 197 0.1 235 0.12 282 0.15 342 0.2 421 0.3 483
+  new targets, band 2 only: best grip 0.061; scores 0 280 0.02 182 0.03 143 0.04 117 0.05 103 0.06 96 0.07 101 0.08 110 0.1 138 0.12 186 0.15 292 0.2 558 0.3 935
+ who, under 60 mph, set null: P 37 C 0 1B 23 2B 4 3B 32 SS 4 - 0
+ who, under 60 mph, set {"share": 0}: P 43 C 26 1B 12 2B 1 3B 16 SS 1 - 0
+ who, under 60 mph, set {"grip": 0.02}: P 43 C 24 1B 13 2B 1 3B 17 SS 2 - 0
+ who, under 60 mph, set {"grip": 0.03}: P 42 C 23 1B 13 2B 2 3B 18 SS 2 - 0
+ who, under 60 mph, set {"grip": 0.04}: P 43 C 21 1B 14 2B 2 3B 18 SS 2 - 0
+ who, under 60 mph, set {"grip": 0.05}: P 43 C 20 1B 14 2B 2 3B 19 SS 2 - 0
+ who, under 60 mph, set {"grip": 0.06}: P 44 C 18 1B 14 2B 2 3B 19 SS 2 - 0
+ who, under 60 mph, set {"grip": 0.07}: P 44 C 17 1B 15 2B 2 3B 20 SS 3 - 0
+ who, under 60 mph, set {"grip": 0.08}: P 45 C 15 1B 15 2B 2 3B 20 SS 3 - 0
+ who, under 60 mph, set {"grip": 0.1}: P 46 C 11 1B 16 2B 2 3B 21 SS 3 - 0

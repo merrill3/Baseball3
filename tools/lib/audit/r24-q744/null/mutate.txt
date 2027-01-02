@@ -1,0 +1,29 @@
+base (no change)                                           NOT CAUGHT 
+drop rows swapped (outfield reads dropIn)                  NOT CAUGHT 
+wild throw reads the fumble row                            CAUGHT 1 of 4 tests failed
+missed catch reads the wild row                            NOT CAUGHT 
+missed catch ignores the lever                             NOT CAUGHT 
+fumble (998) ignores the lever                             CAUGHT 2 of 4 tests failed
+the misplay error (1220) ignores the lever                 NOT CAUGHT 
+the misplay error (1220) reads the wild row                NOT CAUGHT 
+infield drop ignores the lever                             CAUGHT 1 of 4 tests failed
+forced always false                                        NOT CAUGHT 
+forced always true                                         CAUGHT 1 of 4 tests failed
+forced never cleared                                       CAUGHT 1 of 4 tests failed
+two out never seen                                         CAUGHT 1 of 4 tests failed
+batter-past row swapped                                    CAUGHT 1 of 4 tests failed
+no push                                                    CAUGHT 2 of 4 tests failed
+runner share off by one base                               CAUGHT 2 of 4 tests failed
+null: batter to second 0.30 not 0.25 (errorPlay)           NOT CAUGHT 
+null: outfield drop, batter 0.5 not 0.35                   NOT CAUGHT 
+null: lever off draws one more number in errorPlay         NOT CAUGHT 
+steal: always the catcher                                  CAUGHT 1 of 4 tests failed
+steal: box always charges the catcher line                 NOT CAUGHT 
+steal: box errors list always the catcher                  NOT CAUGHT 
+steal: runner never stays (third: n at least 1)            NOT CAUGHT 
+steal: runner on third does not score                      CAUGHT 1 of 4 tests failed
+steal: walk-off run does not stop the runner               NOT CAUGHT 
+steal: lever p ignored (uses stealThrow)                   CAUGHT 1 of 4 tests failed
+steal: text says third when the runner scores              NOT CAUGHT 
+steal: text names the wrong base (one short)               NOT CAUGHT 
+steal: text leaves out the runner from third               NOT CAUGHT 

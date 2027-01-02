@@ -1,0 +1,24 @@
+chops 9624 by man {1: 4189, 2: 840, 3: 1220, 4: 570, 5: 2312, 6: 485, 7: 6, 8: 1, 9: 1}
+tracked share of the four's: 0.850
+
+Gap tracked less mark on chops, by man: mean (count se; years' spread se) [by year] | sd of gap | share |gap|>30 | median
+ 3: +5.0 (0.5; 0.8) [+3.6 +5.1 +6.2] sd 15.0 big 0.065 median +3.0 n 1045
+ 4: +2.9 (0.7; 1.0) [+2.1 +4.9 +1.8] sd 14.5 big 0.054 median +2.2 n 485
+ 5: +7.4 (0.3; 0.3) [+7.0 +8.0 +7.1] sd 15.0 big 0.078 median +4.7 n 1961
+ 6: +2.3 (0.7; 0.9) [+1.3 +1.7 +4.1] sd 13.4 big 0.037 median +0.5 n 408
+
+Does the gap depend on depth? slope of gap on the TRACKED depth and on the MARK depth (ft per 10 ft), per man; and gap by mark-depth thirds
+ 3: on mark -5.56, on track -1.56; by mark thirds +18.3 +3.1 -6.5 (mark medians 63 88 106)
+ 4: on mark -5.24, on track +0.02; by mark thirds +13.6 +1.2 -6.1 (mark medians 96 114 131)
+ 5: on mark -5.36, on track -0.98; by mark thirds +20.6 +5.6 -4.1 (mark medians 59 82 101)
+ 6: on mark -5.21, on track -0.14; by mark thirds +12.4 +1.3 -6.7 (mark medians 97 112 127)
+
+Are the untracked balls of the four like the tracked? mark depth mean: tracked, untracked (se), hit share
+ 3: tracked 86.0 (0.7) n 1045 hit 0.08 | untracked 83.8 (1.6) n 175 hit 0.13
+ 4: tracked 112.9 (0.9) n 485 hit 0.21 | untracked 116.4 (2.2) n 85 hit 0.15
+ 5: tracked 80.7 (0.5) n 1961 hit 0.45 | untracked 82.0 (1.1) n 351 hit 0.38
+ 6: tracked 112.4 (0.9) n 408 hit 0.29 | untracked 111.4 (2.6) n 77 hit 0.27
+  untracked of the four: hits 191 of 688; pos named but other man 2
+
+Gap by launch band (all four): 0 +4.4 (0.3) n 2531 | 1 +7.7 (0.4) n 1136 | 2 +8.8 (0.9) n 232
+share of band's balls by man group (P, C, four, outfield): 0: 0.25 0.00 0.75 0.00 | 1: 0.54 0.06 0.39 0.00 | 2: 0.61 0.27 0.12 0.00

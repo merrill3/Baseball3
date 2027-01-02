@@ -156,7 +156,7 @@
         rows[who(CS_COVER[e.from])].PO++;
       } else if (e.e === 'pb') rows[who('C')].PB++;
       else if (e.e === 'poe') rows[who('P')].E++;
-      else if (e.e === 'sbe') rows[who('C')].E++; // R2.3r6
+      else if (e.e === 'sbe') rows[who(e.pos || 'C')].E++; // R2.3r6; e.pos: ERR.steal
     }
     return list;
   }
@@ -431,6 +431,15 @@
         case 'sbe': { // R2.3r6: joined to the steal's line: "... steals second and takes third on the throwing error."
           score[e.h] += e.sc.length;
           const k = e.bs.indexOf(e.r), more = [];
+          if (e.n !== undefined) { // ERR.steal: the runner's own bases, none to two; a runner on third scores
+            const end = k + e.n, on3 = k === 1 && e.bs[2] ? name(g, e.bs[2]) + ' scores' : '';
+            const t = (e.n ? (end >= 3 ? ' and scores' : ' and takes ' + BASE[end + 1]) + ' on the throwing error' + (on3 ? '; ' + on3 : '') : '; ' + on3 + ' on the throwing error') +
+              '.' + (e.sc.length ? ' ' + T[0].code + ' ' + score[0] + ', ' + T[1].code + ' ' + score[1] + '.' : '');
+            const was = out[out.length - 1], own = was && was.endsWith(name(g, e.r) + ' steals ' + BASE[k + 1] + '.');
+            if (own) out[out.length - 1] = was.slice(0, -1) + t;
+            else out.push('  ' + (e.n ? name(g, e.r) + t.replace(/^ and /, ' ') : t.slice(2)));
+            break;
+          }
           for (let m = k + 1; m <= 2 && e.bs[m]; m++) more.push(name(g, e.bs[m]) + (m === 2 ? ' scores' : ' to ' + BASE[m + 2]));
           const tail = (k === 2 ? ' and scores on the throwing error' : ' and takes ' + BASE[k + 2] + ' on the throwing error') +
             (more.length ? '; ' + list(more) : '') + '.' + (e.sc.length ? ' ' + T[0].code + ' ' + score[0] + ', ' + T[1].code + ' ' + score[1] + '.' : '');

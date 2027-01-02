@@ -1,0 +1,15 @@
+1000 games, seed 7
+runs per team-game 3.25 (rated test teams, not calibrated), pitches per PA 3.79
+
+type          games  runs/g  innings/g  final walk-off mercy  tie  extras
+regular         167    8.29       9.16    151       16     0    0      18
+spring          167    8.53       9.10    154       13     0    0      11
+postseason      167    8.94       9.23    149       18     0    0      24
+quick 9         167    8.55       9.12    146       15     4    2      14
+quick 3         166    3.01       3.52    121       39     0    6      43
+quick 1         166    1.67       2.01     85       69     0   12      95
+
+scenarios seen: a blown save 217, a hold 561, a save 375, balk 42, catcher's interference 30, caught stealing 251, caught stealing ends the inning 62, double play 906, double steal, lead runner out 11, dropped third strike 17, error on a hit, runners advance 210, error on a relay, runners advance 19, extra innings, no runner on second 634, extra innings, runner on second 84, fielder's choice 800, hit by pitch 576, hit by pitch with the bases loaded 7, home run 1844, home skips the last bottom half 313, inning-ending double play 557, mercy rule 4, passed ball 100, pickoff throw error 47, pitching change 3760, reached on error 330, run scores between pitches 162, run scores on a steal throw error 3, sac fly 363, steal throw error 14, stolen base 821, tag-up out 23, tag-up safe 605, tie 20, walk-off 170, walk-off hit by pitch 1, walk-off home run 67, walk-off walk 3, wild pitch 571
+checksum 7aa3cff8
+all checks passed
+secs 38

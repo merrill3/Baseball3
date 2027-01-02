@@ -1,0 +1,19 @@
+balls 154210 | "deflected by" by events: {'single': 2478, 'double': 247, 'triple': 6}
+the word by outs made (0,1,2): {0: 2731, 1: 0, 2: 0}
+deflected hits: to an outfielder (of) 1475; of those hit_location an infielder/P/C 1465, an outfielder 10, none 0
+  of & man<7: man equals the deflector named 1465 of 1465; by year [508, 504, 453]
+deflected, not to an outfielder: 1256; events {'single': 1204, 'double': 52}
+  hits among them 1256: hit_location = the deflector 1256, = the man it went "to" 3, both same 3, neither 0; "to" role found 1168; to an infielder 1168
+  those hits by deflector -> hit_location:  {1: {1: 576, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}, 2: {1: 0, 2: 2, 3: 0, 4: 0, 5: 0, 6: 0}, 3: {1: 0, 2: 0, 3: 188, 4: 0, 5: 0, 6: 0}, 4: {1: 0, 2: 0, 3: 0, 4: 108, 5: 0, 6: 0}, 5: {1: 0, 2: 0, 3: 0, 4: 0, 5: 264, 6: 0}, 6: {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 118}}
+deflected hits sent to the outfielder, of 100 low balls: 0.95 (se 0.03; years 0.98 0.98 0.89)
+
+field outs 90147; roles named in first sentence: {0: 3393, 1: 14733, 2: 71506, 3: 515}
+  three or more roles: first role {1: 440, 3: 36, 4: 9, 5: 16, 6: 14}; hit_location equals first role 515 of 515
+  pitcher: balls by hit_location 10393; one-out plays through a second man (3 roles) 440 = 4.2 of 100 (years 4.3 4.2 4.3); infield hits kept 1340; hits the word sends to the outfield 114
+  first: balls by hit_location 19165; one-out plays through a second man (3 roles) 36 = 0.2 of 100 (years 0.2 0.1 0.2); infield hits kept 729; hits the word sends to the outfield 227
+  second: balls by hit_location 32029; one-out plays through a second man (3 roles) 9 = 0.0 of 100 (years 0.0 0.0 0.0); infield hits kept 1660; hits the word sends to the outfield 382
+  third: balls by hit_location 28462; one-out plays through a second man (3 roles) 16 = 0.1 of 100 (years 0.1 0.1 0.0); infield hits kept 3052; hits the word sends to the outfield 362
+  short: balls by hit_location 33449; one-out plays through a second man (3 roles) 14 = 0.0 of 100 (years 0.1 0.0 0.0); infield hits kept 2573; hits the word sends to the outfield 380
+
+hits 40729: hit_location outfielder 29775, infielder/P/C 10916, none 38; with the word: OF-located 10, IF-located 2721
+hits with hit_location an infielder and first sentence "to" an outfielder but NO word: 0 | with "to" an infielder other than hit_location, no word: 0

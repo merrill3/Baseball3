@@ -1,0 +1,78 @@
+C1 A2 again
+   -45/-30  n  4048  attack_a  +0.4 (0.4) swing_pa  -3.9 (0.3) | resid sd 12.8
+   -30/-15  n  5411  attack_a  +3.0 (0.4) swing_pa  -1.8 (0.3) | resid sd 12.8
+   -15/0    n  6459  attack_a  +4.1 (0.3) swing_pa  +0.8 (0.3) | resid sd 13.2
+     0/15   n  6336  attack_a  +4.0 (0.3) swing_pa  +1.2 (0.3) | resid sd 13.5
+    15/30   n  5496  attack_a  +3.4 (0.4) swing_pa  +1.7 (0.3) | resid sd 14.1
+    30/45   n  3908  attack_a  +0.9 (0.5) swing_pa  +0.9 (0.4) | resid sd 14.1
+C2a + pitch height (plate_z, per 10 FEET shown as per ft x10)
+   -45/-30  n  4047  attack_a  +0.4 (0.4) swing_pa  -2.4 (0.4) plate_z +29.3 (5.5) | resid sd 12.7
+   -30/-15  n  5410  attack_a  +3.0 (0.4) swing_pa  +0.0 (0.4) plate_z +35.2 (4.6) | resid sd 12.8
+   -15/0    n  6459  attack_a  +3.9 (0.3) swing_pa  +3.6 (0.3) plate_z +52.6 (4.2) | resid sd 13.1
+     0/15   n  6335  attack_a  +3.6 (0.3) swing_pa  +4.3 (0.3) plate_z +60.4 (4.3) | resid sd 13.3
+    15/30   n  5494  attack_a  +3.0 (0.4) swing_pa  +4.8 (0.4) plate_z +59.1 (4.6) | resid sd 13.9
+    30/45   n  3908  attack_a  +0.5 (0.5) swing_pa  +3.1 (0.5) plate_z +41.3 (5.6) | resid sd 14.0
+C2b + plate_z + plate_x
+   -45/-30  n  4047  attack_a  +0.0 (0.4) swing_pa  -1.4 (0.4) | resid sd 12.6
+   -30/-15  n  5410  attack_a  +2.4 (0.4) swing_pa  +1.3 (0.4) | resid sd 12.7
+   -15/0    n  6459  attack_a  +3.2 (0.4) swing_pa  +4.7 (0.4) | resid sd 13.0
+     0/15   n  6335  attack_a  +3.1 (0.3) swing_pa  +5.1 (0.4) | resid sd 13.3
+    15/30   n  5494  attack_a  +3.1 (0.4) swing_pa  +4.6 (0.4) | resid sd 13.9
+    30/45   n  3908  attack_a  +1.2 (0.5) swing_pa  +2.1 (0.5) | resid sd 14.0
+C3 + batter mean tilt (tilt row becomes within batter)
+   -45/-30  n  4048  attack_a  +0.2 (0.4) swing_pa  -4.4 (0.4) bt  +1.6 (0.7) | resid sd 12.7
+   -30/-15  n  5411  attack_a  +2.5 (0.4) swing_pa  -2.9 (0.3) bt  +3.5 (0.6) | resid sd 12.8
+   -15/0    n  6459  attack_a  +3.5 (0.4) swing_pa  -0.3 (0.3) bt  +3.7 (0.6) | resid sd 13.2
+     0/15   n  6336  attack_a  +3.3 (0.4) swing_pa  -0.1 (0.3) bt  +4.3 (0.6) | resid sd 13.5
+    15/30   n  5496  attack_a  +2.9 (0.4) swing_pa  +0.9 (0.4) bt  +3.0 (0.7) | resid sd 14.1
+    30/45   n  3908  attack_a  +0.7 (0.5) swing_pa  +0.6 (0.4) bt  +1.2 (0.8) | resid sd 14.1
+C3b + batter mean tilt + plate_z + px
+   -45/-30  n  4047  attack_a  +0.5 (0.4) swing_pa  +1.1 (0.7) bt  -3.7 (0.9) | resid sd 12.6
+   -30/-15  n  5410  attack_a  +2.5 (0.4) swing_pa  +1.9 (0.6) bt  -1.0 (0.8) | resid sd 12.7
+   -15/0    n  6459  attack_a  +3.5 (0.4) swing_pa  +6.3 (0.6) bt  -2.5 (0.7) | resid sd 13.0
+     0/15   n  6335  attack_a  +3.3 (0.4) swing_pa  +6.1 (0.6) bt  -1.7 (0.7) | resid sd 13.3
+    15/30   n  5494  attack_a  +3.4 (0.4) swing_pa  +5.8 (0.6) bt  -2.1 (0.8) | resid sd 13.9
+    30/45   n  3908  attack_a  +1.4 (0.5) swing_pa  +2.6 (0.7) bt  -1.0 (1.0) | resid sd 14.0
+C7 + contact depth (inches) on A3
+   -45/-30  n  4046  attack_a  -1.0 (0.4) swing_pa  -1.4 (0.4) ad  -4.3 (0.5) cy  -2.3 (0.6) | resid sd 12.6
+   -30/-15  n  5408  attack_a  +1.7 (0.4) swing_pa  +0.1 (0.3) ad  -3.3 (0.4) cy  -2.5 (0.5) | resid sd 12.7
+   -15/0    n  6458  attack_a  +2.9 (0.4) swing_pa  +2.5 (0.3) ad  -4.0 (0.4) cy  -1.6 (0.4) | resid sd 13.1
+     0/15   n  6334  attack_a  +3.2 (0.4) swing_pa  +2.2 (0.3) ad  -2.5 (0.4) cy  -2.3 (0.4) | resid sd 13.4
+    15/30   n  5492  attack_a  +3.0 (0.4) swing_pa  +2.3 (0.3) ad  -1.6 (0.4) cy  -2.5 (0.4) | resid sd 14.0
+    30/45   n  3906  attack_a  +0.9 (0.5) swing_pa  +1.1 (0.4) ad  -0.4 (0.5) cy  -2.3 (0.5) | resid sd 14.1
+C2c launch 20-29 + plate_z + px
+   -45/-30  n  3081  attack_a  -1.2 (0.4) swing_pa  -5.1 (0.4) plate_z  -8.6 (5.2) | resid sd 10.5
+   -30/-15  n  5333  attack_a  -0.1 (0.3) swing_pa  -3.4 (0.3) plate_z -19.2 (3.9) | resid sd 10.6
+   -15/0    n  6591  attack_a  -2.1 (0.3) swing_pa  -3.4 (0.3) plate_z -35.7 (3.8) | resid sd 11.8
+     0/15   n  6711  attack_a  -4.8 (0.3) swing_pa  -6.0 (0.3) plate_z -69.6 (4.2) | resid sd 13.1
+    15/30   n  6300  attack_a  -7.9 (0.4) swing_pa -10.2 (0.4) plate_z -107.8 (4.7) | resid sd 14.7
+    30/45   n  5460  attack_a -10.4 (0.4) swing_pa -14.6 (0.4) plate_z -136.7 (5.2) | resid sd 15.3
+C4 correlations within side (launch 30-45, 88 up): tilt~bat dir, climb~bat dir, tilt~plate_z, tilt~plate_x, bat dir~contact depth; R2 of tilt on plate_z,px,batter mean; sd of tilt left
+   -45/-30  +0.51 -0.12 -0.67 -0.32 +0.42 | R2 0.83, sd all 6.8 left 2.8, sd of batter means 3.9
+   -30/-15  +0.42 -0.18 -0.67 -0.34 +0.37 | R2 0.83, sd all 6.7 left 2.8, sd of batter means 3.8
+   -15/0    +0.40 -0.10 -0.66 -0.33 +0.40 | R2 0.81, sd all 6.6 left 2.9, sd of batter means 3.7
+     0/15   +0.31 -0.15 -0.64 -0.31 +0.38 | R2 0.79, sd all 6.6 left 3.0, sd of batter means 3.7
+    15/30   +0.18 -0.13 -0.62 -0.29 +0.34 | R2 0.77, sd all 6.5 left 3.2, sd of batter means 3.7
+    30/45   +0.11 -0.17 -0.62 -0.27 +0.37 | R2 0.75, sd all 6.6 left 3.3, sd of batter means 3.6
+C5 balls with no tilt (launch 30-45, 88 up, distance known): share of 100 by side; by year; mean carry residual of those without less those with (error); homer share without, with
+   -45/-30  no tilt 3.3 of 100 (n 137) | by year 5.2 2.2 2.4 | resid gap +0.6 (1.3) | homers of 100: 14 v 9
+   -30/-15  no tilt 3.8 of 100 (n 213) | by year 6.2 2.5 2.7 | resid gap -0.9 (0.9) | homers of 100: 6 v 7
+   -15/0    no tilt 3.9 of 100 (n 265) | by year 5.8 2.9 3.2 | resid gap +0.4 (0.9) | homers of 100: 8 v 5
+     0/15   no tilt 4.4 of 100 (n 291) | by year 7.5 3.0 2.6 | resid gap +0.0 (1.0) | homers of 100: 14 v 11
+    15/30   no tilt 4.3 of 100 (n 246) | by year 6.6 3.4 2.9 | resid gap +0.4 (1.0) | homers of 100: 31 v 38
+    30/45   no tilt 4.7 of 100 (n 192) | by year 7.2 4.4 2.6 | resid gap +0.5 (1.0) | homers of 100: 71 v 62
+   no tilt by month, 2024: 03:100 04:11 05:3 06:3 07:2 08:3 09:3 | no attack_direction among those with tilt: 0.00 of 100
+   no distance at all (launch 30-45, 88 up, fair), of 100 by side: 0.1 0.2 0.1 0.2 0.2 0.3
+C6 even and odd games, A2 tilt row (error); difference
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/436410762147/scratchpad/v34/brief/chk.py", line 47, in <module>
+    o=[fit(d[hi&(d.p>=a)&(d.p<b_)&(d.game_pk%2==k)],['attack_angle','swing_path_tilt']) for k in (0,1)]; print('  %4d/%-4d even %+5.1f (%.1f) odd %+5.1f (%.1f) | odd 24+26 only %s | climb even %+5.1f odd %+5.1f (%.1f)'%(a,b_,o[0][1][1],o[0][2][1],o[1][1][1],o[1][2][1],'%+5.1f (%.1f)'%(lambda r:(r[1][1],r[2][1]))(fit(d[hi&(d.p>=a)&(d.p<b_)&(d.game_pk%2==1)&(d.y!=2025)],['attack_angle','swing_path_tilt'])),o[0][1][0],o[1][1][0],o[1][2][0]))
+                                                                                                                                                                                                                                                                                                                          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/436410762147/scratchpad/v34/brief/chk.py", line 21, in fit
+    b=np.linalg.lstsq(X,y,rcond=None)[0]; e=y-X@b; s2=e@e/(len(x)-X.shape[1]); se=np.sqrt(np.diag(s2*np.linalg.inv(X.T@X)))
+                                                                                                     ~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 659, in inv
+    ainv = _umath_linalg.inv(a, signature=signature)
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 144, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix

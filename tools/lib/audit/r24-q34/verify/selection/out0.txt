@@ -1,0 +1,22 @@
+kept 345861
+0. reproduce A2 (launch 30-45, 88 up): tilt coef, ols se; batter-clustered se; by year
+   -45/-30  n  4048 swing_pat  -3.9 (0.3; cl 0.4) yrs -3.8 -4.1 -3.8 sd 0.1
+   -30/-15  n  5411 swing_pat  -1.8 (0.3; cl 0.3) yrs -1.4 -1.6 -2.6 sd 0.6
+   -15/0    n  6459 swing_pat  +0.8 (0.3; cl 0.3) yrs +0.8 +0.8 +0.6 sd 0.2
+     0/15   n  6336 swing_pat  +1.2 (0.3; cl 0.3) yrs +0.8 +1.6 +1.0 sd 0.5
+    15/30   n  5496 swing_pat  +1.7 (0.3; cl 0.3) yrs +2.3 +1.7 +1.3 sd 0.5
+    30/45   n  3908 swing_pat  +0.9 (0.4; cl 0.4) yrs +1.4 +1.4 -0.0 sd 0.8
+outcome mix by side (hr, caught, landed, other):
+   -45/-30  {'caught': 3437, 'hr': 369, 'landed': 228, 'other': 14} events {'field_out': 3273, 'home_run': 369, 'double': 172, 'sac_fly': 156, 'triple': 43, 'field_error': 14, 'single': 13, 'double_play': 8}
+   -30/-15  {'caught': 4856, 'hr': 379, 'landed': 159, 'other': 17} events {'field_out': 4610, 'home_run': 379, 'sac_fly': 241, 'double': 132, 'triple': 19, 'field_error': 17, 'single': 8, 'double_play': 3}
+   -15/0    {'caught': 6058, 'hr': 306, 'landed': 93, 'other': 2} events {'field_out': 5743, 'home_run': 306, 'sac_fly': 306, 'double': 58, 'triple': 28, 'double_play': 8, 'single': 7, 'field_error': 2}
+     0/15   {'caught': 5476, 'hr': 687, 'landed': 160, 'other': 13} events {'field_out': 5235, 'home_run': 687, 'sac_fly': 227, 'double': 111, 'triple': 44, 'field_error': 13, 'double_play': 11, 'single': 5}
+    15/30   {'caught': 3236, 'hr': 2066, 'landed': 192, 'other': 2} events {'field_out': 3068, 'home_run': 2066, 'sac_fly': 160, 'double': 149, 'triple': 33, 'single': 10, 'double_play': 7, 'field_error': 2}
+    30/45   {'hr': 2432, 'caught': 1359, 'landed': 115, 'other': 2} events {'home_run': 2432, 'field_out': 1300, 'double': 82, 'sac_fly': 53, 'triple': 21, 'single': 12, 'double_play': 6, 'field_error': 2}
+hit_distance_sc vs hc radius (ft, scale 2.495) by outcome, launch 30-45 88 up: mean diff, sd, corr, n
+  hr       -17.1 sd   9.5 corr 0.931 n 6548 | dist mean 393 p5 352 p95 431
+  caught   -14.0 sd  20.7 corr 0.822 n 25415 | dist mean 336 p5 289 p95 384
+  landed    -7.7 sd  25.4 corr 0.775 n 988 | dist mean 359 p5 310 p95 404
+  double    -7.4 sd  26.1 corr 0.771 n 736 | dist mean 357
+  triple    -7.7 sd  25.0 corr 0.751 n 196 | dist mean 369
+  single   -12.7 sd  16.5 corr 0.874 n 56 | dist mean 344

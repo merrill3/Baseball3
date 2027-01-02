@@ -1,0 +1,34 @@
+rows read 373726 kept 345861 with tilt 326856 with every control 326703
+A3 check: bat level direction with the public column as it is (already mirrored by hand)
+  tilt, ft per 10 deg (plain error; error clustered by batter)  -45/-30        |   -30/-15        |   -15/0          |     0/15         |    15/30         |    30/45        
+  S. A + bat level direction only (test34 A3)     -1.7 (0.4;0.4) |  -0.2 (0.3;0.4) |  +2.4 (0.3;0.3) |  +2.1 (0.3;0.3) |  +2.1 (0.3;0.3) |  +1.1 (0.4;0.4)
+  Q. everything + batter effect + bat direction   +1.4 (0.8;0.9) |  +1.7 (0.7;0.7) |  +6.0 (0.6;0.6) |  +6.1 (0.6;0.6) |  +6.4 (0.7;0.7) |  +3.4 (0.8;0.8)
+  D + bat direction                               +0.3 (0.5;0.6) |  +2.3 (0.4;0.5) |  +5.4 (0.4;0.4) |  +5.3 (0.4;0.4) |  +4.6 (0.4;0.4) |  +2.0 (0.5;0.6)
+
+9. Pitch height held by narrow bands (0.15 ft bands x thirds of pitch side, as dummies) instead of a curve
+  tilt, ft per 10 deg (plain error; error clustered by batter)  -45/-30        |   -30/-15        |   -15/0          |     0/15         |    15/30         |    30/45        
+  bands only                                      -1.5 (0.4;0.6) |  +1.1 (0.4;0.5) |  +4.3 (0.4;0.4) |  +4.8 (0.4;0.4) |  +4.5 (0.4;0.4) |  +2.3 (0.5;0.6)
+  bands + batter effect                           +2.6 (0.8;0.8) |  +2.2 (0.7;0.7) |  +5.7 (0.6;0.6) |  +5.7 (0.6;0.6) |  +6.1 (0.7;0.7) |  +3.5 (0.8;0.9)
+  bands + bat speed, swing length                 -1.6 (0.4;0.6) |  +1.0 (0.4;0.5) |  +4.2 (0.4;0.4) |  +4.7 (0.4;0.4) |  +4.5 (0.4;0.4) |  +2.3 (0.5;0.6)
+  launch 20-29: bands only                        -5.5 (0.4;0.6) |  -3.9 (0.3;0.4) |  -3.5 (0.3;0.4) |  -5.9 (0.3;0.4) |  -9.7 (0.4;0.5) | -14.2 (0.4;0.6)
+
+10. Horse race, launch 30-45, 88 up: carry for one foot LOWER pitch (which goes with about %.1f deg more tilt), tilt left out; then both in (plain; clustered)
+   (slope: 8.2 deg of tilt per foot lower; pitch height sd 0.52 ft)
+  all batters, no tilt   low  -4.9 (0.4;0.4) | low  -3.3 (0.3;0.3) | low  -2.2 (0.3;0.3) | low  -2.5 (0.3;0.3) | low  -2.3 (0.4;0.4) | low  -2.0 (0.4;0.4)
+  all batters, both in   low  -3.7 (0.6;0.7) tilt  -1.4 (0.4;0.6) | low  -4.4 (0.5;0.6) tilt  +1.3 (0.4;0.5) | low  -6.0 (0.4;0.5) tilt  +4.7 (0.4;0.4) | low  -6.6 (0.4;0.5) tilt  +5.0 (0.4;0.4) | low  -5.8 (0.5;0.5) tilt  +4.6 (0.4;0.4) | low  -3.6 (0.6;0.7) tilt  +2.1 (0.5;0.6)
+  within batter, no tilt low  -5.4 (0.4;0.5) | low  -3.7 (0.4;0.3) | low  -2.3 (0.3;0.3) | low  -2.4 (0.3;0.4) | low  -2.4 (0.4;0.4) | low  -1.6 (0.5;0.5)
+  within batter, both in low  -8.8 (0.9;0.8) tilt  +3.8 (0.8;0.9) | low  -6.2 (0.7;0.7) tilt  +2.9 (0.7;0.7) | low  -8.1 (0.6;0.6) tilt  +6.9 (0.6;0.6) | low  -7.6 (0.6;0.6) tilt  +6.4 (0.6;0.7) | low  -7.6 (0.7;0.7) tilt  +6.5 (0.7;0.7) | low  -3.9 (0.8;0.8) tilt  +3.0 (0.8;0.9)
+   inside-ness (1 ft more inside), all batters, both in:  -4.0 (0.7) |  -4.2 (0.5) |  -3.5 (0.5) |  -2.5 (0.5) |  +0.6 (0.5) |  +3.6 (0.6)
+
+11. Plain split like test34 B but inside one band of pitch height (2.26 to 2.72 ft, the middle third) and climb within 3 of the median: mean carry residual by tilt under 29, 29-35, over 35; balls
+   -45/-30   +0.5 (0.9)  197 |  -0.3 (0.8)  279 |  -0.1 (0.9)  182
+   -30/-15   -1.2 (0.9)  245 |  +0.4 (0.7)  418 |  +0.8 (0.8)  213
+   -15/0     -3.2 (0.7)  295 |  +0.4 (0.6)  474 |  +2.3 (0.9)  301
+     0/15    -1.6 (0.7)  280 |  +0.5 (0.6)  469 |  +3.1 (0.9)  261
+    15/30    -1.3 (0.9)  199 |  -0.3 (0.7)  400 |  +3.5 (0.9)  220
+    30/45    -2.4 (1.4)  141 |  -1.1 (0.9)  301 |  +2.6 (1.0)  158
+
+12. Between batters only, no pitch controls: batter mean tilt in place of the swing's tilt (clustered error), then + D
+  batter mean tilt, climb only                    -3.1 (0.5;0.7) |  +0.4 (0.5;0.7) |  +3.4 (0.5;0.6) |  +4.2 (0.5;0.6) |  +3.8 (0.5;0.6) |  +1.8 (0.7;0.8)
+  batter mean tilt + height, side                 -2.6 (0.5;0.8) |  +0.9 (0.5;0.7) |  +3.5 (0.5;0.6) |  +4.2 (0.5;0.6) |  +3.6 (0.5;0.6) |  +1.5 (0.7;0.8)
+  batter mean tilt + height, side, bat speed      -2.9 (0.5;0.7) |  +0.6 (0.5;0.6) |  +3.3 (0.5;0.6) |  +4.0 (0.5;0.6) |  +3.4 (0.6;0.6) |  +1.4 (0.7;0.8)

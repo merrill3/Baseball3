@@ -1,0 +1,97 @@
+Cells: year x 3 mph of exit speed (88-91 ... 103-106, 106 up) x 3 degrees of launch x 5 degrees of landing direction x thirds of climb. Inside each cell, balls with tilt 35 up less balls with tilt under 28 (the middle left out). Errors: redraw batters, redraw games (300 draws).
+
+M1. launch 30-45, 88 up: plain cells (no fit at all)
+   -45/-30  matched balls  2003 | steep less flat: carry -6.50 ft over 15.5 degrees of tilt -> per 10 degrees -4.18 (batter 0.44, game_p 0.43) | left unmatched inside cells: speed -0.02 mph, launch +0.03, direction -0.07, climb +0.09
+   -30/-15  matched balls  2689 | steep less flat: carry -3.47 ft over 15.6 degrees of tilt -> per 10 degrees -2.23 (batter 0.40, game_p 0.38) | left unmatched inside cells: speed +0.02 mph, launch -0.02, direction -0.02, climb -0.19
+   -15/0    matched balls  3235 | steep less flat: carry +0.77 ft over 15.2 degrees of tilt -> per 10 degrees +0.51 (batter 0.37, game_p 0.35) | left unmatched inside cells: speed +0.03 mph, launch -0.00, direction -0.03, climb -0.03
+     0/15   matched balls  3147 | steep less flat: carry +1.96 ft over 15.1 degrees of tilt -> per 10 degrees +1.29 (batter 0.41, game_p 0.38) | left unmatched inside cells: speed -0.04 mph, launch -0.02, direction +0.04, climb -0.13
+    15/30   matched balls  2381 | steep less flat: carry +3.63 ft over 15.2 degrees of tilt -> per 10 degrees +2.39 (batter 0.46, game_p 0.49) | left unmatched inside cells: speed +0.10 mph, launch -0.03, direction +0.06, climb -0.15
+    30/45   matched balls  1502 | steep less flat: carry +1.35 ft over 15.0 degrees of tilt -> per 10 degrees +0.90 (batter 0.60, game_p 0.59) | left unmatched inside cells: speed +0.08 mph, launch -0.02, direction +0.01, climb +0.40
+
+M2. the same, with what the cells leave unmatched (speed, launch, direction, climb) taken out by a straight line inside cells (no tilt term)
+   -45/-30  matched balls  2003 | steep less flat: carry -6.35 ft over 15.5 degrees of tilt -> per 10 degrees -4.09 (batter 0.41, game_p 0.40) | left unmatched inside cells: speed -0.02 mph, launch +0.03, direction -0.07, climb +0.09
+   -30/-15  matched balls  2689 | steep less flat: carry -3.58 ft over 15.6 degrees of tilt -> per 10 degrees -2.30 (batter 0.40, game_p 0.37) | left unmatched inside cells: speed +0.02 mph, launch -0.02, direction -0.02, climb -0.19
+   -15/0    matched balls  3235 | steep less flat: carry +0.67 ft over 15.3 degrees of tilt -> per 10 degrees +0.44 (batter 0.34, game_p 0.33) | left unmatched inside cells: speed +0.03 mph, launch -0.00, direction -0.03, climb -0.03
+     0/15   matched balls  3147 | steep less flat: carry +2.11 ft over 15.1 degrees of tilt -> per 10 degrees +1.39 (batter 0.38, game_p 0.36) | left unmatched inside cells: speed -0.04 mph, launch -0.02, direction +0.04, climb -0.13
+    15/30   matched balls  2381 | steep less flat: carry +3.12 ft over 15.2 degrees of tilt -> per 10 degrees +2.06 (batter 0.42, game_p 0.42) | left unmatched inside cells: speed +0.10 mph, launch -0.03, direction +0.06, climb -0.15
+    30/45   matched balls  1502 | steep less flat: carry +1.04 ft over 15.0 degrees of tilt -> per 10 degrees +0.69 (batter 0.57, game_p 0.60) | left unmatched inside cells: speed +0.08 mph, launch -0.02, direction +0.01, climb +0.40
+
+M3. M2 by year (error by batter); then the sd of the three
+  year 2024
+   -45/-30  matched balls   672 | steep less flat: carry -6.25 ft over 15.5 degrees of tilt -> per 10 degrees -4.03 (batter 0.62) | left unmatched inside cells: speed -0.10 mph, launch +0.04, direction -0.09, climb -0.11
+   -30/-15  matched balls   858 | steep less flat: carry -2.91 ft over 15.6 degrees of tilt -> per 10 degrees -1.87 (batter 0.64) | left unmatched inside cells: speed +0.09 mph, launch -0.02, direction +0.17, climb +0.01
+   -15/0    matched balls  1032 | steep less flat: carry +1.20 ft over 15.3 degrees of tilt -> per 10 degrees +0.78 (batter 0.61) | left unmatched inside cells: speed +0.13 mph, launch +0.06, direction +0.15, climb -0.02
+     0/15   matched balls  1022 | steep less flat: carry +0.67 ft over 15.4 degrees of tilt -> per 10 degrees +0.43 (batter 0.63) | left unmatched inside cells: speed -0.15 mph, launch +0.05, direction +0.01, climb +0.01
+    15/30   matched balls   707 | steep less flat: carry +3.42 ft over 15.4 degrees of tilt -> per 10 degrees +2.21 (batter 0.71) | left unmatched inside cells: speed -0.03 mph, launch -0.14, direction -0.01, climb -0.28
+    30/45   matched balls   450 | steep less flat: carry +1.88 ft over 15.3 degrees of tilt -> per 10 degrees +1.23 (batter 0.94) | left unmatched inside cells: speed -0.08 mph, launch +0.01, direction +0.12, climb +0.02
+  year 2025
+   -45/-30  matched balls   659 | steep less flat: carry -5.79 ft over 15.5 degrees of tilt -> per 10 degrees -3.73 (batter 0.79) | left unmatched inside cells: speed +0.06 mph, launch +0.07, direction +0.01, climb +0.22
+   -30/-15  matched balls   931 | steep less flat: carry -3.60 ft over 15.4 degrees of tilt -> per 10 degrees -2.34 (batter 0.73) | left unmatched inside cells: speed +0.03 mph, launch -0.06, direction +0.01, climb -0.05
+   -15/0    matched balls  1122 | steep less flat: carry +0.51 ft over 15.5 degrees of tilt -> per 10 degrees +0.33 (batter 0.68) | left unmatched inside cells: speed -0.06 mph, launch -0.07, direction -0.02, climb -0.23
+     0/15   matched balls  1132 | steep less flat: carry +2.79 ft over 15.2 degrees of tilt -> per 10 degrees +1.84 (batter 0.62) | left unmatched inside cells: speed +0.04 mph, launch -0.05, direction -0.01, climb -0.05
+    15/30   matched balls   853 | steep less flat: carry +4.39 ft over 15.3 degrees of tilt -> per 10 degrees +2.87 (batter 0.78) | left unmatched inside cells: speed +0.14 mph, launch +0.03, direction +0.13, climb +0.08
+    30/45   matched balls   517 | steep less flat: carry +1.31 ft over 14.7 degrees of tilt -> per 10 degrees +0.89 (batter 1.03) | left unmatched inside cells: speed +0.23 mph, launch -0.02, direction -0.18, climb +0.40
+  year 2026
+   -45/-30  matched balls   662 | steep less flat: carry -6.83 ft over 15.6 degrees of tilt -> per 10 degrees -4.38 (batter 0.79) | left unmatched inside cells: speed -0.04 mph, launch +0.00, direction -0.10, climb +0.20
+   -30/-15  matched balls   897 | steep less flat: carry -4.28 ft over 15.7 degrees of tilt -> per 10 degrees -2.73 (batter 0.65) | left unmatched inside cells: speed -0.04 mph, launch +0.03, direction -0.25, climb -0.60
+   -15/0    matched balls  1079 | steep less flat: carry +0.59 ft over 14.9 degrees of tilt -> per 10 degrees +0.39 (batter 0.66) | left unmatched inside cells: speed +0.02 mph, launch +0.02, direction -0.19, climb +0.17
+     0/15   matched balls   984 | steep less flat: carry +2.73 ft over 14.8 degrees of tilt -> per 10 degrees +1.85 (batter 0.69) | left unmatched inside cells: speed -0.04 mph, launch -0.06, direction +0.14, climb -0.28
+    15/30   matched balls   817 | steep less flat: carry +1.62 ft over 14.9 degrees of tilt -> per 10 degrees +1.09 (batter 0.72) | left unmatched inside cells: speed +0.16 mph, launch +0.01, direction +0.04, climb -0.24
+    30/45   matched balls   509 | steep less flat: carry -0.28 ft over 15.0 degrees of tilt -> per 10 degrees -0.19 (batter 0.99) | left unmatched inside cells: speed +0.05 mph, launch -0.01, direction +0.17, climb +0.55
+  sd across the three years, by direction: 0.32 0.43 0.25 0.81 0.90 0.74 | mean of the three: -4.05 -2.31 +0.50 +1.38 +2.06 +0.64
+
+M4. M2, bats R (error by batter)
+   -45/-30  matched balls   892 | steep less flat: carry -5.80 ft over 15.5 degrees of tilt -> per 10 degrees -3.73 (batter 0.55) | left unmatched inside cells: speed -0.03 mph, launch +0.09, direction -0.08, climb -0.09
+   -30/-15  matched balls  1177 | steep less flat: carry -3.91 ft over 15.9 degrees of tilt -> per 10 degrees -2.46 (batter 0.61) | left unmatched inside cells: speed -0.03 mph, launch -0.04, direction +0.12, climb -0.26
+   -15/0    matched balls  1417 | steep less flat: carry +0.10 ft over 15.5 degrees of tilt -> per 10 degrees +0.06 (batter 0.54) | left unmatched inside cells: speed +0.03 mph, launch -0.03, direction +0.02, climb -0.07
+     0/15   matched balls  1394 | steep less flat: carry +2.62 ft over 15.3 degrees of tilt -> per 10 degrees +1.71 (batter 0.57) | left unmatched inside cells: speed -0.02 mph, launch -0.03, direction -0.03, climb -0.19
+    15/30   matched balls   970 | steep less flat: carry +3.79 ft over 15.1 degrees of tilt -> per 10 degrees +2.50 (batter 0.64) | left unmatched inside cells: speed +0.09 mph, launch -0.06, direction +0.13, climb -0.23
+    30/45   matched balls   527 | steep less flat: carry +1.25 ft over 15.4 degrees of tilt -> per 10 degrees +0.81 (batter 0.98) | left unmatched inside cells: speed +0.02 mph, launch +0.01, direction -0.05, climb +0.28
+
+M4. M2, bats L (error by batter)
+   -45/-30  matched balls   604 | steep less flat: carry -7.00 ft over 15.3 degrees of tilt -> per 10 degrees -4.57 (batter 0.74) | left unmatched inside cells: speed +0.01 mph, launch +0.04, direction +0.05, climb +0.19
+   -30/-15  matched balls   905 | steep less flat: carry -3.91 ft over 15.3 degrees of tilt -> per 10 degrees -2.55 (batter 0.69) | left unmatched inside cells: speed +0.05 mph, launch -0.03, direction -0.22, climb -0.29
+   -15/0    matched balls  1067 | steep less flat: carry -0.28 ft over 14.7 degrees of tilt -> per 10 degrees -0.19 (batter 0.67) | left unmatched inside cells: speed -0.03 mph, launch +0.03, direction -0.11, climb +0.13
+     0/15   matched balls   965 | steep less flat: carry +1.95 ft over 14.9 degrees of tilt -> per 10 degrees +1.31 (batter 0.73) | left unmatched inside cells: speed +0.01 mph, launch -0.01, direction -0.08, climb -0.23
+    15/30   matched balls   735 | steep less flat: carry +1.92 ft over 15.0 degrees of tilt -> per 10 degrees +1.28 (batter 0.80) | left unmatched inside cells: speed +0.11 mph, launch -0.01, direction -0.04, climb -0.03
+    30/45   matched balls   489 | steep less flat: carry +0.30 ft over 15.2 degrees of tilt -> per 10 degrees +0.20 (batter 0.99) | left unmatched inside cells: speed +0.08 mph, launch +0.02, direction +0.03, climb +0.14
+
+M5. launch 20-29, 88 up, as M2
+   -45/-30  matched balls  1519 | steep less flat: carry -8.67 ft over 15.6 degrees of tilt -> per 10 degrees -5.57 (batter 0.48, game_p 0.39) | left unmatched inside cells: speed -0.06 mph, launch -0.04, direction -0.05, climb -0.34
+   -30/-15  matched balls  2870 | steep less flat: carry -5.96 ft over 15.5 degrees of tilt -> per 10 degrees -3.84 (batter 0.33, game_p 0.28) | left unmatched inside cells: speed +0.01 mph, launch +0.04, direction +0.04, climb -0.59
+   -15/0    matched balls  3713 | steep less flat: carry -3.40 ft over 15.4 degrees of tilt -> per 10 degrees -2.20 (batter 0.32, game_p 0.29) | left unmatched inside cells: speed +0.08 mph, launch +0.02, direction +0.00, climb -0.40
+     0/15   matched balls  3656 | steep less flat: carry -3.53 ft over 15.3 degrees of tilt -> per 10 degrees -2.31 (batter 0.36, game_p 0.32) | left unmatched inside cells: speed -0.01 mph, launch -0.00, direction -0.01, climb -0.26
+    15/30   matched balls  3354 | steep less flat: carry -7.15 ft over 15.3 degrees of tilt -> per 10 degrees -4.68 (batter 0.48, game_p 0.39) | left unmatched inside cells: speed -0.03 mph, launch +0.02, direction +0.06, climb -0.24
+    30/45   matched balls  2731 | steep less flat: carry -11.20 ft over 15.0 degrees of tilt -> per 10 degrees -7.46 (batter 0.55, game_p 0.49) | left unmatched inside cells: speed +0.11 mph, launch +0.08, direction +0.01, climb -0.02
+
+M6. launch 30-45, as M2, with the pitch's height in the cells as well (fifths of plate_z) and pitch height and side taken out by a line inside cells
+   -45/-30  matched balls   430 | steep less flat: carry -2.64 ft over 12.1 degrees of tilt -> per 10 degrees -2.19 (batter 1.36, game_p 1.30) | left unmatched inside cells: speed +0.07 mph, launch +0.01, direction +0.15, climb -0.01
+   -30/-15  matched balls   588 | steep less flat: carry +1.76 ft over 11.9 degrees of tilt -> per 10 degrees +1.48 (batter 1.05, game_p 1.21) | left unmatched inside cells: speed +0.01 mph, launch -0.04, direction +0.06, climb -0.60
+   -15/0    matched balls   739 | steep less flat: carry +4.62 ft over 11.8 degrees of tilt -> per 10 degrees +3.90 (batter 1.07, game_p 1.09) | left unmatched inside cells: speed +0.09 mph, launch -0.10, direction +0.05, climb +0.00
+     0/15   matched balls   736 | steep less flat: carry +7.51 ft over 12.1 degrees of tilt -> per 10 degrees +6.23 (batter 1.01, game_p 1.03) | left unmatched inside cells: speed +0.09 mph, launch +0.06, direction -0.13, climb -0.32
+    15/30   matched balls   462 | steep less flat: carry +5.84 ft over 12.6 degrees of tilt -> per 10 degrees +4.64 (batter 1.45, game_p 1.39) | left unmatched inside cells: speed +0.10 mph, launch +0.10, direction +0.06, climb -0.13
+    30/45   matched balls   275 | steep less flat: carry -2.88 ft over 12.1 degrees of tilt -> per 10 degrees -2.37 (batter 1.68, game_p 1.82) | left unmatched inside cells: speed +0.14 mph, launch -0.15, direction -0.18, climb +0.53
+
+M7. Three tilt groups inside M2's cells (is it a straight line in tilt?): middle (28-35) less flat, steep less middle; feet, and the tilt gap
+   -45/-30  middle less flat -4.19 ft over  7.8 deg (per 10: -5.34) | steep less middle -1.87 ft over  7.7 deg (per 10: -2.41)
+   -30/-15  middle less flat -2.45 ft over  7.8 deg (per 10: -3.13) | steep less middle -0.96 ft over  7.7 deg (per 10: -1.24)
+   -15/0    middle less flat +0.97 ft over  7.7 deg (per 10: +1.26) | steep less middle -0.15 ft over  7.6 deg (per 10: -0.19)
+     0/15   middle less flat +0.52 ft over  7.6 deg (per 10: +0.69) | steep less middle +1.35 ft over  7.6 deg (per 10: +1.78)
+    15/30   middle less flat +0.19 ft over  7.6 deg (per 10: +0.25) | steep less middle +2.51 ft over  7.6 deg (per 10: +3.31)
+    30/45   middle less flat +0.82 ft over  7.3 deg (per 10: +1.11) | steep less middle +0.29 ft over  7.7 deg (per 10: +0.37)
+
+M8. Nearest-ball pairs: each steep ball (35 up) with the nearest flat ball (under 28) of the same year and direction band, no further than 1 mph, 1 degree of launch, 2.5 of direction, 3 of climb; pairs, carry gap, tilt gap, per 10 degrees (error from redrawing the steep balls' batters), gaps left in speed/launch/direction/climb
+  launch 30-45
+    -45/-30  pairs   822 | carry -6.07 over 15.6 deg -> per 10 degrees -3.90 (0.43) | left: speed +0.01, launch -0.03, direction +0.03, climb +0.05
+    -30/-15  pairs  1043 | carry -4.17 over 15.3 deg -> per 10 degrees -2.72 (0.38) | left: speed +0.01, launch -0.02, direction -0.06, climb +0.04
+    -15/0    pairs  1338 | carry +1.98 over 15.3 deg -> per 10 degrees +1.29 (0.35) | left: speed +0.02, launch -0.01, direction -0.08, climb +0.16
+      0/15   pairs  1232 | carry +1.61 over 15.1 deg -> per 10 degrees +1.06 (0.41) | left: speed +0.02, launch -0.01, direction +0.00, climb +0.11
+     15/30   pairs   919 | carry +3.14 over 15.2 deg -> per 10 degrees +2.07 (0.43) | left: speed +0.03, launch -0.04, direction +0.03, climb +0.26
+     30/45   pairs   562 | carry -0.70 over 14.8 deg -> per 10 degrees -0.47 (0.52) | left: speed -0.02, launch +0.01, direction +0.00, climb +0.18
+  launch 20-29
+    -45/-30  pairs   599 | carry -9.46 over 15.6 deg -> per 10 degrees -6.05 (0.43) | left: speed -0.04, launch +0.01, direction +0.07, climb +0.01
+    -30/-15  pairs  1217 | carry -5.46 over 15.6 deg -> per 10 degrees -3.50 (0.34) | left: speed -0.00, launch +0.02, direction +0.01, climb -0.14
+    -15/0    pairs  1588 | carry -4.09 over 15.4 deg -> per 10 degrees -2.66 (0.30) | left: speed -0.01, launch -0.00, direction +0.00, climb +0.01
+      0/15   pairs  1558 | carry -3.73 over 15.0 deg -> per 10 degrees -2.49 (0.37) | left: speed -0.02, launch +0.02, direction +0.03, climb +0.06
+     15/30   pairs  1434 | carry -6.47 over 15.3 deg -> per 10 degrees -4.23 (0.41) | left: speed +0.02, launch +0.01, direction +0.01, climb +0.05
+     30/45   pairs  1152 | carry -9.24 over 14.9 deg -> per 10 degrees -6.21 (0.52) | left: speed +0.02, launch -0.01, direction -0.01, climb +0.18

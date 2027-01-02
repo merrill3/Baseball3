@@ -1,0 +1,1 @@
+Independent checks of 732b made by helper agents of the architect session, Jan 2, 2027 (`state.md` 732c): confounds, selection, a second method, the brief. Counts and fitted numbers only; they read Savant downloads kept outside the repository.
