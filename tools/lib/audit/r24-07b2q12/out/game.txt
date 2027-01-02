@@ -1,0 +1,21 @@
+runs a team-game
+  joined4   4.320 (0.013) [4.28 4.33 4.33 4.34]
+  joined4n  4.342 (0.040) [4.35 4.25 4.32 4.45]
+  home      4.357 (0.017) [4.36 4.32 4.40 4.34]
+  home less joined4 +0.037 (0.021)
+  home less joined4n +0.015 (0.044)
+  joined4 less joined4n -0.022 (0.042)
+double plays a game
+  joined4   1.390 (0.018) [1.37 1.35 1.43 1.41]
+  joined4n  1.370 (0.010) [1.37 1.36 1.35 1.40]
+  home      1.418 (0.005) [1.40 1.42 1.43 1.42]
+  home less joined4 +0.028 (0.019)
+  home less joined4n +0.048 (0.011)
+  joined4 less joined4n +0.020 (0.021)
+balls in play a game
+  joined4   51.138 (0.081) [51.07 51.26 51.28 50.94]
+  joined4n  51.211 (0.121) [51.14 50.93 51.26 51.51]
+  home      51.204 (0.059) [51.26 51.05 51.33 51.17]
+  home less joined4 +0.066 (0.100)
+  home less joined4n -0.006 (0.135)
+  joined4 less joined4n -0.072 (0.145)
