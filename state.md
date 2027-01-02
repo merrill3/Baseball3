@@ -45604,3 +45604,63 @@ MLB's plays under 10 degrees on my count, 127 a season: **first baseman's own fo
   2. **737c's build (c), fouls by direction, is not built alone:** it would add a third to our hard balls in the air. It goes with whatever makes our middle too hot.
   3. **The bat's judging rows gain:** exit speed's 25th, 50th, 75th and 90th by bat speed over usual; the foul share by bat speed; hard air balls a game by launch; the spray at a held bat direction by launch.
   4. **The bat is not four small builds yet.** Its misses are tied: too hot in the middle, fouls that don't fall with bat speed, the glance, the hands, the place along the bat. **One more measure first (7b2g4g, report 752): the swings that missed and the count,** which no recording of ours has: whiffs by bat speed over usual, pitch kind, speed and side, ours beside MLB's; two strikes or not; and our exit speed by launch on all touched balls. Then the architect writes the bat's plan as one paper, before any build.
+### 751. Step 7b2y3d3: where men end after an error, the mixed arm `y8`; the tests' gaps closed; a loader that refuses a malformed lever (a small revision, off; no verdict). **The proof came back to the digit. On MLB's own plays `y8` mends both wholes (the man on second home after an outfield drop 58 of 100 for MLB's 51, `y7` 67; after an infield drop 46 for 55, `y7` 41), no cell past two errors. In our seasons an error costs .804 over the out for MLB's .833 (`y7` .801); none of the ground ball's 75 or the steal's 30 stands out. 🚩 The chances' sum is NOT within 1 a season of `joined3`'s: 1,223 for 1,211, and that is luck: the sum itself swings by about 10. A judged play can't gate on it at 3** (Jan 2, 2027; `claude/r24-07b2y3d3`; seasons 631 to 634, spent; `tools/lib/audit/r24-07b2y3d3/`, `plan.md` pushed first)
+**1. Proof.** From files fetched again, `y7`, `y7n`, `y7f` and 747's two printouts are byte for byte the committed ones. `overfit.py`: 747's form -.0038 (.0036); the mix with ten +.0103 (.0036); the mix against 747's form **+.0141 (.0028)**, by year .007, .020, .016.
+
+**2. The arm.** Share = (the state's own count + 10 x the chain's chance) / (the state's plays + 10), for each kind, out state and base state; 747's chain, imported. The ten was not refitted. 80 lists, 464 endings (`y7` 425); **the longest list holds 8** (an outfield drop, men on second and third), the shortest 2. Nothing dropped; the smallest share is .00003. 22 states have 30 plays or more, 53 under 20, one none at all. Shares have 7 places, so no small ending becomes a nought. `ERR.steal` is `y7`'s.
+
+**3. On MLB's own plays** (they made the tables, so this shows how far ten plays pull; it is no test of the form)
+
+| | `y8` | `y7` |
+|---|---|---|
+| 40 states with 30 plays, 291 cells: past one error, past two | 4, 0 | 0, 0 (by construction) |
+| Five wholes, 65 cells: past one, past two | 1, 0 | 5, 1 |
+| Worst cell of each whole: fumble, wild, catch, outfield drop, infield drop | -.2, -.3, +.7, +.9, +1.1 | +.6, -.8, +.8, +2.1, +1.8 |
+| The man on second home, outfield drop (MLB 51 of 100, 47 runners) | 58 (+.9) | 67 (+2.1) |
+| The same, infield drop (MLB 55, 31 runners) | 46 (-1.0) | 41 (-1.6) |
+| First and second, the man on second home, all kinds (MLB 41.6) | 42.7 | 43.3 |
+
+The four states' cells: the fumble's man on second who stays (5 for 2 of 100), the fumble's man on third with first and third (two cells of the same 34 plays), the wild throw's man on second who stays (2 for 0). The chain gives a few stays MLB never had there.
+
+**4. Checksums.** Old, all back: off `7aa3cff8`; `joined3` `98465d0a` / `2a331326`; `joined3n` `f953c0ae`; `y7` `d26b6dbc` / `896e2374`. New, seeds 7 / 8: **`y8` `3465cbbb` / `5ace56cc`; `y8n` `8dd628a9` / `5d2acdbb`; `y8f` `5599409e` / `a473a45c`.** All "all checks passed". `js/`: comments only. `node tools/test.js --jobs=3`: **all tests passed (452)** (449 before); the boot check: 0 console errors at both sizes; the season test: all checks passed.
+
+**5. Tests and mutations.** Eight tests (five before), none loosened. New: a kind left out plays as null at both drops, the fumble (both sites) and the missed catch; the steal's mixed shares (three fielders and the pitcher's charge, three and two outcomes, each seen and within four standard errors, 60 events or more), with no error after a break on a pickoff; the checker refuses a wrong position, a wrong fielder and bases out of range. Added to old ones: an outfield drop under null, an ending with everybody home, the box line of the position charged.
+- On the old file 22 of the reviewer's 64 pass, as the review said; **on the new one 7.** Three change nothing by my reading: 01 (a draw exactly equal to a sum), 02 (the last-entry fallback, never reached when shares sum to 1), 66 (a steal of second always leaves first empty). **Four are real, and only checksums hold them:** 26 and 27 draw one number too many under the lever (the game is as fair, only another game); 28 and 29 are the old rule's .25 and .35 with levers off, too small or too dear to see in a test's few games. *I get three that change nothing where the review said five; it doesn't name them.*
+
+**6. The loader** refuses, naming lever and place, 21 of 21 malformed copies of `y8` (`out/loader751.txt`): every case in the brief, and a share outside 0 to 1, an ending not five long, `alone` or `third` of the wrong length, a position the checker refuses. Examples: `ERR.bases.fumble[0][3][0]: the runner on base 2 ends at 2, passed by the player behind at 3`; `ERR.steal.p: not three chances`. Of 755 committed arms 623 load before and after; 129 loaded with neither (their levers lived in scratch copies); **three are newly refused: 744's `y6`, `y6n`, `y6f`**, the old form this `js/` doesn't read.
+
+**7. Our seasons.** Balls in play a game: MLB 51.27, `y8` 51.14, the rest 51.12 to 51.21.
+
+| Not inputs: reads of our state mix | MLB | `y8` | `y8n` | `y8f` | `y7` | `joined3` |
+|---|---|---|---|---|---|---|
+| Cost over the out | .833 (.012) | .804 (.007) | .812 | .787 | .801 | .764 |
+| the batter's own out | .707 (.008) | .707 (.008) | .721 | .690 | .709 | .651 |
+| a man ahead | 1.300 (.018) | 1.261 (.015) | 1.243 | 1.256 | 1.278 | 1.260 |
+| Bases given | .145 | .119 | .127 | .104 | .125 | .077 |
+| Runs on the play a season | 283 | 192 | 194 | 160 | 191 | 140 |
+| First and second, the man on second home, of 100 | 41.6 (2.9) | 42.1 (2.9) | 45.9 | 21.9 | 41.4 | 10.4 |
+| Steal errors a season | 159 | 140 [119 131 164 147] | 136 | 131 | 130 | 50 |
+
+- By kind, `y8` for MLB: fumble .717 for .729, wild .661 for .742, catch .669 for .733, outfield drop .891 for .890, infield drop .719 for .844, feed 1.272 for 1.288. Inputs: none of 25 cells past two errors on `y8`, two on `y8n`. Runs a team-game: `y8` less `joined3` -.013 (.031), the null pair's arms .000, the null pair -.010.
+- **The 75** (errors alike, own throws): `y8` 1 past two against `joined3` (out at second, third baseman's ball, +2.3, toward MLB), 0 against `joined3n`; null pair 1; none past three. **The 30:** 0, 0, null pair 0. `y7`, read again on the 30: 3 against `joined3`, 0 against `joined3n`, as 747. So `y7`'s moves there were luck.
+- 🚩 **The guard.** Chances summed a season, the feed marked before its first draw: `y8` **1,223** [1,253 1,222 1,223 1,195], `joined3` **1,211**, `y7` 1,211, `y8n` 1,205, `joined3n` 1,212, `y8f` 1,213. The chance **per draw** is the same in all: fumble 237 to 240 of 1,000, wild 8.88 to 8.92, feed 41.4 to 41.6, drops 2.49 to 2.51 and 4.83 to 4.86. `y8` had more fumble draws (2,215 a season for 2,175). Each sum has an error of 2 to 12 over four seasons, so 747's "within .3" was luck, and a limit of 3 on two arms' sums would fail a sound arm more often than not. *The chance per draw was added after I saw the sum.* A judged play could gate on that instead: the architect's to set.
+
+**8. How often our errors come in each base state, of 100, beside MLB's** (sampling error, or the spread of years or seasons where larger; 3,360 of MLB's, 4,064 of ours; on the five kinds `y7` and both null arms agree with `y8`)
+
+| | nobody | 1st | 2nd | 1st+2nd | 3rd | 1st+3rd | 2nd+3rd | full |
+|---|---|---|---|---|---|---|---|---|
+| Five kinds, MLB | 61.8 (1.6) | 11.6 (.6) | 9.8 (.5) | 5.1 (.6) | 2.9 (.3) | 2.4 (.3) | 3.0 (.3) | 3.5 (.3) |
+| Five kinds, `y8` | 64.1 (1.0) | **14.8** (.6) | **7.7** (.6) | 4.9 (.4) | 2.3 (.2) | 2.5 (.2) | **1.4** (.2) | **2.2** (.2) |
+| Fumble, MLB / `y8` | 60.8 / 60.1 | 13.2 / **17.3** | 8.4 / 7.3 | 5.5 / 6.2 | 2.9 / 2.3 | 2.0 / **3.3** | 2.9 / **1.4** | 4.2 / **2.2** |
+| Wild, MLB / `y8` | 65.7 / **72.2** | 8.8 / 10.2 | 10.6 / **7.4** | 4.0 / 3.1 | 2.8 / 2.6 | 2.5 / **1.1** | 3.0 / **1.6** | 2.7 / 1.7 |
+| Catch, MLB / `y8` | 57.4 / 65.8 | 7.7 / 12.9 | 14.9 / 9.4 | 4.6 / 2.2 | 2.6 / 1.8 | 4.1 / 1.4 | 5.1 / 1.8 | 3.6 / 4.7 |
+| Outfield drop, MLB / `y8` | 60.6 / 58.8 | 12.0 / 17.3 | 12.5 / 9.7 | 4.6 / 5.7 | 2.8 / 2.2 | 2.8 / 3.5 | 1.4 / .6 | 3.2 / 2.2 |
+| Infield drop, MLB / `y8` | 50.4 / **67.3** | 19.4 / 14.6 | 9.4 / 6.4 | 9.4 / 4.7 | 3.6 / 1.8 | 4.3 / 1.2 | 2.9 / 1.2 | .7 / 2.9 |
+| All balls in play, MLB / `y8` | 56.7 / 57.4 | 18.8 / 19.6 | 7.9 / 7.4 | 6.7 / 6.8 | 2.5 / 2.2 | 2.9 / 2.7 | 2.1 / 1.7 | 2.4 / 2.2 |
+
+- Bold: past two errors. **Ours come too often with a man on first only and too seldom with second and third or the bases full.** Our balls in play have nearly MLB's states, so most of it is that MLB's error rate rises with a man on third and second and ours doesn't (MLB: 3.0 of 100 errors with second and third on 2.1 of 100 balls; ours 1.4 on 1.7). I didn't test why. With somebody on, the wild throw comes 27.8 times of 100 for MLB's 34.3: its cost is the one most short. The feed's states agree (none past half an error).
+
+**What cancels:** too many errors with first only against too few with second and third; the outfield drop's man still too far against the infield drop's too short, each half of `y7`'s miss; the cost's dear kinds right against the wild throw and the infield drop short.
+**Told and got.** *The architect's, 4 of 5:* (1) yes, to the digit; (2) yes: 1 cell in the wholes (5 in all with the states), none past two, +.9 and -1.0; (3) yes, .003 apart; (4) **no**, 12 apart; (5) yes, 4. *Mine, 6 of 8:* the longest list 30 to 60 endings, **no**, 8; the two wholes, yes; none past two, yes; only the three `y6` arms refused, yes; the man on second 40 to 46, yes; runs on the play within 12 of `y7`'s, yes, 1; four and two rows at most, yes, 1 and 0; nobody on the largest gap in states, **no**, first only.
+**Claude's defaults:** each out state mixed by itself, never pooled; 7 places; the loader's extra refusals; four standard errors and 60 events in the share test; gaps bolded at two errors. **After rows were seen:** the chance per draw (7); two tests widened after the first mutation run (the all-home ending, the box line). **Faults in the work:** my new reader first counted our fouls among our balls in play (65 a game for 51, which the proof line showed), mended before use; two season queues overlapped for a while, each season still played once; one Savant file failed once in passing (status 200 when asked again), no refusal.
+*The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".*

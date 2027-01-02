@@ -1,0 +1,8 @@
+levers off and the old arms: off 7aa3cff8 (seed 7); joined3 98465d0a, 2a331326; joined3n f953c0ae; y7 d26b6dbc, 896e2374; all checks passed
+y8 7 checksum 3465cbbb all checks passed 
+y8 8 checksum 5ace56cc all checks passed 
+y8f 7 checksum 5599409e all checks passed 
+y8f 8 checksum a473a45c all checks passed 
+y8n 7 checksum 8dd628a9 all checks passed 
+y8n 8 checksum 5d2acdbb all checks passed 
+all tests passed (452); boot check 0 console errors at both sizes; season test all checks passed

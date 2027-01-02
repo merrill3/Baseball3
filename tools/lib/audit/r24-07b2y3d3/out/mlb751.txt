@@ -1,0 +1,25 @@
+states with 30 plays: 40, cells 291
+  y8: cells past one error 4, past two 0
+      fumble 2 two out n 59: 2>2 5 for 2 (+1.7)
+      fumble 13 any outs n 34: 3>3 5 for 0 (+1.8)
+      fumble 13 any outs n 34: 3>H 95 for 100 (-1.8)
+      wild 2 two out n 54: 2>2 2 for 0 (+1.0)
+  y7: cells past one error 0, past two 0
+wholes: 5, cells 65
+  y8: cells past one error 1, past two 0
+      dropIn WHOLE  n 31: 2>3 45 for 35 (+1.1)
+  y7: cells past one error 5, past two 1
+      dropIn WHOLE  n 31: 2>3 51 for 35 (+1.8)
+      dropIn WHOLE  n 31: 2>H 41 for 55 (-1.6)
+      dropOut WHOLE  n 47: 2>2 3 for 9 (-1.3)
+      dropOut WHOLE  n 47: 2>3 30 for 40 (-1.5)
+      dropOut WHOLE  n 47: 2>H 67 for 51 (+2.1)
+worst cell of each whole, y8 | y7
+  fumble   n 1697  3>H 93 for 94 (-0.2) | 3>3 7 for 6 (+0.6)
+  wild     n 1113  B>2 22 for 23 (-0.3) | 1>3 42 for 44 (-0.8)
+  catch    n  195  1>H 4 for 3 (+0.7) | 1>H 5 for 3 (+0.8)
+  dropOut  n  216  2>H 58 for 51 (+0.9) | 2>H 67 for 51 (+2.1)
+  dropIn   n  139  2>3 45 for 35 (+1.1) | 2>3 51 for 35 (+1.8)
+the man on second home after a dropOut, 47 runners: y8 2>H 58 for 51 (+0.9) | y7 2>H 67 for 51 (+2.1)
+the man on second home after a dropIn, 31 runners: y8 2>H 46 for 55 (-1.0) | y7 2>H 41 for 55 (-1.6)
+men on first and second, the man on second home, all kinds, n 286: MLB 41.6  y8 42.7  y7 43.3

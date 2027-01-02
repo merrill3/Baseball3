@@ -1,0 +1,2 @@
+# 7b2y3d3 (751): 747's rows747b.py (the 75 with errors alike and own throws, the 30), which prints an arm against joined3 ("joined"), against joined3n ("joinedn") and the null pair, as it stands.   SEEDS="631 632 633 634" X=y8 D=/root/w/r727 python3 -W ignore rows751.py gb|st   (after read751.py; one at a time)
+import os; g=os.path.dirname(os.path.abspath(__file__))+'/../r24-07b2y3d2/rows747b.py'; __file__=g; exec(compile(open(g).read(),g,'exec'))
