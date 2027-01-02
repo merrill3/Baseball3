@@ -6,7 +6,8 @@ module.exports = function (B3) {
   const fd = fs.openSync(process.env.OUT.replace(/f32$/, 'st'), 'w'), sim = B3.game.sim, F = B3.ball, steal = F.steal;
   let buf = [], cur = [];
   process.on('exit', () => { if (buf.length) fs.writeSync(fd, buf.join('\n') + '\n'); });
-  F.steal = function (g, b) { const s = steal.apply(this, arguments); if (s) cur.push({ k: 'sb', b, th: g.handed && g.handed.early && b === 2 ? 0 : 1, on3: b === 2 && g.bases[2] ? 1 : 0 }); return s; };
+  F.steal = function (g, b) { // b: the base the runner leaves
+     const s = steal.apply(this, arguments); if (s) cur.push({ k: 'sb', b: b + 1, th: g.handed && g.handed.early && b === 1 ? 0 : 1, on3: b === 1 && g.bases[2] ? 1 : 0 }); return s; };
   B3.game.sim = function (opts) {
     cur = []; const g = sim.apply(this, arguments);
     if (opts.type !== 'regular') return g;
