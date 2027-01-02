@@ -1,0 +1,8 @@
+MLB fouls 326472 | exit speed and launch pairs: the most common held by [45, 35, 35, 34, 34, 34, 34, 33, 33, 33] balls; median pair of a ball holds 8
+   exit speed 25, 50, 75, 90 at launch under 10, 10 to 25, 25 to 50, 50 up:  65.7  76.4  87.1  96.5 |  74.0  78.5  86.5  99.4 |  70.4  75.5  81.9  90.6 |  70.7  76.1  81.1  85.8 
+   with pairs held by over 8 times that left out (0.00 of 100):  65.7  76.4  87.1  96.5 |  74.0  78.5  86.5  99.4 |  70.4  75.5  81.9  90.6 |  70.7  76.1  81.1  85.8
+   median exit speed, bat speed 50 up: 76.5 (n 311143), without one: 74.0 (n 15329)
+MLB in play 355207 | exit speed and launch pairs: the most common held by [38, 37, 36, 36, 35, 35, 35, 35, 34, 34] balls; median pair of a ball holds 9
+   exit speed 25, 50, 75, 90 at launch under 10, 10 to 25, 25 to 50, 50 up:  77.5  90.9  99.6 104.6 |  86.6  96.5 102.8 106.9 |  83.5  92.4  99.0 103.6 |  75.8  84.0  90.3  95.0 
+   with pairs held by over 8 times that left out (0.00 of 100):  77.5  90.9  99.6 104.6 |  86.6  96.5 102.8 106.9 |  83.5  92.4  99.0 103.6 |  75.8  84.0  90.3  95.0
+   median exit speed, bat speed 50 up: 91.4 (n 335773), without one: 95.6 (n 19434)
