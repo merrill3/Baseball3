@@ -1,0 +1,12 @@
+tracked infield rows 194080 | way Back 35214 | way None 0 | by class {'o': 141994, 'h': 48817, 'e': 3266, 'x': 3}
+rounding half up  : tracked (not back) 158866, alone on key 131508, search rows alone 240852 of 366200, joined 102804 (64.7 of 100 tracked) | by class {'o': 77922, 'h': 22692, 'e': 2190}
+rounding half even: tracked (not back) 158866, alone on key 131508, search rows alone 240912 of 366200, joined 102783 (64.7 of 100 tracked) | by class {'o': 77846, 'h': 22743, 'e': 2194}
+rounding floor    : tracked (not back) 158866, alone on key 131508, search rows alone 241608 of 366200, joined 62780 (39.5 of 100 tracked) | by class {'o': 44988, 'h': 16531, 'e': 1261}
+with balls they went back for kept: joined 103069
+class o: n 77916, tracked less written direction: mean -2.8, sd 8.7, |diff|>15 deg 4.3 of 100, >25 deg 0.4 of 100 | correlation 0.964
+class e: n 2190, tracked less written direction: mean -1.8, sd 8.1, |diff|>15 deg 4.2 of 100, >25 deg 0.2 of 100 | correlation 0.963
+class h: n 22690, tracked less written direction: mean -1.5, sd 10.8, |diff|>15 deg 4.2 of 100, >25 deg 1.8 of 100 | correlation 0.933
+plays with two tracked men 546
+saved 102804
+packet join rows 102804
+mine against the packet file on disk (its date may differ from the packet): {'both': 102804, 'left_only': 0, 'right_only': 0} | same start where both 1.0000

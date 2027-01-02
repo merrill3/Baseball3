@@ -1,0 +1,139 @@
+joined, not Denver, launch under 10, no bunt by the words: 93310 | two men for one ball 483
+the packet's back line (2nd of 100 of nobody-on depth), by fielder and batter side: {(3, 'R'): np.float64(101.1), (3, 'L'): np.float64(108.6), (4, 'R'): np.float64(150.5), (4, 'L'): np.float64(142.8), (5, 'R'): np.float64(87.9), (5, 'L'): np.float64(87.9), (6, 'R'): np.float64(142.8), (6, 'L'): np.float64(150.5)}
+short and second, runner on third, under 2 out: 2517 | by result class {'o': 1948, 'h': 540, 'e': 29} | nobody on 28510
+
+DEPTHS (ft from the point of home plate to the square's centre), plays by 5 ft from 95 to 160:    95  100  105  110  115  120  125  130  135  140  145  150  155
+  nobody on               28510 |  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.2 35.7 14.7 36.5 12.9
+  third alone      0 out   116 |  0.0  0.9 40.5  6.9  0.0 15.5  1.7  0.0  1.7  8.6  1.7  6.0  3.4
+  third alone      1 out   387 |  0.0  0.0 40.8  0.8  0.0  9.8  0.3  0.0  0.3  7.0  3.6  7.8  2.6
+  second and third 0 out   207 |  0.0  0.0 23.7  2.9  0.0  8.7  4.3  0.0  2.9 16.9  6.8 18.4  7.2
+  second and third 1 out   400 |  0.0  1.0 31.0  1.2  0.0  7.5  0.5  0.0  1.0 16.0  7.2 18.8  3.0
+  first and third  0 out   230 |  0.0  0.0  7.8  1.7  0.0  5.7  0.4  2.6 14.3 32.2  1.3 28.7  0.4
+  first and third  1 out   515 |  0.0  0.0  2.1  0.6  0.0  6.6  3.7  1.4 13.0 38.4  3.5 28.5  1.4
+  loaded           0 out   239 |  0.0  0.0 11.3  1.7  0.0  5.0  3.3  0.8 10.0 35.1  2.1 20.9  2.1
+  loaded           1 out   423 |  0.0  0.2  6.4  1.7  0.0  3.1  3.5  0.9 14.7 34.3  2.4 28.4  0.9
+
+DECILES of depth (10 20 ... 90), then share under 100 ft and past 160
+  nobody on               28510 | 142.3 142.3 142.3 147.7 147.7 150.7 150.7 153.0 156.6
+  third alone      0 out   116 |  94.9 106.1 109.2 109.2 109.2 114.2 120.9 135.8 147.7
+  third alone      1 out   387 |  94.9  94.9 106.1 106.1 109.2 109.2 120.9 142.3 150.0
+  second and third 0 out   207 | 106.1 109.2 109.2 123.7 135.8 142.3 147.7 150.7 153.0
+  second and third 1 out   400 |  94.9 106.1 109.2 109.2 120.9 142.3 142.3 150.0 150.7
+  first and third  0 out   230 | 109.2 127.3 138.3 142.3 142.3 142.3 147.7 150.7 150.7
+  first and third  1 out   515 | 125.5 138.3 142.3 142.3 142.3 142.3 147.7 150.7 150.7
+  loaded           0 out   239 | 106.1 114.2 135.8 142.3 142.3 142.3 142.3 150.0 150.7
+  loaded           1 out   423 | 110.2 135.8 138.3 142.3 142.3 142.3 147.7 150.7 150.7
+  third alone; second and third   1110 |  94.9 106.1 106.1 109.2 109.2 123.7 142.3 147.7 150.7
+  first and third                  745 | 120.9 135.8 138.3 142.3 142.3 142.3 147.7 150.7 150.7
+  loaded                           662 | 109.2 128.2 138.3 142.3 142.3 142.3 142.3 150.7 150.7
+
+DISTINCT DEPTHS with their share, runner on third under 2 out (all states) and nobody on: depth: share of 100 with a runner on third | nobody on
+     94.9:   9.3 |   0.0
+    106.1:   7.7 |   0.0
+    109.2:  10.5 |   0.0
+    114.2:   1.6 |   0.0
+    120.0:   0.5 |   0.0
+    120.9:   4.0 |   0.0
+    123.7:   2.5 |   0.0
+    128.2:   2.3 |   0.0
+    134.2:   0.8 |   0.0
+    135.8:   2.6 |   0.0
+    138.3:   5.2 |   0.2
+    142.3:  25.3 |  35.7
+    147.7:   3.8 |  14.7
+    150.0:   2.2 |   3.5
+    150.7:  16.2 |  24.6
+    153.0:   2.8 |   8.4
+    156.6:   2.3 |  12.9
+
+THE PACKET'S RULE by my reader (in: under 118 ft; half way: 118 to its back line; back: the line and past; depth with y less 6.5): plays | in [2024 2025 2026] (error) | half way [years] | back
+  third alone      0 out  116 | in  61.2 [ 58  71  56] (4.5) | half  19.0 [ 19   6  31] | back  19.8
+  third alone      1 out  387 | in  68.7 [ 68  69  70] (2.4) | half  10.3 [ 12   8  12] | back  20.9
+  second and third 0 out  207 | in  34.8 [ 35  35  34] (3.3) | half  15.9 [ 18  13  18] | back  49.3
+  second and third 1 out  400 | in  46.0 [ 44  43  51] (2.6) | half   9.0 [ 10   8  10] | back  45.0
+  first and third  0 out  230 | in  14.3 [ 11   8  23] (4.7) | half  23.0 [ 23  18  27] | back  62.6
+  first and third  1 out  515 | in   3.5 [  2   5   4] (1.0) | half  25.0 [ 25  26  25] | back  71.5
+  loaded           0 out  239 | in  20.5 [ 19  19  23] (2.6) | half  19.2 [ 20  31   9] | back  60.3
+  loaded           1 out  423 | in  11.8 [  7  11  17] (3.0) | half  22.2 [ 27  25  14] | back  66.0
+  loaded, ahead by 3 or more      104 | in   0.0 (0 plays in) | half   9.6 | back  90.4
+  loaded, level, 7th on            53 | in  54.7 (29 plays in) | half  18.9 | back  26.4
+  loaded, behind 1 or 2, 7th on    45 | in  42.2 (19 plays in) | half  28.9 | back  28.9
+
+MINE (in: under 118 ft; half way: 118 to under 135; back: 135 and past; depth with y less 7): plays | in [2024 2025 2026] (error) | half way [years] | back
+  third alone      0 out  116 | in  61.2 [ 58  71  56] (4.5) | half  17.2 [ 16   6  28] | back  21.6
+  third alone      1 out  387 | in  68.7 [ 68  69  70] (2.4) | half  10.1 [ 11   8  12] | back  21.2
+  second and third 0 out  207 | in  34.8 [ 35  35  34] (3.3) | half  13.0 [ 16   6  18] | back  52.2
+  second and third 1 out  400 | in  46.0 [ 44  43  51] (2.6) | half   8.0 [  9   7   8] | back  46.0
+  first and third  0 out  230 | in  14.3 [ 11   8  23] (4.7) | half   8.7 [  6   9  11] | back  77.0
+  first and third  1 out  515 | in   3.5 [  2   5   4] (1.0) | half  11.7 [ 13   9  12] | back  84.9
+  loaded           0 out  239 | in  20.5 [ 19  19  23] (2.6) | half   9.2 [  8  16   4] | back  70.3
+  loaded           1 out  423 | in  11.8 [  7  11  17] (3.0) | half   7.6 [  8  10   5] | back  80.6
+  loaded, ahead by 3 or more      104 | in   0.0 (0 plays in) | half   0.0 | back 100.0
+  loaded, level, 7th on            53 | in  54.7 (29 plays in) | half  17.0 | back  28.3
+  loaded, behind 1 or 2, 7th on    45 | in  42.2 (19 plays in) | half  20.0 | back  37.8
+
+MINE with the in line at 115 ft (3 ft nearer home): plays | in [2024 2025 2026] (error) | half way [years] | back
+  third alone      0 out  116 | in  61.2 [ 58  71  56] (4.5) | half  17.2 [ 16   6  28] | back  21.6
+  third alone      1 out  387 | in  68.7 [ 68  69  70] (2.4) | half  10.1 [ 11   8  12] | back  21.2
+  second and third 0 out  207 | in  34.8 [ 35  35  34] (3.3) | half  13.0 [ 16   6  18] | back  52.2
+  second and third 1 out  400 | in  46.0 [ 44  43  51] (2.6) | half   8.0 [  9   7   8] | back  46.0
+  first and third  0 out  230 | in  14.3 [ 11   8  23] (4.7) | half   8.7 [  6   9  11] | back  77.0
+  first and third  1 out  515 | in   3.5 [  2   5   4] (1.0) | half  11.7 [ 13   9  12] | back  84.9
+  loaded           0 out  239 | in  20.5 [ 19  19  23] (2.6) | half   9.2 [  8  16   4] | back  70.3
+  loaded           1 out  423 | in  11.8 [  7  11  17] (3.0) | half   7.6 [  8  10   5] | back  80.6
+  loaded, ahead by 3 or more      104 | in   0.0 (0 plays in) | half   0.0 | back 100.0
+  loaded, level, 7th on            53 | in  54.7 (29 plays in) | half  17.0 | back  28.3
+  loaded, behind 1 or 2, 7th on    45 | in  42.2 (19 plays in) | half  20.0 | back  37.8
+
+MINE with the in line at 121 ft (3 ft farther): plays | in [2024 2025 2026] (error) | half way [years] | back
+  third alone      0 out  116 | in  71.6 [ 67  71  77] (4.2) | half   6.9 [  7   6   8] | back  21.6
+  third alone      1 out  387 | in  76.5 [ 74  76  80] (2.2) | half   2.3 [  4   1   2] | back  21.2
+  second and third 0 out  207 | in  37.7 [ 40  36  37] (3.4) | half  10.1 [ 11   5  15] | back  52.2
+  second and third 1 out  400 | in  51.5 [ 51  46  58] (3.5) | half   2.5 [  2   4   1] | back  46.0
+  first and third  0 out  230 | in  17.8 [ 15   9  28] (5.6) | half   5.2 [  2   8   6] | back  77.0
+  first and third  1 out  515 | in   6.8 [  5   8   8] (1.1) | half   8.3 [ 10   7   8] | back  84.9
+  loaded           0 out  239 | in  24.3 [ 21  26  26] (2.8) | half   5.4 [  5   9   2] | back  70.3
+  loaded           1 out  423 | in  13.7 [  8  15  17] (2.7) | half   5.7 [  6   6   5] | back  80.6
+  loaded, ahead by 3 or more      104 | in   0.0 (0 plays in) | half   0.0 | back 100.0
+  loaded, level, 7th on            53 | in  64.2 (34 plays in) | half   7.5 | back  28.3
+  loaded, behind 1 or 2, 7th on    45 | in  51.1 (23 plays in) | half  11.1 | back  37.8
+
+the in line at 112: plays | in [2024 2025 2026] (error) | half way [years] | back
+  third alone      0 out  116 | in  54.3 [ 49  65  51] (4.9) | half  24.1 [ 26  12  33] | back  21.6
+  third alone      1 out  387 | in  68.0 [ 66  69  69] (2.4) | half  10.9 [ 12   8  13] | back  21.2
+  second and third 0 out  207 | in  31.9 [ 34  31  31] (3.2) | half  15.9 [ 18  10  21] | back  52.2
+  second and third 1 out  400 | in  44.8 [ 43  40  51] (3.4) | half   9.2 [ 10  10   8] | back  46.0
+  first and third  0 out  230 | in  12.6 [ 11   8  18] (3.2) | half  10.4 [  6   9  16] | back  77.0
+  first and third  1 out  515 | in   2.9 [  1   5   3] (1.2) | half  12.2 [ 14   9  13] | back  84.9
+  loaded           0 out  239 | in  18.8 [ 17  16  22] (2.5) | half  10.9 [  9  19   6] | back  70.3
+  loaded           1 out  423 | in  10.2 [  6   9  15] (2.6) | half   9.2 [  8  12   7] | back  80.6
+  loaded, ahead by 3 or more      104 | in   0.0 (0 plays in) | half   0.0 | back 100.0
+  loaded, level, 7th on            53 | in  49.1 (26 plays in) | half  22.6 | back  28.3
+  loaded, behind 1 or 2, 7th on    45 | in  42.2 (19 plays in) | half  20.0 | back  37.8
+
+the in line at 125: plays | in [2024 2025 2026] (error) | half way [years] | back
+  third alone      0 out  116 | in  76.7 [ 72  76  82] (3.9) | half   1.7 [  2   0   3] | back  21.6
+  third alone      1 out  387 | in  78.6 [ 78  77  82] (2.1) | half   0.3 [  1   0   0] | back  21.2
+  second and third 0 out  207 | in  43.5 [ 47  40  44] (3.4) | half   4.3 [  5   1   7] | back  52.2
+  second and third 1 out  400 | in  53.5 [ 53  48  59] (3.2) | half   0.5 [  0   2   0] | back  46.0
+  first and third  0 out  230 | in  20.0 [ 17  11  30] (5.9) | half   3.0 [  0   6   4] | back  77.0
+  first and third  1 out  515 | in  10.1 [  8  11  11] (1.3) | half   5.0 [  7   3   5] | back  84.9
+  loaded           0 out  239 | in  25.5 [ 21  30  26] (2.8) | half   4.2 [  5   5   2] | back  70.3
+  loaded           1 out  423 | in  14.9 [ 10  15  19] (2.4) | half   4.5 [  4   6   4] | back  80.6
+  loaded, ahead by 3 or more      104 | in   0.0 (0 plays in) | half   0.0 | back 100.0
+  loaded, level, 7th on            53 | in  69.8 (37 plays in) | half   1.9 | back  28.3
+  loaded, behind 1 or 2, 7th on    45 | in  57.8 (26 plays in) | half   4.4 | back  37.8
+
+The packet's HALF WAY plays, by state: plays, share of them standing 135 ft or deeper (one square from the back spot), median depth
+  third alone      0 out   22 | 135 ft or deeper   9.1 of 100 | median 120.9
+  third alone      1 out   40 | 135 ft or deeper   2.5 of 100 | median 120.9
+  second and third 0 out   33 | 135 ft or deeper  18.2 of 100 | median 123.7
+  second and third 1 out   36 | 135 ft or deeper  11.1 of 100 | median 120.9
+  first and third  0 out   53 | 135 ft or deeper  62.3 of 100 | median 135.8
+  first and third  1 out  129 | 135 ft or deeper  53.5 of 100 | median 135.8
+  loaded           0 out   46 | 135 ft or deeper  52.2 of 100 | median 135.8
+  loaded           1 out   94 | 135 ft or deeper  66.0 of 100 | median 135.8
+  nobody on: the packet's rule gives in 0.0, half way 0.3, back 99.7 of 100 | mine in 0.0, half 0.0
+  first only, under 2 out (6143): packet rule in 0.0, half way 16.5 | mine in 0.0, half 4.7, 135+ 95.3
+  second only, under 2 out (2351): packet rule in 0.1, half way 7.9 | mine in 0.1, half 0.6, 135+ 99.2
+  first and second, under 2 out (1916): packet rule in 0.0, half way 18.8 | mine in 0.0, half 2.2, 135+ 97.8

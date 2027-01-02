@@ -1,0 +1,77 @@
+OWN READER. MLB loaded plays 1527 (by year [512, 476, 539]); first throw not said (NaN) 38; all-safe choices 74
+MLB: outs at home 312; of them the first throw was not home 9
+
+joined4: loaded plays 1954 | NAMED throws home (all-safe throws home left out)
+  out at home, slow              MLB  21.3 (2.0) n= 559 [18 25 21] | ours  19.9 (1.5) n= 669 [19 21 19 19] | -0.6
+  out at home, middle            MLB  20.0 (2.3) n= 504 [16 24 20] | ours  14.5 (1.3) n= 708 [15 12 16 15] | -2.1
+  out at home, fast              MLB  19.9 (1.9) n= 463 [20 18 23] | ours  10.1 (1.3) n= 577 [13 10 11  8] | -4.4
+  home first, 1 out, ev 0-75     MLB  25.9 (2.6) n= 294 [23 27 27] | ours  12.4 (1.8) n= 348 [16 10 13 10] | -4.3
+  home first, 1 out, ev 75-85    MLB  15.9 (2.7) n= 189 [14 17 17] | ours  15.0 (2.2) n= 266 [19 11 14 17] | -0.2
+  home first, 1 out, ev 85-95    MLB  17.6 (2.5) n= 238 [15 18 20] | ours  17.9 (2.1) n= 330 [19 16 21 15] | +0.1
+  home first, 1 out, ev 95-105   MLB   7.0 (1.6) n= 243 [ 4  8  9] | ours  19.5 (2.2) n= 329 [16 28 18 18] | +4.6
+  home first, 1 out, ev 105-130  MLB   6.1 (3.4) n=  49 [ 5  0 17] | ours  19.7 (4.7) n=  71 [33 12 17 17] | +2.3
+  home then another, 0 out       MLB  23.2 (3.6) n= 138 [21 20 28] | ours  43.4 (5.4) n=  83 [52 44 35 43] | +3.1
+  home then another, 1 out       MLB  23.6 (3.2) n= 174 [15 32 23] | ours  30.3 (3.2) n= 211 [33 28 35 24] | +1.5
+  two elsewhere, 0 out           MLB  25.6 (2.1) n= 511 [27 21 28] | ours  36.9 (2.0) n= 610 [34 39 38 37] | +3.9
+  two elsewhere, 1 out           MLB  34.4 (1.7) n=1016 [38 32 33] | ours  35.6 (1.5) n=1344 [35 32 39 36] | +0.5
+  home first, level 7+, 0 out    MLB  66.7 (8.2) n=  33 [58 55 90] | ours  23.1 (8.3) n=  26 [20 17 20 50] | -3.7
+  home first, level 7+, 1 out    MLB  39.0 (5.4) n=  82 [48 24 46] | ours  34.8 (5.9) n=  66 [56 31 32 32] | -0.5
+  outs at home, a league-season  MLB 107.6 (7.2) [94 110 119] | ours  78.8 (4.4) [84 73 84 75] | -3.4
+  past two 9, past three 7
+  WITH OUR ALL-SAFE THROWS HOME IN (home-first rows only): ours | MLB named only, +.44 of its choices, +all | gap in errors against each
+  home first, 1 out, ev 0-75     ours  12.4 (1.8) | MLB  25.9  27.6  29.9 | -4.3 -4.9 -5.5
+  home first, 1 out, ev 75-85    ours  15.0 (2.2) | MLB  15.9  18.7  22.2 | -0.2 -1.0 -1.9
+  home first, 1 out, ev 85-95    ours  17.9 (2.1) | MLB  17.6  19.3  21.4 | +0.1 -0.4 -1.0
+  home first, 1 out, ev 95-105   ours  19.5 (2.2) | MLB   7.0   8.8  11.1 | +4.6 +3.7 +2.8
+  home first, 1 out, ev 105-130  ours  19.7 (4.7) | MLB   6.1   7.9  10.2 | +2.3 +1.9 +1.5
+  home first, level 7+, 0 out    ours  23.1 (8.3) | MLB  66.7  69.3  72.7 | -3.7 -4.0 -4.4
+  home first, level 7+, 1 out    ours  34.8 (5.9) | MLB  39.0  42.8  47.6 | -0.5 -1.0 -1.6
+  ours, first choice home 307: by code and whether the runner from third was out: {'FC/out': 194, 'DP/out': 100, '1B/not': 4, 'E/not': 9}
+  ours, first choice home after a fumble (lost>0): 21, of them out at home 20
+  ours, runner from third out but the first choice not home: 0
+  ours, 0 out: first choice second  61.3 of 100 (n 610); of those: two outs 218, one "out" by the code (GO, FC) 156, a single by the code 0, an error 0 | first choice first  19.0, of those a single (nowhere) 35
+  ours, 1 out: first choice second  57.4 of 100 (n 1344); of those: two outs 456, one "out" by the code (GO, FC) 315, a single by the code 1, an error 0 | first choice first  21.1, of those a single (nowhere) 101
+
+home: loaded plays 1833 | NAMED throws home (all-safe throws home left out)
+  out at home, slow              MLB  21.3 (2.0) n= 559 [18 25 21] | ours  17.6 (1.7) n= 648 [13 20 20 19] | -1.4
+  out at home, middle            MLB  20.0 (2.3) n= 504 [16 24 20] | ours  17.3 (1.5) n= 624 [16 20 14 18] | -1.0
+  out at home, fast              MLB  19.9 (1.9) n= 463 [20 18 23] | ours  20.3 (1.7) n= 561 [19 22 19 21] | +0.2
+  home first, 1 out, ev 0-75     MLB  25.9 (2.6) n= 294 [23 27 27] | ours  23.6 (2.4) n= 326 [20 24 24 26] | -0.6
+  home first, 1 out, ev 75-85    MLB  15.9 (2.7) n= 189 [14 17 17] | ours  14.6 (2.3) n= 226 [14 27  9  8] | -0.4
+  home first, 1 out, ev 85-95    MLB  17.6 (2.5) n= 238 [15 18 20] | ours  12.9 (1.9) n= 319 [ 8  8 15 22] | -1.5
+  home first, 1 out, ev 95-105   MLB   7.0 (1.6) n= 243 [ 4  8  9] | ours   9.8 (1.8) n= 286 [10 14  7  9] | +1.2
+  home first, 1 out, ev 105-130  MLB   6.1 (3.4) n=  49 [ 5  0 17] | ours  13.3 (3.9) n=  75 [ 5 17 19 16] | +1.4
+  home then another, 0 out       MLB  23.2 (3.6) n= 138 [21 20 28] | ours  25.0 (3.5) n= 152 [34 24 23 18] | +0.4
+  home then another, 1 out       MLB  23.6 (3.2) n= 174 [15 32 23] | ours  31.0 (3.4) n= 184 [26 35 25 35] | +1.6
+  two elsewhere, 0 out           MLB  25.6 (2.1) n= 511 [27 21 28] | ours  34.4 (2.0) n= 601 [39 34 29 36] | +3.1
+  two elsewhere, 1 out           MLB  34.4 (1.7) n=1016 [38 32 33] | ours  39.9 (1.6) n=1232 [43 37 43 37] | +2.3
+  home first, level 7+, 0 out    MLB  66.7 (8.2) n=  33 [58 55 90] | ours  51.4 (8.4) n=  35 [50 38 62 75] | -1.3
+  home first, level 7+, 1 out    MLB  39.0 (5.4) n=  82 [48 24 46] | ours  27.1 (5.8) n=  59 [15 50  6 33] | -1.5
+  outs at home, a league-season  MLB 107.6 (7.2) [94 110 119] | ours  90.0 (4.7) [81 103 85 91] | -2.0
+  past two 3, past three 1
+  WITH OUR ALL-SAFE THROWS HOME IN (home-first rows only): ours | MLB named only, +.44 of its choices, +all | gap in errors against each
+  home first, 1 out, ev 0-75     ours  26.1 (2.4) | MLB  25.9  27.6  29.9 | +0.1 -0.4 -1.1
+  home first, 1 out, ev 75-85    ours  16.8 (2.5) | MLB  15.9  18.7  22.2 | +0.3 -0.5 -1.4
+  home first, 1 out, ev 85-95    ours  14.4 (2.0) | MLB  17.6  19.3  21.4 | -1.0 -1.5 -2.1
+  home first, 1 out, ev 95-105   ours  11.9 (1.9) | MLB   7.0   8.8  11.1 | +1.9 +1.2 +0.3
+  home first, 1 out, ev 105-130  ours  13.3 (3.9) | MLB   6.1   7.9  10.2 | +1.4 +1.0 +0.5
+  home first, level 7+, 0 out    ours  54.3 (8.4) | MLB  66.7  69.3  72.7 | -1.1 -1.3 -1.6
+  home first, level 7+, 1 out    ours  32.2 (6.1) | MLB  39.0  42.8  47.6 | -0.8 -1.3 -1.9
+  ours, first choice home 390: by code and whether the runner from third was out: {'FC/not': 42, 'FC/out': 241, 'DP/out': 95, 'E/not': 12}
+  ours, first choice home after a fumble (lost>0): 66, of them out at home 57
+  ours, runner from third out but the first choice not home: 0
+  ours, 0 out: first choice second  50.2 of 100 (n 601); of those: two outs 195, one "out" by the code (GO, FC) 107, a single by the code 0, an error 0 | first choice first  15.6, of those a single (nowhere) 32
+  ours, 1 out: first choice second  59.4 of 100 (n 1232); of those: two outs 452, one "out" by the code (GO, FC) 280, a single by the code 0, an error 0 | first choice first  15.6, of those a single (nowhere) 69
+MLB, 0 out: first throw second  41.9, first  14.9, third   3.9, home  26.8, nowhere   4.1, all-safe choice   5.7 of 100 (n 511)
+MLB, 1 out: first throw second  51.7, first  14.9, third   3.4, home  16.7, nowhere   6.5, all-safe choice   4.4 of 100 (n 1016)
+
+LUCK, own code: two draws of MLB's loaded plays (sizes 1527 and 1833). rows past two: none, one, two, three or more; any past three; both (three past two AND one past three), of 100
+  seed 1, 1000 times, row 15 normal:  46.6  38.3  11.2   3.9   3.5   0.7
+  seed 2, 1000 times, row 15 normal:  47.4  36.4  12.9   3.3   4.7   0.9
+  seed 3, 4000 times, row 15 normal:  48.5  34.7  13.1   3.7   4.2   0.7
+  seed 4, 4000 times, row 15 count :  52.4  32.3  11.6   3.8   3.7   0.7
+  fifteen independent normal rows, by arithmetic: 49.7 35.6 11.9 2.8; any past three 4.0
+
+real	1m14.789s
+user	1m15.098s
+sys	0m0.057s

@@ -1,0 +1,5 @@
+repository copy (unpatched) off seed 7: checksum 7aa3cff8 all checks passed 
+repository copy (unpatched) joined4 seed 7: checksum 3465cbbb all checks passed 
+repository copy (unpatched) joined4 seed 8: checksum 5ace56cc all checks passed 
+repository copy (unpatched) joined4n seed 7: checksum 8dd628a9 all checks passed 
+repository copy (unpatched) joined4n seed 8: checksum 5d2acdbb all checks passed 

@@ -1,0 +1,40 @@
+page rows 13977 | by runners code {'0': 1231666.0, '1': 389924.0, '27': 535434.0} | by last file code {'0': 1595298.0, '1': 561726.0}
+
+A. NOBODY ON: tracked squares (centre = label +7, -7), mean x, y, beside the pages; difference tracked less page
+  R pos 3: tracked   57.1   99.6 ( 2931 plays) | page   56.2   98.8 | diff   0.9   0.9 | depth 114.8 vs 113.6, angle  29.8 vs  29.6
+  R pos 4: tracked   18.4  149.9 ( 6253 plays) | page   16.8  152.1 | diff   1.7  -2.1 | depth 151.1 vs 153.0, angle   7.0 vs   6.3
+  R pos 5: tracked  -72.3   97.8 (11668 plays) | page  -72.9   98.0 | diff   0.6  -0.3 | depth 121.6 vs 122.1, angle -36.5 vs -36.6
+  R pos 6: tracked  -46.8  139.1 (10464 plays) | page  -47.0  140.5 | diff   0.3  -1.4 | depth 146.8 vs 148.2, angle -18.6 vs -18.5
+  L pos 3: tracked   74.8   99.2 ( 8436 plays) | page   76.6   98.4 | diff  -1.7   0.9 | depth 124.3 vs 124.7, angle  37.0 vs  37.9
+  L pos 4: tracked   49.2  137.4 ( 9956 plays) | page   49.6  139.4 | diff  -0.4  -2.0 | depth 146.0 vs 148.0, angle  19.7 vs  19.6
+  L pos 5: tracked  -49.8  111.8 ( 3587 plays) | page  -50.3  113.2 | diff   0.5  -1.4 | depth 122.4 vs 123.9, angle -24.0 vs -24.0
+  L pos 6: tracked  -14.4  149.8 ( 5098 plays) | page  -12.6  152.4 | diff  -1.8  -2.6 | depth 150.5 vs 152.9, angle  -5.5 vs  -4.7
+  mean difference over the 8: x 0.0, y -1.0 ft (sd 1.2, 1.3)
+
+B. FIRST BASEMAN, RUNNER ON FIRST ONLY (the engine: 89.3 ft 40.99 deg L, 87.8 ft 40.56 deg R). Angle: from the line home to second, toward first; the foul line is 45; the bag is at x 63.6, y 63.6, 90 ft
+  page, R: x 57.1 y 66.7 | 87.8 ft 40.56 deg | weight 54068
+    tracked, R, all outs: 804 plays | in the bag square (centre 60, 60: 84.9 ft, 45.0 deg) 82.7 of 100 | other squares: {(60, 75): 10.2, (60, 90): 2.7, (60, 105): 2.4}
+       square-centre angle: mean 43.4, deciles 39 45 45 45 45 45 45 45 45 | depth mean 87.7
+       if the page average is the same mix: those not in the bag square average x 58.3 y 82.4; so the bag square's own mean would be x 56.9 y 63.4 = 85.2 ft, 41.9 deg
+    tracked, R, under 2 out: 533 plays | in the bag square (centre 60, 60: 84.9 ft, 45.0 deg) 85.7 of 100 | other squares: {(60, 75): 10.3, (60, 90): 1.1, (60, 105): 1.1}
+       square-centre angle: mean 43.8, deciles 39 45 45 45 45 45 45 45 45 | depth mean 86.7
+    tracked, R, two out: 271 plays | in the bag square (centre 60, 60: 84.9 ft, 45.0 deg) 76.8 of 100 | other squares: {(60, 75): 10.0, (60, 90): 5.9, (60, 105): 4.8, (45, 105): 1.5}
+       square-centre angle: mean 42.5, deciles 34 39 45 45 45 45 45 45 45 | depth mean 89.6
+  page, L: x 58.6 y 67.4 | 89.3 ft 40.99 deg | weight 43180
+    tracked, L, all outs: 2446 plays | in the bag square (centre 60, 60: 84.9 ft, 45.0 deg) 84.1 of 100 | other squares: {(60, 75): 9.8, (75, 90): 3.6, (75, 105): 1.1}
+       square-centre angle: mean 44.0, deciles 39 45 45 45 45 45 45 45 45 | depth mean 87.9
+       if the page average is the same mix: those not in the bag square average x 64.8 y 81.6; so the bag square's own mean would be x 57.4 y 64.7 = 86.5 ft, 41.6 deg
+    tracked, L, under 2 out: 1594 plays | in the bag square (centre 60, 60: 84.9 ft, 45.0 deg) 87.3 of 100 | other squares: {(60, 75): 9.0, (75, 90): 2.1}
+       square-centre angle: mean 44.2, deciles 39 45 45 45 45 45 45 45 45 | depth mean 87.0
+    tracked, L, two out: 852 plays | in the bag square (centre 60, 60: 84.9 ft, 45.0 deg) 78.3 of 100 | other squares: {(60, 75): 11.3, (75, 90): 6.2, (75, 105): 2.2}
+       square-centre angle: mean 43.6, deciles 39 40 45 45 45 45 45 45 45 | depth mean 89.7
+
+C. The bag square spans x 52.5 to 67.5, y 52.5 to 67.5. Angles inside it: lowest 37.9 (x 52.5, y 67.5), highest fair 45.0. Its fair half's centroid (57.5, 62.5): 42.6 deg. The engine's spot (88.5 ft, 40.8 deg) is x 57.8 y 67.0.
+
+D. FIRST BASEMAN with a runner on first AND third, under 2 out; and loaded
+  first and third R: 81 plays | bag square 92.6 of 100 | others {(45, 60): 2.5, (60, 75): 2.5} | centre-angle mean 44.2, deciles 45 45 45 45 45 45 45 45 45
+  first and third L: 188 plays | bag square 87.8 of 100 | others {(60, 75): 7.4} | centre-angle mean 44.2, deciles 39 45 45 45 45 45 45 45 45
+  loaded R: 67 plays | bag square 0.0 of 100 | others {(45, 75): 41.8, (45, 90): 28.4, (60, 90): 13.4, (60, 105): 13.4, (45, 105): 3.0} | centre-angle mean 29.7, deciles 27 27 27 30 31 31 31 31 34
+  loaded L: 182 plays | bag square 1.1 of 100 | others {(75, 90): 36.8, (45, 75): 17.6, (60, 75): 17.0, (60, 90): 13.7, (75, 105): 11.5} | centre-angle mean 36.7, deciles 31 34 34 36 39 39 40 40 40
+  first and second R: 178 plays | bag square 0.0 of 100 | others {(60, 105): 43.3, (60, 90): 29.8, (45, 90): 12.4, (45, 105): 11.8} | centre-angle mean 29.8, deciles 23 27 30 30 30 30 33 34 34
+  first and second L: 542 plays | bag square 0.0 of 100 | others {(75, 90): 63.3, (75, 105): 24.4, (60, 90): 7.9} | centre-angle mean 38.1, deciles 34 36 36 40 40 40 40 40 40

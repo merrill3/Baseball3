@@ -1,0 +1,9 @@
+joined4n 632 done {"bip":123765,"games":2430}
+joined4n 631 done {"bip":124264,"games":2430}
+joined4n 633 done {"bip":124671,"games":2432}
+joined4n 634 done {"bip":125221,"games":2431}
+
+real	3m14.249s
+user	6m47.862s
+sys	0m3.098s
+PLAYDONE

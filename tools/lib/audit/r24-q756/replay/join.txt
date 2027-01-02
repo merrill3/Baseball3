@@ -1,0 +1,3 @@
+tracked plays (not back) 158866, alone on their key 131508, joined 102804 (65 %)
+by result (hit, err): {(0, 0): 77922, (0, 1): 2190, (1, 0): 22692}
+correlation of the two directions on outs, all: 0.977; within fielder: {3: np.float64(0.6), 4: np.float64(0.81), 5: np.float64(0.7), 6: np.float64(0.85)}

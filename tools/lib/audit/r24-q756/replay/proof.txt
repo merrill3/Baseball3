@@ -1,0 +1,10 @@
+/root/w/c738 off seed 7: checksum 7aa3cff8 all checks passed 
+/root/w/c738 joined4 seed 7: checksum 3465cbbb all checks passed 
+/root/w/c738 joined4 seed 8: checksum 5ace56cc all checks passed 
+/root/w/c738 joined4n seed 7: checksum 8dd628a9 all checks passed 
+/root/w/c738 home seed 7: checksum 2be7de05 all checks passed 
+/root/w/c738 home seed 8: checksum 6d459895 all checks passed 
+
+real	0m54.309s
+user	2m50.550s
+sys	0m1.932s

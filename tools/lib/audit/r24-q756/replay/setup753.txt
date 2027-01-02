@@ -1,0 +1,9 @@
+e4.json e4n.json hb3.json joined.json joined3.json joined3n.json joinedn.json off.json shut.json t16f.json t16fn.json y7.json y7f.json y7n.json y8.json y8f.json y8n.json 
+marked copy joined3n: checksum f953c0ae all checks passed 
+marked copy joined3: checksum 98465d0a all checks passed 
+marked copy y8: checksum 3465cbbb all checks passed 
+marked copy y8n: checksum 8dd628a9 all checks passed 
+
+real	0m53.033s
+user	2m2.052s
+sys	0m1.549s

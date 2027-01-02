@@ -1,0 +1,12 @@
+joined4 632 done {"bip":124616,"games":2431}
+joined4 631 done {"bip":124248,"games":2433}
+home 631 done {"bip":124720,"games":2433}
+home 632 done {"bip":124063,"games":2430}
+joined4 633 done {"bip":124714,"games":2432}
+home 633 done {"bip":124728,"games":2430}
+joined4 634 done {"bip":123794,"games":2430}
+home 634 done {"bip":124450,"games":2432}
+
+real	4m57.748s
+user	13m42.849s
+sys	0m6.087s
