@@ -1,0 +1,37 @@
+ON THE REAL RULER (MLB's three real years, no simulation): the error of D's level row and what a model all 1.0 mph high in D would read (model error = its sampling alone)
+  P+: MLB error 0.181, with the model's 0.184; 1.0 mph = 5.4 errors, 0.5 mph = 2.7; the level may be off by 0.74 mph before it is past four, 1.10 past six, 1.47 past eight
+  none past six / eight, shift out: MLB error 0.185, with the model's 0.188; 1.0 mph = 5.3 errors, 0.5 mph = 2.7; the level may be off by 0.75 mph before it is past four, 1.13 past six, 1.50 past eight
+  P (no shift out): D rows past two if all 1.0 mph high: 36 of 36, past four 13; if 0.5 high: 13, 3
+  the plan's row-by-row errors: D rows past two if all 1.0 mph high: 34 of 36, past four 11; if 0.5 high: 11, 2
+
+OTHER READINGS OF P (unscored; packet's world, then drift untied): does any reach 9 in 10?
+  packet's world | P as written, rows as planned: rows past two of 100 8.7 | k {'A': 6, 'B': 3, 'C': None, 'D': 14, 'E': 5, 'F': 5} | all six 65.5 | after 12 raises: 67.4 | cap alone by group  95.0  98.6  76.7  91.0  90.9  91.3 all 67.6
+  packet's world | P as written, shift out: rows past two of 100 8.4 | k {'A': 6, 'B': 3, 'C': None, 'D': 11, 'E': 5, 'F': 5} | all six 66.1 | after 12 raises: 68.1 | cap alone by group  95.0  98.6  78.1  91.2  90.9  91.3 all 68.3
+  packet's world | pooled years' SD, sampling left in, rows as planned: rows past two of 100 6.1 | k {'A': 4, 'B': 1, 'C': None, 'D': 6, 'E': 3, 'F': 4} | all six 64.4 | after 12 raises: 71.9 | cap alone by group  96.5  99.5  79.1  97.7  93.3  92.9 all 72.5
+  packet's world | pooled years' SD, sampling left in, shift out: rows past two of 100 5.9 | k {'A': 4, 'B': 1, 'C': None, 'D': 5, 'E': 3, 'F': 4} | all six 65.1 | after 12 raises: 73.2 | cap alone by group  96.5  99.5  81.0  95.9  93.3  92.9 all 73.6
+  packet's world | sampling out, cut at 0 by family, rows as planned: rows past two of 100 9.7 | k {'A': 7, 'B': 3, 'C': None, 'D': None, 'E': 5, 'F': 5} | all six 62.8 | after 12 raises: 65.1 | cap alone by group  94.0  96.6  76.5  86.7  90.5  91.2 all 65.3
+  packet's world | sampling out, cut at 0 by family, shift out: rows past two of 100 9.3 | k {'A': 7, 'B': 3, 'C': None, 'D': None, 'E': 5, 'F': 5} | all six 64.0 | after 12 raises: 66.4 | cap alone by group  94.0  96.6  77.8  89.0  90.5  91.2 all 66.7
+  drift untied | P as written, rows as planned: rows past two of 100 7.8 | k {'A': 5, 'B': 2, 'C': None, 'D': 7, 'E': 5, 'F': 3} | all six 45.3 | after 12 raises: 51.9 | cap alone by group  94.1  98.6  74.3  91.5  90.3  92.9 all 52.7
+  drift untied | P as written, shift out: rows past two of 100 7.9 | k {'A': 5, 'B': 2, 'C': None, 'D': 8, 'E': 5, 'F': 3} | all six 45.6 | after 12 raises: 52.1 | cap alone by group  94.1  98.6  74.7  91.2  90.3  92.9 all 52.8
+  drift untied | pooled years' SD, sampling left in, rows as planned: rows past two of 100 5.4 | k {'A': 4, 'B': 1, 'C': None, 'D': 4, 'E': 3, 'F': 2} | all six 51.8 | after 12 raises: 63.3 | cap alone by group  96.0  99.5  77.2  98.0  93.6  94.5 all 63.9
+  drift untied | pooled years' SD, sampling left in, shift out: rows past two of 100 5.6 | k {'A': 4, 'B': 1, 'C': None, 'D': 4, 'E': 3, 'F': 2} | all six 51.2 | after 12 raises: 63.3 | cap alone by group  96.0  99.5  77.7  97.6  93.6  94.5 all 64.0
+  drift untied | sampling out, cut at 0 by family, rows as planned: rows past two of 100 8.7 | k {'A': 6, 'B': 3, 'C': None, 'D': None, 'E': None, 'F': 3} | all six 42.7 | after 12 raises: 46.0 | cap alone by group  92.2  96.0  74.1  85.4  89.6  92.8 all 46.3
+  drift untied | sampling out, cut at 0 by family, shift out: rows past two of 100 8.8 | k {'A': 6, 'B': 3, 'C': None, 'D': None, 'E': None, 'F': 3} | all six 43.2 | after 12 raises: 46.6 | cap alone by group  92.2  96.0  74.6  86.2  89.6  92.8 all 46.9
+
+E hard balls a game: years' SD 0.107 0.042 0.036 0.026 ; as a share of the level, of 100: 4.6 2.6 4.0 4.9 (absolute largest/smallest 4.1, relative 1.9)
+C foul speeds: years' SD by launch class (rows) and 25th, 50th, 75th, 90th (columns):
+    0.306 0.416 0.874 1.106
+    0.200 0.265 0.416 0.306
+    0.058 0.115 0.416 0.379
+    0.173 0.231 0.231 0.265
+   judged sampling SD the same way:
+    0.114 0.091 0.108 0.127
+    0.073 0.061 0.114 0.089
+    0.057 0.049 0.076 0.096
+    0.063 0.052 0.055 0.075
+
+one standard error of a pass rate of 90 at T = 30000: 0.17 of 100; of 70: 0.26
+
+real	0m9.252s
+user	0m13.991s
+sys	0m0.921s

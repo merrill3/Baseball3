@@ -1,0 +1,107 @@
+hitter-seasons with a touched ball in the steps 1847 | with 300 or more touched balls 895 holding 78.9 of 100 balls
+their own SD of d: 10th, 50th, 90th over hitter-seasons with 300 up: 4.26 4.88 5.49
+
+THE MIX OF HITTERS BY STEP (as played, all three years), steps -8 .. +8
+  hitter-seasons supplying a ball        1778   1822   1845   1847   1847   1847   1847   1838   1728
+  effective number of hitter-seasons     1089   1163   1197   1218   1219   1208   1195   1116    998
+  balls from hitter-seasons under 300    20.3   20.9   21.3   21.5   21.7   21.3   21.0   19.9   19.8
+  ball-weighted own SD of d              4.94   4.89   4.85   4.83   4.81   4.82   4.87   4.95   5.02
+  ball-weighted mean bat speed          70.71  70.71  70.79  70.83  70.89  70.91  70.92  70.91  70.95
+  of 100 balls from the narrow third (thirds of all balls, by own SD of d; SD 2.91 to 4.65)   27.2   30.8   33.5   35.3   36.7   35.9   32.1   26.3   21.7
+  of 100 balls from the middle third (thirds of all balls, by own SD of d; SD 4.65 to 5.06)   33.5   33.5   33.1   33.3   33.1   33.2   33.8   33.6   32.8
+  of 100 balls from the wide third   (thirds of all balls, by own SD of d; SD 5.06 to 7.38)   39.3   35.8   33.4   31.4   30.2   30.9   34.1   40.2   45.5
+  of 100 balls from the widest fifth     24.9   22.0   20.0   18.8   17.8   18.2   20.4   25.1   29.6
+
+ROWS BY THE HITTER'S OWN SPREAD (plain hold, full cells, the one mix)
+  narrow third balls   5965  11425  20236  32596  45380  47746  32803  13584   4318
+     fair     42.97  41.37  41.88  43.21  47.71  51.66  54.50  58.09  56.38
+     foul25   33.22  34.17  32.49  29.74  25.96  21.76  19.19  19.26  22.87
+     turnSD   33.85  35.15  35.69  33.57  31.24  29.46  29.50  30.27  33.00
+  middle third balls   7348  12428  19996  30694  40849  44205  34511  17381   6515
+     fair     44.63  43.99  43.40  44.20  47.18  50.16  52.90  54.40  57.80
+     foul25   31.42  31.22  31.00  29.42  26.29  22.47  20.06  19.56  21.16
+     turnSD   35.34  34.81  35.19  33.37  31.48  29.79  29.17  29.37  30.81
+  wide third   balls   8608  13294  20161  29010  37352  41130  34805  20782   9051
+     fair     47.82  44.67  43.90  45.04  47.43  49.75  52.96  55.86  59.28
+     foul25   28.86  30.92  30.66  29.57  26.59  23.52  20.17  18.77  20.11
+     turnSD   34.51  34.74  35.23  33.72  32.18  30.54  29.39  29.92  30.65
+
+HITTERS WITH 300 UP AND 3 OR MORE BALLS AT EVERY STEP: 887 hitter-seasons, 78.3 of 100 balls | hold: full cells (1,512)
+   raking left unmatched (of 1): hitters' shares 0.017 0.001 0.000 0.000 0.000 0.000 0.001 0.003 0.008 | cells' mix 0.017 0.001 0.000 0.000 0.000 0.000 0.001 0.003 0.008 | equal hitters:  0.020 0.000 0.000 0.000 0.000 0.000 0.001 0.002 0.009 | 0.020 0.000 0.000 0.000 0.000 0.000 0.001 0.002 0.009
+   fair    every hitter, hold only          45.51  42.84  42.71  44.04  47.41  50.54  53.15  55.60  57.62
+           these hitters, hold only         45.35  42.71  42.61  44.22  47.57  50.58  53.30  55.75  57.73
+           + each hitter's share the same   45.23  42.31  42.57  44.32  47.56  50.24  52.51  55.03  57.52 | less hold only -0.12 -0.40 -0.03 +0.10 -0.01 -0.34 -0.79 -0.73 -0.21
+           + every hitter equal weight      45.52  42.46  42.78  44.38  47.55  50.25  52.48  54.88  57.77 | less hold only +0.16 -0.25 +0.17 +0.16 -0.02 -0.33 -0.82 -0.87 +0.04
+   foul25  every hitter, hold only          30.22  32.16  31.43  29.52  26.28  22.55  19.92  19.63  21.50
+           these hitters, hold only         30.26  32.15  31.61  29.54  26.36  22.63  20.08  19.52  21.33
+           + each hitter's share the same   29.75  31.77  31.24  29.27  26.35  22.84  20.59  20.52  22.89 | less hold only -0.51 -0.38 -0.36 -0.27 -0.01 +0.21 +0.51 +1.00 +1.56
+           + every hitter equal weight      29.22  31.56  31.17  29.08  26.23  22.68  20.58  20.44  22.57 | less hold only -1.04 -0.59 -0.44 -0.46 -0.13 +0.05 +0.51 +0.92 +1.24
+   turnSD  every hitter, hold only          35.47  35.35  35.49  33.64  31.63  29.93  29.33  29.65  31.30
+           these hitters, hold only         35.24  35.40  35.32  33.62  31.57  29.92  29.30  29.76  31.18
+           + each hitter's share the same   35.58  35.88  35.76  33.86  31.60  29.77  29.01  29.40  31.36 | less hold only +0.33 +0.48 +0.44 +0.24 +0.03 -0.14 -0.29 -0.36 +0.18
+           + every hitter equal weight      35.74  35.97  35.79  33.95  31.64  29.82  29.09  29.41  31.41 | less hold only +0.50 +0.57 +0.47 +0.33 +0.08 -0.10 -0.21 -0.35 +0.23
+   effective balls: hold only   3931   9689  23011  53243  85712  77171  30994  13219   5578 | same shares   3316   7996  20804  50838  83895  73945  30451  10966   4032 | equal   3238   7530  19567  46671  76827  67675  28363  10189   3863
+   every hitter       fair slope nine steps +1.090, -4 to +4 +1.305 a mph | fouls 25 up -1.077 | SD at +4 over -4 0.8264, SD at +8 less +4 +1.98, at -8 less -4 -0.01
+   these, hold only   fair slope nine steps +1.107, -4 to +4 +1.337 a mph | fouls 25 up -1.082 | SD at +4 over -4 0.8296, SD at +8 less +4 +1.88, at -8 less -4 -0.07
+   same shares        fair slope nine steps +1.054, -4 to +4 +1.242 a mph | fouls 25 up -0.964 | SD at +4 over -4 0.8112, SD at +8 less +4 +2.35, at -8 less -4 -0.18
+   equal weight       fair slope nine steps +1.036, -4 to +4 +1.213 a mph | fouls 25 up -0.951 | SD at +4 over -4 0.8128, SD at +8 less +4 +2.32, at -8 less -4 -0.04
+
+HITTERS WITH 300 UP AND 1 OR MORE BALLS AT EVERY STEP: 895 hitter-seasons, 78.9 of 100 balls | hold: full cells (1,512)
+   raking left unmatched (of 1): hitters' shares 0.018 0.001 0.000 0.000 0.000 0.000 0.001 0.003 0.008 | cells' mix 0.018 0.001 0.000 0.000 0.000 0.000 0.001 0.003 0.008 | equal hitters:  0.020 0.000 0.000 0.000 0.000 0.000 0.001 0.002 0.009 | 0.020 0.000 0.000 0.000 0.000 0.000 0.001 0.002 0.009
+   fair    every hitter, hold only          45.51  42.84  42.71  44.04  47.41  50.54  53.15  55.60  57.62
+           these hitters, hold only         45.31  42.72  42.62  44.19  47.55  50.54  53.30  55.72  57.75
+           + each hitter's share the same   45.10  42.30  42.59  44.29  47.55  50.21  52.50  55.01  57.58 | less hold only -0.21 -0.42 -0.03 +0.10 -0.01 -0.34 -0.80 -0.71 -0.17
+           + every hitter equal weight      45.35  42.46  42.79  44.33  47.54  50.20  52.47  54.88  57.88 | less hold only +0.04 -0.26 +0.17 +0.15 -0.02 -0.34 -0.83 -0.84 +0.13
+   foul25  every hitter, hold only          30.22  32.16  31.43  29.52  26.28  22.55  19.92  19.63  21.50
+           these hitters, hold only         30.27  32.12  31.60  29.54  26.38  22.64  20.07  19.58  21.32
+           + each hitter's share the same   29.81  31.78  31.24  29.27  26.36  22.85  20.58  20.56  22.81 | less hold only -0.46 -0.34 -0.36 -0.26 -0.01 +0.21 +0.51 +0.98 +1.49
+           + every hitter equal weight      29.28  31.58  31.17  29.08  26.25  22.70  20.56  20.48  22.45 | less hold only -0.99 -0.54 -0.43 -0.46 -0.13 +0.06 +0.49 +0.90 +1.13
+   turnSD  every hitter, hold only          35.47  35.35  35.49  33.64  31.63  29.93  29.33  29.65  31.30
+           these hitters, hold only         35.23  35.36  35.31  33.63  31.57  29.91  29.30  29.76  31.18
+           + each hitter's share the same   35.54  35.84  35.75  33.87  31.60  29.77  29.01  29.41  31.36 | less hold only +0.31 +0.47 +0.44 +0.24 +0.03 -0.14 -0.29 -0.35 +0.18
+           + every hitter equal weight      35.67  35.92  35.76  33.97  31.65  29.81  29.09  29.44  31.41 | less hold only +0.45 +0.56 +0.46 +0.34 +0.08 -0.10 -0.21 -0.32 +0.23
+   effective balls: hold only   3950   9767  23116  53572  86380  77604  31096  13184   5585 | same shares   3324   8058  20905  51164  84539  74334  30574  10942   3997 | equal   3228   7597  19655  46925  77388  68011  28460  10154   3821
+   every hitter       fair slope nine steps +1.090, -4 to +4 +1.305 a mph | fouls 25 up -1.077 | SD at +4 over -4 0.8264, SD at +8 less +4 +1.98, at -8 less -4 -0.01
+   these, hold only   fair slope nine steps +1.106, -4 to +4 +1.334 a mph | fouls 25 up -1.079 | SD at +4 over -4 0.8299, SD at +8 less +4 +1.88, at -8 less -4 -0.08
+   same shares        fair slope nine steps +1.057, -4 to +4 +1.239 a mph | fouls 25 up -0.965 | SD at +4 over -4 0.8116, SD at +8 less +4 +2.35, at -8 less -4 -0.21
+   equal weight       fair slope nine steps +1.041, -4 to +4 +1.210 a mph | fouls 25 up -0.954 | SD at +4 over -4 0.8134, SD at +8 less +4 +2.32, at -8 less -4 -0.09
+
+HITTERS WITH 300 UP AND 3 OR MORE BALLS AT EVERY STEP: 887 hitter-seasons, 78.3 of 100 balls | hold: kind x depth x strikes x side (252), height let go
+   raking left unmatched (of 1): hitters' shares 0.002 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.003 | cells' mix 0.002 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.003 | equal hitters:  0.004 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.006 | 0.004 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.006
+   fair    every hitter, hold only          43.76  41.82  42.33  43.92  47.83  51.68  55.00  57.13  59.11
+           these hitters, hold only         43.28  41.77  42.33  44.11  47.97  51.70  55.06  57.37  59.10
+           + each hitter's share the same   43.16  41.37  42.28  44.22  47.97  51.48  54.59  56.88  58.70 | less hold only -0.12 -0.39 -0.05 +0.11 +0.00 -0.22 -0.47 -0.50 -0.41
+           + every hitter equal weight      43.71  41.46  42.48  44.24  47.96  51.52  54.56  56.68  58.90 | less hold only +0.44 -0.30 +0.15 +0.13 -0.00 -0.18 -0.49 -0.70 -0.20
+   foul25  every hitter, hold only          31.92  33.67  32.54  30.20  26.35  22.12  19.03  18.57  20.32
+           these hitters, hold only         32.31  33.66  32.55  30.24  26.42  22.21  19.29  18.59  20.27
+           + each hitter's share the same   31.33  33.10  32.03  29.91  26.40  22.36  19.53  19.43  21.70 | less hold only -0.97 -0.57 -0.52 -0.33 -0.02 +0.16 +0.24 +0.84 +1.42
+           + every hitter equal weight      30.66  33.04  32.00  29.75  26.23  22.20  19.53  19.44  21.55 | less hold only -1.64 -0.62 -0.54 -0.48 -0.19 -0.00 +0.24 +0.85 +1.28
+   turnSD  every hitter, hold only          36.56  36.56  36.10  34.59  32.76  31.20  30.44  30.65  32.04
+           these hitters, hold only         36.44  36.71  36.04  34.55  32.68  31.19  30.41  30.64  31.77
+           + each hitter's share the same   36.95  37.35  36.50  34.78  32.71  31.08  30.16  30.57  31.85 | less hold only +0.51 +0.64 +0.45 +0.23 +0.03 -0.10 -0.24 -0.07 +0.08
+           + every hitter equal weight      37.01  37.34  36.52  34.87  32.77  31.16  30.26  30.60  32.04 | less hold only +0.58 +0.62 +0.47 +0.33 +0.09 -0.03 -0.15 -0.04 +0.27
+   effective balls: hold only   5168  12135  28306  58475  90558  88535  45361  15881   5629 | same shares   3995  10006  25626  55978  88793  85250  39747  12635   4047 | equal   3885   9379  23385  51304  81158  77731  36699  11646   3964
+   every hitter       fair slope nine steps +1.331, -4 to +4 +1.584 a mph | fouls 25 up -1.297 | SD at +4 over -4 0.8431, SD at +8 less +4 +1.60, at -8 less -4 +0.46
+   these, hold only   fair slope nine steps +1.347, -4 to +4 +1.591 a mph | fouls 25 up -1.294 | SD at +4 over -4 0.8436, SD at +8 less +4 +1.37, at -8 less -4 +0.39
+   same shares        fair slope nine steps +1.313, -4 to +4 +1.539 a mph | fouls 25 up -1.174 | SD at +4 over -4 0.8265, SD at +8 less +4 +1.69, at -8 less -4 +0.45
+   equal weight       fair slope nine steps +1.290, -4 to +4 +1.510 a mph | fouls 25 up -1.159 | SD at +4 over -4 0.8286, SD at +8 less +4 +1.78, at -8 less -4 +0.49
+
+HITTERS WITH 300 UP AND 1 OR MORE BALLS AT EVERY STEP: 895 hitter-seasons, 78.9 of 100 balls | hold: kind x depth x strikes x side (252), height let go
+   raking left unmatched (of 1): hitters' shares 0.002 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.003 | cells' mix 0.002 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.003 | equal hitters:  0.004 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.006 | 0.004 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.006
+   fair    every hitter, hold only          43.76  41.82  42.33  43.92  47.83  51.68  55.00  57.13  59.11
+           these hitters, hold only         43.23  41.75  42.34  44.08  47.95  51.67  55.07  57.36  59.12
+           + each hitter's share the same   43.04  41.36  42.29  44.19  47.95  51.45  54.60  56.89  58.72 | less hold only -0.19 -0.39 -0.05 +0.11 +0.00 -0.22 -0.47 -0.48 -0.40
+           + every hitter equal weight      43.57  41.43  42.47  44.20  47.95  51.48  54.57  56.69  58.96 | less hold only +0.34 -0.32 +0.13 +0.12 +0.00 -0.19 -0.50 -0.67 -0.16
+   foul25  every hitter, hold only          31.92  33.67  32.54  30.20  26.35  22.12  19.03  18.57  20.32
+           these hitters, hold only         32.29  33.67  32.55  30.23  26.45  22.22  19.27  18.62  20.26
+           + each hitter's share the same   31.38  33.11  32.04  29.91  26.42  22.38  19.51  19.44  21.62 | less hold only -0.91 -0.56 -0.51 -0.33 -0.02 +0.16 +0.24 +0.82 +1.36
+           + every hitter equal weight      30.73  33.08  32.03  29.75  26.26  22.22  19.51  19.46  21.44 | less hold only -1.56 -0.59 -0.52 -0.48 -0.19 -0.00 +0.24 +0.84 +1.18
+   turnSD  every hitter, hold only          36.56  36.56  36.10  34.59  32.76  31.20  30.44  30.65  32.04
+           these hitters, hold only         36.43  36.71  36.04  34.55  32.68  31.18  30.41  30.64  31.77
+           + each hitter's share the same   36.92  37.34  36.49  34.78  32.72  31.08  30.17  30.59  31.87 | less hold only +0.50 +0.64 +0.45 +0.23 +0.03 -0.10 -0.24 -0.05 +0.10
+           + every hitter equal weight      36.97  37.32  36.50  34.88  32.78  31.16  30.26  30.63  32.06 | less hold only +0.54 +0.62 +0.47 +0.33 +0.09 -0.02 -0.15 -0.01 +0.29
+   effective balls: hold only   5182  12196  28457  58834  91240  89076  45566  16117   5635 | same shares   3989  10057  25771  56329  89456  85742  39911  12836   4008 | equal   3858   9435  23498  51578  81736  78152  36841  11764   3915
+   every hitter       fair slope nine steps +1.331, -4 to +4 +1.584 a mph | fouls 25 up -1.297 | SD at +4 over -4 0.8431, SD at +8 less +4 +1.60, at -8 less -4 +0.46
+   these, hold only   fair slope nine steps +1.348, -4 to +4 +1.591 a mph | fouls 25 up -1.293 | SD at +4 over -4 0.8438, SD at +8 less +4 +1.36, at -8 less -4 +0.39
+   same shares        fair slope nine steps +1.317, -4 to +4 +1.539 a mph | fouls 25 up -1.177 | SD at +4 over -4 0.8268, SD at +8 less +4 +1.71, at -8 less -4 +0.44
+   equal weight       fair slope nine steps +1.296, -4 to +4 +1.512 a mph | fouls 25 up -1.164 | SD at +4 over -4 0.8290, SD at +8 less +4 +1.80, at -8 less -4 +0.46

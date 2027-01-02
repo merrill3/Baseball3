@@ -1,0 +1,6 @@
+{'files': 59, 'rows': 373726, 'games': 7288, 'files_games_not_one_block': 59, 'files_first_seen_not_by_date': 0, 'dates_with_ties': 0, 'dates_not_ascending_id': 545, 'dates_not_descending_id': 547, 'dates_checked': 547}
+games in order of first appearance over all bip files: ascending by id False, share of neighbours in ascending order 0.503
+
+real	0m4.161s
+user	0m3.731s
+sys	0m0.808s

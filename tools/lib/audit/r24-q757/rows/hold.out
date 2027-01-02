@@ -1,0 +1,113 @@
+cells x steps where "narrowest that holds" differs from "first that holds going wider": 0
+of the mix at each width by step (mine; packet: out/holds.txt):
+  step -8 full cells 36.7 side let go 35.0 height in thirds 17.2 height let go 9.5 strikes let go 0.4 depth 6 in 0.8 kind only 0.5 | borrowed 63.3
+  step -6 full cells 61.5 side let go 26.3 height in thirds 7.5 height let go 3.7 strikes let go 0.9 depth 6 in 0.2 kind only 0.0 | borrowed 38.5
+  step -4 full cells 81.5 side let go 14.1 height in thirds 2.6 height let go 1.7 strikes let go 0.1 depth 6 in 0.0 kind only 0.0 | borrowed 18.5
+  step -2 full cells 91.4 side let go 6.8 height in thirds 1.1 height let go 0.6 strikes let go 0.0 depth 6 in 0.0 kind only 0.0 | borrowed 8.6
+  step +0 full cells 94.8 side let go 4.1 height in thirds 0.6 height let go 0.4 strikes let go 0.0 depth 6 in 0.0 kind only 0.0 | borrowed 5.2
+  step +2 full cells 94.2 side let go 4.4 height in thirds 0.7 height let go 0.5 strikes let go 0.1 depth 6 in 0.1 kind only 0.0 | borrowed 5.8
+  step +4 full cells 88.7 side let go 6.4 height in thirds 2.5 height let go 1.7 strikes let go 0.5 depth 6 in 0.2 kind only 0.0 | borrowed 11.3
+  step +6 full cells 74.5 side let go 13.7 height in thirds 5.5 height let go 3.6 strikes let go 1.4 depth 6 in 0.6 kind only 0.6 | borrowed 25.5
+  step +8 full cells 45.9 side let go 29.9 height in thirds 7.9 height let go 10.2 strikes let go 1.8 depth 6 in 3.2 kind only 1.2 | borrowed 54.1
+
+===== ALL THREE YEARS
+ fair    packet               47.57  43.68  43.34  44.29  47.45  50.46  52.99  55.05  56.87
+         its error             1.20   0.83   0.34   0.22   0.18   0.20   0.27   0.48   0.74
+   my borrowing                47.57  43.68  43.34  44.29  47.45  50.46  52.99  55.05  56.87 | in packet errors  +0.0  +0.0  +0.0  +0.0  -0.0  -0.0  +0.0  +0.0  -0.0
+   plain, full cells           45.51  42.84  42.71  44.04  47.41  50.54  53.15  55.60  57.62 | in packet errors  -1.7  -1.0  -1.8  -1.2  -0.2  +0.4  +0.6  +1.2  +1.0
+   plain, side let go          48.27  44.44  44.06  44.81  47.63  50.30  52.62  54.50  56.38 | in packet errors  +0.6  +0.9  +2.1  +2.4  +1.0  -0.8  -1.4  -1.2  -0.7
+   plain, height in thirds     47.65  44.24  43.88  44.72  47.67  50.53  53.01  54.83  56.80 | in packet errors  +0.1  +0.7  +1.6  +1.9  +1.2  +0.3  +0.1  -0.5  -0.1
+   plain, height let go        46.01  43.31  43.49  44.63  47.98  51.44  54.47  56.22  58.05 | in packet errors  -1.3  -0.4  +0.5  +1.6  +2.9  +4.9  +5.5  +2.4  +1.6
+   plain, strikes let go       45.86  43.59  43.78  44.79  47.98  51.31  54.28  56.22  57.90 | in packet errors  -1.4  -0.1  +1.3  +2.3  +2.9  +4.2  +4.8  +2.4  +1.4
+   as played (no hold)         37.67  38.79  40.76  43.98  48.55  52.97  56.30  57.23  56.57 | in packet errors  -8.2  -5.9  -7.6  -1.4  +6.1 +12.6 +12.3  +4.6  -0.4
+ foul25  packet               28.19  31.14  30.89  29.47  26.28  22.60  20.13  19.54  21.72
+         its error             0.61   0.59   0.29   0.23   0.33   0.29   0.35   0.44   0.73
+   my borrowing                28.19  31.14  30.89  29.47  26.28  22.60  20.13  19.54  21.72 | in packet errors  -0.0  +0.0  -0.0  +0.0  +0.0  +0.0  +0.0  +0.0  -0.0
+   plain, full cells           30.22  32.16  31.43  29.52  26.28  22.55  19.92  19.63  21.50 | in packet errors  +3.3  +1.7  +1.9  +0.2  +0.0  -0.2  -0.6  +0.2  -0.3
+   plain, side let go          28.15  30.38  30.44  29.11  26.30  22.71  20.23  20.06  22.02 | in packet errors  -0.1  -1.3  -1.5  -1.6  +0.0  +0.4  +0.3  +1.2  +0.4
+   plain, height in thirds     28.36  30.66  30.58  29.18  26.32  22.68  20.17  20.00  21.79 | in packet errors  +0.3  -0.8  -1.1  -1.3  +0.1  +0.3  +0.1  +1.0  +0.1
+   plain, height let go        30.26  32.34  31.70  29.86  26.44  22.33  19.32  18.91  20.55 | in packet errors  +3.4  +2.0  +2.8  +1.7  +0.5  -0.9  -2.3  -1.4  -1.6
+   plain, strikes let go       30.14  31.99  31.49  29.73  26.44  22.49  19.36  18.66  20.52 | in packet errors  +3.2  +1.4  +2.1  +1.1  +0.5  -0.4  -2.2  -2.0  -1.6
+   as played (no hold)         37.48  37.56  35.66  32.12  27.26  21.70  17.21  14.68  15.28 | in packet errors +15.2 +10.9 +16.4 +11.5  +3.0  -3.1  -8.3 -11.0  -8.8
+ turnSD  packet               35.74  36.05  35.51  33.64  31.66  29.91  29.28  29.54  30.84
+         its error             0.65   0.26   0.20   0.15   0.19   0.15   0.12   0.19   0.33
+   my borrowing                35.74  36.05  35.51  33.64  31.66  29.91  29.28  29.54  30.84 | in packet errors  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  -0.0  -0.0
+   plain, full cells           35.47  35.35  35.49  33.64  31.63  29.93  29.33  29.65  31.30 | in packet errors  -0.4  -2.7  -0.1  +0.0  -0.1  +0.1  +0.4  +0.6  +1.4
+   plain, side let go          36.36  36.19  35.68  33.83  31.75  29.89  29.16  29.37  30.76 | in packet errors  +1.0  +0.6  +0.9  +1.3  +0.5  -0.1  -1.0  -0.9  -0.2
+   plain, height in thirds     36.03  36.15  35.68  33.89  31.89  30.08  29.31  29.57  30.69 | in packet errors  +0.5  +0.4  +0.8  +1.7  +1.2  +1.1  +0.2  +0.2  -0.4
+   plain, height let go        36.68  36.82  36.31  34.76  32.84  31.18  30.31  30.47  31.80 | in packet errors  +1.4  +3.0  +4.0  +7.5  +6.2  +8.5  +8.6  +4.9  +2.9
+   plain, strikes let go       36.55  36.58  36.14  34.66  32.81  31.16  30.28  30.44  31.86 | in packet errors  +1.3  +2.0  +3.1  +6.8  +6.1  +8.3  +8.3  +4.7  +3.1
+   as played (no hold)         31.98  32.17  32.41  31.86  31.18  30.41  30.22  30.49  31.77 | in packet errors  -5.8 -14.9 -15.5 -11.8  -2.5  +3.3  +7.8  +5.0  +2.8
+ ev50    packet               76.40  77.40  78.30  79.70  81.90  84.60  86.90  88.40  88.80
+         its error             0.29   0.15   0.10   0.19   0.18   0.29   0.27   0.32   0.38
+   my borrowing                76.40  77.40  78.30  79.70  81.90  84.60  86.90  88.40  88.80 | in packet errors  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0
+   plain, full cells           78.10  78.10  78.60  79.70  81.90  84.40  86.70  88.00  88.00 | in packet errors  +5.9  +4.7  +3.0  +0.0  +0.0  -0.7  -0.7  -1.3  -2.1
+   plain, side let go          76.10  76.80  77.80  79.30  81.80  84.80  87.40  88.80  88.80 | in packet errors  -1.0  -4.0  -5.0  -2.1  -0.6  +0.7  +1.9  +1.2  +0.0
+   plain, height in thirds     76.30  76.80  77.80  79.30  81.80  84.90  87.50  89.00  88.80 | in packet errors  -0.3  -4.0  -5.0  -2.1  -0.6  +1.0  +2.2  +1.9  +0.0
+   plain, height let go        76.00  76.80  77.80  79.30  81.90  85.20  88.10  89.60  89.40 | in packet errors  -1.4  -4.0  -5.0  -2.1  +0.0  +2.1  +4.4  +3.7  +1.6
+   plain, strikes let go       76.00  76.90  77.90  79.40  81.90  85.10  88.00  89.60  89.40 | in packet errors  -1.4  -3.3  -4.0  -1.6  +0.0  +1.7  +4.1  +3.7  +1.6
+   as played (no hold)         76.40  77.10  77.90  79.20  81.80  85.50  88.90  90.90  91.10 | in packet errors  +0.0  -2.0  -4.0  -2.6  -0.6  +3.1  +7.4  +7.8  +6.1
+ ev90    packet               93.80  94.90  96.90  99.00 101.10 102.90 104.30 105.20 105.30
+         its error             0.43   0.27   0.33   0.35   0.28   0.25   0.26   0.28   0.24
+   my borrowing                93.80  94.90  96.90  99.00 101.10 102.90 104.30 105.20 105.30 | in packet errors  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0
+   plain, full cells           95.10  95.60  97.10  99.10 101.10 102.90 104.20 105.10 105.10 | in packet errors  +3.0  +2.6  +0.6  +0.3  +0.0  +0.0  -0.4  -0.4  -0.8
+   plain, side let go          93.50  94.60  96.60  98.80 101.10 103.00 104.40 105.40 105.50 | in packet errors  -0.7  -1.1  -0.9  -0.6  +0.0  +0.4  +0.4  +0.7  +0.8
+   plain, height in thirds     93.60  94.50  96.60  98.80 101.10 103.00 104.50 105.50 105.40 | in packet errors  -0.5  -1.5  -0.9  -0.6  +0.0  +0.4  +0.8  +1.1  +0.4
+   plain, height let go        93.10  94.20  96.50  98.70 101.10 103.10 104.70 105.80 105.70 | in packet errors  -1.6  -2.6  -1.2  -0.9  +0.0  +0.8  +1.5  +2.1  +1.7
+   plain, strikes let go       93.00  94.20  96.50  98.70 101.10 103.10 104.70 105.80 105.80 | in packet errors  -1.9  -2.6  -1.2  -0.9  +0.0  +0.8  +1.5  +2.1  +2.1
+   as played (no hold)         92.10  93.60  96.10  98.50 101.10 103.30 105.00 106.30 106.50 | in packet errors  -4.0  -4.8  -2.4  -1.4  +0.0  +1.6  +2.7  +3.9  +5.0
+   my borrowing, held mean z     2.363  2.390  2.397  2.401  2.399  2.397  2.390  2.376  2.335
+   my borrowing, held mean ins  -0.068 -0.100 -0.080 -0.056 -0.042 -0.040 -0.037 -0.015  0.028
+   my borrowing, held mean dep  29.366 29.550 29.585 29.596 29.627 29.651 29.680 29.868 30.037
+   my borrowing, held mean two   0.378  0.379  0.376  0.377  0.377  0.376  0.375  0.365  0.357
+
+===== JUDGED
+ fair    packet               46.65  43.24  43.17  44.22  47.52  50.42  52.81  54.96  56.81
+         its error             1.20   0.83   0.34   0.22   0.18   0.20   0.27   0.48   0.74
+   my borrowing                46.65  43.24  43.17  44.22  47.52  50.42  52.81  54.96  56.81 | in packet errors  -0.0  -0.0  +0.0  -0.0  -0.0  +0.0  -0.0  -0.0  -0.0
+   plain, full cells           44.59  42.53  42.62  43.90  47.48  50.47  52.87  55.49  58.05 | in packet errors  -1.7  -0.9  -1.6  -1.5  -0.2  +0.2  +0.2  +1.1  +1.7
+   plain, side let go          47.04  44.06  43.85  44.72  47.70  50.20  52.31  54.30  56.51 | in packet errors  +0.3  +1.0  +2.0  +2.3  +1.0  -1.1  -1.9  -1.4  -0.4
+   plain, height in thirds     46.48  43.84  43.63  44.63  47.75  50.46  52.81  54.64  56.57 | in packet errors  -0.1  +0.7  +1.4  +1.9  +1.3  +0.2  +0.0  -0.7  -0.3
+   plain, height let go        44.96  43.13  43.27  44.56  48.07  51.42  54.40  56.39  58.19 | in packet errors  -1.4  -0.1  +0.3  +1.5  +3.1  +5.0  +5.9  +3.0  +1.9
+   plain, strikes let go       45.01  43.43  43.57  44.73  48.08  51.27  54.20  56.54  58.37 | in packet errors  -1.4  +0.2  +1.2  +2.3  +3.1  +4.2  +5.2  +3.3  +2.1
+   as played (no hold)         37.49  38.44  40.79  43.89  48.63  52.92  56.26  57.48  56.32 | in packet errors  -7.6  -5.8  -7.0  -1.5  +6.2 +12.5 +12.8  +5.3  -0.7
+ foul25  packet               28.81  31.15  31.15  29.60  26.31  22.74  20.62  19.67  21.64
+         its error             0.61   0.59   0.29   0.23   0.33   0.29   0.35   0.44   0.73
+   my borrowing                28.81  31.15  31.15  29.60  26.31  22.74  20.62  19.67  21.64 | in packet errors  -0.0  -0.0  +0.0  -0.0  -0.0  -0.0  +0.0  -0.0  -0.0
+   plain, full cells           30.94  32.29  31.65  29.69  26.29  22.66  20.43  19.87  21.35 | in packet errors  +3.5  +1.9  +1.7  +0.4  -0.1  -0.3  -0.5  +0.4  -0.4
+   plain, side let go          28.91  30.58  30.73  29.24  26.30  22.86  20.75  20.38  21.71 | in packet errors  +0.2  -1.0  -1.5  -1.6  -0.0  +0.4  +0.4  +1.6  +0.1
+   plain, height in thirds     29.13  30.74  30.83  29.29  26.29  22.80  20.62  20.17  21.70 | in packet errors  +0.5  -0.7  -1.1  -1.3  -0.1  +0.2  -0.0  +1.1  +0.1
+   plain, height let go        30.92  32.23  31.86  29.90  26.36  22.39  19.57  18.78  20.31 | in packet errors  +3.5  +1.8  +2.5  +1.3  +0.2  -1.2  -3.0  -2.0  -1.8
+   plain, strikes let go       30.55  31.86  31.65  29.75  26.36  22.54  19.61  18.38  20.15 | in packet errors  +2.9  +1.2  +1.7  +0.7  +0.1  -0.7  -2.9  -2.9  -2.0
+   as played (no hold)         37.52  37.76  35.55  32.08  27.19  21.69  17.37  14.57  15.14 | in packet errors +14.3 +11.2 +15.2 +10.8  +2.7  -3.6  -9.3 -11.6  -8.9
+ turnSD  packet               36.00  35.75  35.48  33.58  31.63  29.92  29.26  29.46  30.75
+         its error             0.65   0.26   0.20   0.15   0.19   0.15   0.12   0.19   0.33
+   my borrowing                36.00  35.75  35.48  33.58  31.63  29.92  29.26  29.46  30.75 | in packet errors  +0.0  -0.0  -0.0  +0.0  -0.0  +0.0  +0.0  +0.0  +0.0
+   plain, full cells           35.48  35.11  35.47  33.58  31.58  29.90  29.24  29.55  31.21 | in packet errors  -0.8  -2.5  -0.0  -0.0  -0.2  -0.1  -0.2  +0.5  +1.4
+   plain, side let go          36.67  35.91  35.64  33.78  31.68  29.87  29.14  29.22  30.54 | in packet errors  +1.0  +0.6  +0.8  +1.3  +0.2  -0.3  -1.0  -1.3  -0.6
+   plain, height in thirds     36.30  35.98  35.67  33.85  31.82  30.09  29.29  29.47  30.55 | in packet errors  +0.5  +0.9  +0.9  +1.8  +1.0  +1.1  +0.3  +0.0  -0.6
+   plain, height let go        36.68  36.57  36.34  34.74  32.80  31.23  30.33  30.41  31.89 | in packet errors  +1.0  +3.2  +4.3  +7.7  +6.2  +8.7  +8.9  +5.0  +3.5
+   plain, strikes let go       36.53  36.26  36.12  34.64  32.76  31.20  30.30  30.38  31.82 | in packet errors  +0.8  +2.0  +3.2  +7.1  +6.0  +8.5  +8.6  +4.9  +3.2
+   as played (no hold)         32.00  31.88  32.46  31.89  31.14  30.42  30.18  30.51  31.67 | in packet errors  -6.2 -14.9 -15.1 -11.3  -2.6  +3.3  +7.7  +5.5  +2.8
+ ev50    packet               76.50  77.40  78.30  79.60  81.90  84.60  86.70  88.20  88.60
+         its error             0.29   0.15   0.10   0.19   0.18   0.29   0.27   0.32   0.38
+   my borrowing                76.50  77.40  78.30  79.60  81.90  84.60  86.70  88.20  88.60 | in packet errors  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0
+   plain, full cells           77.90  78.10  78.70  79.70  81.80  84.40  86.40  87.80  88.00 | in packet errors  +4.8  +4.7  +4.0  +0.5  -0.6  -0.7  -1.1  -1.3  -1.6
+   plain, side let go          76.00  76.90  77.90  79.30  81.80  84.80  87.10  88.50  88.80 | in packet errors  -1.7  -3.3  -4.0  -1.6  -0.6  +0.7  +1.5  +0.9  +0.5
+   plain, height in thirds     76.20  76.90  77.80  79.30  81.80  84.90  87.30  88.70  88.70 | in packet errors  -1.0  -3.3  -5.0  -1.6  -0.6  +1.0  +2.2  +1.6  +0.3
+   plain, height let go        76.00  76.90  77.80  79.20  81.90  85.20  87.90  89.50  89.30 | in packet errors  -1.7  -3.3  -5.0  -2.1  +0.0  +2.1  +4.4  +4.1  +1.8
+   plain, strikes let go       75.90  76.90  77.90  79.30  81.90  85.10  87.90  89.60  89.50 | in packet errors  -2.1  -3.3  -4.0  -1.6  +0.0  +1.7  +4.4  +4.4  +2.4
+   as played (no hold)         76.30  77.10  77.90  79.10  81.80  85.50  88.80  90.90  91.00 | in packet errors  -0.7  -2.0  -4.0  -2.6  -0.6  +3.1  +7.8  +8.4  +6.3
+ ev90    packet               93.80  94.80  97.10  98.90 101.00 102.90 104.20 105.10 105.40
+         its error             0.43   0.27   0.33   0.35   0.28   0.25   0.26   0.28   0.24
+   my borrowing                93.80  94.80  97.10  98.90 101.00 102.90 104.20 105.10 105.40 | in packet errors  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0
+   plain, full cells           94.60  95.40  97.40  99.00 101.00 102.80 104.10 105.00 105.20 | in packet errors  +1.9  +2.2  +0.9  +0.3  +0.0  -0.4  -0.4  -0.4  -0.8
+   plain, side let go          93.40  94.50  96.80  98.70 101.00 102.90 104.30 105.20 105.40 | in packet errors  -0.9  -1.1  -0.9  -0.6  +0.0  +0.0  +0.4  +0.4  +0.0
+   plain, height in thirds     93.50  94.40  96.70  98.70 101.00 103.00 104.40 105.30 105.40 | in packet errors  -0.7  -1.5  -1.2  -0.6  +0.0  +0.4  +0.8  +0.7  +0.0
+   plain, height let go        93.10  94.10  96.60  98.70 101.00 103.10 104.60 105.70 105.80 | in packet errors  -1.6  -2.6  -1.5  -0.6  +0.0  +0.8  +1.5  +2.1  +1.7
+   plain, strikes let go       93.00  94.10  96.60  98.70 101.00 103.10 104.70 105.70 106.00 | in packet errors  -1.9  -2.6  -1.5  -0.6  +0.0  +0.8  +1.9  +2.1  +2.5
+   as played (no hold)         91.90  93.50  96.20  98.50 101.00 103.20 105.00 106.20 106.50 | in packet errors  -4.4  -4.8  -2.7  -1.1  +0.0  +1.2  +3.1  +3.9  +4.6
+   my borrowing, held mean z     2.357  2.390  2.395  2.399  2.398  2.396  2.388  2.374  2.327
+   my borrowing, held mean ins  -0.058 -0.096 -0.080 -0.057 -0.041 -0.040 -0.037 -0.014  0.033
+   my borrowing, held mean dep  29.362 29.534 29.590 29.597 29.634 29.653 29.686 29.869 30.052
+   my borrowing, held mean two   0.379  0.379  0.376  0.377  0.377  0.376  0.376  0.364  0.361

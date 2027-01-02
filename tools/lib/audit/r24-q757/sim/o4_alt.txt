@@ -1,0 +1,60 @@
+THE SHIFT-OUT FORMS, world built in the form's own rows (the packet's way)
+ drift SD of the judged rows, mine (carried through from the 129 rows) against the packet's way (worked out in the form's rows): D rows less shift, root mean square 0.284 against 0.246 | C foul speeds less shift 0.313 against 0.303 | D level 0.262 against 0.314 | C level 0.296 against 0.307
+ level rows: judged sampling SD D 0.045, C 0.031; years' SD D 0.320, C 0.310
+  P+ | seed 11757
+   rows past two of 100: 8.4 | k a group {'A': 6, 'B': 3, 'C': None, 'D': None, 'E': 5, 'F': 5} pass  90.7  94.4  77.4  89.6  90.6  91.1 | all six 65.1 | after 12 raises [8, 5, 20, 39, 7, 7] pass  93.6  97.9  77.4  89.6  90.8  91.4 | all six 66.8 | cap alone all 67.1
+   a made year, all six at once: 52.8 (by group  91.7  96.0  66.7  81.5  86.3  81.8)
+   3/4 slope       FAILS: by group  97.8  80.9  22.6 100.0   9.2   8.6 | any group 100.0
+   D 1.0 mph high  FAILS: by group   6.4   2.1  22.6  82.3   9.2   8.6 | any group 86.0
+   D 0.5 mph high  FAILS: by group   6.4   2.1  22.6  41.7   9.2   8.6 | any group 55.7
+  P+ | seed 22757
+   rows past two of 100: 8.3 | k a group {'A': 6, 'B': 3, 'C': None, 'D': None, 'E': 5, 'F': 5} pass  91.2  94.9  77.7  89.7  90.5  91.2 | all six 65.5 | after 12 raises [8, 5, 20, 39, 7, 7] pass  94.0  98.2  77.7  89.7  90.7  91.5 | all six 67.2 | cap alone all 67.5
+   a made year, all six at once: 52.7 (by group  91.7  95.8  66.6  81.4  86.5  81.8)
+   3/4 slope       FAILS: by group  97.8  80.7  22.3 100.0   9.3   8.5 | any group 100.0
+   D 1.0 mph high  FAILS: by group   6.0   1.8  22.3  82.7   9.3   8.5 | any group 86.2
+   D 0.5 mph high  FAILS: by group   6.0   1.8  22.3  42.1   9.3   8.5 | any group 55.8
+   real years failing with k [8, 5, 20, 39, 7, 7]: 2024: C (2, 4.1); 2025: D (3, 6.3) E (4, 4.5); 2026: none
+  none past six, shift out | seed 11757
+   rows past two of 100: 7.7 | k a group {'A': 5, 'B': 3, 'C': 7, 'D': 6, 'E': 3, 'F': 4} pass  92.3  93.6  92.6  90.6  95.3  95.8 | all six 78.1 | after 12 raises [7, 5, 9, 8, 5, 6] pass  97.2  98.9  95.7  95.6  99.4  98.1 | all six 89.9 | cap alone all 94.7
+   a made year, all six at once: 67.4 (by group  90.3  95.7  79.7  84.3  95.5  89.8)
+   3/4 slope       FAILS: by group  98.8  81.6   4.3 100.0   0.6   1.9 | any group 100.0
+   D 1.0 mph high  FAILS: by group   2.8   1.1   4.3  54.7   0.6   1.9 | any group 56.9
+   D 0.5 mph high  FAILS: by group   2.8   1.1   4.3  19.2   0.6   1.9 | any group 23.6
+  none past six, shift out | seed 22757
+   rows past two of 100: 7.6 | k a group {'A': 5, 'B': 3, 'C': 6, 'D': 6, 'E': 3, 'F': 4} pass  92.4  93.9  90.2  90.8  95.4  95.8 | all six 77.2 | after 12 raises [7, 5, 8, 8, 5, 6] pass  97.3  99.1  94.7  95.9  99.4  98.1 | all six 89.6 | cap alone all 94.6
+   a made year, all six at once: 66.7 (by group  90.3  95.8  78.5  84.2  95.4  89.5)
+   3/4 slope       FAILS: by group  98.8  81.3   5.3 100.0   0.6   1.9 | any group 100.0
+   D 1.0 mph high  FAILS: by group   2.7   0.9   5.3  55.1   0.6   1.9 | any group 57.2
+   D 0.5 mph high  FAILS: by group   2.7   0.9   5.3  19.2   0.6   1.9 | any group 24.0
+   real years failing with k [7, 5, 8, 8, 5, 6]: 2024: none; 2025: D (4, 6.2); 2026: none
+  none past eight, shift out | seed 11757
+   rows past two of 100: 7.7 | k a group {'A': 5, 'B': 3, 'C': 6, 'D': 6, 'E': 3, 'F': 4} pass  92.3  93.6  91.0  90.8  95.4  96.6 | all six 77.9 | after 10 raises [7, 5, 8, 8, 4, 5] pass  97.2  99.0  96.1  96.0  98.5  99.0 | all six 90.8 | cap alone all 98.5
+   a made year, all six at once: 73.8 (by group  90.6  96.5  85.1  86.6  93.9  93.9)
+   3/4 slope       FAILS: by group  98.8  81.3   3.9 100.0   1.5   1.0 | any group 100.0
+   D 1.0 mph high  FAILS: by group   2.8   1.0   3.9  36.8   1.5   1.0 | any group 39.4
+   D 0.5 mph high  FAILS: by group   2.8   1.0   3.9  11.4   1.5   1.0 | any group 15.7
+  none past eight, shift out | seed 22757
+   rows past two of 100: 7.6 | k a group {'A': 5, 'B': 3, 'C': 6, 'D': 6, 'E': 3, 'F': 4} pass  92.4  93.9  91.2  91.0  95.4  96.7 | all six 78.0 | after 10 raises [7, 5, 8, 8, 4, 5] pass  97.3  99.2  96.4  96.4  98.5  99.0 | all six 91.2 | cap alone all 98.5
+   a made year, all six at once: 73.7 (by group  90.5  96.6  85.2  86.7  94.0  93.7)
+   3/4 slope       FAILS: by group  98.8  81.0   3.6 100.0   1.5   1.0 | any group 100.0
+   D 1.0 mph high  FAILS: by group   2.7   0.8   3.6  37.0   1.5   1.0 | any group 39.5
+   D 0.5 mph high  FAILS: by group   2.7   0.8   3.6  11.3   1.5   1.0 | any group 15.6
+   real years failing with k [7, 5, 8, 8, 4, 5]: 2024: none; 2025: none; 2026: none
+
+UNSCORED READ: errors added together (sampling and pooled drift), rule unchanged (k past two, none past four)
+  packet's world, rows as planned: rows past two of 100 6.7 | k {'A': 4, 'B': 3, 'C': None, 'D': 10, 'E': 3, 'F': 4} | all six 71.8 | after 12 raises [6, 5, 19, 12, 5, 6]: 76.1 | cap alone by group  97.3  97.7  84.7  92.4  95.5  94.2 all 76.9
+      rows past two by family: A fair by step 4.1 | A fouls 25 up by step 5.9 | A fair by kind 4.1 | A fouls by kind 5.4 | B SD 5.1 | B middle half 5.4 | C squared up 15.7 | C foul speeds 7.9 | D 25th 5.8 | D 50th 6.9 | D 75th 7.7 | D 90th 9.8 | E hard balls a game 7.9 | E launch shares 6.3 | F d spread 14.0 | F mph an inch 4.0 | F correlation 13.5 | F mph for 10 deg 5.5
+      D 1.0 mph high FAILS any group 99.8; 3/4 slope FAILS any group 100.0
+  packet's world, shift out: rows past two of 100 6.2 | k {'A': 4, 'B': 3, 'C': None, 'D': 7, 'E': 3, 'F': 4} | all six 72.9 | after 12 raises [6, 5, 20, 9, 5, 6]: 77.8 | cap alone by group  97.3  97.7  86.8  94.2  95.5  94.2 all 78.7
+  drift untied, rows as planned: rows past two of 100 5.7 | k {'A': 4, 'B': 3, 'C': None, 'D': 5, 'E': 2, 'F': 2} | all six 58.8 | after 12 raises [6, 5, 19, 7, 4, 4]: 68.1 | cap alone by group  97.0  97.4  83.8  94.1  96.3  96.0 all 68.8
+      rows past two by family: A fair by step 4.1 | A fouls 25 up by step 5.8 | A fair by kind 4.0 | A fouls by kind 4.9 | B SD 5.0 | B middle half 5.4 | C squared up 15.9 | C foul speeds 5.8 | D 25th 5.8 | D 50th 5.7 | D 75th 5.8 | D 90th 7.0 | E hard balls a game 7.0 | E launch shares 5.9 | F d spread 9.0 | F mph an inch 4.0 | F correlation 13.2 | F mph for 10 deg 5.3
+      D 1.0 mph high FAILS any group 100.0; 3/4 slope FAILS any group 100.0
+  drift untied, shift out: rows past two of 100 5.7 | k {'A': 4, 'B': 3, 'C': None, 'D': 5, 'E': 2, 'F': 2} | all six 59.5 | after 12 raises [6, 5, 20, 7, 4, 4]: 69.0 | cap alone by group  97.0  97.4  83.9  95.2  96.3  96.0 all 69.8
+  pooled drift, untied, rows as planned: rows past two of 100 5.6 | k {'A': 4, 'B': 3, 'C': 3, 'D': 5, 'E': 2, 'F': 2} | all six 69.5 | after 12 raises [6, 5, 5, 7, 4, 4]: 84.2 | cap alone by group  97.6  97.9  96.3  96.7  99.1  97.3 all 85.7
+      rows past two by family: A fair by step 5.8 | A fouls 25 up by step 5.6 | A fair by kind 4.3 | A fouls by kind 5.3 | B SD 6.2 | B middle half 4.5 | C squared up 15.9 | C foul speeds 5.1 | D 25th 5.8 | D 50th 5.7 | D 75th 5.6 | D 90th 6.0 | E hard balls a game 6.7 | E launch shares 5.0 | F d spread 7.5 | F mph an inch 4.1 | F correlation 13.2 | F mph for 10 deg 5.3
+      D 1.0 mph high FAILS any group 100.0; 3/4 slope FAILS any group 100.0
+  pooled drift, untied, shift out: rows past two of 100 5.6 | k {'A': 4, 'B': 3, 'C': 3, 'D': 5, 'E': 2, 'F': 2} | all six 68.5 | after 12 raises [6, 5, 5, 7, 4, 4]: 84.0 | cap alone by group  97.6  97.9  95.5  97.3  99.1  97.3 all 85.6
+
+real	0m23.538s
+user	0m28.144s
+sys	0m2.992s

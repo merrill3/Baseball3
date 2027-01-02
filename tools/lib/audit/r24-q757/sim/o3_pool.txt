@@ -1,0 +1,90 @@
+FAMILY | rows | drift SD smallest, largest (row names of both) | largest/smallest | largest/pooled | chance of a largest-over-mean this big if every row truly had the pooled drift: drift untied, half common, packet's ties
+A fair by step            9 | 0.000 (A fair, -2), 1.786 (A fair, -8) | smallest is 0 (5 rows at 0); over the smallest above 0: 33.3 | 2.44 | 0.06 0.06 0.08
+A fouls 25 up by step     9 | 0.000 (A foul 25 up, +6), 0.818 (A foul 25 up, -6) | smallest is 0 (2 rows at 0); over the smallest above 0: 2.9 | 1.92 | 0.66 0.65 0.64
+A fair by kind            9 | 0.000 (A fair, fastballs +4), 0.805 (A fair, fastballs -4) | smallest is 0 (5 rows at 0); over the smallest above 0: 6.8 | 2.22 | 0.46 0.46 0.46
+A fouls by kind           9 | 0.000 (A foul 25 up, fastballs +4), 1.661 (A foul 25 up, off-speed -4) | smallest is 0 (1 rows at 0); over the smallest above 0: 3.8 | 1.97 | 0.32 0.30 0.27
+B SD                      9 | 0.000 (B turn SD, +8), 0.910 (B turn SD, -8) | smallest is 0 (1 rows at 0); over the smallest above 0: 18.0 | 2.59 | 0.03 0.04 0.05
+B middle half             9 | 0.000 (B turn middle half, -8), 0.666 (B turn middle half, -6) | smallest is 0 (5 rows at 0); over the smallest above 0: 1.3 | 1.73 | 0.95 0.94 0.94
+C squared up              1 | alone: nothing to pool, its error stays a two-year-spread number (drift 0.856, judged sampling 0.096)
+C foul speeds            16 | 0.000 (C foul speed 25 to 50, 25th), 1.093 (C foul speed under -20, 90th) | smallest is 0 (1 rows at 0); over the smallest above 0: 11.0 | 2.54 | 0.01 0.01 0.00
+D 25th                    9 | 0.000 (D speed 25th, -6), 0.329 (D speed 25th, -8) | smallest is 0 (2 rows at 0); over the smallest above 0: 2.9 | 1.86 | 0.73 0.71 0.69
+D 50th                    9 | 0.000 (D speed 50th, -4), 0.483 (D speed 50th, +2) | smallest is 0 (1 rows at 0); over the smallest above 0: 3.0 | 1.37 | 0.99 0.98 0.93
+D 75th                    9 | 0.000 (D speed 75th, +8), 0.808 (D speed 75th, -8) | smallest is 0 (1 rows at 0); over the smallest above 0: 2.4 | 1.63 | 0.72 0.66 0.53
+D 90th                    9 | 0.000 (D speed 90th, -6), 0.598 (D speed 90th, -2) | smallest is 0 (1 rows at 0); over the smallest above 0: 1.9 | 1.35 | 0.99 0.97 0.87
+E hard balls a game       4 | 0.022 (E fair 95 up a game, 50 up), 0.102 (E fair 95 up a game, 25 to 32) | 4.7 | 1.80 | 0.09 0.09 0.08
+E launch shares           9 | 0.000 (E fair launch of 100, -20 to 0), 0.207 (E fair launch of 100, under -20) | smallest is 0 (3 rows at 0); over the smallest above 0: 10.3 | 1.80 | 0.61 0.59 0.52
+F d spread                4 | 0.000 (F d in cells, 50th), 0.081 (F d in cells, 90th) | smallest is 0 (1 rows at 0); over the smallest above 0: 1.2 | 1.24 | 0.87 0.82 0.33
+F mph an inch             3 | 0.000 (F mph an inch, all), 0.002 (F mph an inch, fast 93 up) | smallest is 0 (2 rows at 0); over the smallest above 0: 1.0 | 1.73 | 0.37 0.34 0.32
+F correlation             1 | alone: nothing to pool, its error stays a two-year-spread number (drift 0.009, judged sampling 0.002)
+F mph for 10 deg          1 | alone: nothing to pool, its error stays a two-year-spread number (drift 0.009, judged sampling 0.007)
+
+years' SD itself, largest over smallest, by family: A fair by step 11.4 | A fouls 25 up by step 6.1 | A fair by kind 7.5 | A fouls by kind 3.8 | B SD 5.4 | B middle half 13.0 | C foul speeds 19.2 | D 25th 4.3 | D 50th 6.5 | D 75th 3.6 | D 90th 4.3 | E hard balls a game 4.1 | E launch shares 7.0 | F d spread 13.6 | F mph an inch 3.3
+drift over judged sampling SD (how much of the error the drift is), median by family: A fair by step 0.0 | A fouls 25 up by step 1.5 | A fair by kind 0.0 | A fouls by kind 1.9 | B SD 1.3 | B middle half 0.0 | C squared up 9.0 | C foul speeds 3.6 | D 25th 1.4 | D 50th 2.0 | D 75th 2.9 | D 90th 4.8 | E hard balls a game 2.1 | E launch shares 1.3 | F d spread 7.6 | F mph an inch 0.0 | F correlation 4.9 | F mph for 10 deg 1.3
+
+A RIGHT MODEL UNDER P: rows past two of 100 (two-sided normal would give 4.6) and past four of 100 (normal .006), by family
+  packet's world (each row its own drift, one mix) | all rows 8.7
+    past two: A fair by step 5.8 | A fouls 25 up by step 6.9 | A fair by kind 5.5 | A fouls by kind 9.1 | B SD 5.7 | B middle half 5.1 | C squared up 19.2 | C foul speeds 10.8 | D 25th 6.8 | D 50th 9.7 | D 75th 10.8 | D 90th 11.5 | E hard balls a game 11.2 | E launch shares 9.9 | F d spread 16.7 | F mph an inch 5.4 | F correlation 17.9 | F mph for 10 deg 8.3
+    past four: A fair by step 0.21 | A fouls 25 up by step 0.14 | A fair by kind 0.03 | A fouls by kind 0.29 | B SD 0.13 | B middle half 0.05 | C squared up 5.17 | C foul speeds 2.27 | D 25th 0.12 | D 50th 0.51 | D 75th 0.72 | D 90th 1.08 | E hard balls a game 1.45 | E launch shares 0.52 | F d spread 4.19 | F mph an inch 0.02 | F correlation 2.92 | F mph for 10 deg 0.12
+    P's error over the true error (root mean square; 1 = sized right), by family: A fair by step 1.48 | A fouls 25 up by step 0.99 | A fair by kind 1.02 | A fouls by kind 1.04 | B SD 1.19 | B middle half 1.06 | C squared up 0.93 | C foul speeds 1.74 | D 25th 1.01 | D 50th 1.08 | D 75th 0.95 | D 90th 0.93 | E hard balls a game 1.32 | E launch shares 0.96 | F d spread 3.60 | F mph an inch 1.01 | F correlation 0.91 | F mph for 10 deg 0.92
+  each row its own drift, untied | all rows 7.8
+    past two: A fair by step 5.8 | A fouls 25 up by step 6.9 | A fair by kind 5.5 | A fouls by kind 9.0 | B SD 5.7 | B middle half 5.1 | C squared up 19.0 | C foul speeds 7.6 | D 25th 6.7 | D 50th 8.8 | D 75th 8.8 | D 90th 8.8 | E hard balls a game 10.7 | E launch shares 10.0 | F d spread 11.7 | F mph an inch 5.5 | F correlation 18.0 | F mph for 10 deg 7.7
+    past four: A fair by step 0.23 | A fouls 25 up by step 0.13 | A fair by kind 0.03 | A fouls by kind 0.31 | B SD 0.12 | B middle half 0.06 | C squared up 5.05 | C foul speeds 1.45 | D 25th 0.11 | D 50th 0.32 | D 75th 0.26 | D 90th 0.28 | E hard balls a game 1.36 | E launch shares 0.50 | F d spread 1.21 | F mph an inch 0.02 | F correlation 3.05 | F mph for 10 deg 0.08
+    P's error over the true error (root mean square; 1 = sized right), by family: A fair by step 1.48 | A fouls 25 up by step 0.99 | A fair by kind 1.02 | A fouls by kind 1.03 | B SD 1.19 | B middle half 1.06 | C squared up 0.94 | C foul speeds 1.73 | D 25th 1.01 | D 50th 1.07 | D 75th 0.94 | D 90th 0.92 | E hard balls a game 1.31 | E launch shares 0.95 | F d spread 3.59 | F mph an inch 1.01 | F correlation 0.91 | F mph for 10 deg 0.92
+  pooled drift in every row, untied (pooling exactly true) | all rows 8.2
+    past two: A fair by step 8.4 | A fouls 25 up by step 6.8 | A fair by kind 5.8 | A fouls by kind 10.3 | B SD 7.8 | B middle half 4.7 | C squared up 19.0 | C foul speeds 7.8 | D 25th 6.8 | D 50th 9.1 | D 75th 9.2 | D 90th 8.4 | E hard balls a game 11.2 | E launch shares 10.5 | F d spread 9.9 | F mph an inch 5.7 | F correlation 18.0 | F mph for 10 deg 7.7
+    past four: A fair by step 0.15 | A fouls 25 up by step 0.09 | A fair by kind 0.01 | A fouls by kind 0.21 | B SD 0.13 | B middle half 0.02 | C squared up 5.05 | C foul speeds 0.09 | D 25th 0.06 | D 50th 0.18 | D 75th 0.21 | D 90th 0.17 | E hard balls a game 0.55 | E launch shares 0.17 | F d spread 0.53 | F mph an inch 0.01 | F correlation 3.05 | F mph for 10 deg 0.08
+    P's error over the true error (root mean square; 1 = sized right), by family: A fair by step 0.91 | A fouls 25 up by step 0.96 | A fair by kind 0.96 | A fouls by kind 0.85 | B SD 0.94 | B middle half 1.09 | C squared up 0.94 | C foul speeds 0.91 | D 25th 0.97 | D 50th 0.89 | D 75th 0.89 | D 90th 0.92 | E hard balls a game 0.88 | E launch shares 0.83 | F d spread 0.92 | F mph an inch 0.97 | F correlation 0.91 | F mph for 10 deg 0.92
+  pooled drift in every row, packet's ties | all rows 9.8
+    past two: A fair by step 9.1 | A fouls 25 up by step 6.9 | A fair by kind 5.8 | A fouls by kind 11.1 | B SD 8.4 | B middle half 4.6 | C squared up 19.2 | C foul speeds 13.3 | D 25th 6.9 | D 50th 10.3 | D 75th 11.6 | D 90th 11.0 | E hard balls a game 14.8 | E launch shares 10.3 | F d spread 17.4 | F mph an inch 5.6 | F correlation 17.9 | F mph for 10 deg 8.3
+    past four: A fair by step 0.27 | A fouls 25 up by step 0.08 | A fair by kind 0.02 | A fouls by kind 0.37 | B SD 0.23 | B middle half 0.02 | C squared up 5.17 | C foul speeds 1.41 | D 25th 0.08 | D 50th 0.38 | D 75th 0.71 | D 90th 0.74 | E hard balls a game 1.41 | E launch shares 0.18 | F d spread 3.69 | F mph an inch 0.01 | F correlation 2.92 | F mph for 10 deg 0.12
+    P's error over the true error (root mean square; 1 = sized right), by family: A fair by step 0.92 | A fouls 25 up by step 0.97 | A fair by kind 0.97 | A fouls by kind 0.87 | B SD 0.95 | B middle half 1.09 | C squared up 0.93 | C foul speeds 0.91 | D 25th 0.97 | D 50th 0.90 | D 75th 0.90 | D 90th 0.92 | E hard balls a game 0.89 | E launch shares 0.85 | F d spread 0.93 | F mph an inch 0.98 | F correlation 0.91 | F mph for 10 deg 0.92
+
+rows a right model has past two over 12 of 100 under P, packet's world (row: past two, past four of 100; its own drift over its family's pooled drift; drift over judged sampling):
+   C foul speed under -20, 90th              48.9 18.36 | 2.54 | 8.6
+   C foul speed under -20, 75th              39.3 11.50 | 2.00 | 8.0
+   E fair 95 up a game, 25 to 32             30.7  5.55 | 1.80 | 4.6
+   F d in cells, 90th                        24.5  6.43 | 1.24 | 8.6
+   E fair launch of 100, under -20           23.2  1.83 | 1.80 | 3.1
+   A foul 25 up, off-speed -4                21.6  1.26 | 1.97 | 2.8
+   F d in cells, 10th                        21.6  4.68 | 1.15 | 6.5
+   D speed 90th, -2                          20.8  3.17 | 1.35 | 6.9
+   E fair launch of 100, 50 up               20.8  1.41 | 1.64 | 2.8
+   A fair, -8                                20.7  1.02 | 2.44 | 2.6
+   F d in cells, SD                          20.4  5.66 | 1.07 | 9.6
+   D speed 50th, +2                          20.4  2.41 | 1.37 | 4.7
+   C squared up of 100 fouls, all            19.2  5.17 | 1.00 | 9.0
+   E fair launch of 100, 40 to 50            18.7  1.37 | 1.39 | 3.3
+   A fair, -6                                18.5  0.89 | 1.71 | 2.4
+   F d and direction, correlation            17.9  2.92 | 1.00 | 4.9
+   D speed 75th, -8                          16.9  0.55 | 1.63 | 2.2
+   D speed 90th, -4                          16.7  1.58 | 1.21 | 4.1
+   D speed 50th, +4                          16.3  1.19 | 1.23 | 3.2
+   B turn SD, -8                             15.8  0.44 | 2.59 | 2.1
+   A foul 25 up, breaking -4                 15.4  0.53 | 1.24 | 2.4
+   D speed 75th, -2                          14.5  1.45 | 1.07 | 5.2
+   D speed 75th, +4                          14.1  1.45 | 1.08 | 5.5
+   A foul 25 up, -6                          13.9  0.34 | 1.92 | 1.8
+   D speed 90th, +0                          13.9  1.57 | 1.10 | 7.2
+   C foul speed 25 to 50, 75th               13.9  1.73 | 0.93 | 5.3
+   D speed 90th, +6                          13.0  1.11 | 1.06 | 4.8
+   D speed 50th, +6                          13.0  0.23 | 1.24 | 2.0
+   D speed 75th, +2                          12.8  1.45 | 1.04 | 7.2
+   C foul speed under -20, 50th              12.8  1.28 | 0.92 | 4.3
+   A foul 25 up, off-speed +4                12.8  0.33 | 1.10 | 2.0
+   A fair, fastballs -4                      12.7  0.20 | 2.22 | 1.7
+   C foul speed -20 to 25, 75th              12.1  0.87 | 0.90 | 3.4
+rows whose own drift is over 1.5 of the pooled: 15 of 129; their share of all rows past four in a right model under P: 43 of 100
+the rows standing alone (families of one): their share of all rows past four: 8 of 100
+   group A: chance of any row past four 4.9 of 100; of that, from rows alone 0.0, from rows with drift over 1.5 of pooled 3.2
+   group B: chance of any row past four 1.4 of 100; of that, from rows alone 0.0, from rows with drift over 1.5 of pooled 0.5
+   group C: chance of any row past four 23.1 of 100; of that, from rows alone 5.2, from rows with drift over 1.5 of pooled 19.0
+   group D: chance of any row past four 8.8 of 100; of that, from rows alone 0.0, from rows with drift over 1.5 of pooled 0.7
+   group E: chance of any row past four 8.9 of 100; of that, from rows alone 0.0, from rows with drift over 1.5 of pooled 8.1
+   group F: chance of any row past four 8.5 of 100; of that, from rows alone 3.0, from rows with drift over 1.5 of pooled 0.1
+real year 2024 against the other two under P, rows past two: A foul 25 up, off-speed -4 -2.2; B turn SD, -8 -2.6; C foul speed under -20, 75th -3.7; C foul speed under -20, 90th -4.4; E fair launch of 100, under -20 +2.1; F d and direction, correlation -2.9
+real year 2025 against the other two under P, rows past two: C foul speed under -20, 75th +2.3; C foul speed under -20, 90th +3.2; D speed 50th, +2 +2.5; D speed 50th, +4 +2.2; D speed 50th, +6 +2.1; D speed 90th, -2 +2.4; D speed 90th, +0 +2.1; E fair 95 up a game, 25 to 32 +4.5; E fair 95 up a game, 32 to 40 +2.2; E fair 95 up a game, 40 to 50 +2.5; E fair 95 up a game, 50 up +2.1
+real year 2026 against the other two under P, rows past two: A fair, -8 -2.5; D speed 75th, -8 -2.1; E fair launch of 100, under -20 -2.2; E fair launch of 100, 50 up +2.4; F d in cells, 10th +2.1; F d in cells, 90th -2.3
+
+real	0m6.981s
+user	0m7.976s
+sys	0m1.405s
