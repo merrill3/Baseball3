@@ -45818,3 +45818,118 @@ The slowest pitches stand out: ours miss 6.0 (.5) too many, and ours miss LESS t
   4. **No bat build before all of that.** The fielding builds go on in their order.
 - **What cancels, added:** the `push`'s misses against the fouls they are taken from; our bat speed's wider spread against every "per mph" row; MLB's trade part depth, part not, against our flat arc and flat glance.
 - **Told and got (mine, first version):** "one tie does three things": 0 of 3.
+
+### 755. Step 7b2g12: the slow swing's ball, ours beside MLB's. **(1) Our bat-speed spread is wider: 12 to 15 of 100 on touched balls with the tracker's noise added (7 to 10 on all swings); most on fastballs met 21 to 33 inches out, least on breaking balls. (2) MLB's slow swing makes high fouls, 25 degrees up: 31.6 of 100 touched at -4 mph, 19.6 at +4; ours 27.7 and 29.1. It does so wherever the bat points, and MLB's turn scatters 19 of 100 less at +4 than at -4; ours 3. (3) 529's and 752's miss prices agree under the same holds: fastballs +2.71 and +2.80. Holding the bat's direction makes the whole gap** (measuring only, NO VERDICT; Jan 2, 2027; `claude/r24-07b2g12`; nothing in `js/` or `tools/tests`; seasons 631 to 634, already spent; `tools/lib/audit/r24-07b2g12/`, `plan.md` pushed before any count)
+**The three answers**
+1. **Is our spread wider, and where?** Yes, by 11.7 (tracker 1.0 mph) to 14.6 (1.5) of 100 on touched balls: fastballs 17 to 20, off-speed 10 to 12, breaking 4 to 7.
+2. **What ball does MLB's slow swing make that ours doesn't?** A foul launched 25 degrees up, half of the extra ones past 50. From slow (-8 to -4) to fast (+4 to +8) MLB loses 11.8 of 100 touched there; ours gains 1.8. Every other foul together doesn't move in MLB (.1).
+3. **Do 529 and 752 agree under the same holds?** Yes, within .1 on fastballs and .04 on slow pitches. They differ in one hold, the bat's direction.
+
+**Proof.** Every row came back: MLB missed, foul, fair 25.4, 38.1, 36.5; ours 25.0, 38.3, 36.8; checksums `7aa3cff8` and `98465d0a` with the recorder on; 749's part 0 to the digit; 752a's nine same-pitch slopes on each side to the hundredth out of a new reader; the 754 reader's cell 3.01, 1.70, 1.69 and .44, -.14, -.14 (he had -.15).
+*d* is the swing's bat speed less the hitter's own mean over all tracked swings. Errors in brackets; "gap" is the largest gap of one MLB year from another.
+
+**1. The spread of d** (inside pitch kind x 3-inch depth x strikes, one mix for both sides; misses have no depth, so all swings are inside kind x speed class x 3-inch place)
+
+| Touched balls | SD | 10th | 25th | 50th | 75th | 90th |
+|---|---|---|---|---|---|---|
+| MLB | 4.18 | -5.16 | -2.31 | .30 | 2.65 | 4.76 |
+| Ours as recorded | 4.57 | -5.97 | -2.49 | .47 | 3.03 | 5.31 |
+| Ours, tracker 1.0 / 1.5 | 4.67 / 4.80 | -6.09 / -6.24 | -2.60 / -2.73 | .45 / .42 | 3.12 / 3.22 | 5.48 / 5.68 |
+| **All swings:** MLB | 4.49 | -5.54 | -2.39 | .41 | 2.84 | 5.02 |
+| Ours as recorded | 4.70 | -6.17 | -2.54 | .52 | 3.14 | 5.42 |
+| Ours, tracker 1.0 / 1.5 | 4.80 / 4.92 | -6.29 / -6.43 | -2.65 / -2.77 | .50 / .47 | 3.21 / 3.31 | 5.58 / 5.78 |
+
+- **MLB by season:** touched 4.26, 4.16, 4.12 (gap .14); all swings 4.52, 4.48, 4.47. Ours by seed within .02. Our excess (.49 to .62) is four times MLB's gap.
+- **MLB's swings with no bat speed** (3.1 of 100 missed, 3.2 foul, 5.1 fair): left out 4.18, filled from like swings 4.18 (all swings 4.49, 4.51). The fill assumes they are like the read ones.
+- **The one choice that turns the SD:** with no 50 mph floor MLB's SD is 5.01 (all swings 6.50) for ours 4.73 (4.87): MLB has very slow, part swings and ours has nearly none (under 50 mph: 7.5 of 100 of its misses, .5 of ours). The middle doesn't turn: 90th less 10th 10.3 for ours 11.4.
+- Own mean by season, as ours is: MLB 4.15.
+- **By kind, touched,** MLB, then ours +1.0 and +1.5: fastballs 3.91, 4.55, 4.68; breaking 4.63, 4.82, 4.94; off-speed 4.46, 4.90, 5.02. **Strikes:** under two 4.01, 4.48, 4.62; two 4.45, 4.96, 5.08.
+- **By depth** (ours wider by, of 100, at +1.0 / +1.5): under 12 inches 2 / 3; 12 to 18, 8 to 9 / 10 to 12; 18 to 21, 12 / 15; **21 to 33, 15 to 16 / 18 to 19**; 33 to 36, 12 / 15; 36 to 42, 7 to 9 / 9 to 12; 42 to 48, 4 to 6 / 7 to 8; past 48, 10 / 12.
+- All swings by kind: fastballs 10 / 13, breaking 2 / 4, off-speed 6 / 8. By height, above 3.25 ft only 1 / 3.
+
+**2. What kind of ball** (touched, |d| to 9; MLB 644,860, ours 873,620; the one mix is MLB's touched balls by depth, kind and strikes; 97 to 100 of 100 of it covered at every step)
+
+| Of 100 touched, at d | -8 | -6 | -4 | -2 | 0 | +2 | +4 | +6 | +8 | gap |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Fair, MLB | 46.0 | 43.6 | 43.5 | 44.7 | 48.0 | 51.3 | 54.3 | 56.3 | 57.8 | .1 to 2.3 |
+| ours | 48.6 | 48.3 | 48.7 | 48.3 | 48.3 | 48.5 | 48.3 | 48.0 | 49.6 | |
+| Foul under -20, MLB | 9.6 | 9.8 | 10.3 | 9.8 | 8.6 | 7.3 | 6.6 | 6.4 | 6.8 | .2 to 1.2 |
+| ours | 11.6 | 11.2 | 11.0 | 10.4 | 10.1 | 9.7 | 9.5 | 9.1 | 8.8 | |
+| Foul -20 to 25, MLB | 9.3 | 9.8 | 9.3 | 9.7 | 10.6 | 11.7 | 12.2 | 11.6 | 10.4 | 0 to 2.1 |
+| ours | 13.0 | 12.9 | 12.7 | 13.1 | 13.3 | 13.2 | 13.0 | 13.3 | 13.1 | |
+| Foul 25 to 50, MLB | 14.3 | 15.0 | 14.7 | 14.4 | 13.7 | 12.0 | 10.3 | 9.4 | 9.4 | .2 to 1.1 |
+| ours | 16.0 | 16.1 | 16.5 | 16.9 | 17.1 | 17.2 | 17.5 | 17.4 | 17.3 | |
+| Foul 50 up, MLB | 16.2 | 17.1 | 16.9 | 15.3 | 12.7 | 10.4 | 9.3 | 9.3 | 11.0 | .1 to 1.6 |
+| ours | 10.8 | 11.5 | 11.2 | 11.4 | 11.3 | 11.4 | 11.6 | 12.3 | 11.2 | |
+| Foul, no reading, MLB | 4.6 | 4.7 | 5.4 | 6.0 | 6.4 | 7.3 | 7.3 | 7.1 | 4.5 | .4 to 1.5 |
+
+- **The unread fouls rise with bat speed;** left out, MLB's fair share turns more (46.0 at -4 to 58.6 at +4).
+- **Ours by the engine's kind is flat:** -8, 0, +8: glanced 33.2, 34.0, 33.9; by the lines 14.5, 14.3, 13.6; backward 2.9, 2.7, 2.3; beaten down .8, .7, .5.
+- **By kind, fair from -4 to +4:** fastballs MLB 41.2 to 52.2 (ours 47.9, 47.4); breaking 46.4 to 56.9 (49.6, 49.6); off-speed 48.0 to 58.9 (50.2, 50.2). Fouls 25 up: fastballs 39.4 to 24.3 (35.2, 36.4); breaking 20.6 to 13.1 (17.6, 19.6); off-speed 18.4 to 11.1 (14.4, 15.5).
+
+**By where the bat points** (five bands, edges 20 and 7 degrees; from -4 to +4, MLB then ours)
+
+| Bat | Fair | Foul 25 to 50 | Foul 50 up | Foul under 25 | The turn's SD |
+|---|---|---|---|---|---|
+| Other way, past 20 | 27.1 to 31.9; 32.5 to 30.0 | 37.7 to 27.9; 28.3 to 28.4 | 5.5 to 4.4; 17.0 to 19.3 | 24.0 to 23.8; 22.2 to 22.3 | 26.6 to 25.8; 32.3 to 32.3 |
+| 7 to 20 other way | 43.3 to 52.7; 51.3 to 49.5 | 24.0 to 17.1; 21.0 to 22.1 | 20.3 to 11.1; 14.6 to 15.2 | 8.9 to 11.4; 13.2 to 13.3 | 32.4 to 27.2; 32.8 to 32.0 |
+| Within 7 | 51.9 to 65.4; 58.6 to 58.9 | 8.4 to 6.2; 14.2 to 15.2 | 21.8 to 11.3; 10.8 to 11.1 | 13.9 to 11.3; 16.3 to 14.9 | 39.5 to 31.2; 33.5 to 32.4 |
+| 7 to 20 to pull | 44.3 to 56.2; 50.1 to 50.3 | 6.1 to 4.2; 11.4 to 12.6 | 13.3 to 6.5; 7.9 to 7.9 | 29.2 to 26.0; 30.6 to 29.2 | 42.5 to 34.1; 35.0 to 33.5 |
+| Past 20 to pull | 23.6 to 23.5; 18.6 to 19.0 | 10.3 to 11.5; 13.4 to 15.7 | 10.3 to 6.9; 4.7 to 5.0 | 44.6 to 48.9; 63.3 to 60.3 | 41.9 to 35.0; 36.8 to 36.0 |
+
+- On each side's own fifths of direction the picture is the same (MLB's fair share rises 5.6 to 15.4 points from -4 to +4; ours -2.6 to +1.4).
+- **Where MLB's extra high fouls lie** (slow less fast, points of 100 touched, other way to pull): +3.4, +4.7, +2.1, +1.2, +.4; ours +.2, -.7, -.8, -.3, -.1. So 69 of 100 lie in the two other-way bands. *After rows were seen:* part of that is that MLB's slow bat points the other way more often at the same depth (37.2 of 100 balls slow, 26.7 fast; ours 32.7, 32.9). With the bands held at one share it is +.4, +3.9, +4.4, +1.8, +.1: 41 of 100 (40, 39, 44 by year).
+- **Launch, fair balls** (10th, 25th, 50th, 75th, 90th at -4, 0, +4): MLB -25 -6 14 33 53; -21 -4 14 31 50; -19 -3 14 31 49. Ours -23 -5 14 34 52; -22 -4 14 34 52; -20 -3 15 34 52. The middle doesn't move with bat speed on either side at a held depth, so 754's "median 6 to 20" was one cell with its depth free. MLB gap 1 degree or so.
+- **All balls with a reading:** MLB -33 -5 24 48 64; -29 -3 21 43 60; -25 -3 18 39 58. Ours -32 -8 20 42 58; -30 -6 21 42 57; -29 -5 22 42 58. MLB's whole upper half comes down with bat speed; ours stays.
+- **The turn** (launch less the bat's climb; all read balls):
+
+| At d | -8 | -6 | -4 | -2 | 0 | +2 | +4 | +6 | +8 |
+|---|---|---|---|---|---|---|---|---|---|
+| SD, MLB | 40.0 | 39.7 | 39.2 | 37.4 | 35.1 | 32.9 | 31.9 | 31.9 | 33.3 |
+| ours | 36.3 | 35.9 | 35.6 | 35.3 | 34.9 | 34.7 | 34.4 | 34.3 | 33.7 |
+| Mean, MLB | 11.4 | 11.8 | 11.4 | 11.0 | 10.0 | 9.1 | 8.3 | 8.0 | 8.1 |
+| ours | 7.4 | 7.7 | 7.8 | 8.0 | 8.0 | 8.0 | 8.3 | 8.7 | 8.1 |
+| 10th, 50th, 90th, MLB | -49 18 58 | -49 19 58 | -49 18 57 | -46 16 55 | -43 14 53 | -39 12 51 | -37 10 50 | -37 9 50 | -39 9 52 |
+| ours | -44 12 51 | -43 12 51 | -42 12 51 | -42 12 50 | -41 12 50 | -41 12 50 | -40 13 50 | -39 13 50 | -39 12 49 |
+
+  - **The SD at +4 is .814 of the SD at -4 in MLB (.818, .818, .810 by year), .968 in ours.** In MLB it falls in four of five direction bands (.79 to .84) and hardly past 20 the other way (.97).
+  - *After rows were seen:* the same on each pitch kind (.83, .82, .83), on fair balls alone (.84) and fouls alone (.87). The unread fouls don't make it: counted as beaten-down balls .85, as any read foul .83. Launch alone .85, the bat's climb alone .89. Turns past 30 degrees either way fall from 53.0 to 37.2 of 100 in MLB; 46.1 to 44.4 in ours.
+- **The fair share's slope, points a mph** (within 6)
+
+| | Raw | Same depth | Same depth and direction | MLB gap | Ours: raw, depth, direction |
+|---|---|---|---|---|---|
+| All | 1.90 (.04) | 1.43 (.03) | 1.40 (.03) | .03 to .06 | .45, -.02, -.03 |
+| Fastballs | 2.40 | 1.55 | 1.51 | .05 to .07 | .61, -.04, -.05 |
+| Breaking | 1.08 | 1.21 | 1.19 | .10 to .15 | .21, .02, .02 |
+| Off-speed | 1.16 | 1.42 | 1.42 | .26 to .45 | .12, -.02, -.04 |
+
+  At the same pitch and depth MLB 1.31, ours .00. Depth takes a third of it on fastballs and none on slow pitches; direction takes nothing more.
+
+**3. The miss price** (points of misses of 100 swings a mph; MLB by year within .05 to .31, ours by seed within .15)
+
+| | 752's holds | 752's + direction | 529's holds | 529's less direction |
+|---|---|---|---|---|
+| Fastballs: MLB | +1.27 (.04) | +2.80 (.05) | +2.71 (.04) | +1.07 (.06) |
+| ours | +1.95 (.02) | +2.76 (.02) | +2.73 (.02) | +1.92 (.01) |
+| Slow pitches: MLB | +.52 (.07) | +1.21 (.06) | +1.17 (.05) | +.48 (.05) |
+| ours | -.12 (.02) | +.30 (.02) | +.26 (.03) | -.14 (.02) |
+| Breaking, off-speed: MLB | +.30, +1.01 | +1.02, +1.58 | +.98, +1.55 | +.27, +.90 |
+| ours | -.15, -.09 | +.29, +.32 | +.27, +.25 | -.14, -.13 |
+
+- **One line:** 529's +2.6 (here +2.71) and 752's +1.27 are not the same question: 529 holds where the bat points, 752 doesn't. Give both the direction and they agree; take it from both and they agree. The places, the range of d and the way the own mean is taken move it by .1 or less each.
+- **With direction held our fastball price equals MLB's on the whole; without it ours is half as steep again.** By band the whole hides misses both ways:
+
+| Fastballs, 529's holds, the bat | Past 30 to pull | 20 to 30 | 10 to 20 | 0 to 10 to pull | 0 to 10 other way | 10 to 20 | 20 to 30 | Past 30 |
+|---|---|---|---|---|---|---|---|---|
+| MLB | 1.64 (.28) | 1.62 | 1.30 | 1.51 | 2.26 | 3.32 | 4.46 | 3.77 (.25) |
+| ours | 3.81 | 2.25 | .68 | .53 | 1.59 | 3.65 | 5.73 | 6.60 |
+
+- **Fastballs by height, low to high:** 529's holds MLB 1.55, 1.93, 3.63, ours 2.02, 2.34, 3.20; 752's holds 1.45, 1.19, 1.29 and 1.57, 1.78, 2.17. **By speed, under 93, 93 to 96, 96 up:** 529's MLB 2.20, 2.85, 3.27, ours 2.26, 2.87, 3.30; 752's .89, 1.40, 1.63 and 1.75, 2.00, 2.18.
+- **Slow pitches** are short in ours in every band between 30 and 30 (MLB .72 to 2.28, ours -.05 to .67). Under 752's holds, by speed class: MLB -.57, +.21, +1.25; ours -.44, -.15, +.01.
+
+**What cancels.** Our flat fouls of every kind and our flat turn: no row moves, so the pooled shares look right at the mean (fair 48.3 for 48.0) and are off both ways at the ends (+5.2 at -4, -6.0 at +4). Our fastball price too flat in the middle bands against too steep at both ends, making +2.73 for +2.71. Our wider spread of d against every row a mph: a step is the same mph on both sides, and we have more swings out at the ends.
+
+**Told and got.** *Architect's:* 1 (10 to 25 of 100 wider): **right** (12 to 15). 2: "mostly 25 up, the bat pointing the other way" **right as the balls lie** (69 of 100), **not with the direction held** (41); "the turn's SD flat within 10" **wrong** (19 of 100 less at +4), and short of the quarter told as what brings the "poorer swing" form back. 3 (within .3 under the same holds): **right** (.1, .04). *Mine:* 1, wider by 12 to 22 **right at the low edge**, "most on slow pitches" **wrong** (fastballs); 2, less on all swings **right**; 3, the other-way band under half **wrong** (69; 41 held); 4, the SD flat **wrong**, the mean falls in MLB and not in ours **right** (-3.1; ours +.5); 5, direction lifts 752's price over 2.0 **right** (2.80).
+**For a ruling.** The turn's narrowing (19 of 100) falls between the two lines told: past "flat", short of "a quarter".
+**Chosen after rows were seen:** `after.py` (the turn's parts and its unread fouls; the extra fouls with the band held). MLB's own mean by season was added after the plan, before any MLB row.
+**Not verified.** Our missed swings have no recorded direction: it is made by the engine's own line plus a draw with that line's spread (on touched balls the line leaves exactly its own 3.1 degrees), so every "ours with direction" price on misses rests on it. What Savant's direction means on a swing that missed isn't tested. The tracker's error is taken as 1.0 to 1.5 mph, the same for every swing; a larger error on slow swings would widen MLB's own turn there and isn't ruled out. The ends of the outer bands rest on few balls (81 of 100 of the mix covered at +8, MLB; 70 ours).
