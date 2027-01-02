@@ -1,0 +1,4 @@
+bip rows 373726 kept 373726 {'hit_into_play': 373726}
+foul rows 385204 kept 385204 {'foul': 385204}
+miss rows 256634 kept 256634 {'swinging_strike': 222625, 'foul_tip': 22169, 'swinging_strike_blocked': 11840}
+in two lists: 0
