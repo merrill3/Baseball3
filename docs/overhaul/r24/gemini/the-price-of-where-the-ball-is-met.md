@@ -126,5 +126,17 @@ QUESTIONS
 Please write your whole answer in plain text: no LaTeX, no markdown tables or special symbols; spell formulas out in ordinary characters.
 ```
 
-## Short form of the answer
-*(Not yet answered.)*
+## Short form of the answer (pasted Jan 2, 2027, 06:33 UTC; whole text in `answers/2027-01-02-0633-1.md`)
+- **Pushbacks:** half the fault is our own tip's loss reaching back into bands 4 and 5 (its width and the 5.9-inch scatter) where MLB shows none; the cap on a fast swing has no physics; our loss toward the hands is about five times too small; the collision is two-dimensional and the glance coin flip makes our hard air fouls.
+- **Q1:** deep contact loses because it lands toward the hands: the bat is 2.2 to 2.6 mph slower for each inch there, and wood bends; second, the bat's horizontal angle and lag. The hands pushing through contact is ruled out by published work (the collision is over in a millisecond).
+- **Q2:** nobody has published the arc in mph an inch; our own table says the bat is still speeding up to 36 to 42 inches; fooled swings flatten MLB's slope, they don't make it.
+- **Q3:** no measured table of loss by inch on wood at game speed exists (bats break); its own estimates: 7 to 10 of 100 at 2 inches toward the hands, 17 to 22 at 4, 26 to 33 at 6; toward the tip 0 to 3 at 2, 6 to 13 at 4, then a cliff. Band 6's fall: tip, fair balls that are left, and lunging, in about equal parts.
+- **Q4:** a ball met far enough off center to go back can't leave at 95; hard air fouls are made by direction and sidespin; untracked fouls are soft ones.
+- **Q5:** three tests on public columns, and one change to try first (a place along the bat on a real 34-inch bat, with the bat's own speed by inch).
+
+## The test (Jan 2, 2027; `state.md` 737c; `tools/lib/audit/r24-q35/`; four testers and two checkers told to refute them)
+- **Holds:** the inside-pitch loss (-13.4 and -15.5 points; outside about 0 on all touched balls); the arc (+.315 mph an inch on middle fastballs, still rising past 44 inches; not made by fooled swings); hard air fouls by direction (0 to 1 of 100 in the middle directions; 94 past 30 degrees to pull); the tip reaching back in our model (4.8 and 6.9 of 100 in bands 4 and 5, by arithmetic).
+- **Half right:** the cap (MLB pays in full to +4 over usual, then .15 a mph; the answer said in full throughout, ours bends at 2.1).
+- **Fails:** "five times too small toward the hands" (1.5 to 2.2 times); "band 6 is the fair balls left" (band 6 doesn't move with fouls in; the selection sits in band 4); "flat across the turn"; narrowing the tip's curve as the cure (the scatter does the reaching).
+- **Found beside it:** fair-only rows mislead by pitch side; the best sideways distance falls as the ball is met farther out, and band 4 is nobody's best depth, so our old judging row measured the wrong thing.
+

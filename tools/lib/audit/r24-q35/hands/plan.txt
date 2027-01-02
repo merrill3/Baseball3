@@ -1,0 +1,29 @@
+plan.txt -- hands helper (answer 35, Question 1 / TEST 1). Written BEFORE any count. 2027-01-02.
+
+ROWS: /root/w/bip/bip-*.csv, deduped on game_pk+at_bat_number; bunts out (flag made in memory from the play text as 737 did;
+text never kept); Colorado home out; hc_x/hc_y present; bat_speed, attack_angle, attack_direction, intercept_y, launch
+speed/angle, release_speed, plate_x present (737's touched() filter, fair balls only). Year from game_date. Bands: fixed cuts
+17.8 24.0 28.4 32.9 39.6 (I check they are the 10/30/50/70/90 pct of fair low balls). ins = plate_x flipped, + = toward batter.
+"Held" = 737's held(): cells round(bs/3) x round(mph/4) [x round(u/5)], band dummies, cell fixed effects, least squares,
+band 4 = 0. Errors: batter-clustered sandwich on the same regression (checked once against a batter bootstrap).
+
+P0 selection: share of fair balls with no bat tracking, by pitch side and by exit-speed class (tracked or not).
+P1 Table 4 rebuilt: low/speeds held; low/speeds+turn held; 10-25/three held. Pass = each cell within ~1 pt of the question's.
+   Errors given; by year; by side.
+P2 pitch side. MAIN split = terciles of ins among all fair tracked balls (equal counts). SECOND = ins > +.5 ft, < -.5 ft.
+   Measure = pooled bands 2+3 dummy less band 4, speeds+turn held, low and 10-25; also the 6-band profile raw and held.
+   Claim 1 (toward the hands) SUPPORTED if inside is -8 or lower AND outside is between -1 and +2 (within 2 errors), i.e.
+   inside less outside about -7 or lower. REFUTED if inside less outside is within +/-3 (error allowing) or inside > -5.
+   Architect line 1 (inside loses 3+ more than outside): yes if inside less outside <= -3.
+   intercept_x: first its relation to ins by stand (slope in/ft, mean by stand) to read its sign. Then terciles of it.
+P3 inside bands 2 and 3 (and, for contrast, every band): slope of mean speed lost per 3 in of intercept_x nearer the body.
+   Raw; speeds+turn cells held; + depth linear; within batter; and with ins as instrument (noise in intercept_x flattens OLS).
+   Predicted +.04 to +.08. SUPPORTED if held slope >= +.03; REFUTED if < +.015 with error excluding .04.
+P4 rival (oblique/bat lag): (a) bands 2+3 less 4 on outside tercile and with round(ix/3) cells also held: predicted -2 to -4
+   remaining. (b) within cells, add attack_direction^2 (and ad): does the band 2+3 effect shrink, is the ad^2 term negative on
+   hard share. Rival FAILS if holding ix brings bands 2+3 within +/-1 of band 4.
+P5 spread: 10/50/90 pct of speed lost by band x inside/outside tercile (low; 10-25), batter-bootstrap errors on them.
+P6 confounds: add, one at a time then together, fixed effects for pitch-type group (fast FF SI FC / breaking / offspeed),
+   pitch height round(plate_z/.5), count (2 strikes; hitter ahead), batter. On the pooled and inside/outside measures.
+   Turn: SD and 10/50/90 pct by band; share of each band's balls inside band 4's 10-90 turn range; held result on those only.
+Chosen after seeing rows: anything not listed above, flagged "POST" in the output.

@@ -1,0 +1,133 @@
+fair 356391, fouls 372109 (files 59, 2024-03-20 to 2026-09-21)
+
+== B hard air balls
+
+-- 95 up, launch 25 up n=42603 fouls 6155, foul share  14.4 (0.3) n=42603
+  dir(pull+) both -20 78(2)781 | -15 35(2)1106 | -10 13(1)2138 | -5 4(0)3743 | 0 1(0)5711 | 5 0(0)6942 | 10 1(0)7014 | 15 5(0)6027 | 20 23(1)4362 | 25 53(1)2577 | 30 82(1)1322 | 30+ 94(1)875
+  dir(pull+) R    -20 78(2)476 | -15 34(2)652 | -10 14(1)1197 | -5 5(1)2025 | 0 1(0)3013 | 5 0(0)3686 | 10 1(0)3662 | 15 4(0)3214 | 20 20(1)2331 | 25 50(2)1390 | 30 81(2)697 | 30+ 92(1)478
+  dir(pull+) L    -20 77(2)305 | -15 37(3)454 | -10 12(1)941 | -5 4(1)1718 | 0 1(0)2698 | 5 0(0)3256 | 10 1(0)3352 | 15 6(0)2813 | 20 27(1)2031 | 25 56(2)1187 | 30 82(2)625 | 30+ 96(1)397
+  dir coarse 2024 33(2)1279 | 2(0)3000 | 1(0)4406 | 12(1)3202 | 61(2)1191 | 94(1)299
+  dir coarse 2025 33(2)1469 | 2(0)3447 | 1(0)4900 | 14(1)3600 | 62(2)1324 | 92(2)285
+  dir coarse 2026 29(2)1277 | 2(0)3007 | 1(0)4650 | 12(1)3587 | 64(2)1384 | 95(1)291
+  |turn| 0-10,10-20,20-30,30-40,40+: 36(1)4187 | 11(0)14619 | 9(0)14918 | 18(1)6288 | 20(1)2591 | share of turn>0: 0.7
+  two-way rows dir (<-10,-10..0,0..10,10..20,20..30,30+) x |turn| cols: share(n)
+   (-99, -10]       3(87) |   6(830) |  26(1952) |  60(1019) |  72(137)
+   (-10, 0]         0(383) |   0(3068) |   1(4082) |   7(1512) |  22(409)
+   (0, 10]          3(1116) |   0(5283) |   0(4932) |   0(1826) |   4(799)
+   (10, 20]        34(1515) |  12(3883) |   6(2879) |   7(1306) |   9(806)
+   (20, 30]        88(852) |  65(1286) |  51(880) |  45(511) |  45(370)
+   (30, 99]        97(234) |  97(266) |  94(192) |  89(114) |  78(69)
+  by depth band: 73(3)666 | 22(2)3094 | 4(0)6111 | 2(0)10007 | 9(1)15036 | 41(1)7689
+  slopes, points of foul share per 10 deg: |turn| raw -1.9(0.3) | |turn| at held dir(5 deg) -1.4(0.3) | |turn| at held dir and launch(5 deg) -3.8(0.4) | launch at held dir -0.0(0.2)
+    pull side dir>10 n=15165: |turn| at held dir(5) -7.0(0.3) | and launch(5) held -18.3(0.6)
+    oppo side dir<-5 n=7771: |turn| at held dir(5) 15.3(0.7) | and launch(5) held 14.9(0.8)
+    middle n=19667: |turn| at held dir(5) 0.8(0.2) | and launch(5) held -0.1(0.2)
+    |turn| 0-10 n=4187: half foul at dir pull +17.4, oppo +nan, middle of fair window +nan, width nan
+    |turn| 10-20 n=14619: half foul at dir pull +22.0, oppo +nan, middle of fair window +nan, width nan
+    |turn| 20-30 n=14918: half foul at dir pull +23.9, oppo -20.7, middle of fair window +1.6, width 44.6
+    |turn| 30-40 n=6288: half foul at dir pull +25.1, oppo -15.6, middle of fair window +4.7, width 40.7
+    |turn| 40-99 n=2591: half foul at dir pull +25.7, oppo +nan, middle of fair window +nan, width nan
+    pull side dir>5: |dir| raw 34.7(0.9) | |dir| at held |turn|(5) and launch(5) 31.7(0.8) | at held depth band too 30.3(1.0)
+    oppo side dir<-5: |dir| raw 28.5(3.6) | |dir| at held |turn|(5) and launch(5) 25.1(3.3) | at held depth band too 18.7(2.9)
+
+== C
+
+-- 85 to 95, launch 25 up n=60412 fouls 21796, foul share  36.1 (0.5) n=60412
+  dir(pull+) both -20 95(0)5707 | -15 74(1)4072 | -10 54(1)6125 | -5 35(1)7670 | 0 21(1)8433 | 5 13(1)8028 | 10 9(0)7050 | 15 11(1)5437 | 20 21(1)3677 | 25 42(1)2289 | 30 70(2)1113 | 30+ 90(1)808
+  dir(pull+) R    -20 95(0)3283 | -15 76(1)2185 | -10 55(1)3310 | -5 35(1)4161 | 0 20(1)4470 | 5 13(1)4263 | 10 9(1)3738 | 15 10(1)3017 | 20 20(1)2062 | 25 41(1)1275 | 30 70(2)643 | 30+ 88(2)471
+  dir(pull+) L    -20 95(1)2424 | -15 73(1)1887 | -10 54(1)2815 | -5 34(1)3509 | 0 22(1)3963 | 5 14(1)3765 | 10 10(1)3312 | 15 12(1)2420 | 20 22(1)1615 | 25 44(2)1014 | 30 71(2)470 | 30+ 93(1)337
+  dir coarse 2024 74(1)5328 | 27(1)5292 | 11(1)4834 | 15(1)2912 | 50(2)1109 | 90(2)276
+  dir coarse 2025 76(1)5540 | 29(1)5448 | 12(1)5042 | 15(1)3011 | 51(2)1091 | 89(2)265
+  dir coarse 2026 73(1)5036 | 26(1)5363 | 12(1)5202 | 15(1)3191 | 53(2)1202 | 92(2)267
+  |turn| 0-10,10-20,20-30,30-40,40+: 43(1)1633 | 13(1)6066 | 15(0)12644 | 38(1)15544 | 51(1)24525 | share of turn>0: 0.2
+  two-way rows dir (<-10,-10..0,0..10,10..20,20..30,30+) x |turn| cols: share(n)
+   (-99, -10]       9(45) |  12(594) |  41(3180) |  79(6002) |  94(6083)
+   (-10, 0]         1(125) |   0(1321) |   2(3811) |  19(4331) |  55(6515)
+   (0, 10]          6(359) |   1(1904) |   0(3205) |   2(3148) |  25(6462)
+   (10, 20]        34(557) |  11(1433) |   6(1702) |   5(1458) |  22(3964)
+   (20, 30]        87(395) |  61(654) |  45(608) |  35(488) |  45(1257)
+   (30, 99]        97(151) |  94(160) |  90(138) |  90(116) |  83(243)
+  by depth band: 94(1)5093 | 63(1)10162 | 32(1)11849 | 18(1)12988 | 15(1)13411 | 35(1)6909
+  slopes, points of foul share per 10 deg: |turn| raw 9.4(0.2) | |turn| at held dir(5 deg) 9.8(0.2) | |turn| at held dir and launch(5 deg) 9.2(0.4) | launch at held dir 9.4(0.2)
+    pull side dir>10 n=13325: |turn| at held dir(5) 0.9(0.3) | and launch(5) held -11.1(0.7)
+    oppo side dir<-5 n=23576: |turn| at held dir(5) 22.5(0.3) | and launch(5) held 22.0(0.5)
+    middle n=23511: |turn| at held dir(5) 11.0(0.3) | and launch(5) held 7.7(0.5)
+    |turn| 0-10 n=1633: half foul at dir pull +17.9, oppo +nan, middle of fair window +nan, width nan
+    |turn| 10-20 n=6066: half foul at dir pull +22.7, oppo +nan, middle of fair window +nan, width nan
+    |turn| 20-30 n=12644: half foul at dir pull +25.1, oppo -18.9, middle of fair window +3.1, width 44.0
+    |turn| 30-40 n=15544: half foul at dir pull +25.7, oppo -11.6, middle of fair window +7.1, width 37.3
+    |turn| 40-99 n=24525: half foul at dir pull +25.1, oppo -3.5, middle of fair window +10.8, width 28.6
+    pull side dir>5: |dir| raw 26.3(0.6) | |dir| at held |turn|(5) and launch(5) 23.0(0.6) | at held depth band too 24.5(0.6)
+    oppo side dir<-5: |dir| raw 26.7(0.6) | |dir| at held |turn|(5) and launch(5) 25.5(0.6) | at held depth band too 19.6(0.8)
+
+-- under 85, launch 25 up n=193467 fouls 150878, foul share  78.0 (0.2) n=193467
+  dir(pull+) both -20 98(0)23514 | -15 93(0)18748 | -10 87(0)24853 | -5 81(0)28131 | 0 74(0)27323 | 5 68(0)23551 | 10 63(0)17809 | 15 60(1)12423 | 20 59(1)7998 | 25 62(1)4629 | 30 67(1)2508 | 30+ 78(1)1948
+  dir(pull+) R    -20 98(0)12454 | -15 93(0)9928 | -10 87(0)13303 | -5 81(0)15077 | 0 74(0)14738 | 5 68(1)13126 | 10 62(1)9944 | 15 59(1)7156 | 20 58(1)4604 | 25 61(1)2743 | 30 67(1)1511 | 30+ 77(1)1163
+  dir(pull+) L    -20 98(0)11060 | -15 93(0)8820 | -10 87(0)11550 | -5 81(0)13054 | 0 74(1)12585 | 5 69(1)10425 | 10 65(1)7865 | 15 61(1)5267 | 20 61(1)3394 | 25 64(1)1886 | 30 69(1)997 | 30+ 78(2)785
+  dir coarse 2024 93(0)22240 | 78(0)18139 | 65(1)13369 | 60(1)6662 | 64(1)2352 | 79(2)659
+  dir coarse 2025 93(0)22356 | 78(0)18474 | 67(1)13817 | 60(1)6711 | 64(1)2305 | 76(2)651
+  dir coarse 2026 93(0)22519 | 77(0)18841 | 66(1)14174 | 59(1)7048 | 65(1)2480 | 79(2)638
+  |turn| 0-10,10-20,20-30,30-40,40+: 49(1)2524 | 54(1)9761 | 63(0)22296 | 75(0)35003 | 84(0)123872 | share of turn>0: 0.1
+  two-way rows dir (<-10,-10..0,0..10,10..20,20..30,30+) x |turn| cols: share(n)
+   (-99, -10]      48(73) |  62(854) |  76(6195) |  89(15705) |  97(44288)
+   (-10, 0]        35(187) |  54(2103) |  59(6582) |  66(9369) |  85(37212)
+   (0, 10]         39(527) |  51(2982) |  56(5365) |  60(5895) |  72(26591)
+   (10, 20]        45(849) |  49(2458) |  54(2714) |  60(2716) |  64(11683)
+   (20, 30]        60(637) |  59(1054) |  64(1101) |  67(983) |  66(3362)
+   (30, 99]        69(248) |  76(308) |  80(335) |  83(332) |  78(722)
+  by depth band: 98(0)25390 | 89(0)48756 | 78(0)42703 | 70(0)34820 | 63(0)27415 | 53(1)14383
+  slopes, points of foul share per 10 deg: |turn| raw 5.2(0.1) | |turn| at held dir(5 deg) 5.4(0.1) | |turn| at held dir and launch(5 deg) 8.5(0.2) | launch at held dir 4.3(0.1)
+    pull side dir>10 n=29527: |turn| at held dir(5) 2.5(0.2) | and launch(5) held 4.2(0.5)
+    oppo side dir<-5 n=95257: |turn| at held dir(5) 7.5(0.1) | and launch(5) held 8.8(0.2)
+    middle n=68683: |turn| at held dir(5) 5.7(0.2) | and launch(5) held 10.1(0.4)
+    |turn| 0-10 n=2524: half foul at dir pull +20.0, oppo +nan, middle of fair window +nan, width nan
+    |turn| 10-20 n=9761: half foul at dir pull +12.5, oppo +nan, middle of fair window +nan, width nan
+    |turn| 20-30 n=22296: half foul at dir pull +nan, oppo +nan, middle of fair window +nan, width nan
+    |turn| 30-40 n=35003: half foul at dir pull +nan, oppo +nan, middle of fair window +nan, width nan
+    |turn| 40-99 n=123872: half foul at dir pull +nan, oppo +nan, middle of fair window +nan, width nan
+    pull side dir>5: |dir| raw 2.2(0.4) | |dir| at held |turn|(5) and launch(5) 5.2(0.4) | at held depth band too 11.6(0.5)
+    oppo side dir<-5: |dir| raw 7.9(0.2) | |dir| at held |turn|(5) and launch(5) 8.0(0.2) | at held depth band too 5.0(0.2)
+
+-- 95 up, launch under 25 (side row) n=113349 fouls 17875, foul share  15.8 (0.3) n=113349
+  dir(pull+) both -20 26(1)8021 | -15 2(0)7129 | -10 1(0)10945 | -5 1(0)14268 | 0 1(0)16227 | 5 3(0)16273 | 10 9(0)14430 | 15 24(1)10861 | 20 54(1)7347 | 25 82(1)4130 | 30 95(0)2231 | 30+ 97(1)1480
+  dir(pull+) R    -20 25(1)4736 | -15 1(0)4046 | -10 1(0)5991 | -5 0(0)7735 | 0 2(0)8687 | 5 3(0)8694 | 10 8(0)7828 | 15 20(1)5970 | 20 47(1)4180 | 25 77(1)2303 | 30 94(1)1286 | 30+ 96(1)821
+  dir(pull+) L    -20 27(1)3285 | -15 2(0)3083 | -10 0(0)4954 | -5 1(0)6533 | 0 1(0)7540 | 5 3(0)7579 | 10 10(1)6602 | 15 28(1)4891 | 20 62(1)3167 | 25 89(1)1827 | 30 97(1)945 | 30+ 97(1)659
+  dir coarse 2024 9(0)8306 | 1(0)9579 | 6(0)9597 | 35(1)5620 | 86(1)2016 | 97(1)468
+  dir coarse 2025 9(0)9356 | 1(0)10768 | 6(0)10672 | 36(1)6326 | 86(1)2211 | 97(1)491
+  dir coarse 2026 8(0)8433 | 1(0)10148 | 6(0)10434 | 37(1)6262 | 88(1)2134 | 96(1)521
+  |turn| 0-10,10-20,20-30,30-40,40+: 10(0)57626 | 11(0)36249 | 27(1)12596 | 56(1)4243 | 84(1)2635 | share of turn>0: 57.4
+  two-way rows dir (<-10,-10..0,0..10,10..20,20..30,30+) x |turn| cols: share(n)
+   (-99, -10]       3(12577) |   9(9553) |  24(3313) |  25(510) |  25(142)
+   (-10, 0]         0(15774) |   0(10580) |   1(3085) |  12(751) |  50(305)
+   (0, 10]          1(16574) |   2(9249) |  12(3002) |  46(1169) |  83(709)
+   (10, 20]        25(9335) |  28(4899) |  54(2027) |  83(1083) |  97(864)
+   (20, 30]        83(2817) |  84(1612) |  92(915) |  97(553) |  99(464)
+   (30, 99]        96(549) |  96(355) |  98(254) |  97(175) |  97(147)
+  by depth band: 24(1)7862 | 2(0)17617 | 2(0)21099 | 5(0)24779 | 21(1)28715 | 60(1)13277
+  slopes, points of foul share per 10 deg: |turn| raw 12.5(0.2) | |turn| at held dir(5 deg) 9.3(0.1) | |turn| at held dir and launch(5 deg) 6.3(0.2) | launch at held dir -3.6(0.1)
+    pull side dir>10 n=26050: |turn| at held dir(5) 11.1(0.2) | and launch(5) held 10.6(0.6)
+    oppo side dir<-5 n=40369: |turn| at held dir(5) 5.1(0.2) | and launch(5) held 4.9(0.3)
+    middle n=46930: |turn| at held dir(5) 10.2(0.2) | and launch(5) held 5.1(0.3)
+    |turn| 0-10 n=57626: half foul at dir pull +18.3, oppo -35.6, middle of fair window -8.7, width 53.9
+    |turn| 10-20 n=36249: half foul at dir pull +17.7, oppo -30.7, middle of fair window -6.5, width 48.4
+    |turn| 20-30 n=12596: half foul at dir pull +14.0, oppo -25.1, middle of fair window -5.5, width 39.1
+    |turn| 30-40 n=4243: half foul at dir pull +6.2, oppo +nan, middle of fair window +nan, width nan
+    |turn| 40-99 n=2635: half foul at dir pull +nan, oppo +nan, middle of fair window +nan, width nan
+    pull side dir>5: |dir| raw 39.9(0.4) | |dir| at held |turn|(5) and launch(5) 35.9(0.3) | at held depth band too 33.4(0.4)
+    oppo side dir<-5: |dir| raw 14.8(0.4) | |dir| at held |turn|(5) and launch(5) 14.0(0.4) | at held depth band too 12.6(0.4)
+
+== D tracked fouls 95 up by launch
+ tracked fouls 326472, 95 up 25021   7.7 (0.1) n=326472
+  under 0   fouls n=82038, 95 up 8163 = 32.62 of 100 hard fouls; hard share of fouls here  10.0 (0.2) n=82038 | fair here n=104600 hard  31.8 (0.4) n=104600 | ev pcts 50/90/99/99.9 fouls [ 74.7  94.9 106.1 110.3] fair [ 87.8 102.9 109.4 113.2]
+  0 to 25   fouls n=60800, 95 up 10455 = 41.78 of 100 hard fouls; hard share of fouls here  17.2 (0.3) n=60800 | fair here n=128238 hard  55.0 (0.4) n=128238 | ev pcts 50/90/99/99.9 fouls [ 79.1 100.2 110.  114.5] fair [ 96.5 106.8 112.2 115.9]
+  25 to 50  fouls n=97678, 95 up 5436 = 21.73 of 100 hard fouls; hard share of fouls here   5.6 (0.2) n=97678 | fair here n=85130 hard  40.5 (0.6) n=85130 | ev pcts 50/90/99/99.9 fouls [ 75.5  90.6 106.5 112.3] fair [ 92.4 103.6 109.8 113.7]
+  50 up     fouls n=85956, 95 up 967 = 3.86 of 100 hard fouls; hard share of fouls here   1.1 (0.1) n=85956 | fair here n=37239 hard  10.1 (0.4) n=37239 | ev pcts 50/90/99/99.9 fouls [ 76.1  85.8  95.5 105. ] fair [ 84.   95.  102.  106.6]
+  60 up     fouls n=47446, 95 up 405 = 1.62 of 100 hard fouls; hard share of fouls here   0.9 (0.1) n=47446 | fair here n=21482 hard   5.8 (0.3) n=21482 | ev pcts 50/90/99/99.9 fouls [ 76.6  85.7  94.4 102.6] fair [ 82.2  93.  100.  103.8]
+  70 up     fouls n=19521, 95 up 145 = 0.58 of 100 hard fouls; hard share of fouls here   0.7 (0.1) n=19521 | fair here n=9868 hard   2.9 (0.2) n=9868 | ev pcts 50/90/99/99.9 fouls [77.7 86.5 94.  99.8] fair [ 80.5  91.   97.6 101.9]
+  2024 hard fouls 7923: under 0 31.2, 0-25 43.2, 25-50 22.2, 50 up 3.43
+  2025 hard fouls 8692: under 0 33.7, 0-25 40.5, 25-50 22.0, 50 up 3.81
+  2026 hard fouls 8406: under 0 32.9, 0-25 41.8, 25-50 21.0, 50 up 4.33
+ fouls by speed class, launch pcts 10/50/90:  under 75: [-42.  33.  63.] n=142274 | 75-85: [-23.  36.  68.] n=114808 | 85-95: [-27.  25.  62.] n=44369 | 95 up: [-24.  12.  38.] n=25021
+ fouls: share with launch 50 up by speed class under 75 26.7 | 75-85 32.7 | 85-95 21.2 | 95 up 3.9
+ hard fouls with bat tracking 24030: |turn| pcts 10/50/90/99 [ 3. 18. 41. 59.] | fair hard same [ 2. 12. 27. 44.] | dir pcts 10/50/90 [-22.  18.  30.]
+ Table 6 check: foul share of tracked touched, 95 up  15.0 (0.3) n=167040 | 95 up and launch 25 up  14.3 (0.3) n=44673

@@ -1,0 +1,6 @@
+MLB la10-25 n=78797 raw lost: share under 0 3.57; p0.1 -0.069 p1 -0.016 p10 0.020 p25 0.049 p50 0.099 p75 0.188
+  noise 0.5 mph, true lost gamma(1.2, 0.115) fitted to p10-p75 (miss 0.0042): share under 0 0.99; p0.1 -0.007 p1 0.000 p10 0.020
+  noise 1.0 mph, true lost gamma(1.2, 0.115) fitted to p10-p75 (miss 0.0044): share under 0 2.12; p0.1 -0.018 p1 -0.006 p10 0.019
+  noise 1.5 mph, true lost gamma(1.2, 0.115) fitted to p10-p75 (miss 0.0054): share under 0 3.33; p0.1 -0.031 p1 -0.014 p10 0.018
+  noise 2.0 mph, true lost gamma(1.2, 0.110) fitted to p10-p75 (miss 0.0065): share under 0 4.74; p0.1 -0.044 p1 -0.023 p10 0.015
+  noise 2.5 mph, true lost gamma(1.2, 0.110) fitted to p10-p75 (miss 0.0083): share under 0 5.96; p0.1 -0.057 p1 -0.032 p10 0.013

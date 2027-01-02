@@ -1,0 +1,70 @@
+fair 356391, fouls 372109 (files 59, 2024-03-20 to 2026-09-21)
+
+== A0 missing, fouls
+ no speed 12.3 | no launch 12.0 | no bat tracking 3.2 | with speed, no bat tracking 3.1 | with bat tracking, no speed 12.1
+  2024 n=124352 no speed 11.6 no bat tracking 5.7
+  2025 n=123200 no speed 12.6 no bat tracking 1.8
+  2026 n=124557 no speed 12.6 no bat tracking 2.1
+ no speed by band (fouls with depth):  9.9 n=58417 | 10.1 n=72964 | 11.6 n=57123 | 13.6 n=50302 | 14.6 n=60112 | 13.6 n=61238
+ hard share, fouls with speed: banded   7.6 (0.1) n=316484 | not banded   9.9 (0.4) n=9988
+ fair: no speed 0.33, no bat tracking 5.1; hard share banded  39.1 (0.4) n=337216 | not banded  56.1 (0.6) n=17991
+
+== A1 share 95 up by band (deepest first): share(err) n
+ launch under 10
+  fair      33.2(0.7) 14414 | 38.3(0.5) 29369 | 42.0(0.5) 29047 | 45.0(0.5) 28980 | 40.1(0.6) 28997 | 16.9(0.8) 14609
+  foul      12.4(0.5)  8424 |  2.0(0.2)  5608 |  4.2(0.3)  7659 |  8.7(0.4) 12513 | 15.7(0.4) 25795 | 14.2(0.3) 32590
+  both      25.5(0.5) 22838 | 32.5(0.4) 34977 | 34.2(0.4) 36706 | 34.1(0.4) 41493 | 28.6(0.4) 54792 | 15.0(0.4) 47199
+  foul/100  36.9 | 16.0 | 20.9 | 30.2 | 47.1 | 69.0
+ launch 10 to 25
+  fair      39.8(1.3)  2919 | 44.0(0.8) 13565 | 53.7(0.8) 15885 | 61.7(0.6) 16926 | 63.4(0.6) 17641 | 38.8(1.0)  7211
+  foul       6.2(0.3) 14058 |  2.9(0.3)  9444 |  0.6(0.1)  5440 |  4.8(0.6)  4043 | 37.3(1.3)  5044 | 48.2(0.7)  7037
+  both      12.0(0.5) 16977 | 27.1(0.6) 23009 | 40.1(0.6) 21325 | 50.8(0.6) 20969 | 57.6(0.5) 22685 | 43.5(0.6) 14248
+  foul/100  82.8 | 41.0 | 25.5 | 19.3 | 22.2 | 49.4
+ launch 25 up
+  fair      18.3(2.1)   997 | 21.0(0.9) 11502 | 25.2(0.7) 23242 | 31.8(0.6) 30886 | 38.7(0.6) 35346 | 28.7(0.7) 15680
+  foul       1.6(0.1) 30152 |  1.3(0.1) 50510 |  0.7(0.1) 37421 |  0.7(0.1) 26929 |  6.7(0.4) 20516 | 23.9(0.6) 13301
+  both       2.1(0.2) 31149 |  5.0(0.2) 62012 | 10.1(0.3) 60663 | 17.3(0.4) 57815 | 26.9(0.5) 55862 | 26.5(0.5) 28981
+  foul/100  96.8 | 81.5 | 61.7 | 46.6 | 36.7 | 45.9
+ launch all
+  fair      33.4(0.7) 18330 | 36.1(0.5) 54436 | 39.0(0.5) 68174 | 43.4(0.5) 76792 | 44.5(0.4) 81984 | 26.1(0.6) 37500
+  foul       4.6(0.2) 52634 |  1.6(0.1) 65562 |  1.2(0.1) 50520 |  3.4(0.2) 43485 | 14.2(0.4) 51355 | 21.1(0.4) 52928
+  both      12.0(0.3) 70964 | 17.3(0.3)119998 | 22.9(0.3)118694 | 28.9(0.3)120277 | 32.8(0.3)133339 | 23.2(0.4) 90428
+  foul/100  74.2 | 54.6 | 42.6 | 36.2 | 38.5 | 58.5
+
+== A2 band 6: fair, foul, both, rise (both-fair), and band 6 less band 4 fair -> both; errors by batter bootstrap
+  under 10 all  fair 16.9(0.8) foul 14.2(0.3) both 15.0(0.4) | rise -1.9(0.5) | foul-fair -2.7(0.8) | 6-4 fair -28.1(0.9) both -19.1(0.4) change +9.1(0.6) n6 fair 14609 foul 32590
+  under 10 2024 fair 15.9(0.8) foul 12.5(0.5) both 13.6(0.4) | rise -2.4(0.6) | foul-fair -3.4(0.9) | 6-4 fair -27.0(1.0) both -18.3(0.6) change +8.7(0.7) n6 fair 4654 foul 10413
+  under 10 2025 fair 17.5(1.0) foul 15.7(0.5) both 16.3(0.6) | rise -1.3(0.6) | foul-fair -1.9(0.9) | 6-4 fair -28.9(1.1) both -19.4(0.6) change +9.6(0.6) n6 fair 4959 foul 10718
+  under 10 2026 fair 17.2(1.0) foul 14.3(0.4) both 15.1(0.4) | rise -2.0(0.7) | foul-fair -2.9(1.1) | 6-4 fair -28.4(1.0) both -19.5(0.5) change +8.9(0.8) n6 fair 4996 foul 11459
+  under 10 R    fair 16.7(0.8) foul 13.9(0.5) both 14.8(0.5) | rise -1.9(0.5) | foul-fair -2.8(0.8) | 6-4 fair -29.1(0.8) both -19.7(0.5) change +9.4(0.6) n6 fair 8363 foul 17078
+  under 10 L    fair 17.2(1.4) foul 14.4(0.5) both 15.2(0.6) | rise -2.0(0.9) | foul-fair -2.7(1.3) | 6-4 fair -26.9(1.5) both -18.2(0.7) change +8.7(1.1) n6 fair 6246 foul 15512
+  10 to 25 all  fair 38.8(0.9) foul 48.2(0.7) both 43.5(0.6) | rise +4.7(0.6) | foul-fair +9.4(1.1) | 6-4 fair -22.9(1.2) both -7.3(0.9) change +15.6(0.6) n6 fair 7211 foul 7037
+  10 to 25 2024 fair 35.9(1.4) foul 47.9(1.2) both 41.8(0.9) | rise +5.9(0.9) | foul-fair +12.1(1.7) | 6-4 fair -26.1(1.7) both -9.3(1.3) change +16.8(0.9) n6 fair 2309 foul 2250
+  10 to 25 2025 fair 40.5(1.3) foul 49.1(1.1) both 44.7(0.9) | rise +4.2(0.8) | foul-fair +8.6(1.5) | 6-4 fair -22.2(1.6) both -6.9(1.2) change +15.3(0.8) n6 fair 2361 foul 2255
+  10 to 25 2026 fair 39.9(1.2) foul 47.7(1.0) both 43.8(0.7) | rise +3.9(0.8) | foul-fair +7.8(1.6) | 6-4 fair -20.6(1.7) both -5.8(1.2) change +14.9(0.8) n6 fair 2541 foul 2532
+  10 to 25 R    fair 37.0(1.2) foul 47.5(0.9) both 42.0(0.8) | rise +5.0(0.7) | foul-fair +10.5(1.3) | 6-4 fair -25.0(1.3) both -8.9(1.1) change +16.2(0.6) n6 fair 4021 foul 3701
+  10 to 25 L    fair 41.1(1.5) foul 49.0(1.2) both 45.1(0.9) | rise +4.1(1.0) | foul-fair +8.0(1.9) | 6-4 fair -20.3(2.0) both -5.5(1.4) change +14.9(1.0) n6 fair 3190 foul 3336
+  25 up    all  fair 28.7(0.8) foul 23.9(0.6) both 26.5(0.5) | rise -2.2(0.4) | foul-fair -4.8(0.9) | 6-4 fair -3.0(0.9) both +9.2(0.6) change +12.3(0.4) n6 fair 15680 foul 13301
+  25 up    2024 fair 27.0(0.9) foul 23.1(1.0) both 25.2(0.7) | rise -1.8(0.6) | foul-fair -3.9(1.2) | 6-4 fair -4.5(1.3) both +7.9(0.9) change +12.4(0.6) n6 fair 4847 foul 4171
+  25 up    2025 fair 29.5(0.8) foul 24.4(0.8) both 27.2(0.6) | rise -2.3(0.5) | foul-fair -5.1(1.2) | 6-4 fair -3.5(1.1) both +9.2(0.8) change +12.7(0.6) n6 fair 5267 foul 4350
+  25 up    2026 fair 29.6(0.9) foul 24.2(0.7) both 27.1(0.6) | rise -2.5(0.5) | foul-fair -5.4(1.1) | 6-4 fair -1.3(1.1) both +10.4(0.8) change +11.7(0.5) n6 fair 5566 foul 4780
+  25 up    R    fair 26.2(0.7) foul 22.4(0.7) both 24.5(0.4) | rise -1.7(0.5) | foul-fair -3.7(1.0) | 6-4 fair -5.1(1.0) both +7.2(0.6) change +12.3(0.5) n6 fair 8612 foul 7306
+  25 up    L    fair 31.9(1.1) foul 25.7(0.9) both 29.1(0.6) | rise -2.8(0.7) | foul-fair -6.2(1.5) | 6-4 fair -0.5(1.4) both +11.7(0.9) change +12.2(0.7) n6 fair 7068 foul 5995
+  all      all  fair 26.1(0.7) foul 21.1(0.3) both 23.2(0.4) | rise -2.9(0.4) | foul-fair -4.9(0.7) | 6-4 fair -17.3(0.8) both -5.7(0.5) change +11.6(0.4) n6 fair 37500 foul 52928
+  all      2024 fair 24.4(0.8) foul 19.9(0.5) both 21.7(0.5) | rise -2.6(0.5) | foul-fair -4.5(0.9) | 6-4 fair -18.2(0.9) both -6.6(0.6) change +11.6(0.5) n6 fair 11810 foul 16834
+  all      2025 fair 26.8(0.8) foul 22.2(0.4) both 24.2(0.4) | rise -2.7(0.5) | foul-fair -4.6(0.8) | 6-4 fair -17.8(0.9) both -5.8(0.7) change +12.0(0.4) n6 fair 12587 foul 17323
+  all      2026 fair 26.9(0.9) foul 21.3(0.4) both 23.6(0.5) | rise -3.3(0.6) | foul-fair -5.6(1.0) | 6-4 fair -16.1(0.9) both -4.9(0.5) change +11.2(0.5) n6 fair 13103 foul 18771
+  all      R    fair 24.5(0.7) foul 20.6(0.5) both 22.2(0.4) | rise -2.2(0.4) | foul-fair -3.9(0.8) | 6-4 fair -18.9(0.9) both -6.8(0.6) change +12.1(0.4) n6 fair 20996 foul 28085
+  all      L    fair 28.1(1.0) foul 21.8(0.5) both 24.3(0.5) | rise -3.8(0.7) | foul-fair -6.3(1.2) | 6-4 fair -15.3(1.1) both -4.5(0.6) change +10.8(0.6) n6 fair 16504 foul 24843
+
+== A3 held cells (737 held): band effects vs band 4, fair only | both; last = band 6 change, bootstrap error
+  under 10 speeds         fair: +1.3(0.6) -1.2(0.4) -1.2(0.4) +0.0(0.0) -5.0(0.5) -26.4(0.9) | both: +5.1(0.6) +2.2(0.4) +1.1(0.4) +0.0(0.0) -5.3(0.3) -17.2(0.5) | band 6 change +9.3(0.7)
+  under 10 speeds+turn    fair: +0.1(0.6) -3.0(0.4) -2.3(0.4) +0.0(0.0) -2.9(0.5) -16.1(0.8) | both: -0.1(0.5) -2.9(0.3) -2.0(0.3) +0.0(0.0) -0.4(0.3) -5.3(0.4) | band 6 change +10.7(0.6)
+  10 to 25 speeds         fair: -10.6(1.4) -11.0(0.7) -5.6(0.5) +0.0(0.0) +0.2(0.6) -23.8(1.2) | both: -25.8(0.7) -18.0(0.6) -8.5(0.5) +0.0(0.0) +5.0(0.6) -9.7(1.0) | band 6 change +14.1(0.5)
+  10 to 25 speeds+turn    fair: -3.0(1.2) -5.3(0.6) -3.3(0.5) +0.0(0.0) -0.1(0.6) -22.0(1.1) | both: -16.7(0.8) -13.5(0.6) -6.8(0.6) +0.0(0.0) +4.5(0.6) -8.6(0.9) | band 6 change +13.4(0.5)
+
+== A4 bounds, band 6 both-share by launch: measured | untracked-speed fouls all soft | half rate | twice | all hard (untracked given the tracked launch mix of band 6)
+  under 10 fair 16.9 | measured 15.0 | soft 13.5 | half 14.2 | twice 16.3 | hard 23.3   (untracked band-6 fouls 8310, share here 5117)
+  10 to 25 fair 38.8 | measured 43.5 | soft 40.3 | half 42.1 | twice 47.3 | hard 47.5   (untracked band-6 fouls 8310, share here 1105)
+  25 up    fair 28.7 | measured 26.5 | soft 24.7 | half 25.6 | twice 28.0 | hard 31.5   (untracked band-6 fouls 8310, share here 2088)
+  all      fair 26.1 | measured 23.2 | soft 21.2 | half 22.1 | twice 24.8 | hard 29.7   (untracked band-6 fouls 8310, share here 8310)

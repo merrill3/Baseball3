@@ -1,0 +1,22 @@
+PLAN (written before any count; 2027-01-02). Helper "fouls" for outside answer 35: Question 4, band 6 of Question 3, TEST 3.
+Rows: regular season 2024-2026, Colorado home games out, duplicates dropped, bunts out (fair: 734's text flag used in memory only, saved as a boolean; fouls: description == 'foul').
+"Tracked" = launch_speed, launch_angle present; "bat-tracked" = bat_speed, attack_angle, attack_direction, depth present.
+Bands on depth cut at 17.8, 24.0, 28.4, 32.9, 39.6 (band 6 = past 39.6). Turn = attack_angle - launch_angle. Hard = 95 up.
+Errors: batter-clustered (linearized for shares; batter bootstrap, 200 draws, for differences and held-cell effects). Years 2024/25/26 and L/R shown for main rows.
+
+STEP 0 (sign). On fair tracked balls, spray = atan2(hc_x-126, 205-hc_y), flipped by stand so + = pull. Per batting side: correlation of raw attack_direction with pull spray and mean pull spray in attack_direction bins. Define dir = attack_direction signed so that + goes with pulled balls. Fouls have no hc_x, so the sign comes from fair balls only.
+
+PART A. Share hard by band x launch group (under 10, 10-25, 25 up), for fair only, foul only, both. Then band 6 less band 4, raw and at held cells (bat speed/3, pitch speed/4, turn/5: 737's own "held"), fair only and both.
+ Answer's claim: band 6's hard share rises 8 to 15 points with fouls in; band 6 fouls hit harder than band 6 fair.
+ SUPPORT: rise (both - fair) in band 6 of >= 8 points in the under-10 and 10-25 groups (the groups Table 4 is about), AND foul hard share > fair hard share in band 6 by over 2 errors.
+ REFUTE: rise under 3 points (the answer's own "purely tip" line), or band 6 foul hard share same or lower than fair (the answer's own refuter). Between 3 and 8: partly.
+ I will read "rise" two ways and report both: band 6's own share, and band 6 less band 4 (Table 4's measure). Also all launches together, because a foul's launch group is not a fair ball's (selection by launch).
+ Missing: share of fouls with no launch_speed (all, and by band where depth exists), and with no bat tracking (of those with speed). Results under (i) untracked like tracked in the same band, (ii) bounds: every untracked-speed foul soft / every one hard (launch group given in tracked proportion), (iii) stated middle bound: untracked are hard at half and at twice the tracked rate. Fouls with speed but no depth cannot be banded: compare their hard share with the banded ones.
+
+PART B. Tracked + bat-tracked balls, launch_speed 95 up, launch 25 up, fair and foul. Share foul by dir in 5-degree bins, signed (pull + / opposite -), each batting side apart; by turn in bins (10 degrees; turn is mostly negative here); two-way dir x turn; by depth band.
+ Answer's claim: about 5 of 100 near dir 0, 35 to 55 past 20 degrees; flat across turn at held dir.
+ SUPPORT (direction): bin nearest 0 between 2 and 9 of 100 and bins past 20 degrees (either side it names none; I take |dir|) at 30 up. REFUTE: near-0 share over 12, or past-20 share under 25. Architect's line 5a (rises steeply to either side): yes if both the pull and opposite far bins are at least 3 times the minimum bin.
+ SUPPORT (flat in turn): within dir bins, a pooled within-dir-bin slope of foul share on turn with |slope| x 20 degrees under 3 points and inside 2 errors of 0. REFUTE: slope x 20 degrees over 5 points and over 3 errors.
+PART C. Same two-way for 85-95 and under 85 at launch 25 up (and all launches as a side row). No prediction in the answer; it shows where turn (off-center) does decide foul or fair.
+PART D. Tracked fouls 95 up by launch band: under 0, 0-25, 25-50, 50 up (and 60 up, 70 up as "straight back"-like; fouls have no spray so "back" is only guessed from launch). Answer's claim: a ball met far enough off center to go back cannot leave at 95; 95 needs an offset under ~1.3-1.6 in and always goes forward. SUPPORT: fouls 95 up at launch 50 up are under 1 in 100 of hard fouls. REFUTE: over 5 in 100. Also exit-speed percentiles of fouls at launch 60 up.
+ The answer's guess that 85-90 of 100 untracked fouls are under 85 mph is UNTESTABLE directly; I give only the bounds, and whether missing speed goes with bat features (depth band, bat speed) the way soft fouls do.

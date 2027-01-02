@@ -1,0 +1,36 @@
+PLAN, written before any count (helper "arc", answer 35, Question 2 / cap / TEST 2). 2027-01-02.
+Rows: /root/w/bip/bip-*.csv, one row per game_pk+at_bat_number, regular-season dates 2024-2026, home_team COL out,
+ events sac_bunt out and bat_speed under 50 out (a bunt/tracking-fault cut made without reading play text; chosen before counting),
+ tracked = bat_speed, depth, attack_angle, launch_speed, launch_angle, release_speed all present. Count untracked share.
+Unit = batter x side (a switch hitter's sides apart). Errors clustered by batter id. Years and sides apart for main rows.
+Bands cut 17.8/24.0/28.4/32.9/39.6. inside = plate_x toward batter.
+
+PART A (bat speed by depth, within batter-side fixed effects, balls in play only)
+ A1 slope of bat_speed on depth, depth in bands 2-5 (17.8 to 39.6), FE OLS; A2 band 5 less band 4 (FE, dummy).
+ groups: (a) FF, release>=92, |plate_x|<.4, plate_z 2-3, strikes<2; (b) same, strikes==2; (c) CH SL CU ST FS KC SV, strikes<2 (any place);
+  (d) all. Also (c') the answer's own list CH SL CU only.
+ A3 curve: within-batter mean bat speed (FE-demeaned, grand mean added back) in 2-inch bins 14..46 for (a) and (d); where it peaks;
+  also p25/p50/p75 of the demeaned speed per bin (spread, not just mean).
+ A4 check on reverse cause (a slow swing arrives late = deep): in FF over the middle, strikes<2, all speeds, 2SLS with release_speed as
+  the instrument for depth within batter (a faster pitch gets deeper for the same swing). Assumes pitch speed does not change intent.
+ Supports the answer: (a) slope +.20 to +.30 and band5-band4 +.6 to +1.0, peak past 36 in. Refutes: (a) slope under +.10, or peak at/before 30.
+ Architect line 2: (a) slope >= +.20.  Collapse reading (intent): (a) falls to +.05-.12 while (b),(c) stay high.
+ Selection stated: only fair contact; fouls and misses absent. Compare with 737's all-touched within slope +.221 (.005).
+
+PART B (the cap)
+ dv = bat_speed - batter-side mean bat_speed over all that unit's tracked balls in play (units with >=50 balls; check with unit-year means).
+ B1 main: launch 10-25, |turn|<5: EV ~ FE + b_lo*min(dv,2) + b_hi*max(dv-2,0) + release_speed (spline, knot +2);
+   and the answer's form: two separate regressions dv<2, dv>=2 with release_speed (with and without FE). dv limited to -10..+10.
+ B2 same, no turn cut. B3 all launches, outcome speed lost (note: noise in bat_speed raises 'lost' with dv by construction).
+ B4 fine curve: 1-mph bins -8..+8: n, mean EV (release-adjusted, FE-demeaned), and p50/p75/p90 of EV.
+ B5 holds: + depth band dummies + inside, plate_z (and squares) + pitch class; also inside bands 4-5 only.
+ B6 noise. (i) upper bound on noise SD: robust within-unit spread of bat_speed on like pitches (group (a), after depth and speed are taken out);
+   (ii) second bound: left edge of raw (unclipped) speed lost on launch 10-25 (balls over the 'most a swing can give');
+   (iii) Tweedie: with normal noise SD s, E[true dv | seen dv=x] = x + s^2 * d/dx log f(x), f = seen density in the B1 sample; gives the
+   shrink factor on each side of +2 for s = 1, 1.5, 2, and the bound; noise-free slope = seen slope / factor (assumes linear payment, normal
+   independent noise); (iv) instrument: strikes/count class and pitch class as instruments for dv (all-range slope only; exclusion doubtful, stated);
+   (v) slope on depth-adjusted dv (dv less the unit's own fitted depth line) beside raw.
+ Supports the answer: b_hi within .8-1.2 (after noise correction) and b_hi/b_lo near 1. Supports our cap: b_hi near .1x1.26 = .13 (model's own
+  slope worked from the formula over MLB's dv spread past +2). Architect line 3: b_hi < b_lo but b_hi >= .5 b_lo.
+ Verdict rule (set now): 'flattening real' if b_hi/b_lo after holds is below the Tweedie ratio for every s up to the bound (i).
+Anything added after rows are seen is marked POST in the output.

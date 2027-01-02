@@ -1,0 +1,29 @@
+plan.txt, engine part of test 35 (written before any number is computed; constants read from tune.js + joined3.json only)
+Constants read: along.at 35.6087 per .3761 foot 10.6185 up .63 sd 5.9263; hand size .1174 from 37.6641 pow 1.82; end [46.56, 2.9868] lose .3844;
+hard {from 2.1, soft 1.4, rate .9}; hit.keep [-.0317, 1.5291, 2.675, 1.6758, 1.835]; hit.top 1.027566; collision .2242; plateShare .9; evSd .5; graze 15.
+(1) TIP. spot ~ N(mid, 5.9263), mid = 33,35,36,38,40,44 (the question's middles, bands 1-6); sq = .89. 1e6 draws a band.
+    tip = sq*.3844/(1+exp(-(spot-46.56)/2.9868)); hands = sq*.1174*(max(0,37.6641-spot)/10)^1.82. Print mean, p50, p90 of each, and P(spot>43), P(spot>46).
+    Supports the answer ("tip reaches back into bands 4 and 5") if mean tip loss >= 1.5 of 100 in band 4 and >= 3 in band 5 (the architect's line 6);
+    refutes if under 1 in both. mph at a 100 mph ball = mean loss x 100.
+    Narrow curve: width 1.0, centre c solved so band 6's MEAN tip loss is unchanged (same lose .3844); report bands 4, 5, 6 mean/p50/p90 and c.
+    Also the same with height free and centre 46.56 kept (second reading of "keeps its loss"). Chosen before seeing numbers: both readings.
+    Sensitivity, planned: SD 8 in place of 5.9 (our place also moves with inside feet, 10.6 in a foot, inside a band: the within-band SD is wider than 5.9).
+    Cross-check against Table 5 ("tip off": slope +9.1 -> +1.3): (tip45 - tip23) mean loss x ~107 mph x hard-share density per mph; order of magnitude only.
+(2) HANDS. Arithmetic only. (a) 2.4 mph of bat an inch x 5 in = 12 mph of bat; in exit speed by our top formula: x 1.0276 x 1.2242 = 1.258 an mph.
+    As a share of a typical square ball (bat 72, pitch 89 -> top ~ 109): expect about 14 of 100. The answer's "20 to 27" then needs 6 to 13 more from q(z).
+    (b) our "inches short of 37.7" is body-to-contact, = hands' reach + place on bat; say what the 5.9 scatter holds.
+    (c) order of magnitude: with the answer's table (taken as loss L(z) ~ .20-.27 at 5 in toward hands, linear ~ .045 an inch past 1.5 in; cliff at the tip),
+        what SD of z lets a band reach MLB's hard share of 42-45 (low) / 54-63 (10 to 25) and mean speed lost .16 / .11-.13 (Tables 1, 2)?
+        Mean loss from place alone must be < the whole mean speed lost (which also holds off-center loss). Labelled order of magnitude.
+    The answer's "five times too small" supported if our loss at 5 in short is < 1/4 of a defensible physical loss at the same PHYSICAL place; it fails as
+    stated if "5 in short of 37.7" is not 5 in toward the hands on the bat.
+(3) CAP. paid = bat - .9*1.4*ln(1+exp((dv-2.1)/1.4)); print loss (bat mph and exit mph, x1.258) and the marginal share counted at dv = 0,+1,+2,+4,+6,+8.
+    Then find the step that fitted it in state.md/docs and the MLB row used. "Noise could explain it" if the row is exit speed against MEASURED bat speed
+    over the hitter's mean, with no error-in-variables correction.
+(4) GLANCE. P(glance | inches under d) = 1 - 1/(1+((d+.0317)/1.5291)^2.675) (d>-.0317), over: 1.6758, 1.835. Print at d = .5,1,1.5,2,2.5.
+    With collide() copied from pitch.js (read, not changed): bat 72/76/80, pitch 89/95 (vb .915x), fall 6, climb 10: launch and speed by d, as written (met.ev)
+    and losses paid (top x (1-lossOff), along-bat loss 0). Which d give launch 25 up AND 95 up; P(glance) there. A crude population (d ~ truncated normal
+    s 1.45 in; bat N(72,4.5); climb N(10,8)) for the share of would-be 95+/25+ balls the glance takes: labelled crude, not the engine's own population.
+    "Glanced ball can still carry 95 in our model": yes if any d with P(glance) > .2 gives 95 up as written.
+    Bench coll737.js only if it gives this directly and fast.
+(5) List of the answer's wrong descriptions of our model: from the code read.

@@ -1,0 +1,17 @@
+ALL POST (chosen after the first results). untracked of 100 among balls 95 up, by year: 10.6 5.8 5.0 | under 85: 5.6 2.1 2.2
+low bands 2+3, lost per 3 in nearer body, cells held, by intercept_x range: under 30 +0.0730 (0.0023) n 9538 | 30-36 +0.0366 (0.0015) n 16208 | 36-42 +0.0064 (0.0012) n 17814 | 42 up -0.0348 (0.0011) n 14845
+low   same on inside-tercile pitches only: +0.0523 (0.0013) n 20291 | outside tercile only: -0.0224 (0.0008)
+low   ix 32-38 (the answer's "optimal")  bands 1, 2+3, 5, 6 less 4: -13.6 -7.8 -2.0 -21.4 (err 1.2 0.7 0.7 1.1) | lost x100 2+3: +1.99 (0.14) | n 45665
+low   ix 38-44                           bands 1, 2+3, 5, 6 less 4: +6.8 +6.3 -13.3 -26.8 (err 1.0 0.7 0.7 0.9) | lost x100 2+3: -1.38 (0.14) | n 45018
+low   ix 26-32                           bands 1, 2+3, 5, 6 less 4: -19.9 -17.4 +14.8 +1.8 (err 1.6 1.0 1.2 1.9) | lost x100 2+3: +5.47 (0.24) | n 23618
+low   best intercept_x by band (quadratic, cells held, ix 27-48): 41.4 40.7 38.9 36.6 31.9 31.0 | mean lost there 0.110 0.109 0.115 0.122 0.135 0.275 | curvature, lost per (3 in)^2 0.0078 0.0088 0.0087 0.0081 0.0053 0.0022
+low   climb held too (5 deg cells): bands 2+3 less 4: all -1.0 (0.4) | in -10.7 (0.9) | out +6.3 (0.6)
+low   mean bat speed by band, out | in: 66.5 68.8 70.0 70.9 71.4 71.8 | 63.9 68.2 70.8 72.5 73.8 73.8
+10-25 bands 2+3, lost per 3 in nearer body, cells held, by intercept_x range: under 30 +0.0649 (0.0026) n 4436 | 30-36 +0.0421 (0.0019) n 8538 | 36-42 +0.0141 (0.0014) n 9698 | 42 up -0.0386 (0.0015) n 6774
+10-25   same on inside-tercile pitches only: +0.0498 (0.0015) n 9886 | outside tercile only: -0.0220 (0.0010)
+10-25   ix 32-38 (the answer's "optimal")  bands 1, 2+3, 5, 6 less 4: -25.5 -13.0 +0.9 -25.4 (err 2.2 0.9 0.9 1.7) | lost x100 2+3: +2.63 (0.19) | n 25527
+10-25   ix 38-44                           bands 1, 2+3, 5, 6 less 4: +0.8 +4.8 -14.6 -42.7 (err 1.6 0.9 1.1 1.4) | lost x100 2+3: -0.88 (0.17) | n 22341
+10-25   ix 26-32                           bands 1, 2+3, 5, 6 less 4: -26.4 -19.8 +18.1 +5.1 (err 2.3 1.4 1.3 2.4) | lost x100 2+3: +5.76 (0.33) | n 13485
+10-25   best intercept_x by band (quadratic, cells held, ix 27-48): 43.3 41.7 39.6 37.3 33.3 28.0 | mean lost there 0.085 0.086 0.080 0.078 0.079 0.135 | curvature, lost per (3 in)^2 0.0081 0.0088 0.0091 0.0084 0.0066 0.0033
+10-25   climb held too (5 deg cells): bands 2+3 less 4: all -3.4 (0.6) | in -13.8 (1.0) | out +5.0 (0.9)
+10-25   mean bat speed by band, out | in: 68.6 69.5 70.6 71.3 71.7 71.8 | 66.5 68.7 71.0 72.6 73.8 74.6
