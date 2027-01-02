@@ -45202,3 +45202,59 @@ Every row, with its words, file and line: `out/rows57.txt`.
 - **What cancels:** double pushes against too few bases for the batter with nobody on; errors dearer against errors still too few (1,208 for 1,327); the steal's count short on fewer steals (18), errors left out of the chance (6), early breaks (2) and luck (8.5).
 - **Told and got (mine): three of five,** and one of the two misses was luck.
 - **Ruled, Claude's defaults:** (1) `joined3` stays the working set; `y6` is not judged. (2) **One revision, step 7b2y3d2 (report 747), the one build now:** the rows' form mended so that, played on MLB's own base states and outs, they give back MLB's own share for the batter and for every runner in every state with 30 plays (the reviewer's table is the test, written down before any word is counted); forced as a rule; the steal's chance by third taken or not and `who` by base; the tests made to run the live sites; small mends (`tweak.js` refuses an unknown kind; `gamecheck.js` names the right fielder and takes only positions that can be charged). (3) Then the pass rule and the judged play on 699 to 702, with the chances' sum as the guard.
+
+### 746. Step 7b2h7b: the flight with the bat's tilt and the pitch's height, nothing fitted. **MLB's contrasts stand: at launch 30 to 45, 10 degrees more barrel tilt is worth 4.9 ft less at the opposite line than in the middle (error .4), 6.2 less with the pitch's place held (.6). Turning the spin's axis by the tilt, by geometry alone, gives the right sign there at a fifth to a quarter of the size (-1.2 ft), but nearly all of it in hang (-.066 s for MLB's -.077), and the wrong sign at the pull line. Starting each ball at its own height gives .7 to 1.0 ft a foot for MLB's 3.6 to 6.5. Sidespin's drag at 1 leaves the opposite line 11 ft long. No flight brings all five sides in** (Jan 2, 2027; branch `claude/r24-07b2h7b`; `tools/lib/audit/r24-07b2h7b/`, `plan.md` pushed before any row or ball; a sandbox paper, NO VERDICT; nothing in `js/` or `tools/tests`; no season, no seed)
+*MLB 2024 to 2026, no Denver, 88 mph up. Sides run from the opposite line to the pull line. MLB's errors are by batter. Ours: six deals, the spread of one deal in brackets (the mean's error is that over 2.4).*
+
+**0. Proof.** test34's part A2 comes back to the digit. 732's 30 cells of feet by side and launch come back within .34 ft (gate 1). My copy of the bench, height 3 and no turn, lands every ball where 732's does. 83,721 timed balls: all join to a pitch's place, 80,388 to a tilt.
+
+**1. MLB's rows, feet, launch 30 to 45** (31,608 balls). "Place" = the pitch's height and side held; the height row also holds the tilt. The last two columns are the contrasts; those under plain and place for tilt and height judge.
+| | six sides | opposite less middle | pull less middle |
+|---|---|---|---|
+| Tilt, 10 degrees: plain | -3.9 -1.9 +.8 +1.2 +1.7 +.9 | **-4.9 (.4)**; years -4.6 -5.3 -4.6 | **.0 (.4)**; +.6 +.2 -.7 |
+| place | -1.3 +1.3 +4.7 +5.1 +4.5 +2.1 | **-6.2 (.6)**; -6.2 -6.2 -5.9 | **-2.8 (.7)**; -1.6 -3.1 -3.3 |
+| within batter | +4.2 +3.1 +6.9 +6.5 +6.4 +2.4 | -2.5 (1.0) | -4.3 (.9) |
+| Pitch height, a foot up: plain | +5.2 +3.5 +2.2 +2.5 +2.2 +1.7 | **+2.8 (.5)**; +2.5 +3.1 +2.9 | **-.6 (.5)**; -.5 -1.3 .0 |
+| place, tilt held | +3.6 +4.4 +6.0 +6.5 +5.7 +3.6 | **-2.7 (.6)**; -3.1 -2.6 -2.2 | **-2.7 (.7)**; -1.7 -3.7 -2.4 |
+| within batter | +8.8 +6.3 +8.1 +7.7 +7.4 +3.4 | +1.0 (1.0) | -4.5 (.9) |
+| Climb, 10 degrees: plain | +.2 +3.0 +4.2 +4.3 +3.9 +1.1 | -4.1 (.5); place -4.5; within -3.1 | -3.1 (.6); -2.4; -1.0 |
+| Bat toward pull, 10 degrees: plain | -5.9 -4.5 -2.9 -2.2 -1.9 -.8 | -3.3 (.5); place -2.5; within -1.4 | +1.7 (.5); +1.8; +1.6 |
+
+- **Launch 20 to 29** is another shape. Tilt, plain: -5.8 -3.7 -2.4 -2.5 -4.1 -6.9 (contrasts -3.3, -4.5); place: -5.0 -3.3 -3.3 -5.9 -10.1 -14.3 (**-.4 (.6)**, -9.6). Height with tilt held: -.9 to -13.5, so a lower pitch there carries FARTHER to the pull side.
+- **Hang at like distance, launch 30 to 45, hundredths of a second for 10 degrees of tilt:** -11.3 -8.2 -4.0 -3.7 -4.3 -2.6; opposite less middle **-7.4 (.7)**, place -7.7 (1.1); pull less middle +1.3 (1.2), -1.9 (1.7). More tilt takes hang away on every side. A foot of pitch height, tilt held: 0 to -6, neither contrast past two errors.
+
+**2. Ours beside them** (launch 30 to 45; no flight has a fitted constant)
+| | MLB | (i) today | (ii) own height | (iii) sidespin's drag 1 | (iv) axis turned | (v) undercut only |
+|---|---|---|---|---|---|---|
+| Tilt, opposite less middle: plain | -4.9 | +.1 (.2) | +.1 (.2) | +.1 (.2) | **-1.2 (.2)** | -1.4 (.2) |
+| place | -6.2 | +.2 (.5) | +.2 (.5) | +.2 (.5) | -1.2 (.5) | -1.3 (.5) |
+| Tilt, pull less middle: plain | .0 | -.2 (.4) | -.2 (.4) | -.2 (.4) | **+1.1 (.4)** | +2.7 (.4) |
+| place | -2.8 | -.1 (.7) | -.1 (.7) | -.1 (.7) | +1.2 (.6) | +2.9 (.7) |
+| Height, opposite less middle: plain | +2.8 | .0 (.4) | .0 (.4) | .0 (.4) | +1.2 (.4) | +1.4 (.4) |
+| place | -2.7 | +.2 (.7) | +.2 (.7) | +.2 (.7) | +.1 (.8) | +.2 (.7) |
+| Height, pull less middle: plain / place | -.6 / -2.7 | +.3 / +.2 | +.3 / +.3 | +.3 / +.3 | -.8 / +.2 | -2.0 / +.2 |
+| A foot of height, six sides, place | 3.6 to 6.5 | -.1 to +.3 | **.7 to 1.0** | -.1 to +.3 | -.1 to +.2 | -.1 to +.3 |
+| Tilt's hang, opposite; pull less middle, .01 s, place | -7.7; -1.9 | -.4; -.7 | -.4; -.7 | -.4; -.7 | **-6.6; +7.7** | -4.1; +3.3 |
+| Climb, opposite; pull less middle, plain | -4.1; -3.1 | -4.6; -2.4 | -4.6; -2.5 | -3.5; -1.5 | -3.5; -1.2 | -3.6; -.8 |
+- **Tilt at launch 20 to 29, plain:** (iv) gives -8.8 -7.1 -4.0 -.6 +3.5 +8.3 for MLB's -5.8 -3.7 -2.4 -2.5 -4.1 -6.9: too much at the opposite line, 15 ft the wrong way at the pull line. (v): -3.3 to +2.5. So neither turn is MLB's on the pull side, where a stiff turn must give lift back; MLB's balls lose carry and hang there.
+- 🚩 **A new miss, in the climb, at launch 20 to 29:** 10 degrees more climb costs our balls -8.8 -10.1 -9.5 -8.5 -12.6 -17.1 ft; MLB's +.3 +1.5 -1.2 -4.9 -9.9 -13.6. Ours charges about 9 ft too much at the opposite line. At 30 to 45 the climb's contrasts agree. *Not in the plan as a judging row; seen after.*
+- The bat's direction gives our flight nothing (contrast +.2 or less, either way; MLB -3.3). (iv) gives -.8 through its tie to tilt.
+
+**732's gates, as a read** (all games, 2024 with 2026; cells out)
+| | feet of 9 | seconds of 9 | sides of 5 (ours less MLB) | hang of 5 | homers of 100, 2024 / 2026 / 2025 | hook at the opposite line, ft |
+|---|---|---|---|---|---|---|
+| (i) | 4 | 7 | 3: +1.8 +1.2 +1.8 +.1 -4.4 | 3 | -.01 / -.12 / +.24 | 95 |
+| (ii) | 3 | 7 | 1: +1.4 +.8 +1.3 -.4 -5.0 | 3 | -.08 / -.20 / +.17 | 95 |
+| (iii) | 8 | 7 | 5: +15.9 +10.7 +4.1 +2.6 +4.4 | 2 | +.77 / +.63 / +1.07 | **102** |
+| (iv) | 8 | 7 | 5: +16.0 +10.5 +4.0 +2.5 +4.4 | 3 | +.79 / +.64 / +1.09 | **101** |
+| (v) | 8 | 6 | 5: +16.0 +10.6 +4.0 +2.5 +4.4 | 2 | +.76 / +.61 / +1.07 | **101** |
+- On 2025 (sides out): 5, 4, 5, 5, 5. **The hook is past your bound of 100 in all three flights with sidespin's drag at 1.**
+- Launch 30 to 49, 95 up, six sides: (i) +1.2 +3.4 +4.7 +5.1 +.7 -5.3; (ii) +1.0 +3.1 +4.4 +4.8 +.4 -5.6; (iii) **+11.1 +9.8 +7.3 +5.4 +2.3 +.6**; (iv), (v) within .1 of (iii).
+- The pulled row, homers and stayed in, less 732's made world (today's flight's, used for all five): (i) -5.3, -2.7 as 732; (ii) -5.7, -3.0; (iii) +1.3, +1.1; (iv) +1.3, +1.1; (v) +1.4, +1.1.
+
+**3. Tilt's spread, and our swing.** By third of pitch height (cuts 2.22 and 2.68 ft): 36.3, 32.1, 27.0 degrees, spread 5 to 6 in each. Between batters' means 3.8 with luck out; within a batter 5.5, and only 3.3 at like height. 8.2 degrees a foot lower. **Our swing already has both:** `SWING.dir.tilt` (33.2 degrees at 2.25 ft, 7 fewer a foot up, spread 5.5) and where the bat points (`pitch.js`, the direction's part). They steer the ball's direction; the flight isn't given either.
+
+**What cancels.** (1) In MLB's plain tilt row, steeper barrel against lower pitch (your 732c). (2) In (iii), the pull line comes right while the opposite side goes 10 to 16 ft long: the 1.472 was hiding the same amount there. (3) In (iv), lift lost opposite against lift gained to pull: no side's mean moves, so the turn is a spread, not a cure for a level. (4) In (iv) on high opposite balls the hang falls nearly as MLB's but the feet don't: lost lift costs a high ball little carry. MLB's balls lose the carry too. **What would do both isn't shown here.**
+**Told, yours: 3 of 5.** 1 right (-.1 to +.3). 2 wrong (.7 to 1.0, below your range, though under half of MLB's is right). 3 right (11.1). 4 wrong (sign right, a quarter of the size plain, a fifth with place). 5 right. **Mine: 3 of 6.** Right: 4 (no height contrast over 1 ft with tilt held), 5 (no side moves against (iii)), 6 (within batter still below 0, 2.5 errors). Wrong: 1 (I said 1.0 to 1.6 ft a foot), 2 (half: (iv) falls short, not over; the pull line's wrong sign I had), 3 ((v)'s contrast is the larger, not under half).
+**Claude's defaults.** Height at contact = `plate_z` as it is, no shift for a contact out front; unknown tilt = the mean, unknown height = 3 ft; slopes at the side's mean place, curves in height and side; flight (v) as the one extra form; three deals for homers. **Chosen or changed after rows were seen:** the public bat-direction column runs against the landing direction (-.7, both hands), so I turned it, as the plan said to check; the climb's miss at launch 20 to 29 is named though not planned; the made world is today's flight's.
+**Not done / not sure.** Our fits by year aren't shown. Our height and pull contrasts carry up to .9 ft of one deal's luck, and today's flight reads up to +.4 ft where the true answer is 0. The mean tilt is one number for all balls. The repository's tests weren't run (nothing in `js/` changed). **Next:** your ruling.
