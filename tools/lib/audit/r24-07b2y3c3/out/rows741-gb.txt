@@ -1,0 +1,14 @@
+the ground ball's 75 rows (695, 696, 697, 698)
+PROOF, balls in play a game, no fouls (/root/w/s31): MLB 51.28 | y5 51.12 (9727 games) | joined2 51.21 (9723 games) | joined2n 51.05 (9727 games)
+  errors alike, throw rows as read, y5 against joined2: 3 of 75 rows past two errors, 2 past three; root mean square 1.26
+  the null pair, throw rows as read: 3 of 75 rows past two errors, 0 past three; root mean square 0.88
+  the five words, as read and alike: y5 0.31/0.26 0.99/0.80 0.87/0.44 1.02/0.72 1.62/0.65; joined2 0.35/0.28 1.07/0.86 0.82/0.41 1.08/0.77 1.65/0.66; joined2n 0.44/0.32 1.09/0.92 0.85/0.42 1.05/0.73 1.44/0.51
+  as read, y5 against joined: 3 of 75 rows past two errors, 2 past three; root mean square 1.26
+  y5 against joined at two decimals (733's way): 1 of 75 rows past two errors, 0 past three; root mean square 0.88
+  y5 against joined: 1 of 75 rows past two errors, 0 past three; root mean square 0.88
+     E pitcher gone                               MLB 44.70 | 47.42 against 52.52 | -2.4 errors, toward
+  the null pair, joined against joinedn: 3 of 75 rows past two errors, 0 past three; root mean square 0.88
+     A hits, -99 to -27 degrees                   MLB 58.91 | 56.91 against 55.10 | +2.4 errors, toward
+     B hits, second                               MLB 10.76 | 11.86 against 11.14 | +2.1 errors, away
+     F throw, third                               MLB 1.43 | 1.29 against 1.11 | +2.1 errors, toward
+  y5 against joinedn: 3 of 75 rows past two errors, 0 past three; root mean square 1.05

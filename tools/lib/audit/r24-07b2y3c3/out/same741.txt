@@ -1,0 +1,13 @@
+joined2 695 games, pitches, balls in play (2430, 710821, 125216) the same in all three
+joined2 696 games, pitches, balls in play (2430, 709757, 123396) the same in all three
+joined2 697 games, pitches, balls in play (2430, 711921, 125465) the same in all three
+joined2 698 games, pitches, balls in play (2433, 708311, 123839) the same in all three
+joined2n 695 games, pitches, balls in play (2431, 708768, 125068) the same in all three
+joined2n 696 games, pitches, balls in play (2433, 705344, 123287) the same in all three
+joined2n 697 games, pitches, balls in play (2431, 709125, 124680) the same in all three
+joined2n 698 games, pitches, balls in play (2432, 706302, 123482) the same in all three
+y5 695 games, pitches, balls in play (2430, 710548, 125667) the same in all three
+y5 696 games, pitches, balls in play (2432, 710708, 122947) the same in all three
+y5 697 games, pitches, balls in play (2433, 707372, 124858) the same in all three
+y5 698 games, pitches, balls in play (2432, 708393, 123786) the same in all three
+seasons that differ: 0
