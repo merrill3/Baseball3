@@ -3,7 +3,7 @@ import sys,os; MB=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,
 K=['game_pk','at_bat_number']; C=K+['type','plate_x','plate_z','swing_path_tilt','attack_direction','batter','attack_angle']
 if not os.path.exists(TMP+'/place.pkl'): _=pd.concat([pd.read_csv(f,low_memory=False,encoding='utf-8-sig',usecols=C) for f in sorted(glob.glob('/root/w/bip/bip-*.csv'))]); _=_[_.type=='X'].drop_duplicates(K).drop(columns='type'); _.to_pickle(TMP+'/place.pkl')
 PL=pd.read_pickle(TMP+'/place.pkl').rename(columns=dict(plate_z='pz',plate_x='px',swing_path_tilt='ti',attack_direction='ad',batter='bat',attack_angle='aa_')); PL['game_pk']=PL.game_pk.astype(int); PL['at_bat_number']=PL.at_bat_number.astype(int)
-def add(d): n=len(d); x=d[K].astype(int).merge(PL,how='left',on=K); assert len(x)==n; d=d.copy(); [d.__setitem__(c,x[c].values.astype(float)) for c in ('pz','px','ti','ad','bat')]; d['ins']=d.px*np.where(d.L==1,1.,-1.); d['bk']=d.bat*2+d.L; return d
+def add(d): n=len(d); x=d[K].astype(int).merge(PL,how='left',on=K); assert len(x)==n; d=d.copy(); [d.__setitem__(c,x[c].values.astype(float)) for c in ('pz','px','ti','ad','bat')]; d['ins']=d.px*np.where(d.L==1,1.,-1.); d['bk']=d.bat*2+d.L; d['ad']=-d.ad; return d   # the public column runs against the landing direction (-.7, both hands): turned, plus = toward the pull side
 D=add(D); S['at_bat_number']=lib7.m.at_bat_number.astype(int).values; S=add(S); TIM=D.ti.mean()
 FL={'i today':dict(), 'ii own height':dict(h=1), 'iii m 1':dict(m=1.), 'iv axis turned':dict(m=1.,e=1,form='arrow'), 'v undercut turned':dict(m=1.,e=1,form='under')}
 def fb(w,d,h=0,e=0,**q):

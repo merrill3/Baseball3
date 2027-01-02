@@ -1,0 +1,6 @@
+88 up, launch 20 to 45, balls 64971 | cuts, ft 2.22 2.68
+low     third: balls 21657, tilt 36.3 sd 5.5, climb 10.9, bat direction -4.3
+middle  third: balls 21657, tilt 32.1 sd 5.1, climb 10.7, bat direction -1.4
+high    third: balls 21657, tilt 27.0 sd 5.7, climb 10.8, bat direction +1.1
+batters with 30 balls: 512; spread of their means 3.9 (luck taken out 3.8); within a batter 5.5
+degrees of tilt a foot of height: all -8.2, within batter -8.4; correlation -0.64, -0.79; within batter at like height, tilt sd 3.3
