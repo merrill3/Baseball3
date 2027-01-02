@@ -1,6 +1,7 @@
 # 7b2g4f: CHOSEN AFTER THE ROWS WERE SEEN.   python3 -I -B -W ignore after.py
 import sys,os,io,contextlib; H6=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H6)
-with contextlib.redirect_stdout(io.StringIO()): import part1,part2; from part2 import *
+import runpy; from types import SimpleNamespace
+with contextlib.redirect_stdout(io.StringIO()): part1=SimpleNamespace(**runpy.run_path(H6+'/part1.py')); globals().update({k:v for k,v in runpy.run_path(H6+'/part2.py').items() if k[0]!='_'})
 W3=('fouls and caught foul flies, like for like'); print('1.',W3); m1,o1=part1.m,part1.o; q=m1[(m1.ev>=95)&(m1.la>=25)]; cf=(q.fair&(q.p.abs()>45)); print('  MLB: foul by its file %.1f; caught past the line by Savant\'s mark %.1f; past 47 degrees %.1f'%(100*(~q.fair).mean(),100*cf.mean(),100*(q.fair&(q.p.abs()>47)).mean()))
 E=part1.E; b=np.digitize(q.ad,E); print('  MLB foul and caught foul by step',T([100*((~q.fair)|cf)[b==i].mean() for i in range(12)]))
 ng=o1.groupby('y').game.nunique().sum(); a=mlb(); gm=a[~a.high].game.nunique(); print('  hard air balls a game: MLB %.2f of them foul by file %.2f; '%(len(q)/gm,(~q.fair).sum()/gm),end='')
