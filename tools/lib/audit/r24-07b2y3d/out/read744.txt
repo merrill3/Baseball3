@@ -78,16 +78,16 @@ II. NOT INPUTS. What an error costs over the out it lost, runs, MLB's run table 
    the gap of y6f to MLB -0.039 (0.011)
 
 III. THE STEAL. MLB: 3,302 plays with a steal made a season, 159 errors on them (166 with the caught), 141 the catcher's
-  y6       steals made 2891 a season (second 416, third 0); with a throw 100.0 of 100; errors 124 a season [96, 130, 133, 139], of 100 steals 4.30, of 100 throws 4.30 (lever 4.65); by who {'C': 111.0, 'SS': 3.7, '2B': 3.0, 'P': 3.0, '1B': 3.0, '3B': 0.7}
-       second, nobody on third: extra bases 0 1 2 [0, 364, 4]; a man on third [17, 36, 4] (of 0 such steals); third [0, 73, 0]; from first to third or home on it 102 a season (MLB 127); runs on it 34
-  joined3  steals made 2910 a season (second 409, third 0); with a throw 100.0 of 100; errors 50 a season [44, 61, 47, 48], of 100 steals 1.72, of 100 throws 1.72 (lever 4.65); by who {'C': 50.0}
-       second, nobody on third: extra bases 0 1 2 [0, 158, 0]; a man on third [0, 21, 0] (of 0 such steals); third [0, 21, 0]; from first to third or home on it 45 a season (MLB 127); runs on it 10
-  y6n      steals made 2879 a season (second 416, third 0); with a throw 100.0 of 100; errors 124 a season [106, 142, 114, 136], of 100 steals 4.32, of 100 throws 4.32 (lever 4.65); by who {'C': 112.2, '1B': 3.7, 'P': 3.5, 'SS': 2.2, '2B': 2.0, '3B': 0.7}
-       second, nobody on third: extra bases 0 1 2 [0, 357, 2]; a man on third [23, 42, 0] (of 0 such steals); third [0, 74, 0]; from first to third or home on it 100 a season (MLB 127); runs on it 35
-  joined3n steals made 2946 a season (second 439, third 0); with a throw 100.0 of 100; errors 45 a season [47, 43, 43, 48], of 100 steals 1.54, of 100 throws 1.54 (lever 4.65); by who {'C': 45.2}
-       second, nobody on third: extra bases 0 1 2 [0, 122, 0]; a man on third [0, 26, 0] (of 0 such steals); third [0, 33, 0]; from first to third or home on it 37 a season (MLB 127); runs on it 15
-  y6f      steals made 2890 a season (second 417, third 0); with a throw 100.0 of 100; errors 143 a season [132, 139, 160, 143], of 100 steals 4.96, of 100 throws 4.96 (lever 4.65); by who {'C': 125.2, 'P': 5.2, 'SS': 4.2, '1B': 4.0, '2B': 2.7, '3B': 2.0}
-       second, nobody on third: extra bases 0 1 2 [0, 410, 5]; a man on third [29, 43, 5] (of 0 such steals); third [0, 82, 0]; from first to third or home on it 116 a season (MLB 127); runs on it 42
+  y6       steals made 2891 a season (second 2475, third 416); with a throw 98.5 of 100; errors 124 a season [96, 130, 133, 139], of 100 steals 4.30, of 100 throws 4.37 (lever 4.65); by who {'C': 111.0, 'SS': 3.7, '2B': 3.0, 'P': 3.0, '1B': 3.0, '3B': 0.7}
+       second, nobody on third: extra bases 0 1 2 [0, 364, 4]; a man on third [17, 36, 4] (of 1418 such steals); third [0, 73, 0]; from first to third or home on it 102 a season (MLB 127); runs on it 34
+  joined3  steals made 2910 a season (second 2500, third 409); with a throw 98.4 of 100; errors 50 a season [44, 61, 47, 48], of 100 steals 1.72, of 100 throws 1.75 (lever 4.65); by who {'C': 50.0}
+       second, nobody on third: extra bases 0 1 2 [0, 158, 0]; a man on third [0, 21, 0] (of 1324 such steals); third [0, 21, 0]; from first to third or home on it 45 a season (MLB 127); runs on it 10
+  y6n      steals made 2879 a season (second 2463, third 416); with a throw 98.6 of 100; errors 124 a season [106, 142, 114, 136], of 100 steals 4.32, of 100 throws 4.38 (lever 4.65); by who {'C': 112.2, '1B': 3.7, 'P': 3.5, 'SS': 2.2, '2B': 2.0, '3B': 0.7}
+       second, nobody on third: extra bases 0 1 2 [0, 357, 2]; a man on third [23, 42, 0] (of 1335 such steals); third [0, 74, 0]; from first to third or home on it 100 a season (MLB 127); runs on it 35
+  joined3n steals made 2946 a season (second 2507, third 439); with a throw 98.3 of 100; errors 45 a season [47, 43, 43, 48], of 100 steals 1.54, of 100 throws 1.56 (lever 4.65); by who {'C': 45.2}
+       second, nobody on third: extra bases 0 1 2 [0, 122, 0]; a man on third [0, 26, 0] (of 1437 such steals); third [0, 33, 0]; from first to third or home on it 37 a season (MLB 127); runs on it 15
+  y6f      steals made 2890 a season (second 2472, third 417); with a throw 98.7 of 100; errors 143 a season [132, 139, 160, 143], of 100 steals 4.96, of 100 throws 5.03 (lever 4.65); by who {'C': 125.2, 'P': 5.2, 'SS': 4.2, '1B': 4.0, '2B': 2.7, '3B': 2.0}
+       second, nobody on third: extra bases 0 1 2 [0, 410, 5]; a man on third [29, 43, 5] (of 1312 such steals); third [0, 82, 0]; from first to third or home on it 116 a season (MLB 127); runs on it 42
 
 IV. RUNS, HITS a team-game, the earned share (the game's count's error and the four seasons')
   y6 less joined3: runs +0.003 (0.031; seasons 0.016) at 4.336; hits -0.008 (0.033); earned share 0.9198 against 0.9270
