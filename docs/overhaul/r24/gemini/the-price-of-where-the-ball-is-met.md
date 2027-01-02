@@ -1,4 +1,4 @@
-# Outside question 35: the collision, the price of where the ball is met (drafted Jan 1, 2027; sent to the owner Jan 2, 2027, about 02:00 UTC)
+# Outside question 35: the collision, the price of where the ball is met (drafted Jan 1, 2027; sent to the owner Jan 2, 2027; ANSWERED 06:33 UTC: `answers/2027-01-02-0633-1.md`)
 
 *For us, not for the prompt. Drafted by a helper agent for the architect from `state.md` 737 and 737a (the main source), 734 and 734a, 604a and 596a. Checked by the architect the same day: Tables 1, 2, 3, 5 and 6 against 737's text, Table 4 and the turn's scatter against `out/part3.txt`, the formulas and constants against `pitch.js` (lines 543 to 579), `tune.js` and `joined.json`: all agree. It goes to the owner after question 34.*
 
