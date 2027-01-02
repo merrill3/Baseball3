@@ -4,7 +4,7 @@ const assert = require('assert');
 const { loadCore } = require('../lib/load');
 const { ratedPair } = require('../lib/testteams');
 const { check } = require('../lib/gamecheck');
-const KINDS = ['fumble', 'wild', 'catch', 'feed', 'dropOut', 'dropIn'];
+const KINDS = ['fumble', 'wild', 'catch', 'dropOut', 'dropIn'];
 const all = (row) => KINDS.reduce((o, k) => { o[k] = row; return o; }, {});
 function play(n, err, seed, see) { // n games with more errors than usual; see(play, the bases before, outs) on each ball in play
   const B3 = loadCore(), was = B3.ball.inPlay, out = [];
@@ -56,7 +56,7 @@ module.exports = function (t) {
     assert.ok(seen.C && seen.P && seen.SS && seen.n1 && seen.n2, JSON.stringify(seen));
   });
 
-  t.test('after an error: with the levers null, the old rule: a base each off a ground ball, the batter to first or second', () => {
+  t.test('after an error: null is the old rule (a base each off a ground ball, the batter to first or second), and a kind left out plays as null', () => {
     const two = {}; let n = 0;
     const B3 = loadCore(); assert.strictEqual(B3.tune.ERR.bases, null); assert.strictEqual(B3.tune.ERR.steal, null);
     play(3, {}, 'an:', (p, on) => {
@@ -65,5 +65,7 @@ module.exports = function (t) {
       for (let i = 0; i < 3; i++) if (on[i]) assert.strictEqual(p.runners[i], i + 2);
     });
     assert.ok(n > 8 && two[1] && two[2] && !two[3], n + JSON.stringify(two));
+    const log = (bases) => JSON.stringify(play(2, { ground: 0, fly: 0, bases }, 'an:').map((r) => r.log)), row = { bat: [0, 0, 1, 0], run: [[[1], [1]], [[1], [1]], [[1], [1]]] }; // only wild throws
+    assert.strictEqual(log({ fumble: row, catch: row, dropOut: row, dropIn: row }), log(null)); assert.notStrictEqual(log({ wild: row }), log(null));
   });
 };

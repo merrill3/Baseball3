@@ -935,7 +935,7 @@
   // third on a ball dropped in the outfield).
   function droppedBall(g, c, path, D, off, S, fd, tc, at, bb) {
     const outfield = B3.data.OUTFIELD.indexOf(fd.pos) >= 0;
-    const W = T().ERR.bases, L = W ? lostOutEnds(g, outfield ? W.dropOut : W.dropIn, off) : null;
+    const W = T().ERR.bases && T().ERR.bases[outfield ? 'dropOut' : 'dropIn'], L = W ? lostOutEnds(g, W, off) : null;
     const bExtra = !L && outfield && g.rng.chance(0.35) ? 2 : 1;
     const runners = [];
     const taken = {};
@@ -1195,16 +1195,7 @@
     if (back1 && back1.out) runners[0] = 0;
     if (choice === first && !firstOut) batterTo = 1; // an infield hit
     const rerr = ferr || (relay && relay.err);
-    if (ferr && E.bases) { // the failed feed's own row (ERR.bases.feed), in place of BALL.two.err's "goes far" and "the batter too"
-      const r = lostOutEnds(g, E.bases.feed, off);
-      ferr.adv = []; ferr.scored = []; // as below: who went past where the play without the error leaves them
-      for (let i = 2; i >= 0; i--) if (r.ends[i] !== null) {
-        if (r.ends[i] > runners[i]) { ferr.adv.push(i + 1); if (r.ends[i] === 4) ferr.scored.push(i + 1); }
-        runners[i] = r.ends[i];
-      }
-      if (r.batter > 1) ferr.adv.push(0);
-      batterTo = r.batter;
-    } else if (rerr && (!ferr || ferr.far)) {
+    if (rerr && (!ferr || ferr.far)) {
       let last = 5;
       for (let i = 2; i >= 0; i--) {
         const to = runners[i];
@@ -1226,7 +1217,7 @@
     else if (batterTo === 0) code = 'GO';
     else if (runnerOut || noOut || lostFC) code = 'FC';
     else { bad = lost > 0 && clean > 0 && g.rng.chance(MY.err === undefined ? M.err : typeof MY.err === 'object' ? 1 / (1 + Math.exp(-(MY.err.at + MY.err.v * (c.ev - 90) / 10))) : MY.err); code = bad ? 'E' : '1B'; if (bad) S.event(T0, 'error', { pos: fd.pos });
-      if (bad && E.bases) { const r = lostOutEnds(g, E.bases.fumble, off); batterTo = r.batter; for (let i = 0; i < 3; i++) runners[i] = r.ends[i]; } }
+      if (bad && E.bases && E.bases.fumble) { const r = lostOutEnds(g, E.bases.fumble, off); batterTo = r.batter; for (let i = 0; i < 3; i++) runners[i] = r.ends[i]; } }
     // The third out on a force or on the batter: no runs count (game.js applies it). Runs never count
     // on these plays, so runsCount stays unset.
     // Script: the throw(s), the runners.
@@ -1264,7 +1255,7 @@
   // An error: the batter is safe at first (or second), and runners move up `extra` bases past where they
   // were. kind: which row of ERR.bases says where they end instead, when that lever is set.
   function errorPlay(g, c, D, off, S, fd, t, at, bb, extra, single, kind) {
-    const W = kind && T().ERR.bases, L = W ? lostOutEnds(g, W[kind], off) : null;
+    const W = kind && T().ERR.bases, L = W && W[kind] ? lostOutEnds(g, W[kind], off) : null;
     const runners = [null, null, null];
     let last = 5;
     for (let i = 2; i >= 0; i--) {

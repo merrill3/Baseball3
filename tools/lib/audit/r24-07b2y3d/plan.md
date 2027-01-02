@@ -34,3 +34,8 @@ Known beforehand: only what the brief, 729, 740 and 741a print. Before `js/`: of
 4. An error's cost on `y6` is within two errors of MLB's .833: 7 in 10.
 5. Our steal-throw errors a season come in under MLB's 159 on made steals, because some of our steals have no throw: 3 in 5.
 6. Inputs read back within two errors in at least nine of ten cells: 7 in 10; the ones that miss are men pushed from behind.
+
+## Changed on the architect's answer, before any of our seasons was read (after MLB's shares were)
+- No row for the failed feed: `BALL.two.err` keeps its own two words. MLB's feed row is counted and printed beside ours, a read only.
+- Every kind's row may be left out, and then that kind plays as `joined3`. One more arm, `y6f` (`y6` without the fumble's row), to read the fumble's effect on the 75 apart.
+- Seasons begun with the first `y6` were stopped and deleted unread.

@@ -34,4 +34,6 @@ dropIn bat [0.8129, 0.1727, 0.0144, 0.0] (n 139)
    from 3: stayed [0.0, 1.0] (n 16) | went [0.0, 1.0] (n 16) (went thin, 5: one row)
 
 steal: 458 errors somebody moved on, of 9840 steals of second or third: {"p": 0.04654, "alone": [0.9827, 0.0173], "third": [0.3462, 0.6346, 0.0192], "who": {"C": 0.8996, "P": 0.0284, "SS": 0.024, "1B": 0.0218, "2B": 0.0175, "3B": 0.0087}}; alone n 347, a man on third n 54 (third scored on 54), steals of third n 57, scored on 57
-null copy adds ['BALL.nil']
+
+the feed's row is a read only (the architect): it stays BALL.two.err's and is not in the arms
+null copies add ['BALL.nil'] ; y6f is y6 without the fumble row
