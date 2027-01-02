@@ -1,0 +1,17 @@
+NUMBERS (error): sd 0.35 (1.21), W 2.36 (1.01), b 1.78 (2.75), g -0.54 (2.50), f 0.04 (0.39) | near 85.3 far 80.1 error 6.1, 1.04 s apart, read False
+1 first only, under .8 s               n   63 | MLB 65.1 (42 77 73) 11.0 | paper 79.5 (67 85 86) 4.3 | +1.2 errors; by MLB alone +1.3
+2 first only, .8 to 1.2                n  328 | MLB 45.1 (42 48 47) 2.7 | paper 34.3 (35 35 33) 9.1 | -1.1 errors; by MLB alone -3.9
+3 first only, over 1.2                 n  547 | MLB 18.6 (17 15 24) 2.9 | paper 15.0 (13 14 18) 13.2 | -0.3 errors; by MLB alone -1.3
+4 first only, second baseman           n  280 | MLB 26.1 (24 24 29) 2.6 | paper 26.4 (24 26 29) 14.5 | +0.0 errors; by MLB alone +0.1
+5 first only, short                    n  238 | MLB 11.8 (11 11 14) 2.1 | paper 3.5 (4 3 3) 13.8 | -0.6 errors; by MLB alone -4.0
+6 first only, third baseman            n  212 | MLB 14.6 (13 15 16) 2.4 | paper 1.6 (2 2 2) 12.6 | -1.0 errors; by MLB alone -5.4
+7 second only, over 1.2, near          n   73 | MLB 6.8 (9 0 11) 3.4 | paper 50.3 (55 48 49) 8.3 | +4.8 errors; by MLB alone +12.7 PAST THREE
+8 second only, under 1.2               n  120 | MLB 17.5 (12 20 21) 3.5 | paper 46.8 (49 44 47) 6.3 | +4.1 errors; by MLB alone +8.5 PAST THREE
+9 third only                           n   82 | MLB 20.7 (7 22 35) 8.0 | paper 33.3 (29 28 44) 11.9 | +0.9 errors; by MLB alone +1.6
+10 first+second, at first              n  288 | MLB 8.3 (6 10 9) 1.6 | paper 8.8 (10 7 9) 3.7 | +0.1 errors; by MLB alone +0.3
+11 first+second, at second, 10 to 25   n  140 | MLB 23.6 (24 32 16) 4.8 | paper 60.3 (59 68 56) 6.0 | +4.8 errors; by MLB alone +7.7 PAST THREE
+12 first+second, 1B own foot           n   60 | MLB 21.7 (18 21 25) 5.3 | paper 41.2 (57 34 36) 15.5 | +1.2 errors; by MLB alone +3.7
+13 first+third, at first               n  122 | MLB 24.6 (26 25 23) 3.9 | paper 25.0 (19 32 25) 4.7 | +0.1 errors; by MLB alone +0.1
+14 full, any base                      n  115 | MLB 34.8 (33 37 34) 4.4 | paper 74.8 (76 70 78) 5.4 | +5.7 errors; by MLB alone +9.0 PAST THREE
+15 count a season                      n 2014 | MLB 193.3 (171 194 215) 12.7 | paper 279.8 (276 272 291) 52.0 | +1.6 errors; by MLB alone +6.8
+past two 4, past three 4, of 15

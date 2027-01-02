@@ -1,0 +1,13 @@
+plays a season, MLB / paper, own foot then throw, by base first, second, third
+under 10  pitcher  catches   31 | 0+10 / 2+8 | 0+5 / 7+6 | 0+0 / 0+0
+under 10  first    catches   84 | 45+0 / 45+0 | 0+3 / 0+9 | 0+2 / 0+0
+under 10  second   catches   76 | 0+14 / 0+11 | 4+5 / 5+15 | 0+1 / 0+0
+under 10  third    catches   80 | 0+6 / 0+1 | 0+5 / 0+10 | 5+0 / 12+0
+under 10  short    catches   75 | 1+6 / 0+1 | 4+7 / 4+16 | 0+3 / 0+4
+  under 10 all: MLB 127, paper 154 a season
+10 to 25  pitcher  catches    6 | 0+3 / 0+2 | 0+1 / 1+2 | 0+1 / 0+0
+10 to 25  first    catches   38 | 10+0 / 16+0 | 0+4 / 0+6 | 0+0 / 0+0
+10 to 25  second   catches  116 | 0+14 / 0+16 | 4+7 / 8+23 | 0+1 / 0+1
+10 to 25  third    catches   59 | 0+4 / 0+0 | 0+1 / 0+7 | 1+0 / 6+1
+10 to 25  short    catches  106 | 1+4 / 0+2 | 3+7 / 9+23 | 0+2 / 0+3
+  10 to 25 all: MLB 66, paper 125 a season

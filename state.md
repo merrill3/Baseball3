@@ -45285,3 +45285,70 @@ Every row, with its words, file and line: `out/rows57.txt`.
   2. **One measuring step first, ours beside MLB's on ALL TOUCHED balls (7b2g4e, in the measuring slot after 748):** the ridge by pitch side and depth, loss from each side's own best depth; the spread of our place along the bat inside a band and the tip's and hands' loss by band from a run; our glanced against direction fouls among balls 95 up at 25 up, and by the bat's direction; exit speed for each mph over usual in three pieces with the same holds; foul share of touched balls by band.
   3. **Then the builds, in this order, each small and behind a lever, after the errors' builds, the throw home and the first look:** (a) the bat's speed by depth, at MLB's arc; (b) the fast swing paid in full to MLB's bend, refitted with (a) in; (c) hard air fouls by direction, the glance kept for soft balls; (d) the place along the bat: its scatter split from the reach, the best depth by pitch side, the tip as a fall past the end. **The judging row changes:** loss from each pitch side's own best depth, on all touched balls, not bands 2 and 3 less 4 and 5 on fair ones.
   4. **Every earlier reader of "hard-hit share by depth" on fair balls only** (728, 731, 734, 737) is read again with fouls in before it judges anything: on the list.
+### 748. Step 7b2f58: the doubled-off runner, the fourth paper: a race from the CATCH by who caught it and where he stands (paper only; no arm; NO VERDICT). **The paper fails its own rule: 4 of 15 judging rows are past three errors (none allowed), all of them at second base or with the bases full: the man on second only, near catches, 50.3 of 100 for MLB's 6.8. First base's three bands come within two errors, but only because the model's own error is wide. What does hold, counted without the model: WHO catches the ball gives most of first base's fall by itself (69, 39, 22 for MLB's 65, 45, 19). 🚩 Savant's distance is not where a low liner is caught (it puts the pitcher at 86 ft), and 742's near and far rest on it** (Jan 2, 2027; `claude/r24-07b2f58`; nothing in `js/` or `tools/tests`; no season, no seed; `tools/lib/audit/r24-07b2f58/`, `plan.md` pushed before any count)
+
+**Proof first.** Balls in play a game 51.3. 742's rows came back to the last digit: first only 31.0, second only 16.7, third only 20.7; first only by seconds 65.1, 45.1, 18.6. 2,014 catches. Rates are of 100 catches (2024, 2025, 2026), then the error.
+
+#### 1. The model and its five numbers, set one after the other
+He is out if the ball beats his way back after the catch. Own foot: the fielder runs to the bag. Throw: release, then feet at 110 a second, or the covering man if later. One runner a play, the surest. Runs, throws, leads (16.0, 19.5, 17 ft) and standing spots come from outside.
+| Number | Its own contrast in MLB's rows | Set at (error) |
+|---|---|---|
+| spread | first baseman's own foot, near half less far half: 85.3 less 80.1, error 6.1 | **can't be read**; the plan's fallback, .35 s |
+| way back, man on first | his own foot, all: 83.1 | 2.36 s (1.01) |
+| release and the "looks sure" bar together | the pitcher's throw to first: 57.4 | 1.78 s (2.75) |
+| more way back at second on a hard ball caught deep | second only, over 1.2 s, deep: 29.3 | **-.54 s (2.50): the wrong sign** |
+| more way back for a forced man on second | under 10 degrees, first taken less empty: +18.9 | +.04 s (.39): nothing |
+- The errors are wide because the redraws read the spread anew each time. With it held at .35: .14, .64, 2.31, .08 *(chosen after the rows were seen)*.
+- "Hard and deep" comes out negative because the plain race already gives 57.0 there for 29.3: at second the whole level is too high, so no deep extra is wanted.
+
+#### 2. The 15 judging rows (rule: at most two past two errors, none past three; a right model passes 88 times in 100)
+| Row | catches | MLB | paper | errors away: with the model's own | by MLB's alone |
+|---|---|---|---|---|---|
+| 1 first only, under .8 s | 63 | 65.1 (42 77 73) 11.0 | 79.5 (67 85 86) 4.3 | +1.2 | +1.3 |
+| 2 first only, .8 to 1.2 | 328 | 45.1 (42 48 47) 2.7 | 34.3 (35 35 33) 9.1 | -1.1 | **-3.9** |
+| 3 first only, over 1.2 | 547 | 18.6 (17 15 24) 2.9 | 15.0 (13 14 18) 13.2 | -.3 | -1.3 |
+| 4 first only, second baseman | 280 | 26.1 (24 24 29) 2.6 | 26.4 (24 26 29) 14.5 | .0 | +.1 |
+| 5 first only, short | 238 | 11.8 (11 11 14) 2.1 | 3.5 (4 3 3) 13.8 | -.6 | **-4.0** |
+| 6 first only, third baseman | 212 | 14.6 (13 15 16) 2.4 | 1.6 (2 2 2) 12.6 | -1.0 | **-5.4** |
+| 7 second only, over 1.2, near | 73 | 6.8 (9 0 11) 3.4 | 50.3 (55 48 49) 8.3 | **+4.8 FAILS** | +12.7 |
+| 8 second only, under 1.2 | 120 | 17.5 (12 20 21) 3.5 | 46.8 (49 44 47) 6.3 | **+4.1 FAILS** | +8.5 |
+| 9 third only | 82 | 20.7 (7 22 35) 8.0 | 33.3 (29 28 44) 11.9 | +.9 | +1.6 |
+| 10 first and second, at first | 288 | 8.3 (6 10 9) 1.6 | 8.8 (10 7 9) 3.7 | +.1 | +.3 |
+| 11 the same, at second, 10 to 25 | 140 | 23.6 (24 32 16) 4.8 | 60.3 (59 68 56) 6.0 | **+4.8 FAILS** | +7.7 |
+| 12 the same, first baseman's own foot | 60 | 21.7 (18 21 25) 5.3 | 41.2 (57 34 36) 15.5 | +1.2 | **+3.7** |
+| 13 first and third, at first | 122 | 24.6 (26 25 23) 3.9 | 25.0 (19 32 25) 4.7 | +.1 | +.1 |
+| 14 bases full, any base | 115 | 34.8 (33 37 34) 4.4 | 74.8 (76 70 78) 5.4 | **+5.7 FAILS** | +9.0 |
+| 15 the count a season | 2,014 | 193 (171 194 215) 13 | 280 (276 272 291) 52 | +1.6 | +6.8 |
+- **The eleven rows inside two errors are weak support:** by MLB's error alone nine rows are past three. *After the rows were seen:* with the spread held, rows 2, 5 and 6 also go out (-2.4, -3.0, -5.0), and no spread from .2 to 1.5 s brings row 7 under 44 or row 14 under 72.
+- **Second base, in seconds** *(after)*: to match MLB the man on second must be back sooner than the model has him, by .74 s (near), .51 (under 1.2 s), .42 (first taken, 10 to 25), .27 (deep), .17 (first taken, under 10). So one way back shared with first base is wrong, and the amount moves with the ball and the force.
+- **First base, long throws:** third's and short's throws come out too few (1.6 and 3.5 for 14.6 and 11.8). A spread of .6 to 1.0 s mends them and then overshoots the second baseman's (36 to 42 for 26).
+
+#### 3. What holds without the model *(chosen after the rows were seen; counts)*
+- **Who catches it is most of first base's fall.** The pitcher or first baseman catches 95 of 100 balls under .8 s, 36 at .8 to 1.2, 6 over. Giving each man his own average in every band: 69.0, 38.7, 22.0 for 65.1, 45.1, 18.6. Only the middle band is off, by 2.4 errors. Each man's average is from these same catches, so the level is given; the fall is not.
+- **The first baseman's own foot is flat** (90.9, 88.3 under 1.2 s; 55.6 over, THIN) and doesn't fall with distance: nearer a sure thing than a race.
+- 🚩 **The place of the catch is wrong.** Savant's distance, middle, first only: pitcher 86 ft, first baseman 113 (he holds at 88), second 159 (stands at about 146), third 140 (120), short 161 (147). It fits a landing place past the glove; I haven't shown that. So the feet, and our seconds worked out to that distance, run long, in 742's near and far too. Moving every catch in by 15, 25 or 35 ft doesn't save the paper: by MLB's error alone 8 to 10 of the first 14 rows stay past three.
+
+#### 4. Where our game's missing plays are
+No season of ours is on this machine; 710's printed counts are used. A season, MLB, the game as it is, the working arm `t12b` (710 has no later arm): under 10 degrees **123, 9, 8**; 10 to 25 **64, 63, 39**. So `t12b` makes 47 of 187: **140 missing, 115 of them under 10 degrees.** *(The brief says about 15 made and 175 missing; I didn't find that count.)*
+MLB's plays under 10 degrees on my count, 127 a season: **first baseman's own foot 45**, his throws 5; the pitcher's throws 15; second baseman 4 by foot, 20 by throw; short 5 and 16; third baseman 5 (his own bag) and 11. The paper has 154 there and 125 for MLB's 66 at 10 to 25.
+
+#### 5. What the engine would need (`ball.js`: `caughtBall`, `offense`, `defense`, `cover`, `backTime`)
+- **Who caught it: known** (`best.fd`), and the steal of the bag by his own foot exists, but only against a runner who "froze".
+- **The first baseman at the bag: half.** With first only he stands at 88 ft; with first and third he gets the "other" spot (108 to 117 ft), where MLB's makes 77 of 100 by his own foot (THIN). Nothing marks him as holding.
+- **The runner's feet off the bag at the catch: lacking.** A frozen runner is left at his feet at contact; only a going runner is moved on to the catch.
+- **Any race under 10 degrees: lacking.** That ball's type is "ground", so a runner who isn't going always gets back. Most of the 115 are here.
+- **The surest out, one a play: lacking.** It tries third, then second, then first, and can take more than one. **Force and a bar for a sure throw: lacking.**
+
+**What cancels:** in the count, too many at second against too few long throws to first; in `f`, a wrong level at second on both sides of the gap.
+**Told, the architect's:** 1 (three bands) held by the letter, on wide errors; 2 (near within two errors) no, 50.3; 3 (150 to 230) no, 280; 4 (a row out by three) yes; 5 (the engine lacks one) yes. **Mine:** the bands yes, by the letter; the spread readable, no; third and short too high, no, too low; 1B's own foot within two errors yes, by the letter; the paper passes (1 in 8), no; `f` above 0 only just, and not .1 to .5.
+**Claude's defaults:** the run, throw and cover constants; .35 s as the fallback; 150 ft and 90 mph for "hard and deep"; the fade of the force from 10 to 17 degrees (the last two shaped by rows 721 and 742 had printed); both errors together in the pass rule. Rows 7 and the deep input leave full counts out, as 742 printed them; the plan didn't say so. **Chosen after rows were seen:** `after58.py`, `place58.py`. Retrosheet wasn't used.
+
+### 748a. Ruling on 748 (the doubled-off runner, the fourth paper): **accepted. The paper fails, as the three before it: a race back to the bag can't be made to fit second base (the man on second only, near catches: 50 of 100 for MLB's 7). By 742a I brief no fifth paper. But the paper found where our missing plays are, and it is not a race: 115 of our 140 missing plays a season are line drives under 10 degrees, where our game lets a runner who isn't going always get back; and MLB's largest single play there is a sure thing, the first baseman catching the liner at the bag and stepping on it (45 of 127 a season). So the question for the owner is not "a fifth race" but whether to play these by MLB's measured shares by who caught the ball, or record the miss** (the architect, Jan 2, 2027)
+- **Merged** by squash; one conflict in `state.md`, both sides kept; marker search clean under its own label; 748 present once; files only its folder and `state.md`. A paper: nothing in `js/`.
+- **What fails:** 4 of 15 judging rows past three errors on the model's own wide error, and 9 by MLB's error alone; the count 280 a season for 193. Second base wants the runner back .2 to .7 s sooner than first base's clock, by a different amount in each kind of ball: one way back is wrong, and no spread mends it.
+- **What holds, with no model:** WHO catches the ball gives first base's fall by time in the air (69, 39, 22 for MLB's 65, 45, 19; the middle band 2.4 errors off). The first baseman's own foot is flat (90 of 100 under 1.2 s): a sure thing, not a race.
+- 🚩 **A trap for readers, new:** Savant's distance on a caught low liner is not where it was caught (it puts the pitcher's catches at 86 ft and the holding first baseman's at 113). 742's "near" and "far" and any seconds in the air worked out to that distance run long. On the list before R's final review, with the adverbs and the hand mark.
+- **A count of mine corrected:** I wrote that our game makes about 15 of these a season. 710's print says 47 of 187 on the ground ball of that time (8 under 10 degrees for MLB's 123; 39 at 10 to 25 for 64). The current working set's count isn't read.
+- **What cancels:** in the paper's count, too many at second against too few long throws to first.
+- **Told and got (mine): two of five by the facts** (a row out by three: yes; the engine lacks a part: yes; first's bands only by the letter; near catches no; the count no).
+- **Ruled, Claude's defaults:** (1) no fifth paper; the race is closed for R. (2) **To the owner, one question:** build the caught-liner double play from MLB's own shares (who caught it, who is on, how long in the air), as the errors' endings are built, or record it as a known miss. My pick: build it, small, after the throw home; record second base's shape as a known miss inside it. (3) The measuring slot goes to the bat: step 7b2g4e (737c's item 2, its first half).
