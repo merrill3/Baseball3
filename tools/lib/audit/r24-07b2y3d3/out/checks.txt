@@ -5,3 +5,4 @@ y8f 7 checksum 5599409e all checks passed
 y8f 8 checksum a473a45c all checks passed 
 y8n 7 checksum 8dd628a9 all checks passed 
 y8n 8 checksum 5d2acdbb all checks passed 
+all tests passed (452); boot check 0 console errors at both sizes; season test all checks passed
