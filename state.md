@@ -44890,3 +44890,71 @@ One of 2,014 low catches carries a listed word ("foul territory"); diving, leapi
 - 🚩 **Owed, a small measuring step when a slot is free:** which of the ground ball's 75 rows, the steal's 30 and `t16f`'s inputs read DEPTH on the infield from the hand-made mark. Each such row is 6 to 9 ft off and differs by park. Direction from the mark and everything in the outfield stand (the scale was fitted on 55,000 outfield catches to half a foot).
 - **A read for the fifth try, if it is opened:** ours snapped to the same 15 ft squares before the share of third's throws over 135 ft is set beside MLB's 41.
 - **Outside question 34 (pulled high flies) is sent to the owner now;** 35 (the collision) waits behind it; 36 is not written.
+
+### 741. Step 7b2y3c3: missed catches and drops, the judged play: **PASS. None of the eleven rows is past two errors (the furthest is second base's drops, +1.8), and every guard holds. First base is over MLB's again, 3.1 for 2.3, 1.1 errors.** (Jan 2, 2027; `claude/r24-07b2y3c3`; seasons 695 to 698, now spent; `tools/lib/audit/r24-07b2y3c3/`)
+
+**Before any fresh season.** The seven checksums (off, `joined2` and `y5` on seeds 7 and 8, both null copies) are as the brief gives them, all checks passed each. On 631 to 634 740's rows came back exactly: the sixteen, the inputs, the new word, runs, the 75 and the 30. `plan.md` was pushed with the rule word for word. Balls in play a game, fresh: MLB 51.27, `joined2` 51.21, `y5` 51.12, `joined2n` 51.05, `y5n` 51.02. All 40 plays finished (16 for the eleven rows, 12 for the 75, 12 for the 30); the recorders' games are the same.
+
+**1. The eleven judged rows** (error in brackets; the gap in errors, both sides' errors in squares)
+
+| | MLB | `joined2` | **`y5`, judged** | `y5n` (null copy, beside) |
+|---|---|---|---|---|
+| Drops of 1,000: first | 2.3 (.6) | 1.9 | **3.1 (.4) +1.14** | 2.6 +.51 |
+| Second | 4.0 (.6) | 1.9 | **6.3 (1.1) +1.81** | 5.8 +1.23 |
+| Third | 3.5 (.7) | 1.2 | **4.4 (.7) +1.03** | 4.3 +.90 |
+| Short | 4.9 (1.5) | 2.6 | **6.5 (1.6) +.70** | 6.4 +.76 |
+| Right | 2.2 (.3) | 2.1 | **1.8 (.2) -1.06** | 2.5 +.99 |
+| Missed catches a season, at first | 56 (8) | 0 | **64 (4) +.94** | 67 +1.15 |
+| At second | 25 (3) | 24 | **25 (3) -.15** | 31 +1.34 |
+| With none out | 26 (9) | 11 | **34 (3) +.84** | 37 +1.16 |
+| One out | 39 (4) | 13 | **35 (3) -.91** | 37 -.39 |
+| Two out | 22 (3) | 0 | **26 (3) +.85** | 28 +1.42 |
+| Outs lost to drops a season | 118 (6) | 94 | **120 (5) +.19** | 142 **+2.75** |
+
+Past two errors: `y5` none, `y5n` one, `joined2` six (four past three). Past three: `y5` none, `y5n` none.
+
+**2. The guards, all held**
+- **Inputs read back** (`y5`, our own error alone): none past three. The furthest is the infield liner, 9.9 of 1,000 for the lever's 7.6, +2.1. Outfield under 80 ft 1.20 for 1.41 (-1.8); 80 or more 6.8 for 7.6 (-1.3); liners under 80 2.5 for 3.0 (-1.4); the rest .73 for .81 (-.8). Infield fly +.4, pop +1.1. The chance per throw: none past 1.3; the pitcher at first 10.9 for 11.4.
+- **The new word in all:** 297 missed for the lever's 287, +.6 errors; the null copy 296 for 287; both 593 for 573, +.8.
+- **The 75, throws by own throws:** `y5` against `joined2` 1 ("pitcher gone", -2.4, toward MLB); the null pair 3, so 6 were allowed. With the throw rows as read both are 3. **The 30:** 0; the null pair 1, so 3 were allowed.
+
+**3. The verdict by the rule as written: PASS.**
+
+---
+*Apart from the verdict:*
+
+🚩 **Two readings I fixed in the plan beforehand.** (a) The rule says "fair catches", but its MLB numbers are 740's, which have foul catches in. I judged the rows that give the rule's own numbers. On fair catches only the five read -.1, +1.7, +.5, +.7, -.8 errors: PASS too. (b) The verdict is `y5`'s. The null copy's eleven would pass as well. One of its thin input cells doesn't: the pitcher covering home missed the one throw seen (4.0 errors, .03 expected). It is one play, in the copy that isn't judged.
+
+**Read, not gated**
+- **Center and left, the known miss, still there.** `y5`: center 2.4 for 1.8 (+1.8), left 1.9 for 3.0 (**-2.7**). `y5n`: center 3.1 (**+3.8**), left 2.7 (-.7).
+- **Outfield by kind, `y5`; `y5n`:** liners 2.6; 3.6 for 3.1. Flies 1.6; 2.1 for 1.7. Pops 3.6; 5.0 for 3.7. None past 1.7 errors; `joined2` misses all three by more than two.
+- **Outs lost to errors a season:** MLB 1,327 (31); `joined2` 1,127; **`y5` 1,207 (17)** [1,228 1,207 1,225 1,169]; `y5n` 1,227. By kind, MLB and `y5`: fumble 675, 528; wild 447, 290; feed (inside MLB's others) 196; missed catch 87, 74 (and 19 on failed feeds); drop 118, 120. The batter's own 1,045, 995; a man ahead 282, 213.
+- **A team-game:** reached on an error .218, `joined2` .190, `y5` .208; plays with an error, bunts out, .398, .329, .339.
+- **Both copies with the levers less both without:** runs -.019 (.016) [+.014 -.030 -.057 -.003]; hits -.015 (.021) [+.032 -.042 -.057 +.009]; earned share -.001 (.002) [-.006 +.002 0 -.001]. Nothing can be seen.
+- **The pitcher covering first:** 31 missed a season for MLB's 26, on 2,829 throws for its 2,201; on MLB's number of throws about 24.
+- **Where men end, of 100** (the next step's): the batter at second or better after a missed catch 8, ours 23; after an outfield drop 69, ours 24. The man on first taking two bases or more 21 and 59, ours 0 and 0.
+- **The architect's added row** (asked before any fresh season): games won by the home club of 100: `joined2` 50.3 (.6), `joined2n` 49.9 (.5), `y5` 49.7 (.5), `y5n` 50.0 (.5). Runs home less visitors -.23, -.26, -.31, -.22 (.04 each), as expected when the home club ahead doesn't bat in the ninth (*reasoned, not tested*). On 631 to 634 the same arms read 50.3, 49.5, 50.1, 50.3. **No sign of a home edge; `joined`'s 51.0 looks like luck.**
+
+**What cancels**
+1. **Outs lost to drops are level on rows that aren't:** all four infield spots over by .7 to 1.8 errors, left and right under, center over. The infield's four also leaned over in most of 740's reads, so a small lean over is likely there; no row proves it. Infield in all 4.0 for 3.8, outfield 2.1 for 2.3.
+2. Missed catches, both words, 93 for 87: the pitcher and first baseman over (31 and 31 for 26 and 26), short under (10 for 14).
+3. Outs lost are 120 short of MLB's, more than all of it fumbles and wild throws, which these words don't touch.
+
+**How much luck is in one play:** `y5` and its null copy are the same words, yet outs lost to drops read 120 and 142, and the far outfield drop 6.8 and 9.2. A level total in `y5` alone says less than it seems.
+
+**Told and got.** The architect's, 4 of 5: PASS, yes; first base over by more than one error, yes (1.14; the null copy .5); the new word within 1.5 errors, yes; center over by two *and* left under by one, **no** (center +1.8, left -2.7); runs within .03, yes. Mine, 6 of 7: wrong on short (told under, it's over).
+**Chosen after fresh rows were seen:** nothing; no reader was mended. **Claude's defaults:** the two readings above; inputs held to our error alone; the null pair's throw rows mended like `y5`'s; `y5n` played only for the eleven rows, as no guard reads it.
+**Next by the rule:** `joined3` is `joined2` plus `ERR.catch` and `ERR.drop`, off by default; 7b2y3d starts from it. Not made here.
+
+*The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".*
+
+### 741a. Ruling on 741 (missed catches and drops, the judged play): **PASS, recomputed by me. None of the eleven rows is past two errors on four fresh seasons (+1.1, +1.8, +1.0, +.7, -1.1, +.9, -.2, +.8, -.9, +.9, +.2), none past three, every guard holds. `ERR.catch` and `ERR.drop` join the working set: `joined3`. Runs don't move (-.019, error .016). And the fresh seasons show no home edge in our game (50.3, 49.9, 49.7, 50.0 of 100): 739's 51.0 was luck** (the architect, Jan 2, 2027)
+- **Merged** by squash; one conflict in `state.md`, both sides kept; marker search clean; 741 present once; files: its own folder and `state.md`. Nothing under `js/`. Seeds 695 to 698 are spent.
+- **The verdict by 740a's rule, recomputed:** eleven rows, the furthest second base's drops at +1.81; at most one past two was allowed. Guards: inputs none past three (the infield liner +2.1); the new word 297 for the lever's 287 (+.6: **the lean on 631 to 634 was luck, as 740a said the fresh seasons would show**); the 75 rows 1 against the null pair's 3; the 30 rows 0 against 1.
+- **A fault in my rule, caught by the session before any fresh row:** it said "fair catches" beside numbers that have foul catches in. Judged on the rows that give the rule's numbers; on fair catches only it passes too (-.1, +1.7, +.5, +.7, -.8).
+- **The working set is now `joined3`** (`tools/lib/audit/r24-07b2pt1/arms/joined3.json` = `y5`; seed 7 `98465d0a`, seed 8 `2a331326`; null copy `joined3n.json` `f953c0ae`, seed 8 `48ff13f4`; replayed by me, all checks passed). Off by default, like all of step 7b2.
+- **Recorded, not chased** (a passed build is not reopened for small misses on its spent seeds): all four infield spots read over MLB's drops by .7 to 1.8 errors (infield in all 4.0 of 1,000 for 3.8); center over and left under, the known miss of who stands there (740a; the null copy shows center +3.8, so the size isn't pinned); the pitcher covering first misses 31 a season for 26 on too many throws (650c); short's missed catches 10 for 14.
+- **What cancels:** outs lost to drops level (120 for 118) on infield over, left and right under, center over; missed catches 93 for 87 on pitcher and first baseman over, short under; outs lost to errors 1,207 for MLB's 1,327, and all of the 120 short is fumbles and wild throws, which are the ground ball's own.
+- **How much luck one play holds:** the judged arm and its null copy are the same words and read outs lost to drops 120 and 142. A level total on one arm says less than it seems; the rule's count over eleven rows is what carried the verdict.
+- **Told and got (mine): four of five** (center over by two and left under by one: no, center +1.8).
+- **Next, the one build: step 7b2y3d (report 744),** from `joined3`: where the batter and the runners end after an error that lost an out, by the kind of error (MLB's batter reaches second or better on 69 of 100 outfield drops, ours 24; after a missed catch 8, ours 23; a man on first takes two bases or more on 21 to 59 of 100 by kind, ours none), and the catcher's throw that gets away on a steal (MLB 166 a season, ours 47). *Claude's defaults, flagged:* where men end after a fumble or a wild throw is the errors' work and not a fifth try of the infield (the chance of a fumble or wild throw and the ground ball's races are not touched; the 75 rows guard it); the steal throw's error is an error's rate and not the steal's race, so it doesn't reopen the steal (689b; the 30 rows guard it).
