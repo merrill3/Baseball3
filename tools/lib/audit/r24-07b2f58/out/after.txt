@@ -1,0 +1,26 @@
+SPREAD HELD at .35 in the redraws: numbers 0.35 (0.00) 2.36 (0.14) 1.78 (0.64) -0.54 (2.31) 0.04 (0.08)
+  rows 1 to 14, errors away: +1.2 -2.4 -0.8 +0.0 -3.0 -5.0 +5.1 +4.4 +1.3 +0.2 +4.6 +1.9 +0.1 +5.7 | model errors 4.8 3.4 3.8 7.7 1.9 1.0 7.7 5.8 5.6 2.2 6.4 9.0 3.8 5.4
+spread 0.20: W 2.30 b 1.74 g -0.39 f 0.01 | rows 1 to 14 81 32 9 16 0 0 49 45 28 9 62 42 23 77 | count 263
+spread 0.35: W 2.36 b 1.78 g -0.54 f 0.04 | rows 1 to 14 80 34 15 26 3 2 50 47 33 9 60 41 25 75 | count 280
+spread 0.60: W 2.51 b 1.90 g -0.83 f 0.08 | rows 1 to 14 79 40 25 36 14 10 51 48 41 9 59 41 27 72 | count 306
+spread 1.00: W 2.81 b 2.19 g -1.27 f 0.19 | rows 1 to 14 77 47 34 42 26 22 51 48 48 11 56 50 29 72 | count 334
+spread 1.50: W 3.24 b 8.00 g -1.60 f 0.51 | rows 1 to 14 76 35 17 29 4 2 44 42 37 14 55 68 26 74 | count 280
+MLB                 65 45 19 26 12 15 7 18 21 8 24 22 25 35
+FIRST BASEMAN, first only: feet to the bag, 10th 50th 90th [7.0, 25.0, 48.0] | near 85.7 (68 96 89) 8.4 of 77 | far 80.5 (79 70 90) 5.7 of 77
+  first and second: feet [27.0, 46.0, 65.0]
+BAND under .8 s: caught by pitcher 43 first 52 second 2 third 3 short 0 | by who alone 69.0 | MLB 65.1 (42 77 73) 11.0 of 63 | second, short, third only: MLB 0.0 (0 0) 0.0 of 3 THIN, paper 10.1
+   first baseman 90.9 (67 100 93) 10.1 of 33 | pitcher 40.7 (36 44 43) 9.5 of 27 THIN
+BAND .8 to 1.2: caught by pitcher 7 first 29 second 17 third 31 short 16 | by who alone 38.7 | MLB 45.1 (42 48 47) 2.7 of 328 | second, short, third only: MLB 23.2 (19 29 22) 2.9 of 211, paper 11.2
+   first baseman 88.3 (84 86 96) 3.9 of 94 | pitcher 69.6 (50 80 88) 11.5 of 23 THIN
+BAND 1.2 up: caught by pitcher 1 first 5 second 41 third 20 short 34 | by who alone 22.0 | MLB 18.6 (17 15 24) 2.9 of 547 | second, short, third only: MLB 16.1 (16 13 20) 2.1 of 516, paper 12.0
+   first baseman 55.6 (29 50 71) 12.4 of 27 THIN | pitcher 100.0 (100 100 100) 0.0 of 4 THIN
+SECOND, 7 second only, over 1.2, near: MLB 6.8; no g, no f: 54.3; way back must change by -0.74 s; own foot of the paper's 16 of 100
+SECOND, 8 second only, under 1.2: MLB 17.5; no g, no f: 55.5; way back must change by -0.51 s; own foot of the paper's 24 of 100
+SECOND, second only, over 1.2, deep: MLB 29.3; no g, no f: 57.0; way back must change by -0.27 s; own foot of the paper's 0 of 100
+SECOND, 11 first+second, at second, 10 to 25: MLB 23.6; no g, no f: 58.5; way back must change by -0.42 s; own foot of the paper's 22 of 100
+SECOND, first+second, at second, under 10: MLB 38.5; no g, no f: 55.2; way back must change by -0.17 s; own foot of the paper's 18 of 100
+PLACE, first only, pitcher: feet from home 10th 50th 90th [70.0, 86.0, 111.0]; to first [38.0, 57.0, 77.0]
+PLACE, first only, first: feet from home 10th 50th 90th [92.0, 113.0, 137.0]; to first [7.0, 25.0, 48.0]
+PLACE, first only, second: feet from home 10th 50th 90th [144.0, 159.0, 182.0]; to first [67.0, 90.0, 118.0]
+PLACE, first only, third: feet from home 10th 50th 90th [116.0, 140.0, 164.0]; to first [131.0, 153.0, 175.0]
+PLACE, first only, short: feet from home 10th 50th 90th [144.0, 161.0, 181.0]; to first [118.0, 141.0, 160.0]
