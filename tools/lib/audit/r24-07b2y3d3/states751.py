@@ -1,7 +1,7 @@
 # 7b2y3d3 (751): of 100 errors of a kind (an error that lost an out), how many come in each base state and with two out, ours beside MLB's. Errors: sampling, or the spread between years (seasons) where larger. Counts only.   python3 -I -W ignore states751.py > out/states751.txt   (after read751.py: its packed rows)
 import sys,os; H2=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H2+'/../r24-07b2y3d')
 from shares744 import *
-K5=['fumble','wild','catch','dropOut','dropIn']; K6=K5+['feed']; ON=['-','1','2','12','3','13','23','123']; M0=mlb(); M=kinds(M0); A=('y8','y7','joined3','joined3n'); O={a:pd.read_pickle('/root/w/o741-%s.pkl'%a) for a in A}
+K5=['fumble','wild','catch','dropOut','dropIn']; K6=K5+['feed']; ON=['-','1','2','12','3','13','23','123']; M0=mlb(); M=kinds(M0); A=('y8','y7','joined3','joined3n'); O={a:pd.read_pickle('/root/w/o741-%s.pkl'%a) for a in A}; O={a:d[d.foul==0] for a,d in O.items()}   # ours holds fouls too
 gm=M0.game_pk.nunique(); print('balls in play a game: MLB %.2f'%(len(M0)/gm)+''.join(', %s %.2f'%(a,len(O[a])/len(O[a].groupby(['y','g'] if 'g' in O[a] else ['y',O[a].columns[1]]))) for a in A))
 def rate(d,x): # of 100
     n=len(d); p=x.mean(); q=p if 0<p<1 else (p*n+1)/(n+2); v=x.groupby(d.y.values).mean(); return 100*p,100*max((q*(1-q)/n)**.5,v.std(ddof=1)/len(v)**.5)

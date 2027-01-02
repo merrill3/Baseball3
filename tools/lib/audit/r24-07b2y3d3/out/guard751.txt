@@ -1,0 +1,6 @@
+y8 season sums mean 1224 se 11.9 | draws a season (fumble, wild) 2215.0 33393.0 | chance a draw x1000 [240.17   8.92   2.41  41.54   2.49   4.85]
+y7 season sums mean 1212 se 9.5 | draws a season (fumble, wild) 2169.0 33482.0 | chance a draw x1000 [239.2    8.88   2.43  41.57   2.5    4.85]
+joined3 season sums mean 1211 se 6.7 | draws a season (fumble, wild) 2175.0 33330.0 | chance a draw x1000 [239.67   8.89   2.41  41.5    2.5    4.83]
+y8n season sums mean 1205 se 6.1 | draws a season (fumble, wild) 2155.0 33517.0 | chance a draw x1000 [239.18   8.89   2.43  41.44   2.49   4.84]
+joined3n season sums mean 1213 se 7.4 | draws a season (fumble, wild) 2190.0 33364.0 | chance a draw x1000 [237.48   8.89   2.44  41.6    2.51   4.85]
+y8f season sums mean 1214 se 2.1 | draws a season (fumble, wild) 2188.0 33222.0 | chance a draw x1000 [239.55   8.91   2.42  41.56   2.5    4.86]

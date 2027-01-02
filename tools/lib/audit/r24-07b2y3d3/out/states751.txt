@@ -1,0 +1,95 @@
+balls in play a game: MLB 51.27, y8 51.14, y7 51.19, joined3 51.19, joined3n 51.18
+
+fumble: errors counted MLB 1697, y8 2126, y7 2050, joined3 2109, joined3n 2112
+  -            MLB  60.8 (3.2) | y8  60.1 (1.1) -0.2 | y7 60.6 | joined3 59.4 | joined3n 59.4
+  1            MLB  13.2 (0.9) | y8  17.3 (0.8) +3.3 | y7 17.6 | joined3 17.6 | joined3n 17.8
+  2            MLB   8.4 (0.8) | y8   7.3 (0.6) -1.1 | y7 6.8 | joined3 7.8 | joined3n 7.2
+  12           MLB   5.5 (0.9) | y8   6.2 (0.5) +0.6 | y7 7.0 | joined3 6.3 | joined3n 6.8
+  3            MLB   2.9 (0.4) | y8   2.3 (0.3) -1.2 | y7 1.7 | joined3 2.1 | joined3n 2.0
+  13           MLB   2.0 (0.3) | y8   3.3 (0.4) +2.4 | y7 2.5 | joined3 3.2 | joined3n 3.3
+  23           MLB   2.9 (0.4) | y8   1.4 (0.3) -3.2 | y7 2.0 | joined3 1.7 | joined3n 1.6
+  123          MLB   4.2 (0.5) | y8   2.2 (0.3) -3.5 | y7 1.7 | joined3 1.9 | joined3n 1.9
+  two out      MLB  33.4 (1.8) | y8  31.5 (1.0) -0.9 | y7 30.5 | joined3 33.2 | joined3n 31.1
+  somebody on  MLB  39.2 (3.2) | y8  39.9 (1.1) +0.2 | y7 39.4 | joined3 40.6 | joined3n 40.6
+
+wild: errors counted MLB 1113, y8 1171, y7 1219, joined3 1185, joined3n 1157
+  -            MLB  65.7 (1.8) | y8  72.2 (1.7) +2.7 | y7 73.2 | joined3 72.4 | joined3n 70.6
+  1            MLB   8.8 (0.8) | y8  10.2 (0.9) +1.2 | y7 10.0 | joined3 10.8 | joined3n 10.1
+  2            MLB  10.6 (0.9) | y8   7.4 (1.2) -2.1 | y7 7.5 | joined3 6.4 | joined3n 8.0
+  12           MLB   4.0 (0.6) | y8   3.1 (0.5) -1.1 | y7 2.4 | joined3 4.2 | joined3n 3.8
+  3            MLB   2.8 (1.2) | y8   2.6 (0.5) -0.1 | y7 1.8 | joined3 2.6 | joined3n 2.3
+  13           MLB   2.5 (0.5) | y8   1.1 (0.3) -2.5 | y7 2.5 | joined3 1.4 | joined3n 2.1
+  23           MLB   3.0 (0.5) | y8   1.6 (0.4) -2.1 | y7 1.5 | joined3 1.4 | joined3n 1.7
+  123          MLB   2.7 (0.6) | y8   1.7 (0.4) -1.5 | y7 1.1 | joined3 0.8 | joined3n 1.4
+  two out      MLB  31.9 (1.4) | y8  36.0 (1.4) +2.1 | y7 34.0 | joined3 34.9 | joined3n 35.2
+  somebody on  MLB  34.3 (1.8) | y8  27.8 (1.7) -2.7 | y7 26.8 | joined3 27.6 | joined3n 29.4
+
+catch: errors counted MLB 195, y8 278, y7 280, joined3 314, joined3n 303
+  -            MLB  57.4 (3.5) | y8  65.8 (2.8) +1.8 | y7 69.6 | joined3 67.5 | joined3n 68.3
+  1            MLB   7.7 (1.9) | y8  12.9 (2.2) +1.8 | y7 10.0 | joined3 7.0 | joined3n 8.3
+  2            MLB  14.9 (2.5) | y8   9.4 (1.7) -1.8 | y7 6.4 | joined3 7.3 | joined3n 8.6
+  12           MLB   4.6 (1.5) | y8   2.2 (0.9) -1.4 | y7 2.5 | joined3 6.1 | joined3n 3.0
+  3            MLB   2.6 (1.2) | y8   1.8 (0.8) -0.5 | y7 2.9 | joined3 3.5 | joined3n 3.3
+  13           MLB   4.1 (2.1) | y8   1.4 (0.8) -1.2 | y7 2.1 | joined3 2.5 | joined3n 0.7
+  23           MLB   5.1 (1.6) | y8   1.8 (0.8) -1.9 | y7 1.8 | joined3 1.0 | joined3n 3.0
+  123          MLB   3.6 (1.3) | y8   4.7 (1.3) +0.6 | y7 4.6 | joined3 5.1 | joined3n 5.0
+  two out      MLB  34.4 (3.8) | y8  35.6 (2.9) +0.3 | y7 36.8 | joined3 32.8 | joined3n 36.3
+  somebody on  MLB  42.6 (3.5) | y8  34.2 (2.8) -1.8 | y7 30.4 | joined3 32.5 | joined3n 31.7
+
+dropOut: errors counted MLB 216, y8 318, y7 362, joined3 350, joined3n 328
+  -            MLB  60.6 (3.3) | y8  58.8 (5.3) -0.3 | y7 59.9 | joined3 58.9 | joined3n 57.9
+  1            MLB  12.0 (3.3) | y8  17.3 (2.1) +1.3 | y7 19.6 | joined3 19.7 | joined3n 20.4
+  2            MLB  12.5 (2.3) | y8   9.7 (2.3) -0.9 | y7 6.6 | joined3 5.7 | joined3n 4.6
+  12           MLB   4.6 (1.4) | y8   5.7 (1.3) +0.5 | y7 7.2 | joined3 8.0 | joined3n 6.7
+  3            MLB   2.8 (1.2) | y8   2.2 (0.8) -0.4 | y7 1.4 | joined3 2.3 | joined3n 1.5
+  13           MLB   2.8 (1.1) | y8   3.5 (1.0) +0.4 | y7 1.9 | joined3 2.9 | joined3n 4.3
+  23           MLB   1.4 (0.9) | y8   0.6 (0.4) -0.8 | y7 1.9 | joined3 1.1 | joined3n 2.4
+  123          MLB   3.2 (1.3) | y8   2.2 (0.8) -0.7 | y7 1.4 | joined3 1.4 | joined3n 2.1
+  two out      MLB  31.9 (3.2) | y8  30.5 (2.6) -0.4 | y7 30.1 | joined3 30.3 | joined3n 33.8
+  somebody on  MLB  39.4 (3.3) | y8  41.2 (5.3) +0.3 | y7 40.1 | joined3 41.1 | joined3n 42.1
+
+dropIn: errors counted MLB 139, y8 171, y7 165, joined3 184, joined3n 176
+  -            MLB  50.4 (4.2) | y8  67.3 (3.6) +3.0 | y7 57.6 | joined3 64.7 | joined3n 56.8
+  1            MLB  19.4 (3.8) | y8  14.6 (2.7) -1.0 | y7 13.9 | joined3 15.8 | joined3n 11.9
+  2            MLB   9.4 (4.1) | y8   6.4 (1.9) -0.6 | y7 11.5 | joined3 8.2 | joined3n 12.5
+  12           MLB   9.4 (2.5) | y8   4.7 (1.9) -1.5 | y7 9.1 | joined3 7.1 | joined3n 8.5
+  3            MLB   3.6 (1.6) | y8   1.8 (1.0) -1.0 | y7 1.8 | joined3 0.5 | joined3n 2.8
+  13           MLB   4.3 (1.7) | y8   1.2 (0.8) -1.6 | y7 2.4 | joined3 1.6 | joined3n 4.0
+  23           MLB   2.9 (1.4) | y8   1.2 (0.8) -1.0 | y7 0.6 | joined3 0.0 | joined3n 1.1
+  123          MLB   0.7 (0.7) | y8   2.9 (1.3) +1.5 | y7 3.0 | joined3 2.2 | joined3n 2.3
+  two out      MLB  36.7 (4.1) | y8  30.4 (3.5) -1.2 | y7 29.7 | joined3 27.7 | joined3n 27.3
+  somebody on  MLB  49.6 (4.2) | y8  32.7 (3.6) -3.0 | y7 42.4 | joined3 35.3 | joined3n 43.2
+
+feed: errors counted MLB 620, y8 800, y7 717, joined3 874, joined3n 809
+  -            MLB   0.0 (0.2) | y8   0.0 (0.1) +0.0 | y7 0.0 | joined3 0.0 | joined3n 0.0
+  1            MLB  65.2 (1.9) | y8  65.1 (1.7) -0.0 | y7 68.3 | joined3 65.8 | joined3n 69.0
+  2            MLB   0.0 (0.2) | y8   0.0 (0.1) +0.0 | y7 0.0 | joined3 0.0 | joined3n 0.0
+  12           MLB  21.6 (1.9) | y8  22.2 (1.5) +0.3 | y7 20.6 | joined3 21.2 | joined3n 18.5
+  3            MLB   0.0 (0.2) | y8   0.0 (0.1) +0.0 | y7 0.0 | joined3 0.0 | joined3n 0.0
+  13           MLB   8.1 (1.1) | y8   7.5 (0.9) -0.4 | y7 6.6 | joined3 7.8 | joined3n 8.4
+  23           MLB   0.0 (0.2) | y8   0.0 (0.1) +0.0 | y7 0.0 | joined3 0.0 | joined3n 0.0
+  123          MLB   5.2 (0.9) | y8   5.1 (0.8) -0.0 | y7 4.5 | joined3 5.3 | joined3n 4.1
+  two out      MLB   0.0 (0.2) | y8   0.0 (0.1) +0.0 | y7 0.0 | joined3 0.0 | joined3n 0.0
+  somebody on  MLB 100.0 (0.2) | y8 100.0 (0.1) +0.0 | y7 100.0 | joined3 100.0 | joined3n 100.0
+
+five kinds: errors counted MLB 3360, y8 4064, y7 4076, joined3 4142, joined3n 4076
+  -            MLB  61.8 (1.6) | y8  64.1 (1.0) +1.3 | y7 64.8 | joined3 63.9 | joined3n 63.0
+  1            MLB  11.6 (0.6) | y8  14.8 (0.6) +3.8 | y7 14.8 | joined3 15.0 | joined3n 14.9
+  2            MLB   9.8 (0.5) | y8   7.7 (0.6) -2.8 | y7 7.2 | joined3 7.2 | joined3n 7.5
+  12           MLB   5.1 (0.6) | y8   4.9 (0.4) -0.2 | y7 5.4 | joined3 5.8 | joined3n 5.7
+  3            MLB   2.9 (0.3) | y8   2.3 (0.2) -1.3 | y7 1.8 | joined3 2.3 | joined3n 2.2
+  13           MLB   2.4 (0.3) | y8   2.5 (0.2) +0.1 | y7 2.5 | joined3 2.5 | joined3n 2.9
+  23           MLB   3.0 (0.3) | y8   1.4 (0.2) -4.5 | y7 1.7 | joined3 1.4 | joined3n 1.8
+  123          MLB   3.5 (0.3) | y8   2.2 (0.2) -3.0 | y7 1.7 | joined3 1.8 | joined3n 2.0
+  two out      MLB  33.0 (0.8) | y8  32.9 (0.7) -0.1 | y7 31.9 | joined3 33.1 | joined3n 32.7
+  somebody on  MLB  38.2 (1.6) | y8  35.9 (1.0) -1.3 | y7 35.2 | joined3 36.1 | joined3n 37.0
+
+All balls in play, of 100: 
+  -    MLB 56.7 | y8 57.4 | y7 57.3 | joined3 57.5 | joined3n 57.4
+  1    MLB 18.8 | y8 19.6 | y7 19.5 | joined3 19.5 | joined3n 19.5
+  2    MLB 7.9 | y8 7.4 | y7 7.5 | joined3 7.4 | joined3n 7.4
+  12   MLB 6.7 | y8 6.8 | y7 6.9 | joined3 6.9 | joined3n 6.9
+  3    MLB 2.5 | y8 2.2 | y7 2.2 | joined3 2.1 | joined3n 2.1
+  13   MLB 2.9 | y8 2.7 | y7 2.8 | joined3 2.8 | joined3n 2.8
+  23   MLB 2.1 | y8 1.7 | y7 1.6 | joined3 1.6 | joined3n 1.6
+  123  MLB 2.4 | y8 2.2 | y7 2.2 | joined3 2.2 | joined3n 2.2
