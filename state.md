@@ -45519,3 +45519,60 @@ MLB's plays under 10 degrees on my count, 127 a season: **first baseman's own fo
 - **What cancels:** after drops, outfield too far against infield too short (both pooled words); the 30-play line's kept luck above it against thrown-away plays below it.
 - **Told and got (mine on 747): 5 of 5 by the letter, two of them worth little** (every state passes by construction; .801 "by a hair").
 - **Ruled, Claude's defaults:** (1) the merged code stays, off. (2) **One small revision, 7b2y3d3 (report 751), nothing in `js/` but comments:** arm `y8` = each state's own counts plus ten plays of 747's chain, both out states; the steal's share lists tested again and the other gaps the review names closed (eight tests at most); `tweak.js` refuses a malformed lever. It is not a new try: nothing has been judged, and the form was chosen on held-out years, not on a judging row. (3) **Then the judged play on 699 to 702, a fresh session.** Its rule, written in 751a before any seed: the guard (the chances' sum); nothing else moved (the 75 and the 30 against BOTH null arms); the drawn endings fit the table; the state-mix rows read, not gated. (4) No third revision: if `y8` fails its proof, `y7` is judged as it stands.
+
+### 750. Step 7b2g4f: hard air fouls by the bat's direction, the fast swing's pay, the bat's speed by depth, ours beside MLB's. **Our glance rule sends 21 of 100 hard air balls foul, nearly the same in every direction; MLB has under 1 in the middle directions, ours 23 to 27. Put back by direction, our share is 13.6 for MLB's 14.4. Our line fouls alone are off both ways: too many to the opposite side, too few to pull. MLB's "+.15 past +4" holds on fair balls only: with fouls in it is +.74. Our bat gains about .6 of MLB's speed an inch** (measuring only, NO VERDICT; Jan 2, 2027; `claude/r24-07b2g4f`; nothing in `js/` or `tools/tests`; seasons 631 to 634, already spent; `tools/lib/audit/r24-07b2g4f/`, `plan.md` pushed before any count)
+*All touched balls unless a row says fair. Errors in brackets: MLB by batter, ours by season. Colorado out; our high parks out. "Paid" = a glanced ball's exit speed with the losses taken off; "as written" = the engine's own.*
+- **Proof.** Copy and repository, seed 7, recorder on: `7aa3cff8` off, `98465d0a` on `joined3`. MLB 356,391 fair and 372,109 fouls. In play a game: ours 51.0, 51.3, 51.2, 51.3, MLB 50.7, 50.9, 50.7. Our hard share by band 34.4, 44.8, 44.8, 41.7, 34.1, 16.3. MLB's hard air balls 42,603, 14.4 foul. MLB's three pieces on fair balls +.91, +.85, +.15; its arc +.315 (.007). All as 737c and 749 had them.
+- **The direction's sign** (plus = pull), fair balls pulled of 100 past +10 and under -10: MLB right-handed 84.3 and 23.5, left-handed 84.0 and 26.6; ours 85.7 and 25.0, 85.4 and 26.9.
+
+**1. Balls 95 up at launch 25 up, foul of 100, by the bat's direction** (ours paid, 88,491 balls; each row's errors .1 to 1.7)
+
+| Direction | <-20 | -20 | -15 | -10 | -5 | 0 | 5 | 10 | 15 | 20 | 25 | 30+ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| MLB | 77.6 | 35.3 | 12.8 | 4.4 | 1.0 | .3 | .9 | 5.3 | 22.9 | 52.6 | 81.6 | 93.5 |
+| Ours, all | 84.9 | 65.1 | 46.4 | 33.3 | 26.5 | 24.2 | 22.6 | 24.0 | 31.3 | 52.6 | 74.3 | 90.9 |
+| ours, glanced | 23.2 | 22.8 | 23.5 | 23.2 | 22.5 | 22.3 | 21.4 | 20.6 | 18.2 | 18.4 | 16.5 | 13.1 |
+| ours, by the lines | 61.7 | 42.3 | 22.8 | 10.1 | 4.0 | 1.8 | 1.2 | 3.5 | 13.2 | 34.3 | 57.9 | 77.8 |
+| ours, fair | 15.1 | 34.9 | 53.6 | 66.7 | 73.5 | 75.8 | 77.4 | 76.0 | 68.7 | 47.4 | 25.7 | 9.1 |
+| lines, of unglanced balls | 80.4 | 54.8 | 29.9 | 13.2 | 5.1 | 2.3 | 1.5 | 4.4 | 16.1 | 42.0 | 69.3 | 89.5 |
+
+- **Whole:** MLB 14.4 (.3), years 14.2, 14.6, 14.5. Ours 33.8 (.3): glanced 21.3, lines 12.6. As written 44.9: glanced 34.4, lines 10.5 (106,162 balls). **The glance's size turns on the speed (21 or 34); its flatness by direction and the lines' rows of unglanced balls don't.**
+- **Unlike sides, found after:** ours counts a caught foul fly as foul; MLB's foul file doesn't (they are in play there). Caught as in play, ours is 32.5 paid (43.7 as written), and 3.17 such fouls a game for MLB's .87, on 9.75 hard air balls for 6.05.
+- **Glanced balls put back by direction** (the engine's own direction rule run on each ball's recorded direction, place, turn, launch, speed and loss): caught as in play **13.6 (.2)** paid, 13.2 as written, for MLB's 14.4. By our own lines' share in the same step 14.0 and 13.8. With caught flies as fouls on both, 15.2 for about 15.5 (MLB's 1.1 caught past the line is read off Savant's mark, which is rough). The rule gives 14.0 on unglanced balls for a real 16.0, so it reads a little low.
+- **By step after that** (caught as in play): 77, 51, 25, 10, 4, 1, 1, 4, 14, 37, 62, 82. So the whole is near but the shape isn't: 12 to 15 points over MLB at -20 and -15, 9 to 19 under from +15 to +25.
+- **85 to 95 mph at launch 10 to 25:** MLB 23.9 (.4); ours 40.1 (.2) paid (glanced 20.9, lines 19.2), 34.6 as written (13.6, 21.0). MLB's middle steps (-10 to +5) .6 to 1.0; ours 22 to 25 paid, 12 to 16 as written. Put back: 23.4 paid, 24.8 as written. Here our lines give more than MLB on the pull side (unglanced, +10 to +20: 24, 57, 85 for 15, 43, 72) and by .7 to 4.7 at -20 to -5.
+
+**3. The bat's speed by depth, inside a batter, bands 2 to 5, mph an inch** (bats of 50 mph up; errors .003 to .008 MLB, .000 to .006 ours)
+
+| | all speeds | under 86 | 86 to 93 | 93 up | 36-42 in. less 12-18, mph |
+|---|---|---|---|---|---|
+| outside: MLB, ours | .134, .115 | .175, .130 | .182, .124 | .313, .216 | 3.8, 4.0 |
+| middle | .237, .161 | .222, .129 | .256, .151 | .359, .254 | 5.6, 5.0 |
+| inside | **.390, .213** | .363, .154 | .415, .194 | .467, .282 | 8.3, 6.2 |
+| all | .258, .157 | .251, .134 | .292, .149 | .379, .232 | 5.9, 4.8 |
+
+- Each year and season agrees within .02. MLB's proof pitch (four-seamers of 92 up, middle; all counts, fouls in) +.324 (.004), ours +.257 (.003): closer there than elsewhere. Our recording has no strikes, so hitter's counts can't be paired.
+- **With no floor at 50 mph** (after): inside +.416 for +.219, and 36 to 42 less 12 to 18 is 10.2 for 6.5, 749a's numbers. MLB has 3.4 of 100 swings under 50 mph at 12 to 18 inches, ours 1.1.
+- **Plain means by 3-inch step from 12:** MLB 66.4, 67.5, 68.7, 69.8, 70.7, 71.6, 72.2, 72.7, 73.0, 73.0, 73.0, 72.8; ours 66.1, 67.5, 69.0, 70.1, 71.0, 71.6, 71.9, 72.1, 72.0, 71.7, 71.3, 70.6. **Ours peaks near 35 inches and falls;** MLB's holds. On 93 up MLB still rises at 42 to 45 (75.2), ours peaks at 72.7.
+- **Spread:** SD 5.5 at 12 to 15 inches on both, 4.9 for our 5.2 in the middle, 5.4 for 5.3 far out (floor on). MLB's 10th and 90th go 59.1 and 73.0 (12 in.), 66.0 and 78.0 (30), 65.9 and 79.3 (45); ours 58.6 and 72.6, 65.2 and 78.0, 63.6 and 77.0. Inside pitches, inside a batter: MLB narrows 5.3 to 3.8 and widens to 4.4; ours stays 5.1 to 4.5.
+
+**2. Exit speed for each mph of bat speed over the hitter's own mean** (depth, place, kind and pitch speed held)
+
+| Launch 10 to 25 | below +2 | +2 to +4 | past +4 |
+|---|---|---|---|
+| MLB, fair only (737c's row) | +.91 (.02) | +.85 (.07) | +.15 (.06) |
+| **MLB, all touched** | +.49 (.02) | +.95 (.07) | **+.74 (.05)**; years .82, .69, .71 |
+| ours, measured bat speed, paid (as written) | +1.14 (+1.09) | +.71 (+.75) | +.23 (.04) (+.33) |
+| ours, the engine's own `dv`, paid (as written) | +1.12 (+1.08) | +.40 (+.50) | +.16 (.05) (+.27) |
+| ours, fair only, measured | +1.13 | +.68 | +.26 |
+
+- All launches: MLB all touched +.79, +1.67, +.39 (fair +.91, +.67, +.01); ours measured +1.00, +.56, +.25 paid, and +.23 from +2 to +4 by `dv`. **Ours hardly changes when fouls come in; MLB's changes a lot.**
+- 🚩 **Why, looked at after:** MLB's fouls alone give +.18, +.61, +1.23. Their mean exit speed is flat at 78.5 to 80 up to the hitter's mean and reaches 91 past +6; ours by the lines +1.27, +.55, +.24. MLB's foul share also falls with bat speed, 54 to 29 of 100 (ours 42 to 32). Leaving out fouls past 20 degrees keeps it (+.49, +.71, +.69). About 15 of 100 MLB fouls have no exit speed (8 on slow swings, 16 on fast). **I can't tell whether that flat stretch is how fouls leave or how Savant reads them,** so neither MLB row should set a bend alone.
+- **Exit speed by stretch** (under -2, to +2, to +4, past), mean: MLB 83.0, 88.5, 92.0, 95.0; ours paid 85.8, 92.7, 96.0, 97.8. Quartiles and 90th past +4: MLB 84.9, 105.4, 109.0; ours 91.1, 106.3, 109.3. Our excess is at the bottom, not the top.
+- **Where fast swings sit, in bands 5 and 6:** past +2 MLB 46.9 (.8) at launch 10 to 25 and 50.4 on all; ours 38.5 and 39.9. Past +4 54.9 and 57.5; ours 40.2 and 41.7.
+
+**4. MLB's ridge with kind and height held too** (inside, met 12 inches deeper than 39.5; hard share lost): MLB 23.1 (1.1) with speeds held, **23.1 (1.1)** with kind and height as well; ours 9.9 (.4) and 9.0 (.4). Mean exit speed 9.3 and 3.5 mph. By launch (under 10, 10 to 25, 25 up): MLB 9.3, 37.0, 30.7; ours **-7.7**, 15.0, 19.9. Kind and height explain none of it.
+- **What cancels:** the glance's 21 of 100 against line fouls too few to pull; line fouls too many opposite against too few to pull (the whole put back looks right); MLB's fouls against its fair balls in the last piece (+1.23 and +.15); our deep bats near MLB's against far-out bats too slow.
+- **Told and got, the architect: 1 yes, 2 and 3 by how it is counted, 4 and 5 no.** 1 yes (26.5, 24.2, 22.6). 2 no on all our fouls (0, 7 and 3 below), yes on line fouls alone (18, 24, 16). 3 yes like for like (13.6), no as planned (15.2). 4 no by measured speed (+.71), yes by the engine's `dv` (+.40). 5 no (+.213; under 86 mph +.154).
+- **Mine: 3 of 5.** 1 yes (glance flat within 3.1 points). 2 yes, barely (2.9 of 100 in the three middle steps). 3 no: the first piece is steeper (+1.12), the last equals MLB's fair row and is under its touched row. 4 yes. 5 no (5.5 for 5.5; with no floor 5.8 for 7.6).
+- **Claude's defaults:** the batter on one side of the plate as the unit (ours: and season); a landing direction past 45 degrees = foul in the put-back; habit 0 and control 1 there; 50 balls a batter and `dv` within 10 (737c's); overlap weights in part 4. **Chosen after rows were seen:** everything in `after.py` (caught flies like for like, the fair and foul split of part 2, no floor in part 3). **Mended after a first read:** part 2's floor of 50 mph was on MLB's side only; now on both (our last pieces moved by .01). One early request to Savant may have overlapped the next when I restarted the fetch; none was refused.
