@@ -1,0 +1,53 @@
+===== confirmed with notes
+My own code gives 753's numbers for gates (a), (b) and (c) from the replay's count files in /root/w/r753, and all three pass. I did not read or run the packet's gates753.py.
+
+- **(a)** 38,887 games over the 16 arm-seasons, 0 problems, every season whole with its ok mark.
+- **(b)** The six chances a draw, their errors and the six gaps match 753 to the printed digit. The largest gap is the feed's, -2.10 standard errors (limit 3).
+- **(c)** Chi-square 43.22 on 79 cells, simulated chance .565 (40,000 sets) and .566 (100,000 sets, another seed) for the packet's .571 (limit .02). The steal gaps are +.33, +2.66 and -.81 (limit 3).
+
+Notes:
+- **Gate (a)'s evidence:** the season logs hold only the count of games and pitches, not the words "all checks passed". The gate rests on the recorder's problem counts (`check` and `limitCheck`, 0 in every file). The words appear only in the seed-7 proof log.
+- **Gate (b)'s error:** the recorder keeps only sums and sums of squares of the chances, so my error is root of (mean square less squared mean) over root of the draws, the same form as the packet's. On these fresh seasons it is honest: single-season gaps between arms have a root mean square of .97.
+- **Other error forms:** the verdict does not hang on the form. With a binomial error every gap is under .4. With the spread of the four season means the largest is -2.10. Only a paired-by-season form puts the feed at -3.07, and that form throws -4.17 and +4.99 on the null pair, so it is too noisy to judge by.
+- **An unmarked error draw:** `y8` drew 179 infield-drop endings for 170 marked infield-drop errors. By my reading of the code (not tested), the other 9 come from the old fly-error chance on balls in the air under 10 degrees, which carries no mark and so sits outside gate (b)'s six kinds.
+
+No fact from memory was used. The repository was not written to. My scripts and outputs are gb.py, gc.py, gb.out and gc.out in the scratch directory.
+  OK  (a) games checked, all 16 arm-seasons; problems; bad games | packet 38,887 games, 0 problems; 9,720 to 9,723 an arm | mine 38,887 games (joined3 9,723, joined3n 9,720, y8 9,722, y8n 9,722), all regular; 0 problems, 0 bad games, 0 problem kinds; each .log's game count equals the recorder's; 16 of 16 ok marks
+  OK  (b) fumble: chance a draw x1,000 (error), y8 / joined3 / gap | packet 240.43 (1.07) / 238.07 (1.10) / +1.54 | mine 240.428 (1.069) / 238.073 (1.096) / +1.54; 8,852 and 8,582 draws
+  OK  (b) wild throw | packet 8.950 (.025) / 8.899 (.025) / +1.43 | mine 8.950 (.025) / 8.899 (.025) / +1.43; 132,721 and 132,476 draws
+  OK  (b) feed (the feedUp mark, before its first draw) | packet 41.51 (.08) / 41.75 (.08) / -2.10 | mine 41.506 (.080) / 41.750 (.084) / -2.10; 19,228 and 18,869 draws
+  OK  (b) missed catch | packet 2.441 (.011) / 2.468 (.011) / -1.77 | mine 2.441 (.011) / 2.468 (.011) / -1.77
+  OK  (b) outfield drop | packet 2.485 (.007) / 2.473 (.007) / +1.15 | mine 2.485 (.007) / 2.473 (.007) / +1.15
+  OK  (b) infield drop | packet 4.890 (.010) / 4.890 (.010) / .00 | mine 4.890 (.010) / 4.890 (.010) / -.00
+  OK  (b) same gaps, binomial error on the chance (root of p(1-p)/n), order fumble, wild, feed, catch, outfield drop, infield drop | packet not given | mine +.36 +.14 -.12 -.13 +.06 .00: all far inside 3
+  OK  (b) same gaps, error from the spread of the four season means (sd/2 each arm, unpaired) | packet not given (the spread between seasons is named as a read) | mine +1.94 +.41 -2.10 -.60 +.35 .00: largest 2.10, inside 3
+  OK  (b) same gaps, paired by season (mean of four differences over sd/2, 3 degrees of freedom) | packet not given | mine +2.78 +1.10 -3.07 -1.66 +1.29 -.32. The feed is nominally past 3, but at 3 degrees of freedom that is a two-sided chance of about .055, and the null pair y8n less joined3n shows -4.17 (feed) and +4.99 (catch) on the same form
+  OK  (b) what was drawn: errors of draws, y8 against joined3, binomial gap | packet named as a read, numbers not in 753 | mine fumble 2,095 / 2,055 (-.43); wild 1,181 / 1,153 (+.54); feed 773 / 805 (-1.20); catch 298 / 288 (+.42); outfield drop 315 / 317 (-.12); infield drop 170 / 163 (+.58)
+  OK  (b) is the draw-based error honest: root mean square of single-season gaps between arms, fresh seasons | packet 1.11 on the spent seasons (infield drop 1.52) | mine .97 over all kinds on 699 to 702 (fumble .79, wild 1.11, feed 1.01, catch .95, outfield drop 1.04, infield drop .86; 24 gaps a kind, largest 2.73)
+  OK  The chances' sum a season, y8 (read); joined3 mean | packet 1,224 1,234 1,238 1,196; joined3 1,198 | mine 1,224.5 1,234.1 1,237.8 1,196.1; joined3 1,198.1
+  OK  (c) endings drawn, lists, cells with 5 or more expected | packet 4,068 from all 80 lists, 79 cells | mine 4,068, 80 lists with draws, 79 cells; no key outside the table; every list's shares sum to 1
+  OK  (c) chi-square; a sound build's average | packet 43.2; 45.4 | mine 43.22; 45.43 exact (sum of 1 - share), 45.35 and 45.41 simulated
+  OK  (c) simulated chance | packet .571 (20,000 draws, seed 11) | mine .565 (40,000 sets, seed 75317, simulation error .0025); .566 (100,000 sets, seed 20270102). Within simulation noise of .571; the limit is .02
+  OK  (c) chance by season 699 to 702 | packet .59 .98 .76 .72 | mine .58 .98 .76 .72 (20,000 sets each)
+  OK  (c) chance by kind; under two out; two out | packet .29 to .68; .65; .41 | mine fumble .61, wild .29, catch .45, outfield drop .54, infield drop .68; .64; .40
+  OK  (c) my extra form: cells under 5 pooled into one rest cell a list | packet not given | mine 107 cells, chi-square 51.39 for an average 54.29, chance .589
+  OK  (c) endings compared with the log | packet 4,061 checked (7 more ended the game), all the drawn one | mine 4,068 draws, 7 ended the game, 4,061 compared, 0 not as drawn (the recorder's counts)
+  OK  (c) steal, second with third empty | packet 408 of 8,294; 4.92 for 4.84; +.33; by season +.4 +1.4 -.1 -.9 | mine 408 of 8,294; 4.92 for 4.84; +.33; +.4 +1.4 -.1 -.9
+  OK  (c) steal, second with third taken | packet 60 of 1,276; 4.70 for 3.36; +2.66; by season +2.0 +.7 +.5 +2.0 | mine 60 of 1,276; 4.70 for 3.36; +2.66 (+2.26 with the error from the observed rate); exact binomial chance of 60 or more .0068; +2.0 +.7 +.5 +2.0
+  OK  (c) steal, third | packet 66 of 1,630; 4.05 for 4.46; -.81; by season .0 -.4 -.7 -.5 | mine 66 of 1,630; 4.05 for 4.46; -.81; .0 -.4 -.7 -.5
+  OK  (c) y8n, second with third taken | packet 2.97 (-.78) | mine 39 of 1,313 = 2.97 (-.78); y8n's tables are identical to y8's
+  OK  Steal chances and errors recounted from the .st rows, a separate recorder | packet not given | mine made steals thrown on: 8,294, 1,276, 1,630 (barred: 161 and 21); 534 steal-error rows = 408 + 60 + 66
+  PROBLEM: Gate (a)'s evidence is the recorder's problem counts, not the words: the season logs (ARM-SEED.log) hold one line each with the count of games and pitches. 'all checks passed' appears only in the seed-7 proof log, /root/w/log753/setup753.out, 8 lines.
+  PROBLEM: The levers-off checksum 7aa3cff8 is in none of the replay's logs in /root/w/log753. The log has 98465d0a (joined3), 3465cbbb (y8), 8dd628a9 (y8n) and f953c0ae (joined3n) for the marked copy. So I could not confirm the replay note's 'four seed-7 checksums' for the levers-off one from the logs.
+  PROBLEM: Gate (b) cannot be recomputed below the recorder's sums: the files hold only, per kind and season, the draws, the chances summed, the chances' squares summed and the count drawn. My error is root of (mean square less squared mean) over root of the draws, the same form the packet states.
+  PROBLEM: An error draw outside gate (b)'s six kinds: y8 drew 179 infield-drop endings for 170 marked infield-drop errors (by season 40/38, 46/45, 52/49, 41/38; y8n 164 for 154). The other four kinds match exactly. Reading ball.js line 855, the likely source is the old fly-error chance (E.fly x hands) on balls in the air under 10 degrees, which has no mark. I did not test this. It is about 2 errors a season; its count in joined3 cannot be read from the recorder's files.
+  PROBLEM: The paired-by-season error form puts the feed at -3.07, nominally past 3. I do not read it as a fail: it has 3 degrees of freedom (two-sided chance about .055), and the null pair y8n less joined3n shows -4.17 and +4.99 on the same form. joined3's feed chance (41.750) is the odd one of the four arms (the other three are 41.49 to 41.57).
+  PROBLEM: The steal's +2.66 (second with third taken) is the nearest thing to a miss, as 753 says. The exact binomial chance of 60 or more of 1,276 at .0336 is .0068 one-sided, so one of three classes that far out either way happens in roughly 1 sound build in 25 to 45. The packet's 'about 1 in 40' is fair.
+  NOT CHECKED: Gate (d), the ground ball's 75 rows and the steal's 30: not my job here.
+  NOT CHECKED: The reads (section 3 of 753), beyond the chances' sum a season.
+  NOT CHECKED: The seasons were not replayed by me: every number comes from the other checker's count files in /root/w/r753. I did not verify that those files come from the merged tree, beyond each log's game count equalling the recorder's.
+  NOT CHECKED: Whether `check` and `limitCheck` catch what they should: I only read rec753.js and took its problem counts.
+  NOT CHECKED: That each drawn ending reached the game log as drawn: taken from the recorder's own count (0 mismatches of 4,061), not recomputed from the .ev rows.
+  NOT CHECKED: The cause of the 9 extra infield-drop endings: inferred from the code, not tested by a play.
+  NOT CHECKED: The spent seasons 631 to 634 and the packet's gates753.py (neither read nor run).
+  NOT CHECKED: tools/test.js, gametest, the boot check and the season test: not run.

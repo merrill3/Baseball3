@@ -1,0 +1,67 @@
+===== confirmed with notes
+The replay confirms 753: every gate number and every read came back the same from my own plays of seeds 699 to 702, made from a copy of the merged tree.
+
+- **Proof:** the four seed-7 checksums match and each run ends "all checks passed". The marked copy (c740 with `marks753.py` and `rec753.js`) gives the same checksums, so it plays the same games. The marks are only in the copy; the repository's `js/` has none.
+- **Outputs against the committed `out/` files:**
+  - `gates753.txt`, `rows753-gb.txt` and `rows753-st.txt` are byte for byte.
+  - `reads753.txt` (100 lines) and `more753.txt` (85 lines) are identical in every line the scripts print. The committed files each carry two extra lines at the end, a blank and the Retrosheet notice, which the scripts do not print.
+- **MLB side of gate (d):** remade in full, with nothing fetched and no network used. Everything was already on the machine. The Retrosheet clone is under `scratchpad/v744/inputs/rs/r/seasons`; `v747/inputs/data` is empty. The MLB join came back byte for byte against the committed `r24-07b2y3a/out/mlb729.txt`.
+- **Checks beyond the packet's scripts:**
+  - My own arithmetic on the count files gives the same six gaps for gate (b) and the same chi-square for gate (c); with other seeds and 100,000 draws the chance is .569.
+  - The pitch-by-pitch files of `y8`, `joined3` and `joined3n` are identical across the three recorders' plays for all 12 arm-seasons, so gate (d)'s rows come from the same games the checker passed.
+- **Not replayed:** the spent seasons 631 to 634, as told.
+
+The 40 season plays and all readers took about 35 minutes. The repository was not written to: I ran everything from `/root/w/tree753`, a copy that was identical to the working tree when taken. My regenerated outputs are in `/tmp/claude-0/s/436410762147/scratchpad/v753/replay/`, and the logs in `/root/w/log753/`. No fact from memory was used.
+  OK  Proof: seed 7, levers off | packet 7aa3cff8, all checks passed | mine 7aa3cff8, all checks passed
+  OK  Proof: seed 7, joined3 | packet 98465d0a, all checks passed | mine 98465d0a, all checks passed
+  OK  Proof: seed 7, y8 | packet 3465cbbb, all checks passed | mine 3465cbbb, all checks passed
+  OK  Proof: seed 7, y8n | packet 8dd628a9, all checks passed | mine 8dd628a9, all checks passed
+  OK  Proof: the marked copy plays the same games (joined3, joined3n, y8, y8n) | packet same checksums (98465d0a, f953c0ae, 3465cbbb, 8dd628a9) | mine 98465d0a, f953c0ae, 3465cbbb, 8dd628a9, all checks passed
+  OK  Gate (a): problems in games checked, 16 arm-seasons | packet 0 problems in 38,887 games; 9,720 to 9,723 an arm | mine 0 problems in 38,887 games (joined3 9,723, joined3n 9,720, y8 9,722, y8n 9,722); 16 seasons whole
+  OK  Gate (b): chance a draw x1,000, y8 against joined3, gap in errors: fumble | packet 240.43 (1.07) against 238.07 (1.10), +1.54 | mine 240.428 (1.069) against 238.073 (1.096), +1.54
+  OK  Gate (b): wild throw | packet 8.950 (.025) against 8.899 (.025), +1.43 | mine 8.950 (.025) against 8.899 (.025), +1.43
+  OK  Gate (b): feed (the largest gap) | packet 41.51 (.08) against 41.75 (.08), -2.10 | mine 41.506 (.080) against 41.750 (.084), -2.10
+  OK  Gate (b): missed catch | packet 2.441 (.011) against 2.468 (.011), -1.77 | mine 2.441 (.011) against 2.468 (.011), -1.77
+  OK  Gate (b): outfield drop | packet 2.485 (.007) against 2.473 (.007), +1.15 | mine 2.485 (.007) against 2.473 (.007), +1.15
+  OK  Gate (b): infield drop | packet 4.890 (.010) against 4.890 (.010), .00 | mine 4.890 (.010) against 4.890 (.010), -0.00
+  OK  Gate (b): largest gap, limit 3 | packet 2.10 | mine 2.10 (also by my own arithmetic from the count files)
+  OK  Gate (c): drawn endings, chi-square and simulated chance, limit .02 | packet 4,068 endings, 80 lists, 79 cells, 43.2 for 45.4, chance .571 | mine 4,068 draws, 80 lists, 79 cells, 43.2 for 45.4, chance .5707; my own code, other seeds, 100,000 draws: .569 and .569
+  OK  Gate (c): chance by season 699 to 702 | packet .59 .98 .76 .72 | mine .589 .982 .759 .715
+  OK  Gate (c): the log shows the drawn ending | packet 4,061 checked, 7 ended the game, all the drawn one | mine 4,061 checked, 7 ended the game, mismatches none
+  OK  Gate (c): steal errors, second with third empty | packet 408 of 8,294, 4.92 for 4.84, +.33 | mine 408 of 8,294, 4.92 for 4.84, +0.33
+  OK  Gate (c): steal errors, second with third taken (nearest to a miss, limit 3) | packet 60 of 1,276, 4.70 for 3.36, +2.66 | mine 60 of 1,276, 4.70 for 3.36, +2.66 (exact binomial one-sided tail .0068)
+  OK  Gate (c): steal errors, third | packet 66 of 1,630, 4.05 for 4.46, -.81 | mine 66 of 1,630, 4.05 for 4.46, -0.81
+  OK  Gate (d): ground ball's 75 rows past two errors: y8 against joined3, against joined3n, null pair; past three | packet 0, 2, 2; none past three | mine 0, 2, 2; none past three (largest 1.84, 2.52, null 2.13)
+  OK  Gate (d): steal's 30 rows past two errors: y8 against joined3, against joined3n, null pair; past three | packet 0, 0, 0; none past three | mine 0, 0, 0; none past three (largest 1.28, 1.98, null 1.75)
+  OK  Read: cost over the out, runs (MLB .833 (.012)) | packet .801 (.007), seasons .80 .80 .80 .80; joined3 .771 | mine .801 (.007) [.80 .80 .80 .80]; joined3 .771 (.008)
+  OK  Read: the batter's own out (MLB .707) | packet .705 (.007); joined3 .664 | mine .705 (.007); joined3 .664
+  OK  Read: a man ahead (MLB 1.300) | packet 1.266 (.015); joined3 1.262 | mine 1.266 (.015); joined3 1.262
+  OK  Read: bases given (MLB .145) | packet .128 (.004) [.126 .127 .133 .125]; joined3 .081 | mine .128 (.004) [.126 .127 .133 .125]; joined3 .081
+  OK  Read: runs on the play a season (MLB 283) | packet 190 [169 198 206 189]; joined3 133 | mine 190 [169 198 206 189]; joined3 133
+  OK  Read: steal errors a season (MLB 159) | packet 133 [136 140 119 139]; joined3 52 | mine 133 [136 140 119 139]; joined3 52
+  OK  Read: the chances' sum a season | packet y8 1,223 [1,224 1,234 1,238 1,196]; joined3 1,198 | mine y8 1,223 [1224 1234 1238 1196]; joined3 1,198
+  OK  Read: balls in play a game (MLB 51.27) | packet 50.90 [50.80 50.88 51.11 50.79] | mine 50.90 [50.80 50.88 51.11 50.79]
+  OK  Read: runs a team-game, y8 | packet 4.293 [4.280 4.321 4.319 4.252]; joined3 4.299 | mine 4.293 [4.280 4.321 4.319 4.252]; joined3 4.299
+  OK  Read: runs a team-game gap, y8 less joined3 | packet -.006 (.031) [-.010 +.021 -.010 -.024] | mine -0.006 (game count's error .031; four seasons' .010) [-.010 +.021 -.010 -.024]
+  OK  Read: runs a team-game gap, y8n less joined3n; null pair joined3 less joined3n | packet +.028 (.036); -.004 (.036) | mine +0.028 (.031; seasons .036); -0.004 (.031; seasons .036)
+  OK  Read: errors by base state, y8 of 100 (nobody, 1st, 2nd, 1st+2nd, 3rd, 1st+3rd, 2nd+3rd, full) | packet 64.9 14.7 7.2 5.4 2.0 2.8 1.5 1.5 (4,068 ours, 3,360 MLB's) | mine 64.9 14.7 7.2 5.4 2.0 2.8 1.5 1.5 (4,068 and 3,360); gaps to MLB +1.8 +3.8 -3.2 +0.4 -2.2 +1.0 -3.9 -5.2
+  OK  Read: man on second home after an outfield drop, y8 (under two out, two out, whole) | packet 48 (9) [29], 81 (8) [26], 64 (6) [55] | mine 48 (9) 29, 81 (8) 26, 64 (6) 55
+  OK  Read: man on second home after an infield drop, y8 (under two out, two out, whole) | packet 20 (10) [15], 47 (13) [15], 33 (9) [30] | mine 20 (10) 15, 47 (13) 15, 33 (9) 30
+  OK  Output files against the committed out/ (gates753, rows753-gb, rows753-st) | packet committed files | mine byte for byte, all three
+  OK  Output files against the committed out/ (reads753, more753) | packet 102 and 87 lines | mine 100 and 85 lines, each identical to the committed file's computed lines; the committed files add a blank line and the Retrosheet notice at the end
+  PROBLEM: No number differs. The only byte differences are the two hand-added closing lines (a blank and the Retrosheet notice) in the committed reads753.txt and more753.txt; the scripts do not print them.
+  PROBLEM: Gate (a) covers regular-season games only: each season's count file holds 2,430 to 2,432 games of type 'regular' and no other type (engine-cache plays regular games only). The ruling says 'every game of every arm'; the packet states this limit under 'Not verified', and the replay confirms it is the case.
+  PROBLEM: Hand-off trap, not written down: play753.sh passes gb and st to play735.sh, which ignores D. The ground-ball plays land in /root/w/s31 and the steal plays in /root/w/r727, not in /root/w/r753.
+  PROBLEM: Hand-off trap: run from the repository, the chain leaves __pycache__ folders in tools/lib/audit/r24-07b2o and r24-07b2w (the child of mlb729.py runs python3 without -B). I ran from the copy /root/w/tree753, so they are there and not in the repository.
+  PROBLEM: Hand-off trap on this shared machine: the chain's r24-07b2f/prep.py overwrites /root/w/b.pkl, low.pkl and low.f32, which here held the different output of r24-07b2f2/prep.py. After the gate (d) rows were done I re-ran r24-07b2f2/prep.py and the three files are back at the checksums I found (high.pkl, high.f32, oaa.pkl and j.pkl never changed). The chain's versions are kept in /root/w/log753/chainprep/. A next checker must run r24-07b2f/prep.py again before rows753.py gb, as the hand-off says.
+  PROBLEM: The steal's +2.66 (second with third taken) is inside the limit of 3. The packet's 'about 1 sound build in 40' comes from the normal approximation; the exact binomial upper tail is .0068 for that class, so roughly 1 in 25 to 1 in 50 for one of three classes, depending on one or two sides. The packet's reading is fair and the gate holds as written.
+  PROBLEM: The repository moved while I worked, not by me: the staged work was committed at 11:14:31 UTC (0ce880b3, 'Side save: 753 merged (unruled)') and three more commits followed (755 merged and ruled, a brief, an outside question). js/ and tools/lib/audit/r24-07b2y3d4/ are still identical to the copy I replayed from. I ran no git command that writes and changed no file in the repository.
+  PROBLEM: Other sessions write under /root/w at the same time (m755.pkl and o755.pkl appeared at 11:17) and the disk reached 96 percent during my run. I deleted only my own regenerable packed rows (o26-, o36-, o37-, f48- for y8, joined3, joined3n, and o729- for the four arms); about 6 GB is free now. Re-running rows753.py gb needs about 2.5 GB free.
+  NOT CHECKED: The spent seasons 631 to 634: proof part 2 (read751, guard751, states751 byte for byte; the 75 and 30 lines), more753-spent.txt, calib753.py and every 'y8 on 631 to 634' column were not replayed, as told.
+  NOT CHECKED: The lines of out/proof753.txt other than the seed-7 checksums.
+  NOT CHECKED: The packet's own played files: they were on another machine, so only its committed outputs could be compared with mine.
+  NOT CHECKED: Whether plan.md was pushed before any fresh season was played (git history is outside the replay).
+  NOT CHECKED: The soundness of the older readers themselves (737's and 689's row readers, the reviewers' statistic behind gate (c), the logic of rec753.js). I re-derived gates (b) and (c) from the count files with my own arithmetic, but the counts come from the packet's recorder.
+  NOT CHECKED: Spring, postseason and quick games under the levers: the judged seasons hold none; only the 1,000-game seed-7 runs cover them.
+  NOT CHECKED: tools/test.js, the boot check, the season test and the calibration: not run (the packet changed no code).
+  NOT CHECKED: Whether gate (d)'s ground-ball rows change with the other prep script's b.pkl: I ran them only with the chain's own r24-07b2f/prep.py output.
