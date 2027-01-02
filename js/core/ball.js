@@ -1316,17 +1316,14 @@
     if (b > hb) { r.adv.push(0); r.n.push(b - hb); if (b === 4) r.scored.push(0); }
     return r;
   }
-  // Step 7b2y3d (ERR.bases, state.md 744; null: off): where everyone ends after an error that lost an out, W one kind's row (tune.js). The batter first, then each
-  // runner from behind: nobody passes, a player behind pushes the one ahead, so a forced runner moves. Gives { batter, ends } (4 home, null nobody).
+  // Step 7b2y3d2 (ERR.bases, state.md 747; null: off): where everyone ends after an error that lost an out, W one kind's tables (tune.js). One draw picks
+  // one of MLB's whole endings for the same men on and two out or not, so a push is counted once. Gives { batter, ends } (4 home, null nobody).
   function lostOutEnds(g, W, off) {
-    const bat = pickShare(g, W.bat, 1), ends = [null, null, null];
-    let behind = bat, forced = true;
-    for (let i = 0; i < 3; i++) {
-      if (!off.runners[i]) { forced = false; continue; }
-      const w = W.run[i][bat > 1 ? 1 : 0], row = Array.isArray(w[0]) ? w[(forced ? 2 : 0) + (g.outs === 2 ? 1 : 0)] : w;
-      ends[i] = behind = Math.min(4, Math.max(i + 1 + pickShare(g, row, 0), behind < 4 ? behind + 1 : 4));
-    }
-    return { batter: bat, ends: ends };
+    const list = W[g.outs === 2 ? 1 : 0][(off.runners[0] ? 1 : 0) + (off.runners[1] ? 2 : 0) + (off.runners[2] ? 4 : 0)];
+    const u = g.rng.next();
+    let k = 0, s = list[0][0];
+    while (k < list.length - 1 && u >= s) s += list[++k][0];
+    return { batter: list[k][1], ends: list[k].slice(2) };
   }
   // Which bases were taken before the hit, for tossOn and infOn (step 7b2y3b2): 1 second, whatever else; 2 third and not second; 0 first only.
   function basesOn(ends) { return ends[1] !== null ? 1 : ends[2] !== null ? 2 : 0; }
