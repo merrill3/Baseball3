@@ -1,0 +1,85 @@
+seasons [699, 700, 701, 702]
+balls in play a game: MLB 51.27; y8 50.90 [50.80 50.88 51.11 50.79]; joined3 50.93 [50.87 51.09 51.17 50.59]; y8n 51.03 [50.94 51.06 51.22 50.88]; joined3n 50.97 [51.07 51.08 50.93 50.82]
+
+ERRORS BY BASE STATE, of 100 (error) [seasons]
+ five kinds: counted MLB 3360, y8 4068, joined3 3980, y8n 4117, joined3n 4182
+   nobody   MLB  61.8 (1.6) | y8  64.9 (0.7) +1.8 [64.6 65.8 65.3 64.0] | joined3 64.0 | y8n 63.4 | joined3n 61.6
+   1st      MLB  11.6 (0.6) | y8  14.7 (0.6) +3.8 [15.1 14.8 13.5 15.3] | joined3 14.4 | y8n 15.1 | joined3n 16.4
+   2nd      MLB   9.8 (0.5) | y8   7.2 (0.6) -3.2 [6.6 5.8 8.5 7.9] | joined3 7.6 | y8n 7.9 | joined3n 7.9
+   1st+2nd  MLB   5.1 (0.6) | y8   5.4 (0.4) +0.4 [6.6 5.0 5.1 4.8] | joined3 5.8 | y8n 5.8 | joined3n 5.4
+   3rd      MLB   2.9 (0.3) | y8   2.0 (0.2) -2.2 [1.9 2.2 1.7 2.2] | joined3 2.3 | y8n 1.9 | joined3n 2.3
+   1st+3rd  MLB   2.4 (0.3) | y8   2.8 (0.3) +1.0 [2.8 2.5 3.2 2.7] | joined3 2.5 | y8n 1.8 | joined3n 2.1
+   2nd+3rd  MLB   3.0 (0.3) | y8   1.5 (0.2) -3.9 [1.0 2.1 1.4 1.7] | joined3 1.7 | y8n 1.8 | joined3n 1.9
+   full     MLB   3.5 (0.3) | y8   1.5 (0.2) -5.2 [1.3 1.9 1.3 1.4] | joined3 1.9 | y8n 2.3 | joined3n 2.4
+ fumble: counted MLB 1697, y8 2092, joined3 2053, y8n 2148, joined3n 2178
+   nobody   MLB  60.8 (3.2) | y8  61.4 (1.1) +0.2 | joined3 60.4 | y8n 62.0 | joined3n 58.5
+   1st      MLB  13.2 (0.9) | y8  17.5 (0.8) +3.5 | joined3 16.9 | y8n 17.1 | joined3n 18.6
+   2nd      MLB   8.4 (0.8) | y8   6.0 (0.6) -2.3 | joined3 6.9 | y8n 6.6 | joined3n 8.2
+   1st+2nd  MLB   5.5 (0.9) | y8   6.8 (0.7) +1.1 | joined3 7.0 | y8n 7.0 | joined3n 6.2
+   3rd      MLB   2.9 (0.4) | y8   2.2 (0.3) -1.4 | joined3 2.1 | y8n 1.7 | joined3n 2.1
+   1st+3rd  MLB   2.0 (0.3) | y8   3.4 (0.4) +2.7 | joined3 3.2 | y8n 1.9 | joined3n 2.6
+   2nd+3rd  MLB   2.9 (0.4) | y8   1.4 (0.3) -3.0 | joined3 1.6 | y8n 1.4 | joined3n 1.5
+   full     MLB   4.2 (0.5) | y8   1.4 (0.3) -4.9 | joined3 1.9 | y8n 2.2 | joined3n 2.2
+ wild: counted MLB 1113, y8 1184, joined3 1155, y8n 1220, joined3n 1190
+   nobody   MLB  65.7 (1.8) | y8  72.0 (1.3) +2.9 | joined3 70.3 | y8n 67.7 | joined3n 69.2
+   1st      MLB   8.8 (0.8) | y8  10.1 (0.9) +1.1 | joined3 10.1 | y8n 10.6 | joined3n 11.0
+   2nd      MLB  10.6 (0.9) | y8   8.8 (0.8) -1.5 | joined3 8.3 | y8n 9.8 | joined3n 7.9
+   1st+2nd  MLB   4.0 (0.6) | y8   3.6 (0.6) -0.4 | joined3 3.8 | y8n 4.0 | joined3n 3.9
+   3rd      MLB   2.8 (1.2) | y8   1.3 (0.3) -1.2 | joined3 2.3 | y8n 2.4 | joined3n 2.6
+   1st+3rd  MLB   2.5 (0.5) | y8   1.6 (0.5) -1.3 | joined3 1.8 | y8n 1.4 | joined3n 1.3
+   2nd+3rd  MLB   3.0 (0.5) | y8   1.8 (0.5) -1.6 | joined3 2.0 | y8n 2.3 | joined3n 2.6
+   full     MLB   2.7 (0.6) | y8   0.8 (0.3) -3.2 | joined3 1.4 | y8n 1.8 | joined3n 1.3
+ catch: counted MLB 195, y8 298, joined3 288, y8n 265, joined3n 286
+   nobody   MLB  57.4 (3.5) | y8  69.8 (3.2) +2.6 | joined3 71.2 | y8n 64.5 | joined3n 61.5
+   1st      MLB   7.7 (1.9) | y8   9.1 (1.7) +0.5 | joined3 11.5 | y8n 10.6 | joined3n 11.5
+   2nd      MLB  14.9 (2.5) | y8   7.7 (1.5) -2.4 | joined3 7.6 | y8n 9.4 | joined3n 11.9
+   1st+2nd  MLB   4.6 (1.5) | y8   2.7 (0.9) -1.1 | joined3 3.8 | y8n 3.4 | joined3n 1.4
+   3rd      MLB   2.6 (1.2) | y8   4.0 (1.1) +0.9 | joined3 1.4 | y8n 2.3 | joined3n 2.8
+   1st+3rd  MLB   4.1 (2.1) | y8   1.7 (0.7) -1.1 | joined3 0.7 | y8n 1.5 | joined3n 1.7
+   2nd+3rd  MLB   5.1 (1.6) | y8   2.0 (0.8) -1.8 | joined3 1.0 | y8n 3.8 | joined3n 2.1
+   full     MLB   3.6 (1.3) | y8   3.0 (1.0) -0.3 | joined3 2.8 | y8n 4.5 | joined3n 7.0
+ dropOut: counted MLB 216, y8 315, joined3 317, y8n 320, joined3n 363
+   nobody   MLB  60.6 (3.3) | y8  60.3 (2.8) -0.1 | joined3 59.3 | y8n 57.2 | joined3n 56.5
+   1st      MLB  12.0 (3.3) | y8  16.8 (2.1) +1.2 | joined3 14.2 | y8n 19.1 | joined3n 19.8
+   2nd      MLB  12.5 (2.3) | y8   8.3 (1.6) -1.6 | joined3 8.5 | y8n 7.8 | joined3n 5.8
+   1st+2nd  MLB   4.6 (1.4) | y8   5.7 (1.3) +0.6 | joined3 6.9 | y8n 8.1 | joined3n 7.7
+   3rd      MLB   2.8 (1.2) | y8   1.9 (0.8) -0.6 | joined3 4.4 | y8n 1.9 | joined3n 1.7
+   1st+3rd  MLB   2.8 (1.1) | y8   3.5 (1.1) +0.5 | joined3 2.2 | y8n 2.2 | joined3n 2.8
+   2nd+3rd  MLB   1.4 (0.9) | y8   1.0 (0.5) -0.4 | joined3 1.6 | y8n 1.6 | joined3n 2.5
+   full     MLB   3.2 (1.3) | y8   2.5 (1.2) -0.4 | joined3 2.8 | y8n 2.2 | joined3n 3.3
+ dropIn: counted MLB 139, y8 179, joined3 167, y8n 164, joined3n 165
+   nobody   MLB  50.4 (4.2) | y8  59.2 (3.7) +1.6 | joined3 60.5 | y8n 59.8 | joined3n 58.2
+   1st      MLB  19.4 (3.8) | y8  17.3 (2.8) -0.4 | joined3 18.6 | y8n 20.7 | joined3n 25.5
+   2nd      MLB   9.4 (4.1) | y8   8.9 (2.1) -0.1 | joined3 8.4 | y8n 8.5 | joined3n 3.0
+   1st+2nd  MLB   9.4 (2.5) | y8   4.5 (1.5) -1.7 | joined3 5.4 | y8n 3.0 | joined3n 6.7
+   3rd      MLB   3.6 (1.6) | y8   1.7 (1.9) -0.8 | joined3 1.8 | y8n 0.6 | joined3n 2.4
+   1st+3rd  MLB   4.3 (1.7) | y8   5.0 (1.7) +0.3 | joined3 1.8 | y8n 3.7 | joined3n 1.2
+   2nd+3rd  MLB   2.9 (1.4) | y8   1.1 (1.0) -1.0 | joined3 1.8 | y8n 1.2 | joined3n 0.0
+   full     MLB   0.7 (0.7) | y8   2.2 (1.1) +1.2 | joined3 1.8 | y8n 2.4 | joined3n 3.0
+ feed: counted MLB 620, y8 773, joined3 805, y8n 836, joined3n 811
+   nobody   MLB   0.0 (0.2) | y8   0.0 (0.1) +0.0 | joined3 0.0 | y8n 0.0 | joined3n 0.0
+   1st      MLB  65.2 (1.9) | y8  67.4 (1.7) +0.9 | joined3 66.6 | y8n 67.9 | joined3n 67.3
+   2nd      MLB   0.0 (0.2) | y8   0.0 (0.1) +0.0 | joined3 0.0 | y8n 0.0 | joined3n 0.0
+   1st+2nd  MLB  21.6 (1.9) | y8  21.2 (2.6) -0.1 | joined3 20.1 | y8n 20.7 | joined3n 20.7
+   3rd      MLB   0.0 (0.2) | y8   0.0 (0.1) +0.0 | joined3 0.0 | y8n 0.0 | joined3n 0.0
+   1st+3rd  MLB   8.1 (1.1) | y8   7.8 (1.1) -0.2 | joined3 9.2 | y8n 7.5 | joined3n 5.9
+   2nd+3rd  MLB   0.0 (0.2) | y8   0.0 (0.1) +0.0 | joined3 0.0 | y8n 0.0 | joined3n 0.0
+   full     MLB   5.2 (0.9) | y8   3.6 (0.7) -1.4 | joined3 4.1 | y8n 3.8 | joined3n 6.0
+
+THE MAN ON SECOND HOME AFTER A DROP, of 100 (error), runners [seasons, home of runners]
+  dropOut  under two out  MLB 19 (7) 27 | y8 48 (9) 29 [4/6 1/3 6/14 3/6] | joined3 100 (3) 35 | y8n 52 (9) 29 | joined3n 100 (2) 39
+  dropOut  two out        MLB 95 (5) 20 | y8 81 (8) 26 [4/5 3/4 5/6 9/11] | joined3 100 (3) 28 | y8n 62 (8) 34 | joined3n 100 (3) 31
+  dropOut  whole          MLB 51 (7) 47 | y8 64 (6) 55 [8/11 4/7 11/20 12/17] | joined3 100 (2) 63 | y8n 57 (6) 63 | joined3n 100 (1) 70
+  dropIn   under two out  MLB 8 (8) 12 | y8 20 (10) 15 [0/3 1/4 1/4 1/4] | joined3 0 (5) 17 | y8n 36 (15) 11 | joined3n 0 (12) 7
+  dropIn   two out        MLB 84 (8) 19 | y8 47 (13) 15 [1/2 4/4 2/5 0/4] | joined3 0 (7) 12 | y8n 43 (13) 14 | joined3n 0 (6) 14
+  dropIn   whole          MLB 55 (9) 31 | y8 33 (9) 30 [1/5 5/8 3/9 1/8] | joined3 0 (3) 29 | y8n 40 (10) 25 | joined3n 0 (4) 21
+
+RUNS a team-game by season
+  y8       4.293 [4.280 4.321 4.319 4.252]
+  joined3  4.299 [4.291 4.299 4.328 4.276]
+  y8n      4.330 [4.377 4.299 4.337 4.308]
+  joined3n 4.302 [4.312 4.330 4.227 4.341]
+  y8 less joined3 -0.006 (0.010) [-0.010 +0.021 -0.010 -0.024]
+  y8n less joined3n +0.028 (0.036) [+0.065 -0.031 +0.110 -0.033]
+  joined3 less joined3n -0.004 (0.036) [-0.021 -0.031 +0.102 -0.064]
+  y8 less y8n -0.037 (0.025) [-0.096 +0.022 -0.019 -0.056]
