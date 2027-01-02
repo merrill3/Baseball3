@@ -39,3 +39,5 @@ Every table again for 2024, 2025, 2026 apart, with the largest gap of one year f
 4. The turn's SD is flat in both, within 10 of 100 from -4 to +4; its MEAN falls with bat speed in MLB and not in ours. *Overturned by a fall of a quarter in the SD, or a mean flat within 1 degree.* (3 in 5)
 5. Holding direction is most of 529's gap over 752: with direction added to 752's holds MLB's fastball price is over 2.0. *Overturned if it stays under 1.7.* (3 in 5)
 The architect's three are in the brief and are scored as written there.
+
+**Added before any MLB row was seen** (after trying the readers on our own swings): part 1 also takes MLB's own mean by season, as ours is, since a hitter's drift from year to year would widen MLB's.

@@ -14,7 +14,7 @@ def fill(m,seed=5): # MLB's untracked swings given the whole read (bat speed, de
         if len(t): j=g.choice(t,len(u)); dv[u]=dv[j]; dp[u]=np.where(np.isnan(dp[u]),dp[j],dp[u])
     m['bs']=b+dv; m['dep']=dp; return m
 if __name__=='__main__':
-    m,o=theirs(),mine(); S={'MLB (a) untracked out':own(m),'MLB (b) untracked filled':own(fill(m)),'MLB no floor':own(m,0),'ours as recorded':own(o),'ours, tracker 1.0':own(o,noise=1.),'ours, tracker 1.5':own(o,noise=1.5),'ours no floor':own(o,0)}
+    m,o=theirs(),mine(); S={'MLB (a) untracked out':own(m),'MLB (b) untracked filled':own(fill(m)),'MLB no floor':own(m,0),'MLB own mean by season':own(m.assign(unit=m.unit*10+m.y-2024)),'ours as recorded':own(o),'ours, tracker 1.0':own(o,noise=1.),'ours, tracker 1.5':own(o,noise=1.5),'ours no floor':own(o,0)}
     for touched,least in ((True,100),(False,30)):
         T={n:(q[(q.res>0)&q.dep.notna()].reset_index(drop=True) if touched else q) for n,q in S.items()}; A=T['MLB (a) untracked out']; U=T['ours as recorded']; print('\n=== %s:'%('TOUCHED BALLS, inside kind x depth step x strikes' if touched else 'ALL SWINGS, inside kind x speed class x 3-inch place'),PN); w=mix(A,U,touched,least)
         for n,q in T.items(): line(n,spread(q,w,touched),'%6.2f')
