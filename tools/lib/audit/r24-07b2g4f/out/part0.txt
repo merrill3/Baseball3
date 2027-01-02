@@ -1,0 +1,8 @@
+MLB Colorado out: fair 356391, fouls 372109 (wanted 356,391 and 372,109) | tracked in full 653700 | ours 947609 fair 464375 glanced 349284
+sign, MLB right-handed: fair balls pulled of 100, direction past +10: 84.3 (n 39104); under -10: 23.5 (n 39828); correlation +0.46
+sign, MLB left-handed: fair balls pulled of 100, direction past +10: 84.0 (n 27558); under -10: 26.6 (n 32995); correlation +0.45
+sign, ours right-handed: fair balls pulled of 100, direction past +10: 85.7 (n 50176); under -10: 25.0 (n 66549); correlation +0.48
+sign, ours left-handed: fair balls pulled of 100, direction past +10: 85.4 (n 29894); under -10: 26.9 (n 40505); correlation +0.47
+MLB 95 up at 25 up: 42603 balls (42,603), foul 14.4 (14.4)
+ours, speed ev 88491 foul 32.5, glanced 21.3
+ours, speed evw 106162 foul 43.7, glanced 34.4

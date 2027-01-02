@@ -1,6 +1,6 @@
 # 7b2g4f part 2: exit speed for each mph of bat speed over the hitter's own mean, in three pieces.   python3 -I -B -W ignore part2.py
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from lib750 import *
-m,o=full(M()),full(U()); m=m[m.bs>=50].reset_index(drop=True)
+m,o=full(M()),full(U()); m=m[m.bs>=50].reset_index(drop=True); o=o[o.bs>=50].reset_index(drop=True)
 def mk(q,mode='touched'): # dv from the unit's mean
     g=q.groupby('unit').bs; q=q.assign(dm=q.bs-g.transform('mean'),nu=g.transform('size'),b=np.digitize(q.dep,CUT)); return q[(q.nu>=50)&(q.dm.abs()<=10)].reset_index(drop=True)
 def hold(q): return [(q.b==j).values for j in (0,1,2,4,5)]+[q.ins.values,q.z.values,q.ins.values**2,q.z.values**2,(q.kind==1).values,(q.kind==2).values]
