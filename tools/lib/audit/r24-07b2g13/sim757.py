@@ -23,7 +23,7 @@ def findk(z):
         k=0
         while rule(z,[99 if j!=i else k for j in range(6)])[:,i].mean()<.9 and k<SIZE[i]: k+=1
         K.append(k)
-    return K
+    return K   # k = the group's size: no k reaches it
 pc=lambda v:' '.join('%5.1f'%(100*x) for x in v)
 if __name__=='__main__':
     out=open(os.path.dirname(os.path.abspath(__file__))+'/out/rows.txt','w'); print('group | row | MLB all | 2024 2025 2026 | even odd | INPUT (not to be judged on) | JUDGED, its error, from s = sampling or y = the years | JUDGED by way 2 of the unread fouls | resampling of one year',file=out)
@@ -40,8 +40,8 @@ if __name__=='__main__':
     for k in range(0,11): print('  k=%2d'%k,pc(rule(z,[k]*6).mean(0)),'| errors known',pc(rule(zk,[k]*6).mean(0)))
     print('  the cap of four alone',pc((~cnt(z)[1]).mean(0)),'| a cap of three alone',pc(np.array([(np.abs(z[:,G==g])<=3).all(1).mean() for g in GS])))
     K=findk(z); print('K, 9 in 10 a group:',dict(zip(GS,K)),pc(rule(z,K).mean(0)),'| all groups at once %.1f (errors known %.1f)'%(100*rule(z,K).all(1).mean(),100*rule(zk,K).all(1).mean())); K0=list(K); o=[0,3,1,2,4,5]; n=0
-    while rule(z,K).all(1).mean()<.9 and n<60: K[o[n%6]]+=1; n+=1; print('   raised',GS[o[(n-1)%6]],K,'all groups %.1f'%(100*rule(z,K).all(1).mean()))
-    print('K for all groups at once:',dict(zip(GS,K)),pc(rule(z,K).mean(0)),'| all at once %.1f (errors known %.1f)'%(100*rule(z,K).all(1).mean(),100*rule(zk,K).all(1).mean())); import json; json.dump([K0,K],open(W+'/k757.json','w')); print('  rows past two in a right model, mean',*('%s %.1f'%v for v in zip(GS,cnt(z)[0].mean(0))))
+    while rule(z,K).all(1).mean()<.9 and n<12: K[o[n%6]]+=1; n+=1; print('   raised',GS[o[(n-1)%6]],K,'all groups %.1f'%(100*rule(z,K).all(1).mean()))
+    print('K for all groups at once (if under 90 after two rounds of raises: NO k reaches it; what is left is the cap of four):',dict(zip(GS,K)),pc(rule(z,K).mean(0)),'| all at once %.1f (errors known %.1f)'%(100*rule(z,K).all(1).mean(),100*rule(zk,K).all(1).mean())); import json; json.dump([K0,K],open(W+'/k757.json','w')); print('  rows past two in a right model, mean',*('%s %.1f'%v for v in zip(GS,cnt(z)[0].mean(0))))
     for strict in (False,True):
         yz=yearz(Y,strict); c,f=cnt(yz); sz=yearz(Yv,strict); print('\nMLB\'S YEARS, each against the other two,','sampling errors alone' if strict else 'as the rule would')
         for a in range(3): print('  ',Yk[a],*('%s %d past two%s;'%(GS[i],c[a,i],', past four' if f[a,i] else '') for i in range(6)),'passes K0:',''.join(GS[i] for i in range(6) if rule(yz,K0)[a,i]),'| K:',''.join(GS[i] for i in range(6) if rule(yz,K)[a,i]),'| largest %.1f'%np.abs(yz[a]).max()); print('       past two:','; '.join('%s %s, %s %+.1f'%(*NM[j],yz[a,j]) for j in np.flatnonzero(np.abs(yz[a])>2)))

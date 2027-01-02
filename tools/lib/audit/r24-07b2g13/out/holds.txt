@@ -14,3 +14,6 @@ balls in the steps 642173 ; for F 684579 ; side thirds cut at -0.28 0.20 ft towa
 games all 7045 2024 2348 2025 2349 2026 2348 even 3520 odd 3525 input 2346 judged 4699 | a full pass 0.3 s
 judged drawn 37 s
 2024 drawn 67 s
+2025 drawn 102 s
+2026 drawn 131 s
+input drawn 146 s
