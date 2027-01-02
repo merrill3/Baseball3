@@ -1,0 +1,51 @@
+balls 154210 rows 75 | old values not found in 717's rows.txt: []
+
+The word on plays that made no out, one, two (events), of 100 (balls):
+  sharply, softly (in no row) 0: 0.00 (44504) 1: 9.62 (100332) 2: 0.00 (9374)
+  bunt (out of every row) 0: 2.18 (45498) 1: 1.95 (102331) 2: 0.07 (9381)
+  deflected by 0: 6.14 (44504) 1: 0.00 (100332) 2: 0.00 (9374)
+  lines/flies/pops out or into 0: 0.00 (44504) 1: 3.52 (100332) 2: 4.08 (9374)
+  sacrifice bunts by events without the word bunt: 0
+caught in the air by the word 3914, by bb_type 3919, both 3914
+
+bb_type for "lines, flies, pops": rows changed 3, past one error 0, past two 0
+
+no "deflected by": rows changed 49, past one error 18, past two 10
+  B hits, second: old 10.76 (0.26) new 13.24 (0.29) +9.4 errors
+  A infield hits, sprint 26 to 27: old 4.86 (0.12) new 5.85 (0.13) +8.6 errors
+  B hits, first: old 4.73 (0.17) new 6.20 (0.21) +8.4 errors
+  A infield hits, sprint 28 to 99: old 7.84 (0.11) new 8.76 (0.16) +8.1 errors
+  A infield hits, sprint 27 to 28: old 6.12 (0.12) new 7.03 (0.13) +7.7 errors
+  B hits, third: old 19.79 (0.35) new 22.14 (0.37) +6.6 errors
+  A infield hits, sprint 0 to 26: old 3.91 (0.22) new 4.94 (0.16) +4.7 errors
+  B hits, short: old 16.69 (0.54) new 19.15 (0.68) +4.5 errors
+  B hits, pitcher: old 8.69 (0.30) new 9.43 (0.35) +2.5 errors
+  C gone, the four, 90 up: old 82.64 (0.85) new 80.51 (0.88) -2.5 errors
+  C gone, the four, slow runner: old 77.60 (0.68) new 76.35 (0.69) -1.8 errors
+  C gone, short: old 82.82 (0.62) new 81.76 (0.63) -1.7 errors
+
+strips by the mark alone: rows changed 5, past one error 5, past two 4
+  A hits, 27 to 99 degrees: old 42.29 (0.69) new 53.43 (0.58) +16.1 errors
+  A hits, 9 to 27 degrees: old 51.05 (0.67) new 42.68 (0.51) -12.4 errors
+  A hits, -99 to -27 degrees: old 58.91 (1.14) new 53.98 (0.96) -4.3 errors
+  A hits, -27 to -9 degrees: old 52.63 (0.67) new 55.42 (0.65) +4.1 errors
+  A hits, -9 to 9 degrees: old 59.21 (0.60) new 58.54 (0.60) -1.1 errors
+
+Where a strip ball's direction comes from: tracked 60.2, a like play's 21.9, the mark 17.9 of 100
+first base's balls dropped for no place (d1 missing): 0
+
+Feet had on balls under 70 mph, launch -36 and under (BALL.push.grip's pin): by the mark as used; the four by the tracked point (others' feet moved by his mean gap), pitcher and catcher still by the mark
+  tracked less mark by man: 3 +5.0 (0.5) n 1047 of 1220, 4 +2.9 (0.7) n 486 of 570, 5 +7.4 (0.3) n 1960 of 2312, 6 +2.3 (0.7) n 407 of 485
+  launch -50.5 to -36, 0 to 40 mph (243; the four 47 of 100): old 32 (2.4) 53 (1.3) 86 (5.3), new 34 (2.1) 61 (2.8) 95 (3.2)
+  launch -50.5 to -36, 40 to 50 mph (385; the four 61 of 100): old 45 (2.1) 71 (3.8) 110 (2.8), new 46 (2.4) 81 (3.3) 110 (1.1)
+  launch -50.5 to -36, 50 to 60 mph (1133; the four 72 of 100): old 51 (0.9) 87 (1.5) 121 (1.0), new 53 (1.1) 88 (2.5) 121 (1.9)
+  launch -50.5 to -36, 60 to 70 mph (2237; the four 81 of 100): old 56 (0.5) 91 (1.2) 121 (1.5), new 59 (1.4) 96 (0.0) 121 (0.7)
+  launch -65.5 to -50.5, 0 to 40 mph (126; the four 18 of 100): old 20 (2.9) 43 (1.5) 62 (3.1), new 20 (2.8) 43 (1.9) 71 (3.8)
+  launch -65.5 to -50.5, 40 to 50 mph (494; the four 28 of 100): old 12 (2.7) 47 (1.2) 88 (3.3), new 12 (2.8) 49 (1.2) 88 (2.7)
+  launch -65.5 to -50.5, 50 to 60 mph (1313; the four 36 of 100): old 30 (1.3) 54 (1.1) 98 (1.6), new 30 (1.3) 57 (1.5) 96 (2.3)
+  launch -65.5 to -50.5, 60 to 70 mph (1463; the four 48 of 100): old 43 (0.5) 61 (1.0) 99 (1.4), new 44 (0.6) 66 (1.3) 101 (1.1)
+  launch -99 to -65.5, 0 to 40 mph (162; the four 10 of 100): old 6 (0.7) 20 (1.9) 53 (4.4), new 6 (0.7) 20 (1.9) 59 (7.1)
+  launch -99 to -65.5, 40 to 50 mph (514; the four 8 of 100): old 9 (0.6) 30 (1.8) 58 (2.1), new 9 (0.5) 30 (1.9) 60 (3.8)
+  launch -99 to -65.5, 50 to 60 mph (981; the four 11 of 100): old 12 (0.9) 36 (0.9) 61 (1.5), new 12 (0.8) 36 (1.0) 68 (3.5)
+  launch -99 to -65.5, 60 to 70 mph (573; the four 17 of 100): old 18 (1.1) 42 (0.9) 70 (2.8), new 18 (1.3) 42 (1.0) 75 (2.0)
+  numbers past one error: 17
