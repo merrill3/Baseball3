@@ -1,0 +1,12 @@
+balls in play a game, ours: 51.0 51.3 51.2 51.3 | MLB 50.7 50.9 50.7
+MLB fair with Colorado out, tracked: 337072; fouls 316484 | ours, high parks out: fair 464375, fouls 483234
+fair, under 10, hard share (error) and lost by band: MLB      33.2 (0.6) 0.160 | 38.3 (0.8) 0.166 | 42.0 (0.6) 0.161 | 45.0 (1.1) 0.157 | 40.1 (1.4) 0.178 | 16.9 (0.5) 0.296
+fair, under 10, hard share (error) and lost by band: joined3  34.4 (0.4) 0.144 | 44.7 (0.5) 0.142 | 44.8 (0.2) 0.155 | 41.7 (0.3) 0.169 | 34.1 (0.5) 0.197 | 16.4 (0.4) 0.296
+joined3 a game, by the log: fouls  53.1  52.9  53.7  53.3 in play  51.0  51.3  51.2  51.3 | touched balls in all 1015731 | fair terciles of side: MLB [-0.304  0.168] ours [-0.32   0.154]
+MLB balls lacking something: fouls 14.9 of 100, of them with a depth 78.5; in play 5.4
+MLB balls by side [210227, 210525, 232804] inside 12 to 48 of 100: 94.4 | mean depth by side  27.6  29.4  30.4 | mean feet inside -0.65 -0.07 0.54
+ours balls by side [315387, 307668, 324554] inside 12 to 48 of 100: 95.9 | mean depth by side  27.6  29.2  31.2 | mean feet inside -0.65 -0.07 0.54
+737c's counts, Colorado out, tracked or not: fair 356391, fouls 372109
+737's own cuts, unrounded 17.842 23.977 28.385 32.898 39.629
+  on them: MLB       33.2  38.4  42.0  45.0  40.0  16.8
+  on them: joined3   34.4  44.8  44.8  41.7  34.1  16.3

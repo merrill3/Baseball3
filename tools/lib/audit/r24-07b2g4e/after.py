@@ -1,0 +1,8 @@
+# 7b2g4e (749), chosen AFTER parts 1 to 3 were seen: (a) MLB's fouls that lack a speed put into the ridge as soft ones, the harshest case; (b) raw hard share of all touched by side and band; (c) our kindest mean place once the draw is in, and the depth it asks for.   python3 -I -B -W ignore after.py (after part1.py)
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from lib749 import *
+d,o,_=load(); f=fouls(); f=f[~f.high&f.ev.isna()&f[['dep','bs','mph','ins']].notna().all(axis=1)].copy(); f['h']=0.; f['lo']=0.; f['who']=f.who.astype(int); f['k']=np.digitize(f.dep,ED)-1; f['side']=np.digitize(f.ins,SC); u=pd.concat([d,f],ignore_index=True); print('(a) fouls with no speed put in as not hard:',len(f))
+for s in (2,1,0): v,e,Y,R=ridge(u[u.side==s],'h',True,100); print('   %-8s MLB best depth, loss 12 6 deeper, 6 12 farther'%SN[s],' '.join('%.1f (%.1f)'%x for x in zip(v,e)))
+print('(b) hard of 100 touched by band, raw, tracked'); 
+for s in (2,1,0): print('   %-8s'%SN[s],' | '.join('%s %s'%(n,T([q.h[(q.side==s)&(q.b==j)].mean() for j in range(6)])) for n,q in (('MLB',d),('ours',o))))
+A=json.load(open(W+'/along749.json')); h=A['hand']; z=np.random.default_rng(749).normal(0,A['sd'],20000); L=lambda x:h['size']*(np.clip(h['from']-x,0,None)/10)**h['pow']+A['lose']/(1+np.exp(-(x-A['end'][0])/A['end'][1])); m=np.arange(25,45,.1); E=np.array([L(x+z).mean() for x in m]); k=m[E.argmin()]
+w=[o.ins[o.side==s].mean() for s in (2,0)]; y=[30+(k-A['at']+A['foot']*i)/A['per'] for i in w]; print('(c) kindest mean place with the draw in: %.1f inches, loss there %.1f of 100 (without the draw 1.5); the depth it asks for: inside %.1f, outside %.1f inches'%(k,100*E.min(),*y))
