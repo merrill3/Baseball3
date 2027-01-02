@@ -44881,3 +44881,63 @@ One of 2,014 low catches carries a listed word ("foul territory"); diving, leapi
   1. **One more paper, the fourth model, and it is a different model:** a race from the catch by WHO caught it and where that fielder stands (the first baseman at the bag when holding); a throw made only when it looks sure (the "nobody" shares pin the bar); how far the man on second has gone by how hard and deep the ball is; the surest out, one runner a play. **Each number from its own contrast, none fitted together; judged on rows it didn't use, with the chance a right model passes said first.** A paper costs no try.
   2. **Its turn: after the first look's response paper** (739a), by size: the doubled-off runner is about 190 double plays a league-season of which ours makes about 15; the first look moves 2.9 strikeouts of 100 for a third of all batters.
   3. **If that paper fails too,** I don't brief a fifth: the play goes to the owner as a known miss to record for R or not.
+
+### 743. Step 4d2: the first look, the engine's own response: a rating point is worth .21 strikeouts of 100, a straight line, so MLB's home hitters' +2.05 needs 9.5 ± 1.4 points; misses, later looks and relievers land there, walks and the first swings don't (a cloud session on `claude/r24-04d2`, Jan 2, 2027; measuring only, NO VERDICT, no build proposed)
+**Short:** first look less second, strikeouts rise **.213 ± .024 a point** with no bend from 0 to 8, and 10 points played give +2.08 ± .15. Ours' relievers strike out only **.1 ± .2** of 100 more than starters, MLB's **1.1 ± .3**: nothing is cancelling there, and the first look itself brings the gap in. The lever's line adds reading at every later look and takes strikeouts in all from 22.6 to 21.9: a build must be centered. What reading points can't make: MLB's hitters swing 3.6 of 100 less at no-strike pitches the first time up, ours +.1 at 1 point and +.4 at 10.
+**Proof.** The repository's own code: levers off `7aa3cff8`, `joined2` `954ebf17`, both "all checks passed". Balls in play a game: MLB 51.1 51.4 51.3 (7,288 games); ours, the base, 51.2 50.9 51.2 51.0, every other arm 50.8 to 51.7. **739's base row comes back:** strikeouts +.01 ± .18 (739: +.12 ± .14), misses +.51 ± .10 (+.57). The difference: 739 read `joined`; `joined2` has `ERR.onHit` besides, so the games differ. Errors: the larger of the games' and the four seasons' (MLB: three years'). `tools/lib/audit/r24-04d2/`; plan pushed before any new rate.
+**1. The response** (first look less second; misses and fouls of 100 swings; contact and wOBA in points; starts of 18 batters or more)
+| | 0 | 1, today | 4 | 8 | 10 | a point, from 0 to 8 | MLB all | MLB home hitters |
+|---|---|---|---|---|---|---|---|---|
+| Strikeouts | +.14 ± .15 | +.01 ± .18 | +.90 ± .15 | +1.73 ± .15 | **+2.08 ± .15** | +.213 ± .024 | +2.94 ± .37 | **+2.05 ± .24** |
+| Misses | +.51 ± .10 | +.51 ± .10 | +1.11 ± .18 | +1.92 ± .10 | +1.94 ± .10 | +.185 ± .017 | +2.21 ± .42 | +1.47 ± .45 |
+| Walks | -.41 ± .09 | -.47 ± .16 | -.56 ± .09 | -.70 ± .09 | -.58 ± .09 | -.035 ± .016 | +.12 ± .11 | +.20 ± .15 |
+| Fouls | -.38 ± .12 | -.64 ± .12 | -.63 ± .23 | -.97 ± .12 | -.81 ± .12 | -.063 ± .020 | -.39 ± .17 | -.26 ± .24 |
+| Swings, no strikes | +.22 ± .12 | +.10 ± .12 | +.19 ± .12 | +.17 ± .14 | +.39 ± .12 | .00 ± .02 | **-3.60 ± .14** | -3.67 ± .20 |
+| Chases, no strikes | +.36 ± .17 | +.21 ± .17 | +.36 ± .17 | +.72 ± .24 | +.79 ± .17 | +.05 ± .03 | -2.13 ± .20 | -2.00 ± .29 |
+| wOBA on contact | +3 ± 2 | +2 ± 2 | +3 ± 3 | 0 ± 4 | -5 ± 5 | -.3 ± .5 | -1 ± 3 | +7 ± 4 |
+| wOBA | 0 ± 2 | 0 ± 2 | -3 ± 2 | -8 ± 3 | -13 ± 3 | -1.1 ± .4 | -11 ± 2 | -2 ± 3 |
+| *Second look less third:* strikeouts | -.35 ± .33 | -.02 ± .32 | -.04 ± .33 | +.44 ± .33 | +.12 ± .33 | +.08 ± .05 | -.17 ± .48 | |
+| misses | +.1 ± .3 | +.7 ± .3 | +.8 ± .3 | +1.5 ± .2 | +1.0 ± .2 | +.14 ± .04 | +.4 ± .4 | |
+- **Strikeouts by season** (631 to 634): 0: +.07 +.27 +.40 -.16; 1: -.22 +.55 -.12 -.18; 4: +.91 +1.23 +.75 +.71; 8: +1.52 +1.92 +2.03 +1.46. MLB by year: +2.56 +2.59 +3.68.
+- **Is it straight? Yes.** The bend is .3 of its error (misses 1.0); no arm is more than 1.3 errors off. The played 10 falls on it (+2.15 told by the line).
+- **By word, strikeouts lost from the 4-point arm when one is set to 1:** `unread` .62 ± .21, `timingSd` .46 ± .21, `square` .15 ± .32. They add to 1.23 for a whole of .76 ± .21, the same inside the errors: reading and timing both work, and which is larger isn't shown. Misses: .28, .39, .04 (± .2 each).
+- **Which step carries it** (739's swap): at 8 points misses 1.41 of 1.91, fouls .19, swings .16; at 10, 1.59 of 2.31. MLB's all: 1.48 of 2.88, fouls .73, swings .61; home hitters .90 of 1.99, .56, .54. **Ours makes with misses what MLB makes half with fouls and swings.**
+**2. The size and the other rows there.** All our hitters' line (ours has no home part) gives +2.05 at **9.5 ± 1.4 points**; our home hitters' own line says 10.4. MLB's whole +2.93 would need 13.7 ± 1.5, beyond what was played. At 10 points against MLB's home hitters:
+- **Lands:** misses +1.94 for +1.47 ± .45, thin: MLB's years run +.97, +1.06, +2.37, and ours lies above two of the three. Contact is 1.9 errors off (-5 ± 5 for +7 ± 4; at 8 points 1.1).
+- **Doesn't:** walks, -.58 for +.20, 4.5 errors, but today's -.47 is out already: the size adds about .1 to .3. wOBA, -13 ± 3 for -2 ± 3, 2.5 errors, though it is MLB's all-hitter value (-11). Fouls at two errors.
+- **Broken at every size, and no point mends it:** the swings with no strikes; chases go further off as points rise. So 10 points is the size *when reading has to carry the swings' share too*. Were the swing choice built first, the points needed would be fewer; how many isn't read here.
+**3. The first look's fastballs** (`CPU.pitch.times` flat)
+Strikeouts, first less second: at 1 point +.01 ± .18, flat **+.65 ± .14**; at 10, +2.08 ± .15, flat +2.01 ± .16. Walks: -.47 ± .16, flat -.29 ± .10; at 10, -.58 ± .09, flat -.41 ± .16. Misses don't move (+.51, +.54; +1.94, +1.93); strikeouts in all fall .1. Flat gives +.64 ± .23 strikeouts at 1 point and -.07 ± .22 at 10: together +.3 ± .16, so its share isn't settled. Walks +.18 ± .13 over both: at most a third of the way to MLB's. Flat also gives the later looks more fastballs, so it isn't the first look alone.
+**4. Who gets first looks** (raw, of 100, less the league's own level)
+| | look 1 | look 2 | look 3 | relievers | relievers less starters |
+|---|---|---|---|---|---|
+| Strikeouts, MLB | +1.54 ± .26 | -1.34 ± .12 | -2.83 ± .16 | +.64 ± .17 | **+1.11 ± .28** |
+| ours today | +.34 ± .12 | +.11 ± .10 | -1.00 ± .14 | +.06 ± .11 | **+.11 ± .18** |
+| ours at 10 | +1.13 ± .12 | -1.18 ± .10 | -2.79 ± .13 | +.91 ± .08 | +1.53 ± .10 |
+| Walks, MLB | -.31 ± .08 | -.55 ± .08 | -.27 ± .11 | +.55 ± .06 | +.95 ± .08 |
+| ours today (at 10: -.96, -.31, +.22, +.68, +1.13) | -.97 ± .11 | -.45 ± .07 | +.25 ± .13 | +.77 ± .06 | +1.28 ± .11 |
+| Misses, MLB | +.27 ± .26 | -1.07 ± .10 | -2.05 ± .14 | +.98 ± .18 | +1.69 ± .29 |
+| ours today (at 10: +.53, -1.21, -3.27, +1.43, +2.39) | -.35 ± .11 | -.18 ± .08 | -1.13 ± .12 | +.70 ± .09 | +1.16 ± .16 |
+- **Ours' gap does NOT already match MLB's with no first look in it: it is a tenth of it, 3 errors short.** By points 0, 1, 4, 8, 10: +.09, +.11, +.64, +1.28, +1.53 (± .1 to .2). MLB's +1.11 ± .28 lies near 7 points; 10 is 1.4 errors over. So a build brings relievers in and ratings need not give it back. **Misses come out over** (2.39 for 1.69, 2.0 errors).
+- The same pitcher in both roles (30 batters or more in each; ours 57 a season, MLB 88): MLB +1.3 ± .4, ours +.1 ± .5 today, +1.9 ± .4 at 10. So MLB's gap is mostly the role, not who relieves. Against starters' *first* look relievers strike out fewer: MLB -.9 ± .4, ours -.3 ± .2.
+- Regular starters alone (openers out) say the same: look 1 MLB +1.74 ± .31, ours +.33.
+**5. Rows to judge a build, not its inputs** (strikeouts of 100 against own levels unless said; "lands": how often a right model falls inside two of MLB's errors on four seasons)
+| | MLB | ours today | 8 points | 10 points | a right model lands | today's would |
+|---|---|---|---|---|---|---|
+| Batters 1-3 | +2.35 ± .26 | +.51 ± .17 | +1.51 | +1.45 | 90 | 0 |
+| 4-5 | +1.98 ± .30 | +.21 ± .21 | +1.23 | +1.49 | 90 | 0 |
+| 6-9 | +1.59 ± .18 | +.21 ± .15 | +1.20 | +1.53 | 87 | 0 |
+| 10-18 | -.91 ± .16 | +.10 ± .10 | -.56 | -.79 | 91 | 0 |
+| 19-27 | -2.02 ± .16 | -.74 ± .13 | -2.01 | -2.09 | 88 | 0 |
+| Second look less third, paired | -.17 ± .48 | -.02 ± .32 | +.44 | +.12 | 90 | 99 |
+| Inning 1 less 4-6 | +3.44 ± .34 | +.78 ± .20 | +2.22 | +2.42 | 91 | 0 |
+| Innings 2-3 less 4-6 | +1.42 ± .17 | +.50 ± .13 | +1.36 | +1.59 | 89 | 0 |
+| Relievers' batters 1-3 | +.15 ± .11 | +.21 ± .10 | +.39 | +.48 | 86 | 95 |
+| the same less their 4-9 | +.15 ± .19 | +.48 ± .15 | +.37 | +.48 | 88 | 62 |
+| Strikeouts in all, raw | 22.39 ± .14 | 22.63 ± .05 | 22.12 | **21.90** | 94 | 70 |
+- **Batters 1 to 5 and inning 1 hold the visiting hitters' extra,** the home part that comes later. A both-sides build at the home hitters' size should stay short there (739: home hitters alone +.4, +.9, +.8), so the "lands" figures for those rows are for the two parts together. Batters 6 to 27 and innings 2 to 3 judge the first look best, though they also carry some of it. Batters 1 to 18 lean on the size's own row; 19 to 27, the innings and relievers less starters are freer of it.
+- 🚩 **Line or step isn't told apart by these rows.** At 10 points the line's second step is worth less than its first (+.08 a point for +.21), so the paired third look lands (+.12 for -.17 ± .48) and batters 19 to 27 land (-2.09 for -2.02). 739 and 739a read MLB's as a step; against own levels MLB drops another 1.1 from batters 10-18 to 19-27, and ours at 10 points 1.3. A step would have to be read on the same rows before it is preferred to the line.
+**What cancels.** (1) Today's first-look fastballs may hide some of the small gain (part 3; not settled). (2) At 10 points too many misses stand in for too few held-back swings and fouls: strikeouts agree for partly the wrong reason. (3) Relievers against starters: expected to cancel, doesn't.
+**Told, the architect's: 4 of 5.** 1 right (straight). 2 right, thinly (9.5, error past 10). 3 right (+.65). 4 right (at 4 to 10 points misses carry 69 to 74 of 100; today's gain is too small to split). 5 **wrong** (+.11 for +1.11). **Mine: 1 of 5.** 1 wrong (.21, told .25 to .45). 2 not shown, so wrong (`unread` .62, the other two .61). 3 wrong (contact holds within two errors, just). 4 right (-.58), though it was nearly there already. 5 wrong (the third look holds).
+**Claude's defaults:** one season read alone; the line weighted by errors; ours' all hitters against MLB's home hitters; S a whole number, 10 (chosen after the line, by the plan's rule). **Chosen after rates were seen:** relievers' gap by points and the home hitters' swap. **Mended after it was read:** "same pitcher in both roles" had counted one-role pitchers; the base, 10 points and MLB re-read, no other row changed.
+**Not done or not sure:** a real step and its centering (no lever makes either); the swing choice; sizes past 10; MLB 2021 to 2023 for these rows; the fastballs' own share. Checks run: `gametest.js` on both arms only; nothing under `js/` was touched. **Next** is the architect's call.

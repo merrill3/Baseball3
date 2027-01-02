@@ -36,7 +36,7 @@ for c,q in (('k1',P),('b1',P),('m1',G)):
     for l,y in (('look1',q[q.sp&(q.see==1)]),('look2',q[q.sp&(q.see==2)]),('look3',q[q.sp&(q.see==3)]),('starters',q[q.sp]),('relievers',q[~q.sp]),('reg look1',q[q.sp&(q.see==1)&(q.st_sh>.7)]),('reg starters',q[q.sp&(q.st_sh>.7)])): m,e=me(y,c); put('who %s %s'%(c,l),(m-lg[c],e)); R['n %s %s'%(c,l)]=[len(y),0]
     a=me(q[~q.sp],c); put('who %s rel-st'%c,dif(a,me(q[q.sp],c))); put('who %s rel-look1'%c,dif(a,me(q[q.sp&(q.see==1)],c)))
 # the same pitcher in both roles (30 batters or more in each), weighted by the smaller count
-g=P.groupby(['pitcher','sp']).k1.agg(['mean','size']).unstack(); g=g[(g['size'].min(axis=1)>=30)]
+g=P.groupby(['pitcher','sp']).k1.agg(['mean','size']).unstack(); g=g[(g['size'].fillna(0).min(axis=1)>=30)]
 if len(g)>2: ww=g['size'].min(axis=1); u=g['mean'][False]-g['mean'][True]; m=(u*ww).sum()/ww.sum(); put('same pitcher K rel-st',(m,((ww*(u-m))**2).sum()**.5/ww.sum())); R['n same pitcher']=[len(g),0]
 for a,b in BF: put('bf %d-%d'%(a,b),me(sP[sP.bf.between(a,b)],'rk')); put('bfm %d-%d'%(a,b),me(sS[sS.bf.between(a,b)],'rm'))
 I=lambda a,b,c:me(P[P.inning.between(a,b)],c)

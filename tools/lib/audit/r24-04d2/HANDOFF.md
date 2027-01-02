@@ -1,0 +1,2 @@
+# 4d2 (743): hand-off
+All five parts are done. Again: `node arms.js`, `node arms.js 10`, `sh play.sh p0 p1 p4 p8 u4 t4 q4 p1f p10 p10f` (about 35 s a season, four at once), 739's `fetch.sh 2024 2025 2026` (110 files or so, an hour and more), `python3 -I -B read.py 2024` (2025, 2026), then `table.py arms|line|who|judge`; its output is saved in `out/table-*.txt`. Not tried: a real step at the first look (no lever makes one), centering it, a swing choice with no strikes.
