@@ -1,0 +1,40 @@
+hard air ['20', '95', '25', '91'], unglanced; MLB n 253500 (foul 71.7), ours n 149366 (foul 37.5)  [caught foul flies count as foul on both]; spray mark p2
+ours fair with |p|>45: 0 ; MLB fair not-foul-territory with |sp|>45: 0.60 of 100
+
+by step of bat direction: n | foul of 100 | FAIR balls spray: mean SD p10 p50 p90 | censored-normal fit: middle, spread
+ MLB   <-20 n 29171 | foul  97.9 | fair mean -34.4 SD 12.5  -44.4 -37.8 -20.4 | fit mid -107.0 spread  30.5
+ MLB    -20 n 22796 | foul  90.6 | fair mean -33.0 SD 10.5  -43.5 -35.4 -19.1 | fit mid  -78.6 spread  25.6
+ MLB    -15 n 30950 | foul  82.3 | fair mean -28.9 SD 12.1  -42.3 -31.0 -12.6 | fit mid  -71.6 spread  28.9
+ MLB    -10 n 35758 | foul  73.7 | fair mean -23.8 SD 14.5  -41.0 -26.1  -3.5 | fit mid  -65.7 spread  33.3
+ MLB     -5 n 35725 | foul  65.3 | fair mean -17.1 SD 17.1  -38.4 -19.0   6.6 | fit mid  -59.5 spread  40.3
+ MLB      0 n 31545 | foul  59.5 | fair mean  -9.5 SD 19.5  -35.3 -10.2  17.2 | fit mid  -52.0 spread  52.3
+ MLB      5 n 24831 | foul  54.5 | fair mean  -0.6 SD 21.4  -30.8   0.5  27.5 | fit mid   -6.7 spread  72.3
+ MLB     10 n 17822 | foul  52.1 | fair mean   7.8 SD 21.9  -25.7  11.6  34.1 | fit mid   39.9 spread  52.3
+ MLB     15 n 11646 | foul  54.8 | fair mean  15.5 SD 21.5  -18.9  20.9  39.1 | fit mid   48.8 spread  41.0
+ MLB     20 n  6894 | foul  63.7 | fair mean  21.2 SD 20.4  -11.0  27.1  41.6 | fit mid   58.3 spread  37.1
+ MLB     25 n  3606 | foul  75.8 | fair mean  21.0 SD 22.2  -15.9  28.4  42.1 | fit mid   76.2 spread  44.5
+ MLB    30+ n  2756 | foul  85.5 | fair mean  13.7 SD 25.2  -25.6  20.7  42.4 | fit mid  119.7 spread  74.4
+ ours  <-20 n 15452 | foul  89.0 | fair mean -22.0 SD 24.5  -43.6 -33.0  18.7 | fit mid -111.3 spread  54.1
+ ours   -20 n 12523 | foul  73.3 | fair mean -28.9 SD 17.8  -43.3 -34.9  -7.7 | fit mid  -64.4 spread  29.8
+ ours   -15 n 17822 | foul  57.1 | fair mean -27.3 SD 15.8  -42.7 -31.5  -7.6 | fit mid  -50.2 spread  25.6
+ ours   -10 n 20366 | foul  41.0 | fair mean -23.8 SD 15.8  -41.6 -26.5  -3.0 | fit mid  -39.7 spread  24.3
+ ours    -5 n 20802 | foul  26.5 | fair mean -18.3 SD 17.3  -39.8 -20.0   4.9 | fit mid  -29.2 spread  24.5
+ ours     0 n 19437 | foul  15.7 | fair mean -11.1 SD 18.8  -36.5 -11.6  14.4 | fit mid  -17.7 spread  25.1
+ ours     5 n 15836 | foul   9.6 | fair mean  -3.1 SD 20.5  -32.0  -2.9  24.3 | fit mid   -4.9 spread  26.0
+ ours    10 n 12193 | foul   7.0 | fair mean   6.1 SD 21.2  -24.2   7.9  32.8 | fit mid    8.1 spread  24.6
+ ours    15 n  7679 | foul  11.7 | fair mean  14.7 SD 20.3  -14.2  18.6  38.5 | fit mid   19.4 spread  23.9
+ ours    20 n  4127 | foul  24.7 | fair mean  21.3 SD 18.7   -6.0  26.2  41.4 | fit mid   30.7 spread  24.1
+ ours    25 n  1933 | foul  45.4 | fair mean  25.1 SD 17.0    1.0  29.8  42.2 | fit mid   43.0 spread  25.4
+ ours   30+ n  1196 | foul  73.1 | fair mean  28.2 SD 16.4    7.4  33.0  42.9 | fit mid   63.6 spread  29.5
+
+fit middles: ours less MLB by step: -4.3 14.2 21.3 26.0 30.3 34.3 1.8 -31.8 -29.5 -27.6 -33.2 -56.1 | spreads ours, MLB: 54.1 29.8 25.6 24.3 24.5 25.1 26.0 24.6 23.9 24.1 25.4 29.5 / 30.5 25.6 28.9 33.3 40.3 52.3 72.3 52.3 41.0 37.1 44.5 74.4
+ MLB: line through the steps -20..30: degrees of spray a degree of bat 3.77, at bat 0: -34.1
+ ours: line through the steps -20..30: degrees of spray a degree of bat 2.38, at bat 0: -22.3
+
+censored regression of spray on ['ad'] (const, ad , spread)
+  MLB  -48.867(0.576) +4.634(0.045) +56.836(0.403)
+  ours -21.910(0.283) +2.283(0.013) +25.772(0.077)
+
+censored regression of spray on ['ad', 'ins', 'u'] (const, ad, ins, u , spread)
+  MLB  +40.638(0.562) +2.645(0.027) +18.077(0.256) -2.245(0.017) +36.333(0.205)
+  ours +17.937(0.222) +1.636(0.010) +11.449(0.116) -1.025(0.003) +19.505(0.132)
