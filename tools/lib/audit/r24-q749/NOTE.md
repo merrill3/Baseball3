@@ -1,0 +1,1 @@
+Two independent checkers of report 749, helper agents of the architect session, Jan 2, 2027 (`state.md` 749a): `mlb` (the comparison, own readers, plain windows) and `ours` (an independent port of the collision; fouls by kind; the shift split). Counts and fitted numbers only; the data stays outside the repository.
