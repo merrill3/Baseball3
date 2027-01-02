@@ -2,12 +2,12 @@
 import sys,os,json,glob; H0=os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode=True; sys.path.insert(0,H0); sys.path.insert(0,H0+'/../r24-07b2y3a')
 import lib729,builtins; was=builtins.open; lib729.open=lambda f,*a:was(str(f).replace('/root/w/r729/','/root/w/r744/'),*a)
 from lib729 import *; from shares744 import kinds,KIND; H=H0
-A=('y6','joined3','y6n','joined3n'); O={}; G={}; ST={}
+A=('y6','joined3','y6n','joined3n','y6f'); O={}; G={}; ST={}
 for a in A:
     for f in glob.glob('/root/w/o7[24][91]-%s.pkl'%a): os.remove(f)
     o=ours(a); m=o.what.eq('wild')&o.by.ne(o.pos); o.loc[m,'what']='catch'; o['K']=o.what.where(o.what.isin(['fumble','wild','catch','feed'])&(o.foul==0)); d=o.what.eq('drop')&(o.foul==0); o.loc[d,'K']=np.where(o.by[d]>=7,'dropOut','dropIn'); O[a]=o; o.to_pickle('/root/w/o741-%s.pkl'%a)
     G[a]=pd.DataFrame([(s,sum(x['hr']),x['runs'],x['er']) for s in S for x in map(json.loads,was('/root/w/r744/%s-%d.ev'%(a,s))) if x.get('k')=='game'],columns='y h r er'.split()); ST[a]=pd.DataFrame([dict(y=s,**json.loads(l)) for s in S for l in was('/root/w/r744/%s-%d.st'%(a,s))])
-M0=mlb(); M=kinds(M0); proof(M0,O); W=json.load(was(H+'/arms/y6.json')); S0=W['ERR.steal']; W=W['ERR.bases']; GM=M0.game_pk.nunique(); sea=lambda n,g:n*2430/g
+M0=mlb(); M=kinds(M0); proof(M0,O); W=json.load(was(H+'/arms/y6.json')); S0=W['ERR.steal']; W=W['ERR.bases']; W['feed']=json.load(was('/root/w/feed744.json')); GM=M0.game_pk.nunique(); sea=lambda n,g:n*2430/g
 def exp(k,occ,out):   # what the row gives on these bases and outs, pushes in: P(batter>1), P(from 1, 2+), P(from 2, 1+), P(from 2, home), P(from 3, home)
     w=W[k]; q=np.zeros(5)
     def go(i,behind,forced,bt,p,e):
@@ -25,9 +25,10 @@ def rowsof(d,k):
 print('\nI. INPUTS READ BACK, of 100: MLB counted | the row on MLB\'s own bases and outs || y6: the row on ours | got (error), gap in errors, n | y6n | joined3 got'); far=[]
 for k in KIND:
     m=rowsof(M[M.K==k],k); y,yn,j=[rowsof(O[a][O[a].K==k],k) for a in ('y6','y6n','joined3')]; print(' %s: a season MLB %.0f, y6 %.0f, joined3 %.0f'%(k,sea((M.K==k).sum(),GM),*[sea((O[a].K==k).sum(),len(G[a])) for a in ('y6','joined3')]))
+    if k=='feed': print('   (a read only: no row in the arm; "the row" is MLB\'s own, ours come from BALL.two.err)')
     for a,b,bn,c in zip(m,y,yn,j):
         f=lambda q:(100*q[2].mean(),100*q[3].mean(),100*(max(q[2].mean()*(1-q[2].mean()),1e-9)/len(q[2]))**.5,len(q[2])) if len(q[2]) else (np.nan,)*3+(0,); u,v=f(b),f(bn); z=lambda w:(w[1]-w[0])/w[2] if w[2]>.01 else 0.
-        print('   %-20s %5.1f [%d] | %5.1f || %5.1f | %5.1f (%.1f) %+.1f, %d | %5.1f (%.1f) %+.1f | %5.1f'%(a[0],100*a[3].mean(),len(a[3]),100*a[2].mean(),u[0],u[1],u[2],z(u),u[3],v[1],v[2],z(v),100*c[3].mean() if len(c[3]) else np.nan)); far+=[(k,a[0],round(z(u),1),round(z(v),1))]
+        print('   %-20s %5.1f [%d] | %5.1f || %5.1f | %5.1f (%.1f) %+.1f, %d | %5.1f (%.1f) %+.1f | %5.1f'%(a[0],100*a[3].mean(),len(a[3]),100*a[2].mean(),u[0],u[1],u[2],z(u),u[3],v[1],v[2],z(v),100*c[3].mean() if len(c[3]) else np.nan)); far+=[(k,a[0],round(z(u),1),round(z(v),1))] if k!='feed' else []
 print('  cells past two errors: y6 %d, y6n %d of %d: %s'%(sum(abs(x[2])>2 for x in far),sum(abs(x[3])>2 for x in far),len(far),[x for x in far if abs(x[2])>2 or abs(x[3])>2]))
 t=was(H+'/../r24-07b2y3a/part5.py').read(); M=M0[~M0.bunt&M0.w.notna()].copy(); M=M.join(kinds(M0).K); RE=pd.read_pickle('/root/w/re645.pkl'); src=t[t.index('def least'):t.index('KM=[')]; exec(src)
 print('\nII. NOT INPUTS. What an error costs over the out it lost, runs, MLB\'s run table for both (error) [by year] | the least an error gives, bases given | a season')
@@ -37,13 +38,13 @@ for n,d,g in [('MLB',M,GM)]+[(a,O[a][O[a].foul==0].copy(),len(G[a])) for a in A]
     b=bM if n=='MLB' else base(d); e=d[d.K.notna()].copy(); e['occ']=e.occ.astype(int); e['o']=e.o.astype(int); e['g']=np.where(e.ball.eq('ground'),'g','a'); p=parts(e,b,0); p['K']=e.K.values; p['ah']=((e.b1>1) if n=='MLB' else e.K.eq('feed')|(e.K.isin(['wild','catch'])&(e.b>1))).values; p['run']=e.runs.values; PP[n]=p
     line(n,p,g); line(n+', batter\'s own',p[~p.ah],g); line(n+', a man ahead',p[p.ah],g); q=p.run.groupby(p.y).sum(); print('     runs scored on the error play itself a season %.0f'%sea(p.run.sum(),g))
 for k in KIND: print('  by kind, %-8s '%k+' | '.join('%s %.3f'%(n,PP[n][PP[n].K==k].cost.mean()) for n in ('MLB','y6','joined3')))
-for a in ('y6','y6n','joined3','joined3n'): d=PP[a]; m=PP['MLB']; print('   the gap of %s to MLB %+.3f (%.3f)'%(a,d.cost.mean()-m.cost.mean(),np.hypot(d.cost.std()/len(d)**.5,m.cost.std()/len(m)**.5)))
+for a in A: d=PP[a]; m=PP['MLB']; print('   the gap of %s to MLB %+.3f (%.3f)'%(a,d.cost.mean()-m.cost.mean(),np.hypot(d.cost.std()/len(d)**.5,m.cost.std()/len(m)**.5)))
 print('\nIII. THE STEAL. MLB: 3,302 plays with a steal made a season, 159 errors on them (166 with the caught), 141 the catcher\'s')
 for a in A:
     s=ST[a]; g=len(G[a]); b=s[s.k=='sb']; e=s[s.k=='sbe']; n=len(b); k2=e[e.b==2]; k3=e[e.b==3]; f=lambda d:[int((d.n==i).sum()) for i in (0,1,2)]
     print('  %-8s steals made %.0f a season (second %.0f, third %.0f); with a throw %.1f of 100; errors %.0f a season %s, of 100 steals %.2f, of 100 throws %.2f (lever %.2f); by who %s'%(a,sea(n,g),sea((b.b==2).sum(),g),sea((b.b==3).sum(),g),100*b.th.mean(),sea(len(e),g),[int(round(v)) for v in e.groupby('y').size()*2430/(g/4)],100*len(e)/n,100*len(e)/b.th.sum(),100*S0['p'],{p:round(sea(v,g),1) for p,v in e.pos.value_counts().items()}))
     print('       second, nobody on third: extra bases 0 1 2 %s; a man on third %s (of %d such steals); third %s; from first to third or home on it %.0f a season (MLB %.0f); runs on it %.0f'%(f(k2[k2.on3==0]),f(k2[k2.on3==1]),(b.on3==1).sum(),f(k3),sea((k2.n>=1).sum(),g),381*2430/GM,sea(e.sc.sum(),g)))
 print('\nIV. RUNS, HITS a team-game, the earned share (the game\'s count\'s error and the four seasons\')')
-for x,y in (('y6','joined3'),('y6n','joined3n'),('joined3','joined3n'),('y6','y6n')):
+for x,y in (('y6','joined3'),('y6f','joined3'),('y6n','joined3n'),('joined3','joined3n'),('y6','y6n')):
     a,b=G[x],G[y]; f=lambda c,d=2:(a[c].mean()/d-b[c].mean()/d,np.hypot(a[c].std()/d/len(a)**.5,b[c].std()/d/len(b)**.5)); sd=(a.groupby('y').r.mean()-b.groupby('y').r.mean()).std()/2/2; r,h=f('r'),f('h'); print('  %s less %s: runs %+.3f (%.3f; seasons %.3f) at %.3f; hits %+.3f (%.3f); earned share %.4f against %.4f'%(x,y,*r,sd,a.r.mean()/2,*h,a.er.sum()/a.r.sum(),b.er.sum()/b.r.sum()))
 a=pd.concat([G['y6'],G['y6n']]); b=pd.concat([G['joined3'],G['joined3n']]); print('  both pairs together: runs %+.3f (%.3f), hits %+.3f'%(a.r.mean()/2-b.r.mean()/2,np.hypot(a.r.std()/len(a)**.5,b.r.std()/len(b)**.5)/2,(a.h.mean()-b.h.mean())/2))
