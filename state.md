@@ -45822,7 +45822,7 @@ The slowest pitches stand out: ours miss 6.0 (.5) too many, and ours miss LESS t
 ### 755. Step 7b2g12: the slow swing's ball, ours beside MLB's. **(1) Our bat-speed spread is wider: 12 to 15 of 100 on touched balls with the tracker's noise added (7 to 10 on all swings); most on fastballs met 21 to 33 inches out, least on breaking balls. (2) MLB's slow swing makes high fouls, 25 degrees up: 31.6 of 100 touched at -4 mph, 19.6 at +4; ours 27.7 and 29.1. It does so wherever the bat points, and MLB's turn scatters 19 of 100 less at +4 than at -4; ours 3. (3) 529's and 752's miss prices agree under the same holds: fastballs +2.71 and +2.80. Holding the bat's direction makes the whole gap** (measuring only, NO VERDICT; Jan 2, 2027; `claude/r24-07b2g12`; nothing in `js/` or `tools/tests`; seasons 631 to 634, already spent; `tools/lib/audit/r24-07b2g12/`, `plan.md` pushed before any count)
 **The three answers**
 1. **Is our spread wider, and where?** Yes, by 11.7 (tracker 1.0 mph) to 14.6 (1.5) of 100 on touched balls: fastballs 17 to 20, off-speed 10 to 12, breaking 4 to 7.
-2. **What ball does MLB's slow swing make that ours doesn't?** A foul launched 25 degrees up, half of the extra ones past 50. From slow (-8 to -4) to fast (+4 to +8) MLB loses 11.8 of 100 touched there; ours gains 1.8. Every other foul together doesn't move in MLB (.1).
+2. **What ball does MLB's slow swing make that ours doesn't?** A foul launched 25 degrees up, more than half of the extra ones past 50. From slow (-8 to -4) to fast (+4 to +8) MLB loses 11.8 of 100 touched there; ours gains 1.8. Every other foul together doesn't move in MLB (.1).
 3. **Do 529 and 752 agree under the same holds?** Yes, within .1 on fastballs and .04 on slow pitches. They differ in one hold, the bat's direction.
 
 **Proof.** Every row came back: MLB missed, foul, fair 25.4, 38.1, 36.5; ours 25.0, 38.3, 36.8; checksums `7aa3cff8` and `98465d0a` with the recorder on; 749's part 0 to the digit; 752a's nine same-pitch slopes on each side to the hundredth out of a new reader; the 754 reader's cell 3.01, 1.70, 1.69 and .44, -.14, -.14 (he had -.15).
@@ -45879,7 +45879,7 @@ The slowest pitches stand out: ours miss 6.0 (.5) too many, and ours miss LESS t
 
 - On each side's own fifths of direction the picture is the same (MLB's fair share rises 5.6 to 15.4 points from -4 to +4; ours -2.6 to +1.4).
 - **Where MLB's extra high fouls lie** (slow less fast, points of 100 touched, other way to pull): +3.4, +4.7, +2.1, +1.2, +.4; ours +.2, -.7, -.8, -.3, -.1. So 69 of 100 lie in the two other-way bands. *After rows were seen:* part of that is that MLB's slow bat points the other way more often at the same depth (37.2 of 100 balls slow, 26.7 fast; ours 32.7, 32.9). With the bands held at one share it is +.4, +3.9, +4.4, +1.8, +.1: 41 of 100 (40, 39, 44 by year).
-- **Launch, fair balls** (10th, 25th, 50th, 75th, 90th at -4, 0, +4): MLB -25 -6 14 33 53; -21 -4 14 31 50; -19 -3 14 31 49. Ours -23 -5 14 34 52; -22 -4 14 34 52; -20 -3 15 34 52. The middle doesn't move with bat speed on either side at a held depth, so 754's "median 6 to 20" was one cell with its depth free. MLB gap 1 degree or so.
+- **Launch, fair balls** (10th, 25th, 50th, 75th, 90th at -4, 0, +4): MLB -25 -6 14 33 53; -21 -4 14 31 50; -19 -3 14 31 49. Ours -23 -5 14 34 52; -22 -4 14 34 52; -20 -3 15 34 52. The middle doesn't move with bat speed on either side at a held depth, so 754's "median 6 to 20" was one cell with its depth free. MLB gap 0 to 2 degrees from -4 to +6, to 5 at the ends.
 - **All balls with a reading:** MLB -33 -5 24 48 64; -29 -3 21 43 60; -25 -3 18 39 58. Ours -32 -8 20 42 58; -30 -6 21 42 57; -29 -5 22 42 58. MLB's whole upper half comes down with bat speed; ours stays.
 - **The turn** (launch less the bat's climb; all read balls):
 
@@ -45905,7 +45905,7 @@ The slowest pitches stand out: ours miss 6.0 (.5) too many, and ours miss LESS t
 
   At the same pitch and depth MLB 1.31, ours .00. Depth takes a third of it on fastballs and none on slow pitches; direction takes nothing more.
 
-**3. The miss price** (points of misses of 100 swings a mph; MLB by year within .05 to .31, ours by seed within .15)
+**3. The miss price** (points of misses of 100 swings a mph; the years' largest gap .05 to .11 on fastballs, .22 on slow pitches, .39 on off-speed alone; ours by seed within .2)
 
 | | 752's holds | 752's + direction | 529's holds | 529's less direction |
 |---|---|---|---|---|
