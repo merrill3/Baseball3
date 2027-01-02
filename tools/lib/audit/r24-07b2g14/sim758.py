@@ -69,17 +69,20 @@ if __name__=='__main__':
     print('\nDRIFT A YEAR BY FAMILY (SD; shares of level in 100): used | on 2024 to 2026 alone | rows past two errors of 100 in a right model, by world: below'); X3=excess(ow(Y3),so2)
     for n,i,rel,yr in FAM: u=LEV[i]**2 if rel else 1.; q=lambda x:(100 if rel else 1)*np.sqrt(max(0,(x[i]/u).mean())); print('  %-26s %2d rows, %d years: %.3f | three years %.3f | sampling SD of a year %.3f'%(n,len(i),yr,q(X0),q(X3),(100 if rel else 1)*np.sqrt((so2[:,i].mean(0)/u).mean())))
     print("  level of exit speed: six years %.3f | all touched, three years %.3f | D's own 28-row mean, three years %.3f"%(TL,np.sqrt(max(0,Y3[:,LV].var(ddof=1)-sy2[:,LV].mean())),np.sqrt(max(0,Y3[:,ID].mean(1).var(ddof=1)-np.mean([d[:,ID].mean(1).var(ddof=1) for d in DV])))))
+    print("  of D's drift variance the level is, of 100:",*('%s %.0f'%(n,100*TL**2/max(t2[i[0]],1e-12)) for n,i,_,_ in FAM if n[0]=='D'))
     print('  a miss\'s error, largest part, rows:',*('%s '%g+' '.join('%s %d'%(nm[k],(big[G==g]==k).sum()) for k in range(3))+';' for g in GS))
     print("\nINPUTS (even games of 2024, 2025): slope a mph, level at 0 | JUDGED's line, to read only | all")
     for n,i in LINES: print('  %-20s'%n,' | '.join('%+.3f (%.3f) at %.2f (%.2f)'%((lambda p,b:(p[0],b[0].std(),p[1],b[1].std()))(line_(P[k],i),line_(B[k],i))) for k in ('input','judged')),'| %+.3f at %.2f'%line_(P['all'],i),'(sampling errors)')
     for j in [46,*IC[1::4],IF[0],IF[4],IF[8]]: print('  %-34s input %.3f | judged %.3f (%.3f)'%(', '.join(NM[j]),P['input'][j],P['judged'][j],eJ[j]))
     z=(P['input']-P['judged'])[:NR]/np.sqrt(B['input'].var(0,ddof=1)[:NR]+sj2+.375*t2); print('  INPUT against JUDGED, rows past two errors:',*('%s %d'%(g,(np.abs(z)>2)[G==g].sum()) for g in GS),'largest %.1f'%np.abs(z).max())
-    def run(tau,title):
+    def run(tau,title,given=None):
         W_=[(w,s,world(w,s,tau)) for w in range(3) for s in SEEDS]; Z=[a[2][0]/a[2][1] for a in W_]; TT=[tally(z) for z in Z]; K0,K,n=findk(TT); print('\n'+title); print('  k',dict(zip(GS,K0)),'| after %d raises'%n,dict(zip(GS,K)))
         for (w,s,_),z,t in zip(W_,Z,TT): print('  %-12s seed %d: rows past two of 100 %.1f, past four %.3f | k: %s at once %.1f | raised: %s at once %.1f | the cap alone at once %.1f'%(WN[w],s,100*(np.abs(z)>2).mean(),100*(np.abs(z[:,CAP])>4).mean(),pc(ok(t,K0).mean(0)),100*ok(t,K0).all(1).mean(),pc(ok(t,K).mean(0)),100*ok(t,K).all(1).mean(),100*(~t[1]).all(1).mean()))
+        if given:
+            for (w,s,_),t in zip(W_,TT): print("  with the RULE'S OWN k %s, %-12s seed %d: %s at once %.1f"%(given,WN[w],s,pc(ok(t,given).mean(0)),100*ok(t,given).all(1).mean()))
         print('  rows past two of 100 by family (three worlds):'); [print('    %-26s %s'%(FAM[f][0],pc([np.mean([(np.abs(z[:,FAM[f][1]])>2).mean() for (w,_,_),z in zip(W_,Z) if w==v]) for v in range(3)]))) for f in range(len(FAM))]
         for (w,s,(d,e,y3,ye)) in W_: t=tally(yearz(y3,ye)); print('  a made year, %-12s seed %d: %s at once %.1f'%(WN[w],s,pc(ok(t,K).mean((0,1))),100*ok(t,K).all(-1).mean()),'| wrong models, caught of 100:',', '.join('%s %.1f (%s)'%(n,100*(1-ok(t,K).all(1).mean()),pc(1-ok(t,K).mean(0))) for n,h in wrong() for t in [tally((d+h)/e)]),flush=True)
         yz=yearz(Y3,Y6); t=tally(yz)
         for a in range(3): print('  ',YK[a],*('%s %d%s;'%(GS[i],t[0][a,i],' past four' if t[1][a,i] else '') for i in range(6)),'FAILS: '+(''.join(GS[i] for i in range(6) if not ok(t,K)[a,i]) or 'none'),'| with k unraised: '+(''.join(GS[i] for i in range(6) if not ok(t,K0)[a,i]) or 'none'),'| past two:','; '.join('%s %s, %s %+.1f'%(*NM[j],yz[a,j]) for j in np.flatnonzero(np.abs(yz[a])>2)))
         return K
-    run(TO,"THE RULE: drift of its family's size (the criteria are scored here)"); run(TR,"READ BESIDE: each row its own drift size, cut at 0 row by row; k found again in that world (nothing scored)")
+    KK=run(TO,"THE RULE: drift of its family's size (the criteria are scored here)"); run(TR,"READ BESIDE: each row its own drift size, cut at 0 row by row; k found again in that world (nothing scored)",KK)

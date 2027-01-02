@@ -51,3 +51,6 @@ As 757: weighted lines over the seven steps on INPUT (slope, level at 0) for A, 
 5. All four wrong models fail 95 of 100 or more; the nearest is C 1.5 mph high. Overturned by any under 95.
 6. Fouls under -20, 75th and 90th, don't leave their family in six years. Overturned if either leaves.
 7. The level of exit speed drifts more over six years than over the last three.
+
+## Added before any count, as the architect answered (Jan 2, 2027)
+The three readings above are accepted. Criterion (i) is printed both ways (drift of its family's size, where it is scored; and each row's own size, by the same k and by k found again); if the own-size world misses 9 in 10 by more than 5, the report says so at the top. How much of D's drift variance is the level is printed; "untied" is for the rest only.
