@@ -26,5 +26,16 @@ MY QUESTIONS
 
 Please write your whole answer in plain text: no LaTeX, no markdown tables or special symbols; spell formulas out in ordinary characters.
 
-## Short form of the answer
-*(Not yet answered.)*
+## Short form of the answer (whole text: `answers/2027-01-01-2359-1.md`; pasted Jan 1, 2027, 23:59 UTC)
+1. **The tracked point is the fielding point** (on outs: where fielder and ball crossed; on balls that got through it is modelled). It cites the 2020 post that introduced infield Outs Above Average. *Cited; the site isn't reachable from here, so not checked by me.* Its own argument from our rows: a point that moves 16 ft in on soft balls and 2 ft back on hard ones can't be a line's nearest point.
+2. **The hand-made mark (`hc_x`, `hc_y`) is a person's click on a small diagram of each park,** pulled toward the middle of the dirt; first base agrees because a bag anchors the eye. Not good to 7 to 10 ft on the infield. *Its reasoning; no published study of the bias.*
+3. **MLB's infielders hold or give ground on hard balls, take a few gather steps on routine ones, and sprint in only on soft ones.** "Play through the ball" isn't "take the first point you can reach".
+4. **Throw distance has no published table,** but a third baseman at 123 ft is about 141 ft from first and at 108 ft about 129: the share of throws over 135 ft follows the depth. Snap ours to the same 15 ft squares before comparing (the squares fatten the share over a line).
+5. **The clock:** it cites about .75 s from glove to release on a close play, about 1.7 s glove to first base from 107 ft, arms of 79 to 86 mph on the hardest throws, and 4.3 and 4.2 s home to first. *Cited, not checked here; 724 had already set ours beside what Savant publishes.* Its guess that our clock is .2 to .3 s slow is refuted by 724 (no clock slow at large); its other guess, that making the fielder wait on soft balls too is what gave the hits away, is what 724 found.
+6. **Six checks:** the mark on fixed landmarks; the two measures by exit speed; by park; which predicts out or hit; ours snapped to 15 ft squares; the infield-hit gap by exit speed and position.
+
+## The architect's tests (`state.md` 724b; `tools/lib/audit/r24-q33/test33.py`, output beside it; 74,186 outs on low balls, 2024 to 2026, both measures on the same plays)
+- **By park, and it settles it.** The tracked point's average depth differs between the 30 parks by .3 to 1.0 ft (true spread, sampling taken out) and follows where that park's fielders start (correlation .47 to .87). **The hand-made mark's differs by 2.0 to 2.7 ft, and at second and short it follows neither the start (-.03, .09) nor the tracked point (-.14, .07).** The gap between the two runs from 2 to 16 ft by park. A measure of where the ball was fielded can't change by park while the fielders don't: the mark is a click on a diagram.
+- **By exit speed.** On balls of 95 mph up that were within 15 ft of him, the tracked point has the fielder where he started (second +.1 ft, third +1.6, short +1.1); the hand-made mark has him 6 to 9 ft in front. The mark's gap hardly changes with the ball's speed (second -9, -7, -6; third -7, -8, -6; short -10, -9, -8; first base -3, +1, +2): a shift of the diagram, not a habit of fielders.
+- **By year:** the same gap each year (short -8.0, -9.2, -8.6).
+- **Ruled:** the tracked point is the place. **The hand-made mark is not to be used for depth on the infield anywhere** (its direction and the outfield are not touched by this).

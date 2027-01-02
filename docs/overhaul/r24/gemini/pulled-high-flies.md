@@ -1,4 +1,4 @@
-# Outside question 34: why high pulled fly balls fall short and high flies to center carry long (drafted Jan 1, 2027; sharpened the same day with step 7b2h7a's sandbox, `state.md` 732 and 732a; NOT YET SENT)
+# Outside question 34: why high pulled fly balls fall short and high flies to center carry long (drafted Jan 1, 2027; sharpened the same day with step 7b2h7a's sandbox, `state.md` 732 and 732a; sent to the owner Jan 2, 2027, 00:10 UTC, after answers 32 and 33 were read and tested: `state.md` 721b, 724b)
 
 *For us, not for the prompt. Drafted for the architect after `state.md` 617a ("no known cause after three measuring passes": 602, 606, 617), with 617b's corrected numbers.*
 
