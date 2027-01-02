@@ -1,0 +1,25 @@
+bat speed less the own mean: mean, SD, 10, 50, 90 (raw)
+  MLB  missed               n  207383 +0.23 +3.95 -5.38 +0.62 +5.06
+  MLB  foul                 n  333845 -0.03 +4.03 -5.61 +0.21 +5.04
+  MLB  fair                 n  323474 +0.95 +3.85 -4.37 +1.29 +5.62
+  MLB  two strikes missed   n   73584 -0.91 +4.03 -6.59 -0.66 +4.19
+  MLB  two strikes touched  n  248845 -0.53 +4.06 -6.19 -0.30 +4.58
+  MLB  under two missed     n  133799 +0.86 +3.77 -4.35 +1.24 +5.40
+  MLB  under two touched    n  408474 +1.05 +3.81 -4.13 +1.35 +5.71
+  ours missed               n  295094 +0.45 +4.05 -5.35 +0.88 +5.38
+  ours foul                 n  453250 +0.37 +4.14 -5.47 +0.69 +5.57
+  ours fair                 n  440377 +0.66 +4.07 -5.01 +0.98 +5.76
+  ours two strikes missed   n  106797 -0.66 +4.00 -6.43 -0.24 +4.25
+  ours two strikes touched  n  330437 -0.43 +4.12 -6.27 -0.12 +4.75
+  ours under two missed     n  188297 +1.08 +3.94 -4.47 +1.47 +5.83
+  ours under two touched    n  563190 +1.07 +3.99 -4.43 +1.35 +6.08
+
+missed less touched at the same pitch (kind, speed class, side, height, strikes): mean, SD, 10, 50, 90 (error of each, the years' or seasons' spread)
+  all        MLB   -0.04 (0.03) -0.06 (0.02) -0.05 (0.06) +0.05 (0.04) -0.20 (0.02)
+  all        ours  +0.02 (0.01) -0.08 (0.01) +0.05 (0.02) +0.11 (0.00) -0.22 (0.01)
+  fastballs  MLB   +0.35 (0.03) -0.07 (0.03) +0.34 (0.10) +0.50 (0.03) +0.15 (0.02)
+  fastballs  ours  +1.14 (0.01) -0.47 (0.00) +1.98 (0.02) +1.17 (0.01) +0.32 (0.01)
+  breaking   MLB   -0.58 (0.04) -0.03 (0.01) -0.60 (0.04) -0.59 (0.07) -0.61 (0.01)
+  breaking   ours  -1.01 (0.02) +0.06 (0.01) -1.15 (0.04) -1.04 (0.03) -0.90 (0.03)
+  off-speed  MLB   +0.04 (0.03) -0.14 (0.01) +0.20 (0.05) +0.10 (0.04) -0.21 (0.01)
+  off-speed  ours  -0.66 (0.03) +0.01 (0.01) -0.72 (0.05) -0.67 (0.03) -0.64 (0.03)

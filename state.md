@@ -45604,3 +45604,90 @@ MLB's plays under 10 degrees on my count, 127 a season: **first baseman's own fo
   2. **737c's build (c), fouls by direction, is not built alone:** it would add a third to our hard balls in the air. It goes with whatever makes our middle too hot.
   3. **The bat's judging rows gain:** exit speed's 25th, 50th, 75th and 90th by bat speed over usual; the foul share by bat speed; hard air balls a game by launch; the spray at a held bat direction by launch.
   4. **The bat is not four small builds yet.** Its misses are tied: too hot in the middle, fouls that don't fall with bat speed, the glance, the hands, the place along the bat. **One more measure first (7b2g4g, report 752): the swings that missed and the count,** which no recording of ours has: whiffs by bat speed over usual, pitch kind, speed and side, ours beside MLB's; two strikes or not; and our exit speed by launch on all touched balls. Then the architect writes the bat's plan as one paper, before any build.
+
+### 752. Step 7b2g4g: the swings that missed and the count, ours beside MLB's; exit speed by launch. **(1) Our bat's fall past 35 inches on fastballs is swings missing: put the misses back and it is 0 (-1.13 to -.00). It isn't two strikes (-1.24 under two and pooled). (2) MLB's fast swing doesn't miss more. Its fouls turn into fair balls: of 100 swings from -6 to +6 mph, misses 25.3 to 23.2, fouls 46.1 to 33.0, fair 28.6 to 43.8. Ours barely turn: fouls 40.4 to 37.5, fair 34.5 to 38.7. (3) Our extra exit speed isn't missing misses (25.0 of 100 swings miss, MLB 25.4). It is mostly in the FOULS: their median is 81.8 mph for MLB's 76.4; fair balls 92.3 for 91.6** (measuring only, NO VERDICT; Jan 2, 2027; `claude/r24-07b2g4g`; nothing in `js/` or `tools/tests`; seasons 631 to 634, already spent; `tools/lib/audit/r24-07b2g4g/`, `plan.md` pushed before any count)
+**Proof.** 749's part 0 to the digit on the new recording. Checksums `7aa3cff8` and `98465d0a` with the recorder on. The recording holds every swing in the games' own log (four seasons, 1,352,575 swings) except 373 that ended in catcher's interference. MLB: 356,391 balls in play, 372,109 fouls, 247,832 misses (21,440 of them foul tips, 11,345 blocked), Colorado out.
+**What a miss can and can't say.** MLB's missed swing has a bat speed and no place of contact, so nothing is read by depth for MLB's misses. Ours can be placed by their timing. Foul tips count as misses; as fouls, MLB misses 23.2 of 100. Steps use bat speed 50 mph up, which drops 10.2 of 100 of MLB's plain misses, 28.2 of its blocked ones, and 5.0 to 5.5 of its touched balls. Errors in brackets.
+
+**1. How many swings miss**
+
+| Of 100 swings (all, tracked or not) | MLB | Ours |
+|---|---|---|
+| Missed | 25.4 (.3) | 25.0 (.1) |
+| Foul | 38.1 (.1) | 38.3 (.1) |
+| Fair (in play) | 36.5 (.2) | 36.8 (.1) |
+| Missed: fastballs, breaking, off-speed | 19.9, 32.3, 32.0 | 19.1, 32.1, 33.4 |
+| Missed: fastballs under 93, 93 to 96, 96 up | 18.5, 19.4, 23.1 | 16.9, 18.9, 23.5 |
+| Missed: slow pitches under 80, 80 to 86, 86 up | 28.6, 32.1, 33.6 | **34.6**, 32.5, 31.9 |
+| Missed: outside, middle, inside | 31.7, 21.8, 22.6 | 30.4, 21.4, 22.8 |
+| Missed: low, mid height, high | 37.7, 14.1, 24.4 | 37.7, 15.4, 23.0 |
+| Missed: 0, 1, 2 strikes | 26.0, 25.9, 24.4 | 24.8, 25.3, 24.7 |
+
+The slowest pitches stand out: ours miss 6.0 (.5) too many, and ours miss LESS the faster the slow pitch, MLB more.
+
+**2. Missed, foul, fair by bat speed over the hitter's own mean** (own mean over all swings; over touched balls only, nothing turns)
+
+| Of 100 swings at | -8 | -6 | -4 | -2 | 0 | +2 | +4 | +6 | +8 |
+|---|---|---|---|---|---|---|---|---|---|
+| Missed, MLB (.3 to .6) | 26.8 | 25.3 | 24.5 | 24.0 | 24.0 | 24.1 | 24.3 | 23.2 | 18.1 |
+| Missed, ours (.1 to .4) | 26.2 | 25.0 | 24.5 | 24.1 | 24.6 | 25.6 | 26.2 | 23.8 | 21.5 |
+| Foul, MLB | 46.2 | 46.1 | 44.6 | 42.4 | 39.0 | 35.7 | 33.1 | 33.0 | 35.3 |
+| Foul, ours | 40.5 | 40.4 | 39.6 | 39.4 | 38.4 | 36.9 | 36.1 | 37.5 | 37.9 |
+| Fair, MLB | 27.0 | 28.6 | 30.9 | 33.5 | 37.0 | 40.2 | 42.6 | 43.8 | 46.6 |
+| Fair, ours | 33.3 | 34.5 | 35.9 | 36.5 | 37.1 | 37.5 | 37.7 | 38.7 | 40.5 |
+
+- From the mean to +6, MLB: missed -.7 (.5), foul -6.0 (.3), fair +6.7 (.5). Ours: -.7 (.1), -.9 (.2), +1.7 (.2). With the pitch held (kind, speed, side, height, strikes): MLB +1.0 (.4), -6.9 (.3), +5.9 (.4); ours +.7 (.1), -1.3 (.3), +.6 (.2). Untracked swings weighted back in: the same.
+- **Our flat miss line is two wrong slopes that cancel.** Miss share from -6 to the mean to +6:
+
+| | MLB | Ours | Mean to +6, pitch held: MLB, ours |
+|---|---|---|---|
+| Fastballs | 19.2, 19.0, 19.5 | **11.9, 18.9, 23.2** | +4.0 (.4), +5.3 (.2) |
+| Breaking | 34.3, 30.1, 25.4 | 40.9, 31.8, 22.9 | -3.9 (.7), -6.5 (.5) |
+| Off-speed | 29.8, 31.8, 31.6 | **37.9, 34.0, 28.6** | -.5 (1.0), -4.9 (.4) |
+
+- On fastballs with the pitch held, MLB's share also rises from -6 to the mean (+2.2), ours +8.0: our SLOW fastball swing misses too little (10.8 for 16.3 at -6) as much as our fast one misses too much (26.1 for 22.2 at +4).
+- **What the engine does** (`pitch.js`, read whole): bat speed enters a miss only through `SWING.push`, which makes bad TIMING cost more reach on a faster swing. So our on-time fastball swing misses 7 to 12 of 100 at any speed; one 15 to 30 ms late misses 11.9 at -6 and 55.3 at +6; one 30 ms early or more, 27.7 and 60.5. MLB's rows carry no timing for a miss, so the form itself can't be checked there.
+
+**3. Two strikes, and the bat's speed by depth**
+- Two-strike share of all swings at -8, 0, +8: MLB 58.3, 37.7, 24.0; ours 53.8, 38.4, 21.2 (whole 37.3 and 36.8). The same hitter swings 1.62 (.02) mph slower with two strikes, ours 1.57 (.00). **The count is right in our game.**
+- Touched fastballs in the zone, bat speed less the hitter's mean, 45-48 inches less 33-36:
+
+| | Pooled | Under two strikes | Two strikes |
+|---|---|---|---|
+| MLB | +.91 (.09) | +.79 (.10) | +1.17 (.18) |
+| Ours | -1.24 (.10) | -1.24 (.12) | -1.56 (.19) |
+
+  (All touched fastballs: MLB +.94, ours -1.14; 750a's +1.12 and -1.24 had no 10 mph limit.)
+- **Ours with the misses put back where their timing places the bat:** all fastballs -1.13 (.07) becomes -.00 (.03); in the zone -1.25 becomes +.12 (.03); slow pitches -.64 (.02) becomes -.40 (.02), so only about a third there. Our miss share on fastballs goes 5.4, 8.3, 16.5, 32.1, 49.6 of 100 from 33 to 48 inches, and the swings missed at 45-48 are 2.2 mph faster than the touched. Even so ours ends level where MLB's touched balls gain .9. The same happens on the late side: at 12-15 inches our misses are 3.4 mph faster than our touched balls.
+
+**4. Exit speed by launch** (median, and the gap at the 10th, 25th, 50th, 75th, 90th percentile; the errors of the medians are .0 to .3, two fouls rows .5; means, SDs and every row in `out/part4.txt`)
+
+| Launch | Fair: a game, MLB, ours | Fair median | Fair gap, 10th to 90th | Fair 95 up, of 100 | All touched median | Fouls median |
+|---|---|---|---|---|---|---|
+| All | 50.4, 51.2 | 91.6, 92.3 | +.5 +.9 +.7 +.4 +.3 | 40.0, 41.6 | 82.5, 87.5 | 76.4, 81.8 |
+| Under -20 | 5.3, 5.5 | 76.5, 76.3 | -4.8 -1.7 -.2 -1.2 -2.6 | 12.4, 8.4 | 72.9, 74.1 | 71.3, 73.1 |
+| -20 to 0 | 9.5, 9.3 | 92.8, 93.0 | +1.1 +1.4 +.2 +.2 +.4 | 42.7, 43.2 | 90.7, 92.5 | 84.0, 91.6 |
+| 0 to 10 | 7.0, 7.1 | 96.5, 97.5 | +1.5 +1.9 +1.0 +.8 +.6 | 55.1, 58.5 | 94.3, 96.4 | 82.5, 91.0 |
+| 10 to 18 | 6.0, 5.8 | 96.9, 97.5 | +.7 +1.1 +.6 +.4 +.2 | 56.2, 58.1 | 90.8, 96.4 | 79.2, 93.2 |
+| 18 to 25 | 5.2, 4.9 | 96.0, 96.8 | +.8 +.8 +.8 +.5 +.1 | 53.6, 55.9 | 89.8, 95.5 | 77.5, 93.0 |
+| 25 to 32 | 4.7, 4.5 | 94.9, 95.6 | +.5 +.8 +.7 +.5 +.2 | 50.0, 52.0 | 87.2, 93.5 | 76.2, 90.7 |
+| 32 to 40 | 4.1, 4.3 | 92.4, 93.9 | +1.3 +1.7 +1.5 +1.2 +1.0 | 40.5, 45.9 | 82.3, 90.4 | 75.3, 87.1 |
+| 40 to 50 | 3.3, 4.0 | 89.6, 91.9 | +1.7 +2.4 +2.3 +2.2 +1.7 | 27.2, 36.9 | 78.6, 86.0 | 75.1, 82.0 |
+| 50 up | 5.3, 5.7 | 84.0, 84.8 | -.3 +.6 +.8 +1.1 +1.2 | 10.1, 13.1 | 77.7, 78.9 | 76.1, 76.7 |
+
+- **Fair balls are right up to 32 degrees** and hot from 32 up, most at 40 to 50, where we also have a fifth too many.
+- **MLB's air foul is a soft ball:** median 75 to 79 from 10 degrees up at every launch. Ours is hit nearly like a fair one.
+- Hard (95 up) fouls a game: MLB 3.6; ours 11.5 as written, 6.8 with glanced balls' losses paid. Paying helps the middle (+5.4 becomes +3.7 over MLB's median) and breaks the bottom (10th percentile +2.1 becomes -7.4).
+- The glance rule isn't all of it: our fouls that did NOT glance (28 of 100) have a median of 84.5, 8.1 over MLB's.
+- 95 up a game at 25, 32, 40, 50 degrees up, without our caught foul flies: MLB 5.43, 3.09, 1.43, .54; ours 6.45, 4.09, 2.11, .70 (750a's count).
+
+**5. The missed swing's bat speed beside the touched one's, same pitch and strikes**
+- All: mean -.04 (.03) for MLB, +.02 (.01) ours; SD, 10th, 50th and 90th within .2 on both. Again a sum of wrong parts: fastballs MLB +.35 (.03), ours **+1.14 (.01)**, with the 10th percentile +.34 (.10) for **+1.98 (.02)**; breaking -.58 (.04) for -1.01 (.02); off-speed +.04 (.03) for **-.66 (.03)**.
+- Bat speed over the mean, MLB: missed mean +.23, SD 3.95, 10th -5.4, 90th +5.1; foul -.03, 4.03, -5.6, +5.0; fair +.95, 3.85, -4.4, +5.6. Ours: +.45, 4.05, -5.4, +5.4; +.37, 4.14, -5.5, +5.6; +.66, 4.07, -5.0, +5.8.
+
+**What cancels:** fastball misses rising too steeply against slow-pitch misses falling too steeply (the whole miss line looks like MLB's); too many fair balls from slow swings against too few from fast ones (the fair median is +.7 whole, but +1.3 to +3.0 at every bat-speed step); hot fouls against nothing: no total of ours shows them, because a foul's speed is never used in play.
+**The three questions:** (1) misses, not two strikes, for fastballs; for slow pitches misses are about a third of it. (2) Squaring it, not missing. (3) No: the miss share is right overall and the fair balls nearly so.
+**Told, the architect's: 2 of 5.** 1 (MLB's misses rise 5 points) wrong: -.7, and only +1.0 held; ours the same. 2 (fair flatter than foul) wrong: fair +6.7, foul -6.0. 3 (at least half the fall under two strikes) right: all of it. 4 wrong: 10 to 18 is within 1.5 (+.6), but 40 to 50 is +2.3, not 3. 5 (overall within 3 points) right: .4.
+**Told, mine: 2 of 5.** a (misses lack a bat speed more) wrong: 3.1 for 5.1 of 100 in play; they are more often under 50 mph. b (ours rises on fastballs, under 1.5 on slow pitches) right. c (misses slower than touched on both sides) wrong: level. d (misses explain under a third of our fall) wrong: all of it on fastballs. e (our heat is in fouls) right.
+**Chosen after rows were seen** (Claude's defaults): `after1.py` (MLB's soft fouls aren't filled-in values: no exit speed and launch pair holds more than 45 of 326,472); `after2.py` (misses by kind with the pitch held, our misses by timing, exit speed by bat-speed step). The blocked label was wrong in my first fetch, caught on the first files, before any count, and fetched again whole.
+**Not verified:** 12.3 of 100 of MLB's fouls have no exit speed or launch, and if those are mostly hard or soft the foul rows move. A checked swing can't be told from a full one below 50 mph. The place of our misses rests on our own timing-to-depth map. "Losses paid" is 749's construct. Why our unglanced fouls are hot isn't split. Nobody else has checked these rows yet.

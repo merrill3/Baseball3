@@ -1,0 +1,5 @@
+# Hand-off from 7b2g4g (752): parts 0 to 5 all read; the report is `state.md` 752
+1. **MLB:** `mkdir -p /root/w; sh ../r24-07b2g4d/fetch.sh` (minutes), then `sh misses.sh` (about 25 minutes). 2. **Ours:** `sh copy.sh`, `sh play.sh check`, `sh play.sh` (a few minutes). 3. `sh part0.sh`, `sh all.sh` (a minute; numpy, pandas, scipy), then `after1.py`, `after2.py` (chosen after rows were seen). Output in `out/`.
+**The recording:** `OUT.f32` is 737's (touched balls, 41 columns); `OUT.sw.f32` has every swing, 46 columns (`rec752.js`'s head).
+**Traps:** the readers keep `/root/w/m752.pkl`, `o752.pkl` and `o749.pkl`: `all.sh` clears the first two; delete the third after a new play. Savant's label for a blocked miss in the search is `swinging\.\.strike\.\.blocked`; a wrong label is dropped without a word. Missed rows have no exit speed, launch or place along the bat; `meets` on them is where the bat would have been on its timing.
+**Not done:** the unclear part is why our fouls are hot when they aren't glanced (26.5 of 100 fouls): not split into causes. MLB's misses have no timing, so whether MLB's fast late swing misses more can't be read.
