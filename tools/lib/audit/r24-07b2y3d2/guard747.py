@@ -9,4 +9,6 @@ a="g.rng.chance(MY.err === undefined ?"; rep(a,"CH(g, 'fumble', MY.err === undef
 a="!FE && g.rng.chance(wildAt("; rep(a,"!FE && CH(g, 'wild', wildAt(")
 a="if (g.rng.chance((typeof K === 'number' ? K : K[cv.pos]) * cv.hands)) {"; rep(a,a.replace("g.rng.chance(","CH(g, 'catch', "))
 a="if (noOut && FE && g.rng.chance(FE[0])) {"; rep(a,a.replace("g.rng.chance(","CH(g, 'feed', "))
+# the failed feed's whole chance, before the draw that says nothing came of it at the bag (added after the first read: the mark at the error draw holds that draw's luck)
+a="    const noOut = !!(firstOut && flat && !twoOut && choice.b === 2 && choice.force && !carries(2) && g.rng.chance(flat));"; rep(a,"    if (FE && firstOut && flat) { const q = B3.GD || {}, z = q.feedUp || (q.feedUp = [0, 0, 0]); z[0]++; z[1] += flat * FE[0]; }\n"+a)
 open(f,'w').write(t)
