@@ -1,0 +1,7 @@
+# 757: the report's tables out of the saved rows (MLB only).   python3 -I -B -W ignore tables757.py
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from lib757 import *; import sim757 as Z
+f=lambda v:'%.1f'%v; K=('all','2024','2025','2026','even','odd')
+def steps(t,i): i=list(i); print('\n| %s | '%t+' | '.join('%+d'%s for s in ST)+' |\n|'+'---|'*10); [print('| %s | '%k+' | '.join(f(Z.p[k][j]) for j in i)+' |') for k in K]; print('| **judged** (error) | '+' | '.join('%s (%.2f)'%(f(Z.p['judged'][j]),Z.eJ[j]) for j in i)+' |')
+def rows(t,i,d=1): print('\n| %s | all | 2024, 2025, 2026 | even, odd | **judged** (error) |\n|---|---|---|---|---|'%t); g=lambda v:'%.*f'%(d,v); [print('| %s | %s | %s | %s | %s (%.*f) |'%((NM[j][1]+', '+NM[j][2]).replace(', all',''),g(Z.p['all'][j]),', '.join(g(Z.p[k][j]) for k in K[1:4]),', '.join(g(Z.p[k][j]) for k in K[4:]),g(Z.p['judged'][j]),max(d,2),Z.eJ[j])) for j in i]
+steps('A: fair of 100 touched',range(9)); steps('A: fouls 25 up of 100',range(9,18)); print('\nFouls 25 up, judged, with the unread ones shared out like the read (way 2):',' '.join(f(v) for v in Z.p2['judged'][9:18])); rows('A by kind, of 100 touched',range(18,36))
+steps('B: turn SD inside cells',range(36,45)); steps('B: middle half',range(45,54)); rows('C',range(54,71)); [steps('D: exit speed, %dth'%q,range(71+9*i,80+9*i)) for i,q in enumerate(PQ)]; rows('E',range(107,111),2); rows('E',range(111,120)); rows('F',range(120,129),2)
