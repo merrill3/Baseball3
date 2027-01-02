@@ -1,0 +1,1 @@
+The architect's own test of outside answer 34 (`docs/overhaul/r24/gemini/pulled-high-flies.md`). `python3 -I test34.py > out/test34.txt`. Reads Savant's public search downloads kept outside the repository; prints counts and fitted numbers only.
