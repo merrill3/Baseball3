@@ -1,0 +1,29 @@
+balls in play a game: p0 51.2 51.0 51.2 51.0 | p1 51.2 50.9 51.2 51.0 | p4 51.4 51.2 51.6 51.7 | p8 51.4 51.5 51.7 51.7 | u4 51.1 51.2 51.4 51.1 | t4 51.1 51.1 51.6 51.1 | q4 51.2 51.0 51.5 51.7 | p1f 51.2 50.8 51.5 51.4 | p10 51.7 51.7 51.9 51.8 | p10f 51.7 51.7 52.4 52.1 | MLB 51.1 51.4 51.3
+12 K           +0.02 +0.213 ±0.024 a point | bend +0.004 (0.3 errors) | off the line, errors +0.8 -1.3 +0.2 +0.0
+12 BB          -0.42 -0.035 ±0.016 a point | bend +0.001 (0.1 errors) | off the line, errors +0.1 -0.1 -0.1 +0.0
+12 miss        +0.42 +0.185 ±0.017 a point | bend +0.011 (1.0 errors) | off the line, errors +0.9 -0.9 -0.3 +0.2
+12 foul        -0.47 -0.063 ±0.020 a point | bend +0.005 (0.3 errors) | off the line, errors +0.7 -0.9 +0.4 +0.0
+12 swing0      +0.17 +0.001 ±0.021 a point | bend +0.001 (0.1 errors) | off the line, errors +0.4 -0.5 +0.2 -0.0
+12 chase0      +0.24 +0.048 ±0.033 a point | bend +0.012 (0.9 errors) | off the line, errors +0.7 -0.5 -0.4 +0.4
+12 contact     +3.15 -0.300 ±0.523 a point | bend -0.032 (-0.1 errors) | off the line, errors +0.1 -0.2 +0.2 -0.1
+12 wOBA        +0.79 -1.077 ±0.407 a point | bend -0.041 (-0.3 errors) | off the line, errors -0.2 +0.2 +0.1 -0.1
+12 K home      -0.10 +0.207 ±0.039 a point | bend -0.010 (-0.6 errors) | off the line, errors +1.0 -2.0 +1.3 -0.5
+12 BB home     -0.48 -0.047 ±0.022 a point | bend -0.008 (-0.8 errors) | off the line, errors -0.2 -0.2 +0.7 -0.4
+12 miss home   +0.40 +0.160 ±0.024 a point | bend +0.005 (0.3 errors) | off the line, errors +0.4 -0.4 -0.0 +0.1
+12 foul home   -0.56 -0.074 ±0.037 a point | bend +0.002 (0.1 errors) | off the line, errors +0.7 -1.1 +0.8 -0.1
+12 swing0 home +0.21 -0.008 ±0.030 a point | bend -0.001 (-0.1 errors) | off the line, errors +0.3 -0.6 +0.3 -0.1
+12 chase0 home +0.28 +0.079 ±0.040 a point | bend +0.011 (0.5 errors) | off the line, errors +0.3 -0.2 -0.4 +0.2
+12 contact home +4.56 -0.558 ±0.551 a point | bend -0.196 (-0.8 errors) | off the line, errors +0.0 -0.5 +0.8 -0.4
+12 wOBA home   +2.08 -1.214 ±0.503 a point | bend -0.132 (-0.6 errors) | off the line, errors -0.3 +0.1 +0.4 -0.3
+23 K           -0.26 +0.084 ±0.053 a point | bend +0.004 (0.2 errors) | off the line, errors -0.3 +0.5 -0.3 +0.1
+23 BB          -0.88 +0.031 ±0.033 a point | bend +0.012 (0.7 errors) | off the line, errors +0.9 -1.2 -0.1 +0.2
+23 miss        +0.32 +0.142 ±0.039 a point | bend -0.003 (-0.1 errors) | off the line, errors -0.7 +0.9 -0.3 +0.0
+23 foul        -1.74 -0.077 ±0.047 a point | bend +0.009 (0.4 errors) | off the line, errors +0.4 -0.4 -0.2 +0.1
+23 swing0      +1.50 -0.038 ±0.053 a point | bend -0.002 (-0.1 errors) | off the line, errors -0.7 +0.8 -0.3 +0.0
+23 chase0      +0.95 +0.028 ±0.071 a point | bend +0.029 (0.9 errors) | off the line, errors +0.1 +0.6 -0.9 +0.4
+23 contact     +16.45 -1.957 ±0.823 a point | bend -0.664 (-1.7 errors) | off the line, errors -1.4 +1.1 +0.9 -0.6
+23 wOBA        +8.93 -1.508 ±0.641 a point | bend -0.502 (-1.6 errors) | off the line, errors -1.0 +0.6 +1.1 -0.6
+size for home hitters 2.05 9.5 ±1.4 points
+   there: 12 K +2.05 ±0.17 | 12 BB -0.75 ±0.10 | 12 miss +2.18 ±0.12 | 12 foul -1.07 ±0.15 | 12 swing0 +0.18 ±0.15 | 12 chase0 +0.70 ±0.25 | 12 contact +0.29 ±4.04 | 12 wOBA -9.47 ±3.13 | 12 K home +1.87 ±0.28 | 12 BB home -0.93 ±0.15 | 12 miss home +1.93 ±0.17 | 12 foul home -1.26 ±0.29 | 12 swing0 home +0.13 ±0.21 | 12 chase0 home +1.03 ±0.28 | 12 contact home -0.75 ±3.88 | 12 wOBA home -9.47 ±3.77 | 23 K +0.54 ±0.37 | 23 BB -0.59 ±0.23 | 23 miss +1.67 ±0.27 | 23 foul -2.47 ±0.33 | 23 swing0 +1.14 ±0.34 | 23 chase0 +1.22 ±0.48 | 23 contact -2.17 ±5.76 | 23 wOBA -5.43 ±4.52
+size for MLB all 2.93 13.7 ±1.5 points
+   there: 12 K +2.93 ±0.26 | 12 BB -0.90 ±0.16 | 12 miss +2.95 ±0.18 | 12 foul -1.32 ±0.22 | 12 swing0 +0.18 ±0.24 | 12 chase0 +0.90 ±0.38 | 12 contact -0.95 ±6.13 | 12 wOBA -13.92 ±4.76 | 12 K home +2.72 ±0.44 | 12 BB home -1.12 ±0.23 | 12 miss home +2.60 ±0.26 | 12 foul home -1.56 ±0.43 | 12 swing0 home +0.09 ±0.32 | 12 chase0 home +1.36 ±0.43 | 12 contact home -3.05 ±6.01 | 12 wOBA home -14.49 ±5.76 | 23 K +0.89 ±0.57 | 23 BB -0.46 ±0.36 | 23 miss +2.26 ±0.42 | 23 foul -2.79 ±0.51 | 23 swing0 +0.98 ±0.55 | 23 chase0 +1.33 ±0.75 | 23 contact -10.26 ±8.94 | 23 wOBA -11.66 ±7.00
