@@ -44958,3 +44958,60 @@ Past two errors: `y5` none, `y5n` one, `joined2` six (four past three). Past thr
 - **How much luck one play holds:** the judged arm and its null copy are the same words and read outs lost to drops 120 and 142. A level total on one arm says less than it seems; the rule's count over eleven rows is what carried the verdict.
 - **Told and got (mine): four of five** (center over by two and left under by one: no, center +1.8).
 - **Next, the one build: step 7b2y3d (report 744),** from `joined3`: where the batter and the runners end after an error that lost an out, by the kind of error (MLB's batter reaches second or better on 69 of 100 outfield drops, ours 24; after a missed catch 8, ours 23; a man on first takes two bases or more on 21 to 59 of 100 by kind, ours none), and the catcher's throw that gets away on a steal (MLB 166 a season, ours 47). *Claude's defaults, flagged:* where men end after a fumble or a wild throw is the errors' work and not a fifth try of the infield (the chance of a fumble or wild throw and the ground ball's races are not touched; the 75 rows guard it); the steal throw's error is an error's rate and not the steal's race, so it doesn't reopen the steal (689b; the 30 rows guard it).
+
+### 744. Step 7b2y3d: where men end after an error that lost an out, and the steal throw that gets away: both built in `js/`, off (a build, first try; no verdict). **An error now costs .811 runs over the out (null copy .822) for MLB's .833; it was .764. Runs scored on the error play go from 140 to 206 a season for MLB's 283. Steal-throw errors go from 50 to 124 a season for MLB's 159: 4.4 of 100 throws for the lever's 4.65, on 2,891 made steals for MLB's 3,302. Runs a team-game don't move (+.003, error .031). One fault of the row: after an outfielder's drop the man on first goes too far** (Jan 2, 2027; `claude/r24-07b2y3d`; seasons 631 to 634, spent; `tools/lib/audit/r24-07b2y3d/`)
+**Proof.** Before and after `js/`: off `7aa3cff8`, `joined3` `98465d0a` (seed 8 `2a331326`), `joined3n` `f953c0ae`. New: `y6` `67aed20d`, `57129976`; `y6n` `ed93dae7`, `7fcc8240`; `y6f` `91cffddb`, `09e7da11`. All "all checks passed". The recorder copies give the repository's checksums. `node tools/test.js`: all 448 pass (444 before, four new); the boot check and the season test pass. Balls in play a game: MLB 51.27, `y6` 51.13, `joined3` 51.19.
+
+**1. MLB's shares, 2024 to 2026** (1,327 outs lost a season, as in 729)
+
+| of 100 | Errors a season | Batter on second or better | From first, two or more | From second, moves; home | From third, home |
+|---|---|---|---|---|---|
+| Fumble | 566 | 7.6 | 23 | 89; 32 | 94 |
+| Wild throw | 371 | 24 | 52 | 93; 48 | 97 |
+| Missed catch | 65 | 10 | 23 | 95; 35 | 100 |
+| Outfielder's drop | 72 | 69 | 59 | 91; 51 | 100 |
+| Infielder's drop | 46 | 19 | 32 | 90; 55 | 100 |
+| *Failed feed to second (read only)* | 207 | 9 | 29 | 100; 31 | 100 |
+
+- **The test:** 23 comparisons had 30 errors on each side; 9 passed two errors, all on runners from second or third after a fumble or a wild throw. **The batter isn't split for any kind**, by who is on (largest 1.8) or by outs (1.4). Fumble, from second: split by both (moves 97 of 100 free with two out, 64 free under two). Fumble and wild, from third: by outs. Wild, from second: by forced or not.
+- **The steal:** 477 errors on 9,902 plays with a steal made, 159 a season, 141 the catcher's. Second 4.7 of 100, third 4.8, so one chance. Used: 4.654, the errors on steals of second or third on which somebody moved. With third empty the runner takes one more base 98 times in 100, two 2. With a man on third that man scored on all 54; the runner stayed 35, took one 63, two 2. After a steal of third the runner scores.
+
+**2. What was built**
+- `ERR.bases` { fumble, wild, catch, dropOut, dropIn }: the batter drawn, then each runner from behind, apart for "the batter stayed at first" and "went past"; nobody passes, a player behind pushes the one ahead. **Any kind may be left out** and then plays as `joined3` (tested).
+- `ERR.steal` { p, alone, third, who }, in place of `stealThrow`; it charges MLB's fielder (the catcher 90 of 100).
+- **Three places where the brief and the code differed**, sent to the architect before the build: the fumble isn't in `errorPlay` on `joined3` but at the end of the ground ball's misplay (lever put there; whether it is an error is untouched); drops have `droppedBall` (the same); the failed feed already has MLB's words in `BALL.two.err`. On the architect's answer the feed has **no** row.
+- **`gamecheck.js`, the steal error's case only, and only when the event carries `n`:** the one charged may be the fielder named or the pitcher, not just the catcher; the runner may take two bases; the runner may stay if a man on third scores. Without `n` the old rule stands word for word. The rules for errors on balls in play needed no change.
+
+**3. The inputs read back** (`y6`; row on our bases, got): none of 25 cells past two errors; furthest the infield drop's batter, 24 for 19 (+1.9). In `y6n` one: the outfield drop's batter, 77 for 69 (+3.2). Batter on second or better, `joined3` then `y6`: fumble 0, 7; wild 21, 22; catch 18, 11; outfield drop 24, 70; infield drop 0, 24. From first, two or more: 0 in every kind, now 20, 47, 24, 69, 39.
+
+**4. Not inputs**
+
+| | MLB | `y6` | `y6n` | `y6f` (no fumble row) | `joined3` |
+|---|---|---|---|---|---|
+| Cost over the out | .833 (.012) | .811 (.007) | .822 (.007) | .794 (.007) | .764 (.006) |
+| the batter's own out | .707 | .715 | .724 | .694 | .651 |
+| a man ahead | 1.300 | 1.267 | 1.274 | 1.276 | 1.260 |
+| Bases given | .145 | .131 | .133 | .113 | .077 |
+| Runs on the play a season | 283 | 206 | 198 | 176 | 140 |
+| Steal-throw errors a season | 159 made, 166 in all | 124 [96 130 133 139] | 124 | 143 | 50 |
+| the catcher's | 141 | 111 | 112 | 125 | 50 |
+| From first to third or home on one | 127 | 102 | 100 | 116 | 45 |
+
+- **What is left of the cost is a man ahead:** bases given .150 for .181. Most of ours are the failed feed, where a man on third scores 77 times in 100 for MLB's 100 (103 of ours, 82 of MLB's).
+- **Steals with a throw:** 98.5 of 100 of ours (the rest are the early breaks). **MLB's share isn't known:** no page read here counts it, and I made no new search. The count is short because we make fewer steals, and by luck: the three arms average 130. Nothing was scaled.
+- **Runs a team-game:** `y6` +.003 (.031; by seasons .016) at 4.336; the null pair's own difference .010; both pairs +.007 (.022). Hits -.008 (.033). Earned share .9198 for .9270.
+- **The 75** (errors alike, own throws): `y6` 2 past two errors (hits at 27 to 99 degrees +2.6, toward MLB; hits, pitcher +2.1, away); the null pair 1; none past three. **The fumble apart:** `y6f` 5 against `joined3` and 0 against `joined3n`, so the fumble's row moves nothing that can be seen. **The 30:** 0; the null pair 0.
+
+**5. Faults and what cancels**
+- 🚩 **The outfield drop's row sends the man on first too far.** On MLB's own bases it gives two or more 73 times in 100 for MLB's 59 (49 runners, 1.9 errors), and the man on second home 66 for 51. The batter takes second less with men on (58 for 76, 1.8 errors, so not split), and the push does the rest. These drops cost .951 for .890. It hides part of the man-ahead shortfall. The push also adds 3 of 100 from second to home after a fumble and a wild throw.
+- 🚩 **Our errors that lost an out are fewer with the levers on, 1,197 a season (three arms) for 1,238 (two), 2.6 errors, and I don't know why.** No chance was touched, and grounders and men on first are level. It is spread over the fumble, the catch and the feed. I read it as luck, but a judged play should look.
+- Errors are dearer than before but still too few (1,208 for 1,327): 979 runs a season for 1,105.
+
+**6. What a judged play should test:** batter on second or better by kind; the man on first two or more after a fumble, a wild throw and an outfield drop; the cost, whole and with a man ahead; runs on the error play; steal errors per throw; the count of errors that lost an out, as a guard.
+
+**7. Told and got.** *The architect's, 3 of 5:* (1) cost .81 to .85: **yes**, .811, by a hair. (2) 60 to 75 of 100 outfield drops: **yes**, 70 (null copy 77). (3) Runs up .005 to .03: **no**, +.003. (4) 130 to 190 steal errors: **no**, 124. (5) The 30: **yes**, 0 for 0. *Mine, 5 of 6:* no outs split for the batter, yes; second moves more with two out after a fumble, yes; a wild throw's batter takes second more with nobody on, **no** (20 for 30, the other way); cost within two errors, yes (1.6; 2.0 by the counts' errors alone); steal errors under 159, yes, **but not for my reason**; inputs, yes.
+
+**8. Chosen after rows were seen.** After MLB's counts: rows for the man on first are always apart for "stayed" and "went", because the batter past first forces two bases; my 30-runner rule would have mixed them, and a thin "went" row is that kind's runners who took two or more. The steal's chance leaves out the 5 errors on which nobody moved up and the steals of home. `y6f` and "no row for the feed" are the architect's, before any season of ours was read.
+**Faults in the work:** the first steal recorder took the base left for the base stolen; mended, the 20 seasons replayed, the balls in play identical. Seasons begun with the first `y6` (it had a feed row) were stopped and deleted unread.
+**Claude's defaults:** the chance of a steal error isn't multiplied by Hands, as before; nobody but the runner thrown at and a man on third moves; one row of who is charged for both bases; a walk-off run from third ends the play; four tests in `afteranerror.test.js`.
+*The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".*
