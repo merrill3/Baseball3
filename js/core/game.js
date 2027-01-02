@@ -688,7 +688,7 @@
         emit(g, { e: 'sb', r: s.runner.id, from: s.from + 1, p: f.pitcher });
       }
       // R2.3r6: the catcher's throw on a steal that was safe gets away (ERR.stealThrow a throw; caught stealing unchanged)
-      const SE = B3.tune.ERR.steal, st = SE ? SE.p[lead.from === 1 ? 2 : g.bases[2] ? 1 : 0] : B3.tune.ERR.stealThrow; // ERR.steal: step 7b2y3d2
+      const SE = B3.tune.ERR.steal, st = SE ? SE.p[lead.from === 1 ? 2 : g.bases[2] ? 1 : 0] : B3.tune.ERR.stealThrow; // ERR.steal: step 7b2y3d2, a chance of each made steal
       if (st && !(B3.tune.STEAL.handed && g.handed && g.handed.early && lead.from === 0) && g.outs < 3 && !g.walkoff && g.rng.chance(st)) { if (SE) stealAway(g, SE, lead.runner); else stealError(g, lead.runner); }
     } else {
       g.bases[lead.from] = null;

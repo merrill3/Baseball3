@@ -1319,6 +1319,7 @@
   // Step 7b2y3d2 (ERR.bases, state.md 747; null: off): where everyone ends after an error that lost an out, W one kind's tables (tune.js). One draw picks
   // one of MLB's whole endings for the same men on and two out or not, so a push is counted once. Gives { batter, ends } (4 home, null nobody).
   function lostOutEnds(g, W, off) {
+    // (the lists of the two out states may be the same one, by the arm)
     const list = W[g.outs === 2 ? 1 : 0][(off.runners[0] ? 1 : 0) + (off.runners[1] ? 2 : 0) + (off.runners[2] ? 4 : 0)];
     const u = g.rng.next();
     let k = 0, s = list[0][0];
