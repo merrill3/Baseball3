@@ -1,0 +1,28 @@
+1. THE THROW TO FIRST (hits and nowhere in it) and TO SECOND by exit speed, of 100 loaded plays: MLB | joined4 | the candidate: all, its clean plays, its plays with lost time (share of plays)
+    0 to  75: MLB   34   30 |   36   40 | all   31   35, clean   26   37, lost   79   14 (9) | first, clean less MLB -2.4 errors
+   75 to  85: MLB   17   54 |   17   64 | all   30   50, clean   23   54, lost   80   16 (12) | first, clean less MLB +1.9 errors
+   85 to  95: MLB   15   60 |   15   65 | all   29   48, clean   23   52, lost   62   28 (16) | first, clean less MLB +2.7 errors
+   95 to 105: MLB   13   66 |   13   66 | all   29   56, clean   23   61, lost   59   32 (19) | first, clean less MLB +3.1 errors
+  105 to 130: MLB   13   58 |   14   67 | all   23   59, clean   19   63, lost   40   40 (18) | first, clean less MLB +1.0 errors
+   in the throw to first: of 100 loaded plays, a hit or nobody thrown to | a first throw to first that got an out
+   MLB          5.7 |  14.8
+   joined4      7.0 |  11.9
+   candidate    6.3 |  21.4
+     clean      1.7 |  21.7
+2. WHO HAS THE BALL by exit speed 75 up, of 100: MLB pitcher 5 first 14 second 30 third 20 short 30 | joined4 pitcher 6 first 14 second 28 third 17 short 35 | candidate pitcher 6 first 15 second 25 third 19 short 34
+3. THE THROW TO SECOND: of 100, two, one, none; by outs; by who (two of 100, plays)
+  0 out MLB         214 |  58  42   0 | first 6 (17) second 51 (77) third 64 (25) short 71 (90)
+  0 out joined4     374 |  58  42   0 | first 41 (32) second 60 (129) third 48 (46) short 63 (161)
+  0 out candidate   232 |  60  40   0 | first 34 (29) second 61 (67) third 61 (31) short 66 (103)
+  1 out MLB         525 |  62  38   0 | first 25 (36) second 65 (178) third 61 (100) short 68 (205)
+  1 out joined4     772 |  59  41   0 | first 33 (99) second 61 (251) third 52 (103) short 68 (313)
+  1 out candidate   620 |  54  46   0 | first 27 (60) second 54 (171) third 50 (124) short 63 (261)
+4. HOME THEN ANOTHER: of 100 outs at home, both outs together, by who and by exit speed (outs at home)
+  MLB         21 (303) | pitcher 44 (78) catcher 57 (7) first 17 (71) second 9 (33) third 12 (76) short 5 (38) | 0 up 18 (128) 75 up 24 (116) 95 up 23 (57)
+  joined4     34 (294) | pitcher 79 (89) catcher 80 (10) first 6 (67) second 0 (27) third 21 (75) short 8 (26) | 0 up 46 (65) 75 up 36 (127) 95 up 24 (102)
+  candidate   32 (348) | pitcher 51 (94) catcher 69 (13) first 22 (68) second 21 (33) third 26 (103) short 19 (37) | 0 up 27 (145) 75 up 35 (146) 95 up 40 (57)
+5. FIRST AND THIRD, ONE OUT, by the direction of the ball (degrees, + is first's side): share of the low balls, hits of 100 of them, and hits there of 100 low balls in all
+  MLB      1636 | left of -25 20,  34 (3),  6.6 | -25 to -5 29,  21 (2),  6.1 | -5 to 15 16,  35 (3),  5.4 | 15 to 32 23,  24 (2),  5.6 | 32 to the line 13,  32 (3),  4.2
+  joined4  2013 | left of -25 22,  28 (2),  6.0 | -25 to -5 27,  31 (2),  8.3 | -5 to 15 25,  28 (2),  6.9 | 15 to 32 18,  28 (2),  5.0 | 32 to the line  9,  20 (3),  1.8
+  plan759  2118 | left of -25 19,  27 (2),  5.1 | -25 to -5 29,  28 (2),  8.2 | -5 to 15 24,  31 (2),  7.5 | 15 to 32 18,  40 (3),  7.3 | 32 to the line 10,  28 (3),  2.8
+  nohold   2048 | left of -25 20,  31 (2),  6.2 | -25 to -5 31,  29 (2),  8.8 | -5 to 15 22,  31 (2),  7.0 | 15 to 32 18,  28 (2),  5.1 | 32 to the line  9,  27 (3),  2.3

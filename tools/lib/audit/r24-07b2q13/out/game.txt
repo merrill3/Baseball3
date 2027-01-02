@@ -1,0 +1,27 @@
+runs a team-game
+  joined4   4.320 (0.013) [4.28 4.33 4.33 4.34]
+  joined4n  4.342 (0.040) [4.35 4.25 4.32 4.45]
+  plan759   4.365 (0.061) [4.31 4.22 4.45 4.48]
+  nohold    4.322 (0.030) [4.26 4.29 4.37 4.38]
+  plan759 less joined4 +0.045 (0.063)
+  plan759 less joined4n +0.023 (0.074)
+  nohold less plan759 -0.043 (0.068)
+  joined4 less joined4n -0.022 (0.042)
+double plays a game
+  joined4   1.390 (0.018) [1.37 1.35 1.43 1.41]
+  joined4n  1.370 (0.010) [1.37 1.36 1.35 1.40]
+  plan759   1.360 (0.015) [1.37 1.33 1.34 1.40]
+  nohold    1.377 (0.003) [1.38 1.39 1.37 1.37]
+  plan759 less joined4 -0.030 (0.023)
+  plan759 less joined4n -0.010 (0.018)
+  nohold less plan759 +0.017 (0.015)
+  joined4 less joined4n +0.020 (0.021)
+balls in play a game
+  joined4   51.138 (0.081) [51.07 51.26 51.28 50.94]
+  joined4n  51.211 (0.121) [51.14 50.93 51.26 51.51]
+  plan759   51.231 (0.167) [51.06 50.85 51.50 51.52]
+  nohold    51.127 (0.062) [51.10 51.02 51.31 51.08]
+  plan759 less joined4 +0.093 (0.185)
+  plan759 less joined4n +0.021 (0.206)
+  nohold less plan759 -0.104 (0.178)
+  joined4 less joined4n -0.072 (0.145)

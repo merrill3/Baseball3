@@ -1,0 +1,321 @@
+MLB: outs at home after a first throw elsewhere, left out of every count of outs at home (the plays stay): 9
+
+THE FREE ROWS: value (error) [each season], gap to MLB in errors. The reach rule: no more than two past two errors, none past three
+
+ joined4 | loaded plays 1954
+  out at home, slow runner                     MLB  20.6 (1.8) [17 23 20] of 559 |  19.9 (1.5) [19 21 19 19] | -0.3
+    middle                                     MLB  19.2 (2.3) [16 23 19] of 504 |  14.5 (1.3) [15 12 16 15] | -1.8
+    fast                                       MLB  19.7 (1.8) [20 18 22] of 463 |  10.1 (1.3) [13 10 11  8] | -4.3 <<
+  home first (named), one out, under 75        MLB  25.9 (2.6) [23 27 27] of 294 |  12.4 (1.8) [16 10 13 10] | -4.3 <<
+  home first (named), one out, 75 to 85        MLB  15.9 (2.7) [14 17 17] of 189 |  15.0 (2.2) [19 11 14 17] | -0.2
+  home first (named), one out, 85 to 95        MLB  17.6 (2.5) [15 18 20] of 238 |  17.9 (2.1) [19 16 21 15] | +0.1
+  home first (named), one out, 95 to 105       MLB   7.0 (1.6) [ 4  8  9] of 243 |  19.5 (2.2) [16 28 18 18] | +4.6 <<
+  home first (named), one out, 105 up          MLB   6.1 (3.4) [ 5  0 17] of 49 |  19.7 (4.7) [33 12 17 17] | +2.3 <<
+  home then another, none out                  MLB  20.9 (3.5) [19 19 25] of 134 |  43.4 (5.4) [52 44 35 43] | +3.5 <<
+    one out                                    MLB  21.3 (3.1) [13 29 21] of 169 |  30.3 (3.2) [33 28 35 24] | +2.0 <<
+  two of 100 throws to second, none out        MLB  57.9 (3.4) [59 53 61] of 214 |  58.3 (2.5) [56 61 58 58] | +0.1
+    one out                                    MLB  62.3 (2.1) [64 59 64] of 525 |  59.1 (2.2) [60 53 64 58] | -1.0
+  two elsewhere, none out, under 75            MLB  14.9 (2.7) [16 14 15] of 168 |  19.3 (3.1) [19 28 17 16] | +1.1
+  two elsewhere, none out, 75 to 85            MLB  22.4 (4.8) [31 11 22] of 76 |  30.1 (4.3) [35 28 22 32] | +1.2
+  two elsewhere, none out, 85 to 95            MLB  30.0 (4.2) [31 19 37] of 120 |  42.8 (3.9) [36 41 54 43] | +2.2 <<
+  two elsewhere, none out, 95 to 105           MLB  36.8 (4.7) [36 31 42] of 106 |  52.2 (4.3) [48 52 49 60] | +2.4 <<
+  two elsewhere, none out, 105 up              MLB  34.1 (7.4) [33 50 21] of 41 |  55.9 (8.5) [44 50 58 71] | +1.9
+  two elsewhere, one out, under 75             MLB  18.4 (2.3) [23 16 17] of 294 |  14.1 (1.9) [10 13 15 17] | -1.5
+  two elsewhere, one out, 75 to 85             MLB  33.9 (3.4) [33 28 38] of 189 |  38.7 (3.0) [49 34 36 37] | +1.1
+  two elsewhere, one out, 85 to 95             MLB  40.3 (3.2) [40 41 40] of 238 |  43.6 (2.7) [39 37 47 51] | +0.8
+  two elsewhere, one out, 95 to 105            MLB  45.7 (3.2) [45 47 45] of 243 |  45.6 (2.7) [46 45 52 40] | -0.0
+  two elsewhere, one out, 105 up               MLB  51.0 (7.1) [74 39 33] of 49 |  45.1 (5.9) [50 29 58 33] | -0.6
+  first throw to second, under 75              MLB  30.3 (2.1) [29 29 33] of 462 |  40.5 (2.2) [41 37 40 44] | +3.3 <<
+  first throw to second, 75 to 85              MLB  54.4 (3.1) [61 46 53] of 265 |  64.1 (2.5) [67 76 56 57] | +2.5 <<
+  first throw to second, 85 to 95              MLB  59.6 (2.6) [63 61 55] of 358 |  65.0 (3.0) [61 59 71 70] | +1.4
+  first throw to second, 95 to 105             MLB  66.1 (2.5) [67 66 65] of 349 |  65.7 (2.2) [67 61 69 66] | -0.1
+  first throw to second, 105 up                MLB  57.7 (5.2) [73 51 46] of 90 |  66.7 (4.6) [59 61 69 79] | +1.3
+  first throw to first, under 75               MLB  33.8 (2.2) [35 35 32] of 462 |  35.8 (2.6) [31 38 42 32] | +0.6
+  first throw to first, 75 to 85               MLB  16.6 (2.3) [15 20 16] of 265 |  17.2 (1.9) [15 11 22 20] | +0.2
+  first throw to first, 85 to 95               MLB  15.1 (1.9) [17 11 16] of 358 |  14.7 (2.2) [17 19 10 12] | -0.1
+  first throw to first, 95 to 105              MLB  13.5 (1.8) [16 11 14] of 349 |  13.5 (2.1) [18 14  8 16] | +0.0
+  first throw to first, 105 up                 MLB  13.3 (3.6) [ 9 17 15] of 90 |  14.3 (3.4) [11 26 14  5] | +0.2
+  PAST TWO 10 of 32, PAST THREE 5
+
+ joined4n | loaded plays 1805
+  out at home, slow runner                     MLB  20.6 (1.8) [17 23 20] of 559 |  19.5 (1.5) [16 19 21 20] | -0.5
+    middle                                     MLB  19.2 (2.3) [16 23 19] of 504 |  14.9 (1.6) [12 19 14 18] | -1.6
+    fast                                       MLB  19.7 (1.8) [20 18 22] of 463 |  12.7 (1.4) [12 14 14 10] | -3.0 <<
+  home first (named), one out, under 75        MLB  25.9 (2.6) [23 27 27] of 294 |  12.7 (1.9) [11 17  8 16] | -4.2 <<
+  home first (named), one out, 75 to 85        MLB  15.9 (2.7) [14 17 17] of 189 |  11.4 (2.1) [11 10 12 13] | -1.3
+  home first (named), one out, 85 to 95        MLB  17.6 (2.5) [15 18 20] of 238 |  18.3 (2.2) [18 17 17 21] | +0.2
+  home first (named), one out, 95 to 105       MLB   7.0 (1.6) [ 4  8  9] of 243 |  21.9 (2.4) [21 24 22 21] | +5.2 <<
+  home first (named), one out, 105 up          MLB   6.1 (3.4) [ 5  0 17] of 49 |  37.5 (6.1) [38 58 39 24] | +4.5 <<
+  home then another, none out                  MLB  20.9 (3.5) [19 19 25] of 134 |  27.8 (5.0) [27 27 33 21] | +1.1
+    one out                                    MLB  21.3 (3.1) [13 29 21] of 169 |  32.9 (3.3) [26 36 28 40] | +2.5 <<
+  two of 100 throws to second, none out        MLB  57.9 (3.4) [59 53 61] of 214 |  58.5 (2.6) [63 55 57 58] | +0.1
+    one out                                    MLB  62.3 (2.1) [64 59 64] of 525 |  55.0 (1.9) [59 55 51 55] | -2.6 <<
+  two elsewhere, none out, under 75            MLB  14.9 (2.7) [16 14 15] of 168 |  11.8 (2.8) [17  8 12 10] | -0.8
+  two elsewhere, none out, 75 to 85            MLB  22.4 (4.8) [31 11 22] of 76 |  41.5 (4.4) [41 34 37 53] | +2.9 <<
+  two elsewhere, none out, 85 to 95            MLB  30.0 (4.2) [31 19 37] of 120 |  40.7 (4.0) [51 37 38 37] | +1.8
+  two elsewhere, none out, 95 to 105           MLB  36.8 (4.7) [36 31 42] of 106 |  50.7 (4.3) [63 45 51 47] | +2.2 <<
+  two elsewhere, none out, 105 up              MLB  34.1 (7.4) [33 50 21] of 41 |  48.3 (9.3) [50 33 33 70] | +1.2
+  two elsewhere, one out, under 75             MLB  18.4 (2.3) [23 16 17] of 294 |  15.5 (2.0) [22 16  9 14] | -0.9
+  two elsewhere, one out, 75 to 85             MLB  33.9 (3.4) [33 28 38] of 189 |  27.0 (2.9) [32 25 27 25] | -1.5
+  two elsewhere, one out, 85 to 95             MLB  40.3 (3.2) [40 41 40] of 238 |  42.0 (2.8) [45 48 39 37] | +0.4
+  two elsewhere, one out, 95 to 105            MLB  45.7 (3.2) [45 47 45] of 243 |  42.5 (2.8) [42 46 41 40] | -0.7
+  two elsewhere, one out, 105 up               MLB  51.0 (7.1) [74 39 33] of 49 |  43.8 (6.2) [46 33 22 67] | -0.8
+  first throw to second, under 75              MLB  30.3 (2.1) [29 29 33] of 462 |  41.7 (2.4) [48 38 38 42] | +3.5 <<
+  first throw to second, 75 to 85              MLB  54.4 (3.1) [61 46 53] of 265 |  61.9 (2.6) [60 58 68 62] | +1.9
+  first throw to second, 85 to 95              MLB  59.6 (2.6) [63 61 55] of 358 |  66.0 (2.2) [68 68 63 65] | +1.9
+  first throw to second, 95 to 105             MLB  66.1 (2.5) [67 66 65] of 349 |  64.6 (2.3) [64 67 62 66] | -0.4
+  first throw to second, 105 up                MLB  57.7 (5.2) [73 51 46] of 90 |  53.8 (5.2) [59 38 42 71] | -0.5
+  first throw to first, under 75               MLB  33.8 (2.2) [35 35 32] of 462 |  38.6 (2.6) [37 36 46 35] | +1.4
+  first throw to first, 75 to 85               MLB  16.6 (2.3) [15 20 16] of 265 |  18.9 (2.1) [22 21 12 21] | +0.7
+  first throw to first, 85 to 95               MLB  15.1 (1.9) [17 11 16] of 358 |  12.7 (1.6) [11 11 15 14] | -1.0
+  first throw to first, 95 to 105              MLB  13.5 (1.8) [16 11 14] of 349 |  13.1 (1.6) [16 11 15 12] | -0.2
+  first throw to first, 105 up                 MLB  13.3 (3.6) [ 9 17 15] of 90 |  10.8 (3.2) [ 6 14 12 10] | -0.5
+  PAST TWO 9 of 32, PAST THREE 5
+
+ plan759 | loaded plays 1801
+  out at home, slow runner                     MLB  20.6 (1.8) [17 23 20] of 559 |  21.0 (1.6) [18 20 23 22] | +0.2
+    middle                                     MLB  19.2 (2.3) [16 23 19] of 504 |  17.6 (2.0) [19 13 22 20] | -0.5
+    fast                                       MLB  19.7 (1.8) [20 18 22] of 463 |  19.2 (2.0) [13 21 18 22] | -0.2
+  home first (named), one out, under 75        MLB  25.9 (2.6) [23 27 27] of 294 |  28.0 (2.4) [28 27 28 29] | +0.6
+  home first (named), one out, 75 to 85        MLB  15.9 (2.7) [14 17 17] of 189 |  11.4 (2.0) [ 4  8 20 14] | -1.3
+  home first (named), one out, 85 to 95        MLB  17.6 (2.5) [15 18 20] of 238 |  13.5 (1.9) [11 11 18 14] | -1.3
+  home first (named), one out, 95 to 105       MLB   7.0 (1.6) [ 4  8  9] of 243 |  10.5 (1.8) [ 8 14  8 11] | +1.4
+  home first (named), one out, 105 up          MLB   6.1 (3.4) [ 5  0 17] of 49 |  10.5 (4.1) [ 0 17  0 22] | +0.8
+  home then another, none out                  MLB  20.9 (3.5) [19 19 25] of 134 |  33.1 (3.9) [32 42 27 33] | +2.3 <<
+    one out                                    MLB  21.3 (3.1) [13 29 21] of 169 |  32.0 (3.3) [46 31 32 24] | +2.3 <<
+  two of 100 throws to second, none out        MLB  57.9 (3.4) [59 53 61] of 214 |  60.3 (3.2) [69 56 56 62] | +0.5
+    one out                                    MLB  62.3 (2.1) [64 59 64] of 525 |  54.0 (2.1) [59 55 52 50] | -2.8 <<
+  two elsewhere, none out, under 75            MLB  14.9 (2.7) [16 14 15] of 168 |   9.0 (2.5) [ 9  0  9 12] | -1.6
+  two elsewhere, none out, 75 to 85            MLB  22.4 (4.8) [31 11 22] of 76 |  21.1 (3.8) [23 23 17 22] | -0.2
+  two elsewhere, none out, 85 to 95            MLB  30.0 (4.2) [31 19 37] of 120 |  25.9 (3.7) [24 31 32 16] | -0.7
+  two elsewhere, none out, 95 to 105           MLB  36.8 (4.7) [36 31 42] of 106 |  40.3 (4.2) [37 38 42 44] | +0.6
+  two elsewhere, none out, 105 up              MLB  34.1 (7.4) [33 50 21] of 41 |  50.0 (9.8) [71 17 33  0] | +1.3
+  two elsewhere, one out, under 75             MLB  18.4 (2.3) [23 16 17] of 294 |   9.9 (1.6) [14  9  7 11] | -3.0 <<
+  two elsewhere, one out, 75 to 85             MLB  33.9 (3.4) [33 28 38] of 189 |  28.0 (2.9) [27 38 18 27] | -1.3
+  two elsewhere, one out, 85 to 95             MLB  40.3 (3.2) [40 41 40] of 238 |  31.8 (2.6) [32 30 38 25] | -2.1 <<
+  two elsewhere, one out, 95 to 105            MLB  45.7 (3.2) [45 47 45] of 243 |  38.5 (2.9) [41 38 39 37] | -1.7
+  two elsewhere, one out, 105 up               MLB  51.0 (7.1) [74 39 33] of 49 |  47.4 (6.6) [55 58 44 39] | -0.4
+  first throw to second, under 75              MLB  30.3 (2.1) [29 29 33] of 462 |  35.1 (2.2) [36 39 32 35] | +1.6
+  first throw to second, 75 to 85              MLB  54.4 (3.1) [61 46 53] of 265 |  49.7 (2.6) [46 56 45 52] | -1.2
+  first throw to second, 85 to 95              MLB  59.6 (2.6) [63 61 55] of 358 |  48.1 (3.0) [45 47 57 43] | -2.9 <<
+  first throw to second, 95 to 105             MLB  66.1 (2.5) [67 66 65] of 349 |  55.8 (2.4) [55 53 58 57] | -3.0 <<
+  first throw to second, 105 up                MLB  57.7 (5.2) [73 51 46] of 90 |  59.0 (5.4) [68 61 55 50] | +0.2
+  first throw to first, under 75               MLB  33.8 (2.2) [35 35 32] of 462 |  31.1 (2.1) [33 28 35 29] | -0.9
+  first throw to first, 75 to 85               MLB  16.6 (2.3) [15 20 16] of 265 |  29.7 (2.4) [36 26 32 27] | +4.0 <<
+  first throw to first, 85 to 95               MLB  15.1 (1.9) [17 11 16] of 358 |  29.1 (3.9) [34 29 19 36] | +3.2 <<
+  first throw to first, 95 to 105              MLB  13.5 (1.8) [16 11 14] of 349 |  29.4 (2.2) [29 34 27 28] | +5.6 <<
+  first throw to first, 105 up                 MLB  13.3 (3.6) [ 9 17 15] of 90 |  22.9 (4.6) [24  6 32 28] | +1.6
+  PAST TWO 10 of 32, PAST THREE 4
+
+ nohold | loaded plays 1889
+  out at home, slow runner                     MLB  20.6 (1.8) [17 23 20] of 559 |  16.2 (1.5) [18 16 18 16] | -1.9
+    middle                                     MLB  19.2 (2.3) [16 23 19] of 504 |  20.3 (1.7) [22 23 19 16] | +0.4
+    fast                                       MLB  19.7 (1.8) [20 18 22] of 463 |  15.4 (1.5) [14 14 15 18] | -1.8
+  home first (named), one out, under 75        MLB  25.9 (2.6) [23 27 27] of 294 |  25.0 (2.4) [21 26 22 30] | -0.2
+  home first (named), one out, 75 to 85        MLB  15.9 (2.7) [14 17 17] of 189 |  10.7 (1.9) [11 10 16  6] | -1.6
+  home first (named), one out, 85 to 95        MLB  17.6 (2.5) [15 18 20] of 238 |   9.9 (1.7) [ 6 12 13  6] | -2.6 <<
+  home first (named), one out, 95 to 105       MLB   7.0 (1.6) [ 4  8  9] of 243 |   9.5 (1.7) [ 6 11  9 12] | +1.1
+  home first (named), one out, 105 up          MLB   6.1 (3.4) [ 5  0 17] of 49 |   7.9 (3.4) [17  5  6  7] | +0.4
+  home then another, none out                  MLB  20.9 (3.5) [19 19 25] of 134 |  39.0 (3.9) [52 37 29 34] | +3.5 <<
+    one out                                    MLB  21.3 (3.1) [13 29 21] of 169 |  31.2 (3.6) [26 46 32 19] | +2.1 <<
+  two of 100 throws to second, none out        MLB  57.9 (3.4) [59 53 61] of 214 |  55.6 (3.0) [63 55 52 52] | -0.5
+    one out                                    MLB  62.3 (2.1) [64 59 64] of 525 |  61.6 (3.2) [60 57 60 71] | -0.2
+  two elsewhere, none out, under 75            MLB  14.9 (2.7) [16 14 15] of 168 |  12.6 (2.6) [11 22  7 12] | -0.6
+  two elsewhere, none out, 75 to 85            MLB  22.4 (4.8) [31 11 22] of 76 |  20.1 (3.5) [24 21 21 13] | -0.4
+  two elsewhere, none out, 85 to 95            MLB  30.0 (4.2) [31 19 37] of 120 |  28.8 (3.7) [34 26 28 28] | -0.2
+  two elsewhere, none out, 95 to 105           MLB  36.8 (4.7) [36 31 42] of 106 |  33.8 (4.2) [40 29 32 33] | -0.5
+  two elsewhere, none out, 105 up              MLB  34.1 (7.4) [33 50 21] of 41 |  52.6 (8.1) [62 50 46 60] | +1.7
+  two elsewhere, one out, under 75             MLB  18.4 (2.3) [23 16 17] of 294 |  13.0 (1.9) [14  9 13 16] | -1.8
+  two elsewhere, one out, 75 to 85             MLB  33.9 (3.4) [33 28 38] of 189 |  37.0 (3.0) [34 34 31 48] | +0.7
+  two elsewhere, one out, 85 to 95             MLB  40.3 (3.2) [40 41 40] of 238 |  41.6 (2.8) [48 35 38 49] | +0.3
+  two elsewhere, one out, 95 to 105            MLB  45.7 (3.2) [45 47 45] of 243 |  41.3 (2.8) [49 37 33 44] | -1.0
+  two elsewhere, one out, 105 up               MLB  51.0 (7.1) [74 39 33] of 49 |  47.6 (6.3) [42 50 50 47] | -0.4
+  first throw to second, under 75              MLB  30.3 (2.1) [29 29 33] of 462 |  38.9 (2.2) [43 42 36 35] | +2.8 <<
+  first throw to second, 75 to 85              MLB  54.4 (3.1) [61 46 53] of 265 |  53.3 (2.5) [56 48 52 57] | -0.3
+  first throw to second, 85 to 95              MLB  59.6 (2.6) [63 61 55] of 358 |  52.4 (2.3) [59 51 50 51] | -2.1 <<
+  first throw to second, 95 to 105             MLB  66.1 (2.5) [67 66 65] of 349 |  55.3 (2.4) [60 52 53 55] | -3.1 <<
+  first throw to second, 105 up                MLB  57.7 (5.2) [73 51 46] of 90 |  61.4 (4.8) [65 62 62 55] | +0.5
+  first throw to first, under 75               MLB  33.8 (2.2) [35 35 32] of 462 |  29.5 (2.8) [24 26 37 31] | -1.2
+  first throw to first, 75 to 85               MLB  16.6 (2.3) [15 20 16] of 265 |  25.8 (2.2) [20 30 24 30] | +2.9 <<
+  first throw to first, 85 to 95               MLB  15.1 (1.9) [17 11 16] of 358 |  27.2 (2.3) [21 30 26 31] | +4.1 <<
+  first throw to first, 95 to 105              MLB  13.5 (1.8) [16 11 14] of 349 |  30.6 (2.2) [28 33 32 30] | +6.0 <<
+  first throw to first, 105 up                 MLB  13.3 (3.6) [ 9 17 15] of 90 |  23.8 (4.2) [20 22 21 35] | +1.9
+  PAST TWO 9 of 32, PAST THREE 4
+
+THE DELIVERED ROWS (must come back within two errors); MLB's all-safe choices .44 home, .56 second; ours as thrown
+
+ joined4 | loaded plays 1954
+  home first in all, none out                  MLB  29.3 (2.2) [28 34 27] of 511 |  14.3 (1.4) [14 12 16 16] | -5.8 <<
+    one out                                    MLB  18.7 (1.6) [16 19 21] of 1016 |  16.4 (1.0) [18 16 17 15] | -1.2
+  home first, level 7 on, none out             MLB  69.3 (8.0) [66 55 90] of 33 |  23.1 (8.3) [20 17 20 50] | -4.0 <<
+    one out                                    MLB  42.8 (5.5) [50 29 51] of 82 |  34.8 (5.9) [56 31 32 32] | -1.0
+  not home: second, pitcher, none out          MLB  33.6 (11.6) [40 17 46] of 16 |  28.6 (9.9) [33 33 33  0] | -0.3
+  not home: second, pitcher, one out           MLB  20.3 (6.8) [11 31 13] of 35 |  10.7 (4.1) [23  0  0 21] | -1.2
+  not home: second, first, none out            MLB  40.6 (7.0) [25 55 49] of 48 |  56.1 (6.6) [57 64 61 36] | +1.6
+  not home: second, first, one out             MLB  42.5 (5.0) [44 52 36] of 99 |  58.2 (3.8) [64 67 42 62] | +2.5 <<
+  not home: second, second, none out           MLB  75.8 (4.1) [78 76 74] of 107 |  85.4 (2.9) [80 91 91 83] | +1.9
+  not home: second, second, one out            MLB  74.8 (2.8) [77 67 80] of 245 |  85.4 (2.1) [84 81 90 86] | +3.1 <<
+  not home: second, third, none out            MLB  50.4 (6.5) [56 54 44] of 58 |  41.8 (4.7) [45 29 50 44] | -1.1
+  not home: second, third, one out             MLB  61.9 (3.7) [62 64 60] of 170 |  45.2 (3.3) [52 43 49 39] | -3.4 <<
+  not home: second, short, none out            MLB  81.0 (3.6) [84 82 77] of 115 |  88.5 (2.4) [88 88 88 90] | +1.7
+  not home: second, short, one out             MLB  84.8 (2.3) [86 80 88] of 249 |  85.1 (1.9) [81 80 87 90] | +0.1
+  not home: third, third, none out             MLB  27.4 (5.8) [22 23 35] of 58 |  30.0 (4.4) [29 32 23 36] | +0.4
+    one out                                    MLB  19.9 (3.1) [19 20 21] of 170 |  30.3 (3.0) [30 36 27 28] | +2.4 <<
+  outs at home on the force, a league-season   MLB 104.5 (6.7) [ 92 107 115] |  78.8 (4.4) [ 84  73  84  75] | -3.2 <<
+  PAST TWO 7 of 17, PAST THREE 5
+
+ joined4n | loaded plays 1805
+  home first in all, none out                  MLB  29.3 (2.2) [28 34 27] of 511 |  14.1 (2.0) [ 9 15 18 13] | -5.2 <<
+    one out                                    MLB  18.7 (1.6) [16 19 21] of 1016 |  17.4 (1.1) [16 19 16 19] | -0.7
+  home first, level 7 on, none out             MLB  69.3 (8.0) [66 55 90] of 33 |  20.7 (7.5) [20 29 25  0] | -4.4 <<
+    one out                                    MLB  42.8 (5.5) [50 29 51] of 82 |  18.1 (4.5) [15 18 16 25] | -3.5 <<
+  not home: second, pitcher, none out          MLB  33.6 (11.6) [40 17 46] of 16 |   7.4 (5.0) [ 0 12  0 50] | -2.1 <<
+  not home: second, pitcher, one out           MLB  20.3 (6.8) [11 31 13] of 35 |   8.9 (4.2) [23  0  0 10] | -1.4
+  not home: second, first, none out            MLB  40.6 (7.0) [25 55 49] of 48 |  62.3 (5.8) [62 44 80 60] | +2.4 <<
+  not home: second, first, one out             MLB  42.5 (5.0) [44 52 36] of 99 |  54.5 (4.0) [42 68 58 52] | +1.9
+  not home: second, second, none out           MLB  75.8 (4.1) [78 76 74] of 107 |  88.5 (2.6) [92 81 91 90] | +2.6 <<
+  not home: second, second, one out            MLB  74.8 (2.8) [77 67 80] of 245 |  83.4 (2.2) [81 85 85 84] | +2.5 <<
+  not home: second, third, none out            MLB  50.4 (6.5) [56 54 44] of 58 |  45.2 (5.4) [50 33 39 54] | -0.6
+  not home: second, third, one out             MLB  61.9 (3.7) [62 64 60] of 170 |  41.9 (3.6) [53 31 37 50] | -3.9 <<
+  not home: second, short, none out            MLB  81.0 (3.6) [84 82 77] of 115 |  85.4 (2.8) [86 81 92 83] | +1.0
+  not home: second, short, one out             MLB  84.8 (2.3) [86 80 88] of 249 |  86.6 (1.9) [85 92 82 87] | +0.6
+  not home: third, third, none out             MLB  27.4 (5.8) [22 23 35] of 58 |  31.0 (5.0) [25 39 44 21] | +0.5
+    one out                                    MLB  19.9 (3.1) [19 20 21] of 170 |  34.6 (3.4) [34 40 28 37] | +3.2 <<
+  outs at home on the force, a league-season   MLB 104.5 (6.7) [ 92 107 115] |  76.6 (4.4) [ 65  82  82  76] | -3.5 <<
+  PAST TWO 10 of 17, PAST THREE 6
+
+ plan759 | loaded plays 1801
+  home first in all, none out                  MLB  29.3 (2.2) [28 34 27] of 511 |  30.1 (2.0) [28 27 31 33] | +0.3
+    one out                                    MLB  18.7 (1.6) [16 19 21] of 1016 |  17.9 (1.1) [16 18 20 18] | -0.4
+  home first, level 7 on, none out             MLB  69.3 (8.0) [66 55 90] of 33 |  38.5 (13.5) [67  0 33 50] | -2.0
+    one out                                    MLB  42.8 (5.5) [50 29 51] of 82 |  37.5 (6.5) [10 41 45 44] | -0.6
+  not home: second, pitcher, none out          MLB  33.6 (11.6) [40 17 46] of 16 |  11.8 (7.8) [ 0 17 33  0] | -1.6
+  not home: second, pitcher, one out           MLB  20.3 (6.8) [11 31 13] of 35 |   8.2 (3.9) [ 0 12  0 18] | -1.5
+  not home: second, first, none out            MLB  40.6 (7.0) [25 55 49] of 48 |  50.0 (6.6) [50 50 55 40] | +1.0
+  not home: second, first, one out             MLB  42.5 (5.0) [44 52 36] of 99 |  36.8 (3.8) [27 39 41 39] | -0.9
+  not home: second, second, none out           MLB  75.8 (4.1) [78 76 74] of 107 |  74.4 (4.6) [77 70 67 88] | -0.2
+  not home: second, second, one out            MLB  74.8 (2.8) [77 67 80] of 245 |  64.5 (2.9) [61 62 65 70] | -2.5 <<
+  not home: second, third, none out            MLB  50.4 (6.5) [56 54 44] of 58 |  49.2 (6.3) [43 56 65 35] | -0.1
+  not home: second, third, one out             MLB  61.9 (3.7) [62 64 60] of 170 |  61.1 (3.4) [61 62 58 63] | -0.2
+  not home: second, short, none out            MLB  81.0 (3.6) [84 82 77] of 115 |  68.7 (3.8) [60 69 81 67] | -2.4 <<
+  not home: second, short, one out             MLB  84.8 (2.3) [86 80 88] of 249 |  76.3 (2.3) [76 76 80 74] | -2.6 <<
+  not home: third, third, none out             MLB  27.4 (5.8) [22 23 35] of 58 |   9.5 (3.7) [14 22  5  5] | -2.6 <<
+    one out                                    MLB  19.9 (3.1) [19 20 21] of 170 |   5.9 (1.7) [ 2 10  8  3] | -4.0 <<
+  outs at home on the force, a league-season   MLB 104.5 (6.7) [ 92 107 115] |  93.2 (7.3) [ 77  85 107 104] | -1.1
+  PAST TWO 5 of 17, PAST THREE 1
+
+ nohold | loaded plays 1889
+  home first in all, none out                  MLB  29.3 (2.2) [28 34 27] of 511 |  28.6 (2.1) [34 28 28 24] | -0.2
+    one out                                    MLB  18.7 (1.6) [16 19 21] of 1016 |  15.8 (1.0) [14 16 17 15] | -1.5
+  home first, level 7 on, none out             MLB  69.3 (8.0) [66 55 90] of 33 |  46.2 (9.8) [83 33 17 60] | -1.8
+    one out                                    MLB  42.8 (5.5) [50 29 51] of 82 |  33.9 (6.0) [24 33 69 14] | -1.1
+  not home: second, pitcher, none out          MLB  33.6 (11.6) [40 17 46] of 16 |  19.0 (8.6) [12 33 20 20] | -1.0
+  not home: second, pitcher, one out           MLB  20.3 (6.8) [11 31 13] of 35 |  11.3 (4.4) [25  5  8 18] | -1.1
+  not home: second, first, none out            MLB  40.6 (7.0) [25 55 49] of 48 |  41.7 (5.8) [40 57 48 25] | +0.1
+  not home: second, first, one out             MLB  42.5 (5.0) [44 52 36] of 99 |  32.3 (3.7) [27 38 28 37] | -1.7
+  not home: second, second, none out           MLB  75.8 (4.1) [78 76 74] of 107 |  68.6 (4.2) [69 60 81 67] | -1.2
+  not home: second, second, one out            MLB  74.8 (2.8) [77 67 80] of 245 |  72.4 (2.7) [78 71 71 67] | -0.6
+  not home: second, third, none out            MLB  50.4 (6.5) [56 54 44] of 58 |  48.4 (6.3) [73 47 36 45] | -0.2
+  not home: second, third, one out             MLB  61.9 (3.7) [62 64 60] of 170 |  64.0 (3.4) [71 60 65 61] | +0.4
+  not home: second, short, none out            MLB  81.0 (3.6) [84 82 77] of 115 |  75.9 (3.4) [86 76 68 73] | -1.0
+  not home: second, short, one out             MLB  84.8 (2.3) [86 80 88] of 249 |  79.2 (2.1) [83 76 80 79] | -1.8
+  not home: third, third, none out             MLB  27.4 (5.8) [22 23 35] of 58 |  14.5 (4.5) [ 9 27 14  9] | -1.7
+    one out                                    MLB  19.9 (3.1) [19 20 21] of 170 |   7.4 (1.8) [ 8  6  6 10] | -3.5 <<
+  outs at home on the force, a league-season   MLB 104.5 (6.7) [ 92 107 115] |  88.1 (4.7) [ 89  95  88  80] | -2.0 <<
+  PAST TWO 2 of 17, PAST THREE 1
+
+A SOUND BUILD on the 32 free rows (two draws of MLB's own plays, 1,000 times): past two: none 26, one 33, two 25, three 10, four or more 6 of 100; any past three 8.6; PASSES THE RULE 78.5 of 100
+
+WHERE THE FIRST THROW GOES, of 100: home (all safe of it), second, first, third, nowhere, choice || out at home, home and another, two elsewhere, one elsewhere, none || of throws home, out
+  MLB, 0 out                   511 |  26.8 (0.0)  41.9  14.9   3.9   4.1  5.7 ||  20.7   5.5  25.6  34.2  13.1 ||  97.8
+  joined4, 0 out               610 |  14.3 (0.0)  61.3  13.3   5.4   5.7  0.0 ||   7.7   5.9  36.9  41.6   7.9 ||  95.4
+  joined4n, 0 out              576 |  14.1 (0.0)  61.5  12.7   4.5   7.3  0.0 ||   9.9   3.8  36.8  40.6   8.9 ||  97.5
+  plan759, 0 out               551 |  30.1 (2.0)  42.1  19.4   2.4   6.0  0.0 ||  18.0   8.9  25.6  36.5  11.1 ||  89.2
+  nohold, 0 out                622 |  28.6 (1.9)  43.4  19.8   2.1   6.1  0.0 ||  15.6  10.0  25.1  39.4  10.0 ||  89.3
+    pitcher MLB                 55 |  60.0 (0.0)   9.1  14.5   0.0   5.5  1.8 ||  29.1  29.1   7.3  16.4  18.2 ||  97.0
+    pitcher joined4             53 |  60.4 (0.0)  11.3  22.6   0.0   5.7  0.0 ||  11.3  49.1   5.7  26.4   7.5 || 100.0
+    pitcher nohold              61 |  65.6 (1.6)   6.6  13.1   0.0  14.8  0.0 ||  14.8  44.3   1.6  18.0  21.3 ||  90.0
+    first MLB                   84 |  38.1 (0.0)  20.2  28.6   0.0   6.0  6.0 ||  33.3   4.8   1.2  46.4  13.1 || 100.0
+    first joined4               73 |  21.9 (0.0)  43.8  32.9   0.0   1.4  0.0 ||  17.8   2.7  17.8  56.2   5.5 ||  93.8
+    first nohold               105 |  31.4 (1.9)  28.6  36.2   0.0   3.8  0.0 ||  21.0   7.6   8.6  56.2   6.7 ||  90.9
+    second MLB                 131 |  12.2 (0.0)  58.8  17.6   0.0   2.3  6.1 ||   9.9   1.5  29.8  46.6  12.2 ||  93.8
+    second joined4             159 |   5.0 (0.0)  81.1  11.3   0.0   2.5  0.0 ||   4.4   0.0  49.1  41.5   5.0 ||  87.5
+    second nohold              136 |  11.0 (0.7)  61.0  23.5   0.0   4.4  0.0 ||   8.8   1.5  36.8  47.1   5.9 ||  93.3
+    third MLB                   95 |  33.7 (0.0)  26.3  11.6  16.8   2.1  8.4 ||  27.4   5.3  24.2  27.4  12.6 ||  96.9
+    third joined4              131 |  16.0 (0.0)  35.1  15.3  25.2   8.4  0.0 ||  11.5   3.8  22.1  51.9  10.7 ||  95.2
+    third nohold               122 |  49.2 (4.1)  24.6  11.5   7.4   7.4  0.0 ||  27.9  16.4  15.6  27.0  13.1 ||  90.0
+    short MLB                  145 |  15.9 (0.0)  62.1   6.9   2.8   5.5  4.8 ||  15.2   0.7  44.1  27.6  12.4 || 100.0
+    short joined4              189 |   3.7 (0.0)  85.2   3.2   0.0   7.9  0.0 ||   3.2   0.0  54.0  33.9   9.0 ||  85.7
+    short nohold               184 |  12.0 (1.6)  66.8  14.1   2.2   4.9  0.0 ||   8.2   1.1  41.8  40.2   8.7 ||  77.3
+  MLB, 1 out                  1016 |  16.7 (0.0)  51.7  14.9   3.4   6.5  4.4 ||  13.1   3.5  34.4  34.9  13.5 ||  99.4
+  joined4, 1 out              1344 |  16.4 (0.0)  57.4  13.5   5.1   7.5  0.0 ||  10.9   4.8  35.6  38.8   9.9 ||  95.9
+  joined4n, 1 out             1229 |  17.4 (0.0)  56.5  14.4   5.4   6.3  0.0 ||  11.3   5.5  32.4  42.6   8.2 ||  96.7
+  plan759, 1 out              1250 |  17.9 (1.7)  49.6  25.0   1.1   6.4  0.0 ||  10.9   5.1  27.3  46.4  10.3 ||  89.3
+  nohold, 1 out               1267 |  15.8 (2.1)  53.6  24.4   1.4   4.8  0.0 ||   9.2   4.2  33.5  44.4   8.6 ||  85.0
+    pitcher MLB                 89 |  51.7 (0.0)   6.7  20.2   0.0  11.2  2.2 ||  31.5  20.2   3.4  23.6  21.3 || 100.0
+    pitcher joined4            115 |  51.3 (0.0)   5.2  22.6   0.0  20.9  0.0 ||  11.3  38.3   1.7  26.1  22.6 ||  96.6
+    pitcher nohold             112 |  52.7 (10.7)   5.4  31.2   0.0  10.7  0.0 ||  17.0  24.1   3.6  30.4  25.0 ||  78.0
+    first MLB                  146 |  26.7 (0.0)  24.7  32.2   0.0   6.8  7.5 ||  21.2   5.5   6.8  47.9  17.1 || 100.0
+    first joined4              224 |  24.1 (0.0)  44.2  28.6   0.0   3.1  0.0 ||  22.3   0.9  14.7  56.2   5.8 ||  96.3
+    first nohold               199 |  20.6 (2.5)  25.6  50.8   0.0   3.0  0.0 ||  14.6   3.5   8.5  64.8   8.5 ||  87.8
+    second MLB                 275 |   6.5 (0.0)  64.7  17.5   0.0   5.1  3.6 ||   6.2   0.4  41.8  40.4  11.3 || 100.0
+    second joined4             315 |   6.7 (0.0)  79.7   8.6   0.0   5.1  0.0 ||   6.3   0.0  48.9  38.1   6.7 ||  95.2
+    second nohold              300 |   5.7 (1.0)  68.3  23.0   0.0   3.0  0.0 ||   3.7   0.7  43.3  48.0   4.3 ||  76.5
+    third MLB                  223 |  20.2 (0.0)  44.8   7.2  15.2   6.7  4.5 ||  18.4   1.8  37.2  28.7  12.6 || 100.0
+    third joined4              284 |  19.7 (0.0)  36.3  11.3  24.3   8.5  0.0 ||  15.5   3.9  26.8  42.3  11.6 ||  98.2
+    third nohold               258 |  21.3 (1.9)  50.4  18.2   5.8   4.3  0.0 ||  14.0   5.0  29.8  43.4   7.8 ||  89.1
+    short MLB                  274 |   5.5 (0.0)  74.8   7.3   0.4   6.2  4.4 ||   5.1   0.4  50.7  31.8  12.0 || 100.0
+    short joined4              391 |   5.9 (0.0)  80.1   7.4   0.0   6.6  0.0 ||   4.6   0.5  54.5  31.2   9.2 ||  87.0
+    short nohold               380 |   5.0 (0.3)  75.3  12.9   0.8   6.1  0.0 ||   3.9   0.8  51.8  35.8   7.6 ||  94.7
+
+HITS of 100 low balls (launch 9 or under), runner on third, under two out: value (error), gap to MLB in errors
+  all                        MLB  30.6 (0.6) | joined4  26.6 (0.7) -4.5 | joined4n  26.7 (0.5) -5.2 | plan759  31.5 (0.5) +1.2 | nohold  29.5 (0.7) -1.2
+  third, 0 out               MLB  29.2 (2.4) | joined4  29.0 (2.4) -0.0 | joined4n  32.6 (2.5) +1.0 | plan759  29.7 (2.5) +0.2 | nohold  33.0 (2.6) +1.1
+  third, 1 out               MLB  33.6 (1.3) | joined4  25.6 (1.2) -4.7 | joined4n  27.2 (1.2) -3.7 | plan759  36.2 (1.3) +1.4 | nohold  32.9 (1.2) -0.4
+  first and third, 0 out     MLB  30.9 (3.7) | joined4  28.0 (1.6) -0.7 | joined4n  26.0 (1.5) -1.2 | plan759  31.9 (1.6) +0.3 | nohold  27.2 (1.9) -0.9
+  first and third, 1 out     MLB  27.9 (1.1) | joined4  28.0 (1.4) +0.1 | joined4n  26.1 (1.0) -1.2 | plan759  30.9 (1.0) +2.0 | nohold  29.1 (1.8) +0.6
+  second and third, 0 out    MLB  29.8 (1.9) | joined4  27.6 (1.9) -0.8 | joined4n  26.6 (1.9) -1.2 | plan759  32.7 (2.1) +1.0 | nohold  30.5 (2.0) +0.3
+  second and third, 1 out    MLB  32.7 (1.3) | joined4  26.9 (1.3) -3.2 | joined4n  25.8 (1.3) -3.8 | plan759  33.3 (2.5) +0.2 | nohold  34.6 (1.4) +1.1
+  loaded, 0 out              MLB  29.2 (3.6) | joined4  25.3 (1.6) -1.0 | joined4n  27.7 (1.8) -0.4 | plan759  28.1 (1.6) -0.3 | nohold  26.1 (1.5) -0.8
+  loaded, 1 out              MLB  30.1 (2.7) | joined4  24.5 (1.5) -1.8 | joined4n  26.4 (1.1) -1.2 | plan759  28.4 (1.1) -0.6 | nohold  24.8 (1.1) -1.8
+
+BY THE PLAN at short and second: hits of 100 (MLB: balls Savant charges them with; ours: the low ball nearest them by direction, so compare the steps, not the levels)
+  MLB   in  28.5 (1.7) of 743 | half  20.8 (2.3) of 453 | back  17.7 (1.1) of 1321
+  joined4 back  27.9 (1.0) of 5767
+  joined4nback  27.4 (0.6) of 5731
+  plan759 in  42.4 (1.8) of 1648 | half  34.4 (2.0) of 573 | back  28.8 (0.8) of 3607
+  nohold  in  40.3 (1.3) of 1590 | half  35.1 (3.1) of 555 | back  26.7 (0.9) of 3485
+
+DELIVERED: THE INFIELD IN (under 118 ft) | half way (118 to under 135), of 100, by bases and outs: MLB (error), then each arm with its gap in errors (ours: short and second averaged)
+  third              0 out:  61.2 (4.5)  joined4   0.0 -13.5  joined4n   0.0 -13.5  plan759  56.8 -0.8  nohold  58.5 -0.5 |  17.2 (6.4)  joined4   0.0 -2.7  joined4n   0.0 -2.7  plan759  16.0 -0.2  nohold  16.1 -0.2
+  third              1 out:  68.7 (2.4)  joined4   0.0 -29.2  joined4n   0.0 -29.2  plan759  71.2 +0.9  nohold  69.9 +0.4 |  10.1 (1.5)  joined4   0.0 -6.6  joined4n   0.0 -6.6  plan759   8.9 -0.7  nohold  10.5 +0.3
+  first and third    0 out:  14.3 (4.7)  joined4   0.0 -3.0  joined4n   0.0 -3.0  plan759  14.5 +0.0  nohold  13.1 -0.3 |   8.7 (1.9)  joined4   0.0 -4.7  joined4n   0.0 -4.7  plan759   9.1 +0.2  nohold   9.1 +0.2
+  first and third    1 out:   3.5 (1.0)  joined4   0.0 -3.4  joined4n   0.0 -3.4  plan759   3.9 +0.4  nohold   4.8 +1.2 |  11.7 (1.4)  joined4   0.0 -8.2  joined4n   0.0 -8.2  plan759  12.1 +0.3  nohold  11.7 +0.1
+  second and third   0 out:  34.8 (3.3)  joined4   0.0 -10.5  joined4n   0.0 -10.5  plan759  36.7 +0.5  nohold  33.9 -0.2 |  13.0 (3.5)  joined4   0.0 -3.7  joined4n   0.0 -3.7  plan759  14.4 +0.4  nohold  16.4 +0.9
+  second and third   1 out:  46.0 (2.6)  joined4   0.0 -17.6  joined4n   0.0 -17.6  plan759  47.2 +0.4  nohold  48.4 +0.8 |   8.0 (1.4)  joined4   0.0 -5.9  joined4n   0.0 -5.9  plan759   9.0 +0.6  nohold   7.5 -0.3
+  loaded             0 out:  20.5 (2.6)  joined4   0.0 -7.9  joined4n   0.0 -7.9  plan759  17.8 -0.9  nohold  18.3 -0.8 |   9.2 (3.5)  joined4   0.0 -2.6  joined4n   0.0 -2.6  plan759   9.5 +0.1  nohold  11.0 +0.5
+  loaded             1 out:  11.8 (3.0)  joined4   0.0 -3.9  joined4n   0.0 -3.9  plan759  11.0 -0.3  nohold   8.4 -1.1 |   7.6 (1.4)  joined4   0.0 -5.5  joined4n   0.0 -5.5  plan759   6.2 -0.9  nohold   6.3 -0.8
+
+DELIVERED: THE CORNERS IN by their own line (first under 97 ft, third under 105), and how often a corner and the middle part: [the corner in, short and second both 135 ft or deeper | the corner back, either of them under 118] of 100 (MLB tracks one start a play, so it can't show the last two)
+  third              0 out first MLB  64.6 (7.6) of 48 | joined4   1.7 -8.2 [2 | 0] | joined4n   1.5 -8.2 [1 | 0] | plan759  58.1 -0.8 [3 | 8] | nohold  59.2 -0.7 [1 | 7]
+  third              0 out third MLB  51.2 (10.6) of 43 | joined4  19.8 -2.9 [20 | 0] | joined4n  18.9 -3.0 [19 | 0] | plan759  56.4 +0.5 [4 | 10] | nohold  58.4 +0.7 [5 | 11]
+  third              1 out first MLB  65.2 (3.8) of 155 | joined4   1.3 -16.6 [1 | 0] | joined4n   0.8 -16.8 [1 | 0] | plan759  63.7 -0.4 [1 | 9] | nohold  63.7 -0.4 [1 | 9]
+  third              1 out third MLB  65.7 (6.0) of 198 | joined4  17.8 -7.9 [18 | 0] | joined4n  18.2 -7.8 [18 | 0] | plan759  62.7 -0.5 [3 | 14] | nohold  61.4 -0.7 [3 | 14]
+  first and third    0 out third MLB  29.4 (4.1) of 126 | joined4  19.9 -2.2 [20 | 0] | joined4n  18.1 -2.6 [18 | 0] | plan759  36.7 +1.7 [19 | 3] | nohold  35.7 +1.5 [20 | 3]
+  first and third    1 out third MLB  27.2 (5.1) of 235 | joined4  18.2 -1.7 [18 | 0] | joined4n  18.4 -1.7 [18 | 0] | plan759  35.5 +1.6 [22 | 1] | nohold  37.5 +2.0 [24 | 1]
+  second and third   0 out first MLB  41.3 (6.2) of 63 | joined4   1.3 -6.4 [1 | 0] | joined4n   1.3 -6.4 [1 | 0] | plan759  40.2 -0.2 [4 | 5] | nohold  38.4 -0.4 [4 | 5]
+  second and third   0 out third MLB  34.6 (5.4) of 78 | joined4  18.5 -2.9 [19 | 0] | joined4n  20.2 -2.5 [20 | 0] | plan759  44.3 +1.7 [11 | 8] | nohold  45.3 +1.8 [11 | 7]
+  second and third   1 out first MLB  60.1 (3.7) of 173 | joined4   1.2 -15.8 [1 | 0] | joined4n   0.9 -15.9 [1 | 0] | plan759  57.0 -0.8 [9 | 4] | nohold  57.6 -0.6 [10 | 4]
+  second and third   1 out third MLB  59.9 (4.2) of 192 | joined4  19.1 -9.4 [19 | 0] | joined4n  20.6 -9.0 [21 | 0] | plan759  56.5 -0.8 [13 | 9] | nohold  58.5 -0.3 [13 | 7]
+  loaded             0 out first MLB  44.9 (5.0) of 98 | joined4   1.1 -8.7 [1 | 0] | joined4n   1.6 -8.6 [2 | 0] | plan759  31.6 -2.5 [8 | 1] | nohold  34.7 -1.9 [9 | 1]
+  loaded             0 out third MLB  37.1 (5.1) of 89 | joined4  18.3 -3.5 [18 | 0] | joined4n  20.2 -3.2 [20 | 0] | plan759  38.8 +0.3 [18 | 3] | nohold  40.5 +0.6 [18 | 4]
+  loaded             1 out first MLB  33.8 (3.8) of 151 | joined4   0.8 -8.6 [1 | 0] | joined4n   0.4 -8.7 [0 | 0] | plan759  28.0 -1.5 [12 | 1] | nohold  25.1 -2.2 [12 | 1]
+  loaded             1 out third MLB  28.4 (3.1) of 211 | joined4  17.5 -3.4 [17 | 0] | joined4n  21.3 -2.2 [21 | 0] | plan759  36.3 +2.4 [22 | 2] | nohold  33.9 +1.6 [22 | 1]
+  joined4 home first, as thrown: 0 out, clean 14.8 of 532, after lost time 10.3 of 78; 1 out, clean 18.0 of 1150, after lost time 6.7 of 194
+  joined4n home first, as thrown: 0 out, clean 15.3 of 498, after lost time 6.4 of 78; 1 out, clean 18.5 of 1074, after lost time 9.7 of 155
+
+plan759, not home, clean: 1261 plays; drawn to taken: {'2 to 2': 823, '2 to 1': 44, '3 to 3': 27, '3 to 2': 20, '3 to 1': 1, '1 to 1': 346}; DROPPED to the next base 5.2 of 100 (third drawn 44 of 100 dropped, second 5)
+  plan759 home first, as thrown: 0 out, clean 33.5 of 478, after lost time 8.2 of 73; 1 out, clean 19.7 of 1068, after lost time 7.7 of 182
+
+nohold, not home, clean: 1402 plays; drawn to taken: {'2 to 2': 940, '2 to 1': 28, '3 to 3': 33, '3 to 2': 35, '3 to 1': 4, '1 to 1': 362}; DROPPED to the next base 4.8 of 100 (third drawn 54 of 100 dropped, second 3)
+  nohold home first, as thrown: 0 out, clean 31.2 of 538, after lost time 11.9 of 84; 1 out, clean 16.6 of 1112, after lost time 9.7 of 155
