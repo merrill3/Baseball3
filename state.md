@@ -45352,3 +45352,68 @@ MLB's plays under 10 degrees on my count, 127 a season: **first baseman's own fo
 - **What cancels:** in the paper's count, too many at second against too few long throws to first.
 - **Told and got (mine): two of five by the facts** (a row out by three: yes; the engine lacks a part: yes; first's bands only by the letter; near catches no; the count no).
 - **Ruled, Claude's defaults:** (1) no fifth paper; the race is closed for R. (2) **To the owner, one question:** build the caught-liner double play from MLB's own shares (who caught it, who is on, how long in the air), as the errors' endings are built, or record it as a known miss. My pick: build it, small, after the throw home; record second base's shape as a known miss inside it. (3) The measuring slot goes to the bat: step 7b2g4e (737c's item 2, its first half).
+
+### 749. Step 7b2g4e: where the ball is met, ours beside MLB's on ALL TOUCHED balls. **Inside pitches: both are best met 39.5 inches out, but 12 inches deeper MLB loses 18.8 points of hard-hit share and ours 8.1. Farther out, ours loses less too, not more: over the middle 2.1 for MLB's 8.9 at 6 inches. Our best depth moves MORE between outside and inside pitches than MLB's (18.1 inches for 13.1). Our place along the bat spreads 8.2 to 8.5 inches inside a band, not 5.9: half is the plain draw, half the pitch's side. The tip costs 6.2 and 8.6 of 100 in bands 4 and 5** (measuring only, NO VERDICT; Jan 2, 2027; `claude/r24-07b2g4e`; nothing in `js/` or `tools/tests`; seasons 631 to 634, already spent; `tools/lib/audit/r24-07b2g4e/`, `plan.md` pushed before any count)
+- **Proof.** Checksums `7aa3cff8` (off) and `98465d0a` (`joined3`), "all checks passed", in the repository and on the copy with the recorder on. Balls in play a game 51.0, 51.3, 51.2, 51.3 beside MLB's 50.7, 50.9, 50.7. MLB with Colorado out: 356,391 fair, 372,109 fouls. 737's row for MLB comes back to the digit: 33.2, 38.4, 42.0, 45.0, 40.0, 16.8. Ours on `joined3`: **34.4, 44.8, 44.8, 41.7, 34.1, 16.3** (`joined` 35.0, 44.6, 44.4, 41.2, 34.3, 15.8): moved by .2 to .6, errors .2 to .5. The two arms differ only in three error levers, so this is other balls drawn after an error, not another swing.
+- **How to read it.** MLB: errors by 200 draws of batters. Ours: by season. "Touched" is fair and foul, tracked, all launches. Bands, deepest first, cut at 17.8, 24.0, 28.4, 32.9, 39.6 inches out. Our glanced balls carry the losses a ball in play pays (737's `PAID=1`). "na": past the 12 to 48 inches read. No cell in the ridge or the fouls is thin; the smallest step holds 1,244 balls.
+
+**1. The ridge: points of hard-hit share lost against the side's own best depth, bat and pitch speed held (the judging form)**
+
+| All touched | | Best depth, inches | 12 deeper | 6 deeper | 6 farther out | 12 farther |
+|---|---|---|---|---|---|---|
+| Inside | MLB | 39.5 (.2) | **18.8 (.7)** | 5.8 (.6) | 10.7 (.7) | na |
+| | Ours | 39.5 (.1) | **8.1 (.2)** | 2.7 (.3) | 7.1 (.7) | na |
+| Middle | MLB | 33.4 (.2) | 10.3 (.6) | 3.1 (.9) | **8.9 (1.5)** | 25.3 (2.1) |
+| | Ours | 32.0 (.2) | 7.6 (.2) | 2.8 (.1) | **2.1 (.1)** | 9.7 (.4) |
+| Outside | MLB | 26.4 (.6) | 3.7 (.5) | 1.7 (.4) | 1.9 (1.2) | 9.9 (1.5) |
+| | Ours | 21.4 (.3) | na | .9 (.3) | 2.0 (.4) | 6.3 (.7) |
+
+- **By year, MLB (2024, 2025, 2026):** best depth inside 39.5, 39.5, 39.6; middle 33.4, 33.6, 33.1; outside 26.9, 25.6, 27.2. Inside, 12 deeper: 17.5, 18.9, 20.0; 6 farther: 12.3, 10.4, 9.9. Middle, 6 farther: 9.1, 9.0, 8.6. Ours by season, inside 12 deeper: 8.6, 7.8, 7.8, 8.3.
+- **Speed lost says the same, in points, all touched.** Inside 12 deeper: MLB 7.0 (.3), ours 3.8 (.0); 6 farther 3.9 (.3) and 2.8 (.1). Middle 6 and 12 farther: MLB 3.0 and 10.3, ours .5 and 3.4. Outside, MLB is flat from 12 to 30 inches (within .5), so its best depth there (13.5) says little.
+- **Raw hard share of all touched, by band.** Inside: MLB 5.6, 8.8, 15.4, 25.6, 39.5, 34.2; ours 5.8, **15.7, 23.6**, 29.6, 34.7, 28.7. Middle: MLB 14.7, 21.5, 30.3, 37.6, 39.1, 21.0; ours 15.2, 28.5, 35.7, 38.9, 37.0, 23.0. Outside: MLB 13.9, 20.9, 24.0, 23.9, 17.5, 7.4; ours 17.9, 26.7, 27.8, 25.0, 19.9, 10.2.
+
+**What fair balls alone hide** (fair only: best depth, then 12 deeper, 6 deeper, 6 farther, 12 farther; "deepest" = the first step)
+
+| | MLB | Ours |
+|---|---|---|
+| Inside | 38.2; 25.4, 12.7, 11.7, na | 37.7; 10.6, 4.1, 4.6, na |
+| Middle | deepest in two years of three, 31.2 in 2025; na, na, 3.7, 3.4 (9.1) | 30.5; 3.5, 1.2, 3.4, 13.6 |
+| Outside | **deepest**; na, na, 1.7, 6.8 | 16.0; na, na, 2.7, 9.2 |
+
+- **MLB:** fair balls overstate the deep loss inside by 6.7 points at both distances, and invent "deeper is better" outside (the best depth moves from 26.4 to the deepest step) and over the middle. **Ours:** the same way but smaller: 2.5 and 1.4 inside, 5.5 inches outside. So fair-only rows don't mislead equally on the two sides of a comparison.
+
+**2. Fouls by band, of 100 touched.** MLB's row the brief gives counts fouls that lack a speed; ours lack none, so that row is the fair comparison
+
+| | Deepest | 2 | 3 | 4 | 5 | Farthest |
+|---|---|---|---|---|---|---|
+| Foul: MLB | 75.9 (.5) | 57.2 (.5) | 45.5 (.4) | 39.5 (.3) | 42.3 (.4) | 62.0 (.5) |
+| Foul: ours | 68.6 (.2) | 51.8 (.1) | 44.2 (.1) | 41.7 (.2) | 46.2 (.1) | 70.2 (.2) |
+| Hard, of fouls: MLB | 4.6 (.2) | 1.6 (.1) | 1.2 (.1) | 3.4 (.2) | 14.2 (.4) | 21.1 (.4) |
+| Hard, of fouls: ours | 7.7 (.1) | **9.3 (.2)** | **10.1 (.1)** | **11.7 (.2)** | 16.9 (.3) | 18.7 (.2) |
+| Hard, of fair: MLB | 33.5 (.7) | 36.1 (.5) | 39.0 (.5) | 43.4 (.5) | 44.5 (.5) | 26.0 (.6) |
+| Hard, of fair: ours | 30.2 (.3) | 40.6 (.3) | 44.0 (.1) | 45.0 (.3) | 43.1 (.2) | 31.5 (.1) |
+
+- **By side, foul (MLB, then ours).** Inside 73.1, 54.2, 45.1, 43.0, 52.5, 76.7; 61.9, 48.2, 43.9, 44.0, 53.3, 79.5. Middle 77.0, 59.1, 46.1, 37.7, 36.8, 55.5; 67.8, 51.9, 44.2, 41.2, 44.1, 67.5. Outside 76.7, 58.1, 45.4, 37.1, 35.2, 45.5; 71.6, 54.2, 44.4, 39.6, 39.2, 55.9. Errors .3 to .6 and .1 to .4; each year in `out/part2.txt`.
+- **Our hard fouls are on the wrong pitches.** Of all fouls, hard: inside MLB 14.0, ours 15.1; middle 5.0 and 13.2; **outside 2.3 and 9.5**. In MLB a hard foul is an inside pitch met early; ours come at every depth and side.
+
+**3. Our place along the bat, from the run** (inches from the body; losses of 100, each alone; fair, under 10)
+
+| Band | Mean | SD | 10th 50th 90th | Past 43, 46 | Tip: mean 50th 90th | Hands: mean 50th 90th | Spread: side, draw, rest |
+|---|---|---|---|---|---|---|---|
+| Deepest | 33.1 | 8.3 | 22.3 33.1 43.7 | 11.8, 5.8 | 2.9 .4 9.5 | 7.5 2.4 22.4 | 47, 51, 2 |
+| 2 | 34.7 | 8.2 | 24.2 34.7 45.2 | 15.4, 8.3 | 3.8 .6 13.0 | 5.7 1.1 17.8 | 47, 53, 0 |
+| 3 | 35.8 | 8.4 | 25.0 35.8 46.5 | 19.3, 11.0 | 4.7 .9 16.8 | 5.0 .5 16.0 | 49, 51, 0 |
+| 4 | 37.5 | 8.5 | 26.6 37.6 48.3 | 26.0, 15.7 | **6.2** 1.6 21.6 | 3.7 .0 12.5 | 50, 49, 1 |
+| 5 | 40.0 | 8.3 | 29.2 40.2 50.5 | 36.5, 23.6 | **8.6** 3.6 26.6 | 2.3 .0 7.6 | 47, 52, 2 |
+| Farthest | 43.3 | 8.4 | 32.5 43.6 53.9 | 52.9, 38.4 | 12.8 9.1 30.7 | 1.3 .0 3.1 | 43, 54, 2 |
+
+- Errors by season: means .03 to .08 inch, SD .02 to .06, shares .1 to .4, losses .01 to .09. The pitch's height is 0 to 1 of 100 of the spread everywhere. **All touched is near it:** mean 33.0 to 40.8, SD 8.1 to 8.4, tip 2.7, 3.5, 4.2, 5.4, 7.1, 9.5, hands 7.5, 5.9, 5.3, 4.3, 3.1, 1.9.
+- **By side it is two different bats** (all touched, by band). Inside: place 24.9 to 35.7, tip .2 to 3.6, **hands 19.4, 13.8, 11.4, 9.3, 6.7, 3.9**. Outside: place 37.3 to 48.2, **tip 4.8, 6.9, 9.4, 11.9, 14.9, 19.5**, hands 2.6 to .1; 62.8 of 100 past 46 inches in the farthest band. Inside one side and band the SD is 6.1 to 7.0 and the draw is 71 to 93 of 100 of the spread.
+
+**4. The shift of the best depth, inside less outside.** All touched, hard share: **MLB 13.1 (.6) inches (12.5, 13.9, 12.5), ours 18.1 (.4)**; for each foot of pitch, 11.1 and 15.2. Speed lost: 26.0 (2.7) and 19.4 (.1), but MLB's outside is flat there. Our `along.foot` is 10.6 inches of place a foot inside and `along.per` .376 an inch of depth, so a foot inside asks for 28 inches more depth. With the draw in, our kindest mean place is 35.9 inches: by arithmetic, best depths of 46 inside and 12 outside, 34 apart. The run gives 39.5 and 21.4, so something else in the swing pulls them together; I didn't split it.
+
+**What cancels.** Our tip on outside pitches against our hands on inside ones: pooled by band, each looks small. Too kind deep on inside pitches against a tip that is heavy but still too light far out. Foul share by band: too low deep (-7, -5) against too high far out (+4, +8), so the total looks right. Hard fouls: near MLB's inside, four times MLB's outside.
+**Told and got, the architect's.** 1 **half**: 10.7 points less than MLB at 12 deeper, 3.1 at 6 (4 was asked). 2 **no**: on no side at 6 farther (7.1 for 10.7, 2.1 for 8.9, 2.0 for 1.9, a tie within the error). 3 **no** on the judging measure (18.1 for 13.1); yes on speed lost. 4 **yes**: 8.6 and 6.2 (all touched 7.1 and 5.4). 5 **yes**: four of six bands (off by 7.3, 5.4, 1.3, 2.2, 3.9, 8.2). **Mine: six of six** (18.8; 13.1; our shift the larger; side 47 to 50 and draw 49 to 53; 18.7 for 21.1; outside deeper by 12.9 and 5.5 inches on fair balls).
+**Chosen after rows were seen** (`after.py`): the raw hard share by side and band; our kindest place with the draw in; and MLB's 43,672 fouls with a depth but no speed put into the ridge as soft ones, the harshest case: inside 12 deeper 17.0 (1.0), 6 farther 10.2 (1.5), best depths 39.4, 33.2, 26.6, so nothing above turns on them.
+**Limits.** Savant gives no place along the bat, so part 3 has no MLB column. Depth is as tracked, its error not taken out: that flattens MLB's ridge, not ours. Batters aren't held in the ridge, only speeds. Ours has four seasons, so its errors are themselves rough. 737c worked the tip out on a scatter of 5.9 inches; that is the draw alone.
+**Claude's defaults:** the curve smoothed once before its best is found; 12 to 48 inches only; all launches together and the turn not held (it holds a foul's launch); glanced balls with losses paid; the spread split by covariance; the copy made without 726's recorder patch, which today's `ball.js` refuses in one place (737's recorder doesn't use it; the checksums match).

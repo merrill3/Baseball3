@@ -1,0 +1,68 @@
+place model check: end from spot, gap most 0.00000; mean sq 0.884; loss past the .9 cap: 104 balls
+the draw, over along.sd: mean 0.000 sd 1.000
+
+=== FAIR, UNDER 10
+   1    n  17772 place 33.1 (0.03) sd 8.3 (0.02) |  22.3  33.1  43.7 | past 43 11.8 (0.2) 46 5.8 (0.1) | tip 2.9 (0.02) 50th 0.4 90th 9.5 | hands 7.5 (0.06) 50th 2.4 90th 22.4 | spread: depth side height draw 2 47 0 51
+   2    n  46913 place 34.7 (0.04) sd 8.2 (0.02) |  24.2  34.7  45.2 | past 43 15.4 (0.2) 46 8.3 (0.0) | tip 3.8 (0.03) 50th 0.6 90th 13.0 | hands 5.7 (0.05) 50th 1.1 90th 17.8 | spread: depth side height draw 0 47 0 53
+   3    n  44807 place 35.8 (0.05) sd 8.4 (0.04) |  25.0  35.8  46.5 | past 43 19.3 (0.3) 46 11.0 (0.3) | tip 4.7 (0.07) 50th 0.9 90th 16.8 | hands 5.0 (0.02) 50th 0.5 90th 16.0 | spread: depth side height draw 0 49 0 51
+   4    n  40199 place 37.5 (0.03) sd 8.5 (0.06) |  26.6  37.6  48.3 | past 43 26.0 (0.3) 46 15.7 (0.3) | tip 6.2 (0.07) 50th 1.6 90th 21.6 | hands 3.7 (0.04) 50th 0.0 90th 12.5 | spread: depth side height draw 0 50 1 49
+   5    n  35746 place 40.0 (0.03) sd 8.3 (0.02) |  29.2  40.2  50.5 | past 43 36.5 (0.1) 46 23.6 (0.1) | tip 8.6 (0.05) 50th 3.6 90th 26.6 | hands 2.3 (0.01) 50th 0.0 90th 7.6 | spread: depth side height draw 1 47 1 52
+   6    n  12859 place 43.3 (0.08) sd 8.4 (0.05) |  32.5  43.6  53.9 | past 43 52.9 (0.4) 46 38.4 (0.3) | tip 12.8 (0.09) 50th 9.1 90th 30.7 | hands 1.3 (0.05) 50th 0.0 90th 3.1 | spread: depth side height draw 2 43 0 54
+   all  n 198296 place 36.9 (0.02) sd 8.7 (0.02) |  25.6  36.9  48.1 | past 43 24.3 (0.1) 46 14.9 (0.1) | tip 5.8 (0.02) 50th 1.3 90th 21.1 | hands 4.4 (0.03) 50th 0.1 90th 14.6 | spread: depth side height draw 10 42 1 46
+  -- inside
+   1    n   3711 place 25.0 (0.06) sd 6.5 (0.05) |  16.6  24.9  33.6 | past 43 0.2 (0.0) 46 0.0 (0.0) | tip 0.2 (0.00) 50th 0.0 90th 0.4 | hands 19.1 (0.12) 50th 16.0 90th 40.1 | spread: depth side height draw 3 19 0 78
+   2    n  12447 place 27.8 (0.07) sd 6.6 (0.05) |  19.3  27.8  36.2 | past 43 1.0 (0.1) 46 0.3 (0.0) | tip 0.5 (0.01) 50th 0.1 90th 1.0 | hands 13.6 (0.18) 50th 9.9 90th 31.7 | spread: depth side height draw 1 19 0 80
+   3    n  14595 place 29.2 (0.02) sd 6.7 (0.04) |  20.7  29.3  37.7 | past 43 1.7 (0.1) 46 0.4 (0.0) | tip 0.7 (0.01) 50th 0.1 90th 1.7 | hands 11.1 (0.04) 50th 7.4 90th 27.3 | spread: depth side height draw 1 20 0 79
+   4    n  12963 place 30.7 (0.11) sd 6.7 (0.03) |  22.0  30.7  39.3 | past 43 3.0 (0.2) 46 0.9 (0.1) | tip 1.1 (0.04) 50th 0.2 90th 2.7 | hands 9.0 (0.16) 50th 5.3 90th 23.5 | spread: depth side height draw 1 22 1 77
+   5    n  10133 place 32.9 (0.04) sd 6.9 (0.02) |  24.0  33.1  41.7 | past 43 7.1 (0.3) 46 2.5 (0.0) | tip 2.0 (0.02) 50th 0.4 90th 5.7 | hands 6.4 (0.04) 50th 2.5 90th 18.5 | spread: depth side height draw 1 20 1 78
+   6    n   3503 place 36.5 (0.20) sd 7.6 (0.08) |  26.7  36.8  45.8 | past 43 20.2 (1.2) 46 9.6 (0.5) | tip 4.6 (0.18) 50th 1.2 90th 15.0 | hands 3.9 (0.14) 50th 0.1 90th 12.2 | spread: depth side height draw 4 20 1 75
+   all  n  57352 place 30.1 (0.05) sd 7.3 (0.03) |  20.8  30.0  39.4 | past 43 3.8 (0.1) 46 1.4 (0.0) | tip 1.2 (0.02) 50th 0.1 90th 2.8 | hands 10.4 (0.08) 50th 6.3 90th 26.9 | spread: depth side height draw 14 17 1 68
+  -- middle
+   1    n   5554 place 31.2 (0.03) sd 6.2 (0.05) |  23.2  31.1  39.4 | past 43 3.0 (0.1) 46 0.9 (0.1) | tip 1.1 (0.02) 50th 0.2 90th 2.8 | hands 7.8 (0.05) 50th 4.7 90th 20.3 | spread: depth side height draw 3 5 0 91
+   2    n  15650 place 33.8 (0.02) sd 6.2 (0.02) |  25.9  33.8  41.7 | past 43 6.9 (0.1) 46 2.4 (0.1) | tip 2.0 (0.01) 50th 0.5 90th 5.5 | hands 4.8 (0.03) 50th 1.9 90th 14.0 | spread: depth side height draw 1 6 0 93
+   3    n  14490 place 35.5 (0.07) sd 6.2 (0.01) |  27.7  35.6  43.3 | past 43 11.1 (0.2) 46 4.4 (0.2) | tip 2.9 (0.05) 50th 0.8 90th 8.7 | hands 3.4 (0.06) 50th 0.6 90th 10.3 | spread: depth side height draw 1 6 0 93
+   4    n  12701 place 37.3 (0.08) sd 6.1 (0.02) |  29.6  37.4  45.2 | past 43 17.7 (0.3) 46 7.9 (0.3) | tip 4.3 (0.07) 50th 1.5 90th 13.0 | hands 2.1 (0.04) 50th 0.0 90th 7.0 | spread: depth side height draw 1 5 0 93
+   5    n  11974 place 39.5 (0.04) sd 6.2 (0.03) |  31.6  39.5  47.4 | past 43 28.8 (0.5) 46 14.7 (0.4) | tip 6.5 (0.06) 50th 3.0 90th 19.2 | hands 1.3 (0.01) 50th 0.0 90th 4.2 | spread: depth side height draw 1 5 0 93
+   6    n   4412 place 42.8 (0.15) sd 6.5 (0.05) |  34.4  42.9  51.1 | past 43 49.3 (0.6) 46 31.1 (0.9) | tip 11.1 (0.22) 50th 7.7 90th 27.8 | hands 0.6 (0.04) 50th 0.0 90th 1.4 | spread: depth side height draw 6 4 0 90
+   all  n  64781 place 36.3 (0.01) sd 6.9 (0.02) |  27.6  36.3  45.2 | past 43 16.5 (0.1) 46 8.0 (0.1) | tip 4.0 (0.01) 50th 1.0 90th 13.1 | hands 3.3 (0.02) 50th 0.3 90th 10.6 | spread: depth side height draw 19 4 1 75
+  -- outside
+   1    n   8507 place 37.8 (0.07) sd 6.8 (0.06) |  29.1  37.7  46.6 | past 43 22.6 (0.6) 46 11.4 (0.4) | tip 5.2 (0.08) 50th 1.7 90th 17.0 | hands 2.3 (0.08) 50th 0.0 90th 7.8 | spread: depth side height draw 3 21 0 76
+   2    n  18816 place 40.0 (0.04) sd 6.7 (0.02) |  31.5  39.9  48.6 | past 43 31.9 (0.3) 46 18.4 (0.1) | tip 7.4 (0.06) 50th 3.3 90th 22.4 | hands 1.3 (0.02) 50th 0.0 90th 4.3 | spread: depth side height draw 1 20 0 79
+   3    n  15722 place 42.0 (0.07) sd 6.7 (0.04) |  33.5  41.9  50.7 | past 43 43.3 (0.7) 46 26.9 (0.5) | tip 9.9 (0.12) 50th 5.9 90th 26.9 | hands 0.7 (0.02) 50th 0.0 90th 2.1 | spread: depth side height draw 1 20 0 79
+   4    n  14535 place 43.7 (0.11) sd 6.7 (0.03) |  35.2  43.6  52.3 | past 43 53.7 (0.7) 46 35.5 (0.7) | tip 12.4 (0.18) 50th 9.2 90th 29.4 | hands 0.5 (0.01) 50th 0.0 90th 0.8 | spread: depth side height draw 1 21 0 79
+   5    n  13639 place 45.6 (0.05) sd 6.6 (0.05) |  37.3  45.5  54.1 | past 43 65.0 (0.3) 46 47.2 (0.3) | tip 15.4 (0.10) 50th 14.0 90th 31.2 | hands 0.2 (0.01) 50th 0.0 90th 0.0 | spread: depth side height draw 1 19 0 79
+   6    n   4944 place 48.6 (0.10) sd 6.7 (0.04) |  40.0  48.5  57.2 | past 43 79.4 (0.6) 46 65.2 (0.9) | tip 20.0 (0.17) 50th 21.9 90th 32.9 | hands 0.1 (0.01) 50th 0.0 90th 0.0 | spread: depth side height draw 5 17 0 78
+   all  n  76163 place 42.4 (0.03) sd 7.3 (0.02) |  33.1  42.3  51.8 | past 43 46.4 (0.3) 46 30.8 (0.1) | tip 10.9 (0.05) 50th 6.7 90th 28.6 | hands 0.9 (0.00) 50th 0.0 90th 2.5 | spread: depth side height draw 17 16 1 66
+
+=== ALL TOUCHED
+   1    n  79164 place 33.0 (0.01) sd 8.2 (0.01) |  22.5  33.1  43.4 | past 43 10.9 (0.0) 46 5.3 (0.1) | tip 2.7 (0.01) 50th 0.4 90th 8.7 | hands 7.5 (0.03) 50th 2.5 90th 22.1 | spread: depth side height draw 2 45 0 53
+   2    n 188361 place 34.4 (0.01) sd 8.1 (0.01) |  24.0  34.4  44.6 | past 43 14.1 (0.1) 46 7.4 (0.0) | tip 3.5 (0.01) 50th 0.6 90th 11.7 | hands 5.9 (0.01) 50th 1.4 90th 18.3 | spread: depth side height draw 0 45 0 54
+   3    n 186845 place 35.2 (0.03) sd 8.3 (0.01) |  24.6  35.2  45.8 | past 43 17.4 (0.1) 46 9.6 (0.1) | tip 4.2 (0.02) 50th 0.7 90th 14.8 | hands 5.3 (0.03) 50th 0.8 90th 16.9 | spread: depth side height draw 0 48 1 52
+   4    n 178802 place 36.6 (0.02) sd 8.4 (0.03) |  25.8  36.6  47.4 | past 43 22.6 (0.1) 46 13.3 (0.1) | tip 5.4 (0.03) 50th 1.2 90th 19.4 | hands 4.3 (0.02) 50th 0.2 90th 14.2 | spread: depth side height draw 0 50 1 49
+   5    n 193239 place 38.5 (0.01) sd 8.4 (0.01) |  27.6  38.5  49.2 | past 43 29.8 (0.1) 46 18.7 (0.0) | tip 7.1 (0.02) 50th 2.2 90th 24.0 | hands 3.1 (0.01) 50th 0.0 90th 10.5 | spread: depth side height draw 1 49 1 50
+   6    n 121198 place 40.8 (0.04) sd 8.4 (0.03) |  29.9  40.8  51.6 | past 43 39.8 (0.2) 46 26.9 (0.1) | tip 9.5 (0.06) 50th 4.3 90th 28.1 | hands 1.9 (0.02) 50th 0.0 90th 6.4 | spread: depth side height draw 3 47 1 50
+   all  n 947609 place 36.5 (0.01) sd 8.6 (0.01) |  25.5  36.5  47.6 | past 43 22.6 (0.1) 46 13.6 (0.0) | tip 5.4 (0.02) 50th 1.1 90th 19.7 | hands 4.5 (0.01) 50th 0.2 90th 14.9 | spread: depth side height draw 11 41 1 47
+  -- inside
+   1    n  14923 place 24.9 (0.08) sd 6.6 (0.03) |  16.5  25.0  33.3 | past 43 0.3 (0.0) 46 0.1 (0.0) | tip 0.2 (0.00) 50th 0.0 90th 0.4 | hands 19.4 (0.22) 50th 15.8 90th 41.0 | spread: depth side height draw 3 17 0 79
+   2    n  49989 place 27.6 (0.01) sd 6.6 (0.01) |  19.1  27.7  36.0 | past 43 0.9 (0.0) 46 0.2 (0.0) | tip 0.5 (0.00) 50th 0.1 90th 1.0 | hands 13.8 (0.03) 50th 10.2 90th 31.9 | spread: depth side height draw 1 18 0 81
+   3    n  64607 place 29.1 (0.03) sd 6.7 (0.02) |  20.5  29.2  37.6 | past 43 1.6 (0.0) 46 0.4 (0.0) | tip 0.7 (0.00) 50th 0.1 90th 1.6 | hands 11.4 (0.06) 50th 7.7 90th 27.8 | spread: depth side height draw 0 20 0 79
+   4    n  66022 place 30.5 (0.04) sd 6.8 (0.03) |  21.8  30.6  39.0 | past 43 2.9 (0.1) 46 0.9 (0.0) | tip 1.0 (0.02) 50th 0.2 90th 2.5 | hands 9.3 (0.09) 50th 5.5 90th 24.2 | spread: depth side height draw 0 22 1 77
+   5    n  74381 place 32.5 (0.02) sd 6.8 (0.01) |  23.8  32.7  41.2 | past 43 6.0 (0.0) 46 2.1 (0.0) | tip 1.8 (0.01) 50th 0.3 90th 4.8 | hands 6.7 (0.02) 50th 2.9 90th 18.9 | spread: depth side height draw 1 22 1 76
+   6    n  54632 place 35.7 (0.04) sd 7.0 (0.02) |  26.6  35.9  44.6 | past 43 14.8 (0.3) 46 6.8 (0.1) | tip 3.6 (0.04) 50th 0.9 90th 11.5 | hands 3.9 (0.04) 50th 0.4 90th 12.4 | spread: depth side height draw 5 23 1 71
+   all  n 324554 place 30.9 (0.02) sd 7.4 (0.01) |  21.4  30.9  40.3 | past 43 4.9 (0.0) 46 2.0 (0.0) | tip 1.4 (0.00) 50th 0.2 90th 3.7 | hands 9.4 (0.04) 50th 5.1 90th 25.1 | spread: depth side height draw 18 16 1 65
+  -- middle
+   1    n  24342 place 30.9 (0.03) sd 6.2 (0.01) |  22.9  30.9  38.9 | past 43 2.5 (0.1) 46 0.7 (0.1) | tip 1.0 (0.01) 50th 0.2 90th 2.4 | hands 8.2 (0.04) 50th 5.0 90th 21.2 | spread: depth side height draw 4 5 0 90
+   2    n  64834 place 33.5 (0.03) sd 6.1 (0.02) |  25.7  33.5  41.4 | past 43 6.2 (0.1) 46 2.1 (0.1) | tip 1.9 (0.02) 50th 0.4 90th 5.1 | hands 5.0 (0.02) 50th 2.1 90th 14.3 | spread: depth side height draw 1 5 0 93
+   3    n  62311 place 35.4 (0.03) sd 6.2 (0.01) |  27.5  35.4  43.3 | past 43 10.9 (0.1) 46 4.2 (0.1) | tip 2.9 (0.03) 50th 0.8 90th 8.5 | hands 3.4 (0.03) 50th 0.7 90th 10.7 | spread: depth side height draw 1 6 0 93
+   4    n  56829 place 37.1 (0.03) sd 6.1 (0.02) |  29.2  37.1  44.9 | past 43 16.8 (0.1) 46 7.3 (0.1) | tip 4.1 (0.02) 50th 1.4 90th 12.5 | hands 2.3 (0.02) 50th 0.1 90th 7.5 | spread: depth side height draw 1 5 0 93
+   5    n  61471 place 39.3 (0.02) sd 6.2 (0.01) |  31.3  39.3  47.2 | past 43 27.4 (0.2) 46 13.8 (0.2) | tip 6.2 (0.02) 50th 2.7 90th 18.7 | hands 1.3 (0.01) 50th 0.0 90th 4.5 | spread: depth side height draw 1 6 1 93
+   6    n  37881 place 42.5 (0.02) sd 6.3 (0.03) |  34.5  42.5  50.5 | past 43 46.6 (0.2) 46 28.5 (0.2) | tip 10.4 (0.03) 50th 6.8 90th 26.6 | hands 0.5 (0.01) 50th 0.0 90th 1.3 | spread: depth side height draw 6 5 0 89
+   all  n 307668 place 36.6 (0.01) sd 7.0 (0.01) |  27.7  36.6  45.6 | past 43 18.0 (0.1) 46 9.0 (0.1) | tip 4.3 (0.01) 50th 1.2 90th 14.1 | hands 3.2 (0.01) 50th 0.2 90th 10.3 | spread: depth side height draw 23 4 2 72
+  -- outside
+   1    n  39899 place 37.3 (0.04) sd 6.8 (0.03) |  28.7  37.2  46.0 | past 43 19.9 (0.1) 46 10.1 (0.1) | tip 4.8 (0.02) 50th 1.4 90th 15.4 | hands 2.6 (0.04) 50th 0.0 90th 8.6 | spread: depth side height draw 4 20 0 76
+   2    n  73538 place 39.6 (0.02) sd 6.7 (0.01) |  31.2  39.5  48.2 | past 43 30.0 (0.2) 46 16.9 (0.1) | tip 6.9 (0.03) 50th 2.9 90th 21.4 | hands 1.4 (0.01) 50th 0.0 90th 4.7 | spread: depth side height draw 1 19 0 80
+   3    n  59927 place 41.6 (0.02) sd 6.6 (0.02) |  33.2  41.5  50.1 | past 43 41.0 (0.3) 46 25.0 (0.2) | tip 9.4 (0.04) 50th 5.3 90th 26.0 | hands 0.8 (0.00) 50th 0.0 90th 2.3 | spread: depth side height draw 1 19 0 80
+   4    n  55951 place 43.4 (0.02) sd 6.6 (0.03) |  35.0  43.3  51.9 | past 43 51.7 (0.1) 46 34.1 (0.2) | tip 11.9 (0.05) 50th 8.4 90th 28.8 | hands 0.5 (0.00) 50th 0.0 90th 0.9 | spread: depth side height draw 1 20 0 79
+   5    n  57387 place 45.3 (0.02) sd 6.6 (0.01) |  37.1  45.2  53.8 | past 43 63.3 (0.2) 46 45.4 (0.2) | tip 14.9 (0.07) 50th 13.2 90th 31.0 | hands 0.2 (0.00) 50th 0.0 90th 0.1 | spread: depth side height draw 1 18 0 80
+   6    n  28685 place 48.2 (0.07) sd 6.6 (0.02) |  39.7  48.2  56.7 | past 43 78.4 (0.3) 46 62.8 (0.4) | tip 19.5 (0.13) 50th 21.1 90th 32.9 | hands 0.1 (0.00) 50th 0.0 90th 0.0 | spread: depth side height draw 5 16 0 79
+   all  n 315387 place 42.2 (0.02) sd 7.4 (0.01) |  32.8  42.1  51.7 | past 43 45.1 (0.1) 46 30.0 (0.1) | tip 10.6 (0.03) 50th 6.2 90th 28.4 | hands 0.9 (0.01) 50th 0.0 90th 2.8 | spread: depth side height draw 20 14 1 65
