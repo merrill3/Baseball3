@@ -1,0 +1,15 @@
+the ground ball's 75 rows (699, 700, 701, 702)
+PROOF, balls in play a game, no fouls (/root/w/s31): MLB 51.28 | y8 50.90 (9722 games) | joined3 50.93 (9723 games) | joined3n 50.97 (9720 games)
+  errors alike, throw rows as read, y8 against joined2: 1 of 75 rows past two errors, 0 past three; root mean square 0.72
+  the null pair, throw rows as read: 2 of 75 rows past two errors, 0 past three; root mean square 0.80
+  the five words, as read and alike: y8 0.31/0.19 1.16/0.91 0.90/0.41 1.06/0.74 1.41/0.57; joined3 0.28/0.23 1.11/0.89 0.99/0.45 1.01/0.72 1.72/0.74; joined3n 0.34/0.26 1.12/0.90 0.84/0.41 1.04/0.76 1.61/0.64
+  as read, y8 against joined: 1 of 75 rows past two errors, 0 past three; root mean square 0.74
+  y8 against joined at two decimals (733's way): 0 of 75 rows past two errors, 0 past three; root mean square 0.70
+  y8 against joined: 0 of 75 rows past two errors, 0 past three; root mean square 0.70
+  the null pair, joined against joinedn: 2 of 75 rows past two errors, 0 past three; root mean square 0.79
+     A hits, 90 up mph, under -10                 MLB 148.04 | 153.21 against 162.03 | -2.0 errors, toward
+     B hits, short                                MLB 16.69 | 18.07 against 19.00 | -2.1 errors, toward
+  y8 against joinedn: 2 of 75 rows past two errors, 0 past three; root mean square 0.86
+     A infield hits, sprint 0 to 26               MLB 3.91 | 4.15 against 3.77 | +2.1 errors, away
+     E catcher, double plays                      MLB 4.39 | 4.60 against 0.77 | +2.5 errors, toward
+  GATE (d) here: past two against joined3 0, against joined3n 2, the null pair 2; past three against joined3 [], joined3n [], both []; largest 1.84, 2.52, null 2.13

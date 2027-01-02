@@ -1,0 +1,76 @@
+seasons [699, 700, 701, 702] 
+
+(a) THE GAME IS WHOLE: games checked by type | problems
+  joined3  699 {'regular': 2430} | 0 | all checks passed
+  joined3  700 {'regular': 2431} | 0 | all checks passed
+  joined3  701 {'regular': 2430} | 0 | all checks passed
+  joined3  702 {'regular': 2432} | 0 | all checks passed
+  joined3n 699 {'regular': 2430} | 0 | all checks passed
+  joined3n 700 {'regular': 2430} | 0 | all checks passed
+  joined3n 701 {'regular': 2430} | 0 | all checks passed
+  joined3n 702 {'regular': 2430} | 0 | all checks passed
+  y8       699 {'regular': 2430} | 0 | all checks passed
+  y8       700 {'regular': 2431} | 0 | all checks passed
+  y8       701 {'regular': 2430} | 0 | all checks passed
+  y8       702 {'regular': 2431} | 0 | all checks passed
+  y8n      699 {'regular': 2431} | 0 | all checks passed
+  y8n      700 {'regular': 2430} | 0 | all checks passed
+  y8n      701 {'regular': 2430} | 0 | all checks passed
+  y8n      702 {'regular': 2431} | 0 | all checks passed
+  (a) PASS
+
+(b) AS MANY ERRORS: chance a draw x1000 (error from the draws) | gap in errors | each season | drawn x1000
+  y8 against joined3 (THE GATE)
+    fumble    240.428 (1.069) against  238.073 (1.096) +1.54 | n 8852, 8582 | 241.20 238.26 241.88 240.40 ; 236.30 236.65 240.01 239.27 | 236.67, 239.45
+    wild        8.950 (0.025) against    8.899 (0.025) +1.43 | n 132721, 132476 | 9.22 8.88 9.00 8.70 ; 9.07 8.87 8.89 8.76 | 8.90, 8.70
+    feedUp     41.506 (0.080) against   41.750 (0.084) -2.10 | n 19228, 18869 | 41.58 41.36 41.63 41.46 ; 41.96 41.70 41.84 41.50
+    catch       2.441 (0.011) against    2.468 (0.011) -1.77 | n 116853, 116920 | 2.45 2.36 2.46 2.49 ; 2.43 2.39 2.52 2.54 | 2.55, 2.46
+    dropOut     2.485 (0.007) against    2.473 (0.007) +1.15 | n 133042, 132600 | 2.45 2.51 2.53 2.45 ; 2.41 2.51 2.52 2.45 | 2.37, 2.39
+    dropIn      4.890 (0.010) against    4.890 (0.010) -0.00 | n 33191, 33905 | 4.96 4.79 4.89 4.91 ; 4.96 4.79 4.89 4.92 | 5.12, 4.81
+  (b) PASS largest 2.10
+  y8n against joined3n (a read)
+    fumble    239.540 (1.078) against  240.402 (1.069) -0.57
+    wild        8.921 (0.025) against    8.903 (0.025) +0.51
+    feedUp     41.487 (0.081) against   41.566 (0.082) -0.69
+    catch       2.476 (0.011) against    2.451 (0.011) +1.60
+    dropOut     2.475 (0.007) against    2.491 (0.007) -1.57
+    dropIn      4.887 (0.010) against    4.888 (0.010) -0.09
+  y8 against joined3n (a read)
+    fumble    240.428 (1.069) against  240.402 (1.069) +0.02
+    wild        8.950 (0.025) against    8.903 (0.025) +1.33
+    feedUp     41.506 (0.080) against   41.566 (0.082) -0.53
+    catch       2.441 (0.011) against    2.451 (0.011) -0.68
+    dropOut     2.485 (0.007) against    2.491 (0.007) -0.60
+    dropIn      4.890 (0.010) against    4.888 (0.010) +0.16
+  joined3 against joined3n (a read)
+    fumble    238.073 (1.096) against  240.402 (1.069) -1.52
+    wild        8.899 (0.025) against    8.903 (0.025) -0.11
+    feedUp     41.750 (0.084) against   41.566 (0.082) +1.56
+    catch       2.468 (0.011) against    2.451 (0.011) +1.09
+    dropOut     2.473 (0.007) against    2.491 (0.007) -1.74
+    dropIn      4.890 (0.010) against    4.888 (0.010) +0.16
+  the chances' sum a season (a read): joined3 1198 [1181 1211 1224 1176]; joined3n 1219 [1220 1254 1207 1197]; y8 1223 [1224 1234 1238 1196]; y8n 1215 [1216 1253 1205 1184]
+
+(c) THE DRAWN ENDINGS ARE THE TABLE'S: draws, lists, cells with 5 expected, chi-square, a sound build's mean, simulated chance
+  y8 (THE GATE) 4068 draws, 80 lists, 79 cells, 43.2 for 45.4, chance 0.5707
+    season 699: 993 draws, 64 lists, 29 cells, 11.1 for 12.5, chance 0.589
+    season 700: 1020 draws, 63 lists, 29 cells, 5.5 for 12.6, chance 0.982
+    season 701: 1036 draws, 71 lists, 29 cells, 9.5 for 12.8, chance 0.759
+    season 702: 1019 draws, 65 lists, 29 cells, 8.9 for 11.5, chance 0.715
+    fumble   2095 draws, 16 lists, 31 cells, 16.0 for 18.2, chance 0.609
+    wild     1181 draws, 16 lists, 23 cells, 17.6 for 15.2, chance 0.289
+    catch    298 draws, 16 lists, 9 cells, 3.1 for 3.4, chance 0.449
+    dropOut  315 draws, 16 lists, 10 cells, 5.2 for 6.2, chance 0.543
+    dropIn   179 draws, 16 lists, 6 cells, 1.3 for 2.6, chance 0.679
+    under two out: 2688 draws, 40 lists, 42 cells, 22.5 for 25.6, chance 0.646
+    two out: 1380 draws, 40 lists, 37 cells, 20.7 for 19.9, chance 0.405
+  y8n (a read) 4117 draws, 75 lists, 84 cells, 45.7 for 48.0, chance 0.575
+  the log shows the drawn ending: checked 4061, ended the game 7, mismatches none
+  steal errors, y8 (THE GATE): second, third empty 408 of 8294 = 4.92 for 4.84, +0.33; second, third taken 60 of 1276 = 4.70 for 3.36, +2.66; third 66 of 1630 = 4.05 for 4.46, -0.81
+  steal errors, y8n (a read): second, third empty 383 of 8206 = 4.67 for 4.84, -0.74; second, third taken 39 of 1313 = 2.97 for 3.36, -0.78; third 76 of 1645 = 4.62 for 4.46, +0.31
+    season 699: 101 of 2015 +0.4; 17 of 314 +2.0; 18 of 403 +0.0
+    season 700: 111 of 2017 +1.4; 13 of 318 +0.7; 16 of 392 -0.4
+    season 701: 95 of 1986 -0.1; 11 of 285 +0.5; 13 of 355 -0.7
+    season 702: 101 of 2276 -0.9; 19 of 359 +2.0; 19 of 480 -0.5
+  errors on a chance barred or dead: 0
+  (c) PASS

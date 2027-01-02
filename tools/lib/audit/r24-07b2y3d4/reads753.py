@@ -1,0 +1,6 @@
+# 7b2y3d4 (753): 751's read751.py on the fresh seasons (the four arms, /root/w/r753), nothing else changed but that each season's own value is printed for bases given and runs on the play.   SEEDS="699 700 701 702" python3 -I -W ignore reads753.py > out/reads753.txt
+import os,sys; HT=os.path.dirname(os.path.abspath(__file__)); g=HT+'/../r24-07b2y3d3/read751.py'; v=open(g).read(); S4=tuple(int(s) for s in os.environ['SEEDS'].split())
+assert v.count("put(\"'joined3n','y8f')\",\"'joined3n','y8f','y7')\")")==1
+v=v.replace("put(\"'joined3n','y8f')\",\"'joined3n','y8f','y7')\")","put(\"'joined3n','y8f')\",\"'joined3n')\"); put(\"from shares744 import kinds,KIND;\",\"S=%r; lib729.S=S; from shares744 import kinds,KIND;\"); put(\"runs scored on the error play itself a season %%.0f'%%sea(p.run.sum(),g)\",\"runs scored on the error play itself a season %%.0f [%%s]; bases given [%%s]'%%(sea(p.run.sum(),g),' '.join('%%.0f'%%sea(x,g/p.y.nunique()) for x in q),' '.join('%%.3f'%%x for x in p.B.groupby(p.y).mean()))\")"%(S4,))
+v=v.replace("put(\"(('y8','joined3'),\",\"(('y8','y7'),('y8','joined3'),\")","put(\"('y8f','joined3'),\",\"\")").replace('r751','r753'); assert "'y8','y7'" not in v
+__file__=g; exec(compile(v,g,'exec'))
